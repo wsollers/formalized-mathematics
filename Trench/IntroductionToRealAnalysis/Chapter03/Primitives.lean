@@ -22,7 +22,7 @@ theorem exercise_3_3_16_b (i : Antiderivative F f a b) (j : Antiderivative G g a
   constructor
   · intro k
     refine ⟨F,fun t => H t-F t,i,⟨k.1.sub i.1,fun x hx => ?_⟩,by ext; ring⟩
-    simpa using (k.2 x hx).sub (i.2 x hx)
+    simpa using! (k.2 x hx).sub (i.2 x hx)
   rintro ⟨U,V,l,r,rfl⟩
   exact ⟨l.1.add r.1,fun x hx => (l.2 x hx).add (r.2 x hx)⟩
 abbrev AddPrimitiveFamilies := @exercise_3_3_16_b -- 161:19-20
@@ -59,7 +59,7 @@ theorem exercise_3_3_18_a
     have T : DerivativesOn u v (Icc a b) := by
       intro x _
       apply HasDerivAt.hasDerivWithinAt
-      convert ((hasDerivAt_id' x).const_sub b).fun_pow (n+1) using 1
+      convert! ((hasDerivAt_id' x).const_sub b).fun_pow (n+1) using 1
       simp [v]; ring
     have C := theorem_3_3_15 I T h (lemma_5_2_7 h.1 (by unfold v; fun_prop))
     have L := (J.mul (lemma_5_2_7 h.1 (f := fun t => (b-t)^n) (by fun_prop))).scale (-((n:ℝ)+1))
@@ -68,12 +68,13 @@ theorem exercise_3_3_18_a
         (fun t => D (n+1+1) t*(b-t)^(n+1)) from funext fun _ => mul_comm _ _] at C
     simp [u] at C
     unfold partialJet p107_l35 at P ⊢
-    rw [Finset.sum_range_succ,Nat.factorial_succ]
+    rw [Finset.sum_range_succ]
+    simp only [Nat.factorial_succ]
     push_cast
     rw [P]
     have j : (n.factorial:ℝ) ≠ 0 := by positivity
     field_simp
-    linarith
+    nlinarith [congrArg (fun x => (n.factorial:ℝ) * x) C]
 abbrev TaylorByRepeatedParts := @exercise_3_3_18_a -- 161:29-42
 
 theorem exercise_3_3_18_b (e : a < b)
@@ -112,6 +113,7 @@ theorem exercise_3_3_19 (i : DerivativesOn F f (Icc a b)) (j : RI f a b)
         ⟨Ioo_subset_Icc_self ht,(P t ⟨hx.1.trans_lt ht.1,ht.2.trans_le hy.2⟩).le⟩
       exact (closure_minimal R (c.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici)
         (by rwa [closure_Ioo e.ne])).2
+    dsimp only
     rw [exercise_5_2_8 r hx hy (right_mem_Icc.mpr j.1)]
     exact lt_add_of_pos_left _ ((exercise_3_3_13 e (theorem_3_3_8 r hx.1 e.le hy.2) G).2
       z ⟨u.le,v.le⟩ ((k.mono (Icc_subset_Icc hx.1 hy.2)) z ⟨u.le,v.le⟩)
@@ -123,11 +125,11 @@ abbrev UniqueSecondMeanCut := @exercise_3_3_19 -- 161:45-48
 
 theorem example_3_3_3 : area (fun t => sin t/(2+cos t)) 0 (5*π) = log 3 := by
   have K (t : ℝ) : 0 < 2+cos t := by linarith [neg_one_le_cos t]
-  rw [everywhere (F := fun t => -log (2+cos t))
+  rw [everywhere (f := fun t => sin t/(2+cos t)) (F := fun t => -log (2+cos t))
     (continuous_sin.div (continuous_const.add continuous_cos) (fun t => (K t).ne')) ?_]
   · rw [show 5*π = (2:ℕ)* (2*π) + π by norm_num; ring,add_comm _ π,
       cos_add_nat_mul_two_pi,cos_pi,cos_zero]; norm_num
-  intro t; simpa using (((hasDerivAt_cos t).const_add 2).log (K t).ne').neg
+  intro t; simpa [neg_div] using! (((hasDerivAt_cos t).const_add 2).log (K t).ne').neg
 abbrev RepeatedCosineExcursions := example_3_3_3 -- 156:66-157:18
 
 end Trench.IntroductionToRealAnalysis.Chapter03

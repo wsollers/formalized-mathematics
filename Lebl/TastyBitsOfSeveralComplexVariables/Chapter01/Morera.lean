@@ -23,13 +23,13 @@ abbrev CoordinateTriangleIntegral := @p018_l19
 private lemma plane_triangle {g : ℂ → ℂ} {S : Set ℂ} (hd : DifferentiableOn ℂ g S)
     (hs : Convex ℝ S) {a b c : ℂ} (ha : a ∈ S) (hb : b ∈ S) (hc : c ∈ S) :
     edge g a b + edge g b c = edge g a c := by
-  apply hs.curveIntegral_segment_add_eq_of_hasFDerivWithinAt_symmetric
-    (ω := form g) _ _ ha hb hc
+  let L := ContinuousLinearMap.smulRightL ℂ ℂ ℂ 1
+  refine hs.curveIntegral_segment_add_eq_of_hasFDerivWithinAt_symmetric
+    (ω := form g) (dω := fun z => (L.comp (fderivWithin ℂ g S z)).restrictScalars ℝ) ?_ ?_ ha hb hc
   · intro z hz
-    exact (ContinuousLinearMap.smulRightL ℂ ℂ ℂ 1).hasFDerivAt
-      |>.comp_hasDerivWithinAt z (hd z hz).hasDerivWithinAt |>.restrictScalars ℝ
+    exact (L.hasFDerivAt.comp_hasFDerivWithinAt z (hd z hz).hasFDerivWithinAt).restrictScalars ℝ
   · intro z _ u _ v _
-    simpa using smul_comm u v (derivWithin g S z)
+    simp [L,ContinuousLinearMap.smulRightL,← derivWithin_fderivWithin,smul_eq_mul]; ring
 
 private lemma primitive {g : ℂ → ℂ} {d : ℂ} {r : ℝ} (hr : 0 < r)
     (hg : ContinuousOn g (ball d r))
@@ -39,7 +39,7 @@ private lemma primitive {g : ℂ → ℂ} {d : ℂ} {r : ℝ} (hr : 0 < r)
     refine ⟨edge g d,fun b hb => ?_⟩
     have hc : ∀ᶠ z in 𝓝 b, ContinuousAt (form g) z := by
       filter_upwards [isOpen_ball.mem_nhds hb] with z hz
-      exact (ContinuousLinearMap.smulRightL ℂ ℂ ℂ 1).continuous.continuousAt.comp z
+      exact (ContinuousLinearMap.smulRightL ℂ ℂ ℂ 1).continuous.continuousAt.comp
         (hg.continuousAt (isOpen_ball.mem_nhds hz))
     have he : HasFDerivAt (edge g b) (form g b) b :=
       HasFDerivAt.curveIntegral_segment_source' hc
@@ -66,7 +66,7 @@ theorem exercise_1_1_7 {n : ℕ} {U : Set (Space n)} {f : Space n → ℂ}
   · intro h
     refine ⟨local_of_continuous ho hc,fun v x => ?_⟩
     by_cases hv : v = 0
-    · simp only [hv,smul_zero,zero_add]; exact differentiableOn_const
+    · simp only [hv,smul_zero,zero_add]; exact differentiableOn_const _
     obtain ⟨i,hi⟩ := Function.ne_iff.mp hv
     let L := fun t : ℂ => t • v + x
     have hL : Continuous L := by unfold L; fun_prop

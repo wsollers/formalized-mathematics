@@ -27,8 +27,8 @@ theorem exercise_2_3_7_b (u : HasDerivAt f a 0) (v : HasDerivAt g b 0)
     obtain ⟨r,s⟩ := d t
     have m := ((hasDerivAt_id' t).const_mul a).neg.exp
     have k := (hasDerivAt_id' t).const_mul b
-    exact ⟨(m.fun_mul ((r.fun_mul k.cos).add (s.fun_mul k.sin))).congr_deriv (by ring),
-      (m.fun_mul ((s.fun_mul k.cos).sub (r.fun_mul k.sin))).congr_deriv (by ring)⟩
+    exact ⟨(m.fun_mul ((r.fun_mul k.cos).add (s.fun_mul k.sin))).congr_deriv (by simp only [Pi.neg_apply,Pi.mul_apply,Pi.add_apply,Pi.sub_apply]; ring),
+      (m.fun_mul ((s.fun_mul k.cos).sub (r.fun_mul k.sin))).congr_deriv (by simp only [Pi.neg_apply,Pi.mul_apply,Pi.add_apply,Pi.sub_apply]; ring)⟩
   have m := theorem_2_3_12 (f := A) ordConnected_univ
     (fun t _ => (derivs t).1.hasDerivWithinAt) (mem_univ x) (mem_univ 0)
   have k := theorem_2_3_12 (f := B) ordConnected_univ
@@ -74,10 +74,9 @@ theorem p096_l09 (n : ℕ) (p : 0 < n) : Continuous (multiSinc n) := by
     simp only [if_pos rfl] at w
     refine w.congr' ?_
     filter_upwards [self_mem_nhdsWithin,m] with y (hy : y ≠ a) h
-    simp only [multiSinc,if_neg h,if_neg hy]
+    simp only [multiSinc,if_neg h,if_neg (show y ≠ k*π from hy)]
   · have s : ContinuousAt (fun y : ℝ => sin (n*y)/(n*sin y)) x :=
-      ((continuousAt_const.mul continuousAt_id).sin).div
-        (continuousAt_const.mul continuous_sin.continuousAt) (mul_ne_zero pn z)
+      by fun_prop (disch := exact mul_ne_zero pn z)
     exact s.congr_of_eventuallyEq
       ((continuous_sin.continuousAt.eventually (isOpen_ne.mem_nhds z)).mono fun _ h => if_neg h)
 

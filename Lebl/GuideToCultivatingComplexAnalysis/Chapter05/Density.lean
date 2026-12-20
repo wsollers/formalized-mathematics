@@ -90,10 +90,10 @@ abbrev EntireAtInfinity := @p128_l24
 
 theorem p128_l11 : Essential (fun z : ℂ => exp (1/z)) 0 := by
   have D : Holomorphic (fun z : ℂ => exp (1/z)) (ball 0 1 \ {0}) :=
-    fun z hz => ((differentiableAt_const _).div differentiableAt_fun_id hz.2).cexp
+    fun z hz => ((differentiableAt_const (1:ℂ)).div (differentiableAt_fun_id (𝕜 := ℂ) (x := z)) (show z ≠ 0 from hz.2)).cexp
   have s : ball (0:ℂ) 1 \ {0} ⊆ Ann 0 0 ⊤ := by
-    rw [(p104_l03 (r := 0)).2,closedBall_zero]
-    exact diff_subset_compl
+    rw [(p104_l03 (r := 0) (s := 1)).2,closedBall_zero]
+    exact diff_subset_compl _ _
   have E := uniqueSeries one_pos D
     (show Laurent (fun n => if n ≤ 0 then ((-n).toNat.factorial:ℂ)⁻¹ else 0)
       0 (fun z => exp (1/z)) (ball 0 1 \ {0}) from
@@ -188,7 +188,7 @@ theorem exercise_5_2_24_counterexample :
     Holomorphic (InfinityGerm exp) (ball 0 1 \ {0}) ∧ Essential (InfinityGerm exp) 0 ∧
     Disjoint (InfinityGerm exp '' (ball 0 1 \ {0})) (segment ℝ (0:ℂ) 0) := by
   rw [segment_same]
-  refine ⟨fun z hz => ((differentiableAt_const _).div differentiableAt_fun_id hz.2).cexp,
+  refine ⟨fun z hz => ((differentiableAt_const (1:ℂ)).div (differentiableAt_fun_id (𝕜 := ℂ) (x := z)) (show z ≠ 0 from hz.2)).cexp,
     p128_l26,Set.disjoint_left.mpr ?_⟩
   rintro _ ⟨z,_,rfl⟩ e
   exact exp_ne_zero _ e
@@ -198,7 +198,7 @@ theorem exercise_5_3_4 (j : ℤ) :
     circleIntegral (fun z : ℂ => z^j*exp (1/z)) 0 1 =
       τ * (if -1 ≤ j then ((j+1).toNat.factorial:ℂ)⁻¹ else 0) := by
   have s : sphere (0:ℂ) 1 ⊆ Ann 0 0 ⊤ := by
-    rw [(p104_l03 (r := 0)).2,closedBall_zero]
+    rw [(p104_l03 (r := 0) (s := 1)).2,closedBall_zero]
     intro z hz e
     obtain rfl : z = 0 := e
     simp at hz
@@ -206,7 +206,7 @@ theorem exercise_5_3_4 (j : ℤ) :
     (p107_l40.1 _ s (isCompact_sphere _ _))) (-j-1)
   rw [moment,sub_add_cancel] at E
   simp only [sub_zero,zpow_neg,div_inv_eq_mul] at E
-  rw [show (-j-1 ≤ 0) = (-1 ≤ j) by exact propext (by omega),
+  simp only [show (-j-1 ≤ 0) = (-1 ≤ j) by exact propext (by omega),
     show -(-j-1) = j+1 by ring] at E
   rw [E,mul_inv_cancel_left₀ tau_ne]
   apply circleIntegral.integral_congr zero_le_one

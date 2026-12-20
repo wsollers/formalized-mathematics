@@ -44,6 +44,7 @@ theorem exercise_3_2_7 {y z : ℂ} (h : (interior (Triangle x y z)).Nonempty)
     apply intervalIntegral.integral_congr
     rw [uIcc_of_le zero_le_one]
     intro t ht
+    dsimp only
     rw [e (j.1.segment_subset hb hw (edgeMem ht))]
   unfold Around p063_l15 at V
   rwa [H x y j.2.1 j.2.2.1,H y z j.2.2.1 j.2.2.2,H z x j.2.2.2 j.2.1] at V
@@ -92,7 +93,7 @@ theorem exercise_3_3_6 (o : IsOpen U) (c : IsPreconnected U)
   have v (n : ℕ) : iteratedDeriv n f 0 = 0 := by
     rw [theorem_3_3_4 (d.mono s) n z]
     have j : (∮ w in C(0,1), f w / (w-0)^(n+1)) = 0 := by
-      rw [← h (n+1) (Nat.succ_pos _)]
+      conv_rhs => rw [← h (n+1) (Nat.succ_pos _)]
       apply circleIntegral.integral_congr zero_le_one
       intro w hw
       have k : ‖w‖ = 1 := by simpa [mem_sphere] using hw
@@ -149,7 +150,7 @@ theorem exercise_3_3_22 {P : ℂ[X]} (h : 0 < P.degree) {r : ℝ} (p : 0 < r)
   have m : A ⊆ S := connectedComponentIn_subset _ _
   have k : IsBounded S := isBounded_def.mpr <| mem_of_superset
     ((P.tendsto_norm_atTop h tendsto_norm_cobounded_atTop).eventually (eventually_ge_atTop r))
-    (fun _ hz => not_lt.mpr hz)
+    (fun y hz h' => (not_lt_of_ge (show r ≤ ‖P.eval y‖ from hz)) (show ‖P.eval y‖ < r from h'))
   have a : x ∈ A := mem_connectedComponentIn u
   obtain ⟨z,hz,v⟩ := (k.subset m).isCompact_closure.exists_isMinOn
     ⟨x,subset_closure a⟩ P.differentiable.continuous.norm.continuousOn

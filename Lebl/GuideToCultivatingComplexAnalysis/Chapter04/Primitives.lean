@@ -90,7 +90,7 @@ theorem p101_l09 (o : PlaneDomain U) (d : Holomorphic f U) (m : ∀ z ∈ U, f z
     (k : Primitive g (fun z => deriv f z / f z) U) :
     ∃ C : ℂ, C ≠ 0 ∧ ∀ z ∈ U, exp (g z) / f z = C := by
   have j (z) (hz : z ∈ U) : HasDerivAt (fun x => exp (g x) / f x) 0 z := by
-    convert ((k z hz).cexp.div (d z hz).hasDerivAt (m z hz)) using 1
+    convert! ((k z hz).cexp.div (d z hz).hasDerivAt (m z hz)) using 1
     field_simp [m z hz]; ring
   obtain ⟨C,e⟩ := proposition_2_2_1 o.1 o.2.isPreconnected
     (fun z hz => (j z hz).differentiableAt) (fun z hz => (j z hz).deriv)
@@ -113,7 +113,7 @@ theorem corollary_4_3_4 (s : Simply U) : AllLogs U :=
 abbrev HolomorphicLogarithms := @corollary_4_3_4
 
 lemma branchFromLogs (o : IsOpen U) (h : AllLogs U) (hp : p ∉ U) : ∃ L, LogBranch p U L := by
-  obtain ⟨L,d,e⟩ := h (fun z => z-p) (fun _ _ => differentiableAt_id'.sub_const _)
+  obtain ⟨L,d,e⟩ := h (fun z => z-p) (fun _ _ => differentiableAt_id.sub_const _)
     (fun z hz => sub_ne_zero.mpr (ne_of_mem_of_not_mem hz hp))
   exact ⟨L,p092_l09 o ((p027_l15 o).mp d).continuousOn (fun _ hz => p092_l14.mpr (e hz))⟩
 
@@ -171,7 +171,7 @@ theorem exercise_4_3_6 (u : Simply U) (v : Simply V) (i : IsConnected (U ∩ V))
     (F := F) (g := G) (fun z hz => h z hz.1) (fun z hz => k z hz.2)
   refine ⟨fun z => if z ∈ U then F z else G z+C,?_⟩
   rintro z (hz|hz)
-  · exact (h z hz).congr_of_eventuallyEq ((u.1.1.mem_nhds hz).mono fun _ j => if_pos j)
+  · exact (h z hz).congr_of_eventuallyEq ((eventually_mem_set.mpr (u.1.1.mem_nhds hz)).mono fun _ j => if_pos j)
   · apply ((k z hz).add_const C).congr_of_eventuallyEq
     filter_upwards [v.1.1.mem_nhds hz] with x hx
     exact ite_eq_right_iff.mpr fun hy => w x ⟨hy,hx⟩
@@ -204,7 +204,7 @@ theorem exercise_4_3_9 (u : Simply U) (n : 0 ∉ U)
     (fun z hz => (continuousAt_clog (m hz)).continuousWithinAt)
     (fun z hz => by rw [p092_l14.mp (E z hz.2),sub_zero,exp_log (slitPlane_ne_zero (m hz))])
     (show (x:ℂ) ∈ ofReal '' Ioi 0 ∩ U from ⟨⟨x,hx,rfl⟩,h⟩) ha
-  rw [show F x-C = log x by unfold C; linear_combination e,
+  dsimp only; rw [show F x-C = log x by unfold C; linear_combination e,
     ofReal_cpow hx.le,cpow_def_of_ne_zero (ofReal_ne_zero.mpr hx.ne')]
 abbrev PositiveAxisPowerBranch := @exercise_4_3_9
 

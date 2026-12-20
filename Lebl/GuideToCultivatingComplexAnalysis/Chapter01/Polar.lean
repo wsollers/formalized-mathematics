@@ -48,8 +48,10 @@ abbrev ParametrizeUnitCircle := p015_l16
 
 theorem p015_l23 (z : ℂ) : cos z = (exp (z * I) + exp (-(z * I)))/2 ∧
     sin z = (exp (z * I) - exp (-(z * I)))/(2 * I) := by
-  simp only [cos, sin, neg_mul, div_eq_mul_inv, mul_inv_rev, inv_I]
-  constructor <;> ring
+  constructor
+  · simp only [cos, neg_mul]
+  · simp only [sin, neg_mul, div_eq_mul_inv, mul_inv_rev, inv_I]
+    ring
 abbrev ComplexTrigonometry := p015_l23
 
 theorem p015_l17 (t : ℝ) :
@@ -126,7 +128,7 @@ theorem p017_l10 {x : ℝ} (hx : x < 0) : ¬ ContinuousAt arg (x : ℂ) := by
   let w := (x : ℂ) - (↑(δ/2) : ℂ) * I
   have l : dist w (x : ℂ) < δ := by
     rw [dist_eq_norm, show w - x = -(↑(δ/2) * I) by dsimp [w]; ring]
-    simp [Complex.norm_real, abs_of_pos (half_pos hδ)]
+    simp [Complex.norm_real, abs_of_pos (half_pos hδ), abs_of_pos hδ]
     <;> linarith
   have m := k l
   rw [arg_ofReal_of_neg hx, Real.dist_eq] at m
@@ -166,7 +168,7 @@ abbrev FullTurns := p017_l24
 theorem p017_l23 (z : ℂ) : Set.Infinite {w : ℂ | exp w = exp z} := by
   have inj : Function.Injective (fun n : ℤ => z + turn n) := by
     intro n m h
-    have hn : (2 * π * I : ℂ) ≠ 0 := by exact mul_ne_zero (by positivity) I_ne_zero
+    have hn : (2 * π * I : ℂ) ≠ 0 := by exact mul_ne_zero (mul_ne_zero (by norm_num) (ofReal_ne_zero.mpr Real.pi_ne_zero)) I_ne_zero
     exact_mod_cast (mul_right_cancel₀ hn (add_left_cancel h) : (n : ℂ) = (m : ℂ))
   exact (Set.infinite_range_of_injective inj).mono (by
     rintro _ ⟨n,rfl⟩; exact p017_l24 _ _)
@@ -280,7 +282,7 @@ theorem p018_l13 (a b : ℝ) :
     change w ∈ {v | t ∈ Arguments v} at h
     rw [← p018_l10] at h
     obtain ⟨z,e,rfl⟩ := h
-    exact ⟨z, (show z.im = t from e).symm ▸ k, rfl⟩
+    exact ⟨z, show z.im ∈ Ioo a b by rw [show z.im = t from e]; exact k, rfl⟩
 abbrev HorizontalStripImage := p018_l13
 
 theorem p018_l19 (a : ℝ) : BijOn exp (strip a) ({0}ᶜ : Set ℂ) := by

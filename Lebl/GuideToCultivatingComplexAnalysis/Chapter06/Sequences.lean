@@ -40,15 +40,14 @@ theorem p149_l07 :
     (∀ x ∈ Icc (0:ℝ) 1, Tendsto (fun n : ℕ => x^(n+1)) atTop
       (𝓝 (if x = 1 then (1:ℝ) else 0))) ∧
     ¬ ContinuousWithinAt (fun x : ℝ => if x = 1 then (1:ℝ) else 0) (Icc 0 1) 1 := by
-  refine ⟨fun n x hx => by rw [abs_of_nonneg (pow_nonneg hx.1 _)]; exact
-    pow_le_one₀ hx.1 hx.2,?_,?_⟩
+  refine ⟨fun n x hx => by rw [abs_of_nonneg (pow_nonneg hx.1 _)]; exact pow_le_one₀ hx.1 hx.2,?_,?_⟩
   · intro x hx
     split_ifs with h
     · simp [h]
     exact (tendsto_pow_atTop_nhds_zero_of_lt_one hx.1 (lt_of_le_of_ne hx.2 h)).comp
       (tendsto_add_atTop_nat 1)
   · intro h
-    have t := h.mono (Ico_subset_Icc_self (a := (0:ℝ)) (b := 1))
+    have t := h.mono (show Ico (0:ℝ) 1 ⊆ Icc 0 1 from fun _ h => ⟨h.1,h.2.le⟩)
     have u : Tendsto (fun x : ℝ => if x = 1 then (1:ℝ) else 0) (𝓝[<] 1) (𝓝 1) := by
       simpa [ContinuousWithinAt,nhdsWithin_Ico_eq_nhdsLT zero_lt_one] using t
     have v : Tendsto (fun x : ℝ => if x = 1 then (1:ℝ) else 0) (𝓝[<] 1) (𝓝 0) :=
@@ -87,7 +86,7 @@ theorem exercise_6_1_1 : ¬ JointBound spike ∧ PointBound spike ∧
     by_cases h : x = 0
     · simp [h,spike]
     have t : Tendsto (fun n : ℕ => ((n:ℝ)+1)⁻¹) atTop (𝓝 0) :=
-      by simpa [one_div] using tendsto_one_div_add_atTop_nhds_zero_nat
+      by simpa [one_div] using (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
     have v : Tendsto (fun n : ℕ => x / ((((n:ℝ)+1)⁻¹)^2 + x^2)) atTop (𝓝 (x/x^2)) := by
       apply tendsto_const_nhds.div _ (pow_ne_zero _ h)
       simpa using (t.pow 2).add_const (x^2)
@@ -138,7 +137,7 @@ theorem exercise_6_1_3 :
   letI : Encodable B := Encodable.ofCountable _
   let P (n : ℕ) := Subtype.val '' {x : A | Encodable.encode x ≤ n}
   let Q (n : ℕ) := Subtype.val '' {x : B | Encodable.encode x ≤ n}
-  have fin {Y : Type*} [Encodable Y] (n : ℕ) :
+  have fin {Y : Type} [Encodable Y] (n : ℕ) :
       {y : Y | Encodable.encode y ≤ n}.Finite :=
     (finite_Iic n).preimage Encodable.encode_injective.injOn
   have dis (n : ℕ) : Disjoint (P n) (Q n) := by

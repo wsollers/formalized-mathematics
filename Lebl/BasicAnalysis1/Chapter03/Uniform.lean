@@ -157,7 +157,7 @@ theorem example_3_4_10 : SlopeBound sqrt (Ici 1) (1/2) ∧ ¬ Lip sqrt (Ici 0) :
     obtain ⟨K,p,k⟩ := p141_l24_corrected h
     let t := 1/(K+1)
     have e : 0 < t := by unfold t; positivity
-    have q := k (t^2) (sq_nonneg _) 0 le_rfl
+    have q := k (t^2) (mem_Ici.mpr (sq_nonneg t)) 0 (mem_Ici.mpr le_rfl)
     rw [sqrt_sq e.le,sqrt_zero,sub_zero,sub_zero,abs_of_pos e,abs_of_nonneg (sq_nonneg _)] at q
     have w : t*(K+1) = 1 := one_div_mul_cancel (by positivity)
     nlinarith [congrArg (fun s : ℝ => t*s) w,sq_pos_of_pos e]
@@ -225,7 +225,7 @@ theorem overlap (ha : OrdConnected A) (hb : OrdConnected B) (m : (A ∩ B).Nonem
   · exact (r x hx y hy (lt_min_iff.mp k).2).trans (by linarith)
 theorem p143_l03 : UniformContinuousOn sqrt (Ici 0) ∧ ¬Lip sqrt (Ici 0) := by
   have t := overlap (A := Icc 0 1) (B := Ici 1) ordConnected_Icc ordConnected_Ici
-    ⟨1,⟨zero_le_one,le_rfl⟩,le_rfl⟩ (theorem_3_4_4 continuous_sqrt.continuousOn)
+    ⟨1,⟨zero_le_one,le_rfl⟩,mem_Ici.mpr le_rfl⟩ (theorem_3_4_4 continuous_sqrt.continuousOn)
     (proposition_3_4_8 ⟨_,example_3_4_10.1⟩)
   exact ⟨t.mono (fun x m => (le_total x 1).imp_left fun k => ⟨m,k⟩),example_3_4_10.2⟩
 abbrev UniformButNotLipschitz := p143_l03
@@ -244,7 +244,7 @@ theorem exercise_3_4_5_b :
     Disjoint (Iio (0:ℝ)) (Ici 0) ∧ UniformContinuousOn (fun _ => (1:ℝ)) (Iio (0:ℝ)) ∧
     UniformContinuousOn (fun _ => (0:ℝ)) (Ici (0:ℝ)) ∧
     ¬ContinuousOn (glue (Iio 0) (fun _ => 1) (fun _ => 0)) (Iio 0 ∪ Ici 0) := by
-  refine ⟨Set.disjoint_left.mpr (fun _ l r => not_lt_of_ge r l),
+  refine ⟨Set.disjoint_left.mpr (fun _ l r => not_lt_of_ge (mem_Ici.mp r) (mem_Iio.mp l)),
     uniformContinuous_const.uniformContinuousOn,uniformContinuous_const.uniformContinuousOn,?_⟩
   have eq : glue (Iio 0) (fun _ => 1) (fun _ => 0) = jump := by funext x; simp [glue,jump]
   rw [eq,Iio_union_Ici]

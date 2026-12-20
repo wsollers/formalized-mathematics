@@ -47,8 +47,10 @@ theorem example_6_5_3 : Subvariety {z : Space 2 | z 0 ≠ 0}
     {z : Space 2 | z 0 ≠ 0 ∧ z 1 = Complex.exp (1/z 0)} := by
   refine single_eqn (isOpen_ne_fun (continuous_apply _) continuous_const)
     (fun _ h => h.1) (fun z => z 1 - Complex.exp (1/z 0)) ?_ ?_
-  · exact (by fun_prop : DifferentiableOn ℂ (fun z : Space 2 => z 1) _).sub
-      (((differentiableOn_const 1).div (by fun_prop) fun _ h => h).cexp)
+  · simp only [one_div]
+    apply DifferentiableOn.sub (by fun_prop)
+    apply DifferentiableOn.cexp
+    exact DifferentiableOn.inv (by fun_prop) (fun _ h => h)
   · intro x hx; simp [show x 0 ≠ 0 from hx,sub_eq_zero]
 abbrev EssentialGraph := example_6_5_3
 
@@ -85,8 +87,7 @@ theorem example_6_5_3_maximal {U : Set (Space 2)}
   have c : Continuous L := continuous_pi fun i => by fin_cases i <;> simp [L] <;> fun_prop
   have b : L (z 1) = z := by funext i; fin_cases i; exact e.symm; rfl
   obtain ⟨a,na,ma⟩ := ((eventually_mem_nhdsWithin (s := {z 1}ᶜ) (a := z 1)).and
-    ((c.continuousAt.eventually (h.1.eventually_mem (show L (z 1) ∈ U by rw [b]; exact m)))
-      .filter_mono nhdsWithin_le_nhds)).exists
+    ((c.continuousAt.eventually (h.1.eventually_mem (show L (z 1) ∈ U by rw [b]; exact m))).filter_mono nhdsWithin_le_nhds)).exists
   obtain ⟨w,nw,mw⟩ : ∃ w : ℂ, w ≠ 0 ∧ L w ∈ U := by
     by_cases v : z 1 = 0
     · exact ⟨a,by simpa [v] using na,ma⟩
@@ -107,7 +108,7 @@ theorem example_6_5_3_maximal {U : Set (Space 2)}
   have nz : t ≠ 0 := norm_pos_iff.mp ((inv_pos.mpr hp).trans lt)
   have exp : Complex.exp t = w := by
     rw [show t = Complex.log w + k • (2 * Real.pi * Complex.I : ℂ) by
-      rw [nsmul_eq_mul]; rfl,Complex.exp_add,Complex.exp_nsmul,Complex.exp_two_pi_mul_I,
+      rw [nsmul_eq_mul],Complex.exp_add,Complex.exp_nsmul,Complex.exp_two_pi_mul_I,
       one_pow,mul_one,Complex.exp_log nw]
   refine ⟨![t⁻¹,w],⟨inv_ne_zero nz,?_⟩,(dist_pi_lt_iff hp).mpr ?_⟩
   · change w = Complex.exp (1/t⁻¹)
@@ -138,7 +139,7 @@ theorem p183_l16 :
   have j : (1 : ℂ) ∈ closure (ball 0 1) := by
     rw [closure_ball _ one_ne_zero]; simp [mem_closedBall]
   have k : L 1 ∈ closure X := closure_mono (show L '' ball 0 1 ⊆ X by
-    rintro _ ⟨t,mt,rfl⟩; simpa [X,L,mem_ball] using mt) (c.mem_closure_image j)
+    rintro _ ⟨t,mt,rfl⟩; simpa [X,L,mem_ball] using mt) (mem_closure_image c.continuousAt j)
   have b := (p183_l15 h ⟨trivial,k⟩).2
   simp [L] at b
 abbrev OpenAxisDisc := p183_l16
@@ -148,7 +149,7 @@ theorem exercise_6_5_5 {D : Set H} (u : Chapter00.Domain D)
     {W : Set H} (o : IsOpen W) (a : W.Nonempty) (b : W ⊆ D) (m : MapsTo f W X) :
     MapsTo f D X := by
   let T := interior (f ⁻¹' X)
-  suffices D ⊆ T from fun _ hx => interior_subset (this hx)
+  suffices D ⊆ T from fun _ hx => interior_subset (s := f ⁻¹' X) (this hx)
   obtain ⟨w,hw⟩ := a
   refine u.2.isPreconnected.subset_of_closure_inter_subset isOpen_interior
     ⟨w,b hw,interior_maximal m o hw⟩ ?_
@@ -156,7 +157,7 @@ theorem exercise_6_5_5 {D : Set H} (u : Chapter00.Domain D)
   obtain ⟨V,F,v,y,dF,e⟩ := h.2.2 _ (s i)
   obtain ⟨r,rp,j⟩ := Metric.mem_nhds_iff.mp (inter_mem (u.1.mem_nhds i)
     ((d.continuousOn.continuousAt (u.1.mem_nhds i)).preimage_mem_nhds (v.mem_nhds y)))
-  obtain ⟨z,hz,t⟩ := mem_closure_iff.mp l _ isOpen_ball (mem_ball_self rp)
+  obtain ⟨z,hz,t⟩ := _root_.mem_closure_iff.mp l _ isOpen_ball (mem_ball_self rp)
   apply mem_interior_iff_mem_nhds.mpr
   filter_upwards [ball_mem_nhds x rp] with q hq
   refine (e _ (j hq).2).mpr fun g hg => ?_
@@ -169,7 +170,7 @@ theorem exercise_6_5_5 {D : Set H} (u : Chapter00.Domain D)
 abbrev AnalyticTargetIdentity := @exercise_6_5_5
 
 def p183_l30 (p : E) (X : Set E) : Ideal (O p) where
-  carrier := {a | (X : Germ (𝓝 p) Prop) ≤ p168_l35 a.val}
+  carrier := {a | ((fun x => x ∈ X) : Germ (𝓝 p) Prop) ≤ p168_l35 a.val}
   zero_mem' := show ∀ᶠ x in 𝓝 p, x ∈ X → (0:ℂ) = 0 from Eventually.of_forall fun _ _ => rfl
   add_mem' := by
     intro a b
@@ -192,9 +193,10 @@ lemma mem_van {f : E → ℂ} {d : ∀ᶠ x in 𝓝 p, DifferentiableAt ℂ f x}
 
 theorem p183_l40 (h : X =ᶠ[𝓝 p] Y) : VanishingIdeal p X = VanishingIdeal p Y := by
   ext a
-  change ((X : Germ (𝓝 p) Prop) ≤ p168_l35 a.val) ↔
-    ((Y : Germ (𝓝 p) Prop) ≤ p168_l35 a.val)
-  rw [h.germ_eq]
+  change (((fun x => x ∈ X) : Germ (𝓝 p) Prop) ≤ p168_l35 a.val) ↔
+    (((fun x => x ∈ Y) : Germ (𝓝 p) Prop) ≤ p168_l35 a.val)
+  have e : (fun x => x ∈ X) =ᶠ[𝓝 p] (fun x => x ∈ Y) := h
+  rw [e.germ_eq]
 abbrev VanishingDependsOnSetGerm := @p183_l40
 
 theorem p184_l22 {ι : Type} (f : ι → O p) :
@@ -265,7 +267,7 @@ theorem p184_l32_easy (A : Presentation p J ι) :
   obtain ⟨f,d,rfl⟩ := represent a
   obtain ⟨m,t⟩ := Ideal.mem_radical_iff.mp h
   have v := exercise_6_5_3_inclusion A t
-  change ((PresentedZeros A : Germ (𝓝 p) Prop) ≤
+  change (((fun x => x ∈ PresentedZeros A) : Germ (𝓝 p) Prop) ≤
     p168_l35 (((f : Germ (𝓝 p) ℂ))^m)) at v
   rw [← Germ.coe_pow] at v
   change ∀ᶠ x in 𝓝 p, x ∈ PresentedZeros A → f x ^ m = 0 at v
@@ -298,7 +300,7 @@ theorem example_6_5_4 :
     rintro _ ⟨i,rfl⟩
     exact Ideal.mem_radical_iff.mpr ⟨2,Ideal.subset_span (by fin_cases i <;> simp)⟩
   rw [e]
-  refine ⟨?_,lt_of_le_of_not_ge l ?_,r,rfl⟩
+  refine ⟨?_,lt_of_le_not_ge l ?_,r,rfl⟩
   · ext x
     simp only [mem_setOf_eq,mem_singleton_iff]
     refine ⟨fun h => ?_,fun h => by simp [h,z]⟩

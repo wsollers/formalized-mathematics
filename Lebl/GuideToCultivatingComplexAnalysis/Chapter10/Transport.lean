@@ -111,7 +111,7 @@ lemma Transport.follow {P : ℂ → (ℂ → ℂ) → Prop} (H : Transport U P)
     rw [append,if_neg j.not_ge]
     exact (d _ (y t (right_mem_Icc.mpr j.le))).2
   obtain ⟨F,c,u,v⟩ := r
-  exact ⟨F,⟨by simpa using c,u⟩,v⟩
+  exact ⟨F,⟨by rwa [show Iic (1 : Time) = univ from Set.eq_univ_of_forall (fun x => x.property.2)] at c,u⟩,v⟩
 
 def PrimitiveNear (f : ℂ → ℂ) (p : ℂ) (g : ℂ → ℂ) := ∀ᶠ z in 𝓝 p, HasDerivAt g (f z) z
 

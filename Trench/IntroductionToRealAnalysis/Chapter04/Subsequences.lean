@@ -18,7 +18,7 @@ theorem example_4_2_1 :
     Subsequence reciprocal (fun n => 1/(2*idx n)) ∧
     Subsequence reciprocal (fun n => 1/(2*(n:ℝ)+1)) := by
   refine ⟨⟨evens,evensStrict,?_⟩,⟨odds,oddsStrict,?_⟩⟩ <;>
-    ext n <;> simp [evens,odds,reciprocal,idx] <;> ring_nf
+    ext n <;> simp [evens,odds,reciprocal,idx] <;> field_simp <;> ring
 
 -- @206:35-56 InheritedExtendedLimit
 theorem theorem_4_2_2 {α : Type*} {u : ℕ → α} {F : Filter α}
@@ -56,7 +56,7 @@ theorem exercise_4_2_1 (m : StrictMono φ) (l : ℝ) :
     Lim (flipAmp ∘ φ) l ↔ (l = 1 ∧ ∀ᶠ n in atTop, Even (φ n)) ∨
       (l = -1 ∧ ∀ᶠ n in atTop, Odd (φ n)) := by
   have u : Lim (fun n => 1+1/(φ n:ℝ)) 1 := by
-    simpa using (invN.const_add 1).comp m.tendsto_atTop
+    simpa [Function.comp_def] using! (invN.const_add 1).comp m.tendsto_atTop
   have d (n) : 0 < 1+1/(φ n:ℝ) := by positivity
   constructor
   · intro t
@@ -93,7 +93,7 @@ theorem exercise_4_2_3 : ∃ u : ℕ → ℝ, ∀ k : ℕ, 0 < k → sublimit u 
   have t : Tendsto (Nat.pair k) atTop atTop := tendsto_atTop.mpr fun b =>
     (eventually_ge_atTop b).mono fun n h => h.trans (Nat.right_le_pair k n)
   obtain ⟨φ,m,g⟩ := strictMono_subseq_of_tendsto_atTop t
-  exact ⟨_,g,by simp [Function.comp_def]; exact tendsto_const_nhds⟩
+  exact ⟨_,g,by simp [Function.comp_def]⟩
 -- @210:6-7 InfiniteLimitInheritance
 abbrev exercise_4_2_4 := @theorem_4_2_2
 -- @210:8-10 AlternatingSubsequenceForcesZero
@@ -124,10 +124,10 @@ theorem answer_4_2_8 (u : Lim x a) : sublimit (alternateIndex x) a ∧
     filter_upwards [t.eventually (gt_mem_nhds (lt_add_one b)),
       (idxTop.comp l).eventually (eventually_gt_atTop (b+1))] with n h e
     simp only [Function.comp_def,alternateIndex] at *
-    split <;> first | rfl | linarith
+    split_ifs at h ⊢ <;> first | rfl | linarith
   · intro k
     apply unboundedTop idxTop
-    simpa [Function.comp_def,evens,alternateIndex] using subBound k evens
+    simpa [Function.comp_def,evens,alternateIndex,show ∀ n : ℕ, (2*n+1)/2=n by intro n; omega] using subBound k evens
 -- @210:15-18 NecessityOfBoundForUniqueCluster
 theorem exercise_4_2_8 :
     (bounded x → (∀ b, sublimit x b → b = a) → Lim x a) ∧
@@ -161,7 +161,7 @@ lemma attainedBySequence (e : a ≤ b) (h : ContinuousOn f (Icc a b)) :
 theorem exercise_4_2_10 (e : a ≤ b) (h : ContinuousOn f (Icc a b)) :
     (∃ x ∈ Icc a b, IsMinOn f (Icc a b) x) ∧ ∃ y ∈ Icc a b, IsMaxOn f (Icc a b) y := by
   obtain ⟨x,hx,m⟩ := attainedBySequence e h.neg
-  exact ⟨⟨x,hx,fun z hz => neg_le_neg_iff.mp (m hz)⟩,attainedBySequence e h⟩
+  exact ⟨⟨x,hx,fun z hz => show f x ≤ f z from neg_le_neg_iff.mp (show -f z ≤ -f x from m hz)⟩,attainedBySequence e h⟩
 -- @210:31-32 UniformityByPairedSequences
 theorem exercise_4_2_11 (h : ContinuousOn f (Icc a b)) : UniformContinuousOn f (Icc a b) := by
   by_contra k
@@ -190,8 +190,7 @@ theorem exercise_4_2_13 {S : Set ℝ} (h : S ∈ 𝓝 c) :
   simp_rw [← slope_def_field]
   constructor
   · intro d u m t
-    exact ⟨_,withinSeq.mp (S := S \ {c}) (by rw [k]; exact
-      hasDerivAt_iff_tendsto_slope.mp d.hasDerivAt) u m t⟩
+    exact ⟨_,(withinSeq (S := S \ {c}) (c := c) (f := slope f c)).mp (by rw [k]; exact hasDerivAt_iff_tendsto_slope.mp d.hasDerivAt) u m t⟩
   · intro H
     obtain ⟨l,t,_⟩ := exercise_4_2_12 (f := slope f c) p H
     exact (hasDerivAt_iff_tendsto_slope.mpr (by rw [← k]; exact t :

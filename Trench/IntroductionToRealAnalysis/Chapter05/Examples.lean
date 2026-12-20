@@ -22,7 +22,8 @@ theorem example_5_3_8 :
     have ne : x 0-x 1 ≠ 0 := sub_ne_zero.mpr hx
     have d := ray x (axis i)
     have t := (((d 0).pow 2).add ((d 1).pow 2)).div ((d 0).sub (d 1)) (by simpa using ne)
-    convert t using 1
+    unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+    convert! t using 1
     fin_cases i <;> norm_num [axis,EuclideanSpace.single_apply] <;> field_simp <;> ring
 
 def diagonalExp (a b : ℝ) (x : E 2) := exp (a*x 0^2+b*x 1^2)
@@ -37,13 +38,15 @@ theorem p366_l20 (a b : ℝ) (x : E 2) :
   have r (y : E 2) : rowAt (diagonalExp a b) y (gaussianRow a b y) := by
     intro i
     have s := ray y (axis i)
-    convert ((((s 0).pow 2).const_mul a).add (((s 1).pow 2).const_mul b)).exp using 1
-    fin_cases i <;> norm_num [axis,EuclideanSpace.single_apply,gaussianRow,diagonalExp] <;> ring
+    unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+    convert! ((((s 0).pow 2).const_mul a).add (((s 1).pow 2).const_mul b)).exp using 1
+    fin_cases i <;> norm_num [axis,EuclideanSpace.single_apply,gaussianRow,diagonalExp] <;> ring <;> rfl
   refine ⟨r x,fromRow (g := gaussianRow a b) (Eventually.of_forall r) ?_⟩
   intro i j
   have q : HasDerivAt (fun t : ℝ => diagonalExp a b (x+t • axis j)) (gaussianRow a b x j) 0 :=
     r x j
-  convert ((ray x (axis j) i).const_mul (2*(![a,b] i))).mul q using 1
+  unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+  convert! ((ray x (axis j) i).const_mul (2*(![a,b] i))).mul q using 1
   fin_cases i <;> fin_cases j <;> norm_num [gaussianRow,gaussianMatrix,axis,
     EuclideanSpace.single_apply] <;> ring
 

@@ -92,7 +92,7 @@ private theorem lowBand {n i : ℕ} (h : i < n) (x t : ℝ) :
     have z := Real.one_sub_mul_le_cos (x := π/r) (by positivity)
       (div_le_div_of_nonneg_left Real.pi_pos.le (by norm_num) q)
     rw [show 2/π*(π/r) = 2/r by field_simp [Real.pi_ne_zero]] at z
-    linarith
+    linarith [show 2/r = 2*(1/r) by ring]
   rw [probeResponse,abs_mul,abs_mul,abs_of_nonneg (pow_nonneg b _),e,
     show scale i*r/scale i = r by field_simp,abs_of_pos w]
   refine (mul_le_of_le_one_right (by positivity) (Real.abs_sin_le_one _)).trans
@@ -108,8 +108,9 @@ private theorem isolate (n : ℕ) (x t : ℝ) :
     rw [Finset.mem_range,not_lt] at h
     obtain ⟨k,rfl⟩ := Nat.exists_eq_add_of_le h
     have e : scale (n+1+k)/scale n*π = ((2^k:ℕ):ℝ)*(2*π) := by
-      unfold scale; push_cast; rw [pow_succ _ (n+1+k),pow_add]; field_simp; ring
-    simp [probeResponse,attenuation,e,Real.cos_nat_mul_two_pi]
+      unfold scale; push_cast; rw [pow_succ _ (n+1+k),pow_add]; field_simp
+    unfold probeResponse attenuation
+    rw [e,Real.cos_nat_mul_two_pi]; norm_num
   have b : ∑ i ∈ Finset.range n, (1/8:ℝ)^(n-i) ≤ 1/7 := by
     clear z a
     induction n with
@@ -186,13 +187,13 @@ theorem p205_l117_corrected (m : ℤ) :
     push_cast
     rw [(p164_l28 _).2]
     simp only [neg_mul,mul_comm Complex.I]
-    field_simp [Complex.I_ne_zero]; ring
+    field_simp [Complex.I_ne_zero]
   have e (U : C(Torus,ℂ)) : Integrable U haarAddCircle :=
     U.continuous.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have a : Spectrum (fun x => (dyadicWave x : ℂ)) m = fourierCoeff (⇑F + (-1:ℂ) • ⇑G) m := by
     rw [p194_l25,p200_l05]
-    simp only [eq,Pi.add_apply,Pi.smul_apply,neg_one_smul,sub_eq_add_neg]
-  rw [a,fourierCoeff.add (e F) ((e G).const_smul (-1:ℂ)),Pi.add_apply,fourierCoeff.const_smul,
+    simp only [eq,Pi.add_apply,Pi.smul_apply,neg_one_smul,Pi.neg_apply,sub_eq_add_neg]
+  rw [a,fourierCoeff.add (e F) ((e G).smul (-1:ℂ)),Pi.add_apply,fourierCoeff.const_smul,
     neg_one_smul,← sub_eq_add_neg]
   exact congrArg₂ (· - ·) (project id m) (project Neg.neg m)
 abbrev TwoSidedDyadicCoefficients := p205_l117_corrected -- 205:117-118 Sine amplitudes split into opposite imaginary coefficients supported at the signed powers of two starting with two.
@@ -207,7 +208,9 @@ theorem p205_l117_counterexample :
         (by simpa only [pow_one] using h)
       omega
     rintro rfl; simp
-  have u (k : ℕ) : (2:ℤ) ≠ -2^(k+1) := by have : (0:ℤ) < 2^(k+1) := by positivity; omega
+  have u (k : ℕ) : (2:ℤ) ≠ -2^(k+1) := by
+    have : (0:ℤ) < 2^(k+1) := by positivity
+    omega
   simp_rw [e,if_neg (u _)]
   rw [tsum_zero,sub_zero,tsum_eq_single 0 (fun k hk => if_neg hk),if_pos rfl]
   intro h

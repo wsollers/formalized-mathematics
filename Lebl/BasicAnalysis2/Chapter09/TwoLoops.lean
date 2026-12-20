@@ -33,8 +33,8 @@ theorem p074_l16_counterexample : ∃ β : ℝ → E 2,
     rw [spliceImage A.1.1 B.1.1 e,p073_l35 A,p073_l35 B]
     unfold Trace p072_l12
     rw [← image_union,union_comm,Icc_union_Icc_eq_Icc zero_le_one (by norm_num : (1:ℝ) ≤ 4)]
-  rintro ⟨h,H,E⟩
-  have Z := E (left_mem_Icc.mpr k.1.le)
+  rintro ⟨h,H,eqβ⟩
+  have Z := eqβ (left_mem_Icc.mpr k.1.le)
   have D : h 0 = 0 ∨ h 0 = 4 :=
     (em (Preserves h 0 4)).imp (fun a => ((endpoints H k.1).1 a).1)
       (fun a => ((endpoints H k.1).2 a).2.1)
@@ -100,7 +100,7 @@ private theorem twoSquares {h : ℝ → ℝ} (c : Change h 4 8 0 4) :
     have A := (exercise_9_2_1 c.1)
     rcases em (Preserves h 4 8) with i|i
     · obtain ⟨l,r⟩ := (endpoints c k.1).1 i
-      rw [← l,← r,← A.image_Ioo_of_strictMonoOn c.1.1.le i]
+      rw [← r,← l,← A.image_Ioo_of_strictMonoOn c.1.1.le i]
       exact mem_image_of_mem _ hx
     obtain ⟨u,l,r⟩ := (endpoints c k.1).2 i
     rw [← l,← r,← A.image_Ioo_of_strictAntiOn c.1.1.le u]
@@ -119,7 +119,7 @@ private theorem twoSquares {h : ℝ → ℝ} (c : Change h 4 8 0 4) :
     intro e
     have t := Z x a
     rw [e] at t; simp at t; linarith [Z _ (Y _ b)]
-  refine ⟨S,by norm_num [S],by simp [S],?_⟩
+  refine ⟨S,by norm_num [S,insert_subset_iff],by simp [S],?_⟩
   intro x hx y hy e
   rcases cases' x hx with ⟨a,u⟩|⟨a,u⟩ <;> rcases cases' y hy with ⟨b,v⟩|⟨b,v⟩ <;>
     rw [u,v] at e

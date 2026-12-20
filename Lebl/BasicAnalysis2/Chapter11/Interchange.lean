@@ -20,17 +20,19 @@ theorem areaAdd (p : CRI f a b) (q : CRI g a b) :
   exact ⟨⟨r,s⟩,Complex.ext i j⟩
 
 theorem corollary_11_2_12 (h : ∀ n, CRI (u n) a b)
-    (l : TendstoUniformlyOn (prefix u) f atTop (Icc a b)) :
+    (l : TendstoUniformlyOn («prefix» u) f atTop (Icc a b)) :
     CRI f a b ∧ OrderedSum (fun n => CArea (u n) a b) (CArea f a b) := by
-  have t (k : ℕ) : CRI (prefix u k) a b ∧
-      CArea (prefix u k) a b = ∑ n ∈ Finset.range k, CArea (u n) a b := by
+  have t (k : ℕ) : CRI («prefix» u k) a b ∧
+      CArea («prefix» u k) a b = ∑ n ∈ Finset.range k, CArea (u n) a b := by
     induction k with
     | zero =>
-      simpa [prefix] using continuousArea (f := fun _ => (0 : ℂ)) (h 0).1.1 continuousOn_const
+      unfold «prefix»
+      simpa using continuousArea (f := fun _ => (0 : ℂ)) (h 0).1.1 continuousOn_const
     | succ k ih =>
       have w := areaAdd ih.1 (h k)
       rw [ih.2] at w
-      simpa [prefix,Finset.sum_range_succ,Pi.add_def] using w
+      unfold «prefix» at w ⊢
+      simpa [Finset.sum_range_succ,Pi.add_def] using w
   obtain ⟨r,s⟩ := proposition_11_2_11 (fun n => (t n).1) l
   exact ⟨r,s.congr' (Eventually.of_forall fun n => (t n).2)⟩
 abbrev IntegrateUniformSeries := @corollary_11_2_12 -- 149:6-25 Integrate a uniformly converging series term by term, without rearranging it.
@@ -42,7 +44,7 @@ theorem example_11_2_13 (x : ℝ) :
     ∀ n, area (harmonicMode Real.cos n) 0 x = Real.sin ((n+1 : ℝ)*x)/(n+1 : ℝ)^3 := by
   intro F
   have h := trigMajorant Real.cos Real.abs_cos_le_one
-  have c (n : ℕ) : Continuous (prefix (harmonicMode Real.cos) n) := by unfold prefix harmonicMode; fun_prop
+  have c (n : ℕ) : Continuous («prefix» (harmonicMode Real.cos) n) := by unfold «prefix» harmonicMode; fun_prop
   have d (n : ℕ) : Continuous (harmonicMode Real.cos n) := by unfold harmonicMode; fun_prop
   have A {v : ℝ → ℝ} (cv : Continuous v) : area v 0 x = ∫ t in (0 : ℝ)..x, v t := by
     rcases le_total 0 x with e|e
@@ -55,7 +57,7 @@ theorem example_11_2_13 (x : ℝ) :
     let k : ℝ := n+1
     have p : k ≠ 0 := by unfold k; positivity
     have H (t : ℝ) : HasDerivAt (fun y => Real.sin (k*y)/k^3) (harmonicMode Real.cos n t) t := by
-      convert ((Real.hasDerivAt_sin _).comp t ((hasDerivAt_id' t).const_mul k)).div_const (k^3) using 1
+      convert! ((Real.hasDerivAt_sin _).comp t ((hasDerivAt_id' t).const_mul k)).div_const (k^3) using 1
       change Real.cos (k*t)/k^2 = _
       field_simp
     rw [A (d n),intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t _ => H t)
@@ -65,7 +67,7 @@ theorem example_11_2_13 (x : ℝ) :
   have e : min 0 x ≤ max 0 x := min_le_max
   have S := (theorem_6_2_4 (fun n => lemma_5_2_7 e (c n).continuousOn)
     (h.tendstoUniformlyOn (s := Icc (min 0 x) (max 0 x)))).2
-  have t : Tendsto (fun n => area (prefix (harmonicMode Real.cos) n) 0 x) atTop (𝓝 (area F 0 x)) := by
+  have t : Tendsto (fun n => area («prefix» (harmonicMode Real.cos) n) 0 x) atTop (𝓝 (area F 0 x)) := by
     rcases le_or_gt 0 x with hx|hx
     · simpa [min_eq_left hx,max_eq_right hx] using S
     · simpa [area,hx.le,not_le.mpr hx,min_eq_right hx.le,max_eq_left hx.le] using S.neg
@@ -78,8 +80,8 @@ theorem example_11_2_13 (x : ℝ) :
   refine ⟨lemma_5_2_7 e C.continuousOn,B.hasSum_iff.mpr (tendsto_nhds_unique B.hasSum.tendsto_sum_nat
     (t.congr' (Eventually.of_forall fun N => ?_))),m⟩
   rw [A (c N)]
-  unfold prefix
-  rw [intervalIntegral.integral_finsetSum _ fun n _ => (d n).intervalIntegrable _ _]
+  unfold «prefix»
+  rw [intervalIntegral.integral_finsetSum fun n _ => (d n).intervalIntegrable _ _]
   exact Finset.sum_congr rfl fun n _ => (A (d n)).symm.trans (m n)
 abbrev IntegratedCosineSeries := example_11_2_13 -- 149:26-51 Integrating inverse-square cosines from zero gives inverse-cube sines for either endpoint order.
 

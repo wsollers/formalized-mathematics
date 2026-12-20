@@ -18,10 +18,10 @@ private lemma low (w : E n) {A : Mat n n} (u : IsUnit A) (v : E n)
 
 theorem p395_l41 (h : DifferentiableAt ℝ F a) (x : E n) (d : DifferentiableAt ℝ F x) :
     HasFDerivAt (fun z => F z-act (D F a) z) (act (D F x)-act (D F a)) x ∧
-    HasFDerivAt (fun z => F z-act (D F a) z) 0 a := by
+    HasFDerivAt (fun z => F z-act (D F a) z) (0 : E n →L[ℝ] E m) a := by
   rw [p392_l03 h,p392_l03 d]
   exact ⟨d.hasFDerivAt.sub (fderiv ℝ F a).hasFDerivAt,by
-    simpa using h.hasFDerivAt.sub (fderiv ℝ F a).hasFDerivAt⟩
+    simpa using! h.hasFDerivAt.sub (fderiv ℝ F a).hasFDerivAt⟩
 
 theorem p396_l43_counterexample (x : E n) (A : Mat m n) (F : E n → E m) (ε : ℝ) :
     ¬ ‖F x-F x-act A (x-x)‖ < ε*‖x-x‖ := by simp
@@ -64,7 +64,7 @@ theorem p397_l34 (c : ContDiffAt ℝ 1 F a) (e : 0 < ε) :
     ∃ δ > 0, ∀ x ∈ ball a δ, ∀ y ∈ ball a δ, ∀ i j,
       |D F y i j-D F x i j| < ε := by
   obtain ⟨U,s,o,m⟩ := _root_.mem_nhds_iff.mp (c.eventually (by simp))
-  have t : ContDiffOn ℝ 1 F U := fun _ h => (s h).contDiffWithinAt
+  have t : ContDiffOn ℝ 1 F U := fun z h => (show ContDiffAt ℝ 1 F z from s h).contDiffWithinAt
   have d (i j) : ContinuousAt (fun z => D F z i j) a :=
     (((Lebl.BasicAnalysis2.Chapter08.proposition_8_4_6 o).mp t i j).2).continuousAt
       (o.mem_nhds m)

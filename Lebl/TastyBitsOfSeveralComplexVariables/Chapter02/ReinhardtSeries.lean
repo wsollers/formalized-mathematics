@@ -69,7 +69,7 @@ private lemma series_on_hull {ι : Type*} (h : p025_l06 U) (k : p090_l48 K U)
         have t := dist_triangle (y+v) y z
         rw [show dist (y+v) y = ‖v‖ by rw [dist_eq_norm,add_sub_cancel_left]] at t
         linarith [mem_ball_zero_iff.mp hv,mem_ball.mp hy]))
-      rw [T,norm_mul,norm_mul]
+      unfold T; rw [norm_mul,norm_mul]
       exact mul_le_mul_of_nonneg_left (dominates _ w
         (fun i => (mem_ball_zero_iff.mp (yv i)).le) (m j)) (norm_nonneg _)
   obtain ⟨b,hb,_,bd⟩ := q
@@ -90,7 +90,7 @@ private lemma convergence_hull (h : p025_l06 U) {a : MultiIndex n → ℂ}
     (e : U = p023_l105 a) : p098_l96 U := by
   refine ⟨h.1,fun K k => ⟨hull_bound_norm k,fun x hx => ?_⟩⟩
   have s (z) (hz : z ∈ U) : Summable fun j => ‖a j * p018_l35 z j‖ :=
-    interior_subset (show z ∈ p023_l105 a by rwa [← e])
+    interior_subset (s := {z | Summable fun j => ‖a j * p018_l35 z j‖}) (show z ∈ p023_l105 a by rwa [← e])
   rw [e]
   exact series_on_hull h k hx a id s
 
@@ -118,13 +118,13 @@ theorem exercise_2_6_21 (h : p025_l06 U) :
     obtain ⟨r,hr,s⟩ := corner_box q hw
     have v : ∀ y ∈ definition_1_1_1 0 r, p019_l57 a 0 y (g y) := by
       intro y hy
-      have c : Summable fun j => ‖a j * p018_l35 y j‖ := interior_subset (s (subset_closure hy))
+      have c : Summable fun j => ‖a j * p018_l35 y j‖ := interior_subset (s := {z | Summable fun j => ‖a j * p018_l35 z j‖}) (s (subset_closure hy))
       exact (show Summable (p019_l30 a 0 y) by
         rw [← summable_norm_iff]; simpa [p019_l30] using c).hasSum
     have b := box_open (0 : Space n) r
     exact ((joint b (exercise_1_2_2 v)).differentiableAt (b.mem_nhds hr)).differentiableWithinAt
   exact ⟨a,Subset.antisymm sub (block V q.1 z ⟨hz,sub hz⟩ g dg
-    ((h.1.1.mem_nhds hz : ∀ᶠ y in 𝓝 z, y ∈ U).mono fun y hy => (t y hy).tsum_eq))⟩
+    ((eventually_mem_set.mpr (h.1.1.mem_nhds hz)).mono fun y hy => (t y hy).tsum_eq))⟩
 abbrev SingleSeriesCharacterization := @exercise_2_6_21
 
 lemma weighted_hull (h : p025_l06 U) (k : p090_l48 K U)

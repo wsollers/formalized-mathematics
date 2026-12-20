@@ -14,7 +14,8 @@ private def tone (k j : ℕ) (x : ℝ) :=
 private def chord (k : ℕ) (x : ℝ) := ∑' j, tone k j x
 
 private theorem weightSum (k : ℕ) : Summable (weight k) := by
-  simpa only [weight,pow_mul] using summable_pow_mul_geometric_of_norm_lt_one
+  unfold weight
+  simpa only [pow_mul] using! summable_pow_mul_geometric_of_norm_lt_one
     (2*k) (show ‖(1/2:ℝ)‖ < 1 by norm_num)
 
 private theorem toneBound (k j : ℕ) (x : ℝ) : ‖tone k j x‖ ≤ weight k j := by

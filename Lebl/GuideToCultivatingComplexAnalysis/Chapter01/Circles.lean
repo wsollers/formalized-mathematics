@@ -40,7 +40,7 @@ theorem p024_l22 :
   · rintro _ ⟨z,h,rfl⟩; exact (p024_l23 z).mpr h
   · intro p hp
     obtain ⟨x,rfl⟩ := (exercise_1_4_1 Cayley).2 p
-    cases x with
+    cases x using OnePoint.rec with
     | infty =>
       change Cayley • (∞ : RiemannSphere) ∈ _ at hp
       rw [(p024_l20 0).2, (show Function.Injective finPt from OnePoint.coe_injective).mem_set_image,
@@ -62,7 +62,7 @@ theorem exercise_1_4_6 :
     simp [mul_add, sub_eq_add_neg, add_comm]
   · rw [← k, smul_infty_eq_ite]
     change ratio I (-1) = _
-    simp [ratio]
+    simp [ratio, div_neg]
 abbrev CayleyInverse := exercise_1_4_6
 
 def realAxis : Set RiemannSphere := {p | p.elim True (fun z => z.im = 0)}
@@ -93,7 +93,7 @@ theorem p022_l29 (z : ℂ) :
     Tendsto (fun r : ℝ => z.im - normSq z / (2*r)) atTop (𝓝 z.im) := by
   have h := (tendsto_const_nhds (x := normSq z / 2)).div_atTop
     (tendsto_id : Tendsto (fun r : ℝ => r) atTop atTop)
-  simpa only [div_div, sub_zero] using h.const_sub z.im
+  simpa only [div_div, sub_zero, id_eq] using h.const_sub z.im
 abbrev TangentCircleLimitEquation := p022_l29
 
 theorem exercise_1_4_4 (S : Set RiemannSphere) (h : GeneralizedCircle S) :
@@ -107,7 +107,7 @@ theorem exercise_1_4_4 (S : Set RiemannSphere) (h : GeneralizedCircle S) :
   · refine ⟨Translation (b*I) * Dilation u hu, ?_⟩
     ext p
     rw [mem_setOf, mem_setOf, mul_smul]
-    cases p with
+    cases p using OnePoint.rec with
     | infty => rw [dilateInf, translateInf]; rfl
     | coe z =>
       rw [dilateFin, translateFin]
@@ -119,7 +119,7 @@ theorem exercise_1_4_4 (S : Set RiemannSphere) (h : GeneralizedCircle S) :
       exact (mul_ne_zero (mul_ne_zero two_ne_zero (ofReal_ne_zero.mpr hr.ne')) I_ne_zero) i
     refine ⟨Fractional I (I*(r-c)) (-1) (r+c) h, ?_⟩
     ext p
-    cases p with
+    cases p using OnePoint.rec with
     | infty =>
       rw [mem_setOf, smul_infty_eq_ite]
       change _ ↔ ratio I (-1) ∈ realAxis
@@ -155,7 +155,7 @@ private theorem classify (A B C D : ℝ) (h : 0 < B^2+C^2-4*A*D) :
     have hr : 0 < r := div_pos h (by positivity)
     refine ⟨c,Real.sqrt r,Real.sqrt_pos.mpr hr,?_⟩
     ext p
-    cases p with
+    cases p using OnePoint.rec with
     | infty => simp [ha,finPt]
     | coe z =>
       change A*normSq z + B*z.re + C*z.im + D = 0 ↔ finPt z ∈ _
@@ -190,7 +190,7 @@ theorem p025_l56 (g : LFT) : GeneralizedCircle (preReal g) := by
       A*normSq z + B*z.re + C*z.im + D = 0)} := by
     ext p
     change g • p ∈ realAxis ↔ _
-    cases p with
+    cases p using OnePoint.rec with
     | infty =>
       rw [smul_infty_eq_ite]
       exact ratioReal a c

@@ -20,11 +20,10 @@ abbrev UniquenessOnLargerDomain := @p220_l05
 
 theorem p220_l08 : Holomorphic (fun z : ℂ => 1/z) {0}ᶜ ∧
     ¬ ∃ g, Differentiable ℂ g ∧ EqOn g (fun z : ℂ => 1/z) {0}ᶜ := by
-  refine ⟨fun z hz => differentiableAt_const.div differentiableAt_id hz,?_⟩
+  refine ⟨fun z hz => (differentiableAt_const (1:ℂ)).div differentiableAt_fun_id (show z ≠ 0 from hz),?_⟩
   rintro ⟨g,d,e⟩
   have t : Tendsto (fun z : ℂ => z*g z) (𝓝[≠] 0) (𝓝 0) := by
-    simpa using (continuousAt_id.mul (d 0).continuousAt).continuousWithinAt
-      (s := ({0} : Set ℂ)ᶜ) |>.tendsto
+    simpa [Pi.mul_def] using! ((continuousAt_id.mul (d 0).continuousAt).continuousWithinAt (s := ({0} : Set ℂ)ᶜ)).tendsto
   have k : (fun z : ℂ => z*g z) =ᶠ[𝓝[≠] 0] fun _ => (1:ℂ) := by
     filter_upwards [self_mem_nhdsWithin] with z hz
     simp [e hz,show z ≠ 0 from hz]
@@ -47,7 +46,7 @@ theorem p221_l13 (o : IsOpen U) (c : ContinuousOn f U)
     apply integral_boundary_rect_eq_zero_of_continuousOn_of_differentiableOn f u v (c.mono m)
     intro z hz
     have t : z.im ∈ Ioo u.im v.im := by
-      simpa only [min_eq_left l,max_eq_right l] using hz.2
+      simpa only [min_eq_left l,max_eq_right l] using! hz.2
     exact (d z (m ⟨Ioo_subset_Icc_self hz.1,Ioo_subset_Icc_self hz.2⟩)
       (j.elim (fun h => (t.2.trans_le h).ne) (fun h => (h.trans_lt t.1).ne'))).differentiableWithinAt
   by_cases j : y.im ≤ 0 ∨ 0 ≤ x.im
@@ -58,13 +57,13 @@ theorem p221_l13 (o : IsOpen U) (c : ContinuousOn f U)
     apply S
     exact ⟨hz.1, (uIcc_of_le b.le).symm ▸
       (Icc_subset_Icc_right j.1.le (show z.im ∈ Icc x.im 0 by
-        simpa only [uIcc_of_le j.2.le] using hz.2))⟩) j.2.le (.inl le_rfl)
+        simpa only [uIcc_of_le j.2.le] using! hz.2))⟩) j.2.le (.inl le_rfl)
   have R := side ⟨x.re,0⟩ y (by
     intro z hz
     apply S
     exact ⟨hz.1, (uIcc_of_le b.le).symm ▸
       (Icc_subset_Icc_left j.2.le (show z.im ∈ Icc 0 y.im by
-        simpa only [uIcc_of_le j.1.le] using hz.2))⟩) j.1.le (.inr le_rfl)
+        simpa only [uIcc_of_le j.1.le] using! hz.2))⟩) j.1.le (.inr le_rfl)
   have split (r : ℝ) (hr : r ∈ [[x.re,y.re]]) :
       (∫ t : ℝ in x.im..0, f (r+t*I)) + (∫ t : ℝ in 0..y.im, f (r+t*I)) =
       (∫ t : ℝ in x.im..y.im, f (r+t*I)) := by
@@ -72,7 +71,7 @@ theorem p221_l13 (o : IsOpen U) (c : ContinuousOn f U)
       apply c.comp (by fun_prop)
       intro t ht
       apply S
-      simp [Rectangle,hr,uIcc_of_le b.le,ht]
+      rw [Rectangle,uIcc_of_le b.le]; constructor <;> simp [hr,ht]
     apply intervalIntegral.integral_add_adjacent_intervals
     · apply ContinuousOn.intervalIntegrable
       rw [uIcc_of_le j.2.le]; exact k.mono (Icc_subset_Icc_right j.1.le)
@@ -87,7 +86,7 @@ abbrev HolomorphicAcrossRealSeam := @p221_l13
 theorem p221_l21 {x y z : ℂ} (o : IsOpen U) (c : ContinuousOn f U)
     (d : ∀ z ∈ U, z.im ≠ 0 → DifferentiableAt ℂ f z)
     (h : Triangle x y z ⊆ U) (a : ∀ w ∈ Triangle x y z, 0 ≤ w.im) :
-    (∀ᶠ t in 𝓝[>] (0:ℝ), (∀ w ∈ Triangle x y z, w+t*I ∈ U ∧ 0 < (w+t*I).im) ∧
+    (∀ᶠ (t : ℝ) in 𝓝[>] (0:ℝ), (∀ w ∈ Triangle x y z, w+(t:ℂ)*I ∈ U ∧ 0 < (w+(t:ℂ)*I).im) ∧
       Around (x+t*I) (y+t*I) (z+t*I) f = Around x y z (fun w => f (w+t*I)) ∧
       Around x y z (fun w => f (w+t*I)) = 0) ∧
     TendstoUniformlyOn (fun (t : ℝ) w => f (w+t*I)) f (𝓝[>] 0) (Triangle x y z) ∧
@@ -102,12 +101,13 @@ theorem p221_l21 {x y z : ℂ} (o : IsOpen U) (c : ContinuousOn f U)
     closedBall_subset_cthickening hw r (mem_closedBall.mpr ((distShift w t p).trans_le q.le))
   refine ⟨?_,?_,theorem_3_2_9 o (p221_l13 o c d) h⟩
   · filter_upwards [Ioo_mem_nhdsGT l] with t ht
-    have M (w) (hw : w ∈ Triangle x y z) : w+t*I ∈ U ∧ 0 < (w+t*I).im :=
+    have M (w) (hw : w ∈ Triangle x y z) : w+(t:ℂ)*I ∈ U ∧ 0 < (w+(t:ℂ)*I).im :=
       ⟨m (A t ht.1 ht.2 w hw),by simpa using add_pos_of_nonneg_of_pos (a _ hw) ht.1⟩
     have S (u v : ℂ) : side (u+t*I) (v+t*I) f = side u v (fun w => f (w+t*I)) := by
       unfold side Line definition_3_1_3
       apply intervalIntegral.integral_congr
       intro s _
+      dsimp only
       rw [(edgeD _ _ _).deriv,(edgeD _ _ _).deriv]
       congr 1
       · congr 1; unfold Edge definition_3_1_12; ring

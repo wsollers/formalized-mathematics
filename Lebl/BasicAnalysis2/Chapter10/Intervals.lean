@@ -69,14 +69,18 @@ private lemma scalarSum (f : ℝ → ℝ) (A : Set ℝ → ℝ) (p : Part u v)
     have l₂ : segmentBox y z ⊆ segmentBox a b := fun _ ht =>
       segmentMem.mpr (Icc_subset_Icc (l.trans p.le) h (segmentMem.mp ht))
     have s : segmentBox x z = segmentBox x y ∪ segmentBox y z := by
-      ext t
-      simp only [mem_union,segmentMem,mem_Icc]
-      have := p.le
-      have := q.le
-      grind
+      ext1 t
+      rw [mem_union,segmentMem,segmentMem,segmentMem]; simp only [mem_Icc]
+      constructor
+      · rintro ⟨a,b⟩; rcases le_total (t 0) y with c|c
+        · exact Or.inl ⟨a,c⟩
+        exact Or.inr ⟨c,b⟩
+      rintro (⟨a,b⟩|⟨a,b⟩)
+      · exact ⟨a,b.trans q.le⟩
+      exact ⟨p.le.trans a,b⟩
     have u : AEDisjoint volume (segmentBox x y) (segmentBox y z) :=
       measure_mono_null (fun _ ht => le_antisymm (segmentMem.mp ht.1).2 (segmentMem.mp ht.2).1)
-        (Measure.pi_hyperplane (fun _ : Fin 1 => volume) 0 y)
+        (Measure.pi_hyperplane (fun _ : Fin 1 => (volume : Measure ℝ)) 0 y)
     rw [s,setIntegral_union₀ u measurableSet_Icc.nullMeasurableSet (J.mono_set l₁) (J.mono_set l₂)]
     rw [Part.join_knots] at m
     exact congrArg₂ (· + ·) (ih l (q.le.trans h) (fun _ k => m _ (.inl k)) (fun i => (w i).1))

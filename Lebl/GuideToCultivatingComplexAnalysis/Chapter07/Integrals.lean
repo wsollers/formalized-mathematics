@@ -5,7 +5,8 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter07
 open Set Metric Filter Complex InnerProductSpace MeasureTheory Chapter02 Chapter03
-open Real (circleAverage π)
+open Real (circleAverage)
+open scoped Real
 open scoped Topology Interval ComplexConjugate
 variable {U : Set ℂ} {u : ℂ → ℝ} {f : ℂ → ℂ} {s t : ℝ}
 
@@ -14,10 +15,10 @@ theorem exercise_7_2_9 (k : ContinuousOn f (closedBall 0 1)) (d : Holomorphic f 
     f z = τ⁻¹ * (∮ w in C(0,1), ((w+z)/(w-z))*((f w).re : ℂ)/w) + I*(f 0).im := by
   let D := ball (0:ℂ) 1
   let G := schwarz 0 1 (re ∘ f)
-  have c := k.re.mono (sphere_subset_closedBall (x := (0:ℂ)) (ε := (1:ℝ)))
+  have c := (Complex.continuous_re.comp_continuousOn k).mono (sphere_subset_closedBall (x := (0:ℂ)) (ε := (1:ℝ)))
   obtain ⟨g,e⟩ := schwarzData one_pos c
   have v : EqOn (re ∘ G) (re ∘ f) D := fun _ hw =>
-    (e hw).trans (p175_l04 (p166_l60 isOpen_ball d).1 k.re (ball_subset_closedBall hw))
+    (e hw).trans (p175_l04 (p166_l60 isOpen_ball d).1 (Complex.continuous_re.comp_continuousOn k) (ball_subset_closedBall hw))
   obtain ⟨a,A⟩ := exercise_2_1_5 isOpen_ball (convex_ball (0:ℂ) 1).isPreconnected
     (f := fun w => (f w-G w)/I) (fun w hw => ((d w hw).sub (g w hw)).div_const _)
     (fun w hw => by
@@ -51,10 +52,10 @@ lemma massWitness (h : Harmonic u (closedBall 0 1)) (e : u 0 = 0)
   let v := fun z => max (u z) 0
   have a := exercise_7_2_14 one_pos h e
   have k : ContinuousOn v (sphere 0 1) :=
-    (h.contDiffOn.continuousOn.mono sphere_subset_closedBall).max continuousOn_const
+    (h.contDiffOn.continuousOn.mono sphere_subset_closedBall).sup continuousOn_const
   have q : circleAverage v 0 1 = 1 := by
     rw [symmetricAverage,smul_eq_mul,inv_mul_eq_iff_eq_mul₀ Real.two_pi_pos.ne']
-    unfold v; linarith
+    unfold v; rw [m] at a; linarith
   by_contra! n
   have b (z) (hz : z ∈ sphere (0:ℂ) 1) : v z < 1 := by
     rw [← abs_one (α := ℝ),← image_circleMap_Ioc] at hz
@@ -84,9 +85,9 @@ theorem exercise_7_2_16 {F : ℂ → ℝ → ℝ} (o : IsOpen U)
     (d : ∀ t ∈ Icc (0:ℝ) 1, Harmonic (fun z => F z t) U) :
     Harmonic (fun z => ∫ t in (0:ℝ)..1, F z t) U := by
   let G := fun (z : U) (t : ℝ) => F z (projIcc 0 1 zero_le_one t)
-  have K : Continuous (Function.uncurry G) := k.comp_continuous
+  have K : Continuous (Function.uncurry G) := k.comp_continuous (f := fun x : U × ℝ => ((x.1:ℂ),(projIcc 0 1 zero_le_one x.2:ℝ)))
     ((continuous_subtype_val.comp continuous_fst).prodMk
-      (continuous_subtype_val.comp (continuous_projIcc.comp continuous_snd)))
+      (continuous_subtype_val.comp ((continuous_projIcc (h := zero_le_one)).comp continuous_snd)))
     (fun x => ⟨x.1.property,(projIcc 0 1 zero_le_one x.2).property⟩)
   have c : ContinuousOn (fun z => ∫ t in (0:ℝ)..1, F z t) U := by
     rw [continuousOn_iff_continuous_restrict]
@@ -109,7 +110,8 @@ theorem exercise_7_2_16 {F : ℂ → ℝ → ℝ} (o : IsOpen U)
     rw [uIoc_of_le Real.two_pi_pos.le,uIoc_of_le zero_le_one]
     exact (j.integrableOn_compact (isCompact_Icc.prod isCompact_Icc)).mono_set
       (prod_mono Ioc_subset_Icc_self Ioc_subset_Icc_self)
-  rw [Real.circleAverage_def,smul_eq_mul,intervalIntegral_intervalIntegral_swap T,
+  dsimp only
+  erw [Real.circleAverage_def,smul_eq_mul,intervalIntegral_intervalIntegral_swap T,
     ← intervalIntegral.integral_const_mul]
   apply intervalIntegral.integral_congr
   rw [uIcc_of_le zero_le_one]
@@ -126,7 +128,7 @@ theorem exercise_7_2_21_a (a : 0 < t) (b : t < s) :
   have j : 0 < r := half_pos d
   have S (x : ℝ) (hx : x ∈ Icc (-t) t) : ball (x:ℂ) (2*r) ⊆ box s := by
     intro z hz
-    have e : ‖z-x‖ < min (s-t) 1 := by simpa [r,mem_ball,dist_eq_norm] using hz
+    have e : ‖z-x‖ < min (s-t) 1 := by rwa [mem_ball,dist_eq_norm,show 2*r = min (s-t) 1 by unfold r; ring] at hz
     have m := abs_lt.mp ((abs_re_le_norm _).trans_lt (lt_min_iff.mp e).1)
     simp only [sub_re,ofReal_re] at m
     exact ⟨abs_lt.mpr ⟨by linarith [hx.1],by linarith [hx.2]⟩,
@@ -135,7 +137,7 @@ theorem exercise_7_2_21_a (a : 0 < t) (b : t < s) :
   have L (n : ℕ) (x y : ℝ) (hx : x ∈ Icc (-t) t) (hy : y ∈ Icc (-t) t)
       (l : |x-y| < n*r) : u x ≤ 3^n*u y := by
     induction n generalizing x with
-    | zero => simp at l
+    | zero => simp at l; exact absurd l (not_lt.mpr (abs_nonneg _))
     | succ n ih =>
       by_cases small : |x-y| < r
       · have k := (p181_l25 j (S y hy) (z := x) (by simpa [mem_ball,dist_eq_norm,

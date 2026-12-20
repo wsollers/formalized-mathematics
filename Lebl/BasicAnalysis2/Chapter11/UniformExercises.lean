@@ -27,11 +27,11 @@ theorem p152_l04 : Dense nodes := by
     filter_upwards [eventually_ge_atTop m] with n hn
     obtain ⟨i,rfl⟩ := Nat.exists_eq_add_of_le hn
     convert Real.cos_int_mul_two_pi (2^i*k) using 2
-    push_cast; rw [pow_add]; field_simp; ring
+    push_cast; rw [pow_add]; field_simp <;> ring
 abbrev DenseDyadicPhases := p152_l04 -- 152:4-9 Integer multiples of dyadically divided full turns approximate every real point.
 
 private theorem rippleD (n : ℕ) (x : ℝ) : HasDerivAt (ripple n) (Real.cos (2^n*x)) x := by
-  convert ((Real.hasDerivAt_sin _).comp x ((hasDerivAt_id' x).const_mul (2^n))).div_const (2^n) using 1
+  convert! ((Real.hasDerivAt_sin _).comp x ((hasDerivAt_id' x).const_mul (2^n))).div_const (2^n) using 1
   field_simp
 private theorem rippleBound (n : ℕ) (x : ℝ) : ‖ripple n x‖ ≤ (1/2 : ℝ)^n := by
   rw [ripple,Real.norm_eq_abs,abs_div,abs_of_pos (by positivity : (0 : ℝ) < 2^n),div_pow,one_pow]
@@ -50,24 +50,24 @@ abbrev VanishingRipples := exercise_11_2_4_a -- 152:3-6 Uniform decay with deriv
 
 theorem exercise_11_2_4_b :
     let u := fun n => ripple (n+1)
-    ∃ f, TendstoUniformly (prefix u) f atTop ∧ Continuous f ∧ Dense nodes ∧
-      ∀ x ∈ nodes, ¬ ∃ l, Tendsto (fun n => deriv (prefix u n) x) atTop (𝓝 l) := by
+    ∃ f, TendstoUniformly («prefix» u) f atTop ∧ Continuous f ∧ Dense nodes ∧
+      ∀ x ∈ nodes, ¬ ∃ l, Tendsto (fun n => deriv («prefix» u n) x) atTop (𝓝 l) := by
   intro u
   have t := tendstoUniformly_tsum_nat ((summable_nat_add_iff 1).mpr
     (summable_geometric_of_lt_one (by norm_num : (0 : ℝ) ≤ 1/2) (by norm_num)))
     (f := u) (fun n => rippleBound (n+1))
-  refine ⟨_,t,corollary_11_2_8 (F := prefix u) (fun n => by unfold prefix u ripple; fun_prop) t,
+  refine ⟨_,t,corollary_11_2_8 (F := «prefix» u) (fun n => by unfold «prefix» u ripple; fun_prop) t,
     p152_l04,?_⟩
   rintro x hx ⟨l,h⟩
   have q := (h.comp (tendsto_add_atTop_nat 1)).sub h
-  have e (n : ℕ) : deriv (prefix u (n+1)) x - deriv (prefix u n) x = deriv (u n) x := by
-    have w : prefix u (n+1) = prefix u n + u n := by funext; simp [prefix,Finset.sum_range_succ]
-    rw [w,deriv_add (by unfold prefix u ripple; fun_prop) (rippleD _ _).differentiableAt,
+  have e (n : ℕ) : deriv («prefix» u (n+1)) x - deriv («prefix» u n) x = deriv (u n) x := by
+    have w : «prefix» u (n+1) = «prefix» u n + u n := by funext; simp [«prefix»,Finset.sum_range_succ]
+    rw [w,deriv_add (by unfold «prefix» u ripple; fun_prop) (rippleD _ _).differentiableAt,
       add_sub_cancel_left]
   have r := tendsto_nhds_unique (q.congr' (Eventually.of_forall e))
     ((exercise_11_2_4_a.2.2 x hx).comp (tendsto_add_atTop_nat 1))
   simp at r
-abbrev DenseDerivativeDivergence := exercise_11_2_4_b -- 152:7-9 The sum starting at frequency two is continuous, but the prefix derivatives diverge on the dense set.
+abbrev DenseDerivativeDivergence := exercise_11_2_4_b -- 152:7-9 The sum starting at frequency two is continuous, but the «prefix» derivatives diverge on the dense set.
 
 abbrev Jet (a b : ℝ) := C(Icc a b,ℂ) × C(Icc a b,ℂ)
 def jetSize {a b : ℝ} (j : Jet a b) := ‖j.1‖+‖j.2‖
@@ -93,7 +93,7 @@ private theorem falling : StrictAnti band := by
   intro i j e; unfold band
   exact one_div_lt_one_div_of_lt (by positivity) (by exact_mod_cast Nat.succ_lt_succ e)
 
-theorem exercise_11_2_8 : (∃ f, TendstoUniformlyOn (prefix stepBand) f atTop (Icc 0 1)) ∧
+theorem exercise_11_2_8 : (∃ f, TendstoUniformlyOn («prefix» stepBand) f atTop (Icc 0 1)) ∧
     ¬ Summable (fun n => ⨆ x : Icc (0 : ℝ) 1, |stepBand n x|) := by
   have nz (n : ℕ) : 0 < band n := by unfold band; positivity
   have disj {i j : ℕ} {x : ℝ} (h : stepBand i x ≠ 0) (k : stepBand j x ≠ 0) : i = j := by
@@ -102,9 +102,9 @@ theorem exercise_11_2_8 : (∃ f, TendstoUniformlyOn (prefix stepBand) f atTop (
     exact le_antisymm (not_lt.mp fun e => (a.2.trans_le (falling.antitone e)).not_ge b.1.le)
       (not_lt.mp fun e => (b.2.trans_le (falling.antitone e)).not_ge a.1.le)
   have B (n : ℕ) (x : ℝ) : |stepBand n x| ≤ band n := by
-    unfold stepBand; split <;> simp [(nz n).le]
+    unfold stepBand; split <;> simp [abs_of_pos (nz n),(nz n).le]
   constructor
-  · suffices ∃ f, TendstoUniformly (prefix stepBand) f atTop from
+  · suffices ∃ f, TendstoUniformly («prefix» stepBand) f atTop from
       this.imp fun _ h => h.tendstoUniformlyOn
     apply (proposition_11_2_3 _).2 inferInstance
     rw [Metric.uniformCauchySeqOn_iff]
@@ -114,8 +114,8 @@ theorem exercise_11_2_8 : (∃ f, TendstoUniformlyOn (prefix stepBand) f atTop (
     refine ⟨N,fun n hn m hm x _ => ?_⟩
     by_cases h : ∃ i, stepBand i x ≠ 0
     · obtain ⟨i,hi⟩ := h
-      have v (l : ℕ) : prefix stepBand l x = if i < l then stepBand i x else 0 := by
-        unfold prefix
+      have v (l : ℕ) : «prefix» stepBand l x = if i < l then stepBand i x else 0 := by
+        unfold «prefix»
         split
         · rename_i e
           exact Finset.sum_eq_single_of_mem i (Finset.mem_range.mpr e)
@@ -129,13 +129,13 @@ theorem exercise_11_2_8 : (∃ f, TendstoUniformlyOn (prefix stepBand) f atTop (
       · exact (B i x).trans_lt (t i (by omega))
       · exact (B i x).trans_lt (t i (by omega))
       · exact he
-    · push_neg at h; simpa [prefix,h] using he
+    · push_neg at h; simpa [«prefix»,h] using he
   · have v (n : ℕ) : (⨆ x : Icc (0 : ℝ) 1, |stepBand n x|) = band n := by
       obtain ⟨t,l,r⟩ := exists_between (falling (Nat.lt_succ_self n))
       have y : t ∈ Icc (0 : ℝ) 1 := ⟨((nz _).trans l).le,
         r.le.trans ((falling.antitone (Nat.zero_le n)).trans (by norm_num [band]))⟩
-      apply le_antisymm (ciSup_le fun x => B n x)
-      simpa [stepBand,l,r,(nz n).le] using
+      apply le_antisymm (ciSup_le fun x : Icc (0 : ℝ) 1 => B n x)
+      simpa [stepBand,l,r,abs_of_pos (nz n)] using
         (le_ciSup (f := fun x : Icc (0 : ℝ) 1 => |stepBand n x|)
           ⟨band n,forall_mem_range.mpr fun x => B n x⟩ ⟨t,y⟩)
     simp_rw [v]
@@ -145,8 +145,8 @@ abbrev DisjointHarmonicBands := exercise_11_2_8 -- 152:17-31 The disjoint open b
 
 theorem exercise_11_2_9 (u : ℕ → ℝ → ℝ) (f : ℝ → ℝ)
     (m : ∀ n, MonotoneOn (u n) (Icc 0 1))
-    (t : ∀ x ∈ Icc (0 : ℝ) 1, Tendsto (fun n => prefix u n x) atTop (𝓝 (f x))) :
-    TendstoUniformlyOn (prefix u) f atTop (Icc 0 1) := by
+    (t : ∀ x ∈ Icc (0 : ℝ) 1, Tendsto (fun n => «prefix» u n x) atTop (𝓝 (f x))) :
+    TendstoUniformlyOn («prefix» u) f atTop (Icc 0 1) := by
   apply UniformCauchySeqOn.tendstoUniformlyOn_of_tendsto _ t
   rw [Metric.uniformCauchySeqOn_iff]
   intro ε he
@@ -158,7 +158,7 @@ theorem exercise_11_2_9 (u : ℕ → ℝ → ℝ) (f : ℝ → ℝ)
   · rw [dist_comm]; exact this j hj i hi (le_of_not_ge e)
   have l := a i (by omega) j (by omega)
   have r := b i (by omega) j (by omega)
-  simp only [prefix,Real.dist_eq,← Finset.sum_Ico_eq_sub _ e,abs_lt] at l r ⊢
+  simp only [«prefix»,Real.dist_eq,← Finset.sum_Ico_eq_sub _ e,abs_lt] at l r ⊢
   exact ⟨l.1.trans_le (Finset.sum_le_sum fun n _ => m n (left_mem_Icc.mpr zero_le_one) hx hx.1),
     lt_of_le_of_lt (Finset.sum_le_sum fun n _ => m n hx (right_mem_Icc.mpr zero_le_one) hx.2) r.2⟩
 abbrev MonotoneTermsEndpointTest := exercise_11_2_9 -- 152:32-35 Ordered tail sums range between their endpoint values, even for signed terms.
@@ -168,7 +168,7 @@ theorem exercise_11_2_10 (x : ℝ) (h : 0 < x) :
     DifferentiableAt ℝ (fun t => Real.exp (-t)*(1-Real.exp (-t))⁻¹) x := by
   have k : Real.exp (-x) < 1 := Real.exp_lt_one_iff.mpr (by linarith)
   refine ⟨?_,by fun_prop (disch := exact sub_ne_zero.mpr k.ne')⟩
-  convert (hasSum_geometric_of_lt_one (Real.exp_pos _).le k).mul_left (Real.exp (-x)) using 1
+  convert! (hasSum_geometric_of_lt_one (Real.exp_pos _).le k).mul_left (Real.exp (-x)) using 1
   funext n; rw [← Real.exp_nat_mul,← Real.exp_add]; ring_nf
 abbrev ExponentialTail := exercise_11_2_10 -- 152:36-41 A geometric sum represents a differentiable function on the positive half-line.
 

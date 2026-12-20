@@ -3,7 +3,7 @@ import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.Triangles
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter03
 open Complex Filter Set Metric MeasureTheory Chapter02
-open Real (π)
+open scoped Real
 open scoped ComplexConjugate Topology
 variable {U V : Set ℂ} {x y z p : ℂ} {f : ℂ → ℂ}
 
@@ -24,11 +24,12 @@ theorem splitSide (c : ContinuousOn f (segment ℝ x z)) (h : y ∈ segment ℝ 
     rw [← q,← intervalIntegral.integral_smul]
     apply intervalIntegral.integral_congr
     intro u _
+    dsimp only
     rw [(edgeD _ _ u).deriv]
     have E : Edge (Edge x z s) (Edge x z t) u = Edge x z ((t-s)*u+s) := by
       unfold Edge definition_3_1_12; push_cast; ring
     dsimp [F]
-    rw [E]; unfold Edge definition_3_1_12; rw [real_smul]; push_cast; ring
+    rw [E]; unfold Edge definition_3_1_12; push_cast; ring
   have e₀ : Edge x z 0 = x := by simp [Edge,definition_3_1_12]
   have e₁ : Edge x z 1 = z := by simp [Edge,definition_3_1_12]
   have q := A 0 b
@@ -81,15 +82,17 @@ theorem proposition_3_2_11 (hu : IsOpen U) (s : StarLike U)
     exact (ContinuousLinearMap.smulRightL ℂ ℂ ℂ 1).continuous.continuousAt.comp
       (k.continuousAt (hu.mem_nhds hw))
   have D := HasFDerivAt.curveIntegral_segment_source' cw
-  apply HasFDerivAt.hasDerivAt
+  suffices H : HasFDerivAt (fun w => side p w f) (ω z) z by simpa [ω] using H.hasDerivAt
   apply (D.const_add (side p z f)).congr_of_eventuallyEq
   filter_upwards [nearTriangle hu h hz] with w hw
   rw [curveIntegral_segment,← p067_l31 k t hw]
   congr 1
   apply intervalIntegral.integral_congr
   intro u _
+  dsimp only
   rw [(edgeD _ _ u).deriv]
   simp [ω,AffineMap.lineMap_apply,Edge,definition_3_1_12,real_smul,mul_comm]
+  left; congr 1; ring
 abbrev StarPrimitiveCriterion := @proposition_3_2_11
 
 theorem corollary_3_2_12 (hu : IsOpen U) (s : StarLike U) (d : DifferentiableOn ℂ f U) :
@@ -122,7 +125,7 @@ theorem exercise_3_2_17 {a b : ℝ} {γ : ℝ → ℂ} (h : ClosedPath γ a b)
     refine ⟨-1,by simp [V],?_⟩
     intro y hy u v hu hv e
     change -(u • (-1:ℂ) + v • y) ∈ slitPlane
-    simpa [neg_add,neg_smul,smul_neg] using starConvex_one_slitPlane
+    simpa [neg_add,neg_smul,smul_neg,add_comm] using starConvex_one_slitPlane
       (show -y ∈ slitPlane from hy) hu hv e
   have k := d.mono (show V ⊆ {0}ᶜ from fun z hz => neg_ne_zero.mp (slitPlane_ne_zero hz))
   obtain ⟨F,D⟩ := corollary_3_2_12 o st k
@@ -154,9 +157,10 @@ theorem exercise_3_2_19 (u : IsOpen U) (v : IsOpen V) (s : StarLike U) (t : Star
   obtain ⟨G,k⟩ := corollary_3_2_12 v t (d.mono subset_union_right)
   obtain ⟨C,w⟩ := proposition_3_2_2 ⟨u.inter v,e⟩ (f := f)
     (F := F) (g := G) (fun z hz => h z hz.1) (fun z hz => k z hz.2)
+  classical
   refine exactCycle a (u.union v) ⟨fun z => if z ∈ U then F z else G z + C, ?_⟩
   rintro z (hz|hz)
-  · exact (h z hz).congr_of_eventuallyEq ((u.mem_nhds hz).mono fun _ hx => if_pos hx)
+  · exact (h z hz).congr_of_eventuallyEq ((Filter.eventually_mem_set.mpr (u.mem_nhds hz)).mono fun _ hx => if_pos hx)
   · apply ((k z hz).add_const C).congr_of_eventuallyEq
     filter_upwards [v.mem_nhds hz] with x hx
     split
@@ -180,7 +184,7 @@ theorem remark_3_2_14 (hu : IsOpen U) (s : StarLike U) {E : Type*}
   obtain ⟨p,hp,h⟩ := s
   refine ⟨fun z => curveIntegral ω (.segment p z),fun z hz => ?_⟩
   have D := HasFDerivAt.curveIntegral_segment_source' (ω := ω)
-    (a := z) ((hu.mem_nhds hz).mono fun w hw => (k.differentiableAt (hu.mem_nhds hw)).continuousAt)
+    (a := z) ((Filter.eventually_mem_set.mpr (hu.mem_nhds hz)).mono fun w hw => (k.differentiableAt (hu.mem_nhds hw)).continuousAt)
   apply (D.const_add (curveIntegral ω (.segment p z))).congr_of_eventuallyEq
   filter_upwards [nearTriangle hu h hz] with w hw
   exact ((p063_l07 p z w).1.1.curveIntegral_segment_add_eq_of_hasFDerivWithinAt_symmetric
@@ -206,7 +210,9 @@ theorem exercise_3_2_21 (hu : IsOpen U) (s : StarLike U) (d : Holomorphic f U) :
   refine ⟨F,fun z hz => ?_⟩
   have e : HasFDerivAt F (L (f z)) z := by
     rw [hasFDerivAt_iff_isLittleO]
-    exact (hasFDerivAt_iff_isLittleO.mp (k z hz))
+    have W := k z hz
+    rw [hasFDerivAt_iff_isLittleO] at W
+    exact W
   simpa [L] using e.hasDerivAt
 abbrev PotentialProofOfPrimitive := @exercise_3_2_21
 
@@ -241,8 +247,7 @@ theorem exercise_3_3_16 (hu : IsOpen U) (k : ContinuousOn f U)
       simpa only [Rectangle,uIcc_comm y.im x.im] using s)
     rw [wedgeIntegral_add_wedgeIntegral_eq] at t ⊢
     dsimp only at t
-    rw [intervalIntegral.integral_symm x.im y.im,
-      intervalIntegral.integral_symm x.im y.im,smul_neg,smul_neg]
+    simp only [intervalIntegral.integral_symm x.im y.im,smul_neg] at t
     linear_combination -t
   apply allRectangles hu k
   intro x y s

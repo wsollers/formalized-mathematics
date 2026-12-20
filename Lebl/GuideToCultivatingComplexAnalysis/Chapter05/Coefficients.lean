@@ -83,7 +83,7 @@ lemma regularCoeff (a : AnalyticAt ℂ g p) (j : ℕ) : coeff g p j = taylor g p
   have d : Holomorphic g (ball p R) := fun z hz => (show AnalyticAt ℂ g z from b hz).differentiableAt
   rw [momentStable h (fun z hz => d z hz.1) (half_pos h) (half_lt_self h),
     (theorem_3_3_1 ((p027_l15 isOpen_ball).mp d)).2 _ (half_pos h) (half_lt_self h)]
-  simp [moment,← Nat.cast_add_one]
+  unfold moment; rw [← Nat.cast_add_one]; simp only [zpow_natCast]
 
 lemma regularNegative (a : AnalyticAt ℂ g p) (j : ℕ) : coeff g p (-(j:ℤ)-1) = 0 := by
   obtain ⟨R,h,b⟩ := Metric.mem_nhds_iff.mp a.eventually_analyticAt
@@ -116,7 +116,7 @@ theorem p128_l19 (h : 0 < R) (l : Laurent c p f (ball p R \ {p})) :
     obtain ⟨u,hu,b⟩ := a
     have D : DifferentiableOn ℂ G (ball p (s/2)) := by
       exact Complex.differentiableOn_tsum_of_summable_norm hu
-        (fun n => by unfold posPart; fun_prop) isOpen_ball
+        (fun n => by unfold Chapter04.posPart; fun_prop) isOpen_ball
         (fun n z hz => b n z (ball_subset_closedBall hz))
     exact D.analyticAt (ball_mem_nhds p (half_pos v))
   refine ⟨G,d,?_⟩
@@ -141,7 +141,7 @@ theorem proposition_5_2_5_i (d : Isolated f p) :
   obtain ⟨R,h,D⟩ := discOfIso d
   have b := p128_l19 h (coefficientSeries h D)
   have z (j : ℕ) := n (-(j:ℤ)-1) (by omega)
-  simpa [PrincipalPart,definition_5_2_6,negPart,z] using b
+  simpa [PrincipalPart,definition_5_2_6,Chapter04.negPart,z] using b
 abbrev RemovableLaurentCriterion := @proposition_5_2_5_i
 
 lemma truncateIff (d : Isolated f p) (k : ℕ) :

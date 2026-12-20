@@ -11,8 +11,7 @@ variable {U V : Set ℂ} {f g : ℂ → ℂ} {p w : ℂ} {r : ℝ}
 theorem exercise_5_6_1_hint (a : AnalyticAt ℂ f p) (h : deriv f p ≠ 0) :
     SimpleZero (fun z => f z-f p) p := by
   have v : AnalyticAt ℂ (fun z => f z-f p) p := a.sub analyticAt_const
-  exact ⟨one_pos,v,by simpa using v.analyticOrderAt_eq_one_of_zero_deriv_ne_zero
-    (sub_self _) (by simpa only [deriv_sub_const] using h)⟩
+  exact ⟨one_pos,v,by simpa using v.analyticOrderAt_eq_one_of_zero_deriv_ne_zero (sub_self _) (by simpa only [deriv_sub_const] using h)⟩
 abbrev RegularPointSimpleFiber := @exercise_5_6_1_hint
 
 theorem p146_l23 :
@@ -20,7 +19,7 @@ theorem p146_l23 :
     Function.Injective f ∧ deriv f 0 = 0 ∧
       ∀ g : ℝ → ℝ, Function.LeftInverse g f → ¬DifferentiableAt ℝ g 0 := by
   intro F
-  have H : HasDerivAt F 0 0 := by simpa [F] using (hasDerivAt_id' (0:ℝ)).pow 3
+  have H : HasDerivAt F 0 0 := by simpa [F,Pi.pow_def] using (hasDerivAt_id' (0:ℝ)).pow 3
   refine ⟨(show Odd 3 by decide).pow_injective,H.deriv,fun G j h => ?_⟩
   have e : G ∘ F = id := funext j
   have t : DifferentiableAt ℝ G (F 0) := by simpa [F] using h
@@ -40,7 +39,7 @@ theorem exercise_5_6_1_a (o : IsOpen U) (d : Holomorphic f U) (hp : p ∈ U)
   · intro x hx y hy e
     by_contra j
     have H : dslope f x y ≠ 0 := m (show (x,y) ∈ S ×ˢ T from ⟨hx.2.1,hy.2.2⟩)
-    simp [dslope_of_ne f j.symm,slope_def_field,e] at H
+    simp [dslope_of_ne f (Ne.symm j),slope_def_field,e] at H
   intro z hz
   have H : dslope f z z ≠ 0 := m (show (z,z) ∈ S ×ˢ T from hz.2)
   simpa [dslope_same] using H
@@ -84,7 +83,7 @@ lemma collisions {k : ℕ} (h : 1 < k) (H : V ∈ 𝓝 (0:ℂ)) :
   let ζ := exp (2*Real.pi*I/k)
   have A : IsPrimitiveRoot ζ k := Complex.isPrimitiveRoot_exp k (by omega)
   have t : Tendsto (fun x => ζ*x) (𝓝 (0:ℂ)) (𝓝 0) := by
-    simpa using (continuous_const.mul continuous_id' : Continuous (fun x : ℂ => ζ*x)).tendsto 0
+    simpa using! (continuous_const.mul continuous_id' : Continuous (fun x : ℂ => ζ*x)).tendsto 0
   obtain ⟨x,⟨hx,y⟩,j⟩ := ((((eventually_mem_set.mpr H).and (t.eventually
     (eventually_mem_set.mpr H))).filter_mono (nhdsWithin_le_nhds : 𝓝[≠] (0:ℂ) ≤ 𝓝 0)).and
       (eventually_mem_set.mpr self_mem_nhdsWithin)).exists
@@ -152,9 +151,11 @@ theorem exercise_5_6_2 (o : IsOpen U) (d : Holomorphic f U) (s : closedBall (0:�
   have E := p137_l06 o a n (withoutPoles o D) (goodTrace o D (by rwa [roundTrace]))
   rw [roundAlong,t] at E
   have l : count (fun z => f z-f x) (ball 0 1) = 1 := by
-    apply Int.cast_injective (R := ℂ)
+    apply Int.cast_injective (α := ℂ)
     rw [← E,Int.cast_one]
-    simpa [ld,deriv_sub_const,h x hx] using inv_mul_cancel₀ tau_ne
+    unfold ld
+    simp only [deriv_sub_const]
+    rw [h x hx,inv_mul_cancel₀ tau_ne]
   exact (countOne o one_pos s D b l).unique ⟨hx,sub_self _⟩ ⟨hy,sub_eq_zero.mpr e.symm⟩
 abbrev IntegralCriterionForUnivalence := @exercise_5_6_2
 

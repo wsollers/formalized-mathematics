@@ -52,8 +52,7 @@ theorem example_7_1_3 (k : s.Finite) : Small s :=
   small_iff.mpr ⟨k.isBounded,by rw [k.isClosed.closure_eq]; exact k.countable.measure_zero _⟩
 
 theorem exercise_7_1_14_a (p : Small s) (q : Small t) : Small (s ∪ t) :=
-  small_iff.mpr ⟨p.data.1.union q.data.1,by rw [closure_union]
-                                        exact measure_union_null p.data.2 q.data.2⟩
+  small_iff.mpr ⟨p.data.1.union q.data.1,by rw [closure_union]; exact measure_union_null p.data.2 q.data.2⟩
 
 theorem exercise_7_1_14_b (p : Small s) (k : t ⊆ s) : Small t :=
   fun ε e => by
@@ -78,7 +77,7 @@ theorem exercise_7_1_15 (h : p447_l09 a b) : Small (Icc a b) := by
   refine small_iff.mpr ⟨isCompact_Icc.isBounded,?_⟩
   rw [isClosed_Icc.closure_eq]
   exact measure_mono_null (fun x hx => (hx.2 i).antisymm (e.ge.trans (hx.1 i)))
-    (Measure.pi_hyperplane (fun _ => volume) i (b i))
+    (Measure.pi_hyperplane (fun _ => (volume : Measure ℝ)) i (b i))
 
 theorem exercise_7_1_13 :
     let E := range fun x : Fin 2 → ℤ => fun i => (x i : ℝ)
@@ -94,7 +93,7 @@ theorem exercise_7_1_13 :
 theorem theorem_7_1_16 (c : IsCompact s) (h : Limited s f) (z : Small t)
     (k : ContinuousOn f (s \ t)) : Riemann s f :=
   exercise_10_4_5_a c h isClosed_closure z.data.2
-    (k.mono (sdiff_subset_sdiff_left subset_closure))
+    (k.mono (fun _ h => ⟨h.1,fun m => h.2 (subset_closure m)⟩))
 
 theorem example_7_1_6 :
     Riemann (Icc (0 : X (Fin 2)) 1) (fun x => if x 0 < x 1 then x 0+x 1 else 5) := by
@@ -104,21 +103,21 @@ theorem example_7_1_6 :
     have b : 0 ≤ x 1 := hx.1 1
     have c : x 0 ≤ 1 := hx.2 0
     have d : x 1 ≤ 1 := hx.2 1
-    split <;> rw [abs_le] <;> constructor <;> linarith
+    dsimp only; split <;> rw [abs_le] <;> constructor <;> linarith
   filter_upwards [avoids (graphNull id continuous_id)] with x hx _
   have ne : x 1 ≠ x 0 := hx
   apply ContinuousAt.continuousWithinAt
   rcases ne.lt_or_gt with l|l
   · apply (continuousAt_const (y := (5 : ℝ))).congr
-    filter_upwards [(isOpen_lt (continuous_apply 1) (continuous_apply 0)).mem_nhds l]
+    filter_upwards [(isOpen_lt (continuous_apply (A := fun _ : Fin 2 => ℝ) 1) (continuous_apply (A := fun _ : Fin 2 => ℝ) 0)).mem_nhds l]
       with y hy using (if_neg (not_lt_of_ge (le_of_lt hy))).symm
   apply (show ContinuousAt (fun y : X (Fin 2) => y 0+y 1) x by fun_prop).congr
-  filter_upwards [(isOpen_lt (continuous_apply 0) (continuous_apply 1)).mem_nhds l]
+  filter_upwards [(isOpen_lt (continuous_apply (A := fun _ : Fin 2 => ℝ) 0) (continuous_apply (A := fun _ : Fin 2 => ℝ) 1)).mem_nhds l]
     with y hy using (if_pos hy).symm
 
 abbrev definition_7_1_17 := @OnRegion
 abbrev p462_l31 := @RegionInt
-abbrev definition_7_1_18 := @Content
+abbrev definition_7_1_18 := @Lebl.BasicAnalysis2.Chapter10.Content
 
 theorem theorem_7_1_19 (b : IsBounded s) (h : Limited s f) (z : Small t)
     (k : ContinuousOn f (s \ t)) (v : Small (frontier s)) : OnRegion s f := by
@@ -150,12 +149,12 @@ theorem theorem_7_1_21 {n : ℕ} {S : Set (X (Fin n))} (v : definition_7_1_20 S)
   let take := fun (y : X (Fin n)) (j : Fin m) => y (Fin.castLE hm.le j)
   have inv (x) : take (pad x) = x := by ext j; simp [take,pad]
   have z : volume (pad '' D) = 0 := by
-    apply measure_mono_null _ (Measure.pi_hyperplane (fun _ => volume) (⟨m,hm⟩ : Fin n) 0)
+    apply measure_mono_null _ (Measure.pi_hyperplane (fun _ => (volume : Measure ℝ)) (⟨m,hm⟩ : Fin n) 0)
     rintro _ ⟨x,_,rfl⟩; simp [pad]
   have diff : DifferentiableOn ℝ (G ∘ take) (pad '' D) := by
     rintro _ ⟨x,hx,rfl⟩
     have k : DifferentiableAt ℝ G (take (pad x)) := by
-      rw [inv]; exact (h x hx).differentiableAt le_rfl
+      rw [inv]; exact (h x hx).differentiableAt one_ne_zero
     exact (k.comp _ (show DifferentiableAt ℝ take (pad x) by unfold take; fun_prop)).differentiableWithinAt
   apply measure_mono_null _ (addHaar_image_eq_zero_of_differentiableOn_of_addHaar_eq_zero volume diff z)
   rintro _ ⟨x,hx,rfl⟩; exact ⟨pad x,mem_image_of_mem _ hx,by simp [inv]⟩

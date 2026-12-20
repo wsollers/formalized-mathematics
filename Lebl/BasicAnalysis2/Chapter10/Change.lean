@@ -91,7 +91,7 @@ lemma regularPull (hs : MeasurableSet s) (d : ∀ x ∈ s, HasFDerivWithinAt g (
   apply (ae_restrict_iff' hs).mp
   filter_upwards [b,ae_restrict_mem hs] with x hx u
   have p : w x ≠ 0 := ENNReal.ofReal_ne_zero_iff.mpr (abs_pos.mpr (z x u))
-  exact (hx p (mem_image_of_mem g u)).comp x (c x u) (mapsTo_image g s)
+  exact (hx p (mem_image_of_mem g u)).comp (c x u) (mapsTo_image g s)
 
 lemma pull (j : Jordan s) (hs : MeasurableSet s) (y : Jordan (g '' s))
     (d : ∀ x ∈ s, HasFDerivWithinAt g (fderiv ℝ g x) s x) (i : InjOn g s)

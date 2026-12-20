@@ -26,9 +26,9 @@ theorem exercise_3_1_13_a {U : Set ℂ} (h : PathIn γ a b U)
         ⟨(hx.trans xy).le,yt.trans_le u⟩ (w.trans e.symm))⟩
     exact ⟨x,⟨hx,xt⟩,w⟩
   let A := fun t => (conj (v x)*v t).re
-  have ca : ContinuousOn A (Icc a c) := (continuousOn_const.mul k).re
+  have ca : ContinuousOn A (Icc a c) := continuous_re.comp_continuousOn (continuousOn_const.mul k)
   have m : 0 < A x := by
-    simp [A,Complex.conj_mul',sq_pos_of_ne_zero (norm_ne_zero_iff.mpr (N x (Ioo_subset_Icc_self hx)))]
+    simp only [A,Complex.conj_mul',← Complex.ofReal_pow,Complex.ofReal_re,sq_pos_of_ne_zero (norm_ne_zero_iff.mpr (N x (Ioo_subset_Icc_self hx)))]
   let W := Ioo a c ∩ {t | 0 < A t}
   have o : IsOpen W := isOpen_iff_mem_nhds.mpr fun t ht => inter_mem (isOpen_Ioo.mem_nhds ht.1)
     ((ca.continuousAt (Icc_mem_nhds ht.1.1 ht.1.2)).eventually (lt_mem_nhds ht.2))
@@ -92,7 +92,6 @@ theorem remark_3_1_11 :
   simp only [Track.run,Along,p058_l90,List.map_cons,List.map_nil,List.sum_cons,
     List.sum_nil,add_zero,Int.cast_one,one_mul,t,L] at v
   simp [v] at i
-  exact tau_ne i.symm
 abbrev HolomorphicTestsInsufficient := remark_3_1_11
 
 theorem p076_l17 :

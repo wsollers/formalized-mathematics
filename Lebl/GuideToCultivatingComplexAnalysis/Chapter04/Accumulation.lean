@@ -11,7 +11,8 @@ def levels := insert 1 (range level)
 def layers := ball (0:ℂ) 3 \ ((fun z : ℂ => ‖z‖) ⁻¹' levels)
 
 lemma levelLimit : Tendsto level atTop (𝓝 1) := by
-  simpa [level] using (tendsto_const_nhds (x := (1:ℝ))).add
+  unfold level
+  simpa using (tendsto_const_nhds (x := (1:ℝ))).add
     (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
 
 lemma levelDecreases : StrictAnti level := by
@@ -50,18 +51,19 @@ lemma layersClosure : closure layers = closedBall (0:ℂ) 3 := by
       unfold f
       rw [norm_smul,Real.norm_of_nonneg (div_nonneg
         (le_of_lt (show 0 < t from r)) p.le),div_mul_cancel₀ _ p.ne']
-    exact ⟨f t,u,v,by simpa only [mem_preimage,q] using b⟩
+    exact ⟨f t,u,v,by simpa only [mem_preimage,q,mem_compl_iff] using b⟩
   exact subset_closure ⟨hz,j⟩
 
 lemma layersBoundary : frontier layers = ⋃ r ∈ insert 3 levels, sphere (0:ℂ) r := by
   rw [frontier,layersOpen.interior_eq,layersClosure]
   ext z
-  simp only [layers,mem_sdiff,mem_closedBall,mem_ball,dist_zero_right,mem_preimage,
+  simp only [layers,Set.mem_sdiff,mem_closedBall,mem_ball,dist_zero_right,mem_preimage,
     mem_iUnion,mem_sphere,exists_prop,exists_eq_right,mem_insert_iff]
   constructor
   · rintro ⟨h,k⟩
-    exact h.eq_or_lt.imp_right fun e => by_contra fun n => k ⟨e,n⟩
-  rintro (e|e)
+    exact ⟨_,h.eq_or_lt.imp_right (fun e => by_contra fun n => k ⟨e,n⟩),rfl⟩
+  rintro ⟨i,hi,rfl⟩
+  rcases hi with e|e
   · simp [e]
   exact ⟨(levelBounds e).2.le,fun j => j.2 e⟩
 
@@ -77,7 +79,7 @@ lemma layersComponents {W : Set ℂ} (h : W ∈ 𝓝 (1:ℂ)) :
   let S := W \ frontier layers
   let x := fun n => (u n:ℂ)
   have d (n) : ‖x n‖ = u n := by simp [x,abs_of_pos (p n)]
-  have T : Tendsto x atTop (𝓝 1) := by simpa [x] using continuous_ofReal.continuousAt.tendsto.comp t
+  have T : Tendsto x atTop (𝓝 1) := by simpa [x] using! continuous_ofReal.continuousAt.tendsto.comp t
   obtain ⟨N,H⟩ := eventually_atTop.1 (T.eventually h)
   have X (n) (a : N ≤ n) : x n ∈ S := by
     refine ⟨H n a,?_⟩
@@ -86,7 +88,7 @@ lemma layersComponents {W : Set ℂ} (h : W ∈ 𝓝 (1:ℂ)) :
     obtain ⟨r,c,y⟩ := mem_iUnion₂.mp b
     have e : u n = r := by simpa [mem_sphere,d] using y
     rcases c with rfl|c
-    · exact ((s n).2.trans (levelBounds (mem_insert_of_mem
+    · exact ((s n).2.trans (levelBounds (mem_insert_of_mem 1
         (mem_range_self n) : level n ∈ levels)).2).ne e
     exact m n (e.symm ▸ c)
   have sep (n j) (a : N ≤ n) (b : N ≤ j) (l : n < j) :
@@ -101,7 +103,7 @@ lemma layersComponents {W : Set ℂ} (h : W ∈ 𝓝 (1:ℂ)) :
       (mem_connectedComponentIn (X j b)) y continuous_norm.continuousOn w
     apply (connectedComponentIn_subset _ _ hz).2
     rw [layersBoundary]
-    exact mem_iUnion₂.mpr ⟨level (n+1),mem_insert_of_mem (mem_insert_of_mem
+    exact mem_iUnion₂.mpr ⟨level (n+1),mem_insert_of_mem 3 (mem_insert_of_mem 1
       (mem_range_self _)),by simpa [mem_sphere] using q⟩
   apply Set.Infinite.mono (s := range (fun n : ℕ => connectedComponentIn S (x (N+n))))
   · rintro _ ⟨n,rfl⟩; exact mem_image_of_mem _ (X _ (by omega))
@@ -120,11 +122,11 @@ theorem exercise_4_7_4 : IsOpen layers ∧ IsBounded layers ∧
     ∀ W ∈ 𝓝 (1:ℂ),
       (connectedComponentIn (W \ frontier layers) '' (W \ frontier layers)).Infinite := by
   have x : (1:ℂ) ∈ frontier layers :=
-    layersBoundary.symm ▸ mem_iUnion₂.mpr ⟨1,mem_insert_of_mem (mem_insert _ _),by simp [mem_sphere]⟩
+    layersBoundary.symm ▸ mem_iUnion₂.mpr ⟨1,mem_insert_of_mem 3 (mem_insert _ _),by simp [mem_sphere]⟩
   refine ⟨layersOpen,isBounded_ball.subset sdiff_subset,?_,?_,?_,layersBoundary,x,?_,
     fun _ => layersComponents⟩
   · exact (infinite_range_of_injective levelDecreases.injective).mono
-      fun _ h => mem_insert_of_mem (mem_insert_of_mem h)
+      fun _ h => mem_insert_of_mem 3 (mem_insert_of_mem 1 h)
   · rintro r (rfl|e)
     · exact circleJordan (by norm_num)
     exact circleJordan (zero_lt_one.trans_le (levelBounds e).1)

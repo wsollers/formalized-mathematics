@@ -66,11 +66,13 @@ theorem exercise_2_5_16_c_linear (p : π/4 < x) (q : x < 5*π/16) :
   have r : √2/2 = 1/√2 := by field_simp; nlinarith [sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]
   rw [cos_pi_div_four,r] at c
   rw [expansionStep,(cosFour y).2.2.2.1] at e
-  norm_num [p108_l19,jet,deriv_cos,cos_pi_div_four,sin_pi_div_four,r,Nat.factorial] at e
-  have t : cos x-1/√2*(1-(x-π/4)) = -(cos y*(x-π/4)^2/2) := by linarith
+  norm_num [p108_l19,jet,Real.deriv_cos,cos_pi_div_four,sin_pi_div_four,r,Nat.factorial] at e
+  have t : cos x-1/√2*(1-(x-π/4)) = -(cos y*(x-π/4)^2/2) := by rw [one_div]; linarith
   rw [t,abs_neg,abs_of_nonneg (by positivity : 0 ≤ cos y*(x-π/4)^2/2)]
   calc
-    _ ≤ (1/√2)*(π/16)^2/2 := by have : 0 ≤ x-π/4 := by linarith; gcongr; linarith
+    _ ≤ (1/√2)*(π/16)^2/2 := by
+      have : 0 ≤ x-π/4 := by linarith
+      gcongr <;> linarith
     _ = _ := by ring
 
 -- @120:35-42 LogarithmCubicError
@@ -92,7 +94,7 @@ theorem exercise_2_5_16_d (p : |x-1| < 1/64) :
     field_simp at e ⊢; linarith
   rw [t,abs_neg,abs_div,abs_pow,abs_of_pos (by positivity : 0 < 4*y^4)]
   calc
-    _ ≤ (1/64)^4/(4*(63/64)^4) := by gcongr
+    _ ≤ (1/64:ℝ)^4/(4*(63/64)^4) := by gcongr
     _ = _ := by norm_num
 
 -- @121:14-22 FreeEndpointInvalidatesBothCentralEstimates
@@ -151,7 +153,7 @@ theorem stencilDeriv (n : ℕ) (p : 0 < h)
     have r := ih (x := x+h) (fun y hy => d y ⟨by linarith [hy.1],by linarith [hy.2]⟩)
     unfold p120_l59 at *
     rw [Function.iterate_succ_apply',Function.iterate_succ_apply']
-    simpa only [mul_one,Function.comp_def,fwdDiff] using
+    simpa only [mul_one,Function.comp_def,fwdDiff] using!
       (r.comp x ((hasDerivAt_id' x).add_const h)).fun_sub l
 
 theorem stencilMean (n : ℕ) (p : 0 < h)

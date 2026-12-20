@@ -59,7 +59,7 @@ private lemma bend_grid (n : ℕ) (k : ℤ) :
     have e (z : ℝ) : 3 * (z / 3 ^ (n + 1)) = z / 3 ^ n := by rw [pow_succ]; ring
     rw [e, e]
     have t := mul_le_mul_of_nonneg_left ih (show (0 : ℝ) ≤ 1 / 2 by norm_num)
-    rw [← e stepSize] at t
+    nth_rw 2 [← e stepSize] at t
     rw [pow_succ (1 / 2 : ℝ) (n + 1)]
     linarith
 
@@ -115,7 +115,7 @@ theorem p072_l21_nowhere (x : ℝ) : ¬ DifferentiableAt ℝ fullWave x := by
     exact add_le_add hk le_rfl
   have hlow := local_bend_bound (x := x) (r := B / 3 ^ n) hc.le (fun z hz => by
     have hm : z ∈ Metric.ball x δ := by rw [Metric.mem_ball, Real.dist_eq]; exact hz.trans_lt hr
-    simpa only [Real.norm_eq_abs] using hball hm) hnear
+    simpa only [Set.mem_setOf_eq, Real.norm_eq_abs] using hball hm) hnear
   have hup := bend_grid n k
   have h : (1 / 2 : ℝ) ^ (n + 1) ≤ 4 * C * (B / 3 ^ n) := by
     linarith [sq_nonneg (stepSize / 3 ^ n)]

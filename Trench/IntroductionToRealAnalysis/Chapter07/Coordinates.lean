@@ -16,8 +16,7 @@ lemma plainJac {n : ℕ} {g : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ 
   have v : HasFDerivAt (plain g) A.toLin'.toContinuousLinearMap x := by
     have w := e.toContinuousLinearMap.hasFDerivAt.comp x
       (p.comp x e.symm.toContinuousLinearMap.hasFDerivAt)
-    convert w using 1
-    ext u i; rfl
+    convert! w using 1 <;> ext u i <;> rfl
   rw [Jac,p134_l65,v.fderiv,Chapter06.J,Chapter06.p394_l40,Chapter06.valueOfDerivative p]
   exact LinearMap.det_toLin' A
 
@@ -58,7 +57,7 @@ theorem p517_l70 {s : Set (X (Fin 3))} (c : IsCompact s) (j : Jordan s)
   have a : (s.indicator fun x => f (p517_l34 x)*|Jac p517_l34 x|) =
       s.indicator (fun x => f (p517_l34 x)*((x 0)^2*cos (x 2))) := by
     ext x; by_cases h : x ∈ s
-    · simp [h,p517_l48,abs_of_nonneg (mul_nonneg (sq_nonneg (x 0)) (cos_nonneg_of_mem_Icc (p x h).2))]
+    · simp only [indicator_of_mem h,p517_l48,abs_of_nonneg (mul_nonneg (sq_nonneg (x 0)) (cos_nonneg_of_mem_Icc (p x h).2))]
     simp [h]
   exact ⟨r,by simpa only [OnRegion,definition_10_5_4,a] using w,
     by simpa only [RegionInt,p125_l03,a] using e⟩
@@ -132,17 +131,19 @@ lemma annulusIntegral {a b : ℝ} (ha : 0 ≤ a) (hb : a ≤ b) {f : Plane → �
   obtain ⟨r,w,e⟩ := p515_l31 isCompact_Icc j i (fun x hx => ha.trans (hx.1 0)) m h
   exact ⟨r,e.trans (regionBridge j w)⟩
 
-theorem p512_l27 : Jordan (ballOne (Fin 2)) ∧ Content (ballOne (Fin 2)) = π := by
+theorem p512_l27 : Jordan (ballOne (Fin 2)) ∧ Lebl.BasicAnalysis2.Chapter10.Content (ballOne (Fin 2)) = π := by
   have v := annulusIntegral le_rfl (show (0:ℝ) ≤ 1 from zero_le_one)
     (f := fun _ => 1) continuousOn_const
   have w : annulus 0 1 = ballOne (Fin 2) := by
-    ext x; simp [annulus,radiusSq,ballOne,Fin.sum_univ_two,add_nonneg (sq_nonneg _) (sq_nonneg _)]
+    ext x; simp [annulus,radiusSq,ballOne,Fin.sum_univ_two]; intro; positivity
   rw [w] at v
   refine ⟨v.1,v.2.trans ?_⟩
   have h := pairIntegral 0 1 0 (2*π) id (fun _ => 1)
-  simp only [id_eq,mul_one,setIntegral_const,smul_eq_mul,Real.volume_real_Icc_of_le two_pi_pos.le,
-    integral_Icc_eq_integral_Ioc,← intervalIntegral.integral_of_le zero_le_one,integral_id] at h
-  simp only [one_mul]; rw [h]; ring
+  simp only [id_eq,mul_one] at h
+  simp only [one_mul]; refine h.trans ?_
+  simp only [setIntegral_const,smul_eq_mul,Real.volume_real_Icc_of_le two_pi_pos.le,
+    integral_Icc_eq_integral_Ioc,← intervalIntegral.integral_of_le zero_le_one,integral_id]
+  ring
 
 theorem example_7_3_2 :
     let f := fun x : Plane => (x 0)^2+x 1
@@ -163,7 +164,7 @@ theorem example_7_3_2 :
       ← intervalIntegral.integral_of_le two_pi_pos.le,integral_pow,integral_sin,integral_cos_sq,
       cos_two_pi,sin_two_pi,cos_zero,sin_zero]
     norm_num; ring
-  all_goals apply ContinuousOn.integrableOn_compact _ isCompact_Icc; fun_prop
+  all_goals apply ContinuousOn.integrableOn_compact isCompact_Icc; fun_prop
 
 abbrev PolarCoordinates := @p515_l23 -- 515:22-30
 abbrev LatitudeCoordinates := @p517_l34 -- 517:32-47

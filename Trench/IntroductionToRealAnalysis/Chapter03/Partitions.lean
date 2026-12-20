@@ -8,7 +8,7 @@ open Lebl.BasicAnalysis1.Chapter05 Set Filter
 open scoped Topology
 variable {a b c d m M u v ε : ℝ} {f g : ℝ → ℝ}
 
-abbrev p123_l07 := Part
+abbrev p123_l07 := Lebl.BasicAnalysis1.Chapter05.Part
 abbrev IntervalPartition := p123_l07 -- 123:7-17
 
 def p123_l17 : {a b : ℝ} → Part a b → ℝ

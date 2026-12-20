@@ -15,7 +15,7 @@ theorem example_6_3_4 : Solves squareLaw (Iio 1) univ 0 1 pole ∧
   have s : Solves squareLaw (Iio 1) univ 0 1 pole := by
     refine ⟨fun _ _ => trivial,by simp [pole],fun x hx => ?_⟩
     apply HasDerivAt.hasDerivWithinAt
-    convert (hasDerivAt_const x (1:ℝ)).div ((hasDerivAt_id' x).const_sub 1)
+    convert! (hasDerivAt_const x (1:ℝ)).div ((hasDerivAt_id' x).const_sub 1)
       (sub_pos.mpr hx).ne' using 1
     simp [along,squareLaw,pole,div_pow]
   have w {h : ℝ} (p : 0 ≤ h) {f : ℝ → ℝ} (k : Solves squareLaw (win 0 h) univ 0 1 f) :
@@ -27,7 +27,7 @@ theorem example_6_3_4 : Solves squareLaw (Iio 1) univ 0 1 pole ∧
       simpa [G,linLaw,along] using (hasDerivAt_const x (0:ℝ)).hasDerivWithinAt (s := win 0 h)
     have a : Solves G (win 0 h) univ 0 0 u := by
       refine ⟨fun _ _ => trivial,by simp [u,k.2.1],fun x hx => ?_⟩
-      convert ((((hasDerivAt_id' x).const_sub 1).hasDerivWithinAt.mul (k.2.2 x hx)).sub_const 1)
+      convert! ((((hasDerivAt_id' x).const_sub 1).hasDerivWithinAt.mul (k.2.2 x hx)).sub_const 1)
         using 1
       simp [G,u,linLaw,squareLaw,along]; ring
     have t := (exercise_6_3_6 ordConnected_Icc (winCenter 0 p)
@@ -47,6 +47,7 @@ abbrev QuadraticSolutionMaximalTime := example_6_3_4
 theorem p250_l69 : ¬Chapter03.Lip (fun y => y^2) univ := by
   rintro ⟨K,w⟩
   have h := w (|K|+1) trivial 0 trivial
+  dsimp only at h
   rw [zero_pow (by decide : 2 ≠ 0),sub_zero,sub_zero,abs_of_nonneg (sq_nonneg _),
     abs_of_pos (by positivity : 0 < |K|+1)] at h
   nlinarith [mul_lt_mul_of_pos_right ((le_abs_self K).trans_lt (lt_add_one _))
@@ -59,8 +60,8 @@ theorem p251_l11 : Tendsto pole (𝓝[<] 1) atTop ∧
     refine tendsto_nhdsWithin_iff.mpr ⟨?_,?_⟩
     · simpa using (tendsto_id.mono_left (nhdsWithin_le_nhds :
         𝓝[<] (1:ℝ) ≤ 𝓝 1)).const_sub 1
-    filter_upwards [self_mem_nhdsWithin] with x hx using sub_pos.mpr hx
-  refine ⟨by simpa [pole,one_div,Function.comp_def] using tendsto_inv_nhdsGT_zero.comp v,
+    filter_upwards [self_mem_nhdsWithin] with x hx using mem_Ioi.mpr (sub_pos.mpr (mem_Iio.mp hx))
+  refine ⟨by unfold pole; simpa [one_div,Function.comp_def] using tendsto_inv_nhdsGT_zero.comp v,
     fun y r L p w => ?_⟩
   have j := w (y+r) ⟨by linarith,le_rfl⟩ y (winCenter _ p.le)
   rw [add_sub_cancel_left,abs_of_pos p] at j

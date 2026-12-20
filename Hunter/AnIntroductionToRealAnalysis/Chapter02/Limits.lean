@@ -21,7 +21,7 @@ lemma eventually_approach {P : ℝ → Prop} :
       ∃ δ > 0, ∀ x ∈ A, 0 < |x - c| → |x - c| < δ → P x := by
   change {x | P x} ∈ 𝓝[A \ {c}] c ↔ _
   rw [Metric.mem_nhdsWithin_iff]
-  simp only [subset_def, mem_inter_iff, Metric.mem_ball, Real.dist_eq, mem_sdiff,
+  simp only [subset_def, mem_inter_iff, Metric.mem_ball, Real.dist_eq, Set.mem_sdiff,
     mem_singleton_iff, mem_setOf_eq, abs_pos, sub_ne_zero]
   constructor
   · rintro ⟨δ, hd, h⟩
@@ -129,7 +129,7 @@ theorem p016_l08_corrected (c : ℝ) (U : Set ℝ) :
       · exact Or.inl e
       · exact Or.inr (hx e)
     · ext x
-      simp only [mem_sdiff, mem_insert_iff, mem_singleton_iff]
+      simp only [Set.mem_sdiff, mem_insert_iff, mem_singleton_iff]
       by_cases e : x = c <;> simp [e, hn]
   · rintro ⟨V, hV, rfl⟩
     refine ⟨?_, fun h => h.2 (mem_singleton c)⟩

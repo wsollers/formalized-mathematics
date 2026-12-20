@@ -63,6 +63,7 @@ theorem p278_l03 (x y : ℝ) :
     extendedDist ⊥ x = |1+chart x| ∧ extendedDist ⊤ ⊥ = 2 := by
   simp [extendedDist,mark,show -1-chart x = -(1+chart x) by ring]
   <;> norm_num
+  rw [show -chart x + -1 = -(1+chart x) by ring,abs_neg]
 abbrev ExtendedDistanceCases := p278_l03 -- 278:3-30 Finite, mixed, and opposite-infinity cases of the signed compression distance.
 
 theorem exercise_7_3_10_a : definition_7_1_1 extendedDist := by
@@ -109,7 +110,16 @@ abbrev rowMax {n} (x y : Rows n) := dist x y
 theorem p278_l52 {n : ℕ} [NeZero n] (x y : Rows n) :
     IsGreatest (range (fun i => |x i-y i|)) (rowMax x y) := by
   have e : rowMax x y = ⨆ i, |x i-y i| := by
-    simpa only [Real.dist_eq] using PiLp.dist_eq_iSup (WithLp.toLp ∞ x) (WithLp.toLp ∞ y)
+    have b := (finite_range (fun i => |x i-y i|)).bddAbove
+    apply le_antisymm
+    · apply (dist_pi_le_iff ((abs_nonneg _).trans (le_ciSup b (Classical.arbitrary (Fin n))))).mpr
+      intro i
+      rw [Real.dist_eq]
+      exact le_ciSup b i
+    apply ciSup_le
+    intro i
+    rw [← Real.dist_eq]
+    exact (dist_pi_le_iff dist_nonneg).mp le_rfl i
   rw [e]
   exact (finite_range _).isClosed.isGreatest_csSup (range_nonempty _) (finite_range _).bddAbove
 abbrev MaximumCoordinateDifference := @p278_l52 -- 278:52-58 In positive finite dimension the uniform distance is an attained maximum.
@@ -119,7 +129,7 @@ theorem exercise_7_3_14_a (n : ℕ) :
   induction n with
   | zero =>
     refine ⟨?_,laws _⟩
-    constructor <;> intros <;> simp [rowSum,Subsingleton.elim]
+    constructor <;> intros <;> simp [rowSum] <;> exact Subsingleton.elim _ _
   | succ n ih =>
     let f : Rows (n+1) → ℝ × Rows n := fun x => (x 0,fun i => x i.succ)
     have i : Function.Injective f := by
@@ -130,6 +140,7 @@ theorem exercise_7_3_14_a (n : ℕ) :
       have t := pull (exercise_7_1_6_a ℝ (Rows n)) i
       change definition_7_1_1 (fun x y : Rows (n+1) => dist (x 0) (y 0) +
         rowSum (fun j : Fin n => x j.succ) (fun j => y j.succ)) at t
+      unfold rowSum
       simpa only [rowSum,Fin.sum_univ_succ,Real.dist_eq] using t
     · have t := pull (exercise_7_1_6_b ℝ (Rows n)) i
       have eq (x y : Rows (n+1)) : rowMax x y =

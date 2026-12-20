@@ -16,7 +16,7 @@ private lemma shiftPath (h : Pieces true γ a b) (d : ℝ) :
       (k.comp (continuous_id.sub continuous_const).continuousOn m) ?_
       (fun r _ ht => n r _ (m ht))
     intro t ht
-    simpa using (D (t-d) ⟨by linarith [ht.1],by linarith [ht.2]⟩).scomp t
+    simpa using! (D (t-d) ⟨by linarith [ht.1],by linarith [ht.2]⟩).scomp t
       ((hasDerivAt_id' t).sub_const d)
   | join _ _ i j => exact i.join j
 
@@ -40,7 +40,7 @@ private lemma loopArc (h : SimpleLoop γ a b) (m : p ∈ γ '' Icc a b) :
     let η := splice γ (fun t => γ (t-T)) b
     have L : b < c+T := by unfold T; linarith
     have D : RegularPath (fun t => γ (t-T)) b (c+T) := by
-      simpa only [show a+T = b by unfold T; ring] using
+      simpa only [show a+T = b by unfold T; ring] using!
         shiftPath (Pieces.sub h.1.1 le_rfl i j.le) T
     have path : RegularPath η d (c+T) := (exercise_3_1_11
       (Pieces.sub h.1.1 (i.trans k).le r le_rfl) D
@@ -93,7 +93,7 @@ private lemma loopArc (h : SimpleLoop γ a b) (m : p ∈ γ '' Icc a b) :
     exact hs.2.not_ge (hx.1.trans_eq (h.2 ⟨(ht.1.trans k).trans_le hx.1,hx.2⟩ u e))
   refine ⟨_,(closed le_rfl (j.trans v).le).union (closed (ht.1.trans k).le le_rfl),
     outside _ ⟨j,k⟩,γ,c,d,Pieces.sub h.1.1 i.le (j.trans k) r.le,
-    h.2.mono (fun _ hx => ⟨i.trans_le hx.1,hx.2.trans r.le⟩),?_⟩
+    (fun _ hx _ hy e => h.2 ⟨i.trans_le hx.1,hx.2.trans r.le⟩ ⟨i.trans_le hy.1,hy.2.trans r.le⟩ e),?_⟩
   ext z
   constructor
   · rintro ⟨n,⟨s,hs,rfl⟩⟩

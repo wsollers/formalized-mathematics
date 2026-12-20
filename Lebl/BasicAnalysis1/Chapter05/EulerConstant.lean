@@ -15,7 +15,7 @@ theorem centeredStep (n : ℕ) (hn : 0 < n) :
     centered n ≤ centered (n+1) ∧
     centered (n+1)+allowance (n+1) ≤ centered n+allowance n := by
   let x : ℝ := n
-  have p : 0 < x := by exact_mod_cast hn
+  have p : 0 < x := by unfold x; exact_mod_cast hn
   let t := 1/(2*x+1)
   have i : 0 < t := by unfold t; positivity
   have j : t < 1 := (div_lt_one (by positivity : 0 < 2*x+1)).mpr (by linarith)
@@ -52,10 +52,12 @@ theorem p212_l75 : |eulerMascheroniConstant-0.5772| < 0.00005 := by
       exact ⟨ih.1.trans t.1,t.2.trans ih.2⟩
   have u : Tendsto centered atTop (𝓝 eulerMascheroniConstant) := by
     have i := (tendsto_natCast_atTop_atTop (R := ℝ)).const_mul_atTop (by norm_num : (0:ℝ) < 2)
-    simpa [centered,one_div] using exercise_5_4_6_b.sub (tendsto_inv_atTop_zero.comp i)
+    unfold centered
+    simpa [one_div,Function.comp_def,Pi.sub_def] using exercise_5_4_6_b.sub (tendsto_inv_atTop_zero.comp i)
   have v : Tendsto allowance atTop (𝓝 0) := by
     have i := (tendsto_const_div_atTop_nhds_zero_nat (1:ℝ)).pow 2
-    simpa [allowance,div_pow,div_mul_eq_div_div,div_right_comm] using i.div_const 8
+    unfold allowance
+    simpa [one_div,mul_inv_rev,div_eq_mul_inv, mul_comm] using i.div_const 8
   have l := ge_of_tendsto u ((eventually_ge_atTop 64).mono fun _ h => (bounds _ h).1)
   have r := le_of_tendsto (u.add v) ((eventually_ge_atTop 64).mono fun _ h => (bounds _ h).2)
   have j : log 64 = 6*log 2 := by

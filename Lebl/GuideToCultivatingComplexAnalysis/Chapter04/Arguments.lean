@@ -3,7 +3,7 @@ import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.Topology
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter04
 open Complex Set Metric Filter Chapter01 Chapter02 Chapter03
-open Real (π)
+open scoped Real
 open scoped Topology
 variable {γ η : ℝ → ℂ} {p : ℂ} {a b θ₀ : ℝ} {θ φ : ℝ → ℝ}
 

@@ -18,7 +18,7 @@ private theorem vanish {f g : ℝ → ℝ} (h : ContinuousAt f 0) (e : f 0 = 0)
     (u : ∀ t, |g t| ≤ 1) : ContinuousAt (fun t => f t*g t) 0 := by
   rw [ContinuousAt,show f 0*g 0 = 0 by rw [e,zero_mul],tendsto_zero_iff_abs_tendsto_zero]
   refine squeeze_zero (fun t => abs_nonneg _) (g := fun t => |f t|) ?_ ?_
-  · intro t; rw [abs_mul]; exact mul_le_of_le_one_right (abs_nonneg _) (u t)
+  · intro t; simp only [Function.comp_apply,abs_mul]; exact mul_le_of_le_one_right (abs_nonneg _) (u t)
   simpa [e] using h.tendsto.abs
 
 theorem cuspXD (t : ℝ) : HasDerivAt cuspX (waveV t) t := by
@@ -33,14 +33,14 @@ theorem cuspXD (t : ℝ) : HasDerivAt cuspX (waveV t) t := by
     filter_upwards [self_mem_nhdsWithin] with x hx
     have n : x ≠ 0 := hx
     simp [slope_def_field,cuspX]; field_simp
-  convert ((hasDerivAt_id' t).pow 3).mul ((hasDerivAt_id' t).inv e).sin using 1
-  unfold waveV; field_simp; ring
+  convert! ((hasDerivAt_id' t).pow 3).mul ((hasDerivAt_id' t).inv e).sin using 1
+  unfold waveV; simp only [Pi.pow_apply, Pi.inv_apply]; field_simp; ring
 
 theorem accel {t : ℝ} (e : t ≠ 0) : HasDerivAt waveV (waveA t) t := by
   have d := hasDerivAt_id' t
   have u := d.inv e
-  convert ((((d.pow 2).const_mul 3).mul u.sin).sub (d.mul u.cos)) using 1
-  unfold waveA; field_simp; ring
+  convert! ((((d.pow 2).const_mul 3).mul u.sin).sub (d.mul u.cos)) using 1
+  unfold waveA; simp only [Pi.pow_apply, Pi.inv_apply]; field_simp; ring
 
 theorem waveVC : Continuous waveV := by
   rw [continuous_iff_continuousAt]
@@ -65,14 +65,14 @@ theorem exercise_9_2_15_a : (∀ t, HasDerivAt cusps (cuspV t) t) ∧ Continuous
     · subst t
       rw [hasDerivAt_iff_tendsto_slope]
       have H : Tendsto (fun x => waveV x^2) (𝓝[≠] 0) (𝓝 (cuspV 0 1)) := by
-        simpa [cuspV,plane,Z] using ((waveVC.pow 2).tendsto 0).mono_left
+        simpa [cuspV,plane,Z] using! ((waveVC.pow 2).tendsto 0).mono_left
           (nhdsWithin_le_nhds (s := ({0}ᶜ : Set ℝ)))
       refine H.congr' ?_
       filter_upwards [self_mem_nhdsWithin] with x hx
       have n : x ≠ 0 := hx
       simp [slope_def_field,cusps,plane]; field_simp
-    convert (hasDerivAt_id' t).mul ((accel e).pow 2) using 1
-    simp [cuspV,plane,waveA]; field_simp; ring
+    convert! (hasDerivAt_id' t).mul ((accel e).pow 2) using 1
+    simp [cuspV,plane,waveA]; field_simp
   refine ⟨?_,by ext i; fin_cases i <;> simp [cusps,cuspX,plane]⟩
   rw [← continuousOn_univ,continuousCoords]
   intro i
@@ -89,7 +89,7 @@ theorem exercise_9_2_15_a : (∀ t, HasDerivAt cusps (cuspV t) t) ∧ Continuous
   have b := H (fun t => 4*t) cos (by fun_prop) (by simp) continuous_cos abs_cos_le_one
   have c := H (fun t => 2*waveV t) sin (continuous_const.mul waveVC)
     (by simp [Z]) continuous_sin abs_sin_le_one
-  exact ((waveVC.pow 2).add (((continuous_const.mul waveVC).mul (a.sub b)).sub c)).continuousOn.congr
+  exact ((waveVC.pow 2).add (((continuous_const (y := (2:ℝ)) |>.mul waveVC).mul (a.sub b)).sub c)).continuousOn.congr
     fun t _ => by simp [cuspV,plane]; ring
 abbrev StoppedWaveCOne := exercise_9_2_15_a -- 82:65-70 At zero the velocity limits follow by bounded oscillation; the height derivative also vanishes there.
 
@@ -133,8 +133,10 @@ theorem exercise_9_2_15_b : StrictAnti stopTime ∧ Tendsto stopTime atTop (𝓝
     ∀ n, stopTime n ∈ Ioo 0 1 ∧ deriv cusps (stopTime n) = 0 := by
   have p (n : ℕ) : 1 < (root n).choose := by
     have l := (root n).choose_spec.1
-    push_cast at l
-    nlinarith [pi_gt_three,Nat.cast_nonneg (α := ℝ) n]
+    have l : ((n:ℝ)+1)*π < (root n).choose := by exact (show ((n:ℝ)+1)*π = ((n+1:ℕ):ℝ)*π by simp).trans_lt l
+    have H := mul_lt_mul_of_pos_left pi_gt_three (by positivity : 0 < (n:ℝ)+1)
+    have Q := H.trans l
+    exact (show (1:ℝ) < (n+1:ℝ)*3 by linarith [Nat.cast_nonneg (α := ℝ) n]).trans Q
   have i (n) := (show (0:ℝ) < 1 by norm_num).trans (p n)
   refine ⟨strictAnti_nat_of_succ_lt (fun n => ?_),?_,fun n => ?_⟩
   · exact (inv_lt_inv₀ (i _) (i _)).mpr
@@ -143,15 +145,20 @@ theorem exercise_9_2_15_b : StrictAnti stopTime ∧ Tendsto stopTime atTop (𝓝
     refine tendsto_atTop_mono ?_ (tendsto_natCast_atTop_atTop (R := ℝ))
     intro n
     have l := (root n).choose_spec.1
-    push_cast at l; nlinarith [pi_gt_three,Nat.cast_nonneg (α := ℝ) n]
+    have l : ((n:ℝ)+1)*π < (root n).choose := by exact (show ((n:ℝ)+1)*π = ((n+1:ℕ):ℝ)*π by simp).trans_lt l
+    have H := mul_lt_mul_of_pos_left pi_gt_three (by positivity : 0 < (n:ℝ)+1)
+    have Q := H.trans l
+    exact (show (n:ℝ) ≤ (n+1:ℝ)*3 by linarith [Nat.cast_nonneg (α := ℝ) n]).trans Q.le
   refine ⟨⟨inv_pos.mpr (i n),inv_lt_one_of_one_lt₀ (p n)⟩,?_⟩
   rw [(exercise_9_2_15_a.1 _).deriv]
-  ext j; fin_cases j <;> simp [cuspV,stopTime,(root n).choose_spec.2.2.1,plane]
+  have Z : waveV (stopTime n) = 0 := (root n).choose_spec.2.2.1
+  ext j; fin_cases j <;> simp [cuspV,Z,plane]
 abbrev StationarySequence := exercise_9_2_15_b -- 82:71-72 Choose a root between each successive pair of positive multiples of pi and use reciprocal time.
 
 theorem exercise_9_2_15_c (n : ℕ) :
     cusps (stopTime n) 1 = 0 ∧ 0 < (-1:ℝ)^(n+1)*cusps (stopTime n) 0 := by
-  exact ⟨by simp [cusps,stopTime,(root n).choose_spec.2.2.1,plane],(root n).choose_spec.2.2.2⟩
+  have Z : waveV (stopTime n) = 0 := (root n).choose_spec.2.2.1
+  exact ⟨by simp [cusps,Z,plane],(root n).choose_spec.2.2.2⟩
 abbrev AlternatingStops := exercise_9_2_15_c -- 82:73-74 Each successive half period contributes a stationary point on the horizontal axis with alternating nonzero abscissa.
 
 private def shiftedStop (a x : ℝ) := 3*sin x-(x+a)*cos x
@@ -167,7 +174,7 @@ private theorem oneRoot {a : ℝ} (ha : 0 ≤ a) :
       unfold shiftedStop at e
       exact pos_of_mul_pos_right (show 0 < (y+a)*cos y by linarith) (by linarith : 0 ≤ y+a)
     have D (u : ℝ) : HasDerivAt (shiftedStop a) (2*cos u+(u+a)*sin u) u := by
-      convert ((hasDerivAt_sin u).const_mul 3).sub
+      convert! ((hasDerivAt_sin u).const_mul 3).sub
         (((hasDerivAt_id' u).add_const a).mul (hasDerivAt_cos u)) using 1
       ring
     obtain ⟨c,hc,e⟩ := Lebl.BasicAnalysis1.Chapter04.theorem_4_2_4 h
@@ -225,7 +232,7 @@ theorem p082_l74 {t : ℝ} (ht : 0 < t) :
       ⟨B,periodRoot (n+1) ((show 0 ≤ ((n+1:ℕ):ℝ)*π by positivity).trans_lt L) Z⟩
     refine ⟨n,?_⟩
     have e : v = (root n).choose := by linarith
-    simp [stopTime,← e,v]
+    unfold stopTime; rw [← e]; simp [v]
 abbrev AllPositiveStops := @p082_l74 -- 82:73-74 Reduce reciprocal time modulo pi. The first strip has no positive root, and strict increase up to a root excludes any second root on a strip.
 
 def Corner (S : Set (E 2)) (z : E 2) := z ∈ S ∧ z 0 ≠ 0 ∧ z 1 = 0 ∧
@@ -267,7 +274,7 @@ theorem exercise_9_2_15_e {r : ℝ} (p : 0 < r) :
       with y hy k
     obtain ⟨t,ht,rfl⟩ := hy
     have l : t ∈ interior B := by by_contra e; exact k ⟨t,⟨ht,e⟩,rfl⟩
-    exact ⟨interior_subset l,mul_nonneg ht.1 (sq_nonneg _)⟩
+    exact ⟨show t ∈ B from interior_subset l,mul_nonneg ht.1 (sq_nonneg _)⟩
   have A : AccPt (0 : E 2) (𝓟 {z | Corner S z}) := by
     rw [accPt_principal_iff_nhdsWithin]
     have L := exercise_9_2_15_b.2.1

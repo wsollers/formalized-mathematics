@@ -22,7 +22,7 @@ lemma tailsIff : UniformAbsolute f K ↔ smallTails f K := by
     apply Metric.uniformCauchySeqOn_iff.mpr
     intro ε he
     obtain ⟨N,k⟩ := h ε he
-    have t (m n) (a : N ≤ m) (b : m ≤ n) x hx : dist (sums f n x) (sums f m x) < ε := by
+    have t (m n) (a : N ≤ m) (b : m ≤ n) x (hx : x ∈ K) : dist (sums f n x) (sums f m x) < ε := by
       rw [Real.dist_eq,abs_of_nonneg (sub_nonneg.mpr (sumsMono f x b))]
       simpa [Finset.sum_Ico_eq_sub _ b,sums] using k m n a b x hx
     refine ⟨N,fun m a n b x hx => ?_⟩
@@ -102,7 +102,7 @@ lemma maskSplit (o : IsOpen U) (d : ∀ i, Holomorphic (F i) U)
     simpa using (hasProd_prod_of_ne_finset_one (s := s)
       (f := fun i => if i ∈ s then F i z else 1) (fun i hi => if_neg hi))
   exact (show HasProd (fun i => F i z) _ from
-    (a.mul (prodExists (maskNormal o d h s) hz).hasProd).congr
+    (a.mul (prodExists (maskNormal o d h s) hz).hasProd).congr_fun
       (fun i => by by_cases b : i ∈ s <;> simp [mask,b])).tprod_eq
 
 end Lebl.GuideToCultivatingComplexAnalysis.Chapter08

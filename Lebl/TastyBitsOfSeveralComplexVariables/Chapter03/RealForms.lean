@@ -32,7 +32,7 @@ lemma extend_germ {V : Set H} (hv : Chapter00.Domain V) {F G : H → ℂ}
     (hf : DifferentiableOn ℂ F V) (hg : DifferentiableOn ℂ G V)
     {a : H} (ha : a ∈ V) (eq : F =ᶠ[𝓝 a] G) : EqOn F G V := by
   let W := interior {z | F z = G z}
-  suffices V ⊆ W from fun _ hz => interior_subset (this hz)
+  suffices V ⊆ W from fun _ hz => interior_subset (s := {z | F z = G z}) (this hz)
   refine hv.2.isPreconnected.subset_of_closure_inter_subset isOpen_interior
     ⟨a,ha,mem_interior_iff_mem_nhds.mpr eq⟩ ?_
   rintro x ⟨xc,xv⟩
@@ -52,7 +52,7 @@ lemma extend_germ {V : Set H} (hv : Chapter00.Domain V) {F G : H → ℂ}
     apply lt_of_le_of_lt (dist_triangle _ y _)
     rw [dist_eq_norm_sub (L t),show L t - y = t • (z-y) by simp [L],norm_smul]
     nlinarith [mem_ball.mp hy,norm_nonneg (z-y)]
-  have l : Tendsto L (𝓝 0) (𝓝 y) := by simpa [L] using (d.continuousAt (x := 0)).tendsto
+  have l : Tendsto L (𝓝 0) (𝓝 y) := by simpa [L] using (d 0).continuousAt.tendsto
   have e := ((hf.comp d.differentiableOn m).analyticOnNhd isOpen_ball).eqOn_of_preconnected_of_eventuallyEq
     ((hg.comp d.differentiableOn m).analyticOnNhd isOpen_ball) (convex_ball _ _).isPreconnected
     (mem_ball_self (by norm_num : (0:ℝ) < 2)) (l.eventually (mem_interior_iff_mem_nhds.mp yw))
@@ -67,7 +67,7 @@ lemma real_test {V : Set ℂ} (hv : Chapter00.Domain V) {F G : ℂ → ℂ}
     hv.2.isPreconnected ha
   refine mem_closure_iff.mpr fun W o aw => ?_
   obtain ⟨t,ht,tw,et⟩ := ((eventually_mem_nhdsWithin (s := {a}ᶜ) (a := a)).and
-    (((continuous_ofReal.continuousAt.preimage_mem_nhds (o.mem_nhds aw) :
+    (((continuous_ofReal.continuousAt.eventually (eventually_mem_set.mpr (o.mem_nhds aw)) :
       ∀ᶠ t : ℝ in 𝓝 a, (t:ℂ) ∈ W).and eq).filter_mono nhdsWithin_le_nhds)).exists
   exact ⟨t,tw,et,by simpa using ht⟩
 

@@ -85,7 +85,7 @@ theorem example_3_4_2 (p : ℝ) :
     tendsto_nhdsWithin_iff.mpr ⟨by
       have t : Tendsto (fun c : ℝ => c) (𝓝[<] 1) (𝓝 1) := nhdsWithin_le_nhds
       simpa using t.const_sub 1,
-      by filter_upwards [self_mem_nhdsWithin] with c hc using sub_pos.mpr hc⟩
+      by filter_upwards [self_mem_nhdsWithin] with c hc using mem_Ioi.mpr (sub_pos.mpr (mem_Iio.mp hc))⟩
   have B : (fun c => area (kernel p) (1-c) 1) =ᶠ[𝓝[<] 1] area f 0 := by
     filter_upwards [Ico_mem_nhdsLT zero_lt_one] with x hx using (A x hx).symm
   exact ⟨i,A,fun h => ⟨zero_lt_one,fun _ hx => i _ ⟨le_rfl,zero_lt_one⟩ _ hx hx.1,
@@ -137,9 +137,11 @@ theorem p169_l27 :
     Tendsto (fun x : ℝ => (1/x^2)/(1/x)) atTop (𝓝 0) ∧
     ¬ Conv (fun x => 1/x) 1 atTop ∧ Conv (fun x => 1/x^2) 1 atTop := by
   refine ⟨tendsto_id.congr' ?_,tendsto_inv_atTop_zero.congr' ?_,?_,⟨_,(squareTail zero_lt_one).2⟩⟩
-  · filter_upwards [eventually_gt_atTop (0:ℝ)] with x hx; field_simp
-  · filter_upwards [eventually_gt_atTop (0:ℝ)] with x hx; field_simp
-  simpa [kernel] using (not_congr (conv_power 1)).mpr (lt_irrefl _)
+  · filter_upwards [eventually_gt_atTop (0:ℝ)] with x hx; field_simp <;> rfl
+  · filter_upwards [eventually_gt_atTop (0:ℝ)] with x hx; field_simp <;> rfl
+  have h := (not_congr (conv_power 1)).mpr (lt_irrefl _)
+  unfold kernel at h
+  simpa using h
 abbrev ZeroOrInfiniteRatiosDoNotGiveEquivalence := p169_l27 -- 169:27-35
 
 def p176_l11 (f : ℝ → ℝ) (a b : ℝ) := ∃ g, EqOn f g (Ioo a b) ∧ RI g a b
@@ -164,7 +166,7 @@ theorem exercise_3_4_4_d (p : ℝ) :
     rw [← h hx,kernel,one_div,← rpow_neg hx.1.le] at H
     exact z.not_ge ((le_abs_self _).trans H)
   · intro w
-    refine ⟨fun x => x^(-p),fun x hx => by rw [kernel,one_div,rpow_neg hx.1.le],
+    refine ⟨fun x => x^(-p),fun x hx => by dsimp only; rw [kernel,one_div,rpow_neg hx.1.le],
       lemma_5_2_7 zero_le_one ?_⟩
     exact fun _ _ => (continuousAt_rpow_const _ _ (.inr (neg_nonneg.mpr w))).continuousWithinAt
   rintro ⟨L,_,_,w⟩
@@ -190,7 +192,7 @@ theorem exercise_3_4_8_f (p : ℝ) :
   have m (x : ℝ) (e : 0 < x) : kernel p x ≤ kernel p x*(2+sin x) := by
     nlinarith [positive_kernel p e,neg_one_le_sin x]
   have w : 1 < p := (conv_power p).mp (theorem_3_4_6_a (infEnd 1) (example_3_4_3 p).1
-    (fun _ X _ Y e => i _ (zero_lt_one.trans_le X) _ (zero_lt_one.trans_le Y) e)
+    (fun _ X _ Y e => i _ (mem_Ioi.mpr (zero_lt_one.trans_le (mem_Ici.mp X))) _ (mem_Ioi.mpr (zero_lt_one.trans_le (mem_Ici.mp Y))) e)
     (by filter_upwards [eventually_gt_atTop (0:ℝ)] with x hx using
       ⟨(positive_kernel p hx).le,m x hx⟩) ⟨K,t⟩)
   apply not_tendsto_nhds_of_tendsto_atTop _ L h
@@ -198,7 +200,7 @@ theorem exercise_3_4_8_f (p : ℝ) :
   intro M
   filter_upwards [Ioc_mem_nhdsGT zero_lt_one,
     ((p170_l11 p).2 w.le).eventually (eventually_ge_atTop M)] with x hx z
-  exact z.trans ((power_local p _ hx.1 _ zero_lt_one hx.2).mono (i _ hx.1 _ zero_lt_one hx.2)
+  exact z.trans ((power_local p _ hx.1 _ (mem_Ioi.mpr zero_lt_one) hx.2).mono (i _ hx.1 _ (mem_Ioi.mpr zero_lt_one) hx.2)
     fun y hy => m y (hx.1.trans_le hy.1))
 abbrev BoundedPositiveSineFactorCannotFixBothEnds := exercise_3_4_8_f -- 176:130-133
 

@@ -143,7 +143,7 @@ theorem remark_8_2_9 (o : IsOpen U) (n : ¬ IsPreconnected U) :
   obtain ⟨V,W,a,b,s,⟨x,hx,v⟩,⟨y,hy,w⟩,t⟩ := n
   let F := V.indicator (fun _ => (1 : ℂ))
   let G := W.indicator (fun _ => (1 : ℂ))
-  have X z (hz : z ∈ U) (i : z ∈ V) : z ∉ W := fun j => t ⟨z,hz,i,j⟩
+  have X z (hz : z ∈ U) (i : z ∈ V) : z ∉ W := fun j => Set.not_nonempty_iff_eq_empty.mpr t ⟨z,hz,i,j⟩
   have d z (hz : z ∈ U) : DifferentiableAt ℂ F z ∧ DifferentiableAt ℂ G z := by
     rcases s hz with l|l
     · have q := (o.eventually_mem hz).and (a.eventually_mem l)

@@ -10,7 +10,9 @@ theorem exercise_2_6_1_a : absolute (fun i => 1/(2:ℝ)^(2*(i+1)+1)) := by
   apply absoluteBridge.mpr
   have g := (summable_nat_add_iff 1).mpr
     (summable_geometric_of_abs_lt_one (by norm_num : |((2:ℝ)^2)⁻¹| < 1))
-  simpa only [pow_succ,one_div,mul_inv,inv_pow,← pow_mul,mul_comm] using g.mul_left (2:ℝ)⁻¹
+  apply (g.mul_left (2:ℝ)⁻¹).congr
+  intro i
+  rw [pow_succ (2:ℝ) (2*(i+1)), one_div, mul_inv, inv_pow, ← pow_mul, mul_comm]
 abbrev FourthRatioSeries := exercise_2_6_1_a
 theorem exercise_2_6_1_b : ¬seriesConv (fun i => swing i*(idx i-1)/idx i) := by
   intro h
@@ -25,7 +27,8 @@ abbrev AlternationWithoutDecay := exercise_2_6_1_b
 theorem exercise_2_6_1_c : Conditional (fun i => swing i/(idx i ^ ((1:ℝ)/10))) := by
   obtain ⟨t,g⟩ := p102_l05 (show (0:ℝ)<1/10 by norm_num)
   have h : Conditional (alternating (pTerm (1/10))) := ⟨t,mt g.mp (by norm_num)⟩
-  simpa [alternating,pTerm,div_eq_mul_inv] using h
+  unfold alternating at h
+  simpa [pTerm,div_eq_mul_inv] using h
 abbrev AlternatingTenthRoots := exercise_2_6_1_c
 theorem exercise_2_6_1_d : absolute (fun i => idx i^(i+1)/(idx i+1)^(2*(i+1))) := by
   apply absoluteBridge.mpr
@@ -49,7 +52,7 @@ theorem exercise_2_6_5_a : Radius (fun z n => (2:ℝ)^n*z^n) (1/2) := by
 abbrev DoubledGeometricRadius := exercise_2_6_5_a
 theorem exercise_2_6_5_b : Radius (Power (fun n => n)) 1 := by
   refine ⟨zero_le_one,fun z h => absoluteBridge.mpr ?_,fun z h => noDecay ?_⟩
-  · simpa [Power,p106_l65] using summable_pow_mul_geometric_of_norm_lt_one 1
+  · unfold Power p106_l65; simpa using! summable_pow_mul_geometric_of_norm_lt_one 1
       (r := z) (by rwa [Real.norm_eq_abs])
   · filter_upwards [eventually_ge_atTop 1] with i l
     simp only [Power,p106_l65,abs_mul,Nat.abs_cast,abs_pow]
@@ -69,9 +72,9 @@ theorem exercise_2_6_9 (h : ∀ᶠ i in atTop, u i ≠ 0) :
     (Lim (ratio u) 0 → entire (Power u)) ∧
     (∀ R : ℝ, 0 < R → Lim (ratio u) R → Radius (Power u) (1/R)) := by
   have t {R z : ℝ} (n : z ≠ 0) (s : Lim (ratio u) R) :
-      Lim (ratio (Power u z)) (|z|*R) :=
+      Lim (ratio (Power u z)) (|z| * R) :=
     (s.const_mul _).congr' (Eventually.of_forall fun i => (evalRatio u n i).symm)
-  have less {R : ℝ} (s : Lim (ratio u) R) (z : ℝ) (b : |z|*R < 1) :
+  have less {R : ℝ} (s : Lim (ratio u) R) (z : ℝ) (b : |z| * R < 1) :
       absolute (Power u z) := by
     by_cases n : z = 0
     · subst z; exact (p106_l73 u).1
@@ -90,7 +93,7 @@ abbrev RatioRadiusFormula := @exercise_2_6_9
 theorem exercise_2_6_5_c : Radius (Power (fun n => Nat.factorial n)) 0 := by
   apply (exercise_2_6_9 (Eventually.of_forall fun i => by positivity)).1
   apply idxTop.congr'; apply Eventually.of_forall; intro i
-  simp [ratio,idx,Nat.factorial_succ,(Nat.factorial_pos i).ne']
+  simp [ratio,idx,Nat.factorial_succ,(Nat.factorial_pos i).ne',abs_of_pos (show (0:ℝ) < i+1 by positivity)]
 abbrev FactorialZeroRadius := exercise_2_6_5_c
 theorem exercise_2_6_5_d : entire (fun x n => (x-10)^n / (Nat.factorial (2*n):ℝ)) := by
   intro x
@@ -136,7 +139,7 @@ theorem p110_l80 :
 abbrev FinitePositiveRadiusEndpoints := p110_l80
 
 theorem exercise_2_6_6_a (h : seriesConv (Power u 1)) : inside u 1 := by
-  have q : seriesConv u := by simpa [Power,p106_l65] using h
+  have q : seriesConv u := by unfold Power p106_l65 at h; simpa using h
   exact fun z e => boundedProduct (proposition_2_1_7 ⟨_,proposition_2_5_9 q⟩) (p109_l17.1.2.1 z e)
 abbrev ConvergenceAtOneLowerBound := @exercise_2_6_6_a
 theorem exercise_2_6_6_b (h : Conditional (Power u 1)) : Radius (Power u) 1 := by
@@ -144,7 +147,7 @@ theorem exercise_2_6_6_b (h : Conditional (Power u 1)) : Radius (Power u) 1 := b
   have s : |z⁻¹| < 1 := by rw [abs_inv]; exact inv_lt_one_of_one_lt₀ e
   have n := abs_pos.mp (zero_lt_one.trans e)
   have t := boundedProduct (proposition_2_1_7 ⟨_,proposition_2_5_9 g⟩) (p109_l17.1.2.1 _ s)
-  exact h.2 (by simpa [Power,p106_l65,mul_assoc,← mul_pow,n] using t)
+  exact h.2 (by unfold Power p106_l65; simpa [Power,p106_l65,mul_assoc,← mul_pow,n] using t)
 abbrev BoundaryConditionalRadius := @exercise_2_6_6_b
 abbrev oddGeom (z : ℝ) (n : ℕ) := z^(2*n+1)/4^(n+1)
 theorem exercise_2_6_7 : Radius oddGeom 2 ∧
@@ -168,12 +171,12 @@ abbrev OddRationalSeries := exercise_2_6_7
 
 theorem exercise_2_6_8_a : ∃ u v : Sequence, Radius (Power u) 1 ∧ Radius (Power v) 1 ∧
     entire (Power (fun i => u i+v i)) := by
-  refine ⟨fun _ => 1,fun _ => -1,by simpa [Power,p106_l65] using p109_l17.1,?_,?_⟩
+  refine ⟨fun _ => 1,fun _ => -1,by unfold Power p106_l65; simpa using p109_l17.1,?_,?_⟩
   · refine ⟨zero_le_one,fun z e => absoluteBridge.mpr
       ((summable_geometric_of_abs_lt_one e).mul_left (-1)),fun z e => noDecay ?_⟩
     exact Eventually.of_forall fun i => by
       simpa [Power,p106_l65,abs_pow] using one_le_pow₀ (n := i) e.le
-  · intro z; apply absoluteBridge.mpr; simpa [Power,p106_l65] using (summable_zero : Summable (0 : Sequence))
+  · intro z; apply absoluteBridge.mpr; unfold Power p106_l65; simp
 abbrev InfiniteRadiusByCancellation := exercise_2_6_8_a
 
 def mobiusCoeff (i : ℕ) : ℝ := if i = 0 then 1 else 2
@@ -196,6 +199,7 @@ theorem exercise_2_6_8_b : ∃ u v : Sequence, Radius (Power u) 1 ∧ Radius (Po
     simp only [mobiusCoeff,Nat.succ_ne_zero,if_false,if_true,Nat.sub_zero,one_mul]
     rw [← Finset.mul_sum,add_comm]
     congr 2
+    unfold prefixSum
     rw [← Finset.sum_range_reflect reciprocalCoeff]
     apply Finset.sum_congr rfl; intro i _; congr 1; omega
   have g (n : ℕ) : prefixSum reciprocalCoeff (n+1) = (-1:ℝ)^n := by
@@ -207,7 +211,7 @@ theorem exercise_2_6_8_b : ∃ u v : Sequence, Radius (Power u) 1 ∧ Radius (Po
   intro i; rw [Power,p106_l65,e]
   cases i with
   | zero => norm_num [prefixSum,reciprocalCoeff,mobiusCoeff]
-  | succ i => rw [g]; simp [reciprocalCoeff,mobiusCoeff,pow_succ]; ring
+  | succ i => rw [g]; simp [reciprocalCoeff,mobiusCoeff,pow_succ]
 abbrev ReciprocalProductEntire := exercise_2_6_8_b
 
 theorem exercise_2_6_10_a :
@@ -233,7 +237,7 @@ theorem exercise_2_6_10_a :
     induction n with
     | zero => norm_num
     | succ n ih =>
-      rw [pow_succ,Nat.cast_succ]
+      rw [pow_succ (1+c) n,Nat.cast_succ]
       have g : 0 ≤ (n:ℝ)*(n-1) := by
         cases n with
         | zero => simp
@@ -277,7 +281,8 @@ theorem exercise_2_6_10_b (u : Sequence) :
     have g : liftSeq (roots (Tail (fun n => n*u n) 1)) = U*V := by
       ext i
       simp [U,V,roots,Tail,definition_2_1_14,liftSeq,idx,abs_mul,Real.mul_rpow,
-        EReal.coe_mul,mul_comm]
+        EReal.coe_mul,mul_comm,abs_of_pos (show (0:ℝ) < i+1 by positivity)]
+      rw [Real.mul_rpow (abs_nonneg _) (by positivity),EReal.coe_mul]
     unfold rootRate eHigh; rw [g]
     apply le_antisymm
     · simpa only [t.limsup_eq,mul_one] using EReal.limsup_mul_le p q

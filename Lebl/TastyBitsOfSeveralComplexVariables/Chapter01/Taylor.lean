@@ -71,7 +71,7 @@ private lemma open_cauchy {b : ℂ} {s : ℝ} {h : ℂ → ℂ} (hs : 0 < s)
     with t ht ht'
   have hsub : closedBall b t ⊆ ball b s := closedBall_subset_ball ht
   have ht₀ : 0 < t := ht'
-  rw [← le_div_iff₀ (by positivity : 0 < t ^ d)]
+  rw [id_eq, ← le_div_iff₀ (by positivity : 0 < t ^ d)]
   exact norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le d ht₀
     (DiffContOnCl.mk_ball (hd.mono (ball_subset_closedBall.trans hsub)) (hd.continuousOn.mono hsub))
     fun _ hw => hb _ (hsub (sphere_subset_closedBall hw))
@@ -90,10 +90,10 @@ private lemma mixed_bound (hf : definition_1_1_2 (definition_1_1_1 a r) f)
     have bound (t) (ht : t ∈ ball (a (v 0)) (r.val (v 0))) :
         ‖slice (mixed u β f) x (v 0) t‖ ≤
           (p018_l82 β : ℝ) * M / ∏ i, (r.val (u i)) ^ β i := by
-      refine ih (hv.comp Fin.succ_injective) (box_change hx ht) ?_ β
+      refine ih (hv.comp (Fin.succ_injective _)) (box_change hx ht) ?_ β
       intro i
       have h : u i ≠ v 0 := fun e => Fin.succ_ne_zero i (hv e)
-      rw [update_of_ne h, he i.succ]
+      rw [update_of_ne h]; exact he i.succ
     refine (open_cauchy (r.property _) (box_slice hg hx _) bound (α 0)).trans_eq ?_
     simp only [p018_l82, Fin.prod_univ_succ, Nat.cast_mul, u, β, comp_apply, div_eq_mul_inv,
       mul_inv]
@@ -162,7 +162,7 @@ private lemma expand (hf : definition_1_1_2 (definition_1_1_1 a r) f)
       have ht := (Complex.hasSum_taylorSeries_on_ball (box_slice hg hx (v 0)) (hz (v 0))).mul_right
         ((p018_l82 β : ℂ)⁻¹ * ∏ i, (z (u i) - a (u i)) ^ β i)
       have hp : HasSum (fun j => part v a z x f (e (β,j))) (part u a z y f β) := by
-        convert ht using 1
+        convert! ht using 1
         · funext j
           rw [part, mixed_succ]
           have he : e (β,j) ∘ Fin.succ = β := by funext i; simp [e]
@@ -171,15 +171,15 @@ private lemma expand (hf : definition_1_1_2 (definition_1_1_1 a r) f)
           <;> ring
         · unfold part y slice; ring
       exact hp.tsum_eq
-    rw [← e.tsum_eq _, hs'.tsum_prod]
-    simp_rw [comp_apply, hsum]
-    refine ih (box_change hx (hz _)) (hv.comp Fin.succ_injective) ?_ ?_ ?_
+    rw [← e.tsum_eq _]
+    refine (hs'.tsum_prod.trans (tsum_congr hsum)).trans ?_
+    refine ih (box_change hx (hz _)) (hv.comp (Fin.succ_injective _)) ?_ ?_ ?_
     · intro i
-      rw [update_of_ne (show u i ≠ v 0 from fun h => Fin.succ_ne_zero i (hv h)), ha i.succ]
+      unfold y; rw [update_of_ne (show u i ≠ v 0 from fun h => Fin.succ_ne_zero i (hv h))]; exact ha i.succ
     · intro j hj
       by_cases h : j = v 0
-      · simp [h]
-      rw [update_of_ne h, ho]
+      · simp [h,y]
+      unfold y; rw [update_of_ne h, ho]
       rintro ⟨i, rfl⟩
       cases i using Fin.cases with
       | zero => exact h rfl
@@ -235,7 +235,7 @@ theorem exercise_1_5_2 {F : Space n → Space m}
   have ha : a ∈ U := fun i => mem_ball_self (r.property i)
   by_cases e : y = 0
   · obtain ⟨w, hw, _⟩ := exercise_1_1_3 (f := fun _ => 0) continuousOn_const
-      (of_joint ho differentiableOn_const)
+      (of_joint ho (differentiableOn_const _))
     have hm := (Real.sqrt_nonneg _).trans (hM w hw)
     change p013_l45 y ≤ _
     rw [e, ← norm_euclid, map_zero, norm_zero]
@@ -247,7 +247,7 @@ theorem exercise_1_5_2 {F : Space n → Space m}
   have hd : definition_1_1_2 U (P ∘ F) :=
     of_joint ho (P.differentiable.comp_differentiableOn ((map_iff ho).mp hf))
   have bound (w) (hw : w ∈ p017_l17 a r) : ‖(P ∘ F) w‖ ≤ M := by
-    exact (L.le_opNorm _).trans (by rw [hl, one_mul, norm_euclid]; exact hM w hw)
+    exact (L.le_opNorm _).trans (by rw [hl, one_mul]; exact (norm_euclid (F w)).le.trans (hM w hw))
   have h := proposition_1_2_2_estimate (P.continuous.comp_continuousOn hc) hd α bound
   have commute (l : List (Fin n)) :
       let G : Space n → Space m := fun z j => l.foldr p015_l05 (fun w => F w j) z
@@ -269,11 +269,12 @@ theorem exercise_1_5_2 {F : Space n → Space m}
         (P.hasFDerivAt.comp_hasDerivAt _ dg.hasDerivAt).deriv]
       apply congrArg P
       funext j
+      dsimp only
       rw [List.foldr_cons, (p015_l36 (ih.1 j) hx i).1]
       exact ((ContinuousLinearMap.proj j : Space m →L[ℂ] ℂ).hasFDerivAt.comp_hasDerivAt _
         dg.hasDerivAt).deriv.symm
   have he : p018_l62 α (P ∘ F) a = L (euclid m y) := (commute (word α)).2.2 ha
-  rw [he, hL, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (norm_nonneg _),
+  rw [he, hL, RCLike.norm_ofReal, abs_of_nonneg (norm_nonneg _),
     norm_euclid] at h
   exact h
 abbrev VectorCauchyEstimate := @exercise_1_5_2

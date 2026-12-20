@@ -1,4 +1,5 @@
 import Lebl.BasicAnalysis2.Chapter08.Norms
+import Mathlib.Data.Real.Sign
 import Mathlib.GroupTheory.Perm.Fin
 import Mathlib.LinearAlgebra.Matrix.Transvection
 import Mathlib.LinearAlgebra.Matrix.Block
@@ -25,7 +26,7 @@ theorem p025_l44 (A : Mat m n) (x : E n) (i : Fin m) :
 abbrev RowTimesColumn := @p025_l44 -- 25:44-67 Each output coordinate is the dot product with a matrix row.
 
 theorem p025_l68 (A : Mat m n) (B : Mat n l) (i : Fin m) (k : Fin l) :
-    (A*B) i k = ∑ j, A i j*B j k := Matrix.mul_apply _ _ _ _
+    (A*B) i k = ∑ j, A i j*B j k := rfl
 abbrev MatrixProductEntries := @p025_l68 -- 25:68-84 Matrix products contract the shared index.
 
 abbrev p025_l77 := @LinearMap.toMatrix_comp
@@ -94,7 +95,7 @@ abbrev FactorIntoSwaps := @exercise_8_2_7_a -- 32:26-27 Every finite permutation
 theorem exercise_8_2_7_b (l : List (Perm (Fin n))) (h : ∀ τ ∈ l, τ.IsSwap) :
     (∏ i, ∏ j ∈ Finset.Ioi i, (if l.prod i < l.prod j then 1 else (-1 : ℤˣ))) =
     (-1 : ℤˣ)^l.length := by
-  rw [← Perm.sign_eq_prod_prod_Ioi,Perm.sign_prod_list_swap h]
+  rw [← Perm.sign_eq_prod_prod_Ioi,Perm.sign_prod_list_swap h]; rfl
 abbrev SwapParity := @exercise_8_2_7_b -- 32:28-29 The sign product is minus one to the swap count, independent of the decomposition.
 
 theorem p027_l22 : Perm.sign (swap (0:Fin 4) 1 * swap 1 3) = 1 := by
@@ -209,7 +210,7 @@ abbrev SwapRows := @p031_l03 -- 31:3-14 A transposition matrix exchanges the cor
 
 theorem exercise_8_2_8 {j k : Fin n} (h : j ≠ k) (c : ℝ) :
     (rowScale j c).det = c ∧ (transvection k j c).det = 1 ∧ (rowSwap j k).det = -1 := by
-  refine ⟨by simp [rowScale,det_diagonal],det_transvection_of_ne h.symm c,?_⟩
+  refine ⟨by simp [rowScale,det_diagonal],det_transvection_of_ne _ _ h.symm c,?_⟩
   simp [rowSwap,det_permute,Perm.sign_swap h]
 abbrev ElementaryDeterminants := @exercise_8_2_8 -- 32:30-30 Scaling, shearing and swapping contribute c, one and minus one respectively.
 
@@ -238,9 +239,8 @@ theorem exercise_8_2_9 (A : Mat n n) (h : IsUnit A) : Factored A := by
       have f := (elementaryFactored (A := rowScale i (d i)) (.inl ⟨i,d i,hn i,rfl⟩)).mul ih
       convert f using 1
       ext j k
-      by_cases e : j = i
-      · subst j; simp [p030_l37,hi,diagonal_apply]; split <;> simp
-      · simp [p030_l37,e,diagonal_apply]
+      rw [p030_l37]
+      by_cases e : j = i <;> by_cases f : j = k <;> simp_all only [diagonal_apply, Finset.mem_insert, if_true, if_false, mul_one, one_mul, mul_zero, or_false, false_or, not_false_eq_true] <;> subst_vars <;> simp_all
   · intro t
     exact elementaryFactored (.inr (.inl ⟨t.i,t.j,t.c,t.hij,rfl⟩))
   · exact fun _ _ _ _ h₁ h₂ => h₁.mul h₂

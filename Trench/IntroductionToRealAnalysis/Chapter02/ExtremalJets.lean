@@ -43,7 +43,7 @@ theorem crossOdd (odd : Odd (n+1)) {u : ℝ → ℝ} (c : ContinuousAt u a)
     intro h
     obtain ⟨x,hx,v⟩ := (t.and (h.filter_mono m)).exists
     linarith [e x]
-  rw [IsLocalExtr,not_or]
+  rw [IsLocalExtr,IsExtrFilter,not_or]
   rcases p.lt_or_gt with h|h
   · have z := c.eventually (gt_mem_nhds h)
     exact ⟨q _ nhdsWithin_le_nhds ((r.and (z.filter_mono nhdsWithin_le_nhds)).mono
@@ -120,8 +120,7 @@ theorem exercise_2_5_13_c : IsLocalMin (fun x : ℝ => (1+x^2)/(1+x^3)) 0 := by
   filter_upwards [Ioo_mem_nhds (by norm_num : (-1:ℝ) < 0) zero_lt_one] with x hx
   have p := (show Odd 3 by decide).strictMono_pow hx.1
   norm_num at p ⊢
-  exact (one_le_div (by linarith : 0 < 1+x^3)).mpr (by nlinarith [mul_nonneg
-    (sq_nonneg x) (sub_nonneg.mpr hx.2.le)])
+  exact (one_le_div (by linarith : 0 < 1+x^3)).mpr (by nlinarith [mul_nonneg (sq_nonneg x) (sub_nonneg.mpr hx.2.le)])
 
 -- @119:50-51 QuadraticDenominatorMaximum
 theorem exercise_2_5_13_d : IsLocalMax (fun x : ℝ => (1+x^3)/(1+x^2)) 0 := by

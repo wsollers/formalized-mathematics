@@ -92,7 +92,7 @@ abbrev UniformExtensionToHull := @proposition_9_3_4
 
 lemma separatePole (k : IsCompact K) (hp : p ∉ K) (h : p210_l149 K (Rat {OnePoint.infty}) (kernel p)) :
     ∃ Q : ℂ[X], Q.eval p = 1 ∧ ∀ z ∈ K, ‖Q.eval z‖ < 1/2 := by
-  obtain ⟨M,m⟩ := k.exists_bound_of_continuousOn (continuousOn_id.sub_const p)
+  obtain ⟨M,m⟩ := k.exists_bound_of_continuousOn (continuousOn_id.sub (continuousOn_const (c := p)))
   obtain ⟨g,j,t⟩ := h ((1/2)/(|M|+1)) (by positivity)
   obtain ⟨P,rfl⟩ := p209_l23.mp j
   refine ⟨1-(Polynomial.X-Polynomial.C p)*P,by simp,fun z hz => ?_⟩
@@ -101,7 +101,7 @@ lemma separatePole (k : IsCompact K) (hp : p ∉ K) (h : p210_l149 K (Rat {OnePo
   simp only [Polynomial.eval_sub,Polynomial.eval_one,Polynomial.eval_mul,Polynomial.eval_X,
     Polynomial.eval_C]
   rw [show 1-(z-p)*P.eval z = (kernel p z-P.eval z)*(z-p) by
-    unfold kernel; field_simp; ring,norm_mul,← dist_eq_norm]
+    unfold kernel; field_simp,norm_mul,← dist_eq_norm]
   exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left ((m z hz).trans
     (by linarith [le_abs_self M] : M ≤ |M|+1)) dist_nonneg) b
 
@@ -150,13 +150,16 @@ theorem p215_l41 (k : IsCompact K) (e : Exterior K D) (m : p ∈ D) :
   have c := (punctureDomain u m).2
   have z : (insert p Dᶜ)ᶜ = D \ {p} := by ext; simp [and_comm]
   have h : ¬ IsBounded (D \ {p}) := fun b => e.2
-    (b.union isBounded_singleton |>.subset (by intro w hw
-      by_cases j : w = p; exact .inr j; exact .inl ⟨hw,j⟩))
+    ((b.union (isBounded_singleton (x := p))).subset (by
+      intro w hw
+      by_cases j : w = p
+      · exact .inr j
+      exact .inl ⟨hw,j⟩))
   refine ⟨a.insert _,by rwa [z],?_,separatePole a (not_not.mpr m)
     (fromExterior a (not_not.mpr m) ?_)⟩
   · refine ⟨⟨_,infinityOutside⟩,isPreconnected_of_forall OnePoint.infty ?_⟩
     intro x hx
-    cases x with
+    cases x using OnePoint.rec with
     | infty => exact ⟨{OnePoint.infty},singleton_subset_iff.mpr hx,rfl,rfl,isPreconnected_singleton⟩
     | coe q =>
       have b := finiteOutside.mp hx
@@ -197,7 +200,7 @@ theorem p216_l20 (u : PlaneDomain U) (k : IsCompact K) (s : K ⊆ U)
       intro e
       obtain ⟨R,w⟩ := b.exists_norm_le
       have a := w ((|R|+1:ℝ):ℂ) (by rw [e]; trivial)
-      simp [abs_of_pos (show 0 < |R|+1 by positivity)] at a
+      rw [Complex.norm_real,Real.norm_eq_abs,abs_of_pos (show 0 < |R|+1 by positivity)] at a
       linarith [le_abs_self R]
     obtain ⟨z,hz⟩ := nonempty_frontier_iff.mpr ⟨⟨p,m⟩,y⟩
     have v := (p215_l61 k p).2 hz
@@ -232,9 +235,8 @@ theorem p216_l25 {V : Set ℂ} (v : PlaneDomain V) (o : IsOpen U) (a : U.Nonempt
   obtain ⟨x,hx⟩ := a
   have j : (fun z => (z-p)*f z) =ᶠ[𝓝 x] (fun _ => 1) := by
     filter_upwards [o.eventually_mem hx] with z hz
-    rw [h hz,kernel,mul_inv_cancel₀ (sub_ne_zero.mpr (fun e => n (e ▸ hz)))]
-  have t := (((differentiableOn_id.sub_const p).mul d).analyticOnNhd v.1)
-    .eqOn_of_preconnected_of_eventuallyEq (analyticOnNhd_const (v := (1:ℂ)))
+    rw [h hz,kernel,mul_inv_cancel₀ (sub_ne_zero.mpr (fun e : z = p => n (e ▸ hz)))]
+  have t := (((differentiableOn_id.sub_const p).mul d).analyticOnNhd v.1).eqOn_of_preconnected_of_eventuallyEq (analyticOnNhd_const (v := (1:ℂ)))
       v.2.isPreconnected (s hx) j
   refine ⟨fun z hz => ?_,fun hp => by simpa using t hp⟩
   have b : z-p ≠ 0 := sub_ne_zero.mpr hz.2

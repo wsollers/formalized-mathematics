@@ -47,6 +47,7 @@ theorem example_2_20 :
   · rintro ⟨K, _, h⟩
     obtain ⟨i, hi⟩ := (counting_tendsto.eventually_gt_atTop K).exists
     have hb := h (reciprocal i) ⟨reciprocal_pos i, reciprocal_le_one i⟩
+    dsimp only at hb
     rw [p017_l74.1] at hb
     exact hi.not_ge ((le_abs_self _).trans hb)
   · intro δ hδ _

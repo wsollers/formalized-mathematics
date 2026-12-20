@@ -42,16 +42,16 @@ theorem example_6_3_10 (x : E 3) :
     intro i j; have r := ray z (axis j)
     change HasDerivAt (fun t : ℝ => perturb (z+t • axis j) i) _ 0
     fin_cases i
-    · convert (((r 0).add (r 1)).add (((r 2).sub_const 1).pow 2)).add_const 1 using 1 <;>
-        fin_cases j <;> norm_num [perturb,axis,EuclideanSpace.single_apply] <;> ring
-    · convert (((r 1).add (r 2)).add (((r 0).sub_const 1).pow 2)).sub_const 1 using 1 <;>
-        fin_cases j <;> norm_num [perturb,axis,EuclideanSpace.single_apply] <;> ring
-    · convert (((r 2).add (r 0)).add (((r 1).sub_const 2).pow 2)).add_const 3 using 1 <;>
-        fin_cases j <;> norm_num [perturb,axis,EuclideanSpace.single_apply] <;> ring
+    · convert! (((r 0).add (r 1)).add (((r 2).sub_const 1).pow 2)).add_const 1 using 1 <;>
+        fin_cases j <;> norm_num [Matrix.cons_val_two,Fin.ext_iff,Pi.pow_def,Pi.mul_def,Pi.sub_def,Pi.add_def,perturb,axis,EuclideanSpace.single_apply] <;> ring
+    · convert! (((r 1).add (r 2)).add (((r 0).sub_const 1).pow 2)).sub_const 1 using 1 <;>
+        fin_cases j <;> norm_num [Matrix.cons_val_two,Fin.ext_iff,Pi.pow_def,Pi.mul_def,Pi.sub_def,Pi.add_def,perturb,axis,EuclideanSpace.single_apply] <;> ring
+    · convert! (((r 2).add (r 0)).add (((r 1).sub_const 2).pow 2)).add_const 3 using 1 <;>
+        fin_cases j <;> norm_num [Matrix.cons_val_two,Fin.ext_iff,Pi.pow_def,Pi.mul_def,Pi.sub_def,Pi.add_def,perturb,axis,EuclideanSpace.single_apply] <;> ring
   refine ⟨valueOfDerivative (d x),?_,inverseFit_of c ?_ (d _) ?_⟩
-  · norm_num [J,p394_l40,valueOfDerivative (d _),det_fin_three]
-  · ext i; fin_cases i <;> norm_num [perturb]
-  · ext i j; fin_cases i <;> fin_cases j <;> norm_num [mul_apply,Fin.sum_univ_succ,one_apply]
+  · norm_num [Matrix.cons_val_two,Fin.ext_iff,Pi.pow_def,Pi.mul_def,Pi.sub_def,Pi.add_def,J,p394_l40,valueOfDerivative (d _),det_fin_three]
+  · ext i; fin_cases i <;> norm_num [Matrix.cons_val_two,Fin.ext_iff,Pi.pow_def,Pi.mul_def,Pi.sub_def,Pi.add_def,perturb]
+  · ext i j; fin_cases i <;> fin_cases j <;> norm_num [Matrix.cons_val_two,Fin.ext_iff,Pi.pow_def,Pi.mul_def,Pi.sub_def,Pi.add_def,mul_apply,Fin.sum_univ_succ,one_apply]
 
 theorem exercise_6_3_19 [NeZero n] :
     Function.Bijective (cubes (n := n)) ∧ J (cubes (n := n)) 0 = 0 ∧
@@ -92,57 +92,57 @@ theorem exercise_6_3_20_a :
   have c : ContDiff ℝ 1 polynomialA := by
     rw [contDiff_piLp]; intro i; fin_cases i <;> simp [polynomialA] <;> fun_prop
   refine inverseFit_of (A := !![-8,5;3,-5]) c ?_ ?_ ?_
-  · ext i; fin_cases i <;> norm_num [polynomialA]
+  · ext i; fin_cases i <;> norm_num [Matrix.cons_val_two,Fin.ext_iff,Pi.pow_def,Pi.mul_def,Pi.sub_def,Pi.add_def,polynomialA]
   · apply byRows (c.differentiable one_ne_zero _)
     intro i j; have d := ray !₂[1,-1] (axis j)
     change HasDerivAt (fun t : ℝ => polynomialA (!₂[1,-1]+t • axis j) i) _ 0
     fin_cases i
-    · convert (((d 0).pow 4).mul ((d 1).pow 5)).sub ((d 0).const_mul 4) using 1 <;>
-        fin_cases j <;> norm_num [polynomialA,axis,EuclideanSpace.single_apply]
-    · convert (((d 0).pow 3).mul ((d 1).pow 2)).sub ((d 1).const_mul 3) using 1 <;>
-        fin_cases j <;> norm_num [polynomialA,axis,EuclideanSpace.single_apply]
-  · ext i j; fin_cases i <;> fin_cases j <;> norm_num [mul_apply,Fin.sum_univ_succ,one_apply]
+    · convert! (((d 0).pow 4).mul ((d 1).pow 5)).sub ((d 0).const_mul 4) using 1 <;>
+        fin_cases j <;> norm_num [Matrix.cons_val_two,Fin.ext_iff,Pi.pow_def,Pi.mul_def,Pi.sub_def,Pi.add_def,polynomialA,axis,EuclideanSpace.single_apply]
+    · convert! (((d 0).pow 3).mul ((d 1).pow 2)).sub ((d 1).const_mul 3) using 1 <;>
+        fin_cases j <;> norm_num [Matrix.cons_val_two,Fin.ext_iff,Pi.pow_def,Pi.mul_def,Pi.sub_def,Pi.add_def,polynomialA,axis,EuclideanSpace.single_apply]
+  · ext i j; fin_cases i <;> fin_cases j <;> norm_num [Matrix.cons_val_two,Fin.ext_iff,Pi.pow_def,Pi.mul_def,Pi.sub_def,Pi.add_def,mul_apply,Fin.sum_univ_succ,one_apply]
 
 theorem exercise_6_3_20_b :
     inverseFit polynomialB !₂[1,1] !₂[2,3] ((1/6:ℝ) • !![4,-2;-3,3]) := by
   have c : ContDiff ℝ 1 polynomialB := by
     rw [contDiff_piLp]; intro i; fin_cases i <;> simp [polynomialB] <;> fun_prop
   refine inverseFit_of (A := !![3,2;3,4]) c ?_ ?_ ?_
-  · ext i; fin_cases i <;> norm_num [polynomialB]
+  · ext i; fin_cases i <;> norm_num [Matrix.cons_val_two,Fin.ext_iff,Pi.pow_def,Pi.mul_def,Pi.sub_def,Pi.add_def,polynomialB]
   · apply byRows (c.differentiable one_ne_zero _)
     intro i j; have d := ray !₂[1,1] (axis j)
     change HasDerivAt (fun t : ℝ => polynomialB (!₂[1,1]+t • axis j) i) _ 0
     fin_cases i
-    · convert (((d 0).pow 2).mul (d 1)).add ((d 0).mul (d 1)) using 1 <;>
-        fin_cases j <;> norm_num [polynomialB,axis,EuclideanSpace.single_apply]
-    · convert (((d 0).const_mul 2).mul (d 1)).add ((d 0).mul ((d 1).pow 2)) using 1 <;>
-        fin_cases j <;> norm_num [polynomialB,axis,EuclideanSpace.single_apply]
-  · ext i j; fin_cases i <;> fin_cases j <;> norm_num [mul_apply,Fin.sum_univ_succ,one_apply]
+    · convert! (((d 0).pow 2).mul (d 1)).add ((d 0).mul (d 1)) using 1 <;>
+        fin_cases j <;> norm_num [Matrix.cons_val_two,Fin.ext_iff,Pi.pow_def,Pi.mul_def,Pi.sub_def,Pi.add_def,polynomialB,axis,EuclideanSpace.single_apply]
+    · convert! (((d 0).const_mul 2).mul (d 1)).add ((d 0).mul ((d 1).pow 2)) using 1 <;>
+        fin_cases j <;> norm_num [Matrix.cons_val_two,Fin.ext_iff,Pi.pow_def,Pi.mul_def,Pi.sub_def,Pi.add_def,polynomialB,axis,EuclideanSpace.single_apply]
+  · ext i j; fin_cases i <;> fin_cases j <;> norm_num [Matrix.cons_val_two,Fin.ext_iff,Pi.pow_def,Pi.mul_def,Pi.sub_def,Pi.add_def,mul_apply,Fin.sum_univ_succ,one_apply]
 
 theorem exercise_6_3_20_c :
     inverseFit polynomialC !₂[0,1,1] !₂[1,1,2] !![0,-1,1;-1,1,0;1,0,0] := by
   have c : ContDiff ℝ 1 polynomialC := by
     rw [contDiff_piLp]; intro i; fin_cases i <;> simp [polynomialC] <;> fun_prop
   refine inverseFit_of (A := !![0,0,1;0,1,1;1,1,1]) c ?_ ?_ ?_
-  · ext i; fin_cases i <;> norm_num [polynomialC]
+  · ext i; fin_cases i <;> norm_num [Matrix.cons_val_two,Fin.ext_iff,Pi.pow_def,Pi.mul_def,Pi.sub_def,Pi.add_def,polynomialC]
   · apply byRows (c.differentiable one_ne_zero _)
     intro i j; have d := ray !₂[0,1,1] (axis j)
     change HasDerivAt (fun t : ℝ => polynomialC (!₂[0,1,1]+t • axis j) i) _ 0
     fin_cases i
-    · convert (((((d 0).pow 2).const_mul 2).mul (d 1)).add ((d 0).pow 3)).add (d 2) using 1 <;>
-        fin_cases j <;> norm_num [polynomialC,axis,EuclideanSpace.single_apply]
-    · convert ((d 0).pow 3).add ((d 1).mul (d 2)) using 1 <;>
-        fin_cases j <;> norm_num [polynomialC,axis,EuclideanSpace.single_apply]
-    · convert ((d 0).add (d 1)).add (d 2) using 1 <;>
-        fin_cases j <;> norm_num [polynomialC,axis,EuclideanSpace.single_apply]
-  · ext i j; fin_cases i <;> fin_cases j <;> norm_num [mul_apply,Fin.sum_univ_succ,one_apply]
+    · convert! (((((d 0).pow 2).const_mul 2).mul (d 1)).add ((d 0).pow 3)).add (d 2) using 1 <;>
+        fin_cases j <;> norm_num [Matrix.cons_val_two,Fin.ext_iff,Pi.pow_def,Pi.mul_def,Pi.sub_def,Pi.add_def,polynomialC,axis,EuclideanSpace.single_apply]
+    · convert! ((d 0).pow 3).add ((d 1).mul (d 2)) using 1 <;>
+        fin_cases j <;> norm_num [Matrix.cons_val_two,Fin.ext_iff,Pi.pow_def,Pi.mul_def,Pi.sub_def,Pi.add_def,polynomialC,axis,EuclideanSpace.single_apply]
+    · convert! ((d 0).add (d 1)).add (d 2) using 1 <;>
+        fin_cases j <;> norm_num [Matrix.cons_val_two,Fin.ext_iff,Pi.pow_def,Pi.mul_def,Pi.sub_def,Pi.add_def,polynomialC,axis,EuclideanSpace.single_apply]
+  · ext i j; fin_cases i <;> fin_cases j <;> norm_num [Matrix.cons_val_two,Fin.ext_iff,Pi.pow_def,Pi.mul_def,Pi.sub_def,Pi.add_def,mul_apply,Fin.sum_univ_succ,one_apply]
 
 theorem exercise_6_3_20_d :
     inverseFit latitude !₂[1,π/2,π] !₂[0,-1,0] !![0,-1,0;1,0,0;0,0,-1] := by
   refine inverseFit_of ?_ ?_ (exercise_6_2_14_b _).1 ?_
   · rw [contDiff_piLp]; intro i; fin_cases i <;> simp [latitude] <;> fun_prop
   · ext i; fin_cases i <;> simp [latitude]
-  · ext i j; fin_cases i <;> fin_cases j <;> norm_num [mul_apply,Fin.sum_univ_succ,one_apply]
+  · ext i j; fin_cases i <;> fin_cases j <;> norm_num [Matrix.cons_val_two,Fin.ext_iff,Pi.pow_def,Pi.mul_def,Pi.sub_def,Pi.add_def,mul_apply,Fin.sum_univ_succ,one_apply]
 
 theorem exercise_6_3_21 {G : E 3 → E 3} {S : Set (E 3)} (h : Regular latitude S)
     (l : LeftInvOn G latitude S) (x : E 3) (p : x ∈ S) :

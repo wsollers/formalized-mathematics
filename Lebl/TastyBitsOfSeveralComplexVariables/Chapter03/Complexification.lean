@@ -29,12 +29,12 @@ def lift (p : FormalMultilinearSeries ℝ E ℂ) : FormalMultilinearSeries ℂ H
 theorem lift_apply (p : FormalMultilinearSeries ℝ E ℂ) (x : E) (m : ℕ) :
     B.lift p m (fun _ => A.e x) = p m (fun _ => x) := by
   classical
-  conv_rhs => arg 1; ext; rw [← B.expand x]
+  conv_rhs => rw [show (fun _ : Fin m => x) = (fun _ => ∑ i, B.u i x • B.v i) from funext fun _ => (B.expand x).symm]
   rw [(p m).map_sum (fun (_ : Fin m) i => B.u i x • B.v i)]
   unfold lift
   rw [ContinuousMultilinearMap.sum_apply]
   refine Finset.sum_congr rfl fun w _ => ?_
-  rw [(p m).map_smul_univ (fun i => B.u (w i) x) (B.v ∘ w)]
+  rw [(p m).map_smul_univ (fun i => B.u (w i) x) (fun i => B.v (w i))]
   simp [Function.comp_def,B.trace,Complex.real_smul,mul_comm]
 
 lemma positive (p : FormalMultilinearSeries ℝ E ℂ) (hp : 0 < p.radius) :
@@ -47,7 +47,7 @@ lemma positive (p : FormalMultilinearSeries ℝ E ℂ) (hp : 0 < p.radius) :
   have kv (i) : ‖B.v i‖ ≤ (K:ℝ) ∧ ‖B.c i‖ ≤ (K:ℝ) := by
     have h : ‖B.v i‖₊ + ‖B.c i‖₊ ≤ K :=
       (Finset.single_le_sum (f := fun j => ‖B.v j‖₊ + ‖B.c j‖₊)
-        (fun j _ => zero_le _) (Finset.mem_univ i)).trans (le_add_self)
+        (fun j _ => zero_le) (Finset.mem_univ i)).trans (le_add_self)
     exact ⟨by exact_mod_cast (le_self_add.trans h : ‖B.v i‖₊ ≤ K),
       by exact_mod_cast (le_add_self.trans h : ‖B.c i‖₊ ≤ K)⟩
   have bound (m) : ‖B.lift p m‖ ≤ ‖p m‖ * (D:ℝ)^m := by
@@ -89,7 +89,7 @@ theorem local_extension {f : E → ℂ} {a : E} (hf : AnalyticAt ℝ f a) :
   refine ⟨fun z => q.sum (z - A.e a),?_,?_⟩
   · have a0 : AnalyticAt ℂ q.sum (A.e a - A.e a) := by
       rw [sub_self]; exact (q.hasFPowerSeriesOnBall pos).analyticAt
-    exact a0.comp (analyticAt_id.sub analyticAt_const)
+    exact a0.comp (f := fun z => z - A.e a) (analyticAt_id.sub analyticAt_const)
   · filter_upwards [h.eventually_hasSum_sub] with x hx
     rw [← map_sub]
     change (∑' m, B.lift p m fun _ => A.e (x-a)) = f x
@@ -132,7 +132,7 @@ lemma bar_norm (z : Space n) : ‖bar z‖ = ‖z‖ := by
   have l (x : Space n) : ‖bar x‖ ≤ ‖x‖ :=
     (pi_norm_le_iff_of_nonneg (norm_nonneg _)).mpr fun i => by
       simpa [bar] using norm_le_pi_norm x i
-  exact le_antisymm (l z) (by simpa [bar] using l (bar z))
+  exact le_antisymm (l z) (by simpa only [show bar (bar z) = z by ext; simp [bar]] using l (bar z))
 
 def diagonalForm (n : ℕ) : RealForm (Space n) (Space n × Space n) where
   e := (ContinuousLinearMap.id ℝ _).prod (conjugation n)

@@ -58,10 +58,11 @@ theorem p256_l39 : StrictMonoOn shrink (Ici 0) ∧
   · change 0 ≤ a at ha
     change 0 ≤ b at hb
     exact (div_lt_div_iff₀ (by linarith : 0 < a+1) (by linarith : 0 < b+1)).2 (by nlinarith)
-  · convert (hasDerivAt_id' t).div ((hasDerivAt_id' t).add_const 1) (by linarith) using 1
-    ring
+  · have hd := (hasDerivAt_id' t).div ((hasDerivAt_id' t).add_const 1) (by linarith)
+    unfold shrink
+    simpa [Pi.div_def, sub_eq_add_neg, add_assoc] using hd
   · have h : Tendsto (fun t : ℝ => t+1) atTop atTop :=
-      tendsto_atTop_mono (fun t => by linarith) tendsto_id
+      tendsto_atTop_mono (fun t => le_add_of_nonneg_right zero_le_one) tendsto_id
     refine (show Tendsto (fun t : ℝ => 1-(t+1)⁻¹) atTop (𝓝 1) by
       simpa using (tendsto_const_nhds (x := (1:ℝ))).sub h.inv_tendsto_atTop).congr' ?_
     filter_upwards [eventually_gt_atTop (0:ℝ)] with t ht
@@ -83,7 +84,7 @@ theorem compressed (X : Type*) [MetricSpace X] :
 theorem example_7_1_3 : definition_7_1_1 (fun x y : ℝ => shrink |x-y|) ∧
     ∀ x y : ℝ, shrink |x-y| < 1 := by
   change definition_7_1_1 (fun x y : ℝ => shrink |x-y|) ∧ _
-  convert compressed ℝ using 1 <;> ext <;> simp [Real.dist_eq]
+  simpa only [Real.dist_eq] using compressed ℝ
 abbrev CompressedLine := example_7_1_3 -- 256:31-257:22 The transformed absolute difference is a metric strictly below one.
 
 abbrev p257_l26 (n : ℕ) := EuclideanSpace ℝ (Fin n)
@@ -115,7 +116,7 @@ theorem example_7_1_6 (z w : ℂ) : Complex.I^2 = -1 ∧
   have t (u : ℂ) : ‖u‖ = Real.sqrt (u.re^2+u.im^2) := by
     rw [← Real.sqrt_sq (norm_nonneg u),Complex.sq_norm,Complex.normSq_apply,pow_two,pow_two]
   rw [dist_eq_norm]
-  exact ⟨Complex.I_sq,Complex.re_add_im z,by ext <;> simp,t z,
+  exact ⟨Complex.I_sq,Complex.re_add_im z,by apply Complex.ext <;> simp,t z,
     by simpa using t (z-w),s z,s (z-w)⟩
 abbrev ComplexPlaneDistance := example_7_1_6 -- 259:3-15 Modulus and distance from the two coordinates and from conjugation.
 
@@ -144,8 +145,9 @@ theorem p260_l92 {r : ℝ} (p : 0 < r) :
   refine ⟨fun _ _ => mul_nonneg p.le (angle_nonneg ..),fun x y => ⟨fun e =>
     Subtype.ext (eq_of_angle_eq_zero_of_norm_eq ((mul_eq_zero.mp e).resolve_left p.ne')
       ((n x).trans (n y).symm)),?_⟩,fun x y => by rw [angle_comm],
-    fun x y z => by rw [← mul_add]; exact mul_le_mul_of_nonneg_left
-      (angle_le_angle_add_angle ..) p.le⟩
+    fun x y z => by
+      rw [← mul_add]
+      exact mul_le_mul_of_nonneg_left (angle_le_angle_add_angle ..) p.le⟩
   rintro rfl
   rw [angle_self (by intro h; have := n x; rw [h,norm_zero] at this; linarith),mul_zero]
 abbrev ScaledCentralAngle := @p260_l92 -- 260:92-95 Positive radius times central angle gives a metric on that sphere.

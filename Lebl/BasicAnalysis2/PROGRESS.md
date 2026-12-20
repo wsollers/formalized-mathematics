@@ -1,6 +1,16 @@
 # Basic Analysis II: coverage
 
-**Lean was not run. All drafts remain unverified.** Implemented counts
+**Build status**
+
+Lake includes this book in the [default build](../../BUILD.md).
+The pinned toolchain compiled all 108 modules and the book aggregate
+with `lake build Lebl.BasicAnalysis2`. The [issue register](coverage/issues.json)
+tracks statements that remain unresolved as printed. The notes below
+describe the original source inventory.
+
+## Source inventory
+
+Implemented counts
 authored definitions and proof scripts, referenced counts direct reuse,
 and open counts claims not established as stated. These are source records,
 not proof-checking results. See [the manifest](coverage/manifest.json)
@@ -153,4 +163,4 @@ running header; pp. 209–217 contain further reading, index and notation,
 not additional exercises or solutions.
 
 **Next:** Lebl, *Tasty Bits of Several Complex Variables*, Chapter 00,
-PDF p. 5. Lean was not run; all drafts remain unverified.
+PDF p. 5.

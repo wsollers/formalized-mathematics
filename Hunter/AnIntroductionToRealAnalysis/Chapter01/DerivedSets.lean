@@ -32,7 +32,7 @@ abbrev InfiniteLocalIntersection := @p010_l13
 theorem definition_1_29 (s : Set ℝ) (x : ℝ) :
     x ∈ derivedSet s ↔ ∃ u : ℕ → ℝ, (∀ i, u i ∈ s ∧ u i ≠ x) ∧ Tendsto u atTop (𝓝 x) := by
   simp only [mem_derivedSet, accPt_principal_iff_clusterPt, ← mem_closure_iff_clusterPt,
-    mem_closure_iff_seq_limit, mem_sdiff, mem_singleton_iff]
+    mem_closure_iff_seq_limit, Set.mem_sdiff, mem_singleton_iff]
 
 abbrev AccumulationSequences := definition_1_29
 

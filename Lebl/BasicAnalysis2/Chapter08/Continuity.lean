@@ -135,7 +135,7 @@ theorem scalarCriterion {U : Set (E n)} (hu : IsOpen U) {f : E n → ℝ} :
     let η := ε/(n+1:ℝ)
     have hη : 0 < η := by unfold η; positivity
     have close : ∀ᶠ y in 𝓝 x, y ∈ U ∧ ∀ i, |part f y i-part f x i| < η := by
-      refine (hu.mem_nhds hx : ∀ᶠ y in 𝓝 x, y ∈ U).and (eventually_all.mpr fun i => ?_)
+      refine (eventually_mem_set.mpr (hu.mem_nhds hx)).and (eventually_all.mpr fun i => ?_)
       simpa [Metric.mem_ball,Real.dist_eq] using
         ((hp i).2.continuousAt (hu.mem_nhds hx)).tendsto.eventually (ball_mem_nhds _ hη)
     obtain ⟨δ,hδ,hc⟩ := Metric.mem_nhds_iff.mp close
@@ -223,7 +223,7 @@ theorem p049_l91 {ι : Type*} [Fintype ι] (a : ι → ℝ) (k : ι → Fin n �
     apply Finset.prod_congr rfl
     intro l hl; simp [(Finset.mem_erase.mp hl).1]
   simp_rw [e,q]
-  convert ((((hasDerivAt_id' (0:ℝ)).const_add (x j)).pow (k i j)).mul_const P).const_mul (a i) using 1
+  convert! ((((hasDerivAt_id' (0:ℝ)).const_add (x j)).pow (k i j)).mul_const P).const_mul (a i) using 1
   simp; ring
 abbrev DifferentiateMonomials := @p049_l91 -- 49:83-101 Lower the selected exponent, multiplying its coefficient by the old exponent, including the zero case.
 
@@ -267,7 +267,7 @@ theorem exercise_8_4_10 {U K : Set (E n)} {f : E n → E m} {M : ℝ}
     intro y hy z hz
     rw [dist_eq_norm,dist_eq_norm]
     exact (proposition_8_4_2 (convex_ball x r) (fun _ ht => d _ (h ht))
-      (fun _ ht => b _ (h ht)) hy hz).trans (mul_le_mul_of_nonneg_right Real.le_coe_toNNReal (norm_nonneg _))
+      (fun _ ht => b _ (h ht)) hy hz).trans (mul_le_mul_of_nonneg_right (Real.le_coe_toNNReal _) (norm_nonneg _))
   obtain ⟨c,h⟩ := l.exists_lipschitzOnWith_of_compact kc
   refine ⟨max M (c:ℝ),le_max_left _ _,fun x hx y hy => ?_⟩
   simpa [dist_eq_norm] using (h.dist_le_mul x hx y hy).trans

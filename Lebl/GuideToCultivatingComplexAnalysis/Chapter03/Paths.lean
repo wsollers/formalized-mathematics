@@ -12,11 +12,11 @@ variable {a b c d : ℝ} {γ α : ℝ → ℂ} {f g : ℂ → ℂ} {U : Set ℂ}
 
 -- A binary subdivision, with an independent continuous velocity on each closed piece.
 inductive Pieces (reg : Bool) (γ : ℝ → ℂ) : ℝ → ℝ → Prop
-  | arc {a b} (lt : a < b) (v : ℝ → ℂ)
+  | arc {a b : ℝ} (lt : a < b) (v : ℝ → ℂ)
       (cont : ContinuousOn γ (Icc a b)) (cv : ContinuousOn v (Icc a b))
       (D : ∀ t ∈ Ioo a b, HasDerivAt γ (v t) t)
       (nz : reg = true → ∀ t ∈ Icc a b, v t ≠ 0) : Pieces reg γ a b
-  | join {a b c} : Pieces reg γ a b → Pieces reg γ b c → Pieces reg γ a c
+  | join {a b c : ℝ} : Pieces reg γ a b → Pieces reg γ b c → Pieces reg γ a c
 
 def definition_3_1_1 (γ : ℝ → ℂ) (a b : ℝ) := Pieces true γ a b
 abbrev RegularPath := definition_3_1_1
@@ -48,7 +48,7 @@ theorem Pieces.congr (h : Pieces reg γ a b) (e : EqOn γ α (Icc a b)) : Pieces
   induction h with
   | arc lt v k u D nz =>
     refine .arc lt v (k.congr e.symm) u (fun t ht => (D t ht).congr_of_eventuallyEq ?_) nz
-    exact (Ioo_mem_nhds ht.1 ht.2).mono fun x hx => (e (Ioo_subset_Icc_self hx)).symm
+    exact (eventually_mem_set.mpr (Ioo_mem_nhds ht.1 ht.2)).mono fun x hx => (e (Ioo_subset_Icc_self hx)).symm
   | join p q l r =>
     exact .join (l (e.mono (Icc_subset_Icc le_rfl q.lt.le)))
       (r (e.mono (Icc_subset_Icc p.lt.le le_rfl)))
@@ -82,7 +82,7 @@ theorem example_3_1_2 : SimpleLoop square 0 4 := by
         simpa using (((hasDerivAt_id' t).ofReal_comp.const_sub 3).add_const I))) ?_
     intro t ht
     rcases ht.1.eq_or_lt with h|h
-    · norm_num [← h, square]; ring
+    · norm_num [← h, square]
     simp [square, ht.2, h.not_ge, show ¬ t ≤ 1 by linarith]
   have h₄ : Pieces true square 3 4 := by
     refine Pieces.congr (straight (γ := fun t => I * (4 - (t : ℂ)))
@@ -148,13 +148,17 @@ theorem p053_l45 (h : Pieces reg γ a b) (k : ContinuousOn f (γ '' Icc a b)) :
     ComplexIntegral (fun t => f (γ t) * deriv γ t) a b = Line γ a b f := by
   have w := k.comp (p052_l28 h) (mapsTo_image _ _)
   have r := riOfPieces h (fun t v => (f (γ t) * v).re)
-    (fun _ _ _ s cv => ((w.mono s).mul cv).re)
+    (fun _ _ _ s cv => continuous_re.comp_continuousOn ((w.mono s).mul cv))
   have i := riOfPieces h (fun t v => (f (γ t) * v).im)
-    (fun _ _ _ s cv => ((w.mono s).mul cv).im)
+    (fun _ _ _ s cv => continuous_im.comp_continuousOn ((w.mono s).mul cv))
   refine ⟨⟨r.1, i.1⟩, ?_⟩
   unfold ComplexIntegral Chapter01.p012_l29 Line definition_3_1_3
-  rw [p185_l60 r.1 r.2, p185_l60 i.1 i.2, Complex.reCLM.intervalIntegral_comp_comm (h.int k),
-    Complex.imCLM.intervalIntegral_comp_comm (h.int k), mul_comm I, Complex.re_add_im]
+  rw [p185_l60 r.1 r.2, p185_l60 i.1 i.2, mul_comm I]
+  have er := Complex.reCLM.intervalIntegral_comp_comm (h.int k)
+  have ei := Complex.imCLM.intervalIntegral_comp_comm (h.int k)
+  simp only [Complex.reCLM_apply] at er
+  simp only [Complex.imCLM_apply] at ei
+  rw [er,ei,Complex.re_add_im]
 abbrev RiemannLineBridge := @p053_l45
 
 theorem p054_l49 : Line γ a b f = ∫ t in a..b,
@@ -177,11 +181,14 @@ theorem exercise_3_1_4 (h : Pieces reg γ a b) (p : ContinuousOn f (γ '' Icc a 
   have cf : ContinuousOn F (γ '' Icc a b) := (p.sub (continuousOn_const.mul q)).div_const _
   have cg : ContinuousOn G (γ '' Icc a b) := (p.add (continuousOn_const.mul q)).div_const _
   have key : ∀ z v : ℂ, f z * v.re + g z * v.im = F z * v + G z * conj v := by
-    intro z v; dsimp [F,G]; ext <;> simp [Complex.div_re, Complex.div_im] <;> ring
+    intro z v; dsimp [F,G]; apply Complex.ext <;> simp [Complex.div_re, Complex.div_im] <;> ring
   refine ⟨F,G,cf,cg,key,?_⟩
   have j := h.int (continuous_conj.comp_continuousOn cg)
   unfold Line definition_3_1_3
-  rw [← intervalIntegral.intervalIntegral_conj, ← intervalIntegral.integral_add (h.int cf) j.conj]
+  have jc : IntervalIntegrable (fun t => conj (conj (G (γ t)) * deriv γ t)) volume a b :=
+    ⟨Complex.conjCLE.toContinuousLinearMap.integrable_comp j.1,
+      Complex.conjCLE.toContinuousLinearMap.integrable_comp j.2⟩
+  rw [← intervalIntegral.intervalIntegral_conj, ← intervalIntegral.integral_add (h.int cf) jc]
   apply intervalIntegral.integral_congr
   intro t _
   simp only [key, map_mul, starRingEnd_self_apply]
@@ -241,9 +248,9 @@ theorem proposition_3_1_7 (h : RegularPath γ a b) {V : Set ℂ}
     apply intervalIntegral.integral_congr_Ioo_of_le lt.le
     intro t ht
     simp [(D t ht).deriv, (H t ht).deriv, mul_assoc]
-  | join P Q L R =>
-    have s := Icc_subset_Icc (le_refl _) Q.lt.le
-    have t := Icc_subset_Icc P.lt.le (le_refl _)
+  | @join a b c P Q L R =>
+    have s := Icc_subset_Icc (le_refl a) Q.lt.le
+    have t := Icc_subset_Icc P.lt.le (le_refl c)
     obtain ⟨u,e⟩ := L (m.mono_left s) (fun hr _ h => nr hr _ (s h))
     obtain ⟨w,d⟩ := R (m.mono_left t) (fun hr _ h => nr hr _ (t h))
     refine ⟨u.join w, ?_⟩
@@ -267,7 +274,7 @@ theorem proposition_3_1_8 (h : Pieces reg γ a b) (k : ContinuousOn f (γ '' Icc
     ‖Line γ a b f‖ ≤ (∫ t in a..b, ‖f (γ t)‖ * ‖deriv γ t‖) ∧
     ∀ M : ℝ, (∀ z ∈ γ '' Icc a b, ‖f z‖ ≤ M) → ‖Line γ a b f‖ ≤ M * Length γ a b := by
   have e : ‖Line γ a b f‖ ≤ (∫ t in a..b, ‖f (γ t)‖ * ‖deriv γ t‖) := by
-    simpa only [norm_mul] using intervalIntegral.norm_integral_le_integral_norm
+    simpa only [norm_mul] using! intervalIntegral.norm_integral_le_integral_norm
       (f := fun t => f (γ t) * deriv γ t) (μ := volume) h.lt.le
   refine ⟨e, fun M m => e.trans ?_⟩
   unfold Length p057_l93

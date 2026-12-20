@@ -20,7 +20,7 @@ private lemma penalize {K : Set (ℂ × E)} (k : IsCompact K)
     {f : ℂ × E → EReal} (c : UpperSemicontinuousOn f K) (nt : ∀ q ∈ K, f q ≠ ⊤)
     {b : ℝ} {x : ℂ} (hx : (x,0) ∈ K) (high : (b : EReal) < f (x,0))
     (edge : ∀ q ∈ K, q.2 = 0 → (b : EReal) ≤ f q → q ∈ interior K) :
-    ∃ M > 0, ∃ q ∈ interior K, (b : EReal) < f q + ↑(-M * ‖q.2‖^2) ∧
+    ∃ M : ℝ, 0 < M ∧ ∃ q ∈ interior K, (b : EReal) < f q + ↑(-M * ‖q.2‖^2) ∧
       IsMaxOn (fun p => f p + ↑(-M * ‖p.2‖^2)) K q := by
   obtain ⟨w,hw,m⟩ := c.exists_isMaxOn ⟨_,hx⟩ k
   have eq := EReal.coe_toReal (nt w hw) (high.trans_le (m hx)).ne_bot
@@ -180,7 +180,7 @@ private lemma disc_compare [FiniteDimensional ℂ E] {U : Set E} {u : E → ERea
       have ge := large.trans (add_le_add p le_rfl)
       rw [← EReal.coe_add,EReal.coe_le_coe_iff,← dist_eq_norm,y] at ge
       linarith
-    exact interior_maximal (prod_mono ball_subset_closedBall ball_subset_closedBall)
+    exact interior_maximal (Set.prod_mono ball_subset_closedBall ball_subset_closedBall)
       (isOpen_ball.prod isOpen_ball) ⟨i,by rw [z]; exact mem_ball_self pos⟩
   obtain ⟨M,hm,⟨y,v⟩,hv,big,max⟩ := penalize
     (show IsCompact K from (isCompact_closedBall _ _).prod (isCompact_closedBall _ _))
@@ -196,7 +196,7 @@ private lemma disc_compare [FiniteDimensional ℂ E] {U : Set E} {u : E → ERea
     simp [F,T,e] at big
   refine tangent_comparison o h hy he hm d hg (m (interior_subset hv)) fin ?_
   filter_upwards [mem_interior_iff_mem_nhds.mp hv] with q hq
-  simpa only [F,T,add_assoc,← EReal.coe_add,neg_mul,sub_eq_add_neg,add_assoc] using max hq
+  simpa only [F,T,add_assoc,← EReal.coe_add,neg_mul,sub_eq_add_neg,add_assoc] using! max hq
 
 end Tube
 
@@ -260,7 +260,7 @@ theorem theorem_2_5_2 (h : p090_l22 U {f | p084_l03 U f}) : discProperty U := by
   apply iUnion_subset
   rintro i _ ⟨z,hz,rfl⟩
   refine ⟨s i hz,fun f hf => (p090_l06 h.1 hf (d i) (s i) _ hz).trans ?_⟩
-  exact sSup_le_sSup (image_mono (subset_iUnion _ i))
+  exact sSup_le_sSup (image_mono (subset_iUnion (fun j => φ j '' frontier Chapter00.UnitDisc) i))
 abbrev CompactRimsControlDiscs := @theorem_2_5_2
 
 abbrev theorem_2_5_6_iii_iv := @theorem_2_5_2

@@ -154,8 +154,8 @@ theorem exercise_3_5_9_b (f : ℝ → ℝ) (p : Function.Periodic f 2) :
         (continuousAt_const.sub (continuousAt_id.pow 2)) (stretchDen b).ne'
     exact (u.continuousAt.comp z).congr_of_eventuallyEq
       (mem_of_superset (isOpen_Ioo.mem_nhds b) fun _ w => eq w)
-  exact (k.comp (continuousAt_id.sub continuousAt_const)).congr_of_eventuallyEq
-    (Eventually.of_forall fun _ => (p.sub_zsmul_eq n).symm)
+  exact (k.comp (f := fun y : ℝ => y - n • (2:ℝ)) (x := x) (by fun_prop)).congr_of_eventuallyEq
+    (Eventually.of_forall fun y => (p.sub_zsmul_eq (x := y) n).symm)
 abbrev PeriodicContinuityAtInfinity := exercise_3_5_9_b
 
 end Lebl.BasicAnalysis1.Chapter03

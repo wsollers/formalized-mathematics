@@ -31,7 +31,7 @@ theorem exercise_1_3_2 {f : Space n → ℂ} (hf : definition_1_1_2 univ f) :
       reflect f x = f x := by
     induction s using Finset.induction_on generalizing x with
     | empty =>
-      have e : x = fun i => ((x i).re : ℂ) := by funext i; ext <;> simp [hx i (by simp)]
+      have e : x = fun i => ((x i).re : ℂ) := by funext i; apply Complex.ext <;> simp [hx i (by simp)]
       rw [e]; simpa [reflect] using h (fun i => (x i).re)
     | @insert i s hi ih =>
       have an (g : Space n → ℂ) (hd : definition_1_1_2 univ g) :
@@ -65,7 +65,7 @@ theorem exercise_1_3_3 {U : Set (Space n)} {F : Space n → Space m}
     let x : Space n := fun i => p i
     let g := fun t : ℝ => (F (update x i (t:ℂ)) j).re
     HasDerivAt g (p030_l63 F x j i).re (p i) ∧
-      (deriv g (p i) : ℂ) = p030_l63 F x j i := by
+      ((deriv g (p i) : ℝ) : ℂ) = p030_l63 F x j i := by
   intro x g
   let h := slice (fun z => F z j) x i
   have dh : HasDerivAt h (p030_l63 F x j i) (↑(p i)) := by
@@ -81,7 +81,7 @@ theorem exercise_1_3_3 {U : Set (Space n)} {F : Space n → Space m}
   filter_upwards [c.continuousAt.preimage_mem_nhds (ho.mem_nhds
     (show update x i (↑(p i)) ∈ U by simpa [x] using hp))] with t ht
   have e := hr _ ht (fun k => by by_cases he : k = i <;> simp [x,he,update_of_ne]) j
-  ext <;> simp [g,h,slice,e]
+  apply Complex.ext <;> simp [g,h,slice,e]
 abbrev RealSliceJacobian := @exercise_1_3_3
 
 section Local
@@ -149,14 +149,15 @@ theorem exercise_1_3_5 {U : Set (Space n × Space m)} {F : Space n × Space m �
       g a = b ∧ MapsTo g V W ∧ ∀ x ∈ V, ∀ y ∈ W, F (x,y) = 0 ↔ y = g x := by
   let H := fun p : Space n × Space m => (p.1,F p)
   have hH : DifferentiableOn ℂ H U := differentiableOn_fst.prodMk hf
-  have hD := (hasFDerivAt_fst (𝕜 := ℂ) (a,b)).prodMk
+  have hD := (hasFDerivAt_fst (𝕜 := ℂ) (p := (a,b))).prodMk
     (hf.differentiableAt (ho.mem_nhds hp)).hasFDerivAt
   obtain ⟨G,hl,hr⟩ := local_inverse ho hH hp hD (by
     rintro ⟨x,y⟩ ⟨x',y'⟩ e
-    have ex : x = x' := congrArg Prod.fst e
+    have ex := congrArg Prod.fst e; change x = x' at ex
     subst x'
     have ey : fderiv ℂ F (a,b) (x,y) = fderiv ℂ F (a,b) (x,y') := congrArg Prod.snd e
     have eq : y = y' := hi (by
+      dsimp only
       rw [show ((0:Space n),y) = (x,y) - (x,0) by simp,
         show ((0:Space n),y') = (x,y') - (x,0) by simp, map_sub, map_sub, ey])
     rw [eq])

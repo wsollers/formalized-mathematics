@@ -6,7 +6,7 @@ import Mathlib.MeasureTheory.Integral.Prod
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter03
 open Complex Set Filter Metric MeasureTheory Chapter02
-open Real (π)
+open scoped Real
 open scoped Topology Interval
 variable {U : Set ℂ} {T : Set ℝ} {F : ℂ → ℝ → ℂ} {a b : ℝ} {p z : ℂ} {r : ℝ}
 
@@ -31,7 +31,7 @@ lemma jointDerivative (o : IsOpen U) (k : IsCompact T)
       mem_nhdsWithin_of_mem_nhds ((continuous_snd.tendsto (z,t)) (ball_mem_nhds t u))]
       with q hq hδ
     intro w hw
-    apply v (a := (w,t)) ⟨hw,ht⟩ (b := (w,q.2)) ⟨hw,hq.2⟩
+    apply v (w,t) ⟨hw,ht⟩ (w,q.2) ⟨hw,hq.2⟩
     simpa [Prod.dist_eq,dist_comm t,u] using (show dist q.2 t < δ from hδ)
   have j := h.deriv (by filter_upwards [self_mem_nhdsWithin] with q hq; exact d q.2 hq.2) o
   obtain ⟨R,hR,s⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (o.mem_nhds hz)
@@ -163,7 +163,7 @@ lemma lineParameter {γ : ℝ → ℂ} (o : IsOpen U) (h : Pieces true γ a b)
     have e : (fun z => Line γ a b (Ψ z)) = fun z => ∫ t in a..b, G z t := by
       funext z
       exact intervalIntegral.integral_congr_Ioo_of_le l.le (fun t ht => by
-        rw [(D t ht).deriv]; rfl)
+        rw [(D t ht).deriv])
     rw [e]
     apply lemma_3_4_1 o l.le
     · exact (c.comp (continuousOn_fst.prodMk
@@ -173,8 +173,8 @@ lemma lineParameter {γ : ℝ → ℂ} (o : IsOpen U) (h : Pieces true γ a b)
     · exact fun t ht => (p027_l15 o).mp fun z hz =>
         (d _ (mem_image_of_mem _ ht) _ hz).mul_const _
   | @join a b e p q i j =>
-    have L := image_mono (f := γ) (Icc_subset_Icc_right q.lt.le (a := a))
-    have R := image_mono (f := γ) (Icc_subset_Icc_left p.lt.le (b := e))
+    have L : γ '' Icc a b ⊆ γ '' Icc a e := image_mono (Icc_subset_Icc_right q.lt.le)
+    have R : γ '' Icc b e ⊆ γ '' Icc a e := image_mono (Icc_subset_Icc_left p.lt.le)
     intro z hz
     refine ((i (c.mono (Set.prod_mono Subset.rfl L)) (fun w hw => d w (L hw)) z hz).add
       (j (c.mono (Set.prod_mono Subset.rfl R)) (fun w hw => d w (R hw)) z hz)).congr_of_eventuallyEq ?_
@@ -220,7 +220,7 @@ theorem p075_l43 (k : ContinuousOn f (sphere p r)) (n : ℕ) :
     apply ((hasDerivAt_const q.1 (f q.2)).div
       (((hasDerivAt_const q.1 q.2).sub (hasDerivAt_id' q.1)).pow (n+1))
         (pow_ne_zero _ (v h))).congr_deriv
-    simp only [Nat.add_sub_cancel,Nat.cast_add,Nat.cast_one,pow_succ]
+    simp only [Pi.pow_apply,Pi.sub_apply,Nat.add_sub_cancel,Nat.cast_add,Nat.cast_one,pow_succ]
     field_simp [v h]; ring
   have c : ContinuousOn (fun q : ℂ × ℂ => deriv (G q.2) q.1) A := by
     have u : ContinuousOn (fun q : ℂ × ℂ => (n+1:ℂ)*(f q.2/(q.2-q.1)^(n+2))) A :=
@@ -245,18 +245,18 @@ lemma kernelDeriv (k : ContinuousOn f (sphere p r)) (hz : z ∈ ball p r) (n : �
       (((hasDerivAt_const w (γ t)).sub (hasDerivAt_id' w)).pow (n+1))
         (pow_ne_zero _ (v hw t))
     apply (h.const_mul (deriv γ t)).congr_deriv
-    simp only [Nat.add_sub_cancel,Nat.cast_add,Nat.cast_one,pow_succ]
+    simp only [Pi.pow_apply,Pi.sub_apply,Nat.add_sub_cancel,Nat.cast_add,Nat.cast_one,pow_succ]
     field_simp [v hw t]; ring
   have j : ContinuousOn (Function.uncurry G) (ball p r ×ˢ Icc 0 (2*π)) := by
     have cg : Continuous γ := continuous_circleMap _ _
-    have cd : Continuous (deriv γ) := by simp only [γ,deriv_circleMap]; fun_prop
+    have cd : Continuous (deriv γ) := by unfold γ; rw [show deriv (circleMap p r) = fun t => circleMap 0 r t * I from funext (deriv_circleMap p r)]; fun_prop
     exact (cd.comp continuous_snd).continuousOn.mul
       ((k.comp (cg.comp continuous_snd).continuousOn (fun q _ => m q.2)).div
         (((cg.comp continuous_snd).continuousOn.sub continuousOn_fst).pow _)
         (fun q hq => pow_ne_zero _ (v hq.1 _)))
   have K : ContinuousOn (Function.uncurry (partialZ G)) (ball p r ×ˢ Icc 0 (2*π)) := by
     have cg : Continuous γ := continuous_circleMap _ _
-    have cd : Continuous (deriv γ) := by simp only [γ,deriv_circleMap]; fun_prop
+    have cd : Continuous (deriv γ) := by unfold γ; rw [show deriv (circleMap p r) = fun t => circleMap 0 r t * I from funext (deriv_circleMap p r)]; fun_prop
     have u : ContinuousOn (fun q : ℂ × ℝ =>
         (n+1:ℂ)*(deriv γ q.2 * (f (γ q.2)/(γ q.2-q.1)^(n+2))))
         (ball p r ×ˢ Icc 0 (2*π)) :=
@@ -303,17 +303,22 @@ theorem exercise_3_3_9 :
   let F := fun w : ℂ => w^2*exp w
   have e : deriv F = fun z => 2*z*exp z + z^2*exp z := by
     funext z
-    simpa using (((hasDerivAt_id' z).pow 2).mul (hasDerivAt_exp z)).deriv
+    apply HasDerivAt.deriv
+    simpa using! ((hasDerivAt_id' z).pow 2).mul (hasDerivAt_exp z)
   have v := theorem_3_3_4 (f := F) (by unfold F; fun_prop) 2
     (show (1/2:ℂ) ∈ ball 0 1 by norm_num [mem_ball_zero_iff,norm_div])
-  rw [iteratedDeriv_succ,iteratedDeriv_one,e,
-    ((((hasDerivAt_id' _).const_mul 2).mul (hasDerivAt_exp _)).add
-      (((hasDerivAt_id' _).pow 2).mul (hasDerivAt_exp _))).deriv] at v
+  have E (z : ℂ) : deriv (fun z => 2*z*exp z + z^2*exp z) z =
+      (2*exp z + 2*z*exp z) + (2*z*exp z + z^2*exp z) := by
+    apply HasDerivAt.deriv
+    simpa using! (((hasDerivAt_id' z).const_mul 2).mul (hasDerivAt_exp z)).add
+      (((hasDerivAt_id' z).pow 2).mul (hasDerivAt_exp z))
+  rw [iteratedDeriv_succ,iteratedDeriv_one,e,E] at v
   have q (w : ℂ) : w^2*exp w/(2*w-1)^3 = (1/8:ℂ) * (F w / (w-1/2)^3) := by
-    rw [show 2*w-1 = 2*(w-1/2) by ring,mul_pow]; unfold F; ring
+    rw [show 2*w-1 = 2*(w-1/2) by ring,mul_pow]; unfold F; rw [div_mul_eq_div_div_swap]; ring
   simp_rw [q]
   rw [circleIntegral.integral_const_mul]
   norm_num [Nat.factorial] at v
+  generalize (∮ w in C(0,1), F w / (w-1/2)^3) = J at v ⊢
   field_simp [tau_ne] at v
   linear_combination -v / 64
 abbrev ThirdOrderPole := exercise_3_3_9

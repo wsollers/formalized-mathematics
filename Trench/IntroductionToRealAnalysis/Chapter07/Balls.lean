@@ -9,19 +9,19 @@ open scoped Classical Topology ENNReal Matrix
 variable {ι : Type} [Fintype ι]
 
 theorem example_7_1_4 [Nonempty ι] {s : Set (X ι)} (b : Bornology.IsBounded s)
-    (k : {x | AccPt x (𝓟 s)}.Finite) : Small s := by
-  let A := {x | AccPt x (𝓟 s)}
+    (k : {x | AccPt x (Filter.principal s)}.Finite) : Small s := by
+  let A := {x | AccPt x (Filter.principal s)}
   let T := closure s \ A
   have localOne (x : T) : ∃ U, IsOpen U ∧ x.val ∈ U ∧ closure s ∩ U ⊆ {x.val} := by
-    have n : ¬ AccPt x.val (𝓟 s) := x.property.2
+    have n : ¬ AccPt x.val (Filter.principal s) := x.property.2
     rw [accPt_iff_nhds] at n
     push Not at n
     obtain ⟨V,hV,p⟩ := n
-    obtain ⟨U,l,o,h⟩ := mem_nhds_iff.mp hV
+    obtain ⟨U,l,o,h⟩ := _root_.mem_nhds_iff.mp hV
     refine ⟨U,o,h,fun y hy => ?_⟩
     by_contra e
     obtain ⟨z,⟨hz,q⟩,r⟩ := mem_closure_iff_nhds.mp hy.1 _
-      (inter_mem (o.mem_nhds hy.2) (isClosed_singleton.isOpen_compl.mem_nhds e))
+      (Filter.inter_mem (o.mem_nhds hy.2) (isClosed_singleton.isOpen_compl.mem_nhds e))
     exact q (p z ⟨l hz,r⟩)
   choose U o h p using localOne
   obtain ⟨F,c,w⟩ := (HereditarilyLindelofSpace.isLindelof T).elim_countable_subcover U o
@@ -111,7 +111,7 @@ lemma roundData : IsCompact (ballOne ι) ∧ Convex ℝ (ballOne ι) := by
     (convex_closedBall (0 : EuclideanSpace ℝ ι) 1).linear_preimage e.symm.toLinearEquiv.toLinearMap⟩
 
 lemma ballMeasure :
-    Jordan (ballOne ι) ∧ Content (ballOne ι) = volume.real (closedBall (0 : EuclideanSpace ℝ ι) 1) := by
+    Jordan (ballOne ι) ∧ Lebl.BasicAnalysis2.Chapter10.Content (ballOne ι) = volume.real (closedBall (0 : EuclideanSpace ℝ ι) 1) := by
   have j := exercise_10_5_2 (roundData (ι := ι)).1.isBounded roundData.2
   refine ⟨j,?_⟩
   rw [contentVolume j,ballCoordinates,measureReal_def,measureReal_def,
@@ -119,7 +119,7 @@ lemma ballMeasure :
 
 theorem exercise_7_3_25 (a : X ι) (h : ∀ i, a i ≠ 0) :
     let s := {x : X ι | ∑ i, (x i)^2/(a i)^2 ≤ 1}
-    Jordan s ∧ Content s = |∏ i, a i| * Content (ballOne ι) := by
+    Jordan s ∧ Lebl.BasicAnalysis2.Chapter10.Content s = |∏ i, a i| * Lebl.BasicAnalysis2.Chapter10.Content (ballOne ι) := by
   intro s
   have w : (diagonal a).toLin' '' ballOne ι = s := by
     ext x
@@ -137,13 +137,13 @@ theorem exercise_7_3_25 (a : X ι) (h : ∀ i, a i ≠ 0) :
 
 theorem exercise_7_3_18 (a b c : ℝ) (p : 0 < a) (q : 0 < b) (r : 0 < c) :
     let S := {x : X (Fin 3) | (x 0)^2/a^2+(x 1)^2/b^2+(x 2)^2/c^2 ≤ 1}
-    Jordan S ∧ Content S = 4*π*a*b*c/3 := by
+    Jordan S ∧ Lebl.BasicAnalysis2.Chapter10.Content S = 4*π*a*b*c/3 := by
   intro S
   have h := exercise_7_3_25 ![a,b,c] (by intro i; fin_cases i <;> simp [p.ne',q.ne',r.ne'])
   simp only [Fin.sum_univ_three,Fin.prod_univ_succ,Matrix.cons_val_zero,Matrix.cons_val_one,
     Matrix.cons_val_two,ballMeasure.2,measureReal_def,EuclideanSpace.volume_closedBall_fin_three] at h
   refine ⟨h.1,h.2.trans ?_⟩
-  simp [ENNReal.toReal_ofReal,pi_pos.le,abs_of_pos,p,q,r,abs_mul]
+  simp (disch := positivity) [ENNReal.toReal_ofReal,pi_pos.le,abs_of_pos,p,q,r,abs_mul]
   ring
 
 abbrev FinitelyManyClusterPoints := @example_7_1_4 -- 459:3-51

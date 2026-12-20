@@ -143,7 +143,9 @@ lemma clearBound (d : Isolated f p) (m : MeromorphicAt f p) {j : ℤ}
   change Removable ((fun z => (z-p)^k) * f) p ↔ _
   rw [show Removable ((fun z => (z-p)^k) * f) p ↔ _ from
     (a.mul m).meromorphicOrderAt_nonneg_iff.symm,meromorphicOrderAt_mul a m,e]
-  simp [← WithTop.coe_add]
+  change 0 ≤ meromorphicOrderAt ((· - p) ^ k) p + ↑j ↔ _
+  rw [meromorphicOrderAt_pow_id_sub_const]
+  norm_cast
 
 lemma zeroSigned (v : ZeroOfOrder f p k) : meromorphicOrderAt f p = ((k:ℤ) : WithTop ℤ) := by
   rw [v.2.1.meromorphicOrderAt_eq,v.2.2]
@@ -153,11 +155,10 @@ lemma invSigned (v : ZeroOfOrder g p k) (e : f⁻¹ =ᶠ[𝓝[≠] p] g) :
     meromorphicOrderAt f p = ((-(k:ℤ)) : WithTop ℤ) := by
   have E : f =ᶠ[𝓝[≠] p] g⁻¹ := by simpa using e.inv
   rw [meromorphicOrderAt_congr E,meromorphicOrderAt_inv,zeroSigned v]
-  simp
 
 lemma reciprocalOrder (h : Pole f p) (v : ZeroOfOrder g p k)
     (e : f⁻¹ =ᶠ[𝓝[≠] p] g) : PoleOfOrder f p k := by
-  have W := fun n => clearBound (k := n) h.1 (meromorphicPole h) (invSigned v e)
+  have W := fun n => clearBound (k := n) (j := -(k:ℤ)) h.1 (meromorphicPole h) (invSigned v e)
   exact ⟨h,(W k).mpr (by omega),fun n hn => by have := (W n).mp hn; omega⟩
 
 theorem corollary_5_2_3_i (h : Pole f p) :

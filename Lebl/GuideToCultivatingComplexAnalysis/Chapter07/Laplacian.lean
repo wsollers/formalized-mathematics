@@ -15,7 +15,7 @@ theorem p177_l04 {f : ℝ → ℝ} (h : Differentiable ℝ f) (d : Differentiabl
     let A := deriv f 0
     have m : ∀ x, deriv f x = A := fun x => is_const_of_deriv_eq_zero d b x 0
     have l (x) : HasDerivAt (fun t => f t-A*t) 0 x := by
-      simpa [m x] using (h x).hasDerivAt.sub ((hasDerivAt_id' x).const_mul A)
+      simpa [m x,Pi.sub_def] using! (h x).hasDerivAt.sub ((hasDerivAt_id' x).const_mul A)
     refine ⟨A,f 0,fun x => ?_⟩
     have e := is_const_of_deriv_eq_zero (fun y => (l y).differentiableAt)
       (fun y => (l y).deriv) x 0
@@ -81,9 +81,9 @@ abbrev LaplacianAtMaximum := @p192_l03
 abbrev p192_l04 := @Matrix.IsHermitian.trace_eq_sum_eigenvalues
 abbrev TraceByEigenvalues := @p192_l04
 
-theorem p192_l05 (h : ContDiffAt ℝ 2 u p) (m : IsLocalMax u p) {λ₀ : ℝ}
+theorem p192_l05 (h : ContDiffAt ℝ 2 u p) (m : IsLocalMax u p) {lam : ℝ}
     {v : ℂ} (n : v ≠ 0)
-    (e : ∀ w, fderiv ℝ (fderiv ℝ u) p v w = λ₀ * inner ℝ v w) : λ₀ ≤ 0 := by
+    (e : ∀ w, fderiv ℝ (fderiv ℝ u) p v w = lam * inner ℝ v w) : lam ≤ 0 := by
   have l := maxDiagonal h m v
   rw [e,real_inner_self_eq_norm_sq] at l
   exact nonpos_of_mul_nonpos_left l (sq_pos_of_pos (norm_pos_iff.mpr n))
@@ -109,8 +109,9 @@ private lemma squareTrace (z : ℂ) : Δ squareRe z = 2 := by
     funext fun _ => (reCLM.hasFDerivAt.mul reCLM.hasFDerivAt).fderiv
   have d := (reCLM.hasFDerivAt (x := z)).smul_const reCLM
   rw [laplacian_eq_iteratedFDeriv_complexPlane]
-  simp only [iteratedFDeriv_two_apply,E,(d.add d).fderiv]
-  simp
+  simp only [iteratedFDeriv_two_apply,E]
+  erw [(d.add d).fderiv]
+  norm_num
 
 lemma weakComparison (a : 0 < r) (c : ContinuousOn u (closedBall p r))
     (d : ∀ z ∈ ball p r, ContDiffAt ℝ 2 u z)
@@ -122,10 +123,10 @@ lemma weakComparison (a : 0 < r) (c : ContinuousOn u (closedBall p r))
   have g (ε : ℝ) (e : 0 < ε) : u z + ε*squareRe z ≤ ε*M := by
     apply strictComparison (u := u + ε • squareRe) a
       (c.add (Q.continuous.continuousOn.const_smul ε))
-      (fun w hw => (d w hw).add (Q.contDiffAt.const_smul _)) _ _ _ hz
+      (fun w hw => (d w hw).add (Q.contDiffAt.const_smul ε)) _ _ _ hz
     · intro w hw
-      rw [(d w hw).laplacian_add (Q.contDiffAt.const_smul _),
-        laplacian_smul _ Q.contDiffAt,squareTrace,smul_eq_mul]
+      have t : ContDiffAt ℝ 2 (ε • squareRe) w := Q.contDiffAt.const_smul ε
+      rw [(d w hw).laplacian_add t,laplacian_smul ε Q.contDiffAt,squareTrace,smul_eq_mul]
       linarith [h w hw]
     intro w hw
     change u w + ε*squareRe w ≤ ε*M
@@ -155,7 +156,7 @@ theorem exercise_7_4_10 (o : IsOpen U) (k : ContDiffOn ℝ 2 u U)
   have H (z) (hz : z ∈ ball p r) : ContDiffAt ℝ 2 u z :=
     k.contDiffAt (o.mem_nhds (j (ball_subset_closedBall hz)))
   have T (z) (hz : z ∈ ball p r) : 0 < Δ (extension p r u-u) z := by
-    rw [(g z hz).1.laplacian_sub (H z hz),(g z hz).2.eq_of_nhds,zero_sub]
+    rw [(g z hz).1.laplacian_sub (H z hz),(g z hz).2.eq_of_nhds,Pi.zero_apply,zero_sub]
     exact neg_pos.mpr (s (ball_subset_closedBall hz)).2
   have w := strictComparison a (d.sub c) (fun z hz => (g z hz).1.sub (H z hz))
     T (M := 0) (fun z hz => sub_nonpos.mpr (e hz).le)
@@ -177,7 +178,7 @@ theorem proposition_7_4_6 (o : IsOpen U) (k : ContDiffOn ℝ 2 u U) :
   apply weakComparison a ((k.continuousOn.mono s).sub c) (fun w hw => (h w hw).sub (d w hw).1)
     _ (fun w hw => sub_nonpos.mpr (WithBot.coe_le_coe.mp (b w hw))) z hz
   intro w hw
-  rw [(h w hw).laplacian_sub (d w hw).1,(d w hw).2.eq_of_nhds,sub_zero]
+  rw [(h w hw).laplacian_sub (d w hw).1,(d w hw).2.eq_of_nhds,Pi.zero_apply,sub_zero]
   exact l _ (s (ball_subset_closedBall hw))
 abbrev SmoothSubharmonicCriterion := @proposition_7_4_6
 

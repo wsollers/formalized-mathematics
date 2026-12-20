@@ -98,15 +98,15 @@ abbrev p208_l55 := Real.log
 abbrev NaturalLogarithm := p208_l55
 
 theorem p209_l16 : area (fun x => 1/x) 1 4 = log 4 := by
-  simp [p207_l44 zero_lt_one (by norm_num : (0:ℝ) < 4)]
+  rw [p207_l44 zero_lt_one (by norm_num),log_one,sub_zero]
 abbrev LogFourArea := p209_l16
 
 theorem p210_l48 (E : ℝ → ℝ) (i : E 0 = 1) (t : ∀ x, HasDerivAt E (E x) x) :
     E = exp := by
   funext x
   have d (z : ℝ) : HasDerivAt (fun y => E y * exp (-y)) 0 z := by
-    convert (t z).mul (hasDerivAt_id' z).neg.exp using 1
-    ring
+    convert! (t z).mul (hasDerivAt_id' z).neg.exp using 1
+    simp <;> ring
   have u := everywhere continuous_const d 0 x
   have z : area (fun _ => (0:ℝ)) 0 x = 0 := by
     rcases le_total 0 x with e|e
@@ -139,7 +139,7 @@ abbrev RealExponentiation := @p211_l07
 
 theorem p211_l11_continuity (h : 0 < x) : Continuous (fun t : ℝ => x^t) := by
   simp_rw [p211_l07 h]
-  exact (continuous_id.mul continuous_const).exp
+  fun_prop
 abbrev ContinuousExponentParameter := @p211_l11_continuity
 
 theorem p211_l11 (h : 0 < x) {q : ℕ → ℚ} (t : Tendsto (fun n => (q n:ℝ)) atTop (𝓝 y)) :
@@ -208,7 +208,7 @@ abbrev LogarithmOfCompounding := p212_l44
 
 theorem exercise_5_4_5 (x : ℝ) :
     Tendsto (fun n : ℕ => (1+x/n)^n) atTop (𝓝 (exp x)) := by
-  apply (p212_l44 x).exp.congr'
+  apply (p212_l44 x).rexp.congr'
   filter_upwards [(tendsto_const_div_atTop_nhds_zero_nat x).eventually
     (lt_mem_nhds (show (-1:ℝ) < 0 by norm_num))] with n i
   have p : 0 < 1+x/n := by linarith
@@ -246,7 +246,7 @@ abbrev ExponentialSecantBound := @exercise_5_4_8_corrected
 
 theorem exercise_5_4_9 :
     Tendsto (fun n : ℕ => (n:ℝ) ^ (1/(n:ℝ))) atTop (𝓝 1) := by
-  have t := (exercise_5_4_7.comp tendsto_natCast_atTop_atTop).exp
+  have t := (exercise_5_4_7.comp tendsto_natCast_atTop_atTop).rexp
   rw [exp_zero] at t
   apply t.congr'
   filter_upwards [eventually_gt_atTop 0] with n hn

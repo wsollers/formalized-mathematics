@@ -39,7 +39,9 @@ theorem p055_l48 (p v : E) {g h : E → ℝ} (dg : DifferentiableAt ℝ g p)
     (dh : DifferentiableAt ℝ h p) (a : ℝ) :
     definition_2_2_2 p v (fun x => a • g x + h x) =
       a * definition_2_2_2 p v g + definition_2_2_2 p v h := by
-  simp [definition_2_2_2,fderiv_fun_add (dg.const_smul a) dh,fderiv_fun_const_smul dg]
+  have d : DifferentiableAt ℝ (fun x => a • g x) p := dg.const_smul a
+  rw [definition_2_2_2, fderiv_fun_add d dh, fderiv_fun_const_smul dg]
+  simp [definition_2_2_2]
 abbrev LinearAction := @p055_l48
 
 open MvPolynomial in
@@ -57,7 +59,7 @@ theorem exercise_2_2_1 {n : ℕ} (D : MvPolynomial (Fin n) ℝ →ₗ[ℝ] ℝ)
   | add p q hp hq => simp [hp,hq,mul_add,Finset.sum_add_distrib]
   | mul_X p i _ =>
     rw [h]
-    simp [pderiv_mul,pderiv_X,Pi.single_apply,mul_ite,ite_mul,mul_comm,eq_comm]
+    simp [apply_ite constantCoeff,pderiv_mul,pderiv_X,Pi.single_apply,mul_ite,ite_mul,mul_comm,eq_comm]
 abbrev PolynomialPointDerivations := @exercise_2_2_1
 
 def definition_2_2_3 (r : E → ℝ) (p : E) := LinearMap.ker (fderiv ℝ r p).toLinearMap
@@ -140,7 +142,7 @@ lemma curve_in_level (h : p054_l20 ∞ M p r) (hv : v ∈ definition_2_2_3 r p) 
     have hr : HasStrictFDerivAt r L p := dr.hasStrictFDerivAt (by simp)
     have dl : HasStrictFDerivAt (fun x => L (x-p)) L p := by
       simpa only [map_sub] using (L.hasStrictFDerivAt (x := p)).sub_const (L p)
-    simpa [A] using (hasStrictFDerivAt_id p (𝕜 := ℝ)).add ((hr.sub dl).smul_const u)
+    simpa [A,Pi.add_def] using! (hasStrictFDerivAt_id p (𝕜 := ℝ)).add ((hr.sub dl).smul_const u)
   let B := da.localInverse A (ContinuousLinearEquiv.refl ℝ E) p
   have bp : B p = p := by simpa [B,ap] using da.localInverse_apply_image
   have db : HasFDerivAt B (ContinuousLinearMap.id ℝ E) p := by
@@ -154,7 +156,7 @@ lemma curve_in_level (h : p054_l20 ∞ M p r) (hv : v ∈ definition_2_2_3 r p) 
   refine ⟨B ∘ l,eg,dg,?_⟩
   have inv : ∀ᶠ x in 𝓝 p, A (B x) = x := by simpa [B,ap] using da.eventually_right_inverse
   have ml : Tendsto l (𝓝 0) (𝓝 p) := by simpa [l0] using dl.continuousAt.tendsto
-  have mg : Tendsto (B ∘ l) (𝓝 0) (𝓝 p) := by simpa [eg] using dg.continuousAt.tendsto
+  have mg : Tendsto (B ∘ l) (𝓝 0) (𝓝 p) := by rw [← eg]; exact dg.continuousAt.tendsto
   filter_upwards [ml.eventually inv,mg.eventually eq] with t et mt
   rw [mt]
   have e := congrArg L et

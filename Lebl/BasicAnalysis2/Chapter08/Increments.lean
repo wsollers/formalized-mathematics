@@ -7,12 +7,10 @@ import Mathlib.Analysis.Normed.Operator.Asymptotics
 noncomputable section
 namespace Lebl.BasicAnalysis2.Chapter08
 open Filter Set Asymptotics
-open scoped Topology Matrix
+open scoped Topology Matrix InnerProductSpace
 
 theorem coordinateBound {n : ℕ} (h : E n) (i : Fin n) : |h i| ≤ ‖h‖ := by
-  have e : h i = ⟪axis i,h⟫_ℝ := by simp [axis]
-  rw [e]
-  simpa [axis] using (theorem_8_2_2 (axis i) h).1
+  exact PiLp.norm_apply_le h i
 
 private theorem secondOrder {F : E 2 → E 2} {A : Mat 2 2}
     (b : ∀ (h : E 2) (i : Fin 2), ‖h‖ < 1 →
@@ -30,7 +28,7 @@ theorem exercise_8_3_3_a :
     HasFDerivAt (fun z : E 2 => plane (1+z 0+z 0*z 1) (z 0)) (op !![1,0;1,0]) 0 := by
   apply secondOrder
   intro h i _
-  fin_cases i <;> simp [plane,p025_l44,Fin.sum_univ_two] <;> ring_nf
+  fin_cases i <;> simp [plane,p025_l44,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail] <;> ring_nf
   all_goals
     try rw [abs_mul]
     nlinarith [mul_le_mul (coordinateBound h 0) (coordinateBound h 1) (abs_nonneg _) (norm_nonneg _)]
@@ -42,8 +40,8 @@ theorem exercise_8_3_3_b :
   intro h i hh
   have b := pow_le_pow_of_le_one (abs_nonneg (h 1)) ((coordinateBound h 1).trans hh.le) (show 2 ≤ 10 by decide)
   have k := pow_le_pow_left₀ (abs_nonneg _) (coordinateBound h 1) 2
-  fin_cases i <;> simp [plane,p025_l44,Fin.sum_univ_two] <;> ring_nf
-  all_goals simp [abs_pow] <;> nlinarith
+  fin_cases i <;> simp [plane,p025_l44,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail] <;> ring_nf
+  all_goals (try simp only [abs_neg,abs_pow,abs_zero]); nlinarith
 abbrev ExchangeWithHighPower := exercise_8_3_3_b -- 43:36-37 On the unit ball the tenth power is bounded by the square.
 
 theorem exercise_8_3_3_c :
@@ -52,7 +50,7 @@ theorem exercise_8_3_3_c :
   intro h i _
   have h₀ := abs_le.mp (coordinateBound h 0)
   have h₁ := abs_le.mp (coordinateBound h 1)
-  fin_cases i <;> simp [plane,p025_l44,Fin.sum_univ_two]
+  fin_cases i <;> simp [plane,p025_l44,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail]
   · rw [show (h 0+h 1+1)^2 - 1 - (2*h 0+2*h 1) = (h 0+h 1)^2 by ring,
       abs_of_nonneg (sq_nonneg _)]
     nlinarith [mul_nonneg (show 0 ≤ 2*‖h‖-(h 0+h 1) by linarith)
@@ -74,8 +72,8 @@ theorem exercise_8_3_4 {f g : ℝ → ℝ} (df : Differentiable ℝ f) (dg : Dif
   intro i
   rw [hasFDerivAt_iff_isLittleO_nhds_zero]
   fin_cases i
-  · simpa [coord,plane,p025_l44,Fin.sum_univ_two,mul_comm] using aux f df 0
-  · simpa [coord,plane,p025_l44,Fin.sum_univ_two,mul_comm] using aux g dg 1
+  · simpa [coord,plane,p025_l44,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail,mul_comm] using aux f df 0
+  · simpa [coord,plane,p025_l44,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail,mul_comm] using aux g dg 1
 abbrev SeparatedIncrements := @exercise_8_3_4 -- 43:40-43 Pull the defining small remainders back by coordinate projections.
 
 def ratio (z : E 2) := z 0*z 1/(z 0^2+z 1^2)
@@ -100,8 +98,8 @@ theorem exercise_8_3_5_b : ¬ ContinuousAt ratio 0 ∧ ¬ DifferentiableAt ℝ r
   suffices h : ¬ ContinuousAt ratio 0 from ⟨h,fun d => h d.continuousAt⟩
   intro h
   have t : Tendsto (fun r : ℝ => r • plane 1 1) (𝓝[≠] 0) (𝓝 0) := by
-    simpa using (continuous_id.smul (continuous_const (y := plane 1 1)) :
-      Continuous (fun r : ℝ => r • plane 1 1)).continuousWithinAt (x := 0) (s := {0}ᶜ)
+    simpa using ((show Continuous (fun r : ℝ => r • plane 1 1) by fun_prop).tendsto 0).mono_left
+      (nhdsWithin_le_nhds (s := ({0} : Set ℝ)ᶜ))
   have b : Tendsto (fun r : ℝ => ratio (r • plane 1 1)) (𝓝[≠] 0) (𝓝 (1/2)) := by
     apply tendsto_const_nhds.congr'
     filter_upwards [self_mem_nhdsWithin] with r hr
@@ -162,8 +160,8 @@ abbrev WeightedNonlinearSlope := exercise_8_3_6_d -- 44:22-28 The coordinate slo
 
 theorem continuousPlane {X : Type*} [TopologicalSpace X] {x y : X → ℝ}
     (hx : Continuous x) (hy : Continuous y) : Continuous fun u => plane (x u) (y u) := by
-  apply PiLp.continuous_toLp.comp
-  apply continuous_pi
+  unfold plane
+  refine (PiLp.continuous_toLp 2 (fun _ : Fin 2 => ℝ)).comp (f := fun u => ![x u,y u]) (continuous_pi ?_)
   intro i
   fin_cases i
   · exact hx
@@ -178,7 +176,7 @@ theorem exercise_8_3_16 (v : E 2) : HasLineDerivAt ℝ singular 0 0 v ∧
       · simp [h,singular]
       by_cases hv : v 0 = 0
       · simp [singular,hv]
-      simp [singular]; field_simp; ring
+      simp [singular]; field_simp
     unfold HasLineDerivAt
     simp_rw [e]
     simpa using ((hasDerivAt_id' (0:ℝ)).pow 2).mul_const (singular v)
@@ -194,7 +192,7 @@ theorem exercise_8_3_16 (v : E 2) : HasLineDerivAt ℝ singular 0 0 v ∧
     have u : Tendsto (fun t : ℝ => t) (𝓝[≠] 0) (𝓝 0) := nhdsWithin_le_nhds
     have h := ((hc.tendsto.comp hp).mul (u.pow 3)).congr'
       (show (fun t => singular (p t)*t^3) =ᶠ[𝓝[≠] 0] _ from
-        (self_mem_nhdsWithin : ∀ᶠ t : ℝ in 𝓝[≠] 0, t ≠ 0).mono e)
+        Eventually.mono (show ∀ᶠ t : ℝ in 𝓝[≠] 0, t ≠ 0 from self_mem_nhdsWithin) e)
     have lim := (tendsto_const_nhds (x := z 1)).add u
     have eq := tendsto_nhds_unique h (lim.mul (((u.pow 3).pow 2).add (lim.pow 2)))
     have hy : z 1 = 0 := by simpa using eq

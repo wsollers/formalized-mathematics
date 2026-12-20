@@ -4,7 +4,7 @@ import Mathlib.LinearAlgebra.Lagrange
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter04
 open Complex Filter Set Metric Chapter01 Chapter02 Chapter03
-open Real (π)
+open scoped Real
 open scoped Topology
 
 variable {a b r : ℝ} {γ L : ℝ → ℂ} {p z : ℂ} {U : Set ℂ}
@@ -16,7 +16,7 @@ lemma poleContinuous (hp : p ∉ U) : ContinuousOn (poleAt p) U :=
     sub_ne_zero.mpr (ne_of_mem_of_not_mem h hp)
 
 lemma poleHolo (hp : p ∉ U) : Holomorphic (poleAt p) U :=
-  fun z hz => ((differentiableAt_id'.sub_const p).inv
+  fun z hz => ((differentiableAt_id.sub_const p).inv
     (sub_ne_zero.mpr (ne_of_mem_of_not_mem hz hp)))
 
 def follows (γ : ℝ → ℂ) (p : ℂ) (a b : ℝ) (F : ℝ → ℂ) :=
@@ -101,14 +101,16 @@ lemma revPath (p : ℂ) (hr : 0 < r) {n : ℤ} (hn : n ≠ 0) :
   refine ⟨.arc Real.two_pi_pos v (by unfold revolutions; fun_prop)
     (by unfold v; fun_prop) ?_ ?_,?_⟩
   · intro t _
-    simpa [revolutions,v,mul_comm,mul_left_comm,mul_assoc] using
+    unfold revolutions
+    simpa [v,mul_comm,mul_left_comm,mul_assoc] using!
       ((((((hasDerivAt_id' t).ofReal_comp.const_mul (n:ℂ)).mul_const I).cexp).const_mul
         (r:ℂ)).const_add p)
   · intro _ t _
     exact mul_ne_zero (ofReal_ne_zero.mpr hr.ne') (mul_ne_zero (exp_ne_zero _)
       (mul_ne_zero (Int.cast_ne_zero.mpr hn) I_ne_zero))
   · have e : (n:ℂ)*((2*π : ℝ):ℂ)*I = n*(2*π*I) := by push_cast; ring
-    simp [revolutions,e,exp_int_mul,exp_two_pi_mul_I]
+    unfold revolutions
+    rw [e,exp_int_mul,exp_two_pi_mul_I]; simp
 
 lemma revSphere (p : ℂ) (hr : 0 < r) (n : ℤ) (t : ℝ) :
     revolutions p r n t ∈ sphere p r := by
@@ -123,17 +125,17 @@ theorem p096_l63_counterexample (p : ℂ) (r : ℝ) :
       exact n rfl t ⟨i.le,j.le⟩ ((d t ⟨i,j⟩).unique (hasDerivAt_const t _))
     | join _ _ h _ => exact h
   intro h
-  exact k (a := 0) (b := 2*π) (by simpa [RegularPath,definition_3_1_1,revolutions] using h)
+  exact k (a := 0) (b := 2*π) (by unfold RegularPath definition_3_1_1 revolutions at h; simpa using h)
 abbrev ZeroTurnsNotRegular := p096_l63_counterexample
 
 lemma revIntegral (p : ℂ) (hr : 0 < r) (n : ℤ) :
     Line (revolutions p r n) 0 (2*π) (poleAt p) = n * τ := by
   by_cases hn : n = 0
-  · subst n; simp [Line,definition_3_1_3,revolutions]
+  · subst n; unfold revolutions; simp [Line,definition_3_1_3]
   have e : p ∉ revolutions p r n '' Icc 0 (2*π) := by
     rintro ⟨t,_,h⟩
     have k := revSphere p hr n t
-    simp [h,hr.ne'] at k
+    simp [h,hr.ne',hr.ne] at k
   have F : follows (revolutions p r n) p 0 (2*π)
       (fun t => log (r:ℂ) + n*t*I) :=
     ⟨by fun_prop,fun t _ => by
@@ -146,7 +148,9 @@ lemma revIntegral (p : ℂ) (hr : 0 < r) (n : ℤ) :
 
 theorem exercise_4_1_2 (n : ℕ) :
     Line (fun t => exp ((n:ℂ)*t*I)) 0 (2*π) (fun z => z⁻¹) = n * τ := by
-  simpa [revolutions,poleAt] using revIntegral 0 one_pos (n:ℤ)
+  have H := revIntegral 0 one_pos (n:ℤ)
+  unfold revolutions poleAt at H
+  simpa using H
 abbrev RepeatedCircleByBranches := exercise_4_1_2
 
 theorem p093_l03 : (∮ z in C(0,1), z⁻¹) = τ ∧

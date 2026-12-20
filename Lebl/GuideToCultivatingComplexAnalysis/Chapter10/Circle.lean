@@ -25,10 +25,10 @@ abbrev CircularMirror := p222_l43
 lemma offCircle (o : IsOpen U) (d : Holomorphic f (U ∩ ball 0 1))
     (s : MapsTo reflect U U) (hz : z ∈ U) (l : 1 < ‖z‖) :
     AnalyticAt ℂ (fun w => conj (f (reflect w))) z := by
-  have n : z ≠ 0 := by rintro rfl; simp at l
+  have n : z ≠ 0 := by rintro rfl; norm_num at l
   have a : AnalyticAt ℂ (fun w => f w⁻¹) (conj z) :=
     (analytic (o.inter isOpen_ball) d _ ⟨s hz,mem_ball_zero_iff.mpr (by
-      rw [(p222_l36 _).2]; exact inv_lt_one_of_one_lt₀ l)⟩).comp
+      rw [(p222_l36 _).2]; exact inv_lt_one_of_one_lt₀ l)⟩).comp (x := conj z)
         (analyticAt_id.inv (by simpa using n))
   apply DifferentiableOn.analyticAt (s := {w | AnalyticAt ℂ (fun y => f y⁻¹) (conj w)})
   · intro w hw
@@ -46,7 +46,7 @@ lemma circleSeam (o : IsOpen U) (s : MapsTo reflect U U)
   have ro : IsOpen R := isOpen_ne.preimage (continuous_id.add continuous_const)
   have r0 : (0:ℂ) ∈ R := by simp [R,I_ne_zero]
   have P0 : P 0 = z := by simp [P,cay,neg_div,I_ne_zero]
-  have D : Holomorphic P R := fun w hw => differentiableAt_const.mul
+  have D : Holomorphic P R := fun w hw => (differentiableAt_const _).mul
     ((differentiableAt_id.sub_const I).div (differentiableAt_id.add_const I) hw)
   have normP (w : ℂ) (hw : w ∈ R) (h : ‖P w‖ = 1) : w.im = 0 := by
     rw [show P w = -z * ((w-I)/(w+I)) from rfl,norm_mul,norm_neg,l,one_mul,norm_div,
@@ -68,7 +68,8 @@ lemma circleSeam (o : IsOpen U) (s : MapsTo reflect U U)
     have h₁ := eventually_nhdsWithin_iff.mp (a.eventually (eventually_mem_set.mpr hb))
     have h₂ := eventually_nhdsWithin_iff.mp (a.eventually
       (y.eventually (eventually_mem_set.mpr (show B ∈ 𝓝 (reflect (f z)) by rwa [e]))))
-    have b' : Tendsto reflect (𝓝 z) (𝓝 z) := r ▸ b.tendsto
+    have b' : Tendsto reflect (𝓝 z) (𝓝 z) := by simpa only [r] using b.tendsto
+    change ∀ᶠ w in 𝓝 z, CircularMirror f w ∈ B
     filter_upwards [o.eventually_mem hz,h₁,b'.eventually h₂] with w hw u v
     change CircularMirror f w ∈ B
     by_cases t : ‖w‖ ≤ 1
@@ -82,7 +83,7 @@ lemma circleSeam (o : IsOpen U) (s : MapsTo reflect U U)
     T.eventually (isOpen_ne.mem_nhds (by
       rw [CircularMirror,p222_l43,if_pos l.le]
       exact norm_pos_iff.mp (by rw [m _ hz l]; norm_num)))
-  obtain ⟨V,hv,vo,zv⟩ := mem_nhds_iff.mp ((o.eventually_mem hz).and nonzero)
+  obtain ⟨V,hv,vo,zv⟩ := _root_.mem_nhds_iff.mp ((o.eventually_mem hz).and nonzero)
   have localD (w : ℂ) (hw : w ∈ V) (ne : ‖w‖ ≠ 1) : DifferentiableAt ℂ H w := by
     obtain ⟨u,n⟩ := hv hw
     rcases lt_or_gt_of_ne ne with t|t
@@ -91,7 +92,7 @@ lemma circleSeam (o : IsOpen U) (s : MapsTo reflect U U)
       exact if_pos hx.le
     have y : conj (f (reflect w)) ≠ 0 := by
       intro e
-      exact n (by simp [H,CircularMirror,p222_l43,t.not_ge,reflect,e])
+      exact n (by unfold reflect at e; simp [H,CircularMirror,p222_l43,t.not_ge,reflect,e])
     apply ((offCircle o d s u t).differentiableAt.inv y).congr_of_eventuallyEq
     filter_upwards [continuous_norm.continuousAt.eventually (lt_mem_nhds t)] with x hx
     exact if_neg hx.not_ge
@@ -111,7 +112,7 @@ lemma circleSeam (o : IsOpen U) (s : MapsTo reflect U U)
       rcases t.eq_or_lt with h|h
       · rw [show reflect w = w by simp [(p222_l36 _).1,h.symm]]
         exact norm_pos_iff.mp (by rw [m w (hv hw).1 h.symm]; norm_num)
-      intro e; exact (hv hw).2 (by simp [H,CircularMirror,p222_l43,h.not_ge,e,reflect])
+      intro e; exact (hv hw).2 (by unfold reflect at e; simp [H,CircularMirror,p222_l43,h.not_ge,e,reflect])
     apply ContinuousAt.comp_continuousWithinAt (f := f ∘ reflect)
       (show ContinuousAt reflect (f (reflect w)) from continuous_conj.continuousAt.inv₀ (by simpa))
     apply (c _ ⟨s (hv hw).1,mem_closedBall_zero_iff.mpr (by
@@ -162,7 +163,7 @@ theorem corollary_10_1_4 (u : PlaneDomain U) (n : 0 ∉ U) (s : MapsTo reflect U
           by_contra r
           obtain ⟨x,hx,p⟩ := ((mem_closure_iff_frequently.mp h).and_eventually
             (eventually_nhdsWithin_iff.mp ((c w ⟨k,l⟩).eventually (isOpen_ne.eventually_mem r)))).exists
-          exact p ⟨hx.1.1,ball_subset_closedBall hx.1.2⟩ (interior_subset hx.2)
+          exact p ⟨hx.1.1,ball_subset_closedBall hx.1.2⟩ (show f x = 0 from interior_subset (s := {z | f z = 0}) hx.2)
         have b : w ∈ ball (0:ℂ) 1 := mem_ball_zero_iff.mpr
           ((mem_closedBall_zero_iff.mp l).lt_of_ne (fun j => by simpa [e] using m w k j))
         refine ⟨⟨k,b⟩,mem_interior_iff_mem_nhds.mpr
@@ -175,7 +176,7 @@ theorem corollary_10_1_4 (u : PlaneDomain U) (n : 0 ∉ U) (s : MapsTo reflect U
           obtain ⟨y,t,p⟩ := (j.and ((eventually_mem_set.mpr
             (mem_interior_iff_mem_nhds.mp hx.2)).filter_mono nhdsWithin_le_nhds)).exists
           exact t p
-        exact v q (interior_subset hx.2))
+        exact v q (show f x = 0 from interior_subset (s := {z | f z = 0}) hx.2))
     have l := mem_ball_zero_iff.mp (sub (s hz.1.1)).1.2
     rw [(p222_l36 _).2] at l
     exact l.not_ge (one_le_inv₀ (norm_pos_iff.mpr (ne_of_mem_of_not_mem hz.1.1 n)) |>.mpr

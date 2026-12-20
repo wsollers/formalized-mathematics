@@ -32,7 +32,7 @@ theorem p060_l51 (hu : IsOpen U) (k : ℕ) :
         (fun i => ⟨(h i).1,(c i).continuousOn⟩))).1
       refine ⟨d,by simp,fun v => ?_⟩
       have q : ContDiffOn ℝ k (fun x => ∑ i, v i • part f x i) U :=
-        ContDiffOn.sum fun i _ => contDiffOn_const.smul (c i)
+        ContDiffOn.sum fun i _ => (contDiffOn_const (c := v i)).smul (c i)
       exact q.congr fun x hx => p040_l11 (d.differentiableAt (hu.mem_nhds hx)).hasFDerivAt v
     · rintro ⟨d,_,c⟩ i
       have e (x) (hx : x ∈ U) := (d.differentiableAt (hu.mem_nhds hx)).hasFDerivAt.hasLineDerivAt (axis i)
@@ -87,7 +87,7 @@ theorem p061_l46 (p : E n) (i j : Fin n) (hu : IsOpen U) (hp : p ∈ U)
     (c.preimage_mem_nhds (ball_mem_nhds _ hε)))
   have v := ball_mem_nhds (0:ℝ) (show 0 < δ/2 by positivity)
   filter_upwards [nz,hs.eventually v,ht.eventually v] with a ha hs' ht'
-  rw [mem_ball,dist_zero_right,Real.norm_eq_abs] at hs' ht'
+  rw [dist_zero_right,Real.norm_eq_abs] at hs' ht'
   have close (r : ℝ) (hr : r ∈ Icc (0:ℝ) 1) (u : ℝ) (hu' : u ∈ Icc (0:ℝ) 1) :
       p+r • (s a • axis i)+u • (t a • axis j) ∈ ball p δ := by
     rw [mem_ball,dist_eq_norm,add_assoc,add_sub_cancel_left]
@@ -144,13 +144,13 @@ private theorem iteratedCongr (hu : IsOpen U) (l : List (Fin n)) {g : E n → �
   | cons i l ih =>
     apply ih
     intro x hx
-    have k : f =ᶠ[𝓝 x] g := (hu.mem_nhds hx : ∀ᶠ z in 𝓝 x, z ∈ U).mono (fun _ hz => e hz)
+    have k : f =ᶠ[𝓝 x] g := (eventually_mem_set.mpr (hu.mem_nhds hx)).mono (fun _ hz => e hz)
     exact k.lineDeriv_eq
 
 theorem exercise_8_6_3 (hu : IsOpen U) {l r : List (Fin n)} (e : l.Perm r)
     (h : CoordinateSmooth U l.length f) : EqOn (IteratedPartial f l) (IteratedPartial f r) U := by
   induction e generalizing f with
-  | nil => exact EqOn.refl _ _
+  | nil => exact fun _ _ => rfl
   | cons i _ ih => exact ih (h i).2
   | swap i j l =>
     have h₂ : CoordinateSmooth U 2 f := (p060_l51 hu 2).mpr
@@ -191,6 +191,7 @@ theorem exercise_8_6_7_b_counterexample (g : E 2 → ℝ) (ε δ : ℝ) (hδ : 0
   intro h
   have a := h 0 (mem_ball_self hδ)
   simp at a
+  exact (abs_nonneg _).not_gt a
 abbrev StrictRemainderAtCenter := exercise_8_6_7_b_counterexample -- 63:25-34 At the included center the proposed strict error bound would require a negative absolute value.
 
 end Lebl.BasicAnalysis2.Chapter08

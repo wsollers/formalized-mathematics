@@ -8,7 +8,7 @@ open scoped Classical Topology
 variable {ι : Type} [Fintype ι] {s t : Set (X ι)} {a b : X ι} {f : X ι → ℝ}
 
 theorem p446_l03 (a b : X ι) : p445_l23 (fun i => Icc (a i) (b i)) = Icc a b :=
-  pi_univ_Icc
+  pi_univ_Icc a b
 
 theorem p447_l11 (a b : ℝ) (u v : Plane) (l h : X (Fin 3)) :
     BoxVolume (fun _ : Fin 1 => a) (fun _ => b) = b-a ∧
@@ -84,7 +84,7 @@ theorem p496_l27 (R s : Set (X ι)) (P : Grid ι) :
   · have e : IsLeast (Chi s '' B) 1 := by
       refine ⟨⟨x,hx,indicator_of_mem (k hx) _⟩,?_⟩
       rintro _ ⟨y,hy,rfl⟩
-      exact (indicator_of_mem (k hy) _).ge
+      exact (indicator_of_mem (k hy) (fun _ => (1:ℝ))).ge
     rw [if_pos k,e.csInf_eq,one_mul]
   rw [if_neg k]
   obtain ⟨y,hy,v⟩ := not_subset.mp k

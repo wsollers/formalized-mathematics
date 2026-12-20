@@ -32,10 +32,13 @@ theorem p166_l13_ball (hf : f ∈ p165_l15 (UnitBall n)) (hz : z ∈ UnitBall n)
     have e : ∀ᵐ x ∂σ, F.val x = f x.val := (p165_l17 σ (p039_l08 n).2.1 hf).2.coeFn_toLp
     filter_upwards [r,e,Lp.coeFn_sub F.val G.val,
       Lp.coeFn_fun_finsetSum s (fun i => c i • (edgeMono σ i).val)] with x hr he hs ht
-    simp only [hs,Pi.sub_apply,he,g,ht,hr]
+    erw [hs,Pi.sub_apply,he,g,ht]
+    simp only [hr]
     exact (t x.val (frontier_subset_closure x.property)).le
   have h : ‖f z-⟪spherePoint z,G⟫_ℂ‖ < δ := by
-    simp only [G,inner_sum,inner_smul_right,σ,spherePoint_apply hz]
+    have mult (i) : ⟪spherePoint z,c i • edgeMono σ i⟫_ℂ = c i * p018_l35 z i := by
+      erw [inner_smul_right (spherePoint z) (edgeMono σ i) (c i),spherePoint_apply hz]
+    simp only [G,inner_sum,mult]
     exact t z (subset_closure hz)
   have a := (norm_inner_le_norm (𝕜 := ℂ) (spherePoint z) (F-G)).trans
     (mul_le_mul_of_nonneg_left b (norm_nonneg _))
@@ -61,8 +64,12 @@ private lemma total_sphere (F G : H (surfaceArea n))
   have e (V : H (surfaceArea n)) (x) (hx : x ∈ UnitBall n) :
       p019_l57 (c V) 0 x ⟪spherePoint x,V⟫_ℂ := by
     refine (b.hasSum_inner_mul_inner (spherePoint x) V).congr_fun fun a => ?_
-    rw [p019_l30,sub_zero,c,HilbertBasis.repr_apply_apply]
-    conv_rhs => lhs; rw [show b a = _ from sphereBasis_apply a,inner_smul_right,spherePoint_apply hx]
+    unfold c
+    rw [p019_l30,sub_zero,HilbertBasis.repr_apply_apply]
+    have t : ⟪spherePoint x,b a⟫_ℂ = (‖edgeMono (surfaceArea n) a‖:ℂ)⁻¹ * p018_l35 x a := by
+      unfold b
+      erw [sphereBasis_apply,inner_smul_right (spherePoint x) (edgeMono (surfaceArea n) a) (‖edgeMono (surfaceArea n) a‖:ℂ)⁻¹,spherePoint_apply hx]
+    rw [t]
     ring
   let f (x) := ⟪spherePoint x,G⟫_ℂ
   have id : c F = c G :=
@@ -90,8 +97,10 @@ theorem exercise_5_3_3_boundary (hz : z ∈ UnitBall n) :
     fun_prop
   have a : g ∈ p165_l15 (UnitBall n) := by
     constructor
-    · exact (differentiableOn_const _).div (((d.const_sub 1).pow n).differentiableOn)
-        (fun x hx => pow_ne_zero _ (den x (subset_closure hx)))
+    · unfold g sphereFormula
+      simp only [div_eq_mul_inv]
+      exact (differentiableOn_const _).mul (((d.const_sub 1).pow n).differentiableOn.inv
+        (fun x hx => pow_ne_zero _ (den x (subset_closure hx))))
     exact continuousOn_const.div ((d.const_sub 1).pow n).continuous.continuousOn
       (fun x hx => pow_ne_zero _ (den x hx))
   have eq : spherePoint z = trace (surfaceArea n) (p039_l08 n).2.1 a := by
@@ -103,7 +112,7 @@ theorem exercise_5_3_3_boundary (hz : z ∈ UnitBall n) :
   filter_upwards [(p165_l17 (surfaceArea n) (p039_l08 n).2.1 a).2.coeFn_toLp] with x hx
   change conj (((p165_l17 (surfaceArea n) (p039_l08 n).2.1 a).2.toLp _) x) = _
   rw [hx]
-  simp [g,sphereFormula,pairing_euclid,inner_conj_symm]
+  simp [g,sphereFormula,pairing_euclid,inner_conj_symm,map_ofNat]
 abbrev BallSzegoBoundaryValues := @exercise_5_3_3_boundary
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter05

@@ -40,7 +40,7 @@ theorem exercise_8_5_6 {a b : ℝ} (hab : a < b) (γ : ℝ → E 2)
   have dh (t) (ht : t ∈ I) : HasDerivAt h (deriv u t)⁻¹ (u t) := by
     rw [(d t ht).hasDerivAt.deriv]
     exact ((d t ht).to_local_left_inverse (nz t ht)
-      ((isOpen_Ioo.mem_nhds ht : ∀ᶠ s in 𝓝 t, s ∈ I).mono fun _ hs => left hs)).hasDerivAt
+      ((eventually_mem_set.mpr (isOpen_Ioo.mem_nhds ht)).mono fun _ hs => left hs)).hasDerivAt
   have ch : ContDiffOn ℝ 1 h J := by
     have hd : DifferentiableOn ℝ h J := by
       rintro _ ⟨t,ht,rfl⟩
@@ -49,10 +49,10 @@ theorem exercise_8_5_6 {a b : ℝ} (hab : a < b) (γ : ℝ → E 2)
     have q : ContinuousOn (fun y => (deriv u (h y))⁻¹) J := by
       apply (dc.comp hd.continuousOn hm).inv₀
       intro y hy
-      exact ((d _ (hm hy)).hasDerivAt.deriv.symm ▸ nz _ (hm hy))
+      rw [Function.comp_apply,(d _ (hm hy)).hasDerivAt.deriv]; exact nz _ (hm hy)
     rw [show (1:ℕ∞ω) = 0+1 by simp,contDiffOn_succ_iff_deriv_of_isOpen oj,contDiffOn_zero]
     refine ⟨hd,by simp,q.congr ?_⟩
-    rintro _ ⟨t,ht,rfl⟩; rw [(dh t ht).deriv,left ht]
+    rintro _ ⟨t,ht,rfl⟩; dsimp only; rw [(dh t ht).deriv,left ht]
   refine ⟨J,v ∘ h,oj,isPreconnected_iff_ordConnected.mp (isPreconnected_Ioo.image u cu.continuousOn),
     (nonempty_Ioo.mpr hab).image u,cv.comp ch hm,?_⟩
   intro x y
@@ -86,7 +86,7 @@ theorem exercise_8_5_7_a : Differentiable ℝ ripplePair := by
 abbrev DifferentiableRipple := exercise_8_5_7_a -- 58:47-53 Direct quadratic error at zero and ordinary calculus elsewhere.
 theorem exercise_8_5_7_b : (fderiv ℝ ripplePair 0).IsInvertible := by
   have e : HasFDerivAt ripplePair (op !![1/2,0;0,1]) 0 := by
-    simpa [rippleAtZero.deriv] using exercise_8_3_4 rippleDeriv (differentiable_id (𝕜 := ℝ) (E := ℝ)) 0
+    simpa [rippleAtZero.deriv] using! exercise_8_3_4 rippleDeriv (differentiable_id (𝕜 := ℝ) (E := ℝ)) 0
   rw [e.fderiv]
   apply opRegular; norm_num [Matrix.det_fin_two]
 abbrev RippleRegularOrigin := exercise_8_5_7_b -- 58:54-54 The central differential has diagonal entries one half and one.
@@ -98,7 +98,7 @@ theorem exercise_8_5_7_c (U : Set (E 2)) (hu : U ∈ 𝓝 0) : ¬ InjOn ripplePa
   obtain ⟨δ,hδ,h⟩ := Metric.mem_nhds_iff.mp ((c.tendsto 0) (by rwa [z] : U ∈ 𝓝 (plane 0 0)))
   let I := Ioo (-δ) δ
   have oi : IsOpen I := isOpen_Ioo
-  have s (t) (ht : t ∈ I) : plane t 0 ∈ U := h (by simpa [mem_ball,Real.dist_eq,abs_lt] using ht)
+  have s (t) (ht : t ∈ I) : plane t 0 ∈ U := h (by simpa [I,mem_Ioo,mem_ball,Real.dist_eq,abs_lt] using ht)
   have k : InjOn ripple I := by
     intro x hx y hy e
     have b := inj (s x hx) (s y hy) (by simp [ripplePair,plane,e])
@@ -120,7 +120,7 @@ theorem exercise_8_5_7_c (U : Set (E 2)) (hu : U ∈ 𝓝 0) : ¬ InjOn ripplePa
     rw [d] at b
     have u : sin t⁻¹ = 0 := by simpa [t] using e
     have v : cos t⁻¹ = 1 := by simp [t,cos_nat_mul_two_pi]
-    simp only [u,v,mul_zero,zero_add,one_mul] at b
+    simp only [Pi.pow_apply,Pi.inv_apply,u,v,mul_zero,zero_add,one_mul] at b
     field_simp at b
     <;> nlinarith
   · have b : derivWithin ripple I 0 ≤ 0 := m.antitoneOn.derivWithin_nonpos

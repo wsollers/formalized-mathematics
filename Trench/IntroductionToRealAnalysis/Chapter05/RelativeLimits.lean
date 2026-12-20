@@ -27,7 +27,7 @@ def definition_5_2_1 (D : Set (E n)) (f : E n → ℝ) (x : E n) (b : ℝ) :=
 theorem p312_l59 : definition_5_2_1 D f x b ↔ AccPt x (𝓟 D) ∧
     ∀ ε : ℝ, 0 < ε → ∃ δ > 0, ∀ y ∈ D, y ≠ x → ‖y-x‖ < δ → |f y-b| < ε := by
   rw [accPt_principal_iff_nhdsWithin,definition_5_2_1,puncture,Metric.tendsto_nhdsWithin_nhds]
-  simp only [dist_eq_norm,Real.norm_eq_abs,mem_sdiff,mem_singleton_iff,and_imp]
+  simp only [dist_eq_norm,Real.norm_eq_abs,Set.mem_sdiff,mem_singleton_iff,and_imp]
 
 theorem theorem_5_2_2 (a : definition_5_2_1 D f x l) (c : definition_5_2_1 D f x b) : l=b := by
   letI := a.1; exact tendsto_nhds_unique a.2 c.2
@@ -112,7 +112,7 @@ theorem theorem_5_2_9_corrected (G : E n → E m) (y : E m) (h : AccPt x (𝓟 D
   · simp only [definition_5_2_1,and_iff_right (accPt_principal_iff_nhdsWithin.mp h),puncture]
     rw [← Bruckner.ElementaryRealAnalysis.Chapter11.theorem_11_36 h G y,
       Metric.tendsto_nhdsWithin_nhds]
-    simp only [mem_sdiff,mem_singleton_iff,and_imp,dist_eq_norm]
+    simp only [Set.mem_sdiff,mem_singleton_iff,and_imp,dist_eq_norm]
   · intro hx
     simp only [p319_l20,hx,h,true_and]
     rw [← p321_l17,Metric.continuousWithinAt_iff]
@@ -133,7 +133,7 @@ theorem theorem_5_2_10 {G : E m → E n} {U : Set (E m)} {z : E m}
     (a : ∀ i, definition_5_2_6 U (fun w => G w i) z) (c : definition_5_2_6 D f (G z)) :
     definition_5_2_6 (U ∩ G ⁻¹' D) (f ∘ G) z := by
   have q : ContinuousWithinAt G U z := p321_l17.mpr fun i => (p319_l20.mp (a i)).2.2
-  exact p319_l20.mpr ⟨hz,h,(p319_l20.mp c).2.2.comp z (q.mono inter_subset_left) fun _ w => w.2⟩
+  exact p319_l20.mpr ⟨hz,h,(p319_l20.mp c).2.2.comp (q.mono inter_subset_left) fun _ w => w.2⟩
 
 def p323_l41 (f : E n → ℝ) (S : Set (E n)) := (BddBelow (f '' S),BddAbove (f '' S))
 

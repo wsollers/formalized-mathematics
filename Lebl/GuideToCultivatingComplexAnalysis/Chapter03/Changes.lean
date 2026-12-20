@@ -157,9 +157,9 @@ theorem exercise_3_1_5_c (h : RegularPath γ a b) (p : RegularPath α c d)
   suffices B : ∀ ε : ℝ, 0 < ε → ‖Line α c d f - Line γ (u c) (u d) f‖ ≤
       ε * (Length α c d + σ * Length γ (u c) (u d)) by
     have L := le_of_tendsto_of_tendsto tendsto_const_nhds
-      ((nhdsWithin_le_nhds (s := Ioi (0:ℝ)) (a := 0) : Tendsto id _ _).mul_const
-        (Length α c d + σ * Length γ (u c) (u d))) (eventually_mem_nhdsWithin.mono B)
-    simpa using L
+      ((tendsto_id.mono_left (nhdsWithin_le_nhds (s := Ioi (0:ℝ)) (a := 0))).mul_const
+        (Length α c d + σ * Length γ (u c) (u d))) (eventually_mem_nhdsWithin.mono (fun _ ht => B _ ht))
+    simpa [sub_eq_zero] using L
   intro ε he
   obtain ⟨δ,hδ,w⟩ := Metric.uniformContinuousOn_iff.mp
     (isCompact_Icc.uniformContinuousOn_of_continuous
@@ -191,6 +191,7 @@ theorem exercise_3_1_5_c (h : RegularPath γ a b) (p : RegularPath α c d)
     have C : ‖Line γ (u x) (u y) f - f (α x) * (α y - α x)‖ ≤
         ε * (σ * Length γ (u x) (u y)) := by
       rw [← show γ (u y) = α y from e hy, ← show γ (u x) = α x from e hx]
+      rw [← show γ (u x) = α x from e hx] at B
       rcases mono with M|M
       · have E := M hx hy lt
         rw [uIcc_of_le E.le] at B

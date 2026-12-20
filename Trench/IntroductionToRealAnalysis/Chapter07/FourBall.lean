@@ -13,6 +13,7 @@ def fourSq (x : FourSpace) := (x 0)^2+(x 1)^2+(x 2)^2+(x 3)^2
 def fourRange (a : ℝ) :=
   Icc (![0,0,-(π/2),-(π/2)] : FourSpace) ![a,2*π,π/2,π/2]
 
+set_option maxHeartbeats 2000000 in
 private lemma fourJac (x : FourSpace) :
     Jac fourMap x = (x 0)^3*cos (x 2)*cos (x 3)^2 := by
   let r := x 0
@@ -26,29 +27,49 @@ private lemma fourJac (x : FourSpace) :
   have d := fun i => hasFDerivAt_apply (𝕜 := ℝ) (i : Fin 4) x
   have l : HasFDerivAt fourMap A.toLin'.toContinuousLinearMap x := by
     rw [hasFDerivAt_pi']; intro i; fin_cases i
-    · convert (((d 0).mul (d 1).cos).mul (d 2).cos).mul (d 3).cos using 1
-      ext y; simp [A,r,c,s,mulVec,dotProduct,Fin.sum_univ_succ]; ring
-    · convert (((d 0).mul (d 1).sin).mul (d 2).cos).mul (d 3).cos using 1
-      ext y; simp [A,r,c,s,mulVec,dotProduct,Fin.sum_univ_succ]; ring
-    · convert ((d 0).mul (d 2).sin).mul (d 3).cos using 1
-      ext y; simp [A,r,c,s,mulVec,dotProduct,Fin.sum_univ_succ]; ring
-    convert (d 0).mul (d 3).sin using 1
-    ext y; simp [A,r,c,s,mulVec,dotProduct,Fin.sum_univ_succ]; ring
+    · convert! (((d 0).mul (d 1).cos).mul (d 2).cos).mul (d 3).cos using 1
+      ext y; norm_num [A,r,c,s,mulVec,dotProduct,Fin.sum_univ_succ,Matrix.cons_val_two,Matrix.cons_val_three]; ring!
+    · convert! (((d 0).mul (d 1).sin).mul (d 2).cos).mul (d 3).cos using 1
+      ext y; norm_num [A,r,c,s,mulVec,dotProduct,Fin.sum_univ_succ,Matrix.cons_val_two,Matrix.cons_val_three]; ring!
+    · convert! ((d 0).mul (d 2).sin).mul (d 3).cos using 1
+      ext y; norm_num [A,r,c,s,mulVec,dotProduct,Fin.sum_univ_succ,Matrix.cons_val_two,Matrix.cons_val_three]; ring!
+    convert! (d 0).mul (d 3).sin using 1
+    ext y; norm_num [A,r,c,s,mulVec,dotProduct,Fin.sum_univ_succ,Matrix.cons_val_two,Matrix.cons_val_three]; ring!
   rw [Jac,p134_l65,l.fderiv]
   change A.toLin'.det = _
   rw [LinearMap.det_toLin']
   calc
     _ = r^3*c 2*c 3^2*(c 1^2+s 1^2)*(c 2^2+s 2^2)*(c 3^2+s 3^2) := by
-      rw [Matrix.det_succ_row_zero]
-      norm_num [Fin.sum_univ_succ,det_fin_three,submatrix,Fin.succAbove,A]
-      ring
+      have m0 : A.submatrix Fin.succ (0 : Fin 4).succAbove =
+          !![A 1 1,A 1 2,A 1 3;
+             A 2 1,A 2 2,A 2 3;
+             A 3 1,A 3 2,A 3 3] := by
+        ext i j; fin_cases i <;> fin_cases j <;> rfl
+      have m1 : A.submatrix Fin.succ (1 : Fin 4).succAbove =
+          !![A 1 0,A 1 2,A 1 3;
+             A 2 0,A 2 2,A 2 3;
+             A 3 0,A 3 2,A 3 3] := by
+        ext i j; fin_cases i <;> fin_cases j <;> rfl
+      have m2 : A.submatrix Fin.succ (2 : Fin 4).succAbove =
+          !![A 1 0,A 1 1,A 1 3;
+             A 2 0,A 2 1,A 2 3;
+             A 3 0,A 3 1,A 3 3] := by
+        ext i j; fin_cases i <;> fin_cases j <;> rfl
+      have m3 : A.submatrix Fin.succ (3 : Fin 4).succAbove =
+          !![A 1 0,A 1 1,A 1 2;
+             A 2 0,A 2 1,A 2 2;
+             A 3 0,A 3 1,A 3 2] := by
+        ext i j; fin_cases i <;> fin_cases j <;> rfl
+      rw [Matrix.det_succ_row_zero,Fin.sum_univ_four,m0,m1,m2,m3]
+      norm_num [det_fin_three,A,Matrix.cons_val_two,Matrix.cons_val_three]
+      ring!
     _ = _ := by simp [c,s,r,cos_sq_add_sin_sq]
 
 private lemma radiusFour (x : FourSpace) : fourSq (fourMap x) = (x 0)^2 := by
-  simp only [fourSq,fourMap,cons_val_zero,cons_val_succ]
+  norm_num [fourSq,fourMap,Matrix.cons_val_two,Matrix.cons_val_three]
   calc
     _ = (x 0)^2*((cos (x 1)^2+sin (x 1)^2)*cos (x 2)^2*cos (x 3)^2+
-          sin (x 2)^2*cos (x 3)^2+sin (x 3)^2) := by ring
+          sin (x 2)^2*cos (x 3)^2+sin (x 3)^2) := by ring!
     _ = _ := by rw [cos_sq_add_sin_sq,one_mul,← add_mul,cos_sq_add_sin_sq,one_mul,
       cos_sq_add_sin_sq,mul_one]
 
@@ -95,8 +116,8 @@ private lemma ontoFour {a : ℝ} (p : 0 ≤ a) :
     · exact show r ≤ a by nlinarith [show fourSq x ≤ a^2 from h]
     exact hb.2; exact hs.2; exact ht.2
   ext i; fin_cases i <;> simp [fourMap]
-  · rw [← b₁,← s₁,← t₁]; ring
-  · rw [← b₂,← s₁,← t₁]; ring
+  · rw [← b₁]; change _ = v * cos b; rw [← s₁,← t₁]; ring
+  · rw [← b₂]; change _ = v * sin b; rw [← s₁,← t₁]; ring
   · rw [← s₂,← t₁]; ring
   exact t₂
 
@@ -130,14 +151,14 @@ private lemma injectFour (a : ℝ) : InjOn fourMap (interior (fourRange a)) := b
     have a₀ := congrFun e 0
     have a₁ := congrFun e 1
     simp [fourMap,v,z] at a₀ a₁
-    fin_cases i; exact a₀; exact a₁
+    fin_cases i <;> simp [Chapter06.polar] <;> first | exact a₀ | exact a₁ | nlinarith [a₀,a₁]
   have l := (Chapter06.p408_l13 0).injOn (show toLp 2 ![x 0,x 1] ∈ Chapter06.sector 0 from ⟨p,q⟩)
     (show toLp 2 ![y 0,y 1] ∈ Chapter06.sector 0 from ⟨p',q'⟩) w
   ext i; fin_cases i; exact r; exact congrArg (fun u : Chapter05.E 2 => u 1) l; exact v; exact z
 
 theorem exercise_7_3_23 (a : ℝ) :
     let T := {x : FourSpace | fourSq x ≤ a^2}
-    Jordan T ∧ Content T = π^2*a^4/2 := by
+    Jordan T ∧ Lebl.BasicAnalysis2.Chapter10.Content T = π^2*a^4/2 := by
   intro T
   have j : Jordan T := by
     have E : T = toLp 2 ⁻¹' Metric.closedBall (0 : EuclideanSpace ℝ (Fin 4)) |a| := by
@@ -160,6 +181,8 @@ theorem exercise_7_3_23 (a : ℝ) :
   have b : Jordan (fourRange |a|) := fromBoundary isCompact_Icc.isBounded (boxNull _ _)
   have S := substituteInterior (f := fun _ => 1) isCompact_Icc b isOpen_univ (subset_univ _)
     d.contDiffOn (injectFour |a|) (E.symm ▸ j) continuousOn_const
+  change substituted (fourRange |a|) fourMap (fun _ => 1) at S
+  unfold substituted at S
   rw [E] at S
   refine ⟨j,S.2.2.trans ((regionBridge b S.2.1).trans ?_)⟩
   let F : Fin 4 → ℝ → ℝ := ![fun r => r^3,fun _ => 1,cos,fun x => cos x^2]
@@ -169,7 +192,7 @@ theorem exercise_7_3_23 (a : ℝ) :
     intro x hx
     have p : 0 ≤ x 0 := hx.1 0
     have q := cos_nonneg_of_mem_Icc (show x 2 ∈ Icc _ _ from ⟨hx.1 2,hx.2 2⟩)
-    rw [fourJac,abs_of_nonneg (by positivity)]
+    dsimp only; rw [fourJac,abs_of_nonneg (by positivity)]
     simp [F,Fin.prod_univ_succ,mul_assoc]
   rw [k,fourRange,boxProduct]
   have h : -(π/2) ≤ π/2 := by linarith [pi_pos]

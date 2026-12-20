@@ -178,7 +178,10 @@ abbrev BoundaryOfClosure := @exercise_8_1_14_c
 abbrev exercise_8_1_14_d := @frontier_compl
 abbrev BoundaryOfComplement := @exercise_8_1_14_d
 theorem exercise_8_1_14_e : frontier (s \ t) ⊆ frontier s ∪ frontier t := by
-  simpa only [sdiff_eq,frontier_compl] using frontier_inter_subset s tᶜ
+  rw [sdiff_eq]
+  apply (frontier_inter_subset s tᶜ).trans
+  rw [frontier_compl]
+  exact union_subset_union inter_subset_left inter_subset_right
 abbrev BoundaryDifference := @exercise_8_1_14_e
 
 end Trench.IntroductionToRealAnalysis.Chapter08

@@ -38,7 +38,8 @@ private lemma sum_degree {K : ℂ} (m : ℕ) (C : ℝ) (p : 0 < C)
   refine g.congr_fun fun k => ?_
   have D : deg (n := n) ⁻¹' {k} = (↑(Finset.piAntidiag (Finset.univ : Finset (Fin n)) k) :
       Set (MultiIndex n)) := by ext a; simp [deg,p018_l79]
-  rw [tsum_subtype,D,← sum_eq_tsum_indicator,pairing,p013_l41,Finset.sum_pow_eq_sum_piAntidiag,
+  rw [tsum_subtype _ (fun a : MultiIndex n => p018_l35 z a * conj (p018_l35 w a) /
+    ((C * multiFact a / (deg a+m).factorial : ℝ) : ℂ)),D,← sum_eq_tsum_indicator,pairing,p013_l41,Finset.sum_pow_eq_sum_piAntidiag,
     Finset.mul_sum,Finset.mul_sum]
   refine Finset.sum_congr rfl fun a ha => ?_
   have d : deg a = k := (Finset.mem_piAntidiag.mp ha).1
@@ -49,7 +50,7 @@ private lemma sum_degree {K : ℂ} (m : ℕ) (C : ℝ) (p : 0 < C)
     simp only [multiFact,p018_l82,Nat.multinomial_spec,deg,p018_l79]
   simp only [d,fac,p018_l35,map_prod,map_pow,mul_pow,Finset.prod_mul_distrib]
   push_cast
-  field_simp
+  field_simp [show (multiFact a : ℂ) ≠ 0 by exact_mod_cast mf.ne']
   <;> ring
 
 private lemma weighted {K : ℂ} {u : MultiIndex n → ℝ}
@@ -65,7 +66,7 @@ theorem exercise_5_2_10 (hz : z ∈ UnitBall n) (hw : w ∈ UnitBall n) :
     p162_l09 (complete_ball n).1.1 z w =
       (n.factorial:ℂ) / (π:ℂ)^n / (1-pairing z w)^(n+1) := by
   obtain ⟨_,b,t⟩ := exercise_5_2_9 n
-  have h := (proposition_5_2_5 (complete_ball n).1.1 b isCompact_empty empty_subset).1
+  have h := (proposition_5_2_5 (complete_ball n).1.1 b isCompact_empty (empty_subset _)).1
     z hz w hw
   simp only [fun i => t i z hz,fun i => t i w hw] at h
   simpa only [ofReal_pow] using weighted n (π^n) (by positivity) hz hw
@@ -104,16 +105,19 @@ lemma sphere_eval (hz : z ∈ UnitBall n) :
     simp only [ENNReal.toReal_ofNat,Real.rpow_two]
     apply Summable.of_nonneg_of_le (fun _ => sq_nonneg _) _ s
     intro i
-    rw [reproduces _ hz,t i z hz,norm_div,f,norm_conj,norm_div,norm_real,norm_real,
+    unfold f
+    rw [reproduces _ hz,t i z hz,norm_div,norm_conj,norm_div,norm_real,norm_real,
       Real.norm_of_nonneg (q i).le,Real.norm_of_nonneg (p i).le]
     exact pow_le_pow_left₀ (by positivity)
       (div_le_div_of_nonneg_left (norm_nonneg _) (p i) (sphere_norm_ge i)) _
   let v := (sphereBasis n).repr.symm ⟨f,a⟩
   refine ⟨v,fun i => ?_⟩
   have h : ⟪sphereBasis n i,v⟫_ℂ = f i := by
-    rw [← HilbertBasis.repr_apply_apply,v,LinearIsometryEquiv.apply_symm_apply]; rfl
+    unfold v
+    erw [← HilbertBasis.repr_apply_apply,LinearIsometryEquiv.apply_symm_apply]
   have e := congrArg (starRingEnd ℂ) h
-  rw [inner_conj_symm,sphereBasis_apply,inner_smul_right,f,starRingEnd_self_apply,
+  unfold f at e
+  erw [inner_conj_symm,sphereBasis_apply,inner_smul_right v (edgeMono (surfaceArea n) i) (c i:ℂ)⁻¹,starRingEnd_self_apply,
     div_eq_inv_mul] at e
   exact mul_left_cancel₀ (inv_ne_zero (by exact_mod_cast (q i).ne' : (c i:ℂ) ≠ 0)) e
 
@@ -134,7 +138,7 @@ theorem exercise_5_3_3 (hz : z ∈ UnitBall n) (hw : w ∈ UnitBall n) :
       ((n-1).factorial:ℂ) / (2*(π:ℂ)^n) / (1-pairing z w)^n := by
   have e {x : Space n} (hx : x ∈ UnitBall n) (a : MultiIndex n) :
       ⟪spherePoint x,sphereBasis n a⟫_ℂ = p018_l35 x a / ‖edgeMono (surfaceArea n) a‖ := by
-    rw [sphereBasis_apply,inner_smul_right,spherePoint_apply hx,div_eq_inv_mul]
+    erw [sphereBasis_apply,inner_smul_right (spherePoint x) (edgeMono (surfaceArea n) a) (‖edgeMono (surfaceArea n) a‖:ℂ)⁻¹,spherePoint_apply hx,div_eq_inv_mul]
   have h := p163_l75 (sphereBasis n) spherePoint z w
   simp only [e hz,e hw] at h
   simpa only [ofReal_mul,ofReal_ofNat,ofReal_pow,Nat.sub_add_cancel (NeZero.pos n)] using

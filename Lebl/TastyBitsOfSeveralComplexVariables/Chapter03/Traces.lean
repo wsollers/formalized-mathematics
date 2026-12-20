@@ -63,7 +63,7 @@ theorem proposition_3_2_2 (A : E ≃L[ℝ] X × ℝ) {φ : X → ℝ}
     exact (ex (gx.mpr (by simp [G]))).symm
   · intro h
     have pr : regularNear k P p := ⟨univ,univ_mem,isOpen_univ,A.contDiff.fst.contDiffOn⟩
-    refine ⟨(f ∘ G) ∘ P,h.comp pr,?_⟩
+    refine ⟨(f ∘ G) ∘ P,h.comp (l := P) (p := p) pr,?_⟩
     filter_upwards [graph] with q e hq
     simp [G,P,← e.mp hq]
 abbrev GraphRegularity := @proposition_3_2_2

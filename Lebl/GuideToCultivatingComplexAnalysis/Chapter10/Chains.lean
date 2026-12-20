@@ -36,8 +36,8 @@ lemma Coherent.append_piece (h : Coherent γ F (Iic s)) (l : s ≤ t)
     rw [append,if_pos (le_of_lt hy)]
     exact v (le_of_lt hy)
   · subst x
-    refine ⟨by simpa [append] using (h s le_rfl).1,?_⟩
-    filter_upwards [(eventually_nhdsWithin_iff.mp (h s le_rfl).2).filter_mono nhdsWithin_le_nhds,
+    refine ⟨by simpa [append] using (h s (mem_Iic.mpr le_rfl)).1,?_⟩
+    filter_upwards [(eventually_nhdsWithin_iff.mp (h s (mem_Iic.mpr le_rfl)).2).filter_mono nhdsWithin_le_nhds,
       (γ.continuous.continuousAt.eventually e.eventuallyEq_nhds).filter_mono nhdsWithin_le_nhds]
       with y u v
     simp only [append,ite_true,le_refl]
@@ -100,7 +100,7 @@ lemma Chain.realize (h : Chain W f γ t D L) :
 lemma Chain.run (h : Chain W f γ 1 D L) (w : W ∈ 𝓝 (γ 0)) :
     ∃ F, Continues W f γ F ∧ F 1 =ᶠ[𝓝 (γ 1)] D.val ∧ Reads γ F L := by
   obtain ⟨F,a,b,c,d,_⟩ := h.realize
-  exact ⟨F,(p224_l14 w).mpr ⟨by simpa using a,b⟩,c,d⟩
+  exact ⟨F,(p224_l14 w).mpr ⟨by rwa [show Iic (1 : Time) = univ from Set.eq_univ_of_forall (fun x => x.property.2)] at a,b⟩,c,d⟩
 
 theorem p224_l41 (w : W ∈ 𝓝 (γ 0)) (h : GermPath f γ F) :
     ∃ D L, Chain W f γ 1 D L ∧ F 1 =ᶠ[𝓝 (γ 1)] D.val := by

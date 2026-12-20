@@ -131,9 +131,9 @@ lemma cylinder_noetherian [IsNoetherianRing (BaseRing n)] :
   let L := (tiltedPull a).symm
   let J := I.comap L.toRingHom
   obtain ⟨k,c,d,z,e⟩ := prepare_element g r
-  have l : Ideal.span {g} ≤ J := Ideal.span_singleton_le_iff_mem.mpr m
+  have l : Ideal.span {g} ≤ J := (Ideal.span_singleton_le_iff_mem J).mpr m
   rw [e] at l
-  have v := p181_l26 (evaluate n) J _ (Ideal.span_singleton_le_iff_mem.mp l)
+  have v := p181_l26 (evaluate n) J _ ((Ideal.span_singleton_le_iff_mem J).mp l)
     (fun f _ => polynomial_reduction c d z f)
   rw [← Ideal.map_comap_of_surjective L.toRingHom L.surjective I]
   exact Ideal.FG.map v L.toRingHom
@@ -155,7 +155,7 @@ lemma zero_noetherian (n : ℕ) : IsNoetherianRing (BaseRing n) := by
   | succ n ih =>
     letI := ih
     letI := cylinder_noetherian (n := n)
-    let L : Space n × ℂ ≃L[ℂ] Space (n+1) :=
+    let L : (Space n × ℂ) ≃L[ℂ] Space (n+1) :=
       (LinearEquiv.ofFinrankEq _ _ (by simp [Space,Module.finrank_prod])).toContinuousLinearEquiv
     exact isNoetherianRing_of_ringEquiv (CylinderRing n)
       (exercise_6_4_3 L.symm L (by simpa using L.symm.continuous.tendsto 0)
@@ -167,8 +167,8 @@ theorem theorem_6_4_1 (p : Space n) : IsNoetherianRing (O p) := by
   letI := zero_noetherian n
   apply isNoetherianRing_of_ringEquiv (BaseRing n)
   exact exercise_6_4_3 (fun x => x-p) (fun x => x+p)
-    (by simpa using (continuous_id.sub_const p).tendsto p)
-    (by simpa using (continuous_id.add_const p).tendsto 0)
+    (by simpa using (show Continuous (fun x : Space n => x-p) by fun_prop).tendsto p)
+    (by simpa using (show Continuous (fun x : Space n => x+p) by fun_prop).tendsto 0)
     (Eventually.of_forall fun _ => by fun_prop) (Eventually.of_forall fun _ => by fun_prop)
     (Eventually.of_forall fun _ => add_sub_cancel_right _ _)
     (Eventually.of_forall fun _ => sub_add_cancel _ _)
@@ -190,10 +190,10 @@ theorem exercise_6_4_4 (I : Ideal (CylinderRing n)) (h : I ≠ ⊥) (t : I ≠ �
     (d : ∀ᶠ x in 𝓝 0, DifferentiableAt ℂ c x), c 0 = 0 ∧ v = evaluate n (X^k + lowPoly c d)}
   have good (v) (l : v ∈ J) (b : restriction n v ≠ 0) : v ∈ Ideal.span D := by
     obtain ⟨k,c,d,z,e⟩ := prepare_element v b
-    have f := Ideal.span_singleton_le_iff_mem.mpr l
+    have f := (Ideal.span_singleton_le_iff_mem J).mpr l
     rw [e] at f
-    rw [← Ideal.span_singleton_le_iff_mem,e,Ideal.span_singleton_le_iff_mem]
-    exact Ideal.subset_span ⟨Ideal.span_singleton_le_iff_mem.mp f,k,c,d,z,rfl⟩
+    rw [← Ideal.span_singleton_le_iff_mem (Ideal.span D),e,Ideal.span_singleton_le_iff_mem]
+    exact Ideal.subset_span ⟨(Ideal.span_singleton_le_iff_mem J).mp f,k,c,d,z,rfl⟩
   have e : J = Ideal.span D := by
     refine le_antisymm ?_ (Ideal.span_le.mpr fun _ l => l.1)
     intro v l

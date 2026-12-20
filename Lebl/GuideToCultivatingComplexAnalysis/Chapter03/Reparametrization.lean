@@ -141,7 +141,7 @@ theorem proposition_3_1_5 (h : RegularPath γ a b) (p : RegularPath α c d)
       le_antisymm (M r).2 (Y.ge.trans (j.monotoneOn hy r hy.2))]
   intro j
   rw [le_antisymm (M l).2 (Y.ge.trans (j.antitoneOn l hy hy.1)),
-    le_antisymm ((j.antitoneOn hx r hx.2).trans_eq X) (M r).1,p055_l50,neg_neg]
+    le_antisymm ((j.antitoneOn hx r hx.2).trans_eq X) (M r).1,p055_l50]
 abbrev Reparametrization := @proposition_3_1_5
 
 inductive PolygonSum (U : Set ℂ) (f : ℂ → ℂ) : ℂ → ℂ → ℂ → Prop

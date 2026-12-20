@@ -95,15 +95,15 @@ theorem exercise_4_4_1_e (x : ℝ) :
       · subst x; norm_num [Lim]
       have p := (example_4_1_8 x).1 (abs_lt.mpr
         ⟨lt_of_le_of_ne (abs_le.mp e).1 h.symm,lt_of_le_of_ne (abs_le.mp e).2 l⟩)
-      simpa using (p.const_add 1).div ((p.pow 2).const_add 1) (by norm_num)
+      simpa [Pi.pow_def] using! (p.const_add 1).div ((p.pow 2).const_add 1) (by norm_num)
     next e =>
       have p := invPower (lt_of_not_ge e)
       have q := abs_pos.mp (one_pos.trans (lt_of_not_ge e))
       have k := ((p.pow 2).add p).div ((p.pow 2).add_const 1) (by norm_num)
-      norm_num at k
+      norm_num [Pi.div_def,Pi.add_def,Pi.pow_def] at k
       refine k.congr' (Eventually.of_forall fun n => ?_)
       have hp : 0 < 1+(x^n)^2 := by positivity
-      field_simp; ring
+      field_simp <;> ring
   refine ⟨⟨?_,fun h => ⟨_,t h⟩⟩,t⟩
   rintro c rfl
   exact minusOneFails (F := fun n => (1+(-1:ℝ)^n)/(1+(-1:ℝ)^(2*n))) (t := 1) (r := 0)
@@ -123,6 +123,7 @@ theorem exercise_4_4_1_g (x : ℝ) : Lim (fun n => (n:ℝ)^2*(1-cos (x/n))) (x^2
   have t := ((exercise_4_4_1_f (x/2)).pow 2).const_mul 2
   rw [show 2*(x/2)^2 = x^2/2 by ring] at t
   refine t.congr' (Eventually.of_forall fun n => ?_)
+  dsimp only
   rw [show x/n = 2*(x/2/n) by ring,cos_two_mul_eq_one_sub]; ring
 -- @264:18-18 MovingGaussianPointwise
 theorem exercise_4_4_1_h (x : ℝ) : Lim (fun n => n*x*exp (-(n:ℝ)*x^2)) 0 := by
@@ -135,10 +136,10 @@ theorem exercise_4_4_1_h (x : ℝ) : Lim (fun n => n*x*exp (-(n:ℝ)*x^2)) 0 := 
 theorem exercise_4_4_1_i (x : ℝ) : Lim (fun n => (x+n)^2/(x^2+(n:ℝ)^2)) 1 := by
   have k := (((divideIndex x).add_const 1).pow 2).div
     (((divideIndex x).pow 2).add_const 1) (by norm_num)
-  norm_num at k
+  norm_num [Pi.div_def,Pi.add_def,Pi.pow_def] at k
   refine k.congr' ?_
   filter_upwards [eventually_gt_atTop 0] with n hn
-  field_simp; ring
+  field_simp <;> ring
 
 -- @264:56-59 WholeClosedUnitUniformity
 theorem exercise_4_4_7_a : UC (fun n x => x^n*(1-x^2)) (fun _ => 0) (Icc (-1) 1) := by
@@ -156,17 +157,16 @@ theorem exercise_4_4_8 {F : ℕ → ℝ → ℝ} {f : ℝ → ℝ} {a b : ℝ}
   apply (tendstoLocallyUniformlyOn_iff_tendstoUniformlyOn_of_compact isCompact_Icc).mp
   intro V hV x hx
   obtain ⟨I,hI,t⟩ := u x hx
-  exact ⟨_,inter_mem_nhdsWithin _ hI,t V hV⟩
+  exact ⟨I ∩ Icc a b,by rw [inter_comm]; exact inter_mem_nhdsWithin _ hI,t V hV⟩
 -- @265:6-11 ExteriorPointNotControlled
 theorem exercise_4_4_13_a_counterexample :
     ∃ F : ℕ → ℝ → ℝ, UC F (fun _ => 0) (Ioo 1 2) ∧
     (∀ n, Tendsto (F n) (𝓝[≠] 0) (𝓝 (n:ℝ))) ∧ ¬ conv (fun n => (n:ℝ)) := by
-  refine ⟨fun n x => if x < 1 then n else 0,?_,?_,?_⟩
+  refine ⟨fun n x => if x < 1 then (n:ℝ) else 0,?_,?_,?_⟩
   · exact p229_l35.mpr fun ε he =>
       ⟨0,fun n _ x hx => by simp [not_lt.mpr hx.1.le,he]⟩
   · intro n
-    exact tendsto_const_nhds.congr' ((mem_nhdsWithin_of_mem_nhds
-      (gt_mem_nhds (zero_lt_one : (0:ℝ) < 1)) : ∀ᶠ x in 𝓝[≠] 0, x < 1).mono
+    exact tendsto_const_nhds.congr' (((eventually_lt_nhds (zero_lt_one : (0:ℝ) < 1)).filter_mono (nhdsWithin_le_nhds (s := {(0:ℝ)}ᶜ))).mono
         (fun _ e => (if_pos e).symm))
   · rintro ⟨s,h⟩
     exact not_tendsto_nhds_of_tendsto_atTop tendsto_natCast_atTop_atTop s h
@@ -192,7 +192,7 @@ theorem exercise_4_4_13_b {F : ℕ → ℝ → ℝ} {f : ℝ → ℝ} {S : Set �
   filter_upwards [hs,Metric.tendsto_nhds.mp (h n) (ε/3) (by linarith)] with x hx k
   rw [Real.dist_eq] at e k ⊢
   have m := abs_sub_le (f x) (F n x) L
-  rw [abs_sub_comm (f x)] at m
+  rw [abs_sub_comm (f x) (F n x)] at m
   linarith [w n hn x hx,abs_sub_le (F n x) (z n) L]
 -- @265:6-11 CorrectedInteriorInterchange
 abbrev exercise_4_4_13_a_corrected := @exercise_4_4_13_b

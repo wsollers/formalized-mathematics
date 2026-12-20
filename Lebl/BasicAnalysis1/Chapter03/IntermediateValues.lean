@@ -43,7 +43,7 @@ theorem corollary_3_3_13 (e : a ≤ b) (h : ContinuousOn f (Icc a b)) :
   exact ⟨x,y,⟨m,u⟩,⟨n,v⟩,d,(lo y n).lt_or_eq.imp_right fun q => by rw [d,← q,Icc_self]⟩
 abbrev ImageBetweenExtrema := @corollary_3_3_13
 abbrev p135_l60 := @corollary_3_3_13
-abbrev ImageEndpointHint := p135_l60
+abbrev ImageEndpointHint := @p135_l60
 theorem exercise_3_3_1 : ¬ContinuousOn spike (Icc 0 1) ∧
     BetweenValues (spike 0) (spike 1) (1/2) ∧ 1/2 ∉ spike '' Ioo 0 1 := by
   refine ⟨exercise_3_2_19_b.2,by norm_num [BetweenValues,spike],?_⟩
@@ -59,15 +59,13 @@ theorem exercise_3_3_2 : BoundedOn foldEnds (Icc 0 1) ∧ ¬ContinuousOn foldEnd
     rintro ⟨x,_,k⟩
     obtain ⟨y,l,r⟩ := exists_between (m x).1
     have h : y ∈ Ioo 0 1 := ⟨l,r.trans (m x).2⟩
-    exact r.not_ge (by simpa [show foldEnds y = y from if_pos h] using
-      isMinOn_iff.mp k y (Ioo_subset_Icc_self h))
+    exact r.not_ge (by simpa [show foldEnds y = y from if_pos h] using isMinOn_iff.mp k y (Ioo_subset_Icc_self h))
   refine ⟨⟨1,fun x _ => by rw [abs_of_pos (m x).1]; exact (m x).2.le⟩,
     fun h => n (theorem_3_3_2 zero_le_one h).1,n,?_⟩
   rintro ⟨x,_,k⟩
   obtain ⟨y,l,r⟩ := exists_between (m x).2
   have h : y ∈ Ioo 0 1 := ⟨(m x).1.trans l,r⟩
-  exact l.not_ge (by simpa [show foldEnds y = y from if_pos h] using
-    isMaxOn_iff.mp k y (Ioo_subset_Icc_self h))
+  exact l.not_ge (by simpa [show foldEnds y = y from if_pos h] using isMaxOn_iff.mp k y (Ioo_subset_Icc_self h))
 abbrev MissingBothExtrema := exercise_3_3_2
 
 theorem extendInterval (ab : a < b) (h : ContinuousOn f (Ioo a b))
@@ -121,8 +119,7 @@ theorem p136_l17 : ContinuousOn (fun x : ℝ => x*(1-x)) (Ioo 0 1) ∧
   have u : Continuous (fun x : ℝ => x*(1-x)) :=
     continuous_id.mul (continuous_const.sub continuous_id)
   have l := punctContinuous.mp (u.continuousWithinAt (s := Ioo 0 1) (x := 0))
-  refine ⟨u.continuousOn,by simpa using l,by simpa using
-    punctContinuous.mp (u.continuousWithinAt (s := Ioo 0 1) (x := 1)),?_⟩
+  refine ⟨u.continuousOn,by simpa using l,by simpa using punctContinuous.mp (u.continuousWithinAt (s := Ioo 0 1) (x := 1)),?_⟩
   rintro ⟨x,m,k⟩
   have z := corollary_3_1_9 (p113_l20.mpr ⟨le_rfl,zero_le_one⟩)
     tendsto_const_nhds l (fun y hy => isMinOn_iff.mp k y hy.1)
@@ -131,7 +128,7 @@ abbrev MissingInteriorMinimum := p136_l17
 theorem exercise_3_3_4 : HasIntermediateValues wave := example_3_3_12.2.2
 abbrev IntermediateOscillations := exercise_3_3_4
 abbrev exercise_3_3_7 := @corollary_3_3_13
-abbrev ContinuousIntervalRange := exercise_3_3_7
+abbrev ContinuousIntervalRange := @exercise_3_3_7
 theorem exercise_3_3_8 (u : Continuous f) (e : 0 < a) (h : Function.Periodic f a) :
     ∃ x y, ∀ z, f x ≤ f z ∧ f z ≤ f y := by
   obtain ⟨⟨x,_,l⟩,⟨y,_,r⟩⟩ := theorem_3_3_2 e.le u.continuousOn
@@ -168,6 +165,7 @@ theorem exercise_3_3_13 : ∃ f : ℝ → ℝ, Continuous f ∧ BoundedOn f (ran
   · rintro ⟨B,h⟩
     obtain ⟨n,l⟩ := exists_nat_gt |B|
     have w := h (1/2+(n:ℝ)*2) trivial
+    dsimp only at w
     rw [show (1/2+(n:ℝ)*2)*π = π/2+n*(2*π) by ring,sin_add_nat_mul_two_pi,sin_pi_div_two,
       mul_one] at w
     linarith [le_abs_self B,le_abs_self (1/2+(n:ℝ)*2),abs_nonneg B]

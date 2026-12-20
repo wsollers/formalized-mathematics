@@ -16,7 +16,7 @@ lemma filledGerm {p : ℂ} (d : AnalyticAt ℂ g p) (h : f =ᶠ[𝓝[≠] p] g) 
     by_cases b : z = p
     · rwa [b]
     filter_upwards [t.filter_mono nhdsWithin_le_nhds,
-      (isOpen_ne.mem_nhds b : ∀ᶠ x in 𝓝 z, x ≠ p).filter_mono nhdsWithin_le_nhds] with x hx l
+      (show ∀ᶠ x in 𝓝 z, x ≠ p from isOpen_ne.mem_nhds b).filter_mono nhdsWithin_le_nhds] with x hx l
     exact hx l
   exact (dz.continuousAt.continuousWithinAt.tendsto.congr' q.symm).limUnder_eq
 
@@ -44,10 +44,10 @@ lemma cancelDivisor (o : IsOpen U) (a : realizes U μ f) (b : realizes U ν g)
     · rw [analyticOrderAt_congr r]
       exact A.analyticOrderAt_eq_natCast.mpr ⟨F/G,D.div H m,div_ne_zero n m,
         Eventually.of_forall fun _ => rfl⟩
-    rw [r.eq_of_nhds,e.eq_of_nhds,j.eq_of_nhds,smul_eq_mul,smul_eq_mul]
+    rw [r.eq_of_nhds,mem_of_mem_nhds e,mem_of_mem_nhds j,smul_eq_mul,smul_eq_mul]
     unfold R
     conv_lhs => rw [← Nat.add_sub_of_le (t z hz),pow_add]
-    field_simp; ring
+    field_simp <;> ring
   exact ⟨q,⟨fun z hz => (w z hz).1,fun z hz => (w z hz).2.1⟩,fun z hz => (w z hz).2.2⟩
 
 theorem p202_l29 (a : realizes univ μ f) (b : realizes univ μ g) :

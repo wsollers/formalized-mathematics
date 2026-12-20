@@ -46,13 +46,13 @@ theorem shiftRight (c : ℝ) : Tendsto (fun x => (x-c)⁻¹) (𝓝[>] c) atTop :
   apply tendsto_inv_nhdsGT_zero.comp
   refine tendsto_nhdsWithin_iff.mpr ⟨?_,?_⟩
   · simpa using ((theorem_2_1_6.mp (approach c)).2.sub_const c)
-  · filter_upwards [self_mem_nhdsWithin] with x h using sub_pos.mpr h
+  · filter_upwards [self_mem_nhdsWithin] with x h using mem_Ioi.mpr (sub_pos.mpr (mem_Ioi.mp h))
 
 theorem shiftLeft (c : ℝ) : Tendsto (fun x => (x-c)⁻¹) (𝓝[<] c) atBot := by
   apply tendsto_inv_nhdsLT_zero.comp
   refine tendsto_nhdsWithin_iff.mpr ⟨?_,?_⟩
   · simpa using ((theorem_2_1_6.mp (approach c)).1.sub_const c)
-  · filter_upwards [self_mem_nhdsWithin] with x h using sub_neg.mpr h
+  · filter_upwards [self_mem_nhdsWithin] with x h using mem_Iio.mpr (sub_neg.mpr (mem_Iio.mp h))
 
 -- @59:97-101 EvenPoleRight
 theorem exercise_2_1_20_e (c : ℝ) {k : ℕ} (p : 0 < k) :
@@ -118,7 +118,7 @@ theorem exercise_2_1_17_a : Tendsto (fun x : ℝ => 1-1/x^2) atBot (𝓝 1) := b
   filter_upwards [eventually_lt_atBot (-√(1/ε))] with x hx
   have h : 1/ε < x^2 := by nlinarith [sq_sqrt (by positivity : 0 ≤ 1/ε),sqrt_nonneg (1/ε)]
   rw [Real.dist_eq,sub_right_comm,sub_self,zero_sub,abs_neg,abs_of_nonneg (by positivity)]
-  exact (div_lt_iff₀ (by positivity : 0 < x^2)).mpr (by linarith [(div_lt_iff₀ e).mp h])
+  exact (div_lt_iff₀ (lt_trans (by positivity : 0 < 1/ε) h)).mpr (by linarith [(div_lt_iff₀ e).mp h])
 
 -- @59:59-63 AbsoluteLinearRatioLeft
 theorem exercise_2_1_17_b : Tendsto (fun x : ℝ => 2*|x|/(1+x)) atBot (𝓝 (-2)) := by
@@ -135,7 +135,9 @@ theorem exercise_2_1_17_b : Tendsto (fun x : ℝ => 2*|x|/(1+x)) atBot (𝓝 (-2
 -- @59:64-66 SineNoLeftTail
 theorem exercise_2_1_17_c : ¬ ∃ l, Tendsto sin atBot (𝓝 l) := by
   rintro ⟨l,h⟩
-  exact sinNoTail ⟨-l,by simpa [Function.comp_def] using (h.comp tendsto_neg_atTop_atBot).neg⟩
+  exact sinNoTail ⟨-l,by
+    have T := (h.comp tendsto_neg_atTop_atBot).neg
+    simpa [Function.comp_def,neg_div] using T⟩
 
 -- @50:17-53 ThreeUpperTailBehaviours
 theorem example_2_1_11 :
@@ -147,7 +149,7 @@ theorem example_2_1_11 :
   norm_num at t
   refine t.congr' ?_
   filter_upwards [eventually_gt_atTop (0:ℝ)] with x hx
-  rw [abs_of_pos hx]; field_simp; ring
+  simp only [Pi.div_apply]; rw [abs_of_pos hx]; field_simp <;> ring
 
 -- @59:34-36 ReciprocalQuadraticRight
 theorem exercise_2_1_15_a : Tendsto (fun x : ℝ => 1/(x^2+1)) atTop (𝓝 0) := by
@@ -167,7 +169,7 @@ theorem exercise_2_1_15_b (p : 0 < a) :
   have q : 0 < x := lt_trans (by positivity) hx
   have h := (rpow_lt_rpow_iff (by positivity) q.le p).mpr hx
   rw [rpow_inv_rpow (by positivity) p.ne'] at h
-  rw [Real.dist_eq,sub_zero,abs_div,abs_of_pos q,abs_of_pos (by positivity),
+  rw [Real.dist_eq,sub_zero,abs_div,abs_of_pos q,abs_of_pos (rpow_pos_of_pos q a),
     div_lt_iff₀ (by positivity)]
   linarith [(div_lt_iff₀ e).mp h,abs_sin_le_one x]
 
@@ -221,13 +223,15 @@ theorem exercise_2_1_18_a : Tendsto (fun x : ℝ => 1/(x^2+1)) atBot (𝓝 0) :=
 
 -- @59:67-69 DampedPowerSineLeft
 theorem exercise_2_1_18_b (p : 0 < a) : Tendsto (fun x : ℝ => sin x/|x|^a) atBot (𝓝 0) := by
-  simpa [Function.comp_def] using ((exercise_2_1_15_b p).comp tendsto_neg_atBot_atTop).neg
+  simpa [Function.comp_def,neg_div] using ((exercise_2_1_15_b p).comp tendsto_neg_atBot_atTop).neg
 
 -- @59:67-69 UndampedPowerSineLeft
 theorem exercise_2_1_18_c (p : a ≤ 0) :
     ¬ ∃ l, Tendsto (fun x : ℝ => sin x/|x|^a) atBot (𝓝 l) := by
   rintro ⟨l,h⟩
-  exact exercise_2_1_15_c p ⟨-l,by simpa [Function.comp_def] using (h.comp tendsto_neg_atTop_atBot).neg⟩
+  exact exercise_2_1_15_c p ⟨-l,by
+    have T := (h.comp tendsto_neg_atTop_atBot).neg
+    simpa [Function.comp_def,neg_div] using T⟩
 
 -- @59:67-69 AmplifiedSineLeft
 theorem exercise_2_1_18_d : ¬ ∃ l, Tendsto (fun x => exp (-x)*sin x) atBot (𝓝 l) := by
@@ -243,7 +247,7 @@ theorem exercise_2_1_18_e : ¬ ∃ l, exercise_2_1_14 {x | cos x ≠ 0} tan l :=
   rintro ⟨_,h,_⟩
   obtain ⟨n,e⟩ := ((tendsto_neg_atTop_atBot.comp (phase (π/2))).eventually
     (show ∀ᶠ x in atBot, cos x ≠ 0 from h)).exists
-  exact e (by simp [Function.comp_def,cos_add_nat_mul_two_pi])
+  exact e (by simp only [Function.comp_apply,cos_neg,cos_add_nat_mul_two_pi,cos_pi_div_two])
 
 -- @59:67-69 GaussianLeftTail
 theorem exercise_2_1_18_f : Tendsto (fun x : ℝ => exp (-(x^2))*exp (2*x)) atBot (𝓝 0) :=
@@ -296,6 +300,7 @@ theorem example_2_1_15 :
   norm_num at t
   refine t.congr' ?_
   filter_upwards [eventually_gt_atTop (0:ℝ)] with x hx
+  simp only [Pi.div_apply,Pi.add_apply,Pi.sub_apply,Pi.pow_apply]
   rw [← mul_div_mul_left _ _ (pow_ne_zero 2 hx.ne')]
   congr 1 <;> field_simp <;> ring
 

@@ -21,9 +21,9 @@ theorem coefficients (H : Solves p 0 u U) (K : Solves p 0 v V)
   have J := (lemma_5_2_7 e ((G.mul j).mono Icc_subset_Ici_self)).scale (u x/W)
   have R := I.1.sub J.1
   have T := p188_l43 R.1 (g := fun t => h t*((u t*v x-u x*v t)/W))
-    (fun t _ => by ring)
+    (fun t _ => by simp only [Pi.mul_apply]; ring)
   unfold response coeffA coeffB
-  rw [T.2,R.2,I.2,J.2]; ring
+  rw [T.2,R.2,I.2,J.2]; simp only [Pi.mul_def]; ring
 
 theorem variation_of_constants (H : Solves p 0 u U) (K : Solves p 0 v V)
     (G : ContinuousOn h (Ici 0)) (w : W ≠ 0)
@@ -38,13 +38,14 @@ theorem variation_of_constants (H : Solves p 0 u U) (K : Solves p 0 v V)
   · intro x hx
     have T := ((D x hx).mul (H.1 x hx)).add ((E x hx).mul (K.1 x hx))
     apply (T.congr_of_mem (fun _ ht => coefficients H K G a b W ht) hx).congr_deriv
-    unfold coeffA coeffB; ring
+    unfold coeffA coeffB; simp only [Pi.mul_def]; ring
   intro x hx
   have T := ((D x hx).mul (H.2 x hx)).add ((E x hx).mul (K.2 x hx))
   apply T.congr_deriv
+  dsimp only
   rw [coefficients H K G a b W hx]
   unfold coeffA coeffB
-  simp only [Pi.zero_apply]
+  simp only [Pi.zero_apply, Pi.mul_def]
   field_simp
   linear_combination h x * (M x hx)
 
@@ -57,13 +58,15 @@ theorem exercise_3_4_28_a (P : BasisPair p u U v V) (G : ContinuousOn h (Ici 0))
   obtain ⟨H,K,W,_⟩ := P
   have M (x : ℝ) (hx : 0 ≤ x) : u x*V x-U x*v x = 1 := by
     rcases hx.eq_or_lt with rfl|e
-    · have T := (((H.1 0 le_rfl).continuousWithinAt.mul (K.2 0 le_rfl).continuousWithinAt).sub
-        ((H.2 0 le_rfl).continuousWithinAt.mul (K.1 0 le_rfl).continuousWithinAt)).mono
+    · have T := (((H.1 0 (mem_Ici.mpr le_rfl)).continuousWithinAt.mul (K.2 0 (mem_Ici.mpr le_rfl)).continuousWithinAt).sub
+        ((H.2 0 (mem_Ici.mpr le_rfl)).continuousWithinAt.mul (K.1 0 (mem_Ici.mpr le_rfl)).continuousWithinAt)).mono
           (show Ioi (0:ℝ) ⊆ Ici 0 from Ioi_subset_Ici_self)
       exact tendsto_nhds_unique T.tendsto (tendsto_const_nhds.congr' (by
         filter_upwards [self_mem_nhdsWithin] with z hz using (W z hz).2.2.1.symm))
     exact (W x e).2.2.1
-  simpa [response] using And.intro (variation_of_constants H K G one_ne_zero M a b)
+  have R : response u v h a b 1 = fun x => a*u x+b*v x+area (fun t => h t*(u t*v x-u x*v t)) 0 x := by
+    funext x; simp [response]
+  simpa only [R] using And.intro (variation_of_constants H K G one_ne_zero M a b)
     (show ∀ x ≥ 0, response u v h a b 1 x = coeffA v h a 1 x*u x+coeffB u h b 1 x*v x
       from fun _ e => coefficients H K G a b 1 e)
 abbrev InhomogeneousSolutionFromNormalizedPair := @exercise_3_4_28_a -- 180:30-46
@@ -78,7 +81,7 @@ private theorem hyperbolic :
   refine ⟨⟨fun x _ => ?_,fun x _ => ?_⟩,⟨fun x _ => (hasDerivAt_exp x).hasDerivWithinAt,
     fun x _ => ?_⟩,fun x _ => ?_⟩
   · simpa using ((hasDerivAt_id' x).neg.exp.hasDerivWithinAt (s := Ici 0))
-  · simpa using ((hasDerivAt_id' x).neg.exp.neg.hasDerivWithinAt (s := Ici 0))
+  · simpa using! ((hasDerivAt_id' x).neg.exp.neg.hasDerivWithinAt (s := Ici 0))
   · simpa using ((hasDerivAt_exp x).hasDerivWithinAt (s := Ici 0))
   rw [neg_mul,← exp_add,neg_add_cancel,exp_zero]; norm_num
 

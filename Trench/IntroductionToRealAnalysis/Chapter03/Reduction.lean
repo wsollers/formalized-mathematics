@@ -10,7 +10,7 @@ variable {p h u v U V f F : ℝ → ℝ} {a L : ℝ}
 theorem rayFTC (i : ContinuousOn f (Ici a)) : DerivativesOn (area f a) f (Ici a) := by
   intro x hx
   have e := lt_add_one x
-  have j := exercise_5_3_4 (i.mono (Icc_subset_Ici_self (b := x+1)))
+  have j := exercise_5_3_4 (i.mono (show Icc a (x+1) ⊆ Ici a from Icc_subset_Ici_self))
     (left_mem_Icc.mpr (le_trans hx e.le))
   apply (j x ⟨hx,e.le⟩).mono_of_mem_nhdsWithin
   filter_upwards [self_mem_nhdsWithin,nhdsWithin_le_nhds (gt_mem_nhds e)]
@@ -78,14 +78,14 @@ theorem exercise_3_4_26_b (H : Solves p 0 u U) (P : ∀ x ≥ 0, 0 < u x) :
   have I := local_cont ordConnected_Ici C
   have W : StrictMonoOn A (Ici 0) := by
     intro x hx y hy e
-    have S := Icc_subset_Ici_self (a := x) (b := y) |>.trans (Ici_subset_Ici.mpr hx)
+    have S := (show Icc x y ⊆ Ici x from Icc_subset_Ici_self).trans (Ici_subset_Ici.mpr (mem_Ici.mp hx))
     have B (z : ℝ) (hz : z ∈ Icc x y) : 0 < 1/u z^2 := by
       have t := P _ (S hz)
       positivity
     have l := (exercise_3_3_13 e (I _ hx _ hy e.le) (fun z hz => (B z hz).le)).2
       x (left_mem_Icc.mpr e.le) ((C.mono S) _ (left_mem_Icc.mpr e.le)) (B _ (left_mem_Icc.mpr e.le))
     unfold A inverseArea
-    rw [I.split le_rfl hx hy]
+    rw [I.split (mem_Ici.mpr le_rfl) hx hy]
     exact lt_add_of_pos_right _ l
   obtain ⟨i,j⟩ := exercise_3_4_26_a H P
   by_cases k : Conv (fun t => 1/u t^2) 0 atTop
@@ -104,7 +104,7 @@ theorem exercise_3_4_26_b (H : Solves p 0 u U) (P : ∀ x ≥ 0, 0 < u x) :
     rw [sub_self] at B
     apply B.congr'
     filter_upwards [eventually_ge_atTop (0:ℝ)] with x hx
-    rw [mul_div_cancel_left₀ _ (P x hx).ne']
+    rw [mul_div_cancel_left₀ _ (P x hx).ne']; rfl
   have T := (p168_l10 (infEnd 0) I (by
     filter_upwards [eventually_ge_atTop (0:ℝ)] with x hx
     have z := P x hx; positivity)).mp k
@@ -112,12 +112,12 @@ theorem exercise_3_4_26_b (H : Solves p 0 u U) (P : ∀ x ≥ 0, 0 < u x) :
   refine ⟨u,U,_,_,H,K,fun x e => ?_,T.inv_tendsto_atTop.congr' ?_⟩
   · have z := P x e.le
     have b : 0 < A x := by
-      have l := W (show (0:ℝ) ∈ Ici 0 from le_rfl) e.le e
+      have l := W (show (0:ℝ) ∈ Ici 0 from mem_Ici.mpr le_rfl) e.le e
       simpa [A,inverseArea,(point _ _).2] using l
     have w : u x*(U x*A x+1/u x)-U x*(u x*A x) = 1 := by field_simp; ring
     exact ⟨z,mul_pos z b,w,quotient_derivative H K e (mul_pos z b) w⟩
   filter_upwards [eventually_ge_atTop (0:ℝ)] with x hx
-  rw [div_mul_eq_div_div,div_self (P x hx).ne',one_div]
+  rw [div_mul_eq_div_div,div_self (P x hx).ne',one_div]; rfl
 abbrev PrincipalPositiveBasisWithUnitWronskian := @exercise_3_4_26_b -- 179:72-89
 
 end Trench.IntroductionToRealAnalysis.Chapter03

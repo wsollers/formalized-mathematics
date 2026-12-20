@@ -67,8 +67,8 @@ theorem rollePack (i : S.OrdConnected) (u : DifferentiableOn ℝ f S)
           (e x (Finset.mem_insert_self ..)).trans hc.1.le⟩,hc.1⟩ ?_
       · rintro a ⟨ha,r⟩
         have ca := hc.2.trans_le (r y hy (fun _ v => t.min'_le _ v))
-        exact ⟨⟨ha,fun _ _ e => (e x (Finset.mem_insert_self ..)).trans
-          (hc.1.trans ca).le⟩,hc.1.trans ca,ca⟩
+        exact ⟨⟨⟨ha,fun _ _ e => (e x (Finset.mem_insert_self ..)).trans
+          (hc.1.trans ca).le⟩,hc.1.trans ca⟩,ca⟩
       · intro j hj; obtain rfl : j = 0 := by omega
         exact ⟨trivial,by simpa using w⟩
     · intro j hj
@@ -98,7 +98,7 @@ theorem repeatedRolle {F : ℕ → ℝ → ℝ}
     induction k with
     | zero =>
       refine ⟨s,fun _ => 1,by simp [q],fun y hy => ⟨(h y hy).1,one_pos,?_⟩⟩
-      intro j hj; obtain rfl : j = 0 := by omega
+      intro j hj; change j < 1 at hj; obtain rfl : j = 0 := by omega
       exact ⟨trivial,by simpa using (h y hy).2⟩
     | succ k ih =>
       have t := exercise_2_3_21 ordConnected_Ioo

@@ -19,7 +19,7 @@ theorem p250_l27 (n : ℕ) : Picard Prod.snd 0 1 n =
   have e : dc u = u := expFixed
   have v (m : ℕ) : poly u 0 m = fun x => prefixSum (expTerm x) m := by
     ext x
-    simp [poly,Power,p106_l65,u,expCoeff,expTerm,div_eq_mul_inv,mul_comm]
+    simp [poly,prefixSum,Power,p106_l65,u,expCoeff,expTerm,div_eq_mul_inv,mul_comm]
   rw [← v]
   induction n with
   | zero =>
@@ -57,28 +57,28 @@ theorem exercise_6_3_4 (x : ℝ) :
   have a : Picard xyLaw 0 2 1 = fun t => 2+t^2 := by
     apply stepPoly z (by unfold along xyLaw; fun_prop) (by norm_num)
     intro t
-    convert ((hasDerivAt_id' t).fun_pow 2).const_add 2 using 1
-    norm_num [along,xyLaw]; ring
+    convert! ((hasDerivAt_id' t).fun_pow 2).const_add 2 using 1
+    norm_num [along,xyLaw] <;> ring
   have b : Picard xyLaw 0 2 2 = fun t => 2+t^2+t^4/4 := by
     apply stepPoly a (by unfold along xyLaw; fun_prop) (by norm_num)
     intro t
     have w := hasDerivAt_id' t
-    convert ((w.fun_pow 2).const_add 2).add ((w.fun_pow 4).div_const 4) using 1
-    norm_num [along,xyLaw]; ring
+    convert! ((w.fun_pow 2).const_add 2).add ((w.fun_pow 4).div_const 4) using 1
+    norm_num [along,xyLaw] <;> ring
   have c : Picard xyLaw 0 2 3 = fun t => 2+t^2+t^4/4+t^6/24 := by
     apply stepPoly b (by unfold along xyLaw; fun_prop) (by norm_num)
     intro t
     have w := hasDerivAt_id' t
-    convert (((w.fun_pow 2).const_add 2).add ((w.fun_pow 4).div_const 4)).add
+    convert! (((w.fun_pow 2).const_add 2).add ((w.fun_pow 4).div_const 4)).add
       ((w.fun_pow 6).div_const 24) using 1
-    norm_num [along,xyLaw]; ring
+    norm_num [along,xyLaw] <;> ring
   have d : Picard xyLaw 0 2 4 = fun t => 2+t^2+t^4/4+t^6/24+t^8/192 := by
     apply stepPoly c (by unfold along xyLaw; fun_prop) (by norm_num)
     intro t
     have w := hasDerivAt_id' t
-    convert ((((w.fun_pow 2).const_add 2).add ((w.fun_pow 4).div_const 4)).add
+    convert! ((((w.fun_pow 2).const_add 2).add ((w.fun_pow 4).div_const 4)).add
       ((w.fun_pow 6).div_const 24)).add ((w.fun_pow 8).div_const 192) using 1
-    norm_num [along,xyLaw]; ring
+    norm_num [along,xyLaw] <;> ring
   exact ⟨rfl,congrFun a x,congrFun b x,congrFun c x,congrFun d x⟩
 abbrev FourQuadraticTimeIterates := exercise_6_3_4
 

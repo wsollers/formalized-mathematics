@@ -9,7 +9,7 @@ theorem exercise_3_4_8_a :
     Tendsto (area (fun x => (log x+sin x)/√x) 1) atTop atTop := by
   have C : ContinuousOn (fun x => (log x+sin x)/√x) (Ici (1:ℝ)) := by
     intro x hx
-    have e := zero_lt_one.trans_le hx
+    have e := zero_lt_one.trans_le (mem_Ici.mp hx)
     exact (((continuousAt_log e.ne').add continuous_sin.continuousAt).div
       continuous_sqrt.continuousAt (sqrt_pos.mpr e).ne').continuousWithinAt
   apply theorem_3_4_6_b (infEnd 1) (example_3_4_3 1).1 (local_cont ordConnected_Ici C) _
@@ -27,9 +27,9 @@ theorem exercise_3_4_8_c :
     Tendsto (area (fun x => (1+cos x^2)/√(1+x^2)) 0) atTop atTop := by
   let f := fun x => (1+cos x^2)/√(1+x^2)
   have h : LocalOn f (Ici 0) := local_cont ordConnected_Ici (by
-    unfold f; fun_prop (disch := positivity))
+    intro x hx; apply ContinuousAt.continuousWithinAt; unfold f; fun_prop (disch := positivity))
   have I : LocalOn f (Ici 1) := fun _ X _ Y e =>
-    h _ (zero_le_one.trans X) _ (zero_le_one.trans Y) e
+    h _ (mem_Ici.mpr (zero_le_one.trans (mem_Ici.mp X))) _ (mem_Ici.mpr (zero_le_one.trans (mem_Ici.mp Y))) e
   have D : ¬ Conv f 1 atTop := by
     intro C
     apply (not_congr (conv_power 1)).mpr (lt_irrefl _)
@@ -45,14 +45,16 @@ theorem exercise_3_4_8_c :
     nlinarith [mul_nonneg (sq_nonneg (cos x)) e.le]
   apply (p168_l10 (infEnd 0) h (Eventually.of_forall fun x => by unfold f; positivity)).mp
   rintro ⟨L,t⟩
-  exact D ⟨_,(p215_l24 h le_rfl zero_le_one (Ici_mem_atTop 0)).1.mp t⟩
+  exact D ⟨_,(p215_l24 h (mem_Ici.mpr le_rfl) (mem_Ici.mpr zero_le_one) (Ici_mem_atTop 0)).1.mp t⟩
 abbrev CosineSquareCannotRemoveLogDivergence := exercise_3_4_8_c -- 176:115-121
 
 theorem exercise_3_4_8_d :
     ∃ L, SplitLimit (fun x => (4+cos x)/((1+x)*√x)) (Ioi 0) (𝓝[>] 0) atTop 1 L := by
   let f := fun x => (4+cos x)/((1+x)*√x)
   have H : LocalOn f (Ioi 0) := local_cont ordConnected_Ioi (by
-    intro x hx; have e : 0 < x := hx; unfold f; fun_prop (disch := positivity))
+    intro x hx
+    have e : 0 < x := hx
+    unfold f; apply ContinuousAt.continuousWithinAt; fun_prop (disch := positivity))
   have b (x : ℝ) : 0 < 4+cos x ∧ 4+cos x ≤ 5 := by
     constructor <;> linarith [neg_one_le_cos x,cos_le_one x]
   rw [both H]
@@ -68,7 +70,7 @@ theorem exercise_3_4_8_d :
       (le_mul_of_one_le_left (sqrt_nonneg _) (le_add_of_nonneg_right hx.le))
   have i := (example_3_4_3 (1/2+1)).1
   refine theorem_3_4_6_a (infEnd 1) (fun _ X _ Y e =>
-    H _ (zero_lt_one.trans_le X) _ (zero_lt_one.trans_le Y) e)
+    H _ (mem_Ioi.mpr (zero_lt_one.trans_le (mem_Ici.mp X))) _ (mem_Ioi.mpr (zero_lt_one.trans_le (mem_Ici.mp Y))) e)
     (g := fun t => 5*kernel (1/2+1) t) (fun _ X _ Y e => ((i _ X _ Y e).scale 5).1)
     ?_ (scaled (infEnd 1) i ((conv_power _).mpr (by norm_num)) 5)
   filter_upwards [eventually_gt_atTop (0:ℝ)] with x hx
@@ -96,7 +98,10 @@ theorem exercise_3_4_11_c (p q : ℝ) :
       -1 < p ∧ p < 2*q-1 := by
   let f := fun x : ℝ => x^p/(1+x^2)^q
   have H : LocalOn f (Ioi 0) := local_cont ordConnected_Ioi (by
-    intro x hx; have e : 0 < x := hx; unfold f; fun_prop (disch := positivity))
+    intro x hx; have e : 0 < x := hx
+    exact ((continuousAt_rpow_const x p (.inl e.ne')).div
+      ((continuousAt_const.add (continuousAt_id.pow 2)).rpow_const (Or.inl (show 1+x^2 ≠ 0 by positivity)))
+      (show (1+x^2)^q ≠ 0 by positivity)).continuousWithinAt)
   rw [both H]
   apply and_congr
   · rw [show (-1 < p) = (-p < 1) by apply propext; constructor <;> intro <;> linarith]
@@ -111,14 +116,14 @@ theorem exercise_3_4_11_c (p q : ℝ) :
     simp only [f,kernel,rpow_neg hx.le]; field_simp
   rw [show (p < 2*q-1) = (1 < 2*q-p) by apply propext; constructor <;> intro <;> linarith]
   refine at_infinity (fun _ X _ Y e =>
-    H _ (zero_lt_one.trans_le X) _ (zero_lt_one.trans_le Y) e) zero_lt_one ?_
+    H _ (mem_Ioi.mpr (zero_lt_one.trans_le (mem_Ici.mp X))) _ (mem_Ioi.mpr (zero_lt_one.trans_le (mem_Ici.mp Y))) e) zero_lt_one ?_
   have T := (((tendsto_inv_atTop_zero (𝕜 := ℝ)).pow 2).add_const 1).rpow_const
     (p := -q) (.inl (by norm_num))
   norm_num at T
   apply T.congr'
   filter_upwards [eventually_gt_atTop (0:ℝ)] with x hx
   have t := rpow_pos_of_pos hx p
-  rw [show (x⁻¹)^2+1 = (1+x^2)/x^2 by field_simp; ring,rpow_neg (by positivity),
+  rw [← inv_pow,show (x⁻¹)^2+1 = (1+x^2)/x^2 by field_simp,rpow_neg (by positivity),
     div_rpow (by positivity) (by positivity),kernel,rpow_sub hx,rpow_mul hx.le,rpow_two]
   unfold f; field_simp
 abbrev PolynomialScaleTwoIndependentPowers := exercise_3_4_11_c -- 177:61-65
@@ -133,7 +138,7 @@ theorem answer_3_4_11_b_counterexample :
   have E : (-1:ℝ) < 0 := by norm_num
   have I := H _ (mem_univ (-1)) _ (mem_univ 0) E.le
   have J := H _ (mem_univ 0) _ (mem_univ 1) zero_le_one
-  refine ⟨lt_irrefl _,_,⟨E,zero_lt_one⟩,fun _ _ _ _ e => H _ (mem_univ _) _ (mem_univ _) e,
+  refine ⟨(show (1:ℝ) ∉ Iio 1 by simp),_,⟨E,zero_lt_one⟩,fun _ _ _ _ e => H _ (mem_univ _) _ (mem_univ _) e,
     area f (-1) 0,area f 0 1,?_,?_,rfl⟩
   · exact ((exercise_3_3_15 I (right_mem_Icc.mpr E.le)).1 _ (left_mem_Icc.mpr E.le)).tendsto.mono_left
       (le_inf nhdsWithin_le_nhds (le_principal_iff.mpr (Icc_mem_nhdsGT_of_mem ⟨le_rfl,E⟩)))

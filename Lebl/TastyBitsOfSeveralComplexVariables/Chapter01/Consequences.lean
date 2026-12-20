@@ -32,7 +32,7 @@ theorem p024_l18 :
     exact ((he _).mp (h hm)).resolve_right hne
   have h2 : ((0,2) : ℂ × ℂ) ∈ A := (he _).mpr (.inr rfl)
   have hc : closure S ⊆ {p : ℂ × ℂ | ‖p.2‖ ≤ 1} :=
-    closure_minimal (fun _ h => le_of_lt h) (isClosed_le continuous_snd.norm continuous_const)
+    closure_minimal (fun x h => show ‖x.2‖ ≤ 1 from le_of_lt h) (isClosed_le continuous_snd.norm continuous_const)
   have hne : closure A ≠ closure S := by
     intro e
     have hm := hc (e ▸ subset_closure h2 : ((0,2) : ℂ × ℂ) ∈ closure S)
@@ -56,7 +56,7 @@ theorem p025_l08 (h : p025_l06 U) :
     (1 + δ/2/‖z i‖ : ℝ) • z i
   have hv (i) : dist (v i) (z i) = δ/2 ∧ ‖z i‖ < ‖v i‖ := by
     by_cases e : z i = 0
-    · simp [v,e,abs_of_pos (half_pos hδ),half_pos hδ]
+    · simp [v,e,abs_of_pos (half_pos hδ),half_pos hδ,hδ.le,hδ.ne']
     have hp := norm_pos_iff.mpr e
     have he : 0 < δ/2/‖z i‖ := by positivity
     simp only [v,if_neg e,dist_eq_norm_sub,add_smul,one_smul,add_sub_cancel_left]
@@ -107,7 +107,7 @@ theorem exercise_1_2_11 (hu : Chapter00.p006_l08 U) (hf : definition_1_1_2 U f)
     simpa [u,line,← two_mul] using low
   have hne : f (line a v w) - f a ≠ 0 :=
     (h ⟨(hs (sphere_subset_closedBall hw)).1,fun e => by
-      change w = 0 at e; subst w; simp [mem_sphere,hr.ne'] at hw⟩).2
+      change w = 0 at e; subst w; simp [mem_sphere,hr.ne] at hw⟩).2
   have hb : ‖f (line a v w)‖ ≤ ‖f a‖ := (hs (sphere_subset_closedBall hw)).2.2
   nlinarith [norm_nonneg (f a),norm_nonneg (f (line a v w)),norm_pos_iff.mpr hne,
     parallelogram_law_with_norm ℂ (f (line a v w)) (f a)]
@@ -123,16 +123,18 @@ theorem p027_l32 (hm : p027_l26 U D f) (ha : a ∈ U) :
       isClosed_singleton.isOpen_compl
     apply hp.2
     refine ⟨V,⟨hw,hn⟩,inter_subset_left.trans hs,ho,g/h,of_joint ho
-      (((joint hh.1 hh.2.1).mono inter_subset_left).div
-        ((joint hh.1 hh.2.2.1).mono inter_subset_left) (fun _ h => h.2)),?_⟩
+      (by
+        have m : V ⊆ W := inter_subset_left
+        rw [div_eq_mul_inv]
+        exact ((joint hh.1 hh.2.1).mono m).mul (((joint hh.1 hh.2.2.1).mono m).inv (fun x hx => hx.2))),?_⟩
     exact fun _ hx => (eq_div_iff hx.1.2).mpr (hh.2.2.2.2 _ ⟨hx.1.1,hx.2⟩)
   · intro h
     refine ⟨ha,?_⟩
     rintro ⟨W,hw,hs,ho,g,hg,he⟩
     apply one_ne_zero (h W hw hs g (fun _ => 1) ?_)
-    refine ⟨ho,hg,of_joint ho differentiableOn_const,?_,fun x hx => by simp [he hx]⟩
+    refine ⟨ho,hg,of_joint ho (differentiableOn_const _),?_,fun x hx => by simp [he hx]⟩
     intro x hx
-    apply mem_closure_iff.mpr
+    apply _root_.mem_closure_iff.mpr
     intro V hV hv
     obtain ⟨z,⟨hz,hz'⟩,hd⟩ := mem_closure_iff.mp (hm.2.2.2.1 (hs hx)) (V ∩ W)
       (hV.inter ho) ⟨hv,hx⟩

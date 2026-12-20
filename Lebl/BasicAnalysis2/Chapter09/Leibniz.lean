@@ -40,8 +40,8 @@ theorem p066_l69 (dg : ∀ x ∈ Icc a b, ∀ t ∈ Icc c d,
     have j : dist (x,t) (x,y) < δ := by
       simpa [Prod.dist_eq,Real.dist_eq] using k.trans_lt
         (show |z-y| < δ by simpa [Metric.mem_ball,Real.dist_eq] using h)
-    simpa [Function.uncurry,Real.dist_eq] using w (show (x,t) ∈ Icc a b ×ˢ Icc c d from
-      ⟨hx,ht⟩) (show (x,y) ∈ Icc a b ×ˢ Icc c d from ⟨hx,hy⟩) j
+    simpa [Function.uncurry,Real.dist_eq] using w _ (show (x,t) ∈ Icc a b ×ˢ Icc c d from
+      ⟨hx,ht⟩) _ (show (x,y) ∈ Icc a b ×ˢ Icc c d from ⟨hx,hy⟩) j
   rcases lt_or_gt_of_ne (show z ≠ y from hz.2) with i|i
   · obtain ⟨t,ht,e⟩ := m hz.1 hy i
     rw [show (f x z-f x y)/(z-y) = g x t from
@@ -107,8 +107,8 @@ theorem example_9_1_2 (t : ℝ) :
   apply globalRule (g := fun x y => -2*y*Real.cos (x^2-y^2)) zero_le_one
     (by unfold Function.uncurry; fun_prop) _ (by unfold Function.uncurry; fun_prop)
   intro x y
-  convert ((hasDerivAt_const y (x^2)).sub ((hasDerivAt_id' y).pow 2)).sin using 1
-  norm_num; ring
+  apply ((hasDerivAt_const y (x^2)).fun_sub ((hasDerivAt_id' y).fun_pow 2)).sin.congr_deriv
+  norm_num [Pi.sub_apply,Pi.pow_apply]; ring
 abbrev QuadraticSineParameter := example_9_1_2 -- 67:3-14 Differentiate the sine of a difference of squares in its second parameter.
 
 theorem exercise_9_1_5 {n : ℕ} {U : Set (Chapter08.E n)} (hu : IsOpen U)
@@ -127,9 +127,9 @@ theorem exercise_9_1_5 {n : ℕ} {U : Set (Chapter08.E n)} (hu : IsOpen U)
   let L : ℝ → Chapter08.E n := fun t => y+t • Chapter08.axis i
   have e : L 0 = y := by simp [L]
   obtain ⟨r,hr,m⟩ := Metric.mem_nhds_iff.mp
-    ((show Continuous L by unfold L; fun_prop).continuousAt.preimage (hu.mem_nhds (e.symm ▸ hy)))
+    ((show Continuous L by unfold L; fun_prop).tendsto 0 (hu.mem_nhds (show L 0 ∈ U by rwa [e])))
   have s : MapsTo L (Icc (-r/2) (r/2)) U := by
-    intro t ht; apply m
+    intro t ht; apply m (a := t)
     rw [Metric.mem_ball,Real.dist_eq,sub_zero,abs_lt]
     constructor <;> linarith [ht.1,ht.2]
   have k : MapsTo (fun z : ℝ × ℝ => (z.1,L z.2)) (Icc 0 1 ×ˢ Icc (-r/2) (r/2))
@@ -139,13 +139,13 @@ theorem exercise_9_1_5 {n : ℕ} {U : Set (Chapter08.E n)} (hu : IsOpen U)
     have q : HasDerivAt (fun u : ℝ => F x (L t + u • Chapter08.axis i)) (D i x (L t)) 0 :=
       dg i x hx _ (s ht)
     have j := (show HasDerivAt (fun u : ℝ => F x (L t + u • Chapter08.axis i))
-      (D i x (L t)) (t-t) by simpa using q).comp t ((hasDerivAt_id' t).sub_const t)
+      (D i x (L t)) (t-t) by simpa using q).comp (h := fun u => u-t) t ((hasDerivAt_id' t).sub_const t)
     simpa [Function.comp_def,L,sub_smul,add_assoc] using j
   have v := p066_l16 (f := fun x u => F x (L u)) (g := fun x u => D i x (L u))
     zero_le_one (Icc_mem_nhds (show -r/2 < 0 by linarith) (half_pos hr))
     (cf.comp (by unfold L; fun_prop) k) d ((cg i).comp (by unfold L; fun_prop) k)
   change HasDerivAt (fun t => SliceIntegral 0 1 F (L t)) _ 0
-  simpa only [SliceIntegral,p065_l07,e] using v
+  simpa only [SliceIntegral,p065_l07,e] using! v
 abbrev CoordinateLeibniz := @exercise_9_1_5 -- 68:34-45 Restrict to short axis segments in the open set and assemble the continuous partials.
 
 end Lebl.BasicAnalysis2.Chapter09

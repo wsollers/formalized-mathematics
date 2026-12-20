@@ -65,7 +65,7 @@ lemma simplexOrders {w : X Three} {r : ℝ} {f : X Three → ℝ}
   have pr : permute σ ⁻¹' simplex w r = S := by
     ext x
     change ((∀ i, 0 ≤ permute σ x i) ∧ ∑ i, w i*permute σ x i ≤ r) ↔ _
-    rw [← σ.surjective.forall,← Equiv.sum_comp σ (fun i => w i*permute σ x i)]
+    rw [σ.surjective.forall,← Equiv.sum_comp σ (fun i => w i*permute σ x i)]
     simp only [permute,MeasurableEquiv.piCongrLeft_apply_apply]; rfl
   have m : MapsTo (permute σ) S (simplex w r) := pr.ge
   have d : Continuous (permute σ) := by
@@ -100,7 +100,7 @@ lemma simplexOrders {w : X Three} {r : ℝ} {f : X Three → ℝ}
     ext z
     change Sum.elim x z ∈ S ↔ _
     rw [test]
-    simp only [region,column,mem_setOf_eq,segmentMem,mem_Icc,base,height,first,second,third,
+    simp only [region,column,mem_setOf_eq,segmentMem,mem_Icc,Pi.le_def,Fin.forall_fin_one,base,height,first,second,third,
       Sum.elim_inl,Sum.elim_inr,le_div_iff₀ pc,le_div_iff₀ pb]
     constructor
     · rintro ⟨_,h,i,l⟩

@@ -57,8 +57,6 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
 
 ## Chapter 2
 
-All Chapter 2 declarations are unverified drafts. Lean was not run.
-
 - `Holomorphic f U` tests `DifferentiableAt ℂ f z` at every member of
   the open set `U`. Maps are total extensions; only values on the indicated
   set or in the relevant neighborhood matter. The derivative at a single
@@ -106,8 +104,6 @@ All Chapter 2 declarations are unverified drafts. Lean was not run.
   not existence.
 
 ## Chapter 3
-
-All Chapter 3 declarations are unverified drafts. Lean was not run.
 
 - `Pieces true γ a b` is a finite subdivision by strictly increasing
   endpoints. Each arc has a continuous velocity on its closed interval,
@@ -163,8 +159,6 @@ All Chapter 3 declarations are unverified drafts. Lean was not run.
   point in the derivative equality.
 
 ## Chapter 4
-
-All Chapter 4 declarations are unverified drafts. Lean was not run.
 
 - `Slit` omits the closed nonpositive real ray. The principal logarithm
   is normalized at one. `Logs z` is a set, not a selected branch: it is
@@ -224,8 +218,6 @@ All Chapter 4 declarations are unverified drafts. Lean was not run.
   used in the component arguments remains separate from the graph charts.
 
 ## Chapter 5
-
-All Chapter 5 declarations are unverified drafts. Lean was not run.
 
 - `ZeroOfOrder f p k` requires a positive natural order and an analytic
   germ with `analyticOrderAt f p = k`. An identically zero germ has
@@ -542,8 +534,7 @@ All Chapter 5 declarations are unverified drafts. Lean was not run.
 ## Appendix B
 
 - Source-numbered aliases reuse Basic Analysis I, Chapters 5–7, and
-  Basic Analysis II, Chapters 8–10. These references are to **unverified**
-  drafts. In particular B.3.13(e) is II.8.5.8(f), not its openness part.
+  Basic Analysis II, Chapters 8–10. In particular B.3.13(e) is II.8.5.8(f), not its openness part.
   Sequences starting at one use `n + 1` (`idx n` in real arithmetic).
   Mesh sizes use `n` itself with `0 < n` or an eventual positive tail.
 - `PW` and `UC` retain the subset. The extended uniform norm uses

@@ -1,9 +1,11 @@
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter08.Sine
 
+import Mathlib.Topology.Algebra.Module.Cardinality
+
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter08
 open Set Filter Metric Complex Chapter02 Chapter03
-open Real (π)
+open scoped Real
 open scoped Topology
 
 def fraction (i : ℕ) (z : ℂ) := 2*z / (z^2-(i+1:ℂ)^2)
@@ -55,7 +57,8 @@ lemma fractionLimit :
   intro z hz
   have a (i) : fraction i z = deriv (paired i) z / paired i z := by
     rw [fractionsEq (s hz),← logDeriv_sineTerm_eq_cotTerm (s hz)]
-    simp [logDeriv_apply,paired,sineTerm,sub_eq_add_neg,neg_div]
+    unfold paired
+    simp [logDeriv_apply,sineTerm,sub_eq_add_neg,neg_div]
   simp_rw [a]
   exact t z hz
 
@@ -71,13 +74,14 @@ theorem p204_l10 {g : ℂ → ℂ} (d : Differentiable ℂ g)
   have q := (corollary_8_1_9 isOpen_univ pairDiff pairNormal).1 z trivial
   have E := (((d z).hasDerivAt.cexp).mul
     (((hasDerivAt_id' z).const_mul (π:ℂ)).mul q.hasDerivAt)).deriv
-  rw [← funext a,(sineD z).deriv] at E
+  simp only [Pi.mul_def,Function.comp_def] at E
+  erw [← funext a,(sineD z).deriv] at E
   have j : (π:ℂ)*cot (π*z) = deriv g z + (1/z + logDeriv P z) := by
     rw [cot,show sin (π*z) = _ from a z,logDeriv_apply]
     have x := integerComplement.ne_zero hz
     unfold P at *
     rw [← mul_div_assoc,E]
-    field_simp [exp_ne_zero,piNZ]; ring
+    field_simp [exp_ne_zero,piNZ] <;> ring
   rw [j]
   exact ((fractionLimit _ (singleton_subset_iff.mpr hz) isCompact_singleton).tendsto_at
     (mem_singleton z)).const_add (1/z) |>.const_add _

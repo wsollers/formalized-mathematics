@@ -12,7 +12,7 @@ lemma from_axis_graph (h : p042_l43 X p) : GraphAt X p n := by
   let L (x : Space n) : Space (n+1) := Fin.insertNth (α := fun _ => ℂ) i (p i) x
   have ld : Differentiable ℂ L := differentiable_pi.mpr fun l => by
     by_cases t : l = i
-    · simp [t,L]; fun_prop
+    · simp [t,L]
     obtain ⟨r,rfl⟩ := Fin.exists_succAbove_eq t
     simp [L]; fun_prop
   have rep (z : Space (n+1)) (t : ℂ) :
@@ -92,7 +92,7 @@ theorem exercise_6_6_3_smooth {f : Space (n+1) → ℂ}
   apply le_antisymm
   · intro a ha
     obtain ⟨g,t,rfl⟩ := represent a
-    obtain ⟨V,v,b,c⟩ := mem_nhds_iff.mp ((o.eventually_mem m).and (t.and (mem_van.mp ha)))
+    obtain ⟨V,v,b,c⟩ := _root_.mem_nhds_iff.mp ((o.eventually_mem m).and (t.and (mem_van.mp ha)))
     obtain ⟨r,s,e⟩ := Chapter04.divide_reduced b
       (show DifferentiableOn ℂ g V from fun _ h => (v h).2.1.differentiableWithinAt)
       (fun _ h => (v h).2.2) (Chapter04.restrict_equation d fun _ h => (v h).1)
@@ -180,7 +180,7 @@ theorem exercise_6_6_8_quadric (S : Finset (Fin (n+1))) (hs : 1 < S.card) :
       (fun _ _ => id) (fun _ _ => Iff.rfl) (i := j) ?_)⟩
     rw [(p015_l36 a (mem_univ z) j).1,show slice (quad S) z j =
       fun t => t ^ 2 + quad (S.erase j) z from funext (quad_slice hj z)]
-    rw [(((hasDerivAt_id' (z j)).pow 2).add_const _).deriv]
+    erw [(((hasDerivAt_id' (z j)).pow 2).add_const (quad (S.erase j) z)).deriv]
     simp [h]
   · intro hz
     have zero (T : Finset (Fin (n+1))) (s : T ⊆ S) : quad T z = 0 :=
@@ -227,7 +227,7 @@ abbrev QuadraticSingularPlane := @exercise_6_6_8_quadric
 theorem exercise_6_6_8_a (hn : 1 ≤ n) :
     let Z := {z : Space (n+1) | ∑ i, z i ^ 2 = 0}
     p188_l04 univ Z ∧ Sing Z = {0} := by
-  have h := exercise_6_6_8_quadric (n := n) Finset.univ (by simp [hn])
+  have h := exercise_6_6_8_quadric (n := n) Finset.univ (by simp; omega)
   refine ⟨h.1,h.2.trans ?_⟩
   ext z; simp [funext_iff]
 abbrev IsolatedOrdinaryDoublePoint := @exercise_6_6_8_a
@@ -243,7 +243,7 @@ theorem exercise_6_6_8_b (hk : k + 2 ≤ n + 1) :
   refine ⟨_,h,?_⟩
   rw [e]
   let P := {z : Space (n+1) | ∀ i ∈ S, z i = 0}
-  let i : Fin k ↪ Fin (n+1) := ⟨fun j => ⟨j.val,by omega⟩,fun _ _ u => Fin.ext (congrArg Fin.val u)⟩
+  let i : Fin k ↪ Fin (n+1) := ⟨fun j => ⟨j.val,by omega⟩,fun _ _ u => Fin.ext (congrArg (Fin.val (n := n+1)) u)⟩
   let G (z : Space k) : Space (n+1) := fun j => if a : j.val < k then z ⟨j.val,a⟩ else 0
   have d : Differentiable ℂ G := differentiable_pi.mpr fun j => by
     by_cases a : j.val < k <;> simp [G,a] <;> fun_prop

@@ -95,7 +95,7 @@ theorem exercise_8_1_9 : ∃ A : ℝ[X] →ₗ[ℝ] ℝ[X], (∀ p, A p = X*p) �
   intro h
   obtain ⟨p,e⟩ := h 1
   change X*p = 1 at e
-  simpa using congrArg (eval (0:ℝ)) e
+  simpa using congrArg (Polynomial.eval (0:ℝ)) e
 abbrev PolynomialShift := exercise_8_1_9 -- 19:3-6 Multiplication by the variable is injective but cannot hit one.
 
 def mass : Curves →ₗ[ℝ] ℝ where

@@ -177,7 +177,7 @@ theorem p090_l30 (a b : ℝ) :
     refine ⟨trivial,?_⟩
     rintro _ ⟨f,d,p,rfl⟩
     have c := (p082_l25 convex_univ isOpen_univ
-      ((d.of_le (show (2 : WithTop ℕ∞) ≤ ∞ by simp)).contDiffOn)).mpr (fun x _ => p x)
+      ((d.of_le (show (2 : WithTop ℕ∞) ≤ ∞ from WithTop.coe_le_coe.mpr le_top)).contDiffOn)).mpr (fun x _ => p x)
     have t := chord_bound ((c.comp_affineMap (AffineMap.lineMap a b)).subset
       (fun _ _ => trivial) (convex_Icc (0:ℝ) 1)) hz
     refine le_trans (EReal.coe_le_coe t) ?_
@@ -208,13 +208,13 @@ private lemma smooth_chords (o : IsOpen U) : smoothTests U ⊆ chordTests U := b
   let v := y - x
   have dl (t : ℝ) : HasDerivAt L v t := by
     simpa [L,v,AffineMap.coe_lineMap] using ((hasDerivAt_id' t).smul_const (y-x)).add_const x
-  have m : MapsTo L (Icc (0:ℝ) 1) U := fun t ht => s (lineMap_mem_segment x y ht)
+  have m : MapsTo L (Icc (0:ℝ) 1) U := fun t ht => s (lineMap_mem_segment ℝ x y ht)
   have d₁ (t) (ht : L t ∈ U) : HasDerivAt (f ∘ L) (fderiv ℝ f (L t) v) t :=
     ((d.contDiffAt (o.mem_nhds ht)).differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt t (dl t)
   have d₂ (t) (ht : L t ∈ U) :
       HasDerivAt (deriv (f ∘ L)) (p058_l58 f (L t) v v) t := by
     have a : ContDiffAt ℝ 1 (fderiv ℝ f) (L t) :=
-      (d.contDiffAt (o.mem_nhds ht)).fderiv_right (by simp)
+      (d.contDiffAt (o.mem_nhds ht)).fderiv_right (WithTop.coe_le_coe.mpr le_top)
     have b := a.differentiableAt_one.hasFDerivAt.comp_hasDerivAt t (dl t)
     have k : HasDerivAt (fun u => fderiv ℝ f (L u) v) (p058_l58 f (L t) v v) t := by
       simpa [Function.comp_def,p058_l58] using b.clm_apply (hasDerivAt_const t v)
@@ -250,7 +250,7 @@ abbrev SmoothHessianHullCriterion := @exercise_2_5_1_b
 
 open MvPolynomial in
 theorem exercise_2_5_2 {n : ℕ} {D : Set (Fin n → ℝ)} (o : IsOpen D) :
-    p090_l22 D {g | ∃ p : MvPolynomial (Fin n) ℝ, g = fun x => (eval x p : EReal)} := by
+    p090_l22 D {g | ∃ p : MvPolynomial (Fin n) ℝ, g = fun x => ((eval x p : ℝ) : EReal)} := by
   refine ⟨o,fun K k => ?_⟩
   have ck : p090_l48 (closure K) D := by simpa only [p090_l48,closure_closure] using k
   apply ck.mono
@@ -259,7 +259,7 @@ theorem exercise_2_5_2 {n : ℕ} {D : Set (Fin n → ℝ)} (o : IsOpen D) :
   let p : MvPolynomial (Fin n) ℝ := -∑ i, (X i - C (x i))^2
   let g (y : Fin n → ℝ) := -∑ i, (y i - x i)^2
   have m : (fun y => (g y : EReal)) ∈
-      {f | ∃ p : MvPolynomial (Fin n) ℝ, f = fun y => (eval y p : EReal)} :=
+      {f | ∃ p : MvPolynomial (Fin n) ℝ, f = fun y => ((eval y p : ℝ) : EReal)} :=
     ⟨p,by funext y; simp [p,g]⟩
   have lt (y) (hy : y ∈ closure K) : g y < 0 := by
     obtain ⟨i,hi⟩ := Function.ne_iff.mp (show y ≠ x by rintro rfl; contradiction)

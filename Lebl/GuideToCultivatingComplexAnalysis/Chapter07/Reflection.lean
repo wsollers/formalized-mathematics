@@ -4,7 +4,8 @@ import Lebl.GuideToCultivatingComplexAnalysis.Chapter07.Boundary
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter07
 open Set Metric Filter Complex InnerProductSpace Chapter02 Chapter05
-open Real (π circleAverage)
+open scoped Real
+open Real (circleAverage)
 open scoped Topology ComplexConjugate
 variable {U : Set ℂ} {u v : ℂ → ℝ} {f : ℂ → ℂ} {p : ℂ} {r : ℝ}
 
@@ -13,8 +14,9 @@ lemma boundedRemoval (o : IsOpen U) (hp : p ∈ U) (h : Harmonic u (U \ {p}))
     ∃ F, Harmonic F U ∧ EqOn F u (U \ {p}) := by
   apply theorem_7_3_1 o hp h
   apply tendsto_zero_iff_norm_tendsto_zero.mpr
-  apply squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _)
-    _ ((logDown p).const_div_atBot M).norm
+  have t := ((logDown p).const_div_atBot M).norm
+  rw [norm_zero] at t
+  refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_ t
   filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (o.mem_nhds hp)] with z n m
   rw [norm_div,norm_div,Real.norm_eq_abs,Real.norm_eq_abs M]
   exact div_le_div_of_nonneg_right ((b z ⟨m,n⟩).trans (le_abs_self M)) (norm_nonneg _)
@@ -31,8 +33,8 @@ theorem exercise_7_3_1 (a : 0 < r) (d : Holomorphic f (ball p r \ {p})) {B : ℝ
   obtain ⟨y,Y,l⟩ := boundedRemoval isOpen_ball (mem_ball_self a) g
     (fun z hz => (abs_im_le_norm _).trans (k _ hz))
   have j : ContinuousAt (pair x y) p :=
-    (continuous_ofReal.comp_continuousAt (X p (mem_ball_self a)).analyticAt.continuousAt).add
-      ((continuous_ofReal.comp_continuousAt (Y p (mem_ball_self a)).analyticAt.continuousAt).mul
+    (continuous_ofReal.continuousAt.comp (X p (mem_ball_self a)).1.continuousAt).add
+      ((continuous_ofReal.continuousAt.comp (Y p (mem_ball_self a)).1.continuousAt).mul
         continuousAt_const)
   have t : Tendsto F (𝓝[≠] p) (𝓝 (pair x y p)) := by
     apply j.continuousWithinAt.tendsto.congr'
@@ -155,8 +157,7 @@ lemma entireByLine {g : ℂ → ℂ} (d : Differentiable ℂ f) (h : Differentia
     obtain ⟨x,hx,j⟩ := ((t.eventually (eventually_mem_set.mpr k)).and
       eventually_mem_nhdsWithin).exists
     exact ⟨_,hx,e x,by simp [n,show x ≠ 0 from j]⟩
-  exact funext fun z => (d.differentiableOn.analyticOnNhd isOpen_univ)
-    .eqOn_of_preconnected_of_mem_closure (h.differentiableOn.analyticOnNhd isOpen_univ)
+  exact funext fun z => (d.differentiableOn.analyticOnNhd isOpen_univ).eqOn_of_preconnected_of_mem_closure (h.differentiableOn.analyticOnNhd isOpen_univ)
       isPreconnected_univ (mem_univ a) m (mem_univ z)
 
 lemma entireReal (d : Differentiable ℂ f) (h : ∀ x : ℝ, (f x).im = 0) :
@@ -173,7 +174,7 @@ theorem exercise_7_3_5_a (d : Differentiable ℂ f) (h : ∀ x : ℝ, (f x).im =
   have t := entireReal d h (y*I)
   simp only [map_mul,conj_ofReal,conj_I,mul_neg] at t
   simp only [zero_add,t]
-  ext <;> simp [k]
+  apply Complex.ext <;> simp [k]
 abbrev EntireOddSymmetry := @exercise_7_3_5_a
 
 theorem exercise_7_3_5_b (d : Differentiable ℂ f) (h : ∀ x : ℝ, (f x).im = 0)
@@ -191,13 +192,13 @@ theorem exercise_7_3_6 (k : ContinuousOn u {z | 0 ≤ z.im}) (l : ContinuousOn v
     ((k.sub l).mono inter_subset_right) ((h.sub g).mono inter_subset_right)
     (fun z _ t => sub_eq_zero.mpr (e z t))
   have j : 0 ≤ M := (abs_nonneg _).trans (b I (by simp))
-  have a (z : ℂ) : 0 ≤ (OddMirror (u-v) + fun _ => M) z := by
+  have a (z : ℂ) : 0 ≤ OddMirror (u-v) z + M := by
     rcases lt_trichotomy z.im 0 with r | r | r
     · have y := (abs_le.mp (b (conj z) (by simpa))).2
-      simp [OddMirror,p186_l18,r.not_ge]; linarith
+      simp [OddMirror,p186_l18,r.not_ge] <;> linarith
     · simp [OddMirror,p186_l18,r,e z r,j]
     have y := (abs_le.mp (b z r)).1
-    simp [OddMirror,p186_l18,r.le]; linarith
+    simp [OddMirror,p186_l18,r.le] <;> linarith
   intro z hz
   have y := exercise_7_1_9 (T.1.add (hc M)) a z
   simpa [OddMirror,p186_l18,show 0 ≤ z.im from hz,e 0 (by simp),sub_eq_zero] using y

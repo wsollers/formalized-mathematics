@@ -40,13 +40,13 @@ private theorem halfIntegral (j : ℤ) (p : 0 < j) :
   push_cast
   have a : (j:ℂ) ≠ 0 := by exact_mod_cast p.ne'
   field_simp [I_ne_zero,a]
-  linear_combination (1-(-1:ℂ)^j)*I_sq
+  linear_combination ((-1:ℂ)^j-1)*I_sq
 
 private theorem foldedCoefficient {k m : ℤ} (l : -m < k) (r : k < m) :
     Turn * (fourierCoeff (foldedMode m) k).im = halfMass (m+k) + halfMass (m-k) := by
   let f := fun t : ℝ => Mode (-k) t * foldedMode m (t : Torus)
   have e (t : ℝ) (ht : t ∈ Ioo (-π) π) : foldedMode m (t : Torus) = Mode m |t| :=
-    liftIco_coe_apply (by rw [show -π+Turn = π by unfold Turn; ring]; exact ⟨ht.1.le,ht.2⟩)
+    liftIco_coe_apply (p := Turn) (a := -π) (x := t) (f := fun s => Mode m |s|) (by rw [show -π+Turn = π by unfold Turn; ring]; exact ⟨ht.1.le,ht.2⟩)
   have a : (∫ t in (-π)..0, f t) = I*halfMass (m+k) := by
     rw [← halfIntegral _ (by omega : 0 < m+k)]
     have w := intervalIntegral.integral_comp_neg (a := -π) (b := 0) (Mode (m+k))
@@ -122,13 +122,19 @@ theorem p195_l63 :
       refine Finset.sum_congr rfl fun n _ => ?_
       rw [FormalFourierTerm,p193_l77,show Mode n 0 = 1 by simp [Mode,p192_l17,phase],
         mul_one,p194_l25,p200_l05]
-    obtain ⟨C,b⟩ := t.cauchySeq.isBounded_range.exists_norm_le'
-    exact ⟨C,fun N => by rw [← e]; exact b _ (mem_range_self N)⟩
+    obtain ⟨C,b⟩ := t.norm.isBoundedUnder_le
+    obtain ⟨n,hN⟩ := eventually_atTop.1 b
+    obtain ⟨B,hB⟩ := ((Finset.range n).finite_toSet.image (fun j => ‖truncation g j 0‖)).bddAbove
+    refine ⟨max B C,fun N => ?_⟩
+    rw [← e]
+    rcases lt_or_ge N n with l|l
+    · exact le_max_of_le_left (hB ⟨N,Finset.mem_range.mpr l,rfl⟩)
+    exact le_max_of_le_right (hN N l)
   obtain ⟨C,b⟩ := banach_steinhaus bounded
   obtain ⟨N,k⟩ := (Real.tendsto_sum_range_one_div_nat_succ_atTop.eventually
     (eventually_gt_atTop (Turn*C))).exists
   have u : ‖foldedMode (N+1)‖ ≤ 1 := (ContinuousMap.norm_le _ zero_le_one).mpr
-    (fun z => (modeNorm _ ((equivIco Turn (-π) z).val)).le)
+    (fun z => (modeNorm ((N:ℤ)+1) |(equivIco Turn (-π) z).val|).le)
   exact k.not_ge ((harmonicTest N).trans (mul_le_mul_of_nonneg_left
     (((partialAtZero N).le_opNorm _).trans ((mul_le_of_le_one_right (norm_nonneg _) u).trans
       (b N))) (by unfold Turn; positivity)))

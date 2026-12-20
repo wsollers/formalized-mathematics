@@ -39,7 +39,7 @@ lemma sectionBounds (hs : IsCompact t) (h : Limited (s ×ˢ t) (uncurry f))
   exact ⟨l.trans (k x hx).1,(k x hx).2.trans r⟩
 
 lemma sliceBd (h : Limited (s ×ˢ t) (uncurry f)) {x} (hx : x ∈ s) : Limited t (f x) := by
-  obtain ⟨C,c,b⟩ := h; exact ⟨C,c,fun y hy => b _ ⟨hx,hy⟩⟩
+  obtain ⟨C,c,b⟩ := h; exact ⟨C,c,fun y hy => b (x,y) ⟨hx,hy⟩⟩
 
 theorem p105_l56 (ht : IsCompact t) (h : Limited (s ×ˢ t) (uncurry f))
     (k : ∀ x ∈ s, lower t (f x) ≤ g x ∧ g x ≤ upper t (f x)) (P : Grid ι) (Q : Grid κ) :
@@ -157,9 +157,9 @@ theorem exercise_10_2_4 [Nonempty ι] (r : Joint s t f v)
     exercise_10_4_3 r.1 (sliceBd (transpose r).2.2.1 hy) (h y hy).isClosed
       ((h y hy).countable.measure_zero _) fun x hx => notMem_support.mp fun w => hx.2 ⟨hx.1,w⟩
   obtain ⟨p,d⟩ := p104_l69 (transpose r) fun y hy => (k y hy).1
-  rw [← d,bridge p,setIntegral_congr_fun r.2.1.measurableSet
-    (g := fun _ => 0) (fun y hy => (k y hy).2),integral_zero]
-  rfl
+  rw [← d, bridge p]
+  exact (setIntegral_congr_fun r.2.1.measurableSet (f := fun y => RInt s (flip f y))
+    (g := fun _ => 0) (fun y hy => (k y hy).2)).trans (integral_zero _ _)
 abbrev FiniteSections := @exercise_10_2_4 -- 107:15-19 Finite support on each horizontal section forces zero joint integral.
 
 end Lebl.BasicAnalysis2.Chapter10

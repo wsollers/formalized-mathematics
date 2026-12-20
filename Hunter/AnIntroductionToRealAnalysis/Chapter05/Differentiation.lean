@@ -45,7 +45,8 @@ theorem p067_l45 (i : ℕ) :
   have hi := posCount i
   have hr := Real.sqrt_pos.mpr hi
   refine ⟨⟨1 / Real.sqrt (counting i), mem_univ _, ?_⟩, ?_⟩
-  · rw [(p067_l18 _ _).1, abs_of_pos (one_div_pos.mpr hr), mul_one_div_cancel hr.ne']
+  · dsimp only
+    rw [(p067_l18 _ _).1, abs_of_pos (one_div_pos.mpr hr), mul_one_div_cancel hr.ne']
     ring
   · rintro _ ⟨x, _, rfl⟩
     exact (p067_l18 i x).2
@@ -83,7 +84,7 @@ theorem p067_l52 : PointwiseOn bumpSlope (spike 0) univ := by
   rw [spike, if_neg hx]
   have h : Tendsto (fun i => reciprocal i * (reciprocal i - x ^ 2) /
       (reciprocal i + x ^ 2) ^ 2) atTop (𝓝 0) := by
-    simpa using (reciprocal_tendsto.mul (reciprocal_tendsto.sub_const (x ^ 2))).div
+    simpa [Pi.div_def] using (reciprocal_tendsto.mul (reciprocal_tendsto.sub_const (x ^ 2))).div
       ((reciprocal_tendsto.add_const (x ^ 2)).pow 2) (by positivity)
   apply h.congr
   exact fun i => by

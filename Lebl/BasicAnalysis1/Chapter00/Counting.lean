@@ -142,7 +142,9 @@ abbrev DoublingBijection := example_0_3_30
 theorem exercise_0_3_24_a {α : Type} {A B : Set α} (h : A ⊆ B) (e : B ≃ ℕ+) :
     A.Countable ∧ ((∃ n : ℕ, Nonempty (A ≃ ↥(Icc (1 : ℕ) n))) ∨ Nonempty (A ≃ ℕ+)) := by
   let f : A → ℕ+ := fun a => e ⟨a.val, h a.2⟩
-  have hf : Injective f := fun _ _ he => Subtype.ext (congrArg Subtype.val (e.injective he))
+  have hf : Injective f := fun _ _ he => by
+    have eq := congrArg Subtype.val (e.injective he)
+    exact Subtype.ext eq
   constructor
   · apply le_aleph0_iff_set_countable.mp
     exact (mk_le_of_injective hf).trans_eq mk_pnat
@@ -161,9 +163,9 @@ theorem exercise_0_3_24_b (A : Type) (h : #A < #ℕ+) : Finite A := by
   have hc' : Countable A :=
     mk_le_aleph0_iff.mp ((mk_range_eq f f.injective).symm.trans_le
       (le_aleph0_iff_set_countable.mpr hc))
-  rcases (definition_0_3_29 A).2.1.mp hc' with ha | ⟨e⟩
+  rcases (definition_0_3_29 A).2.1.mp hc' with ha | he
   · exact ha
-  · exact (h.ne (mk_congr e)).elim
+  · exact (h.ne (mk_congr he.some)).elim
 
 abbrev BelowAlephZeroIsFinite := exercise_0_3_24_b
 

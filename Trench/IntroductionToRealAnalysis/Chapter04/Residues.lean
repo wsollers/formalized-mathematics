@@ -94,7 +94,7 @@ theorem exercise_4_1_24_a : Extremes (fun n => ((-1:ℝ)^n+1)*n^2) ⊤ 0 := by
   have e : Tendsto (liftSeq (fun n => ((-1:ℝ)^n+1)*n^2) ∘ odds) atTop (𝓝 ⊤) := by
     simpa [Function.comp_def,liftSeq,odds,pow_mul,one_add_one_eq_two] using u
   have o : Tendsto (liftSeq (fun n => ((-1:ℝ)^n+1)*n^2) ∘ evens) atTop (𝓝 0) := by
-    simp [Function.comp_def,liftSeq,evens,pow_succ,pow_mul]; exact tendsto_const_nhds
+    simp [Function.comp_def,liftSeq,evens,pow_succ,pow_mul]
   simpa using parity e o
 -- @204:7-7 QuadraticEscapeExtremes
 theorem exercise_4_1_24_d : Extremes (fun n => (n:ℝ)^2-n) ⊤ ⊤ :=
@@ -108,7 +108,7 @@ theorem exercise_4_1_25_a : Extremes (fun n => (-1:ℝ)^n) 1 (-1) := by
 theorem exercise_4_1_25_b : Extremes (fun n => (-1:ℝ)^n*(2+3/n)) 2 (-2) := by
   have t : Lim (fun n => 2+3/(n:ℝ)) 2 := by
     simpa using (tendsto_const_div_atTop_nhds_zero_nat (3:ℝ)).const_add 2
-  norm_num at *; simpa using oscillation t
+  norm_num at *; simpa using! oscillation t
 -- @204:17-18 AlternatingAffineRatio
 theorem exercise_4_1_25_c : Extremes (fun n => ((n:ℝ)+(-1)^n*(2*n+1))/n) 3 (-1) := by
   let f := fun n : ℕ => ((n:ℝ)+(-1)^n*(2*n+1))/n
@@ -124,7 +124,9 @@ theorem exercise_4_1_25_c : Extremes (fun n => ((n:ℝ)+(-1)^n*(2*n+1))/n) 3 (-1
     refine u.congr' (Eventually.of_forall fun n => ?_)
     simp [f,evens,pow_succ,pow_mul]; field_simp; ring
   have k := parity (x := f) (EReal.tendsto_coe.mpr e) (EReal.tendsto_coe.mpr o)
-  norm_num [max_eq_left,min_eq_right] at k; exact k
+  have p : ((-1:ℝ):EReal) ≤ ↑(3:ℝ) := EReal.coe_le_coe_iff.mpr (by norm_num)
+  rw [max_eq_left p,min_eq_right p] at k
+  simpa using! k
 
 lemma angle (d : ℕ) (p : 0 < d) (j n : ℕ) :
     ((↑(2*d*n+j:ℕ):ℝ)*π/d) = j*π/d+n*(2*π) := by
@@ -140,13 +142,18 @@ theorem exercise_4_1_25_d :
     apply tendsto_const_nhds.congr'
     filter_upwards with n
     have k := angle 3 (by decide) j n
-    norm_num at k
+    norm_num only [show (2:ℕ)*3=6 from rfl,Nat.cast_ofNat] at k
     simp only [liftSeq,k,sin_add_nat_mul_two_pi]
     fin_cases j <;> norm_num [v,show 2*π/3 = π-π/3 by ring,
       show 4*π/3 = π/3+π by ring,show 5*π/3 = 2*π-π/3 by ring,
       sin_add_pi,sin_two_pi_sub,sin_pi_sub,sin_pi_div_three]
-  exact extremes H 1 4 (by intro j; fin_cases j <;> norm_num [v] <;> positivity)
-    (by intro j; fin_cases j <;> norm_num [v] <;> positivity)
+  have p : (0:EReal) ≤ ↑(√3/2) := EReal.coe_nonneg.mpr (by positivity)
+  have q : ((-(√3/2):ℝ):EReal) ≤ 0 := EReal.coe_nonpos.mpr (by exact neg_nonpos.mpr (by positivity))
+  refine extremes H 1 4 ?_ ?_
+  · change ∀ j, v j ≤ ↑(√3/2)
+    intro j; fin_cases j <;> first | exact p | exact le_rfl | exact q.trans p
+  change ∀ j, ↑(-(√3/2):ℝ) ≤ v j
+  intro j; fin_cases j <;> first | exact q | exact le_rfl | exact q.trans p
 
 -- @209:35-38 AlternatingIntegersSubsequences
 theorem exercise_4_2_2_a : Table (fun n => (-1:ℝ)^n*n) ![⊤,⊥] := by
@@ -173,14 +180,14 @@ theorem exercise_4_2_2_b :
     Table (fun n => (1+1/(n:ℝ))*cos (n*π/2)) ![1,0,-1,0] := by
   convert periodicTimes (d := 4) (by decide) (fun n => cos (n*π/2))
     (x := fun n => 1+1/(n:ℝ)) (by simpa using invN.const_add 1)
-    (fun j n => by rw [angle 2 (by decide),cos_add_nat_mul_two_pi]) using 1
+    (fun j n => by have e := angle 2 (by decide) j n; norm_num only [show (2:ℕ)*2=4 from rfl,Nat.cast_ofNat] at e; rw [e,cos_add_nat_mul_two_pi]) using 1
   ext j; fin_cases j <;> norm_num [show 3*π/2 = π/2+π by ring,cos_add_pi]
 -- @209:46-52 QuarterTurnSineClasses
 theorem exercise_4_2_2_c :
     Table (fun n => (1-1/(n:ℝ)^2)*sin (n*π/2)) ![0,1,0,-1] := by
   convert periodicTimes (d := 4) (by decide) (fun n => sin (n*π/2))
     (x := fun n => 1-1/(n:ℝ)^2) (by simpa [div_pow] using (invN.pow 2).const_sub 1)
-    (fun j n => by rw [angle 2 (by decide),sin_add_nat_mul_two_pi]) using 1
+    (fun j n => by have e := angle 2 (by decide) j n; norm_num only [show (2:ℕ)*2=4 from rfl,Nat.cast_ofNat] at e; rw [e,sin_add_nat_mul_two_pi]) using 1
   ext j; fin_cases j <;> norm_num [show 3*π/2 = π/2+π by ring,sin_add_pi]
 -- @209:53-54 ReciprocalOnlyCluster
 theorem exercise_4_2_2_d : Table (fun n => 1/(n:ℝ)) ![0] := by
@@ -194,20 +201,19 @@ theorem exercise_4_2_2_e : Table (fun n => ((-1:ℝ)^n+1)*n^2) ![⊤,0] := by
       ((tendsto_natCast_atTop_atTop (R := ℝ)).comp oddsStrict.tendsto_atTop)
     simpa [Function.comp_def,liftSeq,odds,pow_mul,one_add_one_eq_two] using
       EReal.tendsto_coe_nhds_top_iff.mpr (t.const_mul_atTop (by norm_num : (0:ℝ) < 2))
-  · simp [liftSeq,pow_succ,pow_mul]; exact tendsto_const_nhds
+  · simp [liftSeq,pow_succ,pow_mul]
 -- @209:56-62 EighthTurnClasses
 theorem exercise_4_2_2_f :
     Table (fun n => ((n:ℝ)+1)/(n+2)*(sin (n*π/4)+cos (n*π/4)))
       ![1,↑(√2),1,0,-1,↑(-√2),-1,0] := by
   convert periodicTimes (d := 8) (by decide) (fun n => sin (n*π/4)+cos (n*π/4))
-    (x := fun n => ((n:ℝ)+1)/(n+2)) (by simpa [add_comm] using
-      exercise_4_1_14_a 1 (by norm_num : (0:ℝ) < 2))
-    (fun j n => by rw [angle 4 (by decide),sin_add_nat_mul_two_pi,cos_add_nat_mul_two_pi]) using 1
+    (x := fun n => ((n:ℝ)+1)/(n+2)) (by simpa [add_comm] using! (exercise_4_1_14_a 1 (b := 2) (by norm_num)))
+    (fun j n => by have e := angle 4 (by decide) j n; norm_num only [show (2:ℕ)*4=8 from rfl,Nat.cast_ofNat] at e; rw [e,sin_add_nat_mul_two_pi,cos_add_nat_mul_two_pi]) using 1
   ext j; fin_cases j <;>
     norm_num [show 2*π/4 = π/2 by ring,show 3*π/4 = π-π/4 by ring,
       show 5*π/4 = π/4+π by ring,show 6*π/4 = π/2+π by ring,
       show 7*π/4 = 2*π-π/4 by ring,sin_add_pi,cos_add_pi,sin_two_pi_sub,cos_two_pi_sub,
-      sin_pi_sub,cos_pi_sub,sin_pi_div_four,cos_pi_div_four] <;> ring_nf
+      sin_pi_sub,cos_pi_sub,sin_pi_div_four,cos_pi_div_four] <;> try rw [← EReal.coe_neg, ← EReal.coe_neg, ← EReal.coe_add]; congr 1; ring
 
 abbrev AlternatingCubesEscapeBothWays := @p191_l43 -- 191:43-43
 abbrev EvenQuadraticSpikes := @exercise_4_1_24_a -- 203:66-68

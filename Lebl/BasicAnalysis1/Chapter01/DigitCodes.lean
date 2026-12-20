@@ -95,7 +95,7 @@ theorem p048_l42 :
       simp [residual, Real.ofDigits, Real.ofDigitsTerm, binary]
     have h₁ : residual (binary {i | i ≠ 0}) 1 = 1 := by
       have e : (fun i => binary {j | j ≠ 0} (i+1)) = fun _ => Fin.last 1 := by
-        funext i; simp [binary]; rfl
+        funext i; simp [binary]
       rw [residual, e, Real.ofDigits_const_last_eq_one]
     rw [splitDigits _ 1, splitDigits (binary {i | i ≠ 0}) 1, h₀, h₁]
     norm_num [p044_l27, Real.ofDigitsTerm, binary]
@@ -183,7 +183,7 @@ theorem exercise_1_5_6 : Injective packSquare ∧ ∀ y : ClosedUnit,
       rw [hx,hz,unweave]
       exact (strict_spec (by decide : 1 < 10) ⟨lt_of_le_of_ne y.property.1 h'.1.symm, y.property.2⟩).1
     · rintro h ⟨p,rfl⟩
-      have hp : 0 < (packSquare p).val := by simpa [res_zero] using reg p 0
+      have hp : 0 < (packSquare p).val := by simpa only [res_zero, packSquare] using reg p 0
       have hs := strict_spec (by decide : 1 < 10) (show (packSquare p).val ∈ RightUnit from
         ⟨hp, (packSquare p).property.2⟩)
       rw [digit_ext hs.1 (.inl ⟨hs.2, reg p⟩)] at h

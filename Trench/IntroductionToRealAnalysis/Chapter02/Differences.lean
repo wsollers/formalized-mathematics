@@ -89,7 +89,7 @@ def OnStep (n : ℕ) (f : ℝ → ℝ) (x h : ℝ) :=
 theorem secondOrder (p : h ≠ 0) (d : OnStep 2 f x h) :
     ∃ z ∈ uIoo x (x+h),
       f (x+h) = f x+deriv f x*h+iteratedDeriv 2 f z*h^2/2 := by
-  obtain ⟨z,m,e⟩ := theorem_2_5_4 (n := 1) (a := x) (b := x+h) (by linarith) d
+  obtain ⟨z,m,e⟩ := theorem_2_5_4 (n := 1) (a := x) (b := x+h) (by intro e; apply p; linarith) d
   refine ⟨z,m,?_⟩
   rw [expansionStep] at e
   norm_num [p108_l19,jet,Nat.factorial] at e
@@ -98,7 +98,7 @@ theorem secondOrder (p : h ≠ 0) (d : OnStep 2 f x h) :
 theorem thirdOrder (p : h ≠ 0) (d : OnStep 3 f x h) :
     ∃ z ∈ uIoo x (x+h), f (x+h) = f x+deriv f x*h+
       iteratedDeriv 2 f x*h^2/2 + iteratedDeriv 3 f z*h^3/6 := by
-  obtain ⟨z,m,e⟩ := theorem_2_5_4 (n := 2) (a := x) (b := x+h) (by linarith) d
+  obtain ⟨z,m,e⟩ := theorem_2_5_4 (n := 2) (a := x) (b := x+h) (by intro e; apply p; linarith) d
   refine ⟨z,m,?_⟩
   rw [expansionStep,expansionStep] at e
   norm_num [p108_l19,jet,Nat.factorial] at e

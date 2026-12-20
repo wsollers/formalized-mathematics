@@ -21,7 +21,7 @@ theorem p040_l05 (a b r : ℝ) :
     exact ⟨2*t,⟨by linarith,by linarith⟩,by simpa using p040_l03 r t 2⟩
   · rintro ⟨t,⟨u,v⟩,rfl⟩
     refine ⟨_,⟨t/2,⟨by linarith,by linarith⟩,rfl⟩,?_⟩
-    rw [p040_l03]; push_cast; ring_nf
+    dsimp only; rw [p040_l03]; push_cast; ring_nf
 abbrev SectorDoubling := p040_l05
 
 theorem p040_l07 :
@@ -55,7 +55,7 @@ theorem p040_l07 :
         (mul_nonpos_of_nonneg_of_nonpos b a)
     · intro h
       obtain ⟨z,⟨a,b⟩,e⟩ := H (-w) (by simpa using (show w.im ≤ 0 from h))
-      exact ⟨I*z,by simp [a,b],by rw [mul_pow,I_sq,e];ring⟩
+      exact ⟨I*z,by simp [a,b],by dsimp only; rw [mul_pow,I_sq,e];ring⟩
 abbrev ClosedQuadrantImages := p040_l07
 
 abbrev p040_l23 (n : ℕ) := {z : ℂ | z^n = 1}
@@ -122,7 +122,8 @@ theorem exercise_2_3_2 (n : ℕ) (θ : ℝ) :
   intro z
   have t : z^n = exp (((n*θ:ℝ):ℂ)*I) := by unfold z; rw [← exp_nat_mul];push_cast;ring_nf
   rw [zpow_neg,zpow_natCast,t,← exp_neg,← neg_mul,← ofReal_neg]
-  simp [exp_mul_I] <;> field_simp <;> ring
+  rw [exp_mul_I,exp_mul_I]
+  simp <;> field_simp <;> ring <;> simp
 abbrev TrigonometricLaurentPair := exercise_2_3_2
 
 end Lebl.GuideToCultivatingComplexAnalysis.Chapter02

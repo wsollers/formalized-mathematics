@@ -4,7 +4,7 @@ import Mathlib.Tactic.FinCases
 
 noncomputable section
 namespace Lebl.TastyBitsOfSeveralComplexVariables.AppendixC
-open Set Function
+open Set Function Filter
 open scoped ContDiff Topology
 
 def p222_l17 : Set (R 3) := {x | x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 = 1 ∧ 0 ≤ x 2}
@@ -23,7 +23,12 @@ private lemma side (j : Fin 3) (h : j ≠ 2) (x : R 3) :
 
 private lemma height_eq (j : Fin 3) (x : R 3) :
     discHeight (projection j x) = x j ^ 2 ↔ x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 = 1 := by
-  fin_cases j <;> norm_num [discHeight,projection,Fin.removeNth,Fin.succAbove] <;>
+  fin_cases j
+  · change 1 - x 1 ^ 2 - x 2 ^ 2 = x 0 ^ 2 ↔ _
+    constructor <;> intro h <;> linarith
+  · change 1 - x 0 ^ 2 - x 2 ^ 2 = x 1 ^ 2 ↔ _
+    constructor <;> intro h <;> linarith
+  · change 1 - x 0 ^ 2 - x 1 ^ 2 = x 2 ^ 2 ↔ _
     constructor <;> intro h <;> linarith
 
 private lemma project_lift (j : Fin 3) (s : ℝ) (y : R 2) :
@@ -54,12 +59,12 @@ private def capChart (j : Fin 3) (s : ℝ) (hs : s^2 = 1) (top : j = 2 → s = 1
   into := by
     intro y hy
     have pos : 0 < discHeight y := hy.1
-    have e : liftDisc j s y j = s * √(discHeight y) := Fin.insertNth_apply_same _ _ _
+    have e : liftDisc j s y j = s * √(discHeight y) := by simp [liftDisc,fiber]
     refine ⟨⟨(height_eq j _).mp ?_,?_⟩,?_⟩
     · rw [project_lift,e,mul_pow,hs,one_mul,Real.sq_sqrt pos.le]
     · by_cases h : j = 2
       · rw [← h,e,top h,one_mul]; exact Real.sqrt_nonneg _
-      rw [← side j h,project_lift]
+      rw [← side j h (liftDisc j s y),project_lift]
       have := hy.2
       rw [chartModel,if_neg h] at this
       exact this
@@ -122,7 +127,7 @@ private theorem cap_cover (p : R 3) (hp : p ∈ Cap) :
   let c := capChart 2 1 (by norm_num) (fun _ => rfl)
   have w : p ∈ c.W := by
     change 0 < 1 * p 2
-    rw [one_mul]; exact lt_of_le_of_ne hp.2 h.symm
+    rw [one_mul]; exact lt_of_le_of_ne hp.2 (Ne.symm h)
   have nh : source c ∈ 𝓝 (c.back p) :=
     inter_mem (c.openV.mem_nhds (c.onto ⟨hp,w⟩).1) univ_mem
   exact ⟨c,w,iff_of_false (not_not.mpr nh) h⟩

@@ -15,7 +15,8 @@ def quartH (a : ℝ) (z : E 2) := ![![2+12*a*z 0^2,-2],![-2,2+12*a*z 1^2]]
 
 theorem quartRows (a : ℝ) (x : E 2) : rowAt (quart a) x (quartRow a x) := by
   intro i; have d := ray x (axis i)
-  convert (((d 0).sub (d 1)).pow 2).add
+  unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+  convert! (((d 0).sub (d 1)).pow 2).add
     ((((d 0).pow 4).add ((d 1).pow 4)).const_mul a) using 1
   fin_cases i <;> norm_num [axis,EuclideanSpace.single_apply,quartRow] <;> ring
 
@@ -23,9 +24,11 @@ theorem quartMatrix (a : ℝ) (x : E 2) : tableAt (quart a) x (quartH a x) := by
   apply fromRow (g := quartRow a) (Eventually.of_forall (quartRows a))
   intro i j; have d := ray x (axis j)
   fin_cases i
-  · convert (((d 0).sub (d 1)).const_mul 2).add (((d 0).pow 3).const_mul (4*a)) using 1
+  · unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+    convert! (((d 0).sub (d 1)).const_mul 2).add (((d 0).pow 3).const_mul (4*a)) using 1
     fin_cases j <;> norm_num [axis,EuclideanSpace.single_apply,quartH] <;> ring
-  · convert (((d 0).sub (d 1)).const_mul (-2)).add (((d 1).pow 3).const_mul (4*a)) using 1
+  · unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+    convert! (((d 0).sub (d 1)).const_mul (-2)).add (((d 1).pow 3).const_mul (4*a)) using 1
     fin_cases j <;> norm_num [axis,EuclideanSpace.single_apply,quartH] <;> ring
 
 theorem exercise_5_4_21_a (a : ℝ) : p345_l09 (quart a) 0 ∧
@@ -54,12 +57,11 @@ theorem exercise_5_4_21_c : IsLocalMin (quart 1) 0 ∧ ¬IsLocalExtr (quart (-1)
       simpa using ((show Continuous (fun t : ℝ => t • v) by fun_prop).tendsto 0).mono_left
         (nhdsWithin_le_nhds (s := Ioi 0))
     rintro (h|h)
-    · obtain ⟨t,p,q⟩ := (self_mem_nhdsWithin.and ((a !₂[1,1]).eventually h)).exists
+    · obtain ⟨t,p,q⟩ := ((eventually_mem_set.mpr self_mem_nhdsWithin).and ((a !₂[1,1]).eventually h)).exists
       have r : 0 < t := p
       norm_num [quart] at q; linarith [pow_pos r 4]
-    · obtain ⟨t,p,hq,q⟩ := (self_mem_nhdsWithin.and
-        ((mem_nhdsWithin_of_mem_nhds (gt_mem_nhds zero_lt_one) :
-          ∀ᶠ t in 𝓝[>] (0:ℝ), t < 1).and ((a !₂[1,0]).eventually h))).exists
+    · obtain ⟨t,p,hq,q⟩ := ((eventually_mem_set.mpr self_mem_nhdsWithin).and
+        ((show ∀ᶠ t in 𝓝[>] (0:ℝ), t < 1 from mem_nhdsWithin_of_mem_nhds (gt_mem_nhds zero_lt_one)).and ((a !₂[1,0]).eventually h))).exists
       have r : 0 < t := p
       norm_num [quart] at q
       nlinarith [mul_pos (sq_pos_of_pos r) (show 0 < 1-t^2 by nlinarith)]
@@ -83,11 +85,13 @@ theorem p365_l33_counterexample :
   have d (x) : rowAt f x (g x) := by
     intro i
     have a := ray x (axis i)
-    convert (((a 0).pow 2).add ((a 0).mul (a 1))).sub ((a 1).pow 2) using 1
+    unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+    convert! (((a 0).pow 2).add ((a 0).mul (a 1))).sub ((a 1).pow 2) using 1
     fin_cases i <;> norm_num [axis,EuclideanSpace.single_apply,g] <;> ring
   have m (j : Fin 2) : Mixed f j 0 0 = ![2,1] j := by
     have b : HasPartial (fun z => g z 0) (![2,1] j) 0 j := by
-      convert ((ray 0 (axis j) 0).const_mul 2).add (ray 0 (axis j) 1) using 1
+      unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+      convert! ((ray 0 (axis j) 0).const_mul 2).add (ray 0 (axis j) 1) using 1
       fin_cases j <;> norm_num [axis,EuclideanSpace.single_apply]
     have u : (fun z => part f z 0) = (fun z => g z 0) := funext fun z => (d z 0).lineDeriv
     change part (fun z => part f z 0) 0 j = _
@@ -99,12 +103,12 @@ theorem p365_l33_counterexample :
     simpa using ((show Continuous (fun s : ℝ => s • v) by fun_prop).tendsto 0).mono_left
       (nhdsWithin_le_nhds (s := Ioi 0))
   rintro (h|h)
-  · obtain ⟨s,hs,q⟩ := (self_mem_nhdsWithin.and ((t !₂[0,1]).eventually h)).exists
+  · obtain ⟨s,hs,q⟩ := ((eventually_mem_set.mpr self_mem_nhdsWithin).and ((t !₂[0,1]).eventually h)).exists
     norm_num [f] at q
-    linarith [sq_pos_of_pos (show 0 < s from hs)]
-  · obtain ⟨s,hs,q⟩ := (self_mem_nhdsWithin.and ((t !₂[1,0]).eventually h)).exists
+    exact (show 0 < s from hs).ne' q
+  · obtain ⟨s,hs,q⟩ := ((eventually_mem_set.mpr self_mem_nhdsWithin).and ((t !₂[1,0]).eventually h)).exists
     norm_num [f] at q
-    linarith [sq_pos_of_pos (show 0 < s from hs)]
+    exact (show 0 < s from hs).ne' q
 
 theorem corollary_5_4_11_corrected {f : E 2 → ℝ} {x : E 2}
     (d : ∀ᶠ y in 𝓝 x, through 1 f y) (z : p345_l09 f x)

@@ -5,7 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter05
 open Set Metric Filter Complex Chapter02 Chapter03 Chapter04
-open Real (π)
+open scoped Real
 open scoped Topology
 variable {f : ℂ → ℂ} {p a b : ℂ} {r : ℝ}
 
@@ -72,7 +72,7 @@ private lemma liftCosh (d : Holomorphic f window) (m : ∀ z ∈ window, f z ≠
   have A : Holomorphic G window := fun z hz =>
     (((D z hz).sub_const _).add_const _).div_const _
   have e (z) (hz : z ∈ window) : exp (G z*τ) = f z := by
-    rw [G,div_mul_cancel₀ _ tau_ne,exp_add,exp_sub,exp_log (m 0 o).1,
+    unfold G; rw [div_mul_cancel₀ _ tau_ne,exp_add,exp_sub,exp_log (m 0 o).1,
       show exp (g z) = f z from E hz,show exp (g 0) = f 0 from E o,
       div_mul_cancel₀ _ (m 0 o).1]
   have N (z) (hz : z ∈ window) : G z^2-1 ≠ 0 := by
@@ -204,7 +204,7 @@ private lemma boundedRims (h : a ≠ b) (e : Essential f p) (hr : 0 < r)
     have t : ‖z‖ < R := mem_ball_zero_iff.mp hz
     refine ⟨?_,fun h₀ => mul_ne_zero v (exp_ne_zero z)
       (add_left_cancel ((show g z = p from h₀).trans (add_zero p).symm))⟩
-    rw [mem_ball,dist_eq_norm,g,add_sub_cancel_left,norm_mul,← dist_eq_norm]
+    unfold g; rw [mem_ball,dist_eq_norm,add_sub_cancel_left,norm_mul,← dist_eq_norm]
     exact (mul_le_mul_of_nonneg_left ((norm_exp_le_exp_norm _).trans (Real.exp_le_exp.mpr t.le))
       dist_nonneg).trans_lt ((lt_div_iff₀ (Real.exp_pos _)).mp i.2)
   have D : Holomorphic (f ∘ g) window :=
@@ -212,9 +212,9 @@ private lemma boundedRims (h : a ≠ b) (e : Essential f p) (hr : 0 < r)
   intro y hy
   let q := (y-p)/(x-p)
   have N : ‖q‖ = 1 := by
-    rw [q,norm_div,← dist_eq_norm,← dist_eq_norm,mem_sphere.mp hy,div_self (dist_pos.mpr hp).ne']
+    unfold q; rw [norm_div,← dist_eq_norm,← dist_eq_norm,mem_sphere.mp hy,div_self (dist_pos.mpr hp).ne']
   have E : exp (arg q*I) = q := by simpa [N] using norm_mul_exp_arg_mul_I q
-  have Y : g (arg q*I) = y := by rw [g,E,q,mul_div_cancel₀ _ v]; abel
+  have Y : g (arg q*I) = y := by unfold g; rw [E]; unfold q; rw [mul_div_cancel₀ _ v]; abel
   rw [← Y]
   exact windowBound h D (fun z hz => m _ (S z hz)) (by simpa [g] using u)
     (w := arg q*I) (by

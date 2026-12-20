@@ -1,10 +1,12 @@
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter07.Poisson
 import Mathlib.Topology.Instances.RealVectorSpace
+import Mathlib.Analysis.Complex.Harmonic.MeanValue
 
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter07
 open Set Metric Filter InnerProductSpace
-open Real (π circleAverage)
+open scoped Real
+open Real (circleAverage)
 open scoped Topology
 variable {U : Set ℂ} {u v : ℂ → ℝ} {p z : ℂ} {R r : ℝ}
 
@@ -13,7 +15,7 @@ def localMean (u : ℂ → ℝ) (U : Set ℂ) :=
 
 theorem p177_l32 (h : Harmonic u U) (s : ball p R ⊆ U) (a : 0 ≤ r) (b : r < R) :
     circleAverage u p r = u p :=
-  (h.mono ((closedBall_subset_ball (show |r| < R by rwa [abs_of_nonneg a])).trans s)).circleAverage_eq
+  HarmonicOnNhd.circleAverage_eq (h.mono ((closedBall_subset_ball (show |r| < R by rwa [abs_of_nonneg a])).trans s))
 abbrev EveryInteriorRadius := @p177_l32
 
 lemma smallMeans (o : IsOpen U) (h : Harmonic u U) : localMean u U := by
@@ -32,6 +34,7 @@ lemma strictCircle (a : 0 < r) (k : ContinuousOn u (sphere p r)) {M : ℝ}
     (continuous_const.sub c).continuousOn
     (fun x _ => sub_nonneg.mpr (m _ (circleMap_mem_sphere p a.le x)))
     ⟨t,⟨ht.1.le,ht.2⟩,sub_pos.mpr j⟩
+  simp only [Pi.sub_apply] at d
   rw [intervalIntegral.integral_sub intervalIntegrable_const (c.intervalIntegrable _ _),
     intervalIntegral.integral_const,sub_zero,smul_eq_mul,sub_pos] at d
   rw [Real.circleAverage_def,smul_eq_mul,inv_mul_lt_iff₀ Real.two_pi_pos]
@@ -44,7 +47,7 @@ lemma meanCompare (a : 0 < R) (k : ContinuousOn u (closedBall p R))
   obtain ⟨x,hx,m⟩ := (isCompact_closedBall p R).exists_isMaxOn
     ⟨p,mem_closedBall_self a.le⟩ k
   have ct := k.upperSemicontinuousOn.isCompact_inter_preimage_Ici (isCompact_closedBall p R) (u x)
-  obtain ⟨q,⟨hq,e⟩,b⟩ := ct.exists_isMaxOn ⟨x,hx,le_rfl⟩ Complex.continuous_re.continuousOn
+  obtain ⟨q,⟨hq,e⟩,b⟩ := ct.exists_isMaxOn ⟨x,hx,show u x ≤ u x from le_rfl⟩ Complex.continuous_re.continuousOn
   change u x ≤ u q at e
   rcases (mem_closedBall.mp hq).eq_or_lt with l | l
   · exact fun _ hz => (m hz).trans (e.trans (t _ (mem_sphere.mpr l)))
@@ -68,7 +71,7 @@ lemma oneRadius (a : 0 < R) (k : ContinuousOn u (closedBall p R))
       circleAverage (v-u) z r = (v-u) z := by
     obtain ⟨r,d,s,b⟩ := h z hz
     have f : circleAverage v z r = v z :=
-      (g.mono (show closedBall z |r| ⊆ ball p R by rwa [abs_of_pos d])).circleAverage_eq
+      HarmonicOnNhd.circleAverage_eq (g.mono (show closedBall z |r| ⊆ ball p R by rwa [abs_of_pos d]))
     have t := sphere_subset_closedBall.trans (s.trans ball_subset_closedBall)
     have i := (k.mono t).circleIntegrable d.le
     have j : CircleIntegrable v z r := (c.mono t).circleIntegrable d.le
@@ -186,7 +189,7 @@ theorem exercise_7_2_14 (a : 0 < r) (h : Harmonic u (closedBall 0 r)) (e : u 0 =
       ∫ t in -π..π, max (u (circleMap 0 r t)) 0 := by
   have k := h.contDiffOn.continuousOn.comp_continuous (continuous_circleMap 0 r)
     (fun t => sphere_subset_closedBall (circleMap_mem_sphere 0 a.le t))
-  have z := (h.mono (show closedBall 0 |r| ⊆ closedBall (0:ℂ) r by rw [abs_of_pos a])).circleAverage_eq
+  have z := HarmonicOnNhd.circleAverage_eq (h.mono (show closedBall 0 |r| ⊆ closedBall (0:ℂ) r by rw [abs_of_pos a]))
   rw [symmetricAverage,smul_eq_mul,e,mul_eq_zero] at z
   have q := z.resolve_left (inv_ne_zero Real.two_pi_pos.ne')
   have b (x : ℝ) : max x 0 = (1/2:ℝ)*(|x|+x) := by
@@ -194,6 +197,7 @@ theorem exercise_7_2_14 (a : 0 < r) (h : Harmonic u (closedBall 0 r)) (e : u 0 =
     · rw [max_eq_right l,abs_of_nonpos l]; ring
     · rw [max_eq_left l,abs_of_nonneg l]; ring
   simp_rw [b]
+  simp only [Function.comp_def] at k
   rw [intervalIntegral.integral_const_mul,intervalIntegral.integral_add
     (k.abs.intervalIntegrable _ _) (k.intervalIntegrable _ _),q,add_zero]
 abbrev PositivePartMass := @exercise_7_2_14

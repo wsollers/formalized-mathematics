@@ -29,7 +29,8 @@ private lemma localCoordinate (h : AnalyticAt ℂ F x) (e : ¬F =ᶠ[𝓝 x] fun
   have aw : AnalyticAt ℂ w x := (analyticAt_id.sub analyticAt_const).mul (ar.comp a)
   have dw : deriv w x ≠ 0 := by
     have D := ((hasDerivAt_id' x).sub_const x).mul (ar.comp a).differentiableAt.hasDerivAt
-    rw [D.deriv]; simp [j,bn]
+    have E : HasDerivAt w b x := by simpa [w, Function.comp_def, j] using! D
+    rw [E.deriv]; exact bn
   let u := aw.hasStrictDerivAt.localInverse w _ x dw
   have wx : w x = 0 := by simp [w]
   have ju : u 0 = x := by rw [← wx]; exact (aw.hasStrictDerivAt.eventually_left_inverse dw).self_of_nhds
@@ -59,7 +60,7 @@ private lemma logPotential (d : Differentiable ℂ f) (j : ∀ z, f z ≠ 0) :
     (show DifferentiableOn ℂ G univ from fun z _ => (v z).differentiableAt.differentiableWithinAt)
     (fun z _ => (v z).deriv)
   exact ⟨F,fun z => (D z (mem_univ _)).differentiableAt,a,fun z => by
-    rw [← h z (mem_univ _),G,mul_assoc,← exp_add,neg_add_cancel,exp_zero,mul_one]⟩
+    rw [← h z (mem_univ _)]; unfold G; rw [mul_assoc,← exp_add,neg_add_cancel,exp_zero,mul_one]⟩
 
 theorem exercise_3_3_36_b (d : Differentiable ℂ f) (n : ¬∃ a, ∀ z, f z = a)
     (j : ∀ z, f z ≠ 0) {M : ℝ} (p : 0 < M) (hx : ‖f x‖ = M) :
@@ -73,7 +74,7 @@ theorem exercise_3_3_36_b (d : Differentiable ℂ f) (n : ¬∃ a, ∀ z, f z = 
     isPreconnected_connectedComponentIn.closure.subset_connectedComponentIn (subset_closure m) L
   obtain ⟨F,D,a,A⟩ := logPotential d j
   obtain ⟨w,hw,h⟩ := B.isCompact_closure.exists_isMaxOn ⟨x,subset_closure m⟩
-    D.continuous.im.continuousOn
+    (continuous_im.comp D.continuous).continuousOn
   have e : ¬F =ᶠ[𝓝 w] fun _ => F w := by
     intro t
     have u := propagate isOpen_univ isPreconnected_univ D.differentiableOn (mem_univ w) t
@@ -105,7 +106,7 @@ theorem exercise_3_3_36_b (d : Differentiable ℂ f) (n : ¬∃ a, ∀ z, f z = 
   have E := h (subset_closure (V (mem_image_of_mem _ (right_mem_Icc.mpr hδ.le))))
   change (F (g (u δ))).im ≤ (F w).im at E
   rw [(R δ (right_mem_Icc.mpr hδ.le)).2,← ofReal_pow] at E
-  simp at E
+  simp only [add_im, mul_I_im,ofReal_re,add_le_iff_nonpos_right] at E
   exact (pow_pos hδ k).not_ge E
 abbrev ModulusComponentsUnbounded := @exercise_3_3_36_b
 

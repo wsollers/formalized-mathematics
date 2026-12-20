@@ -19,6 +19,7 @@ theorem coefficientLimit (ord : I.OrdConnected) (hc : c ∈ I)
     rw [iteratedDerivWithin_succ' (n := n+1),Nat.factorial_succ (n+1)]
     convert transferLimit h (fun _ m => lowerRatio n ord (firstD d) hc m) using 1
     push_cast
+    field_simp
     ring
 
 theorem p174_l49 (ord : I.OrdConnected) (hc : c ∈ I)
@@ -130,7 +131,7 @@ open Polynomial in
 private theorem positiveDegreeBounds (n : ℕ) (h : ContDiff ℝ (n+1 : ℕ) f) (c : ℝ) :
     ∃ P Q : Polynomial ℝ, P.natDegree = n+1 ∧ Q.natDegree = n+1 ∧
       ∃ ε > 0, (∀ x ∈ Icc c (c+ε), P.eval x ≤ f x ∧ f x ≤ Q.eval x) ∧
-        ∃ λ₀ ≥ 0, ∀ x, Q.eval x - P.eval x = λ₀ * (x-c)^(n+1) := by
+        ∃ coeff ≥ 0, ∀ x, Q.eval x - P.eval x = coeff * (x-c)^(n+1) := by
   obtain ⟨p,hp,e⟩ := p171_l28 f n univ c
   let D := iteratedDerivWithin (n+1) f univ c / ((n+1).factorial:ℝ)
   let B := |D|+1
@@ -169,7 +170,7 @@ open Polynomial in
 theorem exercise_4_3_4 (n : ℕ) (h : ContDiff ℝ n f) (c : ℝ) :
     ∃ P Q : Polynomial ℝ, P.degree = n ∧ Q.degree = n ∧
       ∃ ε > 0, (∀ x ∈ Icc c (c+ε), P.eval x ≤ f x ∧ f x ≤ Q.eval x) ∧
-        ∃ λ₀ ≥ 0, ∀ x, Q.eval x - P.eval x = λ₀ * (x-c)^n := by
+        ∃ coeff ≥ 0, ∀ x, Q.eval x - P.eval x = coeff * (x-c)^n := by
   cases n with
   | zero =>
     let B := |f c|+1

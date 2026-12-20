@@ -47,7 +47,7 @@ theorem p207_l35 : ∃ S : Set ℂ, S ⊆ ball 0 1 ∧ 0 ∉ S ∧ sparse (ball 
     apply ((finite_Iio N).biUnion (fun i _ => a i)).subset
     rintro z ⟨hz,hs⟩
     obtain ⟨i,hi⟩ := mem_iUnion.mp hs
-    refine mem_iUnion₂.mpr ⟨i,lt_of_not_ge fun v => ?_,hi⟩
+    refine mem_iUnion₂.mpr ⟨i,mem_Iio.mpr (lt_of_not_ge fun v => ?_),hi⟩
     have q : ‖z‖ ≤ ‖w‖ := m hz
     linarith [(b i z hi).2,h i v]
   refine ⟨S,s,?_,j,fun z => ⟨fun f => ?_,fun hz h => ?_⟩⟩

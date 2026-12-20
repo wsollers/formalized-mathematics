@@ -16,10 +16,11 @@ theorem p221_l42 {γ : ℝ → ℂ} {t : ℝ} :
     AnalyticAt ℝ γ t ↔ ∃ F : ℂ → ℂ, AnalyticAt ℂ F t ∧ (F ∘ ofReal) =ᶠ[𝓝 t] γ := by
   constructor
   · rintro ⟨p,k⟩
-    have e : ∀ᶠ y in 𝓝 t, HasSum (Term p.coeff (t:ℂ) (y:ℂ)) (γ y) := by
+    have e : ∀ᶠ y : ℝ in 𝓝 t, HasSum (Term p.coeff (t:ℂ) (y:ℂ)) (γ y) := by
       filter_upwards [k.eventually_hasSum_sub] with y hy
+      unfold Term p041_l06
       simpa only [FormalMultilinearSeries.apply_eq_pow_smul_coeff,real_smul,
-        ofReal_pow,ofReal_sub,Term,p041_l06,mul_comm] using hy
+        ofReal_pow,ofReal_sub,Term,p041_l06,mul_comm] using! hy
     obtain ⟨y,a,b⟩ := ((e.filter_mono (nhdsWithin_le_nhds : 𝓝[≠] t ≤ 𝓝 t)).and
       eventually_mem_nhdsWithin).exists
     have r := radiusLower a.tendsto_sum_nat
@@ -116,7 +117,7 @@ theorem p221_l45 (h : AnalyticArc C) : RegularAnalyticParametrization C := by
   · rintro ⟨t,ht,rfl⟩
     exact ⟨t,⟨m t ht,by simp⟩,rfl⟩
   rintro ⟨w,⟨hw,k⟩,rfl⟩
-  have y : (w.re:ℂ) = w := by ext <;> simp [show w.im = 0 from k]
+  have y : (w.re:ℂ) = w := by apply Complex.ext <;> simp [show w.im = 0 from k]
   exact ⟨w.re,by rw [← e,mem_preimage,y]; exact hw,congrArg φ y⟩
 abbrev ChartGivesRegularParametrization := @p221_l45
 
@@ -151,7 +152,7 @@ theorem p221_l44_counterexample :
     by_cases n : x = 0
     · subst x
       have l : y+1 ≠ 0 := by linarith [hy.1]
-      simpa [l] using a
+      simpa [l,eq_comm] using a
     apply mul_left_cancel₀ (mul_ne_zero n (show x+1 ≠ 0 by linarith [hx.1]))
     linear_combination b - y*a
   have D (t : ℝ) : deriv γ t ≠ 0 := by
@@ -188,10 +189,13 @@ theorem p221_l44_counterexample :
   let y := (f b + f 0)/2
   have l : -1 < b := by norm_num [b]
   have k : b < 0 := by norm_num [b]
+  have mid (u v : ℝ) (e : u ≤ v) : (u+v)/2 ∈ Icc u v := by constructor <;> linarith
+  have end₁ (u v : ℝ) (e : v = (u+v)/2) : u = v := by linarith
+  have end₂ (u v : ℝ) (e : u = (u+v)/2) : u = v := by linarith
   have w : y ∈ Set.uIcc (f b) (f 0) := by
     rcases le_total (f b) (f 0) with a|a
-    · rw [uIcc_of_le a]; constructor <;> unfold y <;> linarith
-    rw [uIcc_of_ge a]; constructor <;> unfold y <;> linarith
+    · rw [uIcc_of_le a]; exact mid _ _ a
+    rw [uIcc_of_ge a]; unfold y; rw [add_comm]; exact mid _ _ a
   obtain ⟨x,hx,p⟩ := intermediate_value_uIcc (a := -1) (b := b)
     (show ContinuousOn f (Set.uIcc (-1) b) by
       rw [uIcc_of_le l.le]; exact c.mono (Icc_subset_Icc_right k.le))
@@ -202,11 +206,11 @@ theorem p221_l44_counterexample :
   rw [uIcc_of_le l.le] at hx
   rw [uIcc_of_le k.le] at hz
   have j : -1 < x := hx.1.lt_of_ne (by
-    intro e; rw [← e,v] at p; unfold y at p; apply n; linarith)
+    intro e; rw [← e,v] at p; exact n (end₁ _ _ p))
   have eq := u ⟨j,hx.2.trans_lt (k.trans zero_lt_one)⟩
     ⟨l.trans_le hz.1,hz.2.trans_lt zero_lt_one⟩ (p.trans q.symm)
   rw [le_antisymm hx.2 (eq.symm ▸ hz.1)] at p
-  unfold y at p; apply n; linarith
+  exact n (end₂ _ _ p)
 abbrev ReturningEndObstructsChart := p221_l44_counterexample
 
 theorem corollary_10_1_3 (o : IsOpen U) (a : Chart V φ C) (b : C ⊆ frontier U)
@@ -280,7 +284,7 @@ theorem corollary_10_1_3 (o : IsOpen U) (a : Chart V φ C) (b : C ⊆ frontier U
       (agree.eventuallyEq_of_mem (mem_of_superset (o.mem_nhds hx) subset_union_left))
   have D' : DifferentiableAt ℂ J (φ z) := by
     have y : P (φ z) ∈ Y := by rwa [L.1 (ys hz)]
-    exact (h.2.1 _ y.2).comp _ ((E _ y.1).comp _ (H _ (mem_image_of_mem _ (ys hz))))
+    exact (h.2.1 _ y.2).comp (φ z) ((E _ y.1).comp _ (H _ (mem_image_of_mem _ (ys hz))))
   apply D'.congr_of_eventuallyEq
   filter_upwards [N.eventually_mem (mem_image_of_mem _ hz)] with w hw
   exact if_pos hw

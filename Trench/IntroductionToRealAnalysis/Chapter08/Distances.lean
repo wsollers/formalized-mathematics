@@ -136,7 +136,7 @@ theorem exercise_8_1_3_a [MetricSpace X] [Nonempty X] :
   · intro x y
     have h : 0 < 1 + dist x y := by positivity
     simp [squash,h.ne']
-  · intro x y; rw [dist_comm]
+  · intro x y; simp only [dist_comm x y]
   intro x y z
   exact (le_of_not_gt fun h =>
     (dist_triangle x y z).not_gt ((squash_mono (by positivity) dist_nonneg).1 h)).trans
@@ -209,6 +209,6 @@ end Linear
 
 lemma normLaws {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] :
     NormLaws (fun x : V => ‖x‖) :=
-  ⟨norm_nonneg, fun _ => norm_eq_zero, fun r x => by rw [norm_smul,Real.norm_eq_abs], norm_add_le⟩
+  ⟨norm_nonneg, fun _ => norm_eq_zero, fun r x => by simp only [norm_smul, Real.norm_eq_abs], norm_add_le⟩
 
 end Trench.IntroductionToRealAnalysis.Chapter08

@@ -14,7 +14,7 @@ theorem vecLimit {ι : Type*} {F : Filter ι} {g : ι → E n} {x : E n} :
 
 theorem reach {D : Set (E n)} {x : E n} {c : ℝ → E n}
     (t : Tendsto c (𝓝[>] 0) (𝓝 x)) (m : ∀ᶠ s in 𝓝[>] 0, c s ∈ D ∧ c s ≠ x) :
-    (puncture D x).NeBot := (tendsto_nhdsWithin_iff.mpr (s := D \ {x}) ⟨t,m⟩).neBot
+    (puncture D x).NeBot := (show Tendsto c (𝓝[>] 0) (puncture D x) from tendsto_nhdsWithin_iff.mpr ⟨t,m⟩).neBot
 
 theorem regularLimit {f g : E n → ℝ} {x : E n} {D : Set (E n)} {b : ℝ}
     (a : (puncture D x).NeBot) (c : ContinuousAt g x) (hx : g x = b)
@@ -31,7 +31,7 @@ def roof (p : E 2) := 1-p 0^2-2*p 1^2
 theorem example_5_2_9 : Continuous roof := by unfold roof; fun_prop
 
 theorem example_5_2_1 (x : E 2) : definition_5_2_1 univ roof x (roof x) :=
-  regularLimit (full x) example_5_2_9.continuousAt rfl (EqOn.refl ..)
+  regularLimit (full x) example_5_2_9.continuousAt rfl (fun _ _ => rfl)
 
 theorem example_5_2_12 : roof ⁻¹' Ici 0 = {p | p 0 ^ 2+2*p 1 ^ 2 ≤ 1} ∧
     ContinuousOn (fun p => √(roof p)) (roof ⁻¹' Ici 0) := by
@@ -92,7 +92,8 @@ theorem exercise_5_2_9_d : Continuous logWeight := by
 theorem exercise_5_2_9_e : Continuous rootTrace ∧
     (∀ x : E 2, x 1 < x 0 → rootTrace x = sin (x 0-x 1)/√(x 0-x 1)) ∧
     (∀ x : E 2, x 0 ≤ x 1 → rootTrace x = 0) := by
-  refine ⟨((coord 0).sub (coord 1)).sqrt.mul (continuous_sinc.comp ((coord 0).sub (coord 1))),
+  have c : Continuous (fun x : E 2 => x 0 - x 1) := by fun_prop
+  refine ⟨c.sqrt.mul (continuous_sinc.comp c),
     fun x h => ?_,fun x h => by simp [rootTrace,sqrt_eq_zero_of_nonpos (sub_nonpos.mpr h)]⟩
   have p := sub_pos.mpr h
   rw [rootTrace,sinc_of_ne_zero p.ne',eq_div_iff (sqrt_pos.mpr p).ne']
@@ -100,15 +101,15 @@ theorem exercise_5_2_9_e : Continuous rootTrace ∧
 
 theorem normRight [NeZero n] :
     Tendsto (fun x : E n => ‖x‖) (𝓝[≠] 0) (𝓝[>] 0) :=
-  tendsto_nhdsWithin_iff.mpr ⟨by simpa using (continuous_norm.tendsto (0:E n)).mono_left
-    (nhdsWithin_le_nhds (s := {(0:E n)}ᶜ)),self_mem_nhdsWithin.mono fun _ h => norm_pos_iff.mpr h⟩
+  tendsto_nhdsWithin_iff.mpr ⟨by simpa using (continuous_norm.tendsto (0:E n)).mono_left (nhdsWithin_le_nhds (s := {(0:E n)}ᶜ)),(eventually_mem_set.mpr self_mem_nhdsWithin).mono fun _ h => norm_pos_iff.mpr h⟩
 
 theorem exercise_5_2_9_f [NeZero n] : Continuous (flatExp (n := n)) := by
   rw [continuous_iff_continuousAt]
   intro x; by_cases h : x = 0
   · subst x
     rw [← continuousWithinAt_univ,← continuousWithinAt_sdiff_self,← compl_eq_univ_sdiff]
-    simpa [ContinuousWithinAt,flatExp,Function.comp_def] using
+    unfold flatExp
+    simpa [ContinuousWithinAt,Function.comp_def] using
       (tendsto_pow_mul_exp_neg_atTop_nhds_zero 1).comp (tendsto_inv_nhdsGT_zero.comp (normRight (n := n)))
   · unfold flatExp; fun_prop (disch := exact norm_ne_zero_iff.mpr h)
 
@@ -131,6 +132,7 @@ theorem exercise_5_2_1_a : epsDelta univ affine3 !₂[1,2,1] 10 := by
     ⟨ε/8,by positivity,fun y _ _ d => ?_⟩⟩
   have H (i : Fin 3) := abs_lt.mp ((boundCoord _ i).trans_lt d)
   have a := H 0; have b := H 1; have c := H 2
+  change -(ε/8) < y 2 - 1 ∧ y 2 - 1 < ε/8 at c
   norm_num at a b c; unfold affine3; rw [abs_lt]; constructor <;> linarith
 
 theorem offDiag (a : ℝ) (D : Set (E 2)) (h : ∀ x ∈ Ioi a, (!₂[x,a] : E 2) ∈ D) :
@@ -146,26 +148,26 @@ theorem offDiag (a : ℝ) (D : Set (E 2)) (h : ∀ x ∈ Ioi a, (!₂[x,a] : E 2
 
 theorem exercise_5_2_1_b : epsDelta {x : E 2 | x 0 ≠ x 1}
     (fun x => (x 0^3-x 1^3)/(x 0-x 1)) !₂[1,1] 3 :=
-  viaRadius (offDiag 1 _ fun _ h => (show 1 < _ from h).ne') exercise_5_2_9_b.1
+  viaRadius (offDiag 1 _ fun x h => (show 1 < x from h).ne') exercise_5_2_9_b.1
     (by norm_num [cubes]) (fun x h => exercise_5_2_9_b.2 x h)
 
 theorem exercise_5_2_1_c : epsDelta {x | phase x ≠ 0} (fun x => sin (phase x)/phase x)
     !₂[-2,1,-1] 1 := by
-  refine viaRadius ?_ exercise_5_2_9_c.1 (by norm_num [phase]) (fun x h => exercise_5_2_9_c.2 x h)
+  refine viaRadius ?_ exercise_5_2_9_c.1 (by change sinc (-2+4*1+2*(-1)) = 1; norm_num) (fun x h => exercise_5_2_9_c.2 x h)
   apply reach (c := fun t => !₂[-2+t,1,-1])
   · apply vecLimit.mpr; intro i; fin_cases i
-    · simpa using ((continuous_const.add continuous_id).tendsto (0:ℝ) :
+    · simpa [Pi.add_def] using! ((continuous_const.add continuous_id).tendsto (0:ℝ) :
         Tendsto (fun t : ℝ => -2+t) (𝓝 0) (𝓝 (-2+0))).mono_left
           (nhdsWithin_le_nhds (s := Ioi 0))
     all_goals exact tendsto_const_nhds
   · filter_upwards [self_mem_nhdsWithin] with t ht
     have h : 0 < t := ht
-    have e : phase !₂[-2+t,1,-1] ≠ 0 := by norm_num [phase]; linarith
-    exact ⟨e,fun eq => e (by rw [eq]; norm_num [phase])⟩
+    have e : phase !₂[-2+t,1,-1] ≠ 0 := by change -2+t+4*1+2*(-1) ≠ 0; linarith
+    exact ⟨e,fun eq => e (by rw [eq]; change (-2:ℝ)+4*1+2*(-1) = 0; norm_num)⟩
 
 theorem exercise_5_2_1_d : epsDelta {0}ᶜ logWeight 0 0 :=
-  viaRadius (by simp [puncture,sdiff_eq]; infer_instance) exercise_5_2_9_d
-    (by simp [logWeight]) (EqOn.refl ..)
+  viaRadius (by simp [puncture,Set.sdiff_eq]; infer_instance) exercise_5_2_9_d
+    (by simp [logWeight]) (fun _ _ => rfl)
 
 theorem exercise_5_2_1_e : epsDelta {x : E 2 | x 1 < x 0}
     (fun x => sin (x 0-x 1)/√(x 0-x 1)) !₂[2,2] 0 :=
@@ -173,8 +175,8 @@ theorem exercise_5_2_1_e : epsDelta {x : E 2 | x 1 < x 0}
     (by simp [rootTrace]) (fun x h => exercise_5_2_9_e.2.1 x h)
 
 theorem exercise_5_2_1_f [NeZero n] : epsDelta {(0:E n)}ᶜ flatExp 0 0 :=
-  viaRadius (by simp [puncture,sdiff_eq]; infer_instance) exercise_5_2_9_f
-    (by simp [flatExp]) (EqOn.refl ..)
+  viaRadius (by simp [puncture,Set.sdiff_eq]; infer_instance) exercise_5_2_9_f
+    (by simp [flatExp]) (fun _ _ => rfl)
 
 abbrev ContinuousQuadraticRoof := @example_5_2_9 -- 320:14-16
 abbrev QuadraticRoofLimit := @example_5_2_1 -- 313:3-42

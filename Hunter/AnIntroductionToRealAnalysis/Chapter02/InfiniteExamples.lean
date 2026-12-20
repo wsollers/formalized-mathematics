@@ -98,7 +98,7 @@ private lemma reflect_sample (θ : ℝ) :
   have h := sample_tendsto θ
   refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
   · simpa only [neg_zero] using (tendsto_nhdsWithin_iff.mp h).1.neg
-  · exact (tendsto_nhdsWithin_iff.mp h).2.mono fun _ hx => neg_lt_zero.mpr hx
+  · exact (tendsto_nhdsWithin_iff.mp h).2.mono fun _ hx => mem_Iio.mpr (neg_lt_zero.mpr (mem_Ioi.mp hx))
 
 private lemma weighted_reflect (x : ℝ) : weightedWave (-x) = weightedWave x := by
   simp [weightedWave, div_neg, Real.sin_neg]

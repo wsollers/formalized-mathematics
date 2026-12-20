@@ -88,9 +88,9 @@ theorem p031_l61 (z : ℂ) (n : ℕ) :
   induction n with
   | zero => simpa using hasDerivAt_id' z
   | succ n ih =>
-    convert ih.mul (hasDerivAt_id' z) using 1
-    · funext w; simp [pow_succ]
-    · simp [pow_succ]; ring
+    convert! ih.mul (hasDerivAt_id' z) using 1
+    simp [pow_succ]
+    ring
 abbrev PowerByInduction := p031_l61
 
 theorem exercise_2_2_2 (n : ℤ) (z : ℂ) (hz : z ≠ 0 ∨ 0 ≤ n) :
@@ -99,15 +99,19 @@ theorem exercise_2_2_2 (n : ℤ) (z : ℂ) (hz : z ≠ 0 ∨ 0 ≤ n) :
   | ofNat n =>
     cases n with
     | zero => simpa using hasDerivAt_const z (1:ℂ)
-    | succ k => simpa [Int.ofNat_eq_natCast] using p031_l61 z k
+    | succ k =>
+      rw [Int.ofNat_eq_natCast, show ((k.succ : ℕ) : ℤ) - 1 = k by omega, zpow_natCast]
+      simp only [zpow_natCast, Int.cast_natCast]
+      rw [Nat.cast_succ]
+      exact p031_l61 z k
   | negSucc k =>
     have e : z ≠ 0 := hz.resolve_right (by omega)
     have t := (p031_l61 z k).inv (pow_ne_zero _ e)
     rw [show Int.negSucc k = -((k+1:ℕ):ℤ) by omega,
       show -((k+1:ℕ):ℤ)-1 = -((k+2:ℕ):ℤ) by omega]
     simp only [zpow_neg, zpow_natCast]
-    convert t using 1
-    push_cast; rw [pow_succ z (k+1),pow_succ z k]; field_simp; ring
+    convert! t using 1
+    push_cast; rw [pow_succ z (k+1),pow_succ z k]; field_simp
 abbrev SignedPowerByReciprocal := exercise_2_2_2
 
 theorem proposition_2_2_5_i (n : ℤ) :
@@ -126,7 +130,7 @@ theorem proposition_2_2_5_ii (c : ℕ → ℂ) (d : ℕ) (z : ℂ) :
   apply HasDerivAt.add_const
   apply HasDerivAt.fun_sum
   intro n _
-  convert (p031_l61 z n).const_mul (c (n+1)) using 1
+  convert! (p031_l61 z n).const_mul (c (n+1)) using 1
   ring
 abbrev CoefficientDerivative := proposition_2_2_5_ii
 

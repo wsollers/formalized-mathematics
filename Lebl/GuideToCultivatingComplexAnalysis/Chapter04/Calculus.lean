@@ -23,7 +23,7 @@ lemma tailDeriv {b d : ℤ → ℂ → ℂ} {j : ℕ → ℤ}
   have e (N : ℕ) (z) (hz : z ∈ U) : HasDerivAt (sectionSum (modes p b j) N)
       (sectionSum (modes p d j) N z) z := by
     refine HasDerivAt.fun_sum fun n _ => ?_
-    simpa only [modes,Function.comp_def,mul_one] using
+    unfold modes; simpa only [Function.comp_def,mul_one] using!
       (k (j n) z hz).comp z ((hasDerivAt_id' z).sub_const p)
   have h := theorem_3_4_5 o l (fun N z hz => (e N z hz).differentiableAt.differentiableWithinAt)
   refine ⟨(p027_l15 o).mpr h.1,fun K u a => ?_⟩
@@ -36,7 +36,7 @@ theorem proposition_4_4_3_i (hr : 0 ≤ r) (l : fullLimit p (monomials c) f (Ann
   obtain ⟨g,h,a,b,e⟩ := l
   have D (n : ℤ) (z) (hz : z ∈ Ann p r R) :
       HasDerivAt (monomials c n) (derived c n (z-p)) (z-p) := by
-    simpa only [monomials,derived,mul_assoc,mul_left_comm,mul_comm] using
+    unfold monomials derived; simpa only [mul_assoc,mul_left_comm,mul_comm] using!
       (hasDerivAt_zpow n (z-p) (.inl (annAvoid hr hz))).const_mul (c n)
   obtain ⟨d,u⟩ := tailDeriv (openAnn p r R) a D
   obtain ⟨k,v⟩ := tailDeriv (openAnn p r R) b D
@@ -69,8 +69,8 @@ lemma integratedBound {K : Set ℂ} {j : ℕ → ℤ} (k : IsCompact K) (pK : p 
     simp only [modes,integrated,t,div_zero,zero_mul,norm_zero]
     exact mul_nonneg ((norm_nonneg _).trans e) ((norm_nonneg _).trans (h _ hz))
   have l : 1 ≤ ‖(j n:ℂ)+1‖ := by
-    rw [← Int.cast_one,← Int.cast_add,Complex.norm_intCast]
-    exact_mod_cast (show 1 ≤ |j n+1| by omega)
+    rw [show (j n:ℂ)+1=↑(j n+1) by push_cast; rfl,Complex.norm_intCast]
+    exact_mod_cast (show 1 ≤ |j n+1| by rw [le_abs]; omega)
   have nz := sub_ne_zero.mpr (ne_of_mem_of_not_mem hz pK)
   have T : (z-p)^(j n+1) = (z-p)^(j n) * (z-p) := by
     rw [zpow_add₀ nz,zpow_one]
@@ -86,8 +86,8 @@ theorem proposition_4_4_3_ii (hr : 0 ≤ r) (l : fullLimit p (monomials c) f (An
   have D (n : ℤ) (z) (hz : z ∈ Ann p r R) :
       HasDerivAt (integrated c n) (monomials c n (z-p)) (z-p) := by
     by_cases e : n = -1
-    · simp [integrated,monomials,e,zero,hasDerivAt_const]
-    · simpa only [integrated,monomials,div_eq_mul_inv,mul_assoc,mul_comm,mul_left_comm] using
+    · unfold integrated; simp [monomials,e,zero]; exact hasDerivAt_const _ _
+    · unfold integrated monomials; simpa only [div_eq_mul_inv,mul_assoc,mul_comm,mul_left_comm] using!
         (p091_l07 n e (.inl (annAvoid hr hz))).const_mul (c n)
   let u := series (modes p (integrated c) Nat.cast)
   let v := series (modes p (integrated c) (fun n => -(n:ℤ)-1))
@@ -95,7 +95,7 @@ theorem proposition_4_4_3_ii (hr : 0 ≤ r) (l : fullLimit p (monomials c) f (An
     intro K h k
     apply Dominated.uniform
     apply integratedBound k (fun j => annAvoid hr (h j) (sub_self _))
-    simpa only [modes,monomials,posPart,zpow_natCast] using (N K h k).1
+    unfold modes monomials; have q := (N K h k).1; unfold posPart at q; simpa only [zpow_natCast] using q
   have b : CompactLimit (sectionSum (modes p (integrated c) (fun n => -(n:ℤ)-1))) v
       (Ann p r R) := by
     intro K h k
@@ -118,8 +118,8 @@ theorem proposition_4_4_3_ii (hr : 0 ≤ r) (l : fullLimit p (monomials c) f (An
 abbrev IntegrateResidueFreeTails := @proposition_4_4_3_ii
 
 abbrev exercise_4_4_1_i := @proposition_4_4_3_i
-abbrev LaurentDerivativeExercise := exercise_4_4_1_i
+abbrev LaurentDerivativeExercise := @exercise_4_4_1_i
 abbrev exercise_4_4_1_ii := @proposition_4_4_3_ii
-abbrev LaurentPrimitiveExercise := exercise_4_4_1_ii
+abbrev LaurentPrimitiveExercise := @exercise_4_4_1_ii
 
 end Lebl.GuideToCultivatingComplexAnalysis.Chapter04

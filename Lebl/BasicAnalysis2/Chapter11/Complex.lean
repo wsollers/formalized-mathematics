@@ -20,7 +20,7 @@ theorem p139_l18 (x y s t : ℝ) :
     (0 : ℂ) = ⟨0,0⟩ ∧ (1 : ℂ) = ⟨1,0⟩ ∧ I = ⟨0,1⟩ ∧
     (x : ℂ) = ⟨x,0⟩ ∧ (x : ℂ) + I*y = ⟨x,y⟩ := by
   refine ⟨rfl,rfl,rfl,rfl,rfl,rfl,?_⟩
-  ext <;> simp
+  apply Complex.ext <;> simp
 abbrev ArithmeticInCoordinates := p139_l18 -- 139:17-24 The two operations, identities, coordinate axes and rectangular notation.
 
 theorem p139_l25 : I^2 = -1 ∧ I^2 + 1 = 0 := by simp
@@ -50,7 +50,7 @@ theorem p140_l32 (z w : ℂ) : ‖z+w‖ ≤ ‖z‖+‖w‖ ∧ |‖z‖-‖w�
 abbrev TriangleBounds := p140_l32 -- 140:31-40 Both triangle inequalities for modulus.
 
 theorem p140_l41 (z : ℂ) : ‖z‖^2 = z.re^2+z.im^2 ∧ z*conj z = (‖z‖ : ℂ)^2 :=
-  ⟨by simp [Complex.sq_norm,normSq_apply,sq],mul_conj' z⟩
+  ⟨by rw [Complex.sq_norm,normSq_apply]; ring,mul_conj' z⟩
 abbrev SquaredModulus := p140_l41 -- 140:41-42 Product with the conjugate computes the squared length.
 
 theorem remark_11_1_2 (o : LinearOrder ℂ) : ¬ IsStrictOrderedRing ℂ := by
@@ -164,7 +164,7 @@ theorem p142_l53 {a b : ℝ} {f : ℝ → ℂ} (h : CRI f a b) :
     intervalIntegral.integral_const_mul,intervalIntegral.integral_ofReal,intervalIntegral.integral_ofReal]
   unfold CArea p142_l42
   rw [p185_l60 h.1 u,p185_l60 h.2 v]
-  ext <;> simp
+  apply Complex.ext <;> simp
 abbrev ProperComplexIntegral := @p142_l53 -- 142:39-54 The one-axis Darboux criterion supplies interval integrability and agreement with the component definition.
 
 theorem continuousArea {a b : ℝ} (e : a ≤ b) {f : ℝ → ℂ} (c : ContinuousOn f (Icc a b)) :
@@ -180,7 +180,7 @@ theorem p142_l55 {f : ℝ → ℂ} {s : Set ℝ} {x : ℝ} {d : ℂ} :
   · exact fun h => ⟨reCLM.hasFDerivAt.comp_hasDerivWithinAt x h,
       imCLM.hasFDerivAt.comp_hasDerivWithinAt x h⟩
   rintro ⟨r,i⟩
-  simpa only [re_add_im] using r.ofReal_comp.add (i.ofReal_comp.mul_const I)
+  simpa only [re_add_im,Pi.add_def] using! r.ofReal_comp.add (i.ofReal_comp.mul_const I)
 abbrev DerivativeByComponents := @p142_l55 -- 142:55-59 Both real derivatives characterize the complex velocity, including relative endpoints.
 
 theorem p142_l60 {f : ℝ → ℂ} {x : ℝ} {d : ℂ} (h : HasDerivAt f d x) (t : ℝ) :
@@ -218,9 +218,9 @@ theorem exercise_11_1_6_b : Function.Injective Multiplier ∧
     simp [Multiplier,p143_l05,Matrix.mul_apply,Fin.sum_univ_two] <;> ring
 abbrev FaithfulMatrixProduct := exercise_11_1_6_b -- 143:12-14 Multiplication passes through the injective representation.
 
-theorem exercise_11_1_6_c (z λ₀ : ℂ) :
-    (((Multiplier z).map Complex.ofReal - λ₀ • 1).det = 0) ↔ λ₀ = z ∨ λ₀ = conj z := by
-  have eq : ((Multiplier z).map Complex.ofReal - λ₀ • 1).det = (λ₀-z)*(λ₀-conj z) := by
+theorem exercise_11_1_6_c (z mu : ℂ) :
+    (((Multiplier z).map Complex.ofReal - mu • 1).det = 0) ↔ mu = z ∨ mu = conj z := by
+  have eq : ((Multiplier z).map Complex.ofReal - mu • 1).det = (mu-z)*(mu-conj z) := by
     simp [Matrix.det_fin_two,Multiplier,p143_l05]
     apply Complex.ext <;> simp <;> ring
   rw [eq,mul_eq_zero,sub_eq_zero,sub_eq_zero]
@@ -236,9 +236,9 @@ abbrev BoundedComplexSubsequence := @exercise_11_1_7 -- 143:23-27 Extract a conv
 private def wave (t : ℝ) := exp ((2*π*t : ℝ)*I)
 private def speed (t : ℝ) := wave t * ((2*π : ℝ)*I)
 private theorem waveVelocity (t : ℝ) : HasDerivAt wave (speed t) t := by
-  simpa [wave,speed] using (((hasDerivAt_id' t).const_mul (2*π)).ofReal_comp.mul_const I).cexp
+  unfold wave; simpa [speed,wave] using! (((hasDerivAt_id' t).const_mul (2*π)).ofReal_comp.mul_const I).cexp
 private theorem moving (t : ℝ) : speed t ≠ 0 := by
-  unfold speed wave; exact mul_ne_zero (exp_ne_zero _) (mul_ne_zero (by positivity) I_ne_zero)
+  unfold speed wave; exact mul_ne_zero (exp_ne_zero _) (mul_ne_zero (by norm_cast; positivity) I_ne_zero)
 
 theorem exercise_11_1_8_a : ∃ f d : ℝ → ℂ, f 0 = 0 ∧ f 1 = 0 ∧
     ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt f (d t) t ∧ d t ≠ 0 := by

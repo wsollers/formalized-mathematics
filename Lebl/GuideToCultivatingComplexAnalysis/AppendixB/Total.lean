@@ -119,7 +119,7 @@ abbrev RestrictToCoordinateLines := @p285_l87
 theorem p285_l121 {α : Type*} {l : Filter α} {m : ℕ} {f : α → E m} {v : E m} :
     Tendsto f l (𝓝 v) ↔ ∀ i, Tendsto (fun x => f x i) l (𝓝 (v i)) := by
   refine ⟨fun t i => ((coord i).continuous.tendsto _).comp t,fun t => ?_⟩
-  exact (PiLp.continuous_toLp.tendsto (fun i => v i)).comp (tendsto_pi_nhds.mpr t)
+  exact ((PiLp.continuous_toLp 2 _).tendsto (fun i => v i)).comp (tendsto_pi_nhds.mpr t)
 abbrev LimitsByComponents := @p285_l121
 
 theorem p285_l134 : (∀ i, ∃ a, HasPartial ratio a 0 i) ∧ ¬DifferentiableAt ℝ ratio 0 :=

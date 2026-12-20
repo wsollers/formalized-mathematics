@@ -16,7 +16,7 @@ theorem ridge {A : E n →L[ℝ] ℝ} {F : ℕ → ℝ → ℝ} (o : IsOpen U)
   | zero =>
     refine ⟨?_,fun v => by simp [definition_5_4_7,h _ hx]⟩
     exact (((d j x hx).differentiableAt.comp x A.differentiableAt).const_mul c).congr_of_eventuallyEq
-      ((o.mem_nhds hx).mono h)
+      ((eventually_mem_set.mpr (o.mem_nhds hx)).mono h)
   | succ k ih =>
     have b (i : Fin n) (z) (hz : z ∈ U) :
         slice f i z = (c*A (axis i))*F (j+1) (A z) := by
@@ -24,11 +24,11 @@ theorem ridge {A : E n →L[ℝ] ℝ} {F : ℕ → ℝ → ℝ} (o : IsOpen U)
       have q : HasLineDerivAt ℝ (fun y => c*F j (A y)) ((c*A (axis i))*F (j+1) (A z)) z
           (axis i) := by
         unfold HasLineDerivAt at *
-        convert w.const_mul c using 1 <;> simp <;> ring
-      exact (q.congr_of_eventuallyEq ((o.mem_nhds hz).mono h)).lineDeriv
+        convert! w.const_mul c using 1 <;> simp <;> ring
+      exact (q.congr_of_eventuallyEq ((eventually_mem_set.mpr (o.mem_nhds hz)).mono h)).lineDeriv
     have a (i) := ih _ _ (b i)
     refine ⟨⟨(((d j x hx).differentiableAt.comp x A.differentiableAt).const_mul c).congr_of_eventuallyEq
-      ((o.mem_nhds hx).mono h),fun i => (a i).1⟩,fun v => ?_⟩
+      ((eventually_mem_set.mpr (o.mem_nhds hx)).mono h),fun i => (a i).1⟩,fun v => ?_⟩
     have r : A v = ∑ i, A (axis i)*v i := by
       simpa [A.hasFDerivAt.fderiv,show ∀ i, part A x i = A (axis i) from fun i =>
         (A.hasFDerivAt.hasLineDerivAt (x := x) (axis i)).lineDeriv] using expand
@@ -43,9 +43,9 @@ theorem recipD (j : ℕ) (t : ℝ) (e : 1+t ≠ 0) :
     HasDerivAt (recipTower j) (recipTower (j+1) t) t := by
   have q := (hasDerivAt_const t ((-1:ℝ)^j*j.factorial)).div
     (((hasDerivAt_id' t).const_add 1).pow (j+1)) (pow_ne_zero _ e)
-  convert q using 1
+  convert! q using 1
   simp only [recipTower,Nat.factorial_succ,Nat.cast_mul,Nat.cast_add,Nat.cast_one,
-    Nat.add_sub_cancel,pow_succ]
+    Nat.add_sub_cancel,pow_succ,Pi.pow_def,Pi.mul_def]
   field_simp; ring
 
 theorem example_5_4_6 (a b : ℝ) (x : E 2) (e : 1+a*x 0+b*x 1 ≠ 0) (k : ℕ) :
@@ -81,12 +81,13 @@ theorem example_5_4_8 (a b : ℝ) (x : E 2) (e : 0 < 1+a*x 0+b*x 1) (k : ℕ) :
     exact ne_of_gt (by nlinarith [h.1,h.2,mul_nonneg h.1 w.le])
   let F := fun j t => recipTower j (t*s)*s^j
   have d (j) (t) (ht : t ∈ Icc (0:ℝ) 1) : HasDerivAt (F j) (F (j+1) t) t := by
-    convert ((recipD j _ (p t ht)).comp t ((hasDerivAt_id' t).mul_const s)).mul_const
+    convert! ((recipD j _ (p t ht)).comp t ((hasDerivAt_id' t).mul_const s)).mul_const
       (s^j) using 1 <;> simp [F,Function.comp_def,pow_succ] <;> ring
   obtain ⟨t,ht,h⟩ := endpointJet (k := k) (F := F) (fun j _ => d j)
   have r (j : ℕ) (u : ℝ) : F j u/(j.factorial:ℝ) = (-s)^j/(1+u*s)^(j+1) := by
     have jp : (j.factorial:ℝ) ≠ 0 := by positivity
-    rw [show -s = (-1)*s by ring,mul_pow,F,recipTower]
+    unfold F recipTower
+    rw [show -s = (-1)*s by ring,mul_pow]
     rw [div_mul_eq_mul_div,div_right_comm,mul_right_comm,mul_div_cancel_right₀ _ jp]
   refine ⟨t,ht,?_⟩
   simp_rw [r] at h; simpa [F,recipTower] using h
@@ -133,7 +134,7 @@ theorem p369_l56 (a : Fin n → ℝ) (x v : E n) (k : ℕ) :
   obtain ⟨_,p,b⟩ := exercise_5_4_24 a v k
   rw [← p,b,(example_5_4_7 a 0 k).2,(example_5_4_7 a x k).2]
   constructor
-  · simp [waveExp,map_add,neg_add,Real.exp_add]
+  · simp [waveExp,map_add,neg_add,Real.exp_add,mul_add,Finset.sum_add_distrib,mul_comm]
   · rw [show waveExp a 0 = 1 by simp [waveExp],one_mul,mul_div_assoc]
 
 theorem exercise_5_4_25 (x : E 2) (k : ℕ) :
@@ -148,7 +149,7 @@ theorem exercise_5_4_25 (x : E 2) (k : ℕ) :
     funext z
     apply HasLineDerivAt.lineDeriv
     unfold HasLineDerivAt
-    convert ((ray z (axis i) 0).add (ray z (axis i) 1)).exp using 1
+    convert! ((ray z (axis i) 0).add (ray z (axis i) 1)).exp using 1
     fin_cases i <;> simp [f,axis,EuclideanSpace.single_apply]
   have r (l) : IteratedPartial f l = f := by
     induction l with
@@ -157,7 +158,7 @@ theorem exercise_5_4_25 (x : E 2) (k : ℕ) :
   have b : definition_5_4_7 k f 0 x = (x 0+x 1)^k := by
     induction k with
     | zero => simp [definition_5_4_7,f]
-    | succ k ih => simp only [definition_5_4_7,slice,a,ih,Fin.sum_univ_succ]; simp; ring
+    | succ k ih => simp only [definition_5_4_7,show ∀ i, slice f i = f from a,ih,Fin.sum_univ_succ]; simp; ring
   refine ⟨expSum _,fun l => by rw [r]; simp [f],?_⟩
   rw [b,add_pow]; apply Finset.sum_congr rfl; intro i _
   rw [r]; simp [f]; ring

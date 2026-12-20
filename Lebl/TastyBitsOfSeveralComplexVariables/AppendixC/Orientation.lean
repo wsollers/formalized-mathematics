@@ -44,7 +44,7 @@ lemma edge_model (s : Model (k+1)) {y : R (k+1)} (hy : y ∈ s.region)
     constructor
     · rintro ⟨hx,hn⟩
       exact hx.eq_or_lt.resolve_right fun h => hn (mem_of_superset
-        ((isOpen_lt (continuous_apply 0) continuous_const).mem_nhds h) (fun _ e => le_of_lt e))
+        ((isOpen_lt (continuous_apply 0) continuous_const).mem_nhds h) (fun z e => show z 0 ≤ 0 from le_of_lt e))
     intro hx
     refine ⟨hx.le,fun h => ?_⟩
     let f : ℝ → R 1 := fun t i => x i + t
@@ -68,7 +68,7 @@ def p218_l04 (c : Patch M (k+1)) {y : R (k+1)} (hy : y ∈ source c)
   have edge := fun x => edge_chart c hy he (x := x)
   have lift (x : R k) (hx : plane k x ∈ c.V) :
       plane k x ∈ source c ∧ source c ∉ 𝓝 (plane k x) :=
-    (edge _).mpr ⟨hx,Fin.insertNth_apply_same _ _ _⟩
+    (edge _).mpr ⟨hx,Fin.insertNth_apply_same (α := fun _ => ℝ) (Fin.last k) (0 : ℝ) x⟩
   have down (p) (hp : p ∈ Boundary M (k+1) ∩ c.W) :
       c.back p ∈ c.V ∩ Wall k := by
     have h : p ∈ M ∩ c.W := ⟨hp.1.1,hp.2⟩
@@ -164,7 +164,7 @@ theorem p218_l29 (f : ℝ → ℝ) (c : ContinuousOn f (Ici 0))
     (d : ∀ x ∈ Ioi 0, 0 < deriv f x) : ¬ SurjOn f (Ici 0) (Iic 0) := by
   have h := strictMonoOn_of_deriv_pos (convex_Ici (0 : ℝ)) c (by simpa using d)
   intro s
-  obtain ⟨t,ht,he⟩ := s (show min 0 (f 0 - 1) ∈ Iic (0 : ℝ) from min_le_left _ _)
+  obtain ⟨t,ht,he⟩ := s (show min 0 (f 0 - 1) ∈ Iic (0 : ℝ) from min_le_left (0 : ℝ) (f 0 - 1))
   have := h.monotoneOn (mem_Ici.mpr le_rfl) ht ht
   linarith [min_le_right (0 : ℝ) (f 0 - 1)]
 abbrev OrientedRayObstruction := p218_l29
@@ -172,8 +172,8 @@ abbrev OrientedRayObstruction := p218_l29
 theorem p218_l30 :
     BijOn (fun x : R 2 => -x) (Upper 1) {x | x (Fin.last 1) ≤ 0} ∧
     (0 : ℝ) < Matrix.det (-(1 : Matrix (Fin 2) (Fin 2) ℝ)) := by
-  refine ⟨⟨fun _ h => neg_nonpos.mpr h,neg_injective.injOn,?_⟩, by simp [Matrix.det_neg]⟩
-  exact fun x h => ⟨-x,neg_nonneg.mpr h,neg_neg x⟩
+  refine ⟨⟨fun x h => show -(x (Fin.last 1)) ≤ 0 from neg_nonpos.mpr h,neg_injective.injOn,?_⟩, by simp [Matrix.det_neg]⟩
+  exact fun x h => ⟨-x,show 0 ≤ -(x (Fin.last 1)) from neg_nonneg.mpr h,neg_neg x⟩
 abbrev PlaneHalfTurn := p218_l30
 
 -- Along the core of the rectangle with (0,t) glued to (1,-t), a positive

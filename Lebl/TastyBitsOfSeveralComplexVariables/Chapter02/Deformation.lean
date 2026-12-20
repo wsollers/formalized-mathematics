@@ -60,7 +60,7 @@ theorem p093_l27 (o : IsOpen U) (d : discProperty U) : deformation U := by
       intro t ht
       refine ⟨closure_minimal inter_subset_left isClosed_Icc ht,fun z hz => ?_⟩
       have l : ContinuousAt (fun t => P t z) t :=
-        (c t z hz).comp (x := t) (continuousAt_id.prodMk continuousAt_const)
+        (c t z hz).comp (x := t) (f := fun t => (t,z)) (continuousAt_id.prodMk continuousAt_const)
       haveI : (𝓝[J ∩ A] t).NeBot := mem_closure_iff_clusterPt.mp ht
       have j := mem_closure_of_tendsto (l.continuousWithinAt (s := J ∩ A))
         (eventually_mem_nhdsWithin.mono fun w hw => sub w hw hz)
@@ -107,7 +107,7 @@ private lemma collar {W : Set (H n)} (o : IsOpen W) (p : W ≠ univ) {x : H n} (
   have e : infDist x (frontier W) = infDist x Wᶜ := by
     apply le_antisymm
     · rw [l]; exact infDist_le_dist_of_mem hq
-    · exact infDist_le_infDist_of_subset (fun y hy hy' => hy.2 (o.interior_eq ▸ hy')) ⟨q,hq⟩
+    · exact infDist_le_infDist_of_subset (fun y hy hy' => hy.2 (show y ∈ interior W by rwa [o.interior_eq])) ⟨q,hq⟩
   rw [e]
   exact ⟨(o.isClosed_compl.notMem_iff_infDist_pos (nonempty_compl.mpr p)).mp
     (notMem_compl_iff.mpr hx),ball_infDist_compl_subset⟩
@@ -133,7 +133,7 @@ private lemma distance_from_deformation (d : Chapter00.p006_l08 U) (p : U ≠ un
   rw [thickening_closedBall hd hr.le] at fit
   obtain ⟨F,dF,e⟩ := (hg.mono fit).exists_analyticOnNhd_ball_re_eq
   have ext : closedBall c r ⊆ ball c (δ+r) := closedBall_subset_ball (lt_add_of_pos_left _ hd)
-  have near := s (ball_subset_closedBall hz)
+  have near : L z ∈ euclideanDomain U := s (ball_subset_closedBall hz)
   apply EReal.coe_le_coe
   change -Real.log (ρ (L z)) ≤ g z
   rw [neg_le,Real.le_log_iff_exp_le (collar o proper near).1]
@@ -146,7 +146,7 @@ private lemma distance_from_deformation (d : Chapter00.p006_l08 U) (p : U ≠ un
   let v := Complex.exp (F z) • (y - L z)
   have nv : ‖v‖ < 1 := by
     rw [show v = Complex.exp (F z) • (y - L z) by rfl,norm_smul,Complex.norm_exp,
-      e (ext (ball_subset_closedBall hz)),← dist_eq_norm,dist_comm]
+      show (F z).re = g z from e (ext (ball_subset_closedBall hz)),← dist_eq_norm,dist_comm]
     exact (mul_lt_mul_of_pos_left bad (Real.exp_pos _)).trans_eq
       (by rw [← Real.exp_add,add_neg_cancel,Real.exp_zero])
   let A (w : ℂ) := c + (r:ℂ)*w
@@ -163,23 +163,28 @@ private lemma distance_from_deformation (d : Chapter00.p006_l08 U) (p : U ≠ un
     (dF _ (ext (closed hw))).differentiableAt.comp w (by unfold A; fun_prop)
   have cp (t) (w) (hw : w ∈ closure D) : ContinuousAt (Function.uncurry P) (t,w) := by
     have k : ContinuousAt (fun z : ℝ × ℂ => F (A z.2)) (t,w) :=
-      (reg w hw).continuousAt.comp continuousAt_snd
+      (reg w hw).continuousAt.comp (x := (t,w)) (g := F ∘ A) (f := Prod.snd) continuousAt_snd
     unfold Function.uncurry P L line
     have ca : Continuous A := by unfold A; fun_prop
-    fun_prop
+    apply (euclid n).symm.continuous.continuousAt.comp (x := (t,w))
+      (f := fun z : ℝ × ℂ => a + A z.2 • b + (z.1:ℂ) • Complex.exp (-F (A z.2)) • v)
+    exact (continuousAt_const.add ((ca.comp continuous_snd).continuousAt.smul continuousAt_const)).add
+      ((Complex.continuous_ofReal.comp continuous_fst).continuousAt.smul (k.neg.cexp.smul continuousAt_const))
   have dp (t) : DifferentiableOn ℂ (P t) D := by
     intro w hw
     have k : DifferentiableAt ℂ (fun z => F (A z)) w := reg w (subset_closure hw)
     have da : Differentiable ℂ A := by unfold A; fun_prop
     apply DifferentiableAt.differentiableWithinAt
-    unfold P L line; fun_prop
+    unfold P L line
+    apply (euclid n).symm.differentiableAt.comp w (f := fun w => a + A w • b + (t:ℂ) • Complex.exp (-F (A w)) • v)
+    exact (differentiableAt_const _ |>.add ((da w).smul_const b)).add ((differentiableAt_const (t:ℂ)).smul (k.neg.cexp.smul_const v))
   have init : MapsTo (P 0) (closure D) U := by
     intro w hw
     simpa [P] using (show (euclid n).symm (L (A w)) ∈ U from s (closed hw))
   have rim (t) (ht : t ∈ J) : MapsTo (P t) (frontier D) U := by
     intro w hw
     have bnd : A w ∈ sphere c r := by
-      rw [mem_sphere,distA,show ‖w‖ = 1 from Chapter00.p009_l21.2 ▸ hw,mul_one]
+      rw [mem_sphere,distA,show ‖w‖ = 1 by rwa [Chapter00.p009_l21.2] at hw,mul_one]
     have u := s (sphere_subset_closedBall bnd)
     have l : Real.exp (-g (A w)) ≤ ρ (L (A w)) :=
       (Real.le_log_iff_exp_le (collar o proper u).1).mp
@@ -187,7 +192,7 @@ private lemma distance_from_deformation (d : Chapter00.p006_l08 U) (p : U ≠ un
     change L (A w) + (t : ℂ) • Complex.exp (-F (A w)) • v ∈ W
     apply (collar o proper u).2
     rw [mem_ball,dist_eq_norm,add_sub_cancel_left,norm_smul,norm_smul,Complex.norm_exp,
-      Complex.neg_re,e (ext (sphere_subset_closedBall bnd)),Complex.norm_real,
+      Complex.neg_re,show (F (A w)).re = g (A w) from e (ext (sphere_subset_closedBall bnd)),Complex.norm_real,
       Real.norm_of_nonneg ht.1]
     exact (mul_le_of_le_one_left (by positivity) ht.2).trans_lt
       ((mul_lt_of_lt_one_right (Real.exp_pos _) nv).trans_le l)

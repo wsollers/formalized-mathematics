@@ -85,7 +85,7 @@ lemma support_psh {u : E → ℝ} (o : IsOpen U) (c : ContinuousOn u U)
 theorem p086_l63 (o : IsOpen U) (hf : p084_l03 U f) (a : ℝ) :
     p084_l03 U (fun x => f x ⊔ (a : EReal)) :=
   hf.sup (support_psh o continuousOn_const
-    (fun _ _ => ⟨fun _ => ↑a,differentiableOn_const,rfl,fun _ _ => le_rfl⟩))
+    (fun _ _ => ⟨fun _ => ↑a,differentiableOn_const _,rfl,fun _ _ => le_rfl⟩))
 abbrev LowerTruncation := @p086_l63
 
 def logValue (z : ℂ) : EReal := if z = 0 then ⊥ else ↑(Real.log ‖z‖)
@@ -115,7 +115,7 @@ lemma log_modulus_psh {F : E → ℂ} (o : IsOpen U) (d : DifferentiableOn ℂ F
   intro x hx hn
   have ne : H x ≠ 0 := fun e => hn (show logValue (H x) = ⊥ by simp [logValue,e])
   have wo : IsOpen {z ∈ W | H z ≠ 0} := by
-    simpa only [mem_compl_iff,mem_singleton_iff] using
+    simpa only [mem_compl_iff,mem_singleton_iff] using!
       dh.continuousOn.isOpen_inter_preimage w (isClosed_singleton (x := (0:ℂ))).isOpen_compl
   refine ⟨_,wo,⟨hx,ne⟩,sep_subset _ _,?_⟩
   have k := Chapter00.p010_l17 w dh
@@ -136,8 +136,8 @@ theorem exercise_2_4_23_a {n : ℕ} {U : Set (Space n)} {F : Space n → ℂ} (o
   refine ⟨⟨?_,fun a b => ?_⟩,log_modulus_psh o d⟩
   · intro x hx
     have da : ContDiffAt ℝ 2 F x :=
-      ((proposition_1_1_3 o (of_joint o d)).1.contDiffAt (o.mem_nhds hx.1)).of_le (by simp)
-    exact ((da.norm hx.2).log (norm_ne_zero_iff.mpr hx.2)).contDiffWithinAt
+      ((proposition_1_1_3 o (of_joint o d)).1.contDiffAt (o.mem_nhds hx.1)).of_le (WithTop.coe_le_coe.mpr le_top)
+    exact ((da.norm ℂ hx.2).log (norm_ne_zero_iff.mpr hx.2)).contDiffWithinAt
   · exact Chapter00.p010_l17 (o.preimage (line_diff a b).continuous)
       (d.comp (line_diff a b).differentiableOn (fun _ hz => hz))
 abbrev LogModulusPotential := @exercise_2_4_23_a
@@ -169,7 +169,7 @@ theorem exercise_2_4_23_b {F : E → ℂ} (o : IsOpen U) (d : DifferentiableOn �
   have bd (y) (hy : y ∈ sphere x r) : logValue (f y) ≤ h y := by
     by_cases n : f y = 0
     · simp [logValue,n]
-    rw [logValue,if_neg n,EReal.coe_le_coe_iff,h,← sub_le_iff_le_add',le_inv_mul_iff₀ e]
+    unfold h; rw [logValue,if_neg n,EReal.coe_le_coe_iff,← sub_le_iff_le_add',le_inv_mul_iff₀ e]
     have t := Real.log_le_sub_one_of_pos
       (div_pos (Real.rpow_pos_of_pos (norm_pos_iff.mpr n) η) hA)
     unfold A at t
@@ -179,7 +179,7 @@ theorem exercise_2_4_23_b {F : E → ℂ} (o : IsOpen U) (d : DifferentiableOn �
     exact t.trans (sub_le_sub (mul_le_mul_of_nonneg_left (m y hy) (inv_pos.mpr hA).le) le_rfl)
   have t : logValue (f z) ≤ h z :=
     ((log_modulus_psh o d).2.2 a b).2.2 x r hr s h ch hh bd z hz
-  rw [logValue,if_neg nz,EReal.coe_le_coe_iff,h] at t
+  unfold h at t; rw [logValue,if_neg nz,EReal.coe_le_coe_iff] at t
   have q : 0 ≤ η⁻¹ * (A⁻¹ * g z - 1) := by linarith
   have b := sub_nonneg.mp (nonneg_of_mul_nonneg_right q (inv_pos.mpr e))
   simpa using (le_inv_mul_iff₀ hA).mp b
@@ -209,7 +209,7 @@ theorem exercise_2_4_7 :
           differentiableOn_id
         have l := sh.2.2 0 1
         simp [line,Function.comp_def] at l
-        exact l.mono sdiff_subset
+        exact l.mono (fun y hy => by simpa [line] using hy.1)
       exact ⟨V,isOpen_ball.sdiff isClosed_singleton,⟨hz,nz⟩,sdiff_subset,
         translate hlog (hu.const_smul (c := t))⟩
     · rw [frontier_ball _ one_ne_zero]
@@ -218,9 +218,10 @@ theorem exercise_2_4_7 :
       simp [f,logValue,b z hz,a,norm_ne_zero_iff.mp (a.trans_ne one_ne_zero)]
   have nx : x ≠ 0 := ne
   have q : t * u x = 1 - Real.log ‖x‖ := div_mul_cancel₀ _ hp.ne'
-  rw [f,logValue,if_neg nx,q,← EReal.coe_add,
+  unfold f at h; rw [logValue,if_neg nx,q,← EReal.coe_add,
     show Real.log ‖x‖ + (1 - Real.log ‖x‖) = 1 by ring] at h
   norm_num at h
+  exact not_le_of_gt zero_lt_one h
 abbrev PuncturedDirichletFailure := exercise_2_4_7
 
 section Smoothing
@@ -234,7 +235,7 @@ def p086_l11 [FiniteDimensional ℂ G] (C ε : ℝ) (x : G) :=
 abbrev ScaledBump := @p086_l11
 
 theorem exercise_2_4_25 (C : ℝ) : ContDiff ℝ ∞ (p086_l04 (G := G) C) :=
-  contDiff_const.mul (expNegInvGlue.contDiff.comp (contDiff_const.sub contDiff_norm_sq))
+  contDiff_const.mul (expNegInvGlue.contDiff.comp (contDiff_const.sub (contDiff_norm_sq ℂ)))
 abbrev SmoothBump := @exercise_2_4_25
 
 theorem p086_l14 [FiniteDimensional ℂ G] {C ε : ℝ} (c : 0 < C) (e : 0 < ε) :
@@ -247,6 +248,7 @@ theorem p086_l14 [FiniteDimensional ℂ G] {C ε : ℝ} (c : 0 < C) (e : 0 < ε)
     have q : ‖ε⁻¹ • x‖^2 < 1 ↔ ‖x‖ < ε := by
       rw [sq_lt_one_iff_abs_lt_one,abs_norm,norm_smul,Real.norm_eq_abs,
         abs_of_pos (inv_pos.mpr e),inv_mul_lt_iff₀ e,mul_one]
+    simp only [sq_lt_one_iff_abs_lt_one,abs_norm] at q
     simp [Function.mem_support,p086_l11,p086_l04,e.ne',c.ne',sub_nonpos,q]
   refine ⟨contDiff_const.mul ((exercise_2_4_25 C).comp (by fun_prop)),fun x =>
     mul_nonneg (by positivity) (mul_nonneg c.le (expNegInvGlue.nonneg _)),s,?_⟩

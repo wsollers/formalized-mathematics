@@ -14,7 +14,7 @@ theorem p115_l40 (u : Set (X ι)) {m : ℝ} (h : 0 < m) :
     ext x
     simp only [mem_inter_iff,mem_closedBall,dist_zero_right,mem_iInter,mem_compl_iff,mem_setOf]
     refine ⟨And.right,fun k => ⟨?_,k⟩⟩
-    intro z
+    by_contra z
     exact (one_div_pos.mpr h).not_ge (by simpa using k.2 x z)
   rw [e]
   exact (isCompact_closedBall _ _).inter_right
@@ -58,7 +58,7 @@ theorem exercise_10_3_8 (a b : X ι) (k : a ≤ b) {ε : ℝ} (h : 0 < ε) :
   let B := fun t : ℝ => ∏ i, ((b i-a i+t)*(1+2*t))
   have z : B 0 < BoxVolume a b + ε := by simpa [B,BoxVolume,p091_l17]
   have c : Continuous B := by unfold B; fun_prop
-  obtain ⟨t,d,w⟩ := (self_mem_nhdsWithin.inter
+  obtain ⟨t,d,w⟩ := ((eventually_mem_set.mpr self_mem_nhdsWithin).and
     ((c.continuousWithinAt (x := 0) (s := Ioi 0)).eventually (gt_mem_nhds z))).exists
   change 0 < t at d
   let n := fun i => ⌊(b i-a i)/t⌋₊ + 1

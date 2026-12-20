@@ -159,7 +159,7 @@ theorem p059_l22 {x : ℝ} (hx : x ≠ 0) :
     field_simp
     <;> ring
   refine ⟨⟨ξ, hξ hx, h⟩, ?_⟩
-  rw [h, abs_div, abs_mul, abs_neg, abs_of_nonneg (sq_nonneg _), abs_of_pos (by norm_num : (0 : ℝ) < 24)]
+  rw [h, abs_div, abs_mul, abs_neg, abs_of_nonneg (sq_nonneg x), abs_of_pos (by norm_num : (0 : ℝ) < 24)]
   exact div_le_div_of_nonneg_right (mul_le_of_le_one_left (sq_nonneg x)
     (Real.abs_cos_le_one ξ)) (by norm_num)
 

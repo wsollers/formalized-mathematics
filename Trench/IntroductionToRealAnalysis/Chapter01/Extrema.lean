@@ -91,7 +91,7 @@ theorem exercise_1_1_5_a :
   have unit (n : ℕ) (hn : 1 ≤ n) : 1/(n : ℝ) ≤ 1 :=
     (div_le_iff₀ (by exact_mod_cast (show 0 < n from hn))).mpr (by
       rw [one_mul]; exact_mod_cast hn)
-  refine ⟨⟨⟨1,le_rfl,by norm_num [alternatingValue]⟩, ?_⟩, if_neg ?_, ?_⟩
+  refine ⟨⟨⟨1,mem_Ici.mpr le_rfl,by norm_num [alternatingValue]⟩, ?_⟩, if_neg ?_, ?_⟩
   · rintro _ ⟨n,hn,rfl⟩
     have h : 0 ≤ 1 + (-1 : ℝ)^n := by
       rcases Nat.even_or_odd n with he | ho

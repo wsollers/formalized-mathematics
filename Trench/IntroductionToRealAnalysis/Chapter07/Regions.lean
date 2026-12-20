@@ -201,7 +201,7 @@ theorem corollary_7_1_31 (r : OnRegion s f) (q : OnRegion t f) (z : Small (s ∩
     OnRegion (s ∪ t) f ∧ RegionInt (s ∪ t) f = RegionInt s f + RegionInt t f := by
   obtain ⟨v,e⟩ := exercise_7_1_31_a r z
   have d : Disjoint (s \ (s ∩ t)) t := disjoint_left.mpr fun _ x y => x.2 ⟨x.1,y⟩
-  have w : (s \ (s ∩ t)) ∪ t = s ∪ t := by ext; simp; tauto
+  have w : (s \ (s ∩ t)) ∪ t = s ∪ t := by ext; simp <;> tauto
   simpa only [w,e] using theorem_7_1_30 v q d
 
 abbrev exercise_7_1_20 := @theorem_7_1_23

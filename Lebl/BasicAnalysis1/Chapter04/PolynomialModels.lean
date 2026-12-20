@@ -13,7 +13,9 @@ theorem p174_l03 (f : ℝ → ℝ) (d c : ℝ) (I : Set ℝ) :
     filter_upwards [self_mem_nhdsWithin] with y h
     have ne := sub_ne_zero.mpr (show y ≠ c from h.2)
     field_simp; ring
-  rw [definition_4_1_1,tendsto_congr' e]
+  rw [definition_4_1_1]
+  unfold Limit
+  rw [tendsto_congr' e]
   constructor
   · intro h
     simpa using h.sub (tendsto_const_nhds (x := d))
@@ -121,7 +123,8 @@ theorem p173_l03 (n : ℕ) (M c : ℝ) (df : DifferentiableWithinAt ℝ (iterate
       (iteratedDerivWithin (n+1) f I x - (n+1).factorial*M) I x := by
   rw [iteratedDerivWithin_succ]
   have d := (hasDerivAt_id' x).sub_const c
-  simpa [fitted,Remainder,p172_l19] using
+  unfold fitted
+  simpa [Remainder,p172_l19,Pi.sub_def] using!
     (df.hasDerivWithinAt.sub_const (iteratedDerivWithin n f I c)).sub
       (d.const_mul ((n+1).factorial*M)).hasDerivWithinAt
 abbrev LastFittedDerivative := @p173_l03

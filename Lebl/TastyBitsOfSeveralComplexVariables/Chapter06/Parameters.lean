@@ -100,8 +100,8 @@ theorem p177_l06 :
   let g (x : ℝ) := (x^2) ^ ((3:ℝ)⁻¹)
   have e (x) : g x ^ 3 = x ^ 2 := by
     simpa [g] using Real.rpow_inv_natCast_pow (sq_nonneg x) (by decide : (3:ℕ) ≠ 0)
-  have z : g 0 = 0 := eq_zero_of_pow_eq_zero (by simpa only [zero_pow (by decide : 2 ≠ 0)]
-    using e 0 : g 0 ^ 3 = 0)
+  have z : g 0 = 0 := eq_zero_of_pow_eq_zero (by
+      simpa only [zero_pow (by decide : 2 ≠ 0)]     using e 0 : g 0 ^ 3 = 0)
   refine ⟨g,fun x y => (iff_of_eq (congrArg (y^3 = ·) (e x).symm)).trans
     (show Odd 3 by decide).pow_inj,?_⟩
   intro d
@@ -185,7 +185,17 @@ theorem p179_l34 {k : ℕ} {a : Fin k → Space n → ℂ}
     (d : ∀ i, DifferentiableOn ℂ (a i) U) :
     DifferentiableOn ℂ (fun z => p179_l25 (fun i => a i z)) U := by
   unfold p179_l25
-  fun_prop
+  classical
+  have prod (s : Finset (Fin k)) (b : Fin k → Space n → ℂ)
+      (h : ∀ i, DifferentiableOn ℂ (b i) U) :
+      DifferentiableOn ℂ (fun z => ∏ i ∈ s, b i z) U := by
+    induction s using Finset.induction_on with
+    | empty => simp only [Finset.prod_empty]; exact differentiableOn_const _
+    | @insert i s hi ih =>
+      simp only [Finset.prod_insert hi]
+      exact (h i).mul ih
+  exact prod _ (fun i z => ∏ j ∈ Finset.univ.erase i, (a i z - a j z))
+    (fun i => prod _ (fun j z => a i z - a j z) fun j => (d i).sub (d j))
 abbrev HolomorphicSheetDiscriminant := @p179_l34
 
 theorem p180_l09 {k : ℕ} {a : Fin k → ℂ} :
@@ -218,7 +228,7 @@ theorem p178_l14 (b : Bornology.IsBounded D) (o : Chapter00.Domain D)
     apply e _ m z f
     have c : Continuous (fun w : ℂ => (a,w)) := by fun_prop
     exact closure_mono (show (fun w => (a,w)) '' Z ⊆ fiberZeros U D F by
-      rintro _ ⟨w,h,rfl⟩; exact ⟨⟨m,h.1⟩,h.2⟩) (c.mem_closure_image hz)
+      rintro _ ⟨w,h,rfl⟩; exact ⟨⟨m,h.1⟩,h.2⟩) (mem_closure_image c.continuousAt hz)
   have f : AnalyticOnNhd ℂ (fun w => F (a,w)) D :=
     (d.comp (differentiableOn_const a |>.prodMk differentiableOn_id)
       (fun _ h => ⟨m,h⟩)).analyticOnNhd o.1

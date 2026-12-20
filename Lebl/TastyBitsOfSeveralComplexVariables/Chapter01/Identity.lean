@@ -14,12 +14,12 @@ theorem exercise_1_2_6 (z w : ℂ) :
   rw [summable_norm_iff]
   constructor
   · intro h
-    have ht := h.comp_injective (show Function.Injective (fun k : ℕ => (k, 0 : ℕ × ℕ)) from
+    have ht := h.comp_injective (show Function.Injective (fun k : ℕ => ((k, 0) : ℕ × ℕ)) from
       fun _ _ e => congrArg Prod.fst e)
     simpa [Function.comp_def, summable_geometric_iff_norm_lt_one] using ht
   · intro h
-    apply summable_mul_of_summable_norm (hasSum_geometric_of_norm_lt_one h).summable.norm
-    simpa [div_eq_inv_mul, smul_eq_mul] using NormedSpace.norm_expSeries_summable' ℂ w
+    apply summable_mul_of_summable_norm (f := fun k : ℕ => z ^ k) (g := fun k : ℕ => w ^ k / (k.factorial:ℂ)) (hasSum_geometric_of_norm_lt_one h).summable.norm
+    simpa [div_eq_inv_mul, smul_eq_mul] using NormedSpace.norm_expSeries_summable' (𝕂 := ℂ) w
 abbrev ExponentialStrip := exercise_1_2_6
 
 theorem exercise_1_2_7 (z w : ℂ) :
@@ -43,8 +43,8 @@ private lemma axis_interior (a : ℕ → ℂ) (z : ℂ) :
     obtain ⟨δ,hδ,hs⟩ := Metric.mem_nhds_iff.mp (mem_interior_iff_mem_nhds.mp h)
     obtain ⟨x,hx,he⟩ : ∃ x ∈ ball z δ, ‖z‖ < ‖x‖ := by
       by_cases e : z = 0
-      · exact ⟨(δ/2 : ℝ),by simp [e,mem_ball,abs_of_pos (half_pos hδ),half_lt_self hδ],
-          by simp [e,abs_of_pos (half_pos hδ),half_pos hδ]⟩
+      · exact ⟨(δ/2 : ℝ),by simp [e,mem_ball,abs_of_pos hδ,half_lt_self hδ],
+          by simp [e,abs_of_pos hδ,hδ.ne',hδ]⟩
       have hp := norm_pos_iff.mpr e
       let t := δ / 2 / ‖z‖
       have ht : 0 < t := by unfold t; positivity
@@ -108,13 +108,13 @@ theorem p025_l23 (hu : Chapter00.p006_l08 U) (hf : definition_1_1_2 U f)
       (ht.eventually (mem_interior_iff_mem_nhds.mp hyV))
       (show (1 : ℂ) ∈ ball 0 2 by norm_num [mem_ball])
     simpa [L] using e
-  exact fun x hx => interior_subset (cover hx)
+  exact fun x hx => show x ∈ {x | f x = g x} from interior_subset (cover hx)
 abbrev IdentityFromOneGerm := @p025_l23
 
 theorem theorem_1_2_7 (hu : Chapter00.p006_l08 U) (hf : definition_1_1_2 U f)
     (hn : IsOpen N) (hne : N.Nonempty) (hs : N ⊆ U) (h : EqOn f 0 N) : EqOn f 0 U := by
   obtain ⟨a, ha⟩ := hne
-  exact p025_l23 hu hf (of_joint hu.1 differentiableOn_const) (hs ha)
+  exact p025_l23 hu hf (of_joint hu.1 (differentiableOn_const 0)) (hs ha)
     (h.eventuallyEq_of_mem (hn.mem_nhds ha))
 abbrev IdentityTheorem := @theorem_1_2_7
 
@@ -123,7 +123,7 @@ theorem theorem_1_2_8 (hu : Chapter00.p006_l08 U) (hf : definition_1_1_2 U f)
   have he := Complex.eventually_eq_of_isLocalMax_norm
     ((eventually_mem_set.mpr (hu.1.mem_nhds ha)).mono fun _ hx =>
       (total hu.1 hf hx).differentiableAt) hm
-  exact fun _ hx => p025_l23 hu hf (of_joint hu.1 differentiableOn_const) ha he hx
+  exact fun _ hx => p025_l23 hu hf (of_joint hu.1 (differentiableOn_const (f a))) ha he hx
 abbrev LocalMaximumPrinciple := @theorem_1_2_8
 
 theorem exercise_1_2_13 (hf : definition_1_1_2 univ f) (hb : Bornology.IsBounded (range f)) :
@@ -161,13 +161,19 @@ theorem exercise_1_2_14_a (hn : 2 ≤ n) (s : Finset (Space n)) :
     · have he : t ≠ slope v := fun e => ht (e.symm ▸ Finset.mem_image_of_mem slope hv)
       simpa [L,h,hw,show w i = t by simp [w]] using sub_ne_zero.mpr he
   refine ⟨F,of_joint isOpen_univ ?_,⟨w,0,by simpa [show F 0 = 0 by simp [F]]⟩, ?_⟩
-  · unfold F; fun_prop
+  · intro x _; apply DifferentiableAt.differentiableWithinAt
+    apply (differentiable_apply (𝕜 := ℂ) (F' := fun _ : Fin n => ℂ) j).differentiableAt.mul
+    suffices ∀ t : Finset (Space n), DifferentiableAt ℂ (fun y => ∏ v ∈ t, L v y) x from this s
+    intro t
+    induction t using Finset.induction_on with
+    | empty => simp
+    | @insert v t hv ih => simp_rw [Finset.prod_insert hv]; exact (hd v x).mul ih
   · rintro v hv _ ⟨c,rfl⟩
     have he : L v (c • v) = 0 := by
       by_cases h : v j = 0
       · simp [L,h]
       · simp [L,h,slope]; field_simp; ring
-    simp [F,Finset.prod_eq_zero hv he]
+    simp [F,Finset.prod_eq_zero (f := fun t => L t (c • v)) hv he]
 abbrev FiniteFamilyOfLines := @exercise_1_2_14_a
 
 private def chart (i : Fin 2) (t : ℂ) : Space 2 := fun k => if k = i then 1 else t
@@ -184,7 +190,7 @@ private lemma chart_line (v : Space 2) {i j : Fin 2} (hij : i ≠ j) (hi : v i �
   have e := chart_rep v hij hi
   apply Subset.antisymm
   · rintro _ ⟨t,rfl⟩
-    exact ⟨t * v i, by rw [mul_smul,← e]⟩
+    exact ⟨t * v i, by dsimp only; rw [mul_smul,← e]⟩
   · rintro _ ⟨t,rfl⟩
     refine ⟨t / v i,?_⟩
     calc
@@ -255,7 +261,9 @@ theorem exercise_1_2_14_c :
     fun t => ![1, t, 0], ?_, ?_, ?_⟩
   · intro t e; have := congrFun e 0; simp at this
   · intro s t e
-    have h : ![(1 : ℂ), s, 0] ∈ p026_l24 ![1, t, 0] := e ▸ ⟨1, one_smul _ _⟩
+    have h : ![(1 : ℂ), s, 0] ∈ p026_l24 ![1, t, 0] := by
+      change p026_l24 ![1,s,0] = p026_l24 ![1,t,0] at e
+      rw [← e]; exact ⟨1,one_smul _ _⟩
     obtain ⟨c, hc⟩ := h
     have hc' : c = 1 := by simpa using congrFun hc 0
     simpa [hc'] using (congrFun hc 1).symm
@@ -271,8 +279,8 @@ abbrev AnalyticContinuationAlong := @p027_l03
 
 def definition_1_2_9 (U : Set (Space n)) (ho : IsOpen U) : Subring (U → ℂ) where
   carrier := {g | ∃ f, definition_1_1_2 U f ∧ ∀ x : U, f x = g x}
-  zero_mem' := ⟨fun _ => 0, of_joint ho differentiableOn_const, fun _ => rfl⟩
-  one_mem' := ⟨fun _ => 1, of_joint ho differentiableOn_const, fun _ => rfl⟩
+  zero_mem' := ⟨fun _ => 0, of_joint ho (differentiableOn_const 0), fun _ => rfl⟩
+  one_mem' := ⟨fun _ => 1, of_joint ho (differentiableOn_const 1), fun _ => rfl⟩
   add_mem' := by
     rintro _ _ ⟨f, hf, he⟩ ⟨g, hg, he'⟩
     exact ⟨_, of_joint ho ((joint ho hf).add (joint ho hg)), fun x => by simp [he, he']⟩
@@ -295,7 +303,7 @@ theorem p027_l24 (hu : Chapter00.p006_l08 U) (hf : definition_1_1_2 U f)
   unfold EqOn at he
   push Not at he
   obtain ⟨a, ha, hne⟩ := he
-  refine p025_l23 hu hg (of_joint hu.1 differentiableOn_const) ha ?_
+  refine p025_l23 hu hg (of_joint hu.1 (differentiableOn_const 0)) ha ?_
   filter_upwards [hu.1.mem_nhds ha, (p015_l90 hu.1 hf).continuousAt
     (hu.1.mem_nhds ha) |>.eventually (isOpen_ne.mem_nhds hne)] with x hx hx'
   exact (mul_eq_zero.mp (show f x * g x = 0 from h hx)).resolve_left hx'
@@ -319,7 +327,7 @@ theorem exercise_1_2_20 {V : Set (ℂ × ℂ)} (hV : V ∈ 𝓝 (0 : ℂ × ℂ)
     ∃ z w : ℂ, (z, w) ∈ V ∧ w ≠ 0 ∧ z / w = c := by
   have h : Tendsto (fun t : ℂ => (c * t, t)) (𝓝[≠] 0) (𝓝 0) := by
     apply tendsto_nhdsWithin_of_tendsto_nhds
-    simpa using (show Continuous (fun t : ℂ => (c * t, t)) by fun_prop).continuousAt
+    simpa using! (show Continuous (fun t : ℂ => (c * t, t)) by fun_prop).continuousAt
       (x := 0) |>.tendsto
   obtain ⟨w, hw, hne⟩ := ((h.eventually hV).and
     (eventually_mem_set.mpr self_mem_nhdsWithin)).exists

@@ -58,7 +58,7 @@ theorem exercise_6_3_12 (a : IsCompact K) (c : IsConnected K) (h : IsConnected K
   let f := fun w : ℂ => (w-p)⁻¹
   have neq (w) (hw : w ∈ Kᶜ) : p ≠ w := fun e => hw (e ▸ hp)
   have D : Holomorphic f Kᶜ := fun w hw =>
-    (differentiableAt_id'.sub_const _).inv (sub_ne_zero.mpr (neq w hw).symm)
+    (differentiableAt_fun_id.sub_const _).inv (sub_ne_zero.mpr (neq w hw).symm)
   have E : f '' Kᶜ = outside p K \ {0} := by
     ext y
     constructor
@@ -82,7 +82,7 @@ theorem exercise_6_3_12 (a : IsCompact K) (c : IsConnected K) (h : IsConnected K
       exact ⟨w,hw,m,e⟩
     exact subset_closure ⟨hw,j⟩
   obtain ⟨g,⟨G,r,_⟩,_⟩ := theorem_6_3_1 (proposition_4_3_7 ⟨o,⟨⟨_,z⟩,k⟩⟩ b) v z
-  have m : MapsTo f Kᶜ (outside p K) := image_subset_iff.mp (E.subset.trans sdiff_subset)
+  have m : MapsTo f Kᶜ (outside p K) := fun w hw => (E.subset ⟨w,hw,rfl⟩).1
   have j (w) (hw : w ∈ Kᶜ) : g (f w) ≠ 0 := fun l =>
     inv_ne_zero (sub_ne_zero.mpr (neq w hw).symm) (G.1.injOn (m hw) z (l.trans r.symm))
   let F := fun w => (g (f w))⁻¹
@@ -94,7 +94,8 @@ theorem exercise_6_3_12 (a : IsCompact K) (c : IsConnected K) (h : IsConnected K
     simp only [mem_compl_iff,mem_closedBall_zero_iff,not_le]
     constructor
     · rintro ⟨w,hw,rfl⟩
-      rw [F,norm_inv,one_lt_inv₀ (norm_pos_iff.mpr (j w hw))]
+      unfold F
+      rw [norm_inv,one_lt_inv₀ (norm_pos_iff.mpr (j w hw))]
       exact G.1.mapsTo (m hw)
     intro hy
     have q : y⁻¹ ∈ disc := by simpa [disc,norm_inv] using inv_lt_one_of_one_lt₀ hy
@@ -174,6 +175,7 @@ lemma combineCharts (p : ℂ) (T : Set (Set ℂ)) (t : T.Finite)
       · simp [hit,image_union,u,Set.disjoint_left.mp r u]
       simp [hit,image_union,u]
     rw [sUnion_insert,inter_union_distrib_left]
+    unfold Chain definition_3_1_9 at A D
     refine ⟨_,union_subset_union c b,union_subset_union l m,A ++ D,appendCycle i k,
       by rw [traceAdd]; exact union_subset y w,fun z hz => ?_⟩
     rw [traceAdd] at hz

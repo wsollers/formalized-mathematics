@@ -12,8 +12,8 @@ theorem betweenTraces {u : ℝ → ℝ} (h : a < b) (m : ContinuousOn u (Ioo a b
   have L : 𝓝[>] a ≤ 𝓟 (Ioo a b) := le_principal_iff.mpr (Ioo_mem_nhdsGT h)
   have R : 𝓝[<] b ≤ 𝓟 (Ioo a b) := le_principal_iff.mpr (Ioo_mem_nhdsLT h)
   rw [uIoo_eq_union] at w
-  exact w.elim (isPreconnected_Ioo.intermediate_value_Ioo L R m l r)
-    (isPreconnected_Ioo.intermediate_value_Ioo R L m r l)
+  exact w.elim (fun h => isPreconnected_Ioo.intermediate_value_Ioo L R m l r h)
+    (fun h => isPreconnected_Ioo.intermediate_value_Ioo R L m r l h)
 
 -- @95:43-47 IntermediateRightSecant
 theorem exercise_2_3_17 (h : a < b) (m : ContinuousOn f (Icc a b))
@@ -123,6 +123,8 @@ theorem exercise_2_3_26 :
   rcases hx.lt_or_gt with h|h
   · simp [Function.comp_def,slope_def_field,abs_of_neg h,h.not_ge]
     field_simp [sqrt_pos.mpr (neg_pos.mpr h)]
+    have p := sqrt_pos.mpr (neg_pos.mpr h)
+    field_simp
     nlinarith [sq_sqrt (neg_pos.mpr h).le]
   · simp [Function.comp_def,slope_def_field,abs_of_pos h,h.le]
     field_simp [sqrt_pos.mpr h]

@@ -50,7 +50,7 @@ lemma radialRigidity (a : 0 < R)
   let S := (fun z => u z/green p R z) '' D
   have N : S.Nonempty := by
     have n : p+(R/2:ℝ) ∈ D := by
-      simp [D,mem_ball,dist_eq_norm,abs_of_pos (half_pos a),a.ne']; linarith
+      simp [D,mem_ball,dist_eq_norm,abs_of_pos a,abs_of_pos (half_pos a),a.ne']; linarith
     exact ⟨_,mem_image_of_mem _ n⟩
   have L : 0 ∈ lowerBounds S := by
     rintro _ ⟨z,hz,rfl⟩
@@ -111,7 +111,7 @@ theorem theorem_7_3_2 (o : IsOpen U) (hp : p ∈ U) (h : positiveClass (U \ {p})
     apply neg_nonpos.mp
     apply barrier a b c.neg d.neg (fun _ hw => by simp [e hw]) _ hz
     intro ε j
-    have k : ContinuousAt v p := (g p (mem_ball_self a)).analyticAt.continuousAt
+    have k : ContinuousAt v p := (g p (mem_ball_self a)).1.continuousAt
     filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (o.mem_nhds hp),
       k.continuousWithinAt.eventually (gt_mem_nhds (lt_add_one (v p))),
       (logDown p).eventually (eventually_lt_atBot (-(v p+1)/ε))] with w hw m l t

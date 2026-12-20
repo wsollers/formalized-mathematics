@@ -56,7 +56,7 @@ theorem p160_l39 (F : A U) :
   have e := p160_l48 F F
   simp only [inner_self_eq_norm_sq_to_K,fun x => (Chapter00.p006_l28 x).1,
     ← ofReal_pow,integral_complex_ofReal] at e
-  exact_mod_cast e
+  apply Complex.ofReal_injective; rw [Complex.ofReal_pow]; exact e
 abbrev BergmanSquareNorm := @p160_l39
 
 lemma pair_bound {D : Set (Space n)} (m : MeasurableSet D) (s : D ⊆ U)
@@ -67,7 +67,7 @@ lemma pair_bound {D : Set (Space n)} (m : MeasurableSet D) (s : D ⊆ U)
   have lim := norm_inner_le_norm (𝕜 := ℂ) (indicatorConstLp 2 m j (1 : ℂ)) F
   rw [L2.inner_indicatorConstLp_one,← setIntegral_congr_ae m (h.mono fun _ he _ => he),
     norm_indicatorConstLp (by norm_num) (by norm_num),norm_one,one_mul,Measure.real,e,
-    bulk,Measure.restrict_restrict m,inter_eq_self_of_subset_left s] at lim
+    Measure.restrict_restrict m,inter_eq_self_of_subset_left s] at lim
   simpa [Real.sqrt_eq_rpow,Measure.real] using lim
 
 theorem p161_l10 (z : Space n) (p : 0 < r) :
@@ -75,6 +75,7 @@ theorem p161_l10 (z : Space n) (p : 0 < r) :
   rw [Measure.real,volume_pi_ball z p]
   simp [Complex.volume_ball,ENNReal.toReal_mul,ENNReal.toReal_ofReal p.le,
     NNReal.coe_real_pi,pow_mul,mul_pow,mul_comm]
+  rw [← pow_mul,← pow_mul,mul_comm]
 abbrev PolydiscVolume := @p161_l10
 
 lemma box_estimate (o : IsOpen U) (p : 0 < r) (s : closedBall z r ⊆ U)

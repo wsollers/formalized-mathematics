@@ -37,7 +37,7 @@ abbrev CauchyTailCriterion := @definition_8_1_16
 theorem p537_l14 {V : Type*} [NormedAddCommGroup V] (v : ℕ → V) (a : V) :
     (Tendsto v atTop (𝓝 a) ↔ Tendsto (fun i => ‖v i - a‖) atTop (𝓝 0)) ∧
     (CauchySeq v ↔ ∀ ε > 0, ∃ N, ∀ i > N, ∀ j > N, ‖v i-v j‖ < ε) := by
-  simp only [tendsto_iff_dist_tendsto_zero (f := v) (a := a),definition_8_1_16,dist_eq_norm]
+  simp only [tendsto_iff_dist_tendsto_zero (f := v) (a := a),definition_8_1_16,dist_eq_norm, and_self]
 abbrev NormTestsForSequences := @p537_l14
 
 theorem theorem_8_1_17 (h : Tendsto u atTop (𝓝 x)) : CauchySeq u := h.cauchySeq
@@ -157,14 +157,16 @@ theorem p540_l31_counterexample :
     simp [v,show i ≠ 0 by omega,show i ≠ 1 by omega]
   have t : Tendsto v atTop (𝓝 (-1/3)) :=
     tendsto_const_nhds.congr' ((eventually_ge_atTop 2).mono fun i h => (tail i h).symm)
-  refine ⟨v,-1/3,fun k => 2*k,t.cauchySeq,fun _ _ h => by omega,?_,?_,by decide,?_⟩
+  refine ⟨v,-1/3,fun k => 2*k,t.cauchySeq,fun _ _ h => by dsimp only; omega,?_,?_,by decide,?_⟩
   · rintro (_|k) i h
-    · unfold v; split_ifs <;> norm_num [Real.dist_eq]
+    · simp only [Nat.mul_zero]; unfold v; split_ifs <;> norm_num [Real.dist_eq] at *
+    dsimp only at h ⊢
     rw [tail i (by omega),tail _ (by omega),dist_self]
     positivity
   · apply mem_iInter.mpr
     rintro (_|k)
     · norm_num [v,mem_closedBall,Real.dist_eq]
+    dsimp only
     rw [tail _ (by omega)]
     exact mem_closedBall_self (by positivity)
   norm_num [v,Real.dist_eq]

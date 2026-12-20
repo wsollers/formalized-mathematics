@@ -22,11 +22,14 @@ theorem exercise_4_4_3 {n : ℕ} {r : Space n → ℝ} {p : Space n}
   have a (u : Space n) : HasFDerivAt (fun x => (fderiv ℝ r x u : ℂ))
       (ofRealCLM.comp (H.flip u)) p := by
     have t : HasFDerivAt (fun x => fderiv ℝ r x u) (H.flip u) p := by
-      simpa [H] using d.hasFDerivAt.clm_apply (hasFDerivAt_const p u)
+      simpa [H] using d.hasFDerivAt.clm_apply (hasFDerivAt_const u p)
     exact ofRealCLM.hasFDerivAt.comp p t
   have q (u) : fderiv ℝ b p u = ((H u X : ℂ) + I * H u Y) / 2 := by
     have e := ((a X).add ((a Y).const_mul I)).mul_const ((2:ℂ)⁻¹)
-    simp [b,div_eq_mul_inv,e.fderiv]
+    unfold b
+    simp only [div_eq_mul_inv]
+    erw [e.fderiv]
+    simp; ring
   have sym : H X Y = H Y X := h.isSymmSndFDerivAt (by simp) X Y
   rw [barred,map_neg,q,q,sym,LeviForm,p066_l71,p068_l03]
   change _ = (((H X X + H Y Y) / 4 : ℝ) : ℂ)
@@ -46,7 +49,7 @@ theorem p141_l31 (z : ℂ) (hz : z ≠ 0) :
       (((2 * z.re * v.re + 2 * z.im * v.im) / f z : ℝ) : ℂ) := by
     simp_rw [eq]
     change fderiv ℝ (ofRealCLM ∘ fun w : ℂ => Real.log (w.re^2 + w.im^2)) z v = _
-    rw [l.fderiv]
+    erw [l.fderiv]
     simp [f,div_eq_mul_inv]; ring
   have t : (f z : ℂ) = z * conj z := by rw [mul_conj,normSq_eq_norm_sq,eq]
   have n : conj z ≠ 0 := by simpa using hz
@@ -54,7 +57,7 @@ theorem p141_l31 (z : ℂ) (hz : z ≠ 0) :
   simp only [one_re,one_im,I_re,I_im,ofReal_div,t,ofReal_mul,ofReal_add,ofReal_one,
     ofReal_zero,ofReal_ofNat]
   field_simp
-  linear_combination 2 * (re_add_im z)
+  linear_combination (re_add_im z)
 abbrev SingleValuedLogPrimitive := @p141_l31
 
 theorem exercise_4_4_13 :
@@ -74,10 +77,16 @@ theorem exercise_4_4_13 :
       simp [fderiv_zero_of_not_differentiableAt no,fderiv_zero_of_not_differentiableAt d]
     rcases h with t|t
     · have e : Dz f z = g z := t p
-      simp [Dz,p007_l49,der,g,Complex.ext_iff,div_re,div_im] at e
+      rw [Dz,p007_l49,der,der,div_eq_iff (by norm_num : (2:ℂ) ≠ 0)] at e
+      have a := congrArg re e
+      have b := congrArg im e
+      simp only [g,add_re,add_im,sub_re,sub_im,mul_re,mul_im,I_re,I_im,ofReal_re,ofReal_im,Complex.re_ofNat,Complex.im_ofNat] at a b
       constructor <;> linarith
     have e : Dbar f z = g z := t p
-    simp [Dbar,p007_l61,der,g,Complex.ext_iff,div_re,div_im] at e
+    rw [Dbar,p007_l61,der,der,div_eq_iff (by norm_num : (2:ℂ) ≠ 0)] at e
+    have a := congrArg re e
+    have b := congrArg im e
+    simp only [g,add_re,add_im,sub_re,sub_im,mul_re,mul_im,I_re,I_im,ofReal_re,ofReal_im,Complex.re_ofNat,Complex.im_ofNat] at a b
     constructor <;> linarith
   have diff (z : ℂ) (hz : z.im ≠ 0) : DifferentiableAt ℝ u z := by
     have n : z ≠ 0 := fun t => hz (by simp [t])

@@ -40,7 +40,7 @@ private lemma exchange {z : ℂ} (da : DifferentiableAt ℂ f a)
     exact tendsto_nhds_unique_of_eventuallyEq
       (l.tendsto.mono_left (nhdsWithin_le_nhds (s := {z}ᶜ)))
       (r.tendsto.mono_left nhdsWithin_le_nhds)
-      (show ∀ᶠ t in 𝓝[≠] z, _ from self_mem_nhdsWithin.mono aux)
+      (show ∀ᶠ t in 𝓝[≠] z, _ from (eventually_mem_set.mpr self_mem_nhdsWithin).mono aux)
   exact aux w e
 
 private lemma increment (c : ContinuousOn f A.K) (o : IsOpen U) (d : DifferentiableOn ℂ f U)
@@ -74,7 +74,7 @@ private lemma D_bound (c : ContinuousOn f A.K) (o : IsOpen U) (d : Differentiabl
   have pos : r/2 ≤ ‖w-z‖ := le_of_not_gt (mt mem_ball_iff_norm.mpr t)
   rw [dslope_of_ne _ (sub_ne_zero.mp (norm_pos_iff.mp ((half_pos hr).trans_le pos))),
     slope_def_field,norm_div]
-  exact div_le_div₀ (norm_sub_le_of_le (b w (.inl hw)) bz) (by positivity) pos (half_pos hr)
+  exact div_le_div₀ (add_nonneg ((norm_nonneg _).trans bz) ((norm_nonneg _).trans bz)) (norm_sub_le_of_le (b w (.inl hw)) bz) (half_pos hr) pos
 
 private lemma D_cont (c : ContinuousOn f A.K) (o : IsOpen U) (d : DifferentiableOn ℂ f U)
     (ha : a ∈ U) : ContinuousAt (A.D f) a := by
@@ -104,7 +104,7 @@ lemma transform_deriv (c : ContinuousOn f A.K) (h : a ∉ A.K) :
   let g := A.K.indicator f
   have o := A.compact.isClosed.isOpen_compl
   have e : EqOn g (fun _ => 0) A.Kᶜ := fun _ hx => indicator_of_notMem hx _
-  have d : DifferentiableOn ℂ g A.Kᶜ := differentiableOn_const.congr e
+  have d : DifferentiableOn ℂ g A.Kᶜ := (differentiableOn_const _).congr e
   have ca : ContinuousOn g A.K := c.congr fun _ hx => indicator_of_mem hx _
   have H (z) (hz : z ∉ A.K) (w) (hw : w ∈ A.K) :
       dslope g z w = f w * (w-z)⁻¹ := by
@@ -117,7 +117,7 @@ lemma transform_deriv (c : ContinuousOn f A.K) (h : a ∉ A.K) :
     refine (A.congr ((c.mul (A.kernel h)).mul (A.kernel h)) ?_).symm
     intro w hw
     rw [dslope_of_ne (dslope g a) (ne_of_mem_of_not_mem hw h),slope_def_field,
-      z0,sub_zero,H _ h w hw,div_eq_mul_inv]
+      z0,sub_zero,H _ h w hw,div_eq_mul_inv]; rfl
   rw [same] at b
   apply b.congr_of_eventuallyEq
   filter_upwards [o.mem_nhds h] with z hz
@@ -126,16 +126,18 @@ lemma transform_deriv (c : ContinuousOn f A.K) (h : a ∉ A.K) :
 lemma index_deriv (h : a ∉ A.K) : HasDerivAt A.index 0 a := by
   have t := A.transform_deriv (f := fun _ => 1) continuousOn_const h
   have k := A.kernel h
-  have v := A.exactForm (fun w => -(w-a)⁻¹) _ (k.mul k) (fun w hw => by
+  have v := A.exactForm (fun w => -(w-a)⁻¹) (fun w => (w-a)⁻¹ * (w-a)⁻¹) (k.mul k) (fun w hw => by
     have n := sub_ne_zero.mpr (ne_of_mem_of_not_mem hw h)
-    simpa [pow_two,mul_inv] using (((hasDerivAt_id' w).sub_const a).inv n).neg)
-  simpa [transform,index,v] using t.const_mul period⁻¹
+    simpa [pow_two,div_eq_mul_inv,mul_inv] using! (((hasDerivAt_id' w).sub_const a).inv n).neg)
+  unfold index
+  unfold transform at t
+  simpa [v] using! t.const_mul period⁻¹
 
 lemma same_index (o : IsOpen U) (p : IsPreconnected U) (s : U ⊆ A.Kᶜ)
     (ha : a ∈ U) : EqOn A.index (fun _ => A.index a) U :=
   o.eqOn_of_deriv_eq (𝕜 := ℂ) p
     (fun _ h => (A.index_deriv (s h)).differentiableAt.differentiableWithinAt)
-    differentiableOn_const (fun _ h => by rw [(A.index_deriv (s h)).deriv]; simp) ha rfl
+    (differentiableOn_const _) (fun _ h => by rw [(A.index_deriv (s h)).deriv]; simp) ha rfl
 
 lemma index_near (h : a ∉ A.K) : ∀ᶠ z in 𝓝 a, A.index z = A.index a :=
   (A.same_index A.compact.isClosed.isOpen_compl.connectedComponentIn
@@ -156,7 +158,7 @@ lemma transform_limit (c : ContinuousOn f A.K) :
   obtain ⟨B,q⟩ := A.compact.exists_bound_of_continuousOn c
   obtain ⟨L,_,e⟩ := A.estimate
   have t : Tendsto (fun z : ℂ => ‖z‖-R) (cocompact ℂ) atTop := by
-    apply tendsto_atTop.2
+    apply Filter.tendsto_atTop.2
     intro b
     filter_upwards [(tendsto_norm_cocompact_atTop (E := ℂ)).eventually
       (eventually_ge_atTop (b+R))] with z hz using le_sub_iff_add_le.mpr hz
@@ -167,15 +169,16 @@ lemma transform_limit (c : ContinuousOn f A.K) :
   filter_upwards [t.eventually (eventually_gt_atTop 0)] with z hz
   refine e _ _ (div_nonneg (abs_nonneg _) hz.le) (fun w hw => ?_)
   rw [← div_eq_mul_inv,norm_div]
-  exact div_le_div₀ ((q _ hw).trans (le_abs_self _)) (abs_nonneg _) (by
-    rw [norm_sub_rev]; linarith [b _ hw,norm_sub_norm_le z w]) hz
+  exact div_le_div₀ (abs_nonneg _) ((q _ hw).trans (le_abs_self _)) hz (by
+    rw [norm_sub_rev]; linarith [b _ hw,norm_sub_norm_le z w])
 
 lemma off (c : ContinuousOn f A.K) (h : a ∉ A.K) :
     A.D f a = A.transform f a - f a * A.J (fun w => (w-a)⁻¹) := by
-  rw [D,transform,← A.scale,← A.sub (c.mul (A.kernel h)) (continuousOn_const.mul (A.kernel h))]
+  rw [D,transform,← A.scale]
+  refine Eq.trans ?_ (A.sub (c.mul (A.kernel h)) (continuousOn_const.mul (A.kernel h)))
   refine (A.congr ((c.mul (A.kernel h)).sub (continuousOn_const.mul (A.kernel h))) ?_).symm
   intro w hw
-  rw [dslope_of_ne _ (ne_of_mem_of_not_mem hw h),slope_def_field,div_eq_mul_inv,sub_mul]
+  rw [dslope_of_ne _ (ne_of_mem_of_not_mem hw h),slope_def_field,div_eq_mul_inv,sub_mul]; rfl
 
 lemma dixon (o : IsOpen U) (s : A.K ⊆ U) (n : ∀ z ∉ U, A.index z = 0)
     (d : DifferentiableOn ℂ f U) (z : ℂ) : A.D f z = 0 := by
@@ -235,8 +238,8 @@ theorem p206_l49 (A : Contour) (o : IsOpen U) (s : A.K ⊆ U) (n : ∀ z ∉ U, 
     refine (A.congr (d.continuousOn.mono s) ?_).trans h
     intro w _
     by_cases e : w = 0
-    · subst w; simp [dslope_same, ((hasDerivAt_id' (0:ℂ)).sub_const 0 |>.mul z).deriv]
-    simpa only [smul_eq_mul] using (dslope_sub_smul_of_ne f e).symm
+    · subst w; rw [dslope_same, ((hasDerivAt_id (0:ℂ)).sub_const 0 |>.mul z).deriv]; simp
+    simpa only [smul_eq_mul] using! (dslope_sub_smul_of_ne f e).symm
   exact (A.congr (d.continuousOn.mono s)
     (fun w hw => (dslope_sub_smul_of_ne f (ne_of_mem_of_not_mem hw ha)).symm)).trans h
 abbrev NullHomologousIntegral := @p206_l49

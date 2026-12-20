@@ -21,7 +21,7 @@ lemma elementaryDiff (m : ℕ) : Differentiable ℂ (Elementary m) := by
   fun_prop
 
 lemma elementaryZeroIff (m : ℕ) (z : ℂ) : Elementary m z = 0 ↔ z = 1 := by
-  simp [Elementary,definition_8_2_1,exp_ne_zero,eq_comm]
+  simp [Elementary,definition_8_2_1,exp_ne_zero,sub_eq_zero,eq_comm (a := z)]
 
 theorem p200_l12 (m : ℕ) {a : ℂ} (v : a ≠ 0) :
     SimpleZero (fun z => Elementary m (z/a)) a ∧
@@ -70,7 +70,7 @@ theorem lemma_8_2_2 {f : ℂ → ℂ} {U : Set ℂ} (o : IsOpen U)
     simpa [c,e,smul_eq_mul,mul_comm,mul_left_comm,mul_assoc] using
       (Complex.hasSum_taylorSeries_on_ball (((p027_l15 o).mp d).mono a) m).tendsto_sum_nat
   have L : Tendsto (fun N => ∑ n ∈ Finset.range N, c n) atTop (𝓝 (f 1).re) := by
-    simpa using (T 1 (by simp [mem_closedBall])).re
+    simpa [Function.comp_def,Complex.re_sum] using (continuous_re.tendsto _).comp (T 1 (by simp [mem_closedBall]))
   have E : f 1 = ((f 1).re : ℂ) := by
     apply tendsto_nhds_unique (T 1 (by simp [mem_closedBall]))
     simpa using L.ofReal
@@ -90,9 +90,8 @@ def defect (m : ℕ) (z : ℂ) := 1 - Elementary m z
 lemma diffCorrection (m : ℕ) (z : ℂ) : HasDerivAt (correction m) (geom m z) z := by
   apply HasDerivAt.fun_sum
   intro j _
-  convert ((hasDerivAt_pow (j+1) z).div_const (j+1 : ℂ)) using 1
-  push_cast
-  simp only [Nat.add_sub_cancel]
+  convert! ((hasDerivAt_pow (j+1) z).div_const (j+1 : ℂ)) using 1
+  simp only [Nat.cast_add,Nat.cast_one,Nat.add_sub_cancel]
   have : (j:ℂ)+1 ≠ 0 := by exact_mod_cast Nat.succ_ne_zero j
   field_simp
 
@@ -128,8 +127,8 @@ lemma rayPowerProduct {g : ℂ → ℂ} (d : AnalyticAt ℂ g 0) (k j : ℕ) :
     iteratedDeriv (k+j) (fun z => z^k*g z) 0 =
       (((k+j).choose k : ℂ) * k.factorial) * iteratedDeriv j g 0 := by
   rw [iteratedDeriv_fun_mul (by fun_prop) d.contDiffAt,Finset.sum_eq_single k]
-  · simp [iteratedDeriv_fun_pow_zero]
-  · intro i _ hi; simp [iteratedDeriv_fun_pow_zero,hi]
+  · simp [iteratedDeriv_fun_pow_zero,Nat.descFactorial_self]
+  · intro i _ hi; simp [iteratedDeriv_fun_pow_zero,hi] <;> left <;> right <;> omega
   · simp
 
 lemma weightPositive (m n : ℕ) : onRay (iteratedDeriv n (weight m) 0) := by
@@ -170,7 +169,7 @@ theorem p200_l97 (m : ℕ) : ∃ g, Holomorphic g univ ∧ (∀ z, defect m z = 
   refine ⟨((m+n).choose m : ℝ)*m.factorial*a /
     (((m+1+n).choose (m+1) : ℝ)*(m+1).factorial),by positivity,?_⟩
   push_cast
-  exact (eq_div_iff (by positivity)).mpr (by rw [mul_comm]; exact u)
+  exact (eq_div_iff (by exact mul_ne_zero (by exact_mod_cast v.ne') (by exact_mod_cast (Nat.factorial_pos (m+1)).ne'))).mpr (by rw [mul_comm]; exact u)
 abbrev DefectQuotientCoefficients := p200_l97
 
 theorem lemma_8_2_3 (m : ℕ) {z : ℂ} (hz : ‖z‖ ≤ 1) :

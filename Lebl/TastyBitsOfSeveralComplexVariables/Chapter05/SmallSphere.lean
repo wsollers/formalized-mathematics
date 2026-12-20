@@ -33,8 +33,9 @@ theorem p158_l70 (p : 0 < r) (B : FluxData (ball z r)) (v : IsOpen V)
   have e := theorem_5_1_1_gauss B isOpen_ball isBounded_ball v t h (mem_ball_self p)
   have a := theorem_5_1_1_gauss B isOpen_ball isBounded_ball v t
     (h.sub (contDiffOn_const (c := f z))) (mem_ball_self p)
-  simp only [sub_self,db,Chapter04.barred,fderiv_sub_const] at a e
-  simp only [db,Chapter04.barred]
+  have eq (i : Fin n) : db i (fun x => f x - f z) = db i f := by
+    funext x; simp [db,Chapter04.barred,fderiv_sub_const]
+  simp only [sub_self,eq] at a e
   linear_combination a - e
 abbrev SphereConstantAndError := @p158_l70
 

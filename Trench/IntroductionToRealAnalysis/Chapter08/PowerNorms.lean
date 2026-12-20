@@ -53,7 +53,7 @@ theorem p532_l03 (a b : ℝ) (hb : 0 < b) (hq : 1 < q) :
   have u : q ≠ 0 := (zero_lt_one.trans hq).ne'
   have k := (((Real.hasDerivAt_rpow_const (p := q) (x := b) (Or.inl hb.ne')).div_const q).const_add
     (a^p/p)).sub ((hasDerivAt_id' b).const_mul a)
-  refine ⟨by simpa [mul_div_cancel_left₀ _ u] using k,?_,mul_pos (sub_pos.mpr hq) (by positivity)⟩
+  refine ⟨by simpa [mul_div_cancel_left₀ _ u, Pi.sub_def] using k,?_,mul_pos (sub_pos.mpr hq) (by positivity)⟩
   simpa [show q-1-1 = q-2 by ring] using
     (Real.hasDerivAt_rpow_const (p := q-1) (x := b) (Or.inl hb.ne')).sub_const a
 abbrev YoungGapDerivatives := @p532_l03

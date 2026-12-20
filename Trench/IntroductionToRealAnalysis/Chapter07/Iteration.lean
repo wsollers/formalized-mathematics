@@ -62,7 +62,7 @@ theorem theorem_7_2_4 {n} {S : Set (X (prefixes n))} {f : X (prefixes n) → ℝ
   | next c r q ih =>
     obtain ⟨i,e⟩ := theorem_7_2_3 c isCompact_Icc r fun y hy => (ih y hy).1
     refine ⟨r,?_⟩
-    rw [← e]
+    erw [← e]
     exact .next (fun y hy => (ih y hy).2) i
 
 abbrev theorem_7_2_5 := @p106_l92

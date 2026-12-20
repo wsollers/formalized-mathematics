@@ -1,6 +1,8 @@
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter07.Comparison
 import Mathlib.Topology.Order.LiminfLimsup
 import Mathlib.Analysis.Convex.Slope
+import Mathlib.Analysis.Convex.Continuous
+import Mathlib.Analysis.Complex.Harmonic.MeanValue
 
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter07
@@ -32,7 +34,7 @@ lemma subAtFinite (o : IsOpen U) (k : UpperSemicontinuousOn f U)
   apply le_csInf (majorantExists j (k.mono (fun _ hw => (s (g hw)).1)))
   rintro _ ⟨v,c,m,rfl⟩
   have L : Real.circleAverage u z r = u z :=
-    (q.mono (show closedBall z |r| ⊆ closedBall z r by rw [abs_of_pos j])).circleAverage_eq
+    HarmonicOnNhd.circleAverage_eq (by rw [abs_of_pos j]; exact q)
   rw [e.eq_of_nhds,WithBot.coe_le_coe,← L]
   apply Real.circleAverage_mono
     ((q.contDiffOn.continuousOn.mono sphere_subset_closedBall).circleIntegrable j.le)
@@ -58,7 +60,7 @@ theorem proposition_7_4_4 (o : IsOpen U) (h : Subharmonic f U) (hp : p ∈ U) :
   refine le_antisymm ((limsup_le_iff (h₂ := i)).mpr k) ?_
   by_contra! e
   obtain ⟨a,v,w⟩ := exists_between e
-  cases a with
+  cases a using WithBot.recBotCoe with
   | bot => exact not_lt_bot v
   | coe a =>
     obtain ⟨R,A,s⟩ := Metric.mem_nhds_iff.mp (eventually_nhdsWithin_iff.mp
@@ -89,15 +91,16 @@ theorem exercise_7_4_8 (a : 0 < r) (k : ContinuousOn u (closedBall p r))
     intro z hz
     have m := mem_closedBall.mp hz
     rw [mem_ball,dist_eq_norm]
-    simp only [G,add_sub_cancel_left,norm_mul,norm_real,Real.norm_eq_abs,
-      abs_of_pos (sub_pos.mpr b₁),← dist_eq_norm]
+    simp only [G,add_sub_cancel_left,norm_mul,Complex.norm_real,Real.norm_eq_abs,
+      abs_of_pos (sub_pos.mpr b₁)]
+    rw [dist_eq_norm] at m
     exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left m (sub_pos.mpr b₁).le) (by nlinarith)
   refine ⟨G ⁻¹' ball p r,isOpen_ball.preimage D,S,(u ∘ G) + fun _ => ε/2,
     (exercise_7_1_4_a (isOpen_ball.preimage D) (fun z _ => by unfold G; fun_prop)
       (mapsTo_preimage G _) h).add (hc _),fun z hz => ?_⟩
   have q : dist (G z) z < δ := by
     rw [dist_eq_norm,show G z-z = -(t:ℂ)*(z-p) by unfold G; push_cast; ring,norm_mul,norm_neg,
-      norm_real,Real.norm_eq_abs,abs_of_pos b,← dist_eq_norm]
+      Complex.norm_real,Real.norm_eq_abs,abs_of_pos b,← dist_eq_norm]
     exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left (mem_closedBall.mp hz) b.le)
       ((lt_div_iff₀ a).mp b₂)
   have y := j _ (ball_subset_closedBall (S hz)) _ hz q
@@ -111,7 +114,7 @@ theorem p191_l28 (k : UpperSemicontinuousOn f U)
       ∀ g : ℂ → ℝ, Harmonic g V → (∀ z ∈ sphere p r, f z ≤ ↑(g z)) →
         ∀ z ∈ closedBall p r, f z ≤ ↑(g z)) : Subharmonic f U := by
   refine ⟨k,fun p r a s g c h b z hz => ?_⟩
-  cases e : f z with
+  cases e : f z using WithBot.recBotCoe with
   | bot => exact bot_le
   | coe x =>
     apply WithBot.coe_le_coe.mpr
@@ -175,7 +178,7 @@ abbrev FlatButNotConstant := p190_l81
 theorem exercise_7_4_11 (o : IsOpen U) {φ : ℝ → ℝ} (m : Monotone φ)
     (c : ConvexOn ℝ univ φ) (d : Subharmonic (fun z => ↑(u z)) U) :
     Subharmonic (fun z => ↑(φ (u z))) U := by
-  have C : Continuous φ := c.continuousOn isOpen_univ |>.continuous
+  have C : Continuous φ := continuousOn_univ.mp (c.continuousOn isOpen_univ)
   have k : UpperSemicontinuousOn (φ ∘ u) U := by
     intro z hz a j
     obtain ⟨b,l,t⟩ := ((C.continuousAt.eventually (gt_mem_nhds j)).filter_mono

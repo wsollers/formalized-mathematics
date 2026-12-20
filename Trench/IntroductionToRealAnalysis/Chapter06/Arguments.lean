@@ -129,7 +129,7 @@ theorem exercise_6_3_14_b (h : ArgChart G T) {a : ℝ} (s : segment ℝ x (a •
           simp only [ne_eq,smul_eq_zero,not_or] at y0
           exact y0.1 (le_antisymm f (add_nonneg hi (mul_nonneg hj ax.le)))
         refine ⟨-a/(1-a),1/(1-a),div_nonneg (by linarith) (by linarith),
-          div_nonneg one_pos.le (by linarith),by field_simp; ring,?_⟩
+          div_nonneg one_pos.le (by linarith),by rw [← add_div]; exact div_eq_of_eq_mul (by linarith) (by ring),?_⟩
         rw [smul_smul,← add_smul,show -a/(1-a)+1/(1-a)*a=0 by ring,zero_smul]
       simpa using (p 0 (s z)).2.2
     have w : polar !₂[(i+j*a)*G x 0,G x 1] = (i+j*a) • x := by
@@ -148,7 +148,8 @@ theorem exercise_6_3_14_c (h : ArgChart G T) {a b : ℝ} (pa : 0 < a) (ab : a �
     have l : ‖P t‖ = a := (polarLength !₂[a,t]).trans (abs_of_pos pa)
     exact s ⟨l.ge,l.le.trans ab⟩
   have d : Continuous P := by
-    apply PiLp.continuous_toLp.comp; apply continuous_pi
+    apply (PiLp.continuous_toLp 2 (fun _ : Fin 2 => ℝ)).comp (f := fun t => (P t).ofLp)
+    apply continuous_pi
     intro i; fin_cases i <;> simp [P,polar] <;> fun_prop
   have c : Continuous (fun t => G (P t) 1) :=
     (coord 1).continuous.comp ((argProperties h).1.2.2.1.continuousOn.comp_continuous d m)
@@ -158,7 +159,7 @@ theorem exercise_6_3_14_c (h : ArgChart G T) {a b : ℝ} (pa : 0 < a) (ab : a �
   have q := constantTurn isPreconnected_univ (c.sub continuous_id).continuousOn e
     (mem_univ (2*π)) (mem_univ 0)
   have l : P (2*π) = P 0 := by ext i; fin_cases i <;> simp [P,polar]
-  simp only [l] at q; linarith [pi_pos]
+  simp only [Pi.sub_apply,id_eq,l] at q; linarith [pi_pos]
 
 theorem exercise_6_3_14_d (h : ArgChart G T) : T ∉ 𝓝[≠] (0:E 2) := by
   intro t

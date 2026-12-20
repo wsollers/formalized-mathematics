@@ -1,6 +1,16 @@
 # Introduction to Real Analysis: coverage
 
-**Lean was not run. All proof drafts remain unverified.** Implemented counts
+**Build status**
+
+Lake includes this book in the [default build](../../BUILD.md).
+The pinned toolchain compiled all 259 modules and the book and author
+aggregates with `lake build Trench`. The [issue register](coverage/issues.json)
+tracks statements that remain unresolved as printed. The notes below
+describe the original source inventory.
+
+## Source inventory
+
+Implemented counts
 authored definitions and proof scripts; referenced counts directly reused
 notions. Open counts original statements not established as printed. The
 totals include separate records for corrections and counterexamples.
@@ -46,7 +56,7 @@ corrections:
 Reviewed the chapter and the selected answers from PDF 561 line 13 through
 PDF 563 line 58. The 616 records include 322 exercise records, counting
 subparts and shared questions separately. There are 163 answer links and
-21 hint links. The drafts in the 34 modules have not been compiled.
+21 hint links.
 
 | Section | Headings | Exercise records | Implemented | Referenced | Open |
 |---|---:|---:|---:|---:|---:|
@@ -112,8 +122,6 @@ The [17 open originals](coverage/issues.json) comprise:
   limits, not strict improperness as in (d): both derivatives already
   admit proper extensions at order two. The beta exponents in 3.4.11(b)
   must both exceed −1.
-
-These are uncompiled proof drafts, not verified results.
 
 ## Chapter 4
 
@@ -200,8 +208,6 @@ drafted corrections:
   derivative in 5.3.6(c) lacks a product-rule term. The proposed family
   in 5.3.8 allows cancellation, though one choice gives a valid example.
 
-**Lean was not run; the proof drafts remain unverified.**
-
 ## Chapter 6
 
 Reviewed the chapter and the selected answers from PDF 569 line 75 through
@@ -241,8 +247,6 @@ corrections and witnesses:
   the differential in 6.1.15(a) interchanges two powers, and 6.4.6(c)
   changes the input to a point where the equation has no solution.
 
-**Lean was not run; the proof drafts remain unverified.**
-
 ## Chapter 7
 
 The 31, 24 and 25 headings give 41, 52 and 34 exercise records. Of these
@@ -268,8 +272,6 @@ examples and supporting claims, with 61 answer links to PDF 575.
   in 7.3.14(a) has area 2/3, and all four components in 7.3.21 give
   zero by reflection. The original candidates and the calculations
   distinguishing them have separate records.
-
-**Lean was not run; the proof drafts remain unverified.**
 
 ## Chapter 8
 
@@ -305,4 +307,4 @@ corrections or applicable results in [the issue ledger](coverage/issues.json).
 **End of Trench.** All eight chapter lists are accounted for: 792 headings
 and 1,440 exercise records. PDF 560–575 has 674 answer links to Chapters
 1–7 and no Chapter 8 section. PDF 576–587 is the index. There is no next
-chapter in this edition. **Lean was not run; all drafts remain unverified.**
+chapter in this edition.

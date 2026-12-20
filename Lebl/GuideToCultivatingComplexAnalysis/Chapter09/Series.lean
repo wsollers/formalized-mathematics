@@ -17,7 +17,7 @@ theorem p218_l03 (e : Exhausts U E) (s : S ⊆ U) (h : sparse U S) :
   have b (n) : {p ∈ E n | p ∈ S ∧ ∀ i < n, p ∉ E i}.Finite :=
     (finiteCompact h (e.sub n) (e.compact n)).subset fun _ j => ⟨j.1,j.2.1⟩
   let T := fun n => (b n).toFinset
-  have m (n p) : p ∈ T n ↔ p ∈ E n ∧ p ∈ S ∧ ∀ i < n, p ∉ E i := by simp [T]
+  have m (n p) : p ∈ T n ↔ p ∈ E n ∧ p ∈ S ∧ ∀ i < n, p ∉ E i := by simp [T]; tauto
   refine ⟨T,m,fun p hp => ?_⟩
   have v : ∃ n, p ∈ E n := mem_iUnion.mp (e.cover.symm ▸ s hp)
   refine ⟨Nat.find v,(m _ _).mpr ⟨Nat.find_spec v,hp,fun i l => Nat.find_min v l⟩,?_⟩
@@ -35,8 +35,7 @@ def regularOff (S : Set ℂ) (P : ℂ → ℂ → ℂ) :=
 def budget (n : ℕ) := (1/2:ℝ)^(n+1)
 
 lemma budgetSum : Summable budget := by
-  simpa [budget,pow_succ] using
-    (summable_geometric_of_lt_one (by norm_num : 0 ≤ (1/2:ℝ)) (by norm_num)).mul_right (1/2)
+  exact (summable_geometric_of_lt_one (by norm_num : 0 ≤ (1/2:ℝ)) (by norm_num)).comp_injective Nat.succ_injective
 
 theorem p218_l09 (e : Exhausts U E) (b : Shells E S T) (d : regularOff S P) :
     ∃ R : ℕ → ℂ → ℂ, R 0 = 0 ∧ (∀ n, Rat (outside U) (R n)) ∧

@@ -49,11 +49,11 @@ theorem p551_l49_counterexample :
       ∃ x ∈ box ∞ b, ∀ y : BSeq, (∀ i ≥ 1, y i = 0) → ¬ dist x y < 1 := by
   refine ⟨fun i => if i = 1 then 1 else 0,?_,?_,spike 1,?_,?_⟩
   · apply tendsto_const_nhds.congr'
-    filter_upwards [eventually_gt_atTop 1] with i hi using (if_neg hi.ne).symm
-  · intro i _; split <;> norm_num
+    filter_upwards [eventually_gt_atTop 1] with i hi using (if_neg hi.ne').symm
+  · intro i _; dsimp only; split <;> norm_num
   · intro i; by_cases e : i = 1
     · simp [e,spike]
-    simp [spike,lp.coeFn_single,Pi.single_apply,e,e.symm]
+    simp [spike,lp.coeFn_single,Pi.single_apply,e,Ne.symm e]
   intro y hy a
   have k := (coordLe (spike 1) y 1).trans_lt a
   simp [spike,hy 1 le_rfl,Real.dist_eq] at k
@@ -108,8 +108,8 @@ theorem p551_l49_corrected (h : Tendsto b atTop (𝓝 0)) {ε : ℝ} (e : 0 < ε
   change ‖x i - extend u i‖ ≤ _
   rw [Real.norm_eq_abs]
   rcases lt_or_ge i N with hi|hi
-  · exact Finset.le_max' _ _ (Finset.mem_insert_of_mem
-      (Finset.mem_image.mpr ⟨i,Finset.mem_range.mpr hi,rfl⟩))
+  · apply Finset.le_max' A
+    exact Finset.mem_insert_of_mem (Finset.mem_image.mpr ⟨i,Finset.mem_range.mpr hi,rfl⟩)
   simp only [extend,dif_neg (not_lt.mpr hi),sub_zero]
   exact (hx i).trans ((k i hi).le.trans pos)
 abbrev TruncatedFiniteNetWithMargin := @p551_l49_corrected

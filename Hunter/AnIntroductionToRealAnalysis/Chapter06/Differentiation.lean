@@ -97,7 +97,7 @@ theorem theorem_6_14 (a : ℕ → ℝ) : radius (diffCoeff a) = radius a := by
     obtain ⟨s, hs, hs'⟩ := ENNReal.lt_iff_exists_nnreal_btwn.mp hr
     have hq := p084_l61_corrected (x := r) (s := s)
       (by rw [abs_of_nonneg r.coe_nonneg]; exact_mod_cast hs)
-    have hp : 0 < (s : ℝ) := by exact_mod_cast (bot_le.trans_lt hs : (0 : ℝ≥0∞) < s)
+    have hp : 0 < (s : ℝ) := ENNReal.coe_pos.mp (bot_le.trans_lt hs)
     obtain ⟨M, _, hM⟩ := (p078_l56 ((theorem_6_2 a 0).1.1 (s : ℝ)
       (by simpa using hs'))).2.1
     have hu : Summable (atPoint (diffCoeff a) 0 r) := by
@@ -115,11 +115,12 @@ theorem p085_l38 (a : ℕ → ℝ) (c x : ℝ) (n : ℕ) :
     HasDerivAt (Prefix (Terms a c) (n + 1)) (Prefix (Terms (diffCoeff a) c) n x) x := by
   induction n with
   | zero =>
-    simpa [Prefix, p069_l33, Terms, definition_6_1] using hasDerivAt_const x (a 0)
+    unfold Prefix p069_l33
+    simpa [Terms, definition_6_1] using hasDerivAt_const x (a 0)
   | succ n ih =>
     have hd : HasDerivAt (Terms a c (n + 1)) (Terms (diffCoeff a) c n x) x := by
       have he := (((hasDerivAt_id' x).sub_const c).pow (n + 1)).const_mul (a (n + 1))
-      convert he using 1
+      convert! he using 1
       <;> simp [Terms, definition_6_1, diffCoeff] <;> ring
     have e (b : ℕ → ℝ) (k : ℕ) : Prefix (Terms b c) (k + 1) =
         fun t => Prefix (Terms b c) k t + Terms b c k t := by

@@ -217,7 +217,7 @@ theorem definition_7_30_2 (A : Set X) (x : X) :
   constructor
   · rintro ⟨hx, h⟩
     obtain ⟨r, hr⟩ := not_forall.mp h
-    obtain ⟨hr, hs⟩ := not_imp.mp hr
+    obtain ⟨hr, hs⟩ := Classical.not_imp.mp hr
     refine ⟨r, hr, Subset.antisymm ?_ (singleton_subset_iff.mpr ⟨mem_ball_self hr, hx⟩)⟩
     intro y hy
     apply mem_singleton_iff.mpr

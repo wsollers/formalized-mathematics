@@ -37,7 +37,8 @@ theorem p342_l33 (u v : E 2) (a : wedge u v ≠ 0) (d : DifferentiableAt ℝ f x
   intro C
   have k (w) : Tendsto (slopeRay f x w) (𝓝[≠] 0)
       (𝓝 (part f x 0*w 0+part f x 1*w 1)) := by
-    simpa [slopeRay,Fin.sum_univ_succ,smul_eq_mul,div_eq_inv_mul] using
+    unfold slopeRay
+    simpa [Fin.sum_univ_succ,smul_eq_mul,div_eq_inv_mul] using
       hasLineDerivAt_iff_tendsto_slope_zero.mp (exercise_5_3_19_a d w)
   constructor
   · intro t ht w hw
@@ -52,8 +53,8 @@ theorem p342_l33 (u v : E 2) (a : wedge u v ≠ 0) (d : DifferentiableAt ℝ f x
   · intro i
     have e := (p342_l13 u v _ _ a (part f x 0) (part f x 1)).mp ⟨rfl,rfl⟩
     fin_cases i
-    · rw [e.1]; exact (((k u).mul_const (v 1)).sub ((k v).mul_const (u 1))).div_const _
-    · rw [e.2]; exact (((k v).mul_const (u 0)).sub ((k u).mul_const (v 0))).div_const _
+    · rw [show part f x (⟨0, by decide⟩ : Fin 2) = _ from e.1]; exact (((k u).mul_const (v 1)).sub ((k v).mul_const (u 1))).div_const _
+    · rw [show part f x (⟨1, by decide⟩ : Fin 2) = _ from e.2]; exact (((k v).mul_const (u 0)).sub ((k u).mul_const (v 0))).div_const _
 
 theorem exercise_5_3_23 (x y z : E 2) :
     (∃ w : E 2, w ≠ 0 ∧ ∃ a b : ℝ, y = x+a • w ∧ z = x+b • w) ↔
@@ -129,8 +130,8 @@ theorem exercise_5_3_25 {a b c : ℝ} (d : DifferentiableAt ℝ f x)
     apply k.congr'; filter_upwards [self_mem_nhdsWithin] with y hy
     exact div_mul_cancel₀ _ (norm_ne_zero_iff.mpr (sub_ne_zero.mpr hy))
   have w := tendsto_nhds_unique ((show ContinuousAt r x by
-    unfold r; fun_prop (disch := exact d.continuousAt)).tendsto.mono_left nhdsWithin_le_nhds) l
-  simp [r] at w; subst a
+    have df := d.continuousAt; unfold r; fun_prop).tendsto.mono_left nhdsWithin_le_nhds) l
+  simp [r,sub_eq_zero] at w; subst a
   have v : HasFDerivAt f (p335_l10 ![b,c]) x := by
     rw [errorTest]
     let u := fun y => (f y-f x-p335_l10 ![b,c] (y-x))/‖y-x‖

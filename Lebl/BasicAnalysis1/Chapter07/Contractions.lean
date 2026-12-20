@@ -68,7 +68,7 @@ theorem exercise_7_6_8_a (j : k < 1) (h : Slope f k) {p : X} (e : f p = p) (x : 
   by_cases i : 0 ≤ k
   · have a := (toContracting i j h).dist_le_of_fixedPoint (f^[n] x) (show IsFixedPt f p from e)
     rw [dist_comm,dist_comm (f x),mul_comm]
-    rw [← iterate_succ_apply'] at a
+    rw [← iterate_succ_apply' f n x] at a
     exact a.trans (div_le_div_of_nonneg_right ((p296_l28 i j h x).2.1 n) (sub_pos.mpr j).le)
   · have q : x = p := by
       by_contra w
@@ -102,7 +102,7 @@ abbrev DiscreteContractionsConstant := @exercise_7_6_10_corrected -- 300:37-39 T
 
 theorem exercise_7_6_10_counterexample : DiscreteDistances Empty ∧ Contraction (id : Empty → Empty) ∧
     ¬∃ c : Empty, ∀ x, id x = c :=
-  ⟨fun x => nomatch x,⟨0,zero_lt_one,fun x => nomatch x⟩,fun ⟨x,_⟩ => nomatch x⟩
+  ⟨(fun x => nomatch x),⟨0,zero_lt_one,(fun x => nomatch x)⟩,fun ⟨x,_⟩ => nomatch x⟩
 abbrev EmptyContractionHasNoConstantValue := exercise_7_6_10_counterexample -- 300:37-39 The empty self-map is contractive but its codomain has no element.
 
 theorem exercise_7_6_11 [Nonempty X] [CompleteSpace X] (K : ℕ → ℝ)

@@ -70,10 +70,10 @@ theorem lemma_3_2_1 {p q : Part a b} {n : ℕ} (h : Bounds f a b (-M) M) (i : Ad
     q.L f - p.L f ∈ Icc 0 (2*M*n*p123_l17 p) := by
   induction i with
   | zero => simp
-  | @next x y n p q r _ cut ih =>
-    obtain ⟨i,u,v⟩ := ih h
+  | @next n p q r _ cut ih =>
+    obtain ⟨i,u,v⟩ := ih
     obtain ⟨j,w,z⟩ := p137_l22 h cut
-    obtain ⟨l,t⟩ := h x (left_mem_Icc.mpr p.le)
+    obtain ⟨l,t⟩ := h a (left_mem_Icc.mpr p.le)
     have m := mul_le_mul_of_nonneg_left i (show 0 ≤ 2*M by linarith)
     rw [Nat.cast_succ]
     exact ⟨j.trans i,⟨by linarith [u.1,w.1],by linarith [u.2,w.2]⟩,

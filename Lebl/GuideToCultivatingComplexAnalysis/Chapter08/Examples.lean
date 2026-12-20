@@ -48,7 +48,7 @@ theorem exercise_8_2_2 :
     exact ⟨by exact_mod_cast abs_le.mp r,by exact_mod_cast abs_le.mp u⟩
   let μ : ℂ → ℕ := fun z => if z ∈ range latticePoint then 1 else 0
   have J : lists lattice μ := ⟨h,fun z _ => by
-    rw [copiesInjective (inj.comp (Denumerable.eqv (ℤ × ℤ)).symm.injective),E]; rfl⟩
+    erw [copiesInjective (inj.comp (Denumerable.eqv (ℤ × ℤ)).symm.injective),E]⟩
   have Z : μ 0 = 1 := if_pos ⟨(0,0),by simp [latticePoint]⟩
   simpa only [Z] using theorem_8_2_4 J (p201_l42 h)
 abbrev GaussianLatticeProduct := exercise_8_2_2
@@ -66,7 +66,7 @@ lemma invertedFactor {a z : ℂ} (v : z ≠ 0) (m : ℕ) (e : a = z) :
     div_ne_zero (exp_ne_zero _) v,?_⟩⟩
   filter_upwards [isOpen_ne.mem_nhds v] with x hx
   simp only [Elementary,definition_8_2_1,pow_one,smul_eq_mul,weight]
-  field_simp; ring
+  field_simp <;> ring
 
 theorem exercise_8_2_3 {a : ℕ → ℂ} (v : ∀ i, a i ≠ 0) (t : Tendsto a atTop (𝓝 0)) :
     normalProduct (puncturedProduct a) {0}ᶜ ∧
@@ -139,6 +139,7 @@ theorem exercise_8_2_11 :
     constructor
     · rintro ⟨i,rfl⟩; exact ⟨e i,by simp [spiral,e,ofReal_exp]⟩
     · rintro ⟨n,rfl⟩; exact ⟨e.symm n,by simp [spiral,e,ofReal_exp]⟩
+  dsimp only
   rw [← b,← copiesInjective j z]
   exact countProduct o d H hz (h {z} (singleton_subset_iff.mpr hz) isCompact_singleton)
     (fun i => (openFactorZeros o q hz i).1) fun i => (openFactorZeros o q hz i).2

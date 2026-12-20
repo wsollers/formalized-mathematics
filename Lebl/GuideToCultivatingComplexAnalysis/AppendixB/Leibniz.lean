@@ -46,7 +46,7 @@ abbrev SmoothDivisionByTheCoordinate := @exercise_B_2_6_a
 
 theorem exercise_B_2_6_b {f g : ℝ → ℝ} (c : ContDiff ℝ ∞ g)
     (e : ∀ x, f x = x*g x) (h : deriv f 0 ≠ 0) : g 0 ≠ 0 := by
-  have d := (hasDerivAt_id' (0:ℝ)).mul ((contDiff_infty_iff_deriv.mp c).1 0).hasDerivAt
+  have d := (hasDerivAt_id' (0:ℝ)).fun_mul ((contDiff_infty_iff_deriv.mp c).1 0).hasDerivAt
   rw [funext e,d.deriv,one_mul,zero_mul,add_zero] at h
   exact h
 abbrev NonzeroSlopeForcesNonzeroFactor := @exercise_B_2_6_b

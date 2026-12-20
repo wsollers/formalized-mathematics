@@ -50,7 +50,7 @@ private lemma jump {r R : ℝ} {w : ℂ} (hr : 0 < r) (hw : r < ‖w‖) (hR : �
     rw [← smul_eq_mul,← circleIntegral.integral_smul_const,← circleIntegral.integral_sub]
     · apply circleIntegral.integral_congr hs.le
       intro t ht
-      rw [dslope_of_ne _ (ne t ht),slope_def_field,smul_eq_mul,sub_div,div_eq_mul_inv (g w),mul_comm (g w)]
+      dsimp only; rw [dslope_of_ne _ (ne t ht),slope_def_field,smul_eq_mul,sub_div,div_eq_mul_inv (g w),mul_comm (g w)]
     · exact (hg.div (continuousOn_id.sub continuousOn_const)
         (fun t ht => sub_ne_zero.mpr (ne t ht))).circleIntegrable hs.le
     · exact (hc.smul continuousOn_const).circleIntegrable hs.le
@@ -147,7 +147,8 @@ private lemma panel_diff {b : Bool} {x : Space n} (ho : IsOpen U)
       have hn : ∀ z ∈ W, L z ≠ 0 := fun _ h => h.2
       cases b
       · exact dl.differentiableOn.inv hn
-      · exact DifferentiableOn.div (by unfold tail; fun_prop) dl.differentiableOn hn
+      · simp only [kernel,↓reduceIte,div_eq_mul_inv]
+        exact DifferentiableOn.mul (by unfold tail; fun_prop) (dl.differentiableOn.inv hn)
     exact DifferentiableOn.mul (by fun_prop) (df.mul dk)
   have eq (y : Space n) (t : ℂ) :
       line (base y) v t 0 = t ∧ tail (line (base y) v t) = y := by
@@ -171,7 +172,7 @@ private lemma panel_diff {b : Bool} {x : Space n} (ho : IsOpen U)
   intro t ht
   have hn : t ≠ 0 := by
     rintro rfl
-    simpa [mem_sphere,hr.1.ne'] using ht
+    simpa [mem_sphere,hr.1.ne] using ht
   simp only [comp_apply,G,A,(eq y t).1,(eq y t).2,sub_zero,smul_eq_mul,inv_mul_cancel_left₀ hn]
 
 private lemma project_diff {b : Bool} (ho : IsOpen U) (hf : definition_1_1_2 U f)
@@ -213,8 +214,10 @@ private lemma reconstruct {x : Space n} (hf : definition_1_1_2 U f)
     have hn' := kernel_ok hr hr (show t ∈ annulus r r from
       ⟨sphere_subset_closedBall ht,fun e => (mem_ball.mp e).ne (mem_sphere.mp ht)⟩)
     simp only [invert,update_self,update_idem,kernel,↓reduceIte,slice] at hn' ⊢
-    field_simp
-    <;> ring
+    field_simp [hn,hn']
+    <;> ring_nf
+    have ht' : -t + x i ≠ 0 := by rw [neg_add_eq_sub]; exact sub_ne_zero.mpr (sub_ne_zero.mp hn).symm
+    field_simp; ring
   have hp : (∮ t in C(0,R), f (update x i t) * kernel false (x i) t) =
       (∮ t in C(0,R), slice f x i t / (t-x i)) := by
     simp [kernel,slice,div_eq_mul_inv]
@@ -328,7 +331,7 @@ private lemma ordinary_expansion (hB : shape B) (hf : definition_1_1_2 (region B
     ⟨B,by ext x; simp [region,Set.pi],hB⟩
   refine ⟨extend e c 0,?_,?_⟩
   · intro α j _ hn
-    apply extend_apply' c 0
+    apply Function.extend_apply' (f := e) c (fun _ => (0:ℂ))
     rintro ⟨β,rfl⟩
     exact (Int.natCast_nonneg _).not_gt hn
   intro K hK hk
@@ -336,7 +339,7 @@ private lemma ordinary_expansion (hB : shape B) (hf : definition_1_1_2 (region B
   unfold HasSumUniformlyOn at ht ⊢
   refine (hi.hasSum_iff ?_).mp ?_
   · intro β hβ
-    simp [extend_apply' c 0 β hβ]
+    simp [show Function.extend e c 0 β = 0 from Function.extend_apply' (f := e) c (fun _ => (0:ℂ)) β hβ]; rfl
   · simpa only [comp_def,hi.extend_apply, e, p019_l30, p019_l03, p018_l35, zpow_natCast,
       sub_zero,c] using ht
 
@@ -357,7 +360,7 @@ lemma expand (hB : shape B) (hf : definition_1_1_2 (region B S) f) :
     refine ⟨fun α => c α + d (reverse i α),?_,?_⟩
     · intro α j hj hα
       simp only [Finset.mem_insert,not_or] at hj
-      rw [hc α j hj.2 hα,hd _ j hj.2 (by simpa [reverse,update_of_ne hj.1]),zero_add]
+      dsimp only; rw [hc α j hj.2 hα,hd _ j hj.2 (by simpa [reverse,update_of_ne hj.1]),zero_add]
     intro K hK hk
     have hs : K ⊆ region B S := fun x hx j => ⟨(hK hx j).1,
       fun h => (hK hx j).2 (Finset.mem_insert_of_mem h)⟩

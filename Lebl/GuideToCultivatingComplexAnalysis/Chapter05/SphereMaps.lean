@@ -13,19 +13,18 @@ private def sourceChart (p : RiemannSphere) := p.elim
   (fun z : ℂ => Reciprocal (finPt z)) (fun c => fun z => finPt (c+z))
 
 private lemma chartZero (p) : sourceChart p 0 = p := by
-  cases p with
+  cases p using OnePoint.rec with
   | infty => exact recipZero
   | coe c => exact congrArg finPt (add_zero c)
 
 private lemma chartMap (p) : map (sourceChart p) (𝓝 0) = 𝓝 p := by
-  cases p with
+  cases p using OnePoint.rec with
   | infty =>
     change map (Reciprocal ∘ finPt) (𝓝 0) = _
     rw [← map_map,← OnePoint.nhds_coe_eq,p019_l04]
   | coe c =>
     change map (finPt ∘ (c+·)) (𝓝 0) = _
     rw [← map_map,map_add_left_nhds_zero,OnePoint.nhds_coe_eq]
-    rfl
 
 private lemma chartData (h : SphereHolomorphicAt F p) :
     ∃ (T : RiemannSphere ≃ₜ RiemannSphere) (g : ℂ → ℂ), AnalyticAt ℂ g 0 ∧
@@ -36,9 +35,9 @@ private lemma chartData (h : SphereHolomorphicAt F p) :
   have e : ∀ᶠ z in 𝓝 0, T (F (sourceChart p z)) = finPt (g z) := by
     by_cases j : F p = ∞
     · simp only [T,if_pos j]
-      simpa only [if_pos j] using b
+      simpa only [if_pos j] using! b
     · simp only [T,if_neg j]
-      simpa only [if_neg j] using b
+      simpa only [if_neg j] using! b
   exact ⟨T,g,a,by simpa only [chartZero] using e.self_of_nhds,e⟩
 
 private lemma sphereContinuous (h : ∀ p, SphereHolomorphicAt F p) : Continuous F := by
@@ -85,11 +84,11 @@ private lemma sphereNonflat (h : ∀ p, SphereHolomorphicAt F p)
     intro l
     obtain ⟨z,hz,k⟩ := mem_closure_iff_nhds.mp hx _ (eventually_nhdsWithin_iff.mp l)
     have u : z ≠ x := by rintro rfl; exact j k
-    exact hz u (interior_subset k)
+    exact hz u (interior_subset (s := S) k)
   intro l
   have b := (show IsClopen (interior S) from ⟨c,isOpen_interior⟩).eq_univ
     ⟨p,mem_interior_iff_mem_nhds.mpr l⟩
-  exact n ⟨F p,fun z => interior_subset (show z ∈ interior S by rw [b]; trivial)⟩
+  exact n ⟨F p,fun z => interior_subset (s := S) (show z ∈ interior S by rw [b]; trivial)⟩
 
 theorem exercise_5_2_25_corrected (h : ∀ p, SphereHolomorphicAt F p)
     (n : ¬∃ w, ∀ z, F z = w) (w : RiemannSphere) : {z | F z = w}.Finite := by
@@ -127,7 +126,7 @@ abbrev SphereConstantOrOnto := @exercise_5_2_26
 private def scalar (p : RiemannSphere) : ℂ := p.elim 0 id
 
 private lemma scalarInv (p : RiemannSphere) : scalar (Reciprocal p) = (scalar p)⁻¹ := by
-  cases p with
+  cases p using OnePoint.rec with
   | infty => simp [scalar]
   | coe z =>
     by_cases h : z = 0
@@ -141,10 +140,10 @@ private lemma planeRegular (h : ∀ p, SphereHolomorphicAt F p) {p : ℂ}
   classical
   obtain ⟨g,a,b⟩ := h (finPt p)
   have E : ∀ᶠ t in 𝓝 (0:ℂ), F (finPt (p+t)) = finPt (g t) := by
-    simpa only [if_neg u,id_eq] using b
+    simpa only [if_neg u,id_eq] using! b
   apply (a.comp_of_eq (show AnalyticAt ℂ (fun z => z-p) p from
     analyticAt_id.sub analyticAt_const) (sub_self _)).congr
-  rw [← map_add_left_nhds_zero p,eventually_map]
+  rw [← map_add_left_nhds_zero p,Filter.EventuallyEq,eventually_map]
   filter_upwards [E] with t ht
   simp only [Function.comp_apply,show p+t-p = t by ring,planeValue,ht]
   rfl
@@ -155,11 +154,11 @@ private lemma planePole (h : ∀ p, SphereHolomorphicAt F p)
   classical
   obtain ⟨g,a,b⟩ := h (finPt p)
   have E : ∀ᶠ t in 𝓝 (0:ℂ), Reciprocal (F (finPt (p+t))) = finPt (g t) := by
-    simpa only [if_pos u] using b
+    simpa only [if_pos u] using! b
   have A : AnalyticAt ℂ (planeValue F)⁻¹ p := by
     apply (a.comp_of_eq (show AnalyticAt ℂ (fun z => z-p) p from
       analyticAt_id.sub analyticAt_const) (sub_self _)).congr
-    rw [← map_add_left_nhds_zero p,eventually_map]
+    rw [← map_add_left_nhds_zero p,Filter.EventuallyEq,eventually_map]
     filter_upwards [E] with t ht
     simp only [Function.comp_apply,show p+t-p = t by ring,Pi.inv_apply,planeValue,← scalarInv,ht]
     rfl
@@ -188,7 +187,7 @@ private lemma infinityMeromorphic (h : ∀ p, SphereHolomorphicAt F p) :
   · apply a.meromorphicAt.inv.congr
     filter_upwards [self_mem_nhdsWithin,b.filter_mono nhdsWithin_le_nhds] with z hz k
     have j : Reciprocal (F (Reciprocal (finPt z))) = finPt (g z) := by
-      simpa only [if_pos u] using k
+      simpa only [if_pos u] using! k
     rw [recipFin hz] at j
     have l := congrArg scalar j
     rw [scalarInv] at l
@@ -196,7 +195,7 @@ private lemma infinityMeromorphic (h : ∀ p, SphereHolomorphicAt F p) :
     rw [one_div,← inv_inv (scalar _),l]; rfl
   apply a.meromorphicAt.congr
   filter_upwards [self_mem_nhdsWithin,b.filter_mono nhdsWithin_le_nhds] with z hz k
-  have j : F (Reciprocal (finPt z)) = finPt (g z) := by simpa only [if_neg u,id_eq] using k
+  have j : F (Reciprocal (finPt z)) = finPt (g z) := by simpa only [if_neg u,id_eq] using! k
   rw [recipFin hz] at j
   change g z = scalar (F (finPt (1/z)))
   rw [one_div,j]; rfl
@@ -224,7 +223,7 @@ theorem exercise_5_2_27 (h : ∀ p, SphereHolomorphicAt F p) :
       (Eventually.of_forall e)⟩
   by_cases n : ∃ w, ∀ z, F z = w
   · obtain ⟨w,e⟩ := n
-    cases w with
+    cases w using OnePoint.rec with
     | infty => exact ⟨1,0,by simp,by simp [ratio,e]⟩
     | coe w => exact ⟨Polynomial.C w,1,by simp,by simp [ratio,e,finPt]⟩
   let S := {z : ℂ | F (finPt z) = ∞}
@@ -299,7 +298,7 @@ theorem exercise_5_2_27 (h : ∀ p, SphereHolomorphicAt F p) :
   unfold g
   rw [mul_div_cancel_left₀ _ (N z l)]
   unfold planeValue
-  cases C : F (finPt z) with
+  cases C : F (finPt z) using OnePoint.rec with
   | infty => exact (l C).elim
   | coe x => rfl
 abbrev RationalSphereMaps := @exercise_5_2_27
@@ -318,7 +317,7 @@ private lemma finiteLftGerm (M : LFT) (g : ℂ → ℂ) (a : AnalyticAt ℂ g 0)
   rw [p021_l20,ratio,if_neg hz]
 
 private lemma lftChart (M : LFT) (p) : ∃ A : LFT, ∀ z, M • sourceChart p z = A • finPt z := by
-  cases p with
+  cases p using OnePoint.rec with
   | infty => exact ⟨M*Inversion,fun z => by rw [mul_smul,p022_l18]; rfl⟩
   | coe c =>
     refine ⟨M*Translation c,fun z => ?_⟩
@@ -353,14 +352,14 @@ private lemma finiteNormalized (h : SphereHolomorphicAt F p) (M : LFT)
   by_cases k : F p = ∞
   · have B : ∀ᶠ z in 𝓝 0, F (sourceChart p z) = Inversion • finPt (f z) := by
       filter_upwards [b] with z hz
-      rw [p022_l18,← hz,if_pos k,recipTwice _]
+      rw [p022_l18,← hz,if_pos k,recipTwice _]; rfl
     obtain ⟨g,u,l⟩ := finiteLftGerm (M*Inversion) f a (by
       rw [mul_smul,← B.self_of_nhds,chartZero]; exact n)
     refine ⟨g,u,?_⟩
     filter_upwards [B,l] with z hz v
     rw [hz,← mul_smul,v]
   have B : ∀ᶠ z in 𝓝 0, F (sourceChart p z) = finPt (f z) := by
-    simpa only [if_neg k,id_eq] using b
+    simpa only [if_neg k,id_eq] using! b
   obtain ⟨g,u,l⟩ := finiteLftGerm M f a (by rw [← B.self_of_nhds,chartZero]; exact n)
   refine ⟨g,u,?_⟩
   filter_upwards [B,l] with z hz v
@@ -369,7 +368,7 @@ private lemma finiteNormalized (h : SphereHolomorphicAt F p) (M : LFT)
 theorem exercise_5_2_28 (h : ∀ p, SphereHolomorphicAt F p) (i : Function.Injective F) :
     ∃ M : LFT, ∀ z, F z = M • z := by
   obtain ⟨M,b⟩ : ∃ M : LFT, M • F ∞ = ∞ := by
-    cases F ∞ with
+    cases F ∞ using OnePoint.rec with
     | infty => exact ⟨1,one_smul _ _⟩
     | coe c => exact ⟨Inversion*Translation (-c),by rw [mul_smul,translateFin,
         add_neg_cancel,p022_l18,recipZero]⟩
@@ -383,7 +382,7 @@ theorem exercise_5_2_28 (h : ∀ p, SphereHolomorphicAt F p) (i : Function.Injec
     fun e => OnePoint.coe_ne_infty z (j (e.trans b.symm))
   choose g E using (show ∀ z, ∃ w, H (finPt z) = finPt w from by
     intro z
-    cases a : H (finPt z) with
+    cases a : H (finPt z) using OnePoint.rec with
     | infty => exact (N z a).elim
     | coe w => exact ⟨w,rfl⟩)
   have d : Holomorphic g univ := by
@@ -404,7 +403,7 @@ theorem exercise_5_2_28 (h : ∀ p, SphereHolomorphicAt F p) (i : Function.Injec
     intro w
     obtain ⟨p,hp⟩ := s (M⁻¹ • finPt w)
     have k : H p = finPt w := by simp [H,hp]
-    cases p with
+    cases p using OnePoint.rec with
     | infty => exact (OnePoint.coe_ne_infty w (k.symm.trans b)).elim
     | coe z => exact ⟨z,trivial,OnePoint.coe_injective ((E z).symm.trans k)⟩
   have A := (theorem_5_6_3 isOpen_univ d u).2.2
@@ -413,7 +412,7 @@ theorem exercise_5_2_28 (h : ∀ p, SphereHolomorphicAt F p) (i : Function.Injec
   refine ⟨M⁻¹*(Translation c * Dilation a n),fun p => ?_⟩
   have R : M • F p = (Translation c * Dilation a n) • p := by
     rw [mul_smul]
-    cases p with
+    cases p using OnePoint.rec with
     | infty => simpa using b
     | coe z => rw [dilateFin,translateFin,← l]; exact E z
   rw [mul_smul,← R,inv_smul_smul]

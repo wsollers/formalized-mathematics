@@ -13,8 +13,12 @@ theorem p156_l18 (p : 0 < r)
     (k : |x| < r) : HasSum (fun n => dc c n*(x : ℂ)^n) (deriv f (a+x)) := by
   have H := (realOnDisk p h).fderiv.hasSum (y := x) (by simpa [Metric.eball_ofReal,
     Metric.mem_ball,Real.dist_eq] using k)
-  have v := H.map (ContinuousLinearMap.apply ℝ ℂ (1 : ℝ))
-  simpa [deriv,dc,apply_eq_pow_smul_coeff,Complex.real_smul,nsmul_eq_mul,mul_comm] using v
+  have v := H.map (ContinuousLinearMap.apply ℝ ℂ (1 : ℝ)) (by fun_prop)
+  simp only [ContinuousLinearMap.apply_apply, apply_eq_pow_smul_coeff, ContinuousLinearMap.smul_apply,
+    Complex.real_smul,Complex.ofReal_pow] at v
+  simp only [Function.comp_def,ContinuousLinearMap.apply_apply, ContinuousLinearMap.smul_apply,
+    derivSeries_coeff_one,realCoeff,Complex.real_smul,Complex.ofReal_pow,nsmul_eq_mul] at v
+  simpa only [dc,mul_comm ((x:ℂ)^_)] using! v
 abbrev DifferentiateRealSeries := @p156_l18 -- 156:18-36 Differentiate the series in its real argument and shift the coefficient index by one.
 
 theorem p156_l36 (c : ℕ → ℂ) : Radius (dc c) = Radius c := by
@@ -36,10 +40,15 @@ theorem p156_l36 (c : ℕ → ℂ) : Radius (dc c) = Radius c := by
     have b := (realSeries c).radius_le_radius_derivSeries
     have e : Radius c ≤ (realSeries c).radius := radius_le_of_le (fun n => by
       simp [norm_apply_eq_norm_coef,ofScalars_norm])
-    exact hd.le.trans ((e.trans b).trans (radius_le_of_le (fun n => by
+    apply (hd.trans k).le.trans
+    apply (e.trans b).trans
+    unfold Radius
+    apply radius_le_of_le
+    intro n
+    ·
       rw [ofScalars_norm,norm_apply_eq_norm_coef]
       have t := ((realSeries c).derivSeries.coeff n).le_opNorm (1 : ℝ)
-      simpa [dc,nsmul_eq_mul] using t)))
+      simpa [dc,nsmul_eq_mul] using t
 abbrev SameDerivativeRadius := p156_l36 -- 156:36-37 Differentiation neither shrinks nor enlarges the convergence radius.
 
 theorem p156_l51 (p : 0 < r)
@@ -60,6 +69,7 @@ theorem p156_l64 (p : 0 < r)
     (h : ∀ x : ℝ, |x| < r → OrderedSum (fun n => c n*(x : ℂ)^n) (f (a+x))) (n : ℕ) :
     c n = iteratedDeriv n f a / (n.factorial : ℂ) := by
   rw [p156_l61 (realOnDisk p h),realCoeff,nsmul_eq_mul]
+  have hn : (n.factorial : ℂ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero n
   field_simp
 abbrev UniqueTaylorData := @p156_l64 -- 156:61-64 Recover complex coefficients from real derivatives.
 

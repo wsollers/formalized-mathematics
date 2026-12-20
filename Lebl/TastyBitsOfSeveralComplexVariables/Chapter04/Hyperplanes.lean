@@ -9,6 +9,9 @@ variable {n p q : ℕ} {U : Set (Space (n+1))} {V : Set (Space n)} {c : ℂ}
 
 def face (c : ℂ) (x : Space n) : Space (n+1) := Fin.cons c x
 def drop (z : Space (n+1)) : Space n := fun i => z i.succ
+
+@[simp] lemma drop_cons (c : ℂ) (y : Space n) : drop (Fin.cons c y) = y := by
+  funext i; simp [drop]
 def liftSet (s : Block n) := s.map (Fin.succEmb n)
 
 lemma face_diff (c : ℂ) : Differentiable ℂ (face (n := n) c) := by
@@ -39,7 +42,7 @@ lemma bar_face {f : Space (n+1) → ℂ} {x : Space n} (d : DifferentiableAt ℝ
     apply congrArg f
     funext j
     cases j using Fin.cases with
-    | zero => simp [face]
+    | zero => simp [face,update_of_ne (Ne.symm (Fin.succ_ne_zero i))]
     | succ j => by_cases t : j = i <;> simp [face,t,update_of_ne]
   rw [bar_slice (d.comp x ((face_diff c x).restrictScalars ℝ)),e,bar_slice d]
   simp [face]
@@ -108,7 +111,7 @@ lemma lift_closed (o : IsOpen V) {a : Column n} (h : Cycle V q a) :
       exact (h.1.1 S).comp (by unfold drop; fun_prop) (mapsTo_preimage _ _)
     intro T t
     by_cases m : 0 ∈ T
-    · rw [no_normal _ m]; exact EqOn.refl _ _
+    · rw [no_normal _ m]; exact fun _ _ => rfl
     obtain ⟨S,rfl⟩ := tangent m
     rw [lift_coeff]
     exact fun x hx => h.1.2 S (by rwa [liftSet_card] at t) hx
@@ -123,7 +126,7 @@ lemma lift_closed (o : IsOpen V) {a : Column n} (h : Cycle V q a) :
       have eq : slice (a S ∘ drop) x 0 = fun _ => a S (drop x) := by
         funext z; apply congrArg (a S); funext j; simp [drop]
       simp [eq,Chapter00.Dbar,Chapter00.p007_l61]
-    rw [no_normal a (Finset.mem_erase.mpr ⟨t.symm,m⟩)]
+    rw [no_normal a (Finset.mem_erase.mpr ⟨Ne.symm t,m⟩)]
     simp [B,p132_l37,barred]
   obtain ⟨S,rfl⟩ := tangent m
   have id : p147_l34 (x 0) (liftColumn a) = a := by

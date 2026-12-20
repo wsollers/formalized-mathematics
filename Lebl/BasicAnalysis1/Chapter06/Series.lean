@@ -26,8 +26,8 @@ theorem p240_l142 (h : inside u ρ) (hx : |x-a| < ρ) :
 abbrev AbsoluteInteriorValue := @p240_l142
 
 theorem p241_l03 (h : inside u ρ) (i : 0 ≤ r) (j : r < ρ) :
-    Summable (fun n => |u n|*r^n) ∧ ∀ n, ∀ x ∈ Icc (a-r) (a+r),
-      ‖Power u (x-a) n‖ ≤ |u n|*r^n := by
+    Summable (fun n => |u n| * r^n) ∧ ∀ n, ∀ x ∈ Icc (a-r) (a+r),
+      ‖Power u (x-a) n‖ ≤ |u n| * r^n := by
   constructor
   · simpa only [Power,p106_l65,Real.norm_eq_abs,abs_mul,abs_pow,abs_of_nonneg i] using
       (absoluteBridge.mp (h r (by rwa [abs_of_nonneg i]))).norm
@@ -130,10 +130,11 @@ theorem p242_l34 (u : Sequence) (a : ℝ) (n : ℕ) (x : ℝ) :
     HasDerivAt (poly u a (n+1)) (poly (dc u) a n x) x := by
   induction n with
   | zero =>
-    simpa [poly,prefixSum,Power,p106_l65] using hasDerivAt_const x (u 0)
+    unfold poly
+    simpa [prefixSum,Power,p106_l65] using hasDerivAt_const x (u 0)
   | succ n ih =>
     have d : HasDerivAt (fun y => u (n+1)*(y-a)^(n+1)) (dc u n*(x-a)^n) x := by
-      convert (((hasDerivAt_id' x).sub_const a).fun_pow (n+1)).const_mul (u (n+1)) using 1
+      convert! (((hasDerivAt_id' x).sub_const a).fun_pow (n+1)).const_mul (u (n+1)) using 1
       simp [dc,idx]; ring
     have e (v : Sequence) (m : ℕ) (y : ℝ) : poly v a (m+1) y = poly v a m y+v m*(y-a)^m :=
       remark_2_5_3 _ _
@@ -175,7 +176,7 @@ theorem p241_l69 (h : inside u ρ) (a : ℝ) (n : ℕ) :
       (abs_lt.mpr ⟨by linarith [hx.1],by linarith [hx.2]⟩)).1
   have q : EqOn (iteratedDeriv n (value u a)) (value (dc^[n] u) a) (Ioo (a-ρ) (a+ρ)) := by
     induction n with
-    | zero => simp
+    | zero => simp; exact fun _ _ => rfl
     | succ n ih =>
       rw [iteratedDeriv_succ,Function.iterate_succ_apply']
       intro x hx
@@ -188,7 +189,7 @@ abbrev PowerSeriesSmoothInside := @p241_l69
 
 theorem dcIc (u : Sequence) : dc (ic u) = u := by
   ext n
-  simp [dc,ic,(idxPos n).ne']
+  simp [dc,ic,mul_div_cancel₀ _ (idxPos n).ne']
 
 theorem p241_l88 (u : Sequence) (a x : ℝ) (n : ℕ) :
     area (poly u a n) a x = prefixSum (fun k => u k/idx k*(x-a)^(k+1)) n := by
@@ -207,7 +208,7 @@ theorem icInside (h : inside u ρ) : inside (ic u) ρ := by
   have l : |u n| / idx n ≤ |u n| :=
     div_le_self (abs_nonneg _) (show 1 ≤ idx n by simp [idx])
   calc
-    _ ≤ |u n|*(|z|^n*|z|) := mul_le_mul_of_nonneg_right l (by positivity)
+    _ ≤ |u n| * (|z|^n*|z|) := mul_le_mul_of_nonneg_right l (by positivity)
     _ = _ := by ring
 
 theorem exercise_6_2_19 (u : Sequence) :
@@ -276,7 +277,8 @@ theorem example_6_2_15 (hx : x ∈ Ioo (-1:ℝ) 1) :
     have w := addOrdered t.tendsto_sum_nat (proposition_2_5_5 hx.1 hx.2)
     have v : x/(1-x)^2+1/(1-x) = 1/(1-x)^2 := by
       field_simp [(sub_pos.mpr hx.2).ne']; ring
-    simpa [idx,add_mul,v] using w
+    rw [v] at w
+    simpa [idx,add_mul] using w
   refine ⟨s,?_⟩
   convert scaleOrdered x s using 1
   · ext k; rw [pow_succ]; ring
@@ -317,8 +319,8 @@ theorem exercise_6_2_20_b (p : 0 < ρ) (h : ∀ x ∈ Ioo (a-ρ) (a+ρ), seriesC
     (z : ∃ ε : ℝ, 0 < ε ∧ ∀ x ∈ Ioo (a-ε) (a+ε), value u a x = 0) :
     ∀ x ∈ Ioo (a-ρ) (a+ρ), value u a x = 0 := by
   obtain ⟨ε,i,j⟩ := z
-  have e : value u a =ᶠ[𝓝 a] fun _ => 0 := (Ioo_mem_nhds
-    (show a-ε < a by linarith) (show a < a+ε by linarith)).mono j
+  have e : value u a =ᶠ[𝓝 a] fun _ => 0 := (eventually_mem_set.mpr (Ioo_mem_nhds
+    (show a-ε < a by linarith) (show a < a+ε by linarith))).mono j
   apply (exercise_6_2_20_a p h ?_).2
   intro k
   simp [e.iteratedDeriv_eq k,iteratedDeriv_const]

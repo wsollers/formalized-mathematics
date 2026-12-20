@@ -47,7 +47,7 @@ theorem p223_l09 (p : 0 < a) (q : 0 < b) :
       unfold r; ring
     exact (u.add (((hasDerivAt_id' x).const_sub b).mul w)).congr_deriv (by ring)
   have m (x : ℝ) : HasDerivAt (fun y => (b-y)^2) (-2*(b-x)) x :=
-    (((hasDerivAt_id' x).const_sub b).pow 2).congr_deriv (by norm_num; ring)
+    (((hasDerivAt_id' x).const_sub b).pow 2).congr_deriv (by norm_num <;> ring)
   obtain ⟨c,hc,e⟩ := exists_ratio_hasDerivAt_eq_ratio_slope g (fun x => (b-x)*r x) q
     (fun x hx => (t x hx.1).continuousAt.continuousWithinAt) (fun x hx => t x hx.1.le)
     (fun x => (b-x)^2) (fun x => -2*(b-x)) (by fun_prop) (fun x _ => m x)
@@ -128,7 +128,7 @@ theorem theorem_4_3_16 (p : ∀ᶠ n in atTop, 0 < x n) :
   constructor
   · intro t
     obtain ⟨c,h,d⟩ := EReal.exists_between_coe_real t
-    have z : c < -1 := by exact_mod_cast d
+    have z : c < -1 := EReal.coe_lt_coe_iff.mp (by simpa only [EReal.coe_neg,EReal.coe_one] using d)
     apply p222_l42 p (show 0 < -1-c by linarith)
     filter_upwards [eventually_lt_of_limsup_lt h] with i hi
     linarith [show forward x i < c from EReal.coe_lt_coe_iff.mp hi]
@@ -136,7 +136,7 @@ theorem theorem_4_3_16 (p : ∀ᶠ n in atTop, 0 < x n) :
     apply positiveEscape p
     apply harmonicLower p
     filter_upwards [eventually_lt_of_lt_liminf t] with i hi
-    exact le_of_lt (by exact_mod_cast hi : -1 < forward x i)
+    exact le_of_lt (EReal.coe_lt_coe_iff.mp (by simpa only [EReal.coe_neg,EReal.coe_one] using hi) : -1 < forward x i)
 
 -- @222:75-75 ForwardRaabeStraddlingExamples
 theorem p222_l75 :
@@ -167,10 +167,11 @@ theorem p222_l75 :
         show (2*m)%2 = 0 by omega,show (2:ℝ)*((1/2)^ (2*m)*(1/2)) = (1/2)^(2*m) by ring,
         div_self (by positivity : (1/2:ℝ)^(2*m) ≠ 0)]
     norm_num [liftSeq,z] at e
+    exact one_pos.not_gt e
   · intro h
     obtain ⟨m,e,hm⟩ := ((evensStrict.tendsto_atTop.eventually (eventually_lt_of_lt_liminf h)).and
       (eventually_ge_atTop 1)).exists
-    have w : -1 < forward v (evens m) := by exact_mod_cast e
+    have w : -1 < forward v (evens m) := EReal.coe_lt_coe_iff.mp (by simpa only [EReal.coe_neg,EReal.coe_one] using e)
     norm_num [forward,v,evens,show (2*m+1+1)%2 = 0 by omega,
       show (2*m+1)%2 = 1 by omega] at w
     linarith [show (1:ℝ) ≤ m by exact_mod_cast hm]
@@ -181,9 +182,9 @@ lemma raabeLimit (p : ∀ n, 0 < x n) (h : Lim (forward x) r) (q : r ≠ -1) :
   obtain ⟨u,v⟩ := theorem_4_3_16 (Eventually.of_forall p)
   obtain ⟨a,b⟩ := flat (EReal.tendsto_coe.mpr h)
   rw [a] at u; rw [b] at v
-  refine ⟨fun ⟨s,t⟩ => ?_,fun k => u (by exact_mod_cast k)⟩
+  refine ⟨fun ⟨s,t⟩ => ?_,fun k => u (by simpa using EReal.coe_lt_coe_iff.mpr k)⟩
   by_contra! e
-  exact not_tendsto_atTop_of_tendsto_nhds t (v (by exact_mod_cast e.lt_of_ne (Ne.symm q)))
+  exact not_tendsto_atTop_of_tendsto_nhds t (v (by simpa using EReal.coe_lt_coe_iff.mpr (e.lt_of_ne (Ne.symm q))))
 
 def rising (a : ℝ) (n : ℕ) := ∏ i ∈ Finset.range n, (a+i)
 
@@ -194,7 +195,9 @@ lemma riseRatio (p : 0 < a) (q : 0 < b) (n : ℕ) :
     (rising a (n+1)/rising b (n+1))/(rising a n/rising b n) = (a+n)/(b+n) := by
   rw [show rising a (n+1) = rising a n*(a+n) from Finset.prod_range_succ _ _,
     show rising b (n+1) = rising b n*(b+n) from Finset.prod_range_succ _ _]
-  field_simp [risingPos p n,risingPos q n]
+  have ha := risingPos p n
+  have hb := risingPos q n
+  field_simp
 
 -- @241:56-59 RisingFactorQuotientThreshold
 theorem exercise_4_3_19_d (p : 0 < a) (q : 0 < b) :
@@ -238,6 +241,7 @@ theorem exercise_4_3_19_a :
   apply harmonicLower (Eventually.of_forall fun n => by positivity)
   filter_upwards with n
   unfold forward
+  dsimp only
   rw [show 2*(n+1) = 2*n+1+1 by omega,Nat.factorial_succ,Nat.factorial_succ,
     Nat.factorial_succ,pow_succ,pow_succ]
   push_cast; field_simp; nlinarith

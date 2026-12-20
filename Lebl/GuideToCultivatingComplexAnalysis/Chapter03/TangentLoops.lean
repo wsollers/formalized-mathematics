@@ -4,7 +4,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Real
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter03
 open Set Metric Filter Complex
-open Real (π)
+open scoped Real
 open scoped Topology
 
 structure Clock where
@@ -39,6 +39,7 @@ lemma pasteEq (g : ℕ → ℝ → ℂ) (l : ∀ n, g n (C.T (n+1)) = 0)
   rw [paste,dif_pos h]
   let m := (C.covers h).choose
   have y : x ∈ C.tile m := (C.covers h).choose_spec
+  change g m x = g n x
   rcases lt_trichotomy m n with e|e|e
   · have v := C.dec.antitone (show m+1 ≤ n from e)
     rw [show x = C.T (m+1) by linarith [hx.2,y.1],l]
@@ -142,8 +143,11 @@ private lemma loopData {r : ℕ → ℝ} (C : Clock) (p : ∀ n, 0 < r n)
   have l (n) : g n (C.T (n+1)) = 0 := by
     simp [g,A,(angleData (C.lt n)).2.1,circleMap]
   have R (n) : g n (C.T n) = 0 := by
-    rcases neg_one_pow_eq_or ℝ (n+1) with h|h <;>
-      simp [g,A,(angleData (C.lt n)).2.2.1,direction,h,circleMap,exp_neg,exp_two_pi_mul_I]
+    unfold g
+    rw [show A n (C.T n) = 2*π from (angleData (C.lt n)).2.2.1]
+    unfold direction
+    rcases neg_one_pow_eq_or ℝ (n+1) with h|h <;> rw [h] <;>
+      simp [circleMap,exp_neg,exp_two_pi_mul_I]
   have E (n) : EqOn γ (g n) (C.tile n) := C.pasteEq g l R n
   have V (n) : EqOn v (w n) (C.tile n) := C.pasteEq w
     (fun i => by simp [w,B,rate,speed]) (fun i => by simp [w,B,rate,speed]) n
@@ -165,6 +169,7 @@ private lemma loopData {r : ℕ → ℝ} (C : Clock) (p : ∀ n, 0 < r n)
           intro n y hy
           rw [E n hy]
           have e := norm_add_le (-(r n:ℂ)) (circleMap 0 (r n) (direction n*A n y))
+          rw [norm_circleMap_zero] at e
           simpa [g,circleMap_zero,abs_of_pos (p n),two_mul,circleMap] using e)
       exact (continuousWithinAt_Ioi_iff_Ici.mp (by simpa [ContinuousWithinAt,z] using u)).mono
         Icc_subset_Ici_self
@@ -225,7 +230,7 @@ private lemma extendVelocity {γ v : ℝ → ℂ} (c : ContinuousOn γ (Icc 0 1)
         (fun y hy => (q y hy).differentiableAt.differentiableWithinAt)
         ((c _ (left_mem_Icc.mpr zero_le_one)).mono Ioo_subset_Icc_self)
         (Ioo_mem_nhdsGT zero_lt_one)
-        (l.congr' ((Ioo_mem_nhdsGT zero_lt_one).mono fun _ hy => (q _ hy).deriv.symm))).mono
+        (l.congr' ((eventually_mem_set.mpr (Ioo_mem_nhdsGT zero_lt_one)).mono fun _ hy => (q _ hy).deriv.symm))).mono
           Icc_subset_Ici_self
     rw [show w x = v x by simp [w,e.ne']]
     exact (D x ⟨e,hx.2⟩).mono_of_mem_nhdsWithin (m x ⟨e,hx.2⟩)
@@ -237,7 +242,7 @@ private lemma extendVelocity {γ v : ℝ → ℂ} (c : ContinuousOn γ (Icc 0 1)
       have u : ContinuousWithinAt w (Ioi 0) 0 := by
         change Tendsto w _ (𝓝 (w 0))
         rw [show w 0 = z by simp [w]]
-        exact l.congr' (self_mem_nhdsWithin.mono fun y hy => (if_neg (ne_of_gt hy)).symm)
+        exact l.congr' ((eventually_mem_set.mpr self_mem_nhdsWithin).mono fun y hy => (if_neg (ne_of_gt hy)).symm)
       exact (continuousWithinAt_Ioi_iff_Ici.mp u).mono Icc_subset_Ici_self
     exact (K x ⟨e,hx.2⟩).mono_of_mem_nhdsWithin (m x ⟨e,hx.2⟩)
   have u := uniqueDiffOn_Icc (show (0:ℝ) < 1 by norm_num)
@@ -302,7 +307,7 @@ theorem exercise_3_1_8_b {r : ℕ → ℝ} (p : ∀ n, 0 < r n) (t : Tendsto r a
   apply s
   apply p056_l38 p h
   exact extendVelocity c (fun x hx => (D x hx).hasDerivWithinAt) K
-    (l.congr' ((Ioo_mem_nhdsGT zero_lt_one).mono fun y hy =>
+    (l.congr' ((eventually_mem_set.mpr (Ioo_mem_nhdsGT zero_lt_one)).mono fun y hy =>
       (derivWithin_of_mem_nhds (f := γ) (Ioc_mem_nhds hy.1 hy.2)).symm))
 abbrev DivergentTangentCircles := @exercise_3_1_8_b
 

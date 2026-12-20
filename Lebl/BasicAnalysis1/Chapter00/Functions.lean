@@ -65,7 +65,7 @@ abbrev ProductOfTwoPairs := @p014_l21
 theorem p014_l26 :
     let Q := Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1
     (∀ x y : ℝ, (x, y) ∈ Q ↔ (0 ≤ x ∧ x ≤ 1) ∧ (0 ≤ y ∧ y ≤ 1)) ∧
-    (0, 0) ∈ Q ∧ (0, 1) ∈ Q ∧ (1, 0) ∈ Q ∧ (1, 1) ∈ Q := by simp
+    (0, 0) ∈ Q ∧ (0, 1) ∈ Q ∧ (1, 0) ∈ Q ∧ (1, 1) ∈ Q := by simp [and_assoc, and_left_comm, and_comm]
 
 abbrev UnitSquareWithVertices := p014_l26
 

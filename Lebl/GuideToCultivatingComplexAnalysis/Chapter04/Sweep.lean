@@ -22,7 +22,7 @@ private lemma band_left (x y : ℂ) (l r : ℝ) : band x y l r l = x := by
 private lemma band_right (x y : ℂ) (l r : ℝ) (h : l = r → x = y) : band x y l r r = y := by
   by_cases e : l = r
   · subst r; rw [band_left]; exact h rfl
-  simp [band,Edge,definition_3_1_12,sub_ne_zero.mpr e.symm]
+  simp [band,Edge,definition_3_1_12,sub_ne_zero.mpr (Ne.symm e)]
 
 private lemma band_path (n : x ≠ y) (d : l < r) : RegularPath (band x y l r) l r := by
   let u := fun t : ℝ => (t-l)/(r-l)
@@ -53,8 +53,8 @@ private lemma band_cont {T : Type*} [TopologicalSpace T] {X Y : T → ℂ} {L R 
       ring
     rw [b]
     have A : Tendsto (fun w => dist (Y w) (X w) + dist (X w) (X s)) (𝓝 s) (𝓝 0) := by
-      simpa [e s h] using (j.continuousAt.dist i.continuousAt).tendsto.add
-        (i.continuousAt.dist (continuousAt_const (y := X s))).tendsto
+      simpa [e s h] using ((j.continuousAt (x := s)).dist i.continuousAt).add
+        (i.continuousAt.dist (continuousAt_const (y := X s)))
     apply squeeze_zero (fun _ => dist_nonneg) _ A
     intro w
     have k := (convex_closedBall (X w) (dist (Y w) (X w))).segment_subset
@@ -63,7 +63,7 @@ private lemma band_cont {T : Type*} [TopologicalSpace T] {X Y : T → ℂ} {L R 
     exact (dist_triangle _ (X w) _).trans (add_le_add (mem_closedBall.mp k) le_rfl)
   have q : ContinuousAt (fun w => (t w-L w)/(R w-L w)) s :=
     (c.continuousAt.sub u.continuousAt).div (v.continuousAt.sub u.continuousAt)
-      (sub_ne_zero.mpr h.symm)
+      (sub_ne_zero.mpr (Ne.symm h))
   unfold band Edge definition_3_1_12
   fun_prop
 
@@ -129,7 +129,7 @@ private lemma sweep_cont {L M R : unitInterval → ℝ}
   let W := fun s => bend (η (L s)) (γ (R s)) (M s-L s)
   have X : Continuous (fun s => η (L s)) := g.comp_continuous u A
   have Y : Continuous (fun s => γ (R s)) := f.comp_continuous w B
-  have Z : Continuous W := by unfold W bend; fun_prop
+  have Z : Continuous W := X.add (continuous_ofReal.comp ((X.dist Y).add (v.sub u)))
   have a₁ (s) (e : L s = M s) : η (L s) = W s := by
     simp [W,bend,← e,(E s (.inl e)).2]
   have a₂ (s) (e : M s = R s) : W s = γ (R s) := by
@@ -152,7 +152,8 @@ private lemma sweep_cont {L M R : unitInterval → ℝ}
   exact Continuous.if_le (g.comp_continuous T fun x => x.2.property) H T (u.comp continuous_fst)
     (fun x e => by
       change (x.2:ℝ) = L x.1 at e
-      simp only [Function.comp_apply,e,if_pos (D x.1).1,band_left])
+      simp only [Function.comp_apply,e,if_pos (D x.1).1,band_left]
+      rw [splice,if_pos (D x.1).1,band_left])
 
 private lemma basedSweep (f : ClosedPath γ a b) (g : ClosedPath η a b)
     (k : ∀ t ∈ Icc a b, closedBall (γ t) (5*ε) ⊆ U)
@@ -220,7 +221,7 @@ private lemma basedSweep (f : ClosedPath γ a b) (g : ClosedPath η a b)
     exact (mul_le_of_le_one_right (mul_nonneg p.le s.property.1)
       (sub_le_self 1 s.property.1)).trans u
   have small : dist (γ (R s)) (γ (L s)) < ε := by
-    apply h (right s) (left s)
+    apply h _ (right s) _ (left s)
     rw [Real.dist_eq,abs_of_nonneg (sub_nonneg.mpr ((bounds s).2.1.trans (bounds s).2.2.1))]
     unfold R L; linarith
   refine ⟨F s,?_,sweep_inside k q (left s) (bounds s).2.1 (by unfold L; linarith) small,
@@ -257,7 +258,7 @@ lemma closeRegularLoops (f : ClosedPath γ a b) (g : ClosedPath η a b)
   have h (s : ℝ) (hs : s ∈ Icc (0:ℝ) 1) (t) (ht : t ∈ Icc a b) :
       dist (P s t) (γ t) < 2*ε := by
     have e : dist (P s t) (η t) ≤ ‖c‖ := by
-      rw [P,dist_eq_norm,add_sub_cancel_left,norm_smul,Real.norm_eq_abs,abs_of_nonneg hs.1]
+      unfold P; rw [dist_eq_norm,add_sub_cancel_left,norm_smul,Real.norm_eq_abs,abs_of_nonneg hs.1]
       exact mul_le_of_le_one_left (norm_nonneg _) hs.2
     linarith [dist_triangle (P s t) (η t) (γ t),q t ht]
   have S := basedSweep f (G 1) (U := U) (ε := 2*ε)

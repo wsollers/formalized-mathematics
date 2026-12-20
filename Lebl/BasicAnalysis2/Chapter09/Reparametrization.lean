@@ -99,7 +99,7 @@ private theorem transfer {L : E n → E n → ℝ} {q : ℝ} (k : Pieces γ a b)
 theorem exercise_9_2_4_b {ω : Form n} (k : Pieces γ a b) (j : Change h c d a b)
     (w : OneFormOn ω (Trace γ a b)) :
     Work ω (γ ∘ h) c d = Work ω γ (h c) (h d) := by
-  simpa only [one_mul] using transfer (q := 1) k j (workOn w) (by
+  simpa only [one_mul] using! transfer (q := 1) k j (workOn w) (by
     intro x y _ _ _ u _ _ t _ p v
     simp only [pairing,one_mul,Finset.sum_mul,PiLp.smul_apply,smul_eq_mul]
     apply Finset.sum_congr rfl; intros; ring)
@@ -129,7 +129,7 @@ theorem exercise_9_2_5_a {f : E n → ℝ} (k : Pieces γ a b) (j : Change h c d
   have t := transfer (q := -1) k j (alongOn w) (by
     intro x y l e s u du nu t ht p v
     have z := (p073_l42 e du nu t ht).2 (i.mono (Icc_subset_Icc l s))
-    rw [density,density,norm_smul,Real.norm_eq,abs_of_neg z]; ring)
+    rw [density,density,norm_smul,Real.norm_eq_abs,abs_of_neg z]; ring)
   unfold integral at t
   rw [X,Y,(p188_l49 _ b a).1,neg_one_mul,neg_neg] at t
   exact t
@@ -142,7 +142,7 @@ theorem exercise_9_2_5_b {f : E n → ℝ} (k : Pieces γ a b) (j : Change h c d
   have t := transfer (q := 1) k j (alongOn w) (by
     intro x y l e s u du nu t ht p v
     have z := (p073_l42 e du nu t ht).1 (i.mono (Icc_subset_Icc l s))
-    rw [density,density,norm_smul,Real.norm_eq,abs_of_pos z]; ring)
+    rw [density,density,norm_smul,Real.norm_eq_abs,abs_of_pos z]; ring)
   rw [X,Y,one_mul] at t
   exact t
 abbrev SpeedByCommonPieces := @exercise_9_2_5_b -- 81:12-12 With positive scalar velocities on the refined pieces, speed transforms by ordinary substitution.

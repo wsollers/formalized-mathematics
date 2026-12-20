@@ -14,8 +14,7 @@ lemma regularLD (a : p ∈ Good f) : AnalyticAt ℂ (ld f) p :=
 
 lemma centeredSimple (p : ℂ) : SimpleZero (fun z => z-p) p := by
   have a : AnalyticAt ℂ (fun z => z-p) p := analyticAt_id.sub analyticAt_const
-  exact ⟨one_pos,a,by simpa using a.analyticOrderAt_eq_one_of_zero_deriv_ne_zero
-    (sub_self p) (by simp)⟩
+  exact ⟨one_pos,a,by simpa using a.analyticOrderAt_eq_one_of_zero_deriv_ne_zero (sub_self p) (by simp)⟩
 
 theorem p137_l58 (m : MeromorphicAt f p) (n : meromorphicOrderAt f p ≠ ⊤)
     (a : AnalyticAt ℂ h p) :
@@ -44,7 +43,7 @@ theorem p137_l58 (m : MeromorphicAt f p) (n : meromorphicOrderAt f p ≠ ⊤)
       ((hasDerivAt_id' z).sub_const p)).mul bz.differentiableAt.hasDerivAt
     have L := (D.congr_of_eventuallyEq E).deriv
     simp only [logDensity,L,E.eq_of_nhds,Pi.add_apply,Pi.div_apply,G,H,X,
-      zpow_sub₀ x,zpow_one]
+      zpow_sub₀ x,zpow_one,Function.comp_apply]
     field_simp [zpow_ne_zero j x]
     <;> ring
   rw [resCongr E,proposition_5_3_3 u i,proposition_5_3_5 v (centeredSimple p)]
@@ -76,8 +75,10 @@ theorem p136_l29 (o : IsOpen U) (a : Cycle A) (n : NullIn A U)
     (d : WithPoles f U S) (t : trace A ⊆ Good f) :
     τ⁻¹ * Along A (ld f) =
       ∑ z ∈ support f (core A), Winding A z * (multiplicity f z : ℂ) := by
-  simpa [ld,logDensity] using theorem_5_4_1 o a n d t
-    (h := fun _ => 1) (fun _ _ => differentiableAt_const _)
+  have H := theorem_5_4_1 o a n d t (h := fun _ => 1) (fun _ _ => differentiableAt_const _)
+  unfold logDensity at H
+  unfold ld
+  simpa using H
 abbrev ArgumentPrinciple := @p136_l29
 
 lemma filledDefects (a : UnitCycle A) (t : trace A ⊆ Good f) :
@@ -127,7 +128,7 @@ theorem p138_l03 {x : ℂ} {j k : ℤ} (a : ‖x-j‖ < 1/2) (b : ‖x-k‖ < 1/
     linarith [dist_triangle (j:ℂ) x k]
   rw [Complex.norm_intCast] at e
   have l : |j-k| < 1 := by exact_mod_cast e
-  omega
+  rw [abs_lt] at l; omega
 abbrev UniqueHalfUnitRounding := @p138_l03
 
 lemma exactNearTrace (a : Cycle A) (c : ContinuousOn f (trace A)) (P : Primitive g f (trace A)) :
@@ -158,7 +159,7 @@ theorem p140_l30 {x y : ℂ} (h : ‖x-y‖ < ‖x‖+‖y‖) : x ≠ 0 ∧ y �
   by_contra e
   rw [mem_slitPlane_iff] at e
   push Not at e
-  have b : x/y = ((x/y).re:ℂ) := by ext <;> simp [e.2]
+  have b : x/y = ((x/y).re:ℂ) := by apply Complex.ext <;> simp [e.2]
   have w : ‖x/y-1‖ = ‖x/y‖ + 1 := by
     rw [b,← ofReal_one,← ofReal_sub,norm_real,norm_real,Real.norm_eq_abs,Real.norm_eq_abs,
       abs_of_nonpos (by linarith [e.1]),abs_of_nonpos e.1]
@@ -178,14 +179,15 @@ theorem theorem_5_4_2 (o : IsOpen U) (a : UnitCycle A) (n : NullIn A U)
     intro z hz
     have F := t hz
     have G := u hz
-    convert ((F.1.differentiableAt.hasDerivAt.div G.1.differentiableAt.hasDerivAt G.2).clog
+    convert! ((F.1.differentiableAt.hasDerivAt.div G.1.differentiableAt.hasDerivAt G.2).clog
       (p140_l30 (b z hz)).2.2) using 1
     unfold ld
+    simp only [Pi.div_apply]
     field_simp [F.2,G.2]
     <;> ring
   have H := exactNearTrace a.1 (C.sub D) P
-  rw [alongDiff C D] at H
-  apply Int.cast_injective (R := ℂ)
+  rw [Pi.sub_def,alongDiff C D] at H
+  apply Int.cast_injective (α := ℂ)
   rw [← p137_l06 o a n d t,← p137_l06 o a n e u,sub_eq_zero.mp H]
 abbrev SymmetricRouche := @theorem_5_4_2
 

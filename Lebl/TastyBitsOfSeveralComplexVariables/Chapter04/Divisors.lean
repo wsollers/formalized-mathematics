@@ -53,7 +53,7 @@ lemma ratio_bound (o : IsOpen U) (a : DifferentiableOn ℂ f U) (van : ∀ z ∈
   have ag := b.1.differentiableAt (o.mem_nhds hx)
   by_cases h : g x = 0
   case neg =>
-    have m := ((a.differentiableAt (o.mem_nhds hx)).div ag h).continuousAt.norm
+    have m := ((a.differentiableAt (o.mem_nhds hx)).continuousAt.div ag.continuousAt h).norm
     exact ⟨_,(m.eventually (gt_mem_nhds (lt_add_one _))).mono fun _ h => le_of_lt h⟩
   let L := fderiv ℂ g x
   have ne : L.toLinearMap ≠ 0 := fun e => b.2.2 x hx ((b.2.1 x hx).mp h)
@@ -72,7 +72,7 @@ lemma ratio_bound (o : IsOpen U) (a : DifferentiableOn ℂ f U) (van : ∀ z ∈
   obtain ⟨G,l,r⟩ := local_inverse o d hx j (fun _ _ e => e)
   have c := r.self_of_nhds.2.continuousAt
   have e : G (H x) = x := l.self_of_nhds
-  obtain ⟨W,s,w,t⟩ := mem_nhds_iff.mp (inter_mem r
+  obtain ⟨W,s,w,t⟩ := _root_.mem_nhds_iff.mp (inter_mem r
     (c.preimage_mem_nhds (o.mem_nhds (by rw [e]; exact hx))))
   have dG : DifferentiableOn ℂ G W := fun _ h => (s h).1.2.differentiableWithinAt
   have dF := a.comp dG (show MapsTo G W U from fun _ h => (s h).2)
@@ -81,7 +81,7 @@ lemma ratio_bound (o : IsOpen U) (a : DifferentiableOn ℂ f U) (van : ∀ z ∈
   obtain ⟨C,S,hs,p⟩ := df.exists_lipschitzOnWith
   let P (y) := H y - g y • v
   have pv : Tendsto P (𝓝 x) (𝓝 (H x)) := by
-    simpa [P,h] using (j.continuousAt.sub (ag.continuousAt.smul continuousAt_const
+    simpa [P,h] using! (j.continuousAt.sub (ag.continuousAt.smul continuousAt_const
       (g := fun _ => v))).tendsto
   refine ⟨C * ‖v‖,?_⟩
   filter_upwards [l,pv.eventually (inter_mem (w.mem_nhds t) hs),
@@ -107,7 +107,7 @@ lemma derivative_product_zero (o : IsOpen U) {v : Space n → ℂ}
   rw [(e.eventuallyEq_of_mem t).fderiv_eq]
   change fderiv ℂ (g*v) x = 0
   rw [fderiv_mul (b.differentiableAt t) (d.differentiableAt t)]
-  rcases z with h|h <;> simp [p,h]
+  rcases z with h|h <;> ext <;> simp [p,h]
 
 lemma divide_reduced (o : IsOpen U) (a : DifferentiableOn ℂ f U)
     (van : ∀ z ∈ U, z ∈ M → f z = 0) (b : ReducedEquation U M g) :
@@ -124,14 +124,15 @@ lemma divide_reduced (o : IsOpen U) (a : DifferentiableOn ℂ f U)
     have bg := restrict_equation b s
     have ne : ¬ EqOn g 0 W := by
       intro e
-      obtain ⟨y,_,hy⟩ := mem_closure_iff.mp (equation_dense c.1 bg (mem_ball_self p))
+      obtain ⟨y,_,hy⟩ := _root_.mem_closure_iff.mp (equation_dense c.1 bg (mem_ball_self p))
         W c.1 (mem_ball_self p)
       exact hy.2 ((bg.2.1 y hy.1).mp (e hy.1))
     have gg := of_joint c.1 bg.1
     obtain ⟨reg,dense⟩ := p041_l37 c gg ne
     have sub : regularSet W g ⊆ W := inter_subset_left
-    have dv : DifferentiableOn ℂ v (regularSet W g) :=
-      (a.mono (sub.trans s)).div (bg.1.mono sub) fun _ hy => hy.2
+    have dv : DifferentiableOn ℂ v (regularSet W g) := by
+      unfold v; simp only [div_eq_mul_inv]
+      exact (a.mono (sub.trans s)).mul ((bg.1.mono sub).inv fun _ hy => hy.2)
     obtain ⟨F,t,q,_⟩ := theorem_1_6_1 c gg ne (of_joint reg dv) (by
       intro y hy
       obtain ⟨C,k⟩ := ratio_bound o a van b (s hy)
@@ -154,7 +155,7 @@ lemma divide_reduced (o : IsOpen U) (a : DifferentiableOn ℂ f U)
       (subset_closure (show y ∈ R from ⟨s hy.1,n⟩))
     have u : h y = v y := ((dv.differentiableAt (reg.mem_nhds hy.2)).continuousAt.tendsto.mono_left
       nhdsWithin_le_nhds).limUnder_eq
-    rw [u]; unfold v; field_simp
+    rw [Pi.mul_apply,u]; unfold v; field_simp
   have d : DifferentiableOn ℂ h U := by
     intro x hx
     obtain ⟨_,w,t,_,v,_⟩ := localRep x hx
@@ -170,7 +171,7 @@ theorem exercise_4_6_4 (o : IsOpen U) (a : ReducedEquation U M f) (b : ReducedEq
       EqOn f (fun x => g x * h x) U := by
   obtain ⟨h,d,e⟩ := divide_reduced o a.1 (fun z hz => (a.2.1 z hz).mpr) b
   refine ⟨h,d,fun x hx z => ?_,e⟩
-  have m := (a.2.1 x hx).mp (by rw [e hx,z,mul_zero])
+  have m := (a.2.1 x hx).mp (by rw [e hx]; simp [z])
   exact a.2.2 x hx m (derivative_product_zero o a.1 b.1 d e hx ((b.2.1 x hx).mpr m) (Or.inl z))
 abbrev TransitionUnitOfReducedEquations := @exercise_4_6_4
 
@@ -181,11 +182,17 @@ lemma global_from_units (A : Cover U ι) {h : ι → ι → Space n → ℂ}
   obtain ⟨f,t,a,l⟩ := s
   obtain ⟨F,b⟩ := glue A.W (fun i z => r i z / f i z) (by
     intro i j z hz
-    rw [p i j hz,← l i j hz]
+    dsimp only
+    rw [p i j hz]
+    dsimp only
+    rw [← l i j hz]
     have n := a i z hz.1
     have m := a j z hz.2
     field_simp)
-  have m (i) : DifferentiableOn ℂ F (A.W i) := ((e i).1.div (t i) (a i)).congr (b i)
+  have m (i) : DifferentiableOn ℂ F (A.W i) := by
+    apply DifferentiableOn.congr _ (b i)
+    simp only [div_eq_mul_inv]
+    exact (e i).1.mul ((t i).inv (a i))
   have zero (x) (hx : x ∈ U) : F x = 0 ↔ x ∈ M := by
     obtain ⟨i,hi⟩ := A.hit x hx
     rw [b i hi,div_eq_zero_iff]
@@ -195,7 +202,7 @@ lemma global_from_units (A : Cover U ι) {h : ι → ι → Space n → ℂ}
     exact ((m i).differentiableAt ((A.op i).mem_nhds hi)).differentiableWithinAt
   obtain ⟨i,hi⟩ := A.hit x hx
   have eq : EqOn (r i) (fun z => F z * f i z) (A.W i) := fun z hz => by
-    rw [b i hz,div_mul_cancel₀ _ (a i z hz)]
+    dsimp only; rw [b i hz]; dsimp only; rw [div_mul_cancel₀ _ (a i z hz)]
   exact (e i).2.2 x hi xm (derivative_product_zero (A.op i) (e i).1 (m i) (t i) eq hi
     ((zero x hx).mpr xm) (Or.inr q))
 
@@ -207,19 +214,19 @@ theorem proposition_4_6_8 (A : Cover U ι) (s : ∀ h, definition_4_6_7 A h → 
   have data : definition_4_6_7 A h := by
     refine ⟨d,fun i j x hi hj => ⟨u i j x ⟨hi,hj⟩,?_⟩,fun i j k x hi hj hk => ?_⟩
     · apply cancel_equation ((A.op i).inter (A.op j)) (restrict_equation (e i) inter_subset_left)
-        ((d i j).mul ((d j i).mono (fun _ h => ⟨h.2,h.1⟩))) differentiableOn_const _ ⟨hi,hj⟩
+        ((d i j).mul ((d j i).mono (fun _ h => ⟨h.2,h.1⟩))) (differentiableOn_const 1) _ ⟨hi,hj⟩
       intro y hy
       calc
-        _ = r j y * h i j y := by rw [p j i ⟨hy.2,hy.1⟩]; ring
-        _ = 1 * r i y := by rw [← p i j hy,one_mul]
+        _ = r j y * h i j y := by simp only [Pi.mul_apply]; rw [p j i ⟨hy.2,hy.1⟩]; ring
+        _ = 1 * r i y := by rw [one_mul]; exact (p i j hy).symm
     have a := ((A.op i).inter (A.op j)).inter (A.op k)
     apply cancel_equation a (restrict_equation (e i) (inter_subset_left.trans inter_subset_left))
       ((((d i j).mono inter_subset_left).mul ((d j k).mono fun _ h => ⟨h.1.2,h.2⟩)).mul
-        ((d k i).mono fun _ h => ⟨h.2,h.1.1⟩)) differentiableOn_const _ ⟨⟨hi,hj⟩,hk⟩
+        ((d k i).mono fun _ h => ⟨h.2,h.1.1⟩)) (differentiableOn_const 1) _ ⟨⟨hi,hj⟩,hk⟩
     intro y hy
     calc
-      _ = r k y * h j k y * h i j y := by rw [p k i ⟨hy.2,hy.1.1⟩]; ring
-      _ = 1 * r i y := by rw [← p j k ⟨hy.1.2,hy.2⟩,← p i j hy.1,one_mul]
+      _ = r k y * h j k y * h i j y := by simp only [Pi.mul_apply]; rw [p k i ⟨hy.2,hy.1.1⟩]; ring
+      _ = 1 * r i y := by rw [one_mul,p i j hy.1]; dsimp only; rw [p j k ⟨hy.1.2,hy.2⟩]
   exact global_from_units A e p (s _ data)
 abbrev GlobalReducedEquation := @proposition_4_6_8
 
@@ -227,7 +234,8 @@ theorem p155_l30 (d : definition_4_6_7 A h) {g : ι → ι → Space n → ℂ}
     (e : ∀ i j, EqOn (fun x => exp (g i j x)) (h i j) (A.W i ∩ A.W j))
     {i j k x} (a : x ∈ A.W i) (b : x ∈ A.W j) (c : x ∈ A.W k) :
     ∃ m : ℤ, g i j x + g j k x + g k i x = m * (2 * π * I) := by
-  rw [← exp_eq_one_iff,exp_add,exp_add,e i j ⟨a,b⟩,e j k ⟨b,c⟩,e k i ⟨c,a⟩]
+  rw [← exp_eq_one_iff,exp_add,exp_add,show exp (g i j x) = _ from e i j ⟨a,b⟩,
+    show exp (g j k x) = _ from e j k ⟨b,c⟩,show exp (g k i x) = _ from e k i ⟨c,a⟩]
   exact d.2.2 i j k x a b c
 abbrev IntegerLogarithmicDefect := @p155_l30
 
@@ -236,7 +244,7 @@ theorem p155_l32 {g : ι → ι → Space n → ℂ} (d : p151_l34 A g)
     p154_l32 A h := by
   obtain ⟨f,t,r⟩ := d
   exact ⟨fun i z => exp (f i z),fun i => (t i).cexp,fun i x _ => exp_ne_zero _,
-    fun i j x hx => by rw [← exp_sub,r i j hx,e i j hx]⟩
+    fun i j x hx => by dsimp only; rw [← exp_sub,show f i x - f j x = g i j x from r i j hx]; exact e i j hx⟩
 abbrev ExponentiateAdditiveSplitting := @p155_l32
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter04

@@ -16,8 +16,7 @@ theorem example_2_4_3 : ¬CauchySeq swing := by
   intro h
   obtain ⟨M,hM⟩ := definition_2_4_1.mp h 2 (by norm_num)
   have := hM (odds M) (by unfold odds; omega) (evens M) (by unfold evens; omega)
-  norm_num only [swingOdd,swingEven] at this
-  norm_num at this
+  norm_num [swingOdd,swingEven] at this
 abbrev SignsNotCauchy := example_2_4_3
 
 theorem proposition_2_4_4 (h : CauchySeq x) : bounded x := by
@@ -55,7 +54,7 @@ theorem p085_l51 :
     (∀ a, ∃ q, RatCauchy q ∧ Lim (fun i => q i) a) ∧
     (∀ S : Set ℝ, S.Nonempty → BddAbove S → IsLUB S (sSup S)) := by
   refine ⟨fun q h => theorem_2_4_5.mp (definition_2_4_1.mpr ?_),fun a => ?_,
-    fun _ => isLUB_csSup⟩
+    fun _ hn hb => isLUB_csSup hn hb⟩
   · intro ε e
     obtain ⟨r,p,u⟩ := exists_rat_btwn e
     obtain ⟨M,hM⟩ := h r (by exact_mod_cast p)

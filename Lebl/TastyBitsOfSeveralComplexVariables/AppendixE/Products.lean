@@ -155,6 +155,7 @@ private lemma iterated_eq {n : ℕ} {f : (Fin n → ℝ) → ℂ} (hf : Integrab
     (∫ x, f x) = iterated n f := by
   induction n with
   | zero => simp [iterated, integral_unique, measureReal_def, volume_pi, Measure.pi_empty_univ]
+            exact congrArg f (Subsingleton.elim _ _)
   | succ n ih =>
     let e := (MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n+1) => ℝ) 0).symm
     have mp : MeasurePreserving e :=

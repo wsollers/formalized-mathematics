@@ -104,11 +104,11 @@ private theorem freeZeroBij : BijOn freeZero (Icc (0 : ℝ) 1) (Ioc 0 1) := by
     · rw [freeZero, if_pos h, freeZero, if_pos k] at he
       have := exercise_1_4_4.injOn (low x hx h) (low y hy k) ((div_left_inj' (by norm_num : (2:ℝ) ≠ 0)).mp he)
       linarith
-    · rw [show freeZero y = y by simp [freeZero, k]] at he
+    · rw [show freeZero y = y by rw [freeZero, if_neg k]] at he
       linarith [(bounds x hx h).2]
-    · rw [show freeZero x = x by simp [freeZero, h]] at he
+    · rw [show freeZero x = x by rw [freeZero, if_neg h]] at he
       linarith [(bounds y hy k).2]
-    · simpa [freeZero, h, k] using he
+    · simpa only [freeZero, if_neg h, if_neg k] using he
   · intro y hy
     by_cases h : y < 1/2
     · obtain ⟨u, hu, he⟩ := exercise_1_4_4.surjOn (show 2*y ∈ Ioo (0:ℝ) 1 from
@@ -116,7 +116,7 @@ private theorem freeZeroBij : BijOn freeZero (Icc (0 : ℝ) 1) (Ioc 0 1) := by
       refine ⟨(1-u)/2, ⟨by linarith [hu.2], by linarith [hu.1]⟩, ?_⟩
       rw [freeZero, if_pos (by linarith [hu.1]), show 1 - 2 * ((1-u)/2) = u by ring, he]
       ring
-    · exact ⟨y, ⟨hy.1.le, hy.2⟩, by simp [freeZero, h]⟩
+    · exact ⟨y, ⟨hy.1.le, hy.2⟩, by rw [freeZero, if_neg h]⟩
 
 theorem exercise_1_4_5 : BijOn (redistribute ∘ freeZero) (Icc (0 : ℝ) 1) (Ioo 0 1) :=
   exercise_1_4_4.comp freeZeroBij

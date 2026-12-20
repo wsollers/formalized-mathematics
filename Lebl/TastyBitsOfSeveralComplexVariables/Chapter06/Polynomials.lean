@@ -54,7 +54,7 @@ abbrev ElementarySymmetricValues := @p173_l10
 
 theorem p173_l19 (a : Space k) (i : ℕ) :
     p173_l10 a i = ∑ S ∈ (Finset.univ : Finset (Fin k)).powersetCard i, ∏ j ∈ S, a j := by
-  rw [p173_l10,← MvPolynomial.aeval_esymm_eq_multiset_esymm (R := ℂ)]
+  rw [p173_l10,← MvPolynomial.aeval_esymm_eq_multiset_esymm (Fin k) ℂ i a]
   simp [MvPolynomial.esymm]
 abbrev SumOfSquarefreeProducts := @p173_l19
 

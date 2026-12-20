@@ -209,7 +209,8 @@ private lemma box_max {f : Space n → ℝ} (o : IsOpen U) (c : ContinuousOn f U
   have max0 : IsMaxOn (fun w => (f (F w) : EReal)) B 0 := by
     intro w hw
     simp only [z0,e w,EReal.coe_le_coe_iff]
-    exact m (inside (subset_closure hw))
+    change f (F w) ≤ f (boxAt x y r q)
+    rw [e w]; exact m (inside (subset_closure hw))
   have flat := (proposition_2_4_4 ⟨isOpen_ball,isConnected_ball (by norm_num)⟩ sh h0 max0
     ).of_subset_closure cont continuousOn_const subset_closure Subset.rfl
   let v := -(q.1 : ℂ)
@@ -288,12 +289,13 @@ theorem exercise_2_6_18 (d : p025_l06 U) (h : p092_l09 U) : p102_l19 U := by
       rcases le_total t r with a|a
       · exact ⟨t,tv.1,ta,(show 0 < t from tv.2).le,a.trans ri.2⟩
       · exact ⟨r,mem_of_mem_nhds hv,le t r ta ri.1 a,ri⟩
-    refine closure_mono ?_ (mem_closure_image hc.continuousAt near)
+    refine closure_mono ?_ (mem_closure_image (f := fun t => T t q) hc.continuousAt near)
     rintro _ ⟨t,⟨ht,ti⟩,rfl⟩
     exact ⟨ht hq,(bound t ht ti).trans_lt (lt_add_one _)⟩
   have q : (b,(1 : Space n)) ∈ parameters n :=
-    ⟨⟨hb,by linarith⟩,by rw [mem_closedBall,dist_zero_right,pi_norm_le_iff_of_nonneg zero_le_one]
-                        intro i; simp⟩
+    ⟨⟨hb,by linarith⟩,by
+      rw [mem_closedBall,dist_zero_right,pi_norm_le_iff_of_nonneg zero_le_one]
+      intro i; simp⟩
   have eq : positivePoint (a • x + b • y) = T 1 (b,1) := by
     funext i
     simp only [T,boxAt,positivePoint,Pi.add_apply,Pi.smul_apply,smul_eq_mul,Pi.one_apply,

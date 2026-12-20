@@ -33,7 +33,7 @@ private theorem holesOutside : holes ⊆ (insert (0 : ℝ) bands)ᶜ := by
   rcases h with e|hb
   · subst x
     rcases hx with (l|u)|g
-    · exact lt_irrefl _ l
+    · exact lt_irrefl (0 : ℝ) l
     · exact (reciprocalPos _).asymm u
     · obtain ⟨n,hn⟩ := mem_iUnion.mp g
       exact (reciprocalPos _).asymm hn.1
@@ -59,12 +59,12 @@ private theorem outsideBands : (insert (0 : ℝ) bands)ᶜ = holes := by
   · exact Or.inl (Or.inl l)
   have ex := smallHigh x l
   have h := Nat.find_spec ex
-  have k := Nat.find_min ex
+  have k (m : ℕ) (hm : m < Nat.find ex) := Nat.find_min ex hm
   cases e : Nat.find ex with
   | zero => rw [e] at h; exact Or.inl (Or.inr h)
   | succ n =>
     rw [e] at h k
-    have u := le_of_not_gt (k (Nat.lt_succ_self n))
+    have u := le_of_not_gt (k n (Nat.lt_succ_self n))
     refine Or.inr (mem_iUnion.mpr ⟨n,h,?_⟩)
     exact lt_of_not_ge fun a => hx (Or.inr (mem_iUnion.mpr ⟨n,a,u⟩))
 
@@ -85,7 +85,7 @@ private theorem bandLimits : derivedSet bands = insert (0 : ℝ) bands := by
     exact ⟨high n,⟨h ⟨ha.trans hp,hn⟩,mem_iUnion.mpr ⟨n,(width n).le,le_rfl⟩⟩,hp.ne'⟩
   · obtain ⟨n,hn⟩ := mem_iUnion.mp hb
     have sub : Ioo (low n) (high n) ⊆ bands :=
-      Ioo_subset_Icc_self.trans (subset_iUnion _ n)
+      Ioo_subset_Icc_self.trans (subset_iUnion (fun i => Icc (low i) (high i)) n)
     apply derivedSet_mono _ _ sub
     rw [open_limits isOpen_Ioo,closure_Ioo (width n).ne]
     exact hn
@@ -118,7 +118,7 @@ private theorem bandBoundary :
       | zero =>
         have sub : Ioi (high 0) ⊆ bandsᶜ := fun _ h => out (Or.inl (Or.inr h))
         apply closure_mono sub
-        rw [closure_Ioi]; exact le_rfl
+        rw [closure_Ioi]; exact mem_Ici.mpr le_rfl
       | succ m => exact g m ⟨le_rfl,(gapWidth m).le⟩
 
 theorem example_1_3_8 :

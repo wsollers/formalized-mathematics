@@ -126,9 +126,12 @@ lemma openFactorZeros (o : IsOpen U)
   by_cases t : a i = 0
   · refine ⟨one_pos,d,?_⟩
     have w : z = 0 := e.symm.trans t
-    simpa only [openFactor,ha,c,t,if_true,if_false,w,Nat.cast_one] using
+    unfold openFactor
+    simp only [ha,c,if_true,if_false]
+    simpa only [t,if_true,w,Nat.cast_one] using!
       (analyticOrderAt_id (𝕜 := ℂ))
-  simp only [openFactor,ha,c,t,if_true,if_false]
+  unfold openFactor
+  simp only [ha,c,t,if_true,if_false]
   rw [← e]
   exact (p200_l12 (i+1) t).1
 
@@ -174,7 +177,7 @@ theorem p206_l96 (o : IsOpen U) (h : locallyFiniteList U a)
     rw [norm_div,div_lt_iff₀ w]
     have : ‖z‖ < r := by simpa using mem_ball.mp (t hz)
     linarith
-  simp [openFactor,u]; positivity
+  simp [openFactor,u]
 abbrev OpenCanonicalConvergence := @p206_l96
 
 theorem theorem_8_2_7 (o : IsOpen U) (j : divisorData U μ) :

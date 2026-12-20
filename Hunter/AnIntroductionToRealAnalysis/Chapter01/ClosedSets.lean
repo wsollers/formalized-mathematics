@@ -30,7 +30,7 @@ theorem example_1_25 :
     IsClosed (Icc (0 : ℝ) 1) ∧ IsSeqClosed (Icc (0 : ℝ) 1) := by
   refine ⟨?_, isOpen_Iio.union isOpen_Ioi, isClosed_Icc, ?_⟩
   · ext x
-    simp [not_and_or]
+    simp only [mem_compl_iff, mem_Icc, not_and_or, not_le, mem_union, mem_Iio, mem_Ioi]
   · intro u a hm ht
     exact ⟨p009_l34 tendsto_const_nhds ht (fun n => (hm n).1),
       p009_l34 ht tendsto_const_nhds (fun n => (hm n).2)⟩

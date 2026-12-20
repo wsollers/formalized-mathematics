@@ -28,6 +28,7 @@ private lemma commonExcess {u v : X → ℝ} (m : Measurable u) (n : Measurable 
   rw [← lintegral_add_left (m.sub n).ennreal_ofReal]
   refine lintegral_congr fun x => ?_
   rw [Pi.sub_apply]
+  dsimp only
   rcases le_total (u x) (v x) with l | l
   · rw [min_eq_left l,ENNReal.ofReal_of_nonpos (sub_nonpos.mpr l),zero_add]
   · rw [min_eq_right l,← ENNReal.ofReal_add (sub_nonneg.mpr l) (hv x),sub_add_cancel]
@@ -55,7 +56,7 @@ private lemma finite_mass {f : X → ℝ} (h : Integrable f μ) : mass μ f ≠ 
     exact ENNReal.ofReal_le_ofReal (le_abs_self _)
 
 theorem p230_l25 {f : X → ℝ} (h : Integrable f μ) :
-    HasSignedIntegral μ f (∫ x, f x ∂μ) := by
+    HasSignedIntegral μ f ((∫ x, f x ∂μ) : ℝ) := by
   refine ⟨h.aemeasurable, Or.inl (finite_mass h), ?_⟩
   rw [← EReal.coe_ennreal_toReal (finite_mass h),
     ← EReal.coe_ennreal_toReal (finite_mass h.neg), ← EReal.coe_sub]
@@ -83,6 +84,7 @@ theorem p230_l47_signed {f : X → ℝ} {r : EReal} (h : HasSignedIntegral μ f 
   have le (u : X → ℝ) : mass μ u ≤ ∫⁻ x, ‖u x‖ₑ ∂μ := by
     apply lintegral_mono
     intro x
+    dsimp only
     rw [Real.enorm_eq_ofReal_abs]
     exact ENNReal.ofReal_le_ofReal (le_abs_self _)
   rw [h.2.2]
@@ -111,7 +113,7 @@ theorem p230_l66 {f g : X → ℝ} (e : f =ᵐ[μ] g) (r : EReal) :
 abbrev SignedNullChanges := @p230_l66
 
 private lemma positiveApprox [SigmaFinite μ] {f : X → ℝ} (m : Measurable f) :
-    ∃ a : ℕ → X →ₛ ℝ, (∀ n, Integrable (a n) μ) ∧
+    ∃ a : ℕ → SimpleFunc X ℝ, (∀ n, Integrable (a n) μ) ∧
       (∀ x, Tendsto (fun n => a n x) atTop (𝓝 (max (f x) 0))) ∧
       Tendsto (fun n => ((∫ x, a n x ∂μ : ℝ) : EReal)) atTop (𝓝 (mass μ f : EReal)) := by
   obtain ⟨g,h,t,v⟩ := p230_l73_nonnegative (μ := μ) m.ennreal_ofReal
@@ -130,7 +132,7 @@ private lemma positiveApprox [SigmaFinite μ] {f : X → ℝ} (m : Measurable f)
 
 theorem p230_l73_signed [SigmaFinite μ] {f : X → ℝ} (m : Measurable f)
     {r : EReal} (h : HasSignedIntegral μ f r) :
-    ∃ a : ℕ → X →ₛ ℝ, (∀ n, (a n).FinMeasSupp μ) ∧
+    ∃ a : ℕ → SimpleFunc X ℝ, (∀ n, (a n).FinMeasSupp μ) ∧
       (∀ x, Tendsto (fun n => a n x) atTop (𝓝 (f x))) ∧
       Tendsto (fun n => ((∫ x, a n x ∂μ : ℝ) : EReal)) atTop (𝓝 r) := by
   obtain ⟨u,iu,tu,vu⟩ := positiveApprox (μ := μ) m
@@ -149,7 +151,7 @@ theorem p230_l73_signed [SigmaFinite μ] {f : X → ℝ} (m : Measurable f)
       (Or.inl (EReal.coe_ennreal_ne_bot _))
     rw [h.2.2]
     refine (c.tendsto.comp (vu.prodMk_nhds vv.neg)).congr fun n => ?_
-    rw [SimpleFunc.coe_sub,integral_sub (iu n) (iv n),EReal.coe_sub]
+    rw [SimpleFunc.coe_sub, Pi.sub_def, integral_sub (iu n) (iv n),EReal.coe_sub]
     rfl
 abbrev SimpleLimitsForExtendedSignedIntegrals := @p230_l73_signed
 
@@ -163,11 +165,11 @@ abbrev SquareIntegrability := @p233_l06
 private lemma norm2 {f : X → ℂ} (h : MemLp f 2 μ) :
     ‖h.toLp f‖ ^ 2 = ∫ x, ‖f x‖ ^ 2 ∂μ := by
   apply Complex.ofReal_injective
-  rw [Complex.ofReal_pow, ← inner_self_eq_norm_sq_to_K, L2.inner_def,
-    ← integral_complex_ofReal]
-  apply integral_congr_ae
+  rw [Complex.ofReal_pow, ← RCLike.ofReal_eq_complex_ofReal, ← inner_self_eq_norm_sq_to_K, L2.inner_def]
+  refine (integral_congr_ae ?_).trans (integral_complex_ofReal (f := fun x => ‖f x‖ ^ 2) (μ := μ))
   filter_upwards [h.coeFn_toLp] with x hx
   rw [hx, inner_self_eq_norm_sq_to_K, Complex.ofReal_pow]
+  rfl
 
 theorem theorem_E_1_7 {f g : X → ℂ} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) :
     Integrable (fun x => f x * conj (g x)) μ ∧

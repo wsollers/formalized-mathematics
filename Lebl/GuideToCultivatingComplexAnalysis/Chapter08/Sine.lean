@@ -6,7 +6,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Constructions
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter08
 open Set Filter Metric Complex Chapter02 Chapter03 Chapter04 Chapter05
-open Real (π)
+open scoped Real
 open scoped Topology
 
 def sine (z : ℂ) := sin (π*z)
@@ -20,7 +20,8 @@ def signedFactors := Sum.elim (elementarySeq positiveRoots degreeOne)
 lemma piNZ : (π : ℂ) ≠ 0 := ofReal_ne_zero.mpr Real.pi_ne_zero
 
 lemma sineD (z : ℂ) : HasDerivAt sine (π*cos (π*z)) z := by
-  simpa [sine,mul_comm] using (((hasDerivAt_id' z).const_mul (π:ℂ)).csin)
+  unfold sine
+  simpa [mul_comm] using! (((hasDerivAt_id' z).const_mul (π:ℂ)).csin)
 
 theorem p203_l05 (z : ℂ) :
     (sine z = 0 ↔ ∃ k : ℤ, k = z) ∧ (sine z = 0 → SimpleZero sine z) := by
@@ -32,14 +33,13 @@ theorem p203_l05 (z : ℂ) :
   have a := Differentiable.analyticAt (fun x => (sineD x).differentiableAt) z
   have v : cos (π*z) ≠ 0 := by
     rcases Complex.sin_eq_zero_iff_cos_eq.mp e with h|h <;> simp [h]
-  exact ⟨one_pos,a,by simpa using a.analyticOrderAt_eq_one_of_zero_deriv_ne_zero e
-    (by rw [(sineD _).deriv]; exact mul_ne_zero piNZ v)⟩
+  exact ⟨one_pos,a,by simpa using a.analyticOrderAt_eq_one_of_zero_deriv_ne_zero e (by rw [(sineD _).deriv]; exact mul_ne_zero piNZ v)⟩
 abbrev SimpleSineZeros := p203_l05
 
 lemma reciprocalSquares (r : ℝ) : Summable (fun i : ℕ => (r/(i+1 : ℝ))^2) := by
   have t := ((summable_nat_add_iff 1).mpr
     (Real.summable_nat_pow_inv.mpr (show 1 < 2 by decide))).mul_left (r^2)
-  simpa [div_pow,div_eq_mul_inv] using t
+  simpa [div_pow,div_eq_mul_inv,mul_pow] using t
 
 lemma rootNorm (i : ℕ) : ‖positiveRoots i‖ = (i:ℝ)+1 := by
   simpa [positiveRoots] using Complex.norm_of_nonneg (show 0 ≤ (i:ℝ)+1 by positivity)
@@ -68,8 +68,10 @@ abbrev SineGenusOne := p203_l06
 
 theorem p203_l45 (i : ℕ) (z : ℂ) :
     signedFactors (.inl i) z * signedFactors (.inr i) z = paired i z := by
-  simp [signedFactors,elementarySeq,Elementary,definition_8_2_1,positiveRoots,
-    negativeRoots,degreeOne,correction,div_neg,paired,Complex.exp_neg]
+  change Elementary 1 (z/((i:ℂ)+1)) * Elementary 1 (z/(-(i+1:ℂ))) = _
+  rw [div_neg]
+  simp only [Elementary,definition_8_2_1,correction,Finset.sum_range_one,zero_add,Nat.cast_zero,
+    pow_one,div_one,Complex.exp_neg,paired]
   field_simp [Complex.exp_ne_zero,Nat.cast_add_one_ne_zero i]; ring
 abbrev PairOppositeZeros := p203_l45
 
@@ -79,7 +81,10 @@ theorem p203_l37 (z : ℂ) :
   obtain ⟨_,_,a,b⟩ := p203_l06
   have p := (prodExists a (mem_univ z)).hasProd
   have q := (prodExists b (mem_univ z)).hasProd
-  have H : HasProd (fun i => paired i z) _ := (p.mul q).congr fun i => p203_l45 i z
+  have H : HasProd (fun i => paired i z) (prodValue (elementarySeq positiveRoots degreeOne) z *
+      prodValue (elementarySeq negativeRoots degreeOne) z) := by
+    rw [show (fun i => paired i z) = (fun i => signedFactors (.inl i) z * signedFactors (.inr i) z) from funext fun i => (p203_l45 i z).symm]
+    exact p.mul q
   rw [prodValue,H.tprod_eq]
   exact ⟨HasProd.sum (f := fun i => signedFactors i z) p q,
     (HasSum.sum (f := fun i => ‖signedFactors i z - 1‖)
@@ -101,7 +106,7 @@ lemma pairNormal : normalProduct paired univ := by
 theorem p203_l38 : HasDerivAt (fun z => (π : ℂ)*z*prodValue paired z) π 0 := by
   have d := (corollary_8_1_9 isOpen_univ pairDiff pairNormal).1 0 trivial
   have t : prodValue paired 0 = 1 := by simp [prodValue,paired]
-  simpa [t] using (((hasDerivAt_id' (0 : ℂ)).const_mul (π:ℂ)).mul d.hasDerivAt)
+  simpa [t] using! (((hasDerivAt_id' (0 : ℂ)).const_mul (π:ℂ)).mul d.hasDerivAt)
 abbrev EulerNormalization := p203_l38
 
 lemma pairNZ {z : ℂ} (hz : z ∈ integerComplement) (i : ℕ) : paired i z ≠ 0 := by
@@ -135,7 +140,7 @@ private lemma integerRoot {z : ℂ} (u : z ∉ integerComplement) (v : z ≠ 0) 
     cases n with
     | zero => exact (v (by simp)).elim
     | succ i => exact ⟨i,(pairRoot i _).mpr (by simp)⟩
-  | negSucc i => exact ⟨i,(pairRoot i _).mpr (by simp [Int.negSucc_eq])⟩
+  | negSucc i => exact ⟨i,(pairRoot i _).mpr (by simp [Int.negSucc_eq] <;> ring)⟩
 
 open Classical in
 theorem p203_l67 :
@@ -190,7 +195,8 @@ theorem p203_l79 {g : ℂ → ℂ} (d : Differentiable ℂ g)
     (a : ∀ z, sine z = exp (g z) * (π*z*prodValue paired z)) :
     exp (g 0) = 1 ∧ ∀ z, exp (g z - g 0) = exp (g z) := by
   have t := ((d 0).hasDerivAt.cexp.mul p203_l38).deriv
-  rw [← funext a,(sineD 0).deriv] at t
+  simp only [Pi.mul_def,Function.comp_def] at t
+  erw [← funext a,(sineD 0).deriv] at t
   have v : exp (g 0) = 1 := by
     apply mul_right_cancel₀ piNZ
     simpa using t.symm

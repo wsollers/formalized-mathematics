@@ -33,7 +33,7 @@ theorem p103_l03 (a : Cycle A) :
   constructor
   · intro x hx
     apply ContinuousAt.continuousWithinAt
-    cases x with
+    cases x using OnePoint.rec with
     | infty =>
       rw [OnePoint.continuousAt_infty',atInfinity]
       exact tendsto_const_nhds.congr' ((vanishesFar a).mono fun _ h => h.2.symm)
@@ -42,7 +42,7 @@ theorem p103_l03 (a : Cycle A) :
       exact (p095_l79 A).continuousAt ((traceCompact A).isClosed.isOpen_compl.mem_nhds
         (show z ∉ trace A from fun h => hx (mem_image_of_mem _ h)))
   · intro x hx
-    cases x with
+    cases x using OnePoint.rec with
     | infty => exact ⟨0,Int.cast_zero.symm⟩
     | coe z => exact proposition_4_1_2 a (fun h => hx (mem_image_of_mem _ h))
 abbrev IndexAtInfinity := @p103_l03
@@ -140,7 +140,7 @@ lemma combDomain : PlaneDomain comb := by
 
 lemma toothData (n : ℤ) :
     IsPreconnected (tooth n) ∧ tooth n ⊆ combᶜ ∧ (n:ℂ) ∈ tooth n ∧ ¬ IsBounded (tooth n) := by
-  refine ⟨isPreconnected_Ici.image _ (by fun_prop),?_,⟨0,le_rfl,by simp⟩,?_⟩
+  refine ⟨isPreconnected_Ici.image _ (by fun_prop),?_,⟨0,mem_Ici.mpr le_rfl,by simp⟩,?_⟩
   · rintro _ ⟨t,ht,rfl⟩
     simp [comb,show 0 ≤ t from ht]
   · intro b
@@ -157,14 +157,14 @@ theorem exercise_4_3_10 : Simply comb ∧
   have s : IsConnected (finPt '' comb)ᶜ := by
     refine ⟨⟨∞,infty_notMem_image_coe⟩,isPreconnected_of_forall ∞ ?_⟩
     intro x hx
-    cases x with
+    cases x using OnePoint.rec with
     | infty => exact ⟨{∞},singleton_subset_iff.mpr hx,rfl,rfl,isConnected_singleton.2⟩
     | coe z =>
       have h : z ∉ comb := fun t => hx (mem_image_of_mem _ t)
       simp only [comb,mem_setOf,not_or,not_lt,not_not] at h
       obtain ⟨n,e⟩ := h.2
       obtain ⟨c,m,_,b⟩ := toothData n
-      have y : z ∈ tooth n := ⟨z.im,h.1,by rw [← ofReal_intCast,e,re_add_im]⟩
+      have y : z ∈ tooth n := ⟨z.im,h.1,by dsimp only at e ⊢; rw [← ofReal_intCast,e,re_add_im]⟩
       have j : (∞ : RiemannSphere) ∈ closure (finPt '' tooth n) := by
         by_contra k
         have t := finiteToInfinity.eventually

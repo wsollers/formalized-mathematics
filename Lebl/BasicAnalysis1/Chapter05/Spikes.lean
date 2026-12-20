@@ -25,7 +25,7 @@ theorem spikesCell (n : ℕ) : EqOn spikes (tent n) (Icc n ((n:ℝ)+1)) := by
   unfold spikes
   rcases hx.2.eq_or_lt with e|e
   · subst x
-    rw [show ⌊(n:ℝ)+1⌋₊ = n+1 by rw [← Nat.cast_succ]; simp]
+    rw [show ⌊(n:ℝ)+1⌋₊ = n+1 by rw [← Nat.cast_succ,Nat.floor_natCast]]
     rw [tentZero (n+1),tentZero n]
     · unfold center; rw [show (n:ℝ)+1-(n+1/2) = 1/2 by ring,abs_of_pos (by norm_num)]
       exact (radiusBounds n).2
@@ -102,12 +102,12 @@ theorem exercise_5_5_10 :
     exact j.not_ge (k ⟨x,i,rfl⟩)
   · rintro _ ⟨x,hx,rfl⟩
     obtain ⟨n,i⟩ := exists_nat_gt x
-    exact (t.increasing p hx (Nat.cast_nonneg n) i.le).trans
+    exact (t.increasing p hx (mem_Ici.mpr (Nat.cast_nonneg n)) i.le).trans
       ((h n).trans (sub_le_self _ (by positivity)))
   rintro ⟨L,k⟩
   obtain ⟨M,w⟩ := eventually_atTop.mp (k.eventually (gt_mem_nhds (show L < L+1 by linarith)))
   obtain ⟨x,i,_,j⟩ := high (max M (L+1))
-  exact j.not_ge ((w ((le_max_left _ _).trans i.le)).le.trans (le_max_right _ _))
+  exact j.not_ge ((w _ ((le_max_left _ _).trans i.le)).le.trans (le_max_right _ _))
 abbrev SummableTallTents := exercise_5_5_10
 
 def alternatingWave (x : ℝ) := (2*π)*sin (2*π*x)
@@ -141,7 +141,7 @@ theorem exercise_5_5_11 :
     rw [everywhere c (F := fun t => -cos (2*π*t)) ?_]
     · simp; ring
     intro t
-    convert (((hasDerivAt_id' t).const_mul (2*π)).cos).neg using 1
+    convert! (((hasDerivAt_id' t).const_mul (2*π)).cos).neg using 1
     unfold f alternatingWave; ring
   have z : Tendsto (fun n : ℕ => area f 0 n) atTop (𝓝 0) := by
     apply tendsto_const_nhds.congr'

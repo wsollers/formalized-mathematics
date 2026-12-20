@@ -62,7 +62,7 @@ theorem p168_l10 (E : RightEnd a s r) (h : LocalOn f s) (w : ∀ᶠ t in r, 0 �
     rw [h.split E.start hx hy]
     exact le_add_of_nonneg_right ((h _ hx _ hy e.le).nonneg
       (fun z hz => W z (E.segment.out hx hy hz) (le_trans X hz.1))))
-  exact H.2.1 fun b => k ⟨_,(H.1 _).mpr (isLUB_csSup ⟨_,c,⟨hc,le_rfl⟩,rfl⟩ b)⟩
+  exact H.2.1 fun b => k ⟨_,(H.1 _).mpr (isLUB_csSup ⟨_,c,⟨hc,mem_Ici.mpr le_rfl⟩,rfl⟩ b)⟩
 abbrev EventualPositivityLeavesOnlyPositiveEscape := @p168_l10 -- 168:3-16
 
 theorem p166_l29 (E : RightEnd a s r) (h : LocalOn f s) (w : ∀ᶠ t in r, f t ≤ 0) :

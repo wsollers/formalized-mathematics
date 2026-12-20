@@ -30,8 +30,8 @@ theorem example_5_4_1 :
   have y := ((a 0).pow 2).sub (((a 1).pow 2).const_mul 2)
   have z := (a 0).mul (a 1)
   unfold HasLineDerivAt
-  convert ((((x.pow 2).const_mul 2).add ((x.const_mul 4).mul y)).add
-    ((y.const_mul 3).mul z)) using 1 <;> norm_num [Function.comp_def,f,g] <;> ring
+  convert! ((((x.pow 2).const_mul 2).add ((x.const_mul 4).mul y)).add
+    ((y.const_mul 3).mul z)) using 1 <;> norm_num [Function.comp_def,f,g,Pi.mul_def,Pi.pow_def,Pi.sub_def,Pi.add_def] <;> ring
 
 theorem exercise_5_4_2_a :
     bothWays (fun z : E 2 => 3*z 0^2+4*z 0*z 1^2+3*z 0)
@@ -43,7 +43,7 @@ theorem exercise_5_4_2_a :
   have x := (a 1).mul (((a 0).add (a 1)).sub_const 1).exp
   have y := (((a 0).neg.add (a 1)).sub_const 1).exp
   unfold HasLineDerivAt
-  convert (((x.pow 2).const_mul 3).add ((x.const_mul 4).mul (y.pow 2))).add (x.const_mul 3)
+  convert! (((x.pow 2).const_mul 3).add ((x.const_mul 4).mul (y.pow 2))).add (x.const_mul 3)
     using 1 <;> norm_num [Function.comp_def] <;> ring
 
 theorem exercise_5_4_2_b :
@@ -51,23 +51,23 @@ theorem exercise_5_4_2_b :
       (fun u : E 3 => !₂[log (u 0)-log (u 1)+log (u 2),-2*log (u 0)-3*log (u 2),
         log (u 0)+log (u 1)+2*log (u 2)]) !₂[1,1,1] (fun _ => 0) := by
   apply twoProofs (by unfold decay3; fun_prop)
-  · rw [differentiableAt_piLp]; intro i; fin_cases i <;> simp <;> fun_prop (disch := norm_num)
+  · rw [differentiableAt_piLp]; intro i; fin_cases i <;> simp [Matrix.cons_val_two] <;> fun_prop (disch := norm_num [Matrix.cons_val_two])
   intro v
   unfold HasLineDerivAt
   apply (hasDerivAt_const (0:ℝ) (1:ℝ)).congr_of_eventuallyEq
   refine Eventually.of_forall fun t => ?_
-  simp [Function.comp_def,decay3]; ring_nf; simp
+  simp [Function.comp_def,decay3]; ring_nf <;> simp
 
 def polar (z : E 2) : E 2 := !₂[z 0*cos (z 1),z 0*sin (z 1)]
 
 theorem exercise_5_4_2_c :
     bothWays (fun z : E 2 => (z 0+z 1)^2) polar !₂[3,π/2] (fun v => 6*v 0-18*v 1) := by
   apply twoProofs (by fun_prop)
-  · rw [differentiableAt_piLp]; intro i; fin_cases i <;> simp [polar] <;> fun_prop
+  · rw [differentiableAt_piLp]; intro i; fin_cases i <;> simp [polar,Pi.mul_def] <;> fun_prop
   intro v
   have d := ray !₂[3,π/2] v
   unfold HasLineDerivAt
-  convert (((d 0).mul (d 1).cos).add ((d 0).mul (d 1).sin)).pow 2 using 1 <;>
+  convert! (((d 0).mul (d 1).cos).add ((d 0).mul (d 1).sin)).pow 2 using 1 <;>
     norm_num [Function.comp_def,polar] <;> ring
 
 theorem exercise_5_4_2_d :
@@ -79,9 +79,9 @@ theorem exercise_5_4_2_d :
   intro v
   have d := (ray !₂[4,π/3,π/6] v 0).pow 2
   unfold HasLineDerivAt
-  apply (d.congr_deriv (by norm_num; ring)).congr_of_eventuallyEq
+  apply (d.congr_deriv (by norm_num <;> ring)).congr_of_eventuallyEq
   refine Eventually.of_forall fun t => ?_
-  simp only [Function.comp_apply]
+  simp only [Function.comp_apply,Pi.pow_apply]
   generalize !₂[4,π/3,π/6]+t • v = u
   simp
   linear_combination (u 0*cos (u 1))^2 * sin_sq_add_cos_sq (u 2) +
@@ -92,7 +92,7 @@ theorem substitute {g : E m → E n} {f : E n → ℝ} {x : E m}
     (h : ∀ j, DifferentiableAt ℝ (fun z => g z j) x)
     (r : ∀ v j, HasLineDerivAt ℝ (fun z => g z j) (A v j) x v) :
     jet (f ∘ g) x (fun v => ∑ j, part f (g x) j*A v j) := by
-  have b := theorem_5_4_3 (differentiableAt_piLp.mpr h) d
+  have b := theorem_5_4_3 ((differentiableAt_piLp 2).mpr h) d
   refine ⟨b.1,fun v => (b.2 v).trans (Finset.sum_congr rfl fun j _ => ?_)⟩
   rw [((h j).hasFDerivAt.hasLineDerivAt v).unique (r v j)]
 
@@ -103,13 +103,13 @@ theorem example_5_4_2 {f : E 2 → ℝ} (x : E 2) (d : DifferentiableAt ℝ f (p
   intro a
   have h := substitute (g := polar) (x := x) d
     (fun v => ![v 0*cos (x 1)-x 0*sin (x 1)*v 1,v 0*sin (x 1)+x 0*cos (x 1)*v 1])
-    (by intro j; fin_cases j <;> simp [polar] <;> fun_prop) (by
+    (by intro j; fin_cases j <;> simp [polar,Pi.mul_def] <;> fun_prop) (by
       intro v j; have l := ray x v
       unfold HasLineDerivAt
       fin_cases j
-      · convert (l 0).mul (l 1).cos using 1 <;> simp [polar] <;> ring
-      · convert (l 0).mul (l 1).sin using 1 <;> simp [polar] <;> ring)
-  intro i; convert h.rate (axis i) using 1
+      · convert! (l 0).mul (l 1).cos using 1 <;> simp [polar,Pi.mul_def] <;> ring
+      · convert! (l 0).mul (l 1).sin using 1 <;> simp [polar,Pi.mul_def] <;> ring)
+  intro i; convert! h.rate (axis i) using 1
   fin_cases i <;> simp [a,Fin.sum_univ_succ,axis,EuclideanSpace.single_apply] <;> ring
 
 theorem example_5_4_3 {f : E 3 → ℝ} {a b : E 2 → ℝ} (x : E 3)
@@ -131,17 +131,17 @@ theorem example_5_4_3 {f : E 3 → ℝ} {a b : E 2 → ℝ} (x : E 3)
     · change DifferentiableAt ℝ (fun z : E 3 => z 2) x; fun_prop
   have e (a : E 2 → ℝ) (da : DifferentiableAt ℝ a (L x)) (i) :
       part (a ∘ L) x i = ∑ j, part a (L x) j*(axis i : E 3) j.castSucc := by
-    rw [(corollary_5_4_4 l da i).lineDeriv]
+    refine (corollary_5_4_4 l da i).lineDeriv.trans ?_
     apply Finset.sum_congr rfl; intro j _
     have u : HasPartial (fun z => L z j) (axis i j.castSucc) x i := by
       fin_cases j <;> exact ray x (axis i) _
-    rw [u.lineDeriv]
-  intro i; convert corollary_5_4_4 (f := f) h d i using 1
+    exact congrArg (fun r => part a (L x) j * r) u.lineDeriv
+  intro i; convert! corollary_5_4_4 (f := f) h d i using 1
   have w : HasPartial (fun z : E 3 => z 2) (axis i 2) x i := ray x _ _
   rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ]
   change _ = p 0*part (a ∘ L) x i+(p 1*part (b ∘ L) x i+
     (p 2*part (fun z : E 3 => z 2) x i+_))
-  rw [e a da,e b db,w.lineDeriv]
+  rw [e a da,e b db,show part (fun z : E 3 => z 2) x i = axis i 2 from w.lineDeriv]
   fin_cases i <;> simp [q,r,L,Fin.sum_univ_succ,axis,EuclideanSpace.single_apply]
 
 def cylinder (z : E 3) : E 3 := !₂[z 0*cos (z 1),z 0*sin (z 1),z 2]
@@ -155,14 +155,14 @@ theorem exercise_5_4_3 {f : E 3 → ℝ} (x : E 3) (d : DifferentiableAt ℝ f (
   intro a
   have h := substitute (g := cylinder) (x := x) d
     (fun v => ![v 0*cos (x 1)-x 0*sin (x 1)*v 1,v 0*sin (x 1)+x 0*cos (x 1)*v 1,v 2])
-    (by intro j; fin_cases j <;> simp [cylinder] <;> fun_prop) (by
+    (by intro j; fin_cases j <;> simp [cylinder,Matrix.cons_val_two,Pi.mul_def] <;> fun_prop) (by
       intro v j; have l := ray x v
       unfold HasLineDerivAt
       fin_cases j
-      · convert (l 0).mul (l 1).cos using 1 <;> simp [cylinder] <;> ring
-      · convert (l 0).mul (l 1).sin using 1 <;> simp [cylinder] <;> ring
+      · convert! (l 0).mul (l 1).cos using 1 <;> simp [cylinder,Matrix.cons_val_two,Pi.mul_def] <;> ring
+      · convert! (l 0).mul (l 1).sin using 1 <;> simp [cylinder,Matrix.cons_val_two,Pi.mul_def] <;> ring
       · exact l 2)
-  intro i; convert h.rate (axis i) using 1
+  intro i; convert! h.rate (axis i) using 1
   fin_cases i <;> simp [a,Fin.sum_univ_succ,axis,EuclideanSpace.single_apply] <;> ring
 
 def globeRates (x v : E 3) : Fin 3 → ℝ :=
@@ -176,9 +176,9 @@ theorem globePartial (x v : E 3) (i : Fin 3) :
   have h := (l 0).mul (l 2).sin
   unfold HasLineDerivAt
   fin_cases i
-  · convert h.mul (l 1).cos using 1 <;> simp [globe,globeRates] <;> ring
-  · convert h.mul (l 1).sin using 1 <;> simp [globe,globeRates] <;> ring
-  · convert (l 0).mul (l 2).cos using 1 <;> simp [globe,globeRates] <;> ring
+  · convert! h.mul (l 1).cos using 1 <;> simp [globe,globeRates,Matrix.cons_val_two,Pi.mul_def] <;> ring
+  · convert! h.mul (l 1).sin using 1 <;> simp [globe,globeRates,Matrix.cons_val_two,Pi.mul_def] <;> ring
+  · convert! (l 0).mul (l 2).cos using 1 <;> simp [globe,globeRates,Matrix.cons_val_two,Pi.mul_def] <;> ring
 
 theorem exercise_5_4_4 {f : E 3 → ℝ} (x : E 3) (d : DifferentiableAt ℝ f (globe x)) :
     let a := part f (globe x)
@@ -188,7 +188,7 @@ theorem exercise_5_4_4 {f : E 3 → ℝ} (x : E 3) (d : DifferentiableAt ℝ f (
   intro a
   have h := substitute (g := globe) (x := x) d (globeRates x)
     (by intro j; fin_cases j <;> simp [globe] <;> fun_prop) (globePartial x)
-  intro i; convert h.rate (axis i) using 1
+  intro i; convert! h.rate (axis i) using 1
   fin_cases i <;> simp [a,globeRates,Fin.sum_univ_succ,axis,EuclideanSpace.single_apply] <;> ring
 
 abbrev QuarticCompositeDifferential := @example_5_4_1 -- 351:35-352:22

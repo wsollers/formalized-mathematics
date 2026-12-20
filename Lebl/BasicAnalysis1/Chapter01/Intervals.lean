@@ -14,7 +14,7 @@ def p041_l08 (I : Set ℝ) : Prop :=
 abbrev BoundedInterval := p041_l08
 
 def p041_l17 (I : Set ℝ) : Prop :=
-  (∃ a, I = Ici a ∨ I = Ioi a) ∨ (∃ b, I = Iic b ∨ I = Iio b) ∨ I = univ
+  (∃ a, I = Ici a ∨ I = Ioi a) ∨ (∃ b, I = Iic b ∨ I = Iio b) ∨ I = Set.univ
 abbrev UnboundedInterval := p041_l17
 
 def p041_l24 (I : Set ℝ) := BoundedInterval I ∨ UnboundedInterval I
@@ -34,9 +34,9 @@ theorem p041_l14 (I : Set ℝ) :
   · rintro h ⟨⟨b, hb⟩, ⟨a, ha⟩⟩
     rcases h with ⟨c, rfl | rfl⟩ | ⟨c, rfl | rfl⟩ | rfl
     · exact (lt_add_one (max b c)).not_ge ((hb (show max b c + 1 ∈ Ici c from
-        (le_max_right _ _).trans (lt_add_one _).le)).trans (le_max_left _ _))
+        (le_max_right b c).trans (lt_add_one _).le)).trans (le_max_left _ _))
     · exact (lt_add_one (max b c)).not_ge ((hb (show max b c + 1 ∈ Ioi c from
-        (le_max_right _ _).trans_lt (lt_add_one _))).trans (le_max_left _ _))
+        (le_max_right b c).trans_lt (lt_add_one _))).trans (le_max_left _ _))
     · have := ha (show min a c - 1 ∈ Iic c by change min a c - 1 ≤ c; linarith [min_le_right a c])
       linarith [min_le_left a c]
     · have := ha (show min a c - 1 ∈ Iio c by change min a c - 1 < c; linarith [min_le_right a c])
@@ -55,7 +55,7 @@ private def upHull {T : Type*} [LE T] (I : Set T) := {x | ∃ y ∈ I, y ≤ x}
 
 private theorem upHull_cases {T : Type*} [ConditionallyCompleteLinearOrder T]
     {I : Set T} (hn : I.Nonempty) :
-    upHull I = univ ∨ ∃ a ∈ lowerBounds I, upHull I = Ici a ∨ upHull I = Ioi a := by
+    upHull I = Set.univ ∨ ∃ a ∈ lowerBounds I, upHull I = Ici a ∨ upHull I = Ioi a := by
   by_cases h : BddBelow I
   · refine .inr ⟨sInf I, (isGLB_csInf hn h).1, ?_⟩
     by_cases hi : sInf I ∈ I
@@ -100,9 +100,9 @@ theorem proposition_1_4_1 (I : Set ℝ) :
       ext t
       exact ⟨fun ht => ⟨⟨t, ht, le_rfl⟩, ⟨t, ht, le_rfl⟩⟩,
         fun ⟨⟨_, ha, h₁⟩, ⟨_, hb, h₂⟩⟩ => hc.out ha hb ⟨h₁, h₂⟩⟩
-    have hr : R = univ ∨ ∃ b ∈ upperBounds I, R = Iic b ∨ R = Iio b :=
+    have hr : R = Set.univ ∨ ∃ b ∈ upperBounds I, R = Iic b ∨ R = Iio b :=
       upHull_cases (T := ℝᵒᵈ) (I := I) hn.nonempty
-    have hl : L = univ ∨ ∃ a ∈ lowerBounds I, L = Ici a ∨ L = Ioi a := upHull_cases hn.nonempty
+    have hl : L = Set.univ ∨ ∃ a ∈ lowerBounds I, L = Ici a ∨ L = Ioi a := upHull_cases hn.nonempty
     rcases hl with l | ⟨a, ha, l⟩ <;> rcases hr with r | ⟨b, hb, r⟩
     · exact .inr (.inr (.inr (by rw [he, l, r, inter_univ])))
     · exact .inr (.inr (.inl ⟨b, by rw [he, l, univ_inter]; exact r⟩))

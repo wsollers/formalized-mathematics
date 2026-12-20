@@ -13,10 +13,11 @@ theorem example_6_6 :
     (∀ x : ℝ, 1 ≤ |x| → ¬ Converges (fun n => x ^ n)) ∧
     (¬ ∃ f, uniformSum geometric f (Ioo (-1) 1)) ∧
     ∀ ρ ∈ Ico (0 : ℝ) 1, uniformSum geometric resolvent (Icc (-ρ) ρ) := by
-  refine ⟨theorem_6_4 (by simp) (by simp [inverseRatio]), ?_, example_5_20⟩
+  refine ⟨theorem_6_4 (by simp) (by unfold inverseRatio; simp), ?_, example_5_20⟩
   ext t
   change Converges (atPoint _ 0 t) ↔ _
-  simp only [atPoint, p077_l07, one_mul]
+  unfold atPoint
+  simp only [p077_l07, one_mul]
   exact (p069_l62 t).trans abs_lt
 
 abbrev UnitGeometricSeries := example_6_6
@@ -58,7 +59,9 @@ theorem p081_l23 : ¬ Converges (atPoint harmonicCoeff 0 1) := by
   have h : atPoint harmonicCoeff 0 1 = harmonicCoeff := by
     funext n; simp [atPoint, p077_l07]
   rw [h, converges_zero_head (by simp [harmonicCoeff])]
-  simpa [harmonicCoeff, reciprocal, counting] using p094_l25.2
+  have hdiv := p094_l25.2
+  unfold reciprocal at hdiv
+  simpa [harmonicCoeff, counting] using hdiv
 
 abbrev HarmonicRightEnd := p081_l23
 
@@ -71,9 +74,12 @@ theorem p081_l32 : Ordered (atPoint harmonicCoeff 0 (-1)) (-Real.log 2) ∧
         Nat.cast_add, Nat.cast_one, pow_succ]
       ring
     simp only [he, Ordered, definition_6_28, scalarPrefixes, Finset.sum_neg_distrib]
-    exact p073_l55.neg
+    unfold scalarPrefixes
+    simpa only [Finset.sum_neg_distrib] using! p073_l55.neg
   · unfold Absolute p093_l24
-    simpa [atPoint, p077_l07, abs_mul, abs_pow, harm_abs] using p081_l23
+    have h := p081_l23
+    unfold atPoint at h
+    simpa [atPoint, p077_l07, abs_mul, abs_pow, harm_abs] using h
 
 abbrev HarmonicLeftConditional := p081_l32
 
@@ -166,8 +172,11 @@ theorem p082_l68_corrected : (∀ n, atPoint logCoeff 1 0 n = -harmonicCoeff n) 
   apply p081_l23
   refine ⟨-s, ?_⟩
   change Tendsto (scalarPrefixes (atPoint logCoeff 1 0)) atTop (𝓝 s) at hs
-  simp only [scalarPrefixes, he, Finset.sum_neg_distrib] at hs
-  simpa [Ordered, definition_6_28, scalarPrefixes, atPoint, p077_l07] using hs.neg
+  unfold scalarPrefixes at hs
+  simp only [he, Finset.sum_neg_distrib] at hs
+  change Tendsto (scalarPrefixes (atPoint harmonicCoeff 0 1)) atTop (𝓝 (-s))
+  unfold scalarPrefixes
+  simpa [atPoint, p077_l07] using hs.neg
 
 abbrev NegativeHarmonicLeftEnd := p082_l68_corrected
 

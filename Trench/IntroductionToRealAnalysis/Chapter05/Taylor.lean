@@ -102,7 +102,7 @@ theorem exercise_5_4_17_corrected [NeZero n] {ε : ℝ} {v : E n} (e : 0 < ε) (
     |definition_5_4_7 k f y v-definition_5_4_7 k f x v| < (n:ℝ)^k*ε*‖v‖^k := by
   have a := norm_pos_iff.mpr p
   induction k generalizing f with
-  | zero => simpa [definition_5_4_7] using h
+  | zero => simpa [definition_5_4_7,leaves] using h
   | succ k ih =>
     haveI : Nonempty (Fin n) := Fin.pos_iff_nonempty.mp (Nat.pos_of_ne_zero (NeZero.ne n))
     simp only [definition_5_4_7,← Finset.sum_sub_distrib,← sub_mul]
@@ -153,7 +153,7 @@ theorem p362_l41_counterexample (ε : ℝ) (e : 0 < ε) :
     funext x
     exact (show HasPartial g 0 x i from hasDerivAt_const _ _).lineDeriv
   exact ⟨fun _ => differentiableAt_const _,fun i => by rw [z]; exact continuousAt_const,
-    fun i => by simpa using e,by simp⟩
+    fun i => by simpa [leaves] using e,by simp⟩
 
 abbrev OrderedHigherDifferential := @definition_5_4_7 -- 358:51-68
 abbrev FirstOrderIsTheTotalDifferential := @p358_l69 -- 358:69-70

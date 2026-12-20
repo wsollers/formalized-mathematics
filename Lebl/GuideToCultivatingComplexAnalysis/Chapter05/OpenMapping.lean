@@ -15,8 +15,10 @@ theorem p144_l28 :
   have e : range B = {z | z.1 ≠ 0 ∨ z.2 = 0} := by
     ext ⟨x,y⟩
     constructor
-    · rintro ⟨⟨a,b⟩,rfl⟩
-      exact or_iff_not_imp_left.mpr fun h => by simp [B,not_ne_iff.mp h]
+    · rintro ⟨⟨a,b⟩,e⟩
+      simp [B] at e
+      rcases e with ⟨rfl,rfl⟩
+      by_cases h : a = 0 <;> simp [h]
     rintro (h|h)
     · exact ⟨(x,y/x),Prod.ext rfl (mul_div_cancel₀ _ h)⟩
     exact ⟨(x,0),Prod.ext rfl ((mul_zero x).trans h.symm)⟩
@@ -26,12 +28,12 @@ theorem p144_l28 :
   · intro o
     obtain ⟨r,h,m⟩ := Metric.isOpen_iff.mp o (0,0) (Or.inr rfl)
     have i := m (show ((0:ℝ),r/2) ∈ ball (0,0) r by
-      simp [mem_ball,Prod.dist_eq,Real.dist_eq,abs_of_pos (half_pos h),h,half_lt_self h])
+      simp [mem_ball,Prod.dist_eq,Real.dist_eq,abs_of_pos h,abs_of_pos (half_pos h),h,half_lt_self h])
     exact i.elim (fun n => n rfl) (half_pos h).ne'
   intro c
   obtain ⟨r,h,m⟩ := Metric.isOpen_iff.mp c.isOpen_compl (0,1) (by simp)
   exact m (show (r/2,(1:ℝ)) ∈ ball (0,1) r by
-    simp [mem_ball,Prod.dist_eq,Real.dist_eq,abs_of_pos (half_pos h),h,half_lt_self h])
+    simp [mem_ball,Prod.dist_eq,Real.dist_eq,abs_of_pos h,abs_of_pos (half_pos h),h,half_lt_self h])
     (.inl (half_pos h).ne')
 abbrev BlowUpImage := p144_l28
 
@@ -63,10 +65,10 @@ lemma inverseContinuous (o : IsOpen U) (d : Holomorphic f U) (i : InjOn f U)
     (j : LeftInvOn g f U) (hp : p ∈ U) : ContinuousAt g (f p) := by
   rw [ContinuousAt,j hp]
   intro S hS
-  exact mem_of_superset (imageNhd (analytic o d p hp) (noFlatInj o i hp)
-    (inter_mem (o.mem_nhds hp) hS)) (by
-      rintro _ ⟨z,hz,rfl⟩
-      exact show g (f z) ∈ S by rw [j hz.1]; exact hz.2)
+  apply mem_of_superset (imageNhd (analytic o d p hp) (noFlatInj o i hp)
+    (inter_mem (o.mem_nhds hp) hS))
+  rintro _ ⟨z,hz,rfl⟩
+  exact show g (f z) ∈ S by rw [j hz.1]; exact hz.2
 
 theorem exercise_5_5_1 (o : IsOpen U) (d : Holomorphic f U) (i : BijOn f U V)
     (j : InvOn g f U V) : ContinuousOn g V := by
@@ -109,7 +111,7 @@ theorem exercise_5_1_5 (a : AnalyticAt ℂ f p) (n : ¬∀ᶠ z in 𝓝 p, f z =
     obtain ⟨r,h,b⟩ := Metric.mem_nhds_iff.mp (imageNhd a n
       (show {z | (f p).re ≤ (f z).re} ∈ 𝓝 p from m))
     obtain ⟨z,hz,e⟩ := b (show f p-((r/2:ℝ):ℂ) ∈ ball (f p) r by
-      simp [mem_ball,dist_eq_norm,abs_of_pos (half_pos h),half_lt_self h])
+      simp [mem_ball,dist_eq_norm,abs_of_pos h,abs_of_pos (half_pos h),half_lt_self h])
     change (f p).re ≤ (f z).re at hz
     simp only [e,sub_re,ofReal_re] at hz
     linarith
@@ -117,7 +119,7 @@ theorem exercise_5_1_5 (a : AnalyticAt ℂ f p) (n : ¬∀ᶠ z in 𝓝 p, f z =
   obtain ⟨r,h,b⟩ := Metric.mem_nhds_iff.mp (imageNhd a n
     (show {z | (f z).re ≤ (f p).re} ∈ 𝓝 p from m))
   obtain ⟨z,hz,e⟩ := b (show f p+((r/2:ℝ):ℂ) ∈ ball (f p) r by
-    simp [mem_ball,dist_eq_norm,abs_of_pos (half_pos h),half_lt_self h])
+    simp [mem_ball,dist_eq_norm,abs_of_pos h,abs_of_pos (half_pos h),half_lt_self h])
   change (f z).re ≤ (f p).re at hz
   simp only [e,add_re,ofReal_re] at hz
   linarith
@@ -149,11 +151,11 @@ theorem exercise_5_5_4 {M r : ℝ} (o : IsOpen U) (d : Holomorphic f U)
   let V := fun t => (deriv f (Edge p z t)-deriv f p)*(z-p)
   have D (t) (ht : t ∈ Icc (0:ℝ) 1) : HasDerivAt R (V t) t := by
     have D₁ := (d _ (s (j t ht))).hasDerivAt.scomp t (edgeD p z t)
-    simpa [R,V,Function.comp_def,smul_eq_mul,sub_mul,mul_comm] using
-      (D₁.sub_const (f p)).sub (((edgeD p z t).sub_const p).const_mul (deriv f p))
+    convert! (D₁.sub_const (f p)).sub (((edgeD p z t).sub_const p).const_mul (deriv f p)) using 1
+    simp [V,smul_eq_mul]; ring
   let B := fun t : ℝ => M/2*r^2*t^2
   have E (t : ℝ) : HasDerivAt B (M*r^2*t) t := by
-    convert ((hasDerivAt_id' t).pow 2).const_mul (M/2*r^2) using 1
+    convert! ((hasDerivAt_id' t).pow 2).const_mul (M/2*r^2) using 1
     norm_num
     <;> ring
   have J (t) (ht : t ∈ Ico (0:ℝ) 1) : ‖V t‖ ≤ M*r^2*t := by
@@ -172,7 +174,7 @@ theorem exercise_5_5_4 {M r : ℝ} (o : IsOpen U) (d : Holomorphic f U)
   have l : ‖f z-f p-deriv f p*(z-p)‖ ≤ M/2*r^2 := by
     simpa [R,B,Edge,definition_3_1_12] using L
   have k := norm_sub_norm_le (deriv f p*(z-p)) (f z-f p)
-  rw [norm_mul,a,norm_sub_rev] at k
+  rw [norm_mul,a,norm_sub_rev (deriv f p*(z-p))] at k
   linarith
 abbrev SecondDerivativeImageRadius := @exercise_5_5_4
 

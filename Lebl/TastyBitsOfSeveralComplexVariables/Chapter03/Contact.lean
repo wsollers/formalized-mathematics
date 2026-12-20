@@ -38,7 +38,7 @@ private lemma correction (h : DefiningFunction ∞ M p r)
   have eq (w : ℂ) (y : Space n) : w • y = w.re • y + w.im • I • y := by
     conv_lhs => rw [← re_add_im w,add_smul,mul_smul,Complex.coe_smul,Complex.coe_smul]
   have sym : H (I • v) v = H v (I • v) :=
-    (local_data h).1.isSymmSndFDerivAt (by simp) _ _
+    (local_data h).1.isSymmSndFDerivAt (by rw [minSmoothness_of_isRCLikeNormedField]; exact WithTop.coe_le_coe.mpr le_top) _ _
   refine ⟨u,fun w hw => ?_⟩
   have one : w.re*w.re + w.im*w.im = 1 := by
     rw [← normSq_apply,normSq_eq_norm_sq,show ‖w‖ = 1 by simpa [mem_sphere] using hw,one_pow]
@@ -51,6 +51,7 @@ private lemma correction (h : DefiningFunction ∞ M p r)
   apply lt_of_lt_of_eq (mul_pos (show (0:ℝ) < 2 by norm_num) pos)
   linear_combination -(H v v + H (I • v) (I • v))/2 * one
 
+set_option maxHeartbeats 800000 in
 theorem p126_l38 (h : DefiningFunction ∞ M p r) (t : v ∈ ComplexTangent r p)
     (l : 0 < (ComplexHessian r p v v).re) :
     ∃ L : ℂ → Space n, Differentiable ℂ L ∧ L 0 = p ∧
@@ -67,22 +68,21 @@ theorem p126_l38 (h : DefiningFunction ∞ M p r) (t : v ∈ ComplexTangent r p)
   have cp : Continuous P := by unfold P; fun_prop
   have ca : Continuous A := by unfold A; fun_prop
   have cb : Continuous B := by unfold B; fun_prop
-  have d : ContDiffAt ℝ 1 (fderiv ℝ r) p := c.fderiv_right (by simp)
+  have d : ContDiffAt ℝ 1 (fderiv ℝ r) p := c.fderiv_right (WithTop.coe_le_coe.mpr le_top)
   have ev : ∀ᶠ s : ℝ in 𝓝 0, ∀ w ∈ sphere (0:ℂ) 1, P (s,w) ∈ V ∧ 0 < Q (s,w) := by
     apply (isCompact_sphere _ _).eventually_forall_of_forall_eventually
     intro w hw
     have e : P (0,w) = p := by simp [P]
     have dc : ContDiffAt ℝ 1 (fderiv ℝ r) (P (0,w)) := by rwa [e]
     have cq : ContinuousAt Q (0,w) :=
-      ((((dc.continuousAt_fderiv le_rfl).comp cp.continuousAt).clm_apply ca.continuousAt).clm_apply
+      ((((dc.continuousAt_fderiv one_ne_zero).comp cp.continuousAt).clm_apply ca.continuousAt).clm_apply
         ca.continuousAt).add ((dc.continuousAt.comp cp.continuousAt).clm_apply cb.continuousAt)
-    exact (cp.continuousAt.preimage_mem_nhds (show V ∈ 𝓝 (P (0,w)) by rwa [e]) :
-      ∀ᶠ q in 𝓝 ((0:ℝ),w), P q ∈ V).and
+    exact Eventually.and (cp.continuousAt.preimage_mem_nhds (show V ∈ 𝓝 (P (0,w)) by rwa [e]) :
+      ∀ᶠ q in 𝓝 ((0:ℝ),w), P q ∈ V)
       (cq.eventually (lt_mem_nhds (show 0 < Q (0,w) by simpa [Q,e,A,B] using hu w hw)))
   obtain ⟨δ,hδ,m⟩ := Metric.mem_nhds_iff.mp ev
   refine ⟨L,by unfold L; fun_prop,by simp [L],?_⟩
-  filter_upwards [self_mem_nhdsWithin,(ball_mem_nhds 0 hδ :
-    ∀ᶠ z : ℂ in 𝓝 0, z ∈ ball 0 δ).filter_mono nhdsWithin_le_nhds] with z nz hz
+  filter_upwards [self_mem_nhdsWithin,(eventually_mem_set.mpr (ball_mem_nhds (0 : ℂ) hδ)).filter_mono nhdsWithin_le_nhds] with z nz hz
   have pos := norm_pos_iff.mpr (show z ≠ 0 from nz)
   let w := ‖z‖⁻¹ • z
   have hw : w ∈ sphere (0:ℂ) 1 := by simp [w,mem_sphere,norm_smul,abs_of_pos pos,pos.ne']
@@ -94,18 +94,18 @@ theorem p126_l38 (h : DefiningFunction ∞ M p r) (t : v ∈ ComplexTangent r p)
       rw [mem_ball,dist_zero_right,Real.norm_eq_abs,abs_of_nonneg hs.1]
       exact hs.2.trans_lt (by simpa [mem_ball] using hz)) w hw
   have dp (s : ℝ) : HasDerivAt (fun a => P (a,w)) (A (s,w)) s := by
-    simpa [P,A] using (((hasDerivAt_id' s).smul_const (w • v)).const_add p).add
+    simpa [P,A,Pi.pow_def] using! (((hasDerivAt_id' s).smul_const (w • v)).const_add p).add
       (((hasDerivAt_id' s).pow 2).smul_const (w^2 • u))
   have df (s) (hs : s ∈ T) : HasDerivAt f (g s) s :=
     ((reg.contDiffAt (o.mem_nhds (near s hs).1)).differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt
       s (dp s)
   have dg (s) (hs : s ∈ T) : HasDerivAt g (Q (s,w)) s := by
     have dc : ContDiffAt ℝ 1 (fderiv ℝ r) (P (s,w)) :=
-      (reg.contDiffAt (o.mem_nhds (near s hs).1)).fderiv_right (by simp)
+      (reg.contDiffAt (o.mem_nhds (near s hs).1)).fderiv_right (WithTop.coe_le_coe.mpr le_top)
     have da : HasDerivAt (fun a => A (a,w)) (B (s,w)) s := by
       simpa [A,B] using (((hasDerivAt_id' s).const_mul 2).smul_const (w^2 • u)).const_add (w • v)
     simpa [g,Q,Hessian,p058_l58,Function.comp_def,add_comm] using
-      ((dc.differentiableAt le_rfl).hasFDerivAt.comp_hasDerivAt s (dp s)).clm_apply da
+      ((dc.differentiableAt one_ne_zero).hasFDerivAt.comp_hasDerivAt s (dp s)).clm_apply da
   have grow : StrictMonoOn g T := by
     apply strictMonoOn_of_deriv_pos (convex_Icc _ _) (fun s hs => (dg s hs).continuousAt.continuousWithinAt)
     intro s hs

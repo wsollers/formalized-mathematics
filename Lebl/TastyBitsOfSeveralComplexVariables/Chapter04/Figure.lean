@@ -19,6 +19,7 @@ private lemma figure_iff (z : Space 2) :
     z ∈ figure ↔ z ∈ square ∧ 1/2 < radiusPair z := by
   have e : ‖z 1‖ < (1 : ℝ)/2 ↔ 1/2 < 1-‖z 1‖ := by
     constructor <;> intro h <;> linarith
+  simp only [one_div] at e
   simp [figure,square,p049_l09,Fin.forall_fin_two,radiusPair,lt_max_iff,e]
 
 private lemma radius_bounds {z : Space 2} (h : z ∈ square) :
@@ -36,7 +37,13 @@ private lemma radial_cont (t : ℝ) : ContinuousOn (radial t) square := by
   have r : radiusPair z ≠ 0 := hr.ne'
   have v : max (1-‖z 0‖) ‖z 1‖ ≠ 0 := hv.ne'
   have e : Continuous radiusPair := by unfold radiusPair; fun_prop
-  fin_cases i <;> simp [radial,mulX,mulY] <;> fun_prop (disch := positivity)
+  have a : ContinuousAt (mulX t) z := by unfold mulX; exact (continuousAt_const.sub (continuousAt_const.mul (continuousAt_const.sub e.continuousAt))).div e.continuousAt r
+  have b : ContinuousAt (mulY t) z := by
+    unfold mulY radiusPair
+    fun_prop (disch := exact mul_ne_zero r v)
+  fin_cases i
+  · exact a.smul (continuous_apply 0).continuousAt
+  exact b.smul (continuous_apply 1).continuousAt
 
 private lemma radial_laws {z : Space 2} (h : z ∈ square) {t : ℝ} (p : 0 < t)
     (q : 0 < 1-t*(1-radiusPair z)) :
@@ -82,14 +89,16 @@ private lemma radial_laws {z : Space 2} (h : z ∈ square) {t : ℝ} (p : 0 < t)
   have eq : radiusPair (radial t z) = 1-t*(1-radiusPair z) := by
     rw [← v]
     change max ‖radial t z 0‖ (1-‖radial t z 1‖) = _
-    rw [ex,ey,← mul_max_of_nonneg _ _ u.le]
+    rw [ex,ey,← mul_max_of_nonneg _ _ u.le]; rfl
   refine ⟨p013_l32.mpr ?_,eq,ex,ey,k⟩
   intro i
   fin_cases i
-  · rw [ex]
+  · change ‖radial t z 0‖ < 1
+    rw [ex]
     rcases b.eq_or_lt with j|j
     · simpa [mulX,j] using l
-    exact (mul_le_mul_of_nonneg_left (le_max_left _ _) u.le).trans_lt (by rw [v]; nlinarith)
+    exact (mul_le_mul_of_nonneg_left (show ‖z 0‖ ≤ radiusPair z from le_max_left _ _) u.le).trans_lt (by rw [v]; nlinarith)
+  change ‖radial t z 1‖ < 1
   exact sub_pos.mp (by rw [ey]; exact mul_pos u (sub_pos.mpr m))
 
 private lemma radial_inverse {z : Space 2} (h : z ∈ square) {t s : ℝ}
@@ -108,9 +117,9 @@ private lemma radial_inverse {z : Space 2} (h : z ∈ square) {t s : ℝ}
     rw [l,← mul_assoc,x,one_mul] at g
     linarith
   funext i; fin_cases i
-  · change mulX s (radial t z) • mulX t z • z 0 = _
+  · change mulX s (radial t z) • mulX t z • z 0 = z 0
     rw [smul_smul,x,one_smul]
-  change mulY s (radial t z) • mulY t z • z 1 = _
+  change mulY s (radial t z) • mulY t z • z 1 = z 1
   rw [smul_smul]
   by_cases j : z 1 = 0
   · simp [j]

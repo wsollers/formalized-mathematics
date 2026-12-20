@@ -41,7 +41,7 @@ private lemma alongFirst (a b : ℝ) : HasDerivAt (fun x => coord x b) right a :
   simpa [coord] using ((hasDerivAt_id' a).smul_const right).add_const (b • left)
 
 private lemma alongSecond (a b : ℝ) : HasDerivAt (coord a) left b := by
-  simpa [coord] using ((hasDerivAt_id' b).smul_const left).const_add (a • right)
+  unfold coord; simpa using! ((hasDerivAt_id' b).smul_const left).const_add (a • right)
 
 theorem p169_l42 (h : ContDiff ℝ 2 u) (e : ∀ z, waveOperator u z = 0) :
     ∃ A B : ℝ → ℝ, ContDiff ℝ 2 A ∧ ContDiff ℝ 2 B ∧
@@ -62,14 +62,14 @@ theorem p169_l42 (h : ContDiff ℝ 2 u) (e : ∀ z, waveOperator u z = 0) :
   have H (a b) : HasDerivAt (fun t => u (coord t b)) (d (coord a b)) a :=
     (h.differentiable two_ne_zero _).hasFDerivAt.comp_hasDerivAt a (alongFirst a b)
   have V (b a) : HasDerivAt (fun x => u (coord x b)-u (coord x 0)) 0 a := by
-    simpa [J a b] using (H a b).sub (H a 0)
+    simpa [J a b] using! (H a b).sub (H a 0)
   refine ⟨fun a => u (coord a 0),fun b => u (coord 0 b) - u (coord 0 0),
     h.comp (by unfold coord; fun_prop), (h.comp (by unfold coord; fun_prop)).sub contDiff_const,
     fun z => ?_⟩
   have T := is_const_of_deriv_eq_zero (fun x => (V (z.re-z.im) x).differentiableAt)
     (fun x => (V (z.re-z.im) x).deriv) (z.re+z.im) 0
   have C : coord (z.re+z.im) (z.re-z.im) = z := by
-    ext <;> simp [coord,left,right,real_smul] <;> ring
+    apply Complex.ext <;> simp [coord,left,right,real_smul] <;> ring
   rw [C] at T
   linarith
 abbrev TravelingWaveProfiles := @p169_l42
@@ -102,10 +102,10 @@ theorem p178_l12 :
   let A := fun (n : ℕ) (x : ℝ) => Real.cos (a n*x)/(a n)^2
   have j (n) : 0 < a n := by unfold a; positivity
   have d (n) (x : ℝ) : HasDerivAt (A n) (-Real.sin (a n*x)*a n/(a n)^2) x :=
-    (((hasDerivAt_id' x).const_mul (a n)).cos.div_const _)
+    by simpa using! (((hasDerivAt_id' x).const_mul (a n)).cos.div_const ((a n)^2))
   have D (n) (x : ℝ) : HasDerivAt (deriv (A n)) (-(Real.cos (a n*x)*a n)*a n/(a n)^2) x := by
     rw [show deriv (A n) = _ from funext (fun x => (d n x).deriv)]
-    exact ((((hasDerivAt_id' x).const_mul (a n)).sin.neg.mul_const _).div_const _)
+    simpa using! ((((hasDerivAt_id' x).const_mul (a n)).sin.neg.mul_const (a n)).div_const ((a n)^2))
   refine ⟨fun n => A n ∘ reCLM,fun n => by unfold A; fun_prop,?_,fun n => ?_⟩
   · apply Metric.tendstoUniformly_iff.mpr
     intro ε h

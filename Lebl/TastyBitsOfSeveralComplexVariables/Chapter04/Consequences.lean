@@ -58,12 +58,13 @@ theorem exercise_4_3_3 (u : Chapter00.p006_l08 U) (k : IsCompact K)
     simp [f,ne]
   refine ⟨f,fun z hz => DifferentiableAt.differentiableWithinAt ?_,?_⟩
   · by_cases m : z ∈ A
-    · exact differentiableAt_const.congr_of_eventuallyEq (one m)
-    exact differentiableAt_const.congr_of_eventuallyEq (zero hz m)
+    · exact (differentiableAt_const _).congr_of_eventuallyEq (one m)
+    exact (differentiableAt_const _).congr_of_eventuallyEq (zero hz m)
   rintro ⟨F,d,e⟩
-  have q := p025_l23 u (of_joint u.1 d) (of_joint u.1 differentiableOn_const) hx.1
+  have q := p025_l23 u (of_joint u.1 d) (of_joint u.1 (differentiableOn_const _)) hx.1
     ((e.eventuallyEq_of_mem (o.mem_nhds hx)).trans (zero hx nx)) hy.1
   simp [e hy,f,(v hy).resolve_right ny] at q
+  exact one_ne_zero q
 abbrev DisconnectedHoleObstruction := @exercise_4_3_3
 
 theorem corollary_4_3_2 (hn : 2 ≤ n) (u : Chapter00.p006_l08 U)
@@ -81,13 +82,13 @@ theorem corollary_4_3_2 (hn : 2 ≤ n) (u : Chapter00.p006_l08 U)
     exact unbounded_space ⟨0,by omega⟩ ((show IsCompact K from k).isBounded.subset
       (by rw [← q,b]))
   have c : IsConnected (U \ K) :=
-    ⟨ne,by simpa [regularSet,K,Set.ext_iff] using exercise_1_6_5 u (of_joint u.1 d)⟩
+    ⟨ne,by simpa [regularSet,K,Set.ext_iff] using! exercise_1_6_5 u (of_joint u.1 d)⟩
   have t (x) (hx : x ∈ U \ K) : f x ≠ 0 := fun e => hx.2 ⟨hx.1,e⟩
   obtain ⟨F,h,e,_⟩ := theorem_4_3_1 hn u k s c ((d.mono sdiff_subset).inv t)
   obtain ⟨x,hx⟩ := ne
   obtain ⟨y,hy,ny⟩ := m
   have q : EqOn (fun z => f z * F z) (fun _ => 1) U := by
-    apply p025_l23 u (of_joint u.1 (d.mul h)) (of_joint u.1 differentiableOn_const) hx.1
+    apply p025_l23 u (of_joint u.1 (d.mul h)) (of_joint u.1 (differentiableOn_const _)) hx.1
     filter_upwards [(u.1.sdiff k.isClosed).mem_nhds hx] with z hz
     simpa [e hz,t z hz] using mul_inv_cancel₀ (t z hz)
   simpa [ny] using q hy
@@ -200,8 +201,7 @@ theorem exercise_4_3_5 (hn : 2 ≤ n) (b : Bornology.IsBounded U) (d : definitio
     obtain ⟨F,H,g,h,hc,e⟩ := p136_l03 hn o k sub (f := f) (by rwa [eq])
     have zero := exterior_zero k.isClosed.isOpen_compl conn (unbounded_compl ⟨0,by omega⟩ k) h hc
     rw [eq] at e
-    exact ⟨F,g.mono z,fun y hy => by simpa [zero (show y ∈ Kᶜ from fun l => l.1 hy.1)]
-      using e hy.1⟩
+    exact ⟨F,g.mono z,fun y hy => by simpa [zero (show y ∈ Kᶜ from fun l => l.1 hy.1)] using e hy.1⟩
   rcases isPreconnected_iff_subset_of_disjoint_closed.mp ec A B a r (far.trans cov)
       (by rw [dis.inter_eq,inter_empty]) with h|h
   · exact Or.inl (keep A B a r cov dis h)
@@ -214,8 +214,8 @@ theorem exercise_4_3_7_a (hn : 2 ≤ n) (k : IsCompact K) (b : Bornology.IsBound
   obtain ⟨R,p,r⟩ := b.exists_pos_norm_lt
   have const (i : Fin n) (x y) (hx : x ∈ Kᶜ) (hy : y ∈ Kᶜ) : F x i = F y i := by
     obtain ⟨f,h,e,_⟩ := theorem_4_3_1 hn ⟨isOpen_univ,isConnected_univ⟩ k (subset_univ _)
-      (by simpa using u.2) (f := fun z => F z i) (by simpa using joint u.1 (d i))
-    have a : EqOn f (fun z => F z i) Kᶜ := by simpa using e
+      (by simpa [sdiff_eq] using u.2) (f := fun z => F z i) (by simpa [sdiff_eq] using joint u.1 (d i))
+    have a : EqOn f (fun z => F z i) Kᶜ := by simpa [sdiff_eq] using e
     have l := differentiableOn_univ.mp h
     obtain ⟨M,j⟩ := k.exists_bound_of_continuousOn l.continuous.continuousOn
     obtain ⟨c,t⟩ := exercise_1_2_13 (of_joint isOpen_univ h)

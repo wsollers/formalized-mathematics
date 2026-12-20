@@ -28,7 +28,7 @@ lemma fillSub (s : K ⊆ U) : fill U K ⊆ U :=
 
 lemma outsideFill (s : K ⊆ U) : outside (fill U K) = retained U K := by
   ext x
-  cases x with
+  cases x using OnePoint.rec with
   | infty => exact iff_of_true infinityOutside (retainedAll s infinityOutside)
   | coe z => exact finiteOutside.trans not_not
 
@@ -81,7 +81,7 @@ theorem lemma_9_2_5 (o : IsOpen U) : ∃ E, Exhausts U E := by
     fun n => fillSub (h n),fun n => p213_l33 (k n) (t n),
     Subset.antisymm (iUnion_subset fun n => fillSub (h n)) ?_,?_,
     fun n => (p213_l31 (k n) (h n)).2⟩
-  · exact u ▸ iUnion_mono (fun n => (fillContains : E n ⊆ fill U (E n)))
+  · exact u.ge.trans (iUnion_mono (fun n => (fillContains : E n ⊆ fill U (E n))))
   intro A s c
   obtain ⟨n,m⟩ := l A s c
   exact ⟨n,m.trans fillContains⟩

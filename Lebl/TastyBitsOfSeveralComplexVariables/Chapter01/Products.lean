@@ -46,7 +46,7 @@ private lemma enclose (hU : p022_l06 a U) (hK : K ⊆ U) (hk : IsCompact K) :
       rw [e] at he ⊢
       obtain ⟨b,hb,hb'⟩ := exists_between (mem_ball.mp he)
       exact ⟨b,hb,closedBall_subset_ball hb'⟩
-    exact ⟨b,dist_nonneg.trans_lt hb,fun _ h => (hm (mem_insert_of_mem h)).trans_lt hb,hs⟩
+    exact ⟨b,dist_nonneg.trans_lt hb,fun _ h => (hm (mem_insert_of_mem a h)).trans_lt hb,hs⟩
   choose b hb h h' using H
   refine ⟨⟨b,hb⟩,fun z hz i => h i z hz,?_⟩
   rw [closed_box]
@@ -82,7 +82,9 @@ theorem exercise_1_2_1 (h : ∀ K ⊆ definition_1_1_1 a r, IsCompact K →
   let g := fun y => p019_l30 c a y α
   have hg : Differentiable ℂ g := by unfold g p019_l30 p018_l35; fun_prop
   have hd := of_joint isOpen_univ hg.differentiableOn
-  rw [Real.norm_of_nonneg (norm_nonneg _),(p015_l36 hd (mem_univ x) i).1]
+  rw [Real.norm_of_nonneg (norm_nonneg _)]
+  change ‖p015_l05 i g x‖ ≤ ‖g w‖ / δ
+  rw [(p015_l36 hd (mem_univ x) i).1]
   have hL : Differentiable ℂ (slice g x i) := hg.comp (update_diff x i)
   refine norm_deriv_le_of_forall_mem_sphere_norm_le hδ
     ⟨hL.differentiableOn,hL.continuous.continuousOn⟩ fun t ht => ?_
@@ -136,8 +138,9 @@ abbrev ExpansionWithEntireFactors := @exercise_1_2_3
 theorem p022_l45 (k : ℕ) (w z : ℂ) (h : w ≠ z) :
     HasDerivAt (fun t => ((w-t)^k)⁻¹) (k / (w-z)^(k+1)) z := by
   have hn := sub_ne_zero.mpr h
-  convert (((hasDerivAt_const z w).sub (hasDerivAt_id' z)).pow k).inv
+  convert! (((hasDerivAt_const z w).sub (hasDerivAt_id' z)).pow k).inv
     (pow_ne_zero _ hn) using 1
+  all_goals simp only [Pi.pow_apply, Pi.sub_apply, Pi.inv_apply, Pi.pow_def, Pi.sub_def, Pi.inv_def] <;> first | rfl | skip
   cases k with
   | zero => simp
   | succ k => simp only [Nat.succ_sub_one,pow_succ]; field_simp; ring

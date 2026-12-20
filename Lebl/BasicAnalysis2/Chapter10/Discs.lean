@@ -66,7 +66,7 @@ theorem example_10_1_17 :
     simp [RightRamp,p100_l05,max_eq_right h,h.not_gt]
   have e : RelativeSupport unitDisc RightRamp = unitDisc ∩ {z : ℂ | 0 ≤ z.re} := by
     rw [RelativeSupport,p099_l05,b]
-    refine inter_subset_inter_right _ (closure_minimal (fun _ hz => hz.2.le)
+    refine inter_subset_inter_right _ (closure_minimal (fun (z : ℂ) hz => show 0 ≤ z.re from le_of_lt hz.2)
       (isClosed_le continuous_const Complex.continuous_re)) |>.antisymm ?_
     intro z hz
     refine ⟨hz.1,isOpen_ball.inter_closure ⟨hz.1,mem_closure_of_tendsto (translateRight z) ?_⟩⟩
@@ -81,7 +81,7 @@ theorem example_10_1_17 :
     have h : (1:ℂ) ∈ closure unitDisc := by
       rw [unitDisc,closure_ball _ one_ne_zero]; simp
     have v : IsOpen {z : ℂ | 0 < z.re} := isOpen_lt continuous_const Complex.continuous_re
-    exact closure_mono (inter_subset_inter Subset.rfl (fun _ h => h.le))
+    exact closure_mono (inter_subset_inter Subset.rfl (fun (z : ℂ) h => show 0 ≤ z.re from le_of_lt h))
       (v.closure_inter ⟨h,by simp⟩)
   have n := (c.isClosed.closure_eq ▸ l : (1:ℂ) ∈ unitDisc ∩ {z : ℂ | 0 ≤ z.re}).1
   simpa [unitDisc] using n
@@ -90,7 +90,8 @@ abbrev RelativeDiscSupports := example_10_1_17 -- 99:42-100:17 The cone has comp
 def p100_l23 (z : ℂ) := sin (1/(1-‖z‖^2))
 abbrev Ripple := p100_l23 -- 100:23-25 The phase grows without bound near the unit circle.
 theorem p100_l26 : ContinuousOn Ripple unitDisc := by
-  apply ContinuousOn.sin
+  unfold Ripple p100_l23
+  apply continuous_sin.comp_continuousOn
   refine continuousOn_const.div (by fun_prop) fun x hx => ?_
   rw [unitDisc,mem_ball,dist_zero_right] at hx
   nlinarith [norm_nonneg x]
@@ -134,6 +135,7 @@ theorem exercise_10_6_1 (p : E 2) {r : ℝ} (h : 0 < r) :
   simp [disc,xy,DiscPath,p133_l09,circle,LeftNormal,p128_l25,tangent,plane]
   have k : (1-ε)^2*r^2 < r^2 := by
     nlinarith [mul_pos (sq_pos_of_pos h) (mul_pos he.1 (show 0 < 2-ε by linarith [he.2]))]
+  change (p 0 + r*cos t + -(ε * (r*cos t)) - p 0)^2 + (p 1 + r*sin t + -(ε * (r*sin t)) - p 1)^2 < r^2
   linear_combination k + ((1-ε)^2*r^2)*(sin_sq_add_cos_sq t)
 abbrev DiscAndLeftNormal := @exercise_10_6_1 -- 133:8-12 Both graph representations exist and every small left-normal offset of the standard circle lies inside.
 
@@ -141,8 +143,7 @@ lemma circleWork (p : E 2) (r : ℝ) (ω : Form 2) (f : ℝ → ℝ) (c : Contin
     (e : ∀ t, pairing ω (DiscPath p r t) (r • tangent t) = f t) :
     Work ω (DiscPath p r) 0 (2*π) = ∫ t in 0..2*π, f t := by
   have d : Velocity (DiscPath p r) (fun t => r • tangent t) 0 (2*π) :=
-    ⟨fun t _ => (discDeriv p r t).hasDerivWithinAt,continuousOn_const.smul
-      (continuousCoords.mpr (by intro i; fin_cases i <;> simp [tangent,plane] <;> fun_prop))⟩
+    ⟨fun t _ => (discDeriv p r t).hasDerivWithinAt,by apply continuousCoords.mpr; exact (by intro i; fin_cases i <;> simp [tangent,plane] <;> fun_prop)⟩
   have b := (Chapter09.p077_l53 (L := pairing ω) two_pi_pos.le d
     (c.continuousOn.congr (fun t _ => e t))).2
   simp_rw [e] at b
@@ -174,7 +175,9 @@ theorem exercise_10_6_4_c (p : E 2) {r : ℝ} (_h : 0 < r) :
       linear_combination (r^2/2)*(sin_sq_add_cos_sq t))]
   have a : Continuous (fun t => (p 1*r/2)*sin t) := by fun_prop
   have b : Continuous (fun t => (p 0*r/2)*cos t) := by fun_prop
-  rw [intervalIntegral.integral_add ((a.add b).intervalIntegrable _ _) (continuous_const.intervalIntegrable _ _),
+  have ab := a.add b
+  simp only [Pi.add_def] at ab
+  rw [intervalIntegral.integral_add (ab.intervalIntegrable _ _) (continuous_const.intervalIntegrable _ _),
     intervalIntegral.integral_add (a.intervalIntegrable _ _) (b.intervalIntegrable _ _)]
   simp [intervalIntegral.integral_const_mul,integral_sin,integral_cos,smul_eq_mul]; ring
 abbrev DiscSymmetricArea := @exercise_10_6_4_c -- 133:31-36 The balanced form has constant radial contribution and two zero-mean terms.

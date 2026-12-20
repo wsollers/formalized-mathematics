@@ -15,7 +15,8 @@ theorem exercise_2_4_5 (n : ℕ) :
   have v := hasDerivAt_sin π
   have h := (exercise_2_3_8_a le_rfl (hasDerivAt_iff_tendsto_slope.mp u)
     (hasDerivAt_iff_tendsto_slope.mp v) (sin_nat_mul_pi n) sin_pi (by simp)).1
-  simpa [cos_nat_mul_pi,Pi.div_def,mul_comm] using h
+  simp [cos_nat_mul_pi,Pi.div_def,div_neg] at h
+  simpa [mul_comm] using h
 
 theorem expScale {u v : ℝ → ℝ} (hu : Tendsto u L atBot) (hv : Tendsto v L atTop) :
     Tendsto (fun x => sin (exp (u x))/exp (u x)) L (𝓝 1) ∧
@@ -69,13 +70,13 @@ theorem exercise_2_4_13 : Tendsto (fun x : ℝ => √(x+1)-√x) atTop (𝓝 0) 
   refine t.inv_tendsto_atTop.congr' ?_
   filter_upwards [eventually_gt_atTop (0:ℝ)] with x h
   have u : 0 < √(x+1)+√x := by positivity
-  rw [inv_eq_one_div,div_eq_iff u.ne']
+  rw [Pi.inv_apply,inv_eq_one_div,div_eq_iff u.ne']
   nlinarith [sq_sqrt h.le,sq_sqrt (by linarith : 0 ≤ x+1)]
 
 theorem logFactor (h : Tendsto f L (𝓝 0)) (u : ∀ᶠ x in L, f x ≠ 0)
     (q : Tendsto (fun x => g x/f x) L (𝓝 a)) :
     Tendsto (fun x => |f x| ^ g x) L (𝓝 1) := by
-  rw [← exp_zero]
+  conv_rhs => rw [← exp_zero]
   refine p104_l03 (u.mono fun _ hx => abs_pos.mpr hx) ?_ (continuous_exp.tendsto 0)
   have t := ((continuous_mul_log.tendsto 0).comp h).mul q
   simp only [zero_mul] at t
@@ -100,7 +101,7 @@ theorem exercise_2_4_19 : Tendsto (fun x => |sin x| ^ x) (𝓝[≠] 0) (𝓝 1) 
 
 -- @105:93-95 PowerWithSmallSineExponent
 theorem exercise_2_4_21 : Tendsto (fun x : ℝ => x^sin (1/x)) atTop (𝓝 1) := by
-  rw [← exp_zero]
+  conv_rhs => rw [← exp_zero]
   refine p104_l03 (eventually_gt_atTop 0) ?_ (continuous_exp.tendsto 0)
   have t := (exercise_2_4_27 1).mul exercise_2_4_8
   simp only [zero_mul,rpow_one] at t
@@ -132,7 +133,7 @@ theorem exercise_2_4_29 (a : ℝ) :
       ((isLittleO_log_rpow_atTop p).tendsto_div_nhds_zero.const_sub 1)
     refine t.congr' ?_
     filter_upwards [eventually_gt_atTop (0:ℝ)] with x h
-    field_simp [(rpow_pos_of_pos h a).ne']; ring
+    field_simp [(rpow_pos_of_pos h a).ne']
   · rename_i h
     apply tendsto_atBot.mpr
     intro b
@@ -146,7 +147,7 @@ theorem exercise_2_4_30 : Tendsto (fun x => exp (x^2)*sin (exp x)) atBot atTop :
     simpa [Function.comp_def] using example_2_4_9.comp tendsto_neg_atBot_atTop
   obtain ⟨t,v⟩ := expScale tendsto_id u
   refine (v.atTop_mul_pos zero_lt_one t).congr' (Eventually.of_forall fun x => ?_)
-  rw [exp_add]; field_simp [(exp_pos x).ne']
+  rw [exp_add]; simp only [id_eq]; field_simp [(exp_pos x).ne']
 
 -- @106:19-21 LogarithmicChangeOfScale
 theorem exercise_2_4_35 (a : ℝ) :
@@ -163,7 +164,7 @@ theorem exercise_2_4_41_a (c : ContinuousAt f a)
     (t : Tendsto (deriv f) (𝓝[≠] a) (𝓝 b)) : HasDerivAt f b a ∧ ContinuousAt (deriv f) a := by
   have h : HasDerivAt f b a := by
     rw [hasDerivAt_iff_tendsto_slope]
-    simp only [slope_def_field]
+    rw [show slope f a = (fun x => (f x-f a)/(x-a)) from funext fun x => slope_def_field f a x]
     refine HasDerivAt.lhopital_zero_nhdsNE (f' := deriv f) (g' := fun _ => 1)
       (d.mono fun _ h => h.hasDerivAt.sub_const _) (Eventually.of_forall fun x =>
         (hasDerivAt_id' x).sub_const _) (Eventually.of_forall fun _ => one_ne_zero)
@@ -215,7 +216,9 @@ theorem exercise_2_4_42_b (n : ℕ) :
     Tendsto (p106_l63 n) (𝓝[>] (exp^[n] 0)) (𝓝 0) ∧
     Tendsto (p106_l63 (n+1)) (𝓝[>] (exp^[n] 0)) atBot := by
   refine ⟨(logThreshold n).mono_right nhdsWithin_le_nhds,?_⟩
-  simpa only [Function.comp_def,p106_l63,Function.iterate_succ'] using
+  unfold p106_l63
+  rw [Function.iterate_succ']
+  exact
     tendsto_log_nhdsGT_zero.comp (logThreshold n)
 
 -- @106:75-77 IteratedLogPowerAtThreshold
@@ -251,13 +254,14 @@ theorem exercise_2_4_45_counterexample :
   refine ⟨hasDerivAt_id,by simp,?_,(one_lt_exp_iff.mpr zero_lt_one).ne⟩
   have t := (example_2_4_7.mul ((tendsto_inv_atTop_zero (𝕜 := ℝ)).pow 2)).add (exercise_2_4_27 1)
   simp only [rpow_one,zero_pow (by decide : 2 ≠ 0),mul_zero,zero_add] at t
-  rw [← exp_zero]
+  conv_rhs => rw [← exp_zero]
   refine p104_l03 ((eventually_gt_atTop 0).mono fun x h => by linarith) ?_ (continuous_exp.tendsto 0)
   refine t.congr' ?_
   filter_upwards [eventually_gt_atTop (0:ℝ)] with x hx
-  rw [show log (1+x) = log (1+1/x)+log x by rw [← log_mul (by positivity) hx.ne'];
+  rw [show log (1+x) = log (1+1/x)+log x by
+    rw [← log_mul (by positivity) hx.ne']
     congr 1; field_simp; ring]
-  field_simp; ring
+  field_simp
 
 abbrev MultipleAngleAtPi := @exercise_2_4_5
 abbrev GaussianInsideSine := @exercise_2_4_7

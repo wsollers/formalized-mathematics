@@ -10,7 +10,7 @@ def spike (z : ℂ) := if z = 0 then 0 else exp (-(z^4)⁻¹)
 private lemma axes (v : ℂ) (hv : v^4 = 1) : HasLineDerivAt ℝ spike 0 0 v := by
   rw [HasLineDerivAt,hasDerivAt_iff_tendsto_slope_zero,tendsto_zero_iff_norm_tendsto_zero]
   have H : Tendsto (fun t : ℝ => |t|^3) (𝓝[≠] 0) (𝓝 0) := by
-    simpa using ((continuous_abs.tendsto 0).pow 3).mono_left
+    simpa using ((continuous_abs.tendsto (0 : ℝ)).pow 3).mono_left
       (nhdsWithin_le_nhds (s := {0}ᶜ))
   apply squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) _ H
   filter_upwards [self_mem_nhdsWithin] with t ht
@@ -30,8 +30,8 @@ private lemma bad : ¬ ContinuousAt spike 0 := by
   intro c
   have d : ContinuousAt (fun t : ℝ => spike ((t:ℂ)*(1+I))) 0 :=
     c.comp_of_eq (by fun_prop) (by simp)
-  have k : ∀ᶠ t in 𝓝[≠] (0:ℝ), ‖spike ((t:ℂ)*(1+I))‖ < 1 :=
-    (d.norm.eventually (gt_mem_nhds (by simp [spike]))).filter_mono nhdsWithin_le_nhds
+  have k : ∀ᶠ (t : ℝ) in 𝓝[≠] (0:ℝ), ‖spike ((t:ℂ)*(1+I))‖ < 1 :=
+    (d.norm.eventually (gt_mem_nhds (show ‖spike (((0:ℝ):ℂ)*(1+I))‖ < 1 by simp [spike]))).filter_mono nhdsWithin_le_nhds
   obtain ⟨t,ht,h⟩ := (k.and self_mem_nhdsWithin).exists
   have e : t ≠ 0 := h
   have n : (1:ℂ)+I ≠ 0 := by intro q; have := congrArg re q; norm_num at this
@@ -42,6 +42,7 @@ private lemma bad : ¬ ContinuousAt spike 0 := by
   exact ht.not_ge (Real.one_le_exp (neg_nonneg.mpr
     (inv_nonpos.mpr (mul_nonpos_of_nonneg_of_nonpos (by positivity) (by norm_num)))))
 
+set_option maxHeartbeats 500000 in
 theorem exercise_2_2_4 :
     (∀ z, ∃ a : ℂ, HasLineDerivAt ℝ spike a z 1 ∧ HasLineDerivAt ℝ spike (I*a) z I) ∧
     ¬ContinuousAt spike 0 ∧ ¬DifferentiableAt ℂ spike 0 := by
@@ -51,7 +52,10 @@ theorem exercise_2_2_4 :
     exact ⟨0,axes 1 (by simp),by rw [mul_zero]; exact axes I (by norm_num [pow_succ])⟩
   have H : DifferentiableAt ℂ spike z := by
     have k : DifferentiableAt ℂ (fun w : ℂ => exp (-(w^4)⁻¹)) z :=
-      (((differentiableAt_id.pow 4).inv (pow_ne_zero 4 hz)).neg).cexp
+      by
+        have p : DifferentiableAt ℂ (fun w : ℂ => w^4) z := differentiableAt_id.pow 4
+        have q : DifferentiableAt ℂ (fun w : ℂ => (w^4)⁻¹) z := p.inv (pow_ne_zero 4 hz)
+        exact q.neg.cexp
     apply k.congr_of_eventuallyEq
     filter_upwards [isOpen_ne.mem_nhds hz] with w hw
     exact if_neg hw
@@ -83,10 +87,10 @@ theorem p034_l119 :
     simpa [Function.comp_def,f] using (continuous_conj.continuousAt.comp d.continuousAt)
   refine ⟨fun z => ⟨(H z).1,(H z).2.1⟩,?_,b,?_⟩
   · have : Dz f = fun _ => 0 := by
-      funext z; simp [Dz,p032_l07,E,← mul_assoc]
+      funext z; unfold Dz p032_l07; rw [show Y f z = -I * X f z from congrFun E z] <;> simp [Dz,p032_l07,← mul_assoc]
     rw [this]; exact continuous_const
   · intro y; apply b
-    have e : X f = fun z => I * Y f z := by funext z; simp [E,← mul_assoc]
+    have e : X f = fun z => I * Y f z := by funext z; rw [show Y f z = -I * X f z from congrFun E z]; simp [← mul_assoc]
     rw [e]; fun_prop
 abbrev ConjugatedSpike := p034_l119
 

@@ -32,7 +32,9 @@ theorem exercise_6_2_14_a (n : ℕ) :
     rw [checkers,min_eq_left (idxMono hm),pow_add]
     change swing n*swing m/idx n*(idx n/swing n) = swing m
     field_simp [(idxPos n).ne']
-  exact ⟨q,by simpa [checkers,add_comm,min_comm] using q⟩
+  refine ⟨q,?_⟩
+  rw [show (fun m => checkers m n) = checkers n by funext m; simp [checkers,add_comm,min_comm]]
+  exact q
 abbrev DivergentRowsAndColumns := exercise_6_2_14_a
 theorem exercise_6_2_14_b : JointLimit checkers 0 := by
   intro ε p

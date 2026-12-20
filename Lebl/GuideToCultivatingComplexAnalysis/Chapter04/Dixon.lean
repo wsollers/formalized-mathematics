@@ -40,7 +40,7 @@ abbrev DividedDifference := p097_l17
 lemma swapSlope (f : ℂ → ℂ) (z w : ℂ) : dslope f z w = dslope f w z := by
   by_cases e : w = z
   · rw [e]
-  rw [dslope_of_ne f e,dslope_of_ne f e.symm,slope_comm]
+  rw [dslope_of_ne f e,dslope_of_ne f (Ne.symm e),slope_comm]
 
 theorem exercise_4_2_1_hint (o : IsOpen V) (d : Holomorphic f V) (m : segment ℝ p q ⊆ V) :
     dslope f p q = ∫ t : ℝ in 0..1, deriv f (Edge p q t) := by
@@ -85,7 +85,7 @@ theorem exercise_4_2_1 (o : IsOpen V) (d : Holomorphic f V) :
             (continuousAt_snd.sub continuousAt_fst) (sub_ne_zero.mpr e)
       apply C.congr
       filter_upwards [(ContinuousAt.ne_iff_eventually_ne
-        (continuousAt_snd (x := (x,y))) continuousAt_fst).mp e] with a ha
+        (continuousAt_snd (p := (x,y))) continuousAt_fst).mp e] with a ha
       rw [dslope_of_ne f ha,slope_def_field]
   · intro w hw
     have E := (p027_l15 o).mpr ((Complex.differentiableOn_dslope (o.mem_nhds hw)).mpr D)
@@ -97,10 +97,11 @@ theorem p097_l42 (c : ContinuousOn f (trace A)) (n : z ∉ trace A) :
   have j : ContinuousOn (fun w => f w / (w-z)) (trace A) :=
     c.div (continuousOn_id.sub continuousOn_const)
       (fun w hw => sub_ne_zero.mpr (ne_of_mem_of_not_mem hw n))
-  rw [CauchySum,← windIntegral,← alongMultiple,
-    ← alongDiff j (continuousOn_const.mul (poleContinuous n))]
+  have m : ContinuousOn (fun w => f z * poleAt z w) (trace A) := continuousOn_const.mul (poleContinuous n)
+  rw [CauchySum,← windIntegral,← alongMultiple, ← alongDiff j m]
   apply alongCongr
   intro w hw
+  dsimp only
   rw [dslope_of_ne _ (ne_of_mem_of_not_mem hw n),slope_def_field,sub_div,poleAt,div_eq_mul_inv]
   simp [div_eq_mul_inv]
 abbrev DixonOverlapIdentity := @p097_l42
@@ -111,8 +112,8 @@ theorem p097_l68 (c : ContinuousOn f (trace A)) {d M : ℝ} (l : 0 < d)
   have h := c.div (continuousOn_id.sub (continuousOn_const (c := z)))
     (fun w hw => norm_pos_iff.mp (l.trans_le (n w hw)))
   refine (proposition_3_1_14 (A := A) h).2 _ fun w hw => ?_
-  rw [norm_div]
-  exact div_le_div₀ (m w hw) ((norm_nonneg _).trans (m w hw)) l (n w hw)
+  simp only [Pi.div_apply,Pi.sub_apply,id_eq]; rw [norm_div]
+  exact div_le_div₀ ((norm_nonneg _).trans (m w hw)) (m w hw) l (n w hw)
 abbrev CauchySumEstimate := @p097_l68
 
 lemma sumDecay (c : ContinuousOn f (trace A)) : Tendsto (CauchySum A f) (cobounded ℂ) (𝓝 0) := by
@@ -159,7 +160,7 @@ theorem p097_l31 (o : IsOpen V) (d : Holomorphic f V) (h : Cycle A) (m : trace A
     by_cases i : z ∈ V
     · rw [L _ i,p097_l42 c hz,k,mul_zero,mul_zero,sub_zero]
     exact if_neg i
-  refine ⟨H,?_,(sumDecay c).congr ((vanishesFar h).mono fun x hx => (R _ hx.1 hx.2).symm),L,R⟩
+  refine ⟨H,?_,(sumDecay c).congr' ((vanishesFar h).mono fun x hx => (R _ hx.1 hx.2).symm),L,R⟩
   intro z
   by_cases hz : z ∈ V
   · obtain ⟨C,D⟩ := exercise_4_2_1 o d
@@ -204,12 +205,12 @@ lemma regularize (o : IsOpen V) (m : trace A ⊆ V) (d : Holomorphic f V)
     rw [← eq] at t
     have C := (show IsClopen V from ⟨t.isClosed,o⟩).eq_univ v
     obtain ⟨R,r⟩ := t.isBounded.exists_norm_le
-    have j := r (↑(|R|+1)) (by simp [C])
-    simp [abs_of_pos (show 0 < |R|+1 by positivity)] at j
+    have j := r (((|R|+1:ℝ):ℂ)) (by simp [C])
+    rw [norm_real,Real.norm_eq_abs,abs_of_pos (show 0 < |R|+1 by positivity)] at j
     linarith [le_abs_self R]
   obtain ⟨z,hz,j⟩ := ex
   have H := k (fun w => (w-z)*f w)
-    (fun w hw => (differentiableAt_id'.sub_const _).mul (d w hw)) z hz j
+    (fun w hw => (differentiableAt_id.sub_const _).mul (d w hw)) z hz j
   have E : CauchySum A (fun w => (w-z)*f w) z = Along A f := by
     apply alongCongr
     intro w hw

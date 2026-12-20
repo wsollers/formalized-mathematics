@@ -24,7 +24,7 @@ lemma atomContinuity (p : ℕ → ℂ) (h : ∀ n, p n ∈ ball (0:ℂ) 1) :
   apply tendsto_order.mpr
   rw [atAtom]
   refine ⟨fun x hx => False.elim (not_lt_bot hx),fun x hx => ?_⟩
-  cases x with
+  cases x using WithBot.recBotCoe with
   | bot => exact False.elim (lt_irrefl _ hx)
   | coe a =>
     filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds
@@ -57,7 +57,7 @@ theorem exercise_7_4_13_b :
     LogPotential p 0 ≠ ⊥ ∧ ¬ContinuousWithinAt (LogPotential p) (ball 0 1) 0 := by
   classical
   intro p
-  have n (i) : (0:ℂ) ≠ p i := by simp [p,show (i:ℝ)+2 ≠ 0 by positivity]
+  have n (i) : (0:ℂ) ≠ p i := by unfold p; exact (inv_ne_zero (Complex.ofReal_ne_zero.mpr (by positivity))).symm
   have s : Summable (logTerm p 0) := by
     have b := summable_pow_mul_geometric_of_norm_lt_one 1
       (show ‖(1/2:ℝ)‖ < 1 by norm_num)
@@ -66,9 +66,10 @@ theorem exercise_7_4_13_b :
     have h : 0 < (i:ℝ)+2 := by positivity
     have l := Real.log_nonneg (show (1:ℝ) ≤ i+2 by linarith)
     have j := Real.log_le_sub_one_of_pos h
-    simp [logTerm,p,norm_mul,abs_of_pos h,Real.log_inv,abs_of_nonneg l,pow_succ]
-    nlinarith [mul_le_mul_of_nonneg_right j (show (0:ℝ) ≤ (1/2)^i by positivity),
-      mul_nonneg l (show (0:ℝ) ≤ (1/2)^i by positivity)]
+    simp [logTerm,p,-Complex.ofReal_add,norm_mul,abs_of_pos h,Real.log_inv,abs_of_nonneg l,pow_succ]
+    norm_num
+    nlinarith [mul_le_mul_of_nonneg_right j (show (0:ℝ) ≤ (2^i)⁻¹ by positivity),
+      mul_nonneg l (show (0:ℝ) ≤ (2^i)⁻¹ by positivity)]
   have e : LogPotential p 0 ≠ ⊥ := by simp [LogPotential,p192_l50,n,s]
   refine ⟨e,fun c => e ?_⟩
   have t : Tendsto p atTop (𝓝[ball 0 1] 0) := by
@@ -78,7 +79,7 @@ theorem exercise_7_4_13_b :
         (tendsto_inv_atTop_zero.comp
           (tendsto_atTop_add_const_right atTop 2 (tendsto_natCast_atTop_atTop (R := ℝ))))
     exact Eventually.of_forall fun i => by
-      simpa [p,mem_ball,abs_of_pos (show (0:ℝ) < i+2 by positivity)] using
+      simpa [p,-Complex.ofReal_add,mem_ball,abs_of_pos (show (0:ℝ) < i+2 by positivity)] using
         inv_lt_one_of_one_lt₀ (show (1:ℝ) < i+2 by linarith)
   exact tendsto_nhds_unique (c.tendsto.comp t)
     (tendsto_const_nhds.congr' (Eventually.of_forall fun i => (atAtom p i).symm))
@@ -111,7 +112,7 @@ theorem exercise_7_4_13_c_corrected {U : Set ℂ} {v : ℂ → Value}
     exact (k (show x ∈ W ∩ U from ⟨l,m⟩)).ne e.symm
   intro e
   apply continuousWithinAt_iff_lower_upperSemicontinuousWithinAt.mpr
-  exact ⟨fun y l => False.elim (not_lt_bot (e ▸ l)),h z hz⟩
+  exact ⟨fun y l => False.elim (not_lt_bot (show y < ⊥ from l.trans_eq e)),h z hz⟩
 abbrev ContinuityAtBottomPrecisely := @exercise_7_4_13_c_corrected
 
 end Lebl.GuideToCultivatingComplexAnalysis.Chapter07

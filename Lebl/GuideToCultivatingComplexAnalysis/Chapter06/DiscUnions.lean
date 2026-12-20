@@ -84,6 +84,7 @@ private lemma radialEscape (e : K = ⋃ c ∈ Z, closedBall c r) (hp : p ∈ K) 
     ⟨1,left_mem_Icc.mpr j,by simp [P]⟩ (M.comp safe).image_subset
     (mem_image_of_mem _ (right_mem_Icc.mpr j))⟩
 
+set_option maxHeartbeats 800000 in
 theorem p162_l12 (e : K = ⋃ c ∈ Z, closedBall c r) (hp : p ∈ K)
     (c : IsConnected K) (n : K.Nontrivial) :
     (pieces (finPt '' K)ᶜ).Finite ∧ (pieces (outside p K)).Finite := by
@@ -147,7 +148,7 @@ private lemma translateChart {D : Set ℂ} {f : ℂ → ℂ} (a : Biholomorphism
     simpa [disc,mem_ball,dist_eq_norm] using hw
   refine ⟨⟨fun z hz => ?_,fun _ h _ k e => b.injOn h k (add_left_cancel e),?_⟩,
     fun z hz => (d _ hz).const_add c,fun w => g (w-c),⟨fun z hz => ?_,fun w hw => ?_⟩,
-    fun w hw => (t _ (m w hw)).comp w (differentiableAt_id'.sub_const _)⟩
+    fun w hw => (t _ (m w hw)).comp w (differentiableAt_fun_id.sub_const _)⟩
   · simpa [mem_ball,dist_eq_norm] using (show ‖f z‖ < 1 from b.mapsTo hz)
   · intro y hy
     obtain ⟨x,hx,e⟩ := b.surjOn (m y hy)
@@ -166,7 +167,7 @@ theorem p162_l14 (z : 0 ∈ V) (v : V ≠ univ) (t : (pieces V).Finite)
   let a := fun i : pieces V => (Encodable.encode i : ℝ)
   let c := fun i => (↑(3*(a i-a (D 0 z))) : ℂ)
   have b (i : pieces V) : i.val ⊆ V := by
-    obtain ⟨_,_,rfl⟩ := i.property; exact connectedComponentIn_subset _ _
+    obtain ⟨_,_,eq⟩ := i.property; rw [← eq]; exact connectedComponentIn_subset _ _
   have dis (i j) (h : i ≠ j) : Disjoint (ball (c i) 1) (ball (c j) 1) := by
     have k : Encodable.encode i ≠ Encodable.encode j := fun e => h (Encodable.encode_injective e)
     have w : a i + 1 ≤ a j ∨ a j + 1 ≤ a i := by
@@ -175,7 +176,8 @@ theorem p162_l14 (z : 0 ∈ V) (v : V ≠ univ) (t : (pieces V).Finite)
       · left; exact_mod_cast Nat.succ_le_of_lt m
       right; exact_mod_cast Nat.succ_le_of_lt m
     have l : 3 ≤ dist (c i) (c j) := by
-      rw [dist_eq_norm,c,c,← ofReal_sub,norm_real,Real.norm_eq_abs]
+      unfold c
+      rw [dist_eq_norm,← ofReal_sub,norm_real,Real.norm_eq_abs]
       rcases w with w|w
       · linarith [neg_le_abs (3*(a i-a (D 0 z))-3*(a j-a (D 0 z)))]
       linarith [le_abs_self (3*(a i-a (D 0 z))-3*(a j-a (D 0 z)))]
@@ -207,7 +209,7 @@ theorem p162_l14 (z : 0 ∈ V) (v : V ≠ univ) (t : (pieces V).Finite)
     rw [j _ (show y ∈ (D y hy).val from mem_connectedComponentIn hy)]
     exact (B _).1.mapsTo (mem_connectedComponentIn hy)
   have O : IsOpen V := isOpen_iff_mem_nhds.mpr fun y hy =>
-    mem_of_superset ((s _ (D y hy).property).1.1.mem_nhds (mem_connectedComponentIn hy))
+    Filter.mem_of_superset ((s _ (D y hy).property).1.1.mem_nhds (mem_connectedComponentIn hy))
       (b (D y hy))
   have L : Holomorphic f V := fun y hy => ((B (D y hy)).2.1 y
     (mem_connectedComponentIn hy)).congr_of_eventuallyEq

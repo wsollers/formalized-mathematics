@@ -112,7 +112,7 @@ abbrev DirectedDistanceAsymmetry := exercise_7_1_8_b -- 262:55-55 A singleton in
 theorem exercise_7_1_8_c : ∃ s t : Body ℝ, s ≠ t ∧ haus s t = 0 := by
   let s : Body ℝ := ⟨Ioo 0 1,nonempty_Ioo.mpr zero_lt_one,
     isCompact_Icc.isBounded.subset Ioo_subset_Icc_self⟩
-  let t : Body ℝ := ⟨closure s.val,subset_closure.nonempty s.property.1,s.property.2.closure⟩
+  let t : Body ℝ := ⟨closure s.val,s.property.1.mono subset_closure,s.property.2.closure⟩
   have c : t.val = Icc 0 1 := closure_Ioo zero_ne_one
   refine ⟨s,t,fun e => ?_,(p262_l32 s t).2.trans hausdorffDist_self_closure⟩
   have h : (0:ℝ) ∈ s.val := by rw [e,c]; simp
@@ -132,6 +132,7 @@ theorem exercise_7_1_12 {a b : ℝ} (p : a < b) :
     refine Subtype.ext (Prod.ext e ?_)
     ext x
     have h := u.property x
+    change u.val.1 = v.val.1 at e
     rw [e] at h
     exact (h.derivWithin (uniqueDiffOn_Icc p _ x.property)).symm.trans
       ((v.property x).derivWithin (uniqueDiffOn_Icc p _ x.property))

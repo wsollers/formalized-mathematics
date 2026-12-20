@@ -62,7 +62,8 @@ theorem exercise_2_6_10_a : p098_l96 triangle := by
   intro i
   fin_cases i
   · simp [ratio]; fun_prop
-  · exact DifferentiableOn.div (by fun_prop) (by fun_prop) fun _ hx => first_ne hx
+  · simp only [ratio,Matrix.cons_val_one,div_eq_mul_inv]
+    exact DifferentiableOn.mul (by fun_prop) ((show DifferentiableOn ℂ (fun z : Space 2 => z 0) triangle by fun_prop).inv fun _ hx => first_ne hx)
 abbrev TriangleHolomorphicConvexity := exercise_2_6_10_a
 
 private lemma triangle_hol : definition_2_1_1 triangle := by
@@ -196,17 +197,18 @@ private lemma triangle_extension {ε : ℝ} (hε : ε ∈ Ioo 0 1)
       (z0 (lt_min hr.1 ht.1)) ((e r hr).trans (e t ht).symm)
   choose R lo hi using fun z (hz : z ∈ UnitPolydisc 2) => exists_between (p013_l32.mp hz 1)
   have good z hz : R z hz ∈ Ioo (0:ℝ) 1 := ⟨(norm_nonneg _).trans_lt (lo z hz),hi z hz⟩
+  classical
   let G (z : Space 2) := if h : z ∈ UnitPolydisc 2 then F (R z h) (good z h) z else 0
   have agree (r) (hr : r ∈ Ioo (0:ℝ) 1) : EqOn G (F r hr) (strip r) := by
     intro z hz
-    rw [G,dif_pos hz.1]
+    unfold G; rw [dif_pos hz.1]
     exact same (good z hz.1) hr ⟨hz.1,lt_min (lo z hz.1) hz.2⟩
   have dg : DifferentiableOn ℂ G (UnitPolydisc 2) := by
     intro z hz
     have m := (strip_domain (good z hz).1).1.mem_nhds
       (show z ∈ strip (R z hz) from ⟨hz,lo z hz⟩)
     exact ((d _ (good z hz) |>.differentiableAt m).congr_of_eventuallyEq
-      (m.mono fun _ hy => agree _ (good z hz) hy)).differentiableWithinAt
+      ((eventually_mem_set.mpr m).mono fun _ hy => agree _ (good z hz) hy)).differentiableWithinAt
   refine ⟨union_subset (fun _ h => h.1) sub,G,dg,?_⟩
   intro z hz
   rcases hz with t|t
@@ -217,7 +219,7 @@ private lemma triangle_extension {ε : ℝ} (hε : ε ∈ Ioo 0 1)
       rw [eq]; exact (euclid 2).toHomeomorph.isConnected_preimage.mpr (isConnected_ball hε.1)
     have a : (1/2:ℝ) ∈ Ioo 0 1 := by constructor <;> norm_num
     apply p025_l23 ⟨o,c⟩ (of_joint o (dg.mono sub)) (of_joint o (df.mono subset_union_right)) zero _ t
-    exact Filter.EventuallyEq.trans (((strip_domain a.1).1.mem_nhds (z0 a.1)).mono
+    exact Filter.EventuallyEq.trans ((eventually_mem_set.mpr ((strip_domain a.1).1.mem_nhds (z0 a.1))).mono
       fun _ hy => agree _ a hy) (e _ a)
 
 private def axis (t : ℝ) : Space 2 := ![0,(t:ℂ)]
@@ -233,12 +235,12 @@ theorem exercise_2_1_9 {ε : ℝ} (hε : ε ∈ Ioo 0 1) :
   have m : axis ε ∈ UnitPolydisc 2 := by
     apply p013_l32.mpr
     intro i; fin_cases i <;> simp [axis,abs_of_pos hε.1,hε.2]
-  have sub := (triangle_extension hε (f := fun _ => 0) differentiableOn_const).1
+  have sub := (triangle_extension hε (f := fun _ => 0) (differentiableOn_const _)).1
   have p : patch (triangle ∪ p014_l09 0 ε) (UnitPolydisc 2) (triangle ∪ p014_l09 0 ε) := by
     refine ⟨h.1.1,h.1.2.nonempty,subset_inter Subset.rfl sub,⟨isOpen_ball,isConnected_ball one_pos⟩,
       fun _ d => (triangle_extension hε d).2⟩
   rcases h.2 _ _ p m with t|t
-  · simpa [axis] using t.2
+  · exact (abs_nonneg ε).not_gt (by simpa [axis] using t.2)
   · exact lt_irrefl ε ((axis_length ε hε.1.le).symm.trans_lt t)
 abbrev ThickenTriangle := @exercise_2_1_9
 
@@ -285,7 +287,7 @@ theorem exercise_2_6_10_b {ε : ℝ} (hε : ε ∈ Ioo 0 1) :
     rw [← e a]
     exact m.2 _ dF M fun y hy => by rw [e (sub hy)]; exact bd y hy
   rcases hit with t|t
-  · simpa [axis] using t.2
+  · exact (abs_nonneg ε).not_gt (by simpa [axis] using t.2)
   · exact lt_irrefl ε ((axis_length ε hε.1.le).symm.trans_lt t)
 abbrev ThickTriangleHullEscapes := @exercise_2_6_10_b
 

@@ -23,7 +23,7 @@ lemma weier_diff (h : definition_6_2_2 U k P) (D : Set ℂ) :
 lemma local_bound (h : definition_6_2_2 U k P) {x} (a : x ∈ U) :
     ∃ R : ℝ, 0 < R ∧ ∀ᶠ y in 𝓝 x, y ∈ U ∧ ∀ w : ℂ, (P y).eval w = 0 → ‖w‖ < R := by
   let C (y : Space n) := ∑ i ∈ Finset.range k, ‖(P y).coeff i‖
-  have c : ContinuousAt C x := continuousAt_finsetSum _ fun i hi =>
+  have c : ContinuousAt C x := tendsto_finsetSum (Finset.range k) (f := fun i y => ‖(P y).coeff i‖) fun i hi =>
     ((h.2.2.2.2 i (Finset.mem_range.mp hi)).continuousOn.continuousAt (h.1.mem_nhds a)).norm
   have b : 0 ≤ C x := Finset.sum_nonneg fun _ _ => norm_nonneg _
   refine ⟨C x + 1,by linarith,?_⟩
@@ -40,7 +40,7 @@ lemma local_bound (h : definition_6_2_2 U k P) {x} (a : x ∈ U) :
       _ ≤ (∑ i ∈ Finset.range k, ‖(P y).coeff i * w ^ i‖) * ‖w‖ :=
         mul_le_mul_of_nonneg_right (norm_sum_le _ _) (norm_nonneg _)
       _ ≤ C y * ‖w‖ ^ k := by
-        rw [C,Finset.sum_mul,Finset.sum_mul]
+        unfold C; rw [Finset.sum_mul,Finset.sum_mul]
         refine Finset.sum_le_sum fun i hi => ?_
         rw [norm_mul,norm_pow,mul_assoc,← pow_succ]
         exact mul_le_mul_of_nonneg_left
@@ -88,7 +88,7 @@ theorem exercise_6_2_7 (u : Chapter00.Domain U) (h : definition_6_2_2 U k P)
       exact ((j hv).2 z e).ne a
     · exact q _ (sub hv) _ (by simpa using f.2) e
   obtain ⟨z,hz,ez⟩ := exercise_6_2_8 (F := fun y => (P y.1).eval y.2)
-    ⟨isOpen_ball,isConnected_ball t⟩ (isBounded_ball.mono (show B ⊆ ball 0 R from inter_subset_left))
+    ⟨isOpen_ball,isConnected_ball t⟩ (isBounded_ball.subset (show B ⊆ ball 0 R from inter_subset_left))
     ((weier_diff h (closure B)).continuousOn.mono (fun _ m => ⟨sub m.1,m.2⟩))
     ((weier_diff h B).mono (fun _ m => ⟨sub m.1,m.2⟩)) bd
     ⟨x,mem_ball_self t,w,⟨by simpa [mem_ball] using b.self_of_nhds.2 _ hw,nw⟩,hw⟩ _ hy

@@ -35,7 +35,7 @@ lemma along {P : E 2 → Prop} (h : ∀ᶠ y in 𝓝 x, P y) (k : Fin 2) :
     ∀ᶠ t : ℝ in 𝓝 0, P (x+t • axis k) := by
   have d : Continuous (fun t : ℝ => x+t • axis k) := by fun_prop
   exact (show Filter.Tendsto (fun t : ℝ => x+t • axis k) (𝓝 0) (𝓝 x) by
-    simpa using d.continuousAt (x := 0)).eventually h
+    simpa using (d.continuousAt (x := 0)).tendsto).eventually h
 
 lemma sphereSystem (d : DifferentiableAt ℝ g x) (h : ∀ᶠ y in 𝓝 x, spherePlane (y,g y) = 0)
     (j : Fin 2) :
@@ -47,7 +47,7 @@ lemma sphereSystem (d : DifferentiableAt ℝ g x) (h : ∀ᶠ y in 𝓝 x, spher
     (v.pow 2)).sub_const 3) ((along h j).mono fun _ e => congrArg (fun z : E 2 => z 0) e)
   have b := zeroOnAxis (((((r 0).add (r 1)).add u).add v).sub_const 3)
     ((along h j).mono fun _ e => congrArg (fun z : E 2 => z 1) e)
-  simp at a; exact ⟨by linarith,by linarith⟩
+  fin_cases j <;> norm_num [axis,EuclideanSpace.single_apply] at a b ⊢ <;> constructor <;> linarith
 
 theorem exercise_6_4_18 (c : ContinuousAt g !₂[1,1]) (v : g !₂[1,1] = !₂[0,1])
     (h : ∀ᶠ y in 𝓝 !₂[1,1], spherePlane (y,g y) = 0) :
@@ -84,7 +84,7 @@ lemma shiftedSystem (d : DifferentiableAt ℝ g x) (h : ∀ᶠ y in 𝓝 x, shif
     ((along h j).mono fun _ e => congrArg (fun z : E 2 => z 0) e)
   have b := zeroOnAxis (((((u.const_mul 2).mul v).sub (r 0)).sub (r 1)).add_const 2)
     ((along h j).mono fun _ e => congrArg (fun z : E 2 => z 1) e)
-  simp at a b; constructor <;> linarith
+  fin_cases j <;> norm_num [axis,EuclideanSpace.single_apply] at a b ⊢ <;> constructor <;> linarith
 
 theorem exercise_6_4_19 (c : ContinuousAt g !₂[1,-1]) (v : g !₂[1,-1] = !₂[-1,1])
     (h : ∀ᶠ y in 𝓝 !₂[1,-1], shiftedSquare (y,g y) = 0) :

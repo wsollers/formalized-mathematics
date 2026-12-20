@@ -16,7 +16,7 @@ theorem example_2_1_1 :
     range (fun x : ℝ => x^2) = Ici 0 ∧ range sin = Icc (-1) 1 ∧ range exp = Ioi 0 := by
   refine ⟨?_, Real.range_sin, Real.range_exp⟩
   ext x
-  exact ⟨by rintro ⟨y,rfl⟩; exact sq_nonneg _, fun h => ⟨√x, sq_sqrt h⟩⟩
+  exact ⟨by rintro ⟨y,rfl⟩; exact sq_nonneg y, fun h => ⟨√x, sq_sqrt h⟩⟩
 
 -- @40:14-27 SquareRootFibresAndSignedRanges
 theorem example_2_1_2 (x : ℝ) :
@@ -30,10 +30,10 @@ theorem example_2_1_2 (x : ℝ) :
       exact ⟨sq_nonneg _, by rcases le_total 0 y with h|h <;> simp [abs_of_nonneg, abs_of_nonpos, h]⟩
     · rintro ⟨h,rfl|rfl⟩ <;> simp [sq_sqrt h]
   · ext t
-    exact ⟨by rintro ⟨u,_,rfl⟩; exact sqrt_nonneg _, fun h => ⟨t^2,sq_nonneg _,sqrt_sq h⟩⟩
+    exact ⟨by rintro ⟨u,_,rfl⟩; exact sqrt_nonneg _, fun h => ⟨t^2,sq_nonneg t,sqrt_sq h⟩⟩
   · ext t
     exact ⟨by rintro ⟨u,_,rfl⟩; exact neg_nonpos.mpr (sqrt_nonneg _),
-      fun h => ⟨(-t)^2,sq_nonneg _,by rw [sqrt_sq (neg_nonneg.mpr h),neg_neg]⟩⟩
+      fun h => ⟨(-t)^2,sq_nonneg (-t),by dsimp only; rw [sqrt_sq (neg_nonneg.mpr h),neg_neg]⟩⟩
 
 -- @40:31-43 ImplicitSemicircleAndCosecantDomains
 theorem p040_l31 (x : ℝ) : (0 ≤ 1-x^2 ↔ x ∈ Icc (-1) 1) ∧

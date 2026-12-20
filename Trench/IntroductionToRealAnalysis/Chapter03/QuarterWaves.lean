@@ -8,7 +8,7 @@ open scoped Topology
 private def pulse (x : ℝ) := sin x^2*sin (2*x)
 private def height (x : ℝ) := sin x^4/2
 private theorem height_derivative (x : ℝ) : HasDerivAt height (pulse x) x := by
-  convert ((hasDerivAt_sin x).pow 4).div_const 2 using 1
+  convert! ((hasDerivAt_sin x).pow 4).div_const 2 using 1
   unfold pulse; rw [sin_two_mul]; push_cast; ring
 private theorem pulse_cont : Continuous pulse := by unfold pulse; fun_prop
 
@@ -54,14 +54,14 @@ private theorem pulse_zero (p : ℝ) :
   have U : Tendsto (fun x : ℝ => x) (𝓝[>] 0) (𝓝 0) := nhdsWithin_le_nhds
   have T : Tendsto (fun x : ℝ => 2*x) (𝓝[>] 0) (𝓝[>] 0) :=
     tendsto_nhdsWithin_iff.mpr ⟨by simpa using U.const_mul 2,
-      eventually_mem_nhdsWithin.mono fun _ h => mul_pos zero_lt_two h⟩
+      eventually_mem_nhdsWithin.mono fun _ h => mem_Ioi.mpr (mul_pos zero_lt_two (mem_Ioi.mp h))⟩
   have L := ((sin_quotient.pow 2).mul (sin_quotient.comp T)).const_mul 2
   norm_num at L
   apply L.congr'
   filter_upwards [self_mem_nhdsWithin] with x (hx : 0 < x)
   have k := rpow_pos_of_pos hx p
   unfold pulse kernel
-  rw [rpow_sub hx,show x^(3:ℝ) = x^3 by norm_cast]; field_simp; ring
+  rw [rpow_sub hx,show x^(3:ℝ) = x^3 by norm_cast]; field_simp <;> ring
 
 theorem exercise_3_4_18_e (p : ℝ) :
     let f := fun x : ℝ => sin x^2*sin (2*x)*kernel p x
@@ -71,7 +71,7 @@ theorem exercise_3_4_18_e (p : ℝ) :
   have H : LocalOn f (Ioi 0) := fun _ X _ Y e => (lemma_5_2_7 e pulse_cont.continuousOn).mul
     (power_local p _ X _ Y e)
   have I : LocalOn f (Ici 1) := fun _ X _ Y e =>
-    H _ (zero_lt_one.trans_le X) _ (zero_lt_one.trans_le Y) e
+    H _ (mem_Ioi.mpr (zero_lt_one.trans_le (mem_Ici.mp X))) _ (mem_Ioi.mpr (zero_lt_one.trans_le (mem_Ici.mp Y))) e
   have K : Conv f 1 atTop ↔ 0 < p := by
     refine ⟨fun h => lt_of_not_ge fun z => nondecay pulse_cont pulse_fails p z h,
       bounded_periodic_power pulse_cont height_derivative ?_ p⟩

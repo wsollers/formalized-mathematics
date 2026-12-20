@@ -36,7 +36,7 @@ theorem origin_compare (e : 0 < b) (h : LocalOn f (Ioc 0 b)) (i : LocalOn g (Ioc
   have U : BddAbove ((fun x => area f x c) '' Ioc 0 c) := by
     refine ⟨L*M,?_⟩
     rintro _ ⟨x,hx,rfl⟩
-    apply le_of_tendsto (T.const_mul L)
+    apply ge_of_tendsto (T.const_mul L)
     filter_upwards [Ioc_mem_nhdsGT hx.1] with y hy
     have Y : y ∈ Ioc 0 c := ⟨hy.1,hy.2.trans hx.2⟩
     have J := (i _ ⟨Y.1,Y.2.trans v.le⟩ _ ⟨l,v.le⟩ Y.2).scale L
@@ -77,9 +77,9 @@ theorem both (h : LocalOn f (Ioi 0)) :
     (∃ L, SplitLimit f (Ioi 0) (𝓝[>] 0) atTop 1 L) ↔ Origin f 1 ∧ Conv f 1 atTop := by
   constructor
   · rintro ⟨_,_,_,L,K,t,u,_⟩
-    exact ⟨⟨L,zero_lt_one,fun _ hx => h _ hx.1 _ zero_lt_one hx.2,t⟩,K,u⟩
+    exact ⟨⟨L,zero_lt_one,fun _ hx => h _ hx.1 _ (mem_Ioi.mpr zero_lt_one) hx.2,t⟩,K,u⟩
   rintro ⟨⟨L,_,_,t⟩,K,u⟩
-  exact ⟨_,zero_lt_one,h,L,K,t,u,rfl⟩
+  exact ⟨_,mem_Ioi.mpr zero_lt_one,h,L,K,t,u,rfl⟩
 
 theorem scale_one (p : ℝ) :
     Tendsto (fun x : ℝ => kernel p (1+x)/kernel p x) atTop (𝓝 1) := by
@@ -90,7 +90,7 @@ theorem scale_one (p : ℝ) :
   filter_upwards [eventually_gt_atTop (0:ℝ)] with x hx
   rw [show x⁻¹+1 = (1+x)/x by field_simp,rpow_neg (by positivity),
     div_rpow (by positivity) hx.le]
-  simp [kernel]
+  simp [kernel,div_eq_mul_inv,mul_comm]
 
 theorem example_3_4_10 (p : ℝ) :
     Conv (fun x => kernel p (1+x)) 1 atTop ↔ 1 < p := by
@@ -122,11 +122,11 @@ theorem example_3_4_11 (p q : ℝ) :
     have P := positive_kernel p hx
     rw [mul_div_cancel_left₀ _ P.ne',kernel,one_div]
   apply at_infinity (p := p+q) (fun _ X _ Y e =>
-    i _ (zero_lt_one.trans_le X) _ (zero_lt_one.trans_le Y) e) zero_lt_one
+    i _ (mem_Ioi.mpr (zero_lt_one.trans_le (mem_Ici.mp X))) _ (mem_Ioi.mpr (zero_lt_one.trans_le (mem_Ici.mp Y))) e) zero_lt_one
   apply (scale_one q).congr'
   filter_upwards [eventually_gt_atTop (0:ℝ)] with x hx
   have P := rpow_pos_of_pos hx p
-  simp only [kernel,rpow_add hx]; field_simp
+  simp only [f,kernel,rpow_add hx]; field_simp
 abbrev TwoIndependentPowerConditions := example_3_4_11 -- 169:48-170:34
 
 theorem sin_quotient : Tendsto (fun x => sin x/x) (𝓝[>] 0) (𝓝 1) := by
@@ -167,10 +167,10 @@ theorem exercise_3_4_9_c (p : ℝ) :
   let f := fun x : ℝ => x^p*exp (-x)
   have h : LocalOn f (Ioi 0) := local_cont ordConnected_Ioi (fun x hx =>
     ((continuousAt_rpow_const x p (.inl (ne_of_gt hx))).mul
-      (continuousAt_id.neg.exp)).continuousWithinAt)
+      (continuous_exp.continuousAt.comp continuousAt_id.neg)).continuousWithinAt)
   have T : Conv f 1 atTop := by
     apply theorem_3_4_7_c (infEnd 1) (fun _ X _ Y e =>
-      h _ (zero_lt_one.trans_le X) _ (zero_lt_one.trans_le Y) e) (example_3_4_3 2).1 _ _
+      h _ (mem_Ioi.mpr (zero_lt_one.trans_le (mem_Ici.mp X))) _ (mem_Ioi.mpr (zero_lt_one.trans_le (mem_Ici.mp Y))) e) (example_3_4_3 2).1 _ _
       ((conv_power 2).mpr one_lt_two)
     · filter_upwards [eventually_gt_atTop (0:ℝ)] with x hx
       exact ⟨positive_kernel _ hx,(mul_pos (rpow_pos_of_pos hx p) (exp_pos _)).le⟩
@@ -183,12 +183,12 @@ theorem exercise_3_4_9_c (p : ℝ) :
   rw [E]
   refine near_zero zero_lt_one (fun _ X _ Y e => h _ X.1 _ Y.1 e) zero_lt_one ?_
   have U : Tendsto (fun x : ℝ => x) (𝓝[>] 0) (𝓝 0) := nhdsWithin_le_nhds
-  have W := U.neg.exp
+  have W := (continuous_exp.tendsto _).comp U.neg
   rw [neg_zero,exp_zero] at W
   apply W.congr'
   filter_upwards [self_mem_nhdsWithin] with x (hx : 0 < x)
   have P := rpow_pos_of_pos hx p
-  rw [kernel,rpow_neg hx.le]; field_simp
+  simp only [Function.comp_apply,f,kernel,rpow_neg hx.le]; field_simp
 abbrev GammaTailAndOriginThreshold := exercise_3_4_9_c -- 177:16-19
 
 theorem exercise_3_4_18_d (p : ℝ) :
@@ -197,8 +197,8 @@ theorem exercise_3_4_18_d (p : ℝ) :
   intro f
   have H : LocalOn f (Ici 1) := local_cont ordConnected_Ici (by
     intro x hx
-    have e := zero_lt_one.trans_le hx
-    exact ((continuousAt_const.div continuousAt_id e.ne').sin.div
+    have e := zero_lt_one.trans_le (mem_Ici.mp hx)
+    exact ((continuous_sin.continuousAt.comp (continuousAt_const.div continuousAt_id e.ne')).div
       (continuousAt_rpow_const x p (.inl e.ne')) (rpow_pos_of_pos e p).ne').continuousWithinAt)
   have N : Nonoscillatory f atTop := by
     left

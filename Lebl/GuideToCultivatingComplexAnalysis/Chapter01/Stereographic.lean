@@ -40,7 +40,7 @@ def liftPlane (z : ℂ) : RoundSphere :=
 def liftSphere (z : RiemannSphere) := z.elim north liftPlane
 
 private theorem upDown (z : RiemannSphere) : Stereo (liftSphere z) = z := by
-  cases z with
+  cases z using OnePoint.rec with
   | infty => exact if_pos (show north.val.2 = 1 from rfl)
   | coe z =>
     have d : 0 < normSq z + 1 := by linarith [normSq_nonneg z]
@@ -97,17 +97,18 @@ private theorem liftContinuousAtInfinity :
   rw [tendsto_subtype_rng]
   have n : reflect (liftPlane 0) = north.val := by simp [reflect, liftPlane, north]
   rw [← n]
-  refine k.congr ?_
+  refine k.congr' ?_
   filter_upwards [finiteEventuallyNonzero] with z hz
   have h := normSq_pos.mpr hz
-  have j := (map_ne_zero_iff (starRingEnd ℂ)).mpr hz
+  have j := show conj z ≠ 0 by simpa using hz
   change reflect (liftPlane z⁻¹) = (liftPlane z).val
   apply Prod.ext
   · have d : (↑(normSq z) : ℂ) + 1 ≠ 0 := by
       exact_mod_cast (show normSq z + 1 ≠ 0 by linarith)
     have i : (↑(normSq z) : ℂ) ≠ 0 := by exact_mod_cast h.ne'
-    simp only [reflect, liftPlane, normSq_inv, map_div₀, map_mul, map_ofNat,
-      conj_ofReal, map_inv₀, ofReal_add, ofReal_inv, ofReal_one]
+    change conj (2 * z⁻¹ / ↑(normSq z⁻¹ + 1)) = 2*z / ↑(normSq z + 1)
+    rw [normSq_inv, map_div₀, map_mul, map_ofNat, conj_ofReal, map_inv₀,
+      ofReal_add, ofReal_inv, ofReal_one, ofReal_add, ofReal_one]
     rw [show (↑(normSq z) : ℂ)⁻¹ + 1 = (↑(normSq z) + 1)/(↑(normSq z) : ℂ)
       by field_simp; ring]
     field_simp

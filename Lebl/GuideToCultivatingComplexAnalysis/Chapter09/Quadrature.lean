@@ -52,8 +52,8 @@ theorem p210_l27 (k : IsCompact K) (d : ContinuousOn f (γ '' Icc a b))
   obtain ⟨δ,r,u⟩ := Metric.uniformContinuousOn_iff.mp (p210_l07 k d c h)
     (ε/(|B|+1)) (by positivity)
   refine ⟨δ,r,fun z hz t ht s hs l => ?_⟩
-  have j := u (show (z,t) ∈ K ×ˢ Icc a b from ⟨hz,ht⟩)
-    (show (z,s) ∈ K ×ˢ Icc a b from ⟨hz,hs⟩) (by simpa [Prod.dist_eq] using l)
+  have j := u _ (show (z,t) ∈ K ×ˢ Icc a b from ⟨hz,ht⟩)
+    _ (show (z,s) ∈ K ×ˢ Icc a b from ⟨hz,hs⟩) (by simpa [Prod.dist_eq] using l)
   rw [← sub_mul,norm_mul,← dist_eq_norm]
   exact (mul_le_mul_of_nonneg_left ((w t ht).trans (by linarith [le_abs_self B] : B ≤ |B|+1))
     dist_nonneg).trans ((lt_div_iff₀ (by positivity : 0 < |B|+1)).mp j).le
@@ -68,7 +68,7 @@ theorem p210_l42 (c : ContinuousOn γ (Icc a b)) (cv : ContinuousOn v (Icc a b))
     {x y F} (u : Tags δ γ f x y F) (l : a ≤ x) (r : y ≤ b) :
     ‖(∫ t in x..y, integrand γ f z t*v t) - F z‖ ≤ ε*(y-x) := by
   have C : ContinuousOn (integrand γ f z) (Icc a b) :=
-    (d.comp c (mapsTo_image _ _)).div (c.sub_const _) fun t ht =>
+    (d.comp c (mapsTo_image _ _)).div (c.sub continuousOn_const) fun t ht =>
       sub_ne_zero.mpr fun e => h _ ht (e.symm ▸ hz)
   have J {x y} (p : a ≤ x) (q : x ≤ y) (r : y ≤ b) :
       IntervalIntegrable (fun t => integrand γ f z t*v t) volume x y :=
@@ -80,7 +80,7 @@ theorem p210_l42 (c : ContinuousOn γ (Icc a b)) (cv : ContinuousOn v (Icc a b))
       (cv.mono (by rw [uIcc_of_le q]; exact S)).intervalIntegrable
     have W := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le q (c.mono S)
       (fun t ht => D t (Ioo_subset_Ioo l r ht)) V
-    rw [← W,← intervalIntegral.integral_const_mul,← intervalIntegral.integral_sub
+    dsimp only; erw [← W,← intervalIntegral.integral_const_mul,← intervalIntegral.integral_sub
       (J l q r) (V.const_mul _),← abs_of_nonneg (sub_nonneg.mpr q)]
     apply intervalIntegral.norm_integral_le_of_norm_le_const
     intro t ht
@@ -124,7 +124,7 @@ theorem p210_l146 (k : IsCompact K) (l : LinearClass A) (p : Pieces true γ a b)
       filter_upwards [Measure.ae_ne volume b] with t ne ht
       rw [uIoc_of_le lt.le] at ht
       rw [(D t ⟨ht.1,lt_of_le_of_ne ht.2 ne⟩).deriv]; rfl
-    rw [dist_eq_norm,E]; exact B.trans_lt (half_lt_self e)
+    dsimp only; rw [dist_eq_norm,E]; exact B.trans_lt (half_lt_self e)
   | @join a b c p q L R =>
     have i := Icc_subset_Icc (le_refl a) q.lt.le
     have j := Icc_subset_Icc p.lt.le (le_refl c)
@@ -133,7 +133,7 @@ theorem p210_l146 (k : IsCompact K) (l : LinearClass A) (p : Pieces true γ a b)
       (R (d.mono (image_mono j)) (fun _ t => h _ (j t)) (fun _ t => m _ (j t))))
     intro z hz
     have H : ContinuousOn (fun w => f w/(w-z)) (γ '' Icc a c) :=
-      d.div (continuousOn_id.sub_const _) (by
+      d.div (continuousOn_id.sub continuousOn_const) (by
         rintro _ ⟨t,ht,rfl⟩; exact sub_ne_zero.mpr fun e => h t ht (e.symm ▸ hz))
     exact intervalIntegral.integral_add_adjacent_intervals (p.int (H.mono (image_mono i)))
       (q.int (H.mono (image_mono j)))

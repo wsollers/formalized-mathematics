@@ -119,7 +119,7 @@ lemma boundedSelection (o : IsOpen U) (h : ∀ n, positiveClass U (F n))
     intro _ _ x _
     obtain ⟨M,_,l⟩ := b _ x.property
     refine ⟨_,isCompact_Icc (a := (0:ℝ)) (b := M),?_⟩
-    rintro _ ⟨⟨_,i,rfl⟩,rfl⟩
+    rintro _ ⟨i,rfl⟩
     exact ⟨(h i).2 _ x.property,l i⟩
   obtain ⟨g,_,σ,m,l⟩ := k.tendsto_subseq (x := G) fun _ => subset_closure (mem_range_self _)
   let u := fun x => if hx : x ∈ U then g ⟨x,hx⟩ else 0
@@ -135,7 +135,7 @@ theorem exercise_7_2_26 (o : IsOpen U) (c : IsConnected U) (h : ∀ n, positiveC
   obtain ⟨p,hp⟩ := c.nonempty
   by_cases l : Tendsto (fun n => F n p) atTop atTop
   · exact Or.inl ⟨id,strictMono_id,exercise_7_2_25_a o c hp h l⟩
-  rw [tendsto_atTop] at l
+  rw [Filter.tendsto_atTop] at l
   obtain ⟨A,n⟩ := not_forall.mp l
   obtain ⟨σ,m,b⟩ := extraction_of_frequently_atTop (not_eventually.mp n)
   have k (z) (hz : z ∈ U) : ∃ M > 0, ∀ n, (F ∘ σ) n z ≤ M := by

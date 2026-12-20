@@ -5,7 +5,7 @@ import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.Radii
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter05
 open Set Metric Filter Complex Chapter01 Chapter02 Chapter03 Chapter04
-open Real (π)
+open scoped Real
 open scoped Topology
 variable {U : Set ℂ} {f : ℂ → ℂ} {T : Track U} {θ : ℝ → ℝ}
 
@@ -37,7 +37,8 @@ theorem exercise_5_3_8 {r : ℝ} (h : 1 < r) (d : Holomorphic f (ball 0 r \ {1})
       field_simp [sub_ne_zero.mpr n,sub_ne_zero.mpr n.symm]
       <;> ring
     rw [B]
-    simpa [Term,p041_l06,add_mul] using (((theorem_3_3_1 q).1 z hz).add
+    unfold OrderedSum p041_l11
+    simpa [Term,p041_l06,add_mul,Pi.add_def] using! (((theorem_3_3_1 q).1 z hz).add
       (hasSum_geometric_of_norm_lt_one (mem_ball_zero_iff.mp hz))).tendsto_sum_nat
   have c : Tendsto (fun n => taylor f 0 n+1) atTop (𝓝 0) := by
     have a : (fun n => taylor f 0 n+1) = taylor G 0 := funext fun n =>
@@ -69,9 +70,10 @@ theorem exercise_5_3_9_a {R r : ℝ} (h : 0 < R) (j : R < r)
     apply intervalIntegral.integral_congr
     intro t _
     have w : circleMap 0 r (2*π-t) = (circleMap 0 r⁻¹ t)⁻¹ := by
-      simp [circleMap_zero,sub_mul,Complex.exp_sub,Complex.exp_two_pi_mul_I,mul_comm]
+      simp [circleMap_zero,sub_mul,Complex.exp_sub,Complex.exp_two_pi_mul_I,← mul_assoc]; ring
     have n : circleMap 0 r⁻¹ t ≠ 0 := circleMap_ne_center (inv_ne_zero a.ne')
     unfold F g
+    dsimp only
     rw [deriv_circleMap,deriv_circleMap,w]
     field_simp
     <;> ring
@@ -92,7 +94,7 @@ theorem exercise_5_3_9_b (S : Finset ℂ) (d : Holomorphic f (↑S : Set ℂ)ᶜ
   have E := theorem_5_3_2 S isOpen_univ (subset_univ _) (subset_univ _) A.1 N (by
     rw [roundTrace]
     exact fun z hz => ⟨trivial,fun v => (mem_ball.mp (s v)).ne (mem_sphere.mp hz)⟩)
-    (by simpa using d : Holomorphic f (univ \ ↑S))
+    (by simpa [Set.diff_eq] using d : Holomorphic f (univ \ ↑S))
   rw [roundAlong] at E
   have w (z) (hz : z ∈ S) :
       Winding (roundChain m (sphere_subset_closedBall.trans (subset_univ _))
@@ -201,7 +203,7 @@ theorem exercise_5_4_3 :
     push_cast
     ring
   rw [circleIntegral.integral_congr (g := fun z => (1/4:ℂ)*(z^2*(deriv P z/P z)))
-    zero_le_one (by intro z _; rw [H,exercise_5_4_3_hint]; unfold P; ring),
+    zero_le_one (by intro z _; dsimp only; rw [H,exercise_5_4_3_hint]; unfold P; ring),
     circleIntegral.integral_const_mul]
   have A := congrArg (fun x : ℂ => τ*x) m
   rw [mul_inv_cancel_left₀ tau_ne] at A
@@ -263,7 +265,8 @@ theorem p141_l68 {z : ℂ} (e : z^4+12*z^3+24*z^2+4*z+6 = 0) : ‖z‖ < 10 := b
   have b : z^2*((z+6)^2-12) = -(4*z+6) := by linear_combination e
   have m := norm_add_le (4*z) 6
   have n := congrArg norm b
-  norm_num [norm_mul,norm_pow] at m n
+  rw [norm_mul,norm_pow,norm_neg] at n
+  norm_num [norm_mul,norm_pow] at m
   nlinarith [mul_le_mul_of_nonneg_left k (sq_nonneg ‖z‖)]
 abbrev QuarticStrictRadius := @p141_l68
 

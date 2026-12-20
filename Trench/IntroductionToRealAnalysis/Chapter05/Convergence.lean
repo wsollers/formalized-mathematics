@@ -194,7 +194,7 @@ private theorem trigTail : Tendsto
     filter_upwards [eventually_gt_atTop (0:ℕ)] with i hi
     change π*sinc (π/i) = i*sin (π/i)
     rw [sinc_of_ne_zero (by positivity)]; field_simp
-  · simpa using p.cos
+  · simpa [Function.comp_def] using (Real.continuous_cos.tendsto 0).comp p
   · exact tendsto_exp_neg_atTop_nhds_zero.comp tendsto_natCast_atTop_atTop
 
 private theorem expTail : Tendsto

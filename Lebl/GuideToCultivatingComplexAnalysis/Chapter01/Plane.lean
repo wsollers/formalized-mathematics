@@ -63,7 +63,7 @@ theorem p009_l07 (a b c d : ℝ) :
     (⟨a,b⟩ : ℂ) * ⟨c,d⟩ = ⟨a*c-b*d,b*c+d*a⟩ := by
   constructor
   · rfl
-  · ext <;> simp [mul_re, mul_im] <;> ring
+  · apply Complex.ext <;> simp [mul_re, mul_im] <;> ring
 abbrev PlaneOperations := p009_l07
 
 theorem exercise_1_1_1 (z w v : ℂ) :
@@ -75,7 +75,7 @@ theorem exercise_1_1_1 (z w v : ℂ) :
     z⁻¹ = ⟨z.re / (z.re^2 + z.im^2), -z.im / (z.re^2 + z.im^2)⟩ := by
   refine ⟨rfl, rfl, add_comm _ _, add_assoc _ _ _, add_zero _, neg_add_cancel _,
     mul_comm _ _, mul_assoc _ _ _, mul_one _, mul_ne_zero, mul_inv_cancel₀, mul_add _ _ _, ?_⟩
-  ext <;> simp [inv_re, inv_im, normSq_apply, sq]
+  apply Complex.ext <;> simp [inv_re, inv_im, normSq_apply, sq]
 abbrev FieldLawsAndInverse := exercise_1_1_1
 
 theorem p009_l25 (x : ℝ) : (x : ℂ) = ⟨x,0⟩ ∧ I = ⟨0,1⟩ ∧ I ^ 2 = -1 :=
@@ -96,7 +96,7 @@ theorem p009_l40 {f : Polynomial ℂ} (hf : 0 < f.degree) : ∃ z, f.IsRoot z :=
 abbrev NonconstantPolynomialRoot := @p009_l40
 
 theorem p009_l41 (z : ℂ) : conj z = (z.re : ℂ) - I * z.im := by
-  ext <;> simp
+  apply Complex.ext <;> simp
 abbrev ConjugateExpansion := p009_l41
 
 theorem p009_l45 (z : ℂ) :
@@ -235,7 +235,7 @@ theorem p008_l35 {f : ℂ → ℂ} {U : Set ℂ} {z : ℂ} (h : PlaneDomain U)
     analyticOnNhd_const h.2.isPreconnected hz
   obtain ⟨r, hr, sub⟩ := Metric.isOpen_iff.mp h.1 z hz
   filter_upwards [Metric.ball_mem_nhds z hr] with w hw
-  rw [← Complex.taylorSeries_eq_on_ball' (d.mono sub) hw, tsum_eq_single 0]
+  rw [← Complex.taylorSeries_eq_on_ball' hw (d.mono sub), tsum_eq_single 0]
   · simp
   · intro n hn
     rw [flat n (Nat.pos_of_ne_zero hn), mul_zero, zero_mul]

@@ -62,12 +62,13 @@ theorem traceCompact (A : List (ℤ × Track U)) : IsCompact (trace A) :=
 theorem p059_l15 (s : Set ℂ) (hs : IsClosed s) (k : ContinuousOn f s) :
     ∃ g : ℂ → ℂ, Continuous g ∧ EqOn g f s := by
   obtain ⟨r,hr⟩ := ContinuousMap.exists_restrict_eq hs
-    (⟨_, continuousOn_iff_continuous_restrict.mp k.re⟩ : C(s,ℝ))
+    (⟨_, continuousOn_iff_continuous_restrict.mp (Complex.continuous_re.comp_continuousOn k)⟩ : C(s,ℝ))
   obtain ⟨i,hi⟩ := ContinuousMap.exists_restrict_eq hs
-    (⟨_, continuousOn_iff_continuous_restrict.mp k.im⟩ : C(s,ℝ))
+    (⟨_, continuousOn_iff_continuous_restrict.mp (Complex.continuous_im.comp_continuousOn k)⟩ : C(s,ℝ))
   refine ⟨fun z => r z + (i z : ℂ)*I, by fun_prop, fun z hz => ?_⟩
   have er : r z = (f z).re := DFunLike.congr_fun hr ⟨z,hz⟩
   have ei : i z = (f z).im := DFunLike.congr_fun hi ⟨z,hz⟩
+  dsimp only
   rw [er,ei,re_add_im]
 abbrev ExtendFromTraces := @p059_l15
 
@@ -103,7 +104,8 @@ private theorem congrLine (e : EqOn γ α (Icc a b)) (lt : a < b) :
   apply intervalIntegral.integral_congr_Ioo_of_le lt.le
   intro t ht
   have k : γ =ᶠ[nhds t] α :=
-    (Ioo_mem_nhds ht.1 ht.2).mono fun _ hx => e (Ioo_subset_Icc_self hx)
+    (Filter.eventually_mem_set.mpr (Ioo_mem_nhds ht.1 ht.2)).mono fun _ hx => e (Ioo_subset_Icc_self hx)
+  dsimp only
   rw [k.eq_of_nhds,k.deriv_eq]
 
 theorem exercise_3_1_11 (h : RegularPath γ a b) (k : RegularPath α b c) (e : γ b = α b) :
@@ -150,7 +152,7 @@ def definition_3_1_12 (z w : ℂ) (t : ℝ) := (1-(t:ℂ))*z + t*w
 abbrev Edge := definition_3_1_12
 
 theorem edgeD (z w : ℂ) (t : ℝ) : HasDerivAt (Edge z w) (w-z) t := by
-  convert (((hasDerivAt_id' t).ofReal_comp.const_sub 1).mul_const z).add
+  convert! (((hasDerivAt_id' t).ofReal_comp.const_sub 1).mul_const z).add
     ((hasDerivAt_id' t).ofReal_comp.mul_const w) using 1
   simp; ring
 
@@ -169,6 +171,7 @@ theorem p060_l04 (z w : ℂ) : side z w f = - side w z f := by
   rw [← e,← intervalIntegral.integral_neg]
   apply intervalIntegral.integral_congr
   intro t _
+  dsimp only
   rw [show Edge w z (1-t) = Edge z w t by
     unfold Edge definition_3_1_12; push_cast; ring]
   ring
@@ -180,7 +183,7 @@ def p060_l05 (p : Track U) :=
 abbrev Polygonal := @p060_l05
 
 def definition_3_1_13 (A : List (ℤ × Track U)) (f : ℂ → ℂ) :=
-  (A.map fun w => (↑|w.1| : ℂ) * ArcIntegral w.2.curve w.2.start w.2.stop f).sum
+  (A.map fun w => ((|w.1| : ℤ) : ℂ) * ArcIntegral w.2.curve w.2.start w.2.stop f).sum
 abbrev UnsignedChain {U} := @definition_3_1_13 U
 
 theorem p060_l43 (A : List (ℤ × Track U)) :
@@ -199,8 +202,10 @@ theorem proposition_3_1_14 (k : ContinuousOn f (trace A)) :
   | nil => simp [Along,p058_l90,weight]
   | cons w A ih =>
     have l : w.2.trace ⊆ trace (w::A) := fun _ hx => mem_iUnion₂.mpr ⟨w,by simp,hx⟩
-    have r : trace A ⊆ trace (w::A) := iUnion₂_subset fun i hi =>
-      subset_iUnion₂ i (by simp [hi])
+    have r : trace A ⊆ trace (w::A) := by
+      intro z hz
+      obtain ⟨i,hi,hz⟩ := mem_iUnion₂.mp hz
+      exact mem_iUnion₂.mpr ⟨i,List.mem_cons_of_mem _ hi,hz⟩
     have j := proposition_3_1_8 w.2.path (k.mono l)
     specialize ih (k.mono r)
     have eq : Along (w::A) f = (w.1 : ℂ)*w.2.run f + Along A f := rfl
@@ -285,7 +290,7 @@ theorem exercise_3_2_5 {Γ : List (ℤ × Track ({0}ᶜ : Set ℂ))} (h : Cycle 
   refine exactCycle h isClosed_singleton.isOpen_compl ⟨fun z => z^(n+1) / ((n+1:ℤ) : ℂ), ?_⟩
   intro z hz
   have v : ((n+1:ℤ) : ℂ) ≠ 0 := by exact_mod_cast (show n+1 ≠ 0 by omega)
-  convert (hasDerivAt_zpow (n+1) z (.inl hz)).div_const ((n+1 : ℤ) : ℂ) using 1
+  convert! (hasDerivAt_zpow (n+1) z (.inl hz)).div_const ((n+1 : ℤ) : ℂ) using 1
   rw [add_sub_cancel_right]; field_simp
 abbrev AllOtherLaurentPowers := @exercise_3_2_5
 
@@ -298,7 +303,7 @@ theorem exercise_3_2_6 : ¬ IsExactOn (fun z : ℂ => z⁻¹) {0}ᶜ := by
   rw [e,sub_self,j] at q
   have y := example_3_1_4 (r := 1) one_pos (-1)
   simp at y
-  have nz : (2*Real.pi*I : ℂ) ≠ 0 := by exact mul_ne_zero (by positivity) I_ne_zero
+  have nz : (2*Real.pi*I : ℂ) ≠ 0 := by exact mul_ne_zero (mul_ne_zero two_ne_zero (ofReal_ne_zero.mpr Real.pi_ne_zero)) I_ne_zero
   exact nz (y.symm.trans q)
 abbrev NoGlobalReciprocalPrimitive := exercise_3_2_6
 

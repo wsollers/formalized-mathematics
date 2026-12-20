@@ -1,8 +1,10 @@
 # Progress
 
 Scope: John K. Hunter, 2012, seven chapters. See [source](SOURCE.md) and
-[representation](REPRESENTATION.md). **Lean was not run; all proof drafts
-remain unverified.** No tests, builds or CI were requested for this pass.
+[representation](REPRESENTATION.md). The pinned toolchain compiled all seven
+chapters with `lake build Hunter`. The 42 open entries track issues in the
+source. Of these, 41 link to corrections. The general gap condition at
+`p083_l51` remains unspecified. See [the issue list](coverage/issues.json).
 
 | Unit | PDF | Printed | Numbered labels | Exercise headings | Implemented | Referenced | Open | Records |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -49,8 +51,7 @@ nowhere differentiability for both sums, the ordered conditional series in
 5.25 and the full extended sup-error criteria. There are no separate exercise
 headings. Four source readings remain open, each with a counterexample and
 correction: the log threshold at zero, the geometric quotient at one, the
-majorant sum in 5.23 and the signed scalar in the proof of 5.33. The drafts
-are uncompiled and unverified.
+majorant sum in 5.23 and the signed scalar in the proof of 5.33.
 
 Chapter 6 covers §§6.1–6.7, including the series appendix and all three
 cases of 6.34. There are no separate exercise headings. The count includes
@@ -65,7 +66,7 @@ signs, strict positivity of a scaling factor at zero, the missing coefficient
 in the higher derivative formula and the compact-support assertion for the
 zero function. The ninth is the general lacunary Tauberian implication, whose
 gap hypotheses are unspecified. The specific oscillation and radial limit
-in 6.13 have independent drafts. **Lean was not run; all drafts are unverified.**
+in 6.13 have independent proofs.
 
 Chapter 7 covers §§7.1–7.6, including the radial ball question on PDF 102,
 all four parts of 7.30, and the Cauchy–Schwarz and Minkowski appendix.
@@ -81,4 +82,4 @@ in 7.45 and 7.46. All have correction drafts. Eleven also have counterexample
 drafts; the mismatched codomain in 7.45 is not a well-typed assertion.
 
 End of the seven-chapter source at PDF 108, printed 104. There is no next
-chapter. **Lean was not run; all proof drafts remain unverified.**
+chapter.

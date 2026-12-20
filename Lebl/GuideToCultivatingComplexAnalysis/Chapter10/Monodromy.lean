@@ -45,8 +45,8 @@ theorem p228_l43 (c : Convex ℝ U) : AllHomotopic U := by
   refine ⟨⟨H,by unfold H; fun_prop⟩,fun x =>
     c (h x.1) (k x.1) (sub_nonneg.mpr x.2.2.2) x.2.2.1 (sub_add_cancel _ _),
     fun t => by simp [H],fun t => by simp [H],?_,?_⟩
-  · intro s; simp [H,a,← add_smul]
-  intro s; simp [H,b,← add_smul]
+  · intro s; simp [H,a,← add_smul] <;> ring
+  intro s; simp [H,b,← add_smul] <;> ring
 abbrev StraightHomotopy := @p228_l43
 
 theorem p229_l11 (u : Simply U) : AllHomotopic U := by

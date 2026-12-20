@@ -14,11 +14,11 @@ private def Supported (U : Set (Space n)) (u : Space n → ℝ) :=
     (F p).re = u p ∧ ∀ z ∈ U, (F z).re ≤ u z
 
 private lemma supported_one : Supported U (fun _ => 1) :=
-  ⟨continuousOn_const,fun _ _ => ⟨fun _ => 1,differentiableOn_const,one_re,fun _ _ => one_re.le⟩⟩
+  ⟨continuousOn_const,fun _ _ => ⟨fun _ => 1,differentiableOn_const _,one_re,fun _ _ => one_re.le⟩⟩
 
 private lemma Supported.max {u v : Space n → ℝ} (a : Supported U u) (b : Supported U v) :
     Supported U (fun x => max (u x) (v x)) := by
-  refine ⟨a.1.max b.1,fun p hp => ?_⟩
+  refine ⟨a.1.sup b.1,fun p hp => ?_⟩
   rcases le_total (u p) (v p) with h|h
   · obtain ⟨F,d,e,k⟩ := b.2 p hp
     exact ⟨F,d,e.trans (max_eq_right h).symm,fun z hz => (k z hz).trans (le_max_right _ _)⟩
@@ -40,11 +40,11 @@ private lemma shell_support (o : IsOpen U) {A : Set (Space n)} (c : IsCompact A)
     obtain ⟨F,d,l,b⟩ := exercise_2_6_14 (s hp).1 (s hp).2 one_pos (M+1)
     obtain ⟨c,hc,e⟩ := Complex.exists_norm_eq_mul_self (F p)
     let g (z) := c * F z
-    have dg : DifferentiableOn ℂ g U := differentiableOn_const.mul d
+    have dg : DifferentiableOn ℂ g U := (differentiableOn_const _).mul d
     have k : Supported U (fun z => (g z).re) :=
-      ⟨dg.continuousOn.re,fun _ _ => ⟨g,dg,rfl,fun _ _ => le_rfl⟩⟩
+      ⟨Complex.continuous_re.comp_continuousOn dg.continuousOn,fun _ _ => ⟨g,dg,rfl,fun _ _ => le_rfl⟩⟩
     have a : M < (g p).re := by
-      rw [g,← e,ofReal_re]; linarith
+      unfold g; rw [← e,ofReal_re]; linarith
     refine ⟨{z | M < (g z).re},mem_nhdsWithin_of_mem_nhds
       ((k.1.continuousAt (o.mem_nhds (s hp).1)).eventually (lt_mem_nhds a)),_,k,?_,fun _ h => h⟩
     intro z hz
@@ -164,7 +164,11 @@ private lemma prescribed_shells (h : p098_l96 U) (A : ℕ → Set (Space n))
     exact fun z hz => ⟨hz.1,fun f df M d => hz.2 f df M (fun y hy => d y (m ij hy))⟩
   have fixed (i) : definition_2_6_1 U (B i) = B i := by
     refine Subset.antisymm (fun z hz => subset_closure
-      ⟨hz.1,fun f df M d => hz.2 f df M (fun y hy => d y (inc i hy))⟩) ?_
+      ⟨hz.1,fun f df M d => hz.2 f df M (fun y hy => by
+        have t : ContinuousWithinAt (fun z => ‖f z‖) (definition_2_6_1 U (L i)) y :=
+          (df.continuousOn.norm.continuousAt (h.1.1.mem_nhds ((k i).2 hy))).continuousWithinAt
+        haveI := mem_closure_iff_nhdsWithin_neBot.mp hy
+        exact le_of_tendsto t.tendsto (eventually_mem_nhdsWithin.mono fun w hw => hw.2 f df M d))⟩) ?_
     intro z hz
     exact ⟨(k i).2 hz,fun _ _ _ d => d z hz⟩
   have hit (i j : ℕ) : ∃ z ∈ A i, z ∉ B j := not_subset.mp fun sub =>
@@ -216,9 +220,9 @@ theorem p101_l36 (o : IsOpen U) {K : ℕ → Set (Space n)} {x : ℕ → Space n
   let S : ℕ → Space n → ℂ := Nat.rec 0 (fun i s => s + g i s)
   let f (i : ℕ) := g i (S i)
   let F (z) := ∑' i, f i z
-  have partial (i) (z) : ∑ j ∈ Finset.range i, f j z = S i z := by
+  have partialSum (i) (z) : ∑ j ∈ Finset.range i, f j z = S i z := by
     induction i with
-    | zero => exact Finset.sum_range_zero
+    | zero => simp [S]
     | succ i ih => rw [Finset.sum_range_succ,ih]; rfl
   have normal : TendstoLocallyUniformlyOn (fun N z => ∑ i ∈ Finset.range N, f i z)
       F atTop U := by
@@ -236,7 +240,7 @@ theorem p101_l36 (o : IsOpen U) {K : ℕ → Set (Space n)} {x : ℕ → Space n
     exact fun z hz => small j _ z (m hj (interior_subset (t hz)))
   refine ⟨F,joint o (holo_limit o normal fun N => of_joint o ?_),?_⟩
   · exact DifferentiableOn.fun_sum fun i _ => dg i (S i)
-  have lower (i) : (i : ℝ) ≤ ‖F (x i)‖ := by
+  have lower (i : ℕ) : (i : ℝ) ≤ ‖F (x i)‖ := by
     let u (j : ℕ) := f j (x i)
     have bd (j) (hj : i+1 ≤ j) : ‖u j‖ ≤ (1/2:ℝ)^j :=
       small j (S j) _ (m hj (shell i).2.1)
@@ -252,7 +256,7 @@ theorem p101_l36 (o : IsOpen U) {K : ℕ → Set (Space n)} {x : ℕ → Space n
       (norm_tsum_le_tsum_norm st.norm).trans
         ((st.norm.tsum_le_tsum b summable_geometric_two).trans_eq tsum_geometric_two)
     have eq : S i (x i) + f i (x i) + ∑' j, tail j = F (x i) := by
-      rw [← partial i (x i),← Finset.sum_range_succ]
+      rw [← partialSum i (x i),← Finset.sum_range_succ]
       exact su.sum_add_tsum_nat_add (i+1)
     have a : (i:ℝ) + 2 + ‖S i (x i)‖ ≤ ‖f i (x i)‖ := large i (S i)
     have rev : f i (x i) = F (x i) - ∑' j, tail j - S i (x i) := by rw [← eq]; abel
@@ -294,7 +298,7 @@ theorem theorem_2_6_3_iii_i (h : p098_l96 U) : definition_2_1_1 U := by
   obtain ⟨F,dF,e⟩ := ext f df
   have eq := p025_l23 ⟨oa,⟨⟨z,za⟩,c⟩⟩ (of_joint oa (dF.mono (a.trans inter_subset_right)))
     (of_joint oa (df.mono (a.trans inter_subset_left))) za
-    ((o.mem_nhds hz : ∀ᶠ y in 𝓝 z, y ∈ V).mono fun _ hy => e hy)
+    ((eventually_mem_set.mpr (o.mem_nhds hz)).mono fun _ hy => e hy)
   exact (p101_l83 (fun i => (t i).1) lim blow (d.1.mem_nhds pw) ⟨F,dF,eq⟩).elim
 abbrev HullCompactnessForbidsContinuation := @theorem_2_6_3_iii_i
 
@@ -323,7 +327,7 @@ theorem exercise_2_6_15 (h : p098_l96 U) :
   classical
   by_cases full : U = univ
   · subst U
-    exact ⟨fun _ => 0,differentiableOn_const,fun _ _ _ _ _ _ _ => subset_univ _⟩
+    exact ⟨fun _ => 0,differentiableOn_const _,fun _ _ _ _ _ _ _ => subset_univ _⟩
   obtain ⟨u,hu⟩ := h.1.2.nonempty
   obtain ⟨p,hp,_⟩ := exists_mem_frontier_infDist_compl_eq_dist hu full
   have esc : ¬ closure U ⊆ U := fun s => hp.2 (by rw [h.1.1.interior_eq]; exact s hp.1)

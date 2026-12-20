@@ -9,7 +9,6 @@ theorem exercise_7_6_4_a {k : ℝ} (i : 0 < k) (j : k < 1) (b : ℝ) :
     Contraction (fun x : ℝ => k*x+b) := by
   refine ⟨k,j,fun x y => ?_⟩
   rw [Real.dist_eq,Real.dist_eq,add_sub_add_right_eq_sub,← mul_sub,abs_mul,abs_of_pos i]
-  exact le_rfl
 abbrev AffineContraction := @exercise_7_6_4_a -- 299:94-95 A positive slope below one contracts the line.
 
 theorem exercise_7_6_4_b {k : ℝ} (j : k < 1) (b x : ℝ) :
@@ -96,7 +95,7 @@ abbrev NewtonContraction := exercise_7_6_9_b -- 300:30-30 Factoring the change i
 theorem exercise_7_6_9_c : (∃! x, rootStep x = x) ∧
     (∀ x, rootStep x = x ↔ x.val = Real.sqrt 2) ∧
     ∀ x, SeqLim (fun n => (rootStep^[n] x).val) (Real.sqrt 2) := by
-  letI : Nonempty (Ici (1:ℝ)) := ⟨⟨1,le_rfl⟩⟩
+  letI : Nonempty (Ici (1:ℝ)) := ⟨⟨1,mem_Ici.mpr le_rfl⟩⟩
   letI : CompleteSpace (Ici (1:ℝ)) := proposition_7_4_6 isClosed_Ici
   have k := theorem_7_6_2 exercise_7_6_9_b
   have s := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)

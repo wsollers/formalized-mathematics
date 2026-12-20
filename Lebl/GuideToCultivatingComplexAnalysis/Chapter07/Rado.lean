@@ -11,7 +11,7 @@ def logValue (f : ℂ → ℂ) (z : ℂ) : Value :=
 
 lemma logUSC (k : ContinuousOn f U) : UpperSemicontinuousOn (logValue f) U := by
   intro z hz a l
-  cases a with
+  cases a using WithBot.recBotCoe with
   | bot => exact False.elim (not_lt_bot l)
   | coe a =>
     have e (w : ℂ) : logValue f w < ↑a ↔ ‖f w‖ < Real.exp a := by
@@ -35,8 +35,9 @@ lemma logPlus (o : IsOpen U) (k : ContinuousOn f U)
 
 theorem p193_l32 (o : IsOpen U) (k : ContinuousOn f U)
     (d : Holomorphic f (U ∩ {z | f z ≠ 0})) : Subharmonic (logValue f) U := by
-  simpa [shift,show (fun x => logValue f x + ↑(0:ℝ)) = logValue f by ext; simp]
-    using logPlus o k d continuousOn_const (hc 0)
+  have l := logPlus o k d continuousOn_const (hc 0)
+  rw [show shift (logValue f) (fun _ => 0) = logValue f by funext x; simp [shift]] at l
+  exact l
 abbrev ExtendedLogSubharmonic := @p193_l32
 
 theorem equation_7_3 (a : 0 < r) (k : ContinuousOn f (closedBall p r))
@@ -114,8 +115,8 @@ theorem theorem_7_4_8 (o : IsOpen U) (k : ContinuousOn f U)
     filter_upwards [ball_mem_nhds p a] with w hw
     exact by_contra fun h => (show w ∉ W by rw [n]; simp) ⟨hw,h⟩
   obtain ⟨R,I⟩ := p166_l60 O j
-  have A := harmonicAcross a (k.mono s) j (k.mono s).re R (by simp +contextual)
-  have B := harmonicAcross a (k.mono s) j (k.mono s).im I (by simp +contextual)
+  have A := harmonicAcross a (k.mono s) j (Complex.continuous_re.comp_continuousOn (k.mono s)) R (by simp +contextual)
+  have B := harmonicAcross a (k.mono s) j (Complex.continuous_im.comp_continuousOn (k.mono s)) I (by simp +contextual)
   obtain ⟨G,g,e⟩ := A.exists_analyticOnNhd_ball_re_eq
   obtain ⟨t,b,T⟩ := Metric.isOpen_iff.mp O _ hx
   have l : Holomorphic (fun z => Complex.I*(G z-f z)) (ball x t) :=

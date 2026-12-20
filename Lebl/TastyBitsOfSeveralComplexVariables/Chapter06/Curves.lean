@@ -96,7 +96,7 @@ theorem example_6_5_6_cusp : Reg cusp = cusp \ {0} ∧ Sing cusp = {0} ∧ p186_
         (sub_eq_zero.mpr m) (fun _ _ => id) (fun _ _ => sub_eq_zero.symm) (i := 1) ?_)⟩
       rw [(p015_l36 d (mem_univ z) 1).1,show slice f z 1 =
         (fun t => z 0 ^ 3 - t ^ 2) by funext t; simp [slice,f]]
-      rw [(((hasDerivAt_id' (z 1)).pow 2).const_sub _).deriv]
+      erw [(((hasDerivAt_id' (z 1)).pow 2).const_sub _).deriv]
       simp [ne]
   refine ⟨r,?_,cusp_hypersurface.1.2⟩
   have h : (0 : Space 2) ∈ cusp := by simp [cusp]
@@ -149,7 +149,7 @@ theorem example_6_5_6_crossing :
       (sub_eq_zero.mpr h) (fun _ _ => id) (fun _ _ => sub_eq_zero.symm) (i := 1) ?_)⟩
     rw [(p015_l36 d (mem_univ z) 1).1,show slice f z 1 =
       (fun t => z 0 ^ 2 - t ^ 2) by funext t; simp [slice,f]]
-    rw [(((hasDerivAt_id' (z 1)).pow 2).const_sub _).deriv]
+    erw [(((hasDerivAt_id' (z 1)).pow 2).const_sub _).deriv]
     simp [nz]
   refine ⟨Set.ext fun _ => sq_eq_sq_iff_eq_or_eq_neg,p,r,?_⟩
   rw [Sing,p185_l15,r]; grind

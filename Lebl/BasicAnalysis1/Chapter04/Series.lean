@@ -35,7 +35,9 @@ theorem p171_l46 (n : ℕ) :
     rw [iteratedDeriv_odd_sin]; simp
   refine ⟨by rw [iteratedDeriv_even_sin]; simp,u,?_⟩
   funext x
-  simp [taylorStep,iteratedDerivWithin_univ,u]
+  rw [Pi.sub_apply,taylorStep sin (2*n)]
+  simp only [iteratedDerivWithin_univ,u,sub_zero,smul_eq_mul]
+  ring
 abbrev SineAlternatingOddTerms := p171_l46
 
 theorem p173_l11 (n : ℕ) (x : ℝ) :
@@ -74,7 +76,7 @@ theorem p173_l15 (n : ℕ) (x : ℝ) :
       contDiffOn_id.div (contDiffOn_const.sub contDiffOn_id)
         (fun _ h => sub_ne_zero.mpr (ne_of_gt h))
     have q := coefficientLimit (n := n) (f := geomRatio) ordConnected_Iio
-      (show (0:ℝ) ∈ Iio 1 from zero_lt_one)
+      (show (0:ℝ) ∈ Iio 1 from mem_Iio.mpr zero_lt_one)
       ((contDiffOn_nat_iff_continuousOn_differentiableOn_deriv isOpen_Iio.uniqueDiffOn).mp s).2
     have l : Limit (Iio 1) (fun y : ℝ => 1/(1-y)) 0 1 := by
       have u : ContinuousAt (fun y : ℝ => 1/(1-y)) 0 :=
@@ -106,6 +108,7 @@ theorem p173_l19 (x : ℝ) (h : x < 1) :
     exact t.congr' (Eventually.of_forall fun n => by
       simp [Function.comp_apply,← e,Remainder,p172_l19])
   · intro m n lt
+    dsimp only
     rw [e,e,abs_div,abs_div,abs_pow,abs_pow]
     exact div_lt_div_of_pos_right
       (pow_lt_pow_right₀ (by linarith [neg_le_abs x]) (Nat.succ_lt_succ lt))
@@ -152,12 +155,13 @@ theorem p173_l42_example :
       intro y hy
       have t : HasDerivWithinAt (iteratedDeriv n expNegInvGlue) 0 (Iic y) y :=
         (hasDerivWithinAt_const y (Iic y) (0:ℝ)).congr_of_mem
-          (fun z m => ih z (le_trans m hy)) le_rfl
+          (fun z m => ih z (le_trans m hy)) (mem_Iic.mpr le_rfl)
       rw [iteratedDeriv_succ]
       exact (((d n y).hasDerivAt.hasDerivWithinAt (s := Iic y)).derivWithin
         (uniqueDiffWithinAt_Iic y)).symm.trans (t.derivWithin (uniqueDiffWithinAt_Iic y))
   have z (x : ℝ) : HasSum (TaylorSeriesTerm expNegInvGlue univ 0 x) 0 := by
-    simp [TaylorSeriesTerm,p173_l34,iteratedDerivWithin_univ,flat _ 0 le_rfl]
+    unfold TaylorSeriesTerm p173_l34
+    simpa [iteratedDerivWithin_univ,flat _ 0 le_rfl] using (hasSum_zero (β := ℕ) (α := ℝ))
   refine ⟨fun n k _ => by rw [iteratedDerivWithin_univ]; exact (d k).differentiableOn,
     fun x => (z x).tendsto_sum_nat,fun _ hx => (expNegInvGlue.pos_of_pos hx).ne',fun a => ?_⟩
   obtain ⟨r,h,_,w⟩ := a.2 0 (mem_univ 0)

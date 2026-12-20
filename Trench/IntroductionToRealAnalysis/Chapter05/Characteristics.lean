@@ -11,9 +11,9 @@ theorem scalarChain {n : ℕ} {g : ℝ → E n} {f : E n → ℝ} {x : ℝ} {v :
     (p : DifferentiableAt ℝ f (g x)) (d : ∀ i, HasDerivAt (fun t => g t i) (v i) x) :
     HasDerivAt (f ∘ g) (∑ i, part f (g x) i*v i) x := by
   have h : DifferentiableAt ℝ g x :=
-    differentiableAt_piLp.mpr fun i => (d i).differentiableAt
+    (differentiableAt_piLp 2).mpr fun i => (d i).differentiableAt
   have r (i : Fin n) : deriv g x i = v i :=
-    ((PiLp.hasFDerivAt_apply (𝕜 := ℝ) (g x) i).comp_hasDerivAt x h.hasDerivAt).unique (d i)
+    ((PiLp.hasFDerivAt_apply (𝕜 := ℝ) 2 (g x) i).comp_hasDerivAt x h.hasDerivAt).unique (d i)
   simpa only [r,Function.comp_def] using p356_l103 h.hasDerivAt p
 
 theorem example_5_4_4 {f : E 3 → ℝ} {y : E 2 → ℝ} {z : ℝ → ℝ} {x a : ℝ}
@@ -51,7 +51,7 @@ theorem p368_l35 {h : E 2 → ℝ} (a : ∀ z, HasPartial h (part h z 0) z 0)
     simpa only [r] using alongLine (a ((!₂[0,v] : E 2)+t • axis 0))
   have w (t : ℝ) : HasDerivAt (fun u => h !₂[u,y]-h !₂[u,0]) 0 t := by
     have e : part h !₂[t,y] 0 = part h !₂[t,0] 0 := verticalConst b t y
-    simpa [e] using (l y t).sub (l 0 t)
+    simpa [e,Pi.sub_def] using! (l y t).sub (l 0 t)
   have q := is_const_of_deriv_eq_zero (fun t => (w t).differentiableAt) (fun t => (w t).deriv) x 0
   linarith
 
@@ -70,11 +70,12 @@ theorem exercise_5_4_14 {f : E 2 → ℝ} (a : Differentiable ℝ f)
         have c (x) : part (fun y => characteristic y i) x 0 = 1 := by
           apply HasLineDerivAt.lineDeriv
           fin_cases i
-          · simpa [axis,EuclideanSpace.single_apply] using (ray x (axis 0) 0).add (ray x (axis 0) 1)
-          · simpa [axis,EuclideanSpace.single_apply] using (ray x (axis 0) 0).sub (ray x (axis 0) 1)
+          · simpa [HasLineDerivAt,characteristic,axis,EuclideanSpace.single_apply,Pi.add_def,Pi.sub_def] using! (ray x (axis 0) 0).add (ray x (axis 0) 1)
+          · simpa [HasLineDerivAt,characteristic,axis,EuclideanSpace.single_apply,Pi.add_def,Pi.sub_def] using! (ray x (axis 0) 0).sub (ray x (axis 0) 1)
         unfold Mixed Lebl.BasicAnalysis2.Chapter08.p060_l06
         simp_rw [c]
         have t : HasPartial (fun _ : E 2 => (1:ℝ)) 0 z 1 := hasDerivAt_const _ _
+        change HasPartial _ (lineDeriv ℝ (fun _ : E 2 => (1:ℝ)) z (axis 1)) z 1
         rw [t.lineDeriv]; exact t))
     rw [d,sub_self] at h
     rw [h,show Mixed (f ∘ characteristic) 1 0 z = _ from s.lineDeriv]
@@ -112,7 +113,7 @@ theorem exercise_5_4_15 :
     · positivity
   have c : IsPreconnected S := ((p 0).isPreconnected.union !₂[-1,-1]
     (by norm_num) (by norm_num) (p 1).isPreconnected).union !₂[1,-1]
-      (Or.inr (by norm_num)) (by norm_num [C]) r.isPreconnected
+      (Or.inr (by norm_num [B])) (by norm_num [C]) r.isPreconnected
   refine ⟨S,f,⟨S,o,c,Subset.rfl,subset_closure⟩,fun z hz => ?_,
     !₂[-1,1],by norm_num [S,A,B,C],!₂[1,1],by norm_num [S,A,B,C],rfl,by norm_num [f]⟩
   constructor
@@ -126,7 +127,10 @@ theorem exercise_5_4_15 :
       filter_upwards [(coord 0).continuousAt.eventually (gt_mem_nhds a.1),
         (coord 1).continuousAt.eventually (lt_mem_nhds a.2)] with y h k using if_pos ⟨h,k⟩
     have e : z 1 < 0 ∨ 0 < z 0 := by
-      simp only [S,A,B,C,mem_union,mem_setOf_eq] at hz; grind
+      simp only [S,A,B,C,mem_union,mem_setOf_eq] at hz; rcases hz with (h|h)|h
+      · exact Or.inl (lt_of_le_of_ne (not_lt.mp (fun l => a ⟨h,l⟩)) q)
+      · exact Or.inl h
+      · exact Or.inr h
     apply (show DifferentiableAt ℝ (fun _ : E 2 => (0:ℝ)) z by fun_prop).congr_of_eventuallyEq
     rcases e with e|e
     · filter_upwards [(coord 1).continuousAt.eventually (gt_mem_nhds e)] with y h

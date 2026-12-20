@@ -17,14 +17,15 @@ theorem example_4_3_2 :
     seriesConv (fun n => (16+(-2:ℝ)^n)/(n*2^n)) := by
   have h : seriesConv (fun n => (-1:ℝ)^n/n) := by
     rw [proposition_2_5_6 1]
-    simpa [Tail,definition_2_1_14,alternating,swing,reciprocal,idx,div_eq_mul_inv] using exercise_2_5_8
+    convert! exercise_2_5_8 using 1
+    funext i; simp [Tail,definition_2_1_14,alternating,swing,reciprocal,idx,div_eq_mul_inv]
   obtain ⟨s,t⟩ := example_4_3_5 (r := 1/2) (by norm_num) (by norm_num)
   convert plusSeries (u := fun n => 16*((1/2:ℝ)^n/n)) ⟨_,scaleOrdered 16 t⟩ h using 1
   ext n
   rw [show (-2:ℝ) = -1*2 by norm_num,mul_pow,div_pow,one_pow]
   by_cases hn : n = 0
   · simp [hn]
-  field_simp; ring
+  field_simp <;> ring
 
 -- @213:24-31 EventualSignAndStrictMagnitudeDecay
 theorem p213_l24 :
@@ -64,7 +65,7 @@ theorem example_4_3_10 (p : ℝ) :
   norm_num at t
   refine t.congr' ?_
   filter_upwards [eventually_gt_atTop 0] with n hn
-  rw [show (n:ℝ)^2+n = (1+1/n)*n^2 by field_simp; ring,
+  rw [show (n:ℝ)^2+n = (1+1/n)*n^2 by field_simp <;> ring,
     mul_rpow (by positivity) (by positivity),← rpow_natCast_mul (by positivity),
     rpow_neg (by positivity)]
   push_cast; field_simp
@@ -74,8 +75,7 @@ theorem example_4_3_8 (p : ℝ) :
     seriesConv (fun n => 1/((n:ℝ)^2+n)^p) ↔ 1/2 < p := by
   have h : seriesConv (fun n => 1/(n:ℝ)^(2*p)) ↔ 1/2 < p := by
     rw [proposition_2_5_6 1]
-    convert (proposition_2_5_17 (2*p)).trans (show 1 < 2*p ↔ 1/2 < p by constructor <;>
-      intro t <;> linarith) using 2
+    convert (proposition_2_5_17 (2*p)).trans (show 1 < 2*p ↔ 1/2 < p by constructor <;> intro t <;> linarith) using 2
     ext i; simp [Tail,definition_2_1_14,pTerm,idx]
   exact (corollary_4_3_12 (by
     filter_upwards [eventually_gt_atTop 0] with n hn; constructor <;> positivity)
@@ -125,6 +125,7 @@ theorem exercise_4_3_19_b :
   have v : 4 ≤ (n:ℝ) := by exact_mod_cast hn
   have d : 0 ≤ (n:ℝ)^2*((n:ℝ)-4) := mul_nonneg (sq_nonneg _) (sub_nonneg.mpr v)
   unfold forward
+  dsimp only
   rw [show 3*(n+1) = 3*n+1+1+1 by omega,show n+1+3 = n+3+1 by omega,
     Nat.factorial_succ (3*n+1+1),Nat.factorial_succ (3*n+1),Nat.factorial_succ (3*n),
     Nat.factorial_succ (n+3),Nat.factorial_succ (n+1),Nat.factorial_succ n,
@@ -140,7 +141,8 @@ theorem exercise_4_3_21_b :
   intro b
   have h : seriesConv b := by
     rw [proposition_2_5_6 1]
-    simpa [b,Tail,definition_2_1_14,alternating,swing,reciprocal,idx,div_eq_mul_inv] using exercise_2_5_8
+    convert! exercise_2_5_8 using 1
+    funext i; simp [b,Tail,definition_2_1_14,alternating,swing,reciprocal,idx,div_eq_mul_inv]
   refine ⟨fun n hn => div_ne_zero (by simp) (by positivity),?_,h,?_⟩
   · have d := tendsto_log_atTop.comp (tendsto_natCast_atTop_atTop (R := ℝ))
     apply tendsto_iff_norm_sub_tendsto_zero.mpr
@@ -150,7 +152,7 @@ theorem exercise_4_3_21_b :
     rw [Pi.div_apply,disturbed,add_div,show (-1:ℝ)^n/n/b n = 1 from
       div_self (div_ne_zero (by simp) (by positivity)),add_sub_cancel_left,Real.norm_eq_abs,
       abs_div,abs_of_pos (by positivity : 0 < 1/((n:ℝ)*log n))]
-    simp only [b,abs_div,abs_pow,abs_neg,abs_one,one_pow,abs_of_nonneg (Nat.cast_nonneg _),
+    simp only [b,abs_div,abs_pow,abs_neg,abs_one,one_pow,abs_of_nonneg (Nat.cast_nonneg (α := ℝ) _),Pi.inv_apply,
       Function.comp_apply]; field_simp
   · rintro ⟨a,t⟩
     obtain ⟨s,w⟩ := h
@@ -159,7 +161,8 @@ theorem exercise_4_3_21_b :
       simpa [Pi.sub_def,disturbed,b] using (theorem_4_3_3 t w 1).2.2
     rw [proposition_2_5_6 2] at k
     exact lt_irrefl (1:ℝ) ((example_4_3_7_log 1).mp (by
-      simpa [Tail,definition_2_1_14,Bruckner.ElementaryRealAnalysis.Chapter03.PositiveTest.next] using k))
+      unfold Tail definition_2_1_14 at k
+      simpa [Bruckner.ElementaryRealAnalysis.Chapter03.PositiveTest.next] using! k))
 
 lemma threeHalvesMajorant (C : ℝ) :
     Summable (fun n : ℕ => C/((n:ℝ)*√n)) := by

@@ -3,7 +3,7 @@ import Lebl.GuideToCultivatingComplexAnalysis.Chapter05.UpperContours
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter05
 open Set Metric Filter Complex Chapter02 Chapter03 Chapter04
-open Real (π)
+open scoped Real
 open scoped Topology Interval
 
 private def b : ℝ := Real.sqrt π
@@ -68,15 +68,15 @@ private lemma removeMid :
   have e := (onlyMid m).mpr rfl
   have d : Differentiable ℂ den := by unfold den; fun_prop
   have a : Differentiable ℂ q := by unfold q; fun_prop
-  have D := differentiableOn_univ.mp ((Complex.differentiableOn_dslope univ_mem).mpr
+  have D := differentiableOn_univ.mp ((Complex.differentiableOn_dslope (c := mid) univ_mem).mpr
     d.differentiableOn)
-  have Q := differentiableOn_univ.mp ((Complex.differentiableOn_dslope univ_mem).mpr
+  have Q := differentiableOn_univ.mp ((Complex.differentiableOn_dslope (c := mid) univ_mem).mpr
     a.differentiableOn)
   have n (z) (hz : z ∈ stripG) : dslope den mid z ≠ 0 := by
     by_cases l : z = mid
     · subst z
       have L : HasDerivAt den (exp (-stepG*mid)*(-stepG)) mid := by
-        simpa only [den,mul_one] using
+        simpa only [den,mul_one] using!
           (((hasDerivAt_id' mid).const_mul (-stepG)).cexp.const_add 1)
       rw [dslope_same,L.deriv]
       exact mul_ne_zero (exp_ne_zero _) (neg_ne_zero.mpr stepNe)
@@ -119,15 +119,17 @@ private lemma parallelogram (r : ℝ) :
   have C : Continuous (fun x : ℝ => reg x) := continuous_iff_continuousAt.mpr fun x =>
     (removeMid.1 _ (baseMem x).1).continuousAt.comp continuous_ofReal.continuousAt
   have T : Continuous (fun x : ℝ => reg (x+stepG)) := continuous_iff_continuousAt.mpr fun x =>
-    (removeMid.1 _ (baseMem x).2).continuousAt.comp (continuous_ofReal.add continuous_const).continuousAt
+    by
+      have a : ContinuousAt reg ((x:ℂ)+stepG) := (removeMid.1 _ (baseMem x).2).continuousAt
+      exact ContinuousAt.comp (f := fun y : ℝ => (y:ℂ) + stepG) (g := reg) a (by fun_prop)
   have B : side ((-r:ℝ):ℂ) (r+stepG-stepG) reg = ∫ x in -r..r, reg x := by
     rw [add_sub_cancel_right,ofReal_neg,realDiameter]
   have L : side (((-r:ℝ):ℂ)+stepG) (r+stepG) reg = ∫ x in -r..r, reg (x+stepG) := by
     rw [← realDiameter r (fun z => reg (z+stepG))]
     apply intervalIntegral.integral_congr
     intro x _
-    rw [(edgeD _ _ _).deriv,(edgeD _ _ _).deriv,ofReal_neg]
-    congr 2 <;> unfold Edge definition_3_1_12 <;> ring
+    dsimp only; rw [(edgeD _ _ _).deriv,(edgeD _ _ _).deriv,ofReal_neg]
+    unfold Edge definition_3_1_12; congr 1 <;> first | ring | congr 1; ring
   rw [add_sub_cancel_right] at B
   simp_rw [← shiftGaussian]
   rw [intervalIntegral.integral_sub (C.intervalIntegrable _ _) (T.intervalIntegrable _ _),
@@ -157,12 +159,12 @@ private lemma slantBound {x : ℝ} {A : ℂ} {M : ℝ}
     intro t ht
     have s := convexStrip.segment_subset (baseMem x).1 (baseMem x).2 (edgeMem ht)
     rw [E] at s
-    exact (((removeMid.1 _ s).continuousAt.comp (show ContinuousAt
+    exact (((removeMid.1 _ s).continuousAt.comp (x := t) (show ContinuousAt
       (fun u : ℝ => x+u*stepG) t by fun_prop)).mul continuousAt_const).continuousWithinAt
   have J : slant x = ∫ t in (0:ℝ)..1, H t := by
     apply intervalIntegral.integral_congr
     intro t _
-    rw [E,(edgeD _ _ _).deriv,add_sub_cancel_left]
+    dsimp only; rw [E,(edgeD _ _ _).deriv,add_sub_cancel_left]
   have L : A*stepG = ∫ _ in (0:ℝ)..1, A*stepG := by simp
   rw [J,L,← intervalIntegral.integral_sub (C.intervalIntegrable_of_Icc zero_le_one)
     intervalIntegrable_const]
@@ -204,7 +206,7 @@ private lemma slantLimits : Tendsto (fun r : ℝ => slant (-r)-slant r) atTop
     have S : z ∈ stripG := ⟨show -b/2 < z.im by linarith [bPos],
       show z.im < 3*b/2 by linarith [bPos]⟩
     refine ⟨removeMid.2 _ S n,?_,?_⟩
-    · rw [q,norm_exp,v,Real.exp_le_exp]
+    · unfold v; rw [q,norm_exp,Real.exp_le_exp]
       simp only [sq,div_ofNat_re,neg_re,mul_re,a,c]
       rcases e with rfl|rfl <;> nlinarith [mul_lt_mul_of_pos_right h R,
         mul_le_mul_of_nonneg_left m R.le,mul_nonneg R.le i]
@@ -238,7 +240,7 @@ private lemma slantLimits : Tendsto (fun r : ℝ => slant (-r)-slant r) atTop
     let w := exp (-stepG*z)
     obtain ⟨a,c,m⟩ := J t ht (-r) (.inr rfl)
     have U₀ : 0 < u r := Real.exp_pos _
-    have M : ‖w‖ = (u r)⁻¹ := by rw [show ‖w‖ = _ from m,mul_neg,Real.exp_neg]; rfl
+    have M : ‖w‖ = (u r)⁻¹ := by rw [show ‖w‖ = _ from m,mul_neg,Real.exp_neg]
     have N : 1/2 ≤ u r*‖1+w‖ := by
       have Z := norm_sub_norm_le w (-1)
       rw [M,norm_neg,norm_one,sub_neg_eq_add,add_comm] at Z

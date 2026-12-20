@@ -13,13 +13,13 @@ abbrev upper (x : Sequence) (n : ℕ) := sSup (x '' Ici n)
 abbrev lower (x : Sequence) (n : ℕ) := sInf (x '' Ici n)
 theorem ub (h : bounded x) {f : Filter ℕ} : f.IsBoundedUnder (· ≤ ·) x := by
   obtain ⟨M,m⟩ := (p051_l14.mp h).1
-  exact ⟨M,Eventually.of_forall fun i => m (mem_range_self i)⟩
+  exact ⟨M, show ∀ᶠ i in f, x i ≤ M from Eventually.of_forall fun i => m (mem_range_self i)⟩
 theorem lb (h : bounded x) {f : Filter ℕ} : f.IsBoundedUnder (· ≥ ·) x := by
   obtain ⟨M,m⟩ := (p051_l14.mp h).2
-  exact ⟨M,Eventually.of_forall fun i => m (mem_range_self i)⟩
+  exact ⟨M, show ∀ᶠ i in f, M ≤ x i from Eventually.of_forall fun i => m (mem_range_self i)⟩
 theorem subBound (h : bounded x) (φ : ℕ → ℕ) : bounded (x ∘ φ) := by
   obtain ⟨B,hB⟩ := h; exact ⟨B,fun i => hB (φ i)⟩
-theorem tailNE (x : Sequence) (n : ℕ) : (x '' Ici n).Nonempty := ⟨_,n,le_rfl,rfl⟩
+theorem tailNE (x : Sequence) (n : ℕ) : (x '' Ici n).Nonempty := ⟨_,n,mem_Ici.mpr le_rfl,rfl⟩
 theorem tailBounds (h : bounded x) {n i : ℕ} (hi : n ≤ i) :
     lower x n ≤ x i ∧ x i ≤ upper x n :=
   ⟨csInf_le ((p051_l14.mp h).2.mono (image_subset_range ..)) ⟨i,hi,rfl⟩,
@@ -125,7 +125,7 @@ theorem proposition_2_3_7 (h : bounded x) : Lim x a ↔ ∀ b, sublimit x b → 
       (g _ (theorem_2_3_4 h).1) (ub h) (lb h)
 abbrev UniqueSublimitCriterion := @proposition_2_3_7
 abbrev exercise_2_3_4 := @proposition_2_3_7
-abbrev AllConvergentSamplesAgree := exercise_2_3_4
+abbrev AllConvergentSamplesAgree := @exercise_2_3_4
 theorem theorem_2_3_8 (h : bounded x) : ∃ a, sublimit x a := ⟨_,(theorem_2_3_4 h).1⟩
 abbrev BolzanoWeierstrass := @theorem_2_3_8
 theorem p078_l18 {E : Type*} [MetricSpace E] [ProperSpace E] (u : ℕ → E)
@@ -172,7 +172,7 @@ theorem p075_l28_counterexample :
     constructor
     · rintro ⟨i,_,rfl⟩; rfl
     · intro hz
-      exact ⟨n,le_rfl,(mem_singleton_iff.mp hz).symm⟩
+      exact ⟨n,mem_Ici.mpr le_rfl,(mem_singleton_iff.mp hz).symm⟩
   exact ⟨x,⟨0,fun _ => by simp [x]⟩,⟨id,strictMono_id,funext fun n => by
     rw [upper,e,csSup_singleton]; rfl⟩,⟨id,strictMono_id,funext fun n => by
     rw [lower,e,csInf_singleton]; rfl⟩⟩
@@ -226,7 +226,7 @@ theorem exercise_2_3_5_a :
     high u = 0 ∧ low u = 0 := by
   intro u
   have t : Lim u 0 := exercise_2_1_7_a.mpr (example_2_1_4.congr' (Eventually.of_forall
-    fun i => by rw [u,abs_div,swingAbs,abs_of_pos (idxPos i)]; rfl))
+    fun i => by simp only [u,abs_div,swingAbs,abs_of_pos (idxPos i),reciprocal]))
   exact ⟨t.limsup_eq,t.liminf_eq⟩
 abbrev DampedEnvelopes := exercise_2_3_5_a
 
@@ -235,7 +235,7 @@ theorem exercise_2_3_5_b :
     high u = 1 ∧ low u = -1 := by
   intro u
   have e (i) : u i = (1-reciprocal i)*swing i := by
-    have := idxPos i; unfold u reciprocal; field_simp; ring
+    have := idxPos i; unfold u reciprocal; field_simp
   have h (i) : |u i| ≤ 1 := by
     rw [e,abs_mul,swingAbs,mul_one,abs_le]
     have := (abs_le.mp (p051_l23.1 i)).2

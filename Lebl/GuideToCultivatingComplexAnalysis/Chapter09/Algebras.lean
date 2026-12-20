@@ -50,7 +50,7 @@ lemma nearLinear (l : LinearClass A) : LinearClass (p210_l149 K A) := by
     obtain ⟨a,m,u⟩ := h _ (half_pos e)
     obtain ⟨b,n,v⟩ := j _ (half_pos e)
     exact ⟨_,l.add m n,fun z hz => by
-      linarith [dist_add_add_le (f z) (a z) (g z) (b z),u z hz,v z hz]⟩
+      exact lt_of_le_of_lt (dist_add_add_le _ _ _ _) ((add_lt_add (u z hz) (v z hz)).trans_eq (add_halves ε))⟩
   intro c f h ε e
   obtain ⟨a,m,u⟩ := h (ε/(‖c‖+1)) (by positivity)
   refine ⟨_,l.scale c m,fun z hz => ?_⟩
@@ -115,8 +115,8 @@ inductive p209_l22 (S : Set RiemannSphere) : (ℂ → ℂ) → Prop
   | const (c : ℂ) : p209_l22 S (fun _ => c)
   | coord : ∞ ∈ S → p209_l22 S id
   | pole (p : ℂ) : finPt p ∈ S → p209_l22 S (kernel p)
-  | add {f g} : p209_l22 S f → p209_l22 S g → p209_l22 S (fun z => f z+g z)
-  | mul {f g} : p209_l22 S f → p209_l22 S g → p209_l22 S (fun z => f z*g z)
+  | add {f g : ℂ → ℂ} : p209_l22 S f → p209_l22 S g → p209_l22 S (fun z => f z+g z)
+  | mul {f g : ℂ → ℂ} : p209_l22 S f → p209_l22 S g → p209_l22 S (fun z => f z*g z)
 abbrev Rat := p209_l22
 variable {S T : Set RiemannSphere} {U : Set ℂ} {F : ℂ → ℂ}
 
@@ -165,7 +165,7 @@ theorem p209_l23 : Rat {∞} F ↔ ∃ P : ℂ[X], F = fun z => P.eval z := by
       obtain ⟨P,rfl⟩ := a; obtain ⟨Q,rfl⟩ := b; exact ⟨P+Q,by simp⟩
     | mul _ _ a b =>
       obtain ⟨P,rfl⟩ := a; obtain ⟨Q,rfl⟩ := b; exact ⟨P*Q,by simp⟩
-  rintro ⟨P,rfl⟩; exact polyCompose (.coord rfl) P
+  rintro ⟨P,rfl⟩; exact polyCompose (S := {∞}) (.coord rfl) P
 abbrev InfinityOnlyPolynomials := @p209_l23
 
 theorem p211_l49 (p : ℂ) : Rat {finPt p} F ↔ ∃ P : ℂ[X], F = fun z => P.eval (kernel p z) := by
@@ -180,7 +180,7 @@ theorem p211_l49 (p : ℂ) : Rat {finPt p} F ↔ ∃ P : ℂ[X], F = fun z => P.
       obtain ⟨P,rfl⟩ := a; obtain ⟨Q,rfl⟩ := b; exact ⟨P+Q,by simp⟩
     | mul _ _ a b =>
       obtain ⟨P,rfl⟩ := a; obtain ⟨Q,rfl⟩ := b; exact ⟨P*Q,by simp⟩
-  rintro ⟨P,rfl⟩; exact polyCompose (.pole p rfl) P
+  rintro ⟨P,rfl⟩; exact polyCompose (S := {finPt p}) (.pole p rfl) P
 abbrev SinglePoleForm := @p211_l49
 
 end Lebl.GuideToCultivatingComplexAnalysis.Chapter09

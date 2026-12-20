@@ -79,7 +79,7 @@ private lemma pull_equations {g : Space k → Space n} {x : Space k}
     (h : EquationsAt (g x) X) (d : ∀ᶠ y in 𝓝 x, DifferentiableAt ℂ g y) :
     EquationsAt x (g ⁻¹' X) := by
   obtain ⟨V,F,o,t,a,e⟩ := h
-  obtain ⟨W,s,b,m⟩ := mem_nhds_iff.mp (d.and (d.self_of_nhds.continuousAt.eventually
+  obtain ⟨W,s,b,m⟩ := _root_.mem_nhds_iff.mp (d.and (d.self_of_nhds.continuousAt.eventually
     (o.eventually_mem t)))
   refine ⟨W,(fun f => f ∘ g) '' F,b,m,?_,?_⟩
   · rintro _ ⟨f,i,rfl⟩
@@ -110,11 +110,11 @@ private lemma lift_chart {i : Fin k ↪ Fin n} {g : Space k → Space n} {x : Sp
 -- If there were no such graph, differentiation would preserve vanishing
 -- on the patch, and every local defining equation would have zero Taylor series.
 lemma regular_accumulates (a : EquationsAt p X) (m : p ∈ X) : p ∈ closure (Reg X) := by
-  induction n generalizing p X with
+  induction n with
   | zero =>
     exact subset_closure ⟨0,p185_l20 m (Eventually.of_forall fun _ _ => Subsingleton.elim _ _)⟩
   | succ n ih =>
-    rw [mem_closure_iff]
+    rw [_root_.mem_closure_iff]
     intro W w v
     by_contra no
     obtain ⟨V,F,o,t,d,e⟩ := a

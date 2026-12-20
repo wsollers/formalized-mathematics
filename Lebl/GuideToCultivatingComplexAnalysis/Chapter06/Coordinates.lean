@@ -41,11 +41,11 @@ private lemma cayAtCenter : HasDerivAt cay (1/(2*I)) I := by
 private lemma stripAffine : Biholomorphism stripStep band strip := by
   let g := fun z : ℂ => z/((π/2 : ℝ):ℂ)-I
   have n : ((π/2 : ℝ):ℂ) ≠ 0 := ofReal_ne_zero.mpr (by positivity)
-  have l : LeftInvOn g stripStep band := fun z _ => by simp [g,stripStep,n]
-  have r : RightInvOn g stripStep strip := fun z _ => by simp [g,stripStep,n]
-  have e (z : ℂ) : z ∈ band ↔ stripStep z ∈ strip := by
+  have l : LeftInvOn g stripStep band := fun z _ => by simp [g,stripStep,n] <;> field_simp
+  have r : RightInvOn g stripStep Chapter02.strip := fun z _ => by simp [g,stripStep,n] <;> field_simp
+  have e (z : ℂ) : z ∈ band ↔ stripStep z ∈ Chapter02.strip := by
     have k : (stripStep z).im = π/2*(z.im+1) := by simp [stripStep]
-    simp only [band,strip,mem_setOf,k]
+    simp only [band,Chapter02.strip,mem_setOf,k]
     rw [show π/2*(z.im+1) < π ↔ z.im+1 < 2 by
       simpa only [show π/2*2 = π by ring] using
         (mul_lt_mul_iff_right₀ (by positivity : 0 < π/2) :
@@ -58,7 +58,7 @@ private lemma stripAffine : Biholomorphism stripStep band strip := by
 theorem exercise_6_3_2_a : RiemannMap band 0 ((cay ∘ exp) ∘ stripStep) := by
   have e : exp (stripStep 0) = I := by simp [stripStep,exp_pi_div_two_mul_I]
   have d : HasDerivAt stripStep (↑(π/2:ℝ) : ℂ) 0 := by
-    simpa [stripStep] using ((hasDerivAt_id' (0:ℂ)).add_const I).const_mul (↑(π/2:ℝ) : ℂ)
+    unfold stripStep; simpa using! ((hasDerivAt_id' (0:ℂ)).add_const I).const_mul (↑(π/2:ℝ) : ℂ)
   have t := (Complex.hasDerivAt_exp (stripStep 0)).comp 0 d
   have b : HasDerivAt cay (1/(2*I)) (exp (stripStep 0)) := by
     rw [e]; exact cayAtCenter
@@ -120,7 +120,7 @@ theorem exercise_6_3_2_c_hint : Biholomorphism toCorner halfDisc quadrant := by
     have r : (toCorner z).re = (2*z.im)/normSq (1+z) := by
       unfold toCorner; rw [div_re]; simp; ring
     have j : (toCorner z).im = (1-‖z‖^2)/normSq (1+z) := by
-      unfold toCorner; rw [div_im,← normSq_eq_norm_sq,normSq_apply]; simp; ring
+      unfold toCorner; rw [div_im,← normSq_eq_norm_sq,normSq_apply]; simp [normSq_apply]; ring
     simp only [halfDisc,quadrant,mem_setOf,r,j,lt_div_iff₀ d,zero_mul]
     constructor <;> rintro ⟨a,b⟩ <;> constructor <;> nlinarith [norm_nonneg z]
   have n {z} (h : z ∈ halfDisc) : 1+z ≠ 0 := by
@@ -146,10 +146,10 @@ theorem exercise_6_3_2_c_hint : Biholomorphism toCorner halfDisc quadrant := by
   exact ⟨⟨fun _ h => (H _ (n h)).mp h,l.injOn,r.surjOn (fun w h =>
       (H _ (k h)).mpr (by rw [r h]; exact h))⟩,
     fun _ h => ((differentiableAt_const I).mul
-      ((differentiableAt_const 1).sub differentiableAt_id')).div
-      ((differentiableAt_const 1).add differentiableAt_id') (n h),
-    g,⟨l,r⟩,fun _ h => ((differentiableAt_const I).sub differentiableAt_id').div
-      ((differentiableAt_const I).add differentiableAt_id') (m h)⟩
+      ((differentiableAt_const 1).sub differentiableAt_fun_id)).div
+      ((differentiableAt_const 1).add differentiableAt_fun_id) (n h),
+    g,⟨l,r⟩,fun _ h => ((differentiableAt_const I).sub differentiableAt_fun_id).div
+      ((differentiableAt_const I).add differentiableAt_fun_id) (m h)⟩
 abbrev ReflectedInverseCayley := exercise_6_3_2_c_hint
 
 def halfCenter := ((Real.sqrt 2:ℝ)-1 : ℝ) * I
@@ -181,8 +181,9 @@ theorem exercise_6_3_2_c :
     rwa [show I*(0-1)*(1+halfCenter)-I*(1-halfCenter)*1 = -2*I by ring] at v
   have l : HasDerivAt squareCayley (corner/I) (toCorner halfCenter) := by
     rw [e]; exact squareAtCorner
-  refine ⟨composeBio (composeBio exercise_6_3_2_c_hint (composeBio quadrantSquare p035_l15))
-    (Chapter03.rotation (u := -1) (by simp)),by simp [e,squareCayley,cornerSq,cay],
+  have bio := composeBio (composeBio exercise_6_3_2_c_hint (composeBio quadrantSquare p035_l15))
+    (Chapter03.rotation (u := -1) (by simp))
+  refine ⟨bio,by simp [e,squareCayley,cornerSq,cay],
     1/(Real.sqrt 2*(Real.sqrt 2-1)),by positivity,
     ((l.comp halfCenter d).const_mul (-1)).deriv.trans ?_⟩
   have m : 1+I ≠ 0 := fun v => by simpa using congrArg re v
@@ -264,7 +265,7 @@ theorem corollary_6_3_5 : ContractsLoops U ↔ Simply U := by
   · subst U; exact example_4_5_11.1
   obtain ⟨p,hp⟩ := s.1.2.nonempty
   obtain ⟨_,⟨b,_,_⟩,_⟩ := theorem_6_3_1 s v hp
-  exact ⟨s.1,fun _ _ l _ => p160_l07 b l⟩
+  exact ⟨s.1,fun l _ h => p160_l07 b l h⟩
 abbrev PlaneSimpleConnectivity := @corollary_6_3_5
 
 theorem exercise_6_3_10 : ContractsLoops slitPlane :=

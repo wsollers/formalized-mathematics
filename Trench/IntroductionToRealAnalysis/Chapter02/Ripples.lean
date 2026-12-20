@@ -6,7 +6,7 @@ noncomputable section
 open Filter Topology Set Real
 open scoped NNReal
 
-def sharpRipple (x : ℝ) := |x|*√|x|*sin (1/x)
+def sharpRipple (x : ℝ) := |x| * √|x| * sin (1/x)
 
 -- @96:42-44 DifferentiableWithoutLocalLipschitzBound
 theorem exercise_2_3_24 : Differentiable ℝ sharpRipple ∧
@@ -39,12 +39,12 @@ theorem exercise_2_3_24 : Differentiable ℝ sharpRipple ∧
     let x := ((0:ℝ)+n*(2*π))⁻¹
     change 0 < x at hn
     change √x < ((K:ℝ)+1)⁻¹ at hv
-    have s : sin (1/x) = 0 := by simp [x,one_div,sin_add_nat_mul_two_pi]
+    have s : sin (1/x) = 0 := by simpa [x,one_div] using sin_add_nat_mul_two_pi 0 n
     have c : cos (1/x) = 1 := by simp [x,one_div,cos_add_nat_mul_two_pi]
     have u := example_2_3_2.2.2.1 x hn
     have d := ((u.fun_mul (u.sqrt (abs_ne_zero.mpr hn.ne'))).fun_mul (example_2_3_3 hn.ne')).deriv
     have bound : |deriv sharpRipple x| ≤ (K:ℝ) := by
-      simpa [Real.norm_eq_abs] using norm_deriv_le_of_lipschitzOn hu hk
+      simpa only [Real.norm_eq_abs] using! norm_deriv_le_of_lipschitzOn hu hk
     have w : deriv sharpRipple x = -(√x/x) := by
       unfold sharpRipple
       rw [d,s,c,abs_of_pos hn]; field_simp; ring
@@ -91,7 +91,7 @@ theorem example_2_4_5 :
     norm_num at t
     refine t.congr' ?_
     filter_upwards [self_mem_nhdsWithin] with x (hx : x ≠ 0)
-    unfold f; rw [div_div_eq_mul_div,← mul_div_assoc]; congr 1; ring
+    unfold f; rw [Pi.div_apply,div_div_eq_mul_div,one_div]; congr 1; ring
   · rintro (⟨l,h⟩|h|h)
     · refine noCosRight ⟨_,((((theorem_2_1_6.mp h).2.mul c).congr' eq).sub
         ((p.const_mul 2).const_sub 1)).congr' (Eventually.of_forall fun x => ?_)⟩
@@ -122,7 +122,7 @@ theorem exercise_2_5_3_b :
     filter_upwards [self_mem_nhdsWithin] with x (h : x ≠ 0)
     simp [slope_def_field,softRipple]; field_simp
   have u (x : ℝ) (h : x ≠ 0) : deriv softRipple x = 3*x^2*sin (1/x)-x*cos (1/x) := by
-    rw [softRipple,((hasDerivAt_pow 3 x).fun_mul (example_2_3_3 h)).deriv]
+    unfold softRipple; rw [((hasDerivAt_pow 3 x).fun_mul (example_2_3_3 h)).deriv]
     norm_num; field_simp; ring
   refine ⟨d.continuousAt,continuousAt_iff_punctured_nhds.mpr ?_,t,fun h => ?_⟩
   · rw [d.deriv]
@@ -135,7 +135,7 @@ theorem exercise_2_5_3_b :
   · have q := (theorem_2_1_6.mp (hasDerivAt_iff_tendsto_slope.mp h.hasDerivAt)).2
     refine noCosRight ⟨_,(((theorem_2_1_6.mp example_2_1_6.1).2.const_mul 3).sub q).congr' ?_⟩
     filter_upwards [self_mem_nhdsWithin] with x (hx : 0 < x)
-    rw [slope_def_field,d.deriv,u x hx.ne']; field_simp; ring
+    rw [slope_def_field,d.deriv,u x hx.ne']; simp only [sub_zero]; field_simp; ring
 
 abbrev DifferentiableWithoutLocalLipschitzBound := @exercise_2_3_24
 abbrev QuotientDespiteOscillatingDerivativeRatio := @example_2_4_5

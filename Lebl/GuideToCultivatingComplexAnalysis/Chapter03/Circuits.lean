@@ -5,7 +5,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter03
 open Complex Filter Set MeasureTheory Metric
-open Real (π)
+open scoped Real
 open scoped Topology ComplexConjugate
 
 variable {r : ℝ} {f : ℂ → ℂ}
@@ -15,7 +15,7 @@ theorem p056_l47 (p : ℂ) (hr : 0 < r) : SimpleLoop (circleMap p r) 0 (2*π) �
     ∀ f : ℂ → ℂ, Line (circleMap p r) 0 (2*π) f = circleIntegral f p r := by
   have pos : 0 < 2*π := by positivity
   refine ⟨⟨⟨.arc pos (deriv (circleMap p r)) (continuous_circleMap _ _).continuousOn
-    (by simp_rw [deriv_circleMap]; fun_prop)
+    (by rw [show deriv (circleMap p r) = fun t => circleMap 0 r t * I from funext (deriv_circleMap p r)]; fun_prop)
     (fun t _ => (differentiable_circleMap p r t).hasDerivAt)
     (fun _ t _ => deriv_circleMap_ne_zero hr.ne'), ?_⟩, ?_⟩, ?_, ?_⟩
   · simpa using ((periodic_circleMap p r) 0).symm
@@ -33,7 +33,8 @@ theorem exercise_3_1_1 (k : ℤ) (hk : k ≠ 0) :
     (∫ t : ℝ in 0..2*π, Complex.exp (I * k * t)) = 0 := by
   rw [integral_exp_mul_complex (mul_ne_zero I_ne_zero (by exact_mod_cast hk))]
   have e : I * k * ((2 * π : ℝ) : ℂ) = k * (2 * π * I) := by push_cast; ring
-  simp [e, Complex.exp_int_mul, Complex.exp_two_pi_mul_I]
+  rw [e]
+  simp [Complex.exp_int_mul, Complex.exp_two_pi_mul_I]
 abbrev ZeroFourierAverage := exercise_3_1_1
 
 theorem example_3_1_4 (hr : 0 < r) (n : ℤ) :
@@ -49,8 +50,8 @@ theorem exercise_3_1_2 (hr : 0 < r) (d : ℕ) (c : ℤ → ℂ) :
   have h : ∀ n : ℤ, CircleIntegrable (fun z => c n * z ^ n) 0 r := by
     intro n
     apply ContinuousOn.circleIntegrable hr.le
-    exact continuousOn_const.mul (continuousOn_id.zpow₀ fun z hz => Or.inl <| by
-      intro e; subst z; simp [hr.ne'] at hz)
+    exact continuousOn_const.mul (continuousOn_id.zpow₀ n fun z hz => Or.inl <| by
+      intro e; change z = 0 at e; subst z; simp [hr.ne] at hz)
   rw [circleIntegral.integral_fun_sum (fun n _ => h n)]
   simp_rw [circleIntegral.integral_const_mul, example_3_1_4 hr, mul_ite, mul_zero]
   by_cases e : d = 0
@@ -66,6 +67,7 @@ theorem exercise_3_1_3 (hr : 0 < r) (n : ℤ) :
       intro z hz
       have h : ‖z‖ = r := by simpa [mem_sphere] using hz
       have nz : z ≠ 0 := norm_pos_iff.mp (h.symm ▸ hr)
+      dsimp only
       rw [zpow_neg, ← inv_zpow, ← mul_zpow, ← h, ← Complex.conj_mul',
         mul_inv_cancel_right₀ nz]
     _ = _ := by
@@ -100,7 +102,8 @@ private def coil (s : ℝ) (t : ℝ) := circleMap 0 s⁻¹ (s^2*t)
 
 private theorem coilD (s t : ℝ) :
     HasDerivAt (coil s) (((s ^ 2 : ℝ) : ℂ) * coil s t * I) t := by
-  simpa [coil, real_smul, mul_assoc] using
+  unfold coil
+  simpa only [Function.comp_def, real_smul, mul_assoc, mul_one] using!
     (hasDerivAt_circleMap 0 s⁻¹ (s^2*t)).scomp t ((hasDerivAt_id' t).const_mul (s^2))
 
 theorem exercise_3_1_10_a :
@@ -122,7 +125,8 @@ theorem exercise_3_1_10_a :
     refine ⟨.arc zero_lt_one (deriv (coil s)) ?_ ?_ (fun t _ => (coilD s t).differentiableAt.hasDerivAt)
       (fun _ t _ => norm_pos_iff.mp (by rw [eq]; exact pos)), ?_⟩
     · exact (continuous_iff_continuousAt.mpr fun t => (coilD s t).continuousAt).continuousOn
-    · simp_rw [(coilD s _).deriv]; unfold coil; fun_prop
+    · rw [show deriv (coil s) = fun t => ((s^2:ℝ):ℂ)*coil s t*I from funext (fun t => (coilD s t).deriv)]
+      unfold coil; fun_prop
     · change (n : ℝ) ≤ Length (coil s) 0 1
       simp only [Length, p057_l93, eq, intervalIntegral.integral_const]
       simp [s]
@@ -145,11 +149,11 @@ theorem p058_l55 :
   have z (t) : coil s t ≠ 0 := norm_pos_iff.mp ((r t).symm ▸ inv_pos.mpr p)
   refine ⟨.arc zero_lt_one _ (by unfold coil; fun_prop)
     (by unfold coil; fun_prop) (fun t _ => coilD s t)
-    (fun _ t _ => mul_ne_zero (mul_ne_zero (by positivity) (z t)) I_ne_zero),?_⟩
+    (fun _ t _ => mul_ne_zero (mul_ne_zero (ofReal_ne_zero.mpr (pow_ne_zero 2 p.ne')) (z t)) I_ne_zero),?_⟩
   have e (t) : conj (coil s t) * deriv (coil s) t = I := by
     rw [(coilD s t).deriv,show ∀ a b c : ℂ, a * (b * c * I) = b * (c*a) * I by
       intros; ring,mul_conj',r]
-    push_cast; field_simp
+    push_cast; field_simp [ofReal_ne_zero.mpr p.ne']
   change Line (coil s) 0 1 (starRingEnd ℂ) = I
   unfold Line definition_3_1_3
   simp_rw [e]; simp
@@ -173,6 +177,7 @@ theorem exercise_3_1_10_b {γ : ℕ → ℝ → ℂ} {α : ℝ → ℂ}
       ∫ t in (0:ℝ)..1, ‖derivWithin (γ n) (Icc 0 1) t‖ - ‖derivWithin α (Icc 0 1) t‖ := by
     apply intervalIntegral.integral_congr_Ioo_of_le zero_le_one
     intro t ht
+    dsimp only
     rw [derivWithin_of_mem_nhds (Icc_mem_nhds ht.1 ht.2),
       derivWithin_of_mem_nhds (Icc_mem_nhds ht.1 ht.2)]
   rw [e]
@@ -192,23 +197,25 @@ theorem exercise_3_1_12 (n : ℤ) (hn : n ≠ 0) (hf : ContinuousOn f (sphere 0 
   let G := circleMap 0 1
   let F := fun t => deriv G t * f (G t)
   have per : Function.Periodic F (2*π) := by
-    intro t; simp [F,G,deriv_circleMap, periodic_circleMap 0 1 t]
+    intro t; unfold F G; rw [deriv_circleMap,deriv_circleMap, periodic_circleMap 0 1 t]
+  have dG : deriv G = fun t => G t * I := funext (deriv_circleMap 0 1)
   have cf : Continuous F := by
     have cg : Continuous (f ∘ G) := hf.comp_continuous (continuous_circleMap _ _)
       (fun t => circleMap_mem_sphere _ zero_le_one t)
-    exact (show Continuous (deriv G) by simp_rw [G,deriv_circleMap]; fun_prop).mul cg
+    exact (show Continuous (deriv G) by rw [dG]; unfold G; fun_prop).mul cg
   have D : ∀ t, HasDerivAt γ ((n : ℂ) * deriv G (n*t)) t := by
     intro t
-    simpa [γ, G, real_smul] using (differentiable_circleMap 0 1 (n*t)).hasDerivAt.scomp t
+    simpa [γ, G, Function.comp_def, real_smul] using! (differentiable_circleMap 0 1 (n*t)).hasDerivAt.scomp t
       ((hasDerivAt_id' t).const_mul (n : ℝ))
-  refine ⟨.arc (by positivity) _ (by unfold γ; fun_prop)
-    (by simp_rw [G,deriv_circleMap]; fun_prop) D
+  refine ⟨.arc (by positivity) (fun t => (n:ℂ)*deriv G (n*t)) (by unfold γ; fun_prop)
+    (by rw [dG]; unfold G; fun_prop) (fun t _ => D t)
     (fun _ t _ => mul_ne_zero (by exact_mod_cast hn) (deriv_circleMap_ne_zero one_ne_zero)), ?_⟩
   calc
     _ = (n : ℝ) • (∫ t in 0..2*π, F (n*t)) := by
       rw [← intervalIntegral.integral_smul]
       apply intervalIntegral.integral_congr
       intro t _
+      dsimp only
       rw [(D t).deriv]
       simp [F, real_smul, γ, G, mul_left_comm, mul_comm, mul_assoc]
     _ = _ := by

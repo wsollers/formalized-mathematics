@@ -24,10 +24,10 @@ theorem exercise_3_3_15 (o : IsOpen U) (c : IsPreconnected U) (k : ContinuousOn 
     (x : triangleTests (fun z => ((f z).re : ℂ)) U)
     (y : triangleTests (fun z => ((f z).im : ℂ)) U) : ∃ a, ∀ z ∈ U, f z = a := by
   obtain ⟨a,ha⟩ := exercise_2_1_5 o c (theorem_3_3_5 o
-    (continuous_ofReal.comp_continuousOn k.re) x) (by simp)
+    (continuous_ofReal.comp_continuousOn (continuous_re.comp_continuousOn k)) x) (by simp)
   obtain ⟨b,hb⟩ := exercise_2_1_5 o c (theorem_3_3_5 o
-    (continuous_ofReal.comp_continuousOn k.im) y) (by simp)
-  exact ⟨a+b*I,fun z hz => by rw [← ha z hz,← hb z hz,re_add_im]⟩
+    (continuous_ofReal.comp_continuousOn (continuous_im.comp_continuousOn k)) y) (by simp)
+  exact ⟨a+b*I,fun z hz => by rw [← ha z hz,← hb z hz]; exact (re_add_im _).symm⟩
 abbrev SeparateMorera := @exercise_3_3_15
 
 lemma propagate (o : IsOpen U) (c : IsPreconnected U) (d : DifferentiableOn ℂ f U)
@@ -128,7 +128,7 @@ theorem exercise_3_3_21 (o : IsOpen U) (c : IsPreconnected U) (d : Differentiabl
   ext w
   constructor
   · rintro ⟨e,u⟩
-    refine ⟨u,le_of_not_gt fun v => ?_⟩
+    refine ⟨u,show ‖f w‖ ≤ M from le_of_not_gt fun v => ?_⟩
     obtain ⟨z,hz,l⟩ := ((mem_closure_iff_frequently.mp e).and_eventually
       ((k u).eventually (lt_mem_nhds v))).exists
     exact lt_asymm hz.2 l
@@ -161,6 +161,7 @@ theorem exercise_3_3_23 (d : DifferentiableOn ℂ f (ball p R))
     (d.continuousOn.mono (sphere_subset_closedBall.trans (closedBall_subset_ball hr.2)))
   obtain ⟨w,hw,u,t⟩ := maxValue (isCompact_sphere p s) (n hs.1)
     (d.continuousOn.mono (sphere_subset_closedBall.trans (closedBall_subset_ball hs.2)))
+  dsimp only
   rw [v,u]
   have hz' : z ∈ ball p s := (mem_sphere.mp hz).trans_lt rs
   by_contra! j
@@ -186,7 +187,7 @@ theorem theorem_3_3_8 (d : DifferentiableOn ℂ f (closedBall p r)) (hr : 0 < r)
     ⟨p+r,by simp [mem_sphere,dist_eq_norm,abs_of_pos hr]⟩
     (d.continuousOn.mono sphere_subset_closedBall)
   rw [e,q,div_le_iff₀ (by positivity : 0 < (n.factorial:ℝ))]
-  convert Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le n hr
+  convert! Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le n hr
     ⟨d.mono ball_subset_closedBall,d.continuousOn.mono closure_ball_subset_closedBall⟩ t using 1
   ring
 abbrev CoefficientBound := @theorem_3_3_8
@@ -195,8 +196,8 @@ lemma unitEstimate (d : DifferentiableOn ℂ f (ball 0 1))
     (h : ∀ z ∈ ball (0:ℂ) 1, ‖f z‖ ≤ M) (n : ℕ) :
     ‖iteratedDeriv n f 0‖ ≤ n.factorial * M := by
   have e : Tendsto (fun t : ℝ => n.factorial * M / t^n) (𝓝[<] 1) (𝓝 (n.factorial*M)) :=
-    by simpa using ((continuousAt_const (y := (n.factorial:ℝ)*M)).div
-      ((continuousAt_id (x := (1:ℝ))).pow n) (by simp)).continuousWithinAt (s := Iio 1)
+    by simpa using! ((continuousAt_const (y := (n.factorial:ℝ)*M)).div
+      ((continuousAt_id (x := (1:ℝ))).pow n) (by simp)).continuousWithinAt (s := Iio 1) |>.tendsto
   apply ge_of_tendsto e
   filter_upwards [Ioo_mem_nhdsLT zero_lt_one] with r hr
   have q := d.mono (closedBall_subset_ball hr.2)
@@ -225,14 +226,14 @@ abbrev UnitDerivativeBound := @exercise_3_3_25_a
 theorem exercise_3_3_25_b (n : ℕ) (hn : 0 < n) : ∃ f : ℂ → ℂ,
     DifferentiableOn ℂ f (ball 0 1) ∧ MapsTo f (ball 0 1) (ball 0 1) ∧
     ‖iteratedDeriv n f 0‖ = n.factorial := by
-  refine ⟨(· ^ n),by fun_prop,fun z hz => ?_,by simp [iteratedDeriv_fun_pow_zero]⟩
+  refine ⟨(· ^ n),by fun_prop,fun z hz => ?_,by simp [iteratedDeriv_fun_pow_zero,Nat.descFactorial_self]⟩
   rw [mem_ball_zero_iff,norm_pow]
   exact pow_lt_one₀ (norm_nonneg _) (mem_ball_zero_iff.mp hz) hn.ne'
 abbrev SharpPositiveOrders := exercise_3_3_25_b
 
 theorem exercise_3_3_26 (d : DifferentiableOn ℂ f upper) (m : MapsTo f upper disc) :
     Tendsto (fun t : ℝ => deriv f (I*t)) atTop (𝓝 0) := by
-  apply squeeze_zero_norm' _ (tendsto_const_nhds.div_atTop (tendsto_id.atTop_div_const
+  apply squeeze_zero_norm' _ ((tendsto_const_nhds (x := (1:ℝ))).div_atTop (tendsto_id.atTop_div_const
     (by norm_num : (0:ℝ) < 2)))
   filter_upwards [eventually_gt_atTop (0:ℝ)] with t ht
   have q : closedBall (I*t) (t/2) ⊆ upper := by

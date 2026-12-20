@@ -27,7 +27,7 @@ theorem partialJetShift (F : ℕ → ℝ → ℝ) (n : ℕ) (a x : ℝ) :
     apply ((((hasDerivAt_id' x).sub_const a).pow (j+1)).const_mul _).congr_deriv
     rw [Nat.factorial_succ]
     push_cast
-    field_simp; ring
+    field_simp <;> ring
   exact (HasDerivAt.fun_sum t).add_const _
 
 theorem partialJetDerivative (k : ℕ) (h : k ≤ n) :
@@ -81,8 +81,7 @@ theorem fittedJet (ne : a ≠ b) (c : ContinuousOn (F 0) (uIcc a b))
     obtain ⟨y,m,w⟩ := bothRolle (v := fun y => F 1 y-K) ne
       (show ContinuousOn u (uIcc a b) from c.sub (continuousOn_const.mul
         (continuousOn_id.sub continuousOn_const)))
-      (fun y hy => by simpa using (d 0 le_rfl y hy).fun_sub
-        (((hasDerivAt_id' y).sub_const a).const_mul K)) q
+      (fun y hy => by simpa using! (d 0 le_rfl y hy).fun_sub (((hasDerivAt_id' y).sub_const a).const_mul K)) q
     exact ⟨y,m,sub_eq_zero.mp w⟩
   | succ n ih =>
     let G := fun j => F (j+1)
@@ -98,7 +97,7 @@ theorem fittedJet (ne : a ≠ b) (c : ContinuousOn (F 0) (uIcc a b))
       apply ((((hasDerivAt_id' y).sub_const a).pow (n+1+1)).const_mul _).congr_deriv
       rw [Nat.factorial_succ (n+1)]
       push_cast
-      field_simp; ring
+      field_simp <;> ring
     have ue : u a = u b := by simp [u,partialJetZero,e]
     obtain ⟨y,hy,q⟩ := bothRolle ne uc ud ue
     have ay : a ≠ y := fun w => left_notMem_uIoo (w.symm ▸ hy)
@@ -113,7 +112,7 @@ theorem fittedJet (ne : a ≠ b) (c : ContinuousOn (F 0) (uIcc a b))
         rw [uIoo_eq_union] at hy ⊢
         rcases hy with h|h
         · rw [uIcc_of_le h.1.le] at hx
-          exact Or.inl ⟨lt_of_le_of_ne hx.1 p.symm,hx.2.trans_lt h.2⟩
+          exact Or.inl ⟨lt_of_le_of_ne hx.1 (Ne.symm p),hx.2.trans_lt h.2⟩
         · rw [uIcc_of_ge h.2.le] at hx
           exact Or.inr ⟨h.1.trans_le hx.1,lt_of_le_of_ne hx.2 p⟩
       exact (d 1 (by omega) x w).continuousAt.continuousWithinAt
@@ -144,7 +143,7 @@ theorem exercise_2_5_24 (ne : a ≠ b)
     (fun k hk x hx => by
       rw [iteratedDeriv_succ]
       exact (d k hk x (uIoo_subset_uIcc_self hx)).hasDerivAt)
-  simpa only [iteratedDeriv_zero,partialJet,(p108_l27 f n a).1,jet] using t
+  simpa only [iteratedDeriv_zero,partialJet,(p108_l27 f n a).1,jet] using! t
 
 -- @113:3-11 TaylorWithIntermediatePoint
 theorem theorem_2_5_4 (ne : a ≠ b) (d : ∀ x ∈ uIcc a b, p082_l40 (n+1) f x) :

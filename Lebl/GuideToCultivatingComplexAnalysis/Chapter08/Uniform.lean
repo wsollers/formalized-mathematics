@@ -35,7 +35,7 @@ lemma sumsMono (g : ℕ → X → ℂ) (x : X) : Monotone fun n => sums g n x :=
 
 theorem exercise_8_1_1_a (h : UniformProduct g K) : UniformAbsolute g K := by
   obtain ⟨b,t⟩ := h
-  have q x hx := proposition_8_1_2.mp (a := fun i => g i x) ⟨b x,t.tendsto_at hx⟩
+  have q x hx := (proposition_8_1_2 (a := fun i => g i x)).mp ⟨b x,t.tendsto_at hx⟩
   refine ⟨q,UniformCauchySeqOn.tendstoUniformlyOn_of_tendsto (F := sums g)
     (cauchyCompare one_pos ?_ t.uniformCauchySeqOn) (fun x hx => (q x hx).hasSum.tendsto_sum_nat)⟩
   intro m n l x _
@@ -61,19 +61,20 @@ abbrev PrefixDifferenceFactorization := @p198_l66
 theorem exercise_8_1_1_c (h : UniformAbsolute g K) {B : ℝ}
     (b : ∀ x ∈ K, series g x ≤ B) : UniformProduct g K := by
   have a := exercise_8_1_1_b h.1 b
-  refine ⟨fun x => ∏' i, 1+‖g i x‖,UniformCauchySeqOn.tendstoUniformlyOn_of_tendsto
+  refine ⟨fun x => ∏' i, (1+‖g i x‖),UniformCauchySeqOn.tendstoUniformlyOn_of_tendsto
     (cauchyCompare (Real.exp_pos B) ?_ h.2.uniformCauchySeqOn)
     (fun x hx => (Real.multipliable_one_add_of_summable (h.1 x hx)).hasProd.tendsto_prod_nat)⟩
   intro m n l x hx
   change dist (major g n x) (major g m x) ≤ Real.exp B * dist (sums g n x) (sums g m x)
   rw [Real.dist_eq,Real.dist_eq,
-    abs_of_nonneg (sub_nonneg.mpr ((p196_l27 (fun i => g i x)).1 l)),
+    abs_of_nonneg (sub_nonneg.mpr (show major g m x ≤ major g n x from (p196_l27 (fun i => g i x)).1 l)),
     abs_of_nonneg (sub_nonneg.mpr (sumsMono g x l))]
   induction n, l using Nat.le_induction with
   | base => simp
   | succ j _ ih =>
     have d : major g (j+1) x - major g j x = major g j x * ‖g j x‖ := by
       simpa [major,prefixProd] using p198_l66 (fun i => 1+‖g i x‖) j 1
+    dsimp only
     rw [show sums g (j+1) x = sums g j x + ‖g j x‖ from Finset.sum_range_succ _ _]
     nlinarith [mul_le_mul_of_nonneg_right (a j x hx) (norm_nonneg (g j x))]
 abbrev BoundedUniformSeriesToProduct := @exercise_8_1_1_c
@@ -160,6 +161,7 @@ lemma prodExists (h : normalProduct f U) {z} (hz : z ∈ U) : Multipliable fun i
 lemma seqDiff (d : ∀ n, Holomorphic (f n) U) (n : ℕ) :
     DifferentiableOn ℂ (prodSeq f n) U := by
   intro z hz
+  unfold prodSeq prefixProd
   exact (DifferentiableAt.fun_finsetProd fun i _ => d i z hz).differentiableWithinAt
 
 theorem corollary_8_1_9 (o : IsOpen U) (d : ∀ i, Holomorphic (f i) U)
@@ -170,7 +172,7 @@ theorem corollary_8_1_9 (o : IsOpen U) (d : ∀ i, Holomorphic (f i) U)
   have t : AbsoluteProductTo (fun i => f i z - 1) 0 := by
     refine ⟨proposition_8_1_2.mpr (prodAbsAt h hz),?_⟩
     rw [← v]
-    simpa only [orderedProd,prefixProd,prodValue,add_sub_cancel] using
+    simpa only [orderedProd,prefixProd,prodValue,add_sub_cancel] using!
       (prodExists h hz).hasProd.tendsto_prod_nat
   obtain ⟨i,b⟩ := proposition_8_1_4 t
   exact ⟨i,by linear_combination b⟩

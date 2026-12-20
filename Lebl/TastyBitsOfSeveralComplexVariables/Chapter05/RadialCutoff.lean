@@ -11,8 +11,9 @@ variable {n : ℕ} [NeZero n] {r : ℝ} {z : E n} {U : Set (E n)} {f : E n → �
 private def depth (z : E n) (r : ℝ) (x : E n) := r^(2*n) - ‖x-z‖^(2*n)
 
 private lemma depth_smooth (z : E n) (r : ℝ) : ContDiff ℝ 1 (depth z r) := by
-  simp only [depth,pow_mul]
-  fun_prop
+  unfold depth
+  simp only [pow_mul]
+  exact contDiff_const.sub (((contDiff_id.sub contDiff_const).norm_sq ℂ).pow _)
 
 private lemma slope (φ : ℝ → ℝ) {a : ℝ} {x : E n}
     (h : HasDerivAt φ a (depth z r x)) (i : Fin n) :
@@ -51,7 +52,7 @@ private lemma weighted_zero (p : 0 < r) (o : IsOpen U) (s : closedBall z r ⊆ U
     apply closure_minimal _ isClosed_closedBall
     intro x hx
     by_contra t
-    have u := zero (mt ball_subset_closedBall t)
+    have u := zero (mt (@ball_subset_closedBall _ _ z r x) t)
     have v : φ (depth z r x) = 0 := by
       refine (intervalIntegral.integral_congr (g := fun _ => (0:ℝ)) ?_).trans
         intervalIntegral.integral_zero
@@ -75,8 +76,11 @@ private lemma weighted_zero (p : 0 < r) (o : IsOpen U) (s : closedBall z r ⊆ U
     · have b := h.differentiableAt (o.mem_nhds (s hx))
       have e (i) : db i g x = -(A (depth z r x):ℂ) *
           (n * squareDist z x ^ (n-1) * (x i-z i)) * f x := by
-        rw [g,db_mul (smooth.differentiable one_ne_zero x) (b.restrictScalars ℝ),
-          db_holo b,mul_zero,add_zero,ψ,slope _ (a _)]
+        unfold g
+        rw [db_mul (smooth.differentiable one_ne_zero x) (b.restrictScalars ℝ),
+          db_holo b,mul_zero,add_zero]
+        unfold ψ
+        rw [slope _ (a _)]
       have u : (ball z r).indicator (fun y => L * ((A (depth z r y):ℂ) * f y)) x =
           L * ((A (depth z r x):ℂ) * f x) := by
         by_cases h' : x ∈ ball z r
@@ -88,18 +92,20 @@ private lemma weighted_zero (p : 0 < r) (o : IsOpen U) (s : closedBall z r ⊆ U
       let C := L * ((A (depth z r x):ℂ) * f x) * squareDist z x ^ (n-1) / squareDist z x ^ n
       have id (i) : (scale n:ℂ) * db i g x * raw 0 z i x =
           C * ((x i-z i) * conj (x i-z i)) := by
-        rw [e,C,raw,ofReal_zero,add_zero,pow_mul,← sq_dist,L]
+        unfold C L
+        rw [e,raw,ofReal_zero,add_zero,pow_mul,← sq_dist]
         ring
       simp_rw [id]
+      unfold C
       rw [← Finset.mul_sum,show ∑ i, (x i-z i) * conj (x i-z i) = squareDist z x from rfl,
-        C,div_mul_eq_mul_div,mul_assoc _ (squareDist z x ^ (n-1)),← pow_succ,
+        div_mul_eq_mul_div,mul_assoc _ (squareDist z x ^ (n-1)),← pow_succ,
         Nat.sub_add_cancel (NeZero.pos n),mul_div_cancel_right₀]
       simp [sq_dist,sub_ne_zero.mpr ne]
     have v := (notMem_tsupport_iff_eventuallyEq.mp (mt (@k x) hx)).fderiv_eq (𝕜 := ℝ)
-    simp [wedge,db,Chapter04.barred,v,mt ball_subset_closedBall hx]
+    simp [wedge,db,Chapter04.barred,v,mt (@ball_subset_closedBall _ _ z r x) hx]
   rw [integral_congr_ae eq,integral_indicator measurableSet_ball,integral_const_mul,
     show g z = 0 by simp [g,hz],zero_eq_neg] at m
-  exact (mul_eq_zero.mp m).resolve_left (by unfold L scale; simp [Real.pi_ne_zero,NeZero.ne n])
+  exact (mul_eq_zero.mp m).resolve_left (by unfold L scale; simp [Real.pi_ne_zero,NeZero.ne n,Nat.factorial_ne_zero])
 
 -- The primitive of the smoothed step kills the boundary term. In the
 -- derivative its radial power cancels the entire Martinelli denominator.
@@ -117,17 +123,17 @@ theorem exercise_5_1_4_a (p : 0 < r) (o : IsOpen U)
         (depth z r x / δ) : ℂ)) from continuous_ofReal.comp (Real.smoothTransition.continuous.comp
           ((depth_smooth z r).continuous.div_const δ))).aestronglyMeasurable.mul k.aestronglyMeasurable)
       (Eventually.of_forall fun δ => Eventually.of_forall fun x => ?_) k.norm ?_
-    · rw [F,norm_mul,norm_real,Real.norm_of_nonneg (Real.smoothTransition.nonneg _)]
+    · unfold F; rw [norm_mul,norm_real,Real.norm_of_nonneg (Real.smoothTransition.nonneg _)]
       exact mul_le_of_le_one_left (norm_nonneg _) (Real.smoothTransition.le_one _)
     filter_upwards [ae_restrict_mem measurableSet_ball] with x hx
     have e : 0 < depth z r x := sub_pos.mpr ((pow_lt_pow_iff_left₀ (norm_nonneg _) p.le
-      (by positivity : 2*n ≠ 0)).mpr (mem_ball_iff_norm.mp hx))
+      (by simp [NeZero.ne n] : 2*n ≠ 0)).mpr (mem_ball_iff_norm.mp hx))
     apply tendsto_const_nhds.congr'
     filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (gt_mem_nhds e)] with δ q t
     simp [F,Real.smoothTransition.one_of_one_le ((one_le_div (show 0 < δ from q)).mpr
       (show δ < depth z r x from t).le)]
   have zero : (∫ x in ball z r, g x) = 0 :=
-    tendsto_nhds_unique lim (tendsto_const_nhds.congr' (self_mem_nhdsWithin.mono fun δ q =>
+    tendsto_nhds_unique lim (tendsto_const_nhds.congr' ((eventually_mem_set.mpr self_mem_nhdsWithin).mono fun δ q =>
       (weighted_zero p o s (h.sub_const (f z)) (sub_self _) q).symm))
   rw [show g = _ from (rfl : g = fun x => f x - f z),integral_sub j
     (integrableOn_const measure_ball_lt_top.ne),setIntegral_const,sub_eq_zero] at zero

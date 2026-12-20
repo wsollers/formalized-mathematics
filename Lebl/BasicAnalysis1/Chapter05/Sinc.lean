@@ -31,15 +31,15 @@ theorem dirichletTail {F f : ℝ → ℝ} (h : Continuous f) (d : ∀ x, HasDeri
   have m := lemma_5_2_7 e mc
   have p := p216_l116 t m (by
     intro x hx
-    rw [abs_mul,abs_neg,abs_of_nonneg (by positivity : 0 ≤ (x^2)⁻¹)]
+    rw [Pi.mul_apply,abs_mul,abs_neg,abs_of_nonneg (by positivity : 0 ≤ (x^2)⁻¹)]
     exact mul_le_of_le_one_left (by positivity) (w _))
   have u := primitive e mc (F := fun x => -x⁻¹)
-    (fun x hx => by simpa using (hasDerivAt_inv (l.trans_le hx.1).ne').neg)
+    (fun x hx => by simpa using! (hasDerivAt_inv (l.trans_le hx.1).ne').neg)
   rw [u] at p
   have k {x : ℝ} (z : 0 < x) : |F x*x⁻¹| ≤ x⁻¹ := by
     rw [abs_mul,abs_of_pos (inv_pos.mpr z)]
     exact mul_le_of_le_one_left (by positivity) (w _)
-  simp only [div_eq_mul_inv,abs_le] at *
+  simp only [div_eq_mul_inv,abs_le,Pi.mul_def] at *
   constructor <;> linarith [(k l).1,(k l).2,(k (l.trans_le e)).1,(k (l.trans_le e)).2,p.1,p.2]
 
 theorem p222_l03 (k : ℕ) (i : 0 < k) (x : ℝ)
@@ -65,7 +65,7 @@ theorem p222_l49 : ∃ L, HasTail sinc (2*π) L := by
   have l : 2/ε < x := by linarith
   have j : 0 < x := lt_trans (by positivity) l
   have t := dirichletTail continuous_sin (F := fun t => -cos t)
-    (fun x => by simpa using (hasDerivAt_cos x).neg)
+    (fun x => by simpa using! (hasDerivAt_cos x).neg)
     (fun _ => by rw [abs_neg]; exact abs_cos_le_one _) j e.le
   have c := p188_l43 (lemma_5_2_7 e.le continuous_sinc.continuousOn)
     (g := fun t => sin t/t) fun _ ht => sinc_of_ne_zero (j.trans_le ht.1).ne'
@@ -89,10 +89,10 @@ theorem oddRatioIntegral (n : ℕ) : Has (sineRatio n) 0 (π/2) (π/2) := by
     have z : Has (fun t => 2*cos (k*t)) 0 (π/2) 0 := by
       refine ⟨lemma_5_2_7 p.le (by fun_prop),?_⟩
       rw [everywhere (F := fun t => 2*sin (k*t)/k) (by fun_prop) ?_]
-      · rw [show k*(π/2) = ((n+1:ℕ):ℝ)*π by unfold k; push_cast; ring]
+      · rw [show k*(π/2) = ((n+1:ℕ):ℝ)*π by unfold k; push_cast; ring,sin_nat_mul_pi]
         simp
       intro t
-      convert ((((hasDerivAt_id' t).const_mul k).sin).const_mul 2).div_const k using 1
+      convert! ((((hasDerivAt_id' t).const_mul k).sin).const_mul 2).div_const k using 1
       field_simp
     have s := exercise_5_2_2 ih.1 z.1
     have j := exercise_5_2_3 s.1 (g := sineRatio (n+1)) fun t ht => by
@@ -113,7 +113,7 @@ theorem oddCutoffs :
     exact (show AnalyticAt ℝ (dslope sin 0) 0 from
       ⟨s.fslope,hs.has_fpower_series_dslope_fslope⟩).differentiableAt
   have i : ContinuousOn r (Icc 0 (π/2)) := by
-    apply ContinuousOn.div _ continuous_sinc.continuousOn
+    refine ContinuousOn.div ?_ continuous_sinc.continuousOn ?_
     · intro x hx
       by_cases e : x = 0
       · subst x; exact (continuousAt_dslope_same.mpr d).continuousWithinAt
@@ -124,7 +124,7 @@ theorem oddCutoffs :
     rw [sinc_of_ne_zero e.ne']
     exact (div_pos (sin_pos_of_pos_of_lt_pi e (by linarith [hx.2])) e).ne'
   have top : Tendsto oddFreq atTop atTop := tendsto_atTop_mono
-    (fun n => by unfold oddFreq; omega) tendsto_id
+    (fun n => by unfold oddFreq; simp; omega) tendsto_id
   have u := ((exercise_5_2_18 p.le i).comp top).const_add (π/2)
   rw [add_zero] at u
   apply u.congr'
@@ -140,7 +140,7 @@ theorem oddCutoffs :
     (show Continuous (fun t => sin (k*t)) by fun_prop).continuousOn))
   have w := exercise_5_2_3 m.1 (g := fun t => sinc (k*t)*k) fun t ht => by
     have v := sin_pos_of_pos_of_lt_pi ht.1 (by linarith [ht.2])
-    change sin (k*t)/sin t + dslope sinc 0 t/sinc t*sin (k*t) = _
+    change sin (k*t)/sin t + dslope sinc 0 t/sinc t*sin (k*t) = sinc (k*t)*k
     rw [dslope_of_ne _ ht.1.ne',slope_def_field,sinc_zero,sinc_of_ne_zero ht.1.ne',
       sinc_of_ne_zero (mul_pos j ht.1).ne',sub_zero]
     field_simp [ht.1.ne',v.ne',j.ne']; ring
@@ -192,7 +192,7 @@ theorem exercise_5_5_4 :
         continuousOn_id fun _ i => (zero_lt_one.trans_le i.1).ne')
     have u := dirichletTail (f := fun x => cos (2*x)) (F := fun x => sin (2*x)/2)
       (by fun_prop) (fun x => by
-        convert (((hasDerivAt_id' x).const_mul 2).sin).div_const 2 using 1; ring)
+        convert! (((hasDerivAt_id' x).const_mul 2).sin).div_const 2 using 1; ring)
       (fun x => by rw [abs_div,abs_of_pos (by norm_num : (0:ℝ) < 2)]; linarith [abs_sin_le_one (2*x)])
       zero_lt_one e
     have r := (h 1 trivial b trivial e).scale 2

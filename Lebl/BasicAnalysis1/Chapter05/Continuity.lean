@@ -106,7 +106,7 @@ theorem lemma_5_2_8 (h : Bd f a b) {u v : ℕ → ℝ}
   simp only [mul_zero,sub_zero] at i j
   have eq := le_antisymm (Bd.order ⟨_,_,t⟩ e) (le_of_tendsto_of_tendsto i j
     (Eventually.of_forall fun n => (z n).1.trans (z n).2))
-  rw [← eq] at i
+  conv at i => rhs; rw [← eq]
   rw [area_of_le e]
   exact ⟨⟨e,⟨_,_,t⟩,eq⟩,tendsto_of_tendsto_of_tendsto_of_le_of_le i j
     (fun n => (z n).1) (fun n => (z n).2)⟩
@@ -117,7 +117,7 @@ theorem exhaust (e : a < b) :
       Tendsto u atTop (𝓝 a) ∧ Tendsto v atTop (𝓝 b) := by
   let d := fun n : ℕ => (b-a)/(n+3:ℝ)
   have s : Tendsto d atTop (𝓝 0) := by
-    simpa [d] using (tendsto_const_div_atTop_nhds_zero_nat (b-a)).comp
+    simpa [d,Function.comp_def] using (tendsto_const_div_atTop_nhds_zero_nat (b-a)).comp
       (tendsto_add_atTop_nat 3)
   refine ⟨fun n => a+d n,fun n => b-d n,fun n => ?_,by simpa using s.const_add a,
     by simpa using s.const_sub b⟩
@@ -173,7 +173,7 @@ theorem exercise_5_2_3 (h : RI f a b) (w : EqOn f g (Ioo a b)) :
   obtain ⟨u,v,t,l,r⟩ := exhaust e
   have z n := show Has g (u n) (v n) (area f (u n) (v n)) from
     p188_l43 (corollary_5_2_3 h (t n).1.le (t n).2.1.le (t n).2.2.le)
-      (w.mono fun _ hx => ⟨(t n).1.trans_le hx.1,hx.2.trans_lt (t n).2.2⟩)
+      (fun _ hx => w ⟨(t n).1.trans_le hx.1,hx.2.trans_lt (t n).2.2⟩)
   have k : Bd g a b := by
     obtain ⟨m,M,i⟩ := h.2.1
     refine ⟨min m (min (g a) (g b)),max M (max (g a) (g b)),fun x hx => ?_⟩

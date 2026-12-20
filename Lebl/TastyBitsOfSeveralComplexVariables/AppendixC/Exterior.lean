@@ -65,25 +65,25 @@ abbrev SmoothOneFormCoefficients := @p219_l33
 inductive p220_l16 (U : Set (R n)) (k : ℕ) : (R n → A n) → Prop
   | term {f : R n → ℂ} {a : A n} (hf : ContDiffOn ℝ ∞ f U) (ha : a ∈ Grade n k) :
       p220_l16 U k (fun x => f x • a)
-  | add {ω η} (h : p220_l16 U k ω) (g : p220_l16 U k η) : p220_l16 U k (ω + η)
+  | add {form η} (h : p220_l16 U k form) (g : p220_l16 U k η) : p220_l16 U k (form + η)
 abbrev Smooth := @p220_l16
 
-variable {ω η : R n → A n}
+variable {form η : R n → A n}
 
-lemma homogeneous (h : Smooth U k ω) (x : R n) : ω x ∈ Grade n k := by
+lemma homogeneous (h : Smooth U k form) (x : R n) : form x ∈ Grade n k := by
   induction h with
   | term _ ha => exact Submodule.smul_mem _ _ ha
   | add _ _ a b => exact Submodule.add_mem _ a b
 
-lemma smooth_coord (h : Smooth U k ω) (L : A n →ₗ[ℂ] ℂ) :
-    ContDiffOn ℝ ∞ (fun x => L (ω x)) U := by
+lemma smooth_coord (h : Smooth U k form) (L : A n →ₗ[ℂ] ℂ) :
+    ContDiffOn ℝ ∞ (fun x => L (form x)) U := by
   induction h with
   | term hf _ =>
     simp only [map_smul,smul_eq_mul]
     exact hf.mul contDiffOn_const
   | add _ _ a b => simpa only [Pi.add_apply,map_add] using a.add b
 
-def p220_l03 (ω η : R n → A n) := fun x => ω x * η x
+def p220_l03 (form η : R n → A n) := fun x => form x * η x
 abbrev Wedge := @p220_l03
 
 lemma mul_grade {a b : A n} (ha : a ∈ Grade n k) (hb : b ∈ Grade n m) :
@@ -92,14 +92,15 @@ lemma mul_grade {a b : A n} (ha : a ∈ Grade n k) (hb : b ∈ Grade n m) :
   rw [pow_add]
   exact Submodule.mul_mem_mul ha hb
 
-theorem p220_l06 (a : Smooth U k ω) (b : Smooth U m η) :
-    Smooth U (k+m) (Wedge ω η) := by
+theorem p220_l06 (a : Smooth U k form) (b : Smooth U m η) :
+    Smooth U (k+m) (Wedge form η) := by
   induction a with
   | @term f x hf hx =>
     induction b with
     | @term g y hg hy =>
-      simpa only [Wedge,p220_l03,smul_mul_assoc,mul_smul_comm,smul_smul]
-        using p220_l16.term (hf.mul hg) (mul_grade hx hy)
+      unfold Wedge p220_l03
+      simpa only [smul_mul_assoc,mul_smul_comm,smul_smul]
+        using p220_l16.term (hg.mul hf) (mul_grade hx hy)
     | add _ _ i j =>
       unfold Wedge p220_l03
       simp only [Pi.add_apply,mul_add]
@@ -166,19 +167,19 @@ theorem p220_l35 (I : Fin k → Fin n) :
   exact (ιMulti ℂ k).map_perm (covBasis n ∘ I) (Tuple.sort I)
 abbrev SortWedge := @p220_l35
 
-def coeff (ω : R n → A n) (S : Index n k) (x : R n) := (basis n).coord S.val (ω x)
+def coeff (form : R n → A n) (S : Index n k) (x : R n) := (basis n).coord S.val (form x)
 
-theorem p220_l37 (h : Smooth U k ω) :
-    (∀ S : Index n k, ContDiffOn ℝ ∞ (coeff ω S) U) ∧
-    ∀ x, ω x = ∑ S : Index n k, coeff ω S x • blade (ordered S) := by
+theorem p220_l37 (h : Smooth U k form) :
+    (∀ S : Index n k, ContDiffOn ℝ ∞ (coeff form S) U) ∧
+    ∀ x, form x = ∑ S : Index n k, coeff form S x • blade (ordered S) := by
   refine ⟨fun S => smooth_coord h _,fun x => ?_⟩
-  let a : Grade n k := ⟨ω x, homogeneous h x⟩
+  let a : Grade n k := ⟨form x, homogeneous h x⟩
   let b := (covBasis n).exteriorPower k
-  have exp : ω x = ∑ S : Index n k, b.repr a S • basis n S.val := by
+  have exp : form x = ∑ S : Index n k, b.repr a S • basis n S.val := by
     have e := congrArg (Grade n k).subtype (b.sum_repr a)
     simpa only [map_sum,map_smul,basis,ExteriorAlgebra.basis_eq_coe_basis,b,a,
       Submodule.subtype_apply] using e.symm
-  have e (S : Index n k) : coeff ω S x = b.repr a S := by
+  have e (S : Index n k) : coeff form S x = b.repr a S := by
     unfold coeff
     conv_lhs => rw [exp]
     simp [map_sum,Basis.coord_apply,Basis.repr_self,Finsupp.single_apply,
@@ -187,17 +188,18 @@ theorem p220_l37 (h : Smooth U k ω) :
   exact exp
 abbrev IncreasingExpansion := @p220_l37
 
-theorem p220_l18 (h : Smooth U k ω) :
+theorem p220_l18 (h : Smooth U k form) :
     ∃ g : (Fin k → Fin n) → R n → ℂ, (∀ I, ContDiffOn ℝ ∞ (g I) U) ∧
-      ∀ x, ω x = ∑ I, g I x • blade I := by
+      ∀ x, form x = ∑ I, g I x • blade I := by
   classical
   let j : Index n k → (Fin k → Fin n) := fun S => ordered S
   have inj : Injective j := fun a b e =>
-    powersetCard.ofFinEmbEquiv.symm.injective (OrderEmbedding.ext fun i => congrFun e i)
-  let g := Function.extend j (coeff ω) (fun _ _ => (0 : ℂ))
-  have eg (S) : g (j S) = coeff ω S := inj.extend_apply _ _ _
+    powersetCard.ofFinEmbEquiv.symm.injective (by ext i; exact congrArg Fin.val (congrFun e i))
+  let g := Function.extend j (coeff form) (fun _ _ => (0 : ℂ))
+  have eg (S) : g (j S) = coeff form S := inj.extend_apply _ _ _
   have ez (I) (hi : I ∉ range j) : g I = 0 := by
     simp [g,Function.extend,show ¬ ∃ a, j a = I from hi]
+    rfl
   refine ⟨g,fun I => ?_,fun x => ?_⟩
   · by_cases hi : I ∈ range j
     · obtain ⟨S,rfl⟩ := hi
@@ -233,7 +235,7 @@ theorem p221_l03 (a b c d : ℂ) :
   rw [p220_l51]; simp [Matrix.det_fin_two,mul_comm]
 abbrev TwoVectorEvaluation := p221_l03
 
-theorem p221_l60 (h : Smooth U k ω) (lt : n < k) : ω = 0 := by
+theorem p221_l60 (h : Smooth U k form) (lt : n < k) : form = 0 := by
   funext x
   rw [(p220_l37 h).2 x]
   exact Finset.sum_eq_zero fun S _ => (lt.not_ge (by
@@ -241,7 +243,7 @@ theorem p221_l60 (h : Smooth U k ω) (lt : n < k) : ω = 0 := by
 abbrev AboveDimensionVanishes := @p221_l60
 
 theorem p221_l60_nonzero (h : k ≤ n) :
-    ∃ ω, Smooth U k ω ∧ ∀ x, ω x ≠ 0 := by
+    ∃ form, Smooth U k form ∧ ∀ x, form x ≠ 0 := by
   let S : Index n k := powersetCard.ofFinEmbEquiv (Fin.castLEOrderEmb h)
   refine ⟨fun _ => (1:ℂ) • blade (ordered S),
     .term contDiffOn_const (blade_grade _),fun x => ?_⟩
@@ -252,19 +254,19 @@ abbrev NonzeroAllowedDegrees := @p221_l60_nonzero
 def p221_l63 (n : ℕ) := blade (id : Fin n → Fin n)
 abbrev VolumeForm := p221_l63
 
-theorem p221_l61 (h : Smooth U n ω) :
-    ∃ f : R n → ℂ, ContDiffOn ℝ ∞ f U ∧ ∀ x, ω x = f x • VolumeForm n := by
+theorem p221_l61 (h : Smooth U n form) :
+    ∃ f : R n → ℂ, ContDiffOn ℝ ∞ f U ∧ ∀ x, form x = f x • VolumeForm n := by
   let s : Index n n := ⟨Finset.univ,by simp [powersetCard.mem_iff]⟩
   have he (S : Index n n) : S = s := by
     apply Subtype.ext
     exact Finset.eq_of_subset_of_card_le (Finset.subset_univ S.val)
       (by simpa [s] using (powersetCard.mem_iff.mp S.2).ge)
   have ord : (ordered s : Fin n → Fin n) = id := by
-    have eq : ordered s = OrderEmbedding.refl (Fin n) :=
+    have eq : ordered s = (OrderIso.refl (Fin n)).toOrderEmbedding :=
       powersetCard.ofFinEmbEquiv.injective
         ((he _).trans (he _).symm)
     rw [eq]; rfl
-  refine ⟨coeff ω s,(p220_l37 h).1 _,fun x => ?_⟩
+  refine ⟨coeff form s,(p220_l37 h).1 _,fun x => ?_⟩
   rw [(p220_l37 h).2 x,Finset.sum_eq_single s,ord]
   · rfl
   · exact fun t _ ht => (ht (he t)).elim

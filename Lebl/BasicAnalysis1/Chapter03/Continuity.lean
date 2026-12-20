@@ -28,7 +28,7 @@ theorem proposition_3_2_2 (_ : c ∈ S) :
   ⟨fun h => punctContinuous.mpr (exercise_3_1_15 h _ _),fun _ => punctContinuous,withinSeq⟩
 abbrev ThreeContinuityTests := @proposition_3_2_2
 theorem example_3_2_3 : ContinuousOn (fun x : ℝ => 1/x) (Ioi 0) :=
-  continuousOn_const.div continuousOn_id fun _ h => (show 0 < _ from h).ne'
+  continuousOn_const.div continuousOn_id fun x h => (show 0 < x from h).ne'
 abbrev PositiveReciprocal := example_3_2_3
 theorem p123_l118 : Continuous (fun x : ℝ => x^2) := continuous_id.pow 2
 abbrev ContinuousSquare := p123_l118
@@ -55,15 +55,15 @@ theorem p125_l07 (m : MapsTo g A B) (v : ContinuousOn g A) (u : ContinuousOn f B
     ContinuousOn (f ∘ g) A := u.comp v m
 abbrev ComposeThroughout := @p125_l07
 theorem proposition_3_2_7 (_ : c ∈ A) (m : MapsTo g A B) (v : ContinuousWithinAt g A c)
-    (u : ContinuousWithinAt f B (g c)) : ContinuousWithinAt (f ∘ g) A c := u.comp c v m
+    (u : ContinuousWithinAt f B (g c)) : ContinuousWithinAt (f ∘ g) A c := u.comp v m
 abbrev ContinuousComposition := @proposition_3_2_7
 theorem example_3_2_8 : ContinuousOn (fun x => (wave x)^2) (Ioi 0) ∧
     (fun x : ℝ => 1/x) '' Ioi 0 = Ioi 0 ∧ range sin = Icc (-1) 1 := by
   refine ⟨(continuous_sin.comp_continuousOn example_3_2_3).pow 2,?_,range_sin⟩
   ext x
   constructor
-  · rintro ⟨y,h,rfl⟩; exact one_div_pos.mpr h
-  · intro h; exact ⟨1/x,one_div_pos.mpr h,by simp⟩
+  · rintro ⟨y,h,rfl⟩; exact mem_Ioi.mpr (one_div_pos.mpr (mem_Ioi.mp h))
+  · intro h; exact ⟨1/x,mem_Ioi.mpr (one_div_pos.mpr (mem_Ioi.mp h)),by simp⟩
 abbrev SquaredReciprocalSine := example_3_2_8
 theorem p125_l26 : sin '' Ioi 0 = Icc (-1) 1 := by
   rw [← range_sin]
@@ -107,8 +107,8 @@ theorem example_3_2_10 : ¬ContinuousAt signStep 0 ∧ signStep 0 = 1 ∧
     change 0 < Chapter02.reciprocal n at b
     have m : Chapter02.swing n ∈ ({-1,1} : Set ℝ) := (Chapter02.p051_l29 0).1 ▸ mem_range_self n
     rcases m with e|e
-    · rw [Function.comp_apply,show Chapter02.swing n = -1 from e]; simp [signStep,b]
-    · rw [Function.comp_apply,show Chapter02.swing n = 1 from e]; simp [signStep,b.not_gt]
+    · rw [Function.comp_apply,show Chapter02.swing n = -1 from e]; simp [signStep,b, (Chapter02.idxPos n).not_ge]
+    · rw [Function.comp_apply,show Chapter02.swing n = 1 from e]; simp [signStep,b.not_gt,(Chapter02.idxPos n).not_gt]
   refine ⟨fun h => stepDiverges ⟨_,h.continuousWithinAt⟩,by simp [signStep],
     fun n => ⟨if_pos (neg_lt_zero.mpr (a n)),if_neg (a n).not_gt⟩,?_,w,by rw [w]; exact Chapter02.example_2_1_5⟩
   refine Metric.tendsto_nhds.mpr fun ε e =>
@@ -189,7 +189,7 @@ theorem popcornLimit (c : ℝ) : Limit S popcorn c 0 := by
   obtain ⟨N,n⟩ := exists_nat_gt (1/ε)
   obtain ⟨M,b⟩ := exists_nat_gt |c|
   have w := Ioo_mem_nhds (abs_lt.mp b).1 (abs_lt.mp b).2
-  have s := ((boundedSmallDen N M).diff {c}).isClosed.isOpen_compl.mem_nhds (show c ∈
+  have s := ((boundedSmallDen N M).sdiff (t := {c})).isClosed.isOpen_compl.mem_nhds (show c ∈
     ((Ioo (-(M : ℝ)) M ∩ smallDen N) \ {c})ᶜ by simp)
   filter_upwards [mem_nhdsWithin_of_mem_nhds w,mem_nhdsWithin_of_mem_nhds s,
     self_mem_nhdsWithin] with x wx hx m
@@ -243,7 +243,7 @@ theorem example_3_2_13 : Limit univ spike 0 0 ∧ (∀ x, ContinuousAt spike x �
 abbrev RemovableVersusJump := example_3_2_13
 theorem p127_l22 : ContinuousOn spike {0} ∧ ¬AmbientOn spike univ {0} ∧
     ContinuousOn spike {0}ᶜ ∧ AmbientOn spike univ {0}ᶜ := by
-  refine ⟨continuousOn_singleton,fun h => ?_,fun _ hx => (spikeAt.mpr hx).continuousWithinAt,
+  refine ⟨continuousOn_singleton spike 0,fun h => ?_,fun _ hx => (spikeAt.mpr hx).continuousWithinAt,
     fun _ hx => (spikeAt.mpr hx).continuousWithinAt⟩
   exact spikeAt.mp ((continuousWithinAt_univ spike 0).mp (h 0 rfl)) rfl
 abbrev RestrictionVersusAmbient := p127_l22

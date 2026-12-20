@@ -13,7 +13,7 @@ lemma sineSqueeze (u : ℝ → ℝ) :
   apply hasDerivWithinAt_univ.mp
   refine exercise_4_1_12 (g := fun x => x^2) (h := fun x => -(x^2))
     (mem_univ _) (by simp) (by simp) d.hasDerivWithinAt
-    (by simpa using d.neg.hasDerivWithinAt (s := univ)) ?_
+    (by simpa using! d.neg.hasDerivWithinAt (s := univ)) ?_
   intro x _
   apply abs_le.mp
   rw [abs_mul,abs_of_nonneg (sq_nonneg x)]
@@ -51,7 +51,7 @@ theorem exercise_3_3_8_b :
   have d (x : ℝ) (hx : x ≠ 0) :
       HasDerivAt fasterWave (2*x*sin (1/x^2) - 2/x*cos (1/x^2)) x := by
     have D := (hasDerivAt_id' x).fun_pow 2
-    apply (D.fun_mul ((waveDerivative (pow_ne_zero 2 hx)).comp x D)).congr_deriv
+    apply (D.fun_mul ((waveDerivative (pow_ne_zero 2 hx)).comp (h := fun y : ℝ => y^2) x D)).congr_deriv
     simp [wave]; field_simp; ring
   constructor
   · intro x
@@ -94,7 +94,7 @@ theorem exercise_3_3_12 :
       rw [Prod.dist_eq] at hp
       exact lt_of_le_of_lt (mul_le_of_le_one_right (abs_nonneg _) (abs_sin_le_one _))
         (by simpa [Real.dist_eq] using (max_lt_iff.mp hp).2)
-    exact continuousAt_snd.mul ((continuousAt_fst.div continuousAt_snd h).sin)
+    exact continuousAt_snd.mul (Real.continuous_sin.continuousAt.comp (continuousAt_fst.div continuousAt_snd h))
   · unfold rippleFamily
     simp only [div_eq_mul_inv]
     fun_prop

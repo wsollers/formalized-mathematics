@@ -29,7 +29,7 @@ lemma retract_level {𝕜 X : Type} [RCLike 𝕜] [NormedAddCommGroup X] [Normed
     have dr : HasStrictFDerivAt r L p := a.hasStrictFDerivAt
     have dl : HasStrictFDerivAt (fun x => L (x-p)) L p := by
       simpa only [map_sub] using (L.hasStrictFDerivAt (x := p)).sub_const (L p)
-    simpa [J,A] using (hasStrictFDerivAt_id p (𝕜 := 𝕜)).add ((dr.sub dl).smul_const u)
+    simpa [J,A] using! (hasStrictFDerivAt_id p (𝕜 := 𝕜)).add ((dr.sub dl).smul_const u)
   let B := da.localInverse A J p
   have bp : B p = p := by simpa [B,ap] using da.localInverse_apply_image
   have ba : AnalyticAt 𝕜 B (P p) := by
@@ -69,8 +69,8 @@ lemma diagonal_deriv (hr : AnalyticAt ℝ r p) (hR : AnalyticAt ℂ R (p106_l42 
     fderiv ℂ R (p106_l42 p) (p106_l42 v) = (fderiv ℝ r p v : ℂ) := by
   have q : R ∘ (diagonalForm n).e =ᶠ[𝓝 p] ofRealCLM ∘ r := e
   have d := q.fderiv_eq (𝕜 := ℝ)
-  rw [fderiv_comp _ (hR.differentiableAt.restrictScalars ℝ)
-    (diagonalForm n).e.differentiableAt,ContinuousLinearMap.fderiv,
+  erw [fderiv_comp _ (hR.differentiableAt.restrictScalars ℝ)
+    (diagonalForm n).e.differentiableAt,show fderiv ℝ p106_l42 p = (diagonalForm n).e from (diagonalForm n).e.fderiv,
     hR.differentiableAt.fderiv_restrictScalars ℝ,
     fderiv_comp _ ofRealCLM.differentiableAt hr.differentiableAt,ContinuousLinearMap.fderiv] at d
   exact DFunLike.congr_fun d v

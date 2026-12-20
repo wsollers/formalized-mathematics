@@ -25,7 +25,7 @@ theorem exercise_4_5_3 (o : IsOpen U) (f : ClosedPath γ a b) (g : ClosedPath η
     ClosedPath α a b ∧ ∀ t : Icc a b, dist (α t) (H (s,t)) < ε
   have approx (s : unitInterval) : ∃ α, approximates s α := by
     let u := fun t => if j : t ∈ Icc a b then H (s,⟨t,j⟩) else 0
-    have i (t : Icc a b) : u t = H (s,t) := by simp [u,t.property]
+    have i (t : Icc a b) : u t = H (s,t) := by simp only [u,dif_pos t.property]
     have c : ContinuousOn u (Icc a b) := by
       rw [continuousOn_iff_continuous_restrict]
       exact (H.continuous.comp (show Continuous (fun t : Icc a b => (s,t)) by fun_prop)).congr

@@ -238,7 +238,7 @@ lemma meromorphic_of_quotients (o : IsOpen U) (s : P ⊆ U) (b : (U \ P).Nonempt
   have m : u a ≠ 0 := r.resolve_right (not_not.mpr z)
   have t : Tendsto (fun w => v w / u w) (𝓝[≠] a) (𝓝[≠] 0) := by
     refine tendsto_nhdsWithin_iff.mpr ⟨?_,?_⟩
-    · simpa [z] using ((d.div c m).continuousAt.continuousWithinAt (s := {a}ᶜ)).tendsto
+    · simpa [z,Pi.div_def] using! ((d.div c m).continuousAt.continuousWithinAt (s := {a}ᶜ)).tendsto
     filter_upwards [n,(c.continuousAt.eventually_ne m).filter_mono nhdsWithin_le_nhds]
       with w hw h using div_ne_zero hw h
   apply (tendsto_inv₀_nhdsNE_zero.comp t).congr'

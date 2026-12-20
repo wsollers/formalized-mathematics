@@ -57,7 +57,7 @@ lemma boundedReciprocal (d : Holomorphic g U) (i : InjOn g U) {r : ℝ}
     (fun z => (r:ℂ)/(g z-q)) ∈ IntoDisc U ∧ InjOn (fun z => (r:ℂ)/(g z-q)) U := by
   have m (z) (hz : z ∈ U) := norm_pos_iff.mp (a.trans (s z hz))
   refine ⟨⟨fun z hz => (differentiableAt_const (r:ℂ)).div ((d z hz).sub_const _) (m z hz),
-    fun z hz => ?_⟩,fun x hx y hy e => i hx hy (sub_left_inj.mp ?_)⟩
+    fun z hz => ?_⟩,fun x hx y hy e => i hx hy (sub_left_inj.mp (show g x-q = g y-q from ?_))⟩
   · change ‖(r:ℂ)/(g z-q)‖ < 1
     rw [norm_div,norm_real,Real.norm_of_nonneg a.le,div_lt_one (a.trans (s z hz))]
     exact s z hz
@@ -69,7 +69,7 @@ theorem p157_l07 (hp : p ∈ U) (h : (interior Uᶜ).Nonempty) :
   obtain ⟨a,w⟩ := h
   obtain ⟨r,t,s⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (mem_interior_iff_mem_nhds.mp w)
   obtain ⟨b,j⟩ := boundedReciprocal (g := id) (U := U) (q := a)
-    (fun _ _ => differentiableAt_id) injOn_id t (fun _ hz =>
+    (fun _ _ => differentiableAt_id) (injOn_id _) t (fun _ hz =>
       lt_of_not_ge fun u => s (mem_closedBall_iff_norm.mpr u) hz)
   exact ⟨_,center hp b j⟩
 abbrev DiscOmissionSuffices := @p157_l07
@@ -77,7 +77,7 @@ abbrev DiscOmissionSuffices := @p157_l07
 theorem p157_l24 (u : PlaneDomain U) (hp : p ∈ U) (v : U ≠ univ) (k : HasRoots U 2) :
     (Candidates U p).Nonempty := by
   obtain ⟨q,n⟩ := nonempty_compl.mpr v
-  obtain ⟨g,d,e⟩ := k (fun z => z-q) (fun _ _ => differentiableAt_id'.sub_const _)
+  obtain ⟨g,d,e⟩ := k (fun z => z-q) (fun _ _ => differentiableAt_fun_id.sub_const _)
     (fun _ hz => sub_ne_zero.mpr (fun e => n (e ▸ hz)))
   obtain ⟨i,_,_,r,a,s⟩ := p157_l11 u.1 hp n d e
   obtain ⟨b,j⟩ := boundedReciprocal d i a s
@@ -119,7 +119,7 @@ theorem p157_l29 (o : IsOpen U) (hp : p ∈ U) (k : HasRoots U 2)
   have L : (1-(‖q‖:ℂ)^2)*deriv f p = 2*g p*(1-(‖g p‖:ℂ)^2)*deriv h p := by
     have E : (fun x => g x ^ 2) =ᶠ[𝓝 p] Shift q ∘ f := (o.eventually_mem hp).mono e
     have B := E.deriv_eq
-    rw [deriv_comp p (b.2.1 _ (m hp)) (d p hp),z,(exercise_3_5_4_i hq).2.2.1,
+    erw [deriv_comp p (b.2.1 _ (m hp)) (d p hp),z,(exercise_3_5_4_i hq).2.2.1,
       ((D p hp).hasDerivAt.pow 2).deriv,l] at B
     simpa [mul_assoc] using B.symm
   refine ⟨g,D,e,r,h,t,rfl,L,?_⟩

@@ -29,8 +29,9 @@ theorem exercise_2_1_3 : Lim (fun i => swing i / (2*idx i)) 0 := by
   apply exercise_2_1_7_a.mpr
   have h : Lim (fun i => reciprocal i / 2) 0 := by simpa using example_2_1_4.div_const 2
   exact h.congr' (Eventually.of_forall fun i => by
+    dsimp only
     rw [abs_div,swingAbs,abs_of_pos (mul_pos (by norm_num) (idxPos i))]
-    unfold reciprocal; ring)
+    unfold reciprocal; rw [div_div, mul_comm])
 abbrev DampedSigns := exercise_2_1_3
 
 theorem exercise_2_1_4 : Lim (fun i => ((2:ℝ) ^ (i+1))⁻¹) 0 := by
@@ -59,7 +60,7 @@ theorem exercise_2_1_7_b : ∃ x : Sequence, conv (fun n => |x n|) ∧ ¬conv x 
 abbrev AbsoluteLimitInsufficient := exercise_2_1_7_b
 
 theorem exercise_2_1_8 : Lim (fun i => 2^(i+1) / (Nat.factorial (i+1) : ℝ)) 0 :=
-  (tendsto_pow_div_factorial_atTop (2:ℝ)).comp (tendsto_add_atTop_nat 1)
+  (FloorSemiring.tendsto_pow_div_factorial_atTop (2:ℝ)).comp (tendsto_add_atTop_nat 1)
 abbrev FactorialDominatesTwo := exercise_2_1_8
 
 theorem idxTop : Tendsto idx atTop atTop :=
@@ -96,7 +97,7 @@ theorem exercise_2_1_10 :
     let u := fun i => (idx i+1)/idx i
     Antitone u ∧ bounded u ∧ Lim u 1 := by
   have e : (fun i => (idx i+1)/idx i) = fun i => reciprocal i + 1 := by
-    ext i; rw [add_div,div_self (idxPos i).ne',add_comm]; rfl
+    ext i; rw [add_div,div_self (idxPos i).ne',add_comm]
   rw [e]
   refine byInf (fun _ _ h => add_le_add (p055_l09.2.1 h) le_rfl)
     (fun i => le_add_of_nonneg_left (one_div_pos.mpr (idxPos i)).le) ?_
@@ -110,7 +111,7 @@ theorem exercise_2_1_11 (m : Antitone x) : (bounded x ↔ conv x) ∧
   ⟨(theorem_2_1_10 (.inr m)).1,(theorem_2_1_10 (.inr m)).2.2 m⟩
 abbrev DecreasingConvergence := @exercise_2_1_11
 abbrev exercise_2_1_12 := @proposition_2_1_13
-abbrev MonotoneBoundApproximants := exercise_2_1_12
+abbrev MonotoneBoundApproximants := @exercise_2_1_12
 
 theorem exercise_2_1_13 (m : monoSeq x) (k : ℕ) (h : Lim x (x k)) :
     ∀ n ≥ k, x n = x k := by
@@ -224,11 +225,11 @@ theorem exercise_2_1_22 (u : conv (x ∘ odds)) (v : conv (x ∘ evens)) (w : co
   obtain ⟨b,hb⟩ := v
   obtain ⟨c,hc⟩ := w
   have e : a = c := tendsto_nhds_unique
-    (ha.comp (show StrictMono (fun i : ℕ => 3*i+1) by intro i j h; omega).tendsto_atTop)
+    (ha.comp (show StrictMono (fun i : ℕ => 3*i+1) by intro i j h; dsimp only; omega).tendsto_atTop)
     (by simpa only [Function.comp_def, odds, thirds, show ∀ i : ℕ, 3*(2*i)+2 = 2*(3*i+1)
       from fun i => by omega] using hc.comp oddsStrict.tendsto_atTop)
   have f : b = c := tendsto_nhds_unique
-    (hb.comp (show StrictMono thirds by unfold thirds; intro i j h; omega).tendsto_atTop)
+    (hb.comp (show StrictMono thirds by intro i j h; unfold thirds; omega).tendsto_atTop)
     (by simpa only [Function.comp_def, evens, thirds, show ∀ i : ℕ, 3*(2*i+1)+2 = 2*(3*i+2)+1
       from fun i => by omega] using hc.comp evensStrict.tendsto_atTop)
   subst a; subst b; exact ⟨c,joinParity ha hb⟩

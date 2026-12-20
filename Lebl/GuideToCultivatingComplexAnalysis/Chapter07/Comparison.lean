@@ -34,7 +34,7 @@ theorem exercise_7_4_1_a : UpperSemicontinuousOn f U ↔
     ∀ a : ℝ, ∃ O : Set ℂ, IsOpen O ∧ U ∩ {z | f z < a} = U ∩ O := by
   rw [upperSemicontinuousOn_iff_preimage_Iio]
   refine ⟨fun h a => h a,fun h b => ?_⟩
-  cases b with
+  cases b using WithBot.recBotCoe with
   | bot => exact ⟨∅,isOpen_empty,by simp⟩
   | coe a => exact h a
 abbrev OpenStrictSublevels := @exercise_7_4_1_a
@@ -43,7 +43,7 @@ theorem exercise_7_4_1_b : UpperSemicontinuousOn f U ↔
     ∀ a : ℝ, ∃ K : Set ℂ, IsClosed K ∧ U ∩ {z | (a : Value) ≤ f z} = U ∩ K := by
   rw [upperSemicontinuousOn_iff_preimage_Ici]
   refine ⟨fun h a => h a,fun h b => ?_⟩
-  cases b with
+  cases b using WithBot.recBotCoe with
   | bot => exact ⟨univ,isClosed_univ,by simp⟩
   | coe a => exact h a
 abbrev ClosedSuperlevels := @exercise_7_4_1_b
@@ -61,19 +61,19 @@ abbrev BothSemicontinuities := @exercise_7_4_3
 def shift (f : ℂ → Value) (u : ℂ → ℝ) (z : ℂ) := f z + ↑(u z)
 
 lemma shiftBound {x : Value} {a b : ℝ} : x + ↑a ≤ (b : Value) ↔ x ≤ ↑(b-a) := by
-  cases x with
+  cases x using WithBot.recBotCoe with
   | bot => simp
   | coe y => simp [← WithBot.coe_add,le_sub_iff_add_le]
 
 lemma uscShift (h : UpperSemicontinuousOn f U) (k : ContinuousOn u U) :
     UpperSemicontinuousOn (shift f u) U := by
   intro z hz b l
-  cases b with
+  cases b using WithBot.recBotCoe with
   | bot => exact False.elim (not_lt_bot l)
   | coe b =>
     obtain ⟨a,ha,la⟩ : ∃ a : ℝ, f z < a ∧ a + u z < b := by
       unfold shift at l
-      cases e : f z with
+      cases e : f z using WithBot.recBotCoe with
       | bot => exact ⟨b-u z-1,WithBot.bot_lt_coe _,by linarith⟩
       | coe y =>
         rw [e,← WithBot.coe_add,WithBot.coe_lt_coe] at l
@@ -82,7 +82,7 @@ lemma uscShift (h : UpperSemicontinuousOn f U) (k : ContinuousOn u U) :
     filter_upwards [h z hz a ha, (k z hz).eventually (gt_mem_nhds
       (show u z < b-a by linarith))] with w hw j
     unfold shift
-    cases e : f w with
+    cases e : f w using WithBot.recBotCoe with
     | bot => simp
     | coe y =>
       rw [e,WithBot.coe_lt_coe] at hw
@@ -110,7 +110,7 @@ lemma majorantExists (a : 0 < r) (k : UpperSemicontinuousOn f (sphere p r)) :
   have n : p+(r:ℂ) ∈ sphere p r := by simp [mem_sphere,dist_eq_norm,abs_of_pos a]
   obtain ⟨z,_,m⟩ := exercise_7_4_2_corrected (isCompact_sphere _ _) ⟨_,n⟩ k
   obtain ⟨M,h⟩ : ∃ M : ℝ, f z ≤ ↑M := by
-    cases f z with
+    cases f z using WithBot.recBotCoe with
     | bot => exact ⟨0,bot_le⟩
     | coe y => exact ⟨y,le_rfl⟩
   exact ⟨_,fun _ => M,continuousOn_const,fun _ hw => (m hw).trans h,rfl⟩
@@ -137,7 +137,7 @@ lemma dip {M : ℝ} (h : UpperSemicontinuousOn f U) (m : ∀ z ∈ U, f z ≤ �
     (s : sphere p r ⊆ U) (a : 0 < r) {w : ℂ} (b : w ∈ sphere p r) (l : f w < ↑M) :
     ∃ g : ℂ → ℝ, Continuous g ∧ (∀ z ∈ sphere p r, f z ≤ ↑(g z)) ∧ circleAverage g p r < M := by
   obtain ⟨c,j,t⟩ : ∃ c : ℝ, f w < ↑c ∧ c < M := by
-    cases e : f w with
+    cases e : f w using WithBot.recBotCoe with
     | bot => exact ⟨M-1,WithBot.bot_lt_coe _,by linarith⟩
     | coe y =>
       rw [e,WithBot.coe_lt_coe] at l
@@ -165,7 +165,7 @@ lemma flatUpper (h : UpperSemicontinuousOn f U) (m : IsMaxOn f U p)
     ∀ w ∈ sphere p r, f w = f p := by
   intro w hw
   refine (m (s hw)).eq_or_lt.resolve_right fun l => ?_
-  cases e : f p with
+  cases e : f p using WithBot.recBotCoe with
   | bot => rw [e] at l; exact not_lt_bot l
   | coe M =>
     obtain ⟨g,c,t,j⟩ := dip h (fun z hz => (m hz).trans_eq e) s a hw (l.trans_eq e)
@@ -180,7 +180,7 @@ lemma shiftMean (a : 0 < r) (h : f p ≤ UpperMean f p r) (d : Harmonic u (close
   simp only [shift,shiftBound] at l ⊢
   have j := averageDominates h (e.sub c) l
   have t : circleAverage u p r = u p :=
-    (d.mono (show closedBall p |r| ⊆ closedBall p r by rw [abs_of_pos a])).circleAverage_eq
+    HarmonicOnNhd.circleAverage_eq (d.mono (show closedBall p |r| ⊆ closedBall p r by rw [abs_of_pos a]))
   rwa [Real.circleAverage_sub (e.circleIntegrable a.le) (c.circleIntegrable a.le),t] at j
 
 lemma boundedComparison (o : IsOpen U) (b : IsBounded U) (k : UpperSemicontinuousOn f (closure U))
@@ -191,8 +191,8 @@ lemma boundedComparison (o : IsOpen U) (b : IsBounded U) (k : UpperSemicontinuou
   have h := uscShift k c.neg
   obtain ⟨x,hx,v⟩ := exercise_7_4_2_corrected b.isCompact_closure ⟨z,hz⟩ h
   have t := h.isCompact_inter_preimage_Ici b.isCompact_closure (F x)
-  obtain ⟨q,⟨hq,e⟩,y⟩ := t.exists_isMaxOn ⟨x,hx,le_rfl⟩ Complex.continuous_re.continuousOn
-  have j : IsMaxOn F (closure U) q := fun _ hw => (v hw).trans e
+  obtain ⟨q,⟨hq,e⟩,y⟩ := t.exists_isMaxOn ⟨x,hx,show F x ≤ F x from le_rfl⟩ Complex.continuous_re.continuousOn
+  have j : IsMaxOn F (closure U) q := fun w hw => (show F w ≤ F x from v hw).trans (show F x ≤ F q from e)
   by_cases P : q ∈ U
   · obtain ⟨R,a,s,L⟩ := m q P
     let r := R/2
@@ -205,8 +205,9 @@ lemma boundedComparison (o : IsOpen U) (b : IsBounded U) (k : UpperSemicontinuou
     have := y (show q+(r:ℂ) ∈ closure U ∩ F ⁻¹' Ici (F x) from ⟨W w,le_trans e X.ge⟩)
     simp at this; linarith
   have Q : F q ≤ ↑(0:ℝ) := by
-    simpa [F,shift,shiftBound] using l q ⟨hq,fun i => P (interior_subset i)⟩
-  simpa [F,shift,shiftBound] using (j hz).trans Q
+    apply (shiftBound (x := f q) (a := -u q) (b := 0)).mpr
+    simpa using l q ⟨hq,fun i => P (interior_subset i)⟩
+  simpa using (shiftBound (x := f z) (a := -u z) (b := 0)).mp ((j hz).trans Q)
 
 theorem theorem_7_4_3 (o : IsOpen U) (k : UpperSemicontinuousOn f U) :
     Subharmonic f U ↔ smallSubmean f U := by
@@ -247,7 +248,7 @@ theorem theorem_7_4_5 (o : IsOpen U) (c : IsPreconnected U) (h : Subharmonic f U
     (hp : p ∈ U) (m : IsMaxOn f U p) : ∀ z ∈ U, f z = f p := by
   intro z hz
   have e (x) (hx : x ∈ U) : ∀ᶠ y in 𝓝[U] x, f y = f p ↔ f x = f p := by
-    rcases (m hx).eq_or_lt with j | j
+    rcases (show f x ≤ f p from m hx).eq_or_lt with j | j
     · obtain ⟨R,a,s,l⟩ := smallUpper o h x hx
       filter_upwards [(eventually_mem_set.mpr (ball_mem_nhds x a)).filter_mono
         nhdsWithin_le_nhds] with y hy

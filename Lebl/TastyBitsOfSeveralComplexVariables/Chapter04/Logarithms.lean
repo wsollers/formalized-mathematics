@@ -22,8 +22,10 @@ lemma continuous_log_holo (o : IsOpen U) (c : ContinuousOn v U)
       (show -π < (v x - v x).im by simp [Real.pi_pos])
       (show (v x - v x).im < π by simp [Real.pi_pos]))] with y hy
     rw [← exp_sub,log_exp hy.1 hy.2.le,sub_add_cancel]
-  exact ((((d.differentiableAt a).div_const _).clog
-    (by simp [div_self (exp_ne_zero _)])).add_const _ |>.congr_of_eventuallyEq e).differentiableWithinAt
+  have q := (d.differentiableAt a).mul_const (exp (v x))⁻¹
+  have l := q.clog (by simp [exp_ne_zero])
+  simp only [div_eq_mul_inv] at e
+  exact ((l.add_const (v x)).congr_of_eventuallyEq e).differentiableWithinAt
 
 lemma branch_at (o : IsOpen U) (c : ContinuousOn v U) (ne : ∀ x ∈ U, v x ≠ 0)
     (x : U) : ∃ W, IsOpen W ∧ x.val ∈ W ∧ W ⊆ U ∧
@@ -34,8 +36,9 @@ lemma branch_at (o : IsOpen U) (c : ContinuousOn v U) (ne : ∀ x ∈ U, v x ≠
   refine ⟨W,(c.div_const _).isOpen_inter_preimage o isOpen_slitPlane,
     ⟨x.property,by simp [div_self p]⟩,inter_subset_left,fun y => log (v y / v x) + log (v x),
     fun y hy => ?_,fun y hy => ?_⟩
-  · exact ((continuousAt_clog (t y hy)).comp_continuousWithinAt
-      (((c.mono inter_subset_left) y hy).div_const _)).add continuousWithinAt_const
+  · exact ((continuousAt_clog (t y hy)).comp_continuousWithinAt (f := fun a => v a / v x) (x := y)
+      (((c.mono inter_subset_left) y hy).div_const (v x))).add continuousWithinAt_const
+  dsimp only
   rw [exp_add,exp_log (div_ne_zero (ne _ hy.1) p),exp_log p,div_mul_cancel₀ _ p]
 
 theorem p155_l25 (o : IsOpen U) (b : Subsingleton (Dolbeault o 0 1))
@@ -53,7 +56,12 @@ theorem p155_l25 (o : IsOpen U) (b : Subsingleton (Dolbeault o 0 1))
   have t (i j : J) : EqOn (fun x => exp (m i j x)) (h i.1 j.1) (W i ∩ W j) := by
     intro x hx
     unfold m
-    rw [exp_sub,eg i hx.1,eg j hx.2,u i.1 j.1 ⟨sub i hx.1,sub j hx.2⟩]
+    dsimp only
+    have a := eg i hx.1
+    have b := eg j hx.2
+    dsimp only at a b
+    rw [exp_sub,a,b]
+    exact u i.1 j.1 ⟨sub i hx.1,sub j hx.2⟩
   have a : definition_4_6_1 C m := by
     refine ⟨fun i j => continuous_log_holo ((w i).inter (w j))
       (((cg i).mono inter_subset_left).sub ((cg j).mono inter_subset_right)) ?_,p152_l03 C g⟩
@@ -64,7 +72,10 @@ theorem p155_l25 (o : IsOpen U) (b : Subsingleton (Dolbeault o 0 1))
     intro z hz
     have q := e ⟨i,x⟩ ⟨i,y⟩ hz
     have s := sub ⟨i,x⟩ hz.1
-    rw [← u i i ⟨s,s⟩,div_self (ne i z s)] at q
+    dsimp only at q
+    rw [← u i i ⟨s,s⟩] at q
+    dsimp only at q
+    rw [div_self (ne i z s)] at q
     exact (div_eq_one_iff_eq (nz _ z hz.2)).mp q
   choose F l using fun i => glue (fun x : A.W i => W ⟨i,x⟩) (fun x => f ⟨i,x⟩) (same i)
   have eq (i) (x) (hx : x ∈ A.W i) : F i x = f ⟨i,x,hx⟩ x := l i ⟨x,hx⟩ (point _)
@@ -72,6 +83,7 @@ theorem p155_l25 (o : IsOpen U) (b : Subsingleton (Dolbeault o 0 1))
     fun i j x hx => ?_⟩
   · let k : J := ⟨i,x,hx⟩
     exact (((r k).congr (l i k.2)).differentiableAt ((w k).mem_nhds (point k))).differentiableWithinAt
+  dsimp only
   rw [eq i x hx.1,eq j x hx.2]
   exact e _ _ ⟨point _,point _⟩
 abbrev ContinuousSplittingToHolomorphic := @p155_l25
@@ -93,7 +105,7 @@ theorem p155_l27 (d : definition_4_6_7 A h) :
   have branch (i j : U) : ∃ v : Space n → ℂ, DifferentiableOn ℂ v (B.W i ∩ B.W j) ∧
       EqOn (fun z => exp (v z)) (h (p i) (p j)) (B.W i ∩ B.W j) := by
     rcases (B.W i ∩ B.W j).eq_empty_or_nonempty with e|m
-    · exact ⟨fun _ => 0,differentiableOn_const,fun x hx => (Set.notMem_empty x (e ▸ hx)).elim⟩
+    · exact ⟨fun _ => 0,(differentiableOn_const _),fun x hx => (Set.notMem_empty x (e ▸ hx)).elim⟩
     haveI := ((cv i).inter (cv j)).contractibleSpace m
     have sc : IsSimplyConnected (B.W i ∩ B.W j) := by
       unfold IsSimplyConnected
@@ -119,14 +131,16 @@ theorem p155_l27 (d : definition_4_6_7 A h) :
   · rw [show g i j = v i j by simp [g,a]]
     exact ⟨dv i j,e i j⟩
   · simp only [g,if_neg (lt_irrefl i),neg_zero]
-    refine ⟨differentiableOn_const,fun x hx => ?_⟩
+    refine ⟨(differentiableOn_const _),fun x hx => ?_⟩
     have m := sub i hx.1
     have t := d.2.2 _ _ _ x m m m
     rw [(d.2.1 _ _ x m m).2,one_mul] at t
     exact exp_zero.trans t.symm
   rw [skew i j,show g j i = v j i by simp [g,a]]
   refine ⟨((dv j i).mono (fun _ h => ⟨h.2,h.1⟩)).neg,fun x hx => ?_⟩
-  rw [Pi.neg_apply,exp_neg,e j i ⟨hx.2,hx.1⟩]
+  have ev := e j i ⟨hx.2,hx.1⟩
+  dsimp only at ev ⊢
+  rw [Pi.neg_apply,exp_neg,ev]
   have u := sub i hx.1
   have w := sub j hx.2
   apply mul_right_cancel₀ (d.2.1 _ _ x w u).1
@@ -149,9 +163,12 @@ theorem exercise_4_6_5_corrected (o : IsOpen U) (b : Subsingleton (Dolbeault o 0
     have q : EqOn (fun z => v i z / v j z) (h i j) (D \ M) := by
       intro z hz
       have m := p i j hz.1
-      rw [fac i hz.1.1,fac j hz.1.2,mul_assoc] at m
+      dsimp only at m
+      rw [fac i hz.1.1,fac j hz.1.2] at m
+      dsimp only at m
+      rw [mul_assoc] at m
       have s : g z ≠ 0 := fun e => hz.2 ((a i).2.1 z hz.1.1 |>.mp
-        (by rw [fac i hz.1.1,e,zero_mul]))
+        (by rw [fac i hz.1.1]; simp [e]))
       exact (div_eq_iff (ne j z hz.1.2)).mpr ((mul_left_cancel₀ s m).trans (mul_comm _ _))
     intro z hz
     haveI : (𝓝[D \ M] z).NeBot := mem_closure_iff_nhdsWithin_neBot.mp

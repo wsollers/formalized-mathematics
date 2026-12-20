@@ -23,13 +23,13 @@ theorem example_6_4_5 (z : E 3) :
     intro i j; have r := ray x (axis j)
     change HasDerivAt (fun t : ℝ => minorPair (x+t • axis j) i) _ 0
     fin_cases i
-    · convert ((((r 0).pow 2).const_mul 3).add (((r 0).const_mul 2).mul (r 1))).add
+    · convert! ((((r 0).pow 2).const_mul 3).add (((r 0).const_mul 2).mul (r 1))).add
         ((r 2).pow 2) using 1 <;>
-        fin_cases j <;> norm_num [axis,EuclideanSpace.single_apply] <;> ring
-    · convert ((((r 0).pow 2).const_mul 4).add (((r 0).const_mul 2).mul ((r 1).pow 2))).add
+        fin_cases j <;> norm_num [Fin.ext_iff,Matrix.cons_val_two,Pi.add_def,Pi.pow_def,Pi.sub_def,Pi.div_def,Pi.mul_def,minorPair,axis,EuclideanSpace.single_apply] <;> ring!
+    · convert! ((((r 0).pow 2).const_mul 4).add (((r 0).const_mul 2).mul ((r 1).pow 2))).add
         ((r 2).pow 3) using 1 <;>
-        fin_cases j <;> norm_num [axis,EuclideanSpace.single_apply] <;> ring
-  exact ⟨d z,by norm_num [d,twoCols,det_fin_two]⟩
+        fin_cases j <;> norm_num [Fin.ext_iff,Matrix.cons_val_two,Pi.add_def,Pi.pow_def,Pi.sub_def,Pi.div_def,Pi.mul_def,minorPair,axis,EuclideanSpace.single_apply] <;> ring!
+  exact ⟨d z,by norm_num [Fin.ext_iff,Matrix.cons_val_two,Pi.add_def,Pi.pow_def,Pi.sub_def,Pi.div_def,Pi.mul_def,minorPair,d,twoCols,det_fin_two]⟩
 
 def heightParameter (p : E 1 × E 2) : E 2 :=
   !₂[6*p.2 0+6*p.2 1+4*p.1 0^3-44,8*p.1 0-p.2 0^2-p.2 1^2-14]
@@ -37,21 +37,21 @@ def heightParameter (p : E 1 × E 2) : E 2 :=
 theorem example_6_4_8 :
     graphFit (fun p : E 1 × E 2 =>
       !₂[6*p.1 0+6*p.2 0+4*p.2 1^3-44,8*p.2 1-p.1 0^2-p.2 0^2-14])
-      !₂[1] !₂[1,2] !![-1;0] ∧
+      (!₂[1] : E 1) !₂[1,2] !![-1;0] ∧
     (!![6,48;-2,8] : Mat 2 2).det = 144 ∧
     (DU heightParameter (!₂[2],!₂[1,1])).det = 0 := by
-  have h : rates heightParameter !₂[2] !₂[1,1] !![48;8] !![6,6;-2,-2] := by
+  have h : rates heightParameter (!₂[2] : E 1) !₂[1,1] !![48;8] !![6,6;-2,-2] := by
     intro a b i
-    have d := ray !₂[2] a 0; have e := ray !₂[1,1] b
+    have d := ray (!₂[2] : E 1) a 0; have e := ray !₂[1,1] b
     fin_cases i
-    · convert ((((e 0).const_mul 6).add ((e 1).const_mul 6)).add
+    · convert! ((((e 0).const_mul 6).add ((e 1).const_mul 6)).add
         ((d.pow 3).const_mul 4)).sub_const 44 using 1 <;>
-        norm_num [heightParameter,theorem_6_1_7_a,Fin.sum_univ_succ] <;> ring
-    · convert (((d.const_mul 8).sub ((e 0).pow 2)).sub ((e 1).pow 2)).sub_const 14 using 1 <;>
-        norm_num [heightParameter,theorem_6_1_7_a,Fin.sum_univ_succ] <;> ring
+        norm_num [Fin.ext_iff,Matrix.cons_val_two,Pi.add_def,Pi.pow_def,Pi.sub_def,Pi.div_def,Pi.mul_def,minorPair,heightParameter,theorem_6_1_7_a,Fin.sum_univ_succ] <;> ring!
+    · convert! (((d.const_mul 8).sub ((e 0).pow 2)).sub ((e 1).pow 2)).sub_const 14 using 1 <;>
+        norm_num [Fin.ext_iff,Matrix.cons_val_two,Pi.add_def,Pi.pow_def,Pi.sub_def,Pi.div_def,Pi.mul_def,minorPair,heightParameter,theorem_6_1_7_a,Fin.sum_univ_succ] <;> ring!
   refine ⟨?_,by norm_num [det_fin_two],by rw [(blocks h).2]; norm_num [det_fin_two]⟩
-  convert example_6_4_7 using 1
-  funext p; ext i; fin_cases i <;> simp [heightOverY] <;> ring
+  convert! example_6_4_7 using 1
+  funext p; ext i; fin_cases i <;> simp [heightOverY] <;> ring!
 
 def twin (p : E 2 × E 2) : E 2 :=
   !₂[p.1 0-p.2 0^2-p.2 1^2+9,p.1 1-p.2 0^2+p.2 1^2-10]
@@ -64,16 +64,16 @@ theorem example_6_4_9 (x u : E 2) (z : twin (x,u) = 0) (h : u 0*u 1 ≠ 0) :
     intro a b i
     have d := ray x a; have e := ray u b
     fin_cases i
-    · convert (((d 0).sub ((e 0).pow 2)).sub ((e 1).pow 2)).add_const 9 using 1 <;>
-        norm_num [twin,act_one,theorem_6_1_7_a,Fin.sum_univ_two,one_apply] <;> ring
-    · convert (((d 1).sub ((e 0).pow 2)).add ((e 1).pow 2)).sub_const 10 using 1 <;>
-        norm_num [twin,act_one,theorem_6_1_7_a,Fin.sum_univ_two,one_apply] <;> ring
+    · convert! (((d 0).sub ((e 0).pow 2)).sub ((e 1).pow 2)).add_const 9 using 1 <;>
+        norm_num [Fin.ext_iff,Matrix.cons_val_two,Pi.add_def,Pi.pow_def,Pi.sub_def,Pi.div_def,Pi.mul_def,minorPair,twin,act_one,theorem_6_1_7_a,Fin.sum_univ_two,one_apply] <;> ring!
+    · convert! (((d 1).sub ((e 0).pow 2)).add ((e 1).pow 2)).sub_const 10 using 1 <;>
+        norm_num [Fin.ext_iff,Matrix.cons_val_two,Pi.add_def,Pi.pow_def,Pi.sub_def,Pi.div_def,Pi.mul_def,minorPair,twin,act_one,theorem_6_1_7_a,Fin.sum_univ_two,one_apply] <;> ring!
   have a := left_ne_zero_of_mul h; have b := right_ne_zero_of_mul h
   refine ⟨by rw [(blocks r).2]; simp [det_fin_two]; ring,graphFit_of ?_ z r ?_ ?_⟩
   · rw [contDiffAt_piLp]; intro i; fin_cases i <;> simp [twin] <;> fun_prop
-  · simp [det_fin_two]; convert mul_ne_zero (show (-8:ℝ) ≠ 0 by norm_num) h using 1; ring
+  · simp [det_fin_two]; convert! mul_ne_zero (show (-8:ℝ) ≠ 0 by norm_num) h using 1; ring
   · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [twinD,mul_apply,Fin.sum_univ_two,one_apply] <;> field_simp <;> ring
+      simp [twinD,mul_apply,Fin.sum_univ_two,one_apply] <;> field_simp <;> ring!
 
 theorem p440_l99 {g : E 2 → E 2} {x : E 2} (c : ContinuousAt g x)
     (h : g x 0*g x 1 ≠ 0) (e : ∀ᶠ y in 𝓝 x, twin (y,g y) = 0)
@@ -89,26 +89,28 @@ theorem p440_l107_corrected {g : E 2 → E 2} {x : E 2} (c : ContDiffAt ℝ 1 g 
   have a := left_ne_zero_of_mul h; have b := right_ne_zero_of_mul h
   have s : ∀ᶠ y in 𝓝 x, D g y = twinD (g y) := by
     have d : ContinuousAt (fun y => g y 0*g y 1) x :=
-      ((Lebl.BasicAnalysis2.Chapter08.coord 0).continuousAt.comp c.continuousAt).mul
-        ((Lebl.BasicAnalysis2.Chapter08.coord 1).continuousAt.comp c.continuousAt)
+      ((Lebl.BasicAnalysis2.Chapter08.coord 0).continuous.continuousAt.comp c.continuousAt).mul
+        ((Lebl.BasicAnalysis2.Chapter08.coord 1).continuous.continuousAt.comp c.continuousAt)
     filter_upwards [c.eventually (by simp),d.eventually_ne h,e.eventually_nhds] with y m r u
     exact valueOfDerivative (((example_6_4_9 y _ u.self_of_nhds r).2).unique m.continuousAt rfl u)
   have w := s.self_of_nhds
   constructor
   · intro k
+    change lineDeriv ℝ (fun y => D g y 0 0) x (axis k) = _
     apply HasLineDerivAt.lineDeriv
     have z := (hasDerivAt_const (0:ℝ) (1:ℝ)).div
       ((slope (c.differentiableAt one_ne_zero) 0 k).const_mul 4) (by simpa using a)
     have l : HasLineDerivAt ℝ (fun y => 1/(4*g y 0)) (-1/(16*g x 0^3)) x (axis k) := by
-      unfold HasLineDerivAt; convert z using 1 <;> fin_cases k <;>
-        simp [w,twinD] <;> field_simp <;> ring
-    exact l.congr_of_eventuallyEq (s.mono fun y t => by rw [t]; rfl)
-  · apply HasLineDerivAt.lineDeriv
+      unfold HasLineDerivAt; convert! z using 1 <;> fin_cases k <;>
+        simp [w,twinD] <;> field_simp <;> ring!
+    exact l.congr_of_eventuallyEq (s.mono fun y t => by dsimp only; rw [t]; rfl)
+  · change lineDeriv ℝ (fun y => D g y 1 1) x (axis 0) = _
+    apply HasLineDerivAt.lineDeriv
     have z := (hasDerivAt_const (0:ℝ) (-1:ℝ)).div
       ((slope (c.differentiableAt one_ne_zero) 1 0).const_mul 4) (by simpa using b)
     have l : HasLineDerivAt ℝ (fun y => -1/(4*g y 1)) (1/(16*g x 1^3)) x (axis 0) := by
-      unfold HasLineDerivAt; convert z using 1 <;> simp [w,twinD] <;> field_simp <;> ring
-    exact l.congr_of_eventuallyEq (s.mono fun y t => by rw [t]; rfl)
+      unfold HasLineDerivAt; convert! z using 1 <;> simp [w,twinD] <;> field_simp <;> ring!
+    exact l.congr_of_eventuallyEq (s.mono fun y t => by dsimp only; rw [t]; rfl)
 
 theorem p440_l107_counterexample :
     ∃ g : E 2 → E 2,

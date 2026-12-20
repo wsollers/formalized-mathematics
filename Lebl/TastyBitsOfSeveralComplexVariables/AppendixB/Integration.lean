@@ -77,7 +77,7 @@ variable (A B : Contour)
 
 def index (z : ℂ) := period⁻¹ * A.J (fun w => (w-z)⁻¹)
 
-lemma zero : A.J (fun _ => 0) = 0 := by simpa using A.scale 0 (fun _ => 0)
+lemma zero : A.J (fun _ => 0) = 0 := by simpa using! A.scale 0 (fun _ => 0)
 
 lemma congr {f g} (c : ContinuousOn f A.K) (e : EqOn f g A.K) : A.J f = A.J g := by
   obtain ⟨L,_,b⟩ := A.estimate
@@ -87,7 +87,7 @@ lemma congr {f g} (c : ContinuousOn f A.K) (e : EqOn f g A.K) : A.J f = A.J g :=
 lemma add {f g} (c : ContinuousOn f A.K) (d : ContinuousOn g A.K) :
     A.J (fun w => f w + g w) = A.J f + A.J g := by
   simpa [sub_neg_eq_add] using (A.sub c d.neg).trans
-    (congrArg (A.J f - ·) (show A.J (-g) = -A.J g by simpa using A.scale (-1) g))
+    (congrArg (A.J f - ·) (show A.J (-g) = -A.J g by simpa using! A.scale (-1) g))
 
 lemma sum {ι : Type*} (S : Finset ι) (f : ι → ℂ → ℂ) (c : ∀ i ∈ S, ContinuousOn (f i) A.K) :
     A.J (fun w => ∑ i ∈ S, f i w) = ∑ i ∈ S, A.J (f i) := by
@@ -133,7 +133,7 @@ def ofCycle (Γ : Cycle) : Contour where
     intro f g d e
     rw [← Finset.sum_sub_distrib]
     exact Finset.sum_congr rfl fun j _ => (loop _ (Γ.closed j)).sub
-      (d.mono (subset_iUnion _ j)) (e.mono (subset_iUnion _ j))
+      (d.mono (fun _ h => mem_iUnion.mpr ⟨j,h⟩)) (e.mono (fun _ h => mem_iUnion.mpr ⟨j,h⟩))
   scale := by
     intro c f
     rw [Finset.mul_sum]
@@ -148,7 +148,7 @@ def ofCycle (Γ : Cycle) : Contour where
   exactForm := by
     intro F f d e
     exact Finset.sum_eq_zero fun j _ => (loop _ (Γ.closed j)).exactForm F f
-      (d.mono (subset_iUnion _ j)) (fun w hw => e w (mem_iUnion.mpr ⟨j,hw⟩))
+      (d.mono (fun _ h => mem_iUnion.mpr ⟨j,h⟩)) (fun w hw => e w (mem_iUnion.mpr ⟨j,hw⟩))
 
 lemma index_cycle (Γ : Cycle) (z : ℂ) : (ofCycle Γ).index z = CycleIndex Γ z := by
   simp only [index, ofCycle, CycleIndex, p205_l39, Winding, p205_l28, Finset.mul_sum]
@@ -170,7 +170,7 @@ lemma ring_trace : (ringPath a hr).K = sphere a r := by
   change circleMap a r '' Icc 0 (2*π) = sphere a r
   apply Subset.antisymm
   · rintro _ ⟨t,_,rfl⟩; exact circleMap_mem_sphere _ hr.le _
-  rw [← show circleMap a r '' Ioc 0 (2*π) = sphere a r by rw [image_circleMap_Ioc,abs_of_pos hr]]
+  rw [← show circleMap a r '' Ioc 0 (2*π) = sphere a r by rw [image_circleMap_Ioc,abs_of_pos hr] ]
   exact image_mono Ioc_subset_Icc_self
 
 lemma ring_integral (f : ℂ → ℂ) : (ringPath a hr).J f = ∮ w in C(a,r), f w := by

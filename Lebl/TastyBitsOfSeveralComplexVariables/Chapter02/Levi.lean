@@ -39,6 +39,7 @@ theorem p063_l51 (u v : E) :
     have w : x-y = a-b := e.trans hb.symm
     have xx : x = a := by
       apply smul_right_injective E (show (2 : ℝ) ≠ 0 by norm_num)
+      dsimp only
       rw [two_smul,two_smul,show x+x = (x+y)+(x-y) by abel,t,w]; abel
     exact Prod.ext xx (add_left_cancel (xx ▸ t))
 abbrev TypeSplitting := @p063_l51
@@ -190,9 +191,10 @@ theorem exercise_2_3_4 (h : ContDiffAt ℝ 2 r p) :
     (∀ x y, conj (p066_l90 r p x y) = p066_l90 r p y x) := by
   have s : ∀ a b, p058_l58 r p a b = p058_l58 r p b a := h.isSymmSndFDerivAt (by simp)
   have e (x y : E × E) : conj (p067_l08 r p x y) = p067_l08 r p y x := by
-    simp only [p067_l08,s x.1 y.1,s x.2 y.2,s x.1 y.2,s x.2 y.1,
-      map_add,map_mul,conj_I,conj_ofReal,ofReal_sub,ofReal_add]; ring
-  exact ⟨e,by intro x y; simp [p066_l90,e]⟩
+    dsimp only [p067_l08]
+    rw [s x.1 y.1,s x.2 y.2,s x.1 y.2,s x.2 y.1]
+    simp; ring
+  exact ⟨e,by intro x y; simp [p066_l90,e,show (4:ℂ) = 1+1+1+1 by norm_num]⟩
 abbrev HessianHermitian := @exercise_2_3_4
 
 theorem exercise_2_3_6 (r : E → ℝ) (p x y : E) (s t : Bool) :
@@ -204,7 +206,7 @@ abbrev HessianChangeOfBasis := @exercise_2_3_6
 theorem p068_l03 (r : E → ℝ) (p v : E) :
     (p066_l90 r p v v).re =
       (p058_l58 r p v v + p058_l58 r p (I • v) (I • v)) / 4 := by
-  simp [p066_l90,p067_l08,p063_l03,Complex.div_re]; ring
+  simp [p066_l90,p067_l08,p063_l03,Complex.div_re] <;> ring
 abbrev DirectionalQuarterTrace := @p068_l03
 
 theorem exercise_2_3_5 (a b : ℝ) :
@@ -254,7 +256,7 @@ abbrev ConvexImpliesLevi := @exercise_2_3_9
 theorem exercise_2_3_10 [FiniteDimensional ℝ E] (h : definition_2_3_5 true U p) :
     ∀ᶠ x in 𝓝 p, x ∈ frontier U → definition_2_3_5 true U x := by
   obtain ⟨sm,r,⟨⟨_,V,hV,o,d,t⟩,sg⟩,hc⟩ := h
-  have dc : ContDiffAt ℝ 1 (fderiv ℝ r) p := (d.contDiffAt hV).fderiv_right (by simp)
+  have dc : ContDiffAt ℝ 1 (fderiv ℝ r) p := (d.contDiffAt hV).fderiv_right (WithTop.coe_le_coe.mpr le_top)
   let Q (x v : E) := p058_l58 r x v v + p058_l58 r x (I • v) (I • v)
   have near : ∀ᶠ x in 𝓝 p, ∀ v ∈ Metric.sphere (0 : E) 1,
       v ∈ p064_l110 r x → 0 < Q x v := by
@@ -266,7 +268,7 @@ theorem exercise_2_3_10 [FiniteDimensional ℝ E] (h : definition_2_3_5 true U p
     by_cases av : fderiv ℝ r p v = 0
     · by_cases bv : fderiv ℝ r p (I • v) = 0
       · have a : 0 < (p066_l90 r p v v).re :=
-          hc ⟨v,av,bv⟩ (by intro e; simp [e,Metric.mem_sphere] at hv)
+          hc ⟨v,av,bv⟩ (by intro e; change v = 0 at e; simp [e,Metric.mem_sphere] at hv)
         rw [p068_l03] at a
         have b : 0 < Q p v := by unfold Q; linarith
         have cd : ContinuousAt (fun z : E × E => p058_l58 r z.1) (p,v) :=
@@ -300,6 +302,7 @@ abbrev StrongLeviOpen := @exercise_2_3_10
 theorem p067_l03 {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] :
     p066_l69 true (Metric.ball (0 : G) 1) ∧
     ∀ p v : G, (p066_l90 radial p v v).re = ‖v‖^2 := by
+  letI : InnerProductSpace ℝ G := InnerProductSpace.complexToReal
   refine ⟨exercise_2_3_9 (example_2_2_8 G),fun p v => ?_⟩
   simp only [p068_l03,radial_hess,real_inner_self_eq_norm_sq,norm_smul,norm_I,one_mul]
   ring
@@ -307,7 +310,7 @@ abbrev BallLeviIdentity := @p067_l03
 
 def p077_l33 (U : Set E) (p : E) :=
   ∃ W ∈ 𝓝 p, IsOpen W ∧ ∃ f : E → ℂ, DifferentiableOn ℂ f W ∧
-    f p = 1 ∧ ∀ z ∈ W ∩ closure U \ {p}, ‖f z‖ < 1
+    f p = 1 ∧ ∀ z ∈ ((W ∩ closure U) ∩ {p}ᶜ), ‖f z‖ < 1
 abbrev LocalPeak := @p077_l33
 
 def p077_l44 (M : Set E) :=
@@ -320,7 +323,8 @@ theorem p077_l45 (r : E → ℝ) (p : E) :
   have m (v) : v ∈ p064_l110 (fun x => -r x) p ↔ v ∈ p064_l110 r p := by
     simp [p064_l110,fderiv_fun_neg]
   have e (v) : (p066_l90 (fun x => -r x) p v v).re = -(p066_l90 r p v v).re := by
-    simp only [p068_l03,p058_l58,fderiv_fun_neg,ContinuousLinearMap.neg_apply]; ring
+    have eq : fderiv ℝ (fun x => -r x) = -fderiv ℝ r := funext fun _ => fderiv_fun_neg
+    simp only [p068_l03,p058_l58,eq,fderiv_neg,ContinuousLinearMap.neg_apply]; ring
   constructor
   · intro h
     refine ⟨fun v _ => (h v).ge,fun v _ => ?_⟩
@@ -361,7 +365,7 @@ theorem exercise_2_3_24_counterexample :
       rw [← Complex.coe_smul,← Complex.coe_smul,← mul_smul,← add_smul,re_add_im,
         smul_eq_mul,div_mul_cancel₀ _ ne]
     conv_lhs => rw [eq]
-    simp [a,b]
+    rw [map_add,map_smul,map_smul,a,b]; simp
   subst v
   simp [p066_l71,p068_l03]
 abbrev FlatCircleBoundary := exercise_2_3_24_counterexample

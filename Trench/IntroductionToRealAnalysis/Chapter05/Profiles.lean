@@ -30,7 +30,7 @@ private theorem box {n : ℕ} (J : Set (Fin n)) {r : ℝ} (p : 0 < r) :
   refine ⟨o,Subset.antisymm (closure_minimal a c) ?_,Subset.antisymm ?_ (interior_maximal a o)⟩
   · intro x hx
     have t : Tendsto (fun t : ℝ => t • x) (𝓝[<] 1) (𝓝 x) := by
-      simpa using (tendsto_nhdsWithin_of_tendsto_nhds
+      simpa [Pi.smul_def] using! (tendsto_nhdsWithin_of_tendsto_nhds
         (continuous_id.smul (continuous_const (y := x)) |>.tendsto (1:ℝ)) (s := Iio 1))
     apply mem_closure_of_tendsto t
     filter_upwards [self_mem_nhdsWithin,nhdsWithin_le_nhds (lt_mem_nhds zero_lt_one)] with t ht h
@@ -42,10 +42,10 @@ private theorem box {n : ℕ} (J : Set (Fin n)) {r : ℝ} (p : 0 < r) :
     refine lt_of_le_of_ne m ?_
     intro e
     have t : Tendsto (fun t : ℝ => t • x) (𝓝[>] 1) (𝓝 x) := by
-      simpa using ((continuous_id.smul (continuous_const (y := x))).tendsto (1:ℝ)).mono_left
+      simpa [Pi.smul_def] using! ((continuous_id.smul (continuous_const (y := x))).tendsto (1:ℝ)).mono_left
         (nhdsWithin_le_nhds (s := Ioi 1))
-    obtain ⟨s,hs,hk⟩ := (self_mem_nhdsWithin.inter
-      (t (mem_interior_iff_mem_nhds.mp hx))).nonempty
+    obtain ⟨s,hs,hk⟩ := Filter.nonempty_of_mem (inter_mem self_mem_nhdsWithin
+      (t (mem_interior_iff_mem_nhds.mp hx)))
     have g : |s*x i| ≤ r := hk i hi
     rw [abs_mul,abs_of_pos (zero_lt_one.trans hs),e] at g
     exact (lt_mul_of_one_lt_left p hs).not_ge g
@@ -78,8 +78,8 @@ theorem example_5_1_6 :
       by_cases z : x = 0
       · exact z.symm ▸ d
       exact mem_nhdsWithin_of_mem_nhds (mem_interior_iff_mem_nhds.mp (e.symm ▸ ⟨hx,z⟩))
-    exact ((inter_mem (inter_mem (mem_nhdsWithin_of_mem_nhds hv) h) self_mem_nhdsWithin :
-      V ∩ puncturedSquare ∩ {x}ᶜ ∈ 𝓝[≠] x)).nonempty
+    exact Filter.nonempty_of_mem (inter_mem (inter_mem (mem_nhdsWithin_of_mem_nhds hv) h) self_mem_nhdsWithin :
+      V ∩ puncturedSquare ∩ {x}ᶜ ∈ 𝓝[≠] x)
   have k : K ⊆ derivedSet puncturedSquare := c ▸ closure_minimal lim (isClosed_derivedSet _)
   have l : closure puncturedSquare = K :=
     Subset.antisymm (closure_minimal b (c ▸ isClosed_closure)) (k.trans (derivedSet_subset_closure _))
@@ -108,11 +108,11 @@ theorem exercise_5_1_11_a :
 private theorem flat {n : ℕ} (i : Fin n) {a : ℝ} {D : Set (E n)}
     (h : ∀ x ∈ D, x i = a) : interior D = ∅ := by
   apply eq_empty_of_forall_notMem; intro x hx
-  have f := (PiLp.isOpenMap_apply (p := 2) (β := fun _ : Fin n => ℝ) i) _ isOpen_interior
+  have f := (PiLp.isOpenMap_apply (p := 2) (β := fun _ : Fin n => ℝ) i) (interior D) isOpen_interior
   have m : {a} ∈ 𝓝 a := mem_of_superset (f.mem_nhds
     ⟨x,hx,h x (interior_subset hx)⟩) (by rintro _ ⟨y,hy,rfl⟩; exact h y (interior_subset hy))
-  obtain ⟨y,hy,hne⟩ := (inter_mem (mem_nhdsWithin_of_mem_nhds m)
-    self_mem_nhdsWithin : {a} ∩ {a}ᶜ ∈ 𝓝[≠] a).nonempty
+  obtain ⟨y,hy,hne⟩ := Filter.nonempty_of_mem (inter_mem (mem_nhdsWithin_of_mem_nhds m)
+    self_mem_nhdsWithin : {a} ∩ {a}ᶜ ∈ 𝓝[≠] a)
   exact hne hy
 
 theorem exercise_5_1_11_b :
@@ -124,7 +124,7 @@ theorem exercise_5_1_11_b :
     (isClosed_le (((coord 0).pow 2).add ((coord 1).pow 2)) continuous_const)
   have e : interior S = ∅ := flat 2 (a := 1) fun _ h => h.1
   refine ⟨by simp [frontier,c.closure_eq,e],c.closure_eq,e,?_⟩
-  rw [interior_compl,c.closure_eq]; ext; simp [S,not_and_or]
+  rw [interior_compl,c.closure_eq]; ext; simp [S,not_and_or,imp_iff_not_or]
 
 theorem exercise_5_1_12_a :
     let S := {p : E 4 | 0 < |p 0| ∧ p 1 < 1 ∧ p 2 ≠ -2}
@@ -132,7 +132,7 @@ theorem exercise_5_1_12_a :
   intro S
   have o : IsOpen S := (isOpen_lt continuous_const (coord 0).abs).inter
     ((isOpen_lt (coord 1) continuous_const).inter (isClosed_eq (coord 2) continuous_const).isOpen_compl)
-  have a : S.Nonempty := ⟨!₂[1,0,0,0],by norm_num [S]⟩
+  have a : S.Nonempty := ⟨!₂[1,0,0,0],by norm_num [S]; change (0:ℝ) ≠ _; norm_num⟩
   refine ⟨o,fun c => ?_⟩
   have e : (0:E 4) ∈ S := (exercise_5_1_21 a ⟨c,o⟩).symm ▸ mem_univ _
   simp [S] at e
@@ -143,7 +143,7 @@ theorem exercise_5_1_12_b :
   intro S
   constructor
   · intro o; have e := o.interior_eq.symm.trans (flat 0 (a := 1) (fun _ h => h.1))
-    exact (show S.Nonempty from ⟨!₂[1,0,0,0],by norm_num [S]⟩).ne_empty e
+    exact (show S.Nonempty from ⟨!₂[1,0,0,0],by norm_num [S]; change (0:ℝ) ≠ _; norm_num⟩).ne_empty e
   · intro c
     let f := fun t : ℝ => (!₂[1,0,t,0] : E 4)
     have cf : Continuous f := by
@@ -160,7 +160,7 @@ theorem exercise_5_1_12_c :
   intro S
   refine ⟨(isClosed_eq (coord 0) continuous_const).inter
     ((isClosed_Icc.preimage (coord 1)).inter (isClosed_eq (coord 3) continuous_const)),fun o => ?_⟩
-  have a : S.Nonempty := ⟨!₂[1,0,0,-5],by norm_num [S]⟩
+  have a : S.Nonempty := ⟨!₂[1,0,0,-5],by norm_num [S]; rfl⟩
   exact a.ne_empty (o.interior_eq.symm.trans (flat 0 (a := 1) fun _ h => h.1))
 
 abbrev PuncturedSquareProfile := @example_5_1_6 -- 299:35-300:15

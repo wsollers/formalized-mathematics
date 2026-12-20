@@ -66,7 +66,7 @@ theorem exercise_3_2_5 : Continuous (fun x => x * wave x) := by
   exact continuousAt_id.mul (waveAt h)
 abbrev DampedSineContinuous := exercise_3_2_5
 abbrev exercise_3_2_6 := @proposition_3_2_5
-abbrev ArithmeticContinuityProof := exercise_3_2_6
+abbrev ArithmeticContinuityProof := @exercise_3_2_6
 theorem p122_l31 (s : A ⊆ S) (h : AmbientOn f S A) : ContinuousOn f A :=
   fun x m => (h x m).mono s
 abbrev RestrictAmbientContinuity := @p122_l31
@@ -145,14 +145,14 @@ theorem p128_l51 (u : ContinuousAt f 0) (h : ∀ x y, f (x+y) = f x + f y) :
   have z : f 0 = 0 := by simpa using (h 0 0).symm
   let F : ℝ →+ ℝ := ⟨⟨f,z⟩,h⟩
   refine ⟨fun n x => ?_,?_,fun r hr => ?_⟩
-  · simpa [nsmul_eq_mul] using map_nsmul F x n
+  · simpa [nsmul_eq_mul] using! map_nsmul F n x
   · refine continuous_iff_continuousAt.mpr fun x => ?_
     have t : Tendsto (fun y : ℝ => y-x) (𝓝 x) (𝓝 0) := by
-      simpa using (tendsto_id (α := ℝ) (f := 𝓝 x)).sub_const x
+      simpa using (show Tendsto (fun y => y) (𝓝 x) (𝓝 x) from Filter.tendsto_id).sub_const x
     have v := (u.tendsto.comp t).add_const (f x)
-    simpa [Function.comp_def,z,← h] using v
+    simpa [Function.comp_def,z,← h] using! v
   · rw [div_eq_iff (by exact_mod_cast hr : (r : ℝ) ≠ 0),mul_comm]
-    simpa [smul_eq_mul] using map_ratCast_smul F ℝ ℝ r (1:ℝ)
+    simpa [smul_eq_mul] using! map_ratCast_smul F ℝ ℝ r (1:ℝ)
 abbrev AdditiveHint := @p128_l51
 theorem exercise_3_2_16 (u : ContinuousAt f 0) (h : ∀ x y, f (x+y) = f x + f y) :
     ∃ a, ∀ x, f x = a*x := by
@@ -168,7 +168,7 @@ theorem exercise_3_2_16 (u : ContinuousAt f 0) (h : ∀ x y, f (x+y) = f x + f y
 abbrev AdditiveContinuousLinear := @exercise_3_2_16
 theorem exercise_3_2_17 (u : ContinuousOn f S) (v : ContinuousOn g S) :
     ContinuousOn (fun x => max (f x) (g x)) S ∧ ContinuousOn (fun x => min (f x) (g x)) S :=
-  ⟨u.max v,u.min v⟩
+  ⟨u.sup v,u.inf v⟩
 abbrev ContinuousLatticeOperations := @exercise_3_2_17
 
 theorem exercise_3_2_18 (u : AmbientOn f (Icc (-1) 1) (Icc (-1) 1 \ {0}))

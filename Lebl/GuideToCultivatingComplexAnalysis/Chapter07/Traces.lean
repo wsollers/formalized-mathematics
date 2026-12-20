@@ -5,7 +5,7 @@ import Lebl.BasicAnalysis1.Chapter05.Continuity
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter07
 open Set Metric Complex Filter Bornology Chapter02 Chapter03 Chapter05 InnerProductSpace
-open Real (π)
+open scoped Real
 open scoped Topology ComplexConjugate
 variable {u v : ℂ → ℝ} {f : ℂ → ℂ} {ψ : ℝ → ℝ}
 
@@ -16,8 +16,7 @@ lemma uniqueTraceNearZero {g : ℂ → ℂ} (d : Holomorphic f {0}ᶜ)
   have a : (1:ℂ) ∈ V := by norm_num [V,mem_ball]
   have c : (1:ℂ) ∈ closure ({z | f z = g z} \ {1}) := by
     have t : Tendsto (circleMap 0 1) (𝓝[≠] (0:ℝ)) (𝓝 1) := by
-      simpa [circleMap] using ((continuous_circleMap 0 1).tendsto 0).mono_left
-        (nhdsWithin_le_nhds (s := {0}ᶜ))
+      simpa [circleMap] using ((continuous_circleMap 0 1).tendsto 0).mono_left (nhdsWithin_le_nhds (s := {0}ᶜ))
     apply mem_closure_iff_nhds.mpr
     intro W hw
     obtain ⟨x,b,n,j⟩ := ((t.eventually (eventually_mem_set.mpr hw)).and
@@ -45,17 +44,16 @@ theorem exercise_7_1_7_b (h : Harmonic u univ) (d : Holomorphic f {0}ᶜ)
     simpa only [conj_conj] using (H (conj z)).conj_conj
   have k : f =ᶠ[𝓝[≠] 0] (fun z => (G z + L z⁻¹)/2) := by
     apply uniqueTraceNearZero d (fun z hz =>
-      ((H z).add ((A _).comp z (differentiableAt_id.inv hz))).div_const _)
+      ((H z).add ((A _).comp z (differentiableAt_fun_id.inv (show z ≠ 0 from hz)))).div_const _)
     intro z hz
-    rw [e z hz,← E,← unitInverse hz]
-    ext <;> simp [L,div_re,div_im] <;> ring
+    dsimp only; rw [e z hz,← E]; simp only [Pi.div_apply, Pi.add_apply, Pi.inv_apply, Function.comp_apply, ← unitInverse hz]
+    apply Complex.ext <;> simp [L,div_re,div_im] <;> ring
   have P : Pole (InfinityGerm G) 0 := by
     refine ⟨p128_l24 H,tendsto_norm_atTop_iff_cobounded.mp (tendsto_atTop.2 ?_)⟩
     intro M
     have l : Tendsto (conj : ℂ → ℂ) (𝓝[≠] 0) (𝓝[≠] 0) := by
       apply tendsto_nhdsWithin_iff.mpr
-      refine ⟨by simpa using (continuous_conj.tendsto (0:ℂ)).mono_left
-        (nhdsWithin_le_nhds (s := {0}ᶜ)),?_⟩
+      refine ⟨by simpa using (continuous_conj.tendsto (0:ℂ)).mono_left (nhdsWithin_le_nhds (s := {0}ᶜ)),?_⟩
       filter_upwards [self_mem_nhdsWithin] with z hz
       simpa using (show z ≠ 0 from hz)
     have t := (tendsto_norm_cobounded_atTop.comp b.2).comp l
@@ -75,7 +73,7 @@ theorem exercise_7_1_7_b (h : Harmonic u univ) (d : Holomorphic f {0}ᶜ)
     · exact y.trans (norm_nonneg _)
     linarith [norm_nonneg (G 0)]
   obtain ⟨Q,_,q⟩ := (exercise_5_2_18 H).1.mp P
-  exact ⟨Q,fun z => by rw [← q,← E]; rfl⟩
+  exact ⟨Q,fun z => by rw [← q,← E]⟩
 abbrev PoleForcesPolynomial := @exercise_7_1_7_b
 
 def stepTerm (q : ℕ → ℝ) (x : ℝ) (n : ℕ) :=
@@ -104,7 +102,7 @@ theorem exercise_7_2_10_a (q : ℕ → ℝ) :
   have m : Monotone (JumpSeries q) :=
     fun x y h => (stepSum q x).tsum_le_tsum (l x y h) (stepSum q y)
   refine ⟨m,fun x => ⟨tsum_nonneg (fun i => by unfold stepTerm; split <;> positivity),?_⟩,
-    Lebl.BasicAnalysis1.Chapter05.exercise_5_2_14_a zero_le_one m.monotoneOn,
+    Lebl.BasicAnalysis1.Chapter05.exercise_5_2_14_a zero_le_one (m.monotoneOn _),
     m.intervalIntegrable,fun n hn c => ?_⟩
   · refine ((stepSum q x).tsum_le_tsum ?_ (summable_geometric_two' 1)).trans_eq
       (tsum_geometric_two' 1)
@@ -177,7 +175,7 @@ theorem exercise_7_2_10_d (b : Dense {t | ¬DifferentiableAt ℝ ψ t})
   have E : EqOn (re ∘ G) u (closedBall 0 1 ∩ U) := by
     have s : EqOn (re ∘ G) u (ball 0 1 ∩ U) :=
       fun w hw => (congrArg re (g hw)).trans (h hw.1)
-    apply s.of_subset_closure ((proposition_2_1_3 d).re.mono inter_subset_right)
+    apply s.of_subset_closure ((continuous_re.comp_continuousOn (proposition_2_1_3 d)).mono inter_subset_right)
       (k.mono inter_subset_left) (inter_subset_inter ball_subset_closedBall Subset.rfl)
     intro w hw
     apply mem_closure_iff_nhds.mpr
@@ -192,8 +190,7 @@ theorem exercise_7_2_10_d (b : Dense {t | ¬DifferentiableAt ℝ ψ t})
   obtain ⟨x,j,l⟩ := dense_iff_inter_open.mp b _ O ⟨arg z,by simpa [mem_preimage,a]⟩
   apply l
   have F : DifferentiableAt ℝ (circleMap 0 1) x := by unfold circleMap; fun_prop
-  apply (reCLM.differentiableAt.comp x (((d _ j).restrictScalars ℝ).comp x F))
-    .congr_of_eventuallyEq
+  apply (reCLM.differentiableAt.comp x (((d _ j).restrictScalars ℝ).comp x F)).congr_of_eventuallyEq
   filter_upwards [O.mem_nhds j] with y hy
   exact (e y).symm.trans (E ⟨circleMap_mem_closedBall 0 zero_le_one y,hy⟩).symm
 abbrev NaturalBoundaryFromTrace := @exercise_7_2_10_d
@@ -205,10 +202,10 @@ theorem exercise_7_3_8_b :
   intro V
   let u := fun z : ℂ => (z⁻¹).im
   refine ⟨u,(p166_l60 (isOpen_ball.sdiff isClosed_singleton)
-    (F := fun z => z⁻¹) (fun _ hz => differentiableAt_id.inv hz.2)).2,
+    (F := fun z => z⁻¹) (fun z hz => differentiableAt_fun_id.inv (show z ≠ 0 from hz.2))).2,
     fun z _ j => by simp [u,inv_im,j],?_⟩
   rintro ⟨g,h,e⟩
-  have c := (h _ (mem_ball_self one_pos)).analyticAt.continuousAt
+  have c := (h _ (mem_ball_self one_pos)).1.continuousAt
   have t : Tendsto (fun r : ℝ => r*I) (𝓝[>] 0) (𝓝 (0:ℂ)) := by
     simpa using ((show Continuous (fun r : ℝ => r*I) by fun_prop).tendsto 0).mono_left
       (nhdsWithin_le_nhds (s := Ioi 0))
@@ -220,7 +217,7 @@ theorem exercise_7_3_8_b :
   have y : (r:ℂ)*I ∈ V := ⟨j,mul_ne_zero (ofReal_ne_zero.mpr n.ne') I_ne_zero⟩
   change g 0-1 < g (r*I) at b
   rw [e y] at b
-  have l : u (r*I) = -r⁻¹ := by simp [u,mul_inv_rev]
+  have l : u (r*I) = -r⁻¹ := by simp [u]; field_simp
   rw [l] at b
   linarith
 abbrev NonremovableOddDipole := exercise_7_3_8_b
@@ -243,7 +240,7 @@ lemma finiteLiouville {S : Set ℂ} (s : S.Finite) {M : ℝ}
     have l (z : ℂ) (m : z ∉ S) : |g z| ≤ M := by
       by_cases j : z = p
       · subst z
-        apply le_of_tendsto (((d _ n).analyticAt.continuousAt.abs).continuousWithinAt
+        apply le_of_tendsto (((d _ n).1.continuousAt.abs).continuousWithinAt
           (s := {p}ᶜ)).tendsto
         filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (o.mem_nhds n)]
           with w hw k
@@ -273,14 +270,14 @@ theorem exercise_7_3_10_a {S : Set ℂ} (s : S.Finite) (r : ∀ z ∈ S, z.im = 
   have a : 0 ≤ M := (abs_nonneg _).trans (b I (by simp))
   have B (z) (hz : z ∉ S) : |OddMirror (u-v) z| ≤ M := by
     rcases lt_trichotomy z.im 0 with t|t|t
-    · simpa [OddMirror,p186_l18,t.not_ge] using b (conj z) (by simpa)
+    · simpa [OddMirror,p186_l18,t.not_ge,abs_sub_comm] using b (conj z) (by simpa)
     · simp [OddMirror,p186_l18,t,e z hz t,a]
     simpa [OddMirror,p186_l18,t.le] using b z t
   obtain ⟨c,j⟩ := finiteLiouville s d.1 B
   have y : I ∉ S := fun m => by simpa using r _ m
   have q := j I y
   have t := j (conj I) (S' y)
-  simp [OddMirror,p186_l18] at q t
+  norm_num [OddMirror,p186_l18] at q t
   intro z hz
   have p := (d.2 ⟨hz.2,hz.1⟩).symm.trans (j z hz.2)
   change u z - v z = c at p

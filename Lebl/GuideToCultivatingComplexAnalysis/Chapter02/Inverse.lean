@@ -91,7 +91,8 @@ def exercise_2_2_13 (U : Set ℂ) : Subgroup (Equiv.Perm U) where
       refine ⟨f ∘ g,fun z hz => (hf _ ?_).comp z (hg z hz),fun z => ?_⟩
       · rw [show g z = _ from eg ⟨z,hz⟩]; exact (τ ⟨z,hz⟩).property
       · rw [Function.comp_apply,eg,ef]; rfl
-    exact fun a b => ⟨C a.1 b.1,by rw [mul_inv_rev]; exact C b.2 a.2⟩
+    intro σ τ a b
+    exact ⟨C a.1 b.1,by rw [mul_inv_rev]; exact C b.2 a.2⟩
 abbrev AutomorphismGroup := exercise_2_2_13
 
 theorem p035_l19 (σ : Equiv.Perm U) :
@@ -108,7 +109,8 @@ theorem p035_l19 (σ : Equiv.Perm U) :
   · rintro ⟨f,⟨b,hf,g,e,hg⟩,ef⟩
     refine ⟨⟨f,hf,ef⟩,g,hg,fun z => ?_⟩
     have k := e.1 (σ⁻¹ z).property
-    rwa [ef,Equiv.Perm.apply_inv_self] at k
+    rw [ef, show σ (σ⁻¹ z) = z from σ.apply_symm_apply z] at k
+    exact k
 abbrev AutomorphismMembership := @p035_l19
 
 theorem exercise_2_2_14 (a b : ℂ) (ha : a ≠ 0) :
@@ -149,8 +151,8 @@ theorem p035_l15 : Biholomorphism cay upper disc := by
   exact ⟨⟨fun z hz => (e z (n hz)).mpr hz,l.injOn,r.surjOn
     (fun w hw => (e _ (a hw)).mp (by rw [r hw]; exact hw))⟩,
     fun z hz => (differentiableAt_id.sub_const I).div (differentiableAt_id.add_const I) (n hz),
-    g,⟨l,r⟩,fun w hw => (differentiableAt_const.mul (differentiableAt_id.add_const 1)).div
-      (differentiableAt_const.sub differentiableAt_id) (m hw)⟩
+    g,⟨l,r⟩,fun w hw => ((differentiableAt_const I).mul (differentiableAt_id.add_const 1)).div
+      ((differentiableAt_const (1:ℂ)).sub differentiableAt_id) (m hw)⟩
 abbrev CayleyBiholomorphism := p035_l15
 
 theorem exercise_2_2_15_a : Biholomorphism exp strip upper := by

@@ -50,12 +50,12 @@ theorem exercise_6_3_6 (s : I.OrdConnected) (i : c ∈ I) (u : ContinuousOn p I)
     ∀ f, Solves (linLaw p q) I univ c y f → EqOn f (IntegratingFactorFormula p q c y) I := by
   let W := fun t => exp (area p c t)*q t
   have d := primitiveOn s i u
-  have j : ContinuousOn W I := (HasDerivWithinAt.continuousOn d).exp.mul v
+  have j : ContinuousOn W I := (Real.continuous_exp.comp_continuousOn (HasDerivWithinAt.continuousOn d)).mul v
   have k := primitiveOn s i j
   refine ⟨⟨fun _ _ => trivial,?_,fun x hx => ?_⟩,fun f z x hx => ?_⟩
   · change exp (-area p c c)*(area W c c+y) = y
     simp [(point p c).2,(point W c).2]
-  · convert (d x hx).neg.exp.mul ((k x hx).add_const y) using 1
+  · convert! (d x hx).neg.exp.mul ((k x hx).add_const y) using 1
     unfold along linLaw IntegratingFactorFormula p252_l46
     dsimp [W]
     rw [exp_neg]
@@ -63,7 +63,7 @@ theorem exercise_6_3_6 (s : I.OrdConnected) (i : c ∈ I) (u : ContinuousOn p I)
     <;> ring
   · have l : DerivativesOn (fun t => exp (area p c t)*f t) W I := by
       intro t ht
-      convert (d t ht).exp.mul (z.2.2 t ht) using 1
+      convert! (d t ht).exp.mul (z.2.2 t ht) using 1
       simp only [W,along,linLaw]
       ring
     have r := p240_l03 s l j i hx
@@ -155,7 +155,7 @@ theorem reflectedProduct {g : ℝ → ℝ} (i : |x| < h) (u : f 0 = 1) (v : g 0 
     have p := abs_lt.mpr ht
     have k := dg (-t) (by rwa [abs_neg])
     apply HasDerivAt.hasDerivWithinAt
-    convert (df t p).mul (k.comp t (hasDerivAt_id' t).neg) using 1
+    convert! (df t p).mul (k.comp t (hasDerivAt_id' t).neg) using 1
     simp [Function.comp_def]
     <;> ring
   have l := (abs_nonneg _).trans_lt i
@@ -183,9 +183,9 @@ theorem p250_l25 : ∃! g : ℝ → ℝ, g 0 = 1 ∧ ∀ x, HasDerivAt g (g x) x
     have i : |t / Chapter02.idx n| < h := by
       rw [abs_div,abs_of_pos l]; exact (div_lt_iff₀ l).mpr ht
     have m := abs_lt.mp i
-    have j := (s.2.2 _ (winIff.mpr i.le)).hasDerivAt
+    have j := (s.2.2 _ (winIff.mpr (by simpa only [sub_zero] using i.le))).hasDerivAt
       (Icc_mem_nhds (by simpa using m.1) (by simpa using m.2))
-    convert (j.comp t ((hasDerivAt_id' t).div_const (Chapter02.idx n))).fun_pow (n+1) using 1
+    convert! (j.comp t ((hasDerivAt_id' t).div_const (Chapter02.idx n))).fun_pow (n+1) using 1
     simp only [u,along,Function.comp_apply,Nat.cast_add,Nat.cast_one,Nat.add_sub_cancel,pow_succ]
     change _ = Chapter02.idx n * _ * (_ * (1 / Chapter02.idx n))
     field_simp
@@ -198,9 +198,9 @@ theorem p250_l25 : ∃! g : ℝ → ℝ, g 0 = 1 ∧ ∀ x, HasDerivAt g (g x) x
   have dg (t) : HasDerivAt g (g t) t := by
     refine (d (N t) t (hN t)).congr_of_eventuallyEq ?_
     filter_upwards [continuous_abs.continuousAt.eventually (gt_mem_nhds (hN t))] with x hx
-    exact agreeNormalized (hN x) hx (z _) (z _) (d _) (d _)
+    exact agreeNormalized (f := u (N x)) (g := u (N t)) (hN x) hx (z _) (z _) (d _) (d _)
   refine ⟨g,⟨z _,dg⟩,fun v hv => funext fun x => ?_⟩
-  exact agreeNormalized (hN x) (hN x) hv.1 (z _) (fun t _ => hv.2 t) (d (N x))
+  exact agreeNormalized (f := v) (g := u (N x)) (hN x) (hN x) hv.1 (z _) (fun t _ => hv.2 t) (d (N x))
 abbrev ContinuePicardExponential := p250_l25
 
 end Lebl.BasicAnalysis1.Chapter06

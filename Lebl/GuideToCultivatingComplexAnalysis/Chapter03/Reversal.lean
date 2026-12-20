@@ -48,7 +48,7 @@ theorem p059_l45 {x z : ℂ} {A : List (ℤ × Track U)} (h : Linked U x z A) :
     have a : p.stop+s = q.start := by unfold s; ring
     have b : q.stop-s+s = q.stop := sub_add_cancel _ _
     have d : RegularPath g p.stop (q.stop-s) := by
-      simpa only [show q.start-s = p.stop by unfold s; ring] using translatePieces s q.path
+      simpa only [show q.start-s = p.stop by unfold s; ring] using! translatePieces s q.path
     have e : p.curve p.stop = g p.stop := by unfold g; rw [a,l',r]
     obtain ⟨k,K⟩ := exercise_3_1_11 p.path d e
     have m : MapsTo (splice p.curve g p.stop) (Icc p.start (q.stop-s)) U := by
@@ -62,7 +62,7 @@ theorem p059_l45 {x z : ℂ} {A : List (ℤ × Track U)} (h : Linked U x z A) :
       by simp [P,splice,(Pieces.lt d).not_ge,g,b,r'],fun f hf => ?_⟩
     have qg : Line g p.stop (q.stop-s) f = q.run f := by
       simp only [g,Line,definition_3_1_3,deriv_comp_add_const]
-      simpa only [a,b] using intervalIntegral.integral_comp_add_right
+      simpa only [a,b] using! intervalIntegral.integral_comp_add_right
         (a := p.stop) (b := q.stop-s) (fun t => f (q.curve t)*deriv q.curve t) s
     have H : P.run f = p.run f + q.run f := (K _ (hf.mono m.image_subset)).trans
       (congrArg (_ + ·) qg)
@@ -113,7 +113,7 @@ theorem p060_l77 (A : List (ℤ × Track U)) :
     obtain ⟨B,h,e,g⟩ := ih
     obtain ⟨n,p⟩ := w
     rcases lt_trichotomy n 0 with l|l|l
-    · refine ⟨(-n,p.back)::B,by simp [l,h],fun f k => ?_,fun f => ?_⟩
+    · refine ⟨(-n,p.back)::B,by simp only [List.forall_mem_cons]; exact ⟨by simpa using l,h⟩,fun f k => ?_,fun f => ?_⟩
       · have j := e f k
         simp only [Along,p058_l90,List.map_cons,List.sum_cons,Int.cast_neg,
           (p060_l44 p f).1,neg_mul_neg] at j ⊢
@@ -126,7 +126,7 @@ theorem p060_l77 (A : List (ℤ × Track U)) :
       refine ⟨B,h,fun f k => ?_,fun f => ?_⟩
       · simpa [Along,p058_l90] using e f k
       simpa [UnsignedChain,definition_3_1_13] using g f
-    refine ⟨(n,p)::B,by simp [l,h],fun f k => ?_,fun f => ?_⟩
+    refine ⟨(n,p)::B,by simp only [List.forall_mem_cons]; exact ⟨by simpa using l,h⟩,fun f k => ?_,fun f => ?_⟩
     · exact congrArg ((n:ℂ)*p.run f + ·) (e f k)
     exact congrArg ((↑|n| : ℂ)*ArcIntegral p.curve p.start p.stop f + ·) (g f)
 abbrev PositiveRepresentative := @p060_l77

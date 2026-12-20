@@ -101,7 +101,7 @@ theorem exercise_1_3_11_d :
   refine ⟨reciprocalLimits,?_,c,?_,?_⟩
   · simp [frontier,c,i]
   · ext x
-    simp only [isolated,reciprocalLimits,mem_sdiff,mem_singleton_iff]
+    simp only [isolated,reciprocalLimits,Set.mem_sdiff,mem_singleton_iff]
     exact ⟨And.left,fun hx => ⟨hx,fun e => missingZero (e ▸ hx)⟩⟩
   · change interior reciprocalsᶜ = _
     rw [interior_compl,c]
@@ -130,12 +130,12 @@ abbrev VacuousOpenSet := exercise_1_3_20_b
 
 theorem exercise_1_3_20_c :
     frontier (RatPoints ∪ RatPointsᶜ) ≠ frontier RatPoints ∪ frontier RatPointsᶜ := by
-  simp [frontier_compl,example_1_3_9.1.2.1]
+  simp [frontier_compl,example_1_3_9.1.2.1, Set.empty_ne_univ]
 abbrev UnionLosesBoundary := exercise_1_3_20_c
 
 theorem exercise_1_3_20_d :
     frontier (RatPoints ∩ RatPointsᶜ) ≠ frontier RatPoints ∩ frontier RatPointsᶜ := by
-  simp [frontier_compl,example_1_3_9.1.2.1]
+  simp [frontier_compl,example_1_3_9.1.2.1, Set.empty_ne_univ]
 abbrev IntersectionLosesBoundary := exercise_1_3_20_d
 
 theorem exercise_1_3_20_e :
@@ -158,11 +158,11 @@ theorem answer_1_3_20_e (S : Set ℝ) (h : sSup S ∈ isolated S) :
 abbrev AllIsolatedSupremaFail := answer_1_3_20_e
 
 theorem exercise_1_3_20_f : frontier (frontier RatPoints) ≠ frontier RatPoints := by
-  rw [example_1_3_9.1.2.1]; simp
+  rw [example_1_3_9.1.2.1]; simp [Set.empty_ne_univ]
 abbrev BoundaryNotIdempotent := exercise_1_3_20_f
 
 theorem exercise_1_3_20_g : frontier (closure RatPoints) ≠ frontier RatPoints := by
-  rw [example_1_3_9.1.2.2.1,example_1_3_9.1.2.1]; simp
+  rw [example_1_3_9.1.2.2.1,example_1_3_9.1.2.1]; simp [Set.empty_ne_univ]
 abbrev ClosureCanEraseBoundary := exercise_1_3_20_g
 
 theorem exercise_1_3_20_h :

@@ -8,7 +8,9 @@ open scoped Topology
 variable {a b c ε L : ℝ} {f g : ℝ → ℝ}
 
 theorem p225_l42 : ¬ ∃ L, AtLeft (fun x => 1/x) 0 1 L := by
-  simpa [kernel] using exercise_5_5_1.2.2 1 le_rfl
+  have t := exercise_5_5_1.2.2 1 le_rfl
+  unfold kernel at t
+  simpa using t
 abbrev ReciprocalPoleHasNoImproperValue := p225_l42
 
 def cut (f : ℝ → ℝ) (a c b ε : ℝ) := area f a (c-ε)+area f (c+ε) b
@@ -104,9 +106,9 @@ theorem exercise_5_5_13_e (h : ContinuousOn f (Icc (-1) 1)) (d : DifferentiableA
     exact (continuousWithinAt_dslope_of_ne e).mpr (h x hx)
   have k := exercise_5_5_13_c (lemma_5_2_7 (by norm_num) t) (by norm_num : (0:ℝ) ∈ Ioo (-1:ℝ) 1)
   have w : PrincipalValue u (-1) 0 1 0 := by
-    refine exercise_5_5_13_d (fun _ _ => by simp [u]) fun x hx => ?_
+    refine exercise_5_5_13_d (fun _ _ => by simp [u,div_neg]) fun x hx => ?_
     obtain ⟨l,r⟩ := reciprocalCuts hx
-    simpa [u,← mul_div_assoc] using And.intro (l.scale (f 0)).1 (r.scale (f 0)).1
+    simpa [u,div_eq_mul_inv] using And.intro (l.scale (f 0)).1 (r.scale (f 0)).1
   have m := cutSum k w
   rw [add_zero] at m
   have eq (x : ℝ) (n : x ≠ 0) : g x + u x = f x/x := by
@@ -144,6 +146,7 @@ theorem example_5_5_7 :
     have j := l.1.sub r.1
     have t := p188_l43 j.1 (g := fun x => 2/(x^2-1)) fun x hx => by
       have p : 1 < x := by linarith [hx.1]
+      dsimp only
       rw [show x^2-1 = (x+-1)*(x+1) by ring]
       field_simp [show x+-1 ≠ 0 by linarith,show x+1 ≠ 0 by linarith]; ring
     refine ⟨t.1,?_⟩

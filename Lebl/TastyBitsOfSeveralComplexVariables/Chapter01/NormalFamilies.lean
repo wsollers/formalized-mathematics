@@ -87,7 +87,7 @@ private lemma disc_rigid (ha : Chapter00.p006_l08 A) (hn : discFree (frontier V)
       apply hs
       rw [mem_ball, dist_eq_norm_sub, show L t - x = (2*t) • (z-x) by simp [L],
         norm_smul, norm_mul]
-      have ht' := Chapter00.p009_l21.1.mp ht
+      have ht' : ‖t‖ < 1 := mem_ball_zero_iff.mp ht
       norm_num
       nlinarith [mem_ball_iff_norm.mp hz, norm_nonneg (z-x)]
     by_contra h
@@ -95,7 +95,7 @@ private lemma disc_rigid (ha : Chapter00.p006_l08 A) (hn : discFree (frontier V)
       1/2, by norm_num [Chapter00.p009_l21.1], 0, mem_ball_self one_pos, ?_⟩ (hm.comp hL)
     simpa [L, show (2:ℂ)*(1/2) = 1 by norm_num] using h
   funext j
-  exact p025_l23 ha ((map_iff ha.1).mpr hg j) (of_joint ha.1 differentiableOn_const)
+  exact p025_l23 ha ((map_iff ha.1).mpr hg j) (of_joint ha.1 (differentiableOn_const (g x j)))
     hx (he.mono fun _ e => congrFun e j) hy
 
 private lemma frontier_exists [NeZero n] (ha : Chapter00.p006_l08 A)

@@ -22,23 +22,23 @@ theorem exercise_4_4_27_b (x : ℝ) :
       rcases mem_uIcc.mp h with s|s <;> constructor <;>
         linarith [s.1,s.2,le_abs_self x,neg_le_abs x,abs_nonneg x]
     simp only [F,abs_div,abs_mul,abs_pow,abs_neg,abs_one,one_pow,one_mul,
-      abs_of_nonneg (Nat.cast_nonneg _)]
+      abs_of_nonneg (Nat.cast_nonneg (α := ℝ) (2*n+1).factorial)]
     exact div_le_div₀ (by positivity) (pow_le_pow_left₀ (abs_nonneg _) e _) (by positivity)
-      (Nat.cast_le.mpr (Nat.factorial_le (by omega)))
+      (Nat.cast_le.mpr (Nat.factorial_le (Nat.le_succ (2*n))))
   have s (t : ℝ) : HasSum (fun n => F n t) (sinc t) := by
     by_cases e : t = 0
     · subst t
       simpa [F] using hasSum_single 0 (f := fun n => F n 0)
         (by intro i hi; simp [F,hi])
     rw [sinc_of_ne_zero e]
-    convert (hasSum_sin t).div_const t using 1
-    ext n; unfold F; rw [pow_succ]; field_simp
+    convert! (hasSum_sin t).div_const t using 1
+    funext n; unfold F; rw [pow_succ]; field_simp
   have h : UniformSeriesOn F sinc (uIcc 0 x) :=
     (p577_l36 b k).1.congr_right fun t _ => (s t).tsum_eq
   convert orientedIntegral h (fun n => by unfold F; fun_prop) using 1
   ext n
   simp [F,idx,intervalIntegral.integral_div,intervalIntegral.integral_const_mul,integral_pow]
-  ring
+  rw [div_mul_eq_div_div]; ring
 
 def sixthCoeff (n : ℕ) := sin (n*π/6)/2^n
 
@@ -49,7 +49,8 @@ lemma sixthDiverges (e : |x| = 2) : ¬seriesConv (Power sixthCoeff x) := by
   have k : Lim (fun _ => (1:ℝ)) 0 := by
     refine (show Lim _ 0 by simpa only [abs_zero] using t).congr' (Eventually.of_forall fun n => ?_)
     have v := angle 6 (by decide) 3 n
-    norm_num at v
+    change (↑(12*n+3:ℕ):ℝ)*π/6 = _ at v
+    norm_num only [Nat.cast_ofNat] at v
     simp only [Function.comp_apply,Power,p106_l65,sixthCoeff,v,sin_add_nat_mul_two_pi,
       show 3*π/6 = π/2 by ring,sin_pi_div_two,abs_mul,abs_div,abs_pow,
       abs_of_pos (by norm_num : (0:ℝ)<2),abs_one,e]
@@ -89,8 +90,8 @@ theorem example_4_5_5 (p : ℝ) :
     simp only [div_eq_mul_inv,mul_inv_rev]; ring
   have k := weightedRadius (-p)
   refine ⟨⟨by norm_num,fun x h => ?_,fun x h => ?_⟩,fun x hx => ?_⟩
-  · rw [m]; apply k.2.1; rw [abs_div,abs_neg,abs_pow]; norm_num; nlinarith [abs_nonneg x]
-  · rw [m]; apply k.2.2; rw [abs_div,abs_neg,abs_pow]; norm_num; nlinarith
+  · rw [m]; apply k.2.1; rw [abs_div,abs_neg,abs_pow]; norm_num; nlinarith [sq_abs x,abs_nonneg x]
+  · rw [m]; apply k.2.2; rw [abs_div,abs_neg,abs_pow]; norm_num; nlinarith [sq_abs x]
   let f := Bruckner.ElementaryRealAnalysis.Chapter03.Advanced.alternating
     (fun n => 1/idx n^p)
   have e : Tail (evenWeighted p x) 1 = fun n => -1*f n := by
@@ -99,11 +100,11 @@ theorem example_4_5_5 (p : ℝ) :
     simp only [Tail,definition_2_1_14,evenWeighted,pow_mul,z,f,
       Bruckner.ElementaryRealAnalysis.Chapter03.Advanced.alternating,idx,Nat.cast_add,Nat.cast_one,
       pow_succ]
-    field_simp; ring
+    field_simp <;> ring
   have c : seriesConv (evenWeighted p x) ↔ 0 < p := by
     rw [proposition_2_5_6 1,e]
     refine Iff.trans ?_ (example_4_3_19 p).2.1
-    constructor <;> rintro ⟨s,t⟩ <;> exact ⟨_,by simpa using scaleOrdered (-1) t⟩
+    constructor <;> rintro ⟨s,t⟩ <;> exact ⟨-s,by simpa [f,idx,Bruckner.ElementaryRealAnalysis.Chapter03.Advanced.index] using! scaleOrdered (-1) t⟩
   have d : absolute (evenWeighted p x) ↔ 1 < p := by
     unfold absolute
     rw [proposition_2_5_6 1,show Tail (fun n => |evenWeighted p x n|) 1 = fun n => |f n| by
@@ -122,7 +123,7 @@ lemma logarithmPair (p : |x| < 1) :
   · ext n
     simp only [Pi.sub_apply,Tail,definition_2_1_14,reciprocalPair,idx,Nat.cast_add,Nat.cast_one,
       pow_succ]
-    field_simp; ring
+    field_simp <;> ring
   · simp [prefixSum]; ring
 
 -- @289:33-46 AbelEvaluationFromLogarithm
@@ -138,7 +139,7 @@ theorem exercise_4_5_29 : OrderedSum reciprocalPair 1 := by
   have j : Tendsto (fun x : ℝ => 1-x) (𝓝[<] 1) (𝓝[>] 0) := by
     refine tendsto_nhdsWithin_iff.mpr ⟨by simpa using i.const_sub 1,?_⟩
     filter_upwards [self_mem_nhdsWithin] with x hx
-    exact sub_pos.mpr hx
+    exact mem_Ioi.mpr (sub_pos.mpr (mem_Iio.mp hx))
   have d := i.add ((tendsto_log_mul_rpow_nhdsGT_zero one_pos).comp j)
   simp only [Function.comp_apply,rpow_one,add_zero] at d
   have u := (i.pow 2).mul h

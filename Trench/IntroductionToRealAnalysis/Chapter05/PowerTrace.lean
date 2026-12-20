@@ -17,7 +17,7 @@ private theorem radialApproach {u : E n} (h : u ≠ 0) :
   refine tendsto_nhdsWithin_iff.mpr ⟨?_,?_⟩
   · simpa using ((show Continuous (fun t : ℝ => t • u) by fun_prop).tendsto 0).mono_left
       (nhdsWithin_le_nhds (s := Ioi 0))
-  · exact self_mem_nhdsWithin.mono fun _ ht => smul_ne_zero (show 0 < _ from ht).ne' h
+  · exact (eventually_mem_set.mpr self_mem_nhdsWithin).mono fun t ht => smul_ne_zero (show 0 < t from ht).ne' h
 
 theorem exercise_5_2_7_corrected [NeZero n] (a : Fin n → ℝ) (b : ℝ) (ha : ∀ i, 0 ≤ a i)
     (hb : 0 ≤ b) :
@@ -41,12 +41,16 @@ theorem exercise_5_2_7_corrected [NeZero n] (a : Fin n → ℝ) (b : ℝ) (ha : 
       exact div_le_div_of_nonneg_right (Finset.prod_le_prod
         (fun _ _ => by positivity) (fun i _ => rpow_le_rpow (abs_nonneg _) (boundCoord x i) (ha i)))
         (by positivity)
-  · simpa [weight,h,Real.rpow_neg (norm_nonneg _),Function.comp_def] using
+  · unfold weight
+    simpa [h,Real.rpow_neg (norm_nonneg _),Function.comp_def] using
       (tendsto_rpow_neg_nhdsGT_zero (neg_neg_of_pos k)).comp (normRight (n := n))
   · obtain ⟨i,hi⟩ : ∃ i, a i ≠ 0 := Function.ne_iff.mp h
     let j : Fin n := if i.val = 0 then ⟨1,by omega⟩ else ⟨0,by omega⟩
-    have ji : i ≠ j := by unfold j; split <;> intro e <;>
-      have := congrArg Fin.val e <;> simp at this <;> omega
+    have ji : i ≠ j := by
+      unfold j
+      split <;> intro e <;> have w := congrArg Fin.val e
+      · change i.val = 1 at w; omega
+      · change i.val = 0 at w; contradiction
     let u : E n := EuclideanSpace.single j 1
     have hu : u ≠ 0 := by intro w; have := congrArg (fun z : E n => z j) w; simp [u] at this
     have e (t : ℝ) : weight a b (t • u) = 0 := by
@@ -66,9 +70,10 @@ theorem exercise_5_2_7_corrected [NeZero n] (a : Fin n → ℝ) (b : ℝ) (ha : 
     · have g : L = 0 := tendsto_nhds_unique (t.comp (radialApproach hu))
         (tendsto_const_nhds.congr' (Eventually.of_forall fun s => (e s).symm))
       subst L
-      obtain ⟨z,zp,zq,zr⟩ := (self_mem_nhdsWithin.and
-        ((mem_nhdsWithin_of_mem_nhds (gt_mem_nhds zero_lt_one) : ∀ᶠ z in 𝓝[>] (0:ℝ), z < 1).and
-          ((t.comp (radialApproach hv)).eventually (gt_mem_nhds (one_div_pos.mpr p))))).exists
+      have lt : ∀ᶠ z in 𝓝[>] (0:ℝ), z < 1 := eventually_nhdsWithin_of_eventually_nhds (gt_mem_nhds zero_lt_one)
+      have gt : ∀ᶠ z in 𝓝[>] (0:ℝ), 0 < z := self_mem_nhdsWithin
+      obtain ⟨z,zp,zq,zr⟩ := (gt.and (lt.and
+        ((t.comp (radialApproach hv)).eventually (gt_mem_nhds (one_div_pos.mpr p))))).exists
       exact (low z zp zq.le).not_gt zr
     · obtain ⟨z,hz⟩ := ((t.comp (radialApproach hu)).eventually (eventually_gt_atTop 0)).exists
       simpa [Function.comp_def,e] using hz
@@ -103,7 +108,8 @@ theorem exercise_5_2_7 [NeZero n] (a : Fin n → ℝ) (b : ℝ) (ha : ∀ i, 0 �
   · exact .inl ⟨0,small pos⟩
 
 theorem answer_5_2_7_supplement [NeZero n] : Tendsto (weight (n := n) 0 0) (𝓝[≠] 0) (𝓝 1) := by
-  simp [weight]
+  unfold weight
+  simp
 
 theorem answer_5_2_7_counterexample :
     let a : Fin 1 → ℝ := fun _ => 1

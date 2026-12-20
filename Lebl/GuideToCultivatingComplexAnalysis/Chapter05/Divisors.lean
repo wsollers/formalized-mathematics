@@ -47,7 +47,7 @@ theorem exercise_5_2_25_counterexample :
   refine ⟨fun _ => finPt 0,fun p => ?_,?_⟩
   · refine ⟨fun _ => 0,analyticAt_const,?_⟩
     simp [finPt]
-  simp
+  simp; exact Set.infinite_univ
 abbrev InfiniteZeroFiber := exercise_5_2_25_counterexample
 
 def Good (f : ℂ → ℂ) := {z | AnalyticAt ℂ f z ∧ f z ≠ 0}

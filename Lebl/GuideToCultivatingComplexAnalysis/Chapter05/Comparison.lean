@@ -5,7 +5,7 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter05
 open Set Metric Filter Complex Bornology Chapter02
-open scoped Topology
+open scoped Topology ContDiff
 variable {p : ℂ} {U : Set ℂ} {f g : ℂ → ℂ} {k : ℕ}
 
 theorem p122_l17 (a : AnalyticAt ℂ f p) (hk : 0 < k) :
@@ -19,7 +19,7 @@ theorem p122_l17 (a : AnalyticAt ℂ f p) (hk : 0 < k) :
     rw [boundedExtension d,natCast_le_analyticOrderAt a]
     constructor
     · rintro ⟨g,t,e⟩
-      have A := (a.sub (((analyticAt_id.sub analyticAt_const).pow j).mul t))
+      have A := (a.sub (((analyticAt_id.sub (analyticAt_const (v := p))).pow j).mul t))
       refine ⟨g,t,?_⟩
       apply Eventually.mono (A.frequently_zero_iff_eventually_zero.mp ?_) fun z hz =>
         sub_eq_zero.mp hz
@@ -58,7 +58,7 @@ theorem exercise_5_1_1 (o : IsOpen U) (d : Holomorphic f U) (hp : p ∈ U) (hk :
     obtain ⟨r,l,t⟩ := Metric.mem_nhds_iff.mp ((o.eventually_mem hp).and
       ((c.eventually (lt_mem_nhds (half_lt_self m))).and (c.eventually (gt_mem_nhds (lt_add_one _)))))
     refine ⟨r,l,fun _ j => (t j).1,_,half_pos m,_,add_pos m one_pos,fun z hz => ?_⟩
-    rw [e z (t hz).1,norm_mul,norm_pow,mul_comm]
+    rw [e z (t hz).1,norm_mul,norm_pow,mul_comm _ ‖g z‖]
     exact ⟨mul_le_mul_of_nonneg_right (t hz).2.1.le (by positivity),
       mul_le_mul_of_nonneg_right (t hz).2.2.le (by positivity)⟩
   rintro ⟨r,l,_,A,u,B,_,e⟩
@@ -73,7 +73,7 @@ theorem exercise_5_1_1 (o : IsOpen U) (d : Holomorphic f U) (hp : p ∈ U) (hk :
   have t : Tendsto (fun z => C*‖z-p‖^(j-k)) (𝓝 p) (𝓝 0) := by
     simpa [zero_pow (Nat.sub_pos_of_lt v).ne'] using
       (show Continuous (fun z : ℂ => C*‖z-p‖^(j-k)) by fun_prop).tendsto p
-  obtain ⟨z,hz,n,hc,ha⟩ := (m.and (self_mem_nhdsWithin.and
+  obtain ⟨z,hz,n,hc,ha⟩ := (m.and ((eventually_mem_set.mpr self_mem_nhdsWithin).and
     (b.and ((t.eventually (gt_mem_nhds u)).filter_mono nhdsWithin_le_nhds)))).exists
   have w := norm_pos_iff.mpr (sub_ne_zero.mpr (show z ≠ p from n))
   rw [norm_div,norm_pow,div_le_iff₀ (pow_pos w _)] at hc
@@ -101,10 +101,10 @@ theorem exercise_5_1_6_a :
       cases n with
       | zero => simp [G]
       | succ m =>
-        let Q := X^2*(P-derivative P)
+        let Q : ℝ[X] := Polynomial.X^2*(P-derivative P)
         have b : deriv (G P) = (G Q) * (fun x => 2*x) := by
           ext x
-          simpa [G,Q,Function.comp_def] using
+          simpa only [G,Q,Function.comp_apply,Pi.mul_apply,Function.comp_def,Pi.pow_apply,Nat.cast_ofNat, Nat.reduceSub,pow_one,mul_one] using!
             ((expNegInvGlue.hasDerivAt_polynomial_eval_inv_mul P (x^2)).comp x
               ((hasDerivAt_id' x).pow 2)).deriv
         have c : ContDiff ℝ m (G Q) :=
@@ -136,13 +136,17 @@ theorem exercise_5_1_7 (a : AnalyticAt ℂ f p) (b : AnalyticAt ℂ g p)
   have K : meromorphicOrderAt (deriv f / deriv g) p = ((i:ℤ)-j : ℤ) := by
     rw [meromorphicOrderAt_div a.deriv.meromorphicAt b.deriv.meromorphicAt,
       a.deriv.meromorphicOrderAt_eq,b.deriv.meromorphicOrderAt_eq,derivativeOrder I,derivativeOrder J]
-    simp [Nat.cast_sub I.1,Nat.cast_sub J.1,sub_sub_sub_cancel_right]
+    change (↑(↑(i-1:ℕ):ℤ) : WithTop ℤ) - ↑(↑(j-1:ℕ):ℤ) = _
+    change (↑(↑(i-1:ℕ) - ↑(j-1:ℕ) : ℤ) : WithTop ℤ) = _
+    apply congrArg (fun t : ℤ => (t : WithTop ℤ))
+    have := I.1; have hj := J.1; omega
   rcases lt_or_ge i j with h|h
   · right
     rw [tendsto_cobounded_iff_meromorphicOrderAt_neg d,
       tendsto_cobounded_iff_meromorphicOrderAt_neg D,H,K]
-    simp [h]
-  have N : 0 ≤ meromorphicOrderAt (f/g) p := by rw [H]; simp [h]
+    have h' : ((↑((i:ℤ)-j)) : WithTop ℤ) < 0 := WithTop.coe_lt_coe.mpr (show (i:ℤ)-j < 0 by omega)
+    exact ⟨h',h'⟩
+  have N : 0 ≤ meromorphicOrderAt (f/g) p := by rw [H]; exact WithTop.coe_le_coe.mpr (show 0 ≤ (i:ℤ)-j by omega)
   obtain ⟨F,A,E⟩ := d.meromorphicOrderAt_nonneg_iff.mp N
   have L : f =ᶠ[𝓝 p] F*g := by
     refine (eventually_nhdsWithin_iff.mp (E.and t)).mono ?_
@@ -154,7 +158,8 @@ theorem exercise_5_1_7 (a : AnalyticAt ℂ f p) (b : AnalyticAt ℂ g p)
     apply tendsto_zero_of_meromorphicOrderAt_pos
     rw [meromorphicOrderAt_div b.meromorphicAt b.deriv.meromorphicAt,zeroSigned J,
       b.deriv.meromorphicOrderAt_eq,derivativeOrder J]
-    simp [Nat.cast_sub J.1]
+    change 0 < (↑(j:ℤ) : WithTop ℤ) - ↑(↑(j-1:ℕ):ℤ)
+    exact WithTop.coe_lt_coe.mpr (show 0 < (j:ℤ)-↑(j-1:ℕ) by have := J.1; omega)
   obtain ⟨G,B,C,R⟩ := b.deriv.analyticOrderAt_eq_natCast.mp (derivativeOrder J)
   have P := A.deriv.continuousAt.tendsto.mono_left (nhdsWithin_le_nhds : 𝓝[≠] p ≤ 𝓝 p)
   have Q := A.continuousAt.tendsto.mono_left (nhdsWithin_le_nhds : 𝓝[≠] p ≤ 𝓝 p)

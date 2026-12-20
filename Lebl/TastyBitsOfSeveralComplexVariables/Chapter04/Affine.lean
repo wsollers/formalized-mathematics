@@ -128,7 +128,7 @@ theorem theorem_4_5_7 (u : Chapter00.p006_l08 U) (ext : p150_l24 U) : definition
     intro t
     exact nq (by simpa [L,Chapter01.line,sub_eq_zero.mp t] using hz)
   obtain ⟨F,dF,eq⟩ := ext y (q-y) nz (fun z => (z-1)⁻¹)
-    ((differentiableOn_id.sub differentiableOn_const).inv ne)
+    ((differentiableOn_id.sub (differentiableOn_const _)).inv ne)
   obtain ⟨G,dG,a⟩ := h.2.2.2.2 F dF
   let C := connectedComponentIn (U ∩ W) x
   have mw := h.2.2.2.1.1
@@ -145,7 +145,7 @@ theorem theorem_4_5_7 (u : Chapter00.p006_l08 U) (ext : p150_l24 U) : definition
       norm_smul,m]
     exact mul_lt_mul_of_pos_right (mem_ball_zero_iff.mp hz) p
   have l : DifferentiableOn ℂ (fun z => (z-1) * G (L z)) (ball 0 2) :=
-    (differentiableOn_id.sub differentiableOn_const).mul (dG.comp d.differentiableOn map)
+    (differentiableOn_id.sub (differentiableOn_const _)).mul (dG.comp d.differentiableOn map)
   have near : (fun z => (z-1) * G (L z)) =ᶠ[𝓝 0] fun _ => (1:ℂ) := by
     have hy : L 0 ∈ C := by simpa [L,Chapter01.line] using s (mem_ball_self p)
     filter_upwards [d.continuous.continuousAt.preimage_mem_nhds (o.mem_nhds hy)] with z hz
@@ -170,7 +170,7 @@ theorem exercise_4_5_12 :
       simp [Space,p013_l04,Module.finrank_pi_fintype,Complex.finrank_real_complex]
     exact_mod_cast t
   have u : Chapter00.p006_l08 D := ⟨isOpen_univ.sdiff isClosed_singleton,
-    by simpa [D] using isConnected_compl_singleton_of_one_lt_rank rank (0 : Space 3)⟩
+    by simpa [D,compl_eq_univ_sdiff] using isConnected_compl_singleton_of_one_lt_rank rank (0 : Space 3)⟩
   refine ⟨D,u,fun b => ?_,fun A f d => ?_⟩
   · have h : patch D univ D := ⟨u.1,u.2.nonempty,fun _ t => ⟨t,mem_univ _⟩,
       ⟨isOpen_univ,isConnected_univ⟩,fun _ t =>
@@ -185,7 +185,7 @@ theorem exercise_4_5_12 :
       rw [p146_l07,eq] at d
       rw [eq]
       exact (corollary_2_1_5 le_rfl isOpen_univ z (mem_univ _) d).2
-    exact ⟨f,d.mono (fun z _ => ⟨mem_univ _,fun t => hit ⟨z,t⟩⟩),EqOn.refl _ _⟩
+    exact ⟨f,d.mono (fun z _ => ⟨mem_univ _,fun t => hit ⟨z,t⟩⟩),fun _ _ => rfl⟩
   refine ⟨g ∘ read A,h.comp (by unfold read; fun_prop) (fun _ _ => mem_univ _),fun z hz => ?_⟩
   simp only [comp_apply,read_place A z,e hz]
 abbrev PuncturedThreeSpaceExtendsFromPlanes := exercise_4_5_12

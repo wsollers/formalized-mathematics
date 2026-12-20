@@ -74,6 +74,7 @@ theorem p021_l29 (n : ℕ) :
     (∑ i ∈ range n, ((n : ℝ)-i + (i+1))) = (n : ℝ)*(n+1) := by
   have h : ∑ i ∈ range n, ((n : ℝ)-i + (i+1)) = (n : ℝ)*(n+1) := by
     simp [show ∀ i : ℕ, (n : ℝ)-i + (i+1) = (n : ℝ)+1 from fun _ => by ring]
+    ring
   refine ⟨?_,h⟩
   rw [sum_add_distrib,example_1_2_1] at h
   rw [example_1_2_1]; linarith

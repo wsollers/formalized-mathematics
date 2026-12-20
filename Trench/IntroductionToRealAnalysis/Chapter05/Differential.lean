@@ -28,9 +28,9 @@ theorem theorem_5_3_2 (h : HasPartial f a x i) (k : HasPartial g b x i) :
   change HasDerivAt (fun t : ℝ => f (x+t • axis i)) a 0 at h
   change HasDerivAt (fun t : ℝ => g (x+t • axis i)) b 0 at k
   refine ⟨h.add k,?_,fun e => ?_⟩
-  · simpa [HasPartial,Lebl.BasicAnalysis2.Chapter08.definition_8_3_8,HasLineDerivAt] using h.mul k
+  · simpa [HasPartial,Lebl.BasicAnalysis2.Chapter08.definition_8_3_8,HasLineDerivAt] using! h.mul k
   · simpa [HasPartial,Lebl.BasicAnalysis2.Chapter08.definition_8_3_8,HasLineDerivAt,mul_comm a]
-      using h.div k (by simpa using e)
+      using! h.div k (by simpa using e)
 
 abbrev p329_l09 := @Lebl.BasicAnalysis2.Chapter08.p060_l27
 
@@ -87,7 +87,7 @@ theorem theorem_5_3_6 {m : Fin n → ℝ} (h : HasFDerivAt f (p335_l10 m) x) (i 
 abbrev theorem_5_3_7 := @DifferentiableAt.continuousAt
 
 theorem p335_l41 (d : DifferentiableAt ℝ f x) :
-    ∃! L, HasFDerivAt f L x ∧ ∀ v, L v = ∑ i, part f x i*v i := by
+    ∃! L : E n →L[ℝ] ℝ, HasFDerivAt f L x ∧ ∀ v, L v = ∑ i, part f x i*v i := by
   refine ⟨_,⟨d.hasFDerivAt,fun v => ?_⟩,fun _ h => h.1.unique d.hasFDerivAt⟩
   simpa [smul_eq_mul,mul_comm] using p040_l11 d.hasFDerivAt v
 
@@ -131,12 +131,12 @@ theorem jet.rate {L : E n → ℝ} (h : jet f x L) : rates f x L := by
 theorem theorem_5_3_9 {A B : E n →L[ℝ] ℝ} (h : HasFDerivAt f A x) (k : HasFDerivAt g B x) :
     HasFDerivAt (f+g) (A+B) x ∧ HasFDerivAt (f*g) (f x • B + g x • A) x ∧
     (g x ≠ 0 → jet (f/g) x (fun v => (g x*A v-f x*B v)/g x^2)) := by
-  refine ⟨h.add k,h.mul k,fun e => jetOf (h.differentiableAt.div k.differentiableAt e) ?_⟩
+  refine ⟨h.add k,h.mul k,fun e => jetOf (show DifferentiableAt ℝ (f/g) x by rw [div_eq_mul_inv]; exact h.differentiableAt.mul (k.differentiableAt.inv e)) ?_⟩
   intro v
   have u := h.hasLineDerivAt v
   have w := k.hasLineDerivAt v
   unfold HasLineDerivAt at *
-  simpa [mul_comm (A v)] using u.div w (by simpa using e)
+  simpa [mul_comm (A v)] using! u.div w (by simpa using e)
 
 theorem theorem_5_3_10 (d : ∀ᶠ y in 𝓝 x, ∀ i, HasPartial f (part f y i) y i)
     (c : ∀ i, ContinuousAt (fun y => part f y i) x) : HasFDerivAt f (p335_l10 (part f x)) x := by
@@ -171,7 +171,7 @@ theorem p339_l39 {S : Set (E n)} (h : p339_l37 f S) (hx : x ∈ S) :
     DifferentiableAt ℝ f x := by
   obtain ⟨U,o,a,b⟩ := h
   have u := o.mem_nhds (a hx)
-  exact (theorem_5_3_10 (u.mono fun z hz i => (b i).1 z hz)
+  exact (theorem_5_3_10 ((eventually_mem_set.mpr u).mono fun z hz i => (b i).1 z hz)
     (fun i => (b i).2.continuousAt u)).differentiableAt
 
 abbrev exercise_5_3_13 := @lemma_5_3_8

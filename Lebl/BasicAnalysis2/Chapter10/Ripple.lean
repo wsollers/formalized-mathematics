@@ -1,6 +1,8 @@
 import Lebl.BasicAnalysis2.Chapter10.Discs
 import Lebl.BasicAnalysis2.Chapter10.Oscillation
 
+import Mathlib.Analysis.Real.Pi.Bounds
+
 noncomputable section
 namespace Lebl.BasicAnalysis2.Chapter10
 open Metric Real Set Filter Function
@@ -104,10 +106,10 @@ theorem p117_l35 (x : ℝ) : Osc univ RapidSine x = if x = 0 then 2 else 0 := by
     refine le_iInf fun r => le_iInf fun hr => ?_
     have v := edist_le_ediam_of_mem (hit r hr (π/2)) (hit r hr (-(π/2)))
     norm_num [sin_neg,edist_dist,Real.dist_eq] at v
-    exact v
+    simpa [Spread,p117_l10] using v
   rename_i h
   exact (proposition_10_4_1 (mem_univ x)).mp
-    ((continuousAt_const.div continuousAt_id h).sin.continuousWithinAt)
+    ((continuous_sin.continuousAt.comp (continuousAt_const.div continuousAt_id h)).continuousWithinAt)
 abbrev RapidSineSpread := p117_l35 -- 117:35-37 Every neighborhood of zero contains both extrema; all other centers have zero oscillation.
 
 end Lebl.BasicAnalysis2.Chapter10

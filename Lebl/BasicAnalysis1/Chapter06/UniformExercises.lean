@@ -52,7 +52,7 @@ theorem p232_l111 : UC slide id univ ∧
     ∀ n, 2 ≤ slide n (idx n) * slide n (idx n) - idx n * idx n := by
   refine ⟨uniformMajorant example_2_1_4 ?_,fun n => ?_⟩
   · intro n x _
-    simp [slide,abs_of_pos (show 0 < reciprocal n from one_div_pos.mpr (idxPos n))]
+    simp [slide,abs_of_pos (idxPos n),abs_of_pos (show 0 < reciprocal n from one_div_pos.mpr (idxPos n))]
   have w : idx n * reciprocal n = 1 := by
     unfold reciprocal; field_simp [(idxPos n).ne']
   unfold slide
@@ -146,8 +146,7 @@ theorem exercise_6_1_11 {a b : ℝ} {h : ℝ → ℝ} (e : a ≤ b) (t : Continu
     c.continuousOn
   have z := u y (show y ∈ Icc (a-1) (b+1) from
     ⟨by linarith [hx.1,hy.1],by linarith [hx.2,hy.2]⟩) x
-    ⟨by linarith [hx.1],by linarith [hx.2]⟩ (by rw [Real.dist_eq]; exact abs_lt.mpr
-      ⟨by linarith [hy.1,v n hn],by linarith [hy.2,v n hn]⟩)
+    ⟨by linarith [hx.1],by linarith [hx.2]⟩ (by rw [Real.dist_eq]; exact abs_lt.mpr ⟨by linarith [hy.1,v n hn],by linarith [hy.2,v n hn]⟩)
   rw [Real.dist_eq,w hx] at z
   rw [q,show idx n/2*(flat a b h y*(x+reciprocal n-(x-reciprocal n))) =
     flat a b h y by unfold reciprocal; field_simp; ring]
@@ -166,7 +165,7 @@ theorem exercise_6_1_14_a {c : ℝ} (i : 0 ≤ c) (j : c < 1) :
       intro n x hx; rw [Real.norm_eq_abs,abs_pow]
       exact pow_le_pow_left₀ (abs_nonneg _) (abs_le.mpr hx) n)
   exact shiftUniform (h.congr_right (g := fun x => 1/(1-x)) fun x hx => by
-    rw [tsum_geometric_of_abs_lt_one ((abs_le.mpr hx).trans_lt j),one_div])
+    dsimp only; rw [tsum_geometric_of_abs_lt_one ((abs_le.mpr hx).trans_lt j),one_div])
 abbrev UniformGeometricCore := @exercise_6_1_14_a
 
 theorem exercise_6_1_14_b :

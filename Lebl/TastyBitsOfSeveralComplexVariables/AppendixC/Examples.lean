@@ -20,7 +20,7 @@ private lemma azimuth_eq {θ r : ℝ} (h : θ ∈ Ioc (-π) π) (p : 0 < r) :
   have e : (⟨cos θ * r,sin θ * r⟩ : ℂ) =
       (r:ℂ) * (Complex.cos θ + Complex.sin θ * Complex.I) := by
     rw [← Complex.ofReal_cos,← Complex.ofReal_sin]
-    ext <;> simp [mul_comm]
+    apply Complex.ext <;> simp [-Complex.ofReal_cos,-Complex.ofReal_sin,mul_comm]
   rw [azimuth,e,Complex.arg_mul_cos_add_sin_mul_I p h]
 
 private lemma polar_exists (x y r : ℝ) (hr : 0 ≤ r) (h : x^2 + y^2 = r^2) :
@@ -32,8 +32,8 @@ private lemma polar_exists (x y r : ℝ) (hr : 0 ≤ r) (h : x^2 + y^2 = r^2) :
       simpa [z,sq] using h
     nlinarith [norm_nonneg z]
   refine ⟨z.arg,Complex.arg_mem_Ioc z,?_,?_⟩
-  · rw [mul_comm,← e,Complex.norm_mul_cos_arg]; rfl
-  rw [mul_comm,← e,Complex.norm_mul_sin_arg]; rfl
+  · rw [mul_comm,← e,Complex.norm_mul_cos_arg]
+  rw [mul_comm,← e,Complex.norm_mul_sin_arg]
 
 theorem p221_l71 : BijOn CirclePoint (Ioo (-π) π)
     ({x : R 2 | x 0 ^ 2 + x 1 ^ 2 = 1} \ {![-1,0]}) := by
@@ -71,7 +71,8 @@ theorem p221_l72 (t : ℝ) :
 abbrev CounterclockwiseCircle := p221_l72
 
 theorem p221_l88 : μH[1] ({![-1,0]} : Set (R 2)) = 0 := by
-  apply hausdorffMeasure_of_dimH_lt; simp
+  exact hausdorffMeasure_of_dimH_lt (s := ({![-1,0]} : Set (R 2))) (d := 1)
+    (by rw [dimH_singleton]; simp)
 abbrev OmittedCirclePointNull := p221_l88
 
 theorem example_C_3 (P Q : R 2 → ℂ)
@@ -89,9 +90,11 @@ theorem example_C_3 (P Q : R 2 → ℂ)
     ((q.comp c.continuousOn h).mul (by fun_prop)).intervalIntegrable
   rw [intervalIntegral.integral_add ip iq,intervalIntegral.integral_of_le (by linarith [pi_pos]),
     intervalIntegral.integral_of_le (by linarith [pi_pos]),CurveIntegral,p219_l39,Fin.sum_univ_two]
-  have e₀ : (fun t => CirclePoint t 0) = cos := rfl
-  have e₁ : (fun t => CirclePoint t 1) = sin := rfl
-  simp only [e₀,e₁,deriv_cos',deriv_sin,Matrix.cons_val_zero,Matrix.cons_val_one,
+  have e₀ (t : ℝ) : deriv (fun s => (CirclePoint s 0 : ℂ)) t = ((-sin t : ℝ) : ℂ) :=
+    (hasDerivAt_cos t).ofReal_comp.deriv
+  have e₁ (t : ℝ) : deriv (fun s => (CirclePoint s 1 : ℂ)) t = (cos t : ℂ) :=
+    (hasDerivAt_sin t).ofReal_comp.deriv
+  simp only [e₀,e₁,Matrix.cons_val_zero,Matrix.cons_val_one,
     Measure.restrict_congr_set Ioo_ae_eq_Ioc]
 abbrev CircleLineIntegral := example_C_3
 
@@ -163,8 +166,8 @@ theorem p222_l40 :
   have h : ContDiff ℝ 1 (fun t => SpherePoint t π) := by
     apply contDiff_pi.mpr; intro i
     fin_cases i <;> simp [SpherePoint,p222_l33] <;> fun_prop
-  apply hausdorffMeasure_of_dimH_lt
-  exact ((dimH_mono p222_l39).trans h.dimH_range_le).trans_lt (by norm_num)
+  exact hausdorffMeasure_of_dimH_lt (d := 2)
+    (((dimH_mono p222_l39).trans h.dimH_range_le).trans_lt (by norm_num))
 abbrev MeridianAreaZero := p222_l40
 
 def jac (i j : Fin 3) (ψ θ : ℝ) :=
@@ -178,8 +181,10 @@ theorem p222_l53 (ψ θ : ℝ) :
   have b := ((hasDerivAt_sin ψ).const_mul (sin θ)).deriv
   have c := ((hasDerivAt_cos θ).mul_const (sin ψ)).deriv
   have d := ((hasDerivAt_sin θ).mul_const (sin ψ)).deriv
-  simp only [jac,SpherePoint,p222_l33,Matrix.cons_val_zero,Matrix.cons_val_one,
-    Matrix.cons_val_two,Matrix.vecHead,Matrix.vecTail,a,b,c,d,(hasDerivAt_cos ψ).deriv,deriv_const]
+  have x (s t) : SpherePoint s t 0 = cos t * sin s := rfl
+  have y (s t) : SpherePoint s t 1 = sin t * sin s := rfl
+  have z (s t) : SpherePoint s t 2 = cos s := rfl
+  simp only [jac,x,y,z,a,b,c,d,(hasDerivAt_cos ψ).deriv,deriv_const]
   refine ⟨?_,by ring,by ring⟩
   linear_combination (cos ψ * sin ψ) * cos_sq_add_sin_sq θ
 abbrev SphericalMinors := p222_l53
@@ -218,8 +223,8 @@ theorem p222_l62_counterexample :
     (∫ ψ in -π..π, ∫ _θ in (0:ℝ)..π/2, sin ψ * cos ψ) = 0 ∧ π ≠ 0 := by
   refine ⟨?_,?_,pi_pos.ne'⟩
   · simp [integral_sin_mul_cos₁,intervalIntegral.integral_const]; ring
-  simp only [intervalIntegral.integral_const,smul_eq_mul,intervalIntegral.integral_const_mul,
-    integral_sin_mul_cos₁,sin_neg,sin_pi]
+  simp only [intervalIntegral.integral_const,smul_eq_mul,sub_zero]
+  rw [intervalIntegral.integral_const_mul,integral_sin_mul_cos₁,sin_neg,sin_pi]
   ring
 abbrev ReversedLimitsFail := p222_l62_counterexample
 

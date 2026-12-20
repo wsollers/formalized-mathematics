@@ -36,9 +36,9 @@ theorem exercise_3_4_2 :
     have u : z.re^2 + z.im^2 = 1 := by
       have a : ‖z‖ = 1 := by simpa [mem_sphere] using hz
       rw [sq z.re,sq z.im,← normSq_apply,normSq_eq_norm_sq,a]; norm_num
-    rw [norm_le_zero_iff,G,e z hz]
+    unfold G; rw [norm_le_zero_iff,e z hz]
     apply Complex.ext <;> simp [sq] <;> nlinarith
-  simp [G] at b
+  norm_num [G] at b
 abbrev NoDiscExtension := exercise_3_4_2
 
 theorem example_3_3_2 :
@@ -60,7 +60,7 @@ theorem example_3_3_2 :
       have h' : z.re*z.re + z.im*z.im = 1 := by
         rw [← normSq_apply,normSq_eq_norm_sq,one]; norm_num
       apply Complex.ext <;> simp [sq] <;> nlinarith
-    rw [G,← t,← mul_sub,norm_mul,norm_mul,one,← dist_eq_norm_sub,dist_comm]
+    unfold G; rw [← t,← mul_sub,norm_mul,norm_mul,one,← dist_eq_norm_sub,dist_comm]
     norm_num
     linarith [hk z hz]
   norm_num [G] at b
@@ -97,7 +97,7 @@ theorem p118_l03 {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [Complete
   · let P := ContinuousLinearMap.fst ℂ ℂ E
     have t := proposition_2_3_2_inclusion hr (eqn _ hp.1) P.differentiableAt
       (show MapsTo P M S from fun _ h => h.1) hv
-    rw [ContinuousLinearMap.fderiv] at t
+    rw [show fderiv ℂ Prod.fst p = P from P.fderiv] at t
     have a : fderiv ℝ radial p.1 v.1 = 0 := t.1
     have b : fderiv ℝ radial p.1 (I*v.1) = 0 := t.2
     have z : v.1 = 0 := by
@@ -241,7 +241,7 @@ theorem exercise_3_3_10 {K : Set (Space n × ℂ)} (k : IsCompact K) (m : K ⊆ 
     obtain ⟨lo,hi⟩ := abs_le.mp b'
     exact ⟨div_nonneg (by linarith) (by positivity),(div_le_iff₀ (by positivity)).mpr (by linarith)⟩⟩
   have ht : t s = z.2.re := by unfold t s; dsimp; field_simp; ring
-  have zz : (z.2.re:ℂ) = z.2 := by ext <;> simp [show z.2.im = 0 from m hz]
+  have zz : (z.2.re:ℂ) = z.2 := by apply Complex.ext <;> simp [show z.2.im = 0 from m hz]
   have eu : u z.2 = (s.val:ℂ) := by
     unfold u s; dsimp; push_cast; rw [zz]
   have E : bernsteinApproximation l F s ⟨z,hz⟩ = G l (pack z) := by
@@ -269,7 +269,8 @@ theorem exercise_3_3_9 (n : ℕ) :
   apply ((reCLM.analyticAt _).comp (a.comp (L.analyticAt 0))).congr
   have t : Tendsto L (𝓝 0) (𝓝 0) := by simpa using L.continuous.tendsto 0
   filter_upwards [t.eventually e] with x hx
-  simp [hx (by simp [flat,L]),flatCut,L]
+  have q := hx (by simp [flat,L])
+  simpa [flatCut,L] using congrArg Complex.re q
 abbrev ApproximationWithoutAnalyticity := exercise_3_3_9
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter03

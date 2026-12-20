@@ -14,7 +14,7 @@ theorem p176_l47 (q : ℕ → ℝ) {x : ℝ} (hx : x ∈ Icc (0:ℝ) 1) :
     Lebl.BasicAnalysis1.Chapter05.area (JumpSeries q) 0 x = JumpPrimitive q x := by
   have h := (exercise_7_2_10_a q).1
   exact Lebl.BasicAnalysis1.Chapter05.p185_l60
-    (Lebl.BasicAnalysis1.Chapter05.exercise_5_2_14_a hx.1 h.monotoneOn) h.intervalIntegrable
+    (Lebl.BasicAnalysis1.Chapter05.exercise_5_2_14_a hx.1 (h.monotoneOn _)) h.intervalIntegrable
 abbrev RiemannJumpPrimitive := @p176_l47
 
 private lemma gap (q : ℕ → ℝ) (n : ℕ) {x : ℝ} (h : x < q n) :

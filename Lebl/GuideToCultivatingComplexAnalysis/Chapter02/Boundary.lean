@@ -208,7 +208,9 @@ theorem exercise_2_3_6 (z : ℂ) :
       (t.eventually (eventually_ge_atTop ‖z‖⁻¹))).exists
     have e := one_le_pow₀ ((inv_le_iff_one_le_mul₀ (norm_pos_iff.mpr hz)).mp hk) (n := n+1)
     apply e.not_gt
-    simpa [jump,mul_pow,norm_mul,norm_pow,mul_comm] using k
+    have e' : ‖(n:ℂ)+1‖ = (n:ℝ)+1 := by
+      simpa using (Complex.norm_natCast (n+1))
+    simpa [jump,mul_pow,norm_mul,norm_pow,mul_comm,e'] using k
 abbrev LacunaryVersusDense := exercise_2_3_6
 
 theorem exercise_2_3_7 (h : OrderedSum (Term c 0 1) w) (k : ¬Absolute (Term c 0 1)) :

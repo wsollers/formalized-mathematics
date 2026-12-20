@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter05
 open Set Metric Complex Chapter02 Chapter03 Chapter04
-open Real (π)
+open scoped Real
 
 private lemma twoRootIntegral {a b : ℂ} (u : ‖a‖ < 1) (v : 1 < ‖b‖) :
     circleIntegral (fun z => 1/((z-a)*(z-b))) 0 1 = τ/(a-b) := by
@@ -17,9 +17,7 @@ private lemma twoRootIntegral {a b : ℂ} (u : ‖a‖ < 1) (v : 1 < ‖b‖) :
   have E : deriv D a = a-b := by
     simpa [D] using (((hasDerivAt_id' a).sub_const a).mul
       ((hasDerivAt_id' a).sub_const b)).deriv
-  have S : SimpleZero D a := ⟨one_pos,A,by simpa using
-    A.analyticOrderAt_eq_one_of_zero_deriv_ne_zero (by simp [D])
-      (by rw [E]; exact sub_ne_zero.mpr n)⟩
+  have S : SimpleZero D a := ⟨one_pos,A,by simpa using A.analyticOrderAt_eq_one_of_zero_deriv_ne_zero (by simp [D]) (by rw [E]; exact sub_ne_zero.mpr n)⟩
   have r : Res F a = 1/(a-b) := by
     unfold F
     rw [proposition_5_3_5 analyticAt_const S,E]
@@ -63,7 +61,7 @@ theorem example_5_3_7 {c : ℝ} (h : 1 < c) :
     rw [show b = ((-c-s:ℝ):ℂ) by push_cast; rfl,norm_real,Real.norm_eq_abs]
     linarith [neg_le_abs (-c-s)]
   let F := fun z => 1/((z-a)*(z-b))
-  have E : ((∫ t in (0:ℝ)..2*π, 1/(c+Real.cos t)):ℂ) = -2*I*circleIntegral F 0 1 := by
+  have E : Complex.ofReal (∫ t in (0:ℝ)..2*π, 1/(c+Real.cos t)) = -2*I*circleIntegral F 0 1 := by
     rw [← intervalIntegral.integral_ofReal,circleIntegral,← intervalIntegral.integral_const_mul]
     apply intervalIntegral.integral_congr
     intro t _
@@ -76,7 +74,7 @@ theorem example_5_3_7 {c : ℝ} (h : 1 < c) :
       rw [show (z-(-c+s))*(z-(-c-s)) = (z+c)^2-(s:ℂ)^2 by ring,Q]
       field_simp
       <;> ring
-    rw [deriv_circleMap,smul_eq_mul,show circleMap 0 1 t = z by simp [circleMap_zero,z]]
+    dsimp only; rw [deriv_circleMap,smul_eq_mul,show circleMap 0 1 t = z by simp [circleMap_zero,z]]
     change ((1/(c+Real.cos t):ℝ):ℂ) = -2*I*(z*I*(1/((z-a)*(z-b))))
     rw [L,ofReal_div,ofReal_one,ofReal_add]
     have l : (c:ℂ)+Real.cos t ≠ 0 := by
@@ -112,7 +110,7 @@ theorem exercise_5_3_7_a :
     field_simp [positiveCos t]
     <;> ring
   simp_rw [e]
-  rw [intervalIntegral.integral_sub intervalIntegrable_const
+  erw [intervalIntegral.integral_sub intervalIntegrable_const
     ((continuous_const.mul kernelContinuous).intervalIntegrable _ _),
     intervalIntegral.integral_const,intervalIntegral.integral_const_mul,kernelIntegral,smul_eq_mul]
   ring
@@ -128,11 +126,11 @@ theorem exercise_5_3_7_b :
       (a := 0) (b := π) (2*π)
     simp only [Real.cos_two_pi_sub,show 2*π-π = π by ring,sub_zero] at u
     have v := intervalIntegral.integral_add_adjacent_intervals
-      (kernelContinuous.intervalIntegrable 0 π) (kernelContinuous.intervalIntegrable π (2*π))
+      (kernelContinuous.intervalIntegrable (μ := MeasureTheory.volume) 0 π) (kernelContinuous.intervalIntegrable π (2*π))
     rw [← u,kernelIntegral] at v
     linear_combination v/2
   simp_rw [e]
-  rw [intervalIntegral.integral_sub
+  erw [intervalIntegral.integral_sub
     ((continuous_const.sub Real.continuous_cos).intervalIntegrable _ _)
     ((continuous_const.mul kernelContinuous).intervalIntegrable _ _),
     intervalIntegral.integral_sub intervalIntegrable_const (Real.continuous_cos.intervalIntegrable _ _),

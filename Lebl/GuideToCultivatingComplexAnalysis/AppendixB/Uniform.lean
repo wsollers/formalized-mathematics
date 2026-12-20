@@ -7,6 +7,7 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixB
 open Lebl.BasicAnalysis1.Chapter06 Set Filter
+open scoped BoundedContinuousFunction
 open scoped Topology ENNReal
 
 variable {X : Type*} {S : Set X} {F G : ℕ → X → ℝ} {f g : X → ℝ}
@@ -45,7 +46,7 @@ theorem exercise_B_1_1_a :
   have j := k.comp w (show MapsTo (fun x : ℝ => 1-x) (Icc 0 1) (Icc 0 1) from
     fun x hx => ⟨sub_nonneg.mpr hx.2, sub_le_self _ hx.1⟩)
   apply pinJump
-  simpa [Function.comp_def, endSpike, pin] using j
+  simpa [Function.comp_def, endSpike, pin] using! j
 abbrev PowerLimitHasEndpointJump := exercise_B_1_1_a
 
 theorem exercise_B_1_1_b :

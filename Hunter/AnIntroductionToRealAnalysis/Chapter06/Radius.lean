@@ -141,8 +141,9 @@ lemma scalar_ball (a : ℕ → ℝ) (c : ℝ) (hr : 0 < radius a) :
     HasFPowerSeriesOnBall (value a c) (ofScalars ℝ a) c (radius a) := by
   refine ⟨le_rfl, hr, fun {z} hz => ?_⟩
   have h : ‖c + z - c‖ₑ < radius a := by simpa [edist_eq_enorm_sub] using hz
-  simpa only [atPoint, Terms, definition_6_1, add_sub_cancel_left,
-    ofScalars_apply_eq, smul_eq_mul] using inside_sum h
+  have hs := inside_sum h
+  unfold atPoint Terms definition_6_1 at hs
+  simpa only [add_sub_cancel_left, ofScalars_apply_eq, smul_eq_mul] using hs
 
 theorem p079_l17 (a : ℕ → ℝ) (c : ℝ) (hr : (r : ℝ≥0∞) < radius a) :
     uniformSum (Terms a c) (value a c) {t | |t - c| ≤ (r : ℝ)} ∧

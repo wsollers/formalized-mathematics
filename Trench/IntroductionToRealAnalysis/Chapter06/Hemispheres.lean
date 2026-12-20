@@ -86,7 +86,7 @@ theorem p429_l22 {f : E 2 → ℝ} (c : ContinuousOn f (closedBall 0 1))
   have m : (!₂[1/√3,1/√3] : E 2) ∈ closedBall 0 1 := by
     rw [mem_closedBall,dist_zero_right]
     have a := normSquarePlane !₂[1/√3,1/√3]
-    norm_num [div_pow,sq_sqrt] at a; nlinarith
+    norm_num [div_pow,sq_sqrt] at a ⊢; nlinarith
   have t := r m
   change f _ = -upper _ at t
   rw [p] at t

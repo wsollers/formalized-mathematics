@@ -35,8 +35,8 @@ theorem p307_l23 [NeZero n] {S : Set (E n)} (h : definition_5_1_21 S) :
   intro x hx
   by_cases m : x ∈ interior S
   · exact accPt_iff_frequently_nhdsNE.mpr
-      (mem_nhdsWithin_of_mem_nhds (isOpen_interior.mem_nhds m) :
-        ∀ᶠ y in 𝓝[≠] x, y ∈ interior S).frequently
+      (Eventually.frequently (show ∀ᶠ y in 𝓝[≠] x, y ∈ interior S from
+        mem_nhdsWithin_of_mem_nhds (isOpen_interior.mem_nhds m)))
   · have a := (p307_l22 h).2 hx
     rw [closure_eq_self_union_derivedSet] at a
     exact a.resolve_left m
@@ -92,7 +92,7 @@ theorem p319_l15 {u v : E n → EReal} {s t : EReal}
     Tendsto (fun y => u y-v y) F (𝓝 (s-t)) := by
   have h := transfer_5_2_2_1_28 p q.neg (by simpa [Ne,EReal.neg_eq_bot_iff] using a)
     (by simpa [Ne,EReal.neg_eq_top_iff] using b)
-  simpa only [sub_eq_add_neg,Pi.add_apply,Pi.neg_apply] using h
+  simpa only [sub_eq_add_neg,Pi.add_apply,Pi.neg_apply] using! h
 
 theorem p319_l16 {s : EReal} {r : ℝ} (u : Tendsto (fun x => (f x : EReal)) F (𝓝 s))
     (v : (r ≠ 0 ∧ Tendsto g F (𝓝 r)) ∨ (r = 0 ∧ (Tendsto g F atTop ∨ Tendsto g F atBot)))
@@ -118,11 +118,11 @@ theorem answer_5_2_9_e_counterexample :
     Continuous rootTrace ∧ EqOn (fun x => sin (x 0-x 1)/√(x 0-x 1)) rootTrace U := by
   intro U
   have e : closure U = {x | x 1 ≤ x 0} := by
-    refine Subset.antisymm (closure_minimal (fun _ h => le_of_lt h)
+    refine Subset.antisymm (closure_minimal (fun z h => (show z 1 < z 0 from h).le)
       (isClosed_le (coord 1) (coord 0))) ?_
     intro x hx
     have h : Tendsto (fun t : ℝ => x+t • axis 0) (𝓝[>] 0) (𝓝 x) := by
-      simpa [path] using (pathDeriv x (axis 0) 0).continuousAt.tendsto.mono_left
+      simpa [path] using! (pathDeriv x (axis 0) 0).continuousAt.tendsto.mono_left
         (nhdsWithin_le_nhds (s := Ioi 0))
     apply mem_closure_of_tendsto h
     filter_upwards [self_mem_nhdsWithin] with t ht
@@ -153,11 +153,12 @@ theorem exercise_5_3_21_a_counterexample (h k : ℝ) (e : h ≠ 0) (a : h ≠ k)
   intro f
   have r (x : E 2) (i : Fin 2) : part f x i = ![x 1,x 0] i := by
     have d : HasPartial f (![x 1,x 0] i) x i := by
-      convert (ray x (axis i) 0).mul (ray x (axis i) 1) using 1
+      unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+      convert! (ray x (axis i) 0).mul (ray x (axis i) 1) using 1
       fin_cases i <;> simp [axis,EuclideanSpace.single_apply]
     exact d.lineDeriv
   refine ⟨by unfold f; fun_prop,fun i => ?_,fun u => ?_⟩
-  · simp_rw [slice,r]; fin_cases i <;> simp <;> fun_prop
+  · unfold slice; simp_rw [r]; fin_cases i <;> simp <;> fun_prop
   · rw [r,r]
     simpa [square,axis,EuclideanSpace.single_apply,f] using
       (show h*h ≠ h*k from fun p => a (mul_left_cancel₀ e p))
@@ -179,7 +180,7 @@ theorem exercise_5_3_21_b_counterexample :
     filter_upwards [(coord 1).continuousAt.eventually
       (gt_mem_nhds (show (0 : E 2) 1 < 1 from zero_lt_one))] with y hy
     exact (a y hy i).lineDeriv
-  · rw [(a !₂[1,t] ht.2 1).lineDeriv,(a !₂[0,t] ht.2 1).lineDeriv]
+  · unfold part; rw [(a !₂[1,t] ht.2 1).lineDeriv,(a !₂[0,t] ht.2 1).lineDeriv]
     norm_num [square,f,axis,EuclideanSpace.single_apply]
 
 theorem answer_5_3_8_counterexample :

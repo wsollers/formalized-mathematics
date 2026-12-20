@@ -13,7 +13,7 @@ def pulse (n : ℕ) (x : ℝ) : ℝ :=
 lemma pulsePos (n : ℕ) (x : ℝ) : 0 ≤ pulse n x := by unfold pulse; positivity
 lemma pulseCont (n : ℕ) : Continuous (pulse n) := by unfold pulse; fun_prop
 lemma pulseCut {n : ℕ} {x : ℝ} (h : 1/((n:ℝ)+2)^3 ≤ |x-(n+2)|) : pulse n x = 0 := by
-  simp [pulse,max_eq_left (sub_nonpos.mpr h)]
+  simp only [pulse,max_eq_left (sub_nonpos.mpr h),mul_zero]
 
 lemma pulseBudget (n : ℕ) {b : ℝ} (p : 0 ≤ b) :
     (∫ x in (0:ℝ)..b, pulse n x) ≤ 2*(1/idx n^2) := by
@@ -127,7 +127,7 @@ theorem exercise_4_4_31 :
     apply le_trans _ (Finset.single_le_sum (f := fun i => pulse i x) (fun i _ => pulsePos _ _)
       (Finset.mem_range.mpr (show n < N by exact_mod_cast e)))
     simp only [pulse,x,sub_self,abs_zero,sub_zero,max_eq_right (by positivity : 0 ≤ 1/((n:ℝ)+2)^3)]
-    field_simp
+    field_simp <;> exact le_rfl
   have v := m.trans_lt (k x (by unfold x; linarith))
   unfold x at v
   linarith [Nat.cast_nonneg (α := ℝ) n]

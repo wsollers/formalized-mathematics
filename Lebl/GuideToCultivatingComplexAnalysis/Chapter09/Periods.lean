@@ -38,7 +38,7 @@ lemma integerResidues (u : Simply U) (h : WithPoles g U S)
   have e : V \ ↑F = U \ S := by
     ext z
     have l : z ∈ (↑F : Set ℂ) → z ∈ S := fun y => ((m z).mp y).2
-    simp only [V,mem_sdiff]; tauto
+    simp only [V,Set.mem_sdiff]; tauto
   have D := theorem_5_3_2 F o sdiff_subset i a n (by rwa [e])
     (f := g) (by rw [e]; exact h.2.2.2.1)
   have I (p) (hp : p ∈ F) : ∃ k : ℤ, Winding A p * Res g p = k := by
@@ -68,8 +68,7 @@ theorem exercise_9_4_6_a (u : Simply U) (s : S ⊆ U) (h : sparse U S)
   let H := fun _ : ℂ => (μ p:ℂ)
   let X := fun z => z-p
   have v : AnalyticAt ℂ H p := analyticAt_const
-  have i : Isolated (H/X) p := (v.meromorphicAt.div (centeredSimple p).2.1.meromorphicAt)
-    .eventually_analyticAt.mono fun _ j => j.differentiableAt
+  have i : Isolated (H/X) p := (v.meromorphicAt.div (centeredSimple p).2.1.meromorphicAt).eventually_analyticAt.mono fun _ j => j.differentiableAt
   have eq : g = G + H/X := by ext z; simp [G,H,X]
   rw [eq,proposition_5_3_3 (show AnalyticAt ℂ G p from l p hp) i,
     proposition_5_3_5 v (centeredSimple p)]
@@ -140,23 +139,22 @@ lemma extendExp {p : ℂ} {k : ℕ} (v : 0 < k)
     have q := (t hz.1).2 hz.2
     have w : z-p ≠ 0 := sub_ne_zero.mpr hz.2
     have L : HasDerivAt R (R z*g z) z := by
-      convert ((((hasDerivAt_id' z).sub_const p).pow k).mul (j z hz.1).cexp) using 1
+      convert! ((((hasDerivAt_id' z).sub_const p).pow k).mul (j z hz.1).cexp) using 1
       unfold R G
       have u : (z-p)^(k-1) = (z-p)^k / (z-p) := by
         rw [pow_sub₀ _ w v,pow_one,div_eq_mul_inv]
-      rw [u]; field_simp; ring
-    convert q.2.div L (n z hz) using 1
+      rw [u]; simp only [Pi.pow_apply]; field_simp; ring
+    convert! q.2.div L (n z hz) using 1
     ring
   obtain ⟨C,c⟩ := proposition_2_2_1 (isOpen_ball.sdiff isClosed_singleton)
     (puncturedConnected p l) (fun z hz => (y z hz).differentiableAt) (fun z hz => (y z hz).deriv)
-  obtain ⟨x,hx⟩ : V.Nonempty := ((eventually_nhdsWithin_of_eventually_nhds
-    (eventually_mem_set.mpr (ball_mem_nhds p l))).and self_mem_nhdsWithin).exists
+  obtain ⟨x,hx⟩ : V.Nonempty := (show ∀ᶠ z in 𝓝[≠] p, z ∈ V from
+    inter_mem (mem_nhdsWithin_of_mem_nhds (ball_mem_nhds p l)) self_mem_nhdsWithin).exists
   have cn : C ≠ 0 := (c x hx) ▸ div_ne_zero ((t hx.1).2 hx.2).1 (n x hx)
   let W := fun z => exp (H z)*C
   have A : AnalyticAt ℂ W p :=
     (((show DifferentiableOn ℂ H (ball p r) from fun z hz =>
-      (j z hz).differentiableAt.differentiableWithinAt).analyticAt (ball_mem_nhds p l)).cexp)
-        .mul analyticAt_const
+      (j z hz).differentiableAt.differentiableWithinAt).analyticAt (ball_mem_nhds p l)).cexp).mul analyticAt_const
   have E : f =ᶠ[𝓝 p] fun z => (z-p)^k*W z := by
     filter_upwards [ball_mem_nhds p l] with z hz
     by_cases i : z = p

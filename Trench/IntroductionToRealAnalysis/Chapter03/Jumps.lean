@@ -11,8 +11,7 @@ private theorem rs_split (p : Part a b) (e : ∀ x ∈ Icc a b, k x = g x+h x+c)
   | point => exact ⟨0,0,rfl,rfl,by rw [show v = 0 from i,add_zero]⟩
   | cell w =>
     obtain ⟨t,ht,rfl⟩ := i
-    exact ⟨_,_,⟨t,ht,rfl⟩,⟨t,ht,rfl⟩,by rw [e _ (right_mem_Icc.mpr w.le),
-      e _ (left_mem_Icc.mpr w.le)]; ring⟩
+    exact ⟨_,_,⟨t,ht,rfl⟩,⟨t,ht,rfl⟩,by rw [e _ (right_mem_Icc.mpr w.le), e _ (left_mem_Icc.mpr w.le)]; ring⟩
   | join p q l r =>
     obtain ⟨_,_,i,j,rfl⟩ := i
     obtain ⟨_,_,m,n,rfl⟩ := l (fun t ht => e t ⟨ht.1,ht.2.trans q.le⟩) i
@@ -36,7 +35,7 @@ private theorem jump (h : ContinuousWithinAt f (Icc a b) c)
   intro ε t
   obtain ⟨η,i,j⟩ := smallProduct |v-u| t
   obtain ⟨δ,w,H⟩ := Metric.continuousWithinAt_iff.mp h η i
-  have aux {x y : ℝ} (p : Part x y) (hx : a ≤ x) (hy : y ≤ b)
+  have aux {x y s : ℝ} (p : Part x y) (hx : a ≤ x) (hy : y ≤ b)
       (hp : p.fine δ) (hv : rsTag p f g s) :
       |s-f c*(g y-g x)| ≤ η*|g y-g x| := by
     induction p generalizing s with
@@ -78,11 +77,11 @@ private theorem jump (h : ContinuousWithinAt f (Icc a b) c)
     simp only [h,k,sub_self,abs_zero,mul_zero] <;> first | exact t | rwa [mul_comm] | rwa [abs_sub_comm,mul_comm]
 
 inductive Plateau (f g : ℝ → ℝ) (a b : ℝ) : ℝ → ℝ → ℝ → Prop
-  | cell {x y u} (l : a ≤ x) (e : x < y) (r : y ≤ b)
+  | cell {x y u : ℝ} (l : a ≤ x) (e : x < y) (r : y ≤ b)
       (hx : ContinuousWithinAt f (Icc a b) x) (hy : ContinuousWithinAt f (Icc a b) y)
       (hg : ∀ t ∈ Ioo x y, g t = u) :
       Plateau f g a b x y (f x*(u-g x)+f y*(g y-u))
-  | append {x y z l r} (i : x < y) (j : y < z) :
+  | append {x y z l r : ℝ} (i : x < y) (j : y < z) :
       Plateau f g a b x y l → Plateau f g a b y z r → Plateau f g a b x z (l+r)
 
 private theorem plateaus (H : Plateau f g a b x y v) :
@@ -108,7 +107,7 @@ private theorem plateaus (H : Plateau f g a b x y v) :
     apply rs_add (c := -g y) p q
     intro t _
     rcases le_total t y with h|h
-    · rw [min_eq_right (h.trans j.le),min_eq_right h,min_eq_right (h.trans j.le),max_eq_left h]; ring
+    · rw [min_eq_right (h.trans j.le),min_eq_right h,max_eq_left h]; ring
     · rw [min_eq_left h,max_eq_right i.le,max_eq_right (le_min j.le h),
         max_eq_right (i.le.trans (le_min j.le h))]; ring
 
@@ -136,7 +135,7 @@ theorem exercise_3_1_14_corrected (l : a < d) (r : d < b)
     (hb : ContinuousWithinAt f (Icc a b) b)
     (i : ∀ t ∈ Ioo a d, g t = u) (j : ∀ t ∈ Ioo d b, g t = v) :
     HasStieltjes f g a b (f a*(u-g a)+f d*(v-u)+f b*(g b-v)) := by
-  convert exercise_3_1_15 (Plateau.append l r
+  convert! exercise_3_1_15 (Plateau.append l r
     (.cell le_rfl l r.le ha hd.continuousWithinAt i)
     (.cell l.le r le_rfl hd.continuousWithinAt hb j)) using 1
   ring

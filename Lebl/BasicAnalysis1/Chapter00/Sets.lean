@@ -63,7 +63,8 @@ abbrev SelectByPredicate := @p009_l20
 
 theorem p009_l26 : {x ∈ ({0, 1, 2} : Set ℕ) | x ≠ 2} = {0, 1} := by
   ext x
-  simp only [mem_sep_iff, mem_insert_iff, mem_singleton_iff]
+  change ((x ∈ ({0, 1, 2} : Set ℕ)) ∧ x ≠ 2) ↔ x ∈ ({0, 1} : Set ℕ)
+  simp only [mem_insert_iff, mem_singleton_iff]
   omega
 
 abbrev RemoveTwoBySelection := p009_l26
@@ -138,9 +139,9 @@ theorem p011_l27 (A : ℕ+ → Set α) (x : α) :
 abbrev PositiveIndexedMembership := @p011_l27
 
 theorem p011_l36 (A : ι → κ → Set α) (x : α) :
-    (x ∈ (⋃ i j, A i j) ↔ ∃ i j, x ∈ A i j) ∧
-    (x ∈ (⋂ i j, A i j) ↔ ∀ i j, x ∈ A i j) ∧
-    (⋃ i j, A i j) = (⋃ j i, A i j) ∧ (⋂ i j, A i j) = (⋂ j i, A i j) :=
+    (x ∈ (⋃ i, ⋃ j, A i j) ↔ ∃ i j, x ∈ A i j) ∧
+    (x ∈ (⋂ i, ⋂ j, A i j) ↔ ∀ i j, x ∈ A i j) ∧
+    (⋃ i, ⋃ j, A i j) = (⋃ j, ⋃ i, A i j) ∧ (⋂ i, ⋂ j, A i j) = (⋂ j, ⋂ i, A i j) :=
   ⟨mem_iUnion₂, mem_iInter₂, Set.iUnion_comm A, Set.iInter_comm A⟩
 
 abbrev DoubleIndexExchange := @p011_l36

@@ -2,6 +2,7 @@ import Lebl.BasicAnalysis2.Chapter11.Exponential
 import Lebl.BasicAnalysis2.Chapter11.Stone
 import Mathlib.Analysis.Fourier.AddCircle
 import Mathlib.Analysis.Calculus.SmoothSeries
+import Mathlib.Order.Filter.AtTopBot.Interval
 
 noncomputable section
 namespace Lebl.BasicAnalysis2.Chapter11
@@ -19,10 +20,10 @@ theorem p192_l23 (n : ℤ) (x : ℝ) : Mode n x = (phase x)^n ∧
   · simp [Mode,p192_l17,phase,← Complex.exp_int_mul,mul_assoc]
   · rw [fourier_coe_apply]
     unfold Mode p192_l17 phase Turn
-    push_cast; congr 1; field_simp; ring
+    push_cast; congr 1; field_simp <;> ring
 abbrev LaurentOnCircle := p192_l23 -- 192:23-35 The angular, periodic quotient and Laurent descriptions coincide.
 theorem modeNorm (n : ℤ) (x : ℝ) : ‖Mode n x‖ = 1 := by
-  simp [Mode,p192_l17,phase]
+  exact phaseNorm _
 theorem p192_l36 (n : ℤ) (x : ℝ) :
     HasDerivAt (Mode n) (Complex.I*n*Mode n x) x ∧
     HasDerivAt (deriv (Mode n)) (-(n:ℂ)^2*Mode n x) x := by
@@ -33,7 +34,7 @@ theorem p192_l36 (n : ℤ) (x : ℝ) :
     unfold Turn; push_cast; field_simp
   refine ⟨d x,?_⟩
   rw [show deriv (Mode n) = fun y => Complex.I*n*Mode n y from funext fun y => (d y).deriv]
-  convert (d x).const_mul (Complex.I*n) using 1
+  convert! (d x).const_mul (Complex.I*n) using 1
   linear_combination -((n:ℂ)^2*Mode n x)*Complex.I_sq
 abbrev ModeEigenvalues := p192_l36 -- 192:36-51 First and second derivatives diagonalize in the exponential modes.
 theorem p192_l52 (n : ℤ) : Function.Periodic (Mode n) Turn := by
@@ -51,13 +52,14 @@ theorem p193_l09 (c : ℤ → ℂ) (N : ℕ) (m : ℤ) :
     Continuous.integrable_of_hasCompactSupport (by unfold u; fun_prop) (HasCompactSupport.of_compactSpace _)
   rw [show TrigPolynomial c N = ∑ n ∈ frequencies N, u n by ext; simp [TrigPolynomial,p193_l03,u],
     fourierCoeff.sum _ _ i,Finset.sum_apply]
-  simp [u,fourierCoeff.const_mul,fourierCoeff_fourier,Pi.single_apply,eq_comm]
+  simp only [u,fourierCoeff.const_mul,fourierCoeff_fourier,Pi.single_apply]
+  simp [eq_comm]
 abbrev ExtractMode := p193_l09 -- 193:9-38 Integrating against the opposite frequency extracts exactly one coefficient, or zero outside the band.
 
 private theorem negateBand (N : ℕ) (u : ℤ → ℂ) :
     ∑ i ∈ frequencies N, u (-i) = ∑ i ∈ frequencies N, u i := by
   apply Finset.sum_bij' (fun i _ => -i) (fun i _ => -i)
-  all_goals simp [frequencies]; intros <;> omega
+  all_goals simp [frequencies] <;> intros <;> omega
 
 theorem proposition_11_8_1 (c : ℤ → ℂ) (N : ℕ) :
     (∀ z, conj (TrigPolynomial c N z) = TrigPolynomial c N z) ↔
@@ -94,7 +96,11 @@ theorem p194_l25 (f : ℝ → ℂ) (n : ℤ) :
     Spectrum f n = (1/Turn : ℝ) • ∫ x in -π..π, Mode (-n) x * f x := by
   unfold Spectrum p194_l22
   rw [fourierCoeffOn_eq_integral]
-  simp_rw [show π - -π = Turn by unfold Turn; ring,smul_eq_mul,(p192_l23 _ _).2]
+  rw [show π - -π = Turn by unfold Turn; ring]
+  congr 1
+  apply intervalIntegral.integral_congr
+  intro x _
+  exact congrArg (fun w : ℂ => w * f x) (p192_l23 (-n) x).2
 abbrev SpectrumIntegral := p194_l25 -- 194:22-29 Average over the period after multiplying by the negative frequency.
 
 theorem exercise_11_7_8 (f : ℝ → ℂ) (h : ContinuousOn f (Icc (-π) π)) (e : f (-π) = f π)
@@ -142,7 +148,7 @@ theorem theorem_11_8_13 (f g : PeriodL2) :
     HasSum (fun i => ‖fourierCoeff f i‖^2) (∫ x, ‖f x‖^2 ∂haarAddCircle) := by
   refine ⟨?_,?_,hasSum_sq_fourierCoeff f⟩
   · have t : Tendsto frequencies atTop atTop :=
-      Finset.tendsto_Icc_neg_atTop_atTop.comp tendsto_natCast_atTop_atTop
+      Finset.tendsto_Icc_neg
     have l := (hasSum_fourier_series_L2 f).comp t
     simpa [Function.comp_def] using ((tendsto_const_nhds (x := f)).sub l).norm.pow 2
   · simp_rw [← fourierBasis_repr,HilbertBasis.repr_apply_apply,inner_conj_symm]

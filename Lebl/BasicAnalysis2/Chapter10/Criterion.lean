@@ -49,7 +49,7 @@ lemma smallLocal (h : Riemann s f) {e : ℝ} (he : 0 < e) :
   change μ.real B ≤ μ.real {x | e ≤ D x} at z
   have v : (∫ x, D x ∂μ) = U s f P - L s f P := by
     unfold D μ
-    rw [integral_sub i l,j,r]; rfl
+    rw [integral_sub i l,j,r]
   exact hP.not_ge (v ▸ (mul_le_mul_of_nonneg_left z he.le).trans k)
 
 lemma regularOfRiemann (h : Riemann s f) : Regular s f := by
@@ -191,7 +191,7 @@ theorem proposition_10_1_10 (r : Riemann s f) (p : Riemann s g) (c : ℝ) :
   obtain ⟨C,u,h⟩ := r.2.1
   obtain ⟨D,v,k⟩ := p.2.1
   have l : Riemann s (fun x => c*f x) := by
-    apply ofRegular r.1 ⟨|c|*C,by positivity,fun x hx => by rw [abs_mul]; gcongr; exact h x hx⟩
+    apply ofRegular r.1 ⟨|c| * C,by positivity,fun x hx => by rw [abs_mul]; gcongr; exact h x hx⟩
     exact (regularOfRiemann r).mono fun x z hx => continuousWithinAt_const.mul (z hx)
   have b : Riemann s (fun x => f x+g x) := by
     apply ofRegular r.1 ⟨C+D,by positivity,fun x hx =>

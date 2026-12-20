@@ -20,7 +20,7 @@ theorem p215_l03 (h : 0 < a) (i : a ≤ b) (k : p ≠ 1) :
   apply primitive i (kernelContinuous p h) (F := fun x => x^(1-p)/(1-p))
   intro t ht
   have u := h.trans_le ht.1
-  convert (hasDerivAt_rpow_const (x := t) (p := 1-p) (.inl u.ne')).div_const (1-p) using 1
+  convert! (hasDerivAt_rpow_const (x := t) (p := 1-p) (.inl u.ne')).div_const (1-p) using 1
   rw [show 1-p-1 = -p by ring,rpow_neg u.le,kernel,one_div]
   field_simp [sub_ne_zero.mpr (Ne.symm k)]
 abbrev TruncatedPowerIntegral := @p215_l03
@@ -98,8 +98,9 @@ theorem squareTail (h : 0 < a) : HasTail (fun x => 1/x^2) a (1/a) := by
   apply t.congr'
   filter_upwards [eventually_ge_atTop a] with x hx
   have r := p215_l03 h hx (by norm_num : (2:ℝ) ≠ 1)
+  rw [show kernel 2 = (fun x : ℝ => 1/x^2) from funext fun x => by simp [kernel]] at r
   norm_num [kernel,show (1:ℝ)-2 = -1 by norm_num,rpow_neg_one] at r
-  rw [r]; ring
+  simpa [one_div,sub_eq_add_neg,add_comm,div_neg] using r.symm
 
 theorem HasTail.scale {L : ℝ} (t : HasTail f a L) (c : ℝ) :
     HasTail (fun x => c*f x) a (c*L) :=
@@ -152,7 +153,7 @@ theorem example_5_5_6 :
     rw [abs_div,abs_mul,abs_of_pos (by positivity : 0 < x+2),abs_of_pos (by positivity : 0 < x^3+1)]
     calc
       _ ≤ (1*(x+2))/x^3 := by gcongr; exact abs_sin_le_one _; linarith
-      _ ≤ (3*x)/x^3 := by gcongr; linarith
+      _ ≤ (3*x)/x^3 := by apply div_le_div_of_nonneg_right _ (by positivity); linarith
       _ = _ := by field_simp
   obtain ⟨L,t,_⟩ := proposition_5_5_5_i (r.sub zero_le_one) k ((squareTail zero_lt_one).scale 3)
   exact ⟨_,r.extend zero_le_one t⟩
@@ -174,7 +175,8 @@ theorem exercise_5_5_5 :
     AtRight f (-1) 0 2 ∧ AtLeft f 0 1 2 ∧ (2:ℝ)+2 = 4 := by
   intro f
   have k := exercise_5_5_1.2.1 (1/2) (by norm_num) (by norm_num)
-  norm_num [kernel,← sqrt_eq_rpow] at k
+  rw [show kernel (1/2) = (fun t : ℝ => 1/√t) from funext fun t => by rw [kernel,sqrt_eq_rpow]] at k
+  norm_num [-one_div] at k
   have i (x : ℝ) (hx : x ∈ Ioc (0:ℝ) 1) :
       Has f x 1 (area (fun t => 1/√t) x 1) :=
     p188_l43 (k.2.1 _ hx) fun _ j => by simp [f,abs_of_nonneg (hx.1.le.trans j.1)]
@@ -192,11 +194,11 @@ theorem exercise_5_5_5 :
     ⟨zero_lt_one,fun x hx => (i x hx).1,k.2.2.congr' ?_⟩,by norm_num⟩
   · have t : Tendsto (fun x : ℝ => -x) (𝓝[<] 0) (𝓝[>] 0) := by
       apply tendsto_nhdsWithin_iff.mpr
-      exact ⟨by simpa using (tendsto_id.mono_left nhdsWithin_le_nhds).neg,
-        self_mem_nhdsWithin.mono fun _ h => neg_pos.mpr h⟩
-    exact (k.2.2.comp t).congr' ((Ico_mem_nhdsLT (by norm_num : (-1:ℝ) < 0)).mono
+      exact ⟨by simpa using (tendsto_id.mono_left (nhdsWithin_le_nhds (a := (0:ℝ)) (s := Iio 0))).neg,
+        (eventually_mem_set.mpr self_mem_nhdsWithin).mono fun _ h => mem_Ioi.mpr (neg_pos.mpr (mem_Iio.mp h))⟩
+    exact (k.2.2.comp t).congr' ((eventually_mem_set.mpr (Ico_mem_nhdsLT (by norm_num : (-1:ℝ) < 0))).mono
       fun x hx => (j x hx).2.symm)
-  exact (Ioc_mem_nhdsGT zero_lt_one).mono fun x hx => (i x hx).2.symm
+  exact (eventually_mem_set.mpr (Ioc_mem_nhdsGT zero_lt_one)).mono fun x hx => (i x hx).2.symm
 abbrev SplitSquareRootSingularity := exercise_5_5_5
 
 end Lebl.BasicAnalysis1.Chapter05

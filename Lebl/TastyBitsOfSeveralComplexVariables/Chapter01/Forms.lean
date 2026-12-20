@@ -84,7 +84,7 @@ theorem p016_l71 (n : ℕ) :
       split_ifs <;> first | rfl | omega
     simp_rw [h₁,h₂]
     rw [Fintype.prod_ite_mem]
-    simp
+    simp; rfl
   have right (i : Fin n) : s (Fin.natAdd n i) = 1 := by
     apply Finset.prod_eq_one
     intro j hj
@@ -96,10 +96,11 @@ theorem p016_l71 (n : ℕ) :
     change (∏ i, s i) = _
     rw [Fin.prod_univ_add]
     simp_rw [left,right]
-    rw [Finset.prod_pow_eq_pow_sum, ← Finset.sum_range_id, ← Fin.sum_univ_eq_sum_range]
-    simp
+    rw [Finset.prod_const_one,mul_one]
+    refine (Finset.prod_pow_eq_pow_sum Finset.univ (fun i : Fin n => i.val) (-1 : ℤˣ)).trans ?_
+    exact congrArg ((-1 : ℤˣ) ^ ·) ((Fin.sum_univ_eq_sum_range (fun i => i) n).trans (Finset.sum_range_id n))
   rw [Matrix.det_permutation, h]
-  simp
+  norm_cast
 abbrev InterleavingDeterminant := p016_l71
 
 def p018_l76 (v : Fin n → Space n) : ℂ :=

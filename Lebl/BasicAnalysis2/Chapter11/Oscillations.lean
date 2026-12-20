@@ -46,8 +46,12 @@ theorem example_11_6_2 : (∀ n, Continuous (harmonic n)) ∧ CommonBound harmon
       (Eventually.of_forall fun n => Eventually.of_forall fun x _ => ?_)
       intervalIntegrable_const (Eventually.of_forall fun x hx => ?_)
     · have k := (abs_sub _ _).trans (add_le_add (b (s n) x) (b (s (n+1)) x))
-      rw [Real.norm_eq_abs,V,abs_of_nonneg (sq_nonneg _)]
-      nlinarith [sq_abs (harmonic (s n) x-harmonic (s (n+1)) x)]
+      unfold V
+      rw [Real.norm_eq_abs,abs_of_nonneg (sq_nonneg _)]
+      have a := pow_le_pow_left₀ (abs_nonneg _) k 2
+      rw [sq_abs] at a
+      norm_num at a
+      exact a
     rw [uIoc_of_le zero_le_one] at hx
     have a := h x (Ioc_subset_Icc_self hx)
     simpa [V,Function.comp_def] using (a.sub (a.comp (tendsto_add_atTop_nat 1))).pow 2
@@ -69,7 +73,7 @@ abbrev SinesDefeatPointwiseExtraction := example_11_6_2 -- 172:32-35 Distinct po
 
 open Cardinal in
 theorem remark_11_7_3_counterexample : #(Icc (0:ℝ) 0 → ℂ) = 𝔠 := by
-  rw [Icc_self,mk_arrow,mk_singleton,mk_complex,power_one]
+  rw [Icc_self,mk_arrow,mk_singleton,mk_complex,lift_id,lift_id,power_one]
 abbrev SingletonFunctionCardinality := remark_11_7_3_counterexample -- 182:100-104 On a point interval all complex functions are specified by just one value.
 
 open Cardinal in
@@ -83,7 +87,7 @@ theorem remark_11_7_3_corrected {a b : ℝ} (h : a < b) :
   have j : Function.Injective (ContinuousMap.const (Icc a b) : ℂ → C(Icc a b,ℂ)) :=
     fun z w e => congrArg (fun f => f x) e
   have l : #(Icc a b → ℂ) = 2^𝔠 := by
-    rw [mk_arrow,mk_Icc_real h,mk_complex]
+    rw [mk_arrow,mk_Icc_real h,mk_complex,lift_id]
     conv_lhs => lhs; rw [← two_power_aleph0]
     rw [← power_mul,aleph0_mul_continuum]
   refine ⟨le_antisymm ?_ ?_,l,by rw [l]; exact cantor _⟩
@@ -112,16 +116,18 @@ theorem exercise_11_6_4_b : ¬ IsClosed (Volterra '' closedBall (0:Curves) 1) �
   have q (n) : ramp n ∈ closedBall (0:Curves) 1 := by
     rw [mem_closedBall,dist_zero_right,ContinuousMap.norm_le _ zero_le_one]
     intro x
-    simpa [ramp,abs_div,abs_of_pos (radius n x),div_le_one (radius n x)] using
+    change ‖(((x.val-1/2)/rounded n x:ℝ):ℂ)‖ ≤ 1
+    rw [Complex.norm_real,Real.norm_eq_abs]
+    simpa [abs_div,abs_of_pos (radius n x),div_le_one (radius n x)] using
       (approximation n x).1
   have v (n) (x : Segment) : Volterra (ramp n) x = ((rounded n x-rounded n 0:ℝ):ℂ) := by
     let d := fun t : ℝ => ((t-1/2)/rounded n t:ℝ)
     have c : Continuous d := (continuous_id.sub continuous_const).div
       (by unfold rounded; fun_prop) (fun t => (radius n t).ne')
     have e (t : ℝ) : HasDerivAt (rounded n) (d t) t := by
-      convert (((((hasDerivAt_id' t).sub_const (1/2)).pow 2).add_const (precision n^2)).sqrt
-        (by have := sharp n; positivity)) using 1
-      unfold d rounded; field_simp; ring
+      convert! (((((hasDerivAt_id' t).sub_const (1/2)).pow 2).add_const (precision n^2)).sqrt
+        (by simp only [Pi.pow_apply]; have := sharp n; positivity)) using 1
+      simp only [d,rounded,Pi.pow_apply]; field_simp <;> ring
     change (∫ t in (0:ℝ)..x.val, pad (ramp n) t) = _
     rw [← intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t _ => e t)
       (c.intervalIntegrable 0 x.val),← intervalIntegral.integral_ofReal]
@@ -161,7 +167,8 @@ theorem exercise_11_6_4_b : ¬ IsClosed (Volterra '' closedBall (0:Curves) 1) �
     rw [mem_closedBall,dist_zero_right] at hf
     refine ⟨Volterra ((1/2:ℂ) • f),subset_closure (mem_image_of_mem _ ?_),?_⟩
     · rw [mem_ball,dist_zero_right,norm_smul]; norm_num; linarith
-    rw [(p177_l12 _ f _).2,smul_smul]; norm_num
+    dsimp only
+    rw [(p177_l12 f f _).2,smul_smul]; norm_num
   have k := exercise_11_6_4_a.image (show Continuous (fun g : Curves => (2:ℂ) • g) by fun_prop)
   exact k.of_isClosed_subset isClosed_closure (closure_minimal s k.isClosed)
 abbrev NonclosedVolterraImage := exercise_11_6_4_b -- 177:17-19 Rounded absolute values have velocities in the closed unit ball and converge after anchoring to a nondifferentiable corner.

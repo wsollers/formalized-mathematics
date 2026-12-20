@@ -74,7 +74,9 @@ theorem p046_l21 (d : Decimal) (n : ℕ) :
   · intro h
     have he : (fun i => d (i+n)) = (fun _ : ℕ => (0 : Fin 10)) :=
       funext fun i => h _ (Nat.le_add_left _ _)
-    simp [residual, he, Real.ofDigits, Real.ofDigitsTerm]
+    unfold residual
+    rw [he]
+    simp [Real.ofDigits, Real.ofDigitsTerm]
   · intro h k hk
     refine (step1 k ?_).1
     induction k, hk using Nat.le_induction with

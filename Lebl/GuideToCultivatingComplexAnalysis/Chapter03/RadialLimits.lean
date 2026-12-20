@@ -5,7 +5,7 @@ import Mathlib.Topology.ContinuousMap.Compact
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter03
 open Set Metric Filter Complex MeasureTheory
-open Real (π)
+open scoped Real
 open scoped Topology ComplexConjugate
 
 private abbrev Rim := sphere (0 : ℂ) 1
@@ -60,7 +60,7 @@ private def pairing (n : ℕ) : C(Rim,ℂ) →ₗ[ℂ] ℂ where
     simp only [ContinuousMap.smul_apply,smul_eq_mul,RingHom.id_apply]
     rw [← intervalIntegral.integral_const_mul]
     apply intervalIntegral.integral_congr
-    intros; ring
+    intro t _; ring
 
 private def functional (n : ℕ) : C(Rim,ℂ) →L[ℂ] ℂ :=
   (pairing n).mkContinuous (‖(⟨density n,densityCont n⟩ : C(Rim,ℂ))‖ * |2*π-0|) (by
@@ -107,7 +107,7 @@ private lemma lower (n : ℕ) : (n:ℝ)/3 ≤ ‖functional n‖ := by
       have p := (gapPos n).trans_le ht.1
       have a : ‖(point t:ℂ)-1‖ ≤ 2*t := by
         have v : ‖(t:ℂ)*I‖ = t := by simp [abs_of_pos p]
-        simpa [point,circleMap_zero,v] using norm_exp_sub_one_le (v.trans_le ht.2)
+        simpa [point,circleMap_zero,v,abs_of_pos p] using norm_exp_sub_one_le (v.trans_le ht.2)
       have j : ‖1-radial n‖ = gap n := by
         rw [radial,ofReal_sub,ofReal_one,sub_sub_cancel,norm_real,Real.norm_eq_abs,
           abs_of_pos (gapPos n)]
@@ -132,7 +132,8 @@ theorem p083_l14 : ∃ f : ℂ → ℂ, ContinuousOn f (sphere 0 1) ∧
     refine tendsto_nhdsWithin_iff.mpr ⟨?_,Eventually.of_forall radialInside⟩
     have j : Tendsto gap atTop (𝓝 0) :=
       Real.tendsto_exp_neg_atTop_nhds_zero.comp tendsto_natCast_atTop_atTop
-    simpa [radial,Function.comp_def] using
+    unfold radial
+    simpa [Function.comp_def] using!
       (continuous_ofReal.tendsto _).comp ((tendsto_const_nhds (x := (1:ℝ))).sub j)
   have bounded (F : C(Rim,ℂ)) : ∃ B, ∀ n, ‖functional n F‖ ≤ B := by
     let f := fun w : ℂ => if hw : w ∈ Rim then F ⟨w,hw⟩ else 0
@@ -146,7 +147,7 @@ theorem p083_l14 : ∃ f : ℂ → ℂ, ContinuousOn f (sphere 0 1) ∧
       rw [transform,← mul_assoc,mul_inv_cancel₀ tau_ne,one_mul,circleIntegral]
       apply intervalIntegral.integral_congr
       intro s _
-      rw [deriv_circleMap,smul_eq_mul,show f (circleMap 0 1 s) = F (point s) by
+      dsimp only; rw [deriv_circleMap,smul_eq_mul,show f (circleMap 0 1 s) = F (point s) by
         simp [f,point,Rim,circleMap_mem_sphere _ zero_le_one]]
       unfold density point
       ring

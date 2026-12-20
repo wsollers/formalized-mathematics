@@ -35,7 +35,8 @@ abbrev p013_l30 (n : ℕ) := ball (0 : Space n) 1
 abbrev UnitPolydisc := p013_l30
 
 theorem p013_l32 : z ∈ UnitPolydisc n ↔ ∀ i, ‖z i‖ < 1 := by
-  simp [UnitPolydisc, p013_l30, mem_ball, dist_pi_lt_iff one_pos]
+  rw [UnitPolydisc, p013_l30, mem_ball, dist_pi_lt_iff one_pos]
+  simp
 abbrev UnitPolydiscCoordinates := @p013_l32
 
 def p013_l41 (z w : Space n) : ℂ := ∑ i, z i * conj (w i)
@@ -103,7 +104,7 @@ theorem p014_l44 (ho : IsOpen U) :
     refine ⟨↑(s.sup id), ?_⟩
     rintro _ ⟨x, hx, rfl⟩
     obtain ⟨m, hm, hv⟩ := mem_iUnion₂.mp (hs hx)
-    exact (show ‖f x‖ ≤ (m : ℝ) from interior_subset hv).trans
+    exact (show ‖f x‖ ≤ (m : ℝ) from @interior_subset _ _ {y | ‖f y‖ ≤ (m:ℝ)} x hv).trans
       (Nat.cast_le.mpr (Finset.le_sup (f := id) hm))
   · intro h x hx
     obtain ⟨K, ⟨hn, hk⟩, hs⟩ := (compact_basis_nhds x).mem_iff.mp (ho.mem_nhds hx)
@@ -144,7 +145,9 @@ abbrev HolomorphicCoordinateDerivative := @p015_l36
 
 lemma slice_at (h : definition_1_1_2 U f) {w : ℂ} {i : Fin n} (hw : update z i w ∈ U) :
     DifferentiableAt ℂ (slice f z i) w := by
-  simpa [slice] using h.2 _ hw i
+  have e := h.2 _ hw i
+  unfold slice at e ⊢
+  simpa using e
 
 lemma update_diff (x : Space n) (i : Fin n) :
     Differentiable ℂ (fun w => update x i w) := by

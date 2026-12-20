@@ -34,11 +34,12 @@ def quadraticPair (z : E 2) := plane (1+z 0+2*z 1+z 0^2) (2*z 0+3*z 1+z 0*z 1)
 theorem example_8_3_4 : HasFDerivAt quadraticPair (op !![1,2;2,3]) 0 := by
   rw [definition_8_3_1]
   have e (h : E 2) : quadraticPair (0+h) - quadraticPair 0 - op !![1,2;2,3] h = h 0 • h := by
-    ext i; fin_cases i <;> simp [quadraticPair,plane,p025_l44,Fin.sum_univ_two] <;> ring
+    ext i; fin_cases i <;> simp [quadraticPair,plane,p025_l44,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail] <;> ring
   have k : Tendsto (fun h : E 2 => ‖h 0‖) (𝓝 0) (𝓝 0) := by
     simpa using (show Continuous (fun h : E 2 => ‖h 0‖) by fun_prop).tendsto 0
   apply k.congr'
   exact Eventually.of_forall fun h => by
+    dsimp only
     rw [e,norm_smul]
     by_cases hh : h = 0
     · simp [hh]
@@ -128,7 +129,7 @@ abbrev Jacobian := @definition_8_3_10 -- 42:49-60 The signed determinant, not th
 theorem p042_l61 (f : ℝ → ℝ) (x : ℝ) (h : DifferentiableAt ℝ f x) :
     (fderiv ℝ f x).det = deriv f x := by
   have e : (fderiv ℝ f x).toLinearMap = deriv f x • (LinearMap.id : ℝ →ₗ[ℝ] ℝ) := by
-    ext t
+    apply LinearMap.ext; intro t
     rw [h.hasDerivAt.hasFDerivAt.fderiv]
     change t * deriv f x = deriv f x * t
     exact mul_comm _ _
@@ -158,7 +159,7 @@ theorem p042_l74 {f : E n → E m} {p : E n} (h : DifferentiableAt ℝ f p) :
     op (Matrix.of fun i j => part (fun z => f z i) p j) = fderiv ℝ f p := by
   ext v i
   rw [p025_l44]
-  simpa only [Matrix.of_apply,smul_eq_mul,mul_comm] using
+  simpa only [Matrix.of_apply,smul_eq_mul,mul_comm] using!
     (p040_l11 (vectorDerivative.mp h.hasFDerivAt i) v).symm
 abbrev JacobianMatrix := @p042_l74 -- 42:73-75 The rectangular table of coordinate partials represents the total derivative when it exists.
 

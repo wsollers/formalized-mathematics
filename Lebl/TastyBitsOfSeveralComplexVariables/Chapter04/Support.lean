@@ -16,7 +16,7 @@ lemma exterior_zero (o : IsOpen U) (c : IsPreconnected U) (b : ¬ Bornology.IsBo
     (h : DifferentiableOn ℂ f U) (s : HasCompactSupport f) : EqOn f 0 U := by
   obtain ⟨x,hx,a⟩ := not_subset.mp (show ¬ U ⊆ tsupport f from
     fun t => b ((show IsCompact (tsupport f) from s).isBounded.subset t))
-  exact p025_l23 ⟨o,⟨⟨x,hx⟩,c⟩⟩ (of_joint o h) (of_joint o differentiableOn_const)
+  exact p025_l23 ⟨o,⟨⟨x,hx⟩,c⟩⟩ (of_joint o h) (of_joint o (differentiableOn_const _))
     hx (notMem_tsupport_iff_eventuallyEq.mp a)
 
 theorem p133_l06 (i : Fin n) (h : Solves univ g f) (a : Solves univ g ψ)
@@ -129,10 +129,10 @@ theorem exercise_4_2_3_a_eq (i : Fin n) (h : Solves univ g ψ) (k : HasCompactSu
   have l := (show IsCompact (tsupport ψ) from k).of_isClosed_subset
     (show IsClosed (dataSupport g) from isClosed_iUnion_of_finite fun _ => isClosed_tsupport _)
     (bar_support h)
-  exact Subset.antisymm (by simpa using exercise_4_2_3_a h k l.isClosed.isOpen_compl c
-    (unbounded_compl i l) Subset.rfl) (bar_support h)
+  exact Subset.antisymm (by simpa using exercise_4_2_3_a h k l.isClosed.isOpen_compl c (unbounded_compl i l) Subset.rfl) (bar_support h)
 abbrev SupportEqualityForConnectedExterior := @exercise_4_2_3_a_eq
 
+set_option maxHeartbeats 600000 in
 theorem exercise_4_2_3_b (n : ℕ) :
     ∃ (g : FormOne n) (ψ : Space n → ℂ), Solves univ g ψ ∧ HasCompactSupport ψ ∧
       dataSupport g ⊂ tsupport ψ := by
@@ -140,7 +140,7 @@ theorem exercise_4_2_3_b (n : ℕ) :
   let f (x : Space n) := (b x : ℂ)
   have h : Solves univ (fun i => B i f) f :=
     ⟨(ofRealCLM.contDiff.comp b.contDiff).contDiffOn,fun _ _ _ => rfl⟩
-  refine ⟨_,_,h,b.hasCompactSupport.comp_left (by simp),bar_support h,fun a => ?_⟩
+  refine ⟨_,_,h,b.hasCompactSupport.comp_left (g := Complex.ofReal) (by simp),bar_support h,fun a => ?_⟩
   have m : (0:Space n) ∈ tsupport f := subset_closure (show f 0 ≠ 0 by
     simp [f,b.one_of_mem_closedBall (mem_closedBall_self b.rIn_pos.le)])
   obtain ⟨i,hi⟩ := mem_iUnion.mp (a m)
@@ -175,12 +175,14 @@ theorem exercise_4_2_4 :
     refine differentiableAt_complex_iff_differentiableAt_real.mpr ⟨df.sub (du z),?_⟩
     have q := congrFun e z
     unfold Chapter00.Dbar Chapter00.p007_l61 at q
-    simp only [fderiv_sub df (du z),ContinuousLinearMap.sub_apply,smul_eq_mul]
+    have df' : DifferentiableAt ℝ f z := df
+    rw [fderiv_fun_sub df' (du z)]
+    simp only [ContinuousLinearMap.sub_apply,smul_eq_mul]
     linear_combination 2 * I * q + (fderiv ℝ f z I - fderiv ℝ u z I) * I_sq
   let v (z : ℂ) := z * (f z - u z)
   have dv : Differentiable ℂ v := differentiable_id.mul hol
   let z : ℂ := ↑(R+3)
-  have hz : R+2 < ‖z‖ := by simp [z,abs_of_pos (show 0 < R+3 by positivity)]
+  have hz : R+2 < ‖z‖ := by simp [z,-ofReal_add,abs_of_pos (show 0 < R+3 by positivity)] <;> linarith
   have eq : v =ᶠ[𝓝 z] fun _ => 1 := by
     filter_upwards [continuous_norm.continuousAt.preimage_mem_nhds (lt_mem_nhds hz)] with y hy
     have t : R+2 < ‖y‖ := hy

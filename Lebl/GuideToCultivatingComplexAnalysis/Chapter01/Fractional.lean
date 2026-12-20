@@ -102,7 +102,7 @@ theorem p023_l63 (a b c d k : ℂ) (h : a*d ≠ b*c) (hk : k ≠ 0) :
         Fractional a b c d h • z := by
   refine ⟨fun e => h (mul_left_cancel₀ (mul_ne_zero hk hk) (by linear_combination e)), ?_⟩
   intro z
-  cases z with
+  cases z using OnePoint.rec with
   | infty =>
     rw [smul_infty_eq_ite, smul_infty_eq_ite]
     exact ratio_scale _ _ hk
@@ -138,7 +138,7 @@ abbrev Inversion := p021_l48
   (p021_l39 _).mpr rfl
 
 theorem p022_l18 (p : RiemannSphere) : Inversion • p = Reciprocal p := by
-  cases p with
+  cases p using OnePoint.rec with
   | infty =>
     rw [smul_infty_eq_ite]
     change ratio 0 1 = finPt 0
@@ -156,7 +156,7 @@ theorem p021_l51 (a b c d : ℂ) (h : a*d ≠ b*c) (hc : c ≠ 0) :
           (Inversion • (Translation (d/c) • p))) := by
   refine ⟨div_ne_zero (sub_ne_zero.mpr h.symm) (pow_ne_zero _ hc), ?_⟩
   intro p
-  cases p with
+  cases p using OnePoint.rec with
   | infty =>
     rw [smul_infty_eq_ite, translateInf, p022_l18, recipInf, dilateFin, translateFin]
     change ratio a c = _
@@ -164,12 +164,17 @@ theorem p021_l51 (a b c d : ℂ) (h : a*d ≠ b*c) (hc : c ≠ 0) :
   | coe z =>
     rw [p021_l20, translateFin, p022_l18]
     change ratio (a*z+b) (c*z+d) = _
-    have e : c*z+d = c*(z+d/c) := by field_simp; ring
+    have e : c*z+d = c*(z+d/c) := by field_simp
     by_cases k : z+d/c = 0
     · rw [k, recipZero, dilateInf, translateInf, e, k, mul_zero]
       exact if_pos rfl
     · rw [recipFin k, dilateFin, translateFin, ratio, e, if_neg (mul_ne_zero hc k)]
       apply congrArg finPt
+      let t := z + d/c
+      have ht : t ≠ 0 := k
+      rw [show z + d/c = t from rfl]
+      have ht' : z = t - d/c := by unfold t; ring
+      rw [ht']
       field_simp
       <;> ring
 abbrev FactorThroughPole := p021_l51
@@ -180,7 +185,7 @@ theorem p022_l03 (a b d : ℂ) (h : a*d ≠ b*0) :
   have k : a ≠ 0 ∧ d ≠ 0 := by simpa [mul_ne_zero_iff] using h
   refine ⟨div_ne_zero k.1 k.2, ?_⟩
   intro p
-  cases p with
+  cases p using OnePoint.rec with
   | infty => rw [dilateInf, translateInf]; exact (p021_l39 _).mpr rfl
   | coe z =>
     rw [p021_l20, dilateFin, translateFin]
@@ -235,14 +240,14 @@ theorem exercise_1_4_2 (g : LFT) : Continuous (fun p : RiemannSphere => g • p)
   · intro a
     have e : (fun p : RiemannSphere => Translation a • p) =
         (Homeomorph.addRight a).onePointCongr := by
-      funext p; cases p with
+      funext p; cases p using OnePoint.rec with
       | infty => exact translateInf _
       | coe z => exact translateFin _ _
     rw [e]; exact Homeomorph.continuous _
   · intro a ha
     have e : (fun p : RiemannSphere => Dilation a ha • p) =
         (Homeomorph.mulLeft₀ a ha).onePointCongr := by
-      funext p; cases p with
+      funext p; cases p using OnePoint.rec with
       | infty => exact dilateInf _ _
       | coe z => exact dilateFin _ _ _
     rw [e]; exact Homeomorph.continuous _
@@ -279,7 +284,7 @@ theorem exercise_1_4_7 (a b c d : ℂ) (h : a*d ≠ b*c) :
   apply (exercise_1_4_1 g).1
   change g • (f • p) = g • (g⁻¹ • p)
   rw [smul_inv_smul, ← mul_smul]
-  cases p with
+  cases p using OnePoint.rec with
   | infty => apply (p021_l39 _).mpr; rw [k]; rfl
   | coe z =>
     rw [p021_l20, k]

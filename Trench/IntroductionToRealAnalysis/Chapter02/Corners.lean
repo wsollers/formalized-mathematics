@@ -14,9 +14,9 @@ theorem cornerStep (n : ℕ) (x : ℝ) :
   rcases lt_trichotomy x 0 with h|rfl|h
   · have d := (hasDerivAt_pow (n+2) x).neg
     refine (d.congr_deriv ?_).congr_of_eventuallyEq ?_
-    · simp [corner,abs_of_neg h,pow_succ]; ring
+    · simp [corner,abs_of_neg h,pow_succ] <;> ring
     · filter_upwards [Iio_mem_nhds h] with y (hy : y < 0)
-      simp [corner,pow_succ,abs_of_neg hy]; ring
+      simp [corner,pow_succ,abs_of_neg hy] <;> ring
   · rw [hasDerivAt_iff_tendsto_slope]
     have t := ((approach 0).pow n).mul (approach 0).abs
     simp only [corner,abs_zero,mul_zero] at t ⊢
@@ -25,7 +25,7 @@ theorem cornerStep (n : ℕ) (x : ℝ) :
     simp [slope_def_field,corner,pow_succ]; field_simp
   · have d := hasDerivAt_pow (n+2) x
     refine (d.congr_deriv ?_).congr_of_eventuallyEq ?_
-    · simp [corner,abs_of_pos h,pow_succ]; ring
+    · simp [corner,abs_of_pos h,pow_succ] <;> ring
     · filter_upwards [Ioi_mem_nhds h] with y (hy : 0 < y)
       simp [corner,pow_succ,abs_of_pos hy]
 
@@ -39,7 +39,7 @@ theorem cornerLower (h : k ≤ n) :
     funext x
     rw [show n-k = n-(k+1)+1 by omega,(cornerStep _ x).deriv,Nat.descFactorial_succ,
       show n+1-k = n-(k+1)+2 by omega]
-    push_cast; ring
+    push_cast <;> ring
 
 theorem cornerLast (n : ℕ) :
     iteratedDeriv n (corner n) = fun x : ℝ => ((n+1).factorial : ℝ)*|x| := by
@@ -52,7 +52,7 @@ theorem cornerBreak (n : ℕ) : ¬ DifferentiableAt ℝ (iteratedDeriv n (corner
   rw [cornerLast]
   intro h
   have q : ((n+1).factorial : ℝ) ≠ 0 := by positivity
-  exact example_2_3_2.2.1 (by simpa [mul_assoc.symm,q] using h.const_mul ((n+1).factorial:ℝ)⁻¹)
+  exact example_2_3_2.2.1 (by simpa [← mul_assoc,q] using h.const_mul ((n+1).factorial:ℝ)⁻¹)
 
 theorem orderDown (h : p082_l40 n f a) (e : k ≤ n) : p082_l40 k f a := by
   induction e with
@@ -91,7 +91,7 @@ theorem exercise_2_3_5 (n k : ℕ) (x : ℝ) :
     (x ≠ 0 → iteratedDeriv (n+1) (corner n) x =
       if x < 0 then -((n+1).factorial : ℝ) else ((n+1).factorial : ℝ)) ∧
     (n+1 < k → x ≠ 0 → iteratedDeriv k (corner n) x = 0) := by
-  refine ⟨⟨fun h => ?_,?_⟩,fun h => by rw [cornerLower h,corner,mul_assoc],
+  refine ⟨⟨fun h => ?_,?_⟩,fun h => by rw [cornerLower h]; simp [corner,mul_assoc],
     fun h => by rw [iteratedDeriv_succ,(cornerSide n h).deriv],?_⟩
   · by_cases u : x = 0
     · subst x
@@ -139,11 +139,11 @@ theorem exercise_2_5_4_a (h : p082_l40 2 f a) :
   have t := firstCoefficient h
   rw [(p107_l49 (pointFirst h)).1] at t
   have w := (t.comp p).add (t.comp m)
-  rw [show jet f a 2 + jet f a 2 = iteratedDeriv 2 f a by norm_num [jet]; ring] at w
+  rw [show jet f a 2 + jet f a 2 = iteratedDeriv 2 f a by norm_num [jet] <;> ring] at w
   refine w.congr' ?_
   filter_upwards [self_mem_nhdsWithin] with x (hx : x ≠ 0)
   simp only [Function.comp_def,add_sub_cancel_left,sub_right_comm,sub_self,zero_sub,neg_sq]
-  field_simp; ring
+  field_simp <;> ring
 
 -- @117:3-5 SymmetricDifferenceMissesCorner
 theorem exercise_2_5_4_b :
@@ -219,12 +219,12 @@ theorem exercise_2_5_6_b :
   let F := fun x => roughFactor x*x^2
   have d (x) : HasDerivAt F (2*x+3*corner 1 x) x := by
     have eq : F = fun y => y^2+corner 2 y := by
-      funext y; simp [F,roughFactor,corner]; ring
+      funext y; simp [F,roughFactor,corner] <;> ring
     rw [eq]
-    simpa using (hasDerivAt_pow 2 x).add (cornerStep 1 x)
+    simpa [show (1:ℝ)+2 = 3 by norm_num] using! (hasDerivAt_pow 2 x).add (cornerStep 1 x)
   have u (x) : HasDerivAt (deriv F) (2+3*(2*corner 0 x)) x := by
     rw [show deriv F = fun x => 2*x+3*corner 1 x from funext fun x => (d x).deriv]
-    simpa using ((hasDerivAt_id' x).const_mul 2).add ((cornerStep 0 x).const_mul 3)
+    simpa using! ((hasDerivAt_id' x).const_mul 2).add ((cornerStep 0 x).const_mul 3)
   refine ⟨⟨Eventually.of_forall fun x => ⟨Eventually.of_forall fun y =>
     ⟨Eventually.of_forall fun _ => trivial,by simpa using (d y).differentiableAt⟩,
     by simpa using (u x).differentiableAt⟩,by simp,?_,?_⟩,roughAtZero.2.2⟩

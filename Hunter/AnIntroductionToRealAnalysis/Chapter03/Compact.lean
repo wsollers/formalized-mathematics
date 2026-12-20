@@ -49,7 +49,7 @@ theorem p034_l31 {ι : Type*} (hk : IsCompact K) (hf : ContinuousOn f K)
   have h : p012_l41 K (fun i => DomainPreimage K f (U i)) t := by
     intro x hx
     obtain ⟨i, hi, hv⟩ := mem_iUnion₂.mp (ht hx)
-    exact mem_iUnion₂.mpr ⟨i, hi, by rw [he i]; exact ⟨hx, hv⟩⟩
+    exact mem_iUnion₂.mpr ⟨i, hi, by dsimp only; rw [he i]; exact ⟨hx, hv⟩⟩
   refine ⟨t, h, ?_⟩
   rintro _ ⟨x, hx, rfl⟩
   obtain ⟨i, hi, hv⟩ := mem_iUnion₂.mp (h hx)

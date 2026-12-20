@@ -59,7 +59,7 @@ theorem p144_l27 {W : ℕ → Set (Space n)} (o : ∀ k, IsOpen (W k)) (m : Mono
     Boundary (⋃ k, W k) (q+1) c := by
   have eq (S) {i j : ℕ} (h : i ≤ j) : EqOn (u j S) (u i S) (W i) := by
     induction j, h using Nat.le_induction with
-    | base => exact EqOn.refl _ _
+    | base => exact fun _ _ => rfl
     | succ j t ih => exact ((agree j S).mono (m t)).trans ih
   have comp (S i j) : EqOn (u i S) (u j S) (W i ∩ W j) := by
     rcases le_total i j with t|t
@@ -113,12 +113,12 @@ theorem p139_l44 (o : IsOpen U) (e : U.Nonempty) {p : ℕ} (hp : p ≤ n) :
     refine ⟨fun S => ?_,fun S bad => ?_⟩
     · unfold c; split <;> exact contDiffOn_const
     simp [c,show S ≠ ∅ by simpa using bad,EqOn]
-  have d := (p139_l13 o h).mpr (by simp [c]; exact differentiableOn_const _)
+  have d := (p139_l13 o h).mpr (by simp [c])
   obtain ⟨S,_,hs⟩ := Finset.exists_subset_card_eq (s := (Finset.univ : Block n))
     (n := p) (by simpa using hp)
   let z : exercise_4_4_4_closed o 0 := ⟨c,d⟩
   intro t
-  have eq := t.elim (fun _ => (Submodule.Quotient.mk z : _ ⧸ coboundaries o 0)) 0
+  have eq := t.elim (fun _ => (Submodule.Quotient.mk z : _ ⧸ coboundaries o 0)) (fun _ => 0)
   have m : z ∈ coboundaries o 0 :=
     (Submodule.Quotient.mk_eq_zero _).mp (congrFun eq (⟨S,hs⟩ : Slot n p))
   obtain ⟨x,hx⟩ := e

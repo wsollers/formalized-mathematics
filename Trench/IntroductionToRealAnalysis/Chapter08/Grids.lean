@@ -83,13 +83,14 @@ lemma onCell (u : ℕ → ℝ) {i : Fin n} {x : Icc a b} (hx : x ∈ P.cell i) :
 lemma atKnot (u : ℕ → ℝ) {i : ℕ} (hi : i ≤ n) : P.join u (P.knot i) = u i := by
   rcases lt_or_eq_of_le hi with h|h
   · let j : Fin n := ⟨i,h⟩
-    exact (P.onCell u (i := j) ⟨le_rfl,le_of_lt (sub_pos.mp (P.width j))⟩).trans
+    exact (P.onCell u (i := j) ⟨le_rfl,(sub_pos.mp (P.width j)).le⟩).trans
       (P.endpoints u j).1
   obtain ⟨j,_⟩ := P.cover (P.knot 0)
+  have hj := j.isLt
   let k : Fin n := ⟨n-1,by omega⟩
   have e : k.val+1 = i := by dsimp [k]; omega
   have w := (P.onCell u (i := k) (x := P.knot (k.val+1))
-    ⟨le_of_lt (sub_pos.mp (P.width k)),le_rfl⟩).trans (P.endpoints u k).2
+    ⟨(sub_pos.mp (P.width k)).le,le_rfl⟩).trans (P.endpoints u k).2
   rwa [e] at w
 end Mesh
 
@@ -167,7 +168,7 @@ theorem p553_l26 (P : Mesh a b n) {p : ℕ} {d ε : ℝ} (hd : 0 < d) (e : d < �
   have w := P.width i
   let t := ((x:ℝ)-P.knot i)/((P.knot (i.val+1):ℝ)-P.knot i)
   have tl : 0 ≤ t := div_nonneg (sub_nonneg.mpr hi.1) w.le
-  have tr : t ≤ 1 := (div_le_one w).mpr (sub_le_sub_right hi.2 _)
+  have tr : t ≤ 1 := (div_le_one w).mpr (sub_le_sub_right (show (x:ℝ) ≤ (P.knot (i.val+1):ℝ) from hi.2) _)
   have z : g x ∈ uIcc (g (P.knot i)) (g (P.knot (i.val+1))) := by
     obtain ⟨u,_,rfl⟩ := hg
     rw [P.onCell u (i := i) hi,P.atKnot u i.isLt.le,P.atKnot u i.isLt]
@@ -178,7 +179,7 @@ theorem p553_l26 (P : Mesh a b n) {p : ℕ} {d ε : ℝ} (hd : 0 < d) (e : d < �
     right; constructor <;> nlinarith
   rw [Real.dist_eq]
   refine (p553_l15_corrected ((k _ i.isLt.le).trans e)
-    (osc f hf i _ ⟨le_of_lt (sub_pos.mp w),le_rfl⟩) ?_ z (f x) ?_).2.2
+    (osc f hf i _ ⟨(sub_pos.mp w).le,le_rfl⟩) ?_ z (f x) ?_).2.2
   · rw [abs_sub_comm]; exact (k _ i.isLt).trans e
   rw [abs_sub_comm]; exact osc f hf i x hi
 abbrev PolygonalFiveEpsilonNet := @p553_l26

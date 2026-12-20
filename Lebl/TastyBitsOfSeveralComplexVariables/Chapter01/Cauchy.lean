@@ -92,6 +92,7 @@ theorem exercise_1_1_2 (hc : ContinuousOn f (closure (definition_1_1_1 a r)))
     congr 1
     apply circleIntegral.integral_congr (r.property i).le
     intro w hw
+    dsimp only
     rw [ih hl _ (change_coord hy (sphere_subset_closedBall hw)) (by
       intro j hj
       rw [update_of_ne (show j ≠ i from fun h => hi (h ▸ hj)), he j (by simp [hj])])]
@@ -122,12 +123,12 @@ theorem exercise_1_1_3 (hc : ContinuousOn f (closure (definition_1_1_1 a r)))
         ⟨a i, mem_ball_self (r.property i)⟩ (exercise_1_1_1 hc hf hz i)
       rw [frontier_ball _ (r.property i).ne'] at hw
       rw [closure_ball _ (r.property i).ne'] at hw'
-      refine ⟨_, change_coord hz (sphere_subset_closedBall hw), fun t ht => (hm ht).trans ?_, ?_⟩
-      · rw [closed_box] at hz
+      refine ⟨_, change_coord hz (sphere_subset_closedBall hw), (fun t ht => show ‖f t‖ ≤ ‖f (update z i w)‖ from (show ‖f t‖ ≤ ‖f z‖ from hm ht).trans ?_), ?_⟩
+      · unfold K at hz; rw [closed_box] at hz
         simpa [slice] using hw' (hz i)
       · intro j hj
         rcases Finset.mem_insert.mp hj with rfl | hj
-        · simpa
+        · simpa using hw
         · rw [update_of_ne (show j ≠ i from fun e => hi (e ▸ hj))]
           exact he j hj
   obtain ⟨z, _, hm, he⟩ := h Finset.univ
@@ -145,7 +146,7 @@ theorem p017_l13 (hc : ContinuousOn f (closure (definition_1_1_1 a r)))
   obtain ⟨z, hz, hm⟩ := exercise_1_1_3 (hc.sub hc')
     (of_joint ho ((joint ho hf).sub (joint ho hg)))
   intro x hx
-  simpa [he hz] using hm hx
+  simpa [he hz,sub_eq_zero] using hm hx
 abbrev DeterminationByTorus := @p017_l13
 
 def p018_l04 (p : ℝ × ℝ) := p.1 * p.2 / (p.1 ^ 2 + p.2 ^ 2)
@@ -160,19 +161,19 @@ theorem exercise_1_1_5 :
     by_cases hb : b = 0
     · simp [p018_l04, hb]
     · unfold p018_l04
-      exact (differentiable_id.mul_const _).div
-        ((differentiable_id.pow 2).add_const _) fun x => by dsimp; positivity
+      apply Differentiable.div (by fun_prop) (by fun_prop)
+      intro x; dsimp; positivity
   refine ⟨by simp [p018_l04], ?_, hd, ?_, ?_⟩
   · rintro ⟨a, b⟩
     by_cases h : a ^ 2 + b ^ 2 = 0
     · simp [p018_l04, h]
-    have hp : 0 < a ^ 2 + b ^ 2 := lt_of_le_of_ne (by positivity) h.symm
+    have hp : 0 < a ^ 2 + b ^ 2 := lt_of_le_of_ne (by positivity) (Ne.symm h)
     rw [p018_l04, abs_div, abs_of_pos hp, div_le_iff₀ hp, abs_le]
     constructor <;> nlinarith [sq_nonneg (a + b), sq_nonneg (a - b)]
   · intro a; simpa [p018_l04, mul_comm, add_comm] using hd a
   · intro h
     have ht : Tendsto (fun t : ℝ => p018_l04 (t, t)) (𝓝[≠] 0) (𝓝 0) := by
-      simpa [ContinuousAt, p018_l04] using h.tendsto.comp
+      simpa [ContinuousAt, p018_l04] using! h.tendsto.comp
         ((tendsto_id'.mpr nhdsWithin_le_nhds).prodMk_nhds (tendsto_id'.mpr nhdsWithin_le_nhds) :
           Tendsto (fun t : ℝ => (t, t)) (𝓝[≠] 0) (𝓝 (0, 0)))
     have hv : Tendsto (fun t : ℝ => p018_l04 (t, t)) (𝓝[≠] 0) (𝓝 (1 / 2)) := by

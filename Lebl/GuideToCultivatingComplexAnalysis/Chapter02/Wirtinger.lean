@@ -70,8 +70,7 @@ theorem p033_l38 (h : DifferentiableAt ℂ f p) {v : ℂ} (hv : v ≠ 0) :
     Tendsto (fun t : ℝ => (f (p+t • v) - f p)/(t • v)) (𝓝[≠] 0) (𝓝 (deriv f p)) := by
   apply (p027_l05.mp h.hasDerivAt).comp
   apply tendsto_nhdsWithin_iff.mpr
-  refine ⟨by simpa using (show ContinuousAt (fun t : ℝ => t • v) 0 by fun_prop).tendsto.mono_left
-    (nhdsWithin_le_nhds (s := {0}ᶜ)), ?_⟩
+  refine ⟨by simpa using (show ContinuousAt (fun t : ℝ => t • v) 0 by fun_prop).tendsto.mono_left (nhdsWithin_le_nhds (s := {0}ᶜ)), ?_⟩
   filter_upwards [self_mem_nhdsWithin] with t ht
   exact smul_ne_zero (show t ≠ 0 from ht) hv
 abbrev DirectionalQuotient := @p033_l38
@@ -79,7 +78,7 @@ abbrev DirectionalQuotient := @p033_l38
 theorem p033_l107_counterexample :
     (∀ (f : ℂ → ℂ) (U : Set ℂ),
       (∃ d : ℂ → ℂ, ∀ z ∈ U, HasDerivAt f (d z) z) ↔ Holomorphic f U) ∧
-    DifferentiableAt ℂ (fun z => z * conj z) 0 ∧
+    DifferentiableAt ℂ (fun z : ℂ => z * conj z) 0 ∧
       ∀ U ∈ 𝓝 (0:ℂ), ¬Holomorphic (fun z => z * conj z) U := by
   refine ⟨fun f U => ⟨?_,fun a => ⟨deriv f,fun z hz => (a z hz).hasDerivAt⟩⟩,
     (exercise_2_1_3 0).mpr rfl,fun U hU h => ?_⟩
@@ -226,7 +225,7 @@ theorem exercise_2_2_12_a (h : Holomorphic f U) (e : ContinuousOn (Dz f) U) :
   constructor
   · exact e.congr fun z hz => (p033_l03 (h z hz)).2.2.1.trans (p033_l03 (h z hz)).1.symm
   · exact ((continuousOn_const (c := I)).mul e).congr fun z hz => by
-      simp only [(p033_l03 (h z hz)).1,(p033_l03 (h z hz)).2.2.2]
+      simp only [Pi.mul_apply, (p033_l03 (h z hz)).1,(p033_l03 (h z hz)).2.2.2]
 abbrev ContinuousWirtingerPartials := @exercise_2_2_12_a
 
 end Lebl.GuideToCultivatingComplexAnalysis.Chapter02

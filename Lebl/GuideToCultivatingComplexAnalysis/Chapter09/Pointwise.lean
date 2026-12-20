@@ -27,14 +27,13 @@ theorem p213_l03 (n : ℕ) {E : Set ℝ} (c : IsClosed E) :
       rintro _ ⟨t,rfl⟩ hz
       exact hp ⟨h,by simpa [g] using (show (g t).re ∈ E from hz.2)⟩
     have v : p ∈ range g := ⟨p.im,by simp [g]⟩
-    have w := m _ ((isPreconnected_range (show Continuous g by unfold g; fun_prop))
-      .subset_connectedComponentIn v u (mem_range_self R))
+    have w := m _ ((isPreconnected_range (show Continuous g by unfold g; fun_prop)).subset_connectedComponentIn v u (mem_range_self R))
     have d := (abs_im_le_norm (g R)).trans w
     simp [g] at d; linarith [le_abs_self R]
   have y := outerConnected (0:ℂ) (by positivity : 0 ≤ (n:ℝ)+1)
   have r : ‖(R:ℂ)‖ = R := by simp [abs_of_pos (show 0 < R by unfold R; positivity)]
   have v := m _ (y.subset_connectedComponentIn h (compl_subset_compl.mpr inter_subset_left)
-    (show (R:ℂ) ∈ (closedBall (0:ℂ) ((n:ℝ)+1))ᶜ by simpa [mem_closedBall,r] using l))
+    (show (R:ℂ) ∈ (closedBall (0:ℂ) ((n:ℝ)+1))ᶜ by simpa [mem_closedBall,abs_of_pos (show 0 < R by unfold R; positivity)] using l))
   exact j.not_ge (r ▸ v)
 abbrev CompactSlabsWithoutHoles := p213_l03
 
@@ -56,20 +55,20 @@ theorem p213_l07 (n : ℕ) :
   have d : Convex ℝ D := convex_closedBall _ _
   refine ⟨k,?_,A,B,C,?_,⟨⟨-1,by simp [A,D,mem_closedBall,m]⟩,
     (d.inter (convex_halfSpace_le reCLM.toLinearMap.isLinear _)).isPreconnected⟩,
-    ⟨⟨0,by simp [B,D,mem_closedBall]⟩,
+    ⟨⟨0,by simp [B,D,mem_closedBall]; positivity⟩,
       (d.inter (convex_hyperplane reCLM.toLinearMap.isLinear _)).isPreconnected⟩,
     ⟨⟨1,by simp [C,D,mem_closedBall,m]⟩,
       (d.inter (convex_halfSpace_ge reCLM.toLinearMap.isLinear _)).isPreconnected⟩,
     isClosed_closedBall.inter (isClosed_le continuous_re continuous_const),
     isClosed_closedBall.inter (isClosed_eq continuous_re continuous_const),
     isClosed_closedBall.inter (isClosed_le continuous_const continuous_re),
-    disjoint_left.mpr fun _ a b => by linarith [a.2,b.2],
-    disjoint_left.mpr fun _ a c => by linarith [a.2,c.2],
-    disjoint_left.mpr fun _ b c => by linarith [b.2,c.2]⟩
+    disjoint_left.mpr fun z a b => by simp only [A,B,C,mem_inter_iff,mem_setOf_eq] at a b; linarith,
+    disjoint_left.mpr fun z a c => by simp only [A,B,C,mem_inter_iff,mem_setOf_eq] at a c; linarith,
+    disjoint_left.mpr fun z b c => by simp only [A,B,C,mem_inter_iff,mem_setOf_eq] at b c; linarith⟩
   · obtain ⟨_,⟨⟨p,hp,rfl⟩,u⟩,q⟩ := p095_l68 k
     have e : (strips n)ᶜ = connectedComponentIn (strips n)ᶜ p := by
       refine Subset.antisymm (fun z hz => ?_) (connectedComponentIn_subset _ _)
-      rw [← q (connectedComponentIn (strips n)ᶜ z) ⟨⟨z,hz,rfl⟩,h z hz⟩]
+      erw [← q (connectedComponentIn (strips n)ᶜ z) ⟨⟨z,hz,rfl⟩,h z hz⟩]
       exact mem_connectedComponentIn hz
     rw [e]
     exact isConnected_connectedComponentIn_iff.mpr hp
@@ -83,14 +82,16 @@ theorem p213_l07 (n : ℕ) :
     · exact .inr a
     exact a.resolve_left (by linarith)
   simp only [strips,slabs,A,B,C,D,mem_union,mem_inter,mem_preimage,mem_singleton_iff,
-    mem_setOf_eq,w]
+    mem_setOf_eq]
+  change (_ ∧ (_ ∨ gap n ≤ |z.re|)) ↔ _
+  rw [w]
   constructor
   · rintro ⟨i,a|b|c⟩
     · exact .inl (.inr ⟨i,a⟩)
     · exact .inr ⟨i,b⟩
-    exact .inl (.inl ⟨i,by linarith⟩)
+    exact .inl (.inl ⟨i,by change z.re ≤ -gap n; linarith⟩)
   rintro ((⟨i,a⟩|⟨i,b⟩)|⟨i,c⟩)
-  · exact ⟨i,.inr (.inr (by linarith))⟩
+  · exact ⟨i,.inr (.inr (by linarith [show z.re ≤ -gap n from a]))⟩
   · exact ⟨i,.inl b⟩
   exact ⟨i,.inr (.inl c)⟩
 abbrev ThreeClosedConnectedStrips := p213_l07

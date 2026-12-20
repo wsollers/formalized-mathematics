@@ -16,7 +16,8 @@ private def mode (k n : ℕ) (x : ℝ) :=
 private def layer (k : ℕ) (x : ℝ) := ∑' n, mode k n x
 
 private lemma envelope_sum (k : ℕ) : Summable (envelope k) := by
-  simp only [envelope, ← pow_mul]
+  unfold envelope
+  simp only [← pow_mul]
   exact summable_pow_mul_geometric_of_norm_lt_one _ (by norm_num : ‖(1 / 2 : ℝ)‖ < 1)
 
 private lemma mode_bound (k n : ℕ) (x : ℝ) : ‖mode k n x‖ ≤ envelope k n := by
@@ -32,7 +33,7 @@ private lemma mode_deriv (k n : ℕ) (x : ℝ) :
       ((n : ℝ) ^ 2 * x + k * (π / 2)) + π / 2 := by push_cast; ring
   unfold mode
   rw [e, Real.cos_add_pi_div_two]
-  convert hd using 1
+  convert! hd using 1
   unfold envelope
   rw [pow_succ]
   ring
@@ -68,7 +69,7 @@ private lemma taylor_large {x : ℝ} (j : ℕ) (hx : 2 ≤ ((2 * j : ℕ) : ℝ)
     one_le_pow₀ (by unfold k; linarith)
   have h₂ : (k ! : ℝ) ≤ (k : ℝ) ^ k := by exact_mod_cast Nat.factorial_le_pow k
   rw [p077_l07, TaylorData, p089_l31, Chapter04.TaylorCoefficient, Chapter04.p057_l41,
-    abs_mul, abs_div, abs_pow, abs_of_nonneg (show (0 : ℝ) ≤ k ! by positivity),
+    abs_mul, abs_div, abs_pow, abs_of_nonneg (show (0 : ℝ) ≤ (k !) by positivity),
     div_mul_eq_mul_div, le_div_iff₀ (by positivity), one_mul]
   calc
     _ ≤ (k : ℝ) ^ k * ((k : ℝ) * |x| * (1 / 2)) ^ k :=

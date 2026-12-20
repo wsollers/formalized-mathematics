@@ -51,7 +51,8 @@ lemma alternating_even (n : ℕ) :
     have e : (-1 : ℝ) ^ (2 * n) = 1 := by rw [pow_mul]; norm_num
     simp only [alternating, reciprocal, counting, pow_succ _ (2 * n), e]
     push_cast
-    rw [show 2 * (n : ℝ) + 1 + 1 = 2 * ((n : ℝ) + 1) by ring, mul_inv_rev]
+    rw [show 2 * (n : ℝ) + 1 + 1 = 2 * ((n : ℝ) + 1) by ring]
+    simp only [one_div, mul_inv_rev]
     ring
 
 theorem p073_l55 : Tendsto (scalarPrefixes alternating) atTop (𝓝 (Real.log 2)) := by
@@ -62,7 +63,7 @@ theorem p073_l55 : Tendsto (scalarPrefixes alternating) atTop (𝓝 (Real.log 2)
     gcongr
   obtain ⟨s, hs⟩ := ha.tendsto_alternating_series_of_tendsto_zero reciprocal_tendsto
   have ht : Tendsto (fun n : ℕ => 2 * n) atTop atTop :=
-    tendsto_atTop_mono (fun n => by omega) tendsto_id
+    tendsto_atTop_mono (fun n => by change n ≤ 2*n; omega) tendsto_id
   have h : Tendsto (fun n : ℕ => scalarPrefixes alternating (2 * n)) atTop (𝓝 (Real.log 2)) := by
     have h' := ((Real.tendsto_harmonic_sub_log.comp ht).sub
       Real.tendsto_harmonic_sub_log).add_const (Real.log 2)
@@ -104,7 +105,9 @@ theorem p073_l46 : AbsolutelyOn geometric (Ioo (-1) 1) ∧
     ¬ ∃ f, uniformSum geometric f (Ioo (-1) 1) := by
   refine ⟨fun x hx => ?_, example_5_20.2.2.1⟩
   have h := (hasSum_geometric_of_lt_one (abs_nonneg x) (abs_lt.mpr hx)).tendsto_sum_nat
-  exact ⟨(1 - |x|)⁻¹, by simpa only [scalarPrefixes, geometric, abs_pow] using h⟩
+  refine ⟨(1 - |x|)⁻¹, ?_⟩
+  unfold scalarPrefixes
+  simpa only [geometric, abs_pow] using h
 
 abbrev AbsoluteWithoutUniform := p073_l46
 

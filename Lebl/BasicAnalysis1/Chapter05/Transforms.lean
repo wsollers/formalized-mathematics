@@ -23,7 +23,7 @@ theorem exercise_5_5_6 (h : Ray f 0) (M a T : ℝ) (w : ∀ t ≥ 0, T ≤ t →
     symm
     apply everywhere (F := fun t => exp (d*t)/d) (by fun_prop)
     intro t
-    convert (((hasDerivAt_id' t).const_mul d).exp).div_const d using 1
+    convert! (((hasDerivAt_id' t).const_mul d).exp).div_const d using 1
     field_simp [k.ne]
   have l : 0 ≤ u := le_max_left _ _
   have e (t : ℝ) (j : u ≤ t) : |f t*exp (-s*t)| ≤ M*exp (d*t) := by
@@ -53,11 +53,11 @@ theorem leftComparison (h : LocalOn f univ) (w : ∀ t, |f t| ≤ g t) (k : HasH
     rintro _ ⟨x,hx,rfl⟩ _ ⟨y,hy,rfl⟩
     have t : dist (F x) (F y) ≤ dist (area g x 0) (area g y 0) := by
       rcases le_total x y with e|e
-      · exact d e (v hy).2
+      · exact d e (v _ hy).2
       rw [dist_comm,dist_comm (area g x 0)]
-      exact d e (v hx).2
+      exact d e (v _ hx).2
     exact t.trans_lt ((dist_triangle_right _ _ L).trans_lt
-      (by linarith [(v hx).1,(v hy).1]))
+      (by linarith [(v _ hx).1,(v _ hy).1]))
   obtain ⟨y,t⟩ := cauchy_map_iff_exists_tendsto.mp u
   exact ⟨y,⟨fun x => h x trivial 0 trivial,t⟩,le_of_tendsto_of_tendsto t.abs k.2
     ((eventually_le_atBot (0:ℝ)).mono fun x e =>

@@ -43,7 +43,7 @@ theorem p039_l05_phase {z w : ℂ} (hz : z ≠ 0) (hw : w ≠ 0) :
   have n : (‖z‖:ℂ) * ‖w‖ ≠ 0 := by simp [hz,hw]
   rw [SignedAngle,p039_l05,div_eq_iff n,ofReal_sub,sub_mul,sub_eq_add_neg,exp_add]
   have e : (‖w‖:ℂ) * exp (-(w.arg*I)) = conj w := by
-    simpa [← exp_conj] using congrArg (conj : ℂ → ℂ) (norm_mul_exp_arg_mul_I w)
+    simpa only [map_mul, ← exp_conj, conj_ofReal, conj_I, mul_neg] using congrArg (conj : ℂ → ℂ) (norm_mul_exp_arg_mul_I w)
   rw [show exp (z.arg*I) * exp (-(w.arg*I)) * ((‖z‖:ℂ)*‖w‖) =
     ((‖z‖:ℂ)*exp (z.arg*I)) * ((‖w‖:ℂ)*exp (-(w.arg*I))) by ring,
     norm_mul_exp_arg_mul_I,e]
@@ -69,7 +69,7 @@ private lemma basis (L : ℂ →L[ℝ] ℂ) (h : L I = I * L 1) (z : ℂ) : L z 
   have e : z = z.re • (1:ℂ) + z.im • I := by simp [real_smul,re_add_im]
   calc
     _ = L (z.re • (1:ℂ) + z.im • I) := congrArg L e
-    _ = L 1 * (z.re • (1:ℂ) + z.im • I) := by rw [map_add,map_smul,map_smul,h]; simp [real_smul]; ring
+    _ = L 1 * (z.re • (1:ℂ) + z.im • I) := by rw [map_add,map_smul,map_smul,h]; simp only [real_smul]; ring
     _ = _ := by rw [← e]
 
 private lemma orthogonal (L : ℂ →L[ℝ] ℂ) (k : KeepsAngles L)
@@ -157,7 +157,8 @@ theorem exercise_2_2_23 (h : ∀ z ∈ U, DifferentiableAt ℝ f z) :
     (∀ z ∈ U, area (fderiv ℝ f z) < 0 ∧ KeepsAngles (fderiv ℝ f z)) ↔
       Holomorphic (conj ∘ f) U ∧ ∀ z ∈ U, deriv (conj ∘ f) z ≠ 0 := by
   have d (z) (hz : z ∈ U) := conjCLE.toContinuousLinearMap.hasFDerivAt.comp z (h z hz).hasFDerivAt
-  rw [← corollary_2_2_10 (fun z hz => (d z hz).differentiableAt)]
+  rw [← corollary_2_2_10 (f := conj ∘ f) (fun z hz => (d z hz).differentiableAt)]
+  change _ ↔ ∀ z ∈ U, 0 < area (fderiv ℝ (conjCLE.toContinuousLinearMap ∘ f) z) ∧ KeepsAngles (fderiv ℝ (conjCLE.toContinuousLinearMap ∘ f) z)
   apply forall_congr'; intro z; apply forall_congr'; intro hz
   rw [(d z hz).fderiv,(reverse _).1,(reverse _).2,neg_pos]
 abbrev NegativeConformality := @exercise_2_2_23

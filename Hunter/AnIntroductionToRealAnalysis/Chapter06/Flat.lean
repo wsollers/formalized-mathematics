@@ -47,7 +47,7 @@ abbrev FasterThanEveryPower := p089_l56
 theorem p090_l70 (n : ℕ) :
     Tendsto (slope (iteratedDeriv n Flat) 0) (𝓝[<] 0) (𝓝 0) ∧
     Tendsto (slope (iteratedDeriv n Flat) 0) (𝓝[>] 0) (𝓝 0) := by
-  have hd := (proposition_6_23.1.differentiable_iteratedDeriv n (by simp) 0).hasDerivAt
+  have hd := (proposition_6_23.1.differentiable_iteratedDeriv n (WithTop.coe_lt_coe.mpr (WithTop.coe_lt_top n)) 0).hasDerivAt
   have he := proposition_6_23.2 (n + 1)
   rw [iteratedDeriv_succ] at he
   rw [he] at hd
@@ -66,7 +66,8 @@ theorem p091_l30 :
     funext x
     simp [jet, definition_4_34, TaylorCoefficient, p057_l41, proposition_6_23.2]
   · apply ordered_of_hasSum
-    simp [ht, atPoint, Terms, definition_6_1]
+    unfold atPoint Terms definition_6_1
+    simp [ht]
 
 abbrev EntireZeroTaylorSeries := p091_l30
 
@@ -88,6 +89,7 @@ theorem p091_l35 (n : ℕ) {x : ℝ} (hx : 0 < x) :
   refine ⟨ξ, hξ, ?_⟩
   rw [p091_l30.2.1, Pi.zero_apply, zero_add, sub_zero, p090_l60] at he
   have hξ' : Flat ξ = Real.exp (-ξ⁻¹) := if_neg (not_le.mpr hξ.1)
+  dsimp only at he
   rwa [hξ'] at he
 
 abbrev FlatLagrangeIdentity := @p091_l35
@@ -95,15 +97,18 @@ abbrev FlatLagrangeIdentity := @p091_l35
 theorem p091_l40 (n : ℕ) : BddAbove (range fun x => |iteratedDeriv n Flat x|) := by
   let g := fun t : ℝ => |(weight n).eval t / Real.exp t|
   have hg : Continuous g := by
-    exact ((weight n).continuous.div Real.continuous_exp (fun t => (Real.exp_pos t).ne')).abs
+    have c : Continuous (fun t => (weight n).eval t) := continuous_iff_continuousAt.mpr
+      fun t => ((weight n).hasDerivAt t).continuousAt
+    exact (c.div Real.continuous_exp (fun t => (Real.exp_pos t).ne')).abs
   have ht : Tendsto g atTop (𝓝 0) := by simpa using (weight n).tendsto_div_exp_atTop.abs
   obtain ⟨N, hN⟩ := eventually_atTop.mp (ht.eventually (gt_mem_nhds zero_lt_one))
   obtain ⟨M, hM⟩ := isCompact_Icc.bddAbove_image (K := Icc 0 N) hg.continuousOn
   refine ⟨max M 1, ?_⟩
   rintro _ ⟨x, rfl⟩
   rw [p090_l60]
+  dsimp only
   by_cases h : x ≤ 0
-  · rw [expNegInvGlue.zero_of_nonpos h, mul_zero, abs_zero]
+  · rw [show Flat x = 0 from expNegInvGlue.zero_of_nonpos h, mul_zero, abs_zero]
     exact zero_le_one.trans (le_max_right _ _)
   have he : |(weight n).eval x⁻¹ * Flat x| = g x⁻¹ := by
     simp [g, Flat, p090_l49, expNegInvGlue, h, Real.exp_neg, div_eq_mul_inv]

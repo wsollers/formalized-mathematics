@@ -53,7 +53,7 @@ abbrev CoefficientInterpretation := p026_l52
 theorem p026_l53 (t : ℝ) (n : ℕ) :
     (1+t)^n = ∑ m ∈ range (n+1), (ExtendedBinomial n m : ℝ)*t^m := by
   rw [add_comm,add_pow]
-  simp [ExtendedBinomial,p026_l46,mul_comm]
+  simp [ExtendedBinomial,p026_l46,mul_comm,not_lt.mpr (Int.natCast_nonneg _)]
 
 abbrev UnitBinomialExpansion := p026_l53
 
@@ -65,7 +65,8 @@ theorem exercise_1_2_19_a (n m : ℕ) (hm : m ≤ n) :
     | zero => simp [ExtendedBinomial,p026_l46]
     | succ k =>
       rw [show (↑k.succ : ℤ)-1 = k by omega]
-      simp [ExtendedBinomial,p026_l46,Nat.choose_succ_succ,add_comm]
+      simp [ExtendedBinomial,p026_l46,Nat.choose_succ_succ,add_comm,
+        show ¬ (k : ℤ) < 0 by omega, show ¬ (k : ℤ)+1 < 0 by omega]
   · -- The library proof inducts on the row using `Nat.choose_succ_succ`.
     have h : (n.choose m : ℝ) * m.factorial * (n-m).factorial = n.factorial := by
       exact_mod_cast Nat.choose_mul_factorial_mul_factorial hm

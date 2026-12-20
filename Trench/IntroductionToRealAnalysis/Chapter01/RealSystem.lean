@@ -191,7 +191,7 @@ theorem example_1_1_1 :
     rintro _ ⟨i,hi,rfl⟩
     change i < 0 at hi
     exact_mod_cast (show i ≤ -1 by omega)
-  exact ⟨isLUB_Iio, lt_irrefl _, h, isLUB_Iio.upperBounds_eq, h.isLUB.upperBounds_eq⟩
+  exact ⟨isLUB_Iio, lt_irrefl (0 : ℝ), h, isLUB_Iio.upperBounds_eq, h.isLUB.upperBounds_eq⟩
 
 abbrev NegativeRealsAndIntegers := example_1_1_1
 
@@ -243,7 +243,7 @@ abbrev SupremumByApproximation := theorem_1_1_3
 
 theorem p014_l16 (P : ℝ → Prop) (x : ℝ) :
     (x ∈ {y | P y} ↔ P x) ∧ (-1 : ℝ) ∈ {y | y < 0} ∧ (0 : ℝ) ∉ {y | y < 0} :=
-  ⟨Iff.rfl, neg_one_lt_zero, lt_irrefl _⟩
+  ⟨Iff.rfl, (neg_one_lt_zero : (-1 : ℝ) < 0), lt_irrefl (0 : ℝ)⟩
 
 abbrev ComprehensionAndSigns := p014_l16
 

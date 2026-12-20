@@ -25,7 +25,7 @@ theorem example_6_3_5 : Continuous radical ∧
       sub_zero,abs_of_pos (by positivity : (0:ℝ) < 2*u)] at t
     have l := (le_div_iff₀ k).mp (show u ≤ 1/L from min_le_right ..)
     nlinarith [mul_le_mul_of_nonneg_right l a.le]
-  · simpa [along,radical,abs_mul,← sq,sqrt_sq (abs_nonneg x)] using
+  · simpa [along,radical,abs_mul,← sq,sqrt_sq_eq_abs] using
       (signedSquareD x).hasDerivWithinAt (s := univ)
   · simpa [along,radical] using (hasDerivAt_const x (0:ℝ)).hasDerivWithinAt (s := univ)
   · simpa using congrFun h 1
@@ -80,7 +80,7 @@ theorem p246_l30 :
       (HasDerivWithinAt.continuousOn h.2.2)
     refine (example_6_3_6 (show (-1:ℝ) < 1 by norm_num)).2
       ⟨fun t => f t - area f 0 t,fun t ht => ?_⟩
-    simpa [along] using (h.2.2 t ht).sub (d t ht)
+    simpa [along] using! (h.2.2 t ht).sub (d t ht)
   · let G : Law := fun p => radical p + p.1*p.2*(p.2-p.1*|p.1|)
     obtain ⟨_,_,u,v,w⟩ := example_6_3_5
     refine ⟨G,by unfold G radical; fun_prop,fun t => t*|t|,fun _ => 0,

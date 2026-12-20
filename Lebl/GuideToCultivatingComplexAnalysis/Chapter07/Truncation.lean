@@ -3,7 +3,8 @@ import Lebl.GuideToCultivatingComplexAnalysis.Chapter07.Darboux
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter07
 open Set Filter Metric MeasureTheory
-open Real (π circleAverage)
+open scoped Real
+open Real (circleAverage)
 open scoped Topology Interval
 variable {f : ℂ → Value} {U : Set ℂ} {p : ℂ} {r : ℝ}
 
@@ -13,14 +14,14 @@ def floorTrace (f : ℂ → Value) (n : ℕ) (z : ℂ) :=
 lemma floorTrace_le {n : ℕ} {z : ℂ} {b : ℝ} :
     floorTrace f n z ≤ b ↔ -(n:ℝ) ≤ b ∧ f z ≤ ↑b := by
   unfold floorTrace
-  cases f z <;> simp [max_le_iff]
+  cases f z using WithBot.recBotCoe <;> simp [max_le_iff]
 
 private lemma traceUSC (h : UpperSemicontinuousOn f U) (n : ℕ) :
     UpperSemicontinuousOn (floorTrace f n) U := by
   intro z hz b l
   have e (x : ℂ) : floorTrace f n x < b ↔ -(n:ℝ) < b ∧ f x < ↑b := by
     unfold floorTrace
-    cases f x <;> simp [max_lt_iff]
+    cases f x using WithBot.recBotCoe <;> simp [max_lt_iff]
   obtain ⟨d,j⟩ := (e z).mp l
   exact (h z hz _ j).mono fun x hx => (e x).mpr ⟨d,hx⟩
 
@@ -74,7 +75,7 @@ lemma floorTraceMean (a : 0 < r) (k : UpperSemicontinuousOn f (sphere p r)) (n :
   have B (i x) (hx : x ∈ sphere p r) : ‖G i x‖ ≤ D := by
     obtain ⟨s,t⟩ := b i x hx
     change g x ≤ G i x at s
-    rw [Real.norm_eq_abs,abs_le]
+    (try dsimp only); rw [Real.norm_eq_abs,abs_le]
     unfold D
     constructor <;> linarith [J x,le_abs_self (g w),abs_nonneg (g w),Nat.cast_nonneg (α := ℝ) n]
   have C (i) := (c i).comp (continuous_circleMap p r)
@@ -85,7 +86,7 @@ lemma floorTraceMean (a : 0 < r) (k : UpperSemicontinuousOn f (sphere p r)) (n :
     · exact aestronglyMeasurable_of_tendsto_ae atTop
         (fun i => (C i).aestronglyMeasurable) (Eventually.of_forall L)
     refine Eventually.of_forall fun t => ?_
-    rw [Real.norm_eq_abs,abs_le]
+    (try dsimp only); rw [Real.norm_eq_abs,abs_le]
     have e := circleMap_mem_sphere p a.le t
     change -D ≤ g (circleMap p r t) ∧ g (circleMap p r t) ≤ D
     unfold D
@@ -99,7 +100,7 @@ lemma floorTraceMean (a : 0 < r) (k : UpperSemicontinuousOn f (sphere p r)) (n :
       (Eventually.of_forall fun i => Eventually.of_forall fun t _ =>
         B i _ (circleMap_mem_sphere p a.le t)) intervalIntegrable_const
       (Eventually.of_forall fun t _ => L t)
-  cases E : UpperMean f p r with
+  cases E : UpperMean f p r using WithBot.recBotCoe with
   | bot => exact bot_le
   | coe y =>
     apply WithBot.coe_le_coe.mpr

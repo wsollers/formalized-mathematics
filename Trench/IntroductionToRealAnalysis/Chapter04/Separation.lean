@@ -17,7 +17,7 @@ lemma fromBelow (N : ℕ) {d : ℝ} (p : 0 < d) (q : d < 1/(4*idx N)) :
     (show (n:ℝ)-1 < 1/(4*d) from sub_lt_iff_lt_add.mpr c)
   unfold idx at t
   change 1 ≤ (n:ℝ)*(4*d) at b
-  refine ⟨n,?_,by nlinarith,by nlinarith [mul_nonneg d.le (Nat.cast_nonneg (α := ℝ) N)]⟩
+  refine ⟨n,?_,by nlinarith,by nlinarith [mul_nonneg (show 0 ≤ d by positivity) (Nat.cast_nonneg (α := ℝ) N)]⟩
   apply (Nat.cast_le (α := ℝ)).mp
   exact le_of_mul_le_mul_right (by nlinarith) p
 
@@ -178,7 +178,7 @@ lemma tiltGap (x y : ℝ) (p : 1/8 ≤ |y|) (q : |y| ≤ 1/2)
   have j : 0 < sin (1/8) := sin_pos_of_pos_of_lt_pi (by norm_num) (by linarith [pi_gt_three])
   have d : sin (x+2*y)-sin x = 2*cos (x+y)*sin y := by
     nth_rw 1 [show x+2*y = x+y+y by ring,sin_add]
-    rw [show sin x = sin (x+y)*cos y-cos (x+y)*sin y by rw [← sin_sub,add_sub_cancel]]
+    rw [show sin x = sin (x+y)*cos y-cos (x+y)*sin y by rw [← sin_sub,add_sub_cancel_right]]
     ring
   rw [d,abs_mul,abs_mul,abs_of_pos (by norm_num : (0:ℝ) < 2)] at k
   by_contra! h

@@ -17,7 +17,7 @@ theorem example_3_3_1 :
     unfold f; split_ifs <;> linarith
   have i := exercise_5_2_14_a (by norm_num : (0:ℝ) ≤ 2) (h.monotoneOn _)
   have A (x : ℝ) : HasDerivAt (fun t => t^2/2) x x := by
-    convert ((hasDerivAt_id' x).pow 2).div_const 2 using 1
+    convert! ((hasDerivAt_id' x).pow 2).div_const 2 using 1
     ring
   have B (x : ℝ) : HasDerivAt (fun t => t^2/2+t-1) (x+1) x :=
     ((A x).add (hasDerivAt_id' x)).sub_const 1
@@ -44,8 +44,8 @@ theorem example_3_3_1 :
     intro D
     have u := right_mem_Icc.mpr (show (0:ℝ) ≤ 1 by norm_num)
     have v := left_mem_Icc.mpr (show (1:ℝ) ≤ 2 by norm_num)
-    have l := (d 1 u).unique (uniqueDiffOn_Icc zero_lt_one u) D.hasDerivAt.hasDerivWithinAt
-    have r := (e 1 v).unique (uniqueDiffOn_Icc one_lt_two v) D.hasDerivAt.hasDerivWithinAt
+    have l := ((d 1 u).derivWithin (uniqueDiffOn_Icc zero_lt_one 1 u)).symm.trans (D.hasDerivAt.hasDerivWithinAt.derivWithin (uniqueDiffOn_Icc zero_lt_one 1 u))
+    have r := ((e 1 v).derivWithin (uniqueDiffOn_Icc one_lt_two 1 v)).symm.trans (D.hasDerivAt.hasDerivWithinAt.derivWithin (uniqueDiffOn_Icc one_lt_two 1 v))
     linarith
   exact ⟨i,(theorem_5_3_3 i).1,fun _ hx => ⟨L hx,d _ hx⟩,fun _ hx => ⟨R hx,e _ hx⟩,N,
     fun C => N (((theorem_5_3_3 i).2 1 ⟨zero_le_one,one_le_two⟩ C).hasDerivAt
@@ -79,6 +79,7 @@ theorem example_3_3_2 :
   have K := p188_l43 W.1 (g := fun t => cos (2*t)) (fun t ht => by
     have q := cos_pos_of_mem_Ioo (x := t) (by unfold c at ht; constructor <;> linarith [ht.1,ht.2])
     unfold f
+    dsimp only
     rw [show 1-sin t^2 = cos t^2 by linarith [sin_sq_add_cos_sq t],sqrt_sq q.le,
       div_mul_cancel₀ _ q.ne',cos_two_mul_eq_one_sub])
   have T : sin c = 1/√2 := by
@@ -89,7 +90,7 @@ theorem example_3_3_2 :
   · rw [show 2*c = π/2 by unfold c; ring,mul_neg,show 2*c = π/2 by unfold c; ring,
       sin_neg,sin_pi_div_two]; norm_num
   intro t _
-  convert (((hasDerivAt_id' t).const_mul 2).sin.div_const 2) using 1
+  convert! (((hasDerivAt_id' t).const_mul 2).sin.div_const 2) using 1
   ring
 abbrev SineChangeReducesToDoubleAngle := example_3_3_2 -- 156:15-65
 

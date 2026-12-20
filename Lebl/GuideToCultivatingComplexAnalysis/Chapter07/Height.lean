@@ -28,9 +28,10 @@ private lemma reflectedKernel (m : (t:ℂ)*x ∈ ball (0:ℂ) 1) (h : w ∈ sphe
     simp [← normSq_eq_norm_sq,normSq_apply,mul_re,mul_im]; ring
   simp only [poissonKernel_def,sub_zero,norm_conj,a,one_pow,num,den]
   rw [div_sub_div _ _ b c]
-  simp only [← mul_sub,e]
+  rw [mul_comm (‖w-(t:ℂ)*x‖ ^ 2) (1 - ‖(t:ℂ)*x‖^2),← mul_sub,e]
   ring
 
+set_option maxHeartbeats 2000000 in
 private lemma heightCompare (h : Harmonic u univ) (odd : ∀ w, u (conj w) = -u w)
     (sign : ∀ w : ℂ, 0 ≤ w.im*u w) (x y : ℂ) (C : ℝ) (b : x.im < C*y.im) :
     u x ≤ C*u y := by
@@ -42,9 +43,9 @@ private lemma heightCompare (h : Harmonic u univ) (odd : ∀ w, u (conj w) = -u 
     have j : ‖w‖ = 1 := by simpa [mem_sphere] using hw
     simpa [W,num,den,ht,j] using b
   obtain ⟨T,V,O,_,p,q,r⟩ := generalized_tube_lemma isCompact_singleton (isCompact_sphere ..) o l
-  have small (z : ℂ) : ∀ᶠ t in 𝓝[>] (0:ℝ), (t:ℂ)*z ∈ ball (0:ℂ) 1 := by
+  have small (z : ℂ) : ∀ᶠ t : ℝ in 𝓝[>] (0:ℝ), (t:ℂ)*z ∈ ball (0:ℂ) 1 := by
     have c : Continuous (fun t : ℝ => (t:ℂ)*z) := by fun_prop
-    exact (c.continuousWithinAt.eventually (isOpen_ball.eventually_mem (by simp [mem_ball])))
+    exact ((c.continuousWithinAt (x := 0) (s := Ioi 0)).eventually (isOpen_ball.eventually_mem (by simp [mem_ball])))
   obtain ⟨t,a,k,m,n⟩ := (eventually_mem_nhdsWithin.and
     (((O.eventually_mem (p rfl)).filter_mono nhdsWithin_le_nhds).and
       ((small x).and (small y)))).exists
@@ -82,7 +83,9 @@ private lemma heightCompare (h : Harmonic u univ) (odd : ∀ w, u (conj w) = -u 
     rw [abs_one] at hw
     have f : num x t / den x t w ≤ C*(num y t / den y t w) := by
       rw [← mul_div_assoc,div_le_div_iff₀ (denPositive m hw) (denPositive n hw)]
-      exact le_of_lt (r (show (t,w) ∈ T ×ˢ V from ⟨k,q hw⟩))
+      have j := r (show (t,w) ∈ T ×ˢ V from ⟨k,q hw⟩)
+      simp only [W,mem_setOf_eq] at j
+      exact j.le
     have P : 0 ≤ 4*t*w.im*v w := by
       have J := sign (w/t)
       rw [div_ofReal_im,div_mul_eq_mul_div] at J
@@ -91,7 +94,7 @@ private lemma heightCompare (h : Harmonic u univ) (odd : ∀ w, u (conj w) = -u 
     have E (z) (hz : (t:ℂ)*z ∈ ball (0:ℂ) 1) :
         G z w = 4*t*w.im*v w*(num z t / den z t w) := by
       have e : v (conj w) = -v w := by simpa [v] using odd (w/t)
-      simp only [G,F,Pi.add_apply,Function.comp_apply,Pi.smul_apply,smul_eq_mul,e,
+      simp only [G,F,Pi.add_apply,Function.comp_apply,Pi.smul_apply,Pi.mul_apply,smul_eq_mul,e,
         mul_neg,← sub_eq_add_neg,← sub_mul,reflectedKernel hz hw]
       ring
     rw [Pi.smul_apply,smul_eq_mul,E x m,E y n,mul_left_comm C]

@@ -33,7 +33,7 @@ abbrev ExactPathIndependence := @p062_l06
 
 theorem p065_l103 {φ : ℝ → ℝ} (l : a < b) (h : ContinuousOn φ (Icc a b)) :
     ∃ x ∈ Icc a b, φ x = (∫ t in a..b, φ t) / (b-a) := by
-  have j := h.intervalIntegrable_of_Icc l.le
+  have j : IntervalIntegrable φ MeasureTheory.volume a b := h.intervalIntegrable_of_Icc l.le
   obtain ⟨x,hx,m⟩ := isCompact_Icc.exists_isMinOn (nonempty_Icc.mpr l.le) h
   obtain ⟨y,hy,M⟩ := isCompact_Icc.exists_isMaxOn (nonempty_Icc.mpr l.le) h
   apply isPreconnected_Icc.intermediate_value hx hy h
@@ -139,12 +139,12 @@ theorem p079_l68 (p : ℂ) (hr : 0 < r) (hM : 0 ≤ M) (n : ℕ) :
   rw [mem_sphere,dist_eq_norm] at hw
   have h : 0 ≤ M/r^n := by positivity
   refine ⟨d,e.trans ?_,?_⟩
-  · simp [g,norm_mul,norm_pow,hw,abs_of_nonneg h,hr.ne']
+  · simp [g,norm_mul,norm_pow,hw,abs_of_nonneg h,abs_of_nonneg hM,abs_of_pos hr,hr.ne']
   have q : iteratedDeriv n (fun z : ℂ => (z-p)^n) p = n.factorial := by
-    rw [iteratedDeriv_comp_sub_const n (fun z : ℂ => z^n) p,sub_self]
-    simp [iteratedDeriv_fun_pow_zero]
-  simp [taylor,g,iteratedDeriv_const_mul_field,q,abs_of_nonneg h,
-    show (n.factorial:ℂ) ≠ 0 by positivity]
+    rw [iteratedDeriv_comp_sub_const n (fun z : ℂ => z^n) p]
+    simp [iteratedDeriv_fun_pow_zero,Nat.descFactorial_self]
+  simp [taylor,g,iteratedDeriv_const_mul_field,q,abs_of_nonneg h, abs_of_nonneg hM, abs_of_pos hr,
+    Nat.factorial_ne_zero, mul_div_cancel_right₀ _ (show (n.factorial : ℝ) ≠ 0 by positivity)]
 abbrev OptimalCauchyConstant := @p079_l68
 
 theorem p084_l14 :
@@ -169,7 +169,7 @@ theorem p084_l14 :
   have v : 0 < 1/((n:ℝ)+1) := by positivity
   have w : 1/((n:ℝ)+1) ≤ 1 := by rw [div_le_iff₀ (by positivity)]; simp
   simpa [H,u] using j (x,0) ⟨hx,le_rfl,zero_le_one⟩ (x,1/((n:ℝ)+1)) ⟨hx,v.le,w⟩
-    (by simp [Prod.dist_eq,Real.dist_eq,abs_of_pos v,hδ,hn])
+    (by simpa [Prod.dist_eq,Real.dist_eq,abs_of_pos (show 0 < (n:ℝ)+1 by positivity),hδ] using hn)
 abbrev CompactLimitLosesDifferentiability := p084_l14
 
 theorem p086_l03 (a b : ℝ) (h : ℝ → ℝ) (k : ContinuousOn h (Icc a b)) (ε : ℝ)
@@ -186,7 +186,7 @@ theorem p086_l33 (p : ℂ) (hr : 0 < r) :
     rw [norm_div,norm_real,Real.norm_eq_abs,abs_of_pos hr,div_lt_one hr,← dist_eq_norm]
     exact hz
   intro h
-  have : (r:ℂ) ≠ 0 := by positivity
+  have : (r:ℂ) ≠ 0 := ofReal_ne_zero.mpr hr.ne'
   refine ⟨p + (r:ℂ)*w,?_,by field_simp; ring⟩
   rw [mem_ball,dist_eq_norm,add_sub_cancel_left,norm_mul,norm_real,Real.norm_eq_abs,
     abs_of_pos hr]

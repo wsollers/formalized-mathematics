@@ -18,8 +18,7 @@ theorem p043_l53 :
   · intro y
     let r := |y| + 1
     have hr : 1 ≤ r := by unfold r; linarith [abs_nonneg y]
-    have hr' : r ≤ r^3 := by nlinarith [sq_nonneg (r-1),
-      mul_nonneg (sub_nonneg.mpr hr) (sq_nonneg r)]
+    have hr' : r ≤ r^3 := by nlinarith [sq_nonneg (r-1), mul_nonneg (sub_nonneg.mpr hr) (sq_nonneg r)]
     have he : |y| < r := lt_add_one _
     obtain ⟨x,_,hx⟩ := intermediate_value_Icc (f := fun t : ℝ => t^3)
       (by linarith : -r ≤ r) (by fun_prop) (show y ∈ Icc ((-r)^3) (r^3) by
@@ -27,7 +26,7 @@ theorem p043_l53 :
     exact ⟨x,hx⟩
   intro g hl hd
   have h : HasDerivAt g (deriv g 0) ((0:ℝ)^3) := by simpa using hd.hasDerivAt
-  have e := (h.comp 0 ((hasDerivAt_id' (0:ℝ)).pow 3)).unique
+  have e := (h.comp 0 (h := fun x : ℝ => x^3) ((hasDerivAt_id' (0:ℝ)).pow 3)).unique
     (show HasDerivAt (g ∘ (fun x : ℝ => x^3)) 1 0 by rw [hl.id]; exact hasDerivAt_id' _)
   norm_num at e
 abbrev SmoothBijectionWithSingularInverse := p043_l53
@@ -54,12 +53,12 @@ theorem exercise_1_6_7 :
         funext i; fin_cases i <;> simp [F,h,h0]
       have h2 : (z 0 / z 1)^2 = z 1 := by rw [div_pow,e]; field_simp
       funext i; fin_cases i
-      · simp [F,pow_succ _ 2,h2,h]
+      · simp [F,pow_succ _ 2,h2,h]; field_simp
       · exact h2
   · apply hasDerivAt_pi.mpr
     intro i; fin_cases i
-    · simpa [F] using (hasDerivAt_id' (0:ℂ)).pow 3
-    · simpa [F] using (hasDerivAt_id' (0:ℂ)).pow 2
+    · norm_num [F] <;> simpa using! (hasDerivAt_id' (0:ℂ)).pow 3
+    · norm_num [F] <;> simpa using! (hasDerivAt_id' (0:ℂ)).pow 2
 abbrev InjectiveCuspParametrization := exercise_1_6_7
 
 theorem exercise_1_6_8 :
@@ -71,7 +70,7 @@ theorem exercise_1_6_8 :
     · simp [f,h]
     · have h' : 0 < 1+t^2 := by positivity
       simp only [f]; field_simp
-  refine ⟨f, by unfold f; fun_prop (disch := positivity),
+  refine ⟨f, by unfold f; fun_prop (disch := first | positivity | intro x; positivity),
     (show LeftInverse (fun p : ℝ × ℝ => p.2 / p.1) f from recov).injective, ?_⟩
   intro g hg hc
   have ht : Tendsto (fun t => rangeFactorization f t⁻¹) (𝓝[>] (0:ℝ))
@@ -87,7 +86,7 @@ theorem exercise_1_6_8 :
       ext <;> simp only [f,h] <;> field_simp <;> ring
     change Tendsto (fun t : ℝ => f t⁻¹) _ (𝓝 (f 0))
     rw [he, show f 0 = h 0 by simp [f,h]]
-    exact (show Continuous h by unfold h; fun_prop (disch := positivity)).continuousAt.tendsto.mono_left
+    exact (show Continuous h by unfold h; fun_prop (disch := first | positivity | intro x; positivity)).continuousAt.tendsto.mono_left
       nhdsWithin_le_nhds
   have ht' : Tendsto (fun t : ℝ => t⁻¹) (𝓝[>] 0) (𝓝 0) := by
     simpa [comp_def,hg _] using (hc.continuousAt.tendsto.comp ht)
@@ -205,22 +204,22 @@ abbrev JacobianConjecture := p045_l31
 private lemma polynomial_holo (p : MvPolynomial (Fin n) ℂ) :
     Differentiable ℂ (fun z : Space n => eval z p) := by
   induction p using MvPolynomial.induction_on with
-  | C a => simp; fun_prop
-  | add p q hp hq => simpa using hp.add hq
-  | mul_X p i hp => simpa using hp.mul (differentiable_apply (𝕜 := ℂ) (φ := fun _ : Fin n => ℂ) i)
+  | C a => simp
+  | add p q hp hq => simpa [Pi.add_def] using! hp.add hq
+  | mul_X p i hp => simpa [Pi.mul_def] using! hp.mul (show Differentiable ℂ (fun z : Space n => z i) by fun_prop)
 
 private lemma eval_axis (p : MvPolynomial (Fin n) ℂ) (z : Space n) (i : Fin n) :
     HasDerivAt (fun t => eval (update z i t) p) (eval z (pderiv i p)) (z i) := by
   induction p using MvPolynomial.induction_on with
   | C a => simpa using (hasDerivAt_const (z i) a)
-  | add p q hp hq => simpa using hp.add hq
+  | add p q hp hq => simpa [Pi.add_def] using! hp.add hq
   | mul_X p j hp =>
     have h : HasDerivAt (fun t => update z i t j)
         (eval z (pderiv i (X j))) (z i) := by
       by_cases e : j = i
       · simpa [e] using hasDerivAt_id' (z i)
       · simpa [update_of_ne e,pderiv_X_of_ne e] using hasDerivAt_const (z i) (z j)
-    simpa [pderiv_mul] using hp.mul h
+    simpa [pderiv_mul,Pi.mul_def,mul_comm,add_comm] using! hp.mul h
 
 theorem p045_l33 (P : Fin n → MvPolynomial (Fin n) ℂ) :
     definition_1_3_4 univ (polyEval P) ∧
@@ -244,7 +243,7 @@ private lemma along_ray (p : MvPolynomial (Fin n) ℂ) (v : Space n) :
     exact ⟨u+w,by simp [hu,hw]⟩
   | mul_X p j hp =>
     obtain ⟨u,hu⟩ := hp
-    exact ⟨u*(Polynomial.X*Polynomial.C (v j)),by simp [hu]⟩
+    exact ⟨u*(Polynomial.X*Polynomial.C (v j)),by simp [hu]; intro t; left; ring⟩
 
 theorem exercise_1_6_10 (P : Fin n → MvPolynomial (Fin n) ℂ) (hi : Injective (polyEval P)) :
     ∃ c : ℂ, c ≠ 0 ∧ ∀ z, p031_l21 (polyEval P) z = c := by
@@ -280,7 +279,7 @@ theorem p045_l48 :
       Pi.single_apply,pderiv_C,pderiv_one,show (4:ℂ) = 1+1+1+1 by norm_num,
       show (3:ℂ) = 1+1+1 by norm_num,show (2:ℂ) = 1+1 by norm_num]
     ring
-  all_goals funext i; fin_cases i <;> norm_num [polyEval,tripleMap]
+  all_goals funext i; fin_cases i <;> norm_num [polyEval,tripleMap,Matrix.cons_val_two]
 abbrev TripleCollisionWithConstantJacobian := p045_l48
 
 theorem p045_l38 : ¬ p045_l31 3 := by
@@ -302,7 +301,7 @@ private lemma stabilize (P : Fin n → MvPolynomial (Fin n) ℂ)
     have e : A.submatrix Fin.succ (0 : Fin (n+1)).succAbove =
         (rename (R := ℂ) (Fin.succ : Fin n → Fin (n+1))).toRingHom.mapMatrix
           (Matrix.of fun i j => pderiv j (P i)) := by
-      ext i j
+      apply Matrix.ext; intro i j
       simpa [A,Q] using pderiv_rename (Fin.succ_injective n) j (P i)
     change A.det = _
     rw [Matrix.det_succ_row_zero,Finset.sum_eq_single 0]

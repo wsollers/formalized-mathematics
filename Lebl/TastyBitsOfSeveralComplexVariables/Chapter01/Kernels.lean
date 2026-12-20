@@ -18,7 +18,7 @@ private lemma parameter_circle {X : Type*} [TopologicalSpace X] {S : Set X}
   have hc : Continuous (fun q : S × ℝ => R q.1.val) :=
     (continuousOn_iff_continuous_restrict.mp hR).comp continuous_fst
   have hmap (c : ℂ) : Continuous (fun q : S × ℝ => circleMap c (R q.1.val) q.2) := by
-    unfold circleMap; fun_prop
+    unfold circleMap; exact continuous_const.add ((Complex.continuous_ofReal.comp hc).mul (by fun_prop))
   have hn (q : S × ℝ) : circleMap b (R q.1.val) q.2 - x ≠ 0 := by
     apply sub_ne_zero.mpr
     have h := hx _ q.1.property
@@ -81,7 +81,9 @@ private lemma kernel_continuous (hc : ContinuousOn f (closure (definition_1_1_1 
     apply ContinuousOn.comp_continuous ih
     · apply continuous_pi
       intro j
-      by_cases e : j = i <;> simp [e,update_of_ne] <;> fun_prop
+      by_cases e : j = i
+      · simp [e]; fun_prop
+      · simp [update_of_ne e]; exact (continuous_apply j).comp (continuous_subtype_val.comp continuous_fst)
     · intro q
       exact change_coord q.1.property (sphere_subset_closedBall
         (circleMap_mem_sphere _ (r.property _).le _))
@@ -161,7 +163,7 @@ private lemma coefficient_sum (a : Space n) (r : Radius n) (α : MultiIndex n)
     have hd : definition_1_1_2 (definition_1_1_1 a r) (differentiate α l P) := by
       unfold differentiate
       induction l.flatMap (fun i => List.replicate (α i) i) with
-      | nil => apply of_joint (box_open _ _); unfold P p019_l30 p018_l35; fun_prop
+      | nil => simp only [List.foldr_nil]; apply of_joint (box_open _ _); apply Differentiable.differentiableOn; unfold P p019_l30 p018_l35; fun_prop
       | cons j l h => exact partial_holo (box_open _ _) h j
     have e : slice (differentiate α l P) y i =ᶠ[𝓝 (a i)]
         fun t => ∑ β ∈ S, A β * (t - a i) ^ β i := by
@@ -185,8 +187,9 @@ private lemma coefficient_sum (a : Space n) (r : Radius n) (α : MultiIndex n)
     apply Finset.sum_congr rfl
     intro β _
     rw [iteratedDeriv_const_mul_field,
-      iteratedDeriv_comp_sub_const _ (fun t : ℂ => t ^ β i) (a i),
-      sub_self,iteratedDeriv_fun_pow_zero,
+      iteratedDeriv_comp_sub_const _ (fun t : ℂ => t ^ β i) (a i)]
+    dsimp only
+    rw [sub_self,iteratedDeriv_fun_pow_zero,
       ← Finset.prod_erase_mul _ _ (Finset.mem_univ i),← mul_assoc]
     have hp : ∏ j ∈ Finset.univ.erase i, factor a y α β (i::l) j =
         ∏ j ∈ Finset.univ.erase i, factor a y α β l j := by
@@ -204,7 +207,7 @@ theorem p022_l39 {c : MultiIndex n → ℂ}
     (tendstoLocallyUniformlyOn_iff_forall_isCompact ho).mpr fun K hs hk =>
       hasSumUniformlyOn_iff_tendstoUniformlyOn.mp (uniform_series (ordinary a r) h hs hk)
   have hd (S) : definition_1_1_2 (definition_1_1_1 a r) (P S) := by
-    apply of_joint ho; unfold P p019_l30 p018_l35; fun_prop
+    apply of_joint ho; apply Differentiable.differentiableOn; unfold P p019_l30 p018_l35; fun_prop
   have ha : a ∈ definition_1_1_1 a r := fun i => mem_ball_self (r.property i)
   funext α
   have hl := ((proposition_1_2_3 ho hc hd).2 α).tendsto_at ha
@@ -219,7 +222,7 @@ theorem p022_l39 {c : MultiIndex n → ℂ}
     · intro β _ hβ
       obtain ⟨j,hj⟩ := Function.ne_iff.mp (Ne.symm hβ)
       rw [Finset.prod_eq_zero (Finset.mem_univ j) (by simp [factor,hj]),mul_zero]
-  have e := tendsto_nhds_unique hl (tendsto_const_nhds.congr' hv.symm)
+  have e := tendsto_nhds_unique hl (tendsto_const_nhds.congr' (hv.mono fun _ h => h.symm))
   have hn : (p018_l82 α : ℂ) ≠ 0 := by
     unfold p018_l82; exact_mod_cast (Finset.prod_ne_zero_iff.mpr fun _ _ => Nat.factorial_ne_zero _)
   rw [p022_l31,e,mul_comm (c α),inv_mul_cancel_left₀ hn]

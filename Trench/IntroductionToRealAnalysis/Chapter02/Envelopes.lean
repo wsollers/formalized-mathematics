@@ -100,8 +100,8 @@ def Bounds (f : ℝ → ℝ) (F : Filter ℝ) :=
 
 theorem boundsOf (h : p056_l11 f D) (d : D ∈ F) : Bounds f F := by
   obtain ⟨M,t⟩ := h
-  exact ⟨⟨-M,mem_of_superset d fun x hx => (abs_le.mp (t x hx)).1⟩,
-    ⟨M,mem_of_superset d fun x hx => (abs_le.mp (t x hx)).2⟩⟩
+  exact ⟨⟨-M,eventually_map.mpr <| mem_of_superset d fun x hx => (abs_le.mp (t x hx)).1⟩,
+    ⟨M,eventually_map.mpr <| mem_of_superset d fun x hx => (abs_le.mp (t x hx)).2⟩⟩
 
 variable [F.NeBot]
 
@@ -148,8 +148,8 @@ theorem exercise_2_1_36_a (h : Bounds f F) : liminf f F ≤ limsup f F :=
 theorem exercise_2_1_36_b (h : Bounds f F) :
     liminf (-f) F = -limsup f F ∧ limsup (-f) F = -liminf f F := by
   constructor
-  · simpa using liminf_const_sub F f 0 h.2 h.1.isCoboundedUnder_le
-  · simpa using limsup_const_sub F f 0 h.2.isCoboundedUnder_ge h.1
+  · simpa using! liminf_const_sub F f 0 h.2 h.1.isCoboundedUnder_le
+  · simpa using! limsup_const_sub F f 0 h.2.isCoboundedUnder_ge h.1
 
 -- @61:73-84 CoincidenceCriterion
 theorem exercise_2_1_36_c (h : Bounds f F) (b : ℝ) :
@@ -190,7 +190,7 @@ theorem exercise_2_1_38 :
     obtain ⟨S,s,m⟩ := u 1 one_pos
     obtain ⟨z,hz⟩ := Filter.nonempty_of_mem s
     have h : Bounds f F := by
-      refine ⟨⟨f z-1,mem_of_superset s fun x hx => ?_⟩,⟨f z+1,mem_of_superset s fun x hx => ?_⟩⟩
+      refine ⟨⟨f z-1,eventually_map.mpr <| mem_of_superset s fun x hx => ?_⟩,⟨f z+1,eventually_map.mpr <| mem_of_superset s fun x hx => ?_⟩⟩
       · change f z-1 ≤ f x; linarith [(abs_lt.mp (m x hx z hz)).1]
       · change f x ≤ f z+1; linarith [(abs_lt.mp (m x hx z hz)).2]
     refine ⟨liminf f F,(exercise_2_1_36_c h _).2 ⟨rfl,le_antisymm ?_ (exercise_2_1_36_a h)⟩⟩

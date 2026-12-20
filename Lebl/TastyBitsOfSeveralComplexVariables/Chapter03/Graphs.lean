@@ -30,7 +30,7 @@ theorem p114_l45 (z ζ w : ℂ) :
     HasDerivAt (fun u => -2*I*z*u+w) (-2*I*z) ζ := by
   refine ⟨?_,by ring,by simpa using (((hasDerivAt_id' ζ).const_mul (-2*I*z)).add_const w)⟩
   rw [mul_assoc (-2*I),mul_conj,normSq_eq_norm_sq,Complex.ext_iff]
-  simp
+  simp [← Complex.ofReal_pow]
   constructor <;> intro h <;> linarith
 abbrev QuadricEquationAndCRCoefficient := p114_l45
 
@@ -48,7 +48,7 @@ lemma graph_unique {Φ : Base n → ℂ} {F : Base n × ℂ → ℂ}
   let G (u : Base n) := F (u,Φ u)
   have h : AnalyticAt ℂ G 0 := by
     have a : AnalyticAt ℂ F ((0:Base n),Φ 0) := by simpa [p]
-    exact a.comp (analyticAt_id.prod hΦ)
+    exact a.comp (f := fun x => (x,Φ x)) (analyticAt_id.prod hΦ)
   obtain ⟨r,hr,reg⟩ := h.exists_ball_analyticOnNhd
   have t : Tendsto w (𝓝 0) (𝓝 0) := by
     simpa [z] using c.self_of_nhds.tendsto
@@ -61,9 +61,9 @@ lemma graph_unique {Φ : Base n → ℂ} {F : Base n × ℂ → ℂ}
   have zero (u : ℂ) (hu : u ∈ ball 0 r) :
       EqOn (fun x => G (x,u)) (fun _ => 0) (ball 0 r) := by
     refine (diagonalForm n).unique ⟨isOpen_ball,isConnected_ball hr⟩
-      (fun x hx => ((reg (x,u) (by simpa [mem_ball,Prod.dist_eq] using
-        And.intro (mem_ball.mp hx) (mem_ball.mp hu))).differentiableAt.comp _
-          (by fun_prop)).differentiableWithinAt)
+      (fun x hx => by
+        have j := reg (x,u) (by simpa [mem_ball,Prod.dist_eq] using And.intro (mem_ball.mp hx) (mem_ball.mp hu))
+        exact (j.differentiableAt.comp x (f := fun y => (y,u)) (by fun_prop)).differentiableWithinAt)
       (differentiableOn_const 0) (a := 0) (by simp [hr]) ?_
     have l : Tendsto (diagonalForm n).e (𝓝 0) (𝓝 0) := by
       simpa using (diagonalForm n).e.continuous.tendsto 0
@@ -78,14 +78,14 @@ lemma graph_unique {Φ : Base n → ℂ} {F : Base n × ℂ → ℂ}
       (q (show (x,y) ∈ ball 0 s by
         rw [mem_ball,Prod.dist_eq]; exact max_lt (mem_ball.mp hx) (mem_ball.mp hy))).1
     have e : w (x,0) ∈ closure ({v | R v = 0} \ {w (x,0)}) := by
-      apply mem_closure_iff.mpr
+      apply _root_.mem_closure_iff.mpr
       intro W o hw
       have cx := (q (show (x,(0:ℝ)) ∈ ball 0 s by
         rw [mem_ball,Prod.dist_eq]; exact max_lt (mem_ball.mp hx) (mem_ball.mp (mem_ball_self hs)))).2.1
       have l' : ContinuousAt (fun y => w (x,y)) 0 := by
-        exact cx.comp (continuousAt_const.prodMk continuousAt_id)
+        exact cx.comp (f := fun y => (x,y)) (continuousAt_const.prodMk continuousAt_id)
       obtain ⟨y,ne,hy,yw⟩ := (eventually_mem_nhdsWithin.and
-        (((ball_mem_nhds 0 hs : ∀ᶠ y : ℝ in 𝓝 0, y ∈ ball 0 s).and
+        (((eventually_mem_set.mpr (ball_mem_nhds 0 hs)).and
           (l'.preimage_mem_nhds (o.mem_nhds hw))).filter_mono
             (nhdsWithin_le_nhds (s := {(0:ℝ)}ᶜ)))).exists
       exact ⟨_,yw,(a y hy).2,fun h' => ne ((q (show (x,y) ∈ ball 0 s by
@@ -95,6 +95,7 @@ lemma graph_unique {Φ : Base n → ℂ} {F : Base n × ℂ → ℂ}
   filter_upwards [continuous_fst.continuousAt.preimage_mem_nhds
     (ball_mem_nhds (0 : Base n) hr)] with q hq mq
   have a : dist q.1.1 0 < r ∧ dist q.1.2 0 < r := by
+    change q.1 ∈ ball (0 : Base n) r at hq
     rw [mem_ball,Prod.dist_eq,max_lt_iff] at hq; exact hq
   rw [show q = (q.1,Φ q.1) from Prod.ext rfl mq]
   exact zero q.1.2 a.2 a.1
@@ -127,8 +128,12 @@ theorem exercise_3_2_9_b :
     have eq : (fun t => γ t |>.2) =ᶠ[𝓝 0] fun t => conj (γ t).1 * (γ t).1 := by
       filter_upwards [m] with t ht
       simpa using congrArg (conj : ℂ → ℂ) (show conj (γ t).2 = (γ t).1 * conj (γ t).1 from ht)
-    have u := conjCLE.hasFDerivAt.comp_hasDerivAt 0 d.fst
-    simpa [e] using d.snd.unique ((u.mul d.fst).congr_of_eventuallyEq eq)
+    have d₁ : HasDerivAt (fun t => (γ t).1) v.1 0 :=
+      (ContinuousLinearMap.fst ℝ ℂ ℂ).hasFDerivAt.comp_hasDerivAt 0 d
+    have d₂ : HasDerivAt (fun t => (γ t).2) v.2 0 :=
+      (ContinuousLinearMap.snd ℝ ℂ ℂ).hasFDerivAt.comp_hasDerivAt 0 d
+    have u := conjCLE.hasFDerivAt.comp_hasDerivAt 0 d₁
+    simpa [e] using d₂.unique ((u.mul d₁).congr_of_eventuallyEq eq)
   let x : ℂ × ℂ := (0,1)
   let y : ℂ × ℂ := (0,I)
   have b := a (L y • x - L x • y) (by simp [mul_comm])
@@ -159,6 +164,7 @@ abbrev CircleSubstitution := @p115_l04
 theorem exercise_3_2_5 {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℂ X]
     (p : X) (hp : ‖p‖ = 1) :
     ∃ f, SmoothCR (sphere (0:X) 1) f ∧ ∀ q ∈ sphere (0:X) 1, q ≠ p → ‖f q‖ < ‖f p‖ := by
+  letI : InnerProductSpace ℝ X := InnerProductSpace.complexToReal
   let f (x : X) := exp (inner ℂ p x)
   have s : Hypersurface ∞ (sphere (0:X) 1) := by
     rw [← frontier_ball _ one_ne_zero]
@@ -170,7 +176,7 @@ theorem exercise_3_2_5 {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℂ 
   have t : ‖q‖ = 1 := by simpa [mem_sphere] using hq
   have e : (inner ℂ p q).re < 1 := by
     have z := sq_pos_of_pos (norm_pos_iff.mpr (sub_ne_zero.mpr ne.symm))
-    rw [norm_sub_sq,hp,t] at z
+    rw [norm_sub_sq (𝕜 := ℂ),hp,t] at z
     change 0 < (1:ℝ)^2 - 2*(inner ℂ p q).re + 1^2 at z
     linarith
   simp [f,norm_exp,inner_self_eq_norm_sq_to_K,hp,e]
@@ -179,6 +185,8 @@ abbrev StrictSpherePeak := @exercise_3_2_5
 theorem exercise_3_2_11_a_corrected {U : Set (Space n)} (hu : Chapter00.Domain U)
     (b : Bornology.IsBounded U) {f : Space n → ℂ} (d : DiffContOnCl ℂ f U)
     (r : ∀ x ∈ frontier U, (f x).im = 0) : ∀ x ∈ U, ∀ y ∈ U, f x = f y := by
+  rcases subsingleton_or_nontrivial (Space n) with h|h
+  · exact fun x _ y _ => congrArg f (h.elim x y)
   have a (c : ℂ) (hc : c.re = 0) (x) (hx : x ∈ U) : (c * f x).re ≤ 0 := by
     have e : DiffContOnCl ℂ (fun x => exp (c*f x)) U :=
       ⟨((differentiableOn_const c).mul d.differentiableOn).cexp,

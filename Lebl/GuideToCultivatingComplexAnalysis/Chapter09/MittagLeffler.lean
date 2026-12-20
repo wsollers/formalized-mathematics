@@ -126,18 +126,19 @@ theorem exercise_9_4_3_corrected (o : IsOpen U) (hp : p ∈ U) (d : Holomorphic 
   have m := fromExterior k (fun b => (s b).2 rfl) v
   have l := ratAlg k (singleton_subset_iff.mpr infinityOutside)
   have t : p210_l149 K (Rat {∞}) (PolarSum a p) := by
-    simp only [PolarSum,p217_l16,div_eq_mul_inv,← inv_pow]
+    unfold PolarSum p217_l16
+    simp only [div_eq_mul_inv,← inv_pow]
     exact linearSum (nearLinear l.linear) _ _ fun i _ =>
       (nearLinear l.linear).scale _ (exercise_9_2_1_a l.bounded (fun _ _ x y => .mul x y) m i)
   obtain ⟨R,b,w⟩ := t ε e
   have r := ratDiff (U := U) (singleton_subset_iff.mpr infinityOutside) b
   let g := fun z => f z + (PolarSum a p z-R z)
   have A : AnalyticAt ℂ (fun z => g z-PolarSum a p z) p := by
-    convert (analytic o d p hp).sub (r.analyticOnNhd o _ hp) using 1
-    ext z; simp [g]; ring
+    convert! (analytic o d p hp).sub (r.analyticOnNhd o _ hp) using 1
+    funext z; simp [g]; ring
   refine ⟨g,fun z hz => (d z hz.1).add ((polarDiff a hz.2).sub
     (r.differentiableAt (o.mem_nhds hz.1))),p217_l34 a A,A,fun z hz => ?_⟩
-  simpa [g,dist_eq_norm] using w z hz
+  simpa [g,dist_eq_norm] using (show dist (R z) (PolarSum a p z) < ε by rw [dist_comm]; exact w z hz)
 abbrev ApproximateWithInsertedPole := @exercise_9_4_3_corrected
 
 theorem exercise_9_4_5 (o : IsOpen U) (s : S ⊆ U) (h : sparse U S)

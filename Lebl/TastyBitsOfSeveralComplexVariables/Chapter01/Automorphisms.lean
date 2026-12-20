@@ -72,7 +72,8 @@ lemma disc_shift {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ < 1) :
     simp [← eq] at hl
   refine ⟨hn,h,?_⟩
   rw [p039_l44,div_eq_iff hn']
-  unfold p039_l44; field_simp; ring
+  unfold p039_l44; field_simp [hn]; ring_nf
+  rw [mul_comm z] <;> field_simp [hn] <;> ring
 
 private lemma axes (L : Space n →L[ℂ] Space n) (hL : ∀ z, ‖L z‖ = ‖z‖) :
     ∃ (σ : Equiv.Perm (Fin n)) (c : Space n), (∀ i, ‖c i‖ = 1) ∧
@@ -91,7 +92,7 @@ private lemma axes (L : Space n →L[ℂ] Space n) (hL : ∀ z, ‖L z‖ = ‖z
         apply (pi_norm_le_iff_of_nonneg zero_le_one).mpr
         intro j; by_cases hj : j = i
         · simp [e,hj,Pi.single_apply,h.symm]
-        · by_cases hk : j = k <;> simp [e,Pi.single_apply,hj,hk,hs]
+        · by_cases hk : j = k <;> simp [e,Pi.single_apply,hj,hk,hs] <;> grind
       simpa using (norm_le_pi_norm (L (e i + s • e k)) (σ i)).trans
         ((hL _).trans_le hin)
     have h₁ : ‖L (e i) (σ i) + L (e k) (σ i)‖ ≤ 1 := by simpa using hb 1 (by simp)
@@ -134,7 +135,12 @@ theorem exercise_1_5_3 (hf : p037_l14 (UnitPolydisc n) F) :
   have hd : DifferentiableOn ℂ T (UnitPolydisc n) := by
     apply differentiableOn_pi.mpr
     intro i
-    exact DifferentiableOn.div (by fun_prop) (by fun_prop) (fun _ hz => (h _ hz i).1)
+    simp only [T,p039_l44,div_eq_mul_inv]
+    apply DifferentiableOn.mul
+    · fun_prop
+    apply DifferentiableOn.inv
+    · fun_prop
+    exact fun _ hz => (h _ hz i).1
   obtain ⟨hc,he⟩ := center isOpen_ball hG T hd hm hi (by simp [T,p039_l44,a]) h0
   obtain ⟨hu,hb⟩ := (p039_l08 n).2.2
   obtain ⟨L,hl,hL⟩ := linear_part hu hb (fun z => ‖z‖) norm_nonneg (fun c z => norm_smul c z)
@@ -186,7 +192,7 @@ private lemma ball_shift (a : Space n) (ha : a ∈ UnitBall n) :
     · funext i; simp [N,A,p039_l54,h,Complex.real_smul]
     have hn : p013_l41 a a ≠ 0 := by
       rw [(p014_l08 _).1,← norm_euclid]
-      exact ofReal_ne_zero.mpr (pow_ne_zero _ (norm_ne_zero_iff.mpr ((euclid n).map_ne_zero h)))
+      exact ofReal_ne_zero.mpr (pow_ne_zero _ (norm_ne_zero_iff.mpr ((euclid n).map_ne_zero_iff.mpr h)))
     rw [hsq] at hn
     funext i
     simp only [N,A,p039_l54,Pi.sub_apply,Pi.add_apply,Pi.smul_apply,Complex.real_smul,
@@ -217,7 +223,7 @@ private lemma ball_shift (a : Space n) (ha : a ∈ UnitBall n) :
   · rw [funext form]
     have h : Differentiable ℂ (fun z => p013_l41 z a) := by unfold p013_l41; fun_prop
     have hN : Differentiable ℂ N := by unfold N A; fun_prop
-    exact ((differentiableOn_const.sub h.differentiableOn).inv hn).smul hN.differentiableOn
+    exact (((differentiableOn_const _).sub h.differentiableOn).inv hn).smul hN.differentiableOn
   · intro z hz
     rw [form,mem_ball_euclid,mem_ball_zero_iff,map_smul,norm_smul,norm_inv,norm_euclid,
       inv_mul_lt_iff₀ (norm_pos_iff.mpr (hn z hz)),mul_one]
@@ -312,7 +318,7 @@ private lemma fixed_involution {J : Space n → Space n} (hj : p037_l14 (UnitBal
       (by linarith : 1 ≤ 1+s))).trans_lt ha'
   have hp : p013_l41 a a ≠ 0 := by
     rw [(p014_l08 a).1,← norm_euclid]
-    exact ofReal_ne_zero.mpr (pow_ne_zero _ (norm_ne_zero_iff.mpr ((euclid n).map_ne_zero e)))
+    exact ofReal_ne_zero.mpr (pow_ne_zero _ (norm_ne_zero_iff.mpr ((euclid n).map_ne_zero_iff.mpr e)))
   have proj : p039_l54 a ((t:ℂ) • a) = (t:ℂ) • a := by
     rw [p039_l54,pairing_scale,mul_div_cancel_right₀ _ hp]
   have hd : 1 - p013_l41 ((t:ℂ) • a) a = (s:ℂ) := by
@@ -401,7 +407,7 @@ private lemma no_polydisc_roots (hn : 2 ≤ n) : ¬ involutionsHaveRoots (UnitPo
   obtain ⟨a,θ,σ,_,h⟩ := exercise_1_5_3 hT
   obtain ⟨_,_,_,mT,_⟩ := hT
   have eq : σ * σ = τ := by
-    ext k
+    apply Equiv.ext; intro k
     by_contra hne
     let w : Space n := Pi.single (τ (σ (σ k))) (1/2)
     have hw : w ∈ UnitPolydisc n := p013_l32.mpr fun l => by

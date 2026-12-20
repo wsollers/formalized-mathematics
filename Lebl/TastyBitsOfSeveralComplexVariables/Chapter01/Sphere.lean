@@ -47,7 +47,7 @@ private lemma continuous_reciprocal : Continuous reciprocal := by
         exact OnePoint.tendsto_coe_infty
       refine (ht.comp tendsto_inv₀_nhdsNE_zero).congr' ?_
       filter_upwards [self_mem_nhdsWithin] with w hw using (reciprocal_ne hw).symm
-    · refine (hc.continuousAt.comp z (continuousAt_id.inv₀ hz)).congr_of_eventuallyEq ?_
+    · refine (hc.continuousAt.comp (x := z) (continuousAt_id.inv₀ hz)).congr_of_eventuallyEq ?_
       filter_upwards [eventually_ne_nhds hz] with w hw using reciprocal_ne hw
 
 private def exchange : S ≃ₜ S where

@@ -24,7 +24,8 @@ theorem p130_l45 (P Q : E 2 → ℝ) (x y a b : ℝ) :
     Work (fun z => ![0,Q z]) (row y) a b = 0 := by
   have e : area (fun _ => 0) a b = 0 := by
     simpa using everywhere (F := fun _ => 0) continuous_const (fun t => hasDerivAt_const t (0:ℝ)) a b
-  simp [Work,definition_9_2_9,Chapter09.integral,Chapter09.pull,pairing,Fin.sum_univ_two,
+  unfold Work definition_9_2_9 Chapter09.integral Chapter09.pull
+  simp [pairing,Fin.sum_univ_two,
     (rowDeriv _ _).deriv,(colDeriv _ _).deriv,plane,e]
 abbrev TransverseWorkZero := p130_l45 -- 130:45-95 Vertical pieces make no contribution to the horizontal form and conversely.
 
@@ -36,8 +37,8 @@ lemma scaledAngle {a : ℝ} (h : a ≠ 0) (t : ℝ) :
     HasDerivAt (fun x => arctan (x/a)) (a/(a^2+t^2)) t := by
   have w : 0 < a^2+t^2 := by positivity
   have k := (hasDerivAt_arctan (t/a)).comp t ((hasDerivAt_id' t).div_const a)
-  convert k using 1
-  field_simp; ring
+  convert! k using 1
+  field_simp
 
 lemma vortexRows {c : ℝ} (h : c ≠ 0) (a b : ℝ) :
     Work angular (row c) a b = arctan (a/c)-arctan (b/c) := by
@@ -45,7 +46,7 @@ lemma vortexRows {c : ℝ} (h : c ≠ 0) (a b : ℝ) :
     funext t; rw [Chapter09.pull,(rowDeriv _ _).deriv]
     simp [pairing,angular,Fin.sum_univ_two,row,plane,add_comm,neg_div]
   rw [Work,definition_9_2_9,Chapter09.integral,s,
-    everywhere (F := fun t => -arctan (t/c)) (Continuous.neg
+    everywhere (f := fun t => -(c/(c^2+t^2))) (F := fun t => -arctan (t/c)) (Continuous.neg
       (Continuous.div continuous_const (by fun_prop) (fun _ => by positivity)))
       (fun t => (scaledAngle h t).neg)]
   ring
@@ -77,7 +78,7 @@ theorem p129_l04 {r R : ℝ} (h : 0 < r) (k : r < R) (t : ℝ) :
       r^2 < x 0^2 + x 1^2 ∧ x 0^2 + x 1^2 < R^2 := by
   intro γ
   have d : HasDerivAt γ ((-r) • tangent (-t)) t := by
-    simpa [γ,Function.comp_def,smul_smul] using
+    simpa [γ,Function.comp_def,smul_smul] using!
       (((circleD (-t)).scomp t (hasDerivAt_id' t).neg).const_smul r)
   filter_upwards [Ioo_mem_nhdsGT (div_pos (sub_pos.mpr k) h)] with ε he
   have l := (lt_div_iff₀ h).mp he.2
@@ -98,7 +99,7 @@ lemma clockwiseArc {r : ℝ} (h : 0 < r) (a b : ℝ) :
     Work angular (fun t => r • circle (-t)) a b = a-b := by
   let γ := fun t => r • circle (-t)
   have d (t : ℝ) : HasDerivAt γ ((-r) • tangent (-t)) t := by
-    simpa [γ,Function.comp_def,smul_smul] using
+    simpa [γ,Function.comp_def,smul_smul] using!
       (((circleD (-t)).scomp t (hasDerivAt_id' t).neg).const_smul r)
   have s : Chapter09.pull (pairing angular) γ = fun _ => -1 := by
     funext t; rw [Chapter09.pull,(d t).deriv]
@@ -108,7 +109,7 @@ lemma clockwiseArc {r : ℝ} (h : 0 < r) (a b : ℝ) :
       smul_eq_mul,Matrix.cons_val_zero,Matrix.cons_val_one]
     rw [q]
     field_simp
-    nlinarith [q]
+    nlinarith [q,sin_sq_add_cos_sq (-t)]
   change area (Chapter09.pull (pairing angular) γ) a b = _
   rw [s,everywhere (F := fun t => -t) continuous_const (fun t => (hasDerivAt_id' t).neg)]
   ring
@@ -137,7 +138,8 @@ private lemma rowAngle (c a b : ℝ) :
   · subst c
     have z : area (fun _ => 0) a b = 0 := by
       simpa using everywhere (F := fun _ => 0) continuous_const (fun t => hasDerivAt_const t (0:ℝ)) a b
-    simp [Work,definition_9_2_9,Chapter09.integral,Chapter09.pull,pairing,
+    unfold Work definition_9_2_9 Chapter09.integral Chapter09.pull
+    simp [pairing,
       (rowDeriv _ _).deriv,angular,row,plane,Fin.sum_univ_two,z]
   exact vortexRows h a b
 
@@ -147,7 +149,8 @@ private lemma columnAngle (c a b : ℝ) :
   · subst c
     have z : area (fun _ => 0) a b = 0 := by
       simpa using everywhere (F := fun _ => 0) continuous_const (fun t => hasDerivAt_const t (0:ℝ)) a b
-    simp [Work,definition_9_2_9,Chapter09.integral,Chapter09.pull,pairing,
+    unfold Work definition_9_2_9 Chapter09.integral Chapter09.pull
+    simp [pairing,
       (colDeriv _ _).deriv,angular,col,plane,Fin.sum_univ_two,z]
   exact vortexColumns h a b
 
@@ -198,7 +201,7 @@ def areaForm : Form 2 := fun z => ![-z 1/2,z 0/2]
 lemma edgeWork (x y : E 2) :
     Work areaForm (edge x y) 0 1 = (x 0*y 1-x 1*y 0)/2 := by
   have d (t : ℝ) : HasDerivAt (edge x y) (y-x) t := by
-    simpa [edge] using (((hasDerivAt_id' t).smul_const (y-x)).const_add x)
+    unfold edge; simpa using! (((hasDerivAt_id' t).smul_const (y-x)).const_add x)
   have s : Chapter09.pull (pairing areaForm) (edge x y) =
       fun _ => (x 0*y 1-x 1*y 0)/2 := by
     funext t

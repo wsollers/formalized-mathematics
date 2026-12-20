@@ -41,7 +41,7 @@ theorem p106_l05 (P : MvPolynomial (Fin n) ℂ) (k : ℕ) :
   let Q (s : ℝ) := ∑ d ∈ P.support, monomial d ((s:ℂ)^d.degree * P.coeff d)
   have eq (s : ℝ) (x : RealSpace n) :
       eval (fun i => (x i:ℂ)) (Q s) = eval (fun i => ((s • x) i:ℂ)) P := by
-    rw [Q,map_sum,eval_eq _ P]
+    unfold Q; rw [map_sum,eval_eq _ P]
     apply Finset.sum_congr rfl
     intro d _
     rw [eval_monomial,Finsupp.degree_apply,← Finset.prod_pow_eq_pow_sum]
@@ -58,12 +58,15 @@ theorem p106_l05 (P : MvPolynomial (Fin n) ℂ) (k : ℕ) :
       simpa [Complex.real_smul] using h 2 x
     intro d hd
     have v := congrArg (coeff d) e
-    simp [Q,coeff_sum,coeff_C_mul,hd] at v
-    have t := mul_right_cancel₀ (mem_support_iff.mp hd) v
+    rw [coeff_C_mul] at v
+    simp [Q,coeff_sum,hd] at v
+    have t := v.resolve_right (mem_support_iff.mp hd)
     apply pow_right_injective₀ (by norm_num : (0:ℝ) < 2) (by norm_num)
     exact ofReal_injective (by simpa using t)
   intro h s x
-  rw [← eq,Complex.real_smul,ofReal_pow,Q,map_sum,eval_eq _ P,Finset.mul_sum]
+  dsimp only
+  rw [← eq,Complex.real_smul,ofReal_pow]
+  unfold Q; rw [map_sum,eval_eq _ P,Finset.mul_sum]
   refine Finset.sum_congr rfl fun d hd => ?_
   rw [eval_monomial,h d hd,mul_assoc]
   rfl
@@ -125,11 +128,13 @@ theorem exercise_3_1_2 {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ 
     rw [show Laplacian.laplacian f = fun x => ∑ i, Chapter02.p058_l58 f x (v i) (v i)
       from funext (Chapter02.p078_l48 v f)]
     intro x hx
-    apply Finset.analyticAt_sum
+    apply Finset.analyticAt_fun_sum
     intro i _
     let ev := ContinuousLinearMap.apply ℝ ℝ (v i)
     let ev' := ContinuousLinearMap.apply ℝ (X →L[ℝ] ℝ) (v i)
-    exact (ev.analyticAt _).comp ((ev'.analyticAt _).comp (hf x hx).fderiv.fderiv)
+    have d := (ev'.analyticAt _).comp (hf x hx).fderiv.fderiv
+    have t := (ev.analyticAt _).comp d
+    exact t
   have z := exercise_3_1_1 hu d o s nW (fun x hx => (h x hx).2.self_of_nhds)
   intro x hx
   refine ⟨(hf x hx).contDiffAt,?_⟩
@@ -141,7 +146,7 @@ theorem p105_l21 {ε : ℝ} (h : 0 < ε) :
     ∀ (V : Set ℂ), Chapter00.Domain V → MapsTo (fun x : ℝ => (x:ℂ)) univ V →
       ∀ F : ℂ → ℂ, DifferentiableOn ℂ F V → (∀ x : ℝ, F x = ↑((ε^2+x^2)⁻¹)) →
         (ε:ℂ)*I ∉ V ∧ -(ε:ℂ)*I ∉ V := by
-  refine ⟨fun x _ => (analyticAt_const.add (analyticAt_id.pow 2)).inv (by positivity),
+  refine ⟨fun x _ => (analyticAt_const.add (analyticAt_id.pow 2)).inv (by change ε^2+x^2 ≠ 0; positivity),
     fun V hv m F d e => ?_⟩
   have t : EqOn (fun z => F z * ((ε:ℂ)^2+z^2)) (fun _ => 1) V := by
     refine real_test hv (d.mul (by fun_prop)) (differentiableOn_const 1) (m (mem_univ 0)) ?_
@@ -163,6 +168,7 @@ private lemma divisor_ne {x : ℝ} (h : 0 < x) : divisor x ≠ 0 := by
     exact ha t
   exact mul_ne_zero (k _ (by simp)) (k _ (by simp))
 
+set_option maxHeartbeats 800000 in
 theorem exercise_3_1_3 :
     ∃ f : ℝ → ℝ, AnalyticOnNhd ℝ f (Ioo 0 1) ∧
       ∀ ε > 0, ¬ ∃ F : ℂ → ℂ, DifferentiableOn ℂ F (rectangle ε) ∧
@@ -171,13 +177,14 @@ theorem exercise_3_1_3 :
   have e (x : ℝ) : (f x : ℂ) = (divisor x)⁻¹ := by
     have eq : sin ((1-I)/(x:ℂ)) = conj (sin ((1+I)/(x:ℂ))) := by
       rw [← sin_conj]; simp [sub_eq_add_neg]
-    simp [f,divisor,eq,mul_conj,← ofReal_inv]
+    unfold f divisor
+    rw [eq,mul_conj,← ofReal_inv,ofReal_re]
   refine ⟨f,fun x hx => ?_,?_⟩
   · have nx := ofReal_ne_zero.mpr hx.1.ne'
     have d : AnalyticAt ℂ divisor x :=
       (Complex.analyticAt_sin.comp (analyticAt_const.div analyticAt_id nx)).mul
         (Complex.analyticAt_sin.comp (analyticAt_const.div analyticAt_id nx))
-    exact (reCLM.analyticAt _).comp (((d.inv (divisor_ne hx.1)).restrictScalars ℝ).comp
+    exact (reCLM.analyticAt _).comp (((d.inv (divisor_ne hx.1)).restrictScalars (𝕜 := ℝ)).comp
       (ofRealCLM.analyticAt x))
   intro ε hε
   rintro ⟨F,d,t⟩
@@ -190,8 +197,8 @@ theorem exercise_3_1_3 :
   have j : DifferentiableOn ℂ divisor (rectangle ε) := by
     intro z hz
     have nz : z ≠ 0 := fun r => by simpa [r] using hz.1.1
-    unfold divisor
-    fun_prop (disch := assumption)
+    exact (((differentiableAt_const _).div differentiableAt_fun_id nz).csin.mul
+      ((differentiableAt_const _).div differentiableAt_fun_id nz).csin).differentiableWithinAt
   have l : EqOn (fun z => F z * divisor z) (fun _ => 1) (rectangle ε) := by
     refine real_test hv (d.mul j) (differentiableOn_const 1) a ?_
     filter_upwards [isOpen_Ioo.mem_nhds (show (1/2:ℝ) ∈ Ioo 0 1 by norm_num)] with x hx
@@ -210,7 +217,7 @@ theorem exercise_3_1_3 :
   have zero : sin ((1+I)/z) = 0 := by
     have nz : (1+I:ℂ) ≠ 0 := by intro q; simpa using congrArg Complex.re q
     rw [show (1+I)/z = (b:ℂ) by unfold z; field_simp]
-    simp [b,← ofReal_sin,Real.sin_nat_mul_pi]
+    rw [← ofReal_sin,show Real.sin b = 0 from Real.sin_nat_mul_pi m, ofReal_zero]
   have bad := l hz
   simp [divisor,zero] at bad
 abbrev NoUniformStrip := exercise_3_1_3
@@ -230,13 +237,13 @@ theorem exercise_3_1_7 :
       have e : expNegInvGlue =ᶠ[𝓝 x] fun _ => (0:ℝ) := by
         filter_upwards [gt_mem_nhds hx] with y hy using expNegInvGlue.zero_of_nonpos hy.le
       rw [e.iteratedDeriv_eq k]; simp
-    exact h.closure (d.continuous_iteratedDeriv k (by simp)) continuous_const (by simp)
+    exact h.closure (d.continuous_iteratedDeriv k (WithTop.coe_le_coe.mpr le_top)) continuous_const (by simp)
   refine ⟨d,z,fun x => by simpa [z] using (show HasSum (fun _ : ℕ => (0:ℝ)) 0 from hasSum_zero),
     expNegInvGlue.not_analyticAt_zero,?_⟩
   rintro ⟨F,hf,e⟩
   apply expNegInvGlue.not_analyticAt_zero
   have a : AnalyticAt ℂ F (ofRealCLM 0) := by simpa
-  apply ((reCLM.analyticAt _).comp ((a.restrictScalars ℝ).comp (ofRealCLM.analyticAt 0))).congr
+  apply ((reCLM.analyticAt _).comp ((a.restrictScalars (𝕜 := ℝ)).comp (ofRealCLM.analyticAt 0))).congr
   filter_upwards [e] with t ht
   simp [ht]
 abbrev FlatJetAndNonextension := exercise_3_1_7
@@ -290,8 +297,8 @@ theorem p110_l13 (i : Fin n) :
       exact (a.iteratedFDeriv ℝ j).eq_of_nhds
     have z : γ 0 = x := by ext; simp [γ]
     simpa only [Function.comp_apply,z] using e.closure
-      ((cf.continuous_iteratedFDeriv (m := j) (by simp)).comp c)
-      ((cz.continuous_iteratedFDeriv (m := j) (by simp)).comp c)
+      ((cf.continuous_iteratedFDeriv (m := j) (WithTop.coe_le_coe.mpr le_top)).comp c)
+      ((cz.continuous_iteratedFDeriv (m := j) (WithTop.coe_le_coe.mpr le_top)).comp c)
       (show (0:ℝ) ∈ closure (Iio 0) by simp)
   let δ (t : ℝ) : RealSpace n := fun _ => t
   have a : AnalyticAt ℝ δ 0 := analyticAt_pi_iff.mpr fun _ => analyticAt_id

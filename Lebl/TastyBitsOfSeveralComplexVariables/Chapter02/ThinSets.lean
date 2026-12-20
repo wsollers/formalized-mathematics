@@ -12,7 +12,7 @@ lemma flat_hole (o : IsOpen U) (d : IsOpen D) (s : D ⊆ U)
     p048_l32 D U f := by
   have dense : ∀ x ∈ U, x ∈ closure (D ∩ {y | y j ≠ b}) := by
     intro x hx
-    apply mem_closure_iff.mpr
+    apply _root_.mem_closure_iff.mpr
     intro V ov xv
     let l := line x (Pi.single j 1)
     have c := (line_diff x (Pi.single j 1)).continuous.continuousAt (x := 0)
@@ -36,7 +36,7 @@ lemma flat_hole (o : IsOpen U) (d : IsOpen D) (s : D ⊆ U)
   apply DifferentiableAt.differentiableWithinAt
   by_cases h : x ∈ D
   · exact (df.differentiableAt (d.mem_nhds h)).congr_of_eventuallyEq
-      ((d.mem_nhds h).mono fun _ hy => e hy)
+      ((eventually_mem_set.mpr (d.mem_nhds h)).mono fun _ hy => e hy)
   let v : Space n := Pi.single i 1
   have c : Continuous (fun z : Space n × ℂ => line z.1 v z.2) := by unfold line; fun_prop
   obtain ⟨r,hr,t⟩ := Metric.nhds_basis_closedBall.mem_iff.mp
@@ -47,7 +47,7 @@ lemma flat_hole (o : IsOpen U) (d : IsOpen D) (s : D ⊆ U)
     by_contra bad
     have eq := (hole _ ⟨t (sphere_subset_closedBall hz),bad⟩).1
     have z0 : z = 0 := by simpa [line,v,(hole x ⟨hx,h⟩).1] using eq
-    simp [z0,mem_sphere,hr.ne'] at hz
+    simp [z0,mem_sphere,hr.ne] at hz
   have tube {K : Set ℂ} {V : Set (Space n)} (k : IsCompact K) (ov : IsOpen V)
       (hm : MapsTo (line x v) K V) : ∀ᶠ y in 𝓝 x, ∀ z ∈ K, line y v z ∈ V :=
     k.eventually_forall_of_forall_eventually fun _ hz =>
@@ -120,9 +120,9 @@ theorem exercise_2_1_12_a (o : IsOpen U) (df : DifferentiableOn ℂ f U)
     obtain ⟨_,G,dG,e⟩ := corollary_2_1_5 hn isOpen_univ 0 (mem_univ _) dg
     refine ⟨G 0,fun z hz => ?_⟩
     have lim : Tendsto (fun a : ℂ => G (a • z)) (𝓝[≠] 0) (𝓝 (G 0)) := by
-      simpa using ((dG.differentiableAt (univ_mem : univ ∈ 𝓝 ((0 : ℂ) • z))).continuousAt.comp
-        (show ContinuousAt (fun a : ℂ => a • z) 0 by fun_prop)).continuousWithinAt
-          (s := ({0}ᶜ : Set ℂ))
+      simpa [Function.comp_def] using ((dG.differentiableAt (univ_mem : univ ∈ 𝓝 ((0 : ℂ) • z))).continuousAt.tendsto.comp
+        ((show ContinuousAt (fun a : ℂ => a • z) 0 by fun_prop).tendsto.mono_left
+          (nhdsWithin_le_nhds (s := ({0}ᶜ : Set ℂ)))))
     have eq : (fun a : ℂ => G (a • z)) =ᶠ[𝓝[≠] 0] (fun _ => f z) := by
       filter_upwards [self_mem_nhdsWithin] with a ha
       have an : a ≠ 0 := ha
@@ -164,8 +164,8 @@ theorem exercise_2_1_13 {g : Space 3 → ℂ} :
     apply DifferentiableAt.differentiableWithinAt
     apply differentiableAt_pi.mpr
     intro i
-    fin_cases i <;> simp [T,p039_l44] <;> try fun_prop
-    exact DifferentiableAt.div (by fun_prop) (by fun_prop) (disc_shift ha (p013_l32.mp hz 1)).1
+    fin_cases i <;> simp [T,p039_l44] <;> first | exact differentiableAt_apply _ _ | skip
+    fun_prop (disch := exact (disc_shift ha (p013_l32.mp hz 1)).1)
   have m : MapsTo T (UnitPolydisc 3) (UnitPolydisc 3) := by
     intro z hz
     apply p013_l32.mpr
@@ -217,7 +217,7 @@ theorem exercise_2_1_13 {g : Space 3 → ℂ} :
         filter_upwards [isOpen_ball.mem_nhds hit,continuous_norm.continuousAt.eventually
           (lt_mem_nhds (show 1/2 < ‖a‖ by norm_num [a]))] with t ht h
         exact left _ (s ht).1 (by simpa [L] using h))
-  simpa [L] using u (show z 0 ∈ ball (0:ℂ) 1 by simpa using p013_l32.mp hz.1 0)
+  simpa [L,G] using u (show z 0 ∈ ball (0:ℂ) 1 by simpa using p013_l32.mp hz.1 0)
 abbrev OuterArmsFillTridisc := @exercise_2_1_13
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02

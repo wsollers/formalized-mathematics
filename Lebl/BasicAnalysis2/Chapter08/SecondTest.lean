@@ -44,7 +44,9 @@ private theorem transport (c : ContDiff ℝ 2 f) (A : E 2 →L[ℝ] E 2) (x y : 
   have d := (((derivSmooth c).differentiable one_ne_zero (A 0)).hasFDerivAt.comp 0
     A.hasFDerivAt).clm_comp (hasFDerivAt_const A (0:E 2))
   unfold Hess
-  rw [e,d.fderiv]
+  rw [e]
+  simp only [Function.comp_def] at d
+  rw [d.fderiv]
   simp
 
 theorem exercise_8_6_7_a (c : ContDiff ℝ 2 f) (h : 0 < Mixed f 0 0 0)
@@ -61,7 +63,7 @@ theorem exercise_8_6_7_a (c : ContDiff ℝ 2 f) (h : 0 < Mixed f 0 0 0)
   have hu : u^2 = 2/a := sq_sqrt (by positivity)
   have hv : v^2 = 2*a/(a*d-b^2) := sq_sqrt (by positivity)
   let M : Mat 2 2 := !![u,-b*v/a;0,v]
-  obtain ⟨A,e⟩ := opRegular M (by simp [M,Matrix.det_fin_two]; unfold u v; positivity)
+  obtain ⟨A,e⟩ := opRegular M (by simp [M,Matrix.det_fin_two]; unfold u v; constructor <;> positivity)
   have g : ContDiff ℝ 2 (f ∘ A) := c.comp A.contDiff
   have m (i j : Fin 2) : Mixed (f ∘ A) i j 0 =
       a*op M (axis i) 0*op M (axis j) 0 +
@@ -96,7 +98,7 @@ theorem exercise_8_6_7_b_corrected (c : ContDiff ℝ 2 f) (h : fderiv ℝ f 0 = 
   have gd (r : ℝ) : HasDerivAt g (g' r) r := by
     have s := (c.differentiable (by norm_num) (r • z)).hasFDerivAt.comp_hasDerivAt r
       ((hasDerivAt_id' r).smul_const z)
-    simpa [g,g',Function.comp_def] using s.sub (((hasDerivAt_id' r).pow 2).mul_const (‖z‖^2))
+    simpa [g,g',Function.comp_def] using! s.sub (((hasDerivAt_id' r).pow 2).mul_const (‖z‖^2))
   obtain ⟨r,hr,eq⟩ := exists_hasDerivAt_eq_slope g g' zero_lt_one
     (fun r _ => (gd r).continuousAt.continuousWithinAt) (fun r _ => gd r)
   have small : ‖r • z‖ ≤ ‖z‖ := by

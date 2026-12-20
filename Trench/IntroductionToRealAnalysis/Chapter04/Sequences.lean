@@ -112,7 +112,7 @@ theorem example_4_1_5 (i : x 0 = 1) (s : ∀ n, x (n+1) = 1-exp (-x n)) :
 
 -- @193:14-17 SampleFunctionTail
 theorem theorem_4_1_7 {α : Type*} {u : ℕ → α} {f : ℝ → α} {F : Filter α}
-    (t : Tendsto f atTop F) (h : ∀ᶠ n in atTop, f n = u n) : Tendsto u atTop F :=
+    (t : Tendsto f atTop F) (h : ∀ᶠ n : ℕ in atTop, f n = u n) : Tendsto u atTop F :=
   (t.comp tendsto_natCast_atTop_atTop).congr' h
 
 theorem logRatio : Tendsto (fun t : ℝ => log t/t) atTop (𝓝 0) := by
@@ -130,7 +130,7 @@ theorem example_4_1_8 (r : ℝ) :
     (|r| < 1 → Lim (fun n => r^n) 0) ∧ (r = 1 → Lim (fun n => r^n) 1) ∧
     (1 < r → Tendsto (fun n : ℕ => r^n) atTop atTop) :=
   ⟨fun h => tendsto_pow_atTop_nhds_zero_of_abs_lt_one h,
-    by rintro rfl; simp; exact tendsto_const_nhds,tendsto_pow_atTop_atTop_of_one_lt⟩
+    by rintro rfl; simp,tendsto_pow_atTop_atTop_of_one_lt⟩
 
 -- @194:46-195:53 ArithmeticOfFiniteLimits
 theorem theorem_4_1_8 (u : Lim x a) (v : Lim y b) :
@@ -143,14 +143,14 @@ theorem example_4_1_11 (p : |r| < 1) :
     (∀ n : ℕ, ∑ j ∈ Finset.range (n+1), r^j = (1-r^(n+1))/(1-r)) ∧
     Lim (fun n => ∑ j ∈ Finset.range (n+1), r^j) (1/(1-r)) := by
   have e (n : ℕ) : ∑ j ∈ Finset.range (n+1), r^j = (1-r^(n+1))/(1-r) := by
-    rw [geom_sum_eq (lt_of_le_of_lt (le_abs_self r) p).ne]; ring_nf
-    <;> field_simp <;> ring
+    rw [geom_sum_eq (lt_of_le_of_lt (le_abs_self r) p).ne, ← neg_sub 1 r,
+      ← neg_sub 1 (r^(n+1)), neg_div_neg_eq]
   refine ⟨e,?_⟩
   simp_rw [e]
   simpa using (((example_4_1_8 r).1 p |>.comp (tendsto_add_atTop_nat 1)).const_sub 1).div_const (1-r)
 
 -- @196:47-197:29 FactorialBeatsEveryBase
-abbrev example_4_1_12 := @tendsto_pow_div_factorial_atTop
+abbrev example_4_1_12 := @FloorSemiring.tendsto_pow_div_factorial_atTop
 
 -- @200:8-40 SequenceCauchyCriterion
 theorem theorem_4_1_13 : conv x ↔ ∀ ε : ℝ, 0 < ε → ∃ N, ∀ m ≥ N, ∀ n ≥ N, |x m-x n| < ε := by

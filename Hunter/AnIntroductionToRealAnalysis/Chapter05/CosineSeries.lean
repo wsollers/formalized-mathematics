@@ -22,7 +22,8 @@ theorem p072_l31 :
       (by norm_num)).tendsto_sum_nat
     have h' := (h.comp (tendsto_add_atTop_nat 1)).sub_const 1
     norm_num [Function.comp_def, Finset.sum_range_succ', div_pow] at h'
-    simpa [scalarPrefixes, one_div] using h'
+    unfold scalarPrefixes
+    simpa [one_div] using h'
 
 abbrev LacunaryMajorant := p072_l31
 

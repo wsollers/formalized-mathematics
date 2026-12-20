@@ -85,7 +85,7 @@ theorem p164_l72 (h : i ≠ j) : ⟪bulkMono i,bulkMono j⟫_ℂ = 0 := by
   have eq : (fun x : Space n => t*x) ⁻¹' UnitBall n = UnitBall n := by
     ext x
     simp [UnitBall,p014_l16,p014_l09,p013_l45,norm_mul,p]
-  simpa only [eq] using a.setIntegral_preimage_emb iso.isClosedEmbedding.measurableEmbedding
+  simpa only [eq,id_eq] using! a.setIntegral_preimage_emb iso.isClosedEmbedding.measurableEmbedding
     g (UnitBall n)
 abbrev BallMonomialOrthogonality := @p164_l72
 
@@ -105,10 +105,10 @@ def normalizedBasis {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℂ X]
   have a : Orthonormal ℂ v := by
     constructor
     · intro i
-      rw [v,norm_smul,norm_inv,norm_real,Real.norm_of_nonneg (p i).le]
+      unfold v; rw [norm_smul,norm_inv,norm_real,Real.norm_of_nonneg (p i).le]
       exact inv_mul_cancel₀ (p i).ne'
     intro i j h
-    rw [v,v,inner_smul_left,inner_smul_right,ortho h,mul_zero,mul_zero]
+    unfold v; rw [inner_smul_left,inner_smul_right,ortho h,mul_zero,mul_zero]
   have d : ⊤ ≤ (Submodule.span ℂ (range v)).topologicalClosure := by
     rw [← dense]
     apply Submodule.topologicalClosure_mono
@@ -116,7 +116,8 @@ def normalizedBasis {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℂ X]
     rintro _ ⟨i,rfl⟩
     have h := Submodule.smul_mem (Submodule.span ℂ (range v)) (c i : ℂ)
       (Submodule.subset_span (mem_range_self i))
-    rwa [v,smul_inv_smul₀ (by exact_mod_cast (p i).ne')] at h
+    unfold v at h
+    rwa [smul_inv_smul₀ (by exact_mod_cast (p i).ne' : (c i : ℂ) ≠ 0)] at h
   exact HilbertBasis.mk a d
 
 lemma normalizedBasis_apply {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℂ X]
@@ -176,14 +177,15 @@ private def rotation (p : ∀ k, ‖t k‖ = 1) : E n ≃ₗᵢ[ℝ] E n where
     ext k
     exact (turnOne _ (p k)).map_smul r (x k)
   norm_map' x := by
-    rw [norm_euclid,EuclideanSpace.norm_eq]
+    change ‖euclid n (t * (euclid n).symm x)‖ = ‖x‖
+    rw [EuclideanSpace.norm_eq,EuclideanSpace.norm_eq]
     simp [p013_l45,norm_mul,p,euclid]
 
 private lemma sphere_preserved (R : E n ≃ₗᵢ[ℝ] E n) (g : Sphere n → ℂ) :
     (∫ x : Sphere n, g ⟨R x,by simpa [mem_sphere] using x.property⟩
       ∂(volume : Measure (E n)).toSphere) = ∫ x, g x ∂(volume : Measure (E n)).toSphere := by
   let T : Sphere n → Sphere n := fun x => ⟨R x,by simpa [mem_sphere] using x.property⟩
-  have iso : Isometry T := Isometry.of_dist_eq (fun x y => R.dist_eq x y)
+  have iso : Isometry T := Isometry.of_dist_eq (fun x y => R.isometry.dist_eq x y)
   have mp : MeasurePreserving T (volume : Measure (E n)).toSphere
       (volume : Measure (E n)).toSphere := by
     refine ⟨iso.continuous.measurable,?_⟩
@@ -202,7 +204,7 @@ private lemma sphere_preserved (R : E n ≃ₗᵢ[ℝ] E n) (g : Sphere n → �
       let w : Sphere n := ⟨R.symm y,by simpa [mem_sphere] using y.property⟩
       have id : T w = y := Subtype.ext (R.apply_symm_apply y)
       exact ⟨a,ha,_,⟨w,show T w ∈ S by rwa [id],rfl⟩,
-        R.injective (by rw [map_smul,show R w = y.val from R.apply_symm_apply _,e])⟩
+        R.injective (by rw [map_smul,show R w = y.val from R.apply_symm_apply _]; exact e)⟩
     rw [e,R.measurePreserving.measure_preimage_emb R.toHomeomorph.measurableEmbedding]
   exact mp.integral_comp iso.isClosedEmbedding.measurableEmbedding g
 
@@ -221,14 +223,16 @@ theorem exercise_5_3_1 (n : ℕ) [NeZero n] :
     apply cancel_phase Subtype.val (Ne.symm h)
     intro t p g
     have e := (unitHomeo n).symm.measurableEmbedding
-    rw [show σ = _ from (rfl : σ = (volume : Measure (E n)).toSphere.map (unitHomeo n).symm),
+    rw [show σ = (volume : Measure (E n)).toSphere.map (unitHomeo n).symm from rfl,
       e.integral_map,e.integral_map]
     exact sphere_preserved (rotation p) (fun y => g ((unitHomeo n).symm y).val)
   intro i h
   obtain ⟨x,hx,ne⟩ := mono_nonzero i
   have a := edgeMono_eval σ i
   rw [show edgeMono σ i = 0 from h] at a
-  have z := Measure.eq_of_ae_eq (a.symm.trans (Lp.coeFn_zero _ _ _))
+  have zero : (fun x : Surface (UnitBall n) => p018_l35 x.val i) =ᵐ[σ] 0 :=
+    (EventuallyEq.symm a).trans (Lp.coeFn_zero _ _ _)
+  have z := Measure.eq_of_ae_eq zero
     (p165_l17 σ (p039_l08 n).2.1 (mono_regular i)).1 continuous_const
   exact ne (norm_le_zero_iff.mp (Complex.norm_le_of_forall_mem_frontier_norm_le
     (p039_l08 n).2.1 (show DiffContOnCl ℂ (fun y => p018_l35 y i) (UnitBall n) from

@@ -49,7 +49,7 @@ theorem exercise_2_4_4_c {δ : ℝ} (hδ : 0 < δ) :
     ∀ ε > 0, ∀ᶠ r in 𝓝[<] (1:ℝ), ∀ t, δ ≤ |t| → |t| ≤ Real.pi → |p079_l30 r t| < ε := by
   intro ε hε
   have compact : IsCompact {t : ℝ | δ ≤ |t| ∧ |t| ≤ Real.pi} :=
-    (isCompact_Icc (-Real.pi) Real.pi).of_isClosed_subset
+    (isCompact_Icc (a := -Real.pi) (b := Real.pi)).of_isClosed_subset
       ((isClosed_le continuous_const continuous_abs).inter
         (isClosed_le continuous_abs continuous_const)) (fun _ h => abs_le.mp h.2)
   have k : ∀ᶠ r in 𝓝 (1:ℝ), ∀ t ∈ {t : ℝ | δ ≤ |t| ∧ |t| ≤ Real.pi}, |p079_l30 r t| < ε := by
@@ -92,7 +92,7 @@ theorem exercise_2_4_13 {a : ℂ} {r ε : ℝ} {u : ℂ → ℝ}
   have s : closedBall a r ⊆ V := by
     intro z hz
     change dist (L z) a < r
-    rw [L,dist_eq_norm,add_sub_cancel_left,norm_mul,Complex.norm_real,
+    unfold L; rw [dist_eq_norm,add_sub_cancel_left,norm_mul,Complex.norm_real,
       Real.norm_eq_abs,abs_of_pos p,← dist_eq_norm]
     exact (mul_le_mul_of_nonneg_left (mem_closedBall.mp hz) p.le).trans_lt
       (mul_lt_of_lt_one_left hr h)
@@ -100,7 +100,7 @@ theorem exercise_2_4_13 {a : ℂ} {r ε : ℝ} {u : ℂ → ℝ}
   have k : HarmonicOnNhd (u ∘ L) V := by
     intro z hz
     have eq : (fun y => (F (L y)).re) =ᶠ[𝓝 z] u ∘ L :=
-      (o.mem_nhds hz : ∀ᶠ y in 𝓝 z, y ∈ V).mono fun _ hy => e hy
+      (eventually_mem_set.mpr (o.mem_nhds hz)).mono fun _ hy => e hy
     exact (harmonicAt_congr_nhds eq).mp ((hF _ hz).comp (d.analyticAt z)).harmonicAt_re
   refine ⟨V,o,s,_,k.add (harmonicOnNhd_const (ε/2)),fun z hz => ?_⟩
   have close : dist (L z) z < δ := by
@@ -110,7 +110,7 @@ theorem exercise_2_4_13 {a : ℂ} {r ε : ℝ} {u : ℂ → ℝ}
       unfold L; push_cast; ring,norm_mul,Complex.norm_real,Real.norm_eq_abs,
       abs_of_neg (sub_neg.mpr h),neg_sub,← dist_eq_norm]
     exact (mul_le_mul_of_nonneg_left (mem_closedBall.mp hz) (sub_nonneg.mpr h.le)).trans_lt q
-  have le := b (ball_subset_closedBall (s hz)) hz close
+  have le := b _ (ball_subset_closedBall (s hz)) _ hz close
   rw [Real.dist_eq,abs_lt] at le
   change u z ≤ u (L z) + ε/2 ∧ u (L z) + ε/2 ≤ u z + ε
   constructor <;> linarith

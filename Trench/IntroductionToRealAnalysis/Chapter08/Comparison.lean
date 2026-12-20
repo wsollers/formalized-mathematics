@@ -111,6 +111,7 @@ theorem p541_l42 (h : NormLaws N) : Continuous N := by
     simpa using ((tendsto_id (x := 𝓝 x)).sub (tendsto_const_nhds (x := x))).norm.mul_const K
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds q (fun _ => dist_nonneg) ?_
   intro y
+  dsimp only
   rw [Real.dist_eq]
   exact (theorem_8_1_5 h y x).trans (p541_l18 h _)
 abbrev ArbitraryNormContinuous := @p541_l42

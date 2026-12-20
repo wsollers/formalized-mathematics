@@ -52,7 +52,7 @@ theorem exercise_7_4_2_a : ¬IsCompact (range recip) := by
   refine risingCover (fun _ => isOpen_Ioi)
     (fun _ _ h => Ioi_subset_Ioi (recipAnti.antitone h)) ?_ ?_
   · rintro _ ⟨n,rfl⟩; exact ⟨n+1,recipAnti (Nat.lt_succ_self _)⟩
-  · exact fun n => ⟨recip n,mem_range_self _,lt_irrefl _⟩
+  · exact fun n => ⟨recip n,mem_range_self _,fun h => lt_irrefl _ (mem_Ioi.mp h)⟩
 abbrev ReciprocalOpenCover := exercise_7_4_2_a -- 285:40-41 The increasing ray cover of the reciprocal range has no finite subcover.
 
 theorem exercise_7_4_2_b : IsCompact (range recip ∪ {0}) := by
@@ -91,7 +91,7 @@ theorem example_7_4_15 [Infinite X] (d : DiscreteDistances X) (K : Set X) :
   letI := discreteTop d
   refine ⟨exercise_7_4_3_a d,⟨isClosed_discrete _,
     boundBridge.mpr ((boundBridge.mp (p261_l24_corrected d)).subset (subset_univ _))⟩,
-    isCompact_iff_finite,fun _ U c => ⟨by norm_num,fun x hx => ?_⟩⟩
+    isCompact_iff_finite,fun {_} U c => ⟨by norm_num,fun x hx => ?_⟩⟩
   obtain ⟨i,h⟩ := mem_iUnion.mp (c.2 hx)
   exact ⟨i,(ball_subset_ball (by norm_num : (1:ℝ)/2 ≤ 1)).trans
     (by rw [discreteUnit d]; exact singleton_subset_iff.mpr h)⟩
@@ -102,7 +102,7 @@ theorem exercise_7_4_4_a {ι : Type*} [Finite ι] {s : ι → Set X} (h : ∀ i,
 abbrev CompactFiniteUnion := @exercise_7_4_4_a -- 285:46-47 A finite union preserves compactness.
 
 theorem exercise_7_4_4_b : (∀ x : ℝ, IsCompact {x}) ∧ ¬IsCompact (⋃ x : ℝ, {x}) :=
-  ⟨fun _ => isCompact_singleton,by simpa using example_7_4_8.2.2.1⟩
+  ⟨fun _ => isCompact_singleton,by rw [show (⋃ x : ℝ, {x}) = (univ : Set ℝ) by ext; simp]; exact example_7_4_8.2.2.1⟩
 abbrev NoncompactUnionOfSingletons := exercise_7_4_4_b -- 285:48-48 The union of all real singletons is not compact.
 
 theorem exercise_7_4_5 {n} {K : Set (E n)} (c : IsClosed K) (h : definition_7_1_12 K) :
@@ -125,7 +125,9 @@ theorem exercise_7_4_9 : ∃ d : ℝ → ℝ → ℝ, definition_7_1_1 d ∧ Com
     obtain ⟨r,p,k⟩ := o i (e.symm x) hx
     exact ⟨r,p,fun y hy => k (e.symm y) (by simpa [mem_ball] using hy)⟩
   have b : (univ : Set Slab) ⊆ ⋃ i, e.symm ⁻¹' U i :=
-    fun x _ => mem_iUnion.mpr (mem_iUnion.mp (c (mem_univ (e.symm x))))
+    fun x _ => by
+      obtain ⟨i,hi⟩ := mem_iUnion.mp (c (mem_univ (e.symm x)))
+      exact mem_iUnion.mpr ⟨i,hi⟩
   obtain ⟨t,h⟩ := isCompact_univ.elim_finite_subcover _ a b
   refine ⟨t,fun x _ => ?_⟩
   obtain ⟨i,j,k⟩ := mem_iUnion₂.mp (h (mem_univ (e x)))

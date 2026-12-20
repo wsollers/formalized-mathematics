@@ -29,7 +29,7 @@ theorem exercise_6_3_8_a :
   have j : J ⊆ Ioi (0:ℝ) := fun _ hx => lt_of_lt_of_le (by norm_num) (m _ hx).1
   have l (x : ℝ) (hx : x ∈ J) : 1/2 ≤ cubeRoot x ∧ cubeRoot x ≤ 2 := by
     have t : StrictMono (fun x : ℝ => x^3) := (show Odd 3 by decide).strictMono_pow
-    constructor <;> apply t.le_iff_le.mp <;> dsimp <;> rw [cubeIdentity] <;>
+    constructor <;> apply t.le_iff_le.mp <;> rw [cubeIdentity] <;>
       linarith [(m _ hx).1,(m _ hx).2]
   have d : ContinuousOn cubeRoot J := by
     have u := HasDerivWithinAt.continuousOn (corollary_4_4_3 (by decide : 0 < 3)).2.2.1
@@ -38,13 +38,13 @@ theorem exercise_6_3_8_a :
     refine ⟨by norm_num,by norm_num,by norm_num,Subset.rfl,
       (d.comp continuous_snd.continuousOn fun _ h => h.2).mul continuous_fst.continuousOn,
       fun z hz => ?_,fun x hx y hy u hu => ?_⟩
-    · rw [cubeLaw,abs_of_nonneg (mul_nonneg (by linarith [(l _ hz.2).1]) (j hz.1).le)]
-      nlinarith [(l _ hz.2).2,(m _ hz.1).2,(j hz.1).le]
+    · rw [cubeLaw,abs_of_nonneg (mul_nonneg (by linarith [(l _ hz.2).1]) (mem_Ioi.mp (j hz.1)).le)]
+      nlinarith [(l _ hz.2).2,(m _ hz.1).2,(mem_Ioi.mp (j hz.1)).le]
     · have a := (l _ hy).1
       have b := (l _ hu).1
       have w : 3/4 ≤ cubeRoot y^2+cubeRoot y*cubeRoot u+cubeRoot u^2 := by
         nlinarith
-      have z : |y-u| = |cubeRoot y-cubeRoot u|*(cubeRoot y^2+cubeRoot y*cubeRoot u+cubeRoot u^2) := by
+      have z : |y-u| = |cubeRoot y-cubeRoot u| * (cubeRoot y^2+cubeRoot y*cubeRoot u+cubeRoot u^2) := by
         conv => lhs; rw [← cubeIdentity y,← cubeIdentity u]
         rw [show cubeRoot y^3-cubeRoot u^3 = (cubeRoot y-cubeRoot u)*
           (cubeRoot y^2+cubeRoot y*cubeRoot u+cubeRoot u^2) by ring,abs_mul,
@@ -85,7 +85,7 @@ abbrev CubeRootZeroSolution := exercise_6_3_8_c
 theorem exercise_6_3_9_a (C x : ℝ) :
     HasDerivAt (fun t => C*t^2) (2*C*x) x ∧ x*(2*C*x) = 2*(C*x^2) := by
   refine ⟨?_,by ring⟩
-  convert ((hasDerivAt_id' x).fun_pow 2).const_mul C using 1
+  convert! ((hasDerivAt_id' x).fun_pow 2).const_mul C using 1
   norm_num; ring
 abbrev QuadraticFamily := exercise_6_3_9_a
 
@@ -112,7 +112,7 @@ theorem exercise_6_3_9_b {c : ℝ} (i : c ≠ 0) (y : ℝ) :
   obtain ⟨h,l,t,k⟩ := theorem_6_3_2 (show c ∈ Ioo (c-r) (c+r) from ⟨by linarith,by linarith⟩)
     (show y ∈ Ioo (y-1) (y+1) from ⟨by linarith,by linarith⟩) a ⟨_,b⟩
   exact ⟨h,l,fun j => z 0 (t j) rfl,k,fun f s x j => ⟨_,s.2.2 x j,
-    by simp [along,divided,z x (t j)]⟩⟩
+    by simp only [along,divided]; field_simp [z x (t j)]⟩⟩
 abbrev DivideAwayFromZero := @exercise_6_3_9_b
 
 theorem exercise_6_3_9_c (y : ℝ) :

@@ -29,7 +29,7 @@ private theorem patch (s : Finset (Fin n)) {x : E n} {g : E n → ℝ}
     have hI : (0:ℝ) ∈ I := by
       apply mem_interior_iff_mem_nhds.mpr
       exact inter_mem ((pathDeriv x (axis i) 0).continuousAt.preimage_mem_nhds
-        (by simpa [path] using ball_mem_nhds x hr))
+        (show ball x r ∈ 𝓝 (path x (axis i) 0) by simpa [path] using ball_mem_nhds x hr))
         ((a x hx i).preimage_mem_nhds (lt_mem_nhds (by simpa [c] using half_lt_self p)))
     obtain ⟨B,count,ne,basis⟩ := TopologicalSpace.exists_countable_basis (E n)
     letI : Countable B := count.to_subtype
@@ -41,7 +41,7 @@ private theorem patch (s : Finset (Fin n)) {x : E n} {g : E n → ℝ}
       intro t
       by_cases ht : t ∈ I
       · have m : path x (axis i) t ∈ ball x r ∧ c < g (path x (axis i) t) :=
-          interior_subset ht
+          interior_subset (s := {t : ℝ | path x (axis i) t ∈ ball x r ∧ c < g (path x (axis i) t)}) ht
         have b : alongAxes (ball x r) (fun z => g z-c) := fun z hz j =>
           (a z (hS (ball_subset_closedBall hz)) j).sub continuousAt_const
         obtain ⟨u,hu⟩ := ih isOpen_ball b m.1 (sub_pos.mpr m.2)
@@ -60,13 +60,13 @@ private theorem patch (s : Finset (Fin n)) {x : E n} {g : E n → ℝ}
     obtain ⟨v,hv⟩ := nonempty_iff_ne_empty.mpr (show V.val ≠ ∅ from
       fun e => ne (e ▸ V.property))
     let d := (t-v i) • axis i
-    have u : (v+d) i = t := by simp [d,axis]; ring
+    have u : (v+d) i = t := by simp [d,axis]
     have m : ∀ᶠ w in 𝓝 (v+d), w i ∈ I ∩ interior (F V) :=
       (coord i).continuousAt.preimage_mem_nhds
         ((isOpen_interior.inter isOpen_interior).mem_nhds (by rw [u]; exact ⟨ti,hV⟩))
     have b : ∀ᶠ w in 𝓝 (v+d), w-d ∈ V.val :=
       (continuousAt_id.sub continuousAt_const).preimage_mem_nhds
-        ((basis.isOpen V.property).mem_nhds (by simpa using hv))
+        ((basis.isOpen V.property).mem_nhds (by change v+d-d ∈ V.val; rwa [add_sub_cancel_right]))
     refine ⟨v+d,?_⟩
     filter_upwards [m,b] with w hw bw
     have e : x+mask (insert i s) w = y (w-d) (w i) := by
@@ -86,11 +86,11 @@ private theorem patch (s : Finset (Fin n)) {x : E n} {g : E n → ℝ}
     have l : ContinuousAt (fun t => g (y (w-d) t)) (w i) := by
       have k := (a _ mem i).tendsto.comp
         (show Tendsto (fun t : ℝ => t-w i) (𝓝 (w i)) (𝓝 0) by
-          simpa using (continuousAt_id.sub continuousAt_const :
+          simpa using! (continuousAt_id.sub continuousAt_const :
             ContinuousAt (fun t : ℝ => t-w i) (w i)).tendsto)
       have eq (s : ℝ) : y (w-d) (w i)+(s-w i) • axis i = y (w-d) s := by
         unfold y; rw [sub_smul]; abel
-      simpa only [Function.comp_def,eq,zero_smul,add_zero] using k
+      simpa only [Function.comp_def,eq,zero_smul,add_zero] using! k
     exact ⟨mem,lt_of_lt_of_le (half_pos p) (le_of_tendsto_of_tendsto_of_frequently
       (tendsto_const_nhds (x := c)) l.tendsto (z.mono fun _ h => (h _ bw).2.le))⟩
 
@@ -115,7 +115,7 @@ theorem eulerByAxes {r : ℝ} {x : E n} (h : p367_l61 S f r) (d : allPartials S 
         ContinuousAt (fun t : ℝ => IteratedPartial f l (z+t • axis k)) 0 :=
       (show HasDerivAt (fun t : ℝ => IteratedPartial f l (z+t • axis k))
         (part (IteratedPartial f l) z k) 0 from d l z hz k).continuousAt
-    apply ContinuousAt.min
+    apply ContinuousAt.inf
     · apply ContinuousAt.abs
       apply ContinuousAt.sub
       · exact tendsto_finsetSum _ fun i _ =>
@@ -128,10 +128,10 @@ theorem eulerByAxes {r : ℝ} {x : E n} (h : p367_l61 S f r) (d : allPartials S 
     (lt_min (abs_pos.mpr (sub_ne_zero.mpr bad)) (sub_pos.mpr (lt_add_one _)))
   have b : ∀ᶠ z in 𝓝 (x+v), z ∈ S ∧ 0 < g z := by
     have t : Tendsto (fun z : E n => z-x) (𝓝 (x+v)) (𝓝 v) := by
-      simpa using (continuousAt_id.sub continuousAt_const :
+      simpa using! (continuousAt_id.sub continuousAt_const :
         ContinuousAt (fun z : E n => z-x) (x+v)).tendsto
     filter_upwards [t.eventually hv] with z hz
-    simpa [mask,p012_l38,show x+(z-x) = z by abel] using hz
+    simpa only [mask,p012_l38 (z-x),show x+(z-x) = z by abel] using hz
   have c (i : Fin n) : ContinuousAt (slice f i) (x+v) := by
     apply exercise_5_3_15 m
     filter_upwards [b] with z hz
@@ -145,6 +145,8 @@ theorem eulerByAxes {r : ℝ} {x : E n} (h : p367_l61 S f r) (d : allPartials S 
   have y := b.self_of_nhds
   have q := exercise_5_4_8 h y.1
     (theorem_5_3_10 (b.mono fun z hz => d [] z hz.1) c).differentiableAt
-  simpa [q] using (lt_min_iff.mp y.2).1
+  have bad := (lt_min_iff.mp y.2).1
+  rw [q,sub_self,abs_zero] at bad
+  exact lt_irrefl _ bad
 
 end Trench.IntroductionToRealAnalysis.Chapter05

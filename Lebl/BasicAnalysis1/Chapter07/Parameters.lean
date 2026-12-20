@@ -15,7 +15,7 @@ theorem p292_l51 (p : a ≤ b) (f g : Segment a b) :
   rw [← h.2]
   apply p185_l74 h.1
   intro t ht
-  simpa [Real.dist_eq] using
+  simpa [Real.dist_eq] using!
     (ContinuousMap.dist_apply_le_dist (f := f) (g := g) (projIcc a b p t))
 abbrev UniformIntegralEstimate := @p292_l51 -- 292:51-67 Integrating differences costs at most interval length times uniform distance.
 
@@ -68,7 +68,7 @@ theorem exercise_7_5_17_a (y : ℝ) : Continuous (fun x => layer x y) ∧
     ∀ a b : ℝ, a ≤ b → RI (fun x => layer x y) a b := by
   have h : Continuous (fun x => layer x y) := by
     by_cases e : y = 0
-    · simp [e,layer]
+    · subst_vars; unfold layer; simp; exact continuous_const
     · apply Continuous.div (by fun_prop) (by fun_prop)
       exact fun x => ne_of_gt (add_pos_of_nonneg_of_pos (by positivity) (sq_pos_of_ne_zero e))
   exact ⟨h,fun _ _ p => lemma_5_2_7 p h.continuousOn⟩
@@ -76,7 +76,7 @@ abbrev IntegrableHorizontalLayers := exercise_7_5_17_a -- 295:29-37 Horizontal s
 
 theorem exercise_7_5_17_b (x : ℝ) : Continuous (layer x) := by
   by_cases e : x = 0
-  · simp [e,layer]
+  · subst_vars; unfold layer; simp; exact continuous_const
   · unfold layer
     apply Continuous.div (by fun_prop) (by fun_prop)
     exact fun y => ne_of_gt (add_pos_of_pos_of_nonneg (by positivity) (sq_nonneg y))
@@ -90,7 +90,7 @@ theorem exercise_7_5_17_c : ¬ContinuousAt (fun z : ℝ × ℝ => layer z.1 z.2)
   have b : t < δ := lt_of_le_of_lt (min_le_left ..) (half_lt_self p)
   have c : t ≤ 1/2 := min_le_right ..
   have i := m (t,t^2) (by
-    simp only [Prod.dist_eq,Real.dist_eq,sub_zero,abs_of_pos a,abs_of_nonneg (sq_nonneg _),max_lt_iff]
+    simp only [Prod.dist_eq,Real.dist_eq,sub_zero,abs_of_pos a,abs_of_nonneg (sq_nonneg t),max_lt_iff]
     exact ⟨b,by nlinarith⟩)
   have e : layer t (t^2) = 1/t := by
     unfold layer
@@ -106,7 +106,7 @@ abbrev ArctangentDerivative := p295_l43 -- 295:43-50 The supplied derivative ide
 theorem layerArea (y : ℝ) (h : y ≠ 0) :
     area (fun x => layer x y) 0 1 = Real.arctan (1/y) := by
   have d (x : ℝ) : HasDerivAt (fun t => Real.arctan (t^2/y)) (layer x y) x := by
-    convert (((hasDerivAt_id' x).pow 2).div_const y).arctan using 1
+    convert! (((hasDerivAt_id' x).fun_pow 2).div_const y).arctan using 1
     have u : 0 < x^4+y^2 := add_pos_of_nonneg_of_pos (by positivity) (sq_pos_of_ne_zero h)
     have v : 0 < 1+(x^2/y)^2 := by positivity
     unfold layer; field_simp; ring
@@ -170,9 +170,9 @@ theorem exercise_7_5_18 {F : ℝ × Ioo c d → ℝ} (p : a < b)
   have C (y) (x) (i : x ∈ Ioo a b) : ContinuousAt (G y) x := by
     have l : ContinuousAt (fun z => F (z,y)) x :=
       (h.continuousAt ((isOpen_Ioo.prod isOpen_univ).mem_nhds
-        (show (x,y) ∈ Ioo a b ×ˢ univ from ⟨i,mem_univ _⟩))).comp
+        (show (x,y) ∈ Ioo a b ×ˢ univ from ⟨i,mem_univ _⟩))).comp (f := fun z => (z,y))
         (continuousAt_id.prodMk continuousAt_const)
-    exact l.congr (by filter_upwards [isOpen_Ioo.mem_nhds i] with z hz; simp [G,hz])
+    exact l.congr (by filter_upwards [isOpen_Ioo.mem_nhds i] with z hz; simp only [G,if_pos hz])
   have I (y) : RI (G y) a b := by
     apply theorem_5_2_9 p.le ⟨-M,M,fun x _ => abs_le.mp (B y x)⟩
     apply (show ({a,b} : Set ℝ).Finite by simp).subset
@@ -203,7 +203,7 @@ theorem exercise_7_5_18 {F : ℝ × Ioo c d → ℝ} (p : a < b)
   apply trimmedContinuous (F := fun z => G z.2 z.1) hn
   have sub : Icc (a+recip n) (b-recip n) ×ˢ (univ : Set (Ioo c d)) ⊆ Ioo a b ×ˢ univ :=
     fun z hz => ⟨⟨by linarith [hz.1.1,recipPos n],by linarith [hz.1.2,recipPos n]⟩,hz.2⟩
-  exact (h.mono sub).congr fun z hz => by simp [G,(sub hz).1]
+  exact (h.mono sub).congr fun z hz => by simp only [G,if_pos (sub hz).1]
 abbrev BoundedOpenRectangle := @exercise_7_5_18 -- 295:51-60 Extend at endpoints by zero, then uniformly approximate by integrals trimmed at reciprocal distances.
 
 end Lebl.BasicAnalysis1.Chapter07

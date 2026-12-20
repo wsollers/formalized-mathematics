@@ -16,13 +16,13 @@ theorem exercise_3_6_1 (h : eitherOrder f (Icc 0 1)) : BoundedOn f (Icc 0 1) := 
     constructor <;> linarith [neg_le_abs (f 0),neg_le_abs (f 1),le_abs_self (f 0),le_abs_self (f 1)]
 abbrev EndpointBound := @exercise_3_6_1
 abbrev exercise_3_6_2 := @proposition_3_6_2
-abbrev AllMonotoneLimits := exercise_3_6_2
+abbrev AllMonotoneLimits := @exercise_3_6_2
 abbrev p153_l08 := @p149_l15
-abbrev ReverseOrderHint := p153_l08
+abbrev ReverseOrderHint := @p153_l08
 abbrev exercise_3_6_3 := @corollary_3_6_3
-abbrev IntervalRangeIncludingEndpoints := exercise_3_6_3
+abbrev IntervalRangeIncludingEndpoints := @exercise_3_6_3
 abbrev exercise_3_6_5 := @proposition_3_6_6
-abbrev OneSidedInverseCases := exercise_3_6_5
+abbrev OneSidedInverseCases := @exercise_3_6_5
 
 theorem exercise_3_6_6_a (u : MonotoneOn f S) (r : Cluster (S ∩ Ioi c) c) :
     ((∃ L, SideLimit .right S f c L) ∨ Tendsto f (punct (S ∩ Ioi c) c) atBot) ∧
@@ -100,7 +100,7 @@ theorem leftRegularization (i : I.OrdConnected) (u : MonotoneOn f I) :
     have z := continuousWithinAt_leftLim_Iic (tendsto_leftLim_of_tendsto t)
     refine ⟨clusterMono (A := Ioo a x) (fun _ h => ⟨i.out ha hx ⟨h.1.le,h.2.le⟩,h.2⟩)
       (clusterIoo e ⟨e.le,le_rfl⟩),punctContinuous.mp ?_⟩
-    apply (z.mono (show I ∩ Iio x ⊆ Iic x from fun _ h => le_of_lt h.2)).congr_of_eventuallyEq
+    apply (z.mono (show I ∩ Iio x ⊆ Iic x from fun _ h => mem_Iic.mpr (mem_Iio.mp h.2).le)).congr_of_eventuallyEq
     · filter_upwards [mem_nhdsWithin_of_mem_nhds (lt_mem_nhds e)] with y h
       exact if_pos ⟨a,ha,h⟩
     · exact if_pos ⟨a,ha,e⟩
@@ -139,7 +139,7 @@ theorem exercise_3_6_10_b :
     · simpa [f,ha.2,hb.2] using e
     · change b = 1 at hb
       subst b
-      simpa [f,ha.2] using ha.2
+      norm_num [f,ha.2]
     · change a = 1 at ha
       linarith [hb.2]
     · change a = 1 at ha
@@ -292,7 +292,7 @@ theorem exercise_3_6_15 (e : a < b) (p : c < d) (h : StrictMonoOn f (Ioo a b))
     have kc : k c = c := by simp [k]
     have kd : k d = d := by unfold k; field_simp; ring
     obtain ⟨x,hx,v⟩ := theorem_3_3_8 (y := y) p t.continuousOn
-      (.inl (by simpa only [kc,kd] using hy))
+      (.inl (by simpa only [kc,kd,mem_Ioo] using hy))
     obtain ⟨u,hu,rfl⟩ := s hx
     exact ⟨u,hu,v⟩
 abbrev SmallerOntoMap := @exercise_3_6_15

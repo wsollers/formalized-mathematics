@@ -111,18 +111,18 @@ theorem p106_l82_corrected (n : x ≠ 0) :
     have : 0 < (Nat.factorial i : ℝ) := by positivity
     field_simp
     <;> ring
-  exact ⟨h,by simpa only [ratio,abs_div,abs_zero] using h.abs⟩
+  exact ⟨h,by unfold ratio; simpa only [abs_div,abs_zero] using h.abs⟩
 abbrev ExponentialRatioLimit := @p106_l82_corrected
 abbrev logPower (z : ℝ) (i : ℕ) := z^(i+1)/idx i
 theorem p107_l03_counterexample (i : ℕ) : logPower 0 i = 0 ∧ logPower 0 (i+1) = 0 := by
   simp [logPower]
 abbrev LogSeriesRatioUndefinedAtCenter := p107_l03_counterexample
 theorem p107_l03_corrected (n : x ≠ 0) : Lim (ratio (logPower x)) |x| := by
-  have t : Lim (fun i => |x|*(idx i/(idx i+1))) |x| := by
+  have t : Lim (fun i => |x| * (idx i/(idx i+1))) |x| := by
     simpa using exercise_2_1_5.const_mul |x|
   apply t.congr'; apply Eventually.of_forall; intro i
   simp only [ratio,logPower,abs_div,abs_pow,abs_of_pos (idxPos _),pow_succ,idx]
-  push_cast; field_simp; ring
+  push_cast; field_simp; simp only [abs_mul,abs_pow]; ring
 abbrev LogSeriesRatio := @p107_l03_corrected
 theorem example_2_6_8 : Radius logPower 1 ∧ Conditional (logPower (-1)) ∧
     ¬seriesConv (logPower 1) := by
@@ -130,12 +130,14 @@ theorem example_2_6_8 : Radius logPower 1 ∧ Conditional (logPower (-1)) ∧
     div_ne_zero (pow_ne_zero _ e) (idxPos _).ne'
   refine ⟨⟨zero_le_one,fun z h => ?_,fun z h => ?_⟩,?_,?_⟩
   · by_cases e : z = 0
-    · subst z; simp [logPower,absolute,seriesConv,OrderedSum,definition_2_5_1,Lim,prefixSum]
+    · subst z; apply absoluteBridge.mpr; unfold logPower; simp
     exact (proposition_2_5_19 (n z e) (p107_l03_corrected e)).1 h
   · have e := abs_pos.mp (zero_lt_one.trans h)
     exact (proposition_2_5_19 (n z e) (p107_l03_corrected e)).2 h
-  · simpa [logPower,alternating,reciprocal,swing,div_eq_mul_inv] using p093_l34
-  · simpa [logPower,reciprocal] using example_2_5_11.2
+  · rw [show logPower (-1) = alternating reciprocal by funext i; simp [logPower,alternating,reciprocal,swing,div_eq_mul_inv]]
+    exact p093_l34
+  · rw [show logPower 1 = reciprocal by funext i; simp [logPower,reciprocal]]
+    exact example_2_5_11.2
 abbrev OneConditionalEndpoint := example_2_6_8
 theorem example_2_6_9 (n : x ≠ 0) :
     let y := fun i => idx i^(i+1)*x^(i+1)
@@ -168,17 +170,19 @@ theorem proposition_2_6_12 (hu : inside u r) (hv : inside v r) (z α : ℝ) (l :
     OrderedSum (Power (fun i => α*u i) z) (α*a) ∧
     OrderedSum (Power (Convolution u v) z) (a*b) := by
   rw [powerProduct]
-  exact ⟨by simpa [Power,p106_l65,add_mul] using addOrdered s t,
-    by simpa [Power,p106_l65,mul_assoc] using scaleOrdered α s,
+  exact ⟨by unfold Power p106_l65; simpa [Power,p106_l65,add_mul] using addOrdered s t,
+    by unfold Power p106_l65; simpa [Power,p106_l65,mul_assoc] using scaleOrdered α s,
     theorem_2_6_5 s t (.inl (hu z l))⟩
 abbrev PowerSeriesArithmetic := @proposition_2_6_12
 theorem p109_l06 (hu : inside u r) (hv : inside v r) (α : ℝ) :
     inside (fun i => u i+v i) r ∧ inside (fun i => α*u i) r ∧ inside (Convolution u v) r := by
   refine ⟨fun z h => ?_,fun z h => ?_,fun z h => ?_⟩
   · apply absoluteBridge.mpr
-    simpa [Power,p106_l65,add_mul] using
+    unfold Power p106_l65
+    simpa [Power,p106_l65,Pi.add_def,add_mul] using
       (absoluteBridge.mp (hu z h)).add (absoluteBridge.mp (hv z h))
   · apply absoluteBridge.mpr
+    unfold Power p106_l65
     simpa [Power,p106_l65,mul_assoc] using (absoluteBridge.mp (hu z h)).mul_left α
   · rw [powerProduct]; exact exercise_2_6_2 (hu z h) (hv z h)
 abbrev ArithmeticPreservesDisk := @p109_l06
@@ -206,13 +210,14 @@ theorem p109_l27 (P Q : Polynomial ℝ) (h : Q.eval a ≠ 0) :
   refine ⟨s.coeff,?_⟩
   filter_upwards [t.eventually_hasSum_sub] with z hz
   apply HasSum.tendsto_sum_nat
+  unfold Power p106_l65
   simpa only [FormalMultilinearSeries.apply_eq_pow_smul_coeff,smul_eq_mul,
     Pi.div_apply,Power,p106_l65,mul_comm] using hz
 abbrev RationalLocalExpansion := @p109_l27
 theorem p109_l17 : Radius (fun z n => z^n) 1 ∧
     ∀ z : ℝ, |z| < 1 → OrderedSum (fun i => z^i) (1/(1-z)) :=
   ⟨⟨zero_le_one,fun _ h => absoluteBridge.mpr (summable_geometric_of_abs_lt_one h),
-    fun _ h => example_2_5_10 (le_abs.mp h.le)⟩,
+    fun _ h => example_2_5_10 ((le_abs.mp h.le).imp_right (fun h => by linarith))⟩,
     fun _ h => proposition_2_5_5 (abs_lt.mp h).1 (abs_lt.mp h).2⟩
 abbrev GeometricRationalDisk := p109_l17
 theorem p109_l24 (h : 1 < |x|) : 1 - x ≠ 0 ∧ ¬seriesConv (fun n => x^n) := by
@@ -229,8 +234,8 @@ theorem example_2_6_13 : Radius rationalTerms 1 ∧
     ext i
     have e : Convolution (f z) (f z) i = ∑ _k ∈ Finset.range (i+1), (-z)^i := by
       apply Finset.sum_congr rfl; intro k hk
-      rw [f,f,← pow_add,Nat.add_sub_of_le (Nat.le_of_lt_succ (Finset.mem_range.mp hk))]
-    rw [e]; simp [rationalTerms,idx,neg_pow,pow_succ]; ring
+      unfold f; rw [← pow_add,Nat.add_sub_of_le (Nat.le_of_lt_succ (Finset.mem_range.mp hk))]
+    rw [e, Finset.sum_const, neg_pow z i]; simp only [rationalTerms,idx,pow_succ,Finset.sum_const,Finset.card_range,nsmul_eq_mul,Nat.cast_add,Nat.cast_one]; ring
   have s (z : ℝ) (h : |z| < 1) : absolute (f z) :=
     absoluteBridge.mpr (summable_geometric_of_abs_lt_one (by rwa [abs_neg]))
   refine ⟨⟨zero_le_one,fun z h => ?_,fun z h g => ?_⟩,fun z h => ?_⟩

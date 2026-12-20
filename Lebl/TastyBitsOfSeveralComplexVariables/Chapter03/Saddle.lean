@@ -12,7 +12,7 @@ abbrev SaddleQuadric := p128_l31
 
 private lemma saddle_reg : ContDiff ℝ ∞ saddleDefiner := by
   have d (i : Fin 3) : ContDiff ℝ ∞ (fun z : Space 3 => z i) := by fun_prop
-  exact (imCLM.contDiff.comp (d 2)).sub ((d 0).norm_sq.sub (d 1).norm_sq)
+  exact (imCLM.contDiff.comp (d 2)).sub (((contDiff_norm_sq ℂ).comp (d 0)).sub ((contDiff_norm_sq ℂ).comp (d 1)))
 
 private lemma saddle_regular (x : Space 3) : fderiv ℝ saddleDefiner x ≠ 0 := by
   let v : Space 3 := ![0,0,I]
@@ -20,7 +20,7 @@ private lemma saddle_regular (x : Space 3) : fderiv ℝ saddleDefiner x ≠ 0 :=
     simpa using ((hasDerivAt_id' (0:ℝ)).smul_const v).const_add x
   have b := ((saddle_reg.differentiable (by simp)) _).hasFDerivAt.comp_hasDerivAt 0 a
   have e : saddleDefiner ∘ (fun t : ℝ => x + t • v) = fun t => saddleDefiner x + t := by
-    funext t; simp [saddleDefiner,v,Complex.real_smul]; ring
+    funext t; simp [saddleDefiner,v,Complex.real_smul]; ring!
   rw [e,zero_smul,add_zero] at b
   intro z
   have c := b.unique ((hasDerivAt_id' _).const_add (saddleDefiner x))
@@ -45,7 +45,7 @@ theorem exercise_3_4_4_counterexample :
   refine ⟨M,f,Or.inl z,by simpa [z,SaddleQuadric,p128_l31] using near 0 (Or.inl z),
     ⟨fun x hx => ?_,fun x hx => ?_⟩,⟨![0,0,I],by simp [M,saddleDefiner],
       by simp [f,z,saddleDefiner]⟩,fun x _ => ?_⟩
-  · obtain ⟨V,s,o,h⟩ := mem_nhds_iff.mp (near x hx)
+  · obtain ⟨V,s,o,h⟩ := _root_.mem_nhds_iff.mp (near x hx)
     exact ⟨fun y => saddleDefiner y - saddleDefiner x,hx,V,o.mem_nhds h,o,
       (saddle_reg.sub contDiff_const).contDiffOn,fun y hy =>
         ⟨by rw [fderiv_sub_const]; exact saddle_regular y,(s hy).trans sub_eq_zero.symm⟩⟩

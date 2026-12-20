@@ -48,7 +48,8 @@ theorem p164_l75 (a : f ∈ p165_l15 (UnitBall n)) {ε : ℝ} (he : 0 < ε) :
   let R (x : Space n) := r • x
   have sub : MapsTo R (closure (UnitBall n)) (UnitBall n) := by
     intro x hx
-    rw [mem_ball_euclid,mem_ball_zero_iff,R,← Complex.coe_smul,map_smul,norm_smul,
+    unfold R
+    rw [mem_ball_euclid,mem_ball_zero_iff,← Complex.coe_smul,map_smul,norm_smul,
       Complex.norm_real,Real.norm_of_nonneg p'.le,norm_euclid]
     exact (mul_le_of_le_one_right p'.le (ball_closure.mp hx)).trans_lt t
   have y := (tendstoLocallyUniformlyOn_iff_forall_isCompact (complete_ball n).1.1).mp
@@ -56,7 +57,8 @@ theorem p164_l75 (a : f ∈ p165_l15 (UnitBall n)) {ε : ℝ} (he : 0 < ε) :
   obtain ⟨s,hs⟩ := (Metric.tendstoUniformlyOn_iff.mp y (ε/2) (half_pos he)).exists
   refine ⟨s,fun i => p022_l31 f 0 i * ∏ j, (r:ℂ)^(i j),fun x hx => ?_⟩
   have distR : dist x (R x) < δ := by
-    rw [dist_eq_norm_sub,R,← one_smul ℝ x,smul_smul,mul_one,← sub_smul,norm_smul,
+    unfold R
+    rw [dist_eq_norm_sub,← one_smul ℝ x,smul_smul,mul_one,← sub_smul,norm_smul,
       Real.norm_of_nonneg (sub_nonneg.mpr t.le)]
     apply lt_trans (mul_lt_mul_of_pos_left (b _ hx) (sub_pos.mpr t))
     rw [← lt_div_iff₀ hM]
@@ -124,8 +126,9 @@ theorem exercise_5_2_9_dense (n : ℕ) :
     (Submodule.span ℂ (range (bulkMono (n := n)))).topologicalClosure = ⊤ := by
   have o := (complete_ball n).1.1
   haveI : IsFiniteMeasure (bulk (UnitBall n)) :=
-    ⟨by simpa [bulk] using (measure_mono (subset_closure (s := UnitBall n))).trans_lt
-      (p039_l08 n).2.1.isCompact_closure.measure_lt_top⟩
+    ⟨by
+      simpa [bulk] using (measure_mono (μ := volume) (subset_closure (s := UnitBall n))).trans_lt
+        (p039_l08 n).2.1.isCompact_closure.measure_lt_top⟩
   rw [eq_top_iff]
   intro F _
   refine closure_minimal ?_ (Submodule.isClosed_topologicalClosure _) ((exercise_5_2_6 n).1 F)

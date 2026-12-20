@@ -55,9 +55,9 @@ theorem proposition_4_2_10 (ab : a < b) (df : InteriorD f F a b) :
     (ContinuousOn f (Ico a b) → Limit (Ioo a b) F a L → HasDerivWithinAt f L (Ico a b) a) ∧
     (ContinuousOn f (Ioc a b) → Limit (Ioo a b) F b L → HasDerivWithinAt f L (Ioc a b) b) := by
   have l : Ico a b \ {a} = Ioo a b := by
-    ext x; simp only [mem_sdiff,mem_Ico,mem_singleton_iff,mem_Ioo]; constructor <;> grind
+    ext x; simp only [Set.mem_sdiff,mem_Ico,mem_singleton_iff,mem_Ioo]; constructor <;> grind
   have r : Ioc a b \ {b} = Ioo a b := by
-    ext x; simp only [mem_sdiff,mem_Ioc,mem_singleton_iff,mem_Ioo]; constructor <;> grind
+    ext x; simp only [Set.mem_sdiff,mem_Ioc,mem_singleton_iff,mem_Ioo]; constructor <;> grind
   constructor
   · intro h t
     apply removePoint (F := F) ordConnected_Ico ⟨le_rfl,ab⟩ h
@@ -70,7 +70,7 @@ theorem proposition_4_2_10 (ab : a < b) (df : InteriorD f F a b) :
 abbrev ExtendSlopesToEitherEnd := @proposition_4_2_10
 
 abbrev exercise_4_2_13_a := @proposition_4_2_10
-abbrev EndpointProofByInteriorSecants := exercise_4_2_13_a
+abbrev EndpointProofByInteriorSecants := @exercise_4_2_13_a
 
 theorem exercise_4_2_13_b (hc : c ∈ Ioo a b) (cf : ContinuousOn f (Ioo a b))
     (df : ∀ x ∈ Ioo a b \ {c}, HasDerivAt f (F x) x) (t : Limit (Ioo a b) F c L) :

@@ -160,7 +160,8 @@ theorem theorem_B_25 (b : Admissible A U) (h : SphereMeromorphic U P f)
       (∑ z ∈ S, if z ∈ P then 0 else (m z:ℂ)) - ∑ z ∈ S, if z ∈ P then (m z:ℂ) else 0 := by
   obtain ⟨S,m,t,e⟩ := theorem_B_25_weighted b h q (differentiableOn_const (c := (1:ℂ)))
   refine ⟨S,m,t,?_⟩
-  simp only [weighted,one_mul,weightedCount,mul_one] at e
+  unfold weighted at e
+  simp only [one_mul,weightedCount,mul_one] at e
   rw [e,← Finset.sum_sub_distrib]
   exact Finset.sum_congr rfl fun z _ => by split <;> simp
 abbrev ArgumentPrinciple := @theorem_B_25

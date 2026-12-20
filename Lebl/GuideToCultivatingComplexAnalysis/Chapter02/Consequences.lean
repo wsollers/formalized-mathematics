@@ -18,7 +18,7 @@ private def lower (c : ℕ → ℂ → ℂ) (j : ℕ) (z : ℂ) := (j+1:ℂ)*c (
 private lemma mixedReal (c : ℕ → ℂ → ℂ) (n : ℕ) (z : ℂ)
     (d : ∀ i, DifferentiableAt ℂ (c i) z) : DifferentiableAt ℝ (mixed c n) z := by
   induction n with
-  | zero => simp [mixed]
+  | zero => unfold mixed; simp
   | succ n ih =>
     have e : mixed c (n+1) = fun w => mixed c n w + c n w * conj w^n := by
       funext w; simp [mixed,Finset.sum_range_succ]
@@ -28,7 +28,7 @@ private lemma mixedReal (c : ℕ → ℂ → ℂ) (n : ℕ) (z : ℂ)
 private lemma mixedBar (c : ℕ → ℂ → ℂ) (n : ℕ) (z : ℂ)
     (d : ∀ i, DifferentiableAt ℂ (c i) z) : Dbar (mixed c (n+1)) z = mixed (lower c) n z := by
   induction n with
-  | zero => simpa [mixed] using (p033_l03 (d 0)).2.1
+  | zero => rw [show mixed c 1 = c 0 by funext w; simp [mixed]]; simpa [mixed] using (p033_l03 (d 0)).2.1
   | succ n ih =>
     have e : mixed c (n+2) = fun w => mixed c (n+1) w + c (n+1) w * conj w^(n+1) := by
       funext w; simp [mixed,Finset.sum_range_succ]
@@ -58,10 +58,10 @@ private lemma mixedZero {U : Set ℂ} (o : IsOpen U) (n : ℕ) (c : ℕ → ℂ 
       intro z hz
       rw [← mixedBar c n z (fun i => h i z hz)]
       exact (p033_l03 (d z hz)).2.1
-    have l := ih (lower c) (fun i z hz => differentiableAt_const.mul (h (i+1) z hz)) t
+    have l := ih (lower c) (fun i z hz => (differentiableAt_const (i+1:ℂ)).mul (h (i+1) z hz)) t
     have a (j : ℕ) (hj : j < n) (z : ℂ) (hz : z ∈ U) : c (j+1) z = 0 := by
       have k : (j+1:ℂ)*c (j+1) z = 0 := l j hj hz
-      exact (mul_eq_zero.mp k).resolve_left (by positivity)
+      exact (mul_eq_zero.mp k).resolve_left (by exact_mod_cast Nat.succ_ne_zero j)
     intro j hj z hz
     cases j with
     | succ j => exact a j (by omega) z hz
@@ -85,9 +85,9 @@ theorem p033_l129 {U : Set ℂ} (o : IsOpen U) (n : ℕ) (c : ℕ → ℂ → �
       exact (p033_l03 (k z hz)).2.1
     intro j hj z hz
     have v : (j+1:ℂ)*c (j+1) z = 0 :=
-      mixedZero o n (lower c) (fun i z hz => differentiableAt_const.mul (h (i+1) z hz))
+      mixedZero o n (lower c) (fun i z hz => (differentiableAt_const (i+1:ℂ)).mul (h (i+1) z hz))
         t j hj hz
-    exact (mul_eq_zero.mp v).resolve_left (by positivity)
+    exact (mul_eq_zero.mp v).resolve_left (by exact_mod_cast Nat.succ_ne_zero j)
   intro k z hz
   apply (h 0 z hz).congr_of_eventuallyEq
   filter_upwards [o.mem_nhds hz] with w hw
@@ -168,8 +168,8 @@ theorem p036_l32 {f : ℂ → ℂ} {p : ℂ} (A : ℂ ≃L[ℝ] ℂ)
   refine ⟨u,rfl,a,(h.hasStrictFDerivAt' d one_ne_zero).to_localInverse.hasFDerivAt,?_⟩
   filter_upwards [u.open_source.mem_nhds a,h.eventually (by simp),
     h.continuousAt.eventually (b.eventually (by simp))] with q hq x y
-  have D := (x.differentiableAt le_rfl).hasFDerivAt
-  have E := (y.differentiableAt le_rfl).hasFDerivAt
+  have D := (x.differentiableAt one_ne_zero).hasFDerivAt
+  have E := (y.differentiableAt one_ne_zero).hasFDerivAt
   refine ⟨hq,y,(E.comp q D).unique ((hasFDerivAt_id q).congr_of_eventuallyEq
     ((u.open_source.eventually_mem hq).mono fun _ hz => u.left_inv hz)),?_⟩
   have v : HasFDerivAt f (fderiv ℝ f q) (u.symm (f q)) := by rw [show u.symm (f q) = q from u.left_inv hq]; exact D
@@ -200,7 +200,7 @@ theorem p036_l63 (f : ℂ → ℂ) :
       obtain ⟨K,k,s⟩ := mem_cocompact.mp hS
       exact mem_cocompact.mpr ⟨(fun y => g (y+f 0)) '' K,
         k.image (dg.continuous.comp (continuous_id.add continuous_const)),fun z hz =>
-        s (fun t => hz ⟨_,t,by rw [sub_add_cancel]; exact i.1 trivial⟩)⟩
+        s (fun t => hz ⟨_,t,by dsimp only; rw [sub_add_cancel]; exact i.1 trivial⟩)⟩
     let F := fun z : ℂ => (f z⁻¹-f 0)⁻¹
     have cont : ContinuousAt F 0 := by
       rw [continuousAt_iff_punctured_nhds]

@@ -46,15 +46,15 @@ theorem exercise_7_2_5_c_corrected :
     intro y hy
     have t : 0 < x^2+y^2 := add_pos_of_nonneg_of_pos (sq_nonneg _) (sq_pos_of_pos hy.1)
     unfold rootWeight
-    convert ((((hasDerivAt_id' y).pow 2).const_add (x^2)).sqrt t.ne').const_mul x using 1
+    convert! ((((hasDerivAt_id' y).pow 2).const_add (x^2)).sqrt t.ne').const_mul x using 1
     norm_num; ring
   refine calcArea (fun x => (√(x^2+1)^3-x^3)/3) zero_le_one (by fun_prop) ?_ ?_
   · intro x _
     have d := hasDerivAt_id' x
     have l : 0 < x^2+1 := by positivity
     have v := sqrt_pos.mpr l
-    convert (((((d.pow 2).add_const 1).sqrt l.ne').pow 3).sub (d.pow 3)).div_const 3 using 1
-    norm_num; field_simp; ring
+    convert! (((((d.pow 2).add_const 1).sqrt l.ne').pow 3).sub (d.pow 3)).div_const 3 using 1
+    norm_num <;> field_simp <;> ring
   norm_num; rw [pow_succ,sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]; ring
 
 theorem exercise_7_2_5_d :
@@ -66,36 +66,36 @@ theorem exercise_7_2_5_d :
     refine calcArea (fun y => sin (x*y)*cos (2*π*x)) two_pi_pos.le (by fun_prop) ?_
       (by simp [mul_comm x (2*π)])
     intro y _
-    convert (((hasDerivAt_id' y).const_mul x).sin).mul_const (cos (2*π*x)) using 1 <;> ring
+    convert! (((hasDerivAt_id' y).const_mul x).sin).mul_const (cos (2*π*x)) using 1 <;> ring
   refine calcArea (fun x => sin (2*π*x)^2/(4*π)) (by norm_num) (by fun_prop) ?_ ?_
   · intro x _
-    convert ((((hasDerivAt_id' x).const_mul (2*π)).sin).pow 2).div_const (4*π) using 1
-    norm_num; field_simp; ring
+    convert! ((((hasDerivAt_id' x).const_mul (2*π)).sin).pow 2).div_const (4*π) using 1
+    norm_num <;> field_simp <;> ring
   rw [show 2*π*(1/4) = π/2 by ring]; simp
 
 theorem example_7_2_4 :
     triple 0 1 (fun _ => 1) (fun _ => 2) (fun _ _ => 0) (fun _ _ => 1)
       (fun z y x => x+y+z) (5/2) := by
   refine layers (fun z y => 1/2+y+z) ?_ ?_
-  · intro z _ y _; convert affine zero_le_one 1 (y+z) using 1
+  · intro z _ y _; convert! affine zero_le_one 1 (y+z) using 1
     all_goals first | funext x; ring | ring
   apply doubleOfRows (by fun_prop) (by fun_prop) (by unfold onPair; fun_prop)
   refine rows (fun z => z+2) ?_ ?_
-  · intro z _; convert affine (show (1:ℝ) ≤ 2 by norm_num) 1 (1/2+z) using 1
+  · intro z _; convert! affine (show (1:ℝ) ≤ 2 by norm_num) 1 (1/2+z) using 1
     all_goals first | funext y; ring | ring
-  convert affine zero_le_one 1 2 using 1 <;> norm_num
+  convert! affine zero_le_one 1 2 using 1 <;> norm_num
 
 theorem exercise_7_2_11_a :
     triple (-2) 0 (fun _ => 2) (fun _ => 5) (fun _ _ => -3) (fun _ _ => 2)
       (fun x y z => x-2*y+3*z) (-285) := by
   refine layers (fun x y => 5*x-10*y-15/2) ?_ ?_
-  · intro x _ y _; convert affine (show (-3:ℝ) ≤ 2 by norm_num) 3 (x-2*y) using 1
+  · intro x _ y _; convert! affine (show (-3:ℝ) ≤ 2 by norm_num) 3 (x-2*y) using 1
     all_goals first | funext z; ring | ring
   apply doubleOfRows (by fun_prop) (by fun_prop) (by unfold onPair; fun_prop)
   refine rows (fun x => 15*x-255/2) ?_ ?_
-  · intro x _; convert affine (show (2:ℝ) ≤ 5 by norm_num) (-10) (5*x-15/2) using 1
+  · intro x _; convert! affine (show (2:ℝ) ≤ 5 by norm_num) (-10) (5*x-15/2) using 1
     all_goals first | funext y; ring | ring
-  convert affine (show (-2:ℝ) ≤ 0 by norm_num) 15 (-255/2) using 1
+  convert! affine (show (-2:ℝ) ≤ 0 by norm_num) 15 (-255/2) using 1
   all_goals first | funext x; ring | ring
 
 theorem exercise_7_2_11_b :
@@ -119,12 +119,12 @@ theorem exercise_7_2_11_c :
       (fun x y z => x*y+2*x*z+y*z) 0 := by
   have p : (-1:ℝ) ≤ 1 := by norm_num
   refine layers (fun x y => 2*x*y) ?_ ?_
-  · intro x _ y _; convert affine p (2*x+y) (x*y) using 1
+  · intro x _ y _; convert! affine p (2*x+y) (x*y) using 1
     all_goals first | funext z; ring | ring
   apply doubleOfRows (by fun_prop) (by fun_prop) (by unfold onPair; fun_prop)
   refine rows id ?_ ?_
-  · intro x _; convert affine zero_le_one (2*x) 0 using 1 <;> simp <;> ring
-  convert affine p 1 0 using 1 <;> simp [id]
+  · intro x _; convert! affine zero_le_one (2*x) 0 using 1 <;> simp <;> ring
+  convert! affine p 1 0 using 1 <;> simp [id] <;> rfl
 
 private lemma horizontalValues :
     twice 0 1 (fun _ => -1) (fun _ => 1) (fun y x => x+y) 1 ∧
@@ -134,12 +134,12 @@ private lemma horizontalValues :
   have p : (1:ℝ) ≤ 2 := by norm_num
   refine ⟨rows (fun y => 2*y+0) ?_ ?_,rows (fun y => -1/2*y^2+y) ?_ ?_,
     rows (fun y => -3/2*y^2+3*y) ?_ ?_,by norm_num⟩
-  · intro y _; convert affine (show (-1:ℝ) ≤ 1 by norm_num) 1 y using 1 <;> simp <;> ring
-  · convert affine zero_le_one 2 0 using 1; norm_num
-  · intro y hy; convert affine (show -1 ≤ 1-y by linarith [hy.2]) 1 y using 1 <;> simp <;> ring
-  · convert quadratic p (-1/2) 1 0 using 1 <;> norm_num
-  · intro y hy; convert affine (show y-1 ≤ 1 by linarith [hy.2]) 1 y using 1 <;> simp <;> ring
-  convert quadratic p (-3/2) 3 0 using 1 <;> norm_num
+  · intro y _; convert! affine (show (-1:ℝ) ≤ 1 by norm_num) 1 y using 1 <;> simp <;> ring
+  · convert! affine zero_le_one 2 0 using 1; norm_num
+  · intro y hy; convert! affine (show -1 ≤ 1-y by linarith [hy.2]) 1 y using 1 <;> simp <;> ring
+  · convert! quadratic p (-1/2) 1 0 using 1 <;> norm_num
+  · intro y hy; convert! affine (show y-1 ≤ 1 by linarith [hy.2]) 1 y using 1 <;> simp <;> ring
+  convert! quadratic p (-3/2) 3 0 using 1 <;> norm_num
 
 theorem exercise_7_2_21 :
     let S := region (-1) 1 (fun _ => 0) (fun x => 1+|x|)
@@ -172,7 +172,7 @@ theorem exercise_7_2_21 :
 def wedge := {z : X PairAxis | let x := z (.inl 0); let y := z (.inr 0)
   y ≤ x ∧ x ≤ 4*y ∧ x+2*y ∈ Icc 1 3}
 
-theorem exercise_7_3_14_a : Jordan wedge ∧ Content wedge = 2/3 := by
+theorem exercise_7_3_14_a : Jordan wedge ∧ Lebl.BasicAnalysis2.Chapter10.Content wedge = 2/3 := by
   let S := region 1 3 (fun u => u/6) (fun u => u/3)
   let A := transvection (Sum.inl (0:Fin 1) : PairAxis) (.inr 0) (-2:ℝ)
   have c : IsCompact S ∧ Jordan S :=
@@ -182,7 +182,7 @@ theorem exercise_7_3_14_a : Jordan wedge ∧ Content wedge = 2/3 := by
     (.inr 0) (by simp) (-2:ℝ)
   have E (x : X PairAxis) :
       (A *ᵥ x) (.inl 0) = x (.inl 0)-2*x (.inr 0) ∧ (A *ᵥ x) (.inr 0) = x (.inr 0) := by
-    simp [A,transvection,add_mulVec,sub_eq_add_neg]
+    simp [A,transvection,add_mulVec,sub_eq_add_neg,Matrix.mulVec,dotProduct,Fintype.sum_sum_type,Matrix.single_apply]
   have w : A.toLin' '' S = wedge := by
     ext z
     constructor
@@ -200,18 +200,19 @@ theorem exercise_7_3_14_a : Jordan wedge ∧ Content wedge = 2/3 := by
       constructor <;> linarith
     change A *ᵥ x = z
     funext i; cases i with
-    | inl i => fin_cases i; rw [(E x).1]; simp [x]
+    | inl i => fin_cases i; erw [(E x).1]; simp [x]
     | inr i => fin_cases i; exact (E x).2
   have H : double 1 3 (fun u => u/6) (fun u => u/3) (fun _ _ => 1) (2/3) := by
     apply doubleOfRows (by fun_prop) (by fun_prop) continuousOn_const
     refine rows (fun u => 1/6*u+0) (fun u hu => ?_) ?_
-    · convert constant (show u/6 ≤ u/3 by linarith [hu.1]) 1 using 1; ring
-    convert affine (show (1:ℝ) ≤ 3 by norm_num) (1/6) 0 using 1; norm_num
-  have V : Content S = 2/3 := H.2.2
+    · convert! constant (show u/6 ≤ u/3 by linarith [hu.1]) 1 using 1; ring
+    convert! affine (show (1:ℝ) ≤ 3 by norm_num) (1/6) 0 using 1; norm_num
+  have V : Lebl.BasicAnalysis2.Chapter10.Content S = 2/3 := H.2.2
   have k := theorem_7_3_7 c.1 c.2 A.toLin' (by rw [LinearMap.det_toLin',d]; norm_num)
-  simpa [w,LinearMap.det_toLin',d,V] using k
+  rw [w,LinearMap.det_toLin',d,V] at k
+  simpa using k
 
-theorem answer_7_3_14_a_counterexample : Content wedge ≠ 4/9 := by
+theorem answer_7_3_14_a_counterexample : Lebl.BasicAnalysis2.Chapter10.Content wedge ≠ 4/9 := by
   rw [exercise_7_3_14_a.2]; norm_num
 
 abbrev ExtendedRadialQuotient := @exercise_7_2_5_c_corrected -- 491:37-43

@@ -64,25 +64,25 @@ theorem exercise_2_3_4_b (v : ContinuousWithinAt g (Ioi c) c) :
   have r : EqOn (joinAt c f g) g (Ioi c) := fun _ p => if_neg (not_le.mpr p)
   have t (h : f c = g c) : EqOn (joinAt c f g) g (Ici c) := by
     intro x hx; rcases (show c ≤ x from hx).eq_or_lt with e|e
-    · subst x; exact (l le_rfl).trans h
+    · subst x; exact (l (mem_Iic.mpr le_rfl)).trans h
     · exact r e
   constructor
   · intro h
-    have k : f c = g c := (l le_rfl).symm.trans
+    have k : f c = g c := (l (mem_Iic.mpr le_rfl)).symm.trans
       (tendsto_nhds_unique (h.continuousAt.continuousWithinAt (s := Ioi c)).tendsto
         (v.tendsto.congr' (eventuallyEq_of_mem self_mem_nhdsWithin (fun _ p => (r p).symm))))
     obtain ⟨s,w⟩ := p088_l26.mp h
-    exact ⟨k,s.congr_of_mem (fun _ p => (l p).symm) le_rfl,
-      w.congr_of_mem (fun _ p => (t k p).symm) le_rfl⟩
+    exact ⟨k,s.congr_of_mem (fun _ p => (l p).symm) (mem_Iic.mpr le_rfl),
+      w.congr_of_mem (fun _ p => (t k p).symm) (mem_Ici.mpr le_rfl)⟩
   · rintro ⟨k,s,w⟩
-    exact p088_l26.mpr ⟨s.congr_of_mem (fun _ p => l p) le_rfl,
-      w.congr_of_mem (fun _ p => t k p) le_rfl⟩
+    exact p088_l26.mpr ⟨s.congr_of_mem (fun _ p => l p) (mem_Iic.mpr le_rfl),
+      w.congr_of_mem (fun _ p => t k p) (mem_Ici.mpr le_rfl)⟩
 
 -- @94:32-34 DifferentiateCharacterByTranslation
 theorem exercise_2_3_6 (u : HasDerivAt f d 0) (h : ∀ x y, f (x+y) = f x*f y) (x : ℝ) :
     HasDerivAt f (f x*d) x := by
   have t : HasDerivAt (fun y => y-x) 1 x := (hasDerivAt_id' x).sub_const x
-  have k := ((show HasDerivAt f d (x-x) by simpa using u).comp x t).const_mul (f x)
+  have k := ((show HasDerivAt f d (x-x) by simpa using u).comp (h := fun y => y-x) x t).const_mul (f x)
   simpa [Function.comp_def,← h] using k
 
 -- @94:40-42 DifferentiateCircularAdditionSystem
@@ -90,8 +90,8 @@ theorem exercise_2_3_7_a (u : HasDerivAt f a 0) (v : HasDerivAt g b 0)
     (w : ∀ x y, f (x+y) = f x*f y-g x*g y) (z : ∀ x y, g (x+y) = g x*f y+f x*g y)
     (x : ℝ) : HasDerivAt f (a*f x-b*g x) x ∧ HasDerivAt g (b*f x+a*g x) x := by
   have t := (hasDerivAt_id' x).sub_const x
-  have r := (show HasDerivAt f a (x-x) by simpa using u).comp x t
-  have s := (show HasDerivAt g b (x-x) by simpa using v).comp x t
+  have r := (show HasDerivAt f a (x-x) by simpa using u).comp (h := fun y => y-x) x t
+  have s := (show HasDerivAt g b (x-x) by simpa using v).comp (h := fun y => y-x) x t
   have p := (r.const_mul (f x)).sub (s.const_mul (g x))
   have q := (r.const_mul (g x)).add (s.const_mul (f x))
   have i : (fun y => f x*f (y-x)-g x*g (y-x)) = f := by ext y; rw [← w,add_sub_cancel]
@@ -229,9 +229,9 @@ theorem exercise_2_3_19_b (h : IsLocalExtr sinc c) : |sinc c| = 1/√(1+c^2) := 
   have q : sin c = cos c*c := by linarith
   rw [sinc_of_ne_zero p,q,mul_div_cancel_right₀ _ p,eq_div_iff (by positivity)]
   have r := sin_sq_add_cos_sq c; rw [q] at r
-  have k : (|cos c|*√(1+c^2))^2 = 1 := by
+  have k : (|cos c| * √(1+c^2))^2 = 1 := by
     rw [mul_pow,sq_abs,sq_sqrt (by positivity)]; nlinarith
-  nlinarith [show 0 ≤ |cos c|*√(1+c^2) by positivity]
+  nlinarith [show 0 ≤ |cos c| * √(1+c^2) by positivity]
 
 -- @95:68-69 SincBoundEquality
 theorem exercise_2_3_19_c (x : ℝ) : |sinc x| ≤ 1 ∧ (|sinc x| = 1 ↔ x = 0) := by

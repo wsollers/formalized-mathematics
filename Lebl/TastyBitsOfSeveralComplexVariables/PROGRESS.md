@@ -1,15 +1,24 @@
 # Tasty Bits of Several Complex Variables: coverage
 
-**Lean was not run. The drafts remain unverified.** Implemented means an
-authored definition or proof script; referenced means direct reuse. The
-[manifest](coverage/manifest.json) records source items, not helpers or
-aliases. See [issues and exclusions](coverage/issues.json) for gaps.
+**Build status**
+
+Lake includes this book in the [default build](../../BUILD.md).
+The pinned toolchain compiled all 231 modules and the book aggregate
+with `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
+[issue register](coverage/issues.json) tracks the 332 source records
+that remain open.
+
+## Source inventory
+
+Implemented entries contain an authored definition or proof. Referenced
+entries reuse an existing result. The [manifest](coverage/manifest.json)
+counts each source item once, excluding helpers and aliases.
 
 | Unit | Reviewed scope | Implemented | Referenced | Open |
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 239 | 13 | 122 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 239 | 16 | 119 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -19,7 +28,7 @@ aliases. See [issues and exclusions](coverage/issues.json) for gaps.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1593** | **98** | **335** |
+| **Total** | **371 of 371 exercise headings** | **1593** | **101** | **332** |
 
 ## Chapter00
 
@@ -60,15 +69,12 @@ needs separation hypotheses, and
 Exercise 1.5.10 needs connectedness. The drafts include counterexamples
 and versions for Hausdorff spaces and bounded domains, respectively.
 
-Only source and coverage text were reviewed. **Lean was not run; all
-Chapter01 proofs are unverified.**
-
 ## Chapter02
 
 The 374 records cover all 122 exercise headings, including 32 lettered
 parts under 13 headings. The 154 exercise records also distinguish separate
 claims, corrections and counterexamples. Of those records 95 have proof
-drafts, one reuses the corresponding proposition and 58 are open.
+drafts, two reuse other results and 57 are open.
 
 The drafts distinguish continuation on a common patch from extension on
 the entire original set. They include Hartogs figures and the triangle,
@@ -79,7 +85,7 @@ on a Euclidean ball instead of the rotated-box construction. For complete
 Reinhardt domains the drafts relate logarithmic convexity, a single power
 series, domains of holomorphy and Hartogs pseudoconvexity.
 
-**Open:** The general compact-hole extension argument, hypersurface normal
+**Open:** Hypersurface normal
 forms, Levi invariance under nonlinear coordinate changes, the disc
 Dirichlet and submean criteria, smoothing, Radó's planar theorem and the
 rotated-box proof steps remain incomplete. The smooth-boundary Levi–Hartogs
@@ -87,9 +93,6 @@ equivalence and the implication from a Hartogs exhaustion to holomorphic
 convexity remain open. The ledger also retains problematic assertions, including missing
 nontriviality and dimension hypotheses in Exercises 2.1.5, 2.3.24, 2.5.3
 and 2.5.11, separately from their counterexamples.
-
-Only text and source renders were reviewed. **Lean was not run; all
-Chapter02 proofs are unverified.**
 
 ## Chapter03
 
@@ -120,9 +123,6 @@ condition in 3.2.9(a), and global versus germ nonconstancy in 3.4.4.
 For 3.4.8 the proposed converse fails: the circle tests miss non-CR
 functions that are constant on each Hopf orbit.
 
-Only source, renders and coverage text were reviewed. **Lean was not run;
-all Chapter03 proofs are unverified.**
-
 ## Chapter04
 
 The 223 records account for 57 exercise headings (4, 4, 8, 23, 12 and 6
@@ -142,8 +142,8 @@ intermediate-vanishing criterion, and the two Cousin problems.
 `theorem_4_3_1` for `p050_l45` and `p135_l11_shell` for `p050_l49`.
 The latter uses `p135_l11_convex`, which also addresses Exercise 2.1.8
 on general open sets without the suggested exposed-point argument.
-These are later unverified drafts; the earlier chapter's original
-ledger and counts have been left intact.
+[Chapter02/CompactHoleReferences.lean](Chapter02/CompactHoleReferences.lean)
+exposes all three results under their earlier source names.
 
 **Open:** Arbitrary piecewise smooth boundary integration, smooth
 Hartogs–Bochner filling, extension with varying two-dimensional fibers,
@@ -155,9 +155,6 @@ obstructions remain incomplete. No proof uses these as axioms.
 The ledger flags the omitted dimension bound in 4.3.2, the empty compact
 set in 4.4.8, the overlarge section dimension in 4.5.11 and the need to
 control the continuous definer away from the hypersurface in 4.6.5.
-
-Only source, renders and coverage text were reviewed. **Lean was not run;
-all Chapter04 proofs are unverified.**
 
 ## Chapter05
 
@@ -184,7 +181,6 @@ requires continuity of the supplied densities. The ball evaluation
 argument does not assume them.
 
 Source pages, drafts and records were reviewed as text and images only.
-**Lean was not run; the Chapter05 proofs remain unverified.**
 
 ## Chapter06
 
@@ -218,8 +214,6 @@ singular-locus analyticity and dimension bounds, component factors,
 local parametrization, Puiseux branches and extension of singular germs.
 The relative topology and principal-ideal cases do not supply these results.
 
-**Lean was not run. All Chapter06 proof scripts remain unverified.**
-
 ## AppendixA
 
 Page 203 has no exercises. The drafts relate positive and zero-based
@@ -227,8 +221,6 @@ indices, identify the fiber of a bijection with the singleton of its
 inverse value, and express compact support using closure in the domain.
 The other records reuse standard facts and definitions. Purely typographic
 conventions are noted in the exclusions. No new gaps were identified.
-
-**Lean was not run. The AppendixA drafts remain unverified.**
 
 ## AppendixB
 
@@ -256,8 +248,6 @@ Five other records flag the constant-function case in B.18, ambiguous
 pole order, empty principal part, and two vanishing-weight exceptions;
 the corrections and counterexamples have their own drafts.
 
-**Lean was not run. All AppendixB drafts remain unverified.**
-
 ## AppendixC
 
 Pages 216–224 cover C.1–C.6 and their surrounding claims. There are no
@@ -279,8 +269,6 @@ the intrinsic de Rham complex and the singular cohomology comparison.
 Separate records distinguish the printed domain, orientation, dimension
 and integration-variable conventions from the corrections or obstructions.
 
-**Lean was not run. All AppendixC drafts remain unverified.**
-
 ## AppendixD
 
 Pages 225–228 cover D.1–D.6 and the intervening claims, with no exercise
@@ -293,8 +281,6 @@ of the UFD property. The Hilbert proof allows zero divisors.
 **Open:** The unrestricted holomorphic ring example on page 226 conflicts
 with D.2 on the empty open set. Separate drafts give the counterexample
 and prove that nonemptiness is exactly what is needed for `1 ≠ 0`.
-
-**Lean was not run. All AppendixD drafts remain unverified.**
 
 ## AppendixE
 
@@ -320,16 +306,9 @@ index and notation, not another unit. The 2,026 ledger records include
 corrections and counterexamples. Exercise headings count once across
 parts (66 + 122 + 42 + 57 + 18 + 66). Neither count measures proved results.
 
-Earlier open records retain their original status. The later Chapter04
-drafts for `p050_l45`, `p050_l49` and Exercise 2.1.8 are listed above.
 Appendix E supplies exposed points for nonempty compact convex sets, not
 the suggested successive extension argument. Its partition theorem
 does not show that the patched defining function in `p055_l08` has a
 nonvanishing oriented normal. Compact-hole filling alone does not give
 the one-sided CR extension and collar gluing needed in `corollary_3_4_2`.
 Likewise, ambient partitions do not settle the manifold steps of C.6.
-
-**Lean was not run. All drafts, including AppendixE, remain unverified.**
-
-**Next book (not started here):** Lebl, *Guide to Cultivating Complex
-Analysis*, introduction on PDF page 6, Chapter01 on PDF page 8.

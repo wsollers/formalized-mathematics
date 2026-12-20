@@ -46,14 +46,14 @@ private lemma parameterMoment (d : ∀ i < n, Continuous (c i)) (h : 0 < r)
   obtain ⟨A,B⟩ := joint d
   have j : ∀ᶠ x in 𝓝 t, ∀ z ∈ sphere p r, P x z ≠ 0 :=
     (isCompact_sphere p r).eventually_forall_of_forall_eventually fun z hz =>
-      A.continuousAt.eventually (isOpen_ne.mem_nhds (e z hz))
+      (A.continuousAt (x := (t,z))).eventually (isOpen_ne.mem_nhds (show P t z ≠ (0:ℂ) from e z hz))
   have L (x z) (u : P x z ≠ 0) :
       ContinuousAt (fun y : ℝ × ℂ => G y.1 y.2) (x,z) :=
     (continuous_snd.pow k).continuousAt.mul (B.continuousAt.div A.continuousAt u)
   have W : ∀ᶠ x in 𝓝 t, ContinuousOn (G x) (sphere p r) := by
     filter_upwards [j] with x hx
     intro z hz
-    exact ((L x z (hx z hz)).comp z
+    exact ((L x z (hx z hz)).comp (x := z) (f := fun y => (x,y))
       (continuousAt_const.prodMk continuousAt_id)).continuousWithinAt
   have U : TendstoUniformlyOn G (G t) (𝓝 t) (sphere p r) := by
     rw [Metric.tendstoUniformlyOn_iff]
@@ -61,7 +61,7 @@ private lemma parameterMoment (d : ∀ i < n, Continuous (c i)) (h : 0 < r)
     apply (isCompact_sphere p r).eventually_forall_of_forall_eventually
     intro z hz
     have R : ContinuousAt (fun y : ℝ × ℂ => G t y.2) (t,z) :=
-      (L t z (e z hz)).comp _ (continuousAt_const.prodMk continuous_snd.continuousAt)
+      (L t z (e z hz)).comp (x := (t,z)) (f := fun y : ℝ × ℂ => (t,y.2)) (continuousAt_const.prodMk continuous_snd.continuousAt)
     exact (R.dist (L t z (e z hz))).eventually (gt_mem_nhds (by simpa using hε))
   exact tendsto_const_nhds.mul (U.tendsto_circleIntegral_of_continuousOn h.le W)
 
@@ -95,7 +95,13 @@ theorem exercise_5_4_6_a (d : ∀ i < n, ContinuousOn (c i) (Icc a b)) (k : ℕ)
   rw [roundAlong,l] at K
   change (∑ z ∈ support (family n c t) univ, (multiplicity (family n c t) z:ℂ)*z^k) = _
   rw [← E t ht]
-  simpa only [P,support,j,momentOn] using K.symm
+  unfold P at j
+  have E' : support (family n C t) univ = support (family n C t) (ball 0 R) := by
+    unfold support
+    generalize (univ \ Good (family n C t)) = S at j ⊢
+    subst S
+    rfl
+  rw [E']; exact K.symm
 abbrev ContinuousPowerSums := @exercise_5_4_6_a
 
 theorem exercise_5_4_6_b (d : ∀ i < n, ContinuousOn (c i) (Icc a b))

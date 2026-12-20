@@ -192,7 +192,8 @@ theorem p069_l08 : Lim (ratio reciprocal) 1 ∧ Lim (ratio (fun _ => 1)) 1 ∧
     Lim (ratio swing) 1 ∧ Lim (ratio idx) 1 := by
   have s (i : ℕ) : idx (i+1) = idx i+1 := by simp [idx]
   refine ⟨exercise_2_1_5.congr' (Eventually.of_forall fun i => ?_),
-    by simpa [ratio] using example_2_1_3,by simpa [ratio] using example_2_1_3,
+    example_2_1_3.congr' (Eventually.of_forall fun i => by simp [ratio]),
+    example_2_1_3.congr' (Eventually.of_forall fun i => by simp [ratio,swingAbs]),
     exercise_2_1_10.2.2.congr' (Eventually.of_forall fun i => ?_)⟩
   · rw [ratio,reciprocal,reciprocal,s,abs_of_pos (by have := idxPos i; positivity),
       abs_of_pos (one_div_pos.mpr (idxPos i))]
@@ -254,7 +255,7 @@ theorem p070_l42 (ε : ℝ) (h : 0 < ε) :
 abbrev ExponentialBeatsLinear := p070_l42
 
 abbrev exercise_2_2_1 := @corollary_2_2_4
-abbrev CompareWithConstants := exercise_2_2_1
+abbrev CompareWithConstants := @exercise_2_2_1
 theorem exercise_2_2_2 (u : Lim x a) (v : Lim y b) : Lim (fun i => x i-y i) (a-b) :=
   (proposition_2_2_5 u v).2.1
 abbrev DifferenceLimit := @exercise_2_2_2
@@ -282,7 +283,7 @@ abbrev BothDenominatorsVanish := exercise_2_2_6
 
 theorem exercise_2_2_7 : ∃ x : Sequence, conv (fun i => x i^2) ∧ ¬conv x := by
   refine ⟨swing,⟨1,example_2_1_3.congr' (Eventually.of_forall fun i => ?_)⟩,example_2_1_5⟩
-  rw [← sq_abs,swingAbs,one_pow]
+  dsimp only; rw [← sq_abs,swingAbs,one_pow]
 abbrev SquaresMaskSigns := exercise_2_2_7
 
 theorem exercise_2_2_8 : Lim (fun i => idx i ^ 2 / 2^(i+1)) 0 := by
@@ -349,7 +350,7 @@ theorem exercise_2_2_15 : Lim (fun i => (idx i^2+1) ^ reciprocal i) 1 := by
 abbrev QuadraticRootLimit := exercise_2_2_15
 
 theorem p072_l12 (c : ℝ) : Lim (facTerm c) 0 :=
-  (tendsto_pow_div_factorial_atTop c).comp (tendsto_add_atTop_nat 1)
+  (FloorSemiring.tendsto_pow_div_factorial_atTop c).comp (tendsto_add_atTop_nat 1)
 abbrev FactorialDominatesFixedBase := p072_l12
 
 theorem exercise_2_2_16 : ¬bounded (fun i => fac i ^ reciprocal i) := by

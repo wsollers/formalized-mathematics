@@ -58,7 +58,7 @@ theorem p009_l28 (hf : DiffContOnCl ℂ f UnitDisc) (hz : z ∈ UnitDisc) :
     ← intervalIntegral.integral_const_mul]
   apply intervalIntegral.integral_congr
   intro t _
-  rw [deriv_circleMap, (p009_l26.2 t).1, smul_eq_mul]
+  dsimp only; rw [deriv_circleMap, (p009_l26.2 t).1, smul_eq_mul]
   rw [mul_inv_rev]
   calc
     _ = (I⁻¹ * I) * ((2 * π : ℂ)⁻¹ *
@@ -83,7 +83,7 @@ theorem p009_l56 (hu : p006_l08 U) (hb : Bornology.IsBounded U) (hf : DiffContOn
   · intro b h
     have hc := (hf.continuousOn.norm w (frontier_subset_closure hw)).mono
       (subset_closure (s := U))
-    exact ContinuousWithinAt.closure_le (g := fun _ => b) (frontier_subset_closure hw)
+    exact ContinuousWithinAt.closure_le (f := fun z => ‖f z‖) (g := fun _ => b) (frontier_subset_closure hw)
       hc continuousWithinAt_const (fun z hz => h ⟨z, hz, rfl⟩)
 abbrev BoundaryAttainsSupremum := @p009_l56
 
@@ -100,7 +100,7 @@ theorem p010_l04 (hu : IsOpen U) :
   · rintro ⟨h, hΔ⟩ z hz
     refine ⟨h.contDiffAt (hu.mem_nhds hz), ?_⟩
     rw [laplacian_eq_iteratedFDeriv_complexPlane]
-    exact (hu.mem_nhds hz : ∀ᶠ w in 𝓝 z, w ∈ U).mono hΔ
+    exact (eventually_mem_set.mpr (hu.mem_nhds hz)).mono hΔ
 abbrev PlanarHarmonicity := @p010_l04
 
 theorem p010_l16 (hu : IsOpen U) (hf : DifferentiableOn ℂ f U) :
@@ -121,7 +121,7 @@ theorem p010_l18 (hu : IsOpen U) (h : HarmonicOnNhd u U) (ha : a ∈ U) :
   obtain ⟨r, hr, hs⟩ := Metric.isOpen_iff.mp hu a ha
   obtain ⟨F, hF, he⟩ := (h.mono hs).exists_analyticOnNhd_ball_re_eq
   refine ⟨r, hr, hs, F, fun z => I * F z, hF.differentiableOn,
-    differentiableOn_const.mul hF.differentiableOn, fun z hz => ⟨he hz, ?_⟩⟩
+    (differentiableOn_const I).mul hF.differentiableOn, fun z hz => ⟨he hz, ?_⟩⟩
   rw [I_mul_im]
   exact he hz
 abbrev LocalHarmonicConjugates := @p010_l18
@@ -137,7 +137,7 @@ private theorem harmonicMax (hu : p006_l08 U) (h : HarmonicOnNhd u U) (ha : a �
     exact hm z (hs hz)
   have hconst := Complex.norm_eqOn_of_isPreconnected_of_isMaxOn
     (convex_ball a r).isPreconnected isOpen_ball hd.cexp ha' hmax
-  have han : AnalyticOnNhd ℝ u U := fun z hz => (h z hz).analyticAt
+  have han : AnalyticOnNhd ℝ u U := fun z hz => HarmonicAt.analyticAt (h z hz)
   apply han.eqOn_of_preconnected_of_eventuallyEq analyticOnNhd_const hu.2.isPreconnected ha
   filter_upwards [ball_mem_nhds a hr] with z hz
   have he : ‖Complex.exp (F z)‖ = ‖Complex.exp (F a)‖ := hconst hz
@@ -175,8 +175,8 @@ private theorem quadraticSecond (a b c d : ℝ) :
 
 -- Contract the second real partials in the two coordinate directions per complex axis.
 def realTrace (u : (ι → ℂ) → ℝ) (x : ι → ℂ) : ℝ :=
-  ∑ k : ι, (deriv (deriv (fun t : ℝ => u (x + t • Pi.single k (1 : ℂ)))) 0 +
-    deriv (deriv (fun t : ℝ => u (x + t • Pi.single k I))) 0)
+  ∑ k : ι, (deriv (deriv (fun t : ℝ => u (x + t • (Pi.single k (1 : ℂ) : ι → ℂ)))) 0 +
+    deriv (deriv (fun t : ℝ => u (x + t • (Pi.single k I : ι → ℂ)))) 0)
 
 theorem p010_l20 (i j : ι) (hij : i ≠ j) :
     ∃ u : (ι → ℂ) → ℝ, ContDiff ℝ 2 u ∧ (∀ x, realTrace u x = 0) ∧
@@ -184,21 +184,21 @@ theorem p010_l20 (i j : ι) (hij : i ≠ j) :
         DifferentiableOn ℂ F V ∧ ∀ x ∈ V, (F x).re = u x := by
   let u := fun x : ι → ℂ => (x i).re ^ 2 - (x j).re ^ 2
   have c (k : ι) : ContDiff ℝ 2 (fun x : ι → ℂ => (x k).re) :=
-    reCLM.contDiff.comp (contDiff_apply k)
+    reCLM.contDiff.comp (contDiff_apply ℝ ℂ k)
   refine ⟨u, ((c i).pow 2).sub ((c j).pow 2), ?_, ?_⟩
   · intro x
     have e (v : ι → ℂ) :
         deriv (deriv (fun t : ℝ => u (x + t • v))) 0 = 2 * (v i).re ^ 2 - 2 * (v j).re ^ 2 := by
       simpa only [u, Pi.add_apply, Pi.smul_apply, add_re, smul_re, smul_eq_mul] using
         quadraticSecond (x i).re (v i).re (x j).re (v j).re
-    have a (k l : ι) : 2 * ((Pi.single k (1 : ℂ)) l).re ^ 2 = if k = l then 2 else 0 := by
+    have a (k l : ι) : 2 * (((Pi.single k (1 : ℂ) : ι → ℂ)) l).re ^ 2 = if k = l then 2 else 0 := by
       by_cases h : k = l
       · subst l; simp
-      · simp [Pi.single_apply, h, h.symm]
-    have b (k l : ι) : ((Pi.single k I) l).re = 0 := by
+      · simp [Pi.single_apply, h, Ne.symm h]
+    have b (k l : ι) : (((Pi.single k I : ι → ℂ)) l).re = 0 := by
       by_cases h : k = l
       · subst l; simp
-      · simp [Pi.single_apply, h, h.symm]
+      · simp [Pi.single_apply, h, Ne.symm h]
     simp only [realTrace, e, a, b]
     simp [Finset.sum_sub_distrib]
   · rintro ⟨V, F, ho, hv, hd, he⟩

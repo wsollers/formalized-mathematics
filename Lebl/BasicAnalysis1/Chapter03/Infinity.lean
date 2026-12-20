@@ -99,7 +99,7 @@ theorem example_3_5_4 :
   linarith
 abbrev SineTailOscillation := example_3_5_4
 theorem p146_l03 : Tendsto (fun n : ℕ => sin (π*n)) atTop (𝓝 0) :=
-  tendsto_const_nhds.congr' (Eventually.of_forall fun n => by rw [mul_comm,sin_nat_mul_pi])
+  tendsto_const_nhds.congr' (Eventually.of_forall fun n => by dsimp only; rw [mul_comm,sin_nat_mul_pi])
 abbrev IntegerSineTrace := p146_l03
 
 theorem seqApproach {a : EndPoint} {l : Filter ℝ} :
@@ -182,7 +182,8 @@ theorem proposition_3_5_8 {a b d : EndPoint} (_ : active A a) (_ : active B b)
     by_cases e : f x = y
     · subst y
       rw [eq _ r rfl] at hU
-      exact mem_of_mem_nhds hU
+      change g (f x) ∈ U
+      exact mem_of_mem_nhds (show U ∈ 𝓝 (g (f x)) from hU)
     exact hx ⟨r,e⟩
 abbrev ComposeExtendedLimits := @proposition_3_5_8
 abbrev p147_l45 := exercise_3_1_14
@@ -195,14 +196,14 @@ theorem example_3_5_9 : Tendsto (fun x : ℝ => -(x^2)+x) atTop atBot ∧
   exact ⟨t,tendsto_exp_atBot,tendsto_exp_atBot.comp t⟩
 abbrev QuadraticExponentialDecay := example_3_5_9
 abbrev exercise_3_5_1 := @proposition_3_5_2
-abbrev ProveUniquenessAtInfinity := exercise_3_5_1
+abbrev ProveUniquenessAtInfinity := @exercise_3_5_1
 theorem exercise_3_5_2 : SideLimit .right (Ioc 0 1) (f ∘ invFun) 0 L ↔
     Tendsto f (TailTop (Ici 1)) (𝓝 L) := by
   have m : Cluster (Ioc 0 1 ∩ Ioi 0) 0 := clusterMono (A := Ioo 0 1)
     (fun _ h => ⟨⟨h.1,h.2.le⟩,h.1⟩) (p113_l20.mpr ⟨le_rfl,zero_le_one⟩)
   have k : active (Ici 1) .plus := (definition_3_5_1 _).1.mpr fun b =>
-    ⟨max 1 b,le_max_left ..,le_max_right ..⟩
-  change (Cluster (Ioc 0 1 ∩ Ioi 0) 0 ∧ Limit _ _ _ _) ↔ _
+    ⟨max 1 b,mem_Ici.mpr (le_max_left ..),le_max_right ..⟩
+  change (Cluster (Ioc 0 1 ∩ Ioi 0) 0 ∧ Limit (Ioc 0 1 ∩ Ioi 0) (f ∘ invFun) 0 L) ↔ _
   rw [and_iff_right m,definition_3_1_3 m,p145_l14 k]
   constructor
   · intro h ε e
@@ -215,7 +216,7 @@ theorem exercise_3_5_2 : SideLimit .right (Ioc 0 1) (f ∘ invFun) 0 L ↔
       linarith)
     simpa [invFun,Function.comp_def,one_div] using v (x := 1/x)
       ⟨⟨⟨a,(div_le_iff₀ p).mpr (by simpa using (show 1 ≤ x from r))⟩,a⟩,a.ne'⟩
-      (by simpa [abs_of_pos a] using w)
+      (by simpa [abs_of_pos a,abs_of_pos p] using w)
   · intro h ε e
     obtain ⟨M,v⟩ := h ε e
     let B := max 1 M
@@ -227,7 +228,7 @@ theorem exercise_3_5_2 : SideLimit .right (Ioc 0 1) (f ∘ invFun) 0 L ↔
     exact v _ ((le_max_right ..).trans t) ((le_max_left ..).trans t)
 abbrev ReciprocalTailTransfer := @exercise_3_5_2
 abbrev exercise_3_5_3 := @proposition_3_5_8
-abbrev ProveExtendedComposition := exercise_3_5_3
+abbrev ProveExtendedComposition := @exercise_3_5_3
 theorem exercise_3_5_4 (h : Tendsto f atTop atTop) : ¬∃ L, Tendsto f atTop (𝓝 L) := by
   rintro ⟨L,t⟩
   obtain ⟨x,l,r⟩ := ((h.eventually (eventually_gt_atTop (L+1))).and

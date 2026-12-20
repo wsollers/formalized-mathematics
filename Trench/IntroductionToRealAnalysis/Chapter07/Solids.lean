@@ -40,15 +40,17 @@ theorem exercise_7_1_16 (c : IsCompact s) (d : ContinuousOn f s) : Small (graphO
   have cb : IsCompact B := by
     have e : B = (axes ι (Fin 1)) '' graphOn s f := by
       ext z
-      rw [MeasurableEquiv.mem_image]
+      rw [← MeasurableEquiv.preimage_symm]
       exact Iff.rfl
     rw [e]
     exact k.image (Homeomorph.sumPiEquivProdPi ι (Fin 1) (fun _ => ℝ)).continuous
   have z : volume B = 0 := by
     rw [Measure.volume_eq_prod]
     apply Measure.measure_prod_null_of_ae_null cb.measurableSet
-    exact Eventually.of_forall fun x => measure_mono_null (fun _ hy => hy.2)
-      (Measure.pi_hyperplane (fun _ => volume) 0 (f x))
+    refine Eventually.of_forall fun x => ?_
+    change volume {v : Line | x ∈ s ∧ v 0 = f x} = 0
+    apply measure_mono_null (show {v : Line | x ∈ s ∧ v 0 = f x} ⊆ {v | v 0 = f x} from fun _ hy => hy.2)
+    exact Measure.pi_hyperplane (fun _ : Fin 1 => (volume : Measure ℝ)) 0 (f x)
   have p : MeasurePreserving (axes ι (Fin 1)) := volume_measurePreserving_sumPiEquivProdPi _
   rw [← p.map_eq,MeasurableEquiv.map_apply] at z
   exact z
@@ -91,8 +93,8 @@ lemma columnData (c : IsCompact s) (j : Jordan s) (u : ContinuousOn l s) (v : Co
   have bz := frontier_subset_iff_isClosed.mpr closed hz
   have e : s ∈ 𝓝 (base z) := mem_interior_iff_mem_nhds.mp (by
     rw [← self_sdiff_frontier]; exact ⟨bz.1,good⟩)
-  have d := (u.continuousAt e).comp z k.continuousAt
-  have f := (v.continuousAt e).comp z k.continuousAt
+  have d := (u.continuousAt e).comp (x := z) k.continuousAt
+  have f := (v.continuousAt e).comp (x := z) k.continuousAt
   have l₁ : l (base z) < height z := bz.2.1.lt_of_ne (fun h => lo ⟨bz.1,h.symm⟩)
   have h₁ : height z < h (base z) := bz.2.2.lt_of_ne (fun h => hi ⟨bz.1,h⟩)
   apply hz.2

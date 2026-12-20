@@ -51,16 +51,16 @@ lemma tilesInside (c : IsCompact (closure s)) (o : IsOpen u) (m : closure s ⊆ 
   obtain ⟨δ,d,b⟩ := c.exists_thickening_subset_open o m
   obtain ⟨r,p,l⟩ := exists_between (lt_min d h)
   let ix := fun x : X ι => fun j => ⌊x j/r⌋
-  obtain ⟨a,ha⟩ := c.bddBelow
-  obtain ⟨z,hz⟩ := c.bddAbove
+  choose a ha using fun j : ι => (c.image (continuous_apply j)).bddBelow
+  choose z hz using fun j : ι => (c.image (continuous_apply j)).bddAbove
   let J := fun j => Icc (ix a j) (ix z j)
   haveI : ∀ j, Fintype ↥(J j) := fun j => (Set.finite_Icc _ _).fintype
   have fin : (ix '' s).Finite := by
     apply (Set.finite_range (fun v : ∀ j, ↥(J j) => fun j => (v j).val)).subset
     rintro _ ⟨x,hx,rfl⟩
     exact ⟨fun j => ⟨ix x j,Int.floor_mono (div_le_div_of_nonneg_right
-      (ha (subset_closure hx) j) p.le),Int.floor_mono (div_le_div_of_nonneg_right
-      (hz (subset_closure hx) j) p.le)⟩,rfl⟩
+      (ha j ⟨x,subset_closure hx,rfl⟩) p.le),Int.floor_mono (div_le_div_of_nonneg_right
+      (hz j ⟨x,subset_closure hx,rfl⟩) p.le)⟩,rfl⟩
   have mem (x : X ι) : x ∈ tile r (ix x) :=
     ⟨fun j => (le_div_iff₀ p).mp (Int.floor_le _),
       fun j => ((div_lt_iff₀ p).mp (Int.lt_floor_add_one _)).le⟩
@@ -93,6 +93,7 @@ theorem lemma_7_3_12 (j : Jordan s) (h : 0 < ρ) {ε : ℝ≥0∞} (e : 0 < ε) 
     isOpen_interior (by rwa [c.isClosed.closure_eq]) h
   refine ⟨r,F,p,l,fun i hi => (a i hi).2.trans interior_subset,?_,?_⟩
   · intro i _ t _ ne
+    change Disjoint (interior (tile r i)) (interior (tile r t))
     rw [disjoint_iff_inter_eq_empty]
     by_contra g
     exact (isOpen_interior.inter isOpen_interior).measure_ne_zero volume

@@ -62,7 +62,7 @@ theorem p080_l20 (h : bounded x) :
     eHigh x = (high x : EReal) ∧ eLow x = (low x : EReal) := by
   obtain ⟨⟨φ,m,u⟩,⟨ψ,n,v⟩⟩ := theorem_2_3_4 h
   have up : (high x : EReal) ≤ eHigh x :=
-    (EReal.tendsto_coe.mpr u).limsup_eq.symm.trans_le m.tendsto_atTop.limsup_comp_le_limsup
+    (EReal.tendsto_coe.mpr u).limsup_eq.symm.trans_le (m.tendsto_atTop.limsup_comp_le_limsup (u := liftSeq x))
   have dn : eLow x ≤ (low x : EReal) :=
     n.tendsto_atTop.liminf_le_liminf_comp.trans_eq (EReal.tendsto_coe.mpr v).liminf_eq
   refine ⟨le_antisymm ?_ up,le_antisymm dn ?_⟩
@@ -137,7 +137,7 @@ theorem exercise_2_3_13_b : ∃ x : Sequence, eLow x = ⊥ ∧ eHigh x = ⊤ := 
   · exact oddsStrict.tendsto_atTop.liminf_le_liminf_comp.trans_eq
       (EReal.tendsto_coe_nhds_bot_iff.mpr t).liminf_eq
   · exact (EReal.tendsto_coe_nhds_top_iff.mpr s).limsup_eq.symm.trans_le
-      evensStrict.tendsto_atTop.limsup_comp_le_limsup
+      (evensStrict.tendsto_atTop.limsup_comp_le_limsup (u := liftSeq x))
 abbrev SignedIndices := exercise_2_3_13_b
 
 theorem example_2_3_14 :
@@ -148,7 +148,7 @@ theorem example_2_3_14 :
   have t : Tendsto (u ∘ evens) atTop atTop := (idxTop.comp evensStrict.tendsto_atTop).congr'
     (Eventually.of_forall fun i => by simp [u,evens])
   have g : eHigh u = ⊤ := top_unique ((EReal.tendsto_coe_nhds_top_iff.mpr t).limsup_eq.symm.trans_le
-    evensStrict.tendsto_atTop.limsup_comp_le_limsup)
+    (evensStrict.tendsto_atTop.limsup_comp_le_limsup (u := liftSeq u)))
   have b (n : ℕ) : eLower u n = 0 := by
     apply le_antisymm
     · exact iInf₂_le_of_le (odds n) (by unfold odds; omega) (by simp [liftSeq,u,odds])

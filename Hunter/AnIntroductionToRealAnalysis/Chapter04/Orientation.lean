@@ -48,7 +48,7 @@ theorem p057_l12 {x : ℝ} (hx : x ≠ 0) :
   have hc : ContinuousAt (fun t => 1 / 2 - Real.cos (1 / t) + 2 * t * Real.sin (1 / t)) x := by
     have hi : ContinuousAt (fun t : ℝ => 1 / t) x :=
       continuousAt_const.div continuousAt_id hx
-    exact (continuousAt_const.sub hi.cos).add ((continuousAt_const.mul continuousAt_id).mul hi.sin)
+    exact (continuousAt_const.sub (Real.continuous_cos.continuousAt.comp hi)).add ((continuousAt_const.mul continuousAt_id).mul (Real.continuous_sin.continuousAt.comp hi))
   exact ⟨h x hx, hc.congr_of_eventuallyEq ((eventually_ne_nhds hx).mono fun y hy => (h y hy).deriv)⟩
 
 abbrev TiltedDerivativeOffOrigin := @p057_l12

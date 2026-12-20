@@ -12,7 +12,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {U X Y Z : Set E}
 
 def definition_6_7_1 (X : Set E) (p : E) :=
   EquationsAt p X ∧ ∃ Y Z, EquationsAt p Y ∧ EquationsAt p Z ∧
-    X =ᶠ[𝓝 p] Y ∪ Z ∧ ¬ (∀ᶠ x in 𝓝 p, x ∈ Y → x ∈ Z) ∧ ¬ (∀ᶠ x in 𝓝 p, x ∈ Z → x ∈ Y)
+    X =ᶠ[𝓝 p] (Y ∪ Z : Set E) ∧ ¬ (∀ᶠ x in 𝓝 p, x ∈ Y → x ∈ Z) ∧ ¬ (∀ᶠ x in 𝓝 p, x ∈ Z → x ∈ Y)
 abbrev ReducibleGerm := @definition_6_7_1
 
 def p193_l15 (U X : Set E) := Subvariety U X ∧ ∃ Y Z,
@@ -28,7 +28,7 @@ abbrev IrreducibleComponentGerm := @p194_l17
 
 lemma equation_germ {f : E → ℂ} (d : ∀ᶠ z in 𝓝 p, DifferentiableAt ℂ f z) :
     EquationsAt p {x | f x = 0} := by
-  obtain ⟨V,s,o,m⟩ := mem_nhds_iff.mp d
+  obtain ⟨V,s,o,m⟩ := _root_.mem_nhds_iff.mp d
   refine ⟨V,{f},o,m,?_,by simp⟩
   rintro _ rfl
   exact fun _ h => (s h).differentiableWithinAt
@@ -48,7 +48,7 @@ lemma meet_equations (a : EquationsAt p X) (b : EquationsAt p Y) :
 
 theorem exercise_6_7_1_forward (a : EquationsAt p X) (m : p ∈ X)
     (h : ¬ definition_6_7_1 X p) : (VanishingIdeal p X).IsPrime := by
-  refine Ideal.isPrime_iff.mpr ⟨Ideal.ne_top_iff_one.mpr ?_,?_⟩
+  refine Ideal.isPrime_iff.mpr ⟨(Ideal.ne_top_iff_one _).mpr ?_,?_⟩
   · intro e
     change ∀ᶠ z in 𝓝 p, z ∈ X → (1:ℂ) = 0 at e
     exact one_ne_zero (e.self_of_nhds m)
@@ -75,7 +75,7 @@ theorem exercise_6_7_1_forward (a : EquationsAt p X) (m : p ∈ X)
 abbrev IrreducibleImpliesPrime := @exercise_6_7_1_forward
 
 theorem exercise_6_7_1_finite (a : (VanishingIdeal p X).IsPrime)
-    (b : FiniteCut p Y) (c : FiniteCut p Z) (e : X =ᶠ[𝓝 p] Y ∪ Z) :
+    (b : FiniteCut p Y) (c : FiniteCut p Z) (e : X =ᶠ[𝓝 p] (Y ∪ Z : Set E)) :
     (∀ᶠ x in 𝓝 p, x ∈ Y → x ∈ Z) ∨ (∀ᶠ x in 𝓝 p, x ∈ Z → x ∈ Y) := by
   obtain ⟨k,f,d,s⟩ := b
   obtain ⟨l,g,t,r⟩ := c
@@ -194,11 +194,12 @@ theorem example_6_7_2_local : definition_6_7_1 node ![1,0] := by
       mul_ne_zero (exp_ne_zero _) (sub_ne_zero.mpr m)) (show b*v x = c*v x from k rfl))
   refine ⟨example_6_7_2_global.1.2.2 _ trivial,S 1,S (-1),eqn _,eqn _,?_,
     nc _ _ (by norm_num),nc _ _ (by norm_num)⟩
-  filter_upwards [(continuous_apply (π := fun _ : Fin 2 => ℂ) 0).continuousAt.eventually_ne
+  filter_upwards [(show ContinuousAt (fun z : Space 2 => z 0) p from (continuous_apply 0).continuousAt).eventually_ne
     (show p 0 ≠ 0 from one_ne_zero)] with z hz
   have r : v (z 0) ^ 2 = z 0 * (z 0 - 1)^2 := by
     unfold v; rw [mul_pow,sq (exp _),← exp_add,add_halves,exp_log hz]
   apply propext
+  change z ∈ node ↔ z ∈ S 1 ∪ S (-1)
   simp [node,S,← r,sq_eq_sq_iff_eq_or_eq_neg]
 abbrev NodalGermSplits := example_6_7_2_local
 
@@ -222,18 +223,18 @@ theorem example_6_7_2_regular :
     have nzpartial : ∃ i, p015_l05 i H z ≠ 0 := by
       by_cases y : z 1 = 0
       · have a : z 0 = 0 := by
-          simpa [y,sub_ne_zero.mpr x,eq_comm,x] using
-            (show z 1 ^ 2 = z 0 * (z 0 - 1)^2 from m)
+          apply (mul_eq_zero.mp (show z 0 * (z 0 - 1)^2 = 0 by rw [← (show z 1 ^ 2 = z 0 * (z 0 - 1)^2 from m),y]; simp)).resolve_right
+          exact pow_ne_zero _ (sub_ne_zero.mpr x)
         refine ⟨0,?_⟩
         rw [(p015_l36 d (mem_univ z) 0).1,show slice H z 0 =
           (fun t => z 1 ^ 2 - t * (t-1)^2) by funext t; simp [slice,H]]
-        rw [(((hasDerivAt_id' (z 0)).mul
-          (((hasDerivAt_id' (z 0)).sub_const 1).pow 2)).const_sub _).deriv]
+        erw [(((hasDerivAt_id' (z 0)).mul
+          (((hasDerivAt_id' (z 0)).sub_const 1).pow 2)).const_sub (z 1 ^ 2)).deriv]
         norm_num [a]
       refine ⟨1,?_⟩
       rw [(p015_l36 d (mem_univ z) 1).1,show slice H z 1 =
         (fun t => t ^ 2 - z 0 * (z 0 - 1)^2) by funext t; simp [slice,H]]
-      rw [(((hasDerivAt_id' (z 1)).pow 2).sub_const _).deriv]
+      erw [(((hasDerivAt_id' (z 1)).pow 2).sub_const (z 0 * (z 0 - 1)^2)).deriv]
       simp [y]
     obtain ⟨i,t⟩ := nzpartial
     exact ⟨1,from_axis_graph (graph_of_auxiliary isOpen_univ d d (mem_univ z)
@@ -286,7 +287,7 @@ private lemma propagate_patch (a : Subvariety W A) (b : Subvariety W B)
   let H := interior {x | x ∈ A → x ∈ B}
   have dense : A ⊆ closure (Reg A) := (lemma_6_5_10_nonempty a (m.mono inter_subset_left)).2.2
   obtain ⟨z,hz,tz⟩ := m
-  obtain ⟨y,t,r⟩ := mem_closure_iff.mp (dense hz) _ o tz
+  obtain ⟨y,t,r⟩ := _root_.mem_closure_iff.mp (dense hz) _ o tz
   have first : (Reg A ∩ H).Nonempty :=
     ⟨y,r,interior_maximal (fun _ v u => l ⟨u,v⟩) o t⟩
   have local_step : closure (Reg A ∩ H) ∩ Reg A ⊆ H := by

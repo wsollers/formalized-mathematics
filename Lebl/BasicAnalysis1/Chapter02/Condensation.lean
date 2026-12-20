@@ -46,7 +46,9 @@ theorem exercise_2_5_16_a :
     simp [f,p099_l48,inv_pow]
     field_simp
     <;> ring
-  simpa [Tail,definition_2_1_14,f,idx] using t
+  convert t using 1
+  funext i
+  simp [Tail,definition_2_1_14,f,idx]
 abbrev LogOverSquare := exercise_2_5_16_a
 
 abbrev logTerm (j n : ℕ) : ℝ := 1 / ((n:ℝ)*(log n)^j)
@@ -102,6 +104,7 @@ theorem exercise_2_5_16_d : seriesConv (Tail iterLogTerm 2) := by
     apply (nonnegBridge _).mp exercise_2_5_16_c
     intro i; exact div_nonneg zero_le_one (mul_nonneg (by positivity) (sq_nonneg _))
   apply Summable.of_norm_bounded_eventually (s.mul_left (4/log 2))
+  rw [Nat.cofinite_eq_atTop]
   filter_upwards [t.eventually (eventually_gt_atTop (2*|log (log 2)|)),
     eventually_ge_atTop 2] with n h hn
   have u : (0:ℝ) < n := by exact_mod_cast (show 0 < n by omega)

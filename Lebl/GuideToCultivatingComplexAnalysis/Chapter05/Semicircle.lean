@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter05
 open Set Metric Filter Complex Chapter01 Chapter02 Chapter03 Chapter04
-open Real (π)
+open scoped Real
 open scoped Topology Interval
 variable {r : ℝ}
 
@@ -68,7 +68,7 @@ theorem exercise_5_3_3 (h : 1 < r) :
   have A₂ : circleMap 0 r (2*π) = r := by simp [circleMap,exp_two_pi_mul_I]
   simp only [A₀,A₁,A₂] at j k
   simp only [show Edge (-r) r 0 = -r by simp [Edge,definition_3_1_12],
-    show Edge (-r) r 1 = r by simp [Edge,definition_3_1_12]] at x y
+    show Edge (-r) r 1 = r by simp [Edge,definition_3_1_12] ] at x y
   have z : I ∈ ball (0:ℂ) r := mem_ball_zero_iff.mpr (by simpa using h)
   have w : I ∉ circleMap 0 r '' Icc 0 (2*π) := by
     rw [(p056_l47 0 hr).2.1]
@@ -119,6 +119,7 @@ lemma splitKernel {γ : ℝ → ℂ} {a b : ℝ} (p : RegularPath γ a b)
   rw [uIcc_of_le p.lt.le]
   intro t ht
   have m := mem_image_of_mem γ ht
+  dsimp only
   rw [cauchyKernel,p134_l13 (ne_of_mem_of_not_mem m u) (ne_of_mem_of_not_mem m v),
     poleAt,poleAt,sub_neg_eq_add]
   simp only [one_div]
@@ -132,11 +133,12 @@ lemma diameterIntegral (h : 0 < r) :
   rw [mul_zero,zero_add,mul_one,show 2*r+-r = r by ring,smul_eq_mul] at a
   have e : (∫ x in -r..r, g x) = (2*r)*(∫ t in (0:ℝ)..1, g (2*r*t+-r)) := by
     rw [a,mul_inv_cancel_left₀ (by positivity : 2*r ≠ 0)]
-  change _ = ((∫ x in -r..r, g x) : ℂ)
+  unfold side Line definition_3_1_3
+  change _ = Complex.ofReal (∫ x in -r..r, g x)
   rw [e,ofReal_mul,← intervalIntegral.integral_ofReal,← intervalIntegral.integral_const_mul]
   apply intervalIntegral.integral_congr
   intro t _
-  rw [(edgeD _ _ _).deriv,cauchyKernel]
+  dsimp only; rw [(edgeD _ _ _).deriv,cauchyKernel]
   unfold g Edge definition_3_1_12
   push_cast
   ring
@@ -176,7 +178,7 @@ theorem example_5_3_6 :
     unfold τ at j
     linear_combination (I/2)*k - (I/2)*j - (π:ℂ)*I_sq
   have L : Tendsto (fun r : ℝ => side (-r) r cauchyKernel) atTop (𝓝 (π:ℂ)) := by
-    simpa using (tendsto_const_nhds (x := (π:ℂ)) |>.sub p134_l85.2).congr' E.symm
+    simpa using (tendsto_const_nhds (x := (π:ℂ)) |>.sub p134_l85.2).congr' (E.mono fun _ h => h.symm)
   apply (continuous_re.continuousAt.tendsto.comp L).congr'
   filter_upwards [eventually_gt_atTop 0] with r h
   rw [Function.comp_apply,diameterIntegral h,ofReal_re]
@@ -206,7 +208,7 @@ lemma evenTails {f : ℝ → ℝ} {L : ℝ} (c : Continuous f) (e : ∀ x, f (-x
   have J : Tendsto (fun r : ℝ => ∫ x in r..0, f x) atBot (𝓝 (L/2)) := by
     apply (H.comp tendsto_neg_atBot_atTop).congr'
     filter_upwards with r
-    simpa only [neg_neg] using (half (-r)).symm
+    simpa only [Function.comp_apply,neg_neg] using! (half (-r)).symm
   have T := (J.comp (tendsto_fst (g := atTop))).add (H.comp (tendsto_snd (f := atBot)))
   rw [add_halves] at T
   exact T.congr' (Eventually.of_forall fun q =>

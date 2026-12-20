@@ -24,25 +24,26 @@ theorem exercise_9_1_6_a :
     · have : 0 < y^2+1 := by positivity
       norm_num; field_simp; ring
     intro t
-    convert (hasDerivAt_const t (-y^3)).div ((((hasDerivAt_id' t).pow 2).add_const (y^2)).const_mul 2)
+    convert! (hasDerivAt_const t (-y^3)).div ((((hasDerivAt_id' t).pow 2).add_const (y^2)).const_mul 2)
       (mul_ne_zero two_ne_zero (p t).ne') using 1
-    unfold spike; field_simp [(p t).ne']; ring
+    unfold spike; simp only [Pi.pow_apply]; field_simp [(p t).ne']; ring
   refine ⟨h,?_,Continuous.div (by fun_prop) (by fun_prop) fun _ => by positivity⟩
   rw [show SliceIntegral 0 1 spike = fun y => y/(2*(y^2+1)) from funext fun y => (h y).2]
   intro y
   have : 0 < y^2+1 := by positivity
-  convert (hasDerivAt_id' y).div ((((hasDerivAt_id' y).pow 2).add_const 1).const_mul 2)
-    (by positivity) using 1
+  convert! (hasDerivAt_id' y).div ((((hasDerivAt_id' y).pow 2).add_const 1).const_mul 2)
+    (show 2*(y^2+1) ≠ 0 by positivity) using 1
+  simp only [Pi.pow_apply]
   field_simp; ring
 abbrev RationalSpikeIntegral := exercise_9_1_6_a -- 69:3-30 Evaluate every section by a rational primitive and differentiate its smooth integral.
 
 theorem exercise_9_1_6_b (x y : ℝ) : HasDerivAt (spike x) (spikeD x y) y := by
   by_cases hx : x = 0
-  · subst x; simpa [spike,spikeD] using hasDerivAt_const y (0:ℝ)
+  · subst x; unfold spike; simpa [spikeD] using hasDerivAt_const y (0:ℝ)
   have p : 0 < x^2+y^2 := by positivity
-  convert (((hasDerivAt_id' y).pow 3).const_mul x).div
+  convert! (((hasDerivAt_id' y).pow 3).const_mul x).div
     ((((hasDerivAt_id' y).pow 2).const_add (x^2)).pow 2) (pow_ne_zero _ p.ne') using 1
-  unfold spikeD; field_simp; ring
+  unfold spikeD; simp only [Pi.pow_apply]; field_simp; ring
 abbrev RationalSpikePartial := exercise_9_1_6_b -- 69:31-32 The zero section and the quotient rule give a partial even at the singularity.
 
 theorem exercise_9_1_6_c :
@@ -52,7 +53,7 @@ theorem exercise_9_1_6_c :
   · intro y
     apply lemma_5_2_7 zero_le_one
     by_cases h : y = 0
-    · simp [h,spikeD]
+    · simp [h,spikeD,continuousOn_const]
     exact (Continuous.div (by fun_prop) (by fun_prop)
       (fun x => pow_ne_zero 3 (show x^2+y^2 ≠ 0 by positivity))).continuousOn
   · rw [(exercise_9_1_6_a.2.1 0).deriv]
@@ -84,8 +85,8 @@ theorem exercise_9_1_7_a : Continuous (Function.uncurry wave) ∧
     simp only [Function.uncurry,wave,zero_mul,Real.dist_eq,sub_zero,abs_mul]
     exact (mul_le_of_le_one_right (abs_nonneg _) (abs_sin_le_one _)).trans_lt
       (by simpa [Real.dist_eq] using (le_max_left (dist z.1 0) (dist z.2 y)).trans_lt hz)
-  exact continuousAt_fst.mul (continuousAt_snd.div
-    ((continuousAt_fst.pow 2).add (continuousAt_snd.pow 2)) (by dsimp; positivity)).sin
+  unfold Function.uncurry wave
+  fun_prop (disch := dsimp <;> positivity)
 abbrev ContinuousOscillatoryKernel := exercise_9_1_7_a -- 69:46-62 The first coordinate bounds the oscillatory kernel near its singular point.
 
 private theorem axisValue (x : ℝ) : waveD x 0 = x⁻¹ := by
@@ -98,14 +99,14 @@ theorem exercise_9_1_7_b : (∀ x y, HasDerivAt (wave x) (waveD x y) y) ∧
   constructor
   · intro x y
     by_cases h : x = 0
-    · subst x; simpa [wave,waveD] using hasDerivAt_const y (0:ℝ)
+    · subst x; unfold wave; simpa [waveD] using hasDerivAt_const y (0:ℝ)
     have p : 0 < x^2+y^2 := by positivity
-    convert ((hasDerivAt_id' y).div (((hasDerivAt_id' y).pow 2).const_add (x^2))
+    convert! ((hasDerivAt_id' y).div (((hasDerivAt_id' y).pow 2).const_add (x^2))
       p.ne').sin.const_mul x using 1
-    unfold waveD; ring
+    unfold waveD; simp only [Pi.div_apply,Pi.pow_apply]; ring
   · intro h
     have k : ContinuousAt (fun x : ℝ => waveD x 0) 0 :=
-      h.comp (continuousAt_id.prodMk continuousAt_const)
+      h.comp (f := fun x : ℝ => (x,0)) (continuousAt_id.prodMk continuousAt_const)
     simp only [axisValue] at k
     exact not_tendsto_nhds_of_tendsto_atTop tendsto_inv_nhdsGT_zero _
       (k.tendsto.mono_left nhdsWithin_le_nhds)
@@ -117,15 +118,15 @@ theorem exercise_9_1_7_c : ¬RI (fun x => waveD x 0) 0 1 ∧
   constructor
   · intro i
     obtain ⟨_,B,H⟩ := i.2.1
-    obtain ⟨x,hx,h1,hB⟩ := (self_mem_nhdsWithin.and
-      ((mem_nhdsWithin_of_mem_nhds (gt_mem_nhds (show (0:ℝ) < 1 by norm_num))).and
+    obtain ⟨x,hx,h1,hB⟩ := (eventually_mem_nhdsWithin.and
+      ((eventually_mem_set.mpr (mem_nhdsWithin_of_mem_nhds (gt_mem_nhds (show (0:ℝ) < 1 by norm_num)))).and
         (tendsto_inv_nhdsGT_zero.eventually (eventually_gt_atTop B)))).exists
     exact hB.not_ge (H x ⟨le_of_lt hx,le_of_lt h1⟩).2
   · apply (tendsto_neg_atBot_atTop.comp tendsto_log_nhdsGT_zero).congr'
     filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds
       (gt_mem_nhds (show (0:ℝ) < 1 by norm_num))] with h hp hi
     have e : 0 < h := hp
-    rw [continuousBridge (le_of_lt hi) (continuousOn_id.inv₀ fun t ht => (e.trans_le ht.1).ne'),
+    rw [continuousBridge (le_of_lt hi) (show ContinuousOn (fun t : ℝ => t⁻¹) (Icc h 1) from continuousOn_id.inv₀ fun t ht => (e.trans_le ht.1).ne'),
       integral_inv_of_pos e zero_lt_one]
     simp
 abbrev DivergentPartialIntegral := exercise_9_1_7_c -- 69:65-76 The reciprocal is unbounded and even the right-truncated integrals diverge to infinity.

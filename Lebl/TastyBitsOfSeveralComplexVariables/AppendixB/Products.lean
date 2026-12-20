@@ -57,7 +57,7 @@ theorem p215_l11 (m : ℕ) {a : ℂ} (h : a ≠ 0) :
     (by simp [PrimaryFactor,p215_l02,div_self h]) ?_⟩
   have t := ((((hasDerivAt_id' a).div_const a).const_sub 1).mul (d a).hasDerivAt).deriv
   change deriv (fun z => (1-z/a)*g z) a ≠ 0
-  rw [t]
+  erw [t]
   simp [div_self h,h,g,exp_ne_zero]
 abbrev SimplePrimaryZero := @p215_l11
 

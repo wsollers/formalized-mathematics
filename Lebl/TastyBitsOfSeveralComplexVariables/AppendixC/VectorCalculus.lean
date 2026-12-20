@@ -53,7 +53,11 @@ theorem p223_l16 (o : IsOpen U) (a : ContDiffOn ℝ ∞ P U) (b : ContDiffOn ℝ
   have e : flux P Q T = ((fun y => P y • Omitted (0 : Fin 3)) +
       (fun y => -Q y • Omitted (1 : Fin 3))) + (fun y => T y • Omitted (2 : Fin 3)) := by
     funext y; simp [flux,e₀,e₁,e₂]
-  rw [e,p223_l15 o (.add h₀ h₁) h₂ hx,p223_l15 o h₀ h₁ hx,
+  rw [e]
+  unfold Omitted p224_l26
+  rw [p223_l15 o (.add h₀ h₁) h₂ hx,p223_l15 o h₀ h₁ hx]
+  simp only [← show ∀ j : Fin 3, Omitted j = blade j.succAbove from fun _ => rfl]
+  rw [
     p224_l28 _ (smooth_at o a hx),p224_l28 _ (smooth_at o b.neg hx),
     p224_l28 _ (smooth_at o c hx)]
   simp [parity,pd,fderiv_neg,add_smul]

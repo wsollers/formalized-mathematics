@@ -18,17 +18,17 @@ lemma graphNull (f : ℝ → ℝ) (c : Continuous f) :
 lemma graphFrontier (f : ℝ → ℝ) (c : Continuous f) :
     volume (frontier {x : Plane | f (x 0) < x 1}) = 0 ∧
       volume (frontier {x : Plane | x 1 < f (x 0)}) = 0 := by
-  have l := c.comp (continuous_apply (X := fun _ : Fin 2 => ℝ) 0)
+  have l := c.comp (continuous_apply (A := fun _ : Fin 2 => ℝ) 0)
   constructor
   · apply measure_mono_null _ (graphNull f c)
     intro x hx
-    have w : f (x 0) ≤ x 1 := closure_minimal (fun _ p => p.le)
+    have w : f (x 0) ≤ x 1 := closure_minimal (fun (z : Plane) p => show f (z 0) ≤ z 1 from le_of_lt p)
       (isClosed_le l (continuous_apply 1)) hx.1
     exact w.eq_or_lt.elim Eq.symm fun h => False.elim
       (hx.2 (interior_maximal Subset.rfl (isOpen_lt l (continuous_apply 1)) h))
   apply measure_mono_null _ (graphNull f c)
   intro x hx
-  have w : x 1 ≤ f (x 0) := closure_minimal (fun _ p => p.le)
+  have w : x 1 ≤ f (x 0) := closure_minimal (fun (z : Plane) p => show z 1 ≤ f (z 0) from le_of_lt p)
     (isClosed_le (continuous_apply 1) l) hx.1
   exact w.eq_or_lt.elim id fun h => False.elim
     (hx.2 (interior_maximal Subset.rfl (isOpen_lt (continuous_apply 1) l) h))
@@ -72,7 +72,7 @@ theorem exercise_10_5_3_a {a b : ℝ} {f g : ℝ → ℝ} (d : a ≤ b)
     by_cases k : x 0 ∈ Ioo a b
     · have l : p (x 0) = x 0 := by simp [p,min_eq_left k.2.le,max_eq_right k.1.le]
       simp [A,B,Strip,p126_l09,k,k.1,k.2,l]
-    simp [A,B,Strip,p126_l09,mem_Ioo] at k ⊢; tauto
+    simp [A,B,Strip,p126_l09,mem_Ioo] at k ⊢; exact fun u v => (v.not_ge (k u)).elim
   rw [q]
   exact null_frontier_inter (null_frontier_inter (m.addHaar_frontier volume) (n.addHaar_frontier volume))
     (null_frontier_inter (graphFrontier _ u).1 (graphFrontier _ v).2)
@@ -143,7 +143,7 @@ theorem exercise_10_5_4_c (p : SmallIntervals r a b) (d : Ioo (0:ℝ) 1 ⊆ clos
       (measure_iUnion_le _).trans_lt (by simpa [Real.volume_Ioo] using p.2)
     have k : Icc (0:ℝ) 1 ⊆ holes a b ∪ (Icc 0 1 \ holes a b) := by
       intro x hx; by_cases m : x ∈ holes a b <;> simp [m,hx]
-    have v := (measure_mono k).trans (measure_union_le _ _)
+    have v := (measure_mono (μ := volume) k).trans (measure_union_le _ _)
     rw [h,add_zero,Real.volume_Icc,sub_zero] at v
     exact l.not_ge ((ENNReal.ofReal_le_ofReal (by norm_num : (1:ℝ)/2 ≤ 1)).trans v)
   refine ⟨z,fun j => z ?_⟩
@@ -187,13 +187,15 @@ theorem exercise_10_5_4_d (p : SmallIntervals r a b) (d : Ioo (0:ℝ) 1 ⊆ clos
     have z : IsConnected (Comb a b) := by
       refine ⟨⟨x,Or.inr hx⟩,?_⟩
       have eq : Comb a b = ⋃ i, A i ∪ B := by
-        ext y; simp [Comb,p127_l40,A,B,holes,or_iff_not_imp_left]; grind
+        rw [← iUnion_union]
+        congr 1
+        ext y; simp [Comb,p127_l40,A,B,holes,exists_and_right]
       rw [eq]
       exact isPreconnected_iUnion ⟨x,mem_iInter.mpr fun _ => Or.inr hx⟩
         (fun i => (h i).isPreconnected)
     have v : W = e.symm '' Comb a b := by
       change e ⁻¹' Comb a b = _
-      ext y; simp
+      exact (e.symm.image_eq_preimage_symm _).symm
     rw [v]; exact z.image _ e.symm.continuous.continuousOn
   have z : volume (frontier (Comb a b)) = 0 := by
     have h := nullBoundary j

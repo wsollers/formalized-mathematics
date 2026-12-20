@@ -26,7 +26,8 @@ theorem proposition_2_6_1 :
     apply absoluteBridge.mpr
     apply Summable.of_norm_bounded_eventually ((summable_nat_add_iff 1).mpr
       (hasSum_geometric_of_lt_one p.le q).summable)
-    filter_upwards [eventually_lt_of_limsup_lt l] with i hi
+    rw [Nat.cofinite_eq_atTop]
+    filter_upwards [eventually_lt_of_limsup_lt l (by isBoundedDefault)] with i hi
     rw [Real.norm_eq_abs,← rootPower]
     exact pow_le_pow_left₀ (rootsPos x i) (EReal.coe_lt_coe_iff.mp hi).le _
   · intro e c
@@ -35,7 +36,8 @@ theorem proposition_2_6_1 :
     filter_upwards [(proposition_2_5_9 c).abs.eventually
       (gt_mem_nhds (show |(0:ℝ)| < 1 by norm_num))] with i hi
     have l := Real.rpow_le_one (abs_nonneg (x i)) hi.le (one_div_pos.mpr (idxPos i)).le
-    change ↑(roots x i) ≤ (1:EReal); exact_mod_cast l
+    change ↑(roots x i) ≤ (1:EReal)
+    exact_mod_cast (show roots x i ≤ 1 from l)
 abbrev RootTest := @proposition_2_6_1
 theorem p100_l96 (h : eHigh (roots x) = ⊤) : ¬bounded (roots x) ∧ ¬bounded x := by
   have u : ¬bounded (roots x) := by
@@ -70,7 +72,7 @@ theorem p101_l50 (m : Antitone x) (p : ∀ i, 0 < x i) :
     simp only [alternating,show swing (2*k) = -1 from swingOdd k,
       show swing (2*k+1) = 1 from swingEven k]; ring
   have u : Antitone (fun k => s (2*k)) := antitone_nat_of_succ_le fun k => by
-    dsimp only; rw [e]; linarith [m (Nat.le_succ (2*k))]
+    rw [e]; linarith [m (Nat.le_succ (2*k))]
   have g (k : ℕ) : -x 0 ≤ s (2*k)-x (2*k) := by
     induction k with
     | zero => simp [s,prefixSum]
@@ -104,7 +106,8 @@ theorem p102_l05 (h : 0 < p) :
     one_div_le_one_div_of_le (Real.rpow_pos_of_pos (idxPos i) _)
       (Real.rpow_le_rpow (idxPos i).le (idxMono e) h.le)
   have t : Lim (pTerm p) 0 := by
-    simpa [pTerm,one_div,Function.comp_def] using
+    unfold pTerm
+    simpa [one_div,Function.comp_def,Pi.inv_def] using!
       ((tendsto_rpow_atTop h).comp idxTop).inv_tendsto_atTop
   have g i : |pTerm p i| = pTerm p i := abs_of_pos (q i)
   refine ⟨proposition_2_6_2 m q t,?_⟩
@@ -144,7 +147,7 @@ theorem mertensLeft (t : OrderedSum x a) (s : OrderedSum y b) (h : absolute x) :
       tendsto_atTop.mpr fun k => eventually_atTop.mpr ⟨k+i,fun _ l => by omega⟩
     exact ((show Lim (prefixSum y) b from s).comp q).const_mul _
   have d (n i : ℕ) : ‖f n i‖ ≤ ‖x i‖*B := by
-    rw [f,norm_mul]
+    unfold f; rw [norm_mul]
     exact mul_le_mul_of_nonneg_left (by rw [Real.norm_eq_abs]; exact g _) (norm_nonneg _)
   have q := tendsto_tsum_of_dominated_convergence (f := f) (g := fun i => x i*b)
     ((absoluteBridge.mp h).norm.mul_right B) c (Eventually.of_forall d)
@@ -193,7 +196,7 @@ theorem example_2_6_6 : Conditional halfPower ∧
     apply le_trans _ (le_abs_self _)
     calc
       _ = ∑ _i ∈ Finset.range (n+1), 1/idx n := by simp [idx]; field_simp
-      _ ≤ _ => by
+      _ ≤ _ := by
         apply Finset.sum_le_sum
         intro i hi
         have := idxPos i; have := idxPos (n-i)
@@ -202,7 +205,7 @@ theorem example_2_6_6 : Conditional halfPower ∧
           _ ≤ Real.sqrt (idx n)*Real.sqrt (idx n) :=
             mul_le_mul (Real.sqrt_le_sqrt (idxMono (Nat.le_of_lt_succ (Finset.mem_range.mp hi))))
               (Real.sqrt_le_sqrt (idxMono (Nat.sub_le ..))) (by positivity) (by positivity)
-          _ = _ => Real.mul_self_sqrt (idxPos n).le
+          _ = _ := Real.mul_self_sqrt (idxPos n).le
   refine ⟨d,l,fun s => ?_⟩
   have q := ge_of_tendsto (proposition_2_5_9 s).abs (Eventually.of_forall l)
   norm_num at q

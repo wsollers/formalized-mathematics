@@ -77,7 +77,7 @@ theorem exercise_3_3_8 (k : IsCompact K) (c : Continuous φ)
     have y : ‖(s i.1)⁻¹ • (φ q - φ i.2)‖ ≤ ‖x‖/4 := by
       rw [norm_smul,norm_inv]
       by_cases z : s i.1 = 0
-      · simp [z]
+      · simp [z]; positivity
       rw [inv_mul_le_iff₀ (norm_pos_iff.mpr z),← mul_div_assoc]
       exact h
     unfold G g

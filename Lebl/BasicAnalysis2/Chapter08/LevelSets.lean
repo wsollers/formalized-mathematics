@@ -41,14 +41,14 @@ theorem exercise_8_5_9 :
     have e : backDenom (cayley z) = 4/denom z := by
       simp [backDenom,cayley,plane]; field_simp; unfold denom; ring
     ext i; fin_cases i <;> simp [fromDisc,e,plane] <;>
-      simp [cayley,plane] <;> field_simp <;> unfold denom <;> ring
+      simp [cayley,plane] <;> field_simp <;> (try unfold denom) <;> ring
   have r : RightInvOn fromDisc cayley (ball 0 1) := by
     intro z hz
     have h := b z hz
     have e : denom (fromDisc z) = 4/backDenom z := by
       simp [denom,fromDisc,plane]; field_simp; unfold backDenom; ring
     ext i; fin_cases i <;> simp [cayley,e,plane] <;>
-      simp [fromDisc,plane] <;> field_simp <;> unfold backDenom <;> ring
+      simp [fromDisc,plane] <;> field_simp <;> (try unfold backDenom) <;> ring
   refine ⟨⟨m,l.injOn,fun z hz => ⟨_,n hz,r hz⟩⟩,?_,n,l,r,?_⟩
   · rw [contDiffOn_piLp]; intro i
     have k : ContDiff ℝ 1 denom := by unfold denom; fun_prop
@@ -72,10 +72,10 @@ private theorem transverse (hf : DifferentiableAt ℝ f p) (nz : Gradient f p �
     refine ⟨A,?_⟩
     rw [hA,vectorDerivative]
     intro j; fin_cases j
-    · convert (coord i).hasFDerivAt (x := p) using 1
-      ext v; simpa [coord,p025_l44,Fin.sum_univ_two] using e v
-    · convert hf.hasFDerivAt using 1
-      ext v; simp [coord,p025_l44,p040_l103 hf,p020_l18,Fin.sum_univ_two,g]
+    · convert! (coord i).hasFDerivAt (x := p) using 1
+      ext v; simpa [coord,p025_l44,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail] using e v
+    · convert! hf.hasFDerivAt using 1
+      ext v; simp [coord,p025_l44,p040_l103 hf,p020_l18,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail,g]
   by_cases h : g 1 = 0
   · have h0 : g 0 ≠ 0 := by
       intro e; apply nz; change g = 0; ext i; fin_cases i; exact e; exact h
@@ -126,11 +126,13 @@ theorem exercise_8_5_10 (hu : IsOpen U) (hp : p ∈ U) (c : ContDiffOn ℝ 1 f U
     have a := ((cf.contDiffAt (ov.mem_nhds (b.mapsTo (m z)))).differentiableAt one_ne_zero).hasFDerivAt
     have u := a.comp_hasDerivAt 0 d.hasDerivAt
     have eq : F ∘ (g ∘ l) =ᶠ[𝓝 0] l :=
-      (isOpen_Ioo.mem_nhds z : ∀ᶠ x in 𝓝 (0:ℝ), x ∈ Ioo (-δ) δ).mono fun _ hx => r (m hx)
+      (eventually_mem_set.mpr (isOpen_Ioo.mem_nhds z)).mono fun _ hx => r (m hx)
     have v : HasDerivAt l (axis 0) 0 := by
       simpa [l] using ((hasDerivAt_id' (0:ℝ)).smul_const (axis (0:Fin 2))).const_add q
     have w := (u.congr_of_eventuallyEq eq.symm).unique v
     simp [h0,axis] at w
+    have := congrArg (fun v : E 2 => v 0) w
+    simp at this
   · have a (w : E 2) (hw : w ∈ W) : f (g w) = w 1 :=
       (show w ∈ {z ∈ W | f (g z) = w 1} by rw [h]; exact ⟨hw,rfl⟩).2
     intro x hx

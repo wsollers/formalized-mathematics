@@ -31,7 +31,7 @@ theorem p253_l39 (n : ℕ) {x : ℝ} (h : 0 < x) :
   cases n with
   | zero => simp [chirpSlope,idx]
   | succ n =>
-    simp only [chirpSlope,idx,Nat.add_sub_cancel,Nat.cast_add,Nat.cast_one,mul_one,pow_succ]
+    simp only [Pi.inv_apply,Pi.pow_apply,Pi.mul_apply,chirpSlope,idx,Nat.add_sub_cancel,Nat.cast_add,Nat.cast_one,mul_one,pow_succ]
     field_simp; ring
 
 -- @253:45-46 DoublingPhaseForbidsDerivativeConvergenceAtHalf
@@ -66,7 +66,7 @@ lemma peakFirst {n : ℕ} (p : 0 < (n:ℝ)) {x : ℝ} (h : x ∈ Icc 0 (1/(n:ℝ
   have a := mul_nonneg p.le h.1
   have b := (le_div_iff₀ p).mp h.2
   simp only [peak,if_pos (show |(n:ℝ)*x| ≤ 2 by rw [abs_of_nonneg a]; nlinarith)]
-  rw [min_eq_left (show (n:ℝ)*x ≤ 2-n*x by nlinarith),max_eq_right (by linarith),
+  rw [min_eq_left (show (n:ℝ)*x ≤ 2-n*x by nlinarith),max_eq_right (show -2-n*x ≤ n*x by nlinarith),
     min_eq_right (by nlinarith),max_eq_right (by linarith)]
   ring
 
@@ -94,7 +94,7 @@ theorem p253_l18_corrected (n : ℕ) (h : 2 ≤ n) :
     have w := (le_div_iff₀ p).mp hx.2
     simp only [peak,if_pos (show |(n:ℝ)*x| ≤ 2 by rw [abs_le]; constructor <;> nlinarith),
       mul_one]
-    rw [min_eq_right (show 2-n*x ≤ (n:ℝ)*x by nlinarith),max_eq_right (by linarith),
+    rw [min_eq_right (show 2-n*x ≤ (n:ℝ)*x by nlinarith),max_eq_right (show -2-n*x ≤ 2-n*x by linarith),
       min_eq_right (by nlinarith),max_eq_right (by nlinarith)]
   have l : EqOn (peak n) (fun _ => 0) (uIcc (2/n) 1) := by
     rw [uIcc_of_le d]

@@ -32,7 +32,7 @@ theorem exercise_10_1_2 (c : ContinuousOn f Quadrant)
   have H := theorem_10_1_1 (U := univ) (f := G) isOpen_univ (mapsTo_univ _ _)
     (continuousOn_const.mul (k.comp (by fun_prop) (fun z hz => by
       change 0 ≤ (-I*z).re; simpa using hz.2)))
-    (fun z hz => differentiableAt_const.mul ((D _ (by
+    (fun z hz => (differentiableAt_const _).mul ((D _ (by
       change 0 < (-I*z).re; simpa using hz.2)).comp z (by fun_prop))) (by
       intro z _ e
       let w := -I*z
@@ -42,10 +42,11 @@ theorem exercise_10_1_2 (c : ContinuousOn f Quadrant)
         · simpa [Mirror,p220_l26,n] using i w ⟨l.ge,n⟩ l
         have t := i (conj w) ⟨l.ge,by simpa using (lt_of_not_ge n).le⟩ l
         simpa [Mirror,p220_l26,n] using t
-      simpa [G,show -I*z = w from rfl] using h)
+      simpa [G,w] using h)
   refine ⟨fun z => I * Mirror G (I*z),
-    fun z => differentiableAt_const.mul ((H.1 _ (mem_univ _)).comp z (by fun_prop)),?_⟩
+    fun z => (differentiableAt_const _).mul ((H.1 _ (mem_univ _)).comp z (by fun_prop)),?_⟩
   intro z hz
+  dsimp only
   rw [H.2 (show I*z ∈ univ ∩ {w | 0 ≤ w.im} from ⟨trivial,by simpa using hz.1⟩)]
   simp [G,← mul_assoc,Mirror,p220_l26,hz.2]
 abbrev ReflectQuadrantTwice := @exercise_10_1_2
@@ -67,7 +68,7 @@ lemma zeroTrace (o : IsOpen U) (k : IsPreconnected U)
       exact continuousOn_const
     intro z hz n
     rcases lt_or_gt_of_ne n with a|a
-    · exact differentiableAt_const.congr_of_eventuallyEq (e z a)
+    · exact (differentiableAt_const _).congr_of_eventuallyEq (e z a)
     apply (d z ⟨hz,a⟩).congr_of_eventuallyEq
     filter_upwards [continuous_im.continuousAt.eventually (lt_mem_nhds a)] with w hw
     exact if_pos (le_of_lt hw)
@@ -85,8 +86,7 @@ theorem exercise_10_1_3 (u : PlaneDomain U) (s : U ⊆ {z | 0 < z.im}) (v : 0 < 
   have n : (a:ℂ) ∈ B ∩ frontier U := h.symm ▸ ⟨mem_ball_self v,by simp⟩
   obtain ⟨z,hz,j⟩ := mem_closure_iff_nhds.mp n.2.1 B (ball_mem_nhds _ v)
   have m : B ∩ {z | 0 < z.im} ⊆ U :=
-    ((convex_ball _ _).inter (convex_halfSpace_gt imCLM.toLinearMap.isLinear 0)).isPreconnected
-      .subset_of_closure_inter_subset u.1 ⟨z,⟨hz,s j⟩,j⟩ (by
+    ((convex_ball _ _).inter (convex_halfSpace_gt imCLM.toLinearMap.isLinear 0)).isPreconnected.subset_of_closure_inter_subset u.1 ⟨z,⟨hz,s j⟩,j⟩ (by
         rintro w ⟨t,b,l⟩
         by_contra y
         have t' : w ∈ B ∩ frontier U := ⟨b,t,fun t => y (interior_subset t)⟩
@@ -96,7 +96,7 @@ theorem exercise_10_1_3 (u : PlaneDomain U) (s : U ⊆ {z | 0 < z.im}) (v : 0 < 
     (c.mono (fun w hw => (show 0 ≤ w.im from hw.2).eq_or_lt.elim
       (fun q => .inr ⟨hw.1,q.symm⟩) (fun q => .inl (m ⟨hw.1,q⟩))))
     (fun w hw => d w (m hw)) (fun w hw q => e ⟨hw,q⟩)
-    ⟨conj z,by simpa [← dist_conj_conj z (a:ℂ),mem_ball] using hz,
+    ⟨conj z,by simpa [B,mem_ball] using (show dist (conj z) (conj (a:ℂ)) < r by rwa [dist_conj_conj]),
       by simpa using (show 0 < z.im from s j)⟩
   apply EqOn.union _ e
   exact (analytic u.1 d).eqOn_of_preconnected_of_eventuallyEq (fun _ _ => analyticAt_const)
@@ -116,7 +116,7 @@ theorem exercise_10_1_4 (l : a < b)
   have cv : Convex ℝ V := (convex_halfSpace_gt reCLM.toLinearMap.isLinear a).inter
     (convex_halfSpace_lt reCLM.toLinearMap.isLinear b)
   have t (z : ℂ) (hz : z ∈ V) (r : z.im = 0) : P z ∈ Arc a b :=
-    ⟨z.re,hz,by simp [P,show (z.re:ℂ) = z by ext <;> simp [r]]⟩
+    ⟨z.re,hz,by simp [P,show (z.re:ℂ) = z by apply Complex.ext <;> simp [r]]⟩
   have m (z : ℂ) (h : 0 < z.im) : P z ∈ ball (0:ℂ) 1 := by
     simpa [mem_ball,P,norm_exp] using h
   obtain ⟨x,hx⟩ := exists_between l
@@ -141,7 +141,7 @@ theorem exercise_10_1_4 (l : a < b)
   filter_upwards [imageNhd A n (inter_mem (o.mem_nhds z₀)
     (continuous_im.continuousAt.eventually (lt_mem_nhds z₁)))] with w hw
   obtain ⟨y,⟨hy,u⟩,rfl⟩ := hw
-  exact sub_eq_zero.mp (H ⟨hy,le_of_lt u⟩)
+  exact sub_eq_zero.mp (H ⟨hy,(show 0 < y.im from u).le⟩)
 abbrev UnitArcDeterminesDiscFunction := @exercise_10_1_4
 
 end Lebl.GuideToCultivatingComplexAnalysis.Chapter10

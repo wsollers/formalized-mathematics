@@ -16,7 +16,7 @@ lemma present (p : Space n) (J : Ideal (O p)) : ∃ k, Nonempty (Presentation p 
   obtain ⟨k,a,h⟩ := Submodule.fg_iff_exists_fin_generating_family.mp (IsNoetherian.noetherian J)
   choose f d e using fun i => represent (a i)
   rw [funext e] at h
-  exact ⟨k,⟨⟨f,d,h⟩⟩⟩⟩
+  exact ⟨k,⟨⟨f,d,h⟩⟩⟩
 
 -- For each holomorphic function vanishing on X we initially know about
 -- vanishing on Y only on a ball whose radius can depend on the function.
@@ -28,7 +28,7 @@ private lemma uniform_vanishing {r : ℝ} (hr : 0 < r)
   classical
   let K := closedBall p r
   let B := ball p r
-  letI : CompactSpace K := (isCompact_closedBall p r).compactSpace
+  letI : CompactSpace K := isCompact_iff_compactSpace.mp (isCompact_closedBall p r)
   let E (f : C(K,ℂ)) (z : Space n) := if hz : z ∈ K then f ⟨z,hz⟩ else 0
   have lim {F : ℕ → C(K,ℂ)} {f : C(K,ℂ)} (t : Tendsto F atTop (𝓝 f)) :
       TendstoLocallyUniformlyOn (E ∘ F) (E f) atTop K := by

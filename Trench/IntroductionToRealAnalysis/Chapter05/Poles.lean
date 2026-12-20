@@ -19,7 +19,7 @@ theorem example_5_2_4 {x : E n} (h : ‖x‖ = 1) :
       have a : ‖(1-t) • x‖ < 1 := by
         rw [norm_smul,h,Real.norm_eq_abs,abs_of_pos (sub_pos.mpr v)]; linarith
       exact ⟨by simpa [mem_ball],fun e => a.ne (by rw [e,h])⟩
-  · simpa [h] using ((show Continuous (fun y : E n => √(1-‖y‖^2)) by fun_prop).tendsto x).mono_left
+  · simpa [h,puncture] using ((show Continuous (fun y : E n => √(1-‖y‖^2)) by fun_prop).tendsto x).mono_left
       (nhdsWithin_le_nhds (s := ball 0 1 \ {x}))
   · filter_upwards [self_mem_nhdsWithin] with y hy
     have k : ‖y‖ < 1 := by simpa [mem_ball] using hy.1
@@ -58,9 +58,10 @@ theorem example_5_2_5 :
   let F := puncture {x | plane x ≠ 0} !₂[1,-1]
   have t : Tendsto (fun x => |plane x|) F (𝓝[>] 0) := by
     apply posTrace
-    · simpa [plane] using ((show Continuous plane by unfold plane; fun_prop).abs.tendsto
+    · have e : plane !₂[1,-1] = 0 := by norm_num [plane]
+      simpa only [e,abs_zero] using! ((show Continuous plane by unfold plane; fun_prop).abs.tendsto
         !₂[1,-1]).mono_left (nhdsWithin_le_nhds (s := {x | plane x ≠ 0} \ {!₂[1,-1]}))
-    · exact self_mem_nhdsWithin.mono fun _ h => abs_pos.mpr h.1
+    · exact (eventually_mem_set.mpr self_mem_nhdsWithin).mono fun _ h => abs_pos.mpr h.1
   have k : Tendsto (fun x => |(plane x)⁻¹|) F atTop := by
     simpa [Function.comp_def] using tendsto_inv_nhdsGT_zero.comp t
   let c := fun a r : ℝ => (!₂[1+a*r,-1] : E 2)
@@ -87,11 +88,12 @@ def fast (x : E 3) := |sin ((‖x‖^2)⁻¹)| / ‖x‖^2
 def dial (θ : ℝ) : E 3 := WithLp.toLp 2 (fun _ => (√(3*θ))⁻¹)
 
 private theorem dial_read {θ : ℝ} (p : 0 < θ) :
-    ‖dial θ‖^2 = θ⁻¹ ∧ fast (dial θ) = |sin θ|*θ := by
+    ‖dial θ‖^2 = θ⁻¹ ∧ fast (dial θ) = |sin θ| * θ := by
   have e : ‖dial θ‖^2 = θ⁻¹ := by
     rw [EuclideanSpace.real_norm_sq_eq]
     simp [dial,Fin.sum_univ_succ,inv_pow,sq_sqrt (by positivity : 0 ≤ 3*θ)]
-    field_simp; ring
+    field_simp; ring_nf
+    rw [sq_sqrt p.le,sq_sqrt (by norm_num : (0:ℝ) ≤ 3)]
   exact ⟨e,by simp [fast,e,div_eq_mul_inv]⟩
 
 theorem example_5_2_6 (r M : ℝ) (p : 0 < r) :
@@ -133,7 +135,7 @@ theorem exercise_5_2_4_c :
 theorem exercise_5_2_4_e :
     ¬∃ s, definition_5_2_4 {x | phase4 x ≠ 0} sinePole !₂[2,-1,0] s := by
   let c := fun a r : ℝ => (!₂[2+a*r,-1,0] : E 3)
-  have e (a r : ℝ) : phase4 (c a r) = a*r := by simp [phase4,c]; ring
+  have e (a r : ℝ) : phase4 (c a r) = a*r := by simp [phase4,c]
   have t (a : ℝ) (p : a ≠ 0) :
       Tendsto (c a) (𝓝[>] 0) (puncture {x | phase4 x ≠ 0} !₂[2,-1,0]) := by
     refine tendsto_nhdsWithin_iff.mpr ⟨?_,?_⟩
@@ -141,7 +143,7 @@ theorem exercise_5_2_4_e :
         (nhdsWithin_le_nhds (s := Ioi 0))
     · filter_upwards [self_mem_nhdsWithin] with r hr
       have h : phase4 (c a r) ≠ 0 := by rw [e]; exact mul_ne_zero p (show 0 < r from hr).ne'
-      exact ⟨h,fun g => h (by rw [g]; norm_num [phase4])⟩
+      exact ⟨h,fun g => h (by rw [g]; change (2:ℝ) + 2*(-1) + 4*0 = 0; norm_num)⟩
   have p : ∀ᶠ r in 𝓝[>] (0:ℝ), 0 < sin r := by
     filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (gt_mem_nhds pi_pos)]
       with r h k using sin_pos_of_pos_of_lt_pi h k

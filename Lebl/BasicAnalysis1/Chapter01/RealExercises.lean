@@ -81,6 +81,7 @@ theorem exercise_1_2_9 (ha : A.Nonempty) (hb : B.Nonempty) (hA : p024_l10 A) (hB
     · intro u hu
       apply (proposition_1_2_6_i hb hB.1 (sSup A)).2
       rintro _ ⟨b, hb', rfl⟩
+      dsimp only
       rw [add_comm]
       apply (proposition_1_2_6_i ha hA.1 b).2
       rintro _ ⟨a, ha', rfl⟩
@@ -92,6 +93,7 @@ theorem exercise_1_2_9 (ha : A.Nonempty) (hb : B.Nonempty) (hA : p024_l10 A) (hB
     · intro u hu
       apply (proposition_1_2_6_ii hb hB.2 (sInf A)).2
       rintro _ ⟨b, hb', rfl⟩
+      dsimp only
       rw [add_comm]
       apply (proposition_1_2_6_ii ha hA.2 b).2
       rintro _ ⟨a, ha', rfl⟩
@@ -113,6 +115,7 @@ theorem exercise_1_2_10 (ha : A.Nonempty) (hb : B.Nonempty) (hA : p024_l10 A) (h
     · intro u hu
       apply (proposition_1_2_6_iii hb hB.1 sa).2
       rintro _ ⟨b, hb', rfl⟩
+      dsimp only
       rw [mul_comm]
       apply (proposition_1_2_6_iii ha hA.1 (pb b hb')).2
       rintro _ ⟨a, ha', rfl⟩
@@ -124,6 +127,7 @@ theorem exercise_1_2_10 (ha : A.Nonempty) (hb : B.Nonempty) (hA : p024_l10 A) (h
     · intro u hu
       apply (proposition_1_2_6_iv hb hB.2 ia).2
       rintro _ ⟨b, hb', rfl⟩
+      dsimp only
       rw [mul_comm]
       apply (proposition_1_2_6_iv ha hA.2 (pb b hb')).2
       rintro _ ⟨a, ha', rfl⟩

@@ -36,7 +36,8 @@ abbrev TranslatingIntegratorPreservesEverySum := @exercise_3_1_13 -- 136:35-46
 
 theorem answer_3_1_16_a (f : ℝ → ℝ) (a b : ℝ) : HasStieltjes f (fun _ => 1) a b 0 := by
   intro ε t
-  refine ⟨1,one_pos,fun p _ r hr => ?_⟩
+  refine ⟨1,one_pos,fun p hp r hr => ?_⟩
+  clear hp
   suffices r = 0 by simpa [this] using t
   clear t
   induction p generalizing r with
@@ -44,7 +45,7 @@ theorem answer_3_1_16_a (f : ℝ → ℝ) (a b : ℝ) : HasStieltjes f (fun _ =>
   | cell => obtain ⟨_,_,rfl⟩ := hr; ring
   | join _ _ i j =>
     obtain ⟨_,_,l,k,rfl⟩ := hr
-    rw [i l,j k,add_zero]
+    rw [i _ l,j _ k,add_zero]
 abbrev ConstantIntegratorAnnihilatesArbitraryIntegrands := answer_3_1_16_a -- 563:76-77
 
 theorem exercise_3_1_16_a : ∃ f g, ¬ Bd f 0 1 ∧ HasStieltjes f g 0 1 0 := by
@@ -153,7 +154,7 @@ theorem exercise_3_2_7_b (e : a ≤ b) (h : FiniteVariation f a b) : RI f a b :=
   refine ⟨p,lt_of_le_of_lt (sub_le_iff_le_add.mpr ?_) j⟩
   apply (theorem_3_1_4_a B p).2
   intro r hr
-  apply sub_le_iff_le_add.mp
+  apply sub_le_iff_le_add'.mp
   apply (theorem_3_1_4_b B p).2
   intro s hs
   obtain ⟨q,w⟩ := pair_variation p hp hr hs

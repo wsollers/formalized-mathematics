@@ -20,7 +20,7 @@ private lemma expand (hr : 0 < r) (d : DifferentiableOn ℂ f (ball a r \ {a})) 
   have b : Chapter01.Laurent.shape B := fun _ => .inr ⟨r,hr,rfl⟩
   have o : IsOpen V := (Chapter01.Laurent.region_open b _).preimage (by fun_prop)
   have v (z : Chapter01.Space 1) : z ∈ V ↔ z 0 ∈ ball a r \ {a} := by
-    simp [V,E,B,Chapter01.Laurent.region,Fin.forall_fin_one,mem_ball_iff_norm,sub_ne_zero]
+    simp [V,E,B,Chapter01.Laurent.region,Fin.forall_fin_one,mem_ball_iff_norm,dist_eq_norm,sub_ne_zero]
   have h : Chapter01.definition_1_1_2 V (fun z => f (z 0)) :=
     Chapter01.of_joint o (d.comp (by fun_prop) (fun x hx => (v x).mp hx))
   obtain ⟨C,_,q⟩ := Chapter01.exercise_1_2_4 (E a) B Finset.univ b _ h
@@ -114,7 +114,7 @@ theorem proposition_B_23_contour (hr : 0 < r) (d : DifferentiableOn ℂ f (ball 
     unfold term R
     rw [Contour.scale,ring_integral,circleIntegral.integral_sub_zpow_of_ne
       (show j-(k+1) ≠ -1 by omega),mul_zero]
-  have q : R.J G = c k * period := tendsto_nhds_unique l (tendsto_const_nhds.congr' t.symm)
+  have q : R.J G = c k * period := tendsto_nhds_unique l (tendsto_const_nhds.congr' (t.mono fun _ h => h.symm))
   change c k = period⁻¹ * R.J G
   rw [q,mul_comm (c k),inv_mul_cancel_left₀ period_ne]
 abbrev LaurentIntegralOnIndexOneContour := @proposition_B_23_contour
@@ -125,7 +125,7 @@ private lemma first_limit (hr : 0 < r) (s : SeriesOn f a r c) (k : ℕ)
   let b := a + (↑(r/2) : ℂ)
   have hb : b ∈ ball a r \ {a} := by
     have p := half_pos hr
-    simp [b,mem_ball_iff_norm,abs_of_pos p,p.ne',half_lt_self hr]
+    simp [b,mem_ball_iff_norm,abs_of_pos p,abs_of_pos hr,hr.ne',p.ne',half_lt_self hr]
   have sum (z) (hz : z ∈ ball a r \ {a}) :
       HasSum (fun j => c j * (z-a)^(j+(k:ℤ))) ((z-a)^k * f z) := by
     apply ((s {z} (singleton_subset_iff.mpr hz) isCompact_singleton).hasSum
@@ -141,7 +141,7 @@ private lemma first_limit (hr : 0 < r) (s : SeriesOn f a r c) (k : ℕ)
       · simp [L,H,e j l,l.ne,tendsto_const_nhds]
       · simp [H,L,l,tendsto_const_nhds]
       have u : ContinuousAt (H · j) a := continuousAt_const.mul
-        ((NormedField.continuousAt_zpow.mpr (.inr (by omega : 0 ≤ j+(k:ℤ)))).comp a
+        ((NormedField.continuousAt_zpow.mpr (.inr (by omega : 0 ≤ j+(k:ℤ)))).comp (x := a)
           (continuousAt_id.sub continuousAt_const))
       simpa [H,L,l.ne',zero_zpow _ (by omega : j+(k:ℤ) ≠ 0)] using
         (u.continuousWithinAt (s := {a}ᶜ)).tendsto
@@ -152,7 +152,7 @@ private lemma first_limit (hr : 0 < r) (s : SeriesOn f a r c) (k : ℕ)
     simp only [H,norm_mul,norm_zpow]
     apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
     apply zpow_le_zpow_left₀ (by omega) (norm_nonneg _)
-    simpa [b,abs_of_pos (half_pos hr)] using (mem_ball_iff_norm.mp hz).le
+    simpa [b,abs_of_pos (half_pos hr),abs_of_pos hr] using (mem_ball_iff_norm.mp hz).le
   have u : ∑' j, L j = c (-(k:ℤ)) := by
     rw [tsum_eq_single (-(k:ℤ)) (fun j h => by simp [L,h])]; simp [L]
   rw [u] at t
@@ -197,7 +197,8 @@ abbrev LeadingNegativePower := @proposition_B_23_ii
 theorem p211_l26 (hr : 0 < r) (d : DifferentiableOn ℂ f (ball a r \ {a}))
     (s : SeriesOn f a r c) (t : {j : ℤ | j < 0 ∧ c j ≠ 0}.Finite)
     (n : {j : ℤ | j < 0 ∧ c j ≠ 0}.Nonempty) : Pole f a := by
-  obtain ⟨j,hj,b⟩ := t.exists_isLeast n
+  obtain ⟨j,hj,b⟩ := t.isCompact.exists_isMinOn n continuousOn_id
+  have hj0 := hj.1
   let k := (-j).toNat
   have q : -(k:ℤ) = j := by unfold k; omega
   apply (proposition_B_23_ii hr d s (k := k) (by omega) _ (by rw [q]; exact hj.2)).1
@@ -237,10 +238,12 @@ theorem proposition_B_23_iii (hr : 0 < r) (d : DifferentiableOn ℂ f (ball a r 
       (fun _ hz => A.index_ball (u.trans sdiff_subset) hz) D
     have E : A.J (fun w => g w * (w-a)^i) = A.J (fun w => f w / (w-a)^(j+1)) := by
       refine A.congr (D.continuousOn.mono (u.trans sdiff_subset)) (fun w hw => ?_)
-      rw [q (u hw),mul_comm ((w-a)^k),mul_assoc,← zpow_natCast,
+      rw [q (u hw)]
+      dsimp only
+      rw [mul_comm ((w-a)^k),mul_assoc,← zpow_natCast,
         ← zpow_add₀ (sub_ne_zero.mpr (u hw).2),show (k:ℤ)+i = -(j+1) by unfold i; ring,
         zpow_neg,div_eq_mul_inv]
-    rw [proposition_B_23_contour hr d s A u (ring_index_in _ _ (mem_ball_self _)) j,
+    rw [proposition_B_23_contour hr d s A u (ring_index_in _ _ (mem_ball_self (half_pos hr))) j,
       ← E,v,mul_zero]
   exact ⟨h,fun t => bad 0 (by simpa using t),fun p => by
     obtain ⟨k,_,_,e⟩ := proposition_B_22_ii h p; exact bad k e⟩

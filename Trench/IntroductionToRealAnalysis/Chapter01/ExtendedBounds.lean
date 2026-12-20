@@ -46,10 +46,10 @@ theorem example_1_1_3 :
   · rintro ⟨a,h⟩
     exact (sub_lt_self (min a 2) zero_lt_one).not_ge
       (le_trans (min_le_left a 2) (h (show min a 2 - 1 ∈ Iio (2 : ℝ) from
-        (sub_lt_self _ zero_lt_one).trans_le (min_le_right ..))))
+        (sub_lt_self (min a 2) zero_lt_one).trans_le (min_le_right a 2))))
   · rintro ⟨a,h⟩
     have hx : max a (-2) + 1 ∈ Ici (-2 : ℝ) :=
-      (le_max_right ..).trans (le_add_of_nonneg_right zero_le_one)
+      (le_max_right a (-2)).trans (le_add_of_nonneg_right zero_le_one)
     linarith [h hx, le_max_left a (-2)]
   · rintro ⟨a,h⟩
     obtain ⟨n,hn⟩ := exists_int_gt a
@@ -173,7 +173,7 @@ theorem exercise_1_1_9
   obtain ⟨x,hx⟩ := hn
   have h : DedekindPartition (upperBounds U)ᶜ (upperBounds U) := by
     refine ⟨⟨x-1, fun h => (sub_lt_self x zero_lt_one).not_ge (h hx)⟩, hu,
-      fun _ => not_or_self _, fun a ha b hb => lt_of_not_ge fun hba => ?_⟩
+      fun t => (Classical.em (t ∈ upperBounds U)).symm, fun a ha b hb => lt_of_not_ge fun hba => ?_⟩
     exact ha fun _ hy => (hb hy).trans hba
   obtain ⟨b,⟨lo,hi⟩,_⟩ := cut _ _ h
   refine ⟨b, fun y hy => le_of_not_gt fun hby => ?_, fun a ha => le_of_not_gt fun hab => ?_⟩

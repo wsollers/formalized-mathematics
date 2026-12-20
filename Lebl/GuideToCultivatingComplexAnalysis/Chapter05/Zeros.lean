@@ -81,7 +81,7 @@ theorem lemma_5_1_1 (o : IsOpen U) (d : Holomorphic f U) (hp : p ∈ U)
     ∃! k : ℕ, (∃ g, Factor f p U k g) ∧ 0 < k ∧
       IsLeast {j : ℕ | iteratedDeriv j f p ≠ 0} k := by
   obtain ⟨k,h⟩ := isolatedOrder (analytic o d p hp) v n
-  obtain ⟨b,e⟩ := (analyticOrderAt_eq_nat_iff_iteratedDeriv_eq_zero h.2.1 v).mp h.2.2
+  obtain ⟨b,e⟩ := (analyticOrderAt_eq_nat_iff_iteratedDeriv_eq_zero h.2.1).mp h.2.2
   refine ⟨k,⟨(factorIff o d hp).mp h.2.2,h.1,e,fun i hi =>
     le_of_not_gt fun l => hi (b i l)⟩,fun j hj => ?_⟩
   exact_mod_cast ((factorIff o d hp).mpr hj.1).symm.trans h.2.2
@@ -98,7 +98,7 @@ theorem p123_l03 (o : IsOpen U) (c : IsPreconnected U) (d : Holomorphic f U)
   · exact h
   have v : f p = 0 := by simpa using e 0
   obtain ⟨k,a⟩ := h p hp v
-  exact False.elim (((analyticOrderAt_eq_nat_iff_iteratedDeriv_eq_zero a.2.1 v).mp a.2.2).2 (e k))
+  exact False.elim (((analyticOrderAt_eq_nat_iff_iteratedDeriv_eq_zero a.2.1).mp a.2.2).2 (e k))
 abbrev NoFlatNonzeroGerm := @p123_l03
 
 lemma factorList (o : IsOpen U) (S : Finset ℂ) (m : ℂ → ℕ) (d : Holomorphic f U)
@@ -145,7 +145,7 @@ lemma rootUnit (s : Simply U) (hp : p ∈ U) (d : Holomorphic f U)
   refine ⟨fun z => (z-p)*g z,fun z hz =>
     (differentiableAt_fun_id.sub_const _).mul (a z hz),by simp,?_,
     fun z hz => by rw [mul_pow,b z hz]⟩
-  rw [(((hasDerivAt_id' p).sub_const p).mul (a _ hp).hasDerivAt).deriv]
+  rw [(((hasDerivAt_id' p).sub_const p).fun_mul (a _ hp).hasDerivAt).deriv]
   simpa using (show g p ≠ 0 from fun t => v _ hp (by rw [← b _ hp,t,zero_pow h.ne']))
 
 theorem exercise_5_1_3_a (s : Simply U) (hp : p ∈ U) (d : Holomorphic f U)
@@ -165,7 +165,7 @@ theorem exercise_5_1_3_b (s : Simply U) (hp : p ∈ U) (S : Finset ℂ) (m : ℂ
       ∀ z ∈ U, f z = (∏ x ∈ S, (z-x)^m x)*g z ^ k := by
   classical
   obtain ⟨G,a,c,e⟩ := exercise_5_1_2 s.1.1 (insert p S) (Function.update m p k) d
-    (by simpa using And.intro hp sub) (by
+    (by rw [Finset.coe_insert]; exact Set.insert_subset hp sub) (by
       intro z hz
       by_cases h : z = p
       · simpa [h] using v

@@ -11,7 +11,7 @@ open scoped Topology ComplexConjugate
 variable {f g : ℂ → ℂ} {p : ℂ} {r : ℝ} {S U : Set ℂ}
 
 lemma offFinite (s : S.Finite) (p : ℂ) : ∀ᶠ z in 𝓝[≠] p, z ∉ S :=
-  nhdsNE_le_cofinite p (show Sᶜ ∈ cofinite from mem_cofinite.mpr (by simpa using s))
+  nhdsNE_le_cofinite p (show Sᶜ ∈ Filter.cofinite from mem_cofinite.mpr (by simpa using s))
 
 lemma fillDiscMap (s : S.Finite) (d : Holomorphic f (disc \ S))
     (m : MapsTo f (disc \ S) (disc \ S)) :
@@ -20,7 +20,7 @@ lemma fillDiscMap (s : S.Finite) (d : Holomorphic f (disc \ S))
     (fun z _ _ => offFinite s z) d (M := 1) (fun z h => (show ‖f z‖ < 1 from (m h).1).le)
   refine ⟨F,D,e,fun z hz => lt_of_le_of_ne (b z hz) ?_⟩
   intro h
-  have v := theorem_3_3_6 discOpen (by rw [unitDisc]; exact isPreconnected_ball)
+  have v := theorem_3_3_6 discOpen (by rw [unitDisc]; exact (convex_ball _ _).isPreconnected)
     ((p027_l15 discOpen).mp D) hz (by
       filter_upwards [discOpen.eventually_mem hz] with w hw
       exact (b w hw).trans h.ge)
@@ -80,7 +80,7 @@ theorem exercise_5_2_3 (a : f ∈ Automorphisms (disc \ {0,1/2})) :
   right
   have m := b.resolve_right fun l => n (j.trans l.symm)
   obtain ⟨q,hq,θ,w⟩ := proposition_3_5_3 h
-  have eq : q = 1/2 := h.1.injOn hq u (by simp [w q hq,Shift,p088_l29,m])
+  have eq : q = 1/2 := h.1.injOn hq u (by rw [m]; simp [w q hq,Shift,p088_l29])
   subst q
   have H : exp (θ*I) = -1 := by
     have k := w _ zeroDisc
@@ -93,7 +93,7 @@ theorem exercise_5_2_3 (a : f ∈ Automorphisms (disc \ {0,1/2})) :
     rw [← sub_eq_zero.mp y] at v
     norm_num at v
   rw [e hz,w z hz.1,H]
-  simp [Shift,p088_l29]
+  simp only [Shift,p088_l29,map_div₀,map_one,map_ofNat]
   field_simp [l,show (1:ℂ)-1/2*z ≠ 0 by intro v; apply l; linear_combination 2*v]
   <;> ring
 abbrev TwicePuncturedAutomorphisms := @exercise_5_2_3
@@ -118,7 +118,7 @@ theorem exercise_5_2_5 :
   have L (y : ℝ) : g 0 = y/(1+y^2) := by
     have T : Tendsto (fun x : ℝ => (x,x*y)) (𝓝[≠] 0) (𝓝 0) := by
       have A : ContinuousAt (fun x : ℝ => (x,x*y)) 0 := by fun_prop
-      simpa using (A.continuousWithinAt (s := {0}ᶜ)).tendsto
+      simpa using! (A.continuousWithinAt (s := {0}ᶜ)).tendsto
     refine tendsto_nhds_unique_of_eventuallyEq (c.tendsto.comp T) tendsto_const_nhds ?_
     filter_upwards [self_mem_nhdsWithin] with x hx
     have a : x ≠ 0 := hx
@@ -139,7 +139,7 @@ lemma infinityGrowth (d : Differentiable ℂ f) {k : ℕ} (h : PoleOfOrder (Infi
     filter_upwards [tendsto_inv₀_cobounded'.eventually b,
       tendsto_norm_cobounded_atTop.eventually (eventually_gt_atTop 0)] with z a n
     simp only [clearPower,InfinityGerm,p128_l22,sub_zero,one_div,inv_inv,norm_mul,norm_pow,
-      norm_inv,inv_pow,inv_mul_eq_div] at a
+      norm_inv,inv_pow,inv_mul_eq_div,norm_div] at a
     exact (div_le_iff₀ (pow_pos n k)).mp a
   rw [Metric.cobounded_eq_cocompact] at B
   obtain ⟨K,u,s⟩ := mem_cocompact.mp B
@@ -216,7 +216,9 @@ lemma puncturedConnected (p : ℂ) (h : 0 < r) : IsPreconnected (ball p r \ {p})
         by simp [exp_ne_zero]⟩
     intro hz
     have n : z-p ≠ 0 := sub_ne_zero.mpr hz.2
-    refine ⟨log (z-p),?_,by rw [exp_log n,sub_add_cancel]⟩
+    refine ⟨log (z-p),?_,by dsimp only; rw [exp_log n,sub_add_cancel]⟩
+    change (log (z-p)).re < _
+    rw [log_re]
     exact Real.log_lt_log (norm_pos_iff.mpr n) (by simpa [mem_ball,dist_eq_norm] using hz.1)
   rw [← e]
   exact b.isPreconnected.image _ (continuous_exp.add continuous_const).continuousOn
@@ -234,6 +236,7 @@ theorem exercise_5_2_23_a (e : Essential f p) (h : 0 < r)
     have a := norm_sub_norm_le ((t:ℂ)+1) (f y)
     rw [← dist_eq_norm,dist_comm,← ofReal_one,← ofReal_add,norm_real,Real.norm_eq_abs,
       abs_of_pos (add_pos ht one_pos)] at a
+    rw [ofReal_add,ofReal_one] at a
     linarith [mem_ball.mp v]
   by_cases b : 0 ∈ (fun z => ‖f z‖) '' (ball p r \ {p})
   · right
@@ -253,7 +256,7 @@ theorem exercise_5_2_23_b :
   let F := fun z : ℂ => exp (1/z)
   let G := fun z => F z-exp 2
   have d : Holomorphic F D :=
-    fun z hz => ((differentiableAt_const _).div differentiableAt_fun_id hz.2).cexp
+    fun z hz => ((differentiableAt_const _).div (differentiableAt_fun_id (x := z)) (show z ≠ 0 from hz.2)).cexp
   have k : Holomorphic G D := fun z hz => (d z hz).sub_const _
   have i := puncture isOpen_ball (mem_ball_self one_pos) k
   have e : Essential G 0 := by
@@ -265,13 +268,13 @@ theorem exercise_5_2_23_b :
   refine ⟨F,G,d,k,p128_l11,e,(exercise_5_2_23_a p128_l11 one_pos d).resolve_right ?_,
     (exercise_5_2_23_a e one_pos k).resolve_left ?_⟩
   · intro b
-    obtain ⟨z,_,hz⟩ := (show (0:ℝ) ∈ (fun z => ‖F z‖) '' D by rw [b]; exact le_rfl)
+    obtain ⟨z,_,hz⟩ := (show (0:ℝ) ∈ (fun z => ‖F z‖) '' D by rw [b]; exact mem_Ici.mpr le_rfl)
     exact exp_ne_zero _ (norm_eq_zero.mp hz)
   intro b
   have j : (0:ℝ) ∈ (fun z => ‖G z‖) '' D :=
     ⟨1/2,by norm_num [D,mem_ball,norm_div],by norm_num [G,F]⟩
   rw [b] at j
-  exact lt_irrefl _ j
+  exact lt_irrefl _ (mem_Ioi.mp j)
 abbrev BothEssentialModulusImages := exercise_5_2_23_b
 
 theorem exercise_5_2_24_corrected (e : Essential f p) (h : 0 < r) {a b : ℂ} (n : a ≠ b) :
@@ -287,7 +290,7 @@ theorem exercise_5_2_24_corrected (e : Essential f p) (h : 0 < r) {a b : ℂ} (n
     obtain ⟨m,t⟩ := abs_le.mp l.2
     refine s ⟨f z,⟨z,⟨hz,k⟩,rfl⟩,(2-(F z).re)/4,(2+(F z).re)/4,by linarith,
       by linarith,by ring,?_⟩
-    have A : ((F z).re:ℂ) = F z := by ext <;> simp [l.1]
+    have A : ((F z).re:ℂ) = F z := by apply Complex.ext <;> simp [l.1]
     rw [real_smul,real_smul]
     push_cast
     rw [A]

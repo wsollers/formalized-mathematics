@@ -52,7 +52,7 @@ private lemma areaIdentity (a : 0 < r) (h : Harmonic u (closedBall p r)) :
       rw [abs_one] at hw
       exact (mul_le_of_le_one_left (norm_nonneg z) (mem_closedBall_zero_iff.mp hw)).trans
         (mem_closedBall_zero_iff.mp hz)
-    have m := g.circleAverage_eq
+    have m := HarmonicOnNhd.circleAverage_eq g
     rw [Real.circleAverage_def,smul_eq_mul,inv_mul_eq_iff_eq_mul₀ Real.two_pi_pos.ne'] at m
     simpa [F,T,rotation_apply,Circle.coe_exp,circleMap] using m
   simp_rw [disk] at swap
@@ -68,16 +68,17 @@ private def areaMeans (u : ℂ → ℝ) (U : Set ℂ) :=
 private lemma subMeanArea (k : ContinuousOn u U) (c : ContinuousOn v U)
     (m : areaMeans u U) (n : areaMeans v U) : areaMeans (u-v) U := by
   intro p r a s
+  simp only [Pi.sub_apply]
   rw [integral_sub ((k.mono s).integrableOn_compact (isCompact_closedBall _ _))
     ((c.mono s).integrableOn_compact (isCompact_closedBall _ _)),m _ _ a s,n _ _ a s,
-    Pi.sub_apply,mul_sub]
+    mul_sub]
 
 private lemma areaMaximum (a : 0 < r) (k : ContinuousOn u (closedBall p r))
     (m : areaMeans u (ball p r)) (b : EqOn u 0 (sphere p r)) :
     ∀ z ∈ closedBall p r, u z ≤ 0 := by
   obtain ⟨x,hx,j⟩ := (isCompact_closedBall p r).exists_isMaxOn ⟨p,mem_closedBall_self a.le⟩ k
   have w := k.upperSemicontinuousOn.isCompact_inter_preimage_Ici (isCompact_closedBall p r) (u x)
-  obtain ⟨y,⟨hy,l⟩,M⟩ := w.exists_isMaxOn ⟨x,hx,le_rfl⟩ continuous_re.continuousOn
+  obtain ⟨y,⟨hy,l⟩,M⟩ := w.exists_isMaxOn ⟨x,hx,show u x ≤ u x from le_rfl⟩ continuous_re.continuousOn
   change u x ≤ u y at l
   rcases (mem_closedBall.mp hy).eq_or_lt with f|f
   · exact fun _ hz => (j hz).trans (l.trans_eq (b (mem_sphere.mpr f)))

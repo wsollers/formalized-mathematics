@@ -197,7 +197,7 @@ abbrev NestedNonemptyCompacts := @proposition_A_4_15 -- 255:53-256:8
 theorem p256_l03 (s : ℕ → Set X) (c : ∀ n, IsCompact (s n))
     (d : ∀ n, s (n+1) ⊆ s n) (e : (⋂ n, s n) = ∅) : ∃ n, s n = ∅ := by
   by_contra! h
-  have k := exercise_7_4_10 s c (fun n => nonempty_iff_ne_empty.mpr (h n)) d
+  have k := exercise_7_4_10 s c h d
   exact k.ne_empty e
 abbrev EmptyStageOfNestedFamily := @p256_l03 -- 256:3-8
 
@@ -205,8 +205,8 @@ theorem example_A_4_16 [Infinite X] (d : DiscreteDistances X) (K : Set X) :
     CompleteSpace X ∧ (IsClosed K ∧ definition_7_1_12 K) ∧ (IsCompact K ↔ K.Finite) ∧
     ∀ {ι : Type*} (U : ι → Set X), Covered K U →
       ∀ δ ∈ Ioo (0 : ℝ) 1, NumberFor K U δ := by
-  obtain ⟨c, b, k, _⟩ := example_7_4_15 d K
-  refine ⟨c, b, k, fun _ U h δ t => ⟨t.1, fun x hx => ?_⟩⟩
+  obtain ⟨c, b, k, _⟩ := example_7_4_15.{_,0} d K
+  refine ⟨c, b, k, fun {_} U h δ t => ⟨t.1, fun x hx => ?_⟩⟩
   obtain ⟨i, hi⟩ := mem_iUnion.mp (h.2 hx)
   refine ⟨i, (ball_subset_ball t.2.le).trans ?_⟩
   rw [discreteUnit d]

@@ -26,7 +26,7 @@ private theorem array_tree (n : ℕ) (x : ℕ → ℝ) (k : ∀ i < n, x i < x (
       TaggedSum,Bruckner.ElementaryRealAnalysis.Chapter08.p510_l19]
   | succ n ih =>
     obtain ⟨p,l,r⟩ := ih (fun i hi => k i (by omega)) (fun i hi => h i (by omega))
-    refine ⟨p.join (.cell (k n (by omega))),⟨l,h n (by omega)⟩,fun v => ⟨?_,?_⟩⟩
+    refine ⟨p.join (.cell (k n (by omega))),by simp only [Part.fine,Part.all]; exact ⟨l,h n (by omega)⟩,fun v => ⟨?_,?_⟩⟩
     · rintro ⟨u,w,hu,⟨z,hz,rfl⟩,rfl⟩
       obtain ⟨t,ht,rfl⟩ := (r u).mp hu
       let T := Function.update t n z
@@ -89,8 +89,8 @@ theorem p182_l11 (f : ℝ → ℝ) (a b x : ℝ) :
   have H := exercise_6_7_3 f (Icc a b) x
   have T : Tendsto (fun d : ℝ => 2*d) (𝓝[>] 0) (𝓝[>] 0) := by
     refine tendsto_nhdsWithin_iff.mpr ⟨by simpa using
-      (tendsto_nhdsWithin_of_tendsto_nhds (s := Ioi (0:ℝ)) (tendsto_id.const_mul 2)),?_⟩
-    filter_upwards [self_mem_nhdsWithin] with d hd using mul_pos (by norm_num) hd
+      (tendsto_nhdsWithin_of_tendsto_nhds (s := Ioi (0:ℝ)) ((tendsto_id : Tendsto id (𝓝 (0:ℝ)) (𝓝 0)).const_mul 2)),?_⟩
+    filter_upwards [self_mem_nhdsWithin] with d hd using mem_Ioi.mpr (mul_pos (by norm_num : (0:ℝ) < 2) (mem_Ioi.mp hd))
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le' H (H.comp T)
   · exact Eventually.of_forall fun _ => Metric.ediam_mono
       (image_mono (inter_subset_inter_right _ Ioo_subset_Icc_self))
@@ -118,7 +118,9 @@ theorem p184_l26_counterexample :
       OscillationOn g (Icc (-1) 0) = 0 := by
   let g := fun x : ℝ => if 0 < x then (1:ℝ) else 0
   refine ⟨g,⟨0,1,fun x _ => by unfold g; split <;> norm_num⟩,⟨by norm_num,by norm_num,?_⟩,?_⟩
-  · refine le_iInf₂ fun r hr => ?_
+  · change ENNReal.ofReal 1 ≤ OscillationWithin g (Icc (-1) 1) 0
+    unfold OscillationWithin definition_6_26
+    refine le_iInf₂ fun r hr => ?_
     obtain ⟨y,hy,t⟩ := exists_between (lt_min hr zero_lt_one)
     obtain ⟨h₁,h₂⟩ := lt_min_iff.mp t
     have H : (0:ℝ) ∈ Icc (-1:ℝ) 1 ∩ Ioo (0-r) (0+r) :=
@@ -327,6 +329,7 @@ theorem p185_l11_counterexample :
     intro x hx
     have h := hx.2
     have C : ContinuousWithinAt (fun _ : ℝ => (0:ℝ)) (Icc 0 1) x := continuousWithinAt_const
+    change ENNReal.ofReal 1 ≤ OscillationWithin (fun _ => 0) (Icc 0 1) x at h
     rw [(theorem_3_5_2 hx.1).mp C] at h
     norm_num at h
   simp [Z] <;> norm_num
@@ -352,7 +355,7 @@ theorem exercise_3_5_2 (e : a < b) (h : RI f a b) :
   have k := (theorem_3_5_6 e h.2.1).mp h
   obtain ⟨M,_,B⟩ := absoluteBound h.2.1
   refine ⟨(theorem_3_5_6 e ⟨0,M,fun t ht => ⟨abs_nonneg _,B t ht⟩⟩).mpr
-    (p186_l03 (fun t ht => ⟨ht.1,fun z => ht.2 z.abs⟩) k),fun ρ p w => ?_⟩
+    (p186_l03 (t := disc f a b) (fun t ht => ⟨ht.1,fun z => ht.2 z.abs⟩) k),fun ρ p w => ?_⟩
   refine (theorem_3_5_6 e ⟨0,1/ρ,fun t ht => ⟨one_div_nonneg.mpr (p.le.trans (w t ht)),
     one_div_le_one_div_of_le p (w t ht)⟩⟩).mpr (p186_l03 ?_ k)
   exact fun t ht => ⟨ht.1,fun z => ht.2 (continuousWithinAt_const.div z (p.trans_le (w _ ht.1)).ne')⟩
@@ -380,7 +383,7 @@ theorem exercise_3_5_5 (e : a < b) (h : RI f a b) (c : ContinuousOn g (Icc (lo f
   have z := m (left_mem_Icc.mpr e.le)
   obtain ⟨L,U,W⟩ := compactBounds (z.1.trans z.2) c
   exact (theorem_3_5_6 e ⟨L,U,fun _ hx => W _ (m hx)⟩).mpr
-    (p186_l03 (fun x hx => ⟨hx.1,fun p => hx.2 ((c _ (m hx.1)).comp x p m)⟩)
+    (p186_l03 (t := disc f a b) (fun x hx => ⟨hx.1,fun p => hx.2 ((c _ (m hx.1)).comp p m)⟩)
       ((theorem_3_5_6 e h.2.1).mp h))
 abbrev ContinuousPostcomposition := @exercise_3_5_5 -- 187:33-36
 
@@ -403,7 +406,7 @@ theorem exercise_3_5_6 (e : a < b) (h : RI f a b) (c : ContinuousOn g (Icc (lo f
   have R := W p (p.imp i fun _ _ _ _ _ r => r.trans_lt l)
   rw [(p182_l03 p).2,j] at R
   rw [Real.dist_eq,sub_zero,abs_of_nonneg (by positivity),← mul_lt_mul_iff_left₀ B,
-    div_mul_eq_mul_div,← mul_div_assoc,Finset.sum_mul]
+    div_mul_eq_mul_div,mul_div_assoc,Finset.sum_mul]
   refine lt_of_le_of_lt (Finset.sum_le_sum ?_) R
   intro r hr
   have s := Finset.mem_range.mp hr
@@ -414,8 +417,11 @@ theorem exercise_3_5_6 (e : a < b) (h : RI f a b) (c : ContinuousOn g (Icc (lo f
     have J := mul_le_mul_of_nonneg_right z (show 0 ≤ d by unfold d; positivity)
     unfold d at J; rw [mul_div_cancel₀ _ N.ne'] at J; linarith
   have D := (H.2.1.sub L Q).localBounds
+  have A := D _ U
+  have B' := D _ V
+  simp only [Function.comp_apply,d] at A B'
   exact mul_le_mul_of_nonneg_right (abs_le.mpr
-    ⟨by linarith [(D _ U).1,(D _ V).2],by linarith [(D _ U).2,(D _ V).1]⟩) (by positivity)
+    ⟨by linarith [A.1,B'.2],by linarith [A.2,B'.1]⟩) (by positivity)
 abbrev MeanAbsoluteDisagreementOfTwoTagArrays := @exercise_3_5_6 -- 187:37-54
 
 theorem exercise_3_5_7 (h : RI f a b) (k : NullByPrefixes s)

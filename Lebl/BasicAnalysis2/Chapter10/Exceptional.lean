@@ -27,7 +27,7 @@ lemma denseRational (i : ι) : Dense {x : X ι | x i ∈ rationals} := by
 lemma ratWall (i : ι) : volume {x : X ι | x i ∈ rationals} = 0 := by
   apply measure_mono_null (t := ⋃ q : ℚ, {x : X ι | x i = q})
   · rintro x ⟨q,e⟩; exact mem_iUnion.mpr ⟨q,e.symm⟩
-  exact measure_iUnion_null fun q => Measure.pi_hyperplane (fun _ : ι => volume) i q
+  exact measure_iUnion_null fun q => Measure.pi_hyperplane (fun _ : ι => (volume : Measure ℝ)) i (q:ℝ)
 
 lemma denseFailure {s : Set (X ι)} (d : Dense s) (z : volume s = 0) :
     ¬Riemann (cube ι) (Chi s) := by
@@ -36,7 +36,7 @@ lemma denseFailure {s : Set (X ι)} (d : Dense s) (z : volume s = 0) :
     filter_upwards [localized r (boxNull 0 1),avoids z] with x h hx k
     have n := p123_l36.mp (h k)
     exact n ⟨d x,fun m => hx (interior_subset m)⟩
-  have e : volume (cube ι) = 0 := by simpa [ae_iff] using eq
+  have e : volume (cube ι) = 0 := by rw [ae_iff] at eq; simpa only [not_not,setOf_mem_eq] using! eq
   exact one_ne_zero (cubeVolume.symm.trans e)
 
 theorem exercise_10_1_11_a :
@@ -115,7 +115,7 @@ theorem exercise_10_5_5_c (i : ι) :
     filter_upwards [self_mem_nhdsWithin] with y hy
     simp [Chi,p123_l08,t,indicator,show y ∈ s from hy]
   refine ⟨s,t,j,inter_subset_left,z,n,fun q => n ?_⟩
-  have e : s \ (s \ t) = t := by unfold t; ext; simp; tauto
+  have e : s \ (s \ t) = t := by unfold t; ext; simp
   exact e ▸ minusNull j (nullBoundary q)
 abbrev BadNullDeletion := @exercise_10_5_5_c -- 127:47-48 A dense null trace of rational slices and its complement both fail the Jordan criterion.
 
@@ -131,7 +131,7 @@ lemma heightRegular (i : ι) : Riemann (cube ι) (fun x => popcorn (x i)) := by
   filter_upwards [avoids (ratWall i)] with x h _
   have k : ContinuousAt popcorn (x i) :=
     (continuousWithinAt_univ _ _).mp ((popcornAtCluster (clusterReal _)).mpr h)
-  exact (k.comp x (continuous_apply i).continuousAt).continuousWithinAt
+  exact (k.comp (f := fun v : X ι => v i) (continuous_apply i).continuousAt).continuousWithinAt
 
 theorem exercise_10_4_9 :
     Riemann (cube (Fin 2)) (fun x => popcorn (x 0) * popcorn (x 1)) :=
@@ -151,8 +151,8 @@ theorem exercise_10_2_9_a :
   rw [e] at l
   rw [ContinuousWithinAt,show (if x 0 ∈ rationals then popcorn (x 1) else 0) = 0 by simp [e]]
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds l
-  · intro y; split <;> first | exact (heightRange _).1 | exact le_rfl
-  intro y; split <;> first | exact le_rfl | exact (heightRange _).1
+  · intro y; dsimp only; split <;> first | exact (heightRange _).1 | exact le_rfl
+  intro y; dsimp only; split <;> first | exact le_rfl | exact (heightRange _).1
 abbrev RationalPopcornSurface := exercise_10_2_9_a -- 107:91-98 The second-coordinate height squeezes the entire surface to zero at irrational ordinates.
 
 def p122_l33 (x : X (Fin 2)) := x 0*x 1/(x 0^2+x 1^2)
@@ -178,7 +178,8 @@ theorem exercise_10_4_10 (x : X (Fin 2)) :
     let a : X (Fin 2) := ![r/2,r/2]
     let b : X (Fin 2) := ![r/2,-(r/2)]
     have k : a ∈ ball 0 r ∩ univ ∧ b ∈ ball 0 r ∩ univ := by
-      simp [a,b,mem_ball,dist_pi_lt_iff d,Fin.forall_fin_two,Real.dist_eq,abs_of_pos d]; linarith
+      simp only [a,b,mem_inter_iff,mem_univ,and_true,mem_ball,dist_pi_lt_iff d,Fin.forall_fin_two]
+      simp [Real.dist_eq,abs_of_pos d] <;> linarith
     have e := edist_le_ediam_of_mem (mem_image_of_mem SaddleRatio k.1)
       (mem_image_of_mem SaddleRatio k.2)
     have l : SaddleRatio a = 1/2 := by
@@ -186,7 +187,7 @@ theorem exercise_10_4_10 (x : X (Fin 2)) :
     have m : SaddleRatio b = -(1/2) := by
       simp [SaddleRatio,p122_l33,b]; field_simp; ring
     norm_num [edist_dist,Real.dist_eq,l,m] at e
-    exact e
+    simpa [Spread,p117_l10] using! e
   rename_i h
   apply (proposition_10_4_1 (mem_univ x)).mp
   apply ContinuousWithinAt.div (by fun_prop) (by fun_prop)

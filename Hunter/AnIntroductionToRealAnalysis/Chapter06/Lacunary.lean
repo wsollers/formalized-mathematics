@@ -22,7 +22,7 @@ abbrev FirstDyadicPowers := p078_l20
 
 theorem p083_l08_corrected :
     (∀ k, gaps (dyadic k) = (-1 : ℝ) ^ k) ∧ (∀ n ∉ range dyadic, gaps n = 0) :=
-  ⟨dyadic_strict.injective.extend_apply _ _, fun _ h => zero_off _ h⟩
+  ⟨fun k => dyadic_strict.injective.extend_apply (fun i => (-1 : ℝ)^i) (fun _ => 0) k, fun _ h => zero_off _ h⟩
 
 abbrev SignedDyadicCoefficients := p083_l08_corrected
 
@@ -73,7 +73,8 @@ theorem p083_l23 {x : ℝ} (h : 1 ≤ |x|) :
     obtain ⟨n, hn⟩ := (ha.eventually (gt_mem_nhds zero_lt_one)).exists
     exact hn.not_ge (by rw [(p083_l15 x n).2]; exact one_le_pow₀ h)
   refine ⟨ht, fun hc => ht ?_⟩
-  simpa only [Function.comp_def, atPoint, p077_l07, p083_l08_corrected.1, lac] using
+  unfold lac
+  simpa only [Function.comp_def, atPoint, p077_l07, p083_l08_corrected.1] using
     (theorem_6_30 hc).comp dyadic_strict.tendsto_atTop
 
 abbrev LacunaryTermsOutside := @p083_l23
@@ -99,7 +100,7 @@ theorem p083_l24 :
     simpa using congrArg Inv.inv h
   · intro h
     obtain ⟨N, hN⟩ := eventually_atTop.mp h
-    have hn := dyadic_strict.id_le (N + 2)
+    have hn : N + 2 ≤ dyadic (N + 2) := dyadic_strict.id_le (N + 2)
     have hd := (p083_l36 (N + 2)).1
     apply hN (dyadic (N + 2) + 1) (by omega)
     exact (p083_l36 (N + 2)).2 _ (by omega) (by omega)

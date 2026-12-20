@@ -16,8 +16,8 @@ lemma squaresD (x : E n) : HasFDerivAt squares (act (diagonal fun i => 2*x i)) x
   apply byRows ((differentiableAt_piLp 2).mpr fun i => (coord i).differentiableAt.pow 2)
   intro i j
   change HasDerivAt (fun t : ℝ => (x+t • axis j) i ^ 2) _ 0
-  convert (ray x (axis j) i).pow 2 using 1
-  by_cases e : i = j <;> simp [diagonal_apply,axis,EuclideanSpace.single_apply,e,Ne.symm] <;> ring
+  convert! (ray x (axis j) i).pow 2 using 1
+  by_cases e : i = j <;> simp [diagonal_apply,axis,EuclideanSpace.single_apply,e] <;> ring
 
 theorem exercise_6_3_13_b (s : Fin n → ℝ) (q : ∀ i, s i ^ 2 = 1)
     {A : Mat n n} (u : IsUnit A) : LeftInvOn (unsquare s A) (act A ∘ squares) (orthant s) := by
@@ -61,8 +61,13 @@ def signRoot (s t : ℝ) (y : E 2) : E 2 :=
 
 theorem p405_l35_corrected (s t : ℝ) (a : s^2 = 1) (b : t^2 = 1)
     (y : E 2) (h : 0 ≤ y 0+y 1) (k : 0 ≤ y 0-y 1) : squareDiff (signRoot s t y) = y := by
-  ext i; fin_cases i <;> simp [squareDiff,signRoot,mul_pow,a,b,
-    Real.sq_sqrt (half_nonneg h),Real.sq_sqrt (half_nonneg k)] <;> ring
+  have v := Real.sq_sqrt (div_nonneg h (by norm_num : (0:ℝ) ≤ 2))
+  have w := Real.sq_sqrt (div_nonneg k (by norm_num : (0:ℝ) ≤ 2))
+  ext i; fin_cases i
+  · change (s*√((y 0+y 1)/2))^2 + (t*√((y 0-y 1)/2))^2 = y 0
+    rw [mul_pow,mul_pow,a,b,v,w]; ring
+  · change (s*√((y 0+y 1)/2))^2 - (t*√((y 0-y 1)/2))^2 = y 1
+    rw [mul_pow,mul_pow,a,b,v,w]; ring
 
 theorem example_6_3_1 (x : E 2) :
     D squareDiff x = !![2*x 0,2*x 1;2*x 0,-2*x 1] ∧
@@ -98,7 +103,7 @@ theorem exercise_6_3_12 (s t : ℝ) (a : s^2 = 1) (b : t^2 = 1) :
   have m (y : E 2) (hy : y ∈ T) : signRoot s t y ∈ S := by
     have p := sqrt_pos.mpr (half_pos hy.1)
     have v := sqrt_pos.mpr (half_pos hy.2)
-    intro i; fin_cases i <;> simp [signRoot,← mul_assoc,← pow_two,a,b,p,v]
+    intro i; fin_cases i <;> simp [signRoot,← mul_assoc,← pow_two,a,b,p,v] <;> linarith [hy.1,hy.2]
   have e : squareDiff '' S = T := by
     ext y; constructor
     · rintro ⟨z,hz,rfl⟩

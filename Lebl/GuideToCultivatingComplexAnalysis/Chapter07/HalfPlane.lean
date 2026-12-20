@@ -6,7 +6,7 @@ import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter07
 open Set Filter Complex MeasureTheory MeasureTheory.Measure ProbabilityTheory
-open Real (π)
+open scoped Real
 open scoped Topology NNReal
 
 private def upper := {z : ℂ | 0 < z.im}
@@ -53,14 +53,14 @@ private lemma weightInt {z : ℂ} (a : z ∈ upper) : Integrable (weight z) := b
 
 private lemma weightPos {z : ℂ} (a : z ∈ upper) (t : ℝ) : 0 < weight z t :=
   cauchyPDF_pos z.re (γ := ⟨z.im,le_of_lt a⟩)
-    (by exact_mod_cast (show 0 < z.im from a).ne') t
+    (by intro e; exact (show 0 < z.im from a).ne' (congrArg Subtype.val e)) t
 
 private lemma lineInt {f : ℝ → ℝ} {M : ℝ} (k : Continuous f) (b : ∀ x, |f x| ≤ M)
     {z : ℂ} (a : z ∈ upper) : Integrable (fun t => f t * weight z t) := by
   apply ((weightInt a).const_mul M).mono'
     (k.aestronglyMeasurable.mul (weightInt a).aestronglyMeasurable)
   filter_upwards with t
-  rw [Real.norm_eq_abs,abs_mul,abs_of_pos (weightPos a t)]
+  rw [Real.norm_eq_abs,Pi.mul_apply,abs_mul,abs_of_pos (weightPos a t)]
   exact mul_le_mul_of_nonneg_right (b t) (weightPos a t).le
 
 private lemma truncH {f : ℝ → ℝ} (k : Continuous f) (r : ℝ) :
@@ -122,9 +122,9 @@ theorem exercise_7_2_6 {f : ℝ → ℝ} {M : ℝ} (k : Continuous f) (b : ∀ x
   · intro z hz
     have e : ∫ t, weight z t = 1 :=
       integral_cauchyPDFReal_eq_one z.re (γ := ⟨z.im,le_of_lt hz⟩)
-        (by exact_mod_cast (show 0 < z.im from hz).ne')
-    simp only [Pi.sub_apply,HalfPlaneIntegral,p176_l07,if_pos (show 0 < z.im from hz),add_mul]
-    rw [integral_add (lineInt k b hz) ((weightInt hz).const_mul M),integral_const_mul,e]
+        (by intro e; exact (show 0 < z.im from hz).ne' (congrArg Subtype.val e))
+    simp only [Pi.sub_apply,HalfPlaneIntegral,p176_l07,if_pos (show 0 < z.im from hz),Pi.add_apply,add_mul]
+    erw [integral_add (lineInt k b hz) ((weightInt hz).const_mul M),integral_const_mul,e]
     ring
   let G := fun (z : ℂ) t => f (z.im*t+z.re) * cauchyPDFReal 0 1 t
   have c : Continuous (fun z => ∫ t, G z t) := by
@@ -135,7 +135,7 @@ theorem exercise_7_2_6 {f : ℝ → ℝ} {M : ℝ} (k : Continuous f) (b : ∀ x
         (stronglyMeasurable_cauchyPDFReal 0 1).aestronglyMeasurable)
     intro z
     filter_upwards with t
-    rw [G,Real.norm_eq_abs,abs_mul,abs_of_pos (cauchyPDF_pos 0 one_ne_zero _)]
+    unfold G; rw [Real.norm_eq_abs,abs_mul,abs_of_pos (cauchyPDF_pos 0 one_ne_zero _)]
     exact mul_le_mul_of_nonneg_right (b _) (cauchyPDF_pos 0 one_ne_zero t).le
   exact c.continuousOn.congr (fun z hz => scaled f z hz)
 abbrev UpperHalfPlanePoisson := @exercise_7_2_6

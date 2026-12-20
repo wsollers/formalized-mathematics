@@ -29,7 +29,7 @@ theorem example_4_5_2 :
   constructor
   · intro z
     simp only [shiftedBall,mem_setOf_eq,Matrix.cons_val_zero,Matrix.cons_val_one,zero_sub,
-      norm_neg,norm_one,mem_ball_zero_iff,Real.lt_sqrt (norm_nonneg _) (by norm_num)]
+      norm_neg,norm_one,mem_ball_zero_iff,Real.lt_sqrt (norm_nonneg _)]
     constructor <;> intro h <;> linarith
   refine ⟨![((7/4:ℝ) : ℂ),1],?_,?_⟩
   · norm_num [shiftedBall]
@@ -52,10 +52,14 @@ theorem exercise_4_5_1 {f : ℂ → ℂ} (h : DifferentiableOn ℂ f (ball 0 (Re
     have a := bound x hx
     rw [t,norm_zero] at a
     nlinarith [sq_nonneg ‖3*x 0‖]
-  refine ⟨h.comp (DifferentiableOn.div (by fun_prop) (by fun_prop) ne) ?_,
-    fun z => by simp; ring⟩
+  have d : DifferentiableOn ℂ (fun x : Space 2 => 3*x 0 / (3+x 1)) shiftedBall := by
+    simp only [div_eq_mul_inv]
+    apply DifferentiableOn.mul (by fun_prop)
+    exact DifferentiableOn.inv (by fun_prop) ne
+  refine ⟨h.comp d ?_,fun z => by simp⟩
   intro x hx
-  rw [mem_ball_zero_iff,Real.lt_sqrt (norm_nonneg _) (by norm_num),norm_div,div_pow]
+  dsimp only
+  rw [mem_ball_zero_iff,Real.lt_sqrt (norm_nonneg _),norm_div,div_pow]
   exact (div_lt_iff₀ (sq_pos_of_pos (norm_pos_iff.mpr (ne x hx)))).mpr (bound x hx)
 abbrev ShiftedBallRationalRetraction := @exercise_4_5_1
 

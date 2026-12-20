@@ -41,8 +41,8 @@ theorem example_5_3_2 : area (fun t => t^2) 0 1 = 1/3 := by
   rw [everywhere (F := fun t => t^3/3) (by fun_prop) ?_]
   · norm_num
   intro t
-  convert ((hasDerivAt_id' t).fun_pow 3).div_const 3 using 1
-  norm_num; ring
+  convert! ((hasDerivAt_id' t).fun_pow 3).div_const 3 using 1
+  norm_num
 abbrev SquareOnUnitInterval := example_5_3_2
 
 theorem exercise_5_3_3 (h : ContinuousOn F (Icc a b)) (i : RI f a b) {s : Set ℝ} (hs : s.Finite)
@@ -87,7 +87,7 @@ theorem remark_5_3_4 (h : RI f a b) (hc : c ∈ Icc a b) :
   constructor
   · obtain ⟨K,k,w⟩ := p202_l16 h hc
     have l : LipschitzOnWith ⟨K,k.le⟩ (area f c) (Icc a b) :=
-      LipschitzOnWith.of_dist_le_mul fun x i y j => by simpa [Real.dist_eq] using w x i y j
+      LipschitzOnWith.of_dist_le_mul fun x i y j => by simpa [Real.dist_eq] using! w x i y j
     exact l.continuousOn
   intro x hx t
   rw [Chapter04.definition_4_1_1]
@@ -162,7 +162,7 @@ theorem example_5_3_6 : area (fun x => x*cos (x^2)) 0 (√π) = 0 := by
   rw [everywhere (F := fun x => sin (x^2)/2) (by fun_prop) ?_]
   · simp [sq_sqrt pi_pos.le]
   intro x
-  convert (((hasDerivAt_id' x).fun_pow 2).sin).div_const 2 using 1
+  convert! (((hasDerivAt_id' x).fun_pow 2).sin).div_const 2 using 1
   norm_num; ring
 abbrev QuadraticPhaseIntegral := example_5_3_6
 
@@ -172,7 +172,9 @@ theorem exercise_5_3_5 (e : a ≤ b) (l : COne F f a b) (r : COne G g a b) :
   have t := theorem_5_3_1 (l.cont.mul r.cont) (fun x hx =>
     ((l.1 x (Ioo_subset_Icc_self hx)).mul (r.1 x (Ioo_subset_Icc_self hx))).hasDerivAt
       (Icc_mem_nhds hx.1 hx.2)) w.1
-  linarith [w.2]
+  have h := w.2
+  simp only [Pi.mul_def] at h t
+  linarith
 abbrev IntegrationByParts := @exercise_5_3_5
 
 theorem exercise_5_3_6 (l : COne F f a b) (r : COne G f a b) :

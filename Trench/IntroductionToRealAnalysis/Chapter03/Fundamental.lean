@@ -53,7 +53,7 @@ theorem exercise_3_3_15 (h : RI f a b) (i : c ∈ Icc a b) :
   intro H
   obtain ⟨k,M,t,w⟩ := theorem_3_3_10 h i
   rw [show H = fun x => -area f c x from funext fun x => (p188_l49 f x c).1]
-  exact ⟨k.neg,⟨M,t,fun x hx y hy => by simpa [neg_sub_neg,abs_sub_comm] using w x hx y hy⟩,
+  exact ⟨k.neg,⟨M,t,fun x hx y hy => by simpa [neg_sub_neg,abs_sub_comm,← sub_eq_neg_add] using w x hx y hy⟩,
     fun x hx l => (theorem_3_3_11 h i hx l).neg⟩
 abbrev MovingLowerEndpoint := @exercise_3_3_15 -- 160:85-91
 
@@ -79,7 +79,7 @@ theorem p153_l33 (i : Antiderivative F f a b) (c : ℝ) :
     (fun t ht => by
       have k : t ∈ Ioo a b := ⟨ht.1,ht.2.trans_le hx.2⟩
       simpa only [sub_self] using (i.2 _ k).sub (j.2 _ k)) (example_5_1_11 hx.1 0).1
-  rw [(example_5_1_11 hx.1 0).2] at e
+  rw [(example_5_1_11 hx.1 0).2, Pi.sub_apply, Pi.sub_apply] at e
   linarith
 abbrev PrimitivesDifferByConstants := @p153_l33 -- 153:33-35
 
@@ -146,7 +146,7 @@ theorem exercise_3_3_13 (e : a < b) (h : RI f a b) (k : ∀ x ∈ Icc a b, 0 ≤
     exact le_antisymm (by linarith [(theorem_3_3_9 l r).2]) L
   have D := (theorem_5_3_3 h).2 x hx C
   have Z := (hasDerivWithinAt_const x (Icc a b) (0:ℝ)).congr H (H hx)
-  exact t.ne (Z.unique (uniqueDiffOn_Icc e hx) D)
+  exact t.ne (UniqueDiffWithinAt.eq_deriv _ (uniqueDiffOn_Icc e x hx) Z D)
 abbrev StrictPositivityAtOneContinuityPoint := @exercise_3_3_13 -- 160:79-82
 
 theorem theorem_3_3_15 (i : DerivativesOn F f (Icc a b)) (j : DerivativesOn G g (Icc a b))

@@ -86,7 +86,7 @@ theorem p186_l28 (e : c ∈ Ioo (0:ℝ) 1) :
   obtain ⟨w₁,w₂⟩ := endpoints m.le w ⟨_,right_mem_Icc.mpr m.le,y⟩ ⟨_,left_mem_Icc.mpr m.le,x⟩
   refine ⟨(Part.cell l).join ((Part.cell m).join (.cell r)),?_,?_⟩
   · simp only [Part.join_knots,Part.cell_knots]; ext; simp; tauto
-  · simp [Part.L,Part.U,Part.sum,u₁,u₂,v₁,v₂,w₁,w₂]; ring
+  · simp [Part.L,Part.U,Part.sum,u₁,u₂,v₁,v₂,w₁,w₂]
 abbrev ThreeCellsAroundTheJump := @p186_l28
 
 theorem exercise_5_1_5 : Has (fun x => if 0 < x then 1 else 0) (-1) 1 1 := by
@@ -178,8 +178,8 @@ theorem exercise_5_1_14 :
   have z := allSums k.1 (denseSums w fun x y _ e hy => by
     obtain ⟨u,i,j,l⟩ := exists_irrational_btwn e
     obtain ⟨q,m,n⟩ := exists_rat_btwn e
-    exact ⟨⟨u,⟨j.le,l.le⟩,by simp [f,g,i,show u < 1/2 by linarith]⟩,
-      ⟨q,⟨m.le,n.le⟩,by simp [f,gq,show ¬(1:ℝ)-q < 1/2 by linarith]⟩⟩)
+    exact ⟨⟨u,⟨j.le,l.le⟩,by simp [f,g,i,show u < 1/2 by linarith]; linarith⟩,
+      ⟨q,⟨m.le,n.le⟩,by simp [f,gq,show ¬(1:ℝ)-q < 1/2 by linarith]; linarith⟩⟩)
   linarith [z.1,z.2,k.2.2]
 abbrev RationalReflectionScramblesStep := exercise_5_1_14
 
@@ -217,7 +217,7 @@ theorem exercise_5_2_11 : Has Chapter03.popcorn 0 1 0 ∧
       have j : n ≤ q.den := le_of_not_gt fun r => i ⟨⟨by linarith [hx.1],by linarith [hx.2]⟩,q,rfl,r⟩
       rw [Chapter03.popcorn_rat,div_le_iff₀ (by exact_mod_cast q.den_pos : (0:ℝ) < q.den),mul_comm]
       exact ((div_lt_iff₀ (half_pos u)).mp (t.trans_le (by exact_mod_cast j))).le
-    simp [Chapter03.popcorn,q,u.le]
+    simp [Chapter03.popcorn,q,u.le]; positivity
   have i := (example_5_1_11 zero_le_one (ε/2)).1
   have j := (p.add_bounds k.1.2.1 i.2.1).2
   have m := (proposition_5_2_6 zero_le_one ⟨_,_,h⟩ (k.1.2.1.add i.2.1) w).2.1

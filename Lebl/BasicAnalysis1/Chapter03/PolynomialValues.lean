@@ -59,13 +59,13 @@ abbrev DominantIntegerPower := p135_l21
 theorem p135_l28 {d : ℕ} (h : Odd d) (x : ℝ) : (-x)^d = -(x^d) := h.neg_pow x
 abbrev NegateOddPower := @p135_l28
 abbrev p136_l29 := @p135_l28
-abbrev OddPowerSignHint := p136_l29
+abbrev OddPowerSignHint := @p136_l29
 
 theorem monicRight (h : p.Monic) (d : 0 < p.natDegree) : Tendsto p.eval atTop atTop :=
   p.tendsto_atTop_of_leadingCoeff_nonneg (natDegree_pos_iff_degree_pos.mp d)
     (by rw [h.leadingCoeff]; exact zero_le_one)
 theorem p135_l09 (h : p.Monic) (d : 0 < p.natDegree) :
-    ∃ M : ℕ, 0 < M ∧ 0 < p.eval M :=
+    ∃ M : ℕ, 0 < M ∧ 0 < p.eval (M:ℝ) :=
   ((eventually_gt_atTop 0).and
     ((monicRight h d).comp tendsto_natCast_atTop_atTop |>.eventually (eventually_gt_atTop 0))).exists
 abbrev PositiveIntegerSample := @p135_l09
@@ -75,7 +75,7 @@ theorem p135_l25 (h : p.Monic) (d : Odd p.natDegree) : Tendsto p.eval atBot atBo
     rw [comp_neg_X_leadingCoeff_eq,d.neg_one_pow,h.leadingCoeff]; norm_num
   have t := (p.comp (-X)).tendsto_atBot_of_leadingCoeff_nonpos
     (natDegree_pos_iff_degree_pos.mp k) l
-  simpa [Function.comp_def] using t.comp (tendsto_neg_atBot_atTop (α := ℝ))
+  simpa [Function.comp_def] using t.comp (tendsto_neg_atBot_atTop (G := ℝ))
 abbrev OddMonicNegativeTail := @p135_l25
 theorem exercise_3_3_5 (h : p.Monic) (d : Odd p.natDegree) :
     ∃ K : ℕ, 0 < K ∧ p.eval (-(K:ℝ)) < 0 := by
@@ -109,7 +109,7 @@ theorem monicEvenLeft (h : p.Monic) (e : Even p.natDegree) (d : 0 < p.natDegree)
   have k : (p.comp (-X)).Monic := by
     rw [Monic,comp_neg_X_leadingCoeff_eq,e.neg_one_pow,h.leadingCoeff,one_mul]
   have t := monicRight k (by simpa [natDegree_comp] using d)
-  simpa [Function.comp_def] using t.comp (tendsto_neg_atBot_atTop (α := ℝ))
+  simpa [Function.comp_def] using t.comp (tendsto_neg_atBot_atTop (G := ℝ))
 theorem exercise_3_3_6 (h : p.Monic) (e : Even p.natDegree) (d : 0 < p.natDegree)
     (z : p.eval 0 < 0) : ∃ x y : ℝ, x < 0 ∧ 0 < y ∧ x ≠ y ∧ p.eval x = 0 ∧ p.eval y = 0 := by
   obtain ⟨a,l,u⟩ := ((eventually_lt_atBot 0).and
@@ -146,6 +146,7 @@ theorem exercise_3_3_17 (h : range p.eval = univ) : Odd p.natDegree := by
   · obtain ⟨x,t⟩ := exercise_3_3_16 u (by rwa [q])
     obtain ⟨y,r⟩ := s (((unitLead p).eval x-1)*p.leadingCoeff)
     have k := t y
+    dsimp only at r
     rw [v y,r,mul_div_cancel_right₀ _ (leadingCoeff_ne_zero.mpr n)] at k
     linarith
   exact e

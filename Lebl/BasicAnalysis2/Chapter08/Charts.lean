@@ -53,25 +53,26 @@ theorem example_8_5_3 : range pinch = {y : E 2 | y 0 = 0 → y 1 = 0} ∧
   have e : range pinch = {y : E 2 | y 0 = 0 → y 1 = 0} := by
     ext y
     constructor
-    · rintro ⟨x,rfl⟩; simp [pinch,plane]
+    · rintro ⟨x,rfl⟩; simp [pinch,plane]; tauto
     intro h
     refine ⟨plane (y 0) (y 1/y 0),?_⟩
     by_cases hy : y 0 = 0
     · ext i; fin_cases i <;> simp [pinch,plane,hy,h hy]
-    · ext i; fin_cases i <;> simp [pinch,plane,hy]
+    · ext i; fin_cases i <;> simp [pinch,plane,hy] <;> field_simp
   refine ⟨e,?_,?_,?_,?_,?_⟩
   · intro z
     exact ⟨fun h => congrArg (fun u : E 2 => u 0) h,fun h => by ext i; fin_cases i <;> simp [pinch,plane,h]⟩
   · intro z hz w _ h
-    have a : z 0 = w 0 := congrArg (fun u : E 2 => u 0) h
-    have b : z 0*z 1 = w 0*w 1 := congrArg (fun u : E 2 => u 1) h
+    have a := congrArg (fun u : E 2 => u 0) h
+    change z 0 = w 0 at a
+    have b : z 0*z 1 = w 0*w 1 := by exact congrArg (fun u : E 2 => u 1) h
     rw [← a] at b
     ext i; fin_cases i; exact a; exact mul_left_cancel₀ hz b
   · intro ho
     rw [e] at ho
     have c : Continuous (fun t : ℝ => plane 0 t) := continuousPlane continuous_const continuous_id
     have q := (c.tendsto 0).eventually (ho.mem_nhds (show plane 0 0 ∈ _ by simp [plane]))
-    obtain ⟨t,ht,h⟩ := (self_mem_nhdsWithin.and (q.filter_mono (nhdsWithin_le_nhds (s := {(0:ℝ)}ᶜ)))).exists
+    obtain ⟨t,ht,h⟩ := ((eventually_mem_set.mpr self_mem_nhdsWithin).and (q.filter_mono (nhdsWithin_le_nhds (s := {(0:ℝ)}ᶜ)))).exists
     exact ht (h rfl)
   · intro hc
     rw [e] at hc
@@ -86,8 +87,8 @@ theorem example_8_5_3 : range pinch = {y : E 2 | y 0 = 0 → y 1 = 0} ∧
       have x : HasFDerivAt (fun u : E 2 => u 0) (coord 0) z := (coord 0).hasFDerivAt
       have y : HasFDerivAt (fun u : E 2 => u 1) (coord 1) z := (coord 1).hasFDerivAt
       fin_cases i
-      · convert x using 1; ext v; simp [p025_l44,coord,Fin.sum_univ_two]
-      · convert x.mul y using 1; ext v; simp [p025_l44,coord,Fin.sum_univ_two]; ring
+      · convert! x using 1; ext v; simp [p025_l44,coord,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail]
+      · convert! x.mul y using 1; ext v; simp [p025_l44,coord,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail]; ring
     · rw [p051_l11]
       change (Matrix.toEuclideanLin !![1,0;z 1,z 0]).det ≠ 0 ↔ z 0 ≠ 0
       rw [Matrix.toEuclideanLin_eq_toLin_orthonormal,LinearMap.det_toLin]
@@ -113,7 +114,7 @@ theorem p054_l41 : ∃ e : ℝ ≃ₜ ℝ, (∀ t, e t = t^3) ∧ HasDerivAt e 0
     (show Odd 3 by decide).strictMono_pow) cubeOnto).toHomeomorph
   have d : HasDerivAt e 0 0 := by
     change HasDerivAt (fun t : ℝ => t^3) 0 0
-    simpa using (hasDerivAt_id' (0:ℝ)).pow 3
+    simpa using! (hasDerivAt_id' (0:ℝ)).pow 3
   refine ⟨e,fun _ => rfl,d,e.isOpenMap,?_⟩
   intro h
   have e0 : e 0 = 0 := by change (0:ℝ)^3 = 0; norm_num
@@ -170,7 +171,7 @@ theorem p055_l03 (x y : ℝ) (h : x^2+y^2 = 1) (hy : y ≠ 0) :
       ∀ᶠ z : ℝ × ℝ in 𝓝 (x,y), z.1^2+z.2^2 = 1 ↔ z.2 = g z.1 := by
   have hx : |x| < 1 := by nlinarith [sq_abs x,sq_pos_of_ne_zero hy,abs_nonneg x]
   have s : ContDiffAt ℝ 1 (fun t : ℝ => √(1-t^2)) x :=
-    (contDiffAt_const.sub (contDiffAt_id.pow 2)).sqrt (by nlinarith [sq_pos_of_ne_zero hy])
+    (contDiffAt_const.sub (contDiffAt_id.pow 2)).sqrt (by simp only [id_eq]; nlinarith [sq_pos_of_ne_zero hy])
   have a : ∀ᶠ z : ℝ × ℝ in 𝓝 (x,y), |z.1| < 1 :=
     (continuous_fst.abs.tendsto (x,y)).eventually (gt_mem_nhds hx)
   refine ⟨by simpa using (((hasDerivAt_id' y).pow 2).const_add (x^2)).sub_const 1,?_⟩
@@ -194,12 +195,12 @@ theorem exercise_8_5_2_b (φ : ℝ → ℝ) (c : ContDiff ℝ 1 φ) (z : E 2) :
 abbrev SmoothShearMatrix := exercise_8_5_2_b -- 58:17-17 Use the coordinate formula from the earlier shear calculation.
 theorem exercise_8_5_2_c (a : ℝ) :
     LeftInverse (op !![1,0;-a,1]) (op !![1,0;a,1]) ∧ RightInverse (op !![1,0;-a,1]) (op !![1,0;a,1]) := by
-  constructor <;> intro v <;> ext i <;> fin_cases i <;> simp [p025_l44,Fin.sum_univ_two] <;> ring
+  constructor <;> intro v <;> ext i <;> fin_cases i <;> simp [p025_l44,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail] <;> ring
 abbrev InverseShearMatrix := exercise_8_5_2_c -- 58:18-18 Negate the variable lower-left entry for a two-sided inverse.
 
 def cubes (x : E n) : E n := WithLp.toLp 2 fun i => (x i)^3
 theorem exercise_8_5_4 (n : ℕ) : Bijective (cubes (n := n)) ∧ ContDiff ℝ 1 (cubes (n := n)) ∧
-    HasFDerivAt (cubes (n := n)) 0 0 := by
+    HasFDerivAt (cubes (n := n)) (0 : E n →L[ℝ] E n) 0 := by
   refine ⟨⟨?_,?_⟩,(contDiff_piLp 2).mpr (fun i => (coord i).contDiff.pow 3),vectorDerivative.mpr ?_⟩
   · intro x y h
     ext i
@@ -285,7 +286,7 @@ theorem example_8_5_7 :
     rw [contDiff_piLp]; intro i; fin_cases i <;> simp [joint,plane] <;> fun_prop
   have e : joint (0,0) = 0 := by ext i; fin_cases i <;> norm_num [joint,plane]
   have j : fderiv ℝ joint (0,0) ∘L .inr ℝ ℝ (E 2) = op !![0,-3;1,1] := by
-    ext v i; fin_cases i <;> simp [p057_l46,plane,p025_l44,Fin.sum_univ_two] <;> ring
+    ext v i; fin_cases i <;> simp [p057_l46,plane,p025_l44,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail] <;> ring
   have b := opRegular (!![0,-3;1,1] : Mat 2 2) (by norm_num [Matrix.det_fin_two])
   rw [← j] at b
   have h := c.contDiffAt (x := ((0:ℝ),(0:E 2)))

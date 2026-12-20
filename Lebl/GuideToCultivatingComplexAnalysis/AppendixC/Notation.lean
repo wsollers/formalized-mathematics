@@ -57,7 +57,7 @@ abbrev p294_l12_inv (f : X → Y) (hf : Function.Bijective f) : Y → X :=
 abbrev InverseOfBijection := @p294_l12_inv
 
 abbrev p294_l16 (f : X → Y) (S : Set X) :
-    (S.restrict f : S → Y) = fun x ↦ f x :=
+    (S.restrict f : S → Y) = fun x : S ↦ f x :=
   Set.restrict_eq f S
 abbrev RestrictionFormula := @p294_l16
 

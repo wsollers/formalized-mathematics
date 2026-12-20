@@ -70,17 +70,19 @@ theorem p153_l14 (o : IsOpen U) (a : Differentiable ℂ z) (b : Differentiable �
       intro x hx
       have m : z x ≠ 0 := hx.1.2
       have n : w x ≠ 0 := hx.2.2
+      simp only [Pi.sub_apply,Pi.add_apply,Pi.mul_apply]
       rw [sub_eq_iff_eq_add.mp (e hx)]; field_simp; ring)
   obtain ⟨G,s,u,v⟩ := glue_pair A ((b.differentiableOn.mul (d false)).sub zi)
     (b.differentiableOn.mul (d true)) (by
       intro x hx
       have m : z x ≠ 0 := hx.1.2
       have n : w x ≠ 0 := hx.2.2
+      simp only [Pi.sub_apply,Pi.add_apply,Pi.mul_apply]
       rw [sub_eq_iff_eq_add.mp (e hx)]; field_simp; ring)
   refine ⟨F,G,r,s,fun x hx => ?_⟩
   rcases ne x hx with h|h
-  · rw [l ⟨hx,h⟩,u ⟨hx,h⟩]; field_simp; ring
-  rw [k ⟨hx,h⟩,v ⟨hx,h⟩]; field_simp; ring
+  · rw [l ⟨hx,h⟩,u ⟨hx,h⟩]; simp only [Pi.sub_apply,Pi.add_apply,Pi.mul_apply]; field_simp; ring
+  rw [k ⟨hx,h⟩,v ⟨hx,h⟩]; simp only [Pi.sub_apply,Pi.add_apply,Pi.mul_apply]; field_simp; ring
 abbrev SplitTransitionGivesBezout := @p153_l14
 
 lemma obstruction (o : IsOpen U) (a : Differentiable ℂ z) (b : Differentiable ℂ w)
@@ -94,8 +96,9 @@ lemma obstruction (o : IsOpen U) (a : Differentiable ℂ z) (b : Differentiable 
   obtain ⟨G,m,q⟩ := k _ s
   have eq : EqOn (fun y => w y * F y - z y * G y) (fun _ => 1) W := by
     apply p025_l23 u (of_joint u.1 ((b.differentiableOn.mul i).sub (a.differentiableOn.mul m)))
-      (of_joint u.1 differentiableOn_const) (sub hy).2
+      (of_joint u.1 (differentiableOn_const _)) (sub hy).2
     filter_upwards [v.mem_nhds hy] with y h
+    simp only [Pi.sub_apply,Pi.mul_apply]
     rw [j h,q h,e y (sub h).1]
   simpa [l,t] using eq hx
 
@@ -125,7 +128,7 @@ lemma puncture_domain : Chapter00.p006_l08 puncture := by
       simp [Space,p013_l04,Module.finrank_pi_fintype,finrank_real_complex]
     exact_mod_cast h
   exact ⟨isOpen_univ.sdiff isClosed_singleton,
-    by simpa [puncture] using isConnected_compl_singleton_of_one_lt_rank rank (0 : Space 2)⟩
+    by simpa [puncture,compl_eq_univ_sdiff] using isConnected_compl_singleton_of_one_lt_rank rank (0 : Space 2)⟩
 
 lemma puncture_patch : patch puncture univ puncture := by
   refine ⟨puncture_domain.1,puncture_domain.2.nonempty,fun _ h => ⟨h,mem_univ _⟩,
@@ -154,8 +157,11 @@ theorem p140_l07 (z w : ℂ) (a : z ≠ 0) (b : w ≠ 0) :
     rw [mul_conj,mul_conj,← ofReal_add]
     exact ofReal_ne_zero.mpr (add_pos (normSq_pos.mpr a) (normSq_pos.mpr b)).ne'
   dsimp
-  field_simp
-  ring
+  rw [← one_div]
+  field_simp [p]
+  <;> ring_nf
+  rw [← add_mul, mul_inv_cancel₀]
+  simpa [add_comm,mul_comm] using p
 abbrev RadialSplittingIdentity := p140_l07
 
 theorem example_4_4_3 : ¬ Subsingleton (Dolbeault puncture_domain.1 0 1) := by
@@ -180,16 +186,17 @@ theorem p140_l15 :
     rcases coord_ne x hx with h|h
     · exact (add_pos_of_pos_of_nonneg (normSq_pos.mpr h) (normSq_nonneg _)).ne'
     exact (add_pos_of_nonneg_of_pos (normSq_nonneg _) (normSq_pos.mpr h)).ne'
+  have proj (j : Fin 2) : ContDiff ℝ ∞ (fun z : Space 2 => z j) := by fun_prop
   have smooth (j : Fin 2) : ContDiff ℝ ∞ (fun z : Space 2 => conj (z j)) :=
-    conjCLE.contDiff.comp (contDiff_apply j)
-  have dr : ContDiff ℝ ∞ r := ((contDiff_apply _).mul (smooth 0)).add
-    ((contDiff_apply _).mul (smooth 1))
+    conjCLE.contDiff.comp (proj j)
+  have dr : ContDiff ℝ ∞ r := ((proj 0).mul (smooth 0)).add
+    ((proj 1).mul (smooth 1))
   have d (i) : ContDiffOn ℝ ∞ (radialPrimitive i) (A.W i) := by
-    cases i
-    · exact (smooth 1).contDiffOn.div ((contDiff_apply 0).mul dr).contDiffOn
-        (fun x hx => mul_ne_zero hx.2 (ne x hx.1))
-    exact (smooth 0).neg.contDiffOn.div ((contDiff_apply 1).mul dr).contDiffOn
-      (fun x hx => mul_ne_zero hx.2 (ne x hx.1))
+    cases i <;> unfold radialPrimitive <;> simp only [Bool.false_eq_true,if_false,if_true,div_eq_mul_inv]
+    · exact (smooth 1).contDiffOn.mul (((proj 0).mul dr).contDiffOn.inv
+        (fun x hx => mul_ne_zero hx.2 (ne x hx.1)))
+    exact (smooth 0).neg.contDiffOn.mul (((proj 1).mul dr).contDiffOn.inv
+      (fun x hx => mul_ne_zero hx.2 (ne x hx.1)))
   have eq (i j) : EqOn (fun x => radialPrimitive i x - radialPrimitive j x)
       (edge (fun x => x 0) (fun x => x 1) i j) (A.W i ∩ A.W j) := by
     intro x hx
@@ -203,7 +210,7 @@ theorem p140_l15 :
   rintro ⟨u,h⟩
   exact example_4_6_3.2 ⟨fun i x => radialPrimitive i x - u x,
     fun i => p145_l03 (A.op i) (t i) (solve_restrict h (A.sub i)),
-    fun i j x hx => by rw [sub_sub_sub_cancel_right,eq i j hx]⟩
+    fun i j x hx => by dsimp only; rw [sub_sub_sub_cancel_right]; exact eq i j hx⟩
 abbrev ExplicitNonexactRadialForm := p140_l15
 
 theorem exercise_4_4_11_patch (o : IsOpen U) (p : patch U W V) (h : (0 : Space n) ∈ W)
@@ -249,6 +256,7 @@ theorem exercise_4_4_8_nonempty {D K : Set (Space 2)} (u : Chapter00.p006_l08 D)
       have t₀ : v ∈ D \ K := hv
       have i := eq v t₀
       rw [← x t₀,← y t₀] at i
+      simp only [Pi.sub_apply,Pi.mul_apply,z,w] at i ⊢
       linear_combination i)
   have kc : HasCompactSupport L := by
     have hc : IsCompact (K ∪ (tsupport H ∪ tsupport J)) := k.union (IsCompact.union kH kJ)
@@ -262,7 +270,7 @@ theorem exercise_4_4_8_nonempty {D K : Set (Space 2)} (u : Chapter00.p006_l08 D)
     have u : J v = 0 := by
       by_contra ne
       exact bad (Or.inr (Or.inr (subset_closure (show v ∈ support J from ne))))
-    exact hv (by rw [mL i,j,u]; ring)
+    exact hv (by rw [mL i,Pi.sub_apply,Pi.mul_apply,Pi.mul_apply,j,u]; ring)
   have zero := exterior_zero isOpen_univ isPreconnected_univ (unbounded_space (0 : Fin 2))
     dL kc (mem_univ p)
   rw [eL (s hp)] at zero

@@ -60,7 +60,8 @@ theorem exercise_9_3_3 (o : IsOpen U) (n : U.Nonempty) (b : IsBounded U) :
     let y : ℂ := ((|R|+1:ℝ):ℂ)
     have j : y ∉ closure U := fun m => by
       have w := v y m
-      simp [y,abs_of_pos (show 0 < |R|+1 by positivity)] at w
+      unfold y at w
+      rw [Complex.norm_real,Real.norm_eq_abs,abs_of_pos (show 0 < |R|+1 by positivity)] at w
       linarith [le_abs_self R]
     exact j (subset_closure (s (fun m => j m.1)))
   exact a.exists_accPt_of_subset_isCompact
@@ -86,7 +87,7 @@ theorem exercise_9_3_5 (u : PlaneDomain U) : Simply U ↔
   intro L l a
   have m : Monotone E := monotone_nat_of_le_succ fun n => (e n).trans interior_subset
   have c : U ⊆ ⋃ n, interior (E n) := by
-    rw [← r]; exact iUnion_subset fun n => (e n).trans (subset_iUnion _ (n+1))
+    rw [← r]; exact iUnion_subset fun n => (e n).trans (subset_iUnion (fun i => interior (E i)) (n+1))
   obtain ⟨n,b⟩ := a.elim_directed_cover _ (fun _ => isOpen_interior) (l.trans c)
     (show Monotone (fun i => interior (E i)) from fun _ _ j => interior_mono (m j)).directed_le
   exact (exercise_9_3_4 (b.trans interior_subset)).trans (by rw [h]; exact s n)
@@ -113,7 +114,7 @@ private lemma joinCompact {B : Set ℂ} (k : IsCompact K) (b : IsCompact B) :
     rw [mem_convexJoin]
     constructor
     · rintro ⟨x,hx,y,hy,s,t,hs,ht,e,rfl⟩
-      exact ⟨(x,y,s),⟨hx,hy,hs,by linarith⟩,by simp [f,show 1-s=t by linarith]⟩
+      exact ⟨(x,y,s),⟨hx,hy,hs,by linarith⟩,by simp only [f,show 1-s=t by linarith]⟩
     rintro ⟨⟨x,y,s⟩,⟨hx,hy,hs,ht⟩,rfl⟩
     exact ⟨x,hx,y,hy,s,1-s,hs,sub_nonneg.mpr ht,by ring,rfl⟩
   rw [a]; exact (k.prod (b.prod isCompact_Icc)).image (by unfold f; fun_prop)
@@ -128,6 +129,7 @@ private lemma smallHull (n : ℕ) (t : Finset ℂ) (s : ↑t ⊆ K) (h : t.card 
     · simp
     obtain ⟨x,hx⟩ := a
     have k : K ⊆ layerJoin K n := by
+      clear ih h
       induction n with
       | zero => exact Subset.rfl
       | succ i j => exact subset_convexJoin_left ⟨x,j (s hx)⟩
@@ -149,7 +151,7 @@ lemma compactConvexHull (k : IsCompact K) : IsCompact (convexHull ℝ K) := by
     rw [Subset.antisymm this (a 3).2]; exact (a 3).1
   rw [convexHull_eq_union]
   exact iUnion_subset fun t => iUnion_subset fun s => iUnion_subset fun h =>
-    smallHull 3 t s (by simpa [Complex.finrank_real_complex] using h.card_le_finrank_succ)
+    smallHull 3 t s (by simpa [Complex.finrank_real_complex] using h.card_le_finrank_succ.trans (Nat.add_le_add_right (Submodule.finrank_le _) 1))
 
 theorem exercise_9_3_7 : Convex ℝ U ↔ ∀ K ⊆ U, IsCompact K → affineHullTest K ⊆ U := by
   constructor
@@ -163,7 +165,7 @@ theorem exercise_9_3_7 : Convex ℝ U ↔ ∀ K ⊆ U, IsCompact K → affineHul
            _ = _ := by rw [map_add,map_smul,map_smul]; simp [mul_comm]
     exact b.not_ge (hz f ⟨_,_,_,funext e⟩ u fun _ m => (l _ (subset_convexHull ℝ K m)).le)
   intro h x hx y hy a b i j e
-  apply h {x,y} (by simp [hx,hy]) ((finite_singleton y).insert x).isCompact
+  apply h {x,y} (insert_subset hx (singleton_subset_iff.mpr hy)) ((finite_singleton y).insert x).isCompact
   rintro _ ⟨c,d,t,rfl⟩ M v
   have A := v x (by simp)
   have B := v y (by simp)

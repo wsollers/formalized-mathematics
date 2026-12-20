@@ -92,7 +92,7 @@ private theorem linear_remainder {u : ℝ → ℝ} (i : DerivativesOn G g (Icc a
     (fun j hj y hy => ((H j hj _ (S (uIoo_subset_uIcc_self hy))).mono S).hasDerivAt
       (Icc_mem_nhds hy.1 hy.2))
   norm_num [Chapter02.partialJet,Chapter02.p107_l35,Finset.sum_range_succ,D,Nat.factorial] at r
-  rw [r,abs_mul,abs_div,abs_of_nonneg (sq_nonneg _),abs_of_pos (by norm_num : (0:ℝ) < 2)]
+  rw [r,abs_mul,abs_div,abs_of_nonneg (sq_nonneg (x-t)),abs_of_pos (by norm_num : (0:ℝ) < 2)]
   exact mul_le_mul_of_nonneg_right
     (div_le_div_of_nonneg_right (k _ (S (uIoo_subset_uIcc_self hz))) (by norm_num)) (sq_nonneg _)
 
@@ -172,9 +172,9 @@ private theorem transport_grid (p : Part c d) (m : MonotoneOn G (Icc c d))
       exact ⟨_,hu,rfl⟩
     rintro ⟨z,hz,rfl⟩
     exact ⟨G z,⟨m l hz hz.1,m hz r hz.2⟩,rfl⟩
-  | join p q L R =>
-    have l := Icc_subset_Icc le_rfl q.le
-    have r := Icc_subset_Icc p.le le_rfl
+  | @join a b c p q L R =>
+    have l : Icc a b ⊆ Icc a c := Icc_subset_Icc le_rfl q.le
+    have r : Icc b c ⊆ Icc a c := Icc_subset_Icc p.le le_rfl
     obtain ⟨s,i,u⟩ := L (m.mono l) (k.mono l) w.1
     obtain ⟨t,j,v⟩ := R (m.mono r) (k.mono r) w.2
     exact ⟨s.join t,⟨i,j⟩,by simp only [Part.tag,rsTag,u,v,implies_true]⟩
@@ -207,7 +207,7 @@ theorem p157_l43 (m : MonotoneOn G (Icc c d)) (i : DerivativesOn G g (Icc c d))
   obtain ⟨p,hp⟩ := smallGrid j.1 P
   obtain ⟨u₁,u₂⟩ := lt_min_iff.mp ((width_lt p P).mpr hp)
   obtain ⟨w₁,w₂⟩ := lt_min_iff.mp u₁
-  obtain ⟨q,hq,Q⟩ := transport_grid (f := f) p m k (p.imp ((width_lt p (div_pos v z)).mp u₂)
+  obtain ⟨q,hq,Q⟩ := transport_grid (f := f) (δ := δ) p m k (p.imp ((width_lt p (div_pos v z)).mp u₂)
     (fun x y X Y Z W => by
       have a := derivative_bound i B (show y ∈ Icc c d from ⟨X.trans Y.le,Z⟩) ⟨X,Y.le.trans Z⟩
       rw [abs_of_pos (sub_pos.mpr Y)] at a
@@ -289,7 +289,7 @@ theorem exercise_3_3_21 (m : AntitoneOn G (Icc c d)) (i : DerivativesOn G g (Icc
   have M : MonotoneOn U (Icc (-d) (-c)) := fun _ hx _ hy w => m (A hy) (A hx) (neg_le_neg w)
   have D : DerivativesOn U (fun x => -g (-x)) (Icc (-d) (-c)) := by
     intro x hx
-    simpa [U,Function.comp] using (i _ (A hx)).comp x (hasDerivAt_id' x).neg.hasDerivWithinAt A
+    simpa [U,Function.comp] using! (i _ (A hx)).comp x (hasDerivAt_id' x).neg.hasDerivWithinAt A
   have R := (exercise_5_1_13 (neg_le_neg j.1) _).mpr
     (exercise_3_1_6.mp (remark_5_1_15 (exercise_5_2_1 j).1))
   have w := exercise_3_3_20 (v := v) M D R.1 (f := f) (by simpa [U] using h)
@@ -315,7 +315,7 @@ theorem theorem_3_3_18 (e : c < d) (i : DerivativesOn G g (Icc c d)) (j : RI g c
     refine ⟨⟨fun k => ((T _).mp ⟨k,rfl⟩).1,fun k => ((T _).mpr ⟨k,rfl⟩).1⟩,
       fun v => (T v).trans (E (fun t ht => ?_) v)⟩
     have z := m.derivWithin_nonneg (x := t)
-    rw [(i t ht).derivWithin (uniqueDiffOn_Icc e ht)] at z
+    rw [(i t ht).derivWithin (uniqueDiffOn_Icc e t ht)] at z
     rw [abs_of_nonneg z]
   rw [min_eq_right (m L R j.1),max_eq_left (m L R j.1)] at h ⊢
   have T := fun v => exercise_3_3_21 (v := v) m i j h
@@ -327,7 +327,8 @@ theorem theorem_3_3_18 (e : c < d) (i : DerivativesOn G g (Icc c d)) (j : RI g c
     exact ((T _).mpr ⟨r,rfl⟩).1
   have n : MonotoneOn (fun x => -G x) (Icc c d) := fun _ hx _ hy r => neg_le_neg (m hx hy r)
   have z := n.derivWithin_nonneg (x := t)
-  rw [(i t ht).neg.derivWithin (uniqueDiffOn_Icc e ht)] at z
+  change 0 ≤ derivWithin (-G) (Icc c d) t at z
+  rw [(i t ht).neg.derivWithin (uniqueDiffOn_Icc e t ht)] at z
   rw [abs_of_nonpos (neg_nonneg.mp z)]
 abbrev MonotoneSubstitutionBothDirections := @theorem_3_3_18 -- 157:22-159:75
 

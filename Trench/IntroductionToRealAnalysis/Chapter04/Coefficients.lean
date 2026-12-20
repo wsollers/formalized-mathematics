@@ -25,7 +25,7 @@ lemma reciprocalExpansion {k : ℕ} (p : 0 < k) :
   rw [sub_neg_eq_add] at t
   refine (exercise_4_3_3_b (a := fun n => (-x^k)^n) d ?_ ?_ _).mp t
   · intro n
-    simp [reciprocalEven,Nat.mul_div_cancel_left _ p,pow_mul,neg_pow]
+    simp [reciprocalEven,Nat.mul_div_cancel_left _ p,pow_mul,neg_pow (x^k)]
   intro n hn
   have e : n%k ≠ 0 := fun h => hn (by
     obtain ⟨i,hi⟩ := Nat.dvd_of_mod_eq_zero h
@@ -35,9 +35,10 @@ lemma reciprocalExpansion {k : ℕ} (p : 0 < k) :
 lemma logExpansion : RepresentsOn logOne 0 (fun x => log (1+x)) (Ioo (-1) 1) := by
   refine zeroSeries.mpr fun x hx => ?_
   have t : OrderedSum (Tail (Power logOne x) 1) (log (1+x)) := by
-    simpa [Tail,definition_2_1_14,Power,p106_l65,logOne,idx,div_mul_eq_mul_div₀] using
-      p285_l14 (abs_lt.mpr hx)
-  simpa [prefixSum,Power,p106_l65,logOne] using (p089_l24 1).mp t
+    convert! p285_l14 (abs_lt.mpr hx) using 1
+    funext n; simp [Tail,definition_2_1_14,Power,p106_l65,logOne,idx,div_mul_eq_mul_div₀]
+  change OrderedSum (Power logOne x) (log (1+x))
+  simpa [prefixSum,Power,p106_l65,logOne] using! (p089_l24 1).mp t
 
 lemma productExpansion {u v : ℕ → ℝ} {f g : ℝ → ℝ} {r : ℝ}
     (h : RepresentsOn u 0 f (Ioo (-r) r)) (k : RepresentsOn v 0 g (Ioo (-r) r)) :
@@ -61,11 +62,13 @@ lemma unitExpansion : RepresentsOn unitCoeff 0 (fun _ => 1) (Ioo (-1) 1) := by
 lemma sincExpansion : RepresentsOn sineOver 0 sinc (Ioo (-1) 1) := by
   refine zeroSeries.mpr fun x hx => ?_
   by_cases ex : x = 0
-  · subst x; simpa [sineOver,sine,Power,p106_l65] using (p106_l73 sineOver).2
+  · subst x; change OrderedSum (Power sineOver 0) (sinc 0); simpa [sineOver,sine,Power,p106_l65] using! (p106_l73 sineOver).2
   have t : OrderedSum (Tail (Power sine x) 1) (sin x) := by
     rw [p089_l24]
-    simpa [Power,p106_l65,prefixSum,sine] using zeroSeries.mp (sineSeries univ) x (mem_univ x)
-  convert scaleOrdered x⁻¹ t using 1
+    have e : OrderedSum (Power sine x) (sin x) := zeroSeries.mp (sineSeries univ) x (mem_univ x)
+    simpa [Power,p106_l65,prefixSum,sine] using e
+  change OrderedSum (fun k => sineOver k*x^k) (sinc x)
+  convert! scaleOrdered x⁻¹ t using 1
   · ext n; simp only [Tail,definition_2_1_14,Power,p106_l65,sineOver,pow_succ]
     field_simp
   · rw [sinc_of_ne_zero ex,div_eq_inv_mul]
@@ -120,7 +123,7 @@ theorem example_4_5_14 :
     row (LongDivision unitCoeff expPlus) 4 = [1/2,-1/4,0,1/48] := by
   have h : RepresentsOn expPlus 0 (fun x => 1+exp x) (Ioo (-1) 1) := by
     refine zeroSeries.mpr fun x hx => ?_
-    simpa [expPlus,add_mul] using addOrdered (zeroSeries.mp unitExpansion x hx)
+    simpa [expPlus,add_mul] using! addOrdered (zeroSeries.mp unitExpansion x hx)
       (zeroSeries.mp (exponentialSeries univ) x (mem_univ x))
   refine ⟨localQuotient unitExpansion h (by norm_num [expPlus,unitCoeff,quadratic,exponential]),?_⟩
   apply quotientFour <;> norm_num [unitCoeff,quadratic,expPlus,exponential,Nat.factorial]
@@ -142,7 +145,7 @@ theorem exercise_4_5_24_b :
       [1,-1,-1/2,5/6] := by
   have h : RepresentsOn alternatingExp 0 (fun x => exp (-x)) (Ioo (-1) 1) := by
     refine zeroSeries.mpr fun x _ => ?_
-    simpa [alternatingExp,neg_pow,mul_comm,mul_left_comm,mul_assoc] using
+    simpa [alternatingExp,neg_pow x,mul_comm,mul_left_comm,mul_assoc] using
       zeroSeries.mp (exponentialSeries univ) (-x) (mem_univ _)
   refine ⟨by simpa only [mul_one_div] using
     productExpansion h (reciprocalExpansion (by decide : 0 < 2)),?_⟩
@@ -188,8 +191,7 @@ theorem exercise_4_5_27_b :
     (∃ δ : ℝ, 0 < δ ∧ RepresentsOn (LongDivision cosine (quadratic 1 1 1)) 0
       (fun x => cos x/(1+x+x^2)) (Ioo (-δ) δ)) ∧
     row (LongDivision cosine (quadratic 1 1 1)) 4 = [1,-1,-1/2,3/2] := by
-  refine ⟨by simpa only [one_mul] using localQuotient (cosineSeries _)
-    (quadraticSeries 1 1 1 _) (by norm_num [quadratic]),?_⟩
+  refine ⟨by simpa only [one_mul] using localQuotient (cosineSeries _) (quadraticSeries 1 1 1 _) (by norm_num [quadratic]),?_⟩
   apply quotientFour <;> norm_num [cosine,quadratic,Nat.factorial]
 -- @289:21-21 SecantCoefficients
 theorem exercise_4_5_27_c :
@@ -288,7 +290,7 @@ theorem p289_l31 {u : ℕ → ℝ} (h : recur u) (x : ℝ) :
       ((hasSum_geometric_of_norm_lt_one q).mul_left _)
   refine ⟨t,?_⟩
   have s := Complex.continuous_re.continuousAt.tendsto.comp t.tendsto_sum_nat
-  simp only [Function.comp_apply,Complex.re_sum,Complex.ofReal_re] at s
+  simp only [Function.comp_def,Complex.re_sum,Complex.ofReal_re] at s
   have v := exercise_4_5_28_a (x := x) h s
   rw [← v]
   exact s

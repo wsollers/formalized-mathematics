@@ -17,7 +17,7 @@ lemma sumOn (h : Expands f a p R) (hz : z ∈ Disk p R) :
     HasSum (Term a p z) (f z) := by
   have k := (formal h (bot_le.trans_lt (show ‖z-p‖ₑ < R from hz))).hasSum_sub
     (show z ∈ eball p R by rwa [← disk_eq])
-  simpa only [Term,p041_l06,ofScalars_apply_eq,smul_eq_mul] using k
+  simpa only [Term,p041_l06,ofScalars_apply_eq,smul_eq_mul] using! k
 
 lemma constantTerm (h : Expands f a p R) (r : 0 < R) : f p = a 0 :=
   tendsto_nhds_unique (h p (center _ r)) (p041_l12 a p)
@@ -42,7 +42,7 @@ abbrev ExtendedPowerSlope := p046_l22
 
 theorem p046_l37 (h : Expands f a 0 R) (hz : z ∈ Disk 0 R) (hw : w ∈ Disk 0 R)
     (ne : z ≠ w) : HasSum (fun n => a n * slopePoly n z w) ((f z - f w)/(z-w)) := by
-  convert ((sumOn h hz).sub (sumOn h hw)).div_const (z-w) using 1
+  convert! ((sumOn h hz).sub (sumOn h hw)).div_const (z-w) using 1
   funext n
   rw [(p046_l22 n w).1 z ne]
   simp only [Term,p041_l06,sub_zero,mul_div_assoc,← mul_sub]
@@ -88,7 +88,7 @@ abbrev SlopeRootComparison := @p046_l91_comparison
 theorem p046_l91 {M q : ℝ} (h : 0 < M) (p : 0 < q) (e : q < 1) :
     Tendsto (fun n : ℕ => ((n:ℝ)*M*q^(n-1))^(1/(n:ℝ))) atTop (𝓝 q) ∧ q < 1 := by
   have u : Tendsto (fun n : ℕ => (n:ℝ)^(1/(n:ℝ))) atTop (𝓝 1) :=
-    Real.tendsto_rpow_div.comp tendsto_natCast_atTop_atTop
+    tendsto_rpow_div.comp tendsto_natCast_atTop_atTop
   have v : Tendsto (fun n : ℕ => (M/q)^(1/(n:ℝ))) atTop (𝓝 1) := by
     simpa using (tendsto_const_nhds (x := M/q)).rpow
       (tendsto_one_div_atTop_nhds_zero_nat (𝕜 := ℝ)) (Or.inl (by positivity))
@@ -131,6 +131,7 @@ theorem p047_l03 (h : Expands f a 0 R) (s : ℝ≥0) (hs : (s:ℝ≥0∞) < R) (
   apply exercise_2_3_8 _ _ S
   intro n z hz
   rw [ofScalars_norm,nextCoeff,norm_mul]
+  rw [norm_mul,← Nat.cast_succ,Complex.norm_natCast]
   simpa using p046_l63 (n+1) (z := z) (by simpa using hz) hw (a (n+1))
 abbrev UniformSlopeExpansion := @p047_l03
 
@@ -140,14 +141,15 @@ theorem p047_l14 (h : Expands f a 0 R) (hw : w ∈ Disk 0 R) :
     HasSum (fun n => a (n+1) * slopePoly (n+1) w w) (deriv f w) := by
   obtain ⟨d,e⟩ := proposition_2_4_2 h
   have k : HasSum (fun n => a (n+1) * slopePoly (n+1) w w) (deriv f w) := by
-    convert sumOn e hw using 1
+    convert! sumOn e hw using 1
     funext n
     have c : Continuous (fun z => slopePoly (n+1) z w) := by unfold slopePoly; fun_prop
     rw [tendsto_nhds_unique (c.tendsto w) (p046_l22 (n+1) w).2]
     simp [Term,p041_l06,nextCoeff]; ring
   refine ⟨?_,k⟩
   rw [k.tsum_eq]
-  simpa only [slope_def_field] using hasDerivAt_iff_tendsto_slope.mp (d w hw).hasDerivAt
+  rw [show (fun z => (f z-f w)/(z-w)) = slope f w from funext fun z => (slope_def_field f w z).symm]
+  exact hasDerivAt_iff_tendsto_slope.mp (d w hw).hasDerivAt
 abbrev SlopeLimitInterchange := @p047_l14
 
 def kth (a : ℕ → ℂ) (k n : ℕ) := ((n+k).descFactorial k : ℂ)*a (n+k)
@@ -155,7 +157,7 @@ def kth (a : ℕ → ℂ) (k n : ℕ) := ((n+k).descFactorial k : ℂ)*a (n+k)
 theorem exercise_2_4_4 (h : Expands f a p R) (k : ℕ) :
     Expands (iteratedDeriv k f) (kth a k) p R := by
   induction k with
-  | zero => simpa [kth] using h
+  | zero => simpa [show kth a 0 = a from funext fun n => by simp [kth]] using h
   | succ k ih =>
     have E : kth a (k+1) = nextCoeff (kth a k) := by
       funext n
@@ -241,7 +243,7 @@ theorem exercise_2_4_6 (h : Expands f a p R) :
     intro n
     simp only [Term,p041_l06,primitive,norm_mul,norm_div,norm_pow,pow_succ,← mul_assoc]
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
-      (div_le_self (norm_nonneg _) (by simp)) (by positivity)) (norm_nonneg _)
+      (div_le_self (norm_nonneg _) (by rw [← Nat.cast_succ,Complex.norm_natCast]; simp)) (by positivity)) (norm_nonneg _)
   obtain ⟨d,D⟩ := proposition_2_4_2 t
   have k : nextCoeff (primitive a) = a := by
     funext n; rw [nextCoeff,primitive]; field_simp

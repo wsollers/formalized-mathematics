@@ -90,7 +90,7 @@ theorem exercise_5_5_6_circle (d : Differentiable ℂ f) (m : ∀ z ∈ sphere (
   have L := imNonnegDisc d m
   have N := imNonnegDisc (f := -f) d.neg (by intro z hz; simp [m z hz])
   obtain ⟨z,hz,e⟩ := s (show f 0 + (↑(r/2:ℝ))*I ∈ ball (f 0) r by
-    simp [mem_ball,dist_eq_norm,norm_mul,abs_of_pos (half_pos h),half_lt_self h])
+    simp [mem_ball,dist_eq_norm,norm_mul,abs_of_pos h,abs_of_pos (half_pos h),half_lt_self h])
   have v := N z hz
   simp [e,mul_im] at v
   linarith [L 0 (mem_ball_self one_pos)]

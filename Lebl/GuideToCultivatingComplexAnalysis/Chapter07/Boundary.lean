@@ -5,7 +5,8 @@ import Mathlib.Analysis.Complex.Poisson
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter07
 open Set Metric Complex Filter Bornology Chapter02 Chapter03
-open Real (π circleAverage)
+open scoped Real
+open Real (circleAverage)
 open scoped Topology ComplexConjugate
 variable {U : Set ℂ} {u v : ℂ → ℝ} {f : ℂ → ℂ} {p : ℂ} {R r : ℝ}
 
@@ -39,8 +40,8 @@ abbrev PolarContinuityAtRim := @exercise_7_2_1
 theorem exercise_7_2_3 (k : ContinuousOn f (sphere 0 1)) :
     ∃ F : ℂ → ℂ, Holomorphic F (ball 0 1) ∧ ∃ g : ℂ → ℝ, ContinuousOn g (closedBall 0 1) ∧
       EqOn (re ∘ F) g (ball 0 1) ∧ EqOn g (re ∘ f) (sphere 0 1) := by
-  obtain ⟨d,e⟩ := schwarzData one_pos k.re
-  obtain ⟨_,c,t⟩ := theorem_7_2_3 k.re
+  obtain ⟨d,e⟩ := schwarzData one_pos (continuous_re.comp_continuousOn k)
+  obtain ⟨_,c,t⟩ := theorem_7_2_3 (continuous_re.comp_continuousOn k)
   exact ⟨_,d,_,c,e,t⟩
 abbrev PrescribeRealTrace := @exercise_7_2_3
 
@@ -52,8 +53,8 @@ theorem p175_l25 (a : 0 < r) (k : ContinuousOn f (sphere p r)) :
     ContinuousOn (ComplexPoisson p r f) (closedBall p r) ∧
     EqOn (ComplexPoisson p r f) f (sphere p r) ∧
     ∀ z ∈ ball p r, ComplexPoisson p r f z = circleAverage (poissonKernel p z • f) p r := by
-  obtain ⟨_,c,e⟩ := corollary_7_2_4 a k.re
-  obtain ⟨_,d,t⟩ := corollary_7_2_4 a k.im
+  obtain ⟨_,c,e⟩ := corollary_7_2_4 a (continuous_re.comp_continuousOn k)
+  obtain ⟨_,d,t⟩ := corollary_7_2_4 a (continuous_im.comp_continuousOn k)
   refine ⟨(continuous_ofReal.comp_continuousOn c).add
     ((continuous_ofReal.comp_continuousOn d).mul continuousOn_const),?_,?_⟩
   · intro z hz
@@ -62,9 +63,9 @@ theorem p175_l25 (a : 0 < r) (k : ContinuousOn f (sphere p r)) :
   have j := ((kernelCont hz).smul k).circleIntegrable a.le
   apply Complex.ext
   · rw [← reCLM_apply,← reCLM_apply,← reCLM.circleAverage_comp_comm j]
-    simp [ComplexPoisson,p175_l21,pair,extension,hz,Function.comp_def]
+    simp [ComplexPoisson,p175_l21,pair,extension,hz,Function.comp_def,Pi.mul_def]
   · rw [← imCLM_apply,← imCLM_apply,← imCLM.circleAverage_comp_comm j]
-    simp [ComplexPoisson,p175_l21,pair,extension,hz,Function.comp_def]
+    simp [ComplexPoisson,p175_l21,pair,extension,hz,Function.comp_def,Pi.mul_def]
 abbrev ComplexBoundaryContinuity := @p175_l25
 
 theorem p175_l23 (a : 0 < r) (k : ContinuousOn f (closedBall p r))
@@ -82,7 +83,8 @@ theorem p175_l26 (a : 0 < r) (k : ContinuousOn f (sphere p r))
     (n : ¬∃ F, ContinuousOn F (closedBall p r) ∧ Holomorphic F (ball p r) ∧
       EqOn F f (sphere p r)) :
     ¬EqOn (ComplexPoisson p r f) (transform p r f) (ball p r) :=
-  fun e => n ⟨_,(p175_l25 a k).1,p083_l03 (p175_l25 a k).1 e,(p175_l25 a k).2.1⟩
+  fun e => n ⟨_,(p175_l25 a k).1,fun z hz => (corollary_3_4_3 k z hz).congr_of_eventuallyEq
+    (e.eventuallyEq_of_mem (isOpen_ball.mem_nhds hz)),(p175_l25 a k).2.1⟩
 abbrev DistinguishNonanalyticTrace := @p175_l26
 
 theorem p175_l28 (z : ℂ) (hz : z ∈ ball (0:ℂ) 1) :
@@ -96,14 +98,15 @@ theorem p175_l28 (z : ℂ) (hz : z ∈ ball (0:ℂ) 1) :
       (k.sub k) (ball_subset_closedBall hz)
     have A : re ∘ (fun w => w+conj w) = re + re := by ext; simp
     have B : im ∘ (fun w => w+conj w) = re - re := by ext; simp
-    simp [ComplexPoisson,p175_l21,pair,A,B,t,q,Complex.ext_iff]
+    simp only [ComplexPoisson,p175_l21,pair,A,B,t,q,Complex.ext_iff]
+    simp [extension,hz,show (0 : ℂ → ℝ) = (fun _ => 0) from rfl,Real.circleAverage_const]
   · have j (w) (hw : w ∈ sphere (0:ℂ) 1) : w-z ≠ 0 :=
       sub_ne_zero.mpr fun e => (mem_ball.mp hz).ne (e ▸ mem_sphere.mp hw)
     have A := exercise_3_2_27 (f := id) continuousOn_id differentiableOn_id hz
     have B := exercise_3_4_1.1 hz
     unfold transform at A B ⊢
     simp_rw [add_div]
-    rw [circleIntegral.integral_add
+    erw [circleIntegral.integral_add
       ((continuousOn_id.div (continuousOn_id.sub continuousOn_const) j).circleIntegrable zero_le_one)
       ((continuous_conj.continuousOn.div (continuousOn_id.sub continuousOn_const) j).circleIntegrable zero_le_one),
       mul_add,B,Pi.zero_apply,add_zero]
@@ -123,7 +126,7 @@ abbrev HeightMartin := exercise_7_2_7_a
 theorem exercise_7_2_5 : ∃ f g, Dirichlet {z | 0 < z.im} 0 f ∧
     Dirichlet {z | 0 < z.im} 0 g ∧ f I ≠ g I :=
   ⟨im,0,⟨continuousOn_const,exercise_7_2_7_a.1,exercise_7_2_7_a.2.1,exercise_7_2_7_a.2.2.2⟩,
-    ⟨continuousOn_const,continuousOn_const,hc 0,EqOn.refl _ _⟩,by simp⟩
+    ⟨continuousOn_const,continuousOn_const,hc 0,fun _ _ => rfl⟩,by simp⟩
 abbrev HalfPlaneNonuniqueness := exercise_7_2_5
 
 def stripEnd : Set ℂ := {z | 0 < z.re ∧ 0 < z.im ∧ z.im < 1}
@@ -136,7 +139,7 @@ theorem exercise_7_2_7_b :
     apply (InnerProductSpace.harmonicAt_congr_nhds _).mp
       (show AnalyticAt ℂ G z by unfold G; fun_prop).harmonicAt_im
     filter_upwards with w
-    simp [G,exp_im,neg_mul,sub_mul]
+    simp [G,exp_im,neg_mul,sub_mul]; ring
   · rintro z ⟨x,y,b⟩
     exact mul_pos (sub_pos.mpr (Real.exp_lt_exp.mpr (by nlinarith [Real.pi_pos])))
       (Real.sin_pos_of_pos_of_lt_pi (mul_pos Real.pi_pos y)
@@ -171,7 +174,7 @@ theorem exercise_7_2_8 (a : 0 < r) (b : r < R) (x y : ℝ) :
     (c := (y-x)/(Real.log R-Real.log r)))
   exact ⟨l.contDiffOn.continuousOn,l.mono (fun z hz => ⟨hz.1.le,hz.2.le⟩),
     fun z hz => by simp [hz],fun z hz => by
-      rw [hz,div_mul_cancel₀ _ (sub_ne_zero.mpr (Real.log_lt_log a b).ne')]; ring⟩
+      dsimp only; rw [hz,div_mul_cancel₀ _ (sub_ne_zero.mpr (Real.log_lt_log a b).ne')]; ring⟩
 abbrev AnnularInterpolation := @exercise_7_2_8
 
 end Lebl.GuideToCultivatingComplexAnalysis.Chapter07

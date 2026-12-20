@@ -108,7 +108,7 @@ theorem exercise_10_6_3 {U : Set (E 2)} (o : IsOpen U) {f : E 2 → ℝ}
     (k : ∀ i, MapsTo (p i).path (Icc (p i).a (p i).b) U) :
     ∑ i, Work (Differential f) (p i).path (p i).a (p i).b = 0 := by
   apply Finset.sum_eq_zero; intro i _
-  have q : PotentialOn U (Differential f) f := ⟨d.of_le (by norm_num),EqOn.rfl⟩
+  have q : PotentialOn U (Differential f) f := ⟨d.of_le (by norm_num),fun _ _ => rfl⟩
   rw [Chapter09.exercise_9_3_3 o q (p i).pieces (k i),show (p i).path (p i).a = _ from (p i).closed,sub_self]
 abbrev ExactBoundaryWork := @exercise_10_6_3 -- 133:14-21 Every component integrates a total differential to zero by endpoint cancellation.
 
@@ -160,7 +160,8 @@ theorem exercise_10_6_6 {U : Set ℂ} {f : ℂ → ℝ} {p : ℂ} (o : IsOpen U)
       t (sphere_subset_closedBall (circleMap_mem_sphere z a.le x))
     have q : y ∈ circleMap z r '' Ioc 0 (2*π) := by
       rw [image_circleMap_Ioc,abs_of_pos a,mem_sphere]
-    obtain ⟨θ,u,rfl⟩ := q
+    obtain ⟨θ,u,eqy⟩ := q
+    rw [← eqy]
     refine le_antisymm (k _ (l θ)) (le_of_not_gt fun lt => ?_)
     have strict := intervalIntegral.integral_lt_integral_of_continuousOn_of_le_of_exists_lt
       (f := fun x => f (circleMap z r x)) (g := fun _ => f p) two_pi_pos
@@ -169,7 +170,6 @@ theorem exercise_10_6_6 {U : Set ℂ} {f : ℂ → ℝ} {p : ℂ} (o : IsOpen U)
     have value := (example_10_6_6 h a t).1
     rw [e,circleAverage_def,smul_eq_mul] at value
     have eq := congrArg (fun x => (2*π)*x) value
-    dsimp at eq
     rw [mul_inv_cancel_left₀ two_pi_pos.ne'] at eq
     rw [intervalIntegral.integral_const,sub_zero,smul_eq_mul] at strict
     exact strict.ne eq.symm

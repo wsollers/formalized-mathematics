@@ -87,10 +87,10 @@ abbrev ResidueTheorem := @theorem_5_3_2
 lemma resAdd (a : Isolated f p) (b : Isolated g p) :
     Res (f+g) p = Res f p + Res g p := by
   have u : Isolated (f+g) p := (a.and b).mono fun _ h => h.1.add h.2
-  obtain ⟨r,h,l,m,k,v,t⟩ := (self_mem_nhdsWithin.and ((p131_l34 u).and
+  obtain ⟨r,h,l,m,k,v,t⟩ := ((eventually_mem_set.mpr self_mem_nhdsWithin).and ((p131_l34 u).and
     ((p131_l34 a).and ((p131_l34 b).and ((smallCircle a).and (smallCircle b)))))).exists
   have hr : 0 < r := h
-  rw [l,m,k,circleIntegral.integral_add
+  rw [l,m,k,Pi.add_def,circleIntegral.integral_add
     (ContinuousOn.circleIntegrable hr.le fun z hz => (v z hz).continuousAt.continuousWithinAt)
     (ContinuousOn.circleIntegrable hr.le fun z hz => (t z hz).continuousAt.continuousWithinAt),mul_add]
 
@@ -130,14 +130,14 @@ abbrev PoleDerivativeResidue := @proposition_5_3_4
 
 theorem p133_l33 (h : SimplePole f p) :
     Tendsto (fun z => (z-p)*f z) (𝓝[≠] p) (𝓝 (Res f p)) := by
-  simpa [clearPower] using proposition_5_3_4 h
+  have e := proposition_5_3_4 h; unfold clearPower at e; simpa using e
 abbrev SimplePoleLimit := @p133_l33
 abbrev exercise_5_3_1 := @proposition_5_3_4
 abbrev RecoverResidueByDifferentiation := @exercise_5_3_1
 
 lemma simpleDeriv (h : SimpleZero g p) : deriv g p ≠ 0 := by
   simpa [iteratedDeriv_succ] using
-    ((analyticOrderAt_eq_nat_iff_iteratedDeriv_eq_zero h.2.1 (zeroValue h)).mp h.2.2).2
+    ((analyticOrderAt_eq_nat_iff_iteratedDeriv_eq_zero h.2.1).mp h.2.2).2
 
 theorem proposition_5_3_5 (a : AnalyticAt ℂ f p) (h : SimpleZero g p) :
     Res (f/g) p = f p / deriv g p := by

@@ -38,7 +38,7 @@ theorem exercise_9_3_6 (o : IsOpen U) (v : IsOpen V) (m : (U ∩ V).Nonempty)
           ⟨(h.mono inter_subset_left).of_le (by norm_num),e⟩) hp ⟨t,hz⟩).1
       have r := (p084_l07 (o.inter v) j
         (show PotentialOn (U ∩ V) (Differential g) g from
-          ⟨(k.mono inter_subset_right).of_le (by norm_num),EqOn.refl ..⟩) hp ⟨t,hz⟩).1
+          ⟨(k.mono inter_subset_right).of_le (by norm_num),fun _ _ => rfl⟩) hp ⟨t,hz⟩).1
       rw [show F z = f z from if_pos t]; unfold c; linarith
     exact if_neg t
   refine ⟨F,(o.union v).contDiffOn_iff.mpr ?_,fun x hx => localDifferential (A x hx),
@@ -59,7 +59,7 @@ theorem p089_l27 (o : IsOpen V) (k : Pieces γ a b) (m : MapsTo γ (Icc a b) V)
       ∀ t ∈ S, 0 < r t ∧ ball (γ t) (r t) ⊆ V ∧
         ∃ f, ContDiffOn ℝ 2 f (ball (γ t) (r t)) ∧ EqOn (Differential f) ω (ball (γ t) (r t)) := by
   choose r p h using fun t : Icc a b => p086_l35 o w (m t.property)
-  obtain ⟨S,K⟩ := (p089_l26 k).elim_finite_subcover (fun t => ball (γ t) (r t))
+  obtain ⟨S,K⟩ := (p089_l26 k).elim_finite_subcover (fun t : Icc a b => ball (γ t) (r t))
     (fun _ => isOpen_ball) (by
       rintro _ ⟨t,ht,rfl⟩
       exact mem_iUnion.mpr ⟨⟨t,ht⟩,mem_ball_self (p _)⟩)
@@ -150,7 +150,7 @@ theorem exercise_9_3_7 (o : IsOpen V) (k : Pieces γ a b) (i : InjOn γ (Icc a b
   have E (t) (x) (hx : x ∈ A t) : f =ᶠ[𝓝 x] F t := by
     filter_upwards [isOpen_ball.mem_nhds hx] with y hy
     have h : ∃ u, y ∈ A u := ⟨t,hy⟩
-    rw [show f y = F h.choose y by simp [f,h]]
+    rw [show f y = F h.choose y by simp only [f,dif_pos h]]
     exact (le_total (r t) (r h.choose)).elim (same h.choose_spec hy)
       (fun l => (same hy h.choose_spec l).symm)
   refine ⟨U,O,?_,iUnion_subset fun t => (sub t).trans (S t),f,O.contDiffOn_iff.mpr ?_,?_⟩

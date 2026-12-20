@@ -51,8 +51,9 @@ def logPrefix (n : ℕ) (x : ℝ) :=
 
 theorem p212_l13 (n : ℕ) {t : ℝ} (h : t ≠ -1) :
     ∑ i ∈ Finset.range n, (-t)^i = 1/(1+t)-(-t)^n/(1+t) := by
-  rw [geom_sum_eq (by linarith : -t ≠ 1)]
-  field_simp [show 1+t ≠ 0 by linarith,show -t-1 ≠ 0 by linarith]; ring
+  have k : -t ≠ 1 := fun e => h (by linarith)
+  rw [geom_sum_eq k,show -t-1 = -(1+t) by ring,← sub_div,div_neg]
+  ring
 abbrev SignedGeometricPrefix := @p212_l13
 
 theorem logError (n : ℕ) {x : ℝ} (h : -1 < x) :
@@ -66,12 +67,12 @@ theorem logError (n : ℕ) {x : ℝ} (h : -1 < x) :
         funext fun y => Finset.sum_range_succ _ _
       rw [w,Finset.sum_range_succ]
       apply ih.add
-      convert (((hasDerivAt_id' x).fun_pow (m+1)).const_mul ((-1:ℝ)^m)).div_const (m+1:ℝ) using 1
+      convert! (((hasDerivAt_id' x).fun_pow (m+1)).const_mul ((-1:ℝ)^m)).div_const (m+1:ℝ) using 1
       rw [neg_eq_neg_one_mul x,mul_pow]
       simp only [Nat.cast_add,Nat.cast_one,Nat.add_sub_cancel]
-      field_simp; ring
+      field_simp <;> ring
   have l := ((hasDerivAt_id' x).const_add 1).log (by linarith)
-  convert l.sub (u n) using 1
+  convert! l.sub (u n) using 1
   rw [p212_l13 n (by linarith)]; ring
 
 theorem p212_l26 (n : ℕ) :
@@ -85,7 +86,7 @@ theorem p212_l26 (n : ℕ) :
     rw [everywhere (F := fun x => x^(n+1)/((n:ℝ)+1)) (by fun_prop) ?_]
     · simp
     intro x
-    convert ((hasDerivAt_id' x).fun_pow (n+1)).div_const ((n:ℝ)+1) using 1
+    convert! ((hasDerivAt_id' x).fun_pow (n+1)).div_const ((n:ℝ)+1) using 1
     simp only [Nat.cast_add,Nat.cast_one,Nat.add_sub_cancel]
     field_simp
   have k := exercise_5_2_15 (lemma_5_2_7 zero_le_one i)
@@ -94,7 +95,7 @@ theorem p212_l26 (n : ℕ) :
       rw [abs_div,abs_pow,abs_neg,abs_of_nonneg hx.1,abs_of_pos (by linarith [hx.1] : 0 < 1+x)]
       exact div_le_self (pow_nonneg hx.1 _) (by linarith [hx.1])))
   rw [v,j,show logPrefix n 0 = 0 by simp [logPrefix]] at s
-  norm_num at s; exact s
+  norm_num at s; simpa using s
 abbrev AlternatingHarmonicError := p212_l26
 
 theorem exercise_5_4_4 {x : ℝ} (h : x ∈ Ioc (-1:ℝ) 1) :
@@ -195,10 +196,10 @@ theorem exercise_5_4_11_c (x : ℝ) :
   have z (n : ℕ) : iteratedDeriv n FlatExponential 0 = 0 := by
     have h : EqOn FlatExponential (fun _ => 0) (Iic 0) :=
       fun _ ht => expNegInvGlue.zero_of_nonpos ht
-    have i := iteratedDerivWithin_congr (n := n) h (show (0:ℝ) ∈ Iic 0 from le_rfl)
-    rw [iteratedDerivWithin_eq_iteratedDeriv uniqueDiffOn_Iic
-      (show ContDiff ℝ n FlatExponential from expNegInvGlue.contDiff).contDiffAt le_rfl,
-      iteratedDerivWithin_eq_iteratedDeriv uniqueDiffOn_Iic contDiff_const.contDiffAt le_rfl,
+    have i := iteratedDerivWithin_congr (n := n) h (show (0:ℝ) ∈ Iic 0 from mem_Iic.mpr le_rfl)
+    rw [iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Iic 0)
+      (show ContDiff ℝ n FlatExponential from expNegInvGlue.contDiff).contDiffAt (mem_Iic.mpr le_rfl),
+      iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Iic 0) contDiff_const.contDiffAt (mem_Iic.mpr le_rfl),
       iteratedDeriv_const] at i
     simpa using i
   exact ⟨z,by simp only [z,zero_div,zero_mul]; exact hasSum_zero,

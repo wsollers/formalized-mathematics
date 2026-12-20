@@ -23,10 +23,12 @@ private lemma remove_zero {a : ℂ} (ha : a ∈ D) {g : ℂ → ℂ}
     (Complex.differentiableOn_dslope (ball_mem_nhds _ one_pos)).mpr hH
   refine ⟨fun z => -dslope H 0 (T z),(h'.comp hd hm).neg,fun z h => ?_⟩
   have eq : T z * dslope H 0 (T z) = g z := by
-    simpa [h₀,smul_eq_mul,H,T,(e z h).2.2] using sub_smul_dslope H 0 (T z)
+    have r := sub_smul_dslope H 0 (T z)
+    rw [h₀,sub_zero,sub_zero,smul_eq_mul] at r
+    simpa [H,T,(e z h).2.2] using r
   refine ⟨?_,?_,?_⟩
   · rw [← eq]
-    simp [T,p039_l44,← neg_sub a z]
+    simp only [T,p039_l44]; ring
   · rw [← eq,norm_mul,norm_neg]
     exact mul_le_of_le_one_left (norm_nonneg _) (e z h).2.1.le
   · rw [norm_neg]
@@ -82,7 +84,7 @@ theorem exercise_1_4_6 {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f D)
           by_contra! hh
           apply ht.not_ge
           rw [(e c hc).1,norm_mul,pow_succ']
-          exact mul_le_mul (by simpa [p039_l44,← neg_sub a c] using hbound a hK)
+          exact mul_le_mul (by simpa [p039_l44,norm_div,norm_sub_rev a c] using hbound a hK)
             hh (norm_nonneg _) hq
         obtain ⟨θ,A,hA,hA'⟩ := ih G hG (fun z h => ⟨(hb z h).1.trans (e z h).2.1,
           (e z h).2.2⟩) ht'

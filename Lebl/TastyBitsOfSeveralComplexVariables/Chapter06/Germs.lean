@@ -45,19 +45,19 @@ abbrev definition_6_1_3 (p : X) := Germ (𝓝 p) Prop
 abbrev SetGerm (p : X) := definition_6_1_3 p
 
 theorem p168_l28 (p : X) (A B : Set X) :
-    ((A : SetGerm p) ≤ (B : SetGerm p) ↔ ∀ᶠ x in 𝓝 p, x ∈ A → x ∈ B) ∧
-    ((A ∩ B : Set X) : SetGerm p) = Germ.map₂ And A B ∧
-    ((A ∪ B : Set X) : SetGerm p) = Germ.map₂ Or A B ∧
-    ((Aᶜ : Set X) : SetGerm p) = Germ.map Not A :=
+    ((Germ.ofFun A : SetGerm p) ≤ (Germ.ofFun B : SetGerm p) ↔ ∀ᶠ x in 𝓝 p, x ∈ A → x ∈ B) ∧
+    (Germ.ofFun (A ∩ B : Set X) : SetGerm p) = Germ.map₂ And (Germ.ofFun A) (Germ.ofFun B) ∧
+    (Germ.ofFun (A ∪ B : Set X) : SetGerm p) = Germ.map₂ Or (Germ.ofFun A) (Germ.ofFun B) ∧
+    (Germ.ofFun (Aᶜ : Set X) : SetGerm p) = Germ.map Not (Germ.ofFun A) :=
   ⟨Iff.rfl,rfl,rfl,rfl⟩
 abbrev LocalBooleanOperations := @p168_l28
 
 theorem exercise_6_1_7 {A B C D : Set X} (a : A =ᶠ[𝓝 p] C) (b : B =ᶠ[𝓝 p] D) :
     ((∀ᶠ x in 𝓝 p, x ∈ A → x ∈ B) ↔ ∀ᶠ x in 𝓝 p, x ∈ C → x ∈ D) ∧
-    (A ∩ B : Set X) =ᶠ[𝓝 p] C ∩ D ∧ (A ∪ B : Set X) =ᶠ[𝓝 p] C ∪ D ∧
-    (Aᶜ : Set X) =ᶠ[𝓝 p] Cᶜ := by
-  have e : (A : SetGerm p) = C := a.germ_eq
-  have d : (B : SetGerm p) = D := b.germ_eq
+    (A ∩ B : Set X) =ᶠ[𝓝 p] (C ∩ D : Set X) ∧ (A ∪ B : Set X) =ᶠ[𝓝 p] (C ∪ D : Set X) ∧
+    (Aᶜ : Set X) =ᶠ[𝓝 p] (Cᶜ : Set X) := by
+  have e : (Germ.ofFun A : SetGerm p) = Germ.ofFun C := a.germ_eq
+  have d : (Germ.ofFun B : SetGerm p) = Germ.ofFun D := b.germ_eq
   rw [← (p168_l28 p A B).1,← (p168_l28 p C D).1,e,d]
   exact ⟨Iff.rfl,Germ.coe_eq.mp (congrArg₂ (Germ.map₂ And) e d),
     Germ.coe_eq.mp (congrArg₂ (Germ.map₂ Or) e d),Germ.coe_eq.mp (congrArg (Germ.map Not) e)⟩
@@ -90,7 +90,7 @@ theorem exercise_6_1_2 (f : ℝ → ℝ) {W : Set ℝ} (w : W ∈ 𝓝 (0 : ℝ)
     simp [b,expNegInvGlue.zero_of_nonpos (sub_nonpos.mpr hx.le)]
   · intro e
     have a := e (sub (show r/2 ∈ ball (0:ℝ) r by
-      simp [mem_ball,Real.dist_eq,abs_of_pos (half_pos rp),half_lt_self rp]))
+      simp [mem_ball,Real.dist_eq,abs_of_pos rp,half_lt_self rp]))
     exact (expNegInvGlue.pos_of_pos (show 0 < r/2-r/4 by linarith)).ne'
       (by simpa [b,eq_comm] using a)
 abbrev PerturbBeyondSmallerInterval := exercise_6_1_2
@@ -132,7 +132,7 @@ abbrev O (p : E) := ↥(definition_6_1_2 p)
 def germ (p : E) (f : E → ℂ) (h : ∀ᶠ x in 𝓝 p, DifferentiableAt ℂ f x) : O p :=
   ⟨f,interior {x | DifferentiableAt ℂ f x},f,isOpen_interior,
     mem_interior_iff_mem_nhds.mpr h,
-    fun _ hx => (show DifferentiableAt ℂ f _ from interior_subset hx).differentiableWithinAt,rfl⟩
+    fun x hx => (show DifferentiableAt ℂ f x from interior_subset (s := {x | DifferentiableAt ℂ f x}) hx).differentiableWithinAt,rfl⟩
 
 lemma represent (a : O p) :
     ∃ f : E → ℂ, ∃ h : ∀ᶠ x in 𝓝 p, DifferentiableAt ℂ f x, a = germ p f h := by
@@ -162,7 +162,7 @@ theorem exercise_6_1_4 (a : O p) : IsUnit a ↔ atPoint p a ≠ 0 := by
   let b := germ p (fun x => (f x)⁻¹) ((d.and v).mono fun _ hx => hx.1.inv hx.2)
   apply isUnit_iff_exists_inv.mpr
   refine ⟨b,Subtype.ext ?_⟩
-  change ((fun x => f x * (f x)⁻¹) : Germ (𝓝 p) ℂ) = ((fun _ => (1 : ℂ)) : Germ (𝓝 p) ℂ)
+  change ((fun x => f x * (f x)⁻¹) : Germ (𝓝 p) ℂ) = Germ.ofFun (fun _ : E => (1 : ℂ))
   apply Germ.coe_eq.mpr
   filter_upwards [v] with x hx using mul_inv_cancel₀ hx
 abbrev UnitIffNonvanishing := @exercise_6_1_4

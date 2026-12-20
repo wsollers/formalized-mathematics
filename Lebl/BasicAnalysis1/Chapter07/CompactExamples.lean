@@ -147,7 +147,7 @@ theorem exercise_7_4_19_b (s : Set ℝ) : IsOpen s ↔ Opens chartDist s := by
       continuousAt_id.div (continuousAt_const.sub continuousAt_id.abs) (sub_pos.mpr (chartProps x).1).ne'
     obtain ⟨δ,q,m⟩ := Metric.continuousAt_iff.mp c r p
     exact ⟨δ,q,fun y hy => k (by
-      have := m (show dist (chart y) (chart x) < δ by simpa [Real.dist_eq] using hy)
+      have := m (show dist (chart y) (chart x) < δ by simpa [Real.dist_eq,chartDist] using hy)
       rwa [(chartProps y).2,(chartProps x).2] at this)⟩
   · have c : ContinuousAt chart x :=
       continuousAt_id.div (continuousAt_const.add continuousAt_id.abs) (by change 1+|x| ≠ 0; positivity)

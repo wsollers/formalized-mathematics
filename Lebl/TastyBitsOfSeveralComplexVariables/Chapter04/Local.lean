@@ -59,14 +59,14 @@ theorem p143_l19 (a : Space n) (h : ∀ i, s.val i < r.val i) (i : Fin n)
   obtain ⟨φ,e,k,p,m⟩ := exercise_4_3_1 (box_open a r) (compact_box a t) (inside_box a u)
   let χ (x : Space n) : ℂ := b (x i)
   let g (x : Space n) := χ x * (φ x * f x)
-  have dc : ContDiff ℝ ∞ χ := ofRealCLM.contDiff.comp (b.contDiff.comp (contDiff_apply i))
+  have dc : ContDiff ℝ ∞ χ := ofRealCLM.contDiff.comp (b.contDiff.comp (show ContDiff ℝ ∞ (fun x : Space n => x i) by fun_prop))
   have dg : ContDiff ℝ ∞ g := dc.mul (cutoff_product (box_open a r) d e p)
   have kg : HasCompactSupport g := (k.mul_right (f' := f)).mul_left
   have D : ContDiff ℝ 1 g := dg.of_le (by simp)
   have E (j) (x) : B j (potential (axis i) g) x = potential (axis i) (B j g) x :=
     exercise_4_2_2 (axis_norm i) D kg _ _ _
   refine ⟨_,p133_l16_smooth (axis_norm i) dg kg,fun x hx => ?_,fun j ne z x hx => ?_⟩
-  · rw [E,p133_l63 (axis_norm i) D kg x]
+  · erw [E,p133_l63 (axis_norm i) D kg x]
     have ex : φ x = 1 := (m x (inside_box a l (subset_closure hx) |> subset_closure)).eq_of_nhds
     have bx : b (x i) = 1 := b.one_of_mem_closedBall (ball_subset_closedBall (hx i))
     simp [g,χ,ex,bx]
@@ -85,14 +85,14 @@ theorem p143_l19 (a : Space n) (h : ∀ i, s.val i < r.val i) (i : Fin n)
         have hs : slice χ y j = fun _ => χ y := by
           funext v; simp [slice,χ,update_of_ne ne.symm]
         have dh := slice_diff dz j
-        rw [hs,fderiv_const] at dh
+        rw [hs,fderiv_const_apply] at dh
         have h₀ (v) : fderiv ℝ χ y (axis j v) = 0 := DFunLike.congr_fun dh.symm v
         simp [B,p132_l37,barred,h₀]
       rw [bar_local eq,bar_mul dz ((d.contDiffAt ((box_open a r).mem_nhds q)).differentiableAt
         (by simp)),c,z q]
       simp
     have no : g =ᶠ[𝓝 y] 0 := by
-      have ny : y i ∈ (closedBall (a i) (t.val i))ᶜ := by simpa [y]
+      have ny : y i ∈ (closedBall (a i) (t.val i))ᶜ := by simpa [y] using hw
       filter_upwards [(continuous_apply i).continuousAt.preimage_mem_nhds
         (isClosed_closedBall.isOpen_compl.mem_nhds ny)] with p hp
       have a₁ : b (p i) = 0 :=
@@ -148,7 +148,7 @@ theorem p143_l25 (h : ∀ i, s.val i < r.val i) {c : Column n}
       rw [g,one_mul,sub_self]
     intro j _ ne
     rw [vanish _ (fun p => hi (p (Finset.mem_erase.mpr ⟨ne.symm,mi⟩))),mul_zero]
-  rw [t S small (sub hx),Finset.sum_eq_zero,sub_zero]
+  rw [t S small (sub hx),Finset.sum_eq_zero,sub_zero,Pi.zero_apply]
   intro j hj
   by_cases e : S.erase j ⊆ J
   case neg => rw [vanish _ e,mul_zero]
@@ -164,7 +164,7 @@ theorem p143_l25 (h : ∀ i, s.val i < r.val i) {c : Column n}
     (insert i (S.erase j))
   simp only [b,if_pos (And.intro len e)]
   rw [bar_smul ((dv _).differentiable (by simp) x),reg _ j
-    (fun h => out (by simp [h])) hz hx,mul_zero,mul_zero]
+    (fun h => out (by simp [h])) hz hx,Pi.zero_apply,mul_zero,mul_zero]
 abbrev EraseOneBarredIndex := @p143_l25
 
 theorem lemma_4_4_7 (h : ∀ i, s.val i < r.val i) {c : Column n}

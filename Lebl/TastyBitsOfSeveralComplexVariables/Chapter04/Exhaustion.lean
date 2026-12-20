@@ -62,7 +62,7 @@ abbrev FiniteTaylorCorrection := @p145_l04
 
 lemma iterate_sections {A : Type*} {P : ℕ → A → Prop} {R : ℕ → A → A → Prop}
     (start : ∃ a, P 0 a) (step : ∀ k a, P k a → ∃ b, P (k+1) b ∧ R k a b) :
-    ∃ f, (∀ k, P k (f k)) ∧ ∀ k, R k (f k) (f (k+1)) := by
+    ∃ f : ℕ → A, (∀ k, P k (f k)) ∧ ∀ k, R k (f k) (f (k+1)) := by
   classical
   obtain ⟨a,t⟩ := start
   let loop : ∀ k, {a // P k a} := Nat.rec ⟨a,t⟩ fun k b =>

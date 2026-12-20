@@ -88,7 +88,8 @@ theorem exercise_5_2_17 (e : a ≤ b) (h : ContinuousOn f (Icc a b)) {K : ℝ≥
     (continuous_id.sub continuous_const : Continuous fun t : ℝ => t-x)).continuousOn.mul h)
   refine ⟨K*M*(b-a),mul_nonneg (by positivity) (sub_nonneg.mpr e),fun x y => ?_⟩
   have q := (w x).sub (w y)
-  rw [← q.2,show (K:ℝ)*M*(b-a)*|x-y| = K*|x-y|*M*(b-a) by ring]
+  simp only [Pi.mul_def,Function.comp_def,id_eq,Pi.sub_def] at q
+  rw [← q.2,show (K:ℝ)*M*(b-a)*|x-y| = K*|x-y| * M*(b-a) by ring]
   apply p185_l74 q.1
   intro t ht
   rw [← sub_mul,abs_mul]

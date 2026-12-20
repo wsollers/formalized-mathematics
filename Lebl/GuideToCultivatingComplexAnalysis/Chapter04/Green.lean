@@ -6,7 +6,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter04
 open Complex Set Metric Filter MeasureTheory Bornology Chapter02 Chapter03
-open Real (π)
+open scoped Real
 open scoped Topology ComplexConjugate
 variable {U V : Set ℂ} {A : List (ℤ × Track U)} {p z : ℂ} {F G f : ℂ → ℂ}
 
@@ -30,8 +30,8 @@ theorem p114_l41 (γ : ℝ → ℂ) (a b : ℝ) (F G : ℂ → ℂ) :
   refine ⟨?_,?_,?_,?_,?_⟩
   · apply intervalIntegral.integral_congr
     intro t _
-    ext <;> simp [cartX,cartY] <;> ring
-  all_goals funext z; ext <;> simp [cartX,cartY,complexF,complexG,div_re,div_im] <;> ring
+    apply Complex.ext <;> simp [cartX,cartY] <;> ring
+  all_goals funext z; apply Complex.ext <;> simp [cartX,cartY,complexF,complexG,div_re,div_im] <;> ring
 abbrev RealComplexFormConversion := p114_l41
 
 def MixedAlong (A : List (ℤ × Track U)) (F G : ℂ → ℂ) :=
@@ -50,9 +50,9 @@ lemma mixedFormula (c : ContinuousOn F (trace A)) (d : ContinuousOn G (trace A))
     have e : MixedLine w.2.curve w.2.start w.2.stop F G =
         w.2.run F + conj (w.2.run (conj ∘ G)) := by
       unfold MixedLine p114_l09 Track.run Line definition_3_1_3
-      rw [← intervalIntegral.intervalIntegral_conj,← intervalIntegral.integral_add
+      rw [← intervalIntegral.intervalIntegral_conj,← intervalIntegral.integral_add (g := fun t => conj ((conj ∘ G) (w.2.curve t) * deriv w.2.curve t))
         (w.2.path.int (c.mono t))
-        (w.2.path.int (continuous_conj.comp_continuousOn (d.mono t))).conj]
+        (intervalIntegrable_iff.mpr (Complex.conjCLE.toContinuousLinearMap.integrable_comp (intervalIntegrable_iff.mp (w.2.path.int (continuous_conj.comp_continuousOn (d.mono t))))))]
       simp [Function.comp_def]
     rw [List.map_cons,List.sum_cons,e,← ih (c.mono m) (d.mono m)]
     simp only [MixedAlong,Along,p058_l90,List.map_cons,List.sum_cons,map_add,map_mul,map_intCast]
@@ -121,11 +121,13 @@ theorem exercise_4_6_1 (a : Cycle A) (u : ∀ z ∈ Filled A, DifferentiableAt �
     have g := (v z hz).hasFDerivAt
     have x := ((f.sub g).const_mul I).hasLineDerivAt 1
     have y := (f.add g).hasLineDerivAt I
-    simp only [cartX,cartY,Dz,Dbar,p032_l07,p032_l18,X,Y,x.lineDeriv,y.lineDeriv,
+    change HasLineDerivAt ℝ (cartY F G) _ z 1 at x
+    change HasLineDerivAt ℝ (cartX F G) _ z I at y
+    simp only [Dz,Dbar,p032_l07,p032_l18,X,Y,x.lineDeriv,y.lineDeriv,
       (f.hasLineDerivAt _).lineDeriv,(g.hasLineDerivAt _).lineDeriv,
       ContinuousLinearMap.add_apply,ContinuousLinearMap.sub_apply,ContinuousLinearMap.smul_apply,
       smul_eq_mul]
-    linear_combination (fderiv ℝ F z I + fderiv ℝ G z I)*I_mul_I
+    linear_combination -(fderiv ℝ F z I + fderiv ℝ G z I)*I_mul_I
   rw [setIntegral_congr_fun (filledOpen a).measurableSet k]
 abbrev GreenCoordinates := @exercise_4_6_1
 
@@ -139,8 +141,7 @@ lemma partialContinuous (o : IsOpen V) (c : ContDiffOn ℝ 1 F V) :
   have k (v : ℂ) : ContinuousOn (fun w => lineDeriv ℝ F w v) V := by
     apply (h.clm_apply (continuousOn_const (c := v))).congr
     intro w hw
-    exact (((c.differentiableOn le_rfl w hw).differentiableAt (o.mem_nhds hw)).hasFDerivAt
-      .hasLineDerivAt v).lineDeriv
+    exact (((c.differentiableOn one_ne_zero w hw).differentiableAt (o.mem_nhds hw)).hasFDerivAt.hasLineDerivAt v).lineDeriv
   exact ⟨((k 1).sub (continuousOn_const.mul (k I))).div_const _,
     ((k 1).add (continuousOn_const.mul (k I))).div_const _⟩
 
@@ -157,12 +158,12 @@ theorem exercise_4_6_2 (a : Cycle A) (h : ShortGreen A) (o : IsOpen V)
     MixedGreen A F G := by
   have k : ContDiffOn ℝ 1 (conj ∘ G) V := conjCLE.contDiff.comp_contDiffOn v
   have e : EqOn (Dbar (conj ∘ G)) (fun z => conj (Dz G z)) (Filled A) :=
-    fun z hz => (exercise_2_2_8 ((v.differentiableOn le_rfl z (m (.inl hz))).differentiableAt
+    fun z hz => (exercise_2_2_8 ((v.differentiableOn one_ne_zero z (m (.inl hz))).differentiableAt
       (o.mem_nhds (m (.inl hz))))).1.symm
   rw [MixedGreen,MixedAlong,h V F o m u,h V _ o m k,
     setIntegral_congr_fun (filledOpen a).measurableSet e,integral_conj,
     integral_sub (partialIntegrable a o m v).1 (partialIntegrable a o m u).2]
-  simp; ring
+  simp [map_ofNat]; ring
 abbrev OneFormSuffices := @exercise_4_6_2
 
 end Lebl.GuideToCultivatingComplexAnalysis.Chapter04

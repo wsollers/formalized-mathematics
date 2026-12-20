@@ -22,7 +22,7 @@ lemma innerHarnack (a : 0 < R) (m : z ∈ ball p R) (h : positiveClass (closedBa
   have k := h.1.contDiffOn.continuousOn.mono sphere_subset_closedBall
   have i := ((kernelCont m).smul k).circleIntegrable a.le
   have e : circleAverage u p R = u p :=
-    (h.1.mono (show closedBall p |R| ⊆ closedBall p R by rw [abs_of_pos a])).circleAverage_eq
+    HarmonicOnNhd.circleAverage_eq (h.1.mono (show closedBall p |R| ⊆ closedBall p R by rw [abs_of_pos a]))
   have g (b : ℝ) : circleAverage (b • u) p R = b * u p := by rw [Real.circleAverage_smul,e]; rfl
   rw [← h.1.circleAverage_poissonKernel_smul m,← g,← g]
   constructor
@@ -157,10 +157,11 @@ theorem exercise_7_2_19 : ∃ U K, IsOpen U ∧ ¬ IsConnected U ∧ K ⊆ U ∧
       simp [f,hw]
   have s : ({1,-1} : Set ℂ) ⊆ U := by simp [U,insert_subset_iff]
   have t (C : ℝ) : ¬ comparison U {1,-1} C := fun e => by
-    simpa [f] using e f n 1 (by simp) (-1) (by simp)
-  refine ⟨U,{1,-1},o,?_,s,(finite_insert _ (finite_singleton _)).isCompact,fun C _ => t C⟩
+    have j := e f n 1 (by simp) (-1) (by simp)
+    norm_num [f] at j
+  refine ⟨U,{1,-1},o,?_,s,((finite_singleton _).insert _).isCompact,fun C _ => t C⟩
   intro c
-  obtain ⟨C,_,e⟩ := corollary_7_2_8 o c s (finite_insert _ (finite_singleton _)).isCompact
+  obtain ⟨C,_,e⟩ := corollary_7_2_8 o c s ((finite_singleton _).insert _).isCompact
   exact t C e
 abbrev DisconnectedComparisonFailure := exercise_7_2_19
 
@@ -178,13 +179,14 @@ theorem exercise_7_2_22 {A B p R r x : ℝ} (a : 0 < r) (b : r < R)
   have d := a.trans b
   have l := h (p-R) ⟨le_rfl,by linarith⟩
   have u := h (p+R) ⟨by linarith,le_rfl⟩
-  have j : |A|*R ≤ A*p+B := by
+  have j : |A| * R ≤ A*p+B := by
     rcases le_total 0 A with t | t
     · rw [abs_of_nonneg t]; linarith
     · rw [abs_of_nonpos t]; linarith
   have k := (mul_le_mul_of_nonneg_left m (abs_nonneg A)).trans
     (mul_le_mul_of_nonneg_right ((le_div_iff₀ d).mpr j) a.le)
   rw [← abs_mul,abs_le] at k
+  rw [show (A*p+B)/R*r = r/R*(A*p+B) by ring] at k
   refine ⟨by linarith [k.1],by linarith [k.2],fun y hy => by linarith [hy.1],?_,?_⟩ <;> field_simp <;> ring
 abbrev SharpAffineHarnack := @exercise_7_2_22
 

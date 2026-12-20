@@ -60,7 +60,7 @@ private theorem rounded_summable (a : Fin n → ℝ) (ha : ∀ i, 0 ≤ a i) (β
       simp [p102_l38,norm_mul,Complex.norm_real,Real.norm_eq_abs,
         abs_of_pos (Real.exp_pos _),Real.exp_neg,Real.exp_nat_mul,norm_prod,norm_pow]
     have eq : q^k = (Real.exp β ^ k)⁻¹ * ∏ i, (‖z i‖ ^ a i)^k := by
-      rw [Finset.prod_pow,← div_eq_inv_mul,← div_pow]; rfl
+      rw [Finset.prod_pow,← div_eq_inv_mul,← div_pow]
     rw [e,eq,mul_assoc,mul_assoc]
     unfold L H
     rw [← Finset.prod_mul_distrib,← Finset.prod_mul_distrib]

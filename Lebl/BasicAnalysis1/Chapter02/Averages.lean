@@ -36,7 +36,7 @@ theorem exercise_2_6_11_b : Cesaro swing (-1/2) := by
   simp only [e,← Finset.sum_div,Finset.sum_sub_distrib,Finset.sum_const,
     Finset.card_range,nsmul_eq_mul,mul_one]
   unfold prefixSum
-  field_simp; ring
+  field_simp
 abbrev GrandiCesaro := exercise_2_6_11_b
 
 open Classical in
@@ -78,7 +78,8 @@ theorem noCubePrev (k : ℕ) (h : 0 < k) : pulse (k^3-1) = 0 := by
   · rfl
 theorem pulseSum (n : ℕ) : prefixSum cubeTerms n = pulse n := by
   have e : pulse 0 = 0 := by simpa using pulseCube 0
-  simp [prefixSum,cubeTerms,Finset.sum_range_sub,e]
+  unfold prefixSum cubeTerms
+  rw [Finset.sum_range_sub,e,sub_zero]
 theorem pulseBound (m n : ℕ) (h : n < (m+1)^3) :
     (∑ i ∈ Finset.range n, pulse (i+1)) ≤ (m:ℝ)^2 := by
   let s := (Finset.range n).filter fun i => pulse (i+1) ≠ 0
@@ -95,7 +96,8 @@ theorem pulseBound (m n : ℕ) (h : n < (m+1)^3) :
       | succ k =>
         have b : k < m := by
           by_contra! d
-          have := Nat.pow_le_pow_left (Nat.succ_le_succ d) 3
+          have : (m+1)^3 ≤ (k+1)^3 := Nat.pow_le_pow_left (Nat.succ_le_succ d) 3
+          change (k+1)^3 = i+1 at q
           omega
         exact ⟨k,b,by omega,by rw [← q,pulseCube]; exact_mod_cast Nat.succ_le_of_lt b⟩
     · contradiction
@@ -122,12 +124,12 @@ theorem exercise_2_6_11_c :
     ¬bounded cubeTerms ∧ ¬bounded (prefixSum cubeTerms) ∧ ¬seriesConv cubeTerms ∧
     Cesaro cubeTerms 0 := by
   have v (k : ℕ) (h : 0 < k) : cubeTerms (k^3-1) = k ∧ cubeTerms (k^3) = -(k:ℝ) := by
-    have u : 1 ≤ k^3 := by positivity
+    have u : 1 ≤ k^3 := Nat.one_le_pow _ _ h
     simp [cubeTerms,Nat.sub_add_cancel u,noCubePrev k h,noCubeNext k h,pulseCube]
   have b : ¬bounded (prefixSum cubeTerms) := by
     rintro ⟨B,g⟩
     obtain ⟨k,h⟩ := exists_nat_gt B
-    exact h.not_ge (by simpa [pulseSum,pulseCube] using g (k^3))
+    exact h.not_ge (by have t := g (k^3); rw [pulseSum,pulseCube] at t; simpa using t)
   refine ⟨v,?_,?_,b,fun h => b (proposition_2_1_7 h),?_⟩
   · intro i h
     have z (n) (g : ∀ k : ℕ, 0 < k → n ≠ k^3) : pulse n = 0 := by
@@ -140,7 +142,7 @@ theorem exercise_2_6_11_c :
   · rintro ⟨B,g⟩
     obtain ⟨k,h⟩ := exists_nat_gt (max B 0)
     obtain ⟨u,l⟩ := max_lt_iff.mp h
-    exact u.not_ge (by simpa [(v k (by exact_mod_cast l)).1] using g (k^3-1))
+    exact u.not_ge (by have t := g (k^3-1); rw [(v k (by exact_mod_cast l)).1] at t; simpa using t)
   · apply definition_2_1_2.mpr
     intro ε e
     obtain ⟨M,hM⟩ := exists_nat_gt (1/ε)
@@ -192,20 +194,20 @@ abbrev NonmonotoneAlternationFails := exercise_2_6_12
 theorem exercise_2_6_13 : seriesConv halfPower ∧ ¬seriesConv (fun i => halfPower i^2) := by
   have e (i : ℕ) : halfPower i ^ 2 = reciprocal i := by
     rw [halfPower,div_pow,Real.sq_sqrt (idxPos i).le,← sq_abs,abs_pow,abs_neg,
-      abs_one,one_pow,one_pow]; rfl
+      abs_one,one_pow,one_pow]
   exact ⟨example_2_6_6.1.1,by simp only [e]; exact example_2_5_11.2⟩
 abbrev SignedSquareDivergence := exercise_2_6_13
 theorem exercise_2_6_14 (c : Sequence) {r : ℝ} (h : r ∈ Ioo (0:ℝ) 1) :
     ∃ n : ℕ → ℕ, StrictMono n ∧ (∀ i, 0 < n i) ∧
       ∀ z ∈ Icc (-r) r, absolute (fun i => c i*z^(n i)) := by
   have t := tendsto_pow_atTop_nhds_zero_of_lt_one h.1.le h.2
-  have f (i k : ℕ) : ∃ n > k, |c i|*r^n < ((1:ℝ)/2)^i := by
-    have g : Lim (fun n => |c i|*r^n) 0 := by simpa using t.const_mul |c i|
+  have f (i k : ℕ) : ∃ n > k, |c i| * r^n < ((1:ℝ)/2)^i := by
+    have g : Lim (fun n => |c i| * r^n) 0 := by simpa using t.const_mul |c i|
     exact ((eventually_gt_atTop k).and (g.eventually (gt_mem_nhds (by positivity)))).exists
   choose m hm using f
   let n : ℕ → ℕ := Nat.rec (m 0 0) (fun i k => m (i+1) k)
   have d : StrictMono n := strictMono_nat_of_lt_succ fun i => (hm _ _).1
-  have v (i) : |c i|*r^(n i) < ((1:ℝ)/2)^i := by
+  have v (i) : |c i| * r^(n i) < ((1:ℝ)/2)^i := by
     cases i with
     | zero => exact (hm 0 0).2
     | succ i => exact (hm (i+1) (n i)).2

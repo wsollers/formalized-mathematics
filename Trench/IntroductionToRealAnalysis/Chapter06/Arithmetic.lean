@@ -14,8 +14,8 @@ theorem example_6_1_3 :
     A*C = !![15,0,-3,7;-2,0,-4,1;3,0,-3,1] ∧ (A*C) 1 2 = -4 ∧
     (3:ℕ) ≠ 4 := by
   dsimp
-  refine ⟨?_,?_,?_,by norm_num [Matrix.mul_apply,Fin.sum_univ_succ],by decide⟩ <;>
-    ext i j <;> fin_cases i <;> fin_cases j <;> norm_num [Matrix.mul_apply,Fin.sum_univ_succ]
+  refine ⟨?_,?_,?_,by norm_num [Matrix.cons_val_two,Matrix.mul_apply,Fin.sum_univ_succ],by decide⟩ <;>
+    ext i j <;> fin_cases i <;> fin_cases j <;> norm_num [Matrix.cons_val_two,Matrix.mul_apply,Fin.sum_univ_succ]
 
 theorem example_6_1_4 (x y : ℝ) :
     (2:ℝ) • (!![2,3;3,2;-1,1] : Mat 3 2)+!![-1,-1;4,1;1,0] = !![3,5;10,5;-1,2] ∧
@@ -26,8 +26,8 @@ theorem example_6_1_4 (x y : ℝ) :
   · ext i; fin_cases i <;> simp [theorem_6_1_7_a,Fin.sum_univ_succ] <;> ring
 
 theorem example_6_1_5 :
-    (!![1,1;-1,-2;3,1] : Mat 3 2)*!![1,2;3,4] = !![4,6;-7,-10;6,10] := by
-  ext i j; fin_cases i <;> fin_cases j <;> norm_num [Matrix.mul_apply,Fin.sum_univ_succ]
+    (!![1,1;-1,-2;3,1] : Mat 3 2)*(!![1,2;3,4] : Mat 2 2) = (!![4,6;-7,-10;6,10] : Mat 3 2) := by
+  ext i j; fin_cases i <;> fin_cases j <;> norm_num [Matrix.cons_val_two,Matrix.mul_apply,Fin.sum_univ_succ]
 
 theorem example_6_1_6 (x y : ℝ) :
     act !![1,2;3,4] !₂[x,y] = !₂[x+2*y,3*x+4*y] ∧
@@ -44,7 +44,7 @@ theorem example_6_1_8 : sample.adjugate = !![-4,-3,5;-6,8,-5;3,-4,-10] := by
 theorem example_6_1_9 : sample.det = -25 ∧
     sample⁻¹ = (-1/25:ℝ) • (!![-4,-3,5;-6,8,-5;3,-4,-10] : Mat 3 3) ∧
     ∀ i, (sample*sample.adjugate) i i = -25 := by
-  have e : sample.det = -25 := by norm_num [sample,Matrix.det_fin_three]
+  have e : sample.det = -25 := by norm_num [Matrix.cons_val_two,sample,Matrix.det_fin_three]
   refine ⟨e,?_,fun i => by rw [mul_adjugate,e]; simp⟩
   rw [((theorem_6_1_12 sample).2 (by rw [e]; norm_num)).1,e,example_6_1_8]; norm_num
 
@@ -53,7 +53,7 @@ theorem exercise_6_1_3_a_counterexample :
       !₂[3*x+4*y+6*z,2*x-47+2*z,7*x+2*y+3*z] := by
   rintro ⟨A,h⟩
   have e := congrArg (fun v : E 3 => v 1) (h 0 0 0)
-  norm_num [theorem_6_1_7_a,Fin.sum_univ_succ] at e
+  norm_num [Matrix.cons_val_two,theorem_6_1_7_a,Fin.sum_univ_succ] at e
 
 theorem exercise_6_1_3_a_corrected (x y z : ℝ) :
     act !![3,4,6;2,-4,2;7,2,3] !₂[x,y,z] =
@@ -80,12 +80,12 @@ theorem exercise_6_1_5_b : (!![0,5;3,2;1,7] : Mat 3 2)+!![-1,2;0,3;4,7] =
     !![-1,7;3,5;5,14] := by
   ext i j; fin_cases i <;> fin_cases j <;> norm_num
 
-theorem exercise_6_1_6_a : (!![-1,2,3;0,1,4;0,-1,4] : Mat 3 3)*!![-1,2;0,3;4,7] =
-    !![13,25;16,31;16,25] := by
-  ext i j; fin_cases i <;> fin_cases j <;> norm_num [Matrix.mul_apply,Fin.sum_univ_succ]
+theorem exercise_6_1_6_a : (!![-1,2,3;0,1,4;0,-1,4] : Mat 3 3)*(!![-1,2;0,3;4,7] : Mat 3 2) =
+    (!![13,25;16,31;16,25] : Mat 3 2) := by
+  ext i j; fin_cases i <;> fin_cases j <;> norm_num [Matrix.cons_val_two,Matrix.mul_apply,Fin.sum_univ_succ]
 
 theorem exercise_6_1_6_b : (!![5,3,2,1;6,7,4,1] : Mat 2 4) *ᵥ ![1,3,4,7] = ![29,50] := by
-  ext i; fin_cases i <;> norm_num [mulVec,dotProduct,Fin.sum_univ_succ]
+  ext i; fin_cases i <;> norm_num [Matrix.cons_val_two,mulVec,dotProduct,Fin.sum_univ_succ]
 
 def leftA : Mat 3 3 := !![3,2,1;1,4,2;3,-4,1]
 def rightA : Mat 3 3 := !![-1,1,-1;-2,1,3;0,1,1]
@@ -93,18 +93,18 @@ def leftB : Mat 3 2 := !![2,3;1,-1;4,1]
 def rightB : Mat 3 2 := !![3,-1;1,1;-1,-1]
 
 theorem exercise_6_1_12_a : (2:ℝ) • leftA - rightA = !![7,3,3;4,7,1;6,-9,1] := by
-  ext i j; fin_cases i <;> fin_cases j <;> norm_num [leftA,rightA]
+  ext i j; fin_cases i <;> fin_cases j <;> norm_num [Matrix.cons_val_two,leftA,rightA]
 
 theorem answer_6_1_12_a_counterexample : ((2:ℝ) • leftA - rightA) 1 2 ≠ 7 := by
-  rw [exercise_6_1_12_a]; norm_num
+  rw [exercise_6_1_12_a]; norm_num [Matrix.cons_val_two]
 
 theorem exercise_6_1_12_b : (4:ℝ) • leftB + (2:ℝ) • rightB = !![14,10;6,-2;14,2] := by
-  ext i j; fin_cases i <;> fin_cases j <;> norm_num [leftB,rightB]
+  ext i j; fin_cases i <;> fin_cases j <;> norm_num [Matrix.cons_val_two,leftB,rightB]
 
 theorem exercise_6_1_13 : leftA*rightA = !![-7,6,4;-9,7,13;5,0,-14] ∧
     rightA*leftA = !![-5,6,0;4,-12,3;4,0,3] := by
   constructor <;> ext i j <;> fin_cases i <;> fin_cases j <;>
-    norm_num [leftA,rightA,Matrix.mul_apply,Fin.sum_univ_succ]
+    norm_num [Matrix.cons_val_two,leftA,rightA,Matrix.mul_apply,Fin.sum_univ_succ]
 
 theorem exercise_6_1_14_a (x y z : ℝ) :
     act leftA !₂[x,y,z] = !₂[3*x+2*y+z,x+4*y+2*z,3*x-4*y+z] ∧

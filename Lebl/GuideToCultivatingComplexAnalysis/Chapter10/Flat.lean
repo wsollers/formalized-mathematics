@@ -36,7 +36,7 @@ lemma sector (h : z ∈ ClosedRight) : |(sqrt z).im| ≤ (sqrt z).re := by
 theorem exercise_10_1_6_a (h : PositiveRoot g) (hz : z ∈ right) :
     |(g z).im| ≤ (g z).re := by
   rw [h.eq hz]
-  exact sector (le_of_lt hz)
+  exact sector (show 0 < z.re from hz).le
 abbrev NormalizedRootSector := @exercise_10_1_6_a
 
 def invRoot (z : ℂ) := (sqrt z)⁻¹
@@ -94,7 +94,7 @@ lemma invRootDeriv (h : z ∈ ClosedRight) (n : z ≠ 0) :
   have e : 2 * sqrt z * deriv sqrt z = 1 := by
     simpa using (k.pow 2).unique
       ((hasDerivAt_id' z).congr_of_eventuallyEq (Eventually.of_forall rootSquare))
-  convert k.inv (root_ne n) using 1
+  convert! k.inv (root_ne n) using 1
   unfold invRoot
   field_simp [root_ne n]
   linear_combination e
@@ -120,7 +120,7 @@ lemma termDeriv (n : ℕ) (h : z ∈ ClosedRight) :
   simp only [jetTerm,if_neg a]
   cases n with
   | zero => norm_num; ring
-  | succ n => simp only [Nat.succ_sub_one,Nat.cast_succ,pow_add,pow_succ]; ring
+  | succ n => simp only [Nat.succ_sub_one,Nat.cast_succ,pow_add,pow_succ,Pi.neg_apply,Pi.pow_apply,Pi.mul_apply]; ring
 
 lemma termSmooth (n : ℕ) : ContDiffOn ℂ ∞ (jetTerm n) ClosedRight := by
   have u : UniqueDiffOn ℂ ClosedRight := by
@@ -130,10 +130,10 @@ lemma termSmooth (n : ℕ) : ContDiffOn ℂ ∞ (jetTerm n) ClosedRight := by
     intro V hV
     obtain ⟨r,k,j⟩ := Metric.mem_nhds_iff.mp hV
     refine ⟨z+((r/2:ℝ):ℂ),⟨j ?_,?_⟩,?_⟩
-    · simpa [mem_ball,dist_eq_norm,Real.norm_eq_abs,abs_of_pos (half_pos k)] using half_lt_self k
+    · simpa [mem_ball,dist_eq_norm,Real.norm_eq_abs,abs_of_pos (half_pos k),abs_of_pos k] using half_lt_self k
     · simp only [ClosedRight,mem_setOf_eq,add_re,ofReal_re]
       exact add_nonneg hz (half_pos k).le
-    simp [(half_pos k).ne']
+    simp [(half_pos k).ne',k.ne']
   rw [contDiffOn_infty]
   intro m
   induction m generalizing n with
@@ -153,7 +153,7 @@ theorem exercise_10_1_6_b (h : PositiveRoot g) :
     Holomorphic (decaying g) right ∧ ContinuousOn (jetTerm 0) ClosedRight ∧
     EqOn (jetTerm 0) (decaying g) right ∧ jetTerm 0 0 = 0 := by
   have m : right ⊆ slitPlane := fun _ hx => .inl hx
-  refine ⟨fun z hz => (differentiableAt_const.div (h.1 _ hz)
+  refine ⟨fun z hz => ((differentiableAt_const _).div (h.1 _ hz)
     (by rw [h.eq hz]; exact root_ne (slitPlane_ne_zero (m hz)))).cexp,
     (termSmooth 0).continuousOn,fun z hz => ?_,by simp [jetTerm]⟩
   simp [decaying,h.eq hz,jetTerm,slitPlane_ne_zero (m hz),invRoot,neg_div]
@@ -164,7 +164,7 @@ theorem exercise_10_1_6_c (h : PositiveRoot g) :
   rintro ⟨V,φ,o,m,d,e⟩
   have t : Tendsto ofReal (𝓝[>] (0:ℝ)) (𝓝 (0:ℂ)) := by
     simpa using (continuous_ofReal.continuousAt (x := 0)).continuousWithinAt (s := Ioi 0) |>.tendsto
-  have a : ∀ᶠ x in 𝓝[>] (0:ℝ), φ x = exp (-invRoot x) ∧ (x:ℂ) ≠ 0 := by
+  have a : ∀ᶠ x : ℝ in 𝓝[>] (0:ℝ), φ x = exp (-invRoot x) ∧ (x:ℂ) ≠ 0 := by
     filter_upwards [self_mem_nhdsWithin,t.eventually (o.eventually_mem m)] with x hx j
     have r : (x:ℂ) ∈ right := by simpa [right] using hx
     exact ⟨by rw [e ⟨r,j⟩,decaying,h.eq r]; simp [invRoot,neg_div],
@@ -184,7 +184,7 @@ theorem exercise_10_1_6_c (h : PositiveRoot g) :
   filter_upwards [a,t.eventually q] with x j b
   simp only [sub_zero,smul_eq_mul] at b
   simp only [Function.comp_apply,jetTerm,if_neg j.2,pow_mul,invRoot_sq,← j.1,b]
-  field_simp [j.2]
+  field_simp [j.2] <;> simp [one_div,← mul_pow,j.2]
 abbrev FlatTraceCannotBeAnalytic := @exercise_10_1_6_c
 
 theorem exercise_10_1_6_d (h : PositiveRoot g) :
@@ -196,18 +196,18 @@ theorem exercise_10_1_6_d_hint (h : PositiveRoot g) (p : ℂ) (n : ℕ) :
     ∃ M : ℝ, ∀ z ∈ right ∩ ball p 1, ‖iteratedFDeriv ℝ n (decaying g) z‖ ≤ M := by
   obtain ⟨F,d,e⟩ := exercise_10_1_6_d h
   have o : IsOpen right := isOpen_lt continuous_const continuous_re
-  have s : right ⊆ ClosedRight := fun _ hz => le_of_lt hz
+  have s : right ⊆ ClosedRight := fun z hz => (show 0 < z.re from hz).le
   have u : UniqueDiffOn ℝ ClosedRight := uniqueDiffOn_convex
     (convex_halfSpace_ge reCLM.toLinearMap.isLinear 0)
     ⟨1,interior_maximal s o (show 1 ∈ right by simp [right])⟩
   have k := (isCompact_closedBall p 1).inter_right
     (show IsClosed ClosedRight from isClosed_le continuous_const continuous_re)
   obtain ⟨M,b⟩ := k.exists_bound_of_continuousOn
-    ((d.continuousOn_iteratedFDerivWithin (m := n) (by simp) u).mono inter_subset_right)
+    ((d.continuousOn_iteratedFDerivWithin (m := n) (WithTop.coe_le_coe.mpr le_top) u).mono inter_subset_right)
   refine ⟨M,fun z hz => ?_⟩
   have t := b z ⟨ball_subset_closedBall hz.2,s hz.1⟩
   have D : ContDiffAt ℝ n F z :=
-    (d.of_le (by simp)).contDiffAt (mem_of_superset (o.mem_nhds hz.1) s)
+    (d.of_le (WithTop.coe_le_coe.mpr le_top)).contDiffAt (mem_of_superset (o.mem_nhds hz.1) s)
   rw [iteratedFDerivWithin_eq_iteratedFDeriv u D (s hz.1),
     ((e.eventuallyEq_of_mem (o.mem_nhds hz.1)).iteratedFDeriv ℝ n).self_of_nhds] at t
   exact t

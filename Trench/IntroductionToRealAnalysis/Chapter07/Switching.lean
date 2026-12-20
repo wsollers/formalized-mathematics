@@ -136,9 +136,9 @@ lemma switchPair {g : ℝ → ℝ} {v : ℝ} (c : Continuous g) (h : Has g 0 1 v
   have eq : planeBox 0 1 0 1 = cube (Fin 2) := by
     ext x; simp [cube,planeBox,Pi.le_def,Fin.forall_fin_two]
   rw [eq,slopeLine c h] at z
-  simp only [id_eq,integral_Icc_eq_integral_Ioc,← intervalIntegral.integral_of_le zero_le_one,
-    integral_id] at z
-  exact z.trans (by norm_num; ring)
+  refine z.trans ?_
+  simp only [id_eq]
+  rw [integral_Icc_eq_integral_Ioc,← intervalIntegral.integral_of_le zero_le_one,integral_id]; ring
 
 theorem exercise_7_2_7_a :
     let F := fun x : Plane => switched (x 0) (x 1)
@@ -182,7 +182,7 @@ theorem example_7_2_3 :
     ¬Riemann (cube (Fin 2)) (fun x => switched (x 0) (x 1)) ∧
     ¬ ∃ v, twice 0 1 (fun _ => 0) (fun _ => 1) switched v := by
   refine ⟨rows id (fun y _ => switchAcross y) ?_,exercise_7_2_7_a.2.2,?_⟩
-  · convert affine zero_le_one 1 0 using 1 <;> simp [id]
+  · convert! affine zero_le_one 1 0 using 1 <;> simp [id] <;> rfl
   rintro ⟨_,h,_⟩
   have r := (p091_l07 zero_le_one (switched 0)).2.2.1.mpr (h 0 ⟨le_rfl,zero_le_one⟩)
   have e := (switchLine (x := 0)).1.symm.trans (r.2.2.trans (switchLine (x := 0)).2)
@@ -205,14 +205,16 @@ lemma switchTriple {g : ℝ → ℝ} {v : ℝ} (c : Continuous g) (h : Has g 0 1
     (∫ x in cube (Fin 3), g (x 0)*(x 1+x 2)) = v := by
   have l := boxProduct (0:X (Fin 3)) 1 ![g,id,fun _ => 1]
   have r := boxProduct (0:X (Fin 3)) 1 ![g,fun _ => 1,id]
-  simp only [Fin.prod_univ_succ,Fin.succ_zero_eq_one,Matrix.cons_val_zero,Matrix.cons_val_succ,
+  have a : (∫ x in Icc (0:ℝ) 1, x) = 1/2 := by
+    rw [integral_Icc_eq_integral_Ioc,← intervalIntegral.integral_of_le zero_le_one,integral_id]; ring
+  simp only [Fin.prod_univ_succ,Fin.prod_univ_zero,Fin.succ_zero_eq_one,Matrix.cons_val_zero,Matrix.cons_val_succ,
     Pi.zero_apply,Pi.one_apply,mul_one,one_mul,id_eq,slopeLine c h,
     setIntegral_const,smul_eq_mul,volume_real_Icc_of_le zero_le_one,sub_zero,
-    integral_Icc_eq_integral_Ioc,← intervalIntegral.integral_of_le zero_le_one,integral_id] at l r
+    a] at l r
   simp_rw [mul_add]
-  rw [cube,integral_add,l,r]
+  erw [cube,integral_add,l,r]
   · ring
-  all_goals apply ContinuousOn.integrableOn_compact _ isCompact_Icc; fun_prop
+  all_goals apply ContinuousOn.integrableOn_compact isCompact_Icc; fun_prop
 
 theorem exercise_7_2_8_a :
     let f := fun x : X (Fin 3) => switched (x 0) (x 1)+switched (x 0) (x 2)
@@ -232,7 +234,7 @@ theorem exercise_7_2_8_a :
       rcases le_total (2*x 0) 1 with l|l
       · simp [min_eq_left l,max_eq_right l]
       simp [min_eq_right l,max_eq_left l])
-    (fun _ h => by simp [f,switched,h,mul_add]) (fun _ h => by simp [f,switched,h])
+    (fun _ h => by simp only [f,switched,if_pos (h 1),if_pos (h 2),mul_add]) (fun _ h => by simp only [f,switched,if_neg (h 1),if_neg (h 2)])
   rwa [switchTriple (by unfold lowSlope; fun_prop) slopeAreas.1,
     switchTriple (by unfold highSlope; fun_prop) slopeAreas.2] at z
 
@@ -246,7 +248,7 @@ lemma shiftedIntegral {g : ℝ → ℝ} {v : ℝ} (z : ℝ) (c : Continuous g) (
   · have w := coordinate (a := (0:Plane)) (b := 1) zero_le_one 0 (fun x => switched x z) z
       (by simpa using slopeLine k (switchAcross z))
     simpa [cube,BoxVolume,p091_l17] using congrArg (v/2 + ·) w
-  · apply ContinuousOn.integrableOn_compact _ isCompact_Icc; fun_prop
+  · apply ContinuousOn.integrableOn_compact isCompact_Icc; fun_prop
   exact (k.comp (continuous_apply 0)).continuousOn.integrableOn_compact isCompact_Icc
 
 theorem exercise_7_2_8_b (z : ℝ) :
@@ -268,7 +270,7 @@ theorem exercise_7_2_8_b (z : ℝ) :
       rcases le_total (2*x 0) 1 with l|l
       · simp [min_eq_left l,max_eq_right l]
       simp [min_eq_right l,max_eq_left l])
-    (fun _ h => by simp [f,switched,h]) (fun _ h => by simp [f,switched,h])
+    (fun _ h => by simp only [f,switched,if_pos (h 1)]) (fun _ h => by simp only [f,switched,if_neg (h 1)])
   rw [shiftedIntegral z (by unfold lowSlope; fun_prop) slopeAreas.1,
     shiftedIntegral z (by unfold highSlope; fun_prop) slopeAreas.2] at w
   exact ⟨w.1.trans (by ring),w.2.trans (by ring)⟩

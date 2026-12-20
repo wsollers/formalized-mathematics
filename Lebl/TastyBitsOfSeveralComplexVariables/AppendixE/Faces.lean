@@ -50,7 +50,7 @@ private lemma retract_interior (hp : p ∈ intrinsicInterior ℝ S) :
     rw [retract,add_comm]
     exact AffineSubspace.vadd_mem_of_mem_direction
       (Submodule.starProjection_apply_mem _ _) y.property⟩
-  have e : P y = y := Subtype.ext (retract_eq (interior_subset hy) y.property)
+  have e : P y = y := Subtype.ext (retract_eq (S := S) (p := y.val) (interior_subset hy : y ∈ Subtype.val ⁻¹' S) y.property)
   have c : Continuous P := by
     apply Continuous.subtype_mk
     unfold retract
@@ -78,7 +78,7 @@ private lemma smallerFace (k : IsCompact S) (c : Convex ℝ S) (hp : p ∈ S)
       (closure_minimal (subset_affineSpan ℝ B) (affineSpan ℝ B).closed_of_finiteDimensional
         (cl.symm ▸ hx : x ∈ closure B))
   have ip : p ∉ interior G := fun h =>
-    miss (same hp ▸ (show retract B y p ∈ B from interior_subset h))
+    miss (same hp ▸ (show retract B y p ∈ B from (interior_subset h : p ∈ G)))
   obtain ⟨L,n,h⟩ := geometric_hahn_banach_of_nonempty_interior_point cg ip ⟨y,retract_interior hy⟩
   have le (x) (hx : x ∈ S) : L x ≤ L p := by
     refine closure_minimal (s := B) (t := {z | L z ≤ L p}) ?_ (isClosed_le L.continuous continuous_const)
@@ -94,7 +94,6 @@ private lemma smallerFace (k : IsCompact S) (c : Convex ℝ S) (hp : p ∈ S)
   have lower : affineSpan ℝ T ≤ AffineSubspace.mk' p (LinearMap.ker L.toLinearMap) := by
     apply affineSpan_le.mpr
     intro x hx
-    rw [AffineSubspace.mem_mk']
     change L (x - p) = 0
     rw [map_sub, (le x hx.1).antisymm (hx.2 p hp),sub_self]
   have lt : affineSpan ℝ T < affineSpan ℝ S := by
@@ -146,10 +145,13 @@ theorem p234_l29 :
     ∃ g h : ℝ → ℝ, g ≠ h ∧ g 0 = |(0 : ℝ)| ∧ h 0 = |(0 : ℝ)| ∧
       (∀ x, g x ≤ |x| ∧ h x ≤ |x|) ∧
       (∀ x, g x = p233_l54 1 0 x) ∧ ∀ x, h x = p233_l54 (-1) 0 x := by
-  refine ⟨by simpa [Real.norm_eq_abs] using (convexOn_norm (convex_univ : Convex ℝ (univ : Set ℝ))),
+  refine ⟨by
+      change ConvexOn ℝ univ (norm : ℝ → ℝ)
+      exact convexOn_norm convex_univ,
     id,Neg.neg,fun e => ?_,by simp,by simp,fun x => ⟨le_abs_self _,neg_le_abs _⟩,
     by simp [p233_l54],by simp [p233_l54]⟩
-  simpa using congrFun e 1
+  have h := congrFun e 1
+  norm_num at h
 abbrev TwoTangentsToAbsoluteValue := p234_l29
 
 theorem proposition_E_2_6 (c : ConvexOn ℝ S f) (hp : p ∈ interior S) :
@@ -162,7 +164,7 @@ theorem proposition_E_2_6 (c : ConvexOn ℝ S f) (hp : p ∈ interior S) :
     have u : f p ∈ interior ((fun t : ℝ => (p,t)) ⁻¹' G) :=
       preimage_interior_subset_interior_preimage (by fun_prop) h
     rw [e,interior_Ici] at u
-    exact lt_irrefl _ u
+    exact lt_irrefl (f p) u
   have hit : (p,f p + 1) ∈ interior G := by
     have a := c.continuousOn_interior.continuousAt (isOpen_interior.mem_nhds hp)
     have l : ContinuousAt (fun z : E × ℝ => f z.1) (p,f p+1) := a.comp continuousAt_fst
@@ -215,9 +217,11 @@ abbrev RelativeAffineSupport := @p234_l35
 theorem p234_l37 (c : ConvexOn ℝ S f) (hp : p ∈ intrinsicInterior ℝ S) :
     f p = sSup {r | ∃ a b, (∀ x ∈ S, p233_l54 a b x ≤ f x) ∧ p233_l54 a b p = r} := by
   obtain ⟨a,b,h,e⟩ := p234_l35 c hp
-  exact (IsGreatest.csSup_eq ⟨⟨a,b,h,e⟩,by
-    rintro _ ⟨u,v,l,rfl⟩
-    exact l p (intrinsicInterior_subset hp)⟩).symm
+  symm
+  apply IsGreatest.csSup_eq
+  refine ⟨⟨a,b,h,e⟩,?_⟩
+  rintro _ ⟨u,v,l,rfl⟩
+  exact l p (intrinsicInterior_subset hp)
 abbrev SupremumOfAffineMinorants := @p234_l37
 
 end Lebl.TastyBitsOfSeveralComplexVariables.AppendixE

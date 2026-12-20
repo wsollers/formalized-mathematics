@@ -21,8 +21,8 @@ theorem p044_l19 {D : Set ℂ} {g : ℂ → ℂ} {a : ℂ} (ho : IsOpen D)
   have hv : V ⊆ D := fun _ h => (hs (ball_subset_ball (by linarith) h)).1
   let S := {x : Space 2 | x 0 ∈ V ∧ x 1 ∈ V}
   let Q (x : Space 2) := dslope g (x 0) (x 1)
-  have hS : IsOpen S := (isOpen_ball.preimage (continuous_apply 0)).inter
-    (isOpen_ball.preimage (continuous_apply 1))
+  have hS : IsOpen S := ((show IsOpen V from isOpen_ball).preimage (show Continuous (fun z : Space 2 => z 0) by fun_prop)).inter
+    ((show IsOpen V from isOpen_ball).preimage (show Continuous (fun z : Space 2 => z 1) by fun_prop))
   have hh : definition_1_1_2 S Q := by
     refine ⟨fun x hx => ⟨2 / (r/2),?_⟩,fun x hx i => ?_⟩
     · filter_upwards [hS.mem_nhds hx] with z hz
@@ -38,14 +38,14 @@ theorem p044_l19 {D : Set ℂ} {g : ℂ → ℂ} {a : ℂ} (ho : IsOpen D)
     · have sym (u v : ℂ) : dslope g u v = dslope g v u := by
         by_cases e : u = v
         · rw [e]
-        rw [dslope_of_ne _ e.symm,dslope_of_ne _ e,slope_comm]
+        rw [dslope_of_ne _ (Ne.symm e),dslope_of_ne _ e,slope_comm]
       have H {u v} (hu : u ∈ V) (hv' : v ∈ V) : DifferentiableAt ℂ (dslope g u) v :=
         ((Complex.differentiableOn_dslope (ho.mem_nhds (hv hu))).mpr hd).differentiableAt
           (ho.mem_nhds (hv hv'))
       fin_cases i
-      · rw [show slice Q x 0 = dslope g (x 1) by funext t; simp [slice,Q,sym t (x 1)]]
+      · erw [show slice Q x 0 = dslope g (x 1) by funext t; simp [slice,Q,sym t (x 1)]]
         exact H hx.2 hx.1
-      · rw [show slice Q x 1 = dslope g (x 0) by funext t; simp [slice,Q]]
+      · erw [show slice Q x 1 = dslope g (x 0) by funext t; simp [slice,Q]]
         exact H hx.1 hx.2
   intro hz
   let p : Space 2 := fun _ => a
@@ -85,7 +85,7 @@ theorem p044_l15 {f : ℂ → ℂ} {a : ℂ} (hf : AnalyticAt ℂ f a)
       (by simpa [sub_eq_zero] using hn)
   have hd : d ≠ 0 := by
     intro e
-    simpa [e,h₀] using he.self_of_nhds
+    apply h₀; simpa [e] using he.self_of_nhds.symm
   have hd' : (d : ℂ) ≠ 0 := by exact_mod_cast hd
   let b (z : ℂ) := exp ((log (u a) + log (u z / u a)) / d)
   let g (z : ℂ) := (z-a) * b z
@@ -95,7 +95,7 @@ theorem p044_l15 {f : ℂ → ℂ} {a : ℂ} (hf : AnalyticAt ℂ f a)
   have hg : AnalyticAt ℂ g a := (analyticAt_id.sub analyticAt_const).mul hb
   have hg₀ : g a = 0 := by simp [g]
   have hg' : HasDerivAt g (b a) a := by
-    simpa [g] using ((hasDerivAt_id' a).sub_const a).mul hb.differentiableAt.hasDerivAt
+    simpa [g,Pi.mul_def] using! ((hasDerivAt_id' a).sub_const a).mul hb.differentiableAt.hasDerivAt
   have eq : ∀ᶠ z in 𝓝 a, f z = f a + g z ^ d := by
     filter_upwards [he,hu.continuousAt.eventually_ne h₀] with z hz hz'
     have hb' : b z ^ d = u z := by
@@ -104,7 +104,7 @@ theorem p044_l15 {f : ℂ → ℂ} {a : ℂ} (hf : AnalyticAt ℂ f a)
         exp_log (div_ne_zero hz' h₀), mul_div_cancel₀ _ h₀]
     change f z - f a = (z-a)^d • u z at hz
     simpa [g,mul_pow,hb',smul_eq_mul,add_comm] using sub_eq_iff_eq_add.mp hz
-  obtain ⟨V,hV,ho,haV⟩ := mem_nhds_iff.mp hg.eventually_analyticAt
+  obtain ⟨V,hV,ho,haV⟩ := _root_.mem_nhds_iff.mp hg.eventually_analyticAt
   let L := (b a) • (1 : ℂ →L[ℂ] ℂ)
   have hL : HasFDerivAt g L a := hasFDerivAt_iff_hasDerivAt.mpr (by simpa [L] using hg')
   obtain ⟨G,hl,hr⟩ := local_inverse ho
@@ -117,7 +117,7 @@ theorem p044_l15 {f : ℂ → ℂ} {a : ℂ} (hf : AnalyticAt ℂ f a)
   refine ⟨d,g,G,Nat.pos_of_ne_zero hd,hg₀,hg,hl.and eq,hr,?_⟩
   constructor
   · rintro ⟨S,hS,hi⟩
-    obtain ⟨W,hW,hw,hwa⟩ := mem_nhds_iff.mp (inter_mem hS hf.eventually_analyticAt)
+    obtain ⟨W,hW,hw,hwa⟩ := _root_.mem_nhds_iff.mp (inter_mem hS hf.eventually_analyticAt)
     have hne := p044_l19 hw
       (fun z hz => (hW hz).2.differentiableAt.differentiableWithinAt)
       (hi.mono (fun _ h => (hW h).1)) hwa
@@ -161,10 +161,10 @@ private lemma split_eq {x y : Space (n+1)} (i : Fin (n+1)) (he : x i = y i)
   exact congrFun ho j
 
 private lemma insert_at (i : Fin (n+1)) (x : Space n) : insertZero i x i = 0 :=
-  Fin.insertNth_apply_same _ _ _
+  Fin.insertNth_apply_same (α := fun _ => ℂ) i 0 x
 
 private lemma drop_insert (i : Fin (n+1)) (x : Space n) : omitAxis i (insertZero i x) = x :=
-  funext fun _ => Fin.insertNth_apply_succAbove _ _ _ _
+  funext fun j => Fin.insertNth_apply_succAbove (α := fun _ => ℂ) i 0 x j
 
 -- Both sides of a chart are restrictions of ambient maps. This makes
 -- compatibility on intersections a statement about ordinary derivatives.
@@ -286,11 +286,11 @@ private lemma rank_step (ih : regularIn n) {U : Set (Space (n+1))}
   have eg : G (A 0) = a := by rw [h0]; exact hl.self_of_nhds
   have ev : ∀ᶠ x in 𝓝 (0 : Space n),
       G (A x) ∈ U ∧ H (G (A x)) = A x ∧ DifferentiableAt ℂ G (A x) := by
-    have h := ((dG.continuousAt.preimage_mem_nhds (ho.mem_nhds
-      (show G (H a) ∈ U by rwa [hl.self_of_nhds])) : ∀ᶠ y in 𝓝 (H a), G y ∈ U)).and hr
+    have h := (dG.continuousAt.eventually (ho.eventually_mem
+      (show G (H a) ∈ U by rwa [hl.self_of_nhds]))).and hr
     rw [← h0] at h
     exact (dA 0).continuousAt.eventually h
-  obtain ⟨V,hV,hvo,hz⟩ := mem_nhds_iff.mp ev
+  obtain ⟨V,hV,hvo,hz⟩ := _root_.mem_nhds_iff.mp ev
   let P := omitAxis j ∘ F ∘ G ∘ A
   have dp : DifferentiableOn ℂ P V := by
     intro x hx
@@ -310,7 +310,7 @@ private lemma rank_step (ih : regularIn n) {U : Set (Space (n+1))}
     have dg : HasFDerivAt G B (A 0) := by rwa [h0]
     have df : HasFDerivAt F D (G (A 0)) := by
       rw [eg]; exact (hd.differentiableAt (ho.mem_nhds ha)).hasFDerivAt
-    exact (omitAxis j).hasFDerivAt.comp _ (df.comp _ (dg.comp _ da))
+    exact (omitAxis j).hasFDerivAt.comp 0 (df.comp 0 (dg.comp 0 da))
   rw [dP.fderiv] at inj
   have ker (v) (hv : D v = 0) : v = 0 := by
     have eq : insertZero i (omitAxis i (L v)) = L v :=
@@ -326,8 +326,15 @@ theorem p044_l05 {U : Set (Space n)} {F : Space n → Space n} (ho : IsOpen U)
   apply of_joint ho
   have h (j i : Fin n) : DifferentiableOn ℂ (fun x => p030_l63 F x j i) U :=
     joint ho (partial_holo ho (hf j) i)
-  simp only [p031_l21,Matrix.det_apply']
-  fun_prop
+  unfold p031_l21; simp only [Matrix.det_apply']
+  apply DifferentiableOn.fun_sum; intro σ _
+  apply DifferentiableOn.mul (differentiableOn_const _)
+  generalize (Finset.univ : Finset (Fin n)) = s
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert i s hi ih =>
+    simp only [Finset.prod_insert hi]
+    exact (h (σ i) i).mul ih
 abbrev HolomorphicDeterminant := @p044_l05
 
 private lemma det_criterion {U : Set (Space n)} {F : Space n → Space n} {a}
@@ -357,7 +364,8 @@ private lemma all_dimensions : ∀ n, regularIn n := by
         have eq := hi hx hy (by funext j; fin_cases j; exact e)
         simpa using congrFun eq 0
       rw [← det_criterion ho hd ha,p031_l21,Matrix.det_fin_one]
-      exact (p015_l36 (hf 0) ha 0).1.symm ▸ p044_l19 hD dg ig h0
+      change p015_l05 0 (fun z => F z 0) a ≠ 0
+      rw [(p015_l36 (hf 0) ha 0).1]; exact p044_l19 hD dg ig h0
     let J := p031_l21 F
     have zero (b) (hb : b ∈ U) (hz : J b = 0) : fderiv ℂ F b = 0 := by
       have h (i j : Fin (n+1)) : fderiv ℂ F b (Pi.single i 1) j = 0 := by
@@ -403,7 +411,7 @@ private lemma all_dimensions : ∀ n, regularIn n := by
       mem_closure_iff.mp reg univ isOpen_univ (mem_univ _)
     obtain ⟨j,hj⟩ : ∃ j : Fin (n+1), j ≠ i := by
       haveI : Fact (1 < n+1) := ⟨by omega⟩
-      exact exists_ne i
+      exact ⟨i.succAbove ⟨0,by omega⟩,Fin.succAbove_ne _ _⟩
     let P := fun x => update x i (g x)
     apply const V hV b hb P _ _ j (fun x _ => update_of_ne hj _ _)
     · apply differentiableOn_pi.mpr

@@ -14,8 +14,7 @@ def sector := {z : E 2 | 0 < z 0 ∧ z 1 ∈ Ico 0 (2*π)}
 theorem polarLength (z : E 2) : ‖polar z‖ = |z 0| := by
   have e : ‖polar z‖^2 = (z 0)^2 := by
     rw [normSquarePlane]; simp only [polar,plane]
-    convert congrArg (fun a => (z 0)^2*a) (cos_sq_add_sin_sq (z 1)) using 1 <;>
-      simp [plane] <;> ring
+    simp [plane,mul_pow,← mul_add,cos_sq_add_sin_sq]
   rw [← sqrt_sq (norm_nonneg (polar z)),e,sqrt_sq_eq_abs]
 
 theorem polarRepresentation (w : E 2) (hw : w ≠ 0) : ∃ z ∈ sector, polar z = w := by
@@ -54,10 +53,10 @@ theorem exercise_8_5_3_b (z : E 2) :
     have y : HasFDerivAt (fun u : E 2 => u 1) (coord 1) z := (coord 1).hasFDerivAt
     apply vectorDerivative.mpr
     intro i; fin_cases i
-    · convert x.exp.mul y.cos using 1
-      ext v; simp [A,a,coord,p025_l44,Fin.sum_univ_two]; ring
-    · convert x.exp.mul y.sin using 1
-      ext v; simp [A,a,coord,p025_l44,Fin.sum_univ_two]; ring
+    · convert! x.exp.mul y.cos using 1
+      ext v; simp [A,a,coord,p025_l44,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail]; ring
+    · convert! x.exp.mul y.sin using 1
+      ext v; simp [A,a,coord,p025_l44,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail]; ring
   refine ⟨d.differentiableAt,?_⟩
   rw [d.fderiv]
   apply opRegular
@@ -95,10 +94,10 @@ theorem polarDerivative (z : E 2) : HasFDerivAt polar (op (polarMatrix z)) z := 
   have y : HasFDerivAt (fun u : E 2 => u 1) (coord 1) z := (coord 1).hasFDerivAt
   apply vectorDerivative.mpr
   intro i; fin_cases i
-  · convert x.mul y.cos using 1
-    ext v; simp [polarMatrix,coord,p025_l44,Fin.sum_univ_two]; ring
-  · convert x.mul y.sin using 1
-    ext v; simp [polarMatrix,coord,p025_l44,Fin.sum_univ_two]; ring
+  · convert! x.mul y.cos using 1
+    ext v; simp [polarMatrix,coord,p025_l44,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail]; ring
+  · convert! x.mul y.sin using 1
+    ext v; simp [polarMatrix,coord,p025_l44,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail]; ring
 theorem exercise_8_5_8_b (θ : ℝ) : HasFDerivAt polar (op !![cos θ,0;sin θ,0]) (plane 0 θ) := by
   simpa [polarMatrix,plane] using polarDerivative (plane 0 θ)
 abbrev CollapsedAngularColumn := exercise_8_5_8_b -- 59:6-6 The angular column vanishes on the zero-radius line.
@@ -143,7 +142,7 @@ theorem exercise_8_5_8_e : ¬ IsOpenMap polar ∧ ∀ V : Set (E 2), IsOpen V �
     have c : Continuous (fun t : ℝ => plane 0 t) := continuousPlane continuous_const continuous_id
     have z : plane 0 0 = 0 := by ext i; fin_cases i <;> simp [plane]
     have h := (c.tendsto 0).eventually ((o _ os).mem_nhds (z.symm ▸ e))
-    obtain ⟨t,ht,x,hx,eq⟩ := (self_mem_nhdsWithin.and (h.filter_mono (nhdsWithin_le_nhds (s := {(0:ℝ)}ᶜ)))).exists
+    obtain ⟨t,ht,x,hx,eq⟩ := ((eventually_mem_set.mpr self_mem_nhdsWithin).and (h.filter_mono (nhdsWithin_le_nhds (s := {(0:ℝ)}ᶜ)))).exists
     have a : x 0*cos (x 1) = 0 := congrArg (fun u : E 2 => u 0) eq
     have b : x 0*sin (x 1) = t := congrArg (fun u : E 2 => u 1) eq
     rw [(mul_eq_zero.mp a).resolve_right (ne_of_gt hx),zero_mul] at b
@@ -250,14 +249,14 @@ theorem example_8_5_4 :
       have x := (coord (0:Fin 2)).hasFDerivAt (x := z)
       have y := (coord (1:Fin 2)).hasFDerivAt (x := z)
       rw [vectorDerivative]; intro i; fin_cases i
-      · convert (x.pow 2).sub (y.pow 2) using 1
-        ext v; simp [coord,p025_l44,Fin.sum_univ_two]; ring
-      · convert (x.const_mul 2).mul y using 1
-        ext v; simp [coord,p025_l44,Fin.sum_univ_two]; ring
+      · convert! (x.pow 2).sub (y.pow 2) using 1
+        ext v; simp [coord,p025_l44,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail]; ring
+      · convert! (x.const_mul 2).mul y using 1
+        ext v; simp [coord,p025_l44,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail]; ring
     refine ⟨fun h => hz (asNumber_injective ?_),d,?_⟩
     · have e := congrArg asNumber h
       rw [asNumber_square,o] at e
-      rw [o]; exact pow_eq_zero e
+      rw [o]; exact sq_eq_zero_iff.mp e
     rw [d.fderiv]; apply opRegular
     have h := sq_pos_of_pos (norm_pos_iff.mpr hz)
     rw [normSquarePlane] at h

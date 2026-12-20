@@ -31,7 +31,7 @@ private theorem perpendicular (x : E 3) : ∃ v : E 3, ‖v‖ = 1 ∧ ⟪x,v⟫
     simp [u,e,PiLp.single_apply] at m
     exact h m
   refine ⟨normalize u,norm_normalize_eq_one_iff.mpr k,?_⟩
-  rw [normalize,real_inner_smul_right]
+  rw [NormedSpace.normalize,real_inner_smul_right]
   simp [u,e,inner_sub_right,real_inner_smul_right,EuclideanSpace.inner_single_right,mul_comm]
 
 private theorem arcFrame (x y : Shell 1) :
@@ -58,7 +58,7 @@ private theorem arcFrame (x y : Shell 1) :
     · obtain ⟨v,h,i⟩ := perpendicular x.val
       exact ⟨v,h,i,by rw [← n,k,norm_zero,zero_smul]⟩
     · exact ⟨normalize w,norm_normalize_eq_one_iff.mpr k,by
-        rw [normalize,real_inner_smul_right,e,mul_zero],by rw [← n,norm_smul_normalize]⟩
+        rw [NormedSpace.normalize,real_inner_smul_right,e,mul_zero],by rw [← n,norm_smul_normalize]⟩
   obtain ⟨v,h,i,j⟩ := b
   exact ⟨v,h,i,by change cos a • x.val + sin a • v = _; rw [j]; unfold w; abel⟩
 
@@ -151,7 +151,7 @@ private theorem arcLower (x y : Shell 1) {L : ℝ} (h : L ∈ routeBounds x y) :
   have m : (0:ℝ) < n := by exact_mod_cast hn
   have q : 0 < a := lt_of_le_of_ne p (Ne.symm zero)
   obtain ⟨l,w,i⟩ := lower (a/n) (by positivity) n 1 (by simp)
-    (by simp [f,v,a,hn.ne'])
+    (by simp [f,v,a,hn.ne']; field_simp)
   have id : a*sinc ((a/2)/n) = (n:ℝ)*(2*sin ((a/n)/2)) := by
     rw [sinc_of_ne_zero (by positivity),show (a/2)/n = (a/n)/2 by ring]
     field_simp

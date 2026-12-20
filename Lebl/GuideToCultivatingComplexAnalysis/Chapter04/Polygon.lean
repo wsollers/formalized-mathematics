@@ -84,8 +84,8 @@ theorem exercise_4_5_2 (o : IsOpen U) (l : a < b) (c : ContinuousOn γ (Icc a b)
   obtain ⟨ε,v,u⟩ := (isCompact_Icc.image_of_continuousOn c).exists_cthickening_subset_open
     o m.image_subset
   obtain ⟨η,⟨k,j⟩,t⟩ := polygonApprox v l c e
-  refine ⟨η,⟨k,j⟩,⟨{ toFun := fun z =>
-            (1-(z.1:ℝ)) • onInterval c z.2 + (z.1:ℝ) • onInterval (p052_l28 k) z.2
+  refine ⟨η,⟨k,j⟩,⟨{
+          toFun := fun z => (1-(z.1:ℝ)) • onInterval c z.2 + (z.1:ℝ) • onInterval (p052_l28 k) z.2
           continuous_toFun := by fun_prop
           map_zero_left := by simp
           map_one_left := by simp

@@ -46,7 +46,8 @@ theorem example_2_2_4 :
     simp at h
     apply exercise_2_2_2.mpr
     have e : stepped x = if x ≤ 2 then x else -1 := by simp [stepped,hx.1.ne',h.1,hx.2]
-    rw [e,le_iff_lt_or_eq,or_iff_left h.2]
+    rw [e]
+    simp only [le_iff_lt_or_eq,h.2,or_false]
     exact ⟨by simpa [le_iff_lt_or_eq,h.2] using l x ⟨hx.1,hx.2.le⟩,r x ⟨hx.1.le,hx.2⟩⟩
   refine ⟨⟨fun x h => ⟨_,r x h⟩,fun x h => ⟨_,l x h⟩,
     (show ({1,2} : Set ℝ).Finite by simp).subset (fun x h => by
@@ -55,17 +56,17 @@ theorem example_2_2_4 :
   · rintro ⟨⟨p,q⟩,_,_,n⟩
     by_contra bad
     simp at bad
-    exact n (good x ⟨p.lt_of_ne bad.1.symm,q.lt_of_ne bad.2.2.2⟩
+    exact n (good x ⟨p.lt_of_ne (Ne.symm bad.1),q.lt_of_ne bad.2.2.2⟩
       (by simp [bad.2.1,bad.2.2.1])).continuousWithinAt
   · intro h
     have m : x ∈ Icc (0:ℝ) 3 := by simp at h; rw [mem_Icc]; grind
     refine ⟨m,fun p => ⟨_,l x ⟨p,m.2⟩⟩,fun p => ⟨_,r x ⟨m.1,p⟩⟩,fun t => ?_⟩
     by_cases q : x < 3
     · have v := tendsto_nhds_unique (r x ⟨m.1,q⟩) (t.tendsto.mono_left
-        (nhdsWithin_le_iff.mpr ((Ioo_mem_nhdsGT q).mono
+        (nhdsWithin_le_iff.mpr ((eventually_mem_set.mpr (Ioo_mem_nhdsGT q)).mono
           fun _ e => ⟨m.1.trans e.1.le,e.2.le⟩)))
       simp at h
-      rcases h with rfl|rfl|rfl|rfl <;> norm_num [stepped] at v q
+      rcases h with rfl|rfl|rfl|rfl <;> first | (norm_num [stepped] at v; done) | norm_num at q
     · have e := m.2.antisymm (not_lt.mp q)
       subst x
       have v := tendsto_nhds_unique (l 3 (by norm_num)) (t.tendsto.mono_left
@@ -91,7 +92,7 @@ theorem example_2_2_11 :
       (show z ∈ Ioo (0*(1-0)) (r*(1-r)) by simpa using hz)
     refine ⟨x,hx,⟨by linarith [hx.2],by linarith [hx.1]⟩,?_,?_⟩
     · change x*(1-x) = z at k
-      simp [arcWave,show x*(x-1) = -z by linarith,div_neg,sin_neg,e]
+      rw [arcWave,show x*(x-1) = -z by linarith,div_neg,sin_neg,e,neg_neg]
     · simp only [arcWave,show (1-x)*(1-x-1) = x*(x-1) by ring]
   have inside : arcWave '' Ioo 0 1 ⊆ Ioo (-1) 1 := by
     rintro _ ⟨x,hx,rfl⟩
@@ -105,7 +106,7 @@ theorem example_2_2_11 :
     obtain ⟨r,p,s⟩ := mem_nhdsGT_iff_exists_Ioo_subset.mp
       ((t.continuousWithinAt (s := Ioi 0)).tendsto.eventually (lt_mem_nhds (by simpa using h :
         b < exp (0*(0-1)))))
-    obtain ⟨x,hx,_,e,_⟩ := visit (min r (1/2)) (by positivity)
+    obtain ⟨x,hx,_,e,_⟩ := visit (min r (1/2)) (lt_min (mem_Ioi.mp p) (by norm_num))
       ((min_le_right ..).trans_lt (by norm_num)) y hy
     obtain ⟨m,n⟩ := lt_min_iff.mp hx.2
     exact ⟨x,⟨hx.1,by linarith⟩,s ⟨hx.1,m⟩,e⟩

@@ -28,7 +28,7 @@ private def normalizeTorus (a : Space n) (r : Radius n) :
   continuous_toFun := by
     apply continuous_pi
     intro i
-    exact Continuous.subtype_mk (by fun_prop) _
+    exact Continuous.subtype_mk (by apply Continuous.div_const; apply Continuous.sub _ continuous_const; exact (continuous_apply i).comp continuous_subtype_val) _
   continuous_invFun := by
     apply Continuous.subtype_mk
     apply continuous_pi

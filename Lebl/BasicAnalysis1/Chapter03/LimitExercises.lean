@@ -33,11 +33,11 @@ theorem exercise_3_1_1_e : Limit univ (fun x => sin x * cos (1/x)) 0 0 :=
 abbrev SineDamping := exercise_3_1_1_e
 
 abbrev exercise_3_1_2 := @corollary_3_1_10
-abbrev BoundsViaConstants := exercise_3_1_2
+abbrev BoundsViaConstants := @exercise_3_1_2
 abbrev exercise_3_1_3 := @corollary_3_1_11
-abbrev TrappedLimit := exercise_3_1_3
+abbrev TrappedLimit := @exercise_3_1_3
 abbrev exercise_3_1_4 := @corollary_3_1_12
-abbrev FourLimitOperations := exercise_3_1_4
+abbrev FourLimitOperations := @exercise_3_1_4
 theorem exercise_3_1_5 (s : A ⊆ S) (a : Cluster A c) : Cluster S c := clusterMono s a
 abbrev LargerDomainCluster := @exercise_3_1_5
 theorem exercise_3_1_6 (s : A ⊆ S) (_ : Cluster A c) (_ : Cluster S c)
@@ -84,7 +84,7 @@ theorem exercise_3_1_7 : Cluster (Icc 0 1) 0 ∧ Limit (Icc 0 1) jump 0 0 ∧
   exact r.not_ge m.1.1.1
 abbrev RestrictedJump := exercise_3_1_7
 abbrev p119_l45 := @exercise_3_1_6
-abbrev RestrictionImplication := p119_l45
+abbrev RestrictionImplication := @p119_l45
 abbrev p119_l54 := exercise_3_1_7
 abbrev OneSidedRestrictionCounterexample := p119_l54
 theorem exercise_3_1_8 : ∃ f g, Diverges univ f 0 ∧ Diverges univ g 0 ∧
@@ -146,7 +146,7 @@ theorem exercise_3_1_11 (hc : Cluster S c)
   exact j
 abbrev UnspecifiedSequenceLimits := @exercise_3_1_11
 abbrev exercise_3_1_12 := @proposition_3_1_17
-abbrev TwoSidedCriterion := exercise_3_1_12
+abbrev TwoSidedCriterion := @exercise_3_1_12
 theorem exercise_3_1_13 (hc : Cluster S c) (b : ∃ K, ∀ x ∈ S, |f x| ≤ K) :
     ∃ u : ℕ → ℝ, (∀ n, u n ∈ S \ {c}) ∧ Tendsto u atTop (𝓝 c) ∧
       ∃ L, Tendsto (f ∘ u) atTop (𝓝 L) := by
@@ -163,7 +163,7 @@ theorem exercise_3_1_14 : ∃ f g : ℝ → ℝ, MapsTo f univ univ ∧ Limit un
       (tendsto_id.mono_left nhdsWithin_le_nhds),by simp [resetOrigin],fun _ => rfl,?_⟩
   intro t
   have z := proposition_3_1_4 (clusterReal 0) t (show Limit univ (resetOrigin ∘ fun _ => 0) 0 1
-    from by simpa [Function.comp,resetOrigin,Limit] using
+    from by simpa [Function.comp_def,resetOrigin,Limit] using
       (tendsto_const_nhds (x := (1 : ℝ)) (f := punct univ 0)))
   exact zero_ne_one z
 abbrev CompositionCenterCounterexample := exercise_3_1_14
@@ -176,10 +176,10 @@ theorem exercise_3_1_15 (h : ¬Cluster S c) (f : ℝ → ℝ) (L : ℝ) : Limit 
   simp [Limit,b]
 abbrev VacuousPuncture := @exercise_3_1_15
 abbrev exercise_3_1_16_a := @corollary_3_1_13
-abbrev AbsoluteValuePreservesLimits := exercise_3_1_16_a
+abbrev AbsoluteValuePreservesLimits := @exercise_3_1_16_a
 theorem exercise_3_1_16_b : ∃ f, Limit univ (fun x => |f x|) 0 1 ∧ Diverges univ f 0 := by
   refine ⟨fun x => 2*jump x-1,tendsto_const_nhds.congr' (Eventually.of_forall fun x => ?_),?_⟩
-  · unfold jump; split <;> norm_num
+  · dsimp only [jump]; split <;> norm_num
   · rintro ⟨L,t⟩
     refine p119_l67.2.2 ⟨(L+1)/2, ((t.add_const 1).div_const 2).congr'
       (Eventually.of_forall fun x => ?_)⟩

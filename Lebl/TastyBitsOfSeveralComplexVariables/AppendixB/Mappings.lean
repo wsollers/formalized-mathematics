@@ -29,7 +29,7 @@ theorem lemma_B_12_rigid (d : DifferentiableOn ℂ f 𝔻) (m : MapsTo f 𝔻 �
   obtain ⟨c,hc,q⟩ := affine_of_mapsTo_ball_of_exists_norm_dslope_eq_div' d
     (by rw [e]; exact m.mono_right ball_subset_closedBall) t
   obtain ⟨θ,r⟩ := (Complex.norm_eq_one_iff c).mp (by simpa using hc)
-  exact ⟨θ,fun z hz => by simpa [e,r,smul_eq_mul,mul_comm] using q hz⟩
+  exact ⟨θ,fun z hz => by rw [r]; simpa [e,smul_eq_mul,mul_comm] using q hz⟩
 abbrev SchwarzRigidity := @lemma_B_12_rigid
 
 abbrev theorem_B_13 := @Chapter01.theorem_1_4_2
@@ -105,8 +105,8 @@ private lemma compare (o : IsOpen U) (p : a ∈ U) (b : Biholomorphic U 𝔻 f) 
   obtain ⟨n,l⟩ := (theorem_B_15_i o isOpen_ball b.1 b.2.1).2 a p
   rw [e] at l
   have L : ‖deriv (g ∘ F) 0‖ = ‖deriv g a‖ / ‖deriv f a‖ := by
-    rw [deriv_comp _ (d.differentiableAt (o.mem_nhds (k (mem_ball_self one_pos))))
-      (b.2.2.differentiableAt (ball_mem_nhds _ one_pos)),t,show deriv F 0 = _ from l,
+    erw [deriv_comp _ (d.differentiableAt (o.mem_nhds (k (mem_ball_self one_pos))))
+      (b.2.2.differentiableAt (ball_mem_nhds _ one_pos)),show invFunOn f U 0 = a from t,l,
       norm_mul,norm_div,norm_one,mul_one_div]
   have p' := norm_pos_iff.mpr n
   refine ⟨(div_le_one p').mp (L ▸ lemma_B_12_ii r (m.comp k) h),fun eq => ?_⟩
@@ -123,7 +123,7 @@ theorem proposition_B_14 (b : DiscAutomorphism f) :
   obtain ⟨θ,h⟩ := v.2 (le_antisymm v.1 (compare isOpen_ball p b e d t.mapsTo l).1)
   obtain ⟨φ,q⟩ := (Complex.norm_eq_one_iff (-exp (θ*I))).mp (by simp)
   refine ⟨a,p,φ,fun z hz => ?_⟩
-  rw [h hz,q,Chapter01.p039_l44,← neg_sub a z,neg_div,neg_mul,mul_neg,neg_neg]
+  rw [h hz,q]; simp [Chapter01.p039_l44]; ring
 abbrev DiscAutomorphismFormula := @proposition_B_14
 
 theorem p208_l19 (o : IsOpen U) (s : IsSimplyConnected U) (n : U ≠ univ)
@@ -162,8 +162,7 @@ theorem theorem_B_13_normal (o : IsOpen U) (s : IsSimplyConnected U) (n : U ≠ 
   have cn : c ≠ 0 := norm_ne_zero_iff.mp (by rw [co]; exact one_ne_zero)
   let f (z) := c * H z
   have bi : BijOn f U 𝔻 := by
-    refine ⟨fun x hx => mem_ball_zero_iff.mpr (by simpa [f,norm_mul,co] using
-      mem_ball_zero_iff.mp (b.mapsTo hx)),fun _ hx _ hy e => b.injOn hx hy (mul_left_cancel₀ cn e),
+    refine ⟨fun x hx => mem_ball_zero_iff.mpr (by simpa [f,norm_mul,co] using mem_ball_zero_iff.mp (b.mapsTo hx)),fun _ hx _ hy e => b.injOn hx hy (mul_left_cancel₀ cn e),
       fun y hy => ?_⟩
     obtain ⟨x,hx,q⟩ := b.surjOn (show y / c ∈ 𝔻 from mem_ball_zero_iff.mpr
       (by simpa [norm_div,co] using mem_ball_zero_iff.mp hy))

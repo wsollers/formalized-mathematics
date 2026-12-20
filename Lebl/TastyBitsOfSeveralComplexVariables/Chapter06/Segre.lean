@@ -63,15 +63,18 @@ def p198_l35 (U : Set (Space n)) (r : Space n × Space n → ℂ) (q : Space n) 
   {z ∈ U | r (z,bar q) = 0}
 abbrev SegreFiber := @p198_l35
 
+private lemma double_bar {k : ℕ} (x : Space k) : bar (bar x) = x := by
+  funext j; simp [bar]
+
 lemma reflect_mem (t : z ∈ U) : bar z ∈ p198_l25 U := by
-  change bar (bar z) ∈ U; simpa [bar] using t
+  change bar (bar z) ∈ U; simpa [double_bar] using t
 
 lemma reflected_domain (u : Chapter00.Domain U) : Chapter00.Domain (p198_l25 U) := by
   have c : Continuous (@bar n) := (conjugation n).continuous
   refine ⟨u.1.preimage c,?_⟩
   have e : p198_l25 U = bar '' U := by
     ext x
-    exact ⟨fun h => ⟨bar x,h,by simp [bar]⟩,by rintro ⟨z,m,rfl⟩; exact reflect_mem m⟩
+    exact ⟨fun h => ⟨bar x,h,double_bar x⟩,by rintro ⟨z,m,rfl⟩; exact reflect_mem m⟩
   rw [e]; exact u.2.image _ c.continuousOn
 
 theorem p199_l05_vanishing {M : Set (Space n)} {ρ : Space n → ℝ}
@@ -82,12 +85,12 @@ theorem p199_l05_vanishing {M : Set (Space n)} {ρ : Space n → ℝ}
     {g : Space n × Space n → ℂ} (b : AnalyticOnNhd ℂ g (U ×ˢ p198_l25 U))
     (z : ∀ x ∈ M, g (x,bar x) = 0) : EqOn g 0 (p198_l29 U r) := by
   obtain ⟨u,d,eq,ne⟩ := h
-  have y : q ∈ U ∧ ρ q = 0 := eq ▸ m
+  have y : q ∈ U ∧ ρ q = 0 := by rw [eq] at m; exact m
   have o := u.1.prod (reflected_domain u).1
   have mq : p106_l42 q ∈ U ×ˢ p198_l25 U := ⟨y.1,reflect_mem y.1⟩
   have real : Chapter02.DefiningFunction ω M q ρ := by
     have cr : ContDiffAt ℝ ω ρ q := (d q y.1).contDiffAt
-    obtain ⟨V,s,w,t⟩ := mem_nhds_iff.mp ((u.1.eventually_mem y.1).and
+    obtain ⟨V,s,w,t⟩ := _root_.mem_nhds_iff.mp ((u.1.eventually_mem y.1).and
       ((cr.continuousAt_fderiv (by simp)).eventually_ne (ne q m)))
     exact ⟨m,V,w.mem_nhds t,w,fun x l => (d x (s l).1).contDiffAt.contDiffWithinAt,
       fun x l => ⟨(s l).2,by rw [eq]; exact and_iff_right (s l).1⟩⟩
@@ -163,7 +166,7 @@ theorem p199_l10 {U M : Set (Space (n+1))} {ρ : Space (n+1) → ℝ}
     (e : ∀ x ∈ U, r (x,bar x) = ρ x) :
     ∃ V, Chapter00.Domain V ∧ p ∈ V ∧ V ⊆ U ∧ ∀ q ∈ V, ComplexSubmanifold (p198_l35 V r q) n := by
   obtain ⟨u,d,eq,nz⟩ := h
-  have y : p ∈ U ∧ ρ p = 0 := eq ▸ m
+  have y : p ∈ U ∧ ρ p = 0 := by rw [eq] at m; exact m
   have ar := a (p106_l42 p) ⟨y.1,reflect_mem y.1⟩
   obtain ⟨v,ne⟩ : ∃ v, fderiv ℝ ρ p v ≠ 0 := by
     by_contra! bad
@@ -192,8 +195,8 @@ theorem p199_l10 {U M : Set (Space (n+1))} {ρ : Space (n+1) → ℝ}
   have hol := of_joint isOpen_ball df
   obtain ⟨i,hi⟩ : ∃ i, p015_l05 i F z ≠ 0 := by
     by_contra! zero
-    have der := (a (z,bar q) ⟨sub l.1,reflect_mem (sub w)⟩).differentiableAt.hasFDerivAt.comp z
-      (hasFDerivAt_prodMk_left z (bar q))
+    have dr := (a (z,bar q) ⟨sub l.1,reflect_mem (sub w)⟩).differentiableAt.hasFDerivAt
+    have der := dr.comp z (hasFDerivAt_prodMk_left (𝕜 := ℂ) z (bar q))
     have t := (total isOpen_ball hol l.1).unique der
     apply (j z q l.1 w).2
     change fderiv ℂ r (z,bar q) (v,0) = 0
@@ -203,16 +206,18 @@ theorem p199_l10 {U M : Set (Space (n+1))} {ρ : Space (n+1) → ℝ}
 abbrev UniformRegularSegreFibers := @p199_l10
 
 def p199_l11 (U : Set (Space n)) (r : Space n × Space n → ℂ) (q : Space n) :
-    SetGerm q := p198_l35 U r q
+    SetGerm q := ((fun z => z ∈ p198_l35 U r q) : Germ (𝓝 q) Prop)
 abbrev SegreGerm := @p199_l11
 
 theorem p199_l09 (u : U ∈ 𝓝 q) (v : V ∈ 𝓝 q) {s : Space n × Space n → ℂ}
     (e : p198_l29 U r =ᶠ[𝓝 (q,bar q)] p198_l29 V s) :
     p199_l11 U r q = p199_l11 V s q := by
+  unfold p199_l11
   apply Germ.coe_eq.mpr
   have t : Tendsto (fun z : Space n => (z,bar q)) (𝓝 q) (𝓝 (q,bar q)) :=
     tendsto_id.prodMk_nhds tendsto_const_nhds
   filter_upwards [t.eventually e] with z h
+  change ((z,bar q) ∈ p198_l29 U r) = ((z,bar q) ∈ p198_l29 V s) at h
   simpa [p198_l29,p198_l35,reflect_mem (mem_of_mem_nhds u),reflect_mem (mem_of_mem_nhds v)] using h
 abbrev RestrictionOfSegreGerm := @p199_l09
 
@@ -235,12 +240,12 @@ theorem exercise_6_8_4 (u : Chapter00.Domain U)
     refine (diagonalForm n).unique t d h (a := z) ⟨a,reflect_mem a⟩ ?_
     filter_upwards [u.1.mem_nhds a] with x hx
     change r (x,bar x) = conj (r (bar (bar x),bar x))
-    rw [show bar (bar x) = x by simp [bar]]
+    rw [double_bar x]
     exact Complex.ext (by simp) (by simp [real _ hx])
   have v : r (z,bar q) = conj (r (q,bar z)) := by
     have v := e (show (z,bar q) ∈ T from ⟨a,reflect_mem b⟩)
     change r (z,bar q) = conj (r (bar (bar q),bar z)) at v
-    simpa [show bar (bar q) = q by simp [bar]] using v
+    simpa [double_bar q] using v
   exact ⟨v,by simp [p198_l35,a,b,v]⟩
 abbrev SegreReciprocity := @exercise_6_8_4
 
@@ -326,7 +331,7 @@ theorem theorem_6_8_5_regular (u : Chapter00.Domain U)
   let G (w : Space k) := bar (g (bar w))
   have dg : DifferentiableOn ℂ G (p198_l25 B) := by
     refine differentiableOn_pi.mpr fun j w hw => ?_
-    exact (reflect_diff (conjugation k) (by intro x; ext; simp [bar]) (x := w)
+    exact (reflect_diff (conjugation k) (by intro x; funext j; simp [conjugation]) (x := w)
       ((differentiableOn_pi.mp f j).differentiableAt (v.1.mem_nhds hw))).differentiableWithinAt
   have pB : p ∈ B := mem_ball_self sp
   have eq : EqOn (fun x : Space k × Space k => r (g x.1,G x.2)) (fun _ => 0)
@@ -339,10 +344,10 @@ theorem theorem_6_8_5_regular (u : Chapter00.Domain U)
       ⟨pB,reflect_mem pB⟩ ?_
     filter_upwards [v.1.mem_nhds pB] with x hx
     change r (g x,G (bar x)) = 0
-    simpa [G,bar] using (t hx).2.2 (t hx).1.2.1
+    simpa [G,double_bar] using (t hx).2.2 (t hx).1.2.1
   have cross : ∀ z ∈ g '' B, ∀ w ∈ g '' B, r (z,bar w) = 0 := by
     rintro _ ⟨x,hx,rfl⟩ _ ⟨y,hy,rfl⟩
-    simpa [G,bar] using eq (show (x,bar y) ∈ B ×ˢ p198_l25 B from ⟨hx,reflect_mem hy⟩)
+    simpa [G,double_bar] using eq (show (x,bar y) ∈ B ×ˢ p198_l25 B from ⟨hx,reflect_mem hy⟩)
   obtain ⟨a,b,_,j⟩ := theorem_6_8_5_polar u d real c.image_subset cross
   refine ⟨_,a,j,?_⟩
   filter_upwards [l,(axes i).continuous.continuousAt.preimage_mem_nhds

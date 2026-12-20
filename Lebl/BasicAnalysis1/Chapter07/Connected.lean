@@ -13,7 +13,7 @@ variable {X : Type*} [MetricSpace X] {S : Set X}
 theorem definition_7_2_13 (S : Set X) : IsConnected S ↔ S.Nonempty ∧
     ∀ V : Set S, IsClopen V → V = ∅ ∨ V = univ := by
   rw [isConnected_iff_connectedSpace,connectedSpace_iff_clopen]
-  simp [Set.nonempty_coe_sort]
+  simp [Set.nonempty_coe_sort, Set.Nonempty]
 abbrev ConnectedByClopens := @definition_7_2_13 -- 268:9-14 A nonempty subspace is connected when its only clopens are trivial.
 
 def p268_l11 (S : Set X) := S.Nonempty ∧ ¬IsConnected S
@@ -27,7 +27,7 @@ abbrev EmptyNeitherConnectedNorDisconnected := p268_l12 -- 268:9-14 Both classif
 theorem p268_l44 : (∀ U : Set Empty, U = ∅) ∧
     (S.Nonempty → ((∅ : Set S) ≠ univ ∧ IsClopen (∅ : Set S) ∧ IsClopen (univ : Set S))) ∧
     (p268_l11 S ↔ S.Nonempty ∧ ∃ V : Set S, IsClopen V ∧ V ≠ ∅ ∧ V ≠ univ) := by
-  refine ⟨fun U => by ext x; cases x,fun h => ?_,?_⟩
+  refine ⟨fun U => by ext x; exact Empty.elim x,fun h => ?_,?_⟩
   · letI := h.to_subtype
     exact ⟨empty_ne_univ,isClopen_empty,isClopen_univ⟩
   · simp only [p268_l11,definition_7_2_13]
@@ -47,11 +47,11 @@ theorem proposition_7_2_14 (h : S.Nonempty) : p268_l11 S ↔
   push Not
   constructor
   · rintro ⟨u,v,a,b,c,i,j,k⟩
-    exact ⟨u,v,a,b,by rw [inter_comm]; exact not_nonempty_iff_eq_empty.mp k,
+    exact ⟨u,v,a,b,by rw [inter_comm]; exact k,
       by rwa [inter_comm],by rwa [inter_comm],by grind⟩
   · rintro ⟨u,v,a,b,c,i,j,k⟩
     exact ⟨u,v,a,b,by grind,by rwa [inter_comm],by rwa [inter_comm],
-      by rw [inter_comm,c]; simp⟩
+      by rw [inter_comm,c]⟩
 abbrev OpenSeparation := @proposition_7_2_14 -- 268:15-38 Ambient opens need only be disjoint on the subset they separate.
 
 theorem p268_l15 [Nonempty X] : p268_l11 (univ : Set X) ↔
@@ -129,7 +129,7 @@ theorem example_7_2_17 (d : DiscreteDistances X) (a b : X) (k : a ≠ b)
   letI := discreteTop d
   have e : ball a 2 = ({a,b} : Set X) := by
     ext x
-    rcases u x with rfl|rfl <;> simp [mem_ball,d b a k.symm] <;> norm_num
+    rcases u x with h|h <;> rw [h] <;> simp [mem_ball,d b a k.symm] <;> norm_num
   rw [e]
   exact ⟨rfl,discreteUnit d _,discreteUnit d _,⟨a,by simp⟩,fun h =>
     k (h.2.subsingleton (by simp) (by simp))⟩
@@ -152,7 +152,7 @@ theorem exercise_7_2_5 (x y : ℚ) (h : x ≠ y) :
   let f : ℚ → ℝ := Rat.cast
   refine ⟨f ⁻¹' Iio z,f ⁻¹' Ioi z,isOpen_Iio.preimage Rat.continuous_coe_real,
     isOpen_Ioi.preimage Rat.continuous_coe_real,a,b,?_,?_⟩
-  · exact eq_empty_iff_forall_notMem.mpr fun _ i => lt_asymm i.1 i.2
+  · exact eq_empty_iff_forall_notMem.mpr fun q i => lt_asymm (show f q < z from i.1) (show z < f q from i.2)
   · exact eq_univ_of_forall fun q => lt_or_gt_of_ne (show f q ≠ z from fun e => k ⟨q,e⟩)
 abbrev RationalOpenPartition := exercise_7_2_5 -- 272:14-16 Separate two given rationals by a disjoint open cover of the rationals.
 
@@ -167,17 +167,17 @@ abbrev ConnectedClosure := @exercise_7_2_11_a -- 272:30-31 Closure preserves con
 theorem exercise_7_2_11_b : ∃ s : Set (ℝ × ℝ), IsConnected s ∧ p268_l11 (interior s) := by
   let s := (Iic (0:ℝ) ×ˢ Iic (0:ℝ)) ∪ (Ici (0:ℝ) ×ˢ Ici (0:ℝ))
   have neg : ((-1,-1) : ℝ × ℝ) ∈ interior s :=
-    interior_maximal (show Iio 0 ×ˢ Iio 0 ⊆ s from fun _ h => .inl ⟨h.1.le,h.2.le⟩)
+    interior_maximal (show Iio 0 ×ˢ Iio 0 ⊆ s from fun _ h => .inl ⟨mem_Iic.mpr (mem_Iio.mp h.1).le,mem_Iic.mpr (mem_Iio.mp h.2).le⟩)
       (isOpen_Iio.prod isOpen_Iio) (by norm_num)
   have pos : ((1,1) : ℝ × ℝ) ∈ interior s :=
-    interior_maximal (show Ioi 0 ×ˢ Ioi 0 ⊆ s from fun _ h => .inr ⟨h.1.le,h.2.le⟩)
+    interior_maximal (show Ioi 0 ×ˢ Ioi 0 ⊆ s from fun _ h => .inr ⟨mem_Ici.mpr (mem_Ioi.mp h.1).le,mem_Ici.mpr (mem_Ioi.mp h.2).le⟩)
       (isOpen_Ioi.prod isOpen_Ioi) (by norm_num)
   have miss : ((0,0) : ℝ × ℝ) ∉ interior s := by
     intro h
     obtain ⟨r,p,k⟩ := Metric.mem_nhds_iff.mp (mem_interior_iff_mem_nhds.mp h)
     have v := k (show ((-r/2,r/2) : ℝ × ℝ) ∈ ball (0,0) r by
       change max (dist (-r/2) 0) (dist (r/2) 0) < r
-      simp [Real.dist_eq,max_lt_iff,abs_lt]; constructor <;> constructor <;> linarith)
+      simp [Real.dist_eq,max_lt_iff,abs_of_pos p]; linarith)
     simp [s] at v; grind
   refine ⟨s,IsConnected.union ⟨(0,0),by simp⟩
     (isConnected_Iic.prod isConnected_Iic) (isConnected_Ici.prod isConnected_Ici),

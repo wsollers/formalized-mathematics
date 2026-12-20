@@ -35,7 +35,8 @@ private lemma pull (o : IsOpen U) (v : IsOpen V) (h : definition_1_4_1 U V F G) 
       (dh.continuousOn.aestronglyMeasurable o.measurableSet)).mpr
     apply k.congr_fun _ o.measurableSet
     intro x hx
-    rw [← proposition_1_3_7 o d hx,abs_of_nonneg (sq_nonneg _),smul_eq_mul,norm_mul,mul_pow]
+    simp only [Pi.mul_apply,Function.comp_apply]
+    rw [show (p031_l10 F x).det = ‖p031_l21 F x‖ ^ 2 from (proposition_1_3_7 o d hx).symm,abs_of_nonneg (sq_nonneg _),smul_eq_mul,norm_mul,mul_pow]
   exact ⟨embed dh m,fun _ hx => rep_embed o dh m hx⟩
 
 theorem exercise_5_2_7 (o : IsOpen U) (v : IsOpen V) (h : definition_1_4_1 U V F G)
@@ -48,8 +49,7 @@ theorem exercise_5_2_7 (o : IsOpen U) (v : IsOpen V) (h : definition_1_4_1 U V F
   have det (x) (hx : x ∈ U) := det_inv o v (show definition_1_4_1 U V F G from
     ⟨d,e,a,b,l,r⟩) hx
   have j (x) (hx : x ∈ U) : HasFDerivWithinAt F (p031_l10 F x) U x :=
-    ((((map_iff o).mp d).differentiableAt (o.mem_nhds hx)).restrictScalars ℝ)
-      .hasFDerivAt.hasFDerivWithinAt
+    ((((map_iff o).mp d).differentiableAt (o.mem_nhds hx)).restrictScalars ℝ).hasFDerivAt.hasFDerivWithinAt
   have test (H : A U) : ⟪P,H⟫_ℂ = p031_l21 G (F w) * rep H w := by
     obtain ⟨Q,u⟩ := pull v o rev H
     have val := equation_5_1 v (a hw) Q
@@ -61,18 +61,19 @@ theorem exercise_5_2_7 (o : IsOpen U) (v : IsOpen V) (h : definition_1_4_1 U V F
     rw [i]
     apply setIntegral_congr_fun o.measurableSet
     intro x hx
-    rw [← proposition_1_3_7 o d hx,abs_of_nonneg (sq_nonneg _),Complex.real_smul,
+    simp only [Pi.mul_apply,Function.comp_apply]
+    rw [show (p031_l10 F x).det = ‖p031_l21 F x‖ ^ 2 from (proposition_1_3_7 o d hx).symm,abs_of_nonneg (sq_nonneg _),Complex.real_smul,
       ← (Chapter00.p006_l28 _).1,u _ (a hx),l hx,t _ hx,p162_l12 v _ (a hx),map_mul]
     linear_combination -(rep H x * conj (p031_l21 F x) * conj (rep (point v (F w)) (F x))) *
       det x hx
   have id (H : A U) : ⟪point o w,H⟫_ℂ = ⟪conj (p031_l21 F w) • P,H⟫_ℂ := by
-    rw [reproduces o hw,inner_smul_left,starRingEnd_self_apply,test,← mul_assoc,
+    erw [reproduces o hw,inner_smul_left P H (conj (p031_l21 F w)),starRingEnd_self_apply,test,← mul_assoc,
       mul_comm (p031_l21 F w),det w hw,one_mul]
   have ev : point o w = conj (p031_l21 F w) • P := by
     apply sub_eq_zero.mp
     apply (inner_self_eq_zero (𝕜 := ℂ)).mp
     rw [inner_sub_left,id,sub_self]
-  rw [p162_l09,ev,inner_smul_right,reproduces o hz,t z hz,
+  erw [p162_l09,ev,inner_smul_right (point o z) P (conj (p031_l21 F w)),reproduces o hz,t z hz,
     ← reproduces v (a hz),p162_l09]
   ring
 abbrev BiholomorphicKernelLaw := @exercise_5_2_7
@@ -103,7 +104,7 @@ lemma polydisc_center (o : IsOpen (UnitPolydisc n)) (H : A (UnitPolydisc n)) :
       inter_eq_self_of_subset_left s]
   have scal : Tendsto (fun r : ℝ => (π^n * r^(2*n))⁻¹) (𝓝[<] 1) (𝓝 (π^n)⁻¹) := by
     simpa using (show ContinuousAt (fun r : ℝ => (π^n * r^(2*n))⁻¹) 1 by
-      fun_prop (disch := positivity)).continuousWithinAt (s := Iio 1)
+      fun_prop (disch := positivity)).continuousWithinAt.tendsto (s := Iio 1)
   apply tendsto_nhds_unique tendsto_const_nhds ((scal.smul lim).congr' ?_)
   filter_upwards [self_mem_nhdsWithin, (eventually_gt_nhds zero_lt_one).filter_mono
     nhdsWithin_le_nhds] with r hr p
@@ -127,6 +128,7 @@ theorem p164_l62_center (o : IsOpen (UnitPolydisc n)) (hz : z ∈ UnitPolydisc n
       Complex.real_smul,← integral_const_mul]
     apply setIntegral_congr_fun o.measurableSet
     intro x hx
+    dsimp only
     rw [show rep P x = _ from rep_embed o (differentiableOn_const _) m hx]
     simp [inv_pow,mul_comm]
   have e : point o 0 = P := by
@@ -143,7 +145,7 @@ lemma shift_diff (hw : w ∈ UnitPolydisc n) (hz : z ∈ UnitPolydisc n) (i : Fi
     HasDerivAt (p039_l44 (w i))
       ((conj (w i) * w i - 1) / (1-conj (w i)*z i)^2) (z i) := by
   have a := (disc_shift (p013_l32.mp hw i) (p013_l32.mp hz i)).1
-  convert ((hasDerivAt_id' (z i)).const_sub (w i)).fun_div
+  convert! ((hasDerivAt_id' (z i)).const_sub (w i)).fun_div
     (((hasDerivAt_id' (z i)).const_mul (conj (w i))).const_sub 1) a using 1
   ring
 
@@ -169,8 +171,8 @@ lemma shift_jac (hw : w ∈ UnitPolydisc n) (hz : z ∈ UnitPolydisc n) :
     ext i j
     let P : Space n →L[ℂ] ℂ := ContinuousLinearMap.proj i
     have c := (((map_iff isOpen_ball).mp a).differentiableAt (isOpen_ball.mem_nhds hz))
-    have e := (P.hasFDerivAt.comp z c.hasFDerivAt).unique
-      ((shift_diff hw hz i).hasFDerivAt.comp z P.hasFDerivAt)
+    have k := (shift_diff hw hz i).hasFDerivAt.comp z P.hasFDerivAt
+    have e := (P.hasFDerivAt.comp z c.hasFDerivAt).unique k
     have b := DFunLike.congr_fun e (Pi.single j (1:ℂ))
     by_cases t : i = j <;> simpa [LinearMap.toMatrix'_apply,P,d,Pi.single_apply,
       Matrix.diagonal_apply,t] using b

@@ -187,9 +187,11 @@ theorem proposition_7_2_12 (o : IsOpen S) (c : IsClosed T) (U : Set S) (F : Set 
     (IsClosed F ↔ IsClosed (Subtype.val '' F : Set X)) := by
   constructor
   · exact ⟨fun h => o.isOpenMap_subtype_val U h,fun h => by
-      simpa [Set.preimage_image_eq _ Subtype.val_injective] using h.preimage continuous_subtype_val⟩
+      rw [← Set.preimage_image_eq U Subtype.val_injective]
+      exact h.preimage continuous_subtype_val⟩
   · exact ⟨fun h => c.isClosedMap_subtype_val F h,fun h => by
-      simpa [Set.preimage_image_eq _ Subtype.val_injective] using h.preimage continuous_subtype_val⟩
+      rw [← Set.preimage_image_eq F Subtype.val_injective]
+      exact h.preimage continuous_subtype_val⟩
 abbrev OpenAndClosedSubspaceTransfer := @proposition_7_2_12 -- 267:29-42 Openness transfers through open subspaces, closedness through closed ones.
 
 theorem exercise_7_2_15 (c : IsClosed T) (F : Set T) :

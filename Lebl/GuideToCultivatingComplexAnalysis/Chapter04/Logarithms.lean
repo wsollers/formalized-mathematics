@@ -9,7 +9,7 @@ import Mathlib.Topology.Separation.Lemmas
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter04
 open Complex Filter Set Metric Chapter01 Chapter02 Chapter03
-open Real (π)
+open scoped Real
 open scoped Topology
 
 variable {U : Set ℂ} {p z w : ℂ} {f L : ℂ → ℂ}
@@ -17,7 +17,7 @@ variable {U : Set ℂ} {p z w : ℂ} {f L : ℂ → ℂ}
 theorem p091_l07 (n : ℤ) (hn : n ≠ -1) (hz : z ≠ 0 ∨ 0 ≤ n) :
     HasDerivAt (fun w : ℂ => w ^ (n+1) / ((n:ℂ)+1)) (z^n) z := by
   have e : (n:ℂ)+1 ≠ 0 := by exact_mod_cast (show n+1 ≠ 0 by omega)
-  convert (hasDerivAt_zpow (n+1) z (hz.imp_right fun _ => by omega)).div_const
+  convert! (hasDerivAt_zpow (n+1) z (hz.imp_right fun _ => by omega)).div_const
     ((n:ℂ)+1) using 1
   push_cast
   rw [add_sub_cancel_right]
@@ -63,7 +63,7 @@ theorem p092_l14 : w ∈ Logs z ↔ exp w = z := by
   · rintro rfl
     refine ⟨w.im, ⟨exp_ne_zero _, ?_⟩, ?_⟩
     · rw [norm_exp]; exact (p018_l04 w).symm
-    · rw [norm_exp,Real.log_exp,re_add_im]
+    · dsimp only; rw [norm_exp,Real.log_exp,re_add_im]
 abbrev LogsAreFibers := @p092_l14
 
 theorem p092_l18 (h : z ≠ 0) : (Logs z).Infinite ∧ Logs 0 = ∅ := by
@@ -141,7 +141,7 @@ theorem exercise_4_1_1 (ha : z ≠ 0) :
       refine ⟨-(x / -z).re,neg_nonneg.mpr u,?_⟩
       have k := re_add_im (x / -z)
       simp only [v,ofReal_zero,zero_mul,add_zero] at k
-      rw [ofReal_neg,k,div_neg_eq_neg_div,neg_neg,div_mul_cancel₀ _ ha]
+      dsimp only; rw [ofReal_neg,k,div_neg_eq_neg_div,neg_neg,div_mul_cancel₀ _ ha]
   rw [eq]
   refine p092_l09 (isOpen_slitPlane.preimage (by fun_prop))
     (continuousOn_const.add ((continuous_id.div_const (-z)).continuousOn.clog fun _ h => h)) ?_

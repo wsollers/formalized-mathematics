@@ -85,7 +85,7 @@ theorem p207_l05 {M : ℝ} {c : ℕ → ℂ} (hr : 0 < r) (b : ∀ k, ‖c k‖ 
   apply Summable.of_norm_bounded (h.mul_left M)
   intro k
   rw [norm_mul,norm_pow,div_pow]
-  convert mul_le_mul_of_nonneg_right (b k) (pow_nonneg (norm_nonneg (z-a)) k) using 1
+  convert! mul_le_mul_of_nonneg_right (b k) (pow_nonneg (norm_nonneg (z-a)) k) using 1
   ring
 abbrev ConverseCoefficientBound := @p207_l05
 
@@ -99,7 +99,7 @@ abbrev BoundedEntireConstant := @theorem_B_6
 theorem theorem_B_7 (h : Chapter00.Domain U) (d : DifferentiableOn ℂ f U)
     (ha : a ∈ U) (m : a ∈ closure ({z ∈ U | f z = 0} \ {a})) : EqOn f 0 U :=
   (d.analyticOnNhd h.1).eqOn_zero_of_preconnected_of_mem_closure h.2.isPreconnected ha
-    (closure_mono (fun _ t => ⟨t.1.2,t.2⟩) m)
+    (closure_mono (s := {z ∈ U | f z = 0} \ {a}) (t := {z | f z = 0} \ {a}) (fun _ t => ⟨t.1.2,t.2⟩) m)
 abbrev AccumulatingZeros := @theorem_B_7
 
 theorem proposition_B_8 (o : IsOpen U) : DifferentiableOn ℂ f U ↔
@@ -149,7 +149,7 @@ abbrev BoundaryMaximumModulus := @theorem_B_11_ii
 theorem theorem_B_11_iii (h : Chapter00.Domain U) (d : HarmonicOnNhd u U) (ha : a ∈ U)
     (m : IsLocalMax u a ∨ IsLocalMin u a) : EqOn u (fun _ => u a) U := by
   classical
-  have an : AnalyticOnNhd ℝ u U := fun _ hz => (d _ hz).analyticAt
+  have an : AnalyticOnNhd ℝ u U := fun _ hz => HarmonicAt.analyticAt (d _ hz)
   apply an.eqOn_of_preconnected_of_eventuallyEq analyticOnNhd_const h.2.isPreconnected ha
   have H : (if IsLocalMax u a then {z | u z ≤ u a} else {z | u a ≤ u z}) ∈ 𝓝 a := by
     split
@@ -188,7 +188,7 @@ theorem theorem_B_11_iv (h : Chapter00.Domain U) (b : Bornology.IsBounded U)
     (∃ z ∈ frontier U, IsMaxOn u (closure U) z) ∧
     ∃ z ∈ frontier U, IsMinOn u (closure U) z := by
   obtain ⟨z,hz,m⟩ := maximum h b d.neg c.neg
-  exact ⟨maximum h b d c,z,hz,fun _ hw => neg_le_neg_iff.mp (m hw)⟩
+  exact ⟨maximum h b d c,z,hz,fun w hw => show u z ≤ u w from neg_le_neg_iff.mp (show -u w ≤ -u z from m hw)⟩
 abbrev HarmonicBoundaryExtrema := @theorem_B_11_iv
 
 end Lebl.TastyBitsOfSeveralComplexVariables.AppendixB

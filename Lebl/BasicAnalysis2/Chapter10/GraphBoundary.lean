@@ -271,6 +271,8 @@ theorem p129_l59 {a b c d : ℝ} (l : a < b) (h : c < d)
     show ∀ x, Chapter09.pull (pairing ω) (col x) = fun y => Q ![x,y] from fun x => funext (s x),
     GraphCirculation,p130_l53,Profile.bottom,Profile.top,flat,Function.comp_def,turnAxes,
     Matrix.cons_val_zero,Matrix.cons_val_one]
+  change _ = area (fun x => P ![x,c]) a b + area (fun x => P ![x,d]) b a +
+    (area (fun y => Q ![b,y]) c d + area (fun y => Q ![a,y]) d c)
   ring
 abbrev GreenRectangle := @p129_l59 -- 129:58-130:124 For a rectangle the four Chapter 9 edge integrals are precisely the oriented graph expression, hence equal to the integral of curl.
 

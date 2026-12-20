@@ -101,7 +101,7 @@ theorem exercise_8_1_5 (o : IsOpen U) (d : ∀ i, Holomorphic (F i) U)
       unfold prodSeq prefixProd
       rw [← Finset.mul_prod_erase _ _ hi,show mask F {i} i z = 1 by simp [mask],one_mul]
       exact Finset.prod_congr rfl fun j hj => by simp [mask,(Finset.mem_erase.mp hj).1]
-    rw [show A N i = _ from if_pos (Finset.mem_range.mp hi),e,smul_eq_mul,mul_comm]
+    rw [if_pos (Finset.mem_range.mp hi),smul_eq_mul,mul_comm]; exact congrArg (· * deriv (F i) z) e
   have eq := tendsto_nhds_unique (l.congr E)
     ((derivPrefixLimit o d h _ s isCompact_singleton).tendsto_at (mem_singleton z))
   rw [← eq]

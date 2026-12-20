@@ -30,7 +30,7 @@ lemma paddedInside {k : ℕ} (p : 0 < k) (h : inside u R) {r : ℝ} (q : r^k ≤
     intro i hi
     rw [Power,p106_l65,padded,Function.extend_apply' _ _ i hi]; simp)]
   simpa only [Function.comp_def,Power,p106_l65,padded,d.extend_apply,pow_mul]
-    using absoluteBridge.mp (h _ w)
+    using! absoluteBridge.mp (h _ w)
 
 lemma centeredJet {f : ℝ → ℝ} (h : inside u R) (p : 0 < R)
     (e : ∀ x, |x| < R → OrderedSum (Power u x) (f x)) (n : ℕ) :
@@ -70,7 +70,7 @@ theorem exercise_4_5_13 (h : inside u R) (p : 0 < R) {k : ℕ} (q : 0 < k) :
 lemma evenGeometric : inside (padded 2 (fun n => (-1:ℝ)^n)) 1 := by
   apply paddedInside (R := 1) (by decide) _ (by simp)
   intro z hz
-  simpa [Power,p106_l65,neg_pow] using absoluteBridge.mpr
+  unfold Power p106_l65; simpa [← mul_pow] using! absoluteBridge.mpr
     (summable_geometric_of_abs_lt_one (r := -z) (by rwa [abs_neg]))
 
 lemma atanDerivativeSeries (y : ℝ) (p : |y| < 1) :
@@ -78,7 +78,7 @@ lemma atanDerivativeSeries (y : ℝ) (p : |y| < 1) :
   have t := (p240_l142 evenGeometric (show |y-0| < 1 by simpa using p)).2
   rw [sub_zero,← paddedIdentity (by decide : 0 < 2)] at t
   have d := (example_4_3_1 (-y^2)).2 (by rw [abs_neg,abs_pow]; nlinarith [abs_nonneg y])
-  have e := theorem_4_3_2 t (by simpa [Power,p106_l65,neg_pow] using d :
+  have e := theorem_4_3_2 t (by unfold Power p106_l65; simpa [← mul_pow] using! d :
     OrderedSum (Power (fun n => (-1:ℝ)^n) (y^2)) (1/(1- -y^2)))
   rw [e,sub_neg_eq_add]
   simpa [one_div] using hasDerivAt_arctan y
@@ -111,15 +111,15 @@ theorem exercise_4_5_17 :
     | zero => simp [ic]
     | succ n =>
       rw [show 2*(n+1) = 2*n+1+1 by omega,ic,
-        show v (2*n+1) = 0 by
-          unfold v padded; rw [Function.extend_apply' _ _ _ (by rintro ⟨k,z⟩; dsimp at z; omega)]; rfl]
+        show padded 2 (fun n => (-1:ℝ)^n) (2*n+1) = 0 by
+          unfold padded; rw [Function.extend_apply' _ _ _ (by rintro ⟨k,z⟩; omega)]; rfl]
       simp
-  rw [c,ic,show v (2*n) = (-1:ℝ)^n from m.injective.extend_apply _ _ n,
+  erw [c,ic,show padded 2 (fun n => (-1:ℝ)^n) (2*n) = (-1:ℝ)^n from m.injective.extend_apply _ _ n,
     idx,Nat.factorial_succ]
   push_cast; field_simp
 
 -- @566:93-98 ArctangentThirdDerivativeRefutesConstantSign
-theorem answer_4_5_17_counterexample : iteratedDeriv 3 arctan 0 ≠ (-1:ℝ)^2*2.factorial := by
+theorem answer_4_5_17_counterexample : iteratedDeriv 3 arctan 0 ≠ (-1:ℝ)^2*(2:ℕ).factorial := by
   have t := (exercise_4_5_17.2.1 1).2
   norm_num [Nat.factorial] at t ⊢; linarith
 
@@ -140,7 +140,7 @@ lemma primitiveExpansion {f : ℝ → ℝ} (h : inside u R)
   have p : |x-a| < R := abs_lt.mpr ⟨by linarith [hx.1],by linarith [hx.2]⟩
   have d := exercise_4_5_18 h p t
   have e : OrderedSum (Tail (Power w (x-a)) 1) (f x-f a) := by
-    simpa [Tail,definition_2_1_14,Power,p106_l65,w,ic] using d
+    exact d
   have k := (p089_l24 1).mp e
   rw [show prefixSum (Power w (x-a)) 1 = f a by simp [w,prefixSum,Power,p106_l65],
     add_sub_cancel] at k
@@ -164,7 +164,7 @@ theorem exercise_4_5_19 {f : ℝ → ℝ} (n : ℕ) (p : 0 < R)
   obtain ⟨v,q,w⟩ := lower n le_rfl e
   intro k
   refine ⟨dc^[k] v,(p240_l144 q a k).1,fun x hx => ?_⟩
-  have z : f =ᶠ[𝓝 x] value v a := (isOpen_Ioo.mem_nhds hx).mono fun y hy => w hy
+  have z : f =ᶠ[𝓝 x] value v a := (isOpen_Ioo.eventually_mem hx).mono fun y hy => w hy
   exact (z.iteratedDeriv_eq k).trans ((p241_l69 q a k).1 hx)
 
 abbrev VanishingAndRescaledDerivativesAfterMonomialSubstitution := @exercise_4_5_13 -- 287:64-80

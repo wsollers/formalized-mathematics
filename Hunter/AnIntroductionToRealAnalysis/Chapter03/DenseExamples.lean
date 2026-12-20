@@ -20,8 +20,8 @@ lemma rightSamples {P : ℝ → Prop} (h : ∀ a b : ℝ, a < b → ∃ x, P x �
 theorem p028_l50 (c : ℝ) :
     (∃ u : ℕ → ℝ, Tendsto u atTop (𝓝[>] c) ∧ ∀ n, ¬ Irrational (u n)) ∧
     (∃ v : ℕ → ℝ, Tendsto v atTop (𝓝[>] c) ∧ ∀ n, Irrational (v n)) := by
-  refine ⟨rightSamples (fun a b hab => ?_) c,
-    rightSamples (fun _ _ hab => exists_irrational_btwn hab) c⟩
+  refine ⟨rightSamples (P := fun x => ¬ Irrational x) (fun a b hab => ?_) c,
+    rightSamples (P := Irrational) (fun _ _ hab => exists_irrational_btwn hab) c⟩
   obtain ⟨q, hq⟩ := exists_rat_btwn hab
   exact ⟨q, fun h => h ⟨q, rfl⟩, hq⟩
 

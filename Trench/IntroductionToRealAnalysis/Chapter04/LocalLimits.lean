@@ -46,7 +46,7 @@ theorem answer_4_4_7_e (p : 0 < r) (q : r < 1)
   · rw [if_pos (e.trans q.le),div_sub_one (by positivity),add_sub_add_left_eq_sub,abs_div,
       abs_of_pos (by positivity : 0 < 1+(x^n)^2)]
     apply le_trans _ (b (x^n) (by rw [abs_pow]; gcongr))
-    exact div_le_div_of_nonneg_right (by simpa [abs_pow] using abs_sub (x^n) ((x^n)^2))
+    exact div_le_div_of_nonneg_right (by rw [← abs_pow]; exact abs_sub _ _)
       (by positivity)
   · have l : 1 < |x| := lt_of_lt_of_le (one_lt_one_div p q) e
     have v := abs_pos.mp (one_pos.trans l)
@@ -57,8 +57,8 @@ theorem answer_4_4_7_e (p : 0 < r) (q : r < 1)
       rw [abs_inv,abs_pow,← inv_pow]
       exact pow_le_pow_left₀ (by positivity) ((inv_le_comm₀ (by positivity) p).mpr
         (by simpa using e)) _
-    exact (div_le_div_of_nonneg_right (by simpa [abs_pow] using
-      abs_add_le ((x^n)⁻¹) (((x^n)⁻¹)^2)) (by positivity)).trans (b _ d)
+    apply le_trans _ (b _ d)
+    exact div_le_div_of_nonneg_right (by rw [← abs_pow]; exact abs_add_le _ _) (by positivity)
   subst x; simp; positivity
 
 -- @566:26-27 UnboundedProductDespiteUniformSineDecay
@@ -80,7 +80,7 @@ theorem answer_4_4_12_b :
   rw [sinc_zero] at k
   have z := tendsto_inv_nhdsGT_zero.atTop_mul_pos (by positivity : 0 < 1/(n:ℝ)) k
   rintro ⟨M,h⟩
-  obtain ⟨x,hx,d⟩ := ((Ioc_mem_nhdsGT zero_lt_one : ∀ᶠ x in 𝓝[>] (0:ℝ), x ∈ Ioc 0 1).and
+  obtain ⟨x,hx,d⟩ := ((eventually_mem_set.mpr (Ioc_mem_nhdsGT (zero_lt_one : (0:ℝ) < 1))).and
     (z.eventually (eventually_gt_atTop M))).exists
   have w := hx.1
   apply (not_lt_of_ge (h (mem_image_of_mem _ hx)))

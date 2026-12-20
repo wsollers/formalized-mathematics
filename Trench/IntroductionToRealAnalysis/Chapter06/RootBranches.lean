@@ -60,10 +60,10 @@ lemma squareD (x : E 2) : D complexSquare x = !![2*x 0,-2*x 1;2*x 1,2*x 0] := by
   intro i j; have r := ray x (axis j)
   change HasDerivAt (fun t : ℝ => complexSquare (x+t • axis j) i) _ 0
   fin_cases i
-  · convert ((r 0).pow 2).sub ((r 1).pow 2) using 1 <;>
-      fin_cases j <;> norm_num [axis,EuclideanSpace.single_apply] <;> ring
-  · convert (((r 0).const_mul 2).mul (r 1)) using 1 <;>
-      fin_cases j <;> norm_num [axis,EuclideanSpace.single_apply] <;> ring
+  · convert! ((r 0).pow 2).sub ((r 1).pow 2) using 1 <;>
+      fin_cases j <;> norm_num [complexSquare,Lebl.BasicAnalysis2.Chapter08.plane,axis,EuclideanSpace.single_apply,Pi.sub_def,Pi.add_def,Pi.mul_def,Pi.pow_def] <;> ring!
+  · convert! (((r 0).const_mul 2).mul (r 1)) using 1 <;>
+      fin_cases j <;> norm_num [complexSquare,Lebl.BasicAnalysis2.Chapter08.plane,axis,EuclideanSpace.single_apply,Pi.sub_def,Pi.add_def,Pi.mul_def,Pi.pow_def] <;> ring!
 
 theorem example_6_3_6_counterexample : J complexSquare !₂[1,0] ≠ 2 := by
   norm_num [J,p394_l40,squareD,det_fin_two]
@@ -127,9 +127,9 @@ lemma halveSmooth (p : 0 < x 0) : ContDiffAt ℝ 1 halve x := by
 
 lemma rightRoot (h : ArgChart G T) (m : x ∈ T) : complexSquare (takeRoot G x) = x := by
   have e := ((argProperties h).2 _ m).1
-  unfold takeRoot; simp only [comp_apply,p411_l30,halve]
+  unfold takeRoot; simp only [Function.comp_apply,p411_l30,halve]
   refine Eq.trans (congrArg polar ?_) e
-  exact samePair (sq_sqrt (h.2 _ m).le) (by simp)
+  exact samePair (sq_sqrt (h.2 _ m).le) (by simp; ring)
 
 theorem example_6_3_8 (h : ArgChart G T) :
     p419_l32 complexSquare (takeRoot G) T ∧
@@ -241,7 +241,8 @@ theorem p421_l47_corrected {H : E 2 → E 2} (c : IsPreconnected T)
     have q : H z + H z ≠ 0 := by rw [← two_smul ℝ]; exact smul_ne_zero two_ne_zero n
     rcases t z mz with y|y
     · simp [f,y,q] at e
-    · simp [f,y,sub_eq_add_neg,← neg_add,q] at e
+    · simp [f,y,sub_eq_add_neg] at e
+      exfalso; exact q (neg_eq_zero.mp (by rw [neg_add]; exact e))
   · exact d
 
 theorem p421_l65 (h : ArgChart G T) (m : x ∈ T) :
@@ -269,10 +270,10 @@ theorem p422_l03 (h : ArgChart G T) (m : x ∈ T) :
     intro i j; have q := ray (G x) (axis j)
     change HasDerivAt (fun s : ℝ => halve (G x+s • axis j) i) _ 0
     fin_cases i
-    · convert (q 0).sqrt (by simpa using p.ne') using 1 <;>
-        fin_cases j <;> norm_num [axis,EuclideanSpace.single_apply,B,r]
-    · convert (q 1).div_const 2 using 1 <;>
-        fin_cases j <;> norm_num [axis,EuclideanSpace.single_apply,B,r]
+    · convert! (q 0).sqrt (by simpa using p.ne') using 1 <;>
+        fin_cases j <;> norm_num [halve,axis,EuclideanSpace.single_apply,B,r]
+    · convert! (q 1).div_const 2 using 1 <;>
+        fin_cases j <;> norm_num [halve,axis,EuclideanSpace.single_apply,B,r]
   have f : HasFDerivAt (takeRoot G) (act (A*(B*angularMatrix x))) x := by
     rw [theorem_6_1_7_c,theorem_6_1_7_c]
     exact (exercise_6_2_14_a (halve (G x))).1.comp x (d.comp x (p420_l39 h m))

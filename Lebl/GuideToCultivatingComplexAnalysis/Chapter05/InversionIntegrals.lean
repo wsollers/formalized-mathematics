@@ -19,7 +19,7 @@ private lemma rotateLine (F : ℂ → ℂ) (c t r : ℝ) :
   have E : Edge ((c:ℂ)-I*r) ((c:ℂ)+I*r) x = vert c (Edge (-r) r x) := by
     unfold vert Edge definition_3_1_12
     ring
-  rw [(edgeD _ _ _).deriv,(edgeD _ _ _).deriv,E,rotate]
+  dsimp only; rw [(edgeD _ _ _).deriv,(edgeD _ _ _).deriv,E,rotate]
   ring
 
 private lemma bromwichForm :
@@ -44,9 +44,10 @@ private lemma combine (h : BromwichValue F c t a) (k : BromwichValue G c t b)
   have E : (fun x : ℝ => rotate (fun z => u*F z+v*G z) c t x) =
       fun x : ℝ => u*rotate F c t x+v*rotate G c t x := by
     ext1 x; unfold rotate; ring
-  rw [E,intervalIntegral.integral_add ((continuous_const.mul (C F d)).intervalIntegrable _ _)
-    ((continuous_const.mul (C G e)).intervalIntegrable _ _),
-    intervalIntegral.integral_const_mul,intervalIntegral.integral_const_mul]
+  erw [E,intervalIntegral.integral_add ((continuous_const.mul (C F d)).intervalIntegrable _ _)
+    ((continuous_const.mul (C G e)).intervalIntegrable _ _)]
+  simp only [Pi.mul_apply]
+  rw [intervalIntegral.integral_const_mul,intervalIntegral.integral_const_mul]
   ring
 
 private lemma replaceKernel (h : BromwichValue F c t a)
@@ -58,7 +59,7 @@ private lemma replaceKernel (h : BromwichValue F c t a)
   congr 1
   apply intervalIntegral.integral_congr
   intro x _
-  rw [rotate,rotate,e _ (by simp [vert])]
+  dsimp only; rw [rotate,rotate,e _ (by simp [vert])]
 
 private def pair (p q z : ℂ) := 1/((z-p)*(z-q))
 
@@ -88,7 +89,7 @@ private lemma singleResidue (h : p ≠ q) (c t : ℝ)
   have E : clearPower (rotate (pair p q) c t) (loc c p) (0+1) =ᶠ[𝓝[≠] loc c p] G := by
     filter_upwards [self_mem_nhdsWithin] with z hz
     have n := sub_ne_zero.mpr (show z ≠ loc c p from hz)
-    simp only [clearPower,rotate,pair,G,pow_one,vertSub c p,div_eq_mul_inv,mul_inv_rev]
+    simp only [clearPower,rotate,pair,G,Nat.zero_add,pow_one,vertSub c p,div_eq_mul_inv,mul_inv_rev]
     rw [show (z-loc c p) * (I * (exp (vert c z*t) *
         (1*((vert c z-q)⁻¹*((z-loc c p)⁻¹*I⁻¹))))) =
       exp (vert c z*t) * (vert c z-q)⁻¹ * (I*I⁻¹) * ((z-loc c p)*(z-loc c p)⁻¹) by ring,
@@ -108,7 +109,7 @@ private lemma doubleResidue (p : ℂ) (c t : ℝ)
     field_simp
     <;> ring
   have L : HasDerivAt (vert c) I (loc c p) := by
-    simpa [vert] using (((hasDerivAt_id' (loc c p)).const_mul I).const_add (c:ℂ))
+    unfold vert; simpa using! (((hasDerivAt_id' (loc c p)).const_mul I).const_add (c:ℂ))
   have B : deriv G (loc c p) = (-I)*(exp (p*t)*(I*t)) := by
     simpa only [G,vertLoc] using (((L.mul_const (t:ℂ)).cexp).const_mul (-I)).deriv
   rw [shiftedRes d A E,taylor,iteratedDeriv_one,B]
@@ -160,17 +161,17 @@ private lemma pairLimit (h : 0 ≤ t) (j : p.re < c) (k : q.re < c) :
     by_cases l : p = q
     · subst q
       simpa only [S,Finset.insert_eq_of_mem (Finset.mem_singleton_self _),Finset.sum_singleton,
-        if_pos (A p j),if_pos rfl] using doubleResidue p c t (i (loc c p))
+        if_pos (A p j),if_pos rfl,if_true] using doubleResidue p c t (i (loc c p))
     have N : loc c p ≠ loc c q := fun e => l (by simpa only [vertLoc] using congrArg (vert c) e)
     have X : pair p q = pair q p := funext fun z => by simp [pair,mul_comm]
     have Y : Res B (loc c q) = exp (q*t)/(q-p) := by
       have Z : B = rotate (pair q p) c t := by unfold B; rw [X]
       rw [Z]
-      exact singleResidue l.symm c t (Z ▸ i (loc c q))
+      exact singleResidue (Ne.symm l) c t (Z ▸ i (loc c q))
     rw [show S = {loc c p,loc c q} from rfl,Finset.sum_insert (by simpa using N),
       Finset.sum_singleton,if_pos (A p j),if_pos (A q k),if_neg l,Y,
-      show Res B (loc c p) = _ from singleResidue l c t (i (loc c p)),← neg_sub p q]
-    ring
+      show Res B (loc c p) = _ from singleResidue l c t (i (loc c p))]
+    field_simp; ring
   rw [E] at M
   refine ⟨h,fun z hz => analyticAt_const.div
     ((analyticAt_id.sub analyticAt_const).mul (analyticAt_id.sub analyticAt_const))
@@ -180,7 +181,8 @@ private lemma pairLimit (h : 0 ≤ t) (j : p.re < c) (k : q.re < c) :
 
 theorem exercise_5_3_6_a (h : 0 ≤ t) (u : 0 < c) :
     BromwichValue (fun s => 1/(s*(s+1))) c t (1-exp (-(t:ℂ))) := by
-  simpa [pair] using pairLimit (p := 0) (q := -1) h (by simpa using u) (by simp; linarith)
+  rw [show (fun s : ℂ => 1/(s*(s+1))) = pair 0 (-1) by funext z; simp [pair]]
+  simpa using pairLimit (p := 0) (q := -1) h (by simpa using u) (by simp; linarith)
 abbrev InvertConsecutivePoles := @exercise_5_3_6_a
 
 theorem exercise_5_3_6_b (h : 0 ≤ t) (u : 0 < c) :

@@ -22,7 +22,7 @@ theorem p052_l25 (h : a < b) (c : ContinuousOn γ (Icc a b)) (k : ContinuousOn v
         (nhdsWithin_le_of_mem (mem_of_superset (Ioo_mem_nhdsGT h) Ioo_subset_Icc_self))
     exact (hasDerivWithinAt_Ici_of_tendsto_deriv d
       ((c a (left_mem_Icc.mpr h.le)).mono Ioo_subset_Icc_self) (Ioo_mem_nhdsGT h)
-      (q.congr' ((Ioo_mem_nhdsGT h).mono fun y hy => (D y hy).deriv.symm))).mono
+      (q.congr' ((eventually_mem_set.mpr (Ioo_mem_nhdsGT h)).mono fun y hy => (D y hy).deriv.symm))).mono
         Icc_subset_Ici_self
   rcases hx.2.eq_or_lt with e|u
   · subst x
@@ -31,7 +31,7 @@ theorem p052_l25 (h : a < b) (c : ContinuousOn γ (Icc a b)) (k : ContinuousOn v
         (nhdsWithin_le_of_mem (mem_of_superset (Ioo_mem_nhdsLT h) Ioo_subset_Icc_self))
     exact (hasDerivWithinAt_Iic_of_tendsto_deriv d
       ((c b (right_mem_Icc.mpr h.le)).mono Ioo_subset_Icc_self) (Ioo_mem_nhdsLT h)
-      (q.congr' ((Ioo_mem_nhdsLT h).mono fun y hy => (D y hy).deriv.symm))).mono
+      (q.congr' ((eventually_mem_set.mpr (Ioo_mem_nhdsLT h)).mono fun y hy => (D y hy).deriv.symm))).mono
         Icc_subset_Iic_self
   exact (D _ ⟨l,u⟩).hasDerivWithinAt
 abbrev ClosedPieceVelocities := @p052_l25

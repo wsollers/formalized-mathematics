@@ -68,8 +68,8 @@ theorem exercise_3_3_3 : Chapter00.Domain (p118_l32 E) := by
         continuous_fst.fst.clm_apply continuous_snd
       have e : Continuous (fun p : Parts E × E => p.1.2 p.2) :=
         continuous_fst.snd.clm_apply continuous_snd
-      exact ((isOpen_lt continuous_const (continuous_snd.inner d)).inter
-        (isOpen_lt e.norm d.norm)).mem_nhds (h v (unit_ne hv))
+      exact ((isOpen_lt (continuous_const (y := (0:ℝ))) (continuous_snd.inner (𝕜 := ℝ) d)).inter
+        (isOpen_lt e.norm d.norm)).mem_nhds (x := (A,v)) (h v (unit_ne hv))
     filter_upwards [u] with B b
     intro x hx
     obtain ⟨p,q⟩ := b _ (rescale hx)
@@ -135,18 +135,18 @@ private lemma positive_mass {a : ℂ} (ha : |a.im| < a.re) :
   have sqmass : EqOn (scalarMass ^ 2) ((fun _ : ℂ => (Real.sqrt Real.pi : ℂ)) ^ 2) S := by
     intro z hz
     have nz : z^2 ≠ 0 := by intro e; simpa [e] using positive z hz
-    simp only [Pi.pow_apply,scalarMass,mul_pow,integral_gaussian_sq_complex (positive z hz),
+    rw [Pi.pow_apply,Pi.pow_apply,scalarMass,mul_pow,integral_gaussian_sq_complex (positive z hz),
       ← ofReal_pow,Real.sq_sqrt Real.pi_pos.le]
-    field_simp
+    field_simp [show z ≠ 0 from fun h => nz (by rw [h]; simp)]
   have one : scalarMass 1 = (Real.sqrt Real.pi : ℂ) := by
     have e : (fun t : ℝ => exp (-((1:ℂ)^2) * (t:ℂ)^2)) =
         fun t : ℝ => (Real.exp (-(1:ℝ)*t^2) : ℂ) := by ext; simp [ofReal_exp]
-    rw [scalarMass,e,one_mul,integral_ofReal,integral_gaussian,div_one]
+    rw [scalarMass,e,one_mul,integral_complex_ofReal (f := fun t : ℝ => Real.exp (-1*t^2)),integral_gaussian,div_one]
   refine cv.isPreconnected.eq_of_sq_eq ?_ continuousOn_const sqmass
     (fun _ => ofReal_ne_zero.mpr (Real.sqrt_pos.2 Real.pi_pos).ne')
     (show (1:ℂ) ∈ S by simp [S]) one ha
   exact continuousOn_of_forall_continuousAt fun z hz =>
-    continuousAt_id.mul ((continuousAt_gaussian_integral _ (positive z hz)).comp
+    continuousAt_id.mul ((continuousAt_gaussian_integral _ (positive z hz)).comp (x := z) (f := fun w : ℂ => w^2)
       (continuousAt_id.pow 2))
 
 theorem exercise_3_3_5 (a : ℂ) : scalarMass a = (Real.sqrt Real.pi : ℂ) ↔ |a.im| < a.re := by
@@ -155,7 +155,8 @@ theorem exercise_3_3_5 (a : ℂ) : scalarMass a = (Real.sqrt Real.pi : ℂ) ↔ 
     ofReal_ne_zero.mpr (Real.sqrt_pos.2 Real.pi_pos).ne'
   have i : Integrable (fun t : ℝ => exp (-(a^2)*(t:ℂ)^2)) := by
     by_contra h
-    exact nz (by simpa [scalarMass,integral_undef h] using e.symm)
+    apply nz
+    rw [← e,scalarMass,integral_undef h,mul_zero]
   have h := i.norm
   simp_rw [norm_cexp_neg_mul_sq] at h
   have p := integrable_exp_neg_mul_sq_iff.mp h
@@ -175,7 +176,7 @@ theorem exercise_3_3_7 {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ 
     ContDiff ℝ ∞ g ∧ (∀ x, g x ∈ Icc (0:ℝ) 1) ∧
       (∀ x, ‖x‖ ≤ r/2 → g x = 1) ∧ (∀ x, r ≤ ‖x‖ → g x = 0) := by
   refine ⟨Real.smoothTransition.contDiff.comp
-      ((contDiff_const.sub contDiff_id.norm_sq).div_const _),
+      ((contDiff_const.sub (contDiff_norm_sq ℝ (E := E))).div_const _),
     fun _ => ⟨Real.smoothTransition.nonneg _,Real.smoothTransition.le_one _⟩,
     fun x hx => Real.smoothTransition.one_of_one_le ?_,
     fun x hx => Real.smoothTransition.zero_of_nonpos ?_⟩

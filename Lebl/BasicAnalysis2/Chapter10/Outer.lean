@@ -29,7 +29,7 @@ theorem p108_l32 (s : Set (X ι)) : Null s ↔ ∀ ε : ℝ≥0∞, 0 < ε →
   constructor
   · intro n ε h
     have k : Outer s < ε := n.symm ▸ h
-    simpa [Outer,definition_10_3_1,iInf_lt_iff] using k
+    simpa [Outer,definition_10_3_1,iInf_lt_iff, and_left_comm] using k
   intro h
   by_contra v
   obtain ⟨B,r,k,l⟩ := h _ (pos_iff_ne_zero.mpr v)
@@ -49,11 +49,11 @@ abbrev BallScaling := @p109_l19 -- 109:18-20 Ball volume is a fixed positive con
 lemma enlarge (d : 0 < δ) (x : E) {r : ℝ} (hr : r ∈ Ico 0 δ) (e : 0 < ε) :
     ∃ R ∈ Ioo r δ, μ (ball x R) ≤ μ (closedBall x r) + ε := by
   have h : Continuous (fun u : ℝ => ENNReal.ofReal (u ^ finrank ℝ E) * μ (ball (0:E) 1)) :=
-    (ENNReal.continuous_mul_const (measure_ball_lt_top _ _).ne).comp (by fun_prop)
-  have k := ENNReal.lt_add_right (measure_closedBall_lt_top (μ := μ) x r).ne e.ne'
+    (ENNReal.continuous_mul_const (measure_ball_lt_top (μ := μ) (x := (0:E)) (r := 1)).ne).comp (ENNReal.continuous_ofReal.comp (continuous_id.pow _))
+  have k := ENNReal.lt_add_right (measure_closedBall_lt_top (μ := μ) (x := x) (r := r)).ne e.ne'
   rw [μ.addHaar_closedBall_eq_addHaar_ball,p109_l19 μ x hr.1] at k
-  obtain ⟨u,v,w⟩ := ((Ioo_mem_nhdsGT hr.2).inter
-    (mem_nhdsWithin_of_mem_nhds (h.continuousAt (gt_mem_nhds k)))).exists
+  obtain ⟨u,v,w⟩ := Filter.nonempty_of_mem (inter_mem (Ioo_mem_nhdsGT hr.2)
+    (mem_nhdsWithin_of_mem_nhds (h.continuousAt (gt_mem_nhds k))))
   refine ⟨u,v,?_⟩
   rw [μ.addHaar_closedBall_eq_addHaar_ball,p109_l19 μ x hr.1,
       p109_l19 μ x (hr.1.trans v.1.le)]
@@ -90,7 +90,7 @@ lemma ballCover (s : Set E) (d : 0 < δ) (e : 0 < ε) :
     rw [Summable.tsum_sum ENNReal.summable ENNReal.summable]
     simpa [c,r,closedBall_zero] using cost
   rw [show (∑' n, μ (ball ((c ∘ σ) n) ((R ∘ σ) n))) =
-      ∑' i, μ (ball (c i) (R i)) from σ.tsum_eq _]
+      ∑' i, μ (ball (c i) (R i)) from σ.tsum_eq (fun i => μ (ball (c i) (R i)))]
   apply (ENNReal.tsum_le_tsum m).trans
   rw [ENNReal.tsum_add]
   exact (add_le_add low budget.le).trans (by rw [add_assoc,ENNReal.add_halves])
@@ -112,14 +112,14 @@ theorem proposition_10_3_2 (s : Set E) (d : 0 < δ) : μ s = 0 ↔
       s ⊆ ⋃ n, ball (c n) (r n) ∧ (∑' n, ENNReal.ofReal (r n ^ finrank ℝ E)) < ε := by
   let C := μ (ball (0:E) 1)
   have h : C ≠ 0 := (measure_ball_pos μ 0 zero_lt_one).ne'
-  have l : C ≠ ∞ := (measure_ball_lt_top _ _).ne
+  have l : C ≠ ∞ := (measure_ball_lt_top (μ := μ) (x := (0:E)) (r := 1)).ne
   have eq (c : ℕ → E) (r : ℕ → ℝ) (k : ∀ n, r n ∈ Ioo 0 δ) :
       (∑' n, μ (ball (c n) (r n))) = (∑' n, ENNReal.ofReal (r n ^ finrank ℝ E))*C := by
     simp_rw [p109_l19 μ _ (k _).1.le,ENNReal.tsum_mul_right]; rfl
   constructor
   · intro z ε e
     have h' := (p110_l44 μ s d).trans z
-    have q := h'.trans_lt (mul_pos e (pos_iff_ne_zero.mpr h))
+    have q := h'.trans_lt (pos_iff_ne_zero.mpr (mul_ne_zero e.ne' h))
     simp only [iInf_lt_iff] at q
     obtain ⟨c,r,k,u,w⟩ := q
     rw [eq c r k] at w
@@ -147,7 +147,7 @@ variable [Nonempty ι]
 lemma ballBox (x : X ι) {r : ℝ} (h : 0 < r) : Rectangle (ball x r) := by
   refine ⟨fun i => x i-r, fun i => x i+r,fun i => by linarith,?_⟩
   ext y
-  simp only [mem_ball,dist_pi_lt_iff h,OpenBox,p091_l16,mem_pi,mem_univ,true_implies,
+  simp only [mem_ball,dist_pi_lt_iff h,OpenBox,p091_l16,Set.mem_pi,mem_univ,true_implies,
     mem_Ioo,Real.dist_eq,abs_lt]
   exact forall_congr' fun i => by constructor <;> rintro ⟨u,v⟩ <;> constructor <;> linarith
 
@@ -186,7 +186,7 @@ theorem proposition_10_3_4 (T : ℕ → Set (X ι)) (h : ∀ n, Null (T n)) : Nu
   exact measure_iUnion_null h
 abbrev CountableNullUnion := @proposition_10_3_4 -- 110:67-111:17 Null sets form a countably union-closed family.
 theorem example_10_3_5 (i : ι) (c : ℝ) : Null {x : X ι | x i = c} := by
-  unfold Null p108_l20; rw [outerVolume]; exact Measure.pi_hyperplane (fun _ => volume) i c
+  unfold Null p108_l20; rw [outerVolume]; exact Measure.pi_hyperplane (α := fun _ : ι => ℝ) (fun _ => volume) i c
 abbrev HyperplaneNull := @example_10_3_5 -- 111:18-42 Fixing a coordinate gives a null hyperplane.
 theorem example_10_3_6 {a b : ℝ} (h : a < b) :
     Outer (Icc (fun _ : Fin 1 => a) (fun _ => b)) = ENNReal.ofReal (b-a) := by
@@ -231,7 +231,7 @@ theorem exercise_10_3_15 (s : Set (X ι)) (h : Null t) : Outer (s ∪ t) = Outer
   exact (exercise_10_3_14 s t).trans (by rw [show Outer t = 0 from h,add_zero])
 abbrev NullEnlargement := @exercise_10_3_15 -- 116:45-45 Adjoining a null set does not affect outer volume.
 theorem exercise_10_3_16 {k : ℕ} (B : Fin k → Set (X ι)) (r : ∀ i, Rectangle (B i))
-    (h : Pairwise (Disjoint on B)) : Outer (⋃ i, B i) = ∑ i, Outer (B i) := by
+    (h : Pairwise (fun i j => Disjoint (B i) (B j))) : Outer (⋃ i, B i) = ∑ i, Outer (B i) := by
   simp only [outerVolume]
   rw [measure_iUnion h,tsum_fintype]
   intro i

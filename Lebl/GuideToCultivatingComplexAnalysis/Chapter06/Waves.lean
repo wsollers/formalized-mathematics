@@ -22,7 +22,7 @@ private lemma oscillate {ω : ℕ → ℝ} (w : Tendsto ω atTop atTop) :
   filter_upwards with x
   by_cases hx : x ∈ Icc a b
   · simp only [indicator_of_mem hx,Circle.smul_def,smul_eq_mul,Real.fourierChar_apply,
-      show 2*π * -(x * -(ω n/(2*π))) = ω n*x by field_simp; ring]
+      show 2*π * -(x * -(ω n/(2*π))) = ω n*x by field_simp <;> ring]
   simp [hx]
 
 private lemma phaseInt {μ : Measure ℝ} (k : Integrable f μ) (r : ℝ) :
@@ -30,7 +30,8 @@ private lemma phaseInt {μ : Measure ℝ} (k : Integrable f μ) (r : ℝ) :
   apply k.norm.mono' (((show Continuous (fun x : ℝ => exp (↑(r*x)*I)) by
     fun_prop).aestronglyMeasurable.mul k.ofReal.aestronglyMeasurable))
   filter_upwards with x
-  simp [norm_mul]
+  rw [Pi.mul_apply,norm_mul,norm_exp_ofReal_mul_I,one_mul]
+  exact le_of_eq (norm_real _)
 
 private lemma sineLimitData (s : StrictMono σ)
     (t : ∀ x ∈ Icc a b, Tendsto (fun n => Real.sin (σ n*x)) atTop (𝓝 (f x))) :
@@ -42,7 +43,7 @@ private lemma sineLimitData (s : StrictMono σ)
     (fun n => (show Continuous (fun x : ℝ => Real.sin (σ n*x)) by fun_prop).aestronglyMeasurable) h
   have v := h.mono fun x hx => le_of_tendsto hx.norm
     (Eventually.of_forall fun n => Real.abs_sin_le_one _)
-  exact ⟨(integrableOn_const (s := Icc a b) (C := (1:ℝ))).mono' u v,v⟩
+  exact ⟨(integrableOn_const (s := Icc a b) (C := (1:ℝ)) (hs := measure_Icc_lt_top.ne)).mono' u v,v⟩
 
 theorem exercise_6_1_4_hint (s : StrictMono σ)
     (t : ∀ x ∈ Icc a b, Tendsto (fun n => Real.sin (σ n*x)) atTop (𝓝 (f x))) :
@@ -56,7 +57,7 @@ theorem exercise_6_1_4_hint (s : StrictMono σ)
     apply q.congr'
     filter_upwards with n
     have e := integral_im (phaseInt (μ := μ) k (σ n))
-    simpa [Function.comp_def,RCLike.im_to_complex,Complex.mul_im,exp_ofReal_mul_I_im,μ]
+    simpa [Function.comp_def,RCLike.im_to_complex,Complex.mul_im,Complex.exp_im,μ]
       using e.symm
   have d : Tendsto (fun n => ∫ x, Real.sin (σ n*x)*f x ∂μ) atTop
       (𝓝 (∫ x, f x*f x ∂μ)) := by
@@ -88,7 +89,7 @@ theorem exercise_6_1_4_nondegenerate (ab : a < b) (s : StrictMono σ) :
     rw [Complex.zero_re] at q
     apply q.congr'
     filter_upwards with n
-    simpa [Function.comp_def,RCLike.re_to_complex,exp_ofReal_mul_I_re,μ,mul_assoc] using
+    simpa [Function.comp_def,RCLike.re_to_complex,Complex.exp_re,μ,← mul_assoc] using
       (integral_re (phaseInt k (2*σ n))).symm
   have r : Tendsto (fun n => ∫ x, Real.cos (2*(σ n*x)) ∂μ) atTop (𝓝 (∫ _, (1:ℝ) ∂μ)) := by
     refine tendsto_integral_of_dominated_convergence _ (fun n =>

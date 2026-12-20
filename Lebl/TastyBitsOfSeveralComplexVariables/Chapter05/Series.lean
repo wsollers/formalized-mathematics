@@ -17,7 +17,7 @@ theorem p164_l05 (b : HilbertBasis ι ℂ H) (v : X → H) (x : X) :
     HasSum (fun i => ‖⟪v x,b i⟫_ℂ‖^2) (‖v x‖^2) := by
   have h := (p163_l75 b v x x).mapL Complex.reCLM
   simpa only [Complex.reCLM_apply,Complex.mul_conj,normSq_eq_norm_sq,
-    inner_self_eq_norm_sq_to_K,← Complex.ofReal_pow,Complex.ofReal_re] using h
+    inner_self_eq_norm_sq_to_K, RCLike.ofReal_eq_complex_ofReal, ← Complex.ofReal_pow, Complex.ofReal_re] using h
 abbrev DiagonalParseval := @p164_l05
 
 private lemma two_product (a b : ℂ) : 2 * ‖a * conj b‖ ≤ ‖a‖^2 + ‖b‖^2 := by

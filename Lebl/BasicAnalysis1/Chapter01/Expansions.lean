@@ -26,14 +26,14 @@ abbrev FiniteDecimal := p044_l13
 
 theorem p044_l16 (x : ℝ) :
     (FiniteDecimal x ↔ ∃ (L : List ℕ) (n : ℕ), (∀ i ∈ L, i < 10) ∧
-        x = (Nat.ofDigits 10 L : ℝ)/10^n) ∧
+        x = ((Nat.ofDigits 10 L : ℕ) : ℝ)/10^n) ∧
       (FiniteDecimal x → x ∈ range (Rat.cast : ℚ → ℝ)) := by
   refine ⟨⟨?_, ?_⟩, ?_⟩
   · rintro ⟨m,n,rfl⟩
     exact ⟨Nat.digits 10 m, n, fun _ hi => Nat.digits_lt_base (by decide) hi,
       by rw [Nat.ofDigits_digits]⟩
   · rintro ⟨L,n,_,h⟩
-    exact ⟨_,n,h⟩
+    exact ⟨Nat.ofDigits 10 L,n,h⟩
   · rintro ⟨m,n,rfl⟩
     exact ⟨(m : ℚ)/10^n, by push_cast <;> rfl⟩
 abbrev FiniteDigitStringsAreRational := p044_l16

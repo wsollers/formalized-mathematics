@@ -4,7 +4,7 @@ import Mathlib.Topology.MetricSpace.Cauchy
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter03
 open Complex Set Metric Filter Bornology Chapter02
-open Real (π)
+open scoped Real
 open scoped Topology ComplexConjugate Interval Polynomial
 variable {U K : Set ℂ} {f g : ℂ → ℂ} {p z : ℂ} {r : ℝ} {F : ℕ → ℂ → ℂ}
 
@@ -14,7 +14,8 @@ abbrev CauchyTransform := p082_l79
 theorem corollary_3_4_3 (h : ContinuousOn f (sphere p r)) :
     Holomorphic (transform p r f) (ball p r) := by
   intro w hw
-  simpa [transform,kernel] using ((kernelDeriv h hw 0).const_mul τ⁻¹).differentiableAt
+  unfold transform
+  simpa [kernel] using! ((kernelDeriv h hw 0).const_mul τ⁻¹).differentiableAt
 abbrev HolomorphicCauchyTransform := @corollary_3_4_3
 
 theorem p083_l03 (h : ContinuousOn f (closedBall p r)) (e : EqOn f (transform p r f) (ball p r)) :
@@ -30,7 +31,7 @@ lemma unitInverse (h : z ∈ sphere (0:ℂ) 1) : conj z = z⁻¹ := by
 theorem p083_l18 (hz : z ∈ ball (0:ℂ) 1) (n : z ≠ 0) {w : ℂ} (hw : w ∈ sphere (0:ℂ) 1) :
     conj w = w⁻¹ ∧ conj w/(w-z) = z⁻¹*((w-z)⁻¹-(w-0)⁻¹) := by
   have a : w ≠ 0 := by rintro rfl; simp [mem_sphere] at hw
-  have b : w-z ≠ 0 := sub_ne_zero.mpr fun e => (mem_ball.mp hz).ne (e ▸ mem_sphere.mp hw)
+  have b : w-z ≠ 0 := sub_ne_zero.mpr fun e => (mem_ball.mp hz).ne (by rw [← e]; exact mem_sphere.mp hw)
   refine ⟨unitInverse hw,?_⟩
   rw [unitInverse hw]; field_simp; ring
 abbrev BoundaryConjugateKernel := @p083_l18
@@ -47,12 +48,12 @@ theorem exercise_3_4_1 :
     · subst z
       have e : (∮ w in C(0,1), conj w / (w-0)) = ∮ w in C(0,1), w ^ (-2:ℤ) := by
         apply circleIntegral.integral_congr zero_le_one
-        intro w hw; rw [unitInverse hw]; simp [div_eq_mul_inv,sq]
+        intro w hw; dsimp only; rw [unitInverse hw]; simp [div_eq_mul_inv,← inv_pow,sq]; ring_nf; rw [inv_pow]; rfl
       rw [e,example_3_1_4 one_pos]; norm_num
     have k {v : ℂ} (hv : v ∈ ball (0:ℂ) 1) :
         CircleIntegrable (fun w => (w-v)⁻¹) 0 1 :=
       ContinuousOn.circleIntegrable zero_le_one ((continuousOn_id.sub continuousOn_const).inv₀
-        fun w hw => sub_ne_zero.mpr fun e => (mem_ball.mp hv).ne (e ▸ mem_sphere.mp hw))
+        fun w hw => sub_ne_zero.mpr fun e => (mem_ball.mp hv).ne (by change w = v at e; rw [← e]; exact mem_sphere.mp hw))
     rw [circleIntegral.integral_congr zero_le_one (fun w hw => (p083_l18 hz n hw).2),
       circleIntegral.integral_const_mul,circleIntegral.integral_sub (k hz) (k (mem_ball_self one_pos)),
       circleIntegral.integral_sub_inv_of_mem_ball hz,
@@ -77,7 +78,7 @@ theorem exercise_3_4_4 {u : ℝ → ℂ} (h : ContinuousOn u (Icc (-1) 1)) :
     let G := fun z : ℂ => ∫ t in (-1:ℝ)..1, u t / (t-z)
     Holomorphic G (ofReal '' Icc (-1) 1)ᶜ ∧ Tendsto G (cobounded ℂ) (𝓝 0) := by
   intro G
-  have o := (isCompact_Icc.image continuous_ofReal (a := -1) (b := 1)).isClosed.isOpen_compl
+  have o := ((isCompact_Icc (a := (-1:ℝ)) (b := 1)).image continuous_ofReal).isClosed.isOpen_compl
   have n {z : ℂ} (hz : z ∈ (ofReal '' Icc (-1) 1)ᶜ) {t} (ht : t ∈ Icc (-1:ℝ) 1) :
       (t:ℂ)-z ≠ 0 := sub_ne_zero.mpr fun e => hz ⟨t,ht,e⟩
   constructor
@@ -85,13 +86,12 @@ theorem exercise_3_4_4 {u : ℝ → ℂ} (h : ContinuousOn u (Icc (-1) 1)) :
     · exact (h.comp continuousOn_snd (fun _ hq => hq.2)).div
         ((continuous_ofReal.comp continuous_snd).continuousOn.sub continuousOn_fst)
         (fun _ hq => n hq.1 hq.2)
-    exact fun t ht z hz => (differentiableWithinAt_const _ _ _).div
-      (differentiableWithinAt_const _ _ _ |>.sub differentiableWithinAt_id) (n hz ht)
+    exact fun t ht z hz => (differentiableWithinAt_const _).div
+      (differentiableWithinAt_const _ |>.sub differentiableWithinAt_id) (n hz ht)
   obtain ⟨M,k⟩ := isCompact_Icc.exists_bound_of_continuousOn h
   apply squeeze_zero_norm' _ (show Tendsto (fun z : ℂ => M/(‖z‖-1)*|1-(-1:ℝ)|)
-    (cobounded ℂ) (𝓝 0) by simpa using
-      (tendsto_const_nhds.div_atTop (tendsto_norm_cobounded_atTop.atTop_sub_const 1)
-        (x := M)).mul_const |1-(-1:ℝ)|)
+    (cobounded ℂ) (𝓝 0) by simpa [sub_eq_add_neg] using!
+      ((tendsto_const_nhds (x := M)).div_atTop (tendsto_atTop_add_const_right (cobounded ℂ) (-1) tendsto_norm_cobounded_atTop)).mul_const |1-(-1:ℝ)|)
   filter_upwards [tendsto_norm_cobounded_atTop.eventually (eventually_gt_atTop (1:ℝ))]
     with z hz
   apply intervalIntegral.norm_integral_le_of_norm_le_const
@@ -99,8 +99,8 @@ theorem exercise_3_4_4 {u : ℝ → ℂ} (h : ContinuousOn u (Icc (-1) 1)) :
   intro t ht
   rw [norm_div]
   have l : ‖(t:ℂ)‖ ≤ 1 := by simpa [abs_le] using (Ioc_subset_Icc_self ht)
-  exact div_le_div₀ (k t (Ioc_subset_Icc_self ht)) (norm_nonneg _ |>.trans
-    (k t (Ioc_subset_Icc_self ht))) (sub_pos.mpr hz)
+  exact div_le_div₀ (norm_nonneg _ |>.trans (k t (Ioc_subset_Icc_self ht)))
+    (k t (Ioc_subset_Icc_self ht)) (sub_pos.mpr hz)
     (by linarith [norm_sub_norm_le z (t:ℂ),norm_sub_rev z (t:ℂ)])
 abbrev SlitTransformDecay := @exercise_3_4_4
 
@@ -125,7 +125,7 @@ theorem theorem_3_4_5 (o : IsOpen U) (h : CompactLimit F f U)
     have t := ((tendstoLocallyUniformlyOn_iff_forall_isCompact o).mpr ih).deriv
       (Eventually.of_forall fun n => (p027_l15 o).mp (theorem_3_3_3 o
         ((p027_l15 o).mpr (d n)) k)) o
-    simpa only [iteratedDeriv_succ,Function.comp_def] using
+    simpa only [iteratedDeriv_succ,Function.comp_def] using!
       (tendstoLocallyUniformlyOn_iff_forall_isCompact o).mp t
 abbrev WeierstrassAllOrders := @theorem_3_4_5
 
@@ -151,7 +151,7 @@ theorem p084_l60 (o : IsOpen U) (k : IsCompact K) (s : K ⊆ U) :
   obtain ⟨r,h,m⟩ := k.exists_cthickening_subset_open o s
   refine ⟨r,h,?_⟩
   rw [← k.cthickening_eq_biUnion_closedBall h.le]
-  exact ⟨k.cthickening,self_subset_cthickening,m⟩
+  exact ⟨k.cthickening,self_subset_cthickening _,m⟩
 abbrev CompactDiscEnlargement := @p084_l60
 
 theorem exercise_3_4_5 (o : IsOpen U) (k : IsCompact K) (hr : 0 < r)
@@ -216,10 +216,11 @@ theorem exercise_3_4_8 : ContinuousOn (fun z : ℂ => conj z) (sphere 0 1) ∧
     intro z hz
     have e := tendsto_nhds_unique (j.tendsto_at (frontier_subset_closure hz)) (h.tendsto_at hz)
     rw [frontier_ball _ one_ne_zero] at hz
+    dsimp only
     rw [e,Complex.mul_conj',show ‖z‖ = 1 by simpa [mem_sphere] using hz]; simp
   have e := Complex.eqOn_of_eqOn_frontier isBounded_ball
     ⟨differentiableOn_id.mul d,continuousOn_id.mul k⟩
-    ⟨differentiableOn_const,continuousOn_const⟩ v (mem_ball_self one_pos)
+    ⟨differentiableOn_const (c := (1:ℂ)),continuousOn_const⟩ v (mem_ball_self one_pos)
   simp at e
 abbrev NonapproximableCircleData := exercise_3_4_8
 

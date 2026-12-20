@@ -22,9 +22,9 @@ theorem example_10_2_1 :
   intro F
   have z : Has (fun _ => 0) 0 1 0 := by simpa using example_5_1_11 zero_le_one 0
   have row (y : ℝ) : Has (fun x => BadMiddle x y) 0 1 0 := by
-    rw [← z.2]
-    exact proposition_5_2_10 z.1 (finite_singleton (1/2:ℝ))
-      (fun x hx => (if_neg fun u => hx.2 u.1).symm)
+    have h := proposition_5_2_10 (g := fun x => BadMiddle x y) z.1 (finite_singleton (1/2:ℝ))
+      (fun x hx => by symm; unfold BadMiddle p103_l31; exact if_neg fun u => hx.2 u.1)
+    rwa [z.2] at h
   refine ⟨exercise_10_4_3 isCompact_Icc ?_ (isClosed_eq (continuous_apply 0) continuous_const)
     (Measure.pi_hyperplane (fun _ : Fin 2 => volume) 0 (1/2)) ?_,row,?_,?_,?_⟩
   · exact ⟨1,zero_le_one,fun x _ => by unfold F BadMiddle p103_l31; split <;> norm_num⟩
@@ -34,7 +34,7 @@ theorem example_10_2_1 :
       funext y; by_cases h : y ∈ rationals <;> simp [BadMiddle,p103_l31,dirichlet,Irrational,rationals] at h ⊢ <;> grind
     rw [e]; exact example_5_1_4.2.2.2
   intro x hx
-  simpa [BadMiddle,p103_l31,hx] using z
+  unfold BadMiddle p103_l31; simpa only [hx,false_and,if_false] using z
 abbrev OneBadSection := example_10_2_1 -- 103:30-104:22 The surface and row-first integral vanish; only the middle column lacks a proper integral.
 
 theorem p103_l62 {ε : ℝ} (p : 0 < ε) (q : ε < 1/2) :
@@ -74,7 +74,7 @@ theorem p103_l62 {ε : ℝ} (p : 0 < ε) (q : ε < 1/2) :
           · fin_cases i <;> norm_num [z]
           rintro ⟨t,ht⟩
           simp only [P,Finset.mem_insert,Finset.mem_singleton] at ht
-          rcases ht with rfl|rfl <;> simp [half,code,left,z,u.not_ge,v,p.le]
+          rcases ht with rfl|rfl <;> simp only [half,code,left,z,decide_eq_true_eq,u.not_ge,v,if_true,if_false] <;> norm_num <;> linarith
         have e : F z = 1 := by
           have h : (0:ℝ) ∈ rationals := ⟨0,by simp⟩
           simp [F,z,BadMiddle,p103_l31,h]
@@ -137,7 +137,7 @@ theorem exercise_10_2_8_a :
     by_cases k : y ∈ rationals
     · simp only [SwitchingSlope,p107_l65,k,if_true]
       exact ⟨lemma_5_2_7 (by norm_num) continuousOn_id,by
-        rw [continuousBridge (by norm_num) continuousOn_id,integral_id]; norm_num⟩
+        change area id (-1) 1 = 0; rw [continuousBridge (by norm_num) continuousOn_id]; simp only [id_eq]; rw [integral_id]; norm_num⟩
     simpa [SwitchingSlope,p107_l65,k] using example_5_1_11 (show (-1:ℝ) ≤ 1 by norm_num) 0
   refine ⟨h,?_,fun p => ?_⟩
   · simp_rw [(h _).2]; simpa using example_5_1_11 zero_le_one 0
@@ -192,7 +192,7 @@ theorem exercise_10_2_8_c (v : ℝ) :
     have q := (proposition_10_1_10 r r (x 0)⁻¹).1.1
     apply denseFailure (denseRational (0 : Fin 1)) (ratWall 0)
     convert q using 1
-    funext y; by_cases z : y 0 ∈ rationals <;> simp [Chi,p123_l08,SwitchingSlope,p107_l65,z,d]
+    funext y; by_cases z : y 0 ∈ rationals <;> simp [Chi,p123_l08,SwitchingSlope,p107_l65,z,d] <;> simpa [rationals] using z
   exact one_ne_zero (cubeVolume.symm.trans (measure_mono_null sub
     (measure_union_null n (Measure.pi_hyperplane (fun _ : Fin 1 => volume) 0 0))))
 abbrev FubiniRulesOutSlope := exercise_10_2_8_c -- 107:90-90 Fubini would force almost every column to be integrable, contradicting the rational oscillation after scaling.
@@ -213,6 +213,7 @@ theorem exercise_10_2_9_c :
       ¬(∀ y ∈ Icc (0:ℝ) 1, RI (fun x => GatedHeight x y) 0 1) := by
   have z : Has (fun _ => 0) 0 1 0 := by simpa using example_5_1_11 zero_le_one 0
   have h (x : ℝ) : Has (GatedHeight x) 0 1 0 := by
+    unfold GatedHeight p107_l91
     by_cases u : x ∈ rationals
     · simpa [GatedHeight,p107_l91,u] using exercise_5_2_11.1
     simpa [GatedHeight,p107_l91,u] using z

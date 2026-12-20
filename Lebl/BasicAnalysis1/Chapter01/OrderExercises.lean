@@ -20,7 +20,8 @@ private theorem finiteEnds (A : Set S) (hf : A.Finite) (hn : A.Nonempty) :
     (∃ a, IsLeast s a) ∧ (∃ b, IsGreatest s b)) A hf (by simp) ?_
   intro x s _ _ ih _
   rcases s.eq_empty_or_nonempty with rfl | hs
-  · exact ⟨⟨x, isLeast_singleton⟩, ⟨x, isGreatest_singleton⟩⟩
+  · rw [insert_empty_eq]
+    exact ⟨⟨x, isLeast_singleton⟩, ⟨x, isGreatest_singleton⟩⟩
   obtain ⟨⟨a, ha⟩, ⟨b, hb⟩⟩ := ih hs
   exact ⟨⟨_, ha.insert x⟩, ⟨_, hb.insert x⟩⟩
 
@@ -67,8 +68,7 @@ private theorem rank_inj : Function.Injective rank := by
   · exact congrArg Nat.succ (ENat.coe_inj.mp h)
 
 theorem exercise_1_1_7 :
-    ∃ o : LinearOrder ℕ, letI := o
-    ∃ A : Set ℕ, A.Nonempty ∧ A ⊂ univ ∧ IsLUB A 0 ∧ 0 ∉ A := by
+    ∃ o : LinearOrder ℕ, ∃ A : Set ℕ, A.Nonempty ∧ A ⊂ univ ∧ @IsLUB ℕ o.toLE A 0 ∧ 0 ∉ A := by
   let o := LinearOrder.lift' rank rank_inj
   refine ⟨o, range Nat.succ, ⟨1, 0, rfl⟩, ⟨subset_univ _, ?_⟩, ⟨?_, ?_⟩, by simp⟩
   · intro h

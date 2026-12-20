@@ -37,8 +37,8 @@ lemma flat_scalar {g : ℝ → ℂ} (d : ContDiff ℝ ∞ g) :
       Eventually.of_forall fun _ _ => rfl⟩,fun r hr v hv => ?_⟩⟩
   have e := exercise_2_2_3 hr (flat_eqn hp)
   have a : v.2 = 0 := (p112_l05 p v).mp
-    ⟨(show v ∈ TangentKernel (height H) p by rw [← e]; exact hv.1),
-      (show I • v ∈ TangentKernel (height H) p by rw [← e]; exact hv.2)⟩
+    ⟨(show v ∈ TangentKernel (height H) p by unfold TangentKernel; rw [← e]; exact hv.1),
+      (show I • v ∈ TangentKernel (height H) p by unfold TangentKernel; rw [← e]; exact hv.2)⟩
   unfold p111_l11
   rw [fderiv_comp _ (d.differentiable (by simp) _) L.differentiableAt,ContinuousLinearMap.fderiv]
   simp [L,a]
@@ -86,7 +86,7 @@ theorem exercise_3_2_6_no_peak [Nontrivial H] {f : H × ℂ → ℂ} (h : Smooth
     {p : H × ℂ} (hp : p ∈ flat H) :
     ¬ ∀ᶠ q in 𝓝 p, q ∈ flat H → q ≠ p → ‖f q‖ < ‖f p‖ := by
   rcases p with ⟨x,z⟩
-  obtain ⟨t,rfl⟩ : ∃ t : ℝ, (t:ℂ) = z := ⟨z.re,by ext <;> simp [show z.im = 0 from hp]⟩
+  obtain ⟨t,rfl⟩ : ∃ t : ℝ, (t:ℂ) = z := ⟨z.re,by apply Complex.ext <;> simp [show z.im = 0 from hp]⟩
   intro m
   let L (y : H) := (y,(t:ℂ))
   have c : Continuous L := continuous_id.prodMk continuous_const
@@ -107,17 +107,17 @@ theorem exercise_3_2_6_max :
     ∃ f : H × ℂ → ℂ, SmoothCR (flat H) f ∧ IsMaxOn (norm ∘ f) (flat H) 0 ∧
       ∃ y ∈ flat H, f y ≠ f 0 := by
   let g (t : ℝ) := (Complex.exp (t*I))
-  refine ⟨fun p => g p.2.re,flat_scalar (by unfold g; fun_prop),fun y _ => ?_,
+  refine ⟨fun p => g p.2.re,flat_scalar ((ofRealCLM.contDiff.mul contDiff_const).cexp),fun y _ => ?_,
     ⟨(0,Real.pi),by simp [flat],?_⟩⟩
   · simp [g,norm_exp]
-  · simp [g,exp_pi_mul_I]
+  · norm_num [g,exp_pi_mul_I]
 abbrev NonconstantUnimodularTrace := @exercise_3_2_6_max
 
 def side (L : H × ℂ →L[ℝ] ℝ) := L ⁻¹' Iio 0
 
 lemma side_data (L : H × ℂ →L[ℝ] ℝ) (s : Function.Surjective L) :
     Chapter00.Domain (side L) ∧ SmoothBoundary (side L) ∧ frontier (side L) = {x | L x = 0} := by
-  have o := isOpen_Iio.preimage L.continuous (a := 0)
+  have o : IsOpen (side L) := isOpen_Iio.preimage L.continuous
   have e : frontier (side L) = {x | L x = 0} := by
     rw [side,L.frontier_preimage s,frontier_Iio]; rfl
   obtain ⟨a,ha⟩ := s (-1)
@@ -128,7 +128,7 @@ lemma side_data (L : H × ℂ →L[ℝ] ℝ) (s : Function.Surjective L) :
       ⟨by rw [ContinuousLinearMap.fderiv]; exact nz,by rw [e]; rfl⟩⟩,?_⟩⟩,e⟩
   filter_upwards with x
   rw [side,L.closure_preimage s,closure_Iio]
-  exact ⟨Iff.rfl,not_le⟩
+  exact ⟨Iff.rfl,show ¬ L x ≤ 0 ↔ 0 < L x from not_le⟩
 
 theorem exercise_3_2_10 [Nontrivial H] :
     ∃ (U : Set (H × ℂ)) (f : H × ℂ → ℂ), Chapter00.Domain U ∧ SmoothBoundary U ∧
@@ -160,7 +160,7 @@ theorem exercise_3_2_10 [Nontrivial H] :
     filter_upwards [(isOpen_lt (continuous_re.comp continuous_snd) continuous_const).mem_nhds
       (show ((0:H),(-1:ℂ)) ∈ {x : H × ℂ | x.2.re < 0} by simp)] with y hy m
     rw [data.2.2] at m
-    rw [ef m,flatCut,expNegInvGlue.zero_of_nonpos (le_of_lt hy),ofReal_zero]
+    rw [ef m,flatCut,expNegInvGlue.zero_of_nonpos (show y.2.re ≤ 0 from le_of_lt hy),ofReal_zero]
   have pos : ((0:H),(1:ℂ)) ∈ flat H := by simp [flat]
   have q := z.of_subset_closure hF.continuousOn continuousOn_const subset_closure Subset.rfl
     (frontier_subset_closure (show ((0:H),(1:ℂ)) ∈ frontier W by rwa [data.2.2]))
@@ -174,8 +174,8 @@ theorem exercise_3_2_11_b :
       ¬ Bornology.IsBounded U ∧ DiffContOnCl ℂ F U ∧ (∀ x ∈ frontier U, (F x).im = 0) ∧
       ∃ x ∈ U, ∃ y ∈ U, F x ≠ F y := by
   obtain ⟨a,b,c⟩ := side_data (height H) height_surj
-  refine ⟨_,Prod.snd,a,b,?_,differentiable_snd.diffContOnCl,fun x hx => c ▸ hx,
-    ⟨(0,-I),by simp [side,height],(0,1-I),by simp [side,height],by simp⟩⟩
+  refine ⟨_,Prod.snd,a,b,?_,differentiable_snd.diffContOnCl,fun x hx => by rw [c] at hx; exact hx,
+    ⟨(0,-I),by simp [side,height],(0,1-I),by simp [side,height],fun e => by have h := congrArg Complex.re e; norm_num at h⟩⟩
   intro h
   obtain ⟨C,bC⟩ := h.exists_norm_le
   have t := bC ((0:H),((|C|+1:ℝ):ℂ)-I) (by simp [side,height])

@@ -1,7 +1,8 @@
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter01.Automorphisms
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter01.NormalFamilies
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter01.Rank
-import Mathlib.Analysis.Complex.RiemannMapping
+import Mathlib.Analysis.Complex.BranchLogRoot
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import Mathlib.Topology.Order.IsLUB
 
 noncomputable section
@@ -50,20 +51,20 @@ private lemma limit_inj (hu : Chapter00.p006_l08 U) {F : ℕ → ℂ → ℂ}
   obtain ⟨d,hd,hmin⟩ := min_circle hr (h := fun z => f z - f y)
     ((hf.continuousOn.mono (sphere_subset_closedBall.trans sub)).sub continuousOn_const)
     (fun z hz => sub_ne_zero.mpr (hw ⟨(hs (sphere_subset_closedBall hz)).2.1,
-      fun h => by change z = x at h; simp [mem_sphere,h,hr.ne'] at hz⟩))
+      fun h => by change z = x at h; simp [mem_sphere,h,hr.ne] at hz⟩))
   have hc := (tendstoLocallyUniformlyOn_iff_forall_isCompact hu.1).mp ht
     _ (insert_subset hy sub) ((isCompact_closedBall x r).insert y)
   obtain ⟨k,hk⟩ := (Metric.tendstoUniformlyOn_iff.mp hc (d/2) (half_pos hd)).exists
   have bound (z) (hz : z ∈ closedBall x r) :
       ‖(f z - f y) - (F k z - F k y)‖ < d := by
     rw [sub_sub_sub_comm]
-    have h₁ := hk _ (mem_insert_of_mem hz)
+    have h₁ := hk _ (mem_insert_of_mem _ hz)
     have h₂ := hk _ (mem_insert _ _)
     rw [dist_eq_norm_sub] at h₁ h₂
     exact (norm_sub_le _ _).trans_lt (by linarith)
   obtain ⟨z,hz,hz'⟩ := zero_inside hr (h := fun z => F k z - F k y)
     (((hF k).diff.mono sub).sub_const _)
-    (by simpa [he] using bound x (mem_closedBall_self hr.le))
+    (by simpa [he,norm_sub_rev (F k y)] using bound x (mem_closedBall_self hr.le))
     (fun z hz => by
       have h := norm_sub_norm_le (f z - f y) (F k z - F k y)
       linarith [hmin z hz,bound z (sphere_subset_closedBall hz)])
@@ -157,6 +158,53 @@ private lemma square_contraction {s t : ℂ} (hs : s ∈ D) (ht : t ∈ D) (hne 
   rw [e,norm_neg,norm_mul]
   exact mul_lt_of_lt_one_right hn hp.2.1
 
+-- The square-root argument from Mathlib.Analysis.Complex.RiemannMapping
+-- (Yury Kudryashov), specialized to Embeds since its lemmas are private.
+private lemma initialEmbedding (ho : IsOpen U) (hs : IsSimplyConnected U) (hne : U ≠ univ) :
+    ∃ u, Embeds U u := by
+  obtain ⟨a,ha⟩ := (ne_univ_iff_exists_notMem U).mp hne
+  have nz : 0 ∉ (fun z => z-a) '' U := by
+    rintro ⟨z,hz,e⟩
+    exact ha ((sub_eq_zero.mp e) ▸ hz)
+  obtain ⟨g,c,e⟩ := Complex.exists_continuousOn_pow_eq hs ho
+    (show ContinuousOn (fun z => z-a) U by fun_prop) nz two_ne_zero
+  have inv : LeftInverse (fun t : ℂ => t^2+a) g := fun z => by dsimp only; rw [e]; ring
+  have n (z) (hz : z ∈ U) : g z ≠ 0 := fun h => nz ⟨z,hz,by dsimp only; rw [← e,h]; norm_num⟩
+  have d (z) (hz : z ∈ U) : HasStrictDerivAt g (2*g z)⁻¹ z := by
+    apply HasStrictDerivAt.of_local_left_inverse (f := fun t : ℂ => t^2+a)
+    · exact c.continuousAt (ho.mem_nhds hz)
+    · simpa using (hasStrictDerivAt_pow 2 (g z)).add_const a
+    · simpa using n z hz
+    · exact .of_forall inv
+  obtain ⟨x,hx⟩ := hs.nonempty
+  have near : g '' U ∈ 𝓝 (g x) := by
+    rw [← (d x hx).map_nhds_eq (by simpa using n x hx)]
+    exact Filter.image_mem_map (ho.mem_nhds hx)
+  obtain ⟨r,hr,s⟩ := Metric.mem_nhds_iff.mp near
+  have far (z) (hz : z ∈ U) : r ≤ ‖g z + g x‖ := by
+    by_contra! h
+    have m : -g z ∈ ball (g x) r := by
+      rw [mem_ball,dist_eq_norm,show -g z - g x = -(g z + g x) by ring,norm_neg]; exact h
+    obtain ⟨w,hw,eq⟩ := s m
+    have l : w = z := by
+      calc
+        w = g w ^ 2 + a := (inv w).symm
+        _ = z := by rw [eq,neg_sq]; exact inv z
+    subst w
+    exact n z hz (by linear_combination eq / 2)
+  have b (z) (hz : z ∈ U) := hr.trans_le (far z hz)
+  refine ⟨fun z => (r/2:ℝ) / (g z + g x), ?_, ?_, ?_⟩
+  · intro z hz
+    exact (differentiableWithinAt_const _).div
+      ((d z hz).hasDerivAt.differentiableAt.differentiableWithinAt.add_const _)
+      (norm_pos_iff.mp (b z hz))
+  · intro z hz
+    rw [mem_ball_zero_iff,norm_div,Complex.norm_real,Real.norm_of_nonneg (by positivity),
+      div_lt_one₀ (b z hz)]
+    linarith [far z hz]
+  · intro z hz w hw h
+    simpa [div_eq_mul_inv,hr.ne',inv.injective.eq_iff] using h
+
 theorem theorem_1_4_2 (ho : IsOpen U) (hs : IsSimplyConnected U) (hne : U ≠ univ) :
     ∃ f g : ℂ → ℂ, DifferentiableOn ℂ f U ∧ DifferentiableOn ℂ g D ∧
       MapsTo f U D ∧ MapsTo g D U ∧ LeftInvOn g f U ∧ LeftInvOn f g D := by
@@ -164,19 +212,18 @@ theorem theorem_1_4_2 (ho : IsOpen U) (hs : IsSimplyConnected U) (hne : U ≠ un
   obtain ⟨b,hb,hba⟩ := ((eventually_mem_set.mpr
     (mem_nhdsWithin_of_mem_nhds (ho.mem_nhds ha))).and
     (eventually_mem_set.mpr (self_mem_nhdsWithin (s := {a}ᶜ)))).exists
-  obtain ⟨u,mu,iu,du⟩ := Complex.exists_mapsTo_unitBall_injOn_deriv_ne_zero ho hs hne
   obtain ⟨f,hf,h₀,hmax⟩ := extremal ⟨ho,hs.isPathConnected.isConnected⟩ ha hb hba
-    ⟨u,fun x hx => (differentiableAt_of_deriv_ne_zero (du x hx)).differentiableWithinAt,mu,iu⟩
+    (initialEmbedding ho hs hne)
   have onto : SurjOn f U D := by
     intro c hc
     by_contra h
     have T := shift_embeds hc
     have hT : Embeds U (p039_l44 c ∘ f) :=
       ⟨T.diff.comp hf.diff hf.maps,T.maps.comp hf.maps,T.inj.comp hf.inj hf.maps⟩
-    have omit : 0 ∉ (p039_l44 c ∘ f) '' U := by
+    have omits : 0 ∉ (p039_l44 c ∘ f) '' U := by
       rintro ⟨x,hx,e⟩
       exact h ⟨x,hx,T.inj (hf.maps hx) hc (by simpa [p039_l44] using e)⟩
-    obtain ⟨g,hg,e⟩ := lift_square ho hs hT omit
+    obtain ⟨g,hg,e⟩ := lift_square ho hs hT omits
     obtain ⟨hG,hG₀⟩ := normalized hg ha
     have lt := square_contraction (hg.maps ha) (hg.maps hb) (fun he => hba (hg.inj hb ha he))
     have eq : g a ^ 2 = c := by simp [e,h₀,p039_l44]

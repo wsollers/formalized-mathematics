@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter08
 open Complex Filter
-open Real (π)
+open scoped Real
 open scoped Topology
 variable {a : ℕ → ℂ}
 
@@ -27,7 +27,7 @@ lemma localExpCancel {b c : ℕ → ℂ} (t : Tendsto b atTop (𝓝 0))
     ∀ᶠ n in atTop, b n = c n := by
   have v : Set.Ioo (-π) π ∈ 𝓝 (0 : ℂ).im :=
     Ioo_mem_nhds (neg_lt_zero.mpr Real.pi_pos) Real.pi_pos
-  filter_upwards [t.im.eventually v,u.im.eventually v] with n p q
+  filter_upwards [((continuous_im.tendsto _).comp t).eventually v,((continuous_im.tendsto _).comp u).eventually v] with n p q
   exact exp_inj_of_neg_pi_lt_of_le_pi p.1 p.2.le q.1 q.2.le (h n)
 
 theorem exercise_8_1_4 (b : ∀ n, -1 < (a n).re) :
@@ -55,7 +55,7 @@ theorem exercise_8_1_4 (b : ∀ n, -1 < (a n).re) :
       rw [exp_log (div_ne_zero (pn _) v),exp_log (div_ne_zero (pn _) v),
         show P (n+1) = P n * f n from Finset.prod_range_succ _ _]
       have j := pn n
-      field_simp
+      field_simp; rfl
     obtain ⟨N,k⟩ := eventually_atTop.1 (localExpCancel m u w)
     have j (n) (hn : N ≤ n) : S n = B n + (S N - B N) := by
       induction n, hn using Nat.le_induction with

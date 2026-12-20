@@ -79,8 +79,8 @@ theorem exercise_7_3_7 (o : IsOpen U) (s : MapsTo (fun z => (conj z)⁻¹) U U)
         ((D t ht).continuousAt.preimage_mem_nhds (o.mem_nhds ht.2.2)))
   have S : MapsTo conj V V := by
     intro t ht
-    refine ⟨by simpa using (show conj (t-I) ≠ 0 by simpa using ht.2.1),
-      by simpa [sub_eq_add_neg] using (show conj (t+I) ≠ 0 by simpa using ht.1),?_⟩
+    refine ⟨by simpa using (show conj (t-I) ≠ 0 by intro h; exact ht.2.1 (by simpa [sub_eq_add_neg] using congrArg conj h)),
+      by simpa [sub_eq_add_neg] using (show conj (t+I) ≠ 0 by intro h; exact ht.1 (by simpa [sub_eq_add_neg] using congrArg conj h)),?_⟩
     rw [show F (conj t) = _ from turn hw]
     exact s ht.2.2
   have a (t) : ‖F t‖ = ‖cay t‖ := by simp [F,norm_mul,hw]
@@ -119,6 +119,7 @@ theorem exercise_7_3_7 (o : IsOpen U) (s : MapsTo (fun z => (conj z)⁻¹) U U)
       rwa [← a,l.2] at y
   simp only [Function.comp_apply,OddMirror,p186_l18,across,side,
     show F (conj (G x)) = _ from turn hw,l.2]
+  simp only [show w * cay (G x) = x from l.2]
 abbrev CircleReflection := @exercise_7_3_7
 
 theorem exercise_7_3_10_b {S : Set ℂ} (s : S.Finite) (r : S ⊆ sphere 0 1)

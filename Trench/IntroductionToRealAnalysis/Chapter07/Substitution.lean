@@ -2,7 +2,8 @@ import Trench.IntroductionToRealAnalysis.Chapter07.Jordan
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Set MeasureTheory Bornology Lebl.BasicAnalysis2.Chapter10
+open MeasureTheory hiding Content
+open Set Bornology Lebl.BasicAnalysis2.Chapter10
 open scoped Classical Topology
 variable {ι : Type} [Fintype ι] {s t u : Set (X ι)} {g : X ι → X ι} {f : X ι → ℝ}
 
@@ -65,10 +66,11 @@ lemma substituteInterior (c : IsCompact s) (j : Jordan s) (o : IsOpen u)
     rintro ⟨x,hx,rfl⟩
     exact ⟨x,Classical.byContradiction fun h => hy ⟨x,⟨subset_closure hx,h⟩,rfl⟩,rfl⟩
   refine ⟨r,w,?_⟩
+  change _ = RegionInt s (f ∘ g * fun x => |Jac g x|)
   rw [regionBridge m r,regionBridge j w,← setIntegral_congr_set t₀,← setIntegral_congr_set s₀,
     integral_image_eq_integral_abs_det_fderiv_smul volume isOpen_interior.measurableSet
       (diffOnPart o (interior_subset.trans k) d) i f]
-  simp only [smul_eq_mul,mul_comm,Jac,p134_l65]
+  simp only [smul_eq_mul,mul_comm,Jac,p134_l65,Pi.mul_apply,Function.comp_apply]
 
 theorem theorem_7_3_15 (c : IsCompact s) (j : Jordan s) (o : IsOpen u)
     (_ : IsBounded u) (k : s ⊆ u) (d : ContDiffOn ℝ 1 g u)
@@ -102,7 +104,7 @@ theorem exercise_7_3_11 [Nonempty ι] (c : IsCompact s) (j : Jordan s) (k : s �
     ((theorem_7_3_1 ((boundedJordan m).subset sdiff_subset)).mp (exercise_7_3_4_b m b))
   have e : (g '' s) \ (g '' t) = (g '' (s \ t)) \ ((g '' t) ∩ (g '' (s \ t))) := by
     conv_lhs => rw [← U]
-    ext; simp; tauto
+    ext; simp <;> tauto
   rw [e] at y
   have q' := exercise_7_1_19 r (inter_subset_left.trans h)
     ((theorem_7_3_1 (z.data.1)).mp (exercise_7_3_2.mp z).1)

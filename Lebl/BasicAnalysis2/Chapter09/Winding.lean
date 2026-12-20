@@ -46,22 +46,25 @@ private theorem phaseSmooth (k : Regular γ a b) (m : MapsTo γ (Icc a b) punctu
     have N := (radiusPos (m ht)).ne'
     have S : radius (γ t)^2 = γ t 0^2+γ t 1^2 := Real.sq_sqrt (radialPositive (m ht)).le
     have dx : HasDerivWithinAt X (-Y t*w t) (Icc a b) t := by
-      convert (D 0).div R N using 1
+      convert! (D 0).div R N using 1
       change -Y t*w t = (_ * radius (γ t) - _ * (_ / (2 * radius (γ t)))) / radius (γ t)^2
       simp only [w,Y,pairing,angular,Fin.sum_univ_two,Matrix.cons_val_zero,Matrix.cons_val_one,
         ← S]
       field_simp
+      norm_num
       linarith [congrArg (fun z => v t 0*z) S]
     have dy : HasDerivWithinAt Y (X t*w t) (Icc a b) t := by
-      convert (D 1).div R N using 1
+      convert! (D 1).div R N using 1
       change X t*w t = (_ * radius (γ t) - _ * (_ / (2 * radius (γ t)))) / radius (γ t)^2
       simp only [w,X,pairing,angular,Fin.sum_univ_two,Matrix.cons_val_zero,Matrix.cons_val_one,
         ← S]
       field_simp
+      norm_num
       linarith [congrArg (fun z => v t 1*z) S]
     have dA : HasDerivWithinAt A (w t) (Icc a b) t :=
       (exercise_5_3_4 C (left_mem_Icc.mpr p.le) _ ht).const_add θ
-    convert (((dx.sub dA.cos).pow 2).add ((dy.sub dA.sin).pow 2)) using 1
+    convert! (((dx.sub dA.cos).pow 2).add ((dy.sub dA.sin).pow 2)) using 1
+    simp [Pi.sub_apply]
     ring
   have e := theorem_5_3_1 (F := G) (f := fun _ => 0)
     (fun t ht => (J _ ht).continuousWithinAt)
@@ -175,12 +178,12 @@ theorem exercise_9_3_10_corrected (k : Pieces γ a b) (m : MapsTo γ (Icc a b) p
       have q : (0:ℝ) ≤ i.val := Nat.cast_nonneg _
       have u : (i.val:ℝ)+1 ≤ l.natAbs := by exact_mod_cast (Nat.succ_le_of_lt i.isLt)
       by_cases p : 0 ≤ l
-      · have n : (l.natAbs:ℝ) = l := by exact_mod_cast (show (l.natAbs:ℤ) = l by omega)
+      · have n : (l.natAbs:ℝ) = l := by simpa using congrArg (Int.cast (R := ℝ)) (show (l.natAbs:ℤ) = l by omega)
         apply intermediate_value_Icc k.1.le C
         rw [Z,B]; simp only [level,if_pos p,mem_Icc]
         rw [n] at u
         constructor <;> nlinarith [H.1,H.2,pi_pos,mul_nonneg q pi_pos.le,mul_le_mul_of_nonneg_right u pi_pos.le]
-      have n : (l.natAbs:ℝ) = -l := by exact_mod_cast (show (l.natAbs:ℤ) = -l by omega)
+      have n : (l.natAbs:ℝ) = -l := by simpa using congrArg (Int.cast (R := ℝ)) (show (l.natAbs:ℤ) = -l by omega)
       apply intermediate_value_Icc' k.1.le C
       rw [Z,B]; simp only [level,if_neg p,mem_Icc]
       rw [n] at u
@@ -188,7 +191,7 @@ theorem exercise_9_3_10_corrected (k : Pieces γ a b) (m : MapsTo γ (Icc a b) p
     obtain ⟨t,ht,L⟩ := T
     have E : phase (γ t) (level i) := L ▸ (show phase (γ t) (W t) from intermediatePhase k m A t ht)
     refine ⟨t,⟨ht,cutDirection (m ht) E ?_ ?_⟩,L⟩ <;>
-      unfold level <;> split <;> simp [cos_add_nat_mul_two_pi,sin_add_nat_mul_two_pi]
+      unfold level <;> split <;> simp only [cos_neg,sin_neg,cos_add_nat_mul_two_pi,sin_add_nat_mul_two_pi,cos_pi,sin_pi] <;> norm_num
   choose t T L using visit
   have I : Function.Injective t := by
     intro i j eq

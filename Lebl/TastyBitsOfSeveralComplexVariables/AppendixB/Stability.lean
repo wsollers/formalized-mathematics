@@ -59,10 +59,11 @@ theorem theorem_B_26 (b : Admissible A U) (d : DifferentiableOn ℂ f U)
     have y := b.openSet.mem_nhds (b.trace hw)
     have H := ((d.differentiableAt y).hasDerivAt.div (e.differentiableAt y).hasDerivAt
       (m w hw)).clog (v w hw).2.2
-    convert H using 1
+    convert! H using 1
+    simp only [Pi.sub_apply,Pi.div_apply]
     field_simp [n w hw,m w hw] <;> ring)
-  rw [A.sub c u] at q
-  rw [sub_eq_zero.mp q,r] at l
+  erw [A.sub c u] at q
+  erw [sub_eq_zero.mp q,r] at l
   exact ⟨N,s,(Nat.cast_injective (R := ℂ) l) ▸ t⟩
 abbrev SymmetricRouche := @theorem_B_26
 
@@ -140,7 +141,7 @@ lemma circle_count_near {X : Type*} [TopologicalSpace X] {x : X} {r : ℝ}
     intro z hz
     have t : ContinuousAt (fun w : X × ℂ => F x w.2) (x,z) :=
       (h.continuousOn.continuousAt (o.mem_nhds (s (sphere_subset_closedBall hz)))).comp
-        (x,z) continuousAt_snd
+        (x := (x,z)) continuousAt_snd
     exact (t.sub (c z hz)).norm.eventually_lt t.norm (by simpa using norm_pos_iff.mpr (n z hz))
   refine ⟨N,?_⟩
   filter_upwards [near,d] with y hy dy
@@ -200,7 +201,7 @@ theorem p210_l08 (u : Chapter00.Domain U) {F : ℕ → ℂ → ℂ}
   obtain ⟨i,S,b,_,q⟩ := t.exists
   have v : S = ∅ := Finset.eq_empty_iff_forall_notMem.mpr fun z hz =>
     n i z (s (ball_subset_closedBall ((b z).mp hz).1)) ((b z).mp hz).2
-  simp [v,p.ne'] at q
+  simp [v,p.ne] at q
 abbrev ZeroFreeLimitAlternative := @p210_l08
 
 end Lebl.TastyBitsOfSeveralComplexVariables.AppendixB

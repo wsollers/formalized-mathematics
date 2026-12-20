@@ -36,17 +36,17 @@ private theorem wave_test (C : ContinuousOn w (Ici a)) (P : ∀ x ∈ Ici a, 0 <
     · exact le_rfl
     obtain ⟨r,_,hr,h⟩ := segmentIncrement ordConnected_Ici G hy hz e
     exact sub_nonpos.mp (h.symm ▸ mul_nonpos_of_nonpos_of_nonneg (k r (R hr)) (sub_nonneg.mpr e.le))
-  have H := local_cont ordConnected_Ici (continuous_sin.continuousOn.mul C)
+  have H : LocalOn (fun t => sin t * w t) (Ici a) := local_cont ordConnected_Ici (continuous_sin.continuousOn.mul C)
   have I := local_cont ordConnected_Ici C
   have V := exercise_3_4_17_b (infEnd (x n)) G (local_cont ordConnected_Ici (J.mono R)) (.inr M) t
   have F (y : ℝ) (hy : y ∈ Ici (x n)) : |area sin (x n) y| ≤ 2 := by
     rw [primitive hy continuous_sin.continuousOn (F := fun r => -cos r)
-      (fun r _ => by simpa using (hasDerivAt_cos r).neg)]
+      (fun r _ => by simpa using! (hasDerivAt_cos r).neg)]
     exact (abs_sub _ _).trans (by simp only [abs_neg]; linarith [abs_cos_le_one y,abs_cos_le_one (x n)])
   obtain ⟨_,_,_,L⟩ := theorem_3_4_10 (infEnd (x n)) continuous_sin.continuousOn G V F t
-  have s : x n ∈ Ici a := A le_rfl
-  rw [shift_tail H le_rfl s (Ici_mem_atTop a),shift_tail (local_abs H) le_rfl s (Ici_mem_atTop a),
-    shift_tail I le_rfl s (Ici_mem_atTop a)]
+  have s : x n ∈ Ici a := A (mem_Ici.mpr le_rfl)
+  rw [shift_tail H (mem_Ici.mpr le_rfl) s (Ici_mem_atTop a),shift_tail (local_abs H) (mem_Ici.mpr le_rfl) s (Ici_mem_atTop a),
+    shift_tail I (mem_Ici.mpr le_rfl) s (Ici_mem_atTop a)]
   refine ⟨⟨_,L⟩,?_,?_⟩
   · rintro ⟨v,hv⟩
     by_contra z
@@ -61,7 +61,7 @@ private theorem wave_test (C : ContinuousOn w (Ici a)) (P : ∀ x ∈ Ici a, 0 <
     (fun _ X _ Y e => I _ (A X) _ (A Y) e)
   filter_upwards [eventually_ge_atTop a] with y hy
   rw [abs_mul,abs_of_pos (P y hy)]
-  exact ⟨by positivity,mul_le_of_le_one_left (P y hy).le (abs_sin_le_one _)⟩
+  exact ⟨mul_nonneg (abs_nonneg _) (P y hy).le,mul_le_of_le_one_left (P y hy).le (abs_sin_le_one _)⟩
 
 private theorem wave_grows (C : ContinuousOn w (Ici a)) (N : 1 ≤ a)
     (P : ∀ x ∈ Ici a, 0 < w x) (D : DecreasingTail (fun x => (w x)⁻¹)) :
@@ -79,7 +79,7 @@ private theorem wave_grows (C : ContinuousOn w (Ici a)) (N : 1 ≤ a)
     obtain ⟨r,_,hr,h⟩ := segmentIncrement ordConnected_Ici G hy hz e
     exact sub_nonpos.mp (h.symm ▸ mul_nonpos_of_nonpos_of_nonneg (k r (R hr)) (sub_nonneg.mpr e.le))
   have H := continuous_sin.continuousOn.mul C
-  have v := (shift_tail (local_cont ordConnected_Ici H) le_rfl (le_max_left a b)
+  have v := (shift_tail (local_cont ordConnected_Ici H) (mem_Ici.mpr le_rfl) (mem_Ici.mpr (le_max_left a b))
     (Ici_mem_atTop a)).mp ⟨L,T⟩
   obtain ⟨_,W⟩ := bounded_primitive (infEnd c) (local_cont ordConnected_Ici (H.mono A)) v
   obtain ⟨_,_,_,Y⟩ := theorem_3_4_10 (infEnd c) (H.mono A) G
@@ -96,7 +96,8 @@ private theorem smaller (l : 0 < p ∨ p = 0 ∧ q < 0) : DecreasingTail (weight
     · exact ⟨(isLittleO_log_rpow_rpow_atTop q h).tendsto_div_nhds_zero,
         (tendsto_log_atTop.const_mul_atTop h).eventually (eventually_ge_atTop q)⟩
     refine ⟨?_,Eventually.of_forall fun x => by rw [zero_mul]; exact h.le⟩
-    simpa [weight,Function.comp_def] using
+    unfold weight
+    simpa [Function.comp_def] using
       (tendsto_rpow_neg_atTop (neg_pos.mpr h)).comp tendsto_log_atTop
   obtain ⟨b,H⟩ := mem_atTop_sets.mp ((eventually_gt_atTop (1:ℝ)).and h.2)
   let d := fun x => weight p q x*(q-p*log x)/(x*log x)
@@ -107,12 +108,12 @@ private theorem smaller (l : 0 < p ∨ p = 0 ∧ q < 0) : DecreasingTail (weight
     have w := rpow_pos_of_pos e p
     have Z := (((hasDerivAt_log e.ne').rpow_const (p := q) (.inl v.ne')).div
       (hasDerivAt_rpow_const (p := p) (.inl e.ne')) w.ne')
-    convert Z.hasDerivWithinAt using 1
+    convert! Z.hasDerivWithinAt using 1
     unfold d weight
-    rw [rpow_sub_one v.ne',rpow_sub_one e.ne']; field_simp; ring
+    rw [rpow_sub_one v.ne',rpow_sub_one e.ne']; field_simp <;> ring
   · have e := zero_lt_one.trans (H x hx).1
     have v := log_pos (H x hx).1
-    unfold d weight; fun_prop (disch := positivity)
+    unfold d weight; fun_prop (disch := first | left; positivity | positivity)
   obtain ⟨u,v⟩ := H x hx
   exact div_nonpos_of_nonpos_of_nonneg
     (mul_nonpos_of_nonneg_of_nonpos (weight_pos _ _ u).le (sub_nonpos.mpr v))
@@ -131,6 +132,8 @@ private theorem log_wave (p q : ℝ) (n : q ≠ 0) :
   · obtain ⟨K,R⟩ := wave_test C P (smaller h)
     simp only [Absolute,definition_3_4_8,Conditional,p172_l20,H,h,K,R,weight_tail one_lt_two,
       true_and,and_self]
+    unfold f at *
+    simp only [K,R,weight_tail one_lt_two,true_and]
   have z : 0 < -p ∨ -p = 0 ∧ -q < 0 := by
     rcases (le_of_not_gt (fun w => h (.inl w))).eq_or_lt with u|u
     · exact .inr ⟨by linarith,neg_neg_of_pos (lt_of_le_of_ne
@@ -139,7 +142,7 @@ private theorem log_wave (p q : ℝ) (n : q ≠ 0) :
   have W : DecreasingTail (fun x => (weight p q x)⁻¹) := by
     apply decreasing_congr (smaller z)
     filter_upwards [eventually_gt_atTop (1:ℝ)] with x hx
-    simp [weight,rpow_neg (log_pos hx).le,rpow_neg (zero_lt_one.trans hx).le,div_eq_mul_inv]
+    simp [weight,rpow_neg (log_pos hx).le,rpow_neg (zero_lt_one.trans hx).le,div_eq_mul_inv,mul_comm]
   have R := wave_grows C one_le_two P W
   have A : ¬ Absolute f 2 (Ici 2) atTop := fun w => R (theorem_3_4_9 (infEnd 2) w)
   have L : ¬ (1 < p ∨ p = 1 ∧ q < -1) := by
@@ -154,11 +157,12 @@ theorem exercise_3_4_18_b (p : ℝ) :
   have C := (weight_cont 1 (-p)).mono (Ici_subset_Ioi.mpr one_lt_two)
   have P (x : ℝ) (hx : x ∈ Ici (2:ℝ)) := weight_pos 1 (-p) (one_lt_two.trans_le hx)
   have H : LocalOn f (Ici 2) := local_cont ordConnected_Ici (by
-    intro x hx; have e := one_lt_two.trans_le hx; have v := log_pos e
-    have u := zero_lt_one.trans e; unfold f; fun_prop (disch := positivity))
+    intro x hx; have e := one_lt_two.trans_le (mem_Ici.mp hx); have v := log_pos e
+    have u := zero_lt_one.trans e; unfold f
+    exact continuous_sin.continuousWithinAt.div (continuousWithinAt_id.mul ((continuousAt_log u.ne').continuousWithinAt.rpow_const (.inl v.ne'))) (mul_ne_zero u.ne' (rpow_pos_of_pos v p).ne'))
   have E : EqOn f (fun x => sin x*weight 1 (-p) x) (Ici 2) := by
     intro x hx
-    simp [f,weight,rpow_neg (log_pos (one_lt_two.trans_le hx)).le,div_eq_mul_inv]; ring
+    simp [f,weight,rpow_neg (log_pos (one_lt_two.trans_le hx)).le,div_eq_mul_inv] <;> ring
   obtain ⟨K,R⟩ := wave_test C P (smaller (.inl zero_lt_one))
   have W := (tail_congr H E).mpr K
   have B : Conv (fun t => |f t|) 2 atTop ↔ 1 < p := by
@@ -172,10 +176,11 @@ theorem exercise_3_4_18_c (p : ℝ) :
     (Absolute f 2 (Ici 2) atTop ↔ 1 < p) ∧
     (Conditional f 2 (Ici 2) atTop ↔ 0 ≤ p ∧ p ≤ 1) := by
   have E : (fun x => sin x/(x^p*log x)) = (fun x => sin x*weight p (-1) x) := by
-    ext; simp [weight,div_eq_mul_inv]; ring
+    ext; simp [weight,rpow_neg_one,div_eq_mul_inv] <;> ring
   rw [E]
   simpa [show (0 < p ∨ p = 0) = (0 ≤ p) by
-    apply propext; rw [@eq_comm ℝ p 0]; exact lt_or_eq_iff_le]
+    apply propext; constructor; · rintro (l|l) <;> linarith
+    intro l; exact l.lt_or_eq.imp_right Eq.symm]
     using log_wave p (-1) (by norm_num)
 abbrev BorderlineLogDecayAtPowerZero := exercise_3_4_18_c -- 178:35-39
 
@@ -186,10 +191,11 @@ private theorem quadratic_decay (h : 0 < p) :
     intro b
     filter_upwards [eventually_ge_atTop b] with x hx; nlinarith [sq_nonneg (x-1)]
   refine ⟨(tendsto_rpow_neg_atTop h).comp T,1,
-    fun x => (2*x)*(-p)*(1+x^2)^(-p-1),fun x _ => ?_,by fun_prop (disch := positivity),
+    fun x => (2*x)*(-p)*(1+x^2)^(-p-1),fun x _ => ?_,
+    (Continuous.mul (by fun_prop) ((continuous_const.add (continuous_id'.pow 2)).rpow_const fun x => .inl (by dsimp; positivity))).continuousOn,
     fun x hx => ?_⟩
   · simpa using ((((hasDerivAt_id' x).pow 2).const_add 1).rpow_const
-      (p := -p) (.inl (by positivity))).hasDerivWithinAt (s := Ici 1)
+      (p := -p) (.inl (by dsimp; positivity))).hasDerivWithinAt (s := Ici 1)
   exact mul_nonpos_of_nonpos_of_nonneg
     (mul_nonpos_of_nonneg_of_nonpos (mul_nonneg zero_le_two (zero_le_one.trans hx))
       (neg_nonpos.mpr h.le)) (by positivity)
@@ -200,14 +206,14 @@ theorem exercise_3_4_18_f (p : ℝ) :
     (T (fun x => |f x|) ↔ 1/2 < p) ∧ (T f ∧ ¬ T (fun x => |f x|) ↔ 0 < p ∧ p ≤ 1/2) := by
   intro f T
   let w := fun x : ℝ => (1+x^2)^(-p)
-  have C : Continuous w := by unfold w; fun_prop (disch := positivity)
+  have C : Continuous w := (continuous_const.add (continuous_id'.pow 2)).rpow_const fun x => .inl (by dsimp; positivity)
   have P (x : ℝ) (_ : x ∈ Ici (1:ℝ)) : 0 < w x := rpow_pos_of_pos (by positivity) _
   have e : f = fun x => sin x*w x :=
     funext fun x => by rw [show w x = ((1+x^2)^p)⁻¹ from rpow_neg (by positivity) _]; rfl
   have F : Continuous f := by rw [e]; exact continuous_sin.mul C
   have H := local_cont ordConnected_Ici (F.continuousOn (s := Ici 1))
-  have R : (fun x => f (-x)) = (fun x => -f x) := by ext; simp [f]
-  have S : (fun x => |f (-x)|) = (fun x => |f x|) := by ext; simp [f]
+  have R : (fun x => f (-x)) = (fun x => -f x) := by ext; simp [f,neg_div]
+  have S : (fun x => |f (-x)|) = (fun x => |f x|) := by ext; simp [f,neg_div]
   have L : T f ↔ Conv f 1 atTop := by
     have J := scale_iff H (neg_ne_zero.mpr one_ne_zero)
     simp only [neg_one_mul] at J
@@ -224,10 +230,10 @@ theorem exercise_3_4_18_f (p : ℝ) :
       norm_num at Y
       apply Y.congr'
       filter_upwards [eventually_gt_atTop (0:ℝ)] with x hx
-      rw [show (x⁻¹)^2+1 = (1+x^2)/x^2 by field_simp; ring,div_rpow (by positivity)
-        (by positivity),kernel,rpow_mul hx.le,rpow_two,rpow_neg (sq_nonneg x)]
+      rw [show (x^2)⁻¹+1 = (1+x^2)/x^2 by field_simp <;> ring,div_rpow (by positivity)
+        (by positivity),kernel,rpow_mul hx.le,rpow_two,rpow_neg (sq_nonneg x),one_div]
     have v : 1 < 2*p ↔ 1/2 < p := by constructor <;> intro <;> linarith
-    simp [J,W,K,h,v]
+    simp only [J,W,K,h,v,true_and,not_lt]
   · have n : ¬ Conv (fun x => |sin x|) 1 atTop :=
       fun k => sine_diverges (theorem_3_4_9 (infEnd 1)
         ⟨local_cont ordConnected_Ici continuous_sin.continuousOn,k⟩)
@@ -239,7 +245,7 @@ theorem exercise_3_4_18_f (p : ℝ) :
   have k : ¬ Conv (fun x => |sin x*w x|) 1 atTop := fun t =>
     n (theorem_3_4_9 (infEnd 1)
       ⟨local_cont ordConnected_Ici (continuous_sin.mul C).continuousOn,t⟩)
-  simp [k,n,h.not_gt,show ¬ 1/2 < p by linarith]
+  simp only [k,n,h.not_gt,show ¬ 1/2 < p by linarith,false_and,iff_self,and_self]
 abbrev OddSineHasTwoIndependentQuadraticTails := exercise_3_4_18_f -- 178:51-55
 
 end Trench.IntroductionToRealAnalysis.Chapter03

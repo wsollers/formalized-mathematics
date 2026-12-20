@@ -19,7 +19,7 @@ theorem example_5_2_7 : Tendsto (fun x : E 3 => cos ((x 0^2+2*x 1^2+x 2^2)⁻¹)
     (cobounded _) (𝓝 1) := by
   have h : Tendsto (fun x : E 3 => x 0^2+2*x 1^2+x 2^2) (cobounded _) atTop :=
     tendsto_atTop_mono (fun x => by rw [sq3]; nlinarith [sq_nonneg (x 1)]) escape
-  simpa using h.inv_tendsto_atTop.cos
+  simpa [Function.comp_def,Pi.inv_def] using (Real.continuous_cos.tendsto 0).comp h.inv_tendsto_atTop
 
 theorem example_5_2_8 (a : ℝ) (p : 0 < a) (q : a < 1) :
     definition_5_2_5 {x : E 2 | 0 < x 1 ∧ x 1 ≤ a*x 0} (fun x => (x 0-x 1)⁻¹) 0 := by
@@ -94,7 +94,7 @@ theorem exercise_5_2_5_c : ¬∃ L, Tendsto stripe (cobounded _) (𝓝 L) := by
     tendsto_exp_atBot.comp (tendsto_pow_atTop (by decide : 2 ≠ 0) (α := ℝ)).neg_atTop
 
 theorem exercise_5_2_5_d : Tendsto gaussian (cobounded _) (𝓝 0) :=
-  tendsto_exp_atBot.comp escape.neg_atTop
+  tendsto_exp_atBot.comp (tendsto_neg_atTop_atBot.comp (escape (n := 2)))
 
 theorem exercise_5_2_5_e : ¬∃ L, Tendsto saddleSinc (cobounded _) (𝓝 L) := by
   apply traces _ (by intro t; simp [saddleSinc])
@@ -116,13 +116,12 @@ theorem exercise_5_2_10_a : ContinuousOn logRatio {0}ᶜ ∧
       (p x hx).ne').div (continuous_norm.continuousAt.pow 2)
       (pow_ne_zero _ (norm_ne_zero_iff.mpr hx))).continuousWithinAt
   · have h : Tendsto ell (𝓝[≠] 0) (𝓝[>] 0) := posTrace
-      (by simpa [ell] using ((show Continuous ell by unfold ell; fun_prop).tendsto 0).mono_left
-        (nhdsWithin_le_nhds (s := {(0:E 3)}ᶜ))) (self_mem_nhdsWithin.mono fun _ hx => p _ hx)
+      (by simpa [ell] using ((show Continuous ell by unfold ell; fun_prop).tendsto 0).mono_left (nhdsWithin_le_nhds (s := {(0:E 3)}ᶜ))) ((eventually_mem_set.mpr self_mem_nhdsWithin).mono fun _ hx => p _ hx)
     have a : Tendsto (fun x : E 3 => ‖x‖^2) (𝓝[≠] 0) (𝓝[>] 0) :=
-      posTrace (by simpa using ((continuous_norm.pow 2).tendsto (0:E 3)).mono_left
-        (nhdsWithin_le_nhds (s := {(0:E 3)}ᶜ)))
-        (self_mem_nhdsWithin.mono fun _ hx => sq_pos_of_ne_zero (norm_ne_zero_iff.mpr hx))
-    simpa [logRatio,Function.comp_def,div_eq_mul_inv] using
+      posTrace (by simpa [Pi.pow_def] using! ((continuous_norm.pow 2).tendsto (0:E 3)).mono_left (nhdsWithin_le_nhds (s := {(0:E 3)}ᶜ)))
+        ((eventually_mem_set.mpr self_mem_nhdsWithin).mono fun _ hx => sq_pos_of_ne_zero (norm_ne_zero_iff.mpr hx))
+    unfold logRatio
+    simpa [Function.comp_def,div_eq_mul_inv] using
       (tendsto_log_nhdsGT_zero.comp h).atBot_mul_atTop₀ (tendsto_inv_nhdsGT_zero.comp a)
 
 theorem exercise_5_2_10_b : Continuous wave := by
@@ -162,7 +161,7 @@ theorem exercise_5_2_8 :
   constructor
   · intro a
     have t : Tendsto (fun x : ℝ => x^2) (cobounded _) atTop := by
-      simpa [Real.norm_eq_abs] using
+      simpa [Real.norm_eq_abs,Function.comp_def] using
         (tendsto_pow_atTop (by decide : 2 ≠ 0)).comp
           (tendsto_norm_cobounded_atTop (E := ℝ))
     by_cases h : a = 0

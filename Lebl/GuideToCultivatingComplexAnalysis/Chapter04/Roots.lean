@@ -31,7 +31,7 @@ lemma vanishingTurns (o : IsOpen U) (h : HasRoots U k) (l : 1 < k)
     (show (1:ℝ) < k by exact_mod_cast l)
   have d (z) (hz : z ∈ U) : z-p ≠ 0 := sub_ne_zero.mpr (ne_of_mem_of_not_mem hz m)
   obtain ⟨g,u,v⟩ := iteratedRoot h n (fun z => z-p)
-    (fun z _ => differentiableAt_id'.sub_const p) d
+    (fun z _ => differentiableAt_id.sub_const p) d
   have q : k^n ≠ 0 := pow_ne_zero _ (by omega)
   have r (t) (ht : t ∈ Icc T.start T.stop) : g (T.curve t) ≠ 0 :=
     fun j => d _ (T.inside ht) (by rw [← v _ (T.inside ht),j,zero_pow q])
@@ -54,7 +54,7 @@ lemma vanishingTurns (o : IsOpen U) (h : HasRoots U k) (l : 1 < k)
     Complex.norm_natCast,Complex.norm_intCast,Nat.cast_pow] at b
   have J : j = 0 := by
     by_contra hj
-    have w : (1:ℝ) ≤ |(j:ℝ)| := by exact_mod_cast (show (1:ℤ) ≤ |j| by omega)
+    have w : (1:ℝ) ≤ |(j:ℝ)| := by exact_mod_cast (show (1:ℤ) ≤ |j| by have := abs_pos.mpr hj; omega)
     exact (not_lt_of_ge (le_mul_of_one_le_right (by positivity) w)) b
   simp [B,J]
 

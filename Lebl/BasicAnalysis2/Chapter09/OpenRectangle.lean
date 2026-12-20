@@ -21,7 +21,7 @@ private theorem openSlice (p : a < b) (h : ContinuousOn (Function.uncurry f) (Io
   have j : ContinuousOn (fun x => f x y) (Ioo a b) :=
     h.comp (f := fun x => (x,y)) (by fun_prop) fun _ hx => ⟨hx,hy⟩
   have k : IntegrableOn (fun x => f x y) (Ioo a b) :=
-    IntegrableOn.of_bound (by finiteness) (j.aestronglyMeasurable measurableSet_Ioo) M
+    IntegrableOn.of_bound measure_Ioo_lt_top (j.aestronglyMeasurable measurableSet_Ioo) M
       ((ae_restrict_mem measurableSet_Ioo).mono fun x hx => by simpa using w x hx y hy)
   have e : (fun x => trim a b f x y) =ᵐ[volume.restrict (Ioo a b)] (fun x => f x y) :=
     (ae_restrict_mem measurableSet_Ioo).mono fun x hx => if_pos hx
@@ -49,7 +49,7 @@ theorem exercise_9_1_8 (p : a < b)
     (eventually_of_mem r fun z hz => (F.2 z hz).2.1.aestronglyMeasurable)
     (F.2 y hy).2.1 (G.2 y hy).2.1.aestronglyMeasurable
     ((ae_restrict_mem measurableSet_Ioo).mono fun x hx z hz => by simpa using (w x hx z hz).2)
-    (integrableOn_const (by finiteness))
+    (integrableOn_const (measure_Ioo_lt_top.ne))
     ((ae_restrict_mem measurableSet_Ioo).mono fun x hx => u x hx)
   rw [(G.2 y hy).2.2]
   exact v.2.congr_of_eventuallyEq (eventually_of_mem r fun z hz => (F.2 z hz).2.2)
@@ -76,7 +76,7 @@ theorem exercise_9_1_9 {r : ℝ → ℝ} (hr : ContDiff ℝ 1 r)
   have cf (x) : Continuous (f x) := h.comp (continuous_const.prodMk continuous_id)
   have b (x y) : HasDerivAt (F x) (f x y) y := (primitiveD (cf x) 0 y).const_add _
   have a (x y) : HasDerivAt (fun z => F z y) (deriv r x+area (g x) 0 y) x := by
-    apply ((hr.differentiable le_rfl x).hasDerivAt).add
+    apply ((hr.differentiable one_ne_zero x).hasDerivAt).fun_add
     have d (a b : ℝ) (p : a ≤ b) :
         HasDerivAt (fun z => area (f z) a b) (area (g x) a b) x :=
       globalRule (f := fun t z => f z t) (g := fun t z => g z t) p
@@ -85,8 +85,7 @@ theorem exercise_9_1_9 {r : ℝ → ℝ} (hr : ContDiff ℝ 1 r)
     · exact d _ _ p
     rw [(p188_l49 (g x) 0 y).1]
     exact (d _ _ p).neg.congr_of_eventuallyEq (Eventually.of_forall fun z => (p188_l49 (f z) 0 y).1)
-  refine ⟨?_,b,fun x => by linarith [(p188_l49 (f x) 0 0).1,
-    show F x 0 = r x+area (f x) 0 0 from rfl],?_⟩
+  refine ⟨?_,b,fun x => by unfold F; linarith [(p188_l49 (f x) 0 0).1],?_⟩
   · rw [← contDiffOn_univ,Chapter08.scalarCriterion isOpen_univ]
     let A := fun z : Chapter08.E 2 => deriv r (z 0)+area (g (z 0)) 0 (z 1)
     let B := fun z : Chapter08.E 2 => f (z 0) (z 1)

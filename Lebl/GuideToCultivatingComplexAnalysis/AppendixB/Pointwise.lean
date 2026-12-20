@@ -68,7 +68,7 @@ theorem remark_B_1_6 [Uncountable X] {P : (X → ℝ) → Prop}
   refine ⟨u,fun n => ⟨inc _ ⟨1,fun x _ => by unfold u; split <;> norm_num⟩,
     (a n).val,(a n).property,by simp [u]⟩,fun x _ => ?_⟩
   have z : Tendsto (fun n => (a n).val) atTop cofinite := by
-    simpa [Nat.cofinite_eq_atTop] using
+    simpa [Nat.cofinite_eq_atTop] using!
       (Subtype.val_injective.comp a.injective).tendsto_cofinite
   refine tendsto_const_nhds.congr' ?_
   filter_upwards [z.eventually (show ∀ᶠ y in cofinite, y ≠ x from

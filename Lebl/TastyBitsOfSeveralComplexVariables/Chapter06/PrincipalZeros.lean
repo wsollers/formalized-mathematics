@@ -31,7 +31,7 @@ private lemma power_remainder_zero {P R : ℂ[X]} {f q : ℂ → ℂ} {r : ℝ}
       have v : 1 ≤ analyticOrderAt f w := Order.one_le_iff_ne_zero.mpr
         ((df.analyticAt a).analyticOrderAt_ne_zero.mpr (van w m))
       rw [p171_l30 P h.ne_zero,analyticOrderAt_pow (df.analyticAt a),nsmul_eq_mul]
-      exact (Nat.cast_le.mpr b).trans (le_mul_of_one_le_right (zero_le _) v)
+      exact (Nat.cast_le.mpr b).trans (le_mul_of_one_le_right zero_le v)
     · rw [analyticOrderAt_mul (dq.analyticAt a) (P.differentiable.analyticAt w)]
       exact le_add_self
   have ge : P.degree ≤ R.degree := by
@@ -58,8 +58,9 @@ private lemma vertical_power {F G : Space n × ℂ → ℂ}
     j (show (x,w) ∈ ball (0:Space n × ℂ) ρ by rw [mem_ball,Prod.dist_eq]; exact max_lt l i)
   refine ⟨fun x => q x / u x,?_,?_⟩
   · filter_upwards [b,o.1.mem_nhds m] with x i l
-    exact (dq.differentiableAt (o.1.mem_nhds l)).div
-      (du.differentiableAt (op.mem_nhds i)) (e _ i).1
+    simp only [div_eq_mul_inv]
+    exact (dq.differentiableAt (o.1.mem_nhds l)).mul
+      ((du.differentiableAt (op.mem_nhds i)).inv (e _ i).1)
   have zr : ∀ᶠ x in 𝓝 (0:Space n), R x = 0 := by
     filter_upwards [ball_mem_nhds (0:Space n) y,ball_mem_nhds (0:Space n) sp,
       p170_l18 h y] with x l i roots
@@ -87,7 +88,8 @@ private lemma power_germ {p : Space n} {f g : Space n → ℂ}
   by_cases z : f p = 0
   case neg =>
     have l := df.self_of_nhds.continuousAt.eventually_ne z
-    exact ⟨1,fun x => g x / f x,((dg.and df).and l).mono fun _ i => i.1.1.div i.1.2 i.2,
+    exact ⟨1,fun x => g x / f x,((dg.and df).and l).mono fun _ i => by
+      simp only [div_eq_mul_inv]; exact i.1.1.mul (i.1.2.inv i.2),
       l.mono fun _ i => by rw [pow_one,mul_div_cancel₀ _ i]⟩
   by_cases u : f =ᶠ[𝓝 p] 0
   · exact ⟨1,fun _ => 0,Eventually.of_forall fun _ => differentiableAt_const _,
@@ -96,7 +98,7 @@ private lemma power_germ {p : Space n} {f g : Space n → ℂ}
   | zero => exact False.elim (u (Eventually.of_forall fun x =>
       (congrArg f (Subsingleton.elim x p)).trans z))
   | succ n =>
-    let L : Space n × ℂ ≃L[ℂ] Space (n+1) :=
+    let L : (Space n × ℂ) ≃L[ℂ] Space (n+1) :=
       (LinearEquiv.ofFinrankEq _ _ (by simp [Space,p013_l04,Module.finrank_prod])).toContinuousLinearEquiv
     let T (x : Space n × ℂ) := p + L x
     have dt : Differentiable ℂ T := by unfold T; fun_prop

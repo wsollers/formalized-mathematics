@@ -42,7 +42,7 @@ theorem p196_l37 (h : Decays c α) : Decays (velocity c) (α-1) := by
   have a : 0 < |(n:ℝ)| := abs_pos.mpr (by exact_mod_cast hn)
   rw [velocity,norm_mul,norm_mul,Complex.norm_I,one_mul,Complex.norm_intCast,
     Real.rpow_sub a,Real.rpow_one,div_div_eq_mul_div]
-  convert mul_le_mul_of_nonneg_left (b n hn) a.le using 1; ring
+  convert! mul_le_mul_of_nonneg_left (b n hn) a.le using 1; ring
 abbrev DifferentiatedDecay := @p196_l37 -- 196:32-41 One derivative costs one power of frequency.
 theorem derivativeSynth (a : 2 < α) (h : Decays c α) (x : ℝ) :
     HasDerivAt (synth c) (synth (velocity c) x) x := by
@@ -51,7 +51,7 @@ theorem derivativeSynth (a : 2 < α) (h : Decays c α) (x : ℝ) :
     (fun n y => (modeSize _ _ _).le)
     (Summable.of_norm_bounded (decaySum (by linarith : 1 < α) h)
       fun n => (modeSize c n 0).le) x
-  convert (p192_l36 n y).1.const_mul (c n) using 1
+  convert! (p192_l36 n y).1.const_mul (c n) using 1
   unfold FormalFourierTerm p193_l77 velocity; ring
 theorem proposition_11_8_5 (a : 2 < α) (h : Decays c α) :
     ContDiff ℝ 1 (synth c) ∧ deriv (synth c) = synth (velocity c) := by
@@ -65,7 +65,7 @@ theorem p196_l47 (k : ℕ) (a : (k:ℝ)+1 < α) (h : Decays c α) : ContDiff ℝ
   | succ k ih =>
     push_cast at a ⊢
     have d := proposition_11_8_5 (by linarith [Nat.cast_nonneg (α := ℝ) k] : 2 < α) h
-    refine contDiff_succ_iff_deriv.mpr ⟨d.1.differentiable le_rfl,by simp,?_⟩
+    refine contDiff_succ_iff_deriv.mpr ⟨d.1.differentiable one_ne_zero,by simp,?_⟩
     rw [d.2]; exact ih (by linarith : (k:ℝ)+1 < α-1) (p196_l37 h)
 abbrev IteratedFourierRegularity := @p196_l47 -- 196:47-53 Decay exponent above k plus one guarantees k continuous derivatives.
 
@@ -89,7 +89,7 @@ def response (a : ℕ → ℝ) (n : ℕ) := a n/(2-(n+1:ℝ)^2)
 variable {a : ℕ → ℝ} {M : ℝ}
 private theorem forcingSum (p : 1 < α) (h : ∀ n, |a n| ≤ M/(n+1:ℝ)^α) : Summable a := by
   have s := ((summable_nat_add_iff 1).mpr (Real.summable_one_div_nat_rpow.mpr p)).mul_left M
-  exact Summable.of_norm_bounded s fun n => by simpa [mul_one_div] using h n
+  exact Summable.of_norm_bounded s fun n => by simpa [div_eq_mul_inv] using h n
 private theorem waveBound (a : ℕ → ℝ) (n : ℕ) (x : ℝ) :
     ‖a n*Real.sin ((n+1:ℝ)*x)‖ ≤ ‖a n‖ := by
   rw [norm_mul]; exact mul_le_of_le_one_right (norm_nonneg _) (Real.abs_sin_le_one _)
@@ -114,9 +114,9 @@ theorem exercise_11_8_7_c (p : 1 < α) (h : ∀ n, |a n| ≤ M/(n+1:ℝ)^α) :
   let v (n : ℕ) (x : ℝ) := b n*w n*Real.cos (w n*x)
   let r (n : ℕ) (x : ℝ) := -(b n*w n^2)*Real.sin (w n*x)
   have t := forcingSum p h
-  have k (n) : |b n|*w n^2 ≤ 2*|a n| := by
+  have k (n) : |b n| * w n^2 ≤ 2*|a n| := by
     rw [← exercise_11_8_7_b a n,abs_mul]
-    change |b n|*w n^2 ≤ 2*(|2-w n^2|*|b n|)
+    change |b n| * w n^2 ≤ 2*(|2-w n^2| * |b n|)
     have e : w n^2 ≤ 2*|2-w n^2| := by
       rcases n with _|n
       · norm_num [w]
@@ -132,22 +132,22 @@ theorem exercise_11_8_7_c (p : 1 < α) (h : ∀ n, |a n| ≤ M/(n+1:ℝ)^α) :
     exact (mul_le_of_le_one_right (by positivity) (Real.abs_cos_le_one _)).trans
       ((mul_le_mul_of_nonneg_left (by nlinarith [wp n] : w n ≤ w n^2) (abs_nonneg _)).trans (k n))
   have rm (n x) : ‖r n x‖ ≤ 2*|a n| := by
-    simp only [r,Real.norm_eq_abs,abs_mul,abs_neg,abs_of_nonneg (sq_nonneg _)]
+    simp only [r,Real.norm_eq_abs,abs_mul,abs_neg,abs_of_nonneg (sq_nonneg (w n))]
     exact (mul_le_of_le_one_right (by positivity) (Real.abs_sin_le_one _)).trans (k n)
   have us (x) : Summable (fun n => u n x) :=
     Summable.of_norm_bounded sm fun n => (waveBound b n x).trans (bm n)
   have d (x) : HasDerivAt (forcing b) (∑' n, v n x) x := by
     refine hasDerivAt_tsum (g := u) sm (fun n y => ?_) vm (us 0) x
-    convert (((hasDerivAt_id' y).const_mul (w n)).sin.const_mul (b n)) using 1
+    convert! (((hasDerivAt_id' y).const_mul (w n)).sin.const_mul (b n)) using 1
     unfold v; ring
   have j (x) : HasDerivAt (fun y => ∑' n, v n y) (∑' n, r n x) x := by
     refine hasDerivAt_tsum (g := v) sm (fun n y => ?_) rm
       (Summable.of_norm_bounded sm (fun n => vm n 0)) x
-    convert (((hasDerivAt_id' y).const_mul (w n)).cos.const_mul (b n*w n)) using 1
+    convert! (((hasDerivAt_id' y).const_mul (w n)).cos.const_mul (b n*w n)) using 1
     unfold r; ring
   have e := funext fun x => (d x).deriv
   constructor
-  · refine contDiff_succ_iff_deriv.mpr ⟨fun x => (d x).differentiableAt,by simp,?_⟩
+  · refine (contDiff_succ_iff_deriv (n := 1)).mpr ⟨fun x => (d x).differentiableAt,by simp,?_⟩
     rw [e,contDiff_one_iff_deriv]
     refine ⟨fun x => (j x).differentiableAt,?_⟩
     rw [funext fun x => (j x).deriv]
@@ -175,8 +175,8 @@ theorem exercise_11_8_9 (b : ℕ → ℂ) (h : Summable (fun n => ‖b n‖)) :
   refine ⟨fun z => ∑' n, F n z,(tendstoUniformlyOn_tsum_nat h k).continuousOn
     (Eventually.of_forall fun _ => by unfold F; fun_prop).frequently,?_,fun x => ?_⟩
   · exact (proposition_11_3_4 (c := b) zero_lt_one (fun z hz => by
-      simpa [F] using (s z (ball_subset_closedBall hz)).tendsto_sum_nat)).1
-  convert s (phase x) (by simp [mem_closedBall,phaseNorm]) using 1
+      simpa [F,OrderedSum,p141_l47] using! (s z (ball_subset_closedBall hz)).tendsto_sum_nat)).1
+  convert! s (phase x) (by simp [mem_closedBall,phaseNorm]) using 1
   funext n; simp [F,phase,← Complex.exp_nat_mul,mul_assoc]
 abbrev NonnegativeSpectrumDisk := exercise_11_8_9 -- 206:72-77 A summable one-sided spectrum extends continuously over the closed disk and analytically inside.
 abbrev p206_l77 := p167_l50

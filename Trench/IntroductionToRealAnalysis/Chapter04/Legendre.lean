@@ -61,7 +61,7 @@ lemma generatorODE {t : ℝ} (p : |t| < 1) (x : ℝ) :
   have k := (((hasDerivAt_const x (1:ℝ)).sub ((hasDerivAt_id' x).const_mul (2*t))).add
     ((hasDerivAt_id' x).pow 2)).rpow_const (p := -(1/2:ℝ)) (.inl z.ne')
   unfold generator
-  rw [k.deriv,rpow_sub_one z.ne']
+  erw [k.deriv,rpow_sub_one z.ne']
   field_simp; ring
 
 -- @288:69-289:8 LegendreRecurrenceViaDifferentiation

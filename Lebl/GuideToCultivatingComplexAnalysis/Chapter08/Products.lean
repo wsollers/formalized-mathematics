@@ -169,7 +169,7 @@ theorem proposition_8_1_3 (h : AbsoluteProduct a) :
 abbrev PrincipalLogProduct := @proposition_8_1_3
 
 theorem p197_l84 (h : AbsoluteProduct a) : NonzeroTailConvention (fun n => 1+a n) := by
-  obtain ⟨k,b⟩ := eventually_atTop.mp ((p196_l88 h).1.re.eventually
+  obtain ⟨k,b⟩ := eventually_atTop.mp (((continuous_re.tendsto _).comp (p196_l88 h).1).eventually
     (lt_mem_nhds (show -1 < (0:ℂ).re by simp)))
   have s : AbsoluteProduct (fun i => a (i+k)) :=
     proposition_8_1_2.mpr ((summable_nat_add_iff k).mpr (proposition_8_1_2.mp h))

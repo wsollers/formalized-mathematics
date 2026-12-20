@@ -53,9 +53,12 @@ theorem p078_l24 (h : bounded x) :
   have t := tendsto_atTop_ciSup m ⟨u 0,by
     rintro _ ⟨i,rfl⟩; exact ((k i).1.trans (k i).2).trans (n (Nat.zero_le i))⟩
   have v : Lim (fun i => u i-l i) 0 := by
-    simp_rw [d, div_eq_mul_inv,← inv_pow]
-    simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0:ℝ) ≤ 2⁻¹)
+    have t := (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0:ℝ) ≤ 2⁻¹)
       (by norm_num)).const_mul (u 0-l 0)
+    rw [mul_zero] at t
+    exact t.congr' (Eventually.of_forall fun i => by
+      dsimp only
+      rw [d i, div_eq_mul_inv, inv_pow])
   have w : Lim u (⨆ i, l i) := by simpa using v.add t
   exact ⟨l,u,φ,_,m,n,j,fun i => ⟨k i,d i⟩,t,w,lemma_2_2_1 t w
     (fun i => (k i).1) (fun i => (k i).2)⟩
@@ -80,7 +83,7 @@ theorem p081_l106 : (AccPt a (𝓟 (range reciprocal)) ↔ a = 0) ∧ 0 ∉ rang
     by_contra e
     obtain ⟨U,V,hu,hv,ha,hz,d⟩ := t2_separation e
     obtain ⟨M,hM⟩ := eventually_atTop.mp (example_2_1_4.eventually_mem (hv.mem_nhds hz))
-    have c := (((finite_Iio M).image reciprocal).diff {a}).isClosed
+    have c := (((finite_Iio M).image reciprocal).sdiff (t := {a})).isClosed
     obtain ⟨y,⟨⟨yu,yn⟩,i,rfl⟩,ne⟩ := accPt_iff_nhds.mp h _
       (inter_mem (hu.mem_nhds ha) (c.isOpen_compl.mem_nhds (by simp)))
     rcases lt_or_ge i M with k|k

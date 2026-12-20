@@ -19,9 +19,11 @@ def rates (F : E n × E m → E m) (x : E n) (u : E m) (A : Mat m n) (B : Mat m 
 lemma blocks (r : rates F x u A B) : DX F (x,u) = A ∧ DU F (x,u) = B := by
   constructor
   · ext i j
+    change lineDeriv ℝ (fun y => F (y,u) i) x (axis j) = _
     apply HasLineDerivAt.lineDeriv
     simpa [act_axis,HasLineDerivAt] using r (axis j) 0 i
   · ext i j
+    change lineDeriv ℝ (fun y => F (x,y) i) u (axis j) = _
     apply HasLineDerivAt.lineDeriv
     simpa [act_axis,HasLineDerivAt] using r 0 (axis j) i
 
@@ -32,7 +34,7 @@ def graphFit (F : E n × E m → E m) (x : E n) (u : E m) (C : Mat m n) :=
 lemma graphFit_of (c : ContDiffAt ℝ 1 F (x,u)) (z : F (x,u) = 0)
     (r : rates F x u A B) (b : B.det ≠ 0) (e : A+B*C = 0) : graphFit F x u C := by
   obtain ⟨S,k,o,h⟩ := mem_nhds_iff.mp (c.eventually (by simp))
-  have t : ContDiffOn ℝ 1 F S := fun _ hp => (k hp).contDiffWithinAt
+  have t : ContDiffOn ℝ 1 F S := fun y hp => (show ContDiffAt ℝ 1 F y from k hp).contDiffWithinAt
   obtain ⟨a,f⟩ := blocks r
   obtain ⟨N,T,g,p,q,m,v,_,_,s,u0,d,w,j⟩ :=
     theorem_6_4_1 o h t z ((unit_det _).mpr (by rwa [f]))
@@ -63,7 +65,7 @@ lemma packedAxis {p : ℕ} (σ : (Fin n ⊕ Fin m) ≃ Fin p) (j : Fin m) (t : �
     pack σ (x,u+t • axis j) = pack σ (x,u)+t • axis (σ (.inr j)) := by
   ext i
   obtain ⟨k,rfl⟩ := σ.surjective i
-  cases k <;> simp [pack,axis,EuclideanSpace.single_apply]
+  cases k <;> simp [pack,axis,EuclideanSpace.single_apply,Pi.single_apply,mul_ite]
 
 theorem p437_l108 {p : ℕ} (σ : (Fin n ⊕ Fin m) ≃ Fin p) {f : E p → E m}
     (c : ContDiffAt ℝ 1 f (pack σ (x,u))) (z : f (pack σ (x,u)) = 0)
@@ -82,7 +84,7 @@ theorem p437_l108 {p : ℕ} (σ : (Fin n ⊕ Fin m) ≃ Fin p) {f : E p → E m}
       deriv (fun t : ℝ => f (pack σ (x,u)+t • axis (σ (.inr j))) i) 0
     simp only [packedAxis]
   obtain ⟨S,k,o,h⟩ := mem_nhds_iff.mp ((c.comp (x,u) d.contDiffAt).eventually (by simp))
-  have s : ContDiffOn ℝ 1 (f ∘ pack σ) S := fun _ m => (k m).contDiffWithinAt
+  have s : ContDiffOn ℝ 1 (f ∘ pack σ) S := fun y m => (show ContDiffAt ℝ 1 (f ∘ pack σ) y from k m).contDiffWithinAt
   obtain ⟨N,T,g,l,r,m,v,_,_,_,e,t,q,_⟩ :=
     theorem_6_4_1 o h s z ((unit_det _).mpr (by rwa [a]))
   exact ⟨g,e,t.contDiffAt (l.mem_nhds m),
@@ -173,6 +175,7 @@ theorem exercise_6_4_20 {f : E n → E n} {φ : E n → ℝ} {S T : Set (E n)}
         ((t y hy).continuousAt_fderiv one_ne_zero)).continuousWithinAt
     apply a.congr
     intro y hy
+    dsimp only
     rw [← p392_l03 ((t y hy).differentiableAt one_ne_zero)]
     change (D f y).det = (D f y).toEuclideanLin.det
     rw [Matrix.toEuclideanLin_eq_toLin_orthonormal,LinearMap.det_toLin]

@@ -4,7 +4,8 @@ import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.Parameters
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter07
 open Set Metric Complex Filter InnerProductSpace Bornology Chapter02 Chapter03
-open Real (π circleAverage)
+open scoped Real
+open Real (circleAverage)
 open scoped Topology ComplexConjugate
 variable {U : Set ℂ} {u v : ℂ → ℝ} {p z w : ℂ} {R r : ℝ}
 
@@ -44,7 +45,7 @@ theorem p171_l17 (r θ : ℝ) : Density r θ =
   simp only [sub_zero,norm_one,one_pow,← normSq_eq_norm_sq,normSq_sub,normSq_one]
   have j : normSq (circleMap 0 r θ) = r^2 := by
     rw [normSq_eq_norm_sq]; simp [circleMap,norm_mul,norm_exp]
-  simp [j,show (circleMap 0 r θ).re = r*Real.cos θ by simp [circleMap,exp_ofReal_mul_I],
+  simp [j,show (circleMap 0 r θ).re = r*Real.cos θ by simp [circleMap,exp_ofReal_mul_I,← ofReal_cos],
     Density,p171_l14,mul_assoc]
 abbrev DensityAsRealPart := p171_l17
 
@@ -68,7 +69,7 @@ theorem proposition_7_2_2_iii {δ : ℝ} (a : 0 < δ) :
       exact continuousAt_const.mul ((continuousAt_const.sub (continuousAt_id.pow 2)).div
         (by fun_prop) (by linarith))
     have l : Tendsto (fun r => Density r δ) (𝓝[<] 1) (𝓝 0) := by
-      simpa [show Density 1 δ = 0 by simp [Density,p171_l14]] using c.continuousWithinAt (s := Iio 1)
+      simpa [show Density 1 δ = 0 by simp [Density,p171_l14]] using (c.continuousWithinAt (s := Iio 1)).tendsto
     apply l.congr'
     filter_upwards [Ioo_mem_nhdsLT (show (0:ℝ) < 1 by norm_num)] with r hr
     symm
@@ -99,6 +100,7 @@ theorem p173_l04 (h : 0 < R) (p : ℂ) (r θ t : ℝ) :
   rw [← add_div,← sub_div,div_div_div_cancel_right₀ n]
 abbrev ScaledAngularKernel := @p173_l04
 
+open scoped Classical in
 def extension (p : ℂ) (R : ℝ) (u : ℂ → ℝ) (z : ℂ) :=
   if z ∈ ball p R then circleAverage (poissonKernel p z • u) p R else u z
 
@@ -110,7 +112,7 @@ theorem p172_l78 (h : 0 < R) (a : 0 ≤ r) (b : r < R) (u : ℂ → ℝ) (θ : �
   rw [extension,if_pos m,symmetricAverage,smul_eq_mul,← intervalIntegral.integral_const_mul]
   apply intervalIntegral.integral_congr
   intro t _
-  rw [← p173_l04 h p]; simp [mul_comm,mul_left_comm,mul_assoc]
+  dsimp only [Pi.smul_apply]; rw [← p173_l04 h p]; simp [mul_comm,mul_left_comm,mul_assoc]
 abbrev AngularPoissonIntegral := @p172_l78
 
 theorem proposition_7_2_2_ii (a : 0 ≤ r) (b : r < 1) :
@@ -161,7 +163,7 @@ lemma schwarzData (a : 0 < R) (k : ContinuousOn u (sphere p R)) :
       ← reCLM.circleAverage_comp_comm ((c z hz).circleIntegrable a.le)]
     apply Real.circleAverage_congr_sphere
     intro w _
-    simp [poissonKernel_eq_re_herglotzRieszKernel,mul_re]
+    simp [G,poissonKernel_eq_re_herglotzRieszKernel,mul_re]
 
 lemma poissonMono (a : 0 < R) (m : z ∈ ball p R)
     (k : ContinuousOn u (sphere p R)) (l : ContinuousOn v (sphere p R))
@@ -201,7 +203,7 @@ lemma boundaryUpper (a : 0 < R) (k : ContinuousWithinAt u (sphere p R) w)
     have h (x) (hx : x ∈ sphere p R) : normSq (x-p) = R^2 := by
       rw [normSq_eq_norm_sq,← dist_eq_norm,mem_sphere.mp hx]
     rw [dist_eq_norm,show z-w = (z-p)-(w-p) by ring,← normSq_eq_norm_sq,normSq_sub,h z hz,h w m]
-    simp [B,G,mul_re,mul_im]; ring
+    simp [B,G,mul_re,mul_im]; ring <;> simp
   have g : Harmonic B (ball p R) :=
     (hc _).add (((hc _).sub (p166_l60 isOpen_ball (F := G)
       (fun z _ => by unfold G; fun_prop)).1).const_smul (c := C))
@@ -243,7 +245,9 @@ theorem corollary_7_2_4 (a : 0 < R) (k : ContinuousOn u (sphere p R)) :
   filter_upwards [upper k,upper k.neg] with w l j
   have g : extension p R (-u) w = -extension p R u w := by
     have f : poissonKernel p w • (-u) = (-1:ℝ) • (poissonKernel p w • u) := by ext; simp
-    simp [extension,f,Real.circleAverage_smul]
+    unfold extension; rw [f]; split
+    · rw [Real.circleAverage_smul]; simp
+    rfl
   rw [g,Pi.neg_apply] at j
   rw [t s,Real.dist_eq,abs_lt]; constructor <;> linarith
 abbrev DiscDirichlet := @corollary_7_2_4

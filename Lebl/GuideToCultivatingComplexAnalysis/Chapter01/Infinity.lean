@@ -22,7 +22,7 @@ theorem recipFin {z : ℂ} (h : z ≠ 0) : Reciprocal (finPt z) = finPt z⁻¹ :
 
 theorem recipTwice : Function.Involutive Reciprocal := by
   intro x
-  cases x with
+  cases x using OnePoint.rec with
   | infty => exact recipZero
   | coe z =>
     by_cases hz : z = 0
@@ -45,7 +45,7 @@ theorem finiteEventuallyNonzero : ∀ᶠ z : ℂ in cobounded ℂ, z ≠ 0 := by
 theorem recipContinuous : Continuous Reciprocal := by
   rw [OnePoint.continuous_iff, atInfinity]
   constructor
-  · refine ((OnePoint.continuous_coe.tendsto (0 : ℂ)).comp tendsto_inv₀_cobounded).congr ?_
+  · refine ((OnePoint.continuous_coe.tendsto (0 : ℂ)).comp tendsto_inv₀_cobounded).congr' ?_
     filter_upwards [finiteEventuallyNonzero] with z hz using (recipFin hz).symm
   · rw [continuous_iff_continuousAt]
     intro z
@@ -54,11 +54,11 @@ theorem recipContinuous : Continuous Reciprocal := by
       rw [continuousAt_iff_punctured_nhds]
       change Tendsto _ _ (𝓝 (Reciprocal (finPt 0)))
       rw [recipZero]
-      refine (finiteToInfinity.comp tendsto_inv₀_nhdsNE_zero).congr ?_
+      refine (finiteToInfinity.comp tendsto_inv₀_nhdsNE_zero).congr' ?_
       filter_upwards [self_mem_nhdsWithin] with w hw using (recipFin hw).symm
     · change Tendsto _ _ (𝓝 (Reciprocal (finPt z)))
       rw [recipFin hz]
-      refine ((OnePoint.continuous_coe.tendsto z⁻¹).comp (tendsto_id.inv₀ hz)).congr ?_
+      refine ((OnePoint.continuous_coe.tendsto z⁻¹).comp (tendsto_id.inv₀ hz)).congr' ?_
       filter_upwards [eventually_ne_nhds hz] with w hw using (recipFin hw).symm
 
 def reciprocalHomeo : RiemannSphere ≃ₜ RiemannSphere where
@@ -104,9 +104,9 @@ theorem exercise_1_3_4 (f : RiemannSphere → RiemannSphere) (U : Set RiemannSph
       rfl
     refine ⟨g, ?_, ev⟩
     rw [← OnePoint.comap_coe_nhds L, tendsto_comap_iff]
-    exact h.congr ev
+    exact h.congr' ev
   · rintro ⟨g,h,e'⟩
-    exact ((OnePoint.continuous_coe.tendsto L).comp h).congr e'.symm
+    exact ((OnePoint.continuous_coe.tendsto L).comp h).congr' e'.symm
 abbrev OrdinaryFiniteLimit := exercise_1_3_4
 
 theorem sourceInfinity (U : Set RiemannSphere) :
@@ -161,7 +161,7 @@ private theorem targetInfinity {X : Type*} {l : Filter X} {f : X → RiemannSphe
     obtain ⟨M,hm,k⟩ := basis.mem_iff.mp i
     change ∀ᶠ x in l, f x ∈ s
     filter_upwards [h M hm] with x hx
-    cases e : f x with
+    cases e : f x using OnePoint.rec with
     | infty => exact j
     | coe z => exact k (hx z e)
 
@@ -206,13 +206,13 @@ theorem exercise_1_3_8 (f : RiemannSphere → RiemannSphere) (U : Set RiemannSph
     exact (recipContinuous.tendsto ∞).comp h
   · intro h
     have k := (recipContinuous.tendsto (finPt 0)).comp h
-    simpa only [Function.comp_def, recipTwice _, recipZero] using k
+    simpa only [SphereLimit, p020_l04, Function.comp_def, recipTwice _, recipZero] using k
 abbrev InvertTargetChart := exercise_1_3_8
 
 theorem exercise_1_3_9 {P : Polynomial ℂ} (h : 0 < P.degree) :
     SphereLimit (OnePoint.map P.eval) univ ∞ ∞ := by
   unfold SphereLimit p020_l04
-  rw [sourceInfinity, preimage_univ, principal_univ, inf_top, tendsto_map'_iff]
+  rw [sourceInfinity, preimage_univ, principal_univ, inf_top_eq, tendsto_map'_iff]
   refine finiteToInfinity.comp ?_
   exact tendsto_norm_atTop_iff_cobounded.mp (P.tendsto_norm_atTop h tendsto_norm_cobounded_atTop)
 abbrev PolynomialAtInfinity := @exercise_1_3_9

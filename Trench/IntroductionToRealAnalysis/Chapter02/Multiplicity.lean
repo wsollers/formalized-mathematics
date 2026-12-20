@@ -41,10 +41,11 @@ theorem rotateFactor (d : ∀ᶠ x in 𝓝[≠] a, p082_l40 (n+1) g x)
       filter_upwards [d,self_mem_nhdsWithin] with y w (p : y ≠ a)
       have v := ((pointFirst w).hasDerivAt.fun_mul
         (((hasDerivAt_id' y).sub_const a).pow (n+1))).deriv
+      simp only [Pi.pow_apply] at v
       rw [← show f = fun x => g x*(x-a)^(n+1) from funext e,u] at v
       simp only [iteratedDeriv_zero,iteratedDeriv_one,Nat.cast_zero]
       apply mul_right_cancel₀ (pow_ne_zero n (sub_ne_zero.mpr p))
-      rw [v,pow_succ,Nat.add_sub_cancel]; push_cast; ring
+      rw [v,pow_succ,Nat.add_sub_cancel]; push_cast; simp only [iteratedDeriv_one]; ring
     | succ k ih =>
       filter_upwards [d,eventually_nhdsNE_eventually_nhds_iff.mpr (ih (by omega))] with y w m
       have r := (orderDown w (show k+1 ≤ n+1 by omega)).2.hasDerivAt
@@ -101,11 +102,11 @@ theorem factorOfZero (v : p117_l29 (n+1) f a) :
       | zero =>
         have eq : h a = (((n+1:ℕ):ℝ)+1+0)*g a := by
           rw [he,p,jet,jet,iteratedDeriv_succ' (n := n+1),Nat.factorial_succ (n+1)]
-          push_cast; field_simp
+          push_cast; field_simp; ring
         have l := (continuousAt_iff_punctured_nhds.mp hu.1).sub
           ((continuousAt_iff_punctured_nhds.mp c).const_mul (((n+1:ℕ):ℝ)+1+0))
         rw [eq,sub_self] at l
-        exact l.congr' (by simpa [weighted] using r)
+        exact l.congr' (by filter_upwards [r] with x hx; simpa [weighted] using hx)
       | succ j =>
         have l := (hu.2.2.2.2 (j+1) (by omega) (by omega)).sub
           ((ih' (by omega) (by omega)).const_mul (((n+1:ℕ):ℝ)+1+↑(j+1)))
@@ -118,7 +119,9 @@ theorem zeroOfFactor (v : RegularFactor (n+1) a f g) : p117_l29 (n+1) f a := by
     have u : p117_l07 f a := exercise_2_5_5_a.mpr
       ⟨g,v.1,v.2.1,v.2.2.1.mono fun _ e => pointFirst e,by simpa using v.2.2.2.1⟩
     exact ⟨one_pos,u.1.mono fun _ d => ⟨Eventually.of_forall fun _ => trivial,by simpa using d⟩,
-      fun j hj => by obtain rfl : j = 0 := by omega; simpa using u.2.1,by simpa using u.2.2⟩
+      (fun j hj => by
+        obtain rfl : j = 0 := by omega
+        simpa using u.2.1),by simpa using u.2.2⟩
   | succ n ih =>
     obtain ⟨c,p,d,e,w⟩ := v
     have z : f a = 0 := by simp [e]
@@ -144,7 +147,7 @@ theorem zeroOfFactor (v : RegularFactor (n+1) a f g) : p117_l29 (n+1) f a := by
       rw [add_zero] at l
       refine continuousAt_iff_punctured_nhds.mpr ?_
       rw [show h a = b*g a by simp [h]]
-      exact l.congr' (by simpa [weighted,b] using (s 0 (by omega)).symm)
+      exact l.congr' (by filter_upwards [(s 0 (by omega)).symm] with x hx; simpa [weighted,b] using hx)
     have hu : RegularFactor (n+1) a (deriv f) h := by
       refine ⟨hc,by simp [h,mul_ne_zero (show b ≠ 0 by unfold b; positivity) p],
         quotientOrder he (fd.mono fun _ t => pointShift t),he,fun j hj k => ?_⟩
@@ -175,10 +178,16 @@ theorem exercise_2_5_6_a : p117_l17 f a ↔ ∃ g : ℝ → ℝ,
     ContinuousAt g a ∧ g a ≠ 0 ∧ (∀ᶠ x in 𝓝[≠] a, p082_l40 2 g x) ∧
     (∀ x, f x = g x*(x-a)^2) ∧ Tendsto (fun x => (x-a)*deriv g x) (𝓝[≠] a) (𝓝 0) := by
   have e : p117_l17 f a ↔ p117_l29 2 f a := by
-    simp [p117_l17,p117_l29,Nat.forall_lt_succ_right,and_assoc]
+    simp [p117_l17,p117_l29,show (2:ℕ) = Nat.succ (Nat.succ 0) from rfl, Nat.forall_lt_succ_right, Nat.le_one_iff_eq_zero_or_eq_one, or_imp, forall_and,and_assoc]
   rw [e,exercise_2_5_7]
   refine exists_congr fun g => ?_
-  simp [RegularFactor,Nat.forall_lt_succ_right,weighted]
+  simp only [RegularFactor,and_congr_right_iff]
+  intro _ _ _ _
+  constructor
+  · intro h; have w := h 1 (by decide) (by decide); unfold weighted at w; simpa using w
+  intro h j p q
+  obtain rfl : j = 1 := by omega
+  unfold weighted; simpa using h
 
 abbrev MultiplicityByWeightedFactor := @exercise_2_5_7
 abbrev DoubleRootByWeightedSlope := @exercise_2_5_6_a

@@ -31,9 +31,9 @@ theorem example_6_1_7 :
   have r (x : E 3) : rowAt f x ![8*x 0*x 1*x 2^3,4*x 0^2*x 2^3,12*x 0^2*x 1*x 2^2] := by
     intro i; have d := ray x (axis i)
     change HasDerivAt (fun t : ℝ => f (x+t • axis i)) _ 0
-    convert ((((d 0).pow 2).const_mul 4).mul (d 1)).mul ((d 2).pow 3) using 1
-    fin_cases i <;> norm_num [axis,EuclideanSpace.single_apply] <;> ring
-  exact ⟨r,by simpa using r !₂[1,-1,2]⟩
+    convert! ((((d 0).pow 2).const_mul 4).mul (d 1)).mul ((d 2).pow 3) using 1
+    fin_cases i <;> norm_num [axis,PiLp.single_apply,Matrix.cons_val_two,Fin.ext_iff,Pi.add_def,Pi.mul_def,Pi.pow_def] <;> ring_nf <;> simp
+  exact ⟨r,by have h := r !₂[1,-1,2]; norm_num [Matrix.cons_val_two] at h; exact h⟩
 
 theorem exercise_6_1_15_a :
     let f := fun x : E 3 => 3*x 0^2*x 1*x 2
@@ -43,13 +43,14 @@ theorem exercise_6_1_15_a :
   have r (x : E 3) : rowAt f x ![6*x 0*x 1*x 2,3*x 0^2*x 2,3*x 0^2*x 1] := by
     intro i; have d := ray x (axis i)
     change HasDerivAt (fun t : ℝ => f (x+t • axis i)) _ 0
-    convert ((((d 0).pow 2).const_mul 3).mul (d 1)).mul (d 2) using 1
-    fin_cases i <;> norm_num [axis,EuclideanSpace.single_apply] <;> ring
-  exact ⟨r,by simpa using r !₂[1,-1,1]⟩
+    convert! ((((d 0).pow 2).const_mul 3).mul (d 1)).mul (d 2) using 1
+    fin_cases i <;> norm_num [axis,PiLp.single_apply,Matrix.cons_val_two,Fin.ext_iff,Pi.add_def,Pi.mul_def,Pi.pow_def] <;> ring_nf <;> simp
+  exact ⟨r,by have h := r !₂[1,-1,1]; norm_num [Matrix.cons_val_two] at h; exact h⟩
 
 theorem answer_6_1_15_a_counterexample :
     part (fun x : E 3 => 3*x 0^2*x 1*x 2) !₂[2,0,1] 1 ≠ 3*2*1^2 := by
-  rw [(exercise_6_1_15_a.1 !₂[2,0,1] 1).lineDeriv]; norm_num
+  unfold part
+  rw [(exercise_6_1_15_a.1 !₂[2,0,1] 1).lineDeriv]; norm_num [Matrix.cons_val_two]
 
 theorem exercise_6_1_15_b :
     let f := fun x : E 2 => sin (x 0+x 1)
@@ -58,9 +59,9 @@ theorem exercise_6_1_15_b :
   have r (x : E 2) : rowAt f x (fun _ => cos (x 0+x 1)) := by
     intro i; have d := ray x (axis i)
     change HasDerivAt (fun t : ℝ => f (x+t • axis i)) _ 0
-    convert ((d 0).add (d 1)).sin using 1
-    fin_cases i <;> simp [axis,EuclideanSpace.single_apply]
-  exact ⟨r,by simpa [show π/4+π/4 = π/2 by ring] using r !₂[π/4,π/4]⟩
+    convert! ((d 0).add (d 1)).sin using 1
+    fin_cases i <;> simp [axis,PiLp.single_apply,Matrix.cons_val_two,Fin.ext_iff,Pi.add_def,Pi.mul_def,Pi.pow_def]
+  exact ⟨r,by simpa [show π/4+π/4 = π/2 by ring] using! r !₂[π/4,π/4]⟩
 
 theorem exercise_6_1_15_c :
     let f := fun x : E 3 => x 0*x 1*exp (-x 0*x 2)
@@ -70,8 +71,8 @@ theorem exercise_6_1_15_c :
   have r (x : E 3) : rowAt f x (g x) := by
     intro i; have d := ray x (axis i)
     change HasDerivAt (fun t : ℝ => f (x+t • axis i)) _ 0
-    convert ((d 0).mul (d 1)).mul (((d 0).neg.mul (d 2)).exp) using 1
-    fin_cases i <;> norm_num [g,axis,EuclideanSpace.single_apply] <;> ring
+    convert! ((d 0).mul (d 1)).mul (((d 0).neg.mul (d 2)).exp) using 1
+    fin_cases i <;> norm_num [g,axis,PiLp.single_apply,Matrix.cons_val_two,Fin.ext_iff,Pi.add_def,Pi.mul_def,Pi.pow_def] <;> ring_nf <;> simp
   exact ⟨r,by simpa [g] using r !₂[1,2,0]⟩
 
 theorem exercise_6_1_15_d :
@@ -83,13 +84,13 @@ theorem exercise_6_1_15_d :
     intro i; have d := ray x (axis i)
     have u := ((d 0).add ((d 1).const_mul 2)).add (d 2)
     change HasDerivAt (fun t : ℝ => tan (s (x+t • axis i))) _ 0
-    convert (Real.hasDerivAt_tan (by simpa [s] using h)).comp 0 u using 1
-    fin_cases i <;> simp [s,axis,EuclideanSpace.single_apply] <;> ring
+    convert! (Real.hasDerivAt_tan (by simpa [s] using h)).comp 0 u using 1
+    fin_cases i <;> simp [s,axis,PiLp.single_apply,Matrix.cons_val_two,Fin.ext_iff,Pi.add_def,Pi.mul_def,Pi.pow_def] <;> ring_nf <;> simp
   let a : E 3 := !₂[π/4,-π/8,π/4]
-  have e : s a = π/4 := by simp [s,a]; ring
+  have e : s a = π/4 := by simp [s,a,Matrix.cons_val_two]; ring
   refine ⟨r,fun i => ?_⟩
   have t := r a (by rw [e,Real.cos_pi_div_four]; positivity) i
-  fin_cases i <;> norm_num [e,Real.cos_pi_div_four,div_pow,Real.sq_sqrt] at t <;> exact t
+  fin_cases i <;> norm_num [e,Real.cos_pi_div_four,div_pow,Real.sq_sqrt,Matrix.cons_val_two] at t <;> exact t
 
 theorem exercise_6_1_15_e [NeZero n] :
     let a : E n := toLp 2 fun _ => 1/√(n:ℝ)
@@ -103,12 +104,12 @@ theorem exercise_6_1_15_e [NeZero n] :
       simpa using ((hasDerivAt_id' (0:ℝ)).smul_const (axis i)).const_add x
     have u := d.norm_sq.sqrt (by simp [h])
     change HasDerivAt (fun t : ℝ => ‖x+t • axis i‖) _ 0
-    simp [Real.sqrt_sq,axis,PiLp.inner_apply,EuclideanSpace.single_apply] at u
-    convert u using 1; ring
+    simp [Real.sqrt_sq,axis,PiLp.inner_apply,PiLp.single_apply] at u
+    convert! u using 1; ring
   have t : (n:ℝ) ≠ 0 := by exact_mod_cast NeZero.ne n
   have e : ‖a‖ = 1 := Chapter05.lengthOfSquare zero_le_one (by
     simp [a,div_pow,Real.sq_sqrt,t])
-  exact ⟨r,e,by simpa [e] using r a (by intro h; simp [h] at e),
+  exact ⟨r,e,by simpa only [e,div_one] using! r a (by intro h; simp [h] at e),
     not_differentiableAt_norm_zero (E n)⟩
 
 abbrev DifferentialAsSingleRow := @p377_l108 -- 377:108-123

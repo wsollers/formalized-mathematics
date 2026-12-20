@@ -52,7 +52,7 @@ private lemma translate_inside (o : IsOpen U) (hx : x ∈ U) {v : Space n}
       ⟨x,mem_ball_self ((norm_nonneg _).trans_lt l),hx⟩
     rintro z ⟨hz,zd⟩
     by_contra e
-    have b : z ∈ frontier U := by rwa [frontier,o.interior_eq,mem_sdiff,and_iff_right hz]
+    have b : z ∈ frontier U := by rwa [frontier,o.interior_eq,Set.mem_sdiff,and_iff_right hz]
     exact (mem_ball.mp zd).not_ge ((infDist_le_dist_of_mem
       (mem_image_of_mem (euclid n) b)).trans_eq (dist_comm _ _))
   apply s
@@ -99,7 +99,7 @@ private lemma directional_extension (o : IsOpen U) (k : p090_l48 K U)
   obtain ⟨M,bd⟩ := c.exists_bound_of_continuousOn (df.continuousOn.mono sub)
   let u (i : ℕ) (z : Space n) := directionalTerm f i x (z-x)
   have du (i) : DifferentiableOn ℂ (u i) W := by
-    exact differentiableOn_const.mul (parameter_derivative o df
+    exact (differentiableOn_const _).mul (parameter_derivative o df
       (fun z => line x (z-x)) (by unfold line; fun_prop) (fun z _ => by simpa [line] using hx.1) i)
   have estimate (i : ℕ) (z) (hz : z ∈ W) : ‖u i z‖ ≤ M * (R⁻¹)^i := by
     let v := z-x
@@ -107,7 +107,7 @@ private lemma directional_extension (o : IsOpen U) (k : p090_l48 K U)
       rw [show euclid n v = euclid n z - euclid n x by simp [v],← dist_eq_norm]
       exact hz
     have dc : DifferentiableOn ℂ (fun y => directionalTerm f i y v) U :=
-      differentiableOn_const.mul (parameter_derivative o df (fun y => line y v)
+      (differentiableOn_const _).mul (parameter_derivative o df (fun y => line y v)
         (by unfold line; fun_prop) (fun y hy => by simpa [line]) i)
     apply hx.2 _ dc
     intro y hy
@@ -199,7 +199,7 @@ theorem theorem_2_1_7 {g : ℂ → Space n} {G : ℕ → ℂ → Space n}
   · subst U
     exact ⟨1,one_pos,fun p _ => ⟨ball p 1,isOpen_ball,⟨p,mem_ball_self one_pos⟩,
       subset_inter (subset_univ _) Subset.rfl,⟨isOpen_ball,isConnected_ball one_pos⟩,
-      fun f df => ⟨f,df.mono (subset_univ _),EqOn.refl _ _⟩⟩⟩
+      fun f df => ⟨f,df.mono (subset_univ _),fun _ _ => rfl⟩⟩⟩
   let R := frontier Chapter00.UnitDisc
   have one : (1:ℂ) ∈ R := by simp [R,Chapter00.p009_l21.2]
   have c : IsCompact R := isBounded_ball.isCompact_closure.of_isClosed_subset
@@ -248,7 +248,7 @@ theorem theorem_2_1_7 {g : ℂ → Space n} {G : ℕ → ℂ → Space n}
     have t := (hi z hz).trans_le (min_le_right δ (b/2))
     have u := small (show y - G i z ∈ ball 0 b from mem_ball_zero_iff.mpr
       (by rw [← dist_eq_norm]; linarith))
-    simpa only [mem_preimage,mem_ball,map_sub,dist_zero_right,dist_eq_norm] using u
+    simpa only [mem_preimage,mem_ball,map_sub,dist_zero_right,dist_eq_norm,sub_zero] using u
   refine ⟨V ∩ ball (g z) s,ov.inter isOpen_ball,⟨G i z,mem,mem_ball'.mpr (hi z hz)⟩,
     fun y hy => ⟨(sv hy.1).1,hy.2⟩,⟨isOpen_ball,isConnected_ball hs⟩,fun f df => ?_⟩
   obtain ⟨F,dF,e⟩ := ext f df

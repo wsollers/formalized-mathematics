@@ -11,7 +11,7 @@ def definition_7_5_14 (s : Set X) (p : X) :=
 abbrev Accumulates := @definition_7_5_14 -- 292:89-90 Every positive-radius ball meets the punctured set.
 
 theorem exercise_7_5_13 : Accumulates s p ↔ p ∈ closure (s \ {p}) := by
-  simp only [Accumulates,definition_7_5_14,Metric.mem_closure_iff,mem_sdiff,
+  simp only [Accumulates,definition_7_5_14,Metric.mem_closure_iff,Set.mem_sdiff,
     mem_singleton_iff,dist_comm p,and_assoc,exists_prop]
 abbrev PuncturedClosure := @exercise_7_5_13 -- 295:19-20 Puncture before taking closure.
 

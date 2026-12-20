@@ -28,7 +28,7 @@ theorem p206_l42 (P : RegularPath) (f g : ℂ → ℂ) (c : ContinuousOn f (Trac
     continuous_conj.comp_continuousOn d)
   have h : IntervalIntegrable (fun t => g (P.γ t) * conj (deriv P.γ t)) volume P.a P.b := by
     rw [intervalIntegrable_iff] at b ⊢
-    simpa [Function.comp_def] using (Complex.conjCLE.toContinuousLinearMap.integrable_comp b)
+    simpa [Function.comp_def] using! (Complex.conjCLE.toContinuousLinearMap.integrable_comp b)
   rw [IntegrateComplexForm,p204_l38,intervalIntegral.integral_add (p204_l37 P c) h]
   simp [LineIntegral,p204_l26,← intervalIntegral.intervalIntegral_conj]
 abbrev ReduceToDzIntegrals := p206_l42
@@ -38,7 +38,7 @@ theorem p206_l42_area {g : ℂ → ℂ} (d : DifferentiableAt ℝ g a) :
   have q : fderiv ℝ (fun z => conj (g z)) a =
       conjCLE.toContinuousLinearMap.comp (fderiv ℝ g a) :=
     (conjCLE.toContinuousLinearMap.hasFDerivAt.comp a d.hasFDerivAt).fderiv
-  simp [Chapter00.Dbar,Chapter00.p007_l61,Chapter00.Dz,Chapter00.p007_l49,q,sub_eq_add_neg]
+  simp [Chapter00.Dbar,Chapter00.p007_l61,Chapter00.Dz,Chapter00.p007_l49,q,sub_eq_add_neg,map_ofNat]
   <;> ring
 abbrev ConjugateGreenDensity := @p206_l42_area
 
@@ -119,7 +119,7 @@ theorem theorem_B_4 (o : IsOpen U) (c : ContinuousOn f U) :
     refine ⟨edge z,fun x hx => ?_⟩
     have hc : ∀ᶠ y in 𝓝 x, ContinuousAt ω y := by
       filter_upwards [isOpen_ball.mem_nhds hx] with y hy
-      exact (ContinuousLinearMap.smulRightL ℂ ℂ ℂ 1).continuous.continuousAt.comp y
+      exact (ContinuousLinearMap.smulRightL ℂ ℂ ℂ 1).continuous.continuousAt.comp
         (c.continuousAt (o.mem_nhds (b hy)))
     have t : HasFDerivAt (edge x) (ω x) x := HasFDerivAt.curveIntegral_segment_source' hc
     change HasFDerivAt (edge z) (ω x) x

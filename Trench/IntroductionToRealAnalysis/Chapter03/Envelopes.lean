@@ -57,7 +57,7 @@ theorem example_3_1_6 :
     have r := (proposition_5_2_6 e H k.1.2.1 (by
       intro x hx
       by_cases j : x ∈ s
-      · simp [g,j,ε,t.le]
+      · simpa [g,j] using (half_pos t).le
       · have z : popcorn x < ε := lt_of_not_ge (fun w => j ⟨hx,w⟩)
         simpa [g,j] using z.le)).2.1
     rw [← (p185_l36 k.1).2,k.2,i.2,c.2,(example_5_1_11 e 0).2] at r
@@ -105,6 +105,7 @@ theorem p132_l09_counterexample :
             (q.den = 2 ∧ (q.num = 2 ∨ q.num = 3 ∨ q.num = 4)) := by omega
         rcases K with ⟨h,i|i⟩|⟨h,i|i|i⟩ <;> norm_num [h,i]
       simp [popcorn,k] at w
+      norm_num at w
     simp only [mem_insert_iff,mem_singleton_iff]
     rintro (rfl|rfl|rfl) <;> norm_num [a,b,c]
   intro i hi
@@ -140,11 +141,11 @@ abbrev ClosedCellsChargeEachSpikeAtMostTwice := p132_l09_corrected -- 132:9-11
 def widthsSquared (p : Part a b) := p.sum fun x y => y-x
 theorem p133_l10 (p : Part a b) : p.U id = (b^2-a^2+widthsSquared p)/2 ∧
     p.L id = (b^2-a^2-widthsSquared p)/2 ∧
-    b-a ≤ 0 ∨ (0 < widthsSquared p ∧ widthsSquared p ≤ p123_l17 p * (b-a)) := by
+    (b-a ≤ 0 ∨ (0 < widthsSquared p ∧ widthsSquared p ≤ p123_l17 p * (b-a))) := by
   induction p with
   | point => simp [widthsSquared,Part.U,Part.L,Part.sum]
   | cell e =>
-    obtain ⟨i,j⟩ := incEnds e.le (monotone_id.monotoneOn)
+    obtain ⟨i,j⟩ := incEnds e.le (monotone_id.monotoneOn _)
     simp only [Part.U,Part.L,Part.sum,widthsSquared,j,i,id,p123_l17]
     exact ⟨by ring,by ring,Or.inr ⟨mul_pos (sub_pos.mpr e) (sub_pos.mpr e),le_rfl⟩⟩
   | @join x y z p q i j =>
@@ -158,9 +159,10 @@ theorem p133_l10 (p : Part a b) : p.U id = (b^2-a^2+widthsSquared p)/2 ∧
         widthsSquared r ≤ p123_l17 r * (b-a) := by
       have w := p124_l50 r (r.sample id)
       have u : r.U id = r.sum (fun _ y => id y) := by
+        clear h w
         induction r with
         | point => rfl
-        | cell e => simp [Part.U,Part.sum,(incEnds e.le monotone_id.monotoneOn).2]
+        | cell e => simp [Part.U,Part.sum,(incEnds e.le (monotone_id.monotoneOn _)).2]
         | join _ _ l k => rw [Part.joinU,Part.sum,l,k]
       rw [← u,h] at w
       linarith [(abs_le.mp w).2]
@@ -205,7 +207,7 @@ theorem exercise_3_1_8_a (p : Part a b) (h : ContinuousOn f (Icc a b)) :
   have k := h.mono (Icc_subset_Icc l r)
   obtain ⟨u,hu,i⟩ := isCompact_Icc.exists_isMinOn (nonempty_Icc.mpr e.le) k
   obtain ⟨v,hv,j⟩ := isCompact_Icc.exists_isMaxOn (nonempty_Icc.mpr e.le) k
-  obtain ⟨s,t⟩ := endpoints (f := f) (m := f u) (M := f v) e.le
+  obtain ⟨s,t⟩ := endpoints (f := f) (c := f u) (d := f v) e.le
     (fun _ w => ⟨i w,j w⟩) ⟨_,hu,rfl⟩ ⟨_,hv,rfl⟩
   exact ⟨⟨_,hu,s.symm⟩,⟨_,hv,t.symm⟩⟩
 abbrev ContinuousExtremaGiveTags := @exercise_3_1_8_a -- 135:54-56
@@ -220,7 +222,7 @@ theorem exercise_3_1_8_b (p : Part a b) (h : MonotoneOn f (Icc a b) ∨ Antitone
   rcases h with h|h
   · obtain ⟨i,j⟩ := incEnds e.le (h.mono k)
     exact ⟨⟨_,u,i.symm⟩,⟨_,v,j.symm⟩⟩
-  · obtain ⟨i,j⟩ := endpoints (f := f) (m := f y) (M := f x) e.le
+  · obtain ⟨i,j⟩ := endpoints (f := f) (c := f y) (d := f x) e.le
       (fun _ w => ⟨h (k w) (k v) w.2,h (k u) (k w) w.1⟩) ⟨_,v,rfl⟩ ⟨_,u,rfl⟩
     exact ⟨⟨_,v,i.symm⟩,⟨_,u,j.symm⟩⟩
 abbrev MonotoneEndpointTags := @exercise_3_1_8_b -- 135:57-58
@@ -247,7 +249,7 @@ theorem exercise_3_1_8_c :
     obtain ⟨a,b⟩ := max_lt_iff.mp hx
     exact a.not_ge (by simpa [g,b,hx'] using (k.localBounds x ⟨b.le,hx'.le⟩).2)
   simp only [p,Part.L,Part.U,Part.tag,Part.sum,u,v,sub_zero,mul_one]
-  exact ⟨rfl,rfl,by rintro ⟨x,_,t⟩; exact (i x).1.ne t,
+  exact ⟨trivial,trivial,by rintro ⟨x,_,t⟩; exact (i x).1.ne t,
     by rintro ⟨x,_,t⟩; exact (i x).2.ne' t⟩
 abbrev MissingBothExtremeTags := exercise_3_1_8_c -- 135:59-60
 
@@ -308,14 +310,14 @@ private theorem mixed_cells (p : Part (0:ℝ) 1) :
     have z : hi G x y = 1 := le_antisymm (hg.extrema e.le).2
       ((show G q = 1 from if_neg (fun n => n ⟨q,rfl⟩)).symm.le.trans
         (C.localBounds q ⟨hq.le,uq.le⟩).2)
-    have w := (endpoints (f := fun x => -x) (m := -y) (M := -x) e.le
+    have w := (endpoints (f := fun x => -x) (c := -y) (d := -x) e.le
       (fun _ h => ⟨neg_le_neg h.2,neg_le_neg h.1⟩)
       ⟨_,right_mem_Icc.mpr e.le,rfl⟩ ⟨_,left_mem_Icc.mpr e.le,rfl⟩).1
     have o := (incEnds e.le (show MonotoneOn (fun _ : ℝ => (1:ℝ)) (Icc x y) from
       fun _ _ _ _ _ => le_rfl)).2
     unfold F at i j; unfold G at k z
-    simp [Part.L,Part.U,Part.sum,i,j,k,z,w,o,(incEnds e.le monotone_id.monotoneOn).1,
-      (incEnds e.le monotone_id.monotoneOn).2]
+    simp [Part.L,Part.U,Part.sum,i,j,k,z,w,o,(incEnds e.le (monotone_id.monotoneOn _)).1,
+      (incEnds e.le (monotone_id.monotoneOn _)).2]
 
 theorem exercise_3_1_9_a :
     lower (mixed (fun x => -x) id) 0 1 = -1/2 ∧ upper (mixed (fun x => -x) id) 0 1 = 1/2 := by

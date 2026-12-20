@@ -116,12 +116,12 @@ theorem Four.unitInv (h : Four f a 1 v w s t) :
 theorem sinFour (x : ℝ) : Four sin x (sin x) (cos x) (-sin x) (-cos x) (sin x) := by
   apply Four.ofTower cos (fun t => -sin t) (fun t => -cos t) sin
   exact Eventually.of_forall fun y => ⟨hasDerivAt_sin y,hasDerivAt_cos y,
-    (hasDerivAt_sin y).neg,by simpa using (hasDerivAt_cos y).neg⟩
+    (hasDerivAt_sin y).neg,by simpa using! (hasDerivAt_cos y).neg⟩
 
 theorem cosFour (x : ℝ) : Four cos x (cos x) (-sin x) (-cos x) (sin x) (cos x) := by
   apply Four.ofTower (fun t => -sin t) (fun t => -cos t) sin cos
   exact Eventually.of_forall fun y => ⟨hasDerivAt_cos y,(hasDerivAt_sin y).neg,
-    by simpa using (hasDerivAt_cos y).neg,hasDerivAt_sin y⟩
+    by simpa using! (hasDerivAt_cos y).neg,hasDerivAt_sin y⟩
 
 theorem logFour : Four log 1 0 1 (-1) 2 (-6) := by
   refine ⟨logPoint _ one_pos,log_one,?_,?_,?_,?_⟩
@@ -134,7 +134,7 @@ theorem logFour : Four log 1 0 1 (-1) 2 (-6) := by
 theorem exercise_2_5_10_b_i : Four (fun x => exp x*sin x) 0 0 1 2 2 0 := by
   have p : Four exp 0 1 1 1 1 1 :=
     ⟨expPoint 4 0,by simp [expTower]⟩
-  convert p.mul (sinFour 0) using 1 <;> norm_num
+  convert! p.mul (sinFour 0) using 1 <;> norm_num
 
 -- @118:35-36 ProductCosineLogarithm
 theorem exercise_2_5_10_b_ii :
@@ -149,7 +149,7 @@ theorem exercise_2_5_10_b_ii :
     exact ⟨t.cos.congr_deriv (by ring),(t.sin.const_mul (-b)).congr_deriv (by ring),
       (t.cos.const_mul (-b^2)).congr_deriv (by ring),(t.sin.const_mul (b^3)).congr_deriv (by ring)⟩
   rw [show (fun x => cos (π*x/2)*log x) = (fun x => cos (b*x))*log by
-    funext x; simp [b]; ring_nf]
+    funext x; simp only [b,Pi.mul_apply]; rw [show π*x/2 = π/2*x by ring]]
   convert h.mul logFour using 1 <;> simp [b] <;> ring
 
 -- @118:37-38 ProductSquareCosine
@@ -159,7 +159,7 @@ theorem exercise_2_5_10_b_iii :
     apply Four.ofTower (fun x => 2*x) (fun _ => 2) (fun _ => 0) (fun _ => 0)
     exact Eventually.of_forall fun x => ⟨by simpa using hasDerivAt_pow 2 x,
       by simpa using (hasDerivAt_id' x).const_mul 2,hasDerivAt_const ..,hasDerivAt_const ..⟩
-  convert h.mul (cosFour (π/2)) using 1 <;> simp <;> ring
+  convert! h.mul (cosFour (π/2)) using 1 <;> norm_num <;> ring
 
 -- @118:39-40 ProductReciprocalExponential
 theorem exercise_2_5_10_b_iv :
@@ -173,8 +173,8 @@ theorem exercise_2_5_10_b_iv :
     simpa using (hasDerivAt_id' x).neg.exp
   have q := Four.ofTower (a := 0) (f := fun x => exp (-x))
     (fun x => -exp (-x)) (fun x => exp (-x)) (fun x => -exp (-x)) (fun x => exp (-x))
-    (Eventually.of_forall fun x => ⟨u x,by simpa using (u x).neg,u x,by simpa using (u x).neg⟩)
-  convert p.unitInv.mul q using 1 <;> norm_num
+    (Eventually.of_forall fun x => ⟨u x,by simpa using! (u x).neg,u x,by simpa using! (u x).neg⟩)
+  convert! p.unitInv.mul q using 1 <;> norm_num
 
 -- @119:23-24 CosecantAtHalfPi
 theorem exercise_2_5_12_b_i : Four (fun x => (sin x)⁻¹) (π/2) 1 0 1 0 5 := by
@@ -187,7 +187,7 @@ theorem exercise_2_5_12_b_ii :
     Four (fun x : ℝ => (1+x+x^2)⁻¹) 0 1 (-1) 0 6 (-24) := by
   have h := Four.ofTower (a := 0) (f := fun x => 1+x+x^2)
     (fun x => 1+2*x) (fun _ => 2) (fun _ => 0) (fun _ => 0)
-    (Eventually.of_forall fun x => ⟨by simpa using
+    (Eventually.of_forall fun x => ⟨by simpa using!
       ((hasDerivAt_id' x).const_add 1).add (hasDerivAt_pow 2 x),
       by simpa using ((hasDerivAt_id' x).const_mul 2).const_add 1,
       hasDerivAt_const ..,hasDerivAt_const ..⟩)
@@ -226,10 +226,10 @@ theorem exercise_2_5_12_b_iv :
       have d := (hasDerivAt_id' x).const_add 1
       exact ⟨(d.log hx.ne').const_add _,
         ((hasDerivAt_const x (1:ℝ)).fun_div d hx.ne').congr_deriv (by ring),
-        ((hasDerivAt_const x (-1:ℝ)).fun_div (d.pow 2) (by positivity)).congr_deriv
-          (by norm_num; field_simp; ring),
-        ((hasDerivAt_const x (2:ℝ)).fun_div (d.pow 3) (by positivity)).congr_deriv
-          (by norm_num; field_simp; ring)⟩)
+        ((hasDerivAt_const x (-1:ℝ)).fun_div (d.pow 2) (pow_ne_zero _ hx.ne')).congr_deriv
+          (by norm_num; field_simp <;> ring),
+        ((hasDerivAt_const x (2:ℝ)).fun_div (d.pow 3) (pow_ne_zero _ hx.ne')).congr_deriv
+          (by norm_num; field_simp <;> ring)⟩)
     simpa using q
   convert h.unitInv using 1 <;> norm_num
 

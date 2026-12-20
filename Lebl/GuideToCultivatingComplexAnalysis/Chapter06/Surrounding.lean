@@ -32,7 +32,7 @@ theorem p161_l29 (o : IsOpen U) (a : IsCompact K) (s : K ⊆ U) :
   have m := (convex_closedBall z r).isPreconnected.subset_connectedComponentIn j
     (show closedBall z r ⊆ L from fun _ hw => mem_iUnion₂.mpr ⟨z,hz,hw⟩)
   obtain ⟨w,hw,k⟩ := ((eventually_mem_set.mpr
-    (mem_nhdsWithin_of_mem_nhds (s := ({z} : Set ℂ)ᶜ) (ball_mem_nhds z h))).and
+    (show ball z r ∈ 𝓝[≠] z from mem_nhdsWithin_of_mem_nhds (ball_mem_nhds z h))).and
       (eventually_mem_set.mpr self_mem_nhdsWithin)).exists
   exact ⟨w,m (ball_subset_closedBall hw),z,m (mem_closedBall_self h.le),k⟩
 abbrev FiniteDiscEnlargement := @p161_l29
@@ -52,7 +52,7 @@ theorem p161_l36 {T : Set (Set ℂ)} (t : T.Finite)
       T.Pairwise (fun D E => Disjoint (W D) (W E)) := by
   let W (D : Set ℂ) := U ∩ ⋂ E ∈ T \ {D}, {x | infDist x D < infDist x E}
   refine ⟨W,fun D h => ⟨o.inter ((t.subset sdiff_subset).isOpen_biInter
-    fun _ _ => isOpen_lt continuous_infDist_pt continuous_infDist_pt),?_,inter_subset_left⟩,?_⟩
+    fun _ _ => isOpen_lt (continuous_infDist_pt _) (continuous_infDist_pt _)),?_,inter_subset_left⟩,?_⟩
   · intro x hx
     refine ⟨(a D h).2.2 hx,mem_iInter₂.mpr fun E j => ?_⟩
     change infDist x D < infDist x E
@@ -71,6 +71,7 @@ theorem p161_l39 {A B : Set ℂ} (d : Disjoint A B) (s : A ∪ B ⊆ U)
   obtain ⟨C,c,j,l,y⟩ := a
   obtain ⟨D,e,k,r,t⟩ := b
   have h := Set.disjoint_left.mp d
+  unfold Chain definition_3_1_9 at C D
   refine ⟨C ++ D,⟨appendCycle c.1 e.1,fun z hz => ?_⟩,?_,fun z hz => ?_,fun z hz => ?_⟩
   · rw [traceAdd] at hz
     rw [windAdd]
@@ -194,7 +195,7 @@ theorem exercise_6_3_13 :
     simpa [f] using (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).ofReal
   have m : (0:ℂ) ∈ L := .inl rfl
   have j (n) : f n ∈ L \ {0} := ⟨.inr (mem_range_self n),by
-    change f n ≠ 0; unfold f; positivity⟩
+    change f n ≠ 0; unfold f; apply Complex.ofReal_ne_zero.mpr; positivity⟩
   refine ⟨L,0,t.isCompact_insert_range,m,?_,fun _ h => ?_,fun A a e => ?_⟩
   · exact Subset.antisymm (fun x hx => countableConstant isPreconnected_connectedComponentIn
       (continuousOn_id (α := ℂ)) ((countable_range f).insert 0)

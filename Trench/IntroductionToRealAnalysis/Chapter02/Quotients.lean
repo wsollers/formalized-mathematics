@@ -63,7 +63,7 @@ theorem exercise_2_1_30_b :
 
 private theorem normQuartic {L : Filter ℝ} (z : Tendsto (fun x : ℝ => x⁻¹) L (𝓝 0)) :
     Tendsto (fun x : ℝ => (2+3*x⁻¹^2+2*x⁻¹^4)/(1+2*x⁻¹^2+3*x⁻¹^3)) L (𝓝 2) := by
-  simpa using ((((z.pow 2).const_mul 3).const_add 2).add ((z.pow 4).const_mul 2)).div
+  simpa [Pi.div_def,Pi.add_def,Pi.pow_def] using! ((((z.pow 2).const_mul 3).const_add 2).add ((z.pow 4).const_mul 2)).div
     ((((z.pow 2).const_mul 2).const_add 1).add ((z.pow 3).const_mul 3)) (by norm_num)
 
 private theorem quarticCancel {x : ℝ} (h : x ≠ 0) :
@@ -93,12 +93,12 @@ theorem exercise_2_1_31_f :
   norm_num at t
   refine t.congr' ?_
   filter_upwards [eventually_gt_atTop (0:ℝ)] with x p
-  simp only [Function.comp_def]
+  try simp only [Function.comp_def,Pi.div_apply,Pi.add_apply]
   rw [← mul_div_mul_left _ _ p.ne']
   congr 1
   · have q := sqrt_pos.mpr p
     field_simp; nlinarith [congrArg (fun z => z*sin x) (sq_sqrt p.le)]
-  · field_simp; ring
+  · field_simp <;> ring
 
 def tailTable (P Q : ℝ[X]) (L : Filter ℝ) (r : ℝ → ℝ) :=
   (P.degree < Q.degree → Tendsto r L (𝓝 0)) ∧

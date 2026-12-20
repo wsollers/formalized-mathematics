@@ -21,7 +21,7 @@ theorem exercise_4_5_7_coordinate (pos : 1 ≤ k) (a : Space m)
   | zero => exact ⟨⟨o,van⟩,fun f d => ⟨f,d,fun _ _ => rfl⟩⟩
   | succ m ih =>
     obtain ⟨r,t⟩ := ih (drop a) (face_open o (a 0))
-      (corollary_4_5_5_coordinate o (a 0) (fun j p h => van j p (by omega)))
+      (corollary_4_5_5_coordinate o (a 0) (fun j p h => van j p (by change j ≤ k+m at h; omega)))
     refine ⟨r,fun f d => ?_⟩
     obtain ⟨g,h,e⟩ := t f d
     obtain ⟨F,s,l⟩ := p148_l03 o (a 0) (van 1 le_rfl (by omega)) h

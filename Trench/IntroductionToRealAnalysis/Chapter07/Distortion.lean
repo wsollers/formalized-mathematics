@@ -1,9 +1,12 @@
 import Trench.IntroductionToRealAnalysis.Chapter07.Substitution
 import Lebl.BasicAnalysis2.Chapter10.Cantor
 
+import Lebl.BasicAnalysis2.Chapter10.SubstitutionDetails
+
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 MeasureTheory Set Metric Matrix
+open MeasureTheory hiding Content
+open Lebl.BasicAnalysis2.Chapter10 Set Metric Matrix
 open scoped Classical Matrix ENNReal
 variable {ι : Type} [Fintype ι] [Nonempty ι] [DecidableEq ι]
 
@@ -52,6 +55,7 @@ theorem lemma_7_3_10 {x : X ι} {r M : ℝ} {G : X ι → X ι} (p : 0 ≤ r)
   simp only [measureReal_def,Measure.addHaar_image_linearMap,Measure.addHaar_closedBall_mul volume _ q p,
     ENNReal.toReal_mul,ENNReal.toReal_ofReal (abs_nonneg _),ENNReal.toReal_ofReal (pow_nonneg q _),
     Measure.addHaar_closedBall_center volume x r,Module.finrank_pi,mul_assoc]
+  exact le_rfl
 
 theorem p508_l12_corrected {x : X ι} {r : ℝ} {G : X ι → X ι}
     (p : 0 ≤ r) (c : chart G (closedBall x r)) :

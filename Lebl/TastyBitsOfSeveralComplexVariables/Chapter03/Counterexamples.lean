@@ -31,9 +31,9 @@ theorem exercise_3_2_2_counterexample :
         norm_num at q
       exact (mul_ne_zero c (neg_ne_zero.mpr (inv_ne_zero (pow_ne_zero 2 hp.1)))) t.symm
     have an : AnalyticAt ℝ r p := Real.analyticAt_sin.comp (analyticAt_id.inv hp.1)
-    obtain ⟨V,s,o,v⟩ := mem_nhds_iff.mp (inter_mem
+    obtain ⟨V,s,o,v⟩ := _root_.mem_nhds_iff.mp (inter_mem
       (isOpen_compl_singleton.mem_nhds hp.1) (inter_mem an.eventually_analyticAt
-        (an.contDiffAt.continuousAt_fderiv (by simp)).eventually_ne nz))
+        (((an.contDiffAt (n := 1)).continuousAt_fderiv one_ne_zero).eventually_ne nz)))
     exact ⟨r,hp,V,o.mem_nhds v,o,fun _ h => (s h).2.1.contDiffAt.contDiffWithinAt,
       fun _ h => ⟨(s h).2.2,fun k => k.2,fun k => ⟨(s h).1,k⟩⟩⟩
   · intro G h e
@@ -52,7 +52,7 @@ theorem exercise_3_2_2_smooth {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ
   obtain ⟨_,ne,_,e⟩ := local_data hr
   have ex : ∃ x ∈ U, x ∉ closure M := by
     by_contra! t
-    obtain ⟨V,s,a,q⟩ := mem_nhds_iff.mp (inter_mem (o.mem_nhds hp) e)
+    obtain ⟨V,s,a,q⟩ := _root_.mem_nhds_iff.mp (inter_mem (o.mem_nhds hp) e)
     obtain ⟨_,W,w,b,f,_⟩ := hr
     have z : r =ᶠ[𝓝 p] fun _ => 0 := by
       filter_upwards [a.mem_nhds q,w] with y hy wy
@@ -100,7 +100,8 @@ theorem exercise_3_2_4_counterexample :
     holomorphic_trace s isOpen_univ (subset_univ _) (differentiableOn_const 0) contDiffOn_const,
     differentiableOn_const _,patch_diff (fun _ h => h),fun z h => by simp [patch,bound z h],?_⟩
   intro eq
-  simpa [patch] using eq (show (4:ℂ).re ≠ 2 by norm_num)
+  have q := eq (show (4:ℂ).re ≠ 2 by norm_num)
+  norm_num [patch] at q
 abbrev UnusedComponentCounterexample := exercise_3_2_4_counterexample
 
 private lemma union_boundary {A B : Set ℂ} (a : SmoothBoundary A) (b : SmoothBoundary B)
@@ -122,9 +123,9 @@ private lemma union_boundary {A B : Set ℂ} (a : SmoothBoundary A) (b : SmoothB
     simpa [closure_union,ny,show y ∉ Q from fun k => ny (subset_closure k)] using ey
   refine ⟨a.1.union b.1,fun x hx => ?_⟩
   rcases frontier_union_subset A B hx with h|h
-  · exact left a b.1 s x h
+  · exact left a b.1 s x h.1
   rw [union_comm]
-  exact left b a.1 s.symm x h
+  exact left b a.1 s.symm x h.2
 
 theorem exercise_3_2_11_a_counterexample :
     ∃ (U : Set ℂ) (f : ℂ → ℂ), SmoothBoundary U ∧ Bornology.IsBounded U ∧

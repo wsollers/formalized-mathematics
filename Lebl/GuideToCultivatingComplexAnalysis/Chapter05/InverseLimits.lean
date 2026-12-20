@@ -177,7 +177,7 @@ private lemma compactLift (o : PlaneDomain U) (v : PlaneDomain V)
 theorem exercise_5_6_3 (o : PlaneDomain U) (v : PlaneDomain V)
     (b : ∀ n, BijOn (F n) U V) (d : ∀ n, Holomorphic (F n) U)
     (l : CompactLimit F f U) (n : ¬∃ w, ∀ z ∈ U, f z = w) :
-    f '' U = V ∧ CompactLimit (fun i => invFunOn (F i) U) (invFunOn f U) V := by
+    f '' U = V ∧ CompactLimit (fun i => Function.invFunOn (F i) U) (Function.invFunOn f U) V := by
   have D := limitHolo o.1 d l
   have j := (corollary_5_4_9 o.1 o.2.isPreconnected d l fun i => (b i).injOn).resolve_right n
   have S : f '' U ⊆ V := by
@@ -191,7 +191,7 @@ theorem exercise_5_6_3 (o : PlaneDomain U) (v : PlaneDomain V)
       (injectiveOpen o.1 D j) ⟨_,S (mem_image_of_mem f hx),mem_image_of_mem f hx⟩
       fun _ h => compactLift o v b d l n h.1 h.2)
   have B : BijOn f U V := t ▸ j.bijOn_image
-  let g := invFunOn f U
+  let g := Function.invFunOn f U
   have J : InvOn g f U V := B.invOn_invFunOn
   have C := exercise_5_5_1 o.1 D B J
   refine ⟨t,(tendstoLocallyUniformlyOn_iff_forall_isCompact v.1).mp
@@ -211,7 +211,7 @@ theorem exercise_5_6_3 (o : PlaneDomain U) (v : PlaneDomain V)
     ((proposition_2_1_3 A).mono (sphere_subset_closedBall.trans m)) W
   refine ⟨V ∩ (ball y (δ/2) ∩ g ⁻¹' ball x (ε/2)),inter_mem self_mem_nhdsWithin
     (inter_mem (mem_nhdsWithin_of_mem_nhds (ball_mem_nhds _ (half_pos H)))
-      (C hy (ball_mem_nhds _ (half_pos hε)))),?_⟩
+      (C y hy (ball_mem_nhds _ (half_pos hε)))),?_⟩
   filter_upwards [Metric.tendstoUniformlyOn_iff.mp
     (l _ (sphere_subset_closedBall.trans m) (isCompact_sphere _ _)) (δ/2) (half_pos H)] with i hi
   intro w hw
@@ -234,7 +234,7 @@ theorem exercise_5_6_3 (o : PlaneDomain U) (v : PlaneDomain V)
     (fun z hz => (analytic o.1 (d i) z (m (ball_subset_closedBall hz))).sub analyticAt_const)
     (by rw [← R,e]; norm_num)
   have K := s (ball_subset_closedBall hz)
-  have G : invFunOn (F i) U w = z := by
+  have G : Function.invFunOn (F i) U w = z := by
     rw [← sub_eq_zero.mp k]
     exact (b i).invOn_invFunOn.1 K.1
   rw [G]

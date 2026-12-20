@@ -31,7 +31,7 @@ theorem exercise_2_2_16_b : Biholomorphism (fun z => z^2) right slitPlane := by
   · refine ⟨?_,?_,?_⟩
     · intro z hz
       have a : 0 < z.re := hz
-      rw [mem_slitPlane_iff,sq,mul_re,mul_im]
+      dsimp only; rw [mem_slitPlane_iff,sq,mul_re,mul_im]
       by_cases q : z.im = 0
       · left; rw [q]; nlinarith
       · right; rw [mul_comm z.im,← two_mul]; exact mul_ne_zero two_ne_zero (mul_ne_zero a.ne' q)
@@ -45,7 +45,7 @@ theorem exercise_2_2_16_b : Biholomorphism (fun z => z^2) right slitPlane := by
         rw [← rootSquare w,mem_slitPlane_iff,sq,mul_re,mul_im,e] at hw
         simp at hw; nlinarith
       rcases lt_or_gt_of_ne n with a|a
-      · exact ⟨-sqrt w,by simpa [right] using a,by rw [neg_sq,rootSquare]⟩
+      · exact ⟨-sqrt w,by simpa [right] using a,by dsimp only; rw [neg_sq,rootSquare]⟩
       · exact ⟨sqrt w,a,rootSquare _⟩
   · exact fun _ _ => differentiableAt_id.pow 2
   · exact fun z hz => exercise_2_2_16_a.2 z (fun e => by subst z; simp [right] at hz)
@@ -61,8 +61,8 @@ theorem exercise_2_2_20_a (p : ℂ) (r : ℝ) (hr : 0 < r) (h : 0 ∉ ball p r) 
     rw [mem_ball,dist_eq_norm,div_sub_one n,norm_div,div_lt_one (norm_pos_iff.mpr n)]
     exact lt_of_lt_of_le (by simpa [mem_ball,dist_eq_norm] using hz) a
   let f := fun z => sqrt p * sqrt (z/p)
-  have d : Holomorphic f (ball p r) := fun z hz => differentiableAt_const.mul
-    ((differentiableAt_sqrt (k hz)).comp z (differentiableAt_id.div_const p))
+  have d : Holomorphic f (ball p r) := fun z hz => (differentiableAt_const (sqrt p)).mul
+    ((differentiableAt_sqrt (k hz)).fun_comp' (f := fun w : ℂ => w / p) z (differentiableAt_id.div_const p))
   refine ⟨f,d,fun z hz => (d z hz).neg,fun z hz => ?_⟩
   have e : f z ^ 2 = z := by unfold f; rw [mul_pow,rootSquare,rootSquare]; field_simp
   refine ⟨fun m => ?_,e,by rw [neg_sq,e]⟩
@@ -83,7 +83,7 @@ theorem p037_l35 : ¬∃ f : ℂ → ℂ, ContinuousOn f {z | ‖z‖ = 1} ∧
   have one (t) : g t = 1 ∨ g t = -1 := by
     apply sq_eq_sq_iff_eq_or_eq_neg.mp
     unfold g; rw [div_pow,e _ (m t),div_self (pow_ne_zero 2 (n t)),one_pow]
-  have endp : g π = -g 0 := by simp [g,v,exp_pi_mul_I]
+  have endp : g π = -g 0 := by simp [g,v,exp_pi_mul_I,div_neg]
   have cross : ∃ t, (g t).re = 0 := by
     rcases one 0 with h0|h0
     · exact intermediate_value_univ₂ (a := π) (b := 0) (continuous_re.comp d)
@@ -128,6 +128,7 @@ private lemma joukCut (z : ℂ) (n : z ≠ 0) : jouk z ∈ cut ↔ ‖z‖ ≠ 1
     have b := sq_le_sq.mpr (show |z.re + z.re / normSq z| ≤ |(2:ℝ)| by simpa using k.2)
     rw [e] at b
     field_simp at b
+    rw [div_le_iff₀ (sq_pos_of_ne_zero a)] at b
     nlinarith [sq_pos_of_ne_zero (sub_ne_zero.mpr ne)]
 
 private lemma both (w : ℂ) (hw : w ∈ cut) :

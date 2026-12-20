@@ -48,7 +48,8 @@ theorem exercise_6_2_5 {f : Space n × ℂ → ℂ} (h : ∀ᶠ x in 𝓝 0, Dif
   let w : ℂ := (r/4 : ℝ)
   have wp : 0 < ‖w‖ := norm_pos_iff.mpr (by simp [w,rp.ne'])
   have b : ((0:Space n),w) ∈ ball (0 : Space n × ℂ) (r/2) := by
-    simp [w,mem_ball,Prod.norm_def,abs_of_pos rp]; linarith
+    rw [mem_ball_zero_iff,Prod.norm_def,norm_zero,show ‖w‖ = r/4 by simp [w, abs_of_pos rp]]
+    exact max_lt (by linarith) (by linarith)
   have c : ContinuousAt (fun x : Space n × ℂ => ‖x.2⁻¹ • x.1‖) (0,w) :=
     ((continuousAt_snd.inv₀ (norm_pos_iff.mp wp)).smul continuousAt_fst).norm
   obtain ⟨z,zr,za,ne⟩ : ∃ z : Space n × ℂ, z ∈ ball 0 (r/2) ∧ ‖z.2⁻¹ • z.1‖ < ε ∧
@@ -68,8 +69,8 @@ theorem exercise_6_2_5 {f : Space n × ℂ → ℂ} (h : ∀ᶠ x in 𝓝 0, Dif
   have ha : AnalyticAt ℂ g 0 := Complex.analyticAt_iff_eventually_differentiableAt.mpr (by
     have l : Differentiable ℂ (fun u : ℂ => tilt a (0,u)) := by fun_prop
     have r : Tendsto (fun u : ℂ => tilt a (0,u)) (𝓝 0) (𝓝 0) := by
-      simpa [tilt] using l.continuous.tendsto 0
-    exact (r.eventually h).mono fun _ m => m.comp _ (l _))
+      simpa [tilt] using! l.continuous.tendsto 0
+    exact (r.eventually h).mono fun _ m => m.comp _ (f := fun u => tilt a (0,u)) (l _))
   have hz : ¬ ∀ᶠ u in 𝓝 0, g u = 0 := by
     intro eq
     apply (along_segment d zr ne.2).2
@@ -87,7 +88,7 @@ theorem exercise_6_2_5 {f : Space n × ℂ → ℂ} (h : ∀ᶠ x in 𝓝 0, Dif
     rw [mul_comm]
     exact mul_le_mul za.le h (norm_nonneg _) e.le
   · rintro rfl
-    exact nv (by simpa [g,tilt,m,eq_comm] using ev.self_of_nhds)
+    exact nv (by simpa [g,tilt,show f (0,0) = 0 from m,eq_comm] using ev.self_of_nhds)
 abbrev SmallPreparationShear := @exercise_6_2_5
 
 section Lines
@@ -132,7 +133,7 @@ theorem p174_l34 (d : ∀ᶠ x in 𝓝 0, DifferentiableAt ℂ f x) (v : Space n
   suffices (fun α : (p018_l79 (n := n)) ⁻¹' {j} =>
       p022_l31 f 0 α.val * p018_l35 v α.val) = 0 by
     unfold p037_l34
-    rw [this]; simp
+    rw [this]; exact tsum_zero
   funext α
   have l : p018_l79 α.val = j := α.property
   have z : p022_l31 f 0 α.val = 0 := by
@@ -163,8 +164,8 @@ private lemma initial_form (d : ∀ᶠ x in 𝓝 0, DifferentiableAt ℂ f x)
     rw [p019_l57,eq,← hasSum_subtype_iff_indicator]
     change HasSum (fun α : S => c α.val * p018_l35 z α.val) ((0 : Space n → ℂ) z)
     rw [← e]
-    exact (summable_fintype _).hasSum
-  have z : Expands (0:Space n) 0 0 := Eventually.of_forall fun _ => by simp [p019_l57,p019_l30]
+    exact (hasSum_fintype _).summable.hasSum
+  have z : Expands (0:Space n) 0 0 := Eventually.of_forall fun _ => by unfold p019_l57 p019_l30; simp
   obtain ⟨α,b,m⟩ := (p169_l27.mp a).2
   have e := congrFun ((unique_coeff h).trans (unique_coeff z).symm) α
   have ne : (p018_l82 α : ℂ) ≠ 0 := by
@@ -172,7 +173,7 @@ private lemma initial_form (d : ∀ᶠ x in 𝓝 0, DifferentiableAt ℂ f x)
   simpa [show α ∈ S from b,c,p022_l31,ne,m] using e
 
 theorem p174_l39 {f : Space (n+1) → ℂ} (d : ∀ᶠ x in 𝓝 0, DifferentiableAt ℂ f x)
-    (a : definition_6_2_1 0 f = k) (B : Space n × ℂ ≃L[ℂ] Space (n+1))
+    (a : definition_6_2_1 0 f = k) (B : (Space n × ℂ) ≃L[ℂ] Space (n+1))
     {ε : ℝ} (e : 0 < ε) :
     ∃ b : Space n, ‖b‖ < ε ∧ analyticOrderAt (fun t : ℂ => f (B (tilt b (0,t)))) 0 = k := by
   let H := p037_l34 k (p022_l31 f 0)
@@ -238,7 +239,7 @@ theorem exercise_6_3_3 {U : Set (Space n)} {f : Space n → ℂ} (u : Chapter00.
     let P (t : ℂ) := t^(k+1)
     have pd : Differentiable ℂ P := by unfold P; fun_prop
     have der := (hasDerivAt_id' (G w)).pow (k+1)
-    have nz : ((k+1:ℕ):ℂ) * G w ^ (k+1-1) * 1 ≠ 0 := by simp [ng]
+    have nz : ((k+1:ℕ):ℂ) * G w ^ (k+1-1) * 1 ≠ 0 := by simp [ng]; exact_mod_cast Nat.succ_ne_zero k
     obtain ⟨H,r,s⟩ := local_inverse isOpen_univ pd.differentiableOn (mem_univ (G w))
       der.hasFDerivAt (by
         intro t u h
@@ -246,8 +247,7 @@ theorem exercise_6_3_3 {U : Set (Space n)} {f : Space n → ℂ} (u : Chapter00.
         simpa [smul_eq_mul,mul_comm] using h)
     change ∀ᶠ t in 𝓝 (G w ^ (k+1)), _ at s
     rw [l] at s
-    refine ((s.self_of_nhds.2.comp w (d.differentiableAt (u.1.mem_nhds hw.1)))
-      .congr_of_eventuallyEq ?_).differentiableWithinAt
+    refine ((s.self_of_nhds.2.comp w (d.differentiableAt (u.1.mem_nhds hw.1))).congr_of_eventuallyEq ?_).differentiableWithinAt
     filter_upwards [(c.continuousAt (o.mem_nhds hw)).eventually r] with j hj
     simpa [P,l,Function.comp] using hj.symm
   have bound : p040_l43 U (regularSet U f) G := by
@@ -280,4 +280,5 @@ theorem exercise_6_3_3 {U : Set (Space n)} {f : Space n → ℂ} (u : Chapter00.
   · nlinarith
 abbrev NonemptyZerosObstructSimpleConnectivity := @exercise_6_3_3
 
+end Lines
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter06

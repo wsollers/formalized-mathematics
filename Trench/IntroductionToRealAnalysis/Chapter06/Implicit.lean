@@ -28,8 +28,8 @@ abbrev DU {n m : ℕ} := @p429_l43 n m
 theorem p429_l107 (A : Mat m n) (B : Mat m m) (z : E n × E m) :
     let H := fun p : E n × E m => act A p.1 + act B p.2
     DX H z = A ∧ DU H z = B :=
-  ⟨valueOfDerivative ((act A).hasFDerivAt.add_const _),
-    valueOfDerivative ((act B).hasFDerivAt.const_add _)⟩
+  ⟨valueOfDerivative ((act A).hasFDerivAt.add_const (act B z.2)),
+    valueOfDerivative ((act B).hasFDerivAt.const_add (act A z.1))⟩
 
 theorem p430_l19 (A : Mat m n) (B : Mat m m) :
     (Matrix.fromBlocks (1 : Mat n n) (0 : Mat n m) A B).det = B.det := by
@@ -39,18 +39,20 @@ theorem p431_l37 {V : Set (E n × E m)} {H : E n × E m → E n × E m}
     (h : RightInvOn H (fun p => (p.1,F p)) V) (p : E n × E m) (hp : p ∈ V) :
     H p = (p.1,(H p).2) ∧ F (p.1,(H p).2) = p.2 := by
   have e : ((H p).1,F (H p)) = p := h hp
-  have a : (H p).1 = p.1 := congrArg Prod.fst e
-  rw [← a,Prod.mk.eta]; exact ⟨rfl,congrArg Prod.snd e⟩
+  have a := congrArg Prod.fst e
+  have b := congrArg Prod.snd e
+  dsimp only at a b
+  rw [← a,Prod.mk.eta]; exact ⟨rfl,b⟩
 
 theorem exercise_6_4_2 (h : S ∈ 𝓝 (x,u)) : ∃ N ∈ 𝓝 x, ∀ y ∈ N, (y,u) ∈ S :=
   ⟨_,(continuous_id.prodMk continuous_const).continuousAt.preimage_mem_nhds h,fun _ hy => hy⟩
 
 lemma splitBlocks (d : DifferentiableAt ℝ F (x,u)) (v : E n) (w : E m) :
     fderiv ℝ F (x,u) (v,w) = act (DX F (x,u)) v + act (DU F (x,u)) w := by
-  have l := d.hasFDerivAt.comp x (hasFDerivAt_prodMk_left x u)
-  have r := d.hasFDerivAt.comp u (hasFDerivAt_prodMk_right x u)
+  have l := d.hasFDerivAt.comp (f := fun y => (y,u)) x (hasFDerivAt_prodMk_left (𝕜 := ℝ) x u)
+  have r := d.hasFDerivAt.comp (f := fun y => (x,y)) u (hasFDerivAt_prodMk_right (𝕜 := ℝ) x u)
   change _ = act (D (fun y => F (y,u)) x) v + act (D (fun y => F (x,y)) u) w
-  rw [p392_l03 l.differentiableAt,p392_l03 r.differentiableAt,l.fderiv,r.fderiv]
+  erw [p392_l03 l.differentiableAt,p392_l03 r.differentiableAt,l.fderiv,r.fderiv]
   change _ = fderiv ℝ F (x,u) (v,0) + fderiv ℝ F (x,u) (0,w)
   rw [← map_add]; simp
 
@@ -61,7 +63,7 @@ theorem p430_l38 (o : IsOpen S) (c : ContDiffOn ℝ 1 F S) (z : F (x,u) = 0) :
 theorem p430_l41 (d : DifferentiableAt ℝ F (x,u)) (v : E n) (w : E m) :
     fderiv ℝ (fun p => (p.1,F p)) (x,u) (v,w) =
       (v,act (DX F (x,u)) v + act (DU F (x,u)) w) := by
-  rw [← splitBlocks d,((ContinuousLinearMap.fst ℝ (E n) (E m)).hasFDerivAt.prodMk
+  erw [← splitBlocks d,((ContinuousLinearMap.fst ℝ (E n) (E m)).hasFDerivAt.prodMk
     d.hasFDerivAt).fderiv]
   rfl
 
@@ -80,8 +82,8 @@ theorem p432_l26 (d : DifferentiableAt ℝ F (x,g x)) (h : DifferentiableAt ℝ 
 lemma solveBlock {A C : Mat m n} {B : Mat m m} (b : IsUnit B)
     (h : A+B*C = 0) : C = -(B⁻¹*A) := by
   have e : B*C = -A := add_eq_zero_iff_eq_neg.mp ((add_comm _ _).trans h)
-  have k := congrArg (B⁻¹ * ·) e
-  rwa [← Matrix.mul_assoc,B.nonsing_inv_mul (B.isUnit_iff_isUnit_det.mp b),one_mul,mul_neg] at k
+  have k := congrArg (fun M : Mat m n => B⁻¹ * M) e
+  rwa [← Matrix.mul_assoc,B.nonsing_inv_mul (B.isUnit_iff_isUnit_det.mp b),Matrix.one_mul,Matrix.mul_neg] at k
 
 theorem theorem_6_4_1 (o : IsOpen S) (h : (x,u) ∈ S) (c : ContDiffOn ℝ 1 F S)
     (z : F (x,u) = 0) (b : IsUnit (DU F (x,u))) :

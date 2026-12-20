@@ -243,9 +243,9 @@ theorem exercise_1_4_2_b {g : ℂ → Space n} (h : definition_1_4_5 g) :
   rintro ⟨_, a, ha, rfl⟩ hz
   let L : ↥Chapter00.UnitDisc → ↥(g '' Chapter00.UnitDisc) :=
     fun x => ⟨g x, mem_image_of_mem g x.property⟩
-  have hl : Continuous L := h.1.continuousOn.restrict.codRestrict _
+  have hl : Continuous L := h.1.continuousOn.restrict.codRestrict
     (fun x => mem_image_of_mem g x.property)
-  have ho := hl.isOpen_preimage _ isOpen_interior
+  have ho := hl.isOpen_preimage (interior {z : ↥(g '' Chapter00.UnitDisc) | p013_l45 z.val = 1}) isOpen_interior
   obtain ⟨W, hW, hw⟩ := isOpen_induced_iff.mp ho
   have hwa : a ∈ W := by
     change (⟨a, ha⟩ : ↥Chapter00.UnitDisc) ∈ Subtype.val ⁻¹' W
@@ -254,8 +254,8 @@ theorem exercise_1_4_2_b {g : ℂ → Space n} (h : definition_1_4_5 g) :
   filter_upwards [isOpen_ball.mem_nhds ha, hW.mem_nhds hwa] with z hd hwz
   have he : (⟨z, hd⟩ : ↥Chapter00.UnitDisc) ∈ Subtype.val ⁻¹' W := hwz
   rw [hw] at he
-  exact le_of_eq ((show p013_l45 (g z) = 1 from interior_subset he).trans
-    (show p013_l45 (g a) = 1 from interior_subset hz).symm)
+  exact le_of_eq ((show p013_l45 (g z) = 1 from interior_subset (s := {z : ↥(g '' Chapter00.UnitDisc) | p013_l45 z.val = 1}) he).trans
+    (show p013_l45 (g a) = 1 from interior_subset (s := {z : ↥(g '' Chapter00.UnitDisc) | p013_l45 z.val = 1}) hz).symm)
 abbrev SphereNowhereDenseInImage := @exercise_1_4_2_b
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter01

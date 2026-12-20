@@ -37,10 +37,11 @@ def polarTwo (x : E 2) (i j k : Fin 2) :=
 theorem polarEntries (x : E 2) (i k : Fin 2) :
     HasPartial (fun y => polar y k) (polarMap x i k) x i := by
   have d := ray x (axis i)
+  unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
   fin_cases k
-  · convert (d 0).mul (d 1).cos using 1
+  · convert! (d 0).mul (d 1).cos using 1
     fin_cases i <;> simp [polarMap,angularUnit,radialUnit,axis,EuclideanSpace.single_apply] <;> ring
-  · convert (d 0).mul (d 1).sin using 1
+  · convert! (d 0).mul (d 1).sin using 1
     fin_cases i <;> simp [polarMap,angularUnit,radialUnit,axis,EuclideanSpace.single_apply] <;> ring
 
 theorem example_5_4_5 {f : E 2 → ℝ} (x : E 2)
@@ -48,21 +49,22 @@ theorem example_5_4_5 {f : E 2 → ℝ} (x : E 2)
     (p : ∀ k, DifferentiableAt ℝ (slice f k) (polar x)) (i j : Fin 2) :
     Mixed (f ∘ polar) j i x = bilinear f (polar x) (polarMap x i) (polarMap x j) +
       ∑ k, part f (polar x) k * polarTwo x i j k := by
-  apply second _ d p (polarEntries x i) (polarEntries x j)
-  · exact Eventually.of_forall fun z => differentiableAt_piLp.mpr
+  refine second ?_ d p (polarEntries x i) (polarEntries x j) ?_
+  · exact Eventually.of_forall fun z => (differentiableAt_piLp 2).mpr
       (by intro k; fin_cases k <;> simp [polar] <;> fun_prop)
   intro k
   have q (z) := (polarEntries z i k).lineDeriv
   simp_rw [q]
   have r := ray x (axis j)
+  unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
   fin_cases i <;> fin_cases k
-  · convert (r 1).cos using 1
+  · convert! (r 1).cos using 1
     fin_cases j <;> simp [polarTwo,angularUnit,axis,EuclideanSpace.single_apply]
-  · convert (r 1).sin using 1
+  · convert! (r 1).sin using 1
     fin_cases j <;> simp [polarTwo,angularUnit,axis,EuclideanSpace.single_apply]
-  · convert (r 0).mul (r 1).sin.neg using 1
+  · convert! (r 0).mul (r 1).sin.neg using 1
     fin_cases j <;> simp [polarTwo,angularUnit,radialUnit,axis,EuclideanSpace.single_apply] <;> ring
-  · convert (r 0).mul (r 1).cos using 1
+  · convert! (r 0).mul (r 1).cos using 1
     fin_cases j <;> simp [polarTwo,angularUnit,radialUnit,axis,EuclideanSpace.single_apply] <;> ring
 
 theorem exercise_5_4_9 {f : E 2 → ℝ} (x : E 2) (a : x 0 ≠ 0)
@@ -73,10 +75,12 @@ theorem exercise_5_4_9 {f : E 2 → ℝ} (x : E 2) (a : x 0 ≠ 0)
       Mixed h 0 0 x+part h x 0/x 0+Mixed h 1 1 x/x 0^2 := by
   intro h
   unfold h
-  rw [example_5_4_5 x d p,example_5_4_5 x d p,(example_5_4_2 x d.self_of_nhds 0).lineDeriv]
+  rw [example_5_4_5 x d p,example_5_4_5 x d p]
+  unfold part
+  rw [(example_5_4_2 x d.self_of_nhds 0).lineDeriv]
   simp [bilinear,Fin.sum_univ_succ,polarMap,polarTwo,angularUnit,radialUnit]
   field_simp
-  linear_combination -(x 0)^2*(Mixed f 0 0 (polar x)+Mixed f 1 1 (polar x)) *
+  linear_combination -(x 0)*(Mixed f 0 0 (polar x)+Mixed f 1 1 (polar x)) *
     sin_sq_add_cos_sq (x 1)
 
 theorem exercise_5_4_10 {f : E 2 → ℝ} {S : Set (E 2)} {a b : E 2 → ℝ} {x : E 2}
@@ -118,7 +122,7 @@ theorem exercise_5_4_13 {f : E 3 → ℝ} (x : E 3)
       sin (x 2)*(-part f (globe x) 0*sin (x 1)+part f (globe x) 1*cos (x 1)) := by
   intro a b
   have l : ∀ᶠ z in 𝓝 x, DifferentiableAt ℝ globe z :=
-    Eventually.of_forall fun z => differentiableAt_piLp.mpr
+    Eventually.of_forall fun z => (differentiableAt_piLp 2).mpr
       (by intro i; fin_cases i <;> simp [globe] <;> fun_prop)
   let C := ![-sin (x 2)*sin (x 1),sin (x 2)*cos (x 1),0]
   have e (j k : Fin 3) : HasPartial (fun z => part (fun y => globe y k) z 0)
@@ -127,13 +131,13 @@ theorem exercise_5_4_13 {f : E 3 → ℝ} (x : E 3)
       fun z => (globePartial z _ k).lineDeriv]
     have q := ray x (axis j)
     unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
-    fin_cases k <;> simp [globeRates,axis,EuclideanSpace.single_apply]
-    · convert (q 2).sin.mul (q 1).cos using 1
-      fin_cases j <;> simp [axis,EuclideanSpace.single_apply,C] <;> ring
-    · convert (q 2).sin.mul (q 1).sin using 1
-      fin_cases j <;> simp [axis,EuclideanSpace.single_apply,C] <;> ring
-    · convert (q 2).cos using 1
-      fin_cases j <;> simp [axis,EuclideanSpace.single_apply,C]
+    fin_cases k <;> simp [globeRates,axis,EuclideanSpace.single_apply,Matrix.cons_val_two]
+    · convert! (q 2).sin.mul (q 1).cos using 1 <;>
+      fin_cases j <;> norm_num [axis,EuclideanSpace.single_apply,C,Matrix.cons_val_two,Fin.ext_iff,Pi.mul_def] <;> ring
+    · convert! (q 2).sin.mul (q 1).sin using 1 <;>
+      fin_cases j <;> norm_num [axis,EuclideanSpace.single_apply,C,Matrix.cons_val_two,Fin.ext_iff,Pi.mul_def] <;> ring
+    · convert! (q 2).cos using 1 <;>
+      fin_cases j <;> norm_num [axis,EuclideanSpace.single_apply,C,Matrix.cons_val_two,Fin.ext_iff,Pi.mul_def]
   have r := second (i := 0) (j := 0) (C := fun _ => 0) l d p
     (globePartial x _) (globePartial x _) (e 0)
   have w := second (i := 0) (j := 1) (C := C) l d p

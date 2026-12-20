@@ -16,9 +16,12 @@ private lemma shiftedEdge (a : ℝ) (z w : ℂ)
       apply intervalIntegral.integral_congr_Ioo_of_le (by linarith)
       intro t ht
       have eq : square =ᶠ[𝓝 t] fun u => Edge z w (u-a) :=
-        (Ioo_mem_nhds ht.1 ht.2).mono fun _ hu => h _ hu
+        (Filter.eventually_mem_set.mpr (Ioo_mem_nhds ht.1 ht.2)).mono fun _ hu => h _ hu
       have D := (edgeD z w (t-a)).scomp t ((hasDerivAt_id' t).sub_const a)
-      rw [eq.eq_of_nhds,eq.deriv_eq,D.deriv]
+      dsimp only
+      rw [eq.eq_of_nhds,eq.deriv_eq]
+      change _ * deriv (Edge z w ∘ fun u => u - a) t = _
+      rw [D.deriv]
       simp [V,(edgeD _ _ _).deriv,sub_eq_add_neg]
     _ = _ := by
       rw [intervalIntegral.integral_comp_add_right,add_neg_cancel,show a+1+ -a = 1 by ring]
@@ -30,19 +33,19 @@ theorem p061_l55 (h : ContinuousOn f (square '' Icc 0 4)) :
   let P : Track univ := ⟨0,4,square,example_3_1_2.1.1,mapsTo_univ _ _⟩
   refine ⟨⟨P,rfl,rfl,rfl,[(1,P)],fun _ _ => rfl,by simp [P,Track.closed,example_3_1_2.1.2]⟩,?_⟩
   have A : Line square 0 1 f = side 0 1 f := by
-    convert shiftedEdge (f := f) 0 0 1 ?_ using 1 <;> try norm_num
+    convert shiftedEdge (f := f) 0 0 1 ?_ using 1 <;> try norm_num only [Nat.cast_ofNat,zero_add]
     intro t ht; simp [square,show t ≤ 1 by linarith [ht.2],Edge,definition_3_1_12]
   have B : Line square 1 2 f = side 1 (1+I) f := by
-    convert shiftedEdge (f := f) 1 1 (1+I) ?_ using 1 <;> try norm_num
+    convert shiftedEdge (f := f) 1 1 (1+I) ?_ using 1 <;> try norm_num only [Nat.cast_ofNat,zero_add]
     intro t ht
     simp [square,ht.1.not_ge,show t ≤ 2 by linarith [ht.2],Edge,definition_3_1_12]; ring
   have C : Line square 2 3 f = side (1+I) I f := by
-    convert shiftedEdge (f := f) 2 (1+I) I ?_ using 1 <;> try norm_num
+    convert shiftedEdge (f := f) 2 (1+I) I ?_ using 1 <;> try norm_num only [Nat.cast_ofNat,zero_add]
     intro t ht
     simp [square,ht.1.not_ge,show ¬t ≤ 1 by linarith [ht.1],show t ≤ 3 by linarith [ht.2],
       Edge,definition_3_1_12]; ring
   have D : Line square 3 4 f = side I 0 f := by
-    convert shiftedEdge (f := f) 3 I 0 ?_ using 1 <;> try norm_num
+    convert shiftedEdge (f := f) 3 I 0 ?_ using 1 <;> try norm_num only [Nat.cast_ofNat,zero_add]
     intro t ht
     simp [square,ht.1.not_ge,show ¬t ≤ 1 by linarith [ht.1],show ¬t ≤ 2 by linarith [ht.1],
       Edge,definition_3_1_12]; ring
@@ -70,7 +73,7 @@ theorem p062_l40 {w : ℂ} :
   · have B : b = 0 := by linarith
     have C : c = 0 := by linarith
     have A : a = 1 := by linarith
-    exact mem_iUnion₂.mpr ⟨y,left_mem_segment ℝ _ _,by simp [A,B,C]⟩
+    exact mem_iUnion₂.mpr ⟨y,left_mem_segment ℝ _ _,by simp [A,B,C,left_mem_segment]⟩
   refine mem_iUnion₂.mpr ⟨(b/(b+c)) • y + (c/(b+c)) • z,⟨_,_,
     div_nonneg hb (add_nonneg hb hc),div_nonneg hc (add_nonneg hb hc),
     by rw [← add_div,div_self e],rfl⟩,a,b+c,ha,add_nonneg hb hc,by linarith,?_⟩
@@ -98,13 +101,14 @@ private lemma positiveSide {a b : ℂ} (h : 0 < b.im*a.re - b.re*a.im) :
   have eq : side a b (fun w => w⁻¹) = ∫ t in (0:ℝ)..1, G t := by
     apply intervalIntegral.integral_congr
     intro t _
+    dsimp only
     rw [(edgeD _ _ _).deriv]
     exact (mul_comm _ _).trans (div_eq_mul_inv _ _).symm
   refine ⟨n,?_⟩
   rw [eq]
   change 0 < RCLike.im (∫ t in (0:ℝ)..1, G t)
   rw [← intervalIntegral.intervalIntegral_im (c.intervalIntegrable 0 1)]
-  exact intervalIntegral.integral_pos zero_lt_one c.im.continuousOn
+  exact intervalIntegral.integral_pos zero_lt_one (Complex.continuous_im.comp c).continuousOn
     (fun t _ => (pos t).le) ⟨0,by simp,pos 0⟩
 
 theorem p063_l23 :
@@ -261,7 +265,7 @@ theorem p065_l68 {p a : ℂ} {u : ℕ → ℂ} {δ : ℝ} (d : 0 < δ)
 abbrev RemainderPreventsDerivative := @p065_l68
 
 theorem p066_l10 : ∃ A B : Set ℂ, Convex ℝ A ∧ Convex ℝ B ∧ ¬ Convex ℝ (A ∪ B) := by
-  refine ⟨{0},{1},convex_singleton _ _,convex_singleton _ _,?_⟩
+  refine ⟨{0},{1},convex_singleton _,convex_singleton _,?_⟩
   intro k
   have j := k (show (0:ℂ) ∈ ({0} ∪ {1} : Set ℂ) by simp)
     (show (1:ℂ) ∈ ({0} ∪ {1} : Set ℂ) by simp)

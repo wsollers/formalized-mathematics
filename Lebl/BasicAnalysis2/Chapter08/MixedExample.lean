@@ -22,20 +22,20 @@ private theorem saddlePartials (z : E 2) :
   · have d := ((x.mul_const (z 1)).mul ((x.pow 2).sub_const (z 1^2))).fun_div
       ((x.pow 2).add_const (z 1^2)) (by simpa using b)
     simp [saddle,axis]
-    convert d using 1
-    simp [slopeX]; field_simp; ring
+    convert! d using 1
+    simp [slopeX]; field_simp <;> ring
   · have d := ((y.const_mul (z 0)).mul ((y.pow 2).const_sub (z 0^2))).fun_div
       ((y.pow 2).const_add (z 0^2)) (by simpa using b)
     simp [saddle,axis]
-    convert d using 1
-    simp [slopeX,add_comm (z 1^2) (z 0^2)]; field_simp; ring
+    convert! d using 1
+    simp [slopeX,add_comm (z 1^2) (z 0^2)]; field_simp <;> ring
 
 private theorem smallSlope (x y : ℝ) : |slopeX x y| ≤ 2*|y| := by
   by_cases h : x^2+y^2 = 0
-  · simp [slopeX,h]; positivity
+  · simp [slopeX,h]
   rw [slopeX,abs_mul,mul_comm 2]
   apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
-  rw [abs_div,abs_of_nonneg (sq_nonneg _),div_le_iff₀ (sq_pos_of_ne_zero h),abs_le]
+  rw [abs_div,abs_of_nonneg (sq_nonneg (x^2+y^2)),div_le_iff₀ (sq_pos_of_ne_zero h),abs_le]
   constructor <;> nlinarith [sq_nonneg (x^2),sq_nonneg (y^2),sq_nonneg (x*y)]
 
 private theorem slopeCont (i j : Fin 2) (h : i ≠ j) :
@@ -58,22 +58,22 @@ theorem exercise_8_6_2_a : ∀ i, (∀ z, HasPartial saddle (part saddle z i) z 
     Continuous (fun z => part saddle z i) := by
   intro i; fin_cases i
   · have e (z) : part saddle z 0 = slopeX (z 0) (z 1) := (saddlePartials z).1.lineDeriv
-    simp_rw [e]; exact ⟨fun z => (saddlePartials z).1,slopeCont 0 1 (by decide)⟩
+    simp only [Fin.reduceFinMk] <;> simp_rw [e]; exact ⟨fun z => (saddlePartials z).1,slopeCont 0 1 (by decide)⟩
   · have e (z) : part saddle z 1 = -slopeX (z 1) (z 0) := (saddlePartials z).2.lineDeriv
-    simp_rw [e]; exact ⟨fun z => (saddlePartials z).2,(slopeCont 1 0 (by decide)).neg⟩
+    simp only [Fin.reduceFinMk] <;> simp_rw [e]; exact ⟨fun z => (saddlePartials z).2,(slopeCont 1 0 (by decide)).neg⟩
 abbrev ContinuousFirstPartials := exercise_8_6_2_a -- 62:33-41 Bound each rational slope by twice the magnitude of the transverse coordinate.
 
 private theorem slopeAxis (y : ℝ) : slopeX 0 y = -y := by
   by_cases h : y = 0
   · simp [h,slopeX]
-  simp [slopeX]; field_simp; ring
+  simp [slopeX]; field_simp <;> ring
 
 private theorem slopeAcross (x : ℝ) (hx : x ≠ 0) :
     HasDerivAt (fun y => slopeX x y) 1 0 := by
   let r (y : ℝ) := (x^4+4*x^2*y^2-y^4)/(x^2+y^2)^2
   have d : DifferentiableAt ℝ r 0 := by unfold r; fun_prop (disch := simp [hx])
-  have e : r 0 = 1 := by simp [r]; field_simp; ring
-  simpa [e] using (hasDerivAt_id' (0:ℝ)).mul d.hasDerivAt
+  have e : r 0 = 1 := by simp [r]; field_simp <;> ring
+  simpa [e] using! (hasDerivAt_id' (0:ℝ)).mul d.hasDerivAt
 
 private theorem saddleMixed (z : E 2) :
     HasPartial (fun x => part saddle x 1) (Mixed saddle 0 1 z) z 0 ∧
@@ -85,12 +85,14 @@ private theorem saddleMixed (z : E 2) :
   by_cases h : z = 0
   · subst z
     simp [HasPartial,definition_8_3_8,HasLineDerivAt,part,lineDeriv,axis,slopeAxis,hasDerivAt_id']
+    simpa using! (hasDerivAt_id' (0:ℝ)).neg
   have d (i j : Fin 2) (e : z i^2+z j^2 ≠ 0) :
       DifferentiableAt ℝ (fun x : E 2 => slopeX (x i) (x j)) z := by
     unfold slopeX; fun_prop (disch := exact pow_ne_zero _ e)
   have w := (d 1 0 (by rw [add_comm]; exact radialNe h)).neg.hasFDerivAt.hasLineDerivAt (axis 0)
   have v := (d 0 1 (radialNe h)).hasFDerivAt.hasLineDerivAt (axis 1)
   unfold part
+  simp only [Pi.neg_def] at w
   rw [w.lineDeriv,v.lineDeriv]; exact ⟨w,v⟩
 
 theorem exercise_8_6_2_b : (∀ z,

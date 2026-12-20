@@ -78,7 +78,7 @@ theorem example_2_1_8 :
 
 -- @48:25-47 AsymmetricSineLimits
 theorem example_2_1_9 :
-    let g := fun x : ℝ => (x+|x|*(1+x))/x * sin (1/x)
+    let g := fun x : ℝ => (x+|x| * (1+x))/x * sin (1/x)
     Tendsto g (𝓝[<] 0) (𝓝 0) ∧ ¬ ∃ l, Tendsto g (𝓝[>] 0) (𝓝 l) := by
   dsimp only
   constructor
@@ -94,7 +94,7 @@ theorem example_2_1_9 :
     rw [add_zero] at t
     refine t.congr' ?_
     filter_upwards [self_mem_nhdsWithin] with x (p : 0 < x)
-    rw [abs_of_pos p]; field_simp; ring
+    simp only [Pi.div_apply]; rw [abs_of_pos p]; field_simp; ring
 
 -- @48:42-46 RightSineAttainsFullBand
 theorem p048_l42 (δ y : ℝ) (p : 0 < δ) (hy : y ∈ Icc (-2:ℝ) 2) :
@@ -106,7 +106,7 @@ theorem p048_l42 (δ y : ℝ) (p : 0 < δ) (hy : y ∈ Icc (-2:ℝ) 2) :
   have sub := (ordConnected_Ioo.uIcc_subset hu hv)
   have t : ContinuousOn (fun x : ℝ => (2+x)*sin (1/x)) (uIcc u v) := by
     apply ContinuousOn.mul (by fun_prop)
-    exact (continuousOn_const.div continuousOn_id fun x hx => (sub hx).1.ne').sin
+    exact Real.continuous_sin.comp_continuousOn (continuousOn_const.div continuousOn_id fun x hx => (sub hx).1.ne')
   obtain ⟨x,hx,h⟩ := intermediate_value_uIcc t (show y ∈ uIcc ((2+u)*sin (1/u)) ((2+v)*sin (1/v)) by
     rw [e,d]; exact mem_uIcc_of_le (by linarith [hy.1,hu.1]) (by linarith [hy.2,hv.1]))
   exact ⟨x,sub hx,h⟩
@@ -129,7 +129,7 @@ theorem example_2_1_10 :
 -- @47:9-19 ShiftedSignHasNoLimit
 theorem p047_l09 : ¬ ∃ l, Tendsto (fun x : ℝ => x+|x|/x) (𝓝[≠] 0) (𝓝 l) := by
   rintro ⟨l,h⟩
-  simp_rw [add_comm] at h
+  rw [show (fun x : ℝ => x+|x|/x) = (fun x => |x|/x+x) from funext fun x => add_comm _ _] at h
   have k := theorem_2_1_6.mp h
   linarith [tendsto_nhds_unique k.1 example_2_1_10.2.1,tendsto_nhds_unique k.2 example_2_1_10.1]
 
@@ -140,7 +140,7 @@ theorem exercise_2_1_7_a :
   constructor <;> refine tendsto_const_nhds.congr' ?_
   · filter_upwards [self_mem_nhdsWithin] with x (p : x < 0); simp [abs_of_neg p]
   · filter_upwards [self_mem_nhdsWithin] with x (p : x > 0)
-    rw [abs_of_pos p]; field_simp; ring
+    rw [abs_of_pos p]; field_simp <;> ring
 
 -- @58:68-72 OneSidedPhaseCancellation
 theorem exercise_2_1_7_b :
@@ -156,7 +156,7 @@ theorem exercise_2_1_7_b :
     apply sinNoRight
     refine ⟨(l-0)/2,((h.sub t.2).div_const 2).congr' ?_⟩
     filter_upwards [self_mem_nhdsWithin] with x (p : x > 0)
-    dsimp; rw [abs_of_pos p]; ring
+    simp [abs_of_pos p] <;> ring
 
 -- @58:73-76 AbsoluteFactorAtSimpleRoot
 theorem exercise_2_1_7_c :
@@ -179,7 +179,7 @@ theorem exercise_2_1_7_c :
     filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds
       (lt_mem_nhds (by norm_num : (0:ℝ) < 1))] with x (p : x < 1) (u : 0 < x)
     rw [abs_of_neg (sub_neg.mpr p),show x^2+x-2 = (x-1)*(x+2) by ring]
-    field_simp [sub_ne_zero.mpr p.ne]; ring
+    field_simp [sub_ne_zero.mpr p.ne] <;> ring
   · refine (theorem_2_1_6.mp (t 1)).2.congr' ?_
     filter_upwards [self_mem_nhdsWithin] with x (p : x > 1)
     have : 0 < x := by linarith

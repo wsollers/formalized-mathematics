@@ -13,7 +13,7 @@ theorem exercise_5_2_10 (o : IsOpen U) (s : closedBall (0:ℂ) 1 ⊆ U)
     f z = transform 0 1 f z + 1/z * (τ⁻¹ * circleIntegral f 0 1) := by
   have h : Holomorphic (fun w => w*f w) (U \ {0}) :=
     fun w hw => differentiableAt_fun_id.mul (d w hw)
-  have b : BoundedNear (fun w => w*f w) 0 := by simpa [clearPower] using v.2.1
+  have b : BoundedNear (fun w => w*f w) 0 := by simpa [clearPower,BoundedNear] using v.2.1
   obtain ⟨G,D,E⟩ := theorem_5_2_2 o (s (mem_closedBall_self zero_le_one)) h b
   have H := theorem_3_2_15 (((p027_l15 o).mp D).mono s) hz
   have a (w) (hw : w ∈ sphere (0:ℂ) 1) : w ∈ U \ {0} :=
@@ -23,13 +23,14 @@ theorem exercise_5_2_10 (o : IsOpen U) (s : closedBall (0:ℂ) 1 ⊆ U)
   have C := (proposition_2_1_3 d).mono (show sphere (0:ℂ) 1 ⊆ U \ {0} from fun _ hw => a _ hw)
   have T : circleIntegral (fun w => G w/(w-z)) 0 1 =
       circleIntegral f 0 1 + z*circleIntegral (fun w => f w/(w-z)) 0 1 := by
-    rw [← circleIntegral.integral_const_mul,← circleIntegral.integral_add
+    erw [← circleIntegral.integral_const_mul,← circleIntegral.integral_add
       (C.circleIntegrable zero_le_one)
       ((continuousOn_const.mul (C.div (continuousOn_id.sub continuousOn_const) k)).circleIntegrable
         zero_le_one)]
     apply circleIntegral.integral_congr zero_le_one
     intro w hw
-    rw [← E (a w hw)]
+    simp only [Pi.mul_apply,Pi.div_apply,Pi.sub_apply,id_eq]
+    erw [← E (a w hw)]
     field_simp [k w hw]
     <;> ring
   rw [transform,T,← E ⟨s (ball_subset_closedBall hz),n⟩] at H
@@ -106,7 +107,7 @@ theorem p135_l04 (t : ℝ) :
   rw [ofReal_sin,Complex.sin]
   unfold z
   field_simp [I_ne_zero]
-  <;> ring
+  <;> ring_nf <;> simp [I_sq]
 abbrev TrigCircleIdentities := p135_l04
 
 theorem p135_l54 (x : ℝ) : Real.cos (3*x) = (exp (I*(3*x))).re := by
@@ -149,7 +150,7 @@ private lemma singleCubicMoment {P : Polynomial ℂ} {a x y z C : ℂ} {r : ℝ}
   obtain ⟨b,c,l⟩ := circleData h (subset_univ (closedBall a r))
   have W : ∀ w ∈ ball a r, f w = 0 → w = x := by
     intro w hw e
-    simpa [f,F,n,ne_of_mem_of_not_mem hw j,ne_of_mem_of_not_mem hw k] using e
+    simpa [f,F,n,sub_eq_zero,ne_of_mem_of_not_mem hw j,ne_of_mem_of_not_mem hw k] using e
   have H := p138_l18 isOpen_univ b c d (by rw [roundTrace]; exact v)
     (by rwa [l]) u (by rwa [l])
   rw [roundAlong] at H
@@ -213,7 +214,7 @@ theorem exercise_5_4_5 (P : Polynomial ℂ) (d : P.natDegree = 3) (v : P.eval 0 
     (fun j => (D x j).not_ge (A x hx).2.le) (fun j => (D y j).not_ge (B y hy).2.le) l
     (fun q => by rw [f]; ring)).symm.trans t
   subst x; subst y; subst z
-  have L : P.leadingCoeff*((0-(2*I+1))*I*(-5)) = 1 := by rw [← v,f]; ring
+  have L : P.leadingCoeff*((0-(2*I+1))*I*(-5)) = 1 := by rw [f 0] at v; linear_combination v
   intro q
   rw [f,eq_div_iff (right_ne_zero_of_mul_eq_one L)]
   linear_combination (q-(2*I+1))*(q+I)*(q-5)*L
@@ -241,7 +242,7 @@ abbrev NonstrictComparisonAutomatic := p139_l35
 
 theorem p139_l13 {ε : ℂ} (h : ‖ε‖ < 1) :
     count (fun z : ℂ => (z-ε)*(z+ε)) (ball 0 1) = 2 := by
-  have E := strictDisc isOpen_univ one_pos (subset_univ _)
+  have E := strictDisc (p := 0) isOpen_univ one_pos (subset_univ _)
     (f := fun z => z^2) (g := fun z => (z-ε)*(z+ε))
     (fun _ _ => differentiableAt_fun_id.pow _) (by intro z _; fun_prop) (by
       intro z hz

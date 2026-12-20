@@ -23,7 +23,7 @@ theorem p117_l24 (s : Set E) (f : E → ℝ) (x : E) :
   · filter_upwards [self_mem_nhdsWithin] with r hr
     exact h.trans_le (iInf_le_of_le r (iInf_le _ (show 0 < r from hr)))
   obtain ⟨r,d,k⟩ : ∃ r > 0, Spread s f x r < b := by
-    simpa only [Osc,p117_l26,iInf_lt_iff] using h
+    simpa only [Osc,p117_l26,iInf_lt_iff,exists_prop] using! h
   filter_upwards [Ioo_mem_nhdsGT d] with y hy using (m hy.2.le).trans_lt k
 abbrev SpreadLimit := @p117_l24 -- 117:24-29 Monotonicity in the radius gives the one-sided limit.
 
@@ -68,7 +68,7 @@ theorem proposition_10_4_1 (u : x ∈ s) : ContinuousWithinAt f s x ↔ Osc s f 
   intro ε e
   have v : Osc s f x < ENNReal.ofReal ε := h.symm ▸ ENNReal.ofReal_pos.mpr e
   obtain ⟨r,d,k⟩ : ∃ r > 0, Spread s f x r < ENNReal.ofReal ε := by
-    simpa only [Osc,p117_l26,iInf_lt_iff] using v
+    simpa only [Osc,p117_l26,iInf_lt_iff,exists_prop] using! v
   refine ⟨r,d,fun y hy l => ?_⟩
   have a := (ediam_image_le_iff.mp (show ediam (f '' (ball x r ∩ s)) ≤ Spread s f x r from le_rfl)
     y ⟨l,hy⟩ x ⟨mem_ball_self d,u⟩).trans_lt k
@@ -79,7 +79,7 @@ theorem p118_l09 (s : Set E) (f : E → ℝ) (ε : ℝ≥0∞) : IsOpen {x | Osc
   apply Metric.isOpen_iff.mpr
   intro x hx
   obtain ⟨r,d,k⟩ : ∃ r > 0, Spread s f x r < ε := by
-    simpa only [mem_setOf_eq,Osc,p117_l26,iInf_lt_iff] using hx
+    simpa only [mem_setOf_eq,Osc,p117_l26,iInf_lt_iff,exists_prop] using! hx
   refine ⟨r/2,half_pos d,fun y hy => ?_⟩
   have m : ball y (r/2) ∩ s ⊆ ball x r ∩ s := by
     rintro z ⟨u,v⟩
@@ -90,7 +90,7 @@ theorem p118_l09 (s : Set E) (f : E → ℝ) (ε : ℝ≥0∞) : IsOpen {x | Osc
 abbrev SmallOscillationOpen := @p118_l09 -- 118:9-27 A half-radius neighborhood retains the strict oscillation bound.
 theorem proposition_10_4_2 (c : IsClosed s) (f : E → ℝ) (ε : ℝ≥0∞) :
     IsClosed {x ∈ s | ε ≤ Osc s f x} := by
-  simpa [compl_setOf,not_lt] using c.inter (p118_l09 s f ε).isClosed_compl
+  simpa [compl_setOf,not_lt,Set.inter_def] using c.inter (p118_l09 s f ε).isClosed_compl
 abbrev LargeOscillationClosed := @proposition_10_4_2 -- 118:4-28 The high-oscillation subset of a closed domain is closed.
 
 theorem p117_l31 (x : ℝ) :
@@ -128,16 +128,16 @@ theorem exercise_10_4_6 (r : Riemann s f) (q : Riemann s g) :
   obtain ⟨C,c,b⟩ := r.2.1
   obtain ⟨D,d,h⟩ := q.2.1
   constructor
-  · apply ofRegular r.1 ⟨max C D,le_max_of_le_left c,fun x hx => ?_⟩
-    · rcases max_choice (f x) (g x) with l|l <;> rw [l]
+  · refine ofRegular r.1 ⟨max C D,le_max_of_le_left c,fun x hx => ?_⟩ ?_
+    · dsimp only; rcases max_choice (f x) (g x) with l|l <;> rw [l]
       · exact le_max_of_le_left (b x hx)
       exact le_max_of_le_right (h x hx)
-    filter_upwards [regularOfRiemann r,regularOfRiemann q] with x u v hx using (u hx).max (v hx)
-  apply ofRegular r.1 ⟨max C D,le_max_of_le_left c,fun x hx => ?_⟩
-  · rcases min_choice (f x) (g x) with l|l <;> rw [l]
+    filter_upwards [regularOfRiemann r,regularOfRiemann q] with x u v hx using (u hx).sup (v hx)
+  refine ofRegular r.1 ⟨max C D,le_max_of_le_left c,fun x hx => ?_⟩ ?_
+  · dsimp only; rcases min_choice (f x) (g x) with l|l <;> rw [l]
     · exact le_max_of_le_left (b x hx)
     exact le_max_of_le_right (h x hx)
-  filter_upwards [regularOfRiemann r,regularOfRiemann q] with x u v hx using (u hx).min (v hx)
+  filter_upwards [regularOfRiemann r,regularOfRiemann q] with x u v hx using (u hx).inf (v hx)
 abbrev RiemannLattice := @exercise_10_4_6 -- 121:53-64 Both binary extrema remain integrable.
 
 theorem p122_l04 (r : Riemann s f) :
@@ -169,7 +169,7 @@ theorem exercise_10_4_8_a {p q : X ι → X ι} {v : Set (X ι)} (hs : IsCompact
   filter_upwards [avoids z] with x u hx
   have w : ContinuousWithinAt f t (p x) := by
     by_contra bad; exact u ⟨p x,⟨m hx,bad⟩,l hx⟩
-  exact w.comp x (c x hx) m
+  exact w.comp (c x hx) m
 abbrev RiemannComposition := @exercise_10_4_8_a -- 122:14-17 A differentiable left inverse sends the exceptional subset back to a null set.
 
 theorem corollary_10_4_4 (r : Riemann s f) (q : Riemann s g) (a : ℝ) :

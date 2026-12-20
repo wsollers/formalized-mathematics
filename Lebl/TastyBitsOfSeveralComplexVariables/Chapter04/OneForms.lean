@@ -18,11 +18,12 @@ def firstExact (U : Set (Space n)) : Prop :=
   ∀ g : FormOne n, (∀ i, ContDiffOn ℝ ∞ (g i) U) → Compatible U g → ∃ u, Solves U g u
 
 lemma db_single (a : Column n) (i : Fin n) (x) : db a {i} x = B i (a ∅) x := by
-  simp [db,p138_l30,signAt]
+  simp [db,p138_l30,signAt,Finset.filter_singleton]
 
 lemma db_pair (a : Column n) {i j : Fin n} (h : i < j) (x) :
     db a {i,j} x = B i (a {j}) x - B j (a {i}) x := by
-  simp [db,p138_l30,signAt,h,h.ne,h.ne',not_lt.mpr h.le,sub_eq_add_neg,Finset.filter_insert]
+  simp [db,p138_l30,signAt,h,h.ne,h.ne',not_lt.mpr h.le,sub_eq_add_neg,Finset.filter_insert,Finset.filter_singleton,Finset.erase_insert_of_ne h.ne']
+  rw [show Finset.erase {i,j} j = {i} by ext k; simp; grind]
 
 theorem p139_l13 (o : IsOpen U) {a : Column n} (h : degree U 0 a) :
     Cycle U 0 a ↔ DifferentiableOn ℂ (a ∅) U := by
@@ -95,7 +96,7 @@ lemma first_iff (o : IsOpen U) : Subsingleton (Dolbeault o 0 1) ↔ firstExact U
 theorem p141_l35 (g : FormOne 1) (U : Set (Space 1)) : Compatible U g := by
   intro i j
   rw [Subsingleton.elim i j]
-  exact EqOn.refl _ _
+  exact fun _ _ => rfl
 abbrev PlaneAutomaticCompatibility := p141_l35
 
 theorem exercise_4_4_15 {g : FormOne n} (i : Fin n)

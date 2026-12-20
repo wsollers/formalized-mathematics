@@ -42,7 +42,7 @@ theorem left_infinite (b : ℝ) :
     Edge (Iic b) (· ≥ ·) f L ↔ Tendsto f atBot (𝓝 L) := by
   refine edge_iff (Iic_mem_atBot b) (fun c _ => eventually_le_atBot c) (fun u hu => ?_)
   obtain ⟨c,k⟩ := mem_atBot_sets.mp hu
-  exact ⟨min b c,min_le_left _ _,fun x _ hx => k x (le_trans hx (min_le_right _ _))⟩
+  exact ⟨min b c,mem_Iic.mpr (min_le_left _ _),fun x _ hx => k x (le_trans hx (min_le_right _ _))⟩
 
 theorem closed_edge (h : a ∈ s) {R : ℝ → ℝ → Prop}
     (e : ∀ x ∈ s, R x a) (w : ∀ x ∈ s, R a x → x = a) :
@@ -102,7 +102,7 @@ theorem theorem_3_4_13 (o : s.OrdConnected) (i : LocalOn f t)
         rcases min_choice (g x) (g y) with z|z <;> rw [z]; exact A hx; exact A hy)
       _ (show max (g x) (g y) ∈ t from by
         rcases max_choice (g x) (g y) with z|z <;> rw [z]; exact A hx; exact A hy)
-      (min_le_max _ _)
+      (min_le_max)
     have S := o.out hx hy
     exact ((theorem_3_3_18 e (fun z hz => (j _ (S hz)).mono S) (k _ hx _ hy e.le)
       (m.imp (fun u => u.mono S) (fun u => u.mono S)) b.2.1).2 _).mp ⟨b,rfl⟩
@@ -170,7 +170,7 @@ theorem p175_l05_counterexample :
   let D := fun x : ℝ => 18*x^2-18*x+4
   have d (x : ℝ) : HasDerivAt G (D x) x := by
     have i := hasDerivAt_id' x
-    convert ((((i.pow 3).const_mul 6).sub ((i.pow 2).const_mul 9)).add
+    convert! ((((i.pow 3).const_mul 6).sub ((i.pow 2).const_mul 9)).add
       (i.const_mul 4)).add_const 2 using 1
     unfold D; norm_num <;> ring
   have C : Continuous D := by unfold D; fun_prop

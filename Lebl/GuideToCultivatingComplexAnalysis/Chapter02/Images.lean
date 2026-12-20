@@ -35,7 +35,7 @@ theorem p037_l17 (z : ℂ) (n : z ≠ 0) :
   refine ⟨?_,?_,?_⟩
   · rw [div_eq_iff d.ne']; constructor <;> intro <;> nlinarith
   · rw [div_eq_iff d.ne']; constructor <;> intro <;> nlinarith
-  · rw [← neg_lt_iff_pos_add',← lt_sub_iff_add_lt,lt_div_iff₀ d,div_lt_iff₀ d]
+  · rw [← neg_lt_iff_pos_add',← lt_sub_iff_add_lt,neg_div, neg_neg, div_lt_iff₀ d,← neg_div,div_lt_iff₀ d]
     constructor <;> rintro ⟨u,v⟩ <;> constructor <;> nlinarith
 abbrev InvertTangentCircles := p037_l17
 
@@ -60,15 +60,15 @@ theorem exercise_2_2_18 :
     · intro eq
       have u := congrArg g (show shifted z⁻¹ = mid from eq)
       rw [show g (shifted z⁻¹) = z from l hz] at u
-      exact n hz (u.trans (by simp [g,mid,mul_div_right_comm, pn]))
+      exact n hz (u.trans (by unfold g mid; rw [show (π:ℂ)*I/2/π = I/2 by field_simp,sub_self,inv_zero]))
     · rw [show shifted (g w)⁻¹ = w from r hw]; exact hw.1
     · intro z hz
-      exact differentiableAt_const.mul ((differentiableAt_id.inv (n hz)).add_const _)
+      exact (differentiableAt_const (π:ℂ)).mul ((differentiableAt_id.inv (n hz)).add_const _)
     · intro w hw; exact ((differentiableAt_id.div_const _).sub_const _).inv (k hw)
   have m : mid ∈ strip := by simp [mid,strip,div_im,Real.pi_pos]; all_goals linarith [Real.pi_pos]
   have q : (cay ∘ exp) mid = 0 := by
     simp [mid,cay,mul_div_right_comm,exp_pi_div_two_mul_I]
-  apply composeBio a
+  refine composeBio (g := cay ∘ exp) a ?_
   apply restrictBio exercise_2_2_15_b diff_subset (fun _ h => h.1)
   intro z hz
   have i := exercise_2_2_15_b.1.injOn
@@ -90,7 +90,7 @@ private lemma Mparts {z : ℂ} (n : 1+z ≠ 0) :
     (z.im = 0 → (1 < (M z).re ↔ z.re * (1+z.re) < 0)) := by
   have d := normSq_pos.mpr n
   have e : (M z).re = (1 - ‖z‖^2)/normSq (1+z) := by
-    unfold M; rw [div_re,← normSq_eq_norm_sq,normSq_apply]; simp; ring
+    unfold M; rw [div_re,← normSq_eq_norm_sq]; simp [normSq_apply]; ring
   have i : (M z).im = (-2*z.im)/normSq (1+z) := by
     unfold M; rw [div_im]; simp; ring
   rw [e,i,gt_iff_lt,lt_div_iff₀ d,div_lt_iff₀ d,div_ne_zero_iff]
@@ -111,7 +111,7 @@ private lemma mb : Biholomorphism M disc right := by
   have b {z : ℂ} (hz : z ∈ right) : 1+z ≠ 0 := by
     intro e; have h := congrArg re e; simp at h; linarith [show 0 < z.re from hz]
   have d (z : ℂ) (n : 1+z ≠ 0) : DifferentiableAt ℂ M z :=
-    (differentiableAt_const.sub differentiableAt_id).div (differentiableAt_const.add differentiableAt_id) n
+    ((differentiableAt_const (1:ℂ)).sub differentiableAt_id).div ((differentiableAt_const (1:ℂ)).add differentiableAt_id) n
   have l : LeftInvOn M M disc := fun z hz => (u z (a hz)).1
   have r : RightInvOn M M right := fun z hz => (u z (b hz)).1
   exact ⟨⟨fun _ hz => (Mparts (a hz)).1.mpr hz,l.injOn,
@@ -126,7 +126,7 @@ private lemma upperSquare : Biholomorphism (fun z => z^2) halfDisc slitDisc := b
   refine ⟨?_,?_,?_⟩
   · rintro z ⟨h,k⟩
     refine ⟨by rw [norm_pow]; nlinarith [norm_nonneg z],?_⟩
-    rw [sq,mul_re,mul_im]
+    dsimp only; rw [sq,mul_re,mul_im]
     by_cases e : z.re = 0
     · left; rw [e]; nlinarith
     · right; rw [mul_comm z.im,← two_mul]; exact mul_ne_zero two_ne_zero (mul_ne_zero e k.ne')
@@ -142,7 +142,7 @@ private lemma upperSquare : Biholomorphism (fun z => z^2) halfDisc slitDisc := b
       intro e; rw [← a,sq,mul_re,mul_im,e] at kw
       simp at kw; nlinarith
     rcases lt_or_gt_of_ne i with h|h
-    · exact ⟨-sqrt w,⟨by simpa using l,by simpa using h⟩,by rw [neg_sq,a]⟩
+    · exact ⟨-sqrt w,⟨by simpa using l,by simpa using h⟩,by dsimp only; rw [neg_sq,a]⟩
     · exact ⟨sqrt w,⟨l,h⟩,a⟩
 
 theorem exercise_2_2_19 :
@@ -152,7 +152,7 @@ theorem exercise_2_2_19 :
     apply restrictBio exercise_2_2_16_b (fun _ h => h.2.1) (fun _ h => Or.inr h.2.ne')
     intro z hz
     have a : 0 < z.re := hz
-    simp only [quarter,halfDisc,mem_setOf,norm_pow,sq,mul_im,a,true_and]
+    simp only [quarter,halfDisc,mem_setOf,norm_mul,sq,mul_im,a,true_and]
     rw [mul_comm z.im,← two_mul,← mul_assoc,mul_pos_iff_of_pos_left (by positivity : 0 < 2*z.re)]
     exact and_congr_left' (by constructor <;> intro <;> nlinarith [norm_nonneg z])
   have k {z : ℂ} (hz : z ∈ disc) := Mparts (slitPlane_ne_zero (mem_slitPlane_of_norm_lt_one hz))
@@ -174,6 +174,7 @@ theorem exercise_2_2_19 :
     apply restrictBio exercise_2_2_16_b (fun _ h => h.1) (fun _ h => Or.inr (ne_of_lt h))
     intro z hz
     have h : 0 < z.re := hz
+    change _ ↔ (z^2).im < 0
     simp [lowerRight,h,sq,mul_im,mul_comm z.im,← two_mul,mul_neg_iff,
       not_lt.mpr h.le,show ¬(2:ℝ) < 0 by norm_num]
   have rot : Biholomorphism (fun z => I*z) {z | z.im < 0} right := by

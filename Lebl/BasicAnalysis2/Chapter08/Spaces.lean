@@ -150,7 +150,7 @@ theorem p011_l30 [FiniteDimensional ℝ V] : finrank ℝ V = 0 ↔ Subsingleton 
   Module.finrank_zero_iff
 abbrev ZeroDimension := @p011_l30 -- 11:30-33 Dimension zero characterizes the trivial space.
 
-theorem p011_l31 (x : V) : LinearIndepOn ℝ id {x} ↔ x ≠ 0 := linearIndepOn_singleton_iff
+theorem p011_l31 (x : V) : LinearIndepOn ℝ id {x} ↔ x ≠ 0 := linearIndepOn_singleton_iff (R := ℝ) (v := id) (i := x)
 abbrev IndependentSingleton := @p011_l31 -- 11:30-31 A one-element family is independent precisely for a nonzero member.
 
 theorem p011_l32 {s : Set V} (h : LinearIndepOn ℝ id s) : (0:V) ∉ s := fun hz =>
@@ -167,7 +167,7 @@ theorem p011_l34 : LinearIndependent ℝ (![plane 1 1,plane 0 1] : Fin 2 → E 2
     ∀ v : Fin 3 → E 2, ¬ LinearIndependent ℝ v := by
   constructor
   · apply linearIndependent_of_top_le_span_of_card_eq_finrank
-    · simpa [Matrix.range_cons_cons_empty] using example_8_1_9.ge
+    · simpa [Matrix.range_cons_cons_empty,Set.pair_comm (plane 1 1)] using example_8_1_9.ge
     · simp [E]
   · intro v hv
     simpa [E] using hv.fintype_card_le_finrank
@@ -188,7 +188,7 @@ theorem p011_l48_corrected (x : Fin n → V) (a : Fin n → ℝ) (k : Fin n)
   have e := eq_neg_of_add_eq_zero_left h
   calc
     x k = (a k)⁻¹ • (a k • x k) := (inv_smul_smul₀ hk _).symm
-    _ = _ := by rw [e,← Finset.sum_neg_distrib,Finset.smul_sum]; simp [div_eq_mul_inv,mul_comm,mul_smul]
+    _ = _ := by rw [e,← Finset.sum_neg_distrib,Finset.smul_sum]; simp [div_eq_mul_inv,← mul_smul,mul_comm]
 abbrev IsolateOneCoefficient := @p011_l48_corrected -- 11:41-49 Divide every other coefficient by the chosen pivot.
 
 abbrev p011_l50 := @linearIndependent_iff'

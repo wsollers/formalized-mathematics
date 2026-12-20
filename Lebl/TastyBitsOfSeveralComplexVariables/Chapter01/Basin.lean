@@ -15,17 +15,17 @@ namespace Basin
 private def bump (i j : Fin n) (x : Space n) : Space n :=
   (3 * (x j)^2 : ℂ) • Pi.single i (1 : ℂ)
 
-private def shear (i j : Fin n) (x : Space n) := x + bump i j x
+private def shear (c : ℂ) (i j : Fin n) (x : Space n) := x + c • bump i j x
 
-private lemma shear_bij {i j : Fin n} (h : i ≠ j) : Bijective (shear i j) := by
-  let g := fun x => x - bump i j x
-  have hl : LeftInverse g (shear i j) := by
+private lemma shear_bij (c : ℂ) {i j : Fin n} (h : i ≠ j) : Bijective (shear c i j) := by
+  let g := fun x => x - c • bump i j x
+  have hl : LeftInverse g (shear c i j) := by
     intro x
-    have e : shear i j x j = x j := by simp [shear,bump,Pi.single_apply,h.symm]
-    have b : bump i j (shear i j x) = bump i j x := by unfold bump; rw [e]
-    change shear i j x - bump i j (shear i j x) = x
+    have e : shear c i j x j = x j := by simp [shear,bump,Pi.single_apply,h.symm]
+    have b : bump i j (shear c i j x) = bump i j x := by unfold bump; rw [e]
+    change shear c i j x - c • bump i j (shear c i j x) = x
     rw [b,shear,add_sub_cancel_right]
-  have hr : RightInverse g (shear i j) := by
+  have hr : RightInverse g (shear c i j) := by
     intro x
     have e : g x j = x j := by simp [g,bump,Pi.single_apply,h.symm]
     have b : bump i j (g x) = bump i j x := by unfold bump; rw [e]
@@ -47,37 +47,35 @@ private lemma example_map (i j : Fin n) (h : i ≠ j) :
     ∃ F : Space n → Space n, Differentiable ℂ F ∧ Bijective F ∧ contracts F ∧
       ∃ p ∉ small n, F p = p := by
   let L := fun x : Space n => (4 : ℂ)⁻¹ • x
-  let F := shear j i ∘ L ∘ shear i j
+  let F := shear (4⁻¹) j i ∘ L ∘ shear 1 i j
   have hL : Bijective L := by
     let G := fun x : Space n => (4 : ℂ) • x
     have hl : LeftInverse G L := fun _ => smul_inv_smul₀ (by norm_num) _
     have hr : RightInverse G L := fun _ => inv_smul_smul₀ (by norm_num) _
     exact ⟨hl.injective,hr.surjective⟩
   refine ⟨F,by unfold F shear L bump; fun_prop,
-    (shear_bij h.symm).comp (hL.comp (shear_bij h)),?_,?_⟩
+    (shear_bij _ h.symm).comp (hL.comp (shear_bij _ h)),?_,?_⟩
   · intro x hx
     have ht := mem_ball_zero_iff.mp hx
-    let u := L (shear i j x)
+    let u := L (shear 1 i j x)
     have hu : ‖u‖ ≤ (1/2) * ‖x‖ := by
       unfold u L
       rw [norm_smul,norm_inv]
       norm_num
-      have hs : ‖shear i j x‖ ≤ ‖x‖ + 3 * ‖x‖^2 :=
-        (norm_add_le x (bump i j x)).trans (by linarith [bump_bound i j x])
+      have hs : ‖shear 1 i j x‖ ≤ ‖x‖ + 3 * ‖x‖^2 :=
+        by simpa only [shear,one_smul] using (norm_add_le x (bump i j x)).trans (show ‖x‖ + ‖bump i j x‖ ≤ ‖x‖ + 3 * ‖x‖^2 by linarith [bump_bound i j x])
       nlinarith [norm_nonneg x]
     have hb : ‖bump j i u‖ ≤ 3 * ((1/2) * ‖x‖)^2 :=
       (bump_bound j i u).trans (by gcongr)
-    have e : (4 : ℂ) • F x - x = bump i j x + (4 : ℂ) • bump j i u := by
-      change (4 : ℂ) • (u + bump j i u) - x = _
-      rw [smul_add,show (4 : ℂ) • u = shear i j x from smul_inv_smul₀ (by norm_num) _,
-        shear]
+    have e : (4 : ℂ) • F x - x = bump i j x + bump j i u := by
+      change (4 : ℂ) • (u + (4 : ℂ)⁻¹ • bump j i u) - x = _
+      rw [smul_add,show (4 : ℂ) • u = shear 1 i j x from smul_inv_smul₀ (by norm_num) _,
+        smul_inv_smul₀ (by norm_num : (4:ℂ) ≠ 0),shear,one_smul]
       abel
     have he : ‖(4 : ℂ) • F x - x‖ ≤ 6 * ‖x‖^2 := by
       rw [e]
       apply (norm_add_le _ _).trans
-      rw [norm_smul]
-      norm_num
-      linarith [bump_bound i j x]
+      nlinarith [bump_bound i j x]
     refine ⟨?_,he⟩
     have h₁ := norm_sub_norm_le ((4 : ℂ) • F x) x
     rw [norm_smul] at h₁
@@ -125,7 +123,7 @@ private lemma remainder (hc : contracts F) (k : ℕ) {x : Space n} (hx : x ∈ s
     apply (norm_add_le _ _).trans
     rw [norm_smul]
     norm_num
-    linarith [(hc x hx).2]
+    linarith! [(hc x hx).2,sq_nonneg ‖x‖]
 
 private lemma tail_bound (hc : contracts F) (k m : ℕ) {x : Space n} (hx : x ∈ small n) :
     dist (A F (k+m) x) (A F m x) ≤ (9/16 : ℝ)^m * (16 * ‖x‖^2) := by
@@ -183,7 +181,7 @@ private lemma local_limit (hd : Differentiable ℂ F) (hc : contracts F) :
       (ContinuousLinearMap.proj i : Space n →L[ℂ] ℂ).uniformContinuous
     apply holo_limit isOpen_ball (hπ.comp_tendstoUniformlyOn ht).tendstoLocallyUniformlyOn
     intro k
-    have d : Differentiable ℂ (A F k) := (hd.iterate k).const_smul _
+    have d : Differentiable ℂ (A F k) := (hd.iterate k).const_smul ((4 : ℂ)^k)
     exact of_joint isOpen_ball (differentiable_pi.mp d i).differentiableOn
   · rw [hasFDerivAt_iff_isLittleO_nhds_zero]
     apply Asymptotics.IsBigO.trans_isLittleO _ (Asymptotics.isLittleO_norm_pow_id

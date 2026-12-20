@@ -6,7 +6,8 @@ import Mathlib.Topology.Instances.Matrix
 
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixB
-open Lebl.BasicAnalysis1.Chapter07 Lebl.BasicAnalysis2.Chapter08
+open Lebl.BasicAnalysis1.Chapter07 hiding E
+open Lebl.BasicAnalysis2.Chapter08
 open Set Metric Function
 open scoped NNReal Matrix
 
@@ -94,7 +95,8 @@ theorem p290_l25 {z y : E n} {r : ℝ} (hr : 0 < r) (sub : closedBall z r ⊆ V)
   obtain ⟨u,hu,e,_⟩ := ContractingWith.exists_fixedPoint' isClosed_closedBall.isComplete
     self k hz (edist_ne_top _ _)
   refine ⟨u,sub hu,?_⟩
-  simpa [IsFixedPt,g,update,sub_eq_zero,eq_comm] using e
+  simp [IsFixedPt,g,update] at e
+  exact (A.symm.injective (sub_eq_zero.mp e)).symm
 abbrev ClosedBallGivesNearbyPreimages := @p290_l25
 
 abbrev p291_l14 := @p053_l17

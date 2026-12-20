@@ -41,7 +41,7 @@ private lemma upperRotation {F : ℂ → ℂ} (h : F ∈ Automorphisms upper) (e
     simp at r w
     simp [r,w] at v
   have E : exp (θ*I) = (c+s*I)/(c-s*I) := by
-    rw [div_eq_iff l]
+    rw [eq_div_iff l]
     have plus : (c:ℂ)+s*I = exp (((θ/2:ℝ):ℂ)*I) := by
       rw [exp_mul_I,ofReal_sin,ofReal_cos]
     have minus : (c:ℂ)-s*I = exp (-(((θ/2:ℝ):ℂ)*I)) := by
@@ -57,7 +57,7 @@ private lemma upperRotation {F : ℂ → ℂ} (h : F ∈ Automorphisms upper) (e
   have A := u _ (b.mapsTo hz)
   simp only [Function.comp_apply,i.1 hz,E] at A
   unfold cay at A
-  field_simp [l,n z hz,n _ (h.1.mapsTo hz)] at A
+  rw [div_mul_div_comm, div_eq_div_iff (n _ (h.1.mapsTo hz)) (mul_ne_zero l (n z hz))] at A
   apply mul_left_cancel₀ (show (2:ℂ)*I ≠ 0 by exact mul_ne_zero (by norm_num) I_ne_zero)
   linear_combination A - (2 * I * s) * I_sq
 
@@ -68,7 +68,7 @@ theorem exercise_3_5_7 {f : ℂ → ℂ} (h : f ∈ Automorphisms upper) :
   have hw : w ∈ upper := h.1.mapsTo (by simp [upper])
   have p : 0 < w.im := hw
   have n : (w.im : ℂ) ≠ 0 := ofReal_ne_zero.mpr p.ne'
-  have E : ((fun z => (z-w.re)/w.im) ∘ f) I = I := by
+  have E : ((fun z : ℂ => (z-w.re)/w.im) ∘ f) I = I := by
     change (w-w.re)/w.im = I
     rw [div_eq_iff n,mul_comm]; exact sub_eq_iff_eq_add'.mpr (re_add_im w).symm
   obtain ⟨c,s,v,l⟩ := upperRotation (composeBio h (normalizeUpper w hw)) E
@@ -83,7 +83,7 @@ theorem exercise_3_5_7 {f : ℂ → ℂ} (h : f ∈ Automorphisms upper) :
     have ce : c = 0 := by simpa [se] using h
     simp [ce,se] at v
   push_cast
-  refine ⟨N,(div_eq_iff N).mpr ?_⟩
+  refine ⟨N,(eq_div_iff N).mpr ?_⟩
   have L := l z hz
   simp only [Function.comp_apply] at L
   field_simp [n] at L

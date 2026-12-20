@@ -36,10 +36,12 @@ theorem exercise_10_4_12 (a : Riemann s f) (b : Riemann t g) :
         rw [abs_mul]
         exact mul_le_mul (p _ hx.1) (q _ hx.2) (abs_nonneg _) c⟩
     filter_upwards [h.quasiMeasurePreserving.ae m,h.quasiMeasurePreserving.ae n] with x p q hx
-    exact ((p hx.1).comp x (show ContinuousWithinAt (fun y : X (ι ⊕ κ) i => y (.inl i))
-      (crossBox s t) x by fun_prop) (fun _ u => u.1)).mul
-      ((q hx.2).comp x (show ContinuousWithinAt (fun y : X (ι ⊕ κ) j => y (.inr j))
-        (crossBox s t) x by fun_prop) (fun _ u => u.2))
+    have a' : ContinuousWithinAt f s (fun i => x (.inl i)) := p hx.1
+    have b' : ContinuousWithinAt g t (fun j => x (.inr j)) := q hx.2
+    exact (a'.comp (show ContinuousWithinAt (fun (y : X (ι ⊕ κ)) i => y (.inl i))
+      (crossBox s t) x by apply Continuous.continuousWithinAt; exact continuous_pi fun _ => continuous_apply _) (fun _ u => u.1)).mul
+      (b'.comp (show ContinuousWithinAt (fun (y : X (ι ⊕ κ)) j => y (.inr j))
+        (crossBox s t) x by apply Continuous.continuousWithinAt; exact continuous_pi fun _ => continuous_apply _) (fun _ u => u.2))
   refine ⟨r,?_⟩
   rw [bridge r,bridge a,bridge b,← setIntegral_prod_mul]
   have e := setIntegral_map_equiv (μ := volume) (axes ι κ)
@@ -59,7 +61,9 @@ theorem exercise_10_2_7 (a : Riemann s f) (b : IsCompact t) :
     Riemann (crossBox s t) (fun x => f (fun i => x (.inl i))) ∧
     RInt (crossBox s t) (fun x => f (fun i => x (.inl i))) = volume.real t * RInt s f := by
   obtain ⟨c,e⟩ := example_10_1_9 b 1
-  simpa [tensor,e,mul_comm] using exercise_10_4_12 a c
+  have h := exercise_10_4_12 a c
+  unfold tensor at h
+  simpa [e,mul_comm] using h
 abbrev IgnoredVariable := @exercise_10_2_7 -- 107:56-64 The independent direction contributes its full volume.
 
 theorem p103_l11 {a b c d : ℝ} (h : a ≤ b) (k : c ≤ d) {F : ℝ → ℝ → ℝ}
@@ -112,8 +116,9 @@ theorem p107_l53 {x : ℝ} (hx : 0 < x) :
     (∫ y in (0:ℝ)..1, SingularKernel y x) = -(1/(1+x^2)) := by
   have d (y : ℝ) : HasDerivAt (fun t => t/(x^2+t^2)) (SingularKernel x y) y := by
     have r := (hasDerivAt_id' y).div (((hasDerivAt_id' y).pow 2).const_add (x^2))
-      (by positivity)
-    convert r using 1
+      (show x^2+y^2 ≠ 0 by positivity)
+    convert! r using 1
+    simp only [Pi.pow_apply]
     unfold SingularKernel p107_l42
     ring
   have c : Continuous (SingularKernel x) :=
@@ -122,7 +127,7 @@ theorem p107_l53 {x : ℝ} (hx : 0 < x) :
     rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun y _ => d y) (c.intervalIntegrable _ _)]
     simp [add_comm]
   have a : (fun y => SingularKernel y x) = fun y => -SingularKernel x y := by
-    funext y; unfold SingularKernel p107_l42; rw [add_comm y,← neg_div,neg_sub]
+    funext y; unfold SingularKernel p107_l42; rw [add_comm (y^2),← neg_div,neg_sub]
   exact ⟨e,by rw [a,intervalIntegral.integral_neg,e]⟩
 abbrev SingularSlices := @p107_l53 -- 107:35-55 Both sections at positive outer parameters have elementary primitives.
 

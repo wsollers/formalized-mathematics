@@ -114,7 +114,7 @@ abbrev ExponentialQuotientBound := @p088_l03
 theorem proposition_6_19 (n : ℕ) :
     Tendsto (fun x => x ^ n / SeriesExp x) atTop (𝓝 0) := by
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds
-    (tendsto_const_nhds.div_atTop tendsto_id) ?_ ?_
+    ((tendsto_const_nhds (x := ((n + 1)! : ℝ))).div_atTop tendsto_id) ?_ ?_
   · filter_upwards [eventually_gt_atTop 0] with x hx using (p088_l03 hx n).1.le
   · filter_upwards [eventually_gt_atTop 0] with x hx using (p088_l03 hx n).2.le
 
@@ -130,7 +130,7 @@ abbrev ExponentialDominatesPolynomials := p089_l37
 theorem p088_l20 {f : ℝ → ℝ} (hf : Differentiable ℝ f) (he : deriv f = f) (x : ℝ) :
     HasDerivAt (fun y => f y / SeriesExp y) 0 x := by
   have h := (hf x).hasDerivAt.div (p086_l52.2.2.1 x) (p087_l65 x).2.ne'
-  simpa [he] using h
+  simpa [he,Pi.div_def] using! h
 
 abbrev QuotientDerivativeVanishes := @p088_l20
 

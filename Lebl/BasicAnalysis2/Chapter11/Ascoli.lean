@@ -83,6 +83,8 @@ theorem p174_l22 (F : ι → C(X,E)) (h : BoundedAtEachPoint (fun i => F i))
   have q : Equicontinuous (fun i : range F => (i.val : X → E)) := by
     choose j hj using fun i : range F => i.property
     simpa only [Function.comp_def,hj] using e.equicontinuous.comp j
+  haveI : T2Space (UniformOnFun X E {K | IsCompact K}) := UniformOnFun.t2Space_of_covering
+    (eq_univ_iff_forall.mpr fun x => mem_sUnion_of_mem (mem_singleton x) isCompact_singleton)
   refine ArzelaAscoli.isCompact_closure_of_isClosedEmbedding
     (𝔖 := {s : Set X | IsCompact s}) (F := fun f : C(X,E) => (f : X → E))
     (fun _ hs => hs) ContinuousMap.isUniformEmbedding_toUniformOnFunIsCompact.isClosedEmbedding
@@ -124,7 +126,7 @@ theorem corollary_11_6_11 [NormedSpace ℝ E] {a b : ℝ} (f d : ℕ → ℝ →
     ∃ g : C(Icc a b,E), ∃ s : ℕ → ℕ, StrictMono s ∧
       TendstoUniformly (fun i x => f (s i) x.val) g atTop := by
   have l (n) : LipschitzWith M (fun x : Icc a b => f n x) :=
-    ((convex_Icc a b).lipschitzOnWith_of_nnnorm_hasDerivWithin_le (hd n) (hm n)).restrict
+    fun x y => (convex_Icc a b).lipschitzOnWith_of_nnnorm_hasDerivWithin_le (hd n) (hm n) x.property y.property
   let F (n) : C(Icc a b,E) := ⟨_,(l n).continuous⟩
   refine (theorem_11_6_9 F ?_ (LipschitzWith.uniformEquicontinuous _ M l)).2
   intro x
@@ -143,7 +145,7 @@ theorem exercise_11_6_3 (F : ℕ → C(X,ℂ)) (p : X) (hp : ∀ n, F n p = 0)
     have t : ContinuousAt (fun r : ℝ => C*r^α) 0 := by fun_prop (disch := positivity)
     obtain ⟨δ,d,k⟩ := Metric.continuousAt_iff.mp t ε h
     exact ⟨δ,d,fun x y r n => (b n x y).trans_lt (by
-      simpa [Real.zero_rpow a.ne',Real.dist_eq,abs_of_nonneg (by positivity : 0 ≤ C*dist x y^α)]
+      simpa [Real.zero_rpow a.ne',Real.dist_eq,abs_of_pos c,abs_of_nonneg (by positivity : 0 ≤ dist x y^α)]
         using k (x := dist x y) (by simpa))⟩
   obtain ⟨g,s,hs,t⟩ := (theorem_11_6_9 F (fun x => ⟨C*dist x p^α,fun n => by
     simpa [hp] using b n x p⟩) e).2

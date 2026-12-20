@@ -21,8 +21,8 @@ abbrev reciprocal : Sequence := fun n => 1 / idx n
 abbrev swing : Sequence := fun n => (-1 : ℝ) ^ (n+1)
 abbrev odds (n : ℕ) := 2*n
 abbrev evens (n : ℕ) := 2*n+1
-theorem oddsStrict : StrictMono odds := by unfold odds; intro i j h; omega
-theorem evensStrict : StrictMono evens := by unfold evens; intro i j h; omega
+theorem oddsStrict : StrictMono odds := by intro i j h; unfold odds; omega
+theorem evensStrict : StrictMono evens := by intro i j h; unfold evens; omega
 theorem idxPos (n : ℕ) : 0 < idx n := by unfold idx; positivity
 theorem idxMono : Monotone idx := by intro i j h; unfold idx; gcongr
 
@@ -188,6 +188,7 @@ theorem example_2_1_12 : StrictMono harmonicPartial ∧
     Real.tendsto_sum_range_one_div_nat_succ_atTop.comp (tendsto_add_atTop_nat 1)
   have d : ¬conv harmonicPartial := fun ⟨_,h⟩ => not_tendsto_atTop_of_tendsto_nhds h t
   refine ⟨m, fun i j h => ?_, fun b => d ⟨_,tendsto_atTop_ciSup m.monotone b⟩,d⟩
+  dsimp only
   rw [step i,step j,add_sub_cancel_left,add_sub_cancel_left]
   exact p055_l09.2.1 (Nat.succ_le_succ h)
 abbrev HarmonicGrowth := example_2_1_12
@@ -200,9 +201,11 @@ abbrev ApproachBothBounds := @proposition_2_1_13
 
 def definition_2_1_14 (x : Sequence) (k : ℕ) : Sequence := fun i => x (i+k)
 abbrev Tail := definition_2_1_14
-theorem p057_l14 : Tail x 0 = x ∧ Tail reciprocal 4 = fun n => 1 / ((n : ℝ)+5) := by
+theorem p057_l14 : Tail x 0 = x ∧ Tail reciprocal 4 = fun n : ℕ => 1 / ((n : ℝ)+5) := by
   refine ⟨rfl,funext fun n => ?_⟩
-  simp [Tail,definition_2_1_14,reciprocal,idx]; congr 1; ring
+  simp only [Tail, definition_2_1_14, reciprocal, idx, Nat.cast_add, Nat.cast_ofNat]
+  congr 1
+  ring
 abbrev TailExamples := @p057_l14
 
 theorem proposition_2_1_15 :
@@ -229,9 +232,11 @@ abbrev Subsequence := definition_2_1_16
 theorem p058_l26 (k : ℕ) :
     Subsequence reciprocal (fun n => 1/(3*idx n)) ∧ (y 1 = 0 → ¬Subsequence reciprocal y) ∧
     (y 1 = 1/3 → y 2 = 1/2 → ¬Subsequence reciprocal y) ∧ Subsequence x (Tail x k) := by
-  refine ⟨⟨fun i => 3*i+2,by intro i j h; omega,funext fun i => ?_⟩,?_,?_,
-    ⟨fun i => i+k, by intro i j h; omega,rfl⟩⟩
-  · simp [reciprocal,idx]; congr 1; ring
+  refine ⟨⟨fun i => 3*i+2,by intro i j h; dsimp only; omega,funext fun i => ?_⟩,?_,?_,
+    ⟨fun i => i+k, by intro i j h; dsimp only; omega,rfl⟩⟩
+  · simp only [reciprocal, idx, Function.comp_apply, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat]
+    congr 1
+    ring
   · rintro hz ⟨φ,_,rfl⟩; exact p052_l19 ⟨φ 1,hz⟩
   · rintro hu hv ⟨φ,h,rfl⟩
     have := p055_l09.2.1 (h (show 1 < (2 : ℕ) by decide)).le

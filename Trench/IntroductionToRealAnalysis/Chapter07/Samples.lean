@@ -15,7 +15,7 @@ lemma decompose (c : IsCompact s) (h : IntegrableOn f s) (P : Grid ι) :
   have e : s.indicator f =ᵐ[volume] fun x => ∑ d, (Block s P d).indicator f x := by
     filter_upwards [walls P] with x w
     by_cases z : x ∈ s
-    · rw [indicator_of_mem z,Finset.sum_eq_single (code P x),indicator_of_mem (inCell P z)]
+    · rw [indicator_of_mem z,Finset.sum_eq_single (code P x),indicator_of_mem (show x ∈ Block s P (code P x) from inCell P z)]
       · intro d _ ne
         apply indicator_of_notMem
         intro u
@@ -144,11 +144,11 @@ lemma linearBox {a b c d : ℝ} (p : a ≤ b) (q : c ≤ d) (A B : ℝ) :
   have u := pairIntegral a b c d id (fun _ => 1)
   have v := pairIntegral a b c d (fun _ => 1) id
   simp only [id_eq,mul_one,one_mul,setIntegral_const,smul_eq_mul,Real.volume_real_Icc_of_le p,
-    Real.volume_real_Icc_of_le q,integral_Icc_eq_integral_Ioc,← intervalIntegral.integral_of_le p,
-    ← intervalIntegral.integral_of_le q,integral_id] at u v
+    Real.volume_real_Icc_of_le q,integral_Icc_eq_integral_Ioc (x := a),integral_Icc_eq_integral_Ioc (x := c),← intervalIntegral.integral_of_le p,
+    ← intervalIntegral.integral_of_le q,integral_id,intervalIntegral.integral_const,smul_eq_mul] at u v
   rw [integral_add (h (fun x => A*x 0) (by fun_prop)) (h (fun x => B*x 1) (by fun_prop)),
     integral_const_mul,integral_const_mul,u,v] at r
-  convert r using 1; ring
+  convert! r using 1 <;> ring
 
 theorem example_7_1_1 {a b c d : ℝ} (p : a ≤ b) (q : c ≤ d) :
     Tagged (planeBox a b c d) (fun x => x 0+x 1)
@@ -174,7 +174,7 @@ theorem exercise_7_1_2_b :
       ← intervalIntegral.integral_of_le zero_le_one,integral_id]
     norm_num
   rw [← v]
-  apply direct isCompact_Icc (ContinuousOn.integrableOn_compact (by fun_prop) isCompact_Icc) 2
+  apply direct isCompact_Icc (ContinuousOn.integrableOn_compact isCompact_Icc (by fun_prop)) 2
     (by norm_num)
   intro x hx y hy
   have a : |x 0| ≤ 1 := abs_le.mpr ⟨by linarith [show 0 ≤ x 0 from hx.1 0],hx.2 0⟩
@@ -199,7 +199,8 @@ theorem exercise_7_1_3 :
     (g := v) (fun x hx => by simp [v,show x ≠ 1 from hx.2])).1,?_⟩
   constructor
   · intro i j; fin_cases i <;> fin_cases j <;> norm_num [p]
-  intro a b; norm_num [Fin.sum_univ_two,p,v]; split_ifs <;> norm_num
+  intro a b; simp only [Fin.sum_univ_two,p,v]; norm_num only [Fin.isValue,Fin.zero_eta,Fin.mk_one,one_ne_zero,and_self,if_true,false_and,and_false,if_false]
+  split_ifs <;> norm_num at *
 
 abbrev GridIntegralDecomposition := @exercise_7_1_28_a -- 471:68-80
 abbrev ExactMeanTags := @exercise_7_1_28_b -- 472:3-6

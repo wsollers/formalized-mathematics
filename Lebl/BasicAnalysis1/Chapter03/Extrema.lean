@@ -59,11 +59,11 @@ theorem example_3_3_5 : ContinuousOn invFun (Ioo 0 1) ∧ ¬IsClosed (Ioo (0:ℝ
     Tendsto invFun (𝓝[>] 0) atTop ∧ Limit (Ioo 0 1) invFun 1 1 ∧
     ∀ x ∈ Ioo (0:ℝ) 1, 1 < invFun x ∧ ¬IsMinOn invFun (Ioo 0 1) x ∧
       ¬IsMaxOn invFun (Ioo 0 1) x := by
-  refine ⟨example_3_2_3.mono fun x h => h.1,?_,by simpa [invFun,one_div] using
+  refine ⟨example_3_2_3.mono fun x h => h.1,?_,by unfold invFun; simpa [one_div] using
     (tendsto_inv_nhdsGT_zero (𝕜 := ℝ)),?_,?_⟩
   · intro h
     exact (lt_irrefl (0:ℝ)) (clusterClosed h (p113_l20.mpr ⟨le_rfl,zero_le_one⟩) (Subset.refl _)).1
-  · simpa [invFun,Limit] using (tendsto_const_nhds (x := (1:ℝ))).div
+  · unfold invFun; simpa [Limit,Pi.div_def] using! (tendsto_const_nhds (x := (1:ℝ))).div
       (show Tendsto id (punct (Ioo 0 1) 1) (𝓝 1) from tendsto_id.mono_left nhdsWithin_le_nhds)
       one_ne_zero
   intro x h
@@ -149,7 +149,7 @@ theorem p133_l14 (ab : a < b) (h : ContinuousOn f (Icc a b)) (u : f a < 0) (v : 
       (Eventually.of_forall fun n => (k n).2.2.2.1.le))
     (ge_of_tendsto (withinSeq.mp (h x mx) r mr s)
       (Eventually.of_forall fun n => (k n).2.2.2.2.1))
-  exact ⟨x,⟨mx.1.lt_of_ne (by rintro rfl; linarith),mx.2.lt_of_ne (by rintro rfl; linarith)⟩,z,t,s⟩
+  exact ⟨x,⟨mx.1.lt_of_ne (fun e => u.ne ((congrArg f e).trans z)),mx.2.lt_of_ne (fun e => v.ne (z.symm.trans (congrArg f e)))⟩,z,t,s⟩
 abbrev BisectionConverges := @p133_l14
 theorem lemma_3_3_7 (ab : a < b) (h : ContinuousOn f (Icc a b)) (u : f a < 0) (v : 0 < f b) :
     ∃ x ∈ Ioo a b, f x = 0 := by
@@ -181,8 +181,7 @@ theorem p134_l15 (ab : a < b) (h : ContinuousOn f (Icc a b)) (u : f a < 0) (v : 
     {ε : ℝ} (e : 0 < ε) : ∃ x ∈ Ioo a b, f x = 0 ∧ ∃ N, ∀ n ≥ N,
       |(bisect f a b n).1-x| < ε ∧ |(bisect f a b n).2-x| < ε := by
   obtain ⟨x,m,z,t,s⟩ := p133_l14 ab h u v
-  exact ⟨x,m,z,by simpa [Real.dist_eq] using eventually_atTop.mp
-    ((Metric.tendsto_nhds.mp t ε e).and (Metric.tendsto_nhds.mp s ε e))⟩
+  exact ⟨x,m,z,by simpa [Real.dist_eq] using eventually_atTop.mp ((Metric.tendsto_nhds.mp t ε e).and (Metric.tendsto_nhds.mp s ε e))⟩
 abbrev FiniteBisectionAccuracy := @p134_l15
 theorem p134_l19 : ∃ f : ℝ → ℝ, Continuous f ∧ f (-2) < 0 ∧ 0 < f 2 ∧
     ∃ x ∈ Ioo (-2) 2, ∃ y ∈ Ioo (-2) 2, x ≠ y ∧ f x = 0 ∧ f y = 0 :=

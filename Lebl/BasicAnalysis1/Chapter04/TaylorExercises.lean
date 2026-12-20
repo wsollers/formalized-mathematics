@@ -38,7 +38,9 @@ theorem exercise_4_3_2 (p : Polynomial ℝ) (c : ℝ) :
   obtain ⟨z,_,u⟩ := lagrange (n := p.natDegree) (f := f) ordConnected_univ
     (fun k _ => d k) (d _).continuousOn ((d _).mono interior_subset)
     (mem_univ c) (show x ∈ univ \ {c} from ⟨mem_univ _,h⟩)
-  rw [e,iterate_derivative_eq_zero (Nat.lt_succ_self p.natDegree),eval_zero,zero_div,
+  rw [e,iterate_derivative_eq_zero (Nat.lt_succ_self p.natDegree)] at u
+  dsimp only at u
+  rw [eval_zero,zero_div,
     div_eq_zero_iff] at u
   exact (sub_eq_zero.mp (u.resolve_right (pow_ne_zero _ (sub_ne_zero.mpr h)))).symm
 abbrev PolynomialExactAtItsDegree := exercise_4_3_2
@@ -50,7 +52,7 @@ private theorem zeroByFactor {g : ℝ → ℝ} (h : ContinuousAt g 0) (z : g 0 =
     HasDerivAt (fun x => x*g x) 0 0 := by
   apply hasDerivWithinAt_univ.mp
   rw [definition_4_1_1]
-  refine (show Limit univ g 0 0 from z ▸ punctContinuous.mp h.continuousWithinAt).congr' ?_
+  refine (show Limit univ g 0 0 from by simpa only [z] using (punctContinuous.mp (h.continuousWithinAt (s := univ)))).congr' ?_
   filter_upwards [self_mem_nhdsWithin] with x m
   simp [mul_div_cancel_left₀ _ (show x ≠ 0 from m.2)]
 
@@ -74,7 +76,7 @@ theorem exercise_4_3_3 :
       have e : absCubePrime = fun x => x*(3*|x|) := by funext y; unfold absCubePrime; ring
       rw [e,abs_zero,mul_zero]
       exact zeroByFactor (by fun_prop) (by simp)
-    rcases z.lt_or_gt with l|r
+    rcases lt_or_gt_of_ne z with l|r
     · apply (((hasDerivAt_id' x).const_mul 3).fun_mul (hasDerivAt_abs_neg l)).congr_deriv
       simp [abs_of_neg l] <;> ring
     · apply (((hasDerivAt_id' x).const_mul 3).fun_mul (hasDerivAt_abs_pos r)).congr_deriv
@@ -133,10 +135,10 @@ theorem exercise_4_3_8 :
       refine q.congr' ?_
       filter_upwards [self_mem_nhdsWithin] with x m
       have ne : x ≠ 0 := m.2
-      rw [e,r]; field_simp; ring
+      rw [e]; dsimp only; rw [r]; field_simp <;> ring
     apply p168_l37 (g := fun x => if x = 0 then L else deriv ripple x)
       (fun _ hx => if_neg hx)
-    apply continuousWithinAt_univ.mp
+    apply (continuousWithinAt_univ _ _).mp
     apply punctContinuous.mpr
     rw [if_pos rfl]
     exact q'.congr' (by filter_upwards [self_mem_nhdsWithin] with x m using
@@ -174,7 +176,7 @@ theorem exercise_4_3_9_b :
     have u := (example_4_1_2 x).2.fun_mul ((((exercise_4_1_7 _).comp x l).const_mul 2
       |>.sub ((hasDerivAt_cos _).comp x l)).div_const 5)
     apply u.congr_deriv
-    simp only [Function.comp_apply,logRipple]
+    simp only [Pi.sub_apply,Function.comp_apply,logRipple]
     field_simp; ring
   obtain ⟨c,h,b,s⟩ := exercise_4_2_14_b
   have t := punctContinuous.mp ((c 0 ⟨le_rfl,zero_lt_one⟩).mono Ioo_subset_Ico_self)

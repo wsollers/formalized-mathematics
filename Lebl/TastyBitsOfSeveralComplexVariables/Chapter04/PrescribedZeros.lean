@@ -58,7 +58,9 @@ theorem exercise_4_6_3 :
   have p : I ∈ slitPlane ∩ V := by simp [V,mem_slitPlane_iff]
   have q : -I ∈ slitPlane ∩ V := by simp [V,mem_slitPlane_iff]
   have t := e p
-  rw [c.constant a p.1 q.1,v.constant b p.2 q.2,e q] at t
+  have t' := e q
+  dsimp only at t t'
+  rw [c.constant a p.1 q.1,v.constant b p.2 q.2,t'] at t
   norm_num [h] at t
 abbrev NontrivialIntegralTransition := exercise_4_6_3
 
@@ -74,7 +76,7 @@ theorem exercise_4_6_6 {U S : Set (Space 1)} (o : IsOpen U) (s : S ⊆ U)
   classical
   have localSet (i : U) : ∃ W, IsOpen W ∧ i.val ∈ W ∧ W ⊆ U ∧ ∀ y ∈ W, y ∈ S → y = i.val := by
     obtain ⟨D,d,l⟩ := iso i i.property
-    obtain ⟨W,t,w,a⟩ := mem_nhds_iff.mp (inter_mem (o.mem_nhds i.property) d)
+    obtain ⟨W,t,w,a⟩ := _root_.mem_nhds_iff.mp (inter_mem (o.mem_nhds i.property) d)
     exact ⟨W,w,a,t.trans inter_subset_left,fun y hy => l y (t hy).2⟩
   choose W w pt sub uniq using localSet
   let A : Cover U U := ⟨W,w,sub,fun x hx => ⟨⟨x,hx⟩,pt _⟩⟩
@@ -104,22 +106,23 @@ theorem exercise_4_6_6 {U S : Set (Space 1)} (o : IsOpen U) (s : S ⊆ U)
   have relation (i j) (x) (p : x ∈ W i) (q : x ∈ W j) : r i x = r j x * h i j x := by
     by_cases a : i = j
     · subst j; simp [h]
-    simp [h,a,mul_div_cancel₀ _ (off a.symm q p)]
+    simp [h,a,mul_div_cancel₀ _ (off (Ne.symm a) q p)]
   have unit (i j) (x) (p : x ∈ W i) (q : x ∈ W j) : h i j x ≠ 0 := by
     by_cases a : i = j
     · simp [h,a]
-    simpa [h,a] using div_ne_zero (off a p q) (off a.symm q p)
+    simpa [h,a] using div_ne_zero (off a p q) (off (Ne.symm a) q p)
   have inv (i j) (x) (p : x ∈ W i) (q : x ∈ W j) : h i j x * h j i x = 1 := by
     by_cases a : i = j
     · simp [h,a]
-    simp only [h,if_neg a,if_neg a.symm]
-    field_simp [off a p q,off a.symm q p]
+    simp only [h,if_neg a,if_neg (Ne.symm a)]
+    field_simp [off a p q,off (Ne.symm a) q p]
   have data : definition_4_6_7 A h := by
     refine ⟨fun i j => ?_,fun i j x p q => ⟨unit i j x p q,inv i j x p q⟩,fun i j k x p q t => ?_⟩
     · by_cases a : i = j
       · simp [h,a,differentiableOn_const]
       simp only [h,if_neg a]
-      exact (d i).differentiableOn.div (d j).differentiableOn (fun _ hx => off a.symm hx.2 hx.1)
+      simp only [div_eq_mul_inv]
+      exact (d i).differentiableOn.mul ((d j).differentiableOn.inv (fun _ hx => off (Ne.symm a) hx.2 hx.1))
     by_cases a : i = j
     · subst j
       rw [show h i i x = 1 by simp [h],one_mul,inv i k x p t]
@@ -130,12 +133,16 @@ theorem exercise_4_6_6 {U S : Set (Space 1)} (o : IsOpen U) (s : S ⊆ U)
   obtain ⟨f,l,u,b⟩ := solve A h data
   obtain ⟨F,e⟩ := glue W (fun i x => r i x / f i x) (by
     intro i j x hx
+    dsimp only
     rw [relation i j x hx.1 hx.2,← b i j hx]
     field_simp [u i x hx.1,u j x hx.2])
   refine ⟨F,fun x hx => ?_,fun x hx => ?_,fun x hx => ?_⟩
   · let i : U := ⟨x,hx⟩
-    exact ((((d i).differentiableOn.div (l i) (u i)).congr (e i)).differentiableAt
-      ((w i).mem_nhds (pt i))).differentiableWithinAt
+    have t : DifferentiableOn ℂ F (W i) := by
+      apply DifferentiableOn.congr _ (e i)
+      simp only [div_eq_mul_inv]
+      exact (d i).differentiableOn.mul ((l i).inv (u i))
+    exact (t.differentiableAt ((w i).mem_nhds (pt i))).differentiableWithinAt
   · let i : U := ⟨x,hx⟩
     rw [e i (pt i),div_eq_zero_iff,eq i x (pt i),or_iff_left (u i x (pt i))]
   let i : U := ⟨x,s hx⟩

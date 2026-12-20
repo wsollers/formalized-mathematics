@@ -17,8 +17,8 @@ abbrev CommonModulus := @definition_8_2_10_b
 
 theorem p552_l03 (f : C(K,ℝ)) : CommonBound {f} ∧ UniformContinuous f := by
   refine ⟨⟨‖f‖,?_⟩,CompactSpace.uniformContinuous_of_continuous f.continuous⟩
-  rintro _ rfl x
-  simpa using f.norm_coe_le_norm x
+  rintro g rfl x
+  simpa using g.norm_coe_le_norm x
 abbrev IndividualCompactBounds := @p552_l03
 
 lemma commonFromCompact (k : IsCompact F) : CommonBound F ∧ CommonModulus F := by
@@ -52,7 +52,7 @@ lemma closureCompact (b : CommonBound F) (m : CommonModulus F) : IsCompact (clos
   have a := h.image E.symm.continuous
   change IsCompact (E.symm.toHomeomorph '' closure (E '' F)) at a
   rwa [E.symm.toHomeomorph.image_closure,image_image,
-    show (E.symm ∘ E) = id from funext E.symm_apply_apply,image_id] at a
+    show (fun x => E.symm.toHomeomorph (E x)) = id from funext E.symm_apply_apply,image_id] at a
 
 theorem theorem_8_2_11 : IsCompact F ↔ IsClosed F ∧ CommonBound F ∧ CommonModulus F := by
   refine ⟨fun k => ⟨k.isClosed,commonFromCompact k⟩,?_⟩

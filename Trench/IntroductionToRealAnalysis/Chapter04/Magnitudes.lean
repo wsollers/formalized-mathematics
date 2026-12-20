@@ -45,7 +45,7 @@ theorem p246_l29 :
     have b : 0 < 1-n*x/((n:ℝ)+1) := sub_pos.mpr ((div_lt_one (by positivity)).mpr (by linarith))
     exact ((continuousAt_const.sub ((continuousAt_const.mul continuousAt_id).div_const _)).rpow_const
       (.inl b.ne')).continuousWithinAt
-  · split
+  · dsimp only; split
     · exact (example_4_4_1 x hx.2).2.1 ‹_›
     · exact (example_4_4_1 x hx.2).2.2 (lt_of_le_of_ne hx.1 (Ne.symm ‹_›))
   · have u : Tendsto reciprocal atTop (𝓝[Icc 0 1] 0) :=
@@ -86,7 +86,7 @@ theorem exercise_4_4_9 (u : UC F f S) :
   · rw [tsub_le_iff_right]
     simpa using magTriangle S (F n) (f-F n) |>.trans_eq
       (show p246_l35 S (F n) + p246_l35 S (f-F n) =
-        p246_l35 S (F n) + p246_l35 S (F n-f) by simp [p246_l35,← neg_sub (F n) f])
+        p246_l35 S (F n) + p246_l35 S (F n-f) by rw [← neg_sub (F n) f]; simp only [p246_l35,Pi.neg_apply,enorm_neg])
   · simpa using magTriangle S (F n-f) f
 
 -- @264:66-68 BoundedExactlyFiniteLimitingNorm
@@ -147,7 +147,7 @@ theorem exercise_4_4_19_b_counterexample :
   let A := fun n : ℕ => fun x : ℝ => if x = n then reciprocal n else 0
   let B := fun n : ℕ => fun _ : ℝ => reciprocal n
   refine ⟨A,B,?_,fun n => mag_le (fun x _ => ?_),?_⟩
-  · unfold strongAbs
+  · unfold strongAbs p257_l45
     rw [theorem_9_14]
     intro ε he
     obtain ⟨N,hN⟩ := eventually_atTop.mp (example_2_1_4.eventually (gt_mem_nhds he))
@@ -155,7 +155,7 @@ theorem exercise_4_4_19_b_counterexample :
     by_cases e : ∃ i ∈ Finset.Icc m n, x = (i:ℝ)
     · obtain ⟨i,p,rfl⟩ := e
       rw [Finset.sum_eq_single_of_mem i p]
-      · simpa [A,abs_of_pos (p190_l26.1 i)] using hN i (hm.trans (Finset.mem_Icc.mp p).1)
+      · simpa [A,abs_of_pos (p190_l26.1 i),abs_of_pos (idxPos i)] using hN i (hm.trans (Finset.mem_Icc.mp p).1)
       · intro j _ hj
         simp [A,Ne.symm hj]
     · push_neg at e
@@ -165,7 +165,7 @@ theorem exercise_4_4_19_b_counterexample :
   · rintro ⟨g,h⟩
     apply Bruckner.ElementaryRealAnalysis.Chapter03.Advanced.harmonic
     refine ⟨g 0,?_⟩
-    simpa [B,FunctionPartialSum,reciprocal,idx,abs_of_nonneg] using h.tendsto_at (mem_univ 0)
+    simpa only [B,abs_of_pos (p190_l26.1 _)] using! h.tendsto_at (mem_univ 0)
 
 -- @566:20-20 BoundedTiltedSineDomains
 theorem answer_4_4_7_d (h : ∃ r : ℝ, ∀ x ∈ S, |x| ≤ r) :
@@ -174,7 +174,7 @@ theorem answer_4_4_7_d (h : ∃ r : ℝ, ∀ x ∈ S, |x| ≤ r) :
   apply smallOn (divideIndex r)
   filter_upwards with n x hx
   apply (abs_sin_sub_sin_le _ _).trans
-  rw [show (1+1/(n:ℝ))*x-x = x/n by ring,abs_div,abs_of_nonneg (Nat.cast_nonneg n)]
+  rw [show (1+1/(n:ℝ))*x-x = x/n by ring,abs_div,abs_of_nonneg (Nat.cast_nonneg (α := ℝ) n)]
   exact div_le_div_of_nonneg_right (q x hx) (Nat.cast_nonneg _)
 
 -- @566:25-25 BoundedQuadraticShiftDomains
@@ -186,7 +186,7 @@ theorem answer_4_4_7_i (h : ∃ r : ℝ, ∀ x ∈ S, |x| ≤ r) :
   have z : 0 < x^2+(n:ℝ)^2 := by positivity
   have p := (abs_nonneg x).trans (q x hx)
   rw [div_sub_one z.ne',show (x+n)^2-(x^2+(n:ℝ)^2) = 2*x*n by ring,
-    abs_div,abs_mul,abs_mul,abs_of_pos z,abs_of_nonneg (Nat.cast_nonneg n),
+    abs_div,abs_mul,abs_mul,abs_of_pos z,abs_of_nonneg (Nat.cast_nonneg (α := ℝ) n),
     abs_of_pos (by norm_num : (0:ℝ)<2),div_le_div_iff₀ z (by positivity)]
   nlinarith [mul_le_mul_of_nonneg_right (q x hx) (sq_nonneg (n:ℝ)),
     mul_nonneg p (sq_nonneg x)]

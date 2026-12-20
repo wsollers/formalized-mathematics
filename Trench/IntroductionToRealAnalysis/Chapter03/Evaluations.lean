@@ -36,7 +36,7 @@ theorem example_3_4_4 :
     · simp
     intro t ht
     have p := zero_lt_one.trans_le ht.1
-    convert (((hasDerivAt_log p.ne').pow 2).neg.div_const 2) using 1
+    convert! (((hasDerivAt_log p.ne').pow 2).neg.div_const 2) using 1
     simp only [f,one_div,log_inv]; ring
   refine ⟨A,?_⟩
   have t := ((tendsto_pow_atTop (by decide : 2 ≠ 0)).comp tendsto_log_atTop).atTop_div_const
@@ -73,7 +73,7 @@ theorem example_3_4_6 :
   have A := left_by_primitive zero_lt_one (f := log)
     (fun x hx => (continuousAt_log hx.1.ne').continuousWithinAt) (by
       intro x hx
-      convert ((hasDerivAt_id' x).mul (hasDerivAt_log hx.1.ne')).sub (hasDerivAt_id' x) using 1
+      convert! ((hasDerivAt_id' x).mul (hasDerivAt_log hx.1.ne')).sub (hasDerivAt_id' x) using 1
       field_simp [hx.1.ne']; ring) t
   simpa using A
 abbrev IntegrateUnboundedLogarithm := example_3_4_6 -- 165:13-29
@@ -88,8 +88,8 @@ theorem example_3_4_7 :
   have A (x y : ℝ) (e : x ≤ y) : area id x y = y^2/2-x^2/2 := by
     apply primitive e continuous_id.continuousOn (F := fun t => t^2/2)
     intro z _
-    convert ((hasDerivAt_id' z).pow 2).div_const 2 using 1
-    simp only [id_eq]; ring
+    convert! ((hasDerivAt_id' z).pow 2).div_const 2 using 1
+    simp only [id_eq] <;> ring
   have T := (tendsto_pow_atTop (by decide : 2 ≠ 0)).atTop_div_const (by norm_num : (0:ℝ) < 2)
   have B : Tendsto (area id 0) atTop atTop := by
     apply T.congr'
@@ -128,7 +128,7 @@ theorem exercise_3_4_4_c (p : ℝ) :
     have A := tail_by_primitive (f := fun x => exp (-p*x)) (a := 0) (by fun_prop)
       (by
         intro x _
-        convert (((hasDerivAt_id' x).const_mul (-p)).exp.div_const (-p)) using 1
+        convert! (((hasDerivAt_id' x).const_mul (-p)).exp.div_const (-p)) using 1
         field_simp) T
     simpa [Function.comp_def] using A
   intro h
@@ -151,10 +151,8 @@ theorem exercise_3_4_5_a (n : ℕ) :
           -(x^(n+1)*exp (-x))+(n+1:ℝ)*area (fun t => exp (-t)*t^n) 0 x := by
       have w := theorem_3_3_15 (F := fun t => t^(n+1)) (G := fun t => -exp (-t))
         (f := fun t => (n+1:ℝ)*t^n) (g := fun t => exp (-t))
-        (fun t _ => by simpa using ((hasDerivAt_id' t).pow (n+1)).hasDerivWithinAt
-          (s := Icc 0 x))
-        (fun t _ => by simpa using ((hasDerivAt_id' t).neg.exp.neg.hasDerivWithinAt
-          (s := Icc 0 x)))
+        (fun t _ => by simpa using! ((hasDerivAt_id' t).pow (n+1)).hasDerivWithinAt (s := Icc 0 x))
+        (fun t _ => by simpa using! ((hasDerivAt_id' t).neg.exp.neg.hasDerivWithinAt (s := Icc 0 x)))
         (lemma_5_2_7 hx (by fun_prop)) (lemma_5_2_7 hx (by fun_prop))
       have S := (ih.1 x hx).scale (-(n+1:ℝ))
       rw [show (fun t : ℝ => t^(n+1)*exp (-t)) = (fun t => exp (-t)*t^(n+1)) from
@@ -175,9 +173,9 @@ theorem exercise_3_4_5_b : HasTail (fun x => exp (-x)*sin x) 0 (1/2) := by
     (by
       intro x _
       have d := (hasDerivAt_id' x).neg.exp
-      convert (((d.mul (hasDerivAt_sin x)).add (d.mul (hasDerivAt_cos x))).neg.div_const 2)
+      convert! (((d.mul (hasDerivAt_sin x)).add (d.mul (hasDerivAt_cos x))).neg.div_const 2)
         using 1
-      ring) L
+      simp only [Pi.neg_apply]; ring) L
   norm_num at w ⊢; exact w
 abbrev DampedSineIntegral := exercise_3_4_5_b -- 176:51-54
 
@@ -191,10 +189,11 @@ theorem exercise_3_4_5_c :
     (by norm_num : (0:ℝ) < 2)) L
   apply w.congr'
   filter_upwards [eventually_ge_atTop (0:ℝ)] with x hx
-  rw [primitive hx (by fun_prop (disch := positivity)) (F := fun t => log (t^2+1)/2)]
+  rw [primitive hx (by intro z hz; fun_prop (disch := positivity)) (F := fun t => log (t^2+1)/2)]
   · simp
   intro t _
-  convert ((((hasDerivAt_id' t).pow 2).add_const 1).log (by positivity)).div_const 2 using 1
+  convert! ((((hasDerivAt_id' t).pow 2).add_const 1).log (show t^2+1 ≠ 0 by positivity)).div_const 2 using 1
+  simp only [Pi.pow_apply]
   field_simp; ring
 abbrev OddRationalFunctionFailsSeparateConvergence := exercise_3_4_5_c -- 176:55-59
 
@@ -212,8 +211,9 @@ theorem exercise_3_4_5_d : AtRight (fun x => x/√(1-x^2)) 0 1 1 := by
   · simp; ring
   intro y hy
   have A := P (E.segment.out E.start hx hy)
-  convert ((((hasDerivAt_id' y).pow 2).const_sub 1).sqrt A.ne').neg using 1
+  convert! ((((hasDerivAt_id' y).pow 2).const_sub 1).sqrt A.ne').neg using 1
   have b := sqrt_pos.mpr A
+  simp only [Pi.pow_apply]
   field_simp; ring
 abbrev CircularArcEndpoint := exercise_3_4_5_d -- 176:60-65
 
@@ -228,8 +228,8 @@ theorem exercise_3_4_5_e :
   have A := left_by_primitive pi_pos (f := fun x => cos x/x-sin x/x^2)
     (by intro x hx; have p := hx.1; fun_prop (disch := positivity)) (by
       intro x hx
-      convert (hasDerivAt_sin x).div (hasDerivAt_id' x) hx.1.ne' using 1
-      field_simp [hx.1.ne']; ring) T
+      convert! (hasDerivAt_sin x).div (hasDerivAt_id' x) hx.1.ne' using 1
+      field_simp [hx.1.ne']) T
   simpa using A
 abbrev SineQuotientEndpoint := exercise_3_4_5_e -- 176:66-74
 
@@ -243,7 +243,7 @@ theorem exercise_3_4_5_f :
     (by
       intro x hx
       have p := (half_pos pi_pos).trans_le hx
-      convert ((hasDerivAt_cos x).div (hasDerivAt_id' x) p.ne').neg using 1
+      convert! ((hasDerivAt_cos x).div (hasDerivAt_id' x) p.ne').neg using 1
       field_simp; ring) T
   simpa using A
 abbrev CosineQuotientAtInfinity := exercise_3_4_5_f -- 176:75-83

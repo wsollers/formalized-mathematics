@@ -21,7 +21,7 @@ theorem example_6_2_6 :
     (∀ n, Has (dots n) 0 1 0) ∧ PW dots dirichlet (Icc 0 1) ∧ ¬RI dirichlet 0 1 := by
   refine ⟨fun n => ?_,fun x hx => ?_,example_5_1_4.2.2.2⟩
   · have k := proposition_5_2_10 (example_5_1_11 zero_le_one 0).1 (p238_l27 n)
-      (g := dots n) (fun x hx => (indicator_of_notMem hx.2 _).symm)
+      (g := dots n) (fun x hx => (indicator_of_notMem hx.2 (fun _ => (1:ℝ))).symm)
     rwa [(example_5_1_11 zero_le_one 0).2,zero_mul] at k
   apply tendsto_const_nhds.congr'
   by_cases i : Irrational x
@@ -71,7 +71,7 @@ theorem spikeApprox (b : Bounds f 0 1 0 1)
   rintro _ ⟨y,hy,rfl⟩
   have z := (b x hx).1
   by_cases j : y = x
-  · subst y; simp [p.le]
+  · subst y; simp [p.le]; positivity
   rcases lt_or_ge |y-x| δ with r|r
   · linarith [(abs_lt.mp (w ⟨hy,j⟩ r)).2,mul_nonneg (idxPos n).le (abs_nonneg (y-x))]
   · linarith [(b y hy).2,(div_lt_iff₀ d).mp (t n hn),mul_le_mul_of_nonneg_left r (idxPos n).le]
@@ -171,8 +171,8 @@ theorem p245_l03 : ¬∃ F : ℕ → ℝ → ℝ, (∀ n, ContinuousOn (F n) (Ic
       exact ⟨fun _ => mem_iInter₂.mp v N le_rfl,fun e => by linarith⟩
   have o := (special q ⟨i,j⟩).1 (if_neg (fun e => e ⟨q,rfl⟩))
   have d := (special z ⟨l,r⟩).2 (if_pos iz)
-  have s := abs_lt.mp (sub (show (q:ℝ) ∈ Ioo a b from ⟨i,j⟩)).2.2
-  have v := abs_lt.mp (sub (show z ∈ Ioo a b from ⟨l,r⟩)).2.2
+  have s := abs_lt.mp (show |G N q - G N x| < 1/4 from (sub (show (q:ℝ) ∈ Ioo a b from ⟨i,j⟩)).2.2)
+  have v := abs_lt.mp (show |G N z - G N x| < 1/4 from (sub (show z ∈ Ioo a b from ⟨l,r⟩)).2.2)
   rcases (show x ∈ C N from interior_subset hN) with y|y
   · linarith [show G N x ≤ 1/3 from mem_iInter₂.mp y N le_rfl,s.2]
   · linarith [show 2/3 ≤ G N x from mem_iInter₂.mp y N le_rfl,v.1]

@@ -46,7 +46,7 @@ theorem p026_l16 (P : Polynomial ℂ) (p : ℂ) :
     Tendsto (fun h => (P.eval (p+h) - P.eval p) / h) (𝓝[≠] 0)
       (𝓝 ((Polynomial.taylor p P).coeff 1)) := by
   rw [Polynomial.taylor_coeff_zero, Polynomial.taylor_coeff_one]
-  exact ⟨rfl, p027_l05.mp (P.hasDerivAt p)⟩
+  exact ⟨rfl, (p027_l05 (f := fun w => P.eval w) (z := p) (a := P.derivative.eval p)).mp (P.hasDerivAt p)⟩
 abbrev FirstTaylorCoefficient := p026_l16
 
 theorem p026_l29 : HasDerivAt f a z ↔
@@ -101,6 +101,7 @@ theorem exercise_2_1_3 (z : ℂ) :
     DifferentiableAt ℂ (fun w => w * conj w) z ↔ z = 0 := by
   have d := (hasFDerivAt_id (𝕜 := ℝ) z).mul
     (conjCLE.toContinuousLinearMap.hasFDerivAt (x := z))
+  change HasFDerivAt (fun w : ℂ => w * conj w) _ z at d
   rw [differentiableAt_complex_iff_differentiableAt_real, and_iff_right d.differentiableAt, d.fderiv]
   change z * conj I + conj z * I = I * (z * conj 1 + conj z * 1) ↔ _
   rw [conj_I, map_one]
@@ -202,7 +203,8 @@ theorem exercise_2_1_7 (o : IsOpen U) (h : Holomorphic f U) (hz : z ∈ U)
       (lineDeriv ℝ (fun t => lineDeriv ℝ (L ∘ f) t I) z 1)^2 ≤ 0 := by
   have e := exercise_2_1_6 o h hz L
   rw [show pureSecond (L ∘ f) z I = -pureSecond (L ∘ f) z 1 by linarith]
-  nlinarith [sq_nonneg (lineDeriv ℝ (fun t => lineDeriv ℝ (L ∘ f) t I) z 1)]
+  rw [mul_neg, ← sq]
+  exact sub_nonpos.mpr ((neg_nonpos.mpr (sq_nonneg _)).trans (sq_nonneg _))
 abbrev NonpositiveHessians := @exercise_2_1_7
 
 end Lebl.GuideToCultivatingComplexAnalysis.Chapter02

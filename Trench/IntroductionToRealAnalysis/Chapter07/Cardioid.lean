@@ -29,9 +29,9 @@ private lemma angleFirstJac (z : Plane) : Jac angleFirst z = -z 1 := by
   have d := fun i => hasFDerivAt_apply (𝕜 := ℝ) (i : Fin 2) z
   have w : HasFDerivAt angleFirst A.toLin'.toContinuousLinearMap z := by
     rw [hasFDerivAt_pi']; intro i; fin_cases i
-    · convert (d 1).mul (d 0).cos using 1
+    · convert! (d 1).mul (d 0).cos using 1
       ext y; simp [A,mulVec,dotProduct,Fin.sum_univ_two]; ring
-    convert (d 1).mul (d 0).sin using 1
+    convert! (d 1).mul (d 0).sin using 1
     ext y; simp [A,mulVec,dotProduct,Fin.sum_univ_two]; ring
   rw [Jac,p134_l65,w.fderiv]
   change A.toLin'.det = _
@@ -54,11 +54,11 @@ theorem example_7_3_3 :
         (isClosed_le (continuous_apply 1) (by fun_prop)))) i
   have j : Jordan capParameters := by
     apply fromBoundary c.isBounded
-    apply null_frontier_inter (levelBand (fun z => z 0) 0 π (continuous_apply 0)
-      (fun t => Measure.pi_hyperplane (fun _ => volume) 0 t))
+    apply null_frontier_inter (levelBand (fun z : Plane => z 0) 0 π (continuous_apply 0)
+      (fun t => Measure.pi_hyperplane (fun _ : Fin 2 => (volume : Measure ℝ)) 0 t))
     apply null_frontier_inter
     · exact measure_mono_null ((frontier_le_subset_eq continuous_const (continuous_apply 1)).trans
-        (fun _ h => Eq.symm h)) (Measure.pi_hyperplane (fun _ => volume) 1 0)
+        (fun _ h => Eq.symm h)) (Measure.pi_hyperplane (fun _ : Fin 2 => (volume : Measure ℝ)) 1 0)
     exact measure_mono_null (frontier_le_subset_eq (continuous_apply 1) (by fun_prop))
       (graphNull (fun x => 1-cos x) (by fun_prop))
   have p (z : Plane) (hz : z ∈ interior capParameters) : 0 < z 1 := by
@@ -93,9 +93,9 @@ theorem example_7_3_3 :
   let σ : PairAxis ≃ Fin 2 := finSumFinEquiv
   let w := MeasurableEquiv.piCongrLeft (fun _ : Fin 2 => ℝ) σ
   have left (x : X PairAxis) : w x 0 = x (.inl 0) :=
-    MeasurableEquiv.piCongrLeft_apply_apply σ x (.inl 0)
+    MeasurableEquiv.piCongrLeft_apply_apply (β := fun _ : Fin 2 => ℝ) σ x (.inl 0)
   have right (x : X PairAxis) : w x 1 = x (.inr 0) :=
-    MeasurableEquiv.piCongrLeft_apply_apply σ x (.inr 0)
+    MeasurableEquiv.piCongrLeft_apply_apply (β := fun _ : Fin 2 => ℝ) σ x (.inr 0)
   have z : w ⁻¹' capParameters = S := by
     ext x
     simp only [capParameters,S,mem_preimage,region,column,mem_setOf_eq,segmentMem,base,height,left,right]
@@ -106,7 +106,7 @@ theorem example_7_3_3 :
   apply setIntegral_congr_fun
   · rw [← z]; exact c.measurableSet.preimage w.measurable
   intro x hx
-  rw [angleFirstJac,abs_neg,right,abs_of_nonneg (show 0 ≤ x (.inr 0) from hx.2.1)]
+  dsimp only; rw [angleFirstJac,abs_neg,right,abs_of_nonneg (show 0 ≤ x (.inr 0) from hx.2.1)]
   simp [angleFirst,left,right,onPair,F]
 
 abbrev UpperCardioidMoment := @example_7_3_3 -- 516:63-517:21

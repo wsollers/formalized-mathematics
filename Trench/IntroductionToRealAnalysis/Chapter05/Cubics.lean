@@ -25,8 +25,8 @@ theorem Three.mul {f g h j a b c d : ℝ → ℝ} (u : Three f g h j) (v : Three
       (fun t => h t*a t+2*g t*b t+f t*c t)
       (fun t => j t*a t+3*h t*b t+3*g t*c t+f t*d t) := by
   refine ⟨fun t => (u.one t).mul (v.one t),fun t => ?_,fun t => ?_⟩
-  · convert ((u.two t).mul (v.one t)).add ((u.one t).mul (v.two t)) using 1; ring
-  · convert (((u.three t).mul (v.one t)).add (((u.two t).const_mul 2).mul (v.two t))).add
+  · convert! ((u.two t).mul (v.one t)).add ((u.one t).mul (v.two t)) using 1; ring
+  · convert! (((u.three t).mul (v.one t)).add (((u.two t).const_mul 2).mul (v.two t))).add
       ((u.one t).mul (v.three t)) using 1; ring
 
 theorem tripleSin (a : ℝ) :
@@ -34,27 +34,27 @@ theorem tripleSin (a : ℝ) :
       (fun t => -a^2*sin (t*a)) (fun t => -a^3*cos (t*a)) := by
   have u (t : ℝ) := (hasDerivAt_id' t).mul_const a
   refine ⟨fun t => ?_,fun t => ?_,fun t => ?_⟩
-  · convert (u t).sin using 1; ring
-  · convert (u t).cos.const_mul a using 1; ring
-  · convert (u t).sin.const_mul (-a^2) using 1; ring
+  · convert! (u t).sin using 1; ring
+  · convert! (u t).cos.const_mul a using 1; ring
+  · convert! (u t).sin.const_mul (-a^2) using 1; ring
 
 theorem tripleExp (a : ℝ) :
     Three (fun t => exp (t*a)) (fun t => a*exp (t*a))
       (fun t => a^2*exp (t*a)) (fun t => a^3*exp (t*a)) := by
   have u (t : ℝ) := ((hasDerivAt_id' t).mul_const a).exp
   refine ⟨fun t => ?_,fun t => ?_,fun t => ?_⟩
-  · convert u t using 1; ring
-  · convert (u t).const_mul a using 1; ring
-  · convert (u t).const_mul (a^2) using 1; ring
+  · convert! u t using 1; ring
+  · convert! (u t).const_mul a using 1; ring
+  · convert! (u t).const_mul (a^2) using 1; ring
 
 theorem tripleCos (a : ℝ) :
     Three (fun t => cos (t*a)) (fun t => -a*sin (t*a))
       (fun t => -a^2*cos (t*a)) (fun t => a^3*sin (t*a)) := by
   have u (t : ℝ) := (hasDerivAt_id' t).mul_const a
   refine ⟨fun t => ?_,fun t => ?_,fun t => ?_⟩
-  · convert (u t).cos using 1; ring
-  · convert (u t).sin.const_mul (-a) using 1; ring
-  · convert (u t).cos.const_mul (-a^2) using 1; ring
+  · convert! (u t).cos using 1; ring
+  · convert! (u t).sin.const_mul (-a) using 1; ring
+  · convert! (u t).cos.const_mul (-a^2) using 1; ring
 
 theorem cubicOfPath {f : E n → ℝ} {F g h j : ℝ → ℝ} (x y : E n)
     (d : ContDiff ℝ 3 f) (e : (fun t => f (path x (y-x) t)) = F)
@@ -90,9 +90,9 @@ theorem exercise_5_4_16_c (x : E 3) :
   have u : Three (fun t => t^5*a^5) (fun t => 5*t^4*a^5)
       (fun t => 20*t^3*a^5) (fun t => 60*t^2*a^5) := by
     refine ⟨fun t => ?_,fun t => ?_,fun t => ?_⟩
-    · convert (hasDerivAt_pow 5 t).mul_const (a^5) using 1; norm_num
-    · convert ((hasDerivAt_pow 4 t).const_mul 5).mul_const (a^5) using 1; norm_num; ring
-    · convert ((hasDerivAt_pow 3 t).const_mul 20).mul_const (a^5) using 1; norm_num; ring
+    · convert! (hasDerivAt_pow 5 t).mul_const (a^5) using 1 <;> norm_num
+    · convert! ((hasDerivAt_pow 4 t).const_mul 5).mul_const (a^5) using 1 <;> norm_num <;> ring <;> simp
+    · convert! ((hasDerivAt_pow 3 t).const_mul 20).mul_const (a^5) using 1 <;> norm_num <;> ring <;> simp
   rw [cubicOfPath (f := fun z : E 3 => (z 0+z 1+z 2-3)^5) !₂[1,1,1] x
     (by fun_prop) (by ext; simp [path,a]; ring) u]
   norm_num

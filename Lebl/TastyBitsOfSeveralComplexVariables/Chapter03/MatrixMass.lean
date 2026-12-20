@@ -137,7 +137,7 @@ theorem p118_l37 (R : Column n →L[ℝ] Column n) (h : 0 < R.det) :
   let b := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
   have det : Matrix.det (Matrix.of (coords R)) = (R.det:ℂ) := by
     change (Matrix.map (LinearMap.toMatrix b b R.toLinearMap) Complex.ofRealHom).det = _
-    rw [← RingHom.map_det,LinearMap.det_toMatrix]; rfl
+    erw [← RingHom.map_det Complex.ofRealHom,LinearMap.det_toMatrix]; rfl
   have inj : Function.Injective R.toLinearMap := LinearMap.ker_eq_bot.mp
     (by by_contra k; exact h.ne' (LinearMap.det_eq_zero_iff_ker_ne_bot.mpr k))
   have sur : Function.Surjective R := LinearMap.surjective_of_injective inj
@@ -195,8 +195,9 @@ theorem lemma_3_3_4 (R B : Column n →L[ℝ] Column n) (h : (R,B) ∈ p118_l32 
     have e : 0 < R.det := det_pos h
     have ct : Continuous (fun t : ℝ => (R + t • B).det) :=
       ContinuousLinearMap.continuous_det.comp (by fun_prop)
+    have zr : R + (0 : ℝ) • B = R := by ext x i; simp
     filter_upwards [(ct.tendsto 0).eventually
-      (lt_mem_nhds (show 0 < (R + (0:ℝ) • B).det by simpa))] with t ht
+      (lt_mem_nhds (show 0 < (R + (0:ℝ) • B).det by rw [zr]; exact e))] with t ht
     have m : L t = coords (R + t • B) := by
       ext i j
       simp [L,coords,LinearMap.toMatrix_apply]

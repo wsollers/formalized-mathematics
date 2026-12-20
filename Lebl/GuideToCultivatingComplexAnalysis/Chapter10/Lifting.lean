@@ -40,7 +40,7 @@ theorem proposition_10_2_11 (c : Cover f U V) (v : PlaneDomain V)
       ∃ F, GermPath g γ F ∧ LiftAt f U id (γ 1) (F 1) := by
     have y : γ 0 ∈ B := e.symm ▸ j
     have A := analytic b.1 u.1 _ y
-    exact (c.transport v.1 (fun _ _ => differentiableAt_id) (mapsTo_id : MapsTo id V V)).follow
+    exact (c.transport v.1 (fun _ _ => differentiableAt_id) (mapsTo_id V)).follow
       m A ⟨A,u.2.1 y,(b.1.eventually_mem y).mono fun _ hz => u.2.2 _ hz⟩
   refine ⟨B,g,⟨v,b,i,j,u.1,fun γ e m => ?_⟩,u,l,fun γ e m => ?_⟩
   · obtain ⟨F,a,_⟩ := K γ e m; exact ⟨F,a⟩
@@ -92,7 +92,7 @@ abbrev GlobalSectionFillsConnectedSource := @p229_l20
 theorem corollary_10_2_15 (u : PlaneDomain U) (v : Simply V) (c : Cover f U V) :
     Biholomorphism f U V := by
   obtain ⟨x,hx⟩ := u.2.1
-  obtain ⟨g,d,m,e,_⟩ := c.lift v (f := id) (fun _ _ => differentiableAt_id) mapsTo_id
+  obtain ⟨g,d,m,e,_⟩ := c.lift v (f := id) (fun _ _ => differentiableAt_id) (mapsTo_id V)
     (c.maps hx) hx rfl
   obtain ⟨_,b,H⟩ := p229_l20 u v.1.1 c.hol c.maps (g := g) ⟨d,m,fun _ hz => e hz⟩
   have l : LeftInvOn g f U := fun z hz => (b z hz).mp (by rwa [H])

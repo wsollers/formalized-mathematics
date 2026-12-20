@@ -27,7 +27,7 @@ theorem exercise_6_2_11 (h : ∀ᶠ y in 𝓝 0, DifferentiableAt ℂ f y)
     have w : Tendsto (@Prod.fst (Space n) ℂ) (𝓝 0) (𝓝 0) := continuous_fst.continuousAt
     filter_upwards [w.eventually (a.and l),continuous_snd.continuousAt.preimage_mem_nhds
       (ball_mem_nhds (0:ℂ) rp)] with y i j
-    exact ⟨(dq.differentiableAt ((o.prod isOpen_ball).mem_nhds ⟨i.2,j⟩)).comp _
+    exact ⟨(dq.differentiableAt ((o.prod isOpen_ball).mem_nhds (show (A y.1,y.2) ∈ V ×ˢ ball (0:ℂ) r from ⟨i.2,j⟩))).comp y (f := fun y => (A y.1,y.2))
       ((i.1.comp _ differentiableAt_fst).prodMk differentiableAt_snd),(e _ i.2).2 _ j⟩
   refine ⟨q,R ∘ A,t,?_⟩
   rintro u b ⟨_,v⟩
@@ -88,7 +88,7 @@ theorem proposition_6_3_1 {U : Set (Space n)} {D : Set ℂ} (o : IsOpen U) (b : 
     obtain ⟨w,nw,hw,zw⟩ := (eventually_mem_nhdsWithin.and
       (((t.eventually u).and z).filter_mono
         (nhdsWithin_le_nhds (s := {(0:ℂ)}ᶜ)))).exists
-    exact nw (show w = 0 by simpa using (e p hp _ hw.2).mp (by simpa [F,L] using zw))
+    exact nw (show w = 0 by simpa [L] using (e p hp _ hw.2).mp (by simpa [F,L] using zw))
   obtain ⟨k,g,hg,ng,eg⟩ := an.exists_eventuallyEq_pow_smul_nonzero_iff.mpr ne
   have hk : k ≠ 0 := by
     rintro rfl
@@ -103,16 +103,17 @@ theorem proposition_6_3_1 {U : Set (Space n)} {D : Set ℂ} (o : IsOpen U) (b : 
   let i : Fin k := ⟨k-1,by omega⟩
   have h : DifferentiableAt ℂ (fun x => α p - c (x-p) i / (k:ℂ)) p := by
     have v : DifferentiableAt ℂ c (p-p) := by rw [sub_self]; exact dc.self_of_nhds
+    simp only [div_eq_mul_inv]
     exact differentiableAt_const _ |>.sub
-      (((differentiableAt_pi.mp v i).comp _ (differentiableAt_id.sub_const p)).div_const _)
+      (((differentiableAt_pi.mp v i).comp p (f := fun x => x-p) (differentiableAt_id.sub_const p)).mul_const _)
   apply DifferentiableAt.differentiableWithinAt
   apply h.congr_of_eventuallyEq
   filter_upwards [y.eventually (cc.eventually (p170_l18 (universal_distinguished k) rp)),
-    y.preimage_mem_nhds (ball_mem_nhds _ rp),o.mem_nhds hp] with x roots hx xu
+    y (ball_mem_nhds _ rp),o.mem_nhds hp] with x roots hx xu
   let P := universal (c (x-p))
   have same (w : ℂ) (hw : w ∈ P.roots) : w = α x - α p := by
     have j := s (show (x-p,w) ∈ ball (0:Space n × ℂ) r by
-      rw [mem_ball,Prod.dist_eq]; exact max_lt hx (roots w hw))
+      rw [mem_ball,Prod.dist_eq]; exact max_lt (mem_ball.mp hx) (mem_ball.mp (roots w hw)))
     have z : F (x-p,w) = 0 := j.2.2.2.trans (by
       rw [show (universal (c (x-p))).eval w = 0 from isRoot_of_mem_roots hw,mul_zero])
     have q := (e x xu _ j.1.2).mp (by simpa [F,L,show p+(x-p) = x by abel] using z)

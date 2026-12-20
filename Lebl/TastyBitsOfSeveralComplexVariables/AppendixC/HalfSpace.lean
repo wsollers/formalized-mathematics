@@ -46,7 +46,7 @@ private lemma slice (j : Fin (n+1)) (g : R (n+1) → ℂ) (hg : Integrable g) :
     (volume_preserving_piFinSuccAbove (fun _ : Fin (n+1) => ℝ) j).symm _
   have h := he.integrable_comp_of_integrable hg
   rw [Measure.volume_eq_prod] at h
-  rw [← he.integral_comp',Measure.volume_eq_prod,integral_prod_symm _ h] <;> rfl
+  rw [← he.integral_comp',Measure.volume_eq_prod,integral_prod_symm (fun z => g (e z)) h] <;> rfl
 
 private lemma fiberFTC (j : Fin (n+1)) (f : R (n+1) → ℂ)
     (s : ContDiff ℝ 1 f) (c : HasCompactSupport f) (y : R n) :
@@ -66,7 +66,7 @@ private lemma fiberFTC (j : Fin (n+1)) (f : R (n+1) → ℂ)
     have dt : HasDerivAt (fiber j y) (Pi.single j 1) t := by
       rw [e]; exact hasDerivAt_update _ _ _
     exact ((s.differentiable one_ne_zero _).hasFDerivAt.comp_hasDerivAt t dt).deriv.symm
-  have hi := (sg.continuous_deriv le_rfl).integrable_of_hasCompactSupport cg.deriv
+  have hi : Integrable (deriv g) volume := (sg.continuous_deriv le_rfl).integrable_of_hasCompactSupport cg.deriv
   have top := HasCompactSupport.integral_Ioi_deriv_eq sg cg 0
   have bot := HasCompactSupport.integral_Iic_deriv_eq sg cg 0
   rw [d,integral_Ici_eq_integral_Ioi,top,
@@ -104,9 +104,10 @@ private lemma upper_partial (j : Fin (n+1)) (f : R (n+1) → ℂ)
     simp only [e,integral_indicator measurableSet_Ici]
     exact (fiberFTC _ f s c y).2
   rw [if_neg hj]
-  obtain ⟨l,hl⟩ : Fin.last n ∈ range j.succAbove := by simpa using hj.symm
+  obtain ⟨l,hl⟩ : Fin.last n ∈ range j.succAbove := by simpa using Ne.symm hj
   have e (y : R n) (t : ℝ) : fiber j y t ∈ Upper n ↔ 0 ≤ y l := by
-    change 0 ≤ j.insertNth t y (Fin.last n) ↔ _
+    change 0 ≤ fiber j y t (Fin.last n) ↔ _
+    unfold fiber
     rw [← hl,Fin.insertNth_apply_succAbove]
   have z (y : R n) :
       (∫ t, (Upper n).indicator (pd j f) (fiber j y t)) = 0 := by
@@ -126,6 +127,7 @@ theorem p224_l03_local (f : Fin (n+1) → R (n+1) → ℂ)
       (-1:ℂ)^(n+1) * ∫ y, f (Fin.last n) (plane n y) := by
   constructor
   · intro x
+    unfold Omitted p224_l26
     rw [d_sum isOpen_univ (mem_univ x) _ _
       (fun i => p220_l16.term (s i).contDiffOn (blade_grade i.succAbove)),Finset.sum_smul]
     exact Finset.sum_congr rfl fun i _ =>

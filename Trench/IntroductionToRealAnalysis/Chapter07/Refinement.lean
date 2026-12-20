@@ -24,8 +24,7 @@ private lemma slab (p : ∀ i, a i < b i) (d : 0 < δ)
   have v : 0 ≤ BoxVolume a b := Finset.prod_nonneg fun j _ => sub_nonneg.mpr (q j)
   have vi := sub_pos.mpr (p i)
   rcases (hit a b P w).eq_empty_or_nonempty with e|e
-  · exact ⟨∅,MeasurableSet.empty,by simp,by rw [e],by simp; exact mul_nonneg
-      (div_nonneg v vi.le) d.le⟩
+  · exact ⟨∅,MeasurableSet.empty,by simp,by rw [e],by simp; exact mul_nonneg (div_nonneg v vi.le) d.le⟩
   let S := (fun x : X ι => x i) '' hit a b P w
   have C : BddBelow S := ⟨a i,by rintro _ ⟨x,hx,rfl⟩; exact hx.1.1 i⟩
   have pair {x y} (hx : x ∈ hit a b P w) (hy : y ∈ hit a b P w) :
@@ -48,7 +47,7 @@ private lemma slab (p : ∀ i, a i < b i) (d : 0 < δ)
         split_ifs at * <;> grind
       simpa [half,eq] using (inCell P hx.1).2 r
     have h := (dist_pi_le_iff d.le).mp (k _ x (inCell P hx.1) _ t) i
-    simp only [Function.update_same,Real.dist_eq] at h
+    simp only [Function.update_self,Real.dist_eq] at h
     exact (le_abs_self _).trans h
   let l := Function.update a i (sInf S)
   let u := Function.update b i (sInf S+δ)
@@ -105,6 +104,7 @@ private lemma stepChange (p : ∀ i, a i < b i) (m : 0 ≤ M)
       rw [show W w x = 2*M from indicator_of_mem (cover w hxw) _,Real.norm_eq_abs,abs_le]
       have B (R : Grid ι) := stepBounds (f := f) hx R
         (fun y hy => abs_le.mp (h y hy.1)) ha
+      rw [Pi.sub_apply]
       constructor <;> linarith [B P,B (P ∪ Q)]
     have same : cell s (P ∪ Q) x = cell s P x := by
       refine Subset.antisymm (subCell Finset.subset_union_left) fun y hy =>
@@ -112,12 +112,12 @@ private lemma stepChange (p : ∀ i, a i < b i) (m : 0 ≤ M)
       rcases Finset.mem_union.mp w.property with u|u
       · exact hy.2 ⟨w,u⟩
       exact of_not_not fun z => e ⟨w,u,hx,y,hy,z⟩
-    simp only [step,same,sub_self,norm_zero]
+    simp only [Pi.sub_apply,step,same,sub_self,norm_zero]
     exact Finset.sum_nonneg fun w _ => nn x w
   rw [integral_finsetSum _ (fun w _ => iw w),cost,Finset.sum_mul]
   apply Finset.sum_le_sum; intro w _
   rw [show W w = (T w).indicator (fun _ => 2*M) from rfl,
-    setIntegral_indicator (meas w),setIntegral_const,smul_eq_mul,mul_comm, mul_assoc]
+    setIntegral_indicator (meas w),setIntegral_const,smul_eq_mul,mul_comm, mul_assoc (2*M)]
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   exact (measureReal_mono inter_subset_right (finite w)).trans (size w)
 

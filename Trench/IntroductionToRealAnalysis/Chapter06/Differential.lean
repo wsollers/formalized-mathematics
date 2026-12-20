@@ -17,11 +17,11 @@ variable {n m k : ℕ} {F : E n → E m} {G : E k → E n} {a : E n} {u : E k}
 lemma coordinateLimit {α : Type*} {l : Filter α} {f : α → E m} {y : E m} :
     Tendsto f l (𝓝 y) ↔ ∀ i, Tendsto (fun z => f z i) l (𝓝 (y i)) := by
   constructor
-  · exact fun h i => (Lebl.BasicAnalysis2.Chapter08.coord i).continuousAt.tendsto.comp h
+  · exact fun h i => (Lebl.BasicAnalysis2.Chapter08.coord i).continuous.continuousAt.tendsto.comp h
   · intro h
     have t : Tendsto (fun z => WithLp.ofLp (f z)) l (𝓝 (WithLp.ofLp y)) :=
       tendsto_pi_nhds.mpr h
-    exact (PiLp.continuous_toLp (p := 2)).continuousAt.tendsto.comp t
+    exact (PiLp.continuous_toLp (p := 2) (fun _ : Fin m => ℝ)).continuousAt.tendsto.comp t
 
 theorem p389_l04 : ContinuousWithinAt F S a ↔ ∀ i, ContinuousWithinAt (fun x => F x i) S a :=
   coordinateLimit
@@ -47,8 +47,9 @@ theorem example_6_2_1 (x y : E 3) {ε : ℝ} (e : 0 < ε) :
       (‖x-y‖ < ε/Real.sqrt 23 → ‖L x-L y‖ < ε) := by
   intro L
   have h : ‖L x-L y‖^2 ≤ 23*‖x-y‖^2 := by
-    rw [← map_sub]; simpa [Fin.sum_univ_succ] using
-      (p379_l03 (!![1,1,1;2,-3,1;2,1,-1] : Mat 3 3) (x-y)).2
+    have h := (p379_l03 (!![1,1,1;2,-3,1;2,1,-1] : Mat 3 3) (x-y)).2
+    norm_num [Fin.sum_univ_succ] at h
+    exact h
   refine ⟨L.continuous,h,fun t => ?_⟩
   have b := (lt_div_iff₀ (by positivity : 0 < Real.sqrt 23)).mp t
   have d := pow_lt_pow_left₀ b (by positivity) (by decide : 2 ≠ 0)
@@ -66,7 +67,7 @@ theorem p392_l03 (h : DifferentiableAt ℝ F a) : act (D F a) = fderiv ℝ F a :
   Lebl.BasicAnalysis2.Chapter08.p042_l74 h
 
 lemma act_inj : Function.Injective (act : Mat m n → E n →L[ℝ] E m) := by
-  intro A B e; ext i j; rw [← act_axis,← act_axis,e]
+  intro A B e; ext i j; exact (act_axis A j i).symm.trans ((congrArg (fun L : E n →L[ℝ] E m => L (axis j) i) e).trans (act_axis B j i))
 
 lemma valueOfDerivative (d : HasFDerivAt F (act A) a) : D F a = A :=
   act_inj ((p392_l03 d.differentiableAt).trans d.fderiv)
@@ -153,7 +154,7 @@ theorem exercise_6_2_10 (h : p402_l11 F S) :
     let e := PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin m => ℝ)
     have t : UniformContinuous (e ∘ S.restrict F) :=
       uniformContinuous_pi.mpr fun i => uniformContinuousOn_iff_restrict.mp (h i)
-    exact e.symm.uniformContinuous.comp t
+    exact e.symm.toContinuousLinearMap.uniformContinuous.comp t
   simpa [Metric.uniformContinuousOn_iff,dist_eq_norm] using u
 
 theorem exercise_6_2_11_corrected (c : Continuous F) (h : ∀ x y, F (x+y) = F x+F y) :

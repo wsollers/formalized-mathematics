@@ -5,7 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter10
 open Complex Filter Set Metric Chapter01 Chapter02 Chapter03 Chapter04 Chapter05
-open Real (π)
+open scoped Real
 open scoped Topology Pointwise
 variable {γ L : Trace} {g : ℂ → ℂ} {F G : Family}
 
@@ -33,10 +33,10 @@ theorem exercise_10_2_4 :
     intro z hz
     have t := differenceConstant (convex_ball I 1).isPreconnected
       ((proposition_2_1_3 d).mono m) ((proposition_2_1_3 k).mono n)
-      (fun w hw => by rw [exp_log (slitPlane_ne_zero (m hw)),h,exp_add,
+      (fun w hw => by unfold h; rw [exp_log (slitPlane_ne_zero (m hw)),exp_add,
         exp_log (neg_ne_zero.mpr (slitPlane_ne_zero (m hw))),exp_pi_mul_I]; ring)
       hz (mem_ball_self one_pos)
-    have q : log I = h I := by rw [h,log_I,log_neg_I]; ring
+    have q : log I = h I := by unfold h; rw [log_I,log_neg_I]; ring
     rwa [q,sub_self,sub_eq_zero] at t
   let A : DiscPiece := ⟨I,1,log,fun z hz => d z (m hz)⟩
   have i : ball I (1/2) ⊆ ball I 1 := ball_subset_ball (by norm_num)
@@ -47,11 +47,11 @@ theorem exercise_10_2_4 :
     rw [mem_ball,dist_eq_norm,add_sub_cancel_left,norm_div,norm_real,Real.norm_eq_abs,
       abs_of_nonneg x.2.1]; norm_num; linarith [x.2.2]
   refine ⟨slitPlane,V,A,B,γ,⟨1/2,by constructor <;> norm_num⟩,u,v,d,k,m,i.trans n,
-    by norm_num [γ],m (i (p _)),n (i (p _)),by norm_num,by norm_num,
+    by norm_num [γ],m (i (p _)),n (i (p _)),by change (0:ℝ) < 1/2; norm_num,by change (1/2:ℝ) < 1; norm_num,
     fun x _ => i (p x),fun x _ => p x,e.mono inter_subset_left,?_⟩
   intro J
   have H : log (-I) = h (-I) := J (show -I ∈ slitPlane ∩ V by simp [V,mem_slitPlane_iff])
-  rw [h,neg_neg,log_I,log_neg_I] at H
+  unfold h at H; rw [neg_neg,log_I,log_neg_I] at H
   apply two_pi_I_ne_zero
   linear_combination -H
 abbrev DifferentBranchesOnDisconnectedOverlap := exercise_10_2_4
@@ -88,7 +88,7 @@ lemma coherentLogLift (e : ∀ t, exp (L t) = γ t) : Coherent γ (LogElements �
 
 theorem p226_l10 (e : ∀ t, exp (L t) = γ t) (a : γ 0 = 1) (j : L 0 = 0) :
     GermPath log γ (LogElements γ L) ∧ ∀ t, ContinuedValue γ (LogElements γ L) t = L t :=
-  ⟨⟨coherentLogLift e,by simp [LogElements,a,j]⟩,fun t => (logElement e t).2.1⟩
+  ⟨⟨coherentLogLift e,by unfold LogElements; simp [a,j]⟩,fun t => (logElement e t).2.1⟩
 abbrev LogarithmFromContinuousLift := @p226_l10
 
 theorem p226_l13 {p : ℂ} {r : ℝ} (a : 0 < r) (v : ball p r ⊆ Punctured) :
@@ -129,6 +129,8 @@ abbrev LogBranchOnAnyPunctureFreeDisc := @p226_l13
 
 lemma liftLog (a : γ 0 = 1) (k : InSet Punctured γ) :
     ∃ L : Trace, L 0 = 0 ∧ ∀ t, exp (L t) = γ t := by
+  letI : ContractibleSpace unitInterval := (convex_Icc (0:ℝ) 1).contractibleSpace (nonempty_Icc.mpr zero_le_one)
+  letI : LocallyPathConnectedSpace unitInterval := (convex_Icc (0:ℝ) 1).locallyPathConnectedSpace
   obtain ⟨L,⟨u,v⟩,_⟩ := isCoveringMapOn_exp.existsUnique_continuousMap_lifts
     (a₀ := (0:Time)) γ (show exp 0 = γ 0 by rw [a,exp_zero]) k
   exact ⟨L,u,fun t => congrFun v t⟩
@@ -174,6 +176,7 @@ lemma rootFollow (h : InitialRoot g) (e : ∀ t, exp (L t) = γ t)
   filter_upwards [h.2.2,isOpen_compl_singleton.eventually_mem (one_ne_zero : (1:ℂ) ≠ 0)] with z hz n
   simp only [Function.comp_apply,hz,RootElements,LogElements,a,j,div_one,add_zero,
     sq,← exp_add,add_halves,exp_log (show z ≠ 0 from n)]
+  exact (sq _).symm.trans hz
 
 theorem p226_l17 (h : InitialRoot g) : Everywhere Punctured 1 g ∧
     ∀ γ : Trace, γ 0 = 1 → ∀ F, GermPath g γ F → ∀ v,
@@ -211,7 +214,7 @@ lemma safeReciprocal (h : GermPath g γ F) (m : ∀ t, 1+F t (γ t) ≠ 0) :
 theorem p226_l29 (h : InitialRoot g) :
     ∃ δ > 0, Everywhere (ball 1 δ) 1 (recipRoot g) := by
   have a : AnalyticAt ℂ (recipRoot g) 1 :=
-    (analyticAt_const.add h.1).inv (by simp [h.2.1]; norm_num)
+    (analyticAt_const.add h.1).inv (by simp [h.2.1] <;> norm_num)
   obtain ⟨δ,b,s⟩ := Metric.mem_nhds_iff.mp a.eventually_analyticAt
   exact ⟨δ,b,fun _ _ m => ⟨_,GermPath.constant fun t => s (m t)⟩⟩
 abbrev ReciprocalOnSmallLoops := @p226_l29
@@ -236,7 +239,7 @@ theorem example_10_2_6 (h : InitialRoot g) :
       have u : ∀ᶠ z in 𝓝 (once 0), 1+g z ≠ 0 := by
         rw [p226_l12.2.1]
         exact (continuousAt_const.add h.1.continuousAt).eventually
-          (isOpen_ne.eventually_mem (by simp [h.2.1]; norm_num))
+          (isOpen_ne.eventually_mem (by simp [h.2.1] <;> norm_num))
       filter_upwards [c.2,k.2,u] with z x y n
       simp [T,x,y,recipRoot,n]
     have e := (a.unique (GermPath.constant (fun _ => analyticAt_const)) 1).self_of_nhds
@@ -268,7 +271,7 @@ theorem p226_l35 (h : InitialRoot g) :
     (fun w : ℂ => (1/w-1)^2) ∘ recipRoot g =ᶠ[𝓝 1] id := by
   have n : ∀ᶠ z in 𝓝 (1:ℂ), 1+g z ≠ 0 :=
     (continuousAt_const.add h.1.continuousAt).eventually
-      (isOpen_ne.eventually_mem (by simp [h.2.1]; norm_num))
+      (isOpen_ne.eventually_mem (by simp [h.2.1] <;> norm_num))
   filter_upwards [h.2.2,n] with z e j
   simp [recipRoot,one_div,e]
 abbrev InverseGermWithObstructedPath := @p226_l35

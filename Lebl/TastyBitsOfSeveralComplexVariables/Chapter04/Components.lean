@@ -105,9 +105,9 @@ theorem example_4_4_4_topology :
     left_inv := by intro p; funext i; fin_cases i <;> simp [rearrange,g]
     right_inv := by intro p; funext i; fin_cases i <;> simp [rearrange,g]
     continuous_toFun := by
-      apply continuous_pi; intro i; fin_cases i <;> simp [rearrange] <;> fun_prop
+      apply continuous_pi; intro i; fin_cases i <;> simp [rearrange,Complex.mk_eq_add_mul_I] <;> fun_prop
     continuous_invFun := by
-      apply continuous_pi; intro i; fin_cases i <;> simp [g] <;> fun_prop }
+      apply continuous_pi; intro i; fin_cases i <;> simp [g,Complex.mk_eq_add_mul_I] <;> fun_prop }
   refine ⟨e,?_⟩
   ext x
   have m : x ∈ e '' realComplement ↔ e.symm x ∈ realComplement := by
@@ -116,7 +116,7 @@ theorem example_4_4_4_topology :
     exact fun h => ⟨_,h,e.apply_symm_apply _⟩
   rw [m]
   change (g x 0).im ≠ 0 ∨ (g x 1).im ≠ 0 ↔ x 0 ≠ 0
-  simp [g,Complex.ext_iff,not_and_or]
+  simp [g,Complex.ext_iff,not_and_or]; tauto
 abbrev RealAndComplexPlaneComplements := example_4_4_4_topology
 
 theorem p140_l46 : definition_2_1_1 complexComplement := by
@@ -141,9 +141,9 @@ theorem p140_l46 : definition_2_1_1 complexComplement := by
   obtain ⟨g,b,e⟩ := t f d
   have eq : EqOn (fun z => z 0 * g z) (fun _ => (1:ℂ)) W := by
     apply p025_l23 w (of_joint w.1 (DifferentiableOn.mul (by fun_prop) b))
-      (of_joint w.1 differentiableOn_const) (s hy).2
+      (of_joint w.1 (differentiableOn_const _)) (s hy).2
     filter_upwards [v.mem_nhds hy] with z hz
-    rw [e hz]; exact mul_inv_cancel₀ (s hz).1
+    rw [Pi.mul_apply,e hz]; exact mul_inv_cancel₀ (s hz).1
   intro z
   have a := eq hx
   simp [show x 0 = 0 from z] at a

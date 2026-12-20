@@ -3,7 +3,7 @@ import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.Following
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter04
 open Complex Filter Set Metric Bornology Chapter01 Chapter02 Chapter03
-open Real (π)
+open scoped Real
 open scoped Topology
 variable {U S K : Set ℂ} {A B : List (ℤ × Track U)} {z p q : ℂ} {r R : ℝ}
 
@@ -12,7 +12,7 @@ lemma alongDiff {f g : ℂ → ℂ} (c : ContinuousOn f (trace A)) (d : Continuo
   obtain ⟨F,C,e⟩ := p059_l15 _ (traceCompact A).isClosed c
   obtain ⟨G,D,j⟩ := p059_l15 _ (traceCompact A).isClosed d
   rw [← alongCongr (A := A) (g := fun w => F w-G w) (f := fun w => f w-g w)
-    (fun w hw => by rw [e hw,j hw]),alongSub A C.continuousOn D.continuousOn,
+    (fun w hw => by dsimp only; rw [e hw,j hw]),alongSub A C.continuousOn D.continuousOn,
     alongCongr e, alongCongr j]
 
 lemma alongMultiple (A : List (ℤ × Track U)) (a : ℂ) (f : ℂ → ℂ) :
@@ -41,8 +41,10 @@ theorem p095_l79 (A : List (ℤ × Track U)) :
     ContinuousOn (Winding A) (trace A)ᶜ := by
   have h := sumHolo (A := A) (f := fun _ => 1) continuousOn_const
   intro z hz
-  simpa [Winding,definition_4_1_1,CauchySum,poleAt,one_div] using
-    (continuousAt_const (y := τ⁻¹)).mul (h z hz).continuousAt |>.continuousWithinAt
+  apply ContinuousAt.continuousWithinAt
+  unfold Winding definition_4_1_1
+  simpa [Pi.mul_def,CauchySum,show (fun p => poleAt p) = (fun p w => (w-p)⁻¹) from rfl,one_div] using!
+    (continuousAt_const (y := τ⁻¹)).mul (h z hz).continuousAt
 abbrev IndexContinuousOffTrace := @p095_l79
 
 lemma normTau : ‖τ‖ = 2*π := by simp [τ,norm_mul,Real.pi_pos.le]
@@ -62,14 +64,17 @@ theorem p096_l03 (d : ℝ) (hd : 0 < d) (m : ∀ w ∈ trace A, d ≤ ‖w-p‖)
     intro w hw
     have i := norm_pos_iff.mp (hd.trans_le (m w hw))
     have j := norm_pos_iff.mp ((half_pos hd).trans_le (k w hw))
+    simp only [Pi.sub_apply]
     rw [show poleAt p w - poleAt q w = (p-q)/((w-p)*(w-q)) by
       unfold poleAt; field_simp; ring,norm_div,norm_mul]
     exact div_le_div_of_nonneg_left (norm_nonneg _) (by positivity)
       (mul_le_mul (m w hw) (k w hw) (by positivity) (norm_nonneg _)))
+  simp only [Pi.sub_def] at h
   rw [alongDiff c b] at h
-  rw [Winding,Winding,definition_4_1_1,definition_4_1_1,← mul_sub,norm_mul,norm_inv,normTau]
+  unfold Winding definition_4_1_1
+  rw [← mul_sub,norm_mul,norm_inv,normTau]
   exact (mul_le_mul_of_nonneg_left h (by positivity : 0 ≤ (2*π)⁻¹)).trans_eq (by
-    field_simp; ring)
+    field_simp)
 abbrev LocalIndexEstimate := @p096_l03
 
 theorem p096_l44 (d : ℝ) (hd : 0 < d) (m : ∀ w ∈ trace A, d ≤ ‖w-p‖) :
@@ -108,7 +113,7 @@ lemma vanishesFar (h : Cycle A) : ∀ᶠ z in cobounded ℂ, z ∉ trace A ∧ W
   obtain ⟨i,e⟩ := proposition_4_1_2 h N
   rw [e,Complex.norm_intCast] at u
   have t : |i| < (1:ℤ) := by exact_mod_cast u
-  rw [e,show i = 0 by omega,Int.cast_zero]
+  rw [e,show i = 0 by have := abs_lt.mp t; omega,Int.cast_zero]
 
 theorem proposition_4_1_3 (h : Cycle A) (n : p ∉ trace A) :
     (∀ z ∈ connectedComponentIn (trace A)ᶜ p, Winding A z = Winding A p) ∧
@@ -166,7 +171,7 @@ theorem p095_l68 (h : IsCompact K) : ∃! S, Exterior K S := by
     let t := |C| + r + 1
     have u : ‖(t:ℂ)‖ = t := by simp [abs_of_nonneg (show 0 ≤ t by unfold t; positivity)]
     have lt : r < t := by unfold t; linarith [abs_nonneg C]
-    have v := hC t (by simpa [mem_closedBall,u] using lt)
+    have v := hC t (by simpa [mem_closedBall,u] using lt.trans_le (le_abs_self t))
     rw [u] at v
     unfold t at v; linarith [le_abs_self C]
   · intro S b
@@ -209,7 +214,7 @@ abbrev CircleIndex := @exercise_4_1_6
 theorem exercise_4_1_7 (hr : 0 < r) (n : ℤ) (hz : z ∈ ball p r) :
     τ⁻¹ * Line (revolutions p r n) 0 (2*π) (poleAt z) = n := by
   by_cases h : n = 0
-  · subst n; simp [revolutions,Line,definition_3_1_3]
+  · subst n; unfold revolutions; simp [Line,definition_3_1_3]
   let T : Track univ := ⟨0,2*π,_,(revPath p hr h).1,fun _ _ => trivial⟩
   let A : List (ℤ × Track univ) := [(1,T)]
   have c : Cycle A := ⟨A,fun _ _ => rfl,fun w hw => by
@@ -219,7 +224,7 @@ theorem exercise_4_1_7 (hr : 0 < r) (n : ℤ) (hz : z ∈ ball p r) :
     obtain ⟨w,hw,t,_,rfl⟩ := mem_iUnion₂.mp j
     simp [A] at hw; subst w
     exact (mem_ball.mp hx).ne (mem_sphere.mp (revSphere p hr n t))
-  have e := indexConstant c isPreconnected_ball m hz (mem_ball_self hr)
+  have e := indexConstant c (convex_ball p r).isPreconnected m hz (mem_ball_self hr)
   simpa [A,T,Winding,definition_4_1_1,Along,p058_l90,Track.run,revIntegral p hr,
     mul_comm (n:ℂ) τ,inv_mul_cancel_left₀ tau_ne] using e
 abbrev SignedRepeatedCircle := @exercise_4_1_7

@@ -22,18 +22,19 @@ lemma residue_of_germ (h : AnalyticAt ℂ g a)
       apply A.congr ((d.continuousOn.mono (b.trans sdiff_subset)).div
         (continuousOn_id.sub continuousOn_const) (fun _ m => sub_ne_zero.mpr (b m).2))
       intro z hz
+      change g z / (z-a) = f z
       rw [← (s (b hz).1).2 (b hz).2,mul_div_cancel_left₀ _ (sub_ne_zero.mpr (b hz).2)]
     rw [l,show A.index a = 1 from ring_index_in a hρ.1 (mem_ball_self hρ.1),one_mul] at q
     rw [← ring_integral a hρ.1,q,mul_inv_cancel_left₀ period_ne]
   unfold Residue p211_l29
-  rw [(tendsto_const_nhds.congr' t.symm).limUnder_eq,inv_mul_cancel_left₀ period_ne]
+  rw [(tendsto_const_nhds.congr' (EventuallyEq.symm t)).limUnder_eq,inv_mul_cancel_left₀ period_ne]
 
 theorem p211_l39 (p : PoleOrder f a 1) :
     Tendsto (fun z => (z-a)*f z) (𝓝[≠] a) (𝓝 (Residue f a)) := by
   obtain ⟨_,g,d,_,e⟩ := p
   simp only [pow_one] at e
   rw [residue_of_germ d e]
-  exact d.continuousAt.continuousWithinAt.tendsto.congr' e.symm
+  exact d.continuousAt.continuousWithinAt.tendsto.congr' (EventuallyEq.symm e)
 abbrev SimplePoleLimit := @p211_l39
 
 -- Remove one point from the domain while subtracting its small circle
@@ -148,7 +149,7 @@ abbrev SimplePoleWithNonzeroWeight := @p212_l36_corrected
 
 private lemma zero_weight (f : ℂ → ℂ) (a : ℂ) :
     Removable univ (weighted f (fun _ => 0)) a ∧ ¬ Pole (weighted f (fun _ => 0)) a := by
-  refine ⟨⟨fun _ => 0,differentiableOn_const,fun _ _ => by simp [weighted]⟩,fun p => ?_⟩
+  refine ⟨⟨fun _ => 0,differentiableOn_const 0,fun _ _ => by simp [weighted]⟩,fun p => ?_⟩
   obtain ⟨z,hz⟩ := (p.eventually (Bornology.eventually_ne_cobounded 0)).exists
   exact hz (by simp [weighted])
 

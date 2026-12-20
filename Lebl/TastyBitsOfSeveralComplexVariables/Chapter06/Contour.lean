@@ -84,7 +84,7 @@ lemma contour_diff {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   have o : IsOpen (A ⁻¹' S) := isOpen_interior.preimage da.continuous
   have b : DifferentiableOn ℂ (fun z => z 0 * G (A z)) (A ⁻¹' S) := fun z hz =>
     ((show DifferentiableAt ℂ (fun z : Space (d+1) => z 0) z by fun_prop).mul
-      ((show DifferentiableAt ℂ G (A z) from interior_subset hz).comp z (da z))).differentiableWithinAt
+      ((show DifferentiableAt ℂ G (A z) from interior_subset (s := {z | DifferentiableAt ℂ G z}) hz).comp z (da z))).differentiableWithinAt
   refine ((p041_l34 o (of_joint o b) hr m).comp x (db x)).congr_of_eventuallyEq ?_
   filter_upwards with y
   rw [comp_apply,p041_l22,circleAverage_eq_circleIntegral hr.ne',smul_eq_mul,contour]
@@ -145,6 +145,7 @@ theorem p175_l33 {f : ℂ → ℂ} (hr : 0 < r) (h : DiffContOnCl ℂ f (ball 0 
     have q := p175_l43 P d w t
     have y : (∑ j, B j t) = f t / P.eval t * ∑ j : Fin k, w^j.val * dividedCoeff k P j t := by
       rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun _ _ => by unfold B; ring
+    dsimp only
     rw [y]
     field_simp [a t ht,ne t ht]
     linear_combination -f t * q
@@ -155,7 +156,8 @@ theorem p175_l33 {f : ℂ → ℂ} (hr : 0 < r) (h : DiffContOnCl ℂ f (ball 0 
   · unfold contour; ring
   · rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [eval_monomial,contour,B,circleIntegral.integral_const_mul]
+    unfold B
+    rw [eval_monomial,contour,circleIntegral.integral_const_mul]
     ring
 abbrev CauchyDivisionIdentity := @p175_l33
 
@@ -189,7 +191,9 @@ theorem p176_l05 {z w : ℂ} (a : z ∈ ball (0:ℂ) 1) (b : w ∈ ball (0:ℂ) 
     have e : t-v ≠ 0 := sub_ne_zero.mpr fun q => (mem_ball.mp hv).ne (q ▸ mem_sphere.mp ht)
     filter_upwards [(p.continuous.continuousAt (x := (v,t))).eventually_ne (ne _ ht),
       (u.continuousAt (x := (v,t))).eventually_ne e] with y i j
-    exact (((df _).comp y differentiableAt_snd).div (p y) i).div (by fun_prop) j
+    simp only [div_eq_mul_inv]
+    exact (((df _).comp y (f := Prod.snd) differentiableAt_snd).mul ((p y).inv i)).mul
+      ((differentiableAt_snd.sub differentiableAt_fst).inv j)
   have eq (v) (l : v ∈ ball (0:ℂ) 1) :
       Q v * P.eval v + R.eval v = z * Complex.exp v * P.eval v + S.eval v := by
     rw [show Q v * P.eval v + R.eval v = f v from

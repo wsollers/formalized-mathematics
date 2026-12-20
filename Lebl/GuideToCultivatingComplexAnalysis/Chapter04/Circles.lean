@@ -3,7 +3,7 @@ import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.Boundary
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter04
 open Complex Set Filter Metric MeasureTheory Bornology Chapter02 Chapter03
-open Real (π)
+open scoped Real
 open scoped Topology ComplexConjugate ENNReal
 
 def crackedDisc := ball (0:ℂ) 2 \ sphere 0 1
@@ -32,7 +32,7 @@ theorem exercise_4_7_6_hint : IsOpen crackedDisc ∧ IsBounded crackedDisc ∧
   have h : frontier crackedDisc = sphere 0 2 ∪ sphere 0 1 := by
     rw [frontier,o.interior_eq,crackClosure]
     ext z
-    simp only [crackedDisc,mem_sdiff,mem_closedBall,mem_ball,mem_sphere,mem_union]
+    simp only [crackedDisc,Set.mem_sdiff,mem_closedBall,mem_ball,mem_sphere,mem_union]
     constructor
     · rintro ⟨l,n⟩
       rcases l.eq_or_lt with e|e
@@ -67,6 +67,7 @@ lemma conjugateCircle {r : ℝ} (h : 0 < r) :
   · intro z hz
     have e : ‖z‖ = r := by simpa [mem_sphere] using hz
     have nz : z ≠ 0 := norm_pos_iff.mp (e.symm ▸ h)
+    dsimp only
     rw [sub_zero,← e,← Complex.conj_mul',mul_inv_cancel_right₀ nz]
 
 theorem exercise_4_7_6 :

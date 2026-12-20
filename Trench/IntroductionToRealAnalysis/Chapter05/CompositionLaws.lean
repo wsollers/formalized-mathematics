@@ -20,9 +20,10 @@ theorem exercise_5_4_5_a {f : ℝ → ℝ} (x : E 2) (d : DifferentiableAt ℝ f
     x 1*part h x 0-x 0*part h x 1 = 0 := by
   let g := fun z : E 2 => z 0^2+z 1^2
   have p (i : Fin 2) : HasPartial g (2*x i) x i := by
+    unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
     have b := ray x (axis i)
-    convert ((b 0).pow 2).add ((b 1).pow 2) using 1
-    fin_cases i <;> norm_num [axis,EuclideanSpace.single_apply] <;> ring
+    convert! ((b 0).pow 2).add ((b 1).pow 2) using 1
+    fin_cases i <;> norm_num [axis,EuclideanSpace.single_apply,Fin.ext_iff,g,Pi.add_def,Pi.pow_def] <;> rfl
   intro h; change x 1*part (f ∘ g) x 0-x 0*part (f ∘ g) x 1 = 0
   rw [scalarSub d (p 0),scalarSub d (p 1)]; ring
 
@@ -32,8 +33,9 @@ theorem exercise_5_4_5_b {f : ℝ → ℝ} (x : E 2)
     part h x 0*sin (x 1)+part h x 1*cos (x 0) = 0 := by
   let g := fun z : E 2 => sin (z 0)+cos (z 1)
   have p (i : Fin 2) : HasPartial g (![cos (x 0),-sin (x 1)] i) x i := by
+    unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
     have b := ray x (axis i)
-    convert (b 0).sin.add (b 1).cos using 1
+    convert! (b 0).sin.add (b 1).cos using 1
     fin_cases i <;> norm_num [axis,EuclideanSpace.single_apply]
   intro h; change part (f ∘ g) x 0*_+part (f ∘ g) x 1*_ = 0
   rw [scalarSub d (p 0),scalarSub d (p 1)]; simp; ring
@@ -44,8 +46,9 @@ theorem exercise_5_4_5_c {f : ℝ → ℝ} (x : E 2) (e : x 1 ≠ 0)
     x 0*part h x 0+x 1*part h x 1 = 0 := by
   let g := fun z : E 2 => z 0/z 1
   have p (i : Fin 2) : HasPartial g (![1/x 1,-x 0/x 1^2] i) x i := by
+    unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
     have b := ray x (axis i)
-    convert (b 0).div (b 1) (by simpa using e) using 1
+    convert! (b 0).div (b 1) (by simpa using e) using 1
     fin_cases i <;> norm_num [axis,EuclideanSpace.single_apply] <;> field_simp
   intro h; change x 0*part (f ∘ g) x 0+x 1*part (f ∘ g) x 1 = 0
   rw [scalarSub d (p 0),scalarSub d (p 1)]; simp; field_simp; ring
@@ -74,10 +77,12 @@ theorem exercise_5_4_6 {g : E 4 → ℝ} {a b : E 2 → ℝ} (x : E 2)
   have e : DifferentiableAt ℝ G x := by
     rw [differentiableAt_piLp]
     intro i; fin_cases i <;> simp [G] <;> fun_prop
-  intro i; convert corollary_5_4_4 (f := g) e d i using 1
+  intro i; convert! corollary_5_4_4 (f := g) e d i using 1
   have h (j : Fin 2) : part (fun z : E 2 => z j) x i = axis i j :=
     (show HasPartial (fun z : E 2 => z j) (axis i j) x i from ray x (axis i) j).lineDeriv
-  fin_cases i <;> simp [G,l,Fin.sum_univ_succ,h,axis,EuclideanSpace.single_apply] <;> ring
+  simp only [G,l,Fin.sum_univ_succ,Matrix.cons_val_zero,Matrix.cons_val_succ,WithLp.ofLp_toLp]
+  simp_rw [h]
+  fin_cases i <;> simp [axis,EuclideanSpace.single_apply,Matrix.cons_val_two,Matrix.cons_val_three,Fin.ext_iff] <;> ring
 
 def characteristic (z : E 2) : E 2 := !₂[z 0+z 1,z 0-z 1]
 
@@ -99,7 +104,7 @@ theorem charSecond {f : E 2 → ℝ} {x : E 2} (d : ∀ᶠ z in 𝓝 (characteri
       hasDerivAt_const _ _).lineDeriv
   have a := p355_l03 (g := characteristic) (f := f) i k (Eventually.of_forall g)
     ((g x).continuousAt.eventually d) p (fun j => by rw [z]; simp_rw [e]; exact hasDerivAt_const _ _)
-  simpa [e,z] using a.lineDeriv
+  simpa [e,z] using! a.lineDeriv
 
 theorem exercise_5_4_12_a {f : E 2 → ℝ} {x : E 2} (d : ∀ᶠ z in 𝓝 (characteristic x),
     DifferentiableAt ℝ f z) (p : ∀ j, DifferentiableAt ℝ (fun z => part f z j) (characteristic x)) :
@@ -146,8 +151,8 @@ theorem exercise_5_4_11 {f g : ℝ → ℝ} (c : ℝ) (x : E 2)
     have b := (pg (B x)).hasDerivAt.comp_of_eq 0
       ((ray x (axis i) 0).add ((ray x (axis i) 1).const_mul c)) (by simp [B])
     unfold HasLineDerivAt
-    convert (a.mul_const (axis i 0-c*axis i 1)).add
-      (b.mul_const (axis i 0+c*axis i 1)) using 1 <;> ring
+    convert! (a.mul_const (axis i 0-c*axis i 1)).add
+      (b.mul_const (axis i 0+c*axis i 1)) using 1 <;> simp [Function.comp_def,Pi.add_def,Pi.sub_def,A,B,mul_comm] <;> ring
   rw [r,r]; simp [axis,EuclideanSpace.single_apply]; ring
 
 theorem p368_l15_counterexample : (√((-1:ℝ)^2+0^2))*cos (arctan (0/(-1))) ≠ -1 := by

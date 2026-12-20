@@ -29,7 +29,7 @@ theorem example_2_5_1 (n : ℕ) :
   | zero =>
     simpa [expPrefix] using (continuousAt_iff_punctured_nhds.mp
       (continuous_exp.continuousAt (x := 0))).sub_const 1
-  | succ n => simpa [expPolynomial] using theorem_2_5_1 (expPoint (n+1) 0)
+  | succ n => simpa only [expPolynomial, sub_zero] using theorem_2_5_1 (expPoint (n+1) 0)
 
 -- @106:30-38 ExponentialWithFactorialDenominators
 theorem exercise_2_4_38_corrected (n : ℕ) :
@@ -99,9 +99,11 @@ theorem exercise_2_4_14 :
   norm_num [jet,expTower,expPolynomial,expPrefix,Finset.sum_range_succ,Nat.factorial] at u v
   have w := u.neg.div v one_ne_zero
   norm_num at w
+  rw [neg_div]
   refine w.congr' ?_
   filter_upwards [self_mem_nhdsWithin] with x (h : x ≠ 0)
   have n : exp x-1 ≠ 0 := sub_ne_zero.mpr (by simpa using h)
+  simp only [Pi.div_apply,Pi.neg_apply]
   field_simp; ring
 
 theorem sinePoint (n : ℕ) (a : ℝ) : p082_l40 n sin a :=
@@ -116,8 +118,8 @@ theorem sinePolynomial (n : ℕ) (x : ℝ) :
     rw [show 2*(n+1)+1 = 2*n+1+1+1 by omega,expansionStep,expansionStep,ih,
       Finset.sum_range_succ _ (n+1)]
     rw [show 2*n+1+1 = 2*(n+1) by omega]
-    simp [jet,iteratedDeriv_even_sin,iteratedDeriv_odd_sin,div_eq_mul_inv,mul_comm,mul_left_comm,
-      mul_assoc]
+    simp only [jet,iteratedDeriv_odd_sin,iteratedDeriv_even_sin]
+    simp [div_eq_mul_inv,mul_comm,mul_left_comm,mul_assoc]
 
 -- @106:39-49 AlternatingSineRemainder
 theorem exercise_2_4_39 (n : ℕ) :
@@ -141,7 +143,8 @@ theorem expRemainder (n : ℕ) {x : ℝ} (h : 0 < x) :
 
 -- @112:45-50 QuadraticExponentialEstimateAtOneTenth
 theorem p112_l45 : p108_l19 exp 2 0 0.1 = 1.105 := by
-  norm_num [expPolynomial,expPrefix,Finset.sum_range_succ,Nat.factorial]
+  rw [expPolynomial]
+  norm_num [expPrefix,Finset.sum_range_succ,Nat.factorial]
 
 -- @113:12-36 ExponentialAtOneTenth
 theorem example_2_5_6 : (1.105:ℝ) < exp 0.1 ∧ exp 0.1 < 1.1052 := by
@@ -188,6 +191,7 @@ theorem flatPower (n : ℕ) : Tendsto (fun x => flat x/x^n) (𝓝[≠] 0) (𝓝 
   simp only [flat,Function.comp_def,Polynomial.eval_pow,Polynomial.eval_X,inv_pow,← pow_mul,
     mul_comm 2 n,pow_mul]
   field_simp
+  rw [← pow_mul,← pow_mul,Nat.mul_comm n 2,mul_comm]
 
 -- @106:50-56 FlatExponentialAllIntegralOrders
 theorem exercise_2_4_40 (n : ℤ) :

@@ -19,7 +19,8 @@ abbrev ContinuousFromDomain := @definition_8_3_2
 theorem p555_l48 : ContinuousWithinAt f D x ↔
     ∀ ε > 0, ∃ δ > 0, f '' (D ∩ ball x δ) ⊆ ball (f x) ε := by
   rw [Metric.continuousWithinAt_iff]
-  simp only [image_subset_iff,subset_def,mem_inter_iff,mem_ball,mem_preimage,and_imp]
+  simp only [image_subset_iff]
+  simp only [subset_def,mem_inter_iff,mem_ball,mem_preimage,and_imp]
 abbrev BallImageTest := @p555_l48
 
 theorem p555_l50 (h : x ∉ derivedSet D) : ContinuousWithinAt f D x := by
@@ -100,8 +101,8 @@ theorem exercise_8_3_3_b_corrected {g : X → ℝ} (k : IsCompact S)
     (∃ x ∈ S, g x = sInf (g '' S)) ∧ ∃ y ∈ S, g y = sSup (g '' S) := by
   obtain ⟨x,hx,m⟩ := k.exists_isMinOn s c
   obtain ⟨y,hy,n⟩ := k.exists_isMaxOn s c
-  refine ⟨⟨x,hx,IsLeast.csInf_eq ⟨⟨x,hx,rfl⟩,?_⟩ |>.symm⟩,
-    ⟨y,hy,IsGreatest.csSup_eq ⟨⟨y,hy,rfl⟩,?_⟩ |>.symm⟩⟩
+  refine ⟨⟨x,hx,(IsLeast.csInf_eq (s := g '' S) ⟨⟨x,hx,rfl⟩,?_⟩).symm⟩,
+    ⟨y,hy,(IsGreatest.csSup_eq (s := g '' S) ⟨⟨y,hy,rfl⟩,?_⟩).symm⟩⟩
   · rintro _ ⟨z,hz,rfl⟩; exact m hz
   rintro _ ⟨z,hz,rfl⟩; exact n hz
 abbrev ExtremaInNonemptyDomain := @exercise_8_3_3_b_corrected
@@ -113,7 +114,7 @@ theorem exercise_8_3_3_b_counterexample :
 abbrev ArbitraryIntervalMissesExtremum := exercise_8_3_3_b_counterexample
 
 theorem exercise_8_3_4_a (h : ContinuousOn f S) (a : X) :
-    ContinuousOn (fun t => dist (f t) (f a)) S := h.dist continuousOn_const
+    ContinuousOn (fun t => dist (f t) (f a)) S := continuous_dist.comp_continuousOn (h.prodMk continuousOn_const)
 abbrev DistanceFromImagePoint := @exercise_8_3_4_a
 theorem exercise_8_3_4_b (h : ContinuousOn f S) (a : X) (k : IsCompact S) :
     UniformContinuousOn (fun t => dist (f t) (f a)) S :=

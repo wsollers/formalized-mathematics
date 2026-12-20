@@ -35,7 +35,7 @@ theorem p292_l17 (F : (Fin n → ℂ) → Fin n → ℂ) (h : polynomialCoordina
     obtain ⟨m,a,k,r⟩ := h i
     simp_rw [r]
     exact ContDiff.sum fun u _ => contDiff_const.mul (contDiff_prod fun j _ =>
-      (contDiff_apply j).pow _)
+      (contDiff_apply ℂ ℂ j).pow _)
   have u : IsUnit (fderiv ℂ F p).toLinearMap.det := isUnit_iff_ne_zero.mpr d
   let A := (LinearMap.equivOfIsUnitDet u).toContinuousLinearEquiv
   have a : A.toContinuousLinearMap = fderiv ℂ F p := by
@@ -67,7 +67,7 @@ theorem p292_l18 {K : Type*} [NontriviallyNormedField K] [CharZero K]
   refine ⟨C c⁻¹ * (X-C b),fun x => ?_,fun x => ?_⟩
   · simp only [eval_mul,eval_C,eval_sub,eval_X,affine,add_sub_cancel_left]
     field_simp
-  · rw [affine]
+  · dsimp only; rw [affine]
     simp only [eval_mul,eval_C,eval_sub,eval_X]
     field_simp
     <;> ring

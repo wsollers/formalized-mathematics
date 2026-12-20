@@ -44,7 +44,7 @@ private lemma loop_zero (ab : a ≤ b) (cd : c ≤ d)
     (h : DifferentiableOn ℂ f (box a b c d)) : loop f a b c d = 0 := by
   have q := integral_boundary_rect_eq_zero_of_differentiableOn f (a + c * I) (b + d * I)
     (by simpa [uIcc_of_le ab,uIcc_of_le cd,box] using h)
-  simpa [loop,smul_eq_mul,mul_sub,sub_eq_add_neg,add_assoc] using q
+  simpa [loop,smul_eq_mul,mul_sub,mul_add,sub_eq_add_neg,add_assoc] using q
 
 private lemma small_loop (ab : a ≤ b) (cd : c ≤ d) (h : ContinuousOn f K)
     (r : box a b c d ⊆ K) {ε : ℝ}
@@ -81,8 +81,7 @@ private lemma trim (h : ContinuousOn f K) (df : ∀ z ∈ K, z ∉ S → Differe
   · subst b; exact ⟨c,c,le_rfl,le_rfl,cd,by simp,by simp [loop]⟩
   by_cases ex : ∃ z ∈ box a b c d, z ∈ S
   case neg =>
-    refine ⟨c,c,le_rfl,le_rfl,cd,by rw [sub_self]; exact mul_nonneg (by positivity)
-      (sub_nonneg.mpr ab),?_⟩
+    refine ⟨c,c,le_rfl,le_rfl,cd,by rw [sub_self]; exact mul_nonneg (by positivity) (sub_nonneg.mpr ab),?_⟩
     rw [loop_zero ab cd (fun z hz => (df z (r hz) (fun hs => ex ⟨z,hz,hs⟩)).differentiableWithinAt)]
     simp [loop]
   obtain ⟨z,hz,zs⟩ := ex
@@ -192,8 +191,8 @@ lemma remove {p : ℂ} {R L : ℝ} (hr : 0 < R) (h : ContinuousOn f (closedBall 
     unfold loop; rw [intervalIntegral.integral_symm a b,intervalIntegral.integral_symm a b]; ring
   have y (a b c d) : loop f a b d c = -loop f a b c d := by
     unfold loop; rw [intervalIntegral.integral_symm c d,intervalIntegral.integral_symm c d]; ring
-  have e := by_strips (isCompact_closedBall p R) h df lp slope (min_le_max z.re w.re)
-    (min_le_max z.im w.im) (s.trans ball_subset_closedBall)
+  have e := by_strips (isCompact_closedBall p R) h df lp slope (show min z.re w.re ≤ max z.re w.re from min_le_max)
+    (show min z.im w.im ≤ max z.im w.im from min_le_max) (s.trans ball_subset_closedBall)
   rcases le_total z.re w.re with a|a <;> rcases le_total z.im w.im with b|b
   · simpa [a,b] using e
   · simpa [a,b,y z.re w.re z.im w.im] using e

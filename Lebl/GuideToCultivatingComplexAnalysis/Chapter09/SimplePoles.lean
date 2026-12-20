@@ -12,8 +12,8 @@ inductive Simple (S : Set RiemannSphere) : (ℂ → ℂ) → Prop
   | const (c : ℂ) : Simple S (fun _ => c)
   | coord : ∞ ∈ S → Simple S id
   | pole (p : ℂ) : finPt p ∈ S → Simple S (kernel p)
-  | add {f g} : Simple S f → Simple S g → Simple S (fun z => f z + g z)
-  | scale (c : ℂ) {f} : Simple S f → Simple S (fun z => c*f z)
+  | add {f g : ℂ → ℂ} : Simple S f → Simple S g → Simple S (fun z => f z + g z)
+  | scale (c : ℂ) {f : ℂ → ℂ} : Simple S f → Simple S (fun z => c*f z)
 
 lemma Simple.rational (h : Simple S f) : Rat S f := by
   induction h with
@@ -76,8 +76,8 @@ lemma multiplyKernel (k : IsCompact K) (s : S ⊆ outside K) (o : IsOpen S)
       apply exercise_9_2_1_c (B := p210_l149 K (Simple S)) _ (fun _ t => t)
       intro ε e
       obtain ⟨q,j,t,v⟩ := ((kernelContinuity k (finiteOutside.mp (s a)) e).and
-        ((mem_nhdsWithin_of_mem_nhds ((o.preimage OnePoint.continuous_coe).mem_nhds a) :
-          ∀ᶠ q in 𝓝[≠] p, finPt q ∈ S).and self_mem_nhdsWithin)).exists
+        (Eventually.and (mem_nhdsWithin_of_mem_nhds ((o.preimage OnePoint.continuous_coe).mem_nhds a) :
+          ∀ᶠ q in 𝓝[≠] p, finPt q ∈ S) self_mem_nhdsWithin)).exists
       exact ⟨_,simpleProduct s a t (Ne.symm v),j⟩
     exact simpleProduct s a b h
 
@@ -120,7 +120,7 @@ theorem exercise_9_2_4_a (o : IsOpen U) (k : IsCompact K) (s : K ⊆ U)
   let D := connectedComponentIn (outside K) (finPt p)
   obtain ⟨x,hx,j⟩ := m _ (finiteOutside.mpr hp)
   obtain ⟨q,a,b⟩ : ∃ q : ℂ, finPt q ∈ S ∧ finPt q ∈ D := by
-    cases x with
+    cases x using OnePoint.rec with
     | coe q => exact ⟨q,hx,j⟩
     | infty =>
       have w : ∞ ∈ closure (finPt '' (univ : Set ℂ)) := by
@@ -159,7 +159,7 @@ theorem exercise_9_2_4_b :
     ?_,?_,by fun_prop,?_⟩
   · intro x hx
     refine ⟨∞,rfl,?_⟩
-    cases x with
+    cases x using OnePoint.rec with
     | infty => exact mem_connectedComponentIn hx
     | coe z =>
       obtain ⟨D,e,_⟩ := p095_l68 (isCompact_closedBall (0:ℂ) 1)

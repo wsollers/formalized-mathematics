@@ -32,7 +32,7 @@ theorem exercise_10_1_5 [Nonempty ι] :
     have c : Tendsto (fun r : ℝ => (2*r)^Fintype.card ι) (𝓝[>] 0) (𝓝 0) := by
       simpa [Fintype.card_ne_zero] using
         (show ContinuousWithinAt (fun r : ℝ => (2*r)^Fintype.card ι) (Ioi 0) 0 by fun_prop).tendsto
-    obtain ⟨r,hr,h⟩ := (self_mem_nhdsWithin.inter (c.eventually (gt_mem_nhds v))).exists
+    obtain ⟨r,hr,h⟩ := ((eventually_mem_set.mpr self_mem_nhdsWithin).and (c.eventually (gt_mem_nhds v))).exists
     change 0 < r at hr
     let P : Grid ι := Finset.univ.biUnion fun i => {(i,-r),(i,r)}
     let D := Icc (fun _ : ι => -r) (fun _ => r)
@@ -85,7 +85,7 @@ theorem exercise_10_1_13 (h : Riemann (symCube ι) f)
       have k := hy.2 ⟨(w.val.1,-w.val.2),Finset.mem_image.mpr ⟨w.val,w.property,rfl⟩⟩
       have a := hx w
       simp [half,code,left] at k ⊢
-      split_ifs at k ⊢ <;> linarith
+      split_ifs at k ⊢ <;> grind
     have e : Neg.neg ⁻¹' s = s := Set.ext negateCube
     have comp (A : Set ℝ → ℝ) :
         IntegrableOn (fun x => step s Q f A (-x)) s ∧

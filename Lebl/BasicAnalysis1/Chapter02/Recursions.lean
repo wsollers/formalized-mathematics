@@ -46,7 +46,7 @@ theorem newtonPositive (p : 0 < r) (h : 0 < x 0) (s : ∀ i, x (i+1) = newton r 
   have u : Lim (fun i => x (i+1)) L := (tendsto_add_atTop_iff_nat 1).mpr t
   have e : 2*L*L = L^2+r := tendsto_nhds_unique ((t.const_mul 2).mul u)
     (((t.pow 2).add_const r).congr' (Eventually.of_forall fun i => by
-      have := hp i; rw [s,newton]; field_simp; ring))
+      have := hp i; dsimp only; rw [s,newton]; field_simp; ring))
   have g : 0 ≤ L := (corollary_2_2_4 t).1 fun i => (hp i).le
   have eq : L = √r := by nlinarith [Real.sqrt_nonneg r,Real.sq_sqrt p.le]
   exact ⟨hp,l,m,eq ▸ t⟩
@@ -80,7 +80,7 @@ theorem exercise_2_2_11 (p : 0 < r) (h : a ≠ 0) :
   rcases lt_or_gt_of_ne h with n|n
   · have g := newtonPositive (x := fun i => -u i) p (neg_pos.mpr n) (fun i => by
       change -newton r (u i) = newton r (-u i)
-      simp [newton,div_neg,neg_sub])
+      simp [newton,div_neg,neg_sub]; ring)
     rw [if_neg (not_lt.mpr n.le)]
     exact ⟨fun i => (neg_pos.mp (g.1 i)).ne,by simpa using g.2.2.2.neg⟩
   · have g := newtonPositive (x := u) p n (fun i => rfl)

@@ -85,7 +85,7 @@ lemma reverseStretch {A : Mat n n} (h : IsUnit A) (x : E n) :
     ‖act A⁻¹‖⁻¹*‖x‖ ≤ ‖act A x‖ := by
   by_cases k : ‖act A⁻¹‖ = 0
   · simpa [k] using norm_nonneg (act A x)
-  rw [inv_mul_le_iff₀ ((norm_nonneg _).lt_of_ne k.symm)]
+  rw [inv_mul_le_iff₀ ((norm_nonneg _).lt_of_ne (Ne.symm k))]
   simpa [undo h] using (act A⁻¹).le_opNorm (act A x)
 
 theorem exercise_6_2_19 {A : Mat n n} (h : IsUnit A) (x y : E n) :
@@ -99,7 +99,7 @@ private theorem paired [NeZero n] {A : Mat n n} (h : IsUnit A) {l : ℝ}
   have p : act A⁻¹ y ≠ 0 := fun t => hy (by simpa [t] using (undo v y).symm)
   have r : act A (act A⁻¹ y) = y := by simpa [A.nonsing_inv_nonsing_inv u] using undo v y
   have t := e.2 ⟨act A⁻¹ y,p,rfl⟩
-  rw [r] at t
+  dsimp only at t; rw [r] at t
   have b : 0 < ‖act A⁻¹‖ := k ▸ div_pos (norm_pos_iff.mpr p) (norm_pos_iff.mpr hy)
   apply le_antisymm
   · rw [← k,← mul_div_assoc,div_le_iff₀ (norm_pos_iff.mpr hy),one_mul]
@@ -112,8 +112,7 @@ theorem exercise_6_2_9_d [NeZero n] {A : Mat n n} (h : IsUnit A) {a b : ℝ}
     (l : IsLeast (stretch A) a) (r : IsLeast (stretch A⁻¹) b) :
     a*‖act A⁻¹‖ = 1 ∧ b*‖act A‖ = 1 := by
   have u := A.isUnit_iff_isUnit_det.mp h
-  exact ⟨paired h l,by simpa [A.nonsing_inv_nonsing_inv u] using
-    paired ((A⁻¹).isUnit_iff_isUnit_det.mpr (A.isUnit_nonsing_inv_det u)) r⟩
+  exact ⟨paired h l,by simpa [A.nonsing_inv_nonsing_inv u] using paired ((A⁻¹).isUnit_iff_isUnit_det.mpr (A.isUnit_nonsing_inv_det u)) r⟩
 
 abbrev BoundEvenOnTheEmptyCompactSet := @p401_l56 -- 401:56-57
 abbrev EmptyDomainHasNoExtremizers := @exercise_6_2_7_counterexample -- 401:55-60

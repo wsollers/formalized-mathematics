@@ -17,7 +17,7 @@ theorem example_9_3_1 :
     refine ⟨_,_,_,k.pieces,fun _ _ => mem_univ _,by simp [l],by simp [r],?_⟩
     have e (t : ℝ) : pairing ydx (plane t (f t)) (plane 1 (d t)) = f t := by
       simp [pairing,ydx,Fin.sum_univ_two,plane]
-    simpa only [e] using (p077_l53 (L := pairing ydx) zero_le_one v
+    simpa only [e] using! (p077_l53 (L := pairing ydx) zero_le_one v
       (by simpa only [e] using h.cont)).2
   have A : Trip ydx univ (plane 0 0) (plane 1 0) 0 := by
     simpa [(example_5_1_11 (show (0:ℝ) ≤ 1 by norm_num) 0).2] using graph
@@ -28,7 +28,7 @@ theorem example_9_3_1 :
       rw [everywhere (F := fun t => t^2/2-t^3/3) (by fun_prop) ?_]
       · norm_num
       intro t
-      convert (((hasDerivAt_id' t).pow 2).div_const 2).sub
+      convert! (((hasDerivAt_id' t).pow 2).div_const 2).sub
         (((hasDerivAt_id' t).pow 3).div_const 3) using 1
       norm_num; ring
     rw [← e]
@@ -44,9 +44,10 @@ theorem exercise_9_3_1 : PotentialOn univ
   refine partialPotential isOpen_univ (fun i => by fin_cases i <;> simp <;> fun_prop) ?_
   intro z _ i
   have k (j : Fin 2) : HasDerivAt (fun t : ℝ => (z+t • axis i) j) (axis i j) 0 := by
-    simpa using (coord j).hasFDerivAt.comp_hasDerivAt 0
+    simpa only [one_smul,zero_smul,add_zero,Function.comp_def] using! (coord j).hasFDerivAt.comp_hasDerivAt 0
       (((hasDerivAt_id' (0:ℝ)).smul_const (axis i)).const_add z)
-  convert ((((k 0).pow 2).add ((k 1).pow 2)).exp.div_const 2) using 1
+  unfold HasPartial definition_8_3_8 HasLineDerivAt
+  convert! ((((k 0).pow 2).add ((k 1).pow 2)).exp.div_const 2) using 1
   fin_cases i <;> simp [axis,EuclideanSpace.single_apply] <;> ring
 abbrev RadialExponentialPotential := exercise_9_3_1 -- 89:5-5 Half the exponential of squared radius has the required two partial derivatives.
 
@@ -76,17 +77,21 @@ theorem p088_l08 (z : E 2) (hz : z ∈ punctured) :
     cross angular z 1 0 = (z 1^2-z 0^2)/(z 0^2+z 1^2)^2 := by
   have p := (radialPositive hz).ne'
   have k (i j : Fin 2) : HasDerivAt (fun t : ℝ => (z+t • axis i) j) (axis i j) 0 := by
-    simpa using (coord j).hasFDerivAt.comp_hasDerivAt 0
+    simpa only [one_smul,zero_smul,add_zero,Function.comp_def] using! (coord j).hasFDerivAt.comp_hasDerivAt 0
       (((hasDerivAt_id' (0:ℝ)).smul_const (axis i)).const_add z)
   have D (i : Fin 2) := ((k i 0).pow 2).add ((k i 1).pow 2)
   constructor
   · have d := ((k 1 1).neg.div (D 1) (by simpa using p)).deriv
     unfold cross part lineDeriv
-    simp only [angular,Matrix.cons_val_zero]; rw [d]
+    simp only [angular,Matrix.cons_val_zero]
+    simp only [Pi.div_def,Pi.add_def,Pi.neg_def,Pi.pow_def] at d
+    rw [d]
     simp [axis]; ring
   have d := ((k 0 0).div (D 0) (by simpa using p)).deriv
   unfold cross part lineDeriv
-  simp only [angular,Matrix.cons_val_one]; rw [d]
+  simp only [angular,Matrix.cons_val_one,Matrix.head_cons,Matrix.tail_cons,Matrix.cons_val_zero]
+  simp only [Pi.div_def,Pi.add_def,Pi.neg_def,Pi.pow_def] at d
+  rw [d]
   simp [axis]; ring
 abbrev AngularCrossDerivatives := p088_l08 -- 88:3-24 Differentiate each angular coefficient in the other coordinate to obtain the same rational expression.
 

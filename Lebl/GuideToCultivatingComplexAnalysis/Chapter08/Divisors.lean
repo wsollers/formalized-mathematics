@@ -65,7 +65,7 @@ lemma enumCopies (h : divisorData U μ) (p : ℂ) :
       simp [E,m]
     let x : S := ⟨z,hz,u,m⟩
     let f : Fin (μ z) → ℕ := fun j => e ⟨x,j⟩
-    have inj : Function.Injective f := fun _ _ q => by simpa using w q
+    have inj : Function.Injective f := fun _ _ q => by exact eq_of_heq (Sigma.mk.inj (w q)).2
     have E : copies a z = range f := by
       ext i
       constructor

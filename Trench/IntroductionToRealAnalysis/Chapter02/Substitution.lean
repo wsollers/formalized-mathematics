@@ -53,6 +53,7 @@ theorem agreeChain (u : p082_l40 n f (g a)) (v : p082_l40 n g a)
         have ru := p 1 le_rfl
         have rv := q 1 le_rfl
         simp only [iteratedDeriv_one] at ru rv
+        rw [eq] at ru
         simp only [iteratedDeriv_zero,
           ((pointFirst u).hasDerivAt.comp a (pointFirst v).hasDerivAt).deriv,
           ((pointFirst s).hasDerivAt.comp a (pointFirst t).hasDerivAt).deriv,ru,rv,eq]

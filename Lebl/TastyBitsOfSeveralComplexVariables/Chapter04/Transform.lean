@@ -71,7 +71,7 @@ lemma transform_deriv (l : ∀ w, ‖L w‖ = ‖w‖) (h : ContDiff ℝ 1 f)
   obtain ⟨b,i,t⟩ := majorant l c (k.fderiv ℝ) x
   have d (w : ℂ) (y : E) : HasFDerivAt (fun u => w⁻¹ * f (u + L w))
       (w⁻¹ • fderiv ℝ f (y + L w)) y := by
-    simpa [comp_def] using (((h.differentiable le_rfl _).hasFDerivAt.comp y
+    simpa [comp_def,Pi.smul_def,smul_eq_mul] using! (((h.differentiable one_ne_zero _).hasFDerivAt.comp y
       ((hasFDerivAt_id (𝕜 := ℝ) y).add_const (L w))).const_smul w⁻¹)
   exact hasFDerivAt_integral_of_dominated_of_fderiv_le
     (F := fun y w => w⁻¹ * f (y + L w)) (F' := fun y w => w⁻¹ • fderiv ℝ f (y + L w))
@@ -148,7 +148,7 @@ theorem p133_l63 (l : ∀ w, ‖L w‖ = ‖w‖) (h : ContDiff ℝ 1 f)
   let g (w : ℂ) := f (x + L w)
   have dg : ContDiff ℝ 1 g := h.comp (contDiff_const.add L.contDiff)
   have e (w : ℂ) : Dbar g w / w = w⁻¹ * barred (L 1) (L I) f (x + L w) := by
-    have a := (h.differentiable le_rfl (x + L w)).hasFDerivAt.comp w
+    have a := (h.differentiable one_ne_zero (x + L w)).hasFDerivAt.comp w
       ((L.hasFDerivAt (x := w)).const_add x)
     change Dbar (f ∘ fun u => x + L u) w / w = _
     simp [Dbar,p007_l61,a.fderiv,barred,div_eq_inv_mul]
@@ -177,7 +177,7 @@ theorem exercise_4_1_2 {f : ℂ → ℂ} (h : ContDiff ℝ ∞ f) (k : HasCompac
   have e : (∫ w : ℂ, Dbar (fun y => f w / (w-y)) z) = 0 := by
     apply integral_eq_zero_of_ae
     filter_upwards [show ∀ᵐ w ∂(volume : Measure ℂ), w ≠ z by rw [ae_iff]; simp] with w hw
-    exact bar_zero (differentiableAt_const.div (differentiableAt_const.sub differentiableAt_id)
+    exact bar_zero ((differentiableAt_const (f w)).div ((differentiableAt_const w).sub differentiableAt_fun_id)
       (sub_ne_zero.mpr hw))
   rw [eq,e,mul_zero]
   intro bad

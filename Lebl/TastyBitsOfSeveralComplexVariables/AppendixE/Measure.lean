@@ -82,14 +82,16 @@ theorem p229_l18 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     exact (isOpen_univ.measure_pos m univ_nonempty).ne' hz
   obtain ⟨S, sub, ms, ae⟩ := hm.exists_measurable_subset_ae_eq
   rw [← measure_congr ae] at pos
-  have nh := Measure.sub_mem_nhds_zero_of_haar_pos m S ms pos
+  have nh := Measure.sub_mem_nhds_zero_of_addHaar_pos m S ms pos
   have h : Tendsto (fun t : ℝ => t • a) (𝓝 0) (𝓝 0) := by
-    simpa using (continuous_id.smul (continuous_const (y := a))).tendsto (0 : ℝ)
+    have c : Continuous (fun t : ℝ => t • a) := continuous_id.smul continuous_const
+    simpa using c.tendsto 0
   obtain ⟨δ,hδ,hb⟩ := Metric.mem_nhds_iff.mp (h nh)
   obtain ⟨q,hq,lt⟩ := exists_rat_btwn hδ
   have mem : (q : ℝ) • a ∈ S - S := hb (show (q : ℝ) ∈ ball 0 δ by
-    simpa [Real.dist_eq, abs_of_pos hq] using lt)
+    simpa only [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos hq] using lt)
   obtain ⟨x,hx,y,hy,e⟩ := mem
+  change x - y = (q : ℝ) • a at e
   have ex := same q (show x = y + (q : ℝ) • a by rw [← e]; abel)
   rw [fixed (sub hx), fixed (sub hy)] at ex
   exact smul_ne_zero hq.ne' ha (by rw [← e, ex, sub_self])

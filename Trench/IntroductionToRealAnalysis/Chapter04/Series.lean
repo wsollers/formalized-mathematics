@@ -26,8 +26,9 @@ theorem example_4_3_1 (r : ℝ) :
     (seriesConv (fun n => r^n) ↔ |r| < 1) ∧
     (|r| < 1 → OrderedSum (fun n => r^n) (1/(1-r))) := by
   have h := fun p : |r| < 1 => proposition_2_5_5 (abs_lt.mp p).1 (abs_lt.mp p).2
-  exact ⟨⟨fun t => by by_contra k; exact example_2_5_10
-    (by rw [not_lt,le_abs] at k; exact k.imp_right (by intro e; linarith)) t,
+  exact ⟨⟨fun t => by
+    by_contra k
+    exact example_2_5_10 (r := r) (by rw [not_lt,le_abs] at k; exact k.imp_right (by intro e; linarith)) t,
     fun p => ⟨_,h p⟩⟩,h⟩
 -- @212:3-23 ZeroExtendedFiniteSum
 theorem p212_l03 (n : ℕ) (h : ∀ i ≥ n, x i = 0) : OrderedSum x (prefixSum x n) := by
@@ -40,8 +41,8 @@ theorem theorem_4_3_2 (u : OrderedSum x a) (v : OrderedSum x b) : a = b :=
 -- @212:27-54 OrderedSumArithmetic
 theorem theorem_4_3_3 (u : OrderedSum x a) (v : OrderedSum y b) (r : ℝ) :
     OrderedSum (fun i => r*x i) (r*a) ∧ OrderedSum (x+y) (a+b) ∧ OrderedSum (x-y) (a-b) :=
-  ⟨scaleOrdered r u,addOrdered u v,by simpa [OrderedSum,definition_2_5_1,prefixSum,
-    Finset.sum_sub_distrib] using (show Lim (prefixSum x) a from u).sub (show Lim (prefixSum y) b from v)⟩
+  ⟨scaleOrdered r u,addOrdered u v,by unfold OrderedSum definition_2_5_1 prefixSum; simpa [prefixSum,
+    Finset.sum_sub_distrib] using! (show Lim (prefixSum x) a from u).sub (show Lim (prefixSum y) b from v)⟩
 -- @212:55-213:11 TailAndInitialSum
 abbrev p212_l55 := @p089_l24
 -- @213:12-19 DroppingAnyFinitePrefix
@@ -49,7 +50,7 @@ abbrev lemma_4_3_4 := @proposition_2_5_6
 -- @213:39-64 EquivalentStartingIndices
 theorem p213_l39 (k j : ℕ) (e : j ≤ k) :
     Tail (fun n => x (n+j)) (k-j) = Tail x k := by
-  ext n; unfold Tail definition_2_1_14; congr 1; omega
+  funext n; change x (n+(k-j)+j) = x (n+k); rw [add_assoc,Nat.sub_add_cancel e]
 -- @214:6-24 CauchyBlocks
 theorem theorem_4_3_5 : seriesConv x ↔
     ∀ ε : ℝ, 0 < ε → ∃ M, ∀ n ≥ M, ∀ k > n, |∑ i ∈ Finset.Ico n k, x i| < ε :=
@@ -278,7 +279,8 @@ def block (x : ℕ → ℝ) (k : ℕ → ℕ) (i : ℕ) := prefixSum x (k (i+1))
 lemma blockSum (k : ℕ → ℕ) (h : k 0 = 0) :
     prefixSum (block x k) = prefixSum x ∘ k := by
   ext n
-  simp [prefixSum,block,Finset.sum_range_sub,h]
+  change (∑ i ∈ Finset.range n, (prefixSum x (k (i+1))-prefixSum x (k i))) = prefixSum x (k n)
+  rw [Finset.sum_range_sub (fun i => prefixSum x (k i)),h]; simp [prefixSum]
 -- @230:11-32 GroupConsecutiveBlocks
 theorem theorem_4_3_23_corrected (k : ℕ → ℕ) (h : k 0 = 0) (m : StrictMono k) {s : EReal}
     (u : p211_l03 x s) : p211_l03 (block x k) s := by
@@ -342,12 +344,12 @@ theorem p230_l45_counterexample :
   · unfold v; split_ifs <;> norm_num <;> omega
   · refine tendsto_const_nhds.congr' ?_
     filter_upwards [eventually_ge_atTop 2] with i hi
-    simp [v,hi.not_gt]
+    simp [v,hi.not_gt] <;> omega
   · convert p212_l03 (x := fun n => (-1:ℝ)^n*v n) 2
-      (fun i hi => by simp [v,hi.not_gt]) using 1
+      (fun i hi => by simp [v,hi.not_gt] <;> omega) using 1
     norm_num [prefixSum,Finset.sum_range_succ,v]
   · convert p212_l03 (x := fun j => v (2*j+2)-v (2*j+1)) 1
-      (fun j hj => by simp [v,show ¬2*j+1 < 2 by omega]) using 1
+      (fun j hj => by simp [v,show ¬2*j+1 < 2 by omega] <;> omega) using 1
     norm_num [prefixSum,v]
 -- @231:3-18 GroupingDivergentSeries
 theorem example_4_3_24 :
@@ -385,7 +387,7 @@ abbrev theorem_4_3_26 := @Bruckner.ElementaryRealAnalysis.Chapter03.exercise_3_7
 -- @233:63-234:5 FiniteRectangleProduct
 theorem p233_l63 (x y : ℕ → ℝ) (n m : ℕ) :
     prefixSum x n * prefixSum y m = ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range m, x i*y j := by
-  simp [prefixSum,Finset.sum_mul,Finset.mul_sum]
+  unfold prefixSum; rw [Finset.sum_mul]; simp only [Finset.mul_sum]
 -- @234:6-235:58 EnumeratingProducts
 def p234_l31 (x y : ℕ → ℝ) (e : ℕ ≃ ℕ × ℕ) (i : ℕ) := x (e i).1*y (e i).2
 -- @236:44-64 DiagonalProduct

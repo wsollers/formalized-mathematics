@@ -17,14 +17,14 @@ theorem p113_l35 {F : X × ℂ → ℂ} (a : AnalyticAt ℂ F 0) (z : F 0 = 0)
     exact inv_mul_cancel₀ nz
   obtain ⟨T,t,t0,h,k⟩ := retract_level a z e
   let g (x : X) := (T (x,0)).2
-  have p : AnalyticAt ℂ g 0 := analyticAt_snd.comp (t.comp (analyticAt_id.prod analyticAt_const))
+  have p : AnalyticAt ℂ g 0 := analyticAt_snd.comp (t.comp (x := (0:X)) (f := fun x => (x,(0:ℂ))) (analyticAt_id.prod analyticAt_const))
   have q : Tendsto (fun x : X × ℂ => (x.1,(0:ℂ))) (𝓝 0) (𝓝 0) :=
     continuous_fst.continuousAt.tendsto.prodMk_nhds tendsto_const_nhds
-  refine ⟨g,p,by simp [g,t0],?_⟩
+  refine ⟨g,p,by change (T 0).2 = 0; rw [t0]; rfl,?_⟩
   filter_upwards [k,q.eventually h] with x kx hx
   constructor
   · intro b
-    have f := kx b (x.1,0) ⟨x.2*u,by ext <;> simp [mul_assoc,mul_inv_cancel₀ nz]⟩
+    have f := kx b (x.1,0) ⟨x.2*u,by ext <;> simp [mul_assoc,mul_inv_cancel₀ (show u ≠ 0 from nz)]⟩
     exact congrArg Prod.snd f.symm
   intro b
   obtain ⟨s,hs⟩ := hx.2
@@ -46,15 +46,16 @@ theorem p114_l36 {F : X × ℂ → ℂ} {g : X → ℂ}
   have n : fderiv ℂ F 0 (0,1) ≠ 0 := by
     intro y
     apply nz
-    ext1 x
+    apply ContinuousLinearMap.ext
+    intro x
     let v := x.2 - fderiv ℂ g 0 x.1
     have eq : x = (x.1,fderiv ℂ g 0 x.1) + v • ((0:X),(1:ℂ)) := by
       ext <;> simp [v]
     have q : fderiv ℂ F 0 (x.1,fderiv ℂ g 0 x.1) = 0 := DFunLike.congr_fun t x.1
     change fderiv ℂ F 0 x = 0
     conv_lhs => rw [eq,map_add,map_smul,q,y,smul_zero,add_zero]
-  obtain ⟨l,_,_,m⟩ := p113_l35 a (by simpa [z] using h.self_of_nhds) n
-  have q : Tendsto G (𝓝 0) (𝓝 0) := by simpa [g0] using d.continuousAt.tendsto
+  obtain ⟨l,_,_,m⟩ := p113_l35 a (by simpa [z] using! h.self_of_nhds) n
+  have q : Tendsto G (𝓝 0) (𝓝 0) := by rw [← g0]; exact d.continuousAt.tendsto
   refine ⟨n,?_⟩
   filter_upwards [m,continuous_fst.continuousAt.eventually (q.eventually m),
     continuous_fst.continuousAt.eventually h] with x mx gx hx
@@ -71,7 +72,7 @@ private lemma inverseHeight {h : Z n → ℂ} (a : AnalyticAt ℂ h 0) (z : h 0 
        ∀ᶠ x in 𝓝 (0:Z n), k (x.1,h x) = x.2 := by
   let F (x : Z n × ℂ) := h (x.1.1,x.2) - x.1.2
   have af : AnalyticAt ℂ F 0 :=
-    (a.comp ((analyticAt_fst.comp analyticAt_fst).prod analyticAt_snd)).sub
+    (a.comp (x := (0 : Z n × ℂ)) (f := fun x => (x.1.1,x.2)) ((analyticAt_fst.comp analyticAt_fst).prod analyticAt_snd)).sub
       (analyticAt_snd.comp analyticAt_fst)
   have b : fderiv ℂ F 0 (0,1) ≠ 0 := by
     have d₁ := (hasDerivAt_const (0:ℂ) (0:Z n)).prodMk (hasDerivAt_id' (0:ℂ))
@@ -84,10 +85,10 @@ private lemma inverseHeight {h : Z n → ℂ} (a : AnalyticAt ℂ h 0) (z : h 0 
   obtain ⟨k,q,k0,m⟩ := p113_l35 af (by simpa [F]) b
   refine ⟨k,q,k0,?_,?_⟩
   · have p : Tendsto (fun x => (x,k x)) (𝓝 0) (𝓝 0) := by
-      simpa [k0] using tendsto_id.prodMk_nhds q.continuousAt.tendsto
+      simpa [k0] using! tendsto_id.prodMk_nhds q.continuousAt.tendsto
     filter_upwards [p.eventually m] with x hx using sub_eq_zero.mp (hx.mpr rfl)
   have p : Tendsto (fun x : Z n => ((x.1,h x),x.2)) (𝓝 0) (𝓝 0) := by
-    simpa [z] using ((continuous_fst.continuousAt.tendsto.prodMk_nhds
+    simpa [z] using! ((continuous_fst.continuousAt.tendsto.prodMk_nhds
       a.continuousAt.tendsto).prodMk_nhds continuous_snd.continuousAt.tendsto)
   filter_upwards [p.eventually m] with x hx using (hx.mp (sub_self _)).symm
 
@@ -103,17 +104,17 @@ theorem exercise_3_2_8 {Φ : Base n → ℂ} (a : AnalyticAt ℂ Φ 0) (z : Φ 0
         conj (h x) = Ψ (p106_l42 x.1,h x) := by
   let U (x : Z n) := Φ ((x.1,0),x.2)
   let B (x : Z n) := p113_l42 Φ ((x.1,0),x.2)
-  have u : AnalyticAt ℂ U 0 := a.comp ((analyticAt_fst.prod analyticAt_const).prod analyticAt_snd)
+  have u : AnalyticAt ℂ U 0 := a.comp (x := (0 : Z n)) (f := fun x => ((x.1,(0 : Space n)),x.2)) ((analyticAt_fst.prod analyticAt_const).prod analyticAt_snd)
   have b : AnalyticAt ℂ B 0 :=
-    (reflected_analytic a).comp ((analyticAt_fst.prod analyticAt_const).prod analyticAt_snd)
+    (reflected_analytic a).comp (x := (0 : Z n)) (f := fun x => ((x.1,(0 : Space n)),x.2)) ((analyticAt_fst.prod analyticAt_const).prod analyticAt_snd)
   have u0 : U 0 = 0 := z
-  have b0 : B 0 = 0 := by simp [B,p113_l42,bar,z,show (fun _ : Fin n => (0:ℂ)) = 0 from rfl]
+  have b0 : B 0 = 0 := by simp [B,p113_l42,show bar (0:Space n) = 0 by ext; simp [bar]]; exact z
   have ax : ∀ᶠ w in 𝓝 (0:ℂ), B (0,U (0,w)) = w := by
     have t : Tendsto (fun w : ℂ => ((0:Space n × Space n),w)) (𝓝 0) (𝓝 0) :=
       tendsto_const_nhds.prodMk_nhds tendsto_id
     exact t.eventually law
   have bx : ∀ᶠ w in 𝓝 (0:ℂ), U (0,B (0,w)) = w := by
-    have t : Tendsto (conj : ℂ → ℂ) (𝓝 0) (𝓝 0) := by simpa using conjCLE.continuous.tendsto 0
+    have t : Tendsto (conj : ℂ → ℂ) (𝓝 0) (𝓝 0) := by simpa using! conjCLE.continuous.tendsto 0
     filter_upwards [t.eventually ax] with w hw
     have bz : bar (0:Space n) = 0 := by ext; simp [bar]
     simpa [U,B,p113_l42,bz] using congrArg (conj : ℂ → ℂ) hw
@@ -127,12 +128,12 @@ theorem exercise_3_2_8 {Φ : Base n → ℂ} (a : AnalyticAt ℂ Φ 0) (z : Φ 0
     exact ⟨1,by simpa [add_eq_zero_iff_eq_neg]⟩
   let h (x : Z n) := c * U x + conj c * B (0,U x)
   let H (x : Z n) := conj c * B x + c * U (0,B x)
-  have h0 : h 0 = 0 := by simp [h,u0,b0]
-  have H0 : H 0 = 0 := by simp [H,b0,u0]
+  have h0 : h 0 = 0 := by simp [h,u0,show B (0,0) = 0 from b0]
+  have H0 : H 0 = 0 := by simp [H,b0,show U (0,0) = 0 from u0]
   have ah : AnalyticAt ℂ h 0 := (analyticAt_const.mul u).add (analyticAt_const.mul
-    ((show AnalyticAt ℂ B (0,U 0) by rwa [u0]).comp (analyticAt_const.prod u)))
+    ((show AnalyticAt ℂ B (0,U 0) by rwa [u0]).comp (f := fun x => ((0:Space n),U x)) (analyticAt_const.prod u)))
   have aH : AnalyticAt ℂ H 0 := (analyticAt_const.mul b).add (analyticAt_const.mul
-    ((show AnalyticAt ℂ U (0,B 0) by rwa [b0]).comp (analyticAt_const.prod b)))
+    ((show AnalyticAt ℂ U (0,B 0) by rwa [b0]).comp (f := fun x => ((0:Space n),B x)) (analyticAt_const.prod b)))
   have nz : fderiv ℂ h 0 (0,1) ≠ 0 := by
     have l := (hasDerivAt_const (0:ℂ) (0:Space n)).prodMk (hasDerivAt_id' (0:ℂ))
     have dh := ah.differentiableAt.hasFDerivAt.comp_hasDerivAt_of_eq 0 l rfl
@@ -140,49 +141,49 @@ theorem exercise_3_2_8 {Φ : Base n → ℂ} (a : AnalyticAt ℂ Φ 0) (z : Φ 0
     have db : HasDerivAt (fun w : ℂ => B (0,U (0,w))) 1 0 :=
       (hasDerivAt_id' _).congr_of_eventuallyEq ax
     have eq : fderiv ℂ h 0 (0,1) = c*d + conj c :=
-      dh.unique (by simpa [Function.comp_def,h,d] using (du.const_mul c).add (db.const_mul (conj c)))
+      dh.unique (by simpa [Function.comp_def,h,d] using! (du.const_mul c).add (db.const_mul (conj c)))
     rwa [eq]
   obtain ⟨k,ak,k0,hk,kh⟩ := inverseHeight ah h0 nz
   let Q (x : Base n) := (x.1,k (x.1.1,x.2))
   let Ψ (x : Base n) := H (x.1.2,Φ (Q x))
   have q0 : Q 0 = 0 := Prod.ext rfl k0
   have aq : AnalyticAt ℂ Q 0 := analyticAt_fst.prod
-    (ak.comp ((analyticAt_fst.comp analyticAt_fst).prod analyticAt_snd))
+    (ak.comp (f := fun x : Base n => (x.1.1,x.2)) (x := 0) ((analyticAt_fst.comp analyticAt_fst).prod analyticAt_snd))
   have pq : AnalyticAt ℂ (Φ ∘ Q) 0 := (show AnalyticAt ℂ Φ (Q 0) by rwa [q0]).comp aq
   have ap : AnalyticAt ℂ Ψ 0 :=
-    (show AnalyticAt ℂ H (0,Φ (Q 0)) by rwa [q0,z]).comp
+    (show AnalyticAt ℂ H (0,Φ (Q 0)) by rwa [q0,z]).comp (f := fun x : Base n => (x.1.2,Φ (Q x)))
       ((analyticAt_snd.comp analyticAt_fst).prod pq)
   refine ⟨h,k,Ψ,ah,h0,ak,k0,ap,hk.and kh,?_,?_⟩
   · have l : Tendsto (fun x : Z n => (x.1,k x)) (𝓝 0) (𝓝 0) := by
-      simpa [k0] using continuous_fst.continuousAt.tendsto.prodMk_nhds ak.continuousAt.tendsto
+      simpa [k0] using! continuous_fst.continuousAt.tendsto.prodMk_nhds ak.continuousAt.tendsto
     have m : Tendsto (fun x : Z n => ((0,x.1),k (0,x.2))) (𝓝 0) (𝓝 (0:Base n)) := by
       have w : Tendsto (fun x : Z n => ((0:Space n),x.2)) (𝓝 0) (𝓝 0) :=
         tendsto_const_nhds.prodMk_nhds continuous_snd.continuousAt.tendsto
-      have v : Tendsto k (𝓝 0) (𝓝 0) := by simpa [k0] using ak.continuousAt.tendsto
+      have v : Tendsto k (𝓝 0) (𝓝 0) := by simpa [k0] using! ak.continuousAt.tendsto
       exact (tendsto_const_nhds.prodMk_nhds continuous_fst.continuousAt.tendsto).prodMk_nhds (v.comp w)
     have w : Tendsto (fun x : Z n => ((0:Space n),x.2)) (𝓝 0) (𝓝 0) :=
       tendsto_const_nhds.prodMk_nhds continuous_snd.continuousAt.tendsto
-    have v : Tendsto k (𝓝 0) (𝓝 0) := by simpa [k0] using ak.continuousAt.tendsto
+    have v : Tendsto k (𝓝 0) (𝓝 0) := by simpa [k0] using! ak.continuousAt.tendsto
     have tu : Tendsto U (𝓝 0) (𝓝 0) := by simpa [u0] using u.continuousAt.tendsto
     filter_upwards [hk,w.eventually hk,(tu.comp l).eventually bx,m.eventually law,
       (v.comp w).eventually ax] with x hx ex rx lx ax'
     constructor
     · change H (0,U (x.1,k x)) = x.2
       change U (0,B (0,U (x.1,k x))) = U (x.1,k x) at rx
-      rw [H,rx,add_comm]; exact hx
+      unfold H; rw [rx,add_comm]; exact hx
     change B (x.1,Φ ((0,x.1),k (0,x.2))) = k (0,x.2) at lx
     change B (0,U (0,k (0,x.2))) = k (0,x.2) at ax'
     change H (x.1,Φ ((0,x.1),k (0,x.2))) = x.2
     change h (0,k (0,x.2)) = x.2 at ex
-    rw [H,lx,add_comm]
-    rw [h,ax'] at ex
+    unfold H; rw [lx,add_comm]
+    unfold h at ex; rw [ax'] at ex
     exact ex
   let P (x : Z n) := (x.1,conj (Φ (embed n x)))
   have tp : Tendsto P (𝓝 0) (𝓝 0) := by
     have g : ContinuousAt P 0 := continuousAt_fst.prodMk
       (conjCLE.continuousAt.comp ((show ContinuousAt Φ (embed n 0) by
         rw [map_zero]; exact a.continuousAt).comp (embed n).continuous.continuousAt))
-    simpa [P,z] using g.tendsto
+    simpa [P,z] using! g.tendsto
   have dual (x : Z n) : conj (h x) = H (bar x.1,conj x.2) := by
     have bb : bar (bar x.1) = x.1 := by ext; simp [bar]
     have bz : bar (0:Space n) = 0 := by ext; simp [bar]

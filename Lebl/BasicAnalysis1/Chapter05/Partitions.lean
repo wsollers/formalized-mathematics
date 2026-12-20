@@ -11,9 +11,9 @@ variable {a b c x y m M d : ℝ} {f g : ℝ → ℝ}
 
 -- Parenthesization of the increasing chain is immaterial. A point has no cells.
 inductive Part : ℝ → ℝ → Type
-  | point (x) : Part x x
-  | cell {x y} (h : x < y) : Part x y
-  | join {x y z} (p : Part x y) (q : Part y z) : Part x z
+  | point (x : ℝ) : Part x x
+  | cell {x y : ℝ} (h : x < y) : Part x y
+  | join {x y z : ℝ} (p : Part x y) (q : Part y z) : Part x z
 
 def Part.le (p : Part a b) : a ≤ b := by
   induction p with
@@ -181,17 +181,17 @@ theorem Part.finite (p : Part a b) : p.knots.Finite := by
 theorem p183_l53 :
     ∃ p q : Part 0 2, p.knots = {0,0.5,1,2} ∧
       q.knots = {0,0.2,0.5,1,1.5,1.75,2} ∧ Refines p q := by
-  let c := @Part.cell
+  let c (x y : ℝ) (h : x < y) := Part.cell h
   refine ⟨((c 0 0.5 (by norm_num)).join (c 0.5 1 (by norm_num))).join (c 1 2 (by norm_num)),
     ((c 0 0.2 (by norm_num)).join (c 0.2 0.5 (by norm_num))).join
       (((c 0.5 1 (by norm_num)).join (c 1 1.5 (by norm_num))).join
         ((c 1.5 1.75 (by norm_num)).join (c 1.75 2 (by norm_num)))),?_⟩
   simp only [c,Refines,definition_5_1_6,Part.join_knots,Part.cell_knots]
   constructor
-  · ext; simp; tauto
+  · ext; simp <;> tauto
   constructor
-  · ext; simp; tauto
-  · intro t; simp; tauto
+  · ext; simp <;> tauto
+  · intro t; simp <;> tauto
 abbrev SixCellRefinement := p183_l53
 
 theorem p183_l63 {n m : ℕ} (x : Fin (n+1) → ℝ) (y : Fin (m+1) → ℝ)
@@ -209,7 +209,7 @@ theorem p183_l65_corrected (x : ℕ → ℝ) (i n : ℕ) :
     ∑ j ∈ Finset.range n, (x (i+j+1)-x (i+j)) = x (i+n)-x i := by
   induction n with
   | zero => simp
-  | succ n ih => rw [Finset.sum_range_succ,ih,Nat.add_succ]; ring
+  | succ n ih => rw [Finset.sum_range_succ,ih,Nat.add_succ, Nat.succ_eq_add_one]; ring
 abbrev TelescopeConsecutiveWidths := p183_l65_corrected
 
 theorem Part.insertKnot (p : Part a b) (h : x ∈ Icc a b) :
@@ -226,13 +226,13 @@ theorem Part.insertKnot (p : Part a b) (h : x ∈ Icc a b) :
     have r : x < b := lt_of_le_of_ne h.2 (by intro w; exact k (by simp [w]))
     refine ⟨(Part.cell l).join (.cell r),?_⟩
     rw [join_knots,cell_knots,cell_knots,cell_knots]
-    ext; simp; tauto
+    ext; simp <;> tauto
   | @join a b c p q l r =>
     rcases le_total x b with i|i
     · obtain ⟨u,j⟩ := l ⟨h.1,i⟩
-      exact ⟨u.join q,by rw [join_knots,j,join_knots]; ext; simp; tauto⟩
+      exact ⟨u.join q,by rw [join_knots,j,join_knots]; ext; simp <;> tauto⟩
     obtain ⟨u,j⟩ := r ⟨i,h.2⟩
-    exact ⟨p.join u,by rw [join_knots,j,join_knots]; ext; simp; tauto⟩
+    exact ⟨p.join u,by rw [join_knots,j,join_knots]; ext; simp <;> tauto⟩
 
 theorem Part.addKnots (p : Part a b) (s : Set ℝ) (hs : s.Finite) (k : s ⊆ Icc a b) :
     ∃ r : Part a b, r.knots = p.knots ∪ s := by
@@ -241,7 +241,7 @@ theorem Part.addKnots (p : Part a b) (s : Set ℝ) (hs : s.Finite) (k : s ⊆ Ic
   | @insert x s _ _ ih =>
     obtain ⟨r,i⟩ := ih (fun t ht => k (mem_insert_of_mem _ ht))
     obtain ⟨u,j⟩ := r.insertKnot (k (mem_insert _ _))
-    exact ⟨u,by rw [j,i]; ext; simp; tauto⟩
+    exact ⟨u,by rw [j,i]; ext; simp <;> tauto⟩
 
 theorem Part.realization (e : a < b) (s : Set ℝ) :
     (∃ p : Part a b, p.knots = s) ↔ s.Finite ∧ s ⊆ Icc a b ∧ a ∈ s ∧ b ∈ s := by
@@ -252,7 +252,9 @@ theorem Part.realization (e : a < b) (s : Set ℝ) :
   rintro ⟨hs,k,i,j⟩
   obtain ⟨p,h⟩ := (Part.cell e).addKnots s hs k
   refine ⟨p,?_⟩
-  rw [h,cell_knots,union_eq_self_of_subset_left (by simp [i,j])]
+  rw [h,cell_knots]
+  apply union_eq_self_of_subset_left
+  exact insert_subset i (singleton_subset_iff.mpr j)
 
 theorem p184_l82 (p q : Part a b) :
     ∃ r : Part a b, r.knots = p.knots ∪ q.knots ∧ Refines p r ∧ Refines q r := by

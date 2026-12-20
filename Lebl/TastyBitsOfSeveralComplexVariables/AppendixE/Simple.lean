@@ -9,7 +9,7 @@ open scoped ENNReal Topology
 
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X}
 
-def p229_l23 (μ : Measure X) := {f : X →ₛ ℝ // μ (support f) < ∞}
+def p229_l23 (μ : Measure X) := {f : SimpleFunc X ℝ // μ (support f) < ∞}
 abbrev SimpleIntegrand := @p229_l23
 
 theorem p229_l24 (f : SimpleIntegrand μ) :
@@ -22,7 +22,7 @@ abbrev SimpleIntegralByFibers := @p229_l24
 theorem p229_l36 {n k : ℕ} (a b : Fin k → Fin n → ℝ) (h : ∀ i, a i ≤ b i)
     (c : Fin k → ℝ) :
     (∫ x, ∑ i, (Icc (a i) (b i)).indicator (fun _ => c i) x) =
-      ∑ i, (∏ j, b i j - a i j) * c i := by
+      ∑ i, (∏ j, (b i j - a i j)) * c i := by
   have hi (i : Fin k) : Integrable ((Icc (a i) (b i)).indicator (fun _ => c i)) :=
     (integrableOn_const isCompact_Icc.measure_ne_top).integrable_indicator measurableSet_Icc
   rw [integral_finsetSum _ (fun i _ => hi i)]
@@ -53,7 +53,7 @@ theorem p230_l69 {n k : ℕ} (a b : Fin k → Fin n → ℝ) (c : Fin k → ℝ)
 abbrev BoxStepsAreSimple := @p230_l69
 
 def p229_l38 (μ : Measure X) (f : X → ℝ≥0∞) :=
-  ⨆ g : X →ₛ ℝ≥0∞, ⨆ (_ : g.FinMeasSupp μ), ⨆ (_ : ∀ x, g x < ∞),
+  ⨆ g : SimpleFunc X ℝ≥0∞, ⨆ (_ : g.FinMeasSupp μ), ⨆ (_ : ∀ x, g x < ∞),
     ⨆ (_ : ∀ x, g x ≤ f x), ∫⁻ x, g x ∂μ
 abbrev FiniteSupportLowerIntegral := @p229_l38
 
@@ -85,7 +85,7 @@ theorem p230_l03 (μ : Measure X) (f : X → ℝ≥0∞) :
     exact lintegral_mono fun x => (e x).ge
 abbrev LowerIntegralByRealMinorants := @p230_l03
 
-private lemma finite_restrict [SigmaFinite μ] {E : Type*} [Zero E] (g : X →ₛ E) (n : ℕ) :
+private lemma finite_restrict [SigmaFinite μ] {E : Type*} [Zero E] (g : SimpleFunc X E) (n : ℕ) :
     (g.restrict (spanningSets μ n)).FinMeasSupp μ := by
   apply SimpleFunc.finMeasSupp_iff_support.mpr
   refine lt_of_le_of_lt (measure_mono ?_) (measure_spanningSets_lt_top μ n)
@@ -94,7 +94,7 @@ private lemma finite_restrict [SigmaFinite μ] {E : Type*} [Zero E] (g : X →�
   exact hx (by rw [g.restrict_apply (measurableSet_spanningSets μ n), indicator_of_notMem h])
 
 private lemma exhaust [SigmaFinite μ] {E : Type*} [Zero E] [TopologicalSpace E]
-    {g : ℕ → X →ₛ E} {f : X → E} (h : ∀ x, Tendsto (fun n => g n x) atTop (𝓝 (f x)))
+    {g : ℕ → SimpleFunc X E} {f : X → E} (h : ∀ x, Tendsto (fun n => g n x) atTop (𝓝 (f x)))
     (x : X) :
     Tendsto (fun n => (g n).restrict (spanningSets μ n) x) atTop (𝓝 (f x)) := by
   refine (h x).congr' ?_
@@ -102,7 +102,7 @@ private lemma exhaust [SigmaFinite μ] {E : Type*} [Zero E] [TopologicalSpace E]
   rw [SimpleFunc.restrict_apply _ (measurableSet_spanningSets μ n), indicator_of_mem hn]
 
 theorem p230_l73_nonnegative [SigmaFinite μ] {f : X → ℝ≥0∞} (h : Measurable f) :
-    ∃ a : ℕ → X →ₛ ℝ≥0∞,
+    ∃ a : ℕ → SimpleFunc X ℝ≥0∞,
       (∀ n, (a n).FinMeasSupp μ ∧ (∀ x, a n x < ∞) ∧ ∀ x, a n x ≤ f x) ∧
       (∀ x, Tendsto (fun n => a n x) atTop (𝓝 (f x))) ∧
       Tendsto (fun n => ∫⁻ x, a n x ∂μ) atTop (𝓝 (∫⁻ x, f x ∂μ)) := by
@@ -116,7 +116,7 @@ theorem p230_l73_nonnegative [SigmaFinite μ] {f : X → ℝ≥0∞} (h : Measur
     · rw [indicator_of_mem hn, indicator_of_mem (monotone_spanningSets μ nm hn)]
       exact SimpleFunc.monotone_eapprox f nm x
     · rw [indicator_of_notMem hn]
-      exact zero_le _
+      exact zero_le
   have t := lintegral_tendsto_of_tendsto_of_monotone (μ := μ) (f := fun n => ⇑(a n))
     (fun n => (a n).measurable.aemeasurable) (Eventually.of_forall inc)
     (Eventually.of_forall conv)
@@ -145,7 +145,7 @@ abbrev LowerIntegralByExhaustion := @p230_l03_corrected
 
 def infiniteAtom : Measure Unit := (∞ : ℝ≥0∞) • Measure.dirac ()
 
-private lemma vanishes {E : Type*} [Zero E] {g : Unit →ₛ E}
+private lemma vanishes {E : Type*} [Zero E] {g : SimpleFunc Unit E}
     (h : g.FinMeasSupp infiniteAtom) : g () = 0 := by
   by_contra e
   have ne := SimpleFunc.finMeasSupp_iff_support.mp h
@@ -169,7 +169,7 @@ theorem p230_l68 {n : ℕ} {I : Box (Fin n)} {f : (Fin n → ℝ) → ℝ} {r : 
 abbrev RiemannAndLebesgueAgree := @p230_l68
 
 theorem p230_l72_corrected [SigmaFinite μ] {f : X → ℂ} (hf : Measurable f) :
-    ∃ g : ℕ → X →ₛ ℂ, (∀ n, (g n).FinMeasSupp μ) ∧
+    ∃ g : ℕ → SimpleFunc X ℂ, (∀ n, (g n).FinMeasSupp μ) ∧
       ∀ x, Tendsto (fun n => g n x) atTop (𝓝 (f x)) := by
   let a := SimpleFunc.approxOn f hf univ 0 (mem_univ _)
   refine ⟨fun n => (a n).restrict (spanningSets μ n), fun n => finite_restrict _ _, ?_⟩
@@ -179,7 +179,7 @@ abbrev SimplePointwiseApproximation := @p230_l72_corrected
 
 theorem p230_l72_atom :
     Measurable (fun _ : Unit => (1 : ℂ)) ∧
-    ¬ ∃ g : ℕ → Unit →ₛ ℂ, (∀ n, (g n).FinMeasSupp infiniteAtom) ∧
+    ¬ ∃ g : ℕ → SimpleFunc Unit ℂ, (∀ n, (g n).FinMeasSupp infiniteAtom) ∧
       ∀ x, Tendsto (fun n => g n x) atTop (𝓝 1) := by
   refine ⟨measurable_const, ?_⟩
   rintro ⟨g, hg, ht⟩
@@ -189,7 +189,7 @@ theorem p230_l72_atom :
 abbrev InfiniteAtomApproximationFails := p230_l72_atom
 
 theorem p230_l73 {f : X → ℂ} (m : Measurable f) (h : Integrable f μ) :
-    ∃ g : ℕ → X →ₛ ℂ, (∀ n, (g n).FinMeasSupp μ) ∧
+    ∃ g : ℕ → SimpleFunc X ℂ, (∀ n, (g n).FinMeasSupp μ) ∧
       (∀ x, Tendsto (fun n => g n x) atTop (𝓝 (f x))) ∧
       Tendsto (fun n => ∫ x, g n x ∂μ) atTop (𝓝 (∫ x, f x ∂μ)) := by
   let a := SimpleFunc.approxOn f m univ 0 (mem_univ _)
@@ -228,7 +228,7 @@ theorem p230_l75 :
     exact (integrableOn_const fin.ne).integrable_indicator (finite_Iic n).measurableSet
   · refine tendsto_const_nhds.congr' ?_
     filter_upwards [eventually_ge_atTop k] with n hn
-    exact (indicator_of_mem (show k ∈ Iic n from hn) _).symm
+    exact (indicator_of_mem (show k ∈ Iic n from hn) (fun _ : ℕ => (1 : ℝ))).symm
   · rw [integrable_const_iff_isFiniteMeasure one_ne_zero,isFiniteMeasure_iff,
       Measure.count_apply_infinite infinite_univ]
     exact lt_irrefl _

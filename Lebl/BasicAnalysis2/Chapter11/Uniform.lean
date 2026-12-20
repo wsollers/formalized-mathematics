@@ -14,9 +14,9 @@ variable {X Y : Type*} [MetricSpace Y] {F : ℕ → X → Y} {f : X → Y}
 
 def p144_l08 (F : ℕ → X → Y) (f : X → Y) := ∀ x, Tendsto (fun n => F n x) atTop (𝓝 (f x))
 abbrev Pointwise := @p144_l08 -- 144:8-15 Each argument has its own limit test.
-def prefix {E : Type*} [AddCommMonoid E] (u : ℕ → X → E) (n : ℕ) (x : X) :=
+def «prefix» {E : Type*} [AddCommMonoid E] (u : ℕ → X → E) (n : ℕ) (x : X) :=
   ∑ j ∈ Finset.range n, u j x
-def p144_l16 (u : ℕ → X → ℂ) := p144_l08 (prefix u)
+def p144_l16 (u : ℕ → X → ℂ) := p144_l08 («prefix» u)
 abbrev PointwiseSeries := @p144_l16 -- 144:16-26 Use ordered partial sums for pointwise convergence of series.
 
 theorem example_11_2_1 :
@@ -27,10 +27,10 @@ theorem example_11_2_1 :
   dsimp
   have t : Tendsto (fun x : ℝ => if x = 0 then (1 : ℝ) else 0) (𝓝[≠] 0) (𝓝 0) :=
     tendsto_const_nhds.congr' (by filter_upwards [self_mem_nhdsWithin] with x hx using (if_neg hx).symm)
-  refine ⟨fun n => by fun_prop (disch := positivity),fun x => ?_,?_,t⟩
+  refine ⟨fun n => by apply Continuous.div <;> first | fun_prop | intro x; positivity,fun x => ?_,?_,t⟩
   · by_cases h : x = 0
     · simp [h]
-    rw [if_neg h]
+    dsimp only; rw [if_neg h]
     simp only [one_div]
     exact (tendsto_atTop_add_const_left atTop 1
       (tendsto_natCast_atTop_atTop.atTop_mul_const (sq_pos_of_ne_zero h))).inv_tendsto_atTop
@@ -41,20 +41,20 @@ abbrev SpikeSwapsLimits := example_11_2_1 -- 144:27-48 Rational spikes have punc
 
 theorem p144_l27 : ∃ g : ℕ → ℝ → ℝ, (∀ n, Continuous (g n)) ∧
     Pointwise g (fun x => x⁻¹) ∧ ¬ RI (fun x => x⁻¹) 0 1 := by
-  refine ⟨fun n x => x/(x^2+1/(n+1:ℝ)),fun n => by fun_prop (disch := positivity),fun x => ?_,?_⟩
+  refine ⟨fun n x => x/(x^2+1/(n+1:ℝ)),fun n => by apply Continuous.div <;> first | fun_prop | intro x; positivity,fun x => ?_,?_⟩
   · by_cases h : x = 0
     · simp [h]
     have e : Tendsto (fun n : ℕ => 1/(n+1:ℝ)) atTop (𝓝 0) :=
       tendsto_const_nhds.div_atTop (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
     have t := (tendsto_const_nhds (x := x)).div
       ((tendsto_const_nhds (x := x^2)).add e) (by simp [h])
-    simpa [sq,div_mul_eq_div_div,h] using t
+    simpa [sq,div_mul_eq_div_div,h] using! t
   intro h
   obtain ⟨_,M,b⟩ := h.2.1
   let q := |M|+1
   have p : 1 ≤ q := le_add_of_nonneg_left (abs_nonneg _)
   have k := (b q⁻¹ ⟨by unfold q; positivity,inv_le_one_of_one_le₀ p⟩).2
-  rw [inv_inv] at k
+  dsimp only at k; rw [inv_inv] at k
   exact (lt_of_le_of_lt (le_abs_self M) (lt_add_one _)).not_ge k
 abbrev PointwiseLosesProperIntegrability := p144_l27 -- 144:27-27 Continuous regularizations of the total reciprocal have a pointwise limit unbounded on the unit interval.
 
@@ -71,7 +71,7 @@ abbrev PointwiseLosesBounds := p144_l49 -- 144:49-49 Truncated integers converge
 
 abbrev p144_l50 := @Metric.tendstoUniformly_iff
 abbrev UniformCriterion := @p144_l50 -- 144:50-55 A common index works at every argument.
-def p145_l03 (u : ℕ → X → ℂ) (g : X → ℂ) := TendstoUniformly (prefix u) g atTop
+def p145_l03 (u : ℕ → X → ℂ) (g : X → ℂ) := TendstoUniformly («prefix» u) g atTop
 abbrev UniformSeries := @p145_l03 -- 145:3-24 Uniform convergence of the ordered prefixes.
 
 theorem proposition_11_2_2 (b : ∀ n, Bornology.IsBounded (range (F n)))
@@ -81,7 +81,7 @@ theorem proposition_11_2_2 (b : ∀ n, Bornology.IsBounded (range (F n)))
   refine Metric.isBounded_iff.mpr ⟨M+2,?_⟩
   rintro _ ⟨x,rfl⟩ _ ⟨y,rfl⟩
   linarith [dist_triangle (f x) (F n x) (f y),dist_triangle (F n x) (F n y) (f y),
-    t _ (mem_range_self x) _ (mem_range_self y),u x,u y,dist_comm (f y) (F n y)]
+    t (mem_range_self x) (mem_range_self y),u x,u y,dist_comm (f y) (F n y)]
 abbrev UniformLimitBounded := @proposition_11_2_2 -- 145:25-29 One bounded approximant bounds the limit.
 
 abbrev p145_l30 := @Metric.uniformCauchySeqOn_iff
@@ -128,7 +128,7 @@ abbrev CompactUniformMetric := @p145_l79 -- 145:79-82 Compact continuous maps ca
 theorem theorem_11_2_4 {u : ℕ → X → ℂ} {M : ℕ → ℝ}
     (b : ∀ n x, ‖u n x‖ ≤ M n) (h : Summable M) :
     p145_l03 u (fun x => ∑' n, u n x) ∧
-    TendstoUniformly (prefix (fun n x => ‖u n x‖)) (fun x => ∑' n, ‖u n x‖) atTop ∧
+    TendstoUniformly («prefix» (fun n x => ‖u n x‖)) (fun x => ∑' n, ‖u n x‖) atTop ∧
     ∀ x, AbsoluteSum (fun n => u n x) :=
   ⟨tendstoUniformly_tsum_nat h b,tendstoUniformly_tsum_nat h
     (fun n x => by simpa using b n x),fun x => (p142_l30 _).mpr
@@ -143,17 +143,15 @@ abbrev SummableSuprema := @p146_l23 -- 146:21-27 Summable sup norms provide the 
 
 theorem p146_l45 (u : ℕ → X → ℂ) (M : ℕ → ℝ) (b : ∀ n x, ‖u n x‖ ≤ M n)
     (s : Summable M) (x : X) (k : ℕ) :
-    ‖(∑' n, u n x)-prefix u k x‖ ≤ ∑' n, M (n+k) := by
-  have h := Summable.of_norm_bounded s (fun n => b n x)
-  rw [← h.sum_add_tsum_nat_add k,prefix,add_sub_cancel_left]
-  exact (norm_tsum_le_tsum_norm ((summable_nat_add_iff k).mpr h.norm)).trans
-    (Summable.tsum_le_tsum (fun n => b (n+k) x) ((summable_nat_add_iff k).mpr h.norm)
-      ((summable_nat_add_iff k).mpr s))
+    ‖(∑' n, u n x)-«prefix» u k x‖ ≤ ∑' n, M (n+k) := by
+  have h : Summable (fun n => u n x) := Summable.of_norm_bounded s (fun n => b n x)
+  rw [← h.sum_add_tsum_nat_add k,«prefix»,add_sub_cancel_left]
+  exact tsum_of_norm_bounded ((summable_nat_add_iff k).mpr s).hasSum (fun n => b (n+k) x)
 abbrev MajorantTail := @p146_l45 -- 146:37-114 Bound the infinite remainder independently of the argument.
 
 def harmonicMode (g : ℝ → ℝ) (n : ℕ) (x : ℝ) := g ((n+1 : ℝ)*x)/(n+1 : ℝ)^2
 theorem trigMajorant (g : ℝ → ℝ) (h : ∀ x, |g x| ≤ 1) :
-    TendstoUniformly (prefix (harmonicMode g)) (fun x => ∑' n, harmonicMode g n x) atTop := by
+    TendstoUniformly («prefix» (harmonicMode g)) (fun x => ∑' n, harmonicMode g n x) atTop := by
   have s := (summable_nat_add_iff 1).mpr (Real.summable_one_div_nat_pow.mpr (show 1 < 2 by decide))
   apply tendstoUniformly_tsum_nat s
   intro n x
@@ -162,7 +160,7 @@ theorem trigMajorant (g : ℝ → ℝ) (h : ∀ x, |g x| ≤ 1) :
   exact div_le_div_of_nonneg_right (h _) (sq_nonneg _)
 
 theorem example_11_2_5 :
-    TendstoUniformly (prefix (harmonicMode Real.sin)) (fun x => ∑' n, harmonicMode Real.sin n x) atTop :=
+    TendstoUniformly («prefix» (harmonicMode Real.sin)) (fun x => ∑' n, harmonicMode Real.sin n x) atTop :=
   trigMajorant _ Real.abs_sin_le_one
 abbrev UniformSineSeries := example_11_2_5 -- 146:115-147:19 The positive-frequency inverse-square sine series converges uniformly on the line.
 
@@ -178,7 +176,7 @@ theorem p147_l28 {s : Set ℝ} (h : Bornology.IsBounded s) :
 abbrev SymmetricFactorialMajorant := @p147_l28 -- 147:27-48 Enclose a bounded set symmetrically and use the summable endpoint values on the whole interval.
 
 theorem example_11_2_6 {s : Set ℝ} (h : Bornology.IsBounded s) :
-    TendstoUniformlyOn (prefix (fun n x => x^n/(n.factorial : ℝ)))
+    TendstoUniformlyOn («prefix» (fun n x => x^n/(n.factorial : ℝ)))
       (fun x => ∑' n : ℕ, x^n/(n.factorial : ℝ)) atTop s := by
   obtain ⟨r,_,i,m,k⟩ := p147_l28 h
   exact tendstoUniformlyOn_tsum_nat m fun n x hx => k n x (i hx)
@@ -224,7 +222,7 @@ abbrev DiniConverse := @p148_l38 -- 148:38-38 Volume I, Exercise 6.2.10: monoton
 theorem corollary_11_2_9 [MetricSpace X] [CompactSpace X] : CompleteSpace C(X,ℂ) := inferInstance
 abbrev CompactFunctionSpaceComplete := @corollary_11_2_9 -- 148:39-48 The uniform metric on continuous functions is complete.
 theorem example_11_2_10 : Continuous (fun x => ∑' n, harmonicMode Real.sin n x) :=
-  corollary_11_2_8 (fun n => by unfold prefix harmonicMode; fun_prop) example_11_2_5
+  corollary_11_2_8 (fun n => by unfold «prefix» harmonicMode; fun_prop) example_11_2_5
 abbrev ContinuousSineSeries := example_11_2_10 -- 148:49-58 The sine series is continuous.
 
 abbrev exercise_11_2_1 := @proposition_11_2_2

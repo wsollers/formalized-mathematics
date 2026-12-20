@@ -11,7 +11,7 @@ def chord (s t : Time) (a b : ℂ) (x : Time) :=
 
 -- A finite partition with its actual affine parametrizations, not just a polygonal image.
 inductive BrokenLine : Trace → Time → Prop
-  | start (γ) : BrokenLine γ 0
+  | start (γ : Trace) : BrokenLine γ 0
   | step {γ σ : Trace} {s t : Time} : BrokenLine γ s → s < t →
       EqOn σ γ (Iic s) → σ s ≠ σ t →
       EqOn σ (chord s t (σ s) (σ t)) (Icc s t) → BrokenLine σ t
@@ -28,17 +28,17 @@ lemma addChord (k : BrokenLine σ s) (l : s < t) {B : Set ℂ} (c : Convex ℝ B
   have A : EqOn ρ (chord s t (σ s) b) (Icc s t) := by
     intro x hx
     rcases hx.1.eq_or_lt with rfl|p
-    · exact (J le_rfl).trans E.symm
+    · exact (J (mem_Iic.mpr le_rfl)).trans E.symm
     exact if_neg p.not_ge
   have R : ρ t = b := by
     rw [A (right_mem_Icc.mpr l.le)]
     simp [chord,Edge,definition_3_1_12,d.ne']
-  refine ⟨ρ,.step k l J (by rw [J le_rfl,R]; exact n)
-    (by rw [J le_rfl,R]; exact A),J,R,?_⟩
+  refine ⟨ρ,.step k l J (by rw [J (mem_Iic.mpr le_rfl),R]; exact n)
+    (by rw [J (mem_Iic.mpr le_rfl),R]; exact A),J,R,?_⟩
   intro x hx
   rw [A hx]
   exact c.segment_subset a h (edgeMem ⟨div_nonneg (sub_nonneg.mpr hx.1) d.le,
-    (div_le_one d).mpr (sub_le_sub_right hx.2 _)⟩)
+    (div_le_one d).mpr (sub_le_sub_right (show x.val ≤ t.val from hx.2) _)⟩)
 
 theorem p225_l28 (γ : Trace) (e : 0 < ε) :
     ∃ σ : Trace, BrokenLine σ 1 ∧ σ 0 = γ 0 ∧ σ 1 = γ 1 ∧ ∀ x, dist (σ x) (γ x) < ε := by
@@ -67,7 +67,7 @@ theorem p225_l28 (γ : Trace) (e : 0 < ε) :
         · rw [F o]; exact H ⟨hx.1,o⟩
         exact J ⟨o,hx.2⟩
       exact addChord k l c a b n
-    refine ⟨ρ,v,(m bot_le).trans i,u,fun x hx => ?_⟩
+    refine ⟨ρ,v,(m (mem_Iic.mpr bot_le)).trans i,u,fun x hx => ?_⟩
     rcases le_total x s with o|o
     · rw [m o]; exact r x o
     have X : x ∈ Icc s t := ⟨o,hx⟩

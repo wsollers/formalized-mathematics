@@ -18,7 +18,7 @@ lemma logarithmicRadii :
       refine exercise_2_1_5.congr fun n => ?_
       simp only [ratio,logarithmicSlope,abs_div,abs_pow,abs_neg,abs_one,one_pow,
         abs_of_pos (idxPos _),idx,Nat.cast_succ]
-      field_simp
+      field_simp; exact abs_of_pos (by positivity)
     simpa using (theorem_4_5_3 (Eventually.of_forall d)).2.2 1 one_pos t
   refine ⟨h,zero_le_one,icInside h.2.1,fun z hz t => ?_⟩
   obtain ⟨x,hx,hy⟩ := exists_between hz
@@ -45,7 +45,7 @@ theorem exercise_4_5_16 {x : ℝ} (p : |x-1| < 1) :
     convert v using 1
     ext n; rw [Power,p106_l65,logarithmicSlope,pow_succ]; ring
   convert (corollary_6_2_12 h p).2.2 using 1
-  ext n; unfold logarithmicSlope; ring
+  ext n; unfold logarithmicSlope; field_simp <;> ring
 
 def jetsAtZero (f : ℝ → ℝ) (n : ℕ) := iteratedDeriv n f 0/(n.factorial:ℝ)
 
@@ -58,8 +58,8 @@ theorem exercise_4_5_22 (x : ℝ) :
   have d (n : ℕ) : jetsAtZero cosh n = (1/2:ℝ)/n.factorial + (1/2)*((-1:ℝ)^n/n.factorial) ∧
       jetsAtZero sinh n = (1/2:ℝ)/n.factorial - (1/2)*((-1:ℝ)^n/n.factorial) := by
     rcases Nat.even_or_odd n with ⟨k,h⟩|⟨k,h⟩
-    · rw [h,← two_mul]; simp [jetsAtZero,iteratedDeriv_even_cosh,iteratedDeriv_even_sinh,pow_mul]; ring
-    rw [h]; simp [jetsAtZero,iteratedDeriv_odd_cosh,iteratedDeriv_odd_sinh,pow_succ,pow_mul]; ring
+    · rw [h,← two_mul]; simp [jetsAtZero,iteratedDeriv_even_cosh,iteratedDeriv_even_sinh,pow_mul]; constructor <;> ring
+    rw [h]; simp [jetsAtZero,iteratedDeriv_odd_cosh,iteratedDeriv_odd_sinh,pow_succ,pow_mul]; constructor <;> ring
   let a := fun n : ℕ => 1/(n.factorial:ℝ)
   let b := fun n : ℕ => (-1:ℝ)^n/n.factorial
   have z (t : ℝ) : Power a t = fun n => t^n/n.factorial := by

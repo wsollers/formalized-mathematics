@@ -81,7 +81,7 @@ lemma stepTwo (a : ℕ → Fin 3) :
       rintro (h|⟨j,h,k⟩)
       · exact ⟨0,Nat.succ_pos _,h⟩
       exact ⟨j+1,Nat.succ_lt_succ h,k⟩
-    by_cases h : a 0 = 1 <;> simp [bits,eq,h]
+    by_cases h : a 0 = 1 <;> simp only [bits,eq,h] <;> simp [bits,Tail3]
   rw [binaryValue,binaryValue,ofDigits_eq_sum_add_ofDigits (bits a) 1,t]
   have z : ofDigits (fun _ => (0:Fin 2)) = 0 := by simp [ofDigits,ofDigitsTerm]
   have b : bits a 0 = if a 0 = 0 then 0 else 1 := by simp [bits]
@@ -111,8 +111,7 @@ lemma digitEnds (a : ℕ → Fin 3) :
       fin_cases w <;> norm_num at l <;> rcases hx with rfl|rfl <;> linarith
   constructor
   · intro h
-    have z (i) : a i = 0 := Fin.ext (by exact_mod_cast (by simpa using e i 0 (Or.inl rfl) h :
-      ((a i).val : ℝ) = 0))
+    have z (i) : a i = 0 := by simpa using e i 0 (Or.inl rfl) h
     simp [StairValue,p116_l16,StairDigit,p116_l12,z]
   intro h
   have z (i) : a i = 2 := Fin.ext (by exact_mod_cast (by simpa using e i 1 (Or.inr rfl) h :
@@ -144,7 +143,7 @@ lemma stairOrder {a b : ℕ → Fin 3} (h : ofDigits a ≤ ofDigits b) :
         first | linarith | linarith [ih (a := Tail3 a) (b := Tail3 b) (by linarith)]
               | linarith [en (by linarith),em (by linarith)]
   have z := tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0:ℝ) ≤ 1/2) (by norm_num)
-  simpa using le_of_tendsto (tendsto_const_nhds.add z) (Eventually.of_forall est)
+  simpa using ge_of_tendsto (tendsto_const_nhds.add z) (Eventually.of_forall est)
 
 def ternary (x : ℝ) : ℕ → Fin 3 :=
   if h : x ∈ Icc (0:ℝ) 1 then Classical.choose (ofDigits_SurjOn (by decide : 1 < 3) h)
@@ -243,7 +242,8 @@ theorem p116_l29 : volume (LiftStair '' (Icc 0 1 \ cantorSet)) = 1 ∧
   have d (x) (h : x ∈ Icc (0:ℝ) 1 \ cantorSet) :
       HasFDerivWithinAt LiftStair (1 : ℝ →L[ℝ] ℝ) (Icc 0 1 \ cantorSet) x := by
     have e := ((exercise_10_3_12_b.1 x h).add (hasDerivAt_id' x)).hasFDerivAt
-    simpa [LiftStair,p116_l25] using e.hasFDerivWithinAt (s := Icc 0 1 \ cantorSet)
+    unfold LiftStair p116_l25
+    simpa [Pi.add_def, show ContinuousLinearMap.toSpanSingleton ℝ (1:ℝ) = 1 by ext; simp] using e.hasFDerivWithinAt (s := Icc 0 1 \ cantorSet)
   rw [← lintegral_abs_det_fderiv_eq_addHaar_image volume
     (measurableSet_Icc.diff isClosed_cantorSet.measurableSet) d
     (exercise_10_3_12_c.2.1.injOn.mono sdiff_subset)]
@@ -256,7 +256,7 @@ theorem exercise_10_3_12_d : volume cantorSet = 0 ∧ volume (LiftStair '' canto
     rw [← image_union]
     exact Subset.trans exercise_10_3_12_c.2.2.surjOn (image_mono fun x hx => by
       by_cases e : x ∈ cantorSet <;> simp [hx,e])
-  have u := (measure_mono k).trans (measure_union_le _ _)
+  have u := (measure_mono (μ := volume) k).trans (measure_union_le _ _)
   rw [p116_l29.2,h,p116_l29.1] at u
   norm_num at u
 abbrev ContinuousNullFailure := exercise_10_3_12_d -- 116:27-31 The lifted image of the null Cantor set must supply the missing length.

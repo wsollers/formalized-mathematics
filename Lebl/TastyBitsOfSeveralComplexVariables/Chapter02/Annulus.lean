@@ -32,9 +32,11 @@ private lemma annular_regular {f : Space 2 → ℂ} (d : DifferentiableOn ℂ f 
       (isOpen_lt (continuous_apply 1).norm continuous_const))
   have op : IsOpen W := (o.preimage da.continuous).inter
     (isClosed_singleton.isOpen_compl.preimage dl.continuous)
-  have dg : DifferentiableOn ℂ G W := DifferentiableOn.mul (by fun_prop)
-    ((d.comp da.differentiableOn (show MapsTo A W annularSource from fun _ h => h.1)).div
-      dl.differentiableOn fun _ h => h.2)
+  have dg : DifferentiableOn ℂ G W := by
+    unfold G; simp only [div_eq_mul_inv]
+    exact DifferentiableOn.mul (by fun_prop)
+      ((d.comp da.differentiableOn (show MapsTo A W annularSource from fun _ h => h.1)).mul
+        (dl.differentiableOn.inv fun _ h => h.2))
   have ok (x) (hx : x ∈ projectionBox) (t : ℂ) (ht : t ∈ sphere (0:ℂ) (3/4)) :
       ![t,x 1] ∈ annularSource ∧ t - x 0 ≠ 0 := by
     have e : ‖t‖ = 3/4 := by simpa using mem_sphere.mp ht

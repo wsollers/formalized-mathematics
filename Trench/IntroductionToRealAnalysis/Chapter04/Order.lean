@@ -63,7 +63,8 @@ theorem exercise_4_3_34_corrected
   have v : Summable f := by
     apply Summable.of_nonneg_of_le (fun i => by unfold f idx; positivity) _
       (show Summable (fun i => 1/(idx i)^2) by
-        simpa [pTerm] using (nonnegBridge (fun i => (show 0 ≤ pTerm (2:ℝ) i by
+        rw [show (fun i => 1 / idx i ^ 2) = pTerm 2 by funext i; simp [pTerm]]
+        exact (nonnegBridge (fun i => (show 0 ≤ pTerm (2:ℝ) i by
           unfold pTerm idx; positivity))).mp ((proposition_2_5_17 _).mpr (by norm_num)))
     intro i
     apply one_div_le_one_div_of_le (pow_pos (idxPos _) _)
@@ -87,7 +88,7 @@ theorem exercise_4_3_34_corrected
   have h : Lim (fun n => prefixSum x (3*n+1)) (2/3*∑' i, f i) := by
     simpa [remark_2_5_3,e,k,Function.comp_def] using t.add (z 1)
   have l : Lim (fun n => prefixSum x (3*n+2)) (2/3*∑' i, f i) := by
-    simpa [remark_2_5_3,e,← mul_div_assoc] using h.add ((z 2).const_mul (-2))
+    simpa [remark_2_5_3,e,div_eq_mul_inv] using h.add ((z 2).const_mul (-2))
   obtain ⟨N,H⟩ := eventually_atTop.mp ((Metric.tendsto_nhds.mp t ε p).and
     ((Metric.tendsto_nhds.mp h ε p).and (Metric.tendsto_nhds.mp l ε p)))
   refine ⟨3*N,fun n hn => ?_⟩
@@ -100,7 +101,7 @@ theorem exercise_4_3_34_corrected
 
 -- @243:23-35 MissingFirstResidueChangesTheSum
 theorem exercise_4_3_34_counterexample :
-    ∃ (y : ℕ → ℝ) s, (∀ i, y (3*i+2) = 1/(3*(i:ℝ)+3) ∧
+    ∃ (y : ℕ → ℝ) (s : ℝ), (∀ i, y (3*i+2) = 1/(3*(i:ℝ)+3) ∧
       y (3*i+3) = 1/(3*(i:ℝ)+4) ∧ y (3*i+1) = -2/(3*(i:ℝ)+2)) ∧
       OrderedSum (fun i => 1/(idx i*(3*(i:ℝ)+1)*(3*i+2))) s ∧
       OrderedSum y (2/3*s-1) ∧ ¬OrderedSum y (2/3*s) := by
@@ -108,7 +109,7 @@ theorem exercise_4_3_34_counterexample :
   have w (i : ℕ) : x (3*i) = 1/(3*(i:ℝ)+1) ∧ x (3*i+1) = -2/(3*(i:ℝ)+2) ∧
       x (3*i+2) = 1/(3*(i:ℝ)+3) := by
     simp [x,idx,show (3*i+1)%3 = 1 by omega,show (3*i+2)%3 = 2 by omega]
-    <;> ring_nf
+    <;> ring_nf <;> simp
   obtain ⟨s,a,b⟩ := exercise_4_3_34_corrected w
   let z := fun i : ℕ => if i = 0 then (-1:ℝ) else 0
   have t : OrderedSum z (-1) := by
@@ -163,7 +164,7 @@ theorem exercise_4_3_38 :
     refine ⟨h,by_contra fun k => ?_⟩
     let y := fun n => -x n
     have a : ¬Summable (pos y) := k
-    have b : ¬Summable (neg y) := by simpa [neg,y,pos] using h
+    have b : ¬Summable (neg y) := by rw [show neg y = pos x by funext i; simp [neg,y,pos]]; exact h
     obtain ⟨σ,H⟩ := toTop a b
     obtain ⟨n,l,r⟩ := ((H.eventually (eventually_gt_atTop 0)).and
       ((t σ).eventually (eventually_gt_atTop 0))).exists
@@ -173,7 +174,7 @@ theorem exercise_4_3_38 :
   · rintro ⟨p,q⟩ σ
     have s : Summable (neg (x ∘ σ)) := σ.summable_iff.mpr q
     have u := (not_summable_iff_tendsto_nat_atTop_of_nonneg
-      (f := pos (x ∘ σ)) (fun _ => le_max_right _ _)).mp (mt σ.summable_iff.mp p)
+      (f := pos (x ∘ σ)) (fun _ => le_max_right _ _)).mp (fun a => p ((σ.summable_iff (f := pos x)).mp a))
     have v : Lim (prefixSum (neg (x ∘ σ))) (∑' i, neg (x ∘ σ) i) := s.hasSum.tendsto_sum_nat
     refine tendsto_atTop.mpr fun b => ?_
     filter_upwards [u.eventually (eventually_ge_atTop (b+(∑' i, neg (x ∘ σ) i)+1)),

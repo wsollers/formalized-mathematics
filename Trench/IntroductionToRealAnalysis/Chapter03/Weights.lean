@@ -74,13 +74,13 @@ theorem exercise_3_4_17_b (E : RightEnd a s r) (j : DerivativesOn g d s)
       have A := E.segment.out E.start hx
       have B := right_mem_Icc.mpr e.le
       have z := (m.mono A).derivWithin_nonneg (x := x)
-      rwa [((j _ hx).mono A).derivWithin (uniqueDiffOn_Icc e B)] at z
+      rwa [((j _ hx).mono A).derivWithin (uniqueDiffOn_Icc e _ B)] at z
     right
     filter_upwards [E.mem,E.late a E.start] with x hx e
     have A := E.segment.out E.start hx
     have B := right_mem_Icc.mpr e.le
     have z := (m.mono A).derivWithin_nonpos (x := x)
-    rwa [((j _ hx).mono A).derivWithin (uniqueDiffOn_Icc e B)] at z
+    rwa [((j _ hx).mono A).derivWithin (uniqueDiffOn_Icc e _ B)] at z
   refine (exercise_3_4_16 E k S).mp ⟨_,(t.sub_const (g a)).congr' ?_⟩
   filter_upwards [E.mem] with x hx
   have A := E.segment.out E.start hx
@@ -107,7 +107,7 @@ theorem exercise_3_4_29 (E : RightEnd a s r) (F : ContinuousOn f s) (U : Continu
   filter_upwards [E.mem] with x hx
   have A := E.segment.out E.start hx
   exact (p188_l43 (lemma_5_2_7 (E.lower x hx) ((U.mul G).mono A))
-    (fun z hz => by field_simp [(p _ (A hz)).ne'])).2
+    (fun z hz => by simp only [Pi.mul_apply]; field_simp [(p _ (A hz)).ne'] <;> ring)).2
 abbrev IntegrableDerivativeOfRatioPreservesConvergence := @exercise_3_4_29 -- 181:25-31
 
 theorem theorem_3_4_11 (E : RightEnd a s r) (h : ContinuousOn u s) (w : ¬ Conv u a r)
@@ -119,14 +119,14 @@ theorem theorem_3_4_11 (E : RightEnd a s r) (h : ContinuousOn u s) (w : ¬ Conv 
     ⟨fun x hx y hy e => (exercise_5_2_1 (k.1 x hx y hy e)).1,by simpa using k.2⟩
   have D : DerivativesOn (fun x => 1/v x) (fun x => -(d x/v x^2)) s := by
     intro x hx
-    simpa [neg_div] using (hasDerivWithinAt_const x s (1:ℝ)).div (j x hx) (p _ hx).ne'
+    simpa [neg_div,Pi.div_def] using! (hasDerivWithinAt_const x s (1:ℝ)).div (j x hx) (p _ hx).ne'
   have l : Conv (fun x => v x*u x) a r := by simpa only [mul_comm] using z
   simpa using w (by simpa using exercise_3_4_29 E F continuousOn_const h p D N l)
 abbrev ContrapositiveReciprocalWeight := @theorem_3_4_11 -- 174:5-17
 
 theorem p174_l15_corrected (t : Tendsto v r atTop) :
     Tendsto (fun x => 1/v x) r (𝓝 0) := by
-  simpa [one_div] using t.inv_tendsto_atTop
+  simpa [one_div] using! t.inv_tendsto_atTop
 abbrev ReciprocalVanishesAtTheGivenEnd := @p174_l15_corrected -- 174:11-17
 
 theorem p174_l15_counterexample :
@@ -137,7 +137,7 @@ theorem p174_l15_counterexample :
   · have L : Tendsto (fun x : ℝ => 1-x) (𝓝[<] 1) (𝓝[>] 0) := by
       have T : Tendsto (fun x : ℝ => x) (𝓝[<] 1) (𝓝 1) := nhdsWithin_le_nhds
       refine tendsto_nhdsWithin_iff.mpr ⟨by simpa using T.const_sub 1,?_⟩
-      filter_upwards [self_mem_nhdsWithin] with x hx using sub_pos.mpr hx
+      filter_upwards [self_mem_nhdsWithin] with x hx using mem_Ioi.mpr (sub_pos.mpr (mem_Iio.mp hx))
     apply (tendsto_inv_nhdsGT_zero.comp L).congr'
     filter_upwards [self_mem_nhdsWithin] with x hx using (if_pos (show x < 1 from hx)).symm
   intro k
@@ -174,8 +174,9 @@ theorem exercise_3_4_20_b {c b : ℝ} (h : ContinuousOn f (Ici 0)) (e : c < b)
   have M : AntitoneOn g (Ici 0) := fun _ _ _ _ l => exp_le_exp.mpr
     (mul_le_mul_of_nonpos_left l (neg_nonpos.mpr (sub_nonneg.mpr e.le)))
   have T : Tendsto g atTop (𝓝 0) := by
-    simpa [g,Function.comp_def] using tendsto_exp_neg_atTop_nhds_zero.comp
-      (tendsto_id.const_mul_atTop (sub_pos.mpr e))
+    unfold g
+    have t := tendsto_exp_neg_atTop_nhds_zero.comp (tendsto_id.const_mul_atTop (sub_pos.mpr e))
+    simpa only [Function.comp_def,neg_mul,id_eq] using t
   obtain ⟨_,W⟩ := bounded_primitive (infEnd 0) (local_cont ordConnected_Ici H) k
   obtain ⟨_,_,_,B⟩ := theorem_3_4_10 (infEnd 0) H D
     (exercise_3_4_17_b (infEnd 0) D K (.inr M) T) W T

@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter03
 open Complex Set Metric Filter MeasureTheory Chapter02
-open Real (π)
+open scoped Real
 open scoped Topology ENNReal Interval Polynomial
 variable {f : ℂ → ℂ} {p : ℂ} {r a b : ℝ}
 
@@ -13,10 +13,9 @@ def sineSequence (n : ℕ) (z : ℂ) := sin (n*z)/n
 theorem p085_l49 : TendstoUniformly (fun n (x : ℝ) => sineSequence n x) 0 atTop := by
   apply Metric.tendstoUniformly_iff.mpr
   intro ε he
-  filter_upwards [(tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop
-    (x := (1:ℝ))).eventually (gt_mem_nhds he)] with n hn
+  filter_upwards [((tendsto_const_nhds (x := (1:ℝ))).div_atTop tendsto_natCast_atTop_atTop).eventually (gt_mem_nhds he)] with n hn
   intro x
-  simp only [sineSequence,Pi.zero_apply,dist_zero_left,norm_div,norm_natCast]
+  simp only [sineSequence,Pi.zero_apply,dist_zero_left,norm_div,Complex.norm_natCast]
   exact lt_of_le_of_lt (div_le_div_of_nonneg_right
     (by simpa [← ofReal_natCast,← ofReal_mul,← ofReal_sin] using
       Real.abs_sin_le_one ((n:ℝ)*x)) (by positivity)) hn
@@ -25,7 +24,9 @@ abbrev RealSineLimit := p085_l49
 lemma sineSlope (x : ℝ) (n : ℕ) (v : n ≠ 0) :
     deriv (sineSequence n) x = ((Real.cos (n*x)):ℂ) := by
   have e := (((hasDerivAt_id' (x:ℂ)).const_mul (n:ℂ)).csin.div_const (n:ℂ)).deriv
-  simpa [sineSequence,v] using e
+  unfold sineSequence
+  rw [e,ofReal_cos,ofReal_mul,ofReal_natCast]
+  field_simp
 
 theorem exercise_3_4_7_b (h : a < b) :
     ∃ x ∈ Ioo a b, ¬∃ z, Tendsto (fun n => deriv (sineSequence n) x) atTop (𝓝 z) := by
@@ -43,7 +44,7 @@ theorem exercise_3_4_7_b (h : a < b) :
   rintro ⟨z,e⟩
   let c := fun n : ℕ => Real.cos (n*x)
   have t : Tendsto c atTop (𝓝 z.re) := (continuous_re.continuousAt.tendsto.comp e).congr' (by
-    filter_upwards [eventually_gt_atTop 0] with i hi; simp [sineSlope x i hi.ne',c])
+    filter_upwards [eventually_gt_atTop 0] with i hi; dsimp only [Function.comp_apply]; rw [sineSlope x i hi.ne',ofReal_re])
   have l := t.comp (tendsto_add_atTop_nat 1)
   have v := t.comp (tendsto_add_atTop_nat 2)
   have q : z.re+z.re = 2*Real.cos x*z.re := tendsto_nhds_unique (v.add t)
@@ -69,7 +70,7 @@ theorem exercise_3_4_7_a (h : a < b) (hr : 0 < r) :
   let U := {z : ℂ | z.re ∈ Ioo a b ∧ z.im ∈ Ioo (-r) r}
   have o : IsOpen U := (isOpen_Ioo.preimage continuous_re).inter (isOpen_Ioo.preimage continuous_im)
   obtain ⟨x,hx,j⟩ := exercise_3_4_7_b h
-  have u : (x:ℂ) ∈ U := by simp [U,hx,hr]
+  have u : (x:ℂ) ∈ U := by simp [U,hx.1,hx.2,hr]
   have m : TendstoUniformlyOn sineSequence g atTop U :=
     t.mono fun _ hz => ⟨Ioo_subset_Icc_self hz.1,Ioo_subset_Icc_self hz.2⟩
   exact j ⟨deriv g x,(m.tendstoLocallyUniformlyOn.deriv (Eventually.of_forall fun n =>
@@ -78,8 +79,8 @@ abbrev NoUniformStripLimit := @exercise_3_4_7_a
 
 lemma diskReal (p : ℂ) (r : ℝ) : Disk p (ENNReal.ofReal r) = ball p r := by
   ext z
-  simp [Disk,p042_l67,mem_ball,dist_eq_norm,← ofReal_norm_eq_enorm,
-    ENNReal.ofReal_lt_ofReal_iff_of_nonneg (norm_nonneg _)]
+  change ‖z-p‖ₑ < ENNReal.ofReal r ↔ dist z p < r
+  rw [← ofReal_norm_eq_enorm,ENNReal.ofReal_lt_ofReal_iff_of_nonneg (norm_nonneg _),dist_eq_norm]
 
 lemma diskLower (d : DifferentiableOn ℂ f (ball p r)) :
     ENNReal.ofReal r ≤ Radius (taylor f p) :=

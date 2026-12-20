@@ -59,9 +59,9 @@ private lemma level_graph {S : Set (RealSpace (n+1))} (h : AnalyticRegularLevel 
     intro i
     rcases Fin.eq_self_or_eq_succAbove j i with rfl | ⟨k,rfl⟩
     · simp [Q,analyticAt_const]
-    · simpa [Q] using (ContinuousLinearMap.proj k : RealSpace n →L[ℝ] ℝ).analyticAt (P p)
+    · simpa [Q] using! (ContinuousLinearMap.proj k : RealSpace n →L[ℝ] ℝ).analyticAt (P p)
   let T (y) := Q y - L (Q y-p) • u
-  have lT (y) : L (T y-p) = 0 := by simp [T,map_sub,lu]; ring
+  have lT (y) : L (T y-p) = 0 := by simp [T,map_sub,lu]
   have pT (y) : P (T y) = y := by
     unfold T
     rw [map_sub,map_smul,pu,smul_zero,sub_zero]

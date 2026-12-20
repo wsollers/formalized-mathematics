@@ -125,7 +125,7 @@ theorem p281_l03 (h : IsCompact K) (p : X) :
   refine ⟨⟨fun _ => isOpen_ball,c⟩,s.sup id,fun x hx => ?_⟩
   obtain ⟨n,i,t⟩ := mem_iUnion₂.mp (k hx)
   have l : n ≤ s.sup id := Finset.le_sup (f := id) i
-  exact ball_subset_ball (show (n:ℝ)+1 ≤ (s.sup id:ℝ)+1 by gcongr) t
+  exact ball_subset_ball (show (n:ℝ)+1 ≤ ((s.sup id : ℕ):ℝ)+1 by gcongr) t
 abbrev CompactInsideIntegerBall := @p281_l03 -- 281:3-16 In the increasing cover by integer-radius balls at any fixed point one member contains the whole compact set.
 
 theorem p281_l17 {x : X} (a : x ∈ closure K) (b : x ∉ K) :

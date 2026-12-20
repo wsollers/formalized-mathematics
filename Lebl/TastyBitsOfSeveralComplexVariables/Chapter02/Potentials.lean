@@ -18,7 +18,7 @@ private lemma tangentSquare_le (p x : E) : (tangentSquare p x).re ≤ ‖x‖^2 
   linarith
 
 private lemma tangentSquare_eq (p : E) : (tangentSquare p p).re = ‖p‖^2 := by
-  simp [tangentSquare,inner_self_eq_norm_sq_to_K]; ring
+  simp [tangentSquare,inner_self_eq_norm_sq_to_K,sq]; ring
 
 lemma square_psh (o : IsOpen U) : p084_l03 U (fun x => ↑(‖x‖^2)) :=
   support_psh o (by fun_prop) fun p _ =>
@@ -37,7 +37,8 @@ private lemma logBarrier_support (p : E) (hp : p ∈ ball (0:E) 1) :
   have hd : 0 < d := unit_gap hp
   let F (x : E) := (logBarrier p : ℂ) + (↑(d⁻¹) : ℂ) * (tangentSquare p x - ↑(‖p‖^2))
   have q (x : E) : (F x).re = logBarrier p + ((tangentSquare p x).re - ‖p‖^2)/d := by
-    simp [F,div_eq_inv_mul]
+    simp [F,div_eq_inv_mul,← Complex.ofReal_pow]
+    left; field_simp
   refine ⟨F,by unfold F tangentSquare; fun_prop,by rw [q,tangentSquare_eq]; simp,?_⟩
   intro x hx
   rw [q]
@@ -99,7 +100,7 @@ theorem p092_l31 [FiniteDimensional ℂ E] (d : Chapter00.p006_l08 U)
     (d.1.isClosed_compl.notMem_iff_infDist_pos ne).mp (notMem_compl_iff.mpr hx)
   have c : ContinuousOn g U := ((continuous_infDist_pt Uᶜ).continuousOn.log
     (fun x hx => (p x hx).ne')).neg
-  refine ⟨d,fun z => max (g z) (‖z‖^2),c.max (by fun_prop),psh_max h (square_psh d.1),
+  refine ⟨d,fun z => max (g z) (‖z‖^2),c.sup (by fun_prop),psh_max h (square_psh d.1),
     fun r => ⟨((square_exhaustion (E := E) r).mono
       (fun _ hz => ⟨mem_univ _,(max_lt_iff.mp hz.2).2⟩)).1,?_⟩⟩
   have k : IsClosed {x : E | Real.exp (-r) ≤ infDist x Uᶜ} :=
@@ -123,7 +124,7 @@ theorem theorem_2_5_6_i_ii [FiniteDimensional ℂ E] (d : Chapter00.p006_l08 U)
     obtain ⟨z,hz,b⟩ := isClosed_frontier.exists_infDist_eq_dist ⟨y,hy⟩ x
     apply le_antisymm
     · rw [b]
-      exact infDist_le_dist_of_mem (show z ∈ Uᶜ from fun k => hz.2 (d.1.interior_eq ▸ k))
+      exact infDist_le_dist_of_mem (show z ∈ Uᶜ from fun k => hz.2 (show z ∈ interior U by rwa [d.1.interior_eq]))
     · rw [a]; exact infDist_le_dist_of_mem hy
   apply p092_l31 d (nonempty_compl.mpr u)
   let f := fun z => (↑(-Real.log (infDist z Uᶜ)) : EReal)
@@ -182,7 +183,7 @@ theorem exercise_2_5_3_counterexample :
       p090_l22 (D \ K) {f | p084_l03 (D \ K) f} := by
   refine ⟨univ,{0},⟨isOpen_univ,isConnected_univ⟩,singleton_nonempty _,isCompact_singleton,
     ⟨by simpa using (isCompact_singleton (x := (0:ℂ))),subset_univ _⟩,?_⟩
-  rw [Set.univ_sdiff]
+  simp only [← compl_eq_univ_sdiff]
   apply theorem_2_5_6_ii_iii
   apply exercise_2_5_8
   exact ⟨isOpen_compl_singleton,by
@@ -226,8 +227,8 @@ theorem exercise_2_5_14 [FiniteDimensional ℂ E] (d : Chapter00.p006_l08 U)
       ((sh.2.2 a b).2.2 x r hr s h (by unfold h; fun_prop) hh bound z hz)
     change f w ≤ f w + A * (g z - v w) at j
     exact EReal.coe_le_coe (sub_nonneg.mp (nonneg_of_mul_nonneg_right
-      (le_add_iff_nonneg_right.mp j) hA))
-  refine ⟨d,fun z => max (v z) (‖z‖^2),cv.max (by fun_prop),psh_max sv (square_psh d.1),
+      (show 0 ≤ A * (g z - v w) by linarith) hA))
+  refine ⟨d,fun z => max (v z) (‖z‖^2),cv.sup (by fun_prop),psh_max sv (square_psh d.1),
     fun r => ?_⟩
   let S := {z ∈ U | max (v z) (‖z‖^2) < r}
   refine ⟨((square_exhaustion (E := E) r).mono (L := S)
@@ -261,7 +262,7 @@ theorem exercise_2_5_11_nonzero {n : ℕ} {W : Set (Space n)} {F : Space n → �
     let f (z) := (F z)⁻¹
     have df : DifferentiableOn ℂ f V := (d.mono i).inv (fun _ hz => hz.2)
     have e (z) (hz : z ∈ V) : logValue (f z) = u z := by
-      simp [f,logValue,u,hz.2,Real.log_inv]
+      simp [f,logValue,u,show F z ≠ 0 from hz.2,Real.log_inv]
     have b := log_modulus_psh o df
     have co := (continuous_coe_real_ereal.comp_continuousOn cu).upperSemicontinuousOn
     refine ⟨fun _ _ => EReal.coe_ne_top _,co,fun x y =>
@@ -273,7 +274,7 @@ theorem exercise_2_5_11_nonzero {n : ℕ} {W : Set (Space n)} {F : Space n → �
     exact (b.2.2 x y).2.2 _ _ hr t v cv hv
       (fun w hw => (e _ (t (sphere_subset_closedBall hw))).le.trans (edge w hw)) z hz
   refine ⟨⟨o,nv,exercise_1_6_5 a (of_joint a.1 d)⟩,fun z => max (g z) (u z),
-    (c.mono i).max cu,psh_max (s.mono i) sh,fun r => ?_⟩
+    (c.mono i).sup cu,psh_max (s.mono i) sh,fun r => ?_⟩
   let A := {z ∈ V | max (g z) (u z) < r}
   have b := (k r).mono (L := A) (fun z hz => ⟨i hz.1,(max_lt_iff.mp hz.2).1⟩)
   refine ⟨b.1,fun z hz => ⟨b.2 hz,?_⟩⟩

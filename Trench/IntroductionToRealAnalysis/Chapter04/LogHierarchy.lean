@@ -19,7 +19,7 @@ lemma oneLogLevel (m : ℕ) (q : ℕ → ℝ) (h : ∀ j < m, q j = 0) :
     apply Finset.prod_congr rfl
     intro j hj
     rw [h j (Finset.mem_range.mp hj),zero_add,rpow_one]
-  have e : logTerms q m = fun n => 1/(logProduct m n*p106_l63 m n^(q m+1)) := by
+  have e : logTerms q m = fun n : ℕ => 1/(logProduct m n*p106_l63 m n^(q m+1)) := by
     ext n
     rw [logTerms,denominator,Finset.prod_range_succ,← denominator,t]
   rw [e]
@@ -58,13 +58,13 @@ lemma logBracket (q : ℕ → ℝ) (m : ℕ) {d : ℝ} (p : 0 < d) :
     induction i with
     | zero => exact tendsto_natCast_atTop_atTop
     | succ i ih =>
-      simpa [Function.comp_def,p106_l63,Function.iterate_succ'] using tendsto_log_atTop.comp ih
+      simpa only [Function.comp_def,p106_l63,Function.iterate_succ_apply'] using tendsto_log_atTop.comp ih
   have bound (r : ℝ) : ∀ᶠ n : ℕ in atTop, p106_l63 (m+1) n ^ r ≤ p106_l63 m n ^ d := by
     filter_upwards [(t m).eventually ((isLittleO_log_rpow_rpow_atTop r p).bound one_pos),
       (t (m+1)).eventually (eventually_ge_atTop 1),(t m).eventually (eventually_ge_atTop 1)]
       with n hn e f
     have g : p106_l63 (m+1) n = log (p106_l63 m n) := by
-      simp [p106_l63,Function.iterate_succ']
+      exact Function.iterate_succ_apply' _ _ _
     simpa [← g,Real.norm_eq_abs,abs_of_pos (rpow_pos_of_pos (one_pos.trans_le e) r),
       abs_of_pos (rpow_pos_of_pos (one_pos.trans_le f) d)] using hn
   filter_upwards [(tendsto_natCast_atTop_atTop (R := ℝ)).eventually (logFloor (m+1)),
@@ -82,11 +82,11 @@ lemma logBracket (q : ℕ → ℝ) (m : ℕ) {d : ℝ} (p : 0 < d) :
       rpow_add (z m (by omega)),mul_assoc]
   have i := z m (by omega)
   have j := z (m+1) le_rfl
-  rw [rpow_neg j,inv_le_iff_one_le_mul₀ (by positivity)] at v
+  rw [rpow_neg j.le,inv_le_iff_one_le_mul₀ (by positivity)] at v
   have k : denominator q (m+1+1) n = denominator q (m+1) n*p106_l63 (m+1) n^(q (m+1)+1) :=
     Finset.prod_range_succ _ _
   unfold logTerms
-  rw [e,e,k,rpow_neg i]
+  rw [e,e,k,rpow_neg i.le]
   refine ⟨by positivity,one_div_le_one_div_of_le (by positivity) (mul_le_mul_of_nonneg_left u a.le),
     one_div_le_one_div_of_le (by positivity) (mul_le_mul_of_nonneg_left ?_ a.le)⟩
   rw [inv_le_iff_one_le_mul₀ (by positivity)]

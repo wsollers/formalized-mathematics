@@ -62,7 +62,7 @@ private lemma jet (a : BaseRing n) (k : ℕ) :
     have m := exercise_6_4_1_b (a-C) (by rw [map_sub]; exact sub_self c)
     obtain ⟨u,e⟩ := Ideal.mem_span_range_iff_exists_fun.mp m
     choose B h t using fun i => ih (u i)
-    let b := Fin.cons C (fun j : Fin k => ∑ i, B i j * coord 0 i)
+    let b : Fin (k+1) → BaseRing n := Fin.cons C (fun j : Fin k => ∑ i, B i j * coord 0 i)
     refine ⟨b,?_,?_⟩
     · intro i
       cases i using Fin.cases with
@@ -147,7 +147,7 @@ private lemma ray_jet {a : BaseRing n} {b : Fin k → BaseRing n}
     exact (low_degree (fun i => Q i z)).not_ge
       (by rw [Polynomial.degree_eq_natDegree ne]; exact_mod_cast bad)
   intro i
-  change (X : Germ (𝓝 (0:Space n)) Prop) ≤ p168_l35 (b i).val
+  change ((fun x => x ∈ X) : Germ (𝓝 (0:Space n)) Prop) ≤ p168_l35 (b i).val
   rw [e i]
   exact (show ∀ᶠ z in 𝓝 (0:Space n), z ∈ X → Q i z = 0 from
     Eventually.of_forall fun z l => congrFun (onRay z l) i)

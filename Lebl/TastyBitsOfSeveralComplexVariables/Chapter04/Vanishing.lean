@@ -51,7 +51,7 @@ theorem p149_l27 (o : IsOpen U)
       intro i _
       rw [← eq i h,comp_apply,b]
       rfl
-    obtain ⟨F,r,l⟩ := divide_reduced o (differentiableOn_const.sub dR) zero (coordinate_equation _)
+    obtain ⟨F,r,l⟩ := divide_reduced o ((differentiableOn_const _).sub dR) zero (coordinate_equation _)
     refine ⟨Fin.cons F G,?_,fun z hz => ?_⟩
     · intro i; cases i using Fin.cases <;> simp [r,t]
     rw [Fin.sum_univ_succ]
@@ -69,9 +69,9 @@ theorem theorem_4_5_6 (u : Chapter00.p006_l08 U)
   choose F b e using fun i => r _ (d i)
   have id : EqOn (fun z => ∑ i, (z i - x i) * F i z) (fun _ => 1) W := by
     apply p025_l23 w (of_joint w.1 (DifferentiableOn.fun_sum fun i _ =>
-      DifferentiableOn.mul (by fun_prop) (b i))) (of_joint w.1 differentiableOn_const) (s hy).2
+      DifferentiableOn.mul (by fun_prop) (b i))) (of_joint w.1 (differentiableOn_const _)) (s hy).2
     filter_upwards [v.mem_nhds hy] with z hz
-    simpa only [fun i => e i hz] using t z (s hz).1
+    simpa only [Pi.mul_apply,fun i => e i hz] using t z (s hz).1
   simpa using id hx
 abbrev IntermediateVanishingForcesHolomorphy := @theorem_4_5_6
 
@@ -90,7 +90,7 @@ abbrev HullCriteriaAndLineImplication := @remark_4_5_8_hulls
 theorem p146_l14 (A : AffineChart p n) (o : IsOpen U) {f : Space p → ℂ}
     (h : ContDiffOn ℝ ∞ f (place A ⁻¹' U)) :
     ∃ F : Space n → ℂ, ContDiffOn ℝ ∞ F U ∧ EqOn (F ∘ place A) f (place A ⁻¹' U) := by
-  have d : ContDiff ℝ ∞ (read A) := by unfold read; fun_prop
+  have d : ContDiff ℝ ∞ (read A) := (A.proj.restrictScalars ℝ).contDiff.comp (contDiff_id.sub contDiff_const)
   let V := U ∩ read A ⁻¹' (place A ⁻¹' U)
   let W := U ∩ {x | place A (read A x) ≠ x}
   have v : IsOpen V := o.inter ((p149_l03 A o).preimage d.continuous)
@@ -125,10 +125,10 @@ theorem p146_l14 (A : AffineChart p n) (o : IsOpen U) {f : Space p → ℂ}
     have z : u x = 0 := not_not.mp (show x ∉ support u by rwa [eu])
     have y : 1/2 < dist (χ x) 1 := by norm_num [χ,z]
     apply ContDiffAt.contDiffWithinAt
-    apply contDiffAt_const.congr_of_eventuallyEq (c := (0:ℂ))
+    apply (contDiffAt_const (c := (0:ℂ))).congr_of_eventuallyEq
     filter_upwards [((p.continuousOn.continuousAt (o.mem_nhds hx)).dist
       continuousAt_const).eventually (lt_mem_nhds y)] with a ha
-    rw [β.zero_of_le_dist ha.le]; simp
+    simp [β.zero_of_le_dist ha.le]
   have m : place A x ∈ V := ⟨hx,by rw [mem_preimage,read_place A x]; exact hx⟩
   have a : u (place A x) ≠ 0 := show place A x ∈ support u by rwa [eu]
   have b : g (place A x) = 0 := by
@@ -136,7 +136,7 @@ theorem p146_l14 (A : AffineChart p n) (o : IsOpen U) {f : Space p → ℂ}
     have k : place A x ∈ W := by rw [← eg]; exact n
     exact k.2 (by rw [read_place A x])
   have one : χ (place A x) = 1 := by simp [χ,b,a]
-  simp [F,indicator_of_mem m,one,read_place A x]
+  simp [F,indicator_of_mem m,one,read_place A x,β.one_of_mem_closedBall (Metric.mem_closedBall_self β.rIn_pos.le)]
 abbrev SmoothAffineExtension := @p146_l14
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter04

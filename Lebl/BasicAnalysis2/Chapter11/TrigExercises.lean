@@ -15,7 +15,7 @@ theorem exercise_11_4_2 (x : ℝ) :
     HasDerivAt Real.sin (Real.cos x) x ∧ HasDerivAt Real.cos (-Real.sin x) x := by
   let c := fun n : ℕ => I^n/(n.factorial : ℂ)
   have t (y : ℝ) : HasSum (fun n => c n*(y : ℂ)^n) (phase y) := by
-    convert p163_l08 (y*I) using 1; funext n; unfold c; rw [mul_pow]; ring
+    convert! p163_l08 (y*I) using 1; funext n; unfold c; rw [mul_pow]; ring
   have h (y : ℝ) (_ : |y| < |x|+1) :
       OrderedSum (fun n => c n*(y : ℂ)^n) (phase (0+y)) := by
     rw [zero_add]; exact (t y).tendsto_sum_nat
@@ -23,8 +23,8 @@ theorem exercise_11_4_2 (x : ℝ) :
   have l : deriv phase x = I*phase x := by
     rw [zero_add] at d
     apply d.unique
-    convert (t x).mul_left I using 1
-    funext n; unfold dc c; rw [Nat.factorial_succ,pow_succ]; push_cast; field_simp; ring
+    convert! (t x).mul_left I using 1
+    funext n; unfold dc c; rw [Nat.factorial_succ,pow_succ]; push_cast; field_simp <;> ring
   have b := (realOnDisk (by positivity) h).analyticAt_of_mem (y := x)
     (by simp [Metric.eball_ofReal,Metric.mem_ball,Real.dist_eq])
   have w := p142_l55.mp (b.differentiableAt.hasDerivAt.hasDerivWithinAt (s := univ))
@@ -74,7 +74,7 @@ theorem exercise_11_4_4 (w : ℂ) (p : w ≠ 0) :
   have t (n : ℕ) : exp (liftLog w n) = w := by simp [liftLog,exp_add,exp_nat_mul,exp_two_pi_mul_I,exp_log p]
   have i : Function.Injective (liftLog w) := by
     intro n m e
-    have j : 2*(π : ℂ)*I ≠ 0 := by exact mul_ne_zero (by positivity) I_ne_zero
+    have j : 2*(π : ℂ)*I ≠ 0 := by exact mul_ne_zero (mul_ne_zero two_ne_zero (ofReal_ne_zero.mpr Real.pi_ne_zero)) I_ne_zero
     exact_mod_cast mul_right_cancel₀ j (add_left_cancel e)
   exact ⟨t,(infinite_range_of_injective i).mono (range_subset_iff.mpr t)⟩
 abbrev InfinitelyManyLogarithms := exercise_11_4_4 -- 168:21-22 Each nonzero value has infinitely many distinct logarithms.
@@ -110,11 +110,11 @@ theorem exercise_11_4_8 : AnalyticOnNhd ℂ CardinalSine univ ∧
   intro z
   by_cases h : z = 0
   · subst z
-    convert hasSum_single (f := fun n : ℕ => (-1 : ℂ)^n*0^(2*n)/(2*n+1).factorial) 0
+    convert! hasSum_single (f := fun n : ℕ => (-1 : ℂ)^n*0^(2*n)/(2*n+1).factorial) 0
       (fun n hn => by simp [hn]) using 1
     simp [CardinalSine,p168_l29]
   · rw [CardinalSine,p168_l29,if_neg h]
-    convert (hasSum_sin z).div_const z using 1
+    convert! (hasSum_sin z).div_const z using 1
     funext n; rw [pow_succ]; field_simp
 abbrev EntireCardinalSine := exercise_11_4_8 -- 168:29-32 The removable quotient has an even factorial expansion.
 
@@ -157,19 +157,20 @@ theorem p168_l80 (x : ℝ) (h : |x| ≤ 1) (n : ℕ) :
   have e (t : ℝ) : g t-S t = (-t^2)^n/(1+t^2) := by
     unfold g S
     rw [geom_sum_eq (by nlinarith : -t^2 ≠ 1)]
+    rw [show -t^2-1 = -(1+t^2) by ring]
     field_simp; ring
   have i : (∫ t in (0 : ℝ)..x, g t - S t) =
       Real.arctan x - ∑ j ∈ Finset.range n, (-1 : ℝ)^j/(2*j+1 : ℕ)*x^(2*j+1) := by
     rw [intervalIntegral.integral_sub (Continuous.intervalIntegrable
-      (by unfold g; fun_prop (disch := positivity)) _ _) (Continuous.intervalIntegrable
+      (by unfold g; fun_prop (disch := first | intro t; positivity | positivity)) _ _) (Continuous.intervalIntegrable
       (by unfold S; fun_prop) _ _),intervalIntegral.integral_eq_sub_of_hasDerivAt
         (fun t _ => Real.hasDerivAt_arctan t) (Continuous.intervalIntegrable
-          (by fun_prop (disch := positivity)) _ _),Real.arctan_zero,sub_zero]
+          (by fun_prop (disch := first | intro t; positivity | positivity)) _ _),Real.arctan_zero,sub_zero]
     unfold S
-    rw [intervalIntegral.integral_finsetSum _ fun j _ => Continuous.intervalIntegrable (by fun_prop) _ _]
+    rw [intervalIntegral.integral_finsetSum fun j _ => Continuous.intervalIntegrable (by fun_prop) _ _]
     congr 1
     refine Finset.sum_congr rfl fun j _ => ?_
-    simp_rw [neg_pow,← pow_mul]
+    simp_rw [show ∀ y : ℝ, (-y^2)^j = (-1:ℝ)^j*y^(2*j) from fun y => by rw [neg_pow (y^2),pow_mul]]
     rw [intervalIntegral.integral_const_mul,integral_pow]
     simp; ring
   rw [← i,← Real.norm_eq_abs]
@@ -180,7 +181,9 @@ theorem p168_l80 (x : ℝ) (h : |x| ≤ 1) (n : ℕ) :
       exact div_le_self (by positivity) (by nlinarith [sq_nonneg t]))
     (Continuous.intervalIntegrable (by fun_prop) _ _))
   rw [integral_pow]
-  simp [abs_div,abs_pow]
+  simp only [zero_pow (Nat.succ_ne_zero _),sub_zero,abs_div,abs_pow]
+  push_cast
+  rw [abs_of_pos (by positivity : 0 < 2*(n:ℝ)+1)]
   exact div_le_div_of_nonneg_right (pow_le_one₀ (abs_nonneg _) h) (by positivity)
 abbrev IntegratedGeometricError := p168_l80 -- 168:68-80 Integrate a finite geometric polynomial; the remainder is bounded by the integral of the next even power.
 
@@ -188,7 +191,7 @@ theorem exercise_11_4_11_c (x : ℝ) (h : |x| ≤ 1) :
     area (fun t => 1/(1+t^2)) 0 x = Real.arctan x ∧
     Tendsto (fun n => ∑ i ∈ Finset.range n, (-1 : ℝ)^i/(2*i+1 : ℕ)*x^(2*i+1)) atTop
       (𝓝 (Real.arctan x)) := by
-  refine ⟨by simpa using everywhere (by fun_prop (disch := positivity)) Real.hasDerivAt_arctan 0 x,
+  refine ⟨by simpa using everywhere (by fun_prop (disch := first | intro t; positivity | positivity)) Real.hasDerivAt_arctan 0 x,
     Metric.tendsto_nhds.mpr fun ε he => ?_⟩
   filter_upwards [(tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).eventually
     (gt_mem_nhds he)] with n hn

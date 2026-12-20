@@ -21,7 +21,7 @@ private lemma slope_control {g : ℂ → ℝ} {t : ℂ} {D : ℂ →L[ℝ] ℝ}
   have l := a.trans (mul_le_mul_of_nonneg_left (norm_le_abs_re_add_abs_im _) pos.le)
   have q : D (z-w) = (z.re-w.re)*D 1 + (z.im-w.im)*D I := by
     have eq : z-w = (z.re-w.re) • (1:ℂ) + (z.im-w.im) • I := by
-      ext <;> simp [Complex.real_smul]
+      apply Complex.ext <;> simp [Complex.real_smul]
     rw [eq,map_add,map_smul,map_smul]; rfl
   rw [sub_re,sub_im] at l
   have b := norm_sub_le (D (z-w)) ((z.re-w.re)*D 1)
@@ -82,7 +82,7 @@ private lemma removable_line (o : IsOpen U) (c : ContinuousOn f U)
   have cont (x : Space n) : ContinuousAt (fun y => fderiv ℝ r y (I • x)) p :=
     ((local_data h).1.continuousAt_fderiv (by simp)).clm_apply continuousAt_const
   obtain ⟨_,T,hT,_,s,z⟩ := h
-  obtain ⟨V,k,ov,pv⟩ := mem_nhds_iff.mp
+  obtain ⟨V,k,ov,pv⟩ := _root_.mem_nhds_iff.mp
     (inter_mem (o.mem_nhds ht) (inter_mem hT ((cont u).eventually_ne nu |>.and
       ((cont v).eventually_ne nv))))
   have sub : V ⊆ U := fun _ hx => (k hx).1
@@ -104,11 +104,13 @@ private lemma removable_line (o : IsOpen U) (c : ContinuousOn f U)
     refine ⟨local_of_continuous op ((c.mono sub).comp cp.continuousOn (fun _ h => h)),?_⟩
     intro x hx i
     fin_cases i
-    · simpa [slice,P,add_assoc] using line u (x 1 • v + b) (x 0)
+    · unfold slice
+      simpa [P,Function.comp_def,add_assoc] using line u (x 1 • v + b) (x 0)
         (by simpa [P,add_assoc] using (show P x ∈ V from hx))
         (by simpa [P,add_assoc] using (k (show P x ∈ V from hx)).2.2.1)
     · have eq (z : ℂ) : z • v + (x 0 • u + b) = x 0 • u + z • v + b := by abel
-      simpa [slice,P,eq] using line v (x 0 • u + b) (x 1)
+      unfold slice
+      simpa [P,Function.comp_def,eq] using line v (x 0 • u + b) (x 1)
         (by rw [eq]; exact hx) (by rw [eq]; exact (k (show P x ∈ V from hx)).2.2.2)
   have jt : j t ∈ P ⁻¹' V := by rw [mem_preimage,jp]; exact pv
   have dj : Differentiable ℂ j := by unfold j; fun_prop

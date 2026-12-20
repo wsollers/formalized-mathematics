@@ -15,7 +15,7 @@ theorem boundedExtension (ab : a < b) (df : InteriorD f F a b) (h : BoundedOn F 
     (fun x hx => (df x hx).hasDerivWithinAt) k⟩
 
 abbrev p170_l16 := @boundedExtension
-abbrev LipschitzExtensionHint := p170_l16
+abbrev LipschitzExtensionHint := @p170_l16
 
 theorem exercise_4_2_14_a (df : InteriorD f F 0 1) (h : BoundedOn F (Ioo 0 1)) :
     ∃ g, EqOn g f (Ioo 0 1) ∧ ContinuousOn g (Ico 0 1) := by
@@ -32,8 +32,7 @@ theorem p170_l20 {x : ℝ} (hx : 0 < x) :
   · have h := (hasDerivAt_id' x).fun_mul ((exercise_4_1_7 _).comp x (hasDerivAt_log hx.ne'))
     apply h.congr_deriv
     simp only [Function.comp_apply]
-    field_simp
-    ring
+    field_simp <;> ring
   · linarith [abs_add_le (sin (log x)) (cos (log x)), abs_sin_le_one (log x),
       abs_cos_le_one (log x)]
 abbrev BoundedLogRippleSlope := @p170_l20
@@ -41,7 +40,7 @@ abbrev BoundedLogRippleSlope := @p170_l20
 private theorem logPhase {d : ℝ} (hd : HasDerivWithinAt logRipple d (Ico 0 1) 0)
     (a : ℝ) (ha : 0 < a) : sin (-a) = d := by
   let u := fun n : ℕ => exp (-(a+n*(2*π)))
-  have t : Tendsto u atTop (𝓝 0) := tendsto_exp_atBot.comp (angleTop a).neg_atTop
+  have t : Tendsto u atTop (𝓝 0) := tendsto_exp_atBot.comp (tendsto_neg_atTop_atBot.comp (angleTop a))
   have k (n) : u n ∈ Ico 0 1 \ {0} := by
     have hp : 0 < u n := exp_pos _
     exact ⟨⟨hp.le,exp_lt_one_iff.mpr (neg_neg_of_pos (by positivity))⟩,hp.ne'⟩
@@ -49,7 +48,7 @@ private theorem logPhase {d : ℝ} (hd : HasDerivWithinAt logRipple d (Ico 0 1) 
   refine tendsto_nhds_unique (tendsto_const_nhds.congr' (Eventually.of_forall fun n => ?_)) l
   have hn : u n ≠ 0 := (k n).2
   simp only [Function.comp_apply, logRipple, zero_mul, sub_zero, mul_div_cancel_left₀ _ hn]
-  simp [u,log_exp,sin_neg,sin_add_nat_mul_two_pi]
+  simp only [u,log_exp,sin_neg,sin_add_nat_mul_two_pi]
 
 theorem exercise_4_2_14_b :
     ContinuousOn logRipple (Ico 0 1) ∧ DifferentiableOn ℝ logRipple (Ioo 0 1) ∧
@@ -58,7 +57,7 @@ theorem exercise_4_2_14_b :
     ⟨2,fun x m => by rw [(p170_l20 m.1).1.deriv]; exact (p170_l20 m.1).2⟩,fun h => ?_⟩
   · rcases m.1.eq_or_lt with rfl|k
     · apply punctContinuous.mpr
-      simpa [logRipple] using (damp (S := Ico 0 1) (c := 0) (u := fun x => x)
+      simpa [logRipple] using! (damp (S := Ico 0 1) (c := 0) (u := fun x => x)
         (v := fun x => sin (log x)) (tendsto_id.mono_left nhdsWithin_le_nhds)
         (fun x => abs_sin_le_one _))
     exact (p170_l20 k).1.continuousAt.continuousWithinAt
@@ -109,18 +108,17 @@ theorem p167_l10 (ab : a < b) (df : InteriorD f F a b) (t : Limit (Ioo a b) F b 
     fun x h => ⟨by linarith [h.2],by linarith [h.1]⟩
   have d : InteriorD (fun x => f (-x)) (fun x => -F (-x)) (-b) (-a) := by
     intro x hx
-    simpa using (df _ (m hx)).comp x (hasDerivAt_id' x).neg
+    simpa using! (df _ (m hx)).comp x (hasDerivAt_id' x).neg
   have l : Tendsto (fun x => -x) (punct (Ioo (-b) (-a)) (-b)) (punct (Ioo a b) b) := by
     apply tendsto_nhdsWithin_iff.mpr
-    refine ⟨by simpa using (continuous_neg.tendsto (-b)).mono_left
-      (nhdsWithin_le_nhds (s := Ioo (-b) (-a) \ {-b})),?_⟩
+    refine ⟨by simpa [punct] using (continuous_neg.tendsto (-b)).mono_left (nhdsWithin_le_nhds (s := Ioo (-b) (-a) \ {-b})),?_⟩
     filter_upwards [self_mem_nhdsWithin] with x h using ⟨m h.1,(m h.1).2.ne⟩
   obtain ⟨u,e,c,w⟩ := p167_l08 (neg_lt_neg ab) d (t.comp l).neg
   have s : MapsTo (fun x => -x) (Ioc a b) (Ico (-b) (-a)) :=
     fun x hx => ⟨neg_le_neg hx.2,neg_lt_neg hx.1⟩
   refine ⟨fun x => u (-x),fun x hx => ?_,c.comp continuous_neg.continuousOn s,?_⟩
   · simpa using e (show -x ∈ Ioo (-b) (-a) from ⟨neg_lt_neg hx.2,neg_lt_neg hx.1⟩)
-  · simpa using w.comp b (hasDerivAt_id' b).neg.hasDerivWithinAt s
+  · simpa using! w.comp b (hasDerivAt_id' b).neg.hasDerivWithinAt s
 abbrev RightEndpointExtensionByReflection := @p167_l10
 
 theorem exercise_4_2_14_c (df : InteriorD f F 0 1) (t : Limit (Ioo 0 1) F 0 L) :

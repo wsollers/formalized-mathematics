@@ -178,10 +178,11 @@ theorem exercise_0_3_20 :
       (∀ j k, (A j ∩ A k).Infinite) ∧ (⋂ j, A j).Nonempty ∧ (⋂ j, A j).Finite := by
   let A := fun n : ℕ+ => ({0} ∪ Ici (n : ℕ) : Set ℕ)
   have pair (j k : ℕ+) : (A j ∩ A k).Infinite :=
-    (Set.Ici_infinite (max (j : ℕ) (k : ℕ))).mono fun _ hx =>
-      ⟨Or.inr ((le_max_left _ _).trans hx), Or.inr ((le_max_right _ _).trans hx)⟩
+    (Set.Ici_infinite (max (j : ℕ) (k : ℕ))).mono fun x hx => by
+      change max (j : ℕ) (k : ℕ) ≤ x at hx
+      exact ⟨Or.inr (le_trans (le_max_left _ _) hx), Or.inr (le_trans (le_max_right _ _) hx)⟩
   have recover {j k : ℕ+} (h : A j = A k) : (k : ℕ) ≤ (j : ℕ) := by
-    have hj : (j : ℕ) ∈ A k := h ▸ (show (j : ℕ) ∈ A j from Or.inr le_rfl)
+    have hj : (j : ℕ) ∈ A k := h ▸ (show (j : ℕ) ∈ A j from Or.inr (mem_Ici.mpr le_rfl))
     exact Or.resolve_left hj j.2.ne'
   have all : (⋂ j, A j) = {0} := by
     ext n

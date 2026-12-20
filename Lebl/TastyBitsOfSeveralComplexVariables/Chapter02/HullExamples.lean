@@ -26,10 +26,12 @@ theorem exercise_2_6_2_convexity {D : Set (Space 1)} (d : Chapter00.p006_l08 D) 
     intro w hw
     have t := mul_le_mul_of_nonneg_right (hw.2 _ dg M
       (fun _ h => b _ (subset_closure h))) (norm_nonneg (f w))
-    rwa [norm_inv,inv_mul_cancel₀ (norm_ne_zero_iff.mpr (ne w hw.1))] at t
+    change 1 ≤ M * ‖f w‖
+    rwa [Pi.inv_apply,norm_inv,inv_mul_cancel₀ (norm_ne_zero_iff.mpr (ne w hw.1))] at t
   have e : 1 ≤ M * ‖f z‖ := closure_minimal sub
     (isClosed_le continuous_const (continuous_const.mul df.continuous.norm)) hz
   simp [f] at e
+  exact not_le_of_gt zero_lt_one e
 abbrev PlaneHolomorphicConvexity := @exercise_2_6_2_convexity
 
 variable {n : ℕ}
@@ -50,13 +52,13 @@ theorem exercise_2_6_9 {K : Set (Space n)} (k : p090_l48 K univ) :
     let r : Radius n := ⟨fun _ => |R|+1,fun _ => by positivity⟩
     have wnorm (i) : ‖w i‖ = |R| := by simp [w]
     have h (y) (hy : y ∈ H) (i) : ‖y i‖ ≤ ‖w i‖ := by
-      rw [wnorm]
+      rw [wnorm i]
       exact (norm_le_pi_norm y i).trans ((hR _ hy).trans (le_abs_self R))
     have hw : w ∈ definition_1_1_1 0 r := fun i => by
-      rw [mem_ball,Pi.zero_apply,dist_zero_right,wnorm]; exact lt_add_one _
+      rw [mem_ball,Pi.zero_apply,dist_zero_right,wnorm i]; exact lt_add_one _
     have hs : H ⊆ definition_1_1_1 0 r := fun y hy i => by
       rw [mem_ball,Pi.zero_apply,dist_zero_right]; exact (h y hy i).trans_lt
-        (by rw [wnorm]; exact lt_add_one _)
+        (by rw [wnorm i]; exact lt_add_one _)
     let c := p022_l31 f 0
     let t (α : MultiIndex n) (y : Space n) := p019_l30 c 0 y α
     have sum := (theorem_1_2_1 (a := 0) (r := r) (df.continuousOn.mono (subset_univ _))
@@ -86,7 +88,7 @@ theorem exercise_2_6_9 {K : Set (Space n)} (k : p090_l48 K univ) :
     linarith
   · intro x hx c S M b
     exact hx.2 (fun y => ∑ α ∈ S, p019_l30 c 0 y α)
-      (by unfold p019_l30 p018_l35; fun_prop) M b
+      (by apply Differentiable.differentiableOn; unfold p019_l30 p018_l35; fun_prop) M b
 abbrev PolynomialEqualsEntireHull := @exercise_2_6_9
 
 theorem exercise_2_6_12_c (hn : 2 ≤ n) :
@@ -104,7 +106,7 @@ theorem exercise_2_6_12_c (hn : 2 ≤ n) :
     let z : Space n := fun _ => (↑(|M| + 1) : ℂ) * I
     have m : z ∈ D := by simp [D,L,z]
     have q := (norm_le_pi_norm z i).trans (h z m)
-    simp [z,norm_mul,abs_of_pos (show 0 < |M| + 1 by positivity)] at q
+    simp only [z,norm_mul,norm_I,mul_one,norm_real,Real.norm_eq_abs,abs_of_pos (show 0 < |M| + 1 by positivity)] at q
     linarith [le_abs_self M]
   · intro b
     obtain ⟨x,_,hx,hy⟩ := b.isPreconnected {z | L z < 0} {z | 0 < L z}

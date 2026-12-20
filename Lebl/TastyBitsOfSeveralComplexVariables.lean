@@ -68,6 +68,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Triangle
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Oka
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.CartanThullen
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.CompactHoles
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.CompactHoleReferences
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Reinhardt
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.ReinhardtSeries
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Logarithmic

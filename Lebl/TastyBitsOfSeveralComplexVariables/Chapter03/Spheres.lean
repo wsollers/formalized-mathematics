@@ -23,6 +23,7 @@ theorem exercise_3_4_3_recovery (d : DiffContOnCl ℂ F (ball 0 1)) (h : EqOn F 
   congr 1
   apply circleIntegral.integral_congr zero_le_one
   intro z hz
+  dsimp only
   rw [h (show z • v ∈ sphere 0 1 by simpa [mem_sphere,norm_smul,hv] using hz)]
 abbrev RadialCauchyRecovery := @exercise_3_4_3_recovery
 
@@ -36,6 +37,7 @@ private lemma angular (g : ℂ → ℂ) (d : DiffContOnCl ℂ g (ball 0 1)) (k :
     ← intervalIntegral.integral_const_mul]
   apply intervalIntegral.integral_congr
   intro t _
+  dsimp only
   rw [deriv_circleMap,(Chapter00.p009_l26.2 t).1,smul_eq_mul,pow_succ]
   ring
 
@@ -48,6 +50,7 @@ theorem exercise_3_4_8_necessary (d : DiffContOnCl ℂ F (ball 0 1))
   rw [p129_l05,← angular _ (on_radius d hv) k]
   apply intervalIntegral.integral_congr
   intro t _
+  dsimp only
   rw [h (show exp (I*t) • v ∈ sphere 0 1 by simp [mem_sphere,norm_smul,hv,norm_exp])]
 abbrev BoundaryValuesHaveVanishingMoments := @exercise_3_4_8_necessary
 
@@ -56,25 +59,26 @@ abbrev BoundaryValuesHaveVanishingMoments := @exercise_3_4_8_necessary
 theorem exercise_3_4_8_counterexample :
     ∃ g : EuclideanSpace ℂ (Fin 2) → ℂ, ContDiff ℝ ∞ g ∧
       (∀ x ∈ sphere 0 1, ∀ k, p129_l05 g x k = 0) ∧ ¬ SmoothCR (sphere 0 1) g := by
-  let E := EuclideanSpace ℂ (Fin 2)
-  let p : E := EuclideanSpace.single 0 1
-  let w : E := EuclideanSpace.single 1 1
+  let p : EuclideanSpace ℂ (Fin 2) := EuclideanSpace.single 0 1
+  let w : EuclideanSpace ℂ (Fin 2) := EuclideanSpace.single 1 1
   let T := innerSL ℂ (p+w)
-  let g (x : E) : ℂ := ‖T x‖^2
+  let g (x : EuclideanSpace ℂ (Fin 2)) : ℂ := (‖T x‖^2 : ℝ)
   have sm : ContDiff ℝ ∞ g :=
-    ofRealCLM.contDiff.comp (T.contDiff.restrict_scalars ℝ).norm_sq
+    by simpa [Function.comp_def,g] using! (ofRealCLM.contDiff.comp ((contDiff_norm_sq ℂ (n := ∞)).comp (T.contDiff.restrict_scalars ℝ)))
   refine ⟨g,sm,fun x _ k => ?_,fun cr => ?_⟩
   · have d : DiffContOnCl ℂ (fun _ : ℂ => g x) (ball 0 1) :=
       ⟨differentiableOn_const _,continuousOn_const⟩
     simpa [p129_l05,g,norm_smul,norm_exp] using angular _ d k
-  · have hp : p ∈ sphere (0:E) 1 := by simp [p,mem_sphere]
-    have r : DefiningFunction ∞ (sphere (0:E) 1) p radial := by
+  · have hp : p ∈ sphere (0:EuclideanSpace ℂ (Fin 2)) 1 := by simp [p,mem_sphere,EuclideanSpace.norm_single]
+    have r : DefiningFunction ∞ (sphere (0:EuclideanSpace ℂ (Fin 2)) 1) p radial := by
       rw [← frontier_ball _ one_ne_zero] at hp ⊢
       exact (p055_l11 _ hp).1
-    have e : inner ℂ p w = 0 := by simp [p,w,EuclideanSpace.inner_single_left]
+    have e : inner ℂ p w = 0 := by simp [p,w,EuclideanSpace.inner_single_left,EuclideanSpace.norm_single]
     have t : w ∈ ComplexTangent radial p := by
       simp [ComplexTangent,p064_l110,radial_deriv,real_inner_eq_re_inner (𝕜 := ℂ),
         inner_smul_right,e]
+      change (inner ℂ p w).re = 0 ∧ (inner ℂ p (I • w)).re = 0
+      simp [inner_smul_right,e]
     obtain ⟨G,⟨⟨V,hV,_,c⟩,a⟩,b⟩ := cr.2 p hp
     have q := (p111_l13 r (w := (w,I • w)) ⟨t.1,t.2⟩
       ((c.contDiffAt hV).differentiableAt (by simp)) (sm.differentiable (by simp) p) a).symm.trans
@@ -83,12 +87,12 @@ theorem exercise_3_4_8_counterexample :
     have d : fderiv ℝ g p =
         ofRealCLM.comp ((2 • innerSL ℝ (R p)).comp R) := by
       change fderiv ℝ (ofRealCLM ∘ ((fun z : ℂ => ‖z‖^2) ∘ R)) p = _
-      have dn : Differentiable ℝ (fun z : ℂ => ‖z‖^2) := by fun_prop
+      have dn : Differentiable ℝ (fun z : ℂ => ‖z‖^2) := (contDiff_norm_sq ℂ (n := 1)).differentiable one_ne_zero
       rw [fderiv_comp _ ofRealCLM.differentiableAt ((dn.comp R.differentiable) _),
         fderiv_comp _ (dn _) R.differentiableAt,ContinuousLinearMap.fderiv,
         ContinuousLinearMap.fderiv,fderiv_norm_sq_apply]
-    have p1 : T p = 1 := by simp [T,p,w,inner_add_left,EuclideanSpace.inner_single_left]
-    have w1 : T w = 1 := by simp [T,p,w,inner_add_left,EuclideanSpace.inner_single_left]
+    have p1 : T p = 1 := by simp [T,p,w,inner_add_left,EuclideanSpace.inner_single_left,EuclideanSpace.norm_single]
+    have w1 : T w = 1 := by simp [T,p,w,inner_add_left,EuclideanSpace.inner_single_left,EuclideanSpace.norm_single]
     unfold p111_l11 at q
     rw [d] at q
     norm_num [R,p1,w1,real_inner_eq_re_inner (𝕜 := ℂ)] at q

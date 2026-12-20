@@ -7,12 +7,12 @@ import Mathlib.Analysis.Real.Pi.Bounds
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter03
 open Complex Set Filter Metric MeasureTheory Chapter02
-open Real (π)
+open scoped Real
 open scoped Topology ComplexConjugate Interval ENNReal
 variable {U : Set ℂ} {p z w : ℂ} {r R : ℝ} {f : ℂ → ℂ}
 
 def τ : ℂ := 2*π*I
-lemma tau_ne : τ ≠ 0 := mul_ne_zero (by positivity) I_ne_zero
+lemma tau_ne : τ ≠ 0 := mul_ne_zero (mul_ne_zero two_ne_zero (ofReal_ne_zero.mpr Real.pi_ne_zero)) I_ne_zero
 
 def transform (p : ℂ) (r : ℝ) (f : ℂ → ℂ) (z : ℂ) :=
   τ⁻¹ * (∮ w in C(p,r), f w / (w-z))
@@ -52,7 +52,7 @@ theorem exercise_3_2_23 (a b : ℂ) (hz : z ∈ ball 0 1) :
       apply circleIntegral.integral_congr zero_le_one
       intro w hw
       simp [F,show ‖w‖ = 1 by simpa [mem_sphere] using hw]
-    _ = _ := (theorem_3_2_15 (f := fun _ => a) differentiableOn_const hz).symm
+    _ = _ := (theorem_3_2_15 (f := fun _ => a) (differentiableOn_const a) hz).symm
 abbrev PrescribeCentreAndIntegral := @exercise_3_2_23
 
 theorem p070_l03 (hr : 0 < r) :
@@ -62,9 +62,10 @@ theorem p070_l03 (hr : 0 < r) :
   apply intervalIntegral.integral_congr
   intro t _
   have h : circleMap 0 r t ≠ 0 := circleMap_ne_center hr.ne'
+  dsimp only
   rw [deriv_circleMap,smul_eq_mul,circleMap_sub_center]
   unfold τ
-  have a : (π:ℂ) ≠ 0 := by positivity
+  have a : (π:ℂ) ≠ 0 := ofReal_ne_zero.mpr Real.pi_ne_zero
   field_simp [I_ne_zero]
 abbrev CentralKernelCancellation := @p070_l03
 
@@ -76,13 +77,14 @@ abbrev CircularMean := @exercise_3_2_24
 theorem exercise_3_2_25 (hr : 0 < r) (d : DifferentiableOn ℂ f (closedBall p r)) :
     f p = ((π:ℂ)*r^2)⁻¹ * ∫ ρ in (0:ℝ)..r, ∫ θ in (0:ℝ)..2*π,
       (ρ : ℂ) * f (circleMap p ρ θ) := by
-  have a : (π:ℂ) ≠ 0 := by positivity
+  have a : (π:ℂ) ≠ 0 := ofReal_ne_zero.mpr Real.pi_ne_zero
   have b : (r:ℂ) ≠ 0 := by exact_mod_cast hr.ne'
   have e : (∫ ρ in (0:ℝ)..r, ∫ θ in (0:ℝ)..2*π, (ρ:ℂ)*f (circleMap p ρ θ)) =
       ∫ ρ in (0:ℝ)..r, (ρ:ℂ)*(2*π*f p) := by
     apply intervalIntegral.integral_congr_Ioo_of_le hr.le
     intro ρ hρ
     have eq := exercise_3_2_24 hρ.1 (d.mono (closedBall_subset_closedBall hρ.2.le))
+    dsimp only
     rw [intervalIntegral.integral_const_mul, (inv_mul_eq_iff_eq_mul₀
       (mul_ne_zero two_ne_zero a)).mp eq.symm]
   rw [e,intervalIntegral.integral_mul_const,intervalIntegral.integral_ofReal,integral_id]
@@ -142,7 +144,7 @@ theorem exercise_3_2_26_b : circleIntegral quotient 0 2 = τ * (1-2/pole) :=
 abbrev BothPolesInside := exercise_3_2_26_b
 
 theorem exercise_3_2_26_c : -circleIntegral quotient (I+1) 5 = -τ * (1-2/pole) := by
-  have h : ‖I+1‖ ≤ 2 := by simpa using norm_add_le I (1:ℂ)
+  have h : ‖I+1‖ ≤ 2 := by simpa [one_add_one_eq_two] using norm_add_le I (1:ℂ)
   rw [both (by rw [mem_ball,dist_zero_left]; linarith)
     (by rw [mem_ball,dist_eq_norm]; linarith [norm_sub_le pole (I+1),poleRange.2])]
   ring
@@ -161,7 +163,7 @@ theorem theorem_3_3_1 (d : DifferentiableOn ℂ f (ball p R)) :
   intro r hr h n
   have e := (d.mono (closedBall_subset_ball h)).circleIntegral_one_div_sub_center_pow_smul hr n
   have v : (∮ w in C(p,r), f w / (w-p)^(n+1)) = τ / n.factorial * iteratedDeriv n f p := by
-    simpa only [τ,smul_eq_mul,one_div,div_eq_inv_mul] using e
+    simpa only [τ,smul_eq_mul,one_div,div_eq_inv_mul,mul_one] using e
   rw [v,taylor]; field_simp [tau_ne]
 
 abbrev FullDiscTaylor := @theorem_3_3_1
@@ -173,7 +175,7 @@ theorem p071_l40 (hz : z ∈ ball p r) (hw : w ∈ sphere p r) :
   have e := lt_of_le_of_lt (norm_nonneg _) hz
   have h : w-p ≠ 0 := norm_pos_iff.mp (hw.symm ▸ e)
   have l : w-z ≠ 0 := sub_ne_zero.mpr (by rintro rfl; linarith)
-  convert hasSum_geometric_of_norm_lt_one
+  convert! hasSum_geometric_of_norm_lt_one
     (show ‖(z-p)/(w-p)‖ < 1 by rw [norm_div,hw,div_lt_one e]; exact hz) using 1
   rw [show 1 - (z-p)/(w-p) = (w-z)/(w-p) by field_simp; ring,inv_div]
 abbrev ExpandCauchyKernel := @p071_l40
@@ -184,7 +186,8 @@ theorem p072_l86 {S : ℝ≥0∞} (d : DifferentiableOn ℂ f (Disk p S)) :
   intro z hz
   rw [disk_eq] at d hz
   refine ⟨f z,?_⟩
-  simpa [Term,p041_l06,taylor,smul_eq_mul,div_eq_mul_inv,mul_comm,mul_left_comm,mul_assoc]
+  unfold OrderedSum p041_l11 Term p041_l06
+  simpa [taylor,smul_eq_mul,div_eq_mul_inv,mul_comm,mul_left_comm,mul_assoc]
     using (Complex.hasSum_taylorSeries_on_eball d hz).tendsto_sum_nat
 abbrev InscribedRadius := @p072_l86
 

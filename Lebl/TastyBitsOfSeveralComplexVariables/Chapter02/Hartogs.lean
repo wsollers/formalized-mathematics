@@ -25,7 +25,7 @@ lemma average_diff (o : IsOpen D) (hf : DifferentiableOn ℂ f D)
   have ea (y : Space n) (t : ℂ) : A (line (b y) v t) = y + d t := by
     ext i; simp [A,line,b,v,Pi.single_apply]
   have du : DifferentiableOn ℂ (f ∘ A) U :=
-    fun _ h => (show DifferentiableAt ℂ (f ∘ A) _ from interior_subset h).differentiableWithinAt
+    fun _ h => (show DifferentiableAt ℂ (f ∘ A) _ from interior_subset (s := {z | DifferentiableAt ℂ (f ∘ A) z}) h).differentiableWithinAt
   have e : average f d = p041_l22 (f ∘ A) v 1 ∘ b := by
     funext y; simp [average,p041_l22,comp_def,ea]
   rw [e]
@@ -33,17 +33,18 @@ lemma average_diff (o : IsOpen D) (hf : DifferentiableOn ℂ f D)
   apply p041_l34 isOpen_interior (of_joint isOpen_interior du) one_pos
   intro t ht
   have h0 : line (b x) v t 0 = t := by simp [line,b,v]
+  have d0 : Differentiable ℂ (fun z : Space (n+1) => z 0) := by fun_prop
+  have dt : Differentiable ℂ (fun z : Space (n+1) => fun i : Fin n => z i.succ) := by fun_prop
   have dA : DifferentiableAt ℂ A (line (b x) v t) :=
-    DifferentiableAt.add (by fun_prop) ((show DifferentiableAt ℂ d
-      (line (b x) v t 0) by rw [h0]; exact (hd t ht).self_of_nhds).comp _ (by fun_prop))
+    (dt _).add ((show DifferentiableAt ℂ d
+      (line (b x) v t 0) by rw [h0]; exact (hd t ht).self_of_nhds).comp (line (b x) v t) (d0 _))
   apply mem_interior_iff_mem_nhds.mpr
   filter_upwards [dA.continuousAt.preimage_mem_nhds (o.mem_nhds
       (show A (line (b x) v t) ∈ D by rw [ea]; exact hm t ht)),
     (show ∀ᶠ z in 𝓝 (line (b x) v t), DifferentiableAt ℂ d (z 0) from
-      (continuous_apply 0).continuousAt.preimage_mem_nhds
-        (by rw [h0]; exact hd t ht))] with z hz dz
+      (d0 (line (b x) v t)).continuousAt.eventually (show ∀ᶠ s in 𝓝 (line (b x) v t 0), DifferentiableAt ℂ d s by rw [h0]; exact hd t ht))] with z hz dz
   exact (hf.differentiableAt (o.mem_nhds hz)).comp z
-    (DifferentiableAt.add (by fun_prop) (dz.comp _ (by fun_prop)))
+    ((dt z).add (dz.comp z (d0 z)))
 
 lemma average_eq (o : IsOpen D) (hf : DifferentiableOn ℂ f D)
     {d : ℂ → Space n} (hd : ∀ t ∈ closedBall (0 : ℂ) 1, DifferentiableAt ℂ d t)
@@ -51,7 +52,7 @@ lemma average_eq (o : IsOpen D) (hf : DifferentiableOn ℂ f D)
     average f d x = f x := by
   have H (t) (ht : t ∈ closedBall (0 : ℂ) 1) :
       DifferentiableAt ℂ (fun s => f (x + d s)) t :=
-    (hf.differentiableAt (o.mem_nhds (hm t ht))).comp t (differentiableAt_const.add (hd t ht))
+    (hf.differentiableAt (o.mem_nhds (hm t ht))).comp t ((differentiableAt_const _).add (hd t ht))
   unfold average
   rw [circleAverage_of_differentiable_on_off_countable (countable_empty)
     (by rw [abs_one]; exact fun t ht => (H t ht).continuousAt.continuousWithinAt)
@@ -115,15 +116,14 @@ private lemma find_contour (ha : a < 1) (hx : x ∈ UnitPolydisc n) : ∃ d, fit
   · ext i; by_cases hi : i ∈ I <;> simp [g,hi,p039_l44]
   · intro i hi t; simp [g,hi]
   · intro t ht
-    filter_upwards [((show Continuous (fun s : ℂ => ‖(r : ℂ)*s‖) by fun_prop).continuousAt
-      .eventually (gt_mem_nhds (small t ht)))] with s hs
-    apply DifferentiableAt.sub _ differentiableAt_const
+    filter_upwards [((show Continuous (fun s : ℂ => ‖(r : ℂ)*s‖) by fun_prop).continuousAt.eventually (gt_mem_nhds (small t ht)))] with s hs
+    apply DifferentiableAt.sub _ (differentiableAt_const _)
     apply differentiableAt_pi.mpr
     intro i
     by_cases hi : i ∈ I
     · simp only [g,if_pos hi,p039_l44]
       exact DifferentiableAt.div (by fun_prop) (by fun_prop) (dn (le_of_lt hs) i)
-    · simp [g,hi]; fun_prop
+    · simp [g,hi] <;> fun_prop
   · intro t ht; rw [add_sub_cancel]
     apply p013_l32.mpr
     intro i; by_cases hi : i ∈ I
@@ -161,9 +161,9 @@ theorem theorem_2_1_4 (ha : a ∈ Ioo 0 1) (hb : b ∈ Ioo 0 1)
       intro p hp q hq u v hu hv huv
       have eq : y (u • p + v • q) = u • y p + v • y q := by
         funext i; by_cases hi : i ∈ I
-        · simp [y,hi,← add_smul,huv]
-        · simp [y,hi,add_mul,smul_mul_assoc]
-      exact eq.symm ▸ convex_ball _ _ hp hq hu hv huv
+        · simp only [y,hi,if_pos,Pi.add_apply,Pi.smul_apply,← add_smul,huv,one_smul]
+        · simp [y,hi,add_mul,mul_assoc]
+      change y _ ∈ UnitPolydisc n; rw [eq]; exact convex_ball _ _ hp hq hu hv huv
     have e1 : y 1 = x := by ext i; simp [y]
     have e0 : (0 : ℂ) ∈ T := by
       apply p013_l32.mpr; intro i; by_cases hi : i ∈ I <;>
@@ -191,7 +191,7 @@ theorem theorem_2_1_4 (ha : a ∈ Ioo 0 1) (hb : b ∈ Ioo 0 1)
     have eq := ((result hc).1.analyticOnNhd ot).eqOn_of_preconnected_of_eventuallyEq
       ((result he).1.analyticOnNhd ot) ct.isPreconnected e0
       ((result hc).2.trans (result he).2.symm)
-    simpa [e1] using eq (x := 1) (show (1 : ℂ) ∈ T by change y 1 ∈ _; rwa [e1])
+    simpa [e1] using eq (x := 1) (show (1 : ℂ) ∈ T by change y 1 ∈ UnitPolydisc n; rwa [e1])
   refine ⟨fun _ hx => hx.1,F,?_,?_⟩
   · intro x hx
     let c := d x hx
@@ -219,10 +219,10 @@ theorem theorem_2_1_4 (ha : a ∈ Ioo 0 1) (hb : b ∈ Ioo 0 1)
     simp only [F,dif_pos hx.1]
     rcases hx.2 with r | r
     · have h0 : fits I a x (fun _ => 0) := by
-        refine ⟨rfl,fun _ _ _ => rfl,fun t _ => .of_forall fun _ => differentiableAt_const,
+        refine ⟨rfl,fun _ _ _ => rfl,fun t _ => .of_forall fun _ => differentiableAt_const _,
           fun _ _ => by simpa using hx.1,fun _ _ => by simpa using r⟩
       exact (unique x hx.1 _ _ (hd x hx.1) h0).trans
-        (average_eq o hf (fun _ _ => differentiableAt_const) rfl (fun _ _ => by simpa using hx))
+        (average_eq o hf (fun _ _ => differentiableAt_const _) rfl (fun _ _ => by simpa using hx))
     · have hc := hd x hx.1
       apply average_eq o hf (fun t ht => (hc.2.2.1 t ht).self_of_nhds) hc.1
       exact fun t ht => ⟨hc.2.2.2.1 t ht,Or.inr fun i hi => by

@@ -90,7 +90,7 @@ theorem remark_7_3_8 {a b : ℝ} (p : a < b) :
       apply (k _ _).mpr
       intro x
       have z : Tendsto (fun j => (g j).val) atTop cofinite := by
-        simpa [Nat.cofinite_eq_atTop] using
+        simpa [Nat.cofinite_eq_atTop,Function.comp_def] using!
           (Subtype.val_injective.comp g.injective).tendsto_cofinite
       refine tendsto_const_nhds.congr' ?_
       filter_upwards [z.eventually (show ∀ᶠ y in cofinite, y ≠ x from
@@ -102,7 +102,7 @@ theorem remark_7_3_8 {a b : ℝ} (p : a < b) :
     intro x _
     have ne : spike x ≠ 0 := fun e => by simpa [spike] using congrFun e x
     obtain ⟨n,l⟩ := exists_nat_one_div_lt
-      (lt_of_le_of_ne (h.nonneg (spike x) 0) (mt (h.zero _ _).mp ne).symm)
+      (lt_of_le_of_ne (h.nonneg (spike x) 0) (Ne.symm (mt (h.zero _ _).mp ne)))
     exact mem_iUnion.mpr ⟨n,l.le⟩
   have c : Countable A :=
     countable_univ_iff.mp ((countable_iUnion (fun n => (small n).countable)).mono cover)
@@ -149,7 +149,7 @@ abbrev exercise_7_3_4 := @proposition_7_3_5
 abbrev ProveErrorCriterion := @exercise_7_3_4 -- 277:41-42 The null majorant test.
 
 theorem exercise_7_3_5 (h : SeqLim u p) {f : ℕ → ℕ} (i : Function.Injective f) :
-    SeqLim (u ∘ f) p := h.comp (by simpa [Nat.cofinite_eq_atTop] using i.tendsto_cofinite)
+    SeqLim (u ∘ f) p := h.comp (by simpa [Nat.cofinite_eq_atTop,Function.comp_def] using! i.tendsto_cofinite)
 abbrev InjectiveReindexing := @exercise_7_3_5 -- 277:43-46 Injective indices suffice even without monotonicity.
 
 theorem exercise_7_3_6 (d : DiscreteDistances X) (h : SeqLim u p) :

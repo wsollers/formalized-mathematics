@@ -10,7 +10,7 @@ def thin (n : ℕ) (x : ℝ) := x/(1+(idx n*x)^2)
 def thinD (n : ℕ) (x : ℝ) := (1-(idx n*x)^2)/(1+(idx n*x)^2)^2
 
 theorem p245_l32 (n : ℕ) (x : ℝ) : HasDerivAt (thin n) (thinD n x) x := by
-  convert (hasDerivAt_id' x).div
+  convert! (hasDerivAt_id' x).div
     ((((hasDerivAt_id' x).const_mul (idx n)).fun_pow 2).const_add 1) (by positivity) using 1
   unfold thinD
   ring
@@ -44,6 +44,7 @@ theorem exercise_6_2_21_c : PW thinD pin univ ∧ ¬ ContinuousAt pin 0 := by
   simp only [zero_pow (by decide : 2 ≠ 0),zero_mul,zero_div] at u
   refine u.congr' (Eventually.of_forall fun n => ?_)
   have p := idxPos n
+  simp only [Pi.div_apply,Pi.mul_apply,Pi.pow_apply,Pi.sub_apply,Pi.add_apply]
   unfold thinD reciprocal
   field_simp
   <;> ring
@@ -70,7 +71,7 @@ theorem exercise_6_2_21_d (e : ℕ ≃ ℚ) : UC (spread e) (fun _ => 0) univ :=
     _ ≤ reciprocal n := by
       rw [← Finset.sum_mul]
       have h : HasSum dyad 1 := hasSum_geometric_two' 1
-      simpa using mul_le_mul_of_nonneg_right (h.sum_le (Finset.range (n+1))
+      simpa [h.tsum_eq] using mul_le_mul_of_nonneg_right (h.summable.sum_le_tsum (Finset.range (n+1))
         (fun k _ => (dyadPos k).le)) (recPos n).le
 abbrev DistributedThinLimit := exercise_6_2_21_d
 
@@ -115,7 +116,7 @@ theorem exercise_6_2_21_e (e : ℕ ≃ ℚ) :
         (Eventually.of_forall fun n k => ?_)
       · refine ((exercise_6_2_21_c.1 (x-e k) trivial).const_mul (dyad k)).congr' ?_
         filter_upwards [eventually_ge_atTop k] with n hn
-        simp [u,Nat.lt_succ_of_le hn]
+        simp [u,Nat.lt_succ_of_le hn,not_lt.mpr hn]
       · rw [Real.norm_eq_abs]
         unfold u
         split

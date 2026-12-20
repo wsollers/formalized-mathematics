@@ -46,8 +46,8 @@ lemma affine (p : a ≤ b) (m n : ℝ) :
     Has (fun t => m*t+n) a b (m*(b^2-a^2)/2+n*(b-a)) := by
   refine calcArea (fun t => m*t^2/2+n*t) p (by fun_prop) ?_ (by ring)
   intro t _
-  convert ((((hasDerivAt_id' t).pow 2).const_mul m).div_const 2).add
-    ((hasDerivAt_id' t).const_mul n) using 1 <;> norm_num <;> ring
+  convert! ((((hasDerivAt_id' t).pow 2).const_mul m).div_const 2).add
+    ((hasDerivAt_id' t).const_mul n) using 1 <;> norm_num [Pi.add_def,Pi.div_def,Pi.mul_def,Pi.pow_def,Pi.neg_def] <;> ring
 
 lemma constant (k : a ≤ b) (z : ℝ) : Has (fun _ => z) a b (z*(b-a)) :=
   Lebl.BasicAnalysis1.Chapter05.example_5_1_11 k z
@@ -56,8 +56,8 @@ lemma power (p : a ≤ b) (m : ℝ) (n : ℕ) :
     Has (fun t => m*t^n) a b (m*(b^(n+1)-a^(n+1))/(n+1)) := by
   refine calcArea (fun t => m*t^(n+1)/(n+1)) p (by fun_prop) ?_ (by ring)
   intro t _
-  convert (((hasDerivAt_id' t).pow (n+1)).const_mul m).div_const ((n:ℝ)+1) using 1
-  push_cast; simp; field_simp
+  convert! (((hasDerivAt_id' t).pow (n+1)).const_mul m).div_const ((n:ℝ)+1) using 1
+  all_goals norm_num [Pi.add_def,Pi.div_def,Pi.mul_def,Pi.pow_def] <;> field_simp
 
 theorem example_7_2_1 :
     twice 1 2 (fun _ => 0) (fun _ => 1) (fun y x => x+y) 2 ∧
@@ -82,19 +82,19 @@ theorem exercise_7_2_1_a : twice 0 2 (fun _ => -1) (fun _ => 1) (fun y x => x+3*
   refine rows (fun y => 6*y) ?_ ?_
   · intro y _
     convert affine (show (-1:ℝ) ≤ 1 by norm_num) 1 (3*y) using 1 <;> simp <;> ring
-  convert affine (show (0:ℝ) ≤ 2 by norm_num) 6 0 using 1 <;> norm_num
+  convert affine (show (0:ℝ) ≤ 2 by norm_num) 6 0 using 1 <;> norm_num [Pi.add_def,Pi.div_def,Pi.mul_def,Pi.pow_def,Pi.neg_def]
 
 theorem exercise_7_2_1_b : twice 1 2 (fun _ => 0) (fun _ => 1) (fun x y => x^3+y^4) (79/20) := by
   refine rows (fun x => x^3+1/5) ?_ ?_
   · intro x _
     refine calcArea (fun y => x^3*y+y^5/5) zero_le_one (by fun_prop) ?_ (by ring)
     intro y _
-    convert ((hasDerivAt_id' y).const_mul (x^3)).add (((hasDerivAt_id' y).pow 5).div_const 5)
-      using 1 <;> norm_num <;> ring
+    convert! ((hasDerivAt_id' y).const_mul (x^3)).add (((hasDerivAt_id' y).pow 5).div_const 5)
+      using 1 <;> norm_num [Pi.add_def,Pi.div_def,Pi.mul_def,Pi.pow_def,Pi.neg_def] <;> ring
   refine calcArea (fun x => x^4/4+x/5) (by norm_num) (by fun_prop) ?_ (by norm_num)
   intro x _
-  convert (((hasDerivAt_id' x).pow 4).div_const 4).add ((hasDerivAt_id' x).div_const 5)
-    using 1 <;> norm_num <;> ring
+  convert! (((hasDerivAt_id' x).pow 4).div_const 4).add ((hasDerivAt_id' x).div_const 5)
+    using 1 <;> norm_num [Pi.add_def,Pi.div_def,Pi.mul_def,Pi.pow_def,Pi.neg_def] <;> ring
 
 theorem exercise_7_2_1_c :
     (∀ x ∈ Icc (π/2) (2*π), RI (fun y => sin (x*y)) 1 2) ∧
@@ -102,8 +102,8 @@ theorem exercise_7_2_1_c :
   have l : Has (fun x => cos x-cos (2*x)) (π/2) (2*π) (-1) := by
     refine calcArea (fun x => sin x-sin (2*x)/2) (by linarith [pi_pos]) (by fun_prop) ?_ ?_
     · intro x _
-      convert (hasDerivAt_sin x).sub (((hasDerivAt_id' x).const_mul 2).sin.div_const 2)
-        using 1 <;> norm_num <;> ring
+      convert! (hasDerivAt_sin x).sub (((hasDerivAt_id' x).const_mul 2).sin.div_const 2)
+        using 1 <;> norm_num [Pi.add_def,Pi.div_def,Pi.mul_def,Pi.pow_def,Pi.neg_def] <;> ring
     rw [sin_two_pi,sin_pi_div_two,show 2*(π/2) = π by ring,sin_pi,sin_two_mul,sin_two_pi]
     ring
   refine ⟨fun x _ => lemma_5_2_7 (by norm_num) (by fun_prop),?_⟩
@@ -115,9 +115,9 @@ theorem exercise_7_2_1_c :
     refine calcArea (fun y => -cos (x*y)/x) (by norm_num) (by fun_prop) ?_
       (by rw [mul_one,mul_comm x 2]; ring)
     intro y _
-    convert (((hasDerivAt_id' y).const_mul x).cos.neg.div_const x) using 1
-    field_simp; ring
-  rw [v.2,mul_div_cancel₀ _ p]
+    convert! (((hasDerivAt_id' y).const_mul x).cos.neg.div_const x) using 1
+    all_goals simp [Pi.neg_def,Pi.div_def,Pi.mul_def] <;> field_simp <;> ring
+  dsimp only; erw [v.2,mul_div_cancel₀ _ p]
 
 theorem exercise_7_2_1_d :
     (∀ y ∈ Icc 0 (log 2), RI (fun x => x*exp (x^2*y)) 0 1) ∧
@@ -136,9 +136,9 @@ theorem exercise_7_2_1_d :
   have v : Has (fun x => x*exp (x^2*y)) 0 1 ((exp y-1)/2/y) := by
     refine calcArea (fun x => exp (x^2*y)/2/y) zero_le_one (by fun_prop) ?_ (by simp; ring)
     intro x _
-    convert (((((hasDerivAt_id' x).pow 2).mul_const y).exp.div_const 2).div_const y)
-      using 1 <;> norm_num <;> field_simp <;> ring
-  rw [v.2,mul_div_cancel₀ _ p]
+    convert! (((((hasDerivAt_id' x).pow 2).mul_const y).exp.div_const 2).div_const y)
+      using 1 <;> norm_num [Pi.add_def,Pi.div_def,Pi.mul_def,Pi.pow_def,Pi.neg_def] <;> field_simp <;> ring
+  dsimp only; erw [v.2,mul_div_cancel₀ _ p]
 
 theorem exercise_7_2_5_a :
     double 0 1 (fun _ => 1) (fun _ => 2) (fun x y => x*y+1) (7/4) := by

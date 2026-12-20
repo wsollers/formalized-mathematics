@@ -3,7 +3,7 @@ import Lebl.GuideToCultivatingComplexAnalysis.Chapter05.Semicircle
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter05
 open Set Metric Filter Complex Chapter02 Chapter03 Chapter04
-open Real (π)
+open scoped Real
 open scoped Topology Interval
 variable {r : ℝ} {S : Finset ℂ} {f : ℂ → ℂ}
 
@@ -92,8 +92,7 @@ lemma upperLimit (t : ∀ z ∈ S, z.im ≠ 0) (d : Holomorphic f (univ \ ↑S))
     intro x hx
     rw [norm_mul,deriv_circleMap,norm_mul,norm_I,mul_one,norm_circleMap_zero,abs_of_pos p]
     exact mul_le_mul_of_nonneg_right (h _ (by rw [norm_circleMap_zero,abs_of_pos p])
-      (by rw [circleMap_zero_im]; exact mul_nonneg p.le
-        (Real.sin_nonneg_of_mem_Icc (Ioc_subset_Icc_self hx)))) p.le
+      (by rw [circleMap_zero_im]; exact mul_nonneg p.le (Real.sin_nonneg_of_mem_Icc (Ioc_subset_Icc_self hx)))) p.le
   have B : ∀ᶠ R : ℝ in atTop, ∀ z ∈ S, ‖z‖ < R :=
     (eventually_all_finset _).mpr fun z _ => eventually_gt_atTop _
   have U := tendsto_const_nhds (f := (atTop : Filter ℝ))
@@ -112,7 +111,7 @@ lemma realDiameter (r : ℝ) (f : ℂ → ℂ) : side (-r) r f = ∫ x in -r..r,
   rw [← q,← intervalIntegral.integral_smul]
   apply intervalIntegral.integral_congr
   intro x _
-  rw [(edgeD _ _ _).deriv,real_smul,
+  dsimp only; rw [(edgeD _ _ _).deriv,real_smul,
     show Edge (-r) r x = ((2*r*x + -r : ℝ):ℂ) by unfold Edge definition_3_1_12; push_cast; ring]
   push_cast
   ring
@@ -141,9 +140,8 @@ theorem exercise_5_3_5_a :
   have A : AnalyticAt ℂ G I := ((analyticAt_id.add analyticAt_const).pow 2).inv n
   have E : clearPower F I (1+1) =ᶠ[𝓝[≠] I] G := by
     filter_upwards [self_mem_nhdsWithin] with z hz
-    rw [clearPower,F,fac,mul_pow,one_div,mul_inv_rev,mul_left_comm,
+    unfold clearPower F; rw [fac,mul_pow,one_div,mul_inv_rev,mul_left_comm,
       mul_inv_cancel₀ (pow_ne_zero 2 (sub_ne_zero.mpr (show z ≠ I from hz))),mul_one]
-    rfl
   have R : Res F I = -I/4 := by
     have J : deriv G I = -((2:ℂ)*(I+I))/((I+I)^2)^2 := by
       simpa [G] using ((((hasDerivAt_id' I).add_const I).pow 2).inv n).deriv
@@ -155,17 +153,16 @@ theorem exercise_5_3_5_a :
     intro z hz _
     have v := norm_sub_norm_le (z^2) (-1)
     rw [norm_pow,hz,norm_neg,norm_one,sub_neg_eq_add] at v
-    rw [F,norm_div,norm_one,norm_pow]
+    unfold F; rw [norm_div,norm_one,norm_pow]
     exact div_le_div_of_nonneg_left zero_le_one (by positivity)
       (pow_le_pow_left₀ (by linarith : 0 ≤ R) (by nlinarith : R ≤ ‖z^2+1‖) 2)
   have L := upperLimit t D 1 H
   have i : I ≠ -I := by intro j; have := congrArg im j; norm_num at this
   have M : τ * (∑ z ∈ S, if 0 < z.im then Res F z else 0) = ((π/2:ℝ):ℂ) := by
-    simp [S,i,R,τ]
+    norm_num [S,i,R,τ]
     <;> linear_combination -((π:ℂ)/2)*I_sq
   rw [M] at L
-  apply evenTails (continuous_const.div ((continuous_id'.pow 2).add continuous_const |>.pow 2)
-    (fun x => by positivity)) (by intro x; simp)
+  apply evenTails (f := fun x => 1/(x^2+1)^2) (by fun_prop (disch := intro x; positivity)) (by intro x; simp)
   apply (continuous_re.continuousAt.tendsto.comp L).congr'
   filter_upwards with r
   have e (x : ℝ) : F x = ((1/(x^2+1)^2:ℝ):ℂ) := by simp [F]
@@ -179,9 +176,7 @@ private lemma upperQuartic (a : ℂ) (h : a^4 = -1) :
   have u : a ≠ 0 := by rintro rfl; norm_num at h
   have v : deriv g a = 4*a^3 := by simpa [g] using ((hasDerivAt_pow 4 a).add_const 1).deriv
   have j : AnalyticAt ℂ g a := (analyticAt_id.pow 4).add analyticAt_const
-  have b : SimpleZero g a := ⟨one_pos,j,by simpa using
-    j.analyticOrderAt_eq_one_of_zero_deriv_ne_zero (by simp [g,h])
-      (by rw [v]; exact mul_ne_zero (by norm_num) (pow_ne_zero _ u))⟩
+  have b : SimpleZero g a := ⟨one_pos,j,by simpa using j.analyticOrderAt_eq_one_of_zero_deriv_ne_zero (by simp [g,h]) (by rw [v]; exact mul_ne_zero (by norm_num) (pow_ne_zero _ u))⟩
   exact (proposition_5_3_5 (f := fun z => exp (I*(3*z)))
     (analyticAt_const.mul (analyticAt_const.mul analyticAt_id)).cexp b).trans (by rw [v])
 
@@ -251,14 +246,15 @@ theorem exercise_5_3_5_b :
     rw [continuous_iff_continuousAt]
     intro x
     exact (D x ⟨trivial,fun l => T x l (ofReal_im _)⟩).continuousAt.comp continuous_ofReal.continuousAt
-  apply evenTails (continuous_const.mul continuous_id' |>.cos |>.div
-    ((continuous_id'.pow 4).add continuous_const) (fun x => by positivity))
-    (by intro x; simp [mul_neg,show (4:ℕ) = 2*2 by decide,pow_mul])
+  apply evenTails (f := fun x => Real.cos (3*x)/(x^4+1)) (by fun_prop (disch := intro x; positivity))
+    (by intro x; norm_num [mul_neg,neg_pow x])
   apply (continuous_re.continuousAt.tendsto.comp L).congr'
   filter_upwards with r
-  rw [Function.comp_apply,realDiameter,← intervalIntegral.intervalIntegral_re (K.intervalIntegrable _ _)]
+  rw [Function.comp_apply,realDiameter]
+  refine (intervalIntegral.intervalIntegral_re (K.intervalIntegrable (-r) r)).symm.trans ?_
   apply intervalIntegral.integral_congr
   intro x _
+  change (F x).re = Real.cos (3*x) / (x^4+1)
   rw [p135_l54]
   simp only [F,← ofReal_pow,← ofReal_one,← ofReal_add,div_ofReal_re]
 abbrev QuarticCosineIntegral := exercise_5_3_5_b

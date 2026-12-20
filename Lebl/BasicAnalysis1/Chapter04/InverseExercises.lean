@@ -24,7 +24,8 @@ theorem exercise_4_4_6 :
     (by simpa using ((example_4_1_2 0).2.const_mul 2).hasDerivWithinAt (s := univ))
     (by norm_num)
   have z : HasDerivAt folded 1 0 := by
-    simpa [folded,mul_comm] using (hasDerivAt_id' (0:ℝ)).add (hasDerivWithinAt_univ.mp flat)
+    unfold folded
+    simpa [Pi.add_def,mul_comm] using! (hasDerivAt_id' (0:ℝ)).add (hasDerivWithinAt_univ.mp flat)
   have d : Differentiable ℝ folded := by
     intro x
     by_cases e : x = 0

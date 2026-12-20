@@ -188,7 +188,7 @@ abbrev CloseInsidePositiveRay := @example_A_2_20 -- 243:31-34
 theorem p243_l33 :
     IsClosed (Subtype.val ⁻¹' Ioc 0 1 : Set (Ioi (0 : ℝ))) ∧
     ∀ E : Set (Ioi (0 : ℝ)), IsClosed E → Subtype.val ⁻¹' Ioo 0 1 ⊆ E →
-      (⟨1, zero_lt_one⟩ : Ioi (0 : ℝ)) ∈ E := by
+      (⟨1, mem_Ioi.mpr (zero_lt_one (α := ℝ))⟩ : Ioi (0 : ℝ)) ∈ E := by
   constructor
   · rw [← example_7_2_21]
     exact isClosed_closure

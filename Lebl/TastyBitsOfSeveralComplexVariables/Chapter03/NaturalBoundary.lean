@@ -15,7 +15,7 @@ private lemma weight (u : ℕ → ℂ → ℂ) (d : ∀ j, ContDiff ℝ ∞ (u j
     ∃ c : ℕ → ℝ, (∀ j, 0 < c j) ∧ Summable c ∧
       ContDiff ℝ ∞ (fun z => ∑' j, c j • u j z) := by
   choose M b using fun j m : ℕ => ((k j).iteratedFDeriv (𝕜 := ℝ) m).exists_bound_of_continuous
-    ((d j).continuous_iteratedFDeriv m (by simp))
+    ((d j).continuous_iteratedFDeriv (WithTop.coe_le_coe.mpr le_top))
   let D (j) := 1 + ∑ m ∈ Finset.range (j+1), |M j m|
   let v (j : ℕ) := (1/2:ℝ)^j
   let c (j) := v j / D j
@@ -28,7 +28,7 @@ private lemma weight (u : ℕ → ℂ → ℂ) (d : ∀ j, ContDiff ℝ ∞ (u j
   intro m _
   rw [Nat.cofinite_eq_atTop]
   filter_upwards [eventually_ge_atTop m] with j hj z
-  rw [iteratedFDeriv_const_smul_apply' ((d j).contDiffAt.of_le (by simp)),norm_smul,
+  rw [iteratedFDeriv_const_smul_apply' ((d j).contDiffAt.of_le (WithTop.coe_le_coe.mpr le_top)),norm_smul,
     Real.norm_eq_abs,abs_of_pos (cp j)]
   have b' : ‖iteratedFDeriv ℝ m (u j) z‖ ≤ D j :=
     (b j m z).trans ((le_abs_self _).trans
@@ -60,7 +60,7 @@ private lemma disk_data :
       apply (contDiffAt_const (c := (0:ℂ))).congr_of_eventuallyEq
       filter_upwards [(continuous_id.dist continuous_const).continuousAt.eventually
         (lt_mem_nhds h)] with y hy
-      simp [u,(b j).zero_of_le_dist hy.le]
+      unfold u; rw [(b j).zero_of_le_dist (show (b j).rOut ≤ dist y 0 from hy.le),zero_smul]
     exact (b j).contDiff.contDiffAt.smul ((contDiffAt_const.sub contDiffAt_id).inv e)
   obtain ⟨c,p,s,h⟩ := weight u d (fun j => (b j).hasCompactSupport.smul_right)
   refine ⟨c,_,p,s,h,fun z hz => tsum_congr fun j => ?_⟩
@@ -140,7 +140,7 @@ private lemma no_disk_germ {c : ℕ → ℝ} (p : ∀ j, 0 < c j) (s : Summable 
   let w := (pole j:ℂ) + (y:ℂ)*I
   have imw : w.im = y := by simp [w]
   have wm : w ∈ D := by
-    refine ⟨lt_of_le_of_lt (dist_triangle w (pole j:ℂ) 1) ?_,by rwa [imw]⟩
+    refine ⟨lt_of_le_of_lt (dist_triangle w (pole j:ℂ) 1) ?_,by change 0 < w.im; rwa [imw]⟩
     have h₁ : dist w (pole j:ℂ) = y := by
       simp [w,dist_eq_norm_sub,norm_mul,abs_of_pos yp]
     have h₂ : dist (pole j:ℂ) 1 = 1/((j:ℝ)+1) := by
@@ -148,7 +148,7 @@ private lemma no_disk_germ {c : ℕ → ℝ} (p : ∀ j, 0 < c j) (s : Summable 
         abs_of_pos (by positivity)]
     rw [h₁,h₂]
     exact (add_lt_add yr hj).trans_eq (add_halves r)
-  have sum := (away p s (Or.inr (show 0 < w.im by rwa [imw]))).2
+  have sum := (away p s (Or.inr (show 0 < w.im by change 0 < w.im; rwa [imw]))).2
   have h (k) : (term c k w).im = c k * (y / normSq ((pole k:ℂ)-w)) := by
     simp [term,div_eq_mul_inv,inv_im,imw]
   have h' : (term c j w).im = c j / y := by
@@ -174,6 +174,7 @@ theorem exercise_3_2_12 {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ
   obtain ⟨c,h,p,s,e⟩ := disk_data
   let A := innerSL ℂ v
   let f := h ∘ A
+  letI : InnerProductSpace ℝ H := InnerProductSpace.complexToReal
   have o := (example_2_2_8 H).2.1
   have smooth : ContDiff ℝ ∞ f := e.1.comp (A.contDiff.restrict_scalars ℝ)
   have d : DifferentiableOn ℂ f (ball 0 1) := by

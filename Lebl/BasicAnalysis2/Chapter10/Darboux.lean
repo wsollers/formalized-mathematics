@@ -59,7 +59,7 @@ theorem p092_l45 (a b : X ι) (P : Grid ι) (d : Code P) :
   have step (T : Finset (↥P)) : ∃ u v : X ι,
       {x ∈ Icc a b | ∀ w ∈ T, half w (d w) x} = Icc u v := by
     induction T using Finset.induction_on with
-    | empty => exact ⟨a,b,by simp⟩
+    | empty => exact ⟨a,b,by ext; simp⟩
     | @insert w T _ ih =>
       obtain ⟨u,v,eq⟩ := ih
       have decomp : {x ∈ Icc a b | ∀ r ∈ insert w T, half r (d r) x} =
@@ -107,7 +107,7 @@ abbrev L (s : Set (X ι)) (f : X ι → ℝ) (P : Grid ι) := DarbouxSum s P f s
 abbrev U (s : Set (X ι)) (f : X ι → ℝ) (P : Grid ι) := DarbouxSum s P f sSup
 
 lemma walls (P : Grid ι) : ∀ᵐ x : X ι, ∀ w : ↥P, x w.val.1 ≠ w.val.2 :=
-  ae_all_iff.mpr fun w => Measure.ae_eval_ne (fun _ : ι => volume) w.val.1 w.val.2
+  ae_all_iff.mpr fun w => Measure.ae_eval_ne (α := fun _ : ι => ℝ) (fun _ => volume) w.val.1 w.val.2
 
 lemma offWalls (P : Grid ι) :
     ∀ᵐ x : X ι, ∀ᶠ y in 𝓝 x, code P y = code P x := by

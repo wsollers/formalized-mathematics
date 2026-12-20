@@ -13,12 +13,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check author roots and book coverage
+        run: python3 scripts/check_build.py
       - name: Free disk space for Lean and Mathlib
         run: |
           sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
           df -h .
-      - uses: leanprover/lean-action@v1
+      - name: Install pinned Lean and fetch Mathlib binaries
+        uses: leanprover/lean-action@v1
         with:
           auto-config: "false"
-          build: "true"
+          build: "false"
           use-mathlib-cache: "true"
+      - name: Build all default targets
+        run: lake build

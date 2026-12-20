@@ -40,13 +40,13 @@ private lemma finite_cover (a : EquationsAt p X) : ∃ s, Pieces p X s := by
       · by_cases r : definition_6_7_1 T p
         · obtain ⟨_,A,B,u,v,e,i,j⟩ := r
           have iv : VanishingIdeal p T < VanishingIdeal p A := by
-            refine lt_of_le_of_not_ge ((below_iff hT).mp ?_) ?_
+            refine lt_of_le_not_ge ((below_iff hT).mp ?_) ?_
             · filter_upwards [e] with _ w using fun t => Eq.mpr w (Or.inl t)
             · intro l
               apply j
               filter_upwards [e,(below_iff u).mpr l] with _ w f using fun t => f (Eq.mpr w (Or.inr t))
           have jv : VanishingIdeal p T < VanishingIdeal p B := by
-            refine lt_of_le_of_not_ge ((below_iff hT).mp ?_) ?_
+            refine lt_of_le_not_ge ((below_iff hT).mp ?_) ?_
             · filter_upwards [e] with _ w using fun t => Eq.mpr w (Or.inr t)
             · intro l
               apply i
@@ -55,13 +55,13 @@ private lemma finite_cover (a : EquationsAt p X) : ∃ s, Pieces p X s := by
           obtain ⟨t,ht,et⟩ := ih _ jv B v rfl
           refine ⟨s ∪ t,fun Y l => (Finset.mem_union.mp l).elim (hs Y) (ht Y),?_⟩
           filter_upwards [e,es,et] with z h b c
-          rw [iff_of_eq h,mem_union,b,c]
+          rw [show z ∈ T ↔ z ∈ A ∪ B from iff_of_eq h,mem_union,b,c]
           simp only [Finset.mem_union,or_and_right,exists_or]
         · exact ⟨{T},by simpa using And.intro hT (And.intro m r),
             Eventually.of_forall fun _ => by simp⟩
       · obtain ⟨V,F,o,y,d,e⟩ := hT
         obtain ⟨f,hf,ne⟩ := not_forall.mp (mt (e p y).mpr m) |>.imp
-          fun _ h => not_imp.mp h
+          fun _ h => Classical.not_imp.mp h
         refine ⟨∅,by simp,?_⟩
         filter_upwards [o.mem_nhds y,
           (d f hf).continuousOn.continuousAt (o.mem_nhds y) |>.eventually_ne ne] with z hz nz
@@ -84,7 +84,7 @@ theorem proposition_6_7_3 (a : EquationsAt p X) :
     constructor
     · rintro ⟨T,m,q⟩
       by_cases r : T = Y
-      · subst T; exact ⟨Z,Finset.mem_erase.mpr ⟨ne.symm,z⟩,i q⟩
+      · subst T; exact ⟨Z,Finset.mem_erase.mpr ⟨Ne.symm ne,z⟩,i q⟩
       exact ⟨T,Finset.mem_erase.mpr ⟨r,m⟩,q⟩
     · rintro ⟨T,m,q⟩
       exact ⟨T,Finset.mem_of_mem_erase m,q⟩
@@ -123,7 +123,7 @@ theorem p194_l18_unique (b : Pieces p X s) (a : Irredundant p s) :
   obtain ⟨h,m,r⟩ := b.1 _ i
   have f : EquationsAt p Y := by
     obtain ⟨V,F,o,t,d,u⟩ := h
-    obtain ⟨W,v,w,k⟩ := mem_nhds_iff.mp e
+    obtain ⟨W,v,w,k⟩ := _root_.mem_nhds_iff.mp e
     exact ⟨_,F,o.inter w,⟨t,k⟩,fun _ q => (d _ q).mono inter_subset_left,
       fun x q => (iff_of_eq (v q.2)).trans (u x q.1)⟩
   have t : p ∈ Y := Eq.mpr e.self_of_nhds m

@@ -20,7 +20,7 @@ abbrev AbsoluteValueLaws := proposition_1_3_1
 theorem proposition_1_3_2 (x y : ℝ) : |x + y| ≤ |x| + |y| := abs_add_le _ _
 abbrev TriangleInequality := proposition_1_3_2
 
-theorem corollary_1_3_3 (x y : ℝ) : ||x| - |y|| ≤ |x - y| ∧ |x - y| ≤ |x| + |y| :=
+theorem corollary_1_3_3 (x y : ℝ) : abs (|x| - |y|) ≤ |x - y| ∧ |x - y| ≤ |x| + |y| :=
   ⟨abs_abs_sub_abs_le_abs_sub _ _, by simpa [sub_eq_add_neg] using abs_add_le x (-y)⟩
 abbrev ReverseAndDifferenceTriangles := corollary_1_3_3
 
@@ -48,7 +48,7 @@ theorem example_1_3_5 {x : ℝ} (h : x ∈ Segment) :
   refine ⟨hu, ha, hu.trans ?_⟩
   simpa using (show |x| ^ 2 + 9 * |x| + 1 ≤ 71 by
     have := p037_l43 (y := 5) (by simpa using ha : |x| ≤ |(5 : ℝ)|)
-    norm_num at this; linarith)
+    norm_num at this; rw [sq_abs]; linarith)
 abbrev QuadraticTriangleEstimate := @example_1_3_5
 
 variable {D : Type*} {f g : D → ℝ}

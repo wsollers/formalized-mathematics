@@ -33,18 +33,19 @@ abbrev LinearDenominatorDiverges := exercise_2_5_3_a
 theorem exercise_2_5_3_b : ¬seriesConv (fun i => 1/(2*idx i-1)) := by
   have p (i : ℕ) : 0 < 2*idx i-1 := by unfold idx; linarith
   apply harmonicComparison (fun i => (one_div_pos.mpr (p i)).le) 2
-  intro i; have := p i; have := idxPos i
-  unfold reciprocal; field_simp; linarith
+  intro i
+  rw [← mul_div_assoc, mul_one]
+  exact (div_le_div_iff₀ (idxPos i) (p i)).mpr (by linarith)
 abbrev OddHarmonicDiverges := exercise_2_5_3_b
 theorem exercise_2_5_3_c : absolute (fun i => swing i/idx i^2) := by
-  simp only [absolute,abs_div,swingAbs,abs_pow,abs_of_pos (idxPos _)]
+  simp only [absolute,abs_div,swingAbs,abs_pow,abs_of_pos (idxPos _),abs_neg,abs_one,one_pow]
   exact ⟨_,p095_l109⟩
 abbrev AlternatingSquaresAbsolute := exercise_2_5_3_c
 theorem exercise_2_5_3_d : OrderedSum (fun i => 1/(idx i*(idx i+1))) 1 := by
   apply p087_l38.mpr
   have e (i : ℕ) : 1 / (idx i * (idx i+1)) = -reciprocal (i+1) - -reciprocal i := by
     unfold reciprocal idx; push_cast; field_simp; ring
-  simp only [prefixSum,e,Finset.sum_range_sub]
+  simp only [prefixSum,e,Finset.sum_range_sub (fun i => -reciprocal i)]
   have t := (example_2_1_4.comp (tendsto_add_atTop_nat 1)).neg.sub_const (-reciprocal 0)
   simpa [Function.comp_def,reciprocal,idx] using t
 abbrev TelescopingUnitSum := exercise_2_5_3_d
@@ -103,7 +104,7 @@ theorem exercise_2_5_7 (m : Antitone x) (h : seriesConv x) :
   have u : (↑(i+1-M):ℝ)*x i ≤ ∑ k ∈ Finset.Ico M (i+1), x k := by
     calc
       _ = ∑ _k ∈ Finset.Ico M (i+1), x i := by simp
-      _ ≤ _ => Finset.sum_le_sum fun k hk => m (Nat.le_of_lt_succ (Finset.mem_Ico.mp hk).2)
+      _ ≤ _ := Finset.sum_le_sum fun k hk => m (Nat.le_of_lt_succ (Finset.mem_Ico.mp hk).2)
   have v : idx i ≤ 2*↑(i+1-M) := by
     unfold idx; exact_mod_cast (show i+1 ≤ 2*(i+1-M) by omega)
   have w := (le_abs_self _).trans_lt (g M le_rfl (i+1) (by omega))
@@ -210,11 +211,13 @@ theorem exercise_2_5_11 (p : ∀ i, 0 < x i) (q : ∀ i, 0 < y i)
   constructor
   · intro t
     apply Summable.of_norm_bounded_eventually (t.mul_left (a/2)⁻¹)
+    rw [Nat.cofinite_eq_atTop]
     filter_upwards [h.eventually_const_le (show a/2 < a by linarith)] with i e
     rw [Real.norm_eq_abs,abs_of_pos (q i),le_inv_mul_iff₀ (by positivity)]
     exact (le_div_iff₀ (q i)).mp e
   · intro t
     apply Summable.of_norm_bounded_eventually (t.mul_left (a+1))
+    rw [Nat.cofinite_eq_atTop]
     filter_upwards [h.eventually_le_const (show a < a+1 by linarith)] with i e
     rw [Real.norm_eq_abs,abs_of_pos (p i)]
     exact (div_le_iff₀ (q i)).mp e

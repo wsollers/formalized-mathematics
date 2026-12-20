@@ -1,5 +1,6 @@
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.Calculus
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter02.Identity
+import Lebl.GuideToCultivatingComplexAnalysis.Chapter02.Equations
 
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter04
@@ -13,7 +14,7 @@ theorem exercise_4_4_2 (h : 0 < s) (l : s < t) (d : Holomorphic f (ball p t)) :
   have e := (p027_l15 isOpen_ball).mp d
   constructor
   · intro n
-    simpa [moment,← Nat.cast_succ] using ((theorem_3_3_1 e).2 s h l n).symm
+    unfold moment; rw [← Nat.cast_succ]; simp only [zpow_natCast]; exact ((theorem_3_3_1 e).2 s h l n).symm
   intro n
   have k : DiffContOnCl ℂ (fun w => f w * (w-p)^n) (ball p s) :=
     DifferentiableOn.diffContOnCl ((e.mono (closure_ball_subset_closedBall.trans
@@ -30,7 +31,9 @@ theorem exercise_4_4_3 (h : 0 < s) (u : ContinuousOn f (sphere p s))
       (fun _ hw => zpow_ne_zero _ (away h hw)))).circleIntegrable h.le
   unfold moment
   simp_rw [add_div,mul_div_assoc]
-  rw [circleIntegral.integral_add (D α u) (D β v),circleIntegral.integral_const_mul,
+  have E := circleIntegral.integral_add (D α u) (D β v)
+  simp only [Pi.mul_apply,Pi.div_apply,Pi.sub_apply,id_eq] at E
+  rw [E,circleIntegral.integral_const_mul,
     circleIntegral.integral_const_mul]; ring
 abbrev LinearMoments := @exercise_4_4_3
 
@@ -47,10 +50,11 @@ lemma insideSeries (h : ‖z‖ < ‖a‖) :
     rw [show 1-z/a = -(z-a)/a by field_simp; ring,inv_div]; field_simp
   rw [q] at e
   refine ⟨_,0,?_,?_,(add_zero _).symm⟩
-  · simpa [posPart,insideCoeffs,← Nat.cast_succ,pow_succ,div_pow,div_eq_mul_inv,
+  · have E (n : ℕ) : a^((n:ℤ)+1) = a^(n+1) := by rw [← Nat.cast_succ,zpow_natCast]
+    simpa [posPart,insideCoeffs,E,pow_succ,mul_pow,div_pow,div_eq_mul_inv,
       mul_inv_rev,mul_comm,mul_assoc,mul_left_comm,OrderedSum,p041_l11] using e.tendsto_sum_nat
   · have b (n : ℕ) : ¬ 0 ≤ -(n:ℤ)-1 := by omega
-    simp [negPart,insideCoeffs,b,OrderedSum,p041_l11]
+    simp only [negPart,insideCoeffs,if_neg (b _),zero_mul,OrderedSum,p041_l11]; simp
 
 lemma outsideSeries (h : ‖a‖ < ‖z‖) :
     Bilateral (outsideCoeffs a) 0 z (z-a)⁻¹ := by
@@ -58,14 +62,14 @@ lemma outsideSeries (h : ‖a‖ < ‖z‖) :
   have e := (hasSum_geometric_of_norm_lt_one (show ‖a/z‖ < 1 by
     rw [norm_div,div_lt_one (norm_pos_iff.mpr k)]; simpa)).mul_left z⁻¹
   have q : z⁻¹ * (1-a/z)⁻¹ = (z-a)⁻¹ := by
-    rw [show 1-a/z = (z-a)/z by field_simp; ring,inv_div,div_eq_mul_inv,← mul_assoc,
+    rw [show 1-a/z = (z-a)/z by field_simp,inv_div,div_eq_mul_inv,← mul_assoc,
       inv_mul_cancel₀ k,one_mul]
   rw [q] at e
   have b (n : ℕ) : -(n:ℤ)-1 < 0 := by omega
   have j (n : ℕ) : -(-(n:ℤ)-1)-1 = n := by ring
   refine ⟨0,_,?_,?_,(zero_add _).symm⟩
-  · simp [posPart,outsideCoeffs,OrderedSum,p041_l11]
-  · simpa [negPart,outsideCoeffs,b,j,pow_succ,div_pow,div_eq_mul_inv,
+  · simp [posPart,outsideCoeffs,show ∀ x : ℕ, ¬ (x:ℤ) < 0 by intro x; omega,OrderedSum,p041_l11]
+  · simpa [negPart,outsideCoeffs,b,j,pow_succ,mul_pow,div_pow,div_eq_mul_inv,
       mul_comm,mul_assoc,mul_left_comm,OrderedSum,p041_l11] using e.tendsto_sum_nat
 
 theorem p107_l40 :
@@ -83,9 +87,9 @@ theorem p107_l40 :
   · apply HasSum.tendsto_sum_nat
     convert hasSum_single (f := fun n => posPart
       (fun i => if i ≤ 0 then ((-i).toNat.factorial:ℂ)⁻¹ else 0) 0 n w) 0
-      (fun n hn => by simp [posPart,show ¬ (n:ℤ) ≤ 0 by omega]) using 1
+      (fun n hn => by simp [posPart,hn]) using 1
     simp [posPart]
-  · simpa [OrderedSum,p041_l11,negPart,l,t,Term,p041_l06,expCoeff,one_div] using k.tendsto_sum_nat
+  · simpa [OrderedSum,p041_l11,negPart,l,t,show ∀ n : ℕ, ((1:ℤ)+n).toNat = n+1 by intro n; omega,Term,p041_l06,expCoeff,one_div] using k.tendsto_sum_nat
 abbrev ExponentialAtPuncture := p107_l40
 
 theorem p107_l59 : Laurent (fun n => if n < 0 then -1 else 0) 0
@@ -96,7 +100,7 @@ theorem p107_l59 : Laurent (fun n => if n < 0 then -1 else 0) 0
   obtain ⟨a,b,e,k,j⟩ := outsideSeries (a := 1) (z := w) (by simpa using hw.1)
   refine ⟨-a,-b,?_,?_,by rw [one_div,← neg_sub w,inv_neg,j]; ring⟩
   · unfold OrderedSum p041_l11 at e
-    simpa [OrderedSum,p041_l11,posPart,outsideCoeffs] using e.neg
+    simpa [OrderedSum,p041_l11,posPart,outsideCoeffs,show ∀ x : ℕ, ¬ (x:ℤ) < 0 by intro x; omega] using e.neg
   · have l (n : ℕ) : -(n:ℤ)-1 < 0 := by omega
     unfold OrderedSum p041_l11 at k
     simpa [OrderedSum,p041_l11,negPart,outsideCoeffs,l] using k.neg
@@ -135,7 +139,7 @@ theorem exercise_4_4_5_b :
   apply twoSeries zero_le_one
   intro w hw
   have a : ‖(1:ℂ)‖ < ‖w‖ := by simpa using hw.1
-  have b : ‖w‖ < ‖(2:ℂ)‖ := by norm_num; simpa using hw.2
+  have b : ‖w‖ < ‖(2:ℂ)‖ := by norm_num; apply WithTop.coe_lt_coe.mp; simpa using hw.2
   exact twoExpansion (insideSeries b) (outsideSeries a) (ne_of_apply_ne norm a.ne')
     (ne_of_apply_ne norm b.ne)
 abbrev TwoPolesMiddle := exercise_4_4_5_b
@@ -219,21 +223,21 @@ theorem exercise_4_4_8 {U : Set ℂ} (o : PlaneDomain U) (d : Holomorphic f U)
   have l : Ann 0 r R ⊆ U := by
     intro w hw
     have b : r < ‖w‖ := by simpa using hw.1
-    have v : ‖w‖ < 1+δ := by simpa [R] using hw.2
+    have v : ‖w‖ < 1+δ := by apply WithTop.coe_lt_coe.mp; simpa [R] using hw.2
     have n := hr.trans_lt b
     let y := (‖w‖:ℂ)⁻¹*w
     have t : ‖y‖ = 1 := by simp [y,norm_mul,inv_mul_cancel₀ n.ne']
     apply u
     refine mem_iUnion₂.mpr ⟨y,by simp [mem_sphere,t],?_⟩
     have e : w-y = ((‖w‖:ℂ)-1)*y := by
-      rw [sub_mul,one_mul,show (‖w‖:ℂ)*y = w from mul_inv_cancel_left₀ (by positivity) _]
+      rw [sub_mul,one_mul,show (‖w‖:ℂ)*y = w from mul_inv_cancel_left₀ (by exact_mod_cast n.ne') _]
     rw [mem_closedBall,dist_eq_norm,e,norm_mul,t,mul_one,← ofReal_one,← ofReal_sub,
       norm_real,Real.norm_eq_abs,abs_le]
     constructor <;> linarith [le_max_right 0 (1-δ)]
   have E (n : ℤ) : moment f 0 1 n = 0 := by
     unfold moment
     rw [circleIntegral.integral_congr (g := fun w => f w * (conj w)^(n+1)) zero_le_one
-      (fun w hw => by rw [unitInverse hw,sub_zero,inv_zpow,div_eq_mul_inv]),m,mul_zero]
+      (fun w hw => by dsimp only; rw [unitInverse hw,sub_zero,inv_zpow,div_eq_mul_inv]),m,mul_zero]
   have t : (1:ℂ) ∈ Ann 0 r R := a.sub _ (by simp [mem_sphere])
   apply p049_l48 o.1 o.2.isPreconnected ((corollary_3_3_2 o.1).mp d) (l t)
   filter_upwards [(openAnn _ _ _).eventually_mem t] with w hw

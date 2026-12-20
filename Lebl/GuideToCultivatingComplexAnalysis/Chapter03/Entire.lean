@@ -68,7 +68,7 @@ theorem exercise_3_3_29 (d : Differentiable ℂ f) (n : ℕ) (m : 0 < M)
     rw [finset_sum_coeff]
     exact Finset.sum_eq_zero fun k hk => by
       have l := Finset.mem_range.mp hk
-      simp [coeff_C_mul,coeff_X_pow,show k ≠ i by omega]
+      simp [coeff_C_mul,coeff_X_pow,show k ≠ i by omega,show i ≠ k by omega]
   · rw [← (p080_l17 d 0 z).tsum_eq,tsum_eq_sum (s := Finset.range (n+1)) (by
       intro k hk
       rw [p080_l24 d m h (show n < k by simp at hk; omega),zero_mul])]
@@ -126,6 +126,7 @@ theorem exercise_3_3_32 : ∃ f : ℂ → ℂ, Holomorphic f disc ∧ f '' disc 
   have r : I*z ∈ upper := by simpa [upper] using (show 0 < z.re from hz)
   refine ⟨cay (I*z),b.mapsTo r,?_⟩
   unfold F
+  dsimp only at l
   rw [i.1 r,← mul_assoc,neg_mul,I_mul_I,neg_neg,one_mul,l,add_sub_cancel_right,v]
 abbrev SurjectiveDiscFunction := exercise_3_3_32
 
@@ -192,7 +193,7 @@ theorem exercise_3_3_35 (h : 0 < P.degree) : Function.Surjective (fun z => P.eva
   intro w
   obtain ⟨z,hz⟩ := theorem_3_3_11 (P := P-C w) (by
     rwa [← natDegree_pos_iff_degree_pos,natDegree_sub_C,natDegree_pos_iff_degree_pos])
-  exact ⟨z,by simpa using hz⟩
+  exact ⟨z,by simpa [sub_eq_zero] using hz⟩
 abbrev NonconstantPolynomialOnto := @exercise_3_3_35
 
 theorem p081_l30 (d : Differentiable ℂ f) (M : ℝ) :

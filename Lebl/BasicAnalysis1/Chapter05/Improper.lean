@@ -93,7 +93,7 @@ abbrev PositiveIntegralSupremum := @proposition_5_5_4_i
 theorem positiveConverges (h : Ray f a) (w : ∀ t ≥ a, 0 ≤ f t)
     (k : BddAbove (area f a '' Ici a)) : ∃ L, HasTail f a L :=
   ⟨_,((proposition_5_5_4_i h w).1 _).mpr
-    (isLUB_csSup ⟨_,a,le_rfl,rfl⟩ k)⟩
+    (isLUB_csSup ⟨_,a,mem_Ici.mpr le_rfl,rfl⟩ k)⟩
 
 theorem proposition_5_5_4_ii (h : Ray f a) (w : ∀ t ≥ a, 0 ≤ f t)
     {u : ℕ → ℝ} (t : Tendsto u atTop atTop) (L : ℝ) :
@@ -114,10 +114,11 @@ theorem tailCauchy (h : Ray f a) :
     obtain ⟨u,i⟩ := eventually_atTop.1 ((Metric.tendsto_nhds.mp t _ (half_pos k)).and
       (eventually_ge_atTop a))
     refine ⟨u,fun b c l r => ?_⟩
-    have j := (i l).2
+    have j := (i _ l).2
     have d := dist_triangle_right (area f a c) (area f a b) L
-    rw [Real.dist_eq,h.split j r,add_sub_cancel_left] at d
-    linarith [(i l).1,(i (l.trans r.le)).1]
+    rw [Real.dist_eq,h.split j r.le,add_sub_cancel_left] at d
+    rw [← h.split j r.le] at d
+    linarith [(i _ l).1,(i _ (l.trans r.le)).1]
   intro k
   suffices Cauchy (map (area f a) atTop) by
     obtain ⟨L,t⟩ := cauchy_map_iff_exists_tendsto.mp this
@@ -200,7 +201,7 @@ theorem wholeSplit (h : LocalOn f univ) (a : ℝ) :
         (Eventually.of_forall fun _ => (h.add _ _ _).symm))
     refine ⟨L-g a,g a,⟨fun x => h x trivial a trivial,(t.sub_const _).congr' ?_⟩,
       ⟨fun x => h a trivial x trivial,k a trivial⟩,sub_add_cancel _ _⟩
-    exact Eventually.of_forall fun x => by rw [w x,add_sub_cancel_right]
+    exact Eventually.of_forall fun x => by dsimp only; rw [w x,add_sub_cancel_right]
   rintro ⟨l,r,i,j,rfl⟩
   exact ⟨h,fun x => area f x a+r,fun x _ =>
     (j.2.const_add _).congr' (Eventually.of_forall fun _ => (h.add _ _ _).symm),i.2.add_const r⟩
@@ -220,7 +221,7 @@ theorem proposition_5_5_10 (h : LocalOn f univ) (L : ℝ) :
         (Eventually.of_forall fun _ => (h.add _ _ _).symm))
     refine ⟨g 0,L-g 0,⟨fun x => h x trivial 0 trivial,k 0⟩,
       ⟨fun x => h 0 trivial x trivial,(t.sub_const _).congr' ?_⟩,by ring⟩
-    exact Eventually.of_forall fun y => by rw [w y,add_sub_cancel_left]
+    exact Eventually.of_forall fun y => by dsimp only; rw [w y,add_sub_cancel_left]
   rintro ⟨l,r,i,j,rfl⟩
   exact ((i.2.comp tendsto_neg_atTop_atBot).add j.2).congr'
     (Eventually.of_forall fun t => (h.add (-t) 0 t).symm)

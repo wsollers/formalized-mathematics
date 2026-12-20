@@ -13,13 +13,13 @@ theorem wedgeArea (n : ℕ) : Has (wedge n) 0 1 (1/2) := by
   have p := idxPos n
   obtain ⟨l,r⟩ := recUnit n
   have u := exercise_5_2_3 (lemma_5_2_7 l (f := f) (by unfold f; fun_prop))
-    (g := wedge n) (fun x hx => by simp [f,wedge,hx.1.ne',hx.2])
+    (g := wedge n) (fun x hx => by simp only [f,wedge,if_neg hx.1.ne',if_pos hx.2])
   have v := Chapter05.flat r (f := wedge n) 0 (fun x hx => by
-    simp [wedge,not_lt.mpr hx.1.le])
+    simp only [wedge,if_neg (not_lt.mpr hx.1.le)]; simp)
   have h := (proposition_5_2_2 l r).1.mpr ⟨u.1,v.1⟩
   have e := everywhere (f := f) (F := fun x => idx n*x-idx n^2*x^2/2)
     (by unfold f; fun_prop) (fun x => by
-      convert ((hasDerivAt_id' x).const_mul (idx n)).sub
+      convert! ((hasDerivAt_id' x).const_mul (idx n)).sub
         ((((hasDerivAt_id' x).fun_pow 2).const_mul (idx n^2)).div_const 2) using 1
       unfold f; ring) 0 (reciprocal n)
   refine ⟨h,?_⟩
@@ -35,7 +35,7 @@ theorem scaledWedge (s : Sequence) :
   · simp [← e,wedge,Lim]
   apply tendsto_const_nhds.congr'
   filter_upwards [example_2_1_4.eventually (gt_mem_nhds e)] with n hn
-  simp [wedge,not_lt.mpr hn.le]
+  simp only [wedge,if_neg (not_lt.mpr hn.le)]; simp
 
 theorem example_6_2_3 :
     (∀ n, Has (wedge n) 0 1 (1/2)) ∧ PW wedge (fun _ => 0) (Icc 0 1) ∧
@@ -81,6 +81,7 @@ theorem exercise_6_2_12_a :
   obtain ⟨h,w⟩ := amplify idx
   refine ⟨h,fun n => (w n).1,?_,example_2_3_11.1.congr' (Eventually.of_forall fun n => (w n).2.symm)⟩
   intro i j ij
+  dsimp only
   rw [(w i).2,(w j).2]
   unfold idx; gcongr
 abbrev IncreasingTriangleIntegrals := exercise_6_2_12_a
@@ -111,10 +112,10 @@ theorem example_6_2_7 : (∀ n, ∀ x ∈ Icc (0:ℝ) 1, |cutoff n x| ≤ idx n)
     · simp [← e,cutoff,recPos,Lim]
     apply tendsto_const_nhds.congr'
     filter_upwards [example_2_1_4.eventually (gt_mem_nhds e)] with n hn
-    simp [cutoff,e.ne',not_lt.mpr hn.le]
+    simp only [cutoff,if_neg e.ne',if_neg (not_lt.mpr hn.le)] <;> simp
   · rintro ⟨B,w⟩
     apply p051_l23.2
-    exact ⟨B,fun n => by simpa [(recPos n).ne',reciprocal] using w _ (recUnit n)⟩
+    exact ⟨B,fun n => by simpa [(idxPos n).ne',reciprocal] using w _ (recUnit n)⟩
 abbrev UnboundedCutoffLimit := example_6_2_7
 
 def box (n : ℕ) (x : ℝ) := reciprocal n*ElementaryStep (Icc 0 (idx n)) x
@@ -122,8 +123,8 @@ theorem exercise_6_2_22 :
     UC box (fun _ => 0) univ ∧ ∀ n, LocalOn (box n) univ ∧ Whole (box n) 1 := by
   refine ⟨uniformMajorant example_2_1_4 (fun n x _ => ?_),fun n => ?_⟩
   · by_cases i : x ∈ Icc 0 (idx n)
-    · simp [box,ElementaryStep,p198_l81,i,abs_of_pos (recPos n)]
-    · simp [box,ElementaryStep,p198_l81,i,(recPos n).le]
+    · simp [box,ElementaryStep,p198_l81,i,abs_of_pos (idxPos n)]
+    · simp [box,ElementaryStep,p198_l81,i,(idxPos n).le]
   have h (a b : ℝ) (e : a ≤ b) : Has (box n) a b (reciprocal n*overlap a b 0 (idx n)) := by
     have k := exercise_5_2_12 e (s := Icc 0 (idx n)) ⟨(idxPos n).le,Ioo_subset_Icc_self,Subset.rfl⟩
     have w := k.1.scale (reciprocal n)
@@ -137,7 +138,7 @@ theorem exercise_6_2_22 :
   · apply tendsto_const_nhds.congr'
     filter_upwards [eventually_ge_atTop (idx n)] with x hx
     rw [(h 0 x ((idxPos n).le.trans hx)).2]
-    simp [overlap,min_eq_right hx,max_eq_right (idxPos n).le,mul_comm,recMul]
+    simp [overlap,min_eq_right hx,max_eq_right (idxPos n).le,mul_comm,recMul,(idxPos n).ne']
 abbrev SpreadingUnitMass := exercise_6_2_22
 
 end Lebl.BasicAnalysis1.Chapter06

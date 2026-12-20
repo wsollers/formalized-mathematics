@@ -12,7 +12,7 @@ variable {n k : ℕ}
 def tally (w : Fin k → Fin n) (i : Fin n) := (Finset.univ.filter fun j => w j = i).card
 
 theorem tallyTotal (w : Fin k → Fin n) : (∑ i, tally w i) = k := by
-  simpa [tally,Finset.card_eq_sum_ones] using
+  simpa [tally] using
     Finset.sum_fiberwise Finset.univ w (fun _ => (1:ℕ))
 
 theorem tallyList (w : Fin k → Fin n) (i : Fin n) :
@@ -21,7 +21,8 @@ theorem tallyList (w : Fin k → Fin n) (i : Fin n) :
   | zero => simp [tally]
   | succ k ih =>
     rw [List.ofFn_succ,List.count_cons,ih]
-    by_cases e : w 0 = i <;> simp [tally,Finset.card_filter,Fin.sum_univ_succ,e,add_comm]
+    simp only [tally,Finset.card_filter,Fin.sum_univ_succ]
+    by_cases e : w 0 = i <;> simp [e,add_comm]
 
 theorem tallyProduct (w : Fin k → Fin n) (v : E n) :
     (∏ j, v (w j)) = ∏ i, v i ^ tally w i := by
@@ -48,7 +49,8 @@ theorem exercise_5_3_12_b_corrected (r : Fin n → ℕ) (e : ∑ i, r i = k) :
     rfl
   rw [show (∏ j, MvPolynomial.X (w j) : MvPolynomial (Fin n) ℕ) =
       MvPolynomial.monomial (∑ j, Finsupp.single (w j) 1) 1 from
-        (MvPolynomial.monomial_sum_one _ _).symm,MvPolynomial.coeff_monomial,b]
+        (MvPolynomial.monomial_sum_one _ _).symm,MvPolynomial.coeff_monomial]
+  simp only [b]
 
 theorem exercise_5_3_12_c (r : Fin n → ℕ) (e : ∑ i, r i = k) :
     (Finset.univ.filter fun w : Fin k → Fin n => ∀ i, (List.ofFn w).count i = r i).card =
@@ -69,9 +71,10 @@ theorem p358_l56 (f : E n → ℝ) (x v : E n) (k : ℕ) :
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [ih,Finset.sum_mul]
     refine Finset.sum_congr rfl fun w _ => ?_
-    change _ = IteratedPartial f (List.ofFn (Fin.cons i w)) x * ∏ j, v (Fin.cons i w j)
+    change _ = IteratedPartial f (List.ofFn (Fin.cons i w)) x * ∏ j, v ((Fin.cons i w : Fin (k+1) → Fin n) j)
     simp [List.ofFn_succ,Fin.prod_univ_succ,IteratedPartial,Lebl.BasicAnalysis2.Chapter08.p060_l27,
       slice,mul_assoc,mul_comm,mul_left_comm]
+    unfold slice; ac_rfl
 
 theorem wordExists (r : Fin n → ℕ) (h : r ∈ Finset.univ.piAntidiag k) :
     ∃ w : Fin k → Fin n, tally w = r := by

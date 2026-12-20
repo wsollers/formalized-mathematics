@@ -36,7 +36,7 @@ theorem exercise_7_5_12_b (p : a < b) :
   let f := fun x => sin (r*(x-a))/r
   let g := fun x => cos (r*(x-a))
   have d (x) : HasDerivAt f (g x) x := by
-    convert (((hasDerivAt_id' x).sub_const a).const_mul r).sin.div_const r using 1
+    convert! (((hasDerivAt_id' x).sub_const a).const_mul r).sin.div_const r using 1
     unfold g; field_simp
   let v := jetOf p f g (by unfold f; fun_prop) (by unfold g; fun_prop) d
   have i : dist v.val.1 z.val.1 ≤ 1/r := by
@@ -44,7 +44,7 @@ theorem exercise_7_5_12_b (p : a < b) :
     change dist (sin (r*(x.val-a))/r) (0:ℝ) ≤ 1/r
     rw [Real.dist_eq,sub_zero,abs_div,abs_of_pos l]
     exact div_le_div_of_nonneg_right (abs_sin_le_one _) l.le
-  have j := k v (by rw [← dist_eq_norm]; exact i.trans_lt u)
+  have j := k v (by dsimp only; rw [← dist_eq_norm]; exact i.trans_lt u)
   have m := lt_of_le_of_lt (ContinuousMap.dist_apply_le_dist
     (f := v.val.2) (g := z.val.2) ⟨a,le_rfl,p.le⟩) j
   change dist (cos (r*(a-a))) (0:ℝ) < 1 at m

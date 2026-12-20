@@ -14,7 +14,8 @@ lemma logFloor (k : ℕ) : ∀ᶠ x in atTop, ∀ i ≤ k, 1 ≤ p106_l63 i x :=
     induction n with
     | zero => exact tendsto_id
     | succ n ih =>
-      simpa only [p106_l63,Function.iterate_succ',Function.comp_def] using tendsto_log_atTop.comp ih
+      unfold p106_l63 at ih ⊢
+      simpa only [Function.iterate_succ',Function.comp_def] using! tendsto_log_atTop.comp ih
   induction k with
   | zero => filter_upwards [eventually_ge_atTop (1:ℝ)] with x hx i hi; simpa [Nat.eq_zero_of_le_zero hi,p106_l63]
   | succ k ih =>
@@ -54,8 +55,14 @@ theorem exercise_4_3_11 (k : ℕ) (p : ℝ) :
     have j := (theorem_4_3_10 (f := logScaleTerm k s) m (by simpa using d) (by simpa using q)).1
     rw [proposition_2_5_6 m,← Chapter03.exercise_3_4_10 (a := m) k s
       (fun x hx => f x hx _ le_rfl)]
+    have eq : (samples (logScaleTerm k s) (m:ℝ)) = prefixSum (Tail (fun i => logScaleTerm k s i) m) := by
+      funext n; simp [samples,prefixSum,Tail,definition_2_1_14,add_comm]
+    unfold SampleSum at j
+    push_cast at j
+    rw [eq] at j
+    unfold logScaleTerm at j
     simpa [seriesConv,OrderedSum,definition_2_5_1,Lim,prefixSum,Tail,definition_2_1_14,
-      SampleSum,samples,logScaleTerm,add_comm] using j
+      SampleSum,samples,logScaleTerm,add_comm] using! j
   rcases le_total 0 p with h|h
   · exact b p h
   refine iff_of_false (fun g => ?_) (by linarith)
@@ -130,6 +137,7 @@ theorem exercise_4_3_14_b : Lim (fun n => (harmonic n : ℝ)-log n) eulerMascher
   obtain ⟨c,p,t⟩ := (exercise_4_3_14_a _ d
     (fun _ h => one_div_pos.mpr (one_pos.trans_le h))).2.2
   have v : Lim (fun n => (harmonic n : ℝ)-log n) c := by
+    unfold Lim
     rw [← tendsto_add_atTop_iff_nat 1]
     refine t.congr' (Eventually.of_forall fun n => ?_)
     rw [discrepancy,integral_one_div_of_pos one_pos (by positivity),div_one]

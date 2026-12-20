@@ -29,7 +29,7 @@ theorem proposition_11_7_11 (A : AlgebraLaws S) (s : SeparatesPairs S) (v : Vani
     obtain ⟨u,hu,t⟩ := v a
     refine ⟨((g a-g b)*u a)⁻¹ • (g*u+(-g b) • u),A.scale _
       (A.add (A.product hg hu) (A.scale _ hu)),?_,?_⟩
-    · simp [← sub_eq_add_neg,← sub_mul,sub_ne_zero.mpr k,t]
+    · simp [← sub_eq_add_neg,← sub_mul,sub_ne_zero.mpr k,t]; field_simp [sub_ne_zero.mpr k,t]
     · simp
   obtain ⟨g,hg,gx,gy⟩ := one x y n
   obtain ⟨u,hu,uy,ux⟩ := one y x n.symm
@@ -85,7 +85,7 @@ theorem p184_l04 (S : Set C(X,K)) :
   rintro ⟨⟨f,hf⟩,a,b⟩
   let V : Submodule K C(X,K) :=
     { carrier := S
-      zero_mem' := by simpa using b 0 f hf
+      zero_mem' := by have z := b 0 f hf; rw [show (0:K) • f = 0 by ext x; simp] at z; exact z
       add_mem' := fun hx hy => (a _ hx _ hy).1
       smul_mem' := fun c _ hx => b c _ hx }
   exact ⟨⟨V,fun hx hy => (a _ hx _ hy).2⟩,rfl⟩
@@ -177,8 +177,8 @@ abbrev SingleCommonZero := @exercise_11_7_10_corrected -- 190:50-53 For a nonemp
 theorem theorem_11_7_12_counterexample :
     let S : Set (Empty → ℝ) := ∅
     AlgebraLaws S ∧ SeparatesPairs S ∧ VanishesNowhere S ∧ closure S ≠ univ := by
-  refine ⟨⟨by simp,by simp,by simp⟩,fun x => nomatch x,fun x => nomatch x,?_⟩
-  simp
+  refine ⟨⟨by simp,by simp,by simp⟩,(fun x => nomatch x),(fun x => nomatch x),?_⟩
+  rw [closure_empty]; exact empty_ne_univ
 abbrev VacuousSeparation := theorem_11_7_12_counterexample -- 185:31-33 The empty family on the empty compact space passes both pointwise tests without approximating zero.
 
 theorem theorem_11_7_12_corrected (B : FamilyAlgebra X ℝ) (s : Distinguishes B) (v : NoCommonZero B) :
@@ -217,10 +217,11 @@ def StarClosed (B : FamilyAlgebra X ℂ) := ∀ f ∈ family B, star f ∈ famil
 theorem theorem_11_7_16_counterexample :
     let S : Set (Empty → ℂ) := ∅
     AlgebraLaws S ∧ SeparatesPairs S ∧ VanishesNowhere S ∧ SelfConjugate S ∧ closure S ≠ univ := by
-  refine ⟨⟨by simp,by simp,by simp⟩,fun x => nomatch x,fun x => nomatch x,
-    by simp [SelfConjugate,definition_11_7_15],by simp⟩
+  refine ⟨⟨by simp,by simp,by simp⟩,(fun x => nomatch x),(fun x => nomatch x),
+    by simp [SelfConjugate,definition_11_7_15],by rw [closure_empty]; exact empty_ne_univ⟩
 abbrev VacuousStarFamily := theorem_11_7_16_counterexample -- 188:29-31 Even conjugation preserves the empty family on the empty compact space.
 
+set_option maxHeartbeats 1000000 in
 theorem theorem_11_7_16_corrected (B : FamilyAlgebra X ℂ) (s : Distinguishes B) (v : NoCommonZero B)
     (j : StarClosed B) : closure (family B) = univ := by
   let S : StarSubalgebra ℂ C(X,ℂ) :=
@@ -240,11 +241,11 @@ theorem p188_l32 (B : FamilyAlgebra X ℂ) (j : StarClosed B) (f : C(X,ℂ)) (h 
     ∃ u ∈ family B, ∃ v ∈ family B, (∀ x, u x = (f x).re) ∧ (∀ x, v x = (f x).im) ∧ f = u+Complex.I • v := by
   let u := (2:ℂ)⁻¹ • (f+star f)
   let v := (2*Complex.I)⁻¹ • (f-star f)
-  have re (x) : u x = (f x).re := by simp [u,Complex.ofReal_re]; ring
-  have im (x) : v x = (f x).im := by simp [v,Complex.ofReal_im]; ring
+  have re (x) : u x = (f x).re := by rw [Complex.re_eq_add_conj]; simp [u,div_eq_inv_mul,mul_add]
+  have im (x) : v x = (f x).im := by rw [Complex.im_eq_sub_conj]; simp [v,div_eq_inv_mul]
   refine ⟨u,B.toSubmodule.smul_mem _ (B.toSubmodule.add_mem h (j _ h)),
     v,B.toSubmodule.smul_mem _ (B.toSubmodule.sub_mem h (j _ h)),re,im,?_⟩
-  ext x; simp [re,im,mul_comm,Complex.re_add_im]
+  ext x; simp [re,im,mul_comm Complex.I,Complex.re_add_im]
 abbrev RealComponentsInAlgebra := @p188_l32 -- 188:32-59 The two real components belong to a self-adjoint family.
 
 def distanceFrom (x : X) : C(X,ℝ) := ⟨dist x,by fun_prop⟩

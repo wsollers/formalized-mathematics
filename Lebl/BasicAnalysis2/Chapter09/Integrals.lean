@@ -85,8 +85,8 @@ abbrev ScalarIntegralByPieces := @exercise_9_2_6 -- 81:13-17 The whole scalar in
 theorem p078_l03 (p : a ≤ b) (z : E n) (ω : Form n) :
     Trace (fun _ => z) a b = {z} ∧ Work ω (fun _ => z) a b = 0 ∧ length (fun _ => z) a b = 0 := by
   have e : area (fun _ => (0:ℝ)) a b = 0 := by simpa using (example_5_1_11 p 0).2
-  refine ⟨?_,by simp [Work,definition_9_2_9,integral,pull,pairing,e],
-    by simp [length,Along,definition_9_2_14,integral,pull,density,e]⟩
+  refine ⟨?_,by simp [Work,definition_9_2_9,integral,show pull (pairing ω) (fun _ => z) = (fun _ => 0) by funext; simp [pull,pairing],e],
+    by simp [length,Along,definition_9_2_14,integral,show pull (density (fun _ => 1)) (fun _ => z) = (fun _ => 0) by funext; simp [pull,density],e]⟩
   exact (nonempty_Icc.mpr p).image_const _
 abbrev StationaryTrace := @p078_l03 -- 78:3-7 A stationary curve has singleton image, zero circulation and zero length.
 
@@ -101,7 +101,7 @@ theorem p080_l03 (k : Pieces γ a b) :
     RI (fun t => ‖deriv γ t‖) a b ∧ ∃ s : Set ℝ, s.Finite ∧
       ∀ t ∈ Ioo a b \ s, DifferentiableAt ℝ γ t ∧ ContinuousAt (fun r => ‖deriv γ r‖) t := by
   refine ⟨?_,?_⟩
-  · simpa [pull,density] using p074_l73 k (alongOn (continuousOn_const
+  · simpa [show pull (density (fun _ => 1)) γ = (fun t => ‖deriv γ t‖) by funext; simp [pull,density]] using p074_l73 k (alongOn (continuousOn_const
       (s := (univ : Set (E n))) (c := (1:ℝ)))) (fun _ _ => mem_univ _)
   obtain ⟨p,s,i,j⟩ := k
   refine ⟨s,i,fun t ht => ?_⟩

@@ -133,7 +133,7 @@ def FromNorm (d : X → X → ℝ) : Prop :=
 theorem example_7_17_counterexample :
     FromNorm (discrete : (Fin 0 → ℝ) → (Fin 0 → ℝ) → ℝ) := by
   refine ⟨norm, (Chapter05.p075_l09 (0 : Fin 0 → ℝ) 0).1, fun x y => ?_⟩
-  rw [Subsingleton.elim x y]
+  rw [Subsingleton.elim x y, sub_self, norm_zero]
   simp [discrete]
 
 abbrev ZeroSpaceDiscreteNorm := example_7_17_counterexample

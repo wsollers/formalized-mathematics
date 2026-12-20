@@ -47,7 +47,7 @@ private lemma periodRange (k : ℕ) (n : ℤ) :
     ‖halfPeriod n‖ ≠ Real.pi*k := by
   rw [halfPeriod,norm_real,Real.norm_eq_abs,abs_div,abs_mul,abs_of_pos Real.pi_pos,
     abs_of_pos (by norm_num : (0:ℝ) < 2),
-    show |2*(n:ℝ)+1|*Real.pi/2 = Real.pi*(|2*(n:ℝ)+1|/2) by ring,
+    show |2*(n:ℝ)+1| * Real.pi/2 = Real.pi*(|2*(n:ℝ)+1|/2) by ring,
     mul_lt_mul_iff_right₀ Real.pi_pos,div_lt_iff₀ (by norm_num : (0:ℝ) < 2),abs_lt]
   constructor
   · norm_cast; omega
@@ -84,7 +84,7 @@ private lemma cosineMass (h : 0 < k) :
   have m (z) (hz : z ∈ support cos (ball 0 (Real.pi*k))) : multiplicity cos z = 1 := by
     have u := ((j z).mp hz).2
     have n : deriv cos z ≠ 0 := by
-      rw [deriv_cos]
+      rw [Complex.deriv_cos]
       rcases Complex.cos_eq_zero_iff_sin_eq.mp u with l|l <;> simp [l]
     have a := analytic isOpen_univ d z trivial
     have v : SimpleZero cos z := ⟨one_pos,a,by
@@ -205,7 +205,7 @@ theorem exercise_5_4_14_examples (U : Set ℂ) :
   rintro c (rfl|hc)
   · refine ⟨fun n _ => ((n:ℂ)+1)⁻¹,fun K _ _ => ?_,fun n =>
       ⟨fun _ _ => differentiableAt_const _,fun _ _ => inv_ne_zero ?_⟩⟩
-    · have l := tendsto_one_div_add_atTop_nhds_zero_nat
+    · have l := tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)
       simpa [one_div] using (Complex.continuous_ofReal.continuousAt.tendsto.comp l).tendstoUniformlyOn_const K
     exact_mod_cast (Nat.succ_ne_zero n)
   obtain rfl : c = 1 := hc

@@ -95,7 +95,7 @@ theorem exercise_10_2_15 (k : IsCompact K) (c : IsConnected K) (n : K.Nontrivial
         inv_ne_zero (norm_pos_iff.mp (zero_lt_one.trans t))⟩,inv_inv _⟩
     exact E ▸ (theorem_5_6_3 exercise_10_2_11.2.2.1 d (fun _ _ _ _ e => inv_injective e)).2.2
   have t : LeftHalf ≠ univ := fun l => (lt_irrefl (0:ℝ))
-    (show (0:ℂ).re < 0 from l.symm ▸ mem_univ _)
+    (show (0:ℂ).re < 0 from show (0:ℂ) ∈ LeftHalf by rw [l]; trivial)
   obtain ⟨φ,⟨B,_⟩,_⟩ := theorem_6_3_1 exercise_10_2_11.1 t (show -1 ∈ LeftHalf by simp [LeftHalf])
   obtain ⟨q,Q,_⟩ := inverseBio B
   exact ⟨_,simpleDisc,((exercise_10_2_11.2.before Q discOpen).after i).after b⟩
@@ -135,9 +135,9 @@ theorem p229_l37 (v : PlaneDomain V) :
     exact .inr ⟨p,by rw [← s.eq_singleton_of_mem hp,compl_compl]⟩
   rintro (rfl|⟨p,rfl⟩)
   · refine ⟨id,p099_l31.1,isOpen_univ,isOpen_univ,fun _ _ => differentiableAt_id,
-      mapsTo_id,fun y _ => ⟨y,trivial,rfl⟩,fun y _ => ?_⟩
+      mapsTo_id _,fun y _ => ⟨y,trivial,rfl⟩,fun y _ => ?_⟩
     exact ⟨univ,p099_l31.1.1,trivial,Subset.rfl,fun x _ _ =>
-      ⟨id,⟨fun _ _ => differentiableAt_id,mapsTo_id,fun _ _ => rfl⟩,rfl⟩⟩
+      ⟨id,⟨fun _ _ => differentiableAt_id,mapsTo_id _,fun _ _ => rfl⟩,rfl⟩⟩
   have b : Biholomorphism (fun z => z+p) {0}ᶜ {p}ᶜ := by
     have j : (fun z => z+p) '' ({0}ᶜ : Set ℂ) = {p}ᶜ := by
       ext z

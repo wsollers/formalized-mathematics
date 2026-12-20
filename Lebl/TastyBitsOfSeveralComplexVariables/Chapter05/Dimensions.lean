@@ -103,12 +103,14 @@ lemma vanishes_on_cylinder (o : IsOpen U) (F : A U) (x : Space n) (j : Fin n)
   have vol : (∏ i, (r.val i)^2 * π) = C * R^2 := by
     have k (i) : (r.val i)^2 * π = δ^2 * π * (if i = j then R^2 else 1) := by
       by_cases e : i = j <;> simp [r,e] <;> ring
-    simp [k,Finset.prod_mul_distrib,C]
+    simp only [k,Finset.prod_mul_distrib]
+    simp [C,mul_pow]
   rw [vol,Real.sqrt_mul c.le,Real.sqrt_sq q.le] at h
   have t : ‖F‖ < R * (Real.sqrt C * ‖rep F x‖) := by
-    rw [R,add_mul,div_mul_cancel₀ _ d.ne',one_mul]
+    unfold R
+    rw [add_mul,div_mul_cancel₀ _ d.ne',one_mul]
     linarith
-  exact t.not_ge (by convert h using 1; ring)
+  exact t.not_ge (by convert! h using 1 <;> ring)
 
 theorem exercise_5_2_2_a [NeZero n] : Subsingleton (A (univ : Set (Space n))) := by
   constructor
@@ -116,8 +118,8 @@ theorem exercise_5_2_2_a [NeZero n] : Subsingleton (A (univ : Set (Space n))) :=
   have v (H : A (univ : Set (Space n))) (x) : rep H x = 0 :=
     vanishes_on_cylinder isOpen_univ H x 0 zero_lt_one (fun _ _ => mem_univ _)
   apply Subtype.ext
-  exact Lp.ext ((rep_ae F).symm.trans ((Eventually.of_forall fun x =>
-    (v F x).trans (v G x).symm).trans (rep_ae G)))
+  exact Lp.ext ((rep_ae F).symm.trans (EventuallyEq.trans (Eventually.of_forall fun x =>
+    (v F x).trans (v G x).symm) (rep_ae G)))
 abbrev EntireSquareIntegrableTrivial := @exercise_5_2_2_a
 
 theorem exercise_5_2_2_b :
@@ -156,7 +158,7 @@ theorem exercise_5_2_2_c :
     ∃ D : Set (Space 1), Chapter00.p006_l08 D ∧ ¬ Bornology.IsBounded D ∧
       ¬ Module.Finite ℂ (A D) := by
   let D := {x : Space 1 | 0 < (x 0).re}
-  have o : IsOpen D := isOpen_lt continuous_const (continuous_apply 0).re
+  have o : IsOpen D := isOpen_lt continuous_const (Complex.continuous_re.comp (continuous_apply 0))
   have u : Chapter00.p006_l08 D := by
     have c : Convex ℝ D := by
       intro x hx y hy a b ha hb h
@@ -182,11 +184,11 @@ theorem exercise_5_2_2_c :
     (show Differentiable ℂ (fun x : Space 1 => 1+x 0) by fun_prop).differentiableOn.inv
       (fun x hx => norm_pos_iff.mp (lt_of_lt_of_le one_pos (low x hx)))
   have m (j : ℕ) : MemLp (fun x => t x^(j+2)) 2 (bulk D) := by
-    have a := ((d.pow (j+2)).continuousOn.aestronglyMeasurable o.measurableSet)
-    rw [memLp_two_iff_integrable_sq_norm a]
+    have a := ((d.pow (j+2)).continuousOn.aestronglyMeasurable (μ := volume) o.measurableSet)
+    apply (memLp_two_iff_integrable_sq_norm a).mpr
     have k : Integrable (fun x : Space 1 => (1+‖x‖)^(-(4:ℝ))) volume :=
       integrable_one_add_norm (by norm_num [Space,p013_l04,Module.finrank_pi_fintype])
-    refine Integrable.mono' ((k.const_mul (3^4:ℝ)).integrableOn) (a.norm.pow_const _) ?_
+    refine Integrable.mono' ((k.const_mul (3^4:ℝ)).integrableOn) (a.norm.pow 2) ?_
     filter_upwards [ae_restrict_mem o.measurableSet] with x hx
     have b : 1 + ‖x‖ ≤ 3*‖1+x 0‖ := by
       have v : ‖x‖ ≤ ‖x 0‖ := (pi_norm_le_iff_of_nonneg (norm_nonneg _)).mpr
@@ -195,14 +197,15 @@ theorem exercise_5_2_2_c :
       rw [add_sub_cancel_left,norm_one] at j
       linarith [low x hx]
     have p := low x hx
-    simp only [Real.norm_eq_abs,abs_of_nonneg (sq_nonneg _),t,norm_pow,norm_inv,
+    simp only [Real.norm_eq_abs,abs_pow,abs_norm,Pi.pow_apply,t,norm_pow,norm_inv,
       Real.rpow_neg (by positivity : 0 ≤ 1+‖x‖),Real.rpow_ofNat]
     apply le_trans (pow_le_pow_left₀ (by positivity)
       (pow_le_pow_of_le_one (by positivity) (inv_le_one_of_one_le₀ p)
         (by omega : 2 ≤ j+2)) 2)
-    rw [← pow_mul,inv_pow,← div_eq_mul_inv,← div_pow]
-    exact pow_le_pow_left₀ (by positivity) (by
-      rw [← one_div,div_le_div_iff₀ (by positivity) (by positivity),one_mul]; exact b) _
+    rw [← pow_mul,show 2*2 = (4:ℕ) from rfl,inv_pow,← div_eq_mul_inv,← div_pow]
+    have h : ‖1+x 0‖⁻¹ ≤ 3 / (1+‖x‖) := by
+      rw [← one_div,div_le_div_iff₀ (by positivity) (by positivity),one_mul]; exact b
+    simpa only [inv_pow] using pow_le_pow_left₀ (by positivity) h 4
   let v (j : ℕ) := embed (d.pow (j+2)) (m j)
   intro fin
   apply Module.Finite.not_linearIndependent_of_infinite (R := ℂ) v
@@ -218,7 +221,8 @@ theorem exercise_5_2_2_c :
   intro x hx
   refine ⟨(p162_l03 o hx).toLinearMap,fun j => ?_⟩
   change rep (v j) x = _
-  rw [v,rep_embed o _ _ hx,pow_add,mul_comm]
+  unfold v
+  rw [rep_embed o _ _ hx,pow_add,mul_comm]; rfl
 abbrev HalfPlaneInfiniteBergman := exercise_5_2_2_c
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter05

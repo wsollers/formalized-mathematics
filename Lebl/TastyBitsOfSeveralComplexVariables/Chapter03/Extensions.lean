@@ -19,7 +19,7 @@ theorem exercise_3_2_13_glue [CompleteSpace E] {M : Set E} (s : Hypersurface ∞
       DifferentiableOn ℂ F (ball p.val r) ∧ EqOn F f (M ∩ ball p.val r) := by
     obtain ⟨U,F,o,h,d,e⟩ := localData p p.property
     obtain ⟨r,hr,m⟩ := Metric.mem_nhds_iff.mp (o.mem_nhds h)
-    exact ⟨r,F,hr,d.mono m,e.mono (inter_subset_inter_left _ m)⟩
+    exact ⟨r,F,hr,d.mono m,fun _ h => e ⟨h.1,m h.2⟩⟩
   choose r G pos d e using cover
   let B (p : M) := ball p.val (r p/2)
   have sub (p : M) : B p ⊆ ball p.val (r p) := ball_subset_ball (half_lt_self (pos p)).le
@@ -91,10 +91,10 @@ theorem p127_l18 {D : Set ℂ} (o : IsOpen D) {r : ℂ → ℝ} (c : ContinuousO
     obtain ⟨W,ow,e⟩ := continuousOn_iff'.mp c (Ioi 0) isOpen_Ioi
     have m : z ∈ r ⁻¹' Ioi 0 ∩ closure D := ⟨a,h⟩
     rw [e] at m
-    obtain ⟨y,yw,ys⟩ := mem_closure_iff.mp hz _ ow m.1
+    obtain ⟨y,yw,ys⟩ := _root_.mem_closure_iff.mp hz _ ow m.1
     have t : y ∈ W ∩ closure D := ⟨yw,s ys⟩
     rw [← e] at t
-    exact (not_lt_of_ge (le_of_lt ys.2)) t.1
+    exact (show r y < 0 from ys.2).not_ge (show 0 < r y from t.1).le
   intro z hz
   have v : r z ≤ 0 := le (frontier_subset_closure hz)
   have m : z ∈ D := by
@@ -161,15 +161,15 @@ private lemma local_obstruction {U : Set (H × ℂ)} (o : IsOpen U) (s : SmoothB
     closure_mono (compl_subset_compl.mpr (closure_mono inter_subset_left)) (exterior_limit r)
   have z : ∀ᶠ x in 𝓝 p, x ∈ V → F x = 0 := by
     apply boundary_zero_near ov d ext
-    have a : p.2.re < 0 := by simp [p,hR]
+    have a : p.2.re < 0 := by simp [p,hR]; linarith
     filter_upwards [isOpen_ball.mem_nhds hp.2,
       (continuous_re.comp continuous_snd).continuousAt.preimage_mem_nhds (gt_mem_nhds a)]
       with x hx ht xf
     have m : x ∈ flat H ∩ ball 0 R := e ▸ (show x ∈ frontier V ∩ ball 0 R from ⟨xf,hx⟩)
-    rw [eq m,flatCut,expNegInvGlue.zero_of_nonpos (le_of_lt ht),ofReal_zero]
+    rw [eq m,flatCut,expNegInvGlue.zero_of_nonpos (show x.2.re ≤ 0 from le_of_lt ht),ofReal_zero]
   rw [← e] at hp hq
-  obtain ⟨W,sub,ow,pw⟩ := mem_nhds_iff.mp z
-  obtain ⟨x,xw,xv⟩ := mem_closure_iff.mp (frontier_subset_closure hp.1) _ ow pw
+  obtain ⟨W,sub,ow,pw⟩ := _root_.mem_nhds_iff.mp z
+  obtain ⟨x,xw,xv⟩ := _root_.mem_closure_iff.mp (frontier_subset_closure hp.1) _ ow pw
   have zero : EqOn F 0 V := by
     refine extend_germ ⟨ov,⟨⟨x,xv⟩,(cv.inter (convex_ball _ _)).isPreconnected⟩⟩
       d.differentiableOn (differentiableOn_const 0) xv ?_

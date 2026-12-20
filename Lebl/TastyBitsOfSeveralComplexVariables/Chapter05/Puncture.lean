@@ -26,7 +26,7 @@ private lemma small_norm (F : A puncture) {ε : ℝ} (p : 0 < ε) :
     filter_upwards [mem_nhdsWithin_of_mem_nhds (gt_mem_nhds (dist_pos.mpr hx))] with r hr
     exact (indicator_of_notMem (show x ∉ ball 0 r from not_lt.mpr
       (show r < dist x 0 from hr).le) g).symm
-  obtain ⟨R,hR,q⟩ := (Eventually.and self_mem_nhdsWithin
+  obtain ⟨R,hR,q⟩ := (Eventually.and (eventually_mem_nhdsWithin (s := Ioi (0:ℝ)))
     (lim.eventually (gt_mem_nhds (sq_pos_of_pos p)))).exists
   let D := puncture ∩ ball 0 R
   have o : IsOpen D := (isOpen_ball.sdiff isClosed_singleton).inter isOpen_ball
@@ -41,7 +41,7 @@ private lemma small_norm (F : A puncture) {ε : ℝ} (p : 0 < ε) :
     inter_comm] at q
   rw [← sq_lt_sq₀ (norm_nonneg _) p.le,(p160_l39 G).2]
   rwa [setIntegral_congr_fun o.measurableSet (show EqOn (fun x => ‖rep G x‖^2) g D from
-    fun _ h => by rw [e h]; rfl)]
+    fun _ h => by dsimp only; rw [e h] <;> rfl)]
 
 theorem exercise_5_2_3_a (F : A puncture) :
     ∃ G : A (UnitPolydisc 1), EqOn (rep G) (rep F) puncture ∧ ‖G‖ = ‖F‖ := by
@@ -65,7 +65,7 @@ theorem exercise_5_2_3_a (F : A puncture) :
     have s : closedBall (scalarPoint z) (‖z‖/2) ⊆ D := by
       intro x hx
       have a := mem_closedBall.mp hx
-      have l : dist (scalarPoint z) 0 = ‖z‖ := by rw [dist_zero_right,scalarPoint,pi_norm_const]
+      have l : dist (scalarPoint z) 0 = ‖z‖ := by unfold scalarPoint; rw [dist_zero_right,pi_norm_const]
       have u := dist_triangle x (scalarPoint z) 0
       refine ⟨⟨mem_ball.mpr (by linarith [min_le_left (1:ℝ) R]),?_⟩,
         mem_ball.mpr (by linarith [min_le_right (1:ℝ) R])⟩
@@ -78,7 +78,8 @@ theorem exercise_5_2_3_a (F : A puncture) :
     have y : ‖f z‖ * ‖z‖ ≤ c/2 := by
       apply le_of_mul_le_mul_left _ (Real.sqrt_pos.mpr Real.pi_pos)
       change Real.sqrt π * (‖rep F (scalarPoint z)‖ * ‖z‖) ≤ _
-      linarith
+      change ‖G.val‖ < c * Real.sqrt π / 4 at b
+      linarith only [b,bound]
     change ‖f 0‖ * ‖z‖ < c/2 at hz'
     rw [sub_zero,norm_inv,← div_eq_mul_inv,le_div_iff₀ r]
     exact (mul_le_mul_of_nonneg_right (norm_sub_le _ _) r.le).trans (by rw [add_mul]; linarith)

@@ -109,7 +109,7 @@ theorem exercise_2_1_4_c : RadiusTest (fun x => 1/(x^2-1)) 0 (-1) := by
   rw [sub_zero,lt_min_iff] at hx
   have m : x^2 ≤ |x| := by nlinarith [sq_abs x,abs_nonneg x]
   have p : 0 < 1-x^2 := by linarith
-  rw [show 1/(x^2-1)- -1 = -(x^2/(1-x^2)) by field_simp; ring,abs_neg,
+  rw [show 1/(x^2-1)- -1 = -(x^2/(1-x^2)) by rw [← neg_sub 1 (x^2)]; field_simp; ring,abs_neg,
     abs_of_nonneg (by positivity : 0 ≤ x^2/(1-x^2)),div_lt_iff₀ p]
   nlinarith
 
@@ -168,19 +168,21 @@ theorem exercise_2_1_6_c :
   refine t.congr' ?_
   filter_upwards [self_mem_nhdsWithin] with x hx
   rw [show x^3+x^2-2*x = (x-1)*(x*(x+2)) by ring,
-    ← one_div, ← mul_div_mul_left _ _ (sub_ne_zero.mpr (show x ≠ 1 from hx)),mul_one]
+    show (x-1)/( (x-1)*(x*(x+2))) = 1 / (x*(x+2)) by
+      simpa using mul_div_mul_left (1:ℝ) (x*(x+2)) (sub_ne_zero.mpr (show x ≠ 1 from hx))]
+  simp
 
 -- @58:57-60 EighthOverFourthDifferences
 theorem exercise_2_1_6_d :
     Tendsto (fun x : ℝ => (x^8-1)/(x^4-1)) (𝓝[≠] 1) (𝓝 2) := by
   have h := (theorem_2_1_4 ((approach 1).pow 4) (tendsto_const_nhds (x := (1:ℝ)))).1
-  simp only [Pi.add_apply] at h
   norm_num at h
   refine h.congr' ?_
   filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds
     (lt_mem_nhds (by norm_num : (0:ℝ) < 1))] with x hx hp
   have ne := sub_ne_zero.mpr (show x ≠ 1 from hx)
   have p : 0 < x := hp
+  simp only [Pi.add_apply]
   rw [show x^4-1 = (x-1)*(x+1)*(x^2+1) by ring]
   field_simp
   ring
@@ -213,7 +215,7 @@ theorem exercise_2_1_9_c (h : Tendsto f (𝓝[>] c) (𝓝 L)) :
 theorem exercise_2_1_10_a (h : Tendsto f F (𝓝 L)) (n : ℕ) :
     Tendsto (fun x => f x ^ n) F (𝓝 (L^n)) := by
   induction n with
-  | zero => simp
+  | zero => simp; exact tendsto_const_nhds
   | succ n ih => simpa only [pow_succ,Pi.mul_def] using (theorem_2_1_4 ih h).2.2.1
 
 -- @59:13-16 PowerLimitByRadius
@@ -231,6 +233,7 @@ theorem exercise_2_1_10_b (h : RadiusTest f c L) (n : ℕ) :
     have hu := lt_min_iff.mp (u hx (lt_min_iff.mp d).1)
     have hv : |f x ^ n-L^n| < ε/K := v hx (lt_min_iff.mp d).2
     have a : |f x| < |L|+1 := by linarith [abs_sub_abs_le_abs_sub (f x) L]
+    dsimp only
     rw [pow_succ,pow_succ,show f x^n*f x-L^n*L =
       (f x^n-L^n)*f x+L^n*(f x-L) by ring]
     refine (abs_add_le _ _).trans_lt ?_
@@ -255,7 +258,7 @@ theorem exercise_2_1_13_a (u : Tendsto f (𝓝[<] c) (𝓝 L))
   have e := half_pos (dist_pos.mpr h)
   obtain ⟨r,hr,p⟩ := mem_nhdsLT_iff_exists_Ioo_subset.mp (Metric.tendsto_nhds.mp u _ e)
   obtain ⟨s,hs,q⟩ := mem_nhdsLT_iff_exists_Ioo_subset.mp (Metric.tendsto_nhds.mp v _ e)
-  obtain ⟨x,hx,k⟩ := exists_between (max_lt hr hs)
+  obtain ⟨x,hx,k⟩ := exists_between (max_lt (mem_Iio.mp hr) (mem_Iio.mp hs))
   have a : dist (f x) L < dist L M/2 := p ⟨(max_lt_iff.mp hx).1,k⟩
   have b : dist (f x) M < dist L M/2 := q ⟨(max_lt_iff.mp hx).2,k⟩
   linarith [dist_triangle_left L M (f x)]
@@ -328,7 +331,7 @@ theorem p052_l12 {u v : ℝ → EReal} {s t : EReal}
     (b : s ≠ ⊥ ∨ t ≠ ⊥) : Tendsto (fun x => u x-v x) F (𝓝 (s-t)) := by
   have h := exercise_2_1_28 p q.neg (by simpa [Ne,EReal.neg_eq_bot_iff] using a)
     (by simpa [Ne,EReal.neg_eq_top_iff] using b)
-  simpa only [sub_eq_add_neg, Pi.add_apply, Pi.neg_apply] using h
+  simpa only [sub_eq_add_neg, Pi.add_apply, Pi.neg_apply] using! h
 
 -- @61:3-7 ExtendedLimitProduct
 abbrev exercise_2_1_29 := @EReal.Tendsto.mul

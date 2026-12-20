@@ -12,7 +12,7 @@ lemma majorize (h : Summable y) (e : ∀ᶠ n in atTop, |x n| ≤ y n) : absolut
   absoluteBridge.mpr (Summable.of_norm_bounded_eventually_nat h
     (by simpa [Real.norm_eq_abs] using e))
 lemma squareMajor (C : ℝ) (e : ∀ᶠ n in atTop, |x n| ≤ C/(n:ℝ)^2) : absolute x :=
-  majorize (by simpa [← mul_div_assoc] using
+  majorize (by simpa [div_eq_mul_inv] using!
     ((Real.summable_one_div_nat_pow.mpr (by decide : 1 < 2))).mul_left C :
       Summable (fun n : ℕ => C/(n:ℝ)^2)) e
 lemma harmonicFails : ¬seriesConv (fun n => 1/(n:ℝ)) :=
@@ -63,28 +63,27 @@ theorem exercise_4_3_8_c : ¬seriesConv (fun n => (1-exp (-(n:ℝ))*log n)/n) :=
   exact ⟨by positivity,div_le_div_of_nonneg_right (by linarith) (by positivity)⟩
 -- @239:52-55 CosineTermsApproachOne
 theorem exercise_4_3_8_d : ¬seriesConv (fun n => cos (π/(n:ℝ)^2)) :=
-  noSumOfNonzero (by simpa using (continuous_cos.tendsto 0).comp
-    ((tendsto_const_div_atTop_nhds_zero_nat π).comp (tendsto_pow_atTop (by decide : 2 ≠ 0)))) one_ne_zero
+  noSumOfNonzero (by
+    simpa [Function.comp_def] using ((continuous_cos.tendsto 0).comp (angleZero.comp (tendsto_pow_atTop (by decide : 2 ≠ 0))))) one_ne_zero
 -- @239:56-59 SineOfInverseSquares
 theorem exercise_4_3_8_e : seriesConv (fun n => sin (π/(n:ℝ)^2)) := by
   apply proposition_2_5_15
   apply squareMajor π
   filter_upwards with n
-  simpa [abs_of_nonneg (by positivity : 0 ≤ π/(n:ℝ)^2)] using abs_sin_le_abs (x := π/(n:ℝ)^2)
+  exact (abs_sin_le_abs (x := π/(n:ℝ)^2)).trans_eq (abs_of_nonneg (by positivity))
 -- @239:60-63 TangentWithHarmonicWeight
 theorem exercise_4_3_8_f : seriesConv (fun n => 1/(n:ℝ)*tan (π/n)) := by
   apply proposition_2_5_15
   apply squareMajor (2*π)
-  have t : Lim (fun n => cos (π/(n:ℝ))) 1 := by simpa using (continuous_cos.tendsto 0).comp angleZero
+  have t : Lim (fun n => cos (π/(n:ℝ))) 1 := by simpa [Function.comp_def] using (continuous_cos.tendsto 0).comp angleZero
   filter_upwards [eventually_gt_atTop 0,t.eventually (lt_mem_nhds (by norm_num : (1:ℝ)/2 < 1))]
     with n hn h
   have d : 0 < cos (π/(n:ℝ)) := by linarith
-  rw [tan_eq_sin_div_cos,abs_mul,abs_div,abs_of_pos d,abs_of_pos (by positivity : 0 < 1/(n:ℝ))]
-  have e : |sin (π/n)| ≤ π/n := by simpa [abs_of_pos (by positivity : 0 < π/(n:ℝ))]
-    using abs_sin_le_abs (x := π/n)
+  rw [tan_eq_sin_div_cos,abs_mul,abs_of_pos (by positivity : 0 < 1/(n:ℝ)),abs_div,abs_of_pos d]
+  have e : |sin (π/n)| ≤ π/n := by simpa only [abs_of_pos (by positivity : 0 < π/(n:ℝ))] using abs_sin_le_abs (x := π/n)
   calc
     _ ≤ 1/(n:ℝ)*((π/n)/(1/2)) := by gcongr
-    _ = _ := by field_simp; ring
+    _ = _ := by field_simp <;> ring
 -- @239:64-67 CotangentTermsDoNotVanish
 theorem exercise_4_3_8_g : ¬seriesConv (fun n => 1/(n:ℝ)*(cos (π/n)/sin (π/n))) := by
   have t := ((continuous_cos.tendsto 0).comp angleZero).div
@@ -92,7 +91,7 @@ theorem exercise_4_3_8_g : ¬seriesConv (fun n => 1/(n:ℝ)*(cos (π/n)/sin (π/
   rw [cos_zero,sinc_zero,mul_one] at t
   refine noSumOfNonzero (a := 1/π) (t.congr' ?_) (by positivity)
   filter_upwards [eventually_gt_atTop 0] with n hn
-  simp only [Function.comp_apply,sinc_of_ne_zero (by positivity : π/(n:ℝ) ≠ 0)]
+  simp only [Pi.div_apply,Function.comp_apply,sinc_of_ne_zero (by positivity : π/(n:ℝ) ≠ 0)]
   rw [show π*(sin (π/n)/(π/n)) = n*sin (π/n) by field_simp]
   simp [div_eq_mul_inv,mul_assoc,mul_comm,mul_left_comm]
 -- @239:68-70 LogarithmicNumerator
@@ -100,8 +99,9 @@ theorem exercise_4_3_8_h : seriesConv (fun n => log n/(n:ℝ)^2) := by
   rw [proposition_2_5_6 2]
   have h := (Bruckner.ElementaryRealAnalysis.Chapter03.exercise_3_6_2_f 2 (-1)).mpr
     (.inl (by norm_num))
-  simpa [Tail,definition_2_1_14,Bruckner.ElementaryRealAnalysis.Chapter03.PositiveTest.next,
-    rpow_neg_one,div_eq_mul_inv,mul_comm] using h
+  unfold Tail definition_2_1_14
+  simpa [Bruckner.ElementaryRealAnalysis.Chapter03.PositiveTest.next,
+    rpow_neg_one,div_eq_mul_inv,mul_comm] using! h
 
 -- @240:61-65 OscillationInBothQuadraticTerms
 theorem exercise_4_3_15_a (θ : ℝ) : seriesConv (fun n => (2+sin (n*θ))/((n:ℝ)^2+sin (n*θ))) := by
@@ -123,7 +123,7 @@ theorem exercise_4_3_15_b (p : 0 < r) :
   · have t := invN.const_add 1; rw [add_zero] at t
     refine t.congr' ?_
     filter_upwards [eventually_gt_atTop 0] with n hn
-    rw [Pi.div_apply,mul_div_cancel_right₀ _ (by positivity)]; field_simp
+    rw [Pi.div_apply,abs_of_pos p]; field_simp
   · filter_upwards with n; constructor <;> positivity
 -- @240:70-72 HyperbolicTermsStayLarge
 theorem exercise_4_3_15_c (p : 0 < r) :
@@ -136,8 +136,9 @@ theorem exercise_4_3_15_c (p : 0 < r) :
 lemma logShift (p : ℝ) : seriesConv (fun n => ((n:ℝ)+log n)/(n^2*log n^p)) ↔ 1 < p := by
   let m := Bruckner.ElementaryRealAnalysis.Chapter03.PositiveTest.next
   rw [proposition_2_5_6 2,← example_4_3_7_log]
-  have d (n) : 1 < m n := by unfold m Bruckner.ElementaryRealAnalysis.Chapter03.PositiveTest.next
-                                exact_mod_cast (by omega : 1 < n+2)
+  have d (n) : 1 < m n := by
+    unfold m Bruckner.ElementaryRealAnalysis.Chapter03.PositiveTest.next
+    exact_mod_cast (by omega : 1 < n+2)
   refine corollary_4_3_12 (a := 1) ?_ one_pos ?_
   · filter_upwards with n
     have e := log_pos (d n); have k := one_pos.trans (d n)
@@ -148,7 +149,7 @@ lemma logShift (p : ℝ) : seriesConv (fun n => ((n:ℝ)+log n)/(n^2*log n^p)) �
     refine h.congr' (Eventually.of_forall fun n => ?_)
     have e := log_pos (d n); have k := one_pos.trans (d n)
     change 1+log (m n)/m n = ((m n+log (m n))/((m n)^2*log (m n)^p))/(1/(m n*log (m n)^p))
-    field_simp; ring
+    field_simp <;> ring
 -- @240:73-75 TwoLogFactors
 theorem exercise_4_3_15_d : seriesConv (fun n => ((n:ℝ)+log n)/(n^2*log n^2)) := by
   simpa using (logShift 2).mpr (by norm_num)
@@ -202,7 +203,7 @@ theorem exercise_4_3_17_d : ¬seriesConv (fun n => ((n:ℝ)+(-1)^n)/(n*(n+1))) :
 -- @241:24-28 FactorialOverGeometric
 theorem exercise_4_3_18_a (p : 0 < r) : ¬seriesConv (fun n => (n.factorial:ℝ)/r^n) := by
   intro h
-  have t := (proposition_2_5_9 h).mul (tendsto_pow_div_factorial_atTop r)
+  have t := (proposition_2_5_9 h).mul (FloorSemiring.tendsto_pow_div_factorial_atTop r)
   have e : Lim (fun n => (n.factorial:ℝ)/r^n*(r^n/n.factorial)) 1 :=
     tendsto_const_nhds.congr' (Eventually.of_forall fun n => by field_simp)
   exact one_ne_zero (show (1:ℝ) = 0 by simpa using tendsto_nhds_unique e t)
@@ -263,7 +264,8 @@ theorem exercise_4_3_25_a : absolute (fun n => (-1:ℝ)^n*(1/(n*log n^2))) := by
     abs_of_nonneg (by positivity)
   simp only [Tail,definition_2_1_14,abs_mul,abs_pow,abs_neg,abs_one,one_pow,one_mul,
     e]
-  simpa [Bruckner.ElementaryRealAnalysis.Chapter03.PositiveTest.next] using h
+  unfold definition_2_1_14
+  simpa [Bruckner.ElementaryRealAnalysis.Chapter03.PositiveTest.next] using! h
 -- @242:10-12 GeometricallyDampedSine
 theorem exercise_4_3_25_b (θ : ℝ) : absolute (fun n => sin (n*θ)/2^n) := by
   apply majorize summable_geometric_two
@@ -271,7 +273,7 @@ theorem exercise_4_3_25_b (θ : ℝ) : absolute (fun n => sin (n*θ)/2^n) := by
   exact div_le_div_of_nonneg_right (abs_sin_le_one _) (by positivity)
 -- @242:39-42 ConditionalSixthAngle
 theorem exercise_4_3_27_b : Conditional (fun i => sin (idx i*π/6)/idx i) := by
-  simpa [Bruckner.ElementaryRealAnalysis.Chapter09.SinePowerTerm,idx,mul_div_assoc] using
+  simpa [Bruckner.ElementaryRealAnalysis.Chapter09.SinePowerTerm,Bruckner.ElementaryRealAnalysis.Chapter09.example_9_18_terms,Bruckner.ElementaryRealAnalysis.Chapter03.Advanced.index,idx,mul_div_assoc] using!
     (Bruckner.ElementaryRealAnalysis.Chapter09.p577_l33_corrected one_pos le_rfl (π/6)).mpr
       (by rw [sin_pi_div_six]; norm_num)
 -- @242:43-46 CosineWithSquareDecay

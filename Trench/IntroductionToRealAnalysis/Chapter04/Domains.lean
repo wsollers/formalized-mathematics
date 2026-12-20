@@ -50,8 +50,7 @@ theorem exercise_4_4_5_a :
       (pow_le_pow_left₀ (abs_nonneg _) e _)
   intro u
   have t : Lim (fun n : ℕ => sin n) 0 := boundarySmall (Ioo_mem_nhdsLT (by norm_num)) u
-    (fun n => by simpa [F] using (show Continuous (F n) by unfold F; fun_prop).continuousWithinAt
-      (s := Iio 1) (x := 1) |>.tendsto)
+    (fun n => by simpa [F] using ((show Continuous (F n) by unfold F; fun_prop).continuousWithinAt (s := Iio 1) (x := 1)).tendsto)
   have z : Lim (fun n : ℕ => sin (n+1:ℝ)) 0 := by
     simpa [Function.comp_def] using t.comp (tendsto_add_atTop_nat 1)
   have h := (z.abs.add t.abs)
@@ -99,8 +98,7 @@ theorem exercise_4_4_5_b :
   have k : UC F (fun _ => 1) (Ioo (0:ℝ) 1) := by
     refine p229_l35.mpr fun ε he => ?_
     obtain ⟨N,t⟩ := p229_l35.mp u ε he
-    exact ⟨N,fun n hn x hx => by simpa [f,abs_of_pos hx.1,hx.2] using
-      t n hn x ⟨hx.2.ne,by linarith [hx.1]⟩⟩
+    exact ⟨N,fun n hn x hx => by simpa [f,abs_of_pos hx.1,hx.2] using t n hn x ⟨hx.2.ne,by linarith [hx.1]⟩⟩
   have l : Lim (fun _ => (1:ℝ)/2) 1 := boundarySmall (Ioo_mem_nhdsLT zero_lt_one) k
     (fun n => by
       have d : ContinuousAt (F n) 1 := continuousAt_const.div
@@ -115,7 +113,7 @@ theorem exercise_4_4_5_c :
   intro F
   constructor
   · intro S s h
-    obtain ⟨d,p,q⟩ := gapAt s (a := 0) (fun z => lt_irrefl _ (h z))
+    obtain ⟨d,p,q⟩ := gapAt s (a := 0) (fun z => lt_irrefl _ (mem_Ioi.mp (h z)))
     have z : Lim (fun n => 1/((n:ℝ)^2*d)) 0 := by
       simpa [div_mul_eq_div_div,div_pow] using (invN.pow 2).div_const d
     apply smallOn z
@@ -123,7 +121,7 @@ theorem exercise_4_4_5_c :
     have v : 0 < x := h hx
     have b : d ≤ x := by simpa [abs_of_pos v] using q x hx
     rw [sinc_of_ne_zero v.ne',show F n x-sin x/x = -sin x/(x*(1+n^2*x)) by
-      unfold F; field_simp; ring,abs_div,abs_neg,abs_of_pos (by positivity)]
+      unfold F; field_simp; ring,abs_div,abs_neg,abs_of_pos (by positivity : 0 < x*(1+n^2*x))]
     have d' : |sin x| ≤ x := by simpa [abs_of_pos v] using (abs_sin_le_abs (x := x))
     calc
       _ ≤ x/(x*(1+n^2*x)) := by gcongr
@@ -180,21 +178,21 @@ theorem exercise_4_4_7_f :
     have v := t N le_rfl x hx
     rw [id_eq,abs_sub_comm] at v
     have k := abs_sub (x-N*sin (x/N)) (-(N*sin (x/N)))
-    rw [sub_neg_eq_add,sub_add_cancel,abs_neg,abs_mul,abs_of_nonneg (Nat.cast_nonneg _)] at k
+    rw [sub_neg_eq_add,sub_add_cancel,abs_neg,abs_mul,abs_of_nonneg (Nat.cast_nonneg (α := ℝ) N)] at k
     linarith [mul_le_of_le_one_right (Nat.cast_nonneg (α := ℝ) N) (abs_sin_le_one (x/N))]
   rintro ⟨r,h⟩
   have l : Lim (fun n => |r|^3/6*(1/(n:ℝ))^2) 0 := by
     simpa using (invN.pow 2).const_mul (|r|^3/6)
   apply smallOn l
   filter_upwards [eventually_gt_atTop 0] with n hn x hx
-  rw [id_eq,show n*sin (x/n)-x = n*(sin (x/n)-x/n) by field_simp; ring,
+  rw [id_eq,show n*sin (x/n)-x = n*(sin (x/n)-x/n) by field_simp <;> ring,
     abs_mul,abs_of_pos (by positivity : 0 < (n:ℝ))]
   apply (mul_le_mul_of_nonneg_left (sineErr _) (by positivity : 0 ≤ (n:ℝ))).trans
   rw [abs_div,abs_of_pos (by positivity : 0 < (n:ℝ))]
   have b := (h x hx).trans (le_abs_self _)
   calc
     _ ≤ n*((|r|/n)^3/6) := by gcongr
-    _ = _ := by field_simp; ring
+    _ = _ := by field_simp <;> ring
 
 -- @566:23-23 ScaledCosineOnBoundedSets
 theorem answer_4_4_7_g (h : ∃ r : ℝ, ∀ x ∈ S, |x| ≤ r) :
@@ -212,7 +210,7 @@ theorem answer_4_4_7_g (h : ∃ r : ℝ, ∀ x ∈ S, |x| ≤ r) :
     · simp [w]
     rw [abs_mul,abs_of_nonneg (Nat.cast_nonneg _)]
     refine (mul_le_mul_of_nonneg_left abs_sin_le_abs (by positivity)).trans ?_
-    rw [abs_div,abs_of_nonneg (Nat.cast_nonneg _)]; field_simp
+    rw [abs_div,abs_of_nonneg (Nat.cast_nonneg (α := ℝ) n)]; field_simp <;> exact le_rfl
   have y : |n*sin (x/2/n)+x/2| ≤ |r|+1 := by
     apply (abs_add_le _ _).trans
     rw [abs_div,abs_of_pos (by norm_num : (0:ℝ) < 2)] at d ⊢
@@ -229,7 +227,7 @@ theorem answer_4_4_7_h (p : 0 < r) (h : ∀ x ∈ S, x = 0 ∨ r ≤ |x|) :
     UC (fun n x => n*x*exp (-(n:ℝ)*x^2)) (fun _ => 0) S := by
   have t := (tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero 1 _ (sq_pos_of_pos p)).comp
     (tendsto_natCast_atTop_atTop (R := ℝ))
-  apply smallOn (by simpa [Function.comp_def] using t.mul_const r :
+  apply smallOn (by simpa [Function.comp_def,mul_comm,Lim] using t.mul_const r :
     Lim (fun n => (n:ℝ)*exp (-(n:ℝ)*r^2)*r) 0)
   have k := (tendsto_natCast_atTop_atTop (R := ℝ)).eventually (eventually_ge_atTop (1/r^2))
   filter_upwards [k] with n hn x hx

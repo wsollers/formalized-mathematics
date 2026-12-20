@@ -14,7 +14,7 @@ private lemma inverse_jet (o : IsOpen U) (w : IsOpen V)
     (a : ContDiffOn ℝ ∞ f U) (b : ContDiffOn ℝ ∞ g V) (m : MapsTo f U V)
     (l : LeftInvOn g f U) {x : E} (hx : x ∈ U) :
     LeftInverse (fderiv ℝ g (f x)) (fderiv ℝ f x) := by
-  have eq : g ∘ f =ᶠ[𝓝 x] id := (o.mem_nhds hx : ∀ᶠ y in 𝓝 x, y ∈ U).mono fun _ hy => l hy
+  have eq : g ∘ f =ᶠ[𝓝 x] id := (eventually_mem_set.mpr (o.mem_nhds hx)).mono fun _ hy => l hy
   intro v
   rw [← ContinuousLinearMap.comp_apply,← fderiv_comp x
     ((b.contDiffAt (w.mem_nhds (m hx))).differentiableAt (by simp))
@@ -145,7 +145,7 @@ theorem p072_l10 (o : IsOpen U) (w : IsOpen V) (d : definition_1_4_1 U V f g)
   rw [eq] at smooth
   have image : f '' (U ∩ f ⁻¹' M) = M := by
     rw [← eq,image_image]
-    exact Subset.antisymm (by rintro _ ⟨x,hx,rfl⟩; rw [comp_apply,j (s hx)]; exact hx)
+    exact Subset.antisymm (by rintro _ ⟨x,hx,rfl⟩; dsimp only; rw [j (s hx)]; exact hx)
       fun x hx => ⟨x,hx,j (s hx)⟩
   refine ⟨smooth,fun p hp r hr => ?_⟩
   have t := push_equation w o b a n m j l s hr

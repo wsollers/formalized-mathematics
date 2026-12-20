@@ -105,7 +105,7 @@ theorem p221_l42 (a : Orientation M k) {K : Set (R n)} (hc : IsCompact K)
     exact ((contMDiff_iff_contDiff.mp (ρ i).contMDiff).contDiffAt.comp x
       (c.smooth x hx)).contDiffWithinAt
   intro i
-  exact (closure_minimal (fun p hp => subset_tsupport (ρ i) hp)
+  exact (closure_minimal (t := (Subtype.val ⁻¹' tsupport (ρ i) : Set M)) (fun p hp => subset_tsupport (ρ i) hp)
     ((isClosed_tsupport (ρ i)).preimage (continuous_subtype_val (p := M)))).trans
     (fun p hp => hr i hp)
 abbrev CompactSupportDivision := @p221_l42
@@ -149,7 +149,7 @@ lemma local_integrable (r : Division a g ι) (hg : ∀ S, SmoothFunction M k (g 
   have cf : ContinuousOn f (source c) :=
     ((Complex.continuous_ofReal.comp_continuousOn (r.smooth i c).continuousOn).mul
       (hg S c).continuousOn).mul (Complex.continuous_ofReal.comp_continuousOn (minor_cont c _))
-  have hf := (cf.mono sub').integrableOn_compact ct'
+  have hf : IntegrableOn f (c.back '' T) volume := (cf.mono sub').integrableOn_compact ct'
   have eq : EqOn f ((c.back '' T).indicator f) (source c) := by
     intro t ht
     by_cases hm : t ∈ c.back '' T
@@ -199,7 +199,7 @@ theorem p221_l67 {U N : Set (R k)} (hn : volume N = 0)
     ParametricIntegral φ (U \ N) g = ParametricIntegral φ U g := by
   have e : U \ N =ᵐ[volume] U := by
     filter_upwards [show ∀ᵐ t ∂volume, t ∉ N from ae_iff.mpr (by simpa using hn)] with t ht
-    simp [ht]
+    exact propext ⟨And.left, fun u => ⟨u,ht⟩⟩
   exact Finset.sum_congr rfl fun _ _ => setIntegral_congr_set e
 abbrev IgnoreNullParameters := @p221_l67
 
@@ -216,7 +216,7 @@ theorem p221_l68_chart (c : Patch M (k+1)) (g : Index n (k+1) → R n → ℂ) :
     have e := (boundary_in_chart c hx.1).mp hx.2
     exact ((edge_chart c hx.1 e).mp ⟨hx.1,e⟩).2
   have e : source c \ (c.φ ⁻¹' Boundary M (k+1)) = source c \ N := by
-    ext x; simp [N]; tauto
+    ext x; simp [N]
   rw [e]
   exact p221_l67 (measure_mono_null sub (p221_l68 k)) _ _
 abbrev IgnoreIntrinsicBoundary := @p221_l68_chart
@@ -238,13 +238,13 @@ abbrev StandardOrientation := @p222_l03
 
 theorem example_C_4 (U : Set (R n)) (f : R n → ℂ) :
     ParametricIntegral id U (fun _ => f) = ∫ x in U, f x := by
-  let s := powersetCard.ofFinEmbEquiv (OrderEmbedding.refl (Fin n))
+  let s := powersetCard.ofFinEmbEquiv ((OrderIso.refl (Fin n)).toOrderEmbedding)
   have e (t : Index n n) : t = s := by
     have univ (a : Index n n) : a.val = Finset.univ :=
       Finset.eq_of_subset_of_card_le (Finset.subset_univ _)
         (by simpa using (powersetCard.mem_iff.mp a.2).ge)
     exact Subtype.ext ((univ t).trans (univ s).symm)
-  have ord : ordered s = OrderEmbedding.refl (Fin n) := Equiv.symm_apply_apply _ _
+  have ord : ordered s = (OrderIso.refl (Fin n)).toOrderEmbedding := Equiv.symm_apply_apply _ _
   unfold ParametricIntegral p221_l20
   rw [Finset.sum_eq_single s]
   · have m (x : R n) : Minor id (ordered s) x = 1 := by

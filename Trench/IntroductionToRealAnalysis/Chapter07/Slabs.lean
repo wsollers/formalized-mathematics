@@ -24,7 +24,7 @@ lemma inverseData (e : A.det ≠ 0) (a b : X ι) :
   rw [mulVec_mulVec,A.nonsing_inv_mul d,one_mulVec]
 
 theorem exercise_7_3_24_a (e : A.det ≠ 0) (h : a ≤ b) :
-    Jordan (slabs A a b) ∧ Content (slabs A a b) = BoxVolume a b / |A.det| := by
+    Jordan (slabs A a b) ∧ Lebl.BasicAnalysis2.Chapter10.Content (slabs A a b) = BoxVolume a b / |A.det| := by
   obtain ⟨d,w⟩ := inverseData e a b
   obtain ⟨j,v⟩ := proposition_10_7_1 A⁻¹.toLin' isCompact_Icc.isBounded (convex_Icc a b)
   rw [w] at j v
@@ -36,7 +36,7 @@ theorem exercise_7_3_24_a (e : A.det ≠ 0) (h : a ≤ b) :
 theorem p527_l34 {n : ℕ} {M : Matrix (Fin (n+1)) (Fin (n+1)) ℝ}
     (u v : X (Fin (n+1))) (e : M.det ≠ 0) (h : ∀ i, u 0 ≤ v i) :
     let T := {x | ∀ i, (M *ᵥ x) i ∈ Set.Icc (u 0) (v i)}
-    Jordan T ∧ Content T = (∏ i, (v i-u 0)) / |M.det| := by
+    Jordan T ∧ Lebl.BasicAnalysis2.Chapter10.Content T = (∏ i, (v i-u 0)) / |M.det| := by
   intro T
   have w : T = slabs M (fun _ => u 0) v := by
     ext x; simp [T,slabs,Pi.le_def,forall_and]
@@ -44,7 +44,7 @@ theorem p527_l34 {n : ℕ} {M : Matrix (Fin (n+1)) (Fin (n+1)) ℝ}
   exact exercise_7_3_24_a (a := fun _ => u 0) (b := v) e h
 
 theorem p527_l35 [Nonempty ι] (A : Matrix ι ι ℝ) (h : ¬ a ≤ b) :
-    slabs A a b = ∅ ∧ Jordan (slabs A a b) ∧ Content (slabs A a b) = 0 := by
+    slabs A a b = ∅ ∧ Jordan (slabs A a b) ∧ Lebl.BasicAnalysis2.Chapter10.Content (slabs A a b) = 0 := by
   have e : slabs A a b = ∅ := by
     apply eq_empty_of_forall_notMem
     intro x hx
@@ -76,7 +76,7 @@ theorem exercise_7_3_24_b_corrected (e : A.det ≠ 0) (h : a ≤ b) (c : X ι) :
     let f := fun x : X ι => c ⬝ᵥ x
     let d := Aᵀ⁻¹ *ᵥ c
     OnRegion (slabs A a b) f ∧
-      RegionInt (slabs A a b) f = Content (slabs A a b)/2 * ∑ i, d i*(a i+b i) := by
+      RegionInt (slabs A a b) f = Lebl.BasicAnalysis2.Chapter10.Content (slabs A a b)/2 * ∑ i, d i*(a i+b i) := by
   intro f d
   obtain ⟨ne,w⟩ := inverseData e a b
   have v := linearFormula (f := f) (A := A⁻¹) isCompact_Icc
@@ -90,7 +90,7 @@ theorem exercise_7_3_24_b_corrected (e : A.det ≠ 0) (h : a ≤ b) (c : X ι) :
 
 theorem exercise_7_3_9 {a b c d l u p q : ℝ} (e : a*d-b*c ≠ 0) (h : l < u) (k : p < q) :
     let S := {x : X (Fin 2) | a*x 0+b*x 1 ∈ Icc l u ∧ c*x 0+d*x 1 ∈ Icc p q}
-    Jordan S ∧ Content S = (u-l)*(q-p)/|a*d-b*c| := by
+    Jordan S ∧ Lebl.BasicAnalysis2.Chapter10.Content S = (u-l)*(q-p)/|a*d-b*c| := by
   intro S
   let A : Matrix (Fin 2) (Fin 2) ℝ := !![a,b;c,d]
   have m : A.det = a*d-b*c := by simp [A,det_fin_two]
@@ -105,13 +105,13 @@ theorem exercise_7_3_9 {a b c d l u p q : ℝ} (e : a*d-b*c ≠ 0) (h : l < u) (
 
 theorem exercise_7_3_10 :
     let S := slabs (!![2,3,-2;-1,5,0;-2,4,0] : Matrix (Fin 3) (Fin 3) ℝ) ![1,5,1] ![2,7,6]
-    Jordan S ∧ Content S = 5/6 := by
+    Jordan S ∧ Lebl.BasicAnalysis2.Chapter10.Content S = 5/6 := by
   intro S
   have p := exercise_7_3_24_a (A := !![2,3,-2;-1,5,0;-2,4,0])
-    (by norm_num [det_fin_three]) (show (![1,5,1] : X (Fin 3)) ≤ ![2,7,6] by
+    (by norm_num [Matrix.cons_val_two,det_fin_three]) (show (![1,5,1] : X (Fin 3)) ≤ ![2,7,6] by
       intro i; fin_cases i <;> norm_num)
   refine ⟨p.1,p.2.trans ?_⟩
-  norm_num [BoxVolume,p091_l17,Fin.prod_univ_succ,det_fin_three]
+  norm_num [BoxVolume,p091_l17,Fin.prod_univ_three,Matrix.cons_val_two,det_fin_three]
 
 theorem example_7_3_6 :
     let S := slabs (!![1,1;1,-2] : Matrix (Fin 2) (Fin 2) ℝ) ![1,0] ![2,3]

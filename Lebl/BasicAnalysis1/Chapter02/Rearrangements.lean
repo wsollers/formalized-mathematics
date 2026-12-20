@@ -58,7 +58,7 @@ theorem available (h : Conditional x) (k : ℕ) (S : Finset ℕ) :
     _ ≤ ∑ i ∈ Finset.range n ∪ S, mass x k i :=
       Finset.sum_le_sum_of_subset_of_nonneg Finset.subset_union_left
         (fun i _ _ => massPos x k i)
-    _ = _ => (Finset.sum_subset Finset.subset_union_right
+    _ = _ := (Finset.sum_subset Finset.subset_union_right
       (fun i _ e => zeroOff (f i e))).symm
 
 variable (h : Conditional x) (T : Sequence)
@@ -155,7 +155,7 @@ theorem advances (k N : ℕ) (start : phase h T N = k) :
       _ ≤ ∑ i ∈ Finset.range m ∪ used h T n, mass x k i :=
         Finset.sum_le_sum_of_subset_of_nonneg Finset.subset_union_left
           (fun i _ _ => massPos x k i)
-      _ = _ => by
+      _ = _ := by
         symm; apply Finset.sum_subset Finset.subset_union_right
         intro i hi ne
         apply zeroOff
@@ -197,7 +197,7 @@ def perm := Equiv.ofBijective (order h T) ⟨injective h T,surjective h T⟩
 theorem fixed (a : ℝ) : OrderedSum (Rearrange x (perm h (fun _ => a))) a := by
   let C : Sequence := fun _ => a
   have d (n : ℕ) : (phase h C (n+1)%2 = 0 ↔ total h C (n+1) ≤ a) := by
-    rw [phaseStep]; unfold crossed; dsimp [C]
+    rw [phaseStep]; unfold crossed; rw [show C (phase h C n) = a from rfl]
     by_cases e : phase h C n % 2 = 0
     · have l : (phase h C n+1)%2 = 1 := by omega
       by_cases u : a < total h C (n+1)
@@ -256,6 +256,7 @@ theorem everyLimit (a : ℝ) :
     by_contra! bad
     obtain ⟨m,t,g⟩ := above n
     apply g.not_ge
+    clear g
     induction m,t using Nat.le_induction with
     | base => exact d
     | succ m t ih => exact bad (m+1) (by omega) ih
@@ -276,7 +277,7 @@ theorem example_2_6_4 : Conditional altH ∧
     ∀ a, ∃ σ : Equiv.Perm ℕ, OrderedSum (Rearrange altH σ) a := by
   have h : Conditional altH := by
     obtain ⟨b,t⟩ := exercise_2_5_8
-    exact ⟨⟨-b,by simpa [altH] using scaleOrdered (-1) t⟩,
+    exact ⟨⟨-b,by unfold altH; simpa using scaleOrdered (-1) t⟩,
       by simpa [absolute,altH] using p093_l34.2⟩
   exact ⟨h,exercise_2_6_3 h⟩
 abbrev HarmonicEveryTarget := example_2_6_4
@@ -286,10 +287,11 @@ theorem p103_l114 : Tendsto (prefixSum (fun i => 1/(2*idx i-1))) atTop atTop ∧
   have p (i) : 0 < 2*idx i-1 := by unfold idx; linarith
   refine ⟨(p092_l30 (fun i => (one_div_pos.mpr (p i)).le)).2.2 exercise_2_5_3_b,?_⟩
   have d := harmonicComparison (x := fun i => 1/(2*idx i))
-    (fun i => by unfold idx; positivity) 2 (by intro i; unfold reciprocal idx; field_simp)
+    (fun i => by unfold idx; positivity) 2 (by intro i; unfold reciprocal idx; field_simp; exact le_rfl)
   have t := (p092_l30 (x := fun i => 1/(2*idx i))
     (fun i => by unfold idx; positivity)).2.2 d
-  simpa [prefixSum,neg_div,Function.comp_def] using tendsto_neg_atTop_atBot.comp t
+  unfold prefixSum at *
+  simpa [neg_div,Function.comp_def] using tendsto_neg_atTop_atBot.comp t
 abbrev OppositeHarmonicTails := p103_l114
 
 def harmonicTrace (a : ℝ) : List ℝ → ℝ → ℝ → ℝ → Prop
@@ -298,10 +300,15 @@ def harmonicTrace (a : ℝ) : List ℝ → ℝ → ℝ → ℝ → Prop
       if s ≤ a then d = p ∧ harmonicTrace a ds (s+1/p) (p+2) q
       else d = -q ∧ harmonicTrace a ds (s-1/q) p (q+2)
 
+set_option maxHeartbeats 1200000 in
 theorem p104_l16 :
     let ds : List ℝ := [1,3,-2,5,7,9,-4,11,13,-6,15,17,19,-8]
     harmonicTrace (6/5) ds 0 1 2 ∧ |(ds.map (fun d => 1/d)).sum - 6/5| ≤ (1:ℝ)/8 := by
-  norm_num [harmonicTrace,List.sum_cons,abs_le]
+  dsimp only
+  constructor
+  · repeat' (rw [harmonicTrace]; split <;> norm_num at *)
+    exact True.intro
+  norm_num [List.sum_cons,abs_le]
 abbrev FourteenTermError := p104_l16
 
 def wandering := Rearrange altH (Walk.perm example_2_6_4.1 Walk.wide)

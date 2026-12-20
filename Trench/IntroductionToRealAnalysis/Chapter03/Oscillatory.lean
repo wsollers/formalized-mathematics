@@ -9,7 +9,7 @@ variable {p q : ℝ} {f F : ℝ → ℝ}
 
 theorem rp_cont (p : ℝ) : ContinuousOn (kernel p) (Ici 1) := by
   intro x hx
-  have e := zero_lt_one.trans_le hx
+  have e := zero_lt_one.trans_le (mem_Ici.mp hx)
   exact (continuousAt_const.div (continuousAt_rpow_const _ _ (.inl e.ne'))
     (rpow_pos_of_pos e p).ne').continuousWithinAt
 
@@ -18,18 +18,20 @@ theorem rp_dec (p : ℝ) (e : 0 < p) : AntitoneOn (kernel p) (Ici 1) :=
     (rpow_le_rpow (zero_le_one.trans hx) l e.le)
 
 theorem rp_zero (e : 0 < p) : Tendsto (kernel p) atTop (𝓝 0) := by
-  simpa [kernel,one_div] using (tendsto_rpow_atTop e).inv_tendsto_atTop
+  unfold kernel
+  simpa [one_div] using! (tendsto_rpow_atTop e).inv_tendsto_atTop
 
 theorem rp_diff (p : ℝ) :
     DerivativesOn (kernel p) (fun t => -p*kernel (p+1) t) (Ici 1) := by
   intro x hx
-  have h := zero_lt_one.trans_le hx
+  have h := zero_lt_one.trans_le (mem_Ici.mp hx)
   have A := (hasDerivAt_rpow_const (x := x) (p := p) (.inl h.ne')).inv (rpow_pos_of_pos h p).ne'
-  simp only [kernel,one_div]
-  convert A.hasDerivWithinAt using 1
+  unfold kernel
+  simp only [one_div]
+  convert! A.hasDerivWithinAt using 1
   rw [rpow_sub_one h.ne',rpow_add_one h.ne']
   have b := rpow_pos_of_pos h p
-  field_simp; ring
+  field_simp <;> ring
 
 theorem bounded_periodic_power (C : Continuous f) (D : ∀ x, HasDerivAt F (f x) x)
     (B : ∀ x, |F x| ≤ 1) (p : ℝ) (e : 0 < p) :
@@ -62,7 +64,7 @@ theorem nondecay (C : Continuous f) (H : ¬ Conv f 1 atTop) (p : ℝ) (e : p ≤
   exact (p188_l43 (lemma_5_2_7 hx C.continuousOn) (fun y hy => by
     have l := zero_lt_one.trans_le hy.1
     have z := rpow_pos_of_pos l p
-    simp only [kernel,rpow_neg l.le]; field_simp)).2
+    simp only [Pi.mul_apply,kernel,rpow_neg l.le]; field_simp)).2
 
 theorem sine_diverges : ¬ Conv sin 1 atTop := by
   rintro ⟨L,t⟩
@@ -70,7 +72,7 @@ theorem sine_diverges : ¬ Conv sin 1 atTop := by
     apply (t.const_sub (cos 1)).congr'
     filter_upwards [eventually_ge_atTop (1:ℝ)] with x hx
     rw [primitive hx continuous_sin.continuousOn (F := fun x => -cos x)
-      (fun t _ => by simpa using (hasDerivAt_cos t).neg)]; ring
+      (fun t _ => by simpa using! (hasDerivAt_cos t).neg)]; ring
   have z : Tendsto (fun x => x-π/2) atTop atTop := by
     apply tendsto_atTop.mpr
     intro b
@@ -86,8 +88,8 @@ theorem example_3_4_15 (q : ℝ) (e : 0 < q) : ¬ Conv (fun x => x^q*sin x) 1 at
   have C : ContinuousOn (fun t => sin t*kernel (-q) t) (Icc 1 x) :=
     continuous_sin.continuousOn.mul (kernelContinuous _ zero_lt_one)
   symm
-  exact (p188_l43 (lemma_5_2_7 hx C) (fun t ht => by
-    simp [kernel,rpow_neg (zero_le_one.trans ht.1),mul_comm])).2
+  exact (p188_l43 (g := fun t => t^q*sin t) (lemma_5_2_7 hx C) (fun t ht => by
+    simp [kernel,rpow_neg (zero_le_one.trans ht.1),mul_comm])).2.symm
 abbrev GrowingAmplitudeCannotRestoreConvergence := example_3_4_15 -- 173:39-57
 
 def PhaseBlocks (f : ℝ → ℝ) :=
@@ -118,7 +120,7 @@ theorem phase_mass (C : Continuous f) (D : ∀ x, HasDerivAt F (f x) x) {c : ℝ
 theorem p171_l33 : PhaseBlocks sin ∧ PhaseBlocks cos := by
   constructor
   · apply phase_mass continuous_sin (F := fun x => -cos x)
-      (fun x => by simpa using (hasDerivAt_cos x).neg) (c := π) (by linarith [pi_gt_three])
+      (fun x => by simpa using! (hasDerivAt_cos x).neg) (c := π) (by linarith [pi_gt_three])
     intro n; simp [cos_add,cos_nat_mul_pi]
   apply phase_mass continuous_cos hasDerivAt_sin (c := π/2) (by linarith [pi_gt_three])
   intro n; simp [sin_add,cos_nat_mul_pi]
@@ -132,11 +134,11 @@ theorem p171_l34 (n : ℕ) :
     intro x hx
     have h := sin_nonneg_of_nonneg_of_le_pi (sub_nonneg.mpr hx.1)
       (show x-n*π ≤ π by linarith [hx.2])
-    rw [← abs_of_nonneg h,sin_sub_nat_mul_pi,abs_mul,abs_pow]
+    dsimp only; rw [← abs_of_nonneg h,sin_sub_nat_mul_pi,abs_mul,abs_pow]
     simp
   have C : Continuous (fun t => sin (t-n*π)) := by fun_prop
   have D (x : ℝ) : HasDerivAt F (sin (x-n*π)) x := by
-    simpa [F] using ((hasDerivAt_id' x).sub_const (n*π)).cos.neg
+    simpa [F] using! ((hasDerivAt_id' x).sub_const (n*π)).cos.neg
   rw [(p188_l43 (lemma_5_2_7 e C.continuousOn) E).2,everywhere C D]
   norm_num [F,show (n+1:ℝ)*π-n*π = π by ring]
 abbrev AbsoluteSineAreaOnEachHalfTurn := p171_l34 -- 171:33-40
@@ -155,10 +157,10 @@ theorem p171_l41 (n : ℕ) :
   | zero =>
     simp only [Finset.range_zero,Finset.sum_empty,Nat.cast_zero,zero_add,one_mul,mul_zero,
       div_self (show (2:ℝ) ≠ 0 by norm_num),log_one]
-    refine ⟨le_rfl,(exercise_3_3_13 h (I _ le_rfl _ h.le h.le)
+    refine ⟨le_rfl,(exercise_3_3_13 h (I _ (mem_Ici.mpr le_rfl) _ (mem_Ici.mpr h.le) h.le)
       (fun _ hx => div_nonneg (abs_nonneg _) (zero_le_one.trans hx.1))).2 1
         (left_mem_Icc.mpr h.le) ((C.mono Icc_subset_Ici_self) _ (left_mem_Icc.mpr h.le)) ?_⟩
-    simpa [F] using abs_pos.mpr (sin_pos_of_pos_of_lt_pi zero_lt_one h).ne'
+    simpa [F] using! abs_pos.mpr (sin_pos_of_pos_of_lt_pi zero_lt_one h).ne'
   | succ n ih =>
     let x := ((n:ℝ)+1)*π
     let y := ((n:ℝ)+2)*π
@@ -184,7 +186,7 @@ theorem p171_l41 (n : ℕ) :
     · rw [log_div (by positivity) (by positivity)] at ih ⊢
       linarith [ih.1]
     rw [mul_add,show ((n:ℝ)+1+1)*π = y by unfold y; ring]
-    exact (add_lt_add_of_lt_of_le ih.2 B).trans_eq (I.split le_rfl X (X.trans Y)).symm
+    exact (add_lt_add_of_lt_of_le ih.2 B).trans_eq (I.split (mem_Ici.mpr le_rfl) (mem_Ici.mpr X) (mem_Ici.mpr (X.trans Y))).symm
 abbrev HarmonicAndLogarithmicLowerBounds := p171_l41 -- 171:41-84
 
 theorem absolute_wave (C : Continuous f) (B : ∀ x, |f x| ≤ 1)
@@ -229,7 +231,7 @@ theorem example_3_4_14 (p : ℝ) :
   have C : Conv (fun x => sin x*kernel p x) 1 atTop ↔ 0 < p :=
     ⟨fun h => lt_of_not_ge fun z => nondecay continuous_sin sine_diverges p z h,
       bounded_periodic_power continuous_sin (F := fun x => -cos x)
-        (fun x => by simpa using (hasDerivAt_cos x).neg)
+        (fun x => by simpa using! (hasDerivAt_cos x).neg)
         (fun x => by simpa using abs_cos_le_one x) p⟩
   have H := local_cont ordConnected_Ici (continuous_sin.continuousOn.mul (rp_cont p))
   refine ⟨C,⟨fun t => ⟨C.mp t.2.1,le_of_not_gt (fun h =>
@@ -246,7 +248,7 @@ theorem exercise_3_4_18_a (p : ℝ) :
     have K := example_3_4_5.1
     exact example_3_4_5.2.2.1 ⟨_,(t.const_add (area cos 0 1)).congr' (by
       filter_upwards [eventually_ge_atTop (0:ℝ)] with x hx using
-        (K.split le_rfl zero_le_one hx).symm)⟩
+        (K.split (mem_Ici.mpr le_rfl) (mem_Ici.mpr zero_le_one) (mem_Ici.mpr hx)).symm)⟩
   have H := local_cont ordConnected_Ici (continuous_cos.continuousOn.mul (rp_cont p))
   refine ⟨h,⟨fun z => ⟨lt_of_not_ge fun w => nondecay continuous_cos n p w z.2.1,
     le_of_not_gt fun w => z.2.2 (h.mpr w).2⟩,fun z =>
@@ -259,9 +261,9 @@ theorem p172_l34 (p : ℝ) (x : ℝ) (hx : 1 ≤ x) :
       cos 1-cos x*kernel p x-p*area (fun t => cos t*kernel (p+1) t) 1 x := by
   have s := lemma_5_2_7 hx continuous_sin.continuousOn
   have c := lemma_5_2_7 hx continuous_cos.continuousOn
-  have i := (example_3_4_3 (p+1)).1 _ le_rfl _ hx hx
+  have i := (example_3_4_3 (p+1)).1 _ (mem_Ici.mpr le_rfl) _ (mem_Ici.mpr hx) hx
   have d : DerivativesOn (fun t => -cos t) sin (Icc 1 x) :=
-    fun t _ => by simpa using (hasDerivAt_cos t).neg.hasDerivWithinAt (s := Icc 1 x)
+    fun t _ => by simpa using! (hasDerivAt_cos t).neg.hasDerivWithinAt (s := Icc 1 x)
   have w := theorem_3_3_15 (fun t ht => (rp_diff p _ ht.1).mono Icc_subset_Ici_self)
     d (i.scale (-p)).1 s
   rw [show (fun t => sin t*kernel p t) = (fun t => kernel p t*sin t) from
@@ -278,7 +280,7 @@ theorem p172_l55 (e : 0 < p) :
   have C := (exercise_3_4_18_a (p+1)).1.mpr (by linarith)
   obtain ⟨L,T⟩ := theorem_3_4_9 (infEnd 1) C
   have Z := bounded_zero (Eventually.of_forall abs_cos_le_one) (rp_zero e)
-  refine ⟨C,L,⟨fun _ hx => C.1 _ le_rfl _ hx hx,T⟩,
+  refine ⟨C,L,⟨fun _ hx => C.1 _ (mem_Ici.mpr le_rfl) _ (mem_Ici.mpr hx) hx,T⟩,
     fun _ hx => (lemma_5_2_7 hx continuous_sin.continuousOn).mul
       (lemma_5_2_7 hx (kernelContinuous _ zero_lt_one)),?_⟩
   have W := (Z.const_sub (cos 1)).sub (T.const_mul p)

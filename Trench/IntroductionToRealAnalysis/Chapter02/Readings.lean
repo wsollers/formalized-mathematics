@@ -104,6 +104,7 @@ theorem p051_l06 (δ : ℝ) (h : 0 < δ) (M : ℝ) :
     exact ⟨x,u,v,e⟩
   obtain ⟨x,hx,p,r⟩ := pick 1 (by norm_num)
   obtain ⟨y,hy,s,t⟩ := pick (-1) (by norm_num)
+  simp only [one_div] at r t
   exact ⟨x,hx,y,hy,by simpa [q,r] using p,by simpa [q,t] using s,
     by simpa [q,r,div_neg] using p,by simpa [q,t,div_neg] using s⟩
 
@@ -329,7 +330,7 @@ theorem p099_l22 {g : ℝ → ℝ} {F : Filter ℝ} (h : p100_l13 f g F) (x : �
     have t : Tendsto (fun y => (u y)⁻¹) F (𝓝 0) :=
       v.elim (fun w => tendsto_inv_atTop_zero.comp w) (fun w => tendsto_inv_atBot_zero.comp w)
     simpa [div_eq_mul_inv] using (t.const_mul (u x)).const_sub 1
-  simpa using (vanish h.2).div (vanish h.1) one_ne_zero
+  simpa using! (vanish h.2).div (vanish h.1) one_ne_zero
 
 -- @562:57-57 ReciprocalDominanceExcludesNegativeEscape
 theorem answer_2_4_12_counterexample :
@@ -343,7 +344,7 @@ theorem answer_2_4_12_counterexample :
 theorem p106_l68_counterexample :
     ¬ ∃ u : ℕ → ℝ, u 1 = 0 ∧ ∀ n ≥ 1, u n = exp (u (n-1)) := by
   rintro ⟨u,p,q⟩
-  exact (exp_pos _).ne ((q 1 le_rfl).symm.trans p)
+  exact (exp_pos _).ne' ((q 1 le_rfl).symm.trans p)
 
 -- @106:68-68 ShiftedThresholdRecursion
 theorem p106_l68_corrected : (exp^[0]) 0 = 0 ∧
@@ -494,7 +495,7 @@ theorem p118_l42_counterexample :
     iteratedDeriv 2 (f ∘ g) 0 ≠ deriv f (g 0)*(iteratedDeriv 2 g 0/2) +
       iteratedDeriv 2 f (g 0)*(deriv g 0)^2 := by
   intro g f
-  have t : deriv g = fun y => 2*y := funext fun x => by simpa using (hasDerivAt_pow 2 x).deriv
+  have t : deriv g = fun y => 2*y := funext fun x => by simp [g]
   have u : deriv f = fun _ => 1 := funext fun x => (hasDerivAt_id' x).deriv
   refine ⟨⟨Eventually.of_forall fun y => ⟨Eventually.of_forall fun _ => trivial,
     by simpa [g] using (hasDerivAt_pow 2 y).differentiableAt⟩,?_⟩,
@@ -520,7 +521,7 @@ theorem p118_l42_corrected {g : ℝ → ℝ} (u : p082_l40 2 f (g a)) (v : p082_
   have n : DifferentiableAt ℝ (deriv g) a := by simpa using v.2
   have w := ((m.hasDerivAt.comp a t).fun_mul n.hasDerivAt).congr_of_eventuallyEq e
   simp only [iteratedDeriv_succ,iteratedDeriv_zero]
-  rw [w.deriv]
+  rw [w.deriv,Function.comp_apply]
   ring
 
 -- @121:13-13 DifferencesAgreeWithDerivativesAtLowDegree
@@ -528,7 +529,7 @@ theorem p121_l13 (m n : ℕ) (u : m ≤ n) (x a h : ℝ) (p : 0 < h) :
     p120_l59 h n (fun t => (t-a)^m) x / h^n =
       iteratedDeriv n (fun t => (t-a)^m) x := by
   rw [exercise_2_5_19_corrected x a p m n u,
-    iteratedDeriv_comp_sub_const n (fun z : ℝ => z^m) a,iteratedDeriv_pow]
+    iteratedDeriv_comp_sub_const n (fun z : ℝ => z^m) a]; dsimp only; rw [iteratedDeriv_pow]
   rcases u.eq_or_lt with rfl|v
   · simp [Nat.descFactorial_self,p.ne']
   · simp [v.ne,Nat.descFactorial_eq_zero_iff_lt.mpr v]

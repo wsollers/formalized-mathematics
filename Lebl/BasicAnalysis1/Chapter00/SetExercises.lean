@@ -77,7 +77,7 @@ theorem exercise_0_3_8_b : (⋃ n : ℕ, ⋃ (_ : 1 ≤ n), p020_l25 n) = Ici 2 
   · rintro ⟨n, hn, k, hk, rfl⟩
     exact le_trans (by omega : 2 ≤ n + 1) (Nat.le_mul_of_pos_right _ hk)
   · intro hx
-    exact ⟨x - 1, by omega, 1, le_rfl, by rw [mul_one]; omega⟩
+    exact ⟨x - 1, by omega, 1, le_rfl, by rw [Nat.mul_one]; omega⟩
 
 abbrev AllIntegersFromTwo := exercise_0_3_8_b
 

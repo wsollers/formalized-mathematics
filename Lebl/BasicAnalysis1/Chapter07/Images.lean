@@ -9,7 +9,7 @@ variable {X Y : Type*} [MetricSpace X] [MetricSpace Y] {f : X → Y}
 
 theorem exercise_7_5_1_a [ConnectedSpace X] {g : X → ℕ} (h : Continuous g) :
     ∃ n, range g = {n} := by
-  obtain ⟨x⟩ := ‹Nonempty X›
+  obtain ⟨x⟩ := (inferInstance : Nonempty X)
   exact ⟨_,(subsingleton_iff_singleton (mem_range_self x)).mp
     (isConnected_range h).isPreconnected.subsingleton⟩
 abbrev CountingValuesAreConstant := @exercise_7_5_1_a -- 293:41-43 The discrete counting target forces singleton image from a connected source.
@@ -26,13 +26,13 @@ theorem exercise_7_5_2_a :
   constructor
   · intro x
     by_cases i : x = 0
-    · simp [i,diagonalRatio]
+    · unfold diagonalRatio; simp [i]; exact continuous_const
     · exact (continuous_const.mul continuous_id).div
         (continuous_const.add (continuous_id.pow 2)) fun y =>
           ne_of_gt (add_pos_of_pos_of_nonneg (sq_pos_of_ne_zero i) (sq_nonneg y))
   · intro y
     by_cases i : y = 0
-    · simp [i,diagonalRatio]
+    · unfold diagonalRatio; simp [i]; exact continuous_const
     · exact (continuous_id.mul continuous_const).div
         ((continuous_id.pow 2).add continuous_const) fun x =>
           ne_of_gt (add_pos_of_nonneg_of_pos (sq_nonneg x) (sq_pos_of_ne_zero i))

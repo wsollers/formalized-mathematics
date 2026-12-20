@@ -12,7 +12,7 @@ variable {f g : ℝ → ℝ} {L : Filter ℝ} {a b c : ℝ}
 
 theorem atOrigin (h : HasDerivAt f a 0) (z : f 0 = 0) :
     Tendsto (fun x => f x/x) (𝓝[≠] 0) (𝓝 a) := by
-  simpa [slope_def_field,z] using hasDerivAt_iff_tendsto_slope.mp h
+  simpa [slope_def_field,z,show slope f 0 = (fun x => (f x-f 0)/(x-0)) from funext fun x => slope_def_field f 0 x] using hasDerivAt_iff_tendsto_slope.mp h
 
 -- @100:21-31 SineOverArgument
 theorem example_2_4_1 : Tendsto (fun x => sin x/x) (𝓝[≠] 0) (𝓝 1) :=
@@ -20,7 +20,7 @@ theorem example_2_4_1 : Tendsto (fun x => sin x/x) (𝓝[≠] 0) (𝓝 1) :=
 
 -- @100:32-43 NegativeExponentialLeftTail
 theorem example_2_4_2 : Tendsto (fun x => exp (-x)/x) atBot atBot := by
-  simpa [Function.comp_def] using tendsto_neg_atTop_atBot.comp
+  simpa only [Function.comp_def,pow_one,div_neg,neg_neg] using tendsto_neg_atTop_atBot.comp
     ((tendsto_exp_div_pow_atTop 1).comp tendsto_neg_atBot_atTop)
 
 -- @100:44-64 ExponentialDominatesQuadratic
@@ -88,18 +88,19 @@ theorem sineSecond : Tendsto (fun x => (sin x-x)/x^2) (𝓝[≠] 0) (𝓝 0) := 
     norm_num at h
     refine h.congr' ?_
     filter_upwards [self_mem_nhdsWithin] with x (hx : x ≠ 0)
-    field_simp; ring
+    field_simp <;> ring
 
 -- @103:28-57 SineSingularTermsCancel
 theorem example_2_4_8 : Tendsto (fun x => sin x/x^2-1/x) (𝓝[≠] 0) (𝓝 0) := by
   refine sineSecond.congr' ?_
   filter_upwards [self_mem_nhdsWithin] with x (hx : x ≠ 0)
-  field_simp; ring
+  field_simp <;> ring
 
 -- @103:58-85 QuadraticOutgrowsLinear
 theorem example_2_4_9 : Tendsto (fun x : ℝ => x^2-x) atTop atTop := by
   refine tendsto_atTop_mono' _ ?_ tendsto_id
   filter_upwards [eventually_ge_atTop (2:ℝ)] with x hx
+  change x ≤ x^2-x
   nlinarith
 
 -- @104:3-16 ExponentViaLogProduct
@@ -116,13 +117,13 @@ def p104_l17 (f g : ℝ → ℝ) (L : Filter ℝ) :=
 -- @104:26-30 SelfPowerAtZero
 theorem example_2_4_10 : Tendsto (fun x : ℝ => x^x) (𝓝[>] 0) (𝓝 1) := by
   rw [← exp_zero]
-  exact p104_l03 self_mem_nhdsWithin (by simpa [mul_comm] using example_2_4_6)
+  exact p104_l03 self_mem_nhdsWithin (by simpa [mul_comm] using! example_2_4_6)
     (continuous_exp.tendsto 0)
 
 -- @104:31-47 UnitBaseReciprocalIncrement
 theorem example_2_4_11 : Tendsto (fun x : ℝ => x^(1/(x-1))) (𝓝[≠] 1) (𝓝 (exp 1)) := by
   refine p104_l03 ((approach 1).eventually (lt_mem_nhds zero_lt_one)) ?_ (continuous_exp.tendsto 1)
-  simpa [slope_def_field,one_div,div_eq_mul_inv] using
+  simpa [show slope log 1 = (fun x => (log x-log 1)/(x-1)) from funext fun x => slope_def_field log 1 x,one_div,div_eq_mul_inv] using
     hasDerivAt_iff_tendsto_slope.mp (hasDerivAt_log (one_ne_zero : (1:ℝ) ≠ 0))
 
 -- @104:48-105:5 VanishingExponentOnTail
@@ -189,7 +190,7 @@ theorem exercise_2_4_12 : Tendsto (fun x => 1/x+log (tan x)) (𝓝[>] 0) atTop :
   filter_upwards [self_mem_nhdsWithin,q.eventually (lt_mem_nhds zero_lt_one)] with x (h : 0 < x) p
   have m := (div_pos_iff_of_pos_right h).mp p
   simp only [Function.comp_def,log_div m.ne' h.ne']
-  field_simp; ring
+  field_simp <;> ring
 
 -- @105:70-72 CotangentCosecantCancellation
 theorem exercise_2_4_15 :
@@ -200,7 +201,7 @@ theorem exercise_2_4_15 :
   rw [div_one] at u
   refine u.congr' ?_
   filter_upwards [self_mem_nhdsWithin] with x (h : x ≠ 0)
-  rw [div_div_div_cancel_right₀ h,sub_div]
+  rw [Pi.div_apply,div_div_div_cancel_right₀ h,sub_div]
 
 -- @105:73-80 SineReciprocalCancellation
 theorem exercise_2_4_16 :
@@ -211,14 +212,15 @@ theorem exercise_2_4_16 :
   filter_upwards [self_mem_nhdsWithin,example_2_4_1.eventually (lt_mem_nhds zero_lt_one)]
     with x (h : x ≠ 0) p
   have m : sin x ≠ 0 := by intro e; rw [e,zero_div] at p; exact lt_irrefl _ p
-  field_simp; ring
+  simp only [Pi.div_apply]
+  field_simp <;> ring
 
 -- @105:90-92 ExponentialLimitAtZero
 theorem exercise_2_4_20 :
     Tendsto (fun x : ℝ => (1+x)^(1/x)) (𝓝[≠] 0) (𝓝 (exp 1)) := by
   refine p104_l03 (((approach 0).const_add 1).eventually
     (lt_mem_nhds (by norm_num : (0:ℝ) < 1+0))) ?_ (continuous_exp.tendsto 1)
-  simpa only [one_div,div_eq_mul_inv] using exercise_2_4_6
+  simpa only [one_div,div_eq_mul_inv,one_mul] using exercise_2_4_6
 
 -- @105:107-111 NestedLogarithmAtEuler
 theorem exercise_2_4_24 :
@@ -233,6 +235,7 @@ theorem exercise_2_4_24 :
   rw [one_div]
   refine w.congr' ?_
   filter_upwards [self_mem_nhdsWithin] with x (h : x ≠ exp 1)
+  simp only [Pi.div_apply,slope_def_field,log_exp,log_one,sub_zero,sub_self,sin_zero]
   exact div_div_div_cancel_right₀ (sub_ne_zero.mpr h) _ _
 
 -- @105:126-130 PowersOfLogGrowSlowerThanLinear
@@ -243,6 +246,7 @@ theorem exercise_2_4_27 (a : ℝ) :
 -- @105:131-133 HyperbolicDifference
 theorem exercise_2_4_28 : Tendsto (fun x => cosh x-sinh x) atTop (𝓝 0) := by
   refine tendsto_exp_neg_atTop_nhds_zero.congr' (Eventually.of_forall fun x => ?_)
+  dsimp only
   rw [cosh_sub_sinh]
 
 -- @106:3-5 SquaredLogarithmicIncrement
@@ -252,7 +256,7 @@ theorem exercise_2_4_31 :
   norm_num at t
   refine t.congr' ?_
   filter_upwards [eventually_gt_atTop (0:ℝ)] with x h
-  field_simp; ring
+  field_simp <;> ring
 
 -- @106:11-15 ExponentialDominatesEveryRealPower
 abbrev exercise_2_4_33 := tendsto_exp_div_rpow_atTop

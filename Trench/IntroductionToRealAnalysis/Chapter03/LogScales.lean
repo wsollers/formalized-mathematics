@@ -22,7 +22,7 @@ theorem ends_congr (w : EqOn f g s) (h : a ∈ s) (o : s.OrdConnected) :
     refine ⟨fun _ X _ Y z => (K X Y z).1,l,u,?_,?_,e⟩
     · intro ε z
       obtain ⟨c,hc,k⟩ := p ε z
-      exact ⟨c,hc,fun _ hx r => by rw [A hx h]; exact k _ hx r⟩
+      exact ⟨c,hc,fun _ hx r => by dsimp only; rw [A hx h]; exact k _ hx r⟩
     intro ε z
     obtain ⟨c,hc,k⟩ := q ε z
     exact ⟨c,hc,fun _ hx r => by rw [A h hx]; exact k _ hx r⟩
@@ -34,17 +34,17 @@ theorem ray_change (i : LocalOn f (Ici (g a))) (D : DerivativesOn g d (Ici a))
   have B : SurjOn g (Ici a) (Ici (g a)) := by
     intro y hy
     obtain ⟨z,hz,k⟩ := ((eventually_ge_atTop a).and (T.eventually (eventually_ge_atTop y))).exists
-    exact isPreconnected_Ici.intermediate_value (show a ∈ Ici a from le_rfl) hz
+    exact isPreconnected_Ici.intermediate_value (mem_Ici.mpr (le_refl a)) (mem_Ici.mpr hz)
       (fun x hx => (D x hx).continuousWithinAt) (show y ∈ Icc (g a) (g z) from ⟨hy,k⟩)
   apply exists_congr
   intro L
-  rw [theorem_3_4_13 ordConnected_Ici i D j (.inl m) (fun x hx => m le_rfl hx hx) B le_rfl,
+  rw [theorem_3_4_13 ordConnected_Ici i D j (.inl m) (fun x hx => m (mem_Ici.mpr le_rfl) hx hx) B (mem_Ici.mpr le_rfl),
     p174_l39 (infEnd (g a)),and_iff_right i]
 
 theorem no_power (p : ℝ) : ¬ ∃ L, EndsAt (kernel p) (Ioi 0) 1 L := by
   rintro ⟨L,i,l,u,h,k,e⟩
   apply exercise_3_4_4_e p
-  refine ⟨L,zero_lt_one,i,l,u,Metric.tendsto_nhds.mpr ?_,Metric.tendsto_nhds.mpr ?_,e⟩
+  refine ⟨L,mem_Ioi.mpr zero_lt_one,i,l,u,Metric.tendsto_nhds.mpr ?_,Metric.tendsto_nhds.mpr ?_,e⟩
   · intro ε t
     obtain ⟨c,hc,z⟩ := h ε t
     filter_upwards [Ioc_mem_nhdsGT (show 0 < c from hc)] with x hx
@@ -59,7 +59,7 @@ theorem exercise_3_4_9_e (p : ℝ) :
   let f := fun x : ℝ => 1/(x*log x^p)
   have H : ContinuousOn f (Ioi 1) := by
     intro x hx
-    have e := zero_lt_one.trans hx
+    have e := zero_lt_one.trans (mem_Ioi.mp hx)
     exact (continuousAt_const.div (continuousAt_id.mul
       ((continuousAt_log e.ne').rpow_const (.inl (log_pos hx).ne')))
       (mul_pos e (rpow_pos_of_pos (log_pos hx) p)).ne').continuousWithinAt
@@ -70,7 +70,7 @@ theorem exercise_3_4_9_e (p : ℝ) :
     (fun x _ => (hasDerivAt_exp x).hasDerivWithinAt)
     (local_cont ordConnected_Ioi continuous_exp.continuousOn)
     (.inl (fun _ _ _ _ e => exp_le_exp.mpr e)) (fun _ hx => one_lt_exp_iff.mpr hx) B
-    (show (1:ℝ) ∈ Ioi 0 from zero_lt_one)).mpr t
+    (show (1:ℝ) ∈ Ioi 0 from mem_Ioi.mpr zero_lt_one)).mpr t
   refine no_power p ⟨L,(ends_congr (g := kernel p) ?_ zero_lt_one ordConnected_Ioi).mp W⟩
   intro x hx
   have h := exp_pos x
@@ -88,7 +88,7 @@ theorem exercise_3_4_9_f (p : ℝ) :
       ((continuousAt_log hx.1.ne').abs.rpow_const (.inl h.ne')))
       (mul_pos hx.1 (rpow_pos_of_pos h p)).ne').continuousWithinAt
   have B : SurjOn (fun t => exp (-t)) (Ioi 0) (Ioo 0 1) :=
-    fun x hx => ⟨-log x,neg_pos.mpr (log_neg hx.1 hx.2),by rw [neg_neg,exp_log hx.1]⟩
+    fun x hx => ⟨-log x,neg_pos.mpr (log_neg hx.1 hx.2),by dsimp only; rw [neg_neg,exp_log hx.1]⟩
   have D : DerivativesOn (fun t => exp (-t)) (fun t => -exp (-t)) (Ioi 0) :=
     fun x _ => by simpa using (hasDerivAt_id' x).neg.exp.hasDerivWithinAt (s := Ioi 0)
   rintro ⟨L,t⟩
@@ -96,7 +96,7 @@ theorem exercise_3_4_9_f (p : ℝ) :
     (local_cont ordConnected_Ioi (by fun_prop))
     (.inr (fun _ _ _ _ e => exp_le_exp.mpr (neg_le_neg e)))
     (fun _ hx => ⟨exp_pos _,exp_lt_one_iff.mpr (neg_neg_of_pos hx)⟩) B
-    (show (1:ℝ) ∈ Ioi 0 from zero_lt_one)).mpr t
+    (show (1:ℝ) ∈ Ioi 0 from mem_Ioi.mpr zero_lt_one)).mpr t
   refine no_power p ⟨L,(ends_congr (g := kernel p) ?_ zero_lt_one ordConnected_Ioi).mp W⟩
   intro x hx
   have h := exp_pos (-x)
@@ -111,8 +111,8 @@ private theorem scales (n : ℕ) (h : ∀ x ≥ a, ∀ i ≤ n, 0 < p106_l63 i x
     ContinuousOn (logProduct n) (Ici a) ∧ Tendsto (p106_l63 n) atTop atTop := by
   induction n with
   | zero =>
-    exact ⟨fun x _ => by simpa [logProduct,p106_l63] using hasDerivAt_id' x,
-      by simp [logProduct,continuousOn_const],tendsto_id⟩
+    exact ⟨fun x _ => by simpa [logProduct,p106_l63] using! hasDerivAt_id' x,
+      by unfold logProduct; simp [continuousOn_const],tendsto_id⟩
   | succ n ih =>
     obtain ⟨D,C,T⟩ := ih (fun x hx i hi => h x hx i (Nat.le_succ_of_le hi))
     have B : logProduct (n+1) = fun x => logProduct n x*p106_l63 n x :=
@@ -180,9 +180,9 @@ theorem exercise_3_4_10 (k : ℕ) (p : ℝ)
   have B : Conv (kernel p) (G a) atTop ↔ Conv (kernel p) 1 atTop := by
     constructor
     · rintro ⟨L,t⟩
-      exact ⟨_,(p215_l24 (power_local p) P zero_lt_one (Ioi_mem_atTop 0)).1.mp t⟩
+      exact ⟨_,(p215_l24 (power_local p) P (mem_Ioi.mpr zero_lt_one) (Ioi_mem_atTop 0)).1.mp t⟩
     rintro ⟨L,t⟩
-    exact ⟨_,(p215_l24 (power_local p) zero_lt_one P (Ioi_mem_atTop 0)).1.mp t⟩
+    exact ⟨_,(p215_l24 (power_local p) (mem_Ioi.mpr zero_lt_one) P (Ioi_mem_atTop 0)).1.mp t⟩
   rw [← conv_power,← B,← U]
   apply exists_congr
   intro L
@@ -193,10 +193,10 @@ theorem exercise_3_4_10 (k : ℕ) (p : ℝ)
         (mul_pos (Z x hx) (rpow_pos_of_pos (h _ hx _ le_rfl) p)).ne'))
   have R : EqOn F (fun t => kernel p (G t)*|1/V t|) (Ici a) := by
     intro x hx
-    rw [abs_of_pos (one_div_pos.mpr (Z _ hx))]
+    dsimp only; rw [abs_of_pos (one_div_pos.mpr (Z _ hx))]
     simp [F,kernel,div_eq_mul_inv,mul_comm]
-  rw [← ends_congr R le_rfl ordConnected_Ici,p174_l39 (infEnd a)]
-  exact ⟨fun t => ⟨W,t.2⟩,fun t => ⟨fun _ e => W _ le_rfl _ e e,t.2⟩⟩
+  rw [← ends_congr R (mem_Ici.mpr le_rfl) ordConnected_Ici,p174_l39 (infEnd a)]
+  exact ⟨fun t => ⟨W,t.2⟩,fun t => ⟨fun _ e => W _ (mem_Ici.mpr le_rfl) _ (mem_Ici.mpr e) e,t.2⟩⟩
 abbrev IteratedLogarithmThreshold := @exercise_3_4_10 -- 177:40-47
 
 end Trench.IntroductionToRealAnalysis.Chapter03

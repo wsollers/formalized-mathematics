@@ -44,8 +44,8 @@ theorem exercise_3_4_25_c (p : ℝ) :
   intro f
   have C : ContinuousOn f (Ici 1) := by
     intro x hx
-    have e := zero_lt_one.trans_le hx
-    unfold f; fun_prop (disch := positivity)
+    have e := zero_lt_one.trans_le (mem_Ici.mp hx)
+    exact (continuousWithinAt_id.rpow_const (.inl e.ne')).mul (continuous_cos.continuousAt.comp_continuousWithinAt (continuousWithinAt_id.log e.ne'))
   have H := local_cont ordConnected_Ici C
   have E : (fun t => f (exp t)*exp t) = fun t => exp ((p+1)*t)*cos t := by
     ext t

@@ -79,7 +79,7 @@ theorem p135_l20 (o : IsOpen U) (k : IsCompact K) (s : K ⊆ U)
     refine ⟨(contDiffOn_const.sub c.contDiffOn).mul h,fun i x hx => ?_⟩
     have u := c.differentiable (by simp) x
     have w := (h.contDiffAt (m.mem_nhds hx)).differentiableAt (by simp)
-    rw [bar_mul (differentiableAt_const.sub u) w,bar_sub differentiableAt_const u,bar x hx i]
+    erw [bar_mul ((differentiableAt_const b).sub u) w,bar_sub (differentiableAt_const b) u,bar x hx i]
     simp [g,show B i (fun _ => b) x = 0 by simp [B,p132_l37,barred]]
   have extend (b : ℂ) (W) (e : ∀ x ∈ W, x ∉ U \ K → φ =ᶠ[𝓝 x] fun _ => b) :
       Solves W g (fun x => (b - φ x) * f x) := by
@@ -198,14 +198,14 @@ theorem p135_l11_convex (hn : 2 ≤ n) (o : IsOpen U) (k : IsCompact K) (s : K �
   obtain ⟨F,h,e⟩ := exercise_4_3_2 hn o k s d
   refine ⟨F,h,fun x hx => e x hx ?_⟩
   rcases K.eq_empty_or_nonempty with z|⟨a,ha⟩
-  · simpa [z] using unbounded_space (n := n) ⟨0,by omega⟩
+  · simpa [z,isPreconnected_univ.connectedComponentIn (mem_univ x)] using unbounded_space (n := n) ⟨0,by omega⟩
   let R (t : ℝ) := x + t • (x-a)
   have sub : R '' Ici 0 ⊆ Kᶜ := by
     rintro _ ⟨t,ht,rfl⟩ bad
     have u : 0 ≤ t := ht
     have p : 0 < 1 + t := by linarith
     have m := v ha bad (show 0 ≤ t/(1+t) by positivity)
-      (show 0 ≤ 1/(1+t) by positivity) (by field_simp)
+      (show 0 ≤ 1/(1+t) by positivity) (by field_simp; ring)
     apply hx.2
     convert m using 1
     unfold R
@@ -214,7 +214,7 @@ theorem p135_l11_convex (hn : 2 ≤ n) (o : IsOpen U) (k : IsCompact K) (s : K �
     calc
       x = (1 / (1+t) + t / (1+t)) • x := by rw [q,one_smul]
       _ = _ := by rw [add_smul]; abel
-  have hit : x ∈ R '' Ici 0 := ⟨0,le_rfl,by simp [R]⟩
+  have hit : x ∈ R '' Ici 0 := ⟨0,mem_Ici.mpr le_rfl,by simp [R]⟩
   have ray := (isPreconnected_Ici.image R (by unfold R; fun_prop)).subset_connectedComponentIn hit sub
   intro b
   obtain ⟨M,p,l⟩ := b.exists_pos_norm_lt

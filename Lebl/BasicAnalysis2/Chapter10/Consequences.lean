@@ -30,10 +30,11 @@ theorem p109_l21 (a b : X ι) {s : ℝ} (w : SideBound a b s) {x : X ι} (hx : x
   have u : SideBound (fun i => min (y i) 0) (fun i => max (y i) 0) (s/2) := by
     intro i
     unfold y
+    dsimp only
     cases le_total (x i-(a i+b i)/2) 0 with
     | inl k => rw [min_eq_left k,max_eq_right k]; linarith [hx.1 i,hx.2 i,w i]
     | inr k => rw [min_eq_right k,max_eq_left k]; linarith [hx.1 i,hx.2 i,w i]
-  simpa only [sub_zero,← mul_div_assoc] using
+  simpa only [sub_zero,← mul_div_assoc] using!
     (proposition_10_1_14 u (x := y) (y := 0)
       ⟨fun i => min_le_left _ _,fun i => le_max_left _ _⟩
       ⟨fun i => min_le_right _ _,fun i => le_max_right _ _⟩)
@@ -130,7 +131,7 @@ theorem p114_l50 {s u : Set (X ι)} {g : X ι → X ι} (h : IsCompact s) (o : I
   obtain ⟨t,c,_,a,b⟩ := exercise_10_5_6 h o k
   obtain ⟨M,z⟩ := c.exists_bound_of_continuousOn ((v.continuousOn_fderiv_of_isOpen o le_rfl).mono b)
   obtain ⟨δ,d,w⟩ := lebesgue_number_lemma_of_metric (ι := Unit) (c := fun _ => interior t) h
-    (fun _ => isOpen_interior) (by simpa using a)
+    (fun _ => isOpen_interior) (fun _ hx => mem_iUnion.mpr ⟨(),a hx⟩)
   refine ⟨t,c,b,δ,|M|+1,d,by positivity,fun x hx => ?_,fun y hy => ?_⟩
   · obtain ⟨_,e⟩ := w x hx; exact e.trans interior_subset
   linarith [z y hy,le_abs_self M]
@@ -150,7 +151,7 @@ theorem exercise_10_3_6_a [Nonempty ι] {s u : Set (X ι)} {g : X ι → X ι}
   have z : 0 < min (δ/2) (1/M) := by positivity
   obtain ⟨y,a,l,q,u⟩ := (proposition_10_3_2 volume _ z).mp n (ε/C) (ENNReal.div_pos p.ne' c₁)
   refine ⟨g ∘ y,fun j => M*a j,fun j => ⟨mul_pos m (l j).1,?_⟩,?_,?_⟩
-  · rw [mul_comm]; exact (lt_div_iff₀ m).mp (lt_min_iff.mp (l j).2).2
+  · dsimp only; rw [mul_comm]; exact (lt_div_iff₀ m).mp (lt_min_iff.mp (l j).2).2
   · rintro _ ⟨x,hx,rfl⟩
     obtain ⟨j,hj⟩ := mem_iUnion.mp (q hx)
     have sub : ball (y j) (a j) ⊆ t := by
@@ -238,7 +239,7 @@ theorem p119_l06 {s : Set (X ι)} {f : X ι → ℝ} (r : Riemann s f)
   have h := (theorem_10_4_3 r.1 r.2.1).mp r
   rw [p118_l38] at h
   refine ⟨r.1.of_isClosed_subset ?_ (fun _ hx => hx.1),
-    measure_mono_null (fun _ hx => ⟨hx.1,p.trans_le hx.2⟩) h⟩
+    measure_mono_null (t := {x ∈ s | 0 < Osc s f x}) (fun _ hx => ⟨hx.1,p.trans_le hx.2⟩) h⟩
   convert r.1.isClosed.inter (p118_l09 s f ε).isClosed_compl using 1
   ext x; simp
 abbrev LargeOscillationCompactNull := @p119_l06 -- 119:5-16 A fixed positive oscillation threshold cuts out a compact null set to which the finite covering result applies.
@@ -264,7 +265,7 @@ theorem p120_l50 (s : Set (X ι)) (f : X ι → ℝ) :
   constructor
   · rintro ⟨hx,p⟩
     have t : Tendsto (fun n : ℕ => ENNReal.ofReal (1/((n:ℝ)+1))) atTop (𝓝 0) := by
-      simpa using (ENNReal.continuous_ofReal.tendsto 0).comp
+      simpa [Function.comp_def] using (ENNReal.continuous_ofReal.tendsto 0).comp
         (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
     obtain ⟨n,a⟩ := (t.eventually (gt_mem_nhds p)).exists
     exact mem_iUnion.mpr ⟨n,hx,le_of_lt a⟩

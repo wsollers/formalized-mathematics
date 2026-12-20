@@ -57,7 +57,7 @@ theorem p172_l25 (hx : x ≠ c) (f : ℝ → ℝ) (n : ℕ) (I : Set ℝ) :
     ∃! M : ℝ, f x = taylorWithinEval f n I c x + M*(x-c)^(n+1) := by
   have ne := pow_ne_zero (n+1) (sub_ne_zero.mpr hx)
   refine ⟨Remainder f n I c x/(x-c)^(n+1),?_,fun M h => ?_⟩
-  · rw [div_mul_cancel₀ _ ne]; unfold Remainder p172_l19; ring
+  · dsimp only; rw [div_mul_cancel₀ _ ne]; unfold Remainder p172_l19; ring
   · rw [eq_div_iff ne]; unfold Remainder p172_l19; linarith
 abbrev UniqueFittedCoefficient := @p172_l25
 
@@ -150,6 +150,7 @@ theorem lagrange (ord : I.OrdConnected) (d : TimesDifferentiable n f I)
       grind
     · rw [← e,t, iteratedDerivWithin_succ' (n := n+1), Nat.factorial_succ (n+1)]
       push_cast
+      field_simp
       ring
 
 theorem theorem_4_3_2 (ab : a < b) (hf : ContDiffOn ℝ n f (Icc a b))

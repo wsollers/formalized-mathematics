@@ -43,7 +43,7 @@ theorem p075_l10 :
   refine ⟨(p075_l09 (0 : ℝ) 0).1, ⟨fun x => ⟨by positivity, by simp⟩, ?_, ?_⟩,
     by norm_num⟩
   · intro k x
-    rw [smul_eq_mul, abs_mul]
+    simp only [smul_eq_mul, abs_mul]
     ring
   · intro x y
     linarith [abs_add_le x y]

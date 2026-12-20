@@ -20,6 +20,7 @@ theorem p179_l25 {a b : ℝ} (h : a ≤ b) {f : ℝ → ℂ} (c : ContinuousOn f
   refine ⟨fun x => affineRemainder a b f (u x),?_,fun x hx => ?_,fun x hx => ?_⟩
   · exact (w.sub continuous_const).sub ((Complex.continuous_ofReal.comp v).mul continuous_const)
   · simp [u,min_eq_right hx.2,max_eq_right hx.1]
+  dsimp only
   rcases le_or_gt x 0 with l|l
   · rw [show u x = 0 by exact max_eq_left ((min_le_right ..).trans l)]
     exact (p179_l16 a b f).1
@@ -29,7 +30,7 @@ theorem p179_l25 {a b : ℝ} (h : a ≤ b) {f : ℝ → ℂ} (c : ContinuousOn f
 abbrev ContinuousPadding := @p179_l25 -- 179:24-25 Clamping the argument gives the continuous zero extension after removal of the chord.
 
 private theorem translatedPower {K : Type*} [RCLike K] (k : ℕ) (g : ℝ → K) (h : Continuous g) :
-    ∃ P : K[X], ∀ x : ℝ, P.eval x = ∫ t in (0:ℝ)..1, g t*((x:K)-t)^k := by
+    ∃ P : K[X], ∀ x : ℝ, P.eval (x:K) = ∫ t in (0:ℝ)..1, g t*((x:K)-t)^k := by
   induction k generalizing g with
   | zero => exact ⟨C (∫ t in (0:ℝ)..1, g t),fun _ => by simp⟩
   | succ k ih =>
@@ -42,10 +43,10 @@ private theorem translatedPower {K : Type*} [RCLike K] (k : ℕ) (g : ℝ → K)
       ← intervalIntegral.integral_sub (i.intervalIntegrable ..) (j.intervalIntegrable ..)]
     apply intervalIntegral.integral_congr
     intro t _
-    rw [pow_succ]; ring
+    dsimp only; rw [pow_succ]; ring
 
 theorem p180_l44 {K : Type*} [RCLike K] (g : ℝ → K) (h : Continuous g) (Q : K[X]) :
-    ∃ P : K[X], ∀ x : ℝ, P.eval x = ∫ t in (0:ℝ)..1, g t*Q.eval ((x:K)-t) := by
+    ∃ P : K[X], ∀ x : ℝ, P.eval (x:K) = ∫ t in (0:ℝ)..1, g t*Q.eval ((x:K)-t) := by
   induction Q using Polynomial.induction_on' with
   | monomial k r =>
     obtain ⟨P,p⟩ := translatedPower k (fun t => g t*r) (by fun_prop)
@@ -62,7 +63,7 @@ theorem p180_l44 {K : Type*} [RCLike K] (g : ℝ → K) (h : Continuous g) (Q : 
 abbrev TranslatePolynomialUnderIntegral := @p180_l44 -- 180:44-181:5 Translated polynomial kernels yield polynomials over the same scalar field by recursion on powers.
 
 theorem p181_l03 (g : ℝ → ℂ) (c : Continuous g) (n : ℕ) :
-    ∃ P : ℂ[X], ∀ x : ℝ, P.eval x = WeightedAverage g n x := by
+    ∃ P : ℂ[X], ∀ x : ℝ, P.eval (x:ℂ) = WeightedAverage g n x := by
   obtain ⟨P,h⟩ := p180_l44 g c (C (Normalization n : ℂ) * (1-X^2)^n)
   exact ⟨P,fun x => by simpa [WeightedAverage,p180_l06,DeltaPolynomial,p179_l33] using h x⟩
 abbrev BumpProducesPolynomial := p181_l03 -- 181:3-5 Specialize the translation argument to the normalized even polynomial.
@@ -82,7 +83,7 @@ theorem p181_l08 (n : ℕ) :
     integral_pow,one_pow,zero_pow (Nat.succ_ne_zero _),sub_zero] at low
   rw [← intervalIntegral.integral_add_adjacent_intervals (c.intervalIntegrable (-1) 0)
     (c.intervalIntegrable 0 1),half]
-  linarith
+  linarith [show 2/((n:ℝ)+1) = 2*(1/(n+1)) by ring]
 abbrev BumpMassLowerBound := p181_l08 -- 181:8-27 Compare the positive half with the corresponding power of a linear tent.
 
 theorem p181_l28 (n : ℕ) (p : 0 < n) : Normalization n ≤ ((n:ℝ)+1)/2 ∧ ((n:ℝ)+1)/2 ≤ n := by
@@ -158,7 +159,7 @@ theorem p181_l52 (c : Continuous g) (z : ∀ t ∉ Ioo (0:ℝ) 1, g t = 0) :
   apply lt_of_le_of_lt (intervalIntegral.norm_integral_le_of_norm_le (g := upper)
     (by norm_num : (-1:ℝ) ≤ 1) _ (upperC.intervalIntegrable ..))
   · unfold upper
-    rw [intervalIntegral.integral_add ((continuous_const.mul qc).intervalIntegrable ..)
+    rw [intervalIntegral.integral_add (Continuous.intervalIntegrable (u := fun t => ε/2*q t) (by fun_prop) ..)
       intervalIntegrable_const,intervalIntegral.integral_const_mul,mass,intervalIntegral.integral_const,
       smul_eq_mul]
     linarith
@@ -169,7 +170,7 @@ theorem p181_l52 (c : Continuous g) (z : ∀ t ∉ Ioo (0:ℝ) 1, g t = 0) :
   have pq : 0 ≤ q t := pos _ (Ioc_subset_Icc_self ht)
   rw [norm_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg pq]
   rcases lt_or_ge |t| δ with l|l
-  · have j := u mem' mem (by simpa [Real.dist_eq] using l.trans_le (min_le_left ..))
+  · have j := u _ mem' _ mem (by simpa [Real.dist_eq] using l.trans_le (min_le_left ..))
     rw [dist_eq_norm] at j
     have tp : 0 ≤ tail n := by
       have d : 0 ≤ δ := le_min p.le (by norm_num)
@@ -188,7 +189,7 @@ theorem p182_l34 (g : ℝ → ℂ) (h : Continuous g) (n : ℕ) :
   rw [← funext k]
   clear k
   induction P using Polynomial.induction_on' with
-  | monomial m c => simp only [eval_monomial]; fun_prop
+  | monomial m c => simp only [eval_monomial]; exact contDiff_const.mul (Complex.ofRealCLM.contDiff.pow m)
   | add P Q p q => simp only [eval_add]; exact p.add q
 abbrev SmoothPolynomialAverage := p182_l34 -- 182:33-36 The actual kernel need not have compact support: the computed polynomial average is smooth.
 
@@ -212,7 +213,8 @@ theorem p182_l36_counterexample :
     · exact mul_nonpos_of_nonpos_of_nonneg h (by linarith)
     exact mul_nonpos_of_nonneg_of_nonpos h.le (sub_nonpos.mpr (le_of_not_gt fun j => ht ⟨h,j⟩))
   · have d : HasDerivAt q (Normalization 1 * (0-2*x)) x := by
-      simpa [q,DeltaPolynomial,p179_l33] using
+      rw [show q = fun t => Normalization 1*(1-t^2) by funext t; simp [q,DeltaPolynomial,p179_l33]]
+      simpa [Pi.sub_def] using!
         ((hasDerivAt_const x (1:ℝ)).sub ((hasDerivAt_id' x).pow 2)).const_mul (Normalization 1)
     rw [d.deriv]
     simp [q,DeltaPolynomial,p179_l33]; ring

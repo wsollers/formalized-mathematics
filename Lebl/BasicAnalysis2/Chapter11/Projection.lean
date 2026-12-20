@@ -53,12 +53,16 @@ abbrev Synthesis := @p198_l18 -- 198:18-24 Partial projection uses a finite line
 variable (v : ι → E) (h : OrthonormalModes v) (s : Finset ι) (x : E)
 include h
 theorem p199_l03 (u : ι → ℂ) : ‖Synthesis v u s‖^2 = ∑ i ∈ s, ‖u i‖^2 := by
-  rw [← inner_self_eq_norm_sq ℂ]
+  apply Complex.ofReal_injective
+  have e := inner_self_eq_norm_sq_to_K (𝕜 := ℂ) (Synthesis v u s)
+  rw [RCLike.ofReal_eq_complex_ofReal] at e
+  rw [Complex.ofReal_pow,← e]
   unfold Synthesis p198_l18
-  rw [sum_inner,map_sum]
+  rw [sum_inner,Complex.ofReal_sum]
   refine Finset.sum_congr rfl fun i hi => ?_
   rw [inner_smul_left,h.inner_right_sum u hi]
   simp [Complex.conj_mul',Complex.sq_norm]
+  rw [← Complex.ofReal_pow,Complex.sq_norm]
 abbrev FiniteEnergy := @p199_l03 -- 199:3-25 A finite synthesis has squared norm equal to its coefficient energy.
 theorem p199_l29 (d : ι → ℂ) :
     ‖x-Synthesis v d s‖^2 =
@@ -84,7 +88,8 @@ theorem theorem_11_8_8 (d : ι → ℂ) :
   rw [p199_l29 v h s x d]
   refine ⟨le_add_of_nonneg_right (by positivity),?_⟩
   rw [eq_comm,add_eq_left,Finset.sum_eq_zero_iff_of_nonneg (fun i _ => sq_nonneg _)]
-  simp [sub_eq_zero,eq_comm]
+  simp [sub_eq_zero]
+  exact forall_congr' fun i => forall_congr' fun _ => eq_comm
 abbrev BestFiniteApproximation := @theorem_11_8_8 -- 198:25-199:68 The Fourier truncation uniquely minimizes squared error on the selected coordinates.
 theorem p199_l70 : ‖x-Synthesis v (Coordinates v x) s‖^2 =
     ‖x‖^2 - ∑ i ∈ s, ‖Coordinates v x i‖^2 := by
@@ -109,7 +114,8 @@ theorem p205_l03 {α : Type*} [MeasurableSpace α] (μ : Measure α) (f g : Lp �
   · have e := inner_self_eq_norm_sq_to_K (𝕜 := ℂ) f
     rw [MeasureTheory.L2.inner_def] at e
     simp_rw [inner_self_eq_norm_sq_to_K] at e
-    simp_rw [← Complex.ofReal_pow,integral_complex_ofReal] at e
+    have cast (a : ℝ) : (a : ℂ)^2 = ↑(a^2) := (Complex.ofReal_pow a 2).symm
+    simp_rw [RCLike.ofReal_eq_complex_ofReal,cast,integral_complex_ofReal] at e
     exact Complex.ofReal_injective e.symm
 abbrev IntegralRealization := @p205_l03 -- 205:3-84 Use restricted length or normalized Haar measure to recover the integral and norm formulas.
 

@@ -36,7 +36,7 @@ abbrev UnsignedSubstitution := @p134_l23 -- 134:16-35 On an injective C¹ interv
 
 theorem p134_l50 {a b : ℝ} (h : a ≤ b) (L : ℝ) :
     (fun t => L*t) '' Icc a b = uIcc (L*a) (L*b) ∧
-    volume.real ((fun t => L*t) '' Icc a b) = |L|*(b-a) := by
+    volume.real ((fun t => L*t) '' Icc a b) = |L| * (b-a) := by
   have c : ContinuousOn (fun t => L*t) (Icc a b) := by fun_prop
   have z : (fun t => L*t) '' Icc a b = uIcc (L*a) (L*b) := by
     rcases le_total 0 L with k|k
@@ -109,7 +109,7 @@ theorem p135_l22 (o : IsOpen u) (k : s ⊆ u) (c : IsCompact s) (d : ContDiffOn 
   obtain ⟨δ,p,h⟩ := Metric.uniformContinuousOn_iff.mp
     (c.uniformContinuousOn_of_continuous ((d.continuousOn_fderiv_of_isOpen o le_rfl).mono k))
     _ (div_pos e m)
-  exact ⟨δ,p,fun _ a _ b q => by rw [← dist_eq_norm]; exact h a b q⟩
+  exact ⟨δ,p,fun _ a _ b q => by rw [← dist_eq_norm]; exact h _ a _ b q⟩
 abbrev SmallDerivativeVariation := @p135_l22 -- 135:22-49 On the compact set a single distance cutoff controls the variation of every pair of derivatives.
 
 theorem p135_l55 {a b : X ι} (o : IsOpen u) (k : Icc a b ⊆ u)
@@ -264,11 +264,8 @@ theorem p137_l66 {α : Type} {T : α → Set (X ι)} (F : Finset α)
       have hd (k) (hk : k ∈ D) := h k (Finset.mem_insert_of_mem hk)
       have z : AEDisjoint volume (T i) (⋃ k ∈ D, T k) := by
         change volume (T i ∩ ⋃ k ∈ D, T k) = 0
-        rw [inter_iUnion]
-        apply measure_iUnion_null
-        intro k
-        rw [inter_iUnion]
-        exact measure_iUnion_null fun hk => e i k (fun u => hi (u.symm ▸ hk))
+        rw [inter_iUnion₂]
+        exact (measure_biUnion_null_iff D.countable_toSet).2 fun k hk => e i k (fun u => hi (u.symm ▸ hk))
       rw [Finset.set_biUnion_insert,Finset.sum_insert hi,
         setIntegral_union₀ z (D.measurableSet_biUnion
           (fun k _ => (q k).measurableSet)).nullMeasurableSet
@@ -303,14 +300,14 @@ theorem p137_l87 (o : IsOpen u) (d : ContDiffOn ℝ 1 g u) (i : InjOn g u)
   have e : HasStrictFDerivAt g A.toContinuousLinearMap x := by
     rw [r]; exact (d.contDiffAt (o.mem_nhds a)).hasStrictFDerivAt one_ne_zero
   have h : ∀ᶠ y in 𝓝 x, invFunOn g u (g y) = y :=
-    (o.mem_nhds a).mono fun _ hy => i.leftInvOn_invFunOn hy
+    (eventually_mem_set.mpr (o.mem_nhds a)).mono fun _ hy => i.leftInvOn_invFunOn hy
   have v := (e.to_local_left_inverse h).hasFDerivAt.fderiv
   refine ⟨h.self_of_nhds,?_⟩
   unfold Jac p134_l65
   rw [v,← r]
   change A.symm.toLinearEquiv.toLinearMap.det * A.toLinearEquiv.toLinearMap.det = 1
   rw [← LinearMap.det_comp,show A.symm.toLinearEquiv.toLinearMap.comp A.toLinearEquiv.toLinearMap =
-    LinearMap.id from by ext t : 1; exact A.symm_apply_apply t,LinearMap.det_id]
+    LinearMap.id from by apply LinearMap.ext; intro t; exact A.symm_apply_apply t,LinearMap.det_id]
 abbrev InverseJacobianProduct := @p137_l87 -- 137:87-91 At each nonsingular point the inverse on the image agrees locally with a differentiable inverse, and the two Jacobians multiply to one.
 
 theorem p137_l92 (o : IsOpen u) (k : s ⊆ u) (d : ContDiffOn ℝ 1 g u)
@@ -321,12 +318,13 @@ theorem p137_l92 (o : IsOpen u) (k : s ⊆ u) (d : ContDiffOn ℝ 1 g u)
   have h (x) (hx : x ∈ s) := p137_l87 o d i (k hx) (z x hx)
   constructor
   · rw [image_image]
-    exact Subset.antisymm (by rintro _ ⟨x,hx,rfl⟩; exact (h x hx).1.symm ▸ hx)
+    exact Subset.antisymm (by rintro _ ⟨x,hx,rfl⟩; change invFunOn g u (g x) ∈ s; rwa [(h x hx).1])
       (fun x hx => ⟨x,hx,(h x hx).1⟩)
   rintro _ ⟨x,hx,rfl⟩
   obtain ⟨a,b⟩ := h x hx
   change v (g x) = x at a
   change Jac v (g x) * Jac g x = 1 at b
+  dsimp only
   rw [a,mul_assoc,← abs_mul,mul_comm (Jac g x),b,abs_one,mul_one]
 abbrev InverseWeightCancellation := @p137_l92 -- 137:87-129 The inverse recovers the original domain, and pulling back the weighted function a second time cancels both absolute determinants pointwise.
 

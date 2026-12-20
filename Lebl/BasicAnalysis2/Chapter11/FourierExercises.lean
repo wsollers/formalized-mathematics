@@ -54,10 +54,10 @@ private theorem twoSides (d : 0 < δ)
   obtain ⟨B,b⟩ := r.exists_lipschitzOnWith one_ne_zero (convex_Icc ..) isCompact_Icc
   refine ⟨A+B+1,by positivity,fun t ht => ?_⟩
   rcases ht with ⟨p,q⟩
-  have u := a.dist_le_mul (show x-t ∈ Icc (x-δ) x from ⟨by linarith,by linarith⟩)
-    (show x ∈ Icc (x-δ) x from ⟨by linarith,le_rfl⟩)
-  have v := b.dist_le_mul (show x+t ∈ Icc x (x+δ) from ⟨by linarith,by linarith⟩)
-    (show x ∈ Icc x (x+δ) from ⟨le_rfl,by linarith⟩)
+  have u := a.dist_le_mul _ (show x-t ∈ Icc (x-δ) x from ⟨by linarith,by linarith⟩)
+    _ (show x ∈ Icc (x-δ) x from ⟨by linarith,le_rfl⟩)
+  have v := b.dist_le_mul _ (show x+t ∈ Icc x (x+δ) from ⟨by linarith,by linarith⟩)
+    _ (show x ∈ Icc x (x+δ) from ⟨le_rfl,by linarith⟩)
   rw [dist_eq_norm,Real.dist_eq,sub_right_comm,sub_self,zero_sub,abs_neg,abs_of_nonneg p] at u
   rw [dist_eq_norm,Real.dist_eq,add_sub_cancel_left,abs_of_nonneg p] at v
   exact ⟨u.trans (mul_le_mul_of_nonneg_right (by linarith [B.coe_nonneg]) p),
@@ -177,7 +177,7 @@ theorem exercise_11_8_4 (p : Function.Periodic f Turn) (h : CRI f (-π) π) (ε 
   have b : 0 < Turn := by unfold Turn; positivity
   obtain ⟨v,j⟩ := densePeriodic F (ε / Real.sqrt Turn) (by positivity)
   refine ⟨fun t => v (t : Torus),v.continuous.comp (AddCircle.continuous_mk' Turn),
-    fun t => by rw [AddCircle.coe_add_period],?_⟩
+    fun t => by dsimp only; rw [AddCircle.coe_add_period],?_⟩
   have w : ‖F - ContinuousMap.toLp 2 haarAddCircle ℂ v‖^2 < (ε / Real.sqrt Turn)^2 := by
     nlinarith [norm_nonneg (F - ContinuousMap.toLp 2 haarAddCircle ℂ v)]
   rw [periodError l v,div_pow,Real.sq_sqrt b.le,one_div,inv_mul_eq_div,
@@ -194,7 +194,9 @@ theorem exercise_11_8_10 :
   · have b (x) : 1-spiral x ≠ 0 := sub_ne_zero.mpr (fun e => by
       have h := a x; rw [← e,norm_one] at h; exact lt_irrefl _ h)
     exact Complex.imCLM.contDiff.comp ((contDiff_const.sub
-      (show ContDiff ℝ ∞ spiral by unfold spiral; fun_prop)).inv b)
+      (show ContDiff ℝ ∞ spiral by
+          have cast : ContDiff ℝ ∞ (fun x : ℝ => (x:ℂ)) := Complex.ofRealCLM.contDiff
+          unfold spiral; fun_prop)).inv b)
   intro x
   convert Complex.hasSum_im (hasSum_geometric_of_norm_lt_one (a x)) using 1
   funext n
@@ -245,7 +247,7 @@ private theorem primitiveSpectrumEstimate (p : Function.Periodic f Turn)
     exact continuous_const.add (intervalIntegral.continuous_primitive i 0)
   refine ⟨M*π,by positivity,fun n hn => ?_⟩
   let s := π/(n:ℝ)
-  have v : (1:ℝ) ≤ |(n:ℝ)| := by exact_mod_cast (show (1:ℤ) ≤ |n| by omega)
+  have v : (1:ℝ) ≤ |(n:ℝ)| := by exact_mod_cast (show (1:ℤ) ≤ |n| from Int.add_one_le_of_lt (abs_pos.mpr hn))
   have w : |s| = π/|(n:ℝ)| := by unfold s; rw [abs_div,abs_of_pos Real.pi_pos]
   have j : |s| ≤ π := w.le.trans (div_le_self Real.pi_pos.le v)
   let u := fun y => Mode (-n) y*f y
@@ -276,7 +278,7 @@ private theorem primitiveSpectrumEstimate (p : Function.Periodic f Turn)
           rcases mem_uIoc.mp ht with ht|ht <;> apply k <;> unfold Turn <;>
             constructor <;> linarith [ht.1,ht.2,(abs_le.mp j).1,(abs_le.mp j).2]))
   rw [intervalIntegral.integral_add (c.intervalIntegrable _ _)
-    ((c.comp (continuous_id.add continuous_const)).intervalIntegrable _ _),l,← two_smul ℝ,
+    ((show Continuous (fun x => u (x+s)) from c.comp (continuous_id.add continuous_const)).intervalIntegrable _ _),l,← two_smul ℝ,
     norm_smul,Real.norm_eq_abs,abs_of_pos (by norm_num : (0:ℝ) < 2),
     abs_of_pos (by linarith [Real.pi_pos] : 0 < π- -π)] at h
   rw [p194_l25,norm_smul,Real.norm_eq_abs,abs_of_pos (by unfold Turn; positivity),
@@ -310,9 +312,9 @@ abbrev PrimitiveSpectrumBound := @exercise_11_8_11 -- 207:9-19 A shift by half a
 
 private theorem evenKernel (N : ℕ) (s : ℝ) : Dirichlet N (-s) = Dirichlet N s := by
   unfold Dirichlet p200_l71
-  apply Finset.sum_bij' (fun i _ => -i) (fun i _ => -i)
-  · simp [frequencies]; intros; omega
-  · simp [frequencies]; intros; omega
+  refine Finset.sum_bij' (fun i _ => -i) (fun i _ => -i) ?_ ?_ ?_ ?_ ?_
+  · simp [frequencies] <;> intros <;> omega
+  · simp [frequencies] <;> intros <;> omega
   · simp
   · simp
   · intro i _; simp [Mode,p192_l17]
@@ -336,7 +338,7 @@ private theorem averageJump (a : AngularData f) (d : 0 < δ)
       (show t ∈ Ioc (-π) (-π+Turn) by rwa [w])
       (show (0:ℝ) ∈ Ioc (-π) (-π+Turn) by rw [w]; constructor <;> linarith [Real.pi_pos])
     simpa [G] using if_congr l (Eq.refl c) (Eq.refl (v t))
-  have m : G =ᵐ[volume.restrict (Ι (-π) π)] v := by
+  have m : G =ᵐ[volume.restrict (uIoc (-π) π)] v := by
     rw [uIoc_of_le (by linarith [Real.pi_pos])]
     filter_upwards [ae_restrict_mem measurableSet_Ioc,
       (volume.restrict (Ioc (-π) π)).ae_ne 0] with t ht n
@@ -358,7 +360,7 @@ private theorem averageJump (a : AngularData f) (d : 0 < δ)
     rw [zero_add,z t ⟨w.1,w.2.le⟩,show G 0 = c by simp [G]]
     rcases lt_trichotomy t 0 with l|l|l
     · rw [if_neg l.ne,abs_of_neg l]
-      simpa [v,u,sub_neg_eq_add,add_comm] using k (-t)
+      simpa [v,u,sub_eq_add_neg,add_comm] using k (-t)
         ⟨by linarith,by rw [← abs_of_neg l]; exact ht.1.le⟩
     · simp [l]
     rw [if_neg l.ne',abs_of_pos l]
@@ -370,12 +372,12 @@ private theorem averageJump (a : AngularData f) (d : 0 < δ)
         (fun t => u t*Dirichlet N t)
     rw [p201_l03 ga.2.1,p201_l29 a.2.1 a.1]
     simp_rw [zero_sub,evenKernel]
-    rw [intervalIntegral.integral_congr_ae_restrict (g := fun t => (u t+u (-t))*Dirichlet N t)
+    rw [intervalIntegral.integral_congr_ae_restrict (f := fun t => G t*Dirichlet N t)
+      (g := fun t => (u t+u (-t))*Dirichlet N t)
       (m.mul (EventuallyEq.rfl)),show (fun t => (u t+u (-t))*Dirichlet N t) =
         (fun t => u t*Dirichlet N t+u (-t)*Dirichlet N t) by funext; ring,
       intervalIntegral.integral_add (it.mul_continuousOn kc.continuousOn)
         (jt.mul_continuousOn kc.continuousOn),j,smul_add,two_mul]
-    rfl
   have q := (theorem_11_8_10 ga L).div_const (2:ℂ)
   simpa [iden,show G 0 = c by simp [G],mul_div_cancel_left₀] using q
 

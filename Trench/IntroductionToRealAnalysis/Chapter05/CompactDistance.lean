@@ -22,7 +22,7 @@ theorem exercise_5_1_22_closed :
     let K := fun i : ℕ => {x : E 2 | (i:ℝ) ≤ x 0}
     (∀ i, IsClosed (K i) ∧ (K i).Nonempty) ∧ Antitone K ∧ ⋂ i, K i = ∅ := by
   intro K
-  refine ⟨fun i => ⟨isClosed_le continuous_const (coord 0),⟨!₂[i,0],le_rfl⟩⟩,
+  refine ⟨fun i => ⟨isClosed_le continuous_const (coord 0),⟨!₂[i,0],by change (i:ℝ) ≤ i; exact le_rfl⟩⟩,
     fun i j h _ hj => le_trans (by exact_mod_cast h : (i:ℝ) ≤ j) hj,
     eq_empty_of_forall_notMem ?_⟩
   intro x h; obtain ⟨i,hi⟩ := exists_nat_gt (x 0); exact hi.not_ge (mem_iInter.mp h i)
@@ -104,10 +104,10 @@ theorem exercise_5_1_25_a (c : IsClosed S) (s : S.Nonempty) (k : IsCompact T)
   have m : Antitone K := by
     intro i j h y hy
     have u : (i:ℝ) ≤ j := by exact_mod_cast h
-    exact ⟨hy.1,hy.2.trans (add_le_add_right
-      (one_div_le_one_div_of_le (by positivity) (by linarith)) _)⟩
+    have w : 1/((j:ℝ)+1) ≤ 1/((i:ℝ)+1) := one_div_le_one_div_of_le (by positivity) (by linarith)
+    exact ⟨hy.1,hy.2.trans (add_le_add_right w d)⟩
   obtain ⟨y,hy⟩ := exercise_5_1_22 K
-    (fun _ => k.isClosed.inter (isClosed_le continuous_infDist_pt continuous_const))
+    (fun _ => k.isClosed.inter (isClosed_le (continuous_infDist_pt S) continuous_const))
     (k.isBounded.subset inter_subset_left) ne m
   have p := mem_iInter.mp hy
   obtain ⟨x,hx,e⟩ := exercise_5_1_24_a c s y
@@ -118,7 +118,7 @@ theorem exercise_5_1_25_a (c : IsClosed S) (s : S.Nonempty) (k : IsCompact T)
     obtain ⟨i,hi⟩ := exists_nat_one_div_lt (sub_pos.mpr l)
     have r : infDist y S ≤ d+1/((i:ℝ)+1) := (p i).2
     linarith
-  exact ⟨(le_antisymm u (csInf_le b w)) ▸ w,fun _ h => csInf_le b h⟩
+  exact ⟨(show infDist y S = sInf (p311_l43 S T) from le_antisymm u (csInf_le b w)) ▸ w,fun _ h => csInf_le b h⟩
 
 theorem exercise_5_1_25_b (c : IsClosed S) (s : S.Nonempty) (k : IsCompact T)
     (t : T.Nonempty) (d : Disjoint S T) : 0 < sInf (p311_l43 S T) := by
@@ -211,8 +211,8 @@ theorem exercise_5_1_27 (a : IsCompact S) (b : IsCompact T) :
   rw [continuous_piLp]
   intro i
   induction i using Fin.addCases with
-  | left j => simpa using (coord j).comp (continuous_fst (Y := E n))
-  | right j => simpa using (coord j).comp (continuous_snd (X := E n))
+  | left j => simpa [Function.comp_def,Fin.append] using! (coord j).comp (continuous_fst (Y := E n))
+  | right j => simpa only [PiLp.toLp_apply,Fin.append_right,Function.comp_def] using! (coord j).comp (continuous_snd (X := E n))
 
 abbrev NestedCompactSetsBySubsequence := @exercise_5_1_22 -- 311:3-7
 abbrev NestedRaysEscape := @exercise_5_1_22_closed -- 311:7-8

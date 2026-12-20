@@ -86,7 +86,7 @@ theorem proposition_B_18_corrected (u : Chapter00.Domain U) (d : DifferentiableO
   have ne : G a ≠ 0 := fun t => b (by rw [← E a (mem_ball_self l),t,zero_pow p.ne'])
   refine ⟨k,p,_,sub,isOpen_ball,mem_ball_self l,fun z => (z-a) * G z,
     (differentiableOn_id.sub_const a).mul D,?_,fun z hz => ?_⟩
-  · rw [(((hasDerivAt_id' a).sub_const a).mul
+  · rw [(((hasDerivAt_id' a).sub_const a).fun_mul
       (D.differentiableAt (ball_mem_nhds _ l)).hasDerivAt).deriv]
     simpa using ne
   rw [mul_pow,E z hz,← q z (sub hz)]

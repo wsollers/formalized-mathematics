@@ -39,10 +39,10 @@ lemma peakSin (d : ℕ) (p : 0 < d) (i : ℕ) (h : 2*(i+1) = d) :
     (Nat.mul_lt_mul_of_pos_left k (by omega)) _
   have w (n) : sin (↑(φ n+1)*π/d) = 1 := by
     rw [show φ n+1 = 2*d*n+(i+1) by simp [φ,add_assoc],angle d p,sin_add_nat_mul_two_pi,
-      show (↑(i+1:ℕ):ℝ)*π/d = π/2 by rw [← h]; push_cast; field_simp; ring,sin_pi_div_two]
+      show (↑(i+1:ℕ):ℝ)*π/d = π/2 by rw [← h]; push_cast; field_simp,sin_pi_div_two]
   constructor
   · apply peakRate (v := fun _ => 3) tendsto_const_nhds _ φ m
-    · filter_upwards with n; simp [w]; norm_num
+    · filter_upwards with n; rw [w]; norm_num
     · filter_upwards with n
       rw [abs_pow]
       exact ⟨pow_le_pow_left₀ (abs_nonneg _) (abs_le.mpr (by
@@ -50,7 +50,8 @@ lemma peakSin (d : ℕ) (p : 0 < d) (i : ℕ) (h : 2*(i+1) = d) :
   · intro s
     have l := (proposition_2_5_9 s).comp ((tendsto_add_atTop_nat 1).comp m.tendsto_atTop)
     have t : Lim (fun _ => (1:ℝ)) 0 := by
-      simpa [Function.comp_def,w,← mul_pow,show ((2:ℝ)+1)*(1/3) = 1 by norm_num] using l
+      simp only [Function.comp_def,w,← mul_pow,show ((2:ℝ)+1)*(1/3) = 1 by norm_num,one_pow] at l
+      exact l
     exact one_ne_zero (tendsto_nhds_unique tendsto_const_nhds t)
 
 -- @225:54-74 EighthTurnRootThreshold
@@ -76,10 +77,9 @@ theorem exercise_4_5_2_a :
       1+1/↑(evens n+1:ℕ) by field_simp,sq,pow_mul,mul_pow,abs_of_nonneg (by positivity)]
     norm_num; ring
   · filter_upwards [eventually_gt_atTop 0] with n hn
-    rw [show ((n:ℝ)+1)/n = 1+1/n by field_simp,sq,pow_mul,abs_mul,abs_pow,
-      abs_of_nonneg (by positivity : 0 ≤ ((1+1/(n:ℝ))^n)^n),mul_pow,mul_comm (3^n)]
+    rw [show ((n:ℝ)+1)/n = 1+1/n by field_simp,sq,pow_mul,abs_mul,abs_of_nonneg (by positivity : 0 ≤ ((1+1/(n:ℝ))^n)^n),abs_pow,mul_pow,mul_comm (3^n)]
     have k : |2+(-1:ℝ)^n| ≤ 3 := by
-      simpa [abs_pow] using abs_add_le (2:ℝ) ((-1)^n)
+      simpa [abs_pow,show (2:ℝ)+1 = 3 by norm_num] using abs_add_le (2:ℝ) ((-1)^n)
     exact ⟨mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (abs_nonneg _) k _) (by positivity),by positivity⟩
 
 lemma slowExp (g : ℕ → ℝ) (h : Lim (fun n => log (g n)/√(n:ℝ)) 0)
@@ -97,7 +97,7 @@ lemma slowExp (g : ℕ → ℝ) (h : Lim (fun n => log (g n)/√(n:ℝ)) 0)
 -- @286:10-11 RootExponentWithFixedBase
 theorem exercise_4_5_2_b : Radius (Power (fun n => (2:ℝ)^√(n:ℝ))) 1 := by
   apply slowExp _ _ (Eventually.of_forall fun _ => by norm_num)
-  simpa [← mul_div_assoc] using rootInv.const_mul (log 2)
+  simpa [div_eq_mul_inv] using! rootInv.const_mul (log 2)
 
 -- @286:12-17 TwelfthTurnPeaks
 theorem exercise_4_5_2_c : Radius (Power (fun n => (2+sin (n*π/6))^n)) (1/3) :=
@@ -116,13 +116,14 @@ theorem p221_l41 (p : ℝ) : Lim (ratio (fun n => (n:ℝ)^p)) 1 := by
   norm_num at w
   refine w.congr' ?_
   filter_upwards [eventually_gt_atTop 0] with n hn
-  simp only [ratio,Nat.cast_add,Nat.cast_one,abs_of_pos (rpow_pos_of_pos (by positivity) p)]
-  rw [show 1+1/(n:ℝ) = (n+1)/n by field_simp,div_rpow (by positivity) (by positivity)]
+  simp only [ratio,Nat.cast_add,Nat.cast_one,abs_of_pos (rpow_pos_of_pos (by positivity : 0 < (n:ℝ)+1) p),
+    abs_of_pos (rpow_pos_of_pos (by positivity : 0 < (n:ℝ)) p)]
+  rw [show 1+(n:ℝ)⁻¹ = (n+1)/n by field_simp,div_rpow (by positivity) (by positivity)]
 
 lemma weightedRadius (p : ℝ) : Radius (Power (fun n => (n:ℝ)^p)) 1 := by
-  have k : ∀ᶠ n in atTop, (n:ℝ)^p ≠ 0 := by
+  have k : ∀ᶠ n : ℕ in atTop, (n:ℝ)^p ≠ 0 := by
     filter_upwards [eventually_gt_atTop 0] with n hn; positivity
-  simpa using (theorem_4_5_3 k).2.2 1 one_pos (p221_l41 p)
+  simpa using (theorem_4_5_3 (u := fun n => (n:ℝ)^p) k).2.2 1 one_pos (p221_l41 p)
 
 -- @241:29-31 ExponentialWithArbitraryPolynomialWeight
 theorem exercise_4_3_18_b (h : 0 < r) (p : ℝ) :

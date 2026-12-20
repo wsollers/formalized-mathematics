@@ -29,8 +29,7 @@ private lemma poleRadius (d : Differentiable ℂ f) (v : f q = 0)
     have hz' : z ∈ Disk p (ENNReal.ofReal (dist q p)) := by rwa [diskReal]
     have b : z ∈ Disk p (Radius c) := lt_trans hz' k
     rw [tendsto_nhds_unique (t z b) (onBall D z hz'),mul_inv_cancel₀ (n z hz)]
-  have H := ((d.differentiableOn.analyticOnNhd (diskOpen p (Radius c))).mul A)
-    .eqOn_of_preconnected_of_eventuallyEq (analyticOnNhd_const (v := (1:ℂ)))
+  have H := ((d.differentiableOn.analyticOnNhd (diskOpen p (Radius c))).mul A).eqOn_of_preconnected_of_eventuallyEq (analyticOnNhd_const (v := (1:ℂ)))
       (by rw [disk_eq]; exact isPreconnected_eball) (center p u) eq
   have K : q ∈ Disk p (Radius c) := by
     change ‖q-p‖ₑ < _
@@ -56,7 +55,7 @@ private lemma innerNonzero : innerFactor (-4) ≠ 0 := by
   have p := Real.exp_pos (-4)
   have q : Real.exp (-4) < 1 := Real.exp_lt_one_iff.mpr (by norm_num)
   have k : 0 < Real.cos t := Real.cos_pos_of_mem_Ioo (by
-    unfold t; constructor <;> linarith [Real.pi_gt_three])
+    unfold t; norm_num; constructor <;> linarith [Real.pi_gt_three])
   have s := Real.sin_pos_of_pos_of_lt_pi k
     ((Real.cos_le_one t).trans_lt (by linarith [Real.pi_gt_three]))
   simpa [t,ofReal_sin,ofReal_cos,ofReal_exp] using ofReal_ne_zero.mpr s.ne'
@@ -81,7 +80,7 @@ private lemma approaching (q : ℝ) (hq : 1 ≤ q) :
   let z := fun n => 4 / D n - 4
   refine ⟨z,by simpa [z,div_eq_mul_inv,Function.comp_def] using
     (((tendsto_inv₀_cobounded.comp t).const_mul (4:ℂ)).sub_const 4),fun n => ?_⟩
-  have E : z n = 4*(1-D n)/D n := by unfold z; field_simp [v n]; ring
+  have E : z n = 4*(1-D n)/D n := by unfold z; field_simp [v n]
   constructor
   · have e : ‖1-D n‖ < ‖D n‖ := by
       have b : ‖1-D n‖^2 < ‖D n‖^2 := by
@@ -100,14 +99,14 @@ theorem exercise_3_3_2 : Radius (taylor nestedExp 0) = ENNReal.ofReal 4 := by
     rw [mem_ball_zero_iff] at hz
     have v : z+4 ≠ 0 := by intro h; rw [eq_neg_of_add_eq_zero_left h] at hz; norm_num at hz
     exact ((innerRegular z (by linarith)).mul
-      ((differentiableAt_id.div (differentiableAt_id.add_const 4) v).cexp)).differentiableWithinAt
+      (show DifferentiableAt ℂ (fun w : ℂ => exp (w / (w + 4))) z by fun_prop (disch := exact v))).differentiableWithinAt
   refine le_antisymm (le_of_not_gt fun k => ?_) (diskLower d)
   let a := taylor nestedExp 0
   have E := expValue (a := a) 0 (le_refl (Radius a))
   have A := remark_2_4_5 E ((ENNReal.ofReal_pos.mpr (by norm_num : (0:ℝ) < 4)).trans k)
   have p : (-4:ℂ) ∈ Disk 0 (Radius a) := by
     change ‖(-4:ℂ)-0‖ₑ < _
-    rw [← ofReal_norm_eq_enorm]; norm_num; exact k
+    rw [← ofReal_norm_eq_enorm]; norm_num; simpa [a] using k
   have e (q : ℝ) (hq : 1 ≤ q) : value a 0 (-4) = innerFactor (-4) * exp (1-q) := by
     obtain ⟨z,t,j⟩ := approaching q hq
     have l := (((scalarAnalytic (diskOpen _ _)).mp A _ p).continuousAt.tendsto.comp t)
@@ -156,11 +155,11 @@ theorem exercise_3_3_3 (a : ℝ) :
     have v := congrFun e k
     have g := congrArg im v
     simp only [conj_im] at g
-    ext <;> simp <;> linarith
+    apply Complex.ext <;> simp <;> linarith
   refine ⟨fun k => (c k).re,by simp only [j]; exact h,fun x hx => ?_⟩
   have u : (x:ℂ) ∈ ball (a:ℂ) r := by simpa [mem_ball,dist_eq_norm,← ofReal_sub] using hx
   apply Complex.hasSum_ofReal.mp
-  simpa [F,c,one_div,← ofReal_sub,← ofReal_pow,← ofReal_add,← ofReal_inv] using
+  simpa [F,c,one_div] using!
     (show HasSum (fun k => ((c k).re:ℂ)*((x:ℂ)-a)^k) (F x) by
       simp only [j]; exact (theorem_3_3_1 d).1 _ u)
 abbrev RealRationalRadius := exercise_3_3_3
@@ -180,7 +179,7 @@ theorem exercise_3_3_4_b (hp : p ∈ ball (0:ℂ) 1) : ∃ F : ℂ → ℂ,
   rw [← v]
   exact poleRadius (f := fun z => z-q) (by fun_prop) (sub_self _)
     (fun z hz => sub_ne_zero.mpr fun e => (mem_ball.mp hz).ne (by rw [e]))
-    (by rintro rfl; linarith)
+    (by intro e; exact hp.ne (e.symm ▸ h))
 abbrev AttainedDiscRadius := @exercise_3_3_4_b
 
 theorem exercise_3_3_5 (d : DifferentiableOn ℂ f (ball 0 1))
@@ -189,8 +188,7 @@ theorem exercise_3_3_5 (d : DifferentiableOn ℂ f (ball 0 1))
   have b : Expands f (taylor f 0) 0 1 := by simpa using onBall d
   have v (z : ℂ) (hz : ‖z‖ < 1) : ‖I*z‖ < 1 := by simpa [norm_mul]
   obtain ⟨F,c,E,H⟩ := exercise_2_4_3 b (fun z hz =>
-    (i _ (mem_ball_zero_iff.mpr hz)).trans (by simpa [← mul_assoc] using
-      i _ (mem_ball_zero_iff.mpr (v z hz))))
+    (i _ (mem_ball_zero_iff.mpr hz)).trans (by simpa [← mul_assoc] using i _ (mem_ball_zero_iff.mpr (v z hz))))
   obtain ⟨g,a,A,G⟩ := exercise_2_4_3 E (by
     intro z hz
     have u : ‖sqrt z‖ < 1 := by

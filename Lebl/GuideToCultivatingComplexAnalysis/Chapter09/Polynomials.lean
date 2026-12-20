@@ -28,7 +28,7 @@ inductive XY (K : Set ℂ) : C(K,ℂ) → Prop
 
 theorem p208_l17 (K : Set ℂ) : XY K (star (ContinuousMap.restrict K (.id ℂ))) := by
   convert XY.add (XY.x (K := K)) ((XY.const (-I)).mul XY.y) using 1
-  ext z <;> simp [Complex.star_def]
+  ext z; apply Complex.ext <;> simp [Complex.star_def]
 abbrev ConjugationInCoordinates := p208_l17
 
 theorem example_9_1_1 {K : Set ℂ} (k : IsCompact K) (f : C(K,ℂ)) :
@@ -44,7 +44,8 @@ theorem example_9_1_1 {K : Set ℂ} (k : IsCompact K) (f : C(K,ℂ)) :
     rw [polynomialFunctions.starClosure_eq_adjoin_X] at m
     have j : XY K (ContinuousMap.restrict K (.id ℂ)) := by
       convert XY.add (XY.x (K := K)) ((XY.const I).mul XY.y) using 1
-      ext z <;> simp
+      ext z; apply Complex.ext <;> simp
+    generalize Q n = g at m ⊢
     open Polynomial in
       induction m using Algebra.adjoin_induction with
       | mem g hg =>
@@ -80,7 +81,7 @@ theorem exercise_9_1_2 (P : ℂ[X]) :
     ∃ z ∈ sphere (0:ℂ) 1, 1 ≤ ‖P.eval z - 1/z‖ := by
   let g := fun z => z * P.eval z - 1
   have d : Differentiable ℂ g := (differentiable_id.mul P.differentiable).sub_const _
-  obtain ⟨z,hz,m⟩ := corollary_3_3_7 (U := ball (0:ℂ) 1) Bornology.isBounded_ball
+  obtain ⟨z,hz,m⟩ := corollary_3_3_7 (U := ball (0:ℂ) 1) Metric.isBounded_ball
     ⟨0,mem_ball_self one_pos⟩ ⟨d.differentiableOn,d.continuous.continuousOn⟩
   rw [frontier_ball _ one_ne_zero] at hz
   have a := mem_sphere_zero_iff_norm.mp hz
@@ -104,7 +105,7 @@ theorem exercise_9_1_3 (P : ℕ → ℂ[X]) {f : ℂ → ℂ}
     (h : TendstoUniformlyOn (fun n z => (P n).eval z) f atTop (sphere 0 1)) :
     ∃ g, TendstoUniformlyOn (fun n z => (P n).eval z) g atTop (closedBall 0 1) := by
   rw [← frontier_ball (0:ℂ) one_ne_zero] at h
-  obtain ⟨g,t,_⟩ := exercise_3_4_6 isOpen_ball Bornology.isBounded_ball
+  obtain ⟨g,t,_⟩ := exercise_3_4_6 isOpen_ball Metric.isBounded_ball
     (fun n => ⟨(P n).differentiableOn,(P n).continuous.continuousOn⟩) h
   exact ⟨g,by rwa [closure_ball _ one_ne_zero] at t⟩
 abbrev CircleToClosedDisc := @exercise_9_1_3

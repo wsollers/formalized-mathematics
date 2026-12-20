@@ -4,7 +4,7 @@ import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter03
 open Complex Set Metric MeasureTheory
-open Real (π)
+open scoped Real
 open scoped ComplexConjugate
 
 -- Coordinates with the outer centre at zero and the inner centre at a ≥ 0.
@@ -114,13 +114,13 @@ theorem p069_l31 (a r s : ℝ) (hr : 0 < r) (hs : 0 < s) (f : ℂ → ℂ)
       Line (circleMap p R) (-π) 0 f + Line (circleMap p R) 0 π f = circleIntegral f p R := by
     let G := fun t => f (circleMap p R t)*deriv (circleMap p R) t
     have C : Continuous G := (c.comp_continuous (continuous_circleMap _ _)
-      (fun t => circleMap_mem_sphere _ l.le t)).mul (by simp_rw [deriv_circleMap]; fun_prop)
+      (fun t => circleMap_mem_sphere _ l.le t)).mul (by rw [show deriv (circleMap p R) = (fun t => circleMap 0 R t * I) from funext (deriv_circleMap p R)]; fun_prop)
     have H : Function.Periodic G (2*π) := by
       intro t; simp [G,deriv_circleMap,periodic_circleMap _ _ t]
     rw [← (p056_l47 p l).2.2]
     exact (intervalIntegral.integral_add_adjacent_intervals
       (C.intervalIntegrable _ _) (C.intervalIntegrable _ _)).trans
-      (by simpa [show -π+2*π = π by ring] using H.intervalIntegral_add_eq (-π) 0)
+      (by simpa [show -π+2*π = π by ring] using! H.intervalIntegral_add_eq (-π) 0)
   have E (p : ℂ) (R : ℝ) : circleMap p R (-π) = circleMap p R π := by
     simpa [show -π+2*π = π by ring] using ((periodic_circleMap p R) (-π)).symm
   unfold cutCycle

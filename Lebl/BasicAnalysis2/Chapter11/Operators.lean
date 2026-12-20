@@ -22,7 +22,7 @@ private theorem compactRange {X : Type*} [MetricSpace X] [CompactSpace X]
   have t : range F = T '' ball 0 1 := by ext; simp [F]
   unfold CompactOnBall p176_l66
   rw [← t]
-  exact p174_l22 F (fun x => ⟨M,fun i => k i.val (by simpa [mem_ball] using i.property) x⟩) e
+  exact p174_l22 F (fun x => ⟨M,fun i => k i.val (by simpa only [mem_ball,dist_zero_right] using i.property) x⟩) e
 
 def pad (f : Curves) : ℝ → ℂ := fun t => f (clamp t)
 theorem padCont (f : Curves) : Continuous (pad f) :=
@@ -50,10 +50,10 @@ theorem exercise_11_6_4_a : CompactOnBall Volterra := by
   refine compactRange _ 1 (fun f hf x => ?_) ((p173_l42 _).mpr fun ε h => ⟨ε,h,?_⟩)
   · exact (b f hf 0 x.val).trans (by simpa [abs_of_nonneg x.property.1] using x.property.2)
   intro x y r i
-  have k := (padCont i.val).intervalIntegrable
+  have k (a b : ℝ) := (padCont i.val).intervalIntegrable (μ := volume) a b
   change ‖(∫ t in (0:ℝ)..x.val, pad i.val t) - ∫ t in (0:ℝ)..y.val, pad i.val t‖ < ε
   rw [← intervalIntegral.integral_add_adjacent_intervals (k 0 y.val) (k y.val x.val),add_sub_cancel_left]
-  exact (b i.val (by simpa [mem_ball] using i.property) y.val x.val).trans_lt
+  exact (b i.val (by simpa only [mem_ball,dist_zero_right] using i.property) y.val x.val).trans_lt
     (by simpa [Subtype.dist_eq,Real.dist_eq] using r)
 abbrev CompactVolterra := exercise_11_6_4_a -- 177:14-16 The image has a common unit Lipschitz constant and a common zero.
 
@@ -69,8 +69,9 @@ private theorem kernelDelta (k : C(Segment × Segment,ℂ)) (f : Curves) (x y : 
   rw [← intervalIntegral.integral_sub ((c x).intervalIntegrable _ _) ((c y).intervalIntegrable _ _)]
   simpa using intervalIntegral.norm_integral_le_of_norm_le_const (a := 0) (b := 1)
     (f := fun t => pad f t*k (x,clamp t)-pad f t*k (y,clamp t)) (C := ‖f‖*η)
-    (fun t _ => by rw [← mul_sub,norm_mul]; exact mul_le_mul
-      (f.norm_coe_le_norm _) (h _) (norm_nonneg _) (norm_nonneg _))
+    (fun t _ => by
+      rw [← mul_sub,norm_mul]
+      exact mul_le_mul (f.norm_coe_le_norm (clamp t)) (h _) (norm_nonneg _) (norm_nonneg _))
 
 def kernelMap (k : C(Segment × Segment,ℂ)) (f : Curves) : Curves :=
   ⟨KernelValue k f,by
@@ -113,7 +114,7 @@ theorem exercise_11_6_5 (k : C(Segment × Segment,ℂ)) : CompactOnBall (kernelM
   refine ⟨δ,d,fun x y h i => ?_⟩
   apply lt_of_le_of_lt (kernelDelta k i.val x y (ε/2) fun t => by
     simpa [dist_eq_norm] using (w (a := (x,t)) (b := (y,t)) (by simp [Prod.dist_eq,h,d])).le)
-  have l : ‖i.val‖ < 1 := by simpa [mem_ball] using i.property
+  have l : ‖i.val‖ < 1 := by simpa only [mem_ball,dist_zero_right] using i.property
   nlinarith
 abbrev CompactKernel := exercise_11_6_5 -- 177:20-35 A product-space modulus controls the image of the whole open ball.
 

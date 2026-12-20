@@ -41,7 +41,7 @@ theorem p408_l13 (b : ℝ) : BijOn polar (sector b) {0}ᶜ := by
     have e : (t : Angle) = x 1 := Angle.coe_toIcoMod _ _
     have c : cos t = cos (x 1) := by simpa using congrArg Angle.cos e
     have s : sin t = sin (x 1) := by simpa using congrArg Angle.sin e
-    exact ⟨!₂[x 0,t],⟨hx.1,toIcoMod_mem_Ico' _ _⟩,samePair (congrArg (x 0*·) c)
+    exact ⟨!₂[x 0,t],⟨hx.1,toIcoMod_mem_Ico two_pi_pos b (x 1)⟩,samePair (congrArg (x 0*·) c)
       (congrArg (x 0*·) s)⟩
 
 lemma principal_eval {b r t : ℝ} (p : 0 < r) (s : t ∈ Ico b (b+2*π)) :
@@ -96,17 +96,18 @@ theorem exercise_6_3_5_e : principal (-2*π) !₂[-1,1] = !₂[√2,-5*π/4] := 
 theorem p409_l26 (b r : ℝ) (p : 0 < r) : ¬ContinuousAt (principal b) (polar !₂[r,b]) := by
   let P (t : ℝ) : E 2 := !₂[r,t]
   have c : Continuous P := by
-    apply PiLp.continuous_toLp.comp; apply continuous_pi
+    apply (PiLp.continuous_toLp 2 (fun _ : Fin 2 => ℝ)).comp (f := fun t => ![r,t])
+    apply continuous_pi
     intro i; fin_cases i <;> simp [P] <;> fun_prop
   have e : polar (P (b+2*π)) = polar (P b) := by ext i; fin_cases i <;> simp [P,polar]
   intro h
   have k : ContinuousAt (principal b) (polar (P (b+2*π))) := by rwa [e]
   have t : Tendsto (principal b ∘ polar ∘ P) (𝓝[<] (b+2*π)) (𝓝 (P b)) := by
     have pc : Continuous polar := (Lebl.BasicAnalysis2.Chapter08.exercise_8_5_8_a 1).continuous
-    have d := k.comp (pc.comp c).continuousAt
+    have d := k.comp (f := polar ∘ P) (x := b+2*π) (pc.comp c).continuousAt
     have v : principal b (polar (P b)) = P b :=
       principal_eval p ⟨le_rfl,by linarith [pi_pos]⟩
-    simpa only [ContinuousWithinAt,comp_apply,e,v] using
+    simpa only [ContinuousWithinAt,Function.comp_apply,e,v] using
       (d.continuousWithinAt (s := Iio (b+2*π)))
   have w : Tendsto P (𝓝[<] (b+2*π)) (𝓝 (P b)) := by
     apply t.congr'
@@ -162,7 +163,7 @@ theorem p414_l63 : (∀ x, J spiral x = exp (2*x 0) ∧ J spiral x ≠ 0) ∧
   refine ⟨fun x => ⟨j x,by rw [j]; positivity⟩,?_,fun x => ?_⟩
   · intro i
     have e := i ((example_6_3_5 !₂[0,2*π] 0).mpr ⟨rfl,1,by simp⟩)
-    have h := congrArg (fun x : E 2 => x 1) e; simp at h; linarith [pi_pos]
+    have h := congrArg (fun x : E 2 => x 1) e; simp at h <;> linarith [pi_pos]
   · have c : ContDiff ℝ 1 spiral := by
       rw [contDiff_piLp]; intro i; fin_cases i <;> simp [spiral] <;> fun_prop
     obtain ⟨N,_,h,_,r,_⟩ := corollary_6_3_5 isOpen_univ (mem_univ x) c.contDiffOn

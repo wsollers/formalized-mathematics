@@ -47,7 +47,7 @@ theorem p131_l57 {f : ℂ → ℂ} {z : ℂ} {U : Set ℂ} (o : IsOpen U)
       field_simp
       ring
     rw [dist_eq_norm_sub, ← eq, ← intervalIntegral.integral_sub hi intervalIntegrable_const,
-      norm_mul, norm_inv, norm_mul, Complex.norm_ofReal, abs_of_pos Real.pi_pos]
+      norm_mul, norm_inv, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos Real.pi_pos]
     have b := intervalIntegral.norm_integral_le_of_norm_le_const
       (a := -π) (b := π) (fun t _ => bd t)
     rw [sub_neg_eq_add, abs_of_pos (by positivity)] at b
@@ -82,7 +82,7 @@ private lemma angular {f : ℂ → ℂ} (hf : ContDiff ℝ 1 f) {r : ℝ} (hr : 
     have der (t : ℝ) : HasDerivAt (fun u => f ((r:ℂ) * ray u))
         (fderiv ℝ f ((r:ℂ) * ray t) ((r:ℂ) * ray t * I)) t := by
       simpa only [comp_def,mul_assoc,ray] using
-        ((hf.differentiable le_rfl _).hasFDerivAt.comp_hasDerivAt t
+        ((hf.differentiable one_ne_zero _).hasFDerivAt.comp_hasDerivAt t
           ((hasDerivAt_circleMap 0 1 t).const_mul (r:ℂ)))
     rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t _ => der t)
       (((d.comp (continuous_const.mul rc)).clm_apply
@@ -95,6 +95,7 @@ private lemma angular {f : ℂ → ℂ} (hf : ContDiff ℝ 1 f) {r : ℝ} (hr : 
       I / r * fderiv ℝ f ((r:ℂ) * ray t) ((r:ℂ) * ray t * I) :=
     continuous_const.mul ((d.comp (continuous_const.mul rc)).clm_apply
       ((continuous_const.mul rc).mul continuous_const))
+  simp only [comp_def,Pi.mul_apply] at i₁
   rw [integral_div, integral_add (i₁.integrableOn_Icc.mono_set Ioo_subset_Icc_self)
     (i₂.integrableOn_Icc.mono_set Ioo_subset_Icc_self), integral_const_mul, e]
   simp
@@ -103,7 +104,7 @@ private lemma polar_disc (g : ℂ → ℂ) {R : ℝ} (hr : 0 < R) :
     (∫ w in ball (0:ℂ) R, g w / w) =
       ∫ p in Ioo (0:ℝ) R ×ˢ Ioo (-π) π, (ray p.2)⁻¹ * g ((p.1:ℂ) * ray p.2) := by
   rw [← integral_indicator measurableSet_ball, ← Complex.integral_comp_polarCoord_symm,
-    Complex.polarCoord_target,
+    show _root_.polarCoord.target = Ioi (0:ℝ) ×ˢ Ioo (-π) π from rfl,
     ← integral_indicator (measurableSet_Ioi.prod measurableSet_Ioo),
     ← integral_indicator (measurableSet_Ioo.prod measurableSet_Ioo)]
   apply integral_congr_ae
@@ -118,7 +119,11 @@ private lemma polar_disc (g : ℂ → ℂ) {R : ℝ} (hr : 0 < R) :
             (show p ∈ Ioo (0:ℝ) R ×ˢ Ioo (-π) π from ⟨⟨a,b⟩,t⟩), polar, Complex.real_smul]
         field_simp [nz, show (p.1:ℂ) ≠ 0 by exact_mod_cast a.ne']
       · simp [indicator,t]
-    · simp [indicator, h, b]
+    · by_cases t : p.2 ∈ Ioo (-π) π
+      · rw [indicator_of_mem (show p ∈ Ioi (0:ℝ) ×ˢ Ioo (-π) π from ⟨a,t⟩),
+          indicator_of_notMem (mt h.mp b)]
+        simp [indicator,b]
+      · simp [indicator,t]
   · simp [indicator,a]
 
 theorem p131_l11_disc {f : ℂ → ℂ} (hf : ContDiff ℝ 1 f) {R : ℝ} (hr : 0 < R) :
@@ -139,14 +144,15 @@ theorem p131_l11_disc {f : ℂ → ℂ} (hf : ContDiff ℝ 1 f) {R : ℝ} (hr : 
   have j := int ((d.comp x).clm_apply (rc.comp continuous_snd))
   have h : (∫ w in ball (0:ℂ) R, Dbar f w / w) =
       ((∫ t in (-π)..π, f ((R:ℂ) * ray t)) - (2*π:ℂ)*f 0) / 2 := by
-    rw [polar_disc _ hr, setIntegral_prod _ i]
+    simp only [comp_def, Pi.mul_def, Pi.inv_def, x] at i j
+    rw [polar_disc _ hr, Measure.volume_eq_prod, setIntegral_prod _ i]
     have e : (∫ r in Ioo (0:ℝ) R, ∫ t in Ioo (-π) π,
         (ray t)⁻¹ * Dbar f ((r:ℂ) * ray t)) =
         ∫ r in Ioo (0:ℝ) R, (∫ t in Ioo (-π) π,
           fderiv ℝ f ((r:ℂ) * ray t) (ray t)) / 2 :=
       setIntegral_congr_fun measurableSet_Ioo fun _ hr => angular hf hr.1
     rw [e, integral_div, ← setIntegral_prod _ j, ← setIntegral_prod_swap]
-    rw [setIntegral_prod _ (show IntegrableOn
+    erw [setIntegral_prod _ (show IntegrableOn
         (fun p : ℝ × ℝ => fderiv ℝ f ((p.2:ℂ) * ray p.1) (ray p.1))
           (Ioo (-π) π ×ˢ Ioo (0:ℝ) R) (volume.prod volume) from
       (show Continuous (fun p : ℝ × ℝ => fderiv ℝ f ((p.2:ℂ) * ray p.1) (ray p.1))
@@ -158,7 +164,7 @@ theorem p131_l11_disc {f : ℂ → ℂ} (hf : ContDiff ℝ 1 f) {R : ℝ} (hr : 
       rw [← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le hr.le]
       have der (r : ℝ) : HasDerivAt (fun s : ℝ => f ((s:ℂ) * ray t))
           (fderiv ℝ f ((r:ℂ) * ray t) (ray t)) r := by
-        simpa [comp_def] using ((hf.differentiable le_rfl _).hasFDerivAt.comp_hasDerivAt r
+        simpa [comp_def] using ((hf.differentiable one_ne_zero _).hasFDerivAt.comp_hasDerivAt r
           ((ofRealCLM.hasDerivAt (x := r)).mul_const (ray t)))
       rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun r _ => der r)
         (((d.comp (continuous_ofReal.mul continuous_const)).clm_apply

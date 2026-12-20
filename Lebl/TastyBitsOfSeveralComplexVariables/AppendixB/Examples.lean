@@ -28,7 +28,7 @@ theorem p212_l49 (h : Essential U f a) (w : W ∈ 𝓝 a) (s : W ⊆ U) :
   have g : Tendsto G (𝓝[≠] a) (𝓝 (limUnder (𝓝[≠] a) G)) := by
     refine tendsto_limUnder_of_differentiable_on_punctured_nhds_of_bounded_under d
       ⟨ε⁻¹ + ‖G a‖,eventually_map.mpr (l.mono fun z hz => norm_sub_le_of_le ?_ le_rfl)⟩
-    rw [G,norm_inv]
+    unfold G; rw [norm_inv]
     exact inv_anti₀ p (b z hz)
   by_cases e : limUnder (𝓝[≠] a) G = 0
   · rw [e] at g
@@ -121,7 +121,9 @@ theorem p214_l26 :
       ¬ ball (g 0) (‖deriv g 0‖/4) ⊆ g '' 𝔻 := by
   let A (x : ℝ) := Real.arctan (16*x) / 16
   let g (z : ℂ) := (A z.re : ℂ) + I * z.im
-  have smooth : ContDiff ℝ ∞ A := ((contDiff_id.const_mul 16).arctan).div_const _
+  have smooth : ContDiff ℝ ∞ A := by
+    have m : ContDiff ℝ ∞ (fun x : ℝ => 16*x) := by fun_prop
+    exact m.arctan.div_const _
   have r (z : ℂ) : (g z).re = A z.re := by simp [g]
   have i (z : ℂ) : (g z).im = z.im := by simp [g]
   have e : g 0 = 0 := by simp [g,A]
@@ -131,8 +133,8 @@ theorem p214_l26 :
     (h.comp_hasFDerivAt (0:ℂ) reCLM.hasFDerivAt)).add
       ((ofRealCLM.hasFDerivAt.comp (0:ℂ) imCLM.hasFDerivAt).const_smul I)
   have dg : HasFDerivAt g (1 : ℂ →L[ℝ] ℂ) 0 := by
-    convert l using 1
-    ext v <;> simp [ContinuousLinearMap.comp_apply]
+    convert! l using 1
+    ext v <;> simp [ContinuousLinearMap.comp_apply,mul_comm I]
   have D : HasDerivAt g 1 0 := by
     apply hasDerivAt_iff_hasFDerivAt.mpr
     exact hasFDerivAt_of_restrictScalars ℝ dg (by ext v <;> simp)
@@ -161,7 +163,7 @@ theorem theorem_B_35_sharp :
   have d : deriv koebe 0 = 1 := by
     have h := (hasDerivAt_id' (0:ℂ)).div (((hasDerivAt_id' (0:ℂ)).const_sub 1).pow 2)
       (by norm_num)
-    simpa [koebe] using h.deriv
+    simpa [koebe] using! h.deriv
   have e : koebe 0 = 0 := by simp [koebe]
   refine ⟨differentiableOn_id.div (by fun_prop) (fun z hz => pow_ne_zero _ (n z hz)),
     fun x hx y hy eq => ?_,e,d,fun c hc t => ?_⟩

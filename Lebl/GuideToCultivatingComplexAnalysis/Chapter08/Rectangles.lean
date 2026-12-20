@@ -4,7 +4,7 @@ import Lebl.GuideToCultivatingComplexAnalysis.Chapter05.Residues
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter08
 open Set Filter Complex Chapter03 Chapter04
-open Real (π)
+open scoped Real
 open scoped Topology
 
 def corner (x y : ℝ) : ℂ := ⟨x,y⟩

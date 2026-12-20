@@ -26,7 +26,6 @@ theorem p539_l03 {s : Set ℝ} {a b : ℝ} (ha : a ∈ s) (hb : b ∈ upperBound
       obtain ⟨l,u,w⟩ := ih
       unfold z at *
       rw [bracket,pow_succ]
-      dsimp only
       split
       · next h => exact ⟨h,u,by dsimp; linarith⟩
       · next h =>
@@ -36,8 +35,7 @@ theorem p539_l03 {s : Set ℝ} {a b : ℝ} (ha : a ∈ s) (hb : b ∈ upperBound
     obtain ⟨⟨t,ht,lt⟩,u,_⟩ := k n
     have l := lt.trans (u ht)
     unfold z at *
-    rw [bracket s a b (n+1)]
-    dsimp only
+    rw [bracket]
     split <;> constructor <;> dsimp <;> linarith
   exact ⟨monotone_nat_of_le_succ fun n => (step n).1,
     antitone_nat_of_succ_le fun n => (step n).2,k⟩

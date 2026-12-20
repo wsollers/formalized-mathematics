@@ -77,7 +77,7 @@ private theorem regularLift (k : Regular γ a b) (j : Regular β c d)
     filter_upwards [self_mem_nhdsWithin,(J.comp U).eventually (isOpen_ne.mem_nhds z)] with x hx l
     have u : x-t ≠ 0 := sub_ne_zero.mpr hx.2
     have b : h x-h t ≠ 0 := sub_ne_zero.mpr fun e => hx.2 (i hx.1 ht e)
-    simp only [comp_apply,slope_def_field,E hx.1,E ht] at l ⊢
+    simp only [Pi.div_apply,comp_apply,slope_def_field,E hx.1,E ht] at l ⊢
     have f : β (h x) r-β (h t) r ≠ 0 := fun a => l (by rw [a,zero_div])
     field_simp
   let H := derivWithin h (Icc a b)
@@ -178,12 +178,12 @@ private theorem closedClock (k : Pieces γ a b) (j : Pieces β c d)
         left; intro x hx y hy xy
         rcases D x hx with rfl|rfl|X <;> rcases D y hy with rfl|rfl|Y <;>
           first | exact (U _ X).trans_lt ((i X Y xy).trans_eq (U _ Y).symm)
-                | simp [h',eq,l,ne_of_lt p,ne_of_gt p] <;> grind [mem_Ioo,mem_Icc,limits]
+                | simp [h',eq,l,ne_of_lt p,ne_of_gt p] <;> grind [mem_Ioo,mem_Icc]
       · have l : R = c := by grind
         right; intro x hx y hy xy
         rcases D x hx with rfl|rfl|X <;> rcases D y hy with rfl|rfl|Y <;>
           first | exact (U _ Y).trans_lt ((i X Y xy).trans_eq (U _ X).symm)
-                | simp [h',eq,l,ne_of_lt p,ne_of_gt p] <;> grind [mem_Ioo,mem_Icc,limits]
+                | simp [h',eq,l,ne_of_lt p,ne_of_gt p] <;> grind [mem_Ioo,mem_Icc]
     have J : BijOn h' (Icc a b) (Icc c d) := by
       refine ⟨?_,T.elim StrictMonoOn.injOn StrictAntiOn.injOn,?_⟩
       · intro x hx

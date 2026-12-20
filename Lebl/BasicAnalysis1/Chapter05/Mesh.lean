@@ -14,14 +14,16 @@ theorem grid_aux (a d : ℝ) (hd : 0 < d) (n : ℕ) :
     ∃ p : Part a (a+n*d), Grid p n d := by
   induction n with
   | zero =>
-    simp only [Nat.cast_zero,zero_mul,add_zero]
+    rw [Nat.cast_zero,zero_mul,add_zero]
     exact ⟨.point a,trivial,fun w => by simp [Part.sum]⟩
   | succ n ih =>
     rw [Nat.cast_succ]
     obtain ⟨p,h,g⟩ := ih
     have t : a + (n+1:ℝ)*d - (a+n*d) = d := by ring
     refine ⟨p.join (.cell (sub_pos.mp (hd.trans_eq t.symm))),
-      ⟨h,t⟩,fun w => ?_⟩
+      ?_,fun w => ?_⟩
+    · rw [Part.all,Part.all]
+      exact ⟨h,t⟩
     rw [Part.sum,Part.sum,g,Finset.sum_range_succ,t]
 
 theorem grid (e : a < b) (n : ℕ) (hn : 0 < n) :
@@ -30,6 +32,7 @@ theorem grid (e : a < b) (n : ℕ) (hn : 0 < n) :
   obtain ⟨p,h⟩ := grid_aux a ((b-a)/n) (div_pos (sub_pos.mpr e) k) n
   generalize hz : a + n*((b-a)/n) = z at p h
   have t : z = b := by rw [← hz,mul_div_cancel₀ _ k.ne']; ring
+  clear hz
   subst z
   exact ⟨p,h⟩
 
@@ -54,7 +57,7 @@ theorem smallProduct (K : ℝ) (h : 0 < ε) : ∃ d : ℝ, 0 < d ∧ K*d < ε :=
   have i := (continuous_const.mul continuous_id : Continuous (fun x : ℝ => K*x))
   have w : ∀ᶠ x in 𝓝[>] (0:ℝ), K*x < ε :=
     i.continuousWithinAt (gt_mem_nhds (by simpa using h))
-  exact (self_mem_nhdsWithin.and w).exists
+  exact (Filter.Eventually.and (show ∀ᶠ x in 𝓝[>] (0:ℝ), 0 < x from self_mem_nhdsWithin) w).exists
 
 theorem Bd.mesh (h : Bd f a b) (e : a ≤ b) (u : 0 < ε) :
     ∃ d : ℝ, 0 < d ∧ ∀ p : Part a b, p.fine d →
@@ -150,7 +153,7 @@ theorem Bd.join (l : Bd f a b) (r : Bd f b c) : Bd f a c := by
 theorem Part.bounded_of_tags (p : Part a b) (h : ∀ v, p.tag f v → m ≤ v ∧ v ≤ M) :
     Bd f a b := by
   induction p generalizing m M with
-  | point x => exact (point f x).1.2.1
+  | point x => exact (Lebl.BasicAnalysis1.Chapter05.point f x).1.2.1
   | @cell x y u =>
     exact ⟨m/(y-x),M/(y-x),fun t ht =>
       ⟨(div_le_iff₀ (sub_pos.mpr u)).mpr (h _ ⟨t,ht,rfl⟩).1,

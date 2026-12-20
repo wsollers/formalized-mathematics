@@ -16,7 +16,7 @@ abbrev Velocity := @p071_l08 -- 71:8-19 A continuous vector of relative derivati
 theorem p071_l11 (t : ℝ) (w : V) :
     HasDerivWithinAt γ w (Icc a b) t ↔
       Tendsto (fun u => ‖γ u-γ t-(u-t) • w‖ / |u-t|) (𝓝[Icc a b] t) (𝓝 0) := by
-  simp only [hasDerivWithinAt_iff_tendsto,Real.norm_eq,div_eq_inv_mul]
+  simp only [hasDerivWithinAt_iff_tendsto,Real.norm_eq_abs,div_eq_inv_mul]
 abbrev RelativeVelocityLimit := @p071_l11 -- 71:10-15 Normalize the displacement error by the absolute time increment within the parameter interval.
 
 theorem vectorWithin {γ : ℝ → E n} {v : E n} {s : Set ℝ} {t : ℝ} :
@@ -24,9 +24,7 @@ theorem vectorWithin {γ : ℝ → E n} {v : E n} {s : Set ℝ} {t : ℝ} :
   simp only [hasDerivWithinAt_iff_hasFDerivWithinAt,hasFDerivWithinAt_piLp]
   apply forall_congr'
   intro i
-  congr 1
-  ext r
-  simp
+  rfl
 
 theorem continuousCoords {α : Type*} [TopologicalSpace α] {s : Set α} {f : α → E n} :
     ContinuousOn f s ↔ ∀ i, ContinuousOn (fun z => f z i) s := by
@@ -34,7 +32,7 @@ theorem continuousCoords {α : Type*} [TopologicalSpace α] {s : Set α} {f : α
   · exact fun c i => (coord i).continuous.comp_continuousOn c
   intro c
   rw [continuousOn_iff_continuous_restrict]
-  exact PiLp.continuous_toLp.comp (continuous_pi fun i => (c i).restrict)
+  exact (PiLp.continuous_toLp 2 (fun _ : Fin n => ℝ)).comp (continuous_pi fun i => (c i).restrict)
 
 theorem p071_l19 (γ v : ℝ → E n) :
     Velocity γ v a b ↔ ∀ i, COne (fun t => γ t i) (fun t => v t i) a b := by

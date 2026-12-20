@@ -9,7 +9,7 @@ import Bruckner.ElementaryRealAnalysis.Chapter09.UniformTestsFourier
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
 open Filter Set Real Lebl.BasicAnalysis1.Chapter02 Lebl.BasicAnalysis1.Chapter06
-open scoped Topology ENNReal
+open scoped Topology ENNReal NNReal
 variable {S : Set ℝ} {F G : ℕ → ℝ → ℝ} {f g : ℝ → ℝ} {a b c r : ℝ}
 
 -- @244:47-52 PointwiseFunctionLimit
@@ -37,7 +37,7 @@ theorem p245_l08 (n : ℕ) (x : ℝ) :
       (((n:ℝ)+1)*x^n*exp (-((n:ℝ)+1)*x)*(1-x)) x := by
   apply (((hasDerivAt_id' x).pow (n+1)).mul
     (((hasDerivAt_id' x).const_mul (-(↑(n+1:ℕ):ℝ))).exp)).congr_deriv
-  simp only [Nat.add_sub_cancel,Nat.cast_add,Nat.cast_one,pow_succ]; ring
+  simp only [Nat.add_sub_cancel,Nat.cast_add,Nat.cast_one,pow_succ,Pi.mul_apply,Pi.pow_apply]; ring
 
 -- @247:30-248:6 UniformExponentialDecay
 theorem example_4_4_5 : UC damped (fun _ => 0) (Ici 0) := by
@@ -108,7 +108,7 @@ theorem lemma_4_4_2 (S : Set ℝ) (f g : ℝ → ℝ) :
   · rw [Pi.mul_apply,enorm_mul]
     exact mul_le_mul' (at_le_mag hx f) (at_le_mag hx g)
   · have h : p246_l35 S (g-f) = p246_l35 S (f-g) := by
-      simp [p246_l35,← neg_sub f g]
+      rw [← neg_sub f g]; simp only [p246_l35,Pi.neg_apply,enorm_neg]
     exact (magDiff S g f).trans_eq h
 
 -- @247:3-12 UniformFunctionLimit
@@ -126,9 +126,9 @@ theorem p249_l08 (n : ℕ) (hn : 0 < n) :
     peak n (1/n) = n ∧ peak n (-1/n) = -(n:ℝ) ∧
       p246_l35 univ (peak n) = ENNReal.ofReal n := by
   have p : (n:ℝ) ≠ 0 := by positivity
-  have a : peak n (1/n) = n := by norm_num [peak,mul_one_div_cancel p]
+  have a : peak n (1/n) = n := by norm_num [peak,mul_inv_cancel₀ p]
   have b : peak n (-1/n) = -(n:ℝ) := by
-    rw [neg_div]; norm_num [peak,mul_one_div_cancel p]
+    rw [neg_div]; norm_num [peak,mul_inv_cancel₀ p]
   refine ⟨a,b,le_antisymm (mag_le fun x _ => ?_) ?_⟩
   · rw [Real.enorm_eq_ofReal_abs]
     apply ENNReal.ofReal_le_ofReal
@@ -140,7 +140,7 @@ theorem p249_l08 (n : ℕ) (hn : 0 < n) :
         (abs_le.mpr ⟨le_max_left _ _,max_le (by norm_num) (min_le_left _ _)⟩)
     · simp
   · have t := at_le_mag (mem_univ (1/(n:ℝ))) (peak n)
-    simpa [a,Real.enorm_eq_ofReal_abs] using t
+    rw [a] at t; simpa [Real.enorm_eq_ofReal_abs] using t
 
 -- @249:6-19 SpikeFailureAndExteriorUniformity
 theorem example_4_4_6 : ¬ UC peak (fun _ => 0) univ ∧
@@ -150,7 +150,8 @@ theorem example_4_4_6 : ¬ UC peak (fun _ => 0) univ ∧
     obtain ⟨N,h⟩ := p229_l35.mp u 1 one_pos
     have e := h (N+1) (by omega) (1/((N:ℝ)+1)) (mem_univ _)
     have p : ((N:ℝ)+1)*(1/(N+1)) = 1 := by field_simp
-    norm_num [peak,p,abs_of_pos (by positivity : 0 < (N:ℝ)+1)] at e
+    rw [← Nat.cast_add_one, (p249_l08 (N+1) (by omega)).1] at e
+    norm_num [abs_of_pos (by positivity : 0 < (N:ℝ)+1)] at e
     linarith [Nat.cast_nonneg (α := ℝ) N]
   · intro r hr
     apply smallOn (d := fun _ => 0) tendsto_const_nhds
@@ -196,13 +197,14 @@ theorem example_4_4_7 : PW (fun n x => x^n) endpoint (Icc 0 1) ∧
     simpa [endpoint,z] using tendsto_pow_atTop_nhds_zero_of_lt_one hx.1 (lt_of_le_of_ne hx.2 z)
   · obtain ⟨n,w⟩ := p229_l35.mp h (1/2) (by norm_num)
     have u : Tendsto (fun x : ℝ => x^n) (𝓝[<] 1) (𝓝 1) := by
-      simpa using (continuous_id.pow n).continuousWithinAt (x := (1:ℝ)) (s := Iio 1)
-    obtain ⟨x,hx,hx',e⟩ := ((self_mem_nhdsWithin.and
-      (mem_nhdsWithin_of_mem_nhds (lt_mem_nhds zero_lt_one))).and
+      simpa [Pi.pow_def] using ((continuous_id.pow n).continuousWithinAt (x := (1:ℝ)) (s := Iio 1)).tendsto
+    obtain ⟨x,⟨hx,hx'⟩,e⟩ := (((eventually_mem_set.mpr self_mem_nhdsWithin).and
+      ((eventually_gt_nhds zero_lt_one).filter_mono nhdsWithin_le_nhds)).and
         (u.eventually (lt_mem_nhds (by norm_num : (1:ℝ)/2 < 1)))).exists
+    change x < 1 at hx
     have k := (abs_lt.mp (w n le_rfl x ⟨hx'.le,hx.le⟩)).2
     simp [endpoint,ne_of_lt hx] at k
-    exact (not_lt.mpr e.le) k
+    exact (not_lt.mpr e.le) (by simpa using k)
   · apply smallOn (tendsto_pow_atTop_nhds_zero_of_lt_one hr hr')
     filter_upwards with n x hx
     simp only [endpoint,if_neg (ne_of_lt (hx.2.trans_lt hr')),sub_zero,abs_pow,abs_of_nonneg hx.1]
@@ -214,7 +216,7 @@ theorem p249_l41 (n : ℕ) (hr : 0 ≤ r) (h : r < 1) :
     p246_l35 (Icc 0 1) d = 1 ∧ p246_l35 (Icc 0 r) d = ENNReal.ofReal (r^n) := by
   intro d
   have e (x : ℝ) (p : 0 ≤ x) (q : x < 1) : ‖d x‖ₑ = ENNReal.ofReal (x^n) := by
-    simp [d,endpoint,q.ne,Real.enorm_eq_ofReal_abs,abs_of_nonneg (pow_nonneg p n)]
+    simp [d,endpoint,q.ne,Real.enorm_eq_ofReal_abs,abs_of_nonneg p,ENNReal.ofReal_pow p]
   refine ⟨le_antisymm (mag_le fun x hx => ?_) ?_,
     le_antisymm (mag_le fun x hx => ?_) ?_⟩
   · rcases eq_or_lt_of_le hx.2 with rfl|q
@@ -271,7 +273,7 @@ theorem theorem_4_4_7 (u : UC F f S) (ha : a ∈ S)
   have v := d hx e
   rw [Real.dist_eq] at v ⊢
   have l := abs_sub_le (f x) (F n x) (f a)
-  rw [abs_sub_comm (f x)] at l
+  rw [abs_sub_comm (f x) (F n x)] at l
   linarith [abs_sub_le (F n x) (F n a) (f a),w n le_rfl x hx,w n le_rfl a ha]
 -- @252:28-31 UniformLimitContinuity
 abbrev corollary_4_4_8 := @theorem_6_2_2

@@ -40,7 +40,7 @@ theorem pinJump : ¬ContinuousWithinAt pin (Icc 0 1) 0 := by
   have t : Lim (fun n => pin (reciprocal n)) (pin 0) :=
     h.tendsto.comp (tendsto_nhdsWithin_iff.mpr
       ⟨example_2_1_4,Eventually.of_forall recUnit⟩)
-  have z : Lim (fun n => pin (reciprocal n)) 0 := by simp [Lim,pin,(recPos _).ne']
+  have z : Lim (fun n => pin (reciprocal n)) 0 := by simp [Lim,pin,(idxPos _).ne']
   simpa [pin] using tendsto_nhds_unique t z
 
 theorem example_6_2_1 :
@@ -48,7 +48,8 @@ theorem example_6_2_1 :
     (∀ n x, ramp n x = if x < reciprocal n then 1-idx n*x else 0) ∧
     PW ramp pin (Icc 0 1) ∧ ¬ContinuousWithinAt pin (Icc 0 1) 0 := by
   have w (n : ℕ) (x : ℝ) : ramp n x = if x < reciprocal n then 1-idx n*x else 0 := by
-    rw [ramp,reciprocal,lt_div_iff₀ (idxPos n),mul_comm x]
+    unfold ramp
+    simp only [reciprocal,lt_div_iff₀ (idxPos n),mul_comm x]
     split
     · exact max_eq_left (by linarith)
     · exact max_eq_right (by linarith)
@@ -57,14 +58,14 @@ theorem example_6_2_1 :
   · simp [← e,ramp,pin,Lim]
   apply tendsto_const_nhds.congr'
   filter_upwards [example_2_1_4.eventually (gt_mem_nhds e)] with n hn
-  simp [pin,e.ne',w,not_lt.mpr hn.le]
+  rw [w,if_neg (not_lt.mpr hn.le)]; simp [pin,e.ne']
 abbrev ContinuousRampsJump := example_6_2_1
 
 theorem p234_l37 : ∃ x : Sequence, (∀ n, x n ∈ Icc (0:ℝ) 1) ∧ Lim x 0 ∧
     ¬ conv (pin ∘ x) ∧ ∀ n, Lim (ramp n ∘ x) 1 := by
   let x := fun n => if swing n = 1 then (0:ℝ) else reciprocal n
   have k (n) : 0 ≤ x n ∧ x n ≤ reciprocal n := by
-    unfold x; split <;> simp [(recPos n).le]
+    unfold x; split <;> simp [(idxPos n).le]
   have t : Lim x 0 := tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
     example_2_1_4 (fun n => (k n).1) (fun n => (k n).2)
   refine ⟨x,fun n => ⟨(k n).1,(k n).2.trans (recUnit n).2⟩,t,?_,fun n => ?_⟩
@@ -72,7 +73,7 @@ theorem p234_l37 : ∃ x : Sequence, (∀ n, x n ∈ Icc (0:ℝ) 1) ∧ Lim x 0 
     obtain ⟨N,w⟩ := definition_2_1_2.mp h (1/2) (by norm_num)
     have u := w (odds N) (by unfold odds; omega)
     have v := w (evens N) (by unfold evens; omega)
-    simp [Function.comp_def,x,pin,(recPos _).ne',abs_lt] at u v
+    norm_num [Function.comp_def,x,pin,(idxPos _).ne',abs_lt] at u v
     linarith
   · simpa [show ramp n 0 = 1 by simp [ramp]] using
       ((example_6_2_1.1 n).continuousAt (x := 0)).tendsto.comp t
@@ -130,7 +131,7 @@ theorem example_6_2_5 : Lim (fun n => area (ripple n) 0 1) (1/2) := by
   have k := (theorem_6_2_4 (fun n => lemma_5_2_7 zero_le_one
     (by unfold ripple; fun_prop)) example_6_1_11.1).2
   have e := everywhere (F := fun t => t^2/2) continuous_id
-    (fun t => by convert ((hasDerivAt_id' t).fun_pow 2).div_const 2 using 1 <;> norm_num <;> ring) 0 1
+    (fun t => by convert! ((hasDerivAt_id' t).fun_pow 2).div_const 2 using 1 <;> norm_num <;> ring) 0 1
   norm_num at e
   rwa [e] at k
 abbrev RippleIntegral := example_6_2_5

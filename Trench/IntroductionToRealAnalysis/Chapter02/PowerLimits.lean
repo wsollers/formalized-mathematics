@@ -14,7 +14,7 @@ theorem trigNear :
   rw [sin_pi_div_two] at s c
   have n := (exercise_2_3_8_a le_rfl (hasDerivAt_iff_tendsto_slope.mp c)
     (hasDerivAt_iff_tendsto_slope.mp c) cos_pi_div_two cos_pi_div_two (by norm_num)).2
-  exact ⟨s,by simpa using continuousAt_iff_punctured_nhds.mp c.continuousAt,
+  exact ⟨s,by simpa using! continuousAt_iff_punctured_nhds.mp c.continuousAt,
     (s.eventually (lt_mem_nhds zero_lt_one)).and n⟩
 
 -- @105:84-86 TangentWithVanishingCosineExponent
@@ -38,13 +38,13 @@ theorem exercise_2_4_22 :
     refine HasDerivAt.lhopital_zero_nhdsNE (f' := fun x => 2*x-2*sin x)
       (g' := fun x => 3*x^2) ?_ ?_ ?_ ?_ ?_ ?_
     · exact Eventually.of_forall fun x => by
-        simpa using (hasDerivAt_pow 2 x).sub (((hasDerivAt_cos x).const_sub 1).const_mul 2)
-    · exact Eventually.of_forall fun x => by simpa using hasDerivAt_pow 3 x
+        simpa using! (hasDerivAt_pow 2 x).sub (((hasDerivAt_cos x).const_sub 1).const_mul 2)
+    · exact Eventually.of_forall fun x => by simpa using! hasDerivAt_pow 3 x
     · filter_upwards [self_mem_nhdsWithin] with x (h : x ≠ 0)
       exact mul_ne_zero (by norm_num) (pow_ne_zero _ h)
-    · simpa using ((approach 0).pow 2).sub
+    · simpa using! ((approach 0).pow 2).sub
         ((((continuous_cos.tendsto 0).mono_left nhdsWithin_le_nhds).const_sub 1).const_mul 2)
-    · simpa using (approach 0).pow 3
+    · simpa using! (approach 0).pow 3
     · have v := sineSecond.const_mul (-2/3)
       rw [mul_zero] at v
       refine v.congr' ?_
@@ -56,7 +56,8 @@ theorem exercise_2_4_22 :
   filter_upwards [self_mem_nhdsWithin,cosineSecond.eventually (lt_mem_nhds
     (by norm_num : (0:ℝ) < 1/2))] with x (h : x ≠ 0) hx
   have q : 1-cos x ≠ 0 := (div_ne_zero_iff.mp hx.ne').1
-  field_simp; ring
+  simp only [Pi.div_apply]
+  field_simp
 
 -- @105:112-118 HyperbolicBaseAtInfinity
 theorem exercise_2_4_25 :
@@ -85,14 +86,14 @@ theorem exercise_2_4_26 :
     Tendsto (fun x : ℝ => ((x+1)/(x-1)) ^ √(x^2-1)) (𝓝[>] 1) (𝓝 1) := by
   have t := (theorem_2_1_6.mp (approach 1)).2
   have v : Tendsto (fun x : ℝ => √(x-1)) (𝓝[>] 1) (𝓝[>] 0) := by
-    refine tendsto_nhdsWithin_iff.mpr ⟨by simpa using (t.sub_const 1).sqrt,?_⟩
+    refine tendsto_nhdsWithin_iff.mpr ⟨by simpa using! (t.sub_const 1).sqrt,?_⟩
     filter_upwards [self_mem_nhdsWithin] with x (h : 1 < x) using sqrt_pos.mpr (sub_pos.mpr h)
   have u := v.mono_right nhdsWithin_le_nhds
   have k := (((continuousAt_log (by norm_num : (1:ℝ)+1 ≠ 0)).tendsto.comp
     (t.add_const 1)).mul u).sub ((example_2_4_6.comp v).const_mul 2)
   have w := k.mul (t.add_const 1).sqrt
   simp only [mul_zero,sub_zero,zero_mul] at w
-  rw [← exp_zero]
+  conv_rhs => rw [← exp_zero]
   refine p104_l03 ?_ (w.congr' ?_) (continuous_exp.tendsto 0)
   · filter_upwards [self_mem_nhdsWithin] with x (h : 1 < x)
     exact div_pos (by linarith) (sub_pos.mpr h)
@@ -139,7 +140,7 @@ theorem exercise_2_4_37 :
     refine HasDerivAt.lhopital_zero_nhdsNE (f' := fun x => cos x/sin x)
       (g' := fun x => -sin x) (n.mono fun x hx => (hasDerivAt_sin x).log hx.1.ne')
       (Eventually.of_forall hasDerivAt_cos) (n.mono fun x hx => neg_ne_zero.mpr hx.1.ne') q c ?_
-    simpa using (c.div s one_ne_zero).div s.neg (by simp)
+    simpa using! (c.div s one_ne_zero).div s.neg (by simp)
   rw [← exp_zero]
   refine p104_l03 (n.mono fun _ h => h.1) ?_ (continuous_exp.tendsto 0)
   simpa [tan_eq_sin_div_cos,div_eq_mul_inv,mul_assoc,mul_comm,mul_left_comm] using r.mul s
@@ -156,11 +157,11 @@ theorem exercise_2_4_43 (df : ∀ x > 0, HasDerivAt f (d x) x) (p : ∀ x > 0, 0
     rcases r with h|⟨c,hc,h⟩
     · have t := theorem_2_4_1 (L := atTop) (T := atTop) (.inl rfl) logd
         (Eventually.of_forall hasDerivAt_id') (Eventually.of_forall fun _ => one_ne_zero)
-        (.inr (.inl tendsto_id)) (.inl rfl) (by simpa using h)
+        (.inr (.inl tendsto_id)) (.inl rfl) (by simpa using! h)
       exact ⟨1,one_pos,t.eventually (eventually_gt_atTop 1)⟩
     · have t := theorem_2_4_1 (L := atTop) (T := 𝓝 c) (.inl rfl) logd
         (Eventually.of_forall hasDerivAt_id') (Eventually.of_forall fun _ => one_ne_zero)
-        (.inr (.inl tendsto_id)) (.inr (.inr ⟨c,rfl⟩)) (by simpa using h)
+        (.inr (.inl tendsto_id)) (.inr (.inr ⟨c,rfl⟩)) (by simpa using! h)
       exact ⟨c/2,half_pos hc,t.eventually (lt_mem_nhds (half_lt_self hc))⟩
   obtain ⟨c,hc,u⟩ := positive
   have w : Tendsto (fun x => log (f x)) atTop atTop := by
@@ -195,14 +196,14 @@ theorem exercise_2_4_44_b (t : Tendsto f (𝓝[≠] a) (𝓝 1))
     refine HasDerivAt.lhopital_zero_nhdsNE (f' := fun x => d x/f x) (g' := d)
       ((h.and n).mono fun _ k => k.1.1.log k.2.ne')
       (h.mono fun _ k => k.1.sub_const 1) (h.mono fun _ k => k.2) u
-      (by simpa using t.sub_const 1) ?_
+      (by simpa using! t.sub_const 1) ?_
     have w := t.inv₀ one_ne_zero
     rw [inv_one] at w
     refine w.congr' ?_
     filter_upwards [h,n] with x hx p
     field_simp [hx.2]
   refine p104_l03 (n.mono fun _ p => abs_pos.mpr p.ne') ?_ (continuous_exp.tendsto 1)
-  simpa only [log_abs,one_div,div_eq_mul_inv] using r
+  simpa only [log_abs,one_div,div_eq_mul_inv,one_mul] using! r
 
 -- @107:17-29 LogarithmicRatioForBothCases
 theorem exercise_2_4_45 [L.NeBot] (side : Side L)
@@ -221,17 +222,17 @@ theorem exercise_2_4_45 [L.NeBot] (side : Side L)
       (.inr (.inr ⟨b*c,rfl⟩)) ((t.mul v).congr'
         (Eventually.of_forall fun x => by simp only [div_eq_mul_inv]; ring))
     refine p104_l03 n ?_ (continuous_exp.tendsto _)
-    simpa only [one_div,div_eq_mul_inv] using w
+    simpa only [one_div,div_eq_mul_inv,one_mul] using! w
   constructor
   · rintro ⟨u,v⟩
     have s := u.const_add 1
     rw [add_zero] at s
-    simpa using aux (s.eventually (lt_mem_nhds zero_lt_one))
-      (.inl ⟨by simpa using (continuousAt_log one_ne_zero).tendsto.comp s,v⟩) (s.inv₀ one_ne_zero)
+    simpa using! aux (s.eventually (lt_mem_nhds zero_lt_one))
+      (.inl ⟨by simpa using! (continuousAt_log one_ne_zero).tendsto.comp s,v⟩) (s.inv₀ one_ne_zero)
   · intro u v
     have s : Tendsto (fun x => 1+f x) L atTop :=
       tendsto_atTop_mono (fun _ => le_add_of_nonneg_left zero_le_one) u
-    simpa using aux (s.eventually (eventually_gt_atTop 0)) (.inr v) (tendsto_inv_atTop_zero.comp s)
+    simpa using! aux (s.eventually (eventually_gt_atTop 0)) (.inr v) (tendsto_inv_atTop_zero.comp s)
 
 -- @107:30-33 SignsDoNotRemoveIndeterminacy
 theorem exercise_2_4_46 (a : ℝ) :
@@ -250,15 +251,15 @@ theorem exercise_2_4_46 (a : ℝ) :
   have v : Tendsto (fun x : ℝ => a/x*x) atTop (𝓝 a) :=
     tendsto_const_nhds.congr' ((eventually_gt_atTop 0).mono
       fun _ hx => (div_mul_cancel₀ a hx.ne').symm)
-  refine ⟨u,v,by simpa using v.neg,by simp,by simp [neg_add],fun h => ?_,
-    by simpa using (continuous_exp.tendsto 0).comp u,?_,?_⟩
+  refine ⟨u,v,by simpa using! v.neg,by simp,by simp [neg_add],fun h => ?_,
+    by simpa using! (continuous_exp.tendsto 0).comp u,?_,?_⟩
   · exact ⟨(tendsto_const_mul_atTop_of_pos h).mpr tendsto_id,
       by simpa [div_eq_mul_inv,mul_assoc,mul_comm,mul_left_comm] using v,
       by simpa [div_eq_mul_inv,mul_assoc,mul_comm,mul_left_comm] using v.neg⟩
   · exact p104_l03 (Eventually.of_forall fun _ => exp_pos _)
-      (by simpa using v) (continuous_exp.tendsto a)
+      (by simpa using! v) (continuous_exp.tendsto a)
   · exact p104_l03 (Eventually.of_forall fun _ => exp_pos _)
-      (by simpa using v.neg) (continuous_exp.tendsto (-a))
+      (by simpa using! v.neg) (continuous_exp.tendsto (-a))
 
 abbrev TangentWithVanishingCosineExponent := @exercise_2_4_18
 abbrev DoublePoleCancellation := @exercise_2_4_22

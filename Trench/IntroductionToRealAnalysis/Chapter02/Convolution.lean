@@ -84,15 +84,16 @@ theorem reciprocalPoint (u : p082_l40 n f a) (m : f a ≠ 0) :
     have near := u.1.and (h.continuousAt.eventually (isOpen_ne.mem_nhds m))
     refine ⟨near.mono fun _ q => ih q.1 q.2,?_⟩
     cases n with
-    | zero => simpa using h.inv m
+    | zero => simpa using! h.inv m
     | succ n =>
       have w := ih u.1.self_of_nhds m
       have t := (productJet (pointShift u) (productJet w w).1).1
       have e : deriv g =ᶠ[𝓝 a] fun x => -((deriv f * (g*g)) x) := by
         filter_upwards [near] with x ⟨q,k⟩
         unfold g
+        change deriv f⁻¹ x = _
         rw [((pointFirst q).hasDerivAt.inv k).deriv]
-        simp only [Pi.mul_apply]; field_simp; ring
+        simp only [Pi.mul_apply]; field_simp
       have eq (j : ℕ) : iteratedDeriv j (deriv g) =ᶠ[𝓝 a]
           fun x => (-1:ℝ)*iteratedDeriv j (deriv f * (g*g)) x := by
         induction j with
@@ -130,7 +131,8 @@ theorem exercise_2_5_12_c (u : p082_l40 n f a) (h : f a = 1) :
       simpa using ih.deriv
   have t : (0:ℝ) = convolution f g (k+1) a := by
     rw [← (productJet w (reciprocalPoint w m)).2]
-    simp [jet,(z k).self_of_nhds]
+    change 0 = iteratedDeriv (k+1) (f*g) a / _
+    rw [(z k).self_of_nhds, zero_div]
   rw [convolution,sum_range_succ',Nat.sub_zero,show jet f a 0 = 1 by simp [jet,h],one_mul] at t
   simp only [Nat.add_sub_add_right] at t
   linarith

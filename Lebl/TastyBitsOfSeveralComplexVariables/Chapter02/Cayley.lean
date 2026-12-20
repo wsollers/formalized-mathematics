@@ -95,7 +95,7 @@ theorem p070_l19 (x y z : G × ℝ) :
       p070_l18 x (-x) = 0 ∧ p070_l18 (-x) x = 0 := by
   refine ⟨Prod.ext (add_assoc _ _ _) ?_,?_,?_,?_,?_⟩
   · simp only [p070_l18,inner_add_left,inner_add_right,add_im]; ring
-  all_goals simp [p070_l18,inner_self_eq_norm_sq_to_K]
+  all_goals simp [p070_l18,inner_self_eq_norm_sq_to_K,sq,Complex.mul_im]
 abbrev HeisenbergGroupLaws := @p070_l19
 end Heisenberg
 

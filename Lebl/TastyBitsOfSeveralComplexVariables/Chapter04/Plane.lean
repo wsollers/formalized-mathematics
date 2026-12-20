@@ -25,7 +25,8 @@ theorem p130_l31 (f : ℂ → ℂ) (z v : ℂ) :
     Complex.re_eq_add_conj, Complex.im_eq_sub_conj]
   unfold D Dz Dbar p007_l49 p007_l61
   field_simp
-  ring
+  ring_nf
+  rw [I_sq]; ring
 abbrev PlaneDifferential := p130_l31
 
 def areaTerm (U : Set ℂ) (g : ℂ → ℂ) (z : ℂ) :=
@@ -71,8 +72,10 @@ theorem p131_l32 {f : ℂ → ℂ} {w z : ℂ} (h : DifferentiableAt ℝ f w) (n
   have d : DifferentiableAt ℂ (fun x => (x-z)⁻¹) w :=
     (differentiableAt_id.sub_const _).inv (sub_ne_zero.mpr ne)
   have a := bar_zero d
-  simp only [div_eq_mul_inv, Dbar, p007_l61, fderiv_mul h (d.restrictScalars ℝ),
-    ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, smul_eq_mul] at a ⊢
+  simp only [div_eq_mul_inv, Dbar, p007_l61] at a ⊢
+  rw [show (fun x => f x * (x-z)⁻¹) = f * (fun x => (x-z)⁻¹) from rfl, fderiv_mul h (d.restrictScalars ℝ)]
+  simp only [
+    ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, smul_eq_mul]
   linear_combination f w * a
 abbrev DifferentiateQuotientOffPole := @p131_l32
 
@@ -94,7 +97,10 @@ theorem p131_l38 {U : Set ℂ} (o : IsOpen U) {g : ℂ → ℂ} (h : IntegrableO
       rw [ae_iff]; simp] with w hw
     apply tendsto_const_nhds.congr'
     filter_upwards [mem_nhdsWithin_of_mem_nhds (gt_mem_nhds (dist_pos.mpr hw))] with r hr
-    simp [F, indicator, mem_closedBall, not_le.mpr (show r < dist w z from hr)]
+    have nw : w ∉ closedBall z r := not_le.mpr hr
+    by_cases a : w ∈ U
+    · rw [indicator_of_mem a, show F r w = g w from indicator_of_mem (show w ∈ U \ closedBall z r from ⟨a,nw⟩) g]
+    · rw [indicator_of_notMem a, show F r w = 0 from indicator_of_notMem (show w ∉ U \ closedBall z r from fun h => a h.1) g]
   simpa only [F, integral_indicator (m _), integral_indicator o.measurableSet] using hlim
 abbrev ExcisedAreaLimit := @p131_l38
 
@@ -108,7 +114,9 @@ lemma trimmed_smooth (b : ContDiffBump (0:ℂ)) : ContDiff ℝ ∞ (trimmedPole 
     apply (contDiffAt_const (c := (0:ℂ))).congr_of_eventuallyEq
     filter_upwards [closedBall_mem_nhds _ b.rIn_pos] with w hw
     simp [trimmedPole, b.one_of_mem_closedBall hw]
-  exact (contDiffAt_const.sub (ofRealCLM.contDiff.comp b.contDiff).contDiffAt).div contDiffAt_id e
+  unfold trimmedPole
+  simp only [div_eq_mul_inv]
+  exact (contDiffAt_const.sub (ofRealCLM.contDiff.comp b.contDiff).contDiffAt).mul (contDiffAt_id.inv e)
 
 lemma trimmed_tail (b : ContDiffBump (0:ℂ)) {z : ℂ} (h : b.rOut < ‖z‖) :
     trimmedPole b =ᶠ[𝓝 z] fun w => w⁻¹ := by
@@ -135,11 +143,12 @@ theorem exercise_4_1_3_b {ε : ℝ} (he : 0 < ε) :
     intro w hw
     have nw : ‖w‖ = 1 := by simpa [mem_sphere] using hw
     have lt : b.rOut < ‖w‖ := nw.symm ▸ (half_lt_self hr).trans_le (min_le_right ε 1)
+    dsimp only
     rw [e hw, (trimmed_tail b lt).eq_of_nhds, mul_inv_cancel₀ (norm_pos_iff.mp (by simp [nw]))]
   have bad := Complex.eqOn_of_eqOn_frontier isBounded_ball
     (show DiffContOnCl ℂ (fun w => w * F w) (ball 0 1) from
       ⟨differentiableOn_id.mul d.1, continuousOn_id.mul d.2⟩)
-    ⟨differentiableOn_const, continuousOn_const⟩ eq (mem_ball_self one_pos)
+    ⟨differentiableOn_const (1:ℂ), continuousOn_const⟩ eq (mem_ball_self one_pos)
   simp at bad
 abbrev LocalizedBarWithBadTrace := @exercise_4_1_3_b
 

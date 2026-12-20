@@ -69,9 +69,9 @@ theorem proposition_2_4_7_finite {ι : Type*} [Finite ι] (u : ι → X → ERea
   have e (s : Finset ι) : p078_l30 U (fun x => ⨆ i ∈ s, u i x) := by
     induction s using Finset.induction_on with
     | empty =>
-      simp only [Finset.notMem_empty,iSup_neg,iSup_bot]
+      rw [show (fun x => ⨆ i ∈ (∅ : Finset ι), u i x) = (fun _ => ⊥) by funext x; simp]
       exact ⟨fun _ _ => bot_ne_top,upperSemicontinuousOn_const,
-        fun _ _ _ _ _ _ _ _ _ _ => bot_le⟩
+        fun _ _ _ _ _ _ _ _ _ _ => by simp⟩
     | @insert i s hi ih =>
       simp only [Finset.iSup_insert]
       exact (hu i).sup ih
@@ -97,7 +97,7 @@ theorem exercise_2_4_2_local (o : IsOpen U) :
   intro h z hz
   obtain ⟨r,hr,_,F,_,d,_,e⟩ := h z hz
   apply (harmonicAt_congr_nhds (f₁ := fun w => (F w).re)
-    (f₂ := u) ((ball_mem_nhds z hr : ∀ᶠ w in 𝓝 z, w ∈ ball z r).mono
+    (f₂ := u) ((eventually_mem_set.mpr (ball_mem_nhds z hr)).mono
       fun w hw => (e w hw).1)).mp
   exact (d.analyticAt (ball_mem_nhds _ hr)).harmonicAt_re
 abbrev HarmonicLocalParts := @exercise_2_4_2_local
@@ -106,13 +106,13 @@ theorem exercise_2_4_3 (hu : Chapter00.p006_l08 U) (h : HarmonicOnNhd u U)
     {V : Set ℂ} (o : IsOpen V) (s : V ⊆ U) (n : V.Nonempty) (e : EqOn u 0 V) :
     EqOn u 0 U := by
   obtain ⟨x,hx⟩ := n
-  have ha : AnalyticOnNhd ℝ u U := fun z hz => (h z hz).analyticAt
+  have ha : AnalyticOnNhd ℝ u U := fun z hz => (HarmonicAt.analyticAt (h z hz))
   apply ha.eqOn_of_preconnected_of_eventuallyEq analyticOnNhd_const hu.2.isPreconnected (s hx)
   exact e.eventuallyEq_of_mem (o.mem_nhds hx)
 abbrev HarmonicIdentity := @exercise_2_4_3
 
 theorem p079_l25 (h : HarmonicOnNhd u U) : ContDiffOn ℝ ∞ u U :=
-  fun z hz => (h z hz).analyticAt.contDiffAt.contDiffWithinAt
+  fun z hz => (HarmonicAt.analyticAt (h z hz)).contDiffAt.contDiffWithinAt
 abbrev HarmonicSmooth := @p079_l25
 
 theorem p079_l26 (o : IsOpen U) (s : IsSimplyConnected U) (h : HarmonicOnNhd u U) :
@@ -128,7 +128,7 @@ theorem p079_l26 (o : IsOpen U) (s : IsSimplyConnected U) (h : HarmonicOnNhd u U
     have a := dg.analyticAt (isOpen_ball.mem_nhds hz)
     have b := ball_mem_nhds (g z) hr
     have eq : (fun w => (H (g w)).re) =ᶠ[𝓝 z] u ∘ g :=
-      (a.continuousAt.preimage_mem_nhds b : ∀ᶠ w in 𝓝 z, g w ∈ ball (g z) r).mono
+      (eventually_mem_set.mpr (a.continuousAt.preimage_mem_nhds b)).mono
         fun _ hw => (e _ hw).1
     exact (harmonicAt_congr_nhds eq).mp (((d.analyticAt b).comp a).harmonicAt_re)
   obtain ⟨F,a,e⟩ := k.exists_analyticOnNhd_ball_re_eq
@@ -206,8 +206,9 @@ lemma disc_comparison (hr : 0 < r) (c : ContinuousOn u (closedBall a r))
         (h.sub k) t (.inl ⟨by rintro _ ⟨y,hy,rfl⟩; exact m (ball_subset_closedBall hy),
           fun _ he => he ⟨x,t,rfl⟩⟩) _ hz
     obtain ⟨w,hw⟩ := (NormedSpace.sphere_nonempty (x := a)).mpr hr.le
-    rw [← eq.of_subset_closure (c.sub d) continuousOn_const ball_subset_closedBall
-      (by rw [closure_ball _ hr.ne']) (sphere_subset_closedBall hw)]
+    have L : (u-v) w = (u-v) x := eq.of_subset_closure (c.sub d) continuousOn_const ball_subset_closedBall
+      (by rw [closure_ball _ hr.ne']) (sphere_subset_closedBall hw)
+    rw [← L]
     exact sub_nonpos.mpr (e w hw)
   exact fun _ hz => sub_nonpos.mp ((m (ball_subset_closedBall hz)).trans b)
 
@@ -238,7 +239,7 @@ theorem exercise_2_4_9 {f : ℂ → EReal} (o : IsOpen U) (hf : p078_l30 U f)
     apply le_of_lt
     apply (hs (s (sphere_subset_closedBall hz))).2
     rintro (rfl : z = a)
-    simpa [p.ne'] using mem_sphere.mp hz
+    simpa [p.ne] using mem_sphere.mp hz
 abbrev NoIsolatedUpwardJump := @exercise_2_4_9
 
 end Plane

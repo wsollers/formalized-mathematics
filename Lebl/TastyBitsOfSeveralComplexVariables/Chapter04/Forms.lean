@@ -18,7 +18,7 @@ def degree (U : Set (Space n)) (q : ℕ) (a : Column n) : Prop :=
 
 def definition_4_4_1 (U : Set (Space n)) (p q : ℕ) :=
   {a : Slot n p → Column n // ∀ A, degree U q (a A)}
-abbrev Biform := definition_4_4_1
+abbrev Biform := @definition_4_4_1
 
 def signAt (S : Block n) (i : Fin n) : ℂ := (-1) ^ (S.filter (· < i)).card
 
@@ -41,7 +41,7 @@ lemma bar_sum {ι : Type*} (s : Finset ι) (a : ι → Space n → ℂ)
     B j (fun y => ∑ i ∈ s, a i y) x = ∑ i ∈ s, B j (a i) x := by
   unfold B p132_l37 barred
   rw [fderiv_fun_sum h]
-  simp [ContinuousLinearMap.sum_apply,Finset.mul_sum,Finset.sum_add_distrib,Finset.sum_div]
+  simp [ContinuousLinearMap.sum_apply,Finset.mul_sum,Finset.sum_add_distrib,← Finset.sum_div]
 
 theorem p138_l40 (o : IsOpen U) {a : Column n} (h : degree U q a) :
     degree U (q+1) (db a) := by
@@ -76,7 +76,7 @@ private lemma cancel_pair (S : Block n) (F : Fin n → Fin n → ℂ)
   have e (i : Fin n) : (∑ j ∈ S.erase i, signAt S i * signAt (S.erase i) j * F i j) =
       ∑ j ∈ S, G i j := by
     rw [← Finset.filter_ne', Finset.sum_filter]
-    simp [G,ite_not]
+    simp [G,ite_not,Finset.filter_ne']
   simp_rw [e]
   have neg (i) (hi : i ∈ S) (j) (hj : j ∈ S) : G i j = -G j i := by
     rcases lt_trichotomy i j with a|a|a
@@ -96,18 +96,18 @@ theorem exercise_4_4_2 (o : IsOpen U) {a : Column n}
     intro i _ j _ _
     unfold F
     rw [Finset.erase_right_comm]
-    exact bar_commute (((h _).contDiffAt (o.mem_nhds hx)).of_le (by simp)) _ _)
+    exact bar_commute (((h _).contDiffAt (o.mem_nhds hx)).of_le (WithTop.coe_le_coe.mpr le_top)) _ _)
   refine Eq.trans ?_ c
   apply Finset.sum_congr rfl
   intro i hi
   have t (j) : DifferentiableAt ℝ (B j (a ((S.erase i).erase j))) x :=
     ((smooth_bar o (h _) j).contDiffAt (o.mem_nhds hx)).differentiableAt (by simp)
   unfold db p138_l30
-  rw [bar_sum _ _ (fun j _ => differentiableAt_const.mul (t j)),Finset.mul_sum]
+  rw [bar_sum (S.erase i) (fun j y => signAt (S.erase i) j * B j (a ((S.erase i).erase j)) y)
+    (fun j _ => (differentiableAt_const _).mul (t j)),Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j _
   rw [bar_smul (t j),← mul_assoc]
-  rfl
 abbrev BarSquaredZero := @exercise_4_4_2
 
 def p138_l54 (U : Set (Space n)) (q : ℕ) (a : Column n) :=
@@ -173,7 +173,7 @@ abbrev ExactColumnSpace := @exercise_4_4_4_exact
 def coboundaries (o : IsOpen U) (q : ℕ) :=
   (exercise_4_4_4_exact o q).comap (exercise_4_4_4_closed o q).subtype
 
-def p138_l55 (o : IsOpen U) (p q : ℕ) :=
+abbrev p138_l55 (o : IsOpen U) (p q : ℕ) :=
   Slot n p → (exercise_4_4_4_closed o q) ⧸ coboundaries o q
 abbrev Dolbeault := @p138_l55
 
@@ -193,7 +193,7 @@ theorem p139_l07 (o : IsOpen U) :
   constructor
   · intro h a t
     let z : exercise_4_4_4_closed o q := ⟨a,t⟩
-    have e := h.elim (fun _ => (Submodule.Quotient.mk z : _ ⧸ coboundaries o q)) 0
+    have e := h.elim (fun _ => (Submodule.Quotient.mk z : _ ⧸ coboundaries o q)) (fun _ => 0)
     have m : z ∈ coboundaries o q :=
       (Submodule.Quotient.mk_eq_zero _).mp (congrFun e (⟨∅,rfl⟩ : Slot n 0))
     exact m.2

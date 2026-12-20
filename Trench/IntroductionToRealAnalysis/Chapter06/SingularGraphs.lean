@@ -27,6 +27,7 @@ theorem answer_6_4_3 {r s : ℕ} (hr : 0 < r) (hs : 1 < s) :
   · rw [contDiff_piLp]; intro i; simp [powerSystem]; fun_prop
   have e : DU (powerSystem L x u r s) (x,u) = 0 := by
     ext i j
+    change lineDeriv ℝ (fun v => powerSystem L x u r s (x,v) i) u (axis j) = 0
     apply HasLineDerivAt.lineDeriv
     have d := ((ray u (axis j) i).sub_const (u i)).pow s
     have h := d.const_sub ((L (x-x) i)^r)
@@ -48,7 +49,7 @@ theorem exercise_6_4_3_a :
   constructor
   · intro e; ext i
     have d : L (y-x) i = v i-u i := (show Odd 3 by decide).pow_injective (e i)
-    simp [d]
+    simp at d ⊢; linarith
   · rintro rfl; simp
 
 private def cubeOrder : ℝ ≃o ℝ := by
@@ -69,11 +70,13 @@ theorem exercise_6_4_3_b (l : L ≠ 0) :
   have v : g x-u = 0 := (exercise_8_5_4 m).1.1 (by rw [e]; ext i; simp [cubes])
   refine ⟨answer_6_4_3 L x u (by decide) (by decide),g,?_,sub_eq_zero.mp v,?_,?_⟩
   · apply Continuous.add _ continuous_const
-    apply PiLp.continuous_toLp.comp; apply continuous_pi; intro i
+    apply (PiLp.continuous_toLp 2 (fun _ : Fin m => ℝ)).comp
+      (f := fun y => fun i => cubeOrder.symm (L (y-x) i))
+    apply continuous_pi; intro i
     exact cubeOrder.symm.continuous.comp ((coord i).continuous.comp
       (L.continuous.comp (continuous_id.sub continuous_const)))
   · intro d
-    have h : HasFDerivAt cubes 0 (g x-u) := by rw [v]; exact (exercise_8_5_4 m).2.2
+    have h : HasFDerivAt (𝕜 := ℝ) cubes 0 (g x-u) := by rw [v]; exact (exercise_8_5_4 m).2.2
     have t := h.comp x (d.hasFDerivAt.sub_const u)
     change HasFDerivAt (fun y => cubes (g y-u)) _ x at t
     simp_rw [e] at t

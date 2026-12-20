@@ -43,7 +43,7 @@ private lemma circle_peak {a y : ℂ} {r : ℝ} (hr : 0 < r) (hy : y ∈ sphere 
     refine DifferentiableOn.div (by fun_prop) (by fun_prop) (fun z hz => sub_ne_zero.mpr ?_)
     intro e
     exact b.not_ge (by rw [e,← dist_eq_norm]; exact hz)
-  refine ⟨fun z => 1/2 - spike a (u t) z,continuousOn_const.sub d.continuousOn.re,
+  refine ⟨fun z => 1/2 - spike a (u t) z,continuousOn_const.sub (Complex.continuous_re.comp_continuousOn d.continuousOn),
     (harmonicOnNhd_const _).sub (Chapter00.p010_l16 isOpen_ball (d.mono ball_subset_closedBall)).1,
     ?_,fun z hz h => sub_nonneg.mpr (w z ⟨hz,h⟩).le⟩
   have hn := norm_pos_iff.mp (hr.trans b)
@@ -63,7 +63,7 @@ private lemma plateau {U : Set ℂ} {f : ℂ → EReal} {a y : ℂ}
   have bm : b < M := EReal.coe_lt_coe_iff.mp (by rw [e]; exact ub)
   have hh := hf.2.1 y yu b lb
   rw [o.nhdsWithin_eq yu] at hh
-  obtain ⟨W,w,ow,yw⟩ := mem_nhds_iff.mp hh
+  obtain ⟨W,w,ow,yw⟩ := _root_.mem_nhds_iff.mp hh
   obtain ⟨g,c,d,ga,q⟩ := circle_peak hr hy W ow yw
   obtain ⟨B,hB⟩ := (isCompact_closedBall _ _).exists_bound_of_continuousOn c
   let t := (M-b)/(|B|+1)
@@ -95,7 +95,7 @@ private lemma constant_of_local {E : Type*} [NormedAddCommGroup E] {U : Set E}
     EqOn f (fun _ => f a) U := by
   let A := {x ∈ U | f x = f a}
   have o : IsOpen A := isOpen_iff_mem_nhds.mpr fun x hx =>
-    ((h.1.mem_nhds hx.1 : ∀ᶠ y in 𝓝 x, y ∈ U).and (l x hx.1 hx.2)).mono
+    ((eventually_mem_set.mpr (h.1.mem_nhds hx.1)).and (l x hx.1 hx.2)).mono
       fun _ hy => ⟨hy.1,hy.2.trans hx.2⟩
   have s : U ⊆ A := by
     apply h.2.isPreconnected.subset_of_closure_inter_subset o ⟨a,ha,ha,rfl⟩
@@ -132,15 +132,15 @@ theorem exercise_2_4_21 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   have a1 : g 1 = y := by simp [g,line]
   have p : 0 ∈ g ⁻¹' U := by simpa [a0] using hx
   have t : IsMaxOn (f ∘ g) (g ⁻¹' U) 0 := fun z hz =>
-    (m hz).trans_eq (by simp [a0,e])
+    (m hz).trans_eq (by change f a = f (g 0); rw [a0,e])
   have i : closedBall 0 (dist (1 : ℂ) 0) ⊆ g ⁻¹' U := by
     intro z hz
     apply s
     have b : ‖z‖ ≤ 1 := by simpa using hz
-    rw [mem_ball,dist_eq_norm,g,line,add_sub_cancel_left,norm_smul]
+    unfold g; rw [mem_ball,dist_eq_norm,line,add_sub_cancel_left,norm_smul]
     exact (mul_le_of_le_one_left (norm_nonneg _) b).trans_lt
       (by simpa [dist_eq_norm] using mem_ball.mp hy)
-  simpa only [Function.comp_apply,a0,a1] using
+  simpa only [Function.comp_apply,line,zero_smul,one_smul,add_zero,add_sub_cancel] using
     plateau (h.1.preimage (line_diff x (y-x)).continuous) (hf.2.2 x (y-x)) p t i
 abbrev PlurisubharmonicMaximum := @exercise_2_4_21
 

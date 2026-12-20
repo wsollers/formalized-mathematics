@@ -59,7 +59,9 @@ theorem p055_l18 :
     fun x _ => (hd x).differentiableAt.differentiableWithinAt, by norm_num [u], ?_⟩
   intro x _ hz
   rw [(hd x).deriv] at hz
-  have hn : ¬ IsSquare (3 : ℚ) := by decide
+  have hn : ¬ IsSquare (3 : ℚ) := by
+    rw [Rat.isSquare_ofNat_iff]
+    exact (by decide : Nat.Prime 3).not_isSquare
   exact hn ⟨3 * x, by nlinarith⟩
 
 abbrev RationalRolleFailure := p055_l18
@@ -137,7 +139,7 @@ theorem p056_l23 (hc : c ∈ Ioo a b) :
     (AntitoneOn f (Ioo a b) → ∀ᶠ h in 𝓝 (0 : ℝ), quotient f c h ≤ 0) := by
   have hi : ∀ᶠ h in 𝓝 (0 : ℝ), c + h ∈ Ioo a b := by
     have ht : Tendsto (fun h => c + h) (𝓝 (0 : ℝ)) (𝓝 c) := by
-      simpa using (continuous_const.add continuous_id : Continuous (fun h : ℝ => c + h)).tendsto 0
+      simpa [Pi.add_def] using (continuous_const.add continuous_id : Continuous (fun h : ℝ => c + h)).tendsto 0
     exact ht.eventually (isOpen_Ioo.mem_nhds hc)
   constructor
   · intro hm

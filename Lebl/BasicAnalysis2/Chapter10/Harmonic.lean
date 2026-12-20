@@ -17,6 +17,7 @@ theorem p132_l85 (h : HarmonicPlane f U) (d : 0 ≤ r) (k : closedBall z r ⊆ U
   have v : circleAverage f z r = f z :=
     HarmonicOnNhd.circleAverage_eq (fun x hx => h x (k (by rwa [abs_of_nonneg d] at hx)))
   rw [circleAverage_def,smul_eq_mul] at v
+  simp only [Function.comp_def] at c
   rw [continuousBridge two_pi_pos.le c,← v,mul_inv_cancel_left₀ two_pi_pos.ne']
 abbrev ProperCircularMean := @p132_l85 -- 132:77-133:5 The angular integral exists in the one-dimensional Darboux sense and equals the center value times a full turn, also at radius zero.
 

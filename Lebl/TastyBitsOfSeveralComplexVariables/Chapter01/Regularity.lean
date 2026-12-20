@@ -36,6 +36,11 @@ private lemma twice {g : ℂ → ℂ} {a : ℂ} (hr : 0 < r)
 private def cut (x y : Space n) (s : Finset (Fin n)) (j : Fin n) :=
   if j ∈ s then y j else x j
 
+@[simp] private lemma cut_empty (x y : Space n) : cut x y ∅ = x := by funext j; simp [cut]
+@[simp] private lemma cut_univ (x y : Space n) : cut x y Finset.univ = y := by funext j; simp [cut]
+@[simp] private lemma slice_same (f : Space n → ℂ) (y : Space n) (i : Fin n) (t : ℂ) :
+    slice f (update y i t) i = slice f y i := by funext w; simp [slice]
+
 private lemma cut_insert (x y : Space n) (s : Finset (Fin n)) (i : Fin n) :
     cut x y (insert i s) = update (cut x y s) i (y i) := by
   funext j
@@ -47,13 +52,13 @@ theorem p015_l90 (ho : IsOpen U) (hf : definition_1_1_2 U f) : ContinuousOn f U 
   obtain ⟨r, M, hr, hs, hb⟩ := in_box ho hf hx
   have h (s : Finset (Fin n)) : Tendsto (fun y => f (cut x y s)) (𝓝 x) (𝓝 (f x)) := by
     induction s using Finset.induction_on with
-    | empty => simpa [cut] using (tendsto_const_nhds (x := f x) (f := 𝓝 x))
+    | empty => simpa using (tendsto_const_nhds (x := f x) (f := 𝓝 x))
     | @insert i s hi ih =>
       rw [tendsto_iff_dist_tendsto_zero]
       have ht : Tendsto (fun y : Space n => (M + M) / r * dist (y i) (x i) +
           dist (f (cut x y s)) (f x)) (𝓝 x) (𝓝 0) := by
         simpa using (((continuous_apply i).continuousAt (x := x)).dist
-          (continuousAt_const (y := x i)) |>.tendsto.const_mul ((M + M) / r)).add
+          (continuousAt_const (y := x i)) |>.const_mul ((M + M) / r)).add
           (tendsto_iff_dist_tendsto_zero.mp ih)
       refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds ht
         (Eventually.of_forall fun _ => dist_nonneg) ?_
@@ -69,7 +74,7 @@ theorem p015_l90 (ho : IsOpen U) (hf : definition_1_1_2 U f) : ContinuousOn f U 
       refine (dist_triangle _ (f (cut x y s)) _).trans (add_le_add_left ?_ _)
       simpa only [slice, cut_insert, he] using dist_le_div_mul_dist_of_mapsTo_ball hd
         (twice hr fun w hw => hb _ (replace_mem hr hcut hw)) hw
-  exact (show ContinuousAt f x by simpa [cut, ContinuousAt] using h Finset.univ).continuousWithinAt
+  exact (show ContinuousAt f x by simpa [ContinuousAt] using h Finset.univ).continuousWithinAt
 abbrev JointContinuity := @p015_l90
 
 private def quotient (x : Space n) (i : Fin n) (f : Space n → ℂ) (y : Space n) :=
@@ -95,14 +100,18 @@ private lemma quotient_box (hf : definition_1_1_2 U f) (hr : 0 < r)
   have hyj : y j ∈ ball (x j) r := (dist_pi_lt_iff hr).mp hy j
   by_cases hij : i = j
   · subst j
-    simpa [slice, quotient] using (hq y hy).differentiableAt (isOpen_ball.mem_nhds hyj)
+    have e : slice (quotient x i f) y i = dslope (slice f y i) (x i) := by
+      funext w; simp [slice, quotient]
+    rw [e]
+    exact (hq y hy).differentiableAt (isOpen_ball.mem_nhds hyj)
   let F (t w : ℂ) := dslope (slice f (update y j w) i) (x i) t
   have hd (t : ℂ) (ht : t ∈ ball (x i) r) (hne : t ≠ x i) :
       DifferentiableOn ℂ (F t) (ball (x j) r) := by
     have h₁ := sliced hf hr hs (replace_mem hr hy ht) j
     have h₂ := sliced hf hr hs (replace_mem hr hy (mem_ball_self (x := x i) hr)) j
+    unfold slice at h₁ h₂
     simpa only [F, dslope_of_ne _ hne, slope_def_module, slice, update_comm hij,
-      Pi.smul_apply, Pi.sub_apply] using (h₁.sub h₂).const_smul (t - x i)⁻¹
+      Pi.smul_def, Pi.sub_def] using! (h₁.sub h₂).const_smul (t - x i)⁻¹
   have he : slice (quotient x i f) y j = F (y i) := by
     funext w; simp [slice, quotient, F, update_of_ne hij]
   rw [he]
@@ -150,7 +159,7 @@ theorem total (ho : IsOpen U) (hf : definition_1_1_2 U f) (hx : x ∈ U) :
       HasFDerivAt (fun y => f (cut x y s))
         (∑ i ∈ s, (ContinuousLinearMap.proj i : Space n →L[ℂ] ℂ).smulRight (p015_l05 i f x)) x := by
     induction s using Finset.induction_on with
-    | empty => simpa [cut] using hasFDerivAt_const (𝕜 := ℂ) x (f x)
+    | empty => simpa using hasFDerivAt_const (𝕜 := ℂ) (f x) x
     | @insert i s hi ih =>
       let g := fun y => quotient x i f (cut x y (insert i s))
       have hc : ContinuousAt g x := by
@@ -158,22 +167,23 @@ theorem total (ho : IsOpen U) (hf : definition_1_1_2 U f) (hx : x ∈ U) :
           (ball_mem_nhds x hr)
         have e : cut x x (insert i s) = x := by ext j; simp [cut]
         exact (show ContinuousAt (quotient x i f) (cut x x (insert i s)) by
-          simpa only [e] using hq).comp x (by
+          simpa only [e] using hq).comp (f := fun y => cut x y (insert i s)) (by
             refine continuousAt_pi.mpr fun j => ?_
-            by_cases hj : j ∈ insert i s <;> simp [cut, hj] <;> fun_prop)
+            by_cases hj : j ∈ insert i s <;> simp [cut, hj] <;> first | exact continuousAt_const | exact (show Continuous (fun y : Space n => y j) from continuous_apply _).continuousAt)
       have he : g x = p015_l05 i f x := by
         simp [g, quotient, show cut x x (insert i s) = x by funext j; simp [cut],
           dslope_same, (p015_l36 hf hx i).1]
       rw [Finset.sum_insert hi, ← he]
-      convert (first_order g hc i).add ih using 1
+      convert! (first_order g hc i).add ih using 1
       funext y
       have hxi : update (cut x y s) i (x i) = cut x y s := by
         simpa [show cut x y s i = x i by simp [cut, hi]] using update_eq_self i (cut x y s)
       have hd := sub_smul_dslope (slice f (cut x y s) i) (x i) (y i)
       simp only [smul_eq_mul, slice, hxi] at hd
-      simp only [Pi.add_apply, g, quotient, cut_insert, update_self, slice, update_idem, hd]
+      simp only [Pi.add_apply, g, quotient, cut_insert, update_self, slice_same]
+      rw [hd]
       ring
-  simpa [cut, differential] using h Finset.univ
+  simpa [differential] using h Finset.univ
 
 lemma joint (ho : IsOpen U) (hf : definition_1_1_2 U f) : DifferentiableOn ℂ f U :=
   fun _ hx => (total ho hf hx).differentiableAt.differentiableWithinAt
@@ -202,7 +212,7 @@ lemma partial_holo (ho : IsOpen U) (hf : definition_1_1_2 U f) (i : Fin n) :
       refine (((sliced hf hr hs hy' i).deriv isOpen_ball).differentiableAt
         (isOpen_ball.mem_nhds ((dist_pi_lt_iff hr).mp hy' i))).congr_of_eventuallyEq ?_
       filter_upwards [isOpen_ball.mem_nhds ((dist_pi_lt_iff hr).mp hy' i)] with t ht
-      simpa [slice] using (p015_l36 hf (hs (replace_mem hr hy' ht)) i).1
+      simpa using! (p015_l36 hf (hs (replace_mem hr hy' ht)) i).1
     · have hr' := half_pos hr
       have e' : ball y (r / 2) ⊆ ball x r := by
         intro w hw; exact (dist_triangle w y x).trans_lt (by linarith [mem_ball.mp hy, mem_ball.mp hw])

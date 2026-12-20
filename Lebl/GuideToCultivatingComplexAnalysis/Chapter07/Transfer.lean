@@ -30,7 +30,7 @@ theorem p184_l25 {p : ℂ} {n : ℤ} {f : ℂ → ℂ} (d : HarmonicAt u p)
     (e : ∀ᶠ z in 𝓝[≠] p, Real.log ‖f z‖ = u z + n * poleLog p z) :
     (n < 0 → ∀ᶠ z in 𝓝[≠] p, 0 < Real.log ‖f z‖) ∧
     (0 < n → ∀ᶠ z in 𝓝[≠] p, Real.log ‖f z‖ < 0) := by
-  have c : Tendsto u (𝓝[≠] p) (𝓝 (u p)) := d.analyticAt.continuousAt.continuousWithinAt.tendsto
+  have c : Tendsto u (𝓝[≠] p) (𝓝 (u p)) := d.1.continuousAt.continuousWithinAt.tendsto
   constructor
   · intro h
     have j : (n:ℝ) < 0 := by exact_mod_cast h
@@ -55,7 +55,7 @@ theorem p186_l10 {F G : ℂ → ℂ} (o : IsOpen U) (v : IsOpen V)
     k.comp ((proposition_2_1_3 D).mono inter_subset_left)
       (fun z hz => ⟨M hz.1,by simpa [j hz.1] using hz.2⟩)
   have l : Harmonic (u ∘ G) (V ∩ {z | 0 < z.im}) :=
-    exercise_7_1_4_a (v.inter (isOpen_lt continuous_const continuous_im))
+    exercise_7_1_4_a (V := U ∩ {z | 0 < (F z).im}) (v.inter (isOpen_lt continuous_const continuous_im))
       (fun z hz => D z hz.1) (fun z hz => ⟨M hz.1,by simpa [j hz.1] using hz.2⟩) h
   obtain ⟨H,E⟩ := theorem_7_3_3 v s C l
     (fun z hz y => b _ (M hz) (by rwa [j hz]))

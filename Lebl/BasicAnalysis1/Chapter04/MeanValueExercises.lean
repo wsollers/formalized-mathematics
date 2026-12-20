@@ -44,7 +44,7 @@ theorem equalDerivativeDifference (ord : I.OrdConnected)
     f x - g x = f y - g y := by
   apply proposition_4_2_6 (f := fun t => f t - g t) ord _ hx hy
   intro t ht
-  simpa using (df t ht).sub (dg t ht)
+  simpa using! (df t ht).sub (dg t ht)
 
 theorem exercise_4_2_8 (ab : a < b) (df : InteriorD f F a b) (dg : InteriorD g F a b) :
     ∃ C, ∀ x ∈ Ioo a b, f x = g x+C := by

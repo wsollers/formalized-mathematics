@@ -1,6 +1,16 @@
 # Basic Analysis I: coverage
 
-**Lean was not run. All proof drafts remain unverified.** Implemented
+**Build status**
+
+Lake includes this book in the [default build](../../BUILD.md).
+The pinned toolchain compiled all 140 modules and the book aggregate
+with `lake build Lebl.BasicAnalysis1 Hunter`. The 32 open records
+track statements that remain unresolved as printed. See the
+[issue register](coverage/issues.json).
+
+## Source inventory
+
+Implemented
 counts authored definitions and complete proof scripts, referenced counts
 directly reused notions, and open counts source statements not established
 as stated. Counts are source records, not distinct exercises.
@@ -31,7 +41,7 @@ Chapter 1 covers all 59 exercise headings (14, 17, 9, 10, 9 by section),
 including subparts, the optional decimal section, and mathematical material
 in prose, figures, hints and footnotes. Both Cantor arguments, the dyadic
 bijections, the order characterization of the reals and the digit arguments
-are uncompiled proof drafts. Page 50 has only a running header and number.
+have been checked by Lean. Page 50 has only a running header and number.
 
 Page 34, lines 13–15: the assertion about *all* finite sets omits the
 nonemptiness assumption in the cited exercise. The empty set refutes
@@ -39,7 +49,7 @@ attainment; the corrected claim is included separately.
 
 Chapter 2 covers 85 numbered results, examples, remarks and definitions,
 all 100 exercise headings (23, 16, 20, 9, 17, 15 by section) in 147
-exercise records, and unnumbered claims, hints and corrections. The drafts
+exercise records, and unnumbered claims, hints and corrections. The modules
 include the nested-interval and peak constructions, the Cauchy criterion,
 ordered series and conditional rearrangements, Mertens multiplication,
 power series including endpoint examples, Cesàro sums and double sums.
@@ -53,7 +63,7 @@ still converge at zero. See the [issue register](coverage/issues.json).
 
 Chapter 3 covers 69 numbered items and all 93 exercise headings
 (16, 19, 17, 17, 9, 15 by section), with 31 lettered parts and 110
-exercise records. The drafts include relative and one-sided limits,
+exercise records. The modules include relative and one-sided limits,
 continuity and discontinuity examples, nested bisection, odd-degree
 roots, uniform extension, sharp slope bounds, infinite limits, periodic
 coordinates and monotone maps with densely distributed jumps.
@@ -64,12 +74,11 @@ The chord formula on page 129 allows equal endpoints, and the radius
 argument on page 141 allows a zero divisor. Example 3.6.5 and Exercise
 3.6.4 both include a proposed jump at zero, where the staircase is
 continuous relative to `[0,1]`. The [issue register](coverage/issues.json)
-links the refutations and corrections. Lean was not run; these drafts
-are unverified.
+links the refutations and corrections.
 
 Chapter 4 covers 30 numbered items and all 50 exercise headings
 (16, 15, 11, 8 by section), including 15 lettered parts in 58 exercise
-records. The drafts cover relative derivatives, the mean value and
+records. The modules cover relative derivatives, the mean value and
 Darboux theorems, Taylor approximation, and the optional inverse function
 section. They include one-sided extension arguments, a continuous nowhere
 differentiable function and a smooth function whose Taylor series at zero
@@ -81,11 +90,11 @@ rule treats the constant power separately. Page 171 needs a degree
 upper bound, not equality, for approximation with little-oh error.
 Page 177 needs the filled inverse slope at the center, not an ordinary
 quotient there. Each [issue](coverage/issues.json) links to a separate
-counterexample and correction. Lean was not run; all drafts are unverified.
+counterexample and correction.
 
 Chapter 5 covers 52 numbered items and all 71 exercise headings
 (15, 18, 13, 11, 14 by section), including 36 lettered parts in 93
-exercise records. The drafts use closed-cell Darboux sums, refinement,
+exercise records. The modules use closed-cell Darboux sums, refinement,
 fine meshes and arbitrary tags. They compare values with Mathlib's
 interval integral only when both integrals exist. They also cover the
 fundamental theorems, logarithms and powers, improper integrals, the
@@ -96,11 +105,10 @@ page 183 needs a starting index of one, the exponential secant in
 Exercise 5.4.8 needs distinct endpoints, and Exercise 5.5.12 needs local
 integrability. Each has a separate refutation and correction. The
 non-elementarity of the Gaussian primitive on page 203 remains unproved.
-Lean was not run; all drafts are unverified.
 
 Chapter 6 covers 35 numbered items and all 45 exercise headings
 (14, 22, 9 by section), with 28 lettered parts in 62 exercise records.
-The drafts distinguish pointwise, uniform and compact convergence, and
+The modules distinguish pointwise, uniform and compact convergence, and
 cover interchange of limits, Riemann integrals, derivatives and power
 series. They include the two levels of pointwise approximation of the
 rational indicator, Picard iteration at arbitrary initial times, Peano
@@ -113,11 +121,10 @@ neither assertion. On page 239, dropping derivative continuity preserves
 differentiability but not the full continuous-derivative conclusion.
 On page 246, dependence on time alone does not guarantee a primitive.
 The latter two claims have separate counterexamples and corrections.
-Lean was not run; all drafts are unverified.
 
 Chapter 7 covers 89 numbered items and all 94 exercise headings
 (13, 18, 14, 20, 18, 11 by section), including 77 lettered parts in 140
-exercise records. The drafts cover real-valued metrics, sphere paths,
+exercise records. The modules cover real-valued metrics, sphere paths,
 subspaces, connectedness, sequence limits, completeness, compactness,
 function spaces, continuity and fixed points. They distinguish Euclidean
 closed-and-bounded compactness from the general complete-space criterion
@@ -134,8 +141,4 @@ links to a counterexample and a separate correction.
 Volume I ends with further reading (301–302), the index (303–308) and
 notation (309–312). These are navigation resources, not additional
 exercises. The [manifest](coverage/manifest.json) contains 1,968 source
-records across Chapters 0–7. Heading coverage includes open statements;
-it does not mean that all statements were proved. **Lean was not run.
-All drafts are unverified.**
-
-**Next:** Basic Analysis II, PDF/printed pages 5–6, then Chapter 8 on page 7.
+records across Chapters 0–7. Heading coverage includes open statements.

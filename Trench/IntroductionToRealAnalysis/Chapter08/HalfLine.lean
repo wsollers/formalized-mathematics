@@ -35,7 +35,7 @@ theorem exercise_8_1_18_a : MetricLaws localDist := by
   refine (h.2.2.1 (windows f) (windows g)).trans ⟨fun e => ?_,congrArg windows⟩
   ext x
   obtain ⟨n,hn⟩ := covers x
-  exact DFunLike.congr_fun (congrFun e n) ⟨x,zero_le _,hn⟩
+  exact DFunLike.congr_fun (congrFun e n) ⟨x,zero_le,hn⟩
 abbrev GeometricWindowMetric := exercise_8_1_18_a
 
 theorem exercise_8_1_18_b (u : ℕ → Half) (f : Half) :
@@ -71,7 +71,7 @@ theorem exercise_8_1_18_c : CompleteFor localDist := by
     intro ij hij
     apply sub
     intro x hx
-    let z : segment (n+1) := ⟨x,zero_le _,(hb hx).trans hn⟩
+    let z : segment (n+1) := ⟨x,zero_le,(hb hx).trans hn⟩
     exact he ((ContinuousMap.dist_apply_le_dist (f := windows (u ij.1) n)
       (g := windows (u ij.2) n) z).trans_lt hij)
   obtain ⟨f,hf⟩ := cauchySeq_tendsto_of_complete c

@@ -43,7 +43,11 @@ private theorem roughEq (x : ℝ) : rough x = tent x + (1/2) * rough (8*x) := by
 private theorem integerZero (k : ℤ) : rough k = 0 := by
   have e (n : ℕ) : term n k = 0 := by
     have h : (8:ℝ)^n * k = ((8^n*k : ℤ) : ℝ) := by norm_cast
-    simp [term, tent, h]
+    unfold term
+    rw [h]
+    unfold tent
+    rw [round_intCast, sub_self, abs_zero]
+    simp
   simp [rough,e]
 
 private theorem halfValue (k : ℤ) : rough ((k:ℝ) + 1/2) = 1/2 := by

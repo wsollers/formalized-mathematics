@@ -3,7 +3,7 @@ import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.Green
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter04
 open Complex Set Filter MeasureTheory Metric Chapter02 Chapter03
-open Real (π)
+open scoped Real
 open scoped Topology ComplexConjugate
 variable {U V K : Set ℂ} {A : List (ℤ × Track U)} {z : ℂ} {f : ℂ → ℂ}
 
@@ -22,7 +22,7 @@ theorem exercise_4_6_3 (a : Cycle A) (o : IsOpen V) (m : Filled A ∪ trace A �
       (T.integrableOn_image (Homeomorph.addRight (-z)).isClosedEmbedding.measurableEmbedding).mp
         (L.integrableOn_isCompact (k.image (continuous_id.add continuous_const)))
   have c := (partialContinuous o d).2.mono ((filledClosure a).trans m)
-  simpa only [areaKernel,div_eq_mul_inv,mul_comm] using (I.mul_continuousOn c k).mono_set
+  unfold areaKernel; simpa only [div_eq_mul_inv,mul_comm,Pi.mul_def] using! (I.mul_continuousOn c k).mono_set
     (show Filled A ⊆ closure (Filled A) from subset_closure)
 abbrev AreaPoleIntegrability := @exercise_4_6_3
 
@@ -56,11 +56,11 @@ theorem exercise_4_6_4 (z : ℂ) :
     (∀ w ≠ z, Dbar (fun v => (w-v)⁻¹) z = 0) ∧
     ¬ ContinuousAt (fun v : ℂ => (z-v)⁻¹) z := by
   refine ⟨by rw [(p032_l32 z).2.2.2.1]; exact one_ne_zero,fun w h =>
-    (p033_l03 ((differentiableAt_const w |>.sub differentiableAt_id').inv
+    (p033_l03 ((differentiableAt_const w |>.sub differentiableAt_fun_id).inv
       (sub_ne_zero.mpr h))).2.1,?_⟩
   intro h
   have e : Tendsto (fun v : ℂ => (z-v) * (z-v)⁻¹) (𝓝[≠] z) (𝓝 0) := by
-    simpa using (((continuousAt_const (y := z)).sub continuousAt_id).mul h).tendsto.mono_left
+    simpa using! (((continuousAt_const (y := z)).sub continuousAt_id).mul h).tendsto.mono_left
       (nhdsWithin_le_nhds : 𝓝[≠] z ≤ 𝓝 z)
   apply zero_ne_one (tendsto_nhds_unique e (tendsto_const_nhds.congr' ?_))
   filter_upwards [self_mem_nhdsWithin] with v hv
@@ -80,7 +80,7 @@ abbrev AreaTermCannotBeHolomorphic := @p115_l50
 theorem p116_l10 (h : DifferentiableAt ℝ f z) {p : ℂ} (l : z ≠ p) :
     Dbar (fun w => f w / (w-p)) z = areaKernel f p z := by
   let g := fun w => (w-p)⁻¹
-  have t : DifferentiableAt ℂ g z := (differentiableAt_id'.sub_const p).inv (sub_ne_zero.mpr l)
+  have t : DifferentiableAt ℂ g z := (differentiableAt_fun_id.sub_const p).inv (sub_ne_zero.mpr l)
   have D := h.hasFDerivAt.mul t.real_of_complex.hasFDerivAt
   simp only [areaKernel,div_eq_mul_inv]
   refine (exercise_2_2_6 D.differentiableAt (Dz f z * g z + f z * Dz g z)
@@ -102,7 +102,7 @@ theorem p116_l31 (c : ContinuousOn f V) (v : V ∈ 𝓝 z) :
   obtain ⟨h,h'⟩ := lt_min_iff.mp H
   have i : CircleIntegrable (fun w => f z/(w-z)) z r :=
     (continuousOn_const.div (continuousOn_id.sub continuousOn_const)
-      (fun w hw => sub_ne_zero.mpr (by rintro rfl; simp [hr.ne'] at hw))).circleIntegrable hr.le
+      (fun w hw => sub_ne_zero.mpr (by rintro rfl; simp [Ne.symm hr.ne'] at hw))).circleIntegrable hr.le
   have q : (∮ w in C(z,r), f z/(w-z)) = f z*τ := by
     simp only [div_eq_mul_inv,circleIntegral.integral_const_mul,
       circleIntegral.integral_sub_center_inv _ hr.ne',τ]
@@ -110,14 +110,14 @@ theorem p116_l31 (c : ContinuousOn f V) (v : V ∈ 𝓝 z) :
     have t : ContinuousOn f (sphere z r) :=
       c.mono (sphere_subset_closedBall.trans ((closedBall_subset_ball h').trans k))
     exact (t.div (continuousOn_id.sub continuousOn_const)
-      (fun w hw => sub_ne_zero.mpr (by rintro rfl; simp [hr.ne'] at hw))).circleIntegrable hr.le
+      (fun w hw => sub_ne_zero.mpr (by rintro rfl; simp [Ne.symm hr.ne'] at hw))).circleIntegrable hr.le
   have J := circleIntegral.norm_integral_le_of_norm_le_const
     (f := fun w => f w/(w-z) - f z/(w-z)) (c := z) (C := ε/2/r) hr.le (fun w hw => by
       rw [← sub_div,norm_div,← dist_eq_norm,← dist_eq_norm,mem_sphere.mp hw]
       exact div_le_div_of_nonneg_right (m (by rwa [mem_sphere.mp hw])).le hr.le)
   rw [circleIntegral.integral_sub e i,q] at J
   rw [dist_eq_norm,transform,show (τ⁻¹ * ∮ w in C(z,r), f w/(w-z)) - f z =
-    τ⁻¹*((∮ w in C(z,r), f w/(w-z))-f z*τ) by field_simp [tau_ne]; ring,
+    τ⁻¹*((∮ w in C(z,r), f w/(w-z))-f z*τ) by field_simp [tau_ne],
     norm_mul,norm_inv,normTau]
   refine (mul_le_mul_of_nonneg_left J (by positivity : 0 ≤ (2*π)⁻¹)).trans_lt ?_
   field_simp; linarith
@@ -129,11 +129,13 @@ theorem exercise_4_6_5_reduction (a : Cycle A) (h : ShortGreen A) (o : IsOpen V)
     τ⁻¹*CauchySum A f z - (π:ℂ)⁻¹ * (∫ w in Filled A, areaKernel f z w) = 0 := by
   have v : Filled A ∪ trace A ⊆ V \ {z} := fun _ hw => ⟨m hw,ne_of_mem_of_not_mem hw n⟩
   have e := h _ (fun w => f w / (w-z)) (o.sdiff isClosed_singleton) v
-    ((d.mono sdiff_subset).div (contDiffOn_id.sub contDiffOn_const)
-      fun w hw => sub_ne_zero.mpr hw.2)
+    (by
+      simp only [div_eq_mul_inv]
+      have C : ContDiffOn ℝ 1 (fun w : ℂ => w-z) (V \ {z}) := by fun_prop
+      exact (d.mono sdiff_subset).mul (C.inv fun w hw => sub_ne_zero.mpr hw.2))
   have j := setIntegral_congr_fun (μ := volume) (filledOpen a).measurableSet
     (show EqOn (Dbar (fun w => f w / (w-z))) (areaKernel f z) (Filled A) from
-      fun w hw => p116_l10 ((d.differentiableOn le_rfl _ (m (.inl hw))).differentiableAt
+      fun w hw => p116_l10 ((d.differentiableOn one_ne_zero _ (m (.inl hw))).differentiableAt
         (o.mem_nhds (m (.inl hw)))) (v (.inl hw)).2)
   rw [CauchySum,e,j,τ]
   field_simp [I_ne_zero,Real.pi_ne_zero]; ring
@@ -148,6 +150,7 @@ theorem p115_l52 {A : List (ℤ × Track univ)} (a : UnitCycle A) {r : ℝ} (hr 
     trace (excise A z hr) = trace A ∪ sphere z r := by
   have tr : trace (excise A z hr) = trace A ∪ sphere z r := by
     rw [excise,difference,traceAdd,traceScale,roundTrace]
+  classical
   have e (w) (hw : w ∉ trace (excise A z hr)) :
       Winding (excise A z hr) w = if w ∈ closedBall z r then 0 else Winding A w := by
     rw [excise,windSub]

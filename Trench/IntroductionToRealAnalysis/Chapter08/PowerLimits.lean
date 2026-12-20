@@ -91,25 +91,29 @@ abbrev PowerNormLimitIsSupremum := @exercise_8_1_21_c
 theorem theorem_8_1_9 [Fintype I] [Nonempty I] (x : I → ℝ) (hp : 1 ≤ p) (hr : p < r) :
     (mass r x)^r⁻¹ ≤ (mass p x)^p⁻¹ ∧
     Tendsto (fun t : ℝ => (mass t x)^t⁻¹) atTop (𝓝 (⨆ i, |x i|)) := by
-  have h : Summable fun i => |x i|^p := summable_fintype _
+  have h : Summable fun i => |x i|^p := (hasSum_fintype _).summable
   have e : 0 < p := zero_lt_one.trans_le hp
-  simpa only [powerSize,tsum_fintype,mass] using
-    And.intro (exercise_8_1_21_b e h hr) (exercise_8_1_21_c e h)
+  have lim := exercise_8_1_21_c e h
+  unfold powerSize at lim
+  simpa only [powerSize,tsum_fintype,mass] using And.intro (exercise_8_1_21_b e h hr) lim
 abbrev FinitePowerComparisonAndLimit := @theorem_8_1_9
 
 theorem p533_l71 [Fintype I] [Nonempty I] (x : I → ℝ) (hp : 0 < p) :
     let M := ⨆ i, |x i|
     M ≤ powerSize x p ∧ powerSize x p ≤ M * (Fintype.card I : ℝ)^p⁻¹ := by
   let M := ⨆ i, |x i|
-  have mb (i : I) : |x i| ≤ M := le_ciSup (finite_range _).bddAbove i
+  have mb (i : I) : |x i| ≤ M := le_ciSup (finite_range (fun j => |x j|)).bddAbove i
   have hm : 0 ≤ M := (abs_nonneg _).trans (mb (Classical.arbitrary I))
-  refine ⟨ciSup_le (size_lower hp (summable_fintype _)),?_⟩
+  refine ⟨ciSup_le (size_lower hp ((hasSum_fintype _).summable)),?_⟩
   calc
     powerSize x p ≤ (∑ _i : I, M^p)^p⁻¹ := by
       rw [powerSize,tsum_fintype]
       exact Real.rpow_le_rpow (by positivity) (Finset.sum_le_sum fun i _ =>
         Real.rpow_le_rpow (abs_nonneg _) (mb i) hp.le) (by positivity)
-    _ = _ := by simp [Real.mul_rpow,hm,← Real.rpow_mul hm,hp.ne',mul_comm]
+    _ = _ := by
+      rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
+        Real.mul_rpow (by positivity) (Real.rpow_nonneg hm _), ← Real.rpow_mul hm,
+        mul_inv_cancel₀ hp.ne', Real.rpow_one, mul_comm]
 abbrev DimensionSqueeze := @p533_l71
 
 theorem p531_l13_counterexample (p : ℝ) (hp : 0 < p) (x : Fin 1 → ℝ) :

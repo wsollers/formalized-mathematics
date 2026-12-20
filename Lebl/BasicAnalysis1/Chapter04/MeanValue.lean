@@ -148,7 +148,7 @@ theorem p164_l27 (ab : a < b) (h : ContinuousOn f (Icc a b)) (df : InteriorD f F
     (continuousOn_const.mul (continuousOn_id.sub continuousOn_const)),fun x hx => ?_⟩
   · have k := sub_ne_zero.mpr ab.ne'
     field_simp; ring
-  · simpa using ((df x hx).sub_const (f b)).sub
+  · simpa [Pi.sub_def] using! ((df x hx).sub_const (f b)).sub
       (((hasDerivAt_id' x).sub_const b).const_mul ((f b-f a)/(b-a)))
 abbrev SubtractSecantForRolle := @p164_l27
 
@@ -170,7 +170,7 @@ theorem theorem_4_2_5 (ab : a < b) (hf : ContinuousOn f (Icc a b)) (df : Interio
   obtain ⟨u,v⟩ := p165_l10 f g a b
   obtain ⟨c,m,z⟩ := theorem_4_2_3 (F := fun x => F x*(g b-g a)-(f b-f a)*G x) ab
     (f := fun x => (f x-f b)*(g b-g a) - (f b-f a)*(g x-g b))
-    (by exact ((hf.sub continuousOn_const).mul continuousOn_const).sub
+    (((hf.sub continuousOn_const).mul continuousOn_const).sub
       (continuousOn_const.mul (hg.sub continuousOn_const)))
     (fun x hx => (((df x hx).sub_const _).mul_const _).sub
       (((dg x hx).sub_const _).const_mul _)) (u.trans v.symm)

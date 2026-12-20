@@ -5,7 +5,7 @@ import Mathlib.Topology.MetricSpace.UniformConvergence
 noncomputable section
 namespace Lebl.BasicAnalysis1.Chapter06
 open Set Filter Chapter02 Chapter04
-open scoped Topology NNReal
+open scoped Topology NNReal BoundedContinuousFunction
 
 variable {a b c d e h y r M δ : ℝ} {F : Law} {I J : Set ℝ}
 
@@ -87,7 +87,7 @@ theorem delayApproximation (p : 0 < δ) (l : 0 < h) (bnd : M*h ≤ r) (v : 0 < M
         (fun x hx => w _ ⟨hx,ih.2.1 (m hx)⟩)
       refine ⟨HasDerivWithinAt.continuousOn a,fun x hx => winIff.mpr ?_,b⟩
       have g := b x hx c o
-      rw [z] at g
+      rw [z (n+1)] at g
       exact g.trans ((mul_le_mul_of_nonneg_left (winIff.mp hx) v.le).trans bnd)
   have d (n : ℕ) : DerivativesOn (u (n+1)) (along F (u n ∘ retreat c δ)) A :=
     stepD o k ((s n).1.comp t.continuousOn m) ((s n).2.1.comp m)
@@ -111,11 +111,11 @@ theorem delayApproximation (p : 0 < δ) (l : 0 < h) (bnd : M*h ≤ r) (v : 0 < M
       have e : DerivativesOn (fun x => u (n+2) x-u (n+1) x) (fun _ => 0) B := by
         intro x hx
         have b := ((d (n+1) x (sub hx)).sub (d n x (sub hx))).mono sub
-        simpa only [along,Function.comp_apply,ih (q hx),sub_self] using b
+        simpa only [along,Function.comp_apply,ih (q hx),sub_self] using! b
       intro x hx
       have i : c ∈ B := winCenter c (le_min l.le (by positivity))
       have a := proposition_4_2_6 ordConnected_Icc e hx i
-      rw [z,z,sub_self] at a
+      rw [z (n+2),z (n+1),sub_self] at a
       exact sub_eq_zero.mp a
   obtain ⟨n,hn⟩ := exists_nat_gt (h/δ)
   have e := stable n

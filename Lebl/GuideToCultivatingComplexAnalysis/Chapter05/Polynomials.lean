@@ -27,7 +27,7 @@ theorem example_5_4_4 (k : 0 < n) :
   intro P
   have d : Holomorphic P univ := fun _ _ => (differentiableAt_fun_id.pow n).add_const _
   refine ⟨fun r h l => ?_,fun r l => ?_,fun z e => ?_⟩
-  · have E := strictDisc isOpen_univ h (subset_univ _) (f := fun _ => 1)
+  · have E := strictDisc (p := 0) isOpen_univ h (subset_univ _) (f := fun _ => 1)
       (fun _ _ => differentiableAt_const _) d (by
         intro z hz
         have q : ‖z‖ = r := by simpa [mem_sphere] using hz
@@ -36,7 +36,7 @@ theorem example_5_4_4 (k : 0 < n) :
   · have h := zero_lt_one.trans l
     refine Eq.trans ?_ (powerMass n h)
     symm
-    apply strictDisc isOpen_univ h (subset_univ _) (fun _ _ => differentiableAt_fun_id.pow n) d
+    apply strictDisc (p := 0) isOpen_univ h (subset_univ _) (fun _ _ => differentiableAt_fun_id.pow n) d
     intro z hz
     have q : ‖z‖ = r := by simpa [mem_sphere] using hz
     simpa [P,norm_pow,q] using one_lt_pow₀ l k.ne'
@@ -137,14 +137,14 @@ theorem exercise_5_4_8 :
     (fun _ _ => differentiableAt_fun_id.pow 7) D B
   have E : Ann (0:ℂ) 1 (↑(2:ℝ)) \ Good P = ball 0 2 \ Good P := by
     ext z
-    simp only [mem_sdiff,Ann,definition_4_4_1,mem_setOf_eq,mem_ball,dist_zero_right,
+    simp only [Set.mem_sdiff,Ann,definition_4_4_1,mem_setOf_eq,mem_ball,dist_zero_right,
       sub_zero,WithTop.coe_lt_coe]
     exact ⟨fun h => ⟨h.1.2,h.2⟩,fun h => ⟨⟨lt_of_not_ge fun j =>
       h.2 ⟨analytic isOpen_univ D _ trivial,n z j⟩,h.1⟩,h.2⟩⟩
   have J : support P (Ann 0 1 (↑(2:ℝ))) = support P (ball 0 2) := by unfold support; rw [E]
   unfold count at C ⊢
   rw [J,← C]
-  simpa using originPower (by norm_num : (0:ℝ) < 2) (by norm_num : 0 < 7)
+  simpa using! originPower (by norm_num : (0:ℝ) < 2) (by norm_num : 0 < 7)
 abbrev SepticAnnularCount := exercise_5_4_8
 
 theorem exercise_5_4_15_b :
@@ -176,7 +176,7 @@ theorem exercise_5_4_15_b :
     simp only [F,Pi.zero_apply,dist_zero_left,norm_pow]
     exact (pow_le_pow_left₀ (norm_nonneg _) (a hx) _).trans_lt hi
   intro r h _
-  simpa only [F,originPower h (Nat.succ_pos _)] using
+  simpa only [F,originPower h (Nat.succ_pos _),Function.comp_def] using!
     (tendsto_natCast_atTop_atTop (R := ℤ)).comp (tendsto_add_atTop_nat 1)
 abbrev SurjectivePowersConvergeToZero := exercise_5_4_15_b
 

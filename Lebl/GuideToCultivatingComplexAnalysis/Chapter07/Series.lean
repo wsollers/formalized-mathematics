@@ -45,7 +45,7 @@ lemma concentricLift (o : IsOpen U) (h : Harmonic u U) (hp : p ∈ U) :
   refine ⟨V,O,L,fun z => (G z - (G p).im*I)/2,
     fun z hz => ((g z hz).sub_const _).div_const _,by simp [div_im],fun z hz => ?_⟩
   rw [← e hz]
-  ext <;> simp [div_re,div_im] <;> ring
+  apply Complex.ext <;> simp [div_re,div_im] <;> ring
 
 lemma pairedTaylor {V : Set ℂ} {G : ℂ → ℂ} (o : IsOpen V)
     (L : ∀ r : ℝ, 0 < r → closedBall p r ⊆ U → closedBall p r ⊆ V)
@@ -116,7 +116,7 @@ theorem exercise_7_1_8 (o : IsOpen U) (h : Harmonic u U) (s : closedBall 0 1 ⊆
   refine ⟨_,E,?_,fun n m => ?_⟩
   · have Q := p167_l14 one_pos s E
     rw [conj_eq_iff_im.mpr E.1,← two_mul] at Q
-    rw [Q,(h.mono (show closedBall 0 |(1:ℝ)| ⊆ U by simpa)).circleAverage_eq]
+    rw [Q,HarmonicOnNhd.circleAverage_eq (h.mono (show closedBall 0 |(1:ℝ)| ⊆ U by simpa))]
   let H := fun z => G z * z^n
   let B := fun z => G z / z^n
   have P : DiffContOnCl ℂ H (ball 0 |(1:ℝ)|) := by
@@ -137,11 +137,14 @@ theorem exercise_7_1_8 (o : IsOpen U) (h : Harmonic u U) (s : closedBall 0 1 ⊆
     apply circleIntegral.integral_congr zero_le_one
     intro w hw
     simp [B,div_eq_mul_inv,pow_succ]; ring
-  rw [← X,← add_zero (circleAverage B 0 1),← T,← Real.circleAverage_add J
+  rw [← X,← add_zero (circleAverage B 0 1)]
+  conv_lhs => rhs; rw [← T]
+  erw [← Real.circleAverage_add J
     ((continuous_conj.comp_continuousOn C).circleIntegrable zero_le_one)]
   apply Real.circleAverage_congr_sphere
   intro z hz
   rw [abs_one] at hz
+  dsimp only
   rw [← e _ (j (sphere_subset_closedBall hz))]
   simp [H,B,unitInverse hz,div_eq_mul_inv,add_mul]
 abbrev FourierRecovery := @exercise_7_1_8

@@ -6,7 +6,8 @@ import Mathlib.MeasureTheory.Function.Floor
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter07
 open Set Metric Filter MeasureTheory Complex
-open Real (π circleAverage)
+open scoped Real
+open Real (circleAverage)
 open scoped Topology Interval
 
 def intervalStep (g : ℝ → ℝ) (a b : ℝ) :=
@@ -111,7 +112,7 @@ private lemma continuousBelowStep (a : 0 < r) {x : Value} (hx : x ∈ angularSte
     have j : z-p ≠ 0 := sub_ne_zero.mpr (fun q => by
       have := mem_sphere.mp hz.1; rw [q,dist_self] at this; exact a.ne this)
     have k : ContinuousAt arg₀ z := (continuousAt_arg
-      (mem_slitPlane_iff_arg.mpr ⟨fun e => n (Or.inl e),j⟩)).comp (continuousAt_id.sub_const p)
+      (mem_slitPlane_iff_arg.mpr ⟨fun e => n (Or.inl e),j⟩)).comp (f := fun w : ℂ => w-p) (x := z) (by fun_prop)
     apply (show ContinuousAt (fun _ : ℂ => v z) z from continuousAt_const).congr_of_eventuallyEq
     exact k.eventually (w _ ⟨A z,fun q => n (Or.inr q)⟩)
   have B (n) : UpperMean f p r ≤ ↑(circleAverage (cap T v M n) p r) := by
@@ -132,7 +133,7 @@ private lemma continuousBelowStep (a : 0 < r) {x : Value} (hx : x ∈ angularSte
     · simpa only [Real.norm_eq_abs] using
         (capBounds (S := T) (g := v) n (m _ (A (circleMap p r x)))).2
     have j : ∀ᵐ y ∂(volume : Measure ℝ), circleMap p r y ∉ T :=
-      ae_iff.mpr (by simpa using (i.countable.preimage_circleMap p a.ne').measure_zero volume)
+      ae_iff.mpr (by simpa [Set.preimage] using! (i.countable.preimage_circleMap p a.ne').measure_zero volume)
     filter_upwards [j] with y hy
     intro h
     rw [uIoc_of_le (neg_le_self Real.pi_pos.le)] at h
@@ -140,7 +141,7 @@ private lemma continuousBelowStep (a : 0 < r) {x : Value} (hx : x ∈ angularSte
       simp only [v,arg₀,Function.comp_apply,circleMap,add_sub_cancel_left,exp_mul_I]
       rw [arg_mul_cos_add_sin_mul_I a h]
     exact q ▸ capLimit i l hy v M
-  cases e : UpperMean f p r with
+  cases e : UpperMean f p r using WithBot.recBotCoe with
   | bot => exact bot_le
   | coe y => exact WithBot.coe_le_coe.mpr (le_of_tendsto_of_tendsto tendsto_const_nhds t
       (Eventually.of_forall fun n => WithBot.coe_le_coe.mp (e.ge.trans (B n))))
@@ -222,7 +223,7 @@ theorem p189_l41 {a b : ℝ} {u : ℝ → Value} (e : a ≤ b)
       exact csInf_le (OrderBot.bddBelow _) ⟨s,k,fun x hx =>
         (w x hx).trans (WithBot.coe_le_coe.mpr (t x hx).1),rfl⟩
     change StepUpperIntegral u a b ≤ _
-    cases E : StepUpperIntegral u a b with
+    cases E : StepUpperIntegral u a b using WithBot.recBotCoe with
     | bot => exact bot_le
     | coe x =>
       have t : Tendsto (fun ε : ℝ => (∫ y in a..b, g y) + (b-a)*ε) (𝓝[>] 0)
@@ -234,7 +235,7 @@ theorem p189_l41 {a b : ℝ} {u : ℝ → Value} (e : a ≤ b)
   rintro _ ⟨g,c,w,rfl⟩
   obtain ⟨G,k,l,t⟩ := p189_l39 e c
   change sInf X ≤ _
-  cases E : sInf X with
+  cases E : sInf X using WithBot.recBotCoe with
   | bot => exact bot_le
   | coe x =>
     apply WithBot.coe_le_coe.mpr
@@ -268,7 +269,7 @@ theorem p189_l42 (a : 0 < r) (k : UpperSemicontinuousOn f (sphere p r)) :
     exact ⟨_,i⟩
   refine le_antisymm (le_csInf s (fun _ => continuousBelowStep a)) (le_csInf n ?_)
   rintro _ ⟨g,c,w,rfl⟩
-  cases h : sInf (angularSteps f p r) with
+  cases h : sInf (angularSteps f p r) using WithBot.recBotCoe with
   | bot => exact bot_le
   | coe x =>
     apply WithBot.coe_le_coe.mpr

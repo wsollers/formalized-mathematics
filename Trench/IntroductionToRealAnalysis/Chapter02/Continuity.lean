@@ -74,7 +74,7 @@ theorem example_2_2_2 : ContinuousOn sqrt (Ici 0) := continuous_sqrt.continuousO
 -- @65:22-28 ReciprocalSineOnNonintegers
 theorem example_2_2_3 (x : ℝ) : (sin (π*x) ≠ 0 ↔ ∀ n : ℤ, x ≠ n) ∧
     (sin (π*x) ≠ 0 → ContinuousAt (fun t => 1/sin (π*t)) x) := by
-  refine ⟨?_,fun h => continuousAt_const.div (continuousAt_const.mul continuousAt_id).sin h⟩
+  refine ⟨?_,fun h => continuousAt_const.div (Real.continuous_sin.continuousAt.comp (continuousAt_const.mul continuousAt_id)) h⟩
   rw [(p040_l31 _).2,mul_comm π]
   exact forall_congr' fun _ => not_congr (mul_left_inj' Real.pi_ne_zero)
 
@@ -106,7 +106,7 @@ theorem example_2_2_5 :
   have l : ¬ ∃ t, Tendsto (fun x : ℝ => sin (1/x)) (𝓝[<] 0) (𝓝 t) := by
     rintro ⟨t,h⟩
     exact exercise_2_1_17_c ⟨t,by simpa [Function.comp_def,one_div] using h.comp tendsto_inv_atBot_nhdsLT_zero⟩
-  exact ⟨(continuousOn_const.div continuousOn_id fun _ h => h).sin,l,sinNoRight,
+  exact ⟨Real.continuous_sin.comp_continuousOn (continuousOn_const.div continuousOn_id fun _ h => h),l,sinNoRight,
     fun r h => ⟨fun t => l (t.2.1 0 ⟨neg_lt_zero.mpr h,le_rfl⟩),
       fun t => sinNoRight (t.1 0 ⟨neg_nonpos.mpr h.le,h⟩),
       fun t => sinNoRight (t.1 0 ⟨le_rfl,h⟩)⟩⟩
@@ -128,7 +128,7 @@ theorem theorem_2_2_5 {ι : Type*} {I : ι → Set ℝ} (u : definition_2_2_3 I 
 
 -- @66:33-67:3 RationalWithPoleAtNegativeOne
 theorem example_2_2_6 (e : c ≠ -1) :
-    ContinuousAt (fun x : ℝ => (9-x^2)/(x+1)) c := by fun_prop (disch := linarith)
+    ContinuousAt (fun x : ℝ => (9-x^2)/(x+1)) c := by fun_prop (disch := intro h; apply e; linarith)
 
 -- @67:12-14 RemovableDefect
 def p067_l12_defect (D : Set ℝ) (f : ℝ → ℝ) (c : ℝ) :=
@@ -208,7 +208,7 @@ theorem exercise_2_2_3_b (p : 0 < c) : definition_2_2_1_a (Ici 0) sqrt c :=
 -- @78:32-34 NeitherSideForMissingReciprocal
 theorem exercise_2_2_3_c : ¬ definition_2_2_1_b {0}ᶜ (fun x => 1/x) 0 ∧
     ¬ definition_2_2_1_c {0}ᶜ (fun x => 1/x) 0 :=
-  ⟨fun h => (mem_of_mem_nhdsWithin le_rfl h.1) rfl,fun h => (mem_of_mem_nhdsWithin le_rfl h.1) rfl⟩
+  ⟨fun h => (mem_of_mem_nhdsWithin (mem_Iic.mpr le_rfl) h.1) rfl,fun h => (mem_of_mem_nhdsWithin (mem_Ici.mpr le_rfl) h.1) rfl⟩
 
 -- @78:35-36 SquareEverywhere
 theorem exercise_2_2_3_d : Continuous (fun x : ℝ => x^2) := continuous_id.pow 2
@@ -236,7 +236,7 @@ theorem exercise_2_2_3_f :
 
 -- @78:49-60 NeitherSideForAsymmetricPatch
 theorem exercise_2_2_3_g :
-    let u := fun x : ℝ => if x ≠ 0 then (x+|x|*(1+x))/x * sin (1/x) else 1
+    let u := fun x : ℝ => if x ≠ 0 then (x+|x| * (1+x))/x * sin (1/x) else 1
     ¬ ContinuousWithinAt u (Iio 0) 0 ∧ ¬ ContinuousWithinAt u (Ioi 0) 0 := by
   intro u
   have e : u 0 = 1 := by simp [u]
@@ -247,7 +247,7 @@ theorem exercise_2_2_3_g :
 
 -- @561:87-87 LeftTraceDiffersFromAssignedValue
 theorem answer_2_2_3_g_counterexample :
-    let u := fun x : ℝ => if x ≠ 0 then (x+|x|*(1+x))/x * sin (1/x) else 1
+    let u := fun x : ℝ => if x ≠ 0 then (x+|x| * (1+x))/x * sin (1/x) else 1
     Tendsto u (𝓝[<] 0) (𝓝 0) ∧ u 0 ≠ 0 := by
   intro u
   refine ⟨example_2_1_9.1.congr' ?_,by simp [u]⟩
@@ -280,7 +280,7 @@ theorem exercise_2_2_5 :
       fun _ e => sub_ne_zero.mpr e
   exact ⟨t.mono fun _ e => e.2.ne,t.mono fun _ e => e.2.ne,
     fun h => (h (show (1:ℝ) ∈ Ioc 0 1 from ⟨zero_lt_one,le_rfl⟩)).2 rfl,
-    fun h => (h (show (1:ℝ) ∈ Ici 1 from le_rfl)).2 rfl,t.mono fun _ e => ne_of_gt e⟩
+    fun h => (h (show (1:ℝ) ∈ Ici 1 from mem_Ici.mpr le_rfl)).2 rfl,t.mono fun _ e => ne_of_gt e⟩
 
 abbrev InteriorContinuity := @definition_2_2_1_a
 abbrev LeftContinuity := @definition_2_2_1_b

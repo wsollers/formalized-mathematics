@@ -67,13 +67,13 @@ theorem proposition_11_3_1 (c : ℕ → ℂ) (a : ℂ) :
     (∀ z, ‖z-a‖ₑ < Radius c → AbsoluteSum (fun n => PowerTerm c a n z)) ∧
     (∀ z, Radius c < ‖z-a‖ₑ → ¬ Tendsto (fun n => PowerTerm c a n z) atTop (𝓝 0)) ∧
     ∀ r : ℝ, 0 < r → ENNReal.ofReal r < Radius c →
-      TendstoUniformlyOn (prefix (PowerTerm c a)) (fun z => ∑' n, PowerTerm c a n z)
+      TendstoUniformlyOn («prefix» (PowerTerm c a)) (fun z => ∑' n, PowerTerm c a n z)
         atTop (closedBall a r) := by
   refine ⟨fun z h => (p142_l30 _).mpr (insideDisk h).norm,fun z h t => h.not_ge ?_,?_⟩
   · apply (ofScalars ℂ c).le_radius_of_tendsto (r := ‖z-a‖₊) (l := 0)
     simpa [ofScalars_norm,PowerTerm,p153_l08,norm_mul,norm_pow] using t.norm
   intro r p h
-  apply tendstoUniformlyOn_tsum_nat (radial (s := ⟨r,p.le⟩) (by simpa [← ENNReal.ofReal_coe_nnreal] using h))
+  apply tendstoUniformlyOn_tsum_nat (radial (s := ⟨r,p.le⟩) (by rw [← ENNReal.ofReal_coe_nnreal]; exact h))
   intro n z hz
   rw [PowerTerm,p153_l08,norm_mul,norm_pow]
   exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _)
@@ -92,7 +92,7 @@ theorem radiusLower (h : ∀ z : ℂ, ‖z‖ < r → ∃ w, OrderedSum (fun n =
   intro s hs
   have t := ne_top_of_lt hs
   obtain ⟨w,k⟩ := h s.toReal (by simpa using (ENNReal.lt_ofReal_iff_toReal_lt t).mp hs)
-  simpa [enorm_eq_ofReal,ENNReal.ofReal_toReal t] using p155_l36 k
+  simpa [← ofReal_norm,ENNReal.ofReal_toReal t] using p155_l36 k
 
 theorem p154_l19 (c : ℕ → ℂ) (a : ℂ) : ConvergentPowerSeries c a ↔ 0 < Radius c := by
   constructor
@@ -101,10 +101,11 @@ theorem p154_l19 (c : ℕ → ℂ) (a : ℂ) : ConvergentPowerSeries c a ↔ 0 <
   intro h
   obtain ⟨s,l,m⟩ := ENNReal.lt_iff_exists_nnreal_btwn.mp h
   have p : 0 < (s : ℝ) := by exact_mod_cast l
-  have k : ‖a+(s : ℝ)-a‖ₑ < Radius c := by simpa [enorm_eq_ofReal] using m
+  have k : ‖a+(s : ℝ)-a‖ₑ < Radius c := by simpa [← ofReal_norm] using m
   exact ⟨a+s,by simp [p.ne'],_,(insideDisk k).hasSum.tendsto_sum_nat⟩
 abbrev PositiveRadiusCriterion := p154_l19 -- 154:17-19 Noncentral convergence is equivalent to a strictly positive radius.
 
+set_option maxHeartbeats 1200000 in
 theorem example_11_3_2 : Radius (fun _ => 1) = 1 ∧
     Radius (fun n => 1/(n.factorial : ℂ)) = ⊤ ∧ Radius (fun n => (n : ℂ)^n) = 0 := by
   refine ⟨le_antisymm ?_ ?_,?_,?_⟩
@@ -112,7 +113,7 @@ theorem example_11_3_2 : Radius (fun _ => 1) = 1 ∧
     have t := insideDisk (c := fun _ => 1) (z := 1) (by simpa using h)
     simpa using t.tendsto_atTop_zero
   · simpa using radiusLower (c := fun _ => 1) (r := 1) (fun z hz => by simpa using (p153_l27 z).mpr hz)
-  · apply (ofScalars ℂ _).radius_eq_top_iff_summable_norm.mpr
+  · apply (ofScalars ℂ (fun n => 1/(n.factorial : ℂ))).radius_eq_top_iff_summable_norm.mpr
     intro s
     simpa [ofScalars_norm,norm_div,div_eq_mul_inv,mul_comm] using Real.summable_pow_div_factorial s
   · by_contra k
@@ -133,9 +134,9 @@ theorem example_11_3_3 (e : a ≠ 1) :
   have H (y : ℂ) (hy : ‖y‖ < ‖1-a‖) : HasSum (fun n => b n*y^n) (1/(1-a-y)) := by
     have l : ‖y/(1-a)‖ < 1 := by rw [norm_div,div_lt_one (norm_pos_iff.mpr v)]; exact hy
     have j : 1-a-y ≠ 0 := sub_ne_zero.mpr (fun t => by simp [t] at hy)
-    convert (p153_l30 l).mul_left (1/(1-a)) using 1
-    · funext n; unfold b; rw [div_pow,pow_succ]; ring
-    · field_simp; ring
+    convert! (p153_l30 l).mul_left (1/(1-a)) using 1
+    · funext n; unfold b; rw [div_pow,pow_succ]; field_simp
+    · field_simp <;> ring
   refine ⟨le_antisymm ?_ ?_,by fun_prop (disch := assumption),fun z hz => by
     simpa [sub_sub_sub_cancel_right] using H (z-a) hz⟩
   · by_contra! t
@@ -143,7 +144,7 @@ theorem example_11_3_3 (e : a ≠ 1) :
     have w (n : ℕ) : b n*(1-a)^n = (1-a)⁻¹ := by unfold b; rw [pow_succ]; field_simp
     simp_rw [w] at u
     exact (inv_ne_zero v) (tendsto_nhds_unique tendsto_const_nhds u)
-  · rw [enorm_eq_ofReal]; exact radiusLower fun y hy => ⟨_,(H y hy).tendsto_sum_nat⟩
+  · rw [← ofReal_norm]; exact radiusLower fun y hy => ⟨_,(H y hy).tendsto_sum_nat⟩
 abbrev ReciprocalAtEveryCenter := @example_11_3_3 -- 155:63-101 Expansion at a nonsingular center has radius exactly its distance to the pole.
 
 theorem onDisk {f : ℂ → ℂ} (p : 0 < r)
@@ -151,14 +152,14 @@ theorem onDisk {f : ℂ → ℂ} (p : 0 < r)
     HasFPowerSeriesOnBall f (ofScalars ℂ c) a (ENNReal.ofReal r) := by
   have l : ENNReal.ofReal r ≤ Radius c := radiusLower fun z hz =>
     ⟨f (a+z),by simpa using h (a+z) (by simpa [mem_ball,dist_eq_norm] using hz)⟩
-  refine ⟨l,ENNReal.ofReal_pos.mpr p,fun y hy => ?_⟩
+  refine ⟨l,ENNReal.ofReal_pos.mpr p,fun {y} hy => ?_⟩
   have k : ‖y‖ < r := by simpa [mem_eball,edist_dist,ENNReal.ofReal_lt_ofReal_iff p] using hy
   have s := insideDisk (c := c) (z := y) (lt_of_lt_of_le
-    (by rw [enorm_eq_ofReal]; exact ENNReal.ofReal_lt_ofReal_iff p |>.mpr k) l)
+    (by rw [← ofReal_norm]; exact ENNReal.ofReal_lt_ofReal_iff p |>.mpr k) l)
   have t := h (a+y) (by simpa [mem_ball,dist_eq_norm] using k)
   simp only [add_sub_cancel_left] at t
   rw [← tendsto_nhds_unique s.hasSum.tendsto_sum_nat t]
-  simpa [ofScalars_apply_eq] using s.hasSum
+  simpa [ofScalars_apply_eq,mul_comm] using s.hasSum
 
 theorem proposition_11_3_4 {f : ℂ → ℂ} (p : 0 < r)
     (h : ∀ z ∈ ball a r, OrderedSum (fun n => c n*(z-a)^n) (f z)) :

@@ -17,7 +17,7 @@ lemma poleWeight (R : ℝ) :
   rw [integrable_indicator_iff measurableSet_ball]
   apply integrableOn_ball_of_norm_le_rpow (by rw [dimension]; omega)
     (α := ((2*n-1:ℕ) : ℝ)) (C := 1) (by rw [dimension]; exact_mod_cast (by omega : 2*n-1 < 2*n))
-    _ (by measurability)
+    _ (Measurable.aestronglyMeasurable (by measurability))
   filter_upwards [ae_restrict_of_ae (volume.ae_ne (0:E n))] with y hy
   have p := norm_pos_iff.mpr hy
   rw [Real.norm_eq_abs,abs_of_nonneg (by positivity),Real.rpow_neg (by positivity),
@@ -36,9 +36,8 @@ lemma raw_integrable (o : IsOpen U) (b : Bornology.IsBounded U)
     IntegrableOn (fun x => f x * raw 0 z i x) U := by
   obtain ⟨R,_,hr⟩ := b.exists_pos_norm_lt
   obtain ⟨M,hm⟩ := b.isCompact_closure.exists_bound_of_continuousOn h
-  have m := (h.mono subset_closure).aemeasurable o.measurableSet
-  refine Integrable.mono' ((((poleWeight (n := n) (R + ‖z‖)).comp_sub_right z).const_mul M)
-    .integrableOn) (m.mul (show AEMeasurable (raw 0 z i) (volume.restrict U) by
+  have m : AEMeasurable f (volume.restrict U) := (h.mono subset_closure).aemeasurable o.measurableSet
+  refine Integrable.mono' ((((poleWeight (n := n) (R + ‖z‖)).comp_sub_right z).const_mul M).integrableOn) (m.mul (show AEMeasurable (raw 0 z i) (volume.restrict U) by
       unfold raw; measurability)).aestronglyMeasurable ?_
   filter_upwards [ae_restrict_mem o.measurableSet] with x hx
   have t : x-z ∈ ball (0:E n) (R+‖z‖) :=
@@ -51,7 +50,8 @@ lemma raw_integrable (o : IsOpen U) (b : Bornology.IsBounded U)
 theorem exercise_5_1_1 (o : IsOpen U) (b : Bornology.IsBounded U)
     {g : Fin n → E n → ℂ} (h : ∀ i, ContinuousOn (g i) (closure U)) (z : E n) :
     IntegrableOn (wedge g z) U := by
-  simp only [wedge,mul_assoc]
+  unfold wedge
+  simp only [mul_assoc]
   exact integrable_finsetSum _ fun i _ => (raw_integrable o b (h i) z i).const_mul _
 abbrev MartinelliLocallyIntegrable := @exercise_5_1_1
 
@@ -68,7 +68,7 @@ lemma raw_limit (h : Continuous f) (k : HasCompactSupport f) (z : E n) (i : Fin 
     Tendsto (fun r : ℝ => ∫ x, f x * raw (r^(2*n)) z i x) (𝓝[>] 0)
       (𝓝 (∫ x, f x * raw 0 z i x)) := by
   refine tendsto_integral_filter_of_dominated_convergence (fun x => ‖f x * raw 0 z i x‖)
-    (Eventually.of_forall fun r => by unfold raw; measurability) ?_
+    (Eventually.of_forall fun r => by unfold raw; apply Measurable.aestronglyMeasurable; measurability) ?_
     (compact_raw h k z i).norm ?_
   · filter_upwards [self_mem_nhdsWithin] with r hr
     have hr' : 0 < r := hr
@@ -83,7 +83,7 @@ lemma raw_limit (h : Continuous f) (k : HasCompactSupport f) (z : E n) (i : Fin 
     unfold raw
     exact continuousAt_const.mul (continuousAt_const.div (by fun_prop)
       (by simp [d,NeZero.ne n]))
-  simpa [NeZero.ne n] using c.continuousWithinAt (s := Ioi 0)
+  simpa [NeZero.ne n] using (c.tendsto.mono_left (nhdsWithin_le_nhds (s := Ioi 0)))
 
 -- Pull back the regularized source by x = z + r y. Its mass then
 -- depends only on the real dimension, not on the smoothing scale.
@@ -99,9 +99,9 @@ lemma profile_mass :
   have diff : ∀ t ∈ Ici (0:ℝ), HasDerivAt F (G t) t := by
     intro t ht
     have ht' : 0 ≤ t := ht
-    convert ((((hasDerivAt_id' t).pow d).const_add 1).inv (by positivity)).const_sub 1
+    convert! ((((hasDerivAt_id' t).pow d).const_add 1).inv (by dsimp; positivity)).const_sub 1
       using 1
-    simp only [G,profile,d,div_eq_mul_inv,inv_pow]
+    simp only [G,profile,d,div_eq_mul_inv,inv_pow,Pi.pow_apply]
     ring
   have nn : ∀ t ∈ Ioi (0:ℝ), 0 ≤ G t := by
     intro t ht
@@ -117,7 +117,7 @@ lemma profile_mass :
   rw [integrable_fun_norm_addHaar,integral_fun_norm_addHaar,dimension]
   have nz : (d:ℝ) ≠ 0 := by positivity
   constructor
-  · simpa [G,smul_eq_mul,← mul_assoc,nz,d] using int.const_mul (d:ℝ)⁻¹
+  · simpa [G,smul_eq_mul,← mul_assoc,nz,d] using! int.const_mul (d:ℝ)⁻¹
   change (d : ℕ) • volume.real (ball (0:E n) 1) •
     (∫ t in Ioi (0:ℝ), t^(d-1) • profile n t) = _
   simp only [G,F,zero_pow hd.ne',add_zero,inv_one,sub_self,sub_zero,integral_const_mul] at val
@@ -136,7 +136,7 @@ lemma source_limit (h : Continuous f) (k : HasCompactSupport f) (z : E n) :
       (Eventually.of_forall fun r => by unfold H profile; measurability)
       (Eventually.of_forall fun r => Eventually.of_forall fun y => ?_)
       ((profile_mass (n := n)).1.norm.mul_const _) (Eventually.of_forall fun y => ?_)
-    · rw [H,norm_smul]
+    · unfold H; rw [norm_smul]
       apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
       by_cases e : r • y + z ∈ tsupport f
       · exact (by simpa using b _ e : ‖f (r • y + z)‖ ≤ M).trans (le_abs_self M)
@@ -165,7 +165,6 @@ lemma source_limit (h : Continuous f) (k : HasCompactSupport f) (z : E n) :
     mul_pow]
   rw [show (r:ℂ)^(2*n) * (‖y‖ : ℂ)^(2*n) + (r:ℂ)^(2*n) =
     (r:ℂ)^(2*n) * (1 + (‖y‖ : ℂ)^(2*n)) by ring]
-  field_simp [p]
-  ring
+  field_simp [p,show (r:ℂ) ≠ 0 by exact_mod_cast hr'.ne']
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter05

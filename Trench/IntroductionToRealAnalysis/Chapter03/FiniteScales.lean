@@ -36,6 +36,7 @@ theorem finite_scales (A : a < c) (B : c < b) (C : ContinuousOn f (Ioo a b))
     have D := (exercise_5_2_1 (i _ hx _ ⟨sub_pos.mpr B,le_rfl⟩ hx.2)).2
     have z := H.2
     simp only [mul_neg_one,sub_sub_cancel] at z
+    simp only [Function.comp_def,Pi.sub_apply,id_eq] at D
     rw [D,(p188_l49 f (b-x) c).1] at z
     exact neg_injective z
   have d : Tendsto (fun t : ℝ => t) (𝓝[>] 0) (𝓝 0) := nhdsWithin_le_nhds
@@ -57,16 +58,16 @@ theorem finite_scales (A : a < c) (B : c < b) (C : ContinuousOn f (Ioo a b))
   have PA : Tendsto (fun x => x-a) (𝓝[>] a) (𝓝[>] 0) := by
     have z : Tendsto (fun x => x) (𝓝[>] a) (𝓝 a) := nhdsWithin_le_nhds
     exact tendsto_nhdsWithin_iff.mpr ⟨by simpa using z.sub_const a,by
-      filter_upwards [self_mem_nhdsWithin] with x hx using sub_pos.mpr hx⟩
+      filter_upwards [self_mem_nhdsWithin] with x hx using sub_pos.mpr (mem_Ioi.mp hx)⟩
   have PB : Tendsto (fun x => b-x) (𝓝[<] b) (𝓝[>] 0) := by
     have z : Tendsto (fun x => x) (𝓝[<] b) (𝓝 b) := nhdsWithin_le_nhds
     exact tendsto_nhdsWithin_iff.mpr ⟨by simpa using z.const_sub b,by
-      filter_upwards [self_mem_nhdsWithin] with x hx using sub_pos.mpr hx⟩
+      filter_upwards [self_mem_nhdsWithin] with x hx using sub_pos.mpr (mem_Iio.mp hx)⟩
   refine ⟨_,⟨A,B⟩,local_cont ordConnected_Ioo C,X,Y,(t.comp PA).congr' ?_,(w.comp PB).congr' ?_,rfl⟩
   · filter_upwards [PA.eventually (Ioc_mem_nhdsGT (sub_pos.mpr A))] with x hx
-    simpa using J (x-a) hx
+    simpa [Function.comp_def] using! J (x-a) hx
   filter_upwards [PB.eventually (Ioc_mem_nhdsGT (sub_pos.mpr B))] with x hx
-  simpa using K (b-x) hx
+  simpa [Function.comp_def] using! K (b-x) hx
 
 theorem exercise_3_4_11_b (p q : ℝ) :
     (∃ L, SplitLimit (fun x : ℝ => (1-x)^p*(1+x)^q) (Ioo (-1) 1)
@@ -81,7 +82,7 @@ theorem exercise_3_4_11_b (p q : ℝ) :
   · intro x hx
     have i : 0 < 1-x := sub_pos.mpr hx.2
     have j : 0 < 1+x := by linarith [hx.1]
-    fun_prop (disch := positivity)
+    exact (continuousWithinAt_const.sub continuousWithinAt_id).rpow_const (.inl i.ne') |>.mul ((continuousWithinAt_const.add continuousWithinAt_id).rpow_const (.inl j.ne'))
   · apply (W p).congr'
     filter_upwards [self_mem_nhdsWithin] with x (hx : 0 < x)
     have z := rpow_pos_of_pos hx q
@@ -105,13 +106,14 @@ theorem exercise_3_4_9_g (p : ℝ) :
   refine finite_scales (half_pos pi_pos) (half_lt_self pi_pos) ?_ zero_lt_one pi_pos ?_ ?_
   · intro x hx
     have e := sin_pos_of_mem_Ioo hx
-    fun_prop (disch := positivity)
+    exact continuousWithinAt_id.div (continuous_sin.continuousWithinAt.rpow_const (.inl e.ne')) (rpow_pos_of_pos e p).ne'
   · apply T.congr'
     filter_upwards [Ioo_mem_nhdsGT pi_pos] with x hx
     have h := sin_pos_of_mem_Ioo hx
     have z := rpow_pos_of_pos hx.1 p
     have w := rpow_pos_of_pos h p
     rw [zero_add,kernel,rpow_sub_one hx.1.ne',rpow_neg (div_pos h hx.1).le,div_rpow h.le hx.1.le]
+    have X := hx.1
     field_simp
   have U := (Z.const_sub π).mul T
   rw [sub_zero,mul_one] at U
@@ -141,12 +143,13 @@ theorem exercise_3_4_9_d (p : ℝ) :
   · intro x hx
     obtain ⟨s,c⟩ := C hx
     simp only [tan_eq_sin_div_cos]
-    fun_prop (disch := positivity)
+    exact continuous_sin.continuousWithinAt.div ((continuous_sin.continuousWithinAt.div continuous_cos.continuousWithinAt c.ne').rpow_const (.inl (div_pos s c).ne')) (rpow_pos_of_pos (div_pos s c) p).ne'
   · have R := (sin_quotient.mul T).div K one_ne_zero
     rw [one_mul,div_one] at R
     apply R.congr'
     filter_upwards [Ioo_mem_nhdsGT (half_pos P)] with x hx
     obtain ⟨s,c⟩ := C hx
+    simp only [Pi.div_apply]
     rw [zero_add,tan_eq_sin_div_cos,kernel,rpow_sub_one hx.1.ne',
       div_rpow s.le hx.1.le,div_rpow s.le c.le]
     have X := hx.1
@@ -156,6 +159,7 @@ theorem exercise_3_4_9_d (p : ℝ) :
   apply R.congr'
   filter_upwards [Ioo_mem_nhdsGT (half_pos P)] with x hx
   obtain ⟨s,c⟩ := C hx
+  simp only [Pi.div_apply]
   rw [tan_eq_sin_div_cos,sin_pi_div_two_sub,cos_pi_div_two_sub,kernel,rpow_neg hx.1.le,
     div_rpow s.le hx.1.le,div_rpow c.le s.le]
   have X := hx.1
@@ -171,7 +175,11 @@ theorem exercise_3_4_11_a (p q : ℝ) :
     have X : 0 < 1-x^2 := by nlinarith [hx.1,hx.2]
     have Y : 0 < cos (π*x/2) := cos_pos_of_mem_Ioo (by
       constructor <;> nlinarith [pi_pos,hx.1,hx.2])
-    unfold f; fun_prop (disch := positivity)
+    unfold f
+    apply ContinuousWithinAt.div
+    · apply ContinuousWithinAt.rpow_const <;> first | fun_prop | exact .inl Y.ne'
+    · apply ContinuousWithinAt.rpow_const <;> first | fun_prop | exact .inl X.ne'
+    exact (rpow_pos_of_pos X p).ne'
   have Z : Tendsto (fun x : ℝ => x) (𝓝[>] 0) (𝓝 0) := nhdsWithin_le_nhds
   have A := half_pos pi_pos
   have R : Tendsto (fun t : ℝ => π/2*t) (𝓝[>] 0) (𝓝[>] 0) :=
@@ -190,7 +198,8 @@ theorem exercise_3_4_11_a (p q : ℝ) :
     have V := sin_pos_of_mem_Ioo (show π/2*x ∈ Ioo 0 π from
       ⟨mul_pos A X,by nlinarith [hx.2,pi_pos]⟩)
     unfold f
-    rw [Function.comp_apply,show π*(1-x)/2 = π/2-π/2*x by ring,cos_pi_div_two_sub,
+    simp only [Pi.div_apply,Function.comp_apply]
+    rw [show π*(1-x)/2 = π/2-π/2*x by ring,cos_pi_div_two_sub,
       show 1-(1-x)^2 = x*(2-x) by ring,show sin (π/2*x)/(π/2*x)*(π/2) =
         sin (π/2*x)/x by field_simp,div_rpow V.le X.le,mul_rpow X.le Y.le,kernel,rpow_sub X]
     field_simp

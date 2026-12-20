@@ -36,7 +36,7 @@ lemma halfSeries : Summable (fun i : ℕ => (1/2 : ℝ)^(i+1)) :=
 
 theorem p201_l42 (h : escapes a) : AdmissibleDegrees a id := by
   intro r p
-  apply halfSeries.of_norm_bounded_eventually
+  apply halfSeries.of_norm_bounded_eventually_nat
   filter_upwards [p201_l40 h (2*r)] with i b
   rw [Real.norm_eq_abs,abs_of_nonneg (by positivity)]
   apply pow_le_pow_left₀ (by positivity)
@@ -91,7 +91,7 @@ theorem theorem_8_2_4 (j : lists a μ) (t : AdmissibleDegrees a ℓ) :
   apply countProduct isOpen_univ d h hz v
   · intro i
     by_cases w : a i = 0
-    · simp [elementarySeq,elementaryZeroIff,w,copies,u.symm]
+    · simp [elementarySeq,elementaryZeroIff,w,copies,Ne.symm u]
     exact ((p200_l12 (ℓ i) w).2 z).trans eq_comm
   · intro i hi
     change a i = z at hi
@@ -108,7 +108,7 @@ abbrev PrescribedPlaneDivisor := @p201_l03
 
 theorem p201_l119 (h : escapes a) (b : ∀ i, i ≤ ℓ i) : AdmissibleDegrees a ℓ := by
   intro r p
-  apply (p201_l42 h r p).of_norm_bounded_eventually
+  apply (p201_l42 h r p).of_norm_bounded_eventually_nat
   filter_upwards [p201_l40 h r] with i hi
   rw [Real.norm_eq_abs,abs_of_nonneg (by positivity)]
   apply pow_le_pow_of_le_one (by positivity) _ (Nat.add_le_add_right (b i) 1)
@@ -129,6 +129,7 @@ theorem exercise_8_2_1 {ε : ℝ} (p : 0 < ε)
   have v : ‖z‖ ≤ r := by simpa using (mem_ball.mp (t hz)).le
   simp only [sub_right_comm (1 : ℂ),sub_self,zero_sub,norm_neg,norm_div,
     Nat.cast_add,Nat.cast_one,← div_eq_mul_inv]
+  rw [show (1:ℂ) - z / a i - 1 = -(z / a i) by ring,norm_neg,norm_div]
   exact div_le_div₀ q.le v (by positivity) (b i)
 abbrev SuperlinearGenusZero := @exercise_8_2_1
 

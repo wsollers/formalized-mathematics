@@ -15,7 +15,7 @@ lemma conjugate_bar {x : Space n} {f : Space n → ℂ} (d : DifferentiableAt �
   have e : fderiv ℝ (fun z => conj (f z)) x =
       conjCLE.toContinuousLinearMap.comp (fderiv ℝ f x) :=
     (conjCLE.toContinuousLinearMap.hasFDerivAt.comp x d.hasFDerivAt).fderiv
-  simp [B,p132_l37,barred,e,DzAt,p132_l28]
+  simp [B,p132_l37,barred,e,DzAt,p132_l28,map_ofNat]
   <;> ring
 
 def flipColumn (a : Block n → Column n) (S : Block n) : Column n :=
@@ -96,7 +96,7 @@ theorem exercise_4_4_7 (o : IsOpen U) :
   classical
   cases isEmpty_or_nonempty (Slot n p) with
   | inl h =>
-    have t (o : IsOpen V) : Subsingleton (Dolbeault o p q) :=
+    have t {V : Set (Space n)} (o : IsOpen V) : Subsingleton (Dolbeault o p q) :=
       ⟨fun _ _ => funext fun i => isEmptyElim i⟩
     exact ⟨fun _ _ _ => t _,fun _ => t _⟩
   | inr h =>

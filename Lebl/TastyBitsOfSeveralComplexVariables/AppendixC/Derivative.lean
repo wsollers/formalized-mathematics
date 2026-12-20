@@ -7,15 +7,15 @@ namespace Lebl.TastyBitsOfSeveralComplexVariables.AppendixC
 open Set Filter Function Module
 open scoped ContDiff Topology
 variable {n k m : ℕ} {U : Set (R n)} {x : R n}
-  {ω η : R n → A n} {f g : R n → ℂ}
+  {form η : R n → A n} {f g : R n → ℂ}
 
 def pd (i : Fin n) (f : R n → ℂ) (x : R n) :=
   fderiv ℝ f x (Pi.single i 1)
 
-def part (i : Fin n) (ω : R n → A n) (x : R n) :=
-  ∑ S, pd i (fun y => (basis n).coord S (ω y)) x • basis n S
+def part (i : Fin n) (form : R n → A n) (x : R n) :=
+  ∑ S, pd i (fun y => (basis n).coord S (form y)) x • basis n S
 
-def p223_l02 (ω : R n → A n) (x : R n) := ∑ i, dx i * part i ω x
+def p223_l02 (form : R n → A n) (x : R n) := ∑ i, dx i * part i form x
 abbrev ExteriorDerivative := @p223_l02
 abbrev D := @p223_l02
 
@@ -47,7 +47,7 @@ theorem p223_l08 (d : DifferentiableAt ℝ f x) (I : Fin k → Fin n) :
   simp [blade,ExteriorAlgebra.ιMulti_succ_apply,dx,Matrix.vecTail,Function.comp_def]
 abbrev PrependCoordinate := @p223_l08
 
-lemma d_local (e : ω =ᶠ[𝓝 x] η) : D ω x = D η x := by
+lemma d_local (e : form =ᶠ[𝓝 x] η) : D form x = D η x := by
   apply Finset.sum_congr rfl
   intro i _
   congr 1
@@ -56,14 +56,14 @@ lemma d_local (e : ω =ᶠ[𝓝 x] η) : D ω x = D η x := by
   intro S _
   have q := e.fun_comp ((basis n).coord S)
   unfold pd
-  rw [q.fderiv_eq]
+  exact congrArg (fun L : R n →L[ℝ] ℂ => L (Pi.single i 1) • basis n S) q.fderiv_eq
 
 lemma smooth_at (o : IsOpen U) (h : ContDiffOn ℝ ∞ f U) (hx : x ∈ U) :
     DifferentiableAt ℝ f x := (h.contDiffAt (o.mem_nhds hx)).differentiableAt (by simp)
 
-theorem p223_l15 (o : IsOpen U) (a : Smooth U k ω) (b : Smooth U k η) (hx : x ∈ U) :
-    D (ω + η) x = D ω x + D η x := by
-  have e (i : Fin n) : part i (ω + η) x = part i ω x + part i η x := by
+theorem p223_l15 (o : IsOpen U) (a : Smooth U k form) (b : Smooth U k η) (hx : x ∈ U) :
+    D (form + η) x = D form x + D η x := by
+  have e (i : Fin n) : part i (form + η) x = part i form x + part i η x := by
     unfold part pd
     rw [← Finset.sum_add_distrib]
     apply Finset.sum_congr rfl
@@ -74,9 +74,9 @@ theorem p223_l15 (o : IsOpen U) (a : Smooth U k ω) (b : Smooth U k η) (hx : x 
   simp only [D,p223_l02,e,mul_add,Finset.sum_add_distrib]
 abbrev ExteriorAdd := @p223_l15
 
-theorem p223_l15_scalar (o : IsOpen U) (a : Smooth U k ω) (hx : x ∈ U) (z : ℂ) :
-    D (z • ω) x = z • D ω x := by
-  have e (i : Fin n) : part i (z • ω) x = z • part i ω x := by
+theorem p223_l15_scalar (o : IsOpen U) (a : Smooth U k form) (hx : x ∈ U) (z : ℂ) :
+    D (z • form) x = z • D form x := by
+  have e (i : Fin n) : part i (z • form) x = z • part i form x := by
     unfold part pd
     rw [Finset.smul_sum]
     apply Finset.sum_congr rfl
@@ -92,7 +92,7 @@ lemma smooth_sum {ι : Type} (s : Finset ι) (v : ι → R n → A n)
   classical
   induction s using Finset.induction_on with
   | empty =>
-    simpa using p220_l16.term (U := U) (k := k) (f := fun _ => (0:ℂ))
+    simpa using! p220_l16.term (U := U) (k := k) (f := fun _ => (0:ℂ))
       contDiffOn_const ((Grade n k).zero_mem)
   | @insert a s ha ih => rw [Finset.sum_insert ha]; exact .add (h a) ih
 
@@ -105,8 +105,8 @@ lemma d_sum {ι : Type} (o : IsOpen U) (hx : x ∈ U) (s : Finset ι)
   | @insert a s ha ih =>
     rw [Finset.sum_insert ha,Finset.sum_insert ha,p223_l15 o (h a) (smooth_sum s v h) hx,ih]
 
-theorem p223_l03 (o : IsOpen U) (h : Smooth U k ω) :
-    ∃ v, Smooth U (k+1) v ∧ EqOn (D ω) v U := by
+theorem p223_l03 (o : IsOpen U) (h : Smooth U k form) :
+    ∃ v, Smooth U (k+1) v ∧ EqOn (D form) v U := by
   induction h with
   | @term f a hf ha =>
     let v (i : Fin n) (x : R n) := pd i f x • (dx i * a)
@@ -120,9 +120,9 @@ theorem p223_l03 (o : IsOpen U) (h : Smooth U k ω) :
     exact ⟨a+b,.add sa sb,fun x hx => by rw [p223_l15 o ha hb hx,ea hx,eb hx]; rfl⟩
 abbrev ExteriorRaisesDegree := @p223_l03
 
-lemma part_product (o : IsOpen U) (h : Smooth U k ω) (b : Smooth U m η)
+lemma part_product (o : IsOpen U) (h : Smooth U k form) (b : Smooth U m η)
     (i : Fin n) (hx : x ∈ U) :
-    part i (Wedge ω η) x = part i ω x * η x + ω x * part i η x := by
+    part i (Wedge form η) x = part i form x * η x + form x * part i η x := by
   have add {l : ℕ} {u v : R n → A n} (a : Smooth U l u) (b : Smooth U l v) :
       part i (u+v) x = part i u x + part i v x := by
     unfold part pd
@@ -139,11 +139,11 @@ lemma part_product (o : IsOpen U) (h : Smooth U k ω) (b : Smooth U m η)
       have df := smooth_at o hf hx
       have dg := smooth_at o hg hx
       have e : Wedge (fun z => f z • a) (fun z => g z • y) = fun z => (f z*g z) • (a*y) := by
-        funext z; simp [Wedge,p220_l03,smul_mul_assoc,mul_smul_comm,smul_smul]
-      rw [e,part_term (df.mul dg),part_term df,part_term dg]
+        funext z; simp [Wedge,p220_l03,smul_mul_assoc,mul_smul_comm,smul_smul,mul_comm (f z)]
+      rw [e,part_term (df.fun_mul dg),part_term df,part_term dg]
       simp only [pd,fderiv_fun_mul df dg,ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,
         smul_eq_mul,add_smul,smul_mul_assoc,mul_smul_comm,smul_smul]
-      rw [mul_comm (g x),add_comm]
+      rw [mul_comm (g x),add_comm,mul_comm (f x)]
     | @add u v hu hv iu iv =>
       let w := fun z => f z • a
       have hw : Smooth U k w := .term hf ha
@@ -155,30 +155,31 @@ lemma part_product (o : IsOpen U) (h : Smooth U k ω) (b : Smooth U m η)
     rw [e,add (p220_l06 hu b) (p220_l06 hv b),iu,iv,add hu hv,Pi.add_apply,add_mul,add_mul]
     abel
 
-theorem p223_l39 (o : IsOpen U) (h : Smooth U k ω) (b : Smooth U m η) (hx : x ∈ U) :
-    D (Wedge ω η) x = D ω x * η x + (-1:ℂ)^k • (ω x * D η x) := by
+theorem p223_l39 (o : IsOpen U) (h : Smooth U k form) (b : Smooth U m η) (hx : x ∈ U) :
+    D (Wedge form η) x = D form x * η x + (-1:ℂ)^k • (form x * D η x) := by
   unfold D p223_l02
   rw [Finset.sum_mul,Finset.mul_sum,Finset.smul_sum,← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   have sign := p220_l14 (dx_grade i) (homogeneous h x)
   rw [one_mul] at sign
   rw [part_product o h b i hx,mul_add,← mul_assoc,← mul_assoc,sign,smul_mul_assoc,
-    mul_assoc (ω x) (dx i) (part i η x)]
+    mul_assoc (form x) (dx i) (part i η x)]
 abbrev GradedLeibniz := @p223_l39
 
 lemma mixed (hf : ContDiffAt ℝ ∞ f x) (i j : Fin n) :
     pd i (pd j f) x = pd j (pd i f) x := by
   let H := fderiv ℝ (fderiv ℝ f) x
-  have d : ContDiffAt ℝ 1 (fderiv ℝ f) x := hf.fderiv_right (by simp)
+  have d : ContDiffAt ℝ 1 (fderiv ℝ f) x := hf.fderiv_right (WithTop.coe_le_coe.mpr le_top)
   have t (v : Fin n) : HasFDerivAt (pd v f) (H.flip (Pi.single v 1)) x := by
-    simpa [H,pd] using (d.differentiableAt (by simp)).hasFDerivAt.clm_apply
+    unfold pd
+    simpa [H] using! (d.differentiableAt (by simp)).hasFDerivAt.clm_apply
       (hasFDerivAt_const (Pi.single v 1 : R n) x)
   change fderiv ℝ (pd j f) x (Pi.single i 1) = fderiv ℝ (pd i f) x (Pi.single j 1)
   rw [(t j).fderiv,(t i).fderiv]
-  exact hf.isSymmSndFDerivAt (by simp) _ _
+  exact hf.isSymmSndFDerivAt (by rw [minSmoothness_of_isRCLikeNormedField]; exact WithTop.coe_le_coe.mpr le_top) _ _
 
-theorem p223_l41 (o : IsOpen U) (h : Smooth U k ω) (hx : x ∈ U) :
-    D (D ω) x = 0 := by
+theorem p223_l41 (o : IsOpen U) (h : Smooth U k form) (hx : x ∈ U) :
+    D (D form) x = 0 := by
   induction h with
   | @term f a hf ha =>
     let v (i : Fin n) (x : R n) := pd i f x • (dx i * a)
@@ -211,15 +212,15 @@ abbrev ExteriorSquareZero := @p223_l41
 -- Zero off the domain selects a representative without imposing any
 -- regularity across the frontier. The differential is evaluated only on U.
 def sections (U : Set (R n)) (k : ℕ) : Submodule ℂ (R n → A n) where
-  carrier := {ω | Smooth U k ω ∧ ∀ x ∉ U, ω x = 0}
+  carrier := {form | Smooth U k form ∧ ∀ x ∉ U, form x = 0}
   zero_mem' := by
     refine ⟨?_,fun _ _ => rfl⟩
-    simpa using p220_l16.term (U := U) (k := k) (f := fun _ => (0:ℂ))
+    simpa using! p220_l16.term (U := U) (k := k) (f := fun _ => (0:ℂ))
       contDiffOn_const (Grade n k).zero_mem
   add_mem' := fun ha hb =>
     ⟨.add ha.1 hb.1,fun x hx => by simp [ha.2 x hx,hb.2 x hx]⟩
   smul_mem' := by
-    intro z ω h
+    intro z form h
     refine ⟨?_,fun x hx => by simp [h.2 x hx]⟩
     have hs := h.1
     clear h
@@ -229,7 +230,7 @@ def sections (U : Set (R n)) (k : ℕ) : Submodule ℂ (R n → A n) where
         using p220_l16.term ((contDiffOn_const (c := z)).mul hf) ha
     | add _ _ i j => rw [smul_add]; exact .add i j
 
-lemma cut (h : Smooth U k ω) : U.indicator ω ∈ sections U k := by
+lemma cut (h : Smooth U k form) : U.indicator form ∈ sections U k := by
   classical
   refine ⟨?_,fun x hx => indicator_of_notMem hx _⟩
   induction h with
@@ -294,7 +295,7 @@ abbrev Cohomology := @p223_l53
 
 theorem p223_l57 (u : E →ₗ[ℝ] F) (v : F →ₗ[ℝ] G) (h : v.comp u = 0)
     (η : LinearMap.ker v) :
-    (Submodule.Quotient.mk η : Cohomology u v h) = 0 ↔ ∃ ω, u ω = η.val :=
+    (Submodule.Quotient.mk η : Cohomology u v h) = 0 ↔ ∃ form, u form = η.val :=
   Submodule.Quotient.mk_eq_zero _
 abbrev SolvabilityCriterion := @p223_l57
 

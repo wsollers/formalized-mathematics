@@ -29,7 +29,7 @@ private lemma exterior_plane (hn : 2 ≤ n) (k : IsCompact K) (e : K.Nonempty) :
     rcases pos with l|l
     · nlinarith [sq_nonneg ‖z‖]
     · nlinarith [sq_pos_of_pos (norm_pos_iff.mpr l),sq_nonneg t]
-  · let v := Pi.single i (-conj (p j)) + Pi.single j (conj (p i))
+  · let v : Space n := Pi.single i (-conj (p j)) + Pi.single j (conj (p i))
     have pp : 0 < Q p := lt_of_le_of_ne (by unfold Q; positivity) (Ne.symm h)
     refine ⟨p,v,fun t ht z pos hz => ?_⟩
     have eq : Q (line (p + t • p) v z) = ((1+t)^2 + ‖z‖^2) * Q p := by
@@ -81,7 +81,7 @@ theorem exercise_2_5_3_higher (hn : 2 ≤ n) (o : IsOpen U)
     rintro rfl
     exact hr.ne (by simpa using mem_sphere.mp hz)
   have lim : Tendsto (fun t : ℝ => p + t • w) (𝓝[>] 0) (𝓝 p) := by
-    simpa using (show Continuous (fun t : ℝ => p + t • w) by fun_prop).continuousWithinAt
+    simpa [ContinuousWithinAt] using (show Continuous (fun t : ℝ => p + t • w) by fun_prop).continuousWithinAt
       (s := Ioi 0) (x := 0)
   suffices m : p ∈ closure (definition_2_5_1 (U \ K) {f | p084_l03 (U \ K) f} A) from
     ((h.2 _ a).2 m).2 hp
@@ -186,7 +186,7 @@ theorem p077_l22 (sm : p054_l25 U) {p a v : Space n} (hp : p ∈ frontier U)
   have rim : MapsTo (Φ 0) (frontier D) U := by
     intro z hz
     apply inside 0 (left_mem_Icc.mpr hr.le) _ (fit _ (frontier_subset_closure hz))
-    have e : ‖z‖ = 1 := Chapter00.p009_l21.2 ▸ hz
+    have e : ‖z‖ = 1 := by rw [Chapter00.p009_l21.2] at hz; exact hz
     exact .inr (mul_ne_zero (by exact_mod_cast hr.ne') (norm_pos_iff.mp (by rw [e]; norm_num)))
   have lim : Tendsto (fun i => t i • w) atTop (𝓝 0) := by
     simpa only [t,mul_zero,zero_smul] using
@@ -224,7 +224,7 @@ theorem exercise_2_5_4 (sm : p054_l25 U) {p a v : Space n} (hp : p ∈ frontier 
     rintro rfl
     exact hr.ne (by simpa using mem_sphere.mp hu)
   have lim : Tendsto (fun t : ℝ => p + t • w) (𝓝[>] 0) (𝓝 p) := by
-    simpa using (show Continuous (fun t : ℝ => p + t • w) by fun_prop).continuousWithinAt
+    simpa [ContinuousWithinAt] using (show Continuous (fun t : ℝ => p + t • w) by fun_prop).continuousWithinAt
       (s := Ioi 0) (x := 0)
   intro convex
   apply hp.2

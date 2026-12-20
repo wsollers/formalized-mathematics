@@ -10,12 +10,14 @@ theorem p178_l04 :
       (∀ t, HasDerivAt u (H (t,u t)) t) ∧ (∀ t, HasDerivAt v (H (t,v t)) t) ∧
       ∀ t ≠ 0, u t ≠ v t := by
   refine ⟨fun p => 3*Real.sqrt |p.1*p.2|,fun _ => 0,fun t => t^3,by fun_prop,by simp,
-    fun t => ?_,fun t => ?_,fun t ht => by simp [ht]⟩
+    fun t => ?_,fun t => ?_,fun t ht => (pow_ne_zero 3 ht).symm⟩
   · simpa using hasDerivAt_const t (0:ℝ)
   have e : Real.sqrt |t*t^3| = t^2 := by
     rw [show t*t^3 = (t^2)^2 by ring,abs_of_nonneg (sq_nonneg _),
       Real.sqrt_sq (sq_nonneg _)]
-  simpa [e] using (hasDerivAt_id' t).pow 3
+  dsimp only
+  rw [e]
+  simpa [Pi.pow_def] using (hasDerivAt_id' t).pow 3
 abbrev PeanoWithoutUniqueness := p178_l04 -- 178:3-5 The zero and cubic trajectories share initial data for a continuous non-Lipschitz field.
 
 /- Translate the initial point to (0,0) and scale the time interval to [0,1].
@@ -60,6 +62,7 @@ private theorem prefixPath (j : ℕ) (b : j ≤ k) (p : Polygon F M n (k+1) s)
   · exact intervalIntegral.integral_congr_Ioo_of_le ht.1.le
       (fun u hu => p.step _ (by omega) _ ⟨hu.1,hu.2.le.trans ht.2⟩)
   rw [intervalIntegral.integral_const,smul_eq_mul]
+  rfl
 
 theorem exercise_11_6_11_a (m : 0 < M)
     (h : ∀ z ∈ Icc (0:ℝ) 1 ×ˢ Icc (-M) M, |F z| ≤ M) (n : ℕ) :
@@ -112,8 +115,9 @@ private theorem deltaPath (p : Polygon F M n (n+1) s) (x y : Segment) :
   have b : IntervalIntegrable s volume y.val x.val := it.mono_set (by rwa [uIcc_of_le zero_le_one])
   rw [Real.dist_eq,pathAt,pathAt,← intervalIntegral.integral_add_adjacent_intervals a b,
     add_sub_cancel_left,Subtype.dist_eq,Real.dist_eq]
-  exact intervalIntegral.norm_integral_le_of_norm_le_const fun t ht =>
-    p.bound _ (by rw [gridEnd]; exact q (uIoc_subset_uIcc ht))
+  simpa only [Real.norm_eq_abs] using intervalIntegral.norm_integral_le_of_norm_le_const
+    (a := y.val) (b := x.val) (C := M) (f := s) (fun t ht => by
+      rw [Real.norm_eq_abs]; exact p.bound _ (by rw [gridEnd]; exact q (uIoc_subset_uIcc ht)))
 
 variable {S : ℕ → ℝ → ℝ}
 theorem exercise_11_6_11_b (m : 0 < M) (p : ∀ n, Polygon F M n (n+1) (S n)) :
@@ -261,7 +265,7 @@ theorem exercise_11_6_11_d {a b c d x y : ℝ} (i : x ∈ Ioo a b) (j : y ∈ Io
     have ne : s ≠ 0 := abs_pos.mp (by rwa [e])
     refine ⟨fun t => y+v ((t-x)/s),by simp [v0],fun t ht => ⟨ywin _ (hv _ ht).1,?_⟩⟩
     have z := ((hv _ ht).2.comp t (((hasDerivAt_id' t).sub_const x).div_const s)).const_add y
-    simpa [L,mul_div_cancel₀ _ ne,ne,Function.comp_def,mul_assoc,mul_left_comm] using z
+    simpa [L,mul_div_cancel₀ _ ne,ne,Function.comp_def,mul_assoc,mul_left_comm,show ∀ w, s*(w*s⁻¹) = w by intro w; field_simp] using z
   obtain ⟨f,z,hf⟩ := branch h (abs_of_pos hp)
   obtain ⟨g,w,hg⟩ := branch (-h) (by rw [abs_neg,abs_of_pos hp])
   let q := fun t => if t < x then g t else f t

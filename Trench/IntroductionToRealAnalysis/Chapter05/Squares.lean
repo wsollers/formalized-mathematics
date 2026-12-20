@@ -31,7 +31,8 @@ theorem exercise_5_3_17 {f : E 2 → ℝ} {x : E 2}
   let z := x+v 1 • axis 1
   let p := fun t : ℝ => z+t • (v 0 • axis 0)
   have r (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) : p t ∈ ball x δ := by
-    rw [mem_ball,dist_eq_norm,p,z,add_assoc,add_sub_cancel_left]
+    unfold p z
+    rw [mem_ball,dist_eq_norm,add_assoc,add_sub_cancel_left]
     apply lt_of_le_of_lt (norm_add_le ..)
     rw [mem_ball,dist_zero_right] at l
     simp [axis,norm_smul,abs_of_nonneg ht.1]
@@ -41,7 +42,8 @@ theorem exercise_5_3_17 {f : E 2 → ℝ} {x : E 2}
   have u : p 1 = x+v := by ext i; fin_cases i <;> simp [p,z,axis,EuclideanSpace.single_apply]
   rw [u,show p 0 = z by simp [p]] at q
   have s := (b (r t (Ioo_subset_Icc_self ht))).2
-  rw [mem_ball,Real.dist_eq,slice,slice] at s
+  unfold slice at s
+  rw [Real.dist_eq] at s
   have k := mul_le_mul (boundCoord v 0) s.le (abs_nonneg _) (norm_nonneg _)
   rw [← abs_mul,abs_le] at k
   simp [Real.norm_eq_abs,abs_le] at hv
@@ -99,12 +101,12 @@ theorem exercise_5_3_21_a_corrected (b : nearby f x i) (d : DifferentiableAt ℝ
     have h := closeCorner x i j t u (Ioo_subset_Icc_self hu) v hv
     have r := (w (show x+v • (t • axis j)+u • (t • axis i) ∈ ball x ρ from
       by rw [mem_ball,dist_eq_norm]; linarith)).trans (mul_le_mul_of_nonneg_left h (by positivity))
-    simpa [L,slice,map_add,map_smul,smul_eq_mul,Real.norm_eq_abs] using r
+    simpa [L,slice,add_assoc,map_add,map_smul,smul_eq_mul,Real.norm_eq_abs] using r
   have r := q 1 (by simp); have s := q 0 (by simp)
   simp only [abs_le,one_smul,one_mul,zero_smul,zero_mul,add_zero,zero_add] at r s
   have h : t ≠ 0 := ht
   rw [Real.dist_eq,g,m,show ∀ a b : ℝ, t*a/t^2-b = (a-t*b)/t from
-    fun a b => by field_simp; ring,abs_div,div_lt_iff₀ (abs_pos.mpr h),abs_lt]
+    fun a b => by field_simp <;> ring,abs_div,div_lt_iff₀ (abs_pos.mpr h),abs_lt]
   constructor <;> linarith [mul_pos e (abs_pos.mpr h)]
 
 theorem exercise_5_3_21_b_corrected (b : nearby f x j) (d : DifferentiableAt ℝ (slice f j) x)
@@ -122,7 +124,7 @@ theorem p348_l10 (b : nearby f x i) (d : DifferentiableAt ℝ (slice f i) x) (j 
   refine ⟨fun t => t*(square f x i j t/t^2-Mixed f j i x),fun t => ?_,?_⟩
   · by_cases h : t = 0
     · simp [h,square]
-    field_simp; ring
+    field_simp <;> ring
   have a := (exercise_5_3_21_a_corrected b d j).2.sub_const (Mixed f j i x)
   rw [sub_self] at a
   apply a.congr'
@@ -145,21 +147,22 @@ theorem reorderThrough {U : Set (E n)} (o : IsOpen U) {l r : List (Fin n)}
     | nil => exact k
     | cons i l ih =>
       apply ih; intro y hy
-      exact (show a =ᶠ[𝓝 y] b from (o.mem_nhds hy).mono fun _ hz => k hz).lineDeriv_eq
+      exact (show a =ᶠ[𝓝 y] b from (eventually_mem_set.mpr (o.mem_nhds hy)).mono fun _ hz => k hz).lineDeriv_eq
   refine byOrder (fun a b => ∀ g : E n → ℝ, (∀ y ∈ U, through (a.length-1) g y) →
     EqOn (IteratedPartial g a) (IteratedPartial g b) U)
-    (fun _ _ => EqOn.refl ..) ?_ ?_
+    (fun _ _ => fun _ _ => rfl) ?_ ?_
     (fun _ _ _ q a b g u => (a g u).trans (b g (q.length_eq ▸ u))) e f h
   · intro i l r s ih g u
     cases l with
-    | nil => have t := s.length_eq; simp at t; subst r; exact EqOn.refl ..
+    | nil => have t := s.length_eq; simp [eq_comm] at t; subst r; exact fun _ _ => rfl
     | cons j l => exact ih (slice g i) (fun y hy => (u y hy).2 i)
   · intro i j l f h
     apply congr l; intro y hy
     have k (z) (hz : z ∈ U) : through 1 f z := (h z hz).down (by simp)
-    have p (i) : nearby f y i := (o.mem_nhds hy).mono fun z hz =>
-      ((k z hz).1.hasFDerivAt.hasLineDerivAt (axis i)).lineDeriv ▸
-        (k z hz).1.hasFDerivAt.hasLineDerivAt (axis i)
+    have p (i) : nearby f y i := (eventually_mem_set.mpr (o.mem_nhds hy)).mono fun z hz =>
+      by
+        have D := (k z hz).1.hasFDerivAt.hasLineDerivAt (axis i)
+        rw [show part f z i = _ from D.lineDeriv]; exact D
     exact exercise_5_3_22_a (p j) (p i) ((k y hy).2 j) ((k y hy).2 i)
 
 -- The earlier slices must exist, not be differentiable by assumption.
@@ -176,7 +179,7 @@ theorem completeTower {U : Set (E n)} (o : IsOpen U) {k : ℕ}
     have t (i : Fin n) : through k (slice f i) y := ih (a i).2
     refine ⟨?_,t⟩
     have d : ∀ᶠ z in 𝓝 y, ∀ i, HasPartial f (part f z i) z i :=
-      (o.mem_nhds hy).mono fun z hz i => (a i).1 z hz
+      (eventually_mem_set.mpr (o.mem_nhds hy)).mono fun z hz i => (a i).1 z hz
     apply (theorem_5_3_10 d _).differentiableAt
     intro i
     exact (show DifferentiableAt ℝ (slice f i) y from

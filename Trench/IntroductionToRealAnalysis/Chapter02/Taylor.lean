@@ -27,9 +27,9 @@ theorem p107_l41 (c : ℕ → ℝ) (n : ℕ) (a : ℝ) :
     p107_l40 (shiftedPolynomial c n a) ≤ n ∧
     (p107_l40 (shiftedPolynomial c n a) = n ↔ c n ≠ 0) ∧
     (p107_l40 (shiftedPolynomial c n a) = ⊥ ↔ shiftedPolynomial c n a = 0) := by
-  have top (k : ℕ) (e : c k ≠ 0) : (C (c k)*(X-C a)^k).degree = k := by
+  have top (k : ℕ) (e : c k ≠ 0) : (C (c k)*(X-C a)^k).degree = (k : WithBot ℕ) := by
     rw [degree_C_mul e,degree_pow,degree_X_sub_C,nsmul_one]
-  have term (k : ℕ) : (C (c k)*(X-C a)^k).degree ≤ k := by
+  have term (k : ℕ) : (C (c k)*(X-C a)^k).degree ≤ (k : WithBot ℕ) := by
     by_cases e : c k = 0
     · simp [e]
     exact (top k e).le
@@ -96,7 +96,7 @@ theorem firstCoefficient (h : p082_l40 (n+1) f a) :
     Tendsto (fun x => (f x-p108_l19 f n a x)/(x-a)^(n+1)) (𝓝[≠] a) (𝓝 (jet f a (n+1))) := by
   induction n generalizing f with
   | zero =>
-    simpa [p108_l19,jet,slope_def_field] using
+    simpa [p108_l19,jet,show slope f a = (fun x => (f x-f a)/(x-a)) from funext fun x => slope_def_field f a x] using
       hasDerivAt_iff_tendsto_slope.mp (pointFirst h).hasDerivAt
   | succ n ih =>
     have d := pointFirst h
@@ -113,7 +113,7 @@ theorem firstCoefficient (h : p082_l40 (n+1) f a) :
       exact (((hasDerivAt_id' x).sub_const a).pow (n+1+1)).congr_deriv (by push_cast; ring)
     · filter_upwards [self_mem_nhdsWithin] with x (hx : x ≠ a)
       exact mul_ne_zero (by positivity) (pow_ne_zero _ (sub_ne_zero.mpr hx))
-    · simpa [p108_l19] using c.mono_left (nhdsWithin_le_nhds (s := ({a} : Set ℝ)ᶜ))
+    · simpa [p108_l19,Pi.sub_def] using! c.mono_left (nhdsWithin_le_nhds (s := ({a} : Set ℝ)ᶜ))
     · simpa using b
     · have v := (ih (pointShift h)).div_const ((n:ℝ)+2)
       have e : jet (deriv f) a (n+1) / ((n:ℝ)+2) = jet f a (n+1+1) := by

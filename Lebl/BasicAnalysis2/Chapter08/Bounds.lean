@@ -19,11 +19,11 @@ theorem p022_l53 (n : ℕ) (hn : 0 < n) :
   have h' : (0:ℝ) < n := by linarith
   refine ⟨fun x => by simpa [mul_comm] using ((hasDerivAt_id' x).const_mul (n:ℝ)).sin,
     ⟨⟨π/2/n,⟨by positivity,(div_le_iff₀ h').mpr (by nlinarith [pi_pos])⟩,?_⟩,?_⟩,
-    ⟨⟨0,by simp [pi_pos],by simp⟩,?_⟩⟩
-  · rw [mul_div_cancel₀ _ h'.ne',sin_pi_div_two,abs_one]
+    ⟨⟨0,by simp [pi_pos.le],by simp⟩,?_⟩⟩
+  · dsimp only; rw [mul_div_cancel₀ _ h'.ne',sin_pi_div_two,abs_one]
   · rintro _ ⟨t,_,rfl⟩; exact abs_sin_le_one _
   · rintro _ ⟨t,_,rfl⟩
-    rw [abs_mul,abs_of_pos h']
+    dsimp only; rw [abs_mul,abs_of_pos h']
     exact mul_le_of_le_one_right h'.le (abs_cos_le_one _)
 abbrev FrequencyNorms := p022_l53 -- 22:51-54 On one full period the wave attains unit height and its derivative attains the frequency.
 
@@ -34,7 +34,7 @@ theorem p022_l54 (M : ℝ) :
   have h : 0 < n := by exact_mod_cast (lt_of_le_of_lt (le_max_right _ _) hn)
   obtain ⟨d,_,⟨x,hx,e⟩,_⟩ := p022_l53 n h
   exact ⟨fun t => sin (n*t),by fun_prop,fun _ _ => abs_sin_le_one _,x,hx,
-    by rw [(d x).deriv,e]; exact lt_of_le_of_lt (le_max_left _ _) hn⟩
+    by dsimp only at e; rw [(d x).deriv,e]; exact lt_of_le_of_lt (le_max_left _ _) hn⟩
 abbrev UnboundedUniformDifferentiation := p022_l54 -- 22:52-55 No uniform constant bounds differentiation in the supremum norm, even on smooth inputs.
 
 theorem hasPlaneDerivative {f g : ℝ → ℝ} {a b t : ℝ} (hf : HasDerivAt f a t) (hg : HasDerivAt g b t) :
@@ -46,16 +46,16 @@ theorem hasPlaneDerivative {f g : ℝ → ℝ} {a b t : ℝ} (hf : HasDerivAt f 
   · exact hg
 
 def oscillation (z : E 2) := ‖z‖^2 * sin ((‖z‖^2)⁻¹)
-theorem p050_l05 : HasFDerivAt oscillation 0 0 := by
+theorem p050_l05 : HasFDerivAt oscillation (0 : E 2 →L[ℝ] ℝ) 0 := by
   rw [hasFDerivAt_iff_isLittleO_nhds_zero,Asymptotics.isLittleO_iff]
   intro ε hε
   filter_upwards [ball_mem_nhds (0:E 2) hε] with h hh
   rw [mem_ball,dist_zero_right] at hh
-  simp [oscillation,abs_mul,abs_of_nonneg (sq_nonneg _)]
+  simp only [oscillation, zero_add, norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, zero_mul, ContinuousLinearMap.zero_apply, sub_zero, Real.norm_eq_abs, abs_mul, abs_of_nonneg (sq_nonneg ‖h‖)]
   nlinarith [mul_le_of_le_one_right (sq_nonneg ‖h‖) (abs_sin_le_one ((‖h‖^2)⁻¹)),norm_nonneg h]
 abbrev OscillatoryFlatness := p050_l05 -- 50:5-13 A quadratic envelope forces a zero total derivative despite the fast oscillation.
 
-theorem exercise_8_4_1 : HasFDerivAt oscillation 0 0 ∧ ¬ ContDiffAt ℝ 1 oscillation 0 := by
+theorem exercise_8_4_1 : HasFDerivAt oscillation (0 : E 2 →L[ℝ] ℝ) 0 ∧ ¬ ContDiffAt ℝ 1 oscillation 0 := by
   refine ⟨p050_l05,?_⟩
   intro hc
   let F (t : ℝ) := t^2*sin ((t^2)⁻¹)
@@ -67,8 +67,8 @@ theorem exercise_8_4_1 : HasFDerivAt oscillation 0 0 ∧ ¬ ContDiffAt ℝ 1 osc
     rw [eq]
     exact ContDiffAt.comp 0 (by simpa using hc) (by fun_prop)
   have cont : ContinuousAt (deriv F) 0 := by
-    obtain ⟨V,b,v,h⟩ := mem_nhds_iff.mp (c.eventually (by simp))
-    have cv : ContDiffOn ℝ 1 F V := fun _ hx => (b hx).contDiffWithinAt
+    obtain ⟨V,b,v,h⟩ := _root_.mem_nhds_iff.mp (c.eventually (by simp))
+    have cv : ContDiffOn ℝ 1 F V := fun x hx => (show ContDiffAt ℝ 1 F x from b hx).contDiffWithinAt
     exact (cv.continuousOn_deriv_of_isOpen v le_rfl).continuousAt (v.mem_nhds h)
   obtain ⟨δ,hδ,b⟩ := Metric.continuousAt_iff.mp cont 1 zero_lt_one
   obtain ⟨n,hn⟩ := exists_nat_gt ((1 + (δ^2)⁻¹)/(2*π))
@@ -91,9 +91,11 @@ theorem exercise_8_4_1 : HasFDerivAt oscillation 0 0 ∧ ¬ ContDiffAt ℝ 1 osc
     rw [k]
     have a : (t^2)⁻¹ = (n:ℝ)*(2*π) := by rw [ts,inv_inv]
     have q : sin (n*(2*π)) = 0 := by simpa using sin_add_nat_mul_two_pi 0 n
-    simp only [a,q,cos_nat_mul_two_pi]
-    norm_num; field_simp; ring
-  have m := b (y := t) (by simpa [Real.dist_eq,abs_of_pos ht] using tδ)
+    have qa : sin ((t^2)⁻¹) = 0 := by rw [a,q]
+    have ca : cos ((t^2)⁻¹) = 1 := by rw [a,cos_nat_mul_two_pi]
+    simp only [Pi.pow_apply,Pi.inv_apply,qa,ca]
+    norm_num; field_simp
+  have m := b (x := t) (by simpa [Real.dist_eq,abs_of_pos ht] using tδ)
   rw [Real.dist_eq,zero,e,sub_zero,abs_lt] at m
   linarith [(lt_div_iff₀ ht).mp m.1]
 abbrev FlatNotSmooth := exercise_8_4_1 -- 50:5-13 On the horizontal radius choose reciprocal squares at full periods to contradict continuity of the derivative.
@@ -125,12 +127,12 @@ theorem exercise_8_4_2 : (∀ z, HasPartial ratio (ratioX z) z 0 ∧ HasPartial 
     · have q := (x.mul_const (z 1)).div ((x.pow 2).add_const (z 1^2)) (by simpa using radialNe hz)
       unfold HasPartial definition_8_3_8 HasLineDerivAt
       simp [ratio,axis]
-      convert q using 1
+      convert! q using 1
       simp [ratioX]; ring
     · have q := (y.const_mul (z 0)).div ((y.pow 2).const_add (z 0^2)) (by simpa using radialNe hz)
       unfold HasPartial definition_8_3_8 HasLineDerivAt
       simp [ratio,axis]
-      convert q using 1
+      convert! q using 1
       simp [ratioY]; ring
   all_goals
     intro t
@@ -202,7 +204,12 @@ theorem exercise_8_4_6_b : RayBound rays 1 ∧ ∀ z ≠ 0, ¬ContinuousAt rays 
       · simp [hr,rays]
       by_cases h : v 0 = 0
       · simp [rays,h]
-      simp [rays,hr,h,mul_div_mul_left _ _ hr,mul_ite]
+      simp only [rays, PiLp.smul_apply,smul_eq_mul]
+      by_cases vq : Irrational (v 1/v 0)
+      · have vr : Irrational (r * v 1 / (r * v 0)) := by rwa [mul_div_mul_left _ _ hr]
+        simp [h,hr,vq,vr]
+      · have vr : ¬Irrational (r * v 1 / (r * v 0)) := by rwa [mul_div_mul_left _ _ hr]
+        simp [h,hr,vq,vr]
     refine ⟨rays v,?_,?_⟩
     · simp_rw [hom]; simpa using (hasDerivAt_id' t).mul_const (rays v)
     · unfold rays; split_ifs <;> first | exact (coordinateBound _ _).trans_eq hv | simp
@@ -223,13 +230,14 @@ theorem exercise_8_4_6_b : RayBound rays 1 ∧ ∀ z ≠ 0, ¬ContinuousAt rays 
     simp [rays,hx,hy] at e
   let g (r : ℝ) := plane (z 0) (z 0*r)
   let s := z 1/z 0
-  have eq : g s = z := by ext i; fin_cases i <;> simp [g,plane,s,hx]
+  have eq : g s = z := by ext i; fin_cases i <;> simp [g,plane,s,hx] <;> field_simp
   have c : ContinuousAt (rays ∘ g) s := ContinuousAt.comp (by rwa [eq]) (show Continuous g from
     continuousPlane continuous_const (by fun_prop)).continuousAt
   obtain ⟨δ,hδ,b⟩ := Metric.continuousAt_iff.mp c (|z 0|/3) (by positivity)
+  classical
   have k (r : ℝ) (hr : s < r) (hr' : r < s+δ) :
       |(if Irrational r then z 0 else 0)-rays z| < |z 0|/3 := by
-    have j := b (y := r) (by rw [Real.dist_eq,abs_of_pos (sub_pos.mpr hr)]; linarith)
+    have j := b (x := r) (by rw [Real.dist_eq,abs_of_pos (sub_pos.mpr hr)]; linarith)
     simp [Function.comp_apply,eq,g,plane,rays,hx,Real.dist_eq,mul_div_cancel_left₀] at j
     simpa [rays,hx] using j
   obtain ⟨r,hr,hr'⟩ := exists_rat_btwn (show s < s+δ by linarith)

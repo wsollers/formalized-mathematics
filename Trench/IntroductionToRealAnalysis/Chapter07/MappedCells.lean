@@ -38,7 +38,7 @@ lemma mappedBox (h : chart g (Icc a b)) (v : ContinuousOn f (g '' Icc a b)) :
   obtain ⟨_,r,w⟩ := theorem_7_3_8 isCompact_Icc j h v
   obtain ⟨u,m⟩ := p125_l10 r Subset.rfl
   obtain ⟨k,e⟩ := p096_l60 u (g := fun x => f (g x)*|Jac g x|)
-    (fun _ hx => (indicator_of_mem hx _).symm)
+    (fun _ hx => (indicator_of_mem hx (fun x => f (g x)*|Jac g x|)).symm)
   exact ⟨k,w.trans (m.trans e.symm)⟩
 
 theorem p504_l34 (h : chart g (Icc a b)) (v : ContinuousOn f (g '' Icc a b)) (P : Grid ι) :
@@ -53,7 +53,7 @@ theorem p504_l34 (h : chart g (Icc a b)) (v : ContinuousOn f (g '' Icc a b)) (P 
   exact (mappedBox (h.restrict k) (v.mono (image_mono k))).2.symm
 
 theorem p504_l45 (p : a ≤ b) (h : chart g (Icc a b)) (v : ContinuousOn f (g '' Icc a b)) :
-    ∃ x ∈ g '' Icc a b, RegionInt (g '' Icc a b) f = f x * Content (g '' Icc a b) := by
+    ∃ x ∈ g '' Icc a b, RegionInt (g '' Icc a b) f = f x * Lebl.BasicAnalysis2.Chapter10.Content (g '' Icc a b) := by
   obtain ⟨r,e⟩ := mappedBox h (f := fun _ => 1) continuousOn_const
   simp only [one_mul] at r e
   rw [(mappedBox h v).2]
@@ -64,7 +64,7 @@ theorem p504_l45 (p : a ≤ b) (h : chart g (Icc a b)) (v : ContinuousOn f (g ''
 
 theorem p505_l23 (c : IsCompact s) (j : Jordan s) (A : X ι ≃L[ℝ] X ι) (u v : X ι) :
     let G := fun z => v + A (z-u)
-    Jordan (G '' s) ∧ Content (G '' s) = |A.toLinearEquiv.toLinearMap.det| * Content s := by
+    Jordan (G '' s) ∧ Lebl.BasicAnalysis2.Chapter10.Content (G '' s) = |A.toLinearEquiv.toLinearMap.det| * Lebl.BasicAnalysis2.Chapter10.Content s := by
   intro G
   have b : ∀ x, Jac G x = A.toLinearEquiv.toLinearMap.det := by
     intro x
@@ -88,8 +88,8 @@ theorem p505_l23 (c : IsCompact s) (j : Jordan s) (A : X ι ≃L[ℝ] X ι) (u v
   exact ⟨m,z.trans r⟩
 
 theorem p506_l38 [Nonempty ι] (c : IsCompact s) (j : Jordan s) (h : chart g s)
-    (v : ContinuousOn f (g '' s)) (z : Content s = 0) :
-    Content (g '' s) = 0 ∧ RegionInt (g '' s) f = 0 ∧
+    (v : ContinuousOn f (g '' s)) (z : Lebl.BasicAnalysis2.Chapter10.Content s = 0) :
+    Lebl.BasicAnalysis2.Chapter10.Content (g '' s) = 0 ∧ RegionInt (g '' s) f = 0 ∧
     RegionInt s (fun x => f (g x)*|Jac g x|) = 0 := by
   have a := (theorem_7_3_8 c j h v).2.2
   obtain ⟨u,_,k,d,_,_⟩ := h
@@ -100,7 +100,7 @@ theorem p506_l38 [Nonempty ι] (c : IsCompact s) (j : Jordan s) (h : chart g s)
   exact ⟨(exercise_7_3_2.mp m).2,e,a.symm.trans e⟩
 
 theorem p508_l06 (h : chart g (Icc a b)) (P : Grid ι) :
-    Content (g '' Icc a b) = ∑ d, Content (g '' Block (Icc a b) P d) :=
+    Lebl.BasicAnalysis2.Chapter10.Content (g '' Icc a b) = ∑ d, Lebl.BasicAnalysis2.Chapter10.Content (g '' Block (Icc a b) P d) :=
   p504_l34 h (f := fun _ => 1) continuousOn_const P
 
 abbrev ComposeElementaryMaps := @p500_l159 -- 500:159-168

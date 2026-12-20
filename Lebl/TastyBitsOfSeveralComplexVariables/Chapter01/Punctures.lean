@@ -18,7 +18,7 @@ theorem exercise_1_1_8_a (hc : ContinuousOn f (closure D \ {0}))
     rintro x hx
     refine ⟨hx.1, ?_⟩
     rintro (rfl : x = 0)
-    exact hx.2 (isOpen_ball.interior_eq.symm ▸ mem_ball_self one_pos)
+    exact hx.2 (mem_interior_iff_mem_nhds.mpr (ball_mem_nhds _ one_pos))
   obtain ⟨M,hm⟩ := hk.exists_bound_of_continuousOn (hc.mono hs)
   refine ⟨M, fun x hx => ?_⟩
   by_cases h : x ∈ D
@@ -65,8 +65,7 @@ theorem exercise_1_1_8_b (hc : ContinuousOn f (closure D \ {0}))
   obtain ⟨M,hm⟩ := exercise_1_1_8_a hc hf
   obtain ⟨H,hH,he,_⟩ := theorem_1_6_1 hD hg hn
     (of_joint ho ((joint (isOpen_ball.sdiff isClosed_singleton) hf).mono hs))
-    (fun x _ => ⟨M, by filter_upwards [self_mem_nhdsWithin] with z hz using
-      hm _ ⟨subset_closure hz.1,(hs hz).2⟩⟩)
+    (fun x _ => ⟨M, by filter_upwards [self_mem_nhdsWithin] with z hz using hm _ ⟨subset_closure hz.1,(hs hz).2⟩⟩)
   have h' : EqOn H f (D \ {0}) := he.of_subset_closure
     ((p015_l90 hD.1 hH).mono sdiff_subset)
     (hc.mono (fun _ h => ⟨subset_closure h.1,h.2⟩)) hs (sdiff_subset.trans hd)
@@ -107,17 +106,19 @@ theorem exercise_1_6_1 {n : ℕ} {U D : Set (Space n)} {F : Space n → ℂ} {a}
     let A := regularSet B h
     have dense : B ⊆ closure (A ∩ D) := by
       intro x hx
-      have he := hB.1.inter_closure ⟨hx,hd _ (sub hx)⟩
-      exact closure_mono (fun y hy => ⟨⟨hy.1,hy.2.2⟩,hy.2.1.2⟩) he
+      have he := hB.1.inter_closure ⟨hx,hd (sub hx)⟩
+      refine closure_mono ?_ he
+      intro y hy; exact ⟨⟨hy.1,hy.2.2⟩,hy.2.1.2⟩
     have hn : ¬ EqOn h 0 B := by
       intro hz
       obtain ⟨x,_,hx,_⟩ := mem_closure_iff.mp (dense (mem_ball_self hδ)) B hB.1 (mem_ball_self hδ)
       exact hx.2 (hz hx.1)
     have hA := (p041_l37 hB hH hn).1
     let q := fun x => g x / h x
-    have hQ : definition_1_1_2 A q := of_joint hA (((joint hw hg).mono
-      (show A ⊆ W from inter_subset_left.trans sub)).div
-      ((joint hw hh).mono (inter_subset_left.trans sub)) (fun _ hx => hx.2))
+    have hQ : definition_1_1_2 A q := of_joint hA (by
+      have m : A ⊆ W := inter_subset_left.trans sub
+      simpa only [q,Pi.mul_def,Pi.inv_def,div_eq_mul_inv] using!
+        ((joint hw hg).mono m).mul (((joint hw hh).mono m).inv (fun x hx => hx.2)))
     have eq : EqOn q F (A ∩ D) := fun x hx =>
       (eq_div_iff (show h x ≠ 0 from hx.1.2) |>.mpr (hq x ⟨sub hx.1.1,hx.2⟩)).symm
     have bound (x) (hx : x ∈ A) : ‖q x‖ ≤ M := by
@@ -125,6 +126,7 @@ theorem exercise_1_6_1 {n : ℕ} {U D : Set (Space n)} {F : Space n → ℂ} {a}
       have hN := ((p015_l90 hA hQ).continuousAt (hA.mem_nhds hx)).norm.eventually
         (lt_mem_nhds he)
       obtain ⟨y,hy,hY⟩ := (mem_closure_iff_nhds.mp (dense hx.1) _ hN)
+      change M < ‖q y‖ at hy
       exact hy.not_ge (by rw [eq hY]; exact hsmall _ hY.2 (hsub hY.1.1).2)
     obtain ⟨G,hG,he,_⟩ := theorem_1_6_1 hB hH hn hQ
       (fun x _ => ⟨M,by filter_upwards [self_mem_nhdsWithin] with y hy using bound y hy⟩)
@@ -147,14 +149,16 @@ theorem p027_l34 {n : ℕ} (hn : 2 ≤ n) {U D : Set (Space n)} {F : Space n →
     (hm : p027_l26 U D F) (hp : p027_l31 U D F a) :
     ∃ᶠ x in 𝓝[≠] a, p027_l31 U D F x := by
   by_contra h
-  obtain ⟨s,hs,ht,h∞⟩ := exercise_1_6_1 hm hp
+  obtain ⟨s,hs,ht,hTop⟩ := exercise_1_6_1 hm hp
   obtain ⟨hu,ho,sub,dense,hF,_⟩ := hm
-  have ha : a ∉ D := fun hd => hp.2 ⟨D,hd,sub,ho,F,hF,EqOn.refl _ _⟩
+  have ha : a ∉ D := fun hd => hp.2 ⟨D,hd,sub,ho,F,hF,fun _ _ => rfl⟩
   obtain ⟨W,hW,hreg⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.mp (not_frequently.mp h)
   obtain ⟨r,hr,hbox⟩ := Metric.nhds_basis_closedBall.mem_iff.mp
     (inter_mem hW (hu.mem_nhds hp.1))
   let H (x) := limUnder (𝓝[D] x) F
-  have eq : EqOn H F D := fun x hx => ((p015_l90 ho hF) x hx).tendsto.limUnder_eq
+  have eq : EqOn H F D := fun x hx => by
+    haveI : NeBot (𝓝[D] x) := nhdsWithin_neBot_of_mem hx
+    exact ((p015_l90 ho hF) x hx).tendsto.limUnder_eq
   have hd (x) (hx : x ∈ closedBall a r) (he : x ≠ a) : DifferentiableAt ℂ H x := by
     have hxU := (hbox hx).2
     have ex : ∃ V, x ∈ V ∧ V ⊆ U ∧ IsOpen V ∧
@@ -171,10 +175,10 @@ theorem p027_l34 {n : ℕ} (hn : 2 ≤ n) {U D : Set (Space n)} {F : Space n →
       with z hz hz' using (heq ⟨hz',hz⟩).symm
   have hc : ContinuousOn H (sphere a r) := fun x hx =>
     (hd x (sphere_subset_closedBall hx) (fun e => by
-      subst x; simpa [mem_sphere,hr.ne'] using hx)).continuousAt.continuousWithinAt
+      subst x; simpa [mem_sphere,hr.ne] using hx)).continuousAt.continuousWithinAt
   obtain ⟨M,hM⟩ := (isCompact_sphere a r).exists_bound_of_continuousOn hc
   obtain ⟨k,hk,hk'⟩ := ((ht.eventually (ball_mem_nhds a hr)).and
-    (h∞.eventually (eventually_gt_atTop M))).exists
+    (hTop.eventually (eventually_gt_atTop M))).exists
   obtain ⟨j,hj⟩ : ∃ j, s k j ≠ a j := by
     by_contra! e; exact ha ((funext e : s k = a) ▸ hs k)
   letI : Nontrivial (Fin n) := ⟨⟨⟨0,by omega⟩,⟨1,by omega⟩,by simp⟩⟩

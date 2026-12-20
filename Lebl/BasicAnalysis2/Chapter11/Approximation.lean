@@ -26,7 +26,7 @@ theorem theorem_11_7_1 (a b : ℝ) :
     (∀ f : ℝ → ℝ, ContinuousOn f (Icc a b) → ∃ P : ℕ → ℝ[X],
       TendstoUniformlyOn (fun n x => (P n).eval x) f atTop (Icc a b)) ∧
     (∀ f : ℝ → ℂ, ContinuousOn f (Icc a b) → ∃ P : ℕ → ℂ[X],
-      TendstoUniformlyOn (fun n x => (P n).eval x) f atTop (Icc a b)) := by
+      TendstoUniformlyOn (fun n (x : ℝ) => (P n).eval (Complex.ofRealHom x)) f atTop (Icc a b)) := by
   refine ⟨realApprox a b,fun f c => ?_⟩
   obtain ⟨P,h⟩ := realApprox a b _ (Complex.continuous_re.comp_continuousOn c)
   obtain ⟨Q,k⟩ := realApprox a b _ (Complex.continuous_im.comp_continuousOn c)
@@ -108,10 +108,10 @@ theorem p182_l105 : Continuous (abs : ℝ → ℝ) ∧ ¬ AnalyticAt ℝ (abs : 
 abbrev NotOneTaylorSeries := p182_l105 -- 182:105-183:15 The absolute value can be approximated by polynomials but is not analytic at zero.
 
 theorem p183_l63 (a b : ℝ) (f : ℝ → ℝ) (c : ContinuousOn f (Icc a b)) (u : Icc a b) :
-    ∃ P : ℕ → ℝ[X], (∀ n, (P n).eval u = f u) ∧
+    ∃ P : ℕ → ℝ[X], (∀ n, (P n).eval u.val = f u) ∧
       TendstoUniformlyOn (fun n x => (P n).eval x) f atTop (Icc a b) := by
   obtain ⟨Q,h⟩ := realApprox _ _ f c
-  refine ⟨fun n => Q n+C (f u-(Q n).eval u),fun n => by simp,
+  refine ⟨fun n => Q n+C (f u-(Q n).eval u.val),fun n => by simp,
     Metric.tendstoUniformlyOn_iff.mpr fun ε e => ?_⟩
   filter_upwards [Metric.tendstoUniformlyOn_iff.mp h (ε/2) (by positivity)] with n hn x hx
   simp only [eval_add,eval_C,Real.dist_eq]
@@ -138,8 +138,8 @@ theorem p184_l14 {Ω K : Type*} [RCLike K] (x : Ω → K) :
 abbrev PolynomialFunctionAlgebra := @p184_l14 -- 184:14-16 Polynomial evaluations form an algebra on every parameter set, including a real interval inside the complex plane.
 
 theorem example_11_7_8 {K : Type*} [Field K] (S : Set K) :
-    (∀ x y : S, x ≠ y → ∃ p : K[X], p.eval x ≠ p.eval y) ∧
-    ∀ x : S, ∃ p : K[X], p.eval x ≠ 0 :=
+    (∀ x y : S, x ≠ y → ∃ p : K[X], p.eval x.val ≠ p.eval y.val) ∧
+    ∀ x : S, ∃ p : K[X], p.eval x.val ≠ 0 :=
   ⟨fun x y h => ⟨X,by simpa using mt Subtype.ext h⟩,fun _ => ⟨1,by simp⟩⟩
 abbrev PolynomialSeparation := @example_11_7_8 -- 184:25-27 The indeterminate separates points and one prevents common zeros.
 theorem example_11_7_9 (n m x : ℝ) :
@@ -160,8 +160,8 @@ theorem p184_l42 :
       exact ⟨p*q,by simp [hp],fun t => by simp [e,d]⟩
     rintro c f ⟨p,hp,e⟩
     exact ⟨C c*p,by simp [hp],fun t => by simp [e]⟩
-  exact ⟨fun h k x y => congrArg₂ (·+·) (h x y) (k x y),
-    fun h k x y => congrArg₂ (·*·) (h x y) (k x y),fun c h x y => congrArg (c*·) (h x y)⟩
+  exact ⟨fun {_ _} h k x y => congrArg₂ (·+·) (h x y) (k x y),
+    fun {_ _} h k x y => congrArg₂ (·*·) (h x y) (k x y),fun c {_} h x y => congrArg (c*·) (h x y)⟩
 abbrev TwoRestrictedAlgebras := p184_l42 -- 184:42-47 Zero-constant polynomials and constant functions each satisfy the three closure laws.
 
 theorem example_11_7_10 (P : ℕ → ℝ[X]) (z : ∀ n, (P n).eval 0 = 0) (f : ℝ → ℝ)
@@ -268,10 +268,11 @@ theorem exercise_11_7_14_b (a b : ℝ) (f : ℝ → ℝ) (h : ContinuousOn f (Ic
 abbrev ApproximateWithInterpolation := exercise_11_7_14_b -- 191:34-38 A finite Lagrange correction tends to zero in the uniform norm.
 theorem exercise_11_7_14_a (a b : ℝ) (f : ℝ → ℝ) (h : ContinuousOn f (Icc a b))
     (x y : Icc a b) : ∃ P : ℕ → ℝ[X],
-    (∀ n, (P n).eval x = f x ∧ (P n).eval y = f y) ∧
+    (∀ n, (P n).eval x.val = f x ∧ (P n).eval y.val = f y) ∧
     TendstoUniformlyOn (fun n x => (P n).eval x) f atTop (Icc a b) := by
   classical
-  obtain ⟨P,k,t⟩ := exercise_11_7_14_b a b f h {x.val,y.val} (by simp [x.property,y.property])
+  obtain ⟨P,k,t⟩ := exercise_11_7_14_b a b f h {x.val,y.val} (by
+    intro z hz; simp at hz; rcases hz with rfl|rfl; exact x.property; exact y.property)
   exact ⟨P,fun n => ⟨k n _ (by simp),k n _ (by simp)⟩,t⟩
 abbrev TwoFixedValues := exercise_11_7_14_a -- 191:30-33 The two nodes may even coincide.
 

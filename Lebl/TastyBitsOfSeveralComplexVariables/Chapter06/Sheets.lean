@@ -58,7 +58,7 @@ lemma root_tube (o : IsOpen U) (d : IsOpen D) (h : DifferentiableOn ℂ F (U ×�
     Complex.analyticAt_iff_eventually_differentiableAt.mpr
       ((t.eventually f).mono fun _ i => i.comp _ (by fun_prop))
   have lim : Tendsto (fun z : ℂ => b+z) (𝓝 0) (𝓝 b) := by
-    simpa using (continuous_const.add continuous_id : Continuous (fun z : ℂ => b+z)).tendsto 0
+    simpa using! (continuous_const.add continuous_id : Continuous (fun z : ℂ => b+z)).tendsto 0
   have ne : ¬ ∀ᶠ z : ℂ in 𝓝 0, F (L (0,z)) = 0 := by
     intro e
     have u := (fin.sdiff (t := {b})).isClosed.isOpen_compl.eventually_mem
@@ -78,14 +78,14 @@ lemma root_tube (o : IsOpen U) (d : IsOpen D) (h : DifferentiableOn ℂ F (U ×�
       (lim.eventually (inter_mem w (d.mem_nhds m.1))))
   let T := {z : ℂ | z-b ∈ ball 0 ρ}
   have back (z : ℂ) : b + (z-b) = z := by abel
-  have into (z) (l : z ∈ T) : z ∈ W ∩ D := by simpa only [back] using (j l).2
-  have op : IsOpen T := isOpen_ball.preimage (continuous_id.sub_const b)
+  have into (z) (l : z ∈ T) : z ∈ W ∩ D := by simpa only [back] using! (j l).2
+  have op : IsOpen T := isOpen_ball.preimage (continuous_id.sub (continuous_const (y := b)))
   let Q := fun x => (P (x-p)).comp (X-C b)
   have l : Tendsto (fun x => x-p) (𝓝 p) (𝓝 0) := by
-    simpa using (continuous_id.sub_const p).tendsto p
+    simpa using! (continuous_id.sub (continuous_const (y := p))).tendsto p
   refine ⟨T,k,u ∘ R,op,by simp [T,y],fun z => into z,pos,⟨Q,?_⟩,?_⟩
   all_goals
-    filter_upwards [l.preimage_mem_nhds (ball_mem_nhds _ sp),l.eventually (p170_l18 wp y)]
+    filter_upwards [l (ball_mem_nhds _ sp),l.eventually (p170_l18 wp y)]
       with x hx roots
     have v (z) (m : z ∈ T) : R (x,z) ∈ ball 0 s ×ˢ ball 0 r := ⟨hx,(j m).1⟩
     have fac (z) (m : z ∈ T) : F (x,z) = u (R (x,z)) * (P (x-p)).eval (z-b) := by
@@ -109,7 +109,7 @@ lemma root_tube (o : IsOpen U) (d : IsOpen D) (h : DifferentiableOn ℂ F (U ×�
     have eq : (fun w => F (x,w)) =ᶠ[𝓝 z] A * (fun w => (Q x).eval w) :=
       (op.eventually_mem tz).mono fun w m => by rw [Pi.mul_apply,ev]; exact fac _ m
     rw [analyticOrderAt_congr eq,analyticOrderAt_mul (da.analyticAt (op.mem_nhds tz))
-      ((Q x).differentiable.analyticAt z),analyticOrderAt_eq_zero.mpr (.inr (e _ (v z tz)).1),
+      ((Q x).differentiable.analyticAt z),show analyticOrderAt A z = 0 from analyticOrderAt_eq_zero.mpr (.inr (e _ (v z tz)).1),
       zero_add,p171_l30 _ monic.ne_zero]
   have root (z) (a : z ∈ (P (x-p)).roots) : b+z ∈ T ∧ F (x,b+z) = 0 := by
     have l : b+z ∈ T := by simpa [T] using roots z a
@@ -127,6 +127,7 @@ lemma root_tube (o : IsOpen U) (d : IsOpen D) (h : DifferentiableOn ℂ F (U ×�
     (e _ (v z m)).1,?_⟩
   rw [fac _ m,(p177_l12 _ mon deg pos.ne' _ same).1,eval_pow,eval_sub,eval_X,eval_C,
     show z-b-(y-b) = z-y by abel]
+  rfl
 
 theorem p179_l03_open (o : IsOpen U) (d : IsOpen D) (h : DifferentiableOn ℂ F (U ×ˢ D))
     (finite : ∀ x ∈ U, (p176_l46 D (fun t => F (x,t))).Finite) (m : ℕ) :
@@ -191,7 +192,7 @@ theorem exercise_6_3_2 (o : IsOpen U) (d : IsOpen D) (h : DifferentiableOn ℂ F
     have inj : Injective (fun i => α i x) := by
       intro i j e
       by_contra ne
-      exact disjoint_left.mp (dis ne) (g i x hx).1 (e.symm ▸ (g j x hx).1)
+      exact disjoint_left.mp (dis ne) (g i x hx).1 (by rw [show α i x = α j x from e]; exact (g j x hx).1)
     refine (eq_of_subset_of_ncard_le ?_ ?_ (count x (inc hx)).1).symm
     · rintro _ ⟨i,rfl⟩
       exact ⟨(sub i (g i x hx).1).2,(g i x hx).2⟩
@@ -252,9 +253,9 @@ theorem proposition_6_3_2 (o : Chapter00.Domain U) (d : Chapter00.Domain D)
         pow_ne_zero _ (sub_ne_zero.mpr fun r => disjoint_left.mp
           (dis (Finset.mem_erase.mp l).1) (inside j m.1) (r ▸ t))
       obtain ⟨dv,nv,e⟩ := (g i).2.2.2.2.2 y.1 m.1 y.2 t
-      refine ⟨(dv.div (dp _ _ m.1) nz).congr_of_eventuallyEq ?_,?_,?_⟩
+      refine ⟨(dv.mul ((dp _ _ m.1).inv nz)).congr_of_eventuallyEq ?_,?_,?_⟩
       · filter_upwards [continuous_snd.continuousAt.preimage_mem_nhds ((g i).1.mem_nhds t)]
-          with x hx using onTube i x hx
+          with x hx using (onTube i x hx).trans (div_eq_mul_inv _ _)
       · rw [onTube i y t]; exact div_ne_zero nv nz
       · rw [onTube i y t,fac i,mul_comm _ (P _ y),← mul_assoc,div_mul_cancel₀ _ nz]
         exact e
@@ -275,7 +276,7 @@ theorem proposition_6_3_2 (o : Chapter00.Domain U) (d : Chapter00.Domain D)
         rw [onTube i x t,r,show F x = _ from e]
         field_simp [(mul_ne_zero_iff.mp j).1,(mul_ne_zero_iff.mp j).2]
       · exact dif_neg t
-    exact ⟨(df.div (dp _ _ m.1) nz).congr_of_eventuallyEq eq,by
+    exact ⟨(df.mul ((dp _ _ m.1).inv nz)).congr_of_eventuallyEq (eq.trans (Eventually.of_forall fun x => div_eq_mul_inv _ _)),by
       rw [eq.self_of_nhds]; exact div_ne_zero z nz,by
       rw [eq.self_of_nhds,Pi.div_apply,div_mul_cancel₀ _ nz]⟩
   refine ⟨V,α,k,u,b,q,l,fun i => ⟨fun _ t => (g i).2.1 (inside i t),
@@ -283,7 +284,7 @@ theorem proposition_6_3_2 (o : Chapter00.Domain U) (d : Chapter00.Domain D)
     fun y t => (result y t).2⟩
   intro x h i j e
   by_contra ne
-  exact disjoint_left.mp (dis ne) (inside i h) (e.symm ▸ inside j h)
+  exact disjoint_left.mp (dis ne) (inside i h) (by rw [show α i x = α j x from e]; exact inside j h)
 abbrev LocalHolomorphicFactorization := @proposition_6_3_2
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter06

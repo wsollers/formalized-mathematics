@@ -26,7 +26,7 @@ private lemma normal_slope {k : WithTop ℕ∞} (h : p054_l20 k M p r) (v : E) :
 
 private lemma regular_sides {k : WithTop ℕ∞} (h : p054_l20 k M p r) :
     ∃ v : E, ∀ᶠ t in 𝓝[>] (0 : ℝ), r (p + t • (-v)) < 0 ∧ 0 < r (p + t • v) := by
-  obtain ⟨_,V,nh,_,_,reg⟩ := h
+  have ⟨_,V,nh,_,_,reg⟩ := h
   have ne := (reg p (mem_of_mem_nhds nh)).1
   have hn : (fderiv ℝ r p).toLinearMap ≠ 0 :=
     fun e => ne (ContinuousLinearMap.ext fun x => DFunLike.congr_fun e x)
@@ -107,9 +107,9 @@ lemma tangent_hessian_factor (h : oriented ∞ U p r) (k : oriented ∞ U p s) :
   let A (f : E → ℝ) (y : E) (x : E) := fderiv ℝ f x y
   have d {f : E → ℝ} (hf : oriented ∞ U p f) (y : E) :
       HasFDerivAt (A f y) ((p058_l58 f p).flip y) p := by
-    have c : ContDiffAt ℝ 1 (fderiv ℝ f) p := (local_data hf.1).1.fderiv_right (by simp)
+    have c : ContDiffAt ℝ 1 (fderiv ℝ f) p := (local_data hf.1).1.fderiv_right (WithTop.coe_le_coe.mpr le_top)
     simpa [A,p058_l58] using
-      (c.differentiableAt (by simp)).hasFDerivAt.clm_apply (hasFDerivAt_const p y)
+      (c.differentiableAt (by simp)).hasFDerivAt.clm_apply (hasFDerivAt_const y p)
   have det := ((d h u).mul (d k w)).sub ((d h w).mul (d k u))
   have t := tangent_of_vanish h.1 hv det.differentiableAt (by
     filter_upwards [definer_near h.1,definer_near k.1] with x hx hy

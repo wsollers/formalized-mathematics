@@ -24,9 +24,11 @@ def boundaryFlux (D : FluxData U) (z : E n) (f : E n → ℂ) :=
 
 private lemma raw_smooth {x : E n} (e : x ≠ z) (i : Fin n) :
     ContDiffAt ℝ 1 (raw 0 z i) x := by
-  simp only [raw,pow_mul,← sq_dist]
-  exact ContDiffAt.div (by fun_prop) (by unfold squareDist; fun_prop)
-    (by simp [sq_dist,sub_ne_zero.mpr e])
+  unfold raw
+  simp only [pow_mul,← sq_dist,div_eq_mul_inv,← conjCLE_apply]
+  apply ContDiffAt.mul (by fun_prop)
+  apply ContDiffAt.inv (by unfold squareDist; simp only [← conjCLE_apply]; fun_prop)
+  simp [sq_dist,sub_ne_zero.mpr e]
 
 lemma action_eq_flux (D : FluxData U) (o : IsOpen U) (v : IsOpen V)
     (s : closure U ⊆ V) (h : ContDiffOn ℝ 1 f V) (d : ContDiff ℝ 1 g)
@@ -97,21 +99,21 @@ theorem p159_l08 (p : 0 < r) (D : FluxData (ball z r))
       ∫ x in ball z r, (n:ℂ)*f x + ∑ i, db i f x * conj (x i-z i) := by
   let F (i : Fin n) (x : E n) := f x * conj (x i-z i)
   have d (i) (x) (hx : x ∈ closure (ball z r)) : ContDiffAt ℝ 1 (F i) x :=
-    (h.contDiffAt (v.mem_nhds (s (closure_ball_subset_closedBall hx)))).mul (by fun_prop)
+    (h.contDiffAt (v.mem_nhds (s (closure_ball_subset_closedBall hx)))).mul (by simp only [← conjCLE_apply]; fun_prop)
   have a : (∫ x in ball z r, (n:ℂ)*f x + ∑ i, db i f x * conj (x i-z i)) =
       ∫ x in ball z r, ∑ i, db i (F i) x := by
     apply setIntegral_congr_fun measurableSet_ball
     intro x hx
     have df := h.differentiableOn_one.differentiableAt (v.mem_nhds (s (ball_subset_closedBall hx)))
     have q (i) : db i (F i) x = db i f x * conj (x i-z i) + f x := by
-      rw [F,db_mul df (by fun_prop),db_conj,if_pos rfl,mul_one]
+      unfold F
+      rw [db_mul df (show DifferentiableAt ℝ (fun y : E n => conj (y i-z i)) x by fun_prop),db_conj,if_pos rfl,mul_one]
     simp [q,Finset.sum_add_distrib,add_comm]
   rw [a,D.gauss F d,boundaryFlux,div_mul_eq_mul_div,mul_div_assoc,← integral_div]
   congr 1
   apply integral_congr_ae
   filter_upwards with x
-  have t := x.property
-  rw [frontier_ball _ p.ne',mem_sphere,dist_eq_norm_sub] at t
+  have t : ‖x.val-z‖ = r := by simpa [frontier_ball _ p.ne',mem_sphere,dist_eq_norm_sub] using x.property
   rw [Finset.sum_div]
   exact Finset.sum_congr rfl fun i _ => by
     simp only [raw,F,t,ofReal_zero,add_zero]; ring
@@ -120,7 +122,7 @@ abbrev SphereFluxBySmoothNumerator := @p159_l08
 theorem exercise_5_1_4_a_gauss (p : 0 < r) (D : FluxData (ball z r))
     (v : IsOpen V) (s : closedBall z r ⊆ V) (h : DifferentiableOn ℂ f V) :
     f z = (volume.real (ball z r))⁻¹ • ∫ x in ball z r, f x := by
-  have c : ContDiffOn ℝ 1 f V := (analytic_euclid v h).contDiffOn.restrict_scalars ℝ
+  have c : ContDiffOn ℝ 1 f V := ((analytic_euclid v h).contDiffOn v.uniqueDiffOn).restrict_scalars ℝ
   have e := p157_l28_gauss D isOpen_ball isBounded_ball v
     (closure_ball_subset_closedBall.trans s) c (mem_ball_self p)
     (h.mono (ball_subset_closedBall.trans s))

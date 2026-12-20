@@ -20,16 +20,16 @@ theorem example_2_3_5 :
   refine ⟨?_,?_,?_,?_,?_,?_⟩
   · filter_upwards [mem_nhdsWithin_of_mem_nhds
       (Ioo_mem_nhds (by norm_num : (-1:ℝ)/2 < 0) (by norm_num : (0:ℝ) < 1/2))] with x hx
-    norm_num [terrace,not_le.mpr hx.1,hx.2.le,abs_nonneg]
+    norm_num [terrace,not_le.mpr (show -(1/2) < x by linarith [hx.1]),hx.2.le,abs_nonneg]
   · filter_upwards [mem_nhdsWithin_of_mem_nhds (Ioi_mem_nhds (by norm_num : (1:ℝ)/2 < 3))]
       with x (hx : 1/2 < x)
-    norm_num [terrace,not_le.mpr hx,not_le.mpr (show -1/2 < x by linarith),
+    norm_num [terrace,not_le.mpr hx,not_le.mpr (show -(1/2) < x by linarith),
       show π*3/2 = π/2+π by ring,sin_add_pi]
     exact div_le_div_of_nonneg_right (neg_one_le_sin _) (by positivity)
   · filter_upwards [mem_nhdsWithin_of_mem_nhds (Ioi_mem_nhds (by norm_num : (1:ℝ)/2 < 1))]
       with x (hx : 1/2 < x)
-    norm_num [terrace,not_le.mpr hx,not_le.mpr (show -1/2 < x by linarith)]
-    exact div_le_div_of_nonneg_right (sin_le_one _) (by positivity)
+    norm_num [terrace,not_le.mpr hx,not_le.mpr (show -(1/2) < x by linarith)]
+    simpa using div_le_div_of_nonneg_right (sin_le_one (π*x/2)) (sqrt_nonneg 2)
   · filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds
       (Ioi_mem_nhds (by norm_num : (3:ℝ) < 4))] with x hx (hy : 3 < x)
     have z := mul_le_mul_of_nonneg_left hx.2 pi_pos.le
@@ -38,7 +38,7 @@ theorem example_2_3_5 :
       (show π*x/2-2*π ≤ 0 by linarith) (by linarith [pi_pos])
     rw [sin_sub_two_pi] at l
     have q := div_nonpos_of_nonpos_of_nonneg l (sqrt_nonneg 2)
-    norm_num [terrace,not_le.mpr (show -1/2 < x by linarith),
+    norm_num [terrace,not_le.mpr (show -(1/2) < x by linarith),
       not_le.mpr (show 1/2 < x by linarith),show π*4/2 = 2*π by ring] at q ⊢
     exact q
   · intro x hx
@@ -79,10 +79,10 @@ theorem example_2_5_5 :
       (by norm_num; ring)
   refine ⟨fun x => ⟨u x,v x⟩,fun x => ?_,?_,fun k x hx => ?_⟩
   · have iff : p090_l47 f x ↔ 2*x*cos (x^2) = 0 :=
-      ⟨(u x).unique,fun h => h ▸ u x⟩
+      ⟨(u x).unique,fun h => by have d := u x; rw [h] at d; exact d⟩
     rw [iff,mul_eq_zero,mul_eq_zero,cos_eq_zero_iff]
     simp only [OfNat.ofNat_ne_zero,false_or]
-    refine or_congr_right fun _ => ⟨?_,?_⟩
+    refine or_congr Iff.rfl ⟨?_,?_⟩
     · rintro ⟨k,h⟩
       have p : 0 ≤ k := by
         by_contra! t

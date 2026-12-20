@@ -52,8 +52,9 @@ theorem exercise_4_1_3 (n : ℤ) (c : ℝ) (h : c ≠ 0 ∨ 0 ≤ n) :
     cases n with
     | zero => simpa using hasDerivAt_const c (1:ℝ)
     | succ n =>
-      rw [show Int.ofNat (n+1) - 1 = (n:ℤ) by omega]
-      simpa [zpow_natCast] using positivePowers n c
+      simp only [Int.ofNat_eq_natCast]
+      rw [show ((n+1:ℕ):ℤ) - 1 = (n:ℤ) by omega]
+      simpa [Int.ofNat_eq_natCast,zpow_natCast] using! positivePowers n c
   | negSucc n =>
     have hc : c ≠ 0 := h.resolve_right (by omega)
     rw [show Int.negSucc n = -((n+1:ℕ):ℤ) by omega,
@@ -63,7 +64,6 @@ theorem exercise_4_1_3 (n : ℤ) (c : ℝ) (h : c ≠ 0 ∨ 0 ≤ n) :
     apply t.congr_deriv
     simp only [pow_succ, Nat.cast_add, Nat.cast_one]
     field_simp
-    ring
 abbrev IntegerPowersByMultiplication := exercise_4_1_3
 
 theorem exercise_4_1_4 (p : Polynomial ℝ) (c : ℝ) :
@@ -74,9 +74,9 @@ theorem exercise_4_1_4 (p : Polynomial ℝ) (c : ℝ) :
     | succ k =>
       have h := exercise_4_1_3 ((k+1:ℕ):ℤ) c (.inr (by positivity))
       rw [if_neg (by omega : ((k+1:ℕ):ℤ) ≠ 0),show ((k+1:ℕ):ℤ)-1 = (k:ℤ) by omega] at h
-      simpa using h
+      simpa only [zpow_natCast,Int.cast_natCast,Nat.add_sub_cancel] using! h
   induction p using Polynomial.induction_on' with
-  | add p q hp hq => simpa using hp.add hq
+  | add p q hp hq => simpa [Pi.add_def] using! hp.add hq
   | monomial k a =>
     simpa [Polynomial.derivative_monomial, mul_assoc] using (power k).const_mul a
 abbrev PolynomialDerivativeFromPowers := exercise_4_1_4
@@ -104,7 +104,6 @@ abbrev GlobalQuadraticSineError := p160_l23
 theorem p160_l32 (x c : ℝ) :
     sin x-sin c = 2*sin ((x-c)/2)*cos ((x+c)/2) := by
   rw [sin_sub_sin]
-  ring
 abbrev HalfAngleDifferenceHint := p160_l32
 
 theorem exercise_4_1_7 (c : ℝ) : HasDerivAt sin (cos c) c := by

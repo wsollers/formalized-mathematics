@@ -26,11 +26,11 @@ lemma directional_fit {s : ℝ} (hs : 0 ≤ s) :
     rw [ENNReal.ofReal_coe_nnreal]
     exact le_iSup_of_le r (le_iSup_of_le h le_rfl)
 
-theorem p092_l49 [FiniteDimensional ℂ E] (o : IsOpen U) (p : U ≠ univ) (hz : z ∈ U) :
-    ENNReal.ofReal (infDist z (frontier U)) =
-      (⨅ c : {c : E // ‖c‖ = 1}, p092_l42 U c.val z) ∧
-    (↑(-Real.log (infDist z (frontier U))) : EReal) =
-      ⨆ c : {c : E // ‖c‖ = 1}, -ENNReal.log (p092_l42 U c.val z) := by
+private lemma radius_bounds [FiniteDimensional ℂ E] (o : IsOpen U) (p : U ≠ univ) (hz : z ∈ U) :
+    let ρ := infDist z (frontier U)
+    0 < ρ ∧ (∀ v : {c : E // ‖c‖ = 1}, ENNReal.ofReal ρ ≤ p092_l42 U v.val z) ∧
+      ∃ v : {c : E // ‖c‖ = 1}, p092_l42 U v.val z ≤ ENNReal.ofReal ρ := by
+  dsimp only
   obtain ⟨y,hy,m⟩ := exists_mem_frontier_infDist_compl_eq_dist hz p
   have out : y ∉ U := fun h => hy.2 (by rw [o.interior_eq]; exact h)
   have eq : infDist z (frontier U) = infDist z Uᶜ := by
@@ -64,10 +64,24 @@ theorem p092_l49 [FiniteDimensional ℂ E] (o : IsOpen U) (p : U ≠ univ) (hz :
     apply out
     rw [← hit]
     exact sub (mem_ball_zero_iff.mpr (by simpa [abs_of_pos pos] using l))
-  refine ⟨le_antisymm (le_iInf lo) ((iInf_le _ ⟨v,len⟩).trans hi),?_⟩
+  exact ⟨pos,lo,⟨v,len⟩,hi⟩
+
+private lemma radius_extrema {ι : Type*} {r : ℝ} (f : ι → ℝ≥0∞) (pos : 0 < r)
+    (lo : ∀ i, ENNReal.ofReal r ≤ f i) (v : ι) (hi : f v ≤ ENNReal.ofReal r) :
+    ENNReal.ofReal r = (⨅ i, f i) ∧
+      (↑(-Real.log r) : EReal) = ⨆ i, -ENNReal.log (f i) := by
+  refine ⟨le_antisymm (le_iInf lo) ((iInf_le _ v).trans hi),?_⟩
   rw [EReal.coe_neg,← ENNReal.log_ofReal_of_pos pos]
-  exact le_antisymm (le_iSup_of_le ⟨v,len⟩ (EReal.neg_le_neg_iff.mpr (ENNReal.log_le_log hi)))
+  exact le_antisymm (le_iSup_of_le v (EReal.neg_le_neg_iff.mpr (ENNReal.log_le_log hi)))
     (iSup_le fun w => EReal.neg_le_neg_iff.mpr (ENNReal.log_le_log (lo w)))
+
+theorem p092_l49 [FiniteDimensional ℂ E] (o : IsOpen U) (p : U ≠ univ) (hz : z ∈ U) :
+    ENNReal.ofReal (infDist z (frontier U)) =
+      (⨅ c : {c : E // ‖c‖ = 1}, p092_l42 U c.val z) ∧
+    (↑(-Real.log (infDist z (frontier U))) : EReal) =
+      ⨆ c : {c : E // ‖c‖ = 1}, -ENNReal.log (p092_l42 U c.val z) := by
+  obtain ⟨pos,lo,v,hi⟩ := radius_bounds o p hz
+  exact radius_extrema (fun w : {c : E // ‖c‖ = 1} => p092_l42 U w.val z) pos lo v hi
 abbrev DirectionalDistanceEnvelope := @p092_l49
 
 theorem p093_l15 (U : Set E) (z c : E) (w : ℂ) :
@@ -86,7 +100,7 @@ theorem p093_l15 (U : Set E) (z c : E) (w : ℂ) :
     have a : t / Complex.exp (-w) ∈ Chapter00.UnitDisc := by
       rw [Chapter00.UnitDisc,mem_ball,dist_zero_right,norm_div,eq,div_lt_one pos]
       exact mem_ball_zero_iff.mp ht
-    simpa only [div_mul_cancel₀ _ (Complex.exp_ne_zero _)] using m _ a
+    simpa only [div_mul_cancel₀ _ (Complex.exp_ne_zero _)] using! m _ a
 abbrev ExponentialTranslationTest := @p093_l15
 
 -- A strict upper bound admits a slightly larger *closed* parameter
@@ -122,7 +136,7 @@ theorem p093_l49 {n : ℕ} {V : Set (Space n)} (o : IsOpen V) (d : discProperty 
     have bound := ENNReal.log_le_log ((directional_fit hs.le).mpr
       (show MapsTo (line z c) (ball 0 s) V from fun _ ht => k ht))
     rw [ENNReal.log_ofReal_of_pos hs] at bound
-    exact ((EReal.neg_le_neg_iff.mpr bound).trans_lt (by simp)).ne
+    exact ((EReal.neg_le_neg_iff.mpr bound).trans_lt (by rw [← EReal.coe_neg]; exact EReal.coe_lt_top _)).ne
   have usc := directional_usc o c
   refine ⟨nt,usc,fun a b => p082_l21 (fun _ hz => nt _ hz)
     (usc.comp (line_diff a b).continuous.continuousOn (fun _ hz => hz)) ?_⟩
@@ -150,23 +164,26 @@ theorem p093_l49 {n : ℕ} {V : Set (Space n)} (o : IsOpen V) (d : discProperty 
   have cont (s) (u) (hu : u ∈ closure Chapter00.UnitDisc) :
       ContinuousAt (Function.uncurry P) (s,u) := by
     have k : ContinuousAt (fun q : ℝ × ℂ => F (A q.2)) (s,u) :=
-      (reg u hu).continuousAt.comp continuousAt_snd
+      (reg u hu).continuousAt.comp (x := (s,u)) (f := Prod.snd) (g := F ∘ A) continuousAt_snd
     have ca := da.continuous
-    unfold Function.uncurry P line; fun_prop
+    unfold Function.uncurry P line
+    exact (continuousAt_const.add ((ca.comp continuous_snd).continuousAt.smul continuousAt_const)).add
+      ((((Complex.continuous_ofReal.comp continuous_fst).continuousAt.mul_const t).mul k.neg.cexp).smul continuousAt_const)
   have hol (s) : DifferentiableOn ℂ (P s) Chapter00.UnitDisc := by
     intro u hu
     have k : DifferentiableAt ℂ (fun w => F (A w)) u := reg u (subset_closure hu)
     apply DifferentiableAt.differentiableWithinAt
-    unfold P line; fun_prop
+    unfold P line
+    exact (differentiableAt_const _ |>.add ((da u).smul_const b)).add ((k.neg.cexp.const_mul _).smul_const c)
   have init : MapsTo (P 0) (closure Chapter00.UnitDisc) V := by
     intro u hu
     simpa [P] using (show line a b (A u) ∈ V from sub (closed hu))
   have rim (s) (hs : s ∈ Icc (0:ℝ) 1) : MapsTo (P s) (frontier Chapter00.UnitDisc) V := by
     intro u hu
     have bnd : A u ∈ sphere y r := by
-      rw [mem_sphere,distA,show ‖u‖ = 1 from Chapter00.p009_l21.2 ▸ hu,mul_one]
+      rw [mem_sphere,distA,show ‖u‖ = 1 by rwa [Chapter00.p009_l21.2] at hu,mul_one]
     have major : -ENNReal.log (p092_l42 V c (line a b (A u))) ≤ ((F (A u)).re : EReal) := by
-      rw [e (ext (sphere_subset_closedBall bnd))]
+      rw [show (F (A u)).re = g (A u) from e (ext (sphere_subset_closedBall bnd))]
       exact edge _ bnd
     apply (p093_l15 V (line a b (A u)) c (F (A u))).mp major ((s:ℂ)*t)
     rw [Chapter00.UnitDisc,mem_ball,dist_zero_right,norm_mul,Complex.norm_real,

@@ -33,7 +33,7 @@ theorem example_5_3_6 : HasFDerivAt model (p335_l10 ![6,2]) !₂[1,2] ∧
     Tendsto (fun y : E 2 => (model y-5-6*(y 0-1)-2*(y 1-2))/‖y-!₂[1,2]‖)
       (𝓝[≠] !₂[1,2]) (𝓝 0) := by
   have h : HasFDerivAt model (p335_l10 ![6,2]) !₂[1,2] := by
-    norm_num at *; simpa using example_5_3_5 !₂[1,2]
+    norm_num at *; convert! example_5_3_5 !₂[1,2] using 1; norm_num
   refine ⟨h,((errorTest.mp h).mono_left nhdsWithin_le_nhds).congr'
     (Eventually.of_forall fun y => ?_)⟩
   simp [Fin.sum_univ_succ,model]; ring
@@ -43,7 +43,7 @@ theorem example_5_3_7 :
     Tendsto (fun t : ℝ => (3*t^2+5*t^3+2-9*(t+1))/(t+1)) (𝓝[≠] (-1)) (𝓝 0) := by
   constructor
   · intro x; have d := hasDerivAt_id' x
-    convert ((d.pow 2).const_mul 3).add ((d.pow 3).const_mul 5) using 1 <;> norm_num <;> ring
+    convert! ((d.pow 2).const_mul 3).add ((d.pow 3).const_mul 5) using 1 <;> (try funext t) <;> norm_num <;> ring
   · have k : Tendsto (fun t : ℝ => (t+1)*(5*t-7)) (𝓝[≠] (-1)) (𝓝 0) := by
       simpa using ((show Continuous (fun t : ℝ => (t+1)*(5*t-7)) by fun_prop).tendsto (-1)).mono_left
         (nhdsWithin_le_nhds (s := {(-1:ℝ)}ᶜ))
@@ -86,8 +86,8 @@ theorem exercise_5_3_18_a :
     apply jetOf (by unfold first18; fun_prop)
     intro v; have d := ray x v
     unfold HasLineDerivAt first18
-    convert (((d 0).pow 3).add (((d 0).const_mul 4).mul ((d 1).pow 2))).add
-      ((((d 0).const_mul 2).mul (d 1)).mul (d 0).sin) using 1 <;> norm_num <;> ring
+    convert! (((d 0).pow 3).add (((d 0).const_mul 4).mul ((d 1).pow 2))).add
+      ((((d 0).const_mul 2).mul (d 1)).mul (d 0).sin) using 1 <;> (try funext t) <;> norm_num <;> ring
   exact ⟨h,fun v => by rw [(h _).2]; norm_num,fun y => by rw [(h _).2]; norm_num⟩
 
 def decay3 (x : E 3) := exp (-(x 0+x 1+x 2))
@@ -100,7 +100,7 @@ theorem exercise_5_3_18_b :
     apply jetOf (by unfold decay3; fun_prop)
     intro v; have d := ray x v
     unfold HasLineDerivAt decay3
-    convert (((d 0).add (d 1)).add (d 2)).neg.exp using 1 <;> simp <;> ring
+    convert! (((d 0).add (d 1)).add (d 2)).neg.exp using 1 <;> (try funext t) <;> simp <;> ring
   exact ⟨h,fun v => by rw [(h _).2]; simp [decay3],fun y => by rw [(h _).2]; simp [decay3]⟩
 
 def indexSum (n : ℕ) := p335_l10 (fun i : Fin n => (i.val:ℝ)+1)
@@ -129,23 +129,23 @@ theorem exercise_5_3_18_d [NeZero n] (r : ℝ) :
     have q := pow_ne_zero 2 (norm_ne_zero_iff.mpr p)
     apply jetOf (((exercise_5_3_16_c x).differentiableAt).rpow_const (Or.inl q))
     intro v; unfold HasLineDerivAt
-    convert (radialD x v).rpow_const (p := r) (Or.inl (by simpa using q)) using 1 <;> simp <;> ring
+    convert! (radialD x v).rpow_const (p := r) (Or.inl (by simpa using q)) using 1 <;> (try funext t) <;> simp <;> ring
   have e : ‖ones n‖^2 = (n:ℝ) := by simp [EuclideanSpace.real_norm_sq_eq,ones]
-  have k := h (ones n) (by intro a; rw [a] at e; simp [NeZero.ne n] at e)
+  have k := h (ones n) (by intro a; rw [a] at e; simp at e; exact (Nat.cast_ne_zero.mpr (NeZero.ne n) : (n:ℝ) ≠ 0) e.symm)
   refine ⟨h,fun v => ?_,fun y => ?_⟩ <;> rw [k.2,e] <;> simp [ones]
 
 theorem answer_5_3_18_d [NeZero n] (r : ℝ) :
     let f := fun x : E n => (‖x‖^2)^r
     (DifferentiableAt ℝ f 0 ↔ r = 0 ∨ 1 < 2*r) ∧
-    (DifferentiableAt ℝ f 0 → HasFDerivAt f 0 0) := by
+    (DifferentiableAt ℝ f 0 → HasFDerivAt (𝕜 := ℝ) f 0 0) := by
   intro f
   by_cases e : r = 0
-  · have h : HasFDerivAt f 0 0 := by
+  · have h : HasFDerivAt (𝕜 := ℝ) f 0 0 := by
       simpa [f,e] using (hasFDerivAt_const (𝕜 := ℝ) (1:ℝ) (0:E n))
     exact ⟨⟨fun _ => Or.inl e,fun _ => h.differentiableAt⟩,fun _ => h⟩
   have z : f 0 = 0 := by simp [f,Real.zero_rpow e]
   have m : IsLocalMin f 0 := Eventually.of_forall fun x => by rw [z]; unfold f; positivity
-  have d (h : DifferentiableAt ℝ f 0) : HasFDerivAt f 0 0 := by
+  have d (h : DifferentiableAt ℝ f 0) : HasFDerivAt (𝕜 := ℝ) f 0 0 := by
     simpa only [m.fderiv_eq_zero] using h.hasFDerivAt
   have eq (x : E n) (hx : x ≠ 0) :
       f x/‖x‖ = ‖x‖ ^ (2*r-1) := by
@@ -164,7 +164,7 @@ theorem answer_5_3_18_d [NeZero n] (r : ℝ) :
     exact u.not_ge (Real.one_le_rpow_of_pos_of_le_one_of_nonpos
       (norm_pos_iff.mpr hx) l.le (sub_nonpos.mpr a))
   · have p := sub_pos.mpr (h.resolve_left e)
-    suffices HasFDerivAt f 0 0 from this.differentiableAt
+    suffices HasFDerivAt (𝕜 := ℝ) f 0 0 from this.differentiableAt
     rw [errorTest]
     have t : Tendsto (fun x : E n => ‖x‖^(2*r-1)) (𝓝 0) (𝓝 0) := by
       simpa [Real.zero_rpow p.ne'] using
@@ -189,7 +189,7 @@ theorem p345_l06 : let f := fun x : E 2 => x 0^3+x 1^3
   · intro i
     have d := ray 0 (axis i)
     unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
-    simpa [f] using ((d 0).pow 3).add ((d 1).pow 3)
+    simpa [f,Pi.add_def,Pi.pow_def] using! ((d 0).pow 3).add ((d 1).pow 3)
   · rintro (h|h) <;> obtain ⟨r,p,u⟩ := Metric.mem_nhds_iff.mp h
     · have k := u (show (-r/2) • axis (0:Fin 2) ∈ ball 0 r by
         simp [mem_ball,norm_smul,axis,abs_of_pos p]; linarith)

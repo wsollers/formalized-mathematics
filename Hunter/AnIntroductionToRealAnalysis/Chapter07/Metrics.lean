@@ -52,12 +52,14 @@ theorem example_7_2 (X : Type*) :
   · by_cases h : x = y <;> simp [discrete, h]
   · by_cases h : x = y
     · subst y; rfl
-    · simp [discrete, h, h.symm]
+    · simp [discrete, h, Ne.symm h]
   · by_cases hx : x = z
     · subst z; simp [discrete]
     by_cases hy : z = y
     · subst z; simp [discrete]
-    by_cases h : x = y <;> norm_num [discrete, hx, hy, h]
+    unfold discrete
+    rw [if_neg hx, if_neg hy]
+    split <;> norm_num
 
 abbrev DiscreteDistance := example_7_2
 
@@ -133,7 +135,7 @@ theorem example_7_9 (f g : C(K, ℝ)) :
   refine ⟨ContinuousMap.dist_eq_iSup, ⟨dist f g, ?_⟩,
     hf.bddBelow, hf.bddAbove, fun _ hr => ContinuousMap.dist_lt_iff hr⟩
   rintro _ ⟨x, rfl⟩
-  exact ContinuousMap.dist_apply_le_dist x
+  exact ContinuousMap.dist_apply_le_dist (f := f) (g := g) x
 
 abbrev CompactUniformDistance := @example_7_9
 
@@ -157,9 +159,9 @@ theorem p099_l10_corrected [Nonempty K] (f g : C(K, ℝ)) :
     (f.continuous.dist g.continuous).continuousOn
   have h : dist f g ≤ dist (f x) (g x) :=
     ContinuousMap.dist_le_iff_of_nonempty.mpr (isMaxOn_univ_iff.mp hx)
-  refine ⟨⟨x, le_antisymm (ContinuousMap.dist_apply_le_dist x) h⟩, ?_⟩
+  refine ⟨⟨x, le_antisymm (ContinuousMap.dist_apply_le_dist (f := f) (g := g) x) h⟩, ?_⟩
   rintro _ ⟨y, rfl⟩
-  exact ContinuousMap.dist_apply_le_dist y
+  exact ContinuousMap.dist_apply_le_dist (f := f) (g := g) y
 
 abbrev AttainedUniformDistance := @p099_l10_corrected
 

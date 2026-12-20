@@ -156,7 +156,7 @@ theorem corollary_E_2_3_hull [Nontrivial E] (S : Set E) :
   by_contra h
   rcases S.eq_empty_or_nonempty with e | ⟨y,hy⟩
   · obtain ⟨a,na⟩ := exists_ne (0 : E)
-    exact (lt_add_one _).not_ge (hx a na (⟪a,x⟫_ℝ + 1) (by simp [e]))
+    exact (lt_add_one ⟪a,x⟫_ℝ).not_ge (hx a na (⟪a,x⟫_ℝ + 1) (by simp [e]))
   obtain ⟨L,b,l,u⟩ :=
     geometric_hahn_banach_point_closed convex_closedConvexHull isClosed_closedConvexHull h
   have n : L ≠ 0 := by

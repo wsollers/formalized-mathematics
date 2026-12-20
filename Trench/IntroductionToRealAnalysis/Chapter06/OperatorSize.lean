@@ -50,7 +50,7 @@ theorem exercise_6_1_16 (A : Mat m n) {b : ℝ}
 
 theorem exercise_6_1_17 (A : Mat m n) (i : Fin m) (j : Fin n) (h : A i j ≠ 0) :
     ‖act A‖ ≠ 0 := by
-  intro e; apply h; rw [← act_axis,norm_eq_zero.mp e]; rfl
+  intro e; apply h; rw [← Trench.IntroductionToRealAnalysis.Chapter06.act_axis A j i,norm_eq_zero.mp e]; rfl
 
 theorem exercise_6_1_18 (A B : Mat m n) : ‖act (A+B)‖ ≤ ‖act A‖+‖act B‖ := by
   have h : act (A+B) = act A+act B := by simpa using theorem_6_1_7_b 1 1 A B
@@ -67,8 +67,7 @@ theorem p388_l118 {K : Set (E n)} {A : E n → Mat m m}
     exact continuous_matrix fun i j => continuousOn_iff_continuous_restrict.mp (c i j)
   have b : ContinuousOn (fun x => (A x)⁻¹) K := by
     intro x hx
-    exact (continuousAt_matrix_inv (A x) (by rw [Ring.inverse_eq_inv']
-                                            exact continuousAt_inv₀ ((unit_det _).mp (u x hx)))).comp_continuousWithinAt (a x hx)
+    exact (continuousAt_matrix_inv (A x) (by rw [Ring.inverse_eq_inv']; exact continuousAt_inv₀ ((unit_det _).mp (u x hx)))).comp_continuousWithinAt (a x hx)
   exact ((b.comp continuous_fst.continuousOn (fun _ h => h.1)).mul
     (a.comp continuous_snd.continuousOn (fun _ h => h.2))).sub continuousOn_const
 
@@ -85,8 +84,8 @@ theorem exercise_6_1_22 {K : Set (E n)} (k : IsCompact K) {A : E n → Mat m m}
     apply tendsto_iff_dist_tendsto_zero.mpr
     apply squeeze_zero (fun _ => dist_nonneg)
       (fun l => (dist_triangle _ (x (φ l)) a).trans
-        (add_le_add_left (by rw [dist_comm,dist_eq_norm]; exact (d (φ l)).le) _))
-    simpa using (tendsto_one_div_add_atTop_nhds_zero_nat.comp s.tendsto_atTop).add
+        (add_le_add_left (show dist (y (φ l)) (x (φ l)) ≤ 1/((φ l:ℝ)+1) by rw [dist_comm,dist_eq_norm]; exact (d (φ l)).le) _))
+    simpa [Function.comp_def] using! (tendsto_one_div_add_atTop_nhds_zero_nat.comp s.tendsto_atTop).add
       (tendsto_iff_dist_tendsto_zero.mp t)
   have w := (p388_l118 c u (a,a) ⟨ha,ha⟩).tendsto.comp
     (tendsto_nhdsWithin_iff.mpr ⟨t.prodMk_nhds v,Eventually.of_forall fun l =>

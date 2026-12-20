@@ -43,11 +43,11 @@ private theorem major (n : ℕ) (x : ℝ) : ‖tooth n x‖ ≤ (3/4 : ℝ)^n :=
 private theorem geo : Summable (fun n : ℕ => (3/4 : ℝ)^n) :=
   summable_geometric_of_lt_one (by norm_num) (by norm_num)
 
-theorem p150_l30 : TendstoUniformly (prefix tooth) Takagi atTop ∧ Continuous Takagi := by
+theorem p150_l30 : TendstoUniformly («prefix» tooth) Takagi atTop ∧ Continuous Takagi := by
   have t := tendstoUniformly_tsum_nat geo major
   refine ⟨t,corollary_11_2_8 (fun n => ?_) t⟩
   have c := p150_l10.continuous
-  unfold prefix tooth
+  unfold tooth
   fun_prop
 abbrev TakagiUniformLimit := p150_l30 -- 150:30-59 The geometric bound yields a continuous uniform limit.
 
@@ -101,7 +101,7 @@ theorem p151_l22 (x : ℝ) (m : ℕ) :
       · exact ⟨-1,by push_cast; linarith⟩
     have u : 4^(m+1+k)*(x+d) = 4^(m+1+k)*x+2*((4^k*i : ℤ) : ℝ) := by
       unfold d; rw [hi]; push_cast; rw [pow_add,pow_succ]; field_simp; ring
-    simp [q,tooth,u,(p150_l09 _ (4^k*i)).1]
+    simp only [q,tooth,u,(p150_l09 _ (4^k*i)).1,sub_self,zero_div]
   have v (n : ℕ) : |q n| ≤ 3^n := by
     have t := p150_l10.dist_le_mul (4^n*(x+d)) (4^n*x)
     simp only [Real.dist_eq,NNReal.coe_one,one_mul,← mul_sub,add_sub_cancel_left,abs_mul,
@@ -112,7 +112,7 @@ theorem p151_l22 (x : ℝ) (m : ℕ) :
     convert mul_le_mul_of_nonneg_left t (by positivity : 0 ≤ (3/4 : ℝ)^n) using 1
     rw [← mul_assoc,← mul_pow]; norm_num
   have w : |q m| = 3^m := by
-    have h : 4^m*(x+d) = 4^m*x+s := by unfold d; field_simp; ring
+    have h : 4^m*(x+d) = 4^m*x+s := by unfold d; field_simp
     unfold q tooth
     rw [← mul_sub,h,abs_div,abs_mul,b,e,abs_of_pos (by positivity : (0 : ℝ) < (3/4)^m),div_pow]
     field_simp
@@ -127,15 +127,15 @@ theorem p151_l22 (x : ℝ) (m : ℕ) :
     show |q m| ≤ |∑ n ∈ Finset.range m, q n| + |(∑ n ∈ Finset.range m, q n)+q m| by
       simpa [add_assoc] using abs_add_le (-(∑ n ∈ Finset.range m, q n))
         ((∑ n ∈ Finset.range m, q n)+q m)]
-abbrev DominatingTooth := p151_l22 -- 151:3-176 Higher scales cancel, the chosen scale gives 3^m and the earlier scales cost at most the geometric prefix.
+abbrev DominatingTooth := p151_l22 -- 151:3-176 Higher scales cancel, the chosen scale gives 3^m and the earlier scales cost at most the geometric «prefix».
 
 theorem example_11_2_15 : Continuous Takagi ∧ ∀ x, ¬ DifferentiableAt ℝ Takagi x := by
   refine ⟨p150_l30.2,fun x h => ?_⟩
   choose d e b using p151_l22 x
   have t : Tendsto d atTop (𝓝[≠] 0) := by
-    refine tendsto_nhdsWithin_iff.mpr ⟨tendsto_zero_iff_abs_tendsto_zero.mpr ?_,Eventually.of_forall
+    refine tendsto_nhdsWithin_iff.mpr ⟨tendsto_zero_iff_norm_tendsto_zero.mpr ?_,Eventually.of_forall
       (fun n => abs_pos.mp (by rw [e]; positivity : 0 < |d n|))⟩
-    simp_rw [e]
+    simp_rw [Real.norm_eq_abs,e]
     exact tendsto_const_nhds.div_atTop (tendsto_pow_atTop_atTop_of_one_lt (by norm_num))
   have u := ((hasDerivAt_iff_tendsto_slope_zero.mp h.hasDerivAt).comp t).abs
   simp only [Function.comp_def,smul_eq_mul,← div_eq_inv_mul] at u

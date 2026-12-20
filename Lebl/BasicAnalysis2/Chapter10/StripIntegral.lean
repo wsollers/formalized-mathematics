@@ -18,9 +18,10 @@ lemma zeroEnds {a b : ℝ} {F : ℝ → ℝ} (p : a < b) (c : ContinuousOn F (Io
     have t := Chapter07.exercise_7_5_18 (F := fun z : ℝ × Ioo (0:ℝ) 1 => F z.1) p
       (c.comp (f := Prod.fst) continuousOn_fst (fun _ h => h.1)) m (fun x h _ => w x h)
     rw [← e]
-    exact t.1 ⟨1/2,by norm_num⟩
+    convert! t.1 ⟨1/2,by norm_num⟩ using 1
+    funext x; by_cases h : x ∈ Ioo a b <;> simp [h]
   have r : IntegrableOn F (Ioo a b) :=
-    IntegrableOn.of_bound (by finiteness) (c.aestronglyMeasurable measurableSet_Ioo) M
+    IntegrableOn.of_bound (by rw [Real.volume_Ioo]; exact ENNReal.ofReal_lt_top) (c.aestronglyMeasurable measurableSet_Ioo) M
       ((ae_restrict_mem measurableSet_Ioo).mono fun x h => by simpa using w x h)
   have v := (integrable_indicator_iff measurableSet_Ioo).mpr r
   rw [e] at v
@@ -69,7 +70,7 @@ theorem proposition_10_5_8_corrected {a b : ℝ} {f g : ℝ → ℝ} (p : a < b)
   obtain ⟨u,t,k⟩ := enclose (boundedJordan j)
   let B := (Icc (u 1) (t 1)).indicator (fun _ => M)
   have iB : Integrable B :=
-    (integrable_indicator_iff measurableSet_Icc).mpr (integrableOn_const (by finiteness))
+    (integrable_indicator_iff measurableSet_Icc).mpr (integrableOn_const (by rw [Real.volume_Icc]; exact ENNReal.ofReal_ne_top))
   have bound (x y) : ‖F x y‖ ≤ B y := by
     by_cases h : x ∈ Ioo a b ∧ y ∈ Ioo (f x) (g x)
     · have q : ![x,y] ∈ S := h

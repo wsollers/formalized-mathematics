@@ -119,7 +119,7 @@ theorem exercise_1_1_6 (z : ℂ) :
       have k := congrArg Complex.im h
       rw [conj_im] at k
       linarith
-    · intro h; ext <;> simp [h]
+    · intro h; apply Complex.ext <;> simp [h]
 abbrev EigenpairsAndMultiplicity := exercise_1_1_6
 
 theorem exercise_1_1_7 (L : ℂ →ₗ[ℝ] ℂ) :
@@ -130,7 +130,7 @@ theorem exercise_1_1_7 (L : ℂ →ₗ[ℝ] ℂ) :
     L z = L (z.re • (1 : ℂ) + z.im • I) := congrArg L e
     _ = _ := by
       rw [map_add, map_smul, map_smul, real_smul, real_smul, re_eq_add_conj, im_eq_sub_conj]
-      simp only [div_eq_mul_inv, mul_inv_rev, inv_I]
+      simp only [div_eq_mul_inv, _root_.mul_inv_rev, inv_I]
       ring
 abbrev SplitRealLinearOperator := exercise_1_1_7
 
@@ -161,14 +161,14 @@ theorem p014_l10 {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℂ) (z : Fin n → ℂ
   obtain ⟨i,k⟩ := p
   fin_cases k <;> simp [RectangularRealification, p014_l09, RealMatrix, p013_l09,
     realColumn, mulVec, dotProduct, Fintype.sum_prod_type, Fin.sum_univ_two,
-    re_sum, im_sum, mul_re, mul_im, sub_eq_add_neg]
+    re_sum, im_sum, mul_re, mul_im, sub_eq_add_neg, add_comm]
 abbrev RealBlockMatrixAction := @p014_l10
 
 theorem p014_l12 {f : ℂ → ℂ} {z c : ℂ} :
     HasDerivAt f c z ↔ HasFDerivAt f (c • (1 : ℂ →L[ℝ] ℂ)) z := by
   refine ⟨HasDerivAt.complexToReal_fderiv, fun h => ?_⟩
   rw [hasDerivAt_iff_hasFDerivAt]
-  exact hasFDerivAt_of_restrictScalars h (Complex.restrictScalars_toSpanSingleton c)
+  exact hasFDerivAt_of_restrictScalars ℝ h (Complex.restrictScalars_toSpanSingleton c)
 abbrev ScalarRealDifferential := @p014_l12
 
 end Lebl.GuideToCultivatingComplexAnalysis.Chapter01

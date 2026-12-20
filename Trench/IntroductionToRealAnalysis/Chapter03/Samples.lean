@@ -47,14 +47,14 @@ theorem exercise_3_1_5 (a b : ℝ) (m : ℕ) :
   rw [sub_div]
   apply direct_primitive (F := fun x => x^(m+1)/(m+1:ℝ)) (by fun_prop) (by fun_prop)
   intro x _
-  convert ((hasDerivAt_id' x).fun_pow (m+1)).div_const (m+1:ℝ) using 1
+  convert! ((hasDerivAt_id' x).fun_pow (m+1)).div_const (m+1:ℝ) using 1
   simp only [Nat.cast_succ,Nat.add_sub_cancel,mul_one]
   field_simp
 abbrev PowersByMeanValueTags := exercise_3_1_5 -- 135:33-39
 
 theorem exercise_3_1_4 (a b : ℝ) :
     TaggedLimit (fun x => x^2) a b ((b^3-a^3)/3) := by
-  simpa using exercise_3_1_5 a b 2
+  convert! exercise_3_1_5 a b 2 using 1 <;> norm_num
 abbrev SquareIntegralFromMeshDefinition := exercise_3_1_4 -- 135:13-32
 
 theorem p135_l21 (x : ℕ → ℝ) (n : ℕ) (h : ∀ j < n, x j < x (j+1)) :
@@ -62,7 +62,7 @@ theorem p135_l21 (x : ℕ → ℝ) (n : ℕ) (h : ∀ j < n, x j < x (j+1)) :
       ∑ j ∈ Finset.range n, d j ^ 2 * (x (j+1)-x j) = (x n ^ 3-x 0 ^ 3)/3 := by
   let F := fun t : ℝ => t^3/3
   have D (t : ℝ) : HasDerivAt F (t^2) t := by
-    convert ((hasDerivAt_id' t).pow 3).div_const 3 using 1
+    convert! ((hasDerivAt_id' t).pow 3).div_const 3 using 1
     norm_num <;> ring
   have E (j : ℕ) : ∃ z, j < n → z ∈ Ioo (x j) (x (j+1)) ∧
       F (x (j+1))-F (x j) = z^2*(x (j+1)-x j) := by
@@ -92,7 +92,7 @@ private theorem reflect_sample (p : Part a b) (i : p.fine d) (h : p.tag f v) :
     change y-x < d at i
     refine ⟨.cell (neg_lt_neg e),show -x - -y < d by linarith,-t,
       ⟨neg_le_neg ht.2,neg_le_neg ht.1⟩,?_⟩
-    simp; ring
+    simp <;> ring_nf <;> simp
   | join p q l r =>
     obtain ⟨s,t,hs,ht,rfl⟩ := h
     obtain ⟨p',ip,jp⟩ := l i.1 hs
@@ -130,7 +130,7 @@ private theorem grid_limit (e : a < b) (h : TaggedLimit f a b v) (t : ℝ → �
   filter_upwards [eventually_gt_atTop (0:ℕ),
     (tendsto_const_div_atTop_nhds_zero_nat (b-a)).eventually (gt_mem_nhds hd)] with n hn l
   obtain ⟨p,i,j⟩ := grid e n hn
-  rw [Real.dist_eq, sampleGrid, ← j]
+  rw [Real.dist_eq, sampleGrid, ← j (fun l r => f (t l r))]
   exact H p (p.imp i fun _ _ _ _ _ r => r.trans_lt l) _ (w p)
 
 private theorem slope_factor (g : ℝ → ℝ) (h : HasDerivAt g 1 0) (c : ℝ) (hc : 0 < c) :
@@ -157,8 +157,8 @@ theorem exercise_3_1_10 (e : a < b) (h : TaggedLimit exp a b v) : v = exp b - ex
   simp only [exp_add,exp_nat_mul,exp_zero,← Finset.sum_mul,← Finset.mul_sum]
   have m := geom_sum_mul (exp d) n
   rw [← exp_nat_mul,u,exp_sub] at m
-  field_simp
-  linear_combination -exp a * m
+  field_simp at m ⊢
+  linear_combination -m
 abbrev GeometricLeftSamplesOfExponential := @exercise_3_1_10 -- 136:18-24
 
 private theorem trig_grid (hb : 0 < b) (h : TaggedLimit f 0 b v)

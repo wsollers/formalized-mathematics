@@ -111,7 +111,8 @@ theorem p216_l36 : IsOpenMap (fun x : source c => (⟨c.φ x,(c.into x.2).1⟩ :
     have hp : (⟨p.val,p.2,w⟩ : (M ∩ c.W : Set (R n))) ∈ Subtype.val ⁻¹' W := h
     rw [e] at hp
     obtain ⟨x,hx,he⟩ := hp
-    exact ⟨x,hx,Subtype.ext (congrArg Subtype.val he)⟩
+    have eq := congrArg Subtype.val he
+    exact ⟨x,hx,Subtype.ext eq⟩
   rw [eq]
   exact (c.openW.inter hw).preimage continuous_subtype_val
 abbrev RelativelyOpenParametrization := @p216_l36
@@ -133,7 +134,7 @@ theorem p217_l38 {x : R (k+1)} (hx : x ∈ Upper k) :
   intro h
   exact mem_of_superset ((isOpen_lt continuous_const (continuous_apply (Fin.last k))).mem_nhds
     (show 0 < x (Fin.last k) from lt_of_le_of_ne hx (Ne.symm h)))
-    (fun y hy => le_of_lt hy)
+    (fun y hy => show 0 ≤ y (Fin.last k) from le_of_lt hy)
 abbrev UpperInterior := @p217_l38
 
 def p218_l10 := source c ∩ (c.φ ⁻¹' (M ∩ d.W))
@@ -155,7 +156,7 @@ theorem inverse_extension {x : R k} (hx : x ∈ source c) :
   have a := L.hasFDerivAt.comp x (h.differentiableAt (by simp)).hasFDerivAt
   rw [e] at a
   have nz : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-  refine ⟨s.localInverse a nz ∘ L, (s.to_localInverse a nz).comp _ L.contDiff.contDiffAt, ?_⟩
+  refine ⟨s.localInverse a nz ∘ L, (s.to_localInverse a nz).comp (c.φ x) (L.contDiff.contDiffAt (x := c.φ x)), ?_⟩
   have t : Tendsto c.back (𝓝[M ∩ c.W] (c.φ x)) (𝓝 x) := by
     simpa [ContinuousWithinAt,c.left hx] using c.backCont (c.φ x) (c.into hx)
   filter_upwards [t.eventually (s.hasStrictFDerivAt' a nz).eventually_left_inverse,
@@ -202,6 +203,7 @@ theorem transfer_interior {p : R n} (hc : p ∈ M ∩ c.W) (hd : p ∈ M ∩ d.W
     LinearMap.range_eq_top.mpr ((LinearMap.injective_iff_surjective
       (f := (fderiv ℝ T x).toLinearMap)).mp inj)
   rw [← eT, ← (s.hasStrictFDerivAt (by simp)).map_nhds_eq_of_surj surj]
+  rw [Filter.mem_map]
   exact mem_of_superset ho (fun z hz => d.onto hz.2)
 
 theorem boundary_in_chart {x : R k} (hx : x ∈ source c) :
@@ -225,7 +227,7 @@ def fullPatch (U : Set (R n)) (ho : IsOpen U) : Patch U n where
   left := fun _ _ => rfl
   right := fun _ _ => rfl
   smooth := fun _ _ => contDiffAt_id
-  rank := by intro x _; simp [fderiv_id]
+  rank := by intro x _; simp [fderiv_id, Function.injective_id]
   backCont := continuousOn_id
 
 theorem p217_l08_equal (n : ℕ) :

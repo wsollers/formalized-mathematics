@@ -43,9 +43,13 @@ private lemma no_relation {s : Finset ℕ} {c : ℕ → ℂ} {f : Bool → Space
   obtain ⟨hk,nk⟩ := Finset.mem_filter.mp (show k ∈ T from Finset.max'_mem _ _)
   let r (j : ℕ) (x : Space 2) := c j * x 0 ^ (k - (j+1)) / x 1
   let R (x) := ∑ j ∈ s.erase k, r j x
-  have dr : DifferentiableOn ℂ R (A.W true) :=
-    DifferentiableOn.fun_sum fun j _ => DifferentiableOn.div (by fun_prop) (by fun_prop)
-      (fun _ m => m.2)
+  have dr : DifferentiableOn ℂ R (A.W true) := by
+    unfold R r
+    simp only [div_eq_mul_inv]
+    apply DifferentiableOn.fun_sum
+    intro j _
+    apply DifferentiableOn.mul (by fun_prop)
+    exact DifferentiableOn.inv (by fun_prop) (fun _ m => m.2)
   have eq (x) (hx : x ∈ A.W false ∩ A.W true) :
       x 0 ^ k * (f false x - f true x) = c k * (x 0 * x 1)⁻¹ + R x := by
     have z : x 0 ≠ 0 := hx.1.2
@@ -66,10 +70,13 @@ private lemma no_relation {s : Finset ℕ} {c : ℕ → ℂ} {f : Bool → Space
   let g (j : Bool) (x : Space 2) :=
     (x 0 ^ k * f j x + if j then R x else 0) / c k
   have dg (j) : DifferentiableOn ℂ (g j) (A.W j) := by
-    apply DifferentiableOn.div_const
-    apply (DifferentiableOn.mul (by fun_prop) (d j)).add
+    unfold g
+    simp only [div_eq_mul_inv]
+    apply DifferentiableOn.mul_const
+    apply DifferentiableOn.add
+    · exact (show DifferentiableOn ℂ (fun x : Space 2 => x 0 ^ k) (A.W j) by fun_prop).mul (d j)
     cases j
-    · exact differentiableOn_const
+    · exact differentiableOn_const _
     exact dr
   have ee (x) (hx : x ∈ A.W false ∩ A.W true) :
       g false x - g true x = (x 0 * x 1)⁻¹ := by
@@ -107,14 +114,14 @@ theorem exercise_4_4_12 : ¬ Module.Finite ℂ (Dolbeault puncture_domain.1 0 1)
       have eq := b {r} (A.sub j hx)
       rw [db_single] at eq
       unfold g
-      rw [bar_sum _ _ (fun i _ => differentiableAt_const.mul (der i)),eq]
-      simp only [Submodule.coe_sum,SetLike.val_smul,Finset.sum_apply,Pi.smul_apply,smul_eq_mul]
+      rw [bar_sum s (fun i y => c i * f i j y) (fun i _ => (differentiableAt_const (c i)).mul (der i)),eq]
+      simp only [map_sum,map_smul,Submodule.subtype_apply,Submodule.coe_sum,SetLike.val_smul,Finset.sum_apply,Pi.smul_apply,smul_eq_mul]
       exact Finset.sum_congr rfl fun i _ => by rw [bar_smul (der i),(d i j).2 r hx]
     intro x hx
     rw [sub_sub_sub_cancel_right]
     unfold g
     rw [← Finset.sum_sub_distrib]
-    exact Finset.sum_congr rfl fun i _ => by rw [← mul_sub,t i hx]
+    exact Finset.sum_congr rfl fun i _ => by rw [← mul_sub]; exact congrArg (c i * ·) (t i hx)
   intro finite
   exact Module.Finite.not_linearIndependent_of_infinite v independent
 abbrev PunctureInfiniteFirstCohomology := exercise_4_4_12

@@ -21,7 +21,7 @@ private lemma regular_off_zero {k : ℕ} (hk : 0 < k) {a} (ha : a ∈ curve k) (
     (fun _ _ => id) (fun _ _ => sub_eq_zero.symm) (i := 0) ?_
   rw [(p015_l36 hf (mem_univ a) 0).1]
   have hd : HasDerivAt (slice f a 0) (2 * a 0) (a 0) := by
-    simpa [slice,f,update_of_ne] using ((hasDerivAt_id' (a 0)).pow 2).sub_const (a 1 ^ k)
+    unfold slice; simpa [f,update_of_ne,Pi.pow_def] using! ((hasDerivAt_id' (a 0)).pow 2).sub_const (a 1 ^ k)
   rw [hd.deriv]; exact mul_ne_zero (by norm_num) h
 
 private lemma branch_conflict {X : Set (Space 2)} {i : Fin 2} {V : Set (Space 2)} {W : Set ℂ}
@@ -82,8 +82,8 @@ theorem p043_l18 (x y : ℂ) :
       (x^2 = y^2 → HasDerivAt (fun t => (t^2-y^2)^2) 0 x ∧
         HasDerivAt (fun t => (x^2-t^2)^2) 0 y) := by
   refine ⟨by simp [sub_eq_zero],fun h => ⟨?_,?_⟩⟩
-  · simpa [h] using (((hasDerivAt_id' x).pow 2).sub_const (y^2)).pow 2
-  · simpa [h] using (((hasDerivAt_id' y).pow 2).const_sub (x^2)).pow 2
+  · convert! (((hasDerivAt_id' x).pow 2).sub_const (y^2)).pow 2 using 1 <;> norm_num [Pi.pow_apply,sub_eq_zero.mpr h,h]
+  · convert! (((hasDerivAt_id' y).pow 2).const_sub (x^2)).pow 2 using 1 <;> norm_num [Pi.pow_apply,sub_eq_zero.mpr h,h]
 abbrev DoubledCrossingGradient := p043_l18
 
 theorem p043_l28 (x y : ℂ) :
@@ -91,11 +91,11 @@ theorem p043_l28 (x y : ℂ) :
     HasDerivAt (fun t => (t-y)^2*(t+y)) ((x-y)*(3*x+y)) x ∧
     HasDerivAt (fun t => (x-t)^2*(x+t)) (-(x-y)*(x+3*y)) y := by
   refine ⟨by rw [show x^2 = y^2 ↔ x^2 - y^2 = 0 from sub_eq_zero.symm,
-    sq_sub_sq]; simp [mul_eq_zero],?_,?_⟩
-  · convert (((hasDerivAt_id' x).sub_const y).pow 2).mul
-      ((hasDerivAt_id' x).add_const y) using 1; ring
-  · convert (((hasDerivAt_id' y).const_sub x).pow 2).mul
-      ((hasDerivAt_id' y).const_add x) using 1; ring
+    sq_sub_sq]; simp [mul_eq_zero,or_comm],?_,?_⟩
+  · convert! (((hasDerivAt_id' x).sub_const y).pow 2).mul
+      ((hasDerivAt_id' x).add_const y) using 1 <;> norm_num [Pi.pow_def,Pi.mul_def] <;> ring
+  · convert! (((hasDerivAt_id' y).const_sub x).pow 2).mul
+      ((hasDerivAt_id' y).const_add x) using 1 <;> norm_num [Pi.pow_def,Pi.mul_def] <;> ring
 abbrev OneRepeatedBranch := p043_l28
 
 theorem example_1_6_4 :

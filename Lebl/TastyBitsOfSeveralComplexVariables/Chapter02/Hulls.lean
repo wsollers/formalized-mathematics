@@ -104,7 +104,7 @@ theorem exercise_2_5_6 (hu : p092_l09 U) (hv : p092_l09 V) {x : E} (hx : x ∈ U
   have u := s.trans inter_subset_left
   have v := s.trans inter_subset_right
   refine ⟨⟨(a.1.inter b.1).connectedComponentIn,isConnected_connectedComponentIn_iff.mpr hx⟩,
-    fun z => max (f z) (g z),(cf.mono u).max (cg.mono v),psh_max (sf.mono u) (sg.mono v),
+    fun z => max (f z) (g z),(cf.mono u).sup (cg.mono v),psh_max (sf.mono u) (sg.mono v),
     fun r => ?_⟩
   apply p090_l48.component _ (sep_subset _ _) hx
   have t := (ef r).mono (L := {z ∈ connectedComponentIn (U ∩ V) x | max (f z) (g z) < r})
@@ -120,7 +120,7 @@ theorem exercise_2_5_7 {W : Set F} (hu : p092_l09 U) (hw : p092_l09 W) :
   have u : MapsTo Prod.fst (U ×ˢ W) U := fun _ h => h.1
   have v : MapsTo Prod.snd (U ×ˢ W) W := fun _ h => h.2
   refine ⟨⟨a.1.prod b.1,a.2.prod b.2⟩,fun z => max (f z.1) (g z.2),
-    (cf.comp continuous_fst.continuousOn u).max (cg.comp continuous_snd.continuousOn v),
+    (cf.comp continuous_fst.continuousOn u).sup (cg.comp continuous_snd.continuousOn v),
     psh_max (sf.linear (ContinuousLinearMap.fst ℂ E F) u)
       (sg.linear (ContinuousLinearMap.snd ℂ E F) v),fun r => ?_⟩
   have eq : {z ∈ U ×ˢ W | max (f z.1) (g z.2) < r} =
@@ -131,13 +131,13 @@ theorem exercise_2_5_7 {W : Set F} (hu : p092_l09 U) (hw : p092_l09 W) :
 abbrev HartogsProduct := @exercise_2_5_7
 
 def p092_l42 (U : Set E) (c z : E) : ℝ≥0∞ :=
-  ⨆ r : ℝ≥0, ⨆ (_ : MapsTo (line z c) (ball 0 (r : ℝ)) U), (r : ℝ≥0∞)
+  ⨆ r : NNReal, ⨆ (_ : MapsTo (line z c) (ball 0 (r : ℝ)) U), (r : ENNReal)
 abbrev DirectionalRadius := @p092_l42
 
 theorem exercise_2_5_11_counterexample (U : Set E) :
     DifferentiableOn ℂ (fun _ : E => (0:ℂ)) U ∧
     ¬ p092_l09 {z ∈ U | (fun _ : E => (0:ℂ)) z ≠ 0} := by
-  refine ⟨differentiableOn_const,fun h => ?_⟩
+  refine ⟨differentiableOn_const _,fun h => ?_⟩
   obtain ⟨z,_,hn⟩ := h.1.2.nonempty
   exact hn rfl
 abbrev HartogsDeletionObstruction := @exercise_2_5_11_counterexample

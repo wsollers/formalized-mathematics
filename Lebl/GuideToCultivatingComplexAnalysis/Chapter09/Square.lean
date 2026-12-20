@@ -48,8 +48,7 @@ theorem p208_l29 (p : ℂ) (hp : squareDen p ≠ 0) :
     rw [tendsto_nhds_unique (T x hy) ((theorem_3_3_1 d).1 x hx).tendsto_sum_nat]
     exact mul_inv_cancel₀ (s hx)
   have D : Differentiable ℂ squareDen := by unfold squareDen; fun_prop
-  have w := ((D.differentiableOn.analyticOnNhd (diskOpen _ _)).mul B)
-    .eqOn_of_preconnected_of_eventuallyEq (analyticOnNhd_const (v := (1:ℂ)))
+  have w := ((D.differentiableOn.analyticOnNhd (diskOpen _ _)).mul B).eqOn_of_preconnected_of_eventuallyEq (analyticOnNhd_const (v := (1:ℂ)))
       (by rw [disk_eq]; exact isPreconnected_eball) (center p u) E
   simpa [hq] using w j
 abbrev NoSingleSquareExpansion := p208_l29
@@ -70,7 +69,7 @@ lemma geometricUniform {K : Set ℂ} (k : IsCompact K) {r b : ℂ → ℂ}
   exact u.congr_right fun z hz => ((hasSum_geometric_of_norm_lt_one (small z hz)).mul_left _).tsum_eq
 
 def shiftPoly (n : ℕ) : ℂ[X] :=
-  ∑ i ∈ Finset.range n, C (-1/11.1) * ((X + C 10) * C (1/11.1))^i
+  ∑ i ∈ Finset.range n, C (-1/11.1) * ((Polynomial.X + C 10) * C (1/11.1))^i
 
 lemma shiftLimit : TendstoUniformlyOn (fun n z => (shiftPoly n).eval z)
     (fun z => (z-1.1)⁻¹) atTop squareK := by
@@ -81,13 +80,13 @@ lemma shiftLimit : TendstoUniformlyOn (fun n z => (shiftPoly n).eval z)
     intro z hz
     rw [mem_closedBall_zero_iff]
     have e : ‖z‖^2 = z.re^2+z.im^2 := by rw [Complex.sq_norm,normSq_apply]; ring
-    have j := abs_le.mp hz.1
-    have l := abs_le.mp hz.2
+    have j := abs_le.mp (show |z.re| ≤ 1 from hz.1)
+    have l := abs_le.mp (show |z.im| ≤ 1 from hz.2)
     nlinarith
   let r := fun z : ℂ => (z+10)*(1/11.1)
   have s (z) (hz : z ∈ squareK) : ‖r z‖ < 1 := by
-    have j := abs_le.mp hz.1
-    have l := abs_le.mp hz.2
+    have j := abs_le.mp (show |z.re| ≤ 1 from hz.1)
+    have l := abs_le.mp (show |z.im| ≤ 1 from hz.2)
     have e : ‖z+10‖^2 = (z.re+10)^2+z.im^2 := by
       norm_num [Complex.sq_norm,normSq_apply]; ring
     have b : ‖z+10‖ < (111:ℝ)/10 := by nlinarith
@@ -99,7 +98,7 @@ lemma shiftLimit : TendstoUniformlyOn (fun n z => (shiftPoly n).eval z)
       mul_left_comm,mul_inv_cancel₀ (by norm_num : (-1/11.1:ℂ) ≠ 0),mul_one]
   simpa only [shiftPoly,eval_finsetSum,eval_mul,eval_C,eval_pow,eval_add,eval_X,e] using h
 
-def squarePoly (n : ℕ) : ℂ[X] := (shiftPoly n + (shiftPoly n).comp (-X)) * C (1/2.2)
+def squarePoly (n : ℕ) : ℂ[X] := (shiftPoly n + (shiftPoly n).comp (-Polynomial.X)) * C (1/2.2)
 
 theorem exercise_9_1_1 : TendstoUniformlyOn (fun n z => (squarePoly n).eval z)
     squareF atTop squareK := by

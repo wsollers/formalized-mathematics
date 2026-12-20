@@ -187,7 +187,7 @@ theorem p052_l45_corrected (hf : HasDerivAt f d c) (hg : HasDerivAt g e (f c))
   have hC : 0 < 2 * |d| + 1 := by positivity
   have ht : Tendsto (fun h => c + h) (𝓝[≠] (0 : ℝ)) (𝓝 c) := by
     refine Tendsto.mono_left ?_ nhdsWithin_le_nhds
-    simpa using (continuous_const.add continuous_id : Continuous (fun h : ℝ => c + h)).tendsto 0
+    simpa [Pi.add_def] using (continuous_const.add continuous_id : Continuous (fun h : ℝ => c + h)).tendsto 0
   have hi : Tendsto (fun h => f (c + h) - f c) (𝓝[≠] (0 : ℝ)) (𝓝 0) := by
     simpa only [Function.comp_def, sub_self] using
       (hf.continuousAt.tendsto.comp ht).sub (tendsto_const_nhds (x := f c))

@@ -57,7 +57,8 @@ theorem exercise_6_2_6_a (h : 0 ≤ c) :
   constructor
   · rintro ⟨f,⟨d,m⟩,e,v⟩
     have b := (lemma_3_5_1 d m e).1 _ half
-    simpa [v,norm_div,Real.norm_of_nonneg h] using b
+    rw [v] at b
+    simpa [Complex.norm_real,norm_div,Real.norm_of_nonneg h,abs_of_nonneg h] using b
   intro b
   refine ⟨fun z => 2*(c:ℂ)*z,⟨fun z _ => by fun_prop,fun z hz => ?_⟩,by simp,by ring⟩
   change ‖2*(c:ℂ)*z‖ < 1
@@ -99,7 +100,7 @@ theorem exercise_6_2_6_c_feasible (h : c ∈ Icc (0:ℝ) (1/2)) :
       have j : MapsTo (dslope f 0) disc disc := by
         apply strictRange discDomain a (fun x hx => (k x hx).2)
         rintro ⟨w,r,t⟩
-        simpa [← t _ zeroDisc,u] using r
+        rw [← t _ zeroDisc,u,norm_zero] at r; exact zero_ne_one r
       have r := (lemma_3_5_1 a j u).1 _ half
       have l := congrArg norm (v.symm.trans (k _ half).1)
       norm_num [norm_mul,norm_div,Real.norm_of_nonneg h.1] at l r
@@ -159,7 +160,7 @@ private lemma boundedSlopeWitness (u : PlaneDomain U) (hp : p ∈ U)
     ((p027_l15 u.1).mp d) hp (e.mono fun _ hx => sub_eq_zero.mp hx)⟩
   obtain ⟨k,g,t,dg,w,r⟩ := globalFactor u.1 D hp (sub_self _) n
   let G := fun z => (z-p)*g z
-  have dG : Holomorphic G U := fun z hz => (differentiableAt_id'.sub_const _).mul (dg z hz)
+  have dG : Holomorphic G U := fun z hz => (differentiableAt_fun_id.sub_const _).mul (dg z hz)
   obtain ⟨δ,y,s⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (u.1.mem_nhds hp)
   obtain ⟨A,a⟩ := (isCompact_closedBall ..).exists_bound_of_continuousOn
     ((proposition_2_1_3 dG).mono s)

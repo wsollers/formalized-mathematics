@@ -10,7 +10,7 @@ lemma binInside (q : ℝ) : inside (Ring.choose q) 1 := by
   intro x hx
   exact absoluteBridge.mpr (by
     apply summable_norm_iff.mp
-    simpa only [Real.norm_eq_abs] using
+    simpa only [Real.norm_eq_abs] using!
       Bruckner.ElementaryRealAnalysis.Chapter03.exercise_3_6_26_b q x hx)
 
 lemma constByDerivative {f : ℝ → ℝ} {I : Set ℝ} {a x : ℝ} (s : I.OrdConnected)
@@ -30,8 +30,8 @@ lemma binODE (q : ℝ) (hx : |x| < 1) :
     have l := (p089_l24 (x := Power (fun n => n*u n) (x-0)) 1).mp
       (show OrderedSum (Tail (Power (fun n => n*u n) (x-0)) 1) (x*value (dc u) 0 x) by
         rw [k]; simpa using scaleOrdered x d)
-    simpa [Power,p106_l65,prefixSum,u] using l
-  have j : (fun n => dc u n*(x-0)^n) + (fun n => (n:ℝ)*u n*(x-0)^n) =
+    simpa [Power,p106_l65,prefixSum,u] using! l
+  have j : (fun n => dc u n*(x-0)^n) + (fun (n : ℕ) => (n:ℝ)*u n*(x-0)^n) =
       fun n => q*(u n*(x-0)^n) := by
     ext n
     rw [Pi.add_apply,dc]
@@ -41,7 +41,9 @@ lemma binODE (q : ℝ) (hx : |x| < 1) :
     have := idxPos n
     field_simp; ring
   rw [add_mul,one_mul]
-  exact theorem_4_3_2 (addOrdered d w) (by rw [j]; exact scaleOrdered q t)
+  exact theorem_4_3_2 (addOrdered d w) (by
+    change OrderedSum ((fun n => dc u n*(x-0)^n) + (fun (n : ℕ) => (n:ℝ)*u n*(x-0)^n)) _
+    rw [j]; exact scaleOrdered q t)
 
 -- @288:35-47 BinomialIntegratingFactor
 theorem exercise_4_5_20 (q : ℝ) (hx : |x| < 1) :
@@ -52,7 +54,7 @@ theorem exercise_4_5_20 (q : ℝ) (hx : |x| < 1) :
     have h := (corollary_6_2_13 (binInside q) (x := t) (a := 0)
       (by simpa using abs_lt.mpr ht)).1
     have k := (((hasDerivAt_id' t).const_add (1:ℝ)).rpow_const (p := -q) (Or.inl p.ne')).mul h
-    convert k using 1
+    convert! k using 1
     rw [rpow_sub_one p.ne']
     have z := binODE q (abs_lt.mpr ht)
     field_simp
@@ -90,13 +92,14 @@ theorem example_4_5_12 (p q : ℝ) :
 lemma binAtOne (h : -1 < q) : OrderedSum (Ring.choose q) ((2:ℝ)^q) := by
   obtain ⟨s,t⟩ := Bruckner.ElementaryRealAnalysis.Chapter03.exercise_3_6_26_c q h
   have u : OrderedSum (Ring.choose q) s := by
-    simpa [Bruckner.ElementaryRealAnalysis.Chapter03.PowerSeriesTerms,
-      Bruckner.ElementaryRealAnalysis.Chapter03.p193_l22] using t
+    have e : Bruckner.ElementaryRealAnalysis.Chapter03.PowerSeriesTerms (Ring.choose q) 1 = Ring.choose q := by
+      funext n; simp [Bruckner.ElementaryRealAnalysis.Chapter03.PowerSeriesTerms,Bruckner.ElementaryRealAnalysis.Chapter03.p193_l22]
+    rw [← e]; exact t
   have l := Real.tendsto_tsum_powerSeries_nhdsWithin_lt (f := Ring.choose q) u
   have k : Tendsto (fun x : ℝ => (1+x)^q) (𝓝[<] 1) (𝓝 ((2:ℝ)^q)) := by
     have d : ContinuousAt (fun x : ℝ => (1+x)^q) 1 :=
       (continuousAt_const.add continuousAt_id).rpow_const (Or.inl (by norm_num))
-    simpa [one_add_one_eq_two] using d.continuousWithinAt (s := Iio 1)
+    simpa [one_add_one_eq_two] using d.tendsto.mono_left (nhdsWithin_le_nhds (s := Iio 1))
   have e : s = (2:ℝ)^q := by
     refine tendsto_nhds_unique (l.congr' ?_) k
     filter_upwards [Ioo_mem_nhdsLT (by norm_num : (-1:ℝ) < 1)] with x hx
@@ -115,7 +118,7 @@ theorem example_4_5_17 (h : 0 ≤ q) :
 theorem p285_l81_counterexample : OrderedSum (Power (Ring.choose (0:ℝ)) (-1)) 1 ∧
     ¬ OrderedSum (Power (Ring.choose (0:ℝ)) (-1)) 0 := by
   have h : OrderedSum (Power (Ring.choose (0:ℝ)) (-1)) 1 := by
-    simpa using (p276_l42 0 (-1)).2
+    simpa using! (p276_l42 0 (-1)).2
   exact ⟨h,fun k => one_ne_zero (theorem_4_3_2 h k)⟩
 -- @285:80-89 PositiveBinomialAtMinusOne
 abbrev p285_l81_corrected := Bruckner.ElementaryRealAnalysis.Chapter03.exercise_3_6_26_d
@@ -123,8 +126,9 @@ abbrev p285_l81_corrected := Bruckner.ElementaryRealAnalysis.Chapter03.exercise_
 theorem exercise_4_5_30 (h : q < 0) :
     (seriesConv (Ring.choose q) ↔ -1 < q) ∧ (-1 < q → OrderedSum (Ring.choose q) ((2:ℝ)^q)) := by
   refine ⟨?_,binAtOne⟩
-  simpa [Bruckner.ElementaryRealAnalysis.Chapter03.BinomialSeriesTerm,
-    Bruckner.ElementaryRealAnalysis.Chapter03.p183_l22] using
+  have e : Bruckner.ElementaryRealAnalysis.Chapter03.BinomialSeriesTerm q 1 = Ring.choose q := by
+    funext n; simp [Bruckner.ElementaryRealAnalysis.Chapter03.BinomialSeriesTerm,Bruckner.ElementaryRealAnalysis.Chapter03.p183_l22]
+  simpa [e] using!
       (Bruckner.ElementaryRealAnalysis.Chapter03.p184_l08 h).2.2
 
 -- @287:58-63 GaussianDifferentialEquation
@@ -132,16 +136,17 @@ theorem exercise_4_5_12 {u : ℕ → ℝ} {r : ℝ} (p : 0 < r) (h : inside u r)
     (d : ∀ t ∈ Ioo (-r) r, HasDerivAt (value u 0) (-2*t*value u 0 t) t)
     (e : value u 0 0 = 1) :
     EqOn (value u 0) (fun t => exp (-(t^2))) (Ioo (-r) r) ∧
-    ∀ n, u n = Bruckner.ElementaryRealAnalysis.Chapter10.evenSlots
+    ∀ n, u n = Bruckner.ElementaryRealAnalysis.Chapter10.RadiusExercises.evenSlots
       (fun k => (-1:ℝ)^k/k.factorial) n := by
   have k : (0:ℝ) ∈ Ioo (-r) r := ⟨neg_neg_of_pos p,p⟩
   have w : EqOn (value u 0) (fun t => exp (-(t^2))) (Ioo (-r) r) := by
     intro x hx
     have l := constByDerivative (f := fun t => exp (t^2)*value u 0 t)
       ordConnected_Ioo (fun t ht => by
-        convert (((hasDerivAt_id' t).pow 2).exp.mul (d t ht)) using 1
+        convert! (((hasDerivAt_id' t).pow 2).exp.mul (d t ht)) using 1
         norm_num; ring) k hx
     simp only [e,zero_pow (by decide : 2 ≠ 0),exp_zero,mul_one] at l
+    dsimp only
     rw [exp_neg,← one_div,eq_div_iff (exp_pos _).ne',mul_comm]
     exact l
   refine ⟨w,fun n => ?_⟩

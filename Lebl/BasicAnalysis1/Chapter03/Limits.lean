@@ -15,20 +15,20 @@ abbrev Limit (S : Set ℝ) (f : ℝ → ℝ) (c L : ℝ) := Tendsto f (punct S c
 
 theorem definition_3_1_1 : Cluster S c ↔
     ∀ ε : ℝ, 0 < ε → ((Ioo (c-ε) (c+ε) ∩ S) \ {c}).Nonempty := by
-  rw [Chapter02.p081_l105]
-  simp only [Set.Nonempty, mem_diff, mem_inter_iff, mem_singleton_iff]
+  rw [Cluster, Chapter02.p081_l105]
+  simp only [Set.Nonempty, Set.mem_sdiff, mem_inter_iff, mem_singleton_iff]
   exact forall_congr' fun _ => imp_congr_right fun _ => exists_congr fun _ => by tauto
 abbrev ClusterByIntervals := @definition_3_1_1
 
 theorem p113_l15 : Cluster S c ↔ ∀ ε : ℝ, 0 < ε → ∃ y ∈ S, y ≠ c ∧ |c-y| < ε := by
-  rw [accPt_principal_iff_nhdsWithin, ← mem_closure_iff_nhdsWithin_neBot,
+  rw [Cluster, accPt_principal_iff_nhdsWithin, ← mem_closure_iff_nhdsWithin_neBot,
     Metric.mem_closure_iff]
-  simp only [mem_diff, mem_singleton_iff, Real.dist_eq, and_assoc]
+  simp only [Set.mem_sdiff, mem_singleton_iff, Real.dist_eq, and_assoc]
 abbrev ClusterByDistance := @p113_l15
 
 theorem proposition_3_1_2 : Cluster S c ↔
     ∃ u : ℕ → ℝ, (∀ n, u n ∈ S \ {c}) ∧ Tendsto u atTop (𝓝 c) := by
-  rw [accPt_principal_iff_nhdsWithin, ← mem_closure_iff_nhdsWithin_neBot,
+  rw [Cluster, accPt_principal_iff_nhdsWithin, ← mem_closure_iff_nhdsWithin_neBot,
     mem_closure_iff_seq_limit]
 abbrev ClusterBySequences := @proposition_3_1_2
 
@@ -89,7 +89,7 @@ theorem p113_l22 : Cluster (Ico 0 1 ∪ {2}) c ↔ c ∈ Icc 0 1 := by
       intro ε e
       obtain ⟨y,⟨hy,hs⟩,hne⟩ := accPt_iff_nhds.mp hc _ (inter_mem
         (Ioo_mem_nhds (sub_lt_self c e) (lt_add_of_pos_right c e))
-        (((finite_singleton (2 : ℝ)).diff {c}).isClosed.isOpen_compl.mem_nhds (by simp)))
+        (((finite_singleton (2 : ℝ)).sdiff (t := {c})).isClosed.isOpen_compl.mem_nhds (by simp)))
       exact ⟨y,hs.resolve_right (fun h => hy.2 ⟨h,hne⟩),hne,hy.1⟩
     exact clusterClosed isClosed_Icc hu Ico_subset_Icc_self
   · exact fun h => clusterMono (fun _ hx => Or.inl ⟨hx.1.le,hx.2⟩) (p113_l20.mpr h)
@@ -98,7 +98,7 @@ abbrev AdjoiningIsolatedPoint := @p113_l22
 theorem p113_l23 (c : ℝ) : ¬ Cluster (range Chapter02.idx) c := by
   intro hc
   obtain ⟨N,hN⟩ := exists_nat_gt (c+1)
-  have t := (((finite_Iio N).image Chapter02.idx).diff {c}).isClosed.isOpen_compl
+  have t := (((finite_Iio N).image Chapter02.idx).sdiff (t := {c})).isClosed.isOpen_compl
   obtain ⟨y,⟨⟨u,v⟩,n,rfl⟩,hne⟩ := accPt_iff_nhds.mp hc _
     (inter_mem (Iio_mem_nhds (show c < c+1 by linarith)) (t.mem_nhds (by simp)))
   apply v
@@ -268,9 +268,8 @@ abbrev SideLimit := definition_3_1_16
 
 theorem p120_l13 (S : Set ℝ) (c : ℝ) : (S ∩ Iio c) ∪ (S ∩ Ioi c) = S \ {c} := by
   ext x
-  simp only [mem_union,mem_inter_iff,mem_Iio,mem_Ioi,mem_diff,mem_singleton_iff,
+  simp only [mem_union,mem_inter_iff,mem_Iio,mem_Ioi,Set.mem_sdiff,mem_singleton_iff,
     ne_iff_lt_or_gt, and_or_left]
-  tauto
 abbrev PunctureAsTwoSides := p120_l13
 
 theorem proposition_3_1_17 (l : Cluster (S ∩ Iio c) c) (r : Cluster (S ∩ Ioi c) c) :
@@ -278,7 +277,7 @@ theorem proposition_3_1_17 (l : Cluster (S ∩ Iio c) c) (r : Cluster (S ∩ Ioi
   refine ⟨clusterMono inter_subset_left l,?_⟩
   have h : ((S ∩ Iio c) \ {c}) ∪ ((S ∩ Ioi c) \ {c}) = S \ {c} := by
     ext x
-    simp only [mem_union,mem_diff,mem_inter_iff,mem_Iio,mem_Ioi,mem_singleton_iff,
+    simp only [mem_union,Set.mem_sdiff,mem_inter_iff,mem_Iio,mem_Ioi,mem_singleton_iff,
       ne_iff_lt_or_gt]
     tauto
   simp only [SideLimit,definition_3_1_16,sideSet,Limit,punct,l,r,true_and]

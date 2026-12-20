@@ -50,7 +50,7 @@ theorem p089_l05 (f : ℝ → ℝ) (a b : ℝ) :
     ContDiffOn ℝ ∞ f (Ioo a b) ↔ InfinitelyDifferentiable f a b := by
   constructor
   · intro h n k _ t ht
-    have hd := h.differentiableOn_iteratedDerivWithin (m := k) (by simp)
+    have hd := h.differentiableOn_iteratedDerivWithin (m := k) (WithTop.coe_lt_coe.mpr (WithTop.coe_lt_top k))
       isOpen_Ioo.uniqueDiffOn
     have he : EqOn (iteratedDerivWithin k f (Ioo a b)) (iteratedDeriv k f) (Ioo a b) :=
       iteratedDerivWithin_of_isOpen isOpen_Ioo
@@ -88,7 +88,8 @@ theorem definition_6_22 (f : ℝ → ℝ) (c : ℝ) :
   · rintro ⟨p, R, hp⟩
     refine ⟨p.coeff, R, hp.r_pos, fun t ht => ordered_of_hasSum ?_⟩
     have hm : t ∈ Metric.eball c R := by rwa [Metric.mem_eball, edist_eq_enorm_sub]
-    simpa only [atPoint, Terms, definition_6_1, apply_eq_pow_smul_coeff, smul_eq_mul,
+    unfold atPoint Terms definition_6_1
+    simpa only [apply_eq_pow_smul_coeff, smul_eq_mul,
       mul_comm] using hp.hasSum_sub hm
   · rintro ⟨u, R, hr, h⟩
     have hp := hr.trans_le h.radius_bound

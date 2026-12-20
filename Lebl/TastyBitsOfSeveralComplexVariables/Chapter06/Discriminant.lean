@@ -22,8 +22,8 @@ private lemma eval_diff (P : MvPolynomial (Fin k) ℂ) {v : Space n → Space k}
     DifferentiableOn ℂ (fun x => MvPolynomial.aeval (v x) P) U := by
   induction P using MvPolynomial.induction_on with
   | C a => simp only [MvPolynomial.aeval_C]; exact differentiableOn_const _
-  | add p q d e => simpa using d.add e
-  | mul_X p i d => simpa using d.mul (h i)
+  | add p q d e => simpa using! d.add e
+  | mul_X p i d => simpa using! d.mul (h i)
 
 private lemma enumerate_roots {P : Polynomial ℂ} (c : P.roots.card = k) :
     ∃ a : Fin k → ℂ, Finset.univ.val.map a = P.roots := by
@@ -66,6 +66,7 @@ private lemma weighted_family {P : Space n → Polynomial ℂ}
     simp
   have z := congrArg (MvPolynomial.aeval b) r
   rw [MvPolynomial.comp_aeval_apply,← e] at z
+  dsimp only
   rw [z]
   simp only [weighted,map_sum,map_prod,map_sub,MvPolynomial.aeval_X,p179_l25,comp_apply]
 
@@ -194,7 +195,9 @@ theorem p180_l03 (o : Chapter00.Domain U) (d : Chapter00.Domain D)
   have cont := (g.continuousOn.mono (show A ⊆ U from inter_subset_left)).div dd dx
   let c := (G / Δ) p
   have cp : c ≠ 0 := div_ne_zero nz (dx _ ⟨u,nz⟩)
-  refine (g.div_const c).congr ?_
+  have gd : DifferentiableOn ℂ (fun x => G x / c) U := by
+    simp only [div_eq_mul_inv]; exact g.mul (differentiableOn_const _)
+  refine gd.congr ?_
   intro x i
   change Δ x = G x / c
   by_cases t : G x = 0

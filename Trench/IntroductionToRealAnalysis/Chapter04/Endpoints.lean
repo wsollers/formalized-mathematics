@@ -69,8 +69,8 @@ theorem theorem_4_5_12_a (p : 0 < R) (h : OrderedSum (Power u R) s) :
     Tendsto (value u a) (𝓝[<] (a+R)) (𝓝 s) := by
   refine abelScale p.ne' (tendsto_nhdsWithin_iff.mpr ⟨?_,?_⟩) h
   · simpa [p.ne'] using
-      (show Continuous (fun x : ℝ => (x-a)/R) by fun_prop).continuousWithinAt
-        (x := a+R) (s := Iio (a+R))
+      ((show Continuous (fun x : ℝ => (x-a)/R) by fun_prop).continuousWithinAt
+        (x := a+R) (s := Iio (a+R))).tendsto
   · filter_upwards [self_mem_nhdsWithin] with x hx
     exact (div_lt_iff₀ p).mpr (by linarith [show x < a+R from hx])
 -- @283:34-42 AbelLeftEndpoint
@@ -90,7 +90,7 @@ theorem p284_l03 (h : OrderedSum u s) (e : |x| < 1) :
     OrderedSum (fun n => prefixSum u (n+1)*x^n) (g/(1-x)) ∧
     OrderedSum (fun n => (prefixSum u (n+1)-s)*x^n) ((g-s)/(1-x)) := by
   intro g
-  have t : seriesConv (Power u 1) := by simpa [Power,p106_l65] using (show seriesConv u from ⟨s,h⟩)
+  have t : seriesConv (Power u 1) := by rw [show Power u 1 = u by funext n; simp [Power,p106_l65]]; exact (show seriesConv u from ⟨s,h⟩)
   have a := example_4_5_11 (innerOfConv t) (by simpa using e) e
   refine ⟨a,?_⟩
   convert addOrdered a (scaleOrdered (-s) (p109_l17.2 _ e)) using 1
@@ -102,12 +102,15 @@ theorem example_4_5_16 : ¬seriesConv (fun n => (-1:ℝ)^n) ∧
   refine ⟨noDecay (Eventually.of_forall fun i => by simp [abs_pow]),?_⟩
   have h : ContinuousAt (fun x : ℝ => 1/(1+x)) 1 :=
     continuousAt_const.div (continuousAt_const.add continuousAt_id) (by norm_num)
-  simpa [one_add_one_eq_two] using h.continuousWithinAt (s := Iio 1)
+  simpa [one_add_one_eq_two] using (h.continuousWithinAt (s := Iio 1)).tendsto
 -- @285:14-26 LogOnePlusSeries
 theorem p285_l14 (p : |x| < 1) :
     OrderedSum (fun n => (-1:ℝ)^n*x^(n+1)/idx n) (log (1+x)) := by
   have k := (p591_l14 (x := -x) (abs_lt.mp (by rwa [abs_neg]))).2
-  simpa [idx,neg_pow,pow_succ (-1:ℝ),mul_assoc,sub_neg_eq_add] using scaleOrdered (-1) k
+  have l := scaleOrdered (-1) k
+  simp only [sub_neg_eq_add,neg_one_mul,neg_neg] at l
+  convert! l using 1
+  funext n; rw [neg_pow x,pow_succ (-1:ℝ)]; unfold idx; ring
 -- @285:20-26 LogTwoAlternatingValue
 abbrev p285_l20_corrected := Bruckner.ElementaryRealAnalysis.Chapter09.p560_l43
 -- @285:20-26 ReversedLogarithmicSignAtOne
@@ -126,7 +129,8 @@ abbrev exercise_4_5_2_e := Bruckner.ElementaryRealAnalysis.Chapter10.example_10_
 -- @286:31-33 ZeroRationalMultiplier
 theorem exercise_4_5_4_counterexample :
     Radius (Power (fun _ => 1)) 1 ∧ entire (Power (fun _ => 1*0)) := by
-  refine ⟨by simpa [Power,p106_l65] using p109_l17.1,fun x => absoluteBridge.mpr ?_⟩
+  unfold Power p106_l65
+  refine ⟨by simpa using p109_l17.1,fun x => absoluteBridge.mpr ?_⟩
   simp [Power,p106_l65]
 -- @286:48-61 SubstitutionOfPositivePower
 theorem exercise_4_5_6 {k : ℕ} (hk : 0 < k) (h : Radius (Power u) R)
@@ -139,7 +143,7 @@ theorem exercise_4_5_6 {k : ℕ} (hk : 0 < k) (h : Radius (Power u) R)
 theorem p286_l48 {k : ℕ} (hk : 0 < k) (h : entire (Power u)) :
     entire (fun x n => u n*x^(k*n)) := by
   intro x
-  simpa only [Power,p106_l65,pow_mul] using h (x^k)
+  simpa only [Power,p106_l65,pow_mul] using! h (x^k)
 -- @286:68-70 LogCoefficientRadius
 theorem exercise_4_5_8_a : Radius (Power (fun n => log n)) 1 := by
   have e (x) : seriesConv (Power (fun n => log n) x) ↔ |x| < 1 := by
@@ -240,7 +244,7 @@ theorem exercise_4_5_32 {b c : ℝ} (h : OrderedSum u a) (k : OrderedSum v b)
   filter_upwards [Ioo_mem_nhdsLT zero_lt_one] with x hx
   have p : x ∈ Icc (0:ℝ) 1 := ⟨hx.1.le,hx.2.le⟩
   have s : seriesConv (Power u 1) := by
-    simpa [Power,p106_l65] using (show seriesConv u from ⟨a,h⟩)
+    rw [show Power u 1 = u by funext n; simp [Power,p106_l65]]; exact (show seriesConv u from ⟨a,h⟩)
   have ax : absolute (Power u x) := innerOfConv s x (by simpa [abs_of_pos hx.1] using hx.2)
   have prod := theorem_2_6_5 (x := Power u x) (y := Power v x)
     (u₁.tendsto_at p) (v₁.tendsto_at p) (.inl ax)

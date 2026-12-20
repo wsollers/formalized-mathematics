@@ -27,8 +27,8 @@ theorem example_11_6_3 : CommonBound (fun n => powers n) ∧
   let g := fun x : Segment => if x.val = 1 then (1 : ℝ) else 0
   have t (x : Segment) : Tendsto (fun n => powers n x) atTop (𝓝 (g x)) := by
     by_cases h : x.val = 1
-    · simp [powers,g,h]
-    simpa [powers,g,h] using tendsto_pow_atTop_nhds_zero_of_lt_one x.property.1 (lt_of_le_of_ne x.property.2 h)
+    · simp only [powers,g,h,ite_true,one_pow,ContinuousMap.coe_mk] <;> simp
+    simpa only [powers,g,if_neg h,ContinuousMap.coe_mk] using tendsto_pow_atTop_nhds_zero_of_lt_one x.property.1 (lt_of_le_of_ne x.property.2 h)
   have k : ¬ Continuous g := by
     let y (n : ℕ) : Segment := ⟨1-1/(n+1:ℝ),by
       constructor
@@ -42,8 +42,7 @@ theorem example_11_6_3 : CommonBound (fun n => powers n) ∧
     have v := tendsto_nhds_unique ((c.tendsto _).comp l)
       (show Tendsto (g ∘ y) atTop (𝓝 0) by simp [Function.comp_def,e])
     simp [g] at v
-  refine ⟨⟨1,fun n x => by simpa [powers,abs_of_nonneg x.property.1] using
-    pow_le_one₀ x.property.1 x.property.2 (n := n)⟩,t,?_,k⟩
+  refine ⟨⟨1,fun n x => by simpa [powers,abs_of_nonneg x.property.1] using pow_le_one₀ x.property.1 x.property.2 (n := n)⟩,t,?_,k⟩
   rintro s hs ⟨h,u⟩
   have e : h = g := funext fun x => tendsto_nhds_unique (u.tendsto_at x) ((t x).comp hs.tendsto_atTop)
   exact k (e ▸ u.continuous (Eventually.of_forall fun n => (powers (s n)).continuous).frequently)
@@ -92,15 +91,15 @@ theorem example_11_6_4 : (∀ x ∈ Icc (0:ℝ) 1, Tendsto (fun n => crest n x) 
   have k : (1:ℝ) ≤ n := by exact_mod_cast hn
   constructor
   · refine ⟨1/(n:ℝ)^2,⟨by positivity,div_le_self zero_le_one (by nlinarith)⟩,?_⟩
-    unfold crest; rw [abs_of_nonneg (by positivity)]; field_simp; ring
+    unfold crest; dsimp only; rw [abs_of_nonneg (by positivity)]; field_simp; ring
   rintro _ ⟨x,⟨h,_⟩,rfl⟩
-  unfold crest; rw [abs_of_nonneg (by positivity)]; field_simp
+  unfold crest; dsimp only; rw [abs_of_nonneg (by positivity)]; field_simp
   nlinarith [mul_nonneg (by positivity : 0 ≤ (n:ℝ)) (sq_nonneg ((n:ℝ)^2*x-1))]
 abbrev GrowingCrests := example_11_6_4 -- 172:39-55 Pointwise decay with a moving maximum of height n/2.
 
 abbrev SymSegment := Icc (-1:ℝ) 1
 def pinch (n : ℕ) : C(SymSegment,ℝ) :=
-  ⟨fun x => n*x.val/(1+(n*x.val)^2),by fun_prop (disch := positivity)⟩
+  ⟨fun x => n*x.val/(1+(n*x.val)^2),by fun_prop (disch := first | intro x; positivity | positivity)⟩
 theorem exercise_11_6_1 : CommonBound (fun n => pinch n) ∧
     (∀ x, Tendsto (fun n => pinch n x) atTop (𝓝 0)) ∧
     ¬ UniformEquicontinuous (fun i => pinch i) ∧
@@ -111,8 +110,11 @@ theorem exercise_11_6_1 : CommonBound (fun n => pinch n) ∧
   have b : ∀ᶠ n in atTop, (1:ℝ)/2 ≤ dist (pinch n (p n)) (pinch n a) + 1/4 := by
     filter_upwards [eventually_ge_atTop 1] with n hn
     have h : 1 ≤ (n : ℝ) := by exact_mod_cast hn
-    simp [Real.dist_eq,pinch,p,a,abs_of_nonneg (by positivity : 0 ≤ (n:ℝ)*(1/(n+1:ℝ)))]
-    field_simp; nlinarith
+    rw [Real.dist_eq,abs_of_nonneg]
+    · simp [pinch,p,a]
+      field_simp; nlinarith
+    simp [pinch,p,a]
+    positivity
   have k (s : ℕ → ℕ) (hs : StrictMono s) : ¬ UniformEquicontinuous (fun n => pinch (s n)) := by
     intro e
     obtain ⟨δ,h,u⟩ := Metric.uniformEquicontinuous_iff.mp e (1/4) (by norm_num)
@@ -140,10 +142,10 @@ theorem exercise_11_6_2 : CommonBound drift ∧ UniformEquicontinuous drift ∧
     ¬ IsCompact (univ : Set ℝ) := by
   have t (x : ℝ) : Tendsto (fun n => drift n x) atTop (𝓝 0) := by
     have h := tendsto_atTop_add_const_right atTop (-x) (tendsto_natCast_atTop_atTop (R := ℝ))
-    simpa [drift,one_div,sub_eq_add_neg,show ∀ y : ℝ, (x + -y)^2 = (y + -x)^2 by intro; ring]
-      using (tendsto_atTop_add_const_right atTop 1 (h.atTop_mul_atTop₀ h)).inv_tendsto_atTop
+    simpa [drift,one_div,sub_eq_add_neg,← sq,show ∀ y : ℝ, (x + -y)^2 = (y + -x)^2 by intro; ring]
+      using! (tendsto_atTop_add_const_right atTop 1 (h.atTop_mul_atTop₀ h)).inv_tendsto_atTop
   refine ⟨⟨1,fun n x => by
-    simp [drift,abs_of_pos (by positivity : 0 < (x-n)^2+1)]
+    rw [drift,Real.norm_eq_abs,abs_of_pos (by positivity : 0 < 1/((x-n)^2+1))]
     exact div_le_self zero_le_one (by nlinarith [sq_nonneg (x-n)])⟩,?_,t,?_,
       fun c => not_compactSpace_iff.mpr (inferInstance : NoncompactSpace ℝ)
         (isCompact_univ_iff.mp c)⟩
@@ -183,7 +185,7 @@ theorem exercise_11_6_8 (F : ℕ → ℝ → ℝ) (e : UniformEquicontinuous F) 
   choose r hr using a
   refine ⟨g ∘ r,s,hs,Metric.tendstoUniformly_iff.mpr fun ε he => ?_⟩
   filter_upwards [Metric.tendstoUniformly_iff.mp u ε he] with n hn x
-  rw [Function.comp_apply,hr x]; exact hn (r x)
+  simp only [Function.comp_apply]; rw [hr x]; exact hn (r x)
 abbrev OnePeriodExtraction := exercise_11_6_8 -- 177:51-53 Extract on a fundamental interval and use the same period representative for every term.
 
 end Lebl.BasicAnalysis2.Chapter11

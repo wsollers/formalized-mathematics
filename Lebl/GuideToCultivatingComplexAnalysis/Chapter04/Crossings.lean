@@ -4,7 +4,7 @@ import Mathlib.Analysis.Calculus.Deriv.Slope
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter04
 open Complex Set Metric Filter Chapter03
-open Real (π)
+open scoped Real
 open scoped Topology
 
 variable {a b : ℝ} {γ : ℝ → ℂ}
@@ -43,8 +43,8 @@ theorem exercise_4_1_4 (h : cutLoop γ a b) : Line γ a b (poleAt 0) ∈ ({-τ,0
   have l := Pieces.lt d
   have M : MapsTo (fun t => (F t).im) (Ioo a b) (Icc (-π) π) := by
     intro t ht
-    rw [k ht]; exact ⟨(neg_pi_lt_log_im _).le,log_im_le_pi _⟩
-  have cl := M.closure_of_continuousOn (by rw [closure_Ioo l.ne]; exact c.im)
+    dsimp only; rw [k ht]; exact ⟨(neg_pi_lt_log_im _).le,log_im_le_pi _⟩
+  have cl := M.closure_of_continuousOn (by rw [closure_Ioo l.ne]; exact continuous_im.comp_continuousOn c)
   rw [closure_Ioo l.ne,isClosed_Icc.closure_eq] at cl
   have E : EqOn (exp ∘ F) γ (Ioo a b) := fun t ht => by
     simp [k ht,exp_log (slitPlane_ne_zero (m ht))]
@@ -71,6 +71,7 @@ lemma expSlit {x : ℝ} (l : -π < x) (u : x < π) : exp (x*I) ∈ Slit := by
   have e := log_exp (x := x*I) (by simpa using l) (by simpa using u.le)
   have m := congrArg Complex.im e
   simp at m
+  rw [log_im] at m
   exact mem_slitPlane_iff_arg.mpr ⟨by simpa using (show arg (exp (x*I)) ≠ π by
     linarith),exp_ne_zero _⟩
 
@@ -115,7 +116,7 @@ theorem exercise_4_1_4_examples (w : ℂ) (hw : w ∈ ({-τ,0,τ} : Set ℂ)) :
             · simp [g,F,x]
             · simp [g,F,x,h'.not_ge,sub_eq_add_neg]
     have u : x 0 = -π := by simp [x,Real.pi_pos.le]
-    have v : x (2*π) = -π := by rw [x,if_neg (by linarith [Real.pi_pos])]; ring
+    have v : x (2*π) = -π := by unfold x; rw [if_neg (by linarith [Real.pi_pos])]; ring
     refine ⟨g,⟨h,by simp only [g,F,u,E],by simp only [g,F,v,E],?_⟩,?_⟩
     · intro t ht
       apply expSlit <;> unfold x <;> split <;> linarith [ht.1,ht.2,Real.pi_pos]
@@ -155,7 +156,7 @@ lemma downwardArc (h : RegularPath γ a b) (n : 0 ∉ γ '' Icc a b)
     apply (tendsto_log_nhdsWithin_im_neg_of_re_neg_of_im_zero x.1 x.2.1).comp
     refine tendsto_nhdsWithin_iff.mpr ⟨((p052_l28 h) a (left_mem_Icc.mpr l.le)).tendsto.mono_left A,?_⟩
     have D : 𝓝[>] a ≤ 𝓝[S \ {a}] a := nhdsWithin_le_of_mem
-      ((Ioo_mem_nhdsGT l).mono fun _ h => ⟨inside (Ioo_subset_Icc_self h),h.1.ne'⟩)
+      ((eventually_mem_set.mpr (Ioo_mem_nhdsGT l)).mono fun _ h => ⟨inside (Ioo_subset_Icc_self h),h.1.ne'⟩)
     filter_upwards [D (dropSign x),self_mem_nhdsWithin] with t ht (u : a < t)
     simpa using (div_lt_iff₀ (sub_pos.mpr u)).mp ht
   have j : F b = (Real.log ‖γ b‖ : ℂ) + π*I := by
@@ -164,7 +165,7 @@ lemma downwardArc (h : RegularPath γ a b) (n : 0 ∉ γ '' Icc a b)
     apply (tendsto_log_nhdsWithin_im_nonneg_of_re_neg_of_im_zero y.1 y.2.1).comp
     refine tendsto_nhdsWithin_iff.mpr ⟨((p052_l28 h) b (right_mem_Icc.mpr l.le)).tendsto.mono_left B,?_⟩
     have D : 𝓝[<] b ≤ 𝓝[S \ {b}] b := nhdsWithin_le_of_mem
-      ((Ioo_mem_nhdsLT l).mono fun _ h => ⟨inside (Ioo_subset_Icc_self h),h.2.ne⟩)
+      ((eventually_mem_set.mpr (Ioo_mem_nhdsLT l)).mono fun _ h => ⟨inside (Ioo_subset_Icc_self h),h.2.ne⟩)
     filter_upwards [D (dropSign y),self_mem_nhdsWithin] with t ht (u : t < b)
     simpa using ((div_lt_iff_of_neg (sub_neg.mpr u)).mp ht).le
   rw [r,i,j]; unfold τ; ring
@@ -181,7 +182,7 @@ theorem exercise_4_1_9 (h : ClosedPath γ a b) (n : 0 ∉ γ '' Icc a b)
     | succ j _ ih => exact (ih (Nat.le_of_succ_le hj)).trans (l j hj).le
   have M (i) (hi : i ≤ k) : t i ∈ Icc a b := by
     rw [← s,← u]
-    exact ⟨mono (Nat.zero_le _) hi (Nat.zero_le _),mono hi le_rfl hi⟩
+    exact ⟨mono (Nat.zero_le _) hi (Nat.zero_le _),mono hi (mem_Iic.mpr le_rfl) hi⟩
   have v (i) (hi : i ≤ k) :
       Line γ a (t i) (poleAt 0) = (Real.log ‖γ (t i)‖ : ℂ) - Real.log ‖γ a‖ + i*τ := by
     induction i with

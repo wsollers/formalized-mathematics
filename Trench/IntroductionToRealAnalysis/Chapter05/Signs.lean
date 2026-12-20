@@ -61,14 +61,14 @@ theorem example_5_4_10 :
     have h := sq_pos_of_pos (norm_pos_iff.mpr hz)
     rw [sq3] at h
     unfold p; nlinarith [sq_nonneg (z 0+z 1+z 2)]
-  refine ⟨a,fun _ h => neg_lt_zero.mpr (a _ h),fun z => ?_,by norm_num [q],?_⟩
+  refine ⟨a,fun _ h => neg_lt_zero.mpr (a _ h),fun z => ?_,by norm_num [q,Matrix.cons_val_two],?_⟩
   · unfold q; constructor <;> nlinarith [sq_nonneg (z 0+z 1)]
   · rintro (h|h)
-    · have := h !₂[0,1,0]; norm_num [r] at this
-    · have := h !₂[1,0,0]; norm_num [r] at this
+    · have := h !₂[0,1,0]; norm_num [r,Matrix.cons_val_two] at this
+    · have := h !₂[1,0,0]; norm_num [r,Matrix.cons_val_two] at this
 
 theorem p363_l29_counterexample :
-    (fun z : E 3 => z 0^2-z 1^2+z 2^2) !₂[0,1,0] = -1 := by norm_num
+    (fun z : E 3 => z 0^2-z 1^2+z 2^2) !₂[0,1,0] = -1 := by norm_num [Matrix.cons_val_two]
 
 abbrev p363_l35 := @IsLocalExtr.fderiv_eq_zero
 
@@ -84,7 +84,7 @@ theorem exercise_5_4_19 [NeZero n] {p : E n → ℝ} (hk : 0 < k) (c : Continuou
   have r : ‖z‖⁻¹ • z ∈ sphere (0:E n) 1 := by
     simp [mem_sphere,norm_smul,abs_of_pos q,q.ne']
   have b := mul_le_mul_of_nonneg_left (m r) (pow_nonneg q.le k)
-  rw [← s,smul_inv_smul₀ q.ne',mul_comm] at b
+  rw [← s (‖z‖⁻¹ • z),smul_inv_smul₀ q.ne',mul_comm] at b
   exact b
 
 def leading (f : E n → ℝ) (k : ℕ) (x : E n) (v : E n) :=
@@ -112,9 +112,9 @@ theorem p364_l35 {p : E n → ℝ} (hk : 0 < k) (e : Peano f p k x)
     simp [a,z]
   have b : Tendsto (fun t : ℝ => x+t • u) (𝓝[≠] 0) (𝓝[≠] x) := by
     refine tendsto_nhdsWithin_iff.mpr ⟨?_,?_⟩
-    · simpa [path] using ((pathDeriv x u 0).continuousAt.tendsto.mono_left
+    · simpa [path] using! ((pathDeriv x u 0).continuousAt.tendsto.mono_left
         (nhdsWithin_le_nhds (s := {(0:ℝ)}ᶜ)))
-    · exact self_mem_nhdsWithin.mono fun t ht h =>
+    · exact (eventually_mem_set.mpr self_mem_nhdsWithin).mono fun t ht h =>
         smul_ne_zero (show t ≠ 0 from ht) a (add_eq_left.mp h)
   unfold Peano at e
   have l := ((e.comp b).norm.mul_const (‖u‖^k))
@@ -201,7 +201,7 @@ theorem theorem_5_4_10 [NeZero n] (a : 1 ≤ k) (h : ∀ᶠ z in 𝓝 x, through
   have rayRight (z : E n) :
       Tendsto (fun t : ℝ => (f (x+t • z)-f x)/t^(k+1)) (𝓝[>] 0) (𝓝 (q z)) :=
     (p364_l35 (Nat.succ_pos k) b s z).mono_left
-      (nhdsWithin_mono _ (fun _ ht => (show 0 < _ from ht).ne'))
+      (nhdsWithin_mono _ (fun _ ht => (mem_Ioi.mp ht).ne'))
   have fp : 0 < ((k+1).factorial:ℝ) := by positivity
   have j := p363_l05 (Nat.succ_pos k) (scales (k+1) f x) w
   refine ⟨fun l => ?_,fun u => minOfForm (Nat.succ_pos k) b s d
@@ -213,7 +213,7 @@ theorem theorem_5_4_10 [NeZero n] (a : 1 ≤ k) (h : ∀ᶠ z in 𝓝 x, through
         suffices e : 0 ≤ q z by simpa using (le_div_iff₀ fp).mp e
         apply ge_of_tendsto (rayRight z)
         have u : Tendsto (path x z) (𝓝[>] 0) (𝓝 x) := by
-          simpa [path] using ((pathDeriv x z 0).continuousAt.tendsto.mono_left
+          simpa [path] using! ((pathDeriv x z 0).continuousAt.tendsto.mono_left
             (nhdsWithin_le_nhds (s := Ioi 0)))
         filter_upwards [self_mem_nhdsWithin,u.eventually l] with t ht lt
         exact div_nonneg (sub_nonneg.mpr lt) (pow_nonneg (show 0 < t from ht).le _)
@@ -222,7 +222,7 @@ theorem theorem_5_4_10 [NeZero n] (a : 1 ≤ k) (h : ∀ᶠ z in 𝓝 x, through
         suffices e : q z ≤ 0 by simpa using (div_le_iff₀ fp).mp e
         apply le_of_tendsto (rayRight z)
         have u : Tendsto (path x z) (𝓝[>] 0) (𝓝 x) := by
-          simpa [path] using ((pathDeriv x z 0).continuousAt.tendsto.mono_left
+          simpa [path] using! ((pathDeriv x z 0).continuousAt.tendsto.mono_left
             (nhdsWithin_le_nhds (s := Ioi 0)))
         filter_upwards [self_mem_nhdsWithin,u.eventually l] with t ht lt
         exact div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr lt) (pow_nonneg (show 0 < t from ht).le _)

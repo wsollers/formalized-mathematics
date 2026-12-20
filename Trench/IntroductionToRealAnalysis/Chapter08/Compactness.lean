@@ -132,9 +132,11 @@ abbrev FailedNetGivesWeakSeparation := @p550_l07_corrected
 
 theorem p550_l07_counterexample :
     letI := asMetric (example_8_1_2 (X := ℕ))
+    letI : Dist ℕ := ⟨disc⟩
     (¬ ∃ t : Set ℕ, t.Finite ∧ univ ⊆ ⋃ y ∈ t, ball y 1) ∧
     ∀ x y : ℕ, ¬ 1 < dist x y := by
   letI := asMetric (example_8_1_2 (X := ℕ))
+  letI : Dist ℕ := ⟨disc⟩
   have h : ∀ x y : ℕ, dist x y = disc x y := fun _ _ => rfl
   refine ⟨?_,fun x y => ?_⟩
   · rintro ⟨t,f,k⟩
@@ -190,7 +192,7 @@ theorem exercise_8_2_4_b : IsBounded (range spike) ∧ ¬ TotallyBounded (range 
     intro j
     by_cases e : j = i
     · simp [spike,e]
-    simp [spike,lp.coeFn_single,Pi.single_apply,e,e.symm]
+    simp [spike,lp.coeFn_single,Pi.single_apply,e,Ne.symm e]
   intro h
   have c := theorem_8_2_9 isClosed_closure h.closure
   obtain ⟨_,_,φ,p,q⟩ := c.tendsto_subseq (fun i => subset_closure (mem_range_self (f := spike) i))

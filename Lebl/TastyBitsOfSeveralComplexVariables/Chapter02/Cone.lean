@@ -34,8 +34,9 @@ theorem exercise_2_5_13_a : p092_l09 {x : ℂ × ℂ | ‖x.2‖ < ‖x.1‖} :=
   have pos (x) (hx : x ∈ cone) : 0 < ‖x.1‖ := (norm_nonneg _).trans_lt hx
   have ne (x) (hx : x ∈ cone) := norm_pos_iff.mp (pos x hx)
   have small (x) (hx : x ∈ cone) : ‖q x‖ < 1 := by
-    rw [q,norm_div,div_lt_one (pos x hx)]; exact hx
-  have dq : DifferentiableOn ℂ q cone := DifferentiableOn.div (by fun_prop) (by fun_prop) ne
+    unfold q; rw [norm_div,div_lt_one (pos x hx)]; exact hx
+  have dq : DifferentiableOn ℂ q cone := by
+    unfold q; simp only [div_eq_mul_inv]; exact differentiableOn_snd.mul (differentiableOn_fst.inv ne)
   let u (x : ℂ × ℂ) := (1 - ‖q x‖)⁻¹
   have cu : ContinuousOn u cone := (continuousOn_const.sub dq.continuousOn.norm).inv₀
     (fun x hx => (sub_pos.mpr (small x hx)).ne')
@@ -49,9 +50,8 @@ theorem exercise_2_5_13_a : p092_l09 {x : ℂ × ℂ | ‖x.2‖ < ‖x.1‖} :=
       rw [norm_one,norm_mul,ha,one_mul] at t
       exact (small x hx).ne t.symm
     refine ⟨fun x => (1 - a * q x)⁻¹,
-      (differentiableOn_const.sub (differentiableOn_const.mul dq)).inv b,?_,?_⟩
-    · rw [← he,← Complex.ofReal_one,← Complex.ofReal_sub,← Complex.ofReal_inv,Complex.ofReal_re]
-      rfl
+      ((differentiableOn_const _).sub ((differentiableOn_const _).mul dq)).inv b,?_,?_⟩
+    · dsimp only; rw [← he,← Complex.ofReal_one,← Complex.ofReal_sub,← Complex.ofReal_inv,Complex.ofReal_re]
     · intro x hx
       apply (Complex.re_le_norm _).trans
       rw [norm_inv]
@@ -62,8 +62,8 @@ theorem exercise_2_5_13_a : p092_l09 {x : ℂ × ℂ | ‖x.2‖ < ‖x.1‖} :=
     simpa using exercise_2_4_23_b cone_domain.1 h (η := 1) one_pos
   have df : DifferentiableOn ℂ Prod.fst cone := by fun_prop
   let v (x : ℂ × ℂ) := max ‖x.1‖ (max ‖x.1⁻¹‖ (u x))
-  have cv : ContinuousOn v cone := df.continuousOn.norm.max
-    ((df.inv ne).continuousOn.norm.max cu)
+  have cv : ContinuousOn v cone := df.continuousOn.norm.sup
+    ((df.inv ne).continuousOn.norm.sup cu)
   refine ⟨cone_domain,v,cv,psh_max (modulus _ df) (psh_max (modulus _ (df.inv ne)) hu),
     fun r => ?_⟩
   let S := {x ∈ cone | v x < r}
@@ -71,9 +71,11 @@ theorem exercise_2_5_13_a : p092_l09 {x : ℂ × ℂ | ‖x.2‖ < ‖x.1‖} :=
     obtain ⟨l,t⟩ := max_lt_iff.mp hx.2
     obtain ⟨a,b⟩ := max_lt_iff.mp t
     rw [norm_inv,← one_div,div_lt_iff₀ (pos x hx.1)] at a
-    rw [u,← one_div,div_lt_iff₀ (sub_pos.mpr (small x hx.1))] at b
+    unfold u at b; rw [← one_div,div_lt_iff₀ (sub_pos.mpr (small x hx.1))] at b
     have j := mul_lt_mul_of_pos_right b (pos x hx.1)
-    rw [mul_assoc,sub_mul,one_mul,one_mul,q,norm_div,div_mul_cancel₀ _ (pos x hx.1).ne'] at j
+    rw [mul_assoc,sub_mul,one_mul] at j
+    unfold q at j
+    rw [norm_div,div_mul_cancel₀ _ (pos x hx.1).ne'] at j
     have hr := (pos x hx.1).trans l
     exact ⟨l,a.le.trans (by rw [mul_comm r ‖x.1‖]; exact mul_le_mul_of_nonneg_right j.le hr.le)⟩
   have ss : S ⊆ closedBall 0 r := fun x hx => by

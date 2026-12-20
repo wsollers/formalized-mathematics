@@ -110,25 +110,26 @@ theorem p087_l48 (s : StarAt p U) (h : COneForm ω U) :
   have C : ContinuousOn T (Icc 0 1 ×ˢ U) := by unfold T chord; fun_prop
   have M : MapsTo T (Icc 0 1 ×ˢ U) U := fun _ hz => starMaps s hz.2 hz.1
   apply exercise_9_1_5 s.1
-  · exact continuousOn_finsetSum _ fun i _ => ((h i).continuousOn.comp C M).mul
+  · unfold Function.uncurry radialKernel pairing
+    exact continuousOn_finsetSum _ fun i _ => ((h i).continuousOn.comp C M).mul
       ((coord i).continuous.comp_continuousOn (continuous_snd.sub continuous_const).continuousOn)
   · intro i t ht x hx
     let q := chord p x t
     have L : HasDerivAt (fun u : ℝ => chord p (x+u • axis i) t) (t • axis i) 0 := by
-      convert ((((hasDerivAt_id' (0:ℝ)).smul_const (axis i)).const_add x).const_smul t).const_add
+      convert! ((((hasDerivAt_id' (0:ℝ)).smul_const (axis i)).const_add x).const_smul t).const_add
         ((1-t) • p) using 1
-      simp
+      simp [one_smul]
     have D (j) : HasDerivAt (fun u : ℝ => ω (chord p (x+u • axis i) t) j)
         (t*cross ω q j i) 0 := by
-      have d := ((h j).differentiableOn le_rfl).differentiableAt (s.1.mem_nhds (starMaps s hx ht))
+      have d := ((h j).differentiableOn one_ne_zero).differentiableAt (s.1.mem_nhds (starMaps s hx ht))
       have g := d.hasFDerivAt.comp_hasDerivAt_of_eq 0 L (by simp [q])
-      simpa [q,cross,part,(d.hasFDerivAt.hasLineDerivAt (axis i)).lineDeriv] using g
+      simpa [q,cross,part,(d.hasFDerivAt.hasLineDerivAt (axis i)).lineDeriv] using! g
     have R (j) : HasDerivAt (fun u : ℝ => (x+u • axis i-p) j) (axis i j) 0 := by
-      simpa using (coord j).hasFDerivAt.comp_hasDerivAt 0
+      simpa only [one_smul,zero_smul,add_zero,Function.comp_def] using! (coord j).hasFDerivAt.comp_hasDerivAt 0
         ((((hasDerivAt_id' (0:ℝ)).smul_const (axis i)).const_add x).sub_const p)
     have J := HasDerivAt.fun_sum (u := Finset.univ) (fun j _ => (D j).mul (R j))
     simpa [HasPartial,definition_8_3_8,HasLineDerivAt,radialKernel,pairing,radialD,
-      Finset.sum_add_distrib,axis,EuclideanSpace.single_apply,q] using J
+      Finset.sum_add_distrib,axis,EuclideanSpace.single_apply,q] using! J
   intro i
   refine ContinuousOn.add (continuousOn_finsetSum _ fun j _ => ?_) ((h i).continuousOn.comp C M)
   exact (continuousOn_fst.mul ((((scalarCriterion s.1).mp (h j) i).2).comp C M)).mul
@@ -141,7 +142,7 @@ theorem p087_l67 (s : StarAt p U) (h : ClosedForm ω U) (hx : x ∈ U) (i : Fin 
   have D (t) (ht : t ∈ Icc (0:ℝ) 1) :
       HasDerivAt G (radialD ω p i t x) t := by
     have m := starMaps s hx ht
-    have d := ((h.1 i).differentiableOn le_rfl).differentiableAt (s.1.mem_nhds m)
+    have d := ((h.1 i).differentiableOn one_ne_zero).differentiableAt (s.1.mem_nhds m)
     have E := (hasDerivAt_id' t).mul (d.hasFDerivAt.comp_hasDerivAt t (chordD p x t))
     rw [p040_l11 d.hasFDerivAt,one_mul,add_comm,Finset.mul_sum] at E
     have A : (∑ j, t*((x-p) j • part (fun z => ω z i) (chord p x t) j)) =

@@ -48,7 +48,7 @@ lemma split_symbol (f : Space n → ℂ) (x : Space n) :
   rw [e,e,map_add,map_add,map_smul,map_smul]
   change _ • ExteriorAlgebra.ι ℂ X + _ • ExteriorAlgebra.ι ℂ Y = _
   simp only [barred,map_neg,neg_neg]
-  match_scalars <;> first | ring | linear_combination (fderiv ℝ f x (axis i I)) * I_sq
+  match_scalars <;> ring_nf <;> simp [I_sq]
 
 structure Term (n : ℕ) where
   coeff : Space n → ℂ
@@ -68,7 +68,7 @@ lemma term_rule (ε : ℂ) (a b : Term n) (x : Space n)
   have p (i : Fin n) : barred (axis i 1) (axis i ε) (termProduct a b).coeff x =
       b.coeff x * barred (axis i 1) (axis i ε) a.coeff x +
       a.coeff x * barred (axis i 1) (axis i ε) b.coeff x := by
-    simp [termProduct,barred,fderiv_mul d h]; ring
+    simp [termProduct,barred,fderiv_fun_mul d h]; ring
   have m : word (termProduct a b).factors = word a.factors * word b.factors := by
     simp [word,termProduct]
   unfold termDiff termValue partSymbol
@@ -78,6 +78,7 @@ lemma term_rule (ε : ℂ) (a b : Term n) (x : Space n)
   intro i _
   simp only [smul_mul_assoc,mul_smul_comm,← mul_assoc]
   rw [pass_word]
+  simp only [smul_mul_assoc]
   module
 
 theorem exercise_4_4_1 {ι κ : Type*} (s : Finset ι) (t : Finset κ)

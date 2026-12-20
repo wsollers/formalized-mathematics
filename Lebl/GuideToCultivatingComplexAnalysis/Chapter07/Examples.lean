@@ -8,7 +8,7 @@ variable {U V : Set ℂ} {u : ℂ → ℝ} {F : ℂ → ℂ} {p : ℂ}
 
 theorem exercise_7_1_2_a : HarmonicConjugate im (fun z => -z.re) univ := by
   apply ofPair isOpen_univ
-  rw [show pair im (fun z => -z.re) = fun z => -I*z by ext z <;> simp [pair]]
+  rw [show pair im (fun z => -z.re) = fun z => -I*z by funext z; apply Complex.ext <;> simp [pair]]
   exact fun z _ => differentiableAt_id.const_mul _
 abbrev ConjugateOfHeight := exercise_7_1_2_a
 
@@ -16,7 +16,7 @@ theorem exercise_7_1_2_b : HarmonicConjugate (fun z => z.re*z.im)
     (fun z => (z.im^2-z.re^2)/2) univ := by
   apply ofPair isOpen_univ
   rw [show pair (fun z => z.re*z.im) (fun z => (z.im^2-z.re^2)/2) =
-    fun z => -I*z^2/2 by ext z <;> simp [pair,sq,div_re,div_im] <;> ring]
+    fun z => -I*z^2/2 by funext z; apply Complex.ext <;> simp [pair,sq,div_re,div_im] <;> ring]
   intro z _; fun_prop
 abbrev ConjugateOfProduct := exercise_7_1_2_b
 
@@ -36,20 +36,20 @@ theorem exercise_7_1_2_c : HarmonicConjugate (fun z => Real.arctan (z.im/z.re))
     filter_upwards [continuous_re.continuousAt.eventually (gt_mem_nhds n)] with w hw
     have e := angleRight (-w) (by simpa)
     simp only [neg_im,neg_re,neg_div_neg_eq] at e
-    ext <;> simp [pair,e,log_re,log_im]
+    apply Complex.ext <;> simp [pair,e,log_re,log_im]
   · have d : DifferentiableAt ℂ (fun w => -I*log w) z :=
       (differentiableAt_id.clog (mem_slitPlane_iff.mpr (Or.inl n))).const_mul _
     apply d.congr_of_eventuallyEq
     filter_upwards [continuous_re.continuousAt.eventually (lt_mem_nhds n)] with w hw
-    ext <;> simp [pair,angleRight w hw,log_re,log_im]
+    apply Complex.ext <;> simp [pair,angleRight w hw,log_re,log_im]
 abbrev ConjugateOfArctangent := exercise_7_1_2_c
 
 theorem exercise_7_1_2_d : HarmonicConjugate (fun z => z.re/(z.re^2+z.im^2))
     (fun z => -z.im/(z.re^2+z.im^2)) {0}ᶜ := by
   apply ofPair isOpen_compl_singleton
   rw [show pair (fun z => z.re/(z.re^2+z.im^2)) (fun z => -z.im/(z.re^2+z.im^2)) =
-    fun z => z⁻¹ by ext z <;> simp [pair,inv_re,inv_im,normSq_apply,sq,neg_div]]
-  exact fun z hz => differentiableAt_id.inv hz
+    fun z => z⁻¹ by funext z; apply Complex.ext <;> simp only [pair,add_re,add_im,ofReal_re,ofReal_im,mul_I_re,mul_I_im,inv_re,inv_im,normSq_apply,sq,neg_div]; all_goals ring]
+  exact fun z hz => (differentiableAt_fun_id (𝕜 := ℂ) (x := z)).inv (show z ≠ 0 from hz)
 abbrev ConjugateOfReciprocalPart := exercise_7_1_2_d
 
 theorem exercise_7_1_3 (s : Simply U) (h : Harmonic u U) :
@@ -109,12 +109,12 @@ theorem exercise_7_1_7_a (h : Harmonic u univ) :
   have l (z : ℂ) : DifferentiableAt ℂ L z := by
     simpa only [conj_conj] using (d (conj z) trivial).differentiableAt.conj_conj
   refine ⟨fun z => (G z + L z⁻¹)/2,fun z hz =>
-    ((d z trivial).differentiableAt.add ((l _).comp z (differentiableAt_id.inv hz))).div_const _,?_⟩
+    ((d z trivial).differentiableAt.add ((l _).comp z ((differentiableAt_fun_id (𝕜 := ℂ) (x := z)).inv (show z ≠ 0 from hz)))).div_const _,?_⟩
   intro z hz
   have n : ‖z‖ = 1 := by simpa [mem_sphere] using hz
   have i : z⁻¹ = conj z := inv_eq_of_mul_eq_one_right (by rw [Complex.mul_conj',n]; norm_num)
-  rw [← e,i]
-  ext <;> simp [L,div_re,div_im] <;> ring
+  rw [← e]; dsimp only; rw [i]
+  apply Complex.ext <;> simp [L,div_re,div_im] <;> ring
 abbrev ReflectedEntireTrace := @exercise_7_1_7_a
 
 theorem exercise_7_1_9 (h : Harmonic u univ) (n : ∀ z, 0 ≤ u z) :

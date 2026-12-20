@@ -44,8 +44,8 @@ theorem p127_l11 (h : DefiningFunction ∞ M p r)
     have h₂ : 0 < r (G p y) := by
       simp only [G,sub_self,add_zero]
       exact b (mem_ball.mpr ((mem_sphere.mp hy).trans_lt ra)) (by
-        intro q; simp [mem_singleton_iff.mp q,mem_sphere,hr.ne'] at hy)
-    exact ((c.continuousOn.continuousAt (o.mem_nhds h₁)).comp ct.continuousAt).eventually
+        intro q; simp [mem_singleton_iff.mp q,mem_sphere,hr.ne] at hy)
+    exact ((c.continuousOn.continuousAt (o.mem_nhds h₁)).comp (x := (p,y)) (f := fun q : Space n × ℂ => G q.1 q.2) ct.continuousAt).eventually
       (lt_mem_nhds h₂)
   filter_upwards [kk,w,rim,ball_mem_nhds p hs] with x kx xv rx hx
   refine ⟨kx,c.continuousOn.continuousAt (o.mem_nhds xv),fun le => ?_⟩
@@ -77,8 +77,12 @@ theorem p126_l25 (h : DefiningFunction ∞ M p r) :
   obtain ⟨hp,V,w,o,c,q⟩ := h
   refine ⟨⟨hp,V,w,o,c.neg,fun y hy => ?_⟩,?_⟩
   · simpa [fderiv_fun_neg] using q y hy
-  · simp [ComplexTangent,p064_l110,TangentKernel,definition_2_2_3,ComplexHessian,p068_l03,
-      p058_l58,fderiv_fun_neg,← neg_add,neg_div]
+  · have neg : fderiv ℝ (fun y => -r y) = -fderiv ℝ r := by funext; exact fderiv_neg
+    apply exists_congr
+    intro v
+    simp [ComplexTangent,p064_l110,TangentKernel,definition_2_2_3,ComplexHessian,p068_l03,p058_l58,neg,fderiv_neg]
+    intro _ _
+    constructor <;> intro a <;> linarith
 abbrev ReverseLeviSide := @p126_l25
 
 -- These transfers assume approximation of the particular data on K,
@@ -90,7 +94,7 @@ theorem p127_l35 (h : DefiningFunction ∞ M p r)
       (∀ j, Differentiable ℂ (P j)) → TendstoUniformlyOn P f atTop K →
       ∃ F, ContinuousOn F {x ∈ U | r x ≤ 0} ∧ DifferentiableOn ℂ F {x ∈ U | r x < 0} ∧
         EqOn F f (M ∩ U) := by
-  obtain ⟨U,s,o,m⟩ := mem_nhds_iff.mp ((p127_l11 h pos k).and (local_data h).2.2.2)
+  obtain ⟨U,s,o,m⟩ := _root_.mem_nhds_iff.mp ((p127_l11 h pos k).and (local_data h).2.2.2)
   have a : IsOpen {x ∈ U | r x < 0} := by
     apply isOpen_iff_mem_nhds.mpr
     rintro x ⟨hx,t⟩
@@ -109,7 +113,7 @@ theorem p127_l38 (h : DefiningFunction ∞ M p r)
       (∀ j, Differentiable ℂ (P j)) → TendstoUniformlyOn P f atTop K →
       ∃ F, DifferentiableOn ℂ F U ∧ EqOn F f (M ∩ U) := by
   obtain ⟨a,b⟩ := p126_l25 h
-  obtain ⟨U,s,o,m⟩ := mem_nhds_iff.mp ((p127_l11 h pos k).and (p127_l11 a (b.mp neg) k))
+  obtain ⟨U,s,o,m⟩ := _root_.mem_nhds_iff.mp ((p127_l11 h pos k).and (p127_l11 a (b.mp neg) k))
   have fill (x) (hx : x ∈ U) : filled K x := by
     rcases le_total (r x) 0 with t|t
     · exact (s hx).1.2.2 t

@@ -40,7 +40,7 @@ theorem p178_l04 (hn : 0 < n) :
     fun y h => mul_pos (by positivity) (pow_pos h _)
   refine ⟨exercise_4_2_6 ordConnected_Ioi d p,Subset.antisymm ?_ ?_,p⟩
   · rintro _ ⟨y,hy,rfl⟩
-    exact pow_pos hy _
+    exact pow_pos (mem_Ioi.mp hy) _
   · intro x hx
     change 0 < x at hx
     let ε := min x 1 / 2
@@ -90,12 +90,13 @@ def signedRoot (n : ℕ) (x : ℝ) := if x < 0 then -root n (-x) else root n x
 
 theorem oddInverse (h : Odd n) :
     BijOn (fun y : ℝ => y^n) univ univ ∧ InvOn (signedRoot n) (fun y => y^n) univ univ := by
+  have hn0 : n ≠ 0 := by obtain ⟨k,rfl⟩ := h; omega
   have r (x : ℝ) : (signedRoot n x)^n = x := by
     unfold signedRoot
     split
-    next l => rw [h.neg_pow,(p178_l03 (Nat.pos_of_ne_zero h.ne_zero)
+    next l => rw [h.neg_pow,(p178_l03 (Nat.pos_of_ne_zero hn0)
       (neg_nonneg.mpr l.le)).2.1,neg_neg]
-    next l => exact (p178_l03 (Nat.pos_of_ne_zero h.ne_zero) (le_of_not_gt l)).2.1
+    next l => exact (p178_l03 (Nat.pos_of_ne_zero hn0) (le_of_not_gt l)).2.1
   exact ⟨⟨fun _ _ => trivial,h.strictMono_pow.injective.injOn,
       fun x _ => ⟨_,mem_univ _,r x⟩⟩,fun y _ => h.strictMono_pow.injective (r (y^n)),fun x _ => r x⟩
 
@@ -103,20 +104,21 @@ theorem exercise_4_4_4 (h : Odd n) (hn : 3 ≤ n) :
     (∀ x : ℝ, ∃! y : ℝ, y^n = x) ∧
     (∀ x ≠ 0, HasDerivAt (signedRoot n) (1/((n:ℝ)*signedRoot n x^(n-1))) x) ∧
     ¬ DifferentiableAt ℝ (signedRoot n) 0 := by
+  have hn0 : n ≠ 0 := by omega
   obtain ⟨b,v⟩ := oddInverse h
   have i : Chapter01.BookInterval univ := .inr (.inr (.inr rfl))
   refine ⟨fun x => ⟨signedRoot n x,v.2 (mem_univ x),fun y e =>
     h.strictMono_pow.injective (e.trans (v.2 (mem_univ x)).symm)⟩,fun x hx => ?_,?_⟩
   · have e : signedRoot n x ^ n = x := v.2 (mem_univ x)
-    have k : signedRoot n x ≠ 0 := fun q => hx (by rw [← e,q,zero_pow h.ne_zero])
-    have w := lemma_4_4_1 i (.inl h.strictMono_pow.strictMonoOn) v.1 (mem_univ (signedRoot n x))
+    have k : signedRoot n x ≠ 0 := fun q => hx (by rw [← e,q,zero_pow hn0])
+    have w := lemma_4_4_1 i (.inl (h.strictMono_pow.strictMonoOn _)) v.1 (mem_univ (signedRoot n x))
       (derivativePower n _).hasDerivWithinAt
-      (mul_ne_zero (Nat.cast_ne_zero.mpr h.ne_zero) (pow_ne_zero _ k))
+      (mul_ne_zero (Nat.cast_ne_zero.mpr hn0) (pow_ne_zero _ k))
     rw [b.image_eq,e,hasDerivWithinAt_univ] at w
     exact w
   · have e : signedRoot n 0 = 0 := by
-      simpa [zero_pow h.ne_zero] using v.1 (mem_univ (0:ℝ))
-    have w := exercise_4_4_8_b i (b.symm v) v.symm (mem_univ 0)
+      simpa [zero_pow hn0] using v.1 (mem_univ (0:ℝ))
+    have w := exercise_4_4_8_b i (b.symm v.symm) v.symm (mem_univ 0)
       (by rw [e]; simpa [zero_pow (by omega : n-1 ≠ 0)] using
         (derivativePower n 0).hasDerivWithinAt (s := univ))
     exact fun k => w k.differentiableWithinAt
@@ -139,8 +141,8 @@ theorem example_4_4_4 :
     by_contra nz
     apply ne
     exact Subset.antisymm (fun y hy => lt_of_not_ge fun l =>
-      nz (o.out hy (sub (show (1:ℝ) ∈ Ioi 0 from zero_lt_one)) ⟨l,zero_le_one⟩)) sub
-  have i := intervalOrd.mpr ⟨⟨0,z,1,sub zero_lt_one,zero_ne_one⟩,o⟩
+      nz (o.out hy (sub (show (1:ℝ) ∈ Ioi 0 from mem_Ioi.mpr zero_lt_one)) ⟨l,zero_le_one⟩)) sub
+  have i := intervalOrd.mpr ⟨⟨0,z,1,sub (mem_Ioi.mpr zero_lt_one),zero_ne_one⟩,o⟩
   rintro ⟨g,F,t,v,_,d,_⟩
   have j := (p152_l73 i (Or.inl (show StrictMonoOn (fun x : ℝ => x^2) I by
     intro x hx y hy l
@@ -149,27 +151,26 @@ theorem example_4_4_4 :
       have eq : x = -x := t.injOn hx (sub (neg_pos.mpr k)) (by ring)
       linarith
     nlinarith [sq_pos_of_pos (sub_pos.mpr l)]) )).mpr (by fun_prop)
-  have a := exercise_4_4_8_b j (t.symm v) v.symm (t.mapsTo z)
+  have a := exercise_4_4_8_b j (t.symm v.symm) v.symm (t.mapsTo z)
     (by rw [v.1 z]; simpa using (example_4_1_2 0).2.hasDerivWithinAt (s := I))
   exact a (d _ (t.mapsTo z)).differentiableWithinAt
 abbrev MaximalPositiveSquareBranch := example_4_4_4
 
 theorem example_4_4_5 :
-    Function.Bijective (fun x : ℝ => x^3) ∧ (∀ x, HasDerivAt (fun y => y^3) (3*x^2) x) ∧
+    Function.Bijective (fun x : ℝ => x^3) ∧ (∀ x : ℝ, HasDerivAt (fun y => y^3) (3*x^2) x) ∧
     Continuous (fun x : ℝ => 3*x^2) ∧ ¬ DifferentiableAt ℝ (signedRoot 3) 0 ∧
     Tendsto (slope (signedRoot 3) 0) (𝓝[≠] 0) atTop := by
   have h : Odd 3 := by decide
   obtain ⟨b,v⟩ := oddInverse h
-  have u := proposition_3_6_6 (.inr (.inr (.inr rfl))) (.inl h.strictMono_pow.strictMonoOn) v.1
+  have u := proposition_3_6_6 (.inr (.inr (.inr rfl))) (.inl (h.strictMono_pow.strictMonoOn _)) v.1
   rw [b.image_eq,continuousOn_univ] at u
   have z : signedRoot 3 0 = 0 := by simpa using v.1 (mem_univ (0:ℝ))
   refine ⟨⟨h.strictMono_pow.injective,fun y => ⟨_,v.2 (mem_univ y)⟩⟩,
     fun x => by simpa using derivativePower 3 x,by fun_prop,(exercise_4_4_4 h le_rfl).2.2,?_⟩
   have l : Tendsto (fun y => (signedRoot 3 y)^2) (𝓝[≠] 0) (𝓝[>] 0) := by
-    refine tendsto_nhdsWithin_iff.mpr ⟨by simpa [z] using
-      ((u.tendsto 0).pow 2).mono_left (nhdsWithin_le_nhds (s := ({0} : Set ℝ)ᶜ)),?_⟩
+    refine tendsto_nhdsWithin_iff.mpr ⟨by simpa [z] using ((u.tendsto 0).pow 2).mono_left (nhdsWithin_le_nhds (s := ({0} : Set ℝ)ᶜ)),?_⟩
     filter_upwards [self_mem_nhdsWithin] with y m
-    exact sq_pos_of_ne_zero (fun e => m (show y = 0 by
+    exact sq_pos_of_ne_zero (a := signedRoot 3 y) (fun e => m (show y = 0 by
       calc y = signedRoot 3 y ^ 3 := (v.2 (mem_univ y)).symm
            _ = 0 := by simp [e]))
   refine (tendsto_inv_nhdsGT_zero.comp l).congr' ?_

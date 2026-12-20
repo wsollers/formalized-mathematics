@@ -14,7 +14,7 @@ variable {a b r : ℝ} {u : ℕ → ℝ}
 theorem exercise_4_4_14_a :
     Lim (fun n => ∫ x in (1:ℝ)..4, n/x*sin (x/n)) 3 := by
   have h : (∫ _ in (1:ℝ)..4, (1:ℝ)) = 3 := by norm_num
-  rw [← h]
+  conv_rhs => rw [← h]
   apply intervalIntegral.tendsto_integral_filter_of_dominated_convergence (fun _ => 1)
   · filter_upwards with n; exact Measurable.aestronglyMeasurable (by fun_prop)
   · filter_upwards [eventually_gt_atTop 0] with n hn
@@ -23,7 +23,7 @@ theorem exercise_4_4_14_a :
     have p : 0 < x := one_pos.trans hx.1
     rw [Real.norm_eq_abs,abs_mul,abs_of_pos (by positivity : 0 < n/x)]
     refine (mul_le_mul_of_nonneg_left abs_sin_le_abs (by positivity)).trans ?_
-    rw [abs_of_pos (by positivity)]; field_simp
+    rw [abs_of_pos (by positivity)]; field_simp <;> exact le_rfl
   · exact intervalIntegrable_const
   · filter_upwards with x hx
     rw [uIoc_of_le (by norm_num : (1:ℝ) ≤ 4)] at hx
@@ -40,7 +40,7 @@ theorem exercise_4_4_14_b :
     rw [setIntegral_indicator measurableSet_Ioc,inter_eq_right.mpr
       (Ioc_subset_Ioc_right (by norm_num : (1:ℝ) ≤ 2)),← intervalIntegral.integral_of_le zero_le_one]
     norm_num
-  rw [← h]
+  conv_rhs => rw [← h]
   apply intervalIntegral.tendsto_integral_filter_of_dominated_convergence (fun _ => 1)
   · filter_upwards with n; exact Measurable.aestronglyMeasurable (by fun_prop)
   · filter_upwards with n
@@ -55,11 +55,11 @@ theorem exercise_4_4_14_b :
     have p := hx.1
     simp_rw [pow_mul]
     rcases h.lt_or_gt with k|k
-    · rw [show f x = 1 from indicator_of_mem ⟨p,k.le⟩ _]
-      simpa using (tendsto_const_nhds (x := (1:ℝ))).div
+    · rw [show f x = 1 from indicator_of_mem (show x ∈ Ioc (0:ℝ) 1 from ⟨p,k.le⟩) _]
+      simpa [Pi.div_def] using! (tendsto_const_nhds (x := (1:ℝ))).div
         ((tendsto_pow_atTop_nhds_zero_of_lt_one (sq_nonneg x)
           (show x^2 < 1 by nlinarith)).const_add 1) (by norm_num)
-    · rw [show f x = 0 from indicator_of_notMem (fun z => k.not_ge z.2) _]
+    · rw [show f x = 0 from indicator_of_notMem (show x ∉ Ioc (0:ℝ) 1 from fun z => k.not_ge z.2) _]
       exact tendsto_const_nhds.div_atTop (tendsto_atTop_mono
         (fun _ => le_add_of_nonneg_left zero_le_one)
         (tendsto_pow_atTop_atTop_of_one_lt (show 1 < x^2 by nlinarith)))
@@ -76,6 +76,7 @@ theorem exercise_4_4_14_c :
       (n*x*exp (-(n:ℝ)*x^2)) x := by
     apply (((((hasDerivAt_id' x).pow 2).const_mul (-(n:ℝ))).exp.neg).div_const 2).congr_deriv
     norm_num; ring
+  dsimp only
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => d x)
     (Continuous.intervalIntegrable (by fun_prop) _ _)]
   simp; ring
@@ -84,7 +85,7 @@ theorem exercise_4_4_14_c :
 theorem exercise_4_4_14_d :
     Lim (fun n => ∫ x in (0:ℝ)..1, (1+x/n)^n) (exp 1-1) := by
   have h : (∫ x in (0:ℝ)..1, exp x) = exp 1-1 := by simp
-  rw [← h]
+  conv_rhs => rw [← h]
   apply intervalIntegral.tendsto_integral_filter_of_dominated_convergence (fun _ => exp 1)
   · filter_upwards with n; exact (Continuous.aestronglyMeasurable (by fun_prop))
   · filter_upwards [eventually_gt_atTop 0] with n hn
@@ -105,7 +106,7 @@ lemma orientedIntegral {F : ℕ → ℝ → ℝ} {f : ℝ → ℝ}
   rcases lt_trichotomy a b with k|k|k
   · rw [uIcc_of_le k.le] at u
     exact (corollary_9_27 k (fun n => (h n).continuousOn) u).2
-  · subst b; simp [OrderedSum,definition_2_5_1,prefixSum,Lim]
+  · subst b; simp [OrderedSum,definition_2_5_1,prefixSum,Lim]; exact tendsto_const_nhds.congr' (Eventually.of_forall fun n => by simp [prefixSum])
   · rw [uIcc_of_ge k.le] at u
     have t := scaleOrdered (-1) (corollary_9_27 k (fun n => (h n).continuousOn) u).2
     simpa only [neg_one_mul,← intervalIntegral.integral_symm] using t
@@ -122,12 +123,15 @@ theorem exercise_4_4_27_a (x : ℝ) :
     refine ⟨N,fun n hn y hy => ?_⟩
     have l : y^2 ≤ x^2 := by
       rcases mem_uIcc.mp hy with e|e <;> nlinarith [e.1,e.2]
-    simpa [FunctionPartialSum,F,neg_eq_neg_one_mul (y^2),mul_pow,pow_mul] using
-      w n hn (-y^2) ⟨by linarith,by nlinarith [sq_nonneg y,sq_nonneg x]⟩
+    have hy' := w n hn (-y^2) ⟨by linarith,by nlinarith [sq_nonneg y,sq_nonneg x]⟩
+    unfold FunctionPartialSum p562_l05 at hy' ⊢
+    convert! hy' using 3
+    apply Finset.sum_congr rfl; intro i _
+    simp only [F,pow_mul]; rw [neg_pow (y^2)]
   convert orientedIntegral h (fun n => by unfold F; fun_prop) using 1
   ext n
-  simp [F,idx,intervalIntegral.integral_div,intervalIntegral.integral_const_mul,integral_pow]
-  ring
+  simp [F,idx,intervalIntegral.integral_div,intervalIntegral.integral_const_mul,integral_pow,mul_inv_rev]
+  field_simp <;> ring
 
 def ac (n : ℕ) (x : ℝ) := (-1:ℝ)^n/idx n*cos (x/idx n)
 def acD (n : ℕ) (x : ℝ) := (-1:ℝ)^(n+1)/idx n^2*sin (x/idx n)
@@ -142,12 +146,12 @@ theorem example_4_4_17 (p : 0 ≤ r) :
     rw [acD,abs_mul,abs_div,abs_pow,abs_pow,abs_of_pos (idxPos n),abs_neg,abs_one,one_pow]
     exact mul_le_of_le_one_right (by positivity) (abs_sin_le_one _)
   have u := (p577_l36 w shiftedSquares).1
-  refine ⟨_,u,theorem_4_4_20 (F := ac) (D := acD) ?_ (u.mono (subset_univ _))
+  refine ⟨_,u,theorem_4_4_20 (F := ac) (D := acD) (c := log 2) ?_ (u.mono (subset_univ _))
     (show (0:ℝ) ∈ Icc (-r) r from ⟨by linarith,p⟩) ?_⟩
   · intro n x _
     apply HasDerivAt.hasDerivWithinAt
     apply (((hasDerivAt_id' x).div_const (idx n)).cos.const_mul ((-1:ℝ)^n/idx n)).congr_deriv
-    rw [acD,pow_succ]; ring
+    rw [acD,pow_succ]; have := idxPos n; field_simp <;> ring
   · simpa [ac,idx] using Bruckner.ElementaryRealAnalysis.Chapter03.exercise_3_8_3_premise
 
 -- @266:63-66 SineReciprocalsByRepeatedDifferentiation
@@ -158,7 +162,7 @@ theorem exercise_4_4_29 (p : 0 ≤ r) :
     apply (((hasDerivAt_id' x).div_const (idx n)).sin.const_mul ((-1:ℝ)^n)).congr_deriv
     unfold ac; ring
   have z : OrderedSum (fun n => (-1:ℝ)^n*sin (0/idx n)) 0 := by
-    simp [OrderedSum,definition_2_5_1,prefixSum,Lim]
+    simp [OrderedSum,definition_2_5_1,prefixSum,Lim]; exact tendsto_const_nhds.congr' (Eventually.of_forall fun n => by simp [prefixSum])
   obtain ⟨f,h,_⟩ := theorem_4_4_20 (fun n x _ => (d n x).hasDerivWithinAt) u
     (show (0:ℝ) ∈ Icc (-r) r from ⟨by linarith,p⟩) z
   exact ⟨f,h⟩
@@ -185,7 +189,7 @@ theorem exercise_4_4_30 (p : 0 ≤ r) (hp : ∀ i, 0 < u i) (hu : StrictAnti u)
   · exact fun n _ _ => Bruckner.ElementaryRealAnalysis.Chapter03.p155_l15.1 n
   · intro x hx
     have b (i) : u (max N i)*x ∈ Icc (-(π/2)) (π/2) := by
-      rw [← abs_le,abs_mul,abs_of_pos (hp _)]
+      rw [mem_Icc,← abs_le,abs_mul,abs_of_pos (hp _)]
       exact (mul_le_mul_of_nonneg_left (abs_le.mpr hx) (hp _).le).trans (h _ (le_max_left _ _)).le
     rcases le_total x 0 with a|a
     · exact .inl fun i j k => sin_le_sin_of_le_of_le_pi_div_two (b i).1 (b j).2
@@ -194,7 +198,7 @@ theorem exercise_4_4_30 (p : 0 ≤ r) (hp : ∀ i, 0 < u i) (hu : StrictAnti u)
         (mul_le_mul_of_nonneg_right (hu.antitone (max_le_max le_rfl k)) a)
   · apply smallOn (d := fun n => u n*r) (by simpa using t.mul_const r)
     filter_upwards [eventually_ge_atTop N] with n hn x hx
-    rw [sub_zero,B,max_eq_right hn]
+    unfold B; rw [sub_zero,max_eq_right hn]
     apply abs_sin_le_abs.trans
     rw [abs_mul,abs_of_pos (hp n)]
     exact mul_le_mul_of_nonneg_left (abs_le.mpr hx) (hp n).le

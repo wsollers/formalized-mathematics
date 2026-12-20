@@ -66,8 +66,8 @@ theorem exercise_6_3_8_hint (s : S.Countable) (k : IsClosed S) (n : S.Nonempty) 
   letI := s.to_subtype
   letI := n.to_subtype
   obtain ⟨x,y,b⟩ := nonempty_interior_of_iUnion_of_closed
-    (f := fun z : S => ({z} : Set S)) (fun _ => isClosed_singleton) (by simp)
-  have h : y = x := interior_subset b
+    (f := fun z : S => ({z} : Set S)) (fun _ => isClosed_singleton) (by ext y; exact iff_of_true (mem_iUnion.mpr ⟨y,rfl⟩) trivial)
+  have h : y = x := mem_singleton_iff.mp (interior_subset b)
   subst y
   obtain ⟨r,t,m⟩ := Metric.mem_nhds_iff.mp (mem_interior_iff_mem_nhds.mp b)
   refine ⟨x,x.property,?_⟩
@@ -103,7 +103,7 @@ lemma extendSmall (k : IsClosed S) (s : S.Countable) (d : Holomorphic f Sᶜ)
       (s.mono (show Aᶜ ⊆ S by simpa using compl_subset_compl.mpr inc))
       isOpen_interior.isClosed_compl (nonempty_iff_ne_empty.mpr v)
     have B : ∀ᶠ z in 𝓝[≠] x, DifferentiableAt ℂ F z ∧ ‖F z‖ ≤ 1 :=
-      H.mono fun _ h => interior_subset (not_not.mp h)
+      H.mono fun _ h => interior_subset (s := {x | DifferentiableAt ℂ F x ∧ ‖F x‖ ≤ 1}) (not_not.mp h)
     have D : Isolated F x := B.mono fun _ h => h.1
     obtain ⟨G,a,t⟩ := (boundedExtension D).mp ⟨1,B.mono fun _ h => h.2⟩
     have j : F x = G x ∧ ‖F x‖ ≤ 1 := by
@@ -121,7 +121,7 @@ lemma extendSmall (k : IsClosed S) (s : S.Countable) (d : Holomorphic f Sᶜ)
     · subst z; exact ⟨a.differentiableAt.congr_of_eventuallyEq w,j.2⟩
     exact hz h
   have h (z) : DifferentiableAt ℂ F z ∧ ‖F z‖ ≤ 1 :=
-    interior_subset (show z ∈ A from Classical.byContradiction fun j => notMem_empty z (all ▸ j))
+    interior_subset (s := {x | DifferentiableAt ℂ F x ∧ ‖F x‖ ≤ 1}) (show z ∈ A from Classical.byContradiction fun j => notMem_empty z (all ▸ j))
   obtain ⟨a,b⟩ := boundedConstant (fun z => (h z).1) (fun z => (h z).2)
   exact ⟨a,fun z hz => (e hz).trans (b z)⟩
 

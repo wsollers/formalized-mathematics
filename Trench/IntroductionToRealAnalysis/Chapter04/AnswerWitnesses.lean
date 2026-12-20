@@ -49,7 +49,7 @@ theorem answer_4_5_23 (x : ℝ) :
     | zero => norm_num [Convolution,p104_l38,Finset.sum_range_succ,f]
     | succ k ih =>
       simp only [Convolution,p104_l38,mul_one] at ih ⊢
-      rw [Finset.sum_range_succ,ih]; simp [f]
+      rw [Finset.sum_range_succ,ih (by omega)]; simp [f]
   have t := p212_l03 (x := Power (Convolution f (fun _ => 1)) x) 1
     (fun n h => by simp [Power,p106_l65,e n h])
   simpa [prefixSum,Power,p106_l65,Convolution,p104_l38,f] using t

@@ -52,7 +52,7 @@ private lemma projectionWindow {t r : ℝ} {x y X Y : ℝ → ℝ} {D : Set ℝ}
   obtain ⟨g,k,e,_⟩ := p117_l16 dx dy d n
   let F := dx.toOpenPartialHomeomorph X (d.hasFDerivAt_equiv n) one_ne_zero
   have s : t ∈ F.source := dx.mem_toOpenPartialHomeomorph_source _ one_ne_zero
-  have M := (F.open_source.mem_nhds s : ∀ᶠ u in 𝓝 t, u ∈ F.source).and
+  have M := (eventually_mem_set.mpr (F.open_source.mem_nhds s)).and
     (e.and (dx.continuousAt.eventually (k.eventually (by simp))))
   obtain ⟨W,m,o,p⟩ := mem_nhds_iff.mp M
   refine ⟨W,o,p,fun i j h sub => ?_⟩

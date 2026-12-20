@@ -10,7 +10,7 @@ variable {n : ℕ} {a b c d : ℝ} {γ v : ℝ → E n}
 def chord (p q : E n) (t : ℝ) := (1-t) • p+t • q
 
 theorem chordD (p q : E n) (t : ℝ) : HasDerivAt (chord p q) (q-p) t := by
-  convert (((hasDerivAt_id' t).const_sub 1).smul_const p).add
+  convert! (((hasDerivAt_id' t).const_sub 1).smul_const p).add
     ((hasDerivAt_id' t).smul_const q) using 1
   simp; abel
 
@@ -33,7 +33,7 @@ theorem clockChange (p : a < b) : SmoothChange (clock a b) 0 1 a b ∧
   have v : Velocity (clock a b) (fun _ => b-a) 0 1 := by
     refine ⟨fun t _ => ?_,continuousOn_const⟩
     apply HasDerivAt.hasDerivWithinAt
-    convert (((hasDerivAt_id' t).const_sub 1).mul_const a).add
+    convert! (((hasDerivAt_id' t).const_sub 1).mul_const a).add
       ((hasDerivAt_id' t).mul_const b) using 1; ring
   have i : Preserves (clock a b) 0 1 := by
     intro x _ y _ h
@@ -93,19 +93,21 @@ theorem exercise_9_2_9 (p : Regular γ a b) :
   have m : EqOn β γ (Icc a b) := fun t ht => by simp [β,ht.1.not_gt,ht.2.not_gt]
   refine ⟨1,zero_lt_one,β,w,m,C,fun t => ?_,fun _ _ => z _ (Subtype.property _)⟩
   have M (s) (hs : s ∈ Icc a b) := (j s hs).congr_of_mem (fun _ u => m u) hs
-  rcases lt_trichotomy t a with i|rfl|i
+  rcases lt_trichotomy t a with i|ha'|i
   · have f : w t = v a := by simp [w,projIcc_of_le_left _ i.le]
     rw [f]
     exact (D a t).congr_of_eventuallyEq (eventually_of_mem (ge_mem_nhds i) fun _ h => l h)
-  · have ha := left_mem_Icc.mpr e.le
+  · subst t
+    have ha := left_mem_Icc.mpr e.le
     have H := ((D a a).hasDerivWithinAt.congr_of_mem (fun _ u => l u)
       (self_mem_Iic)).union (M a ha)
     simpa [w,projIcc_of_mem _ ha] using H.hasDerivAt
       (mem_of_superset (ge_mem_nhds e) (by intro t ht; exact (le_total t a).imp id fun h => ⟨h,ht⟩))
-  rcases lt_trichotomy t b with u|rfl|u
+  rcases lt_trichotomy t b with u|hb'|u
   · have ht := show t ∈ Icc a b from ⟨i.le,u.le⟩
     simpa [w,projIcc_of_mem _ ht] using (M _ ht).hasDerivAt (Icc_mem_nhds i u)
-  · have hb := right_mem_Icc.mpr e.le
+  · subst t
+    have hb := right_mem_Icc.mpr e.le
     have H := (M b hb).union ((D b b).hasDerivWithinAt.congr_of_mem
       (fun _ u => r u) self_mem_Ici)
     simpa [w,projIcc_of_mem _ hb] using H.hasDerivAt

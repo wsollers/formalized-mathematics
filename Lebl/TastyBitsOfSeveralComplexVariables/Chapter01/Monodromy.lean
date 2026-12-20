@@ -48,8 +48,7 @@ private lemma track_of_continuation {γ : C(unitInterval, Space n)} (h : p027_l0
   let B (t) := p014_l09 (γ t) (r t)
   obtain ⟨h₀,he,hd,ha⟩ := h
   have geo (t) := ball_geometry (γ t) (r t) (hd t).1
-  refine ⟨u,fun t => ?_,he.eventuallyEq_of_mem (by rw [← h₀]; exact
-    (geo 0).1.mem_nhds (geo 0).2.2)⟩
+  refine ⟨u,fun t => ?_,he.eventuallyEq_of_mem (by rw [← h₀]; exact (geo 0).1.mem_nhds (geo 0).2.2)⟩
   refine ⟨⟨B t,u t,(geo t).1,(geo t).2.1,(hd t).2⟩,?_⟩
   filter_upwards [ha t,γ.continuous.continuousAt.preimage_mem_nhds
     ((geo t).1.mem_nhds (geo t).2.2)] with s hs hs'
@@ -172,8 +171,7 @@ theorem exercise_1_2_17 (hu : Chapter00.p006_l08 U) [SimplyConnectedSpace U]
       source' := Subtype.ext (by simp [L])
       target' := Subtype.ext (by simp [L,z]) }
     have e := follow (ambientPath δ).continuous (hu' z δ) ht
-      (by simp [ambientPath]) (by simpa [ambientPath] using
-        (start z δ).trans (start x γ).symm) hb (by simpa [ambientPath,z] using hy')
+      (by simp [ambientPath]) (by simpa [ambientPath] using (start z δ).trans (start x γ).symm) hb (by simpa [ambientPath,z] using hy')
     exact (endpoint z δ).trans (by simpa [ambientPath,z] using e.self_of_nhds)
   have hFu : definition_1_1_2 U F := by
     apply of_joint hu.1

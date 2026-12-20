@@ -54,7 +54,7 @@ theorem p256_l04 (k : ℕ) :
   have e (m n : ℕ) (x : ℝ) :
       (∑ i ∈ Finset.Icc m n, F (i+k) x) = ∑ i ∈ Finset.Icc (m+k) (n+k), F i x := by
     refine Finset.sum_bij' (fun i _ => i+k) (fun i _ => i-k) ?_ ?_ ?_ ?_ ?_
-    all_goals intros; simp only [Finset.mem_Icc] at *; first | rfl | omega
+    all_goals intros <;> simp only [Finset.mem_Icc] at * <;> first | rfl | omega
   constructor
   · intro u ε hε
     obtain ⟨N,w⟩ := u ε hε
@@ -224,7 +224,7 @@ theorem example_4_4_13 (p : 0 < r) (h : ∀ x ∈ S, r ≤ |sin (x/2)|) :
   have e : HarmonicSineTerm = fun j x => reciprocal j * sin (idx j*x) := by
     ext j x
     change sin (idx j*x)/idx j = 1/idx j * sin (idx j*x)
-    rw [mul_comm,mul_one_div]
+    ring
   rw [e]
   exact corollary_9_20 k (.inr (fun _ _ t => one_div_le_one_div_of_le (idxPos _) (idxMono t)))
     example_2_1_4
@@ -248,7 +248,7 @@ theorem p260_l04 (p : 0 < r) (q : r < π) :
 -- @260:15-21 HarmonicSineAbsoluteObstruction
 theorem p260_l15 (x : ℝ) (h : sin x ≠ 0) :
     ¬ absolute (fun n => HarmonicSineTerm n x) := by
-  simpa [HarmonicSineTerm,example_9_21_terms,SinePowerTerm,example_9_18_terms,absolute] using
+  simpa [HarmonicSineTerm,example_9_21_terms,SinePowerTerm,example_9_18_terms,absolute,seriesConv] using!
     ((exercise_4_3_32_b one_pos le_rfl x).mpr h).2
 -- @260:22-44 AlternatingShiftedSquares
 theorem example_4_4_14 : ∃ f, UniformSeriesOn
@@ -259,7 +259,7 @@ theorem example_4_4_14 : ∃ f, UniformSeriesOn
     simp_rw [pow_succ]
     rw [← Finset.sum_mul,geom_sum_eq (by norm_num : (-1:ℝ) ≠ 1)]
     have h := abs_le.mp (show |(-1:ℝ)^n| ≤ 1 by simp [abs_pow])
-    rw [abs_le]; constructor <;> linarith
+    rw [abs_le]; constructor <;> norm_num <;> linarith
   · exact fun x _ => .inr fun i j h => one_div_le_one_div_of_le
       (add_pos_of_pos_of_nonneg (idxPos _) (sq_nonneg _)) (add_le_add_left (idxMono h) _)
   · apply smallOn (d := reciprocal) tendsto_one_div_add_atTop_nhds_zero_nat
@@ -275,6 +275,7 @@ theorem example_4_4_15 : ContinuousOn (fun x : ℝ => ∑' n : ℕ, (x/(1+x))^n)
   have e : EqOn (fun x : ℝ => ∑' n : ℕ, (x/(1+x))^n) (fun x => 1+x) (Ioi (-1/2)) := by
     intro x hx
     obtain ⟨_,_,k,l⟩ := fractCore (S := {x}) isCompact_singleton (singleton_subset_iff.mpr hx)
+    dsimp only
     rw [tsum_geometric_of_abs_lt_one ((l x rfl).trans_lt k)]
     have p : 0 < 1+x := by linarith [show -(1:ℝ)/2 < x from hx]
     rw [show 1-x/(1+x) = (1+x)⁻¹ by field_simp; ring,inv_inv]
@@ -293,7 +294,7 @@ abbrev theorem_4_4_19 := @corollary_9_30
 theorem example_4_4_16 (u : a ∈ Ioo (-1:ℝ) 1) (v : b ∈ Ioo (-1:ℝ) 1) :
     OrderedSum (fun n => (b^(n+1)-a^(n+1))/idx n) (log (1-a)-log (1-b)) := by
   have h := (theorem_4_3_3 (p591_l14 v).2 (p591_l14 u).2 1).2.2
-  simpa [idx,sub_div,Pi.sub_def,sub_eq_add_neg,add_comm] using h
+  simpa [idx,sub_div,Pi.sub_def,Pi.add_def,Pi.neg_def,neg_div,sub_eq_add_neg,add_comm,add_div] using h
 -- @262:5-39 AnchoredTermwiseDerivative
 abbrev theorem_4_4_20 := @corollary_9_38
 -- @262:76-263:27 UniformExponentialExpansion
@@ -442,7 +443,7 @@ theorem p265_l102 : ∃ A, exercise_4_4_20_a A univ ∧ ¬strongAbs A univ := by
       change |∑ i ∈ Finset.range n, (-1:ℝ)^i| ≤ 1
       rw [geom_sum_eq (by norm_num : (-1:ℝ) ≠ 1)]
       have h := abs_le.mp (show |(-1:ℝ)^n| ≤ 1 by simp [abs_pow])
-      rw [abs_le]; constructor <;> linarith
+      rw [abs_le]; constructor <;> norm_num <;> linarith
     · intro x _
       refine .inr fun i j h => ?_
       by_cases p : (j:ℝ) ≤ x
@@ -455,7 +456,7 @@ theorem p265_l102 : ∃ A, exercise_4_4_20_a A univ ∧ ¬strongAbs A univ := by
     · apply smallOn (d := reciprocal) example_2_1_4
       filter_upwards with n x _
       simp only [b,sub_zero]
-      split <;> simp [abs_of_pos (p190_l26.1 n),(p190_l26.1 n).le]
+      split <;> simp [abs_of_pos (p190_l26.1 n),(p190_l26.1 n).le,(idxPos n).le,abs_of_pos (idxPos n)]
   · intro x _
     obtain ⟨N,h⟩ := exists_nat_gt x
     refine ⟨_,p212_l03 N fun i hi => ?_⟩
@@ -468,8 +469,8 @@ theorem p265_l102 : ∃ A, exercise_4_4_20_a A univ ∧ ¬strongAbs A univ := by
   obtain ⟨k,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : n ≠ 0)
   have e : (∑ i ∈ Finset.Icc m k, |A i k|) = ∑ i ∈ Finset.Icc m k, reciprocal i := by
     refine Finset.sum_congr rfl fun i hi => ?_
-    simp [A,b,(Finset.mem_Icc.mp hi).2,abs_mul,abs_pow,abs_of_pos (p190_l26.1 i)]
-  rw [Finset.Ico_add_one_right_eq_Icc,← e]
+    simp [A,b,(Finset.mem_Icc.mp hi).2,abs_mul,abs_pow,abs_of_pos (p190_l26.1 i),(idxPos i).le]
+  rw [Nat.succ_eq_add_one,Finset.Ico_add_one_right_eq_Icc,← e]
   exact t m hm k (by omega) k (mem_univ _)
 -- @266:3-5 UniformAbsoluteImpliesUniform
 theorem exercise_4_4_20_b (h : strongAbs F S) : exercise_4_4_20_a F S := by

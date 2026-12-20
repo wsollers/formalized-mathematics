@@ -48,7 +48,7 @@ private theorem pieceOrigin (c : ℂ) (r : ℝ) (p : 0 < r) (n j : ℕ) :
   simp [b]
 
 /- Shrink the nth support until all strictly lower derivatives cost at most
-   2⁻ⁿ. At any fixed differentiation order only a finite prefix is exempt. -/
+   2⁻ⁿ. At any fixed differentiation order only a finite «prefix» is exempt. -/
 theorem p156_l69 (c : ℕ → ℂ) : ∃ f : ℝ → ℂ, ContDiff ℝ ∞ f ∧
     ∀ n, iteratedDeriv n f 0 / (n.factorial : ℂ) = c n := by
   choose C pos bound using boundLocalized
@@ -94,7 +94,7 @@ theorem p156_l69 (c : ℕ → ℂ) : ∃ f : ℝ → ℂ, ContDiff ℝ ∞ f ∧
     rw [← norm_eq_zero,norm_iteratedFDeriv_eq_norm_iteratedDeriv,q,if_neg (Ne.symm e),norm_zero]
   rw [iteratedDeriv_eq_iteratedFDeriv,iteratedFDeriv_tsum_apply (N := ⊤) h a b le_top,
     tsum_eq_single j z,← iteratedDeriv_eq_iteratedFDeriv,q,if_pos rfl,mul_comm,
-    mul_div_cancel_right₀ _ (by positivity)]
+    mul_div_cancel_right₀ _ (by exact_mod_cast Nat.factorial_ne_zero j)]
 abbrev PrescribeSmoothTaylorData := p156_l69 -- 156:68-157:5 Independently scaled smooth cutoffs realize arbitrary complex Taylor data on the real axis.
 
 theorem p156_l65 : ∃ f : ℝ → ℂ, ContDiff ℝ ∞ f ∧

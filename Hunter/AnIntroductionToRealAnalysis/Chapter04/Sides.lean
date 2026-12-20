@@ -12,14 +12,16 @@ lemma right_iff : HasDerivWithinAt f d (Ioi c) c ↔
   rw [hasDerivWithinAt_iff_tendsto_slope' (by simp)]
   have h : 𝓝[>] c = map (c + ·) (𝓝[>] (0 : ℝ)) := by simp
   rw [h, tendsto_map'_iff]
-  simp [Function.comp_def, quotient, slope_def_field]
+  unfold quotient
+  simp [Function.comp_def, slope_def_field]
 
 lemma left_iff : HasDerivWithinAt f d (Iio c) c ↔
     Tendsto (quotient f c) (𝓝[<] 0) (𝓝 d) := by
   rw [hasDerivWithinAt_iff_tendsto_slope' (by simp)]
   have h : 𝓝[<] c = map (c + ·) (𝓝[<] (0 : ℝ)) := by simp
   rw [h, tendsto_map'_iff]
-  simp [Function.comp_def, quotient, slope_def_field]
+  unfold quotient
+  simp [Function.comp_def, slope_def_field]
 
 theorem definition_4_13 (a b c d : ℝ) (f : ℝ → ℝ) :
     (c ∈ Ico a b → (HasDerivWithinAt f d (Ioi c) c ↔
@@ -95,7 +97,7 @@ theorem example_4_14_corrected :
     intro hd
     apply not_tendsto_nhds_of_tendsto_atBot example_2_15.2 (extended 0)
     exact hd.continuousWithinAt.tendsto.congr' (eventually_nhdsWithin_of_forall
-      fun _ hx => if_pos (show _ < 0 from hx))
+      fun x hx => if_pos (show x < 0 from hx))
   have h1 (d : ℝ) : ¬ HasDerivWithinAt extended d (Ioi 1) 1 :=
     fun hd => not_tendsto_nhds_of_tendsto_atBot example_4_14_counterexample.2.1 d
       (right_iff.mp hd)

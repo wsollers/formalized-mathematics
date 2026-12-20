@@ -56,7 +56,7 @@ lemma euclid_volume (n : ℕ) [NeZero n] :
   let c := Measure.addHaarScalarFactor μ volume
   have eq : μ = c • volume := Measure.isAddLeftInvariant_eq_smul _ _
   have prod : (∫ x : E n, Real.exp (-(‖x‖^2)) ∂μ) = π^n := by
-    rw [show μ = _ from (rfl : μ = volume.map (euclid n)),
+    erw [show μ = volume.map (euclid n) from rfl,
       (euclid n).toHomeomorph.measurableEmbedding.integral_map]
     simpa [moment,p018_l35,multiFact,p018_l82] using gaussian_product (0 : MultiIndex n)
   have pn := NeZero.pos n
@@ -98,19 +98,24 @@ private lemma split_radial (a : MultiIndex n) (g : ℝ → ℝ) :
       integral_subtype_comap measurableSet_Ioi (fun r => Real.toNNReal (r^(2*n-1)) • R r)]
     · apply setIntegral_congr_fun measurableSet_Ioi
       intro r hr
+      dsimp only
+      unfold R
       rw [NNReal.smul_def,Real.coe_toNNReal _ (pow_nonneg (mem_Ioi.mp hr).le _),
-        smul_eq_mul,R,← mul_assoc,← pow_add]
+        smul_eq_mul,← mul_assoc,← pow_add]
       have := NeZero.pos n
       rw [show 2*n-1+2*deg a = 2*(deg a+(n-1))+1 by omega]
     exact (measurable_subtype_coe.pow_const _).real_toNNReal
   have m := (volume : Measure (E n)).measurePreserving_homeomorphUnitSphereProd.integral_comp
     u.measurableEmbedding (fun y => moment a y.1.val * R y.2.val)
-  rw [dimension,integral_prod_mul,rad] at m
-  rw [← m,← restrict_compl_singleton (μ := (volume : Measure (E n))) 0,
+  rw [dimension,integral_prod_mul (fun x : Sphere n => moment a x.val) (fun r : Ioi (0:ℝ) => R r.val),rad] at m
+  conv_lhs => rw [← restrict_compl_singleton (μ := (volume : Measure (E n))) 0,
     ← integral_subtype_comap (measurableSet_singleton _).compl F]
+  rw [← m]
   apply integral_congr_ae
   filter_upwards with x
-  exact (congrArg (fun y => F y.val) (u.symm_apply_apply x)).symm.trans (sep (u x).1 (u x).2)
+  have eq := congrArg (fun y : ({0}ᶜ : Set (E n)) => F y.val) (u.symm_apply_apply x)
+  have res := eq.symm.trans (sep (u x).1 (u x).2)
+  exact res
 
 theorem p165_l27 (a : MultiIndex n) :
     ‖edgeMono (surfaceArea n) a‖^2 =
@@ -118,17 +123,19 @@ theorem p165_l27 (a : MultiIndex n) :
   let F := edgeMono (surfaceArea n) a
   have h : ‖F‖^2 = (∫ x : Surface (UnitBall n), ‖p018_l35 x.val a‖^2 ∂surfaceArea n) := by
     apply Complex.ofReal_injective
-    rw [Complex.ofReal_pow,← inner_self_eq_norm_sq_to_K,p165_l20,← integral_complex_ofReal]
+    rw [← integral_complex_ofReal,Complex.ofReal_pow,← RCLike.ofReal_eq_complex_ofReal,← inner_self_eq_norm_sq_to_K,p165_l20]
     apply integral_congr_ae
     filter_upwards [edgeMono_eval (surfaceArea n) a] with x hx
-    rw [show F.val x = _ from hx,(Chapter00.p006_l28 _).1]
+    erw [show F.val x = p018_l35 x.val a from hx,(Chapter00.p006_l28 _).1]
     simp
-  rw [surfaceArea,(unitHomeo n).symm.measurableEmbedding.integral_map] at h
+  unfold F at h
+  unfold surfaceArea at h
+  rw [(unitHomeo n).symm.measurableEmbedding.integral_map] at h
   have e := gaussian_product a
   rw [(euclid_volume n).integral_comp (euclid n).toHomeomorph.measurableEmbedding
     (fun x => moment a x * Real.exp (-(‖x‖^2))),split_radial a (fun r => Real.exp (-(r^2))),
     gaussian_ray] at e
-  rw [h,eq_div_iff (by positivity)]
+  erw [h,eq_div_iff (by positivity)]
   change (∫ x : Sphere n, moment a x ∂(volume : Measure (E n)).toSphere) * _ = _
   linear_combination 2 * e
 abbrev SphereMonomialMoment := @p165_l27
@@ -146,6 +153,7 @@ theorem p164_l77 (a : MultiIndex n) :
       inter_comm,Ioi_inter_Iio,← integral_Ioc_eq_integral_Ioo,
       ← intervalIntegral.integral_of_le zero_le_one,integral_pow]
     simp
+    field_simp
     <;> ring
   have h : ‖bulkMono a‖^2 = ∫ x : E n, moment a x * g ‖x‖ := by
     rw [(p160_l39 _).2,← (euclid_volume n).integral_comp

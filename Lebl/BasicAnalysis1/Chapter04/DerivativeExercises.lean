@@ -54,13 +54,11 @@ theorem exercise_4_1_12 (hc : c ∈ I) (hfg : f c = g c) (hfh : f c = h c)
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le' lo hi
   · filter_upwards [self_mem_nhdsWithin] with x hx
     obtain ⟨l,r⟩ := ord x hx.1
-    dsimp only
     rcases le_total c x with he|he
     · exact min_le_of_right_le (div_le_div_of_nonneg_right (by linarith) (sub_nonneg.mpr he))
     · exact min_le_of_left_le (div_le_div_of_nonpos_of_le (sub_nonpos.mpr he) (by linarith))
   · filter_upwards [self_mem_nhdsWithin] with x hx
     obtain ⟨l,r⟩ := ord x hx.1
-    dsimp only
     rcases le_total c x with he|he
     · exact le_max_of_le_left (div_le_div_of_nonneg_right (by linarith) (sub_nonneg.mpr he))
     · exact le_max_of_le_right (div_le_div_of_nonpos_of_le (sub_nonpos.mpr he) (by linarith))
@@ -100,7 +98,7 @@ theorem exercise_4_1_15 {F G : ℝ → ℝ} (hc : c ∈ Ioo a b)
   filter_upwards [self_mem_nhdsWithin] with x hx
   have hn : x ≠ c := hx.2
   have hn' := nz x hx.1 hn
-  simp only [zf,zg,sub_zero]
+  simp only [zf,zg,sub_zero,Pi.div_apply]
   field_simp [sub_ne_zero.mpr hn]
 abbrev ContinuousDerivativeRatioLimit := @exercise_4_1_15
 

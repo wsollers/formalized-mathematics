@@ -52,6 +52,7 @@ theorem p417_l03 (r : Regular F S) (h : x ∈ S)
   have e := l.hasFDerivAt_eq_zero (d.sub_const y).norm_sq
   have z := congrArg (fun A : E n →L[ℝ] ℝ => A (L.symm (F x-y))) e
   simp [real_inner_self_eq_norm_sq] at z
+  rw [← inner_sub_left,real_inner_self_eq_norm_sq] at z
   exact sub_eq_zero.mp (norm_eq_zero.mp (by nlinarith [norm_nonneg (F x-y)]))
 
 theorem p417_l21 (r : Regular F S) (p : 0 < ρ) (s : closedBall a ρ ⊆ S)

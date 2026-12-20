@@ -6,7 +6,7 @@ open Polynomial
 
 theorem definition_D_5 {R : Type*} [CommRing R] [Nontrivial R] (x : R) :
     Irreducible x ↔ ¬ IsUnit x ∧ ∀ a b : R, x = a * b → IsUnit a ∨ IsUnit b :=
-  ⟨fun h => ⟨h.not_isUnit, fun _ _ => h.isUnit_or_isUnit⟩,
+  ⟨fun h => ⟨h.not_isUnit, fun _ _ e => h.isUnit_or_isUnit e⟩,
     fun h => ⟨h.1, fun {a b} => h.2 a b⟩⟩
 abbrev IrreducibleCriterion := @definition_D_5
 

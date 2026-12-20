@@ -13,7 +13,7 @@ lemma unit_eq (n) : UnitBall n =
 lemma ball_closure : z ∈ closure (UnitBall n) ↔ p013_l45 z ≤ 1 := by
   rw [unit_eq, ← Homeomorph.preimage_closure, closure_ball _ one_ne_zero, mem_preimage,
     mem_closedBall_zero_iff]
-  exact (norm_euclid z).le_iff_le
+  exact iff_of_eq (congrArg (· ≤ 1) (norm_euclid z))
 
 theorem p034_l16 : z ∈ frontier (UnitBall n) ↔ p013_l45 z = 1 := by
   rw [unit_eq, ← Homeomorph.preimage_frontier, frontier_ball _ one_ne_zero, mem_preimage,
@@ -47,7 +47,7 @@ theorem exercise_1_1_4 (hz : z ∈ frontier (UnitBall n)) :
   refine ⟨f, hd.continuous.continuousOn, of_joint (p039_l08 n).1.1.1 hd.differentiableOn, ?_⟩
   intro x hx hne
   have hb := (norm_euclid x).trans_le (ball_closure.mp hx)
-  have hp := norm_pos_iff.mpr (sub_ne_zero.mpr (mt (euclid n).injective hne))
+  have hp := norm_pos_iff.mpr (sub_ne_zero.mpr ((euclid n).injective.ne hne))
   have hs : ‖euclid n x + euclid n z‖ < 2 := by
     nlinarith [parallelogram_law_with_norm ℂ (euclid n x) (euclid n z),
       norm_nonneg (euclid n x)]
@@ -59,7 +59,7 @@ abbrev PeakAtEverySpherePoint := @exercise_1_1_4
 theorem p017_l27 {x : Space 2} :
     x ∈ frontier (UnitPolydisc 2) ↔
       (‖x 0‖ = 1 ∧ ‖x 1‖ ≤ 1) ∨ (‖x 0‖ ≤ 1 ∧ ‖x 1‖ = 1) := by
-  rw [frontier, isOpen_ball.interior_eq, closure_ball _ one_ne_zero, mem_sdiff,
+  rw [frontier, isOpen_ball.interior_eq, closure_ball _ one_ne_zero, Set.mem_sdiff,
     p013_l32, mem_closedBall, dist_pi_le_iff one_pos.le]
   simp only [Fin.forall_fin_two, Pi.zero_apply, dist_zero_right]
   constructor
@@ -141,7 +141,7 @@ theorem exercise_1_4_2_c :
       refine ⟨?_, ?_, ?_⟩ <;> nlinarith
     · rintro ⟨h,k,e⟩
       have hq : z 0 ^ 2 + z 1 ^ 2 = 1 := by
-        ext <;> simp [sq, h, k] <;> nlinarith
+        apply Complex.ext <;> simp [sq, h, k] <;> nlinarith
       have hp := (norm_nonneg _).trans_lt hz
       have hd := norm_pos_iff.mp hp
       let t := z 1 / (1 + z 0)

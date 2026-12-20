@@ -16,7 +16,7 @@ lemma cylindricalInside (p : ℕ) (r : ℝ) : inside (cylindricalCoeff p) r := b
   have h : (1:ℝ) ≤ (k+p).factorial := by exact_mod_cast Nat.factorial_pos _
   rw [Power,p106_l65,cylindricalCoeff,abs_mul,abs_pow,abs_of_pos (by positivity)]
   field_simp
-  exact le_mul_of_one_le_right (by positivity) h
+  nlinarith [mul_le_mul_of_nonneg_left h (pow_nonneg (abs_nonneg z) k)]
 
 lemma cylindricalValue (p : ℕ) (z : ℝ) :
     OrderedSum (Power (cylindricalCoeff p) z) (auxiliaryB p z) := by
@@ -27,9 +27,11 @@ lemma cylindricalValue (p : ℕ) (z : ℝ) :
 theorem p287_l34 (p : ℕ) (x : ℝ) :
     OrderedSum (fun k => (-1:ℝ)^k/(k.factorial*(k+p).factorial:ℝ)*(x/2)^(2*k+p))
       (cylindrical p x) := by
-  convert scaleOrdered ((x/2)^p) (cylindricalValue p (-(x/2)^2)) using 1
+  convert! scaleOrdered ((x/2)^p) (cylindricalValue p (-(x/2)^2)) using 1
   ext k
-  rw [Power,p106_l65,cylindricalCoeff,pow_add,pow_mul,neg_pow]; ring
+  rw [Power,p106_l65,cylindricalCoeff,pow_add,pow_mul,neg_pow]; ring_nf
+  rw [show (-1/4:ℝ) = -1*(1/4) by ring, mul_pow]; ring
+  all_goals rfl
 
 lemma auxiliaryBDeriv (p : ℕ) (z : ℝ) :
     HasDerivAt (auxiliaryB p) (auxiliaryB (p+1) z) z := by
@@ -61,12 +63,12 @@ lemma auxiliaryBShift (p : ℕ) (z : ℝ) :
 lemma scaledBDeriv (p : ℕ) (x : ℝ) :
     HasDerivAt (fun y => auxiliaryB p (-(y/2)^2))
       (-(x/2)*auxiliaryB (p+1) (-(x/2)^2)) x := by
-  convert (auxiliaryBDeriv p _).comp x (((hasDerivAt_id' x).div_const 2).pow 2).neg using 1
-  norm_num; ring
+  convert! (auxiliaryBDeriv p _).comp x (((hasDerivAt_id' x).div_const 2).pow 2).neg using 1
+  all_goals norm_num [Pi.pow_def,Pi.neg_def,Function.comp_def] <;> ring
 
 -- @287:47-49 BesselOrderZeroDerivative
 theorem exercise_4_5_11_a (x : ℝ) : HasDerivAt (cylindrical 0) (-cylindrical 1 x) x := by
-  simpa [cylindrical] using scaledBDeriv 0 x
+  unfold cylindrical; simpa using! scaledBDeriv 0 x
 
 lemma cylindricalShift (p : ℕ) (x : ℝ) :
     cylindrical p x + cylindrical (p+2) x = (p+1:ℝ)*(x/2)^p*auxiliaryB (p+1) (-(x/2)^2) := by
@@ -76,9 +78,9 @@ lemma cylindricalShift (p : ℕ) (x : ℝ) :
 -- @287:50-53 BesselAdjacentOrderDerivative
 theorem exercise_4_5_11_b (p : ℕ) (x : ℝ) :
     HasDerivAt (cylindrical (p+1)) ((cylindrical p x-cylindrical (p+2) x)/2) x := by
-  convert (((hasDerivAt_id' x).div_const 2).pow (p+1)).mul (scaledBDeriv (p+1) x) using 1
+  convert! (((hasDerivAt_id' x).div_const 2).pow (p+1)).mul (scaledBDeriv (p+1) x) using 1
   rw [show cylindrical p x = _ from eq_sub_of_add_eq (cylindricalShift p x)]
-  simp only [cylindrical,pow_succ,Nat.cast_add,Nat.cast_one,Nat.add_sub_cancel]
+  simp only [Pi.pow_apply,Pi.mul_apply,cylindrical,pow_succ,Nat.cast_add,Nat.cast_one,Nat.add_sub_cancel]
   ring
 
 lemma cylindricalDiff (p : ℕ) (x : ℝ) : DifferentiableAt ℝ (cylindrical p) x := by
@@ -93,7 +95,7 @@ lemma cylindricalFirst (p : ℕ) (x : ℝ) :
   | succ p =>
     rw [(exercise_4_5_11_b p x).deriv,show cylindrical p x = _ from
       eq_sub_of_add_eq (cylindricalShift p x)]
-    simp only [cylindrical,pow_succ,Nat.cast_add,Nat.cast_one]
+    simp only [Pi.pow_apply,Pi.mul_apply,cylindrical,pow_succ,Nat.cast_add,Nat.cast_one]
     ring
 
 -- @287:54-57 CylindricalDifferentialEquation
@@ -113,6 +115,7 @@ theorem exercise_4_5_11_c (p : ℕ) (x : ℝ) :
   have h := (hasDerivAt_id' x).mul d.hasDerivAt
   have k := ((cylindricalDiff p x).hasDerivAt.const_mul (p:ℝ)).sub
     ((hasDerivAt_id' x).mul (cylindricalDiff (p+1) x).hasDerivAt)
+  simp only [Pi.mul_def] at h
   rw [show (fun y => y*deriv (cylindrical p) y) =
     (fun y => p*cylindrical p y-y*cylindrical (p+1) y) from funext (cylindricalFirst p)] at h
   have u := h.unique k

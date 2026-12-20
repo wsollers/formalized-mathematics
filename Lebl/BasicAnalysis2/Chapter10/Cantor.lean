@@ -1,6 +1,8 @@
 import Lebl.BasicAnalysis2.Chapter10.Outer
 import Mathlib.Topology.Instances.CantorSet
 import Mathlib.Analysis.Real.Cardinality
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.MeasureTheory.Integral.Prod
 
 noncomputable section

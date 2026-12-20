@@ -20,7 +20,10 @@ theorem p063_l07 (x y z : ℂ) :
   refine ⟨⟨convex_convexHull _ _,subset_convexHull _ _ (by simp),
     subset_convexHull _ _ (by simp),subset_convexHull _ _ (by simp)⟩,?_⟩
   rintro S ⟨k,a,b,c⟩
-  exact convexHull_min (by simp [a,b,c]) k
+  apply convexHull_min _ k
+  intro t ht
+  simp only [mem_insert_iff,mem_singleton_iff] at ht
+  rcases ht with rfl|rfl|rfl <;> assumption
 abbrev LeastTriangle := @p063_l07
 
 def p063_l10 (x y z : ℂ) := 0 < ((z-x)*conj (y-x)).im
@@ -75,7 +78,7 @@ theorem p065_l89 (t : ℝ) :
   have e : (t : ℂ) - I ≠ 0 := sub_ne_zero.mpr fun h => by
     simpa using congrArg Complex.im h
   field_simp
-  linear_combination -Complex.I_sq
+  linear_combination Complex.I_sq
 abbrev RationalizeBottomEdge := p065_l89
 
 theorem exercise_3_2_9 :
@@ -85,7 +88,7 @@ theorem exercise_3_2_9 :
     wedgeIntegral x y g + wedgeIntegral y x g = 2*Real.pi*I ∧
     0 ∈ Rectangle x y ∧ ¬ DifferentiableAt ℂ g 0 := by
   intro x y g
-  refine ⟨?_,by norm_num [Rectangle,x,y],?_⟩
+  refine ⟨?_,by norm_num [Rectangle,x,y,Complex.mem_reProdIm],?_⟩
   swap
   · intro h
     have k : DifferentiableAt ℂ (fun z : ℂ => z ^ (-1:ℤ)) 0 := by simpa [g] using h
@@ -102,6 +105,7 @@ theorem exercise_3_2_9 :
     rw [← d, show (1:ℂ)+t*I = I*(t-I) by linear_combination Complex.I_sq,
       show (-1:ℂ)+t*I = I*(t+I) by linear_combination -Complex.I_sq]
     simp [mul_inv,← mul_assoc, I_ne_zero, mul_comm, mul_left_comm, mul_assoc]
+    simp [← mul_assoc,sub_eq_add_neg]
   have eval : ∀ a b : ℝ → ℂ, Continuous a → Continuous b →
       (∀ t, a t - b t = 2*I*j t) →
       (∫ t in (-1:ℝ)..1, a t) - (∫ t in (-1:ℝ)..1, b t) = Real.pi*I := by
@@ -118,7 +122,7 @@ theorem exercise_3_2_9 :
     (fun t h => by simpa using congrArg Complex.re h)))
     (continuous_const.mul (Continuous.inv₀ (by fun_prop)
     (fun t h => by simpa using congrArg Complex.re h))) e
-  simp only [intervalIntegral.integral_const_mul] at H
+  simp only [Pi.mul_def,intervalIntegral.integral_const_mul] at H
   norm_num [x,y,g,wedgeIntegral,smul_eq_mul,← sub_eq_add_neg,
     intervalIntegral.integral_symm (-1:ℝ) 1]
   linear_combination E + H
@@ -187,7 +191,7 @@ abbrev ConeFilledSegment := @exercise_3_2_14
 
 theorem exercise_3_2_15 (h : StarLike U) : IsConnected U := by
   obtain ⟨p,hp,c⟩ := h
-  exact (c.isPathConnected ⟨p,hp⟩).isConnected
+  exact (c.isPathConnected hp).isConnected
 abbrev StarConnected := @exercise_3_2_15
 
 theorem exercise_3_2_16_a {ι : Type*} [Nonempty ι] {S : ι → Set ℂ}
@@ -211,7 +215,7 @@ theorem exercise_3_2_16_b : ∃ A B C : Set ℂ, Convex ℝ A ∧ Convex ℝ B �
   have hq : q ∉ A ∪ B ∪ C := by norm_num [A,B,C,q,Complex.div_re,Complex.div_im]
   have h : ∃ t : ℝ, 1 < t ∧ q + t • (q-p) ∈ A ∪ B ∪ C := by
     have outside : p.re ≠ 1/4 ∨ p.im ≠ 1/4 := by
-      simp [A,B,C] at hp; grind
+      simp [A,B,C] at hp; by_contra! k; rcases hp with (u|u)|u <;> linarith [k.1,k.2]
     by_cases l : 1/4 < p.re
     · obtain ⟨t,ht⟩ := exists_gt (max 1 (1/(p.re-1/4)))
       have u := (div_lt_iff₀ (by linarith : 0 < p.re-1/4)).mp (max_lt_iff.mp ht).2
@@ -228,7 +232,7 @@ theorem exercise_3_2_16_b : ∃ A B C : Set ℂ, Convex ℝ A ∧ Convex ℝ B �
     exact ⟨t,(max_lt_iff.mp ht).1,.inr (by simp [C,q,Complex.div_re,Complex.div_im]; nlinarith)⟩
   obtain ⟨t,ht,hy⟩ := h
   have v := k hy (show 0 ≤ t/(1+t) by positivity) (show 0 ≤ 1/(1+t) by positivity)
-    (by field_simp)
+    (by field_simp <;> ring)
   apply hq
   convert v using 1
   rw [Complex.real_smul,Complex.real_smul,Complex.real_smul]

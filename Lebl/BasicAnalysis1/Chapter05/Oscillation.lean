@@ -18,7 +18,7 @@ theorem RI.sq (h : RI f a b) : RI (fun x => (f x)^2) a b := by
     rw [(p182_l03 p (f := g)).2,(p182_l03 p (f := f)).2]
     have z (p : Part a b) (w : ℝ → ℝ → ℝ) :
         2*M*p.sum w = p.sum (fun x y => 2*M*w x y) := by
-      clear t k h
+      clear * - p M w
       induction p with
       | point => simp [Part.sum]
       | cell => simp [Part.sum,mul_assoc]
@@ -53,8 +53,8 @@ theorem waveArea (n : ℕ) (i : 0 < n) (a b : ℝ) :
   rw [everywhere (F := fun t => -cos (n*t)/(n:ℝ)) (by unfold wave; fun_prop) ?_]
   · ring
   intro t
-  convert (((hasDerivAt_id' t).const_mul (n:ℝ)).cos.neg.div_const n) using 1
-  unfold wave; field_simp; ring
+  convert! (((hasDerivAt_id' t).const_mul (n:ℝ)).cos.neg.div_const n) using 1
+  unfold wave; field_simp <;> ring
 
 theorem waveEstimate (p : Part a b) (h : RI f a b) :
     ∃ C : ℝ, ∀ n : ℕ, 0 < n →
@@ -64,7 +64,7 @@ theorem waveEstimate (p : Part a b) (h : RI f a b) :
   | @cell x y e =>
     let m := lo f x y
     let M := hi f x y
-    refine ⟨|m|*2,fun n hn => ?_⟩
+    refine ⟨|m| * 2,fun n hn => ?_⟩
     have k := lemma_5_2_7 e.le (f := wave n) (by unfold wave; fun_prop)
     have u := (h.mul k).sub (k.scale m).1
     have j := p185_l74 u.1 (M := M-m) (by
@@ -73,7 +73,7 @@ theorem waveEstimate (p : Part a b) (h : RI f a b) :
       exact (mul_le_of_le_one_right (sub_nonneg.mpr (h.2.1.localBounds t ht).1)
         (abs_sin_le_one _)).trans (by exact sub_le_sub (h.2.1.localBounds t ht).2 le_rfl))
     rw [u.2] at j
-    have r : |area (fun t => m*wave n t) x y| ≤ |m|*2/n := by
+    have r : |area (fun t => m*wave n t) x y| ≤ |m| * 2/n := by
       rw [(k.scale m).2,waveArea n hn,abs_mul,abs_div,Nat.abs_cast,← mul_div_assoc]
       have v : |-cos (n*y)+cos (n*x)| ≤ 2 := by
         refine (abs_add_le _ _).trans ?_
@@ -174,10 +174,10 @@ theorem exercise_5_3_12_b :
   refine ⟨F,((theorem_5_3_3 u).1.add (by unfold r; fun_prop)),fun x hx q d => ?_⟩
   by_cases i : x ∈ Ioo (0:ℝ) 1
   · have t : DifferentiableAt ℝ r x :=
-      (differentiableAt_id.mul (differentiableAt_const.sub differentiableAt_id)).sqrt
+      (differentiableAt_id.mul ((differentiableAt_const (1:ℝ)).sub differentiableAt_id)).sqrt
         (mul_pos i.1 (sub_pos.mpr i.2)).ne'
     apply exercise_5_3_12_a h i (j x hx q)
-    simpa [F] using d.sub t.differentiableWithinAt
+    simpa [F,Pi.sub_def] using! d.sub t.differentiableWithinAt
   have e : x = 0 ∨ x = 1 := by
     simp only [mem_Icc,mem_Ioo] at hx i; grind
   let D := derivWithin F (Icc 0 1) x

@@ -20,9 +20,9 @@ theorem p099_l10 (h : IsOpen s) (f : X ι → ℝ) :
     IsOpen (s \ RelativeSupport s f) ∧
     ∀ x ∈ s \ RelativeSupport s f, ∀ᶠ y in 𝓝 x, f y = 0 := by
   have e : s \ RelativeSupport s f = s \ closure (s ∩ support f) := by
-    ext; simp [RelativeSupport,p099_l05]; tauto
+    ext; simp [RelativeSupport,p099_l05]
   rw [e]
-  have k := h.sdiff isClosed_closure
+  have k : IsOpen (s \ closure (s ∩ support f)) := h.sdiff isClosed_closure
   exact ⟨k,fun _ hx => (k.eventually_mem hx).mono fun y hy =>
     notMem_support.mp fun z => hy.2 (subset_closure ⟨hy.1,z⟩)⟩
 abbrev OffSupport := @p099_l10 -- 99:9-12 The relative complement is open and the function vanishes locally there.
@@ -99,7 +99,7 @@ theorem p101_l23 [Nonempty ι] (hs : IsCompact s) (k : Limited s f)
       have m := frontier_subset_iff_isClosed.mpr isClosed_Icc z
       by_contra p
       apply z.2
-      apply interior_maximal (s := OpenBox a b) (fun y hy =>
+      apply interior_maximal (t := OpenBox a b) (s := Icc a b) (fun y hy =>
         ⟨fun i => (hy i trivial).1.le,fun i => (hy i trivial).2.le⟩)
         (isOpen_set_pi finite_univ fun _ _ => isOpen_Ioo)
       intro i _
@@ -122,8 +122,8 @@ theorem p101_l23 [Nonempty ι] (hs : IsCompact s) (k : Limited s f)
   intro x hx
   by_contra u
   obtain ⟨m,w⟩ := p x hx.1 u
-  exact hx.2 ⟨fun i => by by_cases t : i = j.1 <;> simp [t,w,m.1],
-    fun i => by by_cases t : i = j.1 <;> simp [t,w,m.2]⟩
+  exact hx.2 ⟨fun i => by by_cases t : i = j.1 <;> simp [t,w,m.1 i],
+    fun i => by by_cases t : i = j.1 <;> simp [t,w,m.2 i]⟩
 abbrev AllocateFaces := @p101_l23 -- 101:23-24 Assign a nonzero point to just one incident face; each summand then lives on a flat subrectangle and has integral zero.
 
 lemma carry (r : Riemann t f) (n : volume (frontier t) = 0) (hs : IsCompact s)
@@ -241,9 +241,11 @@ lemma wholeValue (r : Riemann (Icc a b) f) (k : tsupport f ⊆ Icc a b) :
     Whole f = RInt (Icc a b) f :=
   (exercise_10_1_9 r k (isCompact_Icc.of_isClosed_subset isClosed_closure k) Subset.rfl).2
 theorem p100_l62 (h : HasCompactSupport f) (c : Continuous f) : Boxed f := by
-  obtain ⟨a,u⟩ := (show IsCompact (tsupport f) from h).bddBelow
-  obtain ⟨b,v⟩ := (show IsCompact (tsupport f) from h).bddAbove
-  exact ⟨a,b,fun _ hx => ⟨u hx,v hx⟩,theorem_10_1_15 isCompact_Icc c.continuousOn⟩
+  have k (i : ι) := (show IsCompact (tsupport f) from h).image (continuous_apply i)
+  choose a u using fun i => (k i).bddBelow
+  choose b v using fun i => (k i).bddAbove
+  exact ⟨a,b,fun _ hx => ⟨fun i => u i (mem_image_of_mem _ hx),
+    fun i => v i (mem_image_of_mem _ hx)⟩,theorem_10_1_15 isCompact_Icc c.continuousOn⟩
 abbrev CompactIntegralExists := @p100_l62 -- 100:62-65 A continuous function of compact support has a whole-space integral.
 
 theorem exercise_10_1_12 (T : ℕ → Set (X ι)) (mono : Monotone T) (cover : s = ⋃ n, T n)

@@ -22,7 +22,7 @@ theorem p007_l21_counterexample :
 abbrev EmptyFamilyObstruction := p007_l21_counterexample
 
 theorem p007_l21_corrected (T : TopologicalSpace ℝ) :
-    (∀ s : Set ℝ, IsOpen[T] s ↔ IsOpen s) ↔ T = inferInstance :=
+    (∀ s : Set ℝ, IsOpen[T] s ↔ IsOpen s) ↔ T = (inferInstance : TopologicalSpace ℝ) :=
   TopologicalSpace.ext_iff.symm
 
 abbrev FullOpenFamily := p007_l21_corrected

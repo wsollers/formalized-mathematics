@@ -24,7 +24,7 @@ theorem p297_l48 : Solves Prod.snd univ univ 0 1 Real.exp ∧
   refine ⟨⟨fun _ _ => trivial,Real.exp_zero,fun x _ => (Real.hasDerivAt_exp x).hasDerivWithinAt⟩,
     fun _ _ => trivial,by simp,fun x _ => ?_⟩
   apply HasDerivAt.hasDerivWithinAt
-  convert ((hasDerivAt_id' x).pow 2).neg.exp using 1
+  convert! ((hasDerivAt_id' x).fun_pow 2).neg.exp using 1
   simp [along]; ring
 abbrev ExponentialAndGaussian := p297_l48 -- 297:48-50 Both linear laws have explicit global solutions normalized at zero.
 
@@ -199,13 +199,13 @@ theorem exercise_7_6_7 :
     Picard squareLaw 0 1 2 = (fun x => 1+x+x^2+x^3/3) ∧
     ∃ h : ℝ, 0 < h ∧ ∀ x : ℝ, |x| < h → SeqLim (fun n => Picard squareLaw 0 1 n x) (1/(1-x)) := by
   have a : Picard squareLaw 0 1 1 = (fun x => 1+x) := by
-    apply stepPoly (p247_l67 squareLaw 0 1) (by simp [along,squareLaw]) (by simp)
+    apply stepPoly (p247_l67 squareLaw 0 1) (by unfold along squareLaw; fun_prop) (by simp)
     intro x; simpa [along,squareLaw] using (hasDerivAt_id' x).const_add 1
   refine ⟨rfl,a,?_,?_⟩
   · apply stepPoly a (by unfold along squareLaw; fun_prop) (by norm_num)
     intro x
     have d := hasDerivAt_id' x
-    convert ((d.const_add 1).add (d.pow 2)).add ((d.pow 3).div_const 3) using 1
+    convert! ((d.const_add 1).add (d.fun_pow 2)).add ((d.fun_pow 3).div_const 3) using 1
     simp [along,squareLaw]; ring
   obtain ⟨r,M,L,B,_,p,q⟩ := p251_l17
   let h := GuaranteedRadius r M L
@@ -219,7 +219,7 @@ theorem exercise_7_6_7 :
   have b := w pole ⟨fun _ _ => trivial,example_6_3_4.1.2.1,
     fun x hx => (example_6_3_4.1.2.2 x (l hx)).mono l⟩
   refine ⟨h,i,fun x hx => ?_⟩
-  have hx' : x ∈ win 0 h := by simpa [winIff] using hx.le
+  have hx' : x ∈ win 0 h := by simpa [winIff,abs_le] using hx.le
   change SeqLim _ (pole x)
   rw [← (e.symm.trans b) hx']
   exact t x hx'

@@ -41,7 +41,7 @@ lemma fillDiscrete (o : IsOpen U) (u : IsOpen (U \ S))
 theorem exercise_5_2_1 (c : IsClosed S) (s : ∀ p ∈ S, ∀ᶠ z in 𝓝[≠] p, z ∉ S)
     (d : Holomorphic f Sᶜ) (b : MapsTo f Sᶜ (ball 0 1)) :
     ∃ a, ∀ z ∉ S, f z = a := by
-  have h : Holomorphic f (univ \ S) := by simpa using d
+  have h : Holomorphic f (univ \ S) := by simpa [Set.compl_eq_univ_sdiff] using d
   obtain ⟨F,D,E,B⟩ := fillDiscrete isOpen_univ (isOpen_univ.sdiff c)
     (fun p _ => s p) h (M := 1) (fun _ hz => (mem_ball_zero_iff.mp (b hz.2)).le)
   obtain ⟨a,m⟩ := boundedConstant (f := F) (fun z => D z trivial) (fun z => B z trivial)
@@ -85,18 +85,18 @@ private lemma sineBoundary (z : ℂ) (h : 1 ≤ |z.im| ∨ |Real.sin z.re| = 1) 
       have b := norm_sub_norm_le (exp (z*I)) (exp (-z*I))
       rw [norm_sub_rev] at b
       simp only [norm_exp,mul_I_re,neg_im,neg_neg] at a b
+      rw [neg_mul] at a b
       rw [Complex.sin,norm_div,norm_mul,norm_I,mul_one]
       norm_num
       rcases le_total 0 z.im with u|u
       · rw [abs_of_nonneg u]; linarith
       · rw [abs_of_nonpos u,neg_neg]; linarith
-    have l : Real.exp (-|z.im|) ≤ 1 := by simpa using
-      Real.exp_le_exp.mpr (neg_nonpos.mpr (abs_nonneg z.im))
+    have l : Real.exp (-|z.im|) ≤ 1 := by simpa using Real.exp_le_exp.mpr (neg_nonpos.mpr (abs_nonneg z.im))
     linarith [Real.add_one_le_exp |z.im|]
   have B := abs_re_le_norm (sin z)
   have E : (sin z).re = Real.sin z.re * Real.cosh z.im := by
     rw [Complex.sin_eq,← ofReal_sin,← ofReal_cos,← ofReal_cosh,← ofReal_sinh]
-    simp [mul_re,mul_im]
+    simp [mul_re,mul_im,← ofReal_sin]
   rw [E,abs_mul,h,one_mul,Real.cosh_eq] at B
   have G := (le_abs_self _).trans B
   rcases le_total 0 z.im with u|u

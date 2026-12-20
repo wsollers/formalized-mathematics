@@ -3,7 +3,7 @@ import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.Pompeiu
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter04
 open Complex Set Filter MeasureTheory Metric Bornology Chapter01 Chapter02 Chapter03
-open Real (π)
+open scoped Real
 open scoped Topology ComplexConjugate
 variable {U V S : Set ℂ} {A : List (ℤ × Track univ)} {p : ℂ} {f : ℂ → ℂ}
 
@@ -93,7 +93,7 @@ lemma cuspRegular : RegularPath cusp (-1) 1 := by
   · have h : RegularPath (fun t => (t:ℂ)+(t:ℂ)^2*I) 0 1 := by
       refine .arc one_pos (fun t => 1 + 2*(t:ℂ)*I) (by fun_prop) (by fun_prop) ?_ ?_
       · intro t _
-        simpa using (realD t).add (((realD t).pow 2).mul_const I)
+        simpa using! (realD t).add (((realD t).pow 2).mul_const I)
       · intro _ t _ e
         simpa using congrArg Complex.re e
     exact h.congr fun t ht => (cuspRight ht.1).symm
@@ -122,7 +122,7 @@ theorem exercise_4_7_2 : RegularPath cusp (-1) 1 ∧ InjOn cusp (Icc (-1) 1) ∧
   by_cases a : A = 0
   · obtain ⟨t,ht,u⟩ := ((L.filter_mono (nhdsWithin_le_nhds : 𝓝[<] 0 ≤ 𝓝 (0:ℝ))).and
       self_mem_nhdsWithin).exists
-    exact (show t < 0 from u).ne (J ht (mem_of_mem_nhds L)
+    exact (show t < 0 from u).ne (J ht L.self_of_nhds
       (by rw [cuspLeft (show t ≤ 0 from le_of_lt u),cuspLeft le_rfl]; simp [a]))
   let g := fun t : ℝ => -(t+(B/A)*t^2)
   have T : Tendsto g (𝓝 0) (𝓝 0) := by
@@ -135,7 +135,7 @@ theorem exercise_4_7_2 : RegularPath cusp (-1) 1 ∧ InjOn cusp (Icc (-1) 1) ∧
   have b : 0 < t := u
   have c : g t < 0 := by unfold g; nlinarith [mul_pos b v]
   exact (c.trans b).ne (J r l (by
-    rw [cuspLeft c.le,cuspRight b.le]; simp [pow_two,g]; field_simp; ring))
+    rw [cuspLeft c.le,cuspRight b.le]; simp [pow_two,g]; field_simp))
 abbrev CuspDefeatsProjections := exercise_4_7_2
 
 def folded (t : ℝ) : ℂ := -(|t|:ℝ)
@@ -170,6 +170,7 @@ theorem exercise_4_7_3 : RegularPath folded (-1) 1 ∧ ¬ InjOn folded (Icc (-1)
     refine ⟨c (ball_subset_ball d.1.le a),?_⟩
     rintro ⟨q,_,rfl⟩
     simp [folded,Slit,p091_l15,mem_slitPlane_iff,abs_nonneg] at k
+    exact (abs_nonneg _).not_gt k
   have j (z) (hz : z ∈ S) (a : z ∈ ball (0:ℂ) s) : z ∈ T := by
     refine ⟨a,?_⟩
     by_contra q
@@ -178,9 +179,9 @@ theorem exercise_4_7_3 : RegularPath folded (-1) 1 ∧ ¬ InjOn folded (Icc (-1)
       ((by simpa [mem_ball] using a : ‖z‖ < s).trans d.2)
     apply hz.2
     refine ⟨z.re,⟨(abs_lt.mp i).1.le,(abs_lt.mp i).2.le⟩,?_⟩
-    ext <;> simp [folded,abs_of_nonpos q.1,q.2]
+    apply Complex.ext <;> simp [folded,abs_of_nonpos q.1,q.2]
   have p : (↑(s/2) : ℂ) ∈ ball (0:ℂ) s := by
-    simp [mem_ball,abs_of_pos (half_pos l),half_lt_self l]
+    simp [mem_ball,abs_of_pos l,half_lt_self l]
   have J : StarConvex ℝ ((s/2:ℝ):ℂ) Slit := by
     intro z hz a b ha hb e
     rw [Slit,p091_l15,mem_slitPlane_iff] at hz ⊢

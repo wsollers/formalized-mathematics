@@ -36,9 +36,10 @@ lemma hull_bound_norm (h : p090_l48 K U) : IsCompact (closure (definition_2_6_1 
 lemma hull_nonempty (h : x ∈ closure (definition_2_6_1 U K)) : (closure K).Nonempty := by
   obtain ⟨z,hz⟩ := closure_nonempty_iff.mp ⟨x,h⟩
   by_contra e
-  have t := hz.2 (fun _ => 1) differentiableOn_const 0 (fun y hy =>
+  have t := hz.2 (fun _ => 1) (differentiableOn_const _) 0 (fun y hy =>
     (e ⟨y,subset_closure hy⟩).elim)
   simp at t
+  exact not_le_of_gt zero_lt_one t
 
 lemma hull_strict (h : p090_l48 K U) (hx : x ∈ closure (definition_2_6_1 U K))
     {f : Space n → ℂ} (d : Differentiable ℂ f) {r : ℝ} (b : ∀ z ∈ U, ‖f z‖ < r) :
@@ -99,7 +100,7 @@ theorem exercise_2_6_4 (r : Fin n → ℝ) (hr : ∀ i, 0 ≤ r i) (t : ∀ i, r
     have ey : D y = x := by
       funext i
       by_cases e : r i = 0
-      · have a := hx i; rw [e, norm_nonpos_iff] at a; simp [D,y,a,e]
+      · have a := hx i; rw [e, norm_le_zero_iff] at a; simp [D,y,a,e]
       · exact mul_div_cancel₀ _ (by exact_mod_cast e)
     have hy : y ∈ closure (definition_1_1_1 0 u) := by
       rw [closed_box]
@@ -136,12 +137,13 @@ theorem exercise_2_6_6 {I : Set (Fin n)} (hi : I.Nonempty) (hj : Iᶜ.Nonempty)
     intro l
     by_cases e : l = j
     · subst l; simp [x]; fun_prop
-    · simp [x,Pi.single_apply,e]
+    · simp [x,Pi.single_apply,e] <;> fun_prop
   have hit : x b ∈ p049_l09 I a b := by
     apply bnd.2
     apply mem_closure_iff_nhdsWithin_neBot.mpr
     have m : Tendsto x (𝓝[<] b) (𝓝[definition_2_6_1 (p049_l09 I a b) K] x b) := by
-      apply tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_mem lin.continuousAt.continuousWithinAt
+      apply tendsto_nhdsWithin_iff.mpr
+      refine ⟨lin.continuousAt.continuousWithinAt.tendsto,?_⟩
       filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (lt_mem_nhds hb.1)] with t ht pt
       have bt (l) : ‖x t l‖ < b := by
         by_cases e : l = j
@@ -188,6 +190,7 @@ theorem exercise_2_6_7 (h : p098_l96 U) {f : Space n → ℂ}
   intro he
   change f x = 0 at he
   simp [he] at k
+  exact not_le_of_gt zero_lt_one k
 abbrev HolomorphicDeleteZeroSet := @exercise_2_6_7
 
 lemma hull_push {F : Space n → Space n} (m : MapsTo F U V)
@@ -250,7 +253,7 @@ theorem exercise_2_6_14 (hx : x ∈ U) (outside : x ∉ definition_2_6_1 U K)
     · rw [norm_mul,norm_pow,norm_div,norm_real,norm_real,Real.norm_eq_abs,
         Real.norm_eq_abs,abs_of_pos he,abs_of_pos hr,mul_comm]
       exact ((div_lt_iff₀ he).mp hk).le
-  · exact ⟨fun _ => (B:ℂ),differentiableOn_const,fun z hz => (e ⟨z,hz⟩).elim,
+  · exact ⟨fun _ => (B:ℂ),differentiableOn_const _,fun z hz => (e ⟨z,hz⟩).elim,
       by simpa using le_abs_self B⟩
 abbrev AmplifyHullSeparation := @exercise_2_6_14
 

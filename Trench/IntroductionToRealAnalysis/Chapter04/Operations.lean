@@ -24,7 +24,7 @@ theorem example_4_3_27 :
     let z := fun n => (-1:ℝ)^(n+1)/√(idx n)
     Conditional z ∧ (∀ n, 1 ≤ |Convolution z z n|) ∧ ¬seriesConv (Convolution z z) := by
   intro z
-  have e : z = fun i => -halfPower i := by ext n; simp [z,halfPower,pow_succ]
+  have e : z = fun i => -halfPower i := by ext n; simp [z,halfPower,pow_succ,neg_div]
   have c : Convolution z z = Convolution halfPower halfPower := by
     ext n; simp [e,Convolution,p104_l38]
   rw [c,e]
@@ -77,7 +77,7 @@ open Lebl.BasicAnalysis1.Chapter05 in
 -- @239:71-81 PositiveIntegralByUnitCells
 theorem exercise_4_3_9 {f : ℝ → ℝ} (u : Ray f a) (p : ∀ z ≥ a, 0 ≤ f z) :
     (∃ L, HasTail f a L) ↔ seriesConv (fun n => area f (a+n) (a+n+1)) := by
-  have e : prefixSum (fun n => area f (a+n) (a+n+1)) = fun n => area f a (a+n) := by
+  have e : prefixSum (fun n => area f (a+n) (a+n+1)) = fun n : ℕ => area f a (a+n) := by
     ext n
     induction n with
     | zero => simp [prefixSum,(point f a).2]
@@ -106,8 +106,8 @@ theorem exercise_4_3_21_c :
   have k (n) : z n ≠ 0 := by unfold z; exact mul_ne_zero (by simp) (by positivity)
   have u (n) : z (n+1)/z n = -2 := by
     rw [div_eq_iff (k n)]; unfold z; rw [pow_succ,pow_succ]; ring
-  refine ⟨k,by simp [eHigh,liftSeq,u]; norm_num,?_⟩
-  simpa [z,mul_pow] using (example_2_5_10 (r := -1*2) (.inr (by norm_num)))
+  refine ⟨k,by simp [eHigh,liftSeq,u]; exact EReal.coe_lt_coe_iff.mpr (by norm_num : (-2:ℝ) < 1),?_⟩
+  simpa only [z,mul_pow] using (example_2_5_10 (r := -1*2) (.inr (by norm_num)))
 -- @241:90-91 SignedRaabeCounterexample
 theorem exercise_4_3_21_d :
     let z := fun n : ℕ => (-1:ℝ)^n
@@ -117,8 +117,8 @@ theorem exercise_4_3_21_d :
   have h : Tendsto (fun n : ℕ => (n:ℝ)*(z (n+1)/z n-1)) atTop atBot := by
     refine ((tendsto_natCast_atTop_atTop (R := ℝ)).atTop_mul_const_of_neg
       (by norm_num : (-2:ℝ) < 0)).congr' (Eventually.of_forall fun n => ?_)
-    unfold z; rw [pow_succ,mul_div_cancel_left₀ _ (by simp)]; ring
-  rw [exercise_2_3_14_b.mp h]; norm_num
+    unfold z; dsimp only; rw [pow_succ,mul_div_cancel_left₀ _ (by simp)]; ring
+  rw [exercise_2_3_14_b.mp h]; simpa using EReal.bot_lt_coe (-1)
 -- @241:92-94 EventuallyOneSign
 theorem exercise_4_3_22 (h : seriesConv x)
     (p : (∀ᶠ n in atTop, 0 ≤ x n) ∨ (∀ᶠ n in atTop, x n ≤ 0)) : absolute x := by
@@ -131,10 +131,10 @@ theorem exercise_4_3_22 (h : seriesConv x)
 theorem exercise_4_3_23 (h : Tendsto (prefixSum x) atTop atTop) (N : ℕ) (J : ℝ) :
     ∃ k : ℕ, 0 < k ∧ J < ∑ i ∈ Finset.Icc N (N+k), x i := by
   obtain ⟨k,p,e⟩ := ((eventually_gt_atTop 0).and
-    ((h.comp (tendsto_atTop_add_const_left atTop N (tendsto_add_atTop_nat 1))).eventually
+    ((h.comp (show Tendsto (fun k : ℕ => N+(k+1)) atTop atTop from tendsto_atTop_mono (fun i => show i ≤ N+(i+1) by omega) tendsto_id)).eventually
       (eventually_gt_atTop (J+prefixSum x N)))).exists
   refine ⟨k,p,?_⟩
-  rw [← Nat.Ico_succ_right,Finset.sum_Ico_eq_sub _ (by omega)]
+  rw [show Finset.Icc N (N+k) = Finset.Ico N (N+k+1) by ext; simp,Finset.sum_Ico_eq_sub _ (by omega)]
   simpa [prefixSum,lt_sub_iff_add_lt,add_assoc] using e
 -- @241:100-101 AbsoluteConvergenceExercise
 abbrev exercise_4_3_24 := @theorem_4_3_19
@@ -160,7 +160,7 @@ theorem exercise_4_3_30_b : Conditional halfPower ∧
     Tendsto (prefixSum (fun i => halfPower i^2)) atTop atTop := by
   refine ⟨example_2_6_6.1,?_⟩
   have e (i : ℕ) : halfPower i^2 = reciprocal i := by
-    simp [halfPower,div_pow,← pow_mul,mul_comm i 2,pow_mul,sq_sqrt (idxPos i).le,reciprocal]
+    unfold halfPower; rw [div_pow,← pow_mul,mul_comm i 2,pow_mul]; simp [sq_sqrt (idxPos i).le,reciprocal]
   simp_rw [e]; exact Real.tendsto_sum_range_one_div_nat_succ_atTop
 
 -- @243:36-38 FinitePermutationInvariance

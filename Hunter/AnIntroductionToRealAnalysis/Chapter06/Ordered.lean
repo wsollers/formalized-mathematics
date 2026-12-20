@@ -138,7 +138,7 @@ theorem theorem_6_32 {r : ℝ≥0∞} (hn : ∀ᶠ n in atTop, u n ≠ 0)
   constructor
   · intro h
     obtain ⟨q, hl, hu⟩ := ENNReal.lt_iff_exists_nnreal_btwn.mp h
-    have hq : 0 < (q : ℝ) := by exact_mod_cast (bot_le.trans_lt hl : (0 : ℝ≥0∞) < q)
+    have hq : 0 < (q : ℝ) := ENNReal.coe_pos.mp (bot_le.trans_lt hl)
     rw [ENNReal.coe_nnreal_eq] at hl
     obtain ⟨M, _, hM⟩ := p094_l78 hq hn (hr.eventually (gt_mem_nhds hl))
     apply absolute_iff.mpr

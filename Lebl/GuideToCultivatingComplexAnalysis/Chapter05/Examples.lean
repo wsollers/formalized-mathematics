@@ -13,7 +13,7 @@ open Set Metric Filter Complex Chapter01 Chapter02 Chapter03 Chapter04
 open scoped Topology
 
 theorem p125_l05 : SimplePole (fun z : ℂ => 1/z) 0 := by
-  simpa [one_div] using p126_l37 (centeredSimple 0)
+  simpa [one_div,Pi.inv_def] using! p126_l37 (centeredSimple 0)
 abbrev ReciprocalAtZero := p125_l05
 
 theorem p125_l06 {f : ℂ → ℂ} {p : ℂ} (d : Isolated f p) (h : ¬Removable f p) :
@@ -73,11 +73,11 @@ theorem exercise_5_1_4 {f : ℂ → ℂ} {p : ℂ} {k : ℕ} {U : Set ℂ}
       exact mul_ne_zero n N
     · intro t ht
       have j : ContDiffAt ℝ 1 G (X i t) := (analytic a D _ (T i ht)).contDiffAt.restrict_scalars ℝ
-      exact (j.comp t (show ContDiffAt ℝ 1 (X i) t by unfold X; fun_prop)).contDiffWithinAt
+      exact (j.comp t (show ContDiffAt ℝ 1 (X i) t by unfold X; exact ofRealCLM.contDiff.contDiffAt.mul contDiffAt_const)).contDiffWithinAt
     · intro t ht
       have j := L _ (T i ht)
       refine ⟨s j,?_⟩
-      rw [Function.comp_apply,e _ j,J.2 (T i ht)]
+      dsimp only; rw [Function.comp_apply,e _ j,J.2 (T i ht)]
       rcases sq_eq_sq_iff_eq_or_eq_neg.mp (H i) with w|w <;>
         simp [X,mul_pow,w,← ofReal_pow]
   · intro i j hij t ht y hy eq
@@ -109,7 +109,7 @@ theorem exercise_5_1_5_order {f : ℂ → ℂ} {p : ℂ} {k : ℕ}
   have a := DFunLike.congr_fun r (1:ℂ)
   have b := DFunLike.congr_fun r I
   have e : deriv f p = 0 := by
-    ext
+    apply Complex.ext
     · simpa [ContinuousLinearMap.comp_apply] using a
     · simpa [ContinuousLinearMap.comp_apply,mul_im,mul_re] using b
   have t := v.1
@@ -143,7 +143,7 @@ theorem p135_l67_counterexample :
       Real.norm_eq_abs,mul_one]
     norm_num
   have J : Tendsto (fun r : ℝ => 2*|r|) atTop atTop :=
-    tendsto_atTop_mono (fun r => by linarith [le_abs_self r,abs_nonneg r]) tendsto_id
+    tendsto_atTop_mono (fun r => by rw [id_eq]; linarith [le_abs_self r,abs_nonneg r]) tendsto_id
   exact not_tendsto_nhds_of_tendsto_atTop J _ L
 abbrev SingularitiesAloneDoNotInvert := p135_l67_counterexample
 
@@ -165,7 +165,9 @@ theorem p136_l58_counterexample :
   refine ⟨U,f,o,withoutPoles o D,⟨2*I,by norm_num [U],by norm_num [f]⟩,?_⟩
   intro j
   apply (Set.not_countable_univ (α := ℝ))
-  refine (j.preimage ofReal_injective).mono fun t _ => ⟨by simp [U],?_⟩
+  apply (j.preimage ofReal_injective).mono
+  intro t _
+  refine ⟨by simp [U],?_⟩
   exact fun h => h.2 (by simp [f])
 abbrev ZeroComponentObstruction := p136_l58_counterexample
 
@@ -210,7 +212,7 @@ theorem example_5_4_5 :
     have v : ZeroOfOrder Q 0 2 :=
       ⟨by decide,A,(factorIff isOpen_univ H trivial).mpr
         ⟨fun _ => 24,fun _ _ => differentiableAt_const _,by norm_num,by simp [Q,mul_comm]⟩⟩
-    simpa using countOnly (mem_ball_self one_pos)
+    simpa [Pi.sub_def] using! countOnly (mem_ball_self one_pos)
       (fun z _ => analytic isOpen_univ H z trivial) v (by intro z _; simp [Q])
   have L (z : ℂ) (l : 46 < ‖z‖) : ‖z^4-P z‖ < ‖z^4‖ := by
     rw [show z^4-P z = -(((12*z^3+24*z^2)+4*z)+6) by unfold P; ring,norm_neg,norm_pow]
@@ -235,7 +237,7 @@ theorem example_5_4_5 :
     norm_num [Q,norm_mul,norm_pow,h] at a b c ⊢
     linarith
   have h : 0 < r := by linarith
-  have j := strictDisc isOpen_univ h (subset_univ _)
+  have j := strictDisc (p := 0) isOpen_univ h (subset_univ _)
     (f := fun z => z^4) (fun _ _ => differentiableAt_fun_id.pow _) D (by
       intro z hz
       exact L z (by rwa [show ‖z‖ = r by simpa [mem_sphere] using hz]))
@@ -257,7 +259,7 @@ theorem p142_l32 :
       count f (ball 0 1) = 0 ∧ f 1 = 0 := by
   intro F G f
   have h (c : ℂ) (u : ‖c‖ < 1) : count (fun z => z-c) (ball 0 1) = 1 := by
-    simpa using countOnly (mem_ball_zero_iff.mpr u)
+    simpa [Pi.sub_def] using! countOnly (mem_ball_zero_iff.mpr u)
       (fun _ _ => analyticAt_id.sub analyticAt_const) (centeredSimple c)
       (fun _ _ => sub_eq_zero.mp)
   have m (c : ℂ) (u : 1 ≤ ‖c‖) : count (fun z => z-c) (ball 0 1) = 0 :=
@@ -312,14 +314,14 @@ theorem example_5_4_8_complex :
     intro z
     simpa [F,dist_eq_norm,abs_of_pos (smallStep n).1] using hn
   · filter_upwards [l.eventually (gt_mem_nhds (sq_pos_of_pos h))] with n hn
-    have E := strictDisc isOpen_univ h (subset_univ _) (f := fun z => z^2)
+    have E := strictDisc (p := 0) isOpen_univ h (subset_univ _) (f := fun z => z^2)
       (fun _ _ => differentiableAt_fun_id.pow _) (D n) (by
         intro z hz
         have a : ‖z‖ = ε := by simpa [mem_sphere] using hz
         simpa [F,norm_pow,a,abs_of_pos (smallStep n).1] using hn)
     simpa [originPower h (by decide : 0 < 2)] using E.symm
   rw [← sq_eq_sq_iff_eq_or_eq_neg,div_pow,I_sq,← ofReal_pow,Real.sq_sqrt (by positivity)]
-  simp [F,stepSize,add_eq_zero_iff_eq_neg]
+  simp [F,stepSize,add_eq_zero_iff_eq_neg,div_eq_mul_inv]
 abbrev ComplexSplitPair := example_5_4_8_complex
 
 theorem exercise_5_4_19_a :
@@ -353,8 +355,8 @@ theorem exercise_5_4_19_a :
     linarith
   have E : Shift (a n) z-(-1) = (stepSize n:ℂ)*(1+z)/(1-(a n:ℂ)*z) := by
     simp only [Shift,p088_l29,conj_ofReal]
-    field_simp [N]
-    <;> simp [a]
+    rw [sub_eq_add_neg,neg_neg,div_add_one N,div_left_inj' N]
+    simp [a]
     <;> ring
   rw [dist_comm,dist_eq_norm,E,norm_div,div_lt_iff₀ (norm_pos_iff.mpr N),norm_mul,
     norm_real,Real.norm_eq_abs,abs_of_pos (smallStep n).1]
@@ -383,7 +385,9 @@ theorem exercise_5_4_19_hint {F : ℕ → ℂ → ℂ} {f : ℂ → ℂ}
   rw [dist_comm (0:ℂ) q] at H
   have v : (1/2:ℂ) ∈ disc := by norm_num [disc,norm_div]
   norm_num [norm_div] at H
-  linarith [B 0 zeroDisc,B _ v]
+  have b₀ := B 0 zeroDisc
+  rw [dist_zero_right] at b₀
+  linarith [B _ v]
 abbrev ClosedDiscLimitUnivalent := @exercise_5_4_19_hint
 
 theorem exercise_5_4_19_b {F : ℕ → ℂ → ℂ} {f : ℂ → ℂ}
@@ -397,7 +401,7 @@ theorem exercise_5_4_19_b {F : ℕ → ℂ → ℂ} {f : ℂ → ℂ}
     rintro ⟨w,m⟩
     exact noFlatInj discOpen i zeroDisc ((discOpen.eventually_mem zeroDisc).mono
       fun z hz => (m z hz).trans (m 0 zeroDisc).symm)
-  have c : IsConnected disc := by rw [unitDisc]; exact isConnected_ball one_pos
+  have c : IsConnected disc := by rw [unitDisc]; exact (convex_ball _ _).isConnected ⟨_,mem_ball_self one_pos⟩
   have E : f '' disc = disc := by
     refine (exercise_5_5_5 discOpen c (by rw [unitDisc]; exact isBounded_ball) D j ?_).trans unitDisc.symm
     intro p hp

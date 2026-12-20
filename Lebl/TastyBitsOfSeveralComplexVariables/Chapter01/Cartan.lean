@@ -35,7 +35,7 @@ theorem p037_l25 (d : ℕ) (S : Finset (MultiIndex n)) (c : MultiIndex n → ℂ
   apply Finset.sum_congr rfl
   intro α hα
   simp only [p018_l35, Pi.smul_apply, smul_eq_mul, mul_pow, Finset.prod_mul_distrib,
-    Finset.prod_pow_eq_pow_sum, ← p018_l79, h α hα]
+    Finset.prod_pow_eq_pow_sum, show ∑ i, α i = d from h α hα]
   ring
 abbrev MonomialDegreeCriterion := @p037_l25
 
@@ -57,8 +57,10 @@ theorem p037_l28 {c : MultiIndex n → ℂ} {z : Space n} {w : ℂ}
     HasSum (fun d => p037_l34 d c (z-a)) w ∧
       ∀ d, ((p018_l79 (n := n)) ⁻¹' {d}).Finite ∧ p037_l23 d (p037_l34 d c) := by
   refine ⟨HasSum.tsum_fiberwise h p018_l79,fun d => ⟨?_,?_⟩⟩
-  · refine (Set.finite_Iic (fun _ : Fin n => d)).subset ?_
-    intro α hα i
+  · refine (Set.finite_range (fun v : Fin n → Fin (d+1) => fun i => (v i).val)).subset ?_
+    intro α hα
+    suffices ∀ i, α i ≤ d from ⟨fun i => ⟨α i, Nat.lt_succ_of_le (this i)⟩, rfl⟩
+    intro i
     change p018_l79 α = d at hα
     rw [← hα]; exact Finset.single_le_sum (f := α) (fun _ _ => Nat.zero_le _)
       (Finset.mem_univ i)
@@ -124,7 +126,7 @@ theorem p038_l61 {d : ℕ} (hd : 2 ≤ d) {P : Space n → Space n}
     have hP : Tendsto (fun t : ℂ => (t^d)⁻¹ • P (X t)) l (𝓝 (P v)) := by
       refine (hc.continuousAt.tendsto.comp hy).congr' ?_
       filter_upwards [ne,hx] with t ht' he
-      rw [comp_apply,← he,homogeneous,inv_smul_smul₀ (pow_ne_zero _ ht')]
+      rw [comp_apply,homogeneous,inv_pow]
     have H := (herr.add hP).add ih
     have e : (0 : Space n) + P v + (k : ℂ) • P v = ((k+1 : ℕ) : ℂ) • P v := by
       rw [Nat.cast_succ,add_smul,one_smul,zero_add,add_comm]
@@ -203,7 +205,7 @@ private lemma cartan_local (hu : IsOpen U) (hb : Bornology.IsBounded U) (ha : a 
       exact (norm_add_le _ _).trans (by linarith [step k])
   obtain ⟨k, hk⟩ := exists_nat_gt (d / ‖v‖)
   have hlow := norm_sub_norm_le ((k : ℂ) • v) (H k x)
-  rw [norm_sub_rev, norm_smul, Complex.norm_natCast] at hlow
+  rw [norm_sub_rev ((k : ℂ) • v) (H k x), norm_smul, Complex.norm_natCast] at hlow
   linarith [err k, small k x hx', (div_lt_iff₀ hv).mp hk]
 
 private lemma cartan (hu : Chapter00.p006_l08 U) (hb : Bornology.IsBounded U) (ha : a ∈ U)
@@ -229,7 +231,7 @@ abbrev CartanUniqueness := @theorem_1_5_1
 theorem exercise_1_5_1 :
     ∃ f : ℂ → ℂ, Differentiable ℂ f ∧ f 0 = 0 ∧ HasDerivAt f 1 0 ∧ f 1 ≠ 1 := by
   refine ⟨fun z => z + z ^ 2, by fun_prop, by simp, ?_, by norm_num⟩
-  simpa using (hasDerivAt_id' (0 : ℂ)).add ((hasDerivAt_id' (0 : ℂ)).pow 2)
+  simpa [Pi.add_def,Pi.pow_def] using! (hasDerivAt_id' (0 : ℂ)).add ((hasDerivAt_id' (0 : ℂ)).pow 2)
 abbrev UnboundedCartanCounterexample := exercise_1_5_1
 
 def p039_l04 (U : Set (Space n)) := Chapter00.p006_l08 U ∧
@@ -327,11 +329,11 @@ theorem corollary_1_5_2 (hu : p039_l04 U) (hv : p039_l04 V)
     have hR : MapsTo R U V := hi.comp (mF.comp (hu.2 s hs))
     have dR : DifferentiableOn ℂ R U :=
       (df.comp (show Differentiable ℂ (fun z : Space n => s • z) by
-        fun_prop).differentiableOn (hu.2 s hs)).const_smul _
+        fun_prop).differentiableOn (hu.2 s hs)).const_smul s⁻¹
     have r0 : R 0 = F 0 := by simp [R, he]
     have dr0 : HasFDerivAt R (fderiv ℂ F 0) 0 := by
-      have hdf : HasFDerivAt F (fderiv ℂ F 0) (s • (0 : Space n)) := by simpa
-      convert (hdf.comp (0 : Space n) ((hasFDerivAt_id (𝕜 := ℂ) (0 : Space n)).const_smul s)
+      have hdf : HasFDerivAt F (fderiv ℂ F 0) (s • (0 : Space n)) := by simpa only [smul_zero] using d0
+      convert! (hdf.comp (0 : Space n) ((hasFDerivAt_id (𝕜 := ℂ) (0 : Space n)).const_smul s)
         ).const_smul s⁻¹ using 1
       ext v; simp [map_smul, inv_smul_smul₀ hs₀]
     have hgd := (dg.differentiableAt (hv.1.1.mem_nhds (mF ha))).hasFDerivAt
@@ -366,7 +368,7 @@ theorem corollary_1_5_2 (hu : p039_l04 U) (hv : p039_l04 V)
         (by rw [Chapter00.p009_l21.2]; exact fun t ht => eqv t ht x (hs hx))
         ).eventuallyEq_of_mem (ball_mem_nhds _ one_pos)
     have hl : HasDerivAt L x 0 := by simpa [L] using (hasDerivAt_id' (0 : ℂ)).smul_const x
-    have hdf : HasFDerivAt F (fderiv ℂ F 0) (L 0) := by simpa [L]
+    have hdf : HasFDerivAt F (fderiv ℂ F 0) (L 0) := by simpa only [L,zero_smul] using d0
     simpa using (((hasDerivAt_id' (0 : ℂ)).smul_const (F x)).congr_of_eventuallyEq eq
       ).unique (hdf.comp_hasDerivAt _ hl)
   intro x hx; funext i
@@ -403,9 +405,9 @@ theorem exercise_1_5_8_a :
     BijOn f (Ioo (-1) 1) (Ioo (-1) 1) ∧ f 0 = 0 ∧ HasDerivAt f 1 0 ∧ f (1/2) ≠ 1/2 := by
   intro f
   have hd (x : ℝ) : HasDerivAt f (1 + (3*x^2 - 5*x^4)/4) x := by
-    convert (hasDerivAt_id' x).add ((((hasDerivAt_id' x).pow 3).mul
+    convert! (hasDerivAt_id' x).add ((((hasDerivAt_id' x).pow 3).mul
       (((hasDerivAt_id' x).pow 2).const_sub 1)).div_const 4) using 1
-    ring
+    simp only [Pi.pow_apply]; ring
   have hm : StrictMonoOn f (Icc (-1) 1) := by
     apply strictMonoOn_of_deriv_pos (convex_Icc _ _) (fun x _ => (hd x).continuousAt.continuousWithinAt)
     intro x hx
@@ -433,7 +435,7 @@ theorem exercise_1_5_8_b (a : ℝ) :
     exact ⟨(lt_div_iff₀ h).mpr (by nlinarith [sq_nonneg (a*t+1/2)]),
       (div_lt_iff₀ h).mpr (by nlinarith [sq_nonneg (a*t-1/2)])⟩
   · have h := (hasDerivAt_id' (0 : ℝ)).const_mul a
-    simpa [f] using h.div ((h.pow 2).const_add 1) (by norm_num)
+    simpa [f,Pi.div_def,Pi.add_def,Pi.pow_def] using! h.div ((h.pow 2).const_add 1) (by norm_num)
 abbrev ArbitraryRealMultiplier := exercise_1_5_8_b
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter01

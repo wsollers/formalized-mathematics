@@ -13,7 +13,10 @@ theorem proposition_8_1_14_i {v : Fin n → V} (h : span ℝ (range v) = ⊤) :
   rw [← Finsupp.range_linearCombination,LinearMap.range_eq_top] at e
   letI := Module.Finite.of_surjective _ e
   refine ⟨inferInstance,?_⟩
-  simpa [Set.finrank,h] using (finrank_range_le_card (R := ℝ) v)
+  have l := finrank_range_le_card (R := ℝ) v
+  change finrank ℝ (span ℝ (range v)) ≤ _ at l
+  rw [h] at l
+  simpa using l
 abbrev SpanningBound := @proposition_8_1_14_i -- 12:52-52 The size of a spanning tuple bounds dimension.
 
 theorem proposition_8_1_14_ii {s : Set V} (h : LinearIndepOn ℝ id s) {x : V}
@@ -117,7 +120,7 @@ abbrev TupleModuleLaws := @exercise_8_1_2 -- 18:19-19 The tuple operations satis
 theorem exercise_8_1_3 (s : Set V) : LinearIndepOn ℝ id s ↔
     ∀ i ∈ s, span ℝ (s \ {i}) < span ℝ s := by
   rw [linearIndepOn_iff_notMem_span]
-  simp only [id_eq,image_id]
+  simp only [image_id,id_eq,Set.image_id']
   refine ⟨fun h i hi => ⟨span_mono diff_subset,fun k => h i hi (k (subset_span hi))⟩,?_⟩
   intro h i hi k
   apply (h i hi).not_ge
@@ -130,13 +133,13 @@ abbrev StrictDropOnDeletion := @exercise_8_1_3 -- 18:20-24 Every deletion shrink
 
 theorem exercise_8_1_10 (b : Basis (Fin n) ℝ V) (y : Fin n → W) :
     ∃ A : V →ₗ[ℝ] W, ∀ x, A x = ∑ i, b.repr x i • y i :=
-  ⟨b.constr ℝ y,fun x => by rw [Basis.constr_apply_fintype]⟩
+  ⟨b.constr ℝ y,fun x => by rw [Basis.constr_apply_fintype]; rfl⟩
 abbrev ExtensionFormula := @exercise_8_1_10 -- 19:7-21 The weighted family formula is linear in the input.
 
 theorem exercise_8_1_11 [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] :
     FiniteDimensional ℝ (V →ₗ[ℝ] W) ∧
     finrank ℝ (V →ₗ[ℝ] W) = finrank ℝ V * finrank ℝ W :=
-  ⟨proposition_8_1_19,Module.finrank_linearMap⟩
+  ⟨proposition_8_1_19,Module.finrank_linearMap ℝ ℝ V W⟩
 abbrev CountOperatorCoordinates := @exercise_8_1_11 -- 19:22-25 Operator dimension counts ordered pairs of basis indices.
 
 theorem p019_l24 (b : Basis (Fin n) ℝ V) (c : Basis (Fin m) ℝ W) (j : Fin n) (k : Fin m) :

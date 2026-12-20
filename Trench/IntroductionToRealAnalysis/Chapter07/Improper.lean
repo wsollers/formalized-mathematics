@@ -29,9 +29,9 @@ theorem exercise_7_2_22_corrected :
     · intro y hy
       have r := sqrt_pos.mpr (v y)
       have t := add_pos hy.1 r
-      convert ((hasDerivAt_id' y).add ((((hasDerivAt_id' y).pow 2).const_add
+      convert! ((hasDerivAt_id' y).add ((((hasDerivAt_id' y).pow 2).const_add
         (x^2)).sqrt (v y).ne')).log t.ne' using 1
-      norm_num; field_simp; ring
+      all_goals norm_num [Pi.add_def,Pi.pow_def] <;> field_simp <;> ring
     · rw [sq_sqrt w,add_sub_cancel,Real.sqrt_one,add_comm _ (1:ℝ)]
       simp [sqrt_sq p.le]
     apply ContinuousOn.log (by fun_prop)
@@ -46,9 +46,9 @@ theorem exercise_7_2_22_corrected :
   have t := (hasDerivAt_id' x).mul ((l.const_add 1).log (by positivity))
   have q := (hasDerivAt_id' x).mul (hasDerivAt_log p.ne')
   unfold capWeight
-  convert (((hasDerivAt_id' x).mul (t.sub q)).sub l).div_const 2 using 1
+  convert! (((hasDerivAt_id' x).mul (t.sub q)).sub l).div_const 2 using 1
   norm_num; field_simp
-  linear_combination (norm := ring_nf) x * (sq_sqrt w.le)
+  linear_combination sq_sqrt w.le
 
 def sineWeight (a x : ℝ) := a*sinc (a*x)
 def squareMass (a R : ℝ) := RegionInt (region 0 R (fun _ => 0) (fun _ => R))
@@ -63,9 +63,9 @@ private lemma dampedBound {R C : ℝ} (p : 0 < R) (q : 0 ≤ C)
       apply Continuous.intervalIntegrable; fun_prop)]
     · simp [F]; ring
     intro t _
-    convert (((((hasDerivAt_id' t).const_mul R).neg.exp).neg.mul_const C).div_const R)
+    convert! (((((hasDerivAt_id' t).const_mul R).neg.exp).neg.mul_const C).div_const R)
       using 1
-    field_simp; ring
+    simp only [Pi.neg_apply,Pi.add_apply,Pi.mul_apply] <;> field_simp <;> ring
   apply (intervalIntegral.abs_integral_le_integral_abs p.le).trans
   apply le_trans (intervalIntegral.integral_mono_on p.le
     (by apply Continuous.intervalIntegrable; fun_prop)
@@ -120,26 +120,26 @@ theorem exercise_7_2_24 {a : ℝ} (p : 0 < a) :
     have Y (y : ℝ) : Has (fun x => F x y) 0 R
         (a/(y^2+a^2)-exp (-(R*y))*tailFactor a R y) := by
       refine calcArea (fun x => -exp (-(x*y))*tailFactor a x y) h.le
-        (by unfold F; fun_prop) ?_ (by simp [tailFactor]; ring)
+        (by unfold F; fun_prop) ?_ (by simp [tailFactor]; ring) (by unfold tailFactor; fun_prop)
       intro x _
       have m := ((hasDerivAt_id' x).const_mul a)
       have l := ((((hasDerivAt_id' x).mul_const y).neg.exp).neg).mul
         (((m.sin.const_mul y).add (m.cos.const_mul a)).div_const (y^2+a^2))
       unfold F tailFactor
-      convert l using 1
+      convert! l using 1
       have B := t y
-      field_simp; ring
+      simp only [Pi.neg_apply,Pi.add_apply,Pi.mul_apply] <;> field_simp <;> ring
     have X (x : ℝ) : Has (F x) 0 R
         (sineWeight a x-exp (-(R*x))*sineWeight a x) := by
       refine calcArea (fun y => -exp (-(y*x))*sineWeight a x) h.le
         (by unfold F; fun_prop) ?_ (by simp; ring)
       intro y _
-      convert ((((hasDerivAt_id' y).mul_const x).neg.exp).neg.mul_const (sineWeight a x))
+      convert! ((((hasDerivAt_id' y).mul_const x).neg.exp).neg.mul_const (sineWeight a x))
         using 1
       unfold F
       by_cases k : x = 0
       · simp [k]
-      rw [w x k,mul_comm x y]; field_simp; ring
+      rw [w x k,mul_comm x y]; simp only [Pi.neg_apply]; field_simp <;> ring
     have L : Continuous (fun y => a/(y^2+a^2)) :=
       continuous_const.div (by fun_prop) (fun y => (t y).ne')
     have T : (∫ y in (0:ℝ)..R, a/(y^2+a^2)) = arctan (R/a) := by
@@ -147,7 +147,7 @@ theorem exercise_7_2_24 {a : ℝ} (p : 0 < a) :
         _ (L.intervalIntegrable _ _)]
       · simp
       intro y _
-      convert ((hasDerivAt_id' y).div_const a).arctan using 1
+      convert! ((hasDerivAt_id' y).div_const a).arctan using 1
       have B := t y
       field_simp; ring
     have A := (Lebl.BasicAnalysis1.Chapter05.p188_l43 s.1.2.1

@@ -57,7 +57,7 @@ theorem exercise_7_1_10 (o : IsOpen U) (c : IsPreconnected U) (d : Holomorphic F
   have b := flatMax a (by
     filter_upwards [m] with w hw
     refine (re_le_norm _).trans ?_
-    rw [norm_mul,norm_conj,Complex.conj_mul',ofReal_re,sq]
+    rw [norm_mul,norm_conj,Complex.conj_mul',← ofReal_pow,ofReal_re,sq]
     exact mul_le_mul_of_nonneg_left hw (norm_nonneg _))
   filter_upwards [m,b] with w hw bw
   change ‖F w‖ ≤ ‖F p‖ at hw
@@ -65,8 +65,10 @@ theorem exercise_7_1_10 (o : IsOpen U) (c : IsPreconnected U) (d : Holomorphic F
   apply normSq_eq_zero.mp
   rw [normSq_sub,normSq_eq_norm_sq,normSq_eq_norm_sq]
   simp [mul_re] at bw ⊢
-  nlinarith [sq_le_sq₀ (norm_nonneg (F w)) (norm_nonneg (F p)) |>.mpr hw,
+  apply le_antisymm
+  · nlinarith [sq_le_sq₀ (norm_nonneg (F w)) (norm_nonneg (F p)) |>.mpr hw,
     normSq_eq_norm_sq (F p),normSq_apply (F p)]
+  · nlinarith [normSq_eq_norm_sq (F w),normSq_apply (F w),normSq_eq_norm_sq (F p),normSq_apply (F p),sq_nonneg ((F w).re-(F p).re), sq_nonneg ((F w).im-(F p).im)]
 abbrev MaximumModulusFromHarmonic := @exercise_7_1_10
 
 lemma boundaryMax (o : IsOpen U) (b : IsBounded U) (n : U.Nonempty)
@@ -76,7 +78,7 @@ lemma boundaryMax (o : IsOpen U) (b : IsBounded U) (n : U.Nonempty)
   let T := closure U ∩ u ⁻¹' Ici (u x)
   have ct : IsCompact T :=
     k.upperSemicontinuousOn.isCompact_inter_preimage_Ici b.isCompact_closure _
-  obtain ⟨p,⟨hp,e⟩,l⟩ := ct.exists_isMaxOn ⟨x,hx,le_rfl⟩ continuous_re.continuousOn
+  obtain ⟨p,⟨hp,e⟩,l⟩ := ct.exists_isMaxOn ⟨x,hx,show u x ≤ u x from le_rfl⟩ continuous_re.continuousOn
   change u x ≤ u p at e
   refine ⟨p,⟨hp,?_⟩,fun z hz => (m hz).trans e⟩
   intro i
@@ -85,7 +87,7 @@ lemma boundaryMax (o : IsOpen U) (b : IsBounded U) (n : U.Nonempty)
     ((eventually_mem_set.mpr a).mono fun w hw => (m (subset_closure hw)).trans e)
   obtain ⟨r,hr,s⟩ := Metric.mem_nhds_iff.mp (t.and (eventually_mem_set.mpr a))
   have j := s (show p + (r/2:ℝ) ∈ ball p r by
-    simp [mem_ball,dist_eq_norm,Real.norm_eq_abs,abs_of_pos (half_pos hr),hr])
+    simp [mem_ball,dist_eq_norm,Real.norm_eq_abs,abs_of_pos (half_pos hr),abs_of_pos hr,hr])
   have := l (show p + (r/2:ℝ) ∈ T from ⟨subset_closure j.2,e.trans j.1.ge⟩)
   simp at this; linarith
 
@@ -103,7 +105,7 @@ theorem exercise_7_1_12 {x : ℝ} (h : Harmonic u U) (c : IsConnected (ofReal �
     fun t ht => (p167_l15 h _ ht).comp (ofRealCLM.analyticAt t)
   exact fun _ ht => d.eqOn_zero_of_preconnected_of_mem_closure c.isPreconnected
     (show x ∈ ofReal ⁻¹' U from hx)
-    (closure_mono (fun t ht => ⟨ht.1.2,ht.2⟩) a) ht
+    (closure_mono (t := {t : ℝ | (u ∘ ofReal) t = 0} \ {x}) (fun t ht => ⟨ht.1.2,ht.2⟩) a) ht
 abbrev RealSliceIdentity := @exercise_7_1_12
 
 theorem exercise_7_1_13 (o : IsOpen U) (c : IsConnected U) (h : Harmonic u U) :
@@ -142,7 +144,7 @@ theorem p167_l39 (o : IsOpen U) (c : IsConnected U) (d : Holomorphic F U)
   have e : (G p).re = ‖F p‖ * ‖F p‖ := by simp [G,Complex.conj_mul',sq]
   have t := theorem_7_1_11 c.isPreconnected b hp (Or.inl
     (Eventually.of_forall fun z => by simpa [e] using sub_nonpos.mpr (m z)))
-  obtain ⟨a,k⟩ := exercise_2_1_5 o c (f := G) (fun z hz => (d z hz).const_mul _) (by
+  obtain ⟨a,k⟩ := exercise_2_1_5 o c.isPreconnected (f := G) (fun z hz => (d z hz).const_mul _) (by
     intro z hz
     have j : (G z).re = ‖G z‖ := by
       rw [show ‖G z‖ = ‖F p‖ * ‖F z‖ by simp [G,norm_mul]]
@@ -162,7 +164,7 @@ theorem exercise_7_1_6 (o : IsOpen U) (c : IsConnected U) (d : Holomorphic F U)
     refine harmCongr o ((h.sub a).add (hc (‖F p‖^2))) ?_
     intro z _
     simp only [Pi.add_apply,Pi.sub_apply,Function.comp_apply,← normSq_eq_norm_sq,
-      normSq_sub,mul_re,mul_im,conj_re,conj_im,ofNat_re,ofNat_im]; ring
+      normSq_sub,mul_re,mul_im,conj_re,conj_im,Complex.re_ofNat,Complex.im_ofNat]; ring
   have t := theorem_7_1_11 c.isPreconnected b hp
     (Or.inr (Eventually.of_forall fun z => by simpa using sq_nonneg ‖F z - F p‖))
   exact ⟨F p,fun z hz => by simpa [sub_eq_zero] using t z hz⟩

@@ -23,6 +23,7 @@ lemma termsZero (h : OrderedSum a w) : Tendsto a atTop (𝓝 0) := by
 
 theorem p041_l12 (c : ℕ → ℂ) (p : ℂ) : OrderedSum (Term c p p) (c 0) := by
   have h := hasSum_single (f := Term c p p) 0 (fun n hn => by simp [Term,p041_l06,hn])
+  unfold OrderedSum p041_l11
   simpa [Term,p041_l06] using h.tendsto_sum_nat
 abbrev CentreConvergence := p041_l12
 
@@ -153,7 +154,7 @@ lemma allInside (h : ∀ z ∈ Disk p R, ∃ w, OrderedSum (Term c p z) w) :
     R ≤ Radius c := by
   by_contra! e
   obtain ⟨s,hs,hs'⟩ := ENNReal.lt_iff_exists_nnreal_btwn.mp e
-  have a : ‖p+(s:ℂ)-p‖ₑ = (s:ℝ≥0∞) := by simp
+  have a : ‖p+(s:ℂ)-p‖ₑ = (s:ℝ≥0∞) := by rw [add_sub_cancel_left, ← ofReal_norm]; simp
   obtain ⟨w,k⟩ := h (p+(s:ℂ)) (show ‖p+(s:ℂ)-p‖ₑ < R by rwa [a])
   exact hs.not_ge (a.symm.trans_le (radiusLower k))
 
@@ -215,6 +216,7 @@ lemma formal {f : ℂ → ℂ} (h : Expands f c p R) (r : 0 < R) :
   have k : p+y ∈ Disk p R := by simpa [disk_eq,mem_eball,edist_eq_enorm_sub] using hy
   have b := (hasSum_iff_tendsto_nat_of_summable_norm
     (absoluteInside (lt_of_lt_of_le (show ‖p+y-p‖ₑ < R from k) e))).mpr (h _ k)
-  simpa [ofScalars_apply_eq,Term,p041_l06,smul_eq_mul] using b
+  unfold Term p041_l06 at b
+  simpa [ofScalars_apply_eq,smul_eq_mul,mul_comm] using b
 
 end Lebl.GuideToCultivatingComplexAnalysis.Chapter02

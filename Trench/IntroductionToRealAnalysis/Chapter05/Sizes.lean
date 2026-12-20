@@ -86,7 +86,8 @@ private theorem deltaSq {x y a r : ℝ} (h : |x-a| ≤ r) (k : |y-a| ≤ r) :
 
 theorem exercise_5_1_19_a_corrected : ediam {x : E 3 | |x 0| ≤ 2 ∧ |x 1| ≤ 1 ∧ |x 2-2| ≤ 2}
     = ENNReal.ofReal 6 := by
-  refine diamByPair (by norm_num) ?_ !₂[-2,-1,0] !₂[2,1,4] (by norm_num) (by norm_num)
+  refine diamByPair (by norm_num) ?_ !₂[-2,-1,0] !₂[2,1,4]
+    (by norm_num; change |(0:ℝ)-2| ≤ 2; norm_num) (by norm_num; change |(4:ℝ)-2| ≤ 2; norm_num)
     (by norm_num [EuclideanSpace.real_norm_sq_eq,Fin.sum_univ_succ])
   rintro x ⟨a,b,c⟩ y ⟨d,e,f⟩
   simp only [EuclideanSpace.real_norm_sq_eq,Fin.sum_univ_succ,PiLp.sub_apply]
@@ -96,7 +97,7 @@ theorem exercise_5_1_19_a_corrected : ediam {x : E 3 | |x 0| ≤ 2 ∧ |x 1| ≤
 
 theorem p310_l83 : ediam {x : E 3 | |x 0| ≤ 2 ∧ |x 1| ≤ 1 ∧ x 2 = x 0}
     = ENNReal.ofReal 6 := by
-  refine diamByPair (by norm_num) ?_ !₂[-2,-1,-2] !₂[2,1,2] (by norm_num) (by norm_num)
+  refine diamByPair (by norm_num) ?_ !₂[-2,-1,-2] !₂[2,1,2] (by norm_num; rfl) (by norm_num; rfl)
     (by norm_num [EuclideanSpace.real_norm_sq_eq,Fin.sum_univ_succ])
   rintro x ⟨a,b,c⟩ y ⟨d,e,f⟩
   norm_num [EuclideanSpace.real_norm_sq_eq,Fin.sum_univ_succ,c,f]
@@ -143,7 +144,7 @@ theorem exercise_5_1_19_e : ediam {x : E 3 | x 0 ≠ 0 ∧ |x 1| ≤ 1 ∧ x 2 >
   obtain ⟨C,b⟩ := h.exists_norm_le
   have k := (boundCoord (!₂[1,0,|C|+3] : E 3) 2).trans
     (b _ ⟨one_ne_zero,by norm_num,by change |C|+3 > 2; linarith [abs_nonneg C]⟩)
-  change ||C|+3| ≤ C at k; linarith [le_abs_self (|C|+3),le_abs_self C]
+  change abs (|C|+3) ≤ C at k; linarith [le_abs_self (|C|+3),le_abs_self C]
 
 abbrev EccentricBallRadius := @exercise_5_1_10_a -- 310:10-11
 abbrev BoxInscribedRadius := @exercise_5_1_10_b -- 310:12-14

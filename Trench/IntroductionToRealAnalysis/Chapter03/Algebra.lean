@@ -42,7 +42,7 @@ theorem exercise_3_2_5 (h : RI f a b) (k : Bd g a b) (S : Set ℝ)
       · obtain ⟨u,hu,m⟩ := E x t
         apply le_trans _ (Finset.single_le_sum P (Finset.mem_range.mpr hu))
         rw [ElementaryStep,p198_l81,indicator_of_mem m,mul_one]
-        linarith [abs_sub _ (f x),B x hx,D x hx]
+        linarith [abs_sub (g x) (f x),B x hx,D x hx]
       rw [w ⟨hx,t⟩,sub_self,abs_zero]; exact Finset.sum_nonneg P
     have l' := h.sub R
     have u' := exercise_5_2_2 h R
@@ -138,7 +138,7 @@ theorem exercise_3_3_5 (h : RI f a b) (i : 0 < c) (k : ∀ t ∈ Icc a b, c ≤ 
     apply (le_abs_self _).trans
     rw [show g s-g r = (f r-f s)/(f s*f r) by
       have a := abs_pos.mp (i.trans_le m); have b := abs_pos.mp (i.trans_le n)
-      unfold g; field_simp; ring,abs_div,abs_mul]
+      unfold g; field_simp <;> ring,abs_div,abs_mul]
     apply (div_le_div_of_nonneg_left (abs_nonneg _) (mul_pos i i)
       (mul_le_mul m n i.le (abs_nonneg _))).trans
     apply div_le_div_of_nonneg_right _ (by positivity)
@@ -146,6 +146,7 @@ theorem exercise_3_3_5 (h : RI f a b) (i : 0 < c) (k : ∀ t ∈ Icc a b, c ≤ 
   rw [(p182_l03 p (f := g)).2,(p182_l03 p (f := f)).2]
   have D (q : Part a b) (w : ℝ → ℝ → ℝ) :
       q.sum w/(c*c) = q.sum (fun x y => w x y/(c*c)) := by
+    clear * - q c w
     induction q with
     | point => simp [Part.sum]
     | cell => simp only [Part.sum]; ring
@@ -180,7 +181,7 @@ theorem theorem_3_3_7 (j : ContinuousOn f (Icc a b)) (i : RI g a b)
   obtain ⟨y,hy,r⟩ := isCompact_Icc.exists_isMaxOn (nonempty_Icc.mpr i.1) j
   obtain ⟨L,R⟩ := p149_l22 i h (lemma_5_2_7 i.1 j) (x := f x) (y := f y) (fun _ t => ⟨l t,r t⟩)
   rcases (i.nonneg h).eq_or_lt with e|e
-  · exact ⟨x,hx,by rw [← e] at *; linarith⟩
+  · exact ⟨x,hx,by rw [← e] at L R ⊢; linarith⟩
   obtain ⟨c,hc,t⟩ := isPreconnected_Icc.intermediate_value hx hy j
     (show area (fun t => f t*g t) a b / area g a b ∈ Icc (f x) (f y)
       from ⟨(le_div_iff₀ e).mpr L,(div_le_iff₀ e).mpr R⟩)
@@ -235,7 +236,7 @@ theorem exercise_3_3_7_c :
   have l := everywhere (f := fun t => t^2*exp t) (F := fun t => (t^2-2*t+2)*exp t)
     (by fun_prop) (by
       intro t
-      convert (((((hasDerivAt_id' t).fun_pow 2).sub ((hasDerivAt_id' t).const_mul 2)).add_const 2).mul
+      convert! (((((hasDerivAt_id' t).fun_pow 2).sub ((hasDerivAt_id' t).const_mul 2)).add_const 2).mul
         (hasDerivAt_exp t)) using 1
       norm_num; ring) 0 1
   have v : 0 ≤ u := div_nonneg (by linarith) (by linarith)

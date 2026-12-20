@@ -130,6 +130,8 @@ theorem p150_l14 (u : MonotoneOn f S) (hc : c ∈ S) (l : Cluster (S ∩ Iio c) 
   · rw [punctContinuous,(proposition_3_1_17 l r).2]
     constructor
     · rintro ⟨p,q⟩
+      haveI : (punct (S ∩ sideSet .left c) c).NeBot := accPt_principal_iff_nhdsWithin.mp A.1
+      haveI : (punct (S ∩ sideSet .right c) c).NeBot := accPt_principal_iff_nhdsWithin.mp B.1
       exact (tendsto_nhds_unique A.2 p.2).trans (tendsto_nhds_unique q.2 B.2)
     · intro e
       have h : f c = a := le_antisymm (rb.trans_eq e.symm) la
@@ -225,7 +227,7 @@ def innerJumps (f : ℝ → ℝ) (I : Set ℝ) := {c ∈ I |
 
 theorem p151_l17 (i : Chapter01.BookInterval I) (u : MonotoneOn f I) :
     ∃ q : innerJumps f I → ℚ, StrictMono q ∧
-      ∀ c, ∃ a b, SideLimit .left I f c a ∧ SideLimit .right I f c b ∧
+      ∀ c : innerJumps f I, ∃ a b, SideLimit .left I f c a ∧ SideLimit .right I f c b ∧
         a < (q c : ℝ) ∧ (q c : ℝ) < b := by
   have gap (x : innerJumps f I) : ∃ q : ℚ, ∃ a b, SideLimit .left I f x a ∧
       SideLimit .right I f x b ∧ a < (q:ℝ) ∧ (q:ℝ) < b := by
@@ -317,7 +319,7 @@ theorem example_3_6_7 :
     intro w
     have z := (intervalOrd.mp w).2.out (show (-1:ℝ) ∈ Iio 0 ∪ Ici 1 by simp)
       (show (1:ℝ) ∈ Iio 0 ∪ Ici 1 by simp) (show (0:ℝ) ∈ Icc (-1) 1 by simp)
-    simp at z
+    norm_num at z
   refine ⟨m,?_,e,d,⟨l,?_⟩,?_⟩
   · intro h
     have t : Tendsto skip (𝓝[<] 0) (𝓝 0) :=
@@ -328,7 +330,7 @@ theorem example_3_6_7 :
   · rw [← e,← image_univ]
     exact l.rightInvOn_image
   · rw [← e,← image_univ]
-    exact proposition_3_6_6 i (.inl m.strictMonoOn) l
+    exact proposition_3_6_6 i (.inl (m.strictMonoOn _)) l
 abbrev JumpWithContinuousInverse := example_3_6_7
 
 theorem p152_l69 (i : Chapter01.BookInterval I) (j : Chapter01.BookInterval J)

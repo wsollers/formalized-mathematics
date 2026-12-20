@@ -36,7 +36,7 @@ theorem p247_l58 (i : c ∈ Ioo a b) (j : y ∈ Ioo d e) :
   have u : 0 < r := lt_min (lt_min (sub_pos.mpr i.1) (sub_pos.mpr i.2))
     (lt_min (sub_pos.mpr j.1) (sub_pos.mpr j.2))
   obtain ⟨⟨p,q⟩,s,t⟩ := (show (r ≤ c-a ∧ r ≤ b-c) ∧ r ≤ y-d ∧ r ≤ e-y by
-    simpa only [le_min_iff] using (le_refl r : r ≤ min (min (c-a) (b-c)) (min (y-d) (e-y))))
+    rw [← le_min_iff,← le_min_iff,← le_min_iff])
   exact ⟨r,u,Icc_subset_Icc (by linarith) (by linarith),Icc_subset_Icc (by linarith) (by linarith)⟩
 abbrev CommonInteriorRadius := @p247_l58
 
@@ -110,6 +110,7 @@ theorem p248_l62 (k : ContinuousOn f W) (l : ContinuousOn g W)
     (g := fun x => along F f x-along F g x)
     (fun x hx => (stepD B.center B.restrict k i x hx).sub (stepD B.center B.restrict l j x hx))
     (mul_nonneg B.lip p) (fun _ h => (p248_l37 B i j u v h).2) x hx c B.center
+  dsimp only at t
   rw [stepAnchor,stepAnchor,sub_self,sub_zero] at t
   refine ⟨t,t.trans ?_⟩
   rw [mul_right_comm]

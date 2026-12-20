@@ -45,7 +45,7 @@ theorem exercise_8_2_5 {a : ℕ → ℂ} (j : Function.Injective a) (s : sparse 
       ∀ z ∈ closedBall (0:ℂ) (‖a i‖/2), ‖F z‖ ≤ (1/2 : ℝ)^(i+1)) := by
     let S := range a \ {a i}
     have h : sparse univ S := fun z hz => (s z hz).mono fun _ b k => b k.1
-    have m n (l : n ≠ i) : a n ∈ S := ⟨mem_range_self n,mt j l⟩
+    have m n (l : n ≠ i) : a n ∈ S := ⟨mem_range_self n,fun h => l (j h)⟩
     by_cases t : a i = 0
     · let μ := fun z => if z ∈ S then 1 else 0
       have u : divisorData univ μ := fun z hz => (h z hz).mono fun x hx => by simp [μ,hx]
@@ -55,9 +55,9 @@ theorem exercise_8_2_5 {a : ℕ → ℂ} (j : Function.Injective a) (s : sparse 
       refine ⟨fun z => c i/G (a i)*G z,fun z => (d.1 z trivial).const_mul _,
         div_mul_cancel₀ _ v,fun n l => ?_,fun w => (w t).elim⟩
       have : G (a n) = 0 := (d.zero isOpen_univ trivial).mpr (by simp [μ,m n l])
-      rw [this,mul_zero]
+      simp only [this,mul_zero]
     obtain ⟨F,D,w,k,b⟩ := p202_l56 h (p := a i) (c := c i) (ε := (1/2 : ℝ)^(i+1))
-      (by simp [S]) (half_nonneg (norm_nonneg _)) (half_lt_self (norm_pos_iff.mpr t)) (by positivity)
+      (by simp [S]) (div_nonneg (norm_nonneg _) zero_le_two) (half_lt_self (norm_pos_iff.mpr t)) (by positivity)
     exact ⟨F,D,w,fun n l => k _ (m n l),fun _ z hz => (b z hz).le⟩
   choose F D v b t using E
   let f := fun z => ∑' i, F i z

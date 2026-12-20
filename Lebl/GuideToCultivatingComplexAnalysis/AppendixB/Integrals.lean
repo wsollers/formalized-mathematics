@@ -32,7 +32,7 @@ theorem example_B_1_11 :
   · subst x; simp [narrow,ElementaryStep,p198_l81]
   filter_upwards [example_2_1_4.eventually (gt_mem_nhds h)] with n hn
   have j : x ∉ Ioo 0 (reciprocal n) := fun i => hn.not_ge i.2.le
-  simp [narrow,ElementaryStep,p198_l81,j]
+  simp only [narrow,ElementaryStep,p198_l81,indicator_of_notMem j,mul_zero]
 abbrev OpenIntervalPulses := example_B_1_11
 
 abbrev theorem_B_1_12 := @theorem_6_2_4
@@ -79,6 +79,7 @@ private theorem realize (r : ℝ → ℝ → Prop) (refl : ∀ x, r x x) (w : �
     refine ⟨fun t => if t ≤ y then u t else v t,
       .join (hu.congr fun t ht => if_pos ht.2.le) (hv.congr fun t ht => if_neg ht.1.not_ge),
       fun t ht => ?_⟩
+    dsimp only
     split
     · exact ku t ⟨ht.1,by assumption⟩
     · exact kv t ⟨by linarith,ht.2⟩
@@ -89,7 +90,7 @@ theorem p270_l51 (e : a ≤ b) (h : Bd f a b) :
   have l (p : Part a b) : p.L f ∈ envelope (· ≤ ·) f a b :=
     realize _ le_refl _ p fun _ _ i _ j x hx => ((h.sub i j).localBounds x hx).1
   have u (p : Part a b) : p.U f ∈ envelope (· ≥ ·) f a b :=
-    realize _ (fun _ => le_rfl) _ p fun _ _ i _ j x hx => ((h.sub i j).localBounds x hx).2
+    realize (· ≥ ·) (fun _ => le_rfl) (hi f) p fun _ _ i _ j x hx => ((h.sub i j).localBounds x hx).2
   have lb : upper f a b ∈ lowerBounds (envelope (· ≥ ·) f a b) := by
     rintro _ ⟨g,k,w⟩
     exact (proposition_5_2_6 e h k.has.1.2.1 w).2.1.trans_eq
@@ -119,7 +120,7 @@ theorem remark_B_1_13 {F : ℕ → ℝ → ℝ} {B : ℝ}
     (t : PW F f (Icc a b)) (h : ∀ n, ∀ x ∈ Icc a b, |F n x| ≤ B) :
     Tendsto (fun n => ∫ x in Icc a b, F n x) atTop (𝓝 (∫ x in Icc a b, f x)) := by
   refine tendsto_integral_of_dominated_convergence (fun _ => B) m
-    (integrableOn_const (by finiteness)) (fun n => ?_) ?_
+    (integrableOn_const measure_Icc_lt_top.ne) (fun n => ?_) ?_
   · filter_upwards [ae_restrict_mem measurableSet_Icc] with x hx
     simpa [Real.norm_eq_abs] using h n x hx
   filter_upwards [ae_restrict_mem measurableSet_Icc] with x hx

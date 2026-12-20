@@ -15,7 +15,7 @@ theorem exercise_9_1_1_b :
   refine ⟨?_,fun x hx y => if_neg hx.2.ne⟩
   rintro ⟨x,y⟩ ⟨hx,hy⟩
   rcases hx.1.eq_or_lt with h|h
-  · subst x
+  · change 0 = x at h; subst x
     rw [Metric.continuousWithinAt_iff]
     intro ε he
     refine ⟨exp (-1/ε),exp_pos _,?_⟩
@@ -23,7 +23,7 @@ theorem exercise_9_1_1_b :
     change dist (logarithmic u v) (logarithmic 0 y) < ε
     rw [Real.dist_eq,show logarithmic 0 y = 0 by simp [logarithmic],sub_zero]
     rcases hu.1.eq_or_lt with l|l
-    · subst u; simpa [logarithmic]
+    · change 0 = u at l; subst u; simpa [logarithmic]
     have r : u < exp (-1/ε) := by
       simpa [Real.dist_eq,abs_of_pos l] using (le_max_left (dist u 0) (dist v y)).trans_lt m
     have k := (log_lt_iff_lt_exp l).mpr r
@@ -49,7 +49,7 @@ theorem exercise_9_1_1_b :
       ((continuousAt_fst.log h.ne').mul continuousAt_snd))
   exact J.continuousWithinAt.congr_of_eventuallyEq
     (by filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds
-          (continuousAt_fst.preimage (lt_mem_nhds h))] with z hz k; exact e _ _ k hz.1.2)
+          (continuousAt_fst.tendsto (lt_mem_nhds h))] with z hz k; exact e _ _ k hz.1.2)
     (e _ _ h hx.2)
 abbrev ContinuousPowerQuotient := exercise_9_1_1_b -- 68:11-12 Fill the right edge by the exponent and control the entire left edge by the reciprocal logarithm.
 
@@ -71,12 +71,13 @@ theorem p067_l41 {ε : ℝ} (he : 0 < ε) :
     ∀ x ∈ Icc (0:ℝ) 1, ∀ y ∈ Icc ε 1, HasDerivAt (logarithmic x) (x^y) y := by
   refine ⟨fun z hz => (Real.continuousAt_rpow_of_pos z (he.trans_le hz.2.1)).continuousWithinAt,?_⟩
   intro x hx y hy
+  unfold logarithmic
   rcases hx.2.eq_or_lt with h|h
   · subst x; simpa [logarithmic] using hasDerivAt_id' y
   rcases hx.1.eq_or_lt with l|l
   · subst x; simpa [logarithmic,zero_rpow (he.trans_le hy.1).ne'] using hasDerivAt_const y (0:ℝ)
   simp only [logarithmic,if_neg h.ne]
-  convert (((hasDerivAt_id' y).const_rpow l).sub_const 1).div_const (log x) using 1
+  convert! (((hasDerivAt_id' y).const_rpow l).sub_const 1).div_const (log x) using 1
   field_simp [(log_neg l h).ne]
 abbrev PowerPartialOnStrip := @p067_l41 -- 67:41-53 The exponent derivative is jointly continuous on every strip separated from zero.
 

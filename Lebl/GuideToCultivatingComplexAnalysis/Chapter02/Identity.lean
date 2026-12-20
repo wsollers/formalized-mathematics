@@ -65,7 +65,7 @@ theorem p050_l03 :
     tendsto_one_div_add_atTop_nhds_zero_nat
   intro e
   obtain ⟨n,hn⟩ := (t.eventually e).exists
-  exact hn ⟨by positivity,(E _).mpr ⟨(n:ℤ)+1,by omega,by push_cast; rfl⟩⟩
+  exact hn ⟨by rw [← Nat.cast_succ]; exact one_div_ne_zero (by exact_mod_cast n.succ_ne_zero),(E _).mpr ⟨(n:ℤ)+1,by omega,by push_cast; rfl⟩⟩
 abbrev ExcludedAccumulationPoint := p050_l03
 
 theorem p050_l07 (o : IsOpen U) (h : Analytic f U) :
@@ -133,6 +133,7 @@ theorem p050_l38 (h : AnalyticAt ℂ f p) (v : f p = 0) (e : ¬f =ᶠ[𝓝 p] 0)
     rintro rfl
     have t := q.self_of_nhds
     simp [v,N] at t
+    exact N t.symm
   exact ⟨n,g,Nat.pos_of_ne_zero r,H,N,
     (H.continuousAt.eventually (isOpen_ne.mem_nhds N)).and q⟩
 abbrev AnalyticZeroFactor := @p050_l38
@@ -174,13 +175,13 @@ theorem exercise_2_4_13_b :
       filter_upwards [b.mem_nhds t] with w hw
       exact if_neg (not_lt_of_ge (show 0 < w.re from hw).le)
   refine ⟨A ∪ B,f,fun z => 1-f z,a.union b,?_,d,
-    fun z hz => differentiableAt_const.sub (d z hz),?_,?_,?_⟩
+    fun z hz => (differentiableAt_const _).sub (d z hz),?_,?_,?_⟩
   · intro c
     obtain ⟨z,_,u,v⟩ := c A B a b Subset.rfl ⟨-1,Or.inl l,l⟩ ⟨1,Or.inr r,r⟩
     exact lt_asymm (show z.re < 0 from u) v
-  · intro z _; unfold f; split <;> simp
+  · intro z _; unfold f; by_cases hz : z.re < 0 <;> simp [hz]
   · intro e; have := e (show (-1:ℂ) ∈ A ∪ B from Or.inl l); simp [f] at this
-  · intro e; have := e (show (1:ℂ) ∈ A ∪ B from Or.inr r); simp [f] at this
+  · intro e; have := e (show (1:ℂ) ∈ A ∪ B from Or.inr r); norm_num [f] at this
 abbrev DisconnectedZeroDivisors := exercise_2_4_13_b
 
 theorem exercise_2_4_14 (o : IsOpen U) (c : IsPreconnected U) (h : Analytic f U)
@@ -263,6 +264,7 @@ theorem exercise_2_4_18 (o : IsOpen U) (c : IsPreconnected U) (h : Analytic f U)
   rw [q] at k
   obtain ⟨x,_,hx⟩ := k.exists_isMaxOn univ_nonempty continuous_norm.continuousOn
   have t := hx (mem_univ ((‖x‖+1:ℝ):ℂ))
+  change ‖((‖x‖+1:ℝ):ℂ)‖ ≤ ‖x‖ at t
   simp only [Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (by positivity : 0 ≤ ‖x‖+1)] at t
   linarith
 abbrev SupportIsWholeDomain := @exercise_2_4_18

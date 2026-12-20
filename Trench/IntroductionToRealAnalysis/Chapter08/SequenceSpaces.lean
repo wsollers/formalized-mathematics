@@ -81,17 +81,19 @@ def vanishing : Submodule ℝ BSeq where
     intro x y h k
     change Tendsto (fun i => x i) atTop (𝓝 0) at h
     change Tendsto (fun i => y i) atTop (𝓝 0) at k
+    change Tendsto (fun i => x i + y i) atTop (𝓝 0)
     simpa only [zero_add] using h.add k
   smul_mem' := by
     intro a x h
     change Tendsto (fun i => x i) atTop (𝓝 0) at h
+    change Tendsto (fun i => a * x i) atTop (𝓝 0)
     simpa only [mul_zero] using h.const_mul a
 
 theorem p546_l24 {x : ℕ → ℝ} {b : ℝ} (h : Tendsto x atTop (𝓝 b)) :
     ∃ y : BSeq, (∀ i, y i = x i) ∧ ‖y‖ = ⨆ i, |x i| ∧ y ∈ converging ∧
       (b = 0 → y ∈ vanishing) := by
   let y : BSeq := ⟨x,memℓp_infty h.cauchySeq.norm_bddAbove⟩
-  exact ⟨y,fun _ => rfl,(example_8_1_4 y y).2.1,h.cauchySeq,fun e => e ▸ h⟩
+  exact ⟨y,fun _ => rfl,(example_8_1_4 y y).2.1,h.cauchySeq,fun e => by subst b; exact h⟩
 abbrev BoundedLiftOfRealLimit := @p546_l24
 
 theorem exercise_8_1_27 :

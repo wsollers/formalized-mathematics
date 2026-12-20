@@ -18,14 +18,15 @@ private theorem side (v : ℂ) (D : ℂ → ℂ) (a b : ℝ) (x : ℂ) (ε : ℝ
     have h : HasDerivAt (fun s : ℝ => f ((x + t • v) + s • v)) (D (x + t • v)) 0 := hd t ht
     have k := h.scomp_of_eq t ((hasDerivAt_id' t).sub_const t) (sub_self t).symm
     have l : HasDerivAt (fun s : ℝ => f (x + s • v)) (D (x + t • v)) t := by
-      convert k using 1
+      convert! k using 1
       · funext s; simp only [Function.comp_apply, sub_smul]; congr 1; abel
       · simp
-    simpa [g] using l.sub ((hasDerivAt_id' t).smul_const (D z))
+    simpa [g, Pi.sub_def] using l.sub ((hasDerivAt_id' t).smul_const (D z))
   have e := (convex_uIcc a b).norm_image_sub_le_of_norm_hasDerivWithin_le
     (fun t ht => (H t ht).hasDerivWithinAt) he left_mem_uIcc right_mem_uIcc
-  convert e using 2
-  dsimp [g]; rw [sub_smul]; abel
+  rw [show f (x + b • v) - f (x + a • v) - (b-a) • D z = g b - g a by
+    unfold g; rw [sub_smul]; abel]
+  exact e
 
 theorem p028_l182 (o : IsOpen U) (hz : z ∈ U)
     (ha : ∀ x ∈ U, HasLineDerivAt ℝ f (A x) x 1)
@@ -49,7 +50,7 @@ theorem p028_l182 (o : IsOpen U) (hz : z ∈ U)
     apply lt_of_le_of_lt (norm_add_le _ _)
     simp only [norm_smul, Real.norm_eq_abs, norm_one, norm_I, mul_one]; linarith
   have small {a t : ℝ} (ha : |a| ≤ ‖w‖) (ht : t ∈ uIcc 0 a) : |t| ≤ ‖w‖ := by
-    rw [mem_uIcc] at ht
+    change min 0 a ≤ t ∧ t ≤ max 0 a at ht
     rw [abs_le] at ha ⊢
     exact ⟨le_trans (le_min (neg_nonpos.mpr (norm_nonneg w)) ha.1) ht.1,
       le_trans ht.2 (max_le (norm_nonneg w) ha.2)⟩
@@ -108,7 +109,8 @@ theorem exercise_2_1_8_a (r θ : ℝ) (hr : 0 < r) (hf : DifferentiableAt ℝ f 
   have b : HasDerivAt (ray r) (r • (I * v)) θ := by
     have k := ((hasDerivAt_exp (θ * I)).complexToReal_fderiv.comp_hasDerivAt θ
       ((hasDerivAt_id' θ).ofReal_comp.mul_const I)).const_mul (r:ℂ)
-    simpa [Function.comp_def, ray, v, real_smul, mul_comm] using k
+    unfold ray
+    simpa [Function.comp_def, v, real_smul, mul_comm] using k
   have da : deriv (fun s => f (ray s θ)) r = D v := (hf.hasFDerivAt.comp_hasDerivAt r a).deriv
   have db : deriv (fun t => f (ray r t)) θ = r • D (I*v) := by
     rw [← map_smul]; exact (hf.hasFDerivAt.comp_hasDerivAt θ b).deriv
@@ -163,10 +165,10 @@ theorem exercise_2_1_8_b {R T : Set ℝ} (oR : IsOpen R) (oT : IsOpen T)
       exact l
     refine ⟨a,u p - a*Real.log p,v p q - a*q, fun r hr t ht => ?_⟩
     have X := fixed oR cR.isPreconnected (u := fun x => u x - a*Real.log x)
-      (fun x hx => by simpa [div_eq_mul_inv] using
-        (H x hx).sub ((Real.hasDerivAt_log (pos x hx).ne').const_mul a)) hr hp
+      (fun x hx => by
+        simpa [div_eq_mul_inv, Pi.sub_def] using (H x hx).sub ((Real.hasDerivAt_log (pos x hx).ne').const_mul a)) hr hp
     have Y := fixed oT cT.isPreconnected (u := fun x => v p x - a*x)
-      (fun x hx => by simpa using (K x hx).sub ((hasDerivAt_id' x).const_mul a)) ht hq
+      (fun x hx => by simpa [Pi.sub_def] using (K x hx).sub ((hasDerivAt_id' x).const_mul a)) ht hq
     rw [indep r hr t ht]
     constructor <;> linarith
   · rintro ⟨a,b,c,h⟩ r hr t ht

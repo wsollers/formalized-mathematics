@@ -38,7 +38,8 @@ lemma nextRadius (h : (↑r : WithTop ℝ) < R) : ∃ s, Fits r R s := by
 lemma Fits.sub (h : Fits r R s) (p : ℂ) : sphere p s ⊆ Ann p r R := by
   intro z hz
   rw [mem_sphere,dist_eq_norm] at hz
-  exact hz.symm ▸ h
+  change Fits r R ‖z-p‖
+  rwa [hz]
 
 lemma away (h : 0 < s) (e : z ∈ sphere p s) : z-p ≠ 0 :=
   norm_pos_iff.mp (by rwa [← dist_eq_norm,mem_sphere.mp e])
@@ -48,7 +49,7 @@ lemma annAvoid (hr : 0 ≤ r) (hz : z ∈ Ann p r R) : z-p ≠ 0 :=
 
 lemma innerIndex (hr : 0 ≤ r) {A : List (ℤ × Track (Ann p r R))} (a : Cycle A)
     (h : ‖z-p‖ ≤ r) : Winding A z = Winding A p := by
-  apply indexConstant a isPreconnected_closedBall _ _ (mem_closedBall_self hr)
+  apply indexConstant a (convex_closedBall _ _).isPreconnected _ _ (mem_closedBall_self hr)
   · intro w hw j
     exact (traceSubset A j).1.not_ge (by rwa [mem_closedBall,dist_eq_norm] at hw)
   · rwa [mem_closedBall,dist_eq_norm]
@@ -79,10 +80,8 @@ theorem exercise_4_4_6 (hr : 0 ≤ r) (l : Fits r R s)
   have c := exercise_4_1_6 (z := z) h (l.sub p)
   by_cases u : r < ‖z-p‖
   · have g : R ≤ ↑‖z-p‖ := not_lt.mp (fun m => hz ⟨u,m⟩)
-    rw [outerIndex hr a g,c.2 (by rw [mem_closedBall,dist_eq_norm,not_le]
-                                   exact WithTop.coe_lt_coe.mp (l.2.trans_le g)),mul_zero]
-  · rw [innerIndex hr a (le_of_not_gt u),e,c.1 (by rw [mem_ball,dist_eq_norm]
-                                                 exact (le_of_not_gt u).trans_lt l.1),mul_one]
+    rw [outerIndex hr a g,c.2 (by rw [mem_closedBall,dist_eq_norm,not_le]; exact WithTop.coe_lt_coe.mp (l.2.trans_le g)),mul_zero]
+  · rw [innerIndex hr a (le_of_not_gt u),e,c.1 (by rw [mem_ball,dist_eq_norm]; exact (le_of_not_gt u).trans_lt l.1),mul_one]
 abbrev AnnulusGenerator := @exercise_4_4_6
 
 lemma annHomology (hr : 0 ≤ r) (l : Fits r R s) (k : Fits r R t) (p : ℂ) :
@@ -117,7 +116,7 @@ theorem p106_l75 (hr : 0 ≤ r) (l : Fits r R s) (k : Fits r R t)
   funext n
   have c := corollary_4_2_5 (openAnn p r R)
     (f := fun w => f w / (w-p)^(n+1))
-    (fun w hw => (d w hw).div ((differentiableAt_id'.sub_const p).zpow
+    (fun w hw => (d w hw).div ((differentiableAt_id.sub_const p).zpow
       (Or.inl (annAvoid hr hw))) (zpow_ne_zero _ (annAvoid hr hw)))
     (roundCycle (hr.trans_lt l.1) (l.sub p)) (roundCycle (hr.trans_lt k.1) (k.sub p))
     (by rw [roundTrace]; exact l.sub p) (by rw [roundTrace]; exact k.sub p) (annHomology hr l k p)

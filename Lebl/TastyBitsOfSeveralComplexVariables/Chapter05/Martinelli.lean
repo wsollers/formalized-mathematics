@@ -48,7 +48,7 @@ abbrev OrientedBlockVolume := @p157_l36
 theorem p157_l38 (v w : Fin n → ℂ) :
     (∏ j, (v j * conj (w j) - w j * conj (v j))) = (-2*I)^n * p157_l36 v w := by
   simp_rw [Chapter04.p130_l29]
-  simp [Finset.prod_mul_distrib, p157_l36]
+  rw [Finset.prod_mul_distrib,Finset.prod_const,Finset.card_univ,Fintype.card_fin]; rfl
 abbrev UnbarredFirstOrientation := @p157_l38
 
 theorem p157_l40 (v w : Fin n → ℂ) :
@@ -86,12 +86,13 @@ theorem exercise_5_1_2 (x z : E 1) (h : x 0 ≠ z 0) (g : Fin 1 → E 1 → ℂ)
   have u : raw 0 z 0 x = (x 0-z 0)⁻¹ := by
     simp only [raw,mul_one,ofReal_zero,add_zero,d]
     field_simp [sub_ne_zero.mpr h]
+    exact div_self (by simpa using (starRingEnd ℂ).injective.ne (sub_ne_zero.mpr h))
   simp [p157_l07,wedge,u,prefactor,scale,div_eq_mul_inv,mul_assoc]
 abbrev CauchyPompeiuCoefficients := exercise_5_1_2
 
 lemma db_mul (hf : DifferentiableAt ℝ f x) (hg : DifferentiableAt ℝ g x) (i : Fin n) :
     db i (fun y => f y * g y) x = db i f x * g x + f x * db i g x := by
-  simp [db,Chapter04.barred,fderiv_mul hf hg]; ring
+  simp [db,Chapter04.barred,fderiv_fun_mul hf hg]; ring
 
 lemma db_holo (hf : DifferentiableAt ℂ f x) (i : Fin n) : db i f x = 0 := by
   have e : (EuclideanSpace.single i I : E n) = I • EuclideanSpace.single i 1 := by
@@ -104,11 +105,13 @@ lemma db_conj (z x : E n) (i j : Fin n) :
   let P := (EuclideanSpace.proj j : E n →L[ℂ] ℂ).restrictScalars ℝ
   have h := conjCLE.toContinuousLinearMap.hasFDerivAt.comp x (P.hasFDerivAt.sub_const (z j))
   change db i (conjCLE.toContinuousLinearMap ∘ (fun y => P y - z j)) x = _
+  unfold db Chapter04.barred
+  erw [h.fderiv]
   by_cases e : j = i
   · subst j
-    simp [db, Chapter04.barred,h.fderiv,P,PiLp.single_apply,I_mul_I]
+    simp [P,PiLp.single_apply,I_mul_I]
     <;> ring
-  simp [db, Chapter04.barred,h.fderiv,P,PiLp.single_apply,e]
+  simp [P,PiLp.single_apply,e]
 
 def squareDist (z x : E n) := ∑ i, (x i-z i)*conj (x i-z i)
 
@@ -123,11 +126,11 @@ lemma db_dist (z x : E n) (i : Fin n) : db i (squareDist z) x = x i-z i := by
     change db i (fun y => ∑ j, H j y) x = _
     unfold db Chapter04.barred
     rw [fderiv_fun_sum (fun j _ => d j)]
-    simp [ContinuousLinearMap.sum_apply,Finset.mul_sum,Finset.sum_add_distrib,Finset.sum_div]
+    simp [ContinuousLinearMap.sum_apply,Finset.mul_sum,Finset.sum_add_distrib,← Finset.sum_div]
   rw [e]
   have q (j) : db i (H j) x = (x j-z j) * (if j = i then 1 else 0) := by
     have h : DifferentiableAt ℂ (fun y : E n => y j-z j) x := by fun_prop
-    rw [H,db_mul (h.restrictScalars ℝ) (by fun_prop),db_holo h,db_conj,zero_mul,zero_add]
+    unfold H; rw [db_mul (h.restrictScalars ℝ) (by fun_prop),db_holo h,db_conj,zero_mul,zero_add]
   simp [q]
 
 lemma db_pow (h : DifferentiableAt ℝ f x) (i : Fin n) (m : ℕ) :
@@ -143,21 +146,22 @@ lemma db_raw (ha : (‖x-z‖ : ℂ)^(2*n) + a ≠ 0) (i : Fin n) :
   have eq (y : E n) : D y = (‖y-z‖ : ℂ)^(2*n) + a := by simp [D,sq_dist,pow_mul]
   have nz : D x ≠ 0 := by rwa [eq]
   have c : DifferentiableAt ℝ (squareDist z) x := by unfold squareDist; fun_prop
-  have d := (c.pow n).add_const (a : ℂ)
+  have d : DifferentiableAt ℝ D x := (c.pow n).add_const (a : ℂ)
   have dr : DifferentiableAt ℝ (raw a z i) x := by
-    simp only [raw,← eq]
-    exact DifferentiableAt.div (by fun_prop) d nz
+    unfold raw; simp only [← eq,div_eq_mul_inv]
+    exact (show DifferentiableAt ℝ (fun y : E n => conj (y i-z i)) x by fun_prop).mul (d.inv nz)
   have b : db i D x = n * squareDist z x ^ (n-1) * (x i-z i) := by
     rw [← db_dist z x i,← db_pow c i]
     simp only [db,Chapter04.barred,D,fderiv_add_const]
   have e : (fun y => raw a z i y * D y) =ᶠ[𝓝 x] fun y => conj (y i-z i) := by
     filter_upwards [d.continuousAt.eventually_ne nz] with y hy
-    exact div_mul_cancel₀ _ (by rwa [← eq])
+    dsimp only [raw]; rw [← eq]; exact div_mul_cancel₀ _ hy
   have m : db i (fun y => raw a z i y * D y) x = 1 := by
     have k := db_conj z x i i
-    simpa only [db,Chapter04.barred,e.fderiv_eq,if_pos rfl] using k
-  rw [db_mul dr d,b,eq,sq_dist,show raw a z i x = _ from
-    (rfl : raw a z i x = conj (x i-z i) / ((‖x-z‖ : ℂ)^(2*n) + a))] at m
+    unfold db Chapter04.barred at k ⊢
+    rw [e.fderiv_eq]; simpa using k
+  rw [db_mul dr d,b,eq,sq_dist] at m
+  unfold raw at m ⊢
   field_simp [ha] at m ⊢
   linear_combination m
 
@@ -176,9 +180,10 @@ theorem p158_l50 [NeZero n] (h : x ≠ z) (d : DifferentiableAt ℝ f x) :
       wedge (fun i => db i f) z x := by
   have nz : (‖x-z‖ : ℂ)^(2*n) + (↑(0:ℝ) : ℂ) ≠ 0 := by simp [sub_ne_zero.mpr h]
   have t (i : Fin n) : DifferentiableAt ℝ (raw 0 z i) x := by
-    simp only [raw,pow_mul,← sq_dist]
-    exact DifferentiableAt.div (by fun_prop) (by unfold squareDist; fun_prop)
-      (by simpa only [sq_dist,← pow_mul] using nz)
+    unfold raw; simp only [pow_mul,← sq_dist,div_eq_mul_inv]
+    apply DifferentiableAt.mul (by fun_prop)
+    apply DifferentiableAt.inv (by unfold squareDist; fun_prop)
+    simpa only [sq_dist,← pow_mul] using nz
   simp_rw [fun i => db_mul d (t i) i]
   rw [Finset.sum_add_distrib,← Finset.mul_sum,p158_l31 nz]
   simp [wedge,Finset.mul_sum,mul_assoc]
@@ -196,7 +201,7 @@ theorem p159_l53 [NeZero n] (z : E n) {r : ℝ} (h : 0 < r) :
   rw [p159_l06 z h,scale,show Nat.factorial n = n * Nat.factorial (n-1) by
     simpa [Nat.sub_add_cancel (NeZero.pos n)] using Nat.factorial_succ (n-1)]
   push_cast
-  field_simp [Real.pi_ne_zero]
+  field_simp [Real.pi_ne_zero,NeZero.ne (n:ℝ)]
 abbrev UnitFluxConstant := @p159_l53
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter05

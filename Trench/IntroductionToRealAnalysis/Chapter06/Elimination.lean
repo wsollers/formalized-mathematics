@@ -57,7 +57,7 @@ theorem p439_l31 {x y z a b : ℝ} (h : 2+x*z^2 ≠ 0)
     a = -(2+y*z^2)/(2+x*z^2) ∧ b = (y-x)/(4+2*x*z^2) := by
   constructor
   · apply (eq_div_iff h).mpr; linear_combination e/3 - z^2*f/2
-  · apply (eq_div_iff (by linarith : 4+2*x*z^2 ≠ 0)).mpr; linear_combination x*e/6 + f/2
+  · apply (eq_div_iff (by intro j; apply h; linarith : 4+2*x*z^2 ≠ 0)).mpr; linear_combination x*e/6 + f/2
 
 abbrev SolveSumAndDifferenceBlock := @exercise_6_4_1_a -- 441:4-25
 abbrev SolveThreeByTwoBlock := @exercise_6_4_1_b -- 441:26-30

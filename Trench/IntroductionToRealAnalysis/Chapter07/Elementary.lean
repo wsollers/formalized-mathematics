@@ -66,7 +66,7 @@ theorem exercise_7_3_7_b (i : ι) (c : ℝ) :
     transvection i j c * transvection i j (-c) = 1 := by
   refine ⟨fun k => ?_,fun j h => ⟨swap_mul_self _ _,?_⟩⟩
   · rw [stretch,stretch,diagonal_mul_diagonal]
-    convert diagonal_one (n := ι) (α := ℝ) using 2
+    convert! diagonal_one (n := ι) (α := ℝ) using 2
     funext x; by_cases e : x = i <;> simp [e,k]
   rw [transvection_mul_transvection_same i j h,add_neg_cancel,transvection_zero]
 
@@ -74,37 +74,57 @@ local notation "S" => (Matrix.swap ℝ (0 : Fin 3) 1)
 local notation "T" => (transvection (n := Fin 3) (R := ℝ))
 local notation "D" => (stretch (ι := Fin 3))
 
+private lemma rowAdd (i j a b : Fin 3) (c : ℝ) (M : Matrix (Fin 3) (Fin 3) ℝ) :
+    (T i j c * M) a b = if a = i then M a b + c * M j b else M a b := by
+  by_cases h : a = i
+  · subst a; rw [transvection_mul_apply_same,if_pos rfl]
+  rw [if_neg h,transvection_mul_apply_of_ne _ _ _ _ h]
+
 theorem example_7_3_1 :
     let A : Matrix (Fin 3) (Fin 3) ℝ := !![0,1,1;1,0,1;2,2,0]
     A.det = 4 ∧ A = S * (T 2 0 2 * (T 2 1 2 * (D 2 (-4) * (T 0 2 1 * T 1 2 1)))) := by
   intro A
   constructor
-  · norm_num [A,det_fin_three]
+  · norm_num [Matrix.cons_val_two,show (2 : Fin 3) = ⟨2,by decide⟩ from rfl,A,det_fin_three]
+  unfold A
   ext i j; fin_cases i <;> fin_cases j <;>
-    norm_num [A,swap_mul_of_ne,stretch,diagonal_mul,transvection,Matrix.mul_apply,Fin.sum_univ_three,
-      Matrix.one_apply,Matrix.single_apply]
+    simp (disch := decide) only [show (2 : Fin 3) = ⟨2,by decide⟩ from rfl,swap_mul_apply_left,swap_mul_apply_right,swap_mul_of_ne,
+      rowAdd,stretch,diagonal_mul] <;>
+      (try simp (disch := decide) only [rowAdd,diagonal_mul,show (2 : Fin 3) = ⟨2,by decide⟩ from rfl]) <;>
+      norm_num [Matrix.cons_val_two,Matrix.mul_apply,Fin.sum_univ_three,diagonal_apply,transvection,Matrix.one_apply,Matrix.single_apply,
+        show (2 : Fin 3) = ⟨2,by decide⟩ from rfl] <;> norm_num [Fin.ext_iff,Matrix.swap,PEquiv.toMatrix,Equiv.toPEquiv,Equiv.swap_apply_def]
 
 theorem exercise_7_3_7_c :
     S*S = 1 ∧ T 2 0 (-2)*T 2 0 2 = 1 ∧ T 2 1 (-2)*T 2 1 2 = 1 ∧
     D 2 (-1/4)*D 2 (-4) = 1 ∧ T 0 2 (-1)*T 0 2 1 = 1 ∧ T 1 2 (-1)*T 1 2 1 = 1 := by
   refine ⟨swap_mul_self _ _,?_,?_,?_,?_,?_⟩
-  all_goals ext i j; fin_cases i <;> fin_cases j <;>
-    norm_num [stretch,diagonal_mul,transvection,Matrix.mul_apply,Fin.sum_univ_three,
-      Matrix.one_apply,Matrix.single_apply]
+  all_goals
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp (disch := decide) only [show (2 : Fin 3) = ⟨2,by decide⟩ from rfl,swap_mul_apply_left,swap_mul_apply_right,swap_mul_of_ne,
+      rowAdd,stretch,diagonal_mul] <;>
+      (try simp (disch := decide) only [rowAdd,diagonal_mul,show (2 : Fin 3) = ⟨2,by decide⟩ from rfl]) <;>
+      norm_num [Matrix.cons_val_two,Matrix.mul_apply,Fin.sum_univ_three,diagonal_apply,transvection,Matrix.one_apply,Matrix.single_apply,
+        show (2 : Fin 3) = ⟨2,by decide⟩ from rfl] <;> norm_num [Fin.ext_iff,Matrix.swap,PEquiv.toMatrix,Equiv.toPEquiv,Equiv.swap_apply_def]
 
 theorem exercise_7_3_8_a :
     (!![1,0,1;1,1,0;0,1,1] : Matrix (Fin 3) (Fin 3) ℝ) =
       T 1 0 1 * (T 2 1 1 * (D 2 2 * (T 0 2 1 * T 1 2 (-1)))) := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    norm_num [stretch,diagonal_mul,transvection,Matrix.mul_apply,Fin.sum_univ_three,
-      Matrix.one_apply,Matrix.single_apply]
+    simp (disch := decide) only [show (2 : Fin 3) = ⟨2,by decide⟩ from rfl,swap_mul_apply_left,swap_mul_apply_right,swap_mul_of_ne,
+      rowAdd,stretch,diagonal_mul] <;>
+      (try simp (disch := decide) only [rowAdd,diagonal_mul,show (2 : Fin 3) = ⟨2,by decide⟩ from rfl]) <;>
+      norm_num [Matrix.cons_val_two,Matrix.mul_apply,Fin.sum_univ_three,diagonal_apply,transvection,Matrix.one_apply,Matrix.single_apply,
+        show (2 : Fin 3) = ⟨2,by decide⟩ from rfl] <;> norm_num [Fin.ext_iff,Matrix.swap,PEquiv.toMatrix,Equiv.toPEquiv,Equiv.swap_apply_def]
 
 theorem exercise_7_3_8_b :
     (!![2,3,-2;0,-1,5;0,-2,4] : Matrix (Fin 3) (Fin 3) ℝ) =
       T 2 1 2 * (D 0 2 * (D 1 (-1) * (D 2 (-6) * (T 1 2 (-5) * (T 0 1 (3/2) * T 0 2 (-1)))))) := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    norm_num [stretch,diagonal_mul,transvection,Matrix.mul_apply,Fin.sum_univ_three,
-      Matrix.one_apply,Matrix.single_apply]
+    simp (disch := decide) only [show (2 : Fin 3) = ⟨2,by decide⟩ from rfl,swap_mul_apply_left,swap_mul_apply_right,swap_mul_of_ne,
+      rowAdd,stretch,diagonal_mul] <;>
+      (try simp (disch := decide) only [rowAdd,diagonal_mul,show (2 : Fin 3) = ⟨2,by decide⟩ from rfl]) <;>
+      norm_num [Matrix.cons_val_two,Matrix.mul_apply,Fin.sum_univ_three,diagonal_apply,transvection,Matrix.one_apply,Matrix.single_apply,
+        show (2 : Fin 3) = ⟨2,by decide⟩ from rfl] <;> norm_num [Fin.ext_iff,Matrix.swap,PEquiv.toMatrix,Equiv.toPEquiv,Equiv.swap_apply_def]
 
 abbrev ElementaryRowOperations := @p498_l47 -- 498:40-51
 abbrev FactorNonsingularMatrix := @lemma_7_3_6 -- 498:36-46

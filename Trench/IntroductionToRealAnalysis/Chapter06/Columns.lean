@@ -55,7 +55,7 @@ theorem theorem_6_1_2 (L : E n → E m) :
 theorem p373_l18 (T : E n →ₗ[ℝ] E m) (x : E n) :
     x = ∑ j, x j • axis j ∧ T x = ∑ j, x j • T (axis j) := by
   have h : x = ∑ j, x j • axis j := by
-    ext i; simp [axis,EuclideanSpace.single_apply,PiLp.sum_apply]
+    ext i; simp [axis,EuclideanSpace.single_apply,Pi.single_apply,mul_ite]
   exact ⟨h,by simpa using congrArg T h⟩
 
 lemma act_axis (A : Mat m n) (j : Fin n) (i : Fin m) : act A (axis j) i = A i j := by

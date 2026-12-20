@@ -20,7 +20,7 @@ private theorem normBound (h : ContinuousOn f (sphere a r)) (hw : w ∈ sphere a
   have e : p011_l107 (sphere a r) f = ENNReal.ofReal ‖f v‖ := by
     apply le_antisymm
     · exact iSup₂_le fun x hx => ENNReal.ofReal_le_ofReal (hm hx)
-    · exact le_iSup₂ v hv
+    · unfold p011_l107; exact le_iSup₂ (f := fun z (_ : z ∈ sphere a r) => ENNReal.ofReal ‖f z‖) v hv
   rw [e, ENNReal.toReal_ofReal (norm_nonneg _)]
   exact hm hw
 
@@ -74,7 +74,7 @@ theorem p011_l142 (hu : IsOpen U) (hf : DifferentiableOn ℂ f U) (k : ℕ) :
     rw [Function.iterate_succ_apply', iteratedDeriv_succ]
     intro x hx
     have he : Dz^[k] f =ᶠ[𝓝 x] iteratedDeriv k f :=
-      (hu.mem_nhds hx : ∀ᶠ y in 𝓝 x, y ∈ U).mono fun _ hy => ih hy
+      (eventually_mem_set.mpr (hu.mem_nhds hx)).mono fun _ hy => ih hy
     have d := (holomorphicIterate hu hf k).differentiableAt (hu.mem_nhds hx)
     rw [← (p008_l50 d).1]
     exact congrArg (fun L : ℂ →L[ℝ] ℂ => (L 1 - I * L I) / 2) (he.fderiv_eq (𝕜 := ℝ))

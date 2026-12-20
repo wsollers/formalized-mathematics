@@ -63,7 +63,7 @@ theorem p480_l03 {n : ℕ} (σ : Equiv.Perm (prefixes n))
   have q := setIntegral_map_equiv (μ := volume) e f S
   rw [w.map_eq] at q
   obtain ⟨i,v⟩ := theorem_7_2_4 p
-  rw [bridge r,q,← bridge i]
+  erw [bridge r,q,← bridge i]
   exact v
 
 theorem p482_l05 {a b : ℝ} {l u : ℝ → ℝ} {F : ℝ → ℝ → ℝ} (p : a ≤ b)
@@ -119,12 +119,11 @@ theorem p486_l03_corrected {n} {S : Set (X (stages n))} {f : X (stages n) → �
     obtain ⟨i,e⟩ := p125_l10 r Subset.rfl
     obtain ⟨j,q⟩ := p096_l60 i (g := f) (fun x hx => (indicator_of_mem hx _).symm)
     refine ⟨r,?_⟩
-    rw [e,← q]
-    exact .last j
-  | step r k q ih =>
+    exact (congrArg (SectionResult 0 (Icc a b) f) (e.trans q.symm)).mpr (.last j)
+  | @step n S f a b r k q ih =>
     obtain ⟨i,e⟩ := theorem_7_2_6 r k (fun x hx => (ih x hx).1)
     refine ⟨r,?_⟩
-    rw [← e]
+    refine (congrArg (SectionResult (n+1) S f) e).mp ?_
     exact .step k (fun x hx => (ih x hx).2) i
 
 theorem p480_l33 (n : ℕ) : Fintype.card (Equiv.Perm (Fin n)) = Nat.factorial n := by

@@ -18,7 +18,7 @@ lemma reflectVolume (s : Set (X ι)) : volume (reflectAxis b '' s) = volume s :=
     ext x i
     change flipSign (b i) (x i) = (diagonal d *ᵥ x) i
     rw [mulVec_diagonal]
-    simp [d,flipSign]; split <;> simp
+    simp [d,flipSign] <;> split <;> simp
   have h (i) : |d i| = 1 := by unfold d flipSign; split <;> simp
   rw [e,Measure.addHaar_image_linearMap,LinearMap.det_toLin',det_diagonal,Finset.abs_prod]
   simp [h]
@@ -38,7 +38,7 @@ def flipCode (P : Grid ι) : Code P ≃ Code (flipGrid b P) where
   invFun d w := xor (b w.val.1) (d (cutPair b P w))
   left_inv d := by
     funext w
-    rw [Equiv.symm_apply_apply]
+    dsimp only; rw [Equiv.symm_apply_apply]
     change xor (b w.val.1) (xor (b w.val.1) (d w)) = d w
     cases b w.val.1 <;> simp
   right_inv d := by
@@ -102,7 +102,10 @@ lemma reflectTags {s : Set (X ι)} {f g : X ι → ℝ} {I : ℝ} (c : Bool)
       apply Fintype.sum_equiv (flipCode b P) <;> intro d <;>
       rw [C,measureReal_def,measureReal_def,reflectVolume,V] <;> simp [a,flipSign]
   rw [z]
-  cases c <;> simpa [flipSign,← neg_sub,abs_sub_comm] using h Q fine a q
+  cases c
+  · simpa [flipSign] using h Q fine a q
+  · simp only [flipSign,if_true,neg_sub_neg,abs_sub_comm I]
+    simpa [abs_sub_comm I] using h Q fine a q
 
 lemma transportSign {s : Set (X ι)} {f g : X ι → ℝ} (c : Bool)
     (v : ∀ x ∈ s, g (reflectAxis b x) = flipSign c (f x)) (r : OnRegion s f) :

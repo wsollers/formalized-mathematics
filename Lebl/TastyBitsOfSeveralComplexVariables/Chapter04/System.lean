@@ -31,7 +31,7 @@ lemma slice_diff (d : DifferentiableAt ℝ f x) (i : Fin n) :
   have h : HasFDerivAt (fun t => update x i t) (axis i) (x i) := by
     rw [e]; exact (axis i).hasFDerivAt.add_const _
   have a : DifferentiableAt ℝ f (update x i (x i)) := by simpa using d
-  simpa [slice,comp_def] using (a.hasFDerivAt.comp _ h).fderiv
+  simpa [slice,comp_def] using! (a.hasFDerivAt.comp _ h).fderiv
 
 theorem p132_l18 (d : DifferentiableAt ℝ f x) (v : Space n) :
     fderiv ℝ f x v = ∑ i, (DzAt i f x * v i + B i f x * conj (v i)) := by
@@ -77,15 +77,17 @@ lemma bar_local (e : f =ᶠ[𝓝 x] g) (i : Fin n) : B i f x = B i g x := by
 
 lemma bar_mul (d : DifferentiableAt ℝ f x) (a : DifferentiableAt ℝ g x) (i : Fin n) :
     B i (fun y => f y * g y) x = B i f x * g x + f x * B i g x := by
+  change B i (f*g) x = _
   simp [B,p132_l37,barred,fderiv_mul d a]; ring
 
 lemma bar_sub (d : DifferentiableAt ℝ f x) (a : DifferentiableAt ℝ g x) (i : Fin n) :
     B i (fun y => f y - g y) x = B i f x - B i g x := by
+  change B i (f-g) x = _
   simp [B,p132_l37,barred,fderiv_sub d a]; ring
 
 lemma bar_smul (d : DifferentiableAt ℝ f x) (a : ℂ) (i : Fin n) :
     B i (fun y => a * f y) x = a * B i f x := by
-  simp [bar_mul differentiableAt_const d,show B i (fun _ => a) x = 0 by
+  simp [bar_mul (differentiableAt_const a) d,show B i (fun _ => a) x = 0 by
     simp [B,p132_l37,barred]]
 
 lemma bar_commute (h : ContDiffAt ℝ 2 f x) (i j : Fin n) :
@@ -94,12 +96,14 @@ lemma bar_commute (h : ContDiffAt ℝ 2 f x) (i j : Fin n) :
   have d : ContDiffAt ℝ 1 (fderiv ℝ f) x := h.fderiv_right (by norm_num)
   have a (v : Space n) :
       HasFDerivAt (fun y => fderiv ℝ f y v) (H.flip v) x := by
-    simpa [H] using (d.differentiableAt le_rfl).hasFDerivAt.clm_apply
-      (hasFDerivAt_const x v)
+    simpa [H] using (d.differentiableAt one_ne_zero).hasFDerivAt.clm_apply
+      (hasFDerivAt_const v x)
   have e (k : Fin n) (v : Space n) : fderiv ℝ (B k f) x v =
       (H v (axis k 1) + I * H v (axis k I)) / 2 := by
     have der := ((a (axis k 1)).add ((a (axis k I)).const_mul I)).mul_const ((2:ℂ)⁻¹)
-    simp [B,p132_l37,barred,div_eq_mul_inv,der.fderiv,mul_comm]
+    simp only [B,p132_l37,barred,div_eq_mul_inv]
+    erw [der.fderiv]
+    simp [mul_comm]; ring
   have s : ∀ a b, H a b = H b a := h.isSymmSndFDerivAt (by simp)
   change (fderiv ℝ (B j f) x (axis i 1) + I * fderiv ℝ (B j f) x (axis i I)) / 2 =
     (fderiv ℝ (B i f) x (axis j 1) + I * fderiv ℝ (B i f) x (axis j I)) / 2
@@ -111,7 +115,7 @@ theorem p132_l50 {g : FormOne n} (o : IsOpen U) (h : Solves U g f) : Compatible 
   intro i j x hx
   have e (k) := (h.2 k).eventuallyEq_of_mem (o.mem_nhds hx)
   rw [← bar_local (e j) i,← bar_local (e i) j]
-  exact bar_commute ((h.1.contDiffAt (o.mem_nhds hx)).of_le (by simp)) i j
+  exact bar_commute ((h.1.contDiffAt (o.mem_nhds hx)).of_le (by norm_cast)) i j
 abbrev NecessaryCompatibility := @p132_l50
 
 theorem p132_l53 {g : FormOne n} {V : Set (Space n)}
@@ -125,7 +129,8 @@ lemma bar_conj_coord (i j : Fin n) (x : Space n) :
     B i (fun z => conj (z j)) x = if j = i then 1 else 0 := by
   let p : Space n →L[ℝ] ℂ := (ContinuousLinearMap.proj j : Space n →L[ℝ] ℂ)
   let T := conjCLE.toContinuousLinearMap.comp p
-  change B i (fun z => T z) x = _
+  change (fderiv ℝ T x (axis i 1) + I * fderiv ℝ T x (axis i I)) / 2 = _
+  rw [T.hasFDerivAt.fderiv]
   by_cases a : j = i
   · subst j
     simp [B,p132_l37,barred,T,p,axis_eq,Pi.single_apply,← pow_two,I_sq]
@@ -137,7 +142,7 @@ theorem exercise_4_2_1 :
   let g : FormOne 2 := ![fun z => conj (z 1),fun _ => 0]
   refine ⟨g,?_,?_⟩
   · intro i; fin_cases i
-    · exact conjCLE.contDiff.comp (contDiff_apply (1 : Fin 2))
+    · exact conjCLE.contDiff.comp (ContinuousLinearMap.proj (1 : Fin 2) : Space 2 →L[ℝ] ℂ).contDiff
     · exact contDiff_const
   rintro ⟨ψ,h⟩
   have bad := p132_l50 isOpen_univ h 1 0 (mem_univ (0 : Space 2))
@@ -153,7 +158,7 @@ theorem p133_l03 (i : Fin n) :
   · intro k
     obtain ⟨R,p,h⟩ := cutoff_bound k
     simpa using h (axis i R) (by simp [axis_norm,abs_of_pos p])
-  · exact (conjCLE.contDiff.comp (contDiff_apply i)).contDiffOn
+  · exact (conjCLE.contDiff.comp (ContinuousLinearMap.proj i : Space n →L[ℝ] ℂ).contDiff).contDiffOn
 abbrev NoncompactSolvableData := @p133_l03
 
 theorem p133_l16 (i : Fin n) (f : Space n → ℂ) (x : Space n) :

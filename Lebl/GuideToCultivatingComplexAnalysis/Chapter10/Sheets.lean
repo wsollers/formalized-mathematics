@@ -151,7 +151,7 @@ theorem example_10_2_8 : Cover (fun z : ℂ => z^2) {0}ᶜ {0}ᶜ := by
     (((d.1 _ hz).div_const (2:ℂ)).cexp.div_const _).mul_const _,
     fun _ _ => mul_ne_zero (div_ne_zero (exp_ne_zero _) n) hx,fun w hw => ?_⟩,
     by simp [n]⟩
-  rw [mul_pow,div_pow,e _ hw,e _ h,div_mul_cancel₀ _ (pow_ne_zero _ hx)]
+  dsimp only; rw [mul_pow,div_pow,e _ hw,e _ h,div_mul_cancel₀ _ (pow_ne_zero _ hx)]
 abbrev SquareCover := example_10_2_8
 
 abbrev p226_l47 := @exercise_5_6_4
@@ -181,7 +181,7 @@ theorem example_10_2_10 {k : ℕ} (o : IsOpen U) (v : IsOpen V)
   have i : InjOn G S := by
     intro z hz w hw E
     exact by_contra fun n => Set.disjoint_left.mp (j hz hw n) (Y z hz).2
-      (E.symm ▸ (Y w hw).2)
+      (by change G z ∈ _; rw [E]; exact (Y w hw).2)
   have K : G '' S = {w ∈ U | f w = f x} := by
     apply Set.eq_of_subset_of_ncard_le _ _ (b _ (m hx)).1
     · rintro _ ⟨z,hz,rfl⟩

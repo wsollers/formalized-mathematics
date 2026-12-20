@@ -12,7 +12,8 @@ variable {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module 
 abbrev p016_l52 := @convex_iff_segment_subset
 abbrev SegmentCriterion := @p016_l52 -- 16:52-54 Convexity is containment of every joining segment.
 
-abbrev p016_l55 := @convex_iff_isPreconnected
+theorem p016_l55 {s : Set ℝ} : Convex ℝ s ↔ IsPreconnected s :=
+  convex_iff_ordConnected.trans isPreconnected_iff_ordConnected.symm
 abbrev RealIntervals := @p016_l55 -- 16:55-56 On the line convexity and connectedness without a nonemptiness condition coincide.
 
 theorem p016_l57 : IsConnected ({0}ᶜ : Set (E 2)) ∧ ¬Convex ℝ ({0}ᶜ : Set (E 2)) := by
@@ -127,7 +128,7 @@ theorem exercise_8_1_18 {K : Set (E 2)} (h : Convex ℝ K)
     {z : E 2} (hz : z ∈ K) (hx : z 0 ≠ 0) : 0 < z 1 := by
   by_contra! e
   have d : 0 < 1-z 1 := by linarith
-  have k := h hz p (one_div_pos.mpr d) (div_nonneg (neg_nonneg.mpr e) d.le)
+  have k := h hz p (one_div_pos.mpr d).le (div_nonneg (neg_nonneg.mpr e) d.le)
     (by field_simp; ring)
   have zero := axisOnly _ k (by simp [plane]; field_simp; ring)
   simp [plane,div_ne_zero,d.ne',hx] at zero

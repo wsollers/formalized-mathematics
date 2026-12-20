@@ -22,7 +22,7 @@ private lemma productBoundary {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     exact (eq_div_iff (show x 0 ≠ 0 by intro e; rw [e,zero_mul] at h; exact p.ne h)).mpr
       ((mul_comm _ _).trans h)
   have c : Continuous (fun x : Plane => x 0*x 1) := by fun_prop
-  apply null_frontier_inter (s := {x : Plane | a ≤ x 0*x 1}) (t := {x : Plane | x 0*x 1 ≤ b})
+  apply null_frontier_inter (s := {x : Plane | a ≤ x 0*x 1}) (s' := {x : Plane | x 0*x 1 ≤ b})
   · exact measure_mono_null ((frontier_le_subset_eq continuous_const c).trans
       (fun _ h => Eq.symm h)) (L a ha)
   exact measure_mono_null (frontier_le_subset_eq c continuous_const) (L b hb)
@@ -35,7 +35,7 @@ private lemma pullProduct {s : Set Plane} {a b c d : ℝ} {v : Plane → ℝ}
     (i : ∀ x ∈ s, ∀ y ∈ s, x 0*x 1 = y 0*y 1 → v x = v y → x = y)
     (D : ∀ z ∈ s, ∃ r t : ℝ, ∃ l : Plane →L[ℝ] ℝ,
       HasFDerivAt v l z ∧ (∀ y, l y = r*y 0+t*y 1) ∧
-      |z 1*t-z 0*r|*(P (z 0*z 1)*Q (v z)) = f z)
+      |z 1*t-z 0*r| * (P (z 0*z 1)*Q (v z)) = f z)
     (E : (∫ u in Icc a b, P u)*(∫ w in Icc c d, Q w) = m) :
     OnRegion s f ∧ RegionInt s f = m := by
   let g := fun z : Plane => ![z 0*z 1,v z]
@@ -49,14 +49,14 @@ private lemma pullProduct {s : Set Plane} {a b c d : ℝ} {v : Plane → ℝ}
     exact ⟨x,hx,by ext j; fin_cases j <;> simp [g,p,q]⟩
   have inj : InjOn g s := fun x hx y hy H => i x hx y hy (congrFun H 0) (congrFun H 1)
   have der (z : Plane) (hz : z ∈ s) : DifferentiableAt ℝ g z ∧
-      |Jac g z|*(P (g z 0)*Q (g z 1)) = f z := by
+      |Jac g z| * (P (g z 0)*Q (g z 1)) = f z := by
     obtain ⟨r,t,l,w,b₁,b₂⟩ := D z hz
     let A : Matrix (Fin 2) (Fin 2) ℝ := !![z 1,z 0;r,t]
     have R : HasFDerivAt g A.toLin'.toContinuousLinearMap z := by
       rw [hasFDerivAt_pi']; intro j; fin_cases j
-      · convert (hasFDerivAt_apply (𝕜 := ℝ) 0 z).mul (hasFDerivAt_apply 1 z) using 1
+      · convert! (hasFDerivAt_apply (𝕜 := ℝ) 0 z).mul (hasFDerivAt_apply 1 z) using 1
         ext y; simp [A,mulVec,dotProduct,Fin.sum_univ_two]; ring
-      convert w using 1
+      convert! w using 1
       ext y; simp [A,mulVec,dotProduct,Fin.sum_univ_two,b₁]
     refine ⟨R.differentiableAt,?_⟩
     rw [Jac,p134_l65,R.fderiv]
@@ -84,7 +84,7 @@ private lemma recoverPair {x y : Plane} (p : 0 < x 0) (q : 0 < y 0)
 def slopingBand := {z : Plane | z 0*z 1 ∈ Icc 2 4 ∧ 2*z 0 ≤ z 1 ∧ z 1 ≤ 5*z 0}
 
 theorem exercise_7_3_14_b :
-    Jordan slopingBand ∧ Content slopingBand = log (5/2) := by
+    Jordan slopingBand ∧ Lebl.BasicAnalysis2.Chapter10.Content slopingBand = log (5/2) := by
   have b (z : Plane) (hz : z ∈ slopingBand) :
       0 < z 0 ∧ 0 < z 1 ∧ z 0 ≤ 2 ∧ z 1 ≤ 10 := by
     obtain ⟨⟨p,q⟩,r,t⟩ := hz
@@ -188,8 +188,9 @@ theorem exercise_7_3_16 :
     obtain ⟨x,_,l⟩ := intermediate_value_Icc (show (0:ℝ) ≤ 2 by norm_num)
       (show ContinuousOn (fun t => t*(t^2+w)) (Icc 0 2) by fun_prop)
       (show u ∈ Icc (0*(0^2+w)) (2*(2^2+w)) by constructor <;> linarith [hu.1,hu.2,hw.1])
+    dsimp only at l
     have r : x^2+w-x^2 = w := by ring
-    exact ⟨![x,x^2+w],⟨l.symm ▸ hu,r.symm ▸ hw⟩,l,r⟩
+    exact ⟨![x,x^2+w],⟨show x*(x^2+w) ∈ Icc 1 2 by rw [l]; exact hu,show x^2+w-x^2 ∈ Icc 0 1 by rw [r]; exact hw⟩,l,r⟩
   · intro x hx y hy m h
     obtain ⟨p,q,_⟩ := b x hx
     obtain ⟨r,t,_⟩ := b y hy
@@ -201,7 +202,8 @@ theorem exercise_7_3_16 :
     rw [abs_of_nonneg (by nlinarith [(b z hz).2.1,sq_nonneg (z 0)])]
     unfold f; simp only [id_eq]; ring
   rw [setIntegral_const,volume_real_Icc_of_le (by norm_num : (1:ℝ) ≤ 2),
-    integral_Icc_eq_integral_Ioc,← intervalIntegral.integral_of_le zero_le_one,integral_id]
+    integral_Icc_eq_integral_Ioc,← intervalIntegral.integral_of_le zero_le_one]
+  simp only [id_eq,integral_id]
   norm_num
 
 def quadraticBand := {z : Plane | z 0*z 1 ∈ Icc 1 2 ∧

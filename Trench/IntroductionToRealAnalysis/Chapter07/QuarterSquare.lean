@@ -54,8 +54,7 @@ theorem p522_l06 (a b : ℝ) :
   let r := √(radiusSq y)
   have p : 0 ≤ r := sqrt_nonneg _
   have t : r^2 = radiusSq y := sq_sqrt (n y)
-  have d : |y 0| ≤ r := le_of_sq_le_sq (by rw [sq_abs,t]; exact le_add_of_nonneg_right
-    (sq_nonneg (y 1))) p
+  have d : |y 0| ≤ r := le_of_sq_le_sq (by rw [sq_abs,t]; exact le_add_of_nonneg_right (sq_nonneg (y 1))) p
   obtain ⟨d₁,d₂⟩ := abs_le.mp d
   let u := √((r+y 0)/2)
   let v := √((r-y 0)/2)
@@ -128,7 +127,7 @@ theorem p522_l27 {a b : ℝ} (p : 0 < a) :
     simp [i,j] at z
   have r := Chapter06.example_6_3_6_corrected.2.2.2.1 U (Chapter06.half_open v)
     ((Chapter06.example_6_3_4 U).2.2 v) (by simp [U,Chapter06.half])
-  let g := invFunOn complexSquare U
+  let g := Function.invFunOn complexSquare U
   have l : LeftInvOn g complexSquare U := r.2.1.leftInvOn_invFunOn
   have q := (Chapter06.theorem_6_3_3 r l).1
   have w : LeftInvOn (plain g) p521_l77 (quarter a b) :=
@@ -234,7 +233,7 @@ theorem p522_l56 (a b : ℝ) :
     refine ⟨_,j,by rw [cos_two_pi_sub,d],?_⟩
     have m := mul_nonneg z (sin_nonneg_of_nonneg_of_le_pi j.1 j.2)
     rw [sin_two_pi_sub,mul_neg,e] at m ⊢
-    linarith
+    linarith [show 0 ≤ x 1 from q]
   obtain ⟨s,hs,i,j⟩ := A
   refine ⟨![r,s],⟨fun k => ?_,fun k => ?_⟩,?_⟩
   · fin_cases k

@@ -140,7 +140,7 @@ theorem p524_l53 : Jordan (closure rationalTrace) ∧ ¬ Jordan rationalTrace :=
     obtain ⟨p,t⟩ := lt_min_iff.mp b
     refine ⟨fun _ => q,⟨⟨fun _ => r.le,fun _ => p.le⟩,mem_range_self q⟩,
       (dist_pi_lt_iff e).mpr fun i => ?_⟩
-    fin_cases i; rw [Real.dist_eq,abs_lt]; constructor <;> linarith
+    fin_cases i; rw [Real.dist_eq,abs_lt]; constructor <;> linarith!
   refine ⟨E.symm ▸ J,fun k => ?_⟩
   have z := measure_mono_null (show rationalTrace ⊆ {x : Line | x 0 ∈ rationals}
     from fun _ h => h.2) (ratWall 0)
@@ -166,7 +166,7 @@ theorem exercise_7_2_8_c :
     refine rows (fun y => y+z) (fun y _ => ?_) ?_
     · obtain ⟨p,h⟩ := switchAcross y
       obtain ⟨q,k⟩ := switchAcross z
-      simpa only [h,k] using p.add q
+      simpa only [h,k] using Lebl.BasicAnalysis1.Chapter05.exercise_5_2_2 p q
     convert affine zero_le_one 1 z using 1 <;> simp <;> ring
   convert affine zero_le_one 1 (1/2) using 1 <;> norm_num
 

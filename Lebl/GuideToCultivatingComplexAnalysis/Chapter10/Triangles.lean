@@ -18,7 +18,7 @@ lemma cutBase (h : p ∈ segment ℝ y z) :
   have e : segment ℝ y z = segment ℝ y p ∪ segment ℝ p z := by
     have a := left_mem_segment ℝ y z
     have b := right_mem_segment ℝ y z
-    have c := convex_segment ℝ y z
+    have c := convex_segment (𝕜 := ℝ) y z
     refine Subset.antisymm ?_ (union_subset (c.segment_subset a h) (c.segment_subset h b))
     apply (openSegment_subset_iff_segment_subset
       (.inl (left_mem_segment ℝ y p)) (.inr (right_mem_segment ℝ p z))).mp
@@ -34,7 +34,7 @@ lemma cutBase (h : p ∈ segment ℝ y z) :
   rw [join,join,join,e,convexJoin_union_right]
 
 lemma hitAxis (h : y.im ≤ 0) (k : 0 ≤ z.im) : ∃ p ∈ segment ℝ y z, p.im = 0 :=
-  (convex_segment ℝ y z).isPreconnected.intermediate_value
+  (convex_segment (𝕜 := ℝ) y z).isPreconnected.intermediate_value
     (left_mem_segment _ _ _) (right_mem_segment _ _ _) continuous_im.continuousOn ⟨h,k⟩
 
 lemma rotate (x y z : ℂ) : Triangle x y z = Triangle y z x := by

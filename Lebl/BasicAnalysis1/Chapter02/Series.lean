@@ -116,7 +116,7 @@ theorem example_2_5_10 (h : 1 ≤ r ∨ r ≤ -1) : ¬seriesConv (fun i => r^i) 
   obtain ⟨n,hn⟩ := ((proposition_2_5_9 c).abs.eventually (gt_mem_nhds
     (show |(0:ℝ)| < 1 by norm_num))).exists
   rw [abs_pow] at hn
-  exact hn.not_ge (one_le_pow₀ (le_abs.mpr h))
+  exact hn.not_ge (one_le_pow₀ (le_abs.mpr (h.imp_right fun v => by linarith)))
 abbrev GeometricDivergence := @example_2_5_10
 
 theorem p090_l98 (k : ℕ) : 1 + k / (2:ℝ) ≤ prefixSum reciprocal (2^k) := by
@@ -127,8 +127,8 @@ theorem p090_l98 (k : ℕ) : 1 + k / (2:ℝ) ≤ prefixSum reciprocal (2^k) := b
     have e : (1:ℝ)/2 ≤ prefixSum (Tail reciprocal (2^k)) (2^k) := by
       calc
         _ = ∑ _i ∈ Finset.range (2^k), (1:ℝ)/(2*(2:ℝ)^k) := by
-          simp; field_simp
-        _ ≤ _ => by
+          simp
+        _ ≤ _ := by
           apply Finset.sum_le_sum
           intro i hi
           apply one_div_le_one_div_of_le (idxPos (i+2^k))
@@ -142,19 +142,19 @@ theorem example_2_5_11 : Lim reciprocal 0 ∧ ¬seriesConv reciprocal :=
 abbrev HarmonicSeriesDiverges := example_2_5_11
 theorem scaleOrdered (r : ℝ) (h : OrderedSum x a) :
     OrderedSum (fun i => r*x i) (r*a) := by
-  simpa only [OrderedSum,definition_2_5_1,Lim,prefixSum,← Finset.mul_sum] using
-    (show Lim (prefixSum x) a from h).const_mul r
+  exact ((show Lim (prefixSum x) a from h).const_mul r).congr'
+    (Eventually.of_forall fun n => Finset.mul_sum ..)
 theorem addOrdered (h : OrderedSum x a) (g : OrderedSum y b) :
     OrderedSum (fun i => x i+y i) (a+b) := by
-  simpa only [OrderedSum,definition_2_5_1,Lim,prefixSum,Finset.sum_add_distrib] using
-    (show Lim (prefixSum x) a from h).add (show Lim (prefixSum y) b from g)
+  exact ((show Lim (prefixSum x) a from h).add (show Lim (prefixSum y) b from g)).congr'
+    (Eventually.of_forall fun n => by simp [prefixSum, Finset.sum_add_distrib])
 theorem proposition_2_5_12 (r : ℝ) (h : OrderedSum x a) (g : OrderedSum y b) :
     OrderedSum (fun i => r*x i) (r*a) ∧ OrderedSum (fun i => x i+y i) (a+b) :=
   ⟨scaleOrdered r h,addOrdered h g⟩
 abbrev SeriesLinearity := @proposition_2_5_12
 theorem p091_l100 (h : |r| < 1) (m : ℕ) :
     OrderedSum (fun i => r^(m+i)) (r^m/(1-r)) := by
-  simpa [pow_add,← mul_div_assoc] using
+  simpa [pow_add,div_eq_mul_inv] using
     scaleOrdered (r^m) (proposition_2_5_5 (abs_lt.mp h).1 (abs_lt.mp h).2)
 abbrev GeometricTailValue := @p091_l100
 theorem p092_l17 : ∃ a b c d : ℝ, (a+b)*(c+d) ≠ a*c+b*d :=
@@ -219,7 +219,8 @@ abbrev ComparePositiveSeries := @proposition_2_5_16
 abbrev pTerm (p : ℝ) (i : ℕ) := 1 / idx i ^ p
 theorem proposition_2_5_17 (p : ℝ) : seriesConv (pTerm p) ↔ 1 < p := by
   rw [nonnegBridge (fun i => by unfold pTerm idx; positivity)]
-  simpa [pTerm,idx] using ((summable_nat_add_iff 1
+  unfold pTerm
+  simpa [idx] using ((summable_nat_add_iff 1
     (f := fun n : ℕ => 1/(n:ℝ)^p)).trans Real.summable_one_div_nat_rpow)
 abbrev PowerSeriesThreshold := proposition_2_5_17
 theorem p094_l99 (h : 0 < a) (p : ℝ) : a^p = Real.exp (p * Real.log a) := by
@@ -289,7 +290,8 @@ abbrev DyadicPowerSumBound := p095_l20
 theorem p095_l109 : OrderedSum (fun i => 1/idx i^2) (Real.pi^2/6) := by
   have t := (p089_l24 1 (x := fun n => 1/(n:ℝ)^2) (a := Real.pi^2/6)).mpr
     (by simpa [OrderedSum,definition_2_5_1,Lim,prefixSum] using hasSum_zeta_two.tendsto_sum_nat)
-  simpa [Tail,definition_2_1_14,idx] using t
+  unfold Tail definition_2_1_14 at t
+  simpa [idx] using t
 abbrev BaselSum := p095_l109
 theorem p095_l110 (p : ℝ) (h : 1 < p) :
     ∃ s : ℝ, OrderedSum (pTerm p) s ∧ riemannZeta p = (s : ℂ) := by

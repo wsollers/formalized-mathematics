@@ -100,7 +100,7 @@ theorem theorem_6_1_16 (l : List (Mat n n)) (u : ∀ M ∈ l, IsUnit M) :
       List.map_singleton,List.prod_singleton,← e]
     refine ⟨v.mul h,Matrix.inv_eq_right_inv ?_⟩
     rw [Matrix.mul_assoc,← Matrix.mul_assoc l.prod,l.prod.mul_nonsing_inv
-      (l.prod.isUnit_iff_isUnit_det.mp h),Matrix.one_mul,a.mul_nonsing_inv (a.isUnit_iff_isUnit_det.mp v)]
+      (l.prod.isUnit_iff_isUnit_det.mp h),Matrix.one_mul,List.prod_nil,Matrix.mul_one,a.mul_nonsing_inv (a.isUnit_iff_isUnit_det.mp v)]
 
 abbrev DeterminantOfSquareArray := @p379_l44 -- 379:44-90
 abbrev TransposeInterchangesIndices := @p380_l03 -- 380:3-32

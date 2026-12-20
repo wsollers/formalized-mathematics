@@ -11,13 +11,12 @@ def planePart (S : Set RiemannSphere) := finPt ⁻¹' S
 
 lemma planeLift (n : ∞ ∉ S) : finPt '' planePart S = S := by
   ext x
-  cases x with
+  cases x using OnePoint.rec with
   | infty => simp [finPt,n]
   | coe z => simp [finPt,planePart]
 
 lemma planeCompact (c : IsCompact S) (n : ∞ ∉ S) : IsCompact (planePart S) :=
-  (OnePoint.isClosed_image_coe.mp (by rw [show ((↑) : ℂ → RiemannSphere) = finPt from rfl,
-    planeLift n]; exact c.isClosed)).2
+  (OnePoint.isClosed_image_coe.mp (by rw [show ((↑) : ℂ → RiemannSphere) = finPt from rfl, planeLift n]; exact c.isClosed)).2
 
 lemma planeConnected (c : IsPreconnected S) (n : ∞ ∉ S) : IsPreconnected (planePart S) := by
   apply OnePoint.isOpenEmbedding_coe.isInducing.isPreconnected_image.mp
@@ -36,7 +35,7 @@ theorem exercise_6_3_11_hint (a : IsCompact K) (c : IsConnected K) (m : ∞ ∈ 
   intro x hx
   by_cases w : x ∈ K
   · exact ⟨K,l,m,w,c.isPreconnected⟩
-  cases x with
+  cases x using OnePoint.rec with
   | infty => exact (w m).elim
   | coe z =>
     let B := connectedComponentIn E z
@@ -45,7 +44,7 @@ theorem exercise_6_3_11_hint (a : IsCompact K) (c : IsConnected K) (m : ∞ ∈ 
       apply Set.disjoint_left.mpr
       intro y h j
       have e : A = B := (connectedComponentIn_eq h).trans (connectedComponentIn_eq j).symm
-      exact hx ⟨z,e.symm ▸ b,rfl⟩
+      exact hx ⟨z,show z ∈ A by rwa [e],rfl⟩
     obtain ⟨u,t⟩ := nonempty_frontier_iff.mpr
       (show B.Nonempty ∧ B ≠ univ from ⟨⟨z,b⟩,fun e => Set.disjoint_left.mp d
         (mem_connectedComponentIn (show p ∈ E from hp)) (e.symm ▸ mem_univ p)⟩)
@@ -79,7 +78,7 @@ abbrev ComplementComponentsSimplyConnected := @exercise_6_3_11
 
 lemma properPlane (m : ∞ ∈ K) (n : K.Nontrivial) : planePart Kᶜ ≠ univ := by
   obtain ⟨x,hx,t⟩ := n.exists_ne ∞
-  cases x with
+  cases x using OnePoint.rec with
   | infty => exact (t rfl).elim
   | coe z =>
     exact fun e => (show finPt z ∉ K from
@@ -98,14 +97,14 @@ lemma invertAt_pole (p : ℂ) : invertAt p (finPt p) = ∞ := by
 lemma poleChart {x : RiemannSphere} (o : IsOpen U) (hx : x ∉ finPt '' U) :
     ∃ (H : RiemannSphere ≃ₜ RiemannSphere) (f : ℂ → ℂ),
       H x = ∞ ∧ (∀ z ∈ U, H (finPt z) = finPt (f z)) ∧ Biholomorphism f U (f '' U) := by
-  cases x with
+  cases x using OnePoint.rec with
   | infty =>
     exact ⟨Homeomorph.refl _,id,rfl,fun _ _ => rfl,
-      (theorem_5_6_3 o (f := id) (fun _ _ => differentiableAt_id) injOn_id).2.2⟩
+      (theorem_5_6_3 o (f := id) (fun _ _ => differentiableAt_id) (injOn_id _)).2.2⟩
   | coe a =>
     have t (z) (hz : z ∈ U) : z ≠ a := fun e => hx ⟨z,hz,congrArg finPt e⟩
     refine ⟨invertAt a,fun z => (z-a)⁻¹,invertAt_pole _,fun z hz => invertAt_fin (t z hz),
-      (theorem_5_6_3 o (fun z hz => (differentiableAt_id'.sub_const _).inv
+      (theorem_5_6_3 o (fun z hz => (differentiableAt_fun_id.sub_const _).inv
         (sub_ne_zero.mpr (t z hz))) ?_).2.2⟩
     exact fun _ _ _ _ e => sub_left_inj.mp (inv_injective e)
 
@@ -174,7 +173,7 @@ lemma envelope (u : PlaneDomain U) {x : RiemannSphere} (hx : x ∈ (finPt '' U)�
       have eq : connectedComponentIn S y = C :=
         (connectedComponentIn_eq i).trans (connectedComponentIn_eq q).symm
       obtain ⟨w,hw,hV⟩ := e
-      exact R hV (eq ▸ hw)
+      apply R hV; change finPt w ∈ H '' C; rw [← eq]; exact hw
     have m' : ∞ ∉ H '' connectedComponentIn S y := by
       rintro ⟨z',hz,e'⟩
       exact Set.disjoint_left.mp dis hz (H.injective (e'.trans z.symm) ▸ mem_connectedComponentIn hx)
@@ -213,7 +212,7 @@ theorem exercise_6_3_7_a (u : PlaneDomain U) {x : RiemannSphere} (hx : x ∈ (fi
   obtain ⟨p,hp⟩ := u.2.nonempty
   obtain ⟨g,⟨a,_,_⟩,_⟩ := theorem_6_3_1 D v (L (mem_image_of_mem _ hp))
   have i := (a.1.injOn.mono L).comp b.1.injOn b.1.mapsTo
-  exact ⟨_,fun _ ⟨z,hz,e⟩ => e ▸ a.1.mapsTo (L (b.1.mapsTo hz)),_,
+  exact ⟨(g ∘ f) '' U,image_subset_iff.mpr (fun _ hz => a.1.mapsTo (L (b.1.mapsTo hz))),g ∘ f,
     (theorem_5_6_3 u.1 (fun z hz => (a.2.1 _ (L (b.1.mapsTo hz))).comp z
       (b.2.1 z hz)) i).2.2⟩
 abbrev EmbeddingFromContinuum := @exercise_6_3_7_a

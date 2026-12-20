@@ -51,7 +51,11 @@ theorem p105_l14 (s : Set (X ι)) (ht : IsCompact t) (f : X ι → X κ → ℝ)
     DarbouxSum (crossBox s t) P (flatten f) A = ProductSum s t f A (lg P) (rg P) := by
   unfold DarbouxSum p092_l22 ProductSum p105_l03
   rw [← Fintype.sum_prod_type']
-  apply Fintype.sum_equiv (splitCode P)
+  letI : DecidableEq (ι ⊕ κ) := Classical.typeDecidableEq _
+  refine Fintype.sum_equiv (splitCode P)
+    (fun d => A (flatten f '' Block (crossBox s t) P d) * volume.real (Block (crossBox s t) P d))
+    (fun x => A (uncurry f '' (Block s (lg P) x.1 ×ˢ Block t (rg P) x.2)) *
+      volume.real (Block t (rg P) x.2) * volume.real (Block s (lg P) x.1)) ?_
   intro d
   rw [splitBlock,flatten,image_comp, image_preimage_eq _ (axes ι κ).surjective]
   have m : MeasurePreserving (axes ι κ) := volume_measurePreserving_sumPiEquivProdPi _

@@ -25,7 +25,7 @@ theorem p164_l10 (z : ℂ) (n : ℤ) : exp z ≠ 0 ∧ exp (-z) = (exp z)⁻¹ �
     exp z ^ n = exp (n*z) := ⟨exp_ne_zero z,exp_neg z,(exp_int_mul z n).symm⟩
 abbrev IntegerExponentialPowers := p164_l10 -- 164:10-14 Nonvanishing, reciprocal and integer powers.
 theorem p164_l15 (a z : ℂ) : HasSum (fun n : ℕ => exp a/n.factorial*(z-a)^n) (exp z) := by
-  convert (p163_l08 (z-a)).mul_left (exp a) using 1
+  convert! (p163_l08 (z-a)).mul_left (exp a) using 1
   · funext; ring
   · rw [← exp_add,add_sub_cancel]
 abbrev ShiftedExponentialSeries := p164_l15 -- 164:15-22 The factorial series at an arbitrary complex center.
@@ -86,8 +86,9 @@ theorem proposition_11_4_2_xii : Function.Periodic sin (2*π) ∧ Function.Perio
     · simpa using h 0
   obtain ⟨n,rfl⟩ := (Real.cos_eq_one_iff _).mp k
   have e : (0 : ℝ) < n := pos_of_mul_pos_left p (by positivity)
-  have l : 1 ≤ n := by have : 0 < n := by exact_mod_cast e
-                      omega
+  have l : 1 ≤ n := by
+    have : 0 < n := by exact_mod_cast e
+    omega
   exact le_mul_of_one_le_left (by positivity) (by exact_mod_cast l)
 abbrev LeastPositiveTrigPeriods := proposition_11_4_2_xii -- 165:44-48 Both periods are individually minimal among positive real periods.
 
@@ -107,12 +108,12 @@ abbrev OneTurnBijection := proposition_11_4_2_xiii -- 165:49-49 The half-open an
 
 theorem p165_l53 (z : ℂ) (x : ℝ) : conj (exp z) = exp (conj z) ∧
     conj (phase x) = phase (-x) ∧ ‖phase x‖ = 1 := by
-  simp [phase,exp_conj]
+  simp [phase,← exp_conj]
 abbrev ReflectedExponential := p165_l53 -- 165:50-71 Conjugation reverses unit phases and commutes with exponentiation.
 theorem p166_l17 : Monotone (fun x => x-Real.sin x) := by
   apply monotone_of_deriv_nonneg (by fun_prop)
   intro x
-  rw [((hasDerivAt_id' x).sub (Real.hasDerivAt_sin x)).deriv]
+  rw [((hasDerivAt_id' x).fun_sub (Real.hasDerivAt_sin x)).deriv]
   exact sub_nonneg.mpr (Real.cos_le_one x)
 abbrev SineDeficitMonotone := p166_l17 -- 166:16-31 The derivative of the sine deficit is nonnegative.
 theorem p166_l32 {a y : ℝ} (h : 0 < a) (l : a < y)
@@ -144,7 +145,7 @@ abbrev UpperQuadrantFourthRoot := p166_l54 -- 166:54-167:6 Of the fourth roots o
 def p167_l20 (f : ℝ → ℂ) (a b : ℝ) := area (fun t => ‖deriv f t‖) a b
 abbrev ComplexArcLength := p167_l20 -- 167:20-29 Length of a smooth complex path by integration of speed.
 theorem p167_l30 (x : ℝ) : HasDerivAt phase (I*phase x) x := by
-  simpa [phase,mul_comm] using ((hasDerivAt_id' x).ofReal_comp.mul_const I).cexp
+  unfold phase; simpa [mul_comm] using! ((hasDerivAt_id' x).ofReal_comp.mul_const I).cexp
 abbrev CircleVelocity := p167_l30 -- 167:30-31 The tangent is the phase rotated by a quarter turn.
 theorem p167_l43 (a b : ℝ) (e : a ≤ b) : ComplexArcLength phase a b = b-a := by
   simp only [ComplexArcLength,p167_l20,(p167_l30 _).deriv,norm_mul,norm_I,phaseNorm,one_mul]

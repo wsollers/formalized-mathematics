@@ -56,6 +56,7 @@ theorem example_5_2 :
     have hp : 0 < K + 2 := by linarith
     have hb := h (1 / (K + 2)) ⟨one_div_pos.mpr hp,
       (div_lt_iff₀ hp).mpr (by linarith)⟩
+    dsimp only at hb
     rw [one_div_one_div, abs_of_pos hp] at hb
     linarith
 
@@ -190,7 +191,8 @@ theorem example_5_5 :
   · apply tendsto_iff_dist_tendsto_zero.mpr
     exact squeeze_zero (fun i => dist_nonneg)
       (fun i => by simpa [Real.dist_eq] using vibration_bound i x) reciprocal_tendsto
-  · simpa [vibration, speed, (posCount i).ne'] using
+  · unfold vibration
+    simpa [speed, (posCount i).ne'] using
       (((hasDerivAt_id' x).const_mul (counting i)).sin.div_const (counting i))
 
 abbrev VanishingWavesDivergentSpeeds := example_5_5

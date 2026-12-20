@@ -78,8 +78,10 @@ theorem p047_l50 (hd : HasDerivAt f d c) {ε : ℝ} (he : 0 < ε) :
   rw [dist_comm] at h₃
   have h₄ := hL v u
   rw [abs_of_nonneg (sub_nonneg.mpr huv)] at h₄
-  exact abs_le.mpr ⟨by linarith [dist_triangle (L v) (f v) (L u),
-    dist_triangle (f v) (f u) (L u), herr u h₁], by linarith⟩
+  apply abs_le.mpr
+  constructor
+  · linarith [dist_triangle (L v) (f v) (L u), dist_triangle (f v) (f u) (L u), herr u h₁]
+  · linarith
 
 abbrev ShortIntervalDiameterEstimate := @p047_l50
 

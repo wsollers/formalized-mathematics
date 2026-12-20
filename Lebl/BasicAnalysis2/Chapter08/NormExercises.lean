@@ -34,11 +34,11 @@ theorem p022_l15 : ‖op !![1,1;2,0]‖ = Real.sqrt (3+Real.sqrt 5) := by
   refine sharp _ _ (by positivity) ?bound (plane (2+r) 1) ?pos ?attain
   case pos => exact norm_pos_iff.mpr (fun h => by simpa [plane] using congrArg (fun v : E 2 => v 1) h)
   case attain =>
-    simp [normPlane,p025_l44,Fin.sum_univ_two,e,plane]
+    simp [normPlane,p025_l44,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail,e,plane]
     linear_combination -(r+2)*er
   case bound =>
     intro x
-    simp [normPlane,p025_l44,Fin.sum_univ_two,e]
+    simp [normPlane,p025_l44,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail,e]
     have t : (2+r)*((3+r)*(x 0^2+x 1^2)-((x 0+x 1)^2+(2*x 0)^2)) =
         (x 0-(2+r)*x 1)^2 := by linear_combination x 0^2 * er
     exact sub_nonneg.mp (nonneg_of_mul_nonneg_right (t.ge.trans' (sq_nonneg _)) (by positivity))
@@ -61,15 +61,15 @@ abbrev UnitAxisCoefficients := @p022_l71 -- 22:65-72 Projection onto a unit axis
 
 theorem exercise_8_2_5_a : ‖op !![1,0;0,2]‖ = 2 := by
   refine sharp _ _ (by norm_num) ?_ (plane 0 1) ?_ ?_
-  · intro x; simp [normPlane,p025_l44,Fin.sum_univ_two]; nlinarith [sq_nonneg (x 0)]
+  · intro x; simp [normPlane,p025_l44,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail]; nlinarith [sq_nonneg (x 0)]
   · exact norm_pos_iff.mpr (fun h => by simpa [plane] using congrArg (fun v : E 2 => v 1) h)
-  · norm_num [normPlane,p025_l44,Fin.sum_univ_two,plane]
+  · norm_num [normPlane,p025_l44,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail,plane]
 abbrev VerticalDilationNorm := exercise_8_2_5_a -- 32:3-8 Vertical doubling has norm two.
 theorem exercise_8_2_5_b : ‖op !![0,1;-1,0]‖ = 1 := by
   refine sharp _ _ (by norm_num) ?_ (plane 0 1) ?_ ?_
-  · intro x; simp [normPlane,p025_l44,Fin.sum_univ_two,add_comm]
+  · intro x; simp [normPlane,p025_l44,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail,add_comm]; linarith
   · exact norm_pos_iff.mpr (fun h => by simpa [plane] using congrArg (fun v : E 2 => v 1) h)
-  · norm_num [normPlane,p025_l44,Fin.sum_univ_two,plane]
+  · norm_num [normPlane,p025_l44,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail,plane]
 abbrev QuarterTurnNorm := exercise_8_2_5_b -- 32:9-12 A quarter turn has norm one.
 theorem exercise_8_2_5_c : ‖op !![1,1;0,1]‖ = (1+Real.sqrt 5)/2 := by
   let t := (1+Real.sqrt 5)/2
@@ -78,35 +78,37 @@ theorem exercise_8_2_5_c : ‖op !![1,1;0,1]‖ = (1+Real.sqrt 5)/2 := by
   change _ = t
   refine sharp _ _ ht.le ?_ (plane 1 t) ?_ ?_
   · intro x
-    simp [normPlane,p025_l44,Fin.sum_univ_two,e]
+    simp [normPlane,p025_l44,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail,e]
     have k : t*((t+1)*(x 0^2+x 1^2)-((x 0+x 1)^2+x 1^2)) = (t*x 0-x 1)^2 := by
       linear_combination x 1^2 * e
     exact sub_nonneg.mp (nonneg_of_mul_nonneg_right (k.ge.trans' (sq_nonneg _)) ht)
   · exact norm_pos_iff.mpr (fun h => by simpa [plane] using congrArg (fun v : E 2 => v 0) h)
-  · simp [normPlane,p025_l44,Fin.sum_univ_two,plane,e]; nlinarith
+  · simp [normPlane,p025_l44,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail,plane,e]; nlinarith
 abbrev GoldenShearNorm := exercise_8_2_5_c -- 32:13-16 The shear has golden-ratio norm.
 theorem exercise_8_2_5_d : ‖op !![0,1;0,0]‖ = 1 := by
   refine sharp _ _ (by norm_num) ?_ (plane 0 1) ?_ ?_
-  · intro x; simp [normPlane,p025_l44,Fin.sum_univ_two,sq_nonneg]
+  · intro x; simp [normPlane,p025_l44,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail,sq_nonneg]
   · exact norm_pos_iff.mpr (fun h => by simpa [plane] using congrArg (fun v : E 2 => v 1) h)
-  · norm_num [normPlane,p025_l44,Fin.sum_univ_two,plane]
+  · norm_num [normPlane,p025_l44,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail,plane]
 abbrev NilpotentShiftNorm := exercise_8_2_5_d -- 32:17-20 The coordinate shift attains one.
 
 theorem exercise_8_2_6_a (a : E n) : ‖(ContinuousLinearMap.id ℝ ℝ).smulRight a‖ = ‖a‖ := by
   rw [ContinuousLinearMap.norm_smulRight_apply,ContinuousLinearMap.norm_id,one_mul]
 abbrev ColumnOperatorNorm := @exercise_8_2_6_a -- 32:21-23 A one-column operator has norm the length of that column.
-theorem exercise_8_2_6_b (b : E n) : ‖innerSL ℝ b‖ = ‖b‖ := innerSL_apply_norm _
+theorem exercise_8_2_6_b (b : E n) : ‖innerSL ℝ b‖ = ‖b‖ := innerSL_apply_norm _ _
 abbrev RowOperatorNorm := @exercise_8_2_6_b -- 32:24-25 The functional given by a dot product has norm the row length.
 
 theorem exercise_8_2_11_a : definition_8_2_1 (fun p : ℝ[X] => p.supNorm) := by
   refine ⟨fun p => ⟨p.supNorm_nonneg,p.supNorm_eq_zero_iff⟩,fun a p => ?_,fun p q => ?_⟩
   · apply le_antisymm
     · obtain ⟨i,e⟩ := (a • p).exists_eq_supNorm
+      dsimp only
       rw [e,coeff_smul,norm_smul,Real.norm_eq_abs]
       exact mul_le_mul_of_nonneg_left (p.le_supNorm _) (abs_nonneg _)
     · obtain ⟨i,e⟩ := p.exists_eq_supNorm
       simpa [coeff_smul,norm_smul,e] using (a • p).le_supNorm i
   · obtain ⟨i,e⟩ := (p+q).exists_eq_supNorm
+    dsimp only
     rw [e,coeff_add]
     exact (norm_add_le _ _).trans (add_le_add (p.le_supNorm _) (q.le_supNorm _))
 abbrev CoefficientMaximumNorm := exercise_8_2_11_a -- 32:38-45 The largest absolute coefficient satisfies the norm laws.
@@ -115,7 +117,8 @@ theorem exercise_8_2_11_b (C : ℝ) : ∃ p : ℝ[X], p.supNorm = 1 ∧ C < (der
   obtain ⟨k,hk⟩ := exists_nat_gt C
   refine ⟨X^(k+1),by simp [X_pow_eq_monomial],?_⟩
   apply lt_of_lt_of_le _ ((derivative (X^(k+1) : ℝ[X])).le_supNorm k)
-  simp [coeff_derivative,coeff_X_pow]
+  rw [coeff_derivative]
+  simp [coeff_X_pow,abs_of_pos (show 0 < (k:ℝ)+1 by positivity)]
   linarith
 abbrev UnboundedPolynomialDerivative := exercise_8_2_11_b -- 32:46-46 Powers have norm one and derivatives with arbitrarily large coefficients.
 
@@ -147,7 +150,7 @@ abbrev EquivalentCompactSets := @p034_l20 -- 34:18-20 Compactness is independent
 theorem p033_l24 (e : V ≃ₗ[ℝ] W) {X : Type*} [TopologicalSpace X]
     (f : X → V) (u : ℕ → V) (x : V) : (Continuous (e ∘ f) ↔ Continuous f) ∧
     (Tendsto (e ∘ u) atTop (𝓝 (e x)) ↔ Tendsto u atTop (𝓝 x)) := by
-  have k := e.toContinuousLinearEquiv
+  let k := e.toContinuousLinearEquiv
   constructor
   · exact ⟨fun h => by simpa [Function.comp_def,k] using k.symm.continuous.comp h,
       fun h => k.continuous.comp h⟩
@@ -259,7 +262,7 @@ theorem p033_l48 (x : E n) (h : ‖x‖ = 1) :
     change y = x at hy
     simpa [hy] using h
   obtain ⟨u,b,sub,e⟩ := h₁.exists_orthonormalBasis_extension
-  exact ⟨u,b,⟨⟨x,sub (Set.mem_singleton x)⟩,by rw [e]; rfl⟩⟩
+  exact ⟨u,b,⟨⟨x,sub (Set.mem_singleton x)⟩,by rw [e]⟩⟩
 abbrev CompleteUnitDirection := @p033_l48 -- 33:47-49 Extend the selected unit vector to an orthonormal basis, making every other direction perpendicular to it.
 
 private theorem leftCancelUnit (A : (E n →L[ℝ] E n)ˣ) (x : E n) :
@@ -315,7 +318,7 @@ theorem exercise_8_2_16_b [NeZero n] (A : (E n →L[ℝ] E n)ˣ) (C : ℝ) :
     have k : Continuous (fun t : ℝ => C*(t*‖A.val u‖)) := by fun_prop
     exact ((k.tendsto 0).eventually (gt_mem_nhds (by simp : C*(0*‖A.val u‖) < 1))).filter_mono
       nhdsWithin_le_nhds |>.and (eventually_lt_nhds zero_lt_one |>.filter_mono nhdsWithin_le_nhds)
-  obtain ⟨t,ht,hk,ht'⟩ := (self_mem_nhdsWithin.and small).exists
+  obtain ⟨t,ht,hk,ht'⟩ := ((eventually_mem_set.mpr self_mem_nhdsWithin).and small).exists
   change 0 < t at ht
   let T := A.val-(1-t) • D
   have close : ‖A.val-T‖ < 1/‖(↑A⁻¹ : E n →L[ℝ] E n)‖ := by
@@ -365,8 +368,8 @@ theorem p033_l63 (A : Operator n) :
 abbrev CountDistinctEigenvalues := @p033_l63 -- 33:62-65 Independent eigenvectors for distinct roots bound their number by the dimension.
 
 theorem exercise_8_2_17 (A : Operator n) (S : (Operator n)ˣ) :
-    spectrum ℂ (↑S⁻¹ * A * S) = spectrum ℂ A ∧
-    SpectralRadius (↑S⁻¹ * A * S) = SpectralRadius A := by
+    spectrum ℂ ((↑S⁻¹ : Operator n) * A * (S : Operator n)) = spectrum ℂ A ∧
+    SpectralRadius ((↑S⁻¹ : Operator n) * A * (S : Operator n)) = SpectralRadius A := by
   refine ⟨spectrum.units_conjugate',?_⟩
   unfold SpectralRadius p033_l59 spectralRadius
   rw [spectrum.units_conjugate']
@@ -381,7 +384,7 @@ theorem p033_l68 {X : Type*} [AddCommGroup X] [Module ℝ X]
   let S : (Matrix (Fin n) (Fin n) ℂ)ˣ :=
     ⟨φ (b.toMatrix c), φ (c.toMatrix b), by rw [← map_mul,h₁,map_one],
       by rw [← map_mul,h₂,map_one]⟩
-  have e : φ (LinearMap.toMatrix c c T) = ↑S⁻¹ * φ (LinearMap.toMatrix b b T) * S := by
+  have e : φ (LinearMap.toMatrix c c T) = (↑S⁻¹ : Matrix (Fin n) (Fin n) ℂ) * φ (LinearMap.toMatrix b b T) * (S : Matrix (Fin n) (Fin n) ℂ) := by
     rw [← h₃, map_mul, map_mul]
     rfl
   change spectralRadius ℂ (φ (LinearMap.toMatrix c c T)) =
@@ -405,7 +408,7 @@ theorem exercise_8_2_18_c [NeZero n] (A : Operator n) (h : Tendsto (fun k : ℕ 
     SpectralRadius A < 1 := by
   obtain ⟨k,hk,hk'⟩ := ((eventually_gt_atTop 0).and
     (h.eventually (Metric.ball_mem_nhds _ zero_lt_one))).exists
-  rw [mem_ball,dist_zero_right] at hk'
+  rw [dist_zero_right] at hk'
   obtain ⟨k,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hk.ne'
   exact (exercise_8_2_18_b A k).trans_lt
     (ENNReal.rpow_lt_one (by exact_mod_cast hk') (by positivity))
@@ -433,14 +436,14 @@ theorem exercise_8_2_19_b {s : Set (E n)} (h : IsCompact s) (hc : Convex ℝ s)
       exact hb.smul_mem (by simpa [mem_ball] using (show dist t 0 ≤ 1 from le_of_lt ht)) hy
     | zero => simp [hz]
     | add u v _ _ hu hv =>
-      have e : Tendsto (fun t : ℝ => 2*t) (𝓝 0) (𝓝 0) := by simpa using (continuousAt_id (x := (0:ℝ))).const_mul 2
+      have e : Tendsto (fun t : ℝ => 2*t) (𝓝 0) (𝓝 0) := by simpa using ((continuousAt_id (x := (0:ℝ))).const_mul 2).tendsto
       filter_upwards [e.eventually hu,e.eventually hv] with t tu tv
       convert hc tu tv (show (0:ℝ) ≤ 1/2 by norm_num) (show (0:ℝ) ≤ 1/2 by norm_num) (by norm_num) using 1
       module
     | smul a u _ hu =>
-      have e : Tendsto (fun t : ℝ => t*a) (𝓝 0) (𝓝 0) := by simpa using (continuousAt_id (x := (0:ℝ))).mul_const a
+      have e : Tendsto (fun t : ℝ => t*a) (𝓝 0) (𝓝 0) := by simpa using ((continuousAt_id (x := (0:ℝ))).mul_const a).tendsto
       simpa [mul_smul] using e.eventually hu
-  refine ⟨⟨fun x => ⟨gauge_nonneg _,gauge_eq_zero ha h.isVonNBounded⟩,
+  refine ⟨⟨fun x => ⟨gauge_nonneg _,gauge_eq_zero ha (h.isVonNBounded ℝ)⟩,
     fun a x => gauge_smul hb a x,gauge_add_le hc ha⟩,Subset.antisymm self_subset_setOf_gauge_le_one ?_⟩
   exact fun _ hx => h.isClosed.closure_eq ▸ mem_closure_of_gauge_le_one hc hz ha hx
 abbrev GaugeRecoversBody := @exercise_8_2_19_b -- 34:11-20 Span induction proves absorption; the gauge is a genuine norm with exactly the prescribed closed ball.

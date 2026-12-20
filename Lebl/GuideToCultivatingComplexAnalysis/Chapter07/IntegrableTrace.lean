@@ -4,7 +4,8 @@ import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter07
 open Set Metric Filter Complex MeasureTheory Chapter02 Chapter03
-open Real (π circleAverage)
+open scoped Real
+open Real (circleAverage)
 open scoped Topology Interval
 variable {u : ℂ → ℝ}
 
@@ -76,7 +77,7 @@ private lemma traceError (i : CircleIntegrable u 0 1) {w z : ℂ} (hz : z ∈ ba
     (circleIntegrable_const ε 0 1).smul_of_continuousOn k
   have B : CircleIntegrable (C • |v|) 0 1 := J.abs.const_smul
   have mass (x : ℝ) : circleAverage (P • fun _ => x) 0 1 = x :=
-    (harmonicContOnCl_const (c := x)).circleAverage_poissonKernel_smul hz
+    (InnerProductSpace.harmonicContOnCl_const (c := x)).circleAverage_poissonKernel_smul hz
   have eq : extension 0 1 u z - u w = circleAverage (P • v) 0 1 := by
     rw [extension,if_pos hz,show P • v = P • u - P • (fun _ => u w) by
       ext; simp [v,mul_sub],Real.circleAverage_sub (i.smul_of_continuousOn k)

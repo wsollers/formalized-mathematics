@@ -137,7 +137,7 @@ structure RightEnd (a : ℝ) (s : Set ℝ) (r : Filter ℝ) : Prop where
   base : ∀ t ∈ r, ∃ c ∈ s, a < c ∧ ∀ x ∈ s, c ≤ x → x ∈ t
 
 theorem infEnd (a : ℝ) : RightEnd a (Ici a) atTop := by
-  refine ⟨le_rfl,fun _ hx => hx,ordConnected_Ici,Ici_mem_atTop _,
+  refine ⟨mem_Ici.mpr le_rfl,fun _ hx => hx,ordConnected_Ici,Ici_mem_atTop _,
     fun x _ => eventually_gt_atTop _,fun s k => ?_⟩
   obtain ⟨c,hc⟩ := mem_atTop_sets.mp k
   have z : a < max a c+1 := by linarith [le_max_left a c]
@@ -169,7 +169,7 @@ abbrev ProperIntegralsAlsoHaveAbsoluteTruncationLimits := @p162_l28 -- 162:28-31
 theorem p176_l11_unbounded (a : ℝ) : ¬ ∃ b, Ici a ⊆ Icc a b := by
   rintro ⟨b,h⟩
   have k := h (show max a b + 1 ∈ Ici a from
-    (le_max_left _ _).trans (lt_add_one _).le)
+    mem_Ici.mpr ((le_max_left _ _).trans (lt_add_one _).le))
   exact (lt_add_one _).not_ge (k.2.trans (le_max_right a b))
 abbrev NoFiniteProperIntervalContainsARay := p176_l11_unbounded -- 176:11-13
 def p172_l10 (f : ℝ → ℝ) (r : Filter ℝ) :=
@@ -257,11 +257,11 @@ theorem exercise_3_4_30 (E : RightEnd a s r) (h : ContinuousOn f s) (i : LocalOn
   rw [← B] at D
   rcases Z with Z|Z
   · rw [(p188_l43 (v _ hx _ hy Y.le) (g := fun t => f t*|g t|)
-      (fun t ht => by rw [abs_of_nonneg (Z _ ht)])).2] at D
+      (fun t ht => by dsimp only; rw [abs_of_nonneg (Z _ ht)])).2] at D
     exact t.not_ge (D.trans (le_abs_self _))
   have N := exercise_5_2_1 (v _ hx _ hy Y.le)
   rw [(p188_l43 N.1 (g := fun t => f t*|g t|)
-    (fun t ht => by rw [abs_of_nonpos (Z _ ht),mul_neg])).2,N.2] at D
+    (fun t ht => by dsimp only; rw [abs_of_nonpos (Z _ ht),mul_neg])).2,N.2] at D
   exact t.not_ge (D.trans (neg_le_abs _))
 abbrev FixedMassOnArbitrarilyLateSignIntervals := @exercise_3_4_30 -- 181:32-39
 

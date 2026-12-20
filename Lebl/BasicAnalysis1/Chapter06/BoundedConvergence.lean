@@ -17,7 +17,7 @@ theorem minorant (p : Part a b) (h : Bounds f a b 0 M) :
     exact ⟨fun _ => 0,integrable_zero _ _ _,by simp [Part.L,Part.sum],by simp,by simp⟩
   | @cell x y e =>
     refine ⟨(Ioc x y).indicator (fun _ => lo f x y),
-      (integrable_indicator_iff measurableSet_Ioc).mpr (integrableOn_const (by finiteness)),
+      (integrable_indicator_iff measurableSet_Ioc).mpr (integrableOn_const (measure_Ioc_lt_top.ne)),
       ?_,fun t ht => ?_,fun _ ht => indicator_of_notMem ht _⟩
     · change (∫ t, (Ioc x y).indicator (fun _ => lo f x y) t) = lo f x y * (y-x)
       rw [integral_indicator_const _ measurableSet_Ioc,Real.volume_real_Ioc_of_le e.le,
@@ -30,10 +30,12 @@ theorem minorant (p : Part a b) (h : Bounds f a b 0 M) :
     refine ⟨fun x => u x+v x,i.add s,?_,fun a ha => ?_,fun a ha => ?_⟩
     · change (∫ a, u a + v a) = l.L f + r.L f
       rw [integral_add i s,j,t]
-    · rcases le_or_gt a y with e|e
+    · dsimp only
+      rcases le_or_gt a y with e|e
       · rw [n _ (fun b => e.not_gt b.1),add_zero]; exact k _ ⟨ha.1,e⟩
       rw [m _ (fun b => e.not_ge b.2),zero_add]; exact w _ ⟨e,ha.2⟩
-    · rw [m _ (fun b => ha ⟨b.1,b.2.trans r.le⟩),
+    · dsimp only
+      rw [m _ (fun b => ha ⟨b.1,b.2.trans r.le⟩),
         n _ (fun b => ha ⟨l.le.trans_lt b.1,b.2⟩),add_zero]
 
 theorem p236_l56 (h : ∀ n, RI (F n) a b) (k : RI f a b)
@@ -49,7 +51,7 @@ theorem p236_l56 (h : ∀ n, RI (F n) a b) (k : RI f a b)
   choose g ig eq bnd off using fun n => minorant (p n) (v n)
   let major := (Ioc a b).indicator (fun _ => M+M)
   have d : Integrable major :=
-    (integrable_indicator_iff measurableSet_Ioc).mpr (integrableOn_const (by finiteness))
+    (integrable_indicator_iff measurableSet_Ioc).mpr (integrableOn_const (measure_Ioc_lt_top.ne))
   have t : Lim (fun n => ∫ x, g n x) 0 := by
     have z := tendsto_integral_of_dominated_convergence (F := g) (f := fun _ => (0:ℝ))
       major (fun n => (ig n).aestronglyMeasurable) d

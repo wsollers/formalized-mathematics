@@ -35,9 +35,10 @@ theorem p085_l54 (o : IsOpen U) (h : PotentialOn U ω f)
     (lemma_5_2_7 p.le C))
   intro t ht
   have X := Ioo_subset_Icc_self ht
-  have l := p041_l24 ((h.1.differentiableOn le_rfl).differentiableAt (o.mem_nhds (m X)))
+  have l := p041_l24 ((h.1.differentiableOn one_ne_zero).differentiableAt (o.mem_nhds (m X)))
     ((j.1 _ X).hasDerivAt (Icc_mem_nhds ht.1 ht.2))
   rw [p020_l18] at l
+  dsimp only
   rw [pairing,← h.2 (m X)]
   exact l
 abbrev SmoothFundamentalTheorem := @p085_l54 -- 85:54-87 Pair the gradient with the interior velocity and apply Newton–Leibniz.
@@ -102,7 +103,7 @@ theorem p084_l63 (j : Joined U) (w : OneFormOn ω U) (i : Independent ω U)
       (s := Icc a b)
   refine p084_l25 j w i hp (m (left_mem_Icc.mpr l.le)) ⟨L,a,b,
     Regular.pieces ⟨l,_,V,fun _ _ => by simp [axis]⟩,m,rfl,rfl,?_⟩
-  simpa [pairing,axis,EuclideanSpace.single_apply,L] using
+  simpa [pairing,axis,EuclideanSpace.single_apply,L] using!
     (p077_l53 l.le V (workOn w L _ _ _ m V)).2
 abbrev CoordinateSegmentCost := @p084_l63 -- 84:63-85:16 On a coordinate segment only its matching coefficient contributes, with oriented real bounds.
 
@@ -111,7 +112,7 @@ theorem p085_l52 (o : IsOpen U) (j : Joined U) (w : OneFormOn ω U)
   refine partialPotential o w fun x hx u => ?_
   let L := fun t : ℝ => x+t • axis u
   have C : Continuous L := by unfold L; fun_prop
-  obtain ⟨δ,hδ,M⟩ := Metric.mem_nhds_iff.mp (C.continuousAt.preimage
+  obtain ⟨δ,hδ,M⟩ := Metric.mem_nhds_iff.mp ((C.tendsto 0)
     (o.mem_nhds (show L 0 ∈ U by simpa [L] using hx)))
   let a := -δ/2
   let b := δ/2

@@ -99,7 +99,7 @@ theorem theorem_E_1_4 {U : Set ℝ} (o : IsOpen U) {F D : ℝ → X → ℂ}
   have ma (s) : AEStronglyMeasurable (A s) μ := by
     by_cases hs : s ∈ U
     · simpa [A,hs] using (h s hs).aestronglyMeasurable
-    · simp [A,hs]
+    · simp [A,hs, aestronglyMeasurable_zero]
   let Q (s : ℝ) := (s - t)⁻¹ • (A s - F t)
   have md : AEStronglyMeasurable (D t) μ := by
     refine aestronglyMeasurable_of_tendsto_ae (𝓝[≠] t) (f := Q)

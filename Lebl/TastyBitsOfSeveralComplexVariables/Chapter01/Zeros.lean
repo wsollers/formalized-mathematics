@@ -13,9 +13,9 @@ lemma zero_inside {h : ℂ → ℂ} {a : ℂ} {r d : ℝ} (hr : 0 < r)
     (hb : ∀ t ∈ sphere a r, d ≤ ‖h t‖) : ∃ t ∈ closedBall a r, h t = 0 := by
   by_contra! hn
   have hi := hd.inv hn
-  have h : DiffContOnCl ℂ (fun z => (h z)⁻¹) (ball a r) :=
+  have hcInv : DiffContOnCl ℂ (fun z => (h z)⁻¹) (ball a r) :=
     ⟨hi.mono ball_subset_closedBall, hi.continuousOn.mono closure_ball_subset_closedBall⟩
-  have hm := Complex.norm_le_of_forall_mem_frontier_norm_le isBounded_ball h (C := d⁻¹)
+  have hm := Complex.norm_le_of_forall_mem_frontier_norm_le isBounded_ball hcInv (C := d⁻¹)
     (by
       rw [frontier_ball _ hr.ne']
       intro t ht
@@ -56,7 +56,7 @@ theorem exercise_1_2_16 (hu : Chapter00.p006_l08 U) {F : ℕ → Space n → ℂ
     (hL.mono_left sphere_subset_closedBall)) (fun t h =>
       (hw ⟨(hs (sphere_subset_closedBall h)).1, by
         simp only [mem_compl_iff, mem_singleton_iff]; rintro rfl
-        simp [mem_sphere,hr.ne'] at h⟩).2)
+        simp [mem_sphere,hr.ne] at h⟩).2)
   obtain ⟨k,hk⟩ := (Metric.tendstoUniformlyOn_iff.mp
     (ht _ hL.image_subset ((isCompact_closedBall _ _).image hc)) d hd).exists
   obtain ⟨t,htr,hz'⟩ := zero_inside hr ((joint hu.1 (hh k)).comp
@@ -113,7 +113,7 @@ theorem exercise_1_6_6 (hn : 2 ≤ n) (hu : IsOpen U) (hf : definition_1_1_2 U f
     apply no_norm_max (a j)
     filter_upwards [ho.mem_nhds hw, e] with t ht ht'
     simpa [hs'] using (hm' (show L (a i) t ∈ K ∩ S from
-      ⟨⟨ht,ht'⟩, by simp [S,hs',update_of_ne hij,show a i = b i from hai]⟩)))
+      ⟨⟨ht,ht'⟩, by simp [S,L,update_of_ne hij,show a i = b i from hai]⟩)))
   obtain ⟨T,hT,hz'⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.mp hz
   obtain ⟨r,hr,hsub⟩ := Metric.nhds_basis_closedBall.mem_iff.mp
     (inter_mem (ho.mem_nhds hw) hT)
@@ -123,7 +123,7 @@ theorem exercise_1_6_6 (hn : 2 ≤ n) (hu : IsOpen U) (hf : definition_1_1_2 U f
     (hdisc.mono_left sphere_subset_closedBall)) (fun t ht =>
       hz' ⟨(hsub (sphere_subset_closedBall ht)).2, by
         simp only [mem_compl_iff, mem_singleton_iff]; rintro rfl
-        simp [mem_sphere,hr.ne'] at ht⟩)
+        simp [mem_sphere,hr.ne] at ht⟩)
   have tube : ∀ᶠ s in 𝓝 (a i), ∀ t ∈ closedBall (a j) r, L s t ∈ U :=
     (isCompact_closedBall _ _).eventually_forall_of_forall_eventually fun t ht =>
       hL.continuousAt.preimage_mem_nhds (hu.mem_nhds (hdisc ht))
@@ -131,13 +131,13 @@ theorem exercise_1_6_6 (hn : 2 ≤ n) (hu : IsOpen U) (hf : definition_1_1_2 U f
     apply (isCompact_sphere _ _).eventually_forall_of_forall_eventually
     intro t ht
     exact (((p015_l90 hu hf).continuousAt (hu.mem_nhds
-      (hdisc (sphere_subset_closedBall ht)))).comp (a i,t) hL.continuousAt).norm.eventually
+      (hdisc (sphere_subset_closedBall ht)))).comp (x := (a i,t)) hL.continuousAt).norm.eventually
         (lt_mem_nhds (by have := hb' t ht; simp only [comp_apply] at *; linarith))
   have center : ∀ᶠ s in 𝓝 (a i), ‖f (L s (a j))‖ < d := by
     have h : ContinuousAt (fun s => L s (a j)) (a i) :=
-      hL.continuousAt.comp _ (continuousAt_id.prodMk continuousAt_const)
+      hL.continuousAt.comp (x := a i) (f := fun s => (s,a j)) (by fun_prop)
     exact (((p015_l90 hu hf).continuousAt (hu.mem_nhds
-      (hdisc (mem_closedBall_self hr.le)))).comp _ h).norm.eventually
+      (hdisc (mem_closedBall_self hr.le)))).comp (x := a i) h).norm.eventually
         (gt_mem_nhds (by simp [ha',ha.2,hd]))
   apply no_norm_max (a i)
   filter_upwards [tube,boundary,center] with s hU hB hC
@@ -270,7 +270,7 @@ theorem exercise_1_6_5 (hu : Chapter00.p006_l08 U) (hf : definition_1_1_2 U f) :
   · exact Or.inr h
   obtain ⟨a,ha',he⟩ := not_subset.mp h
   have eq : EqOn G (fun _ => 1) U := by
-    refine p025_l23 hu hG (of_joint hu.1 differentiableOn_const) ha'.1 ?_
+    refine p025_l23 hu hG (of_joint hu.1 (differentiableOn_const _)) ha'.1 ?_
     filter_upwards [ho.mem_nhds ha', ha.mem_nhds ((hc ha').resolve_right he)] with z hz hz'
     simpa [hz'] using hg hz
   left

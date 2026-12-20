@@ -39,13 +39,14 @@ lemma prepare_normalized (h : ∀ᶠ y in 𝓝 0, DifferentiableAt ℂ f y)
   have z : R (0,0) = 0 := eq.self_of_nhds.1.trans neg_zero
   have ider (v : Space k) : fderiv ℂ R (0,0) (0,v) = -v := by
     let L (t : ℂ) := ((0 : Space n),t • v)
+    have dv : HasDerivAt (fun t : ℂ => t • v) v 0 := by simpa using (hasDerivAt_id' (0:ℂ)).smul_const v
     have l : HasDerivAt L (0,v) 0 :=
-      (hasDerivAt_const (0:ℂ) (0 : Space n)).prodMk ((hasDerivAt_id' (0:ℂ)).smul_const v)
+      (hasDerivAt_const (0:ℂ) (0 : Space n)).prodMk dv
     have g := (b.differentiableAt (o.mem_nhds m)).hasFDerivAt.comp_hasDerivAt_of_eq 0 l
       (by simp [L])
     have lim : Tendsto (fun t : ℂ => t • v) (𝓝 0) (𝓝 0) := by
       simpa using ((hasDerivAt_id' (0:ℂ)).smul_const v).continuousAt.tendsto
-    exact g.unique (((hasDerivAt_id' (0:ℂ)).smul_const v).neg.congr_of_eventuallyEq
+    exact g.unique (dv.neg.congr_of_eventuallyEq
       ((lim.eventually eq).mono fun _ i => i.1))
   obtain ⟨W,T,c,ow,_,mw,_,sub,dc,cz,mt,solve⟩ := exercise_1_3_5 o b m z
     (fun v w l => neg_injective ((ider v).symm.trans (l.trans (ider w))))
@@ -72,7 +73,7 @@ def Prepared (f : Space n × ℂ → ℂ) (c : Space n → Space k) (u : Space n
 
 theorem exercise_6_2_9 (h : ∀ᶠ y in 𝓝 0, DifferentiableAt ℂ f y)
     (a : analyticOrderAt (fun w => f (0,w)) 0 = k) :
-    ∃ (c : Space n → Space k) u, Prepared f c u ∧
+    ∃ (c : Space n → Space k), ∃ u, Prepared f c u ∧
       ∀ (b : Space n → Space k) v, Prepared f b v → b =ᶠ[𝓝 0] c ∧ v =ᶠ[𝓝 0] u := by
   have l : Tendsto (fun w : ℂ => ((0:Space n),w)) (𝓝 0) (𝓝 0) :=
     tendsto_const_nhds.prodMk_nhds tendsto_id
@@ -86,7 +87,7 @@ theorem exercise_6_2_9 (h : ∀ᶠ y in 𝓝 0, DifferentiableAt ℂ f y)
       ⟨q.1.comp _ differentiableAt_snd,q.2.1⟩
   let F (y : Space n × ℂ) := f y / p y.2
   obtain ⟨c,q,cz,dc,qz,dq⟩ := prepare_normalized
-    (f := F) ((h.and t).mono fun _ m => m.1.div m.2.1 m.2.2)
+    (f := F) ((h.and t).mono fun _ m => by unfold F; simp only [div_eq_mul_inv]; exact m.1.mul (m.2.1.inv m.2.2))
     (e.mono fun _ m => (div_eq_iff m.1).mpr m.2)
   let u (y : Space n × ℂ) := q y * p y.2
   have uo : Prepared f c u := by
@@ -170,9 +171,10 @@ theorem p172_l23 (h : ∀ᶠ y in 𝓝 0, DifferentiableAt ℂ f y)
   refine ⟨ne,fun w m => ⟨(e _ (inside _ (ball_subset_closedBall m))).1,
     (e _ (inside _ (ball_subset_closedBall m))).2,?_⟩⟩
   rw [Chapter00.p011_l04 g m,contour]
-  apply congrArg (_ * ·)
+  congr 1
   apply circleIntegral.integral_congr y.le
   intro t ht
+  dsimp only
   rw [(e _ (inside _ (sphere_subset_closedBall ht))).2,mul_div_cancel_right₀ _ (ne t ht)]
 abbrev PreparedUnitCauchyFormula := @p172_l23
 

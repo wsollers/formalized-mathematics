@@ -76,9 +76,9 @@ theorem theorem_B_2_2 (p : a ≤ b) (q : c ≤ d)
     (h : ContinuousOn (Function.uncurry f) (Icc a b ×ˢ Icc c d)) :
     (∀ t ∈ Icc c d, RI (fun x => f x t) a b) ∧
     (∀ x ∈ Icc a b, RI (f x) c d) ∧
-    RI (SliceIntegral a b f) c d ∧ RI (SliceIntegral c d (Function.flip f)) a b ∧
-    area (SliceIntegral a b f) c d = area (SliceIntegral c d (Function.flip f)) a b := by
-  have s : ContinuousOn (Function.uncurry (Function.flip f)) (Icc c d ×ˢ Icc a b) :=
+    RI (SliceIntegral a b f) c d ∧ RI (SliceIntegral c d (fun y x => f x y)) a b ∧
+    area (SliceIntegral a b f) c d = area (SliceIntegral c d (fun y x => f x y)) a b := by
+  have s : ContinuousOn (Function.uncurry (fun y x => f x y)) (Icc c d ×ˢ Icc a b) :=
     h.comp (f := Prod.swap) continuous_swap.continuousOn (fun _ hz => ⟨hz.2,hz.1⟩)
   obtain ⟨A,B,C⟩ := p274_l114 p q h
   obtain ⟨D,E,F⟩ := p274_l114 q p s
@@ -88,7 +88,7 @@ theorem theorem_B_2_2 (p : a ≤ b) (q : c ≤ d)
     rw [Measure.prod_restrict]
     exact h.integrableOn_compact (isCompact_Icc.prod isCompact_Icc)
   simpa only [intervalIntegral.integral_of_le p, intervalIntegral.integral_of_le q,
-    integral_Icc_eq_integral_Ioc, Function.flip] using (integral_integral_swap i).symm
+    integral_Icc_eq_integral_Ioc] using (integral_integral_swap i).symm
 abbrev RiemannFubini := @theorem_B_2_2
 
 def rightPoint (a w : ℝ) : ℕ → ℝ → ℝ
@@ -121,7 +121,7 @@ private theorem sampleFacts (a w : ℝ) (hw : 0 ≤ w) (n : ℕ) (u : ℝ → �
       · rw [rightPoint,if_neg t]
         exact ⟨⟨hx.2,le_rfl⟩,by linarith⟩
     have v := p188_l43 ih.2.1 (g := fun x => u (rightPoint a w (n+1) x))
-      (fun x hx => by rw [rightPoint a w (n+1),if_pos hx.2])
+      (fun x hx => by dsimp only; conv_rhs => rw [rightPoint, if_pos hx.2])
     rw [ih.2.2] at v
     have z := flat e (u (a+(n+1:ℝ)*w)) (f := fun x => u (rightPoint a w (n+1) x))
       (fun x hx => by rw [rightPoint,if_neg hx.1.not_ge])
@@ -152,6 +152,7 @@ theorem p275_l63 (p : a ≤ b) (h : ContinuousOn (Function.uncurry f) (Icc a b �
   have u := k.1.sub (lemma_5_2_7 p (h.comp (f := fun x => (x,t)) (by fun_prop)
     (fun _ hx => ⟨hx,ht⟩)))
   unfold SliceIntegral p065_l07
+  simp only [Function.comp_def,Function.uncurry_apply_pair] at u
   rw [← u.2]
   refine lt_of_le_of_lt (p185_l74 u.1 (M := η) ?_) (by rwa [mul_comm])
   intro x hx
@@ -160,7 +161,7 @@ theorem p275_l63 (p : a ≤ b) (h : ContinuousOn (Function.uncurry f) (Icc a b �
     rw [Prod.dist_eq,dist_self,Real.dist_eq,abs_of_nonneg (sub_nonneg.mpr l₁)]
     exact max_lt (l₃.trans_lt (w n (le_of_max_le_left hn))) r
   simpa only [Real.dist_eq,p275_l05,Function.uncurry_apply_pair] using
-    (s ⟨⟨hx.1.trans l₁,l₂⟩,ht⟩ ⟨hx,ht⟩ z).le
+    (s _ ⟨⟨hx.1.trans l₁,l₂⟩,ht⟩ _ ⟨hx,ht⟩ z).le
 abbrev UniformIntegralOfRightSamples := @p275_l63
 
 theorem p275_l139 (p : a ≤ b) {g : ℝ → ℝ} (h : ContinuousOn g (Icc a b)) :

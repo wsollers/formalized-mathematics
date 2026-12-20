@@ -48,7 +48,7 @@ theorem exercise_9_1_2 {h g : ℝ → ℝ} (ch : Continuous h) (dg : ContDiff �
   refine ⟨F,r,fun x => ?_⟩
   have d := globalRule (g := fun y t => h y*deriv g (t-y))
     (show x-M-1 ≤ x+M+1 by linarith) c
-    (fun y t => (((dg.differentiable le_rfl _).hasDerivAt.comp t
+    (fun y t => (((dg.differentiable one_ne_zero _).hasDerivAt.comp t
       ((hasDerivAt_id' t).sub_const y)).const_mul (h y) |>.congr_deriv (by simp)))
     (by have := dg.continuous_deriv le_rfl; unfold Function.uncurry; fun_prop) x
   apply HasDerivAt.differentiableAt (d.congr_of_eventuallyEq ?_)
@@ -66,7 +66,7 @@ private theorem weightD {f : ℝ → ℝ} (h : ContDiff ℝ ∞ f) (n : ℕ) (x 
   apply globalRule (f := fun t x => t^n*f (t*x)) (g := fun t x => t^(n+1)*deriv f (t*x))
     zero_le_one (by unfold Function.uncurry; fun_prop) _ (by unfold Function.uncurry; fun_prop)
   intro t y
-  convert ((u (t*y)).hasDerivAt.comp y ((hasDerivAt_id' y).const_mul t)).const_mul (t^n) using 1
+  convert! ((u (t*y)).hasDerivAt.comp y ((hasDerivAt_id' y).const_mul t)).const_mul (t^n) using 1
   rw [pow_succ]; ring
 
 private theorem weightSmooth (k : ℕ) {f : ℝ → ℝ} (h : ContDiff ℝ ∞ f) (n : ℕ) :
@@ -91,7 +91,7 @@ theorem p068_l24 {f : ℝ → ℝ} (h : ContDiff ℝ ∞ f) (x : ℝ) :
   rw [everywhere c (fun t => (d t).hasDerivAt)]
   have z := (lemma_5_2_7 zero_le_one j.continuousOn).scale x
   have e := everywhere (F := fun t => f (t*x)) (j.const_mul x) (fun t => by
-    convert (d (t*x)).hasDerivAt.comp t ((hasDerivAt_id' t).mul_const x) using 1
+    convert! (d (t*x)).hasDerivAt.comp t ((hasDerivAt_id' t).mul_const x) using 1
     simp; ring) 0 1
   simpa [weighted,SliceIntegral,p065_l07] using e.symm.trans z.2
 abbrev SmoothDivisionIdentity := @p068_l24 -- 68:24-27 Apply the fundamental theorem to both the original and the rescaled segment.
@@ -112,7 +112,7 @@ theorem p068_l30 (n : ℕ) (t : ℝ) : HasDerivAt (moment n) (moment (n+1) t) t 
   apply globalRule (f := fun x t => x^n*exp (t*x)) (g := fun x t => x^(n+1)*exp (t*x))
     zero_le_one (by unfold Function.uncurry; fun_prop) _ (by unfold Function.uncurry; fun_prop)
   intro x y
-  convert ((hasDerivAt_id' y).mul_const x).exp.const_mul (x^n) using 1
+  convert! ((hasDerivAt_id' y).mul_const x).exp.const_mul (x^n) using 1
   rw [pow_succ]; ring
 abbrev DifferentiateMoment := p068_l30 -- 68:28-33 Each parameter differentiation increases the power by one.
 
@@ -128,7 +128,7 @@ theorem exercise_9_1_4 :
       (show ContinuousOn (fun x => exp (t*x)) (Icc 0 1) by fun_prop)).scale t
     have e := everywhere (F := fun x => exp (t*x))
       (show Continuous (fun x => t*exp (t*x)) by fun_prop) (fun x => by
-        convert ((hasDerivAt_id' x).const_mul t).exp using 1; ring) 0 1
+        convert! ((hasDerivAt_id' x).const_mul t).exp using 1; ring) 0 1
     simpa [moment,SliceIntegral,p065_l07] using j.2.symm.trans e
   have r (n : ℕ) (t : ℝ) : t * moment (n+1) t = exp t-(n+1:ℝ)*moment n t := by
     induction n generalizing t with

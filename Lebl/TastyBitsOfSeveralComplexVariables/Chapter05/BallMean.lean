@@ -28,7 +28,7 @@ theorem p159_l149 (i j : Fin n) (ne : i ≠ j) (x : E n) :
   have b : db i (fun w => -prefactor n * conj (w i-x i)) z = 0 := by
     simpa only [db,Chapter04.barred,eq.fderiv_eq] using a
   rw [db_mul (differentiableAt_const _) (by fun_prop),db_conj] at b
-  simp [db,Chapter04.barred,prefactor,Real.pi_ne_zero,I_ne_zero] at b
+  simp [db,Chapter04.barred,prefactor,Real.pi_ne_zero,I_ne_zero,Nat.factorial_ne_zero] at b
 abbrev TransverseKernelObstruction := @p159_l149
 
 private def spin (z : E n) (t : ℂ) (x : E n) := z + t • (x-z)
@@ -46,7 +46,7 @@ private lemma spin_preserves {t : ℂ} (ht : ‖t‖ = 1) :
     simp [det]
   have mp : MeasurePreserving (spin z t) volume volume := by
     simpa only [spin,sub_eq_add_neg,comp_def,L,LinearMap.restrictScalars_apply,
-      LinearMap.smul_apply,LinearMap.id_apply] using
+      LinearMap.smul_apply,LinearMap.id_apply] using!
       (measurePreserving_add_left volume z).comp (m.comp (measurePreserving_add_right volume (-z)))
   have e : Isometry (spin z t) := by
     apply Isometry.of_dist_eq
@@ -114,17 +114,16 @@ theorem exercise_5_1_4_b (u : Chapter00.p006_l08 U) (h : DifferentiableOn ℂ f 
   have nn : 0 ≤ᵐ[volume.restrict D] g := by
     filter_upwards [ae_restrict_mem measurableSet_ball] with x hx
     apply sub_nonneg.mpr
-    exact (re_le_norm _).trans (by rw [norm_mul,norm_conj,sq]; gcongr; exact m x
-      (s (ball_subset_closedBall hx)))
+    exact (re_le_norm _).trans (by rw [norm_mul,norm_conj,sq]; gcongr; exact m x (s (ball_subset_closedBall hx)))
   have zero : ∫ x in D, g x = 0 := by
     unfold g
-    rw [integral_sub (integrableOn_const measure_ball_lt_top.ne)
-      (j.mul_const _).re,integral_re (j.mul_const _),integral_mul_const,← eq,
+    erw [integral_sub (integrableOn_const (μ := volume) (s := D) (C := ‖f z‖^2) measure_ball_lt_top.ne)
+      (j.mul_const (conj (f z))).re,integral_re (j.mul_const (conj (f z))),integral_mul_const (conj (f z)) f,← eq,
       setIntegral_const,Complex.real_smul,mul_assoc,(Chapter00.p006_l28 _).1]
-    simp [D]
+    simp [D,← ofReal_pow]
   have e := Measure.eqOn_open_of_ae_eq ((integral_eq_zero_iff_of_nonneg_ae nn k).mp zero)
     isOpen_ball (show ContinuousOn g D from continuousOn_const.sub
-      (((c.mono ball_subset_closedBall).mul continuousOn_const).re)) continuousOn_const
+      (Complex.continuous_re.comp_continuousOn ((c.mono ball_subset_closedBall).mul (continuousOn_const (c := conj (f z)))))) continuousOn_const
   have localEq : f =ᶠ[𝓝 z] fun _ => f z := by
     filter_upwards [ball_mem_nhds z p] with x hx
     have a := sub_eq_zero.mp (show g x = 0 from e hx)

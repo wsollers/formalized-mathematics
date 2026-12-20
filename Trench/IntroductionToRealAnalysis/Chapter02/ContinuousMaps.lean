@@ -24,7 +24,7 @@ theorem exercise_2_2_8 (d : D ∈ 𝓝 c) (h : (f '' D).Finite) :
     ContinuousAt f c ↔ ∀ᶠ x in 𝓝 c, f x = f c := by
   constructor
   · intro t
-    have s := (h.diff {f c}).isClosed.isOpen_compl.mem_nhds
+    have s := (h.diff (t := {f c})).isClosed.isOpen_compl.mem_nhds
       (show f c ∈ (f '' D \ {f c})ᶜ by simp)
     filter_upwards [d,t s] with x hx e
     exact by_contra fun a => e ⟨mem_image_of_mem f hx,a⟩
@@ -40,7 +40,7 @@ theorem exercise_2_2_9 (T : Set ℝ) (c : ℝ) :
   rw [exercise_2_2_8 univ_mem fin,mem_union,mem_interior_iff_mem_nhds,mem_interior_iff_mem_nhds]
   by_cases h : c ∈ T
   · simp [h,Set.indicator,show Tᶜ ∉ 𝓝 c from fun t => mem_of_mem_nhds t h,Filter.Eventually]
-  · simp [h,Set.indicator,show T ∉ 𝓝 c from fun t => h (mem_of_mem_nhds t),Filter.Eventually]
+  · simp [h,Set.indicator,show T ∉ 𝓝 c from fun t => h (mem_of_mem_nhds t),Filter.Eventually]; rfl
 
 -- @79:27-29 EqualityFromDenseAgreement
 theorem exercise_2_2_10 (u : ContinuousOn f D) (v : ContinuousOn g D) (h : S ⊆ D)
@@ -83,7 +83,7 @@ theorem exercise_2_2_13_b :
   refine ⟨?_,continuous_cosh.continuousOn.div continuous_sinh.continuousOn
     (fun _ e => sinh_ne_zero.mpr e),sinh_zero⟩
   simp_rw [show tanh = fun x => (exp x-exp (-x))/(exp x+exp (-x)) by ext; rw [tanh_eq]]
-  fun_prop (disch := positivity)
+  fun_prop (disch := intros; positivity)
 
 -- @79:49-59 CircularContinuityFromChordIdentity
 theorem exercise_2_2_14 (u : Tendsto g (𝓝[≠] 0) (𝓝 1))
@@ -131,7 +131,7 @@ theorem exercise_2_2_16 :
     ∃ u : ℝ → ℝ, ContinuousAt (fun x => |u x|) c ∧ ¬ ContinuousAt u c := by
   refine ⟨fun h => h.abs, fun x => 2*dirichlet x-1,?_,exercise_2_2_6 c⟩
   convert (continuousAt_const : ContinuousAt (fun _ : ℝ => (1:ℝ)) c) using 1
-  ext x; unfold dirichlet; split <;> norm_num
+  ext x; dsimp only; unfold dirichlet; split <;> norm_num
 
 -- @80:9-10 ArithmeticContinuityProof
 abbrev exercise_2_2_18 := @theorem_2_2_5
@@ -219,7 +219,7 @@ theorem exercise_2_2_23_c (h : sin c ≠ -1) :
 -- @80:54-54 ExponentialWithExcludedHalf
 theorem exercise_2_2_23_d (h : c ≠ 1/2) :
     ContinuousAt (fun x => exp (-1/(1-2*x))) c :=
-  composeAt (fun x => -1/(1-2*x)) exp (by fun_prop (disch := linarith)) continuous_exp.continuousAt
+  composeAt (fun x => -1/(1-2*x)) exp (by fun_prop (disch := intro e; apply h; linarith)) continuous_exp.continuousAt
 
 -- @80:55-57 SineOfInverseSquare
 theorem exercise_2_2_23_e (h : c ≠ 1) :
@@ -244,7 +244,7 @@ theorem exercise_2_2_23_h (h : c ≠ 0) :
     let u := fun x : ℝ => 1-exp (-(x^2))
     ContinuousAt (fun x => cos (u x)/sin (u x)) c ∧ sin (u 0) = 0 := by
   have p : 0 < 1-exp (-(c^2)) := sub_pos.mpr (exp_lt_one_iff.mpr (neg_neg_of_pos (sq_pos_of_ne_zero h)))
-  have q := sin_pos_of_pos_of_lt_pi p (by linarith [pi_gt_three,exp_pos (-(c^2))])
+  have q := sin_pos_of_pos_of_lt_pi p (by linarith [two_le_pi,exp_pos (-(c^2))])
   exact ⟨composeAt (fun x => 1-exp (-(x^2))) (fun y => cos y/sin y) (by fun_prop)
     (continuous_cos.continuousAt.div continuous_sin.continuousAt q.ne'),by simp⟩
 

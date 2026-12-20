@@ -36,9 +36,11 @@ abbrev ContentIndependent := @p123_l18 -- 123:17-27 Transfer the indicator integ
 lemma boundedJordan (h : Jordan s) : IsBounded s := by
   obtain ⟨_,_,k,_⟩ := h; exact isCompact_Icc.isBounded.subset k
 lemma enclose (h : IsBounded s) : ∃ a b, s ⊆ Icc a b := by
-  obtain ⟨a,l⟩ := h.isCompact_closure.bddBelow
-  obtain ⟨b,r⟩ := h.isCompact_closure.bddAbove
-  exact ⟨a,b,fun _ z => ⟨l (subset_closure z),r (subset_closure z)⟩⟩
+  have k (i : ι) := h.isCompact_closure.image (continuous_apply i)
+  choose a l using fun i => (k i).bddBelow
+  choose b r using fun i => (k i).bddAbove
+  exact ⟨a,b,fun _ z => ⟨fun i => l i (mem_image_of_mem _ (subset_closure z)),
+    fun i => r i (mem_image_of_mem _ (subset_closure z))⟩⟩
 
 lemma outside (z : x ∉ closure s) (f : X ι → ℝ) : ContinuousAt (s.indicator f) x := by
   apply (continuousAt_const (y := (0:ℝ))).congr_of_eventuallyEq
@@ -116,6 +118,7 @@ lemma regionBridge (j : Jordan s) (r : OnRegion s f) : RegionInt s f = ∫ x in 
     (fun _ z => indicator_of_notMem (fun v => z.2 (k v)) _)).symm
 
 lemma contentVolume (h : Jordan s) : Content s = volume.real s := by
+  change RegionInt s (fun _ => 1) = _
   simpa [setIntegral_const] using regionBridge (f := fun _ => 1) h h
 theorem proposition_10_5_3 [Nonempty ι] (h : Jordan s) :
     ENNReal.ofReal (Content s) = Outer s := by
@@ -210,7 +213,7 @@ theorem proposition_10_5_7 (j : Jordan s) (l : Jordan t) (d : Disjoint s t)
   have e : (s ∪ t).indicator f = fun x => s.indicator f x + t.indicator f x := by
     funext x; by_cases z : x ∈ s
     · simp [z,Set.disjoint_left.mp d z]
-    simp [z]
+    by_cases w : x ∈ t <;> simp [z,w]
   have u : OnRegion (s ∪ t) f := ⟨a,b,k,by rw [e]; exact (proposition_10_1_10 rf rg 1).2.1⟩
   exact ⟨u,by rw [(p125_l10 u k).2,e,vf,vg,(proposition_10_1_10 rf rg 1).2.2]⟩
 abbrev RegionAdditivity := @proposition_10_5_7 -- 125:66-77 Disjoint Jordan pieces assemble into an integrable union with additive integral.
@@ -234,7 +237,7 @@ theorem exercise_10_1_10 (a b c d : X ι) :
     (null_frontier_inter (boxNull a b) (boxNull c d))
   obtain ⟨r,e⟩ := p123_l18 j inter_subset_right
   have h : Riemann (Icc c d) (Chi (Icc a b)) := by
-    apply ofRegular isCompact_Icc ⟨1,zero_le_one,fun x _ => ?_⟩
+    refine ofRegular isCompact_Icc ⟨1,zero_le_one,fun x _ => ?_⟩ ?_
     · by_cases z : x ∈ Icc a b <;> simp [Chi,p123_l08,z]
     exact (avoids (boxNull a b)).mono fun _ u _ => (p123_l36.mpr u).continuousWithinAt
   refine ⟨h,?_⟩

@@ -41,9 +41,9 @@ lemma reverseRows (p : a ≤ b) (q : ∀ x ∈ Icc a b, l x ≤ u x)
   let σ := Equiv.sumComm (Fin 1) (Fin 1)
   let e := MeasurableEquiv.piCongrLeft (fun _ : PairAxis => ℝ) σ
   have left (x : X PairAxis) : e x (.inl 0) = x (.inr 0) :=
-    MeasurableEquiv.piCongrLeft_apply_apply σ x (.inr 0)
+    MeasurableEquiv.piCongrLeft_apply_apply (β := fun _ : PairAxis => ℝ) σ x (.inr 0)
   have right (x : X PairAxis) : e x (.inr 0) = x (.inl 0) :=
-    MeasurableEquiv.piCongrLeft_apply_apply σ x (.inl 0)
+    MeasurableEquiv.piCongrLeft_apply_apply (β := fun _ : PairAxis => ℝ) σ x (.inl 0)
   have z : e ⁻¹' region a b l u = region c d m n := by
     ext x
     simp only [mem_preimage,region,column,mem_setOf_eq,segmentMem,base,height,left,right]
@@ -105,7 +105,7 @@ theorem example_7_2_10 :
       (fun x hx => constant hx.2 _) ?_
     refine calcArea (fun x => exp (-(x-1)^2)/2) zero_le_one (by fun_prop) ?_ (by norm_num; ring)
     intro x _
-    convert (((((hasDerivAt_id' x).sub_const 1).pow 2).neg).exp).div_const 2 using 1
+    convert! (((((hasDerivAt_id' x).sub_const 1).pow 2).neg).exp).div_const 2 using 1
     norm_num; ring
   rw [← r.2.2,j.1.2.2]
   exact ⟨i,j⟩
@@ -128,7 +128,7 @@ lemma zeroJet.regular {f y : ℝ → ℝ} {n : ℕ} (h : zeroJet a f n y) :
 theorem exercise_7_2_23_a {f y : ℝ → ℝ} {n : ℕ} (h : zeroJet a f n y) :
     EqOn y (repeated a f n) (Ici a) := by
   induction h with
-  | start => exact EqOn.refl _ _
+  | start => exact fun _ _ => rfl
   | @next n y z h c e d ih =>
     intro x hx
     have h₁ := h.regular.2.mono (show Icc a x ⊆ Ici a from Icc_subset_Ici_self)
@@ -153,10 +153,10 @@ lemma raiseKernel {f : ℝ → ℝ} (c : ContinuousOn f (Ici a)) (n : ℕ) {x : 
   have step (t : ℝ) (ht : t ∈ Icc a x) :
       Has (fun s => kernel f n s t) t x (kernel f (n+1) x t) := by
     refine calcArea (fun s => kernel f (n+1) s t) ht.2 (by unfold kernel; fun_prop) ?_
-      (by simp [kernel])
+      (by simp [kernel]) (by unfold kernel; fun_prop)
     intro s _
     unfold kernel
-    convert (((((hasDerivAt_id' s).sub_const t).pow (n+1)).mul_const (f t)).div_const
+    convert! (((((hasDerivAt_id' s).sub_const t).pow (n+1)).mul_const (f t)).div_const
       ((n+1).factorial:ℝ)) using 1
     rw [Nat.factorial_succ]
     push_cast
@@ -173,7 +173,7 @@ theorem exercise_7_2_23_b {f y : ℝ → ℝ} {n : ℕ} (h : zeroJet a f (n+1) y
   rw [v]
   clear h v
   induction n generalizing x with
-  | zero => simp [repeated,kernel]
+  | zero => simp [repeated]; unfold kernel; simp
   | succ n ih =>
     rw [← raiseKernel c n p,repeated]
     have t : ContinuousOn (onPair (kernel f n)) (region a x (fun _ => a) id) := by
@@ -190,7 +190,9 @@ theorem example_7_2_11 {f y z : ℝ → ℝ} (c : ContinuousOn f (Ici a)) (k : C
     (d : ∀ t ∈ Ioi a, HasDerivAt z (f t) t) (v : ∀ t ∈ Ioi a, HasDerivAt y (z t) t)
     {x : ℝ} (p : a ≤ x) : y x = area (fun t => (x-t)*f t) a x := by
   have h : zeroJet a f (1+1) y := .next (.next (.start c) k e d) u b v
-  simpa [kernel] using exercise_7_2_23_b h p
+  have r := exercise_7_2_23_b h p
+  unfold kernel at r
+  simpa using r
 
 abbrev ContinuousClosedColumn := @p482_l03_exists -- 482:3-4
 abbrev ReverseCircularCap := @exercise_7_2_20 -- 494:15-24

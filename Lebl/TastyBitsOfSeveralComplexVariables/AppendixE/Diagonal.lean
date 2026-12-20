@@ -24,12 +24,13 @@ private theorem graph_null {X : Type*} [MeasurableSpace X] {r : X → ℝ} (hr :
   letI : SigmaFinite lebesgue := p231_l63.mpr (by
     obtain ⟨s,hs,hu⟩ := (p231_l63 (μ := (volume : Measure ℝ))).mp inferInstance
     exact ⟨s,hs,hu⟩)
-  rw [Measure.prod_apply (measurableSet_eq_fun (hr.comp measurable_fst)
-    (coord_m.comp measurable_snd))]
+  have hm : MeasurableSet {p : X × Line | r p.1 = coord p.2} :=
+    measurableSet_eq_fun (hr.comp measurable_fst) (coord_m.comp measurable_snd)
+  rw [Measure.prod_apply hm]
   have zero (x : X) : lebesgue (Prod.mk x ⁻¹' {p : X × Line | r p.1 = coord p.2}) = 0 := by
     change volume {y : ℝ | r x = y} = 0
     rw [Set.setOf_eq_eq_singleton', measure_singleton]
-  simp [zero]
+  simp only [zero, lintegral_zero]
 
 private theorem graph_zero {X : Type*} [MeasurableSpace X] {r : X → ℝ} (hr : Measurable r)
     {f : X × Line → ℝ} (off : ∀ x y, r x ≠ coord y → f (x,y) = 0) :
@@ -67,7 +68,7 @@ private theorem diag_zero (s : Set ℝ) : diag s =ᵐ[Measure.count.prod lebesgu
 
 private theorem diag_inner (s : Set ℝ) (y : Line) :
     (∫ x, diag s (x,y) ∂Measure.count) = s.indicator (fun _ => (1 : ℝ)) (coord y) := by
-  unfold diag
+  change (∫ x, ({coord y} : Set ℝ).indicator (fun _ => s.indicator (fun _ => (1 : ℝ)) (coord y)) x ∂Measure.count) = _
   rw [integral_indicator_const _ (measurableSet_singleton _), count_real_singleton, one_smul]
 
 theorem p232_l41_failure :

@@ -56,7 +56,7 @@ theorem reflection (h : RI f (-b) (-a)) (k : RI (fun x => f (-x)) a b) :
         constructor <;> rintro ⟨t,⟨l,r⟩,rfl⟩
         · exact ⟨-t,⟨by linarith,by linarith⟩,by simp⟩
         · exact ⟨-t,⟨by linarith,by linarith⟩,rfl⟩
-      exact ⟨.cell (neg_lt_neg e),by simp [Part.L,Part.sum,lo,i],by simp [Part.U,Part.sum,hi,i]⟩
+      exact ⟨.cell (neg_lt_neg e),by simp [Part.L,Part.sum,lo,i,sub_eq_add_neg,add_comm],by simp [Part.U,Part.sum,hi,i,sub_eq_add_neg,add_comm]⟩
     | join p q l r =>
       obtain ⟨u,i,j⟩ := l
       obtain ⟨v,k,s⟩ := r
@@ -94,7 +94,7 @@ theorem exercise_5_3_11_a (e : a ≤ b) (d : ℝ) :
     apply (finite_singleton (0:ℝ)).subset
     intro x hx
     by_contra n
-    exact hx.2 (((continuousAt_const.div continuousAt_id (show x ≠ 0 from n)).sin).continuousWithinAt)
+    exact hx.2 ((Real.continuous_sin.continuousAt.comp (continuousAt_const.div continuousAt_id (show x ≠ 0 from n))).continuousWithinAt)
   exact (proposition_5_2_10 i (finite_singleton 0) (fun _ hx => (if_neg hx.2).symm)).1
 abbrev ArbitraryValueAtRapidOscillation := @exercise_5_3_11_a
 

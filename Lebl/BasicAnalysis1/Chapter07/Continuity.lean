@@ -83,7 +83,7 @@ theorem lemma_7_5_7 : ContinuousAt f p ↔
     ∀ U, p264_l43 (f p) U → ∃ W, p264_l43 p W ∧ W ⊆ f ⁻¹' U := by
   constructor
   · intro h U k
-    obtain ⟨W,a,b,c⟩ := mem_nhds_iff.mp (h.preimage_mem_nhds (k.1.mem_nhds k.2))
+    obtain ⟨W,a,b,c⟩ := _root_.mem_nhds_iff.mp (h.preimage_mem_nhds (k.1.mem_nhds k.2))
     exact ⟨W,⟨b,c⟩,a⟩
   · intro h
     refine definition_7_5_1.mpr fun r t => ?_
@@ -159,7 +159,7 @@ theorem p292_l80 : UniformContinuous (fun x : Slab => Real.sqrt x.val) ∧
   have b := (p280_l12.1 n).2
   have m := h ⟨recip n ^ 2,by exact ⟨by positivity,by nlinarith⟩⟩ ⟨0,by simp⟩
   simp only [Subtype.dist_eq,Real.dist_eq,Real.sqrt_sq a.le,Real.sqrt_zero,sub_zero,
-    abs_of_pos a,abs_of_nonneg (sq_nonneg _)] at m
+    abs_of_pos a,abs_of_nonneg (sq_nonneg (recip n))] at m
   have w : k*recip n < 1 := by
     rw [recip,← mul_div_assoc,div_lt_iff₀ (by positivity)]; linarith
   nlinarith [mul_lt_mul_of_pos_right w a]

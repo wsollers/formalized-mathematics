@@ -82,7 +82,7 @@ lemma expands_mul (h : Expands p c f) (k : Expands p b g) :
   have t := (summable_mul_of_summable_norm a d).hasSum
   rw [← tsum_mul_tsum_of_summable_norm a d,u.tsum_eq,v.tsum_eq] at t
   have m := t.tsum_fiberwise (fun ij => ij.1 + ij.2)
-  convert m using 1
+  convert! m using 1
   funext α
   rw [p019_l30,convolution,← tsum_mul_right]
   apply tsum_congr
@@ -102,7 +102,9 @@ theorem exercise_6_1_6 (p : Space n) :
   obtain ⟨g,k⟩ := B.property
   have a : Expands p (A.val+B.val) (f+g) := by
     filter_upwards [h,k] with z u v
-    simpa [p019_l57,p019_l30,add_mul,Pi.add_def] using u.add v
+    unfold p019_l57 at *
+    unfold p019_l30 at *
+    simpa [add_mul,Pi.add_def] using u.add v
   have b := expands_mul h k
   have s : (e A).val = (f : Germ (𝓝 p) ℂ) := sumGerm_eq A h
   have t : (e B).val = (g : Germ (𝓝 p) ℂ) := sumGerm_eq B k
@@ -133,7 +135,7 @@ theorem p169_l27 {k : ℕ} : definition_6_2_1 p f = k ↔
       ∀ α, p018_l79 α < j → p018_l62 α f p = 0 := by
     simp only [definition_6_2_1,le_iInf_iff,p022_l31,mul_eq_zero,inv_eq_zero,nz,false_or,
       Nat.cast_le]
-    exact forall_congr' fun _ => (not_imp_comm.trans (by simp))
+    exact forall_congr' fun α => (not_imp_comm.trans (by simp [show p018_l82 α ≠ 0 by exact_mod_cast nz α]))
   constructor
   · intro e
     refine ⟨(lower k).mp e.ge,?_⟩
@@ -161,7 +163,8 @@ theorem p169_l26 (d : ∀ᶠ x in 𝓝 p, DifferentiableAt ℂ f x) :
   · intro e
     have zero : Expands p 0 f := by
       filter_upwards [e] with z hz
-      simp [p019_l57,p019_l30,hz]
+      unfold p019_l57 p019_l30
+      simp [hz]
     simp [definition_6_2_1,← unique_coeff zero]
 abbrev InfiniteOrderIffZeroGerm := @p169_l26
 

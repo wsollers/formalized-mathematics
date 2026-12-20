@@ -98,7 +98,7 @@ theorem p170_l18 (h : definition_6_2_2 U k P) {r : ℝ} (rp : 0 < r) :
     ∀ᶠ z in 𝓝 (0 : Space n), ∀ w ∈ (P z).roots, w ∈ ball 0 r := by
   let c (z : Space n) := ∑ i ∈ Finset.range k, ‖(P z).coeff i‖
   have m := h.1.mem_nhds h.2.1
-  have d : ContinuousAt c 0 := continuousAt_finsetSum _ fun i hi =>
+  have d : ContinuousAt c 0 := tendsto_finsetSum (Finset.range k) (f := fun i z => ‖(P z).coeff i‖) fun i hi =>
     ((h.2.2.2.2 i (Finset.mem_range.mp hi)).continuousOn.continuousAt m).norm
   have z : c 0 = 0 := Finset.sum_eq_zero fun i hi => by
     rw [h.2.2.2.1,coeff_X_pow]; simp [(Finset.mem_range.mp hi).ne,(Finset.mem_range.mp hi).ne']
@@ -120,7 +120,8 @@ theorem p170_l18 (h : definition_6_2_2 U k P) {r : ℝ} (rp : 0 < r) :
   have e : (P x).eval w = 0 := isRoot_of_mem_roots hw
   rw [sum] at e
   have l : ‖w‖^k ≤ c x * b^k := by
-    rw [← norm_pow,← norm_neg,← eq_neg_iff_add_eq_zero.mpr e,c,Finset.sum_mul]
+    unfold c
+    rw [← norm_pow,← norm_neg,← eq_neg_iff_add_eq_zero.mpr e,Finset.sum_mul]
     refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun i hi => ?_)
     rw [norm_mul,norm_pow]
     exact mul_le_mul_of_nonneg_left ((pow_le_pow_left₀ (norm_nonneg _) u i).trans

@@ -6,7 +6,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Interval
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter08
 open Set Filter Complex Chapter02 Chapter03 Chapter04 Chapter05
-open Real (π)
+open scoped Real
 open scoped Topology Classical
 variable {z w : ℂ} {n : ℕ}
 
@@ -26,7 +26,7 @@ lemma numAna (w : ℂ) : AnalyticAt ℂ numerator w := by
 
 lemma denD (z w : ℂ) : HasDerivAt (denominator z)
     (numerator w * (w^2-z^2) + sine w * (2*w)) w := by
-  simpa [numerator,denominator] using
+  simpa [numerator,denominator,Pi.mul_def] using!
     (sineD w).mul (((hasDerivAt_id' w).pow 2).sub_const (z^2))
 
 lemma denZero (e : denominator z w = 0) (d : deriv (denominator z) w ≠ 0) :
@@ -73,7 +73,7 @@ lemma gridSum (hz : z ∈ integerComplement) (n : ℕ) :
     ∑ w ∈ grid n, Res (kernel z) w = -(cotPrefix n z)/z := by
   let F := fun i : ℤ => 1/((i:ℂ)^2-z^2)
   have e : F.Even := by intro i; simp [F]
-  rw [grid,Finset.sum_image (Int.cast_injective (R := ℂ)).injOn]
+  rw [grid,Finset.sum_image (Int.cast_injective (α := ℂ)).injOn]
   simp_rw [fixedResidue hz]
   change (∑ i ∈ Finset.Icc (-(n:ℤ)) n, F i) = _
   rw [Finset.sum_Icc_of_even_eq_range e,Finset.sum_range_succ',two_smul]
@@ -81,7 +81,7 @@ lemma gridSum (hz : z ∈ integerComplement) (n : ℕ) :
   have B (i : ℕ) : F ↑(i+1) = -(fraction i z)/(2*z) := by
     have t : z^2 - (i+1:ℂ)^2 ≠ 0 := by
       simpa using sub_ne_zero.mpr (integerComplement_pow_two_ne_pow_two hz ((i:ℤ)+1))
-    simp only [F,Int.cast_natCast,Nat.cast_add,Nat.cast_one,fraction]
+    simp only [F,Int.cast_natCast,Nat.cast_add,Nat.cast_one,fraction,Int.cast_add,Int.cast_one]
     rw [← neg_sub (z^2),div_neg]
     field_simp
   simp_rw [B]
@@ -139,7 +139,7 @@ theorem exercise_8_2_6_a_counterexample :
   have v : I ∈ integerComplement := by
     rintro ⟨i,e⟩
     simpa using congrArg im e
-  refine ⟨v,by ext <;> norm_num [Edge,definition_3_1_12,corner],?_⟩
+  refine ⟨v,by apply Complex.ext <;> norm_num [Edge,definition_3_1_12,corner],?_⟩
   apply ratioPole (numAna I) _ (denAtMoving v (.inl rfl))
   rw [numerator,cos_mul_I,← ofReal_cosh]
   exact mul_ne_zero piNZ (ofReal_ne_zero.mpr (Real.cosh_pos _).ne')

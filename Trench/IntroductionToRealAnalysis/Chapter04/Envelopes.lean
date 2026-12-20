@@ -61,6 +61,7 @@ theorem exercise_4_1_15 (h : Lim x a) (b : ℝ) : Lim (fun n => b*x n) (b*a) := 
 -- @203:17-19 ScalingInfiniteLimits
 theorem exercise_4_1_16 (h : Tendsto (liftSeq x) atTop (𝓝 s)) (p : a ≠ 0) :
     Tendsto (liftSeq (fun n => a*x n)) atTop (𝓝 ((a:EReal)*s)) := by
+  unfold liftSeq
   simpa [liftSeq] using EReal.Tendsto.mul (tendsto_const_nhds (x := (a:EReal))) h
     (.inl (by simpa)) (.inl (by simpa)) (.inl (by simp)) (.inl (by simp))
 -- @203:20-26 SumAndDifference
@@ -87,7 +88,7 @@ theorem exercise_4_1_20 (nz : ∀ᶠ n in atTop, x n+a ≠ 0)
   norm_num at t
   refine t.congr' ?_
   filter_upwards [nz,h.eventually (gt_mem_nhds (by norm_num : (0:ℝ) < 1))] with n p q
-  rw [div_eq_iff (sub_pos.mpr q).ne']; field_simp; ring
+  rw [Pi.div_apply, div_eq_iff (sub_pos.mpr q).ne']; field_simp; ring
 -- @203:47-52 ExtendedMultiplication
 abbrev exercise_4_1_21 := @EReal.Tendsto.mul
 
@@ -106,7 +107,7 @@ theorem exercise_4_1_22 (u : Tendsto (liftSeq x) atTop (𝓝 s))
     · rw [inv_zero]; exact ⟨tendsto_inv_atBot_zero.comp h,
         (h.eventually (eventually_lt_atBot 0)).mono fun _ z => z.ne⟩
   refine ⟨⟨?_,e.2⟩,by simpa using example_2_1_4.neg,?_⟩
-  · simpa [liftSeq,div_eq_mul_inv] using EReal.Tendsto.mul u (EReal.tendsto_coe.mpr e.1)
+  · unfold liftSeq; simpa [liftSeq,div_eq_mul_inv] using EReal.Tendsto.mul u (EReal.tendsto_coe.mpr e.1)
       (.inr (by simp)) (.inr (by simp)) (by simpa) (by simpa)
   · simpa [reciprocal,Function.comp_def] using tendsto_neg_atTop_atBot.comp idxTop
 -- @203:64-65 LowerEnvelopeProof
@@ -125,7 +126,8 @@ theorem exercise_4_1_26 (u : Lim (fun n => |x n|) b) (p : b ≠ 0) (v : conv x) 
 theorem exercise_4_1_27 (N : ℕ) (h : ∀ m ≥ N, ∀ n ≥ N, |x m-x n| < r) : bounded x := by
   have g : (atTop : Filter ℕ).IsBoundedUnder (· ≤ ·) (fun n => |x n|) :=
     ⟨r+|x N|,(eventually_ge_atTop N).mono fun n hn => by
-      linarith [h n hn N le_rfl,abs_sub_abs_le_abs_sub (x n) (x N)]⟩
+      change |x n| ≤ r+|x N|
+      linarith [h n hn N le_rfl,abs_sub_abs_le_abs_sub (x n) (x N),le_abs_self (|x n|-|x N|)]⟩
   obtain ⟨c,hc⟩ := g.bddAbove_range
   exact ⟨c,fun n => hc ⟨n,rfl⟩⟩
 -- @204:29-34 NegatedUpperEnvelope
@@ -150,7 +152,7 @@ theorem exercise_4_1_30_b (p : u ≤ᶠ[atTop] 0) (q : 0 ≤ᶠ[atTop] v) :
     limsup (u*v) atTop ≤ limsup u atTop * liminf v atTop ∧
     ((liminf u atTop ≠ 0 ∨ limsup v atTop ≠ ⊤) → (liminf u atTop ≠ ⊥ ∨ limsup v atTop ≠ 0) →
       liminf u atTop * limsup v atTop ≤ liminf (u*v) atTop) := by
-  have h := exercise_4_1_30_a (u := -u) (p.mono fun n hn => neg_nonneg.mpr hn) q
+  have h := exercise_4_1_30_a (u := -u) (p.mono fun n hn => EReal.neg_nonneg.mpr (show u n ≤ 0 from hn)) q
   simpa [neg_mul,EReal.limsup_neg,EReal.liminf_neg,EReal.neg_eq_top_iff,Ne] using h.symm
 -- @204:53-58 PositiveLimitTimesNonnegative
 theorem exercise_4_1_31_a (h : Tendsto u atTop (𝓝 s)) (p : 0 < s) (q : 0 ≤ᶠ[atTop] v) :
@@ -168,19 +170,18 @@ theorem exercise_4_1_31_a (h : Tendsto u atTop (𝓝 s)) (p : 0 < s) (q : 0 ≤�
   · intro e
     have l := EReal.le_liminf_mul r q
     rw [h.liminf_eq] at l
-    exact le_antisymm (by simpa [h.limsup_eq] using EReal.liminf_mul_le r q
-      (.inl (by rw [h.limsup_eq]; exact p.ne')) (by rwa [h.limsup_eq])) l
+    exact le_antisymm (by simpa [h.limsup_eq] using EReal.liminf_mul_le r q (.inl (by rw [h.limsup_eq]; exact p.ne')) (by rwa [h.limsup_eq])) l
 -- @204:59-64 NegativeLimitTimesNonnegative
 theorem exercise_4_1_31_b (h : Tendsto u atTop (𝓝 s)) (p : s < 0) (q : 0 ≤ᶠ[atTop] v) :
     ((s ≠ ⊥ ∨ liminf v atTop ≠ 0) → limsup (u*v) atTop = s*liminf v atTop) ∧
     ((s ≠ ⊥ ∨ limsup v atTop ≠ 0) → liminf (u*v) atTop = s*limsup v atTop) := by
   simpa [neg_mul,EReal.limsup_neg,EReal.liminf_neg,EReal.neg_eq_top_iff,Ne] using
-    (exercise_4_1_31_a (u := -u) h.neg (neg_pos.mpr p) q).symm
+    (exercise_4_1_31_a (u := -u) h.neg (EReal.neg_pos.mpr p) q).symm
 end
 
 -- @204:65-67 FiniteRangeStabilizes
 theorem exercise_4_1_32 (t : Lim x a) (p : (range x).Finite) : ∀ᶠ n in atTop, x n = a := by
-  filter_upwards [t.eventually ((p.diff ({a} : Set ℝ)).isClosed.isOpen_compl.mem_nhds
+  filter_upwards [t.eventually ((p.diff (t := {a})).isClosed.isOpen_compl.mem_nhds
     (show a ∈ (range x \ {a})ᶜ by simp))] with n h
   by_contra e; exact h ⟨mem_range_self n,e⟩
 -- @204:68-74 TwoTermAverageCauchy
@@ -235,7 +236,7 @@ theorem exercise_4_1_35_a (p : 0 < a) : Lim (shrink a) 0 := by
   have t : Tendsto H atTop atTop := Real.tendsto_sum_range_one_div_nat_succ_atTop
   apply exercise_4_1_2_b (y := fun n => C*exp (-(H n*a)))
   · filter_upwards [eventually_ge_atTop N] with n hn; simpa using e n hn
-  · simpa only [mul_zero] using (tendsto_exp_atBot.comp
+  · simpa only [mul_zero] using! (tendsto_exp_atBot.comp
       (tendsto_neg_atTop_atBot.comp (t.atTop_mul_const p))).const_mul C
 
 -- @205:23-39 BinomialCoefficientsDecay
@@ -250,9 +251,8 @@ theorem exercise_4_1_35_b (p : -1 < a) : Lim (Chapter02.p111_l03 a) 0 := by
         (1-(a+1)/((n:ℝ)+1))) = (-1:ℝ)^n * (∏ i ∈ Finset.range n, (1-(a+1)/((i:ℝ)+1))) *
         (-(1-(a+1)/((n:ℝ)+1))) by ring,← ih]
       field_simp; ring
-  apply exercise_4_1_2_b (t := by simpa using
-    (exercise_4_1_35_a (show 0 < a+1 by linarith)).abs :
-    Lim (fun n => |shrink (a+1) n|) 0)
+  apply exercise_4_1_2_b (y := fun n => |shrink (a+1) n|) (t := by
+    simpa using! (exercise_4_1_35_a (show 0 < a+1 by linarith)).abs)
   filter_upwards with n; simp [e,abs_mul,abs_pow]
 
 abbrev UpperEnvelopeCharacterization := @theorem_4_1_9_a -- 197:34-198:31

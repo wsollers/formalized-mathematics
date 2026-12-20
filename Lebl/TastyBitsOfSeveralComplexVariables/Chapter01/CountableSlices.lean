@@ -16,7 +16,7 @@ theorem p041_l46 {S : Set ℂ} (hs : IsClosed S) (hc : S.Countable) (hn : S.None
   letI : LocallyCompactSpace S := hs.locallyCompactSpace
   obtain ⟨x,y,hy⟩ := nonempty_interior_of_iUnion_of_closed
     (f := fun x : S => ({x} : Set S)) (fun _ => isClosed_singleton) (by ext; simp)
-  have e : y = x := interior_subset hy
+  have e : y = x := mem_singleton_iff.mp (interior_subset hy)
   subst y
   obtain ⟨W,hW,h⟩ := (mem_nhds_subtype _ _ _).mp (mem_interior_iff_mem_nhds.mp hy)
   refine ⟨x,x.property,?_⟩
@@ -32,12 +32,14 @@ private lemma countable_mean {r : ℝ} (hr : 0 < r) {D : Set ℂ} (ho : IsOpen D
     (hb : ∀ t ∈ ball (0:ℂ) r, ∃ M : ℝ, ∀ᶠ z in 𝓝[D] t, ‖g z‖ ≤ M) :
     circleAverage g 0 r = g 0 := by
   let G := fun x => limUnder (𝓝[D] x) g
-  have eq : EqOn G g D := fun x hx => (hd.continuousOn x hx).tendsto.limUnder_eq
+  have eq : EqOn G g D := fun x hx => by
+    haveI : NeBot (𝓝[D] x) := nhdsWithin_neBot_of_mem hx
+    exact (hd.continuousOn x hx).tendsto.limUnder_eq
   let T := {x | DifferentiableAt ℂ G x}
   have sub : D ⊆ interior T := interior_maximal
     (fun _ hx => (hd.congr eq).differentiableAt (ho.mem_nhds hx)) ho
   have dense (t) (ht : t ∈ ball (0:ℂ) r) : t ∈ closure D := by
-    apply mem_closure_iff.mpr
+    apply _root_.mem_closure_iff.mpr
     intro W hW h
     obtain ⟨z,hz,hz',hz''⟩ := (hc.dense_compl ℂ).exists_mem_open (hW.inter isOpen_ball)
       ⟨t,h,ht⟩
@@ -47,23 +49,23 @@ private lemma countable_mean {r : ℝ} (hr : 0 < r) {D : Set ℂ} (ho : IsOpen D
     let S := closedBall (0:ℂ) r \ interior T
     obtain ⟨x,hx,hx'⟩ := not_subset.mp h
     obtain ⟨a,ha,ha'⟩ := p041_l46 (S := S) (isClosed_closedBall.sdiff isOpen_interior)
-      (hc.mono (fun _ hz => ⟨hz.1,fun h => hz.2 (sub h)⟩)) ⟨x,hx,hx'⟩
+      (hc.mono (show S ⊆ closedBall (0:ℂ) r \ D from fun _ hz => ⟨hz.1,fun h => hz.2 (sub h)⟩)) ⟨x,hx,hx'⟩
     have ha₀ : a ∈ ball (0:ℂ) r := lt_of_le_of_ne (mem_closedBall.mp ha.1)
       (fun e => ha.2 (sub (hw e)))
     have haD : a ∉ D := fun h => ha.2 (sub h)
     obtain ⟨M,hM⟩ := hb a ha₀
     obtain ⟨B,hB,hb'⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.mp hM
-    obtain ⟨W,hW,hw',haW⟩ := mem_nhds_iff.mp
+    obtain ⟨W,hW,hw',haW⟩ := _root_.mem_nhds_iff.mp
       (inter_mem (isOpen_ball.mem_nhds ha₀) (inter_mem ha' hB))
     have good (z) (hz : z ∈ W \ {a}) : DifferentiableAt ℂ G z := by
-      apply interior_subset
+      apply interior_subset (s := T)
       by_contra hn
       exact hz.2 ((hW hz.1).2.1 ⟨ball_subset_closedBall (hW hz.1).1,hn⟩)
     have bdd : BddAbove ((norm ∘ G) '' (W \ {a})) := by
       refine ⟨M,?_⟩
       rintro _ ⟨z,hz,rfl⟩
       haveI : (𝓝[D] z).NeBot := mem_closure_iff_nhdsWithin_neBot.mp (dense z (hW hz.1).1)
-      apply le_of_tendsto (((good z hz).continuousAt.norm.tendsto).mono_left nhdsWithin_le_nhds)
+      refine le_of_tendsto (((good z hz).continuousAt.norm.tendsto).mono_left (nhdsWithin_le_nhds (s := D))) ?_
       filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (hw'.mem_nhds hz.1)]
         with t ht ht' using by rw [eq ht]; exact hb' ⟨(hW ht').2.2,ht⟩
     let H := update G a (limUnder (𝓝[≠] a) G)
@@ -85,7 +87,7 @@ private lemma countable_mean {r : ℝ} (hr : 0 < r) {D : Set ℂ} (ho : IsOpen D
     exact ha.2 (interior_maximal (show W ⊆ T from fun _ h =>
       hh.differentiableAt (hw'.mem_nhds h)) hw' haW)
   have hG : DifferentiableOn ℂ G (closedBall 0 r) := fun t ht =>
-    (show DifferentiableAt ℂ G t from interior_subset (all ht)).differentiableWithinAt
+    (show DifferentiableAt ℂ G t from interior_subset (s := T) (all ht)).differentiableWithinAt
   have hm : DiffContOnCl ℂ G (ball 0 |r|) := by
     rw [abs_of_pos hr]
     exact ⟨hG.mono ball_subset_closedBall,hG.continuousOn.mono closure_ball_subset_closedBall⟩
@@ -103,10 +105,12 @@ theorem exercise_1_6_2 {n : ℕ} {U D : Set (Space n)} (hu : IsOpen U)
       ∀ G, ContinuousOn G U → EqOn G f D → EqOn G F U := by
   let v : Space n := Pi.single i 1
   let F (x) := limUnder (𝓝[D] x) f
-  have eq : EqOn F f D := fun x hx => ((p015_l90 ho hf) x hx).tendsto.limUnder_eq
+  have eq : EqOn F f D := fun x hx => by
+    haveI : NeBot (𝓝[D] x) := nhdsWithin_neBot_of_mem hx
+    exact ((p015_l90 ho hf) x hx).tendsto.limUnder_eq
   have dense : U ⊆ closure D := by
     intro x hx
-    apply mem_closure_iff.mpr
+    apply _root_.mem_closure_iff.mpr
     intro W hW hw
     obtain ⟨t,ht,ht',ht''⟩ := ((hc x).dense_compl ℂ).exists_mem_open
       ((hW.inter hu).preimage (line_diff x v).continuous) ⟨0,by simp [line,hx,hw]⟩
@@ -144,7 +148,7 @@ theorem exercise_1_6_2 {n : ℕ} {U D : Set (Space n)} (hu : IsOpen U)
   have hl := line_diff y v
   change circleAverage (f ∘ L) 0 r = f y
   refine Eq.trans (countable_mean hr (ho.preimage hl.continuous)
-    ((hc y).mono (fun t h => ⟨hy'.1 t h.1,h.2⟩)) (by simpa [line])
+    ((hc y).mono (show closedBall (0:ℂ) r \ (L ⁻¹' D) ⊆ line y v ⁻¹' (U \ D) from fun t h => ⟨hy'.1 t h.1,h.2⟩)) (by simpa [line])
     (fun t ht => hy'.2 t ht) ((joint ho hf).comp hl.differentiableOn (mapsTo_preimage _ _))
     ?_) (by simp [L,line])
   intro t ht

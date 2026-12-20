@@ -128,7 +128,7 @@ theorem example_3_5 (f : ℝ → ℝ) :
       refine mem_nhdsWithin_iff_exists_mem_nhds_inter.mpr
         ⟨_, hc.isOpen_compl.mem_nhds hout, ?_⟩
       rintro x ⟨hx, rfl | ⟨n, rfl⟩⟩
-      · exact mem_of_mem_nhds hV
+      · exact show f 0 ∈ V from mem_of_mem_nhds hV
       · exact hN n (le_of_not_gt fun hlt => hx ⟨n, hlt, rfl⟩)
 
 abbrev ContinuityOnConvergentSequence := example_3_5

@@ -58,14 +58,14 @@ theorem example_5_3_7 (F G : ℝ → ℝ)
     G (-1) = G 1 ∧ ¬ ContinuousOn G (Icc (-1) 1) ∧ ¬ Bd F (-1) 1 ∧
     ¬ RI F (-1) 1 ∧ ¬ ContinuousOn F (Icc (-1) 1) := by
   have k (m : ℝ) : ∃ x ∈ Icc (-1:ℝ) 1, G x < m ∧ F x < m := by
-    obtain ⟨x,i,j⟩ := (self_mem_nhdsWithin.and
+    obtain ⟨x,i,j⟩ := ((eventually_mem_set.mpr self_mem_nhdsWithin).and
       (tendsto_log_nhdsGT_zero.eventually (eventually_lt_atBot (min m 0)))).exists
     have hx : 0 < x := i
     obtain ⟨l,r⟩ := lt_min_iff.mp (show log x < min m 0 from j)
     have t : x < 1 := (log_lt_log_iff hx one_pos).mp (by simpa using r)
     refine ⟨x,⟨by linarith,t.le⟩,?_,?_⟩
     · rw [v x hx.ne',abs_of_pos hx]; exact l
-    · rw [u x hx.ne',abs_of_pos hx]; exact lt_of_le_of_lt ((le_div_iff₀ hx).mpr (by nlinarith)) l
+    · rw [u x hx.ne',abs_of_pos hx]; exact lt_of_le_of_lt ((div_le_iff₀ hx).mpr (by nlinarith : log x ≤ log x * x)) l
   have e : (-1:ℝ) ≤ 1 := by norm_num
   have n : ¬ Bd F (-1) 1 := by
     rintro ⟨m,M,w⟩
@@ -82,14 +82,15 @@ theorem exercise_5_3_1 (x : ℝ) :
     HasDerivAt (fun y => area (fun t => exp (t^2)) (-y) y) (2*exp (x^2)) x := by
   let f := fun t : ℝ => exp (t^2)
   have h : Continuous f := by unfold f; fun_prop
-  simp_rw [balance h _ _ 0]
-  convert (primitiveD h 0 x).sub ((primitiveD h 0 (-x)).comp x (hasDerivAt_id' x).neg) using 1
+  change HasDerivAt (fun y => area f (-y) y) _ _
+  rw [show (fun y => area f (-y) y) = (fun y => area f 0 y - area f 0 (-y)) from funext fun y => balance h _ _ 0]
+  convert! (primitiveD h 0 x).sub ((primitiveD h 0 (-x)).comp x (hasDerivAt_id' x).neg) using 1
   simp [f]; ring
 abbrev SymmetricMovingBounds := exercise_5_3_1
 
 theorem exercise_5_3_2 (x : ℝ) :
     HasDerivAt (fun y => area (fun t => sin (t^2)) 0 (y^2)) (2*x*sin (x^4)) x := by
-  convert (primitiveD (f := fun t => sin (t^2)) (by fun_prop) 0 (x^2)).comp x
+  convert! (primitiveD (f := fun t => sin (t^2)) (by fun_prop) 0 (x^2)).comp x
     ((hasDerivAt_id' x).fun_pow 2) using 1
   norm_num; ring_nf
 abbrev SquareUpperLimit := exercise_5_3_2
@@ -133,8 +134,8 @@ abbrev SymmetricDifferencesLimit := @exercise_5_3_7_b
 theorem exercise_5_3_7_c (x : ℝ) :
     meanWindow abs 1 x = if |x| ≤ 1 then (x^2+1)/2 else |x| := by
   have k (y : ℝ) : area abs 0 y = y*|y|/2 := by
-    have i := everywhere (f := fun t => t) (F := fun t => t^2/2) continuous_id
-      (fun t => by convert ((hasDerivAt_id' t).fun_pow 2).div_const 2 using 1; norm_num; ring)
+    have i := everywhere (f := id) (F := fun t => t^2/2) continuous_id
+      (fun t => by convert! ((hasDerivAt_id' t).fun_pow 2).div_const 2 using 1; norm_num)
     rcases le_total 0 y with e|e
     · rw [(p188_l43 (lemma_5_2_7 e continuousOn_id) (g := abs) (fun _ h => (abs_of_nonneg h.1).symm)).2,
         i,abs_of_nonneg e]; ring
@@ -158,7 +159,7 @@ theorem exercise_5_3_13 (n : ℕ) :
   have h : Continuous (fun t : ℝ => t^n) := by fun_prop
   have t := exercise_5_1_11_a (lemma_5_2_7 zero_le_one h.continuousOn)
   have k (x : ℝ) : HasDerivAt (fun y : ℝ => y^(n+1)/(n+1:ℝ)) (x^n) x := by
-    convert ((hasDerivAt_id' x).fun_pow (n+1)).div_const (n+1:ℝ) using 1
+    convert! ((hasDerivAt_id' x).fun_pow (n+1)).div_const (n+1:ℝ) using 1
     simp; field_simp
   rw [everywhere h k] at t
   simp only [one_pow,zero_pow (Nat.succ_ne_zero n),zero_div,sub_zero] at t

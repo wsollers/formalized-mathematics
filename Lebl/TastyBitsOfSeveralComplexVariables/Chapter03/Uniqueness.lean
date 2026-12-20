@@ -84,7 +84,7 @@ theorem proposition_3_2_11 (hu : Chapter00.Domain U) (s : SmoothBoundary U)
     (z : ∀ᶠ y in 𝓝 p, y ∈ frontier U → f y = 0) : EqOn f 0 U := by
   obtain ⟨r,o⟩ := s.2 p hp
   have near := boundary_zero_near hu.1 d (exterior_limit o) z
-  obtain ⟨W,hW,w,pw⟩ := mem_nhds_iff.mp near
+  obtain ⟨W,hW,w,pw⟩ := _root_.mem_nhds_iff.mp near
   obtain ⟨y,yw,yu⟩ := mem_closure_iff.mp (frontier_subset_closure hp) _ w pw
   refine extend_germ hu d.differentiableOn (differentiableOn_const 0) yu ?_
   filter_upwards [w.mem_nhds yw,hu.1.mem_nhds yu] with x hx ux using hW hx ux
@@ -120,8 +120,8 @@ theorem exercise_3_2_4_corrected (s : Hypersurface ∞ S) (hp : p ∈ S)
   have pos (x) (hx : x ∈ V) (q : 0 < r x) : x ∉ closure W := by
     intro xc
     have t := (dv.continuousOn.continuousAt (o.mem_nhds hx)).preimage_mem_nhds (lt_mem_nhds q)
-    obtain ⟨_,hy,hw⟩ := mem_closure_iff_nhds.mp xc _ t
-    exact (not_lt_of_ge hw.2.le) hy
+    obtain ⟨y,hy,hw⟩ := mem_closure_iff_nhds.mp xc _ t
+    exact (show r y < 0 from hw.2).not_ge (show 0 < r y from hy).le
   have out : p ∈ closure (closure W)ᶜ := by
     by_contra hc
     apply n
@@ -143,7 +143,7 @@ theorem exercise_3_2_4_corrected (s : Hypersurface ∞ S) (hp : p ∈ S)
     refine sub_eq_zero.mpr (ey (m.mpr (le_antisymm ?_ ?_)))
     · exact le_of_not_gt fun q => pos y vy q (frontier_subset_closure t)
     · exact le_of_not_gt fun q => t.2 (op.interior_eq.symm ▸ (show y ∈ W from ⟨hy,q⟩))
-  obtain ⟨A,a,oa,pa⟩ := mem_nhds_iff.mp near
+  obtain ⟨A,a,oa,pa⟩ := _root_.mem_nhds_iff.mp near
   obtain ⟨y,ya,yw⟩ := mem_closure_iff.mp inn _ oa pa
   refine extend_germ hu d c (cl (subset_closure yw)) ?_
   filter_upwards [oa.mem_nhds ya,op.mem_nhds yw] with x hx wx using sub_eq_zero.mp (a hx wx)

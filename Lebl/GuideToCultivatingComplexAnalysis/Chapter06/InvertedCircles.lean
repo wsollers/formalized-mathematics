@@ -32,7 +32,7 @@ lemma backEq (p w : ℂ) (h : w ≠ 0) : invertAt p (finPt (p+w⁻¹)) = finPt w
 
 lemma pullBackD (p : ℂ) {z : ℂ} (d : DifferentiableAt ℂ g z) (n : g z ≠ 0) :
     HasDerivAt (back p g) (-deriv g z / g z^2) z := by
-  simpa [back,div_eq_mul_inv,mul_comm] using (d.hasDerivAt.inv n).const_add p
+  unfold back; simpa [div_eq_mul_inv,mul_comm] using! (d.hasDerivAt.inv n).const_add p
 
 theorem p162_l26 (p q : ℂ) {z : ℂ} (d : DifferentiableAt ℂ g z) (n : g z ≠ 0)
     (j : factor p q g z ≠ 0) :
@@ -137,7 +137,7 @@ theorem p163_l03 (a : 0 < r) (s : closedBall 0 r ⊆ disc) (b : Biholomorphism g
   intro z hz e
   have v : p-q ≠ 0 := fun j => by simp [factor,j] at e
   exact ⟨by
-      rw [factor,deriv_const_add,deriv_const_mul _ (b.2.1 z hz)]
+      unfold factor; rw [deriv_const_add,deriv_const_mul _ (b.2.1 z hz)]
       exact mul_ne_zero v (lemma_5_6_1 discOpen b.2.1 b.1.injOn z hz),
     fun y hy w => b.1.injOn hy hz (mul_left_cancel₀ v (add_left_cancel (w.trans e.symm)))⟩
 abbrev SimpleNumeratorCount := @p163_l03
@@ -206,6 +206,7 @@ theorem p162_l24 (a : 0 < r) (s : closedBall 0 r ⊆ disc) (b : Biholomorphism g
   have l : T.closed := congrArg (back p g) (p056_l47 0 a).1.1.2
   have e : trace A = back p g '' sphere 0 r := by
     simp [A,trace,T,Track.trace,Set.image_comp,(p056_l47 0 a).2.1]
+    rw [← Set.image_image,(p056_l47 0 a).2.1]
   refine ⟨A,⟨A,fun _ _ => rfl,by simpa [A] using l⟩,e,fun q h => ?_⟩
   rw [e] at h
   have j (z) (hz : z ∈ sphere (0:ℂ) r) (v : factor p q g z = 0) : False :=

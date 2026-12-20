@@ -18,7 +18,8 @@ def bracket (p q : RiemannSphere) := wedge (homogeneous p) (homogeneous q)
 @[simp] theorem bracketSelf (z : RiemannSphere) : bracket z z = 0 := by
   unfold bracket wedge; ring
 @[simp] theorem bracketZero (z w : RiemannSphere) : bracket z w = 0 ↔ z = w := by
-  cases z <;> cases w <;> simp [bracket, wedge, homogeneous, sub_eq_zero]
+  cases z using OnePoint.rec <;> cases w using OnePoint.rec <;>
+    simp [bracket, wedge, homogeneous, sub_eq_zero]
 
 def p025_l11 (a b c d : RiemannSphere) : Prop :=
   ¬ (a = b ∧ b = c) ∧ ¬ (a = b ∧ b = d) ∧ ¬ (a = c ∧ c = d) ∧ ¬ (b = c ∧ c = d)
@@ -60,7 +61,7 @@ theorem p025_l17 (c d : ℂ) : Tendsto (fun z => (c-z)/(d-z)) (cobounded ℂ) (�
   have k := tendsto_inv₀_cobounded.comp h
   have i : Tendsto (fun z => (c-d)*(d-z)⁻¹ + 1) (cobounded ℂ) (𝓝 1) := by
     simpa [Function.comp_def] using (k.const_mul (c-d)).add_const 1
-  refine i.congr ?_
+  refine i.congr' ?_
   filter_upwards [h.eventually finiteEventuallyNonzero] with z hz
   change d-z ≠ 0 at hz
   field_simp
@@ -75,6 +76,8 @@ theorem p025_l20 (a b c d : ℂ) :
   have k (u v : ℂ) : ratio (-u) (-v) = ratio u v := by
     simpa using ratio_scale u v (neg_ne_zero.mpr (one_ne_zero : (1:ℂ) ≠ 0))
   simp [CrossRatio, p025_l05, pairRatio, k]
+  <;> simp only [← neg_sub b d, ← neg_sub b c, ← neg_sub c a, ← neg_sub d a, k]
+  <;> simp
 abbrev SingleInfiniteEntry := p025_l20
 
 private theorem plucker (a b c d : RiemannSphere) :
@@ -94,7 +97,8 @@ theorem p025_l33 (a b c d : RiemannSphere) (h : NoThree a b c d) :
     have t := mt k.mpr (show bracket c a * bracket d b ≠ bracket c b * bracket d a by
       rw [hd]; exact n)
     rw [if_pos hd]
-    simp only [mul_eq_zero, bracketZero] at n hd
+    rw [Ne, mul_eq_zero, bracketZero, bracketZero] at n
+    simp only [mul_eq_zero, bracketZero] at hd
     exact ⟨iff_of_false (infty_ne_coe _) n, iff_of_false (infty_ne_coe _) t,
       iff_of_true rfl hd⟩
   · rw [if_neg hd]
@@ -124,9 +128,9 @@ theorem p025_l32 (a b : ℂ) :
       if_pos, if_neg (mul_ne_zero i j), if_neg (mul_ne_zero u v),
       if_neg (mul_ne_zero i v), if_neg (mul_ne_zero u j),
       div_self (mul_ne_zero i j), div_self (mul_ne_zero u v), zero_div]
-    <;> simp
+    <;> simp [mul_comm, ha, hb, ha.symm, hb.symm]
   have j := e ∞ (infty_ne_coe _) (infty_ne_coe _)
-  refine ⟨j, tendsto_const_nhds.congr ?_⟩
+  refine ⟨j, tendsto_const_nhds.congr' ?_⟩
   filter_upwards [finiteToInfinity.eventually (eventually_ne_nhds (infty_ne_coe a)),
     finiteToInfinity.eventually (eventually_ne_nhds (infty_ne_coe b))] with z ha hb
   exact j.trans (e _ ha hb).symm
@@ -134,7 +138,7 @@ abbrev DoubleInfiniteEntryLimits := p025_l32
 
 private theorem canonical (p : RiemannSphere) :
     ∃ h : homogeneous p ≠ 0, Project (homogeneous p) h = Psi p := by
-  cases p with
+  cases p using OnePoint.rec with
   | infty => exact ⟨by simp [homogeneous],rfl⟩
   | coe z => exact ⟨by simp [homogeneous],rfl⟩
 
@@ -201,11 +205,11 @@ abbrev TripleFrame := p025_l45
 
 theorem p025_l47 (a b c d : RiemannSphere) (h : triple b c d) :
     TripleFrame b c d h • a = CrossRatio a b c d (tripleValid a h) := by
-  cases a with
+  cases a using OnePoint.rec with
   | infty =>
     rw [smul_infty_eq_ite]
     change ratio (-homogeneous c 1 * bracket d b) (-homogeneous d 1 * bracket c b) = _
-    simp [CrossRatio,p025_l05,pairRatio,bracket,wedge,homogeneous]
+    simp [CrossRatio,p025_l05,pairRatio,bracket,wedge,homogeneous,mul_comm]
   | coe z =>
     rw [p021_l20]
     change ratio (-homogeneous c 1 * bracket d b * z + homogeneous c 0 * bracket d b)
@@ -243,7 +247,7 @@ abbrev MatchOrderedTriples := exercise_1_5_3
 
 private theorem realCoord (a : RiemannSphere) (ha : a ∈ realAxis) (i : Fin 2) :
     (homogeneous a i).im = 0 := by
-  cases a with
+  cases a using OnePoint.rec with
   | infty => fin_cases i <;> simp [homogeneous]
   | coe z =>
     change z.im = 0 at ha
@@ -272,7 +276,7 @@ theorem exercise_1_5_2 (a b c d : RiemannSphere) (h : triple b c d)
     obtain ⟨z,hz⟩ := ne_infty_iff_exists.mp u
     rw [← hz] at t
     change z.im = 0 at t
-    exact ⟨z.re,hz.symm.trans (congrArg finPt (by ext <;> simp [t]))⟩
+    exact ⟨z.re,hz.symm.trans (congrArg finPt (by apply Complex.ext <;> simp [t]))⟩
   · rintro ⟨r,hr⟩
     let g := TripleFrame b c d h
     obtain ⟨x,y,z⟩ := p025_l48 b c d h

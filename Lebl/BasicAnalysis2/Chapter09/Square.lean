@@ -111,7 +111,7 @@ theorem example_9_2_3 : (∀ t, HasDerivAt elbow (elbowV t) t) ∧ Continuous el
     have j : HasDerivAt (fun x => plane (x^2) 0) (elbowV t) t := by
       rw [← hasDerivWithinAt_univ,vectorWithin]
       intro i; fin_cases i
-      · simpa [elbowV,min_eq_left h,plane] using ((hasDerivAt_id' t).pow 2).hasDerivWithinAt (s := univ)
+      · simpa [elbowV,min_eq_left h,plane] using! ((hasDerivAt_id' t).pow 2).hasDerivWithinAt (s := univ)
       simpa [elbowV,max_eq_right h,plane] using (hasDerivAt_const t (0:ℝ)).hasDerivWithinAt (s := univ)
     apply j.hasDerivWithinAt.congr_of_mem _ h
     intro x hx
@@ -123,7 +123,7 @@ theorem example_9_2_3 : (∀ t, HasDerivAt elbow (elbowV t) t) ∧ Continuous el
       rw [← hasDerivWithinAt_univ,vectorWithin]
       intro i; fin_cases i
       · simpa [elbowV,min_eq_right h,plane] using (hasDerivAt_const t (0:ℝ)).hasDerivWithinAt (s := univ)
-      simpa [elbowV,max_eq_left h,plane] using ((hasDerivAt_id' t).pow 2).hasDerivWithinAt (s := univ)
+      simpa [elbowV,max_eq_left h,plane] using! ((hasDerivAt_id' t).pow 2).hasDerivWithinAt (s := univ)
     exact j.hasDerivWithinAt.congr_of_mem (fun _ hx => if_neg (not_lt.mpr hx)) h
   refine ⟨?_,?_,by ext i; fin_cases i <;> simp [elbowV,plane],?_⟩
   · intro t

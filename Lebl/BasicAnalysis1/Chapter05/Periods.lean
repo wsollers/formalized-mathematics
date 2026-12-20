@@ -54,7 +54,7 @@ theorem p221_l11 (n : ℕ) (h : 0 < n) :
     have u := (i.scale c⁻¹).1.mono j fun _ hx => (w _ hx).1
     have z := j.mono (i.scale d⁻¹).1 fun _ hx => (w _ hx).2
     have k := everywhere continuous_sin (F := fun x => -cos x)
-      (fun x => by simpa using (hasDerivAt_cos x).neg) a b
+      (fun x => by simpa using! (hasDerivAt_cos x).neg) a b
     rw [(i.scale c⁻¹).2,k,neg_sub_neg] at u
     rw [(i.scale d⁻¹).2,k,neg_sub_neg] at z
     exact ⟨by rwa [div_eq_inv_mul],by rwa [div_eq_inv_mul]⟩
@@ -74,6 +74,7 @@ theorem p221_l42 (n : ℕ) (h : 0 < n) :
   obtain ⟨⟨u,v⟩,⟨w,z⟩⟩ := p221_l11 n h
   have i : 2/cutAt n + -2/cutAt (n+1) = 1/(π*n*(n+1)) := by
     unfold cutAt; push_cast; field_simp; ring
+  rw [neg_div] at w
   constructor <;> linarith
 abbrev PairedLobeEstimate := p221_l42
 
@@ -129,7 +130,7 @@ theorem p222_l29 : Tendsto completePeriods atTop atTop ∧
   obtain ⟨l,r⟩ := w x hx
   unfold cutAt at l r ⊢
   rw [Nat.cast_succ] at r
-  simpa only [mul_left_comm,mul_assoc,mul_comm] using
+  simpa only [Function.comp_apply,cutAt,mul_left_comm,mul_assoc,mul_comm] using!
     p222_l03 (completePeriods x) i x (by linarith) (by linarith)
 abbrev VanishingLastPeriod := p222_l29
 

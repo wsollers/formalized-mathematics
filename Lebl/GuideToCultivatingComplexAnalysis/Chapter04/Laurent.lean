@@ -18,7 +18,7 @@ lemma integrateSeries {F : ℕ → ℂ → ℂ} (hs : 0 < s)
 
 theorem p105_l61 (hs : 0 < s) (k : ContinuousOn f (sphere p s)) (l : ‖z-p‖ < s) :
     OrderedSum (fun n => posPart (moment f p s) p n z) (transform p s f z) := by
-  have e := (circleIntegral.hasSum_two_pi_I_cauchyPowerSeries_integral
+  have e := (hasSum_two_pi_I_cauchyPowerSeries_integral
     (k.circleIntegrable hs.le) l).mul_left τ⁻¹
   have j : (fun n => posPart (moment f p s) p n z) =
       fun n : ℕ => τ⁻¹ * ∮ w in C(p,s), ((z-p)/(w-p))^n • (w-p)⁻¹ • f w := by
@@ -30,7 +30,7 @@ theorem p105_l61 (hs : 0 < s) (k : ContinuousOn f (sphere p s)) (l : ‖z-p‖ <
     apply circleIntegral.integral_congr hs.le
     intro w hw
     simp only [smul_eq_mul,div_pow,div_eq_mul_inv,zpow_add₀ (away hs hw),zpow_natCast,
-      zpow_one,mul_inv_rev]
+      zpow_one,mul_inv_rev,mul_pow]
     ring
   rw [j]
   simpa only [OrderedSum,p041_l11,transform,smul_eq_mul,show p+(z-p) = z by ring,
@@ -69,7 +69,7 @@ theorem p106_l03 (hs : 0 < s) (k : ContinuousOn f (sphere p s)) (l : s < ‖z-p�
     congr 1
     apply circleIntegral.integral_congr hs.le
     intro w hw
-    simp only [F,zpow_neg,zpow_natCast,div_pow,div_eq_mul_inv,inv_inv,inv_pow,pow_succ,
+    simp only [F,zpow_neg,zpow_natCast,div_pow,div_eq_mul_inv,inv_inv,inv_pow,pow_succ,mul_pow,
       mul_inv_rev]
     ring
   have E' : (∮ w in C(p,s), f w / (z-w)) = -(∮ w in C(p,s), f w / (w-z)) := by
@@ -135,7 +135,9 @@ lemma modeSum (hs : 0 < s) (p : ℂ) (u : ℕ → ℤ) (c : ℤ → ℂ) (N : �
   rw [circleIntegral.integral_fun_sum (fun i _ => (C i).circleIntegrable hs.le),Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   simp_rw [mul_div_assoc,circleIntegral.integral_const_mul]
-  rw [mul_left_comm,← moment (fun w => (w-p)^(u i)),p107_l34 hs]
+  rw [mul_left_comm]
+  change c (u i) * moment (fun w => (w-p)^(u i)) p s m = _
+  rw [p107_l34 hs]
   split_ifs with e
   · rw [e,mul_one]
   · rw [mul_zero]
@@ -167,15 +169,16 @@ theorem p107_l04 (hs : 0 < s) (h : ∀ w ∈ sphere p s, Bilateral c p w (f w))
     (fun w hw => zpow_ne_zero _ (away hs hw))).circleIntegrable hs.le
   have E : moment (fun w => P u N w + P v N w) p s m =
       moment (P u N) p s m + moment (P v N) p s m := by
-    unfold moment; simp_rw [add_div]; rw [circleIntegral.integral_add (D u) (D v),mul_add]
-  rw [E,modeSum hs,modeSum hs]
+    unfold moment; simp_rw [add_div]; rw [← mul_add]; exact congrArg (τ⁻¹ * ·) (circleIntegral.integral_add (D u) (D v))
+  change c m = moment (fun w => P u N w + P v N w) p s m
+  rw [E]; unfold P; rw [modeSum hs,modeSum hs]
   by_cases j : 0 ≤ m
   · have a (i) : u i = m ↔ i = m.toNat := by unfold u; omega
     have d (i) : v i ≠ m := by unfold v; omega
     simp [a,d,show m.toNat < N by omega]
   · have a (i) : u i ≠ m := by unfold u; omega
     have d (i) : v i = m ↔ i = (-m-1).toNat := by unfold v; omega
-    simp [a,d,show (-m-1).toNat < N by omega]
+    simp [a,d,show (-m).toNat - 1 < N by omega]
 abbrev RecoverLaurentCoefficients := @p107_l04
 
 def Laurent (c : ℤ → ℂ) (p : ℂ) (f : ℂ → ℂ) (U : Set ℂ) :=

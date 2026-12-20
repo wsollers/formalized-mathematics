@@ -47,7 +47,7 @@ theorem p177_l21_corrected (h : LeftInvOn g f I) (hc : c ∈ I)
     rwa [h hx]
   have a : ContinuousWithinAt (fun x => (filledSlope f c d x)⁻¹) I (g (f c)) := by
     rw [h hc]; exact p177_l03 df nz
-  refine ⟨a.comp (f c) (t _ (mem_image_of_mem f hc)) m,
+  refine ⟨a.comp (t _ (mem_image_of_mem f hc)) m,
     by simp [h hc,filledSlope,one_div],?_⟩
   rintro _ ⟨⟨x,hx,rfl⟩,ne⟩
   have k : x ≠ c := fun e => ne (congrArg f e)
@@ -76,6 +76,7 @@ theorem p176_l25 (i : Chapter01.BookInterval I) (u : eitherStrict f I)
   refine ⟨?_,continuousOn_const.div (t.comp (proposition_3_6_6 i u h) m)
     (fun y hy => nz _ (m hy))⟩
   rintro _ ⟨x,hx,rfl⟩
+  dsimp only
   rw [h hx]
   exact lemma_4_4_1 i u h hx (df x hx) (nz x hx)
 abbrev ContinuousInverseDerivative := @p176_l25

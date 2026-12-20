@@ -33,7 +33,7 @@ theorem example_0_3_20 :
     {p : Fin 3 × Fin 3 | p.1 = p.2} = {(0, 0), (1, 1), (2, 2)} ∧
     let D : Set (Fin 3 × Fin 3) := {(0, 1), (1, 0), (1, 2), (2, 0)}
     (0, 1) ∈ D ∧ (2, 0) ∈ D ∧ (0, 2) ∉ D := by
-  refine ⟨?_, by decide, ?_, by norm_num⟩ <;> ext ⟨x,y⟩ <;>
+  refine ⟨?_, by decide, ?_, by norm_num <;> decide⟩ <;> ext ⟨x,y⟩ <;>
     simp only [mem_setOf_eq, mem_insert_iff, mem_singleton_iff, Prod.mk.injEq] <;> omega
 
 abbrev ThreePointRelations := example_0_3_20
@@ -56,9 +56,9 @@ theorem example_0_3_22 :
     ¬(∀ a b : Fin 3, a ≤ b → b ≤ a) ∧
     {p : Fin 3 × Fin 3 | starRelation p.1 p.2} = {(0,0), (0,1), (1,0), (1,1), (2,2)} ∧
     Equivalence starRelation := by
-  refine ⟨fun _ _ _ => lt_trans, fun h => lt_irrefl _ (h 0),
+  refine ⟨fun _ _ _ _ _ => by omega, fun h => (by decide : ¬(0 : Fin 3) < 0) (h 0),
     fun h => (by decide : ¬(1 : Fin 3) < 0) (h 0 1 (by decide)), ?_,
-    fun _ => le_rfl, fun _ _ _ => le_trans,
+    fun _ => by omega, fun _ _ _ _ _ => by omega,
     fun h => (by decide : ¬(1 : Fin 3) ≤ 0) (h 0 1 (by decide)), ?_,
     ⟨fun _ => Iff.rfl, fun {_ _} h => Iff.symm h, fun {_ _ _} h k => Iff.trans h k⟩⟩
   all_goals
@@ -144,7 +144,7 @@ abbrev CrossProductsDetectFractionEquality := p017_l14
 theorem exercise_0_3_23 : Equivalence fractionRelation := by
   apply (definition_0_3_21 _).mpr
   simp only [p017_l14]
-  exact ⟨fun _ => rfl, fun _ _ => Eq.symm, fun _ _ _ => Eq.trans⟩
+  exact ⟨fun _ => trivial, fun _ _ => Eq.symm, fun _ _ _ => Eq.trans⟩
 
 abbrev FractionEquivalence := exercise_0_3_23
 

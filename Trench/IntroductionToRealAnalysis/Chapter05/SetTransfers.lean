@@ -51,14 +51,14 @@ theorem transfer_5_1_1_3_13 [NeZero n] : isolatedLocus S ⊆ frontier Sᶜ := by
   rw [frontier_compl]
   intro x hx
   refine ⟨subset_closure hx.1,fun h => hx.2 (accPt_iff_frequently_nhdsNE.mpr ?_)⟩
-  exact (mem_nhdsWithin_of_mem_nhds (mem_interior_iff_mem_nhds.mp h) :
-    ∀ᶠ y in 𝓝[≠] x, y ∈ S).frequently
+  have t : ∀ᶠ y in 𝓝[≠] x, y ∈ S := mem_nhdsWithin_of_mem_nhds (mem_interior_iff_mem_nhds.mp h)
+  exact t.frequently
 
 theorem transfer_5_1_1_3_14_a : frontier S ⊆ derivedSet S ∪ isolatedLocus S := by
   intro x hx
   have h := frontier_subset_closure hx
   rw [closure_eq_self_union_derivedSet] at h
-  simp only [mem_union,isolatedLocus,mem_sdiff] at *
+  simp only [mem_union,isolatedLocus,Set.mem_sdiff] at *
   tauto
 
 theorem transfer_5_1_1_3_14_b : IsClosed S ↔ S = closure S :=
@@ -71,8 +71,8 @@ private theorem discreteTrace (n : ℕ) [NeZero n] :
   have l (t : ℝ) : g t i = t := by simp [g]
   have c : Continuous g := by
     rw [continuous_piLp]; intro j; by_cases h : j = i
-    · subst j; simp [l]
-    · simp [g,EuclideanSpace.single_apply,h,h.symm]
+    · subst j; simp [l]; exact continuous_id
+    · simp [g,EuclideanSpace.single_apply,h,Ne.symm h]; exact continuous_const
   let S := g '' Chapter01.reciprocals
   have p : g ⁻¹' S = Chapter01.reciprocals := by
     ext t; constructor
@@ -122,25 +122,24 @@ private theorem boundaryEverywhere (n : ℕ) [NeZero n] :
     ∃ S : Set (E n), closure S = univ ∧ interior S = ∅ ∧ interior Sᶜ = ∅ ∧ frontier S = univ := by
   obtain ⟨S,q,d⟩ := TopologicalSpace.exists_countable_dense (E n)
   have h := interior_eq_empty_iff_dense_compl.mpr (q.dense_compl ℝ)
-  refine ⟨S,d.closure_eq,h,by simpa using interior_eq_empty_iff_dense_compl.mpr
-    (show Dense Sᶜᶜ by simpa using d),?_⟩
+  refine ⟨S,d.closure_eq,h,by simpa using interior_eq_empty_iff_dense_compl.mpr (show Dense Sᶜᶜ by simpa using d),?_⟩
   simp [frontier,d.closure_eq,h]
 
 theorem transfer_5_1_1_3_20_c (n : ℕ) [NeZero n] :
     ∃ S : Set (E n), frontier (S ∪ Sᶜ) ≠ frontier S ∪ frontier Sᶜ := by
-  obtain ⟨S,_,_,_,h⟩ := boundaryEverywhere n; exact ⟨S,by simp [frontier_compl,h]⟩
+  obtain ⟨S,_,_,_,h⟩ := boundaryEverywhere n; exact ⟨S,by simp [frontier_compl,h,Set.empty_ne_univ]⟩
 
 theorem transfer_5_1_1_3_20_d (n : ℕ) [NeZero n] :
     ∃ S : Set (E n), frontier (S ∩ Sᶜ) ≠ frontier S ∩ frontier Sᶜ := by
-  obtain ⟨S,_,_,_,h⟩ := boundaryEverywhere n; exact ⟨S,by simp [frontier_compl,h]⟩
+  obtain ⟨S,_,_,_,h⟩ := boundaryEverywhere n; exact ⟨S,by simp [frontier_compl,h,Set.empty_ne_univ]⟩
 
 theorem transfer_5_1_1_3_20_f (n : ℕ) [NeZero n] :
     ∃ S : Set (E n), frontier (frontier S) ≠ frontier S := by
-  obtain ⟨S,_,_,_,h⟩ := boundaryEverywhere n; exact ⟨S,by simp [h]⟩
+  obtain ⟨S,_,_,_,h⟩ := boundaryEverywhere n; exact ⟨S,by simp [h,Set.empty_ne_univ]⟩
 
 theorem transfer_5_1_1_3_20_g (n : ℕ) [NeZero n] :
     ∃ S : Set (E n), frontier (closure S) ≠ frontier S := by
-  obtain ⟨S,e,_,_,h⟩ := boundaryEverywhere n; exact ⟨S,by simp [e,h]⟩
+  obtain ⟨S,e,_,_,h⟩ := boundaryEverywhere n; exact ⟨S,by simp [e,h,Set.empty_ne_univ]⟩
 
 theorem transfer_5_1_1_3_20_h (n : ℕ) [NeZero n] :
     ∃ S : Set (E n), interior (S ∪ Sᶜ) ≠ interior S ∪ interior Sᶜ := by

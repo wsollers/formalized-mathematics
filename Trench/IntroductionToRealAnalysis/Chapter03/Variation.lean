@@ -54,7 +54,7 @@ private theorem refine_error (p q : Part a b) (hp : p.fine d) (k : Refines p q)
     (l : rsTag p f g v) (r : rsTag q f g u)
     (i : ∀ x ∈ Icc a b, ∀ y ∈ Icc a b, dist x y < d → dist (f x) (f y) < ε)
     (t : 0 < ε) : |u-v| ≤ ε*variation g q := by
-  induction p generalizing q u v with
+  induction p generalizing u v with
   | point x =>
     rw [show v = 0 from l,show (0:ℝ) = f x*(g x-g x) by ring]
     exact frozen_error q r (by simp [t.le])
@@ -67,15 +67,14 @@ private theorem refine_error (p q : Part a b) (hp : p.fine d) (k : Refines p q)
       rw [Real.dist_eq,abs_lt]; constructor <;> linarith [hz.1,hz.2,hs.1,hs.2])).le
   | @join x y z p w L R =>
     obtain ⟨s,m,hs,hm,rfl⟩ := l
-    have h : y ∈ q.knots := k (by rw [Part.join_knots]; exact Or.inl
-      ⟨right_mem_Icc.mpr p.le,p.outside _ (.inr le_rfl)⟩)
-    obtain ⟨l,r,u,v,hu,hv,rfl,V,H⟩ := cut_at_knot q r h
+    have h : y ∈ q.knots := k (by rw [Part.join_knots]; exact Or.inl ⟨right_mem_Icc.mpr p.le,p.outside _ (.inr le_rfl)⟩)
+    obtain ⟨l,rightPart,u,v,hu,hv,rfl,V,H⟩ := cut_at_knot q r h
     have l' : Refines p l := fun y hy => ⟨hy.1,(H _ (k (by rw [Part.join_knots]; exact Or.inl hy)).2).1⟩
-    have r' : Refines w r := fun y hy => ⟨hy.1,(H _ (k (by rw [Part.join_knots]; exact Or.inr hy)).2).2⟩
+    have r' : Refines w rightPart := fun y hy => ⟨hy.1,(H _ (k (by rw [Part.join_knots]; exact Or.inr hy)).2).2⟩
     rw [add_sub_add_comm,V,mul_add]
     exact (abs_add_le _ _).trans (add_le_add
       (L l hp.1 l' hs hu fun t ht s' hk => i t ⟨ht.1,ht.2.trans w.le⟩ s' ⟨hk.1,hk.2.trans w.le⟩)
-      (R r hp.2 r' hm hv fun t ht s' hk => i t ⟨p.le.trans ht.1,ht.2⟩ s' ⟨p.le.trans hk.1,hk.2⟩))
+      (R rightPart hp.2 r' hm hv fun t ht s' hk => i t ⟨p.le.trans ht.1,ht.2⟩ s' ⟨p.le.trans hk.1,hk.2⟩))
 
 def Stable (f g : ℝ → ℝ) (a b d ε : ℝ) :=
   ∀ p q : Part a b, p.fine d → Refines p q → ∀ r s, rsTag p f g r → rsTag q f g s → |r-s| < ε/2
@@ -134,7 +133,7 @@ theorem exercise_3_2_9_c (e : a ≤ b) (h : ContinuousOn f (Icc a b)) (w : Finit
   have U (d : ℝ) (i : 0 < d) : IsLUB (samples f g a b d) (supSample f g a b d) :=
     isLUB_csSup (samples_ne e i) ⟨_,fun x hx => (abs_le.mp (t d x hx)).2⟩
   have L : IsGLB (supSample f g a b '' Ioi 0) (rsValue f g a b) := by
-    apply isGLB_csInf ((nonempty_Ioi).image _)
+    refine isGLB_csInf ((nonempty_Ioi).image _) ?_
     refine ⟨-(K*M),?_⟩
     rintro _ ⟨d,hd,rfl⟩
     obtain ⟨x,hx⟩ := samples_ne (f := f) (g := g) e hd
@@ -153,8 +152,9 @@ theorem exercise_3_2_9_d (e : a ≤ b) (h : ContinuousOn f (Icc a b)) (w : Finit
   intro ε t
   obtain ⟨d,i,H⟩ := exercise_3_2_9_a h w (half_pos t)
   have w : ∀ᶠ δ in 𝓝[>] (0:ℝ), 0 < δ ∧ δ < d ∧ dist (supSample f g a b δ) (rsValue f g a b) < ε/2 :=
-    eventually_mem_nhdsWithin.and ((mem_nhdsWithin_of_mem_nhds (gt_mem_nhds i) :
-      ∀ᶠ δ in 𝓝[>] (0:ℝ), δ < d).and (Metric.tendsto_nhds.mp T _ (half_pos t)))
+    by
+      filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (gt_mem_nhds i),
+        Metric.tendsto_nhds.mp T _ (half_pos t)] with δ hδ l r using ⟨hδ,l,r⟩
   obtain ⟨δ,hδ,l,r⟩ := w.exists
   refine ⟨δ,hδ,fun p hp v hv => ?_⟩
   have y : v ∈ samples f g a b δ := ⟨p,hp,hv⟩

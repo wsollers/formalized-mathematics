@@ -90,7 +90,7 @@ theorem p024_l23 :
     have := hb (show max b 0 + 1 ∈ Ici (0 : ℚ) from by
       change 0 ≤ max b 0 + 1; linarith [le_max_right b 0])
     linarith [le_max_left b 0]
-  exact ⟨⟨isLUB_Iio, lt_irrefl _⟩, ⟨isGLB_Ioi, lt_irrefl _⟩, isGreatest_Iic, h,
+  exact ⟨⟨isLUB_Iio, lt_irrefl (1 : ℚ)⟩, ⟨isGLB_Ioi, lt_irrefl (1 : ℚ)⟩, isGreatest_Iic, h,
     fun ⟨b, hu⟩ => h ⟨b, hu.1⟩, isLeast_Ici.isGLB⟩
 abbrev RationalRays := p024_l23
 
@@ -153,7 +153,7 @@ theorem example_1_1_4 :
         exact_mod_cast this
       exact hr'.not_ge (by exact_mod_cast hbr)
     · rintro _ ⟨q, hq, rfl⟩
-      exact_mod_cast h'.1 hq
+      exact Rat.cast_le.mpr (h'.1 hq)
   exact ⟨hn, hb, h, hf, fun hc => hf (hc A hn hb)⟩
 abbrev RationalSquareCut := example_1_1_4
 

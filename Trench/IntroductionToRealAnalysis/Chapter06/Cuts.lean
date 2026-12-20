@@ -38,7 +38,7 @@ theorem p423_l131 :
     have o : IsOpen S := (isOpen_lt continuous_const (coord 0).continuous).inter
       (isOpen_Ioo.preimage (coord 1).continuous)
     exact ⟨S,o.mem_nhds (m z p),(p408_l13 (z 1-π)).injOn.mono
-      (fun _ h => ⟨h.1,h.2.1.le,by linarith [h.2.2]⟩)⟩
+      (show S ⊆ sector (z 1-π) from fun _ h => ⟨h.1,h.2.1.le,by linarith [h.2.2]⟩)⟩
   · intro x h
     obtain ⟨z,hz,rfl⟩ := polarRepresentation x h
     have a := wedgeChart (a := z 1-π) (b := z 1+π) (by linarith)
@@ -67,13 +67,14 @@ theorem example_6_3_7 (k j : ℤ) :
       ∀ x ∈ T, principal (2*π*k) x 1-principal (2*π*j) x 1 = 2*π*(k-j) := by
   intro T
   have t (l : ℤ) : polar '' wedge (2*π*l) (2*π*l+2*π) = T := by
+    have sl : sin (l*(2*π)) = 0 := by simpa using sin_add_int_mul_two_pi 0 l
     rw [rayCut]; ext x
     change (¬ ∃ r : ℝ, 0 ≤ r ∧ x = polar !₂[r,2*π*l]) ↔ ¬(0 ≤ x 0 ∧ x 1 = 0)
     apply not_congr
     constructor
-    · rintro ⟨r,p,rfl⟩; simpa [polar,mul_comm (2*π) (l:ℝ)] using p
-    · rintro ⟨p,q⟩; exact ⟨x 0,p,samePair (by simp [polar,mul_comm (2*π) (l:ℝ)])
-        (by simp [polar,q,mul_comm (2*π) (l:ℝ)])⟩
+    · rintro ⟨r,p,rfl⟩; simpa [polar,mul_comm (2*π) (l:ℝ),sl] using p
+    · rintro ⟨p,q⟩; exact ⟨x 0,p,samePair (by simp [polar,mul_comm (2*π) (l:ℝ),sl])
+        (by simp [polar,q,mul_comm (2*π) (l:ℝ),sl])⟩
   refine ⟨by rw [← t k]; exact wedgeChart le_rfl,fun x hx => ?_⟩
   rw [← t j] at hx
   obtain ⟨z,hz,rfl⟩ := hx
@@ -83,13 +84,13 @@ theorem example_6_3_7 (k j : ℤ) :
   have b : d ∈ Ico (2*π*k) (2*π*k+2*π) := by
     dsimp [d]; push_cast; constructor <;> linarith [hz.2.1,hz.2.2]
   have e : polar !₂[z 0,d] = polar z := by
-    ext i; fin_cases i <;> simp [polar,d,sin_add_int_mul_two_pi,cos_add_int_mul_two_pi]
+    ext i; fin_cases i <;> simp [polar,d,sin_add_int_mul_two_pi,cos_add_int_mul_two_pi,-Int.cast_sub]
   rw [v,polar_val hz.1 b e]; simp [d]; ring
 
 lemma sectorHalf {r β : ℝ} (p : 0 < r) :
     half (polar !₂[r,β]) = polar '' wedge (β-π/2) (β+π/2) := by
   have e (z : E 2) : polar z ∈ half (polar !₂[r,β]) ↔ 0 < r*z 0*cos (z 1-β) := by
-    simp only [half,mem_setOf_eq,polar,cos_sub]; ring_nf
+    simp [half,polar,cos_sub]; ring_nf
   ext y
   constructor
   · intro h
@@ -150,7 +151,7 @@ theorem exercise_6_3_7 {r β : ℝ} (p : 0 < r) :
     · rintro ⟨z,m,rfl⟩
       refine ⟨_,⟨!₂[√(z 0),z 1/2],⟨sqrt_pos.mpr m.1,by simp; linarith [m.2.1],
         by simp; linarith [m.2.2]⟩,rfl⟩,?_⟩
-      rw [p411_l30]; congr 1; exact samePair (sq_sqrt m.1.le) (by simp)
+      rw [p411_l30]; congr 1; exact samePair (sq_sqrt m.1.le) (by simp;ring)
   have w : complexSquare '' half (-v) = T := by
     rw [← i]; ext y
     constructor
@@ -205,7 +206,7 @@ theorem p412_l33 {x : E 2} (h : ¬(x 0 ≤ 0 ∧ x 1 = 0)) :
   · rw [b]; change z 1+2*π ∈ Ioo π (3*π); constructor <;> linarith [m.2.1,m.2.2]
   rw [t,(example_6_3_4 univ).1,halfRoot,p411_l30,w,a]
   congr 1
-  exact samePair (sq_sqrt m.1.le) (by simp)
+  exact samePair (sq_sqrt m.1.le) (by simp;ring)
 
 abbrev OppositeRootsFromAdjacentArgumentIntervals := @p412_l33 -- 412:3-47
 abbrev LocalPolarInversesAroundEveryNonzeroPoint := @p423_l131 -- 423:131-424:5

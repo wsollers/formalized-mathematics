@@ -42,7 +42,7 @@ theorem example_2_5_2 (n : ℕ) :
   simp only [jet,iteratedDeriv_zero,log_one,zero_div,zero_mul,add_zero,logPrefix]
   refine sum_congr rfl fun i _ => ?_
   rw [(logTower _ one_pos).1,Nat.factorial_succ]
-  push_cast; field_simp
+  push_cast; field_simp; simp
 
 -- @110:53-62 LogRemainderWithDividedCoefficients
 theorem p110_l53_corrected (n : ℕ) :
@@ -61,41 +61,41 @@ theorem p110_l53_counterexample :
   field_simp [sub_ne_zero.mpr h]; ring
 
 -- @111:3-17 RealBinomialCoefficient
-def p111_l03 (q : ℝ) (n : ℕ) := (∏ i ∈ range n, q-i)/(n.factorial:ℝ)
+def p111_l03 (q : ℝ) (n : ℕ) := (∏ i ∈ range n, (q-i))/(n.factorial:ℝ)
 
 def binomialModel (q : ℝ) (x : ℝ) := (1+x)^q
 
 theorem binomialTower (q : ℝ) (n : ℕ) (p : -1 < x) :
-    iteratedDeriv n (binomialModel q) x = (∏ i ∈ range n, q-i)*(1+x)^(q-n) ∧
+    iteratedDeriv n (binomialModel q) x = (∏ i ∈ range n, (q-i))*(1+x)^(q-n) ∧
     DifferentiableAt ℝ (iteratedDeriv n (binomialModel q)) x := by
   have eq (k : ℕ) (y : ℝ) (h : -1 < y) :
-      iteratedDeriv k (binomialModel q) y = (∏ i ∈ range k, q-i)*(1+y)^(q-k) := by
+      iteratedDeriv k (binomialModel q) y = (∏ i ∈ range k, (q-i))*(1+y)^(q-k) := by
     induction k generalizing y with
     | zero => simp [binomialModel]
     | succ k ih =>
       have e : iteratedDeriv k (binomialModel q) =ᶠ[𝓝 y] fun z =>
-          (∏ i ∈ range k, q-i)*(1+z)^(q-k) :=
+          (∏ i ∈ range k, (q-i))*(1+z)^(q-k) :=
         eventuallyEq_of_mem (Ioi_mem_nhds h) fun _ hz => ih _ hz
       have d := (((hasDerivAt_id' y).const_add 1).rpow_const
-        (p := q-k) (.inl (by linarith : 1+y ≠ 0))).const_mul (∏ i ∈ range k, q-i)
+        (p := q-k) (.inl (by linarith : 1+y ≠ 0))).const_mul (∏ i ∈ range k, (q-i))
       rw [iteratedDeriv_succ,(d.congr_of_eventuallyEq e).deriv,prod_range_succ]
       push_cast; rw [← sub_sub]; ring
   refine ⟨eq n x p,?_⟩
   have d := (((hasDerivAt_id' x).const_add 1).rpow_const
-    (p := q-n) (.inl (by linarith : 1+x ≠ 0))).const_mul (∏ i ∈ range n, q-i)
+    (p := q-n) (.inl (by linarith : 1+x ≠ 0))).const_mul (∏ i ∈ range n, (q-i))
   exact (d.congr_of_eventuallyEq
     (eventuallyEq_of_mem (Ioi_mem_nhds p) fun _ hx => eq n _ hx)).differentiableAt
 
 -- @110:63-111:51 RealPowerExpansion
 theorem example_2_5_3 (q : ℝ) (n : ℕ) :
-    (∀ x > -1, iteratedDeriv n (binomialModel q) x = (∏ i ∈ range n, q-i)*(1+x)^(q-n)) ∧
+    (∀ x > -1, iteratedDeriv n (binomialModel q) x = (∏ i ∈ range n, (q-i))*(1+x)^(q-n)) ∧
     p108_l19 (binomialModel q) n 0 = p107_l35 (p111_l03 q) n 0 ∧
     Tendsto (fun x => ((1+x)^q - p107_l35 (p111_l03 q) n 0 x)/x^n) (𝓝[≠] 0) (𝓝 0) := by
   have point (j : ℕ) (x : ℝ) (p : -1 < x) : p082_l40 j (binomialModel q) x := by
     induction j generalizing x with
     | zero => trivial
     | succ j ih =>
-      exact ⟨(show ∀ᶠ y in 𝓝 x, -1 < y from Ioi_mem_nhds p).mono fun _ h => ih _ h,
+      exact ⟨(eventually_mem_set.mpr (Ioi_mem_nhds p)).mono fun _ h => ih _ h,
         (binomialTower q j p).2⟩
   have e : p108_l19 (binomialModel q) n 0 = p107_l35 (p111_l03 q) n 0 := by
     rw [(p108_l27 ..).1]
@@ -116,7 +116,7 @@ theorem p111_l52 (m n : ℕ) :
     p111_l03 m n = m.choose n ∧
     (m ≤ n → ∀ x : ℝ, p108_l19 (binomialModel m) n 0 x = (1+x)^m) := by
   have coeff (k : ℕ) : p111_l03 m k = m.choose k := by
-    have eq (j : ℕ) : (∏ i ∈ range j, (m:ℝ)-i) = m.descFactorial j := by
+    have eq (j : ℕ) : (∏ i ∈ range j, ((m:ℝ)-i)) = m.descFactorial j := by
       induction j with
       | zero => simp
       | succ j ih =>
@@ -132,7 +132,7 @@ theorem p111_l52 (m n : ℕ) :
   rw [(example_2_5_3 m n).2.1,p107_l35,show p111_l03 m = fun k => (m.choose k : ℝ)
     from funext coeff,add_comm (1:ℝ),add_pow]
   rw [← sum_subset (range_mono (Nat.succ_le_succ h)) (f := fun i => (m.choose i:ℝ)*(x-0)^i)
-    (by intro i _ hi; simp only [mem_range] at hi; simp [Nat.choose_eq_zero_of_lt (by omega : m < i)])]
+    (by intro i _ hi; simp only [Finset.mem_range] at hi; simp [Nat.choose_eq_zero_of_lt (by omega : m < i)])]
   simp [mul_comm]
 
 abbrev LogTaylorAtOne := @example_2_5_2

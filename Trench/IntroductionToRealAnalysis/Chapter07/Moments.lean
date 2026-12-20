@@ -86,7 +86,7 @@ theorem exercise_7_1_30_a {a b c d : ℝ} {F G : ℝ → ℝ}
     intro ε e
     obtain ⟨P,u⟩ := liftGap r e (volume.real (segmentBox c d)) measureReal_nonneg
     exact ⟨P,∅,by rw [ignoredSum _ isCompact_Icc,ignoredSum _ isCompact_Icc,← sub_mul]; exact u⟩
-  refine lift (Function.flip (fun x _ => g x)) ⟨D,l,fun x hx => m _ hx.2⟩ ?_
+  refine lift (flip (fun x _ => g x)) ⟨D,l,fun x hx => m _ hx.2⟩ ?_
   intro ε e
   obtain ⟨Q,u⟩ := liftGap q e (volume.real (segmentBox a b)) measureReal_nonneg
   exact ⟨∅,Q,by rw [swapSum,swapSum,ignoredSum _ isCompact_Icc,ignoredSum _ isCompact_Icc,
@@ -117,8 +117,9 @@ lemma pairedSample (q : IsCompact t) (P : Grid (ι ⊕ κ)) {u v}
   rw [Finset.sum_mul]
   simp_rw [Finset.mul_sum]
   rw [← Fintype.sum_prod_type']
-  apply Fintype.sum_equiv (splitCode P)
-  intro d
+  rw [← Equiv.sum_comp (splitCode P)]
+  refine Finset.sum_congr (by ext; simp) ?_
+  intro d _
   have m : MeasurePreserving (axes ι κ) := volume_measurePreserving_sumPiEquivProdPi _
   have e (S : Set (X ι × X κ)) : volume.real (axes ι κ ⁻¹' S) = volume.real S :=
     congrArg ENNReal.toReal (m.measure_preimage_equiv S)
@@ -180,7 +181,7 @@ lemma linearMoment (h : a ≤ b) (c : X ι) :
   rw [integral_finsetSum,Finset.mul_sum]
   · apply Finset.sum_congr rfl
     intro i _
-    rw [integral_const_mul,coordinate h i id ((a i+b i)/2) (by
+    erw [integral_const_mul,coordinate h i id ((a i+b i)/2) (by
       rw [integral_Icc_eq_integral_Ioc,← intervalIntegral.integral_of_le (h i)]
       change (∫ x in a i..b i, x) = _
       rw [integral_id]; ring)]
@@ -192,7 +193,7 @@ theorem exercise_7_2_19_a (h : a ≤ b) :
     let F := fun x : X ι => ∑ i, x i
     Riemann (Icc a b) F ∧ RInt (Icc a b) F = BoxVolume a b/2 * ∑ i, (a i+b i) := by
   intro F
-  have r := theorem_10_1_15 (f := F) isCompact_Icc (by unfold F; fun_prop)
+  have r := theorem_10_1_15 (s := Icc a b) (f := F) isCompact_Icc (by unfold F; fun_prop)
   exact ⟨r,(bridge r).trans (by simpa [F] using linearMoment h (fun _ => 1))⟩
 
 theorem exercise_7_2_19_b (h : a ≤ b) :
@@ -200,7 +201,7 @@ theorem exercise_7_2_19_b (h : a ≤ b) :
     Riemann (Icc a b) F ∧ RInt (Icc a b) F =
       BoxVolume a b/3 * ∑ i, ((a i)^2+a i*b i+(b i)^2) := by
   intro F
-  have r := theorem_10_1_15 (f := F) isCompact_Icc (by unfold F; fun_prop)
+  have r := theorem_10_1_15 (s := Icc a b) (f := F) isCompact_Icc (by unfold F; fun_prop)
   refine ⟨r,(bridge r).trans ?_⟩
   unfold F
   rw [integral_finsetSum,Finset.mul_sum]
@@ -218,7 +219,7 @@ theorem exercise_7_2_19_c (h : a ≤ b) :
     Riemann (Icc a b) F ∧ RInt (Icc a b) F =
       (1/2 : ℝ)^Fintype.card ι * ∏ i, ((b i)^2-(a i)^2) := by
   intro F
-  have r := theorem_10_1_15 (f := F) isCompact_Icc (by unfold F; fun_prop)
+  have r := theorem_10_1_15 (s := Icc a b) (f := F) isCompact_Icc (by unfold F; fun_prop)
   refine ⟨r,(bridge r).trans ?_⟩
   have v (i : ι) : (∫ x in Icc (a i) (b i), x) = 1/2*((b i)^2-(a i)^2) := by
     rw [integral_Icc_eq_integral_Ioc,← intervalIntegral.integral_of_le (h i),integral_id]

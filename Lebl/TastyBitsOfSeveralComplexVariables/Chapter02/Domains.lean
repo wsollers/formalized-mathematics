@@ -94,9 +94,9 @@ lemma barrier (h : patch U W V) {g : Space n → ℂ}
   obtain ⟨F,dF,e⟩ := ext _ (hu.inv hn)
   have eq : EqOn (fun z => g z * F z) (fun _ => 1) W := by
     apply p025_l23 w (of_joint w.1 (hd.mul dF))
-      (of_joint w.1 differentiableOn_const) (sub hq).2
+      (of_joint w.1 (differentiableOn_const _)) (sub hq).2
     filter_upwards [o.mem_nhds hq] with z hz
-    rw [e hz, Pi.inv_apply, mul_inv_cancel₀ (hn z (sub hz).1)]
+    rw [Pi.mul_apply,e hz, Pi.inv_apply, mul_inv_cancel₀ (hn z (sub hz).1)]
   intro p hp he
   have := eq hp
   simp [he] at this
@@ -154,6 +154,7 @@ theorem exercise_2_1_2 {ι : Type*} (A : ι → Set (Space n))
 abbrev InteriorIntersectionDomains := @exercise_2_1_2
 
 -- Coordinate blocks are specified by a complex linear change of coordinates.
+set_option maxHeartbeats 800000 in
 theorem exercise_2_1_4 {ι : Type*} [Fintype ι] {m : ι → ℕ}
     (e : Space n ≃L[ℂ] (∀ i, Space (m i))) (A : ∀ i, Set (Space (m i)))
     (hA : ∀ i, definition_2_1_1 (A i)) :
@@ -162,7 +163,10 @@ theorem exercise_2_1_4 {ι : Type*} [Fintype ι] {m : ι → ℕ}
   let D := e ⁻¹' Set.pi univ A
   have o : IsOpen D := (isOpen_set_pi (finite_univ) fun i _ => (hA i).1.1).preimage e.continuous
   have c : IsConnected D := by
-    rw [show D = e.symm '' Set.pi univ A by ext z; simp [D]]
+    rw [show D = e.symm '' Set.pi univ A by
+      ext z; constructor
+      · exact fun hz => ⟨e z,hz,e.symm_apply_apply _⟩
+      · rintro ⟨x,hx,rfl⟩; change e (e.symm x) ∈ Set.pi univ A; rwa [e.apply_symm_apply]]
     exact (isConnected_univ_pi.mpr fun i => (hA i).1.2).image _ e.symm.continuous.continuousOn
   refine ⟨⟨o,c⟩,?_⟩
   intro W V h
@@ -184,8 +188,8 @@ theorem exercise_2_1_4 {ι : Type*} [Fintype ι] {m : ι → ℕ}
       apply differentiable_pi.mpr
       intro j
       by_cases hj : j = i
-      · subst j; simp; fun_prop
-      · simp [Pi.single_apply,hj]; fun_prop
+      · subst j; simp <;> fun_prop
+      · simp [Pi.single_apply,hj] <;> fun_prop
     let B (x : Space n) (z : Space (m i)) := x + L (z - P x)
     have cont : Continuous (fun t : Space n × Space (m i) => B t.1 t.2) := by
       have := dl.continuous
@@ -201,7 +205,7 @@ theorem exercise_2_1_4 {ι : Type*} [Fintype ι] {m : ι → ℕ}
     obtain ⟨x,⟨xs,xr⟩,xc⟩ := mem_closure_iff_nhds.mp hp _
       (inter_mem hs (dp.continuous.continuousAt.preimage_mem_nhds (ball_mem_nhds _ hr)))
     have db : Differentiable ℂ (B x) :=
-      differentiable_const.add (dl.comp (differentiable_id.sub_const _))
+      (differentiable_const _).add (dl.comp (differentiable_id.sub_const _))
     let Y := R ∩ B x ⁻¹' C
     apply (hA i).2 R Y _ (mem_ball_self hr)
     have eq (z) : P (B x z) = z := by simp [P,B,L]
@@ -214,8 +218,8 @@ theorem exercise_2_1_4 {ι : Type*} [Fintype ι] {m : ι → ℕ}
     obtain ⟨F,dF,ef⟩ := h.2.2.2.2 _ d
     have ec := p025_l23 dc (of_joint oc (dF.mono (s.trans inter_subset_right)))
       (of_joint oc (d.mono (s.trans inter_subset_left))) qo
-      (show F =ᶠ[𝓝 q] f ∘ P from (h.1.mem_nhds hq).mono fun _ hy => ef hy)
-    exact ⟨F ∘ B x,dF.comp db.differentiableOn (fun z hz => st ⟨xs,rt hz⟩),
+      (show F =ᶠ[𝓝 q] f ∘ P from (h.1.eventually_mem hq).mono fun _ hy => ef hy)
+    exact ⟨F ∘ B x,dF.comp db.differentiableOn (fun z hz => st (show (x,z) ∈ S ×ˢ T from ⟨xs,rt hz⟩)),
       fun z hz => (ec hz.2).trans (congrArg f (eq z))⟩
   obtain ⟨r,hr,rs⟩ := Metric.mem_nhds_iff.mp ((o.inter h.2.2.2.1.1).mem_nhds ⟨pd,pw⟩)
   obtain ⟨y,hy,yc⟩ := mem_closure_iff.mp hp _ isOpen_ball (mem_ball_self hr)
@@ -227,7 +231,7 @@ abbrev BlockProductDomains := @exercise_2_1_4
 theorem exercise_2_1_5_counterexample (n : ℕ) :
     definition_2_1_1 (UnitBall n) ∧ DifferentiableOn ℂ (fun _ : Space n => (0 : ℂ)) (UnitBall n) ∧
     ¬ definition_2_1_1 (regularSet (UnitBall n) (fun _ => 0)) := by
-  refine ⟨example_2_1_2 n,differentiableOn_const,?_⟩
+  refine ⟨example_2_1_2 n,differentiableOn_const _,?_⟩
   rintro ⟨⟨_,⟨x,_,hx⟩,_⟩,_⟩
   exact hx rfl
 abbrev EmptyZeroComplement := exercise_2_1_5_counterexample
@@ -276,9 +280,9 @@ theorem p051_l06 {r : ℝ} (hr : 0 ≤ r) (t : r < 1) :
   have H : EqOn (fun z => z 0 * F z) (fun _ => 1) (UnitPolydisc 1) := by
     apply p025_l23 ⟨isOpen_ball,isConnected_ball one_pos⟩
       (of_joint isOpen_ball ((show DifferentiableOn ℂ (fun z : Space 1 => z 0)
-        (UnitPolydisc 1) by fun_prop).mul hf)) (of_joint isOpen_ball differentiableOn_const) (s h)
+        (UnitPolydisc 1) by fun_prop).mul hf)) (of_joint isOpen_ball (differentiableOn_const _)) (s h)
     filter_upwards [o.mem_nhds h] with z hz
-    rw [e hz,mul_inv_cancel₀ (ne z hz)]
+    rw [Pi.mul_apply,e hz,mul_inv_cancel₀ (ne z hz)]
   simpa using H (mem_ball_self one_pos)
 abbrev ReciprocalShellObstruction := @p051_l06
 

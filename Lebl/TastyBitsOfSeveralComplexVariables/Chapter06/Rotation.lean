@@ -18,17 +18,18 @@ theorem exercise_6_1_5_c :
   have lim : Tendsto (fun r => exp (t r)) (𝓝 (0:ℝ)) (𝓝 1) := by
     have c : Continuous (fun r => exp (t r)) := by unfold t; fun_prop
     simpa [t] using c.tendsto 0
-  obtain ⟨r,rp,lt,hu,he⟩ := ((self_mem_nhdsWithin :
-    ∀ᶠ r : ℝ in 𝓝[>] 0, 0 < r).and (((gt_mem_nhds Real.pi_pos :
-    ∀ᶠ r : ℝ in 𝓝 0, r < π).and (lim.eventually ((eventually_mem_set.mpr u).and h)))
-    .filter_mono nhdsWithin_le_nhds)).exists
+  obtain ⟨r,rp,lt,hu,he⟩ := (Eventually.and (self_mem_nhdsWithin :
+    ∀ᶠ r : ℝ in 𝓝[>] 0, 0 < r) (Eventually.filter_mono nhdsWithin_le_nhds (Eventually.and (gt_mem_nhds Real.pi_pos :
+    ∀ᶠ r : ℝ in 𝓝 0, r < π) (lim.eventually ((eventually_mem_set.mpr u).and h))))).exists
   let a : ℂ := ((π-r/2 : ℝ) : ℂ) * I
   let S := ball a π
   let V := exp '' S
   let g := fun z => log (z * exp (-a)) + a
   have z : (0 : ℂ) ∈ S := by
-    simp [S,a,mem_ball,norm_mul,abs_of_pos (show 0 < π-r/2 by linarith)]
-    <;> linarith
+    rw [mem_ball,dist_zero_left]
+    unfold a
+    rw [norm_mul,norm_I,mul_one,norm_real,Real.norm_eq_abs,abs_of_pos (show 0 < π-r/2 by linarith)]
+    linarith
   have mid {x : ℂ} (hx : x ∈ S) : -π < (x-a).im ∧ (x-a).im < π :=
     abs_lt.mp ((abs_im_le_norm _).trans_lt (by simpa [S,mem_ball,dist_eq_norm_sub] using hx))
   have atExp {x} (hx : x ∈ S) : g (exp x) = x := by
@@ -40,7 +41,7 @@ theorem exercise_6_1_5_c :
     have e : exp x * exp (-a) ∈ slitPlane := by
       rw [← exp_add,← sub_eq_add_neg]
       exact expOpenPartialHomeomorph.map_source (mid hx)
-    exact ((differentiableAt_log e).comp _ (differentiableAt_id.mul_const _)
+    exact ((differentiableAt_log e).comp (exp x) (f := fun z => z * exp (-a)) (differentiableAt_id.mul_const _)
       |>.add_const a).differentiableWithinAt
   · have l := (differentiableAt_log one_mem_slitPlane).continuousAt
     have l' : ∀ᶠ x in 𝓝 (1:ℂ), log x ∈ S :=
@@ -61,7 +62,6 @@ theorem exercise_6_1_5_c :
     rw [eb,he,h1] at ne
     have y := congrArg Complex.im ne
     simp [b,t] at y
-    linarith [Real.pi_pos]
 abbrev LogarithmBranchesDisagree := exercise_6_1_5_c
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter06

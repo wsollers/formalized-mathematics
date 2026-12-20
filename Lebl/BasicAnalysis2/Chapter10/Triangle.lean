@@ -45,8 +45,8 @@ private lemma wedgeArea : Content wedge.region = 1/2 := by
       (fun x => hasDerivAt_const x 0) a b
   have u : area (fun t => 1-t) 0 1 = 1/2 := by
     rw [everywhere (F := fun t => t-t^2/2) (by fun_prop) (fun t => by
-      convert (hasDerivAt_id' t).sub (((hasDerivAt_id' t).pow 2).div_const 2) using 1
-      ring)]
+      convert! (hasDerivAt_id' t).sub (((hasDerivAt_id' t).pow 2).div_const 2) using 1
+      norm_num <;> ring)]
     norm_num
   change area (fun _ => 0) 0 1 + area (fun _ => 0) 1 0 +
     (area (fun t => 1-t) 0 1 + area (fun _ => 0) 1 0) =

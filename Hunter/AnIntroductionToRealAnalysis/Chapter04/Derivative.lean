@@ -111,13 +111,13 @@ abbrev DerivativeOfPositiveSquare := example_4_3
 
 theorem example_4_4 :
     (∀ x : ℝ, x ≠ 0 → HasDerivAt (fun y => 1 / y) (-1 / x ^ 2) x) ∧
-    ¬ DifferentiableAt ℝ (fun x => 1 / x) 0 ∧
+    ¬ DifferentiableAt ℝ (fun x : ℝ => 1 / x) 0 ∧
     Tendsto (quotient (fun x => 1 / x) 0) (𝓝[≠] 0) atTop := by
   refine ⟨fun x hx => by simpa [neg_div, one_div] using hasDerivAt_inv hx,
     fun h => example_3_10.2.1 h.continuousAt, ?_⟩
   have h := example_2_14.1
   rw [punctured_line] at h
-  exact h.congr' (Eventually.of_forall fun x => by simp [quotient, div_div, sq])
+  exact h.congr' (Eventually.of_forall fun x => by simp [quotient, div_eq_mul_inv, sq])
 
 abbrev ZeroExtendedReciprocal := example_4_4
 

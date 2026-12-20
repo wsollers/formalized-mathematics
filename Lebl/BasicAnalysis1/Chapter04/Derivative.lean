@@ -54,7 +54,7 @@ abbrev EndpointDerivativesAreOneSided := @p155_l39
 theorem example_4_1_2 (c : ℝ) : (∀ x ≠ c, (x^2-c^2)/(x-c) = x+c) ∧
     HasDerivAt (fun x : ℝ => x^2) (2*c) c := by
   refine ⟨fun x hx => (div_eq_iff (sub_ne_zero.mpr hx)).mpr (by ring), ?_⟩
-  simpa using (hasDerivAt_id' c).pow 2
+  simpa using! (hasDerivAt_id' c).pow 2
 abbrev SquareAndItsSecants := example_4_1_2
 
 theorem example_4_1_3 (a b c : ℝ) : (∀ x ≠ c, ((a*x+b)-(a*c+b))/(x-c) = a) ∧

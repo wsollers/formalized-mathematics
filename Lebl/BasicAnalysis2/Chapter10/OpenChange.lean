@@ -51,6 +51,7 @@ theorem exercise_10_7_6_counterexample :
   · intro x hx y hy h
     ext i; fin_cases i
     have e : Real.sqrt (x 0) = Real.sqrt (y 0) := congrFun h 0
+    change x 0 = y 0
     rw [← Real.sq_sqrt hx.1.le,e,Real.sq_sqrt hy.1.le]
   · intro x hx; rw [rootJac hx]
     exact one_div_ne_zero (mul_ne_zero two_ne_zero (Real.sqrt_pos.mpr hx.1).ne')
@@ -64,7 +65,8 @@ theorem exercise_10_7_6_counterexample :
   have u : Jac rootMap ![y^2] = M+1 := by
     rw [rootJac w]; change 1/(2*Real.sqrt (y^2)) = _
     rw [Real.sqrt_sq d.le]
-    unfold y; field_simp; ring
+    unfold y; field_simp
+  dsimp only at q
   rw [u,one_mul,abs_abs,abs_of_nonneg (by linarith : 0 ≤ M+1)] at q
   linarith
 abbrev RootMapUnboundedWeight := exercise_10_7_6_counterexample -- 138:21-37 Square root is an injective smooth self-map of the open unit interval with positive but unbounded Jacobian.
@@ -73,7 +75,7 @@ theorem p138_l36 {ι : Type} [Fintype ι] {u : Set (X ι)} (o : IsOpen u) :
     ∃ A : ℕ → Set (X ι), Monotone A ∧ (∀ n, IsCompact (A n) ∧ Jordan (A n)) ∧
       u = ⋃ n, A n := by
   let K := fun n : ℕ => {x ∈ u | ‖x‖ ≤ (n:ℝ)+1 ∧ ∀ y ∉ u, 1/((n:ℝ)+1) ≤ dist x y}
-  choose T c j v s using fun n => exercise_10_5_6 (p115_l40 u
+  choose T c j v s using fun n : ℕ => exercise_10_5_6 (p115_l40 u
     (show 0 < (n:ℝ)+1 by positivity)) o (show K n ⊆ u from fun _ h => h.1)
   let A := fun n => ⋃ i ∈ Finset.range (n+1), T i
   refine ⟨A,fun m n h => ?_,
@@ -83,7 +85,7 @@ theorem p138_l36 {ι : Type} [Fintype ι] {u : Set (X ι)} (o : IsOpen u) :
     exact mem_iUnion₂.mpr ⟨i,Finset.range_mono (Nat.succ_le_succ h) hi,k⟩
   apply Subset.antisymm
   · intro x hx
-    obtain ⟨r,d,b⟩ := mem_nhds_iff.mp (o.mem_nhds hx)
+    obtain ⟨r,d,b⟩ := Metric.mem_nhds_iff.mp (o.mem_nhds hx)
     obtain ⟨n,w⟩ := exists_nat_gt (max ‖x‖ (1/r))
     have z : x ∈ K n := by
       refine ⟨hx,by linarith [le_max_left ‖x‖ (1/r)],fun y hy => ?_⟩

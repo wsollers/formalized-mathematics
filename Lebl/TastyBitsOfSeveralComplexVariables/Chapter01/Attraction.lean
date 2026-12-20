@@ -39,6 +39,7 @@ private lemma full_orbit {k : ℕ} (hk : 0 < k) (he : F a = a) (hc : ContinuousA
       simpa only [iterate_fixed he] using (hc.iterate he i.val).tendsto
     exact (hi.comp h).eventually hW
   obtain ⟨N,hN⟩ := eventually_atTop.1 ev
+  change ∀ᶠ j in atTop, F^[j] x ∈ W
   filter_upwards [eventually_ge_atTop (k*N)] with j hj
   have h' := hN (j/k) ((Nat.le_div_iff_mul_le hk).mpr (by rwa [mul_comm])) ⟨j%k,Nat.mod_lt j hk⟩
   change F^[j] x ∈ W

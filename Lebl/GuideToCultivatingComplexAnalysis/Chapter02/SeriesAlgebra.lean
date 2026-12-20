@@ -34,7 +34,7 @@ theorem p045_l14 (h : 1 < R) : ∃ c, Radius c = R := by
     intro r _; simp
   lift R to ℝ≥0 using ht
   have hr : 0 < (R:ℝ) := by exact_mod_cast (zero_lt_one.trans h)
-  refine ⟨fun n => ((R:ℂ)⁻¹)^n,ofScalars_radius_eq_of_tendsto ℂ _ (by positivity) ?_⟩
+  refine ⟨fun n => ((R:ℂ)⁻¹)^n,ofScalars_radius_eq_of_tendsto ℂ _ (by exact_mod_cast hr.ne') ?_⟩
   apply tendsto_const_nhds.congr'
   filter_upwards with n
   simp [norm_pow,norm_inv,pow_succ]
@@ -46,6 +46,7 @@ lemma minusRadius (a b : ℕ → ℂ) : min (Radius a) (Radius b) ≤ Radius (a-
   intro z hz
   obtain ⟨ha,hb⟩ := lt_min_iff.mp (show ‖z-0‖ₑ < min (Radius a) (Radius b) from hz)
   refine ⟨value a 0 z - value b 0 z,?_⟩
+  unfold OrderedSum p041_l11
   simpa [value,Term,p041_l06,sub_mul] using
     ((absoluteInside ha).of_norm.hasSum.sub (absoluteInside hb).of_norm.hasSum).tendsto_sum_nat
 
@@ -109,7 +110,8 @@ lemma shiftSeries (h : Expands f a p R) (r : 0 < R) {k : ℕ} (v : ∀ i < k, a 
       simpa [ofScalars_apply_eq,smul_eq_mul,mul_comm] using (formal h r).hasSum_sub hw
     obtain ⟨x,hx,s⟩ := t.exists_hasSum_smul_of_apply_eq_zero v
     have y : HasSum (Term b p w) x := by
-      simpa [Term,p041_l06,b,smul_eq_mul,mul_comm] using s
+      unfold Term p041_l06
+      simpa [b,smul_eq_mul,mul_comm] using s
     exact ⟨y.summable.hasSum,by rw [value,y.tsum_eq]; exact hx.symm⟩
   have T : Expands (value b p) b p R := fun w hw => (H w hw).1.tendsto_sum_nat
   have hp : p ∈ Disk p R := by simp [Disk,p042_l67,r]
@@ -167,6 +169,7 @@ lemma scalarAnalytic {U : Set ℂ} (o : IsOpen U) :
   intro z hz
   rw [disk_eq] at hz
   have E := e.hasSum_sub (eball_subset_eball (min_le_left _ _) hz)
+  unfold OrderedSum p041_l11
   simpa only [apply_eq_pow_smul_coeff,smul_eq_mul,Term,p041_l06,mul_comm]
     using E.tendsto_sum_nat
 
@@ -178,17 +181,21 @@ abbrev AnalyticPolynomials := exercise_2_4_1
 theorem exercise_2_4_2 : Analytic (fun z : ℂ => 1/z) {0}ᶜ := by
   intro p hp
   have n : p ≠ 0 := hp
-  refine ⟨‖p‖ₑ,fun k => p⁻¹ * (-p⁻¹)^k,by positivity,?_,?_⟩
+  refine ⟨‖p‖ₑ,fun k => p⁻¹ * (-p⁻¹)^k,enorm_pos.mpr n,?_,?_⟩
   · rintro z hz (rfl : z = 0); simp [Disk,p042_l67] at hz
   intro z hz
-  have d : ‖z-p‖ < ‖p‖ := by simpa [disk_eq,mem_eball,edist_eq_enorm_sub] using hz
+  have d : ‖z-p‖ < ‖p‖ := by
+    have v : ‖z-p‖ₑ < ‖p‖ₑ := hz
+    exact ENNReal.coe_lt_coe.mp v
   have nz : z ≠ 0 := by intro e; simp [e] at d
   have b : ‖-p⁻¹*(z-p)‖ < 1 := by
     rw [norm_mul,norm_neg,norm_inv,inv_mul_lt_iff₀ (norm_pos_iff.mpr n),mul_one]; exact d
   have e : 1/z = p⁻¹ * (1 - -p⁻¹*(z-p))⁻¹ := by
     rw [show 1 - -p⁻¹*(z-p) = z/p by field_simp; ring]; field_simp
+  dsimp only
   rw [e]
-  simpa [mul_pow,Term,p041_l06,mul_assoc] using
+  unfold OrderedSum p041_l11
+  simpa only [mul_pow,Term,p041_l06,mul_assoc] using
     ((hasSum_geometric_of_norm_lt_one b).mul_left p⁻¹).tendsto_sum_nat
 abbrev GeometricReciprocal := exercise_2_4_2
 
@@ -197,22 +204,24 @@ theorem exercise_2_4_3 (h : Expands f a 0 1) (e : ∀ z : ℂ, ‖z‖ < 1 → f
   let b := fun n => a (2*n)
   have F := formal h zero_lt_one
   have k (z : ℂ) (hz : ‖z‖ < 1) : HasSum (Term b 0 (z^2)) (f z) := by
-    have u := F.hasSum_sub (y := z) (by simpa using hz)
-    have v := F.hasSum_sub (y := -z) (by simpa using hz)
+    have he : ‖z‖ₑ < 1 := ENNReal.coe_lt_coe.mpr (show ‖z‖₊ < 1 from hz)
+    have u := F.hasSum_sub (y := z) (by simpa using he)
+    have v := F.hasSum_sub (y := -z) (by simpa using he)
     rw [← e z hz] at v
     have p := ((u.add v).div_const 2)
     rw [show (f z + f z)/2 = f z by ring] at p
     have S : Summable (Term b 0 (z^2)) := by
-      simpa [Term,p041_l06,b,pow_mul,ofScalars_apply_eq,smul_eq_mul] using
+      unfold Term p041_l06
+      simpa [b,← pow_mul,ofScalars_apply_eq,smul_eq_mul,Function.comp_def,mul_comm] using
         u.summable.comp_injective (show Function.Injective (fun n : ℕ => 2*n) by
-          intro m n hm; omega)
+          intro m n hm; dsimp only at hm; omega)
     have q : HasSum (fun n => (ofScalars ℂ a n (fun _ => z-0) +
         ofScalars ℂ a n (fun _ => -z-0))/2) (value b 0 (z^2)+0) := by
       apply HasSum.even_add_odd
-      · convert S.hasSum using 1
+      · convert! S.hasSum using 1
         funext n
         simp [Term,p041_l06,b,ofScalars_apply_eq,smul_eq_mul,pow_mul]; ring
-      · convert (hasSum_zero (α := ℂ) (β := ℕ)) using 1
+      · convert! (hasSum_zero (α := ℂ) (β := ℕ)) using 1
         funext n
         simp [ofScalars_apply_eq,smul_eq_mul,pow_succ,pow_mul]
     rw [add_zero] at q
@@ -220,7 +229,10 @@ theorem exercise_2_4_3 (h : Expands f a 0 1) (e : ∀ z : ℂ, ‖z‖ < 1 → f
   refine ⟨value b 0,b,?_,fun z hz => (k z hz).tsum_eq.symm⟩
   intro w hw
   have t : ‖sqrt w‖ < 1 := by
-    have a : ‖sqrt w‖^2 < 1 := by rw [← norm_pow,rootSquare]; simpa [Disk,p042_l67] using hw
+    have a : ‖sqrt w‖^2 < 1 := by
+      rw [← norm_pow,rootSquare]
+      have he : ‖w‖ₑ < 1 := by simpa [Disk,p042_l67] using hw
+      exact ENNReal.coe_lt_coe.mp he
     nlinarith
   have q := k (sqrt w) t
   rw [rootSquare] at q

@@ -27,8 +27,7 @@ lemma positiveCell (p : ∀ i, a i < b i) (P : Grid ι) {x} (hx : x ∈ Icc a b)
           fun _ k _ => k
       exact Eventually.of_forall fun _ q => False.elim (e q)
     haveI : NeZero (volume.restrict (OpenBox a b \ T)) :=
-      ⟨fun h => z.ne' (by simpa [Measure.restrict_apply_univ] using
-        congrArg (fun μ : Measure (X ι) => μ univ) h)⟩
+      ⟨fun h => z.ne' (by simpa [Measure.restrict_apply_univ] using congrArg (fun μ : Measure (X ι) => μ univ) h)⟩
     obtain ⟨u,hu,nu⟩ := ((ae_restrict_mem o.measurableSet).and
       (ae_restrict_of_ae n)).exists
     have w : u ∈ Icc a b :=
@@ -38,7 +37,7 @@ lemma positiveCell (p : ∀ i, a i < b i) (P : Grid ι) {x} (hx : x ∈ Icc a b)
   have k : x ∈ closure (OpenBox a b) := by
     rw [OpenBox,p091_l16,closure_pi_set]
     intro i _
-    rw [closure_Ioo (p i).ne]
+    dsimp only; rw [closure_Ioo (p i).ne]
     exact ⟨hx.1 i,hx.2 i⟩
   obtain ⟨d,hd⟩ := mem_iUnion.mp (closure_minimal h ct k)
   exact ⟨d,hd,d.property⟩
@@ -81,8 +80,7 @@ theorem theorem_7_1_3 (p : ∀ i, a i < b i) (h : ¬ Limited (Icc a b) f) :
   obtain ⟨δ,d,k⟩ := t 1 one_pos
   obtain ⟨P,r⟩ := fineGrid (s := Icc a b) isCompact_Icc d
   obtain ⟨_,⟨u,hu,rfl⟩,_,⟨v,hv,rfl⟩,l⟩ := p451_l21 p h P 2 (by norm_num)
-  exact l.not_gt (abs_lt.mpr (by constructor <;>
-    linarith [abs_lt.mp (k P r u hu),abs_lt.mp (k P r v hv)]))
+  exact l.not_gt (abs_lt.mpr (by constructor <;> linarith [abs_lt.mp (k P r u hu),abs_lt.mp (k P r v hv)]))
 
 abbrev p453_l13 := @proposition_10_1_2
 abbrev p453_l20 := @proposition_10_1_6
@@ -92,7 +90,7 @@ theorem theorem_7_1_7 (c : IsCompact s) (h : Limited s f) : lower s f ≤ upper 
 
 theorem theorem_7_1_8 (p : ∀ i, a i < b i) (t : Tagged (Icc a b) f I) :
     lower (Icc a b) f = I ∧ upper (Icc a b) f = I := by
-  have h : Limited (Icc a b) f := byContradiction fun k => theorem_7_1_3 p k ⟨I,t⟩
+  have h : Limited (Icc a b) f := Classical.byContradiction fun k => theorem_7_1_3 p k ⟨I,t⟩
   have est (ε : ℝ) (e : 0 < ε) :
       I - ε ≤ lower (Icc a b) f ∧ upper (Icc a b) f ≤ I + ε := by
     obtain ⟨δ,d,k⟩ := t ε e
@@ -160,7 +158,7 @@ theorem theorem_7_1_11 (p : ∀ i, a i < b i) :
   constructor
   · intro t
     obtain ⟨l,u⟩ := theorem_7_1_8 p t
-    exact ⟨⟨isCompact_Icc,byContradiction fun k => theorem_7_1_3 p k ⟨I,t⟩,l.trans u.symm⟩,l⟩
+    exact ⟨⟨isCompact_Icc,Classical.byContradiction fun k => theorem_7_1_3 p k ⟨I,t⟩,l.trans u.symm⟩,l⟩
   rintro ⟨r,l⟩
   exact theorem_7_1_10 p r.2.1 l (r.2.2.symm.trans l)
 

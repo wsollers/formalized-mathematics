@@ -76,7 +76,7 @@ theorem exercise_4_3_10_a (odd : Odd n) (hc : c ∈ Ioo a b)
     (z : ∀ k : ℕ, 0 < k → k < n → iteratedDerivWithin k f (Ioo a b) c = 0)
     (nz : iteratedDerivWithin n f (Ioo a b) c ≠ 0) :
     ¬ IsLocalMinOn f (Ioo a b) c ∧ ¬ IsLocalMaxOn f (Ioo a b) c := by
-  obtain ⟨δ,k,s⟩ := leadingSign (Nat.pos_of_ne_zero odd.ne_zero) hc d z rfl nz
+  obtain ⟨δ,k,s⟩ := leadingSign (show 0 < n by obtain ⟨k,rfl⟩ := odd; omega) hc d z rfl nz
   have both (ε : ℝ) (hε : 0 < ε) :
       ∃ l r, l ∈ Ioo a b ∧ r ∈ Ioo a b ∧ |l-c| < ε ∧ |r-c| < ε ∧
         (f l < f c ∧ f c < f r ∨ f r < f c ∧ f c < f l) := by
@@ -150,7 +150,8 @@ theorem p174_l15 (hc : c ∈ Ioo a b) (h : ContDiffOn ℝ 2 f (Ioo a b))
   have w := (div_eq_iff (pow_ne_zero 2 (sub_ne_zero.mpr ne))).mp e
   have flat : taylorWithinEval f 1 (Ioo a b) c x = f c := by
     rw [taylorStep f 0]; simp [z]
-  norm_num [Remainder,p172_l19,flat,Nat.factorial] at w
+  simp only [Remainder,p172_l19,flat] at w
+  norm_num [Nat.factorial] at w
   linarith
 abbrev PositiveCurvatureTaylorWitness := @p174_l15
 

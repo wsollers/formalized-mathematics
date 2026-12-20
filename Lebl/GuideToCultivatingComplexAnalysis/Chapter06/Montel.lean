@@ -233,8 +233,7 @@ theorem exercise_6_2_4 (h : NormalFamily S U) : NormalFamily (deriv '' S) U := b
     exact (analytic h.1 (h.2.1 g hg) z hz).deriv.differentiableAt
   choose G b k using a
   obtain ⟨σ,s,g,l⟩ := h.2.2 G b
-  exact ⟨σ,s,deriv g,by simpa [Function.comp_def,k] using
-    derivativeLimit h.1 (fun n => h.2.1 _ (b (σ n))) l⟩
+  exact ⟨σ,s,deriv g,by simpa [Function.comp_def,k] using derivativeLimit (F := G ∘ σ) h.1 (fun n => h.2.1 _ (b (σ n))) l⟩
 abbrev DerivativeFamily := @exercise_6_2_4
 
 theorem exercise_6_2_5_a : ∃ S : Set (ℂ → ℂ), (∀ f ∈ S, Holomorphic f univ) ∧
@@ -251,7 +250,9 @@ theorem exercise_6_2_5_a : ∃ S : Set (ℂ → ℂ), (∀ f ∈ S, Holomorphic 
   intro h
   obtain ⟨M,m,k⟩ := p154_l22 (exercise_6_2_1 h) (mem_univ 0)
   have q := k _ (mem_range_self ((M+1 : ℝ):ℂ))
-  simpa [norm_real,Real.norm_of_nonneg (by positivity : 0 ≤ M+1)] using q
+  change ‖((M+1:ℝ):ℂ)‖ ≤ M at q
+  rw [norm_real,Real.norm_of_nonneg (by positivity : 0 ≤ M+1)] at q
+  linarith
 abbrev UnboundedAdditiveConstants := exercise_6_2_5_a
 
 theorem exercise_6_2_5_b (d : ∀ f ∈ S, Holomorphic f U) (h : NormalFamily (deriv '' S) U)

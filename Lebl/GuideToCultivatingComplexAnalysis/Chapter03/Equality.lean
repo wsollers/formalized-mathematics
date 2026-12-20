@@ -3,7 +3,7 @@ import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.Parameters
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter03
 open Complex Set Filter Metric MeasureTheory Chapter02
-open Real (π)
+open scoped Real
 open scoped ComplexConjugate Topology
 variable {U : Set ℂ} {f : ℂ → ℂ} {r : ℝ}
 
@@ -20,13 +20,13 @@ theorem p080_l07 {G : ℝ → ℂ} {a : ℂ} (c : Continuous G)
   have z : (∫ t in 0..2*π, g t) = 0 := by
     have k : Continuous (fun t => conj a * G t) := by fun_prop
     unfold g
-    rw [intervalIntegral.integral_sub intervalIntegrable_const (k.re.intervalIntegrable _ _)]
+    rw [intervalIntegral.integral_sub intervalIntegrable_const ((show Continuous (fun t => (conj a * G t).re) from continuous_re.comp k).intervalIntegrable _ _)]
     have q : (∫ t in 0..2*π, (conj a * G t).re) =
         (∫ t in 0..2*π, conj a * G t).re :=
       intervalIntegral.intervalIntegral_re (k.intervalIntegrable _ _)
     rw [q,intervalIntegral.integral_const_mul,e,intervalIntegral.integral_const]
     rw [show conj a * (2*π*a) = 2*π*(conj a*a) by ring,Complex.conj_mul']
-    simp [smul_eq_mul,mul_assoc]
+    simp [smul_eq_mul,mul_assoc,← ofReal_pow]
   intro t ht
   have v : g t = 0 := by
     by_contra j
@@ -68,12 +68,12 @@ theorem exercise_3_3_27 (o : IsOpen U) (c : IsPreconnected U) (s : closedBall 0 
       rw [← intervalIntegral.integral_const_mul]
       apply intervalIntegral.integral_congr
       intro t _
-      rw [smul_eq_mul,deriv_circleMap,sub_zero,pow_succ]
+      dsimp only; rw [smul_eq_mul,deriv_circleMap,sub_zero,pow_succ]
       change γ t * I * (f (γ t) / (γ t ^ n * γ t)) = I * (f (γ t) / γ t ^ n)
       field_simp [q t]
     unfold a taylor
     rw [j,H]
-    have l : (π:ℂ) ≠ 0 := by positivity
+    have l : (π:ℂ) ≠ 0 := ofReal_ne_zero.mpr Real.pi_ne_zero
     unfold τ
     field_simp [I_ne_zero]
   have J : EqOn f (fun z => a*z^n) (sphere 0 r) := by
@@ -85,7 +85,7 @@ theorem exercise_3_3_27 (o : IsOpen U) (c : IsPreconnected U) (s : closedBall 0 
   have H := p069_l17 (d.mono s) D.differentiableOn J
   exact ⟨a,fun z hz => (d.analyticOnNhd o).eqOn_of_preconnected_of_eventuallyEq
     (D.differentiableOn.analyticOnNhd o) c (s (mem_closedBall_self p.le))
-    ((ball_mem_nhds (0:ℂ) p).mono fun _ hw => H hw) hz⟩
+    ((eventually_mem_set.mpr (ball_mem_nhds (0:ℂ) p)).mono fun _ hw => H hw) hz⟩
 abbrev CauchyExtremalMonomial := @exercise_3_3_27
 
 end Lebl.GuideToCultivatingComplexAnalysis.Chapter03

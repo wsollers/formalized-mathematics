@@ -1,5 +1,7 @@
 import Trench.IntroductionToRealAnalysis.Chapter02.CompactIntervals
 import Lebl.BasicAnalysis1.Chapter04.Inverse
+import Lebl.BasicAnalysis1.Chapter04.MeanValueExercises
+import Mathlib.Analysis.Real.Pi.Bounds
 import Lebl.BasicAnalysis1.Chapter04.Oscillation
 import Mathlib.Analysis.Calculus.Deriv.Inverse
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
@@ -96,7 +98,9 @@ theorem theorem_2_3_5 (u : HasDerivAt f d (g c)) (v : HasDerivAt g e c) :
 -- @87:29-49 ReciprocalSineChain
 theorem example_2_3_3 (h : c ≠ 0) :
     HasDerivAt (fun x : ℝ => sin (1/x)) (cos (1/c)*(-1/c^2)) c := by
-  simpa [neg_div,one_div,Lebl.BasicAnalysis1.Chapter03.wave] using waveDerivative h
+  have w := waveDerivative h
+  unfold Lebl.BasicAnalysis1.Chapter03.wave at w
+  simpa [neg_div,one_div] using w
 
 -- @87:40-49 MissingInnerPrimeAtOne
 theorem p087_l40_counterexample : cos (1/(1:ℝ))*(1/1) ≠ cos (1/1)*(-1/(1:ℝ)^2) := by

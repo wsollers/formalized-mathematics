@@ -41,9 +41,9 @@ theorem example_2_2_10 :
     unfold u
     ext x
     constructor
-    · rintro ⟨y,⟨h,k⟩,rfl⟩; split <;> rw [mem_Ioo] <;> grind
+    · rintro ⟨y,⟨h,k⟩,rfl⟩; dsimp only; split <;> rw [mem_Ioo] <;> grind
     · rintro ⟨h,k⟩
-      exact ⟨1-x,⟨by linarith,by linarith⟩,by split <;> grind⟩
+      exact ⟨1-x,⟨by linarith,by linarith⟩,by dsimp only; split <;> grind⟩
   rw [e]
   refine ⟨rfl,?_,isGLB_Ioo zero_lt_one,isLUB_Ioo zero_lt_one,?_,?_,?_,?_⟩
   · ext x
@@ -75,7 +75,7 @@ theorem example_2_2_12 :
   have h (x : ℝ) (hx : x ∈ Ioc (0:ℝ) 1) : u x < 2 := by
     dsimp [u]; nlinarith [hx.1,hx.2,neg_one_le_sin (1/x)]
   refine ⟨continuousOn_const.sub ((continuousOn_const.sub continuousOn_id).mul
-    (continuousOn_const.div continuousOn_id fun _ hx => hx.1.ne').sin),
+    (Real.continuous_sin.comp_continuousOn (continuousOn_const.div continuousOn_id fun _ hx => hx.1.ne'))),
     ⟨?_,?_⟩,?_,by fun_prop,⟨?_,?_⟩,?_⟩
   · rintro _ ⟨x,hx,rfl⟩; exact (h x hx).le
   · intro y hy
@@ -219,7 +219,9 @@ theorem exercise_2_2_26 (m : StrictMono f) (h : Continuous (f ∘ g)) : Continuo
 
 -- @81:19-20 UniformSumAndDifference
 theorem exercise_2_2_28_a (u : UniformContinuousOn f S) (v : UniformContinuousOn g S) :
-    UniformContinuousOn (f+g) S ∧ UniformContinuousOn (f-g) S := ⟨u.add v,u.sub v⟩
+    UniformContinuousOn (f+g) S ∧ UniformContinuousOn (f-g) S := by
+  simp only [uniformContinuousOn_iff_restrict] at *
+  exact ⟨u.add v,u.sub v⟩
 
 -- @81:21-22 CompactUniformProduct
 theorem exercise_2_2_28_b (k : IsCompact S) (u : UniformContinuousOn f S) (v : UniformContinuousOn g S) :
@@ -294,7 +296,7 @@ theorem exercise_2_2_30_a {ι : Type*} [Finite ι] (I : ι → Set ℝ)
       filter_upwards [Ioo_mem_nhdsGT k] with δ hd
       intro x hx y hy z
       linarith [l x hx y hy,neg_le_abs (x-y),hd.2]
-    · obtain ⟨r,k,l⟩ := closedIntervalGap (c j) (c i) (o j) (o i) (p eq.symm) hv hu w
+    · obtain ⟨r,k,l⟩ := closedIntervalGap (c j) (c i) (o j) (o i) (p (Ne.symm eq)) hv hu w
       filter_upwards [Ioo_mem_nhdsGT k] with δ hd
       intro x hx y hy z
       linarith [l y hy x hx,le_abs_self (x-y),hd.2]

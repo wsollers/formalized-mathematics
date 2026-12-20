@@ -19,7 +19,7 @@ theorem scaledEntry (h : p367_l61 S f r) (d : ∀ x ∈ S, ∀ i, HasPartial f (
     apply (HasDerivAt.const_mul (t^r) (show HasDerivAt (fun s : ℝ => f (x+s • axis i))
       (slice f i x) 0 from a x hx)).congr_of_eventuallyEq
     have c : Tendsto (fun s : ℝ => x+s • axis i) (𝓝 0) (𝓝 x) := by
-      simpa [path] using (pathDeriv x (axis i) 0).continuousAt.tendsto
+      simpa [path] using! (pathDeriv x (axis i) 0).continuousAt.tendsto
     filter_upwards [c.eventually (h.1.mem_nhds hx),
       (c.const_smul t).eventually (h.1.mem_nhds tx)] with s hs hts
     rw [smul_comm s t,← smul_add]; exact h.2 _ hs t ht hts
@@ -32,7 +32,7 @@ theorem scaledList (h : p367_l61 S f r) (l : List (Fin n))
     p367_l61 S (IteratedPartial f l) (r-l.length) ∧
     ∀ x ∈ S, DifferentiableAt ℝ (IteratedPartial f l) x := by
   induction l generalizing r f with
-  | nil => simpa using (show p367_l61 S f r ∧ ∀ x ∈ S, DifferentiableAt ℝ f x from ⟨h,d⟩)
+  | nil => simpa using! (show p367_l61 S f r ∧ ∀ x ∈ S, DifferentiableAt ℝ f x from ⟨h,d⟩)
   | cons i l ih =>
     have u (x) (hx : x ∈ S) (j) : HasPartial f (part f x j) x j := by
       have w := (d x hx).1.hasFDerivAt.hasLineDerivAt (axis j)
@@ -104,7 +104,7 @@ theorem exercise_5_4_22 (h : p362_l55 k f) (l : List (Fin n)) :
     change t^(l.length-k) * q (t • x) = q x
     rw [show q (t • x) = _ from p.2 x trivial t e trivial,
       ← Real.rpow_natCast,Nat.cast_sub hk.le,← mul_assoc,← Real.rpow_add e]
-    ring_nf; simp
+    ring_nf; simp [q]
   exact tendsto_nhds_unique tendsto_const_nhds w
 
 theorem exercise_5_4_23 (h : p367_l61 S f r) (d : allPartials S f)
@@ -121,7 +121,6 @@ theorem exercise_5_4_23 (h : p367_l61 S f r) (d : allPartials S f)
     simp only [mul_assoc,← Finset.mul_sum,Nat.cast_add,Nat.cast_one,Nat.cast_zero,sub_zero,
       show ∀ j : ℝ, r-(j+1) = r-1-j from fun j => by ring]
     rw [show (∑ i, slice f i x*x i) = r*f x by simpa [slice,mul_comm] using p]
-    ring
 
 theorem p369_l39 (h : p367_l61 S f r) (d : allPartials S f)
     {x : E n} (hx : x ∈ S) :

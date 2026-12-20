@@ -38,7 +38,7 @@ theorem definition_5_1_3 :
   rw [← EuclideanSpace.real_norm_sq_eq,Real.sqrt_sq (norm_nonneg _)]
   simp [dist_eq_norm,Metric.mem_sphere]
 
-theorem p293_l38 (a b : ℝ) : dist (!₂[a] : E 1) !₂[b] = |a-b| := by
+theorem p293_l38 (a b : ℝ) : dist (WithLp.toLp 2 ![a] : E 1) (WithLp.toLp 2 ![b]) = |a-b| := by
   rw [dist_eq_norm,(definition_5_1_3 _ 0).1]; simp [Real.sqrt_sq_eq_abs]
 
 theorem lengthOfSquare {x : E n} {r : ℝ} (hr : 0 ≤ r) (h : ∑ i, x i ^ 2 = r^2) :
@@ -68,7 +68,7 @@ theorem lemma_5_1_5 : |⟪x,y⟫| ≤ ‖x‖*‖y‖ ∧
     exact Or.inr ⟨r,hr⟩
   · rintro (⟨t,rfl⟩|⟨t,rfl⟩) <;>
       simp [real_inner_smul_left,real_inner_smul_right,real_inner_self_eq_norm_sq,
-        norm_smul,abs_mul,abs_of_nonneg (sq_nonneg _)] <;> ring
+        norm_smul,abs_mul,abs_of_nonneg (sq_nonneg (_ : ℝ))] <;> ring
 
 theorem p294_l28 : ‖x-a • y‖^2 = ‖x‖^2 - 2*⟪x,y⟫*a+a^2*‖y‖^2 := by
   rw [norm_sub_sq_real,real_inner_smul_right,norm_smul,Real.norm_eq_abs,mul_pow,sq_abs]; ring
@@ -100,10 +100,10 @@ theorem example_5_1_4 : dist (x+y) x = ‖y‖ ∧ dist (x+y) y = ‖x‖ ∧
     ‖x+y‖ ≤ ‖x‖+‖y‖ := by simp [dist_eq_norm,norm_add_le]
 
 theorem theorem_5_1_9 :
-    ‖a • x‖ = |a|*‖x‖ ∧ (0 ≤ ‖x‖ ∧ (‖x‖ = 0 ↔ x = 0)) ∧
+    ‖a • x‖ = |a| * ‖x‖ ∧ (0 ≤ ‖x‖ ∧ (‖x‖ = 0 ↔ x = 0)) ∧
     (0 ≤ ‖x-y‖ ∧ (‖x-y‖ = 0 ↔ x = y)) ∧ ⟪x,y⟫ = ⟪y,x⟫ ∧
     ⟪x,y+z⟫ = ⟪x,y⟫+⟪x,z⟫ ∧ ⟪a • x,y⟫ = a*⟪x,y⟫ ∧ ⟪x,a • y⟫ = a*⟪x,y⟫ :=
-  ⟨norm_smul ..,⟨norm_nonneg _,norm_eq_zero⟩,⟨norm_nonneg _,by simp⟩,
+  ⟨norm_smul ..,⟨norm_nonneg _,norm_eq_zero⟩,⟨norm_nonneg _,by simp [sub_eq_zero]⟩,
     real_inner_comm ..,inner_add_right ..,real_inner_smul_left ..,real_inner_smul_right ..⟩
 
 def definition_5_1_10 (x u : E n) (I : Set ℝ) := (fun t : ℝ => x+t • u) '' I
@@ -134,7 +134,7 @@ theorem exercise_5_1_8 {u v : E n} (hu : u ≠ 0) (hv : v ≠ 0) :
     apply Subset.antisymm
     · rintro _ ⟨t,_,rfl⟩; exact ⟨t*a-b,trivial,by module⟩
     · rintro _ ⟨t,_,rfl⟩
-      exact ⟨(b+t)/a,trivial,by rw [smul_smul,div_mul_cancel₀ _ ha]; module⟩
+      exact ⟨(b+t)/a,trivial,by dsimp only; rw [smul_smul,div_mul_cancel₀ _ ha]; module⟩
 
 theorem p298_l04 {u v : E n} (hu : u ≠ 0) (hv : v ≠ 0) :
     (line x v = line x u ↔ ∃ c : ℝ, c ≠ 0 ∧ v=c • u) ∧

@@ -77,7 +77,7 @@ theorem transfer_5_2_2_1_26_a (p : 0 < a)
     ¬∃ b, Tendsto f F (𝓝 b) := by
   rintro ⟨b,v⟩
   obtain ⟨y,hy,z,hz,t⟩ := h _ (v.eventually (ball_mem_nhds _ (half_pos p)))
-  simp only [mem_ball,Real.dist_eq] at hy hz
+  simp only [mem_setOf_eq,mem_ball,Real.dist_eq] at hy hz
   linarith [abs_sub_le (f y) b (f z),abs_sub_comm b (f z)]
 
 abbrev transfer_5_2_2_1_26_b := @transfer_5_2_2_1_26_a
@@ -96,7 +96,7 @@ theorem transfer_5_2_2_2_8 (d : D ∈ 𝓝 x) (h : (f '' D).Finite) :
     ContinuousAt f x ↔ ∀ᶠ y in 𝓝 x, f y = f x := by
   constructor
   · intro t
-    have s := (h.diff {f x}).isClosed.isOpen_compl.mem_nhds
+    have s := (h.diff (t := {f x})).isClosed.isOpen_compl.mem_nhds
       (show f x ∈ (f '' D \ {f x})ᶜ by simp)
     filter_upwards [d,t s] with y hy a
     exact Classical.byContradiction fun ne => a ⟨mem_image_of_mem _ hy,ne⟩
@@ -111,7 +111,7 @@ theorem transfer_5_2_2_2_9 (S : Set (E n)) (x : E n) :
   rw [transfer_5_2_2_2_8 univ_mem h,mem_union,mem_interior_iff_mem_nhds,mem_interior_iff_mem_nhds]
   by_cases e : x ∈ S
   · simp [e,Set.indicator,show Sᶜ ∉ 𝓝 x from fun t => mem_of_mem_nhds t e,Filter.Eventually]
-  · simp [e,Set.indicator,show S ∉ 𝓝 x from fun t => e (mem_of_mem_nhds t),Filter.Eventually]
+  · simp [e,Set.indicator,show S ∉ 𝓝 x from fun t => e (mem_of_mem_nhds t),Filter.Eventually]; rfl
 
 theorem transfer_5_2_2_2_10 (u : ContinuousOn f D) (v : ContinuousOn g D) (h : S ⊆ D)
     (k : D ⊆ closure S) (e : EqOn f g S) : EqOn f g D :=
@@ -146,10 +146,10 @@ theorem transfer_5_2_2_2_16 [NeZero n] (f : E n → ℝ) (x : E n) :
   refine ⟨fun h => h.abs,g,?_,fun h => ?_⟩
   · have e : (fun y => |g y|) = fun _ => 1 := by funext y; unfold g; split <;> simp
     rw [e]; exact continuousAt_const
-  · obtain ⟨y,ne,hy⟩ := (self_mem_nhdsWithin.and
+  · obtain ⟨y,ne,hy⟩ := ((eventually_mem_set.mpr self_mem_nhdsWithin).and
       (h.continuousWithinAt (s := {x}ᶜ) |>.eventually (lt_mem_nhds
         (show 0 < g x by simp [g])))).exists
-    simp [g,show y ≠ x from ne] at hy
+    norm_num [g,show y ≠ x from ne] at hy
 
 theorem transfer_5_2_2_2_20_a (u : ContinuousAt f x) (v : ContinuousAt g x) :
     ContinuousAt (fun y => max (f y) (g y)) x := u.sup v
@@ -187,7 +187,7 @@ theorem transfer_5_2_2_2_30_b (i : Fin n) :
       ¬UniformContinuousOn f (A ∪ B) := by
   intro A B f
   refine ⟨isOpen_lt (coord i) continuous_const,isOpen_lt continuous_const (coord i),
-    disjoint_left.mpr fun _ a b => (show _ < _ from a).not_gt b,?_,?_,?_⟩
+    disjoint_left.mpr fun x a b => (show x i < 0 from a).not_gt b,?_,?_,?_⟩
   · exact (uniformContinuous_const (b := (0:ℝ))).uniformContinuousOn.congr
       (fun _ h => (if_pos h).symm)
   · exact (uniformContinuous_const (b := (1:ℝ))).uniformContinuousOn.congr

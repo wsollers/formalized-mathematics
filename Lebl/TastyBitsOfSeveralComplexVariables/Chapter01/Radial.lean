@@ -29,7 +29,7 @@ private lemma turn_invariant {t : ℂ} (ht : ‖t‖ = 1) :
     rw [Measure.map_linearMap_addHaar_eq_smul_addHaar volume (by rw [he]; norm_num)]
     simp [he]
   have mp : MeasurePreserving (turn a t) volume volume := by
-    simpa only [turn,sub_eq_add_neg,comp_def,L,LinearMap.restrictScalars_apply,
+    unfold turn; simpa only [sub_eq_add_neg,comp_def,L,LinearMap.restrictScalars_apply,
       LinearMap.smul_apply,LinearMap.id_apply] using
       (measurePreserving_add_left volume a).comp
         (hm.comp (measurePreserving_add_right volume (-a)))
@@ -147,8 +147,8 @@ theorem exercise_1_2_12 (ho : IsOpen U) (hs : closure (UnitBall n) ⊆ U)
     by_contra! hne
     have he := hc.continuousAt.eventually_lt
       ((p015_l90 ho hf).continuousAt (ho.mem_nhds (hs h))).norm hne
-    haveI : (𝓝[UnitBall n] z).NeBot := mem_closure_iff_nhdsWithin_neBot.mp h
-    obtain ⟨x,hx,hx'⟩ := ((he.filter_mono nhdsWithin_le_nhds).and
+    haveI nb : (𝓝[UnitBall n] z).NeBot := mem_closure_iff_nhdsWithin_neBot.mp h
+    obtain ⟨x,hx,hx'⟩ := ((he.filter_mono (nhdsWithin_le_nhds (s := UnitBall n))).and
       (eventually_mem_set.mpr self_mem_nhdsWithin)).exists
     exact hx.not_ge (this _ hx')
   intro z h
@@ -158,7 +158,7 @@ theorem exercise_1_2_12 (ho : IsOpen U) (hs : closure (UnitBall n) ⊆ U)
     by_cases e : z = 0
     · rw [e,hz,norm_zero]; unfold p013_l45; positivity
     have hp : 0 < p013_l45 z := by
-      rw [← norm_euclid]; exact norm_pos_iff.mpr ((euclid n).map_ne_zero e)
+      rw [← norm_euclid]; exact norm_pos_iff.mpr ((euclid n).map_ne_zero_iff.mpr e)
     let L := fun t : ℂ => t • z
     have hL : Differentiable ℂ L := by unfold L; fun_prop
     have hm : MapsTo L (ball 0 (p013_l45 z)⁻¹) (UnitBall n) := by

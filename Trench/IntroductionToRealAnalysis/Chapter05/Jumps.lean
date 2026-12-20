@@ -17,13 +17,13 @@ theorem axesTable {f : E 2 → ℝ} {s : ℝ → ℝ} (d : HasDerivAt s 1 0)
     tableAt f 0 jumpTable := by
   intro i j
   change HasDerivAt (fun t : ℝ => part f (0+t • axis j) i) _ 0
-  have a (t : ℝ) := (h t i).lineDeriv
-  have b (t : ℝ) := (k t i).lineDeriv
+  have a (t : ℝ) : part f (t • axis 0) i = ![0,s t] i := (h t i).lineDeriv
+  have b (t : ℝ) : part f (t • axis 1) i = ![-s t,0] i := (k t i).lineDeriv
   fin_cases j
-  · simp only [zero_add,a]; fin_cases i
+  · simp only [zero_add]; change HasDerivAt (fun t : ℝ => part f (t • axis 0) i) _ 0; simp_rw [a]; fin_cases i
     · exact hasDerivAt_const _ _
     · exact d
-  · simp only [zero_add,b]; fin_cases i
+  · simp only [zero_add]; change HasDerivAt (fun t : ℝ => part f (t • axis 1) i) _ 0; simp_rw [b]; fin_cases i
     · exact d.neg
     · exact hasDerivAt_const _ _
 
@@ -42,10 +42,12 @@ theorem example_5_3_4 : tableAt twist 0 jumpTable := by
       change HasDerivAt (fun u : ℝ => twist (_+u • axis i)) _ 0
       fin_cases i <;> simpa [twist,axis,EuclideanSpace.single_apply] using
         (hasDerivAt_const (0:ℝ) (0:ℝ))
-  · convert g (t • axis 0) i (by simp [axis,EuclideanSpace.single_apply,h]) using 1
-    fin_cases i <;> simp [axis,EuclideanSpace.single_apply] <;> field_simp <;> ring
-  · convert g (t • axis 1) i (by simp [axis,EuclideanSpace.single_apply,h]) using 1
-    fin_cases i <;> simp [axis,EuclideanSpace.single_apply] <;> field_simp <;> ring
+  · unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+    convert! g (t • axis 0) i (by simp [axis,EuclideanSpace.single_apply,h]) using 1
+    all_goals fin_cases i <;> simp [axis,PiLp.single_apply,twist,Pi.pow_def,Pi.div_def,Pi.add_def,Pi.sub_def,Pi.mul_def] <;> (try field_simp) <;> ring
+  · unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+    convert! g (t • axis 1) i (by simp [axis,EuclideanSpace.single_apply,h]) using 1
+    all_goals fin_cases i <;> simp [axis,PiLp.single_apply,twist,Pi.pow_def,Pi.div_def,Pi.add_def,Pi.sub_def,Pi.mul_def] <;> (try field_simp) <;> ring
 
 theorem exercise_5_3_7_a : tableAt saddle 0 jumpTable := by
   have q := Lebl.BasicAnalysis2.Chapter08.exercise_8_6_2_b
@@ -68,21 +70,21 @@ def angleJump (x : E 2) := x 0^2*arctan (x 1/x 0)-x 1^2*arctan (x 0/x 1)
 theorem tinyAngle (a : ℝ) :
     HasDerivAt (fun t : ℝ => t^2*arctan (a/t)) 0 0 := by
   rw [hasDerivAt_iff_tendsto_slope]
-  have h : Tendsto (fun t : ℝ => |t|*(π/2)) (𝓝[≠] 0) (𝓝 0) := by
-    simpa using ((show Continuous (fun t : ℝ => |t|*(π/2)) by fun_prop).tendsto 0).mono_left
+  have h : Tendsto (fun t : ℝ => |t| * (π/2)) (𝓝[≠] 0) (𝓝 0) := by
+    simpa using ((show Continuous (fun t : ℝ => |t| * (π/2)) by fun_prop).tendsto 0).mono_left
       (nhdsWithin_le_nhds (s := {(0:ℝ)}ᶜ))
   apply squeeze_zero_norm' _ h
   filter_upwards [self_mem_nhdsWithin] with t ht
   have a0 : t ≠ 0 := ht
   rw [slope_def_field,Real.norm_eq_abs,show (t^2*arctan (a/t)-0^2*arctan (a/0))/(t-0) =
-    t*arctan (a/t) by field_simp; ring,abs_mul]
+    t*arctan (a/t) by field_simp <;> ring,abs_mul]
   exact mul_le_mul_of_nonneg_left (abs_lt.mpr ⟨by linarith [neg_pi_div_two_lt_arctan (a/t)],
     arctan_lt_pi_div_two _⟩).le (abs_nonneg _)
 
 theorem exercise_5_3_7_b : tableAt angleJump 0 jumpTable := by
   have g (a : ℝ) : HasDerivAt (fun t : ℝ => a^2*arctan (t/a)) a 0 := by
     have d := ((hasDerivAt_id' (0:ℝ)).div_const a).arctan.const_mul (a^2)
-    convert d using 1; by_cases h : a = 0
+    convert! d using 1; by_cases h : a = 0
     · simp [h]
     · simp; field_simp
   apply axesTable (s := id) (hasDerivAt_id _)
@@ -91,8 +93,8 @@ theorem exercise_5_3_7_b : tableAt angleJump 0 jumpTable := by
     unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
     fin_cases i <;> simp [angleJump,axis,EuclideanSpace.single_apply]
   · exact hasDerivAt_const _ _
-  · simpa using (g t).sub (tinyAngle t)
-  · simpa using (tinyAngle t).sub (g t)
+  · simpa [Pi.sub_def] using! (g t).sub (tinyAngle t)
+  · simpa [Pi.sub_def] using! (tinyAngle t).sub (g t)
   · exact hasDerivAt_const _ _
 
 def thin (x : E 2) := x 0^2*x 1/(x 0^6+2*x 1^2)
@@ -105,32 +107,32 @@ theorem exercise_5_3_14 :
     unfold HasLineDerivAt
     by_cases e : v 1 = 0
     · simpa [thin,e] using (hasDerivAt_const (0:ℝ) (0:ℝ))
-    rw [if_neg e]
+    dsimp only; rw [if_neg e]
     have d := hasDerivAt_id' (0:ℝ)
     have a := (d.mul_const (v 0^2*v 1)).div
       ((((d.pow 4).mul_const (v 0^6))).add_const (2*v 1^2)) (by simp [e])
-    apply (a.congr_deriv (by simp; field_simp; ring)).congr_of_eventuallyEq
+    apply (a.congr_deriv (by simp; field_simp <;> ring)).congr_of_eventuallyEq
     refine Eventually.of_forall fun t => ?_
     by_cases h : t = 0
     · simp [thin,h]
-    simp only [thin,zero_add,PiLp.smul_apply,smul_eq_mul]
+    simp only [Pi.div_def,Pi.mul_def,Pi.pow_def,Pi.add_def,thin,zero_add,PiLp.smul_apply,smul_eq_mul]
     have p : 0 < t^4*v 0^6+2*v 1^2 := by positivity
     have q : 0 < (t*v 0)^6+2*(t*v 1)^2 := by positivity
-    field_simp; ring
+    field_simp <;> ring
   · intro c
     let u := fun t : ℝ => !₂[t,t^2]
     have a : Tendsto u (𝓝[≠] 0) (𝓝 0) := by
-      simpa [u] using ((show Continuous u by
+      simpa only [show u 0 = 0 by ext i; fin_cases i <;> simp [u]] using ((show Continuous u by
         rw [continuous_piLp]; intro i; fin_cases i <;> simp [u] <;> fun_prop).tendsto 0).mono_left
         (nhdsWithin_le_nhds (s := {(0:ℝ)}ᶜ))
     have b : Tendsto (thin ∘ u) (𝓝[≠] 0) (𝓝 (1/2)) := by
       have w := (show Continuous (fun t : ℝ => 1/(t^2+2)) by
-        fun_prop (disch := positivity)).tendsto 0
+        apply Continuous.div <;> first | fun_prop | intro x; positivity).tendsto 0
       norm_num at w
       apply (w.mono_left nhdsWithin_le_nhds).congr'
       filter_upwards [self_mem_nhdsWithin] with t ht
       have e : t ≠ 0 := ht
-      simp [thin,u]; field_simp; ring
+      simp [thin,u]; field_simp <;> ring
     have eq := tendsto_nhds_unique (c.tendsto.comp a) b; norm_num [thin] at eq
 
 def flicker (t : ℝ) := t^2*sin (1/t)
@@ -145,8 +147,8 @@ theorem flickerD (t : ℝ) :
     have h : y ≠ 0 := hy
     simp [slope_def_field,flicker]; field_simp
   · rw [if_neg e]
-    convert (hasDerivAt_pow 2 t).fun_mul (Chapter02.example_2_3_3 e) using 1
-    norm_num; field_simp; ring
+    convert! (hasDerivAt_pow 2 t).fun_mul (Chapter02.example_2_3_3 e) using 1
+    norm_num; field_simp <;> ring
 
 theorem flickerJump : ¬ContinuousAt (deriv flicker) 0 := by
   intro c
@@ -174,11 +176,12 @@ theorem example_5_3_9 :
   refine ⟨exercise_5_4_18.1.comp (show Differentiable ℝ (fun z : E 2 => z 0-z 1) by fun_prop),r,?_⟩
   intro x e i c
   have d : ContinuousAt (fun t : ℝ => part f (x+t • axis 0) i) 0 :=
-    ContinuousAt.comp 0 (by simpa using c) (by fun_prop)
-  have a (z) := (r z i).lineDeriv
+    ContinuousAt.comp (g := fun z => part f z i) (x := 0) (f := fun t : ℝ => x+t • axis 0) (by simpa using c) (by fun_prop)
+  have a (z) : part f z i = ![deriv flicker (z 0-z 1), -deriv flicker (z 0-z 1)] i := (r z i).lineDeriv
+  simp_rw [a] at d
   fin_cases i
-  · apply flickerJump; simpa [a,e,axis,EuclideanSpace.single_apply] using d
-  · apply flickerJump; simpa [a,e,axis,EuclideanSpace.single_apply] using d.neg
+  · apply flickerJump; simpa [a,e,axis,EuclideanSpace.single_apply,Pi.neg_def] using! d
+  · apply flickerJump; simpa [a,e,axis,EuclideanSpace.single_apply,Pi.neg_def] using! d.neg
 
 theorem exercise_5_3_20 :
     let f := fun x : E n => ∑ i, flicker (x i)
@@ -192,7 +195,7 @@ theorem exercise_5_3_20 :
     simpa [HasLineDerivAt,f,Function.comp_def,axis,EuclideanSpace.single_apply] using
       (HasDerivAt.fun_sum (u := Finset.univ) fun j _ => d j)
   have d : ContinuousAt (fun t : ℝ => part f (t • axis i) i) 0 :=
-    ContinuousAt.comp 0 (by simpa using c) (by fun_prop)
+    ContinuousAt.comp (g := fun z => part f z i) (x := 0) (f := fun t : ℝ => t • axis i) (by simpa using c) (by fun_prop)
   apply flickerJump; simpa [q,axis] using d
 
 abbrev OscillatingCrossPartials := @example_5_3_4 -- 329:51-330:78

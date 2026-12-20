@@ -5,7 +5,7 @@ import Mathlib.Analysis.PSeries
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter09
 open Set Metric Filter Complex Chapter03 Chapter05 Chapter08
-open Real (π)
+open scoped Real
 open scoped Topology
 
 theorem exercise_9_4_1 :
@@ -50,14 +50,14 @@ theorem example_9_4_2 :
   have a := (p203_l05 i).2 ((p203_l05 i).1.mpr ⟨i,rfl⟩)
   let F := fun z : ℂ => (π:ℂ)*cos (π*z)
   have b : AnalyticAt ℂ F i := by unfold F; fun_prop
-  have c : F i ≠ 0 := (sineD _).deriv ▸ simpleDeriv a
+  have c : F i ≠ 0 := by simpa only [(sineD _).deriv] using simpleDeriv a
   rw [show (fun z => π*cot (π*z)) = F/sine by ext z; simp [F,cot,sine,mul_div_assoc]]
   exact ⟨ratioPole b c a,by rw [proposition_5_3_5 b a,(sineD _).deriv]; exact div_self c⟩
 abbrev SymmetricCotangentPoles := example_9_4_2
 
 theorem p219_l23 (n : ℕ) (p : ℤ) :
     ((p:ℂ) ∈ closedBall 0 (n+1:ℝ) \ closedBall 0 (n:ℝ)) ↔ p.natAbs = n+1 := by
-  simp only [mem_sdiff,mem_closedBall,dist_zero_right,norm_intCast,← Int.cast_abs,
+  simp only [Set.mem_sdiff,mem_closedBall,dist_zero_right,norm_intCast,← Int.cast_abs,
     ← Nat.cast_natAbs,not_le]
   norm_cast
   omega
@@ -110,7 +110,7 @@ theorem example_9_4_3 (x : ℝ) (h : 0 < x) (T : ℕ → Finset ℕ)
   have r (n) (b : n ∈ T i) : 1 < (weighted n x).re :=
     p219_l38 x h n (l.trans_le (by exact_mod_cast
       (le_of_not_gt fun t => u n (Finset.mem_range.mpr t) b : M ≤ n)))
-  rw [re_sum] at w
+  simp only [Function.comp_apply,re_sum] at w
   obtain ⟨n,b⟩ := m i
   exact w.not_ge ((r n b).le.trans (Finset.single_le_sum
     (fun k y => zero_le_one.trans (r k y).le) b))

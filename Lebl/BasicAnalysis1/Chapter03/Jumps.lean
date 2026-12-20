@@ -150,7 +150,7 @@ theorem p154_l05 {q : ℕ → ℚ} (e : Function.Surjective q) (p : 0 < c)
   have s := Summable.of_nonneg_of_le (fun n => by unfold before; split <;> positivity)
     t (massSum q (q i))
   refine ⟨∑' n, before q (q i) n,s.tsum_lt_tsum (i := i) t ?_ (massSum q _),?_⟩
-  · simp [before,mass,p]; positivity
+  · simp [before,mass,p]
   · intro x l
     apply (massSum q x).tsum_le_tsum _ s
     intro n
@@ -166,7 +166,7 @@ theorem exercise_3_6_11 : ∃ f : ℝ → ℝ, MonotoneOn f (Icc 0 1) ∧
     (∀ x ∈ Icc 0 1, x ∈ rationals → ¬ContinuousWithinAt f (Icc 0 1) x) ∧
     ∀ J, Chapter01.BookInterval J → ¬J ⊆ f '' Icc 0 1 := by
   obtain ⟨q,hq⟩ := exists_surjective_nat ℚ
-  refine ⟨jumps q,(jumpsMono q).monotoneOn,?_,?_⟩
+  refine ⟨jumps q,(jumpsMono q).monotoneOn _,?_,?_⟩
   · intro x hx r
     rcases hx.1.eq_or_lt with h|h
     · subst x

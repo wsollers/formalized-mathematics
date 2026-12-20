@@ -33,7 +33,7 @@ theorem theorem_4_5_2_a (h : rootRate u = ⊤) : seriesConv (Power u x) ↔ x = 
 lemma uniformPowers (h : inside u R) (hr : 0 ≤ r) (e : r < R) (a : ℝ) :
     strongAbs (definition_4_5_1 u a) (Icc (a-r) (a+r)) := by
   obtain ⟨s,t⟩ := p241_l03 (a := a) h hr e
-  exact byMajorant s (fun n x hx => by simpa [Real.norm_eq_abs] using t n x hx)
+  exact byMajorant s (fun n x hx => by simpa [Real.norm_eq_abs] using! t n x hx)
 -- @267:24-25 EntireSeriesOnBoundedSets
 theorem theorem_4_5_2_b (h : rootRate u = 0) :
     entire (Power u) ∧ ∀ a : ℝ, ∀ S : Set ℝ, (∃ r : ℝ, ∀ x ∈ S, |x-a| ≤ r) →
@@ -44,7 +44,7 @@ theorem theorem_4_5_2_b (h : rootRate u = 0) :
   apply byMajorant s
   intro n x hx
   have e := abs_le.mp ((hr x hx).trans (le_abs_self r))
-  simpa [Real.norm_eq_abs] using k n x ⟨by linarith [e.1],by linarith [e.2]⟩
+  simpa [Real.norm_eq_abs] using! k n x ⟨by linarith [e.1],by linarith [e.2]⟩
 -- @267:26-268:16 FiniteRadiusInteriorAndExterior
 theorem theorem_4_5_2_c (p : 0 < R) (e : rootRate u = R) :
     Radius (Power u) (1/R) ∧ ∀ a : ℝ, ∀ S : Set ℝ, IsClosed S →
@@ -76,10 +76,11 @@ abbrev theorem_4_5_3 := @exercise_2_6_9
 theorem example_4_5_3 : entire (Power expCoeff) ∧
     ∀ r : ℝ, 0 ≤ r → strongAbs (fun k x => x^k/k.factorial) (Icc (-r) r) := by
   refine ⟨fun x => ?_,fun r hr => ?_⟩
-  · simpa [Power,p106_l65,expCoeff,div_eq_mul_inv,mul_comm] using (example_2_6_7 x).1
+  · unfold Power p106_l65
+    simpa [expCoeff,div_eq_mul_inv,mul_comm] using (example_2_6_7 x).1
   · apply byMajorant (summable_pow_div_factorial r)
     intro k x hx
-    rw [abs_div,abs_pow,abs_of_nonneg (Nat.cast_nonneg _)]
+    rw [abs_div,abs_pow,abs_of_nonneg (Nat.cast_nonneg (α := ℝ) k.factorial)]
     exact div_le_div_of_nonneg_right (pow_le_pow_left₀ (abs_nonneg _) (abs_le.mpr hx) k)
       (Nat.cast_nonneg _)
 -- @270:20-34 FactorialNumeratorRadiusZero
@@ -160,7 +161,7 @@ theorem p275_l05_counterexample :
   intro f c
   have d : deriv f = fun x => 2*x := by
     ext x
-    simpa using ((hasDerivAt_id' x).pow 2).deriv
+    unfold f; simp
   have e : iteratedDeriv 2 f c = 2 := by
     rw [iteratedDeriv_succ',iteratedDeriv_one,d]
     simpa using ((hasDerivAt_id' c).const_mul 2).deriv
@@ -202,7 +203,7 @@ theorem theorem_4_5_9 {I : Set ℝ} {f : ℝ → ℝ} {M : ℕ → ℝ}
   · subst x; rw [Chapter02.p108_l19,taylorWithinEval_self,sub_self,abs_zero]; positivity
   obtain ⟨z,hz,h⟩ := Chapter02.theorem_2_5_4 (n := n) e
     (fun y hy => d n y (s.uIcc_subset ha hx.1 hy))
-  rw [abs_sub_comm,h,abs_mul,abs_div,abs_pow,abs_of_nonneg (Nat.cast_nonneg _)]
+  rw [abs_sub_comm,h,abs_mul,abs_div,abs_pow,abs_of_nonneg (Nat.cast_nonneg (α := ℝ) (n+1).factorial)]
   have l : |x-a| ≤ r := abs_le.mpr (by obtain ⟨i,j⟩ := hx.2; constructor <;> linarith)
   rw [show r^(n+1)/↑(n+1).factorial*M (n+1) = M (n+1)/↑(n+1).factorial*r^(n+1) by ring]
   exact mul_le_mul (div_le_div_of_nonneg_right (bn z (s.uIcc_subset ha hx.1 (uIoo_subset_uIcc_self hz)))
@@ -231,7 +232,7 @@ lemma trigUniform (r : ℝ) (p : 0 ≤ r) (j : ℕ) :
     (show Function.Injective (fun n : ℕ => 2*n+j) by intro m n h; dsimp at h; omega))
   intro n x hx
   simp only [Function.comp_apply,abs_div,abs_mul,abs_pow,abs_neg,abs_one,one_pow,one_mul,
-    abs_of_nonneg (Nat.cast_nonneg _)]
+    abs_of_nonneg (Nat.cast_nonneg (α := ℝ) (2*n+j).factorial)]
   exact div_le_div_of_nonneg_right (pow_le_pow_left₀ (abs_nonneg _) (abs_le.mpr hx) _) (by positivity)
 -- @275:50-276:26 TrigonometricMaclaurinUniform
 theorem example_4_5_8 (r : ℝ) (p : 0 ≤ r) :
@@ -260,13 +261,15 @@ theorem p273_l04_counterexample :
   have h := ((p092_l30 p).2.1 _ t).1 (mem_range_self 2)
   have k : prefixSum g 2 = 3/2 := by
     norm_num [prefixSum,g,Finset.sum_range_succ,Nat.factorial]
-  linarith [cos_le_one (-1)]
+  rw [k] at h
+  exact (cos_le_one (-1)).not_gt (lt_of_lt_of_le (by norm_num) h)
 
 -- @276:27-41 ExponentialMaclaurinUniform
 abbrev example_4_5_9 := example_4_4_18
 -- @277:61-83 PowerSeriesLinearity
 theorem theorem_4_5_10 (h : inside u R) (k : inside v R) (e : |x-a| < R) (s t : ℝ) :
     OrderedSum (Power (fun n => s*u n+t*v n) (x-a)) (s*value u a x+t*value v a x) := by
+  unfold Power p106_l65
   simpa [Power,p106_l65,Pi.add_def,add_mul,mul_assoc] using
     addOrdered (scaleOrdered s (p240_l142 h e).2) (scaleOrdered t (p240_l142 k e).2)
 -- @278:3-35 PowerSeriesConvolution
@@ -281,17 +284,24 @@ theorem example_4_5_11 (h : inside u R) (e : |x| < R) (p : |x| < 1) :
   have t := theorem_2_6_5 (absoluteBridge.mp (h _ e)).hasSum.tendsto_sum_nat
     (p109_l17.2 _ p) (.inl (h _ e))
   have k := powerProduct u (fun _ => 1) x
-  simp [Power,p106_l65,Convolution] at k
-  simpa [Power,p106_l65,Convolution,prefixSum,div_eq_mul_inv,← k] using t
+  have eq : (fun n => prefixSum u (n+1)*x^n) = Convolution (Power u x) (fun i => x^i) := by
+    convert! k using 1
+    · funext n; simp [Power,p106_l65,Convolution,p104_l38,prefixSum]
+    · congr 1; funext n; simp [Power,p106_l65]
+  rw [eq,div_eq_mul_inv]; rw [one_div] at t; exact t
 -- @282:3-283:13 ExponentialReciprocal
 theorem example_4_5_15 (x : ℝ) :
     OrderedSum (fun n => (-1:ℝ)^n*x^n/n.factorial) (exp x)⁻¹ := by
-  simpa [exp_neg,neg_pow] using (example_2_6_7 (-x)).2
+  have h := (example_2_6_7 (-x)).2
+  rw [exp_neg] at h
+  convert! h using 1
+  funext n; rw [neg_pow x]
 
 -- @286:25-27 BoundedEvaluationGivesInteriorConvergence
 theorem exercise_4_5_3_a (h : bounded (Power u r)) (e : |x-a| < r) : absolute (Power u (x-a)) := by
   have p := (abs_nonneg _).trans_lt e
   have q : |(x-a)/r| < 1 := by rwa [abs_div,abs_of_pos p,div_lt_iff₀ p,one_mul]
+  unfold Power p106_l65
   simpa [Power,p106_l65,mul_assoc,← mul_pow,mul_div_cancel₀ _ p.ne'] using
     boundedProduct h (p109_l17.1.2.1 _ q)
 -- @286:28-30 UnboundedEvaluationOutsideRadius

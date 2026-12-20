@@ -44,7 +44,7 @@ lemma liftFromPrimitive (o : IsOpen U) (c : IsPreconnected U)
     ext w
     have t : fderiv ℝ u z w = w.re * fderiv ℝ u z 1 + w.im * fderiv ℝ u z I := by
       conv_lhs => rw [show w = w.re • (1:ℂ) + w.im • I by simp]
-      simp
+      rw [map_add,map_smul,map_smul,smul_eq_mul,smul_eq_mul]
     simp [slope,t]; ring
   obtain ⟨a,e⟩ := o.exists_is_const_of_fderiv_eq_zero c
     ((show DifferentiableOn ℝ (reCLM ∘ F) U from
@@ -85,8 +85,7 @@ abbrev SimplyConnectedLift := @proposition_7_1_2
 lemma localLift (h : HarmonicAt u p) :
     ∃ F : ℂ → ℂ, AnalyticAt ℂ F p ∧ (re ∘ F) =ᶠ[𝓝 p] u := by
   obtain ⟨r,a,b⟩ := Metric.mem_nhds_iff.mp h.eventually
-  obtain ⟨F,d,e⟩ := (show HarmonicOnNhd u (ball p r) from fun _ hz => b hz)
-    .exists_analyticOnNhd_ball_re_eq
+  obtain ⟨F,d,e⟩ := (show HarmonicOnNhd u (ball p r) from fun _ hz => b hz).exists_analyticOnNhd_ball_re_eq
   exact ⟨F,d _ (mem_ball_self a),e.eventuallyEq_of_mem (ball_mem_nhds _ a)⟩
 
 theorem proposition_7_1_3_i (o : IsOpen U) : Harmonic u U ↔
@@ -111,7 +110,7 @@ theorem p166_l33 (h : HarmonicAt u p) :
   · filter_upwards [e] with z hz
     rw [← hz]; apply Complex.ext <;> simp [div_re,div_im] <;> ring
   · filter_upwards [e] with z hz
-    rw [← hz]; simp [div_re]; ring
+    rw [← hz]; simp [div_re]
   · exact (d.differentiableAt.hasDerivAt.div_const _).deriv.trans (by rw [realSlope d.differentiableAt e])
 abbrev LocalSplitAndImaginaryPart := @p166_l33
 
@@ -144,7 +143,7 @@ theorem proposition_7_1_6 {w : ℂ → ℝ} (o : IsOpen U) (c : IsPreconnected U
   have k : Holomorphic (fun z => ((v z - w z : ℝ) : ℂ)) U := by
     have t : (fun z => ((v z - w z : ℝ) : ℂ)) =
         fun z => (pair u v z - pair u w z) / I := by
-      ext z; simp [pair,div_re,div_im] <;> ring
+      funext z; apply Complex.ext <;> simp [pair,div_re,div_im] <;> ring
     rw [t]; exact fun z hz => ((d.2.2 z hz).sub (e.2.2 z hz)).div_const _
   obtain ⟨a,b⟩ := exercise_2_1_5 o c k (by simp)
   exact ⟨a,fun z hz => by have := ofReal_injective (b z hz); linarith⟩
@@ -175,7 +174,7 @@ theorem p167_l25 : Harmonic (fun z => Real.log ‖z‖) {0}ᶜ ∧
     simp [G,u,log_re,norm_div,Real.log_div (norm_ne_zero_iff.mpr (show w ≠ 0 from hw))
       (norm_ne_zero_iff.mpr nz)]
   have l : re ∘ pair u v =ᶠ[𝓝 z] u := Eventually.of_forall fun _ => by simp [pair]
-  rw [← d.deriv,realSlope d.differentiableAt e,← realSlope (h.2.2 z hz) l]
+  dsimp only; rw [← d.deriv,realSlope d.differentiableAt e,← realSlope (h.2.2 z hz) l]
   exact (h.2.2 z hz).hasDerivAt
 abbrev LogHasNoGlobalConjugate := p167_l25
 

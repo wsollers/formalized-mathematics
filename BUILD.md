@@ -6,7 +6,27 @@ From the repository root, obtain the pinned Mathlib binaries with
 
 `lake build` builds the author roots listed in `lakefile.toml`. GitHub Actions
 runs this command on pushes and pull requests unless CI is skipped.
-For a single author, run e.g. `lake build Lebl`.
+Run `lake build Lebl Trench Hunter` to build the following six books together.
+For a single book, pass its target to `lake build`.
+
+| Book and coverage notes | Lake target |
+|---|---|
+| [Hunter, An Introduction to Real Analysis](Hunter/AnIntroductionToRealAnalysis/PROGRESS.md) | `Hunter.AnIntroductionToRealAnalysis` |
+| [Lebl, Basic Analysis I](Lebl/BasicAnalysis1/PROGRESS.md) | `Lebl.BasicAnalysis1` |
+| [Lebl, Basic Analysis II](Lebl/BasicAnalysis2/PROGRESS.md) | `Lebl.BasicAnalysis2` |
+| [Lebl, Guide to Cultivating Complex Analysis](Lebl/GuideToCultivatingComplexAnalysis/PROGRESS.md) | `Lebl.GuideToCultivatingComplexAnalysis` |
+| [Lebl, Tasty Bits of Several Complex Variables](Lebl/TastyBitsOfSeveralComplexVariables/PROGRESS.md) | `Lebl.TastyBitsOfSeveralComplexVariables` |
+| [Trench, Introduction to Real Analysis](Trench/IntroductionToRealAnalysis/PROGRESS.md) | `Trench.IntroductionToRealAnalysis` |
+
+The [Lean workflow](.github/workflows/lean.yml) first runs
+`python scripts/check_build.py` (Python 3.11 or newer). This checks that
+each author library is a default target and that its imports reach every
+Lean module in its directory. For Lebl, Trench and Hunter it also checks
+for proof placeholders, matches manifest declarations and aliases to their
+files, reconciles open IDs with the issue lists and checks the links to
+corrections and counterexamples. An open source record can indicate a
+missing proof, an ambiguous statement or a false claim in the text.
+The subsequent `lake build` checks the Lean proofs.
 
 Where directories provide `build.ps1` and `build.sh`, the repository
 entry point calls the author entry points;

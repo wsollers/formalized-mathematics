@@ -24,7 +24,7 @@ lemma logDown (p : ℂ) : Tendsto (poleLog p) (𝓝[≠] p) atBot := by
 theorem p183_l28 : ¬∃ u, HarmonicAt u 0 ∧ (poleLog 0 =ᶠ[𝓝[≠] 0] u) := by
   rintro ⟨g,d,e⟩
   obtain ⟨z,hz,h,l⟩ := (e.and (((logDown 0).eventually (eventually_lt_atBot (g 0-1))).and
-    (d.analyticAt.continuousAt.continuousWithinAt.eventually
+    (d.1.continuousAt.continuousWithinAt.eventually
       (lt_mem_nhds (show g 0-1 < g 0 by linarith))))).exists
   exact h.not_ge (l.le.trans_eq hz.symm)
 abbrev LogThresholdObstruction := p183_l28
@@ -122,7 +122,7 @@ theorem theorem_7_3_1 (o : IsOpen U) (hp : p ∈ U) (h : Harmonic u (U \ {p}))
     have i := (s (show p+(R:ℂ) ∈ closedBall p R by simp [mem_closedBall,dist_eq_norm,abs_of_pos a])).2
     simpa [mem_ball,dist_eq_norm,abs_of_pos a] using i
   obtain ⟨g,c,d,e⟩ := poissonRemainder a (s.trans inter_subset_left) h
-  have l := (g _ (mem_ball_self a)).analyticAt.continuousAt.continuousWithinAt.tendsto.div_atBot (logDown p)
+  have l := (g _ (mem_ball_self a)).1.continuousAt.continuousWithinAt.tendsto.div_atBot (logDown p)
   have j : Tendsto (fun z => (u-extension p R u) z / poleLog p z) (𝓝[≠] p) (𝓝 0) := by
     simpa [poleLog,sub_div] using t.sub l
   apply gluePoint o hp a h g
@@ -141,7 +141,7 @@ theorem exercise_7_2_13 (o : IsOpen U) (hp : p ∈ U) (k : ContinuousOn u U)
   have j : F =ᶠ[𝓝[≠] p] u := by
     filter_upwards [self_mem_nhdsWithin,(o.eventually_mem hp).filter_mono nhdsWithin_le_nhds] with z n m
     exact e ⟨m,n⟩
-  have v := tendsto_nhds_unique ((d p hp).analyticAt.continuousAt.continuousWithinAt.tendsto.congr' j)
+  have v := tendsto_nhds_unique ((d p hp).1.continuousAt.continuousWithinAt.tendsto.congr' j)
     (k.continuousAt (o.mem_nhds hp)).continuousWithinAt.tendsto
   exact harmCongr o d fun z hz => by
     by_cases b : z = p
@@ -153,7 +153,7 @@ theorem exercise_7_3_3 {A B : ℝ} (o : IsOpen U) (hp : p ∈ U)
     (d : Harmonic u U) (g : Harmonic v U)
     (e : ∀ z ∈ U \ {p}, u z-A*poleLog p z = v z-B*poleLog p z) :
     A = B ∧ EqOn u v U := by
-  have l := ((d.sub g) _ hp).analyticAt.continuousAt.continuousWithinAt.tendsto.div_atBot (logDown p)
+  have l := ((d.sub g) _ hp).1.continuousAt.continuousWithinAt.tendsto.div_atBot (logDown p)
   have t : Tendsto (fun _ : ℂ => A-B) (𝓝[≠] p) (𝓝 0) := by
     apply l.congr'
     filter_upwards [self_mem_nhdsWithin,(o.eventually_mem hp).filter_mono nhdsWithin_le_nhds,
@@ -162,15 +162,15 @@ theorem exercise_7_3_3 {A B : ℝ} (o : IsOpen U) (hp : p ∈ U)
     linarith [e z ⟨m,hz⟩]
   have a := sub_eq_zero.mp (tendsto_nhds_unique tendsto_const_nhds t)
   subst B
-  have k : EqOn u v (U \ {p}) := fun z hz => sub_right_injective.mp (e z hz)
+  have k : EqOn u v (U \ {p}) := fun z hz => sub_left_inj.mp (e z hz)
   have q : u =ᶠ[𝓝[≠] p] v := by
     filter_upwards [self_mem_nhdsWithin,(o.eventually_mem hp).filter_mono nhdsWithin_le_nhds] with z n m
     exact k ⟨m,n⟩
   refine ⟨rfl,fun z hz => ?_⟩
   by_cases b : z = p
   · subst z
-    exact tendsto_nhds_unique ((d p hp).analyticAt.continuousAt.continuousWithinAt.tendsto.congr' q)
-      (g p hp).analyticAt.continuousAt.continuousWithinAt.tendsto
+    exact tendsto_nhds_unique ((d p hp).1.continuousAt.continuousWithinAt.tendsto.congr' q)
+      (g p hp).1.continuousAt.continuousWithinAt.tendsto
   exact k ⟨hz,b⟩
 abbrev UniqueLogCoefficient := @exercise_7_3_3
 

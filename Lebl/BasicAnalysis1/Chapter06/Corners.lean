@@ -20,7 +20,7 @@ theorem example_6_2_8 :
   · intro n x _
     rw [sub_zero,abs_div,abs_of_pos (idxPos n)]
     exact div_le_div_of_nonneg_right (abs_sin_le_one _) (idxPos n).le
-  · convert (((hasDerivAt_id' x).const_mul (idx n)).sin.div_const (idx n)) using 1
+  · convert! (((hasDerivAt_id' x).const_mul (idx n)).sin.div_const (idx n)) using 1
     field_simp [(idxPos n).ne']
 abbrev SineDerivativesEscape := example_6_2_8
 
@@ -38,11 +38,12 @@ theorem example_6_2_9 :
     rw [pin,if_neg i]
     refine s.congr' (Eventually.of_forall fun n => ?_)
     have p := idxPos n
+    simp only [Pi.div_apply,Pi.add_apply,Pi.pow_apply]
     unfold bell reciprocal
     field_simp
     <;> ring
   · have p := idxPos n
-    convert (hasDerivAt_const x (1:ℝ)).div
+    convert! (hasDerivAt_const x (1:ℝ)).div
       ((((hasDerivAt_id' x).fun_pow 2).const_mul (idx n)).const_add 1) (by positivity) using 1
     unfold bellD; ring
   · by_cases i : x = 0
@@ -52,6 +53,7 @@ theorem example_6_2_9 :
     simp only [mul_zero,zero_div] at s
     refine s.congr' (Eventually.of_forall fun n => ?_)
     have p := idxPos n
+    simp only [Pi.div_apply,Pi.add_apply,Pi.pow_apply]
     unfold bellD reciprocal
     field_simp
     <;> ring
@@ -68,7 +70,7 @@ abbrev BellDerivativeNotUniform := @p239_l15
 
 theorem signedSquareD (x : ℝ) : HasDerivAt (fun t : ℝ => t*|t|) (2*|x|) x := by
   rcases lt_trichotomy x 0 with i|rfl|i
-  · convert (hasDerivAt_id' x).mul (hasDerivAt_abs_neg i) using 1
+  · convert! (hasDerivAt_id' x).mul (hasDerivAt_abs_neg i) using 1
     rw [abs_of_neg i]; ring
   · rw [hasDerivAt_iff_tendsto_slope,abs_zero,mul_zero]
     have z : Tendsto abs (𝓝[≠] (0:ℝ)) (𝓝 0) := by
@@ -77,7 +79,7 @@ theorem signedSquareD (x : ℝ) : HasDerivAt (fun t : ℝ => t*|t|) (2*|x|) x :=
     filter_upwards [self_mem_nhdsWithin] with y hy
     have : y ≠ 0 := hy
     rw [slope_def_field]; simp [this]
-  · convert (hasDerivAt_id' x).mul (hasDerivAt_abs_pos i) using 1
+  · convert! (hasDerivAt_id' x).mul (hasDerivAt_abs_pos i) using 1
     rw [abs_of_pos i]; ring
 
 def rounded (n : ℕ) (x : ℝ) := √(x^2+reciprocal n^2)
@@ -127,7 +129,7 @@ theorem p243_l06 : (∀ n, Differentiable ℝ (patch n)) ∧
       (4*reciprocal n)).differentiableAt
   rw [w]; split
   · rename_i i
-    have e : 1/(2*idx n) = reciprocal n/2 := by unfold reciprocal; ring
+    have e : 1/(2*idx n) = reciprocal n/2 := by unfold reciprocal; field_simp [(idxPos n).ne']
     rw [e]
     have q := mul_le_mul_of_nonneg_left i (idxPos n).le
     rw [recMul] at q
@@ -135,7 +137,7 @@ theorem p243_l06 : (∀ n, Differentiable ℝ (patch n)) ∧
     rw [mul_assoc,← sq,sq_abs] at k
     exact abs_le.mpr ⟨by nlinarith [recPos n,mul_nonneg (idxPos n).le (sq_nonneg x)],
       by nlinarith [abs_nonneg x,recPos n]⟩
-  · simp [(recPos n).le]
+  · simp [(idxPos n).le]
 abbrev QuadraticCornerPatch := p243_l06
 
 theorem exercise_6_2_2 :
@@ -165,7 +167,7 @@ theorem p243_l35 : (∀ n, Continuous (moving n)) ∧ PW moving (fun _ => 0) (Ic
   have i (n : ℕ) : reciprocal n/2 ∈ Ioo (0:ℝ) 1 :=
     ⟨half_pos (recPos n),by linarith [(recUnit n).2]⟩
   have z (n : ℕ) : moving n (reciprocal n/2) = 1 := by
-    simp [moving,show 2*idx n*(reciprocal n/2) = 1 by nlinarith [recMul n]]
+    rw [moving,show 2*idx n*(reciprocal n/2) = 1 by nlinarith [recMul n]]; norm_num
   refine ⟨fun n => by unfold moving; fun_prop,fun x hx => ?_,continuous_const,fun h => ?_⟩
   · rcases hx.1.eq_or_lt with e|e
     · simp [← e,Lim,moving]
@@ -175,7 +177,9 @@ theorem p243_l35 : (∀ n, Continuous (moving n)) ∧ PW moving (fun _ => 0) (Ic
     rw [recMul] at u
     exact (max_eq_right (by linarith [le_abs_self (2*idx n*x-1)] : 1-|2*idx n*x-1| ≤ 0)).symm
   · obtain ⟨n,t⟩ := p229_l35.mp h 1 one_pos
-    simpa [z] using t n le_rfl _ (Ioo_subset_Icc_self (i n))
+    have k := t n le_rfl _ (Ioo_subset_Icc_self (i n))
+    rw [z] at k
+    norm_num at k
 abbrev ContinuousMovingPeakClosed := p243_l35
 theorem exercise_6_2_5 : (∀ n, ContinuousOn (moving n) (Ioo 0 1)) ∧
     PW moving (fun _ => 0) (Ioo 0 1) ∧ ContinuousOn (fun _ => (0:ℝ)) (Ioo (0:ℝ) 1) ∧
@@ -184,7 +188,8 @@ theorem exercise_6_2_5 : (∀ n, ContinuousOn (moving n) (Ioo 0 1)) ∧
     continuousOn_const,fun h => ?_⟩
   obtain ⟨n,t⟩ := p229_l35.mp h 1 one_pos
   have k := t n le_rfl (reciprocal n/2) ⟨half_pos (recPos n),by linarith [(recUnit n).2]⟩
-  norm_num [moving,show 2*idx n*(reciprocal n/2) = 1 by nlinarith [recMul n]] at k
+  rw [moving,show 2*idx n*(reciprocal n/2) = 1 by nlinarith [recMul n]] at k
+  norm_num at k
 abbrev ContinuousMovingPeakOpen := exercise_6_2_5
 
 theorem nearbyBoth {x δ : ℝ} (hx : x ∈ Icc (0:ℝ) 1) (d : 0 < δ) :
@@ -213,7 +218,7 @@ theorem exercise_6_2_6 :
     rw [show dirichlet q = 1 from if_neg (fun h => h ⟨q,rfl⟩)] at u
     linarith
   intro n x _
-  unfold dirichlet; split <;> simp [abs_of_pos (recPos n),(recPos n).le]
+  unfold dirichlet; split <;> simp [abs_of_pos (idxPos n),(idxPos n).le]
 abbrev EverywhereDiscontinuousApproximants := exercise_6_2_6
 
 def liftRoot (n : ℕ) (x : ℝ) := √(x+reciprocal n^2)
@@ -226,7 +231,7 @@ theorem exercise_6_2_18_a : (∀ n, Chapter03.Lip (liftRoot n) (Icc 0 1)) ∧
   refine ⟨fun n => ⟨idx n,fun x hx y hy => ?_⟩,uniformMajorant example_2_1_4 ?_,?_⟩
   · have p := (h n x hx).1
     have j := (h n y hy).1
-    have q : |x-y| = |liftRoot n x-liftRoot n y|*(liftRoot n x+liftRoot n y) := by
+    have q : |x-y| = |liftRoot n x-liftRoot n y| * (liftRoot n x+liftRoot n y) := by
       rw [← abs_of_pos (show 0 < liftRoot n x+liftRoot n y by linarith [recPos n]),← abs_mul,
         mul_comm,← sq_sub_sq,(h n x hx).2,(h n y hy).2,add_sub_add_right_eq_sub]
     rw [q]

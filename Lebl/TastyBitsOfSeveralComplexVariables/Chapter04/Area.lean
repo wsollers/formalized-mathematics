@@ -21,9 +21,10 @@ private lemma far (o : IsOpen U) (b : Bornology.IsBounded U) (c : ContinuousOn g
     intro x hx
     by_cases e : g w = 0
     · simp only [D,e,zero_div,norm_zero]; positivity
-    rw [D,norm_div,norm_pow]
-    exact div_le_div₀ ((a w hw).trans (le_max_left _ _)) (by positivity)
-      (by gcongr; exact low e hx) (by positivity)
+    unfold D; rw [norm_div,norm_pow]
+    gcongr
+    · exact (a w hw).trans (le_max_left _ _)
+    · exact low e hx
   have diff : ∀ᵐ w ∂volume.restrict U, ∀ x ∈ ball z (r/2),
       HasDerivAt (fun y => g w / (w-y)) (D x w) x := by
     refine Eventually.of_forall (fun w x hx => ?_)
@@ -32,7 +33,7 @@ private lemma far (o : IsOpen U) (b : Bornology.IsBounded U) (c : ContinuousOn g
     have l := norm_pos_iff.mp ((half_pos p).trans_le (low e hx))
     simpa [D] using (hasDerivAt_const x (g w)).fun_div
       ((hasDerivAt_const x w).sub (hasDerivAt_id' x)) l
-  have m := c.aemeasurable o.measurableSet
+  have m := c.aemeasurable (μ := volume) o.measurableSet
   have i : IntegrableOn (fun _ : ℂ => max M 0 / (r/2)^2) U :=
     integrableOn_const (measure_mono (subset_closure (s := U)) |>.trans_lt
       b.isCompact_closure.measure_lt_top).ne
@@ -40,7 +41,7 @@ private lemma far (o : IsOpen U) (b : Bornology.IsBounded U) (c : ContinuousOn g
     (F := fun x w => g w / (w-x)) (F' := D) (ball_mem_nhds z (half_pos p))
     (Eventually.of_forall fun _ => (m.div (by measurability)).aestronglyMeasurable)
     (exercise_4_1_1 o b c a z) (m.div (by measurability)).aestronglyMeasurable bound i diff
-  exact differentiableAt_const.mul d.2.differentiableAt
+  exact (differentiableAt_const _).mul d.2.differentiableAt
 
 private lemma area_sub (o : IsOpen U) (b : Bornology.IsBounded U) (c : ContinuousOn g U)
     (a : ∀ w ∈ U, ‖g w‖ ≤ M) {h : ℂ → ℂ} (d : Continuous h) :
@@ -59,7 +60,7 @@ private lemma far_sub (o : IsOpen U) (b : Bornology.IsBounded U) (c : Continuous
     (norm_sub_le _ _).trans (add_le_add (a w hw) (u w (subset_closure hw))))
     (by filter_upwards [e] with w hw; simp [hw])
 
-private lemma local_cut (o : IsOpen U) (hz : z ∈ U) {m : WithTop ℕ∞}
+private lemma local_cut (o : IsOpen U) (hz : z ∈ U) {m : ℕ∞}
     (s : ContDiffOn ℝ m f U) :
     ∃ h : ℂ → ℂ, ContDiff ℝ m h ∧ HasCompactSupport h ∧ tsupport h ⊆ U ∧ f =ᶠ[𝓝 z] h := by
   obtain ⟨r,p,t⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (o.mem_nhds hz)
@@ -77,7 +78,7 @@ private lemma local_cut (o : IsOpen U) (hz : z ∈ U) {m : WithTop ℕ∞}
     exact fun w hw e => hw (by simp [h,show a w = 0 from e])
   refine ⟨h,contDiff_iff_contDiffAt.mpr (fun w => ?_),k,sub,?_⟩
   · by_cases e : w ∈ U
-    · exact (ofRealCLM.contDiff.comp a.contDiff).contDiffAt.mul (s.contDiffAt (o.mem_nhds e))
+    · exact (show ContDiffAt ℝ m (fun z => (a z:ℂ)) w from ofRealCLM.contDiff.contDiffAt.comp w a.contDiff.contDiffAt).mul (s.contDiffAt (o.mem_nhds e))
     exact contDiffAt_const.congr_of_eventuallyEq
       (notMem_tsupport_iff_eventuallyEq.mp (fun u => e (sub u)))
   filter_upwards [closedBall_mem_nhds z a.rIn_pos] with w hw
@@ -108,7 +109,7 @@ theorem lemma_4_4_6 (o : IsOpen U) (b : Bornology.IsBounded U)
     have eq : Dbar (potential L h) z = g z :=
       (exercise_4_2_2 m (e.of_le (by simp)) k (L 1) (L I) z).trans
         ((p133_l63 m (e.of_le (by simp)) k z).trans l.eq_of_nhds.symm)
-    obtain ⟨W,y,w,j⟩ := mem_nhds_iff.mp l.eventuallyEq_nhds
+    obtain ⟨W,y,w,j⟩ := _root_.mem_nhds_iff.mp l.eventuallyEq_nhds
     have c : DifferentiableOn ℂ (areaTerm U g - potential L h) W := by
       rw [← show areaTerm U h = potential L h from q]
       exact fun x hx => (far_sub o b s.continuousOn (fun w hw => a w (subset_closure hw))
@@ -137,7 +138,7 @@ theorem p141_l24 (o : IsOpen U) (b : Bornology.IsBounded U)
       conjCLE.toContinuousLinearMap.comp (fderiv ℝ f z) :=
     (conjCLE.toContinuousLinearMap.hasFDerivAt.comp z df.hasFDerivAt).fderiv
   have m : Dbar f z = conj (g z) := e hz
-  simpa [Dbar,p007_l61,Dz,p007_l49,q,sub_eq_add_neg] using congrArg conj m
+  simpa [Dbar,p007_l61,Dz,p007_l49,q,sub_eq_add_neg,map_ofNat] using congrArg conj m
 abbrev ConjugateAreaSolution := @p141_l24
 
 private lemma small_disc (ε : ℝ) (p : 0 < ε) (C : ℝ) :
@@ -163,7 +164,7 @@ private lemma small_disc (ε : ℝ) (p : 0 < ε) (C : ℝ) :
     simpa using l
   have l : Tendsto (fun r => C * ∫ w, W r w) (𝓝[>] 0) (𝓝 0) := by
     simpa using t.const_mul C
-  exact (self_mem_nhdsWithin.and (l.eventually (gt_mem_nhds p))).exists
+  exact ((eventually_mem_set.mpr self_mem_nhdsWithin).and (l.eventually (gt_mem_nhds p))).exists
 
 theorem p131_l81 (o : IsOpen U) (b : Bornology.IsBounded U) (c : ContinuousOn g U)
     (a : ∀ w ∈ U, ‖g w‖ ≤ M) : Continuous (areaTerm U g) := by
@@ -178,7 +179,7 @@ theorem p131_l81 (o : IsOpen U) (b : Bornology.IsBounded U) (c : ContinuousOn g 
   let h (w : ℂ) := (χ w : ℂ) * g w
   have hc : ContinuousOn h U := (continuous_ofReal.comp χ.continuous).continuousOn.mul c
   have ha (w) (hw : w ∈ U) : ‖h w‖ ≤ C := by
-    rw [h,norm_mul,norm_real,Real.norm_of_nonneg χ.nonneg]
+    unfold h; rw [norm_mul,norm_real,Real.norm_of_nonneg χ.nonneg]
     exact (mul_le_of_le_one_left (norm_nonneg _) χ.le_one).trans ((a w hw).trans (le_max_left _ _))
   have d := far o b (c.sub hc) (M := M+C)
     (fun w hw => (norm_sub_le _ _).trans (add_le_add (a w hw) (ha w hw)))
@@ -200,7 +201,7 @@ theorem p131_l81 (o : IsOpen U) (b : Bornology.IsBounded U) (c : ContinuousOn g 
         by_cases l : dist w z < r/2
         · have v : w-y ∈ ball (0:ℂ) r := mem_ball_zero_iff.mpr (by
             rw [← dist_eq_norm_sub]; linarith [dist_triangle w z y,dist_comm z y])
-          rw [W,indicator_of_mem v]
+          unfold W; rw [indicator_of_mem v]
           exact mul_le_mul_of_nonneg_right (ha w e) (by positivity)
         simp only [h,χ.zero_of_le_dist (not_lt.mp l),ofReal_zero,zero_mul,norm_zero]
         exact mul_nonneg pc non
@@ -233,8 +234,8 @@ theorem exercise_4_1_3_a (o : IsOpen U) (b : Bornology.IsBounded U)
   have q := p131_l81 o b (c.mono sub) (fun w hw => a w (subset_closure hw))
   refine ⟨f - areaTerm U (Dbar f),⟨fun z hz => ?_,
     (d.continuousOn.mono t).sub q.continuousOn⟩,fun z hz => by simp [h hz]⟩
-  obtain ⟨l,e,k,r,m⟩ := local_cut o hz (d.mono sub)
-  have cont := e.continuous_fderiv le_rfl
+  obtain ⟨l,e,k,r,m⟩ := local_cut (m := 1) o hz (d.mono sub)
+  have cont := e.continuous_fderiv one_ne_zero
   have cl : Continuous (Dbar l) := ((cont.clm_apply continuous_const).add
     (continuous_const.mul (cont.clm_apply continuous_const))).div_const _
   have eq : areaTerm U (Dbar l) = l := by

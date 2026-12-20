@@ -201,7 +201,8 @@ theorem example_5_23_counterexample :
     Tendsto (scalarPrefixes (fun n => (0 : ℝ) ^ n)) atTop (𝓝 1) ∧
     ¬ ∃ s < (1 : ℝ), Tendsto (scalarPrefixes (fun n => (0 : ℝ) ^ n)) atTop (𝓝 s) := by
   have h : Tendsto (scalarPrefixes (fun n => (0 : ℝ) ^ n)) atTop (𝓝 1) := by
-    simpa [scalarPrefixes] using (hasSum_geometric_of_lt_one le_rfl zero_lt_one).tendsto_sum_nat
+    unfold scalarPrefixes
+    simpa using (hasSum_geometric_of_lt_one le_rfl zero_lt_one).tendsto_sum_nat
   exact ⟨h, fun ⟨_, hs, ht⟩ => hs.ne (tendsto_nhds_unique ht h)⟩
 
 abbrev ZeroRadiusMajorant := example_5_23_counterexample

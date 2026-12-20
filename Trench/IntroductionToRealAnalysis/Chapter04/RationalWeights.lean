@@ -34,7 +34,7 @@ lemma evalStep (p : P ≠ 0) : Lim (fun n => P.eval (↑(n+1:ℕ))/P.eval (n:ℝ
   rw [div_self (leadingCoeff_ne_zero.mpr p),add_zero,one_pow,mul_one] at t
   refine t.congr' ?_
   filter_upwards [eventually_gt_atTop 0,eventualEval p] with n hn en
-  simp only [Function.comp_apply,Nat.cast_add,Nat.cast_one]
+  simp only [Pi.div_apply,Pi.mul_apply,Pi.pow_apply,Function.comp_apply,Nat.cast_add,Nat.cast_one]
   rw [show 1+1/(n:ℝ) = (n+1)/n by field_simp,div_pow]
   field_simp
 
@@ -46,6 +46,7 @@ lemma weightRadius (p : P ≠ 0) (q : Q ≠ 0) : Radius (Power (weight P Q)) 1 :
     norm_num at k
     refine k.congr' (Eventually.of_forall fun n => ?_)
     rw [ratio,← abs_div,weight,weight,div_div_div_comm]
+    push_cast; rfl
   simpa using (theorem_4_5_3 h).2.2 1 one_pos t
 
 lemma insideMult (t : seriesConv (Power u r)) (g : Radius (Power v) 1)
@@ -95,7 +96,7 @@ theorem exercise_4_5_4_corrected (p : P ≠ 0) (q : Q ≠ 0) (u : ℕ → ℝ) :
 lemma weightSquares (q : Q ≠ 0) (d : P.natDegree+2 ≤ Q.natDegree) :
     absolute (weight P Q) := by
   by_cases p : P = 0
-  · subst P; exact absoluteBridge.mpr (by simp [weight])
+  · subst P; exact absoluteBridge.mpr (by unfold weight; simp)
   obtain ⟨C,h⟩ := proposition_2_1_7 ⟨_,(normalizedEval p).div (normalizedEval q)
     (leadingCoeff_ne_zero.mpr q)⟩
   apply squareMajor C
@@ -104,6 +105,7 @@ lemma weightSquares (q : Q ≠ 0) (d : P.natDegree+2 ≤ Q.natDegree) :
   have j : 0 < (n:ℝ) := one_pos.trans_le k
   rw [le_div_iff₀ (by positivity)]
   refine le_trans ?_ (h n)
+  simp only [Pi.div_apply]
   rw [weight,div_div_div_comm,div_eq_mul_inv _ ((n:ℝ)^P.natDegree/(n:ℝ)^Q.natDegree),
     inv_div,abs_mul]
   apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
@@ -139,7 +141,7 @@ lemma simpleWeight (p : P ≠ 0) (q : Q ≠ 0) (d : Q.natDegree = P.natDegree+1)
   let D := X*P-C c*Q
   have t : absolute (weight D (X*Q)) := by
     by_cases z : D = 0
-    · simp only [z]; exact absoluteBridge.mpr (by simp [weight])
+    · simp only [z]; exact absoluteBridge.mpr (by unfold weight; simp)
     have v := mul_ne_zero (X_ne_zero (R := ℝ)) p
     have w := mul_ne_zero (C_ne_zero.mpr k) q
     have e : (X*P).natDegree = Q.natDegree := by rw [natDegree_mul X_ne_zero p,natDegree_X,d,add_comm]
@@ -154,12 +156,12 @@ lemma simpleWeight (p : P ≠ 0) (q : Q ≠ 0) (d : Q.natDegree = P.natDegree+1)
   refine absoluteBridge.mpr ((absoluteBridge.mp t).congr_atTop ?_)
   filter_upwards [eventualEval q,eventually_gt_atTop 0] with n en hn
   simp only [weight,D,eval_sub,eval_mul,eval_X,eval_C,c]
-  field_simp; ring
+  field_simp <;> ring
 
 lemma signedHarmonic (h : |r| = 1) :
     seriesConv (fun n : ℕ => 1/(n:ℝ)*r^n) ↔ r = -1 := by
   rcases (abs_eq one_pos.le).mp h with z|z
-  · subst r; simp [harmonicFails]
+  · subst r; simp only [one_pow,mul_one,iff_of_false harmonicFails (by norm_num : (1:ℝ) ≠ -1)]
   subst r
   simpa [one_div,div_eq_mul_inv,mul_comm] using
     (show seriesConv (fun n => (-1:ℝ)^n/n) from exercise_4_3_21_b.2.2.1)
@@ -175,7 +177,7 @@ lemma simpleUnit (p : P ≠ 0) (q : Q ≠ 0) (d : Q.natDegree = P.natDegree+1)
     refine ⟨c⁻¹*(b+(-1)*s),?_⟩
     convert scaleOrdered c⁻¹ (addOrdered l (scaleOrdered (-1) t)) using 1
     ext n; simp only [Power,p106_l65,← show c = P.leadingCoeff/Q.leadingCoeff from rfl]
-    field_simp; ring
+    field_simp <;> ring
   rintro ⟨b,l⟩
   refine ⟨s+c*b,?_⟩
   convert addOrdered t (scaleOrdered c l) using 1

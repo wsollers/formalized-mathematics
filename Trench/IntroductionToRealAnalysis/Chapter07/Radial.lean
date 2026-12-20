@@ -23,7 +23,7 @@ lemma radial {a b v : ℝ} (ha : 0 ≤ a) (hb : a ≤ b) (g : ℝ → ℝ) (c : 
     (by unfold radiusSq; fun_prop)
   have h := pairIntegral a b 0 (2*π) (fun r => g (r^2)*r) (fun _ => 1)
   simp only [mul_one,setIntegral_const,smul_eq_mul,Real.volume_real_Icc_of_le two_pi_pos.le,
-    sub_zero,integral_Icc_eq_integral_Ioc,← intervalIntegral.integral_of_le hb,
+    sub_zero,integral_Icc_eq_integral_Ioc (x := a),← intervalIntegral.integral_of_le hb,
     ← continuousBridge hb (show ContinuousOn (fun r => g (r^2)*r) (Icc a b) by fun_prop),p.2] at h
   exact ⟨r,e.trans (by simp_rw [polarSq]; exact h)⟩
 
@@ -40,7 +40,7 @@ theorem example_7_3_7_corrected {a b : ℝ} (ha : 0 < a) (hb : a ≤ b) :
   have p : Has (fun r => exp ((r^2)^2)*r^2*r) a b ((exp (b^4)-exp (a^4))/4) := by
     refine calcArea (fun r => exp ((r^2)^2)/4) hb (by fun_prop) ?_ ?_
     · intro r _
-      convert ((((hasDerivAt_id' r).pow 2).pow 2).exp).div_const 4 using 1
+      convert! ((((hasDerivAt_id' r).pow 2).pow 2).exp).div_const 4 using 1
       norm_num; ring
     rw [← pow_mul,← pow_mul]; norm_num; ring
   rw [funext quarticIdentity]
@@ -70,7 +70,7 @@ def signs (u v : ℝ) := diagonal (![u,v] : Plane)
 lemma quarterData {a b : ℝ} (ha : 0 ≤ a) (hb : a ≤ b) :
     IsCompact (quarter a b) ∧ Jordan (quarter a b) := by
   have w := compactRing ha hb
-  have h := w.1.inter_right ((isClosed_le continuous_const (continuous_apply 0)).inter
+  have h : IsCompact (quarter a b) := w.1.inter_right ((isClosed_le continuous_const (continuous_apply 0)).inter
     (isClosed_le continuous_const (continuous_apply 1)))
   refine ⟨h,fromBoundary h.isBounded (null_frontier_inter (nullBoundary w.2) ?_)⟩
   apply null_frontier_inter
@@ -92,7 +92,7 @@ theorem exercise_7_3_12 {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (u v : ℝ)
   have e (x : Plane) : quarticDensity (signs u v *ᵥ x) = quarticDensity x := by
     have l : u^2 = 1 := by rw [← sq_abs,hu,one_pow]
     have r : v^2 = 1 := by rw [← sq_abs,hv,one_pow]
-    simp [quarticIdentity,radiusSq,signs,mul_pow,l,r]
+    simp [quarticIdentity,radiusSq,signs,mul_pow,l,r,Matrix.mulVec,dotProduct,Fin.sum_univ_two,Matrix.diagonal_apply]
   have t := linearFormula k j (A := signs u v)
     (fun z => by simp [z] at d) c.continuousOn
   rw [t.2,regionBridge j (compactRegion k j c.continuousOn),d,one_mul]
@@ -100,11 +100,11 @@ theorem exercise_7_3_12 {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (u v : ℝ)
 
 theorem exercise_7_2_18_a :
     let S := column (annulus 0 2) radiusSq (fun x => 8-radiusSq x)
-    Jordan S ∧ Content S = 16*π := by
+    Jordan S ∧ Lebl.BasicAnalysis2.Chapter10.Content S = 16*π := by
   intro S
   have h : (0:ℝ) ≤ 2 := by norm_num
   have p : Has (fun r => (8-2*r^2)*r) 0 2 8 := by
-    convert mixedPowers h 8 (-2) 1 3 using 1
+    convert! mixedPowers h 8 (-2) 1 3 using 1
     · funext r; ring
     norm_num
   obtain ⟨r,e⟩ := radial le_rfl h (fun t => 8-2*t) (by fun_prop) p
@@ -112,22 +112,22 @@ theorem exercise_7_2_18_a :
   have l : Continuous radiusSq := by unfold radiusSq; fun_prop
   exact integrateColumn k j l.continuousOn (continuous_const.sub l).continuousOn
     (F := fun _ => 1) continuousOn_const (fun x hx => by
-      convert constant (show radiusSq x ≤ 8-radiusSq x by linarith [hx.2]) 1 using 1; ring)
+      convert! constant (show radiusSq x ≤ 8-radiusSq x by linarith [hx.2]) 1 using 1; ring)
     r (e.trans (by ring))
 
 theorem exercise_7_3_20 :
     let S := column (annulus 0 2) (fun _ => 0) (fun x => √(radiusSq x))
-    Jordan S ∧ Content S = 16*π/3 := by
+    Jordan S ∧ Lebl.BasicAnalysis2.Chapter10.Content S = 16*π/3 := by
   intro S
   have h : (0:ℝ) ≤ 2 := by norm_num
   have p : Has (fun r => √(r^2)*r) 0 2 (8/3) := by
     refine calcArea (fun t => t^3/3) h (by fun_prop) ?_ (by norm_num)
     intro t ht
     rw [sqrt_sq ht.1.le]
-    convert ((hasDerivAt_id' t).pow 3).div_const 3 using 1 <;> norm_num <;> ring
+    convert! ((hasDerivAt_id' t).pow 3).div_const 3 using 1 <;> norm_num <;> ring
   obtain ⟨r,e⟩ := radial le_rfl h sqrt continuous_sqrt p
   obtain ⟨k,j⟩ := compactRing le_rfl h
-  exact integrateColumn k j continuousOn_const (by unfold radiusSq; fun_prop)
+  exact integrateColumn k j continuousOn_const (show ContinuousOn (fun x => √(radiusSq x)) (annulus 0 2) by unfold radiusSq; fun_prop)
     (F := fun _ => 1) continuousOn_const
     (fun x _ => by simpa using constant (sqrt_nonneg (radiusSq x)) 1) r (e.trans (by ring))
 
@@ -135,12 +135,12 @@ theorem example_7_3_3_polar :
     twice 0 π (fun _ => 0) (fun t => 1-cos t) (fun t r => (r*sin t)*r) (4/3) := by
   refine rows (fun t => sin t*(1-cos t)^3/3) ?_ ?_
   · intro t _
-    convert power (sub_nonneg.mpr (cos_le_one t)) (sin t) 2 using 1
+    convert! power (sub_nonneg.mpr (cos_le_one t)) (sin t) 2 using 1
     · funext r; ring
     norm_num
   refine calcArea (fun t => (1-cos t)^4/12) pi_pos.le (by fun_prop) ?_ (by norm_num)
   intro t _
-  convert (((hasDerivAt_cos t).const_sub 1).pow 4).div_const 12 using 1 <;> norm_num <;> ring
+  convert! (((hasDerivAt_cos t).const_sub 1).pow 4).div_const 12 using 1 <;> norm_num <;> ring
 
 theorem exercise_7_3_19_radial :
     Has (fun r => exp (r^2)/r*r^2) 3 5 ((exp 25-exp 9)/2) := by
@@ -150,8 +150,8 @@ theorem exercise_7_3_19_radial :
       (by fun_prop)) ?_ (by norm_num; ring)
   intro r hr
   have p := n r (Ioo_subset_Icc_self hr)
-  convert (((hasDerivAt_id' r).pow 2).exp).div_const 2 using 1
-  norm_num; field_simp; ring
+  convert! (((hasDerivAt_id' r).pow 2).exp).div_const 2 using 1
+  norm_num <;> field_simp <;> ring
 
 abbrev AnnularQuarticExponential := @example_7_3_7_corrected -- 521:49-523:26
 abbrev ReversedRadiiGiveEmptyRegion := @example_7_3_7_counterexample -- 521:49-523:26

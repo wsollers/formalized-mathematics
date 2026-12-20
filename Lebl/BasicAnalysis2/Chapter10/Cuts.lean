@@ -27,10 +27,11 @@ private lemma verticalCut {a b c d : ℝ} (h : a < b) (k : c < d)
     (x 0 ∈ Ioo a b ∧ x 1 ∈ Ioo c (-√(r^2-x 0^2)))
   constructor
   · rintro ⟨v,⟨p,q⟩,l⟩
-    exact ⟨v,p,lt_neg_comm.mp ((Real.sqrt_lt' (neg_pos.mpr q)).mpr (by linarith))⟩
+    exact ⟨v,p,by linarith [(Real.sqrt_lt' (neg_pos.mpr q)).mpr (by linarith : r^2-x 0^2 < (-x 1)^2)]⟩
   rintro ⟨v,p,q⟩
-  have t := (sqrt_nonneg _).trans_lt (lt_neg_comm.mp q)
-  exact ⟨v,⟨p,by linarith⟩,by linarith [(Real.sqrt_lt' t).mp (lt_neg_comm.mp q)]⟩
+  have w : √(r^2-x 0^2) < -x 1 := by linarith
+  have t := (sqrt_nonneg _).trans_lt w
+  exact ⟨v,⟨p,by linarith⟩,by linarith [(Real.sqrt_lt' t).mp w]⟩
 
 theorem p131_l23 {a b c d : ℝ} (h : a < b) (k : c < d)
     (s : a = 0 ∨ b = 0) (t : c = 0 ∨ d = 0) (r : ℝ) : TypeIII (cut a b c d r) := by
@@ -67,9 +68,9 @@ theorem p131_l21 {a b c d r : ℝ} (h : a < 0) (k : 0 < b) (p : 0 < r)
   obtain ⟨y,cy,yr⟩ := exists_between l
   obtain ⟨z,rz,zd⟩ := exists_between m
   have lo : (![0,y] : Plane) ∈ cut a b c d r :=
-    ⟨⟨h,k⟩,⟨cy,by linarith⟩,by change r^2 < (0:ℝ)^2 + y^2; nlinarith⟩
+    ⟨⟨h,k⟩,⟨cy,by change y < d; linarith⟩,by change r^2 < (0:ℝ)^2 + y^2; nlinarith⟩
   have hi : (![0,z] : Plane) ∈ cut a b c d r :=
-    ⟨⟨h,k⟩,⟨by linarith,zd⟩,by change r^2 < (0:ℝ)^2 + z^2; nlinarith⟩
+    ⟨⟨h,k⟩,⟨by change c < z; linarith,zd⟩,by change r^2 < (0:ℝ)^2 + z^2; nlinarith⟩
   rw [e] at lo hi
   have one : f 0 < y := lo.2.1
   have two : z < g 0 := hi.2.2
@@ -84,7 +85,8 @@ private lemma axial (a b : ℝ) :
     Work angular (row 0) a b = 0 ∧ Work angular (col 0) a b = 0 := by
   have z : area (fun _ => 0) a b = 0 := by
     simpa using everywhere (F := fun _ => (0:ℝ)) continuous_const (fun t => hasDerivAt_const t 0) a b
-  simp [Work,definition_9_2_9,Chapter09.integral,Chapter09.pull,pairing,angular,
+  unfold Work definition_9_2_9 Chapter09.integral Chapter09.pull
+  simp [pairing,angular,
     (rowDeriv _ _).deriv,(colDeriv _ _).deriv,row,col,plane,Fin.sum_univ_two,z]
 
 theorem p131_l25 {a b c d r : ℝ} (h : a < 0) (k : 0 < b) (l : c < 0) (m : 0 < d)

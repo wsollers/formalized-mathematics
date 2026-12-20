@@ -67,6 +67,7 @@ theorem p087_l44 (n : ℕ) (h : 1 < n) (hz : z ∈ disc) (v : z ≠ 0) :
   refine ⟨?_,?_,tendsto_pow_atTop_nhds_zero_of_norm_lt_one hz⟩
   · rw [norm_pow]
     simpa using pow_lt_pow_right_of_lt_one₀ (norm_pos_iff.mpr v) (show ‖z‖ < 1 from hz) h
+  change deriv ((fun x : ℂ => x) ^ n) 0 = 0
   rw [((hasDerivAt_id' (0:ℂ)).pow n).deriv]
   simp [show n-1 ≠ 0 by omega]
 abbrev StrictPowerExample := @p087_l44
@@ -82,6 +83,7 @@ theorem p087_l47 (M : ℝ) : ∃ n : ℕ, 1 < n ∧ ∃ z ∈ disc,
     (j.eventually (lt_mem_nhds v))).exists
   refine ⟨n,by exact_mod_cast (lt_of_le_of_lt (le_max_right _ _) h),
     x,by simp [disc,abs_of_pos hx.1,hx.2],?_⟩
+  change M < ‖deriv ((fun x : ℂ => x) ^ n) (x:ℂ)‖
   rw [((hasDerivAt_id' (x:ℂ)).pow n).deriv]
   simpa [g,norm_mul,norm_pow,abs_of_pos hx.1] using k
 abbrev UnboundedPowerSlopes := p087_l47
@@ -99,7 +101,9 @@ private lemma cayleySchwarz (d : Holomorphic f upper) (m : MapsTo f upper upper)
     (b.mapsTo.comp (m.comp n)) (by simp [F,q,e,p])
   constructor
   · intro z hz
-    simpa [F,i.1 hz] using j.1 _ (b.mapsTo hz)
+    have A := j.1 (cay z) (b.mapsTo hz)
+    simp only [F, Function.comp_apply,i.1 hz] at A
+    simpa [cay] using A
   have l := (p035_l26 (isOpen_lt continuous_const continuous_im) h k b.mapsTo i.1 t).1
   rw [p] at l
   have D := (h _ (m (n zeroDisc))).hasDerivAt.comp 0
@@ -124,7 +128,7 @@ theorem p088_l15 (o : IsOpen U) (d : Holomorphic f U) (m : MapsTo f U U)
     MapsTo f^[n] U U ∧ Holomorphic f^[n] U ∧ f^[n] p = p ∧
       HasDerivAt f^[n] ((deriv f p)^n) p := by
   induction n with
-  | zero => exact ⟨mapsTo_id,fun _ _ => differentiableAt_id,rfl,by simpa using hasDerivAt_id p⟩
+  | zero => exact ⟨mapsTo_id U,fun _ _ => differentiableAt_id,rfl,by simpa using hasDerivAt_id p⟩
   | succ n ih =>
     rw [Function.iterate_succ',pow_succ']
     refine ⟨m.comp ih.1,fun w hw => (d _ (ih.1 hw)).comp _ (ih.2.1 _ hw),
@@ -154,6 +158,7 @@ theorem exercise_3_5_3_c :
   refine ⟨⟨fun z => 2*z,by fun_prop,by simp,?_⟩,
     ⟨fun z => z + z^2,by fun_prop,by simp,?_,by norm_num⟩⟩
   · rw [((hasDerivAt_id' (0:ℂ)).const_mul 2).deriv]; norm_num
+  change deriv ((fun x : ℂ => x) + (fun x : ℂ => x)^2) 0 = 1
   rw [((hasDerivAt_id' (0:ℂ)).add ((hasDerivAt_id' (0:ℂ)).pow 2)).deriv]; norm_num
 abbrev UnboundedCounterexamples := exercise_3_5_3_c
 
@@ -173,7 +178,7 @@ lemma shiftD (ha : a ∈ disc) (hz : ‖z‖ ≤ 1) :
   have h := ((hasDerivAt_id' z).sub_const a).div
     ((hasDerivAt_const z 1).sub ((hasDerivAt_id' z).const_mul (conj a))) (denom ha hz)
   apply h.congr_deriv
-  rw [← Complex.conj_mul']; ring
+  simp only [Pi.sub_apply,Pi.mul_apply,← Complex.conj_mul']; ring
 
 theorem exercise_3_5_4_i (ha : a ∈ disc) :
     Shift a a = 0 ∧ Shift a 0 = -a ∧ deriv (Shift a) 0 = 1-(‖a‖:ℂ)^2 ∧
@@ -220,8 +225,11 @@ lemma shiftUndo (ha : a ∈ disc) (hz : ‖z‖ ≤ 1) : Shift (-a) (Shift a z) 
       simp only [Shift,p088_l29,map_neg]; field_simp [denom ha hz]; ring]
     exact div_ne_zero h (denom ha hz)
   rw [Shift,p088_l29,div_eq_iff k]
-  simp only [Shift,p088_l29,map_neg]
-  field_simp [denom ha hz]; ring
+  rw [show 1-conj (-a)*Shift a z = (1-conj a*a)/(1-conj a*z) by
+    simp only [Shift,p088_l29,map_neg]; field_simp [denom ha hz]; ring]
+  simp only [Shift,p088_l29, sub_neg_eq_add]
+  rw [← mul_div_assoc, ← eq_sub_iff_add_eq, div_sub' (denom ha hz)]
+  congr 1; ring
 
 lemma undo (ha : a ∈ disc) (hz : z ∈ disc) : Shift (-a) (Shift a z) = z :=
   shiftUndo ha (show ‖z‖ < 1 from hz).le
@@ -234,8 +242,7 @@ theorem exercise_3_5_4_ii (ha : a ∈ disc) :
   constructor
   · refine Subset.antisymm (image_subset_iff.mpr fun z hz => shiftSphere ha hz) ?_
     intro z hz
-    exact ⟨_,shiftSphere (negDisc ha) hz,by simpa using
-      shiftUndo (negDisc ha) (show ‖z‖ ≤ 1 by simpa [mem_sphere] using (mem_sphere.mp hz).le)⟩
+    exact ⟨_,shiftSphere (negDisc ha) hz,by simpa using shiftUndo (negDisc ha) (show ‖z‖ ≤ 1 by simpa [mem_sphere] using (mem_sphere.mp hz).le)⟩
   exact Subset.antisymm (image_subset_iff.mpr (shiftMaps ha)) fun z hz =>
     ⟨_,shiftMaps (negDisc ha) hz,redo ha hz⟩
 abbrev ShiftImages := @exercise_3_5_4_ii

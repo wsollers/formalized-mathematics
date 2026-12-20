@@ -46,7 +46,7 @@ lemma halve [Nonempty ι] (i : ι) (b : ι → Bool) (bi : b i = true)
 theorem example_7_3_4 {a : ℝ} (p : 0 < a) :
     let S := {x : X (Fin 3) | (x 0)^2+(x 1)^2+(x 2)^2 ≤ a^2 ∧
       0 ≤ x 0 ∧ 0 ≤ x 1 ∧ 0 ≤ x 2}
-    Jordan S ∧ Content S = π*a^3/6 := by
+    Jordan S ∧ Lebl.BasicAnalysis2.Chapter10.Content S = π*a^3/6 := by
   intro S
   let B := {x : X (Fin 3) | (x 0)^2+(x 1)^2+(x 2)^2 ≤ a^2}
   have E : B = {x : X (Fin 3) | (x 0)^2/a^2+(x 1)^2/a^2+(x 2)^2/a^2 ≤ 1} := by
@@ -85,15 +85,15 @@ lemma radialQuarter {a v : ℝ} (p : 0 ≤ a) (g : ℝ → ℝ) (c : Continuous 
 
 theorem exercise_7_2_18_d :
     let S := column (quarter 0 1) (fun _ => 0) (fun x => 4-4*radiusSq x)
-    Jordan S ∧ Content S = π/2 := by
+    Jordan S ∧ Lebl.BasicAnalysis2.Chapter10.Content S = π/2 := by
   intro S
   have p : Has (fun r => (4-4*r^2)*r) 0 1 1 := by
-    convert mixedPowers zero_le_one 4 (-4) 1 3 using 1
+    convert! mixedPowers zero_le_one 4 (-4) 1 3 using 1
     · funext x; ring
     norm_num
   obtain ⟨r,e⟩ := radialQuarter zero_le_one (fun t => 4-4*t) (by fun_prop) p
   obtain ⟨k,j⟩ := quarterData le_rfl zero_le_one
-  exact integrateColumn k j continuousOn_const (by unfold radiusSq; fun_prop)
+  exact integrateColumn k j continuousOn_const (show ContinuousOn (fun x => 4-4*radiusSq x) (quarter 0 1) by unfold radiusSq; fun_prop)
     (F := fun _ => 1) continuousOn_const
     (fun x hx => by simpa using constant (show 0 ≤ 4-4*radiusSq x by linarith [hx.1.2]) 1)
     r (by simpa using e)
@@ -107,9 +107,9 @@ lemma planeRows {T : Set Plane} {a b v : ℝ} {l u g : ℝ → ℝ}
   let σ : PairAxis ≃ Fin 2 := finSumFinEquiv
   let w := MeasurableEquiv.piCongrLeft (fun _ : Fin 2 => ℝ) σ
   have left (x : X PairAxis) : w x 0 = x (.inl 0) :=
-    MeasurableEquiv.piCongrLeft_apply_apply σ x (.inl 0)
+    MeasurableEquiv.piCongrLeft_apply_apply (β := fun _ : Fin 2 => ℝ) σ x (.inl 0)
   have right (x : X PairAxis) : w x 1 = x (.inr 0) :=
-    MeasurableEquiv.piCongrLeft_apply_apply σ x (.inr 0)
+    MeasurableEquiv.piCongrLeft_apply_apply (β := fun _ : Fin 2 => ℝ) σ x (.inr 0)
   have z : w ⁻¹' T = region a b l u := by
     ext x
     simp only [mem_preimage,k,region,column,mem_setOf_eq,segmentMem,base,height,left,right]
@@ -127,12 +127,12 @@ theorem exercise_7_3_22_a :
   have v : Has (fun r => g (r^2)*r) 0 2 (log 5/2) := by
     refine calcArea (fun r => log (1+r^2)/2) (by norm_num)
       (by fun_prop) ?_ (by norm_num)
-      ((continuous_const.add (continuous_id.pow 2)).log (by intro; positivity) |>.div_const 2
+      ((continuous_const.add (continuous_id.pow 2)).log (by intro t; change 1+t^2 ≠ 0; positivity) |>.div_const 2
         |>.continuousOn)
     intro r _
     unfold g
     rw [abs_of_nonneg (sq_nonneg r)]
-    convert ((((hasDerivAt_id' r).pow 2).const_add 1).log (by positivity)).div_const 2 using 1
+    convert! ((((hasDerivAt_id' r).pow 2).const_add 1).log (by change 1+r^2 ≠ 0; positivity)).div_const 2 using 1
     norm_num; ring
   obtain ⟨r,e⟩ := radialQuarter (by norm_num : (0:ℝ) ≤ 2) g c v
   let Q := quarter 0 2
@@ -152,9 +152,9 @@ theorem exercise_7_3_22_a :
   let w := MeasurableEquiv.piCongrLeft (fun _ : Fin 2 => ℝ) σ
   have m : MeasurePreserving w := volume_measurePreserving_piCongrLeft _ σ
   have l (x : Plane) : w x 1 = x 0 := by
-    simpa [σ] using MeasurableEquiv.piCongrLeft_apply_apply σ x 0
+    simpa [σ] using MeasurableEquiv.piCongrLeft_apply_apply (β := fun _ : Fin 2 => ℝ) σ x 0
   have j (x : Plane) : w x 0 = x 1 := by
-    simpa [σ] using MeasurableEquiv.piCongrLeft_apply_apply σ x 1
+    simpa [σ] using MeasurableEquiv.piCongrLeft_apply_apply (β := fun _ : Fin 2 => ℝ) σ x 1
   have z : w ⁻¹' S = T := by
     ext x; simp [S,T,Q,quarter,annulus,radiusSq,l,j,add_comm,and_comm]
   have B := setIntegral_map_equiv (μ := volume) w f S
@@ -179,7 +179,8 @@ theorem exercise_7_3_22_a :
     rintro ⟨⟨p,q⟩,b,d⟩
     have y := sq_sqrt (show 0 ≤ 4-(x 0)^2 by nlinarith)
     exact ⟨⟨⟨by norm_num; positivity,by nlinarith⟩,p,p.trans b⟩,b⟩
-  simpa only [g,abs_of_nonneg (add_nonneg (sq_nonneg _) (sq_nonneg _))] using
+  have nn (x y : ℝ) : |x^2+y^2| = x^2+y^2 := abs_of_nonneg (by positivity)
+  simpa only [g,nn] using!
     (planeRows (sqrt_nonneg _) J continuous_id (by fun_prop) c K A).1
 
 theorem exercise_7_3_22_b :
@@ -187,7 +188,7 @@ theorem exercise_7_3_22_b :
   have p : Has (fun r => exp (r^2)*r) 0 2 ((exp 4-1)/2) := by
     refine calcArea (fun r => exp (r^2)/2) (by norm_num) (by fun_prop) ?_ (by norm_num; ring)
     intro r _
-    convert (((hasDerivAt_id' r).pow 2).exp.div_const 2) using 1 <;> norm_num <;> ring
+    convert! (((hasDerivAt_id' r).pow 2).exp.div_const 2) using 1 <;> norm_num <;> ring
   obtain ⟨r,e⟩ := radialQuarter (by norm_num : (0:ℝ) ≤ 2) exp continuous_exp p
   rw [regionBridge (quarterData le_rfl (by norm_num : (0:ℝ) ≤ 2)).2 r] at e
   refine (planeRows (T := quarter 0 2) (g := exp) (by norm_num) (fun x _ => sqrt_nonneg _)
@@ -215,7 +216,7 @@ theorem exercise_7_3_22_c :
     intro t ht
     have n : 0 < 1-t^2 := by nlinarith [ht.1,ht.2]
     unfold g
-    convert ((((((hasDerivAt_id' t).pow 2).const_sub 1).sqrt n.ne').pow 5).neg.div_const 15)
+    convert! ((((((hasDerivAt_id' t).pow 2).const_sub 1).sqrt n.ne').pow 5).neg.div_const 15)
       using 1
     norm_num
     have w := (sqrt_pos.mpr n).ne'
@@ -223,13 +224,13 @@ theorem exercise_7_3_22_c :
   obtain ⟨r,e⟩ := radial le_rfl zero_le_one g (by unfold g; fun_prop) p
   rw [regionBridge (compactRing le_rfl zero_le_one).2 r] at e
   have v (x y : ℝ) : Has (fun z => z^2) 0 (h x y) (g (x^2+y^2)) := by
-    convert power (sqrt_nonneg (1-x^2-y^2)) 1 2 using 1
+    convert! power (sqrt_nonneg (1-x^2-y^2)) 1 2 using 1
     · funext z; ring
-    simp [g,sub_add_eq_sub_sub]
+    norm_num [g,sub_add_eq_sub_sub]
   refine ⟨fun x _ y _ => (v x y).1,?_⟩
   simp_rw [(v _ _).2]
   refine (planeRows (T := annulus 0 1) (g := g) (by norm_num)
-    (fun x _ => neg_le_self (sqrt_nonneg _)) (by unfold l; fun_prop) (by unfold u; fun_prop)
+    (fun x _ => neg_le_self (sqrt_nonneg _)) (by fun_prop) (by fun_prop)
     (by unfold g; fun_prop) ?_ (e.trans (by ring))).1
   intro x
   simp only [annulus,radiusSq,l,u,mem_setOf_eq,mem_Icc,zero_pow (by decide : 2 ≠ 0),one_pow]
@@ -251,7 +252,7 @@ theorem example_7_3_5 {a : ℝ} (ha : 0 < a) :
     Has (fun x => x*area (g x) 0 (u x)) 0 a (a^5/15) := by
   intro u H g
   have v (x y : ℝ) : Has id 0 (H x y) ((H x y)^2/2) := by
-    convert affine (show 0 ≤ H x y from sqrt_nonneg _) 1 0 using 1 <;> simp
+    convert! affine (show 0 ≤ H x y from sqrt_nonneg _) 1 0 using 1 <;> simp <;> rfl
   have k (x : ℝ) (hx : x ∈ Icc 0 a) : Has (g x) 0 (u x) ((u x)^3/3) := by
     have w : (u x)^2 = a^2-x^2 := sq_sqrt (by nlinarith [hx.1,hx.2])
     have b := quadratic (show 0 ≤ u x from sqrt_nonneg _) (-1/2) 0 ((u x)^2/2)
@@ -260,16 +261,16 @@ theorem example_7_3_5 {a : ℝ} (ha : 0 < a) :
       unfold g
       rw [(v x y).2]
       unfold H
-      rw [sq_sqrt (by nlinarith [hy.1,hy.2])]
-      linarith)
+      rw [sq_sqrt (by nlinarith [hy.1,hy.2] : 0 ≤ a^2-x^2-y^2)]
+      dsimp only; linarith)
     exact ⟨z.1,z.2.trans (b.2.trans (by ring))⟩
   have t : Has (fun x => x*((u x)^3/3)) 0 a (a^5/15) := by
     refine calcArea (fun x => -(u x)^5/15) ha.le (by unfold u; fun_prop) ?_
-      (by simp [u,sqrt_sq ha.le]) (by unfold u; fun_prop)
+      (by simp [u,sqrt_sq ha.le]; ring) (by unfold u; fun_prop)
     intro x hx
     have p : 0 < a^2-x^2 := by nlinarith [hx.1,hx.2]
     unfold u
-    convert ((((((hasDerivAt_id' x).pow 2).const_sub (a^2)).sqrt p.ne').pow 5).neg.div_const 15)
+    convert! ((((((hasDerivAt_id' x).pow 2).const_sub (a^2)).sqrt p.ne').pow 5).neg.div_const 15)
       using 1
     norm_num
     have w := (sqrt_pos.mpr p).ne'

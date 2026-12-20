@@ -12,7 +12,7 @@ theorem p234_l43 :
     ContDiff ℝ ∞ expNegInvGlue ∧ (∀ x ≤ 0, expNegInvGlue x = 0) ∧
     ∀ x > 0, expNegInvGlue x = Real.exp (-1 / x) ∧ expNegInvGlue x ∈ Ioo 0 1 := by
   refine ⟨expNegInvGlue.contDiff, fun _ h => expNegInvGlue.zero_of_nonpos h, fun x hx =>
-    ⟨by simp [expNegInvGlue,hx.not_ge],expNegInvGlue.pos_of_pos hx,?_⟩⟩
+    ⟨by simp [expNegInvGlue,hx.not_ge,div_eq_mul_inv],expNegInvGlue.pos_of_pos hx,?_⟩⟩
   rw [expNegInvGlue,if_neg hx.not_ge,Real.exp_lt_one_iff]
   exact neg_neg_of_pos (inv_pos.mpr hx)
 abbrev FlatExponentialCutoff := p234_l43
@@ -46,8 +46,8 @@ theorem theorem_E_3_2 (o : IsOpen U) (a : A ⊆ U) (b : B ⊆ U)
         rintro ⟨y,hy,rfl⟩; exact ⟨y.property,hy⟩⟩
     rw [eq]
     exact o.isOpenMap_subtype_val _ h.isOpen_compl
-  obtain ⟨u,su,du,ru⟩ := (op ca).exists_contDiff_support_eq (n := ∞)
-  obtain ⟨v,sv,dv,rv⟩ := (op cb).exists_contDiff_support_eq (n := ∞)
+  obtain ⟨u,su,du,ru⟩ := (op ca).exists_contDiff_support_eq (n := ⊤)
+  obtain ⟨v,sv,dv,rv⟩ := (op cb).exists_contDiff_support_eq (n := ⊤)
   have pos (x) (hx : x ∈ U) : 0 < u x + v x := by
     have hu := (ru (mem_range_self x)).1
     have hv := (rv (mem_range_self x)).1
@@ -87,7 +87,7 @@ theorem theorem_E_3_1 (o : IsOpen U) (k : IsCompact K) (s : K ⊆ U) :
     exact hx (z x u)
   exact ⟨f,contDiffOn_univ.mp df,fun x => r x (mem_univ _),
     ⟨l.of_isClosed_subset isClosed_closure sub, sub.trans lu⟩,fun x hx =>
-      (mem_interior_iff_mem_nhds.mp (km hx) : ∀ᶠ y in 𝓝 x, y ∈ M).mono e⟩
+      Filter.Eventually.mono (show ∀ᶠ y in 𝓝 x, y ∈ M from mem_interior_iff_mem_nhds.mp (km hx)) (fun y hy => e y hy)⟩
 abbrev SmoothCompactBump := @theorem_E_3_1
 
 theorem p235_l10 (o : IsOpen U) (k : IsCompact K) (s : K ⊆ U)
@@ -133,7 +133,7 @@ theorem theorem_E_3_3 (o : IsOpen U) {V : ι → Set E} (cover : OpenCover U V) 
       ∀ x ∈ U, HasSum (fun j => f j x) 1 := by
   classical
   rcases U.eq_empty_or_nonempty with rfl | hu
-  · exact ⟨Empty,fun _ _ => 0,fun j => nomatch j, fun _ h => h.elim,fun _ h => h.elim⟩
+  · exact ⟨Empty,fun _ _ => 0,Empty.elim, fun _ h => False.elim h, fun _ h => False.elim h⟩
   letI : Nonempty U := hu.to_subtype
   have localBump (x : U) : ∃ b : E → ℝ, ContDiff ℝ ∞ b ∧ (∀ y, b y ∈ Icc 0 1) ∧
       (∃ i, CompactlySupportedIn (V i) b) ∧ x.val ∈ interior {y | b y = 1} := by

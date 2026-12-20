@@ -24,11 +24,11 @@ theorem p204_l16 :
   refine ⟨hasDerivAt_exp, exp_zero, fun z => ?_, fun f h e => ?_⟩
   · rw [exp_eq_exp_re_mul_sin_add_cos, ofReal_exp, ofReal_cos, ofReal_sin, mul_comm I]
   have d (z : ℂ) : HasDerivAt (fun w => f w / exp w) 0 z := by
-    simpa using (h z).div (hasDerivAt_exp z) (exp_ne_zero z)
+    simpa using! (h z).div (hasDerivAt_exp z) (exp_ne_zero z)
   have c := isOpen_univ.eqOn_of_deriv_eq (𝕜 := ℂ) isPreconnected_univ
     (show DifferentiableOn ℂ (fun w => f w / exp w) univ from
       fun z _ => (d z).differentiableAt.differentiableWithinAt)
-    (g := fun _ => (1 : ℂ)) differentiableOn_const
+    (g := fun _ => (1 : ℂ)) (differentiableOn_const _)
     (fun z _ => by simp [(d z).deriv]) (mem_univ 0) (by simp [e])
   exact funext fun z => (div_eq_one_iff_eq (exp_ne_zero z)).mp (c (mem_univ z))
 abbrev NormalizedExponential := p204_l16
@@ -85,7 +85,7 @@ theorem p204_l42 (f g : ℂ → ℂ) :
       I * (f (P.γ t) - g (P.γ t)) * (deriv P.γ t).im := by
   apply intervalIntegral.integral_congr
   intro t _
-  rw [Chapter00.p006_l23, Chapter00.p006_l17 (deriv P.γ t)]
+  dsimp only; rw [Chapter00.p006_l23, Chapter00.p006_l17 (deriv P.γ t)]
   simp only [add_re, add_im, ofReal_re, ofReal_im, I_mul_re, I_mul_im, neg_zero, add_zero, zero_add]
   ring
 abbrev RealCoordinatePullback := p204_l42
@@ -140,7 +140,7 @@ private lemma transport {γ : ℝ → ℂ} {a b} (h : Pieces γ a b)
     have e := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le ab.le ch dh
       (intervalIntegrable_const (c := (0 : ℂ)))
     have e' : exp (-(A b)) * (γ b-z) = γ a-z := by
-      simpa [H,A,eq_comm,sub_eq_zero] using e
+      simpa [H,A,sub_eq_zero] using e.symm
     rw [intervalIntegral.integral_congr_Ioo_of_le ab.le (g := F)
       (fun t ht => by simp only [F, (d t ht).deriv]), ← e', ← mul_assoc,
       ← exp_add]

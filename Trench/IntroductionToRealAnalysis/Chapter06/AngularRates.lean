@@ -14,8 +14,8 @@ lemma radiusRay (x v : E 2) (p : 0 < x 0^2+x 1^2) :
     HasDerivAt (fun t : ℝ => planeRadius (x+t • v))
       ((x 0*v 0+x 1*v 1)/planeRadius x) 0 := by
   have d := ray x v
-  convert (((d 0).pow 2).add ((d 1).pow 2)).sqrt (by simpa using p.ne') using 1
-  simp [planeRadius]; ring
+  convert! (((d 0).pow 2).add ((d 1).pow 2)).sqrt (by simpa using p.ne') using 1
+  all_goals simp [planeRadius,Pi.pow_def,Pi.add_def] <;> ring
 
 private lemma normalized {x y r : ℝ} (hr : 0 < r) (hy : 0 < y) (e : r^2 = x^2+y^2) :
     x/r ≠ -1 ∧ x/r ≠ 1 ∧ √(1-(x/r)^2) = y/r := by
@@ -34,8 +34,9 @@ theorem exercise_6_3_15_a (x v : E 2) (hy : 0 < x 1) :
   obtain ⟨l,r,s⟩ := normalized q hy e
   have d := (ray x v 0).div (radiusRay x v p) (by simpa using q.ne')
   unfold HasLineDerivAt
-  convert (hasDerivAt_arccos (by simpa using l) (by simpa using r)).comp 0 d using 1
-  simp [s,argRate,← e]; field_simp; linear_combination -(v 0) * e
+  convert! (hasDerivAt_arccos (by simpa using l) (by simpa using r)).comp 0 d using 1
+  all_goals try rfl
+  simp [s,argRate,← e]; field_simp; linear_combination (v 0) * e
 
 theorem exercise_6_3_15_b (x v : E 2) (hx : 0 < x 0) :
     HasLineDerivAt ℝ (fun z => arcsin (z 1/planeRadius z)) (argRate x v) x v := by
@@ -45,17 +46,19 @@ theorem exercise_6_3_15_b (x v : E 2) (hx : 0 < x 0) :
   obtain ⟨l,r,s⟩ := normalized q hx (e.trans (add_comm _ _))
   have d := (ray x v 1).div (radiusRay x v p) (by simpa using q.ne')
   unfold HasLineDerivAt
-  convert (hasDerivAt_arcsin (by simpa using l) (by simpa using r)).comp 0 d using 1
-  simp [s,argRate,← e]; field_simp; linear_combination v 1 * e
+  convert! (hasDerivAt_arcsin (by simpa using l) (by simpa using r)).comp 0 d using 1
+  all_goals try rfl
+  simp [s,argRate,← e]; field_simp; linear_combination -v 1 * e
 
 theorem exercise_6_3_15_c (x v : E 2) (hx : x 0 ≠ 0) :
     HasLineDerivAt ℝ (fun z => arctan (z 1/z 0)) (argRate x v) x v := by
   have d := (ray x v 1).div (ray x v 0) (by simpa using hx)
   unfold HasLineDerivAt
-  convert (hasDerivAt_arctan _).comp 0 d using 1
+  convert! (hasDerivAt_arctan _).comp 0 d using 1
   have p : 0 < x 0^2+x 1^2 := by positivity
   have q : 0 < 1+(x 1/x 0)^2 := by positivity
-  simp [argRate]; field_simp; ring
+  all_goals try rfl
+  simp [argRate]; field_simp <;> ring
 
 theorem p426_l18 (r t : ℝ) (p : 0 < r) :
     let x := polar !₂[r,t]
@@ -63,6 +66,7 @@ theorem p426_l18 (r t : ℝ) (p : 0 < r) :
     sin (arccos 0) ≠ -1 ∧ cos (arcsin 0) ≠ -1 ∧ cos (arctan 0) ≠ -1 ∧
     polar !₂[r,π/2] 0 = 0 := by
   intro x; simp [x,polar,p.ne',tan_eq_sin_div_cos] <;> norm_num
+  intro t; field_simp
 
 def p426_l37 (f : E 2 → E 2) (S : Set (E 2)) :=
   p395_l32 f S ∧ ∀ x ∈ S, D f x 0 0 = D f x 1 1 ∧ D f x 0 1 = -D f x 1 0
@@ -86,7 +90,7 @@ theorem exercise_6_3_17 {F : E 2 → E 2} {S : Set (E 2)}
     have t : d = M 0 0*M 1 1-M 0 1*M 1 0 := det_fin_two _
     ext i j; fin_cases i <;> fin_cases j <;>
       simp [mul_apply,Fin.sum_univ_two,one_apply] <;> field_simp <;> nlinarith
-  rw [e x (s m),w]; simp [M,a,b]
+  rw [e x (s m),w]; simp [M,a,b]; ring
 
 theorem p426_l49_counterexample (x : E 2) :
     D (act (1 : Mat 2 2)) x 0 0 ≠ D (act (1 : Mat 2 2)) x 0 1 := by
@@ -106,7 +110,7 @@ theorem example_6_3_9 {G : E 2 → E 2} {T : Set (E 2)} (h : ArgChart G T) :
     have nz := norm_pos_iff.mp (p z m).2.2
     apply ContDiffAt.contDiffWithinAt
     rw [contDiffAt_piLp]; intro i; fin_cases i
-    · simp [logBranch]; fun_prop (disch := simp [nz])
+    · exact ((contDiffAt_id.norm ℝ nz).log (norm_ne_zero_iff.mpr nz))
     · exact (coord 1).contDiff.contDiffAt.comp z g
   have l (z) (m : z ∈ T) : spiral (logBranch G z) = z := by
     obtain ⟨e,a,b⟩ := p z m
@@ -152,7 +156,7 @@ theorem p419_l41 :
   have m : (!₂[0,1] : E 2) ∈ T := by norm_num [T]
   obtain ⟨H,k,e⟩ := p420_l83_corrected (example_6_3_7 0 0).1 m
   exact ⟨T,⟨_,m⟩,fun i => logBranch (H i),fun j => (example_6_3_9 (e j).1).1,
-    fun _ _ h => k (congrArg (fun z : E 2 => z 1) (h m))⟩
+    fun _ _ h => k (by simpa [logBranch] using congrArg (fun z : E 2 => z 1) (h m))⟩
 
 abbrev InverseCosineOnUpperHalfPlane := @exercise_6_3_15_a -- 426:6-11
 abbrev InverseSineOnRightHalfPlane := @exercise_6_3_15_b -- 426:12-15

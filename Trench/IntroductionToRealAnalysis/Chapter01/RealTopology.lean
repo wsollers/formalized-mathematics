@@ -137,7 +137,7 @@ def isolated (S : Set ℝ) := S \ derivedSet S
 
 theorem definition_1_3_4_c (S : Set ℝ) (x : ℝ) :
     x ∈ isolated S ↔ x ∈ S ∧ ∃ U ∈ 𝓝 x, ∀ y ∈ U ∩ S, y = x := by
-  simp only [isolated,mem_sdiff,definition_1_3_4_a]
+  simp only [isolated,Set.mem_sdiff,definition_1_3_4_a]
   push Not
   <;> rfl
 
@@ -259,7 +259,7 @@ theorem exercise_1_3_14_a (S : Set ℝ) : frontier S ⊆ derivedSet S ∪ isolat
   intro x hx
   have h := frontier_subset_closure hx
   rw [closure_eq_self_union_derivedSet] at h
-  simp only [mem_union,isolated,mem_sdiff] at *
+  simp only [mem_union,isolated,Set.mem_sdiff] at *
   tauto
 
 abbrev BoundaryDichotomy := exercise_1_3_14_a
@@ -273,7 +273,7 @@ theorem exercise_1_3_16_a (S : Set ℝ) (b : ℝ) (h : IsLUB S b) : b ∈ fronti
   refine ⟨h.mem_closure h.nonempty,fun hi => ?_⟩
   have m := interior_mono (show S ⊆ Iic b from fun _ hx => h.1 hx) hi
   rw [interior_Iic] at m
-  exact lt_irrefl _ m
+  exact lt_irrefl _ (show (_ : ℝ) < _ from m)
 
 abbrev UpperBoundOnBoundary := exercise_1_3_16_a
 
@@ -281,7 +281,7 @@ theorem exercise_1_3_16_b (S : Set ℝ) (a : ℝ) (h : IsGLB S a) : a ∈ fronti
   refine ⟨h.mem_closure h.nonempty,fun hi => ?_⟩
   have m := interior_mono (show S ⊆ Ici a from fun _ hx => h.1 hx) hi
   rw [interior_Ici] at m
-  exact lt_irrefl _ m
+  exact lt_irrefl _ (show (_ : ℝ) < _ from m)
 
 abbrev LowerBoundOnBoundary := exercise_1_3_16_b
 
@@ -364,7 +364,7 @@ theorem exercise_1_3_24_d (S : Set ℝ) : frontier S = frontier Sᶜ := (frontie
 abbrev BoundaryOfComplement := exercise_1_3_24_d
 
 theorem exercise_1_3_24_e (S T : Set ℝ) : frontier (S \ T) ⊆ frontier S ∪ frontier T := by
-  simpa only [frontier_compl] using exercise_1_3_24_b S Tᶜ
+  simpa only [sdiff_eq, frontier_compl] using exercise_1_3_24_b S Tᶜ
 abbrev BoundaryOfDifference := exercise_1_3_24_e
 
 end

@@ -81,7 +81,7 @@ theorem exercise_7_1_1 (h : p447_l09 a b) (f : X ι → ℝ) : Tagged (Icc a b) 
     exact (hx.2 i).antisymm (e.ge.trans (hx.1 i))
   refine fun ε he => ⟨1,one_pos,fun P _ t _ => ?_⟩
   have u (d : Code P) : volume.real (Block (Icc a b) P d) = 0 := by
-    simp [measureReal,measure_mono_null (show Block (Icc a b) P d ⊆ Icc a b from fun _ h => h.1) z]
+    simp [measureReal_def,measure_mono_null (show Block (Icc a b) P d ⊆ Icc a b from fun _ h => h.1) z]
   simpa [sample,p448_l16,u] using he
 
 def sums (s : Set (X ι)) (f : X ι → ℝ) (P : Grid ι) :=

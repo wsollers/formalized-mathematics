@@ -62,7 +62,8 @@ theorem p019_l73 {u : MultiIndex n → ℂ} (h : Summable u)
     (e : ℕ × ℕ × ℕ ≃ MultiIndex n) :
     ∑' α, u α = ∑' k, ∑' l, ∑' m, u (e (k, l, m)) := by
   have he := e.summable_iff.mpr h
-  rw [← e.tsum_eq u, he.tsum_prod]
+  rw [← e.tsum_eq u]
+  refine he.tsum_prod.trans ?_
   exact tsum_congr fun k => (he.prod_factor k).tsum_prod
 abbrev ThreeIndexFubini := @p019_l73
 
@@ -74,7 +75,7 @@ theorem p020_l05 (hz : z ∈ UnitPolydisc n) :
     HasSum (p018_l35 z) (p018_l42 (1 - z)) := by
   induction n with
   | zero =>
-    simpa [p018_l35, p018_l42] using (hasSum_fintype (fun _ : MultiIndex 0 => (1 : ℂ)))
+    unfold p018_l35; simpa [p018_l42] using (hasSum_fintype (fun _ : MultiIndex 0 => (1 : ℂ)))
   | succ n ih =>
     let tail : Space n := fun i => z i.succ
     have ht := ih (z := tail) (p013_l32.mpr fun i => p013_l32.mp hz i.succ)
@@ -109,8 +110,7 @@ theorem p020_l46 {K : Set (Space n)} (hs : K ⊆ UnitPolydisc n) (hk : IsCompact
   apply tendstoUniformlyOn_tsum (p020_l05 hw).summable.norm
   intro α z hz
   rw [Real.norm_of_nonneg (norm_nonneg _)]
-  exact dominates z w (fun i => by simpa [w, abs_of_nonneg hb] using
-    (dist_pi_le_iff hb).mp (hK hz) i) α
+  exact dominates z w (fun i => by simpa [w, abs_of_nonneg hb] using ((dist_pi_le_iff hb).mp (hK hz) i)) α
 abbrev GeometricUniformAbsolute := @p020_l46
 
 theorem p020_l64 {r : Radius n} (hz : z ∈ definition_1_1_1 a r)
@@ -157,7 +157,7 @@ theorem p020_l105 {r : Radius n} {K : Set (Space n)}
   apply mul_le_mul_of_nonneg_left _ (inv_nonneg.mpr
     (Finset.prod_nonneg (fun i _ => (r.property i).le)))
   refine dominates _ _ (fun i => ?_) α
-  rw [Pi.div_apply,norm_div,h,← e]
+  rw [Pi.div_apply,norm_div,h,Pi.sub_apply,← e]
   simpa [B,abs_of_nonneg hb] using (dist_pi_le_iff hb).mp (hbK (mem_image_of_mem q hx)) i
 abbrev KernelUniformOnCompactTimesTorus := @p020_l105
 
@@ -207,7 +207,8 @@ lemma partial_limit (ho : IsOpen U) (h : TendstoLocallyUniformlyOn F f p U)
   refine (norm_deriv_le_of_forall_mem_sphere_norm_le (C := ε / 2 * δ) hδ hd ?_).trans_lt
     (by rw [mul_div_cancel_right₀ _ hδ.ne']; exact half_lt_self hε)
   intro t ht
-  exact (dist_eq_norm_sub _ _ ▸ (hk' _ (hL (sphere_subset_closedBall ht))).le)
+  have u := (hk' _ (hL (sphere_subset_closedBall ht))).le
+  rw [dist_eq_norm_sub] at u; exact u
 
 theorem proposition_1_2_3 (ho : IsOpen U) (h : TendstoLocallyUniformlyOn F f p U)
     (hh : ∀ k, definition_1_1_2 U (F k)) : definition_1_1_2 U f ∧
@@ -243,7 +244,7 @@ theorem theorem_1_2_1_converse {c : MultiIndex n → ℂ} (ho : IsOpen U)
   intro s
   apply of_joint ho
   unfold F p019_l30 p018_l35
-  fun_prop
+  intro x hx; apply DifferentiableAt.differentiableWithinAt; fun_prop
 abbrev PowerSeriesHolomorphic := @theorem_1_2_1_converse
 
 def p023_l105 (c : MultiIndex n → ℂ) : Set (Space n) :=
@@ -277,13 +278,13 @@ theorem exercise_1_2_9 (c : MultiIndex n → ℂ) (hz : z ∈ p023_l105 c)
     z i + (δ / 2 / ‖z i‖ : ℝ) • z i
   have hv (i) : dist (v i) (z i) = δ / 2 ∧ ‖v i‖ = ‖z i‖ + δ / 2 := by
     by_cases e : z i = 0
-    · simp [v, e, abs_of_pos (half_pos hδ)]
+    · simp [v, e, abs_of_pos (half_pos hδ),hδ.le]
     have hp := norm_pos_iff.mpr e
     have eq : z i + (δ / 2 / ‖z i‖ : ℝ) • z i = (1 + δ / 2 / ‖z i‖ : ℝ) • z i := by
       rw [add_smul, one_smul]
     constructor
     · simp [v, e, dist_eq_norm_sub, norm_smul, abs_of_pos (div_pos (half_pos hδ) hp),
-        mul_div_cancel₀, div_mul_cancel₀ _ hp.ne']
+        mul_div_cancel₀, div_mul_cancel₀ _ hp.ne',hδ.le]
     · simp only [v, if_neg e, eq, norm_smul, Real.norm_eq_abs, abs_of_pos
         (show 0 < 1 + δ / 2 / ‖z i‖ by positivity)]
       rw [add_mul, one_mul, div_mul_cancel₀ _ hp.ne']

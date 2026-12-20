@@ -42,7 +42,7 @@ private theorem moveSeam {F : E n → ℝ} (k : Pieces γ a b) (j : Pieces β c 
     (v : InjOn β (Ico c d)) (g : γ a = γ b) (f : β c = β d)
     (e : Trace γ a b = Trace β c d) (w : OneFormOn ω (Trace γ a b))
     (C : ContinuousOn F (Trace γ a b)) :
-    ∃ (δ : ℝ → E n) l r, Pieces δ l r ∧ InjOn δ (Ico l r) ∧ δ l = δ r ∧ γ a = δ l ∧
+    ∃ (δ : ℝ → E n) (l r : ℝ), Pieces δ l r ∧ InjOn δ (Ico l r) ∧ δ l = δ r ∧ γ a = δ l ∧
       Trace γ a b = Trace δ l r ∧ Work ω δ l r = Work ω β c d ∧ Along F δ l r = Along F β c d := by
   by_cases B : γ a = β c
   · exact ⟨β,c,d,j,v,f,B,e,rfl,rfl⟩
@@ -119,7 +119,7 @@ private theorem arcNotLoop (k : Pieces γ a b) (j : Pieces β c d) (u : InjOn γ
 theorem p074_l16_corrected {F : E n → ℝ} (k : Pieces γ a b) (j : Pieces β c d)
     (u : SimplePath γ a b) (v : SimplePath β c d) (e : Trace γ a b = Trace β c d)
     (w : OneFormOn ω (Trace γ a b)) (C : ContinuousOn F (Trace γ a b)) :
-    ∃ (δ : ℝ → E n) l r h, Pieces δ l r ∧ Change h a b l r ∧ EqOn γ (δ ∘ h) (Icc a b) ∧
+    ∃ (δ : ℝ → E n) (l r : ℝ) (h : ℝ → ℝ), Pieces δ l r ∧ Change h a b l r ∧ EqOn γ (δ ∘ h) (Icc a b) ∧
       Trace γ a b = Trace δ l r ∧ Work ω δ l r = Work ω β c d ∧ Along F δ l r = Along F β c d := by
   rcases u with u|⟨u,g⟩ <;> rcases v with v|⟨v,f⟩
   · obtain ⟨h,H,E⟩ := exercise_9_2_11_c k j e (.inl ⟨u,v⟩)

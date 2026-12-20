@@ -19,7 +19,7 @@ abbrev FiniteCoefficientExpansion := @p226_l31
 
 theorem p226_l33 (k : ℕ) (c : ℕ → R) (h : c k ≠ 0) :
     let p := ∑ i ∈ Finset.range (k + 1), C (c i) * X ^ i
-    p.degree = k ∧ p.leadingCoeff = c k := by
+    p.degree = (k : WithBot ℕ) ∧ p.leadingCoeff = c k := by
   let p := ∑ i ∈ Finset.range (k + 1), C (c i) * X ^ i
   have top : p.coeff k = c k := by
     simp [p, finsetSum_coeff, coeff_C_mul_X_pow]

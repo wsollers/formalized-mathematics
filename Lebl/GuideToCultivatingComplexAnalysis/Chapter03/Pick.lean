@@ -65,10 +65,10 @@ private lemma clearedFactors (o : IsOpen U) (c : IsPreconnected U)
       rw [r a ha]; simp [analyticOrderNatAt,e]
     obtain ⟨u,A,hu,w,F⟩ := ih _ less _ rfl E B (fun z hz l => Z z hz (by
       rw [← L z (mem_closedBall_zero_iff.mpr (show ‖z‖ < 1 from hz).le),l,mul_zero]))
-    refine ⟨u,a::A,hu,by simp [ha,w],fun z hz => ?_⟩
+    refine ⟨u,a::A,hu,by simp only [List.forall_mem_cons]; exact ⟨ha,w⟩,fun z hz => ?_⟩
     have l : g z*(1-conj a*z) = (z-a)*remove a g z := by
       unfold remove
-      rw [← mul_assoc,← smul_eq_mul,sub_smul_dslope,v,sub_zero]
+      rw [← mul_assoc,← smul_eq_mul (z-a) (dslope g a z),sub_smul_dslope,v,sub_zero]
     simp only [List.map_cons,List.prod_cons,← mul_assoc,l]
     linear_combination (z-a)*F z hz
 

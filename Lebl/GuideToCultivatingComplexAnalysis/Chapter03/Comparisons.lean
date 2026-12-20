@@ -46,7 +46,7 @@ theorem p061_l65 : ∃ F : ℝ → ℝ, Differentiable ℝ F ∧
   let A := fun n => ∫ t in x n..x 0, ‖deriv F t‖
   have step (n : ℕ) : A n + a n ≤ A (n+1) := by
     have s := intervalIntegral.integral_add_adjacent_intervals (I (n+1) n).norm (I n 0).norm
-    have l := intervalIntegral.norm_integral_le_integral_norm (f := deriv F) (dec n)
+    have l := intervalIntegral.norm_integral_le_integral_norm (f := deriv F) (μ := volume) (dec n)
     rw [intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le (dec n) d.continuous.continuousOn
       (fun t _ => (d t).hasDerivAt) (I (n+1) n),value,value,pow_succ (-1:ℝ) (n+1),
       show a n * (-1)^(n+1) - a (n+1) * ((-1)^(n+1)*(-1)) =
@@ -68,7 +68,7 @@ theorem p061_l65 : ∃ F : ℝ → ℝ, Differentiable ℝ F ∧
   have u := lower n
   unfold A at u
   rw [z] at s u
-  linarith [intervalIntegral.integral_nonneg_of_forall (m n).1 (fun t => norm_nonneg (deriv F t))]
+  linarith [intervalIntegral.integral_nonneg_of_forall (μ := volume) (m n).1 (fun t => norm_nonneg (deriv F t))]
 abbrev GaugeButNotLebesgue := p061_l65
 
 -- Each closed piece uses its own one-sided endpoint velocities.

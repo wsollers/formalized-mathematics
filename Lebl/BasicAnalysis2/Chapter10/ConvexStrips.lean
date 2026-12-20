@@ -57,8 +57,9 @@ lemma lowFiber (c : IsCompact K) (v : Convex ℝ K) (p : a < b)
     intro x hx y hy r t hr ht s
     have u := m _ (convex_Icc a b hx hy hr ht s) _ (v (k x hx) (k y hy) hr ht s)
       (by simp [d x hx,d y hy])
-    convert u using 1
-    simp [f]; ring
+    convert! u using 1
+    all_goals try simp [f]
+    all_goals ring
   refine ⟨f,chordContinuity h p (fun r => ?_),fun x hx => ⟨z x,k x hx,d x hx,rfl,m x hx⟩⟩
   have eq : {x ∈ Icc a b | f x ≤ r} =
       (fun y : Plane => y 0) '' (K ∩ {y | w*y 1 ≤ r}) := by
@@ -104,7 +105,8 @@ lemma convexStrip {s : Set Plane} (v : Convex ℝ s) (o : IsOpen s)
       have k : Convex ℝ {t : ℝ | (![z 0,t] : Plane) ∈ closure s} := by
         intro r hr t ht i j h k e
         have w := q hr ht h k e
-        convert w using 1
+        change ![z 0,i*r+j*t] ∈ closure s
+        convert! w using 1
         ext a; fin_cases a <;> simp
         linear_combination -(z 0)*e
       have r : (![z 0,x 1] : Plane) ∈ closure s := by
@@ -127,14 +129,14 @@ lemma convexStrip {s : Set Plane} (v : Convex ℝ s) (o : IsOpen s)
       (by change ![z 0,z 1] ∈ s; rwa [show ![z 0,z 1] = z by ext i; fin_cases i <;> rfl])
     exact mem_of_superset h (fun _ k => (eq.subset (subset_closure k)).2)
   rintro ⟨h,r,t⟩
-  have a := (hf.continuousAt (Icc_mem_nhds h.1 h.2)).comp (continuous_apply 0).continuousAt
-  have b := (hg.neg.continuousAt (Icc_mem_nhds h.1 h.2)).comp (continuous_apply 0).continuousAt
+  have a := (hf.continuousAt (Icc_mem_nhds h.1 h.2)).comp (f := fun x : Plane => x 0) (continuous_apply 0).continuousAt
+  have b := (hg.neg.continuousAt (Icc_mem_nhds h.1 h.2)).comp (f := fun x : Plane => x 0) (continuous_apply 0).continuousAt
   have m : interior (closure s) = s :=
     (v.interior_closure_eq_interior_of_nonempty_interior (by rw [o.interior_eq]; exact ⟨x,hx⟩)).trans o.interior_eq
   rw [← m,eq,mem_interior_iff_mem_nhds]
   filter_upwards [(continuous_apply 0).continuousAt.preimage_mem_nhds (isOpen_Ioo.mem_nhds h),
-    a.eventually_lt (continuous_apply 1).continuousAt r,
-    (continuous_apply 1).continuousAt.eventually_lt b t] with y h r t
+    a.eventually_lt ((continuous_apply (A := fun _ : Fin 2 => ℝ) 1).continuousAt (x := z)) r,
+    (continuous_apply (A := fun _ : Fin 2 => ℝ) 1)|>.continuousAt (x := z) |>.eventually_lt b t] with y h r t
   exact ⟨Ioo_subset_Icc_self h,r.le,t.le⟩
 
 theorem exercise_10_6_2 {s : Set Plane} (v : Convex ℝ s) (h : PiecewiseDomain s) :

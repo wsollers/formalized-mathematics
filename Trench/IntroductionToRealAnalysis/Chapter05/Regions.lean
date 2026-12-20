@@ -86,9 +86,13 @@ theorem example_5_1_10 (x : E n) {r : ℝ} (hr : 0 < r) :
 theorem exercise_5_1_28 (o : IsOpen (A ∪ B)) (a : Disjoint (closure A) B)
     (b : Disjoint A (closure B)) : IsOpen A ∧ IsOpen B := by
   have h : A = (A ∪ B) \ closure B := by
-    have := Set.disjoint_left.mp b; have k : B ⊆ closure B := subset_closure; grind
+    ext x
+    exact ⟨fun hx => ⟨Or.inl hx,Set.disjoint_left.mp b hx⟩,
+      fun h => h.1.resolve_right (fun hb => h.2 (subset_closure hb))⟩
   have g : B = (A ∪ B) \ closure A := by
-    have := Set.disjoint_left.mp a; have k : A ⊆ closure A := subset_closure; grind
+    ext x
+    exact ⟨fun hx => ⟨Or.inr hx,Set.disjoint_left.mp a.symm hx⟩,
+      fun h => h.1.resolve_left (fun ha => h.2 (subset_closure ha))⟩
   exact ⟨h.symm ▸ o.sdiff isClosed_closure,g.symm ▸ o.sdiff isClosed_closure⟩
 
 private theorem planeRank : 1 < Module.rank ℝ (E 2) := by
@@ -104,9 +108,11 @@ theorem exercise_5_1_29 :
     have c := huv (show (1/2:ℝ) • u + (1/2:ℝ) • v ∈ segment ℝ u v from
       ⟨1/2,1/2,by norm_num,by norm_num,by norm_num,rfl⟩)
     rw [← smul_add] at c
-    simp [mem_sphere,norm_smul] at a b c
+    simp only [mem_sphere, dist_zero_right, norm_smul,Real.norm_eq_abs] at a b c
+    norm_num at c
+    have d : ‖u + v‖ = 2 := by linarith
     apply sub_eq_zero.mp; apply norm_eq_zero.mp
-    nlinarith [norm_add_sq_real u v,norm_sub_sq_real u v]
+    nlinarith [norm_add_sq_real u v,norm_sub_sq_real u v,norm_nonneg (u-v)]
   intro k
   let x : E 2 := !₂[1,0]
   have hx : x ∈ sphere 0 1 := by

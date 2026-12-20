@@ -198,16 +198,16 @@ theorem exercise_6_4_2 (p : ℂ) (J : Ideal (O p)) (h : J ≠ ⊥) :
   obtain ⟨a,m,b⟩ := J.ne_bot_iff.mp h
   obtain ⟨j,e⟩ := factor a b
   have somePower : ∃ k : ℕ, parameter p ^ k ∈ J :=
-    ⟨j,Ideal.span_singleton_le_iff_mem.mp (e ▸ Ideal.span_singleton_le_iff_mem.mpr m)⟩
+    ⟨j,(Ideal.span_singleton_le_iff_mem J).mp (e ▸ (Ideal.span_singleton_le_iff_mem J).mpr m)⟩
   refine ⟨Nat.find somePower,le_antisymm ?_
-    (Ideal.span_singleton_le_iff_mem.mpr (Nat.find_spec somePower))⟩
+    ((Ideal.span_singleton_le_iff_mem J).mpr (Nat.find_spec somePower))⟩
   intro x hx
   by_cases z : x = 0
   · rw [z]; exact Ideal.zero_mem _
   obtain ⟨l,t⟩ := factor x z
   have hl : parameter p ^ l ∈ J :=
-    Ideal.span_singleton_le_iff_mem.mp (t ▸ Ideal.span_singleton_le_iff_mem.mpr hx)
-  rw [← Ideal.span_singleton_le_iff_mem,t,Ideal.span_singleton_le_span_singleton]
+    (Ideal.span_singleton_le_iff_mem J).mp (t ▸ (Ideal.span_singleton_le_iff_mem J).mpr hx)
+  rw [← (Ideal.span_singleton_le_iff_mem (Ideal.span {parameter p ^ Nat.find somePower})),t,Ideal.span_singleton_le_span_singleton]
   exact pow_dvd_pow _ (Nat.find_min' somePower hl)
 abbrev LeastOrderGenerator := exercise_6_4_2
 
@@ -215,7 +215,7 @@ lemma planePID (p : ℂ) : IsPrincipalIdealRing (O p) := by
   constructor
   intro J
   by_cases h : J = ⊥
-  · exact ⟨0,by rw [h,Ideal.span_singleton_zero]⟩
+  · exact ⟨0,by rw [h,Submodule.span_zero_singleton]⟩
   exact ⟨by obtain ⟨k,e⟩ := exercise_6_4_2 p J h; exact ⟨_,e⟩⟩
 
 theorem p181_l14 (p : ℂ) : IsNoetherianRing (O p) := by
@@ -258,7 +258,7 @@ theorem p181_l26 {R S : Type} [CommRing R] [CommRing S] [IsNoetherianRing R]
     exact (I.map i).add_mem ((I.map i).mul_mem_left _ (Ideal.mem_map_of_mem i
       (show P ∈ I from m))) (Ideal.mem_map_of_mem i (show r ∈ I from hr))
   rw [← e]
-  exact (IsNoetherian.noetherian I).map i
+  exact Ideal.FG.map (IsNoetherian.noetherian I) i
 abbrev NoetherianContractionStep := @p181_l26
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter06

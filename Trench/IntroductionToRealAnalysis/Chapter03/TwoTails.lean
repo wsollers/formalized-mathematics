@@ -25,13 +25,13 @@ theorem tail_congr (H : LocalOn f (Ici a)) (e : EqOn f g (Ici a)) :
   intro L
   apply tendsto_congr'
   filter_upwards [eventually_ge_atTop a] with x hx
-  exact (p188_l43 (H _ le_rfl _ hx hx) (e.mono Icc_subset_Ici_self)).2.symm
+  exact (p188_l43 (H _ (mem_Ici.mpr le_rfl) _ (mem_Ici.mpr hx) hx) (e.mono Icc_subset_Ici_self)).2.symm
 
 theorem whole_line (h : Continuous f) :
     (∃ L, SplitLimit f univ atBot atTop 0 L) ↔
       Conv f 1 atTop ∧ Conv (fun t => f (-t)) 1 atTop := by
   have i := local_cont ordConnected_univ h.continuousOn
-  have j := local_cont ordConnected_univ (h.comp continuous_id.neg).continuousOn
+  have j : LocalOn (fun t => f (-t)) univ := local_cont ordConnected_univ (h.comp continuous_id.neg).continuousOn
   have W (x : ℝ) (hx : 0 ≤ x) : area (fun t => f (-t)) 0 x = area f (-x) 0 := by
     have k := theorem_3_3_17 (G := fun t => -t) (g := fun _ => -1)
       (fun t _ => (hasDerivAt_id' t).neg.hasDerivWithinAt) (example_5_1_11 hx _).1
@@ -57,8 +57,8 @@ theorem exercise_3_4_8_b :
     ∃ L, SplitLimit (fun x : ℝ => (x^2+3)^((3:ℝ)/2)/(x^4+1)^((3:ℝ)/2)*sin x^2)
       univ atBot atTop 0 L := by
   let f := fun x : ℝ => (x^2+3)^((3:ℝ)/2)/(x^4+1)^((3:ℝ)/2)*sin x^2
-  have C : Continuous f := by unfold f; fun_prop (disch := positivity)
-  have E : (fun t => f (-t)) = f := by ext; simp [f]
+  have C : Continuous f := by unfold f; fun_prop (disch := first | positivity | intro x; positivity)
+  have E : (fun t => f (-t)) = f := by ext; simp [f,show ∀ x : ℝ, (-x)^4=x^4 by intro x; ring]
   rw [whole_line C,E,and_self]
   have H := (example_3_4_3 3).1
   refine theorem_3_4_6_a (infEnd 1) (local_cont ordConnected_Ici C.continuousOn)
@@ -95,7 +95,7 @@ private theorem rational_tail (P Q : Polynomial ℝ) (h : P ≠ 0)
   have n : Q ≠ 0 := by intro w; simpa [w] using k 0
   have i := leadingCoeff_ne_zero.mpr h
   have j := leadingCoeff_ne_zero.mpr n
-  have H := local_cont ordConnected_Ici (P.continuous.div Q.continuous k).continuousOn
+  have H : LocalOn (fun x => P.eval x/Q.eval x) (Ici 1) := local_cont ordConnected_Ici (P.continuous.div Q.continuous k).continuousOn
   rw [← scale_iff H (div_ne_zero j i)]
   have M : P.natDegree+2 ≤ Q.natDegree ↔ 1 < (Q.natDegree:ℝ)-P.natDegree := by
     rw [lt_sub_iff_add_lt]
@@ -107,12 +107,13 @@ private theorem rational_tail (P Q : Polynomial ℝ) (h : P ≠ 0)
   rw [show Q.leadingCoeff/P.leadingCoeff*(P.leadingCoeff/Q.leadingCoeff) = 1 by field_simp] at t
   apply t.congr'
   filter_upwards [eventually_gt_atTop (0:ℝ)] with x hx
+  simp only [Pi.div_apply]
   rw [kernel,rpow_sub hx,rpow_natCast,rpow_natCast]; field_simp [k x]
 
 theorem exercise_3_4_12 (P Q : Polynomial ℝ) (k : ∀ x, Q.eval x ≠ 0) :
     (∃ L, SplitLimit (fun x => P.eval x/Q.eval x) univ atBot atTop 0 L) ↔
       P = 0 ∨ P.natDegree+2 ≤ Q.natDegree := by
-  rw [whole_line (P.continuous.div Q.continuous k)]
+  rw [whole_line (f := fun x => P.eval x/Q.eval x) (P.continuous.div Q.continuous k)]
   by_cases h : P = 0
   · have Z : Conv (fun _ => 0) 1 atTop := by
       refine ⟨0,tendsto_const_nhds.congr' ?_⟩

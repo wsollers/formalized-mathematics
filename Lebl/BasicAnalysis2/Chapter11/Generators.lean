@@ -41,7 +41,7 @@ theorem example_11_7_13 (a b : ℝ) :
   apply dense_iff_closure_eq.mpr
   refine theorem_11_7_12_corrected (spanFamily u p) (fun x y h => ⟨u 0,inSpan u 0,?_⟩)
     (fun x => ⟨u 0,inSpan u 0,Real.exp_ne_zero _⟩)
-  simpa [u,expGen,Real.exp_inj] using (show x.val ≠ y.val from fun e => h (Subtype.ext e))
+  simpa [u,expGen,Real.exp_injective.eq_iff] using (show x.val ≠ y.val from fun e => h (Subtype.ext e))
 abbrev PositiveExponentialSpan := example_11_7_13 -- 187:43-188:7 Strictly positive integer exponents suffice even without adjoining constants.
 
 theorem p184_l40_counterexample :
@@ -189,7 +189,7 @@ theorem exercise_11_7_9_d (P : ℂ[X]) :
     (ContinuousOn.circleIntegrable zero_le_one P.continuous.continuousOn)] at b
   change ‖UnitContour conj - UnitContour P.eval‖ ≤ _ at b
   rw [exercise_11_7_9_c.1,exercise_11_7_9_b,sub_zero,norm_mul,norm_mul,
-    Complex.norm_I,Complex.norm_ofReal,Real.norm_eq_abs,abs_of_pos Real.pi_pos] at b
+    Complex.norm_I,Complex.norm_real,Real.norm_eq_abs,abs_of_pos Real.pi_pos] at b
   norm_num at b
   linarith [Real.pi_pos]
 abbrev HolomorphicTraceObstruction := exercise_11_7_9_d -- 190:49-49 No holomorphic polynomial even comes within one half of conjugation uniformly.

@@ -12,6 +12,20 @@ variable {n : ℕ} {f : E n → ℝ} {U : Set (E n)} {p : E n}
 
 abbrev p331_l03 := @Lebl.BasicAnalysis2.Chapter08.p061_l07
 
+private theorem iteratedLimit {r : ℝ → ℝ → ℝ} {g : ℝ → ℝ} {v : ℝ}
+    (lim : Tendsto (fun z : ℝ × ℝ => r z.1 z.2) (𝓝[≠] 0 ×ˢ 𝓝[≠] 0) (𝓝 v))
+    (h : ∀ᶠ k in 𝓝[≠] (0:ℝ), Tendsto (fun z => r z k) (𝓝[≠] 0) (𝓝 (g k))) :
+    Tendsto g (𝓝[≠] 0) (𝓝 v) := by
+  apply Metric.tendsto_nhds.mpr
+  intro ε e
+  obtain ⟨S,hs,T,ht,u⟩ := mem_prod_iff.mp (Metric.tendsto_nhds.mp lim _ (half_pos e))
+  filter_upwards [ht,h] with k hk a
+  apply lt_of_le_of_lt _ (half_lt_self e)
+  apply le_of_tendsto (a.dist (tendsto_const_nhds (x := v)))
+  filter_upwards [hs] with z hz
+  exact (show dist (r z k) v < ε/2 from u (show (z,k) ∈ S ×ˢ T from ⟨hz,hk⟩)).le
+
+set_option maxHeartbeats 450000 in
 theorem p331_l52 (i j : Fin n) (o : IsOpen U) (w : p ∈ U)
     (a : ∀ x ∈ U, HasPartial f (part f x j) x j)
     (b : ∀ x ∈ U, HasPartial f (part f x i) x i)
@@ -24,18 +38,17 @@ theorem p331_l52 (i j : Fin n) (o : IsOpen U) (w : p ∈ U)
   have t : Tendsto (fun z : ℝ × ℝ => z.2) (F ×ˢ F) (𝓝 0) :=
     tendsto_snd.mono_right nhdsWithin_le_nhds
   have lim := p061_l46 p i j o w a d c s t
-    ((tendsto_fst.eventually self_mem_nhdsWithin).and
-      (tendsto_snd.eventually self_mem_nhdsWithin))
+    (by filter_upwards [tendsto_fst.eventually (eventually_mem_set.mpr self_mem_nhdsWithin),
+      tendsto_snd.eventually (eventually_mem_set.mpr self_mem_nhdsWithin)] with y hy hz using ⟨hy,hz⟩)
   have close : ∀ᶠ k : ℝ in F, p+k • axis j ∈ U := by
     have h : Tendsto (fun k : ℝ => p+k • axis j) F (𝓝 p) := by
       simpa using ((show Continuous (fun k : ℝ => p+k • axis j) by fun_prop).tendsto 0).mono_left
         (nhdsWithin_le_nhds (s := {(0:ℝ)}ᶜ))
     exact h.eventually (o.mem_nhds w)
   rw [HasPartial,Lebl.BasicAnalysis2.Chapter08.definition_8_3_8,
-    hasLineDerivAt_iff_tendsto_slope_zero,Metric.tendsto_nhds]
-  intro ε e
-  obtain ⟨S,hs,T,ht,u⟩ := mem_prod_iff.mp (lim.eventually (ball_mem_nhds _ (half_pos e)))
-  filter_upwards [ht,close] with k hk h
+    hasLineDerivAt_iff_tendsto_slope_zero]
+  apply iteratedLimit (r := rectangle f p i j) lim
+  filter_upwards [close] with k h
   have l := ((hasLineDerivAt_iff_tendsto_slope_zero.mp (b _ h)).sub
     (hasLineDerivAt_iff_tendsto_slope_zero.mp (b _ w))).const_mul k⁻¹
   have r : Tendsto (fun z => rectangle f p i j z k) F
@@ -44,9 +57,7 @@ theorem p331_l52 (i j : Fin n) (o : IsOpen U) (w : p ∈ U)
     exact Eventually.of_forall fun z => by
       simp only [rectangle,smul_eq_mul,add_right_comm p (k • axis j),div_eq_mul_inv,mul_inv_rev]
       ring
-  apply lt_of_le_of_lt _ (half_lt_self e)
-  apply le_of_tendsto (r.dist tendsto_const_nhds)
-  filter_upwards [hs] with z hz using le_of_lt (u (show (z,k) ∈ S ×ˢ T from ⟨hz,hk⟩))
+  simpa only [smul_eq_mul] using! r
 
 theorem theorem_5_3_3 {f : E 2 → ℝ} {U : Set (E 2)} {p : E 2}
     (o : IsOpen U) (w : p ∈ U)
@@ -80,16 +91,13 @@ theorem exercise_5_3_10 (i j : Fin n) (o : IsOpen U) (w : p ∈ U)
     simp [part,lineDeriv,r]
   have h := theorem_5_3_3 (f := f ∘ G) (p := 0) (o.preimage g)
     (by simpa [e] using w)
-    (fun x hx => by rw [u]; unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8
-      HasLineDerivAt; simp only [Function.comp_apply,l]; exact a _ hx)
-    (fun x hx => by rw [v]; unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8
-      HasLineDerivAt; simp only [Function.comp_apply,r]; exact b _ hx)
-    (fun x hx => by simp only [u,m,Function.comp_apply]; unfold HasPartial
-      Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt; simp only [r]; exact d _ hx)
-    (by rw [m]; apply ContinuousAt.comp _ _ g.continuousAt; simpa [e] using c)
+    (fun x hx => by rw [u]; unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt; simp only [Function.comp_apply,l]; exact a _ hx)
+    (fun x hx => by rw [v]; unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt; simp only [Function.comp_apply,r]; exact b _ hx)
+    (fun x hx => by simp only [u,m,Function.comp_apply]; unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt; simp only [r]; exact d _ hx)
+    (by rw [m]; exact (show ContinuousAt (Mixed f i j) (G 0) by rwa [e]).comp g.continuousAt)
   simp only [v,m,Function.comp_apply,e] at h
   unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt at h
-  simpa only [l,e] using h
+  simpa only [l,e] using! h
 
 abbrev theorem_5_3_4 := @Lebl.BasicAnalysis2.Chapter08.exercise_8_6_3
 
@@ -131,10 +139,10 @@ theorem exercise_5_3_11 (o : IsOpen U) {l r : List (Fin n)} (e : l.Perm r)
     | cons i l ih =>
       apply ih
       intro x hx
-      exact (show f =ᶠ[𝓝 x] g from (o.mem_nhds hx).mono fun _ hy => h hy).lineDeriv_eq
+      exact (show f =ᶠ[𝓝 x] g from (eventually_mem_set.mpr (o.mem_nhds hx)).mono fun _ hy => h hy).lineDeriv_eq
   refine byOrder (fun a b => ∀ g : E n → ℝ, CoordinateSmooth U a.length g →
     EqOn (IteratedPartial g a) (IteratedPartial g b) U)
-    (fun _ _ => EqOn.refl ..) (fun i _ _ _ ih _ g => ih _ (g i).2) ?_
+    (fun _ _ => fun _ _ => rfl) (fun i _ _ _ ih _ g => ih _ (g i).2) ?_
     (fun _ _ _ q a b g u => (a g u).trans (b g (q.length_eq ▸ u))) e f h
   · intro i j l f h
     apply congr l
@@ -184,11 +192,11 @@ theorem harmonicOnInterior {u v : E 2 → ℝ} {S : Set (E 2)}
       (fun y hy => ((k 0).2 1).1 y (interior_subset hy))
       (((k 1).2 0).2.continuousAt h) (((k 0).2 1).2.continuousAt h)
   have r (i : Fin 2) : Mixed u i 0 x = Mixed v i 1 x :=
-    (show (fun y => part u y 0) =ᶠ[𝓝 x] (fun y => part v y 1) from h.mono a).lineDeriv_eq
+    (show (fun y => part u y 0) =ᶠ[𝓝 x] (fun y => part v y 1) from (eventually_mem_set.mpr h).mono (fun y hy => a y hy)).lineDeriv_eq
   have s (i : Fin 2) : Mixed u i 1 x = -Mixed v i 0 x := by
     have k := ((d 0).2 i).1 x (interior_subset hx)
     have l : HasPartial (fun y => -part v y 0) (-Mixed v i 0 x) x i := HasDerivAt.neg k
-    exact (l.congr_of_eventuallyEq (h.mono b)).lineDeriv
+    exact (l.congr_of_eventuallyEq ((eventually_mem_set.mpr h).mono (fun y hy => b y hy))).lineDeriv
   constructor <;> linarith [e u c,e v d,r 0,r 1,s 0,s 1]
 
 theorem exercise_5_3_9 {u v : E 2 → ℝ} {S : Set (E 2)} (s : definition_5_1_21 S)

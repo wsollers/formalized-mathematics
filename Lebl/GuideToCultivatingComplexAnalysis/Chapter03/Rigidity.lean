@@ -47,7 +47,7 @@ theorem p088_l23 (o : IsOpen U) (d : Holomorphic f U) (m : MapsTo f U U) (hp : p
     refine ⟨fun z => dslope f^[n] p z ^ k * g (f^[n] z) + G z,
       fun z hz => (((D z hz).pow k).mul ((dg _ (w.1 hz)).comp z (w.2.1 z hz))).add
         (t z hz),?_,fun z hz => ?_⟩
-    · rw [dslope_same,w.2.2.2.deriv,v,w.2.2.1,j]; push_cast; ring
+    · dsimp only; rw [dslope_same,w.2.2.2.deriv,v,w.2.2.1,j]; push_cast; ring
     have r := sub_smul_dslope f^[n] p z
     rw [smul_eq_mul,w.2.2.1] at r
     rw [Function.iterate_succ_apply',mul_add,← mul_assoc,← mul_pow,r,← h _ (w.1 hz),← u z hz]
@@ -128,7 +128,9 @@ theorem exercise_3_5_6 (ha : a ∈ disc) (hb : b ∈ disc) (n : a ≠ b) :
     (composeBio (exercise_3_5_4_iii (negDisc ha)).1 hg) k) (exercise_3_5_4_iii ha).1
   have t : T 0 = 0 := by
     simp [T,(exercise_3_5_4_i (negDisc ha)).2.1,u,← x,i.1 ha,na]
-  have w : T z = z := by simp [T,z,undo ha hb,v,← y,i.1 hb]
+  have w : T z = z := by
+    simp only [T,z,Function.comp_apply,undo ha hb,v]
+    rw [show G a = b by rw [← y]; exact i.1 hb]
   obtain ⟨θ,e⟩ := (lemma_3_5_1 j.2.1 j.1.mapsTo t).2.2
     (Or.inl ⟨z,hz,nz,by rw [w]⟩)
   have r : exp (θ*I) = 1 := mul_right_cancel₀ nz (by rw [← e z hz,w,one_mul])
@@ -221,7 +223,9 @@ theorem exercise_3_5_9 (d : Holomorphic f disc) (m : MapsTo f disc disc)
       ((p027_l15 discOpen).mpr ((Complex.differentiableOn_dslope (discOpen.mem_nhds zeroDisc)).mpr
         ((p027_l15 discOpen).mp y)) _ (shiftMaps ha hw)).comp _ ((exercise_3_5_4_iii ha).1.2.1 w hw)
     have r (w) (hw : w ∈ disc) : Shift a w * G w = g w := by
-      simpa [smul_eq_mul,E,H,redo ha hw,undo ha hw] using sub_smul_dslope H 0 (Shift a w)
+      have J := sub_smul_dslope H 0 (Shift a w)
+      rw [E,sub_zero,sub_zero,smul_eq_mul] at J
+      simpa only [G,H,Function.comp_apply,undo ha hw] using! J
     have u (w) (hw : w ∈ disc) : ‖G w‖ ≤ 1 := by
       have Y := (p027_l15 discOpen).mp y
       have M : MapsTo H disc (closedBall (H 0) 1) := by

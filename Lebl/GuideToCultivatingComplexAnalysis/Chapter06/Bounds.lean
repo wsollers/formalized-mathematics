@@ -15,7 +15,7 @@ theorem exercise_6_2_8_hint (a : 0 < r) (s : closedBall p r ⊆ U) (d : Holomorp
     2*π*‖f p‖^2 ≤ ∫ t in (0:ℝ)..2*π, ‖f (circleMap p r t)‖^2 := by
   have h := exercise_3_2_24 a (f := fun z => (f z)^2)
     (fun z hz => ((d z (s hz)).pow 2).differentiableWithinAt)
-  have e := (inv_mul_eq_iff_eq_mul₀ (by positivity : 2*(π:ℂ) ≠ 0)).mp h.symm
+  have e := (inv_mul_eq_iff_eq_mul₀ (mul_ne_zero (by norm_num : (2:ℂ) ≠ 0) (ofReal_ne_zero.mpr Real.pi_ne_zero))).mp h.symm
   have n := intervalIntegral.norm_integral_le_integral_norm
     (f := fun t => (f (circleMap p r t))^2) (μ := volume) Real.two_pi_pos.le
   rw [e] at n
@@ -120,7 +120,7 @@ theorem exercise_6_2_9 : PlaneDomain west ∧ NormalFamily exponentialRay west �
   obtain ⟨r,h,s⟩ := Metric.mem_nhds_iff.mp (n.1.mem_nhds hz)
   let w := z + ((r/2:ℝ):ℂ)
   have hw : w ∈ V := s (by
-    simp [w,mem_ball,dist_eq_norm,Real.norm_of_nonneg (half_pos h).le,half_lt_self h])
+    simp [w,mem_ball,dist_eq_norm,Real.norm_of_nonneg (half_pos h).le,abs_of_pos h,half_lt_self h])
   obtain ⟨M,m,k⟩ := p154_l22 (exercise_6_2_1 n) hw
   by_contra v
   have j : 0 < w.re := by simp [w]; linarith [le_of_not_gt (show ¬z.re < 0 from v)]
@@ -144,9 +144,10 @@ theorem exercise_6_2_10 (c : ℕ → ℂ) (a : 0 < r) {M : ℝ}
     have l := (norm_sub_le _ _).trans (add_le_add (b (n+1) w hw) (b n w hw))
     simpa [Finset.sum_range_succ,Term,p041_l06,norm_mul,norm_pow,
       FormalMultilinearSeries.ofScalars_norm] using l
-  exact ⟨_,p042_l29 (absoluteInside (lt_of_lt_of_le
-    (by simpa [enorm_eq_ofReal,e] using ENNReal.ofReal_lt_ofReal_iff_of_nonneg
-      (norm_nonneg (z-p)) |>.mpr h) q))⟩
+  have v : ‖z-p‖ₑ < ‖w-p‖ₑ := by
+    rw [← ofReal_norm_eq_enorm,← ofReal_norm_eq_enorm,e]
+    exact ENNReal.ofReal_lt_ofReal_iff_of_nonneg (norm_nonneg _ ) |>.mpr h
+  exact ⟨_,p042_l29 (absoluteInside (v.trans_le q))⟩
 abbrev BoundedPartialSumsConverge := @exercise_6_2_10
 
 end Lebl.GuideToCultivatingComplexAnalysis.Chapter06

@@ -38,8 +38,8 @@ theorem circleD (t : ℝ) : HasDerivAt circle (tangent t) t := by
 
 theorem turnVelocity (r a b : ℝ) :
     Velocity (turn r) (fun t => r • tangent (r*t)) a b := by
-  refine ⟨fun t _ => ?_,continuousOn_const.smul (continuousCoords.mpr ?_)⟩
-  · simpa [turn,Function.comp_def] using
+  refine ⟨fun t _ => ?_,(continuousOn_const (c := r) (s := Icc a b)).smul ((continuousCoords (f := fun t => tangent (r*t))).mpr ?_)⟩
+  · simpa [turn,Function.comp_def] using!
       ((circleD (r*t)).scomp t ((hasDerivAt_id' t).const_mul r)).hasDerivWithinAt (s := Icc a b)
   intro i; fin_cases i <;> simp [tangent,plane] <;> fun_prop
 
@@ -75,7 +75,9 @@ theorem example_9_2_11 :
   refine ⟨?_,?_,?_⟩
   · simpa using turnWork 1 two_pi_pos.le angular (.inl rfl)
   · simpa using turnWork (2*π) zero_le_one angular (.inl rfl)
-  · simpa [turn] using turnWork (-1) two_pi_pos.le angular (.inl rfl)
+  · have h := turnWork (-1) two_pi_pos.le angular (.inl rfl)
+    unfold turn at h
+    simpa using h
 abbrev AngularIntegralThreeClocks := example_9_2_11 -- 75:23-76:10 The three angular pullbacks have constant densities one, two pi and negative one.
 
 theorem smoothReverseClock {a b : ℝ} (p : a < b) :
@@ -145,7 +147,7 @@ theorem example_9_2_16 : Trace circle (-(π/2)) (π/2) =
     sin_neg,sin_pi_div_two]; norm_num
 abbrev SemicircleFirstMoment := example_9_2_16 -- 79:66-88 The right unit semicircle has unit speed and first-coordinate integral two.
 
-theorem turnLength (r : ℝ) {a b : ℝ} (p : a ≤ b) : length (turn r) a b = |r|*(b-a) := by
+theorem turnLength (r : ℝ) {a b : ℝ} (p : a ≤ b) : length (turn r) a b = |r| * (b-a) := by
   rw [p079_l99 p (turnVelocity r a b)]
   simpa [norm_smul,tangentNorm] using (example_5_1_11 p |r|).2
 

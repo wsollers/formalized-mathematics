@@ -36,8 +36,10 @@ private lemma int_db (h : ContDiff ℝ 1 f) (k : HasCompactSupport f) (i : Fin n
 
 private lemma smooth_raw {a : ℝ} (ha : 0 < a) (z : E n) (i : Fin n) :
     ContDiff ℝ 1 (raw a z i) := by
-  simp only [raw,pow_mul,← sq_dist]
-  apply ContDiff.div (by fun_prop) (by unfold squareDist; fun_prop)
+  unfold raw
+  simp only [pow_mul,← sq_dist,div_eq_mul_inv,← conjCLE_apply]
+  apply ContDiff.mul (by fun_prop)
+  apply ContDiff.inv (by unfold squareDist; simp only [← conjCLE_apply]; fun_prop)
   intro x
   rw [sq_dist,← pow_mul]
   exact_mod_cast (by positivity : ‖x-z‖^(2*n) + a ≠ 0)
@@ -124,7 +126,7 @@ theorem theorem_5_1_1_current (o : IsOpen U) (b : Bornology.IsBounded U)
     filter_upwards [ae_restrict_mem o.measurableSet, ae_restrict_of_ae (volume.ae_ne z)] with x hx ne
     have df := h.differentiableOn_one.differentiableAt (v.mem_nhds (s (subset_closure hx)))
     have dg := d.differentiable one_ne_zero x
-    rw [p158_l50 ne (df.sub dg)]
+    erw [p158_l50 ne (df.sub dg)]
     simp only [wedge,db,Chapter04.barred,fderiv_sub df dg,ContinuousLinearMap.sub_apply,
       ← Finset.sum_sub_distrib]
     apply Finset.sum_congr rfl

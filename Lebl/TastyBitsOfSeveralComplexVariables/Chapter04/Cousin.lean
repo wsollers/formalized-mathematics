@@ -42,7 +42,7 @@ theorem exercise_4_6_1_a :
       (∀ i j x, g i j x + g j i x = 0) ∧ g 0 1 0 + g 1 2 0 + g 2 0 0 ≠ 0 := by
   let u (i j : Fin 3) : ℂ := if i = 0 ∧ j = 1 then 1 else 0
   exact ⟨fun i j _ => u i j - u j i,fun _ _ => differentiable_const _,fun _ _ _ => by ring,
-    by norm_num [u]⟩
+    by norm_num [u,show (2:Fin 3) ≠ 0 by decide,show (2:Fin 3) ≠ 1 by decide]⟩
 abbrev SkewDataNeedNotBeCyclic := exercise_4_6_1_a
 
 lemma subtract_edges (d : additive A h) {i j k x}
@@ -100,6 +100,7 @@ theorem lemma_4_6_4 (A : Cover U ι) (d : additive A h)
     exact (b.comp x a).contDiffWithinAt
   have y : X x ∈ G := mul_inv_cancel₀ (ne (A.sub i hx.1))
   unfold f
+  dsimp only
   rw [← ρ.sum_finsupport_smul_eq_finsum _ (v i),← ρ.sum_finsupport_smul_eq_finsum _ (v j),
     ← Finset.sum_sub_distrib]
   calc
@@ -108,7 +109,6 @@ theorem lemma_4_6_4 (A : Cover U ι) (d : additive A h)
       intro k hk
       have t : X x ∈ support (ρ k) := (ρ.mem_finsupport _).mp hk
       rw [← smul_sub,← subtract_edges d hx.1 hx.2 (show x ∈ A.W k from s k (subset_closure t))]
-      rfl
     _ = _ := by rw [← Finset.sum_smul,ρ.sum_finsupport _ y,one_smul]
 abbrev SmoothCousinByPartition := @lemma_4_6_4
 
@@ -147,7 +147,7 @@ theorem theorem_4_6_5 (o : IsOpen U) (b : Subsingleton (Dolbeault o 0 1))
   obtain ⟨g,r,t,q⟩ := p154_l06 A s fun i j => (d.1 i j).congr (e i j)
   obtain ⟨u,y⟩ := (first_iff o).mp b g r t
   exact ⟨fun i z => v i z - u z,fun i => p145_l03 (A.op i) (q i)
-    (solve_restrict y (A.sub i)),fun i j z hz => by rw [sub_sub_sub_cancel_right,e i j hz]⟩
+    (solve_restrict y (A.sub i)),fun i j z hz => by dsimp only; rw [sub_sub_sub_cancel_right]; exact e i j hz⟩
 abbrev CousinIFromFirstVanishing := @theorem_4_6_5
 
 theorem corollary_4_6_6 (a : Space n) (p : p022_l06 a U) (d : definition_4_6_1 A h) :

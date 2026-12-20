@@ -88,8 +88,8 @@ private lemma bounded_patch (o : IsOpen U) (nu : U.Nonempty) (p : U ≠ univ) (h
     ((continuous_infDist_pt _).continuousOn.log fun x hx => (distpos x hx).ne').neg
   have konst {A : Set E} (op : IsOpen A) : p084_l03 A (fun _ => (a : EReal)) :=
     support_psh op continuousOn_const fun _ _ =>
-      ⟨fun _ => ↑a,differentiableOn_const,rfl,fun _ _ => le_rfl⟩
-  refine ⟨a,ca.max continuousOn_const,(exercise_2_4_22 (o.inter w)).mpr ?_,fun M => ?_⟩
+      ⟨fun _ => ↑a,differentiableOn_const _, rfl,fun _ _ => le_rfl⟩
+  refine ⟨a,ca.sup continuousOn_const,(exercise_2_4_22 (o.inter w)).mpr ?_,fun M => ?_⟩
   · intro x hx
     by_cases good : x ∈ ⋃₀ S
     · obtain ⟨B,hB,xb⟩ := mem_sUnion.mp good

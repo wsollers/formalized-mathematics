@@ -26,7 +26,7 @@ private theorem parts_bound (E : RightEnd a s r) (F : ContinuousOn f s)
       (fun _ hz => neg_nonneg.mpr (S _ (H hz))) A
     have U := lemma_5_2_7 e (f := g) (fun z hz => (G z hz).continuousWithinAt)
     have V := (exercise_5_2_1 (U.mul (lemma_5_2_7 e A))).2
-    simp only [neg_mul] at w
+    simp only [Pi.neg_apply,neg_mul] at w
     refine ⟨c,hc,?_⟩; linarith
   obtain ⟨c,hc,w⟩ := K
   rw [w,add_mul]

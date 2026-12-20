@@ -29,10 +29,10 @@ lemma invN : Lim (fun n => 1/(n:ℝ)) 0 := by
 -- @202:12-16 TwoPlusReciprocalTolerance
 theorem exercise_4_1_3_a : Eps (fun n => 2+1/((n:ℝ)+1)) 2 :=
   epsBound example_2_1_4 (Eventually.of_forall fun n => by
-    simp [reciprocal,idx,abs_of_pos (show 0 < 1/((n:ℝ)+1) by positivity)])
+    simp [reciprocal,idx,abs_of_pos (show 0 < (n:ℝ)+1 by positivity)])
 -- @202:12-18 ShiftRatioTolerance
 theorem exercise_4_1_3_b (a b : ℝ) : Eps (fun n => (a+n)/(b+n)) 1 := by
-  apply epsBound (show Lim (fun n => 2*|a-b|*(1/(n:ℝ))) 0 by
+  apply epsBound (show Lim (fun n => 2*|a-b| * (1/(n:ℝ))) 0 by
     simpa using invN.const_mul (2*|a-b|))
   filter_upwards [(tendsto_natCast_atTop_atTop (R := ℝ)).eventually
     (eventually_gt_atTop (max 0 (-2*b)))] with n hn
@@ -49,7 +49,7 @@ theorem exercise_4_1_3_c : Eps (fun n => 1/(n:ℝ)*sin (n*π/4)) 0 := by
   exact mul_le_of_le_one_right (by positivity) (abs_sin_le_one _)
 
 lemma rootInv : Lim (fun n => 1/√(n:ℝ)) 0 := by
-  simpa [one_div] using (tendsto_inv_atTop_zero.comp
+  simpa [one_div, Function.comp_def] using (tendsto_inv_atTop_zero.comp
     (tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop) :
       Tendsto (fun n : ℕ => (√(n:ℝ))⁻¹) atTop (𝓝 0))
 
@@ -109,7 +109,7 @@ theorem answer_4_1_4_c_counterexample : ¬ Eps (fun n => sin n/√(n:ℝ)) (1/2)
 theorem example_4_1_9 :
     Lim (fun n => 1/(n:ℝ)*sin (n*π/4)+2*(1+3/n)/(1+1/n)) 2 := by
   have h : Lim (fun n => 1+3/(n:ℝ)) 1 := by
-    simpa [← mul_div_assoc] using (invN.const_mul 3).const_add 1
+    simpa [div_eq_mul_inv] using (invN.const_mul 3).const_add 1
   simpa using (definition_2_1_2.mpr exercise_4_1_3_c).add
     ((h.const_mul 2).div (invN.const_add 1) (by norm_num))
 
@@ -121,7 +121,9 @@ theorem example_4_1_10 : Lim (fun n => ((n:ℝ)/2+log n)/(3*n+4*√n)) (1/6) := 
   filter_upwards [eventually_gt_atTop 0] with n hn
   have p : 0 < (n:ℝ) := by positivity
   have e : 1/√(n:ℝ) = √(n:ℝ)/n := by field_simp; nlinarith [sq_sqrt p.le]
-  rw [e]; field_simp; ring
+  dsimp only [Pi.div_apply]
+  rw [one_div] at e
+  rw [e]; field_simp
 
 -- @202:34-36 FixedThresholdExactlyConstantTail
 theorem exercise_4_1_5 :
@@ -242,7 +244,7 @@ theorem exercise_4_1_14_c : Lim (fun n => (n:ℝ)*sin (1/n)) 1 := by
   rw [sinc_zero] at t
   refine t.congr' ?_
   filter_upwards [eventually_gt_atTop (0:ℝ)] with z hz
-  simp [sinc_of_ne_zero hz.ne',one_div,div_eq_mul_inv,mul_comm]
+  simp [sinc_of_ne_zero (inv_ne_zero hz.ne'),one_div,div_eq_mul_inv,mul_comm]
 -- @203:3-12 SampleLogMinusLinear
 theorem exercise_4_1_14_d : Tendsto (fun n : ℕ => log n-n) atTop atBot := by
   apply sample (f := fun z => log z-z)

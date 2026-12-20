@@ -88,10 +88,14 @@ theorem p199_l40 :
     tendsto_natCast_atTop_atTop)),?_,by simpa [add_comm] using exercise_4_1_24_a⟩
   simpa using oscillation (invN.const_sub 1)
 
+lemma angleFour (j n : ℕ) :
+    ((↑(4*n+j:ℕ):ℝ)*π/2) = j*π/2+n*(2*π) := by
+  push_cast; ring
+
 lemma polarQuarter (r : ℝ) (j : ℕ) (m : ℕ) :
     (1-r^(4*m+j))*sin ((↑(4*m+j:ℕ):ℝ)*π/2) =
       (1-(r^4)^m*r^j)*sin (j*π/2) := by
-  rw [pow_add,pow_mul,angle 2 (by decide),sin_add_nat_mul_two_pi]
+  rw [pow_add,pow_mul,angleFour,sin_add_nat_mul_two_pi]
 
 -- @203:69-70 ModulatedQuarterTurns
 theorem exercise_4_1_24_b (r : ℝ) :
@@ -101,24 +105,24 @@ theorem exercise_4_1_24_b (r : ℝ) :
   let f := fun n : ℕ => (1-r^n)*sin (n*π/2)
   rcases lt_trichotomy |r| 1 with p|p|p
   · have t : Table f ![0,1,0,-1] := by
-      convert periodicTimes (d := 4) (by decide) (fun n => sin (n*π/2))
+      convert! periodicTimes (d := 4) (by decide) (fun n => sin (n*π/2))
         (x := fun n => 1-r^n) (by simpa using ((example_4_1_8 r).1 p).const_sub 1)
-        (fun j n => by rw [angle 2 (by decide),sin_add_nat_mul_two_pi]) using 1
-      ext j; fin_cases j <;> norm_num [show 3*π/2 = π/2+π by ring,sin_add_pi]
+        (fun j n => by rw [angleFour,sin_add_nat_mul_two_pi]) using 1
+      ext j; fin_cases j <;> norm_num [Matrix.cons_val_two,Matrix.cons_val_three,show 3*π/2 = π/2+π by ring,sin_add_pi]
     have e := abs_lt.mp p
     simpa [u,p.not_gt,e.1.ne',e.2.ne] using extremes t 1 3
-      (by intro j; fin_cases j <;> norm_num) (by intro j; fin_cases j <;> norm_num)
+      (by intro j; fin_cases j <;> norm_num [Matrix.cons_val_two,Matrix.cons_val_three] <;> apply le_trans (b := (0:EReal)) <;> norm_num) (by intro j; fin_cases j <;> norm_num [Matrix.cons_val_two,Matrix.cons_val_three] <;> apply le_trans (b := (0:EReal)) <;> norm_num)
   · rcases (abs_eq (by norm_num : (0:ℝ) ≤ 1)).mp p with k|k
-    · subst r; simp [u]; exact flat (by simp [liftSeq])
+    · subst r; norm_num [u]; exact flat (by simp [liftSeq])
     subst r
     have t : Table f ![0,2,0,-2] := by
       apply table (by decide)
       intro j; apply tendsto_const_nhds.congr'
       filter_upwards with n
       unfold liftSeq f; rw [polarQuarter]
-      fin_cases j <;> norm_num [show 3*π/2 = π/2+π by ring,sin_add_pi]
-    simpa [u] using extremes t 1 3 (by intro j; fin_cases j <;> norm_num)
-      (by intro j; fin_cases j <;> norm_num)
+      fin_cases j <;> norm_num [Matrix.cons_val_two,Matrix.cons_val_three,show 3*π/2 = π/2+π by ring,sin_add_pi] <;> rfl
+    simpa [u] using extremes t 1 3 (by intro j; fin_cases j <;> norm_num [Matrix.cons_val_two,Matrix.cons_val_three] <;> apply le_trans (b := (0:EReal)) <;> norm_num)
+      (by intro j; fin_cases j <;> norm_num [Matrix.cons_val_two,Matrix.cons_val_three] <;> apply le_trans (b := (0:EReal)) <;> norm_num)
   · have t := tendsto_pow_atTop_atTop_of_one_lt (show 1 < r^4 by
       rw [← Even.pow_abs (by decide : Even 4)]
       exact one_lt_pow₀ p (by decide))
@@ -131,13 +135,13 @@ theorem exercise_4_1_24_b (r : ℝ) :
         have e : r < 0 := lt_of_le_of_ne (not_lt.mp q) (abs_pos.mp (one_pos.trans p))
         simpa using escapeDown (t.atTop_mul_const_of_neg (k.pow_neg e)) (v := fun _ => 0) tendsto_const_nhds
     have a := h 1 (by decide); have b := h 3 (by decide)
-    have w (j : ℕ) : StrictMono (fun m => 4*m+j) := by intro m n l; omega
+    have w (j : ℕ) : StrictMono (fun m => 4*m+j) := by intro m n l; dsimp; omega
     have e : (f ∘ (fun m => 4*m+1)) = Neg.neg ∘ (fun m : ℕ => (r^4)^m*r^1-1) := by
       ext m
-      simp [Function.comp_def,f,polarQuarter,neg_sub]
+      simp only [Function.comp_def,f,polarQuarter]; norm_num [neg_sub]
     have g : (f ∘ (fun m => 4*m+3)) = (fun m : ℕ => (r^4)^m*r^3-1) := by
       ext m
-      simp [Function.comp_def,f,polarQuarter,show 3*π/2 = π/2+π by ring,sin_add_pi,neg_sub]
+      simp only [Function.comp_def,f,polarQuarter]; norm_num [show 3*π/2 = π/2+π by ring,sin_add_pi,neg_sub]
     have l (j) (hj : Tendsto (f ∘ (fun m => 4*m+j)) atTop atBot) :
         eLow f = ⊥ := by
       apply le_bot_iff.mp
@@ -147,7 +151,7 @@ theorem exercise_4_1_24_b (r : ℝ) :
         eHigh f = ⊤ := by
       apply top_le_iff.mp
       exact (EReal.tendsto_coe_nhds_top_iff.mpr hj).limsup_eq.symm.trans_le
-        (w j).tendsto_atTop.limsup_comp_le_limsup
+        ((w j).tendsto_atTop.limsup_comp_le_limsup (u := liftSeq f))
     simp only [u,if_pos p,EReal.neg_top]
     by_cases q : 0 < r
     · rw [if_pos q] at a b
@@ -163,15 +167,15 @@ theorem exercise_4_1_24_c (r : ℝ) (q : r ≠ -1) :
   rcases lt_trichotomy |r| 1 with p|p|p
   · have h := (example_4_1_8 r).1 p
     have e := abs_lt.mp p
-    simpa [p.not_gt,e.1.not_gt,e.2.not_gt,e.2.ne,← pow_mul,mul_comm] using
+    simpa [p.not_gt,e.1.not_gt,e.2.not_gt,e.2.ne,← pow_mul,mul_comm,Pi.div_def,Pi.pow_def] using
       flat (EReal.tendsto_coe.mpr ((h.pow 2).div (h.const_add 1) (by norm_num)))
   · have k := ((abs_eq (by norm_num : (0:ℝ) ≤ 1)).mp p).resolve_right q
-    subst r; norm_num; exact flat (by simp [liftSeq]; exact tendsto_const_nhds)
+    subst r; norm_num; exact flat (by simp [liftSeq])
   · let f := fun n : ℕ => r^(2*n)/(1+r^n)
     have w : Lim (fun n => (1+r^n)⁻¹) 0 := by
       have t := invPower p
       have s := t.div (t.add_const 1) (by norm_num)
-      norm_num at s
+      norm_num [Pi.div_def,Pi.add_def] at s
       refine s.congr' (Eventually.of_forall fun n => ?_)
       have z := pow_ne_zero n (abs_pos.mp (one_pos.trans p))
       rw [show (r^n)⁻¹+1 = (1+r^n)/r^n by field_simp,div_div_eq_mul_div,

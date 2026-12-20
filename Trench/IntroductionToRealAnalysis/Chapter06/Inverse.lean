@@ -142,7 +142,7 @@ theorem p417_l24 (r : Regular F S) (l : LeftInvOn G F S) (h : a ∈ S) :
   have t := (theorem_6_3_3 r l).1
   have d := (t.2.2.1.contDiffAt (t.1.mem_nhds (mem_image_of_mem F h))).differentiableAt one_ne_zero
   obtain ⟨δ,p,q⟩ := exercise_6_2_17 d one_pos
-  refine ⟨_,add_pos_of_nonneg_of_pos (norm_nonneg _) one_pos,?_⟩
+  refine ⟨‖act (D G (F a))‖+1,add_pos_of_nonneg_of_pos (norm_nonneg _) one_pos,?_⟩
   filter_upwards [ball_mem_nhds (F a) p] with u hu
   simpa [l h] using q u (by rwa [mem_ball,dist_eq_norm] at hu)
 
@@ -166,7 +166,7 @@ theorem p418_l46_corrected (r : Regular F S) (l : LeftInvOn G F S) (h : a ∈ S)
     (show ContinuousAt H (G (F a)) by rwa [l h]).comp
       (t.2.2.1.continuousOn.continuousAt k)
   have d := c.tendsto
-  rw [comp_apply,l h,show H a = 0 by simp [H]] at d
+  rw [Function.comp_apply,l h,show H a = 0 by simp [H]] at d
   apply d.congr'
   filter_upwards [k] with y m
   obtain ⟨x,hx,rfl⟩ := m
@@ -184,7 +184,7 @@ theorem p418_l46_counterexample (x : ℝ) (p : 0 < x) :
 
 theorem exercise_6_3_18_corrected (f : DifferentiableAt ℝ F a) (g : DifferentiableAt ℝ G (F a))
     (l : ∀ᶠ x in 𝓝 a, G (F x) = x) : J F a * J G (F a) = 1 := by
-  rw [mul_comm,J,J,p394_l40,p394_l40,← det_mul,p417_l46 f g l,det_one]
+  rw [mul_comm,J,p394_l40,p394_l40,← det_mul,p417_l46 f g l,det_one]
 
 theorem p427_l89 (k : IsCompact T) (r : Regular F S) (s : T ⊆ S) :
     frontier (F '' T) ⊆ F '' frontier T := by

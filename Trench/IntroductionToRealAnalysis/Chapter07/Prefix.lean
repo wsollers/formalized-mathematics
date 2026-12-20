@@ -45,8 +45,7 @@ theorem example_7_3_8 {n : ℕ} {a b : X (Fin (n+1))} (h : a ≤ b) :
   have K (i) : (∫ u in Icc (a i) (b i), g i u) =
       if i = Fin.last n then exp (b i)-exp (a i) else b i-a i := by
     split_ifs with hi
-    · simp only [g,hi,if_true,integral_Icc_eq_integral_Ioc,← intervalIntegral.integral_of_le (h i),
-        integral_exp]
+    · subst i; simp only [g,if_true,integral_Icc_eq_integral_Ioc,← intervalIntegral.integral_of_le (h _), integral_exp]
     simp [g,hi,setIntegral_const,Real.volume_real_Icc_of_le (h i)]
   rw [e,← q]
   refine ⟨w.1,w.2.trans ?_⟩
@@ -60,7 +59,7 @@ private lemma mixedZero (i j : Fin 3) (h : i ≠ j) :
   let g := fun k : Fin 3 => fun u : ℝ =>
     (if k = i then u else 1)*(if k = j then u else 1)
   have e (x : X (Fin 3)) : (∏ k, g k (x k)) = x i*x j := by
-    simp [g,Finset.prod_mul_distrib]
+    simp only [g,Finset.prod_mul_distrib]; simp
   have p := boxProduct (fun _ => -1) (fun _ => 1) g
   simp_rw [e] at p
   refine p.trans (Finset.prod_eq_zero (Finset.mem_univ i) ?_)
@@ -75,7 +74,7 @@ theorem exercise_7_3_15 :
     OnRegion S f ∧ RegionInt S f = 3 := by
   intro A S f
   let B : Matrix (Fin 3) (Fin 3) ℝ := !![1/2,1/2,1/2;-1/2,1/2,1/2;-1/2,-1/2,1/2]
-  have d : A.det = 2 := by norm_num [A,det_fin_three]
+  have d : A.det = 2 := by norm_num [A,Matrix.cons_val_two,det_fin_three]
   have z : A.det ≠ 0 := by rw [d]; norm_num
   have k : A*B = 1 := by
     ext i j; fin_cases i <;> fin_cases j <;> norm_num [A,B,Matrix.mul_apply,Fin.sum_univ_succ]

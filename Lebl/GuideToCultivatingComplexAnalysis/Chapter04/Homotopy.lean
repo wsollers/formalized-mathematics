@@ -3,7 +3,7 @@ import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.Arguments
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter04
 open Complex Set Metric Filter Chapter01 Chapter02 Chapter03
-open Real (π)
+open scoped Real
 open scoped Topology
 variable {U V : Set ℂ} {a b : ℝ} {p : ℂ} {f : ℂ → ℂ} {γ η : ℝ → ℂ}
 
@@ -13,7 +13,7 @@ def LoopIn (U : Set ℂ) (l : a ≤ b) (g : C(Icc a b,ℂ)) :=
   g (startAt l) = g (stopAt l) ∧ ∀ t, g t ∈ U
 def definition_4_5_1 (U : Set ℂ) (l : a ≤ b) (g h : C(Icc a b,ℂ)) :=
   ContinuousMap.HomotopicWith g h (LoopIn U l)
-abbrev FreeHomotopy := definition_4_5_1
+abbrev FreeHomotopy {a b : ℝ} := @definition_4_5_1 a b
 def onInterval (c : ContinuousOn γ (Icc a b)) : C(Icc a b,ℂ) :=
   ⟨_,continuousOn_iff_continuous_restrict.mp c⟩
 
@@ -57,6 +57,10 @@ lemma transportChange {l : a ≤ b} {g h : C(Icc a b,ℂ)} {v w : ℂ}
     v = w := by
   letI := (convex_Icc a b).contractibleSpace (nonempty_Icc.mpr l)
   letI := (convex_Icc a b).locallyPathConnectedSpace
+  letI : ContractibleSpace unitInterval := (convex_Icc (0:ℝ) 1).contractibleSpace (nonempty_Icc.mpr zero_le_one)
+  letI := ((convex_Icc (0:ℝ) 1).prod (convex_Icc a b)).locallyPathConnectedSpace
+  letI : LocallyPathConnectedSpace (unitInterval × Icc a b) :=
+    (Homeomorph.Set.prod (Icc (0:ℝ) 1) (Icc a b)).isQuotientMap.locallyPathConnectedSpace
   obtain ⟨H⟩ := H
   let Q : C(unitInterval × Icc a b,ℂ) := ⟨fun x => H x - p,H.continuous.sub continuous_const⟩
   have m (x : unitInterval × Icc a b) : Q x ≠ 0 :=
@@ -88,7 +92,8 @@ theorem proposition_4_5_6 (l : a ≤ b) (c : ContinuousOn γ (Icc a b))
   change logPath γ p θ b - logPath γ p θ a = logPath η p φ b - logPath η p φ a at w
   have e := congrArg Complex.im w
   simp [logPath] at e
-  rw [AngleIndex,AngleIndex,definition_4_5_4,definition_4_5_4,e]
+  unfold AngleIndex definition_4_5_4
+  rw [e]
 abbrev HomotopyPreservesIndex := @proposition_4_5_6
 
 lemma regularChange (l : a ≤ b) (k : RegularPath γ a b)
@@ -179,7 +184,7 @@ abbrev ContractsImpliesSimply := @proposition_4_5_10
 theorem exercise_4_5_5 (o : IsOpen U) (s : StarLike U) : ContractsLoops U := by
   refine ⟨⟨o,exercise_3_2_15 s⟩,?_⟩
   obtain ⟨p,hp,k⟩ := s
-  exact fun _ _ _ _ h => ⟨p,hp,contraction h k⟩
+  exact fun _ _ h => ⟨p,hp,contraction h k⟩
 abbrev StarContraction := @exercise_4_5_5
 
 theorem example_4_5_11 : ContractsLoops univ ∧ ContractsLoops (ball 0 1) ∧
@@ -233,11 +238,12 @@ lemma transportContraction (h : ContractsLoops U) (o : PlaneDomain V) (e : U ≃
   obtain ⟨q,m,⟨H⟩⟩ := h.2 l G j
   let T : unitInterval × Icc a b → U := fun x => ⟨H x,(H.prop' x.1).2 x.2⟩
   have t : Continuous T := H.continuous.subtype_mk _
-  refine ⟨_,(e ⟨q,m⟩).property,⟨{ toFun := fun x => (e (T x)).val
-                                continuous_toFun := by fun_prop
-                                map_zero_left := ?_
-                                map_one_left := ?_
-                                prop' := ?_ }⟩⟩
+  refine ⟨_,(e ⟨q,m⟩).property,⟨{
+    toFun := fun x => (e (T x)).val
+    continuous_toFun := by fun_prop
+    map_zero_left := ?_
+    map_one_left := ?_
+    prop' := ?_ }⟩⟩
   · intro x
     rw [show T (0,x) = e.symm ⟨g x,k.2 x⟩ from Subtype.ext (H.apply_zero x),e.apply_symm_apply]
   · intro x

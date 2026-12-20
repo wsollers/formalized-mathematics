@@ -103,7 +103,7 @@ theorem exercise_5_5_9_b :
   filter_upwards [eventually_ge_atTop (0:ℝ)] with x hx
   have d (y : ℝ) (hy : y ∈ Icc 0 x) : HasDerivAt (fun z => log (z+1)) (g y) y :=
     ((hasDerivAt_id' y).add_const 1).log (by linarith [hy.1])
-  rw [primitive hx (continuousOn_const.div (continuousOn_id.add continuousOn_const)
+  rw [primitive (f := g) hx (continuousOn_const.div (continuousOn_id.add continuousOn_const)
     fun _ i => by linarith [i.1]) d]
   simp
 abbrev DecayDoesNotSuffice := exercise_5_5_9_b
@@ -154,7 +154,11 @@ theorem exercise_5_5_2 (a : ℝ) :
   have u (i : a < 0) : HasSum s (exp a/(1-exp a)) := by
     have j := (hasSum_geometric_of_lt_one (exp_pos a).le
       (by simpa using exp_lt_exp.mpr i)).mul_left (exp a)
-    simpa [s,mul_add,mul_one,exp_add,exp_nat_mul,mul_comm,div_eq_mul_inv] using j
+    have E : s = fun n => exp a * exp a ^ n := by
+      funext n
+      rw [show s n = exp (a*((n:ℝ)+1)) from rfl,mul_add,mul_one,mul_comm a (n:ℝ),exp_add,exp_nat_mul,mul_comm]
+    rw [E,div_eq_mul_inv]
+    exact j
   refine ⟨⟨?_,fun i => ⟨_,(u i).tendsto_sum_nat⟩⟩,u⟩
   rintro ⟨S,k⟩
   by_contra! i
@@ -171,7 +175,7 @@ theorem telescoperTail :
   have h : AntitoneOn telescoper (Ici 10) := by
     intro x hx y hy e
     have p : 0 < x := by linarith [show 10 ≤ x from hx]
-    exact one_div_le_one_div_of_le (by positivity) (by gcongr)
+    exact one_div_le_one_div_of_le (by positivity) (by gcongr; linarith)
   have k : HasTail telescoper 10 (log 11-log 10) := by
     refine ⟨decRay h,?_⟩
     have j := ((tendsto_inv_atTop_zero (𝕜 := ℝ)).const_add 1)
@@ -183,7 +187,7 @@ theorem telescoperTail :
     have d (y : ℝ) (hy : y ∈ Icc 10 x) :
         HasDerivAt (fun z => log z-log (z+1)) (telescoper y) y := by
       have p : 0 < y := by linarith [hy.1]
-      convert (hasDerivAt_log p.ne').sub (((hasDerivAt_id' y).add_const 1).log (by positivity)) using 1
+      convert! (hasDerivAt_log p.ne').sub (((hasDerivAt_id' y).add_const 1).log (by positivity)) using 1
       unfold telescoper; field_simp; ring
     rw [theorem_5_3_1 (F := fun z => log z-log (z+1))
       (fun y hy => (d y hy).continuousAt.continuousWithinAt)

@@ -37,9 +37,9 @@ theorem p152_l21 (m : ∀ i, p027_l26 (A.W i) (D i) (g i))
   refine ⟨d,fun i j x hi hj => ?_,fun i j k x hi hj hk => ?_⟩
   · have f := (d j i).mono (show A.W i ∩ A.W j ⊆ A.W j ∩ A.W i from
       fun _ h => ⟨h.2,h.1⟩)
-    apply dense_identity (b i j) ((d i j).add f) differentiableOn_const (l i j) _ ⟨hi,hj⟩
+    apply dense_identity (b i j) ((d i j).add f) (differentiableOn_const 0) (l i j) _ ⟨hi,hj⟩
     intro y hy
-    rw [e i j hy.2,e j i ⟨hy.2.2,hy.2.1⟩]; ring
+    simp only [Pi.add_apply]; rw [e i j hy.2,e j i ⟨hy.2.2,hy.2.1⟩]; ring
   let W := (A.W i ∩ A.W j) ∩ A.W k
   have o := (b i j).inter (A.op k)
   have u : W ⊆ closure (D k ∩ (D i ∩ D j)) :=
@@ -47,9 +47,9 @@ theorem p152_l21 (m : ∀ i, p027_l26 (A.W i) (D i) (g i))
   have p := ((d i j).mono (show W ⊆ _ from inter_subset_left)).add
     ((d j k).mono (fun _ h => ⟨h.1.2,h.2⟩))
   have q := p.add ((d k i).mono (fun _ h => ⟨h.2,h.1.1⟩))
-  apply dense_identity o q differentiableOn_const u _ ⟨⟨hi,hj⟩,hk⟩
+  apply dense_identity o q (differentiableOn_const 0) u _ ⟨⟨hi,hj⟩,hk⟩
   rintro y ⟨_,yk,yi,yj⟩
-  rw [e i j ⟨yi,yj⟩,e j k ⟨yj,yk⟩,e k i ⟨yk,yi⟩]; ring
+  simp only [Pi.add_apply]; rw [e i j ⟨yi,yj⟩,e j k ⟨yj,yk⟩,e k i ⟨yk,yi⟩]; ring
 abbrev ExtendedDifferencesGiveCousinIData := @p152_l21
 
 theorem proposition_4_6_2 (o : IsOpen U) (m : ∀ i, p027_l26 (A.W i) (D i) (g i))
@@ -73,7 +73,7 @@ theorem proposition_4_6_2 (o : IsOpen U) (m : ∀ i, p027_l26 (A.W i) (D i) (g i
     exact ((v.differentiableAt u).congr_of_eventuallyEq
       ((k i).eventuallyEq_of_mem u)).differentiableWithinAt
   refine ⟨F,⟨o,isOpen_iUnion l,iUnion_subset fun i => (s i).trans (A.sub i),?_,
-    of_joint (isOpen_iUnion l) a,?_⟩,fun i => ⟨_,(t i).neg,fun x hx => by rw [k i hx]; ring⟩⟩
+    of_joint (isOpen_iUnion l) a,?_⟩,fun i => ⟨_,(t i).neg,fun x hx => by dsimp only [Pi.neg_apply]; rw [k i hx]; ring⟩⟩
   · intro x hx
     obtain ⟨i,hi⟩ := A.hit _ hx
     exact closure_mono (subset_iUnion D i) ((m i).2.2.2.1 hi)
@@ -91,7 +91,7 @@ theorem proposition_4_6_2 (o : IsOpen U) (m : ∀ i, p027_l26 (A.W i) (D i) (g i
       (inter_subset_left.trans (sub.trans (m i).2.2.2.1))
     intro y hy
     unfold b
-    rw [k i hy.2,sub_mul,frac y ⟨hy.1.1,hy.2⟩]
+    rw [Pi.mul_apply,k i hy.2,sub_mul,frac y ⟨hy.1.1,hy.2⟩]
   exact fun _ h => eq h
 abbrev MeromorphicPrincipalPartGluing := @proposition_4_6_2
 

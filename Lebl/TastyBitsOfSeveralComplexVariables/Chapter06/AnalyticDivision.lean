@@ -12,6 +12,7 @@ lemma universal_deg (c : Space k) : (universal c).degree = k :=
 
 lemma universal_eval_diff (k : ℕ) :
     Differentiable ℂ (fun x : Space k × ℂ => (universal x.1).eval x.2) := by
+  apply differentiableOn_univ.mp
   simpa using weier_diff (universal_distinguished k) univ
 
 lemma divided_diff (j : Fin k) :
@@ -35,6 +36,24 @@ lemma divided_diff (j : Fin k) :
 
 -- The coefficients of the divisor are independent parameters. In particular
 -- this division result can be used before knowing the prepared polynomial.
+private lemma quotient_diff {V : Set (Space n × Space k)} {r : ℝ} (rp : 0 < r)
+    (A : (Space n × Space k) × ℂ → ℂ)
+    (d : ∀ x ∈ V, ∀ t ∈ sphere (0:ℂ) r, ∀ᶠ y in 𝓝 (x,t), DifferentiableAt ℂ A y) :
+    DifferentiableOn ℂ (fun y : (Space n × Space k) × ℂ => contour r fun t => A (y.1,t)/(t-y.2))
+      (V ×ˢ ball 0 r) := by
+  rintro ⟨x,w⟩ ⟨a,mw⟩
+  apply DifferentiableAt.differentiableWithinAt
+  refine contour_diff (E := (Space n × Space k) × ℂ) (x := (x,w)) (G := fun y => A (y.1.1,y.2)/(y.2-y.1.2)) rp fun t l => ?_
+  let L (y : ((Space n × Space k) × ℂ) × ℂ) := (y.1.1,y.2)
+  have dl : Differentiable ℂ L := by unfold L; fun_prop
+  have c : Continuous (fun y : ((Space n × Space k) × ℂ) × ℂ => y.2-y.1.2) := by fun_prop
+  have ne : t-w ≠ 0 := sub_ne_zero.mpr fun e => (mem_ball.mp mw).ne (e ▸ mem_sphere.mp l)
+  filter_upwards [(dl.continuous.continuousAt (x := ((x,w),t))).eventually (d x a t l),
+    (c.continuousAt (x := ((x,w),t))).eventually_ne ne] with y hy ny
+  simp only [div_eq_mul_inv]
+  exact (hy.comp y (f := L) (dl y)).mul ((show DifferentiableAt ℂ (fun z : ((Space n × Space k) × ℂ) × ℂ => z.2-z.1.2) y by fun_prop).inv ny)
+
+set_option maxHeartbeats 800000 in
 theorem p175_l19 (k : ℕ) (h : ∀ᶠ y in 𝓝 0, DifferentiableAt ℂ f y) :
     ∃ (V : Set (Space n × Space k)) (r : ℝ) (Q : (Space n × Space k) × ℂ → ℂ)
       (R : Space n × Space k → Space k), IsOpen V ∧ (0,0) ∈ V ∧ 0 < r ∧
@@ -69,27 +88,19 @@ theorem p175_l19 (k : ℕ) (h : ∀ᶠ y in 𝓝 0, DifferentiableAt ℂ f y) :
     filter_upwards [(df.continuous.continuousAt (x := (x,t))).preimage_mem_nhds
       (isOpen_ball.mem_nhds (inside x a _ (sphere_subset_closedBall l))),
       (dg.continuous.continuousAt (x := (x,t))).eventually_ne (nz _ a _ l)] with y hy ny
-    exact ((show DifferentiableAt ℂ f (F y) from s hy).comp _ (df y)).div (dg y) ny
+    unfold A; simp only [div_eq_mul_inv]
+    exact ((show DifferentiableAt ℂ f (F y) from s hy).comp y (df y)).mul ((dg y).inv ny)
   let Q (y : (Space n × Space k) × ℂ) := contour r fun t => A (y.1,t)/(t-y.2)
   let R (x : Space n × Space k) : Space k :=
     fun j => contour r fun t => A (x,t) * dividedCoeff k (universal x.2) j t
   refine ⟨V,r,Q,R,o,m,rp,?_,?_,fun x a => ⟨roots _ a,fun w l => ?_⟩⟩
-  · rintro ⟨x,w⟩ ⟨a,mw⟩
-    apply DifferentiableAt.differentiableWithinAt
-    refine contour_diff (G := fun y => A (y.1.1,y.2)/(y.2-y.1.2)) rp fun t l => ?_
-    let L (y : ((Space n × Space k) × ℂ) × ℂ) := (y.1.1,y.2)
-    have dl : Differentiable ℂ L := by unfold L; fun_prop
-    have c : Continuous (fun y : ((Space n × Space k) × ℂ) × ℂ => y.2-y.1.2) := by fun_prop
-    have ne : t-w ≠ 0 := sub_ne_zero.mpr fun e => (mem_ball.mp mw).ne (e ▸ mem_sphere.mp l)
-    filter_upwards [(dl.continuous.continuousAt (x := ((x,w),t))).eventually (d x a t l),
-      (c.continuousAt (x := ((x,w),t))).eventually_ne ne] with y hy ny
-    exact (hy.comp _ (dl y)).div (by fun_prop) ny
+  · exact quotient_diff rp A d
   · refine differentiableOn_pi.mpr fun j x a => DifferentiableAt.differentiableWithinAt ?_
-    refine contour_diff (G := fun y => A y * dividedCoeff k (universal y.1.2) j y.2) rp fun t l => ?_
+    refine contour_diff (E := Space n × Space k) (x := x) (G := fun y => A y * dividedCoeff k (universal y.1.2) j y.2) rp fun t l => ?_
     filter_upwards [d x a t l] with y hy
-    exact hy.mul ((divided_diff j).differentiableAt.comp y (by fun_prop))
+    exact hy.mul ((divided_diff j).differentiableAt.comp y (f := fun y : (Space n × Space k) × ℂ => (y.1.2,y.2)) (by fun_prop))
   · have z (t) (ht : t ∈ closedBall (0:ℂ) r) : DifferentiableAt ℂ (fun u => f (x.1,u)) t :=
-      (show DifferentiableAt ℂ f (x.1,t) from s (inside _ a _ ht)).comp _ (by fun_prop)
+      (show DifferentiableAt ℂ f (x.1,t) from s (inside _ a _ ht)).comp t (f := fun u => (x.1,u)) (by fun_prop)
     refine p175_l33 (f := fun u => f (x.1,u)) rp ⟨fun t ht =>
       (z t (ball_subset_closedBall ht)).differentiableWithinAt,?_⟩ _
       ((universal_distinguished k).2.2.1 _ trivial).2 (nz _ a) l

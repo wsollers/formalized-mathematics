@@ -17,7 +17,7 @@ private theorem reciprocalBand {u q s c : ℝ} (p : 0 < u) (b : u < 1/100)
     have eq : (1-q^3)*(1+q^3*s^2) = q^3*u*(9*u*s^2-6*s*c) := by
       linear_combination -e + q^3*k
     calc
-      _ ≤ |1-q^3|*(1+q^3*s^2) :=
+      _ ≤ |1-q^3| * (1+q^3*s^2) :=
         le_mul_of_one_le_right (abs_nonneg _) (le_add_of_nonneg_right (by positivity))
       _ = q^3*u*|9*u*s^2-6*s*c| := by
         rw [← abs_of_pos (show 0 < 1+q^3*s^2 by positivity),← abs_mul,eq,
@@ -27,7 +27,7 @@ private theorem reciprocalBand {u q s c : ℝ} (p : 0 < u) (b : u < 1/100)
     by_contra! l
     have w : (11/10:ℝ)^3 ≤ q^3 := by gcongr
     linarith [(abs_le.mp v).1,mul_lt_mul_of_pos_left b (pow_pos h 3)]
-  have m : |1-q|*(3*q) ≤ q^3*u*(31/10) := by
+  have m : |1-q| * (3*q) ≤ q^3*u*(31/10) := by
     apply le_trans (mul_le_mul_of_nonneg_left
       (show 3*q ≤ 1+q+q^2 by nlinarith [sq_nonneg (1-q)]) (abs_nonneg _))
     rw [← abs_of_pos (show 0 < 1+q+q^2 by positivity),← abs_mul,
@@ -46,10 +46,11 @@ private theorem levelDirection {Q u : ℝ} (h : 0 < Q) (z : cos Q = 0)
   have k : (u*Q)^6*sin u⁻¹^2 + (u*Q)^3*(cos u⁻¹-3*u*sin u⁻¹)^2 = 1 := by
     change (u^3*sin u⁻¹)^2+Q⁻¹^3*(u*(3*u^2*sin u⁻¹-u*cos u⁻¹)^2) = _ at e
     field_simp at e
+    simp only [one_div] at e
     linarith
   have l : |u⁻¹-Q| < 4/3 := by
     refine lt_of_mul_lt_mul_right ?_ p.le
-    rw [show |u⁻¹-Q|*u = |(u⁻¹-Q)*u| by rw [abs_mul,abs_of_pos p],
+    rw [show |u⁻¹-Q| * u = |(u⁻¹-Q)*u| by rw [abs_mul,abs_of_pos p],
       show (u⁻¹-Q)*u = 1-u*Q by field_simp <;> ring]
     exact reciprocalBand p b (by positivity) (sin_sq_add_cos_sq _) k
   have w : cos (4/3) ≤ sin Q*sin u⁻¹ := by

@@ -20,8 +20,8 @@ abbrev Bilateral := p104_l26
 theorem p104_l49 (c : ℤ → ℂ) (p z : ℂ) (n : ℕ) :
     posPart c p n z = c n * (z-p)^(n:ℤ) ∧
     negPart c p n z = c (-(n:ℤ)-1) * (z-p)^(-(n:ℤ)-1) := by
+  simp only [posPart,negPart,zpow_natCast,true_and,inv_pow]
   rw [show -(n:ℤ)-1 = -((n:ℤ)+1) by ring,zpow_neg,← Nat.cast_succ,zpow_natCast]
-  simp [posPart,negPart,inv_pow,sub_eq_add_neg,neg_add]
 abbrev InvertedPowerTail := p104_l49
 
 def Dominated (F : ℕ → ℂ → ℂ) (K : Set ℂ) :=
@@ -175,7 +175,7 @@ theorem p106_l98 {a b : ℂ} (h : Bilateral c p x a) (j : Bilateral c p y b)
     (K ⊆ (closedBall p ‖x-p‖)ᶜ → Dominated (negPart c p) K) :=
   ⟨fun m => posBound j k fun _ hw => by rw [← dist_eq_norm,← mem_ball]; exact m hw,
     fun m => negBound h l k fun _ hw => by
-      rw [← dist_eq_norm,← not_le,← mem_closedBall]; exact m hw⟩
+      rw [← not_le,← dist_eq_norm,← mem_closedBall]; exact m hw⟩
 abbrev AnnularNormalConvergence := @p106_l98
 
 theorem exercise_4_4_4 (m : ℤ) (d : ∀ n, m < n → c n = 0) (p : ℂ) :
@@ -190,6 +190,7 @@ theorem exercise_4_4_4 (m : ℤ) (d : ∀ n, m < n → c n = 0) (p : ℂ) :
       summable_of_ne_finset_zero (s := Finset.range (m.toNat+1)) (fun n hn => by
         simp only [Finset.mem_range] at hn; rw [if_neg (by omega)]),?_⟩
     intro n z hz
+    dsimp only
     split_ifs with e
     · exact hv n z hz
     · simp [posPart,d n (by omega)]

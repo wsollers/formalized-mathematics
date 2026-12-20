@@ -46,7 +46,9 @@ theorem theorem_8_2_2 (x y : E n) : |⟪x,y⟫| ≤ ‖x‖ * ‖y‖ ∧
     (|⟪x,y⟫| = ‖x‖ * ‖y‖ ↔ ∃ a : ℝ, x = a • y ∨ y = a • x) := by
   refine ⟨abs_real_inner_le_norm _ _,?_⟩
   change ‖⟪x,y⟫‖ = _ ↔ _
-  rw [(norm_inner_eq_norm_tfae ℝ x y).out 0 2]
+  have h : ‖⟪x,y⟫‖ = ‖x‖ * ‖y‖ ↔ x = 0 ∨ ∃ r : ℝ, y = r • x :=
+    (norm_inner_eq_norm_tfae ℝ x y).out 0 2
+  rw [h]
   constructor
   · rintro (rfl|⟨a,e⟩)
     · exact ⟨0,.inl (zero_smul _ _).symm⟩
@@ -161,7 +163,7 @@ theorem proposition_8_2_4 [FiniteDimensional ℝ V] (A : V →ₗ[ℝ] W) :
 abbrev FiniteSourceLipschitz := @proposition_8_2_4 -- 22:61-23:39 Finite dimensional source alone ensures boundedness and uniform continuity.
 
 theorem proposition_8_2_5_i (A B : V →L[ℝ] W) (c : ℝ) :
-    ‖A+B‖ ≤ ‖A‖+‖B‖ ∧ ‖c • A‖ = |c|*‖A‖ := ⟨norm_add_le _ _,norm_smul _ _⟩
+    ‖A+B‖ ≤ ‖A‖+‖B‖ ∧ ‖c • A‖ = |c| * ‖A‖ := ⟨norm_add_le _ _,norm_smul _ _⟩
 abbrev OperatorTriangleAndScaling := @proposition_8_2_5_i -- 23:40-45 Operator norm obeys the norm laws.
 theorem proposition_8_2_5_ii (B : W →L[ℝ] Z) (A : V →L[ℝ] W) :
     ‖B.comp A‖ ≤ ‖B‖ * ‖A‖ := B.opNorm_comp_le A
@@ -214,7 +216,7 @@ abbrev OpenCrossPolytope := @exercise_8_2_4_b -- 31:49-50 The diamond and octahe
 
 theorem p031_l50_counterexample : ¬∃ s : Set ℝ, s.Finite ∧ convexHull ℝ s = ball 0 1 := by
   rintro ⟨s,hs,h⟩
-  have k : IsCompact (convexHull ℝ s) := hs.isCompact_convexHull
+  have k : IsCompact (convexHull ℝ s) := hs.isCompact_convexHull (𝕜 := ℝ)
   rw [h,Real.ball_eq_Ioo] at k
   have e := k.isClosed.closure_eq
   rw [closure_Ioo (by norm_num)] at e

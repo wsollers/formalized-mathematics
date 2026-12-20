@@ -29,8 +29,8 @@ theorem p052_l03 {f : X → Y} {x : X} {B : X →L[ℝ] Y} (d : HasFDerivAt f B 
     (x + A.symm (y-f x) = x ↔ f x = y) ∧
     HasFDerivAt (fun z => z + A.symm (y-f z))
       (A.symm.toContinuousLinearMap.comp (A.toContinuousLinearMap-B)) x := by
-  refine ⟨by simp [sub_eq_zero,eq_comm],?_⟩
-  convert (hasFDerivAt_id x).add (A.symm.toContinuousLinearMap.hasFDerivAt.comp x (d.const_sub y)) using 1
+  refine ⟨by simp [sub_eq_zero,← map_sub]; exact eq_comm,?_⟩
+  convert! (hasFDerivAt_id x).add (A.symm.toContinuousLinearMap.hasFDerivAt.comp x (d.const_sub y)) using 1
   ext u
   simp [sub_eq_add_neg]
 abbrev FrozenCorrection := @p052_l03 -- 52:3-25 Subtract the error through the fixed inverse linearization; fixed points are exactly the desired preimages.
@@ -65,7 +65,7 @@ theorem theorem_8_5_1 {U : Set X} (hu : IsOpen U) {p : X} (hp : p ∈ U)
   have mem : p ∈ V := ⟨hs,⟨e.map_source hs,show e.symm (e p) ∈ U by rwa [e.left_inv hs]⟩,pB⟩
   have l : LeftInvOn e.symm f V := fun _ h => e.left_inv h.1
   have r : RightInvOn e.symm f W := fun _ h => e.right_inv h.1.1
-  have cd : ContDiffOn ℝ 1 e.symm W := fun _ hy => (hB hy.2).contDiffWithinAt
+  have cd : ContDiffOn ℝ 1 e.symm W := fun y hy => (show ContDiffAt ℝ 1 e.symm y from hB hy.2).contDiffWithinAt
   refine ⟨V,W,e.symm,ov,ow,mem,vu,Subset.antisymm (image_subset_iff.mpr fun _ h => h.2)
     (fun y hy => ⟨e.symm y,gmap hy,r hy⟩),gmap,l,r,cd,?_⟩
   intro x hx
@@ -73,8 +73,8 @@ theorem theorem_8_5_1 {U : Set X} (hu : IsOpen U) {p : X} (hp : p ∈ U)
   have a := (c.contDiffAt (hu.mem_nhds (vu hx))).differentiableAt one_ne_zero
   have b := (cd.contDiffAt (ow.mem_nhds hw)).differentiableAt one_ne_zero
   have av : DifferentiableAt ℝ f (e.symm (f x)) := by rwa [l hx]
-  have ea : e.symm ∘ f =ᶠ[𝓝 x] id := (ov.mem_nhds hx : ∀ᶠ z in 𝓝 x, z ∈ V).mono fun _ h => l h
-  have eb : f ∘ e.symm =ᶠ[𝓝 (f x)] id := (ow.mem_nhds hw : ∀ᶠ y in 𝓝 (f x), y ∈ W).mono fun _ h => r h
+  have ea : e.symm ∘ f =ᶠ[𝓝 x] id := (eventually_mem_set.mpr (ov.mem_nhds hx)).mono fun _ h => l h
+  have eb : f ∘ e.symm =ᶠ[𝓝 (f x)] id := (eventually_mem_set.mpr (ow.mem_nhds hw)).mono fun _ h => r h
   constructor
   · rw [← fderiv_comp x b a,ea.fderiv_eq]; exact (hasFDerivAt_id _).fderiv
   · have k := fderiv_comp (f x) av b
@@ -146,7 +146,7 @@ theorem p056_l55 {f : X × Y → Y} {p : X × Y} {D : X × Y →L[ℝ] Y}
   have t : ⇑((ContinuousLinearMap.fst ℝ X Y).prod D) =
       fun z : X × Y => (z.1,(D ∘L .inl ℝ X Y) z.1 + B z.2) := by
     funext z
-    exact Prod.ext rfl ((p055_l08 D z.1 z.2).trans (by rw [e]))
+    exact Prod.ext rfl ((p055_l08 D z.1 z.2).trans (by rw [e]; rfl))
   rw [t]
   obtain ⟨l,r⟩ := p055_l16 (D ∘L .inl ℝ X Y) B
   exact ⟨l.injective,r.surjective⟩
@@ -169,10 +169,10 @@ theorem theorem_8_5_6 {U : Set (X × Y)} (hu : IsOpen U) {p : X} {q : Y} (hp : (
     exact ⟨hz,by rwa [← h]⟩
   obtain ⟨V,T,ov,pv,ot,qt,s⟩ := mem_nhds_prod_iff'.mp k
   have t : ∀ᶠ x in 𝓝 p, g x ∈ T := cg.continuousAt.tendsto.eventually (ot.mem_nhds (eg.symm ▸ qt))
-  obtain ⟨W,b,ow,pw⟩ := mem_nhds_iff.mp ((ov.mem_nhds pv : ∀ᶠ x in 𝓝 p, x ∈ V).and
+  obtain ⟨W,b,ow,pw⟩ := mem_nhds_iff.mp ((eventually_mem_set.mpr (ov.mem_nhds pv)).and
     (t.and (cg.eventually (by simp))))
   refine ⟨W,T,g,ow,ot,pw,qt,fun z hz => (s ⟨(b hz.1).1,hz.2⟩).1,fun _ hx => (b hx).2.1,
-    eg,fun _ hx => (b hx).2.2.contDiffWithinAt,fun x hx y hy => (s ⟨(b hx).1,hy⟩).2,?_⟩
+    eg,fun x hx => (show ContDiffAt ℝ 1 g x from (b hx).2.2).contDiffWithinAt,fun x hx y hy => (s ⟨(b hx).1,hy⟩).2,?_⟩
   exact (a.hasStrictFDerivAt_implicitFunction one_ne_zero d).hasFDerivAt
 abbrev LocalImplicitGraph := @theorem_8_5_6 -- 55:18-57:42 A nonsingular unknown block gives a unique graph on an open rectangle and its signed block derivative.
 
@@ -184,7 +184,7 @@ theorem p057_l79 {f : X × Y → Y} {p : X} {q : Y} (h : ContDiffAt ℝ 1 f (p,q
   filter_upwards [D.leftFun_implicitFunction,D.rightFun_implicitFunction] with a hl hr
   change f (D.implicitFunction a.1 a.2) = a.1 at hl
   change (D.implicitFunction a.1 a.2).1 = a.2 at hr
-  exact (congrArg f (Prod.ext hr.symm rfl)).trans hl
+  exact (congrArg f (show (a.2,(D.implicitFunction a.1 a.2).2) = D.implicitFunction a.1 a.2 from Prod.ext hr.symm rfl)).trans hl
 abbrev VaryRightHandSide := @p057_l79 -- 57:79-81 The same construction solves a family of nearby equations, not just the zero fiber.
 abbrev remark_8_5_8 := @ContDiffAt.contDiffAt_implicitFunction
 abbrev ImplicitRegularity := @remark_8_5_8 -- 57:82-84 Implicit solutions inherit any prescribed positive differentiability order.

@@ -47,7 +47,8 @@ theorem p106_l38 (o : IsOpen U) {f : Space n → ℂ} (d : DifferentiableOn ℂ 
   let w : Space n := fun _ => (ρ:ℝ)
   have t := sum (a+w) (fun i => by
     rw [mem_ball,dist_eq_norm_sub,Pi.add_apply,add_sub_cancel_left]
-    simpa [w,ρ,abs_of_pos (half_pos hR)] using half_lt_self hR)
+    rw [show w i = ((R/2:ℝ) : ℂ) from rfl,Complex.norm_real,Real.norm_eq_abs,abs_of_pos (half_pos hR)]
+    exact half_lt_self hR)
   let D (m : ℕ) := (p018_l79 (n := n)) ⁻¹' {m}
   haveI (m : ℕ) : Fintype (D m) := ((p037_l28 t).2 m).1.fintype
   choose B normB evalB using fun m (α : D m) => monomial_form m α.val α.property
@@ -74,7 +75,7 @@ theorem p106_l38 (o : IsOpen U) {f : Space n → ℂ} (d : DifferentiableOn ℂ 
       intro i
       rw [mem_ball,dist_eq_norm_sub,Pi.add_apply,add_sub_cancel_left]
       exact (norm_le_pi_norm y i).trans_lt (hy.trans (half_lt_self hR))
-    convert (p037_l28 (sum _ v)).1 using 1
+    convert! (p037_l28 (sum _ v)).1 using 1
     funext m
     change (∑ α : D m, c α.val • B m α) (fun _ => y) =
       ∑' α : D m, c α.val * p018_l35 (a+y-a) α.val
@@ -83,7 +84,7 @@ theorem p106_l38 (o : IsOpen U) {f : Space n → ℂ} (d : DifferentiableOn ℂ 
 abbrev JointTaylorAnalytic := @p106_l38
 
 theorem p106_l38_real (o : IsOpen U) {f : Space n → ℂ} (d : DifferentiableOn ℂ f U) :
-    AnalyticOnNhd ℝ f U := (p106_l38 o d).restrictScalars ℝ
+    AnalyticOnNhd ℝ f U := (p106_l38 o d).restrictScalars (𝕜 := ℝ)
 abbrev HolomorphicRealAnalytic := @p106_l38_real
 
 private lemma line_trace (o : IsOpen U) {u : Space n → ℝ} (h : Pluriharmonic U u)
@@ -100,7 +101,7 @@ private lemma line_trace (o : IsOpen U) {u : Space n → ℝ} (h : Pluriharmonic
   let C := (ContinuousLinearMap.compL ℝ ℂ (Space n) ℝ).flip A
   have d : DifferentiableAt ℝ (fderiv ℝ u) (L 0) :=
     ((h.1.contDiffAt (o.mem_nhds (show L 0 ∈ U by rwa [z]))).fderiv_right
-      (m := 1) (by simp)).differentiableAt le_rfl
+      (m := 1) (by norm_num)).differentiableAt one_ne_zero
   have eq := ((C.hasFDerivAt.comp 0 (d.hasFDerivAt.comp 0 (dl 0))).congr_of_eventuallyEq e).fderiv
   have t := (h.2 x v 0 (show L 0 ∈ U by rwa [z])).2.self_of_nhds
   change Laplacian.laplacian (u ∘ L) 0 = 0 at t
@@ -122,7 +123,7 @@ theorem exercise_3_1_4 (o : IsOpen U) {u : Space n → ℝ} (h : Pluriharmonic U
   let A (y) := C (fderiv ℝ u y)
   have da (y) (hy : y ∈ ball x r) : HasFDerivAt A (C.comp (Hessian u y)) y :=
     C.hasFDerivAt.comp y (((h.1.contDiffAt (o.mem_nhds (s hy))).fderiv_right
-      (m := 1) (by simp)).differentiableAt le_rfl).hasFDerivAt
+      (m := 1) (by norm_num)).differentiableAt one_ne_zero).hasFDerivAt
   have sym (y) (hy : y ∈ ball x r) (v w : Space n) :
       fderiv ℝ A y v w = fderiv ℝ A y w v := by
     rw [(da y hy).fderiv]

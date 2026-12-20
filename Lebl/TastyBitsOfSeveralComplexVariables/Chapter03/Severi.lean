@@ -110,11 +110,11 @@ theorem p115_l42 (hr : DefiningFunction ω M p r) (h : SmoothCR M f)
   have nz : ∀ᶠ q in 𝓝 (p106_l42 p), C q ≠ 0 :=
     (vertical_analytic a w).continuousAt.eventually_ne (by rw [hw]; exact one_ne_zero)
   filter_upwards [all,nz] with q hq cq rq v hv
-  have e' : (∑ j, v j • ((0:Space n),Pi.single j 1 : Space n × Space n)) = (0,v) := by
-    apply Prod.ext <;> funext i <;> simp [Finset.sum_apply,Pi.single_apply]
+  have e' : (∑ j, v j • ((0:Space n),(Pi.single j 1 : Space n))) = (0,v) := by
+    apply Prod.ext <;> funext i <;> simp [Prod.fst_sum,Prod.snd_sum,Finset.sum_apply,Pi.single_apply]
   have t' : L q (0,v) = 0 := by
     rw [← e',map_sum]
-    simp [fun j => hq j rq]
+    exact Finset.sum_eq_zero fun j _ => by rw [map_smul,hq j rq,smul_zero]
   simpa [L,hv,cq] using t'
 abbrev PropagateVerticalTangency := @p115_l42
 
@@ -158,7 +158,8 @@ theorem theorem_3_2_9 (s : AnalyticRegularLevel M) (hp : p ∈ M)
   have eq : R q = 0 := (show R q = (r p:ℂ) from e.self_of_nhds).trans (by
     rw [(k p (mem_of_mem_nhds hV)).2.mp hp,ofReal_zero])
   obtain ⟨T,at',tp,zero,fix⟩ := retract_level a eq (u := (0,w)) hw
-  have tt : Tendsto T (𝓝 q) (𝓝 q) := by simpa [tp] using at'.continuousAt.tendsto
+  change T q = q at tp
+  have tt : Tendsto T (𝓝 q) (𝓝 q) := by have ct : ContinuousAt T q := at'.continuousAt; simpa [tp] using ct.tendsto
   have first : Prod.fst ∘ T =ᶠ[𝓝 q] Prod.fst := by
     filter_upwards [zero] with y hy
     obtain ⟨v,hv⟩ := hy.2
@@ -187,19 +188,19 @@ theorem theorem_3_2_9 (s : AnalyticRegularLevel M) (hp : p ∈ M)
     change fderiv ℂ F (T y) u = 0
     rw [eu] at ur ⊢
     exact m zy.1 _ ur
-  have bt : AnalyticAt ℂ F (T q) := by rwa [tp]
+  have bt : AnalyticAt ℂ F (T q) := by rw [tp]; exact b
   have an := bt.comp at'
   have fr := freeze (a := p) (b := bar p) an dz
   have c : Continuous (@p106_l42 n) := (diagonalForm n).e.continuous
   let G (x : Space n) := (F ∘ T) (x,bar p)
-  have ag : AnalyticAt ℂ G p := an.comp (analyticAt_id.prod analyticAt_const)
-  obtain ⟨U,u,o,pu⟩ := mem_nhds_iff.mp (inter_mem ag.eventually_analyticAt
+  have ag : AnalyticAt ℂ G p := an.comp (f := fun x => (x,bar p)) (x := p) (analyticAt_id.prod analyticAt_const)
+  obtain ⟨U,u,o,pu⟩ := _root_.mem_nhds_iff.mp (inter_mem ag.eventually_analyticAt
     (inter_mem ((c.tendsto p).eventually fr) (inter_mem ((c.tendsto p).eventually fix)
       (inter_mem e (inter_mem hV t)))))
   refine ⟨U,G,o,pu,fun x hx => (u hx).1.differentiableAt.differentiableWithinAt,?_⟩
   rintro x ⟨mx,hx⟩
   obtain ⟨_,ex,fx,rx,xv,gx⟩ := u hx
-  have zx : R (p106_l42 x) = 0 := rx.trans (by rw [(k _ xv).2.mp mx]; simp)
+  have zx : R (p106_l42 x) = 0 := rx.trans (by rw [Function.comp_apply,(k _ xv).2.mp mx]; simp)
   exact ex.trans ((congrArg F (fx zx _ ⟨0,by simp⟩)).trans (gx mx))
 abbrev SeveriLocalExtension := @theorem_3_2_9
 

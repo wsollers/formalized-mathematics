@@ -33,7 +33,8 @@ theorem p039_l06 {x : ℝ} (hx : x ∈ Icc (-1 : ℝ) 1) (h : IsExtrOn cubic (Ic
   rcases hx.2.eq_or_lt with he | hu
   · rw [he]; left; norm_num [cubic]
   have hd : HasDerivAt cubic (1 - 3 * x ^ 2) x := by
-    simpa [cubic] using (hasDerivAt_id' x).sub (hasDerivAt_pow 3 x)
+    unfold cubic
+    simpa [Pi.sub_def] using (hasDerivAt_id' x).sub (hasDerivAt_pow 3 x)
   have hz := (h.isLocalExtr (Icc_mem_nhds hl hu)).deriv_eq_zero
   rw [hd.deriv] at hz
   have hs : x ^ 2 = critical ^ 2 := by linarith [critical_facts.1]

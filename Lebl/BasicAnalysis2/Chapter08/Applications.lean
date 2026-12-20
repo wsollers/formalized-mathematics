@@ -25,7 +25,9 @@ theorem exercise_8_3_7_b (f : E n ≃ E n) (h : Differentiable ℝ f)
     Jacobian g (f p) = Jacobian (f.symm ∘ g ∘ f) p := by
   have a := p042_l62 (h p) (k (f p))
   rw [show f.symm ∘ f = id by ext; simp] at a
-  have b : Jacobian (id : E n → E n) p = 1 := by simp [Jacobian,definition_8_3_10]
+  have b : Jacobian (id : E n → E n) p = 1 := by
+    simp [Jacobian,definition_8_3_10]
+    exact LinearMap.det_id
   rw [b] at a
   rw [p042_l62 (d.comp p (h p)) (k _),p042_l62 (h p) d,Function.comp_apply,e]
   linear_combination (Jacobian g (f p)) * a
@@ -54,11 +56,11 @@ theorem exercise_8_3_8 (f : E 2 → ℝ) (df : Differentiable ℝ f)
         c.continuousOn (by simpa using he)
   constructor
   · intro h
-    obtain ⟨a,ha,he⟩ := (self_mem_nhdsWithin.and (near.eventually (lt_mem_nhds h))).exists
+    obtain ⟨a,ha,he⟩ := ((eventually_mem_set.mpr self_mem_nhdsWithin).and (near.eventually (lt_mem_nhds h))).exists
     exact lt_of_not_ge fun k => (aux a ha h.ne').2 ⟨k,
       le_of_not_gt fun e => (not_lt_of_ge (mul_nonpos_of_nonneg_of_nonpos (inv_nonneg.mpr (le_of_lt ha)) e.le)) he⟩
   · intro h
-    obtain ⟨a,ha,he⟩ := (self_mem_nhdsWithin.and (near.eventually (gt_mem_nhds h))).exists
+    obtain ⟨a,ha,he⟩ := ((eventually_mem_set.mpr self_mem_nhdsWithin).and (near.eventually (gt_mem_nhds h))).exists
     exact lt_of_not_ge fun k => (aux a ha h.ne).1 ⟨le_of_not_gt fun e =>
       (not_lt_of_ge (mul_nonneg (inv_nonneg.mpr (le_of_lt ha)) e.le)) he,k⟩
 abbrev VerticalSign := exercise_8_3_8 -- 45:11-12 Propagate the sign of the initial ray slope by the intermediate value property.
@@ -70,7 +72,7 @@ abbrev RelativeMinimum := @p045_l14 -- 45:13-14 Reverse the neighborhood compari
 
 theorem exercise_8_3_9 {U : Set (E n)} (hu : IsOpen U) {p : E n} (hp : p ∈ U)
     {f : E n → ℝ} (d : DifferentiableAt ℝ f p) (h : IsLocalMaxOn f U p) :
-    HasFDerivAt f 0 p := (h.isLocalMax (hu.mem_nhds hp)).fderiv_eq_zero ▸ d.hasFDerivAt
+    HasFDerivAt f (0 : E n →L[ℝ] ℝ) p := (h.isLocalMax (hu.mem_nhds hp)).fderiv_eq_zero ▸ d.hasFDerivAt
 abbrev CriticalAtMaximum := @exercise_8_3_9 -- 45:15-16 At a differentiable interior maximum the entire linear map vanishes.
 
 theorem exercise_8_3_10 (f : E 2 → ℝ) (df : Differentiable ℝ f)
@@ -86,7 +88,9 @@ theorem exercise_8_3_10 (f : E 2 → ℝ) (df : Differentiable ℝ f)
       have e := le_antisymm (mem_closedBall.mp hx) (le_of_not_gt h')
       rw [dist_zero_right] at e
       apply h
-      simpa [EuclideanSpace.real_norm_sq_eq,Fin.sum_univ_two] using congrArg (· ^ 2) e
+      have E := EuclideanSpace.real_norm_sq_eq x
+      rw [e,one_pow,Fin.sum_univ_two] at E
+      exact E.symm
     by_cases h₁ : dist a 0 < 1
     · exact ⟨a,Or.inr (ma.isLocalMax (closedBall_mem_nhds_of_mem h₁))⟩
     by_cases h₂ : dist b 0 < 1
@@ -99,10 +103,10 @@ theorem exercise_8_3_10 (f : E 2 → ℝ) (df : Differentiable ℝ f)
 abbrev DiskExtremum := exercise_8_3_10 -- 45:17-20 An interior extremum exists unless the closed disk is already constant.
 
 def peano (x : E 2) := (x 0-x 1^2)*(2*x 1^2-x 0)
-theorem exercise_8_3_11_a : HasFDerivAt peano 0 0 := by
+theorem exercise_8_3_11_a : HasFDerivAt peano (0 : E 2 →L[ℝ] ℝ) 0 := by
   have a : DifferentiableAt ℝ (fun x : E 2 => x 0-x 1^2) 0 := by fun_prop
   have b : DifferentiableAt ℝ (fun x : E 2 => 2*x 1^2-x 0) 0 := by fun_prop
-  simpa [peano] using a.hasFDerivAt.mul b.hasFDerivAt
+  simpa [peano] using! a.hasFDerivAt.mul b.hasFDerivAt
 abbrev PeanoCritical := exercise_8_3_11_a -- 45:21-23 Both factors vanish so the product derivative is zero.
 theorem exercise_8_3_11_b (v : E 2) : IsLocalMax (fun t : ℝ => peano (t • v)) 0 := by
   by_cases hv : v 0 = 0
@@ -120,7 +124,7 @@ theorem exercise_8_3_11_c : ¬ IsLocalMax peano 0 := by
     have c : Continuous p := continuousPlane (by fun_prop) continuous_id
     have e : p 0 = 0 := by ext i; fin_cases i <;> simp [p,plane]
     simpa [e] using (c.tendsto 0).mono_left (nhdsWithin_le_nhds (s := Ioi 0))
-  obtain ⟨r,hr,he⟩ := (self_mem_nhdsWithin.and (t.eventually h)).exists
+  obtain ⟨r,hr,he⟩ := ((eventually_mem_set.mpr self_mem_nhdsWithin).and (t.eventually h)).exists
   change peano (p r) ≤ peano 0 at he
   simp [peano,p,plane] at he
   nlinarith [pow_pos (show 0 < r from hr) 4]
@@ -140,13 +144,13 @@ theorem exercise_8_3_13 (φ : ℝ → ℝ) (d : Differentiable ℝ φ) (z : E 2)
   apply vectorDerivative.mpr
   intro i
   fin_cases i
-  · convert (coord (n := 2) 0).hasFDerivAt (𝕜 := ℝ) (x := z) using 1
-    ext v; change op _ v 0 = v 0; simp [p025_l44,Fin.sum_univ_two]
-  · convert ((coord (n := 2) 1).hasFDerivAt (x := z)).add
+  · convert! (coord (n := 2) 0).hasFDerivAt (𝕜 := ℝ) (x := z) using 1
+    ext v; change op _ v 0 = v 0; simp [p025_l44,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail]
+  · convert! ((coord (n := 2) 1).hasFDerivAt (x := z)).add
       ((d (z 0)).hasDerivAt.comp_hasFDerivAt z (coord 0).hasFDerivAt) using 1
     ext v
     change op _ v 1 = v 1 + deriv φ (z 0)*v 0
-    simp [p025_l44,Fin.sum_univ_two,add_comm]
+    simp [p025_l44,Fin.sum_univ_two,Matrix.vecHead,Matrix.vecTail,add_comm]; ring
 abbrev VerticalShearDerivative := exercise_8_3_13 -- 45:37-39 The variable vertical shear contributes one lower triangular coefficient.
 
 theorem exercise_8_3_14 {f g h : E n → ℝ} {p : E n} {A : E n →L[ℝ] ℝ}

@@ -44,8 +44,9 @@ lemma cutPower_step (k : ℕ) (x : ℝ) :
     HasDerivAt (cutPower (k + 1)) (((k : ℝ) + 2) * cutPower k x) x := by
   have hd (y : ℝ) : HasDerivAt (fun t : ℝ => t ^ (k + 1 + 1))
       (((k : ℝ) + 2) * y ^ (k + 1)) y := by
-    convert (hasDerivAt_id' y).pow (k + 1 + 1) using 1
-    simp <;> ring
+    convert! (hasDerivAt_id' y).pow (k + 1 + 1) using 1
+    simp only [Nat.cast_add, Nat.cast_one, Nat.add_sub_cancel, mul_one]
+    ring
   rcases lt_trichotomy x 0 with hx | rfl | hx
   · rw [show cutPower k x = 0 by simp [cutPower, max_eq_left hx.le], mul_zero]
     apply (hasDerivAt_const x (0 : ℝ)).congr_of_eventuallyEq
@@ -54,12 +55,12 @@ lemma cutPower_step (k : ℕ) (x : ℝ) :
   · rw [show cutPower k 0 = 0 by simp [cutPower], mul_zero]
     have hl : HasDerivWithinAt (cutPower (k + 1)) 0 (Iic 0) 0 :=
       (hasDerivAt_const _ (0 : ℝ)).hasDerivWithinAt.congr_of_mem
-        (fun t ht => by simp [cutPower, max_eq_left (show t ≤ 0 from ht)]) le_rfl
+        (fun t ht => by simp [cutPower, max_eq_left (show t ≤ 0 from ht)]) (by simp)
     have he := hd 0
     simp only [zero_pow (Nat.succ_ne_zero _), mul_zero] at he
     have hr : HasDerivWithinAt (cutPower (k + 1)) 0 (Ici 0) 0 :=
       he.hasDerivWithinAt.congr_of_mem
-        (fun t ht => by simp [cutPower, max_eq_right (show 0 ≤ t from ht)]) le_rfl
+        (fun t ht => by simp [cutPower, max_eq_right (show 0 ≤ t from ht)]) (by simp)
     simpa [Iic_union_Ici] using hl.union hr
   · rw [show cutPower k x = x ^ (k + 1) from by simp [cutPower, max_eq_right hx.le]]
     apply (hd x).congr_of_eventuallyEq
@@ -91,7 +92,7 @@ theorem p092_l33 (k : ℕ) :
   exact ⟨fun x => cutPower k (1 - x ^ 2),
     (cutPower_smooth k).comp (contDiff_const.sub (contDiff_id.pow 2)),
     (definition_6_26 _).mpr ⟨1, zero_le_one, fun x hx => (h x).trans (if_neg hx.not_gt)⟩,
-    by simp [h], h⟩
+    by simp [cutPower], h⟩
 
 abbrev CompactPiecewisePolynomials := p092_l33
 

@@ -35,7 +35,7 @@ def approachCut (t : ℝ) : ℂ := -1 + (t : ℂ) * Complex.I
 theorem p047_l31 (z : ℂ) (hz : z ∈ cutRing) :
     DifferentiableAt ℝ Complex.arg z ∧ ‖fderiv ℝ Complex.arg z‖ ≤ 2 := by
   have k := Complex.imCLM.hasFDerivAt.comp z ((Complex.hasDerivAt_log hz.1).hasFDerivAt.restrictScalars ℝ)
-  rw [show Complex.imCLM ∘ Complex.log = Complex.arg by ext; simp] at k
+  rw [show Complex.imCLM ∘ Complex.log = Complex.arg by funext z; exact Complex.log_im z] at k
   refine ⟨k.differentiableAt,?_⟩
   rw [k.fderiv]
   apply ContinuousLinearMap.opNorm_le_bound _ (by norm_num)
@@ -73,7 +73,7 @@ abbrev OppositeCutLimits := p047_l33 -- 47:32-46 The two approaches have a full 
 theorem example_8_4_3 : IsOpen cutRing ∧ ¬ Convex ℝ cutRing ∧
     ¬∃ M : ℝ, ∀ z ∈ cutRing, ∀ w ∈ cutRing, |z.arg-w.arg| ≤ M*‖z-w‖ := by
   let V := {z : ℂ | (1:ℝ)/2 < ‖z‖^2 ∧ ‖z‖^2 < 2}
-  have op : IsOpen V := (isOpen_lt continuous_const (by fun_prop)).inter (isOpen_lt (by fun_prop) continuous_const)
+  have op : IsOpen V := (isOpen_lt (continuous_const (y := (1:ℝ)/2)) (continuous_id.norm.pow 2)).inter (isOpen_lt (continuous_id.norm.pow 2) (continuous_const (y := (2:ℝ))))
   have h : ∀ᶠ t in 𝓝[>] (0:ℝ), approachCut t ∈ cutRing ∧ approachCut (-t) ∈ cutRing := by
     have c : Continuous approachCut := by unfold approachCut; fun_prop
     have h0 : approachCut 0 ∈ V := by norm_num [V,approachCut]
@@ -89,11 +89,11 @@ theorem example_8_4_3 : IsOpen cutRing ∧ ¬ Convex ℝ cutRing ∧
     have e : (1/2:ℝ) • approachCut t + (1/2:ℝ) • approachCut (-t) = -1 := by
       simp [approachCut,Complex.real_smul]; ring
     rw [e] at m
-    simpa [Complex.mem_slitPlane_iff] using m.1
+    have a := m.1; norm_num [Complex.mem_slitPlane_iff] at a
   · rintro ⟨M,b⟩
     obtain ⟨l,r,d⟩ := p047_l33
     have c : Tendsto (fun t : ℝ => M*(2*t)) (𝓝[>] 0) (𝓝 0) := by
-      simpa using ((continuous_const.mul (continuous_const.mul continuous_id) :
+      simpa using! ((continuous_const.mul (continuous_const.mul continuous_id) :
         Continuous (fun t : ℝ => M*(2*t))).continuousWithinAt (s := Ioi 0) (x := 0)).tendsto
     have q := le_of_tendsto_of_tendsto (l.sub r) c (by
       filter_upwards [h,self_mem_nhdsWithin] with t ht hp

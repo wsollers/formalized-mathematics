@@ -64,14 +64,15 @@ abbrev FactorialQuotients := p081_l53
 
 lemma exp_hasSum (x : ℝ) : HasSum (atPoint expCoeff 0 x) (Real.exp x) := by
   rw [Real.exp_eq_exp_ℝ]
-  simpa [atPoint, p077_l07, expCoeff, div_eq_mul_inv, mul_comm] using
+  unfold atPoint
+  simpa [p077_l07, expCoeff, div_eq_mul_inv, mul_comm] using
     NormedSpace.expSeries_div_hasSum_exp x
 
 theorem example_6_8 : radius expCoeff = ⊤ ∧
     ∀ x, Ordered (atPoint expCoeff 0 x) (Real.exp x) := by
   refine ⟨theorem_6_4 (by filter_upwards with n; unfold expCoeff; positivity) ?_,
     fun x => ordered_of_hasSum (exp_hasSum x)⟩
-  simp only [inverseRatio, fun n => (p081_l53 n).1]
+  unfold inverseRatio; simp only [fun n => (p081_l53 n).1]
   exact ENNReal.tendsto_ofReal_atTop.comp Chapter01.counting_tendsto
 
 abbrev EntireExponentialSeries := example_6_8
@@ -162,8 +163,9 @@ abbrev FactorialTermsEscape := @p082_l30
 theorem example_6_11 : radius growing = 0 ∧ ConvergenceInterval growing 0 = {0} := by
   have hr : radius growing = 0 := by
     apply theorem_6_4 (by filter_upwards with n; unfold growing; positivity)
-    simp only [inverseRatio, fun n => (p081_l53 n).2]
-    simpa using ENNReal.tendsto_ofReal Chapter01.reciprocal_tendsto
+    unfold inverseRatio; simp only [fun n => (p081_l53 n).2]
+    simpa [Chapter01.reciprocal, Chapter01.counting] using
+      ENNReal.tendsto_ofReal Chapter01.reciprocal_tendsto
   exact ⟨hr, p079_l11 hr 0⟩
 
 abbrev FactorialSeriesSingleton := example_6_11

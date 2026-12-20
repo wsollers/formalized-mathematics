@@ -1,5 +1,7 @@
 import Trench.IntroductionToRealAnalysis.Chapter04.Comparisons
 
+import Mathlib.Data.Nat.Dist
+
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
 open Filter Set Real Lebl.BasicAnalysis1.Chapter02
@@ -10,8 +12,12 @@ lemma sineHarmonic (θ : ℝ) : seriesConv (fun n => sin (n*θ)/n) := by
   obtain ⟨f,h⟩ := example_4_3_22 (p := 1) one_pos
   rw [proposition_2_5_6 1]
   refine ⟨f θ,?_⟩
-  simpa [Tail,definition_2_1_14,Bruckner.ElementaryRealAnalysis.Chapter09.SinePowerTerm,
-    div_eq_mul_inv,mul_comm] using h θ (mem_univ _)
+  unfold OrderedSum definition_2_5_1 Lim
+  convert! h θ (mem_univ θ) using 1
+  funext n
+  simp [prefixSum,Tail,definition_2_1_14,Bruckner.ElementaryRealAnalysis.Chapter09.SinePowerTerm,
+    Bruckner.ElementaryRealAnalysis.Chapter09.FunctionPartialSum,Bruckner.ElementaryRealAnalysis.Chapter09.p562_l05,
+    Bruckner.ElementaryRealAnalysis.Chapter09.example_9_18_terms,Bruckner.ElementaryRealAnalysis.Chapter03.Advanced.index]
 
 lemma sinePerturbation (θ : ℝ) (g : ℕ → ℝ)
     (e : ∀ n ≥ 2, |g n - 1/n| ≤ 2/(n:ℝ)^2) :
@@ -223,7 +229,7 @@ theorem exercise_4_3_32_a (p : 0 < 2*ε) (q : 2*ε < θ) (r : θ < π-2*ε) :
   have t : Lim (fun n => (sin ε - 1/(n:ℝ))/2) (sin ε/2) := by
     simpa using (invN.const_sub (sin ε)).div_const 2
   rw [← (EReal.tendsto_coe.mpr t).liminf_eq]
-  apply liminf_le_liminf
+  refine liminf_le_liminf ?_
   filter_upwards [eventually_gt_atTop 0] with n hn
   apply EReal.coe_le_coe_iff.mpr
   have y : sineSize θ n ≤ 1 := abs_sin_le_one _
@@ -236,7 +242,7 @@ theorem exercise_4_3_41_a (p : ∀ n, 0 ≤ a n) (t : OrderedSum a A) :
   have l : Lim (fun n => A-prefixSum a n) 0 := by
     simpa using (show Lim (prefixSum a) A from t).const_sub A
   have k := (p092_l30 p).2.1 A t
-  apply squeeze_zero (fun n => by positivity) _ (by simpa [smul_eq_mul] using l.cesaro :
+  apply squeeze_zero (fun n => mul_nonneg (by positivity) (Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => p _)) _ (by simpa [smul_eq_mul] using l.cesaro :
     Lim (fun n => (n⁻¹:ℝ)*∑ i ∈ Finset.range n, (A-prefixSum a i)) 0)
   intro n
   apply mul_le_mul_of_nonneg_left _ (by positivity)
@@ -258,7 +264,9 @@ lemma reflectedRow (a : ℕ → ℝ) (n i : ℕ) (hi : i < n) :
     unfold Nat.dist; omega
   rw [l,show (∑ j ∈ Finset.range (n-i), a (Nat.dist i (i+j))) = prefixSum a (n-i) by
     refine Finset.sum_congr rfl fun j _ => congrArg a ?_
-    unfold Nat.dist; omega,prefixSum,Finset.sum_range_succ']
+    unfold Nat.dist; omega]
+  unfold prefixSum
+  rw [Finset.sum_range_succ']
   ring
 
 -- @244:14-22 MeanToeplitzSquareWithAbsoluteDifference
@@ -276,7 +284,7 @@ theorem exercise_4_3_41_b_corrected (t : OrderedSum a A) :
   rw [Finset.sum_congr (s₂ := Finset.range n) rfl
     (fun i hi => reflectedRow a n i (Finset.mem_range.mp hi)),Finset.sum_sub_distrib,
     Finset.sum_add_distrib,k,Finset.sum_const,Finset.card_range,nsmul_eq_mul]
-  simp only [smul_eq_mul]; field_simp; ring
+  field_simp <;> ring
 
 -- @244:14-22 ArbitraryNegativeIndexExtensionChangesTheMean
 theorem exercise_4_3_41_b_counterexample :
@@ -286,7 +294,7 @@ theorem exercise_4_3_41_b_counterexample :
   let u := fun k : ℤ => if k = -1 then (1:ℝ) else 0
   have z (k : ℕ) : u k = 0 := if_neg (by omega)
   refine ⟨u,fun k => (z k).symm.le,?_,fun t => ?_⟩
-  · simp [OrderedSum,definition_2_5_1,prefixSum,z,Lim]
+  · unfold OrderedSum definition_2_5_1 Lim prefixSum; simp [z]
   have row (n i : ℕ) : (∑ j ∈ Finset.range (n+1), u ((i:ℤ)-j)) =
       if i < n then 1 else 0 := by
     split

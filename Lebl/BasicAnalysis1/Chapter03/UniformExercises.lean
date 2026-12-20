@@ -31,7 +31,7 @@ theorem exercise_3_4_7 (h : ContinuousOn f (Ioo 0 1)) (w : BoundedOn f (Ioo 0 1)
     (continuousOn_id.mul (continuousOn_const.sub continuousOn_id)).mul h
   have z (x) (t : Limit (Ioo 0 1) (fun y => y*(1-y)) x 0) : Limit (Ioo 0 1) g x 0 := by
     refine Metric.tendsto_nhds.mpr fun ε e => ?_
-    have l : Tendsto (fun y => |y*(1-y)|*M) (punct (Ioo 0 1) x) (𝓝 0) := by
+    have l : Tendsto (fun y => |y*(1-y)| * M) (punct (Ioo 0 1) x) (𝓝 0) := by
       simpa using t.abs.mul_const M
     filter_upwards [l.eventually (gt_mem_nhds e),self_mem_nhdsWithin] with y hy m
     unfold g
@@ -98,7 +98,7 @@ theorem exercise_3_4_12_a (u : Lip f S) (v : Lip g S) : Lip (fun x => f x+g x) S
 abbrev LipschitzSum := @exercise_3_4_12_a
 theorem exercise_3_4_12_b (u : Lip f S) (a : ℝ) : Lip (fun x => a*f x) S := by
   obtain ⟨K,h⟩ := u
-  refine ⟨|a|*K,fun x m y n => ?_⟩
+  refine ⟨|a| * K,fun x m y n => ?_⟩
   rw [← mul_sub,abs_mul,mul_assoc]
   exact mul_le_mul_of_nonneg_left (h x m y n) (abs_nonneg _)
 abbrev LipschitzScaling := @exercise_3_4_12_b
@@ -182,9 +182,9 @@ theorem exercise_3_4_16 (v : ContinuousWithinAt g (Ici 0) 0) (z : g 0 = 0)
     (_ : MapsTo g (Ici 0) (Ici 0)) (h : ∀ x ∈ S, ∀ y ∈ S, |f x-f y| ≤ g |x-y|) :
     UniformContinuousOn f S := by
   refine definition_3_4_1.mpr fun ε e => ?_
-  obtain ⟨δ,d,k⟩ := (definition_3_2_1 (show (0:ℝ) ∈ Ici 0 from le_rfl)).mp v ε e
+  obtain ⟨δ,d,k⟩ := (definition_3_2_1 (show (0:ℝ) ∈ Ici 0 from mem_Ici.mpr le_rfl)).mp v ε e
   refine ⟨δ,d,fun x hx y hy r => (h x hx y hy).trans_lt ?_⟩
-  have b := k (show |x-y| ∈ Ici 0 from abs_nonneg _) (by simpa using r)
+  have b := k (show |x-y| ∈ Ici 0 from mem_Ici.mpr (abs_nonneg _)) (by simpa using r)
   rw [z,sub_zero] at b
   exact (le_abs_self _).trans_lt b
 abbrev UniformModulusAtZero := @exercise_3_4_16

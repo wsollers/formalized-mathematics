@@ -28,36 +28,35 @@ lemma dilation_dense (o : IsOpen U) (b : Bornology.IsBounded U)
     c.comp (by fun_prop) (s r p q)
   have j (r : ℝ) (p : 0 < r) (q : r < 1) : IntegrableOn (h r) U := by
     have t := (((cg r p q).mono subset_closure).add c).norm.pow 2
-    apply (i.const_mul 4).mono' ((continuousOn_const.mul (c.norm.pow 2)).min t
-      |>.aestronglyMeasurable o.measurableSet)
+    have ch : ContinuousOn (h r) U := (continuousOn_const.mul (c.norm.pow 2)).inf t
+    apply (i.const_mul 4).mono' (ch.aestronglyMeasurable o.measurableSet)
     exact Eventually.of_forall fun x => by
-      rw [h,Real.norm_eq_abs,abs_of_nonneg (by positivity)]
+      unfold h; rw [Real.norm_eq_abs,abs_of_nonneg (by positivity)]
       exact min_le_left _ _
   have lim : Tendsto (fun r => ∫ x in U, h r x) (𝓝[<] 1) (𝓝 (4*‖F‖^2)) := by
     rw [(p160_l39 F).2,← integral_const_mul]
-    apply tendsto_integral_filter_of_dominated_convergence (fun x => 4*‖f x‖^2)
-      (a.mono fun r hr => (j r hr.1 hr.2).aestronglyMeasurable) _ (i.const_mul 4)
+    refine tendsto_integral_filter_of_dominated_convergence (fun x => 4*‖f x‖^2)
+      (a.mono fun r hr => (j r hr.1 hr.2).aestronglyMeasurable) ?_ (i.const_mul 4) ?_
     · exact Eventually.of_forall fun r => Eventually.of_forall fun x => by
-        rw [h,Real.norm_eq_abs,abs_of_nonneg (by positivity)]
+        unfold h; rw [Real.norm_eq_abs,abs_of_nonneg (by positivity)]
         exact min_le_left _ _
     filter_upwards [ae_restrict_mem o.measurableSet] with x hx
     have t : Tendsto (fun r => g r x) (𝓝[<] 1) (𝓝 (f x)) := by
       have d : Tendsto (fun r : ℝ => r • x) (𝓝[<] 1) (𝓝 x) := by
-        simpa using (show Continuous (fun r : ℝ => r • x) by fun_prop).continuousWithinAt
-          (x := 1) (s := Iio 1)
+        simpa using (show ContinuousAt (fun r : ℝ => r • x) 1 by fun_prop).tendsto.mono_left (nhdsWithin_le_nhds (s := Iio 1))
       exact (c.continuousAt (o.mem_nhds hx)).tendsto.comp d
     have e : ‖f x + f x‖^2 = 4*‖f x‖^2 := by
       rw [← two_smul ℝ,norm_smul]; norm_num; ring
-    simpa only [h,e,min_self] using
-      (tendsto_const_nhds (x := 4*‖f x‖^2)).min ((t.add_const (f x)).norm.pow 2)
+    convert!
+      (tendsto_const_nhds (x := 4*‖f x‖^2)).min ((t.add_const (f x)).norm.pow 2) using 2
+    rw [e,min_self]
   let d := Module.finrank ℝ (Space n)
   have scalar : Tendsto (fun r : ℝ => (r^d)⁻¹) (𝓝[<] 1) (𝓝 1) := by
     simpa using (show ContinuousAt (fun r : ℝ => (r^d)⁻¹) 1 by
-      fun_prop (disch := positivity)).continuousWithinAt (s := Iio 1)
+      fun_prop (disch := positivity)).tendsto.mono_left (nhdsWithin_le_nhds (s := Iio 1))
   have err : Tendsto (fun r => 2*((r^d)⁻¹*‖F‖^2 + ‖F‖^2) - ∫ x in U, h r x)
       (𝓝[<] 1) (𝓝 0) := by
-    simpa only [one_mul,show 2*(‖F‖^2+‖F‖^2)-4*‖F‖^2 = 0 by ring] using
-      (((scalar.mul_const (‖F‖^2)).add_const (‖F‖^2)).const_mul 2).sub lim
+    convert! (((scalar.mul_const (‖F‖^2)).add_const (‖F‖^2)).const_mul 2).sub lim using 2 <;> ring
   rw [Metric.mem_closure_iff]
   intro ε he
   obtain ⟨r,⟨p,q⟩,e⟩ := (a.and (err.eventually (gt_mem_nhds (sq_pos_of_pos he)))).exists
@@ -71,7 +70,7 @@ lemma dilation_dense (o : IsOpen U) (b : Bornology.IsBounded U)
   have bound : ‖H‖^2 ≤ (r^d)⁻¹*‖F‖^2 := by
     rw [(p160_l39 H).2,(p160_l39 F).2,
       setIntegral_congr_fun o.measurableSet (show EqOn (fun x => ‖rep H x‖^2)
-        (fun x => ‖f (r • x)‖^2) U from fun _ hx => by rw [t hx]; rfl),
+        (fun x => ‖f (r • x)‖^2) U from fun _ hx => by dsimp only; rw [t hx]),
       Measure.setIntegral_comp_smul_of_pos volume (fun x => ‖f x‖^2) U p,smul_eq_mul]
     apply mul_le_mul_of_nonneg_left _ (by positivity)
     exact setIntegral_mono_set i (Eventually.of_forall fun _ => sq_nonneg _)
@@ -94,6 +93,7 @@ theorem exercise_5_2_6 (n : ℕ) :
   constructor
   · apply dilation_dense a.1.1 b
     intro r p q x hx
+    dsimp only
     rw [mem_ball_euclid,mem_ball_zero_iff,← Complex.coe_smul,map_smul,norm_smul,
       Complex.norm_real,Real.norm_of_nonneg p.le,norm_euclid]
     exact (mul_le_of_le_one_right p.le (ball_closure.mp hx)).trans_lt q

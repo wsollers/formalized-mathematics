@@ -4,7 +4,7 @@ import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.Crossings
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter04
 open Complex Set Metric Chapter01 Chapter02 Chapter03
-open Real (π)
+open scoped Real
 variable {γ : ℝ → ℂ} {a b : ℝ}
 
 lemma expBridge {l : a ≤ b} {g h : C(Icc a b,ℂ)} {v : ℂ}
@@ -23,7 +23,7 @@ lemma expBridge {l : a ≤ b} {g h : C(Icc a b,ℂ)} {v : ℂ}
             prop' := fun t => ⟨?_,fun _ => exp_ne_zero _⟩ }⟩
   change exp (F (t,startAt l)) = exp (F (t,stopAt l))
   rw [show F (t,stopAt l) = F (t,startAt l) + v by
-    unfold F; dsimp; linear_combination (1-(t:ℂ))*e + (t:ℂ)*d,exp_add,q,mul_one]
+    unfold F; dsimp; linear_combination (1-(t:ℂ))*e + (t:ℂ)*d,exp_add _ v,q,mul_one]
 
 lemma logTurns (k : ClosedPath γ a b) (m : MapsTo γ (Icc a b) Punctured) :
     ∃ n : ℤ, logChange k.1.lt.le 0 (onInterval (p052_l28 k.1)) (turn n) := by
@@ -49,7 +49,7 @@ lemma linearPhase (l : a < b) (n : ℤ) (h : n ≠ 0) :
     have E : -v*a+v*b = n*(2*π) := by unfold v; field_simp [(sub_pos.mpr l).ne']; ring
     unfold F turn; rw [E]; push_cast; ring
   have q : ClosedPath (fun t => exp (F t)) a b :=
-    ⟨phaseArc l (-v*a) v hp,by rw [A,B]; simp [turn,exp_int_mul_two_pi_mul_I]⟩
+    ⟨phaseArc l (-v*a) v hp,by dsimp only; rw [A,B]; simp [turn,exp_int_mul_two_pi_mul_I]⟩
   refine ⟨_,q,fun t _ => ?_,onInterval (γ := F) (by unfold F; fun_prop),
     fun x => by simp [onInterval],?_⟩
   · simp [F,mem_sphere,norm_exp]

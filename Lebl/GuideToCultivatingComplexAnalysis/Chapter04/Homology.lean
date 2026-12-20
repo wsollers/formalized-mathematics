@@ -46,7 +46,7 @@ lemma traceAdd (A B : List (ℤ × Track U)) : trace (A ++ B) = trace A ∪ trac
   ext x; simp [trace,or_and_right,exists_or]
 
 lemma traceScale (A : List (ℤ × Track U)) (n : ℤ) : trace (scale n A) = trace A := by
-  ext x; simp [trace,scale]
+  ext x; simp [trace,scale]; aesop
 
 lemma roundTrace (hr : 0 < r) (m : sphere p r ⊆ U) :
     trace (roundChain hr m) = sphere p r := by
@@ -146,7 +146,7 @@ theorem exercise_4_2_6 (o : IsOpen U) (a : Cycle A) (k : NullIn A U)
       · simp [C,D,hi,X.1 (mem_ball_self hr),Y.2 (not_le.mpr l)]
       · have e : z = q := b
         subst z
-        simp [C,D,hj,Y.1 (mem_ball_self hr),X.2 (not_le.mpr (by rwa [dist_comm]))]
+        simp [C,D,hj,Y.1 (mem_ball_self hr),X.2 (not_le.mpr (show r < dist q p by rwa [dist_comm]))]
     · simp [C,D,k z h,X.2 (fun t => h (P t)),Y.2 (fun t => h (Q t))]
   have T : trace A ⊆ U \ {p,q} := fun z hz => ⟨traceSubset _ hz,by
     simp [ne_of_mem_of_not_mem hz x.2,ne_of_mem_of_not_mem hz y.2]⟩
@@ -157,8 +157,8 @@ theorem exercise_4_2_6 (o : IsOpen U) (a : Cycle A) (k : NullIn A U)
     refine ⟨union_subset m n hz,?_⟩
     simp only [mem_union,mem_sphere] at hz
     simp only [mem_insert_iff,mem_singleton_iff]
-    rintro (rfl|rfl) <;> simp [dist_comm p q,hr.ne'] at hz <;> linarith [dist_comm p q]
-  have t := corollary_4_2_5 (o.sdiff (Set.finite_insert p (finite_singleton q)).isClosed)
+    rintro (h|h) <;> subst z <;> simp [dist_comm q p,hr.ne, l.ne'] at hz
+  have t := corollary_4_2_5 (o.sdiff ((finite_singleton q).insert p).isClosed)
     d a (appendCycle (scaleCycle i (roundCycle hr m)) (scaleCycle j (roundCycle hr n))) T M e
   rw [t,(p059_l03 _ _ 0 _).1,(p059_l03 _ [] i _).2,(p059_l03 _ [] j _).2,
     roundAlong,roundAlong]

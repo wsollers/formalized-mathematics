@@ -70,7 +70,7 @@ private lemma marks {S : Fin n → Set ℂ} (hg : definition_1_1_2 (UnitPolydisc
   have hc (i) : ‖c i‖ = 1 := by simp [c,norm_exp]
   have e (z) (hz : z ∈ marked S) (i) : F z (σ i) = c i * p039_l44 (a i) (z i) := by
     rw [← hHF hz,hform z hz.1 i]
-    simp [c,p039_l44,← neg_sub (a i) (z i)]
+    simp only [c,p039_l44]; ring
   obtain ⟨p,hp⟩ := hne
   have replace (j) (w : ℂ) (hw : ‖w‖ < 1) (h : w ∉ S j) : update p j w ∈ marked S := by
     refine ⟨p013_l32.mpr fun k => ?_,fun k => ?_⟩ <;> by_cases hk : k = j
@@ -110,7 +110,7 @@ theorem exercise_1_6_3 :
     ⟨fun _ => 1/2,p013_l32.mpr (fun _ => by norm_num),fun _ => by norm_num [S]⟩
   constructor
   · intro hf
-    obtain ⟨a,c,σ,ha,hc,hf',_⟩ := marks (of_joint isOpen_ball (by unfold g; fun_prop))
+    obtain ⟨a,c,σ,ha,hc,hf',_⟩ := marks (of_joint isOpen_ball (by apply Differentiable.differentiableOn; unfold g; fun_prop))
       he hn (by simp [S]) hf
     have hz : ∀ i, a i = 0 := ha
     exact ⟨σ,-c,by simp [hc],fun z h i => by simp [hf' z h,hz,p039_l44]⟩
@@ -122,7 +122,7 @@ theorem exercise_1_6_3 :
       rw [hU,he]
       obtain ⟨p,hp⟩ := hn
       rw [he] at hp
-      exact (p041_l37 (p039_l08 2).2.2.1.1 (of_joint isOpen_ball (by unfold g; fun_prop))
+      exact (p041_l37 (p039_l08 2).2.2.1.1 (of_joint isOpen_ball (by apply Differentiable.differentiableOn; unfold g; fun_prop))
         (fun hh => hp.2 (hh hp.1))).1
     have eq : EqOn F H U := by
       intro z hz; funext i; simpa [H] using h z hz (σ.symm i)
@@ -151,6 +151,7 @@ private lemma rigid_triple {r s : ℝ} (hr : 1/3 < r) (hr' : r < 1/2)
     rcases hz with h|h|h <;> rw [h] <;> simp [abs_of_pos sp]
   have excluded {x : ℝ} (hx : x < 1/3) (hn : x ≠ 0) : (x:ℂ) ∉ triple s := by
     simp [triple,hn,show x ≠ s by linarith,show x ≠ 1/2 by linarith]
+    intro e; have := congrArg Complex.re e; norm_num at this; linarith
   have h₀ := real (h 0 (by simp) (by simp [triple]))
   simp only [p039_l44,sub_zero,mul_zero,div_one,norm_mul,hc,one_mul] at h₀
   have h₁ := h ((1/2:ℝ):ℂ) (by norm_num) (by simp [triple])
@@ -177,7 +178,7 @@ private lemma rigid_triple {r s : ℝ} (hr : 1/3 < r) (hr' : r < 1/2)
     have hd : 0 < 1-(1/2)*r := by linarith
     have hx : (1/2-r) / (1-(1/2)*r) < 1/3 := (div_lt_iff₀ hd).mpr (by linarith)
     exact False.elim (excluded hx (div_pos (by linarith) hd).ne'
-      (by simpa [eq,e,p039_l44] using h₂))
+      (by rw [eq,e] at h₂; simpa [p039_l44,map_ofNat] using h₂))
 
 -- Give each factor a different third mark. A factor cannot exchange
 -- the two ends of its triple, nor can two different factors be swapped.
@@ -195,7 +196,7 @@ theorem exercise_1_5_7 (n : ℕ) :
     exact Fin.ext h
   let S := fun i => triple (r i)
   let g (z : Space n) := ∏ i, z i * (z i - r i) * (z i - ((1/2:ℝ):ℂ))
-  have hg : definition_1_1_2 (UnitPolydisc n) g := of_joint isOpen_ball (by unfold g; fun_prop)
+  have hg : definition_1_1_2 (UnitPolydisc n) g := of_joint isOpen_ball (by apply Differentiable.differentiableOn; unfold g; fun_prop)
   have e : marked S = regularSet (UnitPolydisc n) g := by
     ext z
     simp [marked,S,triple,regularSet,g,Finset.prod_ne_zero_iff,mul_ne_zero_iff,sub_ne_zero,

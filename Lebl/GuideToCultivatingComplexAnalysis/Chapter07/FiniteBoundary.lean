@@ -6,7 +6,7 @@ import Mathlib.Topology.MetricSpace.HausdorffDistance
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter07
 open Set Metric Filter Complex MeasureTheory
-open Real (π)
+open scoped Real
 open scoped Topology
 variable {u : ℂ → ℝ} {M : ℝ} {S : Set ℂ}
 
@@ -55,7 +55,7 @@ private lemma lowerLimit (s : S.Finite) (j : S.Nonempty)
   have c : Continuous P := (kernelCont hz).comp_continuous
     (continuous_circleMap 0 1) (circleMap_mem_sphere 0 zero_le_one)
   have E : ∀ᵐ x ∂(volume : Measure ℝ), w x ∉ S :=
-    ae_iff.mpr (by simpa [w] using
+    ae_iff.mpr (by simpa [w] using!
       (s.countable.preimage_circleMap 0 one_ne_zero).measure_zero (volume : Measure ℝ))
   simp only [extension,if_pos hz,Real.circleAverage_def,smul_eq_mul,Pi.smul_apply]
   apply Tendsto.const_mul
@@ -65,7 +65,7 @@ private lemma lowerLimit (s : S.Finite) (j : S.Nonempty)
   · exact (c.mul ((lowerContinuous s k n).comp_continuous (continuous_circleMap 0 1)
       (circleMap_mem_sphere 0 zero_le_one))).aestronglyMeasurable
   · refine Eventually.of_forall fun x _ => ?_
-    rw [norm_mul,Real.norm_eq_abs (lower _ _ _ _ _)]
+    rw [Pi.mul_apply,norm_mul,Real.norm_eq_abs (lower _ _ _ _ _)]
     exact mul_le_mul_of_nonneg_left (lowerBounds n (b _ (circleMap_mem_sphere 0 zero_le_one x))).1
       (norm_nonneg _)
   filter_upwards [E] with x hx
@@ -123,7 +123,9 @@ theorem exercise_7_2_4 (s : S.Finite) (k : ContinuousOn u (sphere 0 1 \ S))
   have n := boundedPoisson s k.neg B
   have N (w) : extension 0 1 (-u) w = -extension 0 1 u w := by
     have f : poissonKernel 0 w • (-u) = (-1:ℝ) • (poissonKernel 0 w • u) := by ext; simp
-    simp [extension,f,Real.circleAverage_smul]
+    unfold extension; split
+    · rw [f,Real.circleAverage_smul,neg_one_smul]
+    · rfl
   have top {f : ℂ → ℝ} (d : ∀ z ∈ sphere (0:ℂ) 1, |f z| ≤ M) :
       BddAbove (f '' sphere 0 1) := by
     refine ⟨M,?_⟩
@@ -174,7 +176,7 @@ theorem p187_l23 (s : S.Finite)
     apply ContinuousWithinAt.mono _ sdiff_subset
     rw [ContinuousWithinAt,E j]
     exact t z j l
-  exact (h z (mem_ball.mpr a)).analyticAt.continuousAt.continuousWithinAt
+  exact (h z (mem_ball.mpr a)).1.continuousAt.continuousWithinAt
 abbrev FiniteTraceDiscExistence := @p187_l23
 
 end Lebl.GuideToCultivatingComplexAnalysis.Chapter07

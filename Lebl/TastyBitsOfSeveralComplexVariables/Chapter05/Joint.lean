@@ -28,12 +28,21 @@ abbrev AbsoluteCompactBound := @p164_l15
 
 -- Pull the compact-uniform basis expansion back along each holomorphic
 -- chart. The second input of the chart lies in the reflected domain.
-private lemma along_chart {m : ℕ} {D : Set (Space m)} (o : IsOpen U) (v : IsOpen D)
+private lemma chart_term {ι : Type*} (b : HilbertBasis ι ℂ (A U)) {m : ℕ} {D : Set (Space m)} (o : IsOpen U) (v : IsOpen D)
+    {Z W : Space m → Space n} (z : DifferentiableOn ℂ Z D) (w : DifferentiableOn ℂ W D)
+    (a : MapsTo Z D U) (c : MapsTo W D (p162_l13 U))
+    (i : ι) : DifferentiableOn ℂ (fun x => rep (b i) (Z x) * conj (rep (b i) (bar (W x)))) D := by
+  intro x hx
+  apply DifferentiableAt.differentiableWithinAt
+  have y := reflect_diff (conjugation n) (by intro q; ext k; simp [conjugation])
+    (x := W x) ((rep_diff (b i)).differentiableAt (o.mem_nhds (c hx)))
+  exact (((rep_diff (b i)).comp z a).differentiableAt (v.mem_nhds hx)).mul
+    (y.comp x (w.differentiableAt (v.mem_nhds hx)))
+
+private lemma along_basis {ι : Type*} (b : HilbertBasis ι ℂ (A U)) {m : ℕ} {D : Set (Space m)} (o : IsOpen U) (v : IsOpen D)
     {Z W : Space m → Space n} (z : DifferentiableOn ℂ Z D) (w : DifferentiableOn ℂ W D)
     (a : MapsTo Z D U) (c : MapsTo W D (p162_l13 U)) :
     DifferentiableOn ℂ (fun x => p162_l09 o (Z x) (bar (W x))) D := by
-  letI := lemma_5_2_1_complete o
-  obtain ⟨ι,b,_⟩ := exists_hilbertBasis ℂ (A U)
   let R (x : Space m) := (Z x,bar (W x))
   have cr : ContinuousOn R D :=
     z.continuousOn.prodMk ((conjugation n).continuous.comp_continuousOn w.continuousOn)
@@ -43,20 +52,22 @@ private lemma along_chart {m : ℕ} {D : Set (Space m)} (o : IsOpen U) (v : IsOp
     intro x hx
     apply DifferentiableAt.differentiableWithinAt
     apply DifferentiableAt.fun_sum
-    intro i _
-    have y := reflect_diff (conjugation n) (by intro q; ext k; simp [conjugation])
-      (x := W x) ((rep_diff (b i)).differentiableAt (o.mem_nhds (c hx)))
-    exact (((rep_diff (b i)).comp z a).differentiableAt (v.mem_nhds hx)).mul
-      (y.comp x (w.differentiableAt (v.mem_nhds hx)))
+    exact fun i _ => (chart_term b o v z w a c i).differentiableAt (v.mem_nhds hx)
   apply joint v
   refine holo_limit (F := P) (p := atTop) v ?_ fun t => of_joint v (d t)
   rw [tendstoLocallyUniformlyOn_iff_forall_isCompact v]
   intro K s k
   have sub : R '' K ⊆ U ×ˢ U := image_subset_iff.mpr fun _ hx => ⟨a (s hx),c (s hx)⟩
   have t := (proposition_5_2_5 o b (k.image_of_continuousOn (cr.mono s)) sub).2
-  rw [Metric.tendstoUniformlyOn_iff] at t ⊢
-  intro ε p
-  filter_upwards [t ε p] with u h using fun x hx => h _ (mem_image_of_mem R hx)
+  exact (t.comp R).mono (subset_preimage_image R K)
+
+private lemma along_chart {m : ℕ} {D : Set (Space m)} (o : IsOpen U) (v : IsOpen D)
+    {Z W : Space m → Space n} (z : DifferentiableOn ℂ Z D) (w : DifferentiableOn ℂ W D)
+    (a : MapsTo Z D U) (c : MapsTo W D (p162_l13 U)) :
+    DifferentiableOn ℂ (fun x => p162_l09 o (Z x) (bar (W x))) D := by
+  letI := lemma_5_2_1_complete o
+  obtain ⟨ι,b,_⟩ := exists_hilbertBasis ℂ (A U)
+  exact along_basis b o v z w a c
 
 theorem p162_l40 (o : IsOpen U) :
     DifferentiableOn ℂ (fun p : Space n × Space n => p162_l09 o p.1 (bar p.2))

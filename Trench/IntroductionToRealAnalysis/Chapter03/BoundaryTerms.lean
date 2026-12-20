@@ -16,11 +16,11 @@ theorem exercise_3_4_19 {g d h : ℝ → ℝ} (G : DerivativesOn g d (Ici 0))
     (M := 1) (fun x hx => by rw [example_3_4_5.2.1 x hx]; exact abs_sin_le_one x) l
   have W (x : ℝ) (hx : 0 ≤ x) : area (fun t => g t*sin t) 0 x =
       g 0-g x*cos x+area (fun t => cos t*d t) 0 x := by
-    have E := C.mono (Icc_subset_Ici_self (b := x))
+    have E := C.mono (show Icc 0 x ⊆ Ici 0 from Icc_subset_Ici_self)
     have R := lemma_5_2_7 hx E
     have J := theorem_3_3_15 (fun t ht => (G t ht.1).mono Icc_subset_Ici_self)
       (G := fun t => -cos t) (g := sin)
-      (fun t _ => by simpa using (hasDerivAt_cos t).neg.hasDerivWithinAt (s := Icc 0 x))
+      (fun t _ => by simpa using! (hasDerivAt_cos t).neg.hasDerivWithinAt (s := Icc 0 x))
       R (lemma_5_2_7 hx continuous_sin.continuousOn)
     simp only [neg_mul,cos_zero] at J
     rw [J,(exercise_5_2_1 ((lemma_5_2_7 hx continuous_cos.continuousOn).mul R)).2]; ring
@@ -75,7 +75,7 @@ theorem example_3_4_9 (p : ℝ) (e : 0 ≤ p) :
       unfold f c kernel
       have i : 0 < x-1 := sub_pos.mpr hx
       have j : 0 < x-1/3 := by linarith
-      rw [show 1-x⁻¹ = (x-1)/x by field_simp,show 1-x⁻¹/3 = (x-1/3)/x by field_simp; ring,
+      rw [show 1-x⁻¹ = (x-1)/x by field_simp,show 1-x⁻¹/3 = (x-1/3)/x by field_simp <;> ring,
         div_rpow i.le h.le,div_rpow j.le h.le,show 2*p = p+p by ring,rpow_add h]
       field_simp
     rw [m,div_eq_mul_one_div,mul_comm (kernel p x)]

@@ -47,7 +47,8 @@ theorem p174_l08 {u : ℂ → ℝ} (k : ContinuousOn u (sphere 0 1)) :
     (closedBall_subset_closedBall hr.2.le (sphere_subset_closedBall
       (circleMap_mem_sphere 0 l.le t))) ?_
   rw [dist_eq_norm,circleMap,circleMap,zero_add,zero_add,← sub_mul,norm_mul,norm_exp]
-  simp [← ofReal_sub,abs_of_pos (sub_pos.mpr hr.2)]
+  rw [← ofReal_sub,norm_real,Real.norm_of_nonneg (sub_nonneg.mpr hr.2.le)]
+  simp
   linarith
 abbrev UniformRadialTrace := @p174_l08
 
@@ -132,7 +133,7 @@ private lemma lowerOfSum {X : Set Value} (n : X.Nonempty) {x y : ℝ}
     apply le_csInf n
     intro z hz
     have k := t z hz
-    cases z with
+    cases z using WithBot.recBotCoe with
     | bot => simp at k
     | coe z =>
       rw [← WithBot.coe_add,WithBot.coe_le_coe] at k
@@ -142,7 +143,7 @@ private lemma lowerOfSum {X : Set Value} (n : X.Nonempty) {x y : ℝ}
 theorem p190_l59 {u v : ℂ → Value} {z : ℂ} {r : ℝ} (a : 0 < r)
     (c : UpperSemicontinuousOn u (sphere z r)) (d : UpperSemicontinuousOn v (sphere z r)) :
     UpperMean (u+v) z r ≤ UpperMean u z r + UpperMean v z r := by
-  cases e : UpperMean (u+v) z r with
+  cases e : UpperMean (u+v) z r using WithBot.recBotCoe with
   | bot => exact bot_le
   | coe x =>
     have q (i) (hi : i ∈ upperValues v z r) : (↑x : Value) ≤ UpperMean u z r + i := by
@@ -152,9 +153,9 @@ theorem p190_l59 {u v : ℂ → Value} {z : ℂ} {r : ℝ} (a : 0 < r)
       rw [← WithBot.coe_add,← e]
       apply csInf_le (OrderBot.bddBelow _)
       exact ⟨f+g,l.add k,fun y hy => by
-        rw [Pi.add_apply,WithBot.coe_add]; exact add_le_add (t y hy) (h y hy),
+        simp only [Pi.add_apply,WithBot.coe_add]; exact add_le_add (t y hy) (h y hy),
         by rw [Real.circleAverage_add (l.circleIntegrable a.le) (k.circleIntegrable a.le)]⟩
-    cases b : UpperMean u z r with
+    cases b : UpperMean u z r using WithBot.recBotCoe with
     | bot =>
       obtain ⟨i,hi⟩ := majorantExists a d
       have l := q i hi
@@ -189,6 +190,7 @@ theorem p192_l17 {ι : Type*} [Nonempty ι] {f : ι → ℝ → ℝ}
     ((le_ciSup (b c) i).trans v) x hx
 abbrev FiniteValuedConvexEnvelope := @p192_l17
 
+set_option maxHeartbeats 800000 in
 theorem exercise_7_4_13_c_hint {U : Set ℂ} {p : ℕ → ℂ} (b : IsBounded U)
     (a : ∀ i, p i ∈ U) (h : U ⊆ closure (range p)) :
     U ⊆ closure (U ∩ {z | LogPotential p z = ⊥}) ∧
@@ -200,8 +202,9 @@ theorem exercise_7_4_13_c_hint {U : Set ℂ} {p : ℕ → ℂ} (b : IsBounded U)
   let r := fun n : ℕ => (1/2:ℝ)^n
   have d (n) : 0 < r n := by unfold r; positivity
   have j : Summable (fun n => r n ^ 2 * Real.pi) := by
-    simp only [r,← pow_mul,mul_comm _ (2:ℕ),pow_mul]
-    exact (summable_geometric_of_lt_one (by norm_num) (by norm_num)).mul_right _
+    have s : Summable (fun n : ℕ => ((1/2:ℝ)^2)^n * Real.pi) :=
+      (summable_geometric_of_lt_one (r := (1/2:ℝ)^2) (by norm_num) (by norm_num)).mul_right Real.pi
+    exact s.congr (fun n => by unfold r; rw [← pow_mul,← pow_mul,mul_comm (2:ℕ)])
   have B : (∑' n, volume (ball (p n) (r n))) ≠ ∞ := by
     have E (n) : volume (ball (p n) (r n)) = ENNReal.ofReal (r n ^ 2 * Real.pi) := by
       rw [Complex.volume_ball,ENNReal.ofReal_mul (sq_nonneg _),ENNReal.ofReal_pow (d n).le,
@@ -210,7 +213,7 @@ theorem exercise_7_4_13_c_hint {U : Set ℂ} {p : ℕ → ℂ} (b : IsBounded U)
     rw [← ENNReal.ofReal_tsum_of_nonneg (fun n => by positivity) j]
     exact ENNReal.ofReal_ne_top
   have N : ∀ᵐ z ∂volume, z ∉ range p :=
-    (show volume (range p) = 0 from (countable_range p).measure_zero volume)
+    ae_iff.mpr (by simpa using! (countable_range p).measure_zero volume)
   obtain ⟨M,m⟩ := Metric.isBounded_iff.mp b
   filter_upwards [N,ae_eventually_notMem B] with z nz hz
   intro hU
@@ -220,19 +223,21 @@ theorem exercise_7_4_13_c_hint {U : Set ℂ} {p : ℕ → ℂ} (b : IsBounded U)
       (by norm_num : ‖(1/2:ℝ)‖ < 1)
     have q := (k.mul_left (Real.log 2)).add (summable_geometric_two.mul_left |M|)
     apply q.of_norm_bounded_eventually
+    rw [Nat.cofinite_eq_atTop]
     filter_upwards [hz] with i hi
     have l : r i ≤ ‖z-p i‖ := by simpa [mem_ball,dist_eq_norm] using hi
     have v := Real.log_le_log (d i) l
     simp only [r,Real.log_pow,one_div,Real.log_inv] at v
-    have w := m z hU (p i) (a i)
+    have w := m hU (a i)
     rw [dist_eq_norm] at w
     have u := Real.log_le_sub_one_of_pos (norm_pos_iff.mpr (sub_ne_zero.mpr (n i)))
     have y : |Real.log ‖z-p i‖| ≤ Real.log 2 * i + |M| := by
       rw [abs_le]
       constructor <;> nlinarith [le_abs_self M,abs_nonneg M,
         mul_nonneg (Real.log_nonneg (by norm_num : (1:ℝ) ≤ 2)) (Nat.cast_nonneg (α := ℝ) i)]
-    simp only [logTerm,Real.norm_eq_abs,abs_mul,abs_of_pos (d (i+1)),pow_succ,pow_one,
-      Pi.add_apply]
+    simp only [logTerm,Real.norm_eq_abs,abs_mul,abs_pow,abs_of_pos (by norm_num : (0:ℝ) < 1/2),
+      pow_succ,pow_zero,one_mul,Pi.add_apply]
+    unfold r at d
     nlinarith [mul_le_mul_of_nonneg_left y (d i).le,
       mul_nonneg (d i).le (abs_nonneg (Real.log ‖z-p i‖))]
   simp [LogPotential,p192_l50,n,S]

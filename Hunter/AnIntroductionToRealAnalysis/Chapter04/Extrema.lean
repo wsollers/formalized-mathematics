@@ -40,7 +40,7 @@ theorem p054_l16 (hc : c ∈ interior A) :
       (∀ᶠ h in 𝓝[<] (0 : ℝ), quotient f c h ≤ 0)) := by
   have ht : Tendsto (fun h => c + h) (𝓝 (0 : ℝ)) (𝓝[A] c) := by
     rw [nhdsWithin_eq_nhds.mpr (mem_interior_iff_mem_nhds.mp hc)]
-    simpa using (continuous_const.add continuous_id : Continuous (fun x : ℝ => c + x)).tendsto 0
+    simpa [Pi.add_def] using (continuous_const.add continuous_id : Continuous (fun x : ℝ => c + x)).tendsto 0
   constructor
   · intro h
     have he := ht.eventually (show ∀ᶠ x in 𝓝[A] c, f x ≤ f c from h)

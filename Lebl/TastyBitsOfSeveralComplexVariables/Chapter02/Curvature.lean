@@ -33,14 +33,14 @@ variable {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℝ G]
 
 def radial (x : G) : ℝ := ‖x‖ ^ 2 - 1
 
-lemma radial_deriv : fderiv ℝ (radial (G := G)) = 2 • innerSL ℝ := by
-  ext1 x; unfold radial; rw [fderiv_sub_const, fderiv_norm_sq_apply]; rfl
+lemma radial_deriv : fderiv ℝ (radial (G := G)) = fun x => (2 : ℕ) • innerSL ℝ x := by
+  funext x; unfold radial; rw [fderiv_sub_const, fderiv_norm_sq_apply] <;> rfl
 
 lemma radial_hess (p v w : G) : p058_l58 radial p v w = 2 * ⟪v,w⟫ := by
   rw [p058_l58,radial_deriv]
   change fderiv ℝ (fun x => (2 : ℕ) • innerSL ℝ x) p v w = _
   rw [fderiv_fun_const_smul (ContinuousLinearMap.differentiableAt _),ContinuousLinearMap.fderiv]
-  simp [two_smul,two_mul]
+  simp [two_smul,two_mul]; rfl
 
 theorem p055_l11 (p : G) (hp : p ∈ frontier (ball (0 : G) 1)) :
     oriented ∞ (ball 0 1) p radial := by
@@ -52,13 +52,13 @@ theorem p055_l11 (p : G) (hp : p ∈ frontier (ball (0 : G) 1)) :
   have ne : p ≠ 0 := by
     intro e; subst p; simp [frontier_ball _ one_ne_zero,mem_sphere] at hp
   refine ⟨⟨hp,{0}ᶜ,isClosed_singleton.isOpen_compl.mem_nhds ne,
-    isClosed_singleton.isOpen_compl,((contDiff_id.norm_sq).sub contDiff_const).contDiffOn,
+    isClosed_singleton.isOpen_compl,((contDiff_norm_sq ℝ).sub contDiff_const).contDiffOn,
     fun x hx => ⟨?_,m x⟩⟩,Eventually.of_forall fun x => ?_⟩
   · intro e
     rw [radial_deriv] at e
     have h := congrArg (fun L : G →L[ℝ] ℝ => L x) e
     simp [two_smul,real_inner_self_eq_norm_sq] at h
-    nlinarith [norm_pos_iff.mpr (show x ≠ 0 from hx)]
+    exact hx h
   · rw [closure_ball _ one_ne_zero,mem_ball,mem_closedBall,dist_zero_right,not_le,radial]
     constructor <;> constructor <;> intro h <;> nlinarith [norm_nonneg x]
 abbrev BallDefiner := @p055_l11
@@ -111,7 +111,7 @@ theorem p059_l63 {f : (Fin n → ℝ) → ℝ} {M : Set (Fin n → ℝ)} {p : Fi
     rw [ev,map_sum]
     simp [z]
   obtain ⟨j,hj⟩ := pivot
-  have dc : ContDiffAt ℝ ∞ (fderiv ℝ f) p := d.fderiv_right (by simp)
+  have dc : ContDiffAt ℝ ∞ (fderiv ℝ f) p := d.fderiv_right (WithTop.coe_le_coe.mpr le_top)
   have smooth (i : Fin n) : ContDiffAt ℝ ∞ (fun x => fderiv ℝ f x (axis i)) p :=
     dc.clm_apply contDiffAt_const
   refine ⟨j,fun i => ((smooth j).smul contDiffAt_const).sub
@@ -155,7 +155,7 @@ theorem exercise_2_2_5_openness [FiniteDimensional ℝ E] {U : Set E} {p : E}
     ∀ᶠ x in 𝓝 p, x ∈ frontier U → definition_2_2_7 true U x := by
   obtain ⟨sm,r,⟨⟨hp,V,hV,o,d,t⟩,sg⟩,hc⟩ := h
   have c := d.contDiffAt hV
-  have dc : ContDiffAt ℝ 1 (fderiv ℝ r) p := c.fderiv_right (by simp)
+  have dc : ContDiffAt ℝ 1 (fderiv ℝ r) p := c.fderiv_right (WithTop.coe_le_coe.mpr le_top)
   have near : ∀ᶠ x in 𝓝 p, ∀ v ∈ sphere (0 : E) 1,
       fderiv ℝ r x v ≠ 0 ∨ 0 < p058_l58 r x v v := by
     apply (isCompact_sphere _ _).eventually_forall_of_forall_eventually
@@ -219,14 +219,14 @@ private lemma pull_curvature (A : E ≃ₜ E) (L : E ≃L[ℝ] E)
       fun x => (fderiv ℝ r (A x)).comp (L : E →L[ℝ] E) := by
     filter_upwards [A.continuous.continuousAt.preimage_mem_nhds hV] with x hx
     exact e (d.contDiffAt (o.mem_nhds hx))
-  have dc : ContDiffAt ℝ 1 (fderiv ℝ r) (A p) := (d.contDiffAt hV).fderiv_right (by simp)
+  have dc : ContDiffAt ℝ 1 (fderiv ℝ r) (A p) := (d.contDiffAt hV).fderiv_right (WithTop.coe_le_coe.mpr le_top)
   have de := (dc.differentiableAt (by simp)).hasFDerivAt.comp p (da p)
   intro v hv ne
   change fderiv ℝ (r ∘ A) p v = 0 at hv
   rw [eq.self_of_nhds] at hv
   have hess : p058_l58 (r ∘ A) p v v = p058_l58 r (A p) (L v) (L v) := by
     unfold p058_l58
-    rw [eq.fderiv_eq,(de.clm_comp (hasFDerivAt_const p (L : E →L[ℝ] E))).fderiv]
+    erw [eq.fderiv_eq,(de.clm_comp (hasFDerivAt_const (L : E →L[ℝ] E) p)).fderiv]
     simp
   rw [hess]
   exact cr (L v) hv (by simpa using ne)
@@ -238,9 +238,9 @@ theorem exercise_2_2_8 (L : E ≃L[ℝ] E) (b p : E) (U : Set E) (strict : Bool)
   change definition_2_2_7 strict (A ⁻¹' U) p ↔ definition_2_2_7 strict U (A p)
   refine ⟨fun h => ?_,pull_curvature A L (L.contDiff.add contDiff_const)
     (fun x => L.hasFDerivAt.add_const b)⟩
-  have ds : ContDiff ℝ ∞ A.symm := L.symm.contDiff.comp (contDiff_id.sub contDiff_const)
+  have ds : ContDiff ℝ ∞ A.symm := L.symm.contDiff.comp (show ContDiff ℝ ∞ (fun x : E => x + -b) by fun_prop)
   have de (x) : HasFDerivAt A.symm (L.symm : E →L[ℝ] E) x := by
-    simpa using L.symm.hasFDerivAt.comp x ((hasFDerivAt_id (𝕜 := ℝ) x).sub_const b)
+    simpa using! L.symm.hasFDerivAt.comp x ((hasFDerivAt_id (𝕜 := ℝ) x).add_const (-b))
   have back := pull_curvature A.symm L.symm ds de (p := A p) (U := A ⁻¹' U)
     (strict := strict) (by simpa using h)
   rwa [show A.symm ⁻¹' (A ⁻¹' U) = U by ext; simp] at back

@@ -22,20 +22,19 @@ lemma sphereComponentOpen {S : Set RiemannSphere} (o : IsOpen S) (x : RiemannSph
   apply isOpen_iff_forall_mem_open.mpr
   intro y hy
   obtain ⟨e,z,rfl⟩ : ∃ (e : RiemannSphere ≃ₜ RiemannSphere) (z : ℂ), e (finPt z) = y := by
-    cases y with
+    cases y using OnePoint.rec with
     | infty => exact ⟨reciprocalHomeo,0,recipZero⟩
     | coe z => exact ⟨Homeomorph.refl _,z,rfl⟩
   let g := e ∘ finPt
   have c : Continuous g := e.continuous.comp OnePoint.continuous_coe
-  have a : z ∈ g ⁻¹' S := connectedComponentIn_subset _ _ hy
+  have a : z ∈ g ⁻¹' S := connectedComponentIn_subset S x hy
   let B := connectedComponentIn (g ⁻¹' S) z
   have b : IsOpen B := (o.preimage c).connectedComponentIn
   have n : g z ∈ g '' B := mem_image_of_mem _ (mem_connectedComponentIn a)
   refine ⟨g '' B,?_,by rw [show g = e ∘ finPt from rfl,image_comp]
                        exact e.isOpenMap _ (OnePoint.isOpen_image_coe.mpr b),n⟩
   rw [connectedComponentIn_eq hy]
-  exact (isPreconnected_connectedComponentIn.image g c.continuousOn)
-    .subset_connectedComponentIn n (image_subset_iff.mpr (connectedComponentIn_subset _ _))
+  exact (isPreconnected_connectedComponentIn.image g c.continuousOn).subset_connectedComponentIn n (image_subset_iff.mpr (connectedComponentIn_subset _ _))
 
 lemma componentClosure (o : IsOpen U) : closure (connectedComponentIn U p) ∩ U ⊆
     connectedComponentIn U p := by
@@ -68,8 +67,7 @@ lemma infinityComponent (k : IsCompact K) (hp : p ∉ K) :
     have c := planeCompact (S := closure (finPt '' D)) isClosed_closure.isCompact a
     exact n (c.isBounded.subset fun _ h => subset_closure (mem_image_of_mem _ h))
   have u : IsPreconnected (insert ∞ (finPt '' D)) :=
-    (isPreconnected_connectedComponentIn.image finPt OnePoint.continuous_coe.continuousOn)
-      .subset_closure (subset_insert ..) (insert_subset l subset_closure)
+    (isPreconnected_connectedComponentIn.image finPt OnePoint.continuous_coe.continuousOn).subset_closure (subset_insert ..) (insert_subset l subset_closure)
   apply u.subset_connectedComponentIn (.inr (mem_image_of_mem _ (mem_connectedComponentIn hp)))
     _ (mem_insert ..)
   apply insert_subset infinityOutside
@@ -110,7 +108,7 @@ theorem p211_l36 (k : IsCompact K) (j : JoinedIn Kᶜ p q) :
   have h : 0 < r := half_pos d
   have B {z} (hz : z ∈ D) : ball z (2*r) ⊆ Kᶜ :=
     fun y hy => s (mem_thickening_iff.mpr ⟨z,hz,by
-      simpa [r,mem_ball] using hy⟩)
+      simpa [r,mem_ball,mul_div_cancel₀] using hy⟩)
   have L : D ∩ thickening r A ⊆ A := by
     rintro z ⟨hz,hz'⟩
     obtain ⟨y,⟨hy,v⟩,b⟩ := mem_thickening_iff.mp hz'

@@ -27,7 +27,7 @@ theorem p015_l30 (ho : IsOpen U) : definition_1_1_2 U f ↔
       intro j; by_cases e : j = i <;> simp [L, e, update_of_ne] <;> fun_prop
     have hV := ho.preimage hl.continuous
     have he := (Chapter00.p008_l03 hV (hd.comp hl.contDiffOn (mapsTo_preimage _ _))).mpr
-      (fun w hw => by simpa [p015_l06, slice, L, comp_def] using h (L w) hw i)
+      (fun w hw => by simpa [p015_l06, slice, L, comp_def] using! h (L w) hw i)
     exact he.differentiableAt (hV.mem_nhds (by simpa [L]))
 abbrev SeveralCauchyRiemann := @p015_l30
 
@@ -43,8 +43,8 @@ theorem remark_1_3_3 (h : DifferentiableAt ℝ f x) (i : Fin n) :
       ((update_diff x i _).restrictScalars ℝ)
   have he : slice (fun z => conj (f z)) x i = (conjCLE : ℂ → ℂ) ∘ slice f x i := rfl
   unfold p015_l05 p015_l06 Chapter00.Dz Chapter00.Dbar Chapter00.p007_l49 Chapter00.p007_l61
-  rw [he, fderiv_comp _ conjCLE.differentiableAt hs]
-  simp [sub_eq_add_neg]
+  rw [he, fderiv_comp _ conjCLE.differentiableAt hs, conjCLE.fderiv]
+  norm_num [sub_eq_add_neg,map_ofNat]
 abbrev ConjugationExchangesOperators := @remark_1_3_3
 
 theorem p028_l11 (ho : IsOpen U) (hf : definition_1_1_2 U f) (hx : x ∈ U) (i : Fin n) :
@@ -104,7 +104,7 @@ theorem proposition_1_3_1 {g : Space m → ℂ}
       p015_l06 j g (F x) * p015_l06 i (fun z => conj (F z j)) x) := by
   let L := fun t : ℂ => F (update x i t)
   have hl : DifferentiableAt ℝ L (x i) :=
-    (show DifferentiableAt ℝ F (update x i (x i)) by simpa).comp _
+    (show DifferentiableAt ℝ F (update x i (x i)) by rw [update_eq_self]; exact hf).comp _
       ((update_diff x i _).restrictScalars ℝ)
   have hg' : DifferentiableAt ℝ g (L (x i)) := by simpa [L]
   have h (t : ℂ) : fderiv ℝ (slice (g ∘ F) x i) (x i) t =
@@ -118,15 +118,19 @@ theorem proposition_1_3_1 {g : Space m → ℂ}
     change _ = _ * fderiv ℝ (P ∘ L) (x i) t +
       _ * fderiv ℝ ((conjCLE : ℂ → ℂ) ∘ (P ∘ L)) (x i) t
     rw [fderiv_comp _ conjCLE.differentiableAt (P.differentiableAt.comp _ hl),
-      fderiv_comp _ P.differentiableAt hl, P.fderiv]
+      fderiv_comp _ P.differentiableAt hl, P.fderiv, conjCLE.fderiv]
     simp [P]
   constructor
   · unfold p015_l05 Chapter00.Dz Chapter00.p007_l49
     rw [h 1, h I, Finset.mul_sum, ← Finset.sum_sub_distrib, Finset.sum_div]
-    exact Finset.sum_congr rfl fun j _ => by ring
+    exact Finset.sum_congr rfl fun j _ => by
+      unfold p015_l05 p015_l06 Chapter00.Dz Chapter00.Dbar Chapter00.p007_l49 Chapter00.p007_l61
+      ring_nf <;> rw [I_sq] <;> ring
   · unfold p015_l06 Chapter00.Dbar Chapter00.p007_l61
     rw [h 1, h I, Finset.mul_sum, ← Finset.sum_add_distrib, Finset.sum_div]
-    exact Finset.sum_congr rfl fun j _ => by ring
+    exact Finset.sum_congr rfl fun j _ => by
+      unfold p015_l05 p015_l06 Chapter00.Dz Chapter00.Dbar Chapter00.p007_l49 Chapter00.p007_l61
+      ring_nf <;> rw [I_sq] <;> ring
 abbrev WirtingerChainRule := @proposition_1_3_1
 
 def definition_1_3_4 (U : Set (Space n)) (F : Space n → Space m) :=
@@ -217,7 +221,7 @@ theorem exercise_1_3_7_a (hu : Chapter00.p006_l08 U) (hf : definition_1_3_4 U F)
     (hx : x ∈ U) (hm : IsLocalMax (p013_l45 ∘ F) x) : ∀ y ∈ U, F y = F x := by
   let G : Space n → EuclideanSpace ℂ (Fin m) := fun z => WithLp.toLp 2 (F z)
   have hd : DifferentiableOn ℂ G U :=
-    differentiableOn_piLp.mpr fun i => joint hu.1 (hf i)
+    (differentiableOn_piLp 2).mpr fun i => joint hu.1 (hf i)
   have hmax : IsLocalMax (norm ∘ G) x := by
     simpa only [comp_def, EuclideanSpace.norm_eq, G, p013_l45] using hm
   have he := Complex.eventually_eq_of_isLocalMax_norm
@@ -225,7 +229,7 @@ theorem exercise_1_3_7_a (hu : Chapter00.p006_l08 U) (hf : definition_1_3_4 U F)
       hd.differentiableAt (hu.1.mem_nhds hy)) hmax
   intro y hy
   funext j
-  exact p025_l23 hu (hf j) (of_joint hu.1 differentiableOn_const) hx
+  exact p025_l23 (g := fun _ => F x j) hu (hf j) (of_joint hu.1 (differentiableOn_const _)) hx
     (he.mono fun z hz => congrArg (fun v : EuclideanSpace ℂ (Fin m) => v j) hz) hy
 abbrev EuclideanVectorMaximum := @exercise_1_3_7_a
 
@@ -235,7 +239,7 @@ theorem exercise_1_3_7_b :
   refine ⟨fun z => ![1, z 0], ?_, ?_, by simp [p013_l45, Fin.sum_univ_two], ?_⟩
   · intro i; fin_cases i <;> apply of_joint isOpen_univ <;> simp <;> fun_prop
   · intro e; have := congrFun e 1; simp at this
-  · intro z; simp [p013_l45, Fin.sum_univ_two, Real.le_sqrt (by norm_num) (by positivity)]
+  · intro z; unfold p013_l45; apply (Real.le_sqrt zero_le_one (by positivity)).mpr; simp [Fin.sum_univ_two]
 abbrev NonconstantPositiveVectorMinimum := exercise_1_3_7_b
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter01

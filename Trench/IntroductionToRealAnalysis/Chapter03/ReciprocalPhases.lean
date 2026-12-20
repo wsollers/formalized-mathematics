@@ -31,16 +31,21 @@ private theorem reciprocal_classes (p b : ℝ) (e : 0 < b) (u : b ≤ 1) (G D : 
   let F := fun x : ℝ => x^p*G (1/x)
   have C : Continuous G := continuous_iff_continuousAt.mpr fun x => (d x).continuousAt
   have H : ContinuousOn f (Ioc 0 b) := by
-    intro x hx; have a := hx.1; unfold f; fun_prop (disch := positivity)
+    intro x hx
+    have a := hx.1
+    have L : ContinuousAt (fun t : ℝ => 1/t) x := continuousAt_const.div continuousAt_id a.ne'
+    exact (((continuousAt_const.mul (continuousAt_rpow_const x (p-1) (.inl a.ne'))).mul
+      (C.continuousAt.comp L)).sub ((continuousAt_rpow_const x (p-2) (.inl a.ne')).mul
+      (c.continuousAt.comp L))).continuousWithinAt
   have A (x : ℝ) (hx : x ∈ Ioc 0 b) : HasDerivAt F (f x) x := by
     have h := hx.1
     simp only [F,f,one_div]
-    convert (hasDerivAt_rpow_const (x := x) (p := p) (.inl h.ne')).mul
+    convert! (hasDerivAt_rpow_const (x := x) (p := p) (.inl h.ne')).mul
       ((d x⁻¹).comp x ((hasDerivAt_id' x).inv h.ne')) using 1
-    rw [rpow_sub h p 2,rpow_two]; field_simp; ring
+    simp only [Function.comp_apply,Pi.inv_apply]; rw [rpow_sub h p 2,rpow_two]; field_simp; ring
   have V (k : 0 < p) : AtLeft f 0 b 0 := by
     have t : Tendsto F (𝓝[>] 0) (𝓝 0) := Chapter02.damp (vanish k) (fun x => g (1/x))
-    simpa [F,z] using left_by_primitive e H A t
+    simpa only [F,z,mul_zero,sub_zero] using left_by_primitive e H A t
   refine ⟨⟨?_,?_⟩,⟨?_,fun t => ⟨_,V t⟩⟩,V⟩
   · rintro ⟨v,r,i⟩
     by_contra! l
@@ -142,9 +147,9 @@ theorem example_3_4_1 :
   have e : a < 0 := div_neg_of_neg_of_pos (by norm_num) pi_pos
   have d (x : ℝ) (hx : x < 0) : HasDerivAt (fun t => t^2*sin (1/t)) (f x) x := by
     simp only [f,one_div]
-    convert ((hasDerivAt_id' x).pow 2).mul
+    convert! ((hasDerivAt_id' x).pow 2).mul
       ((hasDerivAt_sin x⁻¹).comp x ((hasDerivAt_id' x).inv hx.ne)) using 1
-    push_cast; field_simp; ring
+    simp only [Function.comp_apply,Pi.pow_apply,Pi.inv_apply]; push_cast; field_simp [hx.ne]; ring
   have C : ContinuousOn f (Ico a 0) := by
     intro x hx; have n := hx.2.ne; unfold f; fun_prop (disch := exact n)
   have W (x : ℝ) (hx : x ∈ Ico a 0) : area f a x = x^2*sin (1/x)+4/π^2 := by
@@ -172,7 +177,7 @@ theorem example_3_4_1 :
   have N : Tendsto (fun x : ℝ => -x) (𝓝[>] 0) (𝓝[<] 0) := by
     have u : Tendsto (fun x : ℝ => x) (𝓝[>] 0) (𝓝 0) := nhdsWithin_le_nhds
     exact tendsto_nhdsWithin_iff.mpr ⟨by simpa using u.neg,
-      eventually_mem_nhdsWithin.mono fun _ h => neg_neg_of_pos h⟩
+      eventually_mem_nhdsWithin.mono fun _ h => mem_Iio.mpr (neg_neg_of_pos (mem_Ioi.mp h))⟩
   refine no_cos ⟨_,(((Chapter02.damp U (g := fun x => sin (1/x))
     (fun _ => abs_sin_le_one _)).const_mul 2).sub t |>.comp N).congr ?_⟩
   intro x; simp [Function.comp_def,f]; ring

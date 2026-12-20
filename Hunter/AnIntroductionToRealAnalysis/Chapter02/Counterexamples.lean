@@ -80,7 +80,8 @@ lemma phase_tendsto (θ : ℝ) : Tendsto (phase θ) atTop atTop :=
     (show 0 < 2 * π by positivity))
 
 lemma sample_tendsto (θ : ℝ) : Tendsto (sample θ) atTop (𝓝[>] 0) := by
-  simpa only [Function.comp_def, sample, one_div] using
+  unfold sample
+  simpa only [Function.comp_def, one_div] using
     tendsto_inv_atTop_nhdsGT_zero.comp (phase_tendsto θ)
 
 lemma wave_sample (θ : ℝ) (i : ℕ) : wave (sample θ i) = Real.sin θ := by

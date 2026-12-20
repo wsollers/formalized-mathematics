@@ -61,6 +61,7 @@ private lemma implicit_axis (ho : IsOpen U) (hh : definition_1_1_2 U h)
       simpa [L,H,b,P,slice,comp_def] using h₂
     intro v w e
     have he := congrFun e 0
+    dsimp only at he
     rw [eq v,eq w,← (p015_l36 hh ha i).1] at he
     funext j; fin_cases j; exact mul_left_cancel₀ hi he
   obtain ⟨V,W,g,hV,hW,h₁,h₂,hs,hg,_,hm,he⟩ :=
@@ -92,7 +93,7 @@ private lemma persist (ho : IsOpen U) (hf : definition_1_1_2 U f) (ha : a ∈ U)
     (fun t ht e => by
       have h := hs (sphere_subset_closedBall ht)
       have := hiso t h.1 h.2 e
-      simp [mem_sphere,this,hr.ne'] at ht)
+      simp [mem_sphere,this,hr.ne] at ht)
   have h₁ : ∀ᶠ x in 𝓝 a, ∀ t ∈ closedBall (a i) r, P (x,t) ∈ U :=
     (isCompact_closedBall _ _).eventually_forall_of_forall_eventually fun t ht =>
       hc.continuousAt.preimage_mem_nhds (ho.mem_nhds (hP ht))
@@ -100,11 +101,11 @@ private lemma persist (ho : IsOpen U) (hf : definition_1_1_2 U f) (ha : a ∈ U)
     apply (isCompact_sphere _ _).eventually_forall_of_forall_eventually
     intro t ht
     exact (((p015_l90 ho hf).continuousAt (ho.mem_nhds (hP (sphere_subset_closedBall ht)))
-      ).comp (a,t) hc.continuousAt).norm.eventually (lt_mem_nhds
+      ).comp (x := (a,t)) hc.continuousAt).norm.eventually (lt_mem_nhds
         ((show d < 2*d by linarith).trans_le (hm t ht)))
   have h₃ : ∀ᶠ x in 𝓝 a, ‖f (P (x,a i))‖ < d :=
-    (((p015_l90 ho hf).continuousAt (ho.mem_nhds ha')).comp a
-      (hc.continuousAt.comp a (continuousAt_id.prodMk continuousAt_const))).norm.eventually
+    (((p015_l90 ho hf).continuousAt (ho.mem_nhds ha')).comp (x := a)
+      (hc.continuousAt.comp (x := a) (f := fun x => (x,a i)) (by fun_prop))).norm.eventually
       (gt_mem_nhds (by simpa [P,hz]))
   filter_upwards [h₁,h₂,h₃] with x hx hx' hx''
   obtain ⟨t,ht,he⟩ := zero_inside hr ((joint ho hf).comp (update_diff x i).differentiableOn
@@ -120,7 +121,7 @@ lemma graph_of_auxiliary (ho : IsOpen U) (hf : definition_1_1_2 U f) (hh : defin
   have e : a i = g a := (he a h₁ _ h₂).2.mp (by simpa using hs a ha hz)
   have hp := persist ho hf ha hz i W (hW.mem_nhds h₂) fun t ht hu he' =>
     ((he a h₁ _ ht).2.mp (hs _ hu he')).trans e.symm
-  obtain ⟨B,hB,hbo,hab⟩ := mem_nhds_iff.mp (inter_mem (hV.mem_nhds h₁) hp)
+  obtain ⟨B,hB,hbo,hab⟩ := _root_.mem_nhds_iff.mp (inter_mem (hV.mem_nhds h₁) hp)
   have sub : B ⊆ V := fun _ h => (hB h).1
   refine ⟨(hx _ ha).mpr hz,i,g,B,W,hbo,hW,hab,h₂,of_joint hbo ((joint hV hg).mono sub),
     hm.mono_left sub,?_⟩
@@ -140,7 +141,7 @@ theorem theorem_1_6_2 (hu : Chapter00.p006_l08 U) (hf : definition_1_1_2 U f)
   let X := {x ∈ U | f x = 0}
   refine ⟨p042_l14 X,?_⟩
   rintro a ⟨ha,hz⟩
-  rw [mem_closure_iff]
+  rw [_root_.mem_closure_iff]
   intro W hW haW
   by_contra hnone
   let V := U ∩ W

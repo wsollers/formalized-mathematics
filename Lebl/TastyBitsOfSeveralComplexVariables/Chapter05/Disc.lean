@@ -38,14 +38,14 @@ theorem example_5_3_1 (hf : DiffContOnCl ℂ f UnitDisc) (hz : z ∈ UnitDisc) :
   rw [(Chapter00.p009_l28 hf hz).2,← intervalIntegral.integral_const_mul]
   apply intervalIntegral.integral_congr
   intro t _
-  rw [← (Chapter00.p009_l26.2 t).1]
+  dsimp only; rw [← (Chapter00.p009_l26.2 t).1]
   let u := circleMap 0 1 t
   have m : u * conj u = 1 := (p163_l03 t).1
   have h : u ∈ closure UnitDisc := frontier_subset_closure (by
     rw [Chapter00.p009_l21.2]
     simpa [u,mem_sphere] using circleMap_mem_sphere (0:ℂ) zero_le_one t)
   have e : u * (1-z*conj u) = u-z := by linear_combination -z*m
-  change (2*π:ℂ)⁻¹ * (f u * u / (u-z)) = _
+  change (2*π:ℂ)⁻¹ * (f u * u / (u-z)) = f u * p163_l26 z u
   rw [← e,p163_l26]
   field_simp [p163_l24 hz h,left_ne_zero_of_mul_eq_one m]
 abbrev DiscBoundaryReproduction := @example_5_3_1
@@ -60,7 +60,7 @@ theorem p160_l03 {R T : ℝ} (hr : 0 < R) (ht : 0 < T) (ne : R ≠ T) :
       g 0 = ∫ t in 0..2*π, g (circleMap 0 r t) * centerDensity r * r := by
   constructor
   · intro e
-    exact ne (ofReal_injective (mul_left_cancel₀ (by positivity : (2*π:ℂ) ≠ 0)
+    exact ne (ofReal_injective (mul_left_cancel₀ (by exact_mod_cast (by positivity : (2*π:ℝ) ≠ 0) : (2*π:ℂ) ≠ 0)
       (inv_injective e)))
   intro r p g h
   have c : DiffContOnCl ℂ g (ball 0 |r|) := by rwa [abs_of_pos p]
@@ -69,12 +69,12 @@ theorem p160_l03 {R T : ℝ} (hr : 0 < R) (ht : 0 < T) (ne : R ≠ T) :
   apply intervalIntegral.integral_congr
   intro t _
   simp only [centerDensity,ofReal_inv,ofReal_mul,ofReal_ofNat]
-  field_simp
+  field_simp [Complex.ofReal_ne_zero.mpr p.ne']
 abbrev SzegoDependsOnRadius := @p160_l03
 
 theorem p163_l42 (hz : z ∈ UnitDisc) (hw : w ∈ closure UnitDisc) :
     HasDerivAt (fun t : ℂ => t / (1-z*t)) ((1-z*conj w)^2)⁻¹ (conj w) := by
-  convert (hasDerivAt_id' (conj w)).fun_div
+  convert! (hasDerivAt_id' (conj w)).fun_div
     (((hasDerivAt_id' (conj w)).const_mul z).const_sub 1) (p163_l24 hz hw) using 1
   ring
 abbrev ReflectedPrimitiveDerivative := @p163_l42
@@ -127,7 +127,7 @@ theorem p163_l49 (d : DifferentiableOn ℂ f UnitDisc) (m : MemLp f 2 (volume.re
   have id : scalarPoint (T x) = x := by funext i; rw [Subsingleton.elim i 0]; rfl
   have k := example_5_2_3 hz (t hx)
   rw [id] at k
-  rw [k,show rep F x = f (T x) from rep_embed isOpen_ball d' m' hx]
+  dsimp only; rw [k,show rep F x = f (T x) from rep_embed isOpen_ball d' m' hx]
   ring
 abbrev DiscAreaReproduction := @p163_l49
 

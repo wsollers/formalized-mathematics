@@ -98,8 +98,10 @@ lemma countOne (o : IsOpen U) (h : 0 < r) (s : closedBall p r ⊆ U)
   by_contra j
   have q := Finset.sum_le_sum_of_subset_of_nonneg
     (show ({z,w} : Finset ℂ) ⊆ support f (ball p r) from by
-      simp [e,u,v,hw.1,hw.2]) (fun i hi _ => (c i hi).le)
-  rw [Finset.sum_insert (by simp [j.symm]),Finset.sum_singleton] at q
+      intro x hx; simp at hx; rcases hx with rfl|rfl
+      · exact (e _).mpr ⟨u,v⟩
+      · exact (e _).mpr hw) (fun i hi _ => (c i hi).le)
+  rw [Finset.sum_insert (by simp [Ne.symm j]),Finset.sum_singleton] at q
   unfold count at m
   have := c z ((e z).mpr ⟨u,v⟩)
   have := c w ((e w).mpr hw)
@@ -177,7 +179,7 @@ theorem exercise_5_4_13 (o : IsOpen U) (s : closedBall (0:ℂ) 1 ⊆ U)
   have D : Holomorphic (fun z => z-f z) U := fun z hz => differentiableAt_fun_id.sub (d z hz)
   have E := strictDisc o one_pos s (f := id) (fun _ _ => differentiableAt_id) D
     (fun z hz => by simpa using b z hz)
-  have v : count id (ball (0:ℂ) 1) = 1 := by simpa [id_def] using originPower one_pos one_pos
+  have v : count id (ball (0:ℂ) 1) = 1 := by simpa [id_def] using! originPower one_pos one_pos
   simpa only [sub_eq_zero,eq_comm] using countOne o one_pos s D
     (fun z hz => sub_ne_zero.mpr fun e => (b z hz).ne (congrArg norm e.symm)) (E.symm.trans v)
 abbrev UniqueDiscFixedPoint := @exercise_5_4_13
@@ -190,7 +192,7 @@ theorem exercise_5_4_11 (o : IsOpen U) (s : closedBall (0:ℂ) 1 ⊆ U)
     intro z hz
     rw [id_eq,norm_sub_rev,show ‖z‖ = 1 by simpa [mem_sphere] using hz]
     exact h z hz)
-  have v : count id (ball (0:ℂ) 1) = 1 := by simpa [id_def] using originPower one_pos one_pos
+  have v : count id (ball (0:ℂ) 1) = 1 := by simpa [id_def] using! originPower one_pos one_pos
   rw [v,countNone (fun z hz => analytic o d z (s (ball_subset_closedBall hz))) n] at e
   exact one_ne_zero e
 abbrev ZeroFreeDistanceFromIdentity := @exercise_5_4_11

@@ -88,7 +88,7 @@ theorem exercise_5_2_3_b {y : ℝ → ℝ} {a : ℝ} (e : y 0 = 0) (h : HasDeriv
   have p : z ≠ 0 := hz
   change (y z/z)/(1+(y z/z)^2) = z*y z/(z^2+y z^2)
   have k : 0 < z^2+y z^2 := by positivity
-  field_simp; ring
+  field_simp
 
 theorem example_5_2_3 :
     (∀ t : ℝ, t ≠ 0 → crossRatio !₂[t,t] = 1/2 ∧ crossRatio !₂[t,-t] = -1/2) ∧
@@ -107,9 +107,9 @@ theorem example_5_2_3 :
     · filter_upwards [self_mem_nhdsWithin] with t ht using
         fun w => ht (congrArg (fun x : E 2 => x 0) w)
   have g : L = 1/2 := tendsto_nhds_unique (a id continuous_id rfl)
-    (tendsto_const_nhds.congr' (self_mem_nhdsWithin.mono fun t h => (r t h).1.symm))
-  have j : L = -1/2 := tendsto_nhds_unique (a Neg.neg continuous_id.neg (neg_zero _))
-    (tendsto_const_nhds.congr' (self_mem_nhdsWithin.mono fun t h => (r t h).2.symm))
+    (tendsto_const_nhds.congr' ((eventually_mem_set.mpr self_mem_nhdsWithin).mono fun t h => (r t h).1.symm))
+  have j : L = -1/2 := tendsto_nhds_unique (a Neg.neg continuous_id.neg neg_zero)
+    (tendsto_const_nhds.congr' ((eventually_mem_set.mpr self_mem_nhdsWithin).mono fun t h => (r t h).2.symm))
   linarith
 
 theorem example_5_2_11 (g : E 2 → ℝ) (e : EqOn crossRatio g {0}ᶜ) :
@@ -119,7 +119,7 @@ theorem example_5_2_11 (g : E 2 → ℝ) (e : EqOn crossRatio g {0}ᶜ) :
 
 theorem exercise_5_2_11 : ¬ContinuousAt crossRatio 0 ∧
     Continuous (fun x : ℝ => crossRatio !₂[x,0]) ∧ Continuous (fun y : ℝ => crossRatio !₂[0,y]) :=
-  ⟨example_5_2_11 _ (EqOn.refl ..),by simp [crossRatio],by simp [crossRatio]⟩
+  ⟨example_5_2_11 _ (fun _ _ => rfl),by simp [crossRatio]; exact continuous_const,by simp [crossRatio]; exact continuous_const⟩
 
 theorem exercise_5_2_3_c_corrected :
     (∀ (y : ℝ → ℝ) (a : ℝ), y 0 = 0 → HasDerivAt y a 0 →
@@ -135,7 +135,7 @@ theorem exercise_5_2_3_c_corrected :
     refine k.congr' ?_
     filter_upwards [self_mem_nhdsWithin] with z hz
     have p : z ≠ 0 := hz
-    simp [cusp]; field_simp; ring
+    simp [cusp]; field_simp
   · rintro ⟨L,k⟩
     have w : Tendsto (fun z : ℝ => (!₂[z^3,z] : E 2)) (𝓝[≠] 0) (𝓝[≠] 0) := by
       refine tendsto_nhdsWithin_iff.mpr ⟨vecLimit.mpr ?_,?_⟩
@@ -166,22 +166,23 @@ theorem exercise_5_2_4_a : definition_5_2_4 {x | phase4 x ≠ 0} (fun x => |sine
     !₂[2,-1,0] true := by
   let F := puncture {x | phase4 x ≠ 0} !₂[2,-1,0]
   have t : Tendsto phase4 F (𝓝 0) := by
-    simpa [phase4] using (show Continuous phase4 by unfold phase4; fun_prop).continuousWithinAt
+    have eq : phase4 !₂[2,-1,0] = 0 := by change (2:ℝ)+2*(-1)+4*0 = 0; norm_num
+    simpa only [eq] using! (show Continuous phase4 by unfold phase4; fun_prop).continuousWithinAt
       (s := {x | phase4 x ≠ 0} \ {!₂[2,-1,0]}) (x := !₂[2,-1,0]) |>.tendsto
-  have m : ∀ᶠ x in F, phase4 x ≠ 0 := self_mem_nhdsWithin.mono fun x h => h.1
+  have m : ∀ᶠ x in F, phase4 x ≠ 0 := (eventually_mem_set.mpr self_mem_nhdsWithin).mono fun x h => h.1
   have h : Tendsto (fun x => |sinc (phase4 x)|) F (𝓝 1) := by
     simpa using ((continuous_sinc.tendsto _).comp t).abs
   refine ⟨?_,(h.pos_mul_atTop zero_lt_one (tendsto_inv_nhdsGT_zero.comp
     (posTrace (by simpa using t.abs) (m.mono fun _ e => abs_pos.mpr e)))).congr' ?_⟩
   · apply reach (c := fun s => !₂[2+s,-1,0])
     · apply vecLimit.mpr; intro i; fin_cases i
-      · simpa using ((tendsto_id (α := ℝ) (f := 𝓝 0)).const_add 2).mono_left
+      · simpa using ((show Tendsto (fun x : ℝ => x) (𝓝 0) (𝓝 0) from Filter.tendsto_id).const_add 2).mono_left
           (nhdsWithin_le_nhds (s := Ioi 0))
       all_goals exact tendsto_const_nhds
     · filter_upwards [self_mem_nhdsWithin] with s hs
       have p : 0 < s := hs
-      have e : phase4 !₂[2+s,-1,0] ≠ 0 := by norm_num [phase4]; linarith
-      exact ⟨e,fun k => e (by rw [k]; norm_num [phase4])⟩
+      have e : phase4 !₂[2+s,-1,0] ≠ 0 := by change 2+s+2*(-1)+4*0 ≠ 0; linarith
+      exact ⟨e,fun k => e (by rw [k]; change (2:ℝ)+2*(-1)+4*0 = 0; norm_num)⟩
   · filter_upwards [m] with x hx
     simp [sinePole,sinc_of_ne_zero hx,abs_div,abs_pow,div_eq_mul_inv,pow_two,mul_assoc]
 
@@ -189,8 +190,8 @@ theorem exercise_5_2_4_b : definition_5_2_4 {p : E 2 | p 1 < p 0}
     (fun p => (√(p 0-p 1))⁻¹) 0 true := by
   have a : (!₂[0,0] : E 2) = 0 := by ext i; fin_cases i <;> rfl
   refine ⟨a ▸ offDiag 0 {p | p 1 < p 0} (fun _ h => h),tendsto_inv_nhdsGT_zero.comp
-    (posTrace ?_ (self_mem_nhdsWithin.mono fun x hx => sqrt_pos.mpr (sub_pos.mpr hx.1)))⟩
-  simpa using (((coord (n := 2) 0).sub (coord 1)).sqrt.tendsto 0).mono_left
+    (posTrace ?_ ((eventually_mem_set.mpr self_mem_nhdsWithin).mono fun x hx => sqrt_pos.mpr (sub_pos.mpr hx.1)))⟩
+  simpa [Pi.sub_def,puncture] using! (((coord (n := 2) 0).sub (coord 1)).sqrt.tendsto 0).mono_left
     (nhdsWithin_le_nhds (s := {p : E 2 | p 1 < p 0} \ {0}))
 
 theorem exercise_5_2_4_d : definition_5_2_4 {p : E 2 | p 0 ≠ 2*p 1}
@@ -198,7 +199,7 @@ theorem exercise_5_2_4_d : definition_5_2_4 {p : E 2 | p 0 ≠ 2*p 1}
   let F := puncture {p : E 2 | p 0 ≠ 2*p 1} !₂[2,1]
   have u : Tendsto (fun p : E 2 => p 0) F (𝓝 2) := (coord 0).continuousWithinAt
   have v : Tendsto (fun p : E 2 => p 1) F (𝓝 1) := (coord 1).continuousWithinAt
-  have m : ∀ᶠ p in F, p 0-2*p 1 ≠ 0 := self_mem_nhdsWithin.mono fun _ h => sub_ne_zero.mpr h.1
+  have m : ∀ᶠ p in F, p 0-2*p 1 ≠ 0 := (eventually_mem_set.mpr self_mem_nhdsWithin).mono fun _ h => sub_ne_zero.mpr h.1
   have k := posTrace (u := fun p => (p 0-2*p 1)^2)
     (by simpa using (u.sub (v.const_mul 2)).pow 2) (m.mono fun _ h => sq_pos_of_ne_zero h)
   refine ⟨?_,(((u.add (v.const_mul 2)).neg).neg_mul_atTop (by norm_num)
@@ -212,7 +213,7 @@ theorem exercise_5_2_4_d : definition_5_2_4 {p : E 2 | p 0 ≠ 2*p 1}
       have p : 0 < s := hs
       exact ⟨by norm_num; linarith,fun h => by
         have := congrArg (fun x : E 2 => x 0) h; norm_num at this; linarith⟩
-  · filter_upwards [m] with p hp; field_simp; ring
+  · filter_upwards [m] with p hp; simp only [Function.comp_apply]; field_simp; ring
 
 abbrev SeparateDomainsCanMeetAtOnePoint := @theorem_5_2_8_counterexample -- 321:3-4
 abbrev AGraphWithNoPuncturedDomain := @exercise_5_2_3_a_counterexample -- 325:17-22

@@ -45,7 +45,7 @@ theorem exercise_6_1_7 {f d : ι → ℝ → ℝ}
     UniformEquicontinuous (fun i (x : Icc (0:ℝ) 1) => f i x) := by
   apply LipschitzWith.uniformEquicontinuous _ 1
   intro i
-  apply LipschitzOnWith.restrict
+  apply (lipschitzOnWith_iff_restrict (f := f i) (s := Icc (0:ℝ) 1)).mp
   apply (convex_Icc ..).lipschitzOnWith_of_nnnorm_hasDerivWithin_le (h i)
   intro x hx
   exact_mod_cast (show ‖d i x‖ ≤ (1:ℝ) by simpa using b i x hx)
@@ -91,8 +91,8 @@ theorem exercise_6_1_8 (o : IsOpen U) (h : U ≠ univ) (n : ℕ) :
       have w := interior_mono (show layer U k ⊆ closedBall 0 ((k:ℝ)+1) from
         fun _ hx => mem_closedBall_zero_iff.mpr hx.2.2) hz
       rwa [interior_closedBall _ b.ne',mem_ball_zero_iff] at w
-    apply interior_maximal (fun z hz => ⟨hz.1,hz.2.1.le,hz.2.2.le⟩)
-    exact o.inter ((isOpen_lt continuous_const continuous_infDist_pt).inter
+    apply interior_maximal (fun z hz => show z ∈ layer U k from ⟨hz.1,hz.2.1.le,hz.2.2.le⟩)
+    exact o.inter ((isOpen_lt continuous_const (continuous_infDist_pt (frontier U))).inter
       (isOpen_lt continuous_norm continuous_const))
   refine ⟨formula n,?_⟩
   rw [formula]
@@ -116,7 +116,7 @@ theorem p152_l38 (o : IsOpen U) (n : ℕ) : IsCompact (layer U n) := by
       (le_trans b (infDist_zero_of_mem l).le)
   rw [e]
   exact (isCompact_closedBall ..).inter_right
-    (isClosed_closure.inter (isClosed_le continuous_const continuous_infDist_pt))
+    (isClosed_closure.inter (isClosed_le continuous_const (continuous_infDist_pt (frontier U))))
 abbrev CompactBoundaryLayer := @p152_l38
 
 theorem lemma_6_1_7 (o : IsOpen U) : ∃ K : ℕ → Set ℂ,

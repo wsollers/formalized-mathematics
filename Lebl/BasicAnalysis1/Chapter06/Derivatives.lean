@@ -62,8 +62,8 @@ theorem passDeriv (s : I.OrdConnected) (h : ∀ n, DerivativesOn (F n) (D n) I)
   have j : y ≠ x := hy.2
   have r : |(F n y-F n x)/(y-x)-(f y-f x)/(y-x)| ≤ ε/4 := by
     rw [← sub_div,abs_div,div_le_iff₀ (abs_pos.mpr (sub_ne_zero.mpr j))]
-    convert u using 3
-    ring
+    rw [show F n y - F n x - (f y - f x) = F n y - f y - (F n x - f x) by ring]
+    exact u
   rw [Real.dist_eq] at iy ⊢
   have m := abs_lt.mp (z n (le_max_right ..) x hx)
   obtain ⟨l,b⟩ := abs_le.mp r
@@ -165,7 +165,7 @@ theorem p240_l136 :
     PW (fun n x => x / idx n) (fun _ => 0) (univ : Set ℝ) ∧
     ¬UC (fun n x => x / idx n) (fun _ => 0) (univ : Set ℝ) := by
   refine ⟨fun n x => (hasDerivAt_id' x).div_const _,uniformMajorant example_2_1_4
-    (fun n _ _ => by simp [abs_of_pos (recPos n)]),fun x _ => ?_,?_⟩
+    (fun n _ _ => by simp [abs_of_pos (recPos n), abs_of_pos (idxPos n)]),fun x _ => ?_,?_⟩
   · simpa [div_eq_mul_inv,reciprocal] using example_2_1_4.const_mul x
   · intro h
     obtain ⟨n,w⟩ := p229_l35.mp h 1 one_pos

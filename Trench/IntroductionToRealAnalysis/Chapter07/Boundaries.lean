@@ -108,7 +108,7 @@ theorem exercise_7_3_21 :
   · exact Subset.antisymm (image_subset_iff.mpr (fun _ hx => m _ hx))
       fun x hx => ⟨_,m x hx,reflectTwice b x⟩
   intro x _
-  simp [b,F,reflectAxis,base,height,flipSign] <;> ring
+  simp [b,F,reflectAxis,base,height,flipSign] <;> ring <;> simp
 
 theorem answer_7_3_21_counterexample :
     let S := column lobes (fun _ => 0) (fun _ => 1)

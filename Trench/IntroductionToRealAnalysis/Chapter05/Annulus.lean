@@ -52,7 +52,7 @@ theorem p307_l33 :
     outer (Ici 2) (fun _ h => le_trans (by norm_num) h) isPreconnected_Ici (by norm_num)
   constructor
   · have a := d.union (spoke 1) (by simp [spokeNorm])
-      (mem_image_of_mem spoke (left_mem_Icc.mpr (by norm_num))) (isPreconnected_Icc.image _ c.continuousOn)
+      (mem_image_of_mem spoke (left_mem_Icc.mpr (by norm_num : (1:ℝ) ≤ 2))) (isPreconnected_Icc.image _ c.continuousOn)
     have b := a.union (spoke 2) (Or.inr (mem_image_of_mem spoke (right_mem_Icc.mpr (by norm_num))))
       (by norm_num [spokeNorm]) o
     rw [union_right_comm] at b; exact b
@@ -68,7 +68,7 @@ theorem p307_l33 :
         have t : Continuous g := by
           rw [continuous_piLp]; intro i; fin_cases i <;> simp [g] <;> fun_prop
         exact (t.tendsto 0).mono_left nhdsWithin_le_nhds
-      obtain ⟨t,ht,mem,lo,hi⟩ := (self_mem_nhdsWithin.and
+      obtain ⟨t,ht,mem,lo,hi⟩ := ((eventually_mem_set.mpr self_mem_nhdsWithin).and
         ((l.eventually (mem_interior_iff_mem_nhds.mp hx)).and
           ((l.norm.eventually (lt_mem_nhds u.1)).and (l.norm.eventually (gt_mem_nhds u.2))))).exists
       rcases mem with (e|e)|⟨v,_,e⟩
@@ -99,8 +99,7 @@ theorem p307_l40 {S : Set (E 2)}
       · positivity
     exact ⟨p 0 hx.1 hy.1,p 1 hx.2 hy.2⟩
   have b := (isPreconnected_ball (x := (0:E 2)) (r := 1)).union !₂[1/4,1/4]
-    (by rw [mem_ball,dist_zero_right]; nlinarith [show ‖(!₂[1/4,1/4]:E 2)‖^2 = 1/8 by
-      norm_num [EuclideanSpace.real_norm_sq_eq,Fin.sum_univ_two]]) (by norm_num [Q]) a.isPreconnected
+    (by rw [mem_ball,dist_zero_right]; nlinarith [show ‖(!₂[1/4,1/4]:E 2)‖^2 = 1/8 by norm_num [EuclideanSpace.real_norm_sq_eq,Fin.sum_univ_two]]) (by norm_num [Q]) a.isPreconnected
   have c : IsPreconnected U := b.union !₂[3,3] (Or.inr (by norm_num [Q]))
     (by change 2 < ‖(!₂[3,3]:E 2)‖; nlinarith [norm_nonneg (!₂[3,3]:E 2),
       show ‖(!₂[3,3]:E 2)‖^2 = 18 by norm_num [EuclideanSpace.real_norm_sq_eq,Fin.sum_univ_two]])

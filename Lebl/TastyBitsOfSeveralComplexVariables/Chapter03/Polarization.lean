@@ -26,8 +26,8 @@ theorem p108_l03 {F : Space n × Space n → ℂ} {z : Space n}
   let L := fderiv ℂ F (p106_l42 z)
   have h (x : Space n) : fderiv ℝ (F ∘ p106_l42) z x = L (x,0) + L (0,bar x) := by
     change fderiv ℝ (F ∘ (diagonalForm n).e) z x = _
-    rw [fderiv_comp _ (d.restrictScalars ℝ) (diagonalForm n).e.differentiableAt,
-      ContinuousLinearMap.fderiv,d.fderiv_restrictScalars ℝ,← map_add]
+    erw [fderiv_comp _ (d.restrictScalars ℝ) (diagonalForm n).e.differentiableAt,
+      show fderiv ℝ p106_l42 z = (diagonalForm n).e from (diagonalForm n).e.fderiv,d.fderiv_restrictScalars ℝ,← map_add]
     simp [L,diagonalForm,bar,conjugation,p106_l42]
   have t : (I • v,(0:Space n)) = I • (v,(0:Space n)) := by simp
   have u : ((0:Space n),bar (I • v)) = -I • ((0:Space n),bar v) := by
@@ -50,7 +50,7 @@ theorem p106_l39 (o : IsOpen U) {f : Space n → ℂ} :
   obtain ⟨F,a,e,k⟩ := h z hz
   have t : Tendsto p106_l42 (𝓝 z) (𝓝 (p106_l42 z)) := (diagonalForm n).e.continuous.tendsto z
   have q : AnalyticAt ℂ (fun y => F (y,bar z)) z :=
-    a.comp (analyticAt_id.prod analyticAt_const)
+    a.comp (f := fun y => (y,bar z)) (analyticAt_id.prod analyticAt_const)
   apply DifferentiableAt.differentiableWithinAt
   apply AnalyticAt.differentiableAt
   apply q.congr
@@ -61,7 +61,8 @@ theorem p106_l38_counterexample : AnalyticOnNhd ℝ (conj : ℂ → ℂ) univ �
     ¬ DifferentiableAt ℂ (conj : ℂ → ℂ) 0 := by
   refine ⟨fun x _ => conjCLE.toContinuousLinearMap.analyticAt x,fun h => ?_⟩
   have b := (Chapter02.p063_l57 (conjCLE.differentiableAt (x := 0))).mp h 1
-  norm_num [conjCLE.fderiv] at b
+  rw [conjCLE.fderiv] at b
+  norm_num at b
 abbrev ConjugationNotHolomorphic := p106_l38_counterexample
 
 def planeDiag : RealForm ℂ (ℂ × ℂ) where
@@ -151,7 +152,7 @@ theorem exercise_3_1_6 (hu : Chapter00.Domain U) {f g : Space n → ℂ}
     simp [p106_l42,b,e z hz.1]
   have u := k (show (y,bar x) ∈ V from ⟨hy,mx.2⟩)
   simp [b,sub_eq_zero] at u
-  exact ⟨(e x hx).trans u.symm,conj.injective (u.symm.trans (e y hy))⟩
+  exact ⟨(e x hx).trans u.symm,(starRingEnd ℂ).injective (u.symm.trans (e y hy))⟩
 abbrev ConjugatePairConstant := @exercise_3_1_6
 
 -- On every line, polarize an ordinary harmonic conjugate on the whole
@@ -176,8 +177,8 @@ theorem exercise_3_1_5 {u : Space n → ℝ} (o : IsOpen U) (h : Chapter02.Pluri
     (ball_subset_ball (by linarith : r ≤ t) hz),fun _ hy => (b (sub hy)).2,?_,?_⟩
   · intro y hy
     have q : (y,bar x) ∈ ball (p106_l42 x) t := by
-      simp [p106_l42,mem_ball,Prod.dist_eq]; exact ⟨(mem_ball.mp hy).trans (by linarith),ht⟩
-    exact (analyticAt_const.mul ((an _ q).comp (analyticAt_id.prod analyticAt_const))).sub analyticAt_const
+      simp [p106_l42,mem_ball,Prod.dist_eq]; exact (mem_ball.mp hy).trans (by linarith)
+    exact (analyticAt_const.mul ((an _ q).comp (f := fun z => (z,bar x)) (analyticAt_id.prod analyticAt_const))).sub analyticAt_const
   intro y hy
   let L := Chapter02.line x (y-x)
   let R := Chapter02.line (bar x) (bar (y-x))

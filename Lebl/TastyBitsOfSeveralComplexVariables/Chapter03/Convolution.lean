@@ -16,7 +16,7 @@ theorem p119_l29 {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [Nontrivi
     constructor
     · rintro ⟨v,hv,rfl⟩
       have e : ‖v‖ = 1 := by simpa [mem_sphere] using hv
-      exact ⟨v,by simp [← norm_ne_zero_iff,e],by rw [e,div_one]⟩
+      exact ⟨v,by simp [← norm_ne_zero_iff,e],by dsimp only; rw [e,div_one]⟩
     rintro ⟨v,hv,rfl⟩
     have p := norm_pos_iff.mpr (show v ≠ 0 from hv)
     refine ⟨(‖v‖:ℂ)⁻¹ • v,?_,?_⟩
@@ -197,7 +197,7 @@ theorem p125_l107 {Y : Type} {K : Set Y} {z : Y → Space n} (k : IsCompact (z '
     tendsto_one_div_add_atTop_nhds_zero_nat.eventually (gt_mem_nhds h)] with j hj ej tj
   rintro _ ⟨x,hx,rfl⟩
   have a : dist (T j x) (P j (z x)) < ε/3 := by
-    simpa [dist_eq_norm_sub] using ej x hx
+    simpa [dist_zero_left,dist_eq_norm_sub, norm_sub_rev (P j (z x))] using ej x hx
   have v : dist (f (z x)) (T j x) < ε/3 := hj x hx
   have p := (b j _ (mem_image_of_mem z hx)).trans tj
   exact (dist_triangle _ (T j x) _).trans_lt

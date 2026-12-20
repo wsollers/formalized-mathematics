@@ -71,7 +71,7 @@ theorem example_5_1_14 (e : 0 < b) :
   intro f
   have h : AntitoneOn f (Icc 0 b) := fun x i y j k =>
     one_div_le_one_div_of_le (by linarith [i.1]) (by linarith)
-  have gap {x y : ℝ} (p : Part x y) (w : p.all fun x y => y-x = δ) (l : 0 ≤ x) (r : y ≤ b) :
+  have gap {x y δ : ℝ} (p : Part x y) (w : p.all fun x y => y-x = δ) (l : 0 ≤ x) (r : y ≤ b) :
       p.U f - p.L f = (f x-f y)*δ := by
     induction p with
     | point => simp [Part.L,Part.U,Part.sum]
@@ -101,7 +101,8 @@ theorem exercise_5_1_1 :
   obtain ⟨i,j⟩ := t 0 0.1 le_rfl (by norm_num)
   obtain ⟨k,l⟩ := t 0.1 0.4 (by norm_num) (by norm_num)
   obtain ⟨m,n⟩ := t 0.4 1 (by norm_num) (by norm_num)
-  norm_num [Part.L,Part.U,Part.sum,i,j,k,l,m,n]
+  simp only [Part.L,Part.U,Part.sum,i,j,k,l,m,n]
+  norm_num
 abbrev CubicNonuniformSums := exercise_5_1_1
 
 theorem exercise_5_1_2 : Has (fun x => x) 0 1 (1/2) := by
@@ -147,9 +148,10 @@ theorem exercise_5_1_8 (h : RI f a b) (α β : ℝ) (e : 0 < α) :
     | @cell x y u =>
       obtain ⟨z,hz,rfl⟩ := t
       have s : y-x < d := hp
-      refine ⟨.cell (by nlinarith),?_,α*z+β,?_,by ring⟩
+      refine ⟨.cell (by nlinarith),?_,?_⟩
       · change α*y+β-(α*x+β) < α*d; nlinarith
-      · exact ⟨by nlinarith [hz.1],by nlinarith [hz.2]⟩
+      · refine ⟨α*z+β,⟨by nlinarith [hz.1],by nlinarith [hz.2]⟩,?_⟩
+        ring
     | join p q l r =>
       obtain ⟨u,v,i,j,rfl⟩ := t
       obtain ⟨s,k,m⟩ := l hp.1 i

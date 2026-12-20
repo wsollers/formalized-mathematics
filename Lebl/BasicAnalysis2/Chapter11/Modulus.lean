@@ -18,8 +18,8 @@ theorem lemma_11_5_1 (hr : 0 < r) (h : AnalyticOnNhd ℂ f (ball a r))
     ∃ z ∈ ball a r, ‖f z‖ < ‖f a‖ := by
   by_contra! e
   have d : ∀ᶠ z in 𝓝 a, DifferentiableAt ℂ f z :=
-    (ball_mem_nhds _ hr).mono fun z hz => (h z hz).differentiableAt
-  have m : IsLocalMin (norm ∘ f) a := (ball_mem_nhds _ hr).mono e
+    (eventually_mem_set.mpr (ball_mem_nhds _ hr)).mono fun z hz => (h z hz).differentiableAt
+  have m : IsLocalMin (norm ∘ f) a := (eventually_mem_set.mpr (ball_mem_nhds _ hr)).mono (fun z hz => e z hz)
   exact hn (h.eqOn_of_preconnected_of_eventuallyEq analyticOnNhd_const
     (convex_ball a r).isPreconnected (mem_ball_self hr)
     ((Complex.eventually_eq_or_eq_zero_of_isLocalMin_norm d m).resolve_right ha))
@@ -38,9 +38,9 @@ theorem theorem_11_5_2 {U : Set ℂ} (o : IsOpen U) (c : IsConnected U)
   by_cases z : f a = 0
   · filter_upwards [show ∀ᶠ w in 𝓝 a, ‖f w‖ ≤ ‖f a‖ from m] with w hw
     simpa [z] using hw
-  obtain ⟨ε,e,b⟩ := Metric.mem_nhds_iff.mp ((o.mem_nhds ha).inter
+  obtain ⟨ε,e,b⟩ := Metric.mem_nhds_iff.mp (inter_mem (o.mem_nhds ha)
     (((h a ha).continuousAt.eventually_ne z).and (show ∀ᶠ w in 𝓝 a, ‖f w‖ ≤ ‖f a‖ from m)))
-  refine (ball_mem_nhds _ e).mono fun w hw => ?_
+  refine (eventually_mem_set.mpr (ball_mem_nhds _ e)).mono fun w hw => ?_
   by_contra k
   have q : AnalyticOnNhd ℂ (fun t => 1/f t) (ball a ε) :=
     fun t ht => p169_l81 (h t (b ht).1) (b ht).2.1
@@ -172,8 +172,7 @@ theorem exercise_11_5_3_counterexample :
   · filter_upwards [mem_nhdsWithin_of_mem_nhds (a.mem_nhds x)] with z hz
     exact ⟨Or.inl hz,if_pos hz⟩
   filter_upwards [mem_nhdsWithin_of_mem_nhds (b.mem_nhds y), self_mem_nhdsWithin] with z hz h
-  exact ⟨Or.inr hz,by rw [show g z = z-1 from if_neg (not_lt.mpr (le_of_lt hz))]
-                     exact sub_ne_zero.mpr h⟩
+  exact ⟨Or.inr hz,by rw [show g z = z-1 from if_neg (not_lt.mpr (le_of_lt hz))]; exact sub_ne_zero.mpr h⟩
 abbrev DistinctZeroGerms := exercise_11_5_3_counterexample -- 171:11-13 On different components the origin can have a zero germ while one is an isolated zero.
 
 structure p171_l14 where
@@ -204,7 +203,7 @@ private theorem finiteRoots (p : ℂ[X]) (h : p ≠ 0) :
     Multiset.mem_toFinset.mpr ((Polynomial.mem_roots h).mpr hz)
 
 theorem p171_l18 : ∀ᶠ z in 𝓝[≠] a, u.q.eval z ≠ 0 := by
-  have h := ((finiteRoots u.q u.hq).diff {a}).isClosed.isOpen_compl
+  have h := ((finiteRoots u.q u.hq).diff (t := {a})).isClosed.isOpen_compl
   filter_upwards [mem_nhdsWithin_of_mem_nhds (h.mem_nhds (x := a) (by simp)),self_mem_nhdsWithin]
     with z hz k using fun b => hz ⟨b,k⟩
 abbrev IsolatedDenominatorRoots := @p171_l18 -- 171:17-18 Every punctured neighborhood can be shrunk to avoid denominator roots.
@@ -257,11 +256,11 @@ private theorem reduceLimit {P Q : ℂ[X]} (co : IsCoprime P Q)
     simp [hz,e] at v
   have k : Tendsto (fun z => Q.eval z / P.eval z) (𝓝[≠] a) (𝓝[≠] 0) := by
     refine tendsto_nhdsWithin_iff.mpr ⟨?_,?_⟩
-    · simpa [hz] using ((Q.continuous.continuousAt.div P.continuous.continuousAt hp).continuousWithinAt
+    · simpa [hz,Pi.div_def] using! ((Q.continuous.continuousAt.div P.continuous.continuousAt hp).continuousWithinAt
         (s := {a}ᶜ)).tendsto
     filter_upwards [p171_l18 u,mem_nhdsWithin_of_mem_nhds (P.continuous.continuousAt.eventually_ne hp)]
       with z h b using div_ne_zero (red z h).1 b
-  apply (Filter.tendsto_norm_inv_nhdsNE_zero_atTop.comp k).congr'
+  apply (tendsto_norm_inv_nhdsNE_zero_atTop.comp k).congr'
   filter_upwards [p171_l18 u] with z h
   simp [Function.comp_def,(red z h).2]
 
@@ -311,7 +310,7 @@ theorem exercise_11_5_7 :
   by_contra! d
   obtain ⟨z,h,e⟩ := (ev.and (inf.eventually (eventually_gt_atTop ‖T.coeff 0‖))).exists
   rw [k z h,eq_C_of_degree_le_zero d,eval_C] at e
-  exact (lt_irrefl _) (by simpa using e)
+  exact (lt_irrefl ‖T.coeff 0‖) (by simpa using e)
 abbrev PolynomialByPoles := exercise_11_5_7 -- 171:53-56 No finite poles forces constant reduced denominator; escape excludes constant quotients.
 
 end Lebl.BasicAnalysis2.Chapter11

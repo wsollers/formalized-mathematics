@@ -32,7 +32,7 @@ private lemma under_sphere (F : E n × E n → ℂ)
       (hasFDerivAt_prodMk_left z x.val)
   have c : ContinuousOn (Function.uncurry D) (B ×ˢ (univ : Set (S n))) := by
     intro y hy
-    exact (((d y.1 hy.1 y.2).continuousAt_fderiv one_ne_zero).comp
+    exact (((d y.1 hy.1 y.2).continuousAt_fderiv one_ne_zero).comp (x := y) (f := fun a : E n × S n => (a.1,a.2.val))
       (continuousAt_fst.prodMk (continuous_subtype_val.continuousAt.comp continuousAt_snd))
       |>.clm_comp continuousAt_const).continuousWithinAt
   obtain ⟨M,b⟩ := ((isCompact_closedBall _ _).prod isCompact_univ).exists_bound_of_continuousOn c
@@ -40,11 +40,11 @@ private lemma under_sphere (F : E n × E n → ℂ)
   have e : Continuous (D 0) := c.comp_continuous (continuous_const.prodMk continuous_id)
     (fun x => ⟨z0,mem_univ x⟩)
   have u (z) (hz : z ∈ B) : Continuous (fun x : S n => F (z,x.val)) :=
-    continuous_iff_continuousAt.mpr fun x => (d z hz x).continuousAt.comp
+    continuous_iff_continuousAt.mpr fun x => (d z hz x).continuousAt.comp (x := x) (f := fun a : S n => (z,a.val))
       (continuousAt_const.prodMk continuous_subtype_val.continuousAt)
   have deriv := hasFDerivAt_integral_of_dominated_of_fderiv_le
     (F := fun z (x : S n) => F (z,x.val)) (F' := D) (bound := fun _ => M) m
-    (m.mono fun z hz => (u z hz).aestronglyMeasurable) (sphere_int (u 0 z0))
+    ((eventually_mem_set.mpr m).mono fun z hz => (u z hz).aestronglyMeasurable) (sphere_int (u 0 z0))
     (sphere_int e).aestronglyMeasurable
     (Eventually.of_forall fun x z hz => b (z,x) ⟨hz,mem_univ _⟩)
     (integrable_const _) (Eventually.of_forall fun x z hz => a z hz x)
@@ -71,9 +71,14 @@ private lemma test_diff (i : Fin n) (z : E n) (hz : z ∈ closedBall 0 (1/2)) (x
     rw [e,h] at t
     norm_num at t
   unfold test
-  exact ContDiffAt.div (by unfold num; fun_prop) (by unfold squareDist; fun_prop)
-    (by simp [sq_dist,sub_ne_zero.mpr ne])
+  simp only [div_eq_mul_inv]
+  apply ContDiffAt.mul
+  · unfold num; simp only [← conjCLE_apply]; fun_prop
+  apply ContDiffAt.inv
+  · unfold squareDist; simp only [← conjCLE_apply]; fun_prop
+  simp [sq_dist,sub_ne_zero.mpr ne]
 
+set_option maxHeartbeats 600000 in
 private lemma test_db (i : Fin n) (x : S n) :
     db i (fun z => test i (z,x.val)) 0 =
       (scale n : ℂ) / 2 * (n-1 : ℂ) * (‖x.val i‖^2 : ℝ) := by
@@ -89,24 +94,26 @@ private lemma test_db (i : Fin n) (x : S n) :
     have t : db i (num x.val) 0 = ∑ j, db i (L j) 0 := by
       unfold db Chapter04.barred num
       rw [fderiv_fun_sum (fun j _ => d j)]
-      simp [ContinuousLinearMap.sum_apply,Finset.mul_sum,Finset.sum_add_distrib,Finset.sum_div]
+      simp [ContinuousLinearMap.sum_apply,Finset.mul_sum,← Finset.sum_add_distrib,← Finset.sum_div]
     have u (j) : db i (L j) 0 = (if j = i then 1 else 0) * x.val j := by
-      rw [L,db_mul (by fun_prop) (differentiableAt_const _),db_conj,
+      unfold L
+      rw [db_mul (show DifferentiableAt ℝ (fun z : E n => conj (z j - x.val j)) 0 by fun_prop) (differentiableAt_const (x.val j)),db_conj,
         db_holo (differentiableAt_const _),mul_zero,add_zero]
     simp [t,u]
   have d : DifferentiableAt ℝ (squareDist x.val) 0 := by unfold squareDist; fun_prop
-  have g : DifferentiableAt ℝ G 0 :=
-    (test_diff i 0 (mem_closedBall_self (by norm_num)) x).differentiableAt_one.comp 0
-      (hasFDerivAt_prodMk_left 0 x.val).differentiableAt
+  have g : DifferentiableAt ℝ G 0 := by
+    have dt := (test_diff i 0 (mem_closedBall_self (by norm_num)) x).differentiableAt_one
+    have dp := (hasFDerivAt_prodMk_left (𝕜 := ℝ) (0:E n) x.val).differentiableAt
+    exact dt.comp (0:E n) dp
   have eq : (fun z => G z * D z) =ᶠ[𝓝 0] fun z => A * num x.val z := by
-    filter_upwards [(d.pow n).continuousAt.eventually_ne (by simp [unit_dist])] with z hz
+    filter_upwards [(show DifferentiableAt ℝ D 0 from d.pow n).continuousAt.eventually_ne (by simp [D,unit_dist] : D 0 ≠ 0)] with z hz
     exact div_mul_cancel₀ _ hz
   have h : db i (fun z => G z * D z) 0 = db i (fun z => A * num x.val z) 0 := by
     simp only [db,Chapter04.barred,eq.fderiv_eq]
   have h0 : G 0 = -A := by simp [G,test,A,e,unit_dist]
-  rw [db_mul g (d.pow n),db_mul (differentiableAt_const _) (by unfold num; fun_prop),
+  rw [db_mul g (show DifferentiableAt ℝ D 0 from d.pow n),db_mul (differentiableAt_const A) (show DifferentiableAt ℝ (num x.val) 0 by unfold num; fun_prop),
     db_holo (differentiableAt_const _),b,h0,show D 0 = 1 by simp [D,unit_dist],
-    show db i D 0 = _ from db_pow d i n,db_dist,unit_dist,one_pow,PiLp.zero_apply] at h
+    show db i D 0 = n * squareDist x.val 0 ^ (n-1) * db i (squareDist x.val) 0 from db_pow d i n,db_dist,unit_dist,one_pow,PiLp.zero_apply] at h
   rw [← (Chapter00.p006_l28 _).1]
   unfold A at h
   linear_combination h

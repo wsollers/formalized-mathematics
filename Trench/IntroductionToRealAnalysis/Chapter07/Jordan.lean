@@ -5,7 +5,8 @@ import Mathlib.Topology.Compactness.Lindelof
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Set MeasureTheory Bornology Lebl.BasicAnalysis2.Chapter10
+open MeasureTheory hiding Content
+open Set Bornology Lebl.BasicAnalysis2.Chapter10
 open scoped Classical ENNReal Topology
 variable {ι : Type} [Fintype ι] {s t u : Set (X ι)} {g : X ι → X ι} {f : X ι → ℝ}
 
@@ -59,7 +60,7 @@ theorem exercise_7_3_5 [Nonempty ι] (c : IsCompact s) (a : Jordan s) (k : t ⊆
       obtain ⟨u,hu,w⟩ := mem_iUnion₂.mp (hF h)
       exact mem_iUnion₂.mpr ⟨u,hu,mem_closure_iff_nhds.mpr fun V hV => by
         obtain ⟨y,⟨hy,m⟩,q⟩ := mem_closure_iff_nhds.mp hx _
-          (inter_mem hV (Metric.isOpen_ball.mem_nhds w))
+          (Filter.inter_mem hV (Metric.isOpen_ball.mem_nhds w))
         exact ⟨y,hy,q,Metric.ball_subset_closedBall m⟩⟩
     apply measure_mono_null l
     exact (measure_biUnion_null_iff co).mpr fun x _ => (z _ (isCompact_closedBall _ _) (sub x)).data.2

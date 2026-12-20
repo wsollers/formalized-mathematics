@@ -11,7 +11,7 @@ variable {K U : Set ℂ} {p q : ℂ} {r : ℝ} {S : Set RiemannSphere} {f : ℂ 
   {A : (ℂ → ℂ) → Prop}
 
 lemma kerCont (m : p ∉ K) : ContinuousOn (kernel p) K :=
-  (continuousOn_id.sub_const _).inv₀ fun _ h => sub_ne_zero.mpr fun e => m (e ▸ h)
+  (continuousOn_id.sub continuousOn_const).inv₀ fun z h => sub_ne_zero.mpr (show z ≠ p from fun e => m (e ▸ h))
 
 theorem p212_l08 (k : IsCompact K) (h : 0 < r) (m : step K r p q) :
     (∀ z ∈ K, ‖(p-q)*kernel q z‖ ≤ 1/2) ∧
@@ -27,6 +27,7 @@ theorem p212_l08 (k : IsCompact K) (h : 0 < r) (m : step K r p q) :
   intro z hz
   have v := sub_ne_zero.mpr (show z ≠ q from fun e => t (e ▸ hz))
   unfold kernel
+  simp only [Pi.mul_apply]
   rw [show 1-(p-q)*(z-q)⁻¹ = (z-p)/(z-q) by field_simp; ring,inv_div,← mul_div_assoc,
     inv_mul_cancel₀ v,one_div]
 abbrev PushOneStep := @p212_l08
@@ -40,6 +41,7 @@ theorem p212_l51 (k : IsCompact K) (h : ∀ z ∈ K, ‖z‖ < ‖p‖) :
   · rw [norm_mul,norm_inv,inv_mul_lt_iff₀ (d z hz),mul_one]; exact h z hz
   intro z hz
   have v := norm_pos_iff.mp (d z hz)
+  dsimp only
   rw [show 1-p⁻¹*z = -p⁻¹*(z-p) by field_simp; ring,mul_inv_rev,kernel]
   rw [mul_left_comm,mul_inv_cancel₀ (neg_ne_zero.mpr (inv_ne_zero v)),mul_one]
 abbrev DistantPoleGeometric := @p212_l51
@@ -58,7 +60,8 @@ lemma nearGeom (a : ApproxAlgebra K A) {g b : ℂ → ℂ} (m : p210_l149 K A g)
     (t : TendstoUniformlyOn (fun n z => ∑ i ∈ Finset.range n, b z*g z^i) f atTop K) :
     p210_l149 K A f := by
   refine nearLimit (fun n => linearSum (nearLinear a.linear) (Finset.range n)
-    (fun i z => b z*g z^i) fun i _ => nearMul a.bounded a.mul l ?_) t
+    (fun i z => b z*g z^i) fun i hi => nearMul a.bounded a.mul l ?_) t
+  clear hi
   induction i with
   | zero => simp only [pow_zero]; exact nearSelf a.one
   | succ i ih => simp only [pow_succ]; exact nearMul a.bounded a.mul ih m
@@ -94,7 +97,7 @@ lemma fromExterior (k : IsCompact K) (hp : p ∉ K)
 lemma supportedApprox (k : IsCompact K) (hp : p ∉ K) {x : RiemannSphere}
     (h : x ∈ connectedComponentIn (outside K) (finPt p)) :
     p210_l149 K (Rat {x}) (kernel p) := by
-  cases x with
+  cases x using OnePoint.rec with
   | infty => exact fromExterior k hp ((infinityComponent k hp).mp h)
   | coe q =>
     have a := ratAlg k (singleton_subset_iff.mpr (connectedComponentIn_subset _ _ h))
@@ -102,7 +105,7 @@ lemma supportedApprox (k : IsCompact K) (hp : p ∉ K) {x : RiemannSphere}
 
 theorem p209_l22_origin :
     Rat {finPt 0} (fun z => 1/z) ∧ Chapter05.SimplePole (fun z => 1/z) 0 :=
-  ⟨by simpa [kernel,one_div] using (p209_l22.pole (S := {finPt 0}) 0 rfl),Chapter05.p125_l05⟩
+  ⟨by have j := p209_l22.pole (S := {finPt 0}) 0 rfl; unfold kernel at j; simpa [one_div] using j,Chapter05.p125_l05⟩
 abbrev ReciprocalRationalPole := p209_l22_origin
 
 abbrev p209_l24 := Chapter05.infinityPolynomial
@@ -127,7 +130,10 @@ lemma nonconstantApprox {w : ℂ → ℂ} (k : IsCompact K) (c : ContinuousOn w 
   · by_contra j
     have l := congrArg (fun R : ℂ[X] => R.eval 1 - R.eval 0)
       (Polynomial.eq_C_of_natDegree_eq_zero (Nat.eq_zero_of_not_pos j))
-    simp [Q,Polynomial.eq_C_of_natDegree_eq_zero (Nat.eq_zero_of_not_pos h),v] at l
+    have t := Polynomial.eq_C_of_natDegree_eq_zero (Nat.eq_zero_of_not_pos h)
+    unfold Q at l
+    rw [t] at l
+    simp [v] at l
   apply lt_of_le_of_lt (dist_triangle _ (P.eval (w z)) _)
   have y : δ*‖w z‖ ≤ ε/2 := by
     apply (mul_le_mul_of_nonneg_left ((b z hz).trans
@@ -145,7 +151,7 @@ theorem lemma_9_2_2 (k : IsCompact K) (hp : p ∉ K) {x : RiemannSphere}
     p210_l149 K (fun g => Rat {x} g ∧ actualPole x g) (kernel p) := by
   have a := supportedApprox k hp h
   intro ε e
-  cases x with
+  cases x using OnePoint.rec with
   | infty =>
     obtain ⟨P,b,t⟩ := nonconstantApprox (w := id) (f := kernel p) k continuousOn_id
       (exercise_9_2_1_c a fun _ j => nearSelf (p209_l23.mp j)) e
@@ -157,7 +163,7 @@ theorem lemma_9_2_2 (k : IsCompact K) (hp : p ∉ K) {x : RiemannSphere}
     have u : Tendsto (fun z => z-q) (𝓝[≠] q) (𝓝[≠] 0) :=
       tendsto_nhdsWithin_iff.mpr ⟨by simpa using
         (tendsto_id.mono_left (nhdsWithin_le_nhds : 𝓝[≠] q ≤ 𝓝 q)).sub_const q,
-        self_mem_nhdsWithin.mono fun _ n => sub_ne_zero.mpr n⟩
+        (eventually_mem_set.mpr self_mem_nhdsWithin).mono fun _ n => sub_ne_zero.mpr n⟩
     refine ⟨fun z => P.eval (kernel q z),⟨(p211_l49 q).mpr ⟨P,rfl⟩,?_,?_⟩,t⟩
     · filter_upwards [self_mem_nhdsWithin] with z hz
       exact (P.differentiable _).comp z
@@ -193,15 +199,14 @@ theorem p209_l21 (o : IsOpen U) (s : sphere (0:ℂ) 1 ⊆ U) (d : Differentiable
   apply theorem_9_2_3 o k s d
   · simp [insert_subset_iff,finiteOutside]
   intro x hx
-  cases x with
+  cases x using OnePoint.rec with
   | infty => exact ⟨∞,by simp,mem_connectedComponentIn hx⟩
   | coe p =>
     have h := finiteOutside.mp hx
     rw [mem_sphere_zero_iff_norm] at h
     rcases lt_or_gt_of_ne h with h|h
     · refine ⟨finPt 0,by simp,?_⟩
-      apply (isPreconnected_ball.image finPt OnePoint.continuous_coe.continuousOn)
-        .subset_connectedComponentIn (mem_image_of_mem _ (mem_ball_zero_iff.mpr h))
+      apply (isPreconnected_ball.image finPt OnePoint.continuous_coe.continuousOn).subset_connectedComponentIn (mem_image_of_mem _ (mem_ball_zero_iff.mpr h))
         _ (mem_image_of_mem _ (mem_ball_self one_pos))
       rintro _ ⟨z,hz,rfl⟩
       exact finiteOutside.mpr fun j => (mem_ball_zero_iff.mp hz).ne (mem_sphere_zero_iff_norm.mp j)

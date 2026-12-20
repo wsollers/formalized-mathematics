@@ -34,7 +34,7 @@ theorem exercise_9_2_7_a_corrected (u : PlaneDomain U) (l : localExterior U)
     have w : R p ∈ connectedComponentIn Uᶜ p \ closure U := pickMem (m p hp)
     refine ⟨w.2,?_⟩
     change pick (connectedComponentIn Uᶜ (R p) \ closure U) = _
-    rw [← connectedComponentIn_eq w.1]; rfl
+    rw [← connectedComponentIn_eq w.1]
   have sub : U ⊆ (closure S)ᶜ := fun z hz h => by
     obtain ⟨w,i,j⟩ := mem_closure_iff_nhds.mp h _ (u.1.mem_nhds hz)
     exact (a j).1 (subset_closure i)
@@ -48,7 +48,7 @@ theorem exercise_9_2_7_a_corrected (u : PlaneDomain U) (l : localExterior U)
     intro b
     obtain ⟨w,⟨i,j⟩,t⟩ := mem_closure_iff_nhds.mp b _
       ((isOpen_ball.sdiff isClosed_singleton).mem_nhds
-        (show z ∈ ball z r \ {R x} from ⟨mem_ball_self h,fun e => v.2 (e ▸ hz)⟩))
+        (show z ∈ ball z r \ {R x} from ⟨mem_ball_self h,fun e => v.2 (show R x ∈ closure U by rw [← (show z = R x from e)]; exact hz)⟩))
     have e := c.subset_connectedComponentIn hx
       (show ball z r \ closure U ⊆ Uᶜ from fun _ j p => j.2 (subset_closure p))
       (show w ∈ ball z r \ closure U from ⟨i,(a t).1⟩)
@@ -57,13 +57,12 @@ theorem exercise_9_2_7_a_corrected (u : PlaneDomain U) (l : localExterior U)
     calc w = R w := (a t).2.symm
          _ = R x := by unfold R; rw [connectedComponentIn_eq e]
   intro x hx
-  cases x with
+  cases x using OnePoint.rec with
   | infty => exact ⟨∞,infinityOutside,mem_connectedComponentIn hx⟩
   | coe z =>
     have n := finiteOutside.mp hx
     refine ⟨finPt (R z),finiteOutside.mpr (fun t => t (subset_closure (mem_image_of_mem _ n))),?_⟩
-    apply (isPreconnected_connectedComponentIn.image finPt OnePoint.continuous_coe.continuousOn)
-      .subset_connectedComponentIn (mem_image_of_mem _ (mem_connectedComponentIn n)) _
+    apply (isPreconnected_connectedComponentIn.image finPt OnePoint.continuous_coe.continuousOn).subset_connectedComponentIn (mem_image_of_mem _ (mem_connectedComponentIn n)) _
         (mem_image_of_mem _ (pickMem (m z n)).1)
     rintro _ ⟨w,hw,rfl⟩; exact finiteOutside.mpr (connectedComponentIn_subset _ _ hw)
 abbrev EnlargementWithExteriorRepresentatives := @exercise_9_2_7_a_corrected
@@ -71,7 +70,7 @@ abbrev EnlargementWithExteriorRepresentatives := @exercise_9_2_7_a_corrected
 lemma punctureClosure (o : IsOpen U) (p : ℂ) : closure (U \ {p}) = closure U := by
   apply Subset.antisymm (closure_mono sdiff_subset)
   apply closure_minimal _ isClosed_closure
-  exact fun z hz => o.inter_closure ⟨hz,by rw [closure_compl_singleton]; trivial⟩
+  exact fun z hz => o.inter_closure (t := ({p} : Set ℂ)ᶜ) ⟨hz,by rw [closure_compl_singleton]; trivial⟩
 
 lemma punctureDomain (u : PlaneDomain U) (hp : p ∈ U) : PlaneDomain (U \ {p}) := by
   obtain ⟨r,h,s⟩ := Metric.isOpen_iff.mp u.1 p hp
@@ -108,7 +107,7 @@ lemma holeObstruction (o : IsOpen U) (hp : p ∈ U) :
   rw [punctureClosure o] at m
   obtain ⟨r,h,s⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (o.mem_nhds hp)
   have u : sphere p r ⊆ U \ {p} := fun z hz => ⟨s (sphere_subset_closedBall hz),
-    fun e => by simpa [mem_sphere,show z = p from e,h.ne'] using hz⟩
+    fun e => by simpa [mem_sphere,show z = p from e,h.ne] using hz⟩
   obtain ⟨n,b⟩ := (Metric.tendstoUniformlyOn_iff.mp (t _ u (isCompact_sphere ..))
     (1/2/r) (by positivity)).exists
   let g := fun z => (z-p)*F n z-1
@@ -123,10 +122,10 @@ lemma holeObstruction (o : IsOpen U) (hp : p ∈ U) :
     have j := b z hz
     rw [dist_comm,dist_eq_norm] at j
     rw [show g z = (F n z-kernel p z)*(z-p) by
-      unfold g kernel; field_simp [norm_pos_iff.mp (e.symm ▸ h : 0 < ‖z-p‖)]; ring,
+      unfold g kernel; field_simp [norm_pos_iff.mp (e.symm ▸ h : 0 < ‖z-p‖)],
       norm_mul,e]
     exact ((lt_div_iff₀ h).mp j).le
-  have y := Complex.norm_le_of_forall_mem_frontier_norm_le Bornology.isBounded_ball i l
+  have y := Complex.norm_le_of_forall_mem_frontier_norm_le Metric.isBounded_ball i l
     (subset_closure (mem_ball_self h))
   norm_num [g] at y
 
@@ -155,13 +154,13 @@ theorem exercise_9_2_7_a_counterexample : localExterior upperHole ∧
   · have o : IsOpen {z : ℂ | 0 < z.im} := isOpen_lt continuous_const continuous_im
     rw [upperHole,punctureClosure o]
     have e : closure {z : ℂ | 0 < z.im} = {z | 0 ≤ z.im} := by
-      refine Subset.antisymm (closure_minimal (fun _ h => le_of_lt h)
+      refine Subset.antisymm (closure_minimal (fun z h => (show 0 < z.im from h).le)
         (isClosed_le continuous_const continuous_im)) ?_
       intro z hz
       apply Metric.mem_closure_iff.mpr
       intro ε h
       refine ⟨z+(ε/2:ℝ)*I,by simp; linarith [show 0 ≤ z.im from hz],?_⟩
-      simpa [dist_eq_norm,norm_mul,abs_of_pos (half_pos h)] using half_lt_self h
+      simpa [dist_eq_norm,norm_mul,abs_of_pos h] using half_lt_self h
     rw [e]
     let r := dist (-I) p + 1
     have j : ball p r \ {z : ℂ | 0 ≤ z.im} = ball p r ∩ {z | z.im < 0} := by
@@ -182,12 +181,18 @@ lemma wingsDomain : PlaneDomain wings := by
     intro z hz w hw s t hs ht e
     simp only [mem_setOf_eq,real_smul,add_re,mul_re,ofReal_re,ofReal_im,zero_mul,
       sub_zero,add_im,mul_im,add_zero,abs_lt] at *
-    constructor <;> nlinarith
+    rcases hs.eq_or_lt with i|i
+    · subst s; simp_all
+    constructor <;> nlinarith [mul_lt_mul_of_pos_left hz.1 i, mul_lt_mul_of_pos_left hz.2 i,
+      mul_le_mul_of_nonneg_left hw.1.le ht, mul_le_mul_of_nonneg_left hw.2.le ht]
   have b : Convex ℝ {z : ℂ | |z.re| < -z.im} := by
     intro z hz w hw s t hs ht e
     simp only [mem_setOf_eq,real_smul,add_re,mul_re,ofReal_re,ofReal_im,zero_mul,
       sub_zero,add_im,mul_im,add_zero,abs_lt] at *
-    constructor <;> nlinarith
+    rcases hs.eq_or_lt with i|i
+    · subst s; simp_all
+    constructor <;> nlinarith [mul_lt_mul_of_pos_left hz.1 i, mul_lt_mul_of_pos_left hz.2 i,
+      mul_le_mul_of_nonneg_left hw.1.le ht, mul_le_mul_of_nonneg_left hw.2.le ht]
   exact ⟨(isClosed_closedBall.isOpen_compl.union (isOpen_lt continuous_re.abs continuous_im)).union
     (isOpen_lt continuous_re.abs continuous_im.neg),⟨3,by norm_num [wings,mem_closedBall]⟩,
     ((outerConnected 0 zero_le_one).union (2*I) (by norm_num [mem_closedBall,norm_mul])
@@ -206,12 +211,12 @@ theorem exercise_9_2_7_c :
     rw [show V = _ from rfl,punctureClosure wingsDomain.1]
     rcases lt_trichotomy z.im 0 with j|j|j
     · exact subset_closure (.inr (by simp [h,j]))
-    · have e : z = 0 := by ext <;> simp [h,j]
+    · have e : z = 0 := by apply Complex.ext <;> simp [h,j]
       subst z
       apply Metric.mem_closure_iff.mpr
       intro ε v
       exact ⟨(ε/2:ℝ)*I,.inl (.inr (by simp [half_pos v])),
-        by simpa [norm_mul,abs_of_pos (half_pos v)] using half_lt_self v⟩
+        by simpa [norm_mul,abs_of_pos v] using half_lt_self v⟩
     exact subset_closure (.inl (.inr (by simp [h,j])))
   refine ⟨punctureDomain wingsDomain x,⟨axis 0 rfl,fun j => by
     have h := (interior_subset j).1; norm_num [wings,mem_closedBall] at h⟩,
@@ -222,8 +227,8 @@ theorem exercise_9_2_7_c :
     have e : V ⊆ {z : ℂ | 1 ≤ ‖z‖} ∪ {z | |z.re| ≤ |z.im|} := by
       rintro z ⟨(a|a)|a,_⟩
       · exact .inl (le_of_lt (by simpa [mem_closedBall] using a))
-      · exact .inr (a.le.trans (le_abs_self _))
-      exact .inr (a.le.trans (neg_le_abs _))
+      · exact .inr ((show |z.re| < z.im from a).le.trans (le_abs_self _))
+      exact .inr ((show |z.re| < -z.im from a).le.trans (neg_le_abs _))
     intro j
     have d := closure_minimal e ((isClosed_le continuous_const continuous_norm).union
       (isClosed_le continuous_re.abs continuous_im.abs)) j

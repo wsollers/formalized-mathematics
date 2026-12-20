@@ -18,11 +18,11 @@ theorem p041_l37 (hu : Chapter00.p006_l08 U) (hg : definition_1_1_2 U g)
     (hne : ¬ EqOn g 0 U) : IsOpen (regularSet U g) ∧ U ⊆ closure (regularSet U g) := by
   refine ⟨(p015_l90 hu.1 hg).isOpen_inter_preimage hu.1 isClosed_singleton.isOpen_compl, ?_⟩
   intro x hx
-  apply mem_closure_iff.mpr
+  apply _root_.mem_closure_iff.mpr
   intro W hW hw
   by_contra h
   apply hne
-  apply p025_l23 hu hg (of_joint hu.1 differentiableOn_const) hx
+  apply p025_l23 hu hg (of_joint hu.1 (differentiableOn_const _)) hx
   filter_upwards [hu.1.mem_nhds hx, hW.mem_nhds hw] with z hz hw'
   by_contra hz'
   exact h ⟨z, hw', hz, hz'⟩
@@ -57,7 +57,9 @@ theorem p040_l37 (hu : Chapter00.p006_l08 U) (hg : definition_1_1_2 U g)
     ((eventually_mem_set.mpr self_mem_nhdsWithin).and
       ((hc.norm.tendsto.mono_left nhdsWithin_le_nhds).eventually
         (gt_mem_nhds (lt_add_one _))))).exists
-  exact hx.not_ge ((hF hx' ▸ hx'' : ‖(g x)⁻¹‖ < ‖F a‖+1).le)
+  change ‖F x‖ < ‖F a‖+1 at hx''
+  rw [hF hx'] at hx''
+  exact hx.not_ge hx''.le
 abbrev ReciprocalCannotExtend := @p040_l37
 
 def line (x v : Space n) (t : ℂ) := x + t • v
@@ -83,7 +85,7 @@ theorem p041_l03 (hu : Chapter00.p006_l08 U) (hg : definition_1_1_2 U g)
   have ht : ∀ᶠ t in 𝓝[≠] (0 : ℂ), (g ∘ line a v) t ≠ 0 := by
     by_contra h
     have e := hd.eqOn_zero_of_preconnected_of_frequently_eq_zero
-      (convex_ball _ _).isPreconnected h₀ (by simpa [Frequently] using h)
+      (convex_ball _ _).isPreconnected h₀ (fun he => h he)
       (show (1 : ℂ) ∈ ball 0 2 by norm_num [mem_ball])
     apply (show g y ≠ 0 from hy'.2)
     simpa [line, v] using e
@@ -107,7 +109,7 @@ theorem p041_l34 (hD : IsOpen D) (hf : definition_1_1_2 D f) (hr : 0 < r)
   obtain ⟨s, hs, hsub⟩ := Metric.nhds_basis_closedBall.mem_iff.mp he
   have hK := (isCompact_closedBall a s).prod (isCompact_sphere (0 : ℂ) r)
   have image : MapsTo (fun p : Space n × ℂ => line p.1 v p.2)
-      (closedBall a s ×ˢ sphere 0 r) D := fun _ hp => hsub hp.1 hp.2
+      (closedBall a s ×ˢ sphere 0 r) D := fun _ hp => hsub hp.1 _ hp.2
   have cont : Continuous (fun p : Space n × ℂ => line p.1 v p.2) := by unfold line; fun_prop
   obtain ⟨M, hM⟩ := hK.exists_bound_of_continuousOn
     ((p015_l90 hD hf).comp cont.continuousOn image)
@@ -132,7 +134,7 @@ theorem p041_l34 (hD : IsOpen D) (hf : definition_1_1_2 D f) (hr : 0 < r)
     have H (q : Space n → ℂ) (hq : definition_1_1_2 D q) (u) (hu : u ∈ W) :
         Continuous (fun θ => q (L u θ)) :=
       continuous_iff_continuousAt.mpr fun θ =>
-        ((p015_l90 hD hq).continuousAt (hD.mem_nhds (hL u hu θ))).comp _ (cl u).continuousAt
+        ((p015_l90 hD hq).continuousAt (hD.mem_nhds (hL u hu θ))).comp (x := θ) (cl u).continuousAt
     obtain ⟨B, hB⟩ := hK.exists_bound_of_continuousOn
       ((p015_l90 hD hpart).comp cont.continuousOn image)
     have hd (u) (hu : u ∈ W) (θ) :
@@ -178,7 +180,7 @@ private lemma mean_avoiding {h q : ℂ → ℂ} (hr : 0 < r)
       have he : ∀ᶠ w in 𝓝[≠] t, q w ≠ 0 := by
         by_contra hne
         exact h0 (ha.eqOn_zero_of_preconnected_of_frequently_eq_zero
-          (convex_ball _ _).isPreconnected ht'' (by simpa [Frequently] using hne) (mem_ball_self hr))
+          (convex_ball _ _).isPreconnected ht'' (fun he => hne he) (mem_ball_self hr))
       obtain ⟨M, hM⟩ := hb t ht''
       obtain ⟨W, hw, he'⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.mp
         (he.and (mem_nhdsWithin_of_mem_nhds (inter_mem hM (isOpen_ball.mem_nhds ht''))))
@@ -212,7 +214,9 @@ theorem theorem_1_6_1 (hu : Chapter00.p006_l08 U) (hg : definition_1_1_2 U g)
   let D := regularSet U g
   obtain ⟨hD, dense⟩ := p041_l37 hu hg hne
   let F (x) := limUnder (𝓝[D] x) f
-  have hF : EqOn F f D := fun x hx => ((p015_l90 hD hf) x hx).tendsto.limUnder_eq
+  have hF : EqOn F f D := fun x hx => by
+    haveI : NeBot (𝓝[D] x) := nhdsWithin_neBot_of_mem hx
+    exact ((p015_l90 hD hf) x hx).tendsto.limUnder_eq
   suffices hd : DifferentiableOn ℂ F U from ⟨F, of_joint hu.1 hd, hF, fun G hc he =>
     p041_l35 hu hg hne hc hd.continuousOn (he.trans hF.symm)⟩
   intro a ha
@@ -226,7 +230,7 @@ theorem theorem_1_6_1 (hu : Chapter00.p006_l08 U) (hg : definition_1_1_2 U g)
   have hm : MapsTo (line a v) (sphere 0 r) D := by
     intro t ht
     exact he ⟨(hs (sphere_subset_closedBall ht)).1, fun e => by
-      change t = 0 at e; subst t; simp [mem_sphere, hr.ne'] at ht⟩
+      change t = 0 at e; subst t; simp [mem_sphere, hr.ne] at ht⟩
   have tube {K : Set ℂ} {V : Set (Space n)} (hk : IsCompact K) (ho : IsOpen V)
       (h : MapsTo (line a v) K V) : ∀ᶠ y in 𝓝 a, ∀ t ∈ K, line y v t ∈ V :=
     hk.eventually_forall_of_forall_eventually fun t ht =>

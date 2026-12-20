@@ -1,6 +1,16 @@
 # Guide to Cultivating Complex Analysis: coverage
 
-**Lean was not run. All drafts remain unverified.** `implemented` counts
+**Build status**
+
+Lake includes this book in the [default build](../../BUILD.md).
+The pinned toolchain compiled all 231 modules and the book aggregate
+with `lake build Lebl.GuideToCultivatingComplexAnalysis`. The [issue register](coverage/issues.json)
+tracks statements that remain unresolved as printed. The notes below
+describe the original source inventory.
+
+## Source inventory
+
+`implemented` counts
 authored definitions and proof scripts, `referenced` counts direct reuse
 and `open` counts unresolved source items. These are source records, not
 results of proof checking.
@@ -48,8 +58,7 @@ integrals, and Schwarz's lemma and automorphisms. The sections have
 direct references. The two open records concern regularizing a holomorphic
 image at critical points (page 57) and interpreting a derivative bound
 using only the domain (page 72). The latter has a counterexample for a
-fixed order and a corrected asymptotic estimate for large orders. Lean
-was not run; these drafts remain unverified.
+fixed order and a corrected asymptotic estimate for large orders.
 
 Chapter 4 covers §§4.1–4.7, including homotopy, Green's theorem and
 piecewise regular boundaries. The sections have 9, 6, 10, 9, 6, 5 and 7
@@ -63,8 +72,7 @@ converses about simple connectivity, the twice-punctured-plane
 commutator, Green's formula for general unit-index cycles and its
 consequences, local separation, the Jordan theorem and constructing
 the oriented boundary. Reductions from Green's formula and from local
-separation are separate from those missing proofs. Lean was not run;
-all scripts, including the regular-slice homotopy, are unverified.
+separation are separate from those missing proofs.
 
 Chapter 5 covers §§5.1–5.6: zeros, isolated singularities, residues,
 counting via contours, open mappings and holomorphic inverses. The sections
@@ -82,7 +90,6 @@ without vanishing globally (pages 136–137); the countability correction
 excludes such components. Both requested inversion examples and the
 finite support needed for contour counts have independent drafts.
 The two Picard remarks and the square-root criterion also have drafts.
-**Lean was not run; all of Chapter 5 remains unverified.**
 
 Chapter 6 covers §§6.1–6.3, including the optional topology sections.
 All 39 headings (13, 10 and 16) are accounted for in 49 exercise records
@@ -97,8 +104,7 @@ homology and homotopy, and the alternative square-grid construction.
 The surrounding-cycle lemma has its own inverted-chart proof draft.
 Corollary 6.3.5 and Theorem 6.3.8 supply drafts of the converses deferred
 at `p113_l04` and `p102_l66` respectively; the Chapter 4 inventory
-retains its original chapter-local status. **Lean was not run; Chapter 6
-and all previous drafts remain unverified.**
+retains its original chapter-local status.
 
 Chapter 7 covers §§7.1–7.4, including subharmonic functions and Radó’s
 theorem. All 65 exercise headings (13, 26, 11 and 15) are accounted for
@@ -114,7 +120,6 @@ general existence by Perron’s method. There are separate drafts of
 transport by a given boundary chart and the Perron formula when a
 solution already exists. The submean criterion has drafts for both
 the upper Darboux and extended Lebesgue conventions.
-**Lean was not run; Chapter 7 and all earlier drafts remain unverified.**
 
 Chapter 8 covers §§8.1–8.2: ordered and absolute products, compact
 convergence, differentiation, Weierstrass products for plane and open-set
@@ -128,7 +133,6 @@ the rectangle; the residue formula covers parameters strictly inside or
 outside, and the limit uses only sufficiently large rectangles. On page
 206 a denominator can vanish identically on a component even without
 common zeros; the quotient statement needs isolated denominator zeros.
-**Lean was not run; Chapter 8 and all earlier drafts remain unverified.**
 
 Chapter 9 covers §§9.1–9.4: polynomial approximation, Runge approximation
 with prescribed poles, polynomial hulls and Mittag-Leffler synthesis.
@@ -142,7 +146,6 @@ without detecting an isolated puncture. The correction asks for an
 exterior point in every plane complementary component. In 9.4.3, a
 zero principal part cannot prescribe a genuine pole; the construction
 uses a nonzero leading coefficient at the actual order.
-**Lean was not run; Chapter 9 and all earlier drafts remain unverified.**
 
 Chapter 10 covers §§10.1–10.2: Schwarz reflection, continuation of
 function elements along paths, monodromy and holomorphic covers. All
@@ -158,7 +161,6 @@ the disc case for targets omitting two values need a construction.
 Normalization given an existing cover, uniqueness, and the explicit
 examples are separate from existence. The general topological aside
 also remains open.
-**Lean was not run; Chapter 10 and all earlier drafts remain unverified.**
 
 Appendix A covers §§A.1–A.5: distances, topology, convergence,
 completeness and compactness, and continuous functions. The 79 exercise
@@ -172,13 +174,12 @@ Proposition A.4.9 need a nonempty ambient space for a center bound.
 A.5.6 needs two nonempty factors to obtain a minimizing pair. The
 claim on page 265 and A.5.22 need the cluster point in the domain
 before the function can be evaluated there.
-**Lean was not run; Appendix A and all earlier drafts remain unverified.**
 
 Appendix B covers §§B.1–B.3: convergence and interchange of limits,
 parameter integrals, and real multivariable differentiation through
 the inverse function theorem. Its 38 exercise headings (15, 10, 13)
 give 67 exercise records (18, 16, 33). All have drafts or direct
-references. The Basic Analysis scripts reused here are also unverified.
+references.
 
 Six source items remain open. The continuous-map extension on page 268
 needs a domain qualification; a metric domain works, an indiscrete one
@@ -189,7 +190,6 @@ global polynomial inverse questions (real and complex) and an unsupported
 claim of counterexamples from dimension three onward under the **constant**
 nonzero Jacobian condition. Local inverse germs and the scalar polynomial
 case are separate drafts.
-**Lean was not run; Appendix B and all earlier drafts remain unverified.**
 
 Appendix C records the scalar, set, map and limit conventions on page
 294. It distinguishes a frontier from its positive traversal, a fibre
@@ -206,4 +206,4 @@ questions described above. Corrections do not close the original items.
 
 The source pass ends here. Page 295 is further reading, pages 296–300
 the index and pages 301–304 the notation list. There is no further
-chapter or appendix. **Lean was not run; all drafts remain unverified.**
+chapter or appendix.

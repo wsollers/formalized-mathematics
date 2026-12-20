@@ -49,7 +49,7 @@ theorem p162_l28 (o : IsOpen U) (hz : z ∈ U) (hw : w ∈ U) :
   rw [p162_l09,p160_l48]
   apply setIntegral_congr_fun o.measurableSet
   intro x hx
-  rw [p162_l12 o z hx,p162_l12 o w hx,starRingEnd_self_apply,mul_comm]
+  dsimp only; erw [p162_l12 o z hx,p162_l12 o w hx,starRingEnd_self_apply,mul_comm]
 abbrev KernelComposition := @p162_l28
 
 lemma point_continuous (o : IsOpen U) : ContinuousOn (point o) U := by
@@ -60,7 +60,7 @@ lemma point_continuous (o : IsOpen U) : ContinuousOn (point o) U := by
   rw [Metric.continuousAt_iff]
   intro ε he
   have lim : Tendsto (fun y => (C+C)/r * dist y x) (𝓝 x) (𝓝 0) := by
-    simpa using (tendsto_id.dist (tendsto_const_nhds (x := x))).const_mul ((C+C)/r)
+    simpa using ((tendsto_id (x := 𝓝 x)).dist (tendsto_const_nhds (x := x))).const_mul ((C+C)/r)
   obtain ⟨δ,q,hδ⟩ := Metric.mem_nhds_iff.mp
     ((lim.eventually (gt_mem_nhds he)).and (ball_mem_nhds x p))
   refine ⟨δ,q,fun y hy => ?_⟩
@@ -84,7 +84,7 @@ lemma point_continuous (o : IsOpen U) : ContinuousOn (point o) U := by
   · rwa [zero]
   apply lt_of_le_of_lt _ (show (C+C)/r * dist y x < ε from e)
   apply le_of_mul_le_mul_right _ (lt_of_le_of_ne (norm_nonneg F) (Ne.symm zero))
-  convert a using 1 <;> ring
+  convert! a using 1 <;> ring
 
 theorem proposition_5_2_5 {ι : Type*} (o : IsOpen U) (b : HilbertBasis ι ℂ (A U))
     {K : Set (Space n × Space n)} (k : IsCompact K) (s : K ⊆ U ×ˢ U) :
@@ -121,27 +121,27 @@ theorem exercise_5_2_5 (o : IsOpen U) :
     rw [reproduces o hw,p160_l48,c w hw F]
     apply setIntegral_congr_fun o.measurableSet
     intro x hx
-    rw [← t hx,b x hx w hw]
+    dsimp only; erw [← t hx,b x hx w hw]
   have eq : G = point o w := by
     apply sub_eq_zero.mp
     apply (inner_self_eq_zero (𝕜 := ℂ)).mp
     rw [inner_sub_left,id,sub_self]
-  rw [t hz,eq]
+  have e : L z w = rep G z := t hz
+  rw [e,eq]
   exact (reproduces o hz (point o w)).symm
 abbrev BergmanCharacterization := @exercise_5_2_5
 
 theorem exercise_5_2_4_a (o : IsOpen U) (b : Bornology.IsBounded U) (hz : z ∈ U) :
     ∃ c : ℝ, 0 < c ∧ p162_l09 o z z = c := by
   haveI : IsFiniteMeasure (bulk U) :=
-    ⟨by simpa [bulk] using (measure_mono (subset_closure (s := U))).trans_lt
-      b.isCompact_closure.measure_lt_top⟩
+    ⟨by simpa [bulk] using (measure_mono (subset_closure (s := U))).trans_lt b.isCompact_closure.measure_lt_top⟩
   have h : MemLp (fun _ : Space n => (1:ℂ)) 2 (bulk U) := memLp_const 1
   have ne : point o z ≠ 0 := by
     intro e
     have a := (reproduces o hz (embed (differentiableOn_const 1) h)).trans
       (rep_embed o (differentiableOn_const 1) h hz)
     simp [e] at a
-  exact ⟨‖point o z‖^2,by positivity,by rw [p162_l09,inner_self_eq_norm_sq_to_K,ofReal_pow]⟩
+  exact ⟨‖point o z‖^2,by positivity,by rw [p162_l09,inner_self_eq_norm_sq_to_K,ofReal_pow]; rfl⟩
 abbrev StrictDiagonal := @exercise_5_2_4_a
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter05

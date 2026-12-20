@@ -56,10 +56,10 @@ def omittedEquiv (n : ℕ) : Fin (n+1) ≃ Index (n+1) n := by
   · rw [← Nat.card_eq_fintype_card,← Nat.card_eq_fintype_card,powersetCard.card]
     simp [Nat.choose_symm (show n ≤ n+1 by omega)]
 
-theorem p224_l57 {U : Set (R (n+1))} {ω : R (n+1) → A (n+1)} (h : Smooth U n ω) :
+theorem p224_l57 {U : Set (R (n+1))} {form : R (n+1) → A (n+1)} (h : Smooth U n form) :
     ∃ f : Fin (n+1) → R (n+1) → ℂ, (∀ i, ContDiffOn ℝ ∞ (f i) U) ∧
-      ω = ∑ i, fun x => f i x • Omitted i := by
-  refine ⟨fun i => coeff ω (omittedEquiv n i),fun _ => (p220_l37 h).1 _,?_⟩
+      form = ∑ i, fun x => f i x • Omitted i := by
+  refine ⟨fun i => coeff form (omittedEquiv n i),fun _ => (p220_l37 h).1 _,?_⟩
   funext x
   rw [(p220_l37 h).2 x,← (omittedEquiv n).sum_comp,Finset.sum_apply]
   apply Finset.sum_congr rfl
@@ -116,7 +116,7 @@ theorem p224_l38 (b : Band K j) (mk : MeasurableSet K)
   have hgi := he.integrable_comp_of_integrable gi
   rw [Measure.volume_eq_prod] at hgi
   rw [← integral_indicator mk,← he.integral_comp',Measure.volume_eq_prod,
-    integral_prod_symm _ hgi,← integral_indicator mp]
+    integral_prod_symm (fun z => K.indicator g (e z)) hgi,← integral_indicator mp]
   apply integral_congr_ae
   filter_upwards with y
   change (∫ t : ℝ, K.indicator g (fiber j y t)) = _
@@ -171,15 +171,17 @@ theorem p224_l30 (b : Band K j) (c : IsCompact K) (f : R (n+1) → ℂ)
 abbrev StokesOmittedTerm := @p224_l30
 
 theorem p224_l58 (B : ∀ i, Band K i) (c : IsCompact K) (o : IsOpen V) (s : K ⊆ V)
-    {ω : R (n+1) → A (n+1)} (h : Smooth V n ω) :
+    {form : R (n+1) → A (n+1)} (h : Smooth V n form) :
     ∃ f : Fin (n+1) → R (n+1) → ℂ,
-      (∀ i, ContDiffOn ℝ ∞ (f i) V) ∧ ω = (∑ i, fun x => f i x • Omitted i) ∧
-      (∀ x ∈ K, D ω x = (∑ i, parity i * pd i (f i) x) • VolumeForm (n+1)) ∧
+      (∀ i, ContDiffOn ℝ ∞ (f i) V) ∧ form = (∑ i, fun x => f i x • Omitted i) ∧
+      (∀ x ∈ K, D form x = (∑ i, parity i * pd i (f i) x) • VolumeForm (n+1)) ∧
       (∫ x in K, ∑ i, parity i * pd i (f i) x) = ∑ i, GraphFlux (B i) (f i) := by
   obtain ⟨f,hf,e⟩ := p224_l57 h
   refine ⟨f,hf,e,?_,?_⟩
   · intro x hx
-    rw [e,d_sum o (s hx) _ _ (fun i => p220_l16.term (hf i) (blade_grade i.succAbove)),
+    rw [e]
+    unfold Omitted p224_l26
+    rw [d_sum o (s hx) _ _ (fun i => p220_l16.term (hf i) (blade_grade i.succAbove)),
       Finset.sum_smul]
     exact Finset.sum_congr rfl fun i _ => p224_l28 i (smooth_at o (hf i) (s hx))
   have hi (i : Fin (n+1)) : IntegrableOn (fun x => parity i * pd i (f i) x) K :=

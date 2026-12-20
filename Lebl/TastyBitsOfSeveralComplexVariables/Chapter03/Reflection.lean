@@ -18,7 +18,7 @@ private def flipHeight (Φ : Base n → ℂ) (x : Point n) := conj (Φ (embed n 
 private lemma flip_data (a : AnalyticAt ℂ Φ 0) :
     AnalyticAt ℝ (flipHeight Φ) 0 ∧
     ∀ v : ℂ, fderiv ℝ (flipHeight Φ) 0 (0,I*v) = -I * fderiv ℝ (flipHeight Φ) 0 (0,v) := by
-  have b : AnalyticAt ℝ Φ (embed n 0) := by rw [map_zero]; exact a.restrictScalars ℝ
+  have b : AnalyticAt ℝ Φ (embed n 0) := by rw [map_zero]; exact a.restrictScalars (𝕜 := ℝ)
   refine ⟨(conjCLE.toContinuousLinearMap.analyticAt _).comp
     (b.comp ((embed n).analyticAt 0)),fun v => ?_⟩
   have e (w : ℂ) :
@@ -57,7 +57,7 @@ theorem p113_l56 (a : AnalyticAt ℂ Φ 0) (z : Φ 0 = 0)
   have t : Tendsto G (𝓝 0) (𝓝 0) := by
     have c : ContinuousAt G 0 :=
       (continuousAt_fst.snd.prodMk continuousAt_fst.fst).prodMk a.continuousAt
-    simpa [G,z] using c.tendsto
+    simpa [G,z] using! c.tendsto
   filter_upwards [a.eventually_analyticAt,t.eventually (reflected_analytic a).eventually_analyticAt,
     eventually_eventually_nhds.mpr law] with q aq bq eq
   intro v
@@ -102,7 +102,7 @@ private lemma necessary (a : AnalyticAt ℂ Φ 0) (z : Φ 0 = 0)
     have e : flipHeight Φ ∘ γ =ᶠ[𝓝 0] Prod.snd ∘ γ :=
       l.mono fun _ ht => (mem_graph _).mp ht
     exact (b.differentiableAt.hasFDerivAt.comp_hasDerivAt_of_eq 0 dγ g.symm).unique
-      (dγ.snd.congr_of_eventuallyEq e)
+      (((ContinuousLinearMap.snd ℝ (Space n) ℂ).hasFDerivAt.comp_hasDerivAt 0 dγ).congr_of_eventuallyEq e)
   obtain ⟨u,hu⟩ : ∃ u : ℂ, L (0,u) ≠ 0 := by
     by_contra! bad
     have q := anti 1
@@ -113,7 +113,7 @@ private lemma necessary (a : AnalyticAt ℂ Φ 0) (z : Φ 0 = 0)
   have lv : L (0,v₀) = 1 := by
     rw [show ((0:Space n),v₀) = (L (0,u))⁻¹ • ((0:Space n),u) by simp [v₀],
       map_smul,smul_eq_mul,inv_mul_cancel₀ hu]
-  have nv : v₀ ≠ 0 := by intro e; simp [e] at lv
+  have nv : v₀ ≠ 0 := by intro e; rw [e,show ((0 : Space n),(0:ℂ)) = 0 from rfl,map_zero] at lv; exact zero_ne_one lv
   obtain ⟨T,t,tp,rt,_⟩ := retract_level (c.contDiffAt v).analyticAt
     ((h _ (mem_of_mem_nhds v)).2.mp m) (u := (0,v₀)) lv
   let P : Space n × ℝ →L[ℝ] Point n :=
@@ -128,13 +128,13 @@ private lemma necessary (a : AnalyticAt ℂ Φ 0) (z : Φ 0 = 0)
     have q' : Tendsto (T ∘ P) (𝓝 0) (𝓝 0) := by simpa [tp] using p.continuousAt.tendsto
     filter_upwards [q.eventually rt,q' v] with x k hx
     obtain ⟨s,e⟩ := k.2
-    have ex : (T (P x)).1 = x.1 := by simp [e,P]
+    have ex : (T (P x)).1 = x.1 := by rw [e]; simp [P]
     have mx := (h _ hx).2.mpr k.1
     change conj (w x) = Φ (p106_l42 (T (P x)).1,w x) at mx
     rw [ex] at mx
     refine ⟨mx,?_⟩
     have ew : w x = ((x.2:ℂ)*I + s) * v₀ := by
-      simp [w,e,P,Complex.real_smul]; ring
+      unfold w; rw [e]; simp [P,Complex.real_smul]; ring
     rw [ew,mul_div_cancel_right₀ _ nv]; simp
   let A : Base n × ℂ → Base n := fun x => ((x.1.1.2,x.1.1.1),x.2)
   let F : Base n × ℂ → ℂ := fun x => p113_l42 Φ (A x) - x.1.2
@@ -157,7 +157,7 @@ private lemma necessary (a : AnalyticAt ℂ Φ 0) (z : Φ 0 = 0)
     have e : conj (w x) = Φ ((x.1,bar x.1),w x) := hx.1
     rw [← e]; simp
   have near : Tendsto (fun q => (q,Φ q)) (𝓝 0) (𝓝 0) := by
-    simpa [z] using tendsto_id.prodMk_nhds a.continuousAt.tendsto
+    simpa [z] using! tendsto_id.prodMk_nhds a.continuousAt.tendsto
   filter_upwards [near.eventually van] with q hq
   exact sub_eq_zero.mp (hq rfl)
 
@@ -208,7 +208,8 @@ private lemma sufficient (a : AnalyticAt ℂ Φ 0) (z : Φ 0 = 0)
     have eq : r = (fun x : Point n => ((H x-x.2)*v⁻¹).im) := by ext; simp [r,div_eq_mul_inv]
     intro e
     rw [eq] at e
-    have bad : ((D u - u.2)*v⁻¹).im = 0 := DFunLike.congr_fun (k.fderiv.symm.trans e) u
+    have bad : ((D u - u.2)*v⁻¹).im = 0 := by
+      rw [mul_comm]; exact DFunLike.congr_fun (k.fderiv.symm.trans e) u
     rw [du,show u.2 = I*v from rfl,← sub_mul,mul_assoc,mul_inv_cancel₀ nv] at bad
     norm_num at bad
   have reg := ar.fderiv.continuousAt
@@ -219,8 +220,8 @@ private lemma sufficient (a : AnalyticAt ℂ Φ 0) (z : Φ 0 = 0)
     rw [mem_graph]
     refine ⟨fun e => by simp [r,H,e],fun e => ?_⟩
     let y := H x - x.2
-    have e' : ((y/v).re:ℂ) = y/v := by ext <;> simp [show (y/v).im = 0 from e]
-    have u : T x - x = (0,y) := by simp [T,y]
+    have e' : ((y/v).re:ℂ) = y/v := by apply Complex.ext <;> simp [show (y/v).im = 0 from e]
+    have u : T x - x = (0,y) := by apply Prod.ext <;> simp [T,y]
     have f : D (T x - x) = y := by
       have s : ((0:Space n),y) = (y/v).re • ((0:Space n),v) := by
         simp [Complex.real_smul,e',div_mul_cancel₀ _ nv]
@@ -231,7 +232,7 @@ private lemma sufficient (a : AnalyticAt ℂ Φ 0) (z : Φ 0 = 0)
       norm_neg,← two_smul ℝ,norm_smul,Prod.norm_def] at dx
     norm_num [max_eq_right (norm_nonneg y)] at dx
     exact sub_eq_zero.mp (norm_le_zero_iff.mp (by linarith))
-  obtain ⟨U,s,o,u⟩ := mem_nhds_iff.mp
+  obtain ⟨U,s,o,u⟩ := _root_.mem_nhds_iff.mp
     (inter_mem ar.eventually_analyticAt (inter_mem (reg.eventually_ne nz) eq))
   exact ⟨r,(mem_graph _).mpr h0,U,o.mem_nhds u,o,fun x hx =>
     (s hx).1.contDiffAt.contDiffWithinAt,fun x hx => (s hx).2⟩
@@ -247,7 +248,7 @@ theorem exercise_3_2_9_a_counterexample :
       (∀ q : Base n, p113_l42 Φ ((q.1.2,q.1.1),Φ q) = q.2) ∧
       conj (0:ℂ) ≠ Φ 0 := by
   exact ⟨fun q => q.2 + I,analyticAt_snd.add analyticAt_const,
-    fun q => by simp [p113_l42],by simp⟩
+    fun q => by simp [p113_l42],by simp [Ne.symm I_ne_zero]⟩
 abbrev ReflectionWithoutBasePoint := @exercise_3_2_9_a_counterexample
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter03
