@@ -207,3 +207,40 @@ Neither status indicates successful elaboration.
   `RegularTrace` requires a differentiable parametrization with continuous
   derivative. For immersions the velocity is continuous and nonvanishing,
   so its rotation number uses degree even without a second derivative.
+
+## Chapter07
+
+- `PathGroupoid X` is Mathlib's `FundamentalGroupoid X`. Arrows have
+  fixed endpoints, not just a fixed component. Composition `p ≫ q`
+  traverses `p` first. In the endomorphism group this composite is
+  `q * p`. Transport between two vertex groups uses an actual path or
+  the track of a specified homotopy. Free loops instead give conjugacy
+  classes. The cubical model collapses the boundary to a marked point;
+  in dimension zero the empty collapse adds a separate point.
+- `TwoOpen U V` requires openness of both subsets and union equal to the
+  whole space. Groupoid descent does not require connectedness. For the
+  full subgroupoids on a mark set `A`, `Hits A` is required separately
+  on `U`, `V` and `U ∩ V`, using paths inside the subset in question.
+  The based pushout fixes `x : ↥(U ∩ V)` and asks that any two points of
+  that overlap be joined there. The proof retains marks on unrelated
+  components instead of assuming all of `U` and `V` path connected.
+- `GroupPushout` is the commuting square with unique descent to groups.
+  Free products use `Monoid.Coprod` on groups. A circle wedge identifies
+  two points directly, whereas `Bridge.Link` glues a whole interval by
+  its two ends. Cell attachments use Chapter02's rim inclusion. The
+  punctured chart and a radial homotopy transport the based group
+  computation to the original attaching map, with normal closure in
+  the old vertex group. A signed degree gives modulus its absolute
+  value; modulus zero denotes the infinite cyclic case.
+- The Möbius strip is the closed unit disk bundle of the real tautological
+  line; the punctured projective plane uses the full bundle. `splitFrame`
+  chooses linear coordinates. A nonnegative final coordinate cuts out
+  the closed hemisphere in these coordinates, and radial normalization
+  does not change a projective point. The torus is `Circle × Circle`;
+  `Lattice.GL` denotes automorphisms of the rank-two integer lattice
+  with the discrete topology. The homeomorphism-space splitting is a
+  product of spaces, not an assertion about multiplication of factors.
+- A surface model, a word presentation and an identification of the
+  fundamental group of the model are distinct assertions. In particular,
+  comparisons of abstract presentations and algebraic pushouts do not
+  close the corresponding geometric records.

@@ -44,7 +44,36 @@
     {"id":"exercise_6_3_102","pdf":[124,124],"lines":[29,31],"issue":"For fixed empty domain all maps coincide even when the target is a discrete pair. The repaired criterion assumes an inhabited domain.","counterexample":"exercise_6_3_102_counterexample","correction":"exercise_6_3_102_corrected"},
     {"id":"p125_l10_knot","pdf":[125,125],"lines":[10,11],"issue":"The standard equatorial embedding does not address knotting. A specified knot and an obstruction to spherical homotopy type for its complement remain to be formalized."},
     {"id":"p125_l11_stable","pdf":[125,125],"lines":[10,11],"issue":"The stable comparison for the knot complements requires a suspension or stable homotopy model and a comparison equivalence, neither supplied by the standard-coordinate calculation."},
-    {"id":"p131_l36","pdf":[131,131],"lines":[33,36],"issue":"Testing only the singleton minus one cannot force a based lift into the chosen sheet there. The based exponential homeomorphism instead uses a continuous family of path lifts.","counterexample":"p131_l36_counterexample"}
+    {"id":"p131_l36","pdf":[131,131],"lines":[33,36],"issue":"Testing only the singleton minus one cannot force a based lift into the chosen sheet there. The based exponential homeomorphism instead uses a continuous family of path lifts.","counterexample":"p131_l36_counterexample"},
+    {"id":"p153_l29","pdf":[153,153],"lines":[29,31],"issue":"A functorial classifying-space model with the required natural isomorphism has not been supplied."},
+    {"id":"p154_l33_plane","pdf":[154,154],"lines":[32,33],"issue":"No compatible deformation of the punctured plane onto the chosen linked graph is provided."},
+    {"id":"p154_l34","pdf":[154,154],"lines":[33,35],"issue":"A spanning forest and the comparison of arbitrary graph loops with finite reduced edge words remain unconstructed."},
+    {"id":"p155_l16","pdf":[155,155],"lines":[15,17],"issue":"A homotopy inverse to collapsing the joining interval has not been supplied; the group calculation uses the open-cover alternative instead."},
+    {"id":"p155_l20_attachment","pdf":[155,155],"lines":[20,26],"issue":"The four edge formulas need a disk-to-square comparison and an identification of the chosen free generators with the two axis loops."},
+    {"id":"figure_7_13","pdf":[156,156],"lines":[9,30],"issue":"The cut-and-paste deformation and the orientation of the two based boundary walks have not been verified."},
+    {"id":"p156_l35","pdf":[156,156],"lines":[34,36],"issue":"The punctured torus needs a spine adapted to the given disk, with basepoint paths and an orientation comparison."},
+    {"id":"p156_l42","pdf":[156,156],"lines":[40,44],"issue":"The deformation to the indicated graph, and identification of all four generators, are missing."},
+    {"id":"p156_l44","pdf":[156,156],"lines":[44,46],"issue":"The disk chart must be exhibited in the surgery model before applying the punctured-disk calculation."},
+    {"id":"p156_l47","pdf":[156,156],"lines":[47,48],"issue":"The attaching circle for the four-loop spine has not been identified as a based loop in the surgery space."},
+    {"id":"p157_l04","pdf":[157,157],"lines":[4,6],"issue":"No disk-independence or extension theorem for arbitrary topological embeddings is available here."},
+    {"id":"p157_l08","pdf":[157,157],"lines":[8,9],"issue":"The general classification theorem requires a surface model with topological orientation and a reduction to normal form."},
+    {"id":"p157_l10","pdf":[157,157],"lines":[10,16],"issue":"The geometric calculation requires the punctured-surface induction and tracking the attaching word at each step."},
+    {"id":"p157_l25","pdf":[157,157],"lines":[24,26],"issue":"The group obstruction has not yet been transferred to the iterated surgery spaces."},
+    {"id":"p157_l34","pdf":[157,157],"lines":[33,39],"issue":"An induction on surgery with a based polygon boundary word is still required."},
+    {"id":"figure_7_15_space","pdf":[157,158],"lines":[39,18],"issue":"The polygon homeomorphism and its attaching path have not been constructed."},
+    {"id":"p158_l19_surfaces","pdf":[158,158],"lines":[19,21],"issue":"The algebraic obstructions await both geometric presentation theorems."},
+    {"id":"p158_l31_spaces","pdf":[158,158],"lines":[31,31],"issue":"The count is established for the abstract groups only, pending the computation for the spaces."},
+    {"id":"p158_l34","pdf":[158,158],"lines":[34,36],"issue":"A nontrivial translation moves the identity and is not a homomorphism. Its status as a homeomorphism suffices for transitivity.","counterexample":"p158_l34_counterexample","correction":"p158_l34_corrected"},
+    {"id":"p159_l11","pdf":[159,159],"lines":[11,12],"issue":"No contraction of the identity mapping class in the based homeomorphism group is available."},
+    {"id":"p159_l12","pdf":[159,159],"lines":[11,12],"issue":"The space splitting alone does not prove the based kernel is path connected or identify the group law on components."},
+    {"id":"p159_l14","pdf":[159,159],"lines":[13,14],"issue":"The oriented topological torus and comparison with the sign on its lattice have not been constructed."},
+    {"id":"exercise_7_3_123_infinite","pdf":[160,160],"lines":[25,26],"issue":"The direct-limit topology and a finite-stage argument for both loops and their homotopies are missing."},
+    {"id":"exercise_7_3_124_group","pdf":[160,160],"lines":[27,31],"issue":"A geometric comparison of the square quotient to its one-skeleton and the induced boundary loop is missing."},
+    {"id":"exercise_7_3_124_homeo","pdf":[160,160],"lines":[32,33],"issue":"An algebraic change of presentation does not give a homeomorphism. Compatible piecewise maps in both directions have not been built."},
+    {"id":"exercise_7_3_125_double","pdf":[160,160],"lines":[36,37],"issue":"The two punctured-torus boundary maps and their orientations have not been identified in the neck model."},
+    {"id":"exercise_7_3_126_group","pdf":[161,161],"lines":[4,8],"issue":"The attaching subsets are closed. Open collars retracting to the two solid tori and the common torus, with the correct based leg maps, have not been supplied."},
+    {"id":"p161_l08_lens","pdf":[161,161],"lines":[8,9],"issue":"The lens-space quotient comparison and parameter conventions are deferred to the later construction."},
+    {"id":"p161_l10","pdf":[161,161],"lines":[9,10],"issue":"The finite handlebody splitting theorem needs manifold hypotheses, notably compactness, closedness and orientability for the ordinary version. No unrestricted theorem is asserted here."}
   ],
   "exclusions": [
     {"pdf":[12,12],"lines":[3,9],"reason":"Introduction and notation; the limit criterion is inventoried with the sequence supplement."},
@@ -82,6 +111,9 @@
     {"pdf":[115,115],"lines":[21,25],"reason":"Perspective on passing from spaces to sets, without a separately specified construction."},
     {"pdf":[126,127],"lines":[23,12],"reason":"Proof strategy subsumed by the general covering homotopy theorem and prescribed-start path lifting items."},
     {"pdf":[129,129],"lines":[27,29],"reason":"Question and bibliographic pointer on continuous choices of fixed points, with no proposed result or exercise."},
-    {"pdf":[132,132],"lines":[4,13],"reason":"The drawing interiors are not reproduced or treated as parametrizations; the three numerical possibilities are represented by explicit loop witnesses in figure_6_8."}
+    {"pdf":[132,132],"lines":[4,13],"reason":"The drawing interiors are not reproduced or treated as parametrizations; the three numerical possibilities are represented by explicit loop witnesses in figure_6_8."},
+    {"pdf":[134,134],"lines":[3,15],"reason":"Motivation and chapter roadmap; the actual comparison of loop classes with degree is covered in the circle exercises."},
+    {"pdf":[145,145],"lines":[13,17],"reason":"Construction rationale only; the algebraic construction and universal property have their own records."},
+    {"pdf":[154,154],"lines":[16,17],"reason":"Section aims, with each subsequent geometric computation inventoried separately."}
   ]
 }

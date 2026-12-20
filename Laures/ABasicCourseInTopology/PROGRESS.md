@@ -35,7 +35,11 @@ close a false original statement.
 | 6.3 | 50 | 8 | 4 | 62 |
 | 6.4 | 58 | 1 | 1 | 60 |
 | Chapter06, PDF 109–133, printed 101–125 | 182 | 18 | 6 | 206 |
-| Book to date | 945 | 73 | 45 | 1063 |
+| 7.1 | 63 | 13 | 0 | 76 |
+| 7.2 | 60 | 6 | 1 | 67 |
+| 7.3 | 63 | 2 | 28 | 93 |
+| Chapter07, PDF 134–161, printed 127–154 | 186 | 21 | 29 | 236 |
+| Book to date | 1131 | 94 | 74 | 1299 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -117,7 +121,27 @@ pullbacks, sums and pushouts treated separately. Six source items remain open:
   singleton test. The draft supplies a counterexample and proves the
   homeomorphism by continuous path lifting instead.
 
+Chapter07 covers path groupoids, basepoint transport, higher loops, the
+three van Kampen statements, free products, cell attachments, and selected
+space and presentation computations. Exercises 111–126 have 26 unverified
+drafts in 31 exercise records. All five open exercise records occur in 7.3:
+
+- 123: passing from the finite projective inclusions to the infinite stage.
+- 124: the group of the actual Klein square and the two-crosscap
+  homeomorphism. The change of generators alone gives neither.
+- 125: applying annular gluing to the connected sum of tori.
+- 126: identifying the open collars and the induced maps for the two solid
+  tori. The group pushout calculation is separate from its geometric input.
+
+The other 24 open items include functorial realization of arbitrary groups,
+graph and punctured-plane comparisons, geometric surface presentations
+and classification, the based torus kernel and mapping classes, orientation,
+and lens spaces and general three-manifold splittings. The translation
+homomorphism claim retains its original open record, with a counterexample
+and a separate homeomorphism statement. No Lean elaboration or compilation
+was run; implemented records denote drafts only.
+
 The detailed inventory and exclusions are in `coverage/manifest.json` and
-`coverage/issues.json`. Across six chapters 187 of 196 exercise records
-have unverified drafts. Next: Chapter07, PDF 134–161. Chapters 07–11,
+`coverage/issues.json`. Across seven chapters 213 of 227 exercise records
+have unverified drafts. Next: Chapter08, PDF 162–189. Chapters 08–11,
 including the outlook, are not yet included in the totals.

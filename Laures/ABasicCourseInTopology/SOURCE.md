@@ -14,7 +14,7 @@ The PDF, rendered pages and text cache stay outside the repository.
 | Chapter04 | 63–92 | 55–84 |
 | Chapter05 | 93–108 | 85–100 |
 | Chapter06 | 109–133 | 101–125 |
-| Chapter07 | 134–161 | — |
+| Chapter07 | 134–161 | 127–154 |
 | Chapter08 | 162–189 | — |
 | Chapter09 | 190–212 | — |
 | Chapter10 | 213–223 | — |
