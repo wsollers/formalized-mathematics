@@ -217,7 +217,49 @@ theorem p267_l07 (f : ℝ → ℝ) (c : ℝ) :
 theorem example_5_4_15 (k : ℤ) : deriv (deriv sin) (k*π) = 0 := by
   rw [example_5_4_12]; simp
 
--- 267:16-21 open claim p267_l18 | Certify the two strict convexity intervals on either side of each multiple of π and conclude Definition 3.
+-- 267:16-21 claim SineInflections | The two adjacent half-periods have opposite strict curvatures.
+theorem p267_l18 (k : ℤ) :
+    let c := (k : ℝ) * π
+    definition_5_4_3 sin c ∧
+      ((StrictConvexOn ℝ (Ioo (c-π) c) sin ∧ StrictConcaveOn ℝ (Ioo c (c+π)) sin) ∨
+       (StrictConcaveOn ℝ (Ioo (c-π) c) sin ∧ StrictConvexOn ℝ (Ioo c (c+π)) sin)) := by
+  intro c
+  have curvature (x : ℝ) : deriv (deriv sin) x = -((-1 : ℝ)^k * sin (x-c)) := by
+    have shifted : sin (x-c+c) = (-1 : ℝ)^k * sin (x-c) := sin_add_int_mul_pi (x-c) k
+    rw [sub_add_cancel] at shifted
+    rw [example_5_4_12]
+    exact congrArg Neg.neg shifted
+  have leftSign (x : ℝ) (inside : x ∈ Ioo (c-π) c) : sin (x-c) < 0 :=
+    sin_neg_of_neg_of_neg_pi_lt (sub_neg.mpr inside.2) (by linarith only [inside.1])
+  have rightSign (x : ℝ) (inside : x ∈ Ioo c (c+π)) : 0 < sin (x-c) :=
+    sin_pos_of_pos_of_lt_pi (sub_pos.mpr inside.1) (by linarith only [inside.2])
+  have center : c ∈ Ioo (c-π) (c+π) := ⟨sub_lt_self _ pi_pos, lt_add_of_pos_right _ pi_pos⟩
+  have firstDiff : DifferentiableOn ℝ sin (Ioo (c-π) (c+π)) := by fun_prop
+  have secondDiff : DifferentiableOn ℝ (deriv sin) (Ioo (c-π) (c+π)) := by
+    rw [Real.deriv_sin]
+    fun_prop
+  have test := (p267_l07 sin c).2 (c-π) (c+π) center firstDiff secondDiff
+  rcases lt_or_gt_of_ne (show (-1 : ℝ)^k ≠ 0 from zpow_ne_zero _ (by norm_num)) with
+    negative | positive
+  · have left (x) (inside : x ∈ Ioo (c-π) c) : deriv (deriv sin) x < 0 := by
+      rw [curvature]
+      exact neg_lt_zero.mpr (mul_pos_of_neg_of_neg negative (leftSign x inside))
+    have right (x) (inside : x ∈ Ioo c (c+π)) : 0 < deriv (deriv sin) x := by
+      rw [curvature]
+      exact neg_pos.mpr (mul_neg_of_neg_of_pos negative (rightSign x inside))
+    exact ⟨test (.inr ⟨fun x hx => (left x hx).le, fun x hx => (right x hx).le⟩),
+      .inr ⟨strictConcaveOn_of_deriv2_neg' (convex_Ioo _ _) continuous_sin.continuousOn left,
+        strictConvexOn_of_deriv2_pos' (convex_Ioo _ _) continuous_sin.continuousOn right⟩⟩
+  · have left (x) (inside : x ∈ Ioo (c-π) c) : 0 < deriv (deriv sin) x := by
+      rw [curvature]
+      exact neg_pos.mpr (mul_neg_of_pos_of_neg positive (leftSign x inside))
+    have right (x) (inside : x ∈ Ioo c (c+π)) : deriv (deriv sin) x < 0 := by
+      rw [curvature]
+      exact neg_lt_zero.mpr (mul_pos positive (rightSign x inside))
+    exact ⟨test (.inl ⟨fun x hx => (left x hx).le, fun x hx => (right x hx).le⟩),
+      .inl ⟨strictConvexOn_of_deriv2_pos' (convex_Ioo _ _) continuous_sin.continuousOn left,
+        strictConcaveOn_of_deriv2_neg' (convex_Ioo _ _) continuous_sin.continuousOn right⟩⟩
+
 -- 267:22-46 example CrossingEnvelope | A cubic ripple crosses zero and has the stated two-sided cubic bound.
 theorem example_5_4_16 (x : ℝ) :
     |(2*x^3+x^3*sin (1/x^2))-2*x^3| ≤ |x^3| := by
@@ -317,6 +359,7 @@ abbrev InflectionAt := @definition_5_4_3
 abbrev LinearInflection := @p267_l04_obstruction
 abbrev InflectionDerivativeTests := @p267_l07
 abbrev SineInflectionJets := @example_5_4_15
+abbrev SineInflections := @p267_l18
 abbrev CrossingEnvelope := @example_5_4_16
 abbrev FiniteJensen := @proposition_5_4_7
 abbrev JensenEquality := @p268_l60
