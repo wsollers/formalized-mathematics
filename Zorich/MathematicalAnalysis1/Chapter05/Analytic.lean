@@ -131,7 +131,56 @@ theorem corollary_5_5_1_a (h : AnalyticAt ℂ f z) :
   exact ⟨h.contDiffAt, (show ∀ᶠ w in 𝓝 z, w ∈ Metric.ball z r from Metric.ball_mem_nhds z hr).mono fun w hw =>
     Complex.hasSum_taylorSeries_on_ball (fun x hx => (k hx).differentiableWithinAt) hw⟩
 
--- 300:46-48 open corollary corollary_5_5_1_b | Convert local ordered convergence of the Taylor series into a HasFPowerSeriesOnBall witness on a smaller disk for the reverse implication.
+open scoped NNReal in
+private theorem analyticOfOrderedExpansion (coeff : ℕ → ℂ)
+    (ordered : ∀ᶠ w in 𝓝 z, Tendsto
+      (fun N => ∑ n ∈ Finset.range N, p289_l47 coeff z w n) atTop (𝓝 (f w))) :
+    AnalyticAt ℂ f z := by
+  obtain ⟨radius, radiusPositive, converges⟩ := Metric.mem_nhds_iff.mp ordered
+  -- One point halfway to the boundary suffices for Abel's comparison on the smaller disk.
+  let sample := z + (↑(radius/2) : ℂ)
+  have distance : ‖sample-z‖ = radius/2 := by
+    rw [show sample-z = (↑(radius/2) : ℂ) by unfold sample; ring, Complex.norm_real,
+      Real.norm_eq_abs, abs_of_pos (half_pos radiusPositive)]
+  have inside : sample ∈ Metric.ball z radius := by
+    rw [Metric.mem_ball, dist_eq_norm, distance]
+    exact half_lt_self radiusPositive
+  have sampleSum : p288_l39 (p289_l47 coeff z sample) := ⟨f sample, converges inside⟩
+  refine ⟨ofScalars ℂ coeff, (‖sample-z‖₊ : ℝ≥0∞), p290_l24 sampleSum, ?_, ?_⟩
+  · apply ENNReal.coe_pos.mpr
+    change 0 < ‖sample-z‖
+    rw [distance]
+    exact half_pos radiusPositive
+  intro offset inDisk
+  have closer : ‖z+offset-z‖ < ‖sample-z‖ := by
+    rw [add_sub_cancel_left]
+    have smaller : (‖offset‖₊ : ℝ≥0∞) < ‖sample-z‖₊ := mem_eball_zero_iff.mp inDisk
+    exact ENNReal.coe_lt_coe.mp smaller
+  have inOriginal : z+offset ∈ Metric.ball z radius := by
+    rw [Metric.mem_ball, dist_eq_norm]
+    exact closer.trans (by rw [distance]; exact half_lt_self radiusPositive)
+  have absolute := corollary_5_5_1 sampleSum closer
+  have series := (Summable.of_norm absolute).hasSum
+  have orderedLimit : Tendsto (fun N => ∑ n ∈ Finset.range N, p289_l47 coeff z (z+offset) n)
+      atTop (𝓝 (f (z+offset))) := converges inOriginal
+  have value := tendsto_nhds_unique series.tendsto_sum_nat orderedLimit
+  rw [value] at series
+  change HasSum (fun n => coeff n * (z+offset-z)^n) (f (z+offset)) at series
+  simpa only [add_sub_cancel_left, ofScalars_apply_eq, smul_eq_mul] using series
+
+-- 300:46-48 corollary TaylorAnalyticCriterion | Ordered Taylor sums recover the function locally exactly at analytic points.
+theorem corollary_5_5_1_b (_smooth : ContDiffAt ℂ ⊤ f z) :
+    (∀ᶠ w in 𝓝 z, Tendsto (fun N => ∑ n ∈ Finset.range N,
+      (n.factorial : ℂ)⁻¹ • (w-z)^n • iteratedDeriv n f z) atTop (𝓝 (f w))) ↔
+    AnalyticAt ℂ f z := by
+  constructor
+  · intro ordered
+    apply analyticOfOrderedExpansion (fun n => (n.factorial : ℂ)⁻¹ * iteratedDeriv n f z)
+    filter_upwards [ordered] with w limit
+    simpa only [p289_l47, smul_eq_mul, mul_assoc, mul_comm, mul_left_comm] using limit
+  · intro analytic
+    exact (corollary_5_5_1_a analytic).2.mono fun _ series => series.tendsto_sum_nat
+
 -- 300:49-55 claim HolomorphicAnalytic | Differentiability on a complex neighborhood is equivalent to analyticity.
 abbrev p300_l49 := @Complex.analyticAt_iff_eventually_differentiableAt
 
@@ -247,6 +296,7 @@ abbrev PowerSeriesSmooth := @theorem_5_5_1
 abbrev LocalComplexSeries := @p300_l31
 abbrev PowerSeriesInterior := @p300_l40
 abbrev ComplexTaylorNeighborhood := @corollary_5_5_1_a
+abbrev TaylorAnalyticCriterion := @corollary_5_5_1_b
 abbrev HolomorphicAnalytic := @p300_l49
 abbrev ComplexRoot := @theorem_5_5_2
 abbrev ConstantPolynomial := @p300_l56_obstruction
