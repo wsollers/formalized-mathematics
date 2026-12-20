@@ -23,7 +23,6 @@
     {"id":"p075_l25","pdf":[75,75],"lines":[25,30],"issue":"The last equality drops the absolute value on the scalar. Scaling the constant one by −1 disproves it.","counterexample":"p075_l25_counterexample","correction":"p075_l25_corrected"},
     {"id":"p081_l50","pdf":[81,81],"lines":[50,52],"issue":"The expansion in 6.8 drops the square from the quadratic term. At x = 2 the term is 2, not 1.","counterexample":"p081_l50_counterexample","correction":"p081_l50_corrected"},
     {"id":"p081_l89","pdf":[81,81],"lines":[85,89],"issue":"The expansion in 6.11 also drops a square. At x = 2 the quadratic term is 8, not 4.","counterexample":"p081_l89_counterexample","correction":"p081_l89_corrected"},
-    {"id":"p082_l41","pdf":[82,82],"lines":[41,61],"issue":"The intermediate fraction in 6.12 is inverted: the coefficient quotient in magnitude is (n+1)/n for positive n. The radius remains one.","counterexample":"p082_l41_counterexample","correction":"p082_l41_corrected"},
     {"id":"p082_l68","pdf":[82,82],"lines":[68,74],"issue":"At the left endpoint in 6.12 the terms are negative reciprocals. The displayed positive harmonic series has the wrong sign; divergence remains true.","counterexample":"p082_l68_counterexample","correction":"p082_l68_corrected"},
     {"id":"p083_l08","pdf":[83,83],"lines":[8,14],"issue":"The support indicator omits the alternating signs of 6.13. The coefficient of degree two must be −1.","counterexample":"p083_l08_counterexample","correction":"p083_l08_corrected"},
     {"id":"p083_l51","pdf":[83,83],"lines":[50,54],"issue":"The general lacunary Tauberian assertion leaves the growth hypothesis unspecified. A precise gap condition and a proof for arbitrary coefficients remain open. The particular dyadic series is settled independently by p083_l47 and p083_l50."},
@@ -42,6 +41,9 @@
     {"id":"example_7_27","pdf":[103,103],"lines":[3,4],"issue":"The open unit ball misses every other point of a discrete space. Use a closed unit ball or an open ball of radius two; boundedness itself holds.","counterexample":"example_7_27_counterexample","correction":"example_7_27_corrected"},
     {"id":"p105_l25","pdf":[105,105],"lines":[24,26],"issue":"A scalar-valued field cannot simultaneously have an ordered pair as its value. Keep the real codomain and expand only the input distance.","correction":"p105_l25_corrected"},
     {"id":"example_7_46","pdf":[105,105],"lines":[31,37],"issue":"The input point must be real, not planar. Repeating the first output coordinate fails to detect a jump in the second. Use one squared difference per coordinate.","counterexample":"example_7_46_counterexample","correction":"example_7_46_corrected"}
+  ],
+  "resolved": [
+    {"id":"p082_l41","pdf":[82,82],"lines":[41,61],"issue":"The intermediate fraction in 6.12 is inverted: the coefficient quotient in magnitude is (n+1)/n for positive n. The radius remains one.","counterexample":"p082_l41_counterexample","correction":"p082_l41_corrected","resolution":"Each quotient in the display has its own limit. The counterexample refutes only termwise equality. The supplied proof uses the exact coefficient quotient and continuity of reciprocation at one to establish all three printed limits."}
   ],
   "exclusions": [
     {"pdf":[1,4],"reason":"Publication details and navigation only."},
