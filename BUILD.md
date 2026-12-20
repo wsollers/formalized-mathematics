@@ -4,8 +4,17 @@ Install the pinned Lean/Lake toolchain with elan and put `lake` on PATH.
 From the repository root, obtain the pinned Mathlib binaries with
 `lake exe cache get` before the first build.
 
-`lake build` builds the author roots listed in `lakefile.toml`. GitHub Actions
-runs this command on pushes and pull requests unless CI is skipped.
+`lake build` builds the default author roots listed in `lakefile.toml`. GitHub
+Actions builds the same roots on pushes and pull requests unless CI is skipped.
+It splits the roots across up to six jobs by module count. Lake resolves imports
+between authors in each job.
+
+Author libraries still receiving drafts stay available by explicit target.
+List their names one per line in [draft-authors.txt](scripts/draft-authors.txt)
+and leave them out of `defaultTargets`. The root PowerShell and Bash scripts
+skip these authors. To include a finished submission, remove its draft entry
+and add its library to `defaultTargets` in the same change.
+
 Run `lake build Lebl Trench Hunter` to build the following six books together.
 For a single book, pass its target to `lake build`.
 
@@ -20,8 +29,8 @@ For a single book, pass its target to `lake build`.
 
 The [Lean workflow](.github/workflows/lean.yml) first runs
 `python scripts/check_build.py` (Python 3.11 or newer). This checks that
-each author library is a default target and that its imports reach every
-Lean module in its directory. For Lebl, Trench and Hunter it also checks
+each non-draft author library is a default target, that its imports reach every
+Lean module in its directory and that none import drafts. For Lebl, Trench and Hunter it also checks
 for proof placeholders, matches manifest declarations and aliases to their
 files, reconciles open IDs with the issue lists and checks the links to
 corrections and counterexamples. An open source record can indicate a

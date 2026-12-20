@@ -1,4 +1,5 @@
-"""Check the author import trees and the flat coverage manifests before Lake runs."""
+"""Check author import trees and coverage before partitioning the default build."""
+import argparse
 import json
 from pathlib import Path
 import re
@@ -54,12 +55,16 @@ def check_book(book, code):
                 yield f"{label}: missing {key} {item[key]} in {path.name}"
 
 
-def check_build(root):
+def check_build(root, counts=None):
     config = tomllib.loads((root / "lakefile.toml").read_text(encoding="utf-8"))
     targets = set(config["defaultTargets"])
     libraries = {lib["name"] for lib in config["lean_lib"]}
     authors = {p.stem for p in root.glob("*.lean") if (root / p.stem).is_dir()}
-    for author in sorted(authors | libraries):
+    draft_file = root / "scripts/draft-authors.txt"
+    drafts = set(draft_file.read_text(encoding="utf-8").split()) if draft_file.exists() else set()
+    for author in sorted(drafts & targets):
+        yield f"{author}: draft author in default targets"
+    for author in sorted((authors | libraries | targets) - drafts):
         if author not in targets or author not in libraries:
             yield f"{author}: missing library or default target"
         entry = root / f"{author}.lean"
@@ -79,7 +84,11 @@ def check_build(root):
             if name not in modules:
                 yield f"{name}: missing Lean file"
                 continue
-            pending.extend(m for m in IMPORT.findall(code[modules[name]]) if m.startswith(author + "."))
+            for imported in IMPORT.findall(code[modules[name]]):
+                if imported.split(".")[0] in drafts:
+                    yield f"{name}: imports draft module {imported}"
+                if imported.startswith(author + "."):
+                    pending.append(imported)
         for name in sorted(modules.keys() - seen):
             yield f"{name}: unreachable from {author}.lean"
         if author in {"Lebl", "Trench", "Hunter"}:
@@ -91,10 +100,28 @@ def check_build(root):
                                       (book / "coverage").is_dir()):
                     yield from check_book(book, code)
         print(f"{author}  {len(modules)} modules")
+        if counts is not None:
+            counts[author] = len(modules)
+
+
+def build_groups(counts, limit=6):
+    """Balance the CI jobs by source module count, keeping each author intact."""
+    groups = [[] for _ in range(min(len(counts), limit))]
+    for author in sorted(counts, key=counts.get, reverse=True):
+        group = min(groups, key=lambda names: sum(counts[name] for name in names))
+        group.append(author)
+    return [" ".join(group) for group in groups]
 
 
 if __name__ == "__main__":
-    errors = list(check_build(ROOT))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--github-output", type=Path)
+    args = parser.parse_args()
+    counts = {}
+    errors = list(check_build(ROOT, counts))
     for error in errors:
         print(error, file=sys.stderr)
+    if not errors and args.github_output:
+        with args.github_output.open("a", encoding="utf-8") as output:
+            print("targets=" + json.dumps(build_groups(counts)), file=output)
     sys.exit(bool(errors))

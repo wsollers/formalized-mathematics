@@ -9,12 +9,25 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  check:
     runs-on: ubuntu-latest
+    outputs:
+      targets: ${{ steps.check.outputs.targets }}
     steps:
       - uses: actions/checkout@v4
       - name: Check author roots and book coverage
-        run: python3 scripts/check_build.py
+        id: check
+        run: python3 scripts/check_build.py --github-output "$GITHUB_OUTPUT"
+
+  build:
+    needs: check
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        targets: ${{ fromJSON(needs.check.outputs.targets) }}
+    steps:
+      - uses: actions/checkout@v4
       - name: Free disk space for Lean and Mathlib
         run: |
           sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
@@ -25,5 +38,9 @@ jobs:
           auto-config: "false"
           build: "false"
           use-mathlib-cache: "true"
-      - name: Build all default targets
-        run: lake build
+      - name: Build author libraries
+        env:
+          TARGETS: ${{ matrix.targets }}
+        run: |
+          read -ra authors <<< "$TARGETS"
+          lake build "${authors[@]}"

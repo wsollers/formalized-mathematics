@@ -5,9 +5,14 @@ param(
 $ErrorActionPreference = 'Stop'
 $Repo = Split-Path -Parent $PSScriptRoot
 $Directory = (Resolve-Path -LiteralPath $Directory).Path
+$Drafts = @()
+if ($Directory -eq $Repo) {
+    $Drafts = @(Get-Content -LiteralPath (Join-Path $PSScriptRoot 'draft-authors.txt'))
+}
 
 # Each level invokes its children's entry points before building its own modules.
 foreach ($Child in (Get-ChildItem -LiteralPath $Directory -Directory | Sort-Object Name)) {
+    if ($Child.Name -in $Drafts) { continue }
     $Entry = Join-Path $Child.FullName 'build.ps1'
     if (Test-Path -LiteralPath $Entry -PathType Leaf) {
         & $Entry -DryRun:$DryRun
@@ -16,7 +21,8 @@ foreach ($Child in (Get-ChildItem -LiteralPath $Directory -Directory | Sort-Obje
 
 $Files = @(Get-ChildItem -LiteralPath $Directory -Filter '*.lean' -File |
     Sort-Object Name | Where-Object {
-        -not (Test-Path -LiteralPath (Join-Path $Directory ($_.BaseName + '/build.ps1')))
+        $_.BaseName -notin $Drafts -and
+            -not (Test-Path -LiteralPath (Join-Path $Directory ($_.BaseName + '/build.ps1')))
     })
 if ($Directory -ne $Repo -and (Test-Path -LiteralPath "$Directory.lean" -PathType Leaf)) {
     $Files += Get-Item -LiteralPath "$Directory.lean"

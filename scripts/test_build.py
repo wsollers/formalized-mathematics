@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from check_build import check_build
+from check_build import build_groups, check_build
 
 
 class BuildTests(unittest.TestCase):
@@ -32,6 +32,26 @@ class BuildTests(unittest.TestCase):
 
     def test_connected_tree_with_documented_open_item(self):
         self.assertEqual(list(check_build(self.root)), [])
+
+    def test_draft_is_opt_in_and_cannot_be_imported_by_default_targets(self):
+        (self.root / "scripts").mkdir()
+        self.write("scripts/draft-authors.txt", "Draft\n")
+        config = self.root / "lakefile.toml"
+        registered = config.read_text() + '\n[[lean_lib]]\nname = "Draft"'
+        config.write_text(registered)
+        self.write("Draft.lean", "import Draft.Unfinished")
+        counts = {}
+        self.assertEqual(list(check_build(self.root, counts)), [])
+        self.assertEqual(build_groups(counts), ["Hunter"])
+        self.write("Hunter.lean", "import Hunter.Book\nimport Draft.Unfinished")
+        config.write_text(registered.replace('["Hunter"]', '["Hunter", "Draft"]'))
+        errors = list(check_build(self.root))
+        self.assertTrue(any("draft author in default targets" in error for error in errors))
+        self.assertTrue(any("imports draft module" in error for error in errors))
+
+    def test_ci_builds_each_author_once(self):
+        counts = {"Large": 10, "Middle": 6, "Small": 4}
+        self.assertEqual(build_groups(counts, limit=2), ["Large", "Middle Small"])
 
     def test_issue_must_link_to_a_non_open_record(self):
         self.write("Hunter/Book/coverage/issues.json",
