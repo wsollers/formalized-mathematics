@@ -149,7 +149,61 @@ theorem exercise_5_6_4_b :
     exp (-0.014*1000) < exp (-0.0029*1000) ∧ exp (-0.0029*1000) < exp (-0.00046*1000) ∧
     exp (-0.00046*1000) < exp (-0.00044*1000) := by norm_num [exp_lt_exp]
 
--- 325:42-326:9 open exercise exercise_5_6_6_a | Differentiate angular momentum to prove coplanarity, and handle collinear data (use the initial velocity line when initial position vanishes).
+private lemma shiftedOscillator {x v : ℝ → ℝ} (mass : 0 < m) (spring : 0 < k)
+    (motion : p319_l28 m k 0 x v) (start t : ℝ) :
+    x t = x start * cos (√(k/m)*(t-start)) + v start / √(k/m) * sin (√(k/m)*(t-start)) := by
+  let position := fun u => x (u+start)
+  let velocity := fun u => v (u+start)
+  have shifted : p319_l28 m k 0 position velocity := by
+    intro u
+    have shift := (hasDerivAt_id' u).add_const start
+    obtain ⟨speed, acceleration⟩ := motion (u+start)
+    exact ⟨by simpa [position, velocity, Function.comp_def] using speed.comp u shift,
+      by simpa [position, velocity, Function.comp_def] using acceleration.comp u shift⟩
+  let frequency := √(k/m)
+  let amplitude := v start / frequency
+  have same : (position, velocity) =
+      (p320_l43 frequency (x start) amplitude, waveRate frequency (x start) amplitude) :=
+    (exercise_5_6_5_c mass spring (x start) (v start)).unique
+      ⟨shifted, by simp [position], by simp [velocity]⟩ (p320_l70 mass spring _ _)
+  simpa [position, frequency, amplitude, p320_l43] using
+    congrFun (congrArg Prod.fst same) (t-start)
+
+def angularComponent (x v : Fin 3 → ℝ → ℝ) (i j : Fin 3) (t : ℝ) :=
+  x i t * v j t - x j t * v i t
+
+-- 325:42-326:9 exercise SpatialPlane | The conserved vector product gives the plane normal; zero normal requires the scalar solution.
+theorem exercise_5_6_6_a (x v : Fin 3 → ℝ → ℝ) (mass : 0 < m) (spring : 0 < k)
+    (motion : ∀ i, p319_l28 m k 0 (x i) (v i)) (start t : ℝ) :
+    (∀ i j, angularComponent x v i j t = angularComponent x v i j start) ∧
+    x 0 t * angularComponent x v 1 2 start + x 1 t * angularComponent x v 2 0 start +
+      x 2 t * angularComponent x v 0 1 start = 0 ∧
+    ((∀ i j, angularComponent x v i j start = 0) → (∃ i, x i start ≠ 0) →
+      ∃ scale : ℝ, ∀ j, x j t = scale * x j start) ∧
+    ((∀ i, x i start = 0) → ∃ scale : ℝ, ∀ j, x j t = scale * v j start) := by
+  have conserved (i j : Fin 3) : angularComponent x v i j t = angularComponent x v i j start := by
+    apply invariant
+    intro u
+    obtain ⟨speedI, accelerationI⟩ := motion i u
+    obtain ⟨speedJ, accelerationJ⟩ := motion j u
+    convert! (speedI.mul accelerationJ).sub (speedJ.mul accelerationI) using 1
+    ring
+  refine ⟨conserved, ?_, ?_, ?_⟩
+  · rw [← conserved 1 2, ← conserved 2 0, ← conserved 0 1]
+    unfold angularComponent
+    ring
+  · rintro collinear ⟨i, nonzero⟩
+    refine ⟨x i t / x i start, fun j => ?_⟩
+    have parallel := collinear i j
+    unfold angularComponent at parallel
+    rw [div_mul_eq_mul_div, eq_div_iff nonzero, shiftedOscillator mass spring (motion j) start t,
+      shiftedOscillator mass spring (motion i) start t]
+    linear_combination (sin (√(k/m)*(t-start)) / √(k/m)) * parallel
+  · intro atCenter
+    refine ⟨sin (√(k/m)*(t-start)) / √(k/m), fun j => ?_⟩
+    rw [shiftedOscillator mass spring (motion j) start t, atCenter]
+    ring
+
 -- 326:10-11 open exercise exercise_5_6_6_b | Show the vector trajectory is a linear image of the unit circle and distinguish its fundamental period from the constant case.
 -- 326:12-12 exercise SpatialEnergy | Sum the scalar conservation laws across spatial coordinates.
 theorem exercise_5_6_6_c (x v : Fin 3 → ℝ → ℝ) (hm : 0 < m)
@@ -208,6 +262,7 @@ abbrev InferredLifetime := @exercise_5_6_3_e
 abbrev LayerMismatch := @exercise_5_6_4_a_obstruction
 abbrev AttenuationLaw := @exercise_5_6_4_a_corrected
 abbrev WaterTransmission := @exercise_5_6_4_b
+abbrev SpatialPlane := @exercise_5_6_6_a
 abbrev SpatialEnergy := @exercise_5_6_6_c
 abbrev SpatialUniqueness := @exercise_5_6_6_d
 abbrev ComplexHarmonicModes := @exercise_5_6_7_a
