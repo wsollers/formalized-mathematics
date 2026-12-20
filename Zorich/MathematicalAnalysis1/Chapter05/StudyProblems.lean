@@ -14,7 +14,7 @@ def p280_l43 (w X : Fin n → ℝ) (t : ℝ) :=
 variable {w X : Fin n → ℝ}
 
 -- 281:4-6 claim UniformOrders | On positive data uniform weights give harmonic, arithmetic and root-mean-square values at −1,1,2.
-theorem p281_l04 (hn : 0 < n) (hx : ∀ i, 0 < X i) :
+theorem p281_l04 (_hn : 0 < n) (hx : ∀ i, 0 < X i) :
     let M := p280_l43 (fun _ => 1/(n:ℝ)) X
     M (-1) = ((∑ i, (X i)⁻¹)/n)⁻¹ ∧ M 1 = (∑ i, X i)/n ∧
     M 2 = √((∑ i, X i^2)/n) := by
@@ -22,11 +22,11 @@ theorem p281_l04 (hn : 0 < n) (hx : ∀ i, 0 < X i) :
   dsimp
   simp only [p280_l43,h,and_false,if_false,if_neg (by norm_num : (-1:ℝ) ≠ 0),
     if_neg one_ne_zero,if_neg (by norm_num : (2:ℝ) ≠ 0),rpow_neg_one,rpow_one,rpow_two,
-    ← Finset.mul_sum,one_div,inv_neg,inv_one,div_eq_mul_inv,sqrt_eq_rpow] <;>
-    simp [rpow_neg_one,rpow_one,div_eq_mul_inv,mul_comm]
+    ← Finset.mul_sum,inv_neg,inv_one,div_eq_mul_inv,sqrt_eq_rpow]
+  simp [rpow_neg_one,rpow_one,mul_comm]
 
 -- 281:8-11 exercise GeometricOrderLimit | Differentiate the logarithm of the positive weighted sum at zero and exponentiate.
-theorem exercise_5_4_1_a_positive (hw : ∀ i, 0 < w i) (h : ∑ i, w i = 1) (hx : ∀ i, 0 < X i) :
+theorem exercise_5_4_1_a_positive (_hw : ∀ i, 0 < w i) (h : ∑ i, w i = 1) (hx : ∀ i, 0 < X i) :
     Tendsto (p280_l43 w X) (𝓝[≠] 0) (𝓝 (∏ i, X i ^ w i)) := by
   let S := fun t : ℝ => ∑ i, w i*X i^t
   have s : S 0 = 1 := by simp [S,h]
@@ -35,7 +35,7 @@ theorem exercise_5_4_1_a_positive (hw : ∀ i, 0 < w i) (h : ∑ i, w i = 1) (hx
     intro i _
     simpa using (example_5_1_10_corrected 0 (hx i)).const_mul (w i)
   have l := hasDerivAt_iff_tendsto_slope.mp (d.log (by rw [s]; norm_num))
-  simp only [slope_def_field,s,log_one,sub_zero,div_one] at l
+  simp only [s,div_one] at l
   have r : exp (∑ i, w i*log (X i)) = ∏ i, X i^w i := by
     rw [Real.exp_sum]
     exact Finset.prod_congr rfl fun i _ => by rw [rpow_def_of_pos (hx i),mul_comm]
@@ -231,7 +231,7 @@ theorem exercise_5_4_1_d_corrected (hw : ∀ i, 0 < w i) (h : ∑ i, w i = 1)
     · exact le_rfl
     by_cases s : 0 < a ∨ b < 0
     · exact (same a b l s).1
-    push_neg at s
+    push Not at s
     apply le_trans (b := M 0)
     · rcases s.1.eq_or_lt with rfl|v
       · exact le_rfl
@@ -278,7 +278,8 @@ theorem exercise_5_4_3 (nonzero : 0 < |x|) (inside : |x| < π/2) :
         (t^3 * sin t - 3 * (t^2 - sin t ^ 2) * cos t) t := by
       convert! ((Real.hasDerivAt_sin t).pow 3).sub
         ((hasDerivAt_pow 3 t).mul (Real.hasDerivAt_cos t)) using 1
-      norm_num <;> ring
+      norm_num
+      ring
     rw [gapDerivative.deriv, sub_pos]
     calc
       _ < t^4 * cos t := mul_lt_mul_of_pos_right squareGap cosinePositive
@@ -338,12 +339,12 @@ theorem p281_l38 :
     apply (show Tendsto (fun r : ℝ => (1/r)/(1+(1/r)^2)) atTop (𝓝 0) by
       simpa [Pi.div_def] using v.div w one_ne_zero).congr'
     filter_upwards [eventually_gt_atTop (0:ℝ)] with r hr
-    field_simp <;> ring
+    field_simp
   have j : Tendsto (fun r : ℝ => r*(r/(r^2+1))) atTop (𝓝 1) := by
     apply (show Tendsto (fun r : ℝ => 1/(1+(1/r)^2)) atTop (𝓝 1) by
       simpa [Pi.div_def] using (tendsto_const_nhds (x := (1:ℝ))).div w one_ne_zero).congr'
     filter_upwards [eventually_gt_atTop (0:ℝ)] with r hr
-    field_simp <;> ring
+    field_simp
   have k : Tendsto (fun r : ℝ => r/(r^2+1)) atTop (𝓝[≠] 0) := by
     refine tendsto_nhdsWithin_iff.mpr ⟨u,?_⟩
     filter_upwards [eventually_gt_atTop (0:ℝ)] with r hr
@@ -403,7 +404,7 @@ theorem exercise_5_4_6_a (hf : ConvexOn ℝ univ f) (h : BddAbove (range f)) :
     have k := hf.2 (mem_univ z) (mem_univ y) (inv_nonneg.mpr w.le)
       (sub_nonneg.mpr (inv_le_one_of_one_le₀ p.le)) (show t⁻¹+(1-t⁻¹) = 1 by ring)
     simp only [smul_eq_mul] at k
-    rw [show t⁻¹*z+(1-t⁻¹)*y = x by unfold z; field_simp <;> ring] at k
+    rw [show t⁻¹*z+(1-t⁻¹)*y = x by unfold z; field_simp; ring] at k
     have u : t*(f x-f y) = B-f y+1 := div_mul_cancel₀ _ (sub_ne_zero.mpr e.ne')
     field_simp at k
     linarith [hB (mem_range_self z)]
@@ -497,7 +498,7 @@ theorem exercise_5_4_6_c :
   rcases convexRightRayLimit reflected with ⟨L, finite⟩ | divergent
   · refine .inl ⟨-L, ?_⟩
     exact (finite.comp tendsto_neg_atBot_atTop).neg.congr fun x => by
-      simp [Function.comp_def, div_neg_eq_neg_div]
+      simp [div_neg_eq_neg_div]
   · refine .inr ?_
     exact (tendsto_neg_atTop_atBot.comp (divergent.comp tendsto_neg_atBot_atTop)).congr
       fun x => by simp [Function.comp_def, div_neg_eq_neg_div]

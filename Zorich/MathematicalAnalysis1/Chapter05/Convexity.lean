@@ -272,7 +272,9 @@ private lemma cubicRippleDerivative (x : ℝ) (nonzero : x ≠ 0) :
   have phaseDerivative := (hasDerivAt_pow 2 x).inv (pow_ne_zero 2 nonzero)
   convert! ((hasDerivAt_pow 3 x).const_mul 2).add
     ((hasDerivAt_pow 3 x).mul phaseDerivative.sin) using 1
-  norm_num [Pi.inv_apply] <;> field_simp <;> ring
+  norm_num [Pi.inv_apply]
+  field_simp
+  ring
 
 -- Square roots turn the reciprocal phases of Example 5 into inverse-square phases.
 private lemma cubicRipplePhase (θ : ℝ) {ε : ℝ} (radiusPositive : 0 < ε) :
