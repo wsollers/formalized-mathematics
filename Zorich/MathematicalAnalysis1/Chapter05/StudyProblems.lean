@@ -256,7 +256,99 @@ theorem exercise_5_4_1_d_corrected (hw : ∀ i, 0 < w i) (h : ∑ i, w i = 1)
 -- 281:16-25 definition UniformConvexityError | Piecewise power modulus for 1<p≤2; pure power when p>2.
 def p281_l16 (p x : ℝ) := if p ≤ 2 ∧ |x| ≤ 1 then |x|^2 else |x|^p
 
--- 281:16-25 open exercise exercise_5_4_2 | Obtain a positive constant depending only on p for the tangent remainder divided by the specified modulus on all of ℝ.
+private lemma powerTangentBound (exponent : 1 < p) (x scale : ℝ)
+    (unit : 1 ≤ scale) (covers : |x| ≤ scale) :
+    (p-1)*|x|^2 ≤ 6*scale*(|1+x|^p-1-p*x) := by
+  have excess := sub_pos.mpr exponent
+  have scalePositive := zero_lt_one.trans_le unit
+  by_cases nonnegative : 0 ≤ 1+x
+  · rw [abs_of_nonneg nonnegative, sq_abs]
+    let root := √(1+x)
+    have rootNonnegative : 0 ≤ root := sqrt_nonneg _
+    have square : root^2 = 1+x := sq_sqrt nonnegative
+    -- Multiplying the tangent inequality for exponent 2p−1 by the root
+    -- leaves a square in the error term, even at the endpoint x = −1.
+    have tangent : 1+(2*p-1)*(root-1) ≤ root^(2*p-1) := by
+      rcases rootNonnegative.eq_or_lt with zero | positive
+      · rw [← zero, zero_rpow (by linarith : 2*p-1 ≠ 0)]
+        linarith
+      by_cases atOne : root = 1
+      · simp [atOne]
+      linarith [(example_5_4_7 (p := 2*p-1) positive atOne).2 (by linarith)]
+    have power : root^(2*p-1)*root = (1+x)^p := by
+      rw [← rpow_add_one' rootNonnegative (by linarith : 2*p-1+1 ≠ 0),
+        sub_add_cancel, rpow_mul rootNonnegative, rpow_two, square]
+    have remainder : (p-1)*(root-1)^2 ≤ (1+x)^p-1-p*x := by
+      have weighted := mul_le_mul_of_nonneg_right tangent rootNonnegative
+      rw [power] at weighted
+      linarith only [weighted, congrArg (fun u => p*u) square, square]
+    have factor : (root+1)^2 ≤ 6*scale := by
+      nlinarith [sq_nonneg (root-1), (le_abs_self x).trans covers]
+    calc
+      _ = (root+1)^2*((p-1)*(root-1)^2) := by
+        rw [show x = (root+1)*(root-1) by linarith [square]]
+        ring
+      _ ≤ 6*scale*((p-1)*(root-1)^2) :=
+        mul_le_mul_of_nonneg_right factor (mul_nonneg excess.le (sq_nonneg _))
+      _ ≤ _ := mul_le_mul_of_nonneg_left remainder (by positivity)
+  · have negative : x < -1 := by linarith
+    have linear : (p-1)*|x| ≤ |1+x|^p-1-p*x := by
+      rw [abs_of_neg (show x < 0 by linarith)]
+      linarith [rpow_nonneg (abs_nonneg (1+x)) p]
+    calc
+      _ = |x|*((p-1)*|x|) := by ring
+      _ ≤ 6*scale*((p-1)*|x|) :=
+        mul_le_mul_of_nonneg_right (by linarith) (mul_nonneg excess.le (abs_nonneg x))
+      _ ≤ _ := mul_le_mul_of_nonneg_left linear (by positivity)
+
+-- 281:16-25 exercise UniformPowerTangent | Compare the square-root error near zero and absorb the linear term on the tails.
+theorem exercise_5_4_2 (exponent : 1 < p) :
+    ∃ c : ℝ, 0 < c ∧ ∀ x : ℝ, 1+p*x+c*p281_l16 p x ≤ |1+x|^p := by
+  let cost := (p-1)+6*(2+p)
+  have excess := sub_pos.mpr exponent
+  have positive := zero_lt_one.trans exponent
+  have costPositive : 0 < cost := by unfold cost; positivity
+  let c := min ((p-1)/6) ((p-1)/(2^p*cost))
+  have cPositive : 0 < c := lt_min (by positivity) (by positivity)
+  refine ⟨c, cPositive, fun x => ?_⟩
+  by_cases small : |x| ≤ 1
+  · have modulus : p281_l16 p x ≤ |x|^2 := by
+      by_cases atMostTwo : p ≤ 2
+      · rw [p281_l16, if_pos ⟨atMostTwo, small⟩]
+      rw [p281_l16, if_neg (fun inside : p ≤ 2 ∧ |x| ≤ 1 => atMostTwo inside.1), ← rpow_two]
+      exact rpow_le_rpow_of_exponent_ge' (abs_nonneg x) small (by norm_num) (le_of_not_ge atMostTwo)
+    have bound : c*p281_l16 p x ≤ (p-1)/6*|x|^2 :=
+      (mul_le_mul_of_nonneg_left modulus cPositive.le).trans
+        (mul_le_mul_of_nonneg_right (min_le_left _ _) (sq_nonneg _))
+    linarith only [bound, powerTangentBound exponent x 1 le_rfl small]
+  have large : 1 < |x| := lt_of_not_ge small
+  have linear : (p-1)*|x| ≤ 6*(|1+x|^p-1-p*x) := by
+    refine le_of_mul_le_mul_left ?_ (zero_lt_one.trans large)
+    linarith only [powerTangentBound exponent x |x| large.le le_rfl]
+  have absorb : (p-1)*(|1+x|^p+1) ≤ cost*(|1+x|^p-1-p*x) := by
+    have affine : 2+p*x ≤ (2+p)*|x| := by
+      linarith [mul_le_mul_of_nonneg_left (le_abs_self x) positive.le]
+    unfold cost
+    linarith only [mul_le_mul_of_nonneg_left affine excess.le,
+      mul_le_mul_of_nonneg_left linear (show 0 ≤ 2+p by linarith)]
+  have shifted : |x|^p ≤ 2^p*(|1+x|^p+1) := by
+    have triangle : |x| ≤ |1+x|+1 := by
+      simpa only [add_sub_cancel_left, abs_one] using abs_sub (1+x) 1
+    rcases le_total |1+x| 1 with below | above
+    · exact (rpow_le_rpow (abs_nonneg x) (show |x| ≤ 2 by linarith) positive.le).trans
+        (le_mul_of_one_le_right (by positivity) (by linarith [rpow_nonneg (abs_nonneg (1+x)) p]))
+    have estimate := rpow_le_rpow (abs_nonneg x) (show |x| ≤ 2*|1+x| by linarith) positive.le
+    rw [mul_rpow (by norm_num : (0:ℝ) ≤ 2) (abs_nonneg _)] at estimate
+    exact estimate.trans (mul_le_mul_of_nonneg_left (by linarith) (by positivity))
+  have bound : c*|x|^p ≤ |1+x|^p-1-p*x := by
+    have tailCost : c ≤ (p-1)/(2^p*cost) := min_le_right _ _
+    refine (mul_le_mul_of_nonneg_right tailCost (rpow_nonneg (abs_nonneg x) p)).trans ?_
+    rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
+    linarith only [mul_le_mul_of_nonneg_left shifted excess.le,
+      mul_le_mul_of_nonneg_left absorb (show 0 ≤ (2:ℝ)^p by positivity)]
+  rw [p281_l16, if_neg (fun inside : p ≤ 2 ∧ |x| ≤ 1 => small inside.2)]
+  linarith only [bound]
+
 -- 281:26-28 exercise CubicSineComparison | Differentiate the difference after clearing the cube.
 theorem exercise_5_4_3 (nonzero : 0 < |x|) (inside : |x| < π/2) :
     cos x < (sin x / x)^3 := by
@@ -600,6 +692,7 @@ abbrev MinimumOrderLimit := @exercise_5_4_1_c
 abbrev ConstantMean := @exercise_5_4_1_d_obstruction
 abbrev OrderMeanComparison := @exercise_5_4_1_d_corrected
 abbrev UniformConvexityError := @p281_l16
+abbrev UniformPowerTangent := @exercise_5_4_2
 abbrev CubicSineComparison := @exercise_5_4_3
 abbrev LogCosineDomain := @exercise_5_4_4_a
 abbrev ShiftedArccosDomain := @exercise_5_4_4_b
