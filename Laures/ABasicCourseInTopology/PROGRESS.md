@@ -55,7 +55,11 @@ close a false original statement.
 | 10.2 | 32 | 6 | 4 | 42 |
 | 10.3 | 24 | 5 | 2 | 31 |
 | Chapter10, PDF 213–223, printed 207–217 | 82 | 19 | 8 | 109 |
-| Book to date | 1532 | 139 | 153 | 1824 |
+| 11.1 | 20 | 19 | 2 | 41 |
+| 11.2 | 60 | 16 | 12 | 88 |
+| 11.3 (Outlook) | 40 | 15 | 8 | 63 |
+| Chapter11, PDF 224–242, printed 219–237 | 120 | 50 | 22 | 192 |
+| Book total | 1652 | 189 | 175 | 2016 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -210,7 +214,33 @@ sheafification Hom formula and the missing step after projection in the
 inverse-image counit. Corrections are separate from these records.
 Lean was not run and the proofs remain unverified.
 
-The detailed inventory and exclusions are in `coverage/manifest.json` and
-`coverage/issues.json`. Across ten chapters, 271 of 290 exercise records
-have unverified drafts, two are referenced and 17 remain open. Next:
-Chapter11, PDF 224–242, including Exercises 171–175 and the outlook.
+Chapter11 covers ordinal presentations, simplicial sets and exponentials,
+the realization–singular adjunction, triangulation of products, the lifting
+and mapping-space supplements, and the Outlook. Exercises 171–175 have nine
+draft records, including the boundary description and homeomorphism for
+174 and the filtration, labels, pushout and realization for 175.
+
+Of the 22 open records in Chapter11, two concern the comparison of homotopy
+theories and existence in the generator presentation. Section 11.2 retains
+12: the topological cell-complex and separation arguments, two overbroad
+grid claims, four weak-equivalence claims, the printed horn test, the
+Serre comparison and its dimension mismatch, and recovery of the actual
+mapping space after realization. The eight Outlook gaps concern invariance
+and homotopy computations for linearization, a second free-group operation
+in the chain formula, the groupoid fundamental group and coproduct
+decomposition, the empty point resolution, and two cover-nerve comparisons.
+
+## Final reconciliation
+
+The inventory spans all eleven chapters (PDF 12–242), including the
+Outlook. There is no next chapter. The 175 open items in
+`coverage/manifest.json` have matching entries in `coverage/issues.json`,
+which also records 79 exclusions. No Lean verification has been run.
+
+All 175 numbered exercises occur. Their 299 records comprise 280 unverified
+drafts, two direct references and 17 open records. Counting a label with
+any open part as open gives 158 fully drafted labels, two referenced labels
+(163 and 164), and 15 with outstanding parts: 4, 12, 29, 52, 53, 70, 75,
+102, 123, 124, 125, 126, 145, 147 and 160. Exercises 75 and 124 each
+contribute two open records. Counterexamples and repairs are not additional
+exercise labels. The author remains opt-in, outside the default targets.

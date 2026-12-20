@@ -18,7 +18,7 @@ The PDF, rendered pages and text cache stay outside the repository.
 | Chapter08 | 162–189 | 155–182 |
 | Chapter09 | 190–212 | 183–205 |
 | Chapter10 | 213–223 | 207–217 |
-| Chapter11, including the outlook | 224–242 | — |
+| Chapter11, including the outlook | 224–242 | 219–237 |
 
 Use PDF positions starting at 1. The printed offset varies; record the
 actual folios with each unit rather than extending the Chapter01 offset.

@@ -1,0 +1,88 @@
+import Laures.ABasicCourseInTopology.Chapter11.Comparison
+import Laures.ABasicCourseInTopology.Chapter06.Homotopy
+
+noncomputable section
+namespace Laures.ABasicCourseInTopology.Chapter11
+open CategoryTheory Simplicial Opposite
+open scoped unitInterval
+universe u
+
+variable (Y Z : Type u) [TopologicalSpace Y] [TopologicalSpace Z]
+
+abbrev p237_l19 (n : ℕ) :
+    SingularFunctor.obj (TopCat.of C(Y,Z)) _⦋n⦌ ≃ C(GeometricSimplex n, C(Y,Z)) :=
+  SingularSimplexCoordinates _ n
+abbrev MappingSpaceSimplex := p237_l19
+
+def p237_l22 [LocallyCompactSpace Y] (n : ℕ) :
+    SingularFunctor.obj (TopCat.of C(Y,Z)) _⦋n⦌ ≃ C(GeometricSimplex n × Y, Z) :=
+  (MappingSpaceSimplex Y Z n).trans (Homeomorph.curry.symm.toEquiv)
+abbrev LocallyCompactParameters := p237_l22
+
+def p237_l25 : SSet.{u} where
+  obj degree := C(GeometricSimplex degree.unop.len × Y, Z)
+  map restriction := ↾fun family => family.comp
+    (ContinuousMap.prodMap ⟨_, stdSimplex.continuous_map restriction.unop.toOrderHom⟩
+      (ContinuousMap.id Y))
+  map_id degree := by
+    ext family pair : 2
+    exact congrArg family (Prod.ext (stdSimplex.map_id_apply _) rfl)
+  map_comp first second := by
+    ext family pair : 2
+    exact congrArg family (Prod.ext (stdSimplex.map_comp_apply _ _ _).symm rfl)
+abbrev ParameterizedMappingSet := p237_l25
+
+def p237_l31_corrected [LocallyCompactSpace Y] :
+    SingularFunctor.obj (TopCat.of C(Y,Z)) ≅ ParameterizedMappingSet Y Z :=
+  NatIso.ofComponents (fun degree => (LocallyCompactParameters Y Z degree.unop.len).toIso)
+    (fun _ _ _ => by ext family pair : 2; rfl)
+abbrev SingularCompactOpenComparison := p237_l31_corrected
+
+theorem p237_l31_counterexample :
+    ¬ Nonempty (C(Unit, Chapter03.SineSpace) ≃ₕ
+      Glued (ParameterizedMappingSet Unit Chapter03.SineSpace)) := by
+  rintro ⟨equivalence⟩
+  let pointMaps : Chapter03.SineSpace ≃ₜ C(Unit, Chapter03.SineSpace) :=
+    Homeomorph.continuousMapOfUnique
+  exact SineNotRealizableUpToHomotopy _ ⟨pointMaps.toHomotopyEquiv.trans equivalence⟩
+abbrev RealizingMappingSetsChangesSpaces := p237_l31_counterexample
+
+def p237_l33_maps : ParameterizedMappingSet Y Z _⦋0⦌ ≃ C(Y,Z) where
+  toFun family := family.comp ⟨fun point => (default,point), continuous_const.prodMk continuous_id⟩
+  invFun map := map.comp ⟨Prod.snd,continuous_snd⟩
+  left_inv family := by
+    ext pair
+    exact congrArg family (Prod.ext (Subsingleton.elim _ _) rfl)
+  right_inv _ := rfl
+abbrev MappingVertices := p237_l33_maps
+
+def p237_l33_homotopies : ParameterizedMappingSet Y Z _⦋1⦌ ≃ Chapter06.CylinderMap Y Z :=
+  (stdSimplexHomeomorphUnitInterval.prodCongr (.refl Y)).continuousMapCongr (.refl Z)
+abbrev MappingEdges := p237_l33_homotopies
+
+theorem p237_l34 (first last : C(Y,Z)) :
+    first.Homotopic last ↔ ∃ edge : ParameterizedMappingSet Y Z _⦋1⦌,
+      MappingVertices Y Z ((ParameterizedMappingSet Y Z).δ 1 edge) = first ∧
+      MappingVertices Y Z ((ParameterizedMappingSet Y Z).δ 0 edge) = last := by
+  have endpoint (edge : ParameterizedMappingSet Y Z _⦋1⦌) (index : Fin 2) (point : Y) :
+      MappingVertices Y Z ((ParameterizedMappingSet Y Z).δ index edge) point =
+      MappingEdges Y Z edge
+        (stdSimplexHomeomorphUnitInterval (stdSimplex.vertex (index.succAbove 0)), point) := by
+    change edge (stdSimplex.map (SimplexCategory.δ index).toOrderHom
+      (default : GeometricSimplex 0), point) =
+        edge (stdSimplexHomeomorphUnitInterval.symm (stdSimplexHomeomorphUnitInterval _), point)
+    rw [Homeomorph.symm_apply_apply, Subsingleton.elim (default : GeometricSimplex 0)
+      (stdSimplex.vertex 0), stdSimplex.map_vertex]
+    rfl
+  rw [Chapter06.CylinderEndpointTest]
+  constructor
+  · rintro ⟨cylinder, start, finish⟩
+    refine ⟨(MappingEdges Y Z).symm cylinder, ?_, ?_⟩
+    · ext point; rw [endpoint, Equiv.apply_symm_apply]; exact start point
+    · ext point; rw [endpoint, Equiv.apply_symm_apply]; exact finish point
+  · rintro ⟨edge, rfl, rfl⟩
+    exact ⟨MappingEdges Y Z edge, fun point => (endpoint edge 1 point).symm,
+      fun point => (endpoint edge 0 point).symm⟩
+abbrev EdgesWithFixedEndpoints := p237_l34
+
+end Laures.ABasicCourseInTopology.Chapter11

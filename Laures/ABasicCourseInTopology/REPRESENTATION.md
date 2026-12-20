@@ -357,3 +357,47 @@ Neither status indicates successful elaboration.
   functions on the roots, so different choices of branch labels do not
   impose a global ordering. Pullback instead uses one local inverse at
   the chosen root and gives ordinary continuous real germs.
+
+## Chapter11
+
+- `SimplexCategory` uses `Fin (n + 1)` for the ordinal of degree `n`.
+  The two lists in the normal form start at the outermost insertion and
+  innermost fold, respectively. Both lists decrease in that traversal.
+  Functor equality transports along the given equalities on objects;
+  extending arbitrary generator data is a separate open question.
+- `SSet` uses the contravariant diagram convention. The cartesian tensor
+  is degreewise product. `MappingObject` uses maps from the product of a
+  representable with the source. Evaluation uses the identity ordinal map,
+  including for the inverse in Exercise 173.
+- `Glued` is the quotient of a sum indexed by degree and simplex, using
+  `stdSimplex ℝ` for the geometric charts. Restriction and gluing give a
+  second adjunction with `TopCat.toSSet`; uniqueness of the left adjoint
+  compares the quotient to `SSet.toTop`. In `SpaceRealization` only the
+  degree index is discrete, not the space of labels.
+- `Walls` describes the **relative** simplex boundary by a zero coordinate,
+  not the frontier in the ambient vector space. Exercise 174 includes
+  degree zero. In 175, `X.skeleton (n + 1)` includes degree `n`, and the
+  preceding stage for `n = 0` is empty. The attaching pair is expressed
+  with geometric simplices and their walls; the full topological cellular
+  comparison is not inferred from a stagewise pushout.
+- Grid paths count steps from zero. A path's cumulative coordinate sums
+  replace decreasing tail sums by increasing prefix sums. Sorting the
+  union of distinct positive levels omits zero-length intervals; the
+  resulting face works in either chart when there are ties. The general
+  comparison targets Chapter04's `KProd`. Its inverse is tested against
+  locally compact parameters rather than multiplying two quotient maps.
+- `OppositeFace` models the literal omission rule; `HornOmitsAnotherVertex`
+  records the different rule used for lifting and the fork diagram. Weak
+  equivalence reuses Chapter09's `AcyclicMap`, with components separate
+  from positive degrees. `ParameterizedMappingSet` uses product families
+  even when the source is not locally compact.
+- The Outlook distinguishes normalized Dold–Kan from the unnormalized
+  alternating complex. Linearization applies the free abelian functor
+  **once**, to singular simplices. Classifying spaces use the categorical
+  nerve followed by realization; groupoid component labels are isomorphism
+  classes. Fiber resolutions retain the topology of equal-image tuples.
+  A contraction of the total relation requires a chosen vertex; the first
+  positively weighted entry detects a stabilizer without a continuity
+  assumption on that entry. `IntersectionPoset` uses regions, whereas
+  `OrderedCoverNerve` remembers an ordered tuple of indices. They need
+  not agree even in degree zero.
