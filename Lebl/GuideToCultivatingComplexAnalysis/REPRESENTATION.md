@@ -185,8 +185,9 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   at infinity. The converse `p102_l66` (p. 102:64–69) is placed with
   its deferred proof in §6.3.3 (p. 163:52–61), so Chapter 4 need not
   import the later surrounding-cycle construction. `ContractsLoops` is
-  a distinct condition on continuous loops; Chapter 4 only derives
-  `Simply` from it, not the converse.
+  a distinct condition on continuous loops. Chapter 4 derives `Simply`
+  from it. The converse `p113_l04` (p. 113:4–10) is placed in Chapter 6
+  with Corollary 6.3.5, where a proper domain has disc coordinates.
 - `Ann p r R` uses strict inequalities, a real inner radius and an outer
   radius in `WithTop ℝ`. `Bilateral` takes independent ordered limits
   with indices `n` and `-n-1` for `n : ℕ`. `Normal` gives summable bounds

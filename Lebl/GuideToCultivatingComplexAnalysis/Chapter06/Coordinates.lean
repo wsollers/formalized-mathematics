@@ -259,13 +259,19 @@ theorem p160_l07 (b : Biholomorphism f U disc) {a c : ℝ} (l : a ≤ c)
     prop' := fun u => ⟨by simp [H,k.1],fun t => d.1.mapsTo (m (u,t))⟩ }⟩⟩
 abbrev ConjugatedRadialContraction := @p160_l07
 
-theorem corollary_6_3_5 : ContractsLoops U ↔ Simply U := by
-  refine ⟨proposition_4_5_10,fun s => ?_⟩
-  by_cases v : U = univ
+/-- The converse deferred on p. 113: transport a radial contraction through a Riemann map. -/
+theorem p113_l04 (simplyConnected : Simply U) : ContractsLoops U := by
+  by_cases wholePlane : U = univ
   · subst U; exact example_4_5_11.1
-  obtain ⟨p,hp⟩ := s.1.2.nonempty
-  obtain ⟨_,⟨b,_,_⟩,_⟩ := theorem_6_3_1 s v hp
-  exact ⟨s.1,fun l _ h => p160_l07 b l h⟩
+  have domain : PlaneDomain U := simplyConnected.1
+  obtain ⟨p, pointInDomain⟩ := domain.2.nonempty
+  obtain ⟨f, ⟨mapToDisc, _, _⟩, _⟩ := theorem_6_3_1 simplyConnected wholePlane pointInDomain
+  exact ⟨domain, fun orderedEndpoints _ loopInDomain =>
+    p160_l07 mapToDisc orderedEndpoints loopInDomain⟩
+abbrev SimplyConnectedLoopsContract := @p113_l04
+
+theorem corollary_6_3_5 : ContractsLoops U ↔ Simply U :=
+  ⟨proposition_4_5_10, p113_l04⟩
 abbrev PlaneSimpleConnectivity := @corollary_6_3_5
 
 theorem exercise_6_3_10 : ContractsLoops slitPlane :=
