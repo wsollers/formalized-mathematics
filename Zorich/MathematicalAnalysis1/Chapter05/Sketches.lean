@@ -146,7 +146,9 @@ theorem p274_l22 {L : Filter ℝ} {f : ℝ → ℝ} {m c : ℝ} (h : definition_
   have t := (k.mul j.1).add_const m
   rw [mul_zero,zero_add] at t
   apply t.congr'
-  filter_upwards [j.2] with x hx; field_simp <;> ring
+  filter_upwards [j.2] with x hx
+  field_simp
+  ring
 
 -- 274:37-275:27 claim PolynomialAsymptoteStep | After removing terms above degree n, divide by xⁿ. The same step works for n=0 and at either end of the line.
 theorem p274_l37 {L : Filter ℝ} (e : L = atTop ∨ L = atBot) (n : ℕ) (c : ℕ → ℝ)
@@ -173,7 +175,8 @@ theorem p274_l37 {L : Filter ℝ} (e : L = atTop ∨ L = atBot) (n : ℕ) (c : �
   apply t.congr'
   filter_upwards [j.2] with x hx
   rw [Finset.sum_range_succ,← Finset.sum_div,inv_pow]
-  field_simp <;> ring
+  field_simp
+  ring
 
 -- 275:25-28 open claim p275_l28 | The closing polynomial repeats c₁ instead of using the independently recovered intercept c₀.
 -- 275:25-28 counterexample RepeatedLinearCoefficient | The line x has slope one and zero intercept. Subtracting 1+x leaves constant error −1.
@@ -181,7 +184,7 @@ theorem p275_l28_obstruction :
     Tendsto (fun x : ℝ => x-(0+1*x)) atTop (𝓝 0) ∧
     ¬ Tendsto (fun x : ℝ => x-(1+1*x)) atTop (𝓝 0) := by
   constructor
-  · simpa using (tendsto_const_nhds (x := (0:ℝ)) (f := (atTop : Filter ℝ)))
+  · simp
   intro h
   have k : Tendsto (fun x : ℝ => x-(1+1*x)) atTop (𝓝 (-1)) := by
     apply tendsto_const_nhds.congr'; exact Eventually.of_forall fun x => by ring
@@ -200,7 +203,10 @@ lemma cuspDerivative (x : ℝ) (hx : x ≠ 0) :
     HasDerivAt (fun x : ℝ => (x+2)*exp (-1/x)) (cuspFactor x) x := by
   have k := hasDerivAt_id' x
   convert! (k.add_const 2).mul (((hasDerivAt_const x (-1:ℝ)).div k hx).exp) using 1
-  unfold cuspFactor; simp only [Pi.div_apply]; field_simp <;> ring
+  unfold cuspFactor
+  simp only [Pi.div_apply]
+  field_simp
+  ring
 
 -- 276:22-277:41 example CuspSignChart | Fig. 5.23 and Table 5.2: the two derivative branches and strict sign.
 theorem example_5_4_27 (hx : x ≠ 0) (e : x ≠ -2) :
@@ -211,7 +217,8 @@ theorem example_5_4_27 (hx : x ≠ 0) (e : x ≠ -2) :
   split_ifs with k
   · apply (cuspDerivative x hx).neg.congr_of_eventuallyEq
     filter_upwards [gt_mem_nhds k] with t ht
-    simp [abs_of_neg (show t+2 < 0 by linarith)] <;> ring
+    simp [abs_of_neg (show t+2 < 0 by linarith)]
+    ring
   apply (cuspDerivative x hx).congr_of_eventuallyEq
   filter_upwards [lt_mem_nhds (lt_of_le_of_ne (not_lt.mp k) e.symm)] with t ht
   rw [abs_of_pos (show 0 < t+2 by linarith)]
@@ -241,12 +248,13 @@ private lemma cuspTail {L : Filter ℝ} (small : Tendsto (fun x : ℝ => x⁻¹)
     simpa [smul_eq_mul, div_eq_inv_mul] using
       hasDerivAt_iff_tendsto_slope_zero.mp (Real.hasDerivAt_exp 0)
   have exponential : Tendsto (fun x : ℝ => exp (-x⁻¹)) L (𝓝 1) := by
-    simpa using (phase.mono_right nhdsWithin_le_nhds).exp
+    simpa only [Real.exp_zero, Function.comp_def] using
+      (Real.continuous_exp.tendsto (0 : ℝ)).comp (phase.mono_right nhdsWithin_le_nhds)
   have remainder := ((exponential.const_mul 2).sub (firstOrder.comp phase)).sub_const 1
   norm_num at remainder
   apply remainder.congr'
   filter_upwards [nonzero] with x distinct
-  simp only [Function.comp_apply, neg_div, one_div]
+  simp only [neg_div, one_div]
   field_simp
   ring
 
@@ -270,8 +278,13 @@ theorem p277_l45 :
       growth.atTop_mul_pos (by norm_num : (0:ℝ) < 2) (prefactor.mono_left nhdsWithin_le_nhds)
   · simpa [graph, neg_div, one_div] using
       (prefactor.mono_left nhdsWithin_le_nhds).mul (decay 0)
-  · simpa only [graph, div_eq_mul_inv, neg_one_mul, pow_one, mul_zero, mul_assoc,
-      mul_left_comm, mul_comm] using (prefactor.mono_left nhdsWithin_le_nhds).mul (decay 1)
+  · have slopeLimit := (prefactor.mono_left nhdsWithin_le_nhds).mul (decay 1)
+    rw [mul_zero] at slopeLimit
+    apply slopeLimit.congr
+    intro x
+    simp only [graph, neg_div, one_div, pow_one]
+    rw [div_eq_mul_inv]
+    ring
   · have polynomial : Tendsto (fun x : ℝ => x^2+x+2) (𝓝[>] 0) (𝓝 2) := by
       have continuous : Continuous (fun x : ℝ => x^2+x+2) := by fun_prop
       simpa using (continuous.tendsto 0).mono_left nhdsWithin_le_nhds
@@ -309,7 +322,9 @@ theorem table_5_3 (hx : x ≠ 0) :
   constructor
   · convert! ((((d.pow 2).add d).add_const 2).div (d.pow 2) (pow_ne_zero 2 hx)).mul
       (((hasDerivAt_const x (-1:ℝ)).div d hx).exp) using 1
-    norm_num [Pi.div_apply,Pi.add_apply,Pi.pow_apply] <;> field_simp <;> ring
+    norm_num [Pi.div_apply,Pi.add_apply,Pi.pow_apply]
+    field_simp
+    ring
   rw [mul_pos_iff_of_pos_right (exp_pos _),div_pos_iff_of_pos_right (by positivity : 0 < x^4)]
   constructor <;> intro h <;> linarith
 
@@ -324,11 +339,14 @@ theorem example_5_4_28 (ht : 0 ≤ t) (ne : t ≠ 1) :
   have k : 1-t^2 ≠ 0 := by rcases ne.lt_or_gt with h|h <;> nlinarith
   have d := hasDerivAt_id' t
   have dx : HasDerivAt branchX ((1+t^2)/(1-t^2)^2) t := by
-    convert! d.div ((d.pow 2).const_sub 1) k using 1; norm_num <;> ring
+    convert! d.div ((d.pow 2).const_sub 1) k using 1
+    norm_num
+    ring
   have dy : HasDerivAt branchY ((1-5*t^2+2*t^4)/(1-t^2)^2) t := by
     convert! (d.sub ((d.pow 3).const_mul 2)).div ((d.pow 2).const_sub 1) k using 1
-    norm_num <;> ring
-  refine ⟨dx,dy,by unfold branchX branchY; field_simp <;> ring,?_⟩
+    norm_num
+    ring
+  refine ⟨dx,dy,by unfold branchX branchY; field_simp; ring,?_⟩
   rw [dy.deriv,dx.deriv]; field_simp
 
 -- 279:5-24 table RationalTurningPoints | Table 5.4: squared turning times are (5±√17)/4 and the sign is the product of the two factors.
@@ -344,7 +362,8 @@ theorem p280_l04 (x : ℝ) (hx : 0 ≤ x) :
   refine ⟨?_,by unfold branchX; ring,by unfold branchY; ring⟩
   convert! (((d.const_mul 5).const_sub 1).add ((d.pow 2).const_mul 2)).div (d.const_add 1)
     (by positivity) using 1
-  norm_num <;> ring
+  norm_num
+  ring
 
 -- 279:20-280:6 open claim p279_l20 | Bound the two extreme ordinates numerically, show x→0 and y→∞ at late times and justify the branch limits at the pole.
 
