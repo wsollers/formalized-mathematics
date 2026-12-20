@@ -30,7 +30,12 @@ close a false original statement.
 | 5.2 | 70 | 4 | 6 | 80 |
 | 5.3 | 42 | 1 | 0 | 43 |
 | Chapter05, PDF 93–108, printed 85–100 | 158 | 12 | 8 | 178 |
-| Book to date | 763 | 55 | 39 | 857 |
+| 6.1 | 26 | 4 | 0 | 30 |
+| 6.2 | 48 | 5 | 1 | 54 |
+| 6.3 | 50 | 8 | 4 | 62 |
+| 6.4 | 58 | 1 | 1 | 60 |
+| Chapter06, PDF 109–133, printed 101–125 | 182 | 18 | 6 | 206 |
+| Book to date | 945 | 73 | 45 | 1063 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -95,7 +100,24 @@ Eight records remain open:
   and the circle projection with simplex fibers. Two counterexamples address
   the degree errors without counting the original assertions as proved.
 
+Chapter06 covers paths and loops, Moore composition, the path-component
+functor, open-cover gluing, homotopy classes, circle lifting and degree,
+the disk fixed point theorem, the mapping-space splitting, winding and
+rotation. Exercises 99–110 have 23 unverified drafts in 24 exercise
+records. All five numbered parts of 100 are included, with products,
+pullbacks, sums and pushouts treated separately. Six source items remain open:
+
+- Theorem 6.2.2, the convex-set assertion and Exercise 102 need nonempty
+  carriers, sets or domains respectively. Each has a counterexample and
+  a separate corrected draft.
+- The nonstandard knot-complement assertion and its stable version in
+  the note to Exercise 105 are unresolved. The standard inclusion is
+  treated separately.
+- A compact-open image equality in the proof of 6.4.11 fails for a
+  singleton test. The draft supplies a counterexample and proves the
+  homeomorphism by continuous path lifting instead.
+
 The detailed inventory and exclusions are in `coverage/manifest.json` and
-`coverage/issues.json`. Across five chapters 164 of 172 exercise records
-have unverified drafts. Next: Chapter06, PDF 109–133. Chapters 06–11,
+`coverage/issues.json`. Across six chapters 187 of 196 exercise records
+have unverified drafts. Next: Chapter07, PDF 134–161. Chapters 07–11,
 including the outlook, are not yet included in the totals.

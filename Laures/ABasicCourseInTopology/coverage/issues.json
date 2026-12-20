@@ -38,7 +38,13 @@
     {"id":"p103_l18","pdf":[103,103],"lines":[18,24],"issue":"There are n plus one factors for a degree n form in the printed prescription. Two equal first-coordinate forms already violate the formula for n equal to one.","counterexample":"p103_l18_counterexample"},
     {"id":"p103_l25","pdf":[103,103],"lines":[25,25],"issue":"Degree one is a counterexample to the unqualified non-homeomorphism statement; higher degrees are tracked separately.","counterexample":"p103_l25_counterexample"},
     {"id":"p103_l25_higher","pdf":[103,103],"lines":[25,26],"issue":"A topological obstruction distinguishing the real symmetric power from projective space in every degree at least two remains to be supplied."},
-    {"id":"p103_l26","pdf":[103,103],"lines":[25,26],"issue":"A continuous circle projection and homeomorphisms of all its fibers with simplices of dimension n minus one have not been constructed."}
+    {"id":"p103_l26","pdf":[103,103],"lines":[25,26],"issue":"A continuous circle projection and homeomorphisms of all its fibers with simplices of dimension n minus one have not been constructed."},
+    {"id":"theorem_6_2_2","pdf":[113,113],"lines":[24,25],"issue":"The pairwise path condition is vacuous on an empty carrier, but Chapter03's connectedness requires a point.","counterexample":"theorem_6_2_2_counterexample","correction":"theorem_6_2_2_corrected"},
+    {"id":"p123_l12","pdf":[123,123],"lines":[12,12],"issue":"The empty convex set has no point to serve as a contraction target. The repair assumes nonemptiness.","counterexample":"p123_l12_counterexample","correction":"p123_l12_corrected"},
+    {"id":"exercise_6_3_102","pdf":[124,124],"lines":[29,31],"issue":"For fixed empty domain all maps coincide even when the target is a discrete pair. The repaired criterion assumes an inhabited domain.","counterexample":"exercise_6_3_102_counterexample","correction":"exercise_6_3_102_corrected"},
+    {"id":"p125_l10_knot","pdf":[125,125],"lines":[10,11],"issue":"The standard equatorial embedding does not address knotting. A specified knot and an obstruction to spherical homotopy type for its complement remain to be formalized."},
+    {"id":"p125_l11_stable","pdf":[125,125],"lines":[10,11],"issue":"The stable comparison for the knot complements requires a suspension or stable homotopy model and a comparison equivalence, neither supplied by the standard-coordinate calculation."},
+    {"id":"p131_l36","pdf":[131,131],"lines":[33,36],"issue":"Testing only the singleton minus one cannot force a based lift into the chosen sheet there. The based exponential homeomorphism instead uses a continuous family of path lifts.","counterexample":"p131_l36_counterexample"}
   ],
   "exclusions": [
     {"pdf":[12,12],"lines":[3,9],"reason":"Introduction and notation; the limit criterion is inventoried with the sequence supplement."},
@@ -71,6 +77,11 @@
     {"pdf":[91,91],"lines":[8,11],"reason":"Overview of closure properties; the separate statements are recorded as the parts of theorem_4_5_12."},
     {"pdf":[93,93],"lines":[3,7],"reason":"Chapter orientation, suggested reading sequence and bibliographic pointer."},
     {"pdf":[94,94],"lines":[37,38],"reason":"Motivation for introducing actions, without a separate mathematical assertion."},
-    {"pdf":[97,97],"lines":[15,17],"reason":"Historical context for the representation supplement; the existence assertion is tracked separately."}
+    {"pdf":[97,97],"lines":[15,17],"reason":"Historical context for the representation supplement; the existence assertion is tracked separately."},
+    {"pdf":[109,109],"lines":[3,9],"reason":"Chapter motivation and preview of subsequent applications, not an additional mathematical assertion."},
+    {"pdf":[115,115],"lines":[21,25],"reason":"Perspective on passing from spaces to sets, without a separately specified construction."},
+    {"pdf":[126,127],"lines":[23,12],"reason":"Proof strategy subsumed by the general covering homotopy theorem and prescribed-start path lifting items."},
+    {"pdf":[129,129],"lines":[27,29],"reason":"Question and bibliographic pointer on continuous choices of fixed points, with no proposed result or exercise."},
+    {"pdf":[132,132],"lines":[4,13],"reason":"The drawing interiors are not reproduced or treated as parametrizations; the three numerical possibilities are represented by explicit loop witnesses in figure_6_8."}
   ]
 }

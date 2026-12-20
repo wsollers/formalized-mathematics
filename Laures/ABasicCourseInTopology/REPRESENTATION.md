@@ -176,3 +176,34 @@ Neither status indicates successful elaboration.
   Exercise 93 uses positive degree. Exercise 96 uses the punctured product
   subspace and separates its two axis orbits by distinct sections, not by
   disjoint neighborhoods.
+
+## Chapter06
+
+- `Paths X` and `FreeLoops X` carry the compact-open topology. `Path x y`
+  is the subspace with prescribed ends. The two partitions by endpoints
+  are equivalences of types, not homeomorphisms. Moore paths have constant
+  extensions on both sides of their real time intervals. Restriction
+  recovers the finite-interval model, including length zero.
+- `PairwiseJoined` does not require an inhabitant. Mathlib's
+  `PathConnectedSpace` does, as does Chapter03's connectedness convention.
+  `Components` is `ZerothHomotopy`; categorical maps use `TopCat`. In
+  Figure 6.2 the extra real line in the sine example is the horizontal axis.
+- `Classes` uses cylinder homotopies, with the mapping-space comparison
+  made for locally compact domains. `HoTop` wraps spaces to keep the
+  quotient category distinct from `TopCat`. Exercise 105 writes the
+  ambient dimension as `m+k`, using a Euclidean two-block norm; `Rim 0`
+  is empty. Exercise 106 uses Chapter05's rotation stabilizer, and 107
+  indexes signs or circles by the selected coordinates themselves.
+- `Wrap` uses one full turn per real unit and restricts to Chapter02's
+  `turn`. `travel` continuously lifts the quotient of a loop by its value
+  at one, starting at zero. Its final integer agrees with the increment of
+  every lift of the original parametrization. Homotopy lifting holds also
+  for disconnected parameter spaces, as needed in Exercise 110.
+  `Multiplicative ℤ` denotes the additive integer group in product notation.
+  Continuous descent of `travel` gives an inverse on based degree-zero
+  maps without requiring the proposed compact-set image equality.
+- The disk is the closed complex unit ball. Planar loops avoid a specified
+  point by subtype. The contour integral uses a single positive turn;
+  `RegularTrace` requires a differentiable parametrization with continuous
+  derivative. For immersions the velocity is continuous and nonvanishing,
+  so its rotation number uses degree even without a second derivative.
