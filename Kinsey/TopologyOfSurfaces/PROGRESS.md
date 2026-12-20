@@ -10,7 +10,8 @@ and counterexamples, not aliases or internal lemmas.
 | Chapter01, §1.1 | 7–12 | 44 | 2 | 3 | 49 | 1/1 drafted |
 | Chapter02, §§2.1–2.6 | 13–41 | 187 | 11 | 2 | 200 | 34/34 drafted |
 | Chapter03, §§3.1–3.5 | 42–60 | 158 | 8 | 5 | 171 | 34/36 as printed, 2 repaired |
-| Cumulative | 7–60 | 389 | 21 | 10 | 420 | 69/71 as printed, 2 repaired |
+| Chapter04, §§4.1–4.5 | 61–95 | 141 | 0 | 76 | 217 | 8/21 fully drafted, 2 partial |
+| Cumulative | 7–95 | 530 | 21 | 86 | 637 | 77/92 as printed, 2 repaired, 2 partial |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -40,4 +41,22 @@ the integer-indexed reciprocal cover, boundedness of the ambient sequence
 space and infinite overlap without excluding empty opens. Each has a
 counterexample and a corrected statement. **Lean was not run.**
 
-Next: Chapter04, PDF 61–95 (printed 55–89).
+Chapter 4 inventories all 21 exercises in 59 records: 33 drafted, 26 open.
+The fully drafted headings are 4.1, 4.2, 4.4, 4.5, 4.8, 4.9, 4.12 and
+4.20. Exercise 4.7 has the parametrized hemisphere case, and 4.17 has
+the nested inverse-pair case. The mesh and chord calculations are not
+homeomorphism classifications. Across Chapters 1–4, 140 of 168 exercise
+records have drafts as stated.
+
+The chapter includes the compactness argument for a given triangulation,
+the finite edge-order criterion, quotient models and the local separation
+example. The exact-layer assertion and unrestricted finite ordering
+have separate obstructions and corrections. The classification theorems
+are **not proved**. The gaps include triangulation existence, geometric
+subdivision, surface and boundary charts, general connected sums, polygon
+reductions, and the remaining identifications of particular surfaces.
+The empty-space and non-Hausdorff objections concern only the literal
+hypotheses, not the intended nonempty Hausdorff results. See
+`coverage/issues.json` for each unresolved statement. **Lean was not run.**
+
+Next: Chapter05, PDF 96–121 (printed 90–115).
