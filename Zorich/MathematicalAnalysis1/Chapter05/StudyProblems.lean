@@ -296,7 +296,7 @@ private lemma powerTangentBound (exponent : 1 < p) (x scale : ℝ)
       rw [abs_of_neg (show x < 0 by linarith)]
       linarith [rpow_nonneg (abs_nonneg (1+x)) p]
     calc
-      _ = |x|*((p-1)*|x|) := by ring
+      _ = |x| * ((p-1)*|x|) := by ring
       _ ≤ 6*scale*((p-1)*|x|) :=
         mul_le_mul_of_nonneg_right (by linarith) (mul_nonneg excess.le (abs_nonneg x))
       _ ≤ _ := mul_le_mul_of_nonneg_left linear (by positivity)
