@@ -12,7 +12,8 @@ and counterexamples, not aliases or internal lemmas.
 | Chapter03, §§3.1–3.5 | 42–60 | 158 | 8 | 5 | 171 | 34/36 as printed, 2 repaired |
 | Chapter04, §§4.1–4.5 | 61–95 | 141 | 0 | 76 | 217 | 8/21 fully drafted, 2 partial |
 | Chapter05, §§5.1–5.5 | 96–121 | 126 | 1 | 63 | 190 | 9/20 fully drafted, 3 partial |
-| Cumulative | 7–121 | 656 | 22 | 149 | 827 | 86/112 as printed, 2 repaired, 5 partial |
+| Chapter06, §§6.1–6.4 | 122–149 | 141 | 4 | 27 | 172 | 16/18 fully drafted, 1 repaired, 1 partial |
+| Cumulative | 7–149 | 797 | 26 | 176 | 999 | 102/130 as printed, 3 repaired, 6 partial |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -83,4 +84,22 @@ calculation. The geometric lower bounds, planar four-color theorem and
 general sharpness also remain open. **Lean was not run; all proofs are
 unverified drafts.**
 
-Next: Chapter06, PDF 122–149 (printed 116–143).
+Chapter 6 has 43 exercise records across 18 headings. Of these, 34 are
+drafted as stated, including all nine parts of Exercise 6.10. Exercise
+6.6 points to an exercise without a complex; three separate repairs use
+Figure 6.9. Of the seven classifications in 6.16, the nested polygon is
+drafted and six remain open. Cumulatively 196 of 257 exercise records
+have drafts as stated.
+
+The drafts cover signed incidence, ordered simplex cancellation, integral
+quotients, explicit torsion, component and wedge calculations, the
+three-sheet chart obstruction and Euler–Poincaré. The collapsed-rim
+sphere has a separate quotient argument. The general cellular
+boundary theorem still needs a bridge beyond the polygonal, ordered
+and subdivision cases. Theorem 6.20 is drafted only for connected signed
+incidence data, not from the geometric surface hypotheses. Topological
+invariance, geometric component and cavity claims, and the remaining
+classification steps are not inferred from the calculations.
+**No Lean execution or compilation; all scripts are unverified drafts.**
+
+Next: Chapter07, PDF 150–175 (printed 144–169).

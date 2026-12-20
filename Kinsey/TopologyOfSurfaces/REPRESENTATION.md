@@ -248,3 +248,41 @@ of intermediate facts and imported Mathlib files are not separate book items.
   incidence witness with hexagonal boundaries. No surface realization is
   part of this structure. The Heawood number uses the natural floor of the
   larger real root on the surface range of Euler characteristics.
+
+## Chapter 6
+
+* `Chain I` is `I →₀ ℤ`, free on the cells of one degree. In examples we
+  also use products of integral coordinates, with `Null` the zero module.
+  `atom i` has coefficient one. For `Chapter05.Links`, the `false` port
+  is initial and `true` terminal. A positive occurrence follows that
+  direction. `rim` sums signed occurrences, not distinct labels. `Walk`
+  checks successive ports; an arbitrary chain need not be a single walk.
+  `CutBottle` orders the five edges alphabetically and the tiles left,
+  upper, lower. The Exercise 6.6 repairs use that diagram only as a
+  possible intended reference, not as a correction established by the scan.
+* Simplex coordinates use one inherited vertex order. The permutation
+  sign compares other orientations with this reference. The alternating
+  deletion proof works on the larger free group of lists, hence also on
+  chains of ordered faces. The empty list occurs internally; the actual
+  differential out of degree zero is zero, not an augmentation.
+* `Homologous b` tests membership of a difference in the image of the
+  incoming map `b`. With outgoing `d`, `Homology d b` quotients `ker d`
+  by the pullback of `range b` to that kernel. `Computes d b G` includes
+  the square-zero proof as well as existence of an integral linear
+  equivalence to `G`. `Answer d b T M B` gives degrees 2, 1, 0 in that
+  order. Torsion stays in the quotient (`ZMod`), not in the coefficients.
+  `Betti` uses `Module.finrank ℤ`, not a count of generators.
+* Disjoint cells use sum types and product coordinates. For one-point
+  unions `Option V` distinguishes the common vertex. Recording the total
+  and the coefficients on `V` is invertible. Tree attachments use root
+  paths as edge coordinates; the corresponding reduced differential is
+  the identity. `Sides` uses the sign of the first incidence as the
+  reference on each edge and records whether the other one agrees.
+  Coherence of this signed system is not defined by a geometric band test.
+* `closedDisc` uses the Euclidean metric. Compactifying its interior by
+  one point models the collapsed rim. `TripleSeam.Space` uses three
+  sectors with the same base and cyclic radial identifications. Its
+  chart obstruction uses only a small two-sheet disc and a third arc;
+  the calculation for its attaching degree is separate. Other named
+  examples compute the indicated cellular presentations, not singular
+  homology or an implicit theorem of invariance under changing cells.
