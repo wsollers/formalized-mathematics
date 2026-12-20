@@ -296,7 +296,109 @@ theorem exercise_5_6_7_a (z v : ℂ) (t : ℝ) :
   rw [Complex.exp_mul_I,(p293_l35 _).2.2]
   linear_combination -v*Complex.sin t*Complex.I_sq
 
--- 326:24-26 open claim p326_l24 | Characterize the circle by orthogonal equal-length data and the segment by real-linear dependence, including zero data.
+def harmonicPoint (z v : ℂ) (t : ℝ) := z * ↑(cos t) + v * ↑(sin t)
+
+private lemma quarterTurnOrbit (z : ℂ) :
+    range (harmonicPoint z (z*Complex.I)) = {w : ℂ | ‖w‖ = ‖z‖} := by
+  have rotation (t : ℝ) :
+      harmonicPoint z (z*Complex.I) t = z * Complex.exp (t*Complex.I) := by
+    rw [harmonicPoint, Complex.exp_mul_I, Complex.ofReal_cos, Complex.ofReal_sin]
+    ring
+  ext w
+  constructor
+  · rintro ⟨t, rfl⟩
+    change ‖harmonicPoint z (z*Complex.I) t‖ = ‖z‖
+    rw [rotation, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one]
+  intro onCircle
+  change ‖w‖ = ‖z‖ at onCircle
+  by_cases center : z = 0
+  · have zero : w = 0 := norm_eq_zero.mp (by rw [onCircle, center, norm_zero])
+    exact ⟨0, by rw [rotation, center, zero, zero_mul]⟩
+  obtain ⟨angle, polar⟩ := (Complex.norm_eq_one_iff (w/z)).mp (by
+    rw [norm_div, onCircle, div_self (norm_ne_zero_iff.mpr center)])
+  exact ⟨angle, by rw [rotation, polar, mul_div_cancel₀ _ center]⟩
+
+-- 326:24-26 claim HarmonicOrbitShapes | Include the zero-radius circle and the collapsed segment when both initial vectors vanish.
+theorem p326_l24 (z v : ℂ) :
+    (range (harmonicPoint z v) = {w : ℂ | ‖w‖ = ‖z‖} ↔
+      ‖v‖ = ‖z‖ ∧ v.re*z.re + v.im*z.im = 0) ∧
+    ((∃ endpoint : ℂ, range (harmonicPoint z v) =
+      (fun s : ℝ => endpoint * ↑s) '' Icc (-1) 1) ↔
+      ∃ (axis : ℂ) (a b : ℝ), z = axis * ↑a ∧ v = axis * ↑b) := by
+  have initial : harmonicPoint z v 0 = z := by simp [harmonicPoint]
+  have quarter : harmonicPoint z v (π/2) = v := by simp [harmonicPoint]
+  constructor
+  · constructor
+    · intro circle
+      have radius (t : ℝ) : ‖harmonicPoint z v t‖ = ‖z‖ := by
+        change harmonicPoint z v t ∈ {w : ℂ | ‖w‖ = ‖z‖}
+        rw [← circle]
+        exact mem_range_self t
+      have equalLength : ‖v‖ = ‖z‖ := by rw [← quarter, radius]
+      refine ⟨equalLength, ?_⟩
+      have diagonal := congrArg (fun r : ℝ => r^2) (radius (π/4))
+      have midpoint : harmonicPoint z v (π/4) = (z+v) * ↑(√2/2 : ℝ) := by
+        rw [harmonicPoint, cos_pi_div_four, sin_pi_div_four, add_mul]
+      have equalSquares := congrArg (fun r : ℝ => r^2) equalLength
+      dsimp only at diagonal equalSquares
+      rw [midpoint, norm_mul, mul_pow, Complex.norm_real, Real.norm_eq_abs, sq_abs, div_pow,
+        sq_sqrt (by norm_num : (0:ℝ) ≤ 2)] at diagonal
+      simp only [Complex.sq_norm, Complex.normSq_apply, Complex.add_re, Complex.add_im] at diagonal equalSquares
+      linarith only [diagonal, equalSquares]
+    rintro ⟨equalLength, orthogonal⟩
+    by_cases center : z = 0
+    · have zero : v = 0 := norm_eq_zero.mp (by rw [equalLength, center, norm_zero])
+      simpa [center, zero] using quarterTurnOrbit z
+    have unit : ‖v/z‖ = 1 := by rw [norm_div, equalLength, div_self (norm_ne_zero_iff.mpr center)]
+    have imaginary : (v/z).re = 0 := by
+      rw [Complex.div_re, ← add_div, orthogonal, zero_div]
+    have sign : (v/z).im = 1 ∨ (v/z).im = -1 := by
+      have square := Complex.normSq_eq_norm_sq (v/z)
+      rw [Complex.normSq_apply, imaginary, unit] at square
+      exact sq_eq_sq_iff_eq_or_eq_neg.mp (by nlinarith : (v/z).im^2 = (1:ℝ)^2)
+    rcases sign with positive | negative
+    · have direction : v/z = Complex.I := Complex.ext imaginary positive
+      rw [(div_eq_iff center).mp direction, mul_comm Complex.I, quarterTurnOrbit]
+    have direction : v/z = -Complex.I := by
+      apply Complex.ext <;> simp [imaginary, negative]
+    have reversed (t : ℝ) : harmonicPoint z v t = harmonicPoint z (z*Complex.I) (-t) := by
+      unfold harmonicPoint
+      rw [(div_eq_iff center).mp direction, cos_neg, sin_neg, Complex.ofReal_neg]
+      ring
+    rw [← quarterTurnOrbit z]
+    ext w
+    constructor
+    · rintro ⟨t, rfl⟩
+      exact ⟨-t, (reversed t).symm⟩
+    rintro ⟨t, rfl⟩
+    exact ⟨-t, by rw [reversed, neg_neg]⟩
+  constructor
+  · rintro ⟨endpoint, segment⟩
+    have onSegment (t : ℝ) : harmonicPoint z v t ∈ (fun s : ℝ => endpoint * ↑s) '' Icc (-1) 1 := by
+      rw [← segment]
+      exact mem_range_self t
+    obtain ⟨a, _, first⟩ := onSegment 0
+    obtain ⟨b, _, second⟩ := onSegment (π/2)
+    exact ⟨endpoint, a, b, initial.symm.trans first.symm, quarter.symm.trans second.symm⟩
+  rintro ⟨axis, a, b, rfl, rfl⟩
+  let phase : ℂ := ⟨b,a⟩
+  let endpoint := axis * ↑‖phase‖
+  have along (t : ℝ) : harmonicPoint (axis * ↑a) (axis * ↑b) t =
+      endpoint * ↑(sin (t+phase.arg)) := by
+    have amplitude : a*cos t+b*sin t = ‖phase‖*sin (t+phase.arg) := by
+      simpa only [p320_l43, one_mul, phase] using p321_l04_corrected 1 a b t
+    unfold harmonicPoint endpoint
+    rw [mul_assoc axis (↑‖phase‖ : ℂ), ← Complex.ofReal_mul, ← amplitude]
+    push_cast
+    ring
+  refine ⟨endpoint, ?_⟩
+  ext w
+  constructor
+  · rintro ⟨t, rfl⟩
+    exact ⟨sin (t+phase.arg), ⟨neg_one_le_sin _, sin_le_one _⟩, (along t).symm⟩
+  rintro ⟨s, bounds, rfl⟩
+  exact ⟨arcsin s - phase.arg, by rw [along, sub_add_cancel, sin_arcsin bounds.1 bounds.2]⟩
+
 -- 326:27-35 open exercise exercise_5_6_7_b | Use dτ/dt=|z|² off collisions, differentiate the squared orbit twice in τ, and identify the inverse-square coefficient with twice the invariant energy.
 -- 326:36-37 open exercise exercise_5_6_7_c | The focal identity applies to bounded noncollision orbits arising by squaring. Unrestricted inverse-square motion can be unbound; justify the converse only in the elliptic regime.
 -- 326:38-48 exercise EulerOrbit | Explicit simultaneous Euler step: initial unit circle data drift outward already at the first step.
@@ -332,6 +434,7 @@ abbrev SpatialEllipse := @exercise_5_6_6_b
 abbrev SpatialEnergy := @exercise_5_6_6_c
 abbrev SpatialUniqueness := @exercise_5_6_6_d
 abbrev ComplexHarmonicModes := @exercise_5_6_7_a
+abbrev HarmonicOrbitShapes := @p326_l24
 abbrev EulerOrbit := @exercise_5_6_7_d
 
 end
