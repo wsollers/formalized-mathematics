@@ -1,4 +1,5 @@
 import Zorich.MathematicalAnalysis1.Chapter05.Mean
+import Zorich.MathematicalAnalysis1.Chapter05.Taylor
 import Mathlib.Analysis.Calculus.DerivativeTest
 import Mathlib.Analysis.MeanInequalities
 import Mathlib.Analysis.Convex.SpecificFunctions.Pow
@@ -175,7 +176,96 @@ theorem p257_l36 (ε : ℝ) (radiusPositive : 0 < ε) :
       sinOdd, cosOdd, sin_pi, cos_pi, neg_zero, mul_zero, add_zero]
     linarith only [vBound]
 
--- 258:12-41 open proposition proposition_5_4_4 | Derive the first nonzero derivative test using pointwise Peano: odd order gives neither extremum; even order gives strict minimum for positive coefficient and strict maximum for negative.
+-- 258:12-41 proposition FirstNonzeroDerivativeTest | The first nonzero derivative has order n+1.
+theorem proposition_5_4_4 {n : ℕ}
+    (lowerDerivatives : ∀ i < n, ∀ᶠ x in 𝓝 a, DifferentiableAt ℝ (iteratedDeriv i f) x)
+    (lastDerivative : DifferentiableAt ℝ (iteratedDeriv n f) a)
+    (vanishing : ∀ i < n, iteratedDeriv (i+1) f a = 0)
+    (nonzero : iteratedDeriv (n+1) f a ≠ 0) :
+    (Odd (n+1) → ¬ IsLocalExtr f a) ∧
+    (Even (n+1) →
+      (0 < iteratedDeriv (n+1) f a → ∀ᶠ x in 𝓝[≠] a, f a < f x) ∧
+      (iteratedDeriv (n+1) f a < 0 → ∀ᶠ x in 𝓝[≠] a, f x < f a)) := by
+  have lowerPolynomial (x : ℝ) (k : ℕ) (orderBound : k ≤ n) :
+      taylorWithinEval f k univ a x = f a := by
+    induction k with
+    | zero => exact taylor_within_zero_eval f univ a x
+    | succ k previous =>
+      rw [taylorWithinEval_succ, iteratedDerivWithin_univ, vanishing k orderBound,
+        smul_zero, add_zero, previous (Nat.le_of_succ_le orderBound)]
+  have remainder := proposition_5_3_4 (f := f) (n := n) convex_univ (mem_univ a)
+    (by simpa only [nhdsWithin_univ, iteratedDerivWithin_univ, differentiableWithinAt_univ]
+          using lowerDerivatives)
+    (by simpa only [iteratedDerivWithin_univ, differentiableWithinAt_univ] using lastDerivative)
+  rw [nhdsWithin_univ] at remainder
+  let coefficient := iteratedDeriv (n+1) f a / (n+1).factorial
+  let ratio (x : ℝ) := (f x - f a) / (x-a)^(n+1)
+  -- Dividing (5.82) by the leading power leaves the coefficient plus a vanishing error.
+  have ratioLimit : Tendsto ratio (𝓝[≠] a) (𝓝 coefficient) := by
+    have errorLimit := remainder.tendsto_div_nhds_zero.mono_left (nhdsWithin_le_nhds (s := {a}ᶜ))
+    have sumLimit := errorLimit.add_const coefficient
+    rw [zero_add] at sumLimit
+    apply sumLimit.congr'
+    filter_upwards [self_mem_nhdsWithin] with x (distinct : x ≠ a)
+    have displacement : x-a ≠ 0 := sub_ne_zero.mpr distinct
+    unfold p238_l42 coefficient ratio
+    rw [taylorWithinEval_succ, lowerPolynomial x n le_rfl, iteratedDerivWithin_univ,
+      smul_eq_mul, Nat.factorial_succ]
+    push_cast
+    field_simp
+    ring
+  have recover (x : ℝ) (distinct : x ≠ a) : ratio x * (x-a)^(n+1) = f x - f a :=
+    div_mul_cancel₀ _ (pow_ne_zero _ (sub_ne_zero.mpr distinct))
+  have factorialPositive : (0 : ℝ) < (n+1).factorial := by positivity
+  have positiveRatio (positive : 0 < iteratedDeriv (n+1) f a) :
+      ∀ᶠ x in 𝓝[≠] a, 0 < ratio x :=
+    ratioLimit.eventually (lt_mem_nhds (div_pos positive factorialPositive))
+  have negativeRatio (negative : iteratedDeriv (n+1) f a < 0) :
+      ∀ᶠ x in 𝓝[≠] a, ratio x < 0 :=
+    ratioLimit.eventually (gt_mem_nhds (div_neg_of_neg_of_pos negative factorialPositive))
+  constructor
+  · intro oddOrder extremum
+    have oneSide : ∀ᶠ x in 𝓝 a, ∀ᶠ y in 𝓝 a,
+        (f a ≤ f x ∧ f a ≤ f y) ∨ (f x ≤ f a ∧ f y ≤ f a) := by
+      rcases extremum with minimum | maximum
+      · filter_upwards [minimum] with x aboveX
+        filter_upwards [minimum] with y aboveY
+        exact .inl ⟨aboveX, aboveY⟩
+      · filter_upwards [maximum] with x belowX
+        filter_upwards [maximum] with y belowY
+        exact .inr ⟨belowX, belowY⟩
+    have sameSign : ∀ᶠ x in 𝓝[≠] a, 0 < ratio x * iteratedDeriv (n+1) f a := by
+      rcases nonzero.lt_or_gt with negative | positive
+      · exact (negativeRatio negative).mono fun _ sign => mul_pos_of_neg_of_neg sign negative
+      · exact (positiveRatio positive).mono fun _ sign => mul_pos sign positive
+    obtain ⟨x, ⟨leftSign, (left : x < a)⟩, comparison⟩ :=
+      (((sameSign.filter_mono (nhdsLT_le_nhdsNE a)).and self_mem_nhdsWithin).and
+        (oneSide.filter_mono nhdsWithin_le_nhds)).exists
+    obtain ⟨y, ⟨rightSign, (right : a < y)⟩, bounds⟩ :=
+      (((sameSign.filter_mono (nhdsGT_le_nhdsNE a)).and self_mem_nhdsWithin).and
+        (comparison.filter_mono nhdsWithin_le_nhds)).exists
+    have leftProduct := mul_neg_of_pos_of_neg leftSign (oddOrder.pow_neg_iff.mpr (sub_neg.mpr left))
+    have rightProduct := mul_pos rightSign (pow_pos (sub_pos.mpr right) (n+1))
+    rw [mul_right_comm, recover x left.ne] at leftProduct
+    rw [mul_right_comm, recover y right.ne'] at rightProduct
+    rcases bounds with ⟨aboveX, aboveY⟩ | ⟨belowX, belowY⟩
+    · rcases nonzero.lt_or_gt with negative | positive
+      · exact rightProduct.not_ge (mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr aboveY) negative.le)
+      · exact leftProduct.not_ge (mul_nonneg (sub_nonneg.mpr aboveX) positive.le)
+    · rcases nonzero.lt_or_gt with negative | positive
+      · exact leftProduct.not_ge (mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr belowX) negative.le)
+      · exact rightProduct.not_ge (mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr belowY) positive.le)
+  · intro evenOrder
+    constructor
+    · intro positive
+      filter_upwards [self_mem_nhdsWithin, positiveRatio positive] with x (distinct : x ≠ a) sign
+      rw [← sub_pos, ← recover x distinct]
+      exact mul_pos sign (evenOrder.pow_pos (sub_ne_zero.mpr distinct))
+    · intro negative
+      filter_upwards [self_mem_nhdsWithin, negativeRatio negative] with x (distinct : x ≠ a) sign
+      rw [← sub_neg, ← recover x distinct]
+      exact mul_neg_of_neg_of_pos sign (evenOrder.pow_pos (sub_ne_zero.mpr distinct))
+
 -- 258:42-259:15 figure OpticalTravelTime | Fig. 5.10: two straight segments on opposite sides of the interface with speeds c₁,c₂.
 def figure_5_10 (a h k u v t : ℝ) := √(h^2+t^2)/u + √(k^2+(a-t)^2)/v
 
@@ -250,6 +340,7 @@ abbrev SquareEndpoint := @example_5_4_4
 abbrev FirstSignTest := @proposition_5_4_3
 abbrev OscillatingMinimum := @example_5_4_5
 abbrev OscillatingDerivativeSigns := @p257_l36
+abbrev FirstNonzeroDerivativeTest := @proposition_5_4_4
 abbrev OpticalTravelTime := @figure_5_10
 abbrev SnellStationarity := @example_5_4_6
 abbrev PositiveBernoulli := @example_5_4_7
