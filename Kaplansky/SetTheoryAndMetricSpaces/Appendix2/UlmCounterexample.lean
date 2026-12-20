@@ -176,9 +176,10 @@ theorem uncountableUlmCounterexample :
         apply (ZMod.natCast_eq_zero_iff _ _).mp
         rw [Nat.cast_mul, ZMod.natCast_zmod_val, ← nsmul_eq_mul]
         exact twiceZero
-      rw [pow_succ'] at twiceDivisible
-      have divisible : 2^i ∣ (z.val i).val :=
-        Nat.dvd_of_mul_dvd_mul_left (by decide : 0 < 2) twiceDivisible
+      have divisible : 2^i ∣ (z.val i).val := by
+        apply Nat.dvd_of_mul_dvd_mul_left (by decide : 0 < 2)
+        rw [← pow_succ']
+        exact twiceDivisible
       obtain ⟨m, multiple⟩ := (pow_dvd_pow (2 : ℕ) after).trans divisible
       refine ⟨(m : ZMod (2^(i+1))), ?_⟩
       rw [nsmul_eq_mul, ← Nat.cast_mul, ← multiple, ZMod.natCast_zmod_val]
