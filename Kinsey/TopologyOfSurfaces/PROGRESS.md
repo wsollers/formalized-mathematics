@@ -16,7 +16,8 @@ and counterexamples, not aliases or internal lemmas.
 | Chapter07, §§7.1–7.4 | 150–175 | 150 | 4 | 20 | 174 | 12/15 fully drafted, 3 partial |
 | Chapter08, §§8.1–8.2 | 176–189 | 101 | 1 | 18 | 120 | 10/13 fully drafted, 1 repaired, 1 partial |
 | Chapter09, §§9.1–9.2 | 190–204 | 101 | 13 | 18 | 132 | 11/13 fully drafted, 2 partial |
-| Cumulative | 7–204 | 1149 | 44 | 232 | 1425 | 135/171 as printed, 4 repaired, 12 partial |
+| Chapter10, §§10.1–10.3 | 205–226 | 100 | 2 | 31 | 133 | 9/9 fully drafted |
+| Cumulative | 7–226 | 1249 | 46 | 263 | 1558 | 144/180 as printed, 4 repaired, 12 partial |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -165,4 +166,23 @@ comparison, the classification consequences and sphere recognition results
 remain open. **No compilation or Lean execution; all scripts are unverified
 drafts.**
 
-Next: Chapter10, PDF 205–226 (printed 199–220).
+Chapter 10 inventories 16 exercise records under nine headings. All 16
+have drafts, including three observations in 10.6, the three counts in
+10.8 and all four seam systems in 10.9. The last identification in each
+printed system acts on the lower face alone, leaving an exposed upper
+face. None is a boundaryless three-manifold, so no conditional orientation
+classification is required. Cumulatively 288 of 359 exercise records have
+drafts as stated.
+
+The drafts derive Brouwer's theorem by subdivision, the antipodal
+obstruction by logarithm lifting and simultaneous bisection by continuous
+selection of median planes. They also cover convex planar separation,
+half-ball charts, the three-torus, the twisted cube in 10.7 and the
+incidence-count part of the Euler argument. Open items include gaps in
+the cellular proof, general Jordan and ambient extension theorems, the
+horned sphere, geometric links and the manifold recognition claims.
+Counterexamples and corrections are recorded separately. **Lean was not
+run; no compilation or tests were performed. All scripts are unverified
+drafts.**
+
+Next: Chapter11, PDF 227–252 (printed 221–246).

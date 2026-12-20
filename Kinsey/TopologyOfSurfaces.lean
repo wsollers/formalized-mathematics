@@ -149,3 +149,17 @@ import Kinsey.TopologyOfSurfaces.Chapter09.Configurations
 import Kinsey.TopologyOfSurfaces.Chapter09.Spiral
 import Kinsey.TopologyOfSurfaces.Chapter09.Comparison
 import Kinsey.TopologyOfSurfaces.Chapter09.ThreeSphere
+import Kinsey.TopologyOfSurfaces.Chapter10.Sperner
+import Kinsey.TopologyOfSurfaces.Chapter10.Balls
+import Kinsey.TopologyOfSurfaces.Chapter10.Fields
+import Kinsey.TopologyOfSurfaces.Chapter10.Antipodes
+import Kinsey.TopologyOfSurfaces.Chapter10.Descent
+import Kinsey.TopologyOfSurfaces.Chapter10.Volumes
+import Kinsey.TopologyOfSurfaces.Chapter10.Sandwich
+import Kinsey.TopologyOfSurfaces.Chapter10.Rooms
+import Kinsey.TopologyOfSurfaces.Chapter10.HalfBall
+import Kinsey.TopologyOfSurfaces.Chapter10.Crossings
+import Kinsey.TopologyOfSurfaces.Chapter10.Separation
+import Kinsey.TopologyOfSurfaces.Chapter10.Ceiling
+import Kinsey.TopologyOfSurfaces.Chapter10.Twists
+import Kinsey.TopologyOfSurfaces.Chapter10.Links
