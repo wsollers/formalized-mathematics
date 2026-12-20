@@ -50,6 +50,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Levi
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Definers
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.GlobalDefiner
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.BoundaryExamples
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.NormalGraph
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Transport
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Cayley
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Comparison

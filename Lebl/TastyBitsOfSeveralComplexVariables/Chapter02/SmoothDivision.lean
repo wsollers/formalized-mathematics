@@ -170,7 +170,7 @@ private theorem inverseNear (T : OpenPartialHomeomorph E E) (m : p ∈ T.source)
 
 -- The corrected chart has identity derivative at p. Its inverse B
 -- maps the projected hyperplane into M, moving only in direction u.
-private theorem flatten (h : p054_l20 ∞ M p r) (u : E) (hu : fderiv ℝ r p u = 1) :
+theorem implicitLevelChart (h : p054_l20 ∞ M p r) (u : E) (hu : fderiv ℝ r p u = 1) :
     let Z (x : E) := x - fderiv ℝ r p (x-p) • u
     ∃ B : E → E, B p = p ∧ (∀ᶠ y in 𝓝 p, ContDiffAt ℝ ∞ B y) ∧
       ∀ᶠ x in 𝓝 p, B (Z x + r x • u) = x ∧ B (Z x) ∈ M ∧
@@ -234,7 +234,7 @@ theorem exercise_2_2_2_b (h : p054_l20 ∞ M p r)
   let Z (x : E) := x - L (x-p) • u
   have zp : Z p = p := by simp [Z]
   have cz : ContDiff ℝ ∞ Z := by unfold Z; fun_prop
-  obtain ⟨g,gp,b,H⟩ := flatten h u hu
+  obtain ⟨g,gp,b,H⟩ := implicitLevelChart h u hu
   have B : Tendsto g (𝓝 p) (𝓝 p) := by
     simpa only [gp] using b.self_of_nhds.continuousAt.tendsto
   have D : ∀ᶠ y in 𝓝 p, ContDiffAt ℝ ∞ (f ∘ g) y := by
@@ -426,7 +426,7 @@ theorem p054_l38 (M : Set (Fin n → ℝ)) :
         rw [mul_smul,show L (coordVector i) • u = coordVector i by simp [u,smul_smul,hi]]
       rw [eq]
       abel
-    obtain ⟨B,bp,b,R⟩ := flatten h u hu
+    obtain ⟨B,bp,b,R⟩ := implicitLevelChart h u hu
     let g (z) := B (Z (J z)) i
     have t : Tendsto (Z ∘ J) (𝓝 (deleteCoord i p)) (𝓝 p) := by
       have m : (Z ∘ J) (deleteCoord i p) = p := by rw [Function.comp_apply,zz]; simp [Z]
