@@ -22,7 +22,15 @@
     {"id":"p060_l34","pdf":[60,60],"lines":[34,36],"issue":"No marked spatial realizations of the three knots or invariants distinguishing all three complementary spaces are supplied. The independent planar example only resolves the general existence claim."},
     {"id":"p060_l36","pdf":[60,60],"lines":[36,37],"issue":"The cited complement classification needs a precise class of knots and equivalence convention, plus a proof recovering the embedding type. The Chapter02 embedding definition alone is insufficient."},
     {"id":"p062_l04_nonnormal","pdf":[61,62],"lines":[31,4],"issue":"The literal functional condition forces emptiness and hence normality. A separable nonnormal example is provided under the usual Tychonoff condition instead.","counterexample":"p062_l04_nonnormal_counterexample","correction":"p062_l04_nonnormal_corrected"},
-    {"id":"p062_l04_cube","pdf":[62,62],"lines":[4,6],"issue":"The literal condition excludes even a singleton cube subspace. The characterization uses the corrected condition with closed points and the point outside the closed set.","counterexample":"p062_l04_cube_counterexample","correction":"p062_l04_cube_corrected"}
+    {"id":"p062_l04_cube","pdf":[62,62],"lines":[4,6],"issue":"The literal condition excludes even a singleton cube subspace. The characterization uses the corrected condition with closed points and the point outside the closed set.","counterexample":"p062_l04_cube_counterexample","correction":"p062_l04_cube_corrected"},
+    {"id":"p067_l13","pdf":[67,67],"lines":[13,14],"issue":"A lower bound for the pointwise supremum need not be attained by a cover member. Even on the unit interval omit the half-radius ball at its midpoint, keeping all the others. Use a strictly smaller bound. The metric compactness theorem itself is unaffected.","counterexample":"p067_l13_counterexample","correction":"p067_l13_corrected"},
+    {"id":"exercise_4_1_70_converse","pdf":[71,71],"lines":[9,11],"issue":"An empty factor makes the product vacuously sequentially compact even with a rational factor. Surjective evaluation requires an inhabited product.","counterexample":"exercise_4_1_70_converse_counterexample","correction":"exercise_4_1_70_converse_corrected"},
+    {"id":"exercise_4_1_75_factors","pdf":[71,71],"lines":[29,32],"issue":"The empty product space caused by a missing coordinate is locally compact even if a different factor is the non-locally-compact rational line. Assume all factors inhabited.","counterexample":"exercise_4_1_75_counterexample","correction":"exercise_4_1_75_factors_corrected"},
+    {"id":"exercise_4_1_75_cofinite","pdf":[71,71],"lines":[29,32],"issue":"One empty factor can mask infinitely many noncompact rational factors. A point of the product is needed to start the finite-coordinate argument.","counterexample":"exercise_4_1_75_counterexample","correction":"exercise_4_1_75_cofinite_corrected"},
+    {"id":"p079_l39","pdf":[79,79],"lines":[38,40],"issue":"If compactum means only cover-compact, the indiscrete pair admits distinct extensions of a constant map from the real line. The unique extension theorem holds under the compact Hausdorff interpretation.","counterexample":"p079_l39_counterexample","correction":"p079_l39_corrected"},
+    {"id":"p087_l19","pdf":[87,87],"lines":[17,20],"issue":"The displayed probe domain does not contain every natural number. The formula with an integer argument is ill-typed literally; evaluate at the corresponding reciprocal instead.","counterexample":"p087_l19_counterexample","correction":"p087_l17"},
+    {"id":"p089_l14","pdf":[89,89],"lines":[14,17],"issue":"The first factor is only assumed generated, not locally compact. The product argument uses generation of the first factor and local compactness of the probe and second factor.","counterexample":"p089_l14_counterexample","correction":"example_4_5_7"},
+    {"id":"p091_l20","pdf":[91,91],"lines":[20,24],"issue":"If separation means disjoint neighborhoods, failure does not imply a nondiscrete two-point subspace. A non-Hausdorff T1 space rules that out. The implication uses failure of T1 instead; the singleton theorem also has a direct diagonal proof.","counterexample":"p091_l20_counterexample","correction":"p091_l20_corrected"}
   ],
   "exclusions": [
     {"pdf":[12,12],"lines":[3,9],"reason":"Introduction and notation; the limit criterion is inventoried with the sequence supplement."},
@@ -45,6 +53,13 @@
     {"pdf":[56,56],"lines":[4,9],"reason":"Figure 3.4 restates the four point and set configurations inventoried separately under 3.2.1."},
     {"pdf":[56,56],"lines":[31,34],"reason":"Bibliography and motivation, without a specified additional counterexample."},
     {"pdf":[57,57],"lines":[4,7],"reason":"Figure 3.5 depicts the endpoint and codomain requirements already recorded as definition_3_2_3."},
-    {"pdf":[57,57],"lines":[32,35],"reason":"Preview of the equivalences in theorem_3_2_5, not a distinct extension claim."}
+    {"pdf":[57,57],"lines":[32,35],"reason":"Preview of the equivalences in theorem_3_2_5, not a distinct extension claim."},
+    {"pdf":[63,63],"lines":[3,16],"reason":"Roadmap and comparison to the Euclidean characterization recorded as corollary_4_2_7."},
+    {"pdf":[68,68],"lines":[26,31],"reason":"Introductions to the two diagrams; the individual region claims are recorded with figures 4.4 and 4.5."},
+    {"pdf":[76,76],"lines":[14,19],"reason":"Methodological discussion; the sequential counterexample and ultrafilter criterion have separate records."},
+    {"pdf":[80,80],"lines":[9,19],"reason":"Functional-analysis motivation and preview of mapping topologies developed below."},
+    {"pdf":[84,84],"lines":[21,23],"reason":"Unpursued questions about topology on the ordinary adjunction, not an assertion or assigned exercise. The generated-space result is theorem_4_5_9."},
+    {"pdf":[86,86],"lines":[29,36],"reason":"Scope, attribution and overview of the constructions in section 4.5."},
+    {"pdf":[91,91],"lines":[8,11],"reason":"Overview of closure properties; the separate statements are recorded as the parts of theorem_4_5_12."}
   ]
 }

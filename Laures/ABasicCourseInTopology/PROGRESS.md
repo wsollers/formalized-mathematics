@@ -20,7 +20,13 @@ close a false original statement.
 | 3.1 | 44 | 2 | 5 | 51 |
 | 3.2 | 75 | 3 | 7 | 85 |
 | Chapter03, PDF 50–62, printed 41–53 | 119 | 5 | 12 | 136 |
-| Book to date | 393 | 36 | 23 | 452 |
+| 4.1 | 72 | 3 | 4 | 79 |
+| 4.2 | 27 | 0 | 0 | 27 |
+| 4.3 | 29 | 0 | 1 | 30 |
+| 4.4 | 32 | 2 | 0 | 34 |
+| 4.5 | 52 | 2 | 3 | 57 |
+| Chapter04, PDF 63–92, printed 55–84 | 212 | 7 | 8 | 227 |
+| Book to date | 605 | 43 | 31 | 679 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -57,7 +63,21 @@ and repaired equivalences. The twelve open records consist of:
 - Two claims made with the unrestricted complete regularity definition.
   The nonnormal example and cube criterion use the corrected convention.
 
+Chapter04 covers compactness, proper maps, products and filters, mapping
+spaces, locally-compactly generated spaces and weak Hausdorff reflection.
+Exercises 64–81 have 29 exercise records, 26 with unverified drafts. Eight
+original statements or proof steps remain open, with separate repairs:
+
+- A supremal clearance need not give a Lebesgue radius at equality.
+- The converse in Exercise 70 and the two conclusions of Exercise 75 need
+  an inhabited product. A single empty factor hides arbitrary bad factors.
+- The extension statement for the evaluation closure needs a Hausdorff
+  target if compactness otherwise means only the cover condition.
+- The reciprocal probe's printed argument, the first factor's claimed
+  local compactness, and the two-point argument read with disjoint
+  neighborhoods need the qualifications in the issue ledger.
+
 The detailed inventory and exclusions are in `coverage/manifest.json` and
-`coverage/issues.json`. Across three chapters 109 of 114 exercise records
-have unverified drafts. Next: Chapter04, PDF 63–92. Chapters 04–11,
+`coverage/issues.json`. Across four chapters 135 of 143 exercise records
+have unverified drafts. Next: Chapter05, PDF 93–108. Chapters 05–11,
 including the outlook, are not yet included in the totals.

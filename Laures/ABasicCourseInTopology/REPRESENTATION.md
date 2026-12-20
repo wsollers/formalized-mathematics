@@ -110,3 +110,40 @@ Neither status indicates successful elaboration.
   continuum many isolated labels in a closed slice. For Exercises 58–60
   use continuous maps (including sections), the Chapter02 fiber product
   and the pushout collapse, including its extra point in the empty case.
+
+## Chapter04
+
+- `CompactSpace` and `IsCompact` mean the open-cover condition alone.
+  Use `LocallyCompactSpace` for a basis of compact neighborhoods, not just
+  one compact neighborhood at each point. The latter suffices under
+  `T2Space`. Normality is still `T4Space`. At infinity in `OnePoint X` the
+  complement must be **both** compact and closed in `X`.
+- Compactness and the closed-projection criterion can be tested within
+  the carrier universe. `IsProperMap` is related explicitly to continuity,
+  closedness and compact fibers. For the strip projection the target circle
+  represents the endpoint quotient by Chapter02's `example_2_4_7`.
+- Capped clearance is one when the complement is empty, not Mathlib's
+  real-valued distance to the empty set. The separate radius repair uses
+  half the uniform lower bound. `SeqCompactSpace` uses strictly increasing
+  subsequence indices. Decimal position zero is the first fractional digit;
+  the ternary avoidance condition includes exponent zero, testing the
+  original middle third. Reciprocal points are indexed by `1/(n+1)`.
+- A proper filter is a `Filter` with `NeBot`; refinement reverses inclusion
+  of member families. A `FilterBasis` must also exclude the empty set.
+  The evaluation closure is a subspace of the full interval cube. Its map
+  is an embedding under the Chapter03 `T35Space` convention. Extension to
+  compact Hausdorff targets is distinguished from unrestricted compactness.
+- `C(X,Y)` has the compact-open topology. Exercise 80 uses `Prop` with
+  its Sierpinski topology to distinguish coordinate continuity from
+  continuity of the inverse pairing. Exercise 81 uses the Chapter02
+  collapse of the integers and a closed saturated union of graphs indexed
+  by naturals; the rational variable approaches irrational centers.
+- `LocalProbe` ranges over locally compact spaces in the carrier universe
+  without imposing Hausdorffness. `KSpace` uses `WithGeneratedByTopology`;
+  `KProd` generates the ordinary product. `ProbeMap` first induces a
+  topology by restriction into compact-open map spaces. `KHom` then
+  generates that topology, not the original compact-open topology.
+  `WeakDiagonal` includes generation and tests the diagonal in `KProd`.
+  Reflection uses the quotient by the intersection of all relations closed
+  in that generated square. The arrow laws, natural projection and hom-set
+  equivalence are stated on bundled continuous maps.
