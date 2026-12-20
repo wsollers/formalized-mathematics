@@ -472,3 +472,43 @@ aliases do not count as extra source items.
   Layer pairs index the summable-valued maps in the metrization proof.
   For §10.3 Problem 202 the layers instead use finite incidence
   patterns of closed refinements on the given cover pieces.
+
+## Chapter 11
+
+- A connector assignment is a relation containing the diagonal.
+  In a fixed uniform space a uniform connector is an entourage.
+  `UniformityLaws` includes properness of the filter, as in Chapter 3;
+  the converse basis and diagonal-filter tests use a nonempty carrier.
+  `UniformSpace` itself can also describe empty subspaces.
+- `ball x U` fixes the first coordinate. `Expansion U A` takes the union
+  of these sections over `A`. Mathlib's `U ○ V` traverses `U` first;
+  `ConnectorComposition U V` traverses `V` first. Vertical closure
+  closes each section, not the relation in the product. In the slit
+  example the expanding metric strip is open at its radius.
+- `u ≤ v` means `u` is uniformly finer. Topological strength compares
+  only the induced topologies, and equivalence in this chapter means
+  their equality unless explicitly qualified. Thus `SupUniformity`
+  uses an infimum, and `WeakUniformFamily` takes an infimum of pullbacks.
+  The final uniformity instead tests maps out of a quotient.
+- Cauchy bases use the Chapter 3 generated filter. A Cauchy net uses
+  `atTop`; a one-point-per-member selection is not the canonical net
+  indexing both members and points. `ChainBounded` counts positive
+  lengths by `n + 1`, with ambient finite centers. It is distinct from
+  both total boundedness and boundedness for one chosen distance.
+  For the converse real-function test, a coarser gauge detects failed
+  finite chain covers and disjoint regions support unbounded peaks.
+- Alpha and beta pull back along the one-point and Stone–Čech maps.
+  `RealUniformity` uses all continuous real tests, not just bounded
+  ones. The corresponding completions use Chapter 8's canonical
+  embeddings, including the map into `Upsilon`.
+- A semimetric is a `PseudoMetricSpace`. Countable generation concerns
+  the entourage filter, not a basis for the underlying topology. In
+  the dyadic construction the universal relation is level zero and
+  `levels n` is level `n + 1`. Finite chains use lists of intermediate
+  vertices; the two endpoints are supplied separately.
+- A completion is a dense **uniform embedding** into a complete space.
+  Pure Cauchy filters and the closed image in a product of Chapter 9
+  sequence completions retain distinct inseparable points. `Gamma`
+  is reserved for the separated case, where comparison equivalences
+  agree on the source. Neumann completeness tests closed totally
+  bounded subsets, independently of sequential completeness.

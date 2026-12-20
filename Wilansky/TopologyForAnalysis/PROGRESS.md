@@ -60,7 +60,13 @@ not successful proof checks. Wilansky is an opt-in draft library.
 | 10.2 | 107 | 10 | 7 | 124 |
 | 10.3 | 28 | 6 | 0 | 34 |
 | Chapter10, PDF 205–219, printed 185–199 | 188 | 20 | 8 | 216 |
-| Cumulative | 2863 | 220 | 109 | 3192 |
+| 11.1 | 101 | 18 | 1 | 120 |
+| 11.2 | 44 | 8 | 1 | 53 |
+| 11.3 | 100 | 4 | 0 | 104 |
+| 11.4 | 93 | 11 | 0 | 104 |
+| 11.5 | 69 | 6 | 0 | 75 |
+| Chapter11, PDF 220–256, printed 200–236 | 407 | 47 | 2 | 456 |
+| Cumulative | 3270 | 267 | 111 | 3648 |
 
 ## Chapter 1
 
@@ -373,6 +379,32 @@ and a corrected result or criterion:
   coverage, complete regularity, least versus well-ordered
   neighborhoods, and openness of refinements.
 
+## Chapter 11
+
+The 37 rendered pages cover uniformities, uniform continuity, Cauchy
+filters and nets, uniformization, metrization and completion. Locators
+follow the numbered text layer, using the mathematical body when labels
+are detached. The 29 modules are drafts. **Lean was not run and the
+proofs remain unverified.**
+
+All 163 numbered problems are inventoried: 65 ordinary, 78 in the 100
+series and 20 in the 200 series. The 233 problem records (222 implemented,
+11 referenced) count parts separately. Definitions, hints and notes with
+independent content have additional records.
+
+| Section | Ordinary | Supplementary |
+|---|---|---|
+| 11.1 | 1–17 | 101–119, 201–204 |
+| 11.2 | 1–10 | 101–112, 201–203 |
+| 11.3 | 1–22 | 101–110, 201–208 |
+| 11.4 | 1–13 | 101–125, 201–202 |
+| 11.5 | 1–3 | 101–112, 201–203 |
+
+Two literal claims remain open, each with a counterexample and a
+separate repair. In §11.1 Example 3 the expanded section omits its
+upper endpoint. In §11.2 Problem 10 the proposed power is not real
+everywhere; the polynomial retraction solves the problem independently.
+
 See [the inventory](coverage/manifest.json) and [issues and exclusions](coverage/issues.json).
-Chapters 11–14 and the appendix remain. Next: Chapter11, PDF 220–256,
-printed 200–236.
+Chapters 12–14 and the appendix remain. Next: Chapter12, PDF 257–297,
+printed 237–277.

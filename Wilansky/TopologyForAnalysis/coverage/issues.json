@@ -108,7 +108,9 @@
     {"id":"problem_10_2_9","pdf":[215,215],"lines":[20,23],"issue":"A closed locally finite family need not cover. Even the empty family meets the local hypotheses for the indiscrete and discrete topologies on a pair. Adding coverage makes pasting applicable.","counterexample":"problem_10_2_9_counterexample","correction":"problem_10_2_9_corrected"},
     {"id":"problem_10_2_108","pdf":[215,215],"lines":[50,55],"issue":"Complete regularity is absent from the inheritance claim. In the fork example the common vertex forces constant real tests; deleting it leaves a regular closed sum of pairs with an unbounded row index. Complete regularity suffices.","counterexample":"problem_10_2_108_counterexample","correction":"problem_10_2_108_corrected"},
     {"id":"problem_10_2_119","pdf":[216,216],"lines":[50,51],"issue":"An isolated point need not have linearly ordered neighborhoods. Existence of a least neighborhood, rather than well-ordering, is equivalent to isolation under T1.","counterexample":"problem_10_2_119_counterexample","correction":"problem_10_2_119_corrected"},
-    {"id":"problem_10_2_121","pdf":[216,216],"lines":[57,60],"issue":"A refinement is not required to be open. The singleton covers of the line refine each scale but are not a topological basis. Arbitrary refinements give pointwise containment, and open refinements give a basis.","counterexample":"problem_10_2_121_counterexample","correction":"problem_10_2_121_corrected"}
+    {"id":"problem_10_2_121","pdf":[216,216],"lines":[57,60],"issue":"A refinement is not required to be open. The singleton covers of the line refine each scale but are not a topological basis. Arbitrary refinements give pointwise containment, and open refinements give a basis.","counterexample":"problem_10_2_121_counterexample","correction":"problem_10_2_121_corrected"},
+    {"id":"example_11_1_3_expansion","pdf":[225,225],"lines":[8,10],"issue":"The asserted zero section includes 5/8, but reaching it from a point at most 1/2 requires distance at least 1/8. The expanding strip uses strict inequality. The corrected section excludes 5/8; the separate claim about 3/4 is unaffected.","counterexample":"example_11_1_3_counterexample","correction":"example_11_1_3_corrected"},
+    {"id":"problem_11_2_10_hint","pdf":[232,232],"lines":[24,24],"issue":"An ordinary real power of a negative base is not defined for every prescribed exponent: at (-1,1/2) the exponent is 3/2. The problem itself is solved using a polynomial retraction fixing the axis and restricting to squaring at height one.","counterexample":"problem_11_2_10_hint_counterexample","correction":"problem_11_2_10"}
   ],
   "exclusions": [
     {"pdf":[21,21],"lines":[1,14],"reason":"Introduction and detached column labels. Mathematical entries are located by their explanatory column."},
@@ -234,6 +236,13 @@
     {"pdf":[216,216],"lines":[1,19],"reason":"Running title and displaced labels; the detached first words of 121 belong with lines 57–60. The opening continuation of 112 is indexed from the preceding page."},
     {"pdf":[217,217],"lines":[26,27],"reason":"Qualitative comment and literature pointer about the decomposition, with no additional precise property stated."},
     {"pdf":[217,217],"lines":[30,34],"reason":"Heading, historical attribution and preview of the criterion formalized at Theorem 10.3.1."},
-    {"pdf":[218,218],"lines":[45,46],"reason":"Comparison of proof strategies only."}
+    {"pdf":[218,218],"lines":[45,46],"reason":"Comparison of proof strategies only."},
+    {"pdf":[220,220],"lines":[11,15],"reason":"Historical attribution and motivation for using relations rather than real-valued distances. The topological group observation has its own entry."},
+    {"pdf":[222,222],"lines":[28,33],"reason":"Cross-references to proofs and a preview of the next chapter. The distance-strip calculation is indexed at Problem 11.1.6."},
+    {"pdf":[225,225],"lines":[11,13],"reason":"Discussion of possible conventions for orienting sections. Horizontal and vertical closure laws are indexed separately."},
+    {"pdf":[229,229],"lines":[52,55],"reason":"Comparison with earlier continuity tests; the precise criteria appear with Theorem 11.2.1 and the corresponding problems."},
+    {"pdf":[239,239],"lines":[40,44],"reason":"Preview of the two characterizations recorded at p250_l43 and p247_l43. The separated versions have independent entries."},
+    {"pdf":[250,250],"lines":[17,22],"reason":"Pointers to special cases and further literature, with no further statement."},
+    {"pdf":[254,254],"lines":[28,31],"reason":"Convention about compatibility in the ensuing exercises, reflected in their hypotheses and constructions."}
   ]
 }
