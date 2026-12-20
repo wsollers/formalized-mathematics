@@ -204,7 +204,72 @@ theorem exercise_5_6_6_a (x v : Fin 3 → ℝ → ℝ) (mass : 0 < m) (spring : 
     rw [shiftedOscillator mass spring (motion j) start t, atCenter]
     ring
 
--- 326:10-11 open exercise exercise_5_6_6_b | Show the vector trajectory is a linear image of the unit circle and distinguish its fundamental period from the constant case.
+-- 326:10-11 exercise SpatialEllipse | The full orbit is a linear image of the unit circle, possibly a segment or a point.
+theorem exercise_5_6_6_b (x v : Fin 3 → ℝ → ℝ) (mass : 0 < m) (spring : 0 < k)
+    (motion : ∀ i, p319_l28 m k 0 (x i) (v i)) (start : ℝ) :
+    let frequency := √(k/m)
+    let orbit := fun t i => x i t
+    let ellipse := fun point : ℝ × ℝ => fun i =>
+      x i start * point.1 + v i start / frequency * point.2
+    range orbit = ellipse '' {point : ℝ × ℝ | point.1^2 + point.2^2 = 1} ∧
+    Function.Periodic orbit (2*π/frequency) ∧
+    ((∀ t i, x i t = 0) ∨
+      IsLeast {period : ℝ | 0 < period ∧ Function.Periodic orbit period} (2*π/frequency)) := by
+  intro frequency orbit ellipse
+  have frequencyPositive : 0 < frequency := by unfold frequency; positivity
+  have phase (t : ℝ) :
+      orbit t = ellipse (cos (frequency*(t-start)), sin (frequency*(t-start))) :=
+    funext fun i => shiftedOscillator mass spring (motion i) start t
+  have revolution : Function.Periodic orbit (2*π/frequency) := by
+    intro t
+    rw [phase, phase t, show frequency*(t+2*π/frequency-start) =
+      frequency*(t-start)+2*π by field_simp; ring, cos_add_two_pi, sin_add_two_pi]
+  refine ⟨?_, revolution, ?_⟩
+  · ext point
+    constructor
+    · rintro ⟨t, rfl⟩
+      exact ⟨(cos (frequency*(t-start)), sin (frequency*(t-start))),
+        cos_sq_add_sin_sq (frequency*(t-start)), (phase t).symm⟩
+    rintro ⟨⟨a,b⟩, onCircle, rfl⟩
+    change a^2+b^2 = 1 at onCircle
+    let direction : ℂ := ⟨a,b⟩
+    have unit : ‖direction‖ = 1 := by
+      have square : ‖direction‖^2 = 1 := by
+        rw [Complex.sq_norm, Complex.normSq_apply]
+        change a*a+b*b = 1
+        simpa only [sq] using onCircle
+      nlinarith [norm_nonneg direction]
+    have horizontal : cos direction.arg = a := by
+      simpa only [unit, one_mul] using Complex.norm_mul_cos_arg direction
+    have vertical : sin direction.arg = b := by
+      simpa only [unit, one_mul] using Complex.norm_mul_sin_arg direction
+    refine ⟨start+direction.arg/frequency, ?_⟩
+    rw [phase, add_sub_cancel_left, mul_div_cancel₀ _ frequencyPositive.ne', horizontal, vertical]
+  by_cases rest : ∀ t i, x i t = 0
+  · exact Or.inl rest
+  obtain ⟨t, moving⟩ := not_forall.mp rest
+  obtain ⟨i, displaced⟩ := not_forall.mp moving
+  refine Or.inr ⟨⟨by positivity, revolution⟩, ?_⟩
+  rintro period ⟨positive, repeats⟩
+  -- Opposite time shifts cancel the velocity term, even for a degenerate ellipse.
+  have forward := shiftedOscillator mass spring (motion i) t (t+period)
+  have backward := shiftedOscillator mass spring (motion i) t (t-period)
+  change Function.Periodic orbit period at repeats
+  rw [show x i (t+period) = x i t from congrFun (repeats t) i, add_sub_cancel_left] at forward
+  rw [show x i (t-period) = x i t from congrFun (repeats.sub_eq t) i,
+    show t-period-t = -period by ring, mul_neg, cos_neg, sin_neg] at backward
+  have fullTurn : cos (frequency*period) = 1 := by
+    apply mul_left_cancel₀ displaced
+    unfold frequency
+    linarith only [forward, backward]
+  by_contra! shorter
+  have shortPhase : frequency*period < 2*π := by
+    rw [mul_comm]
+    exact (lt_div_iff₀ frequencyPositive).mp shorter
+  have positivePhase := mul_pos frequencyPositive positive
+  exact positivePhase.ne' ((cos_eq_one_iff_of_lt_of_lt
+    ((neg_lt_zero.mpr two_pi_pos).trans positivePhase) shortPhase).mp fullTurn)
+
 -- 326:12-12 exercise SpatialEnergy | Sum the scalar conservation laws across spatial coordinates.
 theorem exercise_5_6_6_c (x v : Fin 3 → ℝ → ℝ) (hm : 0 < m)
     (h : ∀ i, p319_l28 m k 0 (x i) (v i)) (s t : ℝ) :
@@ -263,6 +328,7 @@ abbrev LayerMismatch := @exercise_5_6_4_a_obstruction
 abbrev AttenuationLaw := @exercise_5_6_4_a_corrected
 abbrev WaterTransmission := @exercise_5_6_4_b
 abbrev SpatialPlane := @exercise_5_6_6_a
+abbrev SpatialEllipse := @exercise_5_6_6_b
 abbrev SpatialEnergy := @exercise_5_6_6_c
 abbrev SpatialUniqueness := @exercise_5_6_6_d
 abbrev ComplexHarmonicModes := @exercise_5_6_7_a
