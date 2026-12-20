@@ -340,7 +340,6 @@ theorem p326_l24 (z v : ℂ) :
       have midpoint : harmonicPoint z v (π/4) = (z+v) * ↑(√2/2 : ℝ) := by
         rw [harmonicPoint, cos_pi_div_four, sin_pi_div_four, add_mul]
       have equalSquares := congrArg (fun r : ℝ => r^2) equalLength
-      dsimp only at diagonal equalSquares
       rw [midpoint, norm_mul, mul_pow, Complex.norm_real, Real.norm_eq_abs, sq_abs, div_pow,
         sq_sqrt (by norm_num : (0:ℝ) ≤ 2)] at diagonal
       simp only [Complex.sq_norm, Complex.normSq_apply, Complex.add_re, Complex.add_im] at diagonal equalSquares
