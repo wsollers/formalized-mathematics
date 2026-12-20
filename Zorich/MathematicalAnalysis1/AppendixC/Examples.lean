@@ -52,6 +52,21 @@ theorem problem_c_2_2_a (h : α.HolderConjugate β) (t : ℝ) :
     ring
 abbrev ClosedRayPowerDual := @problem_c_2_2_a
 
+-- 282:59-68 The closed ray includes zero. Negative slopes attain the
+-- maximum at the endpoint, while positive slopes have the interior optimizer.
+theorem p282_l59 (h : α.HolderConjugate β) (t : ℝ) :
+    let F := fun x : ℝ => x^α / α
+    let u := (max t 0)^(β-1)
+    let D := Chapter05.exercise_5_4_8 (Ici 0) F
+    t ∈ D.1 ∧ D.2 t = (max t 0)^β / β ∧
+      u ∈ Ici (0:ℝ) ∧ IsGreatest ((fun x => t*x-F x) '' Ici 0) (t*u-F u) := by
+  intro F u D
+  obtain ⟨ht,hu,e,v⟩ := problem_c_2_2_a h t
+  refine ⟨ht,e.trans v,hu,⟨u,hu,rfl⟩,?_⟩
+  rintro _ ⟨x,hx,rfl⟩
+  exact (le_csSup ht (mem_image_of_mem (fun y => t*y-F y) hx)).trans_eq e
+abbrev AttainedPowerConjugate := @p282_l59
+
 -- (C.5) follows from contact and (C.2), without using Young to compute the supremum.
 theorem problem_c_2_2_a_young (h : α.HolderConjugate β) (ha : 0 ≤ a) (hb : 0 ≤ b) :
     a*b ≤ a^α/α + b^β/β := by

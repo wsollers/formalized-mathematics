@@ -1,30 +1,30 @@
 # Remaining work on the four analysis books
 
-Snapshot: [15 December 2026, `9417142`][snapshot]. All four books have been
-read through their final mathematical units. The snapshot records draft
-coverage before compilation. The global [Lake build][lake] includes all 863
+All four books have been read through their final mathematical units.
+The figures below include proof work since the [initial inventory][snapshot].
+The global [Lake build][lake] includes all 863
 Lean modules under the four book directories through their author roots.
 [GitHub Actions][ci] runs that build on each push. A passing build verifies
 the statements as formalized. The issue records below track which original
 readings still need a proof, a source check, or a comparison of hypotheses.
 
-**Start the proof work with Zorich §5.3.** Its endpoint Taylor result and
-coefficient uniqueness argument support several later exercises. For
+**Next in Zorich §5.3** — use the endpoint Taylor theorem and coefficient
+uniqueness to prove the local expansions. For
 source recovery, start with Bartle and Sherbert's damaged scan on PDF
 pages 328 and 344.
 
 | Author and progress notes | Written | Reused | Open | Main issue |
 |---|---:|---:|---:|---|
 | [Tao][tao] | 2,701 | 83 | 55 | One converse still lacks a proof from the stated assumption. |
-| [Zorich][zorich] | 3,246 | 212 | 348 | Most missing arguments are in differential calculus. Some applications lack model assumptions. |
+| [Zorich][zorich] | 3,252 | 212 | 342 | Most missing arguments are in differential calculus. Some applications lack model assumptions. |
 | [Bridger][bridger] | 2,684 | 216 | 202 | Fourier convergence and the distinction between classical existence and constructive data. |
 | [Bartle and Sherbert][bartle] | 3,593 | 116 | 102 | Disputed readings and two scan defects; no separate missing proof identified. |
-| **Total** | **12,224** | **627** | **707** | **13,558 source records** |
+| **Total** | **12,230** | **627** | **701** | **13,558 source records** |
 
 An open record means the **original reading** has not been established.
 It may be false, ambiguous, missing a hypothesis, or genuinely unproved.
 A counterexample to one proof step need not refute the theorem. A correction
-can solve a different problem. Do not count the 707 records as missing proofs
+can solve a different problem. Do not count the 701 records as missing proofs
 or as errors by the authors.
 
 ## Tao — isolate the assumption in Exercise 8.4.3
@@ -52,27 +52,22 @@ cannot be justified in that base, leave the converse open.
 
 [Chapter and appendix notes][zorich] · [Issue records][zorich-issues] · [Source IDs and files][zorich-manifest]
 
-Of 348 open records, 217 have both an obstruction and a correction, five
-have only an obstruction, and one has only a correction. Of the other 125,
-three have later drafts. **122 records lack such a follow-up**, not
-necessarily 122 distinct theorems.
+Of 342 open records, 217 have both an obstruction and a correction, five
+have only an obstruction, and one has only a correction. The remaining
+119 records include proofs, missing assumptions and interpretation questions.
 
-### Reconcile three existing drafts before writing new proofs
+The [Taylor proofs][taylor] recover coefficients on a punctured domain
+and establish the one-sided vanishing estimate and Peano theorem.
+[Appendix C][dual] gives an explicit maximizer for `p282_l59`.
+[Appendix F][coordinates] puts the given coordinates first in
+`exercise_8_6_4_c` and constructs the regular-level charts of `p540_l33`.
+The deficient-rank case remains open.
 
-| Earlier ID | Later draft | What to check |
-|---|---|---|
-| `p282_l59` | [`problem_c_2_2_a`][dual] | Attainment on the nonnegative ray, including zero and nonpositive slopes. |
-| `exercise_8_6_4_c` | [`p614_l35_patch`][coordinates] | The given differentials come last. Account for the coordinate order and the exercise's restriction on using the rank theorem. |
-| `p540_l33` | [`p614_l36`][coordinates] | Match the regular zero set, differentiability order and ambient cube charts. Full row rank is not the deficient-rank case. |
-
-Cross-link the original and later IDs. Record any remaining difference in
-hypotheses or conclusion rather than marking a broader statement proved.
-
-### Work through the 122 records
+### Work through the remaining records
 
 | Scope | Records | What to do |
 |---|---:|---|
-| Chapter 5, §§5.2–5.3 | 41 | In [Taylor.lean][taylor], use `p200_l13` to recover coefficients successively on a punctured accumulating domain (`proposition_5_3_3`). Prove the one-sided vanishing estimate `lemma_5_3_2`, then `proposition_5_3_4` without assuming a continuous highest derivative. Revisit the log-cosine examples, interpolation with multiplicities and finite differences. |
+| Chapter 5, §§5.2–5.3 | 38 | Revisit the log-cosine examples, interpolation with multiplicities and finite differences. |
 | Chapter 5, §§5.4–5.6 | 31 | Separate reverse inequalities and equality cases from sign charts and divergent-denominator limits. For complex series prove the radius and termwise differentiation claims. For motion problems state the physical data, time change and collision exclusions before deriving an orbit. |
 | Chapter 5, §5.7 and Chapter 6 | 18 | Complete the rational decomposition, coefficient system and substitutions on intervals excluding poles. For `p390_l48` and `p403_l43`, define the class of elementary primitives and prove a differential-algebraic obstruction. A series expansion or a special elliptic parameter does not prove non-elementarity. |
 | Chapter 8 | 20 | For [`theorem_8_6_2`][rank], select an invertible minor, permute input and output coordinates independently and assemble the two local charts. Reuse one spherical determinant argument for `p522_l11` and `exercise_8_6_1`. Separate the two modeling questions on PDF 470: overflow needs rim height; settling needs a particle and boundary-flow model. |
@@ -83,7 +78,7 @@ not a checked dependency. The two references to the transcendence of
 `e` (`p124_l55` and `p253_l45`) also need only one proof.
 
 To reproduce these counts, select Zorich issue records with neither a
-`counterexample` nor a `correction`, then set aside the three IDs above.
+`counterexample` nor a `correction`.
 Also review the **linked** partial answers, especially `exercise_5_7_1_a`,
 `exercise_5_7_4_b` and `exercise_5_7_5_j`: an invalid printed case does not
 settle the remaining integration constructions.

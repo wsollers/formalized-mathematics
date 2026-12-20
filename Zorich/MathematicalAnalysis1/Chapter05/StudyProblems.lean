@@ -475,7 +475,7 @@ theorem exercise_5_4_8_d_corrected {I : Set ℝ} (hx : x ∈ I)
 -- 282:59-68 exercise YoungFromPowers | The resulting nonnegative power inequality including both axes.
 abbrev exercise_5_4_8_e := @Real.young_inequality_of_nonneg
 
--- 282:59-68 open claim p282_l59 | Establish the conjugate of x^p/p on the positive closed ray by attaining equality at x=t^(q−1), rather than only citing Young.
+-- 282:59-68 AttainedPowerConjugate | See AppendixC.Examples.p282_l59 for the maximizing argument on the closed ray.
 -- 283:4-9 exercise ExponentialDual | The logarithmic conjugate on t>0 and its supporting inequality.
 theorem exercise_5_4_8_f (hp : 0 < p) :
     (exercise_5_4_8 univ exp).2 p = p*log (p/exp 1) ∧

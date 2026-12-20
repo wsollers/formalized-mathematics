@@ -243,6 +243,55 @@ theorem p614_l36 {F : Point m → Point n} {s : Set (Point m)} {p : ℕ∞ω}
   exact (and_iff_right (t hy)).trans (eq y)
 abbrev RegularLevelAsCubeSurface := @p614_l36
 
+-- Put the prescribed block first, and append the kernel coordinates. The
+-- coordinate permutation is linear, so no constant-rank normal form is needed.
+theorem exercise_8_6_4_c {F : Point (k+n) → Point n} {x : Point (k+n)}
+    {s : Set (Point (k+n))} (o : IsOpen s) (hx : x ∈ s)
+    (c : ContDiffOn ℝ 1 F s) (rank : finrank ℝ (fderiv ℝ F x).range = n) :
+    ∃ P : Point (k+n) →L[ℝ] Point k, ∀ᶠ y in 𝓝 x,
+      let G := fun z => (F z, P z)
+      (fderiv ℝ G y).IsInvertible ∧ definition_8_6_2 G y := by
+  obtain ⟨P,U,V,g,xu,us,inv,chart,_⟩ := p614_l35_patch one_ne_zero o hx c rank
+  let φ := fun y => EuclideanSpace.finAddEquivProd.symm (P y, F y)
+  let T : Point (k+n) ≃L[ℝ] Point n × Point k :=
+    EuclideanSpace.finAddEquivProd.toContinuousLinearEquiv.trans
+      (ContinuousLinearEquiv.prodComm ℝ _ _)
+  let G := fun z => (F z, P z)
+  have eq : G = T ∘ φ := by
+    funext y
+    simp [G, T, φ]
+  refine ⟨P, ?_⟩
+  filter_upwards [chart.1.mem_nhds xu] with y hy
+  obtain ⟨L,hL⟩ := inv y hy
+  have d : HasFDerivAt φ L.toContinuousLinearMap y := by
+    rw [hL]
+    exact ((chart.2.2.2.2.2.2.1.contDiffAt (chart.1.mem_nhds hy)).differentiableAt
+      one_ne_zero).hasFDerivAt
+  have dg : fderiv ℝ G y = (L.trans T).toContinuousLinearMap := by
+    rw [eq]
+    exact (T.hasFDerivAt.comp y d).fderiv
+  refine ⟨⟨L.trans T, dg.symm⟩, proposition_8_6_1_a G y
+    ((c.contDiffAt (o.mem_nhds (us hy))).prodMk P.contDiff.contDiffAt) ?_⟩
+  unfold p523_l10
+  have top : (fderiv ℝ G y).range = ⊤ := by
+    rw [dg]
+    exact LinearMap.range_eq_top.mpr (L.trans T).surjective
+  rw [top, finrank_top]
+abbrev AppendIndependentCoordinates := @exercise_8_6_4_c
+
+-- Translation handles a regular level at an arbitrary target value.
+theorem p540_l33 {F : Point m → Point n} {s : Set (Point m)} {p : ℕ∞ω}
+    (hp : p ≠ 0) (mn : n ≤ m) (o : IsOpen s) (c : ContDiffOn ℝ p F s)
+    (b : Point n) (rank : ∀ x ∈ s, F x = b → finrank ℝ (fderiv ℝ F x).range = n) :
+    definition_8_7_1 p (m-n) {x ∈ s | F x = b} := by
+  have h := p614_l36 hp mn o (c.sub (contDiffOn_const (c := b))) (by
+    intro x hx e
+    change finrank ℝ (fderiv ℝ (fun y => F y - b) x).range = n
+    rw [fderiv_sub_const]
+    exact rank x hx (sub_eq_zero.mp e))
+  simpa only [sub_eq_zero] using h
+abbrev RegularConstraintSurface := @p540_l33
+
 theorem problem_f_6_b_smooth {F : Point m → Point n} {p : ℕ∞ω} (mn : n < m)
     (hp : p ≠ 0) (c : ContDiff ℝ p F)
     (z : F 0 = 0) (rank : ∀ x, finrank ℝ (fderiv ℝ F x).range = n) :

@@ -185,9 +185,90 @@ theorem p244_l08 (x : ℝ) :
   intro hx
   exact expNegInvGlue.pos_of_pos (sq_pos_of_ne_zero hx)
 
--- 244:22-62 open proposition proposition_5_3_3 | Prove coefficient uniqueness by successively removing lower terms on the deleted accumulating domain, for every degree, using p200_l13.
--- 245:4-24 open proposition proposition_5_3_4 | Peano at an endpoint assumes only existence there through order n; the Cⁿ estimate below is a separate special case.
--- 245:25-246:18 open lemma lemma_5_3_2 | Still need induction for the vanishing-jet estimate at a one-sided endpoint, choosing a smaller segment for lower derivatives and using an intermediate point tending to the endpoint.
+-- Discard one highest-order term, then iterate down to the requested degree.
+private lemma truncatePeano (c : ℕ → ℝ)
+    (h : (fun x => f x - ∑ i ∈ Finset.range (n+1), c i * (x-a)^i)
+      =o[approach E a] (fun x => (x-a)^n)) (k : ℕ) (hk : k ≤ n) :
+    (fun x => f x - ∑ i ∈ Finset.range (k+1), c i * (x-a)^i)
+      =o[approach E a] (fun x => (x-a)^k) := by
+  induction n with
+  | zero => obtain rfl := Nat.eq_zero_of_le_zero hk; exact h
+  | succ n ih =>
+    rcases hk.eq_or_lt with rfl | lt
+    · exact h
+    apply ih _ (Nat.le_of_lt_succ lt)
+    have ht : Tendsto (fun x => x-a) (approach E a) (𝓝 0) := by
+      have hid : Tendsto id (approach E a) (𝓝 a) := tendsto_id.mono_left nhdsWithin_le_nhds
+      simpa using hid.sub_const a
+    have hp : (fun x => (x-a)^(n+1)) =o[approach E a] (fun x => (x-a)^n) :=
+      (isLittleO_pow_pow (Nat.lt_succ_self n)).comp_tendsto ht
+    simpa only [Finset.sum_range_succ, ← sub_sub, sub_add_cancel] using
+      (h.trans hp).add (hp.const_mul_left (c (n+1)))
+
+-- 244:22-62 proposition UniquePeanoCoefficients | Extract each coefficient on the deleted domain.
+theorem proposition_5_3_3 (ha : accum E a) (c d : ℕ → ℝ)
+    (hc : (fun x => f x - ∑ i ∈ Finset.range (n+1), c i * (x-a)^i)
+      =o[approach E a] (fun x => (x-a)^n))
+    (hd : (fun x => f x - ∑ i ∈ Finset.range (n+1), d i * (x-a)^i)
+      =o[approach E a] (fun x => (x-a)^n)) :
+    ∀ k ≤ n, c k = d k := by
+  letI : (approach E a).NeBot := ha
+  intro k
+  induction k using Nat.strong_induction_on with
+  | h k ih =>
+    intro hk
+    let P (x : ℝ) := ∑ i ∈ Finset.range k, c i * (x-a)^i
+    have eq (x) : P x = ∑ i ∈ Finset.range k, d i * (x-a)^i := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      rw [ih i (Finset.mem_range.mp hi) (by have := Finset.mem_range.mp hi; omega)]
+    apply tendsto_nhds_unique (p200_l13 (f := f) (E := E) (a := a) k P (c := c k) ?_)
+      (p200_l13 k P (c := d k) ?_)
+    · simpa only [P, Finset.sum_range_succ, ← sub_sub] using truncatePeano c hc k hk
+    · simp_rw [eq]
+      simpa only [Finset.sum_range_succ, ← sub_sub] using truncatePeano d hd k hk
+
+-- 245:25-246:18 lemma VanishingJetEstimate | The final derivative is needed only at the center.
+theorem lemma_5_3_2 (hs : Convex ℝ E) (ha : a ∈ E) (F : ℕ → ℝ → ℝ)
+    (hz : ∀ i ≤ n+1, F i a = 0)
+    (hd : ∀ i < n, ∀ᶠ x in 𝓝[E] a, HasDerivWithinAt (F i) (F (i+1) x) E x)
+    (ht : HasDerivWithinAt (F n) (F (n+1) a) E a) :
+    F 0 =o[𝓝[E] a] (fun x => (x-a)^(n+1)) := by
+  induction n generalizing F with
+  | zero =>
+    simpa only [hz 0 (by omega), hz 1 (by omega), smul_zero, sub_zero, Nat.zero_add, pow_one] using
+      hasDerivWithinAt_iff_isLittleO.mp ht
+  | succ n ih =>
+    have h1 : F 1 =o[𝓝[E] a] (fun x => (x-a)^(n+1)) :=
+      ih (fun i => F (i+1)) (fun i hi => hz _ (by omega)) (fun i hi => hd _ (by omega)) ht
+    obtain ⟨r,hr,hder⟩ := Metric.mem_nhdsWithin_iff.mp (hd 0 (Nat.succ_pos n))
+    have he : 𝓝[Metric.ball a r ∩ E] a = 𝓝[E] a :=
+      nhdsWithin_inter_of_mem (mem_nhdsWithin_of_mem_nhds (Metric.ball_mem_nhds a hr))
+    rw [← he] at h1 ⊢
+    have hl := ((convex_ball a r).inter hs).isLittleO_pow_succ_real
+      ⟨Metric.mem_ball_self hr, ha⟩
+      (f := F 0) (fun x hx => (hder hx).mono inter_subset_right) h1
+    simpa only [hz 0 (by omega), sub_zero] using hl
+
+-- 245:4-24 proposition EndpointPeano | Taylor expansion without continuity of the highest derivative.
+theorem proposition_5_3_4 (hs : Convex ℝ E) (ha : a ∈ E)
+    (hd : ∀ i < n, ∀ᶠ x in 𝓝[E] a, DifferentiableWithinAt ℝ (iteratedDerivWithin i f E) E x)
+    (ht : DifferentiableWithinAt ℝ (iteratedDerivWithin n f E) E a) :
+    (fun x => p238_l42 f (n+1) E a x) =o[𝓝[E] a] (fun x => (x-a)^(n+1)) := by
+  let F (i : ℕ) (x : ℝ) := p238_l42 (iteratedDerivWithin i f E) (n+1-i) E a x
+  have step (i : ℕ) (hi : i ≤ n) (x : ℝ)
+      (h : DifferentiableWithinAt ℝ (iteratedDerivWithin i f E) E x) :
+      HasDerivWithinAt (F i) (F (i+1) x) E x := by
+    unfold F p238_l42
+    rw [show n+1-i = n-i+1 by omega, show n+1-(i+1) = n-i by omega,
+      iteratedDerivWithin_succ]
+    exact h.hasDerivWithinAt.sub
+      (hasDerivAt_taylorWithinEval_succ _ _).hasDerivWithinAt
+  have h := lemma_5_3_2 (n := n) hs ha F
+    (by intros; simp [F,p238_l42,taylorWithinEval_self])
+    (fun i hi => (hd i hi).mono (fun x hx => step i hi.le x hx)) (step n le_rfl a ht)
+  simpa only [F, iteratedDerivWithin_zero, Nat.sub_zero] using h
+
 -- 246:20-247:18 claim PeanoContinuousCase | Relative little-oh form on convex domains for Cⁿ data.
 theorem p246_l20 (h : Convex ℝ E) (k : a ∈ E) (c : ContDiffOn ℝ n f E) :
     (fun x => p238_l42 f n E a x) =o[𝓝[E] a] (fun x => (x-a)^n) := taylor_isLittleO h k c
@@ -247,6 +328,9 @@ abbrev BinomialTaylor := @example_5_3_10
 abbrev TerminatingNewton := @p243_l44
 abbrev TaylorSeries := @definition_5_3_6
 abbrev FlatTaylorFailure := @p244_l08
+abbrev UniquePeanoCoefficients := @proposition_5_3_3
+abbrev VanishingJetEstimate := @lemma_5_3_2
+abbrev EndpointPeano := @proposition_5_3_4
 abbrev PeanoContinuousCase := @p246_l20
 abbrev MissingEndpointValue := @p246_l45_obstruction
 abbrev NextPowerBound := @p247_l19

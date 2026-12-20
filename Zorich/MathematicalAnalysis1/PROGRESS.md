@@ -26,12 +26,12 @@ and links from the two semester review lists.
 | Chapter 4 | 170–191 | 193 | 7 | 10 | 210 |
 | §5.1 Differentiability | 192–211 | 63 | 2 | 2 | 67 |
 | §5.2 Differentiation rules | 211–232 | 79 | 18 | 9 | 106 |
-| §5.3 Main theorems | 232–255 | 63 | 4 | 40 | 107 |
-| §5.4 Study of functions | 255–284 | 94 | 20 | 33 | 147 |
+| §5.3 Main theorems | 232–255 | 66 | 4 | 37 | 107 |
+| §5.4 Study of functions | 255–284 | 95 | 20 | 32 | 147 |
 | §5.5 Complex numbers and elementary functions | 284–308 | 110 | 19 | 11 | 140 |
 | §5.6 Natural science applications | 308–326 | 66 | 0 | 11 | 77 |
 | §5.7 Primitives | 327–350 | 122 | 10 | 25 | 157 |
-| Chapter 5 | 192–350 | 597 | 73 | 131 | 801 |
+| Chapter 5 | 192–350 | 601 | 73 | 127 | 801 |
 | §6.1 Tagged sums and integrability | 351–369 | 85 | 1 | 2 | 88 |
 | §6.2 Linearity, additivity and monotonicity | 369–380 | 41 | 0 | 4 | 45 |
 | §6.3 The integral and the derivative | 380–395 | 70 | 1 | 6 | 77 |
@@ -46,9 +46,9 @@ and links from the two semester review lists.
 | §8.3 Differentiation rules | 458–474 | 83 | 0 | 10 | 93 |
 | §8.4 Mean values, Taylor expansion and extrema | 474–500 | 100 | 2 | 7 | 109 |
 | §8.5 Implicit functions | 500–518 | 64 | 0 | 2 | 66 |
-| §8.6 Inverses, rank and Morse reduction | 518–537 | 63 | 1 | 13 | 77 |
-| §8.7 Surfaces and constrained extrema | 537–563 | 135 | 4 | 20 | 159 |
-| Chapter 8 | 447–563 | 493 | 15 | 52 | 560 |
+| §8.6 Inverses, rank and Morse reduction | 518–537 | 64 | 1 | 12 | 77 |
+| §8.7 Surfaces and constrained extrema | 537–563 | 136 | 4 | 19 | 159 |
+| Chapter 8 | 447–563 | 495 | 15 | 50 | 560 |
 | Midterms 1: Introduction | 564–565 | 23 | 1 | 0 | 24 |
 | Midterms 2: One-variable differential calculus | 565–568 | 22 | 3 | 3 | 28 |
 | Midterms 3: Integration and several variables | 568–569 | 25 | 6 | 1 | 32 |
@@ -96,7 +96,7 @@ and links from the two semester review lists.
 | §§F.3.5–6 Continuous and higher derivatives | 613–614 | 6 | 0 | 0 | 6 |
 | Problems 4–6 | 614 | 13 | 0 | 0 | 13 |
 | Appendix F | 606–614 | 72 | 1 | 6 | 79 |
-| Cumulative | 22–614 | 3,246 | 212 | 348 | 3,806 |
+| Cumulative | 22–614 | 3,252 | 212 | 342 | 3,806 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -162,20 +162,21 @@ with a separate obstruction and correction:
 **Chapter 5.** Reviewed rendered pages and numbered text through PDF 350:33.
 The inventory includes Figs. 5.1–34, Tables 5.1–4 and all parts of the
 5, 7, 15, 9, 8, 7 and 12 exercises in the seven sections, respectively.
-Of 131 open items, 42 have linked obstructions, 38 of those also have
-separate corrections. The other 89 record proof, interpretation or model
+Of 127 open items, 42 have linked obstructions, 38 of those also have
+separate corrections. The other 85 record proof, interpretation or model
 gaps. A linked obstruction need not settle every clause of the problem.
 
 - §§5.1–2: mirror normalization, exponential base-point notation and two
   inverse hyperbolic rows have separate readings. The general pointwise
   product formula, arctangent recurrence, reciprocal-variable identity,
   last-order jet and many-body work arguments still need proofs.
-- §5.3: the continuous-jet Taylor result does not prove the requested
-  endpoint Peano theorem. Other gaps include coefficient uniqueness,
+- §5.3 now includes uniqueness of the coefficients on a punctured
+  accumulating domain and the one-sided Peano estimate. Only the final
+  derivative may be confined to the center. Other gaps include
   convergence estimates, higher jets, interpolation with multiplicities,
   sharp derivative bounds and finite differences.
 - §5.4: reverse inequalities and equality cases, the divergent-denominator
-  limit rule, full sign and curvature charts, conjugate duality and loss
+  limit rule, full sign and curvature charts and loss
   of contact remain incomplete. The constant-vector obstruction to strict
   increase of power means is separate from the nonconstant result.
 - §5.5: the derived-series and translated-series arguments, the large-circle
@@ -219,7 +220,7 @@ There are no other unfinished proofs recorded for Chapter 7.
 **Chapter 8.** The five exercise lists restart at §8.3.4, §8.4.7, §8.5.5,
 §8.6.6 and §8.7.4. The counts include both hints. The 25 modules cover
 linear maps through the final mechanical interpretation of multipliers.
-Of 52 open records, 30 have a separate obstruction or corrected reading.
+Of 50 open records, 30 have a separate obstruction or corrected reading.
 Examples include the gravity term, signed homogeneity, the radial
 exponent, the index condition for Taylor words, negative masses, the
 image at deficient rank, closed graph endpoints and unsigned distance.
@@ -227,8 +228,9 @@ Two further questions lack physical data: rim height for overflow and a
 model of particle settling and boundary flow. The retained-volume cases
 and the ideal tracer calculation have their own records.
 
-The other 20 records concern proof gaps at the Chapter 8 pass, not
-necessarily distinct results. Two have later drafts in Appendix F.
+Appendix F supplies ambient cube charts for regular levels and a local
+coordinate completion with the prescribed functions first. The remaining
+18 records concern gaps in the proofs.
 These include Sylvester’s criterion, the minimal-surface variation, the
 spherical determinant (also requested as Exercise 8.6.1), coordinate
 selection and chart assembly for the rank and dependence theorems,
@@ -295,8 +297,7 @@ No further proof step is deferred for this appendix.
 Problems 1(a–d), 2(a–c) and 3(a–e), the graph construction, both
 asymptote directions and the envelope at its flat parameter. There is
 no separate hint list. The power contact in `problem_c_2_2_a` supplies
-the construction requested earlier at `p282_l59`; the Chapter 5 ledger
-and its original issues are unchanged.
+the construction requested earlier at `p282_l59`, including the maximizing point for nonpositive slopes.
 
 Five original readings have linked obstructions and corrections.
 Strict increase gives uniqueness but not every finite slope (`p591_l23`).
@@ -356,24 +357,17 @@ exposition and review links within PDF 22–614, including 27 in F. The
 other four identify the front matter (1–21), references (615–618),
 subject index (619–628) and name index (629–630).
 
-Of the 348 open originals, 217 have both a linked obstruction and a
+Of the 342 open originals, 217 have both a linked obstruction and a
 correction. Five have an obstruction only (`p267_l04`, `exercise_5_7_1_a`,
 `exercise_5_7_4_b`, `exercise_5_7_5_j`, `exercise_8_6_4_e`); one has a
 correction only (`example_8_7_8`). These links do not establish every
 clause of the originals, especially the remaining integration constructions.
 
-The other 125 records concern proofs, missing model assumptions or
-interpretations: Chapters 1, 2, 3, 5, 6 and 8 contribute 1, 8, 3, 89, 2
-and 22 respectively. Three have later constructions without changing the
-original IDs or issue records: `problem_c_2_2_a` supplies `p282_l59`;
-`p614_l35_patch` completes independent equations locally for
-`exercise_8_6_4_c` (the given rows come last); `p614_l36` supplies the
-ambient cube charts of `p540_l33`. This leaves 122 records in that
-group without such a follow-up, not 122 distinct theorems. The
-full-row-rank argument does not choose a prescribed coordinate minor,
-straighten a deficient constant rank, or settle the converse chart
-problems. The jet computation does not resolve the relative endpoint
-Taylor problem in §5.3.
+The other 119 records concern proofs, missing model assumptions or
+interpretations. Chapters 1, 2, 3, 5, 6 and 8 contribute 1, 8, 3, 85, 2
+and 20 respectively. Completing a full-rank system in `exercise_8_6_4_c`
+and flattening a regular level in `p540_l33` leave the deficient constant
+rank case and the converse chart problems open.
 
 See [coverage](coverage/manifest.json), [issues and exclusions](coverage/issues.json)
 and [representation](REPRESENTATION.md) for the individual source spans and
