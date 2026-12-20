@@ -207,3 +207,44 @@ of intermediate facts and imported Mathlib files are not separate book items.
   Definition 4.6, a torus with a doubled point meets the local boundary
   hypotheses. Neither obstruction proves or refutes classification for
   nonempty Hausdorff surfaces. Those intended results remain open.
+
+## Chapter 5
+
+* Graphs use Chapter 1's `Drawing` topology, with a nonempty vertex set,
+  parallel edges, loops and the one-point tree allowed. `Links` names the
+  two ends of each edge separately. `Reach` uses all edge-constant
+  predicates and is compared with the equivalence closure of edge steps.
+  An edge lies on a cycle if its ends remain connected without it. The
+  independent cycle count is the number of edges outside a spanning tree.
+  `SimpleGraph` is used for complete graphs and adjacency without multiplicity,
+  not for the Euler count of a general drawing.
+* Twice the graph Euler characteristic is twice the vertex count minus
+  the total valence.
+  Interior points have valence two, so inserting marks on either side of a
+  homeomorphism contributes zero to this sum. This need not identify two
+  marked graphs as isomorphic. A tree catalogue entry gives the parent of
+  each successive vertex starting with vertex 1, with root 0.
+* `CellEuler` sums signed cell contributions on an actual finite Chapter 4
+  complex. `euler` and `Census` instead operate on vertex, edge and face
+  counts, in that order. `Peels` and `Move` describe permitted changes in
+  these counts. A proof about such changes does not supply the geometric
+  moves. Square diagrams use equivalence classes of paired sides and paired
+  endpoints. `Shell` retains face incidences and two-regular boundary and
+  link data for counting, not spatial embeddings or uniqueness of a solid.
+* `Normal` records an orientation bit (`true` for nonorientable), genus and
+  number of removed discs. The untwisted genus-zero case starts from the
+  sphere. Genus formulas use rationals to avoid truncation. `BoundaryParam`
+  gives an embedding of a finite disjoint union of circles onto the intrinsic
+  boundary. Capping uses the actual seam quotient; its cell presentation
+  must be supplied separately. Closed triangulation counts require at least
+  one triangle as in Definition 4.9 and use only vertices in the triangles.
+* `RegionData` has connected vertex and country incidences. A singly
+  occurring country boundary edge crossing a vertex cut must be accompanied
+  by another such edge. Multiple borders between distinct countries give
+  just one adjacency, and touching only at a vertex gives none. The coloring
+  argument selects one representative per adjacent pair inside a country
+  subset, then extends along a dual forest; it does not assume that deleting
+  a country leaves a cellular embedding. `Seven.mapData` supplies a cyclic
+  incidence witness with hexagonal boundaries. No surface realization is
+  part of this structure. The Heawood number uses the natural floor of the
+  larger real root on the surface range of Euler characteristics.

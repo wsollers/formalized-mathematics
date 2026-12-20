@@ -1,0 +1,120 @@
+import Kinsey.TopologyOfSurfaces.Chapter05.Trees
+import Kinsey.TopologyOfSurfaces.Chapter05.Valence
+import Mathlib.Data.Finset.SymmDiff
+import Mathlib.Tactic.FinCases
+
+namespace Kinsey.TopologyOfSurfaces.Chapter05
+open Chapter01 Drawing Finset
+open scoped symmDiff
+
+private lemma connect (G : Drawing) (s : Finset (Fin G.strokes)) (v : Fin G.vertices)
+    (h : ∀ p : Fin G.vertices → Prop, ConstantOnEdges (ports G) s p → ∀ w, p w = p v) :
+    Spans (ports G) s :=
+  ⟨⟨v⟩,fun x y p hp => (h p hp x).trans (h p hp y).symm⟩
+
+def diamond : Drawing :=
+  ofPairs (v := 7) ![(0,1),(0,3),(1,2),(0,4),(2,5),(2,6),(2,3)]
+
+def chain : Drawing :=
+  ofPairs (v := 7) ![(0,1),(0,2),(0,3),(0,4),(0,4),(0,4),(4,5),(4,5),(5,6),(6,6)]
+
+private lemma from_tree {G : Drawing} {s : Finset (Fin G.strokes)}
+    (h : SpanningTree G s) : Graph G :=
+  (p097_l24_connected G).mpr ⟨h.1.1,fun x y =>
+    reach_mono _ (subset_univ _) (h.1.2 x y)⟩
+
+theorem figure_5_6 :
+    SpanningTree chain {0,1,2,4,6,8} ∧ SpanningTree chain {0,1,2,3,7,8} ∧
+    ({0,1,2,4,6,8} : Finset (Fin 10)) ≠ {0,1,2,3,7,8} := by
+  refine ⟨?_,?_,by decide⟩ <;> refine tree_by_size ?_ (by decide) <;>
+    refine connect chain _ (0 : Fin 7) ?_ <;> intro p hp w <;>
+    simp [ConstantOnEdges,forall_mem_insert] at hp <;>
+    change Fin 7 at w <;> fin_cases w <;>
+    simp [ports,chain,ofPairs] at hp ⊢ <;> grind
+abbrev TwoDistinctSpanningTrees := figure_5_6
+
+theorem figure_5_2_c :
+    Graph chain ∧ chain.vertices = 7 ∧ chain.strokes = 10 ∧
+    GraphEuler chain = -3 ∧ IndependentCycleCount chain 4 ∧ ¬ Tree chain := by
+  have h := from_tree figure_5_6.1
+  exact ⟨h,rfl,rfl,by decide,(theorem_5_6 chain h _).mpr (by decide),
+    fun ht => (by decide : GraphEuler chain ≠ 1) (theorem_5_5 _ ht)⟩
+abbrev FourIndependentCycles := figure_5_2_c
+
+theorem figure_5_2_b :
+    Graph diamond ∧ diamond.vertices = 7 ∧ diamond.strokes = 7 ∧
+    GraphEuler diamond = 0 ∧ IndependentCycleCount diamond 1 ∧ ¬ Tree diamond := by
+  have ht : SpanningTree diamond {0,1,2,3,4,5} := by
+    refine tree_by_size ?_ (by decide)
+    refine connect diamond _ (0 : Fin 7) ?_
+    intro p hp w
+    simp [ConstantOnEdges,forall_mem_insert] at hp
+    change Fin 7 at w
+    fin_cases w <;> simp [ports,diamond,ofPairs] at hp ⊢ <;> grind
+  have h := from_tree ht
+  exact ⟨h,rfl,rfl,by decide,(theorem_5_6 diamond h _).mpr (by decide),
+    fun t => (by decide : GraphEuler diamond ≠ 1) (theorem_5_5 _ t)⟩
+abbrev DiamondWithThreeLeaves := figure_5_2_b
+
+theorem figure_5_5 :
+    ({3,4} ∆ {4,5} : Finset (Fin 10)) = {3,5} ∧
+    (∀ i : Fin 10, i ∈ ({3,4,5} : Finset _) → ports chain i false = 0 ∧ ports chain i true = 4) ∧
+    ports chain 9 false = ports chain 9 true := by decide
+abbrev DependentPairCycleAndLoop := figure_5_5
+
+def forkLoop := ofPairs (v := 5) ![(0,1),(0,2),(0,3),(0,4),(4,4)]
+
+theorem figure_5_7 : Graph forkLoop ∧ forkLoop.count 1 = 3 ∧
+    forkLoop.count 4 = 1 ∧ forkLoop.count 3 = 1 := by
+  refine ⟨(p097_l24_connected _).mpr ?_,by decide⟩
+  refine connect forkLoop _ (0 : Fin 5) ?_
+  intro p hp w
+  have a := hp 0 (mem_univ _)
+  have b := hp 1 (mem_univ _)
+  have c := hp 2 (mem_univ _)
+  have d := hp 3 (mem_univ _)
+  change Fin 5 at w
+  fin_cases w <;> simp [ports,forkLoop,ofPairs] at a b c d ⊢ <;> grind
+abbrev ThreeEndpointsAndTwoBranches := figure_5_7
+
+theorem figure_5_9 :
+    let left : Finset (Fin 5 × Fin 3) := {(0,0),(1,0),(4,0)}
+    let right : Finset (Fin 5 × Fin 3) := {(3,0),(4,1),(4,2)}
+    let all := left ∪ right
+    left ⊆ all ∧ right ⊆ all ∧ left.card = 3 ∧ right.card = 3 ∧
+      all.card = 6 ∧
+      ((forkLoop.vertices + all.card : ℕ) : ℤ) - (forkLoop.strokes + all.card : ℕ) =
+        GraphEuler forkLoop := by decide
+abbrev CommonMarksOnForkAndLoop := figure_5_9
+
+private lemma two {G : Drawing} (hn : G.vertices = 2) (e : Fin G.strokes)
+    (h : ports G e false ≠ ports G e true) : Graph G := by
+  apply (p097_l24_connected G).mpr
+  apply connect _ _ (ports G e true)
+  intro p hp w
+  have alt : w = ports G e false ∨ w = ports G e true := by omega
+  rcases alt with hw | hw
+  · rw [hw]; exact hp _ (mem_univ _)
+  rw [hw]
+
+theorem exercise_5_3_1 : ∃ G, Graph G ∧ G.count 1 = 1 :=
+  ⟨Outline.loopTail.graph,two rfl 1 (by decide),by decide⟩
+abbrev ExactlyOneEndpoint := exercise_5_3_1
+
+theorem exercise_5_3_2 : ∃ G, Graph G ∧ G.count 1 = 0 :=
+  ⟨Outline.theta.graph,two rfl 0 (by decide),by decide⟩
+abbrev NoEndpoints := exercise_5_3_2
+
+theorem exercise_5_3_3 : ∃ G, Graph G ∧ ∀ v, Endpoint (G := G) v :=
+  ⟨Outline.arc.graph,two rfl 0 (by decide),by unfold Endpoint p101_l20; decide⟩
+abbrev EveryVertexAnEndpoint := exercise_5_3_3
+
+theorem exercise_5_3_4 : ∃ G, Graph G ∧ ∀ v, ¬ BranchVertex (G := G) v :=
+  ⟨Outline.arc.graph,two rfl 0 (by decide),by unfold BranchVertex p101_l21; decide⟩
+abbrev NoBranchVertices := exercise_5_3_4
+
+theorem exercise_5_3_5 : ∃ G, Graph G ∧ ∀ v, BranchVertex (G := G) v :=
+  ⟨Outline.theta.graph,two rfl 0 (by decide),by unfold BranchVertex p101_l21; decide⟩
+abbrev AllBranchVertices := exercise_5_3_5
+
+end Kinsey.TopologyOfSurfaces.Chapter05

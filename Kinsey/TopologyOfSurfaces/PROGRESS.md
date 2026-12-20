@@ -11,7 +11,8 @@ and counterexamples, not aliases or internal lemmas.
 | Chapter02, §§2.1–2.6 | 13–41 | 187 | 11 | 2 | 200 | 34/34 drafted |
 | Chapter03, §§3.1–3.5 | 42–60 | 158 | 8 | 5 | 171 | 34/36 as printed, 2 repaired |
 | Chapter04, §§4.1–4.5 | 61–95 | 141 | 0 | 76 | 217 | 8/21 fully drafted, 2 partial |
-| Cumulative | 7–95 | 530 | 21 | 86 | 637 | 77/92 as printed, 2 repaired, 2 partial |
+| Chapter05, §§5.1–5.5 | 96–121 | 126 | 1 | 63 | 190 | 9/20 fully drafted, 3 partial |
+| Cumulative | 7–121 | 656 | 22 | 149 | 827 | 86/112 as printed, 2 repaired, 5 partial |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -59,4 +60,27 @@ The empty-space and non-Hausdorff objections concern only the literal
 hypotheses, not the intended nonempty Hausdorff results. See
 `coverage/issues.json` for each unresolved statement. **Lean was not run.**
 
-Next: Chapter05, PDF 96–121 (printed 90–115).
+Chapter 5 inventories all 20 exercises in 46 records: 22 drafted, 24 open.
+The complete headings are 5.3–5.9, 5.12 and 5.13; 5.10, 5.11 and 5.15 have
+some drafted parts. Across Chapters 1–5, 162 of 214 exercise records have
+drafts as stated. The tree catalogue includes parent lists through order
+eight but not their classification. Figure 5.2(a) shows eight spokes,
+inconsistent with the six-edge count in the prose.
+
+The graph Euler invariant has a direct homeomorphism argument using local
+valence. The surface work instead covers counts for named presentations,
+elementary moves, boundary transport, standard parameters and finite mesh
+bounds. It does **not** establish sphere peeling, general surface Euler
+invariance, classification, geometric uniqueness of the regular solids or
+the homeomorphism types of all the meshes.
+
+For coloring, the drafts include a counterexample to the unrestricted
+average-side estimate, an induced-subgraph argument, the Heawood bound
+for incidence data of characteristic at most one, and a sharp seven-color
+incidence example at zero. Chapter 1's torus preview remains open: arbitrary
+toroidal maps still need compatible incidence data and the characteristic
+calculation. The geometric lower bounds, planar four-color theorem and
+general sharpness also remain open. **Lean was not run; all proofs are
+unverified drafts.**
+
+Next: Chapter06, PDF 122–149 (printed 116–143).
