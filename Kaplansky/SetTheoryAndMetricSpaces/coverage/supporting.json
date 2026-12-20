@@ -44,5 +44,257 @@
     ],
     "mathlib_reference": null,
     "proof_origin": "local"
+  },
+  {
+    "id": "A2.support.primaryProduct",
+    "kind": "supporting",
+    "section": "A2",
+    "status": "implemented",
+    "purpose": "The 2-primary component of the product of the cyclic groups of order 2^(n+1).",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UlmExample.primaryProduct",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/UlmCounterexample.lean",
+    "dependencies": [
+      "A2.prose-candidate.P139L030"
+    ],
+    "mathlib_reference": null,
+    "proof_origin": "local"
+  },
+  {
+    "id": "A2.support.finiteSum",
+    "kind": "supporting",
+    "section": "A2",
+    "status": "implemented",
+    "purpose": "The subgroup of sequences with only finitely many nonzero coordinates.",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UlmExample.finiteSum",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/UlmCounterexample.lean",
+    "dependencies": [
+      "A2.support.primaryProduct"
+    ],
+    "mathlib_reference": null,
+    "proof_origin": "local"
+  },
+  {
+    "id": "A2.support.finiteSupport",
+    "kind": "supporting",
+    "section": "A2",
+    "status": "implemented",
+    "purpose": "Each element of the direct sum vanishes beyond some finite index.",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UlmExample.finiteSupport",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/UlmCounterexample.lean",
+    "dependencies": [
+      "A2.support.finiteSum"
+    ],
+    "mathlib_reference": null,
+    "proof_origin": "local"
+  },
+  {
+    "id": "A2.support.sumCountable",
+    "kind": "supporting",
+    "section": "A2",
+    "status": "implemented",
+    "purpose": "A finite list of natural representatives encodes each element of the direct sum.",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UlmExample.sumCountable",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/UlmCounterexample.lean",
+    "dependencies": [
+      "A2.support.finiteSupport"
+    ],
+    "mathlib_reference": null,
+    "proof_origin": "local"
+  },
+  {
+    "id": "A2.support.sumPrimary",
+    "kind": "supporting",
+    "section": "A2",
+    "status": "implemented",
+    "purpose": "The direct sum inherits the primary group property from the product.",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UlmExample.sumPrimary",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/UlmCounterexample.lean",
+    "dependencies": [
+      "A2.support.finiteSum",
+      "A2.prose-candidate.P139L030"
+    ],
+    "mathlib_reference": null,
+    "proof_origin": "local"
+  },
+  {
+    "id": "A2.support.truncateToSum",
+    "kind": "supporting",
+    "section": "A2",
+    "status": "implemented",
+    "purpose": "Keeping the first k coordinates gives a homomorphism from the primary product to the direct sum.",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UlmExample.truncateToSum",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/UlmCounterexample.lean",
+    "dependencies": [
+      "A2.support.finiteSum"
+    ],
+    "mathlib_reference": null,
+    "proof_origin": "local"
+  },
+  {
+    "id": "A2.support.truncateAt",
+    "kind": "supporting",
+    "section": "A2",
+    "status": "implemented",
+    "purpose": "Truncation preserves each coordinate below the cutoff and sets the remaining coordinates to zero.",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UlmExample.truncateAt",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/UlmCounterexample.lean",
+    "dependencies": [
+      "A2.support.truncateToSum"
+    ],
+    "mathlib_reference": null,
+    "proof_origin": "local"
+  },
+  {
+    "id": "A2.support.mapFiltration",
+    "kind": "supporting",
+    "section": "A2",
+    "status": "implemented",
+    "purpose": "An additive homomorphism preserves membership in each stage of the Ulm filtration at 2.",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UlmExample.mapFiltration",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/UlmCounterexample.lean",
+    "dependencies": [
+      "A2.definition.P139L040O01"
+    ],
+    "mathlib_reference": null,
+    "proof_origin": "local"
+  },
+  {
+    "id": "A2.support.sameHeight",
+    "kind": "supporting",
+    "section": "A2",
+    "status": "implemented",
+    "purpose": "An element of the direct sum lies at the same filtration stages in both groups. A sufficiently long truncation fixes it.",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UlmExample.sameHeight",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/UlmCounterexample.lean",
+    "dependencies": [
+      "A2.support.finiteSupport",
+      "A2.support.truncateAt",
+      "A2.support.mapFiltration"
+    ],
+    "mathlib_reference": null,
+    "proof_origin": "local"
+  },
+  {
+    "id": "A2.support.sumReduced",
+    "kind": "supporting",
+    "section": "A2",
+    "status": "implemented",
+    "purpose": "If the product filtration vanishes at omega, so does the filtration of the direct sum.",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UlmExample.sumReduced",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/UlmCounterexample.lean",
+    "dependencies": [
+      "A2.support.sameHeight"
+    ],
+    "mathlib_reference": null,
+    "proof_origin": "local"
+  },
+  {
+    "id": "A2.support.filtrationAntitone",
+    "kind": "supporting",
+    "section": "A2",
+    "status": "implemented",
+    "purpose": "The stages of the product filtration decrease as the ordinal increases.",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UlmExample.filtrationAntitone",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/UlmCounterexample.lean",
+    "dependencies": [
+      "A2.support.primaryProduct",
+      "A2.definition.P139L040O01"
+    ],
+    "mathlib_reference": null,
+    "proof_origin": "local"
+  },
+  {
+    "id": "A2.support.powerInFiltration",
+    "kind": "supporting",
+    "section": "A2",
+    "status": "implemented",
+    "purpose": "Every multiple by 2^k belongs to the kth stage of the product filtration.",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UlmExample.powerInFiltration",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/UlmCounterexample.lean",
+    "dependencies": [
+      "A2.support.primaryProduct",
+      "A2.definition.P139L040O01"
+    ],
+    "mathlib_reference": null,
+    "proof_origin": "local"
+  },
+  {
+    "id": "A2.support.torsionTailInFiltration",
+    "kind": "supporting",
+    "section": "A2",
+    "status": "implemented",
+    "purpose": "A sequence killed by two whose first k coordinates vanish has a 2^k-th root in the primary product.",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UlmExample.torsionTailInFiltration",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/UlmCounterexample.lean",
+    "dependencies": [
+      "A2.support.powerInFiltration"
+    ],
+    "mathlib_reference": null,
+    "proof_origin": "local"
+  },
+  {
+    "id": "A2.support.finiteRepresentative",
+    "kind": "supporting",
+    "section": "A2",
+    "status": "implemented",
+    "purpose": "Truncating after n+1 coordinates gives the same class at finite height n. At infinite heights the class vanishes.",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UlmExample.finiteRepresentative",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/UlmCounterexample.lean",
+    "dependencies": [
+      "A2.support.truncateAt",
+      "A2.support.torsionTailInFiltration",
+      "A2.support.filtrationAntitone"
+    ],
+    "mathlib_reference": null,
+    "proof_origin": "local"
+  },
+  {
+    "id": "A2.support.sameTorsion",
+    "kind": "supporting",
+    "section": "A2",
+    "status": "implemented",
+    "purpose": "Passing from the direct sum to the product preserves and reflects membership in the 2-torsion subgroup.",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UlmExample.sameTorsion",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/UlmCounterexample.lean",
+    "dependencies": [
+      "A2.support.finiteSum",
+      "A2.prose-candidate.P140L009"
+    ],
+    "mathlib_reference": null,
+    "proof_origin": "local"
+  },
+  {
+    "id": "A2.support.equalInvariants",
+    "kind": "supporting",
+    "section": "A2",
+    "status": "implemented",
+    "purpose": "Inclusion induces a linear equivalence on each Ulm quotient, so its dimension is the same in the two groups.",
+    "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UlmExample.equalInvariants",
+    "readable_alias": null,
+    "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/UlmCounterexample.lean",
+    "dependencies": [
+      "A2.support.sameTorsion",
+      "A2.support.sameHeight",
+      "A2.support.mapFiltration",
+      "A2.support.finiteRepresentative",
+      "A2.definition.P140L012O01"
+    ],
+    "mathlib_reference": null,
+    "proof_origin": "local"
   }
 ]

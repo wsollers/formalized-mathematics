@@ -11069,7 +11069,11 @@
       "A2.prose-candidate.P140L009",
       "A2.definition.P139L040O01",
       "A2.definition.P140L012O01",
-      "A2.support.uncountableReducedPrimaryProduct"
+      "A2.support.uncountableReducedPrimaryProduct",
+      "A2.support.sumPrimary",
+      "A2.support.sumCountable",
+      "A2.support.sumReduced",
+      "A2.support.equalInvariants"
     ],
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.uncountableUlmCounterexample",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UncountableUlmCounterexample",

@@ -59,7 +59,11 @@ Appendix 2 (printed p. 126, PDF 140:14–16):
   the supplied proof compares the uncountable primary product with its
   countable finite-support subgroup. Truncation identifies their invariant
   quotients at every ordinal, but the groups have different cardinalities.
-  Both filtrations vanish at omega. See [the scope audit](DOMAIN_AUDIT.md).
+  Both filtrations vanish at omega. In the [Lean proof](Appendix2/UlmCounterexample.lean),
+  `UlmExample.sameHeight` shows that inclusion reflects filtration membership.
+  `UlmExample.finiteRepresentative` supplies the finite representatives.
+  `UlmExample.equalInvariants` uses these two facts to prove injectivity and
+  surjectivity on the quotients. See [the scope audit](DOMAIN_AUDIT.md).
 
 Details and searches attempted are in `coverage/issues.json`. The example
 does not establish the converse of the countable classification theorem.
