@@ -106,3 +106,42 @@ of intermediate facts and imported Mathlib files are not separate book items.
   instead projects the compact sets of bisectors with each weak sign onto
   the circle. Their overlap and monotonicity supply an interval on which
   the second imbalance crosses zero while the first stays zero.
+
+## Chapter 3
+
+* A specified family of basic neighborhoods is a `Set (Set X)`, not the
+  entire neighborhood filter. `definition_3_3` is the two-axiom test before
+  choosing a topology. `p043_l24` relates it to `IsTopologicalBasis` and
+  `generateFrom`. Traces on a subset are inverse images along its subtype
+  inclusion. Product rectangles have strict bounds; the literal inclusive
+  bounds fail the Euclidean-open test.
+* `Bool` names two labeled points; `false` and `true` represent 0 and 1 in
+  the jump example. On three points an arrow from one vertex to another
+  forces membership of the second in any open containing the first. Each
+  diagram has a finite open-set list. Specialization recovers a diagram
+  for every topology; distinct diagrams may describe the same topology.
+  The T0 column asks whether the lists distinguish all pairs; each stronger
+  condition here is equivalent to the list containing every subset.
+* As in Chapter 2, connected means preconnected. Covers are indexed
+  families and subcovers select indices. Sequence clusters count indices,
+  not distinct values. The counterexample to the converse of compactness
+  uses countable subsets of the reals with downward-closed opens. The
+  square-sum model restricts `ℓ²` to finite support, with coordinate 1
+  at index 0. The noncompact bounded set consists of the unit vectors,
+  not their ambient space. Likewise, cofinite naturals are numbered from 0.
+* `T3Space` and `T4Space` include the closed-point requirement. For the
+  nonnormal product, `lowerPlane` is the product of two lower-limit lines,
+  not the usual topology on pairs. Compact products use finite rectangular
+  covers of slices and then a finite selection of the resulting tubes.
+* `definition_3_33` gives the target of a surjection the coinduced topology.
+  A `Setoid` models gluing; `Quotient` carries its identification topology.
+  Each concrete model proves its exact fiber relation and a homeomorphism.
+  The twisted seam pairs left height `y` with right height `1-y` in both
+  directions. Its model rotates a segment through half a turn while its
+  base traverses a circle. The disc collapse uses Chapter 1's `Globe`.
+* `p060_l07` describes **open** class neighborhoods as unions of basic
+  sets upstairs. The four `exercise_3_34` criteria describe membership
+  in the full neighborhood filter: every representative has a relative
+  ball in the pullback. Closedness of the compact model maps justifies the
+  converse. Cylinder charts use Euclidean discs in an infinite strip;
+  seam patches meet both sides and are clipped at the horizontal edges.

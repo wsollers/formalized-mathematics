@@ -4,7 +4,12 @@
     {"id":"p012_l25","pdf":[12,12],"lines":[25,27],"issue":"Missing the passage from toroidal region adjacency to an embedded simple graph and the Euler bound for its subgraphs needed for seven-color induction."},
     {"id":"p012_l28","pdf":[12,12],"lines":[28,31],"issue":"Missing the antipodal zero theorem in dimension three and the continuous half-space imbalance construction for the three volume measures."},
     {"id":"p031_l18_unit","pdf":[31,31],"lines":[18,19],"issue":"At the origin the quotient has no mathematical direction. With totalized real inversion its norm is zero. The nonzero case suffices because the chart treats zero separately.","counterexample":"p031_l18_unit_counterexample","correction":"p031_l14"},
-    {"id":"p041_l08","pdf":[41,41],"lines":[4,18],"issue":"A bisecting offset need not be unique or chosen compatibly under reversal. For an empty first region, a jump between the two endpoint offsets breaks both conclusions. The simultaneous bisection theorem uses the full sets of bisectors instead.","counterexample":"p041_l08_counterexample","correction":"p041_l16"}
+    {"id":"p041_l08","pdf":[41,41],"lines":[4,18],"issue":"A bisecting offset need not be unique or chosen compatibly under reversal. For an empty first region, a jump between the two endpoint offsets breaks both conclusions. The simultaneous bisection theorem uses the full sets of bisectors instead.","counterexample":"p041_l08_counterexample","correction":"p041_l16"},
+    {"id":"exercise_3_6","pdf":[46,46],"lines":[17,18],"issue":"The rectangle formula on PDF 45 uses inclusive bounds. Such a rectangle is not Euclidean open. The stated open-rectangle interpretation works with strict bounds.","counterexample":"exercise_3_6_counterexample","correction":"exercise_3_6_corrected"},
+    {"id":"exercise_3_11","pdf":[49,49],"lines":[10,12],"issue":"Definition 3.14 includes the empty set. Nonemptiness of the ambient discrete space does not imply nonemptiness of its subsets.","counterexample":"exercise_3_11_counterexample","correction":"exercise_3_11_corrected"},
+    {"id":"p050_l18","pdf":[50,50],"lines":[18,20],"issue":"Zero has no reciprocal in ordinary arithmetic and index −1 already covers the interval. Restrict the indices to positive integers.","counterexample":"p050_l18_counterexample","correction":"p050_l18_corrected"},
+    {"id":"p051_l27","pdf":[51,51],"lines":[26,27],"issue":"The ambient space of finite sequences is unbounded; the closed bounded example is the subset of coordinate vectors. Its sequence has no cluster even in the ambient space.","counterexample":"p051_l27_counterexample","correction":"p051_l27_corrected"},
+    {"id":"p052_l25_all","pdf":[52,52],"lines":[24,27],"issue":"The empty open set is an exception. Both opens must be nonempty, as they are in the separation argument.","counterexample":"p052_l25_counterexample","correction":"p052_l25"}
   ],
   "exclusions": [
     {"pdf":[7,7],"lines":[1,17],"reason":"Title, literary epigraph, etymology and introductory motivation. The geometric obstruction in the following illustration is p007_l18."},
@@ -17,6 +22,10 @@
     {"pdf":[19,19],"lines":[9,13],"reason":"Personal commentary on proof style; the logical rule is p019_l03."},
     {"pdf":[35,35],"lines":[4,14],"reason":"Walking analogy and motivation for finiteness; the interval homeomorphism, compactness and boundedness claims have individual entries."},
     {"pdf":[38,38],"lines":[10,12],"reason":"Forward pointer to a later higher-dimensional fixed-point proof, not another theorem statement here."},
-    {"pdf":[39,39],"lines":[23,27],"reason":"Physical interpretation of simultaneous area bisection, recorded as theorem_2_36."}
+    {"pdf":[39,39],"lines":[23,27],"reason":"Physical interpretation of simultaneous area bisection, recorded as theorem_2_36."},
+    {"pdf":[42,42],"lines":[1,19],"reason":"Title, epigraph, motivation and recap of Chapter 2's Euclidean disc. The abstract basis and Euclidean specialization are inventoried below."},
+    {"pdf":[45,45],"lines":[9,16],"reason":"Transition to working with sets rather than pointwise tests; the complement characterization is Definition 3.7."},
+    {"pdf":[53,53],"lines":[20,23],"reason":"Bibliographic pointer, not an additional mathematical assertion."},
+    {"pdf":[57,58],"lines":[27,9],"reason":"Physical construction and informal setup of the side identification, represented mathematically in figure_3_8. No drawings reproduced."}
   ]
 }
