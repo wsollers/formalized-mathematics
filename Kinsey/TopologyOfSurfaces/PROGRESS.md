@@ -17,7 +17,8 @@ and counterexamples, not aliases or internal lemmas.
 | Chapter08, §§8.1–8.2 | 176–189 | 101 | 1 | 18 | 120 | 10/13 fully drafted, 1 repaired, 1 partial |
 | Chapter09, §§9.1–9.2 | 190–204 | 101 | 13 | 18 | 132 | 11/13 fully drafted, 2 partial |
 | Chapter10, §§10.1–10.3 | 205–226 | 100 | 2 | 31 | 133 | 9/9 fully drafted |
-| Cumulative | 7–226 | 1249 | 46 | 263 | 1558 | 144/180 as printed, 4 repaired, 12 partial |
+| Chapter11, §§11.1–11.4 | 227–252 | 198 | 4 | 53 | 255 | 17/25 drafted, 1 repaired, 7 partial |
+| Cumulative | 7–252 | 1447 | 50 | 316 | 1813 | 161/205 as printed, 5 repaired, 19 partial |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -185,4 +186,22 @@ Counterexamples and corrections are recorded separately. **Lean was not
 run; no compilation or tests were performed. All scripts are unverified
 drafts.**
 
-Next: Chapter11, PDF 227–252 (printed 221–246).
+Chapter 11 covers all 25 exercise headings. Of 84 records of kind
+`exercise`, 71 have drafts and 13 are open (359 of 443 drafted
+cumulatively). The two C² repairs to 11.25 are separate correction
+records. Exercises 11.9, 11.12, 11.15, 11.17, 11.21, 11.22 and 11.23
+have partial results. The sketch exercises use formulas, directed
+trajectories and contour data rather than drawings. The six readings in
+11.13 apply the supplied sector rule, not a proof of that rule.
+
+The drafts distinguish continuous fields from locally unique smooth
+flows, planar turns from degree in a homology coordinate, and smooth
+cubical Stokes from integration on arbitrary cells. Major gaps include
+the top singular class and reflection sign, sector geometry, intrinsic
+index and surgery arguments, and the general geometric integration
+theorems. Corrections include the portrait sign, circle parameter,
+regularity for successive differentials and the displayed Green formula.
+**All scripts are unverified drafts. No Lean execution, compilation or
+tests were performed.**
+
+Next: Appendix (groups), PDF 253–261 (printed 247–255).

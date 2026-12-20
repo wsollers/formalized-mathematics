@@ -163,3 +163,17 @@ import Kinsey.TopologyOfSurfaces.Chapter10.Separation
 import Kinsey.TopologyOfSurfaces.Chapter10.Ceiling
 import Kinsey.TopologyOfSurfaces.Chapter10.Twists
 import Kinsey.TopologyOfSurfaces.Chapter10.Links
+import Kinsey.TopologyOfSurfaces.Chapter11.Fields
+import Kinsey.TopologyOfSurfaces.Chapter11.Trajectories
+import Kinsey.TopologyOfSurfaces.Chapter11.Potentials
+import Kinsey.TopologyOfSurfaces.Chapter11.Degree
+import Kinsey.TopologyOfSurfaces.Chapter11.Turns
+import Kinsey.TopologyOfSurfaces.Chapter11.Sectors
+import Kinsey.TopologyOfSurfaces.Chapter11.Islands
+import Kinsey.TopologyOfSurfaces.Chapter11.Smooth
+import Kinsey.TopologyOfSurfaces.Chapter11.Sphere
+import Kinsey.TopologyOfSurfaces.Chapter11.Surfaces
+import Kinsey.TopologyOfSurfaces.Chapter11.Forms
+import Kinsey.TopologyOfSurfaces.Chapter11.Cohomology
+import Kinsey.TopologyOfSurfaces.Chapter11.Stokes
+import Kinsey.TopologyOfSurfaces.Chapter11.Integrals

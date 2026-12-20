@@ -501,3 +501,75 @@ of intermediate facts and imported Mathlib files are not separate book items.
   incidence conditions use reflexive containment for purity and distinct
   solids at a common face; nonorientability here uses the book's
   Klein-bottle criterion, not a general comparison with orientation covers.
+
+## Chapter 11
+
+* `VectorFieldOn` uses the ambient dimension, not the dimension of the
+  domain. `IsolatedZeros` concerns the zero set in the relative topology.
+  In plane coordinates `Plot` keeps the base and tip at **every** point;
+  `Through` gives initial data and a directed solution on a neighborhood
+  of time zero. These are portraits, not assertions of complete flows.
+  The last two fields of 11.2 use a cubic first integral and a local
+  linear system for a quotient. A continuous field can branch even away
+  from zeros. The existence and uniqueness repairs use local C¹ data.
+* `LevelField` rotates the gradient to $(F_y,-F_x)$. `Induces` requires a
+  differentiable potential. Differentiation along a contour is local;
+  the slope formula assumes both denominators nonzero. One level may
+  contain several trajectories. The field in 11.2 and the height in
+  11.5 agree; the first component in the 11.4 caption has the opposite
+  sign. The island sketches specify height functions, with sea level
+  zero. The two-lake example reflects a quartic depression on a cap;
+  the dry saddles and the wet critical points are distinguished.
+* `Sphere n` is `Skin (n+1)`. `Degree` uses a common integral coordinate
+  on top **singular** homology; changing that coordinate has no effect.
+  Its existence and the comparison with the alternating simplex boundary
+  are not assumed as theorems. Ordinary $H_0(S^0)$ is not cyclic. The
+  winding construction uses a closed $(n+1)$-ball with an oriented
+  $n$-sphere rim. Transporting the rim parametrization is essential in
+  11.10. Index on a chosen disc requires an interior zero and no other
+  zero, including on the rim. Independence is proved for concentric
+  round discs with the same orientation.
+* Planar turns use a continuous logarithm along a positively traversed
+  circuit, divided by $2\pi i$ after taking the endpoint difference.
+  An edge contributes an integer after removal of the principal-log
+  endpoint terms. These terms cancel on cycles. Oppositely traversed
+  copies use opposite chain coefficients. The annulus and tiled-disc
+  computations require compatible logarithms within each cut patch.
+  Agreement with the singular degree model remains open.
+* In the sector calculation `returning` means elliptic and `crossing`
+  means hyperbolic, following the trajectory shapes rather than the
+  conflicting labels in 11.12. The relative angle is the lifted arrow
+  angle minus the polar angle, based at zero. Ray avoidance and sweep
+  sign are explicit; deriving them from arbitrary phase portraits is
+  separate. For the six diagrams the inputs after the focus are
+  $(e,h)=(0,6),(2,0),(0,4),(4,0),(2,4)$. Numerical index identities
+  do not establish the geometric hypotheses needed to apply them.
+* Smoothness on Euclidean subsets means locally agreeing with ambient
+  smooth extensions. The chart differential acts at the **parameter**;
+  its range is compared with velocities of curves through the image.
+  Open discs use the radial unit-ball diffeomorphism. At a cube edge
+  or corner two independent coordinate extrema contradict injectivity
+  of the derivative of a two-dimensional chart.
+  The globe uses the complex horizontal coordinate and real height from
+  Chapter 1. On the product torus, complex coefficients give components
+  in the two angular directions. The calculations in 11.23 locate
+  zeros and determine local formulas, not all orbit types. The disc
+  extension preserves the actual rim vectors, not just their directions.
+* The area basis in three coordinates is $dx\wedge dy$, $dz\wedge dx$,
+  $dy\wedge dz$ in that order. The graded product uses a sign on odd
+  degrees. Differentiable coefficients suffice for the first operation
+  as an evaluation, but the result need not have differentiable
+  coefficients. The square-zero calculations require C². Smooth forms
+  on a manifold are compatible families of alternating forms on smooth
+  plots. The additive exterior derivative respects pullback, and the
+  exact subgroup in degree zero is zero.
+* Integration uses explicit parametrizations with integrable pullbacks,
+  not unsigned measures in place of forms. Cubical chains are finite
+  integral combinations of smooth plots restricted to unit cubes.
+  Face $i$ has coefficient $(-1)^i$ on the upper side and its negative
+  on the lower side, counting from zero. The divergence formula on the
+  parameter cube gives the signed boundary pairing. The closed and
+  exact pairing results use this same chain model. Green's formula
+  uses counterclockwise traversal and $Q_x-P_y$ on a rectangle with
+  continuous boundary data, interior differentiability and integrable
+  curl. The printed $Q_x-P_x$ fails even for a smooth field on a square.
