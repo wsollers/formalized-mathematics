@@ -73,7 +73,29 @@
     {"id":"exercise_7_3_125_double","pdf":[160,160],"lines":[36,37],"issue":"The two punctured-torus boundary maps and their orientations have not been identified in the neck model."},
     {"id":"exercise_7_3_126_group","pdf":[161,161],"lines":[4,8],"issue":"The attaching subsets are closed. Open collars retracting to the two solid tori and the common torus, with the correct based leg maps, have not been supplied."},
     {"id":"p161_l08_lens","pdf":[161,161],"lines":[8,9],"issue":"The lens-space quotient comparison and parameter conventions are deferred to the later construction."},
-    {"id":"p161_l10","pdf":[161,161],"lines":[9,10],"issue":"The finite handlebody splitting theorem needs manifold hypotheses, notably compactness, closedness and orientability for the ordinary version. No unrestricted theorem is asserted here."}
+    {"id":"p161_l10","pdf":[161,161],"lines":[9,10],"issue":"The finite handlebody splitting theorem needs manifold hypotheses, notably compactness, closedness and orientability for the ordinary version. No unrestricted theorem is asserted here."},
+    {"id":"p163_l32_signed","pdf":[163,163],"lines":[31,33],"issue":"For exponent minus one the fiber is a singleton, not a set with negative cardinality. The positive size and short-arc bound are recorded separately with absolute values."},
+    {"id":"p164_l39","pdf":[164,164],"lines":[38,39],"issue":"The chart argument produces a smaller neighborhood, not necessarily the original one. Take the identity outer cover with the whole circle as chart and a connected double cover inside."},
+    {"id":"p168_l14","pdf":[168,168],"lines":[12,15],"issue":"A complex regular-level-set argument and appropriate reduced-equation hypotheses are missing. Squaring a defining equation preserves its zero set but destroys the derivative criterion as a necessity."},
+    {"id":"p168_l15","pdf":[168,168],"lines":[15,16],"issue":"The draft does not construct the implicit-function chart on the subspace near an individual regular point."},
+    {"id":"p168_l16","pdf":[168,168],"lines":[15,18],"issue":"A branch may escape to infinity while another sheet persists. Local invertibility does not ensure a common trivializing neighborhood."},
+    {"id":"figure_8_7","pdf":[174,174],"lines":[4,19],"issue":"The diagram encodings specify the actions on labels. Explicit self-coverings of the glide quotient with these actions still need construction and comparison to the labeled loops."},
+    {"id":"example_8_5_4_circle","pdf":[182,182],"lines":[17,22],"issue":"The abstract orbit equivalence and individual examples are present, but comparison of the subgroup for each model to the corresponding integer multiple is missing."},
+    {"id":"p182_l24","pdf":[182,182],"lines":[22,24],"issue":"In the zero target case there are infinitely many endomorphisms of the real cover. A finite count equal to the exponent cannot include this case. The positive-degree specialization of the coset rule also needs the model comparison."},
+    {"id":"example_8_5_4_symmetric","pdf":[182,182],"lines":[25,29],"issue":"The degree-three permutation table computation does not enumerate all subgroups of the symmetric group or identify their normalizers."},
+    {"id":"p183_l14","pdf":[183,183],"lines":[14,16],"issue":"A nonsurjective covering can miss an entire non-locally-path-connected component. The quotient-cover proof instead handles empty fibers separately and shrinks at a chosen lift elsewhere."},
+    {"id":"example_8_5_9_triple","pdf":[184,184],"lines":[25,30],"issue":"Commutation on the two labeled generators does not yet give the geometric deck map, its regularity or the asserted loop quotient for the self-cover."},
+    {"id":"p184_l40","pdf":[184,184],"lines":[39,40],"issue":"A disconnected total space can have no connected surjective covering at all, for example two isolated points over one point. The correction requires connectedness and tests connected coverings.","correction":"p184_l40_connected"},
+    {"id":"figure_8_8","pdf":[185,185],"lines":[4,40],"issue":"The based path construction does not by itself identify the topological realization of the four-valent labeled tree or verify its local graph model."},
+    {"id":"example_8_5_15_spin","pdf":[187,187],"lines":[27,30],"issue":"The quaternion-to-rotation map and its kernel, surjectivity and local charts have not been supplied."},
+    {"id":"p187_l30","pdf":[187,187],"lines":[30,32],"issue":"The matrix homeomorphism with unit quaternions and its compatibility with the spin projection are missing."},
+    {"id":"p187_l32","pdf":[187,187],"lines":[32,33],"issue":"The antipodal quotient model for the three-dimensional rotation group is not connected to the projective-space calculation."},
+    {"id":"p187_l33","pdf":[187,187],"lines":[33,35],"issue":"The solid, its rotation action and the representation of the alternating group in the rotation group are missing."},
+    {"id":"p187_l35","pdf":[187,187],"lines":[34,37],"issue":"The actual lifted subgroup and the action on the sphere must be instantiated before applying the quotient-cover calculation."},
+    {"id":"p187_l37","pdf":[187,187],"lines":[36,38],"issue":"The general classification has not been specialized to a constructed binary icosahedral quotient."},
+    {"id":"p188_l18","pdf":[188,188],"lines":[18,20],"issue":"All field extensions and arbitrary actions do not form an equivalence. Restrictions on separability, transitivity, finite or continuous actions and variance need a specified category."},
+    {"id":"exercise_8_5_145_exhaustive","pdf":[189,189],"lines":[7,8],"issue":"The finite calculation needs a verified generating pair with the Klein relation in the geometric loop group, as well as the identification of the displayed models."},
+    {"id":"exercise_8_5_147","pdf":[189,189],"lines":[11,12],"issue":"The genus-two presentation gives fifteen algebraic orbits. Applying it to the surface still needs the Chapter07 identification of its geometric fundamental group and the local hypotheses for classification."}
   ],
   "exclusions": [
     {"pdf":[12,12],"lines":[3,9],"reason":"Introduction and notation; the limit criterion is inventoried with the sequence supplement."},
@@ -114,6 +136,13 @@
     {"pdf":[132,132],"lines":[4,13],"reason":"The drawing interiors are not reproduced or treated as parametrizations; the three numerical possibilities are represented by explicit loop witnesses in figure_6_8."},
     {"pdf":[134,134],"lines":[3,15],"reason":"Motivation and chapter roadmap; the actual comparison of loop classes with degree is covered in the circle exercises."},
     {"pdf":[145,145],"lines":[13,17],"reason":"Construction rationale only; the algebraic construction and universal property have their own records."},
-    {"pdf":[154,154],"lines":[16,17],"reason":"Section aims, with each subsequent geometric computation inventoried separately."}
+    {"pdf":[154,154],"lines":[16,17],"reason":"Section aims, with each subsequent geometric computation inventoried separately."},
+    {"pdf":[162,162],"lines":[3,9],"reason":"Opening motivation; lifting, classification and the field comparison have separate records."},
+    {"pdf":[166,167],"lines":[18,14],"reason":"Roadmap and the question of classifying covers, excluding the intervening category definition inventoried as definition_8_1_10."},
+    {"pdf":[169,169],"lines":[27,31],"reason":"Recap of circle lifting; the new general lifting statements have their own entries."},
+    {"pdf":[174,174],"lines":[11,13],"reason":"Edition history of the diagram only. The two permutation tables and the separate geometric realization are inventoried."},
+    {"pdf":[176,176],"lines":[23,24],"reason":"Forward pointer to the next chapter, not a further assertion about the present action."},
+    {"pdf":[186,186],"lines":[18,19],"reason":"Optional invitation to reformulate the evaluation bijection as a pullback, without a specified separate result."},
+    {"pdf":[187,187],"lines":[25,26],"reason":"The explicit inverse construction is announced for the next chapter."}
   ]
 }

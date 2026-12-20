@@ -39,7 +39,13 @@ close a false original statement.
 | 7.2 | 60 | 6 | 1 | 67 |
 | 7.3 | 63 | 2 | 28 | 93 |
 | Chapter07, PDF 134–161, printed 127–154 | 186 | 21 | 29 | 236 |
-| Book to date | 1131 | 94 | 74 | 1299 |
+| 8.1 | 63 | 5 | 5 | 73 |
+| 8.2 | 13 | 1 | 0 | 14 |
+| 8.3 | 21 | 5 | 1 | 27 |
+| 8.4 | 26 | 1 | 0 | 27 |
+| 8.5 | 63 | 1 | 16 | 80 |
+| Chapter08, PDF 162–189, printed 155–182 | 186 | 13 | 22 | 221 |
+| Book to date | 1317 | 107 | 96 | 1520 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -141,7 +147,28 @@ homomorphism claim retains its original open record, with a counterexample
 and a separate homeomorphism statement. No Lean elaboration or compilation
 was run; implemented records denote drafts only.
 
+Chapter08 covers local charts and operations, lifting, monodromy, realization
+of transport systems, regular and universal covers, and the pointed and
+Galois correspondences. Exercises 127–148 have 30 unverified drafts in 32
+exercise records. Two geometric applications remain open:
+
+- 145: the second table rules out regularity, and the two permutation
+  types are enumerated. Exhaustion for the geometric Klein bottle still
+  needs the generators and comparison with the drawn self-covers.
+- 147: the two-handle presentation gives fifteen inequivalent double
+  orbits, but the geometric surface group identification remains open
+  in Chapter07.
+
+The other 20 open records concern the signed sheet count, the scope of
+the composition chart, complex regularity and branching, the Klein
+diagrams, circle and symmetric-group examples,
+the local and connectedness qualifications for quotient and universal
+covers, the four-valent tree, the spin and Poincaré sphere examples, and
+the precise category for the algebraic analogy. The ledger separates
+corrections and finite action calculations from their original claims.
+No elaboration or compilation was run.
+
 The detailed inventory and exclusions are in `coverage/manifest.json` and
-`coverage/issues.json`. Across seven chapters 213 of 227 exercise records
-have unverified drafts. Next: Chapter08, PDF 162–189. Chapters 08–11,
+`coverage/issues.json`. Across eight chapters 243 of 259 exercise records
+have unverified drafts. Next: Chapter09, PDF 190–212. Chapters 09–11,
 including the outlook, are not yet included in the totals.

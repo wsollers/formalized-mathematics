@@ -244,3 +244,39 @@ Neither status indicates successful elaboration.
   fundamental group of the model are distinct assertions. In particular,
   comparisons of abstract presentations and algebraic pushouts do not
   close the corresponding geometric records.
+
+## Chapter08
+
+- `Covering` is `IsCoveringMap`, without a surjectivity assumption.
+  `Sheets` packages continuous open sections with unique labels over an
+  open set. The label type acquires the discrete topology when assembling
+  a chart. `Cover B` bundles the total space and projection; morphisms
+  are continuous maps commuting with the projections.
+- Angles for `Wrap` are turns, not radians. The number of sheets for a
+  nonzero integer power is its absolute value. `Nat.card` and subgroup
+  index use zero for infinite cardinality; an equivalence with the coset
+  set, not a numerical zero, describes the infinite case.
+- The Klein bottle here is the torus modulo a half-period translation
+  and reflection of the second circle. The strip uses the corresponding
+  involution of a cylinder. These quotient models do not assert a
+  comparison with the Chapter07 square or tautological bundle.
+  `Diagram` records transport data on `Fin 3` (labels shifted down by
+  one). An argument from the tables is distinct from constructing the
+  drawn covers and tracing their generators.
+- Path lifting defines a left action. A local system is a functor on the
+  fundamental groupoid. Its total space consists of pairs of a basepoint
+  and a fiber element, with opens defined by local continuation, not the
+  disjoint-union topology. For classification the fibers and base are in
+  the same universe. Transitive objects have a nonempty underlying set.
+- The deck group acts on maps from the universal cover by inverse
+  precomposition. Pointing is the category of elements of evaluation;
+  the chosen point need not be fixed by the loop group. Exercise 148
+  translates the subgroup/intermediate-field correspondence in Artin's
+  *Galois Theory*: a field embedding becomes a marked map from the
+  universal cover, and inclusion of intermediate fields reverses the
+  direction of covering arrows. The fixing subgroup, index and
+  normality criterion are expressed for that action.
+- Connected two-sheeted orbits for a genus presentation are counted
+  by nontrivial parity characters. The geometric application is kept
+  separate. The circle–sphere wedge is the union of the two coordinate
+  axes in the product, with universal cover given by based path classes.
