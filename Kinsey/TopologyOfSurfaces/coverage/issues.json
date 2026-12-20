@@ -175,7 +175,27 @@
     {"id":"exercise_6_16_16_3","pdf":[149,149],"lines":[4,5],"issue":"Missing the signed incidence computation and identification of the third triangular quotient."},
     {"id":"exercise_6_16_17_1","pdf":[149,149],"lines":[4,5],"issue":"Missing the vertex identifications and topological classification of polygon one."},
     {"id":"exercise_6_16_17_2","pdf":[149,149],"lines":[4,5],"issue":"Missing the vertex identifications and topological classification of polygon two."},
-    {"id":"exercise_6_16_17_4","pdf":[149,149],"lines":[4,5],"issue":"Missing the vertex identifications and topological classification of polygon four."}
+    {"id":"exercise_6_16_17_4","pdf":[149,149],"lines":[4,5],"issue":"Missing the vertex identifications and topological classification of polygon four."},
+    {"id":"p152_l03_literal","pdf":[152,152],"lines":[3,6],"issue":"The image need not fill the target. The obstruction is to a continuous surjection, not an arbitrary continuous function.","counterexample":"p152_l03_counterexample","correction":"p152_l03"},
+    {"id":"figure_7_7_caption","pdf":[153,154],"lines":[10,8],"issue":"The caption conflicts with the continuity requirement. The matching of the square interiors is incompatible with the reflected seam; the prose correctly excludes it.","counterexample":"figure_7_7","correction":"figure_7_7_obstruction"},
+    {"id":"p157_l17","pdf":[157,157],"lines":[17,21],"issue":"Only the support and combinatorial action follow without affine interpolation. Distinct endpoint-fixing maps can have the same open-edge image.","counterexample":"p157_l17_counterexample","correction":"p157_l15"},
+    {"id":"p158_l02","pdf":[158,158],"lines":[2,3],"issue":"The earlier subdivision gap persists: a flag calculation alone does not produce the compatible simplex realizations on the given space."},
+    {"id":"p162_l28_literal","pdf":[162,162],"lines":[26,29],"issue":"The chain equations alone do not force the separately supplied action to be the geometric one. A two-sided inverse on chains suffices.","counterexample":"p162_l28_counterexample","correction":"p162_l28_corrected"},
+    {"id":"p162_l30","pdf":[162,163],"lines":[29,4],"issue":"A triangulation of the ambient space need not yet be subordinate to the given cells; an oriented relative subdivision construction is missing."},
+    {"id":"p163_l04","pdf":[163,163],"lines":[3,6],"issue":"Cell images alone do not record multiplicities. A projective disc mapped by squaring to a disc has face boundary coefficient two upstairs but one downstairs. No choice of unit signs commutes.","counterexample":"p163_l04_counterexample","correction":"p163_l04_corrected"},
+    {"id":"p167_l02","pdf":[167,167],"lines":[2,3],"issue":"Finite generation of both groups does not make the homomorphism set finite. A finite target and finitely many source generators do suffice.","counterexample":"p167_l02_counterexample","correction":"p167_l02_corrected"},
+    {"id":"p168_l24_literal","pdf":[168,169],"lines":[24,2],"issue":"The empty total space has no components to test and maps to the line without being onto. The nonempty-sheet convention excludes this case.","counterexample":"p168_l24_counterexample","correction":"p168_l24_nonempty"},
+    {"id":"p172_l13_literal","pdf":[172,172],"lines":[13,13],"issue":"There is only one vertex, but each integral multiple of it is a cycle. The uniqueness is of the basis element, not of the cycle.","counterexample":"p172_l13_counterexample","correction":"p172_l13_corrected"},
+    {"id":"p172_l22_homotopy","pdf":[172,172],"lines":[22,23],"issue":"The degree-one computation only concerns homology. A contraction or simple-connectivity proof for the sphere model is separate from the lifting obstruction."},
+    {"id":"p173_l09","pdf":[173,173],"lines":[7,10],"issue":"The explicit free involutions cover the three examples only. The general orientation cover needs local orientation transport with compatible charts and a proof of orientability upstairs."},
+    {"id":"theorem_7_19","pdf":[173,173],"lines":[11,19],"issue":"The lifted complex argument needs a finite base decomposition whose closed cells fit in even charts, and invariance under changing the decomposition. The unrestricted surface wording also needs a defined finite Euler characteristic."},
+    {"id":"p173_l13","pdf":[173,173],"lines":[13,16],"issue":"Still missing a geometric mesh refinement argument compatible with the prescribed triangulation and open cover."},
+    {"id":"exercise_7_11_2","pdf":[173,173],"lines":[22,22],"issue":"Exhaustiveness still requires the geometric Euler theorem and a topological classification into closed normal forms."},
+    {"id":"exercise_7_11_3","pdf":[173,173],"lines":[23,23],"issue":"The genus equation does not prove orientability or identify the realized total space. Disconnected and infinite covers also need treatment if no finiteness or connectedness is imposed."},
+    {"id":"exercise_7_13_surface","pdf":[174,174],"lines":[4,5],"issue":"The two-sheet gluing and connectedness proof need a linked two-cut atlas for the specified connected sum, not just abstract cut data."},
+    {"id":"p174_l16","pdf":[174,174],"lines":[15,22],"issue":"The gluing construction and drawings use an abstract cut atlas. An explicit atlas and proof of the lip and connectivity conditions for the Chapter 4 connected sum are missing."},
+    {"id":"p175_l04_surface","pdf":[175,175],"lines":[4,5],"issue":"The numerical calculation does not prove closed orientability or supply a homeomorphism from the glued surface to the standard five-handle model."},
+    {"id":"exercise_7_14_surface","pdf":[175,175],"lines":[6,8],"issue":"Both permutation transitions are specified, but realizing this drawing on the named surface requires the missing two-cut atlas."}
   ],
   "exclusions": [
     {"pdf":[7,7],"lines":[1,17],"reason":"Title, literary epigraph, etymology and introductory motivation. The geometric obstruction in the following illustration is p007_l18."},
@@ -212,6 +232,16 @@
     {"pdf":[125,125],"lines":[14,20],"reason":"Physical analogies for integer coefficients are not additional operations. The sample chains are in figure_6_4."},
     {"pdf":[133,133],"lines":[2,4],"reason":"Comment on visualization in large dimensions, not an additional theorem."},
     {"pdf":[137,137],"lines":[26,31],"reason":"Advice and transition to examples. The generator and relation argument is part of computation_6_15."},
-    {"pdf":[145,145],"lines":[12,15],"reason":"Section introduction referring to previous calculations, grouped in table_6_1."}
+    {"pdf":[145,145],"lines":[12,15],"reason":"Section introduction referring to previous calculations, grouped in table_6_1."},
+    {"pdf":[150,150],"lines":[1,17],"reason":"Opening headings, epigraph and analogies with other disciplines motivate the choice of maps, without adding a cellular result."},
+    {"pdf":[151,151],"lines":[22,24],"reason":"The independence of homology from the decomposition is identified as a future goal, not proved here."},
+    {"pdf":[153,153],"lines":[8,9],"reason":"Advice to modify a map or decomposition is illustrated by the two projection and rotation examples rather than a separate existence theorem."},
+    {"pdf":[161,161],"lines":[15,18],"reason":"The discussion of overloading notation adds no maps beyond the three stages of descent."},
+    {"pdf":[163,163],"lines":[20,22],"reason":"The procedure preview repeats the generator criterion; the actual computations have separate records."},
+    {"pdf":[164,164],"lines":[23,30],"reason":"Geometric commentary on the previously inventoried three cylinder coordinates and a pointer to a later explanation, not a separate invariance proof."},
+    {"pdf":[165,165],"lines":[18,22],"reason":"The geometric discussion restates the degree-four and component calculations. Loops here denote homology classes."},
+    {"pdf":[166,166],"lines":[22,25],"reason":"Cavity and direction terminology interprets the three preceding quotient maps, not a new assertion about embeddings."},
+    {"pdf":[171,171],"lines":[7,11],"reason":"Descriptive interpretation of the computed diagonal and top-degree actions; not a separate ambient volume claim."},
+    {"pdf":[174,174],"lines":[6,7],"reason":"The reference credit is not mathematical content. The permutation construction has a separate entry."}
   ]
 }

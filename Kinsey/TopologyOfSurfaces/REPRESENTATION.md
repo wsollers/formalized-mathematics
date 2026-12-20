@@ -286,3 +286,50 @@ of intermediate facts and imported Mathlib files are not separate book items.
   the calculation for its attaching degree is separate. Other named
   examples compute the indicated cellular presentations, not singular
   homology or an implicit theorem of invariance under changing cells.
+
+## Chapter 7
+
+* `Cellular` uses equality of the image of each open cell with a target
+  open cell, not merely containment in a skeleton. The ambient spaces are
+  the realizations. A `Route` records a destination and a sign per cell;
+  equal dimensions give a signed column and a dimension drop gives zero.
+  Composition multiplies these signs. The routing data alone do not prove
+  that the boundary squares commute.
+* `Supports.face` gives the vertices of the unique open simplex containing
+  a point. `Realized` ensures compact closed simplices and identifies the
+  closure order with inclusion. The combinatorial action only depends on
+  the vertex map, not on a choice of interior parametrization. `Alternating`
+  imposes adjacent transposition and repeated-vertex relations on integral
+  words. The degree-$k$ group is spanned by supported words of length
+  $k+1$. The outgoing differential at zero is zero.
+* `System` gives all degrees, `Window` the two differentials at one
+  degree and `Arrow` the commuting maps there. `Arrow.onH` acts on the
+  Chapter 6 quotient. `Reads` gives a surjective coordinate on cycles with
+  kernel precisely the boundaries. `Carries` checks both sets of coordinates,
+  preservation of cycles and the formula for the induced action. The
+  coordinates outside the cycle group need not be canonical.
+* Square coordinates follow cyclic boundary order. On the two-sheet torus
+  the doubled geometric factor is second in the product but first in the
+  ordered loop basis. The Klein projection reverses the transverse
+  coordinate on the other sheet. The sphere faces have the same equatorial
+  boundary, so their **difference** is the top generator. The strip for
+  the band retraction is cut along its middle; the cylinder cover uses
+  paired lifts of the three edges of the unsplit band. The integer
+  subdivision of the line and its product with a circle use finitely
+  supported chains, not infinite chains or finite complexes.
+* `ManifoldCover` uses connected components of inverse images. On manifolds
+  the component charts give `IsCoveringMap`. The latter allows empty fibers;
+  a nonempty total space and preconnected base suffice for surjectivity.
+  The empty example tests only the bare definition, not the restriction
+  to nonempty triangulations. `Double` and the other explicit projections
+  use even coverings, including for spaces with boundary. Geometric
+  projections and chain matrices are recorded separately.
+* A `Cut` supplies open body and collar charts. `none` marks lower lips;
+  `some i` marks upper lips, where the sheet permutation for cut `i` is
+  applied. Labels in `Fin n` are shifted down by one. `Cut.Linked`
+  requires a connected body and preconnected subsets joining the lips
+  in the collars. It does not construct a genus-two atlas.
+  The Euler lift uses a chart containing each **closed** base cell.
+  A connected lifted cell touching a face determines its sheet on that
+  chart, giving the frontier relation. This yields `CellEuler` for that
+  pair of decompositions, not a classification by Euler characteristic.

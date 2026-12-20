@@ -13,7 +13,8 @@ and counterexamples, not aliases or internal lemmas.
 | Chapter04, §§4.1–4.5 | 61–95 | 141 | 0 | 76 | 217 | 8/21 fully drafted, 2 partial |
 | Chapter05, §§5.1–5.5 | 96–121 | 126 | 1 | 63 | 190 | 9/20 fully drafted, 3 partial |
 | Chapter06, §§6.1–6.4 | 122–149 | 141 | 4 | 27 | 172 | 16/18 fully drafted, 1 repaired, 1 partial |
-| Cumulative | 7–149 | 797 | 26 | 176 | 999 | 102/130 as printed, 3 repaired, 6 partial |
+| Chapter07, §§7.1–7.4 | 150–175 | 150 | 4 | 20 | 174 | 12/15 fully drafted, 3 partial |
+| Cumulative | 7–175 | 947 | 30 | 196 | 1173 | 114/145 as printed, 3 repaired, 9 partial |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -102,4 +103,25 @@ invariance, geometric component and cavity claims, and the remaining
 classification steps are not inferred from the calculations.
 **No Lean execution or compilation; all scripts are unverified drafts.**
 
-Next: Chapter07, PDF 150–175 (printed 144–169).
+Chapter 7 inventories 39 exercise records across 15 headings. There are 35
+drafted records. Exercises 7.1–7.10, 7.12 and 7.15 have drafts throughout.
+In 7.11, the projective-to-Klein obstruction is drafted, but the sphere-base
+and genus-two-cover classifications are open. The diagrams for 7.13 and
+7.14 have gluing and connectedness arguments; realizing their cut atlas
+on the specified connected sum remains open. Cumulatively 231 of 296
+exercise records have drafts as stated.
+
+The drafts construct integral chain and quotient maps, including the
+degenerate simplex case, and compute the maps for the specified cell
+presentations. A sign on an image cell does not in general record its
+degree. Other literal qualifications include the need for surjectivity
+in a connected-image argument, the distinction between vertex data and
+pointwise values, and the difference between one vertex and one cycle.
+The covering arguments include fiber constancy, manifold charts, explicit
+projections and a lifted finite complex when its closed base cells fit in
+evenly covered patches. General subdivision, Euler invariance, orientation
+covers, sphere simple connectivity and the identification of the glued
+surface by genus are not inferred from these constructions.
+**No Lean execution or compilation; all scripts are unverified drafts.**
+
+Next: Chapter08, PDF 176–189 (printed 170–183).
