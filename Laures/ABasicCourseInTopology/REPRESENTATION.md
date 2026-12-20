@@ -320,3 +320,40 @@ Neither status indicates successful elaboration.
   Higher groups use Chapter07's relative cubical classes. `LatitudeSphere`
   separates the suspension height from the remaining Euclidean coordinates;
   the radial extension is continuous even at the poles.
+
+## Chapter10
+
+- Work over `TopCat` with opens ordered by inclusion and presheaves valued
+  in types in the same universe. The sheaf predicate is compared to
+  unique gluing, including the empty cover. A section of a space over
+  the base is continuous. `liftCondition` also allows a nonidentity
+  base map and imposes the corresponding equation pointwise.
+- On the point we use the equivalence given by global sections, not
+  literal equality of functors with their double composites. The empty
+  component is uniquely isomorphic to a singleton. Local Hom uses the
+  slice site, compared with sheaves on the open subspace. Descent uses
+  test opens inside the patches: their preimages under inclusion are the
+  same opens viewed in the subspace. The comparison with any other
+  realization is unique among isomorphisms respecting all the charts.
+- Stalks use the neighborhood colimit, with an explicit quotient by
+  agreement on some smaller open. For a skyscraper the support point
+  specializes to the test point, not conversely. The germ topology is
+  final for all section maps, not the coproduct topology on the stalks.
+  The unit is taking germs; the counit evaluates them. Both triangle
+  equations are given before restricting the adjunction to sheaves.
+- Sheafification takes sections of the étalé space. Inverse image uses
+  lifts into that space, compared with sections of Chapter02's fiber
+  product by restoring the base coordinate. The comparison with Mathlib's
+  inverse image is built on stalks and transports the action on morphisms.
+  Open inclusions give the restriction functor up to natural isomorphism.
+- In 166 analytic functions on open subtypes are given locally by real
+  extensions. The series are `FormalMultilinearSeries ℝ ℝ ℝ` of positive
+  radius, centered using translation; uniqueness uses the one-variable
+  coefficient theorem. The proof uses 168 to pass to any open domain.
+- In 169 the square map is Chapter06's power map with exponent two.
+  Direct-image sections on a root chart split into two functions.
+  The space of pointed branch pairs uses a topological sum of chart
+  domains, one copy per pair of functions. Its quotient compares the
+  functions on the roots, so different choices of branch labels do not
+  impose a global ordering. Pullback instead uses one local inverse at
+  the chosen root and gives ordinary continuous real germs.

@@ -144,7 +144,15 @@
     {"id":"p212_l21_stem_6","pdf":[212,212],"lines":[21,31],"issue":"Order and generation in the sixth stable stem are not proved."},
     {"id":"p212_l21_stem_7","pdf":[212,212],"lines":[21,31],"issue":"The primary decomposition and generation of the seventh stable stem have not been computed."},
     {"id":"p212_l21_stem_8","pdf":[212,212],"lines":[21,31],"issue":"Two independent generators and exhaustion of the eighth stable stem are needed."},
-    {"id":"exercise_9_5_160","pdf":[212,212],"lines":[35,37],"issue":"The circle groups in degrees two and three vanish, but the projection still needs Hopf bundle charts, the complex projective line comparison with the two-sphere, and exactness in degree three."}
+    {"id":"exercise_9_5_160","pdf":[212,212],"lines":[35,37],"issue":"The circle groups in degrees two and three vanish, but the projection still needs Hopf bundle charts, the complex projective line comparison with the two-sphere, and exactness in degree three."},
+    {"id":"p215_l23","pdf":[215,215],"lines":[21,29],"issue":"The product has factors indexed by the presheaf, not by varying opens. No indexed opens or single presheaf on the right have been supplied.","correction":"p215_l23_corrected"},
+    {"id":"p216_l06","pdf":[216,216],"lines":[6,6],"issue":"The two restricted objects belong to the category on the open subspace. Taking their Hom in the original category is not typed without further functors.","correction":"p216_l06_corrected"},
+    {"id":"p217_l15","pdf":[217,217],"lines":[15,16],"issue":"The specialization direction is reversed. With support at the closed point of the Sierpiński space the other point is in every support neighborhood but has terminal stalk.","counterexample":"p217_l15_counterexample","correction":"p217_l15_corrected"},
+    {"id":"p217_l17","pdf":[217,217],"lines":[16,17],"issue":"With support at the open point of the Sierpiński space the closed point is outside some support neighborhood but retains the entire label set.","counterexample":"p217_l15_counterexample","correction":"p217_l17_corrected"},
+    {"id":"p218_l24","pdf":[218,219],"lines":[24,5],"issue":"Equality of the germ at the selected point does not force equality across a representative's whole domain. Use continuity to shrink before comparing representatives.","counterexample":"p218_l24_counterexample","correction":"p218_l24_corrected"},
+    {"id":"p220_l05","pdf":[220,220],"lines":[4,5],"issue":"With L from C to D and R in the opposite direction the counit on D must start at L after R. The two exercise drafts use that order.","correction":"exercise_10_2_167_forward"},
+    {"id":"p220_l22","pdf":[220,220],"lines":[22,23],"issue":"An arbitrary source presheaf need not satisfy gluing. Use a presheaf Hom after forgetting the target's sheaf proof.","correction":"p220_l27_corrected"},
+    {"id":"p222_l12","pdf":[222,222],"lines":[12,15],"issue":"The second coordinate is a germ of the direct image, not yet a source section. The stalk comparison at a chosen preimage is recorded separately; the global map is obtained by the adjunction.","correction":"p222_l12_corrected"}
   ],
   "exclusions": [
     {"pdf":[12,12],"lines":[3,9],"reason":"Introduction and notation; the limit criterion is inventoried with the sequence supplement."},
@@ -202,6 +210,16 @@
     {"pdf":[209,209],"lines":[21,21],"reason":"Pointer to the subsequent exact sequence rather than a separate conclusion."},
     {"pdf":[211,211],"lines":[27,28],"reason":"Recall of lower-dimensional sphere calculations from the preceding chapters."},
     {"pdf":[212,212],"lines":[19,20],"reason":"Comment on the difficulty of computation; each entry of the following table has a separate record."},
-    {"pdf":[212,212],"lines":[32,33],"reason":"Scope of stable homotopy theory rather than an additional calculation."}
+    {"pdf":[212,212],"lines":[32,33],"reason":"Scope of stable homotopy theory rather than an additional calculation."},
+    {"pdf":[213,213],"lines":[1,15],"reason":"Chapter preview, applications and reading suggestion. The site and the local conditions are inventoried with their definitions."},
+    {"pdf":[213,213],"lines":[20,27],"reason":"Scope note about more general sites, credits and folio."},
+    {"pdf":[214,214],"lines":[16,17],"reason":"Forward reference to the equivalence for sheaves, not a claim that all presheaves are section sheaves."},
+    {"pdf":[214,214],"lines":[32,34],"reason":"Motivation for imposing descent rather than a separate claim about recovering intersections from a poset."},
+    {"pdf":[216,216],"lines":[13,17],"reason":"Preview of realization, recorded at the germ construction and the equivalence."},
+    {"pdf":[218,218],"lines":[8,12],"reason":"The functor diagram collects the inclusion, realization and section functors already indexed."},
+    {"pdf":[219,219],"lines":[19,24],"reason":"Interpretation of the categorical equivalence, without an additional result."},
+    {"pdf":[220,220],"lines":[9,15],"reason":"Introduction to the two constructions of the section."},
+    {"pdf":[220,220],"lines":[30,31],"reason":"Free-object interpretation of the preceding adjunction."},
+    {"pdf":[222,222],"lines":[30,31],"reason":"The general prospect of developing algebra is not a specified theorem; rings and modules are recorded separately."}
   ]
 }

@@ -51,7 +51,11 @@ close a false original statement.
 | 9.4 | 20 | 3 | 16 | 39 |
 | 9.5 | 24 | 0 | 28 | 52 |
 | Chapter09, PDF 190–212, printed 183–205 | 133 | 13 | 49 | 195 |
-| Book to date | 1450 | 120 | 145 | 1715 |
+| 10.1 | 26 | 8 | 2 | 36 |
+| 10.2 | 32 | 6 | 4 | 42 |
+| 10.3 | 24 | 5 | 2 | 31 |
+| Chapter10, PDF 213–223, printed 207–217 | 82 | 19 | 8 | 109 |
+| Book to date | 1532 | 139 | 153 | 1824 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -192,7 +196,21 @@ and the nine stable stems. The ledger distinguishes ill-typed printed
 formulas from corrections and counterexamples. No elaboration or
 compilation was run.
 
+Chapter10 covers descent on open sets, stalks and étalé realization, the
+sheaf equivalence, geometric sheafification and inverse image, and the
+supplement on structured sheaves. Exercises 161–170 have 15 unverified
+drafts and two direct references across 17 records. Exercise 161 separates
+the two objectwise constructions and their gluing behavior; 167 has two
+directions; 169 has separate records for both sheaves and both spaces.
+
+The eight open originals concern the misplaced product index, the category
+of local morphisms, both reversed skyscraper tests, an unshrunk germ
+representative, the order in the abstract counit, the category in the
+sheafification Hom formula and the missing step after projection in the
+inverse-image counit. Corrections are separate from these records.
+Lean was not run and the proofs remain unverified.
+
 The detailed inventory and exclusions are in `coverage/manifest.json` and
-`coverage/issues.json`. Across nine chapters 256 of 273 exercise records
-have unverified drafts. Next: Chapter10, PDF 213–223. Chapters 10–11,
-including the outlook, are not yet included in the totals.
+`coverage/issues.json`. Across ten chapters, 271 of 290 exercise records
+have unverified drafts, two are referenced and 17 remain open. Next:
+Chapter11, PDF 224–242, including Exercises 171–175 and the outlook.
