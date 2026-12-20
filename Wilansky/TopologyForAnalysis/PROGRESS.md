@@ -40,7 +40,12 @@ not successful proof checks. Wilansky is an opt-in draft library.
 | 6.6 | 31 | 6 | 1 | 38 |
 | 6.7 | 107 | 8 | 0 | 115 |
 | Chapter06, PDF 109–140, printed 89–120 | 355 | 48 | 7 | 410 |
-| Cumulative | 1805 | 144 | 51 | 2000 |
+| 7.1 | 82 | 7 | 1 | 90 |
+| 7.2 | 36 | 6 | 2 | 44 |
+| 7.3 | 52 | 5 | 4 | 61 |
+| 7.4 | 30 | 0 | 5 | 35 |
+| Chapter07, PDF 141–156, printed 121–136 | 200 | 18 | 12 | 230 |
+| Cumulative | 2005 | 162 | 63 | 2230 |
 
 ## Chapter 1
 
@@ -224,6 +229,39 @@ Seven items remain open:
 - §6.6 Problem 206: the empty space has no isolated points. A separate
   back-and-forth draft covers nonempty countable metric spaces.
 
+## Chapter 7
+
+Inspected the 16 rendered pages. Locators use extraction-order lines,
+following the mathematical bodies rather than detached problem numbers.
+The 23 modules are **uncompiled, unverified Lean drafts**. All 104
+numbered problems are inventoried: 25 ordinary, 42 in the 100 series
+and 37 in the 200 series. The 124 records of kind `problem` comprise
+113 implemented, four referenced and seven open. Definitions, hints,
+claims, refutations and repairs are separate.
+
+| Section | Ordinary | Supplementary |
+|---|---|---|
+| 7.1 | 1–13 | 101–120, 201–209 |
+| 7.2 | 1–6 | 101–109, 201–207 |
+| 7.3 | 1–4 | 101–103, 201–218 |
+| 7.4 | 1–2 | 101–110, 201–203 |
+
+Twelve items remain open:
+
+- §7.1 Problem 12 needs a nontrivial sequence condition; constant
+  sequences otherwise suffice even in an infinite discrete space.
+- §7.2 Problems 6 and 202 need a nonempty compact set and continuity
+  of the uniform limit, respectively.
+- §7.3 Problems 103, 213 and 215 need an infinite universe, a nonempty
+  chain and a nonempty carrier respectively. The note in Problem 205
+  must distinguish a full transversal from its potentially empty trace.
+- §7.4 Problem 108 needs inhabited factors. This and the seven preceding
+  qualifications have separate counterexamples and corrected drafts.
+  The two-factor failure for countable compactness and the finite and
+  infinite power thresholds in the Frolík remark are not proved here.
+  The assertion equating the ultrafilter lemma with full choice over
+  a choice-free foundation is not justified by the classical proofs.
+
 See [the inventory](coverage/manifest.json) and [issues and exclusions](coverage/issues.json).
-Chapters 7–14 and the appendix remain. Next: Chapter07, PDF 141–156,
-printed 121–136.
+Chapters 8–14 and the appendix remain. Next: Chapter08, PDF 157–186,
+printed 137–166.

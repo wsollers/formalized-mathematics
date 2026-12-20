@@ -310,3 +310,48 @@ aliases do not count as extra source items.
   marks on monochromatic pairs define disjoint closed sets whose
   projections agree somewhere on every countable set of coordinates.
   This argument uses no continuum hypothesis.
+
+## Chapter 7
+
+- `CompactSpace`, `CountablyCompactSpace` and `SeqCompactSpace` are
+  different predicates. For a set the corresponding `Is...` predicates
+  require the selected point to belong to that set. `AmbientClusters`
+  does not. `OmegaAccumulation` counts distinct points, whereas a net
+  cluster uses frequent visits, allowing repeated values. The translation
+  to ordinary accumulation for infinite sets assumes closed singletons.
+- Net indices are nonempty directed preorders. `Subnet` uses a selector
+  tending to `atTop`; it need not be monotone. A selection from filter
+  members and the canonical net are kept separate. The latter recovers
+  the filter exactly. `Filter.NeBot` excludes the improper filter.
+  Surjectivity in Theorem 7.3.4 concerns literal direct images of sets,
+  not the existence of `Ultrafilter.map`.
+- Semimetrics use `PseudoMetricSpace`; self-isometry problems use
+  `MetricSpace`. Separation in §7.1 Problem 6 is required for distinct
+  indices, avoiding the impossible positive lower bound at equal indices.
+  The planar rotation acts on `ℂ` with its Euclidean metric. Problems
+  118 and 120 retain surjectivity of the approximating maps.
+- The equicontinuity test uses extended diameters even for unbounded
+  images. The pointwise supremum takes values in `EReal`; for a nonempty
+  subset the supremum of negative distances is minus its real infimum
+  distance. For the empty subset use Mathlib's constant zero convention.
+  Continuous convergence uses the same directed set for inputs and maps.
+  The Dini test uses the decreasing form in Problem 106.
+- Finite character applies to subsets of a fixed carrier. A Hamel basis
+  uses `Module.Basis` with subtype inclusion, hence finite support and
+  unique coordinates. Maximal chains and choice are theorems within Lean's
+  classical foundation, not independence results. Weston refinement
+  compares identities; a join of source topologies is a Lean `sInf`.
+  Rational transversals use `NullMeasurableSet` for Lebesgue measurability.
+- Countably supported binary functions give a sequentially compact
+  nonclosed subspace. A continuum-sized coordinate family can instead
+  encode all subsets of the naturals, obstructing subsequence convergence.
+  No sequential obstruction alone is used to disprove countable compactness.
+  Local compactness of products requires inhabited factors for necessity.
+- Subseries use Boolean masks indexed from zero; the first ternary term
+  is `2 / 3`. The classification uses continuous maps on the mask space
+  with independent additive increments. Sawteeth are continuous real
+  functions restricted to the unit interval, affine on a finite rational
+  partition with alternating endpoint values. Only the restriction matters:
+  a continuous interval function extends by constant endpoint values.
+  The integral excludes a zero limit; the separate oscillation argument
+  rules out convergence to *any* pointwise limit for the chosen sequence.

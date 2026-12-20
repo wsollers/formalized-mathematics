@@ -50,7 +50,19 @@
     {"id":"problem_6_4_204","pdf":[122,122],"lines":[23,23],"issue":"An infinite coordinate deformation moving a boundary point to an interior-coordinate sequence remains to be constructed."},
     {"id":"problem_6_5_103","pdf":[127,127],"lines":[45,46],"issue":"The empty space is included by the cardinal bound but cannot receive any map from the interval.","counterexample":"problem_6_5_103_counterexample","correction":"problem_6_5_103_corrected"},
     {"id":"problem_6_5_212_b","pdf":[129,129],"lines":[31,32],"issue":"For ambient-target neighborhoods a closed image need not contain a neighborhood of its own points. Surjectivity supplies the missing property.","counterexample":"problem_6_5_212_b_counterexample","correction":"problem_6_5_212_b_corrected"},
-    {"id":"problem_6_6_206","pdf":[133,133],"lines":[24,25],"issue":"The empty space is countable with no isolated points but is not homeomorphic to the rationals. The nonempty case is treated separately.","counterexample":"problem_6_6_206_counterexample","correction":"problem_6_6_206_corrected"}
+    {"id":"problem_6_6_206","pdf":[133,133],"lines":[24,25],"issue":"The empty space is countable with no isolated points but is not homeomorphic to the rationals. The nonempty case is treated separately.","counterexample":"problem_6_6_206_counterexample","correction":"problem_6_6_206_corrected"},
+    {"id":"problem_7_1_12","pdf":[145,145],"lines":[42,47],"issue":"Without distinctness a constant sequence works in every nonempty set, even in the infinite discrete space. Require injectivity and a limit in the original set.","counterexample":"problem_7_1_12_counterexample","correction":"problem_7_1_12_corrected"},
+    {"id":"problem_7_2_6","pdf":[149,149],"lines":[12,14],"issue":"The empty compact set has exterior points but no candidate minimizer. Nonemptiness is necessary.","counterexample":"problem_7_2_6_counterexample","correction":"problem_7_2_6_corrected"},
+    {"id":"problem_7_2_202_b","pdf":[150,150],"lines":[5,8],"issue":"A constant family of discontinuous functions converges uniformly to itself while the diagonal can fail. The uniform argument needs continuity of the limit.","counterexample":"problem_7_2_202_b_counterexample","correction":"problem_7_2_202_b_corrected"},
+    {"id":"problem_7_3_103_c","pdf":[152,152],"lines":[39,40],"issue":"On a finite universe every subset is finite. The failure occurs precisely for infinite universes.","counterexample":"problem_7_3_103_c_counterexample","correction":"problem_7_3_103_c_corrected"},
+    {"id":"problem_7_3_205_measure","pdf":[153,153],"lines":[28,29],"issue":"Representatives may all lie above one, leaving an empty trace. The full transversal is not Lebesgue measurable; one may choose it inside the interval.","counterexample":"problem_7_3_205_measure_counterexample","correction":"problem_7_3_205_measure_corrected"},
+    {"id":"problem_7_3_213","pdf":[153,153],"lines":[48,50],"issue":"For the empty chain the premise is vacuous and a constant map into the real line need not be almost open. The directed neighborhood argument requires a nonempty chain.","counterexample":"problem_7_3_213_empty","correction":"problem_7_3_213_corrected"},
+    {"id":"problem_7_3_215_b","pdf":[153,153],"lines":[64,66],"issue":"In the empty space both the empty set and its complement are dense. The conclusion holds on nonempty carriers.","counterexample":"problem_7_3_215_b_counterexample","correction":"problem_7_3_215_b_corrected"},
+    {"id":"p154_l12","pdf":[154,154],"lines":[12,14],"issue":"A pair with no joint cluster for a suitable sequence remains to be constructed. The binary cube example separates sequential compactness only."},
+    {"id":"p155_l09","pdf":[155,155],"lines":[8,10],"issue":"The cited construction controlling all smaller powers while losing countable compactness at the prescribed finite exponent has not been formalized."},
+    {"id":"p155_l09_infinite","pdf":[155,155],"lines":[8,10],"issue":"A construction retaining all finite powers while making a countable power fail is missing. The countable sequential product theorem does not apply."},
+    {"id":"p155_l40","pdf":[155,155],"lines":[40,42],"issue":"The ultrafilter lemma is weaker than full choice over ZF. Lean's ambient classical choice does not supply a proof of equivalence over ZF."},
+    {"id":"problem_7_4_108","pdf":[156,156],"lines":[20,22],"issue":"An empty factor makes the product empty and locally compact regardless of the other factors. The necessity direction requires inhabited factors.","counterexample":"problem_7_4_108_counterexample","correction":"problem_7_4_108_corrected"}
   ],
   "exclusions": [
     {"pdf":[21,21],"lines":[1,14],"reason":"Introduction and detached column labels. Mathematical entries are located by their explanatory column."},
@@ -112,6 +124,19 @@
     {"pdf":[129,129],"lines":[35,46],"reason":"Prior continuity criteria and notation for the four parts of the next theorem."},
     {"pdf":[131,131],"lines":[44,47],"reason":"Navigation to other preservation results."},
     {"pdf":[133,133],"lines":[31,38],"reason":"Section outline and pointer to later tables."},
-    {"pdf":[139,139],"lines":[1,18],"reason":"Running heading and detached exercise numbers; use the body and continuation lines for locators."}
+    {"pdf":[139,139],"lines":[1,18],"reason":"Running heading and detached exercise numbers; use the body and continuation lines for locators."},
+    {"pdf":[141,141],"lines":[5,15],"reason":"Historical overview and motivation. The exact equivalences are indexed at the theorems."},
+    {"pdf":[141,141],"lines":[17,19],"reason":"Analogy between finite and compact sets, without a general mathematical assertion. The two real-image statements are indexed separately."},
+    {"pdf":[143,143],"lines":[54,57],"reason":"Historical attribution rather than an additional compactness claim."},
+    {"pdf":[144,144],"lines":[6,8],"reason":"Description of the selection-theorem terminology."},
+    {"pdf":[145,145],"lines":[4,12],"reason":"Detached problem labels; use the corresponding mathematical bodies."},
+    {"pdf":[146,146],"lines":[1,13],"reason":"Running title, folio and detached problem labels."},
+    {"pdf":[147,147],"lines":[50,53],"reason":"Forward references to later compactness results and Problem 4."},
+    {"pdf":[149,149],"lines":[1,11],"reason":"Detached problem numbers and running header; the problem bodies supply locators."},
+    {"pdf":[150,150],"lines":[24,26],"reason":"Editorial transition to maximality principles."},
+    {"pdf":[150,150],"lines":[31,33],"reason":"Pointers to other formulations without specifying further equivalences here."},
+    {"pdf":[152,152],"lines":[9,13],"reason":"Displaced problem numbers; use the bodies."},
+    {"pdf":[153,153],"lines":[1,14],"reason":"Detached numbers and scan noise before the problem bodies."},
+    {"pdf":[154,154],"lines":[27,31],"reason":"Pointers to later proofs under Hausdorff hypotheses."}
   ]
 }
