@@ -159,6 +159,15 @@ last pan placement can depend on the preceding answer. Telephone numbers
 are seven positions including leading zeros. Whole-rank counts use
 natural division; the real-exponent efficiency graph is separate.
 
+**Straightedge and compass.** Start with the origin and the unit point
+on the first axis. A construction marks intersections of nonparallel
+lines, of a line and a circle, or of circles with distinct centers.
+A radius can be copied from any previously marked pair. Tangencies
+are allowed. The normal and tangential components of a radius reduce
+the line–circle case to adjoining a square root. Subtracting two
+circle equations reduces their common points to that same case.
+This gives a necessary field condition on constructed coordinates.
+
 **Completeness.** Index zero is the first interval, hence the number of
 bisections. `CC` concerns inhabited closed intervals, `HB` uses indexed
 open interval families and `BW` uses infinite intersection with every
@@ -292,6 +301,15 @@ on open rays and take limits at the join. Pointwise differentiability of
 the last order is distinguished from `ContDiffOn`. Taylor terms are
 defined without asserting their series sums to the function. For example,
 the flat germ has zero Taylor series but positive nearby values.
+
+**Finite differences.** In Exercise 5.3.14 the sums of negative and
+positive steps are the smallest and largest subset sums. Adding them
+to the base point gives the closed hull. A nonempty list of nonzero
+steps gives a witness in its interior. The absolute estimate takes
+any upper bound on the oscillation there. This also covers the finite
+supremum without assuming it is attained. For equal steps, apply the
+mean value formula to the Taylor polynomial and estimate the remaining
+terms at each shift using Peano's theorem.
 
 **Inequalities and graphs.** The downward chord convention uses `ConvexOn`;
 the strict version needs positive weights and distinct abscissae. Weak

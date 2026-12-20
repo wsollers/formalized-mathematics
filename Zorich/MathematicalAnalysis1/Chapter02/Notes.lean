@@ -1,3 +1,4 @@
+import Bruckner.ElementaryRealAnalysis.Chapter02.LindemannPi
 import Zorich.MathematicalAnalysis1.Chapter02.Archimedes
 import Mathlib.FieldTheory.AbelRuffini
 import Mathlib.MeasureTheory.Integral.CircleIntegral
@@ -61,6 +62,11 @@ theorem p073_l18 : IsAlgebraic ℚ (2 : ℝ) ∧ (0 : ℝ) < 2 ∧ (2 : ℝ) ≠
   have a : IsAlgebraic ℚ (2 : ℝ) := by simpa using (isAlgebraic_algebraMap (A := ℝ) (2 : ℚ))
   exact ⟨a,by norm_num,by norm_num,IsAlgebraic.of_pow (by decide : 0 < 2)
     (by rw [Real.sq_sqrt (by norm_num)]; exact a),irrational_sqrt_two,irrational_pi⟩
+
+-- 73:15-16 Use the rational form of the Lindemann argument.
+theorem p073_l15 : Transcendental ℚ Real.pi :=
+  Bruckner.ElementaryRealAnalysis.Chapter02.p063_l18_rat
+abbrev PiTranscendental := p073_l15
 
 -- 73:34-37 claim CircleConstructionReduction | Transcendence rules out producing the unit-circle ratio or the side of an equal-area square even by arbitrary radicals.
 theorem p073_l34_reduction (h : Transcendental ℚ Real.pi) :

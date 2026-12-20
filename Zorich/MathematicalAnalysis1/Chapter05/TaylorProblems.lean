@@ -1,3 +1,4 @@
+import Zorich.MathematicalAnalysis1.Chapter03.EulerTranscendence
 import Zorich.MathematicalAnalysis1.Chapter03.Tests
 import Zorich.MathematicalAnalysis1.Chapter05.Taylor
 import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
@@ -519,7 +520,9 @@ theorem exercise_5_3_13_b_obstruction (d : ℝ) :
   apply hasDerivAt_iff_isLittleO.mpr
   simpa [smul_eq_mul] using h
 
--- 253:45-46 open claim p253_l45 | The historical footnote also asserts transcendence of e, still open as p124_l55.
+-- 253:45-46 The second mention uses the same proof.
+theorem p253_l45 : Transcendental ℚ (Real.exp 1) := Chapter03.p124_l55
+
 -- 254:4-21 definition FiniteDifference | Apply the last step to the function first; empty list denotes order zero.
 def p254_l04 (f : ℝ → ℝ) : List ℝ → ℝ → ℝ
   | [] => f
@@ -529,10 +532,235 @@ def p254_l04 (f : ℝ → ℝ) : List ℝ → ℝ → ℝ
 theorem p254_l09 (f : ℝ → ℝ) (x h k : ℝ) :
     p254_l04 f [k,h] x = f (x+h+k)-f (x+h)-f (x+k)+f x := by simp [p254_l04]; ring
 
--- 254:22-26 open exercise exercise_5_3_14_a | Iterate the mean value theorem for signed steps with all subset sums in [a,b], obtaining the product times the nth rate inside their hull; separate zero steps.
--- 254:27-33 open exercise exercise_5_3_14_b | Bound deviation from the center derivative times the step product by the interior supremum oscillation times the product of absolute steps.
--- 254:34-40 open exercise exercise_5_3_14_c | Establish the repeated-step quotient limit using pointwise nth differentiability rather than assuming continuity of derivative n.
--- 254:41-56 open exercise exercise_5_3_14_d | For x³ sin(1/x) show the second difference ratio tends to zero while the derivative of the first derivative at zero fails to exist.
+variable {n : ℕ}
+
+-- The extreme subset sums are attained by taking just the negative or
+-- just the positive steps. These endpoints also handle mixed signs.
+def stepLow (s : List ℝ) := (s.map (min 0)).sum
+def stepHigh (s : List ℝ) := (s.map (max 0)).sum
+
+private theorem zeroStep (s : List ℝ) (z : s.prod = 0) (f : ℝ → ℝ) :
+    p254_l04 f s = 0 := by
+  induction s generalizing f with
+  | nil => simp at z
+  | cons h s ih =>
+    rw [List.prod_cons,mul_eq_zero] at z
+    rw [p254_l04]
+    rcases z with rfl | z
+    · simp only [add_zero,sub_self]
+      clear ih
+      induction s with
+      | nil => rfl
+      | cons k s ih => simpa only [p254_l04,sub_self] using ih
+    exact ih z _
+
+private theorem signedStep {g : ℝ → ℝ} {u v : ℝ} (ne : u ≠ v)
+    (c : ContinuousOn f (uIcc u v))
+    (d : ∀ t ∈ Ioo (min u v) (max u v), HasDerivAt f (g t) t) :
+    ∃ t ∈ Ioo (min u v) (max u v), f v - f u = (v-u)*g t := by
+  rcases ne.lt_or_gt with h|h
+  · rw [uIcc_of_le h.le] at c
+    simp only [min_eq_left h.le,max_eq_right h.le] at d ⊢
+    obtain ⟨t,p,e⟩ := exists_hasDerivAt_eq_slope f g h c d
+    exact ⟨t,p,by rw [mul_comm,← (eq_div_iff (sub_pos.mpr h).ne').mp e]⟩
+  rw [uIcc_of_ge h.le] at c
+  simp only [min_eq_right h.le,max_eq_left h.le] at d ⊢
+  obtain ⟨t,p,e⟩ := exists_hasDerivAt_eq_slope f g h c d
+  exact ⟨t,p,by linarith [(eq_div_iff (sub_pos.mpr h).ne').mp e]⟩
+
+-- 254:22-26 For the empty list the sole possible evaluation point is x.
+theorem exercise_5_3_14_a (A : ℕ → ℝ → ℝ) (s : List ℝ)
+    (c : ∀ i < s.length, ContinuousOn (A i) (Icc a b))
+    (d : ∀ i < s.length, ∀ y ∈ Ioo a b, HasDerivAt (A i) (A (i+1) y) y)
+    (l : a ≤ x + stepLow s) (r : x + stepHigh s ≤ b) :
+    (s.prod = 0 ∧ p254_l04 (A 0) s x = 0) ∨
+      ∃ t ∈ Icc (x + stepLow s) (x + stepHigh s),
+        (s ≠ [] → t ∈ Ioo (x + stepLow s) (x + stepHigh s)) ∧
+        p254_l04 (A 0) s x = s.prod * A s.length t := by
+  induction s generalizing a b A with
+  | nil => exact Or.inr ⟨x,by simp [stepLow,stepHigh],by simp,by simp [p254_l04]⟩
+  | cons h s ih =>
+    by_cases z : (h::s).prod = 0
+    · exact Or.inl ⟨z,by rw [zeroStep _ z]; rfl⟩
+    simp only [List.prod_cons,mul_eq_zero,not_or] at z
+    simp only [List.length_cons] at c d
+    have lo : stepLow (h::s) = min 0 h + stepLow s := by simp [stepLow]
+    have hi : stepHigh (h::s) = max 0 h + stepHigh s := by simp [stepHigh]
+    rw [lo] at l ⊢
+    rw [hi] at r ⊢
+    let B := fun (i : ℕ) (y : ℝ) => A i (y+h) - A i y
+    have C (i) (k : i < s.length) :
+        ContinuousOn (B i) (Icc (a-min 0 h) (b-max 0 h)) := by
+      have H := c i (Nat.lt_succ_of_lt k)
+      exact (H.comp (continuousOn_id.add continuousOn_const)
+        (show MapsTo (fun y => y+h) _ _ from fun y p =>
+          ⟨by linarith [p.1,min_le_right 0 h],by linarith [p.2,le_max_right 0 h]⟩)).sub
+        (H.mono (Icc_subset_Icc (by linarith [min_le_left 0 h]) (by linarith [le_max_left 0 h])))
+    have D (i) (k : i < s.length) (y) (p : y ∈ Ioo (a-min 0 h) (b-max 0 h)) :
+        HasDerivAt (B i) (B (i+1) y) y := by
+      have H := d i (Nat.lt_succ_of_lt k)
+      exact ((H (y+h) ⟨by linarith [p.1,min_le_right 0 h],by linarith [p.2,le_max_right 0 h]⟩
+        ).comp_add_const y h).sub (H y
+          ⟨by linarith [p.1,min_le_left 0 h],by linarith [p.2,le_max_left 0 h]⟩)
+    obtain ⟨y,⟨yl,yr⟩,_,e⟩ := (ih B C D (by linarith) (by linarith)).resolve_left
+      (fun p => z.2 p.1)
+    have L : x + (min 0 h + stepLow s) ≤ min y (y+h) :=
+      le_min (by linarith [min_le_left 0 h]) (by linarith [min_le_right 0 h])
+    have R : max y (y+h) ≤ x + (max 0 h + stepHigh s) :=
+      max_le (by linarith [le_max_left 0 h]) (by linarith [le_max_right 0 h])
+    have k := Nat.lt_succ_self s.length
+    obtain ⟨t,⟨tl,tr⟩,p⟩ := signedStep (u := y) (v := y+h) (g := A (s.length+1))
+      (by simpa using z.1) ((c _ k).mono (Icc_subset_Icc (l.trans L) (R.trans r)))
+      (fun t ht => d _ k t ⟨(l.trans L).trans_lt ht.1,ht.2.trans_le (R.trans r)⟩)
+    have T := And.intro (L.trans_lt tl) (tr.trans_le R)
+    refine Or.inr ⟨t,⟨T.1.le,T.2.le⟩,fun _ => T,e.trans ?_⟩
+    simp only [B,List.length_cons,List.prod_cons,p]
+    ring
+
+-- 254:27-33 Any upper bound works, in particular the supremum when finite.
+theorem exercise_5_3_14_b (A : ℕ → ℝ → ℝ) (s : List ℝ) (ne : s ≠ [])
+    (c : ∀ i < s.length, ContinuousOn (A i) (Icc a b))
+    (d : ∀ i < s.length, ∀ y ∈ Ioo a b, HasDerivAt (A i) (A (i+1) y) y)
+    (l : a ≤ x + stepLow s) (r : x + stepHigh s ≤ b)
+    (u M : ℝ) (bound : ∀ t ∈ Ioo (x + stepLow s) (x + stepHigh s),
+      |A s.length t - A s.length u| ≤ M) :
+    |p254_l04 (A 0) s x - s.prod * A s.length u| ≤ |s.prod| * M := by
+  rcases exercise_5_3_14_a A s c d l r with ⟨h,e⟩ | ⟨t,_,p,e⟩
+  · simp [h,e]
+  rw [e,← mul_sub,abs_mul]
+  exact mul_le_mul_of_nonneg_left (bound t (p ne)) (abs_nonneg _)
+
+private theorem differenceSub (s : List ℝ) (f g : ℝ → ℝ) (x : ℝ) :
+    p254_l04 (fun y => f y - g y) s x = p254_l04 f s x - p254_l04 g s x := by
+  induction s generalizing f g with
+  | nil => rfl
+  | cons h s ih =>
+    simp only [p254_l04]
+    rw [← ih]
+    congr 1
+    ext
+    ring
+
+private theorem shiftDifference (s : List ℝ) (f : ℝ → ℝ) (x h : ℝ) :
+    p254_l04 (fun y => f (y+h)) s x = p254_l04 f s (x+h) := by
+  induction s generalizing f with
+  | nil => rfl
+  | cons k s ih =>
+    simp only [p254_l04]
+    rw [← ih]
+    congr 1
+    ext
+    simp only [add_right_comm _ k h]
+
+private theorem differenceError (e : f =o[𝓝 a] (fun x => (x-a)^n)) (k : ℕ) (t : ℝ) :
+    (fun h => p254_l04 f (List.replicate k h) (a+t*h)) =o[𝓝 0] (fun h => h^n) := by
+  induction k generalizing t with
+  | zero =>
+    have T : Tendsto (fun h : ℝ => a+t*h) (𝓝 0) (𝓝 a) := by
+      simpa only [mul_zero,add_zero] using
+        (show Continuous (fun h : ℝ => a+t*h) by fun_prop).tendsto 0
+    have B := (isBigO_refl (fun h : ℝ => h^n) (𝓝 0)).const_mul_left (t^n)
+    exact (e.comp_tendsto T).trans_isBigO (B.congr_left (by simp [mul_pow]))
+  | succ k ih =>
+    apply ((ih (t+1)).sub (ih t)).congr_left
+    intro h
+    rw [List.replicate_succ,p254_l04,differenceSub,shiftDifference]
+    ring_nf
+
+private theorem differenceTaylor (f : ℝ → ℝ) (n : ℕ) (a h : ℝ) :
+    p254_l04 (taylorWithinEval f n univ a) (List.replicate n h) a =
+      h^n * iteratedDeriv n f a := by
+  let A (i : ℕ) := taylorWithinEval (iteratedDerivWithin i f univ) (n-i) univ a
+  let s := List.replicate n h
+  have D (i) (k : i < s.length) (x : ℝ) : HasDerivAt (A i) (A (i+1) x) x := by
+    simp only [s,List.length_replicate] at k
+    unfold A
+    rw [iteratedDerivWithin_succ,show n-i = n-(i+1)+1 by omega]
+    exact hasDerivAt_taylorWithinEval_succ _ _
+  have R := exercise_5_3_14_a (x := a) A s
+    (fun i k y _ => (D i k y).continuousAt.continuousWithinAt)
+    (fun i k y _ => D i k y) le_rfl le_rfl
+  simp only [A,s,List.length_replicate,List.prod_replicate,Nat.sub_self,Nat.sub_zero,
+    iteratedDeriv_zero,taylor_within_zero_eval,iteratedDerivWithin_univ] at R
+  rcases R with ⟨z,e⟩ | ⟨_,_,_,e⟩
+  · rw [e,z,zero_mul]
+  exact e
+
+-- 254:34-40 Only the last differentiation is restricted to the center.
+theorem exercise_5_3_14_c
+    (hd : ∀ i < n, ∀ᶠ x in 𝓝 a, DifferentiableAt ℝ (iteratedDeriv i f) x)
+    (ht : DifferentiableAt ℝ (iteratedDeriv n f) a) :
+    Tendsto (fun h => p254_l04 f (List.replicate (n+1) h) a / h^(n+1))
+      (𝓝[≠] 0) (𝓝 (iteratedDeriv (n+1) f a)) := by
+  have e : (fun x => p238_l42 f (n+1) univ a x) =o[𝓝 a] (fun x => (x-a)^(n+1)) := by
+    rw [← nhdsWithin_univ (a := a)]
+    exact proposition_5_3_4 (convex_univ) (mem_univ a)
+      (fun i hi => by simpa only [nhdsWithin_univ,iteratedDerivWithin_univ,
+        differentiableWithinAt_univ] using hd i hi)
+      (by simpa only [iteratedDerivWithin_univ,differentiableWithinAt_univ] using ht)
+  have T := (differenceError e (n+1) 0).tendsto_div_nhds_zero.mono_left
+    (nhdsWithin_le_nhds (s := {0}ᶜ))
+  have L := T.add_const (iteratedDeriv (n+1) f a)
+  rw [zero_add] at L
+  refine L.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with h hn
+  have H : h ≠ 0 := hn
+  simp only [zero_mul,add_zero,p238_l42,differenceSub,differenceTaylor]
+  field_simp
+  ring
+
+-- 254:41-56 The quotient of second differences can converge even when
+-- the first derivative fails to be differentiable at the center.
+theorem exercise_5_3_14_d :
+    let F := fun x : ℝ => x^3 * sin x⁻¹
+    Tendsto (fun h => p254_l04 F [h,h] 0 / h^2) (𝓝[≠] 0) (𝓝 0) ∧
+    ¬ DifferentiableAt ℝ (deriv F) 0 := by
+  have eq : (fun x : ℝ => x^3 * sin x⁻¹) = fun x => x * ripple x := by
+    ext; unfold ripple; ring
+  rw [eq]
+  let F := fun x => x * ripple x
+  have small : ripple =o[𝓝 0] (fun h => h) := by
+    simpa [ripple] using! example_5_1_7.1.isLittleO
+  have e : F =o[𝓝 (0:ℝ)] (fun h => (h-0)^2) := by
+    simpa only [F,sq,sub_zero] using (isBigO_refl (fun x : ℝ => x) (𝓝 0)).mul_isLittleO small
+  have q : Tendsto (fun h => p254_l04 F [h,h] 0 / h^2) (𝓝[≠] 0) (𝓝 0) := by
+    simpa only [zero_mul,add_zero,sub_zero,List.replicate_succ,List.replicate_zero] using
+      (differenceError e 2 0).tendsto_div_nhds_zero.mono_left
+        (nhdsWithin_le_nhds (s := {0}ᶜ))
+  refine ⟨q,fun h => exercise_5_2_2_d.2 ?_⟩
+  have D : Differentiable ℝ F := differentiable_id.mul exercise_5_2_2_d.1
+  have Z : iteratedDeriv 2 F 0 = 0 := by
+    apply tendsto_nhds_unique _ q
+    exact exercise_5_3_14_c (n := 1) (by
+      intro i hi
+      obtain rfl : i = 0 := by omega
+      simpa only [iteratedDeriv_zero] using (Eventually.of_forall D : ∀ᶠ x in 𝓝 0, DifferentiableAt ℝ F x))
+      (by simpa only [iteratedDeriv_one] using h)
+  have H : HasDerivAt (deriv F) 0 0 := by
+    rw [show iteratedDeriv 2 F = deriv (deriv F) by
+      rw [show (2:ℕ) = 1+1 by rfl,iteratedDeriv_succ,iteratedDeriv_one]] at Z
+    have H : HasDerivAt (deriv F) (deriv (deriv F) 0) 0 := h.hasDerivAt
+    rwa [Z] at H
+  have J := hasDerivAt_iff_tendsto_slope_zero.mp H
+  have R (x : ℝ) : deriv F x = ripple x + x * deriv ripple x := by
+    simpa only [one_mul] using! ((hasDerivAt_id' x).mul (exercise_5_2_2_d.1 x).hasDerivAt).deriv
+  rw [continuous_iff_continuousAt]
+  intro x
+  by_cases hx : x = 0
+  · subst x
+    rw [continuousAt_iff_punctured_nhds,example_5_1_7.1.deriv]
+    have P := J.sub (hasDerivAt_iff_tendsto_slope_zero.mp example_5_1_7.1)
+    rw [sub_zero] at P
+    apply P.congr'
+    filter_upwards [self_mem_nhdsWithin] with t ht
+    have ht' : t ≠ 0 := ht
+    simp only [zero_add,R,zero_mul,add_zero,smul_eq_mul]
+    field_simp
+    ring
+  apply (show ContinuousAt (fun t : ℝ => 2*t*sin t⁻¹-cos t⁻¹) x by fun_prop).congr
+  filter_upwards [isOpen_ne.eventually_mem hx] with t ht
+  rw [(exercise_5_2_2_b _).deriv,if_neg ht]
+
 -- 255:4-17 exercise ReciprocalPowerStep | One step from x to x+1, with x>0.
 theorem exercise_5_3_15_a {α : ℝ} (hα : 0 < α) (hx : 0 < x) :
     1 / (x+1)^(α+1) < (1/x^α - 1/(x+1)^α) / α := by
@@ -592,6 +820,11 @@ abbrev PolynomialTranslation := @exercise_5_3_13_a
 abbrev CornerWithoutJet := @exercise_5_3_13_b_obstruction
 abbrev FiniteDifference := @p254_l04
 abbrev SecondDifference := @p254_l09
+abbrev EulerHistoricalNote := @p253_l45
+abbrev SignedDifferenceMean := @exercise_5_3_14_a
+abbrev DifferenceOscillation := @exercise_5_3_14_b
+abbrev RepeatedDifferenceLimit := @exercise_5_3_14_c
+abbrev DifferenceConverseFails := @exercise_5_3_14_d
 abbrev TangentJet := @example_5_3_12
 abbrev LogCosineSeries := @example_5_3_13
 abbrev LogCosineExpansion := @example_5_3_14

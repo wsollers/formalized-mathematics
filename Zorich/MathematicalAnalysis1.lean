@@ -18,6 +18,7 @@ import Zorich.MathematicalAnalysis1.Chapter02.Bounds
 import Zorich.MathematicalAnalysis1.Chapter02.Numbers
 import Zorich.MathematicalAnalysis1.Chapter02.Archimedes
 import Zorich.MathematicalAnalysis1.Chapter02.Notes
+import Zorich.MathematicalAnalysis1.Chapter02.Constructions
 import Zorich.MathematicalAnalysis1.Chapter02.Line
 import Zorich.MathematicalAnalysis1.Chapter02.Errors
 import Zorich.MathematicalAnalysis1.Chapter02.Positional
@@ -32,6 +33,7 @@ import Zorich.MathematicalAnalysis1.Chapter02.CardinalityProblems
 import Zorich.MathematicalAnalysis1.Chapter02.CantorDigits
 import Zorich.MathematicalAnalysis1.Chapter03.Applications
 import Zorich.MathematicalAnalysis1.Chapter03.Euler
+import Zorich.MathematicalAnalysis1.Chapter03.EulerTranscendence
 import Zorich.MathematicalAnalysis1.Chapter03.Existence
 import Zorich.MathematicalAnalysis1.Chapter03.Fractions
 import Zorich.MathematicalAnalysis1.Chapter03.Means
