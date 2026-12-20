@@ -134,7 +134,47 @@ theorem example_5_4_5 (x : ℝ) (hx : x ≠ 0) : 0 < 2*x^2+ripple x ∧
   convert! ((hasDerivAt_pow 2 x).const_mul 2).add (exercise_5_2_2_b x) using 1
   simp [hx] <;> ring
 
--- 257:36-43 open claim p257_l36 | Exhibit sequences on each side where the derivative takes both signs arbitrarily close to the strict minimum.
+-- Adding full turns preserves the phase while making its reciprocal arbitrarily small.
+lemma smallReciprocalPhase (θ : ℝ) {ε : ℝ} (radiusPositive : 0 < ε) :
+    ∃ x ∈ Ioo 0 ε, sin x⁻¹ = sin θ ∧ cos x⁻¹ = cos θ := by
+  obtain ⟨n, enoughTurns⟩ := exists_nat_gt ((ε⁻¹ - θ) / (2 * π))
+  have phaseLarge : ε⁻¹ < θ + (n : ℝ) * (2 * π) := by
+    linarith only [(div_lt_iff₀ two_pi_pos).mp enoughTurns]
+  have phasePositive := lt_trans (inv_pos.mpr radiusPositive) phaseLarge
+  refine ⟨(θ + (n : ℝ) * (2 * π))⁻¹,
+    ⟨inv_pos.mpr phasePositive, (inv_lt_comm₀ phasePositive radiusPositive).mpr phaseLarge⟩,
+    ?_, ?_⟩
+  · rw [inv_inv, sin_add_nat_mul_two_pi]
+  · rw [inv_inv, cos_add_nat_mul_two_pi]
+
+-- 257:36-43 claim OscillatingDerivativeSigns | Both signs occur on each side of the minimum.
+theorem p257_l36 (ε : ℝ) (radiusPositive : 0 < ε) :
+    let g := fun t : ℝ => 2*t^2 + ripple t
+    ∃ u ∈ Ioo 0 ε, ∃ v ∈ Ioo 0 ε,
+      deriv g u < 0 ∧ deriv g (-u) < 0 ∧ 0 < deriv g v ∧ 0 < deriv g (-v) := by
+  intro g
+  -- Below 1/4 the term 4x cannot outweigh a cosine of magnitude one.
+  have smallRadius : 0 < min ε (1/4) := lt_min radiusPositive (by norm_num)
+  obtain ⟨u, uSmall, sinEven, cosEven⟩ := smallReciprocalPhase 0 smallRadius
+  obtain ⟨v, vSmall, sinOdd, cosOdd⟩ := smallReciprocalPhase π smallRadius
+  have uBound : u < 1/4 := uSmall.2.trans_le (min_le_right _ _)
+  have vBound : v < 1/4 := vSmall.2.trans_le (min_le_right _ _)
+  have derivativeAt (x : ℝ) (nonzero : x ≠ 0) :
+      deriv g x = 4*x + 2*x*sin x⁻¹ - cos x⁻¹ :=
+    (example_5_4_5 x nonzero).2.deriv
+  refine ⟨u, ⟨uSmall.1, uSmall.2.trans_le (min_le_left _ _)⟩,
+    v, ⟨vSmall.1, vSmall.2.trans_le (min_le_left _ _)⟩, ?_, ?_, ?_, ?_⟩
+  · rw [derivativeAt u uSmall.1.ne', sinEven, cosEven, sin_zero, cos_zero, mul_zero, add_zero]
+    linarith only [uBound]
+  · rw [derivativeAt (-u) (neg_lt_zero.mpr uSmall.1).ne, inv_neg, sin_neg, cos_neg,
+      sinEven, cosEven, sin_zero, cos_zero, neg_zero, mul_zero, add_zero]
+    linarith only [uSmall.1]
+  · rw [derivativeAt v vSmall.1.ne', sinOdd, cosOdd, sin_pi, cos_pi, mul_zero, add_zero]
+    linarith only [vSmall.1]
+  · rw [derivativeAt (-v) (neg_lt_zero.mpr vSmall.1).ne, inv_neg, sin_neg, cos_neg,
+      sinOdd, cosOdd, sin_pi, cos_pi, neg_zero, mul_zero, add_zero]
+    linarith only [vBound]
+
 -- 258:12-41 open proposition proposition_5_4_4 | Derive the first nonzero derivative test using pointwise Peano: odd order gives neither extremum; even order gives strict minimum for positive coefficient and strict maximum for negative.
 -- 258:42-259:15 figure OpticalTravelTime | Fig. 5.10: two straight segments on opposite sides of the interface with speeds c₁,c₂.
 def figure_5_10 (a h k u v t : ℝ) := √(h^2+t^2)/u + √(k^2+(a-t)^2)/v
@@ -209,6 +249,7 @@ abbrev IncreasingCorner := @example_5_4_3_corrected
 abbrev SquareEndpoint := @example_5_4_4
 abbrev FirstSignTest := @proposition_5_4_3
 abbrev OscillatingMinimum := @example_5_4_5
+abbrev OscillatingDerivativeSigns := @p257_l36
 abbrev OpticalTravelTime := @figure_5_10
 abbrev SnellStationarity := @example_5_4_6
 abbrev PositiveBernoulli := @example_5_4_7

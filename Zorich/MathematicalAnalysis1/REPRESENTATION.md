@@ -375,6 +375,12 @@ supremum without assuming it is attained. For equal steps, apply the
 mean value formula to the Taylor polynomial and estimate the remaining
 terms at each shift using Peano's theorem.
 
+**Example 5.4.5.** The supplied proof of `p257_l36` (printed p. 236,
+PDF 257:36–43) uses the derivative from the example. For any positive
+radius it finds positive points `u` and `v` inside that radius and below
+1/4. The derivative is negative at both `u` and `-u` and positive at
+both `v` and `-v`, so no deleted one-sided neighborhood has constant sign.
+
 **Inequalities and graphs.** The downward chord convention uses `ConvexOn`;
 the strict version needs positive weights and distinct abscissae. Weak
 opposite convexities alone do not imply that a graph crosses its tangent.
