@@ -155,6 +155,26 @@ theorem p082_l41_corrected {n : ℕ} (h : 0 < n) :
 
 abbrev LogRatioCorrected := @p082_l41_corrected
 
+-- The display compares limits. The two ratios are reciprocals, not equal terms.
+theorem p082_l41 :
+    radius logCoeff = 1 ∧
+    Tendsto (fun n : ℕ => |logCoeff n / logCoeff (n + 1)|) atTop (𝓝 1) ∧
+    Tendsto (fun n : ℕ => (n : ℝ) / (n + 1)) atTop (𝓝 1) ∧
+    Tendsto (fun n : ℕ => 1 / (1 + 1 / (n : ℝ))) atTop (𝓝 1) := by
+  have ratioLimit : Tendsto (fun n : ℕ => 1 + 1 / (n : ℝ)) atTop (𝓝 1) := by
+    simpa using (tendsto_one_div_atTop_nhds_zero_nat (𝕜 := ℝ)).const_add 1
+  have reciprocalLimit : Tendsto (fun n : ℕ => 1 / (1 + 1 / (n : ℝ))) atTop (𝓝 1) := by
+    simpa only [one_div, inv_one] using ratioLimit.inv₀ one_ne_zero
+  refine ⟨harmonic_radius log_abs, ?_, ?_, reciprocalLimit⟩
+  · apply ratioLimit.congr'
+    filter_upwards [eventually_gt_atTop 0] with n positive
+    exact (p081_l12 log_abs positive).symm
+  · apply reciprocalLimit.congr'
+    filter_upwards [eventually_gt_atTop 0] with n positive
+    rw [← p081_l12 log_abs positive, p082_l41_corrected positive, one_div, inv_div]
+
+abbrev ShiftedLogRatioLimits := p082_l41
+
 theorem p082_l68_counterexample : atPoint logCoeff 1 0 1 ≠ harmonicCoeff 1 := by
   norm_num [atPoint, Terms, definition_6_1, logCoeff, harmonicCoeff]
 
@@ -191,19 +211,19 @@ theorem p082_l62 : Ordered (atPoint logCoeff 1 2) (Real.log 2) := by
 abbrev AlternatingRightEnd := p082_l62
 
 theorem example_6_12 : radius logCoeff = 1 ∧ ConvergenceInterval logCoeff 1 = Ioc 0 2 := by
-  have hr := harmonic_radius log_abs
-  refine ⟨hr, ?_⟩
+  have unitRadius := p082_l41.1
+  refine ⟨unitRadius, ?_⟩
   ext x
   change Converges (atPoint logCoeff 1 x) ↔ _
   constructor
   · intro hx
-    obtain ⟨h, g⟩ := abs_le.mp (unit_bound hr hx)
+    obtain ⟨h, g⟩ := abs_le.mp (unit_bound unitRadius hx)
     exact ⟨lt_of_le_of_ne (by linarith) fun e => p082_l68_corrected.2 (e.symm ▸ hx),
       by linarith⟩
   · rintro ⟨h, g⟩
     rcases g.eq_or_lt with rfl | g
     · exact ⟨_, p082_l62⟩
-    · exact unit_inside hr (abs_lt.mpr ⟨by linarith, by linarith⟩)
+    · exact unit_inside unitRadius (abs_lt.mpr ⟨by linarith, by linarith⟩)
 
 abbrev ShiftedLogDomain := example_6_12
 

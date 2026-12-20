@@ -180,6 +180,10 @@ alias. Helpers and bridges are not counted twice.
   boundary sums. Subradii are finite nonnegative reals. The radius itself
   can be zero or infinite. `Boundary` uses a zero constant term to embed the
   two reciprocal series; their convergent endpoints use ordered limits.
+- Example 6.12 (`p082_l41`, printed p. 78, PDF 82:41–61) compares
+  three limits, not the individual terms. The absolute coefficient
+  quotient tends to one, so its reciprocal does too. The original
+  counterexample and correction remain separate pointwise results.
 - `Factorials` uses zero insertion for missing powers. The sine summation
   marker on PDF 81 is malformed; the odd-degree pattern and initial linear
   term fix the starting index at zero. `Lacunary` uses the sign indexed by

@@ -2,8 +2,8 @@
 
 Scope: John K. Hunter, 2012, seven chapters. See [source](SOURCE.md) and
 [representation](REPRESENTATION.md). The pinned toolchain compiled all seven
-chapters with `lake build Hunter`. The 42 open entries track issues in the
-source. Of these, 41 link to corrections. The general gap condition at
+chapters with `lake build Hunter`. The 41 open entries track issues in the
+source. Of these, 40 link to corrections. The general gap condition at
 `p083_l51` remains unspecified. See [the issue list](coverage/issues.json).
 
 | Unit | PDF | Printed | Numbered labels | Exercise headings | Implemented | Referenced | Open | Records |
@@ -13,9 +13,9 @@ source. Of these, 41 link to corrections. The general gap condition at
 | Chapter03 · Continuous functions | 25–42 | 21–38 | 52 | 0 | 106 | 9 | 3 | 118 |
 | Chapter04 · Differentiable functions | 43–60 | 39–56 | 42 | 0 | 105 | 7 | 6 | 118 |
 | Chapter05 · Sequences and series of functions | 61–76 | 57–72 | 36 | 0 | 107 | 2 | 4 | 113 |
-| Chapter06 · Power series | 77–96 | 73–92 | 35 | 0 | 136 | 4 | 9 | 149 |
+| Chapter06 · Power series | 77–96 | 73–92 | 35 | 0 | 137 | 4 | 8 | 149 |
 | Chapter07 · Metric spaces | 97–108 | 93–104 | 55 | 0 | 114 | 5 | 12 | 131 |
-| Book total | 5–108 | 1–104 | 291 | 0 | 700 | 34 | 42 | 776 |
+| Book total | 5–108 | 1–104 | 291 | 0 | 701 | 34 | 41 | 776 |
 
 The [manifest](coverage/manifest.json) includes all labels 1.1–1.46, 2.1–2.25,
 3.1–3.52, 4.1–4.42, 5.1–5.36, 6.1–6.35 and 7.1–7.55,
@@ -60,11 +60,15 @@ conditional endpoint limits from absolute convergence, derive the derivative
 series on the interior, and contrast finite Taylor estimates with convergence
 at a fixed argument. Both smooth Taylor failure modes have explicit examples.
 
-Eight open readings have separate refutations and corrections: two missing
-squares, the inverse quotient and left-endpoint sign in 6.12, missing dyadic
+The supplied ratio argument for Example 6.12 (`p082_l41`, printed p. 78)
+proves that the three displayed limits are one. The existing counterexample
+concerns equality of terms, which the display does not assert.
+
+Seven open readings have separate refutations and corrections: two missing
+squares, the left-endpoint sign in 6.12, missing dyadic
 signs, strict positivity of a scaling factor at zero, the missing coefficient
 in the higher derivative formula and the compact-support assertion for the
-zero function. The ninth is the general lacunary Tauberian implication, whose
+zero function. The eighth is the general lacunary Tauberian implication, whose
 gap hypotheses are unspecified. The specific oscillation and radial limit
 in 6.13 have independent proofs.
 
