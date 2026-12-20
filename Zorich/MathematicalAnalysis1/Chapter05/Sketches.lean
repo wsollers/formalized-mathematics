@@ -365,7 +365,161 @@ theorem p280_l04 (x : ℝ) (hx : 0 ≤ x) :
   norm_num
   ring
 
--- 279:20-280:6 open claim p279_l20 | Bound the two extreme ordinates numerically, show x→0 and y→∞ at late times and justify the branch limits at the pole.
+private lemma trajectoryExtrema {early late : ℝ} (earlyPositive : 0 < early)
+    (beforePole : early < 1) (afterPole : 1 < late)
+    (earlySquare : early^2 = (5-√17)/4) (lateSquare : late^2 = (5+√17)/4) :
+    IsLocalMax branchY early ∧ IsLocalMin branchY late := by
+  have smooth (t : ℝ) (positive : 0 < t) (regular : t ≠ 1) :=
+    (example_5_4_28 positive.le regular).2.1
+  have slope (t : ℝ) (positive : 0 < t) (regular : t ≠ 1) :
+      deriv branchY t = 2*(t^2-early^2)*(t^2-late^2)/(1-t^2)^2 := by
+    rw [(smooth t positive regular).deriv, table_5_4, earlySquare, lateSquare]
+  have middle (t : ℝ) (between : t ∈ Ioo early late) (regular : t ≠ 1) :
+      deriv branchY t ≤ 0 := by
+    have positive := earlyPositive.trans between.1
+    rw [slope t positive regular]
+    exact div_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonneg_of_nonpos
+      (mul_nonneg (by norm_num) (sub_nonneg.mpr (pow_le_pow_left₀ earlyPositive.le between.1.le 2)))
+      (sub_nonpos.mpr (pow_le_pow_left₀ positive.le between.2.le 2))) (sq_nonneg _)
+  constructor
+  · refine isLocalMax_of_deriv_Ioo earlyPositive beforePole
+      (smooth early earlyPositive beforePole.ne).continuousAt
+      (fun t inside => (smooth t inside.1 (inside.2.trans beforePole).ne).differentiableAt.differentiableWithinAt)
+      (fun t inside => (smooth t (earlyPositive.trans inside.1) inside.2.ne).differentiableAt.differentiableWithinAt)
+      ?_ (fun t inside => middle t ⟨inside.1, inside.2.trans afterPole⟩ inside.2.ne)
+    intro t inside
+    rw [slope t inside.1 (inside.2.trans beforePole).ne]
+    have beforeLate := (inside.2.trans beforePole).trans afterPole
+    exact div_nonneg (mul_nonneg_of_nonpos_of_nonpos
+      (mul_nonpos_of_nonneg_of_nonpos (by norm_num)
+        (sub_nonpos.mpr (pow_le_pow_left₀ inside.1.le inside.2.le 2)))
+      (sub_nonpos.mpr (pow_le_pow_left₀ inside.1.le beforeLate.le 2))) (sq_nonneg _)
+  · have latePositive := zero_lt_one.trans afterPole
+    refine isLocalMin_of_deriv_Ioo afterPole (lt_add_one late)
+      (smooth late latePositive afterPole.ne').continuousAt
+      (fun t inside => (smooth t (zero_lt_one.trans inside.1) inside.1.ne').differentiableAt.differentiableWithinAt)
+      (fun t inside => (smooth t (latePositive.trans inside.1)
+        (afterPole.trans inside.1).ne').differentiableAt.differentiableWithinAt)
+      (fun t inside => middle t ⟨beforePole.trans inside.1, inside.2⟩ inside.1.ne') ?_
+    intro t inside
+    rw [slope t (latePositive.trans inside.1) (afterPole.trans inside.1).ne']
+    have afterEarly := (beforePole.trans afterPole).trans inside.1
+    exact div_nonneg (mul_nonneg (mul_nonneg (by norm_num)
+      (sub_nonneg.mpr (pow_le_pow_left₀ earlyPositive.le afterEarly.le 2)))
+      (sub_nonneg.mpr (pow_le_pow_left₀ latePositive.le inside.1.le 2))) (sq_nonneg _)
+
+private lemma trajectoryAtPole :
+    Tendsto branchX (𝓝[<] 1) atTop ∧ Tendsto branchY (𝓝[<] 1) atBot ∧
+    Tendsto branchX (𝓝[>] 1) atBot ∧ Tendsto branchY (𝓝[>] 1) atTop ∧
+    Tendsto (fun t => branchY t / branchX t) (𝓝[≠] 1) (𝓝 (-1)) ∧
+    Tendsto (fun t => branchY t + branchX t) (𝓝[≠] 1) (𝓝 2) := by
+  have numerator : Tendsto (fun t : ℝ => t-2*t^3) (𝓝 1) (𝓝 (-1)) := by
+    have continuous : Continuous (fun t : ℝ => t-2*t^3) := by fun_prop
+    have limit := continuous.tendsto 1
+    norm_num at limit
+    exact limit
+  have denominator : Tendsto (fun t : ℝ => 1-t^2) (𝓝 1) (𝓝 0) := by
+    simpa using ((tendsto_id (x := 𝓝 (1:ℝ))).pow 2).const_sub 1
+  have fromLeft : Tendsto (fun t : ℝ => 1-t^2) (𝓝[<] 1) (𝓝[>] 0) := by
+    refine tendsto_nhdsWithin_iff.mpr ⟨denominator.mono_left nhdsWithin_le_nhds, ?_⟩
+    filter_upwards [Ioo_mem_nhdsLT (zero_lt_one : (0:ℝ)<1)] with t inside
+    change 0 < 1-t^2
+    nlinarith [inside.1, inside.2]
+  have fromRight : Tendsto (fun t : ℝ => 1-t^2) (𝓝[>] 1) (𝓝[<] 0) := by
+    refine tendsto_nhdsWithin_iff.mpr ⟨denominator.mono_left nhdsWithin_le_nhds, ?_⟩
+    filter_upwards [self_mem_nhdsWithin] with t (above : 1 < t)
+    change 1-t^2 < 0
+    nlinarith
+  have time := tendsto_id (x := 𝓝 (1:ℝ))
+  have nearby : ∀ᶠ t in 𝓝[≠] (1:ℝ), 0 < t ∧ t ≠ 1 :=
+    ((lt_mem_nhds zero_lt_one).filter_mono nhdsWithin_le_nhds).and self_mem_nhdsWithin
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · simpa only [branchX, id_eq, div_eq_mul_inv, Function.comp_def] using
+      (time.mono_left nhdsWithin_le_nhds).pos_mul_atTop zero_lt_one
+        (tendsto_inv_nhdsGT_zero.comp fromLeft)
+  · simpa only [branchY, div_eq_mul_inv, Function.comp_def] using
+      (numerator.mono_left nhdsWithin_le_nhds).neg_mul_atTop (by norm_num)
+        (tendsto_inv_nhdsGT_zero.comp fromLeft)
+  · simpa only [branchX, id_eq, div_eq_mul_inv, Function.comp_def] using
+      (time.mono_left nhdsWithin_le_nhds).pos_mul_atBot zero_lt_one
+        (tendsto_inv_nhdsLT_zero.comp fromRight)
+  · simpa only [branchY, div_eq_mul_inv, Function.comp_def] using
+      (numerator.mono_left nhdsWithin_le_nhds).neg_mul_atBot (by norm_num)
+        (tendsto_inv_nhdsLT_zero.comp fromRight)
+  · have quotient := (numerator.div time one_ne_zero).mono_left (nhdsWithin_le_nhds (s := {(1:ℝ)}ᶜ))
+    rw [div_one] at quotient
+    apply quotient.congr'
+    filter_upwards [nearby] with t bounds
+    have regular : 1-t^2 ≠ 0 := by
+      rcases bounds.2.lt_or_gt with below | above <;> nlinarith [bounds.1]
+    unfold branchX branchY
+    rw [id_eq, div_div_div_cancel_right₀ regular]
+  · have doubling := (time.const_mul 2).mono_left (nhdsWithin_le_nhds (s := {(1:ℝ)}ᶜ))
+    rw [mul_one] at doubling
+    apply doubling.congr'
+    filter_upwards [nearby] with t bounds
+    exact (example_5_4_28 bounds.1.le bounds.2).2.2.1.symm
+
+-- 279:20-280:6 claim TrajectoryLimits | Rational enclosures replace the rounded values in Table 5.4.
+theorem p279_l20 :
+    let early := √((5-√17)/4)
+    let late := √((5+√17)/4)
+    early ∈ Ioo (0.468:ℝ) 0.469 ∧ late ∈ Ioo (1.510:ℝ) 1.511 ∧
+    IsLocalMax branchY early ∧ IsLocalMin branchY late ∧
+    branchY early ∈ Ioo (0.33:ℝ) 0.34 ∧ branchY late ∈ Ioo (4.19:ℝ) 4.21 ∧
+    Tendsto branchX atTop (𝓝 0) ∧ Tendsto branchY atTop atTop ∧
+    Tendsto branchX (𝓝[<] 1) atTop ∧ Tendsto branchY (𝓝[<] 1) atBot ∧
+    Tendsto branchX (𝓝[>] 1) atBot ∧ Tendsto branchY (𝓝[>] 1) atTop ∧
+    Tendsto (fun t => branchY t / branchX t) (𝓝[≠] 1) (𝓝 (-1)) ∧
+    Tendsto (fun t => branchY t + branchX t) (𝓝[≠] 1) (𝓝 2) := by
+  intro early late
+  have radical := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 17)
+  have lower : 4.123 < √(17:ℝ) := by nlinarith [Real.sqrt_nonneg (17:ℝ)]
+  have upper : √(17:ℝ) < 4.1232 := by nlinarith
+  have earlySquare : early^2 = (5-√17)/4 := Real.sq_sqrt (by linarith)
+  have lateSquare : late^2 = (5+√17)/4 := Real.sq_sqrt (by positivity)
+  have earlyNonnegative : 0 ≤ early := Real.sqrt_nonneg _
+  have lateNonnegative : 0 ≤ late := Real.sqrt_nonneg _
+  have earlyBounds : early ∈ Ioo (0.468:ℝ) 0.469 := by constructor <;> nlinarith
+  have lateBounds : late ∈ Ioo (1.510:ℝ) 1.511 := by constructor <;> nlinarith
+  obtain ⟨maximum, minimum⟩ := trajectoryExtrema (early := early) (late := late) (by linarith [earlyBounds.1])
+    (by linarith [earlyBounds.2]) (by linarith [lateBounds.1]) earlySquare lateSquare
+  have lateX : Tendsto branchX atTop (𝓝 0) := by
+    have reciprocal := tendsto_inv_atTop_zero (𝕜 := ℝ)
+    have normalized := reciprocal.div ((reciprocal.pow 2).sub_const 1) (by norm_num)
+    rw [zero_div] at normalized
+    apply normalized.congr'
+    filter_upwards [eventually_gt_atTop (1:ℝ)] with t above
+    have positive : 0 < t := zero_lt_one.trans above
+    unfold branchX
+    rw [inv_pow, ← one_div (t^2), div_sub_one (by positivity : t^2 ≠ 0), div_div_eq_mul_div]
+    rw [show t⁻¹ * t^2 = t by field_simp]
+  have lateY : Tendsto branchY atTop atTop := by
+    have unbounded := (tendsto_id.const_mul_atTop (by norm_num : (0:ℝ) < 2)).atTop_add lateX.neg
+    apply unbounded.congr'
+    filter_upwards [eventually_gt_atTop (1:ℝ)] with t above
+    have identity := (example_5_4_28 (zero_lt_one.trans above).le above.ne').2.2.1
+    simp only [id_eq]
+    linarith
+  refine ⟨earlyBounds, lateBounds, maximum, minimum, ?_, ?_, lateX, lateY, trajectoryAtPole⟩
+  · have denominator : 0 < 1-early^2 := by linarith
+    have cubeLow := mul_le_mul_of_nonneg_left (show 0.219 ≤ early^2 by linarith) earlyNonnegative
+    have cubeHigh := mul_le_mul_of_nonneg_left (show early^2 ≤ 0.220 by linarith) earlyNonnegative
+    unfold branchY
+    constructor
+    · rw [lt_div_iff₀ denominator]
+      nlinarith only [cubeHigh, earlyBounds.1, earlySquare, lower, upper]
+    · rw [div_lt_iff₀ denominator]
+      nlinarith only [cubeLow, earlyBounds.2, earlySquare, lower, upper]
+  · have denominator : 1-late^2 < 0 := by linarith
+    have cubeLow := mul_le_mul_of_nonneg_left (show 2.280 ≤ late^2 by linarith) lateNonnegative
+    have cubeHigh := mul_le_mul_of_nonneg_left (show late^2 ≤ 2.281 by linarith) lateNonnegative
+    unfold branchY
+    constructor
+    · rw [lt_div_iff_of_neg denominator]
+      nlinarith only [cubeLow, lateBounds.1, lateSquare, lower, upper]
+    · rw [div_lt_iff_of_neg denominator]
+      nlinarith only [cubeHigh, lateBounds.2, lateSquare, lower, upper]
 
 abbrev InverseCircleArcs := @figure_5_15
 abbrev TangentBranches := @figure_5_16
@@ -389,6 +543,7 @@ abbrev CuspAsymptotes := @p277_l45
 abbrev CuspCurvature := @table_5_3
 abbrev RationalTrajectory := @example_5_4_28
 abbrev RationalTurningPoints := @table_5_4
+abbrev TrajectoryLimits := @p279_l20
 abbrev ReflectedBranches := @p280_l04
 
 end
