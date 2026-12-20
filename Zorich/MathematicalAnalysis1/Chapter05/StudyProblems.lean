@@ -257,7 +257,45 @@ theorem exercise_5_4_1_d_corrected (hw : ∀ i, 0 < w i) (h : ∑ i, w i = 1)
 def p281_l16 (p x : ℝ) := if p ≤ 2 ∧ |x| ≤ 1 then |x|^2 else |x|^p
 
 -- 281:16-25 open exercise exercise_5_4_2 | Obtain a positive constant depending only on p for the tangent remainder divided by the specified modulus on all of ℝ.
--- 281:26-28 open exercise exercise_5_4_3 | Strict comparison cos x < (sin x/x)³ on 0<|x|<π/2 needs the derivative sign of a logarithmic ratio.
+-- 281:26-28 exercise CubicSineComparison | Differentiate the difference after clearing the cube.
+theorem exercise_5_4_3 (nonzero : 0 < |x|) (inside : |x| < π/2) :
+    cos x < (sin x / x)^3 := by
+  let gap (t : ℝ) := sin t ^ 3 - t^3 * cos t
+  have increasing : StrictMonoOn gap (Icc 0 (π/2)) := by
+    apply strictMonoOn_of_deriv_pos (convex_Icc _ _) (by unfold gap; fun_prop)
+    rw [interior_Icc]
+    intro t bounds
+    have positive : 0 < t := bounds.1
+    have cosinePositive := cos_pos_of_mem_Ioo (show t ∈ Ioo (-(π/2)) (π/2) from
+      ⟨(neg_lt_zero.mpr pi_div_two_pos).trans positive, bounds.2⟩)
+    have tangentBound := lt_tan positive bounds.2
+    rw [tan_eq_sin_div_cos, lt_div_iff₀ cosinePositive] at tangentBound
+    -- The square of the sine error upgrades the cubic estimate to a fourth-order bound.
+    have squareGap : 3 * (t^2 - sin t ^ 2) < t^4 := by
+      nlinarith only [mul_lt_mul_of_pos_left (sin_gt_sub_cube positive) positive,
+        sq_nonneg (t - sin t)]
+    have gapDerivative : HasDerivAt gap
+        (t^3 * sin t - 3 * (t^2 - sin t ^ 2) * cos t) t := by
+      convert! ((Real.hasDerivAt_sin t).pow 3).sub
+        ((hasDerivAt_pow 3 t).mul (Real.hasDerivAt_cos t)) using 1
+      norm_num <;> ring
+    rw [gapDerivative.deriv, sub_pos]
+    calc
+      _ < t^4 * cos t := mul_lt_mul_of_pos_right squareGap cosinePositive
+      _ = t^3 * (t * cos t) := by ring
+      _ < _ := mul_lt_mul_of_pos_left tangentBound (pow_pos positive 3)
+  have positiveCase (t : ℝ) (positive : 0 < t) (upper : t < π/2) : cos t < (sin t / t)^3 := by
+    have gapPositive := increasing (left_mem_Icc.mpr pi_div_two_pos.le)
+      ⟨positive.le, upper.le⟩ positive
+    rw [div_pow, lt_div_iff₀ (pow_pos positive 3)]
+    simpa [gap, sub_pos, mul_comm] using gapPositive
+  rcases (abs_pos.mp nonzero).lt_or_gt with negative | positive
+  · rw [abs_of_neg negative] at inside
+    simpa only [cos_neg, sin_neg, neg_div_neg_eq] using
+      positiveCase (-x) (neg_pos.mpr negative) inside
+  · rw [abs_of_pos positive] at inside
+    exact positiveCase x positive inside
+
 -- 281:29-31 exercise LogCosineDomain | Real log₂ of the shifted cosine requires positivity; its arctangent is nonpositive.
 theorem exercise_5_4_4_a (h : 0 < cos (π*x+π/4)) :
     arctan (logb 2 (cos (π*x+π/4))) ≤ 0 := by
@@ -499,6 +537,7 @@ abbrev MinimumOrderLimit := @exercise_5_4_1_c
 abbrev ConstantMean := @exercise_5_4_1_d_obstruction
 abbrev OrderMeanComparison := @exercise_5_4_1_d_corrected
 abbrev UniformConvexityError := @p281_l16
+abbrev CubicSineComparison := @exercise_5_4_3
 abbrev LogCosineDomain := @exercise_5_4_4_a
 abbrev ShiftedArccosDomain := @exercise_5_4_4_b
 abbrev CubicRadicand := @exercise_5_4_4_c
