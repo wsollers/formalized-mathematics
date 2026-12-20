@@ -221,3 +221,48 @@ aliases do not count as extra source items.
   metric extends the exact positive reciprocal distances by giving each
   remaining point a separate discrete coordinate. Alternating terms
   then form disjoint closed sets at zero gap.
+
+## Chapter 5
+
+- `Homeomorphic X Y` means `Nonempty (X ≃ₜ Y)`. Homeomorphisms onto
+  images use actual subtypes. Continuous bijections between subsets in
+  Problem 5.1.206 pair `ContinuousOn` with `Set.BijOn`; no continuity
+  away from the source subset is required. The topology order in Lean is
+  reversed: smaller means finer. The semimetric convention remains
+  `PseudoMetricSpace`, with injectivity required of an isometry.
+- Connectedness allows the empty space, hence `PreconnectedSpace` and
+  `IsPreconnected`. Separation of two subsets is mutual avoidance of the
+  other's closure. Finite topology codes from Chapter 2 are filtered by
+  the clopen test and, for the restricted count, by T0 distinguishability.
+  Complementing every member acts on whole families, not on point labels.
+- Problem 5.2.114 uses a continuous complex logarithm on the plane and
+  compares antipodal values on a circle. The planar line-removal hint is
+  recorded separately; the proof does not assume a general result on
+  complements of embedded lines.
+- Problem 5.2.206 uses the closed Euclidean disk in product coordinates.
+  Three oscillating graphs are strictly ordered on the open interval.
+  Selected limit points on the vertical axis join the outer graphs to
+  one another and the middle graph to a segment on the left.
+- The coprime-progression space uses positive integers; an index of zero
+  selects the initial term. The tangent-disk construction uses the closed
+  upper half-plane, ordinary neighborhoods above its edge, and at the edge
+  an open tangent disk together with its point of contact. D-separability
+  concerns **closed** discrete sets. The continuum hypothesis is an
+  explicit extra premise only in the corrected countability statement;
+  the tangent-plane non-normality argument does not use it.
+- In Problems 5.3.4 and 5.4.114 the prescribed forms of opens govern
+  nonempty opens; the empty set is open by the topology axioms.
+- Compactness and countable compactness carry no separation assumption.
+  `CompactSetsClosed` is KC and `Pseudofinite` says compact subsets are
+  finite. `LocallyCompactSpace` requires arbitrarily small compact
+  neighborhoods. The comparison on p. 84 uses compact neighborhoods and
+  open neighborhoods with compact closure, in both the single-neighborhood
+  and neighborhood-basis formulations. Adjoining one point to the
+  rational subspace yields a compact T1 extension without imposing
+  Hausdorffness on the extension.
+  Problem 5.4.203 counts accumulation points **in** the example subspace;
+  its ambient closure has many more.
+- Character and the book's point weight are cardinal infima over local
+  bases and families of opens with singleton intersection, respectively.
+  The latter permits the empty family. On a singleton this gives zero,
+  while a neighborhood base must be inhabited.

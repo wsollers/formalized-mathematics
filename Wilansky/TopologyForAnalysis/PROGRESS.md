@@ -27,7 +27,12 @@ not successful proof checks. Wilansky is an opt-in draft library.
 | 4.2 | 151 | 9 | 5 | 165 |
 | 4.3 | 57 | 0 | 3 | 60 |
 | Chapter04, PDF 66–84, printed 46–64 | 329 | 15 | 16 | 360 |
-| Cumulative | 1062 | 91 | 36 | 1189 |
+| 5.1 | 51 | 0 | 2 | 53 |
+| 5.2 | 128 | 1 | 2 | 131 |
+| 5.3 | 66 | 3 | 1 | 70 |
+| 5.4 | 143 | 1 | 3 | 147 |
+| Chapter05, PDF 85–108, printed 65–88 | 388 | 5 | 8 | 401 |
+| Cumulative | 1450 | 96 | 44 | 1590 |
 
 ## Chapter 1
 
@@ -146,5 +151,37 @@ Sixteen items remain open:
 
 The twelve source qualifications have separate counterexample drafts;
 the four larger counts have no proof draft. [Issues and exclusions](coverage/issues.json)
-give the individual obstructions. Chapters 5–14 and the appendix remain.
-Next: Chapter05, PDF 85–108, printed 65–88.
+give the individual obstructions.
+
+## Chapter 5
+
+Inspected the 24 rendered pages. Locators use extraction-order lines,
+following the mathematical bodies where problem numbers are detached.
+The 27 modules are **uncompiled, unverified Lean drafts**. The inventory
+covers 112 numbered problems: 39 ordinary, 46 in the 100 series and 27
+in the 200 series. The 183 records of kind `problem` comprise 180
+implemented and three open items. Definitions, notes, hints, counterexamples
+and corrections are counted separately.
+
+| Section | Ordinary | Supplementary |
+|---|---|---|
+| 5.1 | 1–5 | 101–107, 201–209 |
+| 5.2 | 1–9 | 101–115, 201–207 |
+| 5.3 | 1–9 | 101–107, 201–203 |
+| 5.4 | 1–16 | 101–117, 201–208 |
+
+Eight items remain open:
+
+- §5.1: the ambient knot obstruction, and Problem 208 without
+  surjectivity. The latter has counterexample and corrected drafts.
+- §5.2: the two four-point counts in Problem 205's note. The general
+  parity arguments are separate drafts.
+- §5.3: Example 3's unconditional countability inference. The drafts
+  give the strict continuum bound, and countability under CH.
+- §5.4: a noncompact minimal Hausdorff example. Problems 107 and 208(b)
+  have separate counterexamples and corrections for the empty set and
+  singleton space respectively.
+
+See [the inventory](coverage/manifest.json) and [issues and exclusions](coverage/issues.json).
+Chapters 6–14 and the appendix remain. Next: Chapter06, PDF 109–140,
+printed 89–120.

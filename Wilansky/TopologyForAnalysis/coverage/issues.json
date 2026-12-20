@@ -35,7 +35,15 @@
     {"id":"problem_4_2_206_e","pdf":[80,80],"lines":[60,62],"issue":"The indiscrete two-point space is invariant under permutations but lacks closed singletons, required for every infinite threshold.","counterexample":"problem_4_2_206_e_counterexample"},
     {"id":"p082_l20","pdf":[82,82],"lines":[20,32],"issue":"An empty side has no real infimum distance and the totalized real value is zero. Use a constant separator for empty sides and the distance formula for nonempty pairs.","counterexample":"p082_l20_counterexample","correction":"p082_l20_corrected"},
     {"id":"problem_4_3_6_hint","pdf":[83,83],"lines":[41,43],"issue":"The prescribed center value zero excludes the center from the positive locus. Reverse the endpoint values as in the bump criterion.","counterexample":"problem_4_3_6_hint_counterexample","correction":"problem_4_3_6_hint_corrected"},
-    {"id":"problem_4_3_104_hint","pdf":[83,83],"lines":[55,57],"issue":"All positive reciprocals differ from zero. Include zero in the target before deleting one; the counterexample to the modified lemma itself is unaffected.","counterexample":"problem_4_3_104_hint_counterexample","correction":"problem_4_3_104_hint_corrected"}
+    {"id":"problem_4_3_104_hint","pdf":[83,83],"lines":[55,57],"issue":"All positive reciprocals differ from zero. Include zero in the target before deleting one; the counterexample to the modified lemma itself is unaffected.","counterexample":"problem_4_3_104_hint_counterexample","correction":"problem_4_3_104_hint_corrected"},
+    {"id":"p086_l15","pdf":[86,86],"lines":[15,23],"issue":"No construction with a certified knot obstruction to ambient isotopy; intrinsic comparison is separate."},
+    {"id":"problem_5_1_208","pdf":[88,88],"lines":[42,47],"issue":"The claim needs surjectivity. Natural numbers include into the uncountable cofinite real carrier continuously.","counterexample":"problem_5_1_208_counterexample","correction":"problem_5_1_208_corrected"},
+    {"id":"p095_l28_four_tzero","pdf":[95,95],"lines":[28,28],"issue":"The sixteen possible opens give 65536 families; certified enumeration or a recurrence is outstanding."},
+    {"id":"p095_l28_four","pdf":[95,95],"lines":[28,28],"issue":"The four-point family filter has not been reduced by a certified enumeration or recurrence."},
+    {"id":"example_5_3_3","pdf":[98,99],"lines":[47,6],"issue":"The power-set injection bounds the size strictly below the continuum, not necessarily by aleph-null. No strict growth of power sets at aleph-null is assumed.","correction":"example_5_3_3_corrected"},
+    {"id":"p104_l28","pdf":[104,104],"lines":[27,28],"issue":"The cited noncompact minimal Hausdorff construction requires a separate minimality proof."},
+    {"id":"problem_5_4_107","pdf":[107,107],"lines":[13,14],"issue":"The empty compact set has no candidate for a minimizer.","counterexample":"problem_5_4_107_counterexample","correction":"problem_5_4_107_corrected"},
+    {"id":"problem_5_4_208_b","pdf":[108,108],"lines":[36,37],"issue":"On a singleton the empty open family cuts out the point, whereas a local base must have a member.","counterexample":"problem_5_4_208_b_counterexample","correction":"problem_5_4_208_b_corrected"}
   ],
   "exclusions": [
     {"pdf":[21,21],"lines":[1,14],"reason":"Introduction and detached column labels. Mathematical entries are located by their explanatory column."},
@@ -76,6 +84,16 @@
     {"pdf":[81,81],"lines":[15,18],"reason":"Commentary about names and history of other separation properties."},
     {"pdf":[81,81],"lines":[24,25],"reason":"Forward pointer to the later comparison of normality and complete regularity."},
     {"pdf":[83,83],"lines":[7,15],"reason":"Heading, general notation and separate number column; each problem uses its body locator."},
-    {"pdf":[84,84],"lines":[1,8],"reason":"Heading and detached problem column; mathematics starts on line 9."}
+    {"pdf":[84,84],"lines":[1,8],"reason":"Heading and detached problem column; mathematics starts on line 9."},
+    {"pdf":[85,85],"lines":[18,29],"reason":"Motivation for the invariant definition, not a second formal language; examples inventoried separately."},
+    {"pdf":[86,86],"lines":[36,46],"reason":"Classification motivation; the line/plane distinction is indexed at Problem 5.2.8."},
+    {"pdf":[87,87],"lines":[4,5],"reason":"Analogy with classification by isometries; the embedding implication is Problem 5.1.2."},
+    {"pdf":[88,88],"lines":[1,13],"reason":"Running header and detached problem labels; positions follow the problem bodies."},
+    {"pdf":[90,90],"lines":[45,48],"reason":"Assessment of the relative difficulty of proofs; the intermediate-value assertions have separate records."},
+    {"pdf":[92,92],"lines":[39,42],"reason":"Historical attribution; the progression space and its properties are counted below."},
+    {"pdf":[96,96],"lines":[31,35],"reason":"Motivation and historical attribution for reduction of covers."},
+    {"pdf":[99,99],"lines":[7,7],"reason":"Pointer to a different argument in a later section, not a new assertion."},
+    {"pdf":[103,103],"lines":[39,43],"reason":"Transition between compactness consequences; the closed-map definition is indexed."},
+    {"pdf":[108,108],"lines":[1,9],"reason":"Header and detached problem numbers; locators use the corresponding problem bodies."}
   ]
 }
