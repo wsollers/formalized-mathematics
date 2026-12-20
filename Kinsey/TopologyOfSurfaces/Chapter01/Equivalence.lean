@@ -2,7 +2,7 @@ import Mathlib.Topology.Homeomorph.Lemmas
 
 namespace Kinsey.TopologyOfSurfaces.Chapter01
 
-abbrev definition_1_1 {A : Type*} (r : A → A → Prop) := Equivalence r
+abbrev definition_1_1 {A : Type*} (relation : A → A → Prop) := Equivalence relation
 abbrev EquivalenceRelation := @definition_1_1
 
 abbrev definition_1_2 (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y] :=
@@ -10,53 +10,62 @@ abbrev definition_1_2 (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y] :=
 abbrev TopologicallyEquivalent := definition_1_2
 
 theorem definition_1_2_maps (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y] :
-    definition_1_2 X Y ↔ ∃ f : X → Y, ∃ g : Y → X,
-      Function.LeftInverse g f ∧ Function.RightInverse g f ∧ Continuous f ∧ Continuous g := by
+    definition_1_2 X Y ↔ ∃ forward : X → Y, ∃ backward : Y → X,
+      Function.LeftInverse backward forward ∧ Function.RightInverse backward forward ∧
+        Continuous forward ∧ Continuous backward := by
   constructor
-  · rintro ⟨e⟩
-    exact ⟨e, e.symm, e.symm_apply_apply, e.apply_symm_apply, e.continuous, e.symm.continuous⟩
-  · rintro ⟨f, g, h, k, hf, hg⟩
-    exact ⟨⟨⟨f, g, h, k⟩, hf, hg⟩⟩
+  · rintro ⟨homeomorphism⟩
+    exact ⟨homeomorphism, homeomorphism.symm, homeomorphism.symm_apply_apply,
+      homeomorphism.apply_symm_apply, homeomorphism.continuous, homeomorphism.symm.continuous⟩
+  · rintro ⟨forward, backward, leftInverse, rightInverse, forwardContinuous, backwardContinuous⟩
+    exact ⟨⟨⟨forward, backward, leftInverse, rightInverse⟩, forwardContinuous, backwardContinuous⟩⟩
 
 abbrev HomeomorphismData := definition_1_2_maps
 
 section
-variable {A : Type*} (X : A → Type*) [∀ i, TopologicalSpace (X i)]
+variable {Index : Type*} (spaces : Index → Type*) [∀ i, TopologicalSpace (spaces i)]
 
-theorem p010_l15 : Equivalence (fun i j => definition_1_2 (X i) (X j)) := by
+theorem p010_l15 : Equivalence (fun i j => definition_1_2 (spaces i) (spaces j)) := by
   refine ⟨fun _ => ⟨Homeomorph.refl _⟩, ?_, ?_⟩
-  · rintro i j ⟨f⟩
-    exact ⟨f.symm⟩
-  · rintro i j k ⟨f⟩ ⟨g⟩
-    exact ⟨f.trans g⟩
+  · rintro i j ⟨homeomorphism⟩
+    exact ⟨homeomorphism.symm⟩
+  · rintro i j k ⟨firstMap⟩ ⟨secondMap⟩
+    exact ⟨firstMap.trans secondMap⟩
 
 abbrev HomeomorphismEquivalence := @p010_l15
 
-def p011_l04 (P : A → Prop) := ∀ i j, (X i ≃ₜ X j) → (P i ↔ P j)
+def p011_l04 (property : Index → Prop) :=
+  ∀ i j, (spaces i ≃ₜ spaces j) → (property i ↔ property j)
 abbrev TopologicalProperty := @p011_l04
 
-theorem p011_l05 {P Q R : A → Prop} (hp : p011_l04 X P) (hq : p011_l04 X Q)
-    (hr : p011_l04 X R) {a b c : A} (e : X a ≃ₜ X b)
-    (ha : P a ∧ Q a ∧ R a) (hc : ¬ P c) :
-    (P b ∧ Q b ∧ R b) ∧ ¬ definition_1_2 (X c) (X a) ∧ ¬ definition_1_2 (X c) (X b) := by
-  have hb := (hp _ _ e).mp ha.1
-  exact ⟨⟨hb, (hq _ _ e).mp ha.2.1, (hr _ _ e).mp ha.2.2⟩,
-    fun ⟨f⟩ => hc ((hp _ _ f).mpr ha.1), fun ⟨g⟩ => hc ((hp _ _ g).mpr hb)⟩
+theorem p011_l05 {P Q R : Index → Prop} (invariantP : p011_l04 spaces P)
+    (invariantQ : p011_l04 spaces Q) (invariantR : p011_l04 spaces R)
+    {a b c : Index} (homeomorphismAB : spaces a ≃ₜ spaces b)
+    (propertiesAtA : P a ∧ Q a ∧ R a) (notPAtC : ¬ P c) :
+    (P b ∧ Q b ∧ R b) ∧ ¬ definition_1_2 (spaces c) (spaces a) ∧
+      ¬ definition_1_2 (spaces c) (spaces b) := by
+  have pAtB := (invariantP _ _ homeomorphismAB).mp propertiesAtA.1
+  exact ⟨⟨pAtB, (invariantQ _ _ homeomorphismAB).mp propertiesAtA.2.1,
+      (invariantR _ _ homeomorphismAB).mp propertiesAtA.2.2⟩,
+    fun ⟨mapCA⟩ => notPAtC ((invariantP _ _ mapCA).mpr propertiesAtA.1),
+    fun ⟨mapCB⟩ => notPAtC ((invariantP _ _ mapCB).mpr pAtB)⟩
 
 abbrev TransportAndObstruction := @p011_l05
 
-theorem p011_l14 : p011_l04 X (fun i => ConnectedSpace (X i)) :=
-  fun _ _ e => e.connectedSpace_iff
+theorem p011_l14 : p011_l04 spaces (fun i => ConnectedSpace (spaces i)) :=
+  fun _ _ homeomorphism => homeomorphism.connectedSpace_iff
 
 abbrev ConnectednessInvariant := @p011_l14
 
 end
 
 theorem p010_l18 (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
-    [ConnectedSpace X] (hy : ¬ ConnectedSpace Y) (f : X → Y) (g : Y → X)
-    (h : Function.Surjective f) : ¬ Continuous f ∧ ¬ IsHomeomorph g := by
-  refine ⟨fun hf => hy (h.connectedSpace hf), fun hg => ?_⟩
-  exact hy ((hg.homeomorph g).connectedSpace_iff.mpr inferInstance)
+    [ConnectedSpace X] (targetNotConnected : ¬ ConnectedSpace Y)
+    (forward : X → Y) (backward : Y → X) (forwardSurjective : Function.Surjective forward) :
+    ¬ Continuous forward ∧ ¬ IsHomeomorph backward := by
+  refine ⟨fun forwardContinuous => targetNotConnected (forwardSurjective.connectedSpace forwardContinuous),
+    fun backwardHomeomorph => ?_⟩
+  exact targetNotConnected ((backwardHomeomorph.homeomorph backward).connectedSpace_iff.mpr inferInstance)
 
 abbrev CutAndPasteObstruction := p010_l18
 
