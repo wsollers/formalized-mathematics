@@ -379,3 +379,67 @@ of intermediate facts and imported Mathlib files are not separate book items.
   needs a global minus sign for this orientation. The degree-$k$ identity
   uses $dG_k+G_{k-1}d$ with only $dG_0$ at zero. Only on cycles does the
   second term automatically disappear.
+
+## Chapter 9
+
+* Use joint continuity, with time first in `ContinuousMap.Homotopy`.
+  `p190_l22` interchanges the factors. Separate continuity is weaker.
+  The chapter assumes Hausdorff spaces; the drafts omit that assumption
+  when a proof works for all spaces. Both connected-space counterexamples
+  explicitly retain it. `DeformationRetract` only requires the retraction
+  law and a homotopy of the ambient composite to the identity, not a
+  relative homotopy throughout.
+* For arbitrary spaces the coefficients of singular homology are the
+  integral module over itself. For finite realizations, `Slices` uses the
+  actual `induced` maps of Chapter 8: a single star selection works on
+  a neighborhood of each time, and uniqueness across depths makes the
+  action locally constant. This is not a proof that subdivision commutes
+  with restriction to the ends of the staircase cylinder. Neither argument
+  silently identifies singular homology with Chapter 6 cellular quotients.
+* The tree uses one coordinate per arm or twig. The symmetric square
+  has midline coordinate zero; in the Chapter 3 cylinder parameter the
+  same level is $1/2$. The twisted band contracts in its rotating fiber
+  rather than by choosing an angle globally. For the sphere, orthogonal
+  projection transports a nonzero tangent field between nearby slices;
+  compactness gives a uniform time neighborhood. This supplies an
+  independent obstruction using Chapter 1, separate from the comparison
+  of the two cellular second groups.
+* Exercise 9.2 uses the Chapter 1 stroke conventions. The rank is
+  computed from integral incidence, not from an assumed equivalence of
+  spaces. For the house use three outer circles and the four passage
+  rims as cycle coordinates, with three further independent vertex
+  differences in rooted coordinates. The seven sheets are two outer
+  walls, two passage walls, roof, divider and floor. Opposite ends of
+  each vertical wall carry opposite signs; inner rims are subtracted
+  from the outer rim of each horizontal sheet. This is a cellular
+  presentation calculation, not a claim of contractibility. For the
+  filled torus use product cells: the meridian is filled, the boundary
+  torus bounds the volume and the longitudinal edge survives.
+* The punctured square has the maximum norm. Its radial homotopy fixes
+  the boundary and descends through a quotient identifying points only
+  there. The torus bouquet consists of the coordinate circles through
+  $(1,1)$; translation changes the puncture. The singular isomorphism
+  to the bouquet and the one-vertex cellular calculation are separate
+  conclusions. For the other polygon words the spine calculation uses
+  an edge per pair and one vertex. Identifying the glued rim with this
+  graph remains a separate problem.
+* A path product `p.trans q` runs `p` first. Categorical endomorphisms
+  multiply in the reverse order, so `LoopGroup` takes the opposite of
+  `FundamentalGroup`. `p201_l10` records the convention on classes.
+  The associator moves the two junctions linearly. Noncommutativity is
+  witnessed using the covering of unordered triples of distinct complex
+  numbers by ordered triples. The connector is part of the change-of-base
+  construction; no canonical choice is implied.
+* The spiral is the graph of $r \mapsto \exp(i/r)$ for $r>0$, with
+  the circle at zero adjoined in the product topology. An angular lift
+  prevents a based loop on the graph from reaching that circle. Projection
+  onto the angle splits the circle inclusion, and circle loop classes
+  commute by comparison with pointwise multiplication. Thus even the
+  abelianized groups at the two marked points disagree. No first
+  homology calculation for that space is needed.
+* The three-sphere is the Euclidean unit sphere in four dimensions.
+  Two stereographic charts with path-connected intersection allow
+  replacement of a loop prefix at each change of chart. This proves
+  triviality of its own group, not recognition of arbitrary manifolds.
+  Higher-dimensional recognition refers to topological homotopy spheres;
+  historical research-status remarks are not present-day assertions.

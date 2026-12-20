@@ -15,7 +15,8 @@ and counterexamples, not aliases or internal lemmas.
 | Chapter06, §§6.1–6.4 | 122–149 | 141 | 4 | 27 | 172 | 16/18 fully drafted, 1 repaired, 1 partial |
 | Chapter07, §§7.1–7.4 | 150–175 | 150 | 4 | 20 | 174 | 12/15 fully drafted, 3 partial |
 | Chapter08, §§8.1–8.2 | 176–189 | 101 | 1 | 18 | 120 | 10/13 fully drafted, 1 repaired, 1 partial |
-| Cumulative | 7–189 | 1048 | 31 | 214 | 1293 | 124/158 as printed, 4 repaired, 10 partial |
+| Chapter09, §§9.1–9.2 | 190–204 | 101 | 13 | 18 | 132 | 11/13 fully drafted, 2 partial |
+| Cumulative | 7–204 | 1149 | 44 | 232 | 1425 | 135/171 as printed, 4 repaired, 12 partial |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -145,4 +146,23 @@ distinguishes the printed degree shift, orientation and noncycle claims
 from their qualified versions. **Lean was not run; all proofs are
 unverified drafts.**
 
-Next: Chapter09, PDF 190–204 (printed 184–198).
+Chapter 9 inventories 21 exercise records under 13 headings. Of these,
+18 have drafts as stated, including both junction checks and the full
+associating homotopy in 9.8. Exercise 9.2 has ranks for all 36 glyphs
+and the same-outline case, not the classification across outlines.
+For 9.6 the sphere is drafted, and 9.5 handles the torus. A general
+punctured-polygon deformation and cellular spine computations do not
+identify the geometric spines of every punctured standard surface.
+Cumulatively 272 of 343 exercise records have drafts as stated.
+
+The drafts cover homotopy invariance in both the finite simplicial and
+singular models, retractions, based loop arithmetic, a noncommuting example
+and the triviality of the three-sphere group. The product triangulation
+argument is incomplete; the simplicial proof uses overlapping time slices
+instead. Connectedness alone is insufficient for 9.15 and 9.17. The
+path-connected version of 9.15 is drafted, but the degree-one Hurewicz
+comparison, the classification consequences and sphere recognition results
+remain open. **No compilation or Lean execution; all scripts are unverified
+drafts.**
+
+Next: Chapter10, PDF 205–226 (printed 199–220).

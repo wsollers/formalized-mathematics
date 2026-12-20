@@ -213,7 +213,25 @@
     {"id":"p185_l29_identity","pdf":[185,185],"lines":[26,29],"issue":"With positive deletion of the initial vertex the displayed general staircase reverses the endpoint contributions, even for an edge.","counterexample":"p185_l29_counterexample","correction":"p185_l29_corrected"},
     {"id":"exercise_8_8_2","pdf":[186,186],"lines":[7,8],"issue":"The displayed three-term chain has negative upper-face coefficient. The requested identity holds with the opposite orientation on the three tetrahedra.","counterexample":"exercise_8_8_2_counterexample","correction":"exercise_8_8_2_corrected"},
     {"id":"lemma_8_17","pdf":[188,188],"lines":[9,23],"issue":"The printed equation with G indexed by k+1 acts on degree k+1, not k. At degree zero the unshifted term alone is needed.","correction":"lemma_8_17_corrected"},
-    {"id":"p188_l33","pdf":[188,188],"lines":[32,34],"issue":"The extra term involving the source boundary need not vanish on a noncycle. Equality on cycle classes does not extend to arbitrary chains.","counterexample":"p188_l33_counterexample","correction":"theorem_8_18"}
+    {"id":"p188_l33","pdf":[188,188],"lines":[32,34],"issue":"The extra term involving the source boundary need not vanish on a noncycle. Equality on cycle classes does not extend to arbitrary chains.","counterexample":"p188_l33_counterexample","correction":"theorem_8_18"},
+    {"id":"p190_l19_separate","pdf":[190,190],"lines":[19,24],"issue":"Separate continuity does not imply joint continuity. The cylinder interpretation requires the latter.","counterexample":"p190_l19_counterexample","correction":"p190_l22"},
+    {"id":"p192_l11","pdf":[192,192],"lines":[9,14],"issue":"The realized staircase triangulation and its endpoint subcomplexes are not constructed. Nearby-slice approximation avoids this geometric assertion."},
+    {"id":"p192_l24","pdf":[192,192],"lines":[23,25],"issue":"Still need compatible cylinder chains and end transports across the chosen subdivision, not just equality of endpoint actions."},
+    {"id":"p194_l04","pdf":[194,194],"lines":[4,5],"issue":"A contraction of one ball is not an ambient construction on the adjacent regions. The geometric region collapse in Chapter 5 remains open."},
+    {"id":"exercise_9_2","pdf":[195,195],"lines":[11,12],"issue":"The computed ranks suggest three classes. Still need homotopy equivalences across different outlines of the same rank and a topological separation of different ranks."},
+    {"id":"exercise_9_6_handles","pdf":[196,196],"lines":[5,6],"issue":"Beyond the torus, identify the glued boundary of the handle polygon with the specified bouquet and transport a general puncture to the face center."},
+    {"id":"exercise_9_6_crosscaps","pdf":[196,196],"lines":[5,6],"issue":"Need the actual one-vertex bouquet identification for all same-direction paired words and the geometric change of puncture."},
+    {"id":"p199_l02","pdf":[198,199],"lines":[27,2],"issue":"For composable paths from x to y and y to z, the second pair of fixed endpoints must be y and z, not x and y.","counterexample":"p199_l02_counterexample","correction":"figure_9_12"},
+    {"id":"theorem_9_15","pdf":[201,201],"lines":[23,24],"issue":"Connectedness need not provide a connecting path. A spiral with its limiting circle has trivial and nontrivial based groups.","counterexample":"theorem_9_15_counterexample","correction":"theorem_9_15_corrected"},
+    {"id":"p203_l22","pdf":[203,203],"lines":[22,26],"issue":"Need the full surface classification and comparison of the geometric groups with the normal presentations, not just invariance of the parameter records."},
+    {"id":"theorem_9_17","pdf":[203,203],"lines":[32,33],"issue":"Connectedness is insufficient even after abelianization. In the spiral example one abelianization is trivial and another maps onto the nontrivial commutative circle group of loop classes.","counterexample":"theorem_9_17_counterexample","correction":"theorem_9_17_corrected"},
+    {"id":"theorem_9_17_corrected","pdf":[203,203],"lines":[32,33],"issue":"Missing the degree-one Hurewicz map, its surjectivity and the equality of its kernel with the commutator subgroup."},
+    {"id":"p203_l34_h1","pdf":[203,203],"lines":[34,35],"issue":"The printed comparison is not available with connectedness alone. Transport of abelianizations still needs the path-connected comparison to transport first homology."},
+    {"id":"conjecture_9_18","pdf":[204,204],"lines":[2,4],"issue":"No three-dimensional Poincaré recognition proof. Triviality for the sphere itself is only the converse direction."},
+    {"id":"p204_l08","pdf":[204,204],"lines":[6,8],"issue":"The normal-form calculation does not reduce an arbitrary closed surface to such a presentation or identify its underlying space."},
+    {"id":"p204_l09","pdf":[204,204],"lines":[8,10],"issue":"Missing higher-dimensional topological sphere recognition above dimension six. Trivial fundamental group alone is not the homotopy-sphere hypothesis."},
+    {"id":"p204_l11","pdf":[204,204],"lines":[10,11],"issue":"No formal recognition argument in dimensions five and six."},
+    {"id":"p204_l12","pdf":[204,204],"lines":[12,12],"issue":"Four-dimensional topological sphere recognition is not formalized; a smooth classification is not asserted."}
   ],
   "exclusions": [
     {"pdf":[7,7],"lines":[1,17],"reason":"Title, literary epigraph, etymology and introductory motivation. The geometric obstruction in the following illustration is p007_l18."},
@@ -268,6 +286,15 @@
     {"pdf":[183,183],"lines":[9,12],"reason":"Preview of Theorem 8.11, not a separate approximation result."},
     {"pdf":[184,185],"lines":[38,4],"reason":"Reading advice and preview of the chain homotopy method."},
     {"pdf":[186,186],"lines":[15,18],"reason":"Proof roadmap for the two subsequent homotopy theorems."},
-    {"pdf":[188,188],"lines":[4,8],"reason":"Source attribution and preview of the homology comparison, recorded at Theorem 8.18."}
+    {"pdf":[188,188],"lines":[4,8],"reason":"Source attribution and preview of the homology comparison, recorded at Theorem 8.18."},
+    {"pdf":[190,190],"lines":[1,6],"reason":"Chapter and section headings and epigraph."},
+    {"pdf":[190,190],"lines":[24,28],"reason":"Physical intuition for the time variable, without a specified mathematical model of aging. The moving rectangle is modeled separately."},
+    {"pdf":[191,191],"lines":[20,25],"reason":"Preview of the applications to the two bands and the introduction of another invariant, recorded at the actual arguments."},
+    {"pdf":[193,193],"lines":[15,22],"reason":"Analogy with elementary geometry, not an equivalence between congruence, similarity and the topological relations."},
+    {"pdf":[195,195],"lines":[8,10],"reason":"Physical illustration only; the mathematical noncontractibility assertion is recorded separately."},
+    {"pdf":[196,196],"lines":[7,11],"reason":"Section heading and motivation for the next invariant."},
+    {"pdf":[200,200],"lines":[15,25],"reason":"Recap of path arithmetic and motivation for based loops. Each operation and law has its own entry."},
+    {"pdf":[202,203],"lines":[23,27],"reason":"Qualitative comparisons of computational effort and historical comments are not complexity bounds or current research-status claims. Mathematical comparisons have separate entries."},
+    {"pdf":[203,204],"lines":[36,13],"reason":"Historical names, dates and contemporary-to-the-edition research status only. The sphere group and recognition statements are inventoried separately."}
   ]
 }
