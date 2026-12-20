@@ -302,6 +302,16 @@ the last order is distinguished from `ContDiffOn`. Taylor terms are
 defined without asserting their series sums to the function. For example,
 the flat germ has zero Taylor series but positive nearby values.
 
+**Examples 5.2.24 and 27.** In (5.44) the index counts derivatives of
+the second factor. Relative derivatives are unique on the common set.
+Differentiate the sum and combine adjacent terms by Pascal's identity,
+as on printed page 208. The proof requires existence of the last
+derivative. For arctangent the quadratic second factor leaves at most
+three terms. The recurrence uses n+1 for the positive order n of
+printed page 209. The same indexing in Exercises 3 and 5(b) includes
+the first derivative. In 5(b) only the last difference quotient uses
+continuity of the highest derivative of the factor.
+
 **Examples 5.3.18–19.** Expand the derivative of arcsine by the
 binomial formula with argument −x², as on printed page 229. The even
 powers in the intermediate display require (1−x²)^(−1/2). The proof

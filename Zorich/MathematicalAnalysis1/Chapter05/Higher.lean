@@ -1,3 +1,4 @@
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import Zorich.MathematicalAnalysis1.Chapter05.Frames
 import Zorich.MathematicalAnalysis1.Chapter03.Expansions
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
@@ -90,7 +91,54 @@ theorem example_5_2_24_continuous {E : Set ℝ} (h : UniqueDiffOn ℝ E) {x : �
       n.choose i * iteratedDerivWithin i f E x * iteratedDerivWithin (n-i) g E x :=
   iteratedDerivWithin_mul hx h a b
 
--- 228:87-229:72 open example example_5_2_24 | The finite product formula is still needed when the highest derivative merely exists on the common set. The library version here assumes its continuity.
+-- 228:87–229:72 Combine the two differentiated sums by Pascal's rule.
+private lemma collectLeibniz (n : ℕ) (F : ℕ → ℝ) :
+    ∑ i ∈ Finset.range (n+1), (n.choose i : ℝ) * (F i + F (i+1)) =
+    ∑ i ∈ Finset.range (n+2), ((n+1).choose i : ℝ) * F i := by
+  simp only [mul_add,Finset.sum_add_distrib]
+  rw [Finset.sum_range_succ',Finset.sum_range_succ (n := n),Finset.sum_range_succ' (n := n+1)]
+  simp only [Nat.choose_succ_succ',Nat.cast_add,add_mul,Finset.sum_add_distrib,
+    Nat.choose_zero_right,Nat.cast_one,one_mul]
+  simp only [Finset.sum_range_succ (n := n),Nat.choose_self,Nat.cast_one,one_mul,
+    Nat.choose_succ_self,Nat.cast_zero,zero_mul,add_zero]
+  abel
+
+-- The highest-order rates need only exist on the common set.
+theorem example_5_2_24 {E : Set ℝ} (h : UniqueDiffOn ℝ E) (n : ℕ) {u v : ℝ → ℝ}
+    (du : ∀ i < n, DifferentiableOn ℝ (iteratedDerivWithin i u E) E)
+    (dv : ∀ i < n, DifferentiableOn ℝ (iteratedDerivWithin i v E) E)
+    (x : ℝ) (hx : x ∈ E) :
+    iteratedDerivWithin n (u*v) E x = ∑ i ∈ Finset.range (n+1),
+      n.choose i * (iteratedDerivWithin (n-i) u E x * iteratedDerivWithin i v E x) := by
+  induction n generalizing x with
+  | zero => simp
+  | succ n ih =>
+    let U i := iteratedDerivWithin i u E
+    let V i := iteratedDerivWithin i v E
+    let F (i : ℕ) := U (n+1-i) x * V i x
+    have rate (i : ℕ) (hi : i ∈ Finset.range (n+1)) :
+        HasDerivWithinAt (fun y => (n.choose i : ℝ) * (U (n-i) y * V i y))
+          ((n.choose i : ℝ) * (F i + F (i+1))) E x := by
+      have le := Finset.mem_range.mp hi
+      have a : HasDerivWithinAt (U (n-i)) (U (n-i+1) x) E x := by
+        unfold U
+        rw [iteratedDerivWithin_succ]
+        exact (du _ (by omega) x hx).hasDerivWithinAt
+      have b : HasDerivWithinAt (V i) (V (i+1) x) E x := by
+        unfold V
+        rw [iteratedDerivWithin_succ]
+        exact (dv _ le x hx).hasDerivWithinAt
+      simpa only [F,show n+1-i = n-i+1 by omega,Nat.succ_sub_succ_eq_sub,Pi.mul_apply] using
+        (a.mul b).const_mul (n.choose i : ℝ)
+    rw [iteratedDerivWithin_succ]
+    change _ = ∑ i ∈ Finset.range (n+2), ((n+1).choose i : ℝ) * F i
+    rw [← collectLeibniz]
+    have prev := ih (fun i hi => du i (by omega)) (fun i hi => dv i (by omega))
+    exact ((HasDerivWithinAt.fun_sum (A := fun i y =>
+      (n.choose i : ℝ) * (U (n-i) y * V i y)) rate).congr prev (prev x hx)).derivWithin (h x hx)
+
+abbrev LeibnizProduct := @example_5_2_24
+
 -- 229:73-99 example MonomialJet | A monomial contributes exactly its factorial at zero at the matching order and zero otherwise.
 theorem example_5_2_25_monomial (m k : ℕ) (x : ℝ) :
     iteratedDeriv k (fun x : ℝ => x^m) x = m.descFactorial k*x^(m-k) ∧
@@ -134,7 +182,80 @@ theorem example_5_2_26 (n : ℕ) :
     rw [show x+((n:ℝ)+1)*π/2 = x+n*π/2+π/2 by ring,sin_add_pi_div_two,cos_add_pi_div_two]
     ring
 
--- 230:31-46 open example example_5_2_27 | Need the two-step recurrence from (1+x²)f′=1 and its solution at zero: even orders vanish and order 2m+1 gives (−1)^m(2m)!.
+-- 230:31–46 Apply (5.44) to f′(x)(1+x²) = 1. Only three terms survive.
+theorem arctanRecurrence (n : ℕ) (x : ℝ) :
+    (1+x^2)*iteratedDeriv (n+2) arctan x +
+    2*(n+1:ℝ)*x*iteratedDeriv (n+1) arctan x +
+    (n+1:ℝ)*n*iteratedDeriv n arctan x = 0 := by
+  let q (x : ℝ) := 1+x^2
+  have ident : deriv arctan * q = fun _ => 1 := by
+    ext t
+    rw [Pi.mul_apply,Real.deriv_arctan]
+    exact one_div_mul_cancel (by positivity)
+  have D (i : ℕ) : Differentiable ℝ (iteratedDeriv i (deriv arctan)) := by
+    rw [← iteratedDeriv_succ']
+    exact (contDiff_arctan (n := i+2)).differentiable_iteratedDeriv _ (by push_cast; norm_cast; omega)
+  have Q (i : ℕ) : Differentiable ℝ (iteratedDeriv i q) := by
+    have c : ContDiff ℝ (i+1) q := by unfold q; fun_prop
+    exact c.differentiable_iteratedDeriv _ (by norm_cast; omega)
+  have P := example_5_2_24 (u := deriv arctan) (v := q) uniqueDiffOn_univ (n+1)
+    (fun i _ => by rw [iteratedDerivWithin_univ]; exact (D i).differentiableOn)
+    (fun i _ => by rw [iteratedDerivWithin_univ]; exact (Q i).differentiableOn)
+    x (mem_univ _)
+  simp only [iteratedDerivWithin_univ,ident,iteratedDeriv_const,Nat.succ_ne_zero,if_false,
+    ← iteratedDeriv_succ'] at P
+  have q1 : iteratedDeriv 1 q x = 2*x := by
+    unfold q
+    rw [iteratedDeriv_const_add (by decide),iteratedDeriv_pow]
+    norm_num
+  have q2 : iteratedDeriv 2 q x = 2 := by
+    unfold q
+    rw [iteratedDeriv_const_add (by decide),iteratedDeriv_pow]
+    norm_num [Nat.descFactorial]
+  have q3 (i : ℕ) : iteratedDeriv (i+1+1+1) q x = 0 := by
+    unfold q
+    rw [iteratedDeriv_const_add (by omega),iteratedDeriv_pow,
+      Nat.descFactorial_eq_zero_iff_lt.mpr (by omega)]
+    simp
+  cases n with
+  | zero =>
+    norm_num [Finset.sum_range_succ,q1] at P
+    unfold q at P
+    norm_num [Real.deriv_arctan]
+    linear_combination -P
+  | succ m =>
+    rw [Finset.sum_range_succ',Finset.sum_range_succ',Finset.sum_range_succ'] at P
+    have C : ((m+2).choose 2:ℝ)*2 = (m+2:ℝ)*(m+1:ℝ) := by
+      have c := Nat.choose_succ_right_eq (m+2) 1
+      rw [Nat.choose_one_right, show m+2-1 = m+1 by omega] at c
+      exact_mod_cast c
+    simp only [q3,q2,q1,mul_zero,Finset.sum_const_zero,zero_add,iteratedDeriv_zero,
+      Nat.choose_zero_right,Nat.choose_one_right,Nat.cast_one,one_mul,Nat.sub_zero,
+      Nat.succ_sub_succ_eq_sub] at P
+    unfold q at P
+    push_cast at P ⊢
+    linear_combination -P - iteratedDeriv (m+1) arctan x * C
+
+theorem example_5_2_27 (m : ℕ) :
+    iteratedDeriv (2*m) arctan 0 = 0 ∧
+    iteratedDeriv (2*m+1) arctan 0 = (-1:ℝ)^m * (2*m).factorial := by
+  have step (k : ℕ) : iteratedDeriv (k+2) arctan 0 =
+      -((k:ℝ)+1)*k*iteratedDeriv k arctan 0 := by
+    have h := arctanRecurrence k 0
+    norm_num at h
+    linear_combination h
+  induction m with
+  | zero => simp [Real.deriv_arctan]
+  | succ m ih =>
+    rw [show 2*(m+1) = 2*m+2 by omega,step,ih.1,mul_zero,
+      show 2*m+2+1 = 2*m+1+2 by omega,step,ih.2,Nat.factorial_succ,Nat.factorial_succ]
+    refine ⟨rfl,?_⟩
+    push_cast
+    rw [pow_succ]
+    ring
+
+abbrev ArctangentRates := @example_5_2_27
+
 -- 230:47-64 example ZeroAcceleration | On the real line zero acceleration is equivalent to constant velocity and hence affine position.
 theorem example_5_2_28 {f : ℝ → ℝ} (h : Differentiable ℝ f) (k : Differentiable ℝ (deriv f)) :
     (∀ x, deriv (deriv f) x = 0) ↔ ∃ a b : ℝ, f = fun x => a*x+b := by

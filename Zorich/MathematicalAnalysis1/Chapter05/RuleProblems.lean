@@ -115,7 +115,84 @@ theorem exercise_5_2_2_e : ContDiff ℝ ∞ (fun x : ℝ => if -1 < x ∧ x < 1 
   exact (side.comp (by fun_prop : ContDiff ℝ ∞ (fun x : ℝ => 1+x))).mul
     (side.comp (by fun_prop : ContDiff ℝ ∞ (fun x : ℝ => 1-x)))
 
--- 232:4-22 open exercise exercise_5_2_3 | Need induction for the reciprocal-variable identity at order n: the top derivative of x^(n−1)f(1/x) has factor (−1)^n/x^(n+1). The domain excludes zero.
+-- Passing to the k-th derivative uses up k orders of local regularity.
+private lemma smoothRate {f : ℝ → ℝ} {x : ℝ} (k r : ℕ)
+    (h : ContDiffAt ℝ (↑(k+r)) f x) :
+    ContDiffAt ℝ r (iteratedDeriv k f) x := by
+  induction k generalizing f with
+  | zero => simpa using h
+  | succ k ih =>
+    rw [iteratedDeriv_succ']
+    exact ih (h.derivWithin (by norm_cast; omega))
+
+-- Leibniz for a linear factor. No terms with two derivatives of x-a remain.
+private lemma linearProduct {g : ℝ → ℝ} {x : ℝ} (a : ℝ) (n : ℕ)
+    (h : ContDiffAt ℝ (↑(n+1)) g x) :
+    iteratedDeriv (n+1) (fun y => (y-a)*g y) x =
+      (x-a)*iteratedDeriv (n+1) g x + (n+1:ℝ)*iteratedDeriv n g x := by
+  induction n generalizing x with
+  | zero =>
+    have d := h.differentiableAt (by simp)
+    simpa [Pi.mul_def,mul_comm,add_comm] using
+      (((hasDerivAt_id' x).sub_const a).mul d.hasDerivAt).deriv
+  | succ n ih =>
+    have e : iteratedDeriv (n+1) (fun y => (y-a)*g y) =ᶠ[𝓝 x]
+        fun y => (y-a)*iteratedDeriv (n+1) g y + (n+1:ℝ)*iteratedDeriv n g y := by
+      filter_upwards [h.eventually (by simp)] with y hy
+      exact ih (hy.of_le (by norm_cast; omega))
+    have u := (smoothRate (n+1) 1 h).differentiableAt (by simp)
+    have v := (smoothRate n 2 h).differentiableAt (by simp)
+    have D := ((((hasDerivAt_id' x).sub_const a).mul u.hasDerivAt).add
+      (v.hasDerivAt.const_mul (n+1:ℝ))).congr_of_eventuallyEq e
+    rw [iteratedDeriv_succ,D.deriv,← iteratedDeriv_succ,← iteratedDeriv_succ]
+    push_cast
+    ring
+
+-- 232:4–22 For order n+1 use x^n. On multiplying by one more x,
+-- the two copies of the derivative of the denominator cancel.
+theorem exercise_5_2_3 {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f) (n : ℕ) (x : ℝ) (hx : x ≠ 0) :
+    1 / x^(n+2) * iteratedDeriv (n+1) f (1/x) =
+      (-1:ℝ)^(n+1) * iteratedDeriv (n+1) (fun t => t^n * f (1/t)) x := by
+  let P (k : ℕ) (t : ℝ) := t^k * f (1/t)
+  have step (k : ℕ) (u : ℝ) (hu : u ≠ 0) :
+      iteratedDeriv (k+1) (P k) u =
+        (-1:ℝ)^(k+1) * iteratedDeriv (k+1) f (1/u) / u^(k+2) := by
+    induction k generalizing u with
+    | zero =>
+      have H := (hf.differentiable (by simp) u⁻¹).hasDerivAt.comp u
+        ((hasDerivAt_id' u).inv hu)
+      have e : P 0 = f ∘ (fun t => t⁻¹) := by ext; simp [P]
+      rw [e,iteratedDeriv_succ,iteratedDeriv_zero,H.deriv]
+      simp [one_div]
+      ring
+    | succ k ih =>
+      have c : ContDiffAt ℝ (↑(k+1+1 : ℕ)) (P k) u := by
+        have A : ContDiffAt ℝ (↑(k+1+1 : ℕ)) f (1/u) := hf.contDiffAt.of_le
+          (by exact_mod_cast (le_top : ((k+1+1 : ℕ) : ℕ∞) ≤ ⊤))
+        exact (contDiffAt_id.pow k).mul (A.comp u (by fun_prop (disch := assumption)))
+      have recEq : P (k+1) = fun t => (t-0)*P k t := by ext; unfold P; ring
+      have D := hf.differentiable_iteratedDeriv (k+1)
+        (by exact_mod_cast (ENat.coe_lt_top (k+1)))
+      have B : HasDerivAt (fun t => iteratedDeriv (k+1) f (1/t))
+          (iteratedDeriv (k+2) f (1/u) * (-1/u^2)) u := by
+        rw [iteratedDeriv_succ (n := k+1)]
+        simpa only [one_div,Function.comp_def] using
+          ((D u⁻¹).hasDerivAt.comp u ((hasDerivAt_id' u).inv hu))
+      have A := ((B.const_mul ((-1:ℝ)^(k+1))).div ((hasDerivAt_id' u).pow (k+2))
+        (pow_ne_zero _ hu)).congr_of_eventuallyEq
+          (show iteratedDeriv (k+1) (P k) =ᶠ[𝓝 u] _ from
+            (eventually_ne_nhds hu).mono fun t ht => ih t ht)
+      rw [recEq,linearProduct 0 (k+1) c,iteratedDeriv_succ,A.deriv,ih u hu]
+      simp only [Pi.pow_apply,show k+2-1 = k+1 by omega,Nat.cast_add,Nat.cast_one,Nat.cast_ofNat,sub_zero]
+      field_simp
+      ring
+  change _ = _ * iteratedDeriv (n+1) (P n) x
+  rw [step n x hx,← mul_div_assoc,← mul_assoc,← mul_pow]
+  norm_num
+  ring
+
+abbrev ReciprocalVariableDerivative := @exercise_5_2_3
+
 
 variable {f : ℝ → ℝ}
 
@@ -157,7 +234,36 @@ theorem exercise_5_2_5_a (a : ℝ) : DifferentiableAt ℝ f a ↔
   filter_upwards [self_mem_nhdsWithin] with x hx
   rw [slope_def_field,e,mul_div_cancel_right₀ _ (sub_ne_zero.mpr hx)]
 
--- 232:31-32 open exercise exercise_5_2_5_b | For a C^(n−1) factor expand the first n−1 derivatives of (x−a)φ and establish the last point derivative without a neighborhood nth derivative of φ.
+-- 232:31–32 In the last step use continuity of φ⁽ⁿ⁾ at a as in part (a).
+-- Differentiating that factor once more would assume too much.
+theorem exercise_5_2_5_b {φ : ℝ → ℝ} {a : ℝ} (n : ℕ)
+    (h : ContDiffAt ℝ n φ a) (e : ∀ᶠ x in 𝓝 a, f x - f a = φ x * (x-a)) :
+    HasDerivAt (iteratedDeriv n f) ((n+1:ℝ)*iteratedDeriv n φ a) a := by
+  have lin {g : ℝ → ℝ} (hc : ContinuousAt g a) :
+      HasDerivAt (fun x => (x-a)*g x) (g a) a := by
+    rw [hasDerivAt_iff_tendsto_slope]
+    apply (hc.tendsto.mono_left nhdsWithin_le_nhds).congr'
+    filter_upwards [self_mem_nhdsWithin] with x hx
+    rw [slope_def_field,sub_self,zero_mul,sub_zero,mul_div_cancel_left₀ _ (sub_ne_zero.mpr hx)]
+  have eq : f =ᶠ[𝓝 a] fun x => f a + (x-a)*φ x := by
+    filter_upwards [e] with x hx
+    linarith
+  have t := lin (smoothRate n 0 h).continuousAt
+  cases n with
+  | zero =>
+    simpa using (t.const_add (f a)).congr_of_eventuallyEq eq
+  | succ n =>
+    have D := (smoothRate n 1 h).differentiableAt (by simp)
+    have step := t.add (D.hasDerivAt.const_mul (n+1:ℝ))
+    rw [← iteratedDeriv_succ,show ∀ y : ℝ, y + (n+1:ℝ)*y = (↑(n+1)+1:ℝ)*y by
+      intro y; push_cast; ring] at step
+    apply step.congr_of_eventuallyEq
+    filter_upwards [eq.eventuallyEq_nhds,h.eventually (by simp)] with x hx H
+    rw [hx.iteratedDeriv_eq,iteratedDeriv_const_add (by omega),linearProduct a n H]
+    rfl
+
+abbrev LastDerivativeOfFactoredIncrement := @exercise_5_2_5_b
+
 
 -- 232:33-34 exercise DiscontinuousInverseAtImage | Map the negative ray identically and a separated positive ray onto the missing positive image.
 theorem exercise_5_2_6 :
