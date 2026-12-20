@@ -434,16 +434,20 @@ private lemma trajectoryAtPole :
   have nearby : ∀ᶠ t in 𝓝[≠] (1:ℝ), 0 < t ∧ t ≠ 1 :=
     ((lt_mem_nhds zero_lt_one).filter_mono nhdsWithin_le_nhds).and self_mem_nhdsWithin
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-  · simpa only [branchX, id_eq, div_eq_mul_inv, Function.comp_def] using
+  · change Tendsto (fun t : ℝ => t/(1-t^2)) (𝓝[<] 1) atTop
+    simpa only [id_eq, div_eq_mul_inv, Function.comp_def] using
       (time.mono_left nhdsWithin_le_nhds).pos_mul_atTop zero_lt_one
         (tendsto_inv_nhdsGT_zero.comp fromLeft)
-  · simpa only [branchY, div_eq_mul_inv, Function.comp_def] using
+  · change Tendsto (fun t : ℝ => (t-2*t^3)/(1-t^2)) (𝓝[<] 1) atBot
+    simpa only [div_eq_mul_inv, Function.comp_def] using
       (numerator.mono_left nhdsWithin_le_nhds).neg_mul_atTop (by norm_num)
         (tendsto_inv_nhdsGT_zero.comp fromLeft)
-  · simpa only [branchX, id_eq, div_eq_mul_inv, Function.comp_def] using
+  · change Tendsto (fun t : ℝ => t/(1-t^2)) (𝓝[>] 1) atBot
+    simpa only [id_eq, div_eq_mul_inv, Function.comp_def] using
       (time.mono_left nhdsWithin_le_nhds).pos_mul_atBot zero_lt_one
         (tendsto_inv_nhdsLT_zero.comp fromRight)
-  · simpa only [branchY, div_eq_mul_inv, Function.comp_def] using
+  · change Tendsto (fun t : ℝ => (t-2*t^3)/(1-t^2)) (𝓝[>] 1) atTop
+    simpa only [div_eq_mul_inv, Function.comp_def] using
       (numerator.mono_left nhdsWithin_le_nhds).neg_mul_atBot (by norm_num)
         (tendsto_inv_nhdsLT_zero.comp fromRight)
   · have quotient := (numerator.div time one_ne_zero).mono_left (nhdsWithin_le_nhds (s := {(1:ℝ)}ᶜ))
@@ -453,7 +457,7 @@ private lemma trajectoryAtPole :
     have regular : 1-t^2 ≠ 0 := by
       rcases bounds.2.lt_or_gt with below | above <;> nlinarith [bounds.1]
     unfold branchX branchY
-    rw [id_eq, div_div_div_cancel_right₀ regular]
+    exact (div_div_div_cancel_right₀ regular (t-2*t^3) t).symm
   · have doubling := (time.const_mul 2).mono_left (nhdsWithin_le_nhds (s := {(1:ℝ)}ᶜ))
     rw [mul_one] at doubling
     apply doubling.congr'
@@ -492,6 +496,7 @@ theorem p279_l20 :
     filter_upwards [eventually_gt_atTop (1:ℝ)] with t above
     have positive : 0 < t := zero_lt_one.trans above
     unfold branchX
+    simp only [Pi.div_apply]
     rw [inv_pow, ← one_div (t^2), div_sub_one (by positivity : t^2 ≠ 0), div_div_eq_mul_div]
     rw [show t⁻¹ * t^2 = t by field_simp]
   have lateY : Tendsto branchY atTop atTop := by
