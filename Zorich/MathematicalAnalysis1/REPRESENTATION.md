@@ -312,6 +312,25 @@ printed page 209. The same indexing in Exercises 3 and 5(b) includes
 the first derivative. In 5(b) only the last difference quotient uses
 continuity of the highest derivative of the factor.
 
+**Exercise 5.2.7.** Use positions, velocities and accelerations in a
+real inner product space, in particular Euclidean three-space. The
+displacement in (5.2) points toward the other body. Noncollision makes
+differentiation of the separation legitimate. The proof of (c) removes
+self-interactions from each force and counts potentials only for i < j.
+
+**Example 5.3.10.** The intermediate point in (5.73) can change with
+the truncation order. First bound (1+ξ)^(a−1) on the fixed closed
+segment. The resulting majorant has a step multiplier tending to |x|.
+The exterior ratio argument excludes all nonnegative integer exponents,
+including zero.
+
+**Prescribing derivatives.** The assertion on printed page 223 does
+not come with a construction. The supplied proof cuts off the monomial
+of degree n outside a small interval. Rescaling makes each derivative
+of lower order uniformly at most 2^(−n) without changing its derivatives
+at zero. The bounds permit termwise differentiation at each order.
+Derivatives (n!)² give the example with zero radius.
+
 **Examples 5.3.18–19.** Expand the derivative of arcsine by the
 binomial formula with argument −x², as on printed page 229. The even
 powers in the intermediate display require (1−x²)^(−1/2). The proof

@@ -295,13 +295,14 @@ theorem exercise_5_2_7_a (G m M r p q dr : ℝ) (hr : 0 < r) (h : r*dr = p-q) :
     -G*m*M*p/r^3 + G*m*M*q/r^3 + G*m*M*dr/r^2 = 0 := by
   field_simp; linear_combination G*m*M*h
 
--- 232:35-55 open exercise exercise_5_2_7_a_motion | Need the differentiable vector trajectories, derivative of separation and integration of pairwise work cancellation on a collision-free time interval.
+-- 232:35–55 See Chapter05.GravitationalEnergy for the motion and energy proof in 7(a).
+
 -- 232:56-56 exercise EnergyComponents | The kinetic part is nonnegative and the attractive gravitational potential is negative.
 theorem exercise_5_2_7_b (G m M r v w : ℝ) (h : 0 < G) (k : 0 < m) (l : 0 < M)
     (p : 0 < r) : 0 ≤ (m*v^2+M*w^2)/2 ∧ -G*m*M/r < 0 := by
   exact ⟨by positivity, div_neg_of_neg_of_pos (mul_neg_of_neg_of_pos (mul_neg_of_neg_of_pos (neg_neg_of_pos h) k) l) p⟩
 
--- 232:57-57 open exercise exercise_5_2_7_c | For n bodies sum over unordered pairs without self-interactions and connect the sum of pairwise work to the derivative of total kinetic energy.
+-- 232:57 See Chapter05.GravitationalEnergy for the many-body extension in 7(c).
 
 abbrev VanishingTopJet := @exercise_5_2_1_obstruction
 abbrev PrescribedJet := @exercise_5_2_1_corrected

@@ -1,4 +1,5 @@
 import Zorich.MathematicalAnalysis1.Chapter05.Mean
+import Zorich.MathematicalAnalysis1.Chapter03.Tests
 import Mathlib.Analysis.Calculus.Taylor
 
 namespace Zorich.MathematicalAnalysis1.Chapter05
@@ -110,9 +111,9 @@ theorem p242_l21_obstruction : let x := exp (-3)-1
   rw [e,abs_of_neg q,abs_of_neg (show -3-x < 0 by linarith)]
   constructor <;> nlinarith
 
--- 242:21-54 correction LogCauchyFactor | The correct denominator is the (n+1)st power; for fixed x the extra factor is bounded.
-theorem p242_l21_corrected (h : |x| < 1) (k : y ∈ uIoo 0 x) (n : ℕ) :
-    |x*((x-y)/(1+y))^n/(1+y)| ≤ |x|^(n+1)/(1-|x|) := by
+-- Equation (5.68), reused for the Cauchy remainder in Example 10.
+private lemma cauchyFraction (h : |x| < 1) (k : y ∈ uIoo 0 x) :
+    1-|x| ≤ 1+y ∧ |(x-y)/(1+y)| ≤ |x| := by
   have e : |x-y| = |x|-|y| := by
     change min (0:ℝ) x < y ∧ y < max (0:ℝ) x at k
     rcases le_total 0 x with u|u
@@ -122,11 +123,17 @@ theorem p242_l21_corrected (h : |x| < 1) (k : y ∈ uIoo 0 x) (n : ℕ) :
     rw [abs_of_neg (sub_neg.mpr k.1),abs_of_nonpos u,abs_of_neg k.2]; ring
   have p := (abs_nonneg (x-y)).trans_eq e
   have r : 0 < 1+y := by linarith [neg_abs_le y]
-  have s : |(x-y)/(1+y)| ≤ |x| := by
-    rw [abs_div,e,abs_of_pos r,div_le_iff₀ r]
-    nlinarith [neg_abs_le y,abs_nonneg y,abs_nonneg x]
+  refine ⟨by linarith [neg_abs_le y],?_⟩
+  rw [abs_div,e,abs_of_pos r,div_le_iff₀ r]
+  nlinarith [neg_abs_le y,abs_nonneg y,abs_nonneg x]
+
+-- 242:21-54 correction LogCauchyFactor | The correct denominator is the (n+1)st power; for fixed x the extra factor is bounded.
+theorem p242_l21_corrected (h : |x| < 1) (k : y ∈ uIoo 0 x) (n : ℕ) :
+    |x*((x-y)/(1+y))^n/(1+y)| ≤ |x|^(n+1)/(1-|x|) := by
+  obtain ⟨d,s⟩ := cauchyFraction h k
+  have r := (sub_pos.mpr h).trans_le d
   rw [abs_div,abs_mul,abs_pow,abs_of_pos r,pow_succ',div_le_div_iff₀ r (sub_pos.mpr h)]
-  gcongr; linarith [neg_abs_le y]
+  gcongr
 
 -- 242:57-60 claim LogSeriesExterior | Bernoulli's inequality keeps the terms bounded away from zero, excluding even ordered convergence.
 theorem p242_l57 (h : 1 < |x|) :
@@ -159,12 +166,160 @@ theorem p242_l57 (h : 1 < |x|) :
   simpa [Function.comp_def,Finset.sum_range_succ] using
     (hy.comp (tendsto_add_atTop_nat 1)).sub hy
 
--- 242:61-243:37 example BinomialTaylor | (5.71–74) Newton's series on |x|<1 with falling-factor coefficients.
-theorem example_5_3_10 (a : ℝ) (h : |x| < 1) :
-    HasSum (fun i : ℕ => falling a i*x^i/i.factorial) ((1+x)^a) := p165_l51 a x h
+private lemma newtonRatio (a x : ℝ) :
+    Tendsto (fun n : ℕ => |((a-(n:ℝ))/(n+1))*x|) atTop (𝓝 |x|) := by
+  have t : Tendsto (fun n : ℕ => (n:ℝ)+1) atTop atTop :=
+    tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop
+  have h := ((((tendsto_const_nhds (x := a+1)).div_atTop t).sub_const 1).mul_const x).abs
+  simp only [zero_sub,neg_mul,one_mul,abs_neg] at h
+  apply h.congr'
+  filter_upwards with n
+  congr 2
+  field_simp
+  ring
 
--- 243:4-36 open claim p243_l04 | Reconstruct (5.72–73) from the Cauchy remainder and replace the changing intermediate-point factor by a fixed bound before taking successive ratios.
--- 243:38-43 open claim p243_l38 | Prove divergence by the ratio test outside the closed disk for nonterminating real exponents; zero also terminates.
+-- The majorant omits the intermediate point in (5.73). Its step
+-- multiplier tends to |x| even if a factor eventually vanishes.
+private def binomialBound (a x : ℝ) (n : ℕ) :=
+  |falling a (n+1)| / n.factorial * |x|^(n+1)
+
+private lemma boundZero (a : ℝ) (h : |x| < 1) :
+    Tendsto (binomialBound a x) atTop (𝓝 0) := by
+  obtain ⟨q,hq,q1⟩ := exists_between h
+  apply Summable.tendsto_atTop_zero
+  apply summable_of_ratio_norm_eventually_le q1
+  have L := (newtonRatio (a-1) x).eventually (gt_mem_nhds hq)
+  filter_upwards [L] with n hn
+  have step : binomialBound a x (n+1) =
+      |((a-1-(n:ℝ))/(n+1))*x| * binomialBound a x n := by
+    have e : falling a (n+1+1) = falling a (n+1) * (a-↑(n+1:ℕ)) :=
+      Finset.prod_range_succ _ _
+    unfold binomialBound
+    rw [e,abs_mul,Nat.factorial_succ,pow_succ _ (n+1),abs_mul,abs_div]
+    push_cast
+    rw [abs_of_pos (show 0 < (n:ℝ)+1 by positivity),show a-1-n = a-(n+1) by ring]
+    field_simp
+  rw [step,norm_mul,Real.norm_eq_abs,abs_abs]
+  exact mul_le_mul_of_nonneg_right (le_of_lt hn) (norm_nonneg _)
+
+private lemma basePos (h : |x| < 1) (hy : y ∈ uIcc 0 x) : 0 < 1+y := by
+  have l : -1 < min (0:ℝ) x := lt_min (by norm_num) (abs_lt.mp h).1
+  linarith [l.trans_le hy.1]
+
+-- 243:4–36 Insert the displacement from zero in (5.55). Extracting
+-- (1+ξ)^(a−1) leaves the same fraction as in (5.68).
+theorem binomialCauchy (a : ℝ) (h : |x| < 1) (ne : x ≠ 0) (n : ℕ) :
+    ∃ ξ ∈ uIoo 0 x,
+      (1+x)^a - ∑ i ∈ Finset.range (n+1), falling a i*x^i/i.factorial =
+        falling a (n+1) / n.factorial * (1+ξ)^(a-1) * ((x-ξ)/(1+ξ))^n * x := by
+  let E := uIcc 0 x
+  let f (t : ℝ) := (1+t)^a
+  have cd (j : ℕ) (t : ℝ) (ht : t ∈ E) : ContDiffAt ℝ j f t :=
+    (Real.contDiffAt_rpow_const_of_ne (p := a) (basePos h ht).ne').comp t
+      (show ContDiffAt ℝ j (fun z : ℝ => 1+z) t by fun_prop)
+  have H (j : ℕ) : ContDiffOn ℝ j f E := fun t ht => (cd j t ht).contDiffWithinAt
+  have uq := uniqueDiffOn_uIcc ne.symm
+  have ev (j : ℕ) (t : ℝ) (ht : t ∈ E) :
+      iteratedDerivWithin j f E t = falling a j * (1+t)^(a-j) := by
+    rw [iteratedDerivWithin_eq_iteratedDeriv uq (cd j t ht) ht]
+    exact example_5_2_20 j a 1 t (basePos h ht)
+  have diff := (H (n+1)).differentiableOn_iteratedDerivWithin (m := n)
+    (by norm_cast; omega) uq
+  obtain ⟨ξ,hξ,err⟩ := corollary_5_3_3_1 ne.symm (H n) (diff.mono uIoo_subset_uIcc_self)
+  have mem : ξ ∈ E := uIoo_subset_uIcc_self hξ
+  have poly : taylorWithinEval f n E 0 x =
+      ∑ i ∈ Finset.range (n+1), falling a i*x^i/i.factorial := by
+    rw [taylor_within_apply]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [ev i 0 left_mem_uIcc]
+    simp [smul_eq_mul]
+    ring
+  refine ⟨ξ,hξ,?_⟩
+  change f x - _ = _
+  rw [← poly,← p238_l42,err,ev _ ξ mem,sub_zero]
+  rw [Nat.cast_succ,show a-((n:ℝ)+1) = a-1-n by ring,
+    Real.rpow_sub_natCast (basePos h mem).ne',div_pow]
+  ring
+
+-- The maximum on the closed segment works for every possible ξ. It is
+-- independent of n, which is essential when comparing successive bounds.
+theorem p243_l04 (a : ℝ) (h : |x| < 1) :
+    Tendsto (fun n : ℕ => (1+x)^a -
+      ∑ i ∈ Finset.range (n+1), falling a i*x^i/i.factorial) atTop (𝓝 0) := by
+  by_cases z : x = 0
+  · subst x
+    simp [Finset.sum_range_succ',falling]
+  have c : ContinuousOn (fun t => (1+t)^(a-1)) (uIcc 0 x) :=
+    (continuousOn_const.add continuousOn_id).rpow_const (fun t ht => .inl (basePos h ht).ne')
+  obtain ⟨b,hb,maxb⟩ := isCompact_uIcc.exists_isMaxOn ⟨0,left_mem_uIcc⟩ c
+  have T := (boundZero a h).mul_const ((1+b)^(a-1))
+  rw [zero_mul] at T
+  apply (tendsto_zero_iff_abs_tendsto_zero _).mpr
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds T
+    (Eventually.of_forall fun _ => abs_nonneg _)
+  refine Eventually.of_forall fun n => ?_
+  obtain ⟨ξ,k,err⟩ := binomialCauchy a h z n
+  have mem := uIoo_subset_uIcc_self k
+  have q : (1+ξ)^(a-1) ≤ (1+b)^(a-1) := maxb mem
+  have p := Real.rpow_pos_of_pos (basePos h mem) (a-1)
+  simp only [err,abs_mul,abs_pow,abs_div,abs_of_pos p,
+    abs_of_pos (by positivity : 0 < (n.factorial:ℝ)),binomialBound]
+  calc
+    _ ≤ |falling a (n+1)| / n.factorial * (1+b)^(a-1) * |x|^n * |x| := by
+      have : 0 < (1+b)^(a-1) := p.trans_le q
+      have r := (cauchyFraction h k).2
+      rw [abs_div] at r
+      gcongr
+    _ = _ := by rw [pow_succ]; ring
+
+abbrev BinomialRemainderLimit := @p243_l04
+
+-- 242:61–243:37 Example 10. Recover the sum from the Cauchy remainder.
+theorem example_5_3_10 (a : ℝ) (h : |x| < 1) :
+    HasSum (fun i : ℕ => falling a i*x^i/i.factorial) ((1+x)^a) := by
+  let u (i : ℕ) := falling a i*x^i/i.factorial
+  obtain ⟨q,hq,q1⟩ := exists_between h
+  have S : Summable u := by
+    apply summable_of_ratio_norm_eventually_le q1
+    filter_upwards [(newtonRatio a x).eventually (gt_mem_nhds hq)] with n hn
+    have step : u (n+1) = ((a-(n:ℝ))/(n+1)*x) * u n := by
+      have e : falling a (n+1) = falling a n * (a-n) := Finset.prod_range_succ _ _
+      unfold u
+      rw [e,pow_succ,Nat.factorial_succ]
+      push_cast
+      field_simp
+    rw [step,norm_mul,Real.norm_eq_abs]
+    exact mul_le_mul_of_nonneg_right (le_of_lt hn) (norm_nonneg _)
+  have e := tendsto_nhds_unique
+    (S.hasSum.tendsto_sum_nat.comp (tendsto_add_atTop_nat 1))
+    (show Tendsto (fun n : ℕ => ∑ i ∈ Finset.range (n+1), u i) atTop (𝓝 ((1+x)^a)) by
+      simpa [u] using (p243_l04 a h).const_sub ((1+x)^a))
+  rw [← e]
+  exact S.hasSum
+
+-- 243:38–43 A nonterminating expansion has no zero coefficient, so the
+-- quotient used in d'Alembert's test is defined at every exterior point.
+theorem p243_l38 (a : ℝ) (ha : ∀ k : ℕ, a ≠ k) (h : 1 < |x|) :
+    let u := fun n : ℕ => falling a n*x^n/n.factorial
+    Tendsto (ratio u) atTop (𝓝 |x|) ∧ ¬ conv u := by
+  intro u
+  have L : Tendsto (ratio u) atTop (𝓝 |x|) := by
+    apply (newtonRatio a x).congr'
+    filter_upwards with n
+    have nz : falling a n ≠ 0 :=
+      Finset.prod_ne_zero_iff.mpr fun i _ => sub_ne_zero.mpr (ha i)
+    have nx : x ≠ 0 := abs_pos.mp (lt_trans zero_lt_one h)
+    have step : falling a (n+1) = falling a n * (a-n) := Finset.prod_range_succ _ _
+    unfold ratio u
+    rw [step,pow_succ,Nat.factorial_succ]
+    push_cast
+    congr 1
+    field_simp
+  exact ⟨L,corollary_3_1_10_b L h⟩
+
+abbrev NonterminatingBinomialExterior := @p243_l38
+
 -- 243:44-81 claim TerminatingNewton | (5.75) Nonnegative integer exponent terminates for every real input.
 theorem p243_l44 (x : ℝ) (n : ℕ) :
     (1+x)^n = ∑ i ∈ Finset.range (n+1), x^i*n.choose i := by
@@ -174,7 +329,8 @@ theorem p243_l44 (x : ℝ) (n : ℕ) :
 def definition_5_3_6 (f : ℝ → ℝ) (a x : ℝ) (n : ℕ) :=
   iteratedDeriv n f a / n.factorial * (x-a)^n
 
--- 244:4-7 open claim p244_l04 | Borel interpolation of an arbitrary infinite jet by a smooth real function is needed to exhibit zero convergence radius.
+-- 244:4–7 See Chapter05.PrescribedDerivatives for the construction and zero-radius example.
+
 -- 244:8-22 counterexample FlatTaylorFailure | All Taylor terms vanish at every evaluation point, although the generating function is positive off the center.
 theorem p244_l08 (x : ℝ) :
     HasSum (definition_5_3_6 flat 0 x) 0 ∧ (x ≠ 0 → 0 < flat x) := by

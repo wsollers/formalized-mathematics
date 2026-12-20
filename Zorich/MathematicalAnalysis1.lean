@@ -83,8 +83,10 @@ import Zorich.MathematicalAnalysis1.Chapter05.Hyperbolic
 import Zorich.MathematicalAnalysis1.Chapter05.Frames
 import Zorich.MathematicalAnalysis1.Chapter05.Higher
 import Zorich.MathematicalAnalysis1.Chapter05.RuleProblems
+import Zorich.MathematicalAnalysis1.Chapter05.GravitationalEnergy
 import Zorich.MathematicalAnalysis1.Chapter05.Mean
 import Zorich.MathematicalAnalysis1.Chapter05.Taylor
+import Zorich.MathematicalAnalysis1.Chapter05.PrescribedDerivatives
 import Zorich.MathematicalAnalysis1.Chapter05.TaylorProblems
 import Zorich.MathematicalAnalysis1.Chapter05.DerivativeBounds
 import Zorich.MathematicalAnalysis1.Chapter05.SeriesLimits
