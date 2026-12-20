@@ -266,3 +266,47 @@ aliases do not count as extra source items.
   bases and families of opens with singleton intersection, respectively.
   The latter permits the empty family. On a singleton this gives zero,
   while a neighborhood base must be inhabited.
+
+## Chapter 6
+
+- The book orders topologies by inclusion of their opens. Mathlib's
+  order is reversed: `t ≤ u` says `t` is **finer**. Thus `SupTopology`
+  uses `⨅`, a binary join uses `⊓`, and common opens use `⊔` or `sSup`.
+  `WeakBy` is `TopologicalSpace.induced`; `WeakFamily` takes the join
+  of these pullbacks, with different target types allowed. A simple
+  extension adds just one open generator.
+- Product points are dependent functions. Projection is evaluation,
+  the ordinary product has finite-support basic boxes, and `BoxTopology`
+  permits unrestricted open sides. Surjectivity of projections and
+  inheritance by factors use inhabited factors; axes use a chosen tuple.
+  The finite support in a neighborhood may include coordinates whose
+  projection of the whole open set is full. Countably many coordinates
+  use `ℕ`, the first position being zero.
+- `QuotientTopology` uses `TopologicalSpace.coinduced` along an onto
+  map. `IsQuotientMap` includes surjectivity. `Quotient` handles setoids;
+  `Quot` takes generating seam pairs, including both pairs of sides at
+  a corner. The interval wraps via `AddCircle` with period one. The
+  cylinder has coordinates in `(ℝ × ℝ) × ℝ`; the torus has two circle
+  coordinates. Disks are closed complex unit balls and `Circle` is the
+  boundary. The projective disk identifies boundary antipodes. An odd
+  radial homeomorphism carries the rectangle boundary to the circle;
+  adding reversed pairs to the generating seams preserves the quotient.
+  For the sphere-to-plane problem the sphere is the locus
+  `‖z‖² + t² = 1` in `ℂ × ℝ`. The target of a pseudo-open map supplies
+  the neighborhood filter, not the subtype topology on its range.
+- In the countable power problems the irrational line is the subtype
+  `IrrationalNumbers`, distinct from the closed `unitInterval`. The
+  integer code uses nested partitions by nonempty clopens of decreasing
+  diameter. Their ambient closures exclude each listed rational in turn,
+  so completeness of the **real** line suffices. The countable metric
+  classification instead refines paired clopen neighborhoods while
+  preserving finite matches in both directions.
+- The symmetric identification and the zero-distance identification
+  use `SeparationQuotient`. Connectedness without an inhabitedness
+  condition is `IsPreconnected` or `PreconnectedSpace`. The graph is
+  in domain–codomain order. A continuum-sized index set is represented
+  by `ℝ`. For nonnormality of the discrete natural power, a reindexing
+  reserves coordinates for vertices and ordered pairs. Distinct edge
+  marks on monochromatic pairs define disjoint closed sets whose
+  projections agree somewhere on every countable set of coordinates.
+  This argument uses no continuum hypothesis.

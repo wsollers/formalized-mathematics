@@ -43,7 +43,14 @@
     {"id":"example_5_3_3","pdf":[98,99],"lines":[47,6],"issue":"The power-set injection bounds the size strictly below the continuum, not necessarily by aleph-null. No strict growth of power sets at aleph-null is assumed.","correction":"example_5_3_3_corrected"},
     {"id":"p104_l28","pdf":[104,104],"lines":[27,28],"issue":"The cited noncompact minimal Hausdorff construction requires a separate minimality proof."},
     {"id":"problem_5_4_107","pdf":[107,107],"lines":[13,14],"issue":"The empty compact set has no candidate for a minimizer.","counterexample":"problem_5_4_107_counterexample","correction":"problem_5_4_107_corrected"},
-    {"id":"problem_5_4_208_b","pdf":[108,108],"lines":[36,37],"issue":"On a singleton the empty open family cuts out the point, whereas a local base must have a member.","counterexample":"problem_5_4_208_b_counterexample","correction":"problem_5_4_208_b_corrected"}
+    {"id":"problem_5_4_208_b","pdf":[108,108],"lines":[36,37],"issue":"On a singleton the empty open family cuts out the point, whereas a local base must have a member.","counterexample":"problem_5_4_208_b_counterexample","correction":"problem_5_4_208_b_corrected"},
+    {"id":"p119_l37","pdf":[119,119],"lines":[36,41],"issue":"The support must come from a basic neighborhood at an interior point, not just the exceptional projections of the entire set. A proper clopen set can have all projections full.","counterexample":"p119_l37_counterexample","correction":"p119_l36"},
+    {"id":"p121_l30","pdf":[121,121],"lines":[29,32],"issue":"For canonical decimal expansions approach from below to one tenth changes the first digit throughout. Stability holds away from the corresponding decimal breakpoints.","counterexample":"p121_l30_counterexample","correction":"p121_l30_corrected"},
+    {"id":"problem_6_4_202","pdf":[122,122],"lines":[15,20],"issue":"The empty set is perfect and not homeomorphic to the Cantor set. The classification for nonempty sets still needs an order-extension proof for complementary gaps.","counterexample":"problem_6_4_202_counterexample"},
+    {"id":"problem_6_4_204","pdf":[122,122],"lines":[23,23],"issue":"An infinite coordinate deformation moving a boundary point to an interior-coordinate sequence remains to be constructed."},
+    {"id":"problem_6_5_103","pdf":[127,127],"lines":[45,46],"issue":"The empty space is included by the cardinal bound but cannot receive any map from the interval.","counterexample":"problem_6_5_103_counterexample","correction":"problem_6_5_103_corrected"},
+    {"id":"problem_6_5_212_b","pdf":[129,129],"lines":[31,32],"issue":"For ambient-target neighborhoods a closed image need not contain a neighborhood of its own points. Surjectivity supplies the missing property.","counterexample":"problem_6_5_212_b_counterexample","correction":"problem_6_5_212_b_corrected"},
+    {"id":"problem_6_6_206","pdf":[133,133],"lines":[24,25],"issue":"The empty space is countable with no isolated points but is not homeomorphic to the rationals. The nonempty case is treated separately.","counterexample":"problem_6_6_206_counterexample","correction":"problem_6_6_206_corrected"}
   ],
   "exclusions": [
     {"pdf":[21,21],"lines":[1,14],"reason":"Introduction and detached column labels. Mathematical entries are located by their explanatory column."},
@@ -94,6 +101,17 @@
     {"pdf":[96,96],"lines":[31,35],"reason":"Motivation and historical attribution for reduction of covers."},
     {"pdf":[99,99],"lines":[7,7],"reason":"Pointer to a different argument in a later section, not a new assertion."},
     {"pdf":[103,103],"lines":[39,43],"reason":"Transition between compactness consequences; the closed-map definition is indexed."},
-    {"pdf":[108,108],"lines":[1,9],"reason":"Header and detached problem numbers; locators use the corresponding problem bodies."}
+    {"pdf":[108,108],"lines":[1,9],"reason":"Header and detached problem numbers; locators use the corresponding problem bodies."},
+    {"pdf":[109,109],"lines":[1,18],"reason":"Chapter heading and historical motivation in §6.1; no separate mathematical assertion or exercise."},
+    {"pdf":[119,119],"lines":[42,44],"reason":"Recall of openness from Chapter 4, leading into Examples 5 and 6."},
+    {"pdf":[122,122],"lines":[27,39],"reason":"Initial versus final topology preview; the universal properties are indexed at their statements."},
+    {"pdf":[126,126],"lines":[4,7],"reason":"Physical model and drawing labels; the seam relations themselves are indexed."},
+    {"pdf":[126,126],"lines":[31,35],"reason":"Pointers to the representative-sequence problems and an external result with no precise converse stated."},
+    {"pdf":[127,127],"lines":[50,50],"reason":"Drawing request only; both the seam model and the circle product identification are recorded."},
+    {"pdf":[129,129],"lines":[12,15],"reason":"Physical illustration of the sphere coincidence theorem, not a claim about measured data."},
+    {"pdf":[129,129],"lines":[35,46],"reason":"Prior continuity criteria and notation for the four parts of the next theorem."},
+    {"pdf":[131,131],"lines":[44,47],"reason":"Navigation to other preservation results."},
+    {"pdf":[133,133],"lines":[31,38],"reason":"Section outline and pointer to later tables."},
+    {"pdf":[139,139],"lines":[1,18],"reason":"Running heading and detached exercise numbers; use the body and continuation lines for locators."}
   ]
 }

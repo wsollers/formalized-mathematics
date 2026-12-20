@@ -32,7 +32,15 @@ not successful proof checks. Wilansky is an opt-in draft library.
 | 5.3 | 66 | 3 | 1 | 70 |
 | 5.4 | 143 | 1 | 3 | 147 |
 | Chapter05, PDF 85–108, printed 65–88 | 388 | 5 | 8 | 401 |
-| Cumulative | 1450 | 96 | 44 | 1590 |
+| 6.1 (introduction) | 0 | 0 | 0 | 0 |
+| 6.2 | 65 | 0 | 0 | 65 |
+| 6.3 | 26 | 5 | 0 | 31 |
+| 6.4 | 54 | 15 | 4 | 73 |
+| 6.5 | 72 | 14 | 2 | 88 |
+| 6.6 | 31 | 6 | 1 | 38 |
+| 6.7 | 107 | 8 | 0 | 115 |
+| Chapter06, PDF 109–140, printed 89–120 | 355 | 48 | 7 | 410 |
+| Cumulative | 1805 | 144 | 51 | 2000 |
 
 ## Chapter 1
 
@@ -182,6 +190,40 @@ Eight items remain open:
   have separate counterexamples and corrections for the empty set and
   singleton space respectively.
 
+## Chapter 6
+
+Inspected all 32 rendered pages, using extraction-order line numbers
+for the mathematical bodies, including continuations across pages.
+The 32 modules are **uncompiled, unverified Lean drafts**. The inventory
+covers 157 numbered problems: 44 ordinary, 68 in the 100 series and 45
+in the 200 series. Of 226 records of kind `problem`, 204 are implemented,
+17 referenced and five open. Definitions, hints, counterexamples and
+corrections are separate. Section 6.1 has no problem list.
+
+| Section | Ordinary | Supplementary |
+|---|---|---|
+| 6.2 | 1–7 | 101–114, 201–205 |
+| 6.3 | 1–6 | 101–103, 201–202 |
+| 6.4 | 1–6 | 101–112, 201–206 |
+| 6.5 | 1–11 | 101–115, 201–213 |
+| 6.6 | 1–4 | 101, 201–208 |
+| 6.7 | 1–10 | 101–123, 201–211 |
+
+Seven items remain open:
+
+- §6.4: a finite cylinder support must come from a neighborhood, not
+  just nonfull projections. Ordinary convergence need not stabilize
+  decimal digits at a terminating decimal. Both have counterexamples
+  and corrected drafts. Problem 202 allows the empty perfect set; the
+  nonempty classification also remains to be proved. Problem 204 needs
+  a homogeneity proof for the Hilbert cube.
+- §6.5: Problem 103 needs a nonempty target,
+  and Problem 212's closed-map assertion needs surjectivity when
+  neighborhoods are taken in the target. Both have counterexamples
+  and corrected drafts.
+- §6.6 Problem 206: the empty space has no isolated points. A separate
+  back-and-forth draft covers nonempty countable metric spaces.
+
 See [the inventory](coverage/manifest.json) and [issues and exclusions](coverage/issues.json).
-Chapters 6–14 and the appendix remain. Next: Chapter06, PDF 109–140,
-printed 89–120.
+Chapters 7–14 and the appendix remain. Next: Chapter07, PDF 141–156,
+printed 121–136.
