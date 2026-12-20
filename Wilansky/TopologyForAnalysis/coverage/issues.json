@@ -83,7 +83,24 @@
     {"id":"p181_l28_literal","pdf":[181,181],"lines":[28,30],"issue":"The constant one function has empty zero set. The exact consequence rules out nonempty zero sets.","counterexample":"p181_l28_empty","correction":"p181_l28"},
     {"id":"problem_8_6_109","pdf":[184,184],"lines":[42,49],"issue":"The empty intersection equals the ambient space, which can be Tychonoff and nonrealcompact. The extension construction uses at least one index.","counterexample":"problem_8_6_109_counterexample","correction":"problem_8_6_109_nonempty"},
     {"id":"problem_8_6_121_literal","pdf":[185,185],"lines":[63,65],"issue":"A constant nonzero function supplies an empty zero set even for the singleton. The equivalence excludes nonempty zero sets.","counterexample":"problem_8_6_121_empty","correction":"problem_8_6_121_b"},
-    {"id":"problem_8_6_201_onto","pdf":[186,186],"lines":[5,7],"issue":"The extension is unique with dense image and is onto if either factor is realcompact. Realcompactness does not give the closed-image argument for beta. Fibers over pairs of new points are unresolved."}
+    {"id":"problem_8_6_201_onto","pdf":[186,186],"lines":[5,7],"issue":"The extension is unique with dense image and is onto if either factor is realcompact. Realcompactness does not give the closed-image argument for beta. Fibers over pairs of new points are unresolved."},
+    {"id":"example_9_1_1_diameter_literal","pdf":[188,188],"lines":[15,16],"issue":"The first strip starts at one half, so its diameter is one half, not one. The denominator needs the successor of the printed index.","counterexample":"example_9_1_1_diameter_counterexample","correction":"example_9_1_1_diameter"},
+    {"id":"example_9_1_1_image_literal","pdf":[188,188],"lines":[22,22],"issue":"The first image ray starts at one. Removing it preserves the generated filter but changes the family.","counterexample":"example_9_1_1_image_counterexample","correction":"example_9_1_1_image"},
+    {"id":"problem_9_1_103_note","pdf":[191,192],"lines":[55,14],"issue":"Completeness does not force boundedness even for the whole Euclidean line. The closed bounded criterion in a complete BTB metric space characterizes compactness.","counterexample":"problem_9_1_103_note_counterexample","correction":"problem_9_1_103_note_corrected"},
+    {"id":"problem_9_1_103_busemann_literal","pdf":[192,192],"lines":[15,17],"issue":"A locally compact separable semimetric space need not even be T0. With a metric to start from, capping a compatible complete metric gives the literal closed bounded completeness test.","counterexample":"problem_9_1_103_busemann_counterexample","correction":"problem_9_1_103_busemann"},
+    {"id":"problem_9_1_112","pdf":[192,192],"lines":[48,52],"issue":"The empty space has no fixed point; even on a nonempty space a zero-distance pair can be interchanged. The semimetric conclusion is zero displacement. With nonemptiness and separation it is a fixed point.","counterexample":"problem_9_1_112_counterexample","correction":"problem_9_1_112_corrected"},
+    {"id":"problem_9_1_208_reverse","pdf":[194,194],"lines":[6,8],"issue":"Cech completeness is independent of the particular compatible metric, unlike completeness of the open interval with its usual distance. Existence of a compatible complete metric is the equivalent property.","counterexample":"problem_9_1_208_counterexample","correction":"problem_9_1_208_corrected"},
+    {"id":"problem_9_2_101_compact_literal","pdf":[197,197],"lines":[32,33],"issue":"The second assertion needs the metric hypothesis carried over from the first; a locally compact nonseparated semimetric space need not admit any compatible metric.","counterexample":"problem_9_1_103_busemann_counterexample","correction":"problem_9_2_101_compact"},
+    {"id":"problem_9_2_102","pdf":[197,197],"lines":[34,35],"issue":"The image of a locally complete space need not be saturated for zero distance in a semimetric completion. Openness suffices in general; the equivalence is retained for metric completions.","counterexample":"problem_9_2_102_counterexample","correction":"problem_9_2_102_metric"},
+    {"id":"problem_9_3_5","pdf":[201,201],"lines":[13,14],"issue":"Two disjoint initial opens already force an empty intersection. A common nonempty intersection of the finite prefix is sufficient.","counterexample":"problem_9_3_5_counterexample","correction":"problem_9_3_5_corrected"},
+    {"id":"problem_9_3_104","pdf":[201,201],"lines":[50,51],"issue":"The connected singleton is not meagre in itself. Nontriviality ensures that connected T1 spaces have no isolated points.","counterexample":"problem_9_3_104_counterexample","correction":"problem_9_3_104_corrected"},
+    {"id":"problem_9_3_105","pdf":[201,201],"lines":[52,55],"issue":"Regularity in this book does not include T1. The countable indiscrete space is regular and locally compact but has no isolated point. Adding T1 allows the Baire argument.","counterexample":"problem_9_3_105_counterexample","correction":"problem_9_3_105_corrected"},
+    {"id":"problem_9_3_111","pdf":[202,202],"lines":[37,39],"issue":"The empty set is closed and self-dense and hence perfect by the earlier definition. The Baire argument requires a nonempty set.","counterexample":"problem_9_3_111_counterexample","correction":"problem_9_3_111_corrected"},
+    {"id":"problem_9_3_119","pdf":[203,203],"lines":[17,20],"issue":"Endpoint attainment is a countable union of nowhere dense faces. Excluding uniformly lower boxes yields approach to the endpoint, not attainment.","counterexample":"problem_9_3_119_counterexample","correction":"problem_9_3_119_corrected"},
+    {"id":"problem_9_3_202","pdf":[203,203],"lines":[47,49],"issue":"For an open positive ray all negative steps miss it. Two-sided unboundedness gives nowhere density; the unrestricted repeated-hit conclusion still follows by reflection.","counterexample":"problem_9_3_202_counterexample","correction":"problem_9_3_202_corrected"},
+    {"id":"problem_9_3_203","pdf":[203,203],"lines":[50,53],"issue":"With arbitrary real cell radii as in Chapter 2 the sequence may have an empty tail. Removing just the open unit cell leaves a homogeneous circle.","counterexample":"problem_9_3_203_counterexample"},
+    {"id":"problem_9_3_203_positive","pdf":[203,203],"lines":[50,53],"issue":"For positive radii both incidence classes exist. This distinguishes points in the ambient plane but does not prove a difference invariant under arbitrary self-homeomorphisms of the remainder. No intrinsic obstruction to homogeneity has been proved."},
+    {"id":"problem_9_3_204_g","pdf":[203,203],"lines":[63,66],"issue":"T1 for the finer topology does not imply T1 for the coarser one. The indiscrete and usual topologies on the rationals have different category. Coarse T1 suffices.","counterexample":"problem_9_3_204_g_counterexample","correction":"problem_9_3_204_g_corrected"}
   ],
   "exclusions": [
     {"pdf":[21,21],"lines":[1,14],"reason":"Introduction and detached column labels. Mathematical entries are located by their explanatory column."},
@@ -185,6 +202,19 @@
     {"pdf":[183,183],"lines":[24,26],"reason":"The first-countability recovery claim and the equal-beta example are indexed at Problems 8.3.119 and 8.5.110."},
     {"pdf":[184,184],"lines":[1,12],"reason":"Detached problem numbers and folio."},
     {"pdf":[185,185],"lines":[1,13],"reason":"Detached problem numbers and folio."},
-    {"pdf":[186,186],"lines":[1,4],"reason":"Displaced supplementary labels and running title."}
+    {"pdf":[186,186],"lines":[1,4],"reason":"Displaced supplementary labels and running title."},
+    {"pdf":[187,187],"lines":[1,9],"reason":"Chapter and section titles and historical motivation. The real sequence criterion is indexed at p190_l44."},
+    {"pdf":[188,188],"lines":[3,6],"reason":"Motivation from integration theory, without a separate mathematical assertion to prove."},
+    {"pdf":[189,189],"lines":[43,44],"reason":"Transition to compactness and pointer to the uniform-space treatment."},
+    {"pdf":[190,190],"lines":[18,20],"reason":"Cross-references to implications already recorded in Chapter 7."},
+    {"pdf":[192,192],"lines":[1,13],"reason":"Running title and detached problem numbers; records locate the associated statements."},
+    {"pdf":[193,193],"lines":[1,11],"reason":"Running title and detached problem labels, including the opening supplementary numbers."},
+    {"pdf":[194,194],"lines":[12,18],"reason":"Section introduction and forward reference to uniform completion and compactification."},
+    {"pdf":[195,195],"lines":[46,55],"reason":"Motivation comparing construction methods. The two constructions themselves are indexed separately."},
+    {"pdf":[198,198],"lines":[18,31],"reason":"Section heading, historical overview and application pointers."},
+    {"pdf":[201,201],"lines":[1,8],"reason":"Detached problem labels and running title."},
+    {"pdf":[202,202],"lines":[1,15],"reason":"Detached problem labels and running title before the continuation of Problem 105."},
+    {"pdf":[203,203],"lines":[1,12],"reason":"Detached numbers and running title before the continuation of Problem 118."},
+    {"pdf":[204,204],"lines":[1,5],"reason":"Running title and detached problem labels. The final problem is 207 on the render."}
   ]
 }

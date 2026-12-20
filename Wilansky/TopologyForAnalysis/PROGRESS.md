@@ -52,7 +52,11 @@ not successful proof checks. Wilansky is an opt-in draft library.
 | 8.5 | 63 | 4 | 5 | 72 |
 | 8.6 | 100 | 1 | 5 | 106 |
 | Chapter08, PDF 157–186, printed 137–166 | 429 | 15 | 21 | 465 |
-| Cumulative | 2434 | 177 | 84 | 2695 |
+| 9.1 | 90 | 10 | 6 | 106 |
+| 9.2 | 52 | 2 | 2 | 56 |
+| 9.3 | 99 | 11 | 9 | 119 |
+| Chapter09, PDF 187–204, printed 167–184 | 241 | 23 | 17 | 281 |
+| Cumulative | 2675 | 200 | 101 | 2976 |
 
 ## Chapter 1
 
@@ -309,6 +313,37 @@ counterexamples or corrections:
   with dense range, and onto if either factor is realcompact. General
   surjectivity over pairs of new points remains unresolved.
 
+## Chapter 9
+
+The 18 rendered pages cover completeness, completions and Baire
+category. The inventory uses text-layer lines, checking the detached
+labels and page continuations against the renders. All 97 numbered
+problems are represented, including their subparts and supplementary
+series. **Lean was not run and the proofs remain unverified.**
+
+| Section | Ordinary | Supplementary |
+|---|---|---|
+| 9.1 | 1–11 | 101–120, 201–209 |
+| 9.2 | 1–2 | 101–106, 201–204 |
+| 9.3 | 1–14 | 101–124, 201–207 |
+
+Of the 17 open records, 16 are literal formulations with separately
+indexed counterexamples. The remaining one concerns the positive-radius
+version of §9.3 Problem 203.
+
+- §9.1: two indexing discrepancies in Example 1; the boundedness
+  criterion and the separation assumption in 103; actual fixed points
+  in 112; and completeness of a specified metric in 208.
+- §9.2: 101 needs the metric hypothesis for remetrization. In 102 a
+  dense copy may fail to be open in a nonseparated completion.
+- §9.3: the initial opens in 5, singleton and separation exceptions
+  in 104–105, the empty perfect set in 111, exact endpoint attainment
+  in 119, one-sided unboundedness in 202 and the coarse topology in
+  204(g). For 203, empty cells can leave a homogeneous circle. For
+  positive radii the two kinds of points in the hint exist, but their
+  distinction uses the embedding in the plane; intrinsic
+  nonhomogeneity remains unproved.
+
 See [the inventory](coverage/manifest.json) and [issues and exclusions](coverage/issues.json).
-Chapters 9–14 and the appendix remain. Next: Chapter09, PDF 187–204,
-printed 167–184.
+Chapters 10–14 and the appendix remain. Next: Chapter10, PDF 205–219,
+printed 185–199.

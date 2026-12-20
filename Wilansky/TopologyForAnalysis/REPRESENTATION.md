@@ -399,3 +399,41 @@ aliases do not count as extra source items.
   cube indexed by the subsets of the reals. Singleton coordinates
   isolate the vertex there, while any neighborhood base must cover all
   coordinates. Realcompactification makes this example compact.
+
+## Chapter 9
+
+- A semimetric space is a `PseudoMetricSpace`. `CauchyBase` uses the
+  extended diameter of members of a proper Chapter 3 filterbase. Its
+  generated filter is Cauchy exactly under that condition. Nets use the
+  tail filter on an inhabited directed preorder. `CompleteSpace` asks
+  for existence of limits, not uniqueness. In particular a contractive
+  orbit in a nonempty complete space gives a point at zero distance
+  from its image; an actual fixed point follows in the metric case.
+- `LocallyComplete` asks for a base of complete neighborhoods.
+  `TopologicallyComplete` means that *some* compatible semimetric is
+  complete. For metric spaces the analogous existence of a complete
+  metric is equivalent to Chapter 8's `CechComplete`. Neither condition
+  forces the original distance to be complete.
+- `Completes` specifies a dense injective distance-preserving map into
+  a complete semimetric space. `MetricCompletion` requires separation
+  of the target. `CauchyWords` retains the sequences themselves, with
+  distance pulled back from the limits in Mathlib's separated completion.
+  The paired-distance limit identifies this distance; constant words
+  still distinguish the original points. The separation quotient is
+  taken only for the metric construction.
+- `HCompletion` instead asks for a dense topological embedding into a
+  complete semimetric space. Pullback changes the source distance but
+  not its topology. The comparisons use Chapter 8's `Dominates`:
+  continuous surjections commuting with the given embeddings.
+- `FirstCategory` and `SecondCategory` refer to the specified ambient
+  space; intrinsic category uses the whole subtype. `SecondInItself`
+  includes the empty space by convention. Residuality is membership
+  in the residual filter. `Pseudocomplete` uses successive pseudobases
+  and nested closures, not a chosen distance. In the countable
+  one-limit classification `LayerFan` has countably many infinite
+  discrete rows and a point whose neighborhoods contain all sufficiently
+  late rows.
+- For §9.3 Problem 203 the plane is `ℂ`, the disc is a closed ball and
+  cells are open balls as in Chapter 2. The zero-radius exception and
+  the positive-radius incidence claims are separate. Planar incidence
+  is not assumed invariant under homeomorphisms of the remainder.
