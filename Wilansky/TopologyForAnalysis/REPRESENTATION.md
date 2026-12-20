@@ -174,3 +174,50 @@ aliases do not count as extra source items.
   independent topology with no continuity assumptions unless specified.
   For §3.5 Problem 103, opening `[0,1]` itself is an extra generator,
   distinct from the literal exterior-singleton refinement.
+
+## Chapter 4
+
+- `RegularSpace`, `NormalSpace` and `CompletelyRegularSpace` do **not**
+  include closed points. The equivalences for T3, T4 and Tychonoff
+  (`T35Space`) explicitly add T1. Symmetry is `R0Space`. The finite
+  kernel order puts `x` below `y` if every neighborhood of `y` contains
+  `x`; the equivalent closure test reverses the arguments. Counts use
+  labeled families on `Fin n`, filtered by the T0 distinction test.
+- Neighborhood separation is disjointness of the two set-neighborhood
+  filters. Complete separation uses a continuous real function bounded
+  between zero and one with values zero on the first set and one on the
+  second. A bump at a point puts the point on the **one** side. A zero
+  set here is a property of a subset witnessed by a continuous function,
+  rather than the zero fiber of a supplied function as in Chapter 1.
+- In the grid, isolated cells join countably many row ends to uncountably
+  many column ends. Each end sees all but finitely many cells on its arm.
+  Clopen arms need not glue to a normal space. Alternating rows separate
+  by opens but not by a real function. In the tower, adjacent levels
+  share columns, and neighborhoods of the final point include every
+  sufficiently high level. This gives the separate T3 versus Tychonoff
+  comparison.
+- Function limits use the full neighborhood filter, including the point.
+  Net tests use directed nonempty preorders; the canonical net of a
+  proper filter suffices for the reverse implication. An embedding into
+  a space need not be onto. Retractions land in the actual subtype and
+  fix each of its points. Baire class one uses ordinary pointwise limits;
+  lower semicontinuity allows positive but not negative infinity.
+- Continuous real function rings use `C(X,ℝ)` with pointwise operations.
+  For the T3 comparison take ultrafilters on the finite subsets of
+  `Set ℕ`. The smaller space consists of the images of one fixed free
+  ultrafilter under all sequences. It contains all principal points.
+  Unbounded values there would give a sequence diverging along that same
+  ultrafilter; bounded values extend via a compact interval. Restriction
+  is therefore a ring isomorphism. Finite truncation encodes every
+  family of subsets of the naturals in the larger space.
+- Uniform net convergence uses the extended supremum of pointwise
+  distances, so no prior global bound is needed. Dyadic levels include
+  both endpoints; entry values are infima inside the final open and one
+  outside. The nested opens are obtained from a continuous separator,
+  while the entry-value continuity proof uses only nesting and openness.
+- Zero gap means pairs at arbitrarily small positive distances. Thus
+  empty sides are not at zero gap, in contrast to the totalized real
+  `Metric.infDist` convention in a distance ratio. The non-u discrete
+  metric extends the exact positive reciprocal distances by giving each
+  remaining point a separate discrete coordinate. Alternating terms
+  then form disjoint closed sets at zero gap.

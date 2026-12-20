@@ -23,7 +23,11 @@ not successful proof checks. Wilansky is an opt-in draft library.
 | 3.4 | 56 | 2 | 1 | 59 |
 | 3.5 | 33 | 0 | 4 | 37 |
 | Chapter03, PDF 46–65, printed 26–45 | 321 | 30 | 8 | 359 |
-| Cumulative | 733 | 76 | 20 | 829 |
+| 4.1 | 121 | 6 | 8 | 135 |
+| 4.2 | 151 | 9 | 5 | 165 |
+| 4.3 | 57 | 0 | 3 | 60 |
+| Chapter04, PDF 66–84, printed 46–64 | 329 | 15 | 16 | 360 |
+| Cumulative | 1062 | 91 | 36 | 1189 |
 
 ## Chapter 1
 
@@ -109,6 +113,38 @@ and a corrected statement or argument:
 - §3.5 Problem 203: the converse with radius one fails for an arbitrary
   vector-space topology. The correction uses continuity of fixed dilations.
 
-[Issues and exclusions](coverage/issues.json) separate these source
-qualifications from proof verification. Chapters 4–14 and the appendix
-remain. Next: Chapter04, PDF 66–84, printed 46–64.
+## Chapter 4
+
+Inspected the 19 rendered pages. All locators use extraction-order lines,
+following the problem text rather than detached numbers. The 25 modules
+are **uncompiled, unverified Lean drafts**. The inventory covers 119
+numbered problems: 53 ordinary, 50 in the 100 series and 16 in the 200
+series. There are 167 implemented and eight open records of kind
+`problem`; mathematical hints, corrections and counterexamples have
+separate entries.
+
+| Section | Ordinary | Supplementary |
+|---|---|---|
+| 4.1 | 1–13 | 101–124, 201–205 |
+| 4.2 | 1–33 | 101–117, 201–208 |
+| 4.3 | 1–7 | 101–109, 201–203 |
+
+Sixteen items remain open:
+
+- §4.1: the complementary-neighborhood test in Problem 1 characterizes
+  symmetry, not T0. Problems 8 and 102 need a second point and a first
+  point respectively. Problem 123 cannot glue arbitrary overlapping
+  normal clopen pieces. The four labeled T0 counts for four through
+  seven points in the note to Problem 106 still need counting proofs.
+- §4.2: comparison of the indiscrete function rings needs nonempty
+  spaces. Problems 105, 202 and 203 need a nonempty domain, nonempty
+  family and proper dense subspace respectively. In Problem 206 even
+  the indiscrete two-point space admits every permutation continuously.
+- §4.3: the real distance denominator can vanish for an empty side.
+  The hints to Problems 6 and 104 respectively reverse a bump's endpoint
+  values and omit the required zero from the target.
+
+The twelve source qualifications have separate counterexample drafts;
+the four larger counts have no proof draft. [Issues and exclusions](coverage/issues.json)
+give the individual obstructions. Chapters 5–14 and the appendix remain.
+Next: Chapter05, PDF 85–108, printed 65–88.

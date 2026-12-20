@@ -19,7 +19,23 @@
     {"id":"problem_3_5_103_d","pdf":[64,64],"lines":[41,42],"issue":"The extra subbasic sets miss one. The sum still converges to one. Also declaring the closed interval open excludes this approach from the right.","counterexample":"problem_3_5_103_d_counterexample","correction":"problem_3_5_103_corrected"},
     {"id":"problem_3_5_103_e","pdf":[64,64],"lines":[41,42],"issue":"The extra subbasic sets miss zero. Negative reciprocals still tend to zero unless the interval itself is also declared open.","counterexample":"problem_3_5_103_e_counterexample","correction":"problem_3_5_103_corrected"},
     {"id":"problem_3_5_103_f","pdf":[64,64],"lines":[41,42],"issue":"The doubled sequence still tends to one because the added singletons contain no endpoint. Opening the interval as well changes this.","counterexample":"problem_3_5_103_f_counterexample","correction":"problem_3_5_103_corrected"},
-    {"id":"problem_3_5_203_b","pdf":[65,65],"lines":[12,13],"issue":"The net law at zero only forces some scalar radius. A unit disc with a single outlier as the least vector neighborhood of zero obstructs the radius one. Continuity of fixed dilations at zero suffices.","counterexample":"problem_3_5_203_b_counterexample","correction":"problem_3_5_203_b_corrected"}
+    {"id":"problem_3_5_203_b","pdf":[65,65],"lines":[12,13],"issue":"The net law at zero only forces some scalar radius. A unit disc with a single outlier as the least vector neighborhood of zero obstructs the radius one. Continuity of fixed dilations at zero suffices.","counterexample":"problem_3_5_203_b_counterexample","correction":"problem_3_5_203_b_corrected"},
+    {"id":"problem_4_1_1","pdf":[69,69],"lines":[18,19],"issue":"This implication characterizes symmetry instead. Two indiscrete points satisfy it. The T0 test needs distinct points and the opposite conclusion.","counterexample":"problem_4_1_1_counterexample","correction":"problem_4_1_1_corrected"},
+    {"id":"problem_4_1_8_c","pdf":[69,69],"lines":[39,42],"issue":"One point gives a discrete space. Nonregularity needs a second point.","counterexample":"problem_4_1_8_c_counterexample","correction":"problem_4_1_8_c_corrected"},
+    {"id":"problem_4_1_102","pdf":[70,70],"lines":[31,32],"issue":"The empty carrier has no point. The existence theorem requires nonemptiness.","counterexample":"problem_4_1_102_counterexample","correction":"problem_4_1_102_corrected"},
+    {"id":"p070_l48_four","pdf":[70,70],"lines":[48,48],"issue":"The four-point note needs certified enumeration beyond the three-point computation."},
+    {"id":"p070_l49_five","pdf":[70,70],"lines":[49,49],"issue":"The five-point count requires a proof of a more efficient enumeration than scanning all families."},
+    {"id":"p070_l49_six","pdf":[70,70],"lines":[49,49],"issue":"The six-point count needs a certified enumeration or a verified counting recurrence."},
+    {"id":"p070_l49_seven","pdf":[70,70],"lines":[49,50],"issue":"A tractable enumeration of labeled partial orders and a certified counting bridge are missing."},
+    {"id":"problem_4_1_123","pdf":[71,71],"lines":[41,44],"issue":"Local separating neighborhoods on overlapping pieces need not agree. The row-column grid refutes the arbitrary-cover claim; a disjoint cover suffices.","counterexample":"problem_4_1_123_counterexample","correction":"problem_4_1_123_corrected"},
+    {"id":"p075_l28","pdf":[75,75],"lines":[27,29],"issue":"Evaluation needs a point. The empty carrier gives a trivial ring, unlike a singleton.","counterexample":"p075_l28_counterexample","correction":"p075_l28_corrected"},
+    {"id":"problem_4_2_105","pdf":[79,79],"lines":[31,34],"issue":"An empty domain bounds every real function but offers no maximizing point. Add nonemptiness.","counterexample":"problem_4_2_105_counterexample","correction":"problem_4_2_105_corrected"},
+    {"id":"problem_4_2_202","pdf":[80,80],"lines":[34,39],"issue":"The empty family has supremum negative infinity, outside the stipulated range on a nonempty domain.","counterexample":"problem_4_2_202_counterexample","correction":"problem_4_2_202_corrected"},
+    {"id":"problem_4_2_203","pdf":[80,80],"lines":[40,45],"issue":"A dense subspace may be the entire source; no exterior point exists. The corrected theorem requires a proper dense subspace.","counterexample":"problem_4_2_203_counterexample","correction":"problem_4_2_203_corrected"},
+    {"id":"problem_4_2_206_e","pdf":[80,80],"lines":[60,62],"issue":"The indiscrete two-point space is invariant under permutations but lacks closed singletons, required for every infinite threshold.","counterexample":"problem_4_2_206_e_counterexample"},
+    {"id":"p082_l20","pdf":[82,82],"lines":[20,32],"issue":"An empty side has no real infimum distance and the totalized real value is zero. Use a constant separator for empty sides and the distance formula for nonempty pairs.","counterexample":"p082_l20_counterexample","correction":"p082_l20_corrected"},
+    {"id":"problem_4_3_6_hint","pdf":[83,83],"lines":[41,43],"issue":"The prescribed center value zero excludes the center from the positive locus. Reverse the endpoint values as in the bump criterion.","counterexample":"problem_4_3_6_hint_counterexample","correction":"problem_4_3_6_hint_corrected"},
+    {"id":"problem_4_3_104_hint","pdf":[83,83],"lines":[55,57],"issue":"All positive reciprocals differ from zero. Include zero in the target before deleting one; the counterexample to the modified lemma itself is unaffected.","counterexample":"problem_4_3_104_hint_counterexample","correction":"problem_4_3_104_hint_corrected"}
   ],
   "exclusions": [
     {"pdf":[21,21],"lines":[1,14],"reason":"Introduction and detached column labels. Mathematical entries are located by their explanatory column."},
@@ -47,6 +63,19 @@
     {"pdf":[57,57],"lines":[1,7],"reason":"Column labels and folio, not independent claims."},
     {"pdf":[58,58],"lines":[1,12],"reason":"Detached problem labels and heading; mathematical items are recorded at the body lines."},
     {"pdf":[61,61],"lines":[33,37],"reason":"Commentary on arbitrary choices; the canonical construction avoiding them has its own entries."},
-    {"pdf":[63,63],"lines":[8,11],"reason":"Forward reference to a more general setting for arithmetic. The common-index laws are recorded here."}
+    {"pdf":[63,63],"lines":[8,11],"reason":"Forward reference to a more general setting for arithmetic. The common-index laws are recorded here."},
+    {"pdf":[66,66],"lines":[13,19],"reason":"Terminology and etymology; the mathematical hierarchy and the individual classes have entries."},
+    {"pdf":[67,67],"lines":[29,33],"reason":"Historical comments and motivation for the uniqueness theorem."},
+    {"pdf":[68,68],"lines":[25,32],"reason":"Forward references to applications of regularity in later sections."},
+    {"pdf":[69,69],"lines":[46,47],"reason":"Library stamp, not part of the mathematical text."},
+    {"pdf":[70,70],"lines":[1,20],"reason":"Folio, running heading and detached labels; problem text starts at line 21."},
+    {"pdf":[71,71],"lines":[1,15],"reason":"Detached numbers and heading; the problems are indexed at the body lines."},
+    {"pdf":[78,78],"lines":[1,11],"reason":"Running heading, page number and detached problem numbers."},
+    {"pdf":[79,79],"lines":[1,14],"reason":"Detached labels and running heading; items follow the problem bodies."},
+    {"pdf":[80,80],"lines":[1,12],"reason":"Detached labels and running heading; problem text starts at line 13."},
+    {"pdf":[81,81],"lines":[15,18],"reason":"Commentary about names and history of other separation properties."},
+    {"pdf":[81,81],"lines":[24,25],"reason":"Forward pointer to the later comparison of normality and complete regularity."},
+    {"pdf":[83,83],"lines":[7,15],"reason":"Heading, general notation and separate number column; each problem uses its body locator."},
+    {"pdf":[84,84],"lines":[1,8],"reason":"Heading and detached problem column; mathematics starts on line 9."}
   ]
 }
