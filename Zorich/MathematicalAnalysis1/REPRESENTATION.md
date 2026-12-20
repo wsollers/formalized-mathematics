@@ -302,6 +302,14 @@ the last order is distinguished from `ContDiffOn`. Taylor terms are
 defined without asserting their series sums to the function. For example,
 the flat germ has zero Taylor series but positive nearby values.
 
+**Derivative bounds.** Exercise 5.3.6(c) uses order `n + 1` on (−1,1)
+with |f| ≤ 1. A sufficiently large |f′(0)| forces alternating signs at
+n + 1 ordered points. Darboux gives n distinct zeros, one in each gap,
+without assuming continuity of the highest derivative. Exercise 5.3.9
+keeps the interval length hypothesis in the finite case. The quadratic
+on [0,2] attains the finite bound. On the whole line, sliding averages
+of the primitive of a tent approach the sharp bound in the class C².
+
 **Finite differences.** In Exercise 5.3.14 the sums of negative and
 positive steps are the smallest and largest subset sums. Adding them
 to the base point gives the closed hull. A nonempty list of nonzero
@@ -1042,5 +1050,5 @@ the unit cube. Only points on the level need full rank; the origin
 condition ensures nonemptiness. This is a surface, not necessarily a
 linear subspace.
 
-The inventory records scripts and source references, not checked proofs.
-**Lean was not run and the proofs remain unverified.**
+The regular Lake build checks the book aggregate. The coverage inventory
+tracks open source readings separately from compilation.

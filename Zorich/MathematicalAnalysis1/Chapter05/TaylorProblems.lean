@@ -222,11 +222,11 @@ theorem example_5_3_17 (n : ℕ) :
         simpa [show monomial = (fun c d x n => c n * x ^ d n) from rfl,div_mul_eq_mul_div] using Real.hasSum_arctan (x := x) (by simpa))
       (n+1)
 
--- 250:50-98 open example example_5_3_18 | Derive the two equivalent odd coefficients ((2n−1)!!)²/(2n+1)! and (2n−1)!!/((2n)!!(2n+1)) with O(x^(2n+3)); the substitution in the derivative is −x².
+-- 250:50-251:23 See Chapter05.SeriesLimits for Examples 5.3.18 and 5.3.19.
+
 -- 250:98-98 definition DoubleFactorials | Products over positive odd and even integers, empty product one.
 def p250_l98 (n : ℕ) := (∏ i ∈ Finset.range n, (2*i+1),∏ i ∈ Finset.range n, (2*i+2))
 
--- 251:4-23 open example example_5_3_19 | Need the arctangent-minus-sine over tangent-minus-arcsine limit −1 by cancellation of the common linear terms and opposite cubic coefficients.
 -- 251:25-27 exercise PadeConditions | Unique parameters cancel the quadratic and quartic terms; sixth coefficient cannot vanish.
 theorem exercise_5_3_1 (a b : ℝ) : (b-1/2-a = 0 ∧ 1/24-b/2 = 0) ↔
     (a = -5/12 ∧ b = 1/12 ∧ -1/720+b/24 ≠ 0) := by
@@ -277,7 +277,8 @@ theorem exercise_5_3_1_order :
   exact ⟨r, fun h => (by norm_num : (1/480:ℝ) ≠ 0)
     (tendsto_nhds_unique r h.tendsto_div_nhds_zero)⟩
 
--- 251:28-30 open exercise exercise_5_3_2 | Show x(1/e−(x/(x+1))^x) tends to −1/(2e) at infinity by a second-order logarithm expansion.
+-- 251:28-30 See Chapter05.SeriesLimits for Exercise 5.3.2.
+
 -- 251:31-32 exercise ExponentialTolerance | Degree ten suffices on the entire interval, including the center.
 theorem exercise_5_3_3 (hx : x ∈ Icc (-1:ℝ) 2) :
     |exp x-taylorWithinEval exp 10 (uIcc 0 x) 0 x| < 1/1000 := by
@@ -353,9 +354,8 @@ theorem exercise_5_3_5 (C : ℝ)
 -- 251:39-40 definition InfimalRate | Infimum of the absolute kth derivative on a nonempty subinterval.
 def p251_l39 (f : ℝ → ℝ) (I : Set ℝ) (k : ℕ) := sInf ((fun x => |iteratedDeriv k f x|) '' I)
 
--- 251:41-48 open exercise exercise_5_3_6_a | Bound μ mₖ(I) by the sum of the order k−1 infima on the two outer intervals by approximating both infima.
--- 251:49-56 open exercise exercise_5_3_6_b | Induct using (a) for 2^(k(k+1)/2)k^k/λ^k with λ the interval length.
--- 251:53-57 open exercise exercise_5_3_6_c | Find a threshold depending only on n for |f′(0)| forcing n−1 distinct zeros of derivative n, via k ordered signs alternating at stage k.
+-- 251:41-57 See Chapter05.DerivativeBounds for all three parts of Exercise 5.3.6.
+
 -- 251:58-252:5 exercise DarbouxInterval | Derivative image of the entire closed subinterval is order connected without continuous derivative.
 theorem exercise_5_3_7_a (h : ∀ t ∈ Icc a b, DifferentiableAt ℝ f t) :
     OrdConnected (deriv f '' Icc a b) := (convex_Icc a b).ordConnected.image_deriv h
@@ -444,10 +444,8 @@ theorem exercise_5_3_8_a (h : Differentiable ℝ f) (S : Set ℝ) (c : OrdConnec
 theorem exercise_5_3_8_b : (∀ x, DifferentiableAt ℝ ripple x) ∧ ¬ Continuous (deriv ripple) :=
   exercise_5_2_2_d
 
--- 252:24-31 open exercise exercise_5_3_9_a | Subtract the two endpoint Taylor formulas on [−a,a] to bound |f′(x)| by M₀/a+(x²+a²)M₂/(2a).
--- 252:32-35 open exercise exercise_5_3_9_b | Optimize at length 2√(M₀/M₂) and for centered whole-line intervals, obtaining constants 2 and √2 respectively; treat M₂=0 separately.
--- 252:36-38 open exercise exercise_5_3_9_c | Supply sharpness sequences for both constants, smoothing the alternating parabolic arcs for a twice differentiable whole-line witness.
--- 252:39-47 open exercise exercise_5_3_9_d | Use 6(b), 9(b) and induction to establish finite intermediate suprema and Mₖ≤2^(k(p−k)/2)M₀^(1−k/p)Mₚ^(k/p).
+-- 252:24-47 See Chapter05.DerivativeBounds for all four parts of Exercise 5.3.9.
+
 -- 252:48-57 open exercise exercise_5_3_10 | Resolve the order mismatch in rₙ and prove θ→1/(n+1) for the displayed degree n−1 error, requiring a nonzero derivative of order n+1 at the center.
 -- See Chapter06.NodalError for exercise_5_3_11_a.
 -- 253:6-12 exercise InterpolationNodes | Use n distinct nodes for both index letters; degree strictly below n.
@@ -554,7 +552,7 @@ private theorem zeroStep (s : List ℝ) (z : s.prod = 0) (f : ℝ → ℝ) :
       | cons k s ih => simpa only [p254_l04,sub_self] using ih
     exact ih z _
 
-private theorem signedStep {g : ℝ → ℝ} {u v : ℝ} (ne : u ≠ v)
+theorem signedStep {g : ℝ → ℝ} {u v : ℝ} (ne : u ≠ v)
     (c : ContinuousOn f (uIcc u v))
     (d : ∀ t ∈ Ioo (min u v) (max u v), HasDerivAt f (g t) t) :
     ∃ t ∈ Ioo (min u v) (max u v), f v - f u = (v-u)*g t := by

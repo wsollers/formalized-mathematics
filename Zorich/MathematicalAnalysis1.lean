@@ -86,6 +86,8 @@ import Zorich.MathematicalAnalysis1.Chapter05.RuleProblems
 import Zorich.MathematicalAnalysis1.Chapter05.Mean
 import Zorich.MathematicalAnalysis1.Chapter05.Taylor
 import Zorich.MathematicalAnalysis1.Chapter05.TaylorProblems
+import Zorich.MathematicalAnalysis1.Chapter05.DerivativeBounds
+import Zorich.MathematicalAnalysis1.Chapter05.SeriesLimits
 import Zorich.MathematicalAnalysis1.Chapter05.Extrema
 import Zorich.MathematicalAnalysis1.Chapter05.Convexity
 import Zorich.MathematicalAnalysis1.Chapter05.Sketches
