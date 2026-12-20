@@ -306,7 +306,49 @@ theorem p260_l07 (ha : 0 < a) (hb : 0 < b) (h : p.HolderConjugate q) :
   geom_mean_le_arith_mean2_weighted (by have := h.pos; positivity)
     (by have := h.symm.pos; positivity) ha.le hb.le (by simpa using h.one_div_add_one_div)
 
--- 260:7-35 open claim p260_l08 | Prove reverse (5.87) for p<1, p≠0 and characterize equality as a=b in both directions.
+-- 260:7-35 claim YoungComparison | Substituting x = a/b and α = 1/p preserves strictness off the diagonal.
+theorem p260_l08 (positiveA : 0 < a) (positiveB : 0 < b)
+    (nonzero : p ≠ 0) (nonunit : p ≠ 1) (conjugate : 1/p + 1/q = 1) :
+    (1 < p → a^(1/p)*b^(1/q) ≤ 1/p*a + 1/q*b) ∧
+    (p < 1 → 1/p*a + 1/q*b ≤ a^(1/p)*b^(1/q)) ∧
+    (a^(1/p)*b^(1/q) = 1/p*a + 1/q*b ↔ a = b) := by
+  have combinePowers : b^(1/p)*b^(1/q) = b := by
+    rw [← Real.rpow_add positiveB, conjugate, Real.rpow_one]
+  by_cases equal : a = b
+  · subst a
+    rw [combinePowers, ← add_mul, conjugate, one_mul]
+    simp
+  have positiveRatio := div_pos positiveA positiveB
+  have ratioNotOne : a/b ≠ 1 := mt (div_eq_one_iff_eq positiveB.ne').mp equal
+  have rescale : (a/b)^(1/p) * b = a^(1/p)*b^(1/q) := by
+    calc
+      _ = (a/b)^(1/p) * (b^(1/p)*b^(1/q)) := by rw [combinePowers]
+      _ = _ := by
+        rw [Real.div_rpow positiveA.le positiveB.le, ← mul_assoc,
+          div_mul_cancel₀ _ (Real.rpow_pos_of_pos positiveB _).ne']
+  have comparison :
+      ((a/b)^(1/p) - 1/p*(a/b) + 1/p - 1) * b =
+        a^(1/p)*b^(1/q) - (1/p*a + 1/q*b) := by
+    rw [sub_mul, add_mul, sub_mul, rescale, mul_assoc (1/p) (a/b),
+      div_mul_cancel₀ _ positiveB.ne', show 1/q = 1 - 1/p by linarith only [conjugate]]
+    ring
+  have tangent := example_5_4_7 (p := 1/p) positiveRatio ratioNotOne
+  rcases nonunit.lt_or_gt with belowOne | aboveOne
+  · have positiveGap : 0 < (a/b)^(1/p) - 1/p*(a/b) + 1/p - 1 := by
+      rcases nonzero.lt_or_gt with negative | positive
+      · exact p259_l46 positiveRatio ratioNotOne (one_div_neg.mpr negative)
+      · exact tangent.2 ((one_lt_div positive).mpr belowOne)
+    have reverse := mul_pos positiveGap positiveB
+    rw [comparison, sub_pos] at reverse
+    exact ⟨fun above => (belowOne.not_ge above.le).elim, fun _ => reverse.le,
+      iff_of_false reverse.ne' equal⟩
+  · have positive := zero_lt_one.trans aboveOne
+    have negativeGap := tangent.1 (one_div_pos.mpr positive) ((div_lt_one positive).mpr aboveOne)
+    have forward := mul_neg_of_neg_of_pos negativeGap positiveB
+    rw [comparison, sub_neg] at forward
+    exact ⟨fun _ => forward.le, fun below => (aboveOne.not_ge below.le).elim,
+      iff_of_false forward.ne equal⟩
+
 -- 260:36-261:16 claim FiniteHolder | (5.88) Nonnegative vectors including zero norms.
 theorem p260_l36 {n : ℕ} (X Y : Fin n → ℝ) (hx : ∀ i, 0 ≤ X i) (hy : ∀ i, 0 ≤ Y i)
     (h : p.HolderConjugate q) :
@@ -346,6 +388,7 @@ abbrev SnellStationarity := @example_5_4_6
 abbrev PositiveBernoulli := @example_5_4_7
 abbrev NegativeBernoulli := @p259_l46
 abbrev WeightedYoung := @p260_l07
+abbrev YoungComparison := @p260_l08
 abbrev FiniteHolder := @p260_l36
 abbrev FiniteMinkowski := @p261_l17
 abbrev SineExtrema := @example_5_4_8
