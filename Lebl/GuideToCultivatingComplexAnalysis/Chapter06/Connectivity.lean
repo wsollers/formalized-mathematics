@@ -47,14 +47,16 @@ theorem p163_l59 (o : IsOpen U) (n : ¬ IsConnected (finPt '' U)ᶜ) :
 abbrev ObstacleHasUnitWinding := @p163_l59
 
 /-- Converse announced on p. 102 and proved by the surrounding cycle in §6.3.3. -/
-theorem p102_l66 (s : Simply U) : IsConnected (finPt '' U)ᶜ := by
-  by_contra h
-  obtain ⟨p,n,A,j,k⟩ := p163_l59 s.1.1 h
-  exact zero_ne_one ((s.2 A j.1 p n).symm.trans k)
+theorem p102_l66 (simplyConnected : Simply U) : IsConnected (finPt '' U)ᶜ := by
+  by_contra complementDisconnected
+  obtain ⟨point, pointOutside, surroundingCycle, isUnitCycle, windingOne⟩ :=
+    p163_l59 simplyConnected.1.1 complementDisconnected
+  have windingZero := simplyConnected.2 surroundingCycle isUnitCycle.1 point pointOutside
+  exact zero_ne_one (windingZero.symm.trans windingOne)
 abbrev SimplyImpliesConnectedComplement := @p102_l66
 
-theorem theorem_6_3_8 (u : PlaneDomain U) : IsConnected (finPt '' U)ᶜ ↔ Simply U :=
-  ⟨proposition_4_3_7 u,p102_l66⟩
+theorem theorem_6_3_8 (domain : PlaneDomain U) : IsConnected (finPt '' U)ᶜ ↔ Simply U :=
+  ⟨proposition_4_3_7 domain, p102_l66⟩
 abbrev SphereComplementCriterion := @theorem_6_3_8
 
 theorem exercise_6_3_16_a (u : PlaneDomain U) (h : ¬ Simply U) :
