@@ -439,7 +439,69 @@ theorem exercise_5_4_6_b (hf : ConvexOn ℝ univ f)
   · rfl
   exact (aux y x l).symm
 
--- 281:68-72 open exercise exercise_5_4_6_c | Transfer the extended limit of fixed-origin slopes to f(x)/x on either open ray, allowing divergence.
+private lemma convexRightRayLimit (convex : ConvexOn ℝ (Ioi a) f) :
+    (∃ L : ℝ, Tendsto (fun x => f x / x) atTop (𝓝 L)) ∨
+      Tendsto (fun x => f x / x) atTop atTop := by
+  let base := a + 1
+  have baseInside : a < base := lt_add_one a
+  -- Extend the tail constantly to the left so monotone convergence applies on ℝ.
+  let endpoint (x : ℝ) := max (base + 1) x
+  have beyondBase (x : ℝ) : base < endpoint x :=
+    (lt_add_one base).trans_le (le_max_left _ _)
+  let secant (x : ℝ) := (f (endpoint x) - f base) / (endpoint x - base)
+  have increasing : Monotone secant := by
+    intro x y ordered
+    exact convex.secant_mono baseInside (baseInside.trans (beyondBase x))
+      (baseInside.trans (beyondBase y)) (beyondBase x).ne' (beyondBase y).ne'
+      (max_le_max le_rfl ordered)
+  have scaleLimit : Tendsto (fun x : ℝ => 1 - base/x) atTop (𝓝 1) := by
+    simpa only [id_eq, sub_zero] using (tendsto_id.const_div_atTop base).const_sub 1
+  have offsetLimit : Tendsto (fun x : ℝ => f base/x) atTop (𝓝 0) :=
+    tendsto_id.const_div_atTop (f base)
+  have reconstruct : (fun x => secant x * (1 - base/x) + f base/x) =ᶠ[atTop]
+      (fun x => f x/x) := by
+    filter_upwards [eventually_gt_atTop (base+1), eventually_gt_atTop (0:ℝ)] with x large positive
+    have distinct : x - base ≠ 0 := (sub_pos.mpr ((lt_add_one base).trans large)).ne'
+    simp only [secant, endpoint, max_eq_right large.le]
+    field_simp
+    ring
+  by_cases bounded : BddAbove (range secant)
+  · have finite := ((tendsto_atTop_ciSup increasing bounded).mul scaleLimit).add offsetLimit
+    rw [mul_one, add_zero] at finite
+    exact .inl ⟨_, finite.congr' reconstruct⟩
+  · have divergent := tendsto_atTop_atTop_of_monotone' increasing bounded
+    exact .inr (((divergent.atTop_mul_pos zero_lt_one scaleLimit).atTop_add offsetLimit).congr'
+      reconstruct)
+
+-- 281:68-72 exercise ConvexRayLimits | Reflect the left ray, reversing the sign of the quotient.
+theorem exercise_5_4_6_c :
+    (ConvexOn ℝ (Ioi a) f →
+      (∃ L : ℝ, Tendsto (fun x => f x/x) atTop (𝓝 L)) ∨ Tendsto (fun x => f x/x) atTop atTop) ∧
+    (ConvexOn ℝ (Iio a) f →
+      (∃ L : ℝ, Tendsto (fun x => f x/x) atBot (𝓝 L)) ∨ Tendsto (fun x => f x/x) atBot atBot) := by
+  refine ⟨convexRightRayLimit, ?_⟩
+  intro convex
+  have reflected : ConvexOn ℝ (Ioi (-a)) (fun x => f (-x)) := by
+    refine ⟨convex_Ioi _, ?_⟩
+    intro x xInside y yInside r s rNonnegative sNonnegative normalized
+    have leftX : -x ∈ Iio a := by
+      change -x < a
+      linarith only [show -a < x from xInside]
+    have leftY : -y ∈ Iio a := by
+      change -y < a
+      linarith only [show -a < y from yInside]
+    have reflectedSum : r • (-x) + s • (-y) = -(r • x + s • y) := by
+      simp only [smul_eq_mul]
+      ring
+    simpa only [reflectedSum] using convex.2 leftX leftY rNonnegative sNonnegative normalized
+  rcases convexRightRayLimit reflected with ⟨L, finite⟩ | divergent
+  · refine .inl ⟨-L, ?_⟩
+    exact (finite.comp tendsto_neg_atBot_atTop).neg.congr fun x => by
+      simp [Function.comp_def, div_neg_eq_neg_div]
+  · refine .inr ?_
+    exact (tendsto_neg_atTop_atBot.comp (divergent.comp tendsto_neg_atBot_atTop)).congr
+      fun x => by simp [Function.comp_def, div_neg_eq_neg_div]
+
 -- 281:73-282:22 exercise OneSidedConvexRates | The two one-sided derivatives exist everywhere inside and are ordered.
 theorem exercise_5_4_7_a (h : ConvexOn ℝ (Ioo a b) f) (hx : x ∈ Ioo a b) :
     HasDerivWithinAt f (derivWithin f (Iio x) x) (Iio x) x ∧
@@ -547,6 +609,7 @@ abbrev MidpointCriterion := @exercise_5_4_5
 abbrev VanishingSecants := @exercise_5_4_6_b
 abbrev GraphTransport := @exercise_5_4_4_e
 abbrev BoundedConvex := @exercise_5_4_6_a
+abbrev ConvexRayLimits := @exercise_5_4_6_c
 abbrev OneSidedConvexRates := @exercise_5_4_7_a
 abbrev OrderedRateIntervals := @exercise_5_4_7_b
 abbrev CountablyManyBends := @exercise_5_4_7_c
