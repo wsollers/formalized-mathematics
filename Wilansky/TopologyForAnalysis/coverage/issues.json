@@ -100,7 +100,15 @@
     {"id":"problem_9_3_202","pdf":[203,203],"lines":[47,49],"issue":"For an open positive ray all negative steps miss it. Two-sided unboundedness gives nowhere density; the unrestricted repeated-hit conclusion still follows by reflection.","counterexample":"problem_9_3_202_counterexample","correction":"problem_9_3_202_corrected"},
     {"id":"problem_9_3_203","pdf":[203,203],"lines":[50,53],"issue":"With arbitrary real cell radii as in Chapter 2 the sequence may have an empty tail. Removing just the open unit cell leaves a homogeneous circle.","counterexample":"problem_9_3_203_counterexample"},
     {"id":"problem_9_3_203_positive","pdf":[203,203],"lines":[50,53],"issue":"For positive radii both incidence classes exist. This distinguishes points in the ambient plane but does not prove a difference invariant under arbitrary self-homeomorphisms of the remainder. No intrinsic obstruction to homogeneity has been proved."},
-    {"id":"problem_9_3_204_g","pdf":[203,203],"lines":[63,66],"issue":"T1 for the finer topology does not imply T1 for the coarser one. The indiscrete and usual topologies on the rationals have different category. Coarse T1 suffices.","counterexample":"problem_9_3_204_g_counterexample","correction":"problem_9_3_204_g_corrected"}
+    {"id":"problem_9_3_204_g","pdf":[203,203],"lines":[63,66],"issue":"T1 for the finer topology does not imply T1 for the coarser one. The indiscrete and usual topologies on the rationals have different category. Coarse T1 suffices.","counterexample":"problem_9_3_204_g_counterexample","correction":"problem_9_3_204_g_corrected"},
+    {"id":"problem_10_1_203","pdf":[209,209],"lines":[19,19],"issue":"Metrizability does not give density of the canonical copy when the original space is compact. For noncompact sources the copy is dense; minimum status fails separately even for the line.","counterexample":"problem_10_1_203_counterexample","correction":"problem_10_1_203_corrected"},
+    {"id":"p210_l27_b","pdf":[210,210],"lines":[27,28],"issue":"The singleton example specifies no accumulation hypothesis. A one-member collection is already a counterexample; the exact accumulation criterion is Example 2.","counterexample":"p210_l27_counterexample","correction":"example_10_2_2"},
+    {"id":"p212_l33","pdf":[212,212],"lines":[33,35],"issue":"Normality in this book does not include T1. Initial segments on the naturals separate both compactness conditions and both family tests. The normal T1 version uses the correction from Chapter 8.","counterexample":"p212_l33_counterexample","correction":"p212_l33_corrected"},
+    {"id":"example_10_2_5_zero","pdf":[213,213],"lines":[25,26],"issue":"The displayed centers are positive integers, not nonnegative ones. Zero is not a family accumulation point. Keeping the specified family, one witnesses failure of local finiteness.","counterexample":"example_10_2_5_counterexample","correction":"example_10_2_5_not"},
+    {"id":"problem_10_2_9","pdf":[215,215],"lines":[20,23],"issue":"A closed locally finite family need not cover. Even the empty family meets the local hypotheses for the indiscrete and discrete topologies on a pair. Adding coverage makes pasting applicable.","counterexample":"problem_10_2_9_counterexample","correction":"problem_10_2_9_corrected"},
+    {"id":"problem_10_2_108","pdf":[215,215],"lines":[50,55],"issue":"Complete regularity is absent from the inheritance claim. In the fork example the common vertex forces constant real tests; deleting it leaves a regular closed sum of pairs with an unbounded row index. Complete regularity suffices.","counterexample":"problem_10_2_108_counterexample","correction":"problem_10_2_108_corrected"},
+    {"id":"problem_10_2_119","pdf":[216,216],"lines":[50,51],"issue":"An isolated point need not have linearly ordered neighborhoods. Existence of a least neighborhood, rather than well-ordering, is equivalent to isolation under T1.","counterexample":"problem_10_2_119_counterexample","correction":"problem_10_2_119_corrected"},
+    {"id":"problem_10_2_121","pdf":[216,216],"lines":[57,60],"issue":"A refinement is not required to be open. The singleton covers of the line refine each scale but are not a topological basis. Arbitrary refinements give pointwise containment, and open refinements give a basis.","counterexample":"problem_10_2_121_counterexample","correction":"problem_10_2_121_corrected"}
   ],
   "exclusions": [
     {"pdf":[21,21],"lines":[1,14],"reason":"Introduction and detached column labels. Mathematical entries are located by their explanatory column."},
@@ -215,6 +223,17 @@
     {"pdf":[201,201],"lines":[1,8],"reason":"Detached problem labels and running title."},
     {"pdf":[202,202],"lines":[1,15],"reason":"Detached problem labels and running title before the continuation of Problem 105."},
     {"pdf":[203,203],"lines":[1,12],"reason":"Detached numbers and running title before the continuation of Problem 118."},
-    {"pdf":[204,204],"lines":[1,5],"reason":"Running title and detached problem labels. The final problem is 207 on the render."}
+    {"pdf":[204,204],"lines":[1,5],"reason":"Running title and detached problem labels. The final problem is 207 on the render."},
+    {"pdf":[205,205],"lines":[1,8],"reason":"Chapter headings and historical motivation; the mathematical observations begin with the product obstruction."},
+    {"pdf":[206,207],"lines":[49,17],"reason":"No separate items for presentation choices, repeated statements or the preview of §10.3. The separation and countability claims in these remarks are inventoried."},
+    {"pdf":[208,208],"lines":[1,11],"reason":"Running title and detached labels 107–114. The render also identifies Problems 115–116 despite broken OCR numbering."},
+    {"pdf":[211,211],"lines":[50,55],"reason":"Transition and cross-references to the extension and compactness results that follow."},
+    {"pdf":[213,213],"lines":[31,33],"reason":"Historical attribution and preview of Theorem 10.3.1, inventoried with its regularity hypothesis there."},
+    {"pdf":[214,214],"lines":[16,19],"reason":"Comparison references to Theorem 5.3.5 and §10.3 Problem 2, not additional results."},
+    {"pdf":[215,215],"lines":[1,16],"reason":"Running title and detached exercise numbers; the statements themselves determine the locators."},
+    {"pdf":[216,216],"lines":[1,19],"reason":"Running title and displaced labels; the detached first words of 121 belong with lines 57–60. The opening continuation of 112 is indexed from the preceding page."},
+    {"pdf":[217,217],"lines":[26,27],"reason":"Qualitative comment and literature pointer about the decomposition, with no additional precise property stated."},
+    {"pdf":[217,217],"lines":[30,34],"reason":"Heading, historical attribution and preview of the criterion formalized at Theorem 10.3.1."},
+    {"pdf":[218,218],"lines":[45,46],"reason":"Comparison of proof strategies only."}
   ]
 }

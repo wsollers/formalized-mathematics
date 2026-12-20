@@ -437,3 +437,38 @@ aliases do not count as extra source items.
   cells are open balls as in Chapter 2. The zero-radius exception and
   the positive-radius incidence claims are separate. Planar incidence
   is not assumed invariant under homeomorphisms of the remainder.
+
+## Chapter 10
+
+- Semimetrizability is `TopologicalSpace.PseudoMetrizableSpace`.
+  `IsInducing` on joint evaluation records equality with the weak
+  topology without claiming injectivity. Under T0 this becomes an
+  embedding. The local-base code consists of descending open
+  neighborhoods with an explicit center; T0 makes that center unique.
+  Index `n : ℕ` corresponds to the book's position `n + 1`.
+- A coarser topology `s` on a carrier with topology `t` satisfies
+  `t ≤ s` in Lean. The one-point extension and dominance relation use
+  Chapters 8–9, including the possibility of an isolated infinity.
+  The graph examples use real pairs. The dense connected graph meets
+  each closed set whose horizontal projection has size continuum;
+  its construction does not require CH.
+- `LocallyFinite` counts indices. For a collection of distinct sets
+  the family is `Subtype.val` on the collection, not an enumeration
+  with repeats. Family discreteness bounds the local number of hits
+  by one. The sigma conditions use a sequence of collections, allowing
+  empty layers. Pasting tests closures in the ambient space.
+  `RegularParacompact` includes regularity explicitly.
+- Well-ordered pieces carry supported non-strict relations. End
+  extensions cannot add predecessors of old elements. Initial orders
+  use strict segments. In §10.2 Problems 203–204 the continuum
+  hypothesis is an argument, not an axiom. The decomposition of real
+  three-space uses embedded copies of `Circle`, indexed via a
+  well-founded selection of disjoint planar images.
+- `SummableSpace S` is real `lp` at exponent one. Absolute summability
+  accounts for repeated values by summing over indices; its equivalence
+  to the countable-support formulation is explicit. The product
+  comparison gives a continuous injection into the real-coordinate
+  power, not an equality of the norm and pointwise topologies.
+  Layer pairs index the summable-valued maps in the metrization proof.
+  For §10.3 Problem 202 the layers instead use finite incidence
+  patterns of closed refinements on the given cover pieces.

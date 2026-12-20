@@ -56,7 +56,11 @@ not successful proof checks. Wilansky is an opt-in draft library.
 | 9.2 | 52 | 2 | 2 | 56 |
 | 9.3 | 99 | 11 | 9 | 119 |
 | Chapter09, PDF 187–204, printed 167–184 | 241 | 23 | 17 | 281 |
-| Cumulative | 2675 | 200 | 101 | 2976 |
+| 10.1 | 53 | 4 | 1 | 58 |
+| 10.2 | 107 | 10 | 7 | 124 |
+| 10.3 | 28 | 6 | 0 | 34 |
+| Chapter10, PDF 205–219, printed 185–199 | 188 | 20 | 8 | 216 |
+| Cumulative | 2863 | 220 | 109 | 3192 |
 
 ## Chapter 1
 
@@ -344,6 +348,31 @@ version of §9.3 Problem 203.
   distinction uses the embedding in the plane; intrinsic
   nonhomogeneity remains unproved.
 
+## Chapter 10
+
+The 15 rendered pages cover separable metrization, local finiteness
+and the Nagata–Smirnov criterion. The 216 records include all 69
+numbered problems (17 ordinary, 52 supplementary) with subparts,
+including the continuations of §10.2 Problems 112 and 125. **Lean was
+not run and the proofs remain unverified.**
+
+| Section | Ordinary | Supplementary |
+|---|---|---|
+| 10.1 | 1–2 | 101–116, 201–203 |
+| 10.2 | 1–11 | 101–125, 201–205 |
+| 10.3 | 1–4 | 101, 201–202 |
+
+Each of the eight open literal claims has a separate counterexample
+and a corrected result or criterion:
+
+- §10.1 Problem 203 needs noncompactness for the canonical dense copy.
+  Minimality fails independently.
+- §10.2: the unrestricted singleton assertion, the two finiteness
+  tests for normal spaces without T1, and the zero-center argument
+  in Example 5. Problems 9, 108, 119 and 121 respectively concern
+  coverage, complete regularity, least versus well-ordered
+  neighborhoods, and openness of refinements.
+
 See [the inventory](coverage/manifest.json) and [issues and exclusions](coverage/issues.json).
-Chapters 10–14 and the appendix remain. Next: Chapter10, PDF 205–219,
-printed 185–199.
+Chapters 11–14 and the appendix remain. Next: Chapter11, PDF 220–256,
+printed 200–236.
