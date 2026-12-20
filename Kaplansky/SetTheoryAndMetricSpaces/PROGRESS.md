@@ -1,9 +1,10 @@
 # Kaplansky formalization progress
 
-Updated 2026-12-11. The chapter-by-chapter pass has reached the end of the book.
+The chapter-by-chapter pass has reached the end of the book.
 Every section through 6.3 and Appendixes 1–3 is audited; all 154 PDF pages
-are accounted for. **891 of 893 source items are verified.** Two reviewed
-items remain unproved with explicit reasons below. Full proof coverage is
+are accounted for. **891 of 893 source items have the book's separate
+verification audit.** One more is implemented and one remains open.
+The table counts the new implementation under “Proved here” only. Full proof coverage is
 not claimed, and the checker's strict full-book-completion flag remains false.
 
 Numbered theorems verified: **79/79**.
@@ -38,34 +39,30 @@ Numbered lemmas verified: **2/2**.
 | 6.2 | 16 | 16 | 4 | 12 | 0 |
 | 6.3 | 25 | 25 | 6 | 19 | 0 |
 | A1 | 27 | 27 | 6 | 21 | 0 |
-| A2 | 29 | 27 | 16 | 11 | 2 |
+| A2 | 29 | 27 | 16 | 12 | 1 |
 | A3 | 51 | 51 | 37 | 14 | 0 |
 
-Validation: `lake build Kaplansky` and the Kaplansky coverage checker pass.
+Prior validation (before the new example): `lake build Kaplansky` and the Kaplansky coverage checker passed.
 All 891 source declarations, three supporting theorems, and their 894 direct
 aliases pass the transitive axiom audit (1788 constants). Dependencies are
 acyclic. No forbidden proof construct or Landau import occurs in Kaplansky;
 Landau has no Mathlib imports. All 11 checker tests pass. The stale
 missing-review test now explicitly removes the review from its fixture.
 
-The two unproved items are retained as `inventoried`, with no placeholder
-Lean declarations:
+Appendix 2 (printed p. 126, PDF 140:14–16):
 
-- **Appendix 2, Ulm classification:** countable reduced primary groups are
+- **Ulm classification (`A2.theorem.P140L014O01`, open):** countable reduced primary groups are
   classified by their Ulm invariants. The filtration, stabilization and
   invariant quotient modules and isomorphism invariance are proved; the height-preserving extension
   and back-and-forth arguments remain.
-- **Appendix 2, uncountable Ulm counterexample:** the required pair of
-  reduced primary groups with equal invariants and a proof of nonisomorphism
-  remain incomplete. The uncountable primary product is constructed, and
-  its reducedness and vanishing invariants at and above omega are proved.
-  Its finite-height invariants and the comparison with a countable direct
-  sum still need proofs. The source requires at least one uncountable group,
-  not two (see DOMAIN_AUDIT.md).
+- **Failure without countability (`A2.example.P140L016O01`, implemented):**
+  the supplied proof compares the uncountable primary product with its
+  countable finite-support subgroup. Truncation identifies their invariant
+  quotients at every ordinal, but the groups have different cardinalities.
+  Both filtrations vanish at omega. See [the scope audit](DOMAIN_AUDIT.md).
 
-Details and searches attempted are in `coverage/issues.json`. The Ulm
-claims are explicit proof gaps recorded under its section 10 accounting
-requirement, not verified or weakened replacements.
+Details and searches attempted are in `coverage/issues.json`. The example
+does not establish the converse of the countable classification theorem.
 
 The final Appendix 3 increment proves product metrizability with nontrivial
 factors, a sequentially closed nonclosed subset, the distinctions among
@@ -93,5 +90,5 @@ midpoint. All 58 Section 5.1 items are verified.
 The latest verified increments are `eb2530d` (Exercise 4.1.13(b)) and
 `b6b1f9c` (Exercise 5.1.17). All source items in Chapters 1–6 are now
 verified. Appendix 2 additionally has two verified supporting theorems:
-`ulmInvariant_iso` and `uncountableReducedPrimaryProduct`. They are
-prerequisites for the remaining items and do not count as their proofs.
+`ulmInvariant_iso` and `uncountableReducedPrimaryProduct`. These supporting
+results are not counted as separate source items.

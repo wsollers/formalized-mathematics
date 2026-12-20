@@ -18,5 +18,5 @@
     "150": "Blank.",
     "151-154": "Index: references to already audited body and appendix notions, not new definitions or claims."
   },
-  "proof_completion": "Separate from source audit: four reviewed items remain unproved with reasons in issues.json."
+  "proof_completion": "Separate from source audit: the countable Ulm classification theorem remains unproved. See issues.json."
 }

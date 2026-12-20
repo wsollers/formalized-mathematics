@@ -35,7 +35,7 @@
     "kind": "supporting",
     "section": "A2",
     "status": "verified",
-    "purpose": "Candidate uncountable side of the Ulm counterexample: the 2-primary component of the product of ZMod (2^(n+1)) is uncountable, primary, and has zero filtration at omega. Equality of invariants with a comparison group is not asserted. All Ulm invariants at or above omega are zero; the finite-height invariant calculation is still outstanding.",
+    "purpose": "The 2-primary component of the product of ZMod (2^(n+1)) is uncountable and its filtration vanishes at omega. It supplies the uncountable group in the Ulm counterexample.",
     "lean_declaration": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.uncountableReducedPrimaryProduct",
     "readable_alias": "Kaplansky.SetTheoryAndMetricSpaces.Appendix2.UncountableReducedPrimaryProduct",
     "lean_file": "Kaplansky/SetTheoryAndMetricSpaces/Appendix2/UlmProduct.lean",

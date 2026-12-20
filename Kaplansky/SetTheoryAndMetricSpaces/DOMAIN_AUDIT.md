@@ -303,7 +303,9 @@ PDF page 140, lines 14–16 assert that countability cannot be dropped from
 Ulm classification. This means a pair of reduced primary groups with equal
 invariants and no isomorphism, with at least one group uncountable. The
 previous review unnecessarily requested two uncountable groups. A countable
-direct sum versus an uncountable primary product is a valid source-faithful
-counterexample once equality of all their invariants is proved. This
-clarification does not remove the reducedness requirement or supply the
-still-missing invariant calculation.
+direct sum and the uncountable primary product both have zero filtration
+at omega. At finite height `n`, truncating a 2-torsion element after
+coordinate `n` discards a multiple of `2^(n+1)` in the primary product.
+Thus inclusion is onto on invariant quotients. It is injective there too:
+truncating to the support of a finite sequence preserves its filtration
+membership and fixes the sequence.

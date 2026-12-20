@@ -69,8 +69,9 @@ The section audits cover every section through 6.3 and Appendixes 1–3;
 `coverage/book_audit.json` accounts for the front matter, blank pages,
 bibliography and index. All candidates are classified or excluded with reasons.
 Inventory completion is distinct from proof completion: 891 of 893 source
-items are verified; two unproved items have explicit reasons in
-`coverage/issues.json`.
+items have the separate book audit. The counterexample on printed p. 126
+(PDF 140:16) has a supplied proof; the classification theorem at line 14
+remains open in `coverage/issues.json`.
 `exclusions.json` records reviewed duplicate candidates and nonmathematical
 prose, with reasons; excluded items cannot also have review overlays.
 

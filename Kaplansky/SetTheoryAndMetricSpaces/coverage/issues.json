@@ -341,8 +341,7 @@
     "id": "appendix2-ulm-classification-open",
     "status": "open",
     "affected_items": [
-      "A2.theorem.P140L014O01",
-      "A2.example.P140L016O01"
+      "A2.theorem.P140L014O01"
     ],
     "source_locations": [
       {
@@ -350,9 +349,18 @@
         "line_start": 14
       }
     ],
-    "problem": "The two external Ulm classification assertions are not yet proved.",
+    "problem": "For countable reduced primary groups, the implication from equal Ulm invariants to an isomorphism remains unproved.",
     "review": "Mathlib was searched for Ulm classification and equal-invariant counterexamples; neither result was found. The signed-coordinate and midpoint gaps have been resolved separately. For Ulm, isomorphism invariance and the uncountable reduced primary product have now been proved as supporting lemmas. The standard finite-extension and torsion-product arguments were consulted at https://simpletonsymposium.wordpress.com/2013/05/31/countably-generated-abelian-groups/ .",
-    "resolution": "Retain both source items as inventoried. ulmInvariant_iso proves the necessary direction of classification for arbitrary groups by transfinite induction and quotient linear equivalences; the converse still needs extension of finite height-preserving partial isomorphisms and countable back-and-forth. uncountableReducedPrimaryProduct proves that the 2-primary component of the product of ZMod (2^(n+1)) is uncountable and has zero filtration at omega and zero Ulm invariants at every ordinal at or above omega. The counterexample still needs a comparison group and equality of every Ulm invariant. Rechecking PDF page 140 lines 14-16 confirms the source only asserts failure when countability is dropped; it does not require both members of the counterexample pair to be uncountable. A countable direct sum compared with this uncountable primary product would suffice once their invariant equality is proved. No placeholder or weakened finite-height/nonreduced classification is asserted."
+    "resolution": "Isomorphisms preserve every Ulm invariant by transfinite induction and quotient linear equivalences. The converse needs an extension of finite height-preserving partial isomorphisms controlling the heights of all new cosets, followed by countable back-and-forth. The example without countability is separate."
+  },
+  {
+    "id": "appendix2-ulm-uncountable-example",
+    "status": "resolved",
+    "affected_items": ["A2.example.P140L016O01"],
+    "source_locations": [{"pdf_page": 140, "line_start": 16}],
+    "problem": "The primary product construction alone did not compare its finite-height invariants with those of a countable group.",
+    "review": "The printed claim drops countability, not reducedness. It requires at least one uncountable group, not two.",
+    "resolution": "The supplied proof compares the product's primary component with its finite-support subgroup. Truncations reflect filtration membership and give representatives modulo each next level. The induced quotient maps are linear equivalences, while countability rules out an isomorphism."
   },
   {
     "id": "appendix3-domain-conventions",
