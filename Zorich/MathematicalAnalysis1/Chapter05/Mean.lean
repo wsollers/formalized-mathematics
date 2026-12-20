@@ -44,10 +44,58 @@ theorem example_5_3_1 :
     simp [figure_5_8,hx.not_gt,hy.not_gt]
   exact ⟨e.mono fun _ p => p.le,e.mono fun _ p => p.ge⟩
 
--- 233:20-25 open example example_5_3_2 | Need strictness and two-sided accumulation at the reciprocal points ±π/2+2kπ in the phase of sin(1/x), with zero excluded.
 -- 233:26-30 definition InteriorExtremum | Accumulation from both sides suffices, not necessarily an ambient interval.
 def definition_5_3_4 (f : ℝ → ℝ) (E : Set ℝ) (a : ℝ) :=
   a ∈ E ∧ IsLocalExtrOn f E a ∧ (𝓝[E ∩ Iio a] a).NeBot ∧ (𝓝[E ∩ Ioi a] a).NeBot
+
+-- 233:20-25 The phase is near a strict cosine peak after translation.
+private theorem phasePeak (u : ℝ) (h : sin u = 1 ∨ sin u = -1) :
+    definition_5_3_4 (fun x => sin (1/x)) {0}ᶜ u⁻¹ ∧
+    (∀ᶠ x in approach {0}ᶜ u⁻¹, sin (1/x) = sin u * cos (x⁻¹-u) ∧ cos (x⁻¹-u) < 1) := by
+  have ne : u ≠ 0 := by rintro rfl; norm_num at h
+  have he : ({0}ᶜ : Set ℝ) ∈ 𝓝 u⁻¹ := isOpen_compl_singleton.mem_nhds (inv_ne_zero ne)
+  have eq : sin (1/u⁻¹) = sin u := by simp
+  have extr : IsLocalExtrOn (fun x => sin (1/x)) {0}ᶜ u⁻¹ := by
+    rcases h with p|p
+    · exact Or.inr (Eventually.of_forall fun x => (sin_le_one _).trans (eq.trans p).ge)
+    exact Or.inl (Eventually.of_forall fun x => (eq.trans p).le.trans (neg_one_le_sin _))
+  have sides (S : Set ℝ) : 𝓝[{0}ᶜ ∩ S] u⁻¹ = 𝓝[S] u⁻¹ := by
+    exact nhdsWithin_inter_of_mem (mem_nhdsWithin_of_mem_nhds he)
+  refine ⟨⟨inv_ne_zero ne,extr,by rw [sides]; infer_instance,by rw [sides]; infer_instance⟩,?_⟩
+  have z : cos u = 0 := by
+    rcases h with e|e <;> nlinarith [sin_sq_add_cos_sq u]
+  have near : ∀ᶠ x in 𝓝 u⁻¹, |x⁻¹-u| < π :=
+    ((continuousAt_inv₀ (inv_ne_zero ne)).sub continuousAt_const).abs.eventually
+      (gt_mem_nhds (by simpa using pi_pos))
+  filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds near] with x hx e
+  have neq : x⁻¹ ≠ u := fun E => hx.2 (by simpa using congrArg Inv.inv E)
+  constructor
+  · rw [one_div,← sub_add_cancel x⁻¹ u,sin_add,z,mul_zero,zero_add,mul_comm,sub_add_cancel]
+  have lt := cos_lt_cos_of_nonneg_of_le_pi (le_refl 0) e.le (abs_pos.mpr (sub_ne_zero.mpr neq))
+  simpa using lt
+
+theorem example_5_3_2 (k : ℤ) :
+    let u := π/2 + k*(2*π)
+    let v := -(π/2) + k*(2*π)
+    let f := fun x : ℝ => sin (1/x)
+    definition_5_3_4 f {0}ᶜ u⁻¹ ∧ (definition_5_3_2 f {0}ᶜ u⁻¹).1 ∧
+    definition_5_3_4 f {0}ᶜ v⁻¹ ∧ (definition_5_3_2 f {0}ᶜ v⁻¹).2 := by
+  intro u v f
+  have p : sin u = 1 := by unfold u; rw [sin_add_int_mul_two_pi,sin_pi_div_two]
+  have q : sin v = -1 := by unfold v; rw [sin_add_int_mul_two_pi,sin_neg,sin_pi_div_two]
+  obtain ⟨a,b⟩ := phasePeak u (.inl p)
+  obtain ⟨c,d⟩ := phasePeak v (.inr q)
+  refine ⟨a,?_,c,?_⟩
+  · filter_upwards [b] with x hx
+    change sin (1/x) < sin (1/u⁻¹)
+    rw [hx.1,p,one_div,inv_inv,p,one_mul]
+    exact hx.2
+  filter_upwards [d] with x hx
+  change sin (1/v⁻¹) < sin (1/x)
+  rw [hx.1,q,one_div,inv_inv,q,neg_one_mul]
+  exact neg_lt_neg hx.2
+
+abbrev ReciprocalSineExtrema := @example_5_3_2
 
 -- 233:31-234:22 lemma RelativeFermat | Opposite one-sided slope signs force a horizontal tangent and zero velocity at reversal.
 theorem lemma_5_3_1 (h : definition_5_3_4 f E a) (u : HasDerivWithinAt f d E a) : d = 0 := by

@@ -130,6 +130,7 @@ import Zorich.MathematicalAnalysis1.Chapter06.Improper
 import Zorich.MathematicalAnalysis1.Chapter06.Paths
 import Zorich.MathematicalAnalysis1.Chapter06.Quadrature
 import Zorich.MathematicalAnalysis1.Chapter06.NodalError
+import Zorich.MathematicalAnalysis1.Chapter06.Hermite
 import Zorich.MathematicalAnalysis1.Chapter06.SlidingPhase
 import Zorich.MathematicalAnalysis1.Chapter06.PowerTails
 import Zorich.MathematicalAnalysis1.Chapter06.Semicircle

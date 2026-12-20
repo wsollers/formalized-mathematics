@@ -302,6 +302,12 @@ the last order is distinguished from `ContDiffOn`. Taylor terms are
 defined without asserting their series sums to the function. For example,
 the flat germ has zero Taylor series but positive nearby values.
 
+**Examples 5.3.18–19.** Expand the derivative of arcsine by the
+binomial formula with argument −x², as on printed page 229. The even
+powers in the intermediate display require (1−x²)^(−1/2). The proof
+recovers both double-factorial expressions, then cancels the linear
+terms in Example 19 and takes the ratio of the cubic coefficients.
+
 **Derivative bounds.** Exercise 5.3.6(c) uses order `n + 1` on (−1,1)
 with |f| ≤ 1. A sufficiently large |f′(0)| forces alternating signs at
 n + 1 ordered points. Darboux gives n distinct zeros, one in each gap,
@@ -309,6 +315,27 @@ without assuming continuity of the highest derivative. Exercise 5.3.9
 keeps the interval length hypothesis in the finite case. The quadratic
 on [0,2] attains the finite bound. On the whole line, sliding averages
 of the primitive of a tent approach the sharp bound in the class C².
+
+**Lagrange point.** In Exercise 5.3.10 on printed page 231 the
+displayed derivative of order m and power m refer to the remainder
+after degree m−1. Equation (5.50) calls it r_(m−1), although the
+exercise labels it r_m. The Lean proof sets m = n+1, compares the
+display with the Peano expansion through order m+1 and divides by
+the slope of the m-th derivative. The limit 1/(m+1) holds for every
+choice of the indicated intermediate point.
+
+**Hermite interpolation.** The solution of Exercise 5.3.11(d) uses a
+multiset to repeat each node according to its multiplicity, as in part
+(c). With m conditions the polynomial has degree less than m. This
+includes zero data and cases where the leading coefficient vanishes.
+The zero-data case is checked in `hermiteZeroData`. The construction
+adds one derivative condition at a time. For the
+remainder, subtract a multiple of the nodal product so the error also
+vanishes at the evaluation point, then apply part (c). The witness lies
+strictly inside the smallest interval containing the nodes and evaluation
+point unless they all coincide. In that case the error is zero. A node repeated
+r times contributes r identical factors. The proof checks the Taylor
+sum and the Lagrange polynomial separately in the two special cases.
 
 **Finite differences.** In Exercise 5.3.14 the sums of negative and
 positive steps are the smallest and largest subset sums. Adding them

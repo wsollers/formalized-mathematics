@@ -61,50 +61,59 @@ private lemma readJet {n : ℕ} (c : ℕ → ℝ) (hc : ContDiffAt ℝ n f 0)
     (hc.of_le (by exact_mod_cast hk)) ha] at e
   exact (div_eq_iff (by positivity : (k.factorial:ℝ) ≠ 0)).mp e
 
--- 248:26-32 example TangentJet | Compute the jet without dividing by cosine away from zero.
+-- 248:26-32 Example 12. Differentiate three times, then apply (5.77).
 theorem example_5_3_12 :
     (∀ k ≤ 3, iteratedDeriv k tan 0 = ([0,1,0,2] : List ℝ)[k]!) ∧
     (fun x => tan x - (x + x^3/3)) =o[𝓝 0] (fun x => x^3) := by
-  have hc : ContinuousAt cos 0 := continuous_cos.continuousAt
-  have ne : cos 0 ≠ 0 := by simp
-  have s : (fun x => sin x - (x-x^3/6)) =O[𝓝 0] (fun x => x^5) := by
-    have h := p165_l76 1
-    norm_num [Finset.sum_range_succ,Nat.factorial] at h
-    apply h.congr_left
-    intro x
-    ring
-  have c : (fun x => cos x - (1-x^2/2)) =O[𝓝 0] (fun x => x^4) := by
-    have h := p165_l69 1
-    norm_num [Finset.sum_range_succ,Nat.factorial] at h
-    apply h.congr_left
-    intro x
-    ring
-  have d := mulContinuousBound (c.mul (isBigO_refl id (𝓝 (0:ℝ))))
-    (h := fun x => 1+x^2/3) (by fun_prop)
-  have e := (isBigO_refl (fun x : ℝ => x^5) (𝓝 0)).const_mul_left (1/6 : ℝ)
-  have num : (fun x => sin x - cos x*(x+x^3/3)) =O[𝓝 0] (fun x => x^5) := by
-    simp only [id, ← pow_succ] at d
-    apply ((s.sub d).add e).congr_left
-    intro x
-    ring
-  have r : (fun x => tan x - (x + x^3/3)) =o[𝓝 0] (fun x => x^3) := by
-    apply ((mulContinuousBound num (hc.inv₀ ne)).trans_isLittleO
-      (isLittleO_pow_pow (by decide : 3 < 5))).congr' _ EventuallyEq.rfl
-    filter_upwards [hc.eventually_ne ne] with x hx
-    change (sin x - cos x*(x+x^3/3)) * (cos x)⁻¹ = _
-    rw [tan_eq_sin_div_cos]
+  have near : ∀ᶠ x in 𝓝 (0:ℝ), cos x ≠ 0 :=
+    continuous_cos.continuousAt.eventually_ne (by simp)
+  have first : iteratedDeriv 1 tan = fun x => 1 / cos x^2 := by
+    ext x
+    simp [deriv_tan]
+  have second (x : ℝ) (hx : cos x ≠ 0) :
+      HasDerivAt (iteratedDeriv 1 tan) (2*sin x / cos x^3) x := by
+    rw [first]
+    convert! (hasDerivAt_const x (1:ℝ)).div ((hasDerivAt_cos x).pow 2) (pow_ne_zero 2 hx) using 1
     field_simp
-  refine ⟨?_,r⟩
-  let b (i : ℕ) := ([0,1,0,1/3] : List ℝ)[i]!
-  have h : (fun x => tan x - ∑ i ∈ Finset.range (3+1), b i * x^i)
-      =o[𝓝 0] (fun x => x^3) := by
-    apply r.congr_left
-    intro x
-    norm_num [b, Finset.sum_range_succ,List.getElem!_eq_getElem?_getD]
+    simp only [Pi.pow_apply]
     ring
-  intro k hk
-  rw [readJet b (contDiffAt_tan.mpr ne) h k hk]
-  interval_cases k <;> norm_num [b,Nat.factorial,List.getElem!_eq_getElem?_getD]
+  have eq : iteratedDeriv 2 tan =ᶠ[𝓝 0] fun x => 2*sin x / cos x^3 := by
+    filter_upwards [near] with x hx
+    rw [iteratedDeriv_succ]
+    exact (second x hx).deriv
+  have third : ∀ᶠ x in 𝓝 (0:ℝ), HasDerivAt (iteratedDeriv 2 tan)
+      (6*sin x^2 / cos x^4 + 2 / cos x^2) x := by
+    filter_upwards [near,eq.eventuallyEq_nhds] with x hx e
+    apply HasDerivAt.congr_of_eventuallyEq _ e
+    convert! (((hasDerivAt_sin x).const_mul 2).div ((hasDerivAt_cos x).pow 3)
+      (pow_ne_zero 3 hx)) using 1
+    field_simp
+    simp only [Pi.pow_apply]
+    ring
+  have j1 : iteratedDeriv 1 tan 0 = 1 := by simp [first]
+  have j2 : iteratedDeriv 2 tan 0 = 0 := by simpa using eq.self_of_nhds
+  have j3 : iteratedDeriv 3 tan 0 = 2 := by
+    rw [iteratedDeriv_succ]
+    simpa using third.self_of_nhds.deriv
+  refine ⟨?_,?_⟩
+  · intro k hk
+    interval_cases k <;> norm_num [j1,j2,j3,List.getElem!_eq_getElem?_getD]
+  have t := proposition_5_3_4 (f := tan) (n := 2) convex_univ (mem_univ (0:ℝ)) (by
+    simp only [nhdsWithin_univ,iteratedDerivWithin_univ,differentiableWithinAt_univ]
+    intro i hi
+    filter_upwards [near] with x hx
+    interval_cases i
+    · simpa using (hasDerivAt_tan hx).differentiableAt
+    exact (second x hx).differentiableAt) (by
+    simpa only [iteratedDerivWithin_univ,differentiableWithinAt_univ] using
+      third.self_of_nhds.differentiableAt)
+  rw [nhdsWithin_univ] at t
+  simp only [sub_zero] at t
+  apply t.congr_left
+  intro x
+  norm_num [p238_l42,taylor_within_apply,Finset.sum_range_succ,iteratedDerivWithin_univ,
+    smul_eq_mul,j1,j2,j3,Nat.factorial]
+  ring
 
 -- 248:33-70 example LogCosineSeries | The negative terms have one sign, so ordered convergence is enough.
 theorem example_5_3_13 {p : ℝ} (hp : 0 < p) :
@@ -446,7 +455,73 @@ theorem exercise_5_3_8_b : (∀ x, DifferentiableAt ℝ ripple x) ∧ ¬ Continu
 
 -- 252:24-47 See Chapter05.DerivativeBounds for all four parts of Exercise 5.3.9.
 
--- 252:48-57 open exercise exercise_5_3_10 | Resolve the order mismatch in rₙ and prove θ→1/(n+1) for the displayed degree n−1 error, requiring a nonzero derivative of order n+1 at the center.
+-- 252:48-57 In the displayed Lagrange formula the derivative order is
+-- n+1 here, so (5.50) calls the error r_n. Compare one further Taylor
+-- term with the slope of the (n+1)-st derivative at the intermediate point.
+theorem exercise_5_3_10 {n : ℕ} {θ : ℝ → ℝ}
+    (d : ∀ i < n+1, ∀ᶠ x in 𝓝 a, DifferentiableAt ℝ (iteratedDeriv i f) x)
+    (top : DifferentiableAt ℝ (iteratedDeriv (n+1) f) a)
+    (nz : iteratedDeriv (n+2) f a ≠ 0)
+    (h : ∀ᶠ x in 𝓝[≠] a, θ x ∈ Ioo (0:ℝ) 1 ∧
+      p238_l42 f n univ a x =
+        iteratedDeriv (n+1) f (a + θ x * (x-a)) / (n+1).factorial * (x-a)^(n+1)) :
+    Tendsto θ (𝓝[≠] a) (𝓝 (1/((n:ℝ)+2))) := by
+  let F := iteratedDeriv (n+1) f
+  let L := iteratedDeriv (n+2) f a
+  let y (x : ℝ) := a + θ x * (x-a)
+  have xy : Tendsto y (𝓝[≠] a) (𝓝[≠] a) := by
+    apply tendsto_nhdsWithin_iff.mpr
+    constructor
+    · apply Metric.tendsto_nhds.mpr
+      intro ε e
+      filter_upwards [h,mem_nhdsWithin_of_mem_nhds (Metric.ball_mem_nhds a e)] with x hx he
+      unfold y
+      rw [Real.dist_eq,add_sub_cancel_left,abs_mul,abs_of_pos hx.1.1]
+      exact lt_of_le_of_lt (mul_le_of_le_one_left (abs_nonneg _) hx.1.2.le)
+        (by simpa [Metric.mem_ball,Real.dist_eq] using he)
+    filter_upwards [h,self_mem_nhdsWithin] with x hx he
+    exact fun eq => (mul_ne_zero hx.1.1.ne' (sub_ne_zero.mpr (show x ≠ a from he)))
+      (add_eq_left.mp (show a + θ x * (x-a) = a from eq))
+  have D : HasDerivAt F L a := by
+    dsimp [F,L]
+    rw [iteratedDeriv_succ (n := n+1)]
+    exact top.hasDerivAt
+  have S := (hasDerivAt_iff_tendsto_slope.mp D).comp xy
+  have peano : (fun x => p238_l42 f (n+2) univ a x) =o[𝓝 a] (fun x => (x-a)^(n+2)) := by
+    rw [← nhdsWithin_univ (a := a)]
+    apply proposition_5_3_4 convex_univ (mem_univ _)
+    · simpa only [iteratedDerivWithin_univ,differentiableWithinAt_univ,nhdsWithin_univ] using d
+    simpa only [iteratedDerivWithin_univ,differentiableWithinAt_univ] using top
+  have R := peano.tendsto_div_nhds_zero.mono_left (nhdsWithin_le_nhds (s := {a}ᶜ))
+  have T : Tendsto (fun x => (F (y x) - F a)/(x-a)) (𝓝[≠] a) (𝓝 (L/((n:ℝ)+2))) := by
+    have H := (R.const_mul ((n+1).factorial:ℝ)).add_const (L/((n:ℝ)+2))
+    rw [mul_zero,zero_add] at H
+    apply H.congr'
+    filter_upwards [h,self_mem_nhdsWithin] with x hx e
+    have ne : x-a ≠ 0 := sub_ne_zero.mpr (show x ≠ a from e)
+    have eq := hx.2
+    unfold p238_l42 at eq ⊢
+    rw [taylorWithinEval_succ,taylorWithinEval_succ,← sub_sub,← sub_sub,eq]
+    simp only [iteratedDerivWithin_univ,smul_eq_mul,F,L,y]
+    rw [Nat.factorial_succ]
+    push_cast
+    field_simp
+    ring
+  have H := T.div S nz
+  rw [div_right_comm,div_self nz] at H
+  apply H.congr'
+  filter_upwards [S.eventually_ne nz,xy.eventually self_mem_nhdsWithin,self_mem_nhdsWithin]
+    with x ne hy hx
+  have m : y x - a ≠ 0 := sub_ne_zero.mpr (show y x ≠ a from hy)
+  have p : x - a ≠ 0 := sub_ne_zero.mpr (show x ≠ a from hx)
+  simp only [Pi.div_apply,Function.comp_apply,slope_def_field] at ne ⊢
+  have k := (div_ne_zero_iff.mp ne).1
+  field_simp
+  unfold y
+  ring
+
+abbrev LagrangePointLimit := @exercise_5_3_10
+
 -- See Chapter06.NodalError for exercise_5_3_11_a.
 -- 253:6-12 exercise InterpolationNodes | Use n distinct nodes for both index letters; degree strictly below n.
 theorem exercise_5_3_11_b_nodes {n : ℕ} (p : Fin n → ℝ) (h : Function.Injective p) (f : ℝ → ℝ) :
@@ -458,7 +533,8 @@ theorem exercise_5_3_11_b_nodes {n : ℕ} (p : Fin n → ℝ) (h : Function.Inje
   exact fun P hp => Lagrange.eq_interpolate_of_eval_eq (f ∘ p) h.injOn hp.1 fun i _ => hp.2 i
 
 -- See Chapter06.NodalError for the Lagrange remainder and repeated nodes in 11(b,c).
--- 253:16-28 open exercise exercise_5_3_11_d | Hermite interpolation must allow degree below n, not necessarily exactly n. Need unique matching jets and remainder with each factor raised to the node multiplicity, including one-node Taylor and all-simple Lagrange.
+-- 253:16-28 See Chapter06.Hermite for exercise_5_3_11_d and its Taylor and Lagrange cases.
+
 -- 253:30-31 exercise PolynomialRolle | Distinct real roots bracket a derivative root.
 theorem exercise_5_3_12_a (P : Polynomial ℝ) (h : a < b) (p : P.eval a = 0) (q : P.eval b = 0) :
     ∃ x ∈ Ioo a b, P.derivative.eval x = 0 := by

@@ -42,14 +42,15 @@ abbrev RepeatedRolle := @exercise_5_3_11_a
 
 -- 253:13-15 Repeat each node once for every unit of multiplicity. A block
 -- from i to j at a single point requires the derivative of order j-i to vanish.
-theorem exercise_5_3_11_c (A : ℕ → ℝ → ℝ) (n : ℕ)
+theorem rolleWithMultiplicityInterior (A : ℕ → ℝ → ℝ) (n : ℕ)
     (c : ∀ i < n, ContinuousOn (A i) (Icc a b))
     (d : ∀ i < n, ∀ x ∈ Ioo a b, HasDerivAt (A i) (A (i+1) x) x)
     (z : Fin (n+1) → ℝ) (s : Monotone z) (l : ∀ i, z i ∈ Icc a b)
     (h : ∀ i j, i ≤ j → z i = z j → A (j.val-i.val) (z i) = 0) :
-    ∃ x ∈ Icc (z 0) (z (Fin.last n)), A n x = 0 := by
+    ∃ x ∈ Icc (z 0) (z (Fin.last n)), A n x = 0 ∧
+      (z 0 < z (Fin.last n) → x ∈ Ioo (z 0) (z (Fin.last n))) := by
   induction n generalizing A with
-  | zero => exact ⟨z 0,⟨le_rfl,le_rfl⟩,h 0 0 le_rfl rfl⟩
+  | zero => exact ⟨z 0,⟨le_rfl,le_rfl⟩,h 0 0 le_rfl rfl,fun e => (lt_irrefl _ e).elim⟩
   | succ n ih =>
     have hz (i) : A 0 (z i) = 0 := by simpa using h i i le_rfl rfl
     have pair (i : Fin (n+1)) : ∃ y, A 1 y = 0 ∧
@@ -87,9 +88,31 @@ theorem exercise_5_3_11_c (A : ℕ → ℝ → ℝ) (n : ℕ)
       rwa [u,show j.succ.val - i.castSucc.val = j.val - i.val + 1 by
         change j.val + 1 - i.val = _
         omega] at m
-    obtain ⟨x,hx,r⟩ := ih (fun i => A (i+1)) (fun i hi => c _ (Nat.succ_lt_succ hi))
+    obtain ⟨x,hx,r,inside⟩ := ih (fun i => A (i+1)) (fun i hi => c _ (Nat.succ_lt_succ hi))
       (fun i hi => d _ (Nat.succ_lt_succ hi)) y sy ly roots
-    exact ⟨x,⟨(bounds 0).1.trans hx.1,hx.2.trans (bounds _).2⟩,r⟩
+    refine ⟨x,⟨(bounds 0).1.trans hx.1,hx.2.trans (bounds _).2⟩,r,?_⟩
+    intro lt
+    rcases (sy (show (0 : Fin (n+1)) ≤ Fin.last n from Fin.zero_le _)).eq_or_lt with e|e
+    · have xy : x = y 0 := le_antisymm (hx.2.trans e.ge) hx.1
+      constructor
+      · rw [xy,e]
+        rcases gap (Fin.last n) with g|g
+        · exact lt.trans_eq g.2.symm
+        exact (s (Fin.zero_le _)).trans_lt g.1
+      · rw [xy]
+        rcases gap 0 with g|g
+        · exact g.1.symm.trans_lt lt
+        exact g.2.trans_le (s (Fin.le_last _))
+    exact ⟨(bounds 0).1.trans_lt (inside e).1,(inside e).2.trans_le (bounds _).2⟩
+
+theorem exercise_5_3_11_c (A : ℕ → ℝ → ℝ) (n : ℕ)
+    (c : ∀ i < n, ContinuousOn (A i) (Icc a b))
+    (d : ∀ i < n, ∀ x ∈ Ioo a b, HasDerivAt (A i) (A (i+1) x) x)
+    (z : Fin (n+1) → ℝ) (s : Monotone z) (l : ∀ i, z i ∈ Icc a b)
+    (h : ∀ i j, i ≤ j → z i = z j → A (j.val-i.val) (z i) = 0) :
+    ∃ x ∈ Icc (z 0) (z (Fin.last n)), A n x = 0 := by
+  obtain ⟨x,hx,r,_⟩ := rolleWithMultiplicityInterior A n c d z s l h
+  exact ⟨x,hx,r⟩
 abbrev RolleWithMultiplicity := @exercise_5_3_11_c
 
 private lemma nodal_top (u : Fin m → ℝ) :

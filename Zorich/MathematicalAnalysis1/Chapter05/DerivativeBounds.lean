@@ -241,12 +241,12 @@ private theorem alternatingRates (n : ℕ) (hn : 0 < n) (a : ℝ) (pa : 0 < a)
 theorem exercise_5_3_6_c (n : ℕ) :
     ∃ T : ℝ, ∀ f : ℝ → ℝ,
       (∀ i < n+1, ∀ x ∈ Ioo (-1:ℝ) 1, DifferentiableAt ℝ (iteratedDeriv i f) x) →
-      (∀ x ∈ Ioo (-1:ℝ) 1, |f x| ≤ 1) → T < |deriv f 0| →
+      (∀ x ∈ Ioo (-1:ℝ) 1, |f x| ≤ 1) → T ≤ |deriv f 0| →
       ∃ p : Fin n → ℝ, StrictMono p ∧
         ∀ i, p i ∈ Ioo (-1:ℝ) 1 ∧ iteratedDeriv (n+1) f (p i) = 0 := by
   obtain ⟨T,P⟩ := alternatingRates (n+1) (by omega) 1 zero_lt_one le_rfl 0 le_rfl
-  refine ⟨T,fun f d B h => ?_⟩
-  obtain ⟨z,H,K⟩ := P f d B h
+  refine ⟨T+1,fun f d B h => ?_⟩
+  obtain ⟨z,H,K⟩ := P f d B (by linarith)
   let F := iteratedDeriv (n+1) f
   have pairs (i : Fin n) : ∃ t ∈ Ioo (z i) (z (i.val+1)), F t = 0 := by
     obtain ⟨l,s⟩ := K i (Nat.succ_lt_succ i.isLt)
