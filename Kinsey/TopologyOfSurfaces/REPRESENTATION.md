@@ -333,3 +333,49 @@ of intermediate facts and imported Mathlib files are not separate book items.
   A connected lifted cell touching a face determines its sheet on that
   chart, giving the frontier relation. This yields `CellEuler` for that
   pair of decompositions, not a classification by Euler characteristic.
+
+## Chapter 8
+
+* `PlaneChain` uses Chapter 7's three-term windows. For a face cut, the
+  old face coordinate now denotes the sum of both pieces; one piece gives
+  the additional generator. For an edge cut, the old edge denotes the
+  entire subdivided path in every incidence. `Expansion` describes a
+  change of bases with the extra generators paired by unit incidence.
+  It is not an assumption that all geometric subdivisions admit such
+  bases. `Same` and `Iso` compare groups, not attaching spaces.
+* `Frame X` encodes finite geometric simplicial data by continuous,
+  nonnegative barycentric coordinates summing to one. They separate points,
+  every vertex is used, and all convex combinations on a face occur.
+  Actual finite realizations carry the compact topology (`CompactSpace`
+  where needed). `support` forgets weights to Chapter 7's `Supports`.
+  `Approximates` uses the entire open star at every vertex, not just the
+  vertex point. The separate affine realization sums weights over fibers
+  and maps open strata onto open strata, allowing collapsed simplices.
+* `sd` keeps the same space. Its vertices are the nonempty old faces,
+  and its active sets are flags. For a face of size $m$ the weight is
+  $m$ times the positive part of its smallest coordinate minus the largest
+  outside coordinate (zero if none). The resulting layers recover the
+  old coordinates by averaging. Vertex positions may be in any real normed
+  space; the approximation argument uses the original coordinate embedding.
+  Mesh is zero for an empty complex. The equilateral calculation uses
+  the Euclidean metric, not the sup norm of a product.
+* In Figure 8.3 an incident mask denotes a whole **open** stratum. For
+  Figure 8.6 use one perimeter with two triangulations: the three original
+  labels are $A,B,C$ in order, and the pairs $AB,BC,CA$ label $F',E',D'$.
+  Thus the map is identity on the parameter space, not on the coarse
+  simplicial structure.
+* Alternating chains are graded internally by word length. The empty
+  word handles coning at vertices; homology uses the unaugmented degree-zero
+  boundary. `Carrier` contracts chains inside each assigned face family.
+  Applied to flags and to the two composites with a vertex projection, it
+  gives the subdivision map and inverse on homology. `definition_8_12`
+  uses that particular transport. Depth comparisons lift both choices to
+  the larger depth. Composition first matches the middle triangulation.
+* `Action` is the linear part of a chain function. `ChainHomotopic` is its
+  algebraic cylinder condition; `ChainFunctionHomotopy` includes continuous
+  maps and their endpoint restrictions as well. The product orientation
+  has boundary upper minus lower minus the prism of the boundary. With
+  alternating deletion starting positive, the printed top-prefix formula
+  needs a global minus sign for this orientation. The degree-$k$ identity
+  uses $dG_k+G_{k-1}d$ with only $dG_0$ at zero. Only on cycles does the
+  second term automatically disappear.

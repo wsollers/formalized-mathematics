@@ -195,7 +195,25 @@
     {"id":"exercise_7_13_surface","pdf":[174,174],"lines":[4,5],"issue":"The two-sheet gluing and connectedness proof need a linked two-cut atlas for the specified connected sum, not just abstract cut data."},
     {"id":"p174_l16","pdf":[174,174],"lines":[15,22],"issue":"The gluing construction and drawings use an abstract cut atlas. An explicit atlas and proof of the lip and connectivity conditions for the Chapter 4 connected sum are missing."},
     {"id":"p175_l04_surface","pdf":[175,175],"lines":[4,5],"issue":"The numerical calculation does not prove closed orientability or supply a homeomorphism from the glued surface to the standard five-handle model."},
-    {"id":"exercise_7_14_surface","pdf":[175,175],"lines":[6,8],"issue":"Both permutation transitions are specified, but realizing this drawing on the named surface requires the missing two-cut atlas."}
+    {"id":"exercise_7_14_surface","pdf":[175,175],"lines":[6,8],"issue":"Both permutation transitions are specified, but realizing this drawing on the named surface requires the missing two-cut atlas."},
+    {"id":"p176_l15","pdf":[176,176],"lines":[12,24],"issue":"A geometric move sequence realizing the refinements and all standard-form reductions, including boundary cases and repeated incidences, is missing."},
+    {"id":"theorem_8_2","pdf":[178,178],"lines":[30,34],"issue":"The flag carrier proves the simplicial case in every dimension. For general cells, including nonregular identifications, construct the subdivision chain map and establish a comparison without assuming an adapted expansion."},
+    {"id":"theorem_8_3","pdf":[178,178],"lines":[35,37],"issue":"Homeomorphism of the underlying spaces has not been converted to a chain comparison between arbitrary attaching charts and the standard polygon."},
+    {"id":"exercise_8_3","pdf":[178,178],"lines":[38,38],"issue":"The algebraic move argument is available but the reduction of every such presentation to the specified standard polygon by those moves is not."},
+    {"id":"corollary_8_4","pdf":[178,179],"lines":[39,8],"issue":"The common-diagram comparison requires Theorem 8.3 for both cell presentations; a statement only about triangulations does not supply this."},
+    {"id":"corollary_8_5","pdf":[179,179],"lines":[16,24],"issue":"A general geometric subdivision has not been factored into the required expansions or otherwise compared on arbitrary cellular chains."},
+    {"id":"p179_l25","pdf":[179,179],"lines":[25,27],"issue":"Both the topological common-refinement existence step and the passage from general cell complexes to comparable triangulations remain necessary."},
+    {"id":"conjecture_8_6","pdf":[179,179],"lines":[28,29],"issue":"The unrestricted conjecture is false; no non-PL-equivalent triangulated pair with a proved obstruction to common subdivision is constructed here."},
+    {"id":"p179_l30","pdf":[179,179],"lines":[30,31],"issue":"The historical two-dimensional triangulation-uniqueness result requires a topological-to-PL comparison not supplied by homology invariance."},
+    {"id":"p179_l31","pdf":[179,179],"lines":[31,32],"issue":"No explicit higher-dimensional counterexample with proof of homeomorphism and failure of a common PL refinement has been formalized."},
+    {"id":"p180_l05","pdf":[180,180],"lines":[3,9],"issue":"No probability distribution on maps is specified. Concentration at a constant endpoint gives probability one even for an interval target.","counterexample":"p180_l05_counterexample"},
+    {"id":"p181_l24","pdf":[181,181],"lines":[22,24],"issue":"No uniform bound follows from vertex data and continuity alone. Even exact endpoint agreement allows the two images to be a unit apart at the midpoint.","counterexample":"p181_l24_counterexample"},
+    {"id":"exercise_8_7","pdf":[183,183],"lines":[24,26],"issue":"The two-thirds factor applies to the median, not to the side. The actual vertex-to-centroid distance is the side divided by the square root of three.","counterexample":"exercise_8_7_counterexample","correction":"exercise_8_7_corrected"},
+    {"id":"p185_l18","pdf":[185,186],"lines":[18,3],"issue":"The ordered chain formulas and mixed-face support test do not prove that geometric staircase simplices cover the cylinder with exactly the required intersections."},
+    {"id":"p185_l29_identity","pdf":[185,185],"lines":[26,29],"issue":"With positive deletion of the initial vertex the displayed general staircase reverses the endpoint contributions, even for an edge.","counterexample":"p185_l29_counterexample","correction":"p185_l29_corrected"},
+    {"id":"exercise_8_8_2","pdf":[186,186],"lines":[7,8],"issue":"The displayed three-term chain has negative upper-face coefficient. The requested identity holds with the opposite orientation on the three tetrahedra.","counterexample":"exercise_8_8_2_counterexample","correction":"exercise_8_8_2_corrected"},
+    {"id":"lemma_8_17","pdf":[188,188],"lines":[9,23],"issue":"The printed equation with G indexed by k+1 acts on degree k+1, not k. At degree zero the unshifted term alone is needed.","correction":"lemma_8_17_corrected"},
+    {"id":"p188_l33","pdf":[188,188],"lines":[32,34],"issue":"The extra term involving the source boundary need not vanish on a noncycle. Equality on cycle classes does not extend to arbitrary chains.","counterexample":"p188_l33_counterexample","correction":"theorem_8_18"}
   ],
   "exclusions": [
     {"pdf":[7,7],"lines":[1,17],"reason":"Title, literary epigraph, etymology and introductory motivation. The geometric obstruction in the following illustration is p007_l18."},
@@ -242,6 +260,14 @@
     {"pdf":[165,165],"lines":[18,22],"reason":"The geometric discussion restates the degree-four and component calculations. Loops here denote homology classes."},
     {"pdf":[166,166],"lines":[22,25],"reason":"Cavity and direction terminology interprets the three preceding quotient maps, not a new assertion about embeddings."},
     {"pdf":[171,171],"lines":[7,11],"reason":"Descriptive interpretation of the computed diagonal and top-degree actions; not a separate ambient volume claim."},
-    {"pdf":[174,174],"lines":[6,7],"reason":"The reference credit is not mathematical content. The permutation construction has a separate entry."}
+    {"pdf":[174,174],"lines":[6,7],"reason":"The reference credit is not mathematical content. The permutation construction has a separate entry."},
+    {"pdf":[176,176],"lines":[1,11],"reason":"Heading, epigraph, motivation and preview of invariance; the distinct invariance statements are inventoried separately."},
+    {"pdf":[176,176],"lines":[27,30],"reason":"A warning about the scope of the isolated triangle calculation, not a second assertion of subdivision invariance."},
+    {"pdf":[179,179],"lines":[32,37],"reason":"Historical commentary and preview of continuous functoriality; dimension qualifications and the actual corollaries have entries."},
+    {"pdf":[180,180],"lines":[18,26],"reason":"Motivation for using star neighborhoods; the criterion and consequences appear separately."},
+    {"pdf":[183,183],"lines":[9,12],"reason":"Preview of Theorem 8.11, not a separate approximation result."},
+    {"pdf":[184,185],"lines":[38,4],"reason":"Reading advice and preview of the chain homotopy method."},
+    {"pdf":[186,186],"lines":[15,18],"reason":"Proof roadmap for the two subsequent homotopy theorems."},
+    {"pdf":[188,188],"lines":[4,8],"reason":"Source attribution and preview of the homology comparison, recorded at Theorem 8.18."}
   ]
 }

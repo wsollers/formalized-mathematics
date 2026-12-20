@@ -14,7 +14,8 @@ and counterexamples, not aliases or internal lemmas.
 | Chapter05, §§5.1–5.5 | 96–121 | 126 | 1 | 63 | 190 | 9/20 fully drafted, 3 partial |
 | Chapter06, §§6.1–6.4 | 122–149 | 141 | 4 | 27 | 172 | 16/18 fully drafted, 1 repaired, 1 partial |
 | Chapter07, §§7.1–7.4 | 150–175 | 150 | 4 | 20 | 174 | 12/15 fully drafted, 3 partial |
-| Cumulative | 7–175 | 947 | 30 | 196 | 1173 | 114/145 as printed, 3 repaired, 9 partial |
+| Chapter08, §§8.1–8.2 | 176–189 | 101 | 1 | 18 | 120 | 10/13 fully drafted, 1 repaired, 1 partial |
+| Cumulative | 7–189 | 1048 | 31 | 214 | 1293 | 124/158 as printed, 4 repaired, 10 partial |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -124,4 +125,24 @@ covers, sphere simple connectivity and the identification of the glued
 surface by genus are not inferred from these constructions.
 **No Lean execution or compilation; all scripts are unverified drafts.**
 
-Next: Chapter08, PDF 176–189 (printed 170–183).
+Chapter 8 inventories 26 exercise records under 13 headings; 23 have
+drafts as stated. Exercises 8.1, 8.2, 8.4–8.6 and 8.9–8.13 have drafts
+throughout. Exercise 8.3 still needs the geometric reduction to the
+standard diagram. The equilateral mesh in 8.7 and the directed prism in
+8.8(2) have separate counterexamples and repairs; 8.8(1) uses the
+rectangle orientation. Cumulatively 254 of 322 exercise records have
+drafts as stated.
+
+The finite simplicial work constructs barycentric subdivisions on the
+same realization, obtains the star condition for a continuous map after
+subdividing the source, and compares induced maps across arbitrary depths.
+It includes homotopy invariance on cycles, composition and the induced
+isomorphism for a homeomorphism. The algebraic elementary moves do not
+establish the unrestricted cellular statements of 8.2–8.5. Geometric
+subdivision and common-refinement issues, the historical claims in 8.6
+and the geometric staircase triangulation remain open. The ledger also
+distinguishes the printed degree shift, orientation and noncycle claims
+from their qualified versions. **Lean was not run; all proofs are
+unverified drafts.**
+
+Next: Chapter09, PDF 190–204 (printed 184–198).
