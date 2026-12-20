@@ -118,7 +118,7 @@ theorem p274_l20 :
         (approachesOne.log one_ne_zero).abs.mono_left (nhdsWithin_le_nhds (s := {root}ᶜ))
     have divergence : Tendsto (fun x => |graph x|) (𝓝[≠] root) atTop := by
       have numerator : 0 < log 2 := Real.log_pos (by norm_num)
-      simpa only [graph, base, logb, abs_div, abs_of_pos numerator, div_eq_mul_inv,
+      simpa only [graph, base, logb, div_eq_mul_inv, abs_mul, abs_inv, abs_of_pos numerator,
         Function.comp_def] using (tendsto_inv_nhdsGT_zero.comp denominator).const_mul_atTop numerator
     exact .inl (divergence.mono_left (nhdsLT_le_nhdsNE root))
   have rootSquare := Real.sq_sqrt (show (0:ℝ) ≤ 5 by norm_num)
