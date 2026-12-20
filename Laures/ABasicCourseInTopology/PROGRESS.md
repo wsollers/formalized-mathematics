@@ -45,7 +45,13 @@ close a false original statement.
 | 8.4 | 26 | 1 | 0 | 27 |
 | 8.5 | 63 | 1 | 16 | 80 |
 | Chapter08, PDF 162–189, printed 155–182 | 186 | 13 | 22 | 221 |
-| Book to date | 1317 | 107 | 96 | 1520 |
+| 9.1 | 47 | 2 | 2 | 51 |
+| 9.2 | 27 | 1 | 2 | 30 |
+| 9.3 | 15 | 7 | 1 | 23 |
+| 9.4 | 20 | 3 | 16 | 39 |
+| 9.5 | 24 | 0 | 28 | 52 |
+| Chapter09, PDF 190–212, printed 183–205 | 133 | 13 | 49 | 195 |
+| Book to date | 1450 | 120 | 145 | 1715 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -168,7 +174,25 @@ the precise category for the algebraic analogy. The ledger separates
 corrections and finite action calculations from their original claims.
 No elaboration or compilation was run.
 
+Chapter09 covers local products, structure groups and gluing, principal
+and associated bundles, discrete actions and monodromy, linear charts,
+and cubical lifting. Exercises 149–160 have 13 unverified drafts in 14
+exercise records. The three identities in 149 are counted separately.
+Exercise 153 includes the pullback statement despite its caption. The
+lens calculation in 157 uses positive order, with the unrestricted
+modulus issue recorded separately. Exercise 160 remains open: vanishing
+of the higher circle groups alone does not identify the Hopf map on
+third homotopy groups.
+
+The other 48 open items include continuity of inverse families, Klein
+bundle nontriviality, the frame projection and universal-cover functor,
+vector bundle operations and classification, relative lifting and the
+long exact sequence, cofibrations, sphere computations, stabilization
+and the nine stable stems. The ledger distinguishes ill-typed printed
+formulas from corrections and counterexamples. No elaboration or
+compilation was run.
+
 The detailed inventory and exclusions are in `coverage/manifest.json` and
-`coverage/issues.json`. Across eight chapters 243 of 259 exercise records
-have unverified drafts. Next: Chapter09, PDF 190–212. Chapters 09–11,
+`coverage/issues.json`. Across nine chapters 256 of 273 exercise records
+have unverified drafts. Next: Chapter10, PDF 213–223. Chapters 10–11,
 including the outlook, are not yet included in the totals.

@@ -280,3 +280,43 @@ Neither status indicates successful elaboration.
   by nontrivial parity characters. The geometric application is kept
   separate. The circle–sphere wedge is the union of the two coordinate
   axes in the product, with universal cover given by based path classes.
+
+## Chapter09
+
+- `TrivialProjection` uses a homeomorphism over the base. A local chart
+  is a `Bundle.Trivialization`. An overlap map is ordered target first;
+  the Mathlib method `source.coordChange target` takes the opposite order.
+  We use Chapter05's forward compact-open topology on automorphisms. The
+  converse construction requiring continuous inverses is recorded separately.
+  A `G`-trivialization is a **compatible** global chart, not an arbitrary
+  homeomorphism over the base. Exercise 153 is a pullback question with a
+  complete statement below its short caption; it is included.
+- In a principal chart `g` acts by right multiplication by `g⁻¹`. `Principal`
+  records compatibility with an existing action; `bundleAction` constructs
+  it from a maximal atlas. Associated spaces divide by the simultaneous
+  action. The interval and circle examples use the Chapter08 involution
+  quotients. `Reflection.Root` separates the antipodal circle from the
+  conjugation circle. Pulling the reflected interval back to the root
+  circle gives a product. Its height changes to one minus itself at the
+  opposite root, which forces two sections to intersect. Marked fiber
+  coordinates invert the action label to match the path-product convention.
+- Lens-space moduli use positive natural orders; a negative modulus changes
+  both generator phases by inversion, and zero does not define the stated
+  phases. Weights are units modulo the order. The sphere is the unit locus
+  of two complex coordinates, compared with the real four-dimensional model.
+- For vector bundles the topology on the dependent sum is a parameter,
+  not necessarily the coproduct topology. Linear charts use bases, with all
+  choices off the open region immaterial. A field of bases is a frame of
+  sections precisely when every column is continuous. The variable-rank
+  example uses the coproduct over a discrete index set. The tautological
+  total space uses the ambient `n` coordinates. Projective tangent charts
+  choose the positive representative of a line and lift its tangent vector
+  with the same sign; the model is the specified simultaneous-sign quotient,
+  not an identification with a separately defined smooth tangent functor.
+- A Serre lifting problem has time first and parameter `Fin d → I`,
+  including `d = 0`. Bundle lifting uses finitely many moving time fronts
+  subordinate to chart neighborhoods. The boundary restriction proof uses
+  radial exit onto the bottom and sides and keeps the parameter fixed.
+  Higher groups use Chapter07's relative cubical classes. `LatitudeSphere`
+  separates the suspension height from the remaining Euclidean coordinates;
+  the radial extension is continuous even at the poles.
