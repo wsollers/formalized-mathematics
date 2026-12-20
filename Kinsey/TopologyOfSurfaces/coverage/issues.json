@@ -1,0 +1,14 @@
+{
+  "open": [
+    {"id":"p010_l04","pdf":[10,10],"lines":[3,4],"issue":"Similarity permits unit scale, even for different vertex sets. Inequality of positive corresponding lengths requires a nonunit factor.","counterexample":"p010_l04_counterexample","correction":"p010_l04_corrected"},
+    {"id":"p012_l25","pdf":[12,12],"lines":[25,27],"issue":"Missing the passage from toroidal region adjacency to an embedded simple graph and the Euler bound for its subgraphs needed for seven-color induction."},
+    {"id":"p012_l28","pdf":[12,12],"lines":[28,31],"issue":"Missing the antipodal zero theorem in dimension three and the continuous half-space imbalance construction for the three volume measures."}
+  ],
+  "exclusions": [
+    {"pdf":[7,7],"lines":[1,17],"reason":"Title, literary epigraph, etymology and introductory motivation. The geometric obstruction in the following illustration is p007_l18."},
+    {"pdf":[8,9],"lines":[30,2],"reason":"The artwork and suggested physical motion are not copied. The common intrinsic gluing model is figure_1_2."},
+    {"pdf":[9,10],"lines":[23,10],"reason":"Sensory comparisons and general remarks on choosing equivalences have no separate mathematical statement. The congruence and similarity claims have individual entries."},
+    {"pdf":[11,12],"lines":[25,16],"reason":"Chapter roadmap, decomposition heuristic and general comparison of invariant types. The two specific numerical invariants and their transport are recorded separately."},
+    {"pdf":[12,12],"lines":[17,21],"reason":"A clothing demonstration gives neither a mathematical model of the garments nor constraints defining the allowed motions. The repeated one-handle example is figure_1_2."}
+  ]
+}
