@@ -1,0 +1,17 @@
+{
+  "open": [
+    {"id":"problem_1_1_2_c","pdf":[24,24],"lines":[30,31],"issue":"For an empty index type the two intersections are universes, and an injection need not cover its target. The correction assumes a nonempty index type; the two-index noninjective failure is independent.","counterexample":"problem_1_1_2_c_counterexample","correction":"problem_1_1_2_c_corrected"},
+    {"id":"p025_l09","pdf":[25,25],"lines":[8,9],"issue":"The empty real set is bounded but has no real least upper bound. The usual completeness property requires nonemptiness and only an upper bound.","counterexample":"p025_l09_counterexample","correction":"p025_l09_corrected"},
+    {"id":"problem_1_2_204","pdf":[27,27],"lines":[10,11],"issue":"A singleton also has a bijection with its square. Subsingleton includes the empty and one-element cases.","counterexample":"problem_1_2_204_counterexample","correction":"problem_1_2_204_corrected"},
+    {"id":"problem_1_2_206","pdf":[27,27],"lines":[14,15],"issue":"The interval formula on PDF 22 allows reversed endpoints unless an order convention is imposed. The unit interval and the empty reversed interval are distinct disjoint members. The partition assertion holds for nonempty pieces, including singletons.","counterexample":"problem_1_2_206_counterexample","correction":"problem_1_2_206_corrected"}
+  ],
+  "exclusions": [
+    {"pdf":[21,21],"lines":[1,14],"reason":"Introduction and detached column labels. Mathematical entries are located by their explanatory column."},
+    {"pdf":[22,22],"lines":[4,31],"reason":"Left column of the notation table; definitions are recorded using the paired right column."},
+    {"pdf":[22,22],"lines":[65,74],"reason":"Repeated conventions on disjointness and the ambient complement, followed by synonyms for sets and elements."},
+    {"pdf":[23,23],"lines":[6,11],"reason":"Typography and proof-reading guidance; the cancellation example has its own record."},
+    {"pdf":[23,23],"lines":[14,34],"reason":"Reading directions, priority markers, numbering and bibliographic conventions."},
+    {"pdf":[23,24],"lines":[49,5],"reason":"Foundational stance and forward navigation, not an additional set axiom."},
+    {"pdf":[27,28],"lines":[51,6],"reason":"Motivation and forward reference to the next chapter; the topology on the reals is recorded separately."}
+  ]
+}
