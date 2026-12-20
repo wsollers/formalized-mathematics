@@ -1,6 +1,6 @@
 # Representation
 
-Declarations live in `Kinsey.TopologyOfSurfaces.Chapter01`. A source ID and
+Declarations live in `Kinsey.TopologyOfSurfaces.ChapterNN`. A source ID and
 its direct readable abbreviation denote the same declaration. Helpers, proofs
 of intermediate facts and imported Mathlib files are not separate book items.
 
@@ -62,3 +62,47 @@ of intermediate facts and imported Mathlib files are not separate book items.
   not algorithms for arbitrary spaces. The cavity flag is invariant under
   homeomorphisms of ambient pairs, not asserted to be intrinsic to arbitrary
   abstract subspaces.
+
+## Chapter 2
+
+* `Point n` is `EuclideanSpace ℝ (Fin n)`. The plane is also modeled by `ℂ`
+  with its Euclidean norm. Product coordinates `XY` and triples are used for
+  topology and algebra; all round-disc tests there are sums of squares, not
+  product-metric distances. The cylinder is the radius-one lateral surface
+  with heights from −1 to 1. The two charts use chord length and height.
+* Neighborhoods are open balls of positive radius. Set limit points include
+  isolated members: `definition_2_2_3` is equivalent to closure membership,
+  **not** punctured accumulation. A sequence limit point is a `MapClusterPt`
+  at `atTop`, counting infinitely many indices, not distinct values. Source
+  term 1 is index 0. The same shift puts the initial dyadic width at 2.
+* For `B ⊆ A`, `traceSet A B` is the subset of the subtype `A` corresponding
+  to `B`. Relative neighborhoods, closure and complements use this topology.
+  General metric and topological statements specialize to the given Euclidean
+  subspaces. Connectedness is `IsPreconnected`: there is no nonemptiness
+  requirement in the division test. Compactness uses the metric equivalence
+  between sequential compactness and `IsCompact`.
+* Functions take an explicit codomain; `rangeFactorization` makes the actual
+  range the target when required. Inverse images are not inverse maps. The
+  cut keeps the crease on the left, while the fold uses the absolute first
+  coordinate. The radial chart fixes the origin separately in the continuity
+  argument. Only nonzero vectors have the stated unit normalization.
+* Stereographic coordinates are in the orthogonal complement of the unit pole
+  `v`. The point of tangency is `-v`: a chart coordinate `w` is the ambient
+  point `w - v`. This gives equatorial radius 2. For Exercise 2.26(3), the
+  projection formula and preservation of incidence work for arbitrary drawn
+  arcs; for great-circle sides the projected regions and edges have explicit
+  quadratic inequalities and equations.
+* Fixed points and antipodal coincidence concern continuous maps only. The
+  temperature application reuses the Chapter 1 circle argument. The two-sign
+  contradictions exclude **surjections**, not constant maps to a two-point set.
+* `CutLine = Circle × ℝ` gives a unit normal and signed offset. For a sweep
+  distance `t` from the point `R • u`, the offset is `R - t`; reversing both
+  entries interchanges the sides. `area` uses planar Lebesgue measure restricted
+  to the region. For arbitrary bounded sets this measures outer area in each
+  open half-plane; on measurable regions it is ordinary area. The line is
+  null, so the two pieces add to the whole. No positive area, disjointness
+  or connectedness is assumed. Arbitrarily choosing a bisector in each
+  direction need not produce continuous or odd imbalance. Theorem 2.36
+  instead projects the compact sets of bisectors with each weak sign onto
+  the circle. Their overlap and monotonicity supply an interval on which
+  the second imbalance crosses zero while the first stays zero.
