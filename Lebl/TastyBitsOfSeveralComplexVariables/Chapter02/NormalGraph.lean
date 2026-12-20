@@ -3,7 +3,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.SmoothDivision
 
 noncomputable section
 namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
-open Set Filter InnerProductSpace
+open Set Filter InnerProductSpace Metric
 open scoped Topology ContDiff RealInnerProductSpace
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 variable {M : Set E} {p : E} {r : E → ℝ}
@@ -229,6 +229,56 @@ theorem p061_l61 (φ : X → ℝ) (sm : ∀ᶠ x in 𝓝 0, ContDiffAt ℝ ∞ �
 abbrev GraphTaylorExpansion := @p061_l61
 end Quadratic
 
+-- Differentiate the level equation again at any point of the graph.
+-- Away from the origin its tangent vectors may have a vertical component.
+omit [CompleteSpace E] in
+private lemma graphHessianAt {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (p n : E) (ι : X →L[ℝ] E) (φ : X → ℝ) (a : X)
+    (sm : ∀ᶠ x in 𝓝 a, ContDiffAt ℝ ∞ φ x)
+    (graph : ∀ᶠ x in 𝓝 a, p + ι x + φ x • n ∈ M)
+    (h : p054_l20 ∞ M (p + ι a + φ a • n) r) :
+    let q := p + ι a + φ a • n
+    let D := ι + (fderiv ℝ φ a).smulRight n
+    (∀ v, D v ∈ definition_2_2_3 r q) ∧
+    ∀ v w, p058_l58 r q (D v) (D w) = -(fderiv ℝ r q n) * p058_l58 φ a v w := by
+  let F (x : X) := p + ι x + φ x • n
+  let D (x : X) := ι + (fderiv ℝ φ x).smulRight n
+  have df (x : X) (d : ContDiffAt ℝ ∞ φ x) : HasFDerivAt F (D x) x :=
+    (ι.hasFDerivAt.const_add p).add ((d.differentiableAt (by simp)).hasFDerivAt.smul_const n)
+  have da := df a sm.self_of_nhds
+  have lim := da.continuousAt.tendsto
+  obtain ⟨dr,_,_,eq⟩ := local_data h
+  have zero : r ∘ F =ᶠ[𝓝 a] (fun _ => 0) := by
+    filter_upwards [graph,lim.eventually eq] with x hx e using e.mp hx
+  constructor
+  · intro v
+    have d : DifferentiableAt ℝ r (F a) := dr.differentiableAt (by simp)
+    have e := (d.hasFDerivAt.comp a da).unique
+      ((hasFDerivAt_const (0:ℝ) a).congr_of_eventuallyEq zero)
+    exact DFunLike.congr_fun e v
+  intro v w
+  let W (x : X) := ι w + (fderiv ℝ φ x w) • n
+  have vanish : (fun x => fderiv ℝ r (F x) (W x)) =ᶠ[𝓝 a] (fun _ => 0) := by
+    obtain ⟨_,V,hV,o,c,_⟩ := h
+    filter_upwards [sm,lim.eventually hV,eventually_eventually_nhds.mpr zero] with x sx hx ex
+    have ds := ((c.contDiffAt (o.mem_nhds hx)).differentiableAt (by simp)).hasFDerivAt
+    have e := (ds.comp x (df x sx)).unique
+      ((hasFDerivAt_const (0:ℝ) x).congr_of_eventuallyEq ex)
+    exact DFunLike.congr_fun e w
+  have dd : ContDiffAt ℝ 1 (fderiv ℝ r) (F a) := by
+    exact dr.fderiv_right (WithTop.coe_le_coe.mpr le_top)
+  have dφ : ContDiffAt ℝ 1 (fderiv ℝ φ) a :=
+    sm.self_of_nhds.fderiv_right (WithTop.coe_le_coe.mpr le_top)
+  have dR := (dd.differentiableAt (by simp)).hasFDerivAt.comp a da
+  have b := (((dφ.differentiableAt (by simp)).hasFDerivAt.clm_apply
+    (hasFDerivAt_const w a)).smul_const n).const_add (ι w)
+  have e := (dR.clm_apply b).unique
+    ((hasFDerivAt_const (0:ℝ) a).congr_of_eventuallyEq vanish)
+  have ev := DFunLike.congr_fun e v
+  change p058_l58 r (F a) (D a v) (D a w) = -(fderiv ℝ r (F a) n) * p058_l58 φ a v w
+  simp [D,p058_l58,ContinuousLinearMap.smulRight_apply] at ev ⊢
+  linarith
+
 -- Differentiate r(x,φ(x)) = 0 again. Along the tangent space the two
 -- Hessians differ by just the positive factor -∂r/∂y.
 omit [CompleteSpace E] in
@@ -243,36 +293,10 @@ private lemma horizontalBlock (h : p054_l20 ∞ M p r) (n : E)
   let ι := H.subtypeL
   let F (x : H) := p + ι x + φ x • n
   have fp : F 0 = p := by simp [F,z]
-  have df (x : H) (d : ContDiffAt ℝ ∞ φ x) :
-      HasFDerivAt F (ι + (fderiv ℝ φ x).smulRight n) x :=
-    (ι.hasFDerivAt.const_add p).add ((d.differentiableAt (by simp)).hasFDerivAt.smul_const n)
-  have df0 : HasFDerivAt F ι 0 := by simpa [flat] using df 0 sm.self_of_nhds
-  have lim : Tendsto F (𝓝 0) (𝓝 p) := fp ▸ df0.continuousAt.tendsto
-  obtain ⟨dr,_,_,eq⟩ := local_data h
-  have zero : r ∘ F =ᶠ[𝓝 0] (fun _ => 0) := by
-    filter_upwards [graph,lim.eventually eq] with x hx e using e.mp hx
-  let W (x : H) := ι w + (fderiv ℝ φ x w) • n
-  have vanish : (fun x => fderiv ℝ r (F x) (W x)) =ᶠ[𝓝 0] (fun _ => 0) := by
-    obtain ⟨_,V,hV,o,c,_⟩ := h
-    filter_upwards [sm,lim.eventually hV,eventually_eventually_nhds.mpr zero] with x sx hx ex
-    have ds := ((c.contDiffAt (o.mem_nhds hx)).differentiableAt (by simp)).hasFDerivAt
-    have e := (ds.comp x (df x sx)).unique
-      ((hasFDerivAt_const (0:ℝ) x).congr_of_eventuallyEq ex)
-    exact DFunLike.congr_fun e w
-  have dd : ContDiffAt ℝ 1 (fderiv ℝ r) (F 0) := by
-    rw [fp]; exact dr.fderiv_right (WithTop.coe_le_coe.mpr le_top)
-  have dφ : ContDiffAt ℝ 1 (fderiv ℝ φ) 0 :=
-    sm.self_of_nhds.fderiv_right (WithTop.coe_le_coe.mpr le_top)
-  have a := (dd.differentiableAt (by simp)).hasFDerivAt.comp 0 df0
-  have b := (((dφ.differentiableAt (by simp)).hasFDerivAt.clm_apply
-    (hasFDerivAt_const w (0:H))).smul_const n).const_add (ι w)
-  have e := (a.clm_apply b).unique
-    ((hasFDerivAt_const (0:ℝ) (0:H)).congr_of_eventuallyEq vanish)
-  have ev := DFunLike.congr_fun e v
-  simp [fp,flat,ContinuousLinearMap.smulRight_apply] at ev
-  unfold p058_l58
-  change fderiv ℝ (fderiv ℝ r) p (ι v) (ι w) = _
-  linarith
+  have hp : p054_l20 ∞ M (F 0) r := fp.symm ▸ h
+  have k := (graphHessianAt p n ι φ 0 sm graph hp).2 v w
+  change p058_l58 r (F 0) _ _ = -(fderiv ℝ r (F 0) n) * _ at k
+  simpa [fp,flat,ι] using k
 
 -- Exercise 2.2.9, p. 62. The positive semidefinite and positive definite
 -- tests are the same computation, with the latter excluding zero vectors.
@@ -301,6 +325,123 @@ theorem exercise_2_2_9 {U : Set E} (dom : p054_l25 U) (h : oriented ∞ U p r)
     rw [block w w,scale_test (neg_pos.mpr neg)]
     exact t w (fun e => ne (congrArg Subtype.val e))
 abbrev GraphConvexityTest := @exercise_2_2_9
+
+-- At a two-sided convex point either sign is a convex defining function.
+omit [CompleteSpace E] in
+private lemma twoSidedDiagonal (c : curvature false r p) (d : curvature false (-r) p)
+    (v : E) (hv : v ∈ definition_2_2_3 r p) : p058_l58 r p v v = 0 := by
+  by_cases h : v = 0
+  · simp [h]
+  have ht : v ∈ definition_2_2_3 (-r) p := by
+    change fderiv ℝ (-r) p v = 0
+    rw [fderiv_neg,neg_apply,show fderiv ℝ r p v = 0 from hv,neg_zero]
+  have neg : 0 ≤ p058_l58 (-r) p v v := d v ht h
+  have e : fderiv ℝ (-r) = -fderiv ℝ r := funext fun _ => fderiv_neg
+  simp only [p058_l58,e,fderiv_neg,neg_apply,neg_nonneg] at neg
+  exact le_antisymm neg (c v hv h)
+
+-- Vanishing of all directional second derivatives forces the Hessian to
+-- vanish by polarization. Apply the constant-function theorem twice on a ball.
+private lemma flatOnBall {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (φ : X → ℝ) (sm : ∀ᶠ x in 𝓝 0, ContDiffAt ℝ ∞ φ x)
+    (z : φ 0 = 0) (flat : fderiv ℝ φ 0 = 0)
+    (diag : ∀ᶠ x in 𝓝 0, ∀ v, p058_l58 φ x v v = 0) :
+    ∀ᶠ x in 𝓝 0, φ x = 0 := by
+  obtain ⟨ε,pos,sub⟩ := Metric.mem_nhds_iff.mp (sm.and diag)
+  have h := Metric.mem_ball_self (x := (0:X)) pos
+  have van (x : X) (hx : x ∈ Metric.ball 0 ε) : fderiv ℝ φ x = 0 := by
+    refine Eq.trans (isOpen_ball.is_const_of_fderiv_eq_zero
+      (𝕜 := ℝ) (f := fderiv ℝ φ)
+      (convex_ball _ _).isPreconnected ?_ ?_ hx h) flat
+    · intro y hy
+      have d : ContDiffAt ℝ 1 (fderiv ℝ φ) y :=
+        (sub hy).1.fderiv_right (WithTop.coe_le_coe.mpr le_top)
+      exact (d.differentiableAt (by simp)).differentiableWithinAt
+    · intro y hy
+      ext v w
+      have s : ContDiffAt ℝ 2 φ y := (sub hy).1.of_le (WithTop.coe_le_coe.mpr le_top)
+      have symm : p058_l58 φ y w v = p058_l58 φ y v w := s.isSymmSndFDerivAt (by simp) w v
+      have eq := (sub hy).2 (v+w)
+      simp only [map_add,add_apply,(sub hy).2 v,(sub hy).2 w,symm] at eq
+      change p058_l58 φ y v w = 0
+      linarith
+  filter_upwards [Metric.ball_mem_nhds (0:X) pos] with x hx
+  exact (isOpen_ball.is_const_of_fderiv_eq_zero (convex_ball _ _).isPreconnected
+    (fun y hy => ((sub hy).1.differentiableAt (by simp)).differentiableWithinAt)
+    van hx h).trans z
+
+-- Exercise 2.2.10, p. 62. At each point take any local defining function
+-- whose two signs pass the weak convexity test. The function may vary
+-- with the point. Every sufficiently small graph is its tangent plane.
+theorem exercise_2_2_10
+    (both : ∀ q ∈ M, ∃ s, p054_l20 ∞ M q s ∧ curvature false s q ∧ curvature false (-s) q)
+    (hp : p ∈ M) :
+    ∃ L : E →L[ℝ] ℝ, L ≠ 0 ∧ ∀ᶠ x in 𝓝 p, x ∈ M ↔ L (x-p) = 0 := by
+  obtain ⟨r,h,_,_⟩ := both p hp
+  obtain ⟨n,φ,_,_,bij,neg,sm,z,flat,chart⟩ := proposition_2_2_9 h
+  let H := definition_2_2_3 r p
+  let ι := H.subtypeL
+  let F (x : H) := p + ι x + φ x • n
+  have graph : ∀ᶠ x in 𝓝 0, F x ∈ M := by
+    have lim : Tendsto (fun x : H => (x,φ x)) (𝓝 0) (𝓝 (0,0)) := by
+      simpa only [z,id_eq,H] using tendsto_id.prodMk_nhds sm.self_of_nhds.continuousAt.tendsto
+    exact (lim.eventually chart).mono fun _ e => e.1.mpr rfl
+  have diag : ∀ᶠ a in 𝓝 0, ∀ v, p058_l58 φ a v v = 0 := by
+    filter_upwards [eventually_eventually_nhds.mpr sm,eventually_eventually_nhds.mpr graph]
+      with a sa ga
+    obtain ⟨s,k,c,d⟩ := both (F a) ga.self_of_nhds
+    obtain ⟨t,b⟩ := graphHessianAt p n ι φ a sa ga k
+    have nz : fderiv ℝ s (F a) n ≠ 0 := by
+      intro e
+      apply (local_data k).2.1
+      ext v
+      obtain ⟨⟨u,y⟩,eu⟩ := bij.2 (p+v)
+      change p + ι u + y • n = p + v at eu
+      rw [add_assoc] at eu
+      have tu : fderiv ℝ s (F a) (ι u + (fderiv ℝ φ a u) • n) = 0 := t u
+      simp [e] at tu
+      rw [← add_left_cancel eu]
+      simp [tu,e]
+    intro v
+    have hv := twoSidedDiagonal c d _ (t v)
+    rw [b v v] at hv
+    exact (mul_eq_zero.mp hv).resolve_left (neg_ne_zero.mpr nz)
+  have van := flatOnBall φ sm z flat diag
+  let L := fderiv ℝ r p
+  let y (x : E) := L (x-p) / L n
+  let u (x : E) : H := ⟨x-p-y x • n,by
+    change L _ = 0
+    rw [map_sub,map_smul,smul_eq_mul,show y x * L n = _ from div_mul_cancel₀ (L (x-p)) neg.ne,sub_self]⟩
+  have cy : Continuous y := by unfold y; fun_prop
+  have cu : Continuous u := (show Continuous (fun x => x-p-y x • n) by fun_prop).subtype_mk _
+  have lim : Tendsto (fun x => (u x,y x)) (𝓝 p) (𝓝 (0,0)) := by
+    have up : u p = 0 := Subtype.ext (by simp [u,y])
+    simpa only [up,show y p = 0 by simp [y]] using (cu.prodMk cy).tendsto p
+  refine ⟨L,(local_data h).2.1,?_⟩
+  filter_upwards [lim.eventually chart,(continuous_fst.continuousAt.tendsto.comp lim).eventually van]
+    with x hx ex
+  have e : normalCoordinates p n H (u x,y x) = x := by
+    change p + (x-p-y x • n) + y x • n = x
+    abel
+  change φ (u x) = 0 at ex
+  have hx' : normalCoordinates p n H (u x,y x) ∈ M ↔ y x = φ (u x) := hx.1
+  rw [e,ex] at hx'
+  have ln : L n ≠ 0 := neg.ne
+  simpa [y,div_eq_zero_iff,ln] using hx'
+abbrev TwoSidedFlatness := @exercise_2_2_10
+
+-- In the formulation with two domains their convexity witnesses can
+-- use unrelated defining functions. Exercise 2.2.4 transfers each test
+-- to the corresponding orientation of the same local equation.
+theorem flatFromConvexSides
+    (both : ∀ q ∈ M, ∃ s U V, p054_l20 ∞ M q s ∧
+      oriented ∞ U q s ∧ oriented ∞ V q (-s) ∧
+      definition_2_2_7 false U q ∧ definition_2_2_7 false V q)
+    (hp : p ∈ M) :
+    ∃ L : E →L[ℝ] ℝ, L ≠ 0 ∧ ∀ᶠ x in 𝓝 p, x ∈ M ↔ L (x-p) = 0 := by
+  refine exercise_2_2_10 (fun q hq => ?_) hp
+  obtain ⟨s,U,V,h,u,v,⟨_,_,a,c⟩,_,_,b,d⟩ := both q hq
+  exact ⟨s,h,(exercise_2_2_4 a u false).mp c,(exercise_2_2_4 b v false).mp d⟩
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
 end

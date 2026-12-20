@@ -16,7 +16,6 @@
     {"id":"exercise_2_1_16","pdf":[53,53],"lines":[37,39],"issue":"Pullback zeros may accumulate at the parameter boundary. The compactness step for excluding remote branches is unjustified for an open disc."},
     {"id":"exercise_2_1_17","pdf":[53,53],"lines":[40,42],"issue":"No gluing proof on a finite cover controlling overlaps by injectivity."},
     {"id":"exercise_2_1_18","pdf":[53,53],"lines":[43,48],"issue":"Normal families only control compact interior sets, not uniform convergence on the closed parameter disc; a boundary argument is missing."},
-    {"id":"exercise_2_2_10","pdf":[62,62],"lines":[8,11],"issue":"Vanishing curvature must be propagated to a constant normal in a connected graph chart."},
     {"id":"exercise_2_2_11","pdf":[62,62],"lines":[12,15],"issue":"Need a positive definite square root and transformed third-order jet estimate after the graph construction."},
     {"id":"p062_l16","pdf":[62,62],"lines":[16,26],"issue":"A local-to-global convexity argument on the connected domain is missing."},
     {"id":"exercise_2_2_12","pdf":[62,62],"lines":[21,22],"issue":"Need the supporting plane and a second-order argument along boundary curves."},
