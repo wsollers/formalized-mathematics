@@ -3,7 +3,15 @@
     {"id":"problem_1_1_2_c","pdf":[24,24],"lines":[30,31],"issue":"For an empty index type the two intersections are universes, and an injection need not cover its target. The correction assumes a nonempty index type; the two-index noninjective failure is independent.","counterexample":"problem_1_1_2_c_counterexample","correction":"problem_1_1_2_c_corrected"},
     {"id":"p025_l09","pdf":[25,25],"lines":[8,9],"issue":"The empty real set is bounded but has no real least upper bound. The usual completeness property requires nonemptiness and only an upper bound.","counterexample":"p025_l09_counterexample","correction":"p025_l09_corrected"},
     {"id":"problem_1_2_204","pdf":[27,27],"lines":[10,11],"issue":"A singleton also has a bijection with its square. Subsingleton includes the empty and one-element cases.","counterexample":"problem_1_2_204_counterexample","correction":"problem_1_2_204_corrected"},
-    {"id":"problem_1_2_206","pdf":[27,27],"lines":[14,15],"issue":"The interval formula on PDF 22 allows reversed endpoints unless an order convention is imposed. The unit interval and the empty reversed interval are distinct disjoint members. The partition assertion holds for nonempty pieces, including singletons.","counterexample":"problem_1_2_206_counterexample","correction":"problem_1_2_206_corrected"}
+    {"id":"problem_1_2_206","pdf":[27,27],"lines":[14,15],"issue":"The interval formula on PDF 22 allows reversed endpoints unless an order convention is imposed. The unit interval and the empty reversed interval are distinct disjoint members. The partition assertion holds for nonempty pieces, including singletons.","counterexample":"problem_1_2_206_counterexample","correction":"problem_1_2_206_corrected"},
+    {"id":"p032_l25_four","pdf":[32,32],"lines":[25,26],"issue":"The note's count 355 needs a certified enumeration of four-point topologies. The small-family decision proof stops at three; a direct four-point search already has 65536 candidate families."},
+    {"id":"p032_l25_five","pdf":[32,32],"lines":[25,26],"issue":"The five-point count 6942 lacks a scalable proof. Testing all subfamilies now requires 2^32 cases; no reduced counting argument is established."},
+    {"id":"p032_l25_six","pdf":[32,32],"lines":[25,26],"issue":"The six-point count 209527 lacks a certified reduction of the 2^64-family search, for example to a count of labeled preorders."},
+    {"id":"p032_l25_seven","pdf":[32,32],"lines":[25,26],"issue":"The seven-point count 9535241 lacks a proof avoiding exhaustive search over 2^128 families. The bibliographic note is not a certificate."},
+    {"id":"p038_l14","pdf":[38,38],"lines":[13,15],"issue":"If natural means the Euclidean distance specified on the same page, it is not the unit discrete distance on the integers. The topologies, not the distances, agree.","counterexample":"p038_l14_counterexample","correction":"p038_l14_corrected"},
+    {"id":"example_2_5_1","pdf":[39,39],"lines":[15,24],"issue":"A real infimum is not specified on the empty family. Mathlib's infDist gives zero there, so the unrestricted real statement fails. Nonempty sets suffice, or use infEDist as in example_2_5_1_extended for the unrestricted extended-distance version.","counterexample":"example_2_5_1_counterexample","correction":"example_2_5_1_corrected"},
+    {"id":"problem_2_5_202","pdf":[41,41],"lines":[47,48],"issue":"The empty carrier satisfies the proposed equivalence vacuously for its sole subset. The impossibility result requires a nonempty carrier.","counterexample":"problem_2_5_202_counterexample","correction":"problem_2_5_202_corrected"},
+    {"id":"problem_2_6_201_b","pdf":[45,45],"lines":[48,51],"issue":"With inclusive disjunction the plane subset contains an entire coordinate axis, precluding a clopen base. The separate exclusive reading (exactly one rational coordinate) uses diagonal cuts and does have a clopen base.","counterexample":"problem_2_6_201_b_counterexample","correction":"problem_2_6_201_b_exclusive"}
   ],
   "exclusions": [
     {"pdf":[21,21],"lines":[1,14],"reason":"Introduction and detached column labels. Mathematical entries are located by their explanatory column."},
@@ -12,6 +20,16 @@
     {"pdf":[23,23],"lines":[6,11],"reason":"Typography and proof-reading guidance; the cancellation example has its own record."},
     {"pdf":[23,23],"lines":[14,34],"reason":"Reading directions, priority markers, numbering and bibliographic conventions."},
     {"pdf":[23,24],"lines":[49,5],"reason":"Foundational stance and forward navigation, not an additional set axiom."},
-    {"pdf":[27,28],"lines":[51,6],"reason":"Motivation and forward reference to the next chapter; the topology on the reals is recorded separately."}
+    {"pdf":[27,28],"lines":[51,6],"reason":"Motivation and forward reference to the next chapter; the topology on the reals is recorded separately."},
+    {"pdf":[29,29],"lines":[1,9],"reason":"Heading and motivation concerning future notions; no additional definition of continuity or convergence."},
+    {"pdf":[30,30],"lines":[61,69],"reason":"Notation for suppressing a space's chosen topology. Membership in its open family is recorded separately."},
+    {"pdf":[31,31],"lines":[38,42],"reason":"Editorial convention about implicit nonemptiness. Empty-carrier exceptions are retained explicitly."},
+    {"pdf":[32,32],"lines":[25,26],"reason":"Bibliographic attribution only. The four numerical assertions are separate open records, not exclusions."},
+    {"pdf":[36,36],"lines":[29,34],"reason":"Usage note about adjectives applied to topologies and spaces; no additional space property asserted."},
+    {"pdf":[37,37],"lines":[3,12],"reason":"Detached problem labels and section number in the text layer; each entry uses the span of its mathematical content."},
+    {"pdf":[40,40],"lines":[5,9],"reason":"Detached or garbled labels; claims are indexed by their extracted formulas and descriptions."},
+    {"pdf":[41,41],"lines":[1,12],"reason":"Detached problem and section labels; mathematical bodies follow the folio in extraction order."},
+    {"pdf":[42,42],"lines":[35,39],"reason":"Comparison of terminology for local and global bases. The differing openness requirements are explicit in the definitions."},
+    {"pdf":[45,45],"lines":[1,14],"reason":"Detached labels for Problems 103–112 and 201–204; each body is recorded at its own lines."}
   ]
 }
