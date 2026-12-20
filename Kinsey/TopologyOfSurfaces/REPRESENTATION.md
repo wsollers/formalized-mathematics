@@ -1,6 +1,7 @@
 # Representation
 
-Declarations live in `Kinsey.TopologyOfSurfaces.ChapterNN`. A source ID and
+Declarations live in `Kinsey.TopologyOfSurfaces.ChapterNN` or
+`Kinsey.TopologyOfSurfaces.Appendix`. A source ID and
 its direct readable abbreviation denote the same declaration. Helpers, proofs
 of intermediate facts and imported Mathlib files are not separate book items.
 
@@ -573,3 +574,47 @@ of intermediate facts and imported Mathlib files are not separate book items.
   uses counterclockwise traversal and $Q_x-P_y$ on a rectangle with
   continuous boundary data, interior differentiability and integrable
   curl. The printed $Q_x-P_x$ fails even for a smooth field on a square.
+
+## Appendix: groups
+
+* `Group` and `CommGroup` use multiplicative notation. Integer and real
+  addition, residue classes and the abelian presentations use additive
+  notation. The singleton group is `ZMod 1`, **not** `ZMod 0`. The latter
+  is infinite. The matrix example uses the units of the real two-by-two
+  matrix ring. For Exercise A.6 the input is an ordinary function preserving
+  products: identity preservation is proved before bundling it.
+* `PresentedGroup` handles general word relations. In the abelian
+  calculations `Presents x R` says that maps out of the group induce
+  assignments satisfying `R`, and that each such assignment in **every**
+  abelian target extends uniquely. This prevents a quotient with extra
+  relations from serving as a solution. For two factors use a product
+  with disjoint generator indices and combine maps by `coprod`. The
+  finite-presentation convention agrees with `Module.Finite ℤ` since
+  the integers are Noetherian. In A.11 the generator indices start at
+  zero in alphabetical order; the two reductions prove the universal
+  properties of the proposed groups before identifying any other model.
+* Spanning in A.5(1) only requires a nonzero integer multiple of each
+  element to lie in the integral span. A.5(2) uses the displayed
+  coefficient condition, `LinearIndepOn ℤ id`. The element-only wording
+  is insufficient: a singleton of order two passes it. The corrected
+  test forbids any **nonzero coefficient** on a member in a relation
+  with the others, including a multiple that vanishes. A rank basis is
+  not a `Module.Basis`: its span can have a nontrivial torsion quotient.
+  The quotient has rank zero, so counting the independent set agrees
+  with `Module.finrank ℤ`, as used for Betti numbers in Chapter 6.
+* Congruence and the quotient constructions work for every additive
+  subgroup of an abelian group; finite generation in A.9 and Exercises
+  A.7–A.8 is unnecessary there. For Theorem A.13 and Exercise A.10,
+  A.6 defines the rank of the **source** only for finitely generated
+  abelian groups. The target may be any group in additive notation:
+  commutativity of its image follows from that of the source. There is
+  no assertion about the number of generators of a nonabelian group.
+  The structure theorem uses finitely supported integer functions and a
+  finite direct sum of residues with positive prime-power moduli.
+* Ordered coordinates are integer functions on `Fin n`. A column is
+  an arbitrary representative of a generator image, not a canonical
+  coordinate. `Represents` requires agreement after decoding columns;
+  `MatrixOnRepresentatives` proves agreement after multiplying any
+  input column. For A.13 both input and output factors remain in the
+  specified order. Integer products are computed before reducing the
+  cyclic output coordinates.

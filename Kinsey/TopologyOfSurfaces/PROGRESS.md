@@ -18,15 +18,18 @@ and counterexamples, not aliases or internal lemmas.
 | Chapter09, §§9.1–9.2 | 190–204 | 101 | 13 | 18 | 132 | 11/13 fully drafted, 2 partial |
 | Chapter10, §§10.1–10.3 | 205–226 | 100 | 2 | 31 | 133 | 9/9 fully drafted |
 | Chapter11, §§11.1–11.4 | 227–252 | 198 | 4 | 53 | 255 | 17/25 drafted, 1 repaired, 7 partial |
-| Cumulative | 7–252 | 1447 | 50 | 316 | 1813 | 161/205 as printed, 5 repaired, 19 partial |
+| Appendix, groups | 253–261 | 107 | 11 | 1 | 119 | 13/13 drafted |
+| Book | 7–261 | 1554 | 61 | 317 | 1932 | 174/218 as printed, 5 repaired, 19 partial, 20 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
 
 The literal exclusion of equal lengths for similar figures fails at scale
 one; both the counterexample and the precise scale qualification are drafted.
-Two application previews lack proofs: seven-colorability for maps on a torus
-and simultaneous bisection of three possibly disconnected masses in three-space.
+Two application previews remain open: seven-colorability for arbitrary maps
+on a torus and simultaneous bisection for unspecified masses in three-space.
+The latter has a draft for ordinary volume on compact sets in Theorem 10.13,
+without any connectedness requirement.
 The full item and issue lists are in `coverage/`.
 
 Chapter 2 has 62 exercise records for Exercises 2.1–2.34, including the
@@ -204,4 +207,41 @@ regularity for successive differentials and the displayed Green formula.
 **All scripts are unverified drafts. No Lean execution, compilation or
 tests were performed.**
 
-Next: Appendix (groups), PDF 253–261 (printed 247–255).
+The Appendix (printed 247–255) includes all 13 exercise headings in 25
+draft records. These separate the three sums in A.3, both conclusions
+each of A.6, A.8 and A.9, both reductions in A.11, five homomorphism
+families in A.12 and the matrix and two products in A.13. Both A.11
+groups have rank one; only the second has torsion. A.12(5) classifies
+all integer endomorphisms, reinforcing the counterexample to the
+finite-map assertion at `p167_l02`, not removing that issue.
+
+The sole Appendix issue is `p256_l31`: the two formulations of
+independence in A.5(2) disagree. The order-two counterexample and
+the nonzero-coefficient correction have separate drafts. The basis
+arguments use the displayed coefficient criterion. Rank-nullity uses
+the domain of rank in A.6, with no commutativity assumed of the target.
+
+## Final reconciliation
+
+The inventory reaches the end of the mathematical text at PDF 261.
+PDF 262–270 are references and index, not another unit. There are
+1,932 distinct item IDs, 317 matching open issues and 84 exclusions
+with reasons. Exclusions are outside the item totals. Open items include
+literal claims with counterexamples; a correction is not counted as a
+proof of the original.
+
+Of 468 records of kind `exercise`, 384 have drafts and 84 are open.
+At heading level, 174 are fully drafted as stated. Five more have
+separate repairs (3.6, 3.11, 6.6, 8.7 and 11.25), 19 are partial and
+20 remain outstanding. The partial count includes the supporting
+claims for 9.2 and the repaired second part of 8.8; 11.25 is counted
+only under repairs. This is why status counts on exercise records
+alone do not reproduce the heading breakdown.
+
+The largest gaps are in Chapters 4–5 (139 open items): triangulation,
+surface classification, geometric Euler invariance and map coloring.
+Later gaps include general cellular invariance and refinements, covering
+and spine identifications, Hurewicz and recognition results, ambient
+separation and extension, intrinsic index theory and geometric Stokes.
+The remaining work is issue resolution and a separate verification pass,
+not more pages. **Lean was not run. All proof scripts remain unverified.**

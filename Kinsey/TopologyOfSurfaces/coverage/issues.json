@@ -2,7 +2,7 @@
   "open": [
     {"id":"p010_l04","pdf":[10,10],"lines":[3,4],"issue":"Similarity permits unit scale, even for different vertex sets. Inequality of positive corresponding lengths requires a nonunit factor.","counterexample":"p010_l04_counterexample","correction":"p010_l04_corrected"},
     {"id":"p012_l25","pdf":[12,12],"lines":[25,27],"issue":"Chapter 5 drafts the induced adjacency bound and seven-color induction for zero-characteristic RegionData. Still need to realize arbitrary toroidal maps by such incidences and justify the characteristic from the torus topology."},
-    {"id":"p012_l28","pdf":[12,12],"lines":[28,31],"issue":"Missing the antipodal zero theorem in dimension three and the continuous half-space imbalance construction for the three volume measures."},
+    {"id":"p012_l28","pdf":[12,12],"lines":[28,31],"issue":"Theorem 10.13 covers compact regions with ordinary volume, without connectedness. The preview does not specify that model of mass; extending the result beyond it needs hypotheses on the measures and their plane sections."},
     {"id":"p031_l18_unit","pdf":[31,31],"lines":[18,19],"issue":"At the origin the quotient has no mathematical direction. With totalized real inversion its norm is zero. The nonzero case suffices because the chart treats zero separately.","counterexample":"p031_l18_unit_counterexample","correction":"p031_l14"},
     {"id":"p041_l08","pdf":[41,41],"lines":[4,18],"issue":"A bisecting offset need not be unique or chosen compatibly under reversal. For an empty first region, a jump between the two endpoint offsets breaks both conclusions. The simultaneous bisection theorem uses the full sets of bisectors instead.","counterexample":"p041_l08_counterexample","correction":"p041_l16"},
     {"id":"exercise_3_6","pdf":[46,46],"lines":[17,18],"issue":"The rectangle formula on PDF 45 uses inclusive bounds. Such a rectangle is not Euclidean open. The stated open-rectangle interpretation works with strict bounds.","counterexample":"exercise_3_6_counterexample","correction":"exercise_3_6_corrected"},
@@ -315,7 +315,8 @@
     {"id":"theorem_11_27","pdf":[250,250],"lines":[23,24],"issue":"The second derivative direction in the display conflicts with the next calculation. Even smooth coefficients on the unit square disprove the display.","counterexample":"theorem_11_27_counterexample"},
     {"id":"p250_l25","pdf":[250,250],"lines":[25,27],"issue":"An admissible boundary and region class, and the passage from parametrized chains to its positively oriented boundary, remain to be proved."},
     {"id":"p251_l02_stokes","pdf":[251,251],"lines":[2,4],"issue":"The identification of oriented pullback minors with the geometric normal and the boundary line integral has not been formalized."},
-    {"id":"p251_l02_divergence","pdf":[251,251],"lines":[2,4],"issue":"The signed cubical divergence identity has not been transported to all classical smooth solid boundaries."}
+    {"id":"p251_l02_divergence","pdf":[251,251],"lines":[2,4],"issue":"The signed cubical divergence identity has not been transported to all classical smooth solid boundaries."},
+    {"id":"p256_l31","pdf":[256,257],"lines":[31,3],"issue":"A lone nonzero element of order two lies outside the span of the empty set but satisfies a nontrivial integral relation. Exclude every nonzero coefficient times the element instead.","counterexample":"p256_l31_counterexample","correction":"p256_l31_corrected"}
   ],
   "exclusions": [
     {"pdf":[7,7],"lines":[1,17],"reason":"Title, literary epigraph, etymology and introductory motivation. The geometric obstruction in the following illustration is p007_l18."},
@@ -396,6 +397,11 @@
     {"pdf":[227,227],"lines":[9,13],"reason":"Physical examples and visual analogy; the arrow representation is included in the field figures."},
     {"pdf":[229,229],"lines":[7,8],"reason":"Informal comparison with maps; levels and induced fields are treated mathematically."},
     {"pdf":[240,240],"lines":[21,22],"reason":"Pedagogical comment about reliance on pictures."},
-    {"pdf":[247,247],"lines":[7,12],"reason":"Motivation and remarks on proof style; oriented integrals and their domains are recorded separately."}
+    {"pdf":[247,247],"lines":[7,12],"reason":"Motivation and remarks on proof style; oriented integrals and their domains are recorded separately."},
+    {"pdf":[254,254],"lines":[6,7],"reason":"Notation preference for abelian groups; identity and addition are represented in the adjoining records."},
+    {"pdf":[256,256],"lines":[24,24],"reason":"Transition to rank terminology, not an additional result."},
+    {"pdf":[259,259],"lines":[15,16],"reason":"Proof motivation for the structure theorem, not a separate construction."},
+    {"pdf":[259,259],"lines":[22,23],"reason":"Omitted-proof notice and qualitative judgment on convenience; the decomposition and rank assertion are recorded."},
+    {"pdf":[260,260],"lines":[27,28],"reason":"Transition to coordinates, with the mathematical construction recorded starting at row 29."}
   ]
 }

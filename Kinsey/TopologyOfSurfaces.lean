@@ -177,3 +177,11 @@ import Kinsey.TopologyOfSurfaces.Chapter11.Forms
 import Kinsey.TopologyOfSurfaces.Chapter11.Cohomology
 import Kinsey.TopologyOfSurfaces.Chapter11.Stokes
 import Kinsey.TopologyOfSurfaces.Chapter11.Integrals
+import Kinsey.TopologyOfSurfaces.Appendix.Groups
+import Kinsey.TopologyOfSurfaces.Appendix.Presentations
+import Kinsey.TopologyOfSurfaces.Appendix.Subgroups
+import Kinsey.TopologyOfSurfaces.Appendix.Rank
+import Kinsey.TopologyOfSurfaces.Appendix.Quotients
+import Kinsey.TopologyOfSurfaces.Appendix.Reductions
+import Kinsey.TopologyOfSurfaces.Appendix.Homomorphisms
+import Kinsey.TopologyOfSurfaces.Appendix.Coordinates
