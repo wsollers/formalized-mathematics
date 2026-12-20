@@ -146,6 +146,16 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   `BoundaryClass` also requires an open interior and the local signs
   negative inside, positive off the closure. `SmoothBoundary` uses `∞`.
   The strict real and Levi domain tests additionally require boundedness.
+- The local graph over the coordinates other than `i` uses the index
+  type `{j // j ≠ i}`. The transverse projection in the flattened
+  chart gives a smooth quotient on one neighborhood, including its
+  values on the hypersurface. All point derivations act on the
+  submodule of smooth functions. Their linear extensions are only
+  used to distribute over finite sums.
+- For the second fundamental form we pair the derivative of the
+  outward unit normal with the second tangent vector. Reversing
+  the normal reverses that sign. The radial quartic graph uses
+  `(ℝ × ℝ) × ℝ` with the last entry as height.
 - In `ComplexifiedFibre` a pair of real tangent vectors represents real
   and formal imaginary parts. With `J v = I • v`, the two types are
   `(v, -J v)` and `(v, J v)`; `anti = false` denotes the first. A complex

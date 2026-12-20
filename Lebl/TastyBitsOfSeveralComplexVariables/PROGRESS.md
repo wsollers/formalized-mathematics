@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The pinned toolchain compiled all 232 modules and the book aggregate
+The pinned toolchain compiled all 234 modules and the book aggregate
 with `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 328 source records
+[issue register](coverage/issues.json) tracks the 322 source records
 that remain open.
 
 ## Source inventory
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 243 | 16 | 115 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 249 | 16 | 109 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1597** | **101** | **328** |
+| **Total** | **371 of 371 exercise headings** | **1603** | **101** | **322** |
 
 ## Chapter00
 
@@ -73,8 +73,8 @@ and versions for Hausdorff spaces and bounded domains, respectively.
 
 The 374 records cover all 122 exercise headings, including 32 lettered
 parts under 13 headings. The 154 exercise records also distinguish separate
-claims, corrections and counterexamples. Of those records 98 have proof
-drafts, two reuse other results and 54 are open.
+claims, corrections and counterexamples. Of those records 100 have proof
+drafts, two reuse other results and 52 are open.
 
 The drafts distinguish continuation on a common patch from extension on
 the entire original set. They include Hartogs figures and the triangle,
@@ -84,6 +84,13 @@ criteria. The Cartan–Thullen argument uses directional Taylor estimates
 on a Euclidean ball instead of the rotated-box construction. For complete
 Reinhardt domains the drafts relate logarithmic convexity, a single power
 series, domains of holomorphy and Hartogs pseudoconvexity.
+
+The [smooth division proofs](Chapter02/SmoothDivision.lean) give the
+coordinate graph criterion, the local quotient by a regular equation
+and the description of point derivations on smooth functions. They
+use joint smoothness and compactness to differentiate an integral over
+a segment at every order. The [global equation](Chapter02/GlobalDefiner.lean)
+combines oriented local equations by a smooth partition of unity.
 
 The [boundary calculations](Chapter02/BoundaryExamples.lean) relate the
 unit normal to the tangential Hessian. A cubic graph shows that weak

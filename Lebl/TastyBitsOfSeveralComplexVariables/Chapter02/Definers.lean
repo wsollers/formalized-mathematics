@@ -73,7 +73,7 @@ private lemma definer_near (h : p054_l20 ∞ M p r) :
   obtain ⟨_,V,hV,o,d,k⟩ := h
   filter_upwards [hV] with x hx using fun m => ⟨m,V,o.mem_nhds hx,o,d,k⟩
 
-private lemma normal_factor (h : oriented ∞ U p r) (k : oriented ∞ U p s)
+lemma normal_factor (h : oriented ∞ U p r) (k : oriented ∞ U p s)
     (hu : fderiv ℝ r p u = 1) : 0 < fderiv ℝ s p u := by
   have ne : fderiv ℝ s p u ≠ 0 := by
     intro e
