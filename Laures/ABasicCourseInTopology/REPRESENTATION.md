@@ -147,3 +147,32 @@ Neither status indicates successful elaboration.
   Reflection uses the quotient by the intersection of all relations closed
   in that generated square. The arrow laws, natural projection and hom-set
   equivalence are stated on bundled continuous maps.
+
+## Chapter05
+
+- Actions are jointly continuous. The law predicates use curried functions;
+  `MulAction` with `ContinuousSMul` supplies the corresponding left action
+  interface. A right action becomes a left action of the opposite group.
+  On self-homeomorphisms the topology here is induced by the forward map
+  into `C(X,X)`, without imposing inverse continuity by definition.
+  `GMaps` uses the subspace topology from the compact-open map space.
+- Use `G ⧸ H` for the classes `gH` from right multiplication, not the
+  Chapter02 collapse. `Transitive` includes nonemptiness. Weyl translations
+  act on the right; composition of functions reverses their order. The
+  normalizer criterion uses injectivity, not just equivariance.
+- One-dimensional general linear and unitary actions use scalar units and
+  norm-one scalars. The three-dimensional block example splits off the last
+  axis. For real and complex Euclidean spaces, `Rigid` uses linear isometric
+  automorphisms with the topology of their columns in a fixed orthonormal
+  basis. `Frame` uses ordered tuples and `Planes` uses orthogonal projection
+  operators; the span map proves this is the quotient topology. Frame
+  changes precompose a frame, distinct from applying a fixed ambient matrix.
+  Stabilizer factors act on the plane and its orthogonal complement with
+  explicit coordinate dimensions. Full flags include the forced zero and
+  whole-space endpoints. Projective lines reuse `Chapter02.lineTopology`.
+- `Transport` puts the original point first; Mathlib's `ProperSMul` puts
+  it second, so `properAction_iff` swaps the factors. The half-plane rotation
+  stabilizer uses real matrix entries satisfying the unit-circle equation.
+  Exercise 93 uses positive degree. Exercise 96 uses the punctured product
+  subspace and separates its two axis orbits by distinct sections, not by
+  disjoint neighborhoods.

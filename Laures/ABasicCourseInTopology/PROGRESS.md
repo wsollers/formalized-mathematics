@@ -26,7 +26,11 @@ close a false original statement.
 | 4.4 | 32 | 2 | 0 | 34 |
 | 4.5 | 52 | 2 | 3 | 57 |
 | Chapter04, PDF 63–92, printed 55–84 | 212 | 7 | 8 | 227 |
-| Book to date | 605 | 43 | 31 | 679 |
+| 5.1 | 46 | 7 | 2 | 55 |
+| 5.2 | 70 | 4 | 6 | 80 |
+| 5.3 | 42 | 1 | 0 | 43 |
+| Chapter05, PDF 93–108, printed 85–100 | 158 | 12 | 8 | 178 |
+| Book to date | 763 | 55 | 39 | 857 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -77,7 +81,21 @@ original statements or proof steps remain open, with separate repairs:
   local compactness, and the two-point argument read with disjoint
   neighborhoods need the qualifications in the issue ledger.
 
+Chapter05 covers continuous actions, coset and orbit spaces, orthonormal
+frames, Grassmannians, fixed loci, Weyl groups and proper actions. Exercises
+82–98 have 29 exercise records, all with unverified drafts, including the
+flag stabilizers, the two origin charts and descent of properness.
+Eight records remain open:
+
+- Automatic smoothness of inversion and existence of faithful finite-dimensional
+  representations of compact Lie groups.
+- A projective dimension mismatch, with a separate corrected phase criterion.
+- Five symmetric-product items: the complex homeomorphism and its misindexed
+  formula, the real non-homeomorphism claim and its higher-degree version,
+  and the circle projection with simplex fibers. Two counterexamples address
+  the degree errors without counting the original assertions as proved.
+
 The detailed inventory and exclusions are in `coverage/manifest.json` and
-`coverage/issues.json`. Across four chapters 135 of 143 exercise records
-have unverified drafts. Next: Chapter05, PDF 93–108. Chapters 05–11,
+`coverage/issues.json`. Across five chapters 164 of 172 exercise records
+have unverified drafts. Next: Chapter06, PDF 109–133. Chapters 06–11,
 including the outlook, are not yet included in the totals.

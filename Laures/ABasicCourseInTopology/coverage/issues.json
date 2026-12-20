@@ -30,7 +30,15 @@
     {"id":"p079_l39","pdf":[79,79],"lines":[38,40],"issue":"If compactum means only cover-compact, the indiscrete pair admits distinct extensions of a constant map from the real line. The unique extension theorem holds under the compact Hausdorff interpretation.","counterexample":"p079_l39_counterexample","correction":"p079_l39_corrected"},
     {"id":"p087_l19","pdf":[87,87],"lines":[17,20],"issue":"The displayed probe domain does not contain every natural number. The formula with an integer argument is ill-typed literally; evaluate at the corresponding reciprocal instead.","counterexample":"p087_l19_counterexample","correction":"p087_l17"},
     {"id":"p089_l14","pdf":[89,89],"lines":[14,17],"issue":"The first factor is only assumed generated, not locally compact. The product argument uses generation of the first factor and local compactness of the probe and second factor.","counterexample":"p089_l14_counterexample","correction":"example_4_5_7"},
-    {"id":"p091_l20","pdf":[91,91],"lines":[20,24],"issue":"If separation means disjoint neighborhoods, failure does not imply a nondiscrete two-point subspace. A non-Hausdorff T1 space rules that out. The implication uses failure of T1 instead; the singleton theorem also has a direct diagonal proof.","counterexample":"p091_l20_counterexample","correction":"p091_l20_corrected"}
+    {"id":"p091_l20","pdf":[91,91],"lines":[20,24],"issue":"If separation means disjoint neighborhoods, failure does not imply a nondiscrete two-point subspace. A non-Hausdorff T1 space rules that out. The implication uses failure of T1 instead; the singleton theorem also has a direct diagonal proof.","counterexample":"p091_l20_counterexample","correction":"p091_l20_corrected"},
+    {"id":"p094_l35","pdf":[94,94],"lines":[35,36],"issue":"The smooth-multiplication hypothesis alone requires an implicit-function argument for inversion. The Mathlib LieGroup class already takes smooth inversion as data."},
+    {"id":"p097_l17","pdf":[97,97],"lines":[17,19],"issue":"The finite-dimensional faithful representation existence theorem needs the compact Lie representation argument. The closed embedding consequence for a given representation is separate."},
+    {"id":"p101_l19","pdf":[101,101],"lines":[16,20],"issue":"The ambient space of n coordinates gives complex projective dimension n minus one, not n. The phase criterion is stated for the correctly typed space of lines.","correction":"p101_l16"},
+    {"id":"p103_l17","pdf":[103,103],"lines":[16,24],"issue":"The corrected construction would use n factors. Independence of representatives, continuity and projective factorization with uniqueness up to permutation still need proofs."},
+    {"id":"p103_l18","pdf":[103,103],"lines":[18,24],"issue":"There are n plus one factors for a degree n form in the printed prescription. Two equal first-coordinate forms already violate the formula for n equal to one.","counterexample":"p103_l18_counterexample"},
+    {"id":"p103_l25","pdf":[103,103],"lines":[25,25],"issue":"Degree one is a counterexample to the unqualified non-homeomorphism statement; higher degrees are tracked separately.","counterexample":"p103_l25_counterexample"},
+    {"id":"p103_l25_higher","pdf":[103,103],"lines":[25,26],"issue":"A topological obstruction distinguishing the real symmetric power from projective space in every degree at least two remains to be supplied."},
+    {"id":"p103_l26","pdf":[103,103],"lines":[25,26],"issue":"A continuous circle projection and homeomorphisms of all its fibers with simplices of dimension n minus one have not been constructed."}
   ],
   "exclusions": [
     {"pdf":[12,12],"lines":[3,9],"reason":"Introduction and notation; the limit criterion is inventoried with the sequence supplement."},
@@ -60,6 +68,9 @@
     {"pdf":[80,80],"lines":[9,19],"reason":"Functional-analysis motivation and preview of mapping topologies developed below."},
     {"pdf":[84,84],"lines":[21,23],"reason":"Unpursued questions about topology on the ordinary adjunction, not an assertion or assigned exercise. The generated-space result is theorem_4_5_9."},
     {"pdf":[86,86],"lines":[29,36],"reason":"Scope, attribution and overview of the constructions in section 4.5."},
-    {"pdf":[91,91],"lines":[8,11],"reason":"Overview of closure properties; the separate statements are recorded as the parts of theorem_4_5_12."}
+    {"pdf":[91,91],"lines":[8,11],"reason":"Overview of closure properties; the separate statements are recorded as the parts of theorem_4_5_12."},
+    {"pdf":[93,93],"lines":[3,7],"reason":"Chapter orientation, suggested reading sequence and bibliographic pointer."},
+    {"pdf":[94,94],"lines":[37,38],"reason":"Motivation for introducing actions, without a separate mathematical assertion."},
+    {"pdf":[97,97],"lines":[15,17],"reason":"Historical context for the representation supplement; the existence assertion is tracked separately."}
   ]
 }
