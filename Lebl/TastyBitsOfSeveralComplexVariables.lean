@@ -47,6 +47,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Tangent
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Curvature
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Levi
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Definers
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.BoundaryExamples
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Transport
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Cayley
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Comparison
