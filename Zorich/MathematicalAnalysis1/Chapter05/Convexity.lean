@@ -159,7 +159,58 @@ theorem p267_l04_obstruction : definition_5_4_3 (fun _ => 0) 0 ∧
   ⟨⟨-1,1,by norm_num,by fun_prop,.inl ⟨convexOn_const _ (convex_Ioo _ _),
     concaveOn_const _ (convex_Ioo _ _)⟩⟩,by simp⟩
 
--- 267:7-15 open claim p267_l07 | Pass from the weak convexities to an extremum of f′ at the join, deduce f″=0, and prove the sufficient opposite-sign test.
+-- 267:7-15 claim InflectionDerivativeTests | Necessary and sufficient tests, not a biconditional.
+theorem p267_l07 (f : ℝ → ℝ) (c : ℝ) :
+    (definition_5_4_3 f c → DifferentiableAt ℝ (deriv f) c →
+      IsLocalExtr (deriv f) c ∧ deriv (deriv f) c = 0) ∧
+    (∀ a b : ℝ, c ∈ Ioo a b → DifferentiableOn ℝ f (Ioo a b) →
+      DifferentiableOn ℝ (deriv f) (Ioo a b) →
+      (((∀ x ∈ Ioo a c, 0 ≤ deriv (deriv f) x) ∧ (∀ x ∈ Ioo c b, deriv (deriv f) x ≤ 0)) ∨
+       ((∀ x ∈ Ioo a c, deriv (deriv f) x ≤ 0) ∧ (∀ x ∈ Ioo c b, 0 ≤ deriv (deriv f) x))) →
+      definition_5_4_3 f c) := by
+  constructor
+  · rintro ⟨a, b, center, differentiable, curvature⟩ twiceAtCenter
+    -- Monotonicity is known only on the punctured sides. Pass to the join by continuity.
+    have peak {g : ℝ → ℝ} (continuous : ContinuousAt g c)
+        (rising : MonotoneOn g (Ioo a c)) (falling : AntitoneOn g (Ioo c b)) :
+        IsLocalMax g c := by
+      filter_upwards [Ioo_mem_nhds center.1 center.2] with x inside
+      rcases lt_trichotomy x c with left | rfl | right
+      · apply ge_of_tendsto (continuous.tendsto.mono_left (nhdsWithin_le_nhds (s := Iio c)))
+        filter_upwards [Ioo_mem_nhdsLT left] with y between
+        exact rising ⟨inside.1, left⟩ ⟨inside.1.trans between.1, between.2⟩ between.1.le
+      · exact le_rfl
+      · apply ge_of_tendsto (continuous.tendsto.mono_left (nhdsWithin_le_nhds (s := Ioi c)))
+        filter_upwards [Ioo_mem_nhdsGT right] with y between
+        exact falling ⟨between.1, between.2.trans inside.2⟩ ⟨right, inside.2⟩ between.2.le
+    have leftDiff (x) (inside : x ∈ Ioo a c) : DifferentiableAt ℝ f x :=
+      differentiable.differentiableAt (Ioo_mem_nhds inside.1 (inside.2.trans center.2))
+    have rightDiff (x) (inside : x ∈ Ioo c b) : DifferentiableAt ℝ f x :=
+      differentiable.differentiableAt (Ioo_mem_nhds (center.1.trans inside.1) inside.2)
+    have extremum : IsLocalExtr (deriv f) c := by
+      rcases curvature with ⟨convexLeft, concaveRight⟩ | ⟨concaveLeft, convexRight⟩
+      · exact .inr (peak twiceAtCenter.continuousAt
+          (convexLeft.monotoneOn_deriv leftDiff) (concaveRight.antitoneOn_deriv rightDiff))
+      · have negativePeak := peak twiceAtCenter.continuousAt.neg
+          (concaveLeft.antitoneOn_deriv leftDiff).neg (convexRight.monotoneOn_deriv rightDiff).neg
+        exact .inl (by simpa using negativePeak.neg)
+    exact ⟨extremum, extremum.deriv_eq_zero⟩
+  · intro a b center differentiable twiceDifferentiable signs
+    have leftSubset : Ioo a c ⊆ Ioo a b := Ioo_subset_Ioo le_rfl center.2.le
+    have rightSubset : Ioo c b ⊆ Ioo a b := Ioo_subset_Ioo center.1.le le_rfl
+    have concaveSide {u v : ℝ} (side : Ioo u v ⊆ Ioo a b)
+        (nonpositive : ∀ x ∈ Ioo u v, deriv (deriv f) x ≤ 0) : ConcaveOn ℝ (Ioo u v) f := by
+      have falling := (proposition_5_4_1 (twiceDifferentiable.mono side)).2.2.2.1.mpr nonpositive
+      have sideDiff := differentiable.mono side
+      exact AntitoneOn.concaveOn_of_deriv (convex_Ioo u v) sideDiff.continuousOn
+        (by simpa using sideDiff) (by simpa using falling)
+    have convexSide {u v : ℝ} (side : Ioo u v ⊆ Ioo a b) :=
+      (corollary_5_4_1 (differentiable.mono side) (twiceDifferentiable.mono side)).1.mpr
+    refine ⟨a, b, center, differentiable, ?_⟩
+    rcases signs with ⟨left, right⟩ | ⟨left, right⟩
+    · exact .inl ⟨convexSide leftSubset left, concaveSide rightSubset right⟩
+    · exact .inr ⟨concaveSide leftSubset left, convexSide rightSubset right⟩
+
 -- 267:16-21 example SineInflectionJets | The second derivative vanishes at all integral multiples of π.
 theorem example_5_4_15 (k : ℤ) : deriv (deriv sin) (k*π) = 0 := by
   rw [example_5_4_12]; simp
@@ -262,6 +313,7 @@ abbrev StrictExpSupport := @example_5_4_13
 abbrev StrictLogSupport := @example_5_4_14
 abbrev InflectionAt := @definition_5_4_3
 abbrev LinearInflection := @p267_l04_obstruction
+abbrev InflectionDerivativeTests := @p267_l07
 abbrev SineInflectionJets := @example_5_4_15
 abbrev CrossingEnvelope := @example_5_4_16
 abbrev FiniteJensen := @proposition_5_4_7

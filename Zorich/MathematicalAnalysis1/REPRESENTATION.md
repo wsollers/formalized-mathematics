@@ -384,6 +384,10 @@ both `v` and `-v`, so no deleted one-sided neighborhood has constant sign.
 **Inequalities and graphs.** The downward chord convention uses `ConvexOn`;
 the strict version needs positive weights and distinct abscissae. Weak
 opposite convexities alone do not imply that a graph crosses its tangent.
+The tests after Definition 3 (`p267_l07`, printed p. 246, PDF 267:7–15)
+use weak signs for that same weak definition. Necessity needs the second
+derivative only at the join. Sufficiency assumes twice differentiability
+on a neighborhood, but imposes no sign at the join.
 In Exercise 5.4.1 weights sum to one, order zero is geometric, and a zero
 entry gives the limiting zero extension for negative orders. The two
 same-sign order comparisons meet at the geometric limit. Equality of all
