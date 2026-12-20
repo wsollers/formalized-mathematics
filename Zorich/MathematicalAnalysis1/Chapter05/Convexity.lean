@@ -265,7 +265,104 @@ theorem example_5_4_16 (x : ℝ) :
     |(2*x^3+x^3*sin (1/x^2))-2*x^3| ≤ |x^3| := by
   rw [add_sub_cancel_left,abs_mul]; exact mul_le_of_le_one_right (abs_nonneg _) (abs_sin_le_one _)
 
--- 267:22-46 open claim p267_l30 | Show zero tangent and actual nonmonotonicity of the derivative on every punctured side; a sign-changing envelope alone does not exclude inflection.
+def cubicRipple (x : ℝ) := 2*x^3 + x^3*sin (x^2)⁻¹
+
+private lemma cubicRippleDerivative (x : ℝ) (nonzero : x ≠ 0) :
+    HasDerivAt cubicRipple (6*x^2 + 3*x^2*sin (x^2)⁻¹ - 2*cos (x^2)⁻¹) x := by
+  have phaseDerivative := (hasDerivAt_pow 2 x).inv (pow_ne_zero 2 nonzero)
+  convert! ((hasDerivAt_pow 3 x).const_mul 2).add
+    ((hasDerivAt_pow 3 x).mul phaseDerivative.sin) using 1
+  norm_num [Pi.inv_apply] <;> field_simp <;> ring
+
+-- Square roots turn the reciprocal phases of Example 5 into inverse-square phases.
+private lemma cubicRipplePhase (θ : ℝ) {ε : ℝ} (radiusPositive : 0 < ε) :
+    ∃ x ∈ Ioo 0 ε, x^2 < 1/3 ∧
+      deriv cubicRipple x = 6*x^2 + 3*x^2*sin θ - 2*cos θ := by
+  obtain ⟨u, bounds, sine, cosine⟩ :=
+    smallReciprocalPhase θ (show 0 < min (ε^2) (1/3) by positivity)
+  have rootPositive := Real.sqrt_pos.mpr bounds.1
+  obtain ⟨belowRadius, small⟩ := lt_min_iff.mp bounds.2
+  refine ⟨√u, ⟨rootPositive, (Real.sqrt_lt' radiusPositive).mpr belowRadius⟩,
+    by rwa [Real.sq_sqrt bounds.1.le], ?_⟩
+  rw [(cubicRippleDerivative _ rootPositive.ne').deriv, Real.sq_sqrt bounds.1.le, sine, cosine]
+
+private lemma cubicRippleOscillation (ε : ℝ) (radiusPositive : 0 < ε) :
+    (¬ MonotoneOn (deriv cubicRipple) (Ioo 0 ε)) ∧
+    (¬ AntitoneOn (deriv cubicRipple) (Ioo 0 ε)) ∧
+    (¬ MonotoneOn (deriv cubicRipple) (Ioo (-ε) 0)) ∧
+    (¬ AntitoneOn (deriv cubicRipple) (Ioo (-ε) 0)) := by
+  obtain ⟨outer, outerBounds, outerSmall, outerValue⟩ := cubicRipplePhase 0 radiusPositive
+  obtain ⟨middle, middleBounds, _, middleValue⟩ := cubicRipplePhase π outerBounds.1
+  obtain ⟨inner, innerBounds, innerSmall, innerValue⟩ := cubicRipplePhase 0 middleBounds.1
+  rw [sin_zero, cos_zero] at innerValue outerValue
+  rw [sin_pi, cos_pi] at middleValue
+  have rise : deriv cubicRipple inner < deriv cubicRipple middle := by
+    nlinarith only [innerValue, innerSmall, middleValue, sq_nonneg middle]
+  have fall : deriv cubicRipple outer < deriv cubicRipple middle := by
+    nlinarith only [outerValue, outerSmall, middleValue, sq_nonneg middle]
+  have middleInside : middle ∈ Ioo 0 ε := ⟨middleBounds.1, middleBounds.2.trans outerBounds.2⟩
+  have innerInside : inner ∈ Ioo 0 ε := ⟨innerBounds.1, innerBounds.2.trans middleInside.2⟩
+  have mirror {x : ℝ} (inside : x ∈ Ioo 0 ε) : -x ∈ Ioo (-ε) 0 :=
+    ⟨neg_lt_neg inside.2, neg_neg_of_pos inside.1⟩
+  have reflected (x : ℝ) (positive : 0 < x) : deriv cubicRipple (-x) = deriv cubicRipple x := by
+    rw [(cubicRippleDerivative _ (neg_ne_zero.mpr positive.ne')).deriv,
+      (cubicRippleDerivative _ positive.ne').deriv, neg_sq]
+  refine ⟨fun rising => fall.not_ge (rising middleInside outerBounds middleBounds.2.le),
+    fun falling => rise.not_ge (falling innerInside middleInside innerBounds.2.le), ?_, ?_⟩
+  · intro rising
+    have comparison := rising (mirror middleInside) (mirror innerInside) (neg_le_neg innerBounds.2.le)
+    rw [reflected _ middleBounds.1, reflected _ innerBounds.1] at comparison
+    exact rise.not_ge comparison
+  · intro falling
+    have comparison := falling (mirror outerBounds) (mirror middleInside) (neg_le_neg middleBounds.2.le)
+    rw [reflected _ middleBounds.1, reflected _ outerBounds.1] at comparison
+    exact fall.not_ge comparison
+
+-- 267:22-46 claim CrossingWithoutInflection | The tangent is crossed but neither side has constant convexity.
+theorem p267_l30 :
+    cubicRipple 0 = 0 ∧ HasDerivAt cubicRipple 0 0 ∧
+    (∀ x : ℝ, x < 0 → cubicRipple x < 0) ∧ (∀ x : ℝ, 0 < x → 0 < cubicRipple x) ∧
+    (∀ ε : ℝ, 0 < ε →
+      (¬ MonotoneOn (deriv cubicRipple) (Ioo 0 ε)) ∧
+      (¬ AntitoneOn (deriv cubicRipple) (Ioo 0 ε)) ∧
+      (¬ MonotoneOn (deriv cubicRipple) (Ioo (-ε) 0)) ∧
+      (¬ AntitoneOn (deriv cubicRipple) (Ioo (-ε) 0))) ∧
+    ¬ definition_5_4_3 cubicRipple 0 := by
+  have atOrigin : cubicRipple 0 = 0 := by simp [cubicRipple]
+  have factor (x : ℝ) : cubicRipple x = x^3 * (2 + sin (x^2)⁻¹) := by
+    unfold cubicRipple
+    ring
+  have positiveFactor (x : ℝ) : 0 < 2 + sin (x^2)⁻¹ := by
+    linarith only [(abs_le.mp (abs_sin_le_one (x^2)⁻¹)).1]
+  refine ⟨atOrigin, ?_, ?_, ?_, cubicRippleOscillation, ?_⟩
+  · rw [hasDerivAt_iff_tendsto_slope_zero]
+    have boundLimit : Tendsto (fun x : ℝ => x^2 * 3) (𝓝[≠] 0) (𝓝 0) := by
+      have continuous : Continuous (fun x : ℝ => x^2 * 3) := by fun_prop
+      simpa using (continuous.tendsto 0).mono_left nhdsWithin_le_nhds
+    refine squeeze_zero_norm' ?_ boundLimit
+    filter_upwards [self_mem_nhdsWithin] with x (nonzero : x ≠ 0)
+    have slopeFormula : x⁻¹ * (x^3 * (2 + sin (x^2)⁻¹)) = x^2 * (2 + sin (x^2)⁻¹) := by
+      field_simp
+    rw [zero_add, atOrigin, sub_zero, smul_eq_mul, factor, slopeFormula, Real.norm_eq_abs,
+      abs_of_pos (mul_pos (sq_pos_of_ne_zero nonzero) (positiveFactor x))]
+    have upperBound : 2 + sin (x^2)⁻¹ ≤ 3 := by
+      linarith only [(abs_le.mp (abs_sin_le_one (x^2)⁻¹)).2]
+    exact mul_le_mul_of_nonneg_left upperBound (sq_nonneg x)
+  · intro x negative
+    rw [factor, pow_succ]
+    exact mul_neg_of_neg_of_pos (mul_neg_of_pos_of_neg (sq_pos_of_ne_zero negative.ne) negative)
+      (positiveFactor x)
+  · intro x positive
+    rw [factor]
+    exact mul_pos (pow_pos positive _) (positiveFactor x)
+  · rintro ⟨a, b, center, differentiable, sides⟩
+    have rightDiff (x) (inside : x ∈ Ioo 0 b) : DifferentiableAt ℝ cubicRipple x :=
+      differentiable.differentiableAt (Ioo_mem_nhds (center.1.trans inside.1) inside.2)
+    obtain ⟨notRising, notFalling, _⟩ := cubicRippleOscillation b center.2
+    rcases sides with ⟨_, concaveRight⟩ | ⟨_, convexRight⟩
+    · exact notFalling (concaveRight.antitoneOn_deriv rightDiff)
+    · exact notRising (convexRight.monotoneOn_deriv rightDiff)
+
 -- 267:49-268:59 proposition FiniteJensen | (5.95) Nonnegative normalized weights on any finite index set.
 abbrev proposition_5_4_7 := @ConvexOn.map_sum_le
 
@@ -361,6 +458,7 @@ abbrev InflectionDerivativeTests := @p267_l07
 abbrev SineInflectionJets := @example_5_4_15
 abbrev SineInflections := @p267_l18
 abbrev CrossingEnvelope := @example_5_4_16
+abbrev CrossingWithoutInflection := @p267_l30
 abbrev FiniteJensen := @proposition_5_4_7
 abbrev JensenEquality := @p268_l60
 abbrev ReverseJensen := @p268_l63
