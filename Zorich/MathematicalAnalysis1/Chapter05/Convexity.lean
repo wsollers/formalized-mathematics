@@ -193,7 +193,9 @@ theorem p267_l07 (f : ℝ → ℝ) (c : ℝ) :
           (convexLeft.monotoneOn_deriv leftDiff) (concaveRight.antitoneOn_deriv rightDiff))
       · have negativePeak := peak twiceAtCenter.continuousAt.neg
           (concaveLeft.antitoneOn_deriv leftDiff).neg (convexRight.monotoneOn_deriv rightDiff).neg
-        exact .inl (by simpa using negativePeak.neg)
+        have localMinimum : IsLocalMin (deriv f) c := by
+          simpa only [Pi.neg_apply, neg_neg] using negativePeak.neg
+        exact .inl localMinimum
     exact ⟨extremum, extremum.deriv_eq_zero⟩
   · intro a b center differentiable twiceDifferentiable signs
     have leftSubset : Ioo a c ⊆ Ioo a b := Ioo_subset_Ioo le_rfl center.2.le
