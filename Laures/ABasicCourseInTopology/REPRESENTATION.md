@@ -69,3 +69,44 @@ Neither status indicates successful elaboration.
   families keep the embedding as a parameter; no unique homeomorphism
   type is implied by the index alone. Smooth and global manifold
   assertions are distinguished from the underlying quotient spaces.
+
+## Chapter03
+
+- Use `ConnectedSpace` and `IsConnected` with nonemptiness as in 3.1.1.
+  `PreconnectedSpace` expresses just the clopen test. Constancy is pairwise
+  equality of values; `Bool` codes the discrete signs. The discrete test
+  needs only small targets since they include `Bool`; `p051_l09` also
+  handles arbitrary target universes. Real intervals are `Set.OrdConnected`,
+  including the empty interval. The original assertions sensitive to these
+  distinctions have separate counterexample and correction records.
+- Index the component sum by `ConnectedComponents` with each fiber given
+  its subspace topology. Two-valued colorings represent clopen partitions
+  of the mixed vertical rays. The sine space includes the **entire**
+  vertical axis, not just the limit segment. Graphs of functions on real
+  subsets live in the ambient plane, with both coordinates retained.
+- The four individual axioms translate to `T1Space`, `T2Space`,
+  `RegularSpace` and `NormalSpace` respectively. The book's *regular*
+  and *normal* correspond to `T3Space` and `T4Space`. Closed-pair
+  separation alone suffices for the extension theorem. Its separators
+  are real maps with explicit unit bounds and endpoint equations;
+  closedness and disjointness are hypotheses of the existence results.
+  Support in the splitting results means the nonzero set, not its closure.
+- In a dyadic chain, `N` counts the cells before the terminal whole space;
+  extending the latter by a constant tail makes indexing total. At level
+  `n`, `N = 2^n`. A band excludes the closures of all earlier cells,
+  equivalently the immediately preceding closure by nesting, and excludes
+  none at the first layer. The extension series indexes its first correction
+  by zero, so the partial sum over `Finset.range n` uses exactly `n` terms.
+- `Plane` uses real product coordinates with the usual product topology.
+  Moving an isolated point across a line changes which complementary
+  components have a puncture. A large connected exterior distinguishes
+  the plane from the twice-ended punctured plane. This example is independent
+  of the specific knot claims. The stable theorem uses `Rn a × Rn b` and
+  restricts the composite of two ambient shears.
+- The literal complete regularity predicate `UnrestrictedPointSeparation`
+  tests even sets containing the point. For the repaired supplement use
+  `T35Space`: separate only exterior points and require closed singletons.
+  The nonnormal example is a separable subspace of a real product with
+  continuum many isolated labels in a closed slice. For Exercises 58–60
+  use continuous maps (including sections), the Chapter02 fiber product
+  and the pushout collapse, including its extra point in the empty case.

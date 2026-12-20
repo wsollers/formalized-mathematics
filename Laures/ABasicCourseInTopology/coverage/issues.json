@@ -10,7 +10,19 @@
     {"id":"p047_l19","pdf":[47,47],"lines":[19,22],"issue":"The construction of a compact bordism with the required boundary and smooth structures is not formalized."},
     {"id":"p047_l23_three","pdf":[47,47],"lines":[23,26],"issue":"The class of presentations and the three-dimensional existence theorem require additional manifold theory."},
     {"id":"p047_l23_four","pdf":[47,47],"lines":[23,26],"issue":"No four-dimensional handle presentation or proof of existence has been supplied."},
-    {"id":"p048_l32","pdf":[48,48],"lines":[32,33],"issue":"The topological homeomorphism does not furnish smooth gluing data or an invariant excluding a diffeomorphism."}
+    {"id":"p048_l32","pdf":[48,48],"lines":[32,33],"issue":"The topological homeomorphism does not furnish smooth gluing data or an invariant excluding a diffeomorphism."},
+    {"id":"theorem_3_1_2","pdf":[50,50],"lines":[15,21],"issue":"The clopen test holds on the empty space while 3.1.1 requires nonemptiness. Use a nonempty carrier for the equivalences.","counterexample":"theorem_3_1_2_counterexample","correction":"theorem_3_1_2_corrected"},
+    {"id":"example_3_1_3","pdf":[51,51],"lines":[20,27],"issue":"The betweenness definition includes the empty set. Only the nonempty intervals are connected.","counterexample":"example_3_1_3_counterexample","correction":"example_3_1_3_corrected"},
+    {"id":"corollary_3_1_6","pdf":[52,52],"lines":[13,15],"issue":"Pairwise intersection does not rule out the empty family. Its union is not connected in the book's convention.","counterexample":"corollary_3_1_6_counterexample","correction":"corollary_3_1_6_corrected"},
+    {"id":"exercise_3_1_52","pdf":[55,55],"lines":[17,19],"issue":"Existence of a map through each pair is vacuous when there are no points. The corrected result isolates exactly the missing nonemptiness.","counterexample":"exercise_3_1_52_counterexample","correction":"exercise_3_1_52_corrected"},
+    {"id":"exercise_3_1_53","pdf":[55,55],"lines":[20,23],"issue":"The empty function has empty interval domain and is continuous but its graph fails the connectedness requirement. The repaired equivalence includes nonempty domain on the left.","counterexample":"exercise_3_1_53_counterexample","correction":"exercise_3_1_53_corrected"},
+    {"id":"p057_l12","pdf":[57,57],"lines":[12,17],"issue":"Continuity of the function being decomposed is not explicit. The two products always sum correctly, but cannot both be continuous for a discontinuous sum.","counterexample":"p057_l12_counterexample","correction":"p057_l12_corrected"},
+    {"id":"p057_l17","pdf":[57,57],"lines":[17,18],"issue":"A finite open cover alone does not supply the needed functions. The positive result assumes the fourth separation condition and continuity of the function to be split.","counterexample":"p057_l17_counterexample","correction":"p057_l17_corrected"},
+    {"id":"example_3_2_4_ratio","pdf":[57,57],"lines":[20,25],"issue":"The empty distance family has no real greatest lower bound. Mathlib's real infimum distance is zero here. The ratio needs nonempty sets; constant functions handle the general existence claim.","counterexample":"example_3_2_4_ratio_counterexample","correction":"example_3_2_4_ratio_corrected"},
+    {"id":"p060_l34","pdf":[60,60],"lines":[34,36],"issue":"No marked spatial realizations of the three knots or invariants distinguishing all three complementary spaces are supplied. The independent planar example only resolves the general existence claim."},
+    {"id":"p060_l36","pdf":[60,60],"lines":[36,37],"issue":"The cited complement classification needs a precise class of knots and equivalence convention, plus a proof recovering the embedding type. The Chapter02 embedding definition alone is insufficient."},
+    {"id":"p062_l04_nonnormal","pdf":[61,62],"lines":[31,4],"issue":"The literal functional condition forces emptiness and hence normality. A separable nonnormal example is provided under the usual Tychonoff condition instead.","counterexample":"p062_l04_nonnormal_counterexample","correction":"p062_l04_nonnormal_corrected"},
+    {"id":"p062_l04_cube","pdf":[62,62],"lines":[4,6],"issue":"The literal condition excludes even a singleton cube subspace. The characterization uses the corrected condition with closed points and the point outside the closed set.","counterexample":"p062_l04_cube_counterexample","correction":"p062_l04_cube_corrected"}
   ],
   "exclusions": [
     {"pdf":[12,12],"lines":[3,9],"reason":"Introduction and notation; the limit criterion is inventoried with the sequence supplement."},
@@ -26,6 +38,13 @@
     {"pdf":[37,37],"lines":[39,41],"reason":"Duality here explains arrow reversal; the final topology and its mapping criterion are recorded independently."},
     {"pdf":[44,44],"lines":[19,20],"reason":"The interval collapse repeats example_2_4_7, which is already stated using the collapse pushout."},
     {"pdf":[45,46],"lines":[29,9],"reason":"Motivation for studying attaching maps; the seam diagram is figure_2_9."},
-    {"pdf":[46,46],"lines":[14,18],"reason":"Motivational remarks about cell resolutions without a particular approximation theorem; iteration of the extension criterion is p046_l13."}
+    {"pdf":[46,46],"lines":[14,18],"reason":"Motivational remarks about cell resolutions without a particular approximation theorem; iteration of the extension criterion is p046_l13."},
+    {"pdf":[50,50],"lines":[5,7],"reason":"Chapter roadmap; compactness is treated in Chapter04."},
+    {"pdf":[51,51],"lines":[27,29],"reason":"Pointer to the later treatment of path connectedness, not a separate claim."},
+    {"pdf":[55,55],"lines":[24,29],"reason":"Section preview; the separation and extension statements are recorded at their individual definitions and theorems."},
+    {"pdf":[56,56],"lines":[4,9],"reason":"Figure 3.4 restates the four point and set configurations inventoried separately under 3.2.1."},
+    {"pdf":[56,56],"lines":[31,34],"reason":"Bibliography and motivation, without a specified additional counterexample."},
+    {"pdf":[57,57],"lines":[4,7],"reason":"Figure 3.5 depicts the endpoint and codomain requirements already recorded as definition_3_2_3."},
+    {"pdf":[57,57],"lines":[32,35],"reason":"Preview of the equivalences in theorem_3_2_5, not a distinct extension claim."}
   ]
 }
