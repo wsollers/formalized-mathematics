@@ -26,12 +26,12 @@ and links from the two semester review lists.
 | Chapter 4 | 170–191 | 193 | 7 | 10 | 210 |
 | §5.1 Differentiability | 192–211 | 63 | 2 | 2 | 67 |
 | §5.2 Differentiation rules | 211–232 | 79 | 18 | 9 | 106 |
-| §5.3 Main theorems | 232–255 | 66 | 4 | 37 | 107 |
+| §5.3 Main theorems | 232–255 | 77 | 4 | 26 | 107 |
 | §5.4 Study of functions | 255–284 | 95 | 20 | 32 | 147 |
 | §5.5 Complex numbers and elementary functions | 284–308 | 110 | 19 | 11 | 140 |
 | §5.6 Natural science applications | 308–326 | 66 | 0 | 11 | 77 |
 | §5.7 Primitives | 327–350 | 122 | 10 | 25 | 157 |
-| Chapter 5 | 192–350 | 601 | 73 | 127 | 801 |
+| Chapter 5 | 192–350 | 612 | 73 | 116 | 801 |
 | §6.1 Tagged sums and integrability | 351–369 | 85 | 1 | 2 | 88 |
 | §6.2 Linearity, additivity and monotonicity | 369–380 | 41 | 0 | 4 | 45 |
 | §6.3 The integral and the derivative | 380–395 | 70 | 1 | 6 | 77 |
@@ -96,7 +96,7 @@ and links from the two semester review lists.
 | §§F.3.5–6 Continuous and higher derivatives | 613–614 | 6 | 0 | 0 | 6 |
 | Problems 4–6 | 614 | 13 | 0 | 0 | 13 |
 | Appendix F | 606–614 | 72 | 1 | 6 | 79 |
-| Cumulative | 22–614 | 3,252 | 212 | 342 | 3,806 |
+| Cumulative | 22–614 | 3,263 | 212 | 331 | 3,806 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -162,8 +162,8 @@ with a separate obstruction and correction:
 **Chapter 5.** Reviewed rendered pages and numbered text through PDF 350:33.
 The inventory includes Figs. 5.1–34, Tables 5.1–4 and all parts of the
 5, 7, 15, 9, 8, 7 and 12 exercises in the seven sections, respectively.
-Of 127 open items, 42 have linked obstructions, 38 of those also have
-separate corrections. The other 85 record proof, interpretation or model
+Of 116 open items, 42 have linked obstructions, 38 of those also have
+separate corrections. The other 74 record proof, interpretation or model
 gaps. A linked obstruction need not settle every clause of the problem.
 
 - §§5.1–2: mirror normalization, exponential base-point notation and two
@@ -172,8 +172,12 @@ gaps. A linked obstruction need not settle every clause of the problem.
   last-order jet and many-body work arguments still need proofs.
 - §5.3 now includes uniqueness of the coefficients on a punctured
   accumulating domain and the one-sided Peano estimate. Only the final
-  derivative may be confined to the center. Other gaps include
-  convergence estimates, higher jets, interpolation with multiplicities,
+  derivative may be confined to the center. Coefficient extraction recovers
+  the derivatives of tangent and log-cosine. The section also treats the
+  log-cosine series, exact sixth-order error for the cosine approximation,
+  factorial bounds and the telescoping proof of p-series convergence.
+  The quadrature chapter supplies repeated Rolle for simple and repeated
+  zeros and the Lagrange error formula. Gaps include Hermite interpolation,
   sharp derivative bounds and finite differences.
 - §5.4: reverse inequalities and equality cases, the divergent-denominator
   limit rule, full sign and curvature charts and loss
@@ -193,9 +197,9 @@ gaps. A linked obstruction need not settle every clause of the problem.
 **Chapter 6.** The five exercise sequences restart at 1 and end at 6,
 4, 11, 6 and 6 respectively. The smooth-weight hint on PDF 375 belongs
 to §6.3 Exercise 3; the Hölder specialization on PDF 380 belongs to §6.2.
-The quadrature argument gives a separate interior-point remainder
-(`p393_l38`) under the hypotheses stated here. It does not change the
-earlier Chapter 5 inventory.
+The quadrature argument specializes the Lagrange error estimate in
+`exercise_5_3_11_b` to continuously differentiable data through the
+order of the node count. Both proofs allow evaluation at a node.
 
 Seventeen original readings have linked obstructions and corrections:
 the oscillation neighborhood and the rational spike at zero; Abel indices,
@@ -357,14 +361,14 @@ exposition and review links within PDF 22–614, including 27 in F. The
 other four identify the front matter (1–21), references (615–618),
 subject index (619–628) and name index (629–630).
 
-Of the 342 open originals, 217 have both a linked obstruction and a
+Of the 331 open originals, 217 have both a linked obstruction and a
 correction. Five have an obstruction only (`p267_l04`, `exercise_5_7_1_a`,
 `exercise_5_7_4_b`, `exercise_5_7_5_j`, `exercise_8_6_4_e`); one has a
 correction only (`example_8_7_8`). These links do not establish every
 clause of the originals, especially the remaining integration constructions.
 
-The other 119 records concern proofs, missing model assumptions or
-interpretations. Chapters 1, 2, 3, 5, 6 and 8 contribute 1, 8, 3, 85, 2
+The other 108 records concern proofs, missing model assumptions or
+interpretations. Chapters 1, 2, 3, 5, 6 and 8 contribute 1, 8, 3, 74, 2
 and 20 respectively. Completing a full-rank system in `exercise_8_6_4_c`
 and flattening a regular level in `p540_l33` leave the deficient constant
 rank case and the converse chart problems open.

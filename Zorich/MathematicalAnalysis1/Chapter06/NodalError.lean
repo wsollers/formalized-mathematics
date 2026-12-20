@@ -8,7 +8,8 @@ noncomputable section
 open Set MeasureTheory Polynomial intervalIntegral
 variable {a b : ℝ} {m : ℕ}
 
-private lemma between_zeros (A : ℕ → ℝ → ℝ) (n : ℕ)
+-- 252:58-253:5 Repeated Rolle, with no continuity assumption on the last derivative.
+theorem exercise_5_3_11_a (A : ℕ → ℝ → ℝ) (n : ℕ)
     (C₀ : ∀ i < n, ContinuousOn (A i) (Icc a b))
     (D : ∀ i < n, ∀ x ∈ Ioo a b, HasDerivAt (A i) (A (i+1) x) x)
     (z : Fin (n+1) → ℝ) (s : StrictMono z) (l : ∀ i, z i ∈ Icc a b)
@@ -36,6 +37,60 @@ private lemma between_zeros (A : ℕ → ℝ → ℝ) (n : ℕ)
       (fun i => Ioo_subset_Icc_self (ly i)) hy'
     refine ⟨x,(hy 0).1.le.trans hx,hx'.trans (hy (Fin.last n)).2.le,
       fun _ => ⟨(ly 0).1.trans_le hx,hx'.trans_lt (ly _).2⟩,u⟩
+
+abbrev RepeatedRolle := @exercise_5_3_11_a
+
+-- 253:13-15 Repeat each node once for every unit of multiplicity. A block
+-- from i to j at a single point requires the derivative of order j-i to vanish.
+theorem exercise_5_3_11_c (A : ℕ → ℝ → ℝ) (n : ℕ)
+    (c : ∀ i < n, ContinuousOn (A i) (Icc a b))
+    (d : ∀ i < n, ∀ x ∈ Ioo a b, HasDerivAt (A i) (A (i+1) x) x)
+    (z : Fin (n+1) → ℝ) (s : Monotone z) (l : ∀ i, z i ∈ Icc a b)
+    (h : ∀ i j, i ≤ j → z i = z j → A (j.val-i.val) (z i) = 0) :
+    ∃ x ∈ Icc (z 0) (z (Fin.last n)), A n x = 0 := by
+  induction n generalizing A with
+  | zero => exact ⟨z 0,⟨le_rfl,le_rfl⟩,h 0 0 le_rfl rfl⟩
+  | succ n ih =>
+    have hz (i) : A 0 (z i) = 0 := by simpa using h i i le_rfl rfl
+    have pair (i : Fin (n+1)) : ∃ y, A 1 y = 0 ∧
+        ((z i.castSucc = y ∧ y = z i.succ) ∨ y ∈ Ioo (z i.castSucc) (z i.succ)) := by
+      have lt : i.castSucc < i.succ := Fin.castSucc_lt_succ
+      rcases (s lt.le).eq_or_lt with e|e
+      · exact ⟨_,by simpa using h _ _ lt.le e,Or.inl ⟨rfl,e⟩⟩
+      obtain ⟨y,hy,zero⟩ := exists_hasDerivAt_eq_zero e
+        ((c 0 (Nat.succ_pos n)).mono (Icc_subset_Icc (l _).1 (l _).2))
+        ((hz _).trans (hz _).symm)
+        (fun x hx => d 0 (Nat.succ_pos n) x ⟨(l _).1.trans_lt hx.1,hx.2.trans_le (l _).2⟩)
+      exact ⟨y,zero,Or.inr hy⟩
+    choose y hy gap using pair
+    have bounds (i) : z i.castSucc ≤ y i ∧ y i ≤ z i.succ := by
+      rcases gap i with e|e
+      · exact ⟨e.1.le,e.2.le⟩
+      exact ⟨e.1.le,e.2.le⟩
+    have between {i j : Fin (n+1)} (e : i < j) : z i.succ ≤ z j.castSucc := s e
+    have sy : Monotone y := by
+      intro i j e
+      rcases e.eq_or_lt with rfl|lt
+      · exact le_rfl
+      exact (bounds i).2.trans ((between lt).trans (bounds j).1)
+    have ly (i) : y i ∈ Icc a b :=
+      ⟨(l _).1.trans (bounds i).1,(bounds i).2.trans (l _).2⟩
+    have roots (i j : Fin (n+1)) (ij : i ≤ j) (e : y i = y j) :
+        A (j.val-i.val+1) (y i) = 0 := by
+      rcases ij.eq_or_lt with rfl|lt
+      · simpa using hy i
+      have u : z i.castSucc = y i := (gap i).resolve_right
+        (fun g => (g.2.trans_le ((between lt).trans (bounds j).1)).ne e) |>.1
+      have v : y j = z j.succ := (gap j).resolve_right
+        (fun g => (((bounds i).2.trans (between lt)).trans_lt g.1).ne e) |>.2
+      have m := h i.castSucc j.succ (by change i.val ≤ j.val + 1; omega) (u.trans (e.trans v))
+      rwa [u,show j.succ.val - i.castSucc.val = j.val - i.val + 1 by
+        change j.val + 1 - i.val = _
+        omega] at m
+    obtain ⟨x,hx,r⟩ := ih (fun i => A (i+1)) (fun i hi => c _ (Nat.succ_lt_succ hi))
+      (fun i hi => d _ (Nat.succ_lt_succ hi)) y sy ly roots
+    exact ⟨x,⟨(bounds 0).1.trans hx.1,hx.2.trans (bounds _).2⟩,r⟩
+abbrev RolleWithMultiplicity := @exercise_5_3_11_c
 
 private lemma nodal_top (u : Fin m → ℝ) :
     derivative^[m] (Lagrange.nodal Finset.univ u) = C (m.factorial : ℝ) := by
@@ -68,13 +123,17 @@ theorem p393_l26_corrected (u : Fin m → ℝ) (inj : Function.Injective u) (f :
   simpa using Lagrange.degree_interpolate_lt (f ∘ u) (s := Finset.univ) inj.injOn
 abbrev InterpolantDegreeBound := @p393_l26_corrected
 
--- 393:38-44 claim NodalRemainder | Apply Rolle to successive pairs of zeros of the residual and its derivatives.
-theorem p393_l38 (ab : a < b) (hm : 0 < m) {u : Fin m → ℝ}
+-- 253:6-12 The m-th derivative need only exist on the open interval.
+theorem exercise_5_3_11_b (ab : a < b) (hm : 0 < m) {u : Fin m → ℝ}
     (inj : Function.Injective u) (mem : ∀ i, u i ∈ Icc a b)
-    {f : ℝ → ℝ} (h : ContDiffOn ℝ m f (Icc a b)) (x : ℝ) (hx : x ∈ Icc a b) :
-    ∃ y ∈ Ioo a b, f x - interpolant u f x =
-      iteratedDerivWithin m f (Icc a b) y / m.factorial * ∏ i, (x-u i) := by
+    (F : ℕ → ℝ → ℝ) (c : ∀ i < m, ContinuousOn (F i) (Icc a b))
+    (d : ∀ i < m, ∀ t ∈ Ioo a b, HasDerivAt (F i) (F (i+1) t) t)
+    (x : ℝ) (hx : x ∈ Icc a b) :
+    ∃ y ∈ Ioo a b, F 0 x - interpolant u (F 0) x =
+      F m y / m.factorial * ∏ i, (x-u i) := by
   classical
+  let f := F 0
+  change ∃ y ∈ Ioo a b, f x - interpolant u f x = F m y / m.factorial * ∏ i, (x-u i)
   by_cases r : ∃ i, x = u i
   · obtain ⟨i,rfl⟩ := r
     obtain ⟨y,l,k⟩ := exists_between ab
@@ -88,19 +147,16 @@ theorem p393_l38 (ab : a < b) (hm : 0 < m) {u : Fin m → ℝ}
       (s := Finset.univ) inj.injOn)
   have nz : W.eval x ≠ 0 := Lagrange.eval_nodal_not_at_node fun i _ e => r ⟨i,e⟩
   let K := (f x-L.eval x)/W.eval x
-  let A (j : ℕ) (t : ℝ) := iteratedDerivWithin j f (Icc a b) t -
+  let A (j : ℕ) (t : ℝ) := F j t -
     (derivative^[j] L).eval t - K*(derivative^[j] W).eval t
   have C₀ (j : ℕ) (hj : j < m) : ContinuousOn (A j) (Icc a b) :=
-    ((h.continuousOn_iteratedDerivWithin (by exact_mod_cast hj.le) (uniqueDiffOn_Icc ab)).sub
+    ((c j hj).sub
       (derivative^[j] L).continuous.continuousOn).sub
       (continuousOn_const.mul (derivative^[j] W).continuous.continuousOn)
   have D (j : ℕ) (hj : j < m) (t : ℝ) (ht : t ∈ Ioo a b) :
       HasDerivAt (A j) (A (j+1) t) t := by
-    have d := ((h.differentiableOn_iteratedDerivWithin (m := j) (by exact_mod_cast hj)
-      (uniqueDiffOn_Icc ab)) t (Ioo_subset_Icc_self ht)).hasDerivWithinAt.hasDerivAt
-      (Icc_mem_nhds ht.1 ht.2)
-    simpa only [A,Pi.sub_def,iteratedDerivWithin_succ,Function.iterate_succ_apply'] using
-      (d.sub ((derivative^[j] L).hasDerivAt t)).sub
+    simpa only [A,Pi.sub_def,Function.iterate_succ_apply'] using
+      ((d j hj t ht).sub ((derivative^[j] L).hasDerivAt t)).sub
         (((derivative^[j] W).hasDerivAt t).const_mul K)
   let S := insert x (Finset.univ.image u)
   have card : S.card = m+1 := by
@@ -111,18 +167,36 @@ theorem p393_l38 (ab : a < b) (hm : 0 < m) {u : Fin m → ℝ}
   have roots (t) (ht : t ∈ S) : t ∈ Icc a b ∧ A 0 t = 0 := by
     simp only [S,Finset.mem_insert,Finset.mem_image,Finset.mem_univ,true_and] at ht
     rcases ht with rfl|⟨i,rfl⟩
-    · exact ⟨hx,by simp [A,K,div_mul_cancel₀ _ nz]⟩
+    · exact ⟨hx,by simp [A,K,f,div_mul_cancel₀ _ nz]⟩
     · have v : (L.eval (u i)) = f (u i) := Lagrange.eval_interpolate_at_node (f ∘ u) inj.injOn (Finset.mem_univ i)
-      exact ⟨mem i,by simp [A,v,W,Lagrange.eval_nodal_at_node]⟩
-  obtain ⟨y,_,_,hy,Y⟩ := between_zeros A m C₀ D (S.orderEmbOfFin card)
+      exact ⟨mem i,by simp [A,v,W,Lagrange.eval_nodal_at_node,f]⟩
+  obtain ⟨y,_,_,hy,Y⟩ := exercise_5_3_11_a A m C₀ D (S.orderEmbOfFin card)
     (S.orderEmbOfFin card).strictMono (fun i => (roots _ (S.orderEmbOfFin_mem card i)).1)
     (fun i => (roots _ (S.orderEmbOfFin_mem card i)).2)
-  have e : iteratedDerivWithin m f (Icc a b) y = K*m.factorial := by
+  have e : F m y = K*m.factorial := by
     simpa [A,Z,W,nodal_top,sub_eq_zero] using Y
   refine ⟨y,hy hm,?_⟩
   rw [e,mul_div_cancel_right₀ _ (show (m.factorial:ℝ) ≠ 0 by positivity),
     ← interpolant_eval u f x,← Lagrange.eval_nodal]
   exact (div_mul_cancel₀ _ nz).symm
+abbrev LagrangeErrorByRolle := @exercise_5_3_11_b
+
+-- 393:38-44 claim NodalRemainder | Apply Rolle to successive pairs of zeros of the residual and its derivatives.
+theorem p393_l38 (ab : a < b) (hm : 0 < m) {u : Fin m → ℝ}
+    (inj : Function.Injective u) (mem : ∀ i, u i ∈ Icc a b)
+    {f : ℝ → ℝ} (h : ContDiffOn ℝ m f (Icc a b)) (x : ℝ) (hx : x ∈ Icc a b) :
+    ∃ y ∈ Ioo a b, f x - interpolant u f x =
+      iteratedDerivWithin m f (Icc a b) y / m.factorial * ∏ i, (x-u i) := by
+  have uD := uniqueDiffOn_Icc ab
+  have d (j : ℕ) (hj : j < m) (t : ℝ) (ht : t ∈ Ioo a b) :
+      HasDerivAt (iteratedDerivWithin j f (Icc a b))
+        (iteratedDerivWithin (j+1) f (Icc a b) t) t := by
+    rw [iteratedDerivWithin_succ]
+    exact ((h.differentiableOn_iteratedDerivWithin (m := j) (by exact_mod_cast hj)
+      uD) t (Ioo_subset_Icc_self ht)).hasDerivWithinAt.hasDerivAt (Icc_mem_nhds ht.1 ht.2)
+  simpa only [iteratedDerivWithin_zero] using
+    exercise_5_3_11_b ab hm inj mem (fun i => iteratedDerivWithin i f (Icc a b))
+      (fun i hi => h.continuousOn_iteratedDerivWithin (by exact_mod_cast hi.le) uD) d x hx
 abbrev NodalRemainder := @p393_l38
 
 -- 393:85-394:7 exercise NodalQuadratureBound | Bound the absolute residual before integration; the intermediate point need not vary measurably.

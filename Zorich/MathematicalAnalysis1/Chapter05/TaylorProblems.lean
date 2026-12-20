@@ -1,3 +1,4 @@
+import Zorich.MathematicalAnalysis1.Chapter03.Tests
 import Zorich.MathematicalAnalysis1.Chapter05.Taylor
 import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
 import Mathlib.LinearAlgebra.Lagrange
@@ -23,10 +24,187 @@ theorem example_5_3_11 (h : |x| ≤ 1) :
     (abs_nonneg _)) ?_
   norm_num [Nat.factorial]
 
--- 248:26-32 open example example_5_3_12 | Need tangent jet 0,1,0,2 and Peano error o(x³), taking the cosine denominator locally nonzero.
--- 248:33-70 open example example_5_3_13 | For positive α compare log cos(1/n^α) with −1/(2n^(2α)), proving convergence exactly for α>1/2.
--- 248:71-249:56 open example example_5_3_14 | Compose the existing cosine and log estimates through degree six to justify O(x⁸); coefficients −1/2,−1/12,−1/45.
--- 249:57-84 open example example_5_3_15 | Recover the zero-through-six log-cosine jet 0,0,−1,0,−2,0,−16 by coefficient uniqueness rather than repeated differentiation.
+private lemma mulContinuousBound {g h : ℝ → ℝ} (b : f =O[𝓝 0] g) (c : ContinuousAt h 0) :
+    (fun t => f t * h t) =O[𝓝 0] g := by
+  simpa only [mul_one] using b.mul (c.tendsto.isBigO_one ℝ)
+
+private lemma readJet {n : ℕ} (c : ℕ → ℝ) (hc : ContDiffAt ℝ n f 0)
+    (h : (fun x => f x - ∑ i ∈ Finset.range (n+1), c i * x^i)
+      =o[𝓝 0] (fun x => x^n)) (k : ℕ) (hk : k ≤ n) :
+    iteratedDeriv k f 0 = c k * k.factorial := by
+  obtain ⟨s,hs,d⟩ := hc.contDiffOn le_rfl (by simp)
+  obtain ⟨r,hr,sub⟩ := Metric.mem_nhds_iff.mp hs
+  let E := Metric.ball (0:ℝ) r
+  have he : E ∈ 𝓝 (0:ℝ) := Metric.ball_mem_nhds _ hr
+  have ha : (0:ℝ) ∈ E := Metric.mem_ball_self hr
+  have l : approach E 0 = 𝓝[≠] (0:ℝ) :=
+    nhdsWithin_inter_of_mem (mem_nhdsWithin_of_mem_nhds he)
+  have t := taylor_isLittleO (convex_ball _ _) ha (d.mono sub)
+  rw [nhdsWithin_eq_nhds.mpr he] at t
+  let b (i : ℕ) := iteratedDerivWithin i f E 0 / i.factorial
+  have hb : (fun x => f x - ∑ i ∈ Finset.range (n+1), b i * (x-0)^i)
+      =o[approach E 0] (fun x => (x-0)^n) := by
+    apply (t.mono nhdsWithin_le_nhds).congr_left
+    intro x
+    rw [taylor_within_apply]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro i _
+    simp only [smul_eq_mul,b]
+    ring
+  have acc : accum E 0 := by unfold accum; rw [l]; infer_instance
+  have e := proposition_5_3_3 acc b c hb (by
+    simpa only [sub_zero] using (h.mono (show approach E 0 ≤ 𝓝 0 from nhdsWithin_le_nhds))) k hk
+  unfold b at e
+  rw [iteratedDerivWithin_eq_iteratedDeriv (Metric.isOpen_ball.uniqueDiffOn)
+    (hc.of_le (by exact_mod_cast hk)) ha] at e
+  exact (div_eq_iff (by positivity : (k.factorial:ℝ) ≠ 0)).mp e
+
+-- 248:26-32 example TangentJet | Compute the jet without dividing by cosine away from zero.
+theorem example_5_3_12 :
+    (∀ k ≤ 3, iteratedDeriv k tan 0 = ([0,1,0,2] : List ℝ)[k]!) ∧
+    (fun x => tan x - (x + x^3/3)) =o[𝓝 0] (fun x => x^3) := by
+  have hc : ContinuousAt cos 0 := continuous_cos.continuousAt
+  have ne : cos 0 ≠ 0 := by simp
+  have s : (fun x => sin x - (x-x^3/6)) =O[𝓝 0] (fun x => x^5) := by
+    have h := p165_l76 1
+    norm_num [Finset.sum_range_succ,Nat.factorial] at h
+    apply h.congr_left
+    intro x
+    ring
+  have c : (fun x => cos x - (1-x^2/2)) =O[𝓝 0] (fun x => x^4) := by
+    have h := p165_l69 1
+    norm_num [Finset.sum_range_succ,Nat.factorial] at h
+    apply h.congr_left
+    intro x
+    ring
+  have d := mulContinuousBound (c.mul (isBigO_refl id (𝓝 (0:ℝ))))
+    (h := fun x => 1+x^2/3) (by fun_prop)
+  have e := (isBigO_refl (fun x : ℝ => x^5) (𝓝 0)).const_mul_left (1/6 : ℝ)
+  have num : (fun x => sin x - cos x*(x+x^3/3)) =O[𝓝 0] (fun x => x^5) := by
+    simp only [id, ← pow_succ] at d
+    apply ((s.sub d).add e).congr_left
+    intro x
+    ring
+  have r : (fun x => tan x - (x + x^3/3)) =o[𝓝 0] (fun x => x^3) := by
+    apply ((mulContinuousBound num (hc.inv₀ ne)).trans_isLittleO
+      (isLittleO_pow_pow (by decide : 3 < 5))).congr' _ EventuallyEq.rfl
+    filter_upwards [hc.eventually_ne ne] with x hx
+    change (sin x - cos x*(x+x^3/3)) * (cos x)⁻¹ = _
+    rw [tan_eq_sin_div_cos]
+    field_simp
+  refine ⟨?_,r⟩
+  let b (i : ℕ) := ([0,1,0,1/3] : List ℝ)[i]!
+  have h : (fun x => tan x - ∑ i ∈ Finset.range (3+1), b i * x^i)
+      =o[𝓝 0] (fun x => x^3) := by
+    apply r.congr_left
+    intro x
+    norm_num [b, Finset.sum_range_succ,List.getElem!_eq_getElem?_getD]
+    ring
+  intro k hk
+  rw [readJet b (contDiffAt_tan.mpr ne) h k hk]
+  interval_cases k <;> norm_num [b,Nat.factorial,List.getElem!_eq_getElem?_getD]
+
+-- 248:33-70 example LogCosineSeries | The negative terms have one sign, so ordered convergence is enough.
+theorem example_5_3_13 {p : ℝ} (hp : 0 < p) :
+    let u := fun n => log (cos (1 / rank n ^ p))
+    (u ~[atTop] (fun n => (-1/2) * (1 / rank n ^ (2*p)))) ∧ (conv u ↔ 1/2 < p) := by
+  intro u
+  have t : Tendsto (fun n => 1/(rank n)^p) atTop puncture :=
+    tendsto_nhdsWithin_iff.mpr
+      ⟨by simpa [one_div, Pi.inv_def, Function.comp_def] using
+          ((tendsto_rpow_atTop hp).comp rankTop).inv_tendsto_atTop,
+        .of_forall fun n => (one_div_pos.mpr (rpow_pos_of_pos (rank_pos n) p)).ne'⟩
+  have d := example_3_2_9_d.comp squareChange
+  have l : Tendsto (fun x : ℝ => log (cos x) / x^2) puncture (𝓝 (-1/2)) := by
+    have h := example_3_2_41.mul d
+    rw [mul_one] at h
+    apply h.congr'
+    filter_upwards [d.eventually (eventually_ne_nhds one_ne_zero)] with x hx
+    have hs : sin (x^2) ≠ 0 := fun e => hx (by simp [e])
+    change log (cos x) / sin (x^2) * (sin (x^2) / x^2) = _
+    rw [div_mul_div_cancel₀ hs]
+  have eq : u ~[atTop] (fun n => (-1/2) * (1 / rank n ^ (2*p))) := by
+    apply isEquivalent_of_tendsto_one
+    have h := (l.comp t).div_const (-1/2)
+    rw [div_self (by norm_num : (-1/2:ℝ) ≠ 0)] at h
+    apply h.congr
+    intro n
+    simp only [Function.comp_apply, Pi.div_apply, u, div_pow, one_pow,
+      mul_comm 2 p]
+    have hn := rpow_pos_of_pos (rank_pos n) p
+    rw [show rank n ^ (p * 2) = (rank n ^ p)^2 by rw [rpow_mul (rank_pos n).le, rpow_two]]
+    field_simp
+  refine ⟨eq,?_⟩
+  have bridge : conv u ↔ Summable u := by
+    refine ⟨fun ⟨v,hv⟩ => ?_,fun h => ⟨_,h.hasSum.tendsto_sum_nat⟩⟩
+    have neg : ∀ n, 0 ≤ -u n := by
+      intro n
+      apply neg_nonneg.mpr
+      unfold u
+      rw [← log_abs]
+      exact log_nonpos (abs_nonneg _) (abs_cos_le_one _)
+    have a := (positiveBridge neg).mp ⟨-v,by
+      change Tendsto (fun n => ∑ i ∈ Finset.range n, -u i) atTop (𝓝 (-v))
+      simpa only [Finset.sum_neg_distrib] using hv.neg⟩
+    simpa using a.neg
+  rw [bridge, eq.summable_iff_nat, summable_mul_left_iff (by norm_num : (-1/2:ℝ) ≠ 0),
+    ← positiveBridge (fun n => (one_div_pos.mpr (rpow_pos_of_pos (rank_pos n) (2*p))).le),
+    corollary_3_1_p]
+  constructor <;> intro h <;> linarith
+
+-- 248:71-249:56 example LogCosineExpansion | The inner increment is quadratic.
+theorem example_5_3_14 :
+    (fun x => log (cos x) - (-x^2/2 - x^4/12 - x^6/45)) =O[𝓝 0] (fun x => x^8) := by
+  let u (x : ℝ) := cos x - 1
+  let B (x : ℝ) := 1/24 - x^2/720
+  let A (x : ℝ) := -1/2 + x^2 * B x
+  let p (x : ℝ) := x^2 * A x
+  have small : u =O[𝓝 0] (fun x => x^2) := by
+    simpa [u] using p165_l69 0
+  have near : Tendsto u (𝓝 0) (𝓝 0) := by
+    simpa [u] using (continuous_cos.tendsto 0).sub_const 1
+  have l : (fun x => log (cos x) - (u x - u x^2/2 + u x^3/3)) =O[𝓝 0] (fun x => x^8) := by
+    have h := ((p165_l84 3).comp_tendsto near).trans (small.pow 4)
+    norm_num [Function.comp_def, Finset.sum_range_succ, ← pow_mul, u] at h
+    apply h.congr_left
+    intro x
+    unfold u
+    ring
+  have c : (fun x => u x - p x) =O[𝓝 0] (fun x => x^8) := by
+    have h := p165_l69 3
+    norm_num [Finset.sum_range_succ, Nat.factorial] at h
+    apply h.congr_left
+    intro x
+    unfold u p A B
+    ring
+  have d := mulContinuousBound c (h := fun x =>
+      1 - (u x+p x)/2 + (u x^2 + u x*p x + p x^2)/3) (by unfold u p A B; fun_prop)
+  have e := mulContinuousBound (isBigO_refl (fun x : ℝ => x^8) (𝓝 0))
+    (h := fun x => -1/1440 - B x^2/2 + B x*(A x^2-A x/2+1/4)/3)
+    (by unfold A B; fun_prop)
+  apply ((l.add d).add e).congr_left
+  intro x
+  unfold p A B
+  ring
+
+-- 249:57-84 example LogCosineJet | Recover the derivatives from the coefficients.
+theorem example_5_3_15 :
+    ∀ k ≤ 6, iteratedDeriv k (fun x => log (cos x)) 0 =
+      ([0,0,-1,0,-2,0,-16] : List ℝ)[k]! := by
+  let c (i : ℕ) := ([0,0,-1/2,0,-1/12,0,-1/45] : List ℝ)[i]!
+  have hc : ContDiffAt ℝ 6 (fun x => log (cos x)) 0 :=
+    contDiff_cos.contDiffAt.log (by simp)
+  have h : (fun x => log (cos x) - ∑ i ∈ Finset.range (6+1), c i * x^i)
+      =o[𝓝 0] (fun x => x^6) := by
+    apply (example_5_3_14.trans_isLittleO (isLittleO_pow_pow (by decide : 6 < 8))).congr_left
+    intro x
+    norm_num [Finset.sum_range_succ,c,List.getElem!_eq_getElem?_getD]
+    ring
+  intro k hk
+  rw [readJet c hc h k hk]
+  interval_cases k <;> norm_num [c,Nat.factorial,List.getElem!_eq_getElem?_getD]
+
 -- 249:85-250:28 example JetAntidifferentiation | Shifting derivative coefficients divides the kth coefficient by k+1.
 theorem example_5_3_16 (f : ℝ → ℝ) (k : ℕ) :
     iteratedDeriv (k+1) f 0/(k+1).factorial =
@@ -55,7 +233,49 @@ theorem exercise_5_3_1 (a b : ℝ) : (b-1/2-a = 0 ∧ 1/24-b/2 = 0) ↔
   · exact ⟨by linarith,by linarith,by linarith⟩
   exact ⟨by linarith [q.1],by linarith [q.1]⟩
 
--- 251:25-27 open exercise exercise_5_3_1_order | Transfer the polynomial cancellations to exact sixth order for the rational approximation of cosine, ruling out higher order.
+-- 251:25-27 exercise PadeExactOrder | The normalized error has a nonzero limit.
+theorem exercise_5_3_1_order :
+    let R := fun x : ℝ => cos x - (1 - 5*x^2/12)/(1+x^2/12)
+    Tendsto (fun x => R x / x^6) puncture (𝓝 (1/480)) ∧
+      ¬ R =o[puncture] (fun x => x^6) := by
+  intro R
+  let D (x : ℝ) := 1+x^2/12
+  have b : (fun x => cos x - (1 - x^2/2 + x^4/24 - x^6/720)) =O[𝓝 0] (fun x => x^8) := by
+    have h := p165_l69 3
+    norm_num [Finset.sum_range_succ, Nat.factorial] at h
+    apply h.congr_left
+    intro x
+    ring
+  have num : (fun x => D x * R x - 1/480*x^6) =O[𝓝 0] (fun x => x^8) := by
+    have t := mulContinuousBound b (h := D) (by unfold D; fun_prop)
+    apply (t.sub ((isBigO_refl (fun x : ℝ => x^8) (𝓝 0)).const_mul_left (1/8640 : ℝ))).congr_left
+    intro x
+    have pos : 0 < D x := by unfold D; positivity
+    change _ = D x * (cos x - (1 - 5*x^2/12)/D x) - 1/480*x^6
+    rw [mul_sub, mul_div_cancel₀ _ pos.ne']
+    unfold D
+    ring
+  have t : Tendsto (fun x => D x * R x / x^6) puncture (𝓝 (1/480)) := by
+    have e := (num.trans_isLittleO (isLittleO_pow_pow (by decide : 6 < 8))).tendsto_div_nhds_zero
+    have h := (e.mono_left (show puncture ≤ 𝓝 0 from nhdsWithin_le_nhds)).add_const (1/480:ℝ)
+    rw [zero_add] at h
+    apply h.congr'
+    filter_upwards [punctureNe] with x hx
+    field_simp
+    ring
+  have d : Tendsto D puncture (𝓝 1) := by
+    have c : Continuous D := by unfold D; fun_prop
+    simpa [D] using (c.tendsto 0).mono_left (show puncture ≤ 𝓝 0 from nhdsWithin_le_nhds)
+  have r : Tendsto (fun x => R x / x^6) puncture (𝓝 (1/480)) := by
+    have h := t.div d one_ne_zero
+    rw [div_one] at h
+    apply h.congr
+    intro x
+    have pos : 0 < D x := by unfold D; positivity
+    rw [Pi.div_apply,div_right_comm, mul_div_cancel_left₀ _ pos.ne']
+  exact ⟨r, fun h => (by norm_num : (1/480:ℝ) ≠ 0)
+    (tendsto_nhds_unique r h.tendsto_div_nhds_zero)⟩
+
 -- 251:28-30 open exercise exercise_5_3_2 | Show x(1/e−(x/(x+1))^x) tends to −1/(2e) at infinity by a second-order logarithm expansion.
 -- 251:31-32 exercise ExponentialTolerance | Degree ten suffices on the entire interval, including the center.
 theorem exercise_5_3_3 (hx : x ∈ Icc (-1:ℝ) 2) :
@@ -91,7 +311,44 @@ theorem exercise_5_3_4_b (e : ∀ x, f (-x) = -f x) (n : ℕ) :
   norm_num [smul_eq_mul] at k
   linarith
 
--- 251:36-38 open exercise exercise_5_3_5 | Use n!C bounds to force zero at each |x|<1 by geometric decay then extend to both endpoints by continuity.
+-- 251:36-38 exercise FactorialBoundUniqueness | Extend the interior conclusion by relative continuity.
+theorem exercise_5_3_5 (C : ℝ)
+    (hc : ContinuousOn f (Icc (-1) 1))
+    (hd : ∀ n : ℕ, ContDiffOn ℝ n f (Ioo (-1) 1))
+    (hz : ∀ n, iteratedDeriv n f 0 = 0)
+    (hb : ∀ n, ∀ t ∈ Ioo (-1:ℝ) 1, |iteratedDeriv n f t| ≤ n.factorial * C) :
+    EqOn f (fun _ => 0) (Icc (-1) 1) := by
+  have mem : (0 : ℝ) ∈ Ioo (-1) 1 := by simp
+  have van : EqOn f (fun _ => 0) (Ioo (-1) 1) := by
+    intro x hx
+    by_cases z : 0 = x
+    · subst x; simpa using hz 0
+    have sub : uIcc 0 x ⊆ Ioo (-1) 1 := ordConnected_Ioo.uIcc_subset mem hx
+    have hu : UniqueDiffOn ℝ (uIcc 0 x) := uniqueDiffOn_Icc (by grind)
+    have bound (n : ℕ) : |f x| ≤ C * |x|^(n+1) := by
+      obtain ⟨t,ht,e⟩ := taylor_mean_remainder_lagrange_iteratedDeriv (n := n) z
+        (by simpa using (hd (n+1)).mono sub)
+      have zero : taylorWithinEval f n (uIcc 0 x) 0 x = 0 := by
+        rw [taylor_within_apply]
+        apply Finset.sum_eq_zero
+        intro i _
+        rw [iteratedDerivWithin_eq_iteratedDeriv hu
+          ((hd i).contDiffAt (isOpen_Ioo.mem_nhds mem)) left_mem_uIcc, hz, smul_zero]
+      rw [zero,sub_zero,sub_zero] at e
+      rw [e,abs_div,abs_mul,abs_pow,abs_of_pos (by positivity : (0:ℝ)<(n+1).factorial),
+        div_le_iff₀ (by positivity)]
+      exact (mul_le_mul_of_nonneg_right (hb _ t (sub ⟨ht.1.le,ht.2.le⟩))
+        (by positivity : 0 ≤ |x|^(n+1))).trans_eq (by ring)
+    have lim := ((tendsto_pow_atTop_nhds_zero_of_lt_one (abs_nonneg x)
+      (abs_lt.mpr hx)).comp (tendsto_add_atTop_nat 1)).const_mul C
+    rw [mul_zero] at lim
+    exact abs_nonpos_iff.mp (ge_of_tendsto lim (Eventually.of_forall bound))
+  intro x hx
+  have hx' : x ∈ closure (Ioo (-1:ℝ) 1) := by rwa [closure_Ioo (by norm_num : (-1:ℝ) ≠ 1)]
+  letI := mem_closure_iff_nhdsWithin_neBot.mp hx'
+  exact tendsto_nhds_unique_of_eventuallyEq (hc x hx |>.mono Ioo_subset_Icc_self)
+    tendsto_const_nhds (eventually_mem_nhdsWithin.mono fun _ h => van h)
+
 -- 251:39-40 definition InfimalRate | Infimum of the absolute kth derivative on a nonempty subinterval.
 def p251_l39 (f : ℝ → ℝ) (I : Set ℝ) (k : ℕ) := sInf ((fun x => |iteratedDeriv k f x|) '' I)
 
@@ -191,7 +448,7 @@ theorem exercise_5_3_8_b : (∀ x, DifferentiableAt ℝ ripple x) ∧ ¬ Continu
 -- 252:36-38 open exercise exercise_5_3_9_c | Supply sharpness sequences for both constants, smoothing the alternating parabolic arcs for a twice differentiable whole-line witness.
 -- 252:39-47 open exercise exercise_5_3_9_d | Use 6(b), 9(b) and induction to establish finite intermediate suprema and Mₖ≤2^(k(p−k)/2)M₀^(1−k/p)Mₚ^(k/p).
 -- 252:48-57 open exercise exercise_5_3_10 | Resolve the order mismatch in rₙ and prove θ→1/(n+1) for the displayed degree n−1 error, requiring a nonzero derivative of order n+1 at the center.
--- 252:58-253:5 open exercise exercise_5_3_11_a | Repeated Rolle on n+1 distinct zeros must produce a zero of derivative n on the interval.
+-- See Chapter06.NodalError for exercise_5_3_11_a.
 -- 253:6-12 exercise InterpolationNodes | Use n distinct nodes for both index letters; degree strictly below n.
 theorem exercise_5_3_11_b_nodes {n : ℕ} (p : Fin n → ℝ) (h : Function.Injective p) (f : ℝ → ℝ) :
     ∃! P : Polynomial ℝ, P.degree < (Finset.univ : Finset (Fin n)).card ∧
@@ -201,8 +458,7 @@ theorem exercise_5_3_11_b_nodes {n : ℕ} (p : Fin n → ℝ) (h : Function.Inje
       Lagrange.eval_interpolate_at_node (f ∘ p) h.injOn (Finset.mem_univ _)⟩,?_⟩
   exact fun P hp => Lagrange.eq_interpolate_of_eval_eq (f ∘ p) h.injOn hp.1 fun i _ => hp.2 i
 
--- 253:6-12 open exercise exercise_5_3_11_b | Lagrange remainder ∏(x−xᵢ) f⁽ⁿ⁾(ξ)/n! for n distinct nodes; p and n are mixed in the source.
--- 253:13-15 open exercise exercise_5_3_11_c | Count zeros with positive multiplicities totaling n to obtain an order n−1 zero in the closed node hull.
+-- See Chapter06.NodalError for the Lagrange remainder and repeated nodes in 11(b,c).
 -- 253:16-28 open exercise exercise_5_3_11_d | Hermite interpolation must allow degree below n, not necessarily exactly n. Need unique matching jets and remainder with each factor raised to the node multiplicity, including one-node Taylor and all-simple Lagrange.
 -- 253:30-31 exercise PolynomialRolle | Distinct real roots bracket a derivative root.
 theorem exercise_5_3_12_a (P : Polynomial ℝ) (h : a < b) (p : P.eval a = 0) (q : P.eval b = 0) :
@@ -277,8 +533,43 @@ theorem p254_l09 (f : ℝ → ℝ) (x h k : ℝ) :
 -- 254:27-33 open exercise exercise_5_3_14_b | Bound deviation from the center derivative times the step product by the interior supremum oscillation times the product of absolute steps.
 -- 254:34-40 open exercise exercise_5_3_14_c | Establish the repeated-step quotient limit using pointwise nth differentiability rather than assuming continuity of derivative n.
 -- 254:41-56 open exercise exercise_5_3_14_d | For x³ sin(1/x) show the second difference ratio tends to zero while the derivative of the first derivative at zero fails to exist.
--- 255:4-17 open exercise exercise_5_3_15_a | At n=1 the reciprocal of (n−1)^α is undefined; for n≥2 use the mean value theorem to obtain strict comparison by the telescoping difference divided by α.
--- 255:18-22 open exercise exercise_5_3_15_b | Apply (a) with α=σ−1 after separating the first term to prove p-series convergence by telescoping, not by importing the criterion.
+-- 255:4-17 exercise ReciprocalPowerStep | One step from x to x+1, with x>0.
+theorem exercise_5_3_15_a {α : ℝ} (hα : 0 < α) (hx : 0 < x) :
+    1 / (x+1)^(α+1) < (1/x^α - 1/(x+1)^α) / α := by
+  have h (t : ℝ) (ht : x ≤ t) :
+      HasDerivAt (fun z => z^(-α)) (-α * t^(-α-1)) t :=
+    Real.hasDerivAt_rpow_const (Or.inl (hx.trans_le ht).ne')
+  obtain ⟨t,ht,e⟩ := exists_hasDerivAt_eq_slope (fun z => z^(-α))
+    (fun z => -α * z^(-α-1)) (show x < x+1 by linarith)
+    (fun z hz => (h z hz.1).continuousAt.continuousWithinAt) (fun z hz => h z hz.1.le)
+  have pt := hx.trans ht.1
+  rw [add_sub_cancel_left, div_one, show -α-1 = -(α+1) by ring,
+    rpow_neg pt.le, rpow_neg hx.le, rpow_neg (by linarith : 0 ≤ x+1)] at e
+  have b := one_div_lt_one_div_of_lt (rpow_pos_of_pos pt (α+1))
+    (rpow_lt_rpow pt.le ht.2 (by positivity))
+  rw [lt_div_iff₀ hα]
+  simp only [one_div] at b ⊢
+  nlinarith
+
+-- 255:18-22 exercise TelescopingPSeries | Bound all tails after the first term independently of the p-test.
+theorem exercise_5_3_15_b (σ : ℝ) (hσ : 1 < σ) :
+    conv (fun n => 1 / rank n ^ σ) := by
+  let α := σ-1
+  have hα : 0 < α := sub_pos.mpr hσ
+  let u (n : ℕ) := 1 / rank n ^ α
+  have hu (n) : 0 < u n := one_div_pos.mpr (rpow_pos_of_pos (rank_pos n) _)
+  have step (n) : 1 / rank (n+1) ^ σ ≤ (u n - u (n+1)) / α := by
+    have eq : rank (n+1) = rank n + 1 := by simp [rank]
+    simpa only [u,eq,show α+1 = σ by unfold α; ring] using
+      (exercise_5_3_15_a hα (rank_pos n)).le
+  rw [positiveBridge (fun n => (one_div_pos.mpr (rpow_pos_of_pos (rank_pos n) σ)).le),
+    ← summable_nat_add_iff 1]
+  apply summable_of_sum_range_le (c := u 0 / α) (fun n =>
+    (one_div_pos.mpr (rpow_pos_of_pos (rank_pos (n+1)) σ)).le)
+  intro N
+  apply (Finset.sum_le_sum (s := Finset.range N) (fun i _ => step i)).trans
+  rw [← Finset.sum_div, Finset.sum_range_sub']
+  exact div_le_div_of_nonneg_right (sub_le_self _ (hu N).le) hα.le
 
 abbrev SineTolerance := @example_5_3_11
 abbrev JetAntidifferentiation := @example_5_3_16
@@ -301,6 +592,14 @@ abbrev PolynomialTranslation := @exercise_5_3_13_a
 abbrev CornerWithoutJet := @exercise_5_3_13_b_obstruction
 abbrev FiniteDifference := @p254_l04
 abbrev SecondDifference := @p254_l09
+abbrev TangentJet := @example_5_3_12
+abbrev LogCosineSeries := @example_5_3_13
+abbrev LogCosineExpansion := @example_5_3_14
+abbrev LogCosineJet := @example_5_3_15
+abbrev PadeExactOrder := @exercise_5_3_1_order
+abbrev FactorialBoundUniqueness := @exercise_5_3_5
+abbrev ReciprocalPowerStep := @exercise_5_3_15_a
+abbrev TelescopingPSeries := @exercise_5_3_15_b
 
 end
 end Zorich.MathematicalAnalysis1.Chapter05

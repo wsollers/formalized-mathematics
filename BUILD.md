@@ -30,7 +30,7 @@ For a single book, pass its target to `lake build`.
 The [Lean workflow](.github/workflows/lean.yml) first runs
 `python scripts/check_build.py` (Python 3.11 or newer). This checks that
 each non-draft author library is a default target, that its imports reach every
-Lean module in its directory and that none import drafts. For Lebl, Trench and Hunter it also checks
+Lean module in its directory and that none import drafts. For Lebl, Trench, Hunter and Zorich it also checks
 for proof placeholders, matches manifest declarations and aliases to their
 files, reconciles open IDs with the issue lists and checks the links to
 corrections and counterexamples. An open source record can indicate a

@@ -91,7 +91,7 @@ def check_build(root, counts=None):
                     pending.append(imported)
         for name in sorted(modules.keys() - seen):
             yield f"{name}: unreachable from {author}.lean"
-        if author in {"Lebl", "Trench", "Hunter"}:
+        if author in {"Lebl", "Trench", "Hunter", "Zorich"}:
             for path, source in code.items():
                 if match := re.search(r"\b(sorry|admit|sorryAx|axiom)\b", source):
                     yield f"{path}: unexpected {match[0]}"
