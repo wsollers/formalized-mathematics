@@ -11,7 +11,15 @@
     {"id":"p038_l14","pdf":[38,38],"lines":[13,15],"issue":"If natural means the Euclidean distance specified on the same page, it is not the unit discrete distance on the integers. The topologies, not the distances, agree.","counterexample":"p038_l14_counterexample","correction":"p038_l14_corrected"},
     {"id":"example_2_5_1","pdf":[39,39],"lines":[15,24],"issue":"A real infimum is not specified on the empty family. Mathlib's infDist gives zero there, so the unrestricted real statement fails. Nonempty sets suffice, or use infEDist as in example_2_5_1_extended for the unrestricted extended-distance version.","counterexample":"example_2_5_1_counterexample","correction":"example_2_5_1_corrected"},
     {"id":"problem_2_5_202","pdf":[41,41],"lines":[47,48],"issue":"The empty carrier satisfies the proposed equivalence vacuously for its sole subset. The impossibility result requires a nonempty carrier.","counterexample":"problem_2_5_202_counterexample","correction":"problem_2_5_202_corrected"},
-    {"id":"problem_2_6_201_b","pdf":[45,45],"lines":[48,51],"issue":"With inclusive disjunction the plane subset contains an entire coordinate axis, precluding a clopen base. The separate exclusive reading (exactly one rational coordinate) uses diagonal cuts and does have a clopen base.","counterexample":"problem_2_6_201_b_counterexample","correction":"problem_2_6_201_b_exclusive"}
+    {"id":"problem_2_6_201_b","pdf":[45,45],"lines":[48,51],"issue":"With inclusive disjunction the plane subset contains an entire coordinate axis, precluding a clopen base. The separate exclusive reading (exactly one rational coordinate) uses diagonal cuts and does have a clopen base.","counterexample":"problem_2_6_201_b_counterexample","correction":"problem_2_6_201_b_exclusive"},
+    {"id":"problem_3_3_1","pdf":[57,57],"lines":[10,12],"issue":"The pairwise upper-bound axiom does not rule out the empty preorder. Under the book’s usual nonempty convention the corrected subsingleton criterion reduces to a singleton.","counterexample":"problem_3_3_1_counterexample","correction":"problem_3_3_1_corrected"},
+    {"id":"problem_3_3_3_b","pdf":[57,57],"lines":[15,15],"issue":"Universal comparison is antisymmetric on a singleton, and vacuously so on the empty carrier. Failure needs two distinct points.","counterexample":"problem_3_3_3_b_counterexample","correction":"problem_3_3_3_b_corrected"},
+    {"id":"problem_3_3_107","pdf":[58,58],"lines":[18,19],"issue":"A word not ending in the least letter and its extension by that letter are adjacent. The condition must exclude immediate extensions, not just pairs both ending in that letter.","counterexample":"problem_3_3_107_counterexample","correction":"problem_3_3_107_corrected"},
+    {"id":"p061_l43","pdf":[61,61],"lines":[43,44],"issue":"A base need only refine intersections. Use a point in a smaller base member to construct an upper index; the intersection itself can be absent.","counterexample":"p061_l43_counterexample","correction":"example_3_4_6_a"},
+    {"id":"problem_3_5_103_d","pdf":[64,64],"lines":[41,42],"issue":"The extra subbasic sets miss one. The sum still converges to one. Also declaring the closed interval open excludes this approach from the right.","counterexample":"problem_3_5_103_d_counterexample","correction":"problem_3_5_103_corrected"},
+    {"id":"problem_3_5_103_e","pdf":[64,64],"lines":[41,42],"issue":"The extra subbasic sets miss zero. Negative reciprocals still tend to zero unless the interval itself is also declared open.","counterexample":"problem_3_5_103_e_counterexample","correction":"problem_3_5_103_corrected"},
+    {"id":"problem_3_5_103_f","pdf":[64,64],"lines":[41,42],"issue":"The doubled sequence still tends to one because the added singletons contain no endpoint. Opening the interval as well changes this.","counterexample":"problem_3_5_103_f_counterexample","correction":"problem_3_5_103_corrected"},
+    {"id":"problem_3_5_203_b","pdf":[65,65],"lines":[12,13],"issue":"The net law at zero only forces some scalar radius. A unit disc with a single outlier as the least vector neighborhood of zero obstructs the radius one. Continuity of fixed dilations at zero suffices.","counterexample":"problem_3_5_203_b_counterexample","correction":"problem_3_5_203_b_corrected"}
   ],
   "exclusions": [
     {"pdf":[21,21],"lines":[1,14],"reason":"Introduction and detached column labels. Mathematical entries are located by their explanatory column."},
@@ -30,6 +38,15 @@
     {"pdf":[40,40],"lines":[5,9],"reason":"Detached or garbled labels; claims are indexed by their extracted formulas and descriptions."},
     {"pdf":[41,41],"lines":[1,12],"reason":"Detached problem and section labels; mathematical bodies follow the folio in extraction order."},
     {"pdf":[42,42],"lines":[35,39],"reason":"Comparison of terminology for local and global bases. The differing openness requirements are explicit in the definitions."},
-    {"pdf":[45,45],"lines":[1,14],"reason":"Detached labels for Problems 103–112 and 201–204; each body is recorded at its own lines."}
+    {"pdf":[45,45],"lines":[1,14],"reason":"Detached labels for Problems 103–112 and 201–204; each body is recorded at its own lines."},
+    {"pdf":[46,46],"lines":[32,34],"reason":"Motivating question about recovering a topology; the comparison results and counterexamples are recorded separately."},
+    {"pdf":[49,49],"lines":[1,10],"reason":"Detached exercise labels; the numbered records use the mathematical bodies."},
+    {"pdf":[50,50],"lines":[1,11],"reason":"Running heading and displaced problem labels. The corresponding items use body lines."},
+    {"pdf":[51,51],"lines":[10,36],"reason":"Recap of the sequence characterization and historical discussion of convergence methods. The mathematical comparisons have their own entries."},
+    {"pdf":[55,55],"lines":[1,15],"reason":"Detached numbering and running headings; the inventory follows the rendered problem numbers."},
+    {"pdf":[57,57],"lines":[1,7],"reason":"Column labels and folio, not independent claims."},
+    {"pdf":[58,58],"lines":[1,12],"reason":"Detached problem labels and heading; mathematical items are recorded at the body lines."},
+    {"pdf":[61,61],"lines":[33,37],"reason":"Commentary on arbitrary choices; the canonical construction avoiding them has its own entries."},
+    {"pdf":[63,63],"lines":[8,11],"reason":"Forward reference to a more general setting for arithmetic. The common-index laws are recorded here."}
   ]
 }

@@ -109,3 +109,68 @@ aliases do not count as extra source items.
   nonzero integer step. Allowing step zero as a generator would introduce
   all singletons and invalidate the nonclosed-union argument. Positive
   primes are `Nat.Prime`, including two, cast into the integer carrier.
+
+## Chapter 3
+
+- `Sequence X` has index `n : ℕ` standing for positive integer `n+1`.
+  `RealThresholdForEventuality` translates real cutoffs to natural
+  tails. Subsequences use `StrictMono` reindexings. Sequence, filter
+  and net limits name a point; the three uniqueness predicates add a
+  separate condition. Equality of convergent filters without specifying
+  their limits is a weaker test.
+- `FirstCountableAt` means countable generation of the neighborhood
+  filter. `ClosureSequential` is `FrechetUrysohnSpace`; it is stronger
+  than `SequentialSpace`. The reciprocal-tail line tests ordinary
+  neighborhoods away from zero and eventual containment of positive
+  reciprocals at zero. The compact T4 example uses ultrafilters on the
+  naturals; alternating disjoint layers of basic sets show that every
+  convergent sequence is eventually constant.
+- The density count uses `Finset.Ioc 0 n`, excluding the special point.
+  The measure variant requires null complement at the special point;
+  accumulation there is equivalent to nonzero mass away from it.
+  In the fan, a neighborhood omits finitely many points **in each**
+  block, not necessarily finitely many in total. The dyadic blocks
+  enumerate positive odd multiples of each power of two. The other
+  construction uses `Option ℕ+`, with `none` the added point.
+- A convergence rule need not come from a topology. The four laws of
+  §3.1 Problem 206 are distinct predicates; subsequence stability already
+  gives a closed-set construction. For Problem 207 the functions are
+  actual measurable real functions, not equivalence classes modulo null
+  sets. The proofs use any finite measure space, including the unit
+  interval with length measure.
+- `IsProperFilter` corresponds to `Filter` with `NeBot`. Larger families
+  are **smaller** in Mathlib's filter order, so convergence is `F ≤ 𝓝 x`.
+  A filterbase is nonempty, has nonempty members and refines pairwise
+  intersections. `DirectImages` takes the raw family of images; the
+  filter it generates is `Filter.map`. These are not interchangeable
+  for nonsurjective maps. Subspaces use subtypes with induced topology.
+  Duplication uses `Option X` with `some x` and `none` the two copies.
+- The book's poset is a `Preorder`, not a `PartialOrder`. Directedness
+  alone is pairwise; net indices additionally have `Nonempty`. Chains
+  compare distinct elements strictly, excluding mutual ties in a preorder.
+  The sibling examples use distinct people with a shared parent, making
+  the required existence of a sibling pair explicit. Words are lists
+  over `Fin 26`, ordered lexicographically with the least letter numbered
+  zero. In §3.3 Problem 201 the infima are ambient, including that of
+  the empty family. Problem 203 gives a full `OrderIso` in addition to
+  recording the book's injective monotone map convention.
+- Nets use `atTop`, including the threshold itself. For a filterbase,
+  later indices mean **smaller** sets. An associated net chooses one
+  element per member. A canonical index stores both the member and
+  any point of it, comparing only members. This recovers the generated
+  filter exactly, whereas a selection may strictly refine it. Upper
+  and lower limits are predicates on finite real candidates, not
+  totalized extrema.
+- Partitions of `[0,1]` are finite subsets containing both endpoints.
+  The Riemann value uses an independent mesh test over all admissible
+  tags. The net uses **refinement**, with arbitrary tag choices for each
+  partition. Sawtooth indices instead include *all* finite subsets.
+  Summing triangular tents on adjacent gaps gives the value zero outside
+  their union, including the empty and singleton cases.
+- The Fréchet series starts with weight `1/2` and compresses nonnegative
+  coordinates by `r/(1+r)`. Complex division is required to be defined
+  eventually, not just totalized. In the scalar-action problems the
+  scalar field has its usual topology; the vector carrier has an
+  independent topology with no continuity assumptions unless specified.
+  For §3.5 Problem 103, opening `[0,1]` itself is an extra generator,
+  distinct from the literal exterior-singleton refinement.

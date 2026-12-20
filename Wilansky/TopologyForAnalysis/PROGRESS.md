@@ -17,7 +17,13 @@ not successful proof checks. Wilansky is an opt-in draft library.
 | 2.5 | 91 | 4 | 2 | 97 |
 | 2.6 | 71 | 0 | 1 | 72 |
 | Chapter02, PDF 29–45, printed 9–25 | 289 | 18 | 8 | 315 |
-| Cumulative | 412 | 46 | 12 | 470 |
+| 3.1 | 88 | 9 | 0 | 97 |
+| 3.2 | 73 | 8 | 0 | 81 |
+| 3.3 | 71 | 11 | 3 | 85 |
+| 3.4 | 56 | 2 | 1 | 59 |
+| 3.5 | 33 | 0 | 4 | 37 |
+| Chapter03, PDF 46–65, printed 26–45 | 321 | 30 | 8 | 359 |
+| Cumulative | 733 | 76 | 20 | 829 |
 
 ## Chapter 1
 
@@ -66,6 +72,43 @@ Eight items remain open:
 - §2.6 Problem 201(b) fails for inclusive disjunction. The exclusive
   reading has its own proof draft.
 
+## Chapter 3
+
+Inspected all 20 rendered pages. The 22 modules are **uncompiled,
+unverified Lean drafts**. The inventory includes 114 numbered problems:
+41 ordinary, 50 in the 100 series and 23 in the 200 series. Subparts
+give 157 implemented and seven open records of kind `problem`; separate
+records cover definitions, hints, counterexamples and corrections.
+
+| Section | Ordinary | Supplementary |
+|---|---|---|
+| 3.1 | 1–12 | 101–110, 201–208 |
+| 3.2 | 1–16 | 101–111, 201–203 |
+| 3.3 | 1–11 | 101–112, 201–205 |
+| 3.4 | 1–2 | 101–109, 201–204 |
+| 3.5 | — | 101–108, 201–203 |
+
+PDF 46–64 use extraction-order line numbers, following problem bodies
+rather than displaced labels. PDF 65 has no usable text layer for most
+of the mathematics. All four entries there use visual rows: the running
+heading and folio share row 1; count nonempty text rows, not rules.
+Problem 108 occupies rows 2–4, 201 rows 5–8, 202 rows 9–11, and 203
+rows 12–13.
+
+Eight literal assertions remain open, each with a separate counterexample
+and a corrected statement or argument:
+
+- §3.3 Problems 1 and 3: the empty carrier affects discrete directedness;
+  a singleton suffices to defeat the universal-order assertion.
+- §3.3 Problem 107: appending the least letter gives an immediate
+  successor, even when the shorter word ends in a different letter.
+- §3.4 Example 6: a filterbase need not contain the intersection used in
+  the proposed index. The directedness proof uses a common refinement.
+- §3.5 Problem 103: all three proposed failures of convergence require
+  more than adjoining exterior singletons.
+- §3.5 Problem 203: the converse with radius one fails for an arbitrary
+  vector-space topology. The correction uses continuity of fixed dilations.
+
 [Issues and exclusions](coverage/issues.json) separate these source
-qualifications from proof verification. Chapters 3–14 and the appendix
-remain. Next: Chapter03, PDF 46–65, printed 26–45.
+qualifications from proof verification. Chapters 4–14 and the appendix
+remain. Next: Chapter04, PDF 66–84, printed 46–64.
