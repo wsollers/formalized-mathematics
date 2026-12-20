@@ -51,6 +51,31 @@ compile Lean locally.**
   and link any separately proved correction or counterexample. Continue
   to the next actionable record.
 
+## Write for a reader following the book
+
+- Make each coverage summary understandable on its own. State the result
+  in a complete sentence, then give the key reason it holds. Use the
+  author's terminology. Keep IDs, file paths and dependency lists in
+  their dedicated fields. Preserve the book's JSON layout.
+- In an open issue, say what has been proved, which step remains and why.
+  In progress notes, distinguish a new proof from an existing proof that
+  was extracted or linked to a deferred claim. Refer to the result by
+  its mathematical name and book location alongside its record ID.
+- In Lean, keep familiar mathematical symbols such as `U`, `z` and `ε`.
+  Give hypotheses, witnesses and intermediate conclusions meaningful
+  names such as `pointOutside`, `surroundingCycle`, `windingOne` and
+  `windingZero`. Use named intermediate steps where a reader would
+  otherwise have to unpack a chain of projections. Add a short comment
+  when the reason for a construction is easy to miss.
+
+For example, a reader should be able to follow Lebl's argument for
+`p102_l66` from the summary alone.
+
+> The complement of a simply connected planar domain in the Riemann sphere
+> is connected. If it were disconnected, the construction in §6.3.3 would
+> give a cycle in the domain with winding number one around a point outside
+> the domain. Simple connectivity forces that winding number to be zero.
+
 ## Submit and verify each fix
 
 1. Implement the proof and necessary helpers in the appropriate book.
