@@ -1,7 +1,16 @@
 {
   "open": [
     {"id":"exercise_1_1_4_circle","pdf":[16,16],"lines":[39,40],"issue":"The unit discrete metric from 1.1.2 has off-diagonal distance one. Distinct unit vectors have railway distance two, even for antipodes. This induces the discrete topology but is not that normalized metric.","counterexample":"exercise_1_1_4_circle_counterexample","correction":"exercise_1_1_4_circle_corrected"},
-    {"id":"exercise_1_2_12","pdf":[20,21],"lines":[38,5],"issue":"The listed intervals and endpoint rays are all empty on a singleton, so their unions omit the whole space. The correction uses all open rays as a subbasis, allowing the empty intersection.","counterexample":"exercise_1_2_12_counterexample","correction":"exercise_1_2_12_corrected"}
+    {"id":"exercise_1_2_12","pdf":[20,21],"lines":[38,5],"issue":"The listed intervals and endpoint rays are all empty on a singleton, so their unions omit the whole space. The correction uses all open rays as a subbasis, allowing the empty intersection.","counterexample":"exercise_1_2_12_counterexample","correction":"exercise_1_2_12_corrected"},
+    {"id":"figure_2_2","pdf":[32,32],"lines":[21,26],"issue":"A parametrized embedding and identification of its knot type with the depicted trefoil are missing."},
+    {"id":"figure_2_3","pdf":[32,32],"lines":[21,28],"issue":"The knot type of a concrete spatial embedding has not been matched to this diagram."},
+    {"id":"exercise_2_1_29","pdf":[33,33],"lines":[21,24],"issue":"A choice of stroke centerlines versus filled glyphs changes the topology; no complete planar realization and proof of all equivalence classes and separations is provided."},
+    {"id":"p046_l29","pdf":[46,47],"lines":[29,10],"issue":"The quotient construction alone does not prove a dimension theorem. A dimension notion and geometric hypotheses for the embedded pieces are needed."},
+    {"id":"figure_2_10","pdf":[47,47],"lines":[4,7],"issue":"No explicit pair of cap embeddings and homeomorphism from the resulting pushout to the torus has been constructed."},
+    {"id":"p047_l19","pdf":[47,47],"lines":[19,22],"issue":"The construction of a compact bordism with the required boundary and smooth structures is not formalized."},
+    {"id":"p047_l23_three","pdf":[47,47],"lines":[23,26],"issue":"The class of presentations and the three-dimensional existence theorem require additional manifold theory."},
+    {"id":"p047_l23_four","pdf":[47,47],"lines":[23,26],"issue":"No four-dimensional handle presentation or proof of existence has been supplied."},
+    {"id":"p048_l32","pdf":[48,48],"lines":[32,33],"issue":"The topological homeomorphism does not furnish smooth gluing data or an invariant excluding a diffeomorphism."}
   ],
   "exclusions": [
     {"pdf":[12,12],"lines":[3,9],"reason":"Introduction and notation; the limit criterion is inventoried with the sequence supplement."},
@@ -9,6 +18,14 @@
     {"pdf":[20,20],"lines":[24,25],"reason":"Historical attribution and bibliographical pointer only; no metrization criterion is stated here beyond the preceding claims."},
     {"pdf":[26,26],"lines":[25,29],"reason":"Terminological previews of later dual constructions, not definitions of those constructions."},
     {"pdf":[27,28],"lines":[43,5],"reason":"Geometric motivation for the finite ordinal; its order and cardinality are recorded separately."},
-    {"pdf":[28,28],"lines":[11,15],"reason":"Research-history note on arbitrary finite cardinalities. The actual two-point classification is exercise_1_4_22."}
+    {"pdf":[28,28],"lines":[11,15],"reason":"Research-history note on arbitrary finite cardinalities. The actual two-point classification is exercise_1_4_22."},
+    {"pdf":[29,29],"lines":[3,12],"reason":"Chapter overview and study advice; the individual universal properties are recorded below."},
+    {"pdf":[31,32],"lines":[28,4],"reason":"Naming convention for universal properties and default topology on subsets, already represented in the definitions."},
+    {"pdf":[32,32],"lines":[12,13],"reason":"Outlook on research about maps of spheres, without a stated result."},
+    {"pdf":[32,32],"lines":[23,25],"reason":"Knot-theory motivation and a bibliographical pointer; the two pictured knot types have their own records."},
+    {"pdf":[37,37],"lines":[39,41],"reason":"Duality here explains arrow reversal; the final topology and its mapping criterion are recorded independently."},
+    {"pdf":[44,44],"lines":[19,20],"reason":"The interval collapse repeats example_2_4_7, which is already stated using the collapse pushout."},
+    {"pdf":[45,46],"lines":[29,9],"reason":"Motivation for studying attaching maps; the seam diagram is figure_2_9."},
+    {"pdf":[46,46],"lines":[14,18],"reason":"Motivational remarks about cell resolutions without a particular approximation theorem; iteration of the extension criterion is p046_l13."}
   ]
 }

@@ -38,3 +38,34 @@ Neither status indicates successful elaboration.
   and the one-object category `SingleObj`. Order comparability means an
   arrow in at least one direction, unique in its hom-set. The vertices of
   the ordinal category `[n]` are `Fin (n + 1)`.
+
+## Chapter02
+
+- Use `TopologicalSpace.induced` and `coinduced`. The initial family
+  topology is an infimum; the final one is a supremum. In uniqueness
+  statements it suffices to quantify over tests in the carrier universe
+  (including the carrier with either topology). The composition criteria
+  `initial_test` and `final_test` also allow unrelated test universes.
+  Continuous arrows are bundled as `C(X,Y)` in the diagram statements.
+- Products and sums are dependent functions and tagged dependent pairs.
+  A pullback is an equality subtype of a product. Pushouts use `Quot`
+  on the generating pairs of a disjoint sum, not a relation assumed
+  transitive beforehand. `Collapse` is a pushout even for the empty set:
+  the added point survives. Descent by constancy assumes nonemptiness.
+- `Rn n` uses Euclidean length. `UnitSphere n` lies in `Rn (n+1)`;
+  `Rim n` is the sphere bounding `Disk n` and is empty for `n = 0`.
+  The interval and complex circle are Mathlib's `unitInterval` and
+  `Circle`. The cone uses the product model `Rn n × ℝ` for the ambient
+  topology. Real and complex projectivizations use the final topology
+  from nonzero vectors; no global topology on arbitrary lines is imposed.
+- The center cut in Exercise 43 retains two copies of the cut edge. A
+  Boolean labels the half, with a radial coordinate measured from that
+  edge. The sign of the twist does not affect its parity. The resulting
+  cylinders are classified intrinsically, not as links in ambient space.
+- A directed graph uses two endpoint functions and a discrete vertex
+  space. In surgery remove the embedded open-disk portion, preserving
+  the common rim via an embedding. This is not an assertion that the
+  ambient frontier always equals that rim. The two low-dimensional
+  families keep the embedding as a parameter; no unique homeomorphism
+  type is implied by the index alone. Smooth and global manifold
+  assertions are distinguished from the underlying quotient spaces.

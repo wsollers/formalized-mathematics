@@ -12,7 +12,12 @@ close a false original statement.
 | 1.3 | 32 | 3 | 0 | 35 |
 | 1.4 | 26 | 14 | 0 | 40 |
 | Chapter01, PDF 12–28, printed 1–17 | 150 | 24 | 2 | 176 |
-| Book to date | 150 | 24 | 2 | 176 |
+| 2.1 | 23 | 2 | 3 | 28 |
+| 2.2 | 28 | 0 | 0 | 28 |
+| 2.3 | 14 | 0 | 0 | 14 |
+| 2.4 | 59 | 5 | 6 | 70 |
+| Chapter02, PDF 29–49, printed 19–39 | 124 | 7 | 9 | 140 |
+| Book to date | 274 | 31 | 11 | 316 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -24,6 +29,16 @@ open. The following are recorded with refutations and repairs:
 - Exercise 12: the proposed unions miss the full singleton space. The
   corrected construction uses the usual ray subbasis.
 
+Chapter02 covers the universal properties of induced and coinduced
+topologies, products, pullbacks, sums, identifications and pushouts, with
+the cell and surgery supplements. Exercises 24–48 have 37 exercise records:
+36 drafts and one open (29, the planar alphabet classification). The eight
+other gaps concern the two individual knot diagrams, surgery dimension,
+the sphere-to-torus construction, bounding manifolds, three- and
+four-dimensional presentations, and the smooth exotic-sphere claim.
+Exercise 45's topological result is separate from that smooth claim.
+
 The detailed inventory and exclusions are in `coverage/manifest.json` and
-`coverage/issues.json`. Next: Chapter02, PDF 29–49. Chapters 02–11,
-including the outlook, are not yet included in the totals.
+`coverage/issues.json`. Across both chapters 88 of 91 exercise records have
+unverified drafts. Next: Chapter03, PDF 50–62. Chapters 03–11, including
+the outlook, are not yet included in the totals.

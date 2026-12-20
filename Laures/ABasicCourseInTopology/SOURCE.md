@@ -9,7 +9,7 @@ The PDF, rendered pages and text cache stay outside the repository.
 | Unit | PDF, inclusive | Printed labels checked |
 |---|---:|---:|
 | Chapter01 | 12–28 | 1–17 |
-| Chapter02 | 29–49 | — |
+| Chapter02 | 29–49 | 19–39 |
 | Chapter03 | 50–62 | — |
 | Chapter04 | 63–92 | — |
 | Chapter05 | 93–108 | — |
