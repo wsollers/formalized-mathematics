@@ -230,7 +230,77 @@ theorem p277_l42_obstruction : cuspFactor (-2) ≠ 4*exp (-1/2) := by
     show (-1:ℝ)/2+1/2 = 0 by norm_num,exp_zero,mul_one] at k
   linarith [exp_one_lt_d9]
 
--- 277:45-278:22 open claim p277_l45 | Check the zero-side limits of the function and right derivative and prove the two additive asymptotes with intercepts ±1 by the exponential remainder.
+-- The secant quotient of exp at zero is the coefficient of -1/x in the expansion.
+private lemma cuspTail {L : Filter ℝ} (small : Tendsto (fun x : ℝ => x⁻¹) L (𝓝 0))
+    (nonzero : ∀ᶠ x in L, x ≠ 0) :
+    Tendsto (fun x : ℝ => (x+2)*exp (-1/x) - (1+x)) L (𝓝 0) := by
+  have phase : Tendsto (fun x : ℝ => -x⁻¹) L (𝓝[≠] 0) := by
+    refine tendsto_nhdsWithin_iff.mpr ⟨by simpa only [neg_zero] using small.neg, ?_⟩
+    exact nonzero.mono fun _ distinct => neg_ne_zero.mpr (inv_ne_zero distinct)
+  have firstOrder : Tendsto (fun t => (exp t-1)/t) (𝓝[≠] 0) (𝓝 1) := by
+    simpa [smul_eq_mul, div_eq_inv_mul] using
+      hasDerivAt_iff_tendsto_slope_zero.mp (Real.hasDerivAt_exp 0)
+  have exponential : Tendsto (fun x : ℝ => exp (-x⁻¹)) L (𝓝 1) := by
+    simpa using (phase.mono_right nhdsWithin_le_nhds).exp
+  have remainder := ((exponential.const_mul 2).sub (firstOrder.comp phase)).sub_const 1
+  norm_num at remainder
+  apply remainder.congr'
+  filter_upwards [nonzero] with x distinct
+  simp only [Function.comp_apply, neg_div, one_div]
+  field_simp
+  ring
+
+-- 277:45-278:22 claim CuspAsymptotes | The right branch meets the origin tangentially; the tails have opposite offsets.
+theorem p277_l45 :
+    let graph := fun x : ℝ => |x+2| * exp (-1/x)
+    Tendsto graph (𝓝[<] 0) atTop ∧ Tendsto graph (𝓝[>] 0) (𝓝 0) ∧
+      Tendsto (fun x => graph x / x) (𝓝[>] 0) (𝓝 0) ∧
+      Tendsto (deriv graph) (𝓝[>] 0) (𝓝 0) ∧
+      definition_5_4_4 atBot graph (-1) (-1) ∧ definition_5_4_4 atTop graph 1 1 := by
+  intro graph
+  have prefactor : Tendsto (fun x : ℝ => |x+2|) (𝓝 0) (𝓝 2) := by
+    simpa using ((tendsto_id (x := 𝓝 (0:ℝ))).add_const 2).abs
+  have decay (n : ℕ) :
+      Tendsto (fun x : ℝ => (x⁻¹)^n * exp (-x⁻¹)) (𝓝[>] 0) (𝓝 0) :=
+    (tendsto_pow_mul_exp_neg_atTop_nhds_zero n).comp tendsto_inv_nhdsGT_zero
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · have growth := tendsto_exp_atTop.comp (tendsto_neg_atBot_atTop.comp
+      (tendsto_inv_nhdsLT_zero (𝕜 := ℝ)))
+    simpa only [graph, neg_div, one_div, Function.comp_def, mul_comm] using
+      growth.atTop_mul_pos (by norm_num : (0:ℝ) < 2) (prefactor.mono_left nhdsWithin_le_nhds)
+  · simpa [graph, neg_div, one_div] using
+      (prefactor.mono_left nhdsWithin_le_nhds).mul (decay 0)
+  · simpa only [graph, div_eq_mul_inv, neg_one_mul, pow_one, mul_zero, mul_assoc,
+      mul_left_comm, mul_comm] using (prefactor.mono_left nhdsWithin_le_nhds).mul (decay 1)
+  · have polynomial : Tendsto (fun x : ℝ => x^2+x+2) (𝓝[>] 0) (𝓝 2) := by
+      have continuous : Continuous (fun x : ℝ => x^2+x+2) := by fun_prop
+      simpa using (continuous.tendsto 0).mono_left nhdsWithin_le_nhds
+    have derivativeLimit := polynomial.mul (decay 2)
+    rw [mul_zero] at derivativeLimit
+    apply derivativeLimit.congr'
+    filter_upwards [self_mem_nhdsWithin] with x (positive : 0 < x)
+    have aboveBend : -2 < x := by linarith
+    have derivative := (example_5_4_27 positive.ne' aboveBend.ne').2.deriv
+    rw [if_neg aboveBend.not_gt] at derivative
+    unfold graph
+    rw [derivative]
+    simp only [cuspFactor, div_eq_mul_inv, neg_one_mul, inv_pow, mul_assoc]
+  · have left := cuspTail tendsto_inv_atBot_zero ((eventually_lt_atBot 0).mono fun _ h => h.ne)
+    unfold definition_5_4_4
+    have reflected := left.neg
+    rw [neg_zero] at reflected
+    apply reflected.congr'
+    filter_upwards [eventually_lt_atBot (-2:ℝ)] with x below
+    unfold graph
+    rw [abs_of_neg (show x+2 < 0 by linarith)]
+    ring
+  · have right := cuspTail tendsto_inv_atTop_zero ((eventually_gt_atTop 0).mono fun _ h => h.ne')
+    unfold definition_5_4_4
+    apply right.congr'
+    filter_upwards [eventually_gt_atTop (0:ℝ)] with x positive
+    unfold graph
+    rw [abs_of_pos (show 0 < x+2 by linarith), one_mul]
+
 -- 278:4-45 table CuspCurvature | Table 5.3: unreflected second derivative changes sign at 2/3; negate on the left of −2.
 theorem table_5_3 (hx : x ≠ 0) :
     HasDerivAt cuspFactor ((2-3*x)/x^4*exp (-1/x)) x ∧
@@ -296,6 +366,7 @@ abbrev PolarSpiral := @example_5_4_26
 abbrev CuspSignChart := @example_5_4_27
 abbrev CuspMagnitude := @p277_l42_corrected
 abbrev CuspMismatch := @p277_l42_obstruction
+abbrev CuspAsymptotes := @p277_l45
 abbrev CuspCurvature := @table_5_3
 abbrev RationalTrajectory := @example_5_4_28
 abbrev RationalTurningPoints := @table_5_4
