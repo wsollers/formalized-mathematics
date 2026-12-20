@@ -45,7 +45,14 @@ not successful proof checks. Wilansky is an opt-in draft library.
 | 7.3 | 52 | 5 | 4 | 61 |
 | 7.4 | 30 | 0 | 5 | 35 |
 | Chapter07, PDF 141–156, printed 121–136 | 200 | 18 | 12 | 230 |
-| Cumulative | 2005 | 162 | 63 | 2230 |
+| 8.1 | 106 | 9 | 4 | 119 |
+| 8.2 | 31 | 0 | 2 | 33 |
+| 8.3 | 87 | 1 | 2 | 90 |
+| 8.4 | 42 | 0 | 3 | 45 |
+| 8.5 | 63 | 4 | 5 | 72 |
+| 8.6 | 100 | 1 | 5 | 106 |
+| Chapter08, PDF 157–186, printed 137–166 | 429 | 15 | 21 | 465 |
+| Cumulative | 2434 | 177 | 84 | 2695 |
 
 ## Chapter 1
 
@@ -262,6 +269,46 @@ Twelve items remain open:
   The assertion equating the ultrafilter lemma with full choice over
   a choice-free foundation is not justified by the classical proofs.
 
+## Chapter 8
+
+The 30 pages use extraction-order locators, including continuations where
+the scan groups labels separately from their questions. The 47 modules
+are **uncompiled, unverified Lean drafts**. All 178 numbered problems
+are inventoried: 45 ordinary, 109 in the 100 series and 24 in the 200
+series. Of 259 records of kind `problem`, 238 are implemented, eight
+referenced and thirteen open. Notes, definitions, refutations and repairs
+are recorded separately.
+
+| Section | Ordinary | Supplementary |
+|---|---|---|
+| 8.1 | 1–10 | 101–132, 201–209 |
+| 8.2 | 1–5 | 101–106, 201 |
+| 8.3 | 1–5 | 101–125, 201–209 |
+| 8.4 | 1–4 | 101–108 |
+| 8.5 | 1–13 | 101–116, 201–203 |
+| 8.6 | 1–8 | 101–122, 201–202 |
+
+The 21 open records include original formulations with separate
+counterexamples or corrections:
+
+- §8.1: the cofinite hint in 107, the T1 restoration claim in 121,
+  compact opens versus compact clopens in 127, and intrinsic versus
+  ambient sequence escape in 130.
+- §8.2: the square codomain and simple-curve claims in 101 fail
+  independently. Injectivity and failure of embedding are retained.
+- §8.3: the nonmeasurable-set application of beta is not formalized;
+  the noncompactness conclusion in 207 needs a nonempty space.
+- §8.4: the two Bohr assertions lack a specified group model. The
+  no-point remark needs additional hypotheses on the original space.
+- §8.5: normality without T1 in 103 and 201, the singleton exceptions
+  in the product remark and 116, and the cardinal gap in 203. The
+  Tietze argument gives a strict continuum bound and a result under CH.
+- §8.6: nonemptiness of the finite locus, the two zero-set exclusions
+  (the empty set matters), and the empty intersection in 109. In 201
+  the comparison to the product of realcompactifications is unique
+  with dense range, and onto if either factor is realcompact. General
+  surjectivity over pairs of new points remains unresolved.
+
 See [the inventory](coverage/manifest.json) and [issues and exclusions](coverage/issues.json).
-Chapters 8–14 and the appendix remain. Next: Chapter08, PDF 157–186,
-printed 137–166.
+Chapters 9–14 and the appendix remain. Next: Chapter09, PDF 187–204,
+printed 167–184.

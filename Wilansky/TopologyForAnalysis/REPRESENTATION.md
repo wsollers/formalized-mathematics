@@ -355,3 +355,47 @@ aliases do not count as extra source items.
   a continuous interval function extends by constant endpoint values.
   The integral excludes a zero limit; the separate oscillation argument
   rules out convergence to *any* pointwise limit for the chosen sequence.
+
+## Chapter 8
+
+- `OnePoint X` is defined even for compact or non-Hausdorff `X`. At
+  infinity use complements of **closed compact** sets. The canonical
+  image is dense for a noncompact source; otherwise infinity is isolated.
+  Local compactness and separation are explicit in Hausdorff assertions.
+  `NoPointExtension x` first removes `x`; `restore x` is a bijection,
+  not automatically continuous. The figure eight is modelled by two
+  disjoint lines with a single shared infinity.
+- `Cube A` is the product of unit intervals indexed by `A`. The
+  canonical `Beta X` is the closure of the joint evaluation image for
+  all continuous interval tests; `eta` is the map into that closure.
+  It is an embedding for a Tychonoff space. The normal-space sequence
+  obstruction uses T4, whereas the obstruction to countable character
+  already holds for Tychonoff spaces. The two assertions are not
+  interchangeable.
+- `Compactification e` records compactness of the codomain, embedding
+  and dense range. `HausdorffCompactification` adds T2. `Dominates`
+  requires a continuous **surjection** commuting with the maps of the
+  same source; `EquivalentOver` uses a homeomorphism with this same
+  compatibility. Homeomorphic ambient spaces alone do not suffice.
+  Remainder sizes always refer to complements of ranges. In the
+  Hausdorff order, comparison maps carry remainders onto remainders.
+  The proof only uses Hausdorffness of the source compactification;
+  the indiscrete example shows why it cannot simply be dropped.
+- Real-valued tests are `ContinuousMap`s. `CStarEmbedded` restricts
+  the tests to bounded ones; `CEmbedded` does not. `KEmbedded` and
+  `RKEmbedded` quantify over compact Hausdorff and realcompact
+  Tychonoff targets respectively. Normality alone does not include T1.
+  The absolute retract test is for closed embeddings in T4 spaces.
+- `ExtendedRealTest` uses `OnePoint ℝ`, not a signed infinity.
+  `Upsilon X` is the subspace of `Beta X` where all those tests are
+  finite; the original copy is `upsilonMap`. Realcompactness compares
+  this locus with `range eta`. The two-end test in `EReal` and the
+  right-open interval test give the same locus. A zero family consists
+  of actual zero sets and need not be upward closed. A remainder
+  excluding zero sets is interpreted with **nonempty** zero sets.
+- In §8.6 Problem 201, point weight is the minimum size of a family
+  of opens isolating a point, not its local base size. The example
+  adds the all-true vertex to the countably supported part of a binary
+  cube indexed by the subsets of the reals. Singleton coordinates
+  isolate the vertex there, while any neighborhood base must cover all
+  coordinates. Realcompactification makes this example compact.
