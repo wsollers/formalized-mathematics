@@ -74,7 +74,62 @@ theorem example_5_4_25 : let f := fun x : ℝ => x+arctan (x^3-1)
   simpa [definition_5_4_4,f,Function.comp_def,add_comm,sub_eq_add_neg,add_assoc,add_left_comm] using
     ((tendsto_arctan_atTop.mono_right nhdsWithin_le_nhds).comp p).sub_const (π/2)
 
--- 274:20-21 open claim p274_l20 | Prove the common zero horizontal asymptote and divergence at both base-one roots in the corrected logarithm sketch.
+-- 274:20-21 claim LogBaseAsymptotes | Use the factorization in Fig. 5.19, not the conflicting opening display.
+theorem p274_l20 :
+    let graph := fun x : ℝ => logb (x^2-3*x+2) 2
+    definition_5_4_4 atBot graph 0 0 ∧ definition_5_4_4 atTop graph 0 0 ∧
+      p274_l16 graph ((3-√5)/2) ∧ p274_l16 graph ((3+√5)/2) := by
+  intro graph
+  let base (x : ℝ) := x^2-3*x+2
+  have factor (x : ℝ) : base x = (x-1)*(x-2) := by unfold base; ring
+  have horizontal {L : Filter ℝ} (grows : Tendsto base L atTop) :
+      definition_5_4_4 L graph 0 0 := by
+    simpa [definition_5_4_4, graph, logb, base, Function.comp_def] using
+      (tendsto_log_atTop.comp grows).const_div_atTop (log 2)
+  have leftTail (c : ℝ) : Tendsto (fun x : ℝ => x-c) atBot atBot := by
+    simpa only [sub_eq_add_neg, id_eq] using tendsto_atBot_add_const_right atBot (-c) tendsto_id
+  have rightTail (c : ℝ) : Tendsto (fun x : ℝ => x-c) atTop atTop := by
+    simpa only [sub_eq_add_neg, id_eq] using tendsto_atTop_add_const_right atTop (-c) tendsto_id
+  have vertical (root : ℝ) (baseOne : base root = 1) : p274_l16 graph root := by
+    have continuousBase : Continuous base := by unfold base; fun_prop
+    have approachesOne : Tendsto base (𝓝 root) (𝓝 1) := by
+      simpa only [baseOne] using continuousBase.tendsto root
+    -- The other solution of base x = 1 is 3 - root. Avoid it on a small neighborhood.
+    have distinct : root ≠ 3 - root := by
+      unfold base at baseOne
+      intro same
+      have midpoint : root = 3/2 := by linarith
+      rw [midpoint] at baseOne
+      norm_num at baseOne
+    have isolated : ∀ᶠ x in 𝓝[≠] root, log (base x) ≠ 0 := by
+      filter_upwards [self_mem_nhdsWithin,
+        mem_nhdsWithin_of_mem_nhds (isOpen_ne.eventually_mem distinct),
+        mem_nhdsWithin_of_mem_nhds (approachesOne.eventually (lt_mem_nhds zero_lt_one))]
+        with x (notRoot : x ≠ root) (notOther : x ≠ 3-root) positive
+      apply log_ne_zero_of_pos_of_ne_one positive
+      intro alsoOne
+      have product : (x-root)*(x-(3-root)) = 0 := by
+        unfold base at baseOne alsoOne
+        linear_combination alsoOne - baseOne
+      exact mul_ne_zero (sub_ne_zero.mpr notRoot) (sub_ne_zero.mpr notOther) product
+    have denominator : Tendsto (fun x => |log (base x)|) (𝓝[≠] root) (𝓝[>] 0) := by
+      refine tendsto_nhdsWithin_iff.mpr ⟨?_, isolated.mono fun _ nonzero => abs_pos.mpr nonzero⟩
+      simpa only [log_one, abs_zero] using
+        (approachesOne.log one_ne_zero).abs.mono_left (nhdsWithin_le_nhds (s := {root}ᶜ))
+    have divergence : Tendsto (fun x => |graph x|) (𝓝[≠] root) atTop := by
+      have numerator : 0 < log 2 := Real.log_pos (by norm_num)
+      simpa only [graph, base, logb, abs_div, abs_of_pos numerator, div_eq_mul_inv,
+        Function.comp_def] using (tendsto_inv_nhdsGT_zero.comp denominator).const_mul_atTop numerator
+    exact .inl (divergence.mono_left (nhdsLT_le_nhdsNE root))
+  have rootSquare := Real.sq_sqrt (show (0:ℝ) ≤ 5 by norm_num)
+  refine ⟨horizontal ?_, horizontal ?_, vertical _ ?_, vertical _ ?_⟩
+  · exact ((leftTail 1).atBot_mul_atBot₀ (leftTail 2)).congr fun x => (factor x).symm
+  · exact ((rightTail 1).atTop_mul_atTop₀ (rightTail 2)).congr fun x => (factor x).symm
+  · unfold base
+    linear_combination rootSquare / 4
+  · unfold base
+    linear_combination rootSquare / 4
+
 -- 274:22-36 claim AsymptoteExtraction | Recover both coefficients by limits at either end.
 theorem p274_l22 {L : Filter ℝ} {f : ℝ → ℝ} {m c : ℝ} (h : definition_5_4_4 L f c m)
     (e : L = atTop ∨ L = atBot) :
@@ -233,6 +288,7 @@ abbrev SquaredSineSketch := @example_5_4_24
 abbrev ObliqueAsymptote := @definition_5_4_4
 abbrev VerticalAsymptote := @p274_l16
 abbrev ShiftedArctangentSketch := @example_5_4_25
+abbrev LogBaseAsymptotes := @p274_l20
 abbrev AsymptoteExtraction := @p274_l22
 abbrev PolynomialAsymptoteStep := @p274_l37
 abbrev RepeatedLinearCoefficient := @p275_l28_obstruction
