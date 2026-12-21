@@ -142,10 +142,11 @@ private theorem polarCoordinates_step (m : ℕ) :
         (parameters 0 * cos (angles 0), packRadius m
           (parameters 0 * sin (angles 0), fun j : Fin m => angles j.succ)))))
   rw [ContinuousLinearEquiv.symm_apply_apply]
-  change _ = Fin.cons (parameters 0 * cos (angles 0))
+  change p522_l04 (parameters 0) angles = Fin.cons (parameters 0 * cos (angles 0))
     (polarCoordinates m (Fin.cons (parameters 0 * sin (angles 0)) (fun j : Fin m => angles j.succ)))
   simpa only [polarCoordinates, Fin.cons_zero, Fin.cons_succ] using splitCoordinates
 
+omit [CompleteSpace E] [CompleteSpace V] in
 private theorem packedBlockDerivative {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
     [FiniteDimensional ℝ E] [FiniteDimensional ℝ V]
     (pack : (E × V) ≃L[ℝ] W) (point : W) {first : E → E} {second : V → V}
@@ -167,7 +168,7 @@ private theorem polarDeterminant (m : ℕ) (parameters : Fin (m+1) → ℝ) :
   | zero =>
     have oneCoordinate : polarCoordinates 0 = id := by
       funext x i
-      have onlyIndex : i = 0 := Subsingleton.elim _ _
+      have onlyIndex : i = 0 := by omega
       simp [onlyIndex, polarCoordinates, p522_l04]
     rw [oneCoordinate, (hasFDerivAt_id (𝕜 := ℝ) parameters).fderiv]
     simp [ContinuousLinearMap.det]
