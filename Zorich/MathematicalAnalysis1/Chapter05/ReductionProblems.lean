@@ -360,7 +360,75 @@ theorem exercise_5_7_5_n (x α φ : ℝ) :
   have p : cos x = 2*cos (x/2)^2-1 := by simpa [mul_div_cancel₀] using cos_two_mul (x/2)
   rw [q,p,h]; linear_combination -2*cos (α/2)^2*(sin_sq_add_cos_sq φ)
 
--- 348:89-93 open claim p348_l89 | Supply the oriented primitive 3^(−1/4) F(k,2φ) in the cubic chart and extend across the allowed real branch.
+private theorem legendreRadicandPositive (modulus : k ∈ Ioo 0 1) (angle : ℝ) :
+    0 < 1 - k^2 * sin angle^2 := by
+  have squareSmall : k^2 < 1 := by nlinarith [modulus.1, modulus.2]
+  exact sub_pos.mpr (lt_of_le_of_lt (mul_le_of_le_one_right (sq_nonneg k)
+    (sin_sq_le_one angle)) squareSmall)
+
+-- Normalize both integrals at zero. The first-kind kernel stays regular
+-- even when the doubled angle crosses π/2.
+private theorem normalizedLegendreIntegrals (modulus : k ∈ Ioo 0 1) :
+    ∃ F E, p345_l44 k F E := by
+  let radical := fun t : ℝ => √(1 - k^2 * sin t^2)
+  have continuousRadical : Continuous radical := by unfold radical; fun_prop
+  have continuousKernel : Continuous (fun t => 1 / radical t) :=
+    continuous_const.div continuousRadical fun t =>
+      (sqrt_pos.mpr (legendreRadicandPositive modulus t)).ne'
+  refine ⟨fun t => ∫ s in (0 : ℝ)..t, 1 / radical s, fun t => ∫ s in (0 : ℝ)..t, radical s,
+    modulus, by simp, by simp, ?_, ?_⟩
+  · exact p327_l36 ordConnected_univ (mem_univ 0) continuousKernel.continuousOn
+  · exact p327_l36 ordConnected_univ (mem_univ 0) continuousRadical.continuousOn
+
+-- 348:89-93 Exercise 5(m). The positive tangent selects the increasing
+-- chart on the whole interval x > -1, with no change of sign at φ = π/4.
+theorem p348_l89 :
+    let k := √((2 + √3) / 4)
+    ∃ F E, p345_l44 k F E ∧
+      definition_5_7_1 (Ioi (-1))
+        (fun x => F (2 * arctan (√((x + 1) / √3))) / √(√3))
+        (fun x => 1 / √(1 + x^3)) := by
+  intro k
+  have modulusSquare : k^2 = (2 + √3) / 4 := sq_sqrt (by positivity)
+  have modulus : k ∈ Ioo 0 1 := by
+    have rootSmall : √(3 : ℝ) < 2 := by nlinarith [sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)]
+    exact ⟨by unfold k; positivity, by nlinarith⟩
+  obtain ⟨F, E, normalized⟩ := normalizedLegendreIntegrals modulus
+  refine ⟨F, E, normalized, ?_⟩
+  intro x inBranch
+  have argumentPositive : 0 < (x + 1) / √3 :=
+    div_pos (by linarith [mem_Ioi.mp inBranch]) (by positivity)
+  let u := √((x + 1) / √3)
+  have tangentPositive : 0 < u := sqrt_pos.mpr argumentPositive
+  have coordinate : √3 * u^2 - 1 = x := by
+    rw [show u^2 = (x + 1) / √3 from sq_sqrt argumentPositive.le]
+    field_simp <;> ring
+  let angle := 2 * arctan u
+  have kernelPositive := legendreRadicandPositive modulus angle
+  have chart := exercise_5_7_5_m (cos_arctan_pos u).ne'
+  rw [tan_arctan, coordinate, ← modulusSquare,
+    show cos (arctan u)^4 = (1 / (1 + u^2))^2 by
+      rw [← cos_sq_arctan]; ring] at chart
+  have radical :
+      √(1 + x^3) = √(√3) * √3 * u * (1 + u^2) * √(1 - k^2 * sin angle^2) := by
+    have productPositive : 0 < √(√3) * √3 * u * (1 + u^2) * √(1 - k^2 * sin angle^2) := by
+      positivity
+    apply (sqrt_eq_iff_mul_self_eq_of_pos productPositive).mpr
+    rw [← sq, mul_pow, mul_pow, mul_pow, mul_pow, sq_sqrt (sqrt_nonneg 3),
+      sq_sqrt (by norm_num : (0 : ℝ) ≤ 3), sq_sqrt kernelPositive.le]
+    field_simp at chart
+    unfold angle
+    linear_combination -chart
+  have tangentRate : HasDerivAt (fun t : ℝ => √((t + 1) / √3))
+      ((1 / √3) / (2 * u)) x :=
+    (((hasDerivAt_id' x).add_const 1).div_const (√3)).sqrt argumentPositive.ne'
+  have angleRate := ((example_5_2_11 u).comp x tangentRate).const_mul 2
+  have firstKindRate := hasDerivWithinAt_univ.mp (normalized.2.2.2.1 angle (mem_univ _))
+  apply HasDerivAt.hasDerivWithinAt
+  convert! (firstKindRate.comp x angleRate).div_const (√(√3)) using 1
+  rw [radical]
+  field_simp <;> ring
+
 -- 348:94-100 open claim p348_l94 | Verify the Jacobians giving F(1/√2,φ)/√2 and −√2 F(|cos(α/2)|,φ), including limiting parameters and reflected branches.
 
 abbrev NoResidualLogarithm := @exercise_5_7_1_a_obstruction
@@ -391,6 +459,7 @@ abbrev EllipticPowerRecurrence := @exercise_5_7_5_k_power
 abbrev EllipticPoleRecurrence := @exercise_5_7_5_k_pole
 abbrev ExceptionalPoleRecurrence := @p348_l66
 abbrev CubicLegendreChart := @exercise_5_7_5_m
+abbrev CubicLegendrePrimitive := @p348_l89
 abbrev TrigonometricLegendreCharts := @exercise_5_7_5_n
 
 end
