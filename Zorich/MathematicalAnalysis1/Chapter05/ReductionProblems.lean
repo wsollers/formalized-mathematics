@@ -300,9 +300,11 @@ private theorem exceptionalRoot (modulus : k ∈ Ioo 0 1)
     · linarith
   · constructor
     · rw [mul_one_div_cancel squarePositive.ne', sub_self, mul_zero]
-    · intro repeatedRoot
-      field_simp [squarePositive.ne'] at repeatedRoot
-      linarith
+    · have reciprocalLarge : 1 < 1 / k^2 := (one_lt_div squarePositive).mpr squareSmall
+      have slope : 1 - 2 * (1 + k^2) * (1 / k^2) + 3 * k^2 * (1 / k^2)^2 = 1 / k^2 - 1 := by
+        linear_combination (3 * (1 / k^2) - 2) * (mul_one_div_cancel squarePositive.ne')
+      rw [slope]
+      exact sub_ne_zero.mpr reciprocalLarge.ne'
 
 -- 348:66-77 Lower a pole of order m+1 to order at most m. At m=0
 -- the remainder is a linear combination of the two basic power integrands.
