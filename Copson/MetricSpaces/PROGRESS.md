@@ -29,7 +29,14 @@ refutations and repairs, not their aliases or helpers.
 | 49 | 25 | 0 | 1 | 26 |
 | 50–51 | 28 | 0 | 1 | 29 |
 | Chapter03, PDF 35–51 (printed 31–45) | 169 | 7 | 4 | 180 |
-| Book to date | 449 | 29 | 17 | 495 |
+| 52–54 | 26 | 2 | 2 | 30 |
+| 55–57 | 21 | 1 | 3 | 25 |
+| 58–60 | 26 | 1 | 0 | 27 |
+| 61–62 | 18 | 1 | 2 | 21 |
+| 63–65 (through section 37) | 20 | 2 | 0 | 22 |
+| 65–67 (exercises) | 38 | 0 | 2 | 40 |
+| Chapter04, PDF 52–67 (printed 46–61) | 149 | 7 | 9 | 165 |
+| Book to date | 598 | 36 | 26 | 660 |
 
 Chapter 1, sections 1–12: the scan has no exercises, problems, hints or
 solutions in this unit. The lettered set identities and numbered field
@@ -69,6 +76,21 @@ competitor, and Exercise 21's necessity direction for empty rectangles.
 The union theorem on PDF 39 and the other parts of both exercises have
 draft proofs.
 
-Next: Chapter04, PDF 52–67 (printed 46–61). The missing printed
-page 63 remains a Chapter05 source gap as specified in `SOURCE.md`.
+Chapter 4, sections 30–37: all twelve exercises are inventoried.
+Of 24 questions or subparts, 23 have draft proofs. Exercise 12(iii)
+is false for arbitrary carriers; a counterexample and an exact criterion
+are separate. Exercise 10 has a draft completeness proof. Its suggested
+tail construction is separately open: the raw intersection can be empty;
+the proof takes closure before intersection. There is no separate
+solution section in this unit.
+
+The other seven open records concern the unrestricted starting point
+in the accumulation construction, the first reciprocal in the open
+unit interval, two uses of strict nests, the empty space in Baire's
+theorem and two inferences from fixed-error approximations. Each has
+a counterexample and a repair in `coverage/issues.json`. The corrected
+approximation argument addresses both fixed-error inferences.
+
+Next: Chapter05, PDF 68–76 (printed 62, 64–71). The missing printed
+page 63 is a Chapter05 source gap as specified in `SOURCE.md`.
 **Lean was not run; all drafts are unverified.**

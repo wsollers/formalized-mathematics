@@ -16,7 +16,16 @@
     {"id":"p038_l29","pdf":[38,38],"lines":[29,35],"issue":"The empty set has no real distance infimum and Mathlib assigns zero, but its closure is empty.","counterexample":"p038_l29_counterexample","correction":"p038_l29_corrected"},
     {"id":"p042_l03","pdf":[42,42],"lines":[3,3],"issue":"The scan shows no closure bar on the last B. The resulting inclusion fails for a closed ray starting at one and the positive ray.","counterexample":"p042_l03_counterexample","correction":"p042_l03_corrected"},
     {"id":"exercise_3_10_ii","pdf":[49,49],"lines":[23,25],"issue":"An empty competitor has zero real infDist everywhere, so the other set need not lie in its region.","counterexample":"exercise_3_10_ii_counterexample","correction":"exercise_3_10_ii_corrected"},
-    {"id":"exercise_3_21_v","pdf":[51,51],"lines":[9,11],"issue":"An empty factor makes the product closed even when the other factor is not closed.","counterexample":"exercise_3_21_v_counterexample","correction":"exercise_3_21_v_corrected"}
+    {"id":"exercise_3_21_v","pdf":[51,51],"lines":[9,11],"issue":"An empty factor makes the product closed even when the other factor is not closed.","counterexample":"exercise_3_21_v_counterexample","correction":"exercise_3_21_v_corrected"},
+    {"id":"p052_l28","pdf":[52,53],"lines":[28,8],"issue":"The accumulation point itself may be a member. Starting there gives radius zero and no second point.","counterexample":"p052_l28_counterexample","correction":"p052_l28_corrected"},
+    {"id":"p054_l23","pdf":[54,54],"lines":[23,26],"issue":"Position one is the excluded endpoint one.","counterexample":"p054_l23_counterexample","correction":"p054_l23_corrected"},
+    {"id":"p056_l15","pdf":[56,56],"lines":[15,22],"issue":"Containment need not be proper. Even for nonconvergent Cauchy terms, the first two balls can both cover a short open interval.","counterexample":"p056_l15_counterexample","correction":"p056_l15_corrected"},
+    {"id":"p057_l02","pdf":[57,57],"lines":[2,3],"issue":"The empty metric space is complete and meagre.","counterexample":"p057_l02_counterexample","correction":"p057_l02_corrected"},
+    {"id":"p057_l16","pdf":[57,57],"lines":[16,23],"issue":"For a singleton space every positive closed ball is the whole space, even for the constant family of empty sets.","counterexample":"p057_l16_counterexample","correction":"p057_l16_corrected"},
+    {"id":"p061_l12","pdf":[61,61],"lines":[12,13],"issue":"Alternation between zero and one stays within two of zero without being Cauchy.","counterexample":"p061_l12_counterexample","correction":"p061_l12_corrected"},
+    {"id":"p061_l17","pdf":[61,61],"lines":[17,17],"issue":"A double-tolerance bound for a single tolerance does not imply convergence to that approximating limit.","counterexample":"p061_l17_counterexample","correction":"p061_l12_corrected"},
+    {"id":"exercise_4_10_hint","pdf":[66,66],"lines":[23,24],"issue":"Moving reciprocal singletons are Cauchy but their raw tail intersection is empty. Taking closure of each tail union yields the required limit.","counterexample":"exercise_4_10_hint_counterexample","correction":"exercise_4_10"},
+    {"id":"exercise_4_12_iii","pdf":[67,67],"lines":[13,14],"issue":"An empty factor makes the product complete independently of the other factor.","counterexample":"exercise_4_12_iii_counterexample","correction":"exercise_4_12_iii_corrected"}
   ],
   "exclusions": [
     {"pdf":[8,8],"lines":[2,14],"reason":"A partial bibliographic transition and discussion of scope. The discontinuity itself is recorded as p007_l25."},
@@ -28,6 +37,7 @@
     {"pdf":[35,35],"lines":[7,25],"reason":"Terminology and shorthand only, apart from the separate surface and complex-disc entries."},
     {"pdf":[40,41],"lines":[1,36],"reason":"Visually compared both pairs of scans. The same mathematical content on printed 34–35 is inventoried under PDF 38–39; the argument resumes on PDF 42."},
     {"pdf":[42,42],"lines":[22,27],"reason":"Notational variants and a restatement of the interior criterion already covered on PDF 36–38."},
-    {"pdf":[44,44],"lines":[21,24],"reason":"Letter conventions for open and closed sets only."}
+    {"pdf":[44,44],"lines":[21,24],"reason":"Letter conventions for open and closed sets only."},
+    {"pdf":[58,58],"lines":[27,28],"reason":"The change of letter style distinguishes classes from representatives. It adds no second notion of distance."}
   ]
 }

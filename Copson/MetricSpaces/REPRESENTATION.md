@@ -121,3 +121,43 @@ additional coverage. See `SOURCE.md` for the visual row convention.
   Exercise 21 uses the maximum product metric. Closure factors even
   for empty rectangles; the closedness criterion includes both empty
   factor alternatives explicitly.
+
+## Chapter 4
+
+- `Tendsto`, `CauchySeq` and `CompleteSpace` describe the ambient metric.
+  `CauchyFor` and `CompleteFor` state the same sequential criteria for
+  specific distance functions without changing a carrier's instances.
+  Positions still start at `n + 1`. Finite oscillation in the bounded
+  metric case is persistent separation at a fixed positive scale, with
+  a finite upper bound on all pair distances.
+- `StrictNest` uses proper inclusion of the closed balls themselves.
+  Shrinking radii alone do not ensure proper inclusion. The sufficiency
+  argument extracts a cofinal strict subnest or finds a stationary tail.
+  The closed-set version uses weak inclusion. `IsMeagre` is related to an
+  exact countable union, and the Baire conclusion requires an inhabitant.
+- The map `represented` takes Cauchy sequences to their limits after
+  embedding in `UniformSpace.Completion`. Its kernel is precisely
+  `Asymptotic`. The quotient equivalence, representative distance limit,
+  original copy and characterization of new points identify the forms of
+  completion without treating equivalent sequences as literally equal.
+- `SquareSequences` uses `lp` at exponent two. Finite support is a
+  subtype, not a restriction on the length of an array. Factorial
+  products use the original distance of each coordinate. The real
+  function case uses windows of radius `n + 1` and glues their limits.
+- Continuous interval functions use `C(Icc a b, ℝ)`. For the derivative
+  distance reuse Chapter 2's `SmoothInterval`, including the one-point
+  interval, whose derivative trace is zero. Polynomial incompleteness
+  and the integrated-square metric concern nondegenerate intervals
+  (`a < b`); on a singleton all traces are constant and the integral
+  cannot distinguish them. The root integral from Chapter 1 is the
+  pullback of `Lp ℝ 2` distance for Lebesgue measure on the interval.
+  The ramps have arbitrary interior transition point, with the exact
+  two-integral formula specialized to zero on `[-1,1]`.
+- Exercise 10 identifies Chapter 3's metric with Hausdorff distance.
+  Take the intersection of **closures** of the successive tail unions.
+  In Exercise 11 the analytic function is extended by zero outside the
+  open disc solely to represent a function on that disc uniquely.
+  `Radius` includes zero and excludes one; `circleAverage` is related
+  to the symmetric angular integral with its normalization explicit.
+  Exercise 12 uses the corresponding metric in each coordinate, and
+  the exact completeness criterion accounts for either factor being empty.
