@@ -99,3 +99,11 @@ import Copson.MetricSpaces.Chapter08.Inverse
 import Copson.MetricSpaces.Chapter08.Implicit
 import Copson.MetricSpaces.Chapter08.ImplicitEstimates
 import Copson.MetricSpaces.Chapter08.Increments
+import Copson.MetricSpaces.Chapter09.VectorSpaces
+import Copson.MetricSpaces.Chapter09.BanachExamples
+import Copson.MetricSpaces.Chapter09.InnerForms
+import Copson.MetricSpaces.Chapter09.Schwarz
+import Copson.MetricSpaces.Chapter09.ContinuousForms
+import Copson.MetricSpaces.Chapter09.InnerNorms
+import Copson.MetricSpaces.Chapter09.HilbertExamples
+import Copson.MetricSpaces.Chapter09.Topologies

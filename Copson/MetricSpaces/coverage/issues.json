@@ -72,7 +72,12 @@
     {"id":"p138_l15","pdf":[138,138],"lines":[15,16],"issue":"Equal bounds give zero. The inverse theorem can enlarge the upper bound without changing the guaranteed target interval.","counterexample":"p138_l15_counterexample","correction":"p138_l15_corrected"},
     {"id":"p140_l16_strict","pdf":[140,140],"lines":[16,23],"issue":"For equal states the left and right sides both vanish. Strictness holds for distinct states and a weak bound suffices for contraction.","counterexample":"p140_l16_counterexample","correction":"p140_l21"},
     {"id":"p140_l24","pdf":[140,140],"lines":[24,25],"issue":"Read literally the second state has no size restriction. A normalized scalar system with quadratic residual violates this even at the first state zero. The preceding row estimates require both states to be small.","counterexample":"p140_l24_counterexample","correction":"p140_l19"},
-    {"id":"p141_l26","pdf":[141,141],"lines":[26,28],"issue":"The selected intermediate point need not vary continuously. A normalized two-parameter polynomial equation permits a coefficient jump at any chosen nonzero step, however small. Only convergence as the increments shrink is needed.","counterexample":"p141_l26_counterexample","correction":"p141_l26_corrected"}
+    {"id":"p141_l26","pdf":[141,141],"lines":[26,28],"issue":"The selected intermediate point need not vary continuously. A normalized two-parameter polynomial equation permits a coefficient jump at any chosen nonzero step, however small. Only convergence as the increments shrink is needed.","counterexample":"p141_l26_counterexample","correction":"p141_l26_corrected"},
+    {"id":"p144_l03","pdf":[144,144],"lines":[3,4],"issue":"The visible norm display lacks the inner exponent p. At p = 2 the harmonic vector has no finite sum of moduli, and p144_l03_scaling disproves homogeneity even on finite support.","counterexample":"p144_l03_counterexample","correction":"p144_l03_corrected"},
+    {"id":"p145_l12","pdf":[145,145],"lines":[12,12],"issue":"On a real space the four conditions do not constrain the imaginary alternating part. Weight two on the real plane violates the bound. The complex-scalar theorem and real-part variant p145_l12_real are separate.","counterexample":"p145_l12_counterexample","correction":"p145_l12_corrected"},
+    {"id":"p145_l13","pdf":[145,145],"lines":[13,13],"issue":"For real scalars the usual complex pairing on the plane attains equality on the independent pair i and 1. See also p145_l13_real for the criterion using the real part.","counterexample":"p145_l13_counterexample","correction":"p145_l13_corrected"},
+    {"id":"p145_l21","pdf":[145,145],"lines":[21,22],"issue":"If the endpoints coincide, nonzero continuous traces can have zero diagonal integral. The unquotiented function example needs a positive-length interval.","counterexample":"p145_l21_counterexample","correction":"p145_l21_corrected"},
+    {"id":"p145_l30","pdf":[145,145],"lines":[30,30],"issue":"The intermediate modulus estimate can exceed the squared sum of lengths over real scalars. The conclusion survives by p145_l31_real without the modulus step.","counterexample":"p145_l30_counterexample","correction":"p145_l30_corrected"}
   ],
   "exclusions": [
     {"pdf":[8,8],"lines":[2,14],"reason":"A partial bibliographic transition and discussion of scope. The discontinuity itself is recorded as p007_l25."},
@@ -100,6 +105,12 @@
     {"pdf":[109,109],"lines":[15,17],"reason":"The reference to real-variable specializations introduces no new assertion beyond the metric statements."},
     {"pdf":[134,134],"lines":[2,4],"reason":"Conclusion of the small-parameter Fredholm proof already inventoried at p133_l03."},
     {"pdf":[134,134],"lines":[20,22],"reason":"The Volterra construction reuses the same interval space, completeness and metric as p133_l08 through p133_l10."},
-    {"pdf":[138,138],"lines":[21,23],"reason":"Restatement of the local inverse conclusion p137_l28 after checking the displacement bound."}
+    {"pdf":[138,138],"lines":[21,23],"reason":"Restatement of the local inverse conclusion p137_l28 after checking the displacement bound."},
+    {"pdf":[142,142],"lines":[4,11],"reason":"Orientation to the algebraic assumptions of earlier examples; the group and scalar laws follow separately."},
+    {"pdf":[144,144],"lines":[10,12],"reason":"Retrospective comment on terminology in previous chapters, not another example."},
+    {"pdf":[144,144],"lines":[20,22],"reason":"Alternative name for the scalar product, not an additional operation."},
+    {"pdf":[146,146],"lines":[14,17],"reason":"Historical attribution after the completeness assertion p146_l14; no quadratic form or equation is specified."},
+    {"pdf":[147,147],"lines":[3,7],"reason":"Transition between the vector space examples and the topological formulation."},
+    {"pdf":[147,147],"lines":[21,22],"reason":"Name of the field; the mathematical definitions and nonmetrizable example have separate entries."}
   ]
 }

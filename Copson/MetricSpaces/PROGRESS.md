@@ -67,7 +67,11 @@ refutations and repairs, not their aliases or helpers.
 | 136–138 | 27 | 1 | 3 | 31 |
 | 139–141 | 44 | 0 | 3 | 47 |
 | Chapter08, PDF 116–141 (printed 111–136) | 293 | 11 | 22 | 326 |
-| Book to date | 1431 | 79 | 73 | 1583 |
+| 142–144 (section 83) | 31 | 10 | 1 | 42 |
+| 144–146 (section 84) | 49 | 5 | 4 | 58 |
+| 147 (section 85) | 10 | 3 | 0 | 13 |
+| Chapter09, PDF 142–147 (printed 137–142) | 90 | 18 | 5 | 113 |
+| **Book, Chapters 1–9** | **1521** | **97** | **78** | **1696** |
 
 Chapter 1, sections 1–12: the scan has no exercises, problems, hints or
 solutions in this unit. The lettered set identities and numbered field
@@ -185,5 +189,60 @@ equal secant bounds, equal or unrestricted states and the continuity of
 arbitrary intermediate-point selections. They remain open **as stated**;
 the corrections do not replace them in the inventory.
 
-Next: Chapter09, PDF 142–147 (printed 137–142).
-**Lean was not run; all drafts are unverified.**
+Chapter 9, sections 83–85: all six pages were inspected. The real
+triple example continues from PDF 142 to 143. The sequence examples
+continue onto PDF 144, which also starts section 84. The chapter ends
+on PDF 147 with nonmetrizability. There are **no exercises, problems,
+hints or solutions** in this unit. The numbered lists specify laws.
+
+Five original readings remain open with counterexamples and corrections:
+
+- `p144_l03`: the visible sequence norm omits the power inside the sum.
+  One example obstructs convergence and another obstructs homogeneity.
+- `p145_l12`, `p145_l13`, `p145_l30`: for complex-valued pairings on
+  **real** vector spaces, the modulus bound, the equality criterion
+  and the intermediate modulus estimate need not hold. The real-part
+  proofs recover the norm and triangle inequality. The full modulus
+  arguments work for complex scalars.
+- `p145_l21`: on a singleton interval the integral cannot distinguish
+  continuous traces. Positive length suffices; the later L² quotient
+  needs no such restriction.
+
+## Final reconciliation
+
+| Chapter | Exercise labels | Questions or subparts | Drafted | Open as stated |
+|---|---|---:|---:|---|
+| 1 | none | 0 | 0 | — |
+| 2 | 1–8 | 12 | 12 | — |
+| 3 | 1–21 | 49 | 47 | 10(ii), 21(v) |
+| 4 | 1–12 | 24 | 23 | 12(iii) |
+| 5 | 1–8 | 10 | 10 | — |
+| 6 | 1–12 | 14 | 13 | 8(ii) |
+| 7 | 1–18 | 44 | 41 | 15(ii), 16(ii), 18(v) |
+| 8–9 | none | 0 | 0 | — |
+| **Total** | **79** | **153** | **146** | **7** |
+
+The visible labels are consecutive within each exercise list. The count
+uses `kind: exercise`, not every record with an `exercise_` ID. The 42
+additional records comprise 17 definitions, seven supporting claims,
+two constructions, eight counterexamples and eight corrections. The
+separate gap `exercise_4_10_hint` concerns a construction, not the result
+of Exercise 4.10. Thus the 195 exercise-related records comprise 185
+implemented, two referenced and eight open. All seven open questions
+and the hint have counterexamples and linked repairs.
+
+The 1,696 records have unique IDs. The 78 open entries match
+`coverage/issues.json`: 76 have counterexample and correction links,
+including the eight exercise-related gaps; two are source gaps. The
+32 exclusions are not counted as items. The book imports all 109
+chapter modules directly.
+
+This is coverage of the **available scan**, not a claim about unseen
+material. PDF 5–147 has 143 page images and 141 distinct printed
+folios. PDF 40–41 repeat printed 34–35 and were counted only at PDF
+38–39. The break between PDF 7 and 8 (`p007_l25`) and **missing printed
+63** between PDF 68 and 69 (`p068_l31`) remain unresolved. No missing
+claims were inferred. PDF 1–4 and 148–149 are navigation, not additional
+units. There is no next chapter in this source.
+
+**Copson remains opt-in. Lean was not run and all drafts remain unverified.**

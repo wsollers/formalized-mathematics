@@ -324,3 +324,38 @@ additional coverage. See `SOURCE.md` for the visual row convention.
   product metric describes neighborhoods. Rowwise Rolle witnesses
   may differ; convergence of their evaluation points as increments
   vanish does not require continuous choices.
+
+## Chapter 9
+
+- `AddCommGroup` and `Module` supply the algebra. The scalar laws use
+  `RCLike` for the real and complex cases. `NormLaws` is `NormedSpace.Core`:
+  no metric is needed to state it. The induced distance satisfies
+  Chapter 2's `IsMetric`. `IsBanach` and `IsHilbert` use `CompleteSpace`
+  with the norm and inner product structures respectively.
+- Real and complex triples use `EuclideanSpace` with coordinates
+  `0, 1, 2`. Sequence index `n` represents position `n + 1`. Reuse the
+  bounded, power and square spaces of Chapters 2 and 4 and the Chapter 7
+  power membership test, including exponent one. In `p144_l03_corrected`
+  the summand is the **p-th power** of the modulus. The display without
+  that exponent is separately open.
+- `IsInnerForm` takes a scalar embedding into `ℂ`. It is linear in its
+  **first** argument, so the standard complex example uses `inner ℂ y x`
+  for the pair `(x,y)`. The diagonal is real by conjugate symmetry.
+  `complexCore` reverses arguments; `realCore` also takes the real part.
+  Neither presupposes a norm. For a real scalar action, the stated laws
+  permit an imaginary alternating part. The real-part versions of
+  Schwarz and its equality criterion apply even then. Dependence means
+  failure of `LinearIndependent` for the two indexed vectors, including
+  either zero vector.
+- Continuous traces on `Icc a b` have their usual uniform norm. Their
+  integral pairing is a separate form obtained via `ContinuousMap.toLp`,
+  definite on actual traces for `a < b`. `projIcc` only supplies total
+  integrands. `IntervalSquareClasses` uses Chapter 4's `intervalVolume`
+  and `Lp ℂ 2`; equality and operations on representatives are almost
+  everywhere. Every class has a measurable representative. A null
+  interval gives one class, unlike the unquotiented continuous traces.
+- `IsTopologyFamily` uses a set of sets and `Set.sUnion`, including the
+  empty family. Its bridge constructs `TopologicalSpace` with exactly
+  those opens. Metrizability compares all opens for a candidate metric
+  with those of the given topology. The indiscrete topology on `Bool`
+  supplies the nonmetrizable example, without changing global instances.
