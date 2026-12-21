@@ -1,5 +1,6 @@
 import Zorich.MathematicalAnalysis1.Chapter05.AlgebraicPrimitives
 import Zorich.MathematicalAnalysis1.Chapter04.Alternants
+import Mathlib.RingTheory.Polynomial.UniqueFactorization
 
 namespace Zorich.MathematicalAnalysis1.Chapter05
 noncomputable section
@@ -248,7 +249,172 @@ theorem exercise_5_7_5_h (p : C+x*D ≠ 0) (q : C-x*D ≠ 0) (r y : ℝ) :
     r+((A*C-x^2*B*D)/(C^2-x^2*D^2))/√y+((B*C-A*D)/(C^2-x^2*D^2))/√y*x := by
   rw [exercise_5_7_5_g p q]; ring
 
--- 348:23-36 open claim p348_l23 | Construct even and odd polynomial groups for the rational numerator and denominator in (e–h), then prove rationality of both square-variable coefficients after cancellation.
+-- The two axes are x (true) and the radical (false). Work with polynomial
+-- identities until all common factors have been removed, before evaluation.
+abbrev PlanePolynomial := MvPolynomial Bool ℝ
+
+def planeValue (x y : ℝ) : PlanePolynomial →+* ℝ :=
+  MvPolynomial.eval (fun axis : Bool => if axis then x else y)
+
+private def squareAxis (axis : Bool) : PlanePolynomial →ₐ[ℝ] PlanePolynomial :=
+  MvPolynomial.aeval (fun i => if i = axis then MvPolynomial.X i ^ 2 else MvPolynomial.X i)
+
+private def reflectAxis (axis : Bool) : PlanePolynomial →ₐ[ℝ] PlanePolynomial :=
+  MvPolynomial.aeval (fun i => if i = axis then -MvPolynomial.X i else MvPolynomial.X i)
+
+private theorem squareAxisValue (axis : Bool) (P : PlanePolynomial) (x y : ℝ) :
+    planeValue x y (squareAxis axis P) =
+      planeValue (if axis then x^2 else x) (if axis then y else y^2) P := by
+  induction P using MvPolynomial.induction_on with
+  | C coefficient =>
+    simp [planeValue, squareAxis, MvPolynomial.aeval_C, MvPolynomial.algebraMap_eq]
+  | add P Q first second => rw [map_add, map_add, first, second, map_add]
+  | mul_X P i previous =>
+    rw [map_mul, map_mul, previous, map_mul]
+    cases axis <;> cases i <;> simp [planeValue, squareAxis]
+
+-- Multiplying by the selected variable exchanges the groups; the old
+-- odd group picks up one power of the new square variable.
+private theorem polynomialParity (axis : Bool) (P : PlanePolynomial) :
+    ∃ evenPart oddPart : PlanePolynomial,
+      P = squareAxis axis evenPart + MvPolynomial.X axis * squareAxis axis oddPart ∧
+      reflectAxis axis P = squareAxis axis evenPart - MvPolynomial.X axis * squareAxis axis oddPart := by
+  induction P using MvPolynomial.induction_on with
+  | C coefficient =>
+    refine ⟨MvPolynomial.C coefficient, 0, ?_⟩
+    simp [squareAxis, reflectAxis, MvPolynomial.aeval_C, MvPolynomial.algebraMap_eq]
+  | add P Q first second =>
+    obtain ⟨evenP, oddP, valueP, reflectedP⟩ := first
+    obtain ⟨evenQ, oddQ, valueQ, reflectedQ⟩ := second
+    refine ⟨evenP + evenQ, oddP + oddQ, ?_, ?_⟩
+    · rw [valueP, valueQ, map_add, map_add]; ring
+    · rw [map_add, reflectedP, reflectedQ, map_add, map_add]; ring
+  | mul_X P i previous =>
+    obtain ⟨evenP, oddP, valueP, reflectedP⟩ := previous
+    by_cases selected : i = axis
+    · subst i
+      refine ⟨MvPolynomial.X axis * oddP, evenP, ?_, ?_⟩
+      · rw [valueP, map_mul]
+        simp only [squareAxis, MvPolynomial.aeval_X, if_true]; ring
+      · rw [map_mul, reflectedP, map_mul]
+        simp only [squareAxis, reflectAxis, MvPolynomial.aeval_X, if_true]; ring
+    refine ⟨evenP * MvPolynomial.X i, oddP * MvPolynomial.X i, ?_, ?_⟩
+    · rw [valueP, map_mul, map_mul]
+      simp only [squareAxis, MvPolynomial.aeval_X, if_neg selected]; ring
+    · rw [map_mul, reflectedP, map_mul, map_mul]
+      simp only [squareAxis, reflectAxis, MvPolynomial.aeval_X, if_neg selected]; ring
+
+private theorem reflectTwice (axis : Bool) (P : PlanePolynomial) :
+    reflectAxis axis (reflectAxis axis P) = P := by
+  induction P using MvPolynomial.induction_on with
+  | C coefficient => simp [reflectAxis, MvPolynomial.aeval_C, MvPolynomial.algebraMap_eq]
+  | add P Q first second => rw [map_add, map_add, first, second]
+  | mul_X P i previous =>
+    rw [map_mul, map_mul, previous]
+    by_cases selected : i = axis <;> simp [reflectAxis, selected]
+
+-- Keep the reduced denominators separate: a reflected pole introduced by
+-- conjugation may be removable from just one of the two coefficients.
+private theorem rationalParityPolynomials (axis : Bool) (P Q : PlanePolynomial) (proper : Q ≠ 0) :
+    let square := squareAxis axis
+    ∃ E D O T : PlanePolynomial, IsRelPrime E D ∧ IsRelPrime O T ∧
+      square D ≠ 0 ∧ square T ≠ 0 ∧
+      P * square D * square T =
+        Q * (square E * square T + MvPolynomial.X axis * square O * square D) := by
+  intro square
+  obtain ⟨evenP, oddP, valueP, _⟩ := polynomialParity axis P
+  obtain ⟨evenQ, oddQ, valueQ, reflectedQ⟩ := polynomialParity axis Q
+  let variableAxis : PlanePolynomial := MvPolynomial.X axis
+  let norm := evenQ^2 - variableAxis * oddQ^2
+  let evenTop := evenP * evenQ - variableAxis * oddP * oddQ
+  let oddTop := oddP * evenQ - evenP * oddQ
+  have squareVariable : square variableAxis = variableAxis^2 := by
+    simp [square, squareAxis, variableAxis]
+  have normValue : square norm = Q * reflectAxis axis Q := by
+    rw [reflectedQ, valueQ]
+    simp only [norm, map_sub, map_pow, map_mul, squareVariable]
+    dsimp only [square, variableAxis]; ring
+  have reflectedNonzero : reflectAxis axis Q ≠ 0 := by
+    intro vanishes
+    apply proper
+    rw [← reflectTwice axis Q, vanishes, map_zero]
+  have normNonzero : square norm ≠ 0 := by rw [normValue]; exact mul_ne_zero proper reflectedNonzero
+  have normPolynomial : norm ≠ 0 := fun vanishes => normNonzero (by rw [vanishes, map_zero])
+  have product : P * reflectAxis axis Q = square evenTop + variableAxis * square oddTop := by
+    rw [valueP, reflectedQ]
+    simp only [evenTop, oddTop, map_sub, map_mul, squareVariable]
+    dsimp only [square, variableAxis]; ring
+  obtain ⟨E, D, evenFactor, evenReduced, evenNumerator, evenDenominator⟩ :=
+    UniqueFactorizationMonoid.exists_reduced_factors' evenTop norm normPolynomial
+  obtain ⟨O, T, oddFactor, oddReduced, oddNumerator, oddDenominator⟩ :=
+    UniqueFactorizationMonoid.exists_reduced_factors' oddTop norm normPolynomial
+  have evenNonzero : square evenFactor * square D ≠ 0 := by
+    rw [← map_mul, evenDenominator]; exact normNonzero
+  have oddNonzero : square oddFactor * square T ≠ 0 := by
+    rw [← map_mul, oddDenominator]; exact normNonzero
+  refine ⟨E, D, O, T, evenReduced, oddReduced, right_ne_zero_of_mul evenNonzero,
+    right_ne_zero_of_mul oddNonzero, ?_⟩
+  have evenCross : square evenTop * square D = square E * square norm := by
+    rw [← evenNumerator, ← evenDenominator, map_mul, map_mul]; ring
+  have oddCross : square oddTop * square T = square O * square norm := by
+    rw [← oddNumerator, ← oddDenominator, map_mul, map_mul]; ring
+  apply mul_right_cancel₀ normNonzero
+  change P * square D * square T * square norm =
+    Q * (square E * square T + variableAxis * square O * square D) * square norm
+  calc
+    _ = Q * (square evenTop + variableAxis * square oddTop) * square D * square T := by
+      rw [← product, normValue]; ring
+    _ = _ := by
+      linear_combination Q * square T * evenCross + Q * variableAxis * square D * oddCross
+
+-- 348:23-36 Exercise 5(e–h). First group in the radical, then in x.
+-- After multiplication by y, the odd radical term is divided by √y.
+theorem p348_l23 (P Q : PlanePolynomial) (proper : Q ≠ 0) :
+    ∃ rationalTop rationalBottom evenTop evenBottom oddTop oddBottom : PlanePolynomial,
+      IsRelPrime rationalTop rationalBottom ∧ IsRelPrime evenTop evenBottom ∧
+      IsRelPrime oddTop oddBottom ∧ rationalBottom ≠ 0 ∧ evenBottom ≠ 0 ∧ oddBottom ≠ 0 ∧
+      ∀ x y : ℝ, 0 < y → planeValue x (√y) Q ≠ 0 → planeValue x y rationalBottom ≠ 0 →
+        planeValue (x^2) y evenBottom ≠ 0 → planeValue (x^2) y oddBottom ≠ 0 →
+        planeValue x (√y) P / planeValue x (√y) Q =
+          planeValue x y rationalTop / planeValue x y rationalBottom +
+          (planeValue (x^2) y evenTop / planeValue (x^2) y evenBottom) / √y +
+          (planeValue (x^2) y oddTop / planeValue (x^2) y oddBottom) / √y * x := by
+  obtain ⟨A, B, oddTop, oddBottom, reducedA, _, definedB, definedOdd, radicalSplit⟩ :=
+    rationalParityPolynomials false P Q proper
+  have oddNonzero : oddBottom ≠ 0 := fun vanishes => definedOdd (by rw [vanishes, map_zero])
+  obtain ⟨C, D, E, F, reducedC, reducedE, definedD, definedF, variableSplit⟩ :=
+    rationalParityPolynomials true (MvPolynomial.X false * oddTop) oddBottom oddNonzero
+  refine ⟨A, B, C, D, E, F, reducedA, reducedC, reducedE,
+    fun vanishes => definedB (by rw [vanishes, map_zero]),
+    fun vanishes => definedD (by rw [vanishes, map_zero]),
+    fun vanishes => definedF (by rw [vanishes, map_zero]), ?_⟩
+  -- Cancel the intermediate denominator as a polynomial, not as a value
+  -- at the evaluation point, where it might vanish.
+  let lift := squareAxis false
+  let X₁ : PlanePolynomial := MvPolynomial.X true
+  let X₂ : PlanePolynomial := MvPolynomial.X false
+  let inSquares := fun R => lift (squareAxis true R)
+  have lifted := congrArg lift variableSplit
+  simp only [map_mul, map_add, show lift (MvPolynomial.X false) = X₂^2 by
+    simp [lift, squareAxis, X₂], show lift (MvPolynomial.X true) = X₁ by
+    simp [lift, squareAxis, X₁]] at lifted
+  have cleared : P * lift B * inSquares D * inSquares F * X₂ =
+      Q * (lift A * inSquares D * inSquares F * X₂ +
+        lift B * (inSquares C * inSquares F + X₁ * inSquares E * inSquares D)) := by
+    apply mul_right_cancel₀ definedOdd
+    dsimp only [inSquares, lift, X₁, X₂] at lifted ⊢
+    linear_combination
+      squareAxis false (squareAxis true D) * squareAxis false (squareAxis true F) *
+        MvPolynomial.X false * radicalSplit + Q * squareAxis false B * lifted
+  intro x y positive originalDefined firstDefined secondDefined thirdDefined
+  have identity := congrArg (planeValue x (√y)) cleared
+  dsimp only [inSquares, lift, X₁, X₂] at identity
+  simp only [map_mul, map_add, squareAxisValue, Bool.false_eq_true, if_false, if_true,
+    sq_sqrt positive.le, show planeValue x (√y) (MvPolynomial.X false) = √y by simp [planeValue],
+    show planeValue x (√y) (MvPolynomial.X true) = x by simp [planeValue]] at identity
+  field_simp [(sqrt_pos.mpr positive).ne']
+  linear_combination identity
+
 -- 348:37-46 open exercise exercise_5_7_5_i | The odd part uses t² as variable and a quadratic radical. Complete the reduction modulo elementary terms, including A normalization to ±1.
 -- 348:47-65 open exercise exercise_5_7_5_j | The four real changes of variable as written fail for m₁<0; need sign-dependent charts, permitted intervals and 0<k<1.
 -- 348:47-65 counterexample NegativeLeadingParameter | m₁=−2,m₂=−1 satisfy the size condition, but √m₁ has no real value.
@@ -589,6 +755,7 @@ abbrev RadicalConjugation := @exercise_5_7_5_e
 abbrev EvenOddSplit := @exercise_5_7_5_f
 abbrev RationalParity := @exercise_5_7_5_g
 abbrev RadicalParity := @exercise_5_7_5_h
+abbrev RationalRadicalDecomposition := @p348_l23
 abbrev NegativeLeadingParameter := @exercise_5_7_5_j_obstruction
 abbrev EllipticPowerRecurrence := @exercise_5_7_5_k_power
 abbrev EllipticPoleRecurrence := @exercise_5_7_5_k_pole

@@ -30,8 +30,8 @@ and links from the two semester review lists.
 | §5.4 Study of functions | 255–284 | 109 | 20 | 18 | 147 |
 | §5.5 Complex numbers and elementary functions | 284–308 | 115 | 19 | 6 | 140 |
 | §5.6 Natural science applications | 308–326 | 71 | 0 | 6 | 77 |
-| §5.7 Primitives | 327–350 | 126 | 10 | 21 | 157 |
-| Chapter 5 | 192–350 | 666 | 74 | 61 | 801 |
+| §5.7 Primitives | 327–350 | 127 | 10 | 20 | 157 |
+| Chapter 5 | 192–350 | 667 | 74 | 60 | 801 |
 | §6.1 Tagged sums and integrability | 351–369 | 85 | 1 | 2 | 88 |
 | §6.2 Linearity, additivity and monotonicity | 369–380 | 41 | 0 | 4 | 45 |
 | §6.3 The integral and the derivative | 380–395 | 70 | 1 | 6 | 77 |
@@ -96,7 +96,7 @@ and links from the two semester review lists.
 | §§F.3.5–6 Continuous and higher derivatives | 613–614 | 6 | 0 | 0 | 6 |
 | Problems 4–6 | 614 | 13 | 0 | 0 | 13 |
 | Appendix F | 606–614 | 72 | 1 | 6 | 79 |
-| Cumulative | 22–614 | 3,326 | 216 | 264 | 3,806 |
+| Cumulative | 22–614 | 3,327 | 216 | 263 | 3,806 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -163,8 +163,8 @@ with a separate obstruction and correction:
 **Chapter 5.** Reviewed rendered pages and numbered text through PDF 350:33.
 The inventory includes Figs. 5.1–34, Tables 5.1–4 and all parts of the
 5, 7, 15, 9, 8, 7 and 12 exercises in the seven sections, respectively.
-Of 61 open items, 42 have linked obstructions, 38 of those also have
-separate corrections. The other 19 record proof, interpretation or model
+Of 60 open items, 42 have linked obstructions, 38 of those also have
+separate corrections. The other 18 record proof, interpretation or model
 gaps. A linked obstruction need not settle every clause of the problem.
 
 - §§5.1–2: mirror normalization, exponential base-point notation and two
@@ -308,8 +308,11 @@ gaps. A linked obstruction need not settle every clause of the problem.
   chain rule gives one polynomial quotient on the selected branch without
   introducing new poles on the chart.
   Gaps include the general rational split and its coefficient system,
-  parity reductions, non-elementarity and the remaining
-  elliptic chart, pole and Jacobian arguments. In Exercise 5(k)
+  trigonometric parity substitutions, non-elementarity and the remaining
+  elliptic charts and poles. In Exercise 5(e–h) (`p348_l23`, printed
+  p. 327), the supplied proof groups the polynomial powers first in
+  the radical and then in x. It reduces each fraction separately and
+  cancels the intermediate denominator before evaluation. In Exercise 5(k)
   (`p348_l66`, printed p. 327), the supplied proof treats the exceptional
   poles 0, 1 and 1/k². Cancelling a factor in the existing derivative
   identity gives a nonzero coefficient even for a simple pole, leaving
@@ -526,14 +529,14 @@ exposition and review links within PDF 22–614, including 27 in F. The
 other four identify the front matter (1–21), references (615–618),
 subject index (619–628) and name index (629–630).
 
-Of the 264 open originals, 217 have both a linked obstruction and a
+Of the 263 open originals, 217 have both a linked obstruction and a
 correction. Five have an obstruction only (`p267_l04`, `exercise_5_7_1_a`,
 `exercise_5_7_4_b`, `exercise_5_7_5_j`, `exercise_8_6_4_e`); one has a
 correction only (`example_8_7_8`). These links do not establish every
 clause of the originals, especially the remaining integration constructions.
 
-The other 41 records concern proofs, missing model assumptions or
-interpretations. Chapters 1, 2, 3, 5, 6 and 8 contribute 1, 6, 2, 19, 2
+The other 40 records concern proofs, missing model assumptions or
+interpretations. Chapters 1, 2, 3, 5, 6 and 8 contribute 1, 6, 2, 18, 2
 and 11 respectively. Completing a full-rank system in `exercise_8_6_4_c`
 and flattening a regular level in `p540_l33` leave the deficient constant
 rank case and the converse chart problems open.
