@@ -9,7 +9,10 @@
     {"id":"p058_l08","pdf":[58,58],"lines":[8,12],"issue":"A proper finite set may be empty, so its distance need not be attained. Theorem 3.3.1 itself holds without restriction. The minimum argument needs a nonempty set.","counterexample":"p058_l08_counterexample","correction":"p058_l09"},
     {"id":"p067_l35_literal","pdf":[67,67],"lines":[35,36],"issue":"If interval includes a singleton as in 3.1.3, the two interval inclusions alone are insufficient. Nondegenerate intervals on both sides do give the stated changes.","counterexample":"p067_l35_counterexample","correction":"p067_l35"},
     {"id":"p069_l30","pdf":[69,69],"lines":[28,31],"issue":"The displayed graph in Q 3.4 restricts to positive input as in 3.3.5, whereas the prose names the entire punctured line. Only the positive branch is used in the exercise declaration and selected answer.","counterexample":"p069_l30_counterexample","correction":"exercise_3_4"},
-    {"id":"p297_l75","pdf":[297,297],"lines":[75,76],"issue":"A reduced triadic fraction may be the midpoint of distinct Cantor points without belonging to the Cantor set. The stronger equivalence suggested by the answer fails; Q 3.9 retains the intersection on both sides.","counterexample":"p297_l75_counterexample","correction":"exercise_3_9"}
+    {"id":"p297_l75","pdf":[297,297],"lines":[75,76],"issue":"A reduced triadic fraction may be the midpoint of distinct Cantor points without belonging to the Cantor set. The stronger equivalence suggested by the answer fails; Q 3.9 retains the intersection on both sides.","counterexample":"p297_l75_counterexample","correction":"exercise_3_9"},
+    {"id":"p081_l16","pdf":[81,81],"lines":[14,17],"issue":"A coordinate open may be its whole factor, so the distance to its complement need not be a real number. A finite positive common lower bound suffices for the box argument; Theorem 4.5.1 is unchanged.","counterexample":"p081_l16_counterexample","correction":"p081_l17"},
+    {"id":"exercise_4_24","pdf":[87,87],"lines":[21,24],"issue":"With an empty factor and a nonempty second factor the empty set is dense in the product, but its second projection is not dense. The forward implication is repaired by requiring inhabited factors as in Q 4.23. The requested converse counterexample is separate.","counterexample":"p087_l21_counterexample","correction":"exercise_4_24_projection"},
+    {"id":"p298_l43","pdf":[298,298],"lines":[43,44],"issue":"Intersecting an ambient open with the full space rather than the intermediate carrier would force all relative opens to be ambient open. Use the trace on the intermediate carrier instead. The statement of Q 4.13 needs no change.","counterexample":"p298_l43_counterexample","correction":"theorem_4_4_1"}
   ],
   "resolved": [],
   "exclusions": [
@@ -34,6 +37,10 @@
     {"pdf":[58,58],"lines":[65,68],"reason":"The digit characterization is inventoried at exercise_3_8, not twice."},
     {"pdf":[66,66],"lines":[7,11],"reason":"The figure illustrates corollary_3_6_13; no separate analytic definition of the drawn region is provided."},
     {"pdf":[69,69],"lines":[6,16],"reason":"Chapter recap and exercise heading."},
-    {"pdf":[297,298],"lines":[14,12],"reason":"Seven selected answers share exercise IDs as detailed in PROGRESS.md. Additional arguments and the final Q 3.9 discrepancy have their own records."}
+    {"pdf":[297,298],"lines":[14,12],"reason":"Seven selected answers share exercise IDs as detailed in PROGRESS.md. Additional arguments and the final Q 3.9 discrepancy have their own records."},
+    {"pdf":[71,71],"lines":[1,8],"reason":"Heading and epigraph."},
+    {"pdf":[76,77],"lines":[27,8],"reason":"Terminology, etymology and preview of the results indexed at 4.3.1 and 4.3.2."},
+    {"pdf":[85,85],"lines":[25,33],"reason":"Recap and exercise heading; no additional assertions."},
+    {"pdf":[298,299],"lines":[13,26],"reason":"The fifteen selected answers are linked to their exercise IDs in PROGRESS.md. Independent claims and the erroneous intermediate trace have separate entries."}
   ]
 }

@@ -21,7 +21,12 @@ Counts refer to source items, not successful checks.
 | Chapter 3 ancillary exercise claims | 4 | 0 | 1 | 5 |
 | Chapter 3 independent selected-solution claims | 18 | 0 | 1 | 19 |
 | Chapter03, PDF 54–70 (printed 35–51), 297–298 (281–282) | 147 | 2 | 4 | 153 |
-| Book to date | 363 | 5 | 10 | 378 |
+| 4.1–4.7 and related claims | 99 | 0 | 1 | 100 |
+| Chapter 4 exercises | 33 | 0 | 1 | 34 |
+| Chapter 4 ancillary exercise items | 4 | 2 | 0 | 6 |
+| Chapter 4 independent selected-solution claims | 16 | 0 | 1 | 17 |
+| Chapter04, PDF 71–87 (printed 53–69), 298–299 (282–283) | 152 | 2 | 3 | 157 |
+| Book to date | 515 | 7 | 13 | 535 |
 
 ## Chapter 1
 
@@ -77,5 +82,25 @@ positive branch, and `p297_l75` drops Cantor membership. All four have
 separate counterexamples and qualified results in `coverage/issues.json`.
 No Lean compilation or tests were run.
 
-Next: Chapter04, PDF 71–87 (printed 53–69); its selected solutions begin
-at PDF 298 line 13. Chapters 4–13 and Appendices A–B are not yet inventoried.
+## Chapter 4
+
+The in-text questions 4.1.12, 4.3.3, 4.3.4 and 4.3.5 and all Q 4.1–4.30
+are inventoried. The 34 exercise records separate both tasks of Q 4.12,
+4.19, 4.24 and 4.26. Ancillary records include the Q 4.28 metric proof,
+the Q 4.24 refutation and repair, and the definitions of perfect, nowhere
+dense and separable. The latter two directly reference Mathlib.
+
+Selected solutions: PDF 298 lines 14 (Q 4.2), 15–21 (4.5), 22–24 (4.6),
+25–28 (4.7), 29–33 (4.10), 34–39 (4.12), 40–44 (4.13), 45–46 (4.14),
+47 (4.15), 48–55 (4.19), 56–58 (4.22); PDF 298 line 59 through PDF 299
+line 18 (4.23); PDF 299 lines 19–20 (4.25), 21–22 (4.26), 23–26 (4.27).
+
+Open: `p081_l16` treats an infinite clearance as real; `exercise_4_24`
+needs inhabited factors for the projection implication; `p298_l43` uses
+the wrong carrier in a relative trace. Each has a counterexample and a
+separate corrected claim in `coverage/issues.json`. The converse in Q 4.24
+has its own diagonal counterexample. **Lean was not run and the proofs
+remain unverified.**
+
+Next: Chapter05, PDF 88–99 (printed 71–82); selected solutions begin at
+PDF 299 line 27. Chapters 5–13 and Appendices A–B are not yet inventoried.

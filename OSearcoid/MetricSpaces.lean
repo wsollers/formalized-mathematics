@@ -32,3 +32,15 @@ import OSearcoid.MetricSpaces.Chapter03.Closure
 import OSearcoid.MetricSpaces.Chapter03.Inclusions
 import OSearcoid.MetricSpaces.Chapter03.Questions
 import OSearcoid.MetricSpaces.Chapter03.Projections
+import OSearcoid.MetricSpaces.Chapter04.OpenClosed
+import OSearcoid.MetricSpaces.Chapter04.Density
+import OSearcoid.MetricSpaces.Chapter04.Topologies
+import OSearcoid.MetricSpaces.Chapter04.Discrete
+import OSearcoid.MetricSpaces.Chapter04.Subspaces
+import OSearcoid.MetricSpaces.Chapter04.Products
+import OSearcoid.MetricSpaces.Chapter04.Stretch
+import OSearcoid.MetricSpaces.Chapter04.Universal
+import OSearcoid.MetricSpaces.Chapter04.Nests
+import OSearcoid.MetricSpaces.Chapter04.Completeness
+import OSearcoid.MetricSpaces.Chapter04.ProductDensity
+import OSearcoid.MetricSpaces.Chapter04.Separability

@@ -110,3 +110,37 @@ coverage. These are uncompiled drafts.
   the product. Projecting a complement is distinct from complementing
   a projection. The two negative examples use the Euclidean metric
   on raw coordinate pairs via `p034_l04`, not the default maximum.
+
+## Chapter 4
+
+- `IsOpen`, `IsClosed`, `Dense`, `Perfect` and `DiscreteTopology` are
+  related to the book's criteria by equivalences. `IsNowhereDense` and
+  `TopologicalSpace.SeparableSpace` are used directly. In Q 4.27 and
+  4.30 the dense subset belongs to the **subtype** itself. Ambient
+  `IsSeparable` is used only with the metric-space bridge.
+- `MetricTopology` records the open family for a specified metric;
+  `TopologicallyEquivalent` compares these families, not the distances.
+  Halving and compression each differ from the original on nontrivial
+  spaces but can coincide with each other. In 4.3.9 `none` is infinity
+  and `some n` is the positive integer with reciprocal coordinate `1/n`.
+- Relative sets are preimages along subtype inclusion. Their images
+  compare relative and ambient openness or closedness. For 4.1.12
+  `ambientGraph` keeps both real coordinates. The sine example records
+  both the positive branch of Chapter 3 and the punctured-line version.
+- Products use a finite nonempty index type and dependent coordinates.
+  `ProductTopology` is defined by arbitrary unions of open boxes;
+  `boxTopology` identifies it with the usual finite product topology.
+  `denseFor` and `separableFor` install the supplied product metric only
+  on the product. The plane examples in Q 4.24–4.25 use `p034_l04`.
+  The forward projection result requires inhabited factors, not merely
+  an inhabited index set. For Q 4.28 the natural index zero denotes the
+  first term and `uniformGap` uses the supremum, not the product topology.
+- Universal closedness quantifies over isometric copies in the same
+  universe, sufficient for `UniformSpace.Completion` and the bridge
+  `universalIffComplete`. A tagged sum separates the attached positive
+  ray from the original carrier. `Nest` is a nonempty family of nonempty
+  sets linearly ordered by inclusion. `Shrinks` uses `Metric.ediam` in
+  `ℝ≥0∞` since members are nonempty. The extra point in 4.7.1 is `none`;
+  its distance profile is a supremum, proved finite before conversion
+  to real distances. `CompactByClosedNests` records the unrestricted
+  nest criterion introduced just before the exercises.
