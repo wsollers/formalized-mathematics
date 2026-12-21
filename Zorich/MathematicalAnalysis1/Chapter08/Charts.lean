@@ -1,6 +1,9 @@
 import Zorich.MathematicalAnalysis1.Chapter08.Restricted
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
+import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
+import Mathlib.Topology.EMetricSpace.BoundedVariation
 
 namespace Zorich.MathematicalAnalysis1.Chapter08
 noncomputable section
@@ -73,6 +76,161 @@ theorem exercise_8_7_2_d (u v : sphere (0:Point 3) 1) (h : u≠v) :
     letI : Fact (finrank ℝ (Point 3)=2+1) := ⟨by simp [Point]⟩
     (stereographic' 2 u).source ∪ (stereographic' 2 v).source = univ := by
   ext x; simp only [stereographic'_source,mem_union,mem_compl_iff,mem_singleton_iff,mem_univ,iff_true]; exact or_iff_not_imp_left.mpr (fun e => fun eq => h ((not_not.mp e).symm.trans eq))
+
+section SphereLength
+open InnerProductGeometry
+open scoped ENNReal
+
+private theorem unitChord {x y : Point 3} (unitX : ‖x‖ = 1) (unitY : ‖y‖ = 1) :
+    dist x y = 2 * sin (angle x y / 2) := by
+  have cosine := cos_angle x y
+  rw [unitX, unitY, one_mul, div_one] at cosine
+  have halfAngle := cos_two_mul_eq_one_sub (angle x y / 2)
+  rw [show 2 * (angle x y / 2) = angle x y by ring, cosine] at halfAngle
+  have sineNonnegative := sin_nonneg_of_nonneg_of_le_pi
+    (half_nonneg (angle_nonneg x y)) (by linarith [angle_le_pi x y, pi_pos])
+  have squares : dist x y ^ 2 = (2 * sin (angle x y / 2)) ^ 2 := by
+    rw [dist_eq_norm, norm_sub_sq_real, unitX, unitY]
+    linarith
+  exact (sq_eq_sq₀ dist_nonneg (by positivity)).mp squares
+
+-- Cut the curve when its angular distance from its start reaches the
+-- preceding level. No monotonicity or differentiability of the path is needed.
+private theorem subdivisionLowerBound (curve : ℝ → Point 3) (start finish step : ℝ)
+    (ordered : start ≤ finish) (continuousCurve : ContinuousOn curve (Icc start finish))
+    (onSphere : ∀ t ∈ Icc start finish, ‖curve t‖ = 1) (stepNonnegative : 0 ≤ step)
+    (count : ℕ) (endAngle : angle (curve start) (curve finish) = count * step) :
+    ENNReal.ofReal (count * (2 * sin (step / 2))) ≤ eVariationOn curve (Icc start finish) := by
+  induction count generalizing finish with
+  | zero => simp
+  | succ count inductionHypothesis =>
+    have startUnit := onSphere start (left_mem_Icc.mpr ordered)
+    have finishUnit := onSphere finish (right_mem_Icc.mpr ordered)
+    have continuousAngle : ContinuousOn (fun t => angle (curve start) (curve t)) (Icc start finish) := by
+      apply (continuous_arccos.comp_continuousOn
+        (continuousOn_const.inner continuousCurve : ContinuousOn
+          (fun t => ⟪curve start, curve t⟫) (Icc start finish))).congr
+      intro t membership
+      simp [angle, startUnit, onSphere t membership]
+    have startAngle : angle (curve start) (curve start) = 0 := by
+      apply angle_self
+      intro vanishes
+      simp [vanishes] at startUnit
+    rw [Nat.cast_succ, add_mul, one_mul] at endAngle
+    obtain ⟨cut, cutInside, cutAngle⟩ := intermediate_value_Icc ordered continuousAngle
+      (show count * step ∈ Icc (angle (curve start) (curve start)) (angle (curve start) (curve finish))
+        from ⟨by rw [startAngle]; positivity, by rw [endAngle]; exact le_add_of_nonneg_right stepNonnegative⟩)
+    have prefixInside : Icc start cut ⊆ Icc start finish := Icc_subset_Icc le_rfl cutInside.2
+    have prefixBound := inductionHypothesis cut cutInside.1 (continuousCurve.mono prefixInside)
+      (fun t membership => onSphere t (prefixInside membership)) cutAngle
+    have lastStep : step ≤ angle (curve cut) (curve finish) := by
+      have triangle := angle_le_angle_add_angle (curve start) (curve cut) (curve finish)
+      change angle (curve start) (curve cut) = count * step at cutAngle
+      linarith
+    have chordBound : 2 * sin (step / 2) ≤ dist (curve cut) (curve finish) := by
+      rw [unitChord (onSphere cut cutInside) finishUnit]
+      exact mul_le_mul_of_nonneg_left (sin_le_sin_of_le_of_le_pi_div_two
+        (by linarith [pi_pos]) (by linarith [angle_le_pi (curve cut) (curve finish)])
+        (by linarith)) (by norm_num)
+    have suffixBound := eVariationOn.edist_le curve (left_mem_Icc.mpr cutInside.2)
+      (right_mem_Icc.mpr cutInside.2)
+    rw [edist_dist] at suffixBound
+    have splitLength : eVariationOn curve (Icc start cut) + eVariationOn curve (Icc cut finish) =
+        eVariationOn curve (Icc start finish) := by
+      simpa using eVariationOn.Icc_add_Icc curve cutInside.1 cutInside.2 (mem_univ cut)
+    rw [Nat.cast_succ, add_mul, one_mul, ← splitLength]
+    exact ENNReal.ofReal_add_le.trans
+      (add_le_add prefixBound ((ENNReal.ofReal_mono chordBound).trans suffixBound))
+
+private theorem angleLengthBound (curve : ℝ → Point 3) (start finish : ℝ)
+    (ordered : start ≤ finish) (continuousCurve : ContinuousOn curve (Icc start finish))
+    (onSphere : ∀ t ∈ Icc start finish, ‖curve t‖ = 1) :
+    ENNReal.ofReal (angle (curve start) (curve finish)) ≤ eVariationOn curve (Icc start finish) := by
+  let total := angle (curve start) (curve finish)
+  have nonnegative : 0 ≤ total := angle_nonneg _ _
+  have shrinking := (tendsto_const_div_atTop_nhds_zero_nat total).div_const (2 : ℝ)
+  rw [zero_div] at shrinking
+  have limit : Tendsto (fun n : ℕ => total * sinc (total / n / 2)) atTop (𝓝 total) := by
+    simpa only [sinc_zero, mul_one] using ((continuous_sinc.tendsto 0).comp shrinking).const_mul total
+  apply le_of_tendsto (ENNReal.tendsto_ofReal limit)
+  filter_upwards [eventually_gt_atTop 0] with n positive
+  have pieces : (n : ℝ) ≠ 0 := by positivity
+  have fullAngle : total = n * (total / n) := by field_simp
+  have chordSum : total * sinc (total / n / 2) = n * (2 * sin (total / n / 2)) := by
+    by_cases coincident : total = 0
+    · simp [coincident]
+    rw [sinc_of_ne_zero (by positivity : total / n / 2 ≠ 0)]
+    field_simp
+  rw [chordSum]
+  exact subdivisionLowerBound curve start finish (total / n) ordered continuousCurve onSphere
+    (by positivity) n fullAngle
+
+-- First move the north pole to x. A second reflection fixes x and sends
+-- the meridian endpoint to y, even when no unique great circle is determined.
+private theorem joiningMeridian (x y : Point 3) (unitX : ‖x‖ = 1) (unitY : ‖y‖ = 1) :
+    ∃ arc : ℝ → Point 3, arc 0 = x ∧ arc (angle x y) = y ∧
+      (∀ t, ‖arc t‖ = 1) ∧ ∀ s t, ⟪arc s, arc t⟫ = cos (s - t) := by
+  let meridian := fun t : ℝ => WithLp.toLp 2 (![sin t, 0, cos t] : Fin 3 → ℝ)
+  have innerMeridian (s t : ℝ) : ⟪meridian s, meridian t⟫ = cos (s - t) := by
+    simp [meridian, EuclideanSpace.inner_toLp_toLp, dotProduct, Fin.sum_univ_succ, cos_sub]; ring
+  have meridianUnit (t : ℝ) : ‖meridian t‖ = 1 := by
+    have square := innerMeridian t t
+    rw [real_inner_self_eq_norm_sq, sub_self, cos_zero] at square
+    nlinarith [norm_nonneg (meridian t)]
+  obtain ⟨rotate, pole⟩ : ∃ rotate : Point 3 ≃ₗᵢ[ℝ] Point 3, rotate (meridian 0) = x :=
+    ⟨_, Submodule.reflection_sub ((meridianUnit 0).trans unitX.symm)⟩
+  let endpoint := rotate (meridian (angle x y))
+  let align := (ℝ ∙ (endpoint - y))ᗮ.reflection
+  have fixesStart : align x = x := by
+    apply Submodule.reflection_mem_subspace_eq_self
+    rw [Submodule.mem_orthogonal_singleton_iff_inner_left, inner_sub_right, sub_eq_zero]
+    calc
+      ⟪x, endpoint⟫ = ⟪rotate (meridian 0), endpoint⟫ := by rw [pole]
+      _ = ⟪x, y⟫ := by
+        simp [endpoint, rotate.inner_map_map, innerMeridian, cos_angle, unitX, unitY]
+  have alignsEnd : align endpoint = y :=
+    Submodule.reflection_sub (by simp [endpoint, meridianUnit, unitY])
+  refine ⟨fun t => align (rotate (meridian t)), by rw [pole, fixesStart], alignsEnd, ?_, ?_⟩
+  · intro t; simp [meridianUnit]
+  · intro s t; rw [align.inner_map_map, rotate.inner_map_map, innerMeridian]
+
+-- 559:44-46 Supplied proof: polygonal length is at least the central angle,
+-- and the unit-speed great-circle arc attains that lower bound.
+theorem p559_l45 (x y : Point 3) (unitX : ‖x‖ = 1) (unitY : ‖y‖ = 1) :
+    let distance := arccos ⟪x, y⟫
+    (∀ (curve : ℝ → Point 3) (a b : ℝ), a ≤ b → ContinuousOn curve (Icc a b) →
+      (∀ t ∈ Icc a b, ‖curve t‖ = 1) → curve a = x → curve b = y →
+      ENNReal.ofReal distance ≤ eVariationOn curve (Icc a b)) ∧
+    ∃ arc : ℝ → Point 3, arc 0 = x ∧ arc distance = y ∧ (∀ t, ‖arc t‖ = 1) ∧
+      (∀ s t, ⟪arc s, arc t⟫ = cos (s - t)) ∧ ContinuousOn arc (Icc 0 distance) ∧
+      eVariationOn arc (Icc 0 distance) = ENNReal.ofReal distance := by
+  have distanceFormula : arccos ⟪x, y⟫ = angle x y := by simp [angle, unitX, unitY]
+  dsimp only
+  rw [distanceFormula]
+  constructor
+  · intro curve a b ordered continuousCurve onSphere begins ends
+    simpa only [begins, ends] using angleLengthBound curve a b ordered continuousCurve onSphere
+  obtain ⟨arc, begins, ends, arcUnit, innerArc⟩ := joiningMeridian x y unitX unitY
+  have shortArc : LipschitzOnWith 1 arc (Icc 0 (angle x y)) := by
+    apply LipschitzOnWith.of_dist_le_mul
+    intro s insideS t insideT
+    have separation : |s - t| ≤ π := abs_le.mpr
+      ⟨by linarith [insideS.1, insideT.2, angle_le_pi x y],
+        by linarith [insideT.1, insideS.2, angle_le_pi x y]⟩
+    have arcAngle : angle (arc s) (arc t) = |s - t| := by
+      rw [angle, arcUnit, arcUnit, one_mul, div_one, innerArc, ← cos_abs, arccos_cos (abs_nonneg _) separation]
+    rw [unitChord (arcUnit s) (arcUnit t), arcAngle, Real.dist_eq, NNReal.coe_one, one_mul]
+    linarith [Real.sin_le (half_nonneg (abs_nonneg (s - t)))]
+  refine ⟨arc, begins, ends, arcUnit, innerArc, shortArc.continuousOn, le_antisymm ?_ ?_⟩
+  · have timeBound := (monotone_id.monotoneOn (s := (univ : Set ℝ))).eVariationOn_le
+      (mem_univ 0) (mem_univ (angle x y))
+    have arcBound : eVariationOn arc (Icc 0 (angle x y)) ≤ eVariationOn id (Icc 0 (angle x y)) := by
+      simpa using shortArc.comp_eVariationOn_le (mapsTo_id _)
+    exact arcBound.trans (by simpa using timeBound)
+  · simpa only [begins, ends] using angleLengthBound arc 0 (angle x y) (angle_nonneg x y)
+      shortArc.continuousOn (fun t _ => arcUnit t)
+
+end SphereLength
 
 -- 559:44-49 No constant-scale plane map: a symmetric meridian pair ±u and perpendicular point v at angular distance t have equal cross distances arccos(cos² t); the same configuration at 2t is incompatible.
 theorem exercise_8_7_2_e (t a b : ℝ) (h : 0<t) (k : t<π) (p : cos a=(cos t)^2) (q : cos b=(cos (2*t))^2)
@@ -283,6 +441,7 @@ abbrev SphereSeam := @exercise_8_7_2_a
 abbrev PolarSeamRecursion := @exercise_8_7_2_b
 abbrev NoGlobalSphereChart := @exercise_8_7_2_c
 abbrev TwoSphereCharts := @exercise_8_7_2_d
+abbrev GreatCircleDistance := @p559_l45
 abbrev SphericalDistanceObstruction := @exercise_8_7_2_e
 abbrev PlanarDistanceIdentity := @exercise_8_7_2_e_plane
 abbrev NoLocalSphereSimilarity := @p559_l44
