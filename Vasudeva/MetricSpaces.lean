@@ -92,3 +92,13 @@ import Vasudeva.MetricSpaces.Chapter05.Iteration
 import Vasudeva.MetricSpaces.Chapter05.CurveExercises
 import Vasudeva.MetricSpaces.Chapter05.FamilyExercises
 import Vasudeva.MetricSpaces.Chapter05.SmoothFamilies
+import Vasudeva.MetricSpaces.Chapter06.Products
+import Vasudeva.MetricSpaces.Chapter06.FiniteMetrics
+import Vasudeva.MetricSpaces.Chapter06.FiniteTopology
+import Vasudeva.MetricSpaces.Chapter06.SeriesMetric
+import Vasudeva.MetricSpaces.Chapter06.Cylinders
+import Vasudeva.MetricSpaces.Chapter06.ProductCompactness
+import Vasudeva.MetricSpaces.Chapter06.CantorLevels
+import Vasudeva.MetricSpaces.Chapter06.CantorSpace
+import Vasudeva.MetricSpaces.Chapter06.GraphExercises
+import Vasudeva.MetricSpaces.Chapter06.FactorExercises

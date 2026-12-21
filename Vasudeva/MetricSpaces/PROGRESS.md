@@ -53,7 +53,13 @@ records, not successful proof checks.
 | 5.5 | 27 | 4 | 2 | 33 |
 | 5.6 | 54 | 2 | 3 | 59 |
 | Chapter05, PDF 177–207, printed 170–200 | 158 | 36 | 10 | 204 |
-| Cumulative through Chapter05 | 1081 | 90 | 53 | 1224 |
+| 6.1 | 13 | 3 | 1 | 17 |
+| 6.2 | 22 | 7 | 2 | 31 |
+| 6.3 | 27 | 2 | 1 | 30 |
+| 6.4 | 17 | 1 | 0 | 18 |
+| 6.5 | 23 | 4 | 1 | 28 |
+| Chapter06, PDF 208–224, printed 201–217 | 102 | 17 | 5 | 124 |
+| Book, PDF 8–224, printed 1–217 | 1183 | 107 | 58 | 1348 |
 
 ## Chapter 0
 
@@ -190,5 +196,67 @@ Each has a refutation and a repair in `coverage/issues.json`.
 **Lean was not run and the proofs remain unverified.** No elaboration,
 compilation or tests were run.
 
-**Next:** Chapter06, PDF 208–224, printed 201–217. Chapter 6 is not
-included in the cumulative counts.
+## Chapter 6
+
+The 17 rendered pages cover Cartesian products, finite maximum metrics
+and their alternatives, the countable weighted metric and the Cantor
+set. The 26 numbered items comprise four definitions, one group of
+examples, 16 propositions, three remarks, one corollary and one theorem.
+The drafts include both figures, equation 6.1, the nested subsequence
+and diagonal arguments, middle-third deletion at every level, interval
+parity and the single-digit perturbations.
+
+All ten end exercises have drafts or direct references: 11 implemented
+and four referenced records. The two tasks in each of 1, 3 and 9 and
+the three parts of 5 are separate. The five open claims are outside
+the exercise tasks. They concern duplicated free factors, the space in
+which a preimage is open, an omitted modulus, a strict margin bound and
+possible divergence of the distance series in the remark after Exercise
+6. Each has a separate counterexample and a corrected statement.
+
+## Book reconciliation
+
+The counts below distinguish printed labels from manifest records.
+A numbered group can have several statements; conversely, one argument
+can account for several displays. The definition in Exercise 4.4.4
+is not a separately numbered definition in the source.
+
+| Chapter | Numbered items | Chapter-numbered displays | Figures | End exercises | End exercise records |
+|---|---:|---:|---:|---:|---:|
+| 0 | 40 | 5 | 0 | 0 | 0 |
+| 1 | 35 | 20 | 6 | 17 | 26 |
+| 2 | 82 | 4 | 7 | 22 | 33 |
+| 3 | 69 | 25 | 3 | 30 | 45 |
+| 4 | 34 | 0 | 3 | 8 | 10 |
+| 5 | 50 | 9 | 0 | 25 | 31 |
+| 6 | 26 | 1 | 2 | 10 | 15 |
+| Total | 336 | 64 | 21 | 112 | 160 |
+
+- **Numbered items:** 84 propositions, 84 theorems, 69 definitions,
+  50 example groups, 26 remarks, 21 corollaries and two lemmas.
+  The manifest represents 335 labels. Remark 2.1.10, a comparison of
+  adjacent results, is in `issues.exclusions` rather than counted as a
+  new assertion.
+- **Displays and figures:** 46 records have kind `equation`. The
+  original 0.4 and its repair are indexed as a claim and a correction.
+  The remaining 17 displays are covered by their surrounding estimates
+  in Chapter 1 and the differential/integral equation arguments for
+  3.17–3.23. Counts include both uses of 0.3, 2.3 and 3.19. The printed
+  13.13 is indexed as 3.13; there is no 3.14. Thirteen records have kind
+  `figure`; all six figures in Chapter 1 and Figures 2.1 and 2.4 are
+  represented within their associated results.
+- **Exercises:** 146 implemented, ten referenced and four open end
+  exercise records. The open originals are 3.8.9, 3.8.11, the forward
+  implication of 3.8.18 and 5.6.9. Two additional inline exercises in
+  Chapter 1 (`p042_l08`, `p044_l25`) bring the manifest's `exercise`
+  count to 162.
+- **Gaps:** the 58 open records match `coverage/issues.json`. Of these,
+  57 link to counterexamples; 56 also link to corrections. The broad
+  pointwise nonmetrizability claim `p051_l01` has no general replacement.
+  The remaining proof gap is the higher-dimensional fixed-point result
+  in Remark 4.1.12(ii). The 28 resolved notes and 36 exclusions are not
+  additional manifest records.
+
+**Next:** no further chapter pages. PDF 225–229 is reference material.
+The book remains opt-in. **Lean was not run and the proofs remain
+unverified.** No elaboration, compilation, tests or CI were run.

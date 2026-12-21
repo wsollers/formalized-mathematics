@@ -277,5 +277,40 @@ constructions and private lemmas are not extra inventory items.
   for the quadratic remainder does not assume a continuous second
   derivative.
 
+## Chapter 6
+
+- **6.1–6.2.** Tuples are dependent functions; boxes use `Set.pi` and
+  projection is evaluation. A cylinder restricts the same tuple at one
+  index. Finite products use `Fin n` or an arbitrary finite index type.
+  The maximum is the standard Pi distance, with a nonempty index set
+  for a maximum attained in the family. The sum and quadratic distances
+  pull back `PiLp` at exponents one and two. Equivalence concerns limits,
+  Cauchy sequences and uniform continuity, not equality of distances.
+  Plane figures use real pairs with the maximum metric.
+- **6.3.** At index `i : ℕ` the weight is `(1/2)^(i+1)`. The standing
+  diameter bound is a pointwise bound by one, not `Metric.diam ≤ 1`
+  without boundedness. The construction reuses Chapter 1's `Components`.
+  `productMetric` keeps the ordinary product uniformity: a single positive
+  summand controls a projection, and dominated convergence gives the
+  reverse comparison. No global metric instance is installed. Prefix
+  index `m` includes entries zero through `m`; the ball cutoff instead
+  counts the number of constrained entries. A one-coordinate update
+  scales distance by its weight. In the diagonal argument each row is
+  obtained by a strictly increasing extraction from the preceding row.
+- **6.4.** Boolean values represent ternary digits zero and two with the
+  unit discrete metric. Level zero is the whole unit segment. The cells
+  are ordered from zero, so an even index denotes an odd printed interval
+  and gives digit zero. The digit at index `i` is read from level `i+1`.
+  The series is identified with `Real.ofDigits` and the inverse of
+  `cantorSetEquivNatToBool`. Only the two allowed digits are used, even
+  at endpoints. `Perfect` requires closedness and accumulation at every
+  member.
+- **6.5.** Binary products use `Prod`; the derived rectangle has a
+  closure in the coordinate not being punctured. The closed graph
+  converse needs compactness of the target. Factor recovery uses the
+  inhabited-space convention of Chapter 1 for surjective projections.
+  The remark after Exercise 6 distinguishes the ordinary product
+  topology from the raw distance series without diameter control.
+
 See `coverage/issues.json` for open source claims, counterexamples and
 the corrected statements used in the proofs.

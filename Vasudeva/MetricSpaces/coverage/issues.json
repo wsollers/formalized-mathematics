@@ -52,7 +52,12 @@
     {"id":"p200_l39","pdf":[200,200],"lines":[30,81],"issue":"A zero-padded head need not belong to the original subset. Ambient centers suffice for total boundedness; an internal net is obtained separately.","counterexample":"p200_l39_counterexample","correction":"p200_l39_corrected"},
     {"id":"exercise_5_6_9","pdf":[203,203],"lines":[50,56],"issue":"The distance expression omits the second function and leaves a free parameter. Even at parameter zero it can give a positive self-distance. The corrected result uses the uniform distance between the two functions.","counterexample":"exercise_5_6_9_counterexample","correction":"exercise_5_6_9_corrected"},
     {"id":"p204_l44","pdf":[204,204],"lines":[43,47],"issue":"An orbit already at the fixed point has zero error forever. Error decreases weakly and decreases strictly only until the orbit hits the fixed point.","counterexample":"p204_l44_counterexample","correction":"p204_l44_corrected"},
-    {"id":"p205_l41","pdf":[205,205],"lines":[41,46],"issue":"Unequal endpoints in reverse order do not admit an intermediate point in the stated order. Order the endpoints before applying the mean value theorem; the absolute chord bound holds in either order.","counterexample":"p205_l41_counterexample","correction":"p205_l41_corrected"}
+    {"id":"p205_l41","pdf":[205,205],"lines":[41,46],"issue":"Unequal endpoints in reverse order do not admit an intermediate point in the stated order. Order the endpoints before applying the mean value theorem; the absolute chord bound holds in either order.","counterexample":"p205_l41_counterexample","correction":"p205_l41_corrected"},
+    {"id":"p209_l52","pdf":[209,209],"lines":[52,58],"issue":"The displayed grouping repeats the free factors for each restriction. With two singleton constraints and just one free Boolean choice this gives four tuples instead of two. Constrain a single shared tuple.","counterexample":"p209_l52_counterexample","correction":"p209_l46"},
+    {"id":"p214_l27","pdf":[214,214],"lines":[27,29],"issue":"The inverse image lives in the domain, not the target product. On the same underlying real line a map continuous from the discrete topology can pull an open ray back to a singleton that is not open in the usual topology.","counterexample":"p214_l27_counterexample","correction":"p214_l27_corrected"},
+    {"id":"p215_l18","pdf":[215,215],"lines":[18,23],"issue":"Repeating the first tolerance can omit the second coordinate. A doubled middle coordinate needs a smaller tolerance than the two identity coordinates. Take the minimum over all factors.","counterexample":"p215_l18_counterexample","correction":"p215_l18_corrected"},
+    {"id":"p217_l24","pdf":[217,217],"lines":[20,27],"issue":"The minimum margin plus the center distance can equal the original radius. Only the step into the smaller box needs a strict bound.","counterexample":"p217_l24_counterexample","correction":"p217_l24_corrected"},
+    {"id":"p223_l29","pdf":[223,223],"lines":[29,32],"issue":"Connectedness alone does not guarantee finite weighted distances. In real factors exponentially growing separations give constant summands. Retain the diameter bound of Section 6.3 for this metric; connectedness of the ordinary product topology needs no such bound.","counterexample":"p223_l29_counterexample","correction":"p223_l29_corrected"}
   ],
   "resolved": [
     {"id":"proposition_0_7_2","pdf":[17,17],"lines":[32,35],"reason":"The last domain symbol is read as the interval fixed in the statement. No other set is given."},
@@ -116,6 +121,10 @@
     {"pdf":[188,188],"lines":[22,24],"reason":"Preview of uniform continuity, covered by Theorem 5.3.10."},
     {"pdf":[189,189],"lines":[29,33],"reason":"Section title and motivation for continuous images."},
     {"pdf":[195,195],"lines":[1,5],"reason":"Section overview, without an additional mathematical assertion."},
-    {"pdf":[201,201],"lines":[20,20],"reason":"Exercise section heading. Subparts and independent hint claims are indexed separately."}
+    {"pdf":[201,201],"lines":[20,20],"reason":"Exercise section heading. Subparts and independent hint claims are indexed separately."},
+    {"pdf":[208,208],"lines":[1,14],"reason":"Chapter outline and introductory comparison of constructions. The compact product and Cantor claims are indexed at their statements."},
+    {"pdf":[213,213],"lines":[19,19],"reason":"Cross-reference to Example 3.1.13(i), already indexed. The general result is Proposition 6.2.10."},
+    {"pdf":[218,218],"lines":[14,15],"reason":"The deferred Cauchy argument is included under both Proposition 6.3.4 and Exercise 10, not a third statement."},
+    {"pdf":[222,222],"lines":[4,4],"reason":"Exercise heading; each numbered task and substantive hint is recorded separately."}
   ]
 }
