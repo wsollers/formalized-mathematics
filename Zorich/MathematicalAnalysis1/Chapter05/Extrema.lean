@@ -279,7 +279,8 @@ private lemma travelTimeRate {h k u v : ℝ} (firstHeight : 0 < h) (secondHeight
     (by change k^2+(a-x)^2 ≠ 0; positivity)).div_const v
   convert! incoming.add outgoing using 1
   norm_num
-  field_simp <;> ring
+  field_simp
+  ring
 
 -- 259:16-42 example SnellStationarity | A least-time interface point equates the two signed sines divided by their propagation speeds.
 theorem example_5_4_6 {h k u v : ℝ} (hh : 0 < h) (hk : 0 < k) (hu : 0 < u) (hv : 0 < v)
@@ -293,6 +294,7 @@ private lemma signedSineIncreasing {h : ℝ} (height : 0 < h) :
   intro x
   have position := hasDerivAt_id' x
   have distance := ((position.pow 2).const_add (h^2)).sqrt (by change h^2+x^2 ≠ 0; positivity)
+  simp only [Pi.pow_apply] at distance
   have distancePositive : 0 < √(h^2+x^2) := by positivity
   rw [(position.fun_div distance distancePositive.ne').deriv]
   apply div_pos _ (sq_pos_of_pos distancePositive)
