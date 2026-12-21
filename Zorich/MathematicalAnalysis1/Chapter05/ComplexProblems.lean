@@ -211,7 +211,82 @@ abbrev exercise_5_5_7_b := @FormalMultilinearSeries.changeOrigin_radius
 -- 308:5-11 exercise RecenteredSum | In the remaining disk the abstract recentered series still represents the original function.
 abbrev exercise_5_5_7_c := @HasFPowerSeriesOnBall.changeOrigin
 
--- 307:54-308:11 open claim p307_l54 | Identify the scalar binomial coefficients in 7(a) with the formal changeOrigin series and justify their absolute convergence for the ordered input of 7(b,c).
+private lemma orderedOnDisk {A : ℕ → ℂ} {a : ℂ} {f : ℂ → ℂ} {R : ℝ≥0∞}
+    (positive : 0 < R) (ordered : ∀ w : ℂ, (‖w-a‖₊ : ℝ≥0∞) < R →
+      Tendsto (fun N => ∑ n ∈ Finset.range N, p289_l47 A a w n) atTop (𝓝 (f w))) :
+    HasFPowerSeriesOnBall f (ofScalars ℂ A) a R := by
+  have radius : R ≤ (ofScalars ℂ A).radius := by
+    apply ENNReal.le_of_forall_nnreal_lt
+    intro r inside
+    let sample := a + (↑(r : ℝ) : ℂ)
+    have distance : ‖sample-a‖₊ = r := by
+      apply NNReal.eq
+      change ‖sample-a‖ = (r : ℝ)
+      rw [show sample-a = (↑(r : ℝ) : ℂ) by unfold sample; ring, Complex.norm_real,
+        Real.norm_eq_abs, abs_of_nonneg r.2]
+    have converges : p288_l39 (p289_l47 A a sample) :=
+      ⟨f sample, ordered sample (by rwa [distance])⟩
+    simpa only [distance] using p290_l24 converges
+  refine ⟨radius, positive, ?_⟩
+  intro offset inside
+  have near : (‖a+offset-a‖₊ : ℝ≥0∞) < R := by
+    rw [add_sub_cancel_left]
+    exact mem_eball_zero_iff.mp inside
+  have absolute : p289_l12 (p289_l47 A a (a+offset)) := p290_l23 (near.trans_le radius)
+  have series := (Summable.of_norm absolute).hasSum
+  have value := tendsto_nhds_unique series.tendsto_sum_nat (ordered (a+offset) near)
+  rw [value] at series
+  change HasSum (fun n => A n * (a+offset-a)^n) (f (a+offset)) at series
+  simpa only [add_sub_cancel_left, ofScalars_apply_eq, smul_eq_mul] using series
+
+private lemma binomialBlock (A : ℕ → ℂ) (d : ℂ) (n k : ℕ) :
+    ((ofScalars ℂ A).changeOriginSeries n k (fun _ => d)) (fun _ => 1) =
+      A (k+n) * ↑((k+n).choose n) * d^k := by
+  -- Choose the k slots that supply the displacement; the other n supply ones.
+  have contribution (s : {s : Finset (Fin (n+k)) // s.card = k}) :
+      ((ofScalars ℂ A).changeOriginSeriesTerm n k s.1 s.2 (fun _ => d)) (fun _ => 1) =
+        d^k * A (n+k) := by
+    rw [changeOriginSeriesTerm_apply, apply_eq_prod_smul_coeff, coeff_ofScalars,
+      smul_eq_mul, Finset.prod_piecewise]
+    simp [s.2]
+  simp only [changeOriginSeries, sum_apply, contribution,
+    Finset.sum_const, Finset.card_univ, Fintype.card_finset_len, Fintype.card_fin, nsmul_eq_mul]
+  rw [Nat.add_comm n k, Nat.choose_symm_add]
+  ring
+
+-- 307:54-308:11 claim BinomialTranslation | The absolutely convergent binomial sums are precisely the coefficients of the expansion at the new center.
+theorem p307_l54 {A : ℕ → ℂ} {a z : ℂ} {f : ℂ → ℂ} {R : ℝ≥0∞}
+    (ordered : ∀ w : ℂ, (‖w-a‖₊ : ℝ≥0∞) < R →
+      Tendsto (fun N => ∑ n ∈ Finset.range N, p289_l47 A a w n) atTop (𝓝 (f w)))
+    (inside : (‖z-a‖₊ : ℝ≥0∞) < R) :
+    (∀ n : ℕ, p289_l12 (fun k : ℕ => A (k+n) * ↑((k+n).choose n) * (z-a)^k) ∧
+      ((ofScalars ℂ A).changeOrigin (z-a)).coeff n = exercise_5_5_7_a A a z n) ∧
+    HasFPowerSeriesOnBall f (ofScalars ℂ (exercise_5_5_7_a A a z)) z (R - ‖z-a‖₊) := by
+  have original := orderedOnDisk (lt_of_le_of_lt bot_le inside) ordered
+  have withinRadius := inside.trans_le original.r_le
+  have coefficient (n : ℕ) : HasSum
+      (fun k : ℕ => A (k+n) * ↑((k+n).choose n) * (z-a)^k)
+      (((ofScalars ℂ A).changeOrigin (z-a)).coeff n) := by
+    have displacementInDisk : z-a ∈ Metric.eball (0 : ℂ) (ofScalars ℂ A).radius :=
+      mem_eball_zero_iff.mpr withinRadius
+    have translated := ((ofScalars ℂ A).hasFPowerSeriesOnBall_changeOrigin n
+      (lt_of_le_of_lt bot_le withinRadius)).hasSum displacementInDisk
+    rw [zero_add] at translated
+    have evaluated := ContinuousMultilinearMap.hasSum_eval translated (fun _ => (1 : ℂ))
+    simp only [binomialBlock] at evaluated
+    exact evaluated
+  have identify (n : ℕ) : ((ofScalars ℂ A).changeOrigin (z-a)).coeff n =
+      exercise_5_5_7_a A a z n := (coefficient n).tsum_eq.symm
+  refine ⟨fun n => ⟨(coefficient n).summable.norm, identify n⟩, ?_⟩
+  have sameSeries : (ofScalars ℂ A).changeOrigin (z-a) =
+      ofScalars ℂ (exercise_5_5_7_a A a z) := by
+    funext n
+    apply ContinuousMultilinearMap.ext
+    intro input
+    rw [apply_eq_prod_smul_coeff, apply_eq_prod_smul_coeff, identify, coeff_ofScalars]
+  have expansion := original.changeOrigin inside
+  rwa [add_sub_cancel, sameSeries] at expansion
+
 private lemma joukowskiFocalSum (z : ℂ) (nonzero : z ≠ 0) :
     ‖z+z⁻¹-2‖+‖z+z⁻¹+2‖ = 2*(‖z‖+‖z‖⁻¹) := by
   rw [show z+z⁻¹-2 = (z-1)^2/z by field_simp <;> ring,
@@ -369,6 +444,7 @@ abbrev FactorialRadius := @exercise_5_5_6_e
 abbrev RecenteredCoefficients := @exercise_5_5_7_a
 abbrev RecenteredRadius := @exercise_5_5_7_b
 abbrev RecenteredSum := @exercise_5_5_7_c
+abbrev BinomialTranslation := @p307_l54
 abbrev JoukowskiFoci := @exercise_5_5_8_a
 abbrev SquaredJoukowski := @exercise_5_5_8_b
 abbrev SquaredCenteredEllipse := @exercise_5_5_8_c
