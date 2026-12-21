@@ -1,0 +1,147 @@
+import Wilansky.TopologyForAnalysis.Appendix.CoverConsequences
+import Wilansky.TopologyForAnalysis.Appendix.Images
+import Wilansky.TopologyForAnalysis.Chapter08.BetaSubsets
+import Wilansky.TopologyForAnalysis.Chapter08.NaturalRemainder
+import Wilansky.TopologyForAnalysis.Chapter14.OpenClosures
+import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+import Mathlib.Analysis.Convex.TotallyBounded
+
+noncomputable section
+namespace Wilansky.TopologyForAnalysis.Appendix
+open Set Filter Topology TopologicalSpace Chapter03 Chapter04 Chapter05 Chapter08 Chapter10 Chapter14
+variable {X Y : Type*} [topology : TopologicalSpace X] [TopologicalSpace Y]
+
+theorem p355_l88 {basis : Set (Set X)} (generates : topology = generateFrom basis)
+    (reduces : ∀ cover ⊆ basis, ⋃₀ cover = univ →
+      ∃ part ⊆ cover, part.Finite ∧ ⋃₀ part = univ) : CompactSpace X :=
+  compactSpace_generateFrom generates reduces
+abbrev CompactnessBySubbasicCovers := @p355_l88
+
+theorem p371_l37 [CompactSpace Y] [T2Space Y] (paracompact : RegularParacompact X) :
+    RegularParacompact (X × Y) := by
+  obtain ⟨regular, refinements⟩ := paracompact
+  exact ⟨inferInstance, inferInstance⟩
+abbrev RegularParacompactTimesCompactHausdorff := @p371_l37
+
+theorem p371_l35 {M : Type*} [MetricSpace M] [CompactSpace Y] [T2Space Y] :
+    RegularParacompact (M × Y) := p371_l37 p338_l24
+abbrev MetricTimesCompactHausdorffParacompact := @p371_l35
+
+theorem p383_l20 [T2Space X] [CompactSpace Y] [T2Space Y]
+    (paracompact : RegularParacompact X) : T4Space (X × Y) := by
+  obtain ⟨regular, refinements⟩ := p371_l37 (Y := Y) paracompact
+  infer_instance
+abbrev HausdorffParacompactTimesCompactHausdorffNormal := @p383_l20
+
+theorem p383_l18 {M : Type*} [MetricSpace M] [CompactSpace Y] [T2Space Y] :
+    T4Space (M × Y) := p383_l20 p338_l24
+abbrev MetricTimesCompactHausdorffNormal := @p383_l18
+
+theorem p377_l23 {M : Type*} [MetricSpace M] [CompactSpace M] [SecondCountableTopology Y] :
+    SecondCountableTopology C(M,Y) := inferInstance
+abbrev CountableCompactOpenBasisFromCompactMetricSource := @p377_l23
+
+theorem p379_l24 {M : Type*} [MetricSpace M] [CompactSpace M] :
+    SeparableSpace C(M,ℝ) := inferInstance
+abbrev CompactMetricRealFunctionsSeparable := @p379_l24
+
+theorem p384_l08 (E : Type*) [AddCommGroup E] [Module ℝ E] [UniformSpace E]
+    [IsUniformAddGroup E] [LocallyConvexSpace ℝ E] [ContinuousSMul ℝ E]
+    {S : Set E} (small : TotallyBounded S) : TotallyBounded (convexHull ℝ S) :=
+  totallyBounded_convexHull E small
+abbrev ConvexHullPreservesTotalBoundedness := @p384_l08
+
+theorem p360_l38 [T2Space X] [ExtremallyDisconnected X] [FrechetUrysohnSpace X] :
+    DiscreteTopology X :=
+  discreteTopology_iff_forall_isClosed.mpr fun S =>
+    isSeqClosed_iff_isClosed.mp (problem_14_1_3 S)
+abbrev FrechetExtremallyDisconnectedHausdorffIsDiscrete := @p360_l38
+
+theorem p361_l47 [Countable X] [CompactSpace X] [T2Space X] [ExtremallyDisconnected X] :
+    Finite X :=
+  finite_univ_iff.mp ((problem_14_1_107 _ isCompact_univ).resolve_right countable_univ)
+abbrev CountableCompactExtremallyDisconnectedHausdorffFinite := @p361_l47
+
+theorem p363_l67 {z : Beta ℕ} (outside : z ∉ range eta) : Hemicompact (AddedNaturalPoint z) := by
+  haveI := (problem_8_3_103_count z).to_subtype
+  exact p363_l40 (problem_8_3_103_b outside)
+abbrev AddingOneRemainderPointToNaturalsGivesHemicompactSpace := @p363_l67
+
+theorem p362_l43 {z : Beta ℕ} (outside : z ∉ range eta) :
+    Countable (AddedNaturalPoint z) ∧ T4Space (AddedNaturalPoint z) ∧
+      Pseudofinite (AddedNaturalPoint z) ∧ (∀ x : AddedNaturalPoint z, IsGδ {x}) ∧
+      ¬ FirstCountableTopology (AddedNaturalPoint z) := by
+  haveI := (problem_8_3_103_count z).to_subtype
+  exact ⟨inferInstance, ⟨inferInstance, problem_8_3_102 outside⟩, problem_8_3_103_b outside,
+    fun x => by simpa using (Set.to_countable ({x}ᶜ : Set (AddedNaturalPoint z))).isGδ_compl,
+    fun countable => problem_8_3_103_a outside (countable.nhds_generated_countable _)⟩
+abbrev PseudofiniteCountableNormalWithGDeltaPointsNotFirstCountable := @p362_l43
+
+theorem p362_l45 {z : Beta ℕ} (outside : z ∉ range eta) :
+    Countable (AddedNaturalPoint z) ∧ T4Space (AddedNaturalPoint z) ∧
+      (∀ S : Set (AddedNaturalPoint z), IsGδ S) ∧ ¬ FirstCountableTopology (AddedNaturalPoint z) := by
+  obtain ⟨small, normal, _, _, failure⟩ := p362_l43 outside
+  exact ⟨small, normal, fun S => by simpa using (Set.to_countable Sᶜ).isGδ_compl, failure⟩
+abbrev AllSubsetsGDeltaNeedNotGiveCountableLocalBases := @p362_l45
+
+theorem p377_l50 {z : Beta ℕ} (outside : z ∉ range eta) :
+    Countable (AddedNaturalPoint z) ∧ T4Space (AddedNaturalPoint z) ∧
+      (∀ S : Set (AddedNaturalPoint z), SeparableSpace S ∧ LindelofSpace S) ∧
+      ZeroDimensional (AddedNaturalPoint z) ∧ ExtremallyDisconnected (AddedNaturalPoint z) ∧
+      ¬ SecondCountableTopology (AddedNaturalPoint z) := by
+  obtain ⟨small, normal, _, failure⟩ := p362_l45 outside
+  exact ⟨small, normal, fun _ => ⟨inferInstance, inferInstance⟩, problem_5_3_102,
+    problem_14_1_4 (subset_insert _ _), fun _ => failure inferInstance⟩
+abbrev AddedNaturalPointHereditaryCountabilityWithoutCountableBasis := @p377_l50
+
+theorem p359_l118 (x : RationalCopy) :
+    ¬ IsCountablyCompact ({eta x}ᶜ : Set (Beta RationalCopy)) := by
+  intro compact
+  obtain ⟨sequence, outside, limit⟩ := problem_8_3_110 x
+  have inside (n : ℕ) : sequence n ∈ ({eta x}ᶜ : Set (Beta RationalCopy)) :=
+    fun equal => outside n ⟨x, Eq.symm equal⟩
+  exact problem_5_4_109 compact inside limit rfl
+abbrev DeletingAnOriginalRationalFromBetaLosesCountableCompactness := p359_l118
+
+theorem p363_l53 [Countable X] [Infinite X] [T2Space X] [PreconnectedSpace X]
+    [FirstCountableTopology X] : ¬ Hemicompact X := by
+  intro hemi
+  haveI := problem_8_1_129_local hemi example_5_4_4_a (.inl inferInstance)
+  exact p092_l26 inferInstance
+abbrev CountableConnectedFirstCountableHausdorffNotHemicompact := @p363_l53
+
+theorem p367_l80 [Countable X] [Infinite X] [T2Space X] [PreconnectedSpace X] :
+    ¬ LocallyCompactSpace X := fun _ => p092_l26 inferInstance
+abbrev CountableConnectedHausdorffNotLocallyCompact := @p367_l80
+
+theorem p371_l87 [Countable X] [Infinite X] [T2Space X] [PreconnectedSpace X] :
+    ¬ RegularParacompact X := by
+  rintro ⟨regular, _⟩
+  exact p092_l26 inferInstance
+abbrev CountableConnectedHausdorffNotParacompact := @p371_l87
+
+theorem p382_l31 [CountablyCompactSpace X] [FirstCountableTopology X] [T2Space X] :
+    T3Space X := by
+  refine ⟨inferInstance, RegularSpace.of_exists_mem_nhds_isClosed_subset ?_⟩
+  intro x U near
+  obtain ⟨V, small, opened, hit⟩ := mem_nhds_iff.mp near
+  obtain ⟨basis, shrinks, around, refines⟩ := problem_3_1_7 (inferInstance : FirstCountableAt x)
+  by_contra failure
+  have escapes (n : ℕ) : ∃ y ∈ closure (basis n), y ∉ V := by
+    apply not_subset.mp
+    intro contained
+    exact failure ⟨_, mem_of_superset (around _ (mem_range_self n)) subset_closure,
+      isClosed_closure, contained.trans small⟩
+  choose sequence adherent outside using escapes
+  obtain ⟨y, missing, cluster⟩ := opened.isClosed_compl.isCountablyCompact.seq_clusterPt
+    sequence (Eventually.of_forall outside)
+  obtain ⟨A, B, openA, openB, here, there, apart⟩ := t2_separation
+    (show x ≠ y from fun equal => missing (equal ▸ hit))
+  obtain ⟨_, ⟨n, rfl⟩, inside⟩ := refines A (openA.mem_nhds here)
+  obtain ⟨m, inB, later⟩ := ((mapClusterPt_iff_frequently.mp cluster B
+    (openB.mem_nhds there)).and_eventually (eventually_ge_atTop n)).exists
+  obtain ⟨_, left, right⟩ := mem_closure_iff.mp (adherent m) B openB inB
+  exact Set.disjoint_left.mp apart (inside (shrinks later right)) left
+abbrev FirstCountableCountablyCompactHausdorffRegular := @p382_l31
+
+end Wilansky.TopologyForAnalysis.Appendix

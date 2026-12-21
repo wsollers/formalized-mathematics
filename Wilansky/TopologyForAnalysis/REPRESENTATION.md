@@ -615,3 +615,39 @@ aliases do not count as extra source items.
   nonempty finite subsets of the naturals with downward-closed opens.
   Its corrected normal statement adds T1, without changing the separate
   completely regular result.
+
+## Appendix
+
+- Table statements use the property's name as the conclusion. `⇒`
+  records an implication; `⇏` asks for a witness satisfying the left
+  side and failing the right. Negative entries for named spaces refer
+  to that specific space. The abbreviation key is read in the rotated
+  scan. Locators use the text-layer line of the hypothesis, example or
+  note body rather than a detached number or reference. Suffixes such
+  as `_a` distinguish claims sharing an anchor.
+- A repeated statement, its contrapositive, or an example already
+  covered by a stronger witness is an exclusion with `dependencies`
+  pointing to the canonical inventory IDs. Such a link is not a proof;
+  it can point to an open problem. A materially different hypothesis or
+  missing step is tracked separately. A refutation or repair has its own
+  declaration and leaves the original assertion open.
+- As in the chapters, connectedness allows the empty space, regularity
+  and normality need not include T1, and a semimetric is a pseudometric.
+  `ZeroDimensional` uses a clopen base without extra separation.
+  `CompactSetsClosed` is the KC condition. `Hemicompact` tests **closed**
+  compact subsets, so a cobase need not cover the carrier. The column
+  example tests this distinction against Lindelöfness and σ-compactness.
+- `CompactlyCoherentSpace` is the compact-subspace closedness test.
+  Note 11's `ClosedCompactContinuityTest` uses restrictions to closed
+  compact sets and arbitrary targets. Allowing the compactly coherent
+  modification itself as a target prevents the proposed counterexample.
+  In Note 41 closure by sequences means `FrechetUrysohnSpace`, not
+  merely `SequentialSpace`.
+- The group in Note 34 is a subgroup of a binary product indexed by
+  natural-number rows and real columns. Beyond a finite initial segment
+  every row has countable support. Its dense subgroup with countable
+  total support supplies the compactness tests. Note 15 extends
+  evaluation into the weak-star unit disc on the bounded continuous
+  functions; interval-valued coordinates separate the points of `Beta`.
+  These are different from the compact-open spaces of all real
+  continuous functions in the category and countability tables.

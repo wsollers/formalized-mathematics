@@ -84,7 +84,13 @@ not successful proof checks. Wilansky is an opt-in draft library.
 | 14.6 | 21 | 0 | 0 | 21 |
 | 14.7 | 12 | 21 | 3 | 36 |
 | Chapter14, PDF 319–348, printed 299–328 | 304 | 64 | 15 | 383 |
-| Cumulative | 4256 | 387 | 142 | 4785 |
+| Tables 1–11, PDF 353–361 | 83 | 5 | 92 | 180 |
+| Tables 12–21, PDF 362–369 | 88 | 9 | 69 | 166 |
+| Tables 22–30, PDF 370–378 | 54 | 12 | 93 | 159 |
+| Tables 31–42, PDF 379–385 | 79 | 13 | 60 | 152 |
+| Notes 1–43, PDF 386–388 | 39 | 1 | 13 | 53 |
+| Appendix, PDF 349–388, printed 329–368 | 343 | 40 | 327 | 710 |
+| Cumulative | 4599 | 427 | 469 | 5495 |
 
 ## Chapter 1
 
@@ -523,4 +529,42 @@ weak Banach nonnormality, and the final interval-product consistency note.
 See the [inventory](coverage/manifest.json) and
 [issues and exclusions](coverage/issues.json).
 
-Next: Appendix, PDF 349–388, printed 329–368, including tables and notes.
+## Appendix
+
+The 35 Appendix modules are uncompiled drafts. The introduction, rotated
+abbreviation key, 42 tables and 43 notes have been inventoried. There is
+no new numbered exercise or supplementary problem list. The numbers
+beside many entries point back to earlier problems, not new exercises.
+
+Of 1,361 table assertions, 720 are index entries linked to earlier or
+parallel results in [the exclusions](coverage/issues.json). These do
+not add to the totals. Sixteen of those links point to canonical claims
+that remain open, including the Hilbert cube, products of countably
+compact spaces, and the weak Banach example. Distinct consequences
+that still require a missing construction have their own open entries.
+The remaining 641 table assertions, 11 separate refutations, five new
+corrected statements and 53 independent note items give 710 records.
+Introductory illustrations reuse the corresponding entries.
+
+The refutations concern the point at infinity for a compact connected
+source, four countable compactness tests, two compact-coherence tests,
+two implications from closed-compact cobases, local connectedness of an
+open union and regularity under a possibly trivial simple extension.
+They do not close the literal claims. Other gaps include category in
+products and function spaces, completeness for groups and vector
+topologies, examples distinguishing cover and separation properties,
+and Stone–Čech remainders. The 13 independent note gaps are in Notes
+4, 8, 13, 14, 18, 32, 33, 36 and 41. The last of these is the direction
+from hereditary compact coherence to Fréchet–Urysohn for Hausdorff spaces.
+
+## Book reconciliation
+
+Chapters 1–14 and the Appendix cover PDF 21–388, printed 1–368.
+There is no next mathematical unit. The preliminary and reference
+pages are outside the scope defined in [SOURCE.md](SOURCE.md).
+The [inventory](coverage/manifest.json) contains 5,495 distinct records,
+including 2,320 problem and subpart records (2,164 implemented, 66
+referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
+all 469 open records, 142 from the chapters and 327 from the Appendix.
+Its 924 exclusions are not part of the inventory total.
+**Lean was not run and the proofs remain unverified.**
