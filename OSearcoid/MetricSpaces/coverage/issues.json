@@ -3,7 +3,9 @@
     {"id":"p026_l14","pdf":[26,26],"lines":[10,15],"issue":"The graph labels a gap of 0.5525 without specifying the functions or certifying a maximizer. The general uniform metric is proved, not the illustrated decimal."},
     {"id":"p027_l17","pdf":[27,27],"lines":[17,46],"issue":"The displayed ancestry is partial. Paths give upper bounds, but omitted ancestors preclude proving minimality or the asserted strict lower bound for the third pair. The independent countermodel p027_l16 is not historical data."},
     {"id":"p036_l46","pdf":[36,36],"lines":[45,46],"issue":"Keeping the ordinary scalar norm on the rational field contradicts prime-adic homogeneity. The matching prime-adic scalar absolute value gives the coherent reading.","counterexample":"p036_l46_counterexample","correction":"example_1_7_7"},
-    {"id":"p037_l29","pdf":[37,37],"lines":[28,31],"issue":"An empty basis has no coefficient at which a maximum can occur. Adjoining zero preserves the nonempty case and handles the zero vector space.","counterexample":"p037_l29_counterexample","correction":"question_1_7_10"}
+    {"id":"p037_l29","pdf":[37,37],"lines":[28,31],"issue":"An empty basis has no coefficient at which a maximum can occur. Adjoining zero preserves the nonempty case and handles the zero vector space.","counterexample":"p037_l29_counterexample","correction":"question_1_7_10"},
+    {"id":"p049_l15","pdf":[49,49],"lines":[15,16],"issue":"The blanket failure of separation and the triangle inequality presupposes two distinct ambient points. In a one-point space the only nonempty subset is the whole space, and the zero distance is a metric.","counterexample":"p049_l15_counterexample","correction":"example_2_7_4_failure"},
+    {"id":"p297_l06_witness","pdf":[297,297],"lines":[6,8],"issue":"The proposed converse witness for Q 2.10 omits the origin, contrary to the membership premise on PDF 52 line 49. Its projections and distance are recorded separately. Inserting the origin preserves the coordinate limits while leaving a positive punctured gap.","counterexample":"p297_l06","correction":"exercise_2_10_b"}
   ],
   "resolved": [],
   "exclusions": [
@@ -16,6 +18,13 @@
     {"pdf":[32,32],"lines":[28,35],"reason":"Motivation for comparing product metrics; the nonconserving example is exercise_1_20."},
     {"pdf":[35,35],"lines":[3,18],"reason":"Motivating compatibility conditions are the explicit hypotheses of example_1_7_8."},
     {"pdf":[37,38],"lines":[32,6],"reason":"Summary and heading repeat prior statements."},
-    {"pdf":[295,295],"lines":[1,6],"reason":"Heading and epigraph. The eleven relevant selected solutions are linked in PROGRESS.md; only independent additional claims receive separate entries."}
+    {"pdf":[295,295],"lines":[1,6],"reason":"Heading and epigraph. The eleven relevant selected solutions are linked in PROGRESS.md; only independent additional claims receive separate entries."},
+    {"pdf":[40,40],"lines":[1,13],"reason":"Title, epigraph and overview of the chapter's definitions."},
+    {"pdf":[41,42],"lines":[33,5],"reason":"Motivation for point distance. Failure of attainment is witnessed by example_2_8_2_none."},
+    {"pdf":[44,44],"lines":[33,38],"reason":"Preview of the union formula and reference to the appendix on set operations."},
+    {"pdf":[49,49],"lines":[24,36],"reason":"The failure on arbitrary nonempty sets is p049_l24. The positive Hausdorff result and further nearest-point criteria are forward references to Chapters 7 and 12."},
+    {"pdf":[50,50],"lines":[12,15],"reason":"Calculus motivation for minimization, already represented by p050_l10."},
+    {"pdf":[51,52],"lines":[47,6],"reason":"Chapter summary and exercise heading; the repeated existence result is theorem_2_8_4."},
+    {"pdf":[296,297],"lines":[39,13],"reason":"The five selected answers are linked to exercise records in PROGRESS.md rather than duplicated. Additional claims and the membership discrepancy have independent entries."}
   ]
 }

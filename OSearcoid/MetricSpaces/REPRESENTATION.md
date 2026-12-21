@@ -41,3 +41,39 @@ coverage. These are uncompiled drafts.
   integrand to `intervalIntegral`. The endpoint spike uses pointwise,
   not almost-everywhere, equality. The countermodel for ancestry uses
   synthetic depth data, not a reconstruction of historical evidence.
+
+## Chapter 2
+
+- `Diameter` takes its supremum in `EReal` so the empty diameter is
+  negative infinity. For nonempty sets, `diameter_nonempty` identifies
+  it with the cast of `Metric.ediam`. `upperEnd` and `lowerEnd` also
+  use `EReal`, including infinite endpoints. The affine-line distance
+  assumes a nonzero normal, expressed by positive squared length.
+- `PointDistance` is `Metric.infEDist`. `SetDistance` is an infimum
+  over cross-pairs, not the Hausdorff gap (`Metric.hausdorffEDist`).
+  All three take values in `ℝ≥0∞`. In particular the infimum over no
+  candidates is infinite. `Nearest` requires both membership and actual
+  attainment, not merely zero distance to the set.
+- `IsolatedPoints` requires membership; `AccumulationPoints` does not.
+  Both use the punctured point distance. `accumulation_eq_derivedSet`
+  relates the latter to Mathlib. `Subtype.val` transfers subspace
+  points to the ambient space. For the real counting and reciprocal
+  sequences the natural index `n` represents the printed integer `n + 1`.
+- A metric superspace is represented by an `Isometry` into an ambient
+  type and the range of that map. Theorem 2.8.3 tests embeddings in
+  the same universe, enough to include the Chapter 1 profile extension.
+  `nearestFromMinima` also applies to ambient types in other universes.
+  Pointlike minima are required on inhabited domains only, respecting
+  the book's domain convention. `Option X` models adjoining one point.
+- The real-line construction fixes a single candidate before varying
+  the error. Q 2.11 proves why restricting the supremum to tolerances
+  below half the error is then legitimate: these smaller tolerances
+  give the same supremum. Without that independence, approximations
+  for each tolerance would not establish attainment by one point.
+  The usual and maximum metrics on the complex plane contrast uniqueness
+  on the same real axis.
+- For Q 2.9–2.10 the index type is finite and nonempty. `productLimits`
+  and `productIsolated` install the supplied conserving metric, leaving
+  the coordinate metrics unchanged. In the two-coordinate examples
+  `cross` omits the origin and `markedCross` includes it. Only the latter
+  answers the converse questions with the membership premise intact.

@@ -11,3 +11,13 @@ import OSearcoid.MetricSpaces.Chapter01.BasisNorm
 import OSearcoid.MetricSpaces.Chapter01.Questions
 import OSearcoid.MetricSpaces.Chapter01.Spelling
 import OSearcoid.MetricSpaces.Chapter01.IntegralDistance
+import OSearcoid.MetricSpaces.Chapter02.Diameter
+import OSearcoid.MetricSpaces.Chapter02.PointDistance
+import OSearcoid.MetricSpaces.Chapter02.DistanceBounds
+import OSearcoid.MetricSpaces.Chapter02.Accumulation
+import OSearcoid.MetricSpaces.Chapter02.RealExamples
+import OSearcoid.MetricSpaces.Chapter02.SetDistance
+import OSearcoid.MetricSpaces.Chapter02.Nearest
+import OSearcoid.MetricSpaces.Chapter02.RealNearest
+import OSearcoid.MetricSpaces.Chapter02.Questions
+import OSearcoid.MetricSpaces.Chapter02.ProductQuestions
