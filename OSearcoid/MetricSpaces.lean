@@ -133,3 +133,12 @@ import OSearcoid.MetricSpaces.Chapter10.LinearSystems
 import OSearcoid.MetricSpaces.Chapter10.Category
 import OSearcoid.MetricSpaces.Chapter10.Completion
 import OSearcoid.MetricSpaces.Chapter10.Projection
+import OSearcoid.MetricSpaces.Chapter11.Criteria
+import OSearcoid.MetricSpaces.Chapter11.Unions
+import OSearcoid.MetricSpaces.Chapter11.Components
+import OSearcoid.MetricSpaces.Chapter11.Gaps
+import OSearcoid.MetricSpaces.Chapter11.Paths
+import OSearcoid.MetricSpaces.Chapter11.Oscillation
+import OSearcoid.MetricSpaces.Chapter11.Filling
+import OSearcoid.MetricSpaces.Chapter11.Polygons
+import OSearcoid.MetricSpaces.Chapter11.PlaneExamples

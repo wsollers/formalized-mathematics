@@ -334,3 +334,37 @@ coverage. These are uncompiled drafts.
   `UniformSpace.Completion` and proves compatibility with the given
   metric and original embedding, without presupposing linear structure
   on an arbitrary completion.
+
+## Chapter 11
+
+- `PreconnectedSpace` and `IsPreconnected` include the empty space
+  and empty set. `Bool` is the two-point discrete test space. The
+  intermediate value statement uses Chapter 2's extended real bounds.
+  `Chained` means finite reachability between family members under
+  nonempty overlap, allowing zero steps for identical members.
+- `Component` means maximal by inclusion, so on an empty carrier the
+  empty set itself is a component. For inhabited spaces these are
+  exactly the sets `connectedComponent x`. `AllComponentsAreSingletons`
+  is equivalent to `Nonempty X ∧ TotallyDisconnectedSpace X`. In
+  Q 11.5 the closed obstacle is treated as a closed subset of the real
+  line (the ambient unit interval is closed), and `connectedComponentIn`
+  gives the component of a specified complementary point.
+- A path is a map in `C(unitInterval, X)` or its endpoint-indexed
+  `Path`. Pairwise `Joined` and `JoinedIn` preserve the empty cases
+  without adding the nonemptiness required by `IsPathConnected`.
+  Chapter 3's Euclidean `Plane` is used for the sine graph and cusp.
+  The unbounded branch in 11.8.3 and the truncated branch of Q 11.8
+  have separate closure statements.
+- `DeletedThird` starts with the central gap and iterates the two
+  outer-third embeddings. Its enumeration uses zero-based naturals.
+  Agreement, surjectivity and continuity on each closed gap are
+  distinguished from continuity on the whole interval. A compact comb
+  in the real product metric shows why the latter need not follow.
+  The square-filling path instead extends both real coordinates and
+  clamps them to the unit interval.
+- A polygonal connection with `n` edges uses the first `n + 1` entries
+  of a vertex sequence, indexed from zero. Zero edges encode a
+  one-vertex connection. The finite reachability formulation is proved
+  equivalent for points in the set. Segment containment uses only the
+  real module structure; normed topology enters the path construction
+  and open-set criterion.

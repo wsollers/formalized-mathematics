@@ -55,7 +55,11 @@ Counts refer to source items, not successful checks.
 | Chapter 10 ancillary exercise definition, claim and counterexample | 3 | 0 | 0 | 3 |
 | Chapter 10 independent selected-solution claims | 20 | 0 | 2 | 22 |
 | Chapter10, PDF 181–206 (printed 165–190), 304–305 (288–289) | 224 | 0 | 6 | 230 |
-| Book to date | 1612 | 25 | 51 | 1688 |
+| 11.1–11.9, including separate repairs | 103 | 0 | 6 | 109 |
+| Chapter 11 exercises | 14 | 0 | 0 | 14 |
+| Chapter 11 independent selected-solution claims | 16 | 0 | 2 | 18 |
+| Chapter11, PDF 207–220 (printed 191–204), 305–306 (289–290) | 133 | 0 | 8 | 141 |
+| Book to date | 1745 | 25 | 59 | 1829 |
 
 ## Chapter 1
 
@@ -248,5 +252,22 @@ selected-answer steps concerning intersections and squared diameter.
 Separate counterexamples and repairs are linked in `coverage/issues.json`.
 **Lean was not run and the proofs remain unverified.**
 
-Next: Chapter11, PDF 207–220 (printed 191–204); selected solutions
-begin at PDF 305 line 63. Chapters 11–13 and Appendices A–B are not yet inventoried.
+## Chapter 11
+
+Both in-text questions (11.2.4 and 11.5.4) and Q 11.1–11.10 have
+drafts. The 14 exercise records separate the two conclusions in
+Q 11.4, 11.7, 11.8 and 11.9. Selected answers at PDF 305:63–306:4
+concern Q 11.4, 11.5, 11.8 and 11.9.
+
+Eight source items remain open, none an exercise. An arbitrary product
+metric need not preserve slice distances. Three component claims need
+an inhabited carrier. The compact comb refutes both the unrestricted
+path-image claim and the continuity of the Cantor extension in 11.8.7;
+the square-filling example has its own construction. Two literal
+statements in the Q 11.9 answer concern an unbounded path trace and a
+degenerate segment. See `coverage/issues.json` for counterexamples
+and corrected statements. **Lean was not run and the proofs remain
+unverified.**
+
+Next: Chapter12, PDF 221–242 (printed 205–226); selected solutions
+begin at PDF 306 line 5. Chapters 12–13 and Appendices A–B are not yet inventoried.
