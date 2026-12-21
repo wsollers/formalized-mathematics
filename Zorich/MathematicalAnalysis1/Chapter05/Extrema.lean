@@ -694,7 +694,7 @@ theorem p261_l18 (X Y : ι → ℝ) (first : ∀ i, powerDomain p (X i))
     have equal := sufficient proportional
     exact ⟨fun _ => equal.le, fun _ => equal.ge, iff_of_true equal proportional⟩
   obtain ⟨j, nonzero⟩ := not_forall.mp zeroX
-  have positiveX := lt_of_le_of_ne (first j).1 nonzero.symm
+  have positiveX := lt_of_le_of_ne (first j).1 (Ne.symm nonzero)
   let Z := X + Y
   have firstBound (i : ι) : X i ≤ Z i := le_add_of_nonneg_right (second i).1
   have secondBound (i : ι) : Y i ≤ Z i := le_add_of_nonneg_left (first i).1
