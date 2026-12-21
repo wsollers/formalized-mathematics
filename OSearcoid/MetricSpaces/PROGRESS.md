@@ -16,7 +16,12 @@ Counts refer to source items, not successful checks.
 | Chapter 2 exercises | 18 | 0 | 0 | 18 |
 | Chapter 2 independent selected-solution claims | 9 | 0 | 1 | 10 |
 | Chapter02, PDF 40–53 (printed 21–34), 296–297 (280–281) | 98 | 2 | 2 | 102 |
-| Book to date | 216 | 3 | 6 | 225 |
+| 3.1–3.8 and related claims | 100 | 2 | 2 | 104 |
+| Chapter 3 exercises | 25 | 0 | 0 | 25 |
+| Chapter 3 ancillary exercise claims | 4 | 0 | 1 | 5 |
+| Chapter 3 independent selected-solution claims | 18 | 0 | 1 | 19 |
+| Chapter03, PDF 54–70 (printed 35–51), 297–298 (281–282) | 147 | 2 | 4 | 153 |
+| Book to date | 363 | 5 | 10 | 378 |
 
 ## Chapter 1
 
@@ -52,5 +57,25 @@ the set-distance metric laws. The witness `p297_l06_witness` omits the
 point required to belong to the set in Q 2.10. Separate counterexamples
 and corrections are indexed in `coverage/issues.json`.
 
-Next: Chapter03, PDF 54–70 (printed 35–51); its selected solutions begin
-at PDF 297 line 14. Chapters 3–13 and Appendices A–B are not yet inventoried.
+## Chapter 3
+
+The in-text questions 3.2.2, 3.2.3, 3.5.3, 3.6.7 and 3.7.4 and all
+Q 3.1–3.19 have unverified drafts. The 25 exercise records distinguish
+both operations in Q 3.5 and 3.14, both assertions in Q 3.12, and two
+positive implications and two counterexamples in Q 3.11. The two
+references are `preCantorSet` and `cantorSet`. The digit criterion on
+PDF 58 lines 65–68 is recorded at Q 3.8.
+
+Selected solutions: PDF 297 lines 15–19 (Q 3.1), 20–40 (3.4), 41–62
+(3.8), 63–76 (3.9); PDF 298 lines 3–8 (3.11), 9 (3.15), 10–12 (3.19).
+The exercise declarations retain the conclusions; independent claims
+and discrepancies have separate entries.
+
+Open: `p058_l08` needs nonemptiness for attainment, `p067_l35_literal`
+needs nondegenerate intervals, `p069_l30` conflicts with the displayed
+positive branch, and `p297_l75` drops Cantor membership. All four have
+separate counterexamples and qualified results in `coverage/issues.json`.
+No Lean compilation or tests were run.
+
+Next: Chapter04, PDF 71–87 (printed 53–69); its selected solutions begin
+at PDF 298 line 13. Chapters 4–13 and Appendices A–B are not yet inventoried.

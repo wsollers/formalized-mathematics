@@ -21,3 +21,14 @@ import OSearcoid.MetricSpaces.Chapter02.Nearest
 import OSearcoid.MetricSpaces.Chapter02.RealNearest
 import OSearcoid.MetricSpaces.Chapter02.Questions
 import OSearcoid.MetricSpaces.Chapter02.ProductQuestions
+import OSearcoid.MetricSpaces.Chapter03.Boundary
+import OSearcoid.MetricSpaces.Chapter03.Components
+import OSearcoid.MetricSpaces.Chapter03.Cantor
+import OSearcoid.MetricSpaces.Chapter03.Midpoints
+import OSearcoid.MetricSpaces.Chapter03.Digits
+import OSearcoid.MetricSpaces.Chapter03.Graphs
+import OSearcoid.MetricSpaces.Chapter03.Families
+import OSearcoid.MetricSpaces.Chapter03.Closure
+import OSearcoid.MetricSpaces.Chapter03.Inclusions
+import OSearcoid.MetricSpaces.Chapter03.Questions
+import OSearcoid.MetricSpaces.Chapter03.Projections

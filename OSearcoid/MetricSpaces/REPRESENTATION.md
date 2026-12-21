@@ -77,3 +77,36 @@ coverage. These are uncompiled drafts.
   the coordinate metrics unchanged. In the two-coordinate examples
   `cross` omits the origin and `markedCross` includes it. Only the latter
   answers the converse questions with the membership premise intact.
+
+## Chapter 3
+
+- `Boundary` abbreviates Mathlib `frontier`; `definition_3_1_1` gives
+  the equivalent two-distance criterion with `PointDistance` from
+  Chapter 2. `closure` and `interior` keep their Mathlib meanings;
+  `Exterior` is the complement of closure. Subsets of a subspace are
+  preimages under `Subtype.val`; images along the same map compare
+  relative and ambient frontiers. The empty-boundary criterion alone
+  corresponds to `PreconnectedSpace` because the space may be empty.
+- The planar curves use `Euclidean 2`, with coordinates 0 and 1. The
+  oscillating graph in Q 3.4 uses the displayed positive abscissas, not
+  the larger domain mentioned in passing. The distinct negative branch
+  is witnessed in `p069_l30_counterexample`. Complex segments use
+  `Complex.reProdIm` with imaginary component zero.
+- `preCantorSet` starts at the closed unit interval, and `cantorSet`
+  is the intersection of all stages; including stage zero changes
+  nothing. At stage `n` the lower endpoints are separated by at least
+  twice the width, giving gaps of at least one width. Digit index `i`
+  means place `i + 1` after the radix point. `Real.ofDigits` admits
+  either expansion at a carry; the criterion in Q 3.8 is existential.
+- `ReducedThird` uses positive natural exponents and numerators, an
+  upper bound of three to the exponent and nondivisibility by three.
+  Q 3.9 keeps the Cantor intersection on **both** sides. Its proof
+  separates a distinct pair into different branches after finitely
+  many steps, and constructs a pair in the reverse direction by
+  induction on the grid depth. The digit argument is recorded
+  separately, including the restriction to matching extreme tails.
+- Q 3.7 uses all self-maps, not just continuous maps, with the uniform
+  metric from 1.1.17. Q 3.11 installs the conserving metric only on
+  the product. Projecting a complement is distinct from complementing
+  a projection. The two negative examples use the Euclidean metric
+  on raw coordinate pairs via `p034_l04`, not the default maximum.
