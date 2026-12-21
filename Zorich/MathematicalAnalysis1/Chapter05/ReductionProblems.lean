@@ -430,7 +430,141 @@ theorem p348_l89 :
   rw [radical]
   field_simp <;> ring
 
--- 348:94-100 open claim p348_l94 | Verify the Jacobians giving F(1/√2,φ)/√2 and −√2 F(|cos(α/2)|,φ), including limiting parameters and reflected branches.
+-- The inverse sine reverses orientation on alternate components.
+def orientPrimitive (direction primitive : ℝ → ℝ) (x : ℝ) :=
+  if 0 < direction x then primitive x else -primitive x
+
+private theorem orientPrimitiveRate {direction primitive : ℝ → ℝ}
+    (continuousDirection : ContinuousAt direction x) (nonzero : direction x ≠ 0)
+    (rate : HasDerivAt primitive (direction x / |direction x| * d) x) :
+    HasDerivAt (orientPrimitive direction primitive) d x := by
+  rcases lt_or_gt_of_ne nonzero with negative | positive
+  · rw [abs_of_neg negative, div_neg_eq_neg_div, div_self nonzero, neg_one_mul] at rate
+    have reflected := rate.neg
+    rw [neg_neg] at reflected
+    apply reflected.congr_of_eventuallyEq
+    filter_upwards [continuousDirection.eventually (gt_mem_nhds negative)] with t below
+    simp [orientPrimitive, not_lt.mpr (le_of_lt (show direction t < 0 from below))]
+  rw [abs_of_pos positive, div_self nonzero, one_mul] at rate
+  apply rate.congr_of_eventuallyEq
+  filter_upwards [continuousDirection.eventually (lt_mem_nhds positive)] with t above
+  simp [orientPrimitive, show 0 < direction t from above]
+
+private theorem firstKindArcsinRate {F E : ℝ → ℝ} (normalized : p345_l44 k F E)
+    (inside : u^2 < 1) :
+    HasDerivAt (fun t => F (arcsin t)) (1 / √(1 - k^2 * u^2) * (1 / √(1 - u^2))) u := by
+  have bound := (sq_lt_one_iff_abs_lt_one u).mp inside
+  have firstKind := hasDerivWithinAt_univ.mp (normalized.2.2.2.1 (arcsin u) (mem_univ _))
+  dsimp only at firstKind
+  rw [sin_arcsin (abs_lt.mp bound).1.le (abs_lt.mp bound).2.le] at firstKind
+  exact firstKind.comp u (example_5_2_9 bound)
+
+private theorem halfAngleGap (α x : ℝ) :
+    cos α - cos x = 2 * (|cos (α/2)|^2 - cos (x/2)^2) := by
+  rw [sq_abs, cos_sq, cos_sq, show 2 * (α/2) = α by ring, show 2 * (x/2) = x by ring]
+  ring
+
+-- 348:94-100 Exercise 5(n). The limiting modulus one gives a cosecant;
+-- at zero the strict positivity domain is empty.
+theorem p348_l94 :
+    (∃ F E, p345_l44 (1 / √2) F E ∧
+      definition_5_7_1 {x | 0 < cos (2*x)}
+        (orientPrimitive cos (fun x => F (arcsin (√2 * sin x)) / √2))
+        (fun x => 1 / √(cos (2*x)))) ∧
+    ∀ α : ℝ, let k := |cos (α/2)|
+      (k = 0 ∧ {x | cos x < cos α} = ∅) ∨
+      (k = 1 ∧ definition_5_7_1 {x | cos x < cos α}
+        (orientPrimitive (fun x => sin (x/2)) (fun x => √2 * log |tan (x/2/2)|))
+        (fun x => 1 / √(cos α - cos x))) ∨
+      ∃ F E, p345_l44 k F E ∧ definition_5_7_1 {x | cos x < cos α}
+        (orientPrimitive (fun x => sin (x/2)) (fun x => -√2 * F (arcsin (cos (x/2) / k))))
+        (fun x => 1 / √(cos α - cos x)) := by
+  have rootSquare : √(2 : ℝ)^2 = 2 := sq_sqrt (by norm_num)
+  have rootPositive : 0 < √(2 : ℝ) := by positivity
+  constructor
+  · have modulus : (1 / √2 : ℝ) ∈ Ioo 0 1 :=
+      ⟨by positivity, (div_lt_one rootPositive).mpr (by nlinarith)⟩
+    obtain ⟨F, E, normalized⟩ := normalizedLegendreIntegrals modulus
+    refine ⟨F, E, normalized, ?_⟩
+    intro x realBranch
+    change 0 < cos (2*x) at realBranch
+    have chart : 1 - (√2 * sin x)^2 = cos (2*x) := by
+      rw [mul_pow, rootSquare, cos_two_mul_eq_one_sub]
+    have inside : (√2 * sin x)^2 < 1 := by linarith
+    have kernel : 1 - (1 / √2)^2 * (√2 * sin x)^2 = cos x^2 := by
+      rw [cos_sq']; field_simp
+    have nonzero : cos x ≠ 0 := by
+      rw [cos_two_mul] at realBranch
+      intro vanishes
+      rw [vanishes] at realBranch
+      norm_num at realBranch
+    apply HasDerivAt.hasDerivWithinAt
+    refine orientPrimitiveRate continuous_cos.continuousAt nonzero ?_
+    convert! ((firstKindArcsinRate normalized inside).comp x
+      ((hasDerivAt_sin x).const_mul (√2))).div_const (√2) using 1
+    dsimp only
+    rw [kernel, sqrt_sq_eq_abs, chart]
+    field_simp <;> ring
+  intro α k
+  have gap (x : ℝ) : cos α - cos x = 2 * (k^2 - cos (x/2)^2) := halfAngleGap α x
+  rcases (abs_nonneg (cos (α/2))).eq_or_lt with zero | positive
+  · left
+    have vanishes : k = 0 := zero.symm
+    refine ⟨vanishes, eq_empty_of_forall_notMem fun x impossible => ?_⟩
+    have difference := gap x
+    rw [vanishes] at difference
+    exact (not_lt.mpr (by nlinarith [sq_nonneg (cos (x/2))] : cos α ≤ cos x)) impossible
+  right
+  change 0 < k at positive
+  rcases (abs_cos_le_one (α/2)).eq_or_lt with unit | small
+  · left
+    refine ⟨unit, ?_⟩
+    intro x realBranch
+    change cos x < cos α at realBranch
+    have difference : cos α - cos x = 2 * sin (x/2)^2 := by
+      rw [gap, show k = 1 from unit, cos_sq']; ring
+    have nonzero : sin (x/2) ≠ 0 := by
+      intro vanishes
+      rw [vanishes] at difference
+      linarith
+    apply HasDerivAt.hasDerivWithinAt
+    refine orientPrimitiveRate (by fun_prop) nonzero ?_
+    convert! ((example_5_7_9 nonzero).comp x ((hasDerivAt_id' x).div_const 2)).const_mul
+      (√2) using 1
+    dsimp only
+    rw [difference, sqrt_mul (by norm_num : (0 : ℝ) ≤ 2), sqrt_sq_eq_abs]
+    field_simp [(abs_pos.mpr nonzero).ne'] <;> ring_nf <;> norm_num [sq_abs, sq_sqrt] <;> ring
+  right
+  obtain ⟨F, E, normalized⟩ := normalizedLegendreIntegrals (k := k) ⟨positive, small⟩
+  refine ⟨F, E, normalized, ?_⟩
+  intro x realBranch
+  change cos x < cos α at realBranch
+  have inside : (cos (x/2) / k)^2 < 1 := by
+    rw [div_pow, div_lt_one (sq_pos_of_pos positive)]
+    linarith [gap x]
+  have nonzero : sin (x/2) ≠ 0 := by
+    intro vanishes
+    have identity := sin_sq_add_cos_sq (x/2)
+    rw [vanishes] at identity
+    have squareSmall : k^2 < 1 := (sq_lt_one_iff₀ positive.le).mpr small
+    nlinarith [gap x]
+  have kernel : 1 - k^2 * (cos (x/2) / k)^2 = sin (x/2)^2 := by
+    rw [show k^2 * (cos (x/2) / k)^2 = cos (x/2)^2 by field_simp]
+    linarith [sin_sq_add_cos_sq (x/2)]
+  have radical : √(cos α - cos x) = √2 * k * √(1 - (cos (x/2) / k)^2) := by
+    have factor : cos α - cos x = 2 * (k^2 * (1 - (cos (x/2) / k)^2)) := by
+      rw [gap]; field_simp <;> ring
+    rw [factor, sqrt_mul (by norm_num : (0 : ℝ) ≤ 2), sqrt_mul (sq_nonneg k),
+      sqrt_sq positive.le, mul_assoc]
+  have coordinateRate := ((hasDerivAt_cos (x/2)).comp x
+    ((hasDerivAt_id' x).div_const 2)).div_const k
+  apply HasDerivAt.hasDerivWithinAt
+  refine orientPrimitiveRate (by fun_prop) nonzero ?_
+  convert! ((firstKindArcsinRate normalized inside).comp x coordinateRate).const_mul
+    (-√2) using 1
+  dsimp only
+  rw [kernel, sqrt_sq_eq_abs, radical]
+  field_simp [(abs_pos.mpr nonzero).ne'] <;> ring_nf <;> norm_num [sq_sqrt] <;> ring
 
 abbrev NoResidualLogarithm := @exercise_5_7_1_a_obstruction
 abbrev DenominatorCancellation := @exercise_5_7_1_b
@@ -462,6 +596,7 @@ abbrev ExceptionalPoleRecurrence := @p348_l66
 abbrev CubicLegendreChart := @exercise_5_7_5_m
 abbrev CubicLegendrePrimitive := @p348_l89
 abbrev TrigonometricLegendreCharts := @exercise_5_7_5_n
+abbrev TrigonometricLegendrePrimitives := @p348_l94
 
 end
 end Zorich.MathematicalAnalysis1.Chapter05
