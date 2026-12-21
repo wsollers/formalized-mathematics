@@ -97,7 +97,73 @@ theorem exercise_5_7_3_c (A B : ℝ[X]) (p : B.eval t ≠ 0) :
       (((derivative A).eval t*B.eval t-A.eval t*(derivative B).eval t)/B.eval t^2) t :=
   (A.hasDerivAt t).div (B.hasDerivAt t) p
 
--- 347:19-23 open claim p347_l19 | For a general rational R show that substitution of two rational coordinate functions and multiplication by the Jacobian is representable by one polynomial quotient off the poles.
+-- Use the coefficient arrays of p339_l49 explicitly, so the original
+-- denominator, rather than a new choice of representation, fixes the poles.
+def pairPolynomial {n : ℕ} (coefficients : Fin n → Fin n → ℝ) (x y : ℝ) :=
+  ∑ i, ∑ j, coefficients i j * x ^ i.val * y ^ j.val
+
+private theorem clearChartPower {n : ℕ} (i : Fin n) (x y : ℝ) (nonzero : y ≠ 0) :
+    x ^ i.val * y ^ (n - i.val) = (x / y) ^ i.val * y ^ n := by
+  calc
+    _ = (x / y) ^ i.val * y ^ i.val * y ^ (n - i.val) := by
+      rw [div_pow, div_mul_cancel₀ _ (pow_ne_zero _ nonzero)]
+    _ = _ := by rw [mul_assoc, ← pow_add, Nat.add_sub_of_le i.isLt.le]
+
+private theorem clearChartPolynomial {n : ℕ} (coefficients : Fin n → Fin n → ℝ)
+    (A B C D : ℝ[X]) :
+    ∃ cleared : ℝ[X], ∀ t : ℝ, B.eval t ≠ 0 → D.eval t ≠ 0 →
+      cleared.eval t = pairPolynomial coefficients (A.eval t / B.eval t) (C.eval t / D.eval t) *
+        (B.eval t ^ n * D.eval t ^ n) := by
+  refine ⟨∑ i, ∑ j, Polynomial.C (coefficients i j) *
+    (A ^ i.val * B ^ (n - i.val)) * (C ^ j.val * D ^ (n - j.val)), ?_⟩
+  intro t firstDefined secondDefined
+  simp only [pairPolynomial, eval_finsetSum, eval_mul, eval_C, eval_pow, Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro i _
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [clearChartPower i _ _ firstDefined, clearChartPower j _ _ secondDefined]
+  ring
+
+-- 347:19-23 A single quotient works throughout the chart. The two
+-- clearing factors cancel before the rational Jacobian is included.
+theorem p347_l19 {n : ℕ} (P Q : Fin n → Fin n → ℝ) (A B C D : ℝ[X]) :
+    let x := fun t => A.eval t / B.eval t
+    let y := fun t => C.eval t / D.eval t
+    let R := fun u v => pairPolynomial P u v / pairPolynomial Q u v
+    ∃ numerator denominator : ℝ[X], ∀ t : ℝ, B.eval t ≠ 0 → D.eval t ≠ 0 →
+      (denominator.eval t ≠ 0 ↔ pairPolynomial Q (x t) (y t) ≠ 0) ∧
+      (pairPolynomial Q (x t) (y t) ≠ 0 →
+        R (x t) (y t) * deriv x t = numerator.eval t / denominator.eval t ∧
+        ∀ F branch : ℝ → ℝ, branch (x t) = y t →
+          HasDerivAt F (R (x t) (branch (x t))) (x t) →
+          HasDerivAt (F ∘ x) (numerator.eval t / denominator.eval t) t) := by
+  intro x y R
+  obtain ⟨top, topValue⟩ := clearChartPolynomial P A B C D
+  obtain ⟨bottom, bottomValue⟩ := clearChartPolynomial Q A B C D
+  let jacobianTop := A.derivative * B - A * B.derivative
+  refine ⟨top * jacobianTop, bottom * B ^ 2, ?_⟩
+  intro t firstDefined secondDefined
+  have scaleNonzero := mul_ne_zero (pow_ne_zero n firstDefined) (pow_ne_zero n secondDefined)
+  have rate : HasDerivAt x (deriv x t) t :=
+    (exercise_5_7_3_c A B firstDefined).differentiableAt.hasDerivAt
+  constructor
+  · rw [eval_mul, eval_pow, bottomValue t firstDefined secondDefined]
+    rw [mul_ne_zero_iff, and_iff_left (pow_ne_zero 2 firstDefined),
+      mul_ne_zero_iff, and_iff_left scaleNonzero]
+  intro _
+  have pullback : R (x t) (y t) * deriv x t =
+      (top * jacobianTop).eval t / (bottom * B ^ 2).eval t := by
+    have rateValue : deriv x t = jacobianTop.eval t / B.eval t ^ 2 := by
+      simpa only [x, jacobianTop, eval_sub, eval_mul] using (exercise_5_7_3_c A B firstDefined).deriv
+    rw [rateValue, eval_mul, eval_mul, eval_pow, ← div_mul_div_comm,
+      topValue t firstDefined secondDefined, bottomValue t firstDefined secondDefined,
+      mul_div_mul_right _ _ scaleNonzero] <;> rfl
+  refine ⟨pullback, ?_⟩
+  intro F branch onBranch primitive
+  rw [← pullback]
+  exact p342_l25 R F x y branch onBranch primitive rate
+
 -- 347:24-42 open exercise exercise_5_7_3_d | Rationalize the denominator, split off the rational part, and reduce the radical denominator to polynomial, linear pole and irreducible quadratic pole families; the last displayed constant need not equal a.
 -- 347:43-52 exercise BinomialReduction | (5.194) t=x^n with q=(m+1)/n−1, on the positive branch. n=0 already has constant binomial factor.
 theorem exercise_5_7_4_a (m n p : ℚ) (a b : ℝ) (hx : 0 < x) (h : n ≠ 0) :
@@ -259,6 +325,7 @@ abbrev EulerInversion := @exercise_5_7_3_a_corrected
 abbrev SecantParametrization := @exercise_5_7_3_b
 abbrev UnicursalChart := @p347_l17
 abbrev RationalParametricRate := @exercise_5_7_3_c
+abbrev RationalParametricIntegral := @p347_l19
 abbrev BinomialReduction := @exercise_5_7_4_a
 abbrev DegenerateBinomial := @exercise_5_7_4_b_obstruction
 abbrev CubicReduction := @exercise_5_7_5_a
