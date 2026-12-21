@@ -1,0 +1,26 @@
+{
+  "open": [
+    {"id":"p010_l50","pdf":[10,10],"lines":[50,59],"issue":"A constant map identifies the images of two disjoint singletons. Only containment follows for arbitrary maps and arbitrary index types.","counterexample":"p010_l50_counterexample","correction":"p010_l50_corrected"},
+    {"id":"p011_l22","pdf":[11,11],"lines":[18,22],"issue":"Pairwise disjointness and coverage alone permit an empty block. The classes recover precisely the nonempty blocks, giving all blocks if each is inhabited.","counterexample":"p011_l22_counterexample","correction":"p011_l18"},
+    {"id":"p012_l30","pdf":[12,12],"lines":[29,31],"issue":"Using the first endpoint twice makes the proposed right side zero when the intermediate point is that endpoint, independently of the second endpoint.","counterexample":"p012_l30_counterexample","correction":"p012_l30_corrected"},
+    {"id":"p020_l47","pdf":[20,20],"lines":[47,53],"issue":"The stated reciprocal parameter omits the shift by one. For radius 1/2 its value 4/3 gives the wrong base. Use β = (1 − δ²)⁻¹ − 1 instead.","counterexample":"p020_l47_counterexample","correction":"p020_l47_corrected"},
+    {"id":"p026_l36","pdf":[26,26],"lines":[35,41],"issue":"Subtracting a nonnegative distance from α cannot give a number greater than α. Even the class estimate at the specified threshold need not follow from a 2α bound. A tail tolerance of α/2 gives strict room below α.","counterexample":"p026_l36_counterexample","correction":"equation_0_4_corrected"},
+    {"id":"p028_l25","pdf":[28,28],"lines":[24,25],"issue":"The intermediate triangle comparison can be equality, even for identical constant sequences. A weak triangle inequality followed by strict error bounds suffices.","counterexample":"p028_l25_counterexample","correction":"p027_l33"},
+    {"id":"p028_l33","pdf":[28,28],"lines":[31,34],"issue":"An arbitrary upper bound need not belong to the original set. Only the bounding inequality is used to obtain an upper grid point.","counterexample":"p028_l33_counterexample","correction":"p028_l31"},
+    {"id":"p029_l44","pdf":[29,29],"lines":[43,45],"issue":"The lower grid endpoint can itself be the greatest element when the first positive grid step is already an upper bound. A weak comparison with a member suffices for leastness.","counterexample":"p029_l44_counterexample","correction":"p028_l31"}
+  ],
+  "resolved": [
+    {"id":"proposition_0_7_2","pdf":[17,17],"lines":[32,35],"reason":"The last domain symbol is read as the interval fixed in the statement. No other set is given."},
+    {"id":"proposition_0_8_1","pdf":[18,18],"lines":[38,45],"reason":"The integral from the left endpoint defines the primitive at the endpoints too. The proof supplies these values and takes derivatives within the closed interval."},
+    {"id":"p020_l13","pdf":[20,20],"lines":[13,14],"reason":"Polynomial agreement is on the approximation interval. The compactly supported kernel need not agree with a polynomial on the entire line."},
+    {"id":"proposition_0_9_7","pdf":[22,23],"lines":[61,33],"reason":"Positive absolute bounds may always be chosen, including for a zero sequence. The representative proof uses congruence of the Cauchy operations."}
+  ],
+  "exclusions": [
+    {"pdf":[8,8],"lines":[1,27],"reason":"Chapter outline, informal terminology and logical notation; the mathematical results are recorded where stated."},
+    {"pdf":[9,9],"lines":[37,45],"reason":"Display convention only: specialize the indexed operations to positive integers."},
+    {"pdf":[14,14],"lines":[17,21],"reason":"Motivation for the following Cauchy criterion, not an additional criterion."},
+    {"pdf":[15,15],"lines":[1,7],"reason":"Narrative transition to limits on a subset."},
+    {"pdf":[20,20],"lines":[55,59],"reason":"Motivation and a pointer to a later chapter; no separate construction specified here."},
+    {"pdf":[27,27],"lines":[5,6],"reason":"The simplified rational embedding notation refers to Proposition 0.10.8."}
+  ]
+}

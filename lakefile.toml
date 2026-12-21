@@ -53,6 +53,9 @@ name = "Laures"
 [[lean_lib]]
 name = "Wilansky"
 
+[[lean_lib]]
+name = "Vasudeva"
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
