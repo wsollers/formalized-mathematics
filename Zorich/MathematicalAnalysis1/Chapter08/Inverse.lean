@@ -96,6 +96,126 @@ theorem p521_l27 (r u v : ℝ) (hr : 0≤r) (h : u ∈ Icc 0 π) : let z := figu
 def p522_l04 (r : ℝ) (θ : Fin m → ℝ) (i : Fin (m+1)) :=
   r*(∏ j : Fin m with j.val < i.val, sin (θ j))*(if h : i.val<m then cos (θ ⟨i.val,h⟩) else 1)
 
+-- The radius precedes the m angles, so both sides use the same ordered space.
+def polarCoordinates (m : ℕ) (parameters : Fin (m+1) → ℝ) :=
+  p522_l04 (parameters 0) (fun angle : Fin m => parameters angle.succ)
+
+theorem polarCoordinates_smooth (m : ℕ) (order : ℕ∞ω) :
+    ContDiff ℝ order (polarCoordinates m) := by
+  apply contDiff_pi.mpr
+  intro coordinate
+  unfold polarCoordinates p522_l04
+  split <;> fun_prop
+
+private def packRadius (m : ℕ) : (ℝ × (Fin m → ℝ)) ≃L[ℝ] (Fin (m+1) → ℝ) :=
+  Fin.consEquivL ℝ (fun _ : Fin (m+1) => ℝ)
+
+private def packPlane (m : ℕ) : ((ℝ × ℝ) × (Fin m → ℝ)) ≃L[ℝ] (Fin (m+2) → ℝ) :=
+  (ContinuousLinearEquiv.prodAssoc ℝ ℝ ℝ (Fin m → ℝ)).trans
+    (((ContinuousLinearEquiv.refl ℝ ℝ).prodCongr (packRadius m)).trans (packRadius (m+1)))
+
+-- The plane block outputs the first Cartesian coordinate and the new radius.
+-- Packing each block in the same order on both sides preserves the sign.
+private theorem polarCoordinates_step (m : ℕ) :
+    polarCoordinates (m+1) =
+      (packRadius (m+1) ∘ Prod.map id (polarCoordinates m) ∘ (packRadius (m+1)).symm) ∘
+      (packPlane m ∘ Prod.map polarCoord.symm id ∘ (packPlane m).symm) := by
+  funext parameters
+  let angles : Fin (m+1) → ℝ := fun j => parameters j.succ
+  have splitCoordinates : p522_l04 (parameters 0) angles =
+      Fin.cons (parameters 0 * cos (angles 0))
+        (p522_l04 (parameters 0 * sin (angles 0)) (fun j : Fin m => angles j.succ)) := by
+    funext coordinate
+    cases coordinate using Fin.cases with
+    | zero => simp [p522_l04]
+    | succ i =>
+      rw [Fin.cons_succ]
+      unfold p522_l04
+      rw [Finset.prod_filter, Fin.prod_univ_succ, Finset.prod_filter]
+      by_cases terminal : i.val < m
+      · simp [terminal, mul_assoc]
+      · simp [terminal, mul_assoc]
+  rw [Function.comp_apply, Function.comp_apply, Function.comp_apply]
+  change p522_l04 (parameters 0) angles =
+    packRadius (m+1) (Prod.map id (polarCoordinates m)
+      ((packRadius (m+1)).symm (packRadius (m+1)
+        (parameters 0 * cos (angles 0), packRadius m
+          (parameters 0 * sin (angles 0), fun j : Fin m => angles j.succ)))))
+  rw [ContinuousLinearEquiv.symm_apply_apply]
+  change _ = Fin.cons (parameters 0 * cos (angles 0))
+    (polarCoordinates m (Fin.cons (parameters 0 * sin (angles 0)) (fun j : Fin m => angles j.succ)))
+  simpa only [polarCoordinates, Fin.cons_zero, Fin.cons_succ] using splitCoordinates
+
+private theorem packedBlockDerivative {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+    [FiniteDimensional ℝ E] [FiniteDimensional ℝ V]
+    (pack : (E × V) ≃L[ℝ] W) (point : W) {first : E → E} {second : V → V}
+    {firstDerivative : E →L[ℝ] E} {secondDerivative : V →L[ℝ] V}
+    (firstBlock : HasFDerivAt first firstDerivative (pack.symm point).1)
+    (secondBlock : HasFDerivAt second secondDerivative (pack.symm point).2) :
+    ∃ derivative : W →L[ℝ] W,
+      HasFDerivAt (pack ∘ Prod.map first second ∘ pack.symm) derivative point ∧
+      derivative.det = firstDerivative.det * secondDerivative.det := by
+  have blocks := HasFDerivAt.prodMap (pack.symm point) firstBlock secondBlock
+  refine ⟨_, pack.hasFDerivAt.comp point (blocks.comp point pack.symm.hasFDerivAt), ?_⟩
+  exact (LinearMap.det_conj (firstDerivative.prodMap secondDerivative).toLinearMap
+    pack.toLinearEquiv).trans (LinearMap.det_prodMap firstDerivative.toLinearMap secondDerivative.toLinearMap)
+
+private theorem polarDeterminant (m : ℕ) (parameters : Fin (m+1) → ℝ) :
+    (fderiv ℝ (polarCoordinates m) parameters).det =
+      parameters 0 ^ m * ∏ j : Fin m, sin (parameters j.succ) ^ (m - (j.val + 1)) := by
+  induction m with
+  | zero =>
+    have oneCoordinate : polarCoordinates 0 = id := by
+      funext x i
+      have onlyIndex : i = 0 := Subsingleton.elim _ _
+      simp [onlyIndex, polarCoordinates, p522_l04]
+    rw [oneCoordinate, (hasFDerivAt_id (𝕜 := ℝ) parameters).fderiv]
+    simp [ContinuousLinearMap.det]
+  | succ m inductionHypothesis =>
+    let plane := packPlane m ∘ Prod.map polarCoord.symm id ∘ (packPlane m).symm
+    let remaining := ((packRadius (m+1)).symm (plane parameters)).2
+    have remainingFormula : remaining = Fin.cons (parameters 0 * sin (parameters (Fin.succ 0)))
+        (fun j : Fin m => parameters j.succ.succ) := by
+      change ((packRadius (m+1)).symm (packRadius (m+1)
+        (parameters 0 * cos (parameters (Fin.succ 0)), packRadius m
+          (parameters 0 * sin (parameters (Fin.succ 0)), fun j : Fin m => parameters j.succ.succ)))).2 = _
+      rw [ContinuousLinearEquiv.symm_apply_apply]
+      rfl
+    obtain ⟨planeDerivative, planeRule, planeDet⟩ := packedBlockDerivative (packPlane m) parameters
+      (hasFDerivAt_polarCoord_symm _) (hasFDerivAt_id _)
+    obtain ⟨tailDerivative, tailRule, tailDet⟩ := packedBlockDerivative (packRadius (m+1))
+      (plane parameters) (hasFDerivAt_id _)
+      (((polarCoordinates_smooth m 1).differentiable one_ne_zero remaining).hasFDerivAt)
+    rw [polarCoordinates_step, (tailRule.comp parameters planeRule).fderiv]
+    change LinearMap.det (tailDerivative.toLinearMap.comp planeDerivative.toLinearMap) = _
+    rw [LinearMap.det_comp]
+    change tailDerivative.det * planeDerivative.det = _
+    rw [tailDet, planeDet, det_fderivPolarCoordSymm, inductionHypothesis remaining, remainingFormula]
+    rw [Fin.prod_univ_succ (n := m)]
+    have identityDet (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] :
+        (ContinuousLinearMap.id ℝ X).det = 1 := LinearMap.det_id
+    rw [identityDet, identityDet]
+    change (1 * (_ * _)) * (parameters 0 * 1) = _
+    simp only [Fin.cons_zero, Fin.cons_succ, Fin.val_zero, Fin.val_succ, Nat.zero_add,
+      Nat.succ_sub_succ_eq_sub, Nat.sub_zero, mul_pow, pow_succ]
+    ring
+
+-- 522:11-15 Supplied induction for (8.118), followed by Theorem 1 at regular points.
+theorem p522_l11 (m : ℕ) (parameters : Fin (m+1) → ℝ) :
+    (fderiv ℝ (polarCoordinates m) parameters).det =
+      parameters 0 ^ m * ∏ j : Fin m, sin (parameters j.succ) ^ (m - (j.val + 1)) ∧
+    ((fderiv ℝ (polarCoordinates m) parameters).det ≠ 0 →
+      ∀ order : ℕ, order ≠ 0 → ∃ A B inverse, parameters ∈ A ∧ polarCoordinates m parameters ∈ B ∧
+        definition_8_6_1 order A B (polarCoordinates m) inverse) := by
+  refine ⟨polarDeterminant m parameters, ?_⟩
+  intro regular order positiveOrder
+  have invertible : (fderiv ℝ (polarCoordinates m) parameters).IsInvertible :=
+    ⟨(fderiv ℝ (polarCoordinates m) parameters).toContinuousLinearEquivOfDetNeZero regular, by simp⟩
+  obtain ⟨A, B, inverse, source, target, _, localChart, _⟩ :=
+    theorem_8_6_1 (p := order) univ_mem (polarCoordinates_smooth m order).contDiffAt
+      (by exact_mod_cast positiveOrder) invertible
+  exact ⟨A, B, inverse, source, target, localChart⟩
+
 -- 522:16-523:4 Fig. 8.7: in coordinates (x−x₀,F) the curve is the horizontal axis and the triangular derivative has nonzero determinant Fᵧ.
 theorem example_8_6_2 (F : ℝ × ℝ → ℝ) (x : ℝ) (p : ℝ × ℝ) (h : dy F p 1 ≠ 0) :
     ((p.1-x,F p).2 = 0 ↔ F p = 0) ∧ (Matrix.det !![(1:ℝ),0;dx F p 1,dy F p 1]) ≠ 0 :=
@@ -115,6 +235,7 @@ abbrev SphericalMap := @figure_8_6
 abbrev SphericalJacobian := @p521_l24
 abbrev SphericalLevels := @p521_l27
 abbrev PolarTuple := @p522_l04
+abbrev PolarJacobianInDimension := @p522_l11
 abbrev StraightenCurve := @example_8_6_2
 
 end
