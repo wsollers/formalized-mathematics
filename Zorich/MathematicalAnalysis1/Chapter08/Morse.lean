@@ -48,6 +48,131 @@ theorem p533_l19 (f : Point m → ℝ) (x : Point m) (z : f 0=0) (h : ∀ t ∈ 
   have a := ((h 0 (left_mem_Icc.mpr zero_le_one)).differentiableAt one_ne_zero).hasFDerivAt.hasLineDerivAt (p447_l32 i)
   simpa [g,partialAt,definition_8_2_2] using a.lineDeriv.symm
 
+section ParameterIntegral
+open MeasureTheory
+variable {E G : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup G] [NormedSpace ℝ G] {point : E}
+
+private theorem segmentIntegrable {F : E × ℝ → G}
+    (continuousSegment : ∀ t ∈ Icc (0 : ℝ) 1, ContinuousAt F (point, t)) :
+    IntervalIntegrable (fun t => F (point, t)) volume 0 1 := by
+  apply ContinuousOn.intervalIntegrable_of_Icc zero_le_one
+  exact fun t inside => ((continuousSegment t inside).comp
+    (continuousAt_const.prodMk_nhds continuousAt_id)).continuousWithinAt
+
+-- At order zero there is no derivative to dominate. Compactness instead
+-- gives the same modulus of continuity in the parameter along the segment.
+private theorem continuousAverage (F : E × ℝ → G)
+    (regular : ∀ t ∈ Icc (0 : ℝ) 1, ContDiffAt ℝ 0 F (point, t)) :
+    ContinuousAt (fun x => ∫ t in (0 : ℝ)..1, F (x, t)) point := by
+  apply Metric.tendsto_nhds.mpr
+  intro ε positive
+  have uniform : ∀ᶠ x in 𝓝 point, ∀ t ∈ Icc (0 : ℝ) 1,
+      ContinuousAt F (x, t) ∧ ‖F (x, t) - F (point, t)‖ < ε / 2 := by
+    apply isCompact_Icc.eventually_forall_of_forall_eventually
+    intro t inside
+    have continuousHere := (regular t inside).continuousAt
+    have difference : ContinuousAt (fun z : E × ℝ => ‖F z - F (point, z.2)‖) (point, t) :=
+      (continuousHere.sub (continuousHere.comp (continuousAt_const.prodMk_nhds continuousAt_snd))).norm
+    exact ((regular t inside).eventually (by simp) |>.mono fun _ nearby => nearby.continuousAt).and
+      (difference.eventually (gt_mem_nhds (by simpa using half_pos positive)))
+  filter_upwards [uniform] with x bounds
+  rw [dist_eq_norm, ← intervalIntegral.integral_sub (segmentIntegrable (F := F) (point := x)
+    (fun t ht => (bounds t ht).1)) (segmentIntegrable (F := F) (point := point)
+      (fun t ht => (regular t ht).continuousAt))]
+  apply (intervalIntegral.norm_integral_le_of_norm_le_const (C := ε / 2) ?_).trans_lt
+  · simpa using half_lt_self positive
+  rw [uIoc_of_le zero_le_one]
+  exact fun t inside => (bounds t (Ioc_subset_Icc_self inside)).2.le
+
+private def parameterDerivative (F : E × ℝ → G) (z : E × ℝ) :=
+  (fderiv ℝ F z).comp (ContinuousLinearMap.inl ℝ E ℝ)
+
+private theorem averageDerivative (F : E × ℝ → G)
+    (regular : ∀ t ∈ Icc (0 : ℝ) 1, ContDiffAt ℝ 1 F (point, t)) :
+    ∀ᶠ x in 𝓝 point, HasFDerivAt (fun y => ∫ t in (0 : ℝ)..1, F (y, t))
+      (∫ t in (0 : ℝ)..1, parameterDerivative F (x, t)) x := by
+  have continuousDerivative (z : E × ℝ) (smooth : ContDiffAt ℝ 1 F z) :
+      ContinuousAt (parameterDerivative F) z :=
+    (smooth.continuousAt_fderiv one_ne_zero).clm_comp continuousAt_const
+  have slice : ContinuousOn (fun t => parameterDerivative F (point, t)) (Icc 0 1) :=
+    fun t inside => ((continuousDerivative _ (regular t inside)).comp
+      (continuousAt_const.prodMk_nhds continuousAt_id)).continuousWithinAt
+  obtain ⟨bound, bounded⟩ := isCompact_Icc.exists_bound_of_continuousOn slice
+  let tube := {x | ∀ t ∈ Icc (0 : ℝ) 1, ContDiffAt ℝ 1 F (x, t) ∧
+    ‖parameterDerivative F (x, t)‖ < bound + 1}
+  have neighborhood : tube ∈ 𝓝 point := by
+    apply isCompact_Icc.eventually_forall_of_forall_eventually
+    intro t inside
+    have strict : ‖parameterDerivative F (point, t)‖ < bound + 1 :=
+      (bounded t inside).trans_lt (by linarith)
+    exact ((regular t inside).eventually (by simp)).and
+      ((continuousDerivative _ (regular t inside)).norm.eventually (gt_mem_nhds strict))
+  have integrable (x) (inside : x ∈ tube) : IntervalIntegrable (fun t => F (x, t)) volume 0 1 :=
+    segmentIntegrable (F := F) (point := x) fun t ht => (inside t ht).1.continuousAt
+  filter_upwards [eventually_eventually_nhds.mpr neighborhood] with x near
+  have inside : x ∈ tube := near.self_of_nhds
+  have integrableDerivative : IntervalIntegrable (fun t => parameterDerivative F (x, t)) volume 0 1 :=
+    segmentIntegrable (F := parameterDerivative F) (point := x) fun t ht =>
+      continuousDerivative _ (inside t ht).1
+  refine intervalIntegral.hasFDerivAt_integral_of_dominated_of_fderiv_le
+    (F := fun y t => F (y, t)) (F' := fun y t => parameterDerivative F (y, t))
+    (bound := fun _ => bound + 1) (show tube ∈ 𝓝 x from near) ?_ (integrable x inside)
+    ?_ ?_ intervalIntegrable_const ?_
+  · rw [uIoc_of_le zero_le_one]
+    exact near.mono fun y hy => (integrable y hy).aestronglyMeasurable
+  · rw [uIoc_of_le zero_le_one]
+    exact integrableDerivative.aestronglyMeasurable
+  · rw [uIoc_of_le zero_le_one]
+    exact Eventually.of_forall fun t ht y hy => (hy t (Ioc_subset_Icc_self ht)).2.le
+  rw [uIoc_of_le zero_le_one]
+  refine Eventually.of_forall fun t ht y hy => ?_
+  exact ((hy t (Ioc_subset_Icc_self ht)).1.differentiableAt one_ne_zero).hasFDerivAt.comp y
+    ((hasFDerivAt_id (𝕜 := ℝ) y).prodMk (hasFDerivAt_const t y))
+
+theorem segmentAverageRegularity (order : ℕ) (F : E × ℝ → G)
+    (regular : ∀ t ∈ Icc (0 : ℝ) 1, ContDiffAt ℝ order F (point, t)) :
+    ContDiffAt ℝ order (fun x => ∫ t in (0 : ℝ)..1, F (x, t)) point := by
+  induction order generalizing G with
+  | zero =>
+    simp only [Nat.cast_zero] at regular ⊢
+    have nearby : ∀ᶠ x in 𝓝 point, ∀ t ∈ Icc (0 : ℝ) 1, ContDiffAt ℝ 0 F (x, t) :=
+      isCompact_Icc.eventually_forall_of_forall_eventually fun t inside =>
+        (regular t inside).eventually (by simp)
+    obtain ⟨U, neighborhood, onTube⟩ := eventually_iff_exists_mem.mp nearby
+    exact contDiffAt_zero.mpr ⟨U, neighborhood,
+      fun x inside => (continuousAverage F (onTube x inside)).continuousWithinAt⟩
+  | succ order inductionHypothesis =>
+    simp only [Nat.cast_succ] at regular ⊢
+    rw [contDiffAt_succ_iff_hasFDerivAt]
+    have derivative := averageDerivative F (point := point) fun t inside =>
+      (regular t inside).of_le (by simp)
+    refine ⟨_, eventually_iff_exists_mem.mp derivative, inductionHypothesis (parameterDerivative F) ?_⟩
+    exact fun t inside => (regular t inside).fderiv_right_succ.clm_comp contDiffAt_const
+
+end ParameterIntegral
+
+-- 532:59-533:18 Hadamard's lemma, writing p = order + 1. The radial
+-- coefficient has exactly the regularity left after one differentiation.
+theorem p532_l59 (order : ℕ) (U : Set (Point m)) (convex : Convex ℝ U) (origin : 0 ∈ U)
+    (f : Point m → ℝ) (vanishes : f 0 = 0)
+    (smooth : ∀ x ∈ U, ContDiffAt ℝ ((order : ℕ∞ω) + 1) f x) :
+    ∃ coefficients : Fin m → Point m → ℝ,
+      (∀ i, ContDiffOn ℝ order (coefficients i) U ∧ coefficients i 0 = partialAt f i 0) ∧
+      ∀ x ∈ U, f x = ∑ i, x i * coefficients i x := by
+  let coefficients := fun i (x : Point m) => ∫ t in (0 : ℝ)..1, fderiv ℝ f (t • x) (p447_l32 i)
+  have radialIdentity (x) (inside : x ∈ U) := p533_l19 f x vanishes fun t ht =>
+    (smooth _ (convex.smul_mem_of_zero_mem origin inside ht)).of_le (by simp)
+  refine ⟨coefficients, fun i => ⟨?_, (radialIdentity 0 origin).2 i⟩,
+    fun x inside => (radialIdentity x inside).1⟩
+  intro x inside
+  apply ContDiffAt.contDiffWithinAt
+  apply segmentAverageRegularity order
+    (fun z : Point m × ℝ => fderiv ℝ f (z.2 • z.1) (p447_l32 i))
+  intro t ht
+  have derivative := (smooth _ (convex.smul_mem_of_zero_mem origin inside ht)).fderiv_right_succ
+  exact (derivative.comp (x, t) (contDiffAt_snd.smul contDiffAt_fst)).clm_apply contDiffAt_const
+
 -- 533:77-534:16 Apply radial factorization twice and substitute the second family of coefficients.
 theorem p533_l77 (x g : Fin m → ℝ) (H : Fin m → Fin m → ℝ) (h : ∀ i, g i=∑ j, x j*H i j) :
     (∑ i, x i*g i)=∑ i, ∑ j, x i*x j*H i j := by simp_rw [h,Finset.mul_sum,mul_assoc]
@@ -355,6 +480,7 @@ abbrev NondegenerateCritical := @definition_8_6_4
 abbrev CriticalTaylorExpansion := @p532_l21
 abbrev MorseNormalForm := @p532_l40
 abbrev RadialFactors := @p533_l19
+abbrev HadamardFactorization := @p532_l59
 abbrev DoubleFactor := @p533_l77
 abbrev SymmetricFactor := @p534_l17
 abbrev SquareHessianMismatch := @p534_l19_obstruction
