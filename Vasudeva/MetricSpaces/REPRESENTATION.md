@@ -158,5 +158,56 @@ constructions and private lemmas are not extra inventory items.
   on the closed set lacking a local uniform tail of zero derivatives,
   then compactness to bound the order globally.
 
+## Chapter 3
+
+- **3.1–3.3.** Relative limits and continuity use ambient maps and the
+  relevant neighborhood filters. Deleted limits remove the center;
+  `AccPt` supplies the nontriviality condition. Extension means agreement
+  after restriction. A dense domain includes all isolated points of the
+  ambient space. For the staircase, `mass n` assigns weight `2^(-(n+1))`
+  to the enumerated point. Strict and weak cuts give the two one-sided
+  sums. The irrational trace detects every interior jump, not a failure
+  of a one-sided limit at the ends. The plane is `ℂ` for Euclidean
+  coordinates, and `ℝ × ℝ` with its usual product topology for local
+  continuity tests. The integral operator works on continuous curves
+  with values in a complete real normed space, including `ℂ`.
+- **3.4–3.5.** Use `UniformContinuous`, `Homeomorph`, `Isometry` and
+  `IsometryEquiv` separately. An embedding need not be onto. Distance
+  to a set uses `Metric.infDist`; the separator handles empty sets by
+  constants. Metric equivalence is agreement of `Approaches` for each
+  sequence and proposed limit. Local instances for the two distances
+  give the identity continuity and topology tests. The finite chart
+  of Chapter 1 models the sphere minus its north pole.
+- **3.6.** Natural index `n` normally denotes the positive index `n+1`.
+  `partialSum` keeps `n+1` terms; in the geometric boundary example its
+  first exponent is zero. Pointwise and uniform convergence apply on
+  arbitrary domains. The real supremum formulation assumes bounded
+  errors only eventually. The translated peaks use a dense range and
+  a center inside the interval in question. For Tietze extension use
+  `IsGLB` and `IsLUB` for actual bounds, and strict bounds off the domain
+  when the extrema differ. The unbounded case uses the open arctangent
+  range.
+- **3.7.** A contraction has a strictly positive `ContractingWith`
+  coefficient; a smaller nonnegative estimate can be enlarged below one.
+  Iteration zero is the identity. The three finite affine estimates use
+  the maximum, sum and Euclidean metrics. Time intervals are
+  `OrdConnected` and derivatives are within the interval. For Picard
+  iteration a closed subtype of continuous maps enforces the vertical
+  constraint. Clamping only supplies ambient representatives for the
+  integrals. Equality and uniqueness concern the restricted curves,
+  and convergence uses their uniform metric. A zero field bound permits
+  the full horizontal radius.
+- **3.8.** The compression homeomorphism takes values in an open segment;
+  the circle parametrization uses a half-open turn. The shift prepends
+  zero in `lp`. Subtracting the profile of a base point gives bounded
+  continuous distance differences, whose image closure is a completion.
+  Real extensions retain a nonnegative bound. On bounded complementary
+  intervals a second construction joins the endpoint values by chords;
+  no endpoint at infinity is required. The Baire argument uses closed
+  tail sets and meagre frontiers. The integration operator and the
+  sine-weighted example share one estimate: the primitive of the weight
+  raised to the iterate number and divided by its factorial. A constant
+  unit input difference attains this bound.
+
 See `coverage/issues.json` for literal source claims that fail, their
 counterexamples, and the corrected statements used in the proofs.

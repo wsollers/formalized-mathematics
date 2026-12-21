@@ -24,7 +24,20 @@
     {"id":"p105_l17","pdf":[105,105],"lines":[17,19],"issue":"Equal centers lie in both balls. The half-distance construction requires distinct centers.","counterexample":"p105_l17_counterexample","correction":"exercise_2_5_3"},
     {"id":"p108_l30","pdf":[108,108],"lines":[30,35],"issue":"Such gaps cannot meet a negative interval. Integer grid offsets, with the level still positive, give the placement result.","counterexample":"p108_l30_counterexample","correction":"p108_l30_corrected"},
     {"id":"p108_l58","pdf":[108,108],"lines":[58,59],"issue":"The complement of the positive open ray is not open. Use closedness of the complement and boundary symmetry.","counterexample":"p108_l58_counterexample","correction":"exercise_2_5_19_thin"},
-    {"id":"p109_l23","pdf":[109,109],"lines":[23,25],"issue":"This fails for the empty open set, even when the avoided set is empty. Quantify over nonempty open sets.","counterexample":"p109_l23_counterexample","correction":"exercise_2_5_21"}
+    {"id":"p109_l23","pdf":[109,109],"lines":[23,25],"issue":"This fails for the empty open set, even when the avoided set is empty. Quantify over nonempty open sets.","counterexample":"p109_l23_counterexample","correction":"exercise_2_5_21"},
+    {"id":"p114_l21","pdf":[114,114],"lines":[21,21],"issue":"A range can miss a point in its closure. Taking the image of the pullback recovers only the part in the range; inclusion suffices.","counterexample":"p114_l21_counterexample","correction":"p114_l21_corrected"},
+    {"id":"p118_l80","pdf":[118,118],"lines":[80,84],"issue":"Relative deleted limits exist at both endpoints, for the whole staircase and its irrational trace. An interior rational jump suffices to obstruct extension.","counterexample":"p118_l80_counterexample","correction":"example_3_2_5_iii_jump"},
+    {"id":"p127_l23_original","pdf":[127,127],"lines":[23,24],"issue":"Preserving distances need not give a map onto the codomain. Use an isometric equivalence for the homeomorphism conclusion.","counterexample":"p127_l23_counterexample","correction":"p127_l23"},
+    {"id":"p133_l31","pdf":[133,133],"lines":[29,33],"issue":"At a unit lower endpoint and tolerance π/4 the first admissible integer under the weak bound gives equality. Use a strict cutoff for acute tolerances.","counterexample":"p133_l31_counterexample","correction":"p133_l31_corrected"},
+    {"id":"p137_l14","pdf":[137,137],"lines":[14,25],"issue":"On a singleton pointwise convergence is uniform. On any interval of positive length choose a translate centered in its interior, not necessarily the first translate.","counterexample":"p137_l14_counterexample","correction":"example_3_6_13_ii"},
+    {"id":"p141_l19","pdf":[141,141],"lines":[16,26],"issue":"Strict distance decrease on all pairs includes the diagonal. The fixed-point-free map satisfies the strict inequality for distinct arguments.","counterexample":"p141_l19_counterexample","correction":"remark_3_7_5"},
+    {"id":"p146_l19","pdf":[146,146],"lines":[11,19],"issue":"An identically zero field makes the supremum zero. The quotient does not then define a positive radius; take the full horizontal half-width instead.","counterexample":"p146_l19_counterexample","correction":"p146_l11"},
+    {"id":"p152_l48","pdf":[152,152],"lines":[48,56],"issue":"Identical positive inputs rule out strict decrease for every same-sign pair. Nonexpansion, including zero arguments, gives uniform continuity.","counterexample":"p152_l48_counterexample","correction":"p152_l48_corrected"},
+    {"id":"exercise_3_8_9","pdf":[152,153],"lines":[76,8],"issue":"The named closed domain has two representatives of one, while the defining formula omits the right endpoint. Use the half-open turn for the continuous bijection.","counterexample":"exercise_3_8_9_counterexample","correction":"exercise_3_8_9_corrected"},
+    {"id":"exercise_3_8_11","pdf":[153,153],"lines":[46,55],"issue":"The inclusion of an open ray is continuous, open and injective but not onto. The open-or-closed criterion requires a bijection.","counterexample":"exercise_3_8_11_counterexample","correction":"exercise_3_8_11_corrected"},
+    {"id":"p155_l01","pdf":[155,155],"lines":[1,2],"issue":"The displayed power sum omits the outer root. For a single coordinate of size two at exponent two it gives four instead of two. The shift preserves the rooted distance.","counterexample":"p155_l01_counterexample","correction":"exercise_3_8_16"},
+    {"id":"exercise_3_8_18","pdf":[155,155],"lines":[44,45],"issue":"Chapter 1 defines isometry without surjectivity. A proper isometric inclusion cannot be a homeomorphism onto the whole target. The converse fails even for a bijection.","counterexample":"exercise_3_8_18_counterexample","correction":"exercise_3_8_18_corrected"},
+    {"id":"p157_l25","pdf":[157,157],"lines":[25,26],"issue":"A negative bound is vacuous on an empty closed set and impossible on the whole line. Require a nonnegative bound, automatic on a nonempty domain.","counterexample":"p157_l25_counterexample","correction":"exercise_3_8_22_bound"}
   ],
   "resolved": [
     {"id":"proposition_0_7_2","pdf":[17,17],"lines":[32,35],"reason":"The last domain symbol is read as the interval fixed in the statement. No other set is given."},
@@ -39,7 +52,13 @@
     {"id":"equation_2_3_decimal","pdf":[102,102],"lines":[1,28],"reason":"The number 2.3 is reused in Exercise 16. The decimal quotient and the ternary gap have distinct identifiers."},
     {"id":"exercise_2_5_6","pdf":[105,105],"lines":[42,48],"reason":"The intersection argument uses Theorem 2.1.34(ii), not the part about the two extremal closed sets."},
     {"id":"exercise_2_5_11","pdf":[107,107],"lines":[10,22],"reason":"At equality with the diameter a non-strict estimate is insufficient. Both coordinate differences are strictly below the respective side lengths."},
-    {"id":"exercise_2_5_20","pdf":[109,109],"lines":[7,9],"reason":"The nonmeagreness of an open interval refers to Corollary 2.4.5, not the preceding result about irrationals."}
+    {"id":"exercise_2_5_20","pdf":[109,109],"lines":[7,9],"reason":"The nonmeagreness of an open interval refers to Corollary 2.4.5, not the preceding result about irrationals."},
+    {"id":"proposition_3_4_3","pdf":[123,123],"lines":[13,23],"reason":"As for distance to a set in Chapter 2, the real infimum test uses an inhabited set. Separation treats empty sets separately."},
+    {"id":"p132_l31","pdf":[132,132],"lines":[31,37],"reason":"Real supremum errors require boundedness. An eventually bounded sequence of errors suffices; the finitely many earlier functions may be unbounded."},
+    {"id":"equation_3_13","pdf":[133,133],"lines":[48,53],"reason":"The display is labeled 13.13, but the next line cites it as 3.13. Use the latter identifier. No separate display 3.14 was supplied."},
+    {"id":"proposition_3_7_10","pdf":[145,146],"lines":[19,15],"reason":"The derivative identity and the supremum of the rectangular field both carry label 3.19. The first belongs to the equivalence proof; the second is the maximum in p146_l14, used in p146_l11."},
+    {"id":"exercise_3_8_17_embed","pdf":[155,155],"lines":[3,21],"reason":"Read the uniform distance as the supremum of differences of the two maps at the same argument, consistent with lines 22–28. Each individual profile is real-valued."},
+    {"id":"p157_l27","pdf":[157,157],"lines":[27,37],"reason":"The two-endpoint formula applies to bounded gaps. Retain a continuous extension on any open rays or on the whole line when the closed set is empty."}
   ],
   "exclusions": [
     {"pdf":[8,8],"lines":[1,27],"reason":"Chapter outline, informal terminology and logical notation; the mathematical results are recorded where stated."},
@@ -56,6 +75,13 @@
     {"pdf":[75,75],"lines":[8,10],"reason":"Remark 2.1.10 compares the scope of the previous and next decompositions without adding a claim."},
     {"pdf":[90,90],"lines":[14,16],"reason":"Motivation for second countability."},
     {"pdf":[100,100],"lines":[37,46],"reason":"Historical attribution and forward references only; the two series and their mathematical properties are inventoried separately."},
-    {"pdf":[108,108],"lines":[54,54],"reason":"External bibliographic pointer, not a supplied solution. The variable-order result has an independent argument."}
+    {"pdf":[108,108],"lines":[54,54],"reason":"External bibliographic pointer, not a supplied solution. The variable-order result has an independent argument."},
+    {"pdf":[110,110],"lines":[1,5],"reason":"Chapter heading and motivation. The intermediate-value example is a separate record."},
+    {"pdf":[110,110],"lines":[12,27],"reason":"Chapter outline and informal motivation for the metric definition."},
+    {"pdf":[116,116],"lines":[13,16],"reason":"General extension question and historical context; the examples and precise criteria are inventoried."},
+    {"pdf":[137,137],"lines":[26,30],"reason":"Transition to closed-domain extension. The precise extension assertions follow separately."},
+    {"pdf":[139,139],"lines":[52,57],"reason":"Motivation for the fixed-point principle and later applications."},
+    {"pdf":[144,144],"lines":[80,86],"reason":"Application heading and preview of the integral formulation."},
+    {"pdf":[161,161],"lines":[72,74],"reason":"Restates the sine example and previews both assertions of Exercise 30; no additional task."}
   ]
 }

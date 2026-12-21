@@ -32,7 +32,16 @@ records, not successful proof checks.
 | 2.4 | 68 | 1 | 5 | 74 |
 | 2.5 | 47 | 0 | 4 | 51 |
 | Chapter02, PDF 71–109, printed 64–102 | 265 | 6 | 12 | 283 |
-| Cumulative through Chapter02 | 605 | 22 | 25 | 652 |
+| 3.1 | 17 | 6 | 1 | 24 |
+| 3.2 | 17 | 1 | 1 | 19 |
+| 3.3 | 6 | 1 | 0 | 7 |
+| 3.4 | 19 | 4 | 0 | 23 |
+| 3.5 | 22 | 1 | 1 | 24 |
+| 3.6 | 37 | 1 | 2 | 40 |
+| 3.7 | 32 | 1 | 2 | 35 |
+| 3.8 | 72 | 3 | 6 | 81 |
+| Chapter03, PDF 110–162, printed 103–155 | 222 | 18 | 13 | 253 |
+| Cumulative through Chapter03 | 827 | 40 | 38 | 905 |
 
 ## Chapter 0
 
@@ -98,5 +107,31 @@ arguments are distinct from the originals. **No Lean elaboration,
 compilation or tests were run.** In particular, the series and
 variable-order derivative proofs are unverified drafts.
 
-**Next:** Chapter03, PDF 110–162, printed 103–155. Chapters 3–6 are not
+## Chapter 3
+
+The 53 rendered pages cover continuity, extension, equivalent metrics,
+function limits and series, fixed points and integral equations. Inline
+work includes the alternate tolerance for squaring, both orders of
+compression at zero, inverse cancellation, the closed-image argument,
+the Picard estimate on both sides of the initial time and the global
+exponential solution. Three figures have separate mathematical records.
+
+All 30 end exercises are indexed in 45 exercise records. These split
+the three pasting tasks in 4, both tasks in 7 and 8, all four parts of
+12, and the paired questions in 13, 17–19, 21–23 and 30. Exercises 9,
+11 and the forward implication in 18 have open originals, separate
+refutations and corrected formulations. Other entries include the
+affine interpolation hint, both category arguments for 24, its double
+limit, the two integral operators and the exact integration threshold.
+
+Thirteen original claims remain open. In addition to the three exercise
+statements they concern a closure identity, one-sided endpoint limits,
+surjectivity of an isometry, an inverse-tangent cutoff, singleton
+intervals, two strict diagonal inequalities, a zero field bound, a
+missing root and a negative bound on an empty domain. See
+`coverage/issues.json` for the corresponding witnesses and repairs.
+**No Lean elaboration, compilation or tests were run.** These are
+unverified proof drafts, including the extension and iteration arguments.
+
+**Next:** Chapter04, PDF 163–176, printed 156–169. Chapters 4–6 are not
 included in the cumulative counts.
