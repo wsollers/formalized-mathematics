@@ -297,8 +297,9 @@ private theorem divideAtRegularZero (order : ℕ) {D : Set (Point m)} (domain : 
     intro t ht
     have path : ContinuousAt (fun s => segment (y, s)) t :=
       (chord_deriv (projection y) (φ y • normal) t).continuousAt
-    exact (continuousAt_const.mul (((transformedSmooth _ (along t ht)).continuousAt_fderiv
-      (by simp)).comp path |>.clm_apply continuousAt_const)).continuousWithinAt
+    have derivativeAlongPath : ContinuousAt (fun s => fderiv ℝ transformed (segment (y, s))) t :=
+      ((transformedSmooth _ (along t ht)).continuousAt_fderiv (by simp)).comp_of_eq path rfl
+    exact (continuousAt_const.mul (derivativeAlongPath.clm_apply continuousAt_const)).continuousWithinAt
   have identity := integral_eq_sub_of_hasDerivAt alongDerivative
     (continuous.intervalIntegrable_of_Icc zero_le_one)
   have endpoint : segment (y, 1) = chart y := by simp [segment, chord, projection]
