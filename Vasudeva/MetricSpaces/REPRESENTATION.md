@@ -112,5 +112,51 @@ constructions and private lemmas are not extra inventory items.
   derivative use `HasDerivWithinAt` at both endpoints. Exercise 13 alone
   uses the printed positive indices directly, with the zeroth term unused.
 
+## Chapter 2
+
+- **2.1.** Use `Metric.ball`, `Metric.closedBall` and Mathlib's
+  topological operations. `CenteredNeighborhood` means an actual ball,
+  while the neighborhood filter is used for limits. `stepRadius n` is
+  the reciprocal of `n+1`. `UnitDiscrete` fixes every off-diagonal
+  distance at one. Plane calculations use `Tuple p 2` or the Euclidean
+  coordinates of `ℂ`. The first and fourth figures are represented by
+  the disk and uniform-band statements. Open interval components are
+  nonempty open order-connected sets, allowing rays and the whole line.
+  Their finite frontier points are outside the open set but in its
+  closure, which retains every valid upper and lower bound. The hull
+  construction uses `sInf` and `sSup` only with inhabited bounded sets.
+  Use `Metric.ediam` to allow infinity and `Metric.diam` for bounded
+  computations. Nested families are antitone and start at index zero.
+- **2.2–2.3.** Subspaces are subtypes. Traces are preimages under
+  `Subtype.val`, and ambient images give the converse direction.
+  Relative closure and relative balls use the same inclusion. A base
+  explicitly excludes the empty set. Covers retain the selected index
+  set so minimality and proper subcovers can be distinguished. Dense
+  rational tuples use `PiLp`; rational polynomials are mapped into
+  continuous functions on the unit segment. The real `lp` examples use
+  rational finite heads for finite exponents and a separated binary
+  subspace for exponent infinity.
+- **2.4.** First category is `IsMeagre`; the countable union description
+  is proved with equality. The Baire conclusion uses the inhabited
+  convention of Chapter 1. Primitives have derivatives within the closed
+  unit segment. A side derivative requires an available side, encoded by
+  a direction of absolute value one and a positive interval of admissible
+  increments. The cosine argument compares centered second differences
+  on a ternary grid with the local linear bound from differentiability.
+  The periodic tent is distance to the nearest integer. Its displacement
+  changes a decimal digit using the floor modulo five; the series starts
+  at zero. `equation_2_3_decimal` distinguishes the slope computation
+  from the second use of the same equation number in Exercise 16.
+  Extended oscillation permits unbounded images of bounded intervals;
+  `FiniteOscillationFormula` recovers the usual width for bounded images.
+- **2.5.** The uniform and area metrics on continuous curves are kept
+  separate, as are ordinary and detour distances. The ternary grid uses
+  integer offsets and level `n+1`. A derivative chain records consecutive
+  within-segment derivatives. A polynomial of degree below `n` is
+  represented by a sum of powers indexed by `Finset.range n`. The
+  variable-order exercise requires chains of every length. It uses Baire
+  on the closed set lacking a local uniform tail of zero derivatives,
+  then compactness to bound the order globally.
+
 See `coverage/issues.json` for literal source claims that fail, their
 counterexamples, and the corrected statements used in the proofs.

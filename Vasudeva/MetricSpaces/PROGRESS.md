@@ -26,7 +26,13 @@ records, not successful proof checks.
 | 1.5 | 16 | 0 | 0 | 16 |
 | 1.6 | 43 | 0 | 2 | 45 |
 | Chapter01, PDF 30–70, printed 23–63 | 183 | 1 | 5 | 189 |
-| Cumulative through Chapter01 | 340 | 16 | 13 | 369 |
+| 2.1 | 89 | 4 | 1 | 94 |
+| 2.2 | 13 | 1 | 0 | 14 |
+| 2.3 | 48 | 0 | 2 | 50 |
+| 2.4 | 68 | 1 | 5 | 74 |
+| 2.5 | 47 | 0 | 4 | 51 |
+| Chapter02, PDF 71–109, printed 64–102 | 265 | 6 | 12 | 283 |
+| Cumulative through Chapter02 | 605 | 22 | 25 | 652 |
 
 ## Chapter 0
 
@@ -66,5 +72,31 @@ need, respectively, at least two coordinates and a translation that
 leaves zero fixed. The exercise drafts account for those exceptions.
 No Lean elaboration, compilation or tests were run.
 
-**Next:** Chapter02, PDF 71–109, printed 64–102. Chapters 2–6 are not
+## Chapter 2
+
+The 39 rendered pages cover metric topology, subspaces, countability,
+category and the exercises. Inline drafts include the planar ball
+figures, interval components and gaps, Cantor's intersection criterion,
+rational approximation in function and sequence spaces, nonseparability,
+the primitive tower, generic one-sided nondifferentiability, both
+nowhere-differentiable series, oscillation and the least-denominator
+function.
+
+All 22 end exercises have drafts in 33 exercise records. These split the
+two tasks of 2, both parts of 13, all six of 15, both vanishing-order
+assertions in 18, both questions in 19 and the three tasks of 22. The
+exterior and boundary definitions, additional hint claims and source
+exceptions are separate entries. Exercises 3 and 21 require the
+restrictions recorded in `coverage/issues.json`.
+
+Twelve literal claims remain open. The issues concern singleton
+intervals, empty traces, the wrong complement in a density test, two
+endpoint arguments, the geometry of a perturbation, two oscillation
+estimates, coincident centers, the ternary grid offset, the complement
+of an open set and the empty open set. The refutations and replacement
+arguments are distinct from the originals. **No Lean elaboration,
+compilation or tests were run.** In particular, the series and
+variable-order derivative proofs are unverified drafts.
+
+**Next:** Chapter03, PDF 110–162, printed 103–155. Chapters 3–6 are not
 included in the cumulative counts.
