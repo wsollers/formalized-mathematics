@@ -109,7 +109,6 @@ private lemma efficiencyMaximum {t : ℝ} (positive : 0 < t) (root : efficiencyS
     rw [exp_neg]
     norm_num
     field_simp
-    ring
   have continuous : ContinuousOn efficiency (Ioi 0) :=
     fun x hx => (rate x hx).continuousAt.continuousWithinAt
   intro x hx different
@@ -137,7 +136,7 @@ private lemma efficiencyMaximum {t : ℝ} (positive : 0 < t) (root : efficiencyS
     rw [(rate y yPositive).deriv]
     exact div_neg_of_neg_of_pos (mul_neg_of_pos_of_neg (mul_pos yPositive (exp_pos _))
       negative) (sq_pos_of_pos (sub_pos.mpr (one_lt_exp_iff.mpr yPositive)))
-  exact falling le_rfl after.le after
+  exact falling (mem_Ici.mpr le_rfl) (mem_Ici.mpr after.le) after
 
 -- 323:28-31 claim OptimalEfficiency | The same positive root gives both the best speed in km/s and the best mass ratio.
 theorem p323_l28 :
