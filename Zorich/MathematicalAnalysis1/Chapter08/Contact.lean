@@ -143,6 +143,142 @@ theorem exercise_8_7_7_b : ¬IsLocalExtr (fun x => -exercise_8_7_7 x) 0 := by
 theorem exercise_8_7_7_b_away (u : ℝ) : HasDerivAt (fun u => -exp (-u^2)*sin u) (exp (-u^2)*(2*u*sin u-cos u)) u := by
   convert! (((hasDerivAt_id' u).pow 2).neg.exp.neg).mul (hasDerivAt_sin u) using 1; simp only [Pi.neg_apply,Pi.pow_apply]; ring
 
+def waveRoot (j : ℕ) (u : ℝ) :=
+  u ∈ Ioo (j*π) (j*π+π/2) ∧ tan u = 1/(2*u)
+
+private lemma stationaryWaveRoot {j : ℕ} {u : ℝ} (inLobe : u ∈ Ico (j*π) (j*π+π))
+    (stationary : 2*u*sin u - cos u = 0) : waveRoot j u := by
+  have shifted : 2*u*sin (u-j*π) = cos (u-j*π) := by
+    rw [sin_sub_nat_mul_pi, cos_sub_nat_mul_pi, ← sub_eq_zero.mp stationary]
+    ring
+  have afterStart : j*π < u := inLobe.1.lt_of_ne (by
+    intro atStart
+    rw [← atStart, sub_self, sin_zero, cos_zero, mul_zero] at shifted
+    exact zero_ne_one shifted)
+  have positive : 0 < u := lt_of_le_of_lt (by positivity) afterStart
+  have sinePositive := sin_pos_of_pos_of_lt_pi (sub_pos.mpr afterStart)
+    (show u-j*π < π by linarith [inLobe.2])
+  have cosinePositive : 0 < cos (u-j*π) := shifted ▸ mul_pos (by positivity) sinePositive
+  have beforeMiddle : u < j*π+π/2 := by
+    by_contra! late
+    exact cosinePositive.not_ge (cos_nonpos_of_pi_div_two_le_of_le (by linarith)
+      (by linarith [inLobe.2, pi_pos]))
+  refine ⟨⟨afterStart,beforeMiddle⟩, ?_⟩
+  rw [← tan_sub_nat_mul_pi u j, tan_eq_sin_div_cos, div_eq_div_iff cosinePositive.ne'
+    (show 2*u ≠ 0 by positivity), one_mul, mul_comm]
+  exact shifted
+
+private lemma waveRootUnique {j : ℕ} {u v : ℝ} (first : waveRoot j u) (second : waveRoot j v) :
+    u = v := by
+  have noIncrease {s t : ℝ} (left : waveRoot j s) (right : waveRoot j t) (earlier : s < t) :
+      False := by
+    have positive : 0 < s := lt_of_le_of_lt (by positivity) left.1.1
+    have increasing := tan_lt_tan_of_nonneg_of_lt_pi_div_two
+      (sub_nonneg.mpr left.1.1.le) (show t-j*π < π/2 by linarith [right.1.2])
+      (sub_lt_sub_right earlier _)
+    rw [tan_sub_nat_mul_pi, tan_sub_nat_mul_pi, left.2, right.2] at increasing
+    exact increasing.not_ge (one_div_lt_one_div_of_lt (show 0 < 2*s by positivity)
+      (show 2*s < 2*t by linarith)).le
+  exact le_antisymm (le_of_not_gt (noIncrease second first)) (le_of_not_gt (noIncrease first second))
+
+-- Changing the sign on odd lobes makes each one a positive arch with zero endpoints.
+private def waveArch (j : ℕ) (u : ℝ) := (-1 : ℝ)^j * (exp (-u^2)*sin u)
+
+private theorem waveArchPeak (j : ℕ) :
+    ∃ u, waveRoot j u ∧ ∀ v ∈ Ioo (j*π) (j*π+π), v ≠ u → waveArch j v < waveArch j u := by
+  have continuousArch : Continuous (waveArch j) := by unfold waveArch; fun_prop
+  obtain ⟨u,within,maximum⟩ := isCompact_Icc.exists_isMaxOn
+    (nonempty_Icc.mpr (show (j:ℝ)*π ≤ j*π+π by linarith [pi_pos])) continuousArch.continuousOn
+  have aboveZero : 0 < waveArch j u := by
+    have midpoint := maximum (show π/2+j*π ∈ Icc ((j:ℝ)*π) (j*π+π) from
+      ⟨by linarith [pi_pos], by linarith [pi_pos]⟩)
+    apply lt_of_lt_of_le _ midpoint
+    unfold waveArch
+    rw [← mul_assoc, mul_comm ((-1 : ℝ)^j), mul_assoc, ← sin_sub_nat_mul_pi, add_sub_cancel_right,
+      sin_pi_div_two, mul_one]
+    exact exp_pos _
+  have interior : u ∈ Ioo (j*π) (j*π+π) := by
+    constructor
+    · exact within.1.lt_of_ne fun equality => by
+        rw [← equality] at aboveZero
+        simp [waveArch, sin_nat_mul_pi] at aboveZero
+    · exact within.2.lt_of_ne fun equality => by
+        rw [equality] at aboveZero
+        simp [waveArch, sin_add_pi, sin_nat_mul_pi] at aboveZero
+  have rootOfMaximum {v : ℝ} (inside : v ∈ Ioo (j*π) (j*π+π))
+      (best : IsMaxOn (waveArch j) (Icc (j*π) (j*π+π)) v) : waveRoot j v := by
+    have rate : HasDerivAt (waveArch j)
+        ((-1 : ℝ)^j * -(exp (-v^2)*(2*v*sin v-cos v))) v := by
+      simpa only [waveArch, Pi.neg_apply, neg_mul, neg_neg] using
+        ((exercise_8_7_7_b_away v).neg.const_mul ((-1 : ℝ)^j))
+    have vanishes := (best.isLocalMax (Icc_mem_nhds inside.1 inside.2)).hasDerivAt_eq_zero rate
+    apply stationaryWaveRoot ⟨inside.1.le, inside.2⟩
+    have unscaled := (mul_eq_zero.mp vanishes).resolve_left (pow_ne_zero j (by norm_num))
+    exact (mul_eq_zero.mp (neg_eq_zero.mp unscaled)).resolve_left (exp_ne_zero _)
+  have root := rootOfMaximum interior maximum
+  refine ⟨u, root, fun v inside different => ?_⟩
+  apply (maximum (Ioo_subset_Icc_self inside)).lt_of_ne
+  intro equal
+  have alsoBest : IsMaxOn (waveArch j) (Icc (j*π) (j*π+π)) v :=
+    fun _ member => (maximum member).trans_eq equal.symm
+  exact different (waveRootUnique (rootOfMaximum inside alsoBest) root)
+
+-- 562:25-25 Even branches give strict minima on the positive side and maxima on the negative side; odd branches reverse them.
+theorem exercise_8_7_7_b_other :
+    ∃ roots : ℕ → ℝ, (∀ j, waveRoot j (roots j) ∧ (∀ u, waveRoot j u → u = roots j) ∧
+      (∀ᶠ x in 𝓝[≠] (roots j)⁻¹, (-1 : ℝ)^j * -exercise_8_7_7 (roots j)⁻¹ <
+        (-1 : ℝ)^j * -exercise_8_7_7 x) ∧
+      (∀ᶠ x in 𝓝[≠] (-(roots j)⁻¹), (-1 : ℝ)^j * -exercise_8_7_7 x <
+        (-1 : ℝ)^j * -exercise_8_7_7 (-(roots j)⁻¹))) ∧
+    ∀ x, IsLocalExtr (fun y => -exercise_8_7_7 y) x → ∃ j, x = (roots j)⁻¹ ∨ x = -(roots j)⁻¹ := by
+  choose roots root peak using waveArchPeak
+  refine ⟨roots, ?_, ?_⟩
+  · intro j
+    have positive : 0 < roots j := lt_of_le_of_lt (by positivity) (root j).1.1
+    have interval := Ioo_mem_nhds (root j).1.1
+      (show roots j < j*π+π by linarith [(root j).1.2, pi_pos])
+    have towards : Tendsto (fun x : ℝ => x⁻¹) (𝓝 (roots j)⁻¹) (𝓝 (roots j)) := by
+      simpa only [inv_inv] using (hasDerivAt_inv (inv_ne_zero positive.ne')).continuousAt.tendsto
+    have reflected : Tendsto (fun x : ℝ => -x⁻¹) (𝓝 (-(roots j)⁻¹)) (𝓝 (roots j)) := by
+      simpa only [inv_neg, inv_inv, neg_neg] using
+        (hasDerivAt_inv (neg_ne_zero.mpr (inv_ne_zero positive.ne'))).continuousAt.tendsto.neg
+    refine ⟨root j, fun _ other => waveRootUnique other (root j), ?_, ?_⟩
+    · filter_upwards [mem_nhdsWithin_of_mem_nhds (towards interval), self_mem_nhdsWithin]
+        with x inside different
+      have distinct : x⁻¹ ≠ roots j := fun equal => different (by rw [← equal, inv_inv])
+      have strict := peak j x⁻¹ inside distinct
+      simpa only [exercise_8_7_7, inv_inv, mul_neg, neg_lt_neg_iff, waveArch] using strict
+    · filter_upwards [mem_nhdsWithin_of_mem_nhds (reflected interval), self_mem_nhdsWithin]
+        with x inside different
+      have distinct : -x⁻¹ ≠ roots j := fun equal => different (by rw [← equal, inv_neg, inv_inv, neg_neg])
+      have strict := peak j (-x⁻¹) inside distinct
+      simpa only [exercise_8_7_7, inv_neg, inv_inv, neg_sq, sin_neg, mul_neg, neg_neg, waveArch]
+        using strict
+  · intro x extremum
+    have nonzero : x ≠ 0 := fun equal => exercise_8_7_7_b (equal ▸ extremum)
+    have inverseExtremum : IsLocalExtr (fun u => -exp (-u^2)*sin u) x⁻¹ := by
+      have original : IsLocalExtr (fun y => -exercise_8_7_7 y) (x⁻¹)⁻¹ := by rwa [inv_inv]
+      simpa only [Function.comp_def, exercise_8_7_7, inv_inv, neg_mul] using
+        original.comp_continuous (g := fun u : ℝ => u⁻¹) (b := x⁻¹)
+          (hasDerivAt_inv (inv_ne_zero nonzero)).continuousAt
+    have stationary : 2*x⁻¹*sin x⁻¹-cos x⁻¹ = 0 := by
+      simpa [exp_ne_zero] using inverseExtremum.hasDerivAt_eq_zero (exercise_8_7_7_b_away x⁻¹)
+    have absoluteStationary : 2*|x⁻¹|*sin |x⁻¹|-cos |x⁻¹| = 0 := by
+      rcases le_total 0 x⁻¹ with sign | sign
+      · rwa [abs_of_nonneg sign]
+      rw [abs_of_nonpos sign, sin_neg, cos_neg, mul_neg, neg_mul_neg]
+      exact stationary
+    let j := ⌊|x⁻¹| / π⌋₊
+    have inLobe : |x⁻¹| ∈ Ico (j*π) (j*π+π) := by
+      refine ⟨(le_div_iff₀ pi_pos).mp (Nat.floor_le (by positivity)), ?_⟩
+      simpa only [j, add_mul, one_mul] using (div_lt_iff₀ pi_pos).mp (Nat.lt_floor_add_one (|x⁻¹| / π))
+    have identified := waveRootUnique (stationaryWaveRoot inLobe absoluteStationary) (root j)
+    refine ⟨j, ?_⟩
+    rw [← identified]
+    rcases le_total 0 x⁻¹ with sign | sign
+    · left; rw [abs_of_nonneg sign, inv_inv]
+    · right; rw [abs_of_nonpos sign, inv_neg, inv_inv, neg_neg]
+
 -- 562:26-29 The constraint is tangent to y=0 although the objective has positive second variation there. This does not make the restriction extremal.
 theorem exercise_8_7_7_c : HasDerivAt (fun x => x^2+exercise_8_7_7 x) 0 0 ∧ (∀ t : ℝ, t≠0 → 0<2*t^2) ∧ ¬IsLocalExtr (fun x => -exercise_8_7_7 x) 0 := by
   refine ⟨?_,fun t h => by positivity,exercise_8_7_7_b⟩
@@ -190,6 +326,7 @@ abbrev SmoothOscillatoryConstraint := @exercise_8_7_7_smooth
 abbrev OscillatingGraph := @exercise_8_7_7_a
 abbrev OscillatoryNonextremum := @exercise_8_7_7_b
 abbrev OscillatoryCriticalEquation := @exercise_8_7_7_b_away
+abbrev OscillatoryExtrema := @exercise_8_7_7_b_other
 abbrev ObjectiveTestFails := @exercise_8_7_7_c
 abbrev LinearTermEssential := @exercise_8_7_7_d
 abbrev ParabolicReversal := @exercise_8_7_7_e
