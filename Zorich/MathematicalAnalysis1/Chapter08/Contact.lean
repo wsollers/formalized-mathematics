@@ -1,4 +1,5 @@
 import Zorich.MathematicalAnalysis1.Chapter08.Normals
+import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
 namespace Zorich.MathematicalAnalysis1.Chapter08
 noncomputable section
@@ -37,6 +38,84 @@ theorem exercise_8_7_6_stationary (x y : ℝ) (h : x^2+y^2=1) (k : IsLocalExtrOn
 
 -- 562:13-22 At the origin totalized inversion gives the same zero as the specified separate branch of the oscillatory perturbation.
 def exercise_8_7_7 (x : ℝ) := exp (-(x⁻¹)^2)*sin (x⁻¹)
+
+section SmoothOscillation
+open Polynomial
+
+private def gaussianWeight (p : ℝ[X]) (x : ℝ) :=
+  p.eval (x^2)⁻¹ * expNegInvGlue (x^2)
+
+private def nextWeight (p : ℝ[X]) := X^2 * (p - Polynomial.derivative p)
+
+private lemma gaussianWeightRate (p : ℝ[X]) (x : ℝ) :
+    HasDerivAt (gaussianWeight p) (2*x*gaussianWeight (nextWeight p) x) x := by
+  have rate := (expNegInvGlue.hasDerivAt_polynomial_eval_inv_mul p (x^2)).comp x
+    ((hasDerivAt_id' x).pow 2)
+  simpa [gaussianWeight, nextWeight, Function.comp_def, Pi.pow_apply, mul_assoc,
+    mul_left_comm, mul_comm] using rate
+
+-- A phase shift keeps the cosine produced by differentiation in the same family.
+private def weightedWave (p : ℝ[X]) (phase x : ℝ) :=
+  gaussianWeight p x * sin (x⁻¹ + phase)
+
+private lemma weightedWaveRate (p : ℝ[X]) (phase x : ℝ) :
+    HasDerivAt (weightedWave p phase)
+      (2*x*weightedWave (nextWeight p) phase x - weightedWave (X*p) (phase+π/2) x) x := by
+  by_cases center : x = 0
+  · subst x
+    have zeroWeight (q : ℝ[X]) : gaussianWeight q 0 = 0 := by
+      simp [gaussianWeight, expNegInvGlue.zero]
+    have vanishing : HasDerivAt (gaussianWeight p) 0 0 := by
+      simpa using gaussianWeightRate p 0
+    have zeroWave (q : ℝ[X]) (θ : ℝ) : weightedWave q θ 0 = 0 := by
+      simp [weightedWave, zeroWeight]
+    simp only [zeroWave, mul_zero, sub_zero, hasDerivAt_iff_tendsto_slope]
+    have smallSlope := (hasDerivAt_iff_tendsto_slope.mp vanishing).norm
+    rw [norm_zero] at smallSlope
+    refine squeeze_zero_norm' ?_ smallSlope
+    filter_upwards with y
+    simp only [slope_def_field, zeroWave, zeroWeight, sub_zero]
+    unfold weightedWave
+    rw [mul_div_right_comm, norm_mul]
+    exact mul_le_of_le_one_right (norm_nonneg _) (abs_sin_le_one _)
+  have waveRate := ((hasDerivAt_inv center).add_const phase).sin
+  convert! (gaussianWeightRate p x).mul waveRate using 1
+  simp only [weightedWave, gaussianWeight, eval_mul, eval_X, ← add_assoc, sin_add_pi_div_two]
+  ring
+
+private lemma weightedWaveSmooth (p : ℝ[X]) (phase : ℝ) :
+    ContDiff ℝ ∞ (weightedWave p phase) := by
+  have differentiableWave (q : ℝ[X]) (θ : ℝ) : Differentiable ℝ (weightedWave q θ) :=
+    fun x => (weightedWaveRate q θ x).differentiableAt
+  apply contDiff_infty.mpr
+  intro order
+  induction order generalizing p phase with
+  | zero => exact contDiff_zero.mpr (differentiableWave p phase).continuous
+  | succ order previous =>
+    rw [show ((order + 1 : ℕ) : ℕ∞ω) = order + 1 from rfl]
+    refine contDiff_succ_iff_deriv.mpr ⟨differentiableWave p phase, by simp, ?_⟩
+    have recurrence : deriv (weightedWave p phase) = fun x =>
+        2*x*weightedWave (nextWeight p) phase x - weightedWave (X*p) (phase+π/2) x :=
+      funext fun x => (weightedWaveRate p phase x).deriv
+    rw [recurrence]
+    exact ((contDiff_const.mul contDiff_id).mul (previous (nextWeight p) phase)).sub
+      (previous (X*p) (phase+π/2))
+
+-- 562:13-22 Both plane functions are smooth even on the line x = 0.
+theorem exercise_8_7_7_smooth :
+    ContDiff ℝ ∞ (fun point : ℝ × ℝ => point.1^2 - point.2) ∧
+    ContDiff ℝ ∞ (fun point : ℝ × ℝ => point.1^2 - point.2 + exercise_8_7_7 point.1) := by
+  have identity : exercise_8_7_7 = weightedWave 1 0 := by
+    funext x
+    by_cases center : x = 0
+    · simp [exercise_8_7_7, weightedWave, center]
+    simp [exercise_8_7_7, weightedWave, gaussianWeight, expNegInvGlue,
+      not_le.mpr (sq_pos_of_ne_zero center), inv_pow]
+  have objective : ContDiff ℝ ∞ (fun point : ℝ × ℝ => point.1^2 - point.2) := by fun_prop
+  rw [identity]
+  exact ⟨objective, objective.add ((weightedWaveSmooth 1 0).comp contDiff_fst)⟩
+
+end SmoothOscillation
 
 -- 562:23-24 Objective levels translate a parabola; the constraint graph adds the perturbation, so its restricted objective is the negative perturbation.
 theorem exercise_8_7_7_a (x y c : ℝ) : (x^2-y=c ↔ y=x^2-c) ∧ (x^2-y+exercise_8_7_7 x=0 ↔ y=x^2+exercise_8_7_7 x) ∧
@@ -106,6 +185,7 @@ theorem exercise_8_7_8 {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ 
 abbrev CircleProduct := @exercise_8_7_6
 abbrev CircleProductStationarity := @exercise_8_7_6_stationary
 abbrev FlatOscillation := @exercise_8_7_7
+abbrev SmoothOscillatoryConstraint := @exercise_8_7_7_smooth
 abbrev OscillatingGraph := @exercise_8_7_7_a
 abbrev OscillatoryNonextremum := @exercise_8_7_7_b
 abbrev OscillatoryCriticalEquation := @exercise_8_7_7_b_away
