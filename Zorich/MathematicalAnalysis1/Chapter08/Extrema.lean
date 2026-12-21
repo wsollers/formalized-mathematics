@@ -1,7 +1,9 @@
 import Zorich.MathematicalAnalysis1.Chapter08.Expansion
 import Zorich.MathematicalAnalysis1.Chapter05.Extrema
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
+import Mathlib.Analysis.Matrix.Order
 import Mathlib.LinearAlgebra.Matrix.Rank
+import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
 namespace Zorich.MathematicalAnalysis1.Chapter08
 noncomputable section
@@ -145,6 +147,94 @@ theorem p486_l14 (x y : ℝ) : HasDerivAt (fun t => 4*t^3-4*t) (12*x^2-4) x ∧ 
   · intro hx hu; have p := sq_pos_of_ne_zero (abs_pos.mp hx)
     have t : x^2 < 1 := by nlinarith [sq_abs x]
     exact ⟨by nlinarith [mul_pos p (sub_pos.mpr t)],by nlinarith [sq_pos_of_pos p]⟩
+
+section Sylvester
+open Matrix
+
+-- Border a positive definite block by one row and column. The last
+-- square has coefficient det(bordered) / det(leading).
+private theorem positiveBorder (bordered : Matrix (Fin n ⊕ Fin 1) (Fin n ⊕ Fin 1) ℝ)
+    (symmetric : bordered.IsHermitian) (leadingPositive : bordered.toBlocks₁₁.PosDef)
+    (detPositive : 0 < bordered.det) : bordered.PosSemidef := by
+  let leading := bordered.toBlocks₁₁
+  let column := bordered.toBlocks₁₂
+  let corner := bordered.toBlocks₂₂
+  letI : Invertible leading := leadingPositive.isUnit.invertible
+  have reflected : column.conjTranspose = bordered.toBlocks₂₁ := by
+    ext i j
+    exact symmetric.apply (Sum.inr i) (Sum.inl j)
+  have blocks : fromBlocks leading column column.conjTranspose corner = bordered := by
+    rw [reflected]
+    exact fromBlocks_toBlocks bordered
+  let pivot := corner - column.conjTranspose * leading⁻¹ * column
+  have determinant : bordered.det = leading.det * pivot.det := by
+    rw [← blocks, det_fromBlocks₁₁, invOf_eq_nonsing_inv]
+  have pivotPositive : 0 < pivot.det := by
+    rw [determinant] at detPositive
+    exact pos_of_mul_pos_right detPositive leadingPositive.det_pos.le
+  rw [← blocks, PosDef.fromBlocks₁₁ column corner leadingPositive]
+  have scalar : pivot = diagonal (fun _ => pivot 0 0) := by
+    ext i j
+    fin_cases i
+    fin_cases j
+    simp
+  change pivot.PosSemidef
+  rw [scalar, posSemidef_diagonal_iff]
+  rw [det_fin_one] at pivotPositive
+  exact fun _ => pivotPositive.le
+
+private theorem positiveOfLeadingMinors (A : Matrix (Fin m) (Fin m) ℝ)
+    (symmetric : A.IsHermitian)
+    (positive : ∀ k, ∀ fits : k ≤ m, 0 < (A.submatrix (Fin.castLE fits) (Fin.castLE fits)).det) :
+    A.PosDef := by
+  induction m with
+  | zero =>
+    apply PosDef.of_dotProduct_mulVec_pos symmetric
+    intro v nonzero
+    exact (nonzero (Subsingleton.elim v 0)).elim
+  | succ size inductionHypothesis =>
+    let split : Fin size ⊕ Fin 1 ≃ Fin (size + 1) := finSumFinEquiv
+    let bordered := A.submatrix split split
+    have symmetricBorder : bordered.IsHermitian := symmetric.submatrix split
+    have leadingPositive : bordered.toBlocks₁₁.PosDef := by
+      apply inductionHypothesis _ (symmetricBorder.submatrix Sum.inl)
+      intro k fits
+      exact positive k (Nat.le.step fits)
+    have detPositive : 0 < A.det := by
+      simpa only [Fin.castLE_rfl, submatrix_id_id] using positive (size + 1) le_rfl
+    have borderDet : 0 < bordered.det := by
+      rwa [show bordered.det = A.det from det_submatrix_equiv_self split A]
+    have semidefinite : A.PosSemidef := (posSemidef_submatrix_equiv split).mp
+      (positiveBorder bordered symmetricBorder leadingPositive borderDet)
+    exact semidefinite.posDef_iff_det_ne_zero.mpr detPositive.ne'
+
+-- 486:37-57 Leading minors suffice; restricting a definite form to
+-- arbitrary coordinate subspaces gives the full principal-minor reading.
+theorem remark_8_4_2 (A : Matrix (Fin m) (Fin m) ℝ) (symmetric : A.IsHermitian) :
+    (A.PosDef ↔ ∀ k, ∀ fits : k ≤ m, 0 < (A.submatrix (Fin.castLE fits) (Fin.castLE fits)).det) ∧
+    (A.PosDef ↔ ∀ k, ∀ indices : Fin k ↪ Fin m, 0 < (A.submatrix indices indices).det) ∧
+    ((-A).PosDef ↔ ∀ k, ∀ fits : k ≤ m,
+      0 < (-1 : ℝ)^k * (A.submatrix (Fin.castLE fits) (Fin.castLE fits)).det) ∧
+    ((-A).PosDef ↔ ∀ k, ∀ indices : Fin k ↪ Fin m,
+      0 < (-1 : ℝ)^k * (A.submatrix indices indices).det) := by
+  have leading (B : Matrix (Fin m) (Fin m) ℝ) (symmetry : B.IsHermitian) :
+      B.PosDef ↔ ∀ k, ∀ fits : k ≤ m, 0 < (B.submatrix (Fin.castLE fits) (Fin.castLE fits)).det :=
+    ⟨fun definite _ fits => (definite.submatrix (Fin.castLE_injective fits)).det_pos,
+      positiveOfLeadingMinors B symmetry⟩
+  have principal (B : Matrix (Fin m) (Fin m) ℝ) (symmetry : B.IsHermitian) :
+      B.PosDef ↔ ∀ k, ∀ indices : Fin k ↪ Fin m, 0 < (B.submatrix indices indices).det :=
+    ⟨fun definite _ indices => (definite.submatrix indices.injective).det_pos,
+      fun positive => (leading B symmetry).mpr fun k fits =>
+        positive k ⟨Fin.castLE fits, Fin.castLE_injective fits⟩⟩
+  have sign (k : ℕ) (indices : Fin k → Fin m) :
+      ((-A).submatrix indices indices).det = (-1 : ℝ)^k * (A.submatrix indices indices).det := by
+    change (-(A.submatrix indices indices)).det = _
+    rw [det_neg, Fintype.card_fin]
+  refine ⟨leading A symmetric, principal A symmetric, ?_, ?_⟩
+  · simpa only [sign] using leading (-A) symmetric.neg
+  · simpa only [sign] using principal (-A) symmetric.neg
+
+end Sylvester
 
 -- 486:58-487:44 Off the origin the axes give four unit points; the remaining four have equal coordinate squares and radius squared exp(−1).
 theorem example_8_4_4 (x y : ℝ) (h : 0 < x^2+y^2) : let r := x^2+y^2
@@ -310,6 +400,7 @@ abbrev DefiniteHessian := @theorem_8_4_6_a
 abbrev IndefiniteHessian := @theorem_8_4_6_b
 abbrev QuarticStationary := @example_8_4_3
 abbrev QuarticClassification := @p486_l14
+abbrev SylvesterCriterion := @remark_8_4_2
 abbrev LogStationaryLocus := @example_8_4_4
 abbrev LogParity := @p487_l45
 abbrev FreeMixedVariable := @p487_l64_obstruction
