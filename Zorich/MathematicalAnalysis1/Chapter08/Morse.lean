@@ -81,6 +81,12 @@ theorem p535_l06 (a b t : ℝ) (h : a≠0) : a*t^2+2*t*b = (if 0<a then 1 else -
   · rw [if_neg (not_lt_of_ge l.le),abs_of_neg l]; field_simp; ring
   · rw [if_pos l,abs_of_pos l]; field_simp; ring
 
+-- 535:59-60 The change of variables is (8.117); the cited (8.118) is its determinant.
+theorem exercise_8_6_1 (radius : ℝ) (angles : Fin m → ℝ) :
+    (fderiv ℝ (polarCoordinates m) (Fin.cons radius angles)).det =
+      radius ^ m * ∏ j : Fin m, Real.sin (angles j) ^ (m - (j.val + 1)) := by
+  simpa only [Fin.cons_zero, Fin.cons_succ] using (p522_l11 m (Fin.cons radius angles)).1
+
 -- 535:61-67 A regular scalar level is a coordinate hyperplane after centering the value, with the kernel coordinates as remaining slots.
 theorem exercise_8_6_2_a (f : Point m → ℝ) (x : Point m) (h : ContDiffAt ℝ 1 f x) (u : (fderiv ℝ f x).range=⊤) :
     ∃ e : OpenPartialHomeomorph (Point m) (ℝ × (fderiv ℝ f x).ker), x ∈ e.source ∧
@@ -218,6 +224,7 @@ abbrev HalfHessian := @p534_l19_corrected
 abbrev HessianCongruence := @p534_l24
 abbrev MorsePivot := @p534_l60
 abbrev CompletePivotSquare := @p535_l06
+abbrev PolarDeterminantExercise := @exercise_8_6_1
 abbrev LevelCoordinate := @exercise_8_6_2_a
 abbrev CauchyRiemannZero := @exercise_8_6_3_a
 abbrev CauchyRiemannInverse := @exercise_8_6_3_b
