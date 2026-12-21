@@ -44,3 +44,15 @@ import OSearcoid.MetricSpaces.Chapter04.Nests
 import OSearcoid.MetricSpaces.Chapter04.Completeness
 import OSearcoid.MetricSpaces.Chapter04.ProductDensity
 import OSearcoid.MetricSpaces.Chapter04.Separability
+import OSearcoid.MetricSpaces.Chapter05.Balls
+import OSearcoid.MetricSpaces.Chapter05.Exceptions
+import OSearcoid.MetricSpaces.Chapter05.UniformBalls
+import OSearcoid.MetricSpaces.Chapter05.BallFamilies
+import OSearcoid.MetricSpaces.Chapter05.Neighborhoods
+import OSearcoid.MetricSpaces.Chapter05.Reciprocal
+import OSearcoid.MetricSpaces.Chapter05.Products
+import OSearcoid.MetricSpaces.Chapter05.Gauge
+import OSearcoid.MetricSpaces.Chapter05.Normed
+import OSearcoid.MetricSpaces.Chapter05.Shapes
+import OSearcoid.MetricSpaces.Chapter05.Radii
+import OSearcoid.MetricSpaces.Chapter05.Separation

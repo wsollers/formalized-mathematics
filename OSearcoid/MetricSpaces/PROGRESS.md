@@ -26,7 +26,12 @@ Counts refer to source items, not successful checks.
 | Chapter 4 ancillary exercise items | 4 | 2 | 0 | 6 |
 | Chapter 4 independent selected-solution claims | 16 | 0 | 1 | 17 |
 | Chapter04, PDF 71–87 (printed 53–69), 298–299 (282–283) | 152 | 2 | 3 | 157 |
-| Book to date | 515 | 7 | 13 | 535 |
+| 5.1–5.4 and related claims | 104 | 4 | 9 | 117 |
+| Chapter 5 exercises | 32 | 0 | 0 | 32 |
+| Chapter 5 ancillary exercise items | 3 | 0 | 0 | 3 |
+| Chapter 5 independent selected-solution claims | 11 | 0 | 1 | 12 |
+| Chapter05, PDF 88–99 (printed 71–82), 299–300 (283–284) | 150 | 4 | 10 | 164 |
+| Book to date | 665 | 11 | 23 | 699 |
 
 ## Chapter 1
 
@@ -102,5 +107,31 @@ separate corrected claim in `coverage/issues.json`. The converse in Q 4.24
 has its own diagonal counterexample. **Lean was not run and the proofs
 remain unverified.**
 
-Next: Chapter05, PDF 88–99 (printed 71–82); selected solutions begin at
-PDF 299 line 27. Chapters 5–13 and Appendices A–B are not yet inventoried.
+## Chapter 5
+
+The four in-text questions 5.1.8, 5.1.11, 5.1.12 and 5.4.7 are inventoried,
+including the dimension-zero qualification to 5.4.7. All Q 5.1–5.17 have
+drafts. The 32 exercise records distinguish the six formulas of Q 5.3,
+both tasks of Q 5.5, 5.7, 5.9 and 5.10, and the three parts each of
+Q 5.15–5.17. Two exercise definitions and the stretching-distance identity
+are counted separately. The four referenced definitions specialize
+Mathlib balls to positive radii and to unit balls.
+
+Selected solutions: PDF 299 lines 28–29 (Q 5.2), 30–32 (5.4), 33–47
+(5.9), 48–69 (5.10), 70–71 (5.13), 72–78 (5.14); PDF 300 lines 3–9
+(5.16). For Q 5.9, the exponential graph gives the requested zero-gap
+example; two singletons address the distinct nonzero-gap observation.
+Q 5.14 retains a common radius within each box, even though the selected
+argument first chooses separate coordinate radii.
+
+Ten original claims remain open: the surcharge radius, two pointwise
+versus uniform estimates, the nonconvexity of a particular drawn tube,
+two assertions about ray endpoints and reciprocal balls, two infinite
+clearances used as real radii, the zero-space exception to the unit-region
+criterion, and symmetry about zero for translated balls. All except the
+unspecified drawing have explicit counterexamples and repairs; the drawing
+has a conditional chord criterion. See `coverage/issues.json`.
+**Lean was not run and the proofs remain unverified.**
+
+Next: Chapter06, PDF 100–119 (printed 83–102); selected solutions begin
+at PDF 300 line 10. Chapters 6–13 and Appendices A–B are not yet inventoried.

@@ -144,3 +144,34 @@ coverage. These are uncompiled drafts.
   its distance profile is a supremum, proved finite before conversion
   to real distances. `CompactByClosedNests` records the unrestricted
   nest criterion introduced just before the exercises.
+
+## Chapter 5
+
+- `PositiveRadiusOpenBall` and `PositiveRadiusClosedBall` carry a positive
+  real radius witness and reduce to `Metric.ball` and `Metric.closedBall`.
+  A sphere is the distance level set, not automatically the frontier.
+  The split-line and raised-plane examples use subtype distances. Images
+  under `Subtype.val` compare those balls with ambient traces.
+- `ballFamily` forgets center and radius labels for a supplied distance
+  function. The four-point example compares the ranges of balls for each
+  fixed radius separately. `LabelledBallsRecoverDistanceByInfimum` uses
+  `IsGLB` on positive real radii. For products, `ballBoxes` uses one real
+  radius per box on a finite nonempty index type. The canonical product
+  distance is the maximum; other product metrics enter via Chapter 4.
+- `Diameter`, `PointDistance` and `SetDistance` retain Chapter 2's extended
+  conventions. For real radii obtained from `Metric.infDist`, the clearance
+  constructions distinguish empty complements and empty opposite sets.
+  The plain metric on `Ray` is inherited from the line, so the infinite
+  diameter statement for `reciprocalBall` uses the ordinary distance.
+- `IntervalMap` contains all self-maps of the closed unit interval.
+  `graphGap` is the Chapter 1 supremum metric; `graphTube` is instead a
+  subset of the coordinate plane. `interpolate` performs pointwise
+  interpolation while retaining the interval codomain.
+- Normed-space statements use real convex combinations. In the converse
+  problem `UnitShape` lives on an algebraic real module with no chosen
+  norm. Its symmetry field means closure under negation. Convexity then
+  gives Mathlib's `Balanced`; bounded nonempty `radialTimes` justify
+  `sSup`. For a nonempty candidate the gauge supplies a Chapter 1
+  `IsNorm`. The illustrated plane shapes use original linear pullbacks,
+  not measurements from the picture. `Fin 3 → ℝ` carries the maximum
+  norm, `Euclidean 3` the Euclidean norm, and `sumNorm` the absolute sum.
