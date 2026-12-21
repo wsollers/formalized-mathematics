@@ -223,7 +223,8 @@ private lemma orderedOnDisk {A : ℕ → ℂ} {a : ℂ} {f : ℂ → ℂ} {R : �
       apply NNReal.eq
       change ‖sample-a‖ = (r : ℝ)
       rw [show sample-a = (↑(r : ℝ) : ℂ) by unfold sample; ring, Complex.norm_real,
-        Real.norm_eq_abs, abs_of_nonneg r.2]
+        Real.norm_eq_abs]
+      exact abs_of_nonneg (show 0 ≤ (r : ℝ) from r.property)
     have converges : p288_l39 (p289_l47 A a sample) :=
       ⟨f sample, ordered sample (by rwa [distance])⟩
     simpa only [distance] using p290_l24 converges
