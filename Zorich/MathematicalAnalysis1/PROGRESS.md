@@ -29,9 +29,9 @@ and links from the two semester review lists.
 | §5.3 Main theorems | 232–255 | 97 | 5 | 5 | 107 |
 | §5.4 Study of functions | 255–284 | 108 | 20 | 19 | 147 |
 | §5.5 Complex numbers and elementary functions | 284–308 | 112 | 19 | 9 | 140 |
-| §5.6 Natural science applications | 308–326 | 70 | 0 | 7 | 77 |
+| §5.6 Natural science applications | 308–326 | 71 | 0 | 6 | 77 |
 | §5.7 Primitives | 327–350 | 122 | 10 | 25 | 157 |
-| Chapter 5 | 192–350 | 657 | 74 | 70 | 801 |
+| Chapter 5 | 192–350 | 658 | 74 | 69 | 801 |
 | §6.1 Tagged sums and integrability | 351–369 | 85 | 1 | 2 | 88 |
 | §6.2 Linearity, additivity and monotonicity | 369–380 | 41 | 0 | 4 | 45 |
 | §6.3 The integral and the derivative | 380–395 | 70 | 1 | 6 | 77 |
@@ -96,7 +96,7 @@ and links from the two semester review lists.
 | §§F.3.5–6 Continuous and higher derivatives | 613–614 | 6 | 0 | 0 | 6 |
 | Problems 4–6 | 614 | 13 | 0 | 0 | 13 |
 | Appendix F | 606–614 | 72 | 1 | 6 | 79 |
-| Cumulative | 22–614 | 3,310 | 215 | 281 | 3,806 |
+| Cumulative | 22–614 | 3,311 | 215 | 280 | 3,806 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -261,7 +261,12 @@ gaps. A linked obstruction need not settle every clause of the problem.
   The derived-series and translated-series arguments, the large-circle
   estimate and winding in Fig. 5.32 are still open.
   The boundary test and Example 17 have explicit countercalculations.
-- §5.6: Exercise 6(a) (`exercise_5_6_6_a`, printed pp. 304–305) now
+- §5.6: In Exercise 1(e,f) (`p323_l28`, printed p. 302) the supplied
+  proof brackets the positive stationary speed ratio by exponential
+  estimates. Strict comparison of chords from zero gives the derivative
+  signs on both sides. Formula (5.139) transfers the unique global
+  maximum to the mass ratio without assuming a particular fuel.
+  Exercise 6(a) (`exercise_5_6_6_a`, printed pp. 304–305) now
   differentiates the vector product componentwise to obtain the fixed
   plane. When the normal vanishes, the supplied argument uses the scalar
   initial-value solution, including motion starting at the center.
@@ -275,8 +280,7 @@ gaps. A linked obstruction need not settle every clause of the problem.
   inverse-square acceleration by differentiating the squared orbit in
   the new time variable. The inverse clock is local: its construction
   uses the nonzero position, not a global assumption excluding collisions.
-  Idealized optimization, missing physical data and the elliptic converse
-  remain. The numerical observations
+  Missing orbital data and the elliptic converse remain. The numerical observations
   in the representation notes are not proofs of long-time motion.
 - §5.7: gaps include the general rational split and its coefficient system,
   algebraic closure of the substitutions, non-elementarity and the remaining
@@ -455,14 +459,14 @@ exposition and review links within PDF 22–614, including 27 in F. The
 other four identify the front matter (1–21), references (615–618),
 subject index (619–628) and name index (629–630).
 
-Of the 281 open originals, 217 have both a linked obstruction and a
+Of the 280 open originals, 217 have both a linked obstruction and a
 correction. Five have an obstruction only (`p267_l04`, `exercise_5_7_1_a`,
 `exercise_5_7_4_b`, `exercise_5_7_5_j`, `exercise_8_6_4_e`); one has a
 correction only (`example_8_7_8`). These links do not establish every
 clause of the originals, especially the remaining integration constructions.
 
-The other 58 records concern proofs, missing model assumptions or
-interpretations. Chapters 1, 2, 3, 5, 6 and 8 contribute 1, 6, 2, 28, 2
+The other 57 records concern proofs, missing model assumptions or
+interpretations. Chapters 1, 2, 3, 5, 6 and 8 contribute 1, 6, 2, 27, 2
 and 19 respectively. Completing a full-rank system in `exercise_8_6_4_c`
 and flattening a regular level in `p540_l33` leave the deficient constant
 rank case and the converse chart problems open.

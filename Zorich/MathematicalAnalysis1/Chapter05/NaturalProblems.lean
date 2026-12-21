@@ -51,7 +51,154 @@ theorem exercise_5_6_1_f (h : 0 < r) (p : IsLocalMax (fun x : ℝ => log (1+x)^2
     linarith [(mul_eq_zero.mp e).resolve_left u.ne']
   exact (h.ne' e).elim
 
--- 323:28-31 open claim p323_l28 | Establish a unique positive root, global optimality and numerical enclosure for both 1(e) and 1(f).
+private def efficiencySign (x : ℝ) := 2*(1-exp (-x)) - x
+
+private lemma efficiencyBracket : ∃ t ∈ Icc (1.59 : ℝ) 1.60, efficiencySign t = 0 := by
+  have lower : 1.8 < exp 0.59 := by
+    have estimate := (abs_le.mp (Real.exp_bound (x := 0.59) (by norm_num) (by decide : 0 < 6))).1
+    norm_num [Finset.sum_range_succ, Nat.factorial] at estimate
+    linarith
+  have upper : exp 0.60 < 1.83 := by
+    have estimate := Real.exp_bound' (x := 0.60) (by norm_num) (by norm_num) (by decide : 0 < 6)
+    norm_num [Finset.sum_range_succ, Nat.factorial] at estimate
+    linarith
+  have left : 0 ≤ efficiencySign 1.59 := by
+    have bound : 2.7182818283 * 1.8 < exp 1.59 := by
+      rw [show (1.59 : ℝ) = 1 + 0.59 by norm_num, exp_add]
+      exact (mul_lt_mul_of_pos_right exp_one_gt_d9 (by norm_num : (0 : ℝ) < 1.8)).trans
+        (mul_lt_mul_of_pos_left lower (exp_pos 1))
+    unfold efficiencySign
+    rw [exp_neg]
+    field_simp
+    linarith
+  have right : efficiencySign 1.60 ≤ 0 := by
+    have bound : exp 1.60 < 2.7182818286 * 1.83 := by
+      rw [show (1.60 : ℝ) = 1 + 0.60 by norm_num, exp_add]
+      exact (mul_lt_mul_of_pos_left upper (exp_pos 1)).trans
+        (mul_lt_mul_of_pos_right exp_one_lt_d9 (by norm_num))
+    unfold efficiencySign
+    rw [exp_neg]
+    field_simp
+    linarith
+  exact intermediate_value_Icc' (by norm_num : (1.59 : ℝ) ≤ 1.60)
+    (show ContinuousOn efficiencySign _ by unfold efficiencySign; fun_prop)
+    (show (0 : ℝ) ∈ Icc (efficiencySign 1.60) (efficiencySign 1.59) from ⟨right, left⟩)
+
+-- Comparing chords from zero removes the trivial root of the stationary equation.
+private lemma efficiencyChord {x y : ℝ} (positive : 0 < x) (order : x < y) :
+    x * efficiencySign y < y * efficiencySign x := by
+  have yPositive := positive.trans order
+  have weight : 0 < x/y := div_pos positive yPositive
+  have complement : 0 < 1-x/y := sub_pos.mpr ((div_lt_one yPositive).mpr order)
+  have chord := strictConvexOn_exp.2 (mem_univ (-y)) (mem_univ 0)
+    (neg_ne_zero.mpr yPositive.ne') weight complement (by ring)
+  simp only [smul_eq_mul, mul_zero, add_zero,
+    show x/y*(-y) = -x by field_simp, exp_zero] at chord
+  field_simp at chord
+  unfold efficiencySign
+  linarith
+
+private lemma efficiencyMaximum {t : ℝ} (positive : 0 < t) (root : efficiencySign t = 0) :
+    ∀ x : ℝ, 0 < x → x ≠ t → x^2/(exp x-1) < t^2/(exp t-1) := by
+  let efficiency := fun x : ℝ => x^2/(exp x-1)
+  have rate (x : ℝ) (hx : 0 < x) :
+      HasDerivAt efficiency (x*exp x*efficiencySign x / (exp x-1)^2) x := by
+    have denominator := sub_pos.mpr (one_lt_exp_iff.mpr hx)
+    convert! (hasDerivAt_pow 2 x).div ((hasDerivAt_exp x).sub_const 1) denominator.ne' using 1
+    unfold efficiencySign
+    rw [exp_neg]
+    norm_num
+    field_simp
+    ring
+  have continuous : ContinuousOn efficiency (Ioi 0) :=
+    fun x hx => (rate x hx).continuousAt.continuousWithinAt
+  intro x hx different
+  rcases different.lt_or_gt with before | after
+  · have rising : StrictMonoOn efficiency (Ioc 0 t) := by
+      apply strictMonoOn_of_deriv_pos (convex_Ioc _ _) (continuous.mono (fun _ hy => hy.1))
+      intro y hy
+      rw [interior_Ioc, mem_Ioo] at hy
+      have sign := efficiencyChord hy.1 hy.2
+      rw [root, mul_zero] at sign
+      rw [(rate y hy.1).deriv]
+      exact div_pos (mul_pos (mul_pos hy.1 (exp_pos _)) (pos_of_mul_pos_right sign positive.le))
+        (sq_pos_of_pos (sub_pos.mpr (one_lt_exp_iff.mpr hy.1)))
+    exact rising ⟨hx, before.le⟩ ⟨positive, le_rfl⟩ before
+  have falling : StrictAntiOn efficiency (Ici t) := by
+    apply strictAntiOn_of_deriv_neg (convex_Ici _) (continuous.mono (fun _ hy => positive.trans_le hy))
+    intro y hy
+    rw [interior_Ici, mem_Ioi] at hy
+    have yPositive := positive.trans hy
+    have sign := efficiencyChord positive hy
+    rw [root, mul_zero] at sign
+    have negative : efficiencySign y < 0 := by
+      by_contra! nonnegative
+      exact sign.not_ge (mul_nonneg positive.le nonnegative)
+    rw [(rate y yPositive).deriv]
+    exact div_neg_of_neg_of_pos (mul_neg_of_pos_of_neg (mul_pos yPositive (exp_pos _))
+      negative) (sq_pos_of_pos (sub_pos.mpr (one_lt_exp_iff.mpr yPositive)))
+  exact falling le_rfl after.le after
+
+-- 323:28-31 claim OptimalEfficiency | The same positive root gives both the best speed in km/s and the best mass ratio.
+theorem p323_l28 :
+    ∃ t : ℝ, t ∈ Icc (1.59 : ℝ) 1.60 ∧ 3*t ∈ Icc (4.77 : ℝ) 4.80 ∧
+      (∀ x : ℝ, 0 < x → (2*(1-exp (-x)) = x ↔ x = t)) ∧
+      (∀ x : ℝ, 0 < x → x ≠ t → x^2/(exp x-1) < t^2/(exp t-1)) ∧
+      let r := exp t - 1
+      r ∈ Icc (3.87 : ℝ) 4 ∧
+      (∀ y : ℝ, 0 < y → ((1+y)*log (1+y) = 2*y ↔ y = r)) ∧
+      (∀ y : ℝ, 0 < y → y ≠ r → log (1+y)^2/y < log (1+r)^2/r) := by
+  obtain ⟨t, bounds, root⟩ := efficiencyBracket
+  have positive : 0 < t := by linarith [bounds.1]
+  have unique (x : ℝ) (hx : 0 < x) : 2*(1-exp (-x)) = x ↔ x = t := by
+    constructor
+    · intro equation
+      have otherRoot : efficiencySign x = 0 := sub_eq_zero.mpr equation
+      rcases lt_trichotomy x t with before | same | after
+      · have sign := efficiencyChord hx before
+        rw [otherRoot, root, mul_zero, mul_zero] at sign
+        exact (lt_irrefl _ sign).elim
+      · exact same
+      have sign := efficiencyChord positive after
+      rw [otherRoot, root, mul_zero, mul_zero] at sign
+      exact (lt_irrefl _ sign).elim
+    rintro rfl
+    exact sub_eq_zero.mp root
+  have maximum := efficiencyMaximum positive root
+  refine ⟨t, bounds, ⟨by linarith [bounds.1], by linarith [bounds.2]⟩, unique, maximum, ?_⟩
+  intro r
+  have conversion : 1+r = exp t := by unfold r; ring
+  have balance : (1+r)*t = 2*r := by
+    unfold efficiencySign at root
+    rw [exp_neg] at root
+    field_simp at root
+    unfold r
+    linarith
+  have massPositive : 0 < r := sub_pos.mpr (one_lt_exp_iff.mpr positive)
+  have changeVariable (y : ℝ) (hy : 0 < y) : exp (log (1+y)) = 1+y := exp_log (by linarith)
+  refine ⟨⟨by nlinarith [bounds.1], by nlinarith [bounds.2]⟩, ?_, ?_⟩
+  · intro y hy
+    constructor
+    · intro equation
+      have speed := (unique (log (1+y)) (log_pos (by linarith))).mp (by
+        rw [exp_neg, changeVariable y hy]
+        field_simp
+        linarith)
+      rw [← speed, changeVariable y hy] at conversion
+      linarith
+    intro same
+    rw [same, show log (1+r) = t by rw [conversion, log_exp]]
+    exact balance
+  intro y hy different
+  have distinct : log (1+y) ≠ t := by
+    intro speed
+    rw [← speed, changeVariable y hy] at conversion
+    exact different (by linarith)
+  have better := maximum (log (1+y)) (log_pos (by linarith)) distinct
+  rw [changeVariable y hy, add_sub_cancel_left, ← conversion, add_sub_cancel_left] at better
+  rw [show log (1+r) = t by rw [conversion, log_exp]]
+  exact better
+
 -- 323:33-35 exercise ThermalPressureCorrection | Differential at the reference temperature, valid through the stated seasonal interval.
 theorem exercise_5_6_2_a (H : ℝ) :
     HasDerivAt (fun d => exp (-H*273/(7800*(273+d)))) (exp (-H/7800)*H/(7800*273)) 0 := by
@@ -489,6 +636,7 @@ abbrev EnergyFraction := @exercise_5_6_1_b
 abbrev CitySpeed := @exercise_5_6_1_c
 abbrev SpeedStationarity := @exercise_5_6_1_e
 abbrev RatioStationarity := @exercise_5_6_1_f
+abbrev OptimalEfficiency := @p323_l28
 abbrev ThermalPressureCorrection := @exercise_5_6_2_a
 abbrev TemperatureComparisons := @exercise_5_6_2_b
 abbrev LinearLapseRate := @exercise_5_6_2_c
