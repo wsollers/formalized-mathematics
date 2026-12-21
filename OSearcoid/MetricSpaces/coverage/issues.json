@@ -44,7 +44,13 @@
     {"id":"p178_l23","pdf":[178,178],"lines":[22,24],"issue":"Half-squaring does not strictly shrink the distance of an argument from itself. The literal question has a different answer from the distinct-pair version.","counterexample":"p178_l23_counterexample","correction":"question_9_9_3_distinct"},
     {"id":"p179_l32","pdf":[179,179],"lines":[32,33],"issue":"The recap omits ambient continuity. Relative continuity on a bounded subset alone does not suffice, as the tangent example shows.","counterexample":"p179_l32_counterexample","correction":"theorem_9_1_5"},
     {"id":"p303_l82","pdf":[303,303],"lines":[78,82],"issue":"The family need not have an element to select. Both directions of Q 9.10 handle the empty family separately.","counterexample":"p303_l82_counterexample","correction":"exercise_9_10_reverse"},
-    {"id":"p304_l06","pdf":[304,304],"lines":[5,6],"issue":"A general normed target need not support division by its vectors or contain a prescribed scalar output. Rescale using the norm of a nonzero output, not the output itself.","counterexample":"p304_l06_counterexample","correction":"p304_l05"}
+    {"id":"p304_l06","pdf":[304,304],"lines":[5,6],"issue":"A general normed target need not support division by its vectors or contain a prescribed scalar output. Rescale using the norm of a nonzero output, not the output itself.","counterexample":"p304_l06_counterexample","correction":"p304_l05"},
+    {"id":"theorem_10_4_1_i","pdf":[185,185],"lines":[16,19],"issue":"The intersection of no subsets is the ambient space. The ambient space is not assumed complete, so the family must be inhabited.","counterexample":"theorem_10_4_1_i_counterexample","correction":"theorem_10_4_1_i_nonempty"},
+    {"id":"p199_l07","pdf":[199,199],"lines":[4,11],"issue":"The displayed family of four images has one more set layer than its argument. The separately recorded union is a plane-set self-map with a convergent iteration.","correction":"p199_l07_union"},
+    {"id":"p199_l111","pdf":[199,200],"lines":[111,4],"issue":"Density of the intersection forces nonemptiness only if the ambient space is inhabited.","counterexample":"p199_l111_counterexample","correction":"p199_l111_nonempty"},
+    {"id":"question_10_11_6","pdf":[202,202],"lines":[29,39],"issue":"The stated negative answer overlooks the empty space. The isolated-point conclusion holds for nonempty countable complete spaces.","counterexample":"question_10_11_6_counterexample","correction":"question_10_11_6_nonempty"},
+    {"id":"p304_l56","pdf":[304,304],"lines":[55,57],"issue":"The second implication in the Q 10.8 answer compares intersections, which do not control the interior of the required union. The empty family also invalidates the intersection-complement assertion. Compare unions after closing each member instead.","counterexample":"p304_l56_counterexample","correction":"exercise_10_8_ii"},
+    {"id":"p305_l52","pdf":[305,305],"lines":[52,52],"issue":"A quadratic upper bound for squared separation only bounds ordinary diameter after a square root. The conclusion about the infimum still holds.","counterexample":"p305_l52_counterexample","correction":"p305_l52_sqrt"}
   ],
   "resolved": [],
   "exclusions": [
@@ -104,6 +110,14 @@
     {"pdf":[173,174],"lines":[41,7],"reason":"The earlier staircase radius discussion is indexed in Chapter 8. The new fixed-ratio result has its own record."},
     {"pdf":[176,176],"lines":[31,35],"reason":"The failure for general product projections is the content of Q 9.6."},
     {"pdf":[179,179],"lines":[28,36],"reason":"Recap of established results except the missing ambient-continuity hypothesis, which has a separate issue and counterexample."},
-    {"pdf":[303,304],"lines":[57,11],"reason":"Repeated conclusions for Q 9.1, 9.4, 9.6, 9.10, 9.11 and 9.13 use the exercise records. Independent constructions, estimates and defects have separate entries."}
+    {"pdf":[303,304],"lines":[57,11],"reason":"Repeated conclusions for Q 9.1, 9.4, 9.6, 9.10, 9.11 and 9.13 use the exercise records. Independent constructions, estimates and defects have separate entries."},
+    {"pdf":[181,181],"lines":[1,21],"reason":"Heading, attribution and orientation repeat earlier completeness results and preview 10.1.1 and 10.12.2."},
+    {"pdf":[183,183],"lines":[10,13],"reason":"The terminological recap is covered by the five parts of 10.2.1."},
+    {"pdf":[186,187],"lines":[36,8],"reason":"The failures for uniform maps and homeomorphisms are covered by Q 10.6 and 10.6.3; the isometry assertion is p183_l33."},
+    {"pdf":[192,193],"lines":[18,16],"reason":"The shading illustrations supply no specific function or numerical data. The associated dense extension theorem and local image bounds are indexed independently."},
+    {"pdf":[196,196],"lines":[11,19],"reason":"The drawing is not a definition of the closed subset. The local coordinate claim is recorded with the depicted nearest-pair data, and the tie rule and continuity are proved generally."},
+    {"pdf":[198,199],"lines":[37,7],"reason":"Fractal names, visual comparisons and bibliographic pointers are not additional quantitative claims. The actual affine maps and iteration results have separate records."},
+    {"pdf":[204,204],"lines":[25,31],"reason":"Summary of results already inventoried in Chapter 10."},
+    {"pdf":[304,305],"lines":[12,62],"reason":"Repeated conclusions use Q 10.3, 10.5, 10.7, 10.8, 10.10, 10.14 and 10.16. The inverse-metric sequence is p187_l31. Independent estimates, constructions and two answer defects are indexed separately."}
   ]
 }

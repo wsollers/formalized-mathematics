@@ -50,7 +50,12 @@ Counts refer to source items, not successful checks.
 | Chapter 9 exercises | 22 | 0 | 0 | 22 |
 | Chapter 9 independent selected-solution claims | 14 | 0 | 2 | 16 |
 | Chapter09, PDF 164–180 (printed 147–163), 303–304 (287–288) | 157 | 1 | 11 | 169 |
-| Book to date | 1388 | 25 | 45 | 1458 |
+| 10.1–10.12, including separate repairs | 180 | 0 | 4 | 184 |
+| Chapter 10 exercises | 21 | 0 | 0 | 21 |
+| Chapter 10 ancillary exercise definition, claim and counterexample | 3 | 0 | 0 | 3 |
+| Chapter 10 independent selected-solution claims | 20 | 0 | 2 | 22 |
+| Chapter10, PDF 181–206 (printed 165–190), 304–305 (288–289) | 224 | 0 | 6 | 230 |
+| Book to date | 1612 | 25 | 51 | 1688 |
 
 ## Chapter 1
 
@@ -227,5 +232,21 @@ outputs. Separate drafts give counterexamples or corrected statements;
 see `coverage/issues.json`. **Lean was not run and the proofs remain
 unverified.**
 
-Next: Chapter10, PDF 181–206 (printed 165–190); selected solutions
-begin at PDF 304 line 12. Chapters 10–13 and Appendices A–B are not yet inventoried.
+## Chapter 10
+
+Both in-text questions and all Q 10.1–10.16 have drafts. The 21
+exercise records separate closedness and completeness in Q 10.5,
+the four implications in Q 10.8 and the contraction and fixed point
+in Q 10.12. Q 10.9 distinguishes the empty space explicitly. The
+selected answers at PDF 304:12–305:62 concern Q 10.3, 10.5, 10.7,
+10.8, 10.10, 10.14 and 10.16.
+
+Six source items remain open, none a numbered end exercise. Three
+need nonemptiness, including the printed answer to 10.11.6. The
+others concern a missing union in the fern iteration and two
+selected-answer steps concerning intersections and squared diameter.
+Separate counterexamples and repairs are linked in `coverage/issues.json`.
+**Lean was not run and the proofs remain unverified.**
+
+Next: Chapter11, PDF 207–220 (printed 191–204); selected solutions
+begin at PDF 305 line 63. Chapters 11–13 and Appendices A–B are not yet inventoried.

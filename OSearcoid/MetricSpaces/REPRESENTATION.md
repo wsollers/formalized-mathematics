@@ -297,3 +297,40 @@ coverage. These are uncompiled drafts.
   Q 9.10 uses `BMap` for the original functions and Mathlib's bounded
   continuous maps for evaluation on the family, so even the empty
   family is allowed. Q 9.12–9.13 retain Chapter 7's `UniformLimit`.
+
+## Chapter 10
+
+- `CompleteSpace` is the common side of five equivalences. A subset
+  uses `IsComplete`, a nest uses Chapter 4's `Nest` and `Shrinks`,
+  and shrinking sequences use extended diameters to include unbounded
+  initial sets. Sequence index zero represents the first printed term.
+  In the dyadic extraction, index zero of the index sequence denotes
+  the initial seed, before the first tail choice.
+- The Hausdorff space uses Chapter 7's `ClosedBoundedSets` and its
+  isometric embedding in `TopologicalSpace.Closeds`. Supremum metrics
+  use `BMap` and `ContinuousPart` on inhabited domains; Mathlib's
+  bounded continuous maps also handle the empty domain. The dual is
+  the real continuous linear map space with the operator norm; open
+  unit ball restriction is an isometry. `nullSequenceSpace` bundles
+  Chapter 7's null sequences as a real submodule. Its dual identification
+  uses the series pairing, finite sign vectors and sup-norm convergence
+  of the truncations. Q 10.16 uses real `lp` at 2.
+- Exact real bounds are `IsGLB` and `IsLUB`, not attainment claims.
+  They require nonempty real ranges. Tietze stage zero represents the
+  first correction. The closed Cantor subset retraction has a separate
+  nearest-point construction with ties resolved by reduced ternary
+  numerators. Fractal plane coordinates use the maximum distance;
+  the fern family and its union are distinct maps.
+- `StrongContraction` permits factor zero; `Function.iterate` starts
+  at the identity. Displayed cosine decimals use a half-unit rounding
+  tolerance, estimated via the real part of the exponential series.
+  Q 10.12 uses `C(Icc 0 r, ℝ)` and clamps the
+  integrand outside its domain. Q 10.13 keeps the squared formula;
+  a separate statement treats the unsquared map of Q 9.14.
+- `Profile X` carries point functions and virtual profiles with the
+  supremum distance. The literal enlargement of the carrier is represented
+  by a tagged sum to keep the original points distinct from the added
+  functions. Q 10.15 transports addition and scalar multiplication from
+  `UniformSpace.Completion` and proves compatibility with the given
+  metric and original embedding, without presupposing linear structure
+  on an arbitrary completion.
