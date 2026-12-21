@@ -235,3 +235,36 @@ coverage. These are uncompiled drafts.
   space is weaker. Q 7.23 inducts on a finite spanning family, skipping
   dependent generators; the scalar field is proper, covering both the
   real and complex cases. The induction does not use norm equivalence.
+
+## Chapter 8
+
+- `ContinuousAt`, `ContinuousWithinAt`, `ContinuousOn` and `Continuous`
+  distinguish continuity at a point of the ambient domain, relative
+  continuity and continuity of restrictions. An ambient representative
+  of a partially defined function is tested only on its specified set.
+  `PuncturedLimit` requires an accumulation point as well as `Tendsto`
+  within the domain with the point deleted.
+- `GoodRadii` uses strict ball membership. The monotonicity statement
+  takes an extended supremum. `radiusRatio` uses the real supremum for
+  bounded, inhabited radius sets and zero for an infinite supremum;
+  claims about its limiting behavior use positive tolerances. The
+  staircase uses overlapping closed dyadic bands with agreeing endpoint
+  values. For the isometric example, a point at the stated radius is
+  an explicit sufficient condition for sharpness.
+- `IsOpenMap` and `IsClosedMap` keep the codomain, including for a
+  restriction. The inverse of an injection has domain `Set.range f`.
+  `Plane` is Euclidean; binary products compare a specified metric's
+  opens to the ordinary product topology, and finite families use
+  `definition_4_5_2_metric`. Metric superspaces use isometric copies.
+- `ContinuousPart` is a subset of Chapter 7's `BMap`. A sequence on
+  the positive integers is indexed by `n + 1`, with `none` reserved
+  for the extra point in `CountingWithInfinity`. The inverse metric
+  is local to the extension argument. The bounded-range field in
+  `Convergent` imposes no further restriction (`p161_l15`).
+- Q 8.7 uses nonempty order-connected intervals, including singletons.
+  The range and graph assertions of Q 8.8 are distinct. Q 8.23–8.25
+  use derivatives within the closed interval at its endpoints. The
+  differentiable subspace inherits **only** the function supremum
+  metric, not a norm involving derivatives. Q 8.24 uses
+  `TendstoUniformlyOn` and the interval fundamental theorem of calculus;
+  on a singleton `HasDerivWithinAt` does not assert uniqueness.

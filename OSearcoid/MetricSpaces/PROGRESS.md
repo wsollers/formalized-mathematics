@@ -41,7 +41,12 @@ Counts refer to source items, not successful checks.
 | Chapter 7 ancillary exercise items | 2 | 0 | 0 | 2 |
 | Chapter 7 independent selected-solution claims | 23 | 0 | 0 | 23 |
 | Chapter07, PDF 120–141 (printed 103–124), 300–302 (284–286) | 195 | 7 | 2 | 204 |
-| Book to date | 1029 | 20 | 27 | 1076 |
+| 8.1–8.10 and related claims | 143 | 4 | 3 | 150 |
+| Chapter 8 exercises and separate repairs | 33 | 0 | 1 | 34 |
+| Chapter 8 ancillary exercise definition | 1 | 0 | 0 | 1 |
+| Chapter 8 independent selected-solution claims | 25 | 0 | 3 | 28 |
+| Chapter08, PDF 142–163 (printed 125–146), 302–303 (286–287) | 202 | 4 | 7 | 213 |
+| Book to date | 1231 | 24 | 34 | 1289 |
 
 ## Chapter 1
 
@@ -179,5 +184,26 @@ prevalence among closed convex sets. The projection theorem and a family
 failing the universal property have separate drafts. No question is open.
 **Lean was not run and the proofs remain unverified.**
 
-Next: Chapter08, PDF 142–163 (printed 125–146); selected solutions
-begin at PDF 302 line 14. Chapters 8–13 and Appendices A–B are not yet inventoried.
+## Chapter 8
+
+Sections 8.1–8.10, including the in-text questions, and Q 8.1–8.26
+are inventoried. The exercise records distinguish the extended and
+real distance versions of Q 8.6, the directions and graph repair of
+Q 8.8, both directions in Q 8.10, the two operations in Q 8.12,
+both witnesses in Q 8.18 and both scalar claims in Q 8.26. Selected
+answers on PDF 302:14–303:56 cover Q 8.1, 8.3, 8.5, 8.8, 8.9,
+8.12–8.14, 8.18, 8.19 and 8.24.
+
+Seven printed claims remain open, with separate counterexamples and
+repairs: the direction of radius monotonicity, zero tolerance at
+staircase knots, the converse for an outer factor on the image,
+the closed-range equivalence in Q 8.8, the missing neighborhood in
+the uniqueness argument, and the zero-increment and signed-error
+steps of the Q 8.24 answer. Q 8.8 is the only exercise open as
+stated. Its forward direction, counterexample and the selected
+answer's closed-graph version have drafts. Q 8.24 has an independent
+interval-integral proof. See `coverage/issues.json` for locators.
+**Lean was not run and the proofs remain unverified.**
+
+Next: Chapter09, PDF 164–180 (printed 147–163); selected solutions
+begin at PDF 303 line 57. Chapters 9–13 and Appendices A–B are not yet inventoried.
