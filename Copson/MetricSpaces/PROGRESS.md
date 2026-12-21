@@ -58,7 +58,16 @@ refutations and repairs, not their aliases or helpers.
 | 111–112 (through section 69) | 18 | 0 | 1 | 19 |
 | 112–115 (exercises) | 53 | 1 | 3 | 57 |
 | Chapter07, PDF 90–115 (printed 85–110) | 275 | 18 | 15 | 308 |
-| Book to date | 1138 | 68 | 51 | 1257 |
+| 116–120 | 53 | 1 | 5 | 59 |
+| 121–123 | 36 | 1 | 2 | 39 |
+| 124–126 | 33 | 3 | 0 | 36 |
+| 127–129 | 35 | 2 | 3 | 40 |
+| 130–132 | 36 | 1 | 3 | 40 |
+| 133–135 | 29 | 2 | 3 | 34 |
+| 136–138 | 27 | 1 | 3 | 31 |
+| 139–141 | 44 | 0 | 3 | 47 |
+| Chapter08, PDF 116–141 (printed 111–136) | 293 | 11 | 22 | 326 |
+| Book to date | 1431 | 79 | 73 | 1583 |
 
 Chapter 1, sections 1–12: the scan has no exercises, problems, hints or
 solutions in this unit. The lettered set identities and numbered field
@@ -159,5 +168,22 @@ on an empty compact set; and a strict correction bound at zero. The
 ledger links each to its counterexample and corrected statement. Neither
 the drafts nor the earlier chapters have been compiled in this pass.
 
-Next: Chapter08, PDF 116–141 (printed 111–136).
+Chapter 8, sections 70–82: the 26 scanned pages contain **no exercises,
+problems, hints or solutions**. The last page finishes the implicit
+function argument. The 19 modules cover fixed points, iteration and
+Newton's method, finite and countable linear systems, initial and
+boundary data, integral equations and local parameter dependence.
+
+All 22 open source readings have separate counterexamples and links to
+repairs. Seven concern distinct fixed points, iteration and Newton
+hypotheses, signs, strictness and the ambiguous matrix size test. Six
+concern strict differential estimates, the derivative metric, the
+boundary displacement test and the distinction between initial and
+endpoint data. Four concern Volterra smallness, limits of integration,
+factorial indexing and a zero ratio. Five concern exterior continuity,
+equal secant bounds, equal or unrestricted states and the continuity of
+arbitrary intermediate-point selections. They remain open **as stated**;
+the corrections do not replace them in the inventory.
+
+Next: Chapter09, PDF 142–147 (printed 137–142).
 **Lean was not run; all drafts are unverified.**

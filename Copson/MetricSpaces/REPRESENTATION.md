@@ -275,3 +275,52 @@ additional coverage. See `SOURCE.md` for the visual row convention.
   both orbits at zero, selects strictly increasing positive indices and
   distinguishes a tolerance-dependent fixed base from consecutive
   index differences. The latter give positive return times.
+
+## Chapter 8
+
+- The extended plane is the Chapter 1 carrier. The homography uses
+  homogeneous numerator and denominator, including at infinity.
+  A quadratic pair can have a repeated member. The affine case keeps
+  the identity and translation separate.
+- Local maps are total functions with hypotheses and conclusions
+  restricted to the stated sets. `ball` is open, `closedBall` closed.
+  The orbit at zero steps is the seed, at one step its image.
+  `ContractionOn` uses a positive ratio less than one. A zero Lipschitz
+  bound may be increased to a positive one. The local power argument
+  checks that the original map does not take the power's fixed point
+  outside the uniqueness domain. Newton quotients use genuinely
+  nonzero denominators, not Lean's totalized division at zero.
+- Finite complex columns use `Fin n` and either the function maximum
+  norm or `EuclideanSpace`. Spectral energy sums the multiset of
+  characteristic roots, not just distinct eigenvalues. A unitary
+  change of coordinates isolates one eigenline at a time. Infinite
+  rows and columns start at zero. Ordered partial sums express the
+  original equations; absolute summability justifies `tsum`. Outputs
+  are separately bundled in the bounded and square-summable spaces.
+- For initial data the time argument comes first. `window` is closed;
+  derivatives there are relative and are ordinary on its interior.
+  The strict field estimate is for distinct states. The vector field
+  maximum is obtained on the finite-dimensional cylinder before
+  reducing the half-width. Order `n + 1` is represented by the chain
+  of `n + 1` jet coordinates with a final scalar equation.
+- An anchored curve on the unit interval is represented by its
+  continuous slope. Its primitive recovers the position isometrically
+  for the **derivative** metric, not the position metric. The boundary
+  solution includes both pointwise bounds, both zero endpoints and
+  one-sided derivatives at the ends. The two smallness inequalities
+  give a contraction of an invariant complete closed ball.
+- Interval functions carry the supremum distance. Fredholm kernels
+  are continuous on the square; Volterra kernels need continuity only
+  on the closed triangle. Clipping outside these regions supplies
+  continuous extensions for integration, not extra assumptions on the
+  data. `IteratedKernel K n` denotes kernel number `n + 1`; operator
+  powers start at the identity. The Volterra expansion uses the
+  variable upper endpoint for every term.
+- The parameter theorem uses common state and parameter balls, with
+  uniqueness only in the state ball. Inverse secants exclude equal
+  arguments. The implicit system is ordered `(parameter, state)` so
+  the second derivative block acts on state increments. Euclidean
+  product coordinates are given separately; the equivalent maximum
+  product metric describes neighborhoods. Rowwise Rolle witnesses
+  may differ; convergence of their evaluation points as increments
+  vanish does not require continuous choices.
