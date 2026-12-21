@@ -223,6 +223,135 @@ theorem exercise_8_6_2_a (f : Point m → ℝ) (x : Point m) (h : ContDiffAt ℝ
   have d := h.hasStrictFDerivAt one_ne_zero
   exact ⟨d.implicitToOpenPartialHomeomorph f (fderiv ℝ f x) u,d.mem_implicitToOpenPartialHomeomorph_source u,fun z => by rw [d.implicitToOpenPartialHomeomorph_fst u,sub_eq_zero]⟩
 
+-- Keep the kernel coordinates fixed and replace the transverse coordinate
+-- by φ. This version of (a) has identity derivative at the center.
+private theorem divideAtRegularZero (order : ℕ) {D : Set (Point m)} (domain : IsOpen D)
+    {φ ψ : Point m → ℝ} (smoothψ : ContDiffOn ℝ (↑order + 1) ψ D)
+    (vanishes : ∀ y ∈ D, φ y = 0 → ψ y = 0) {x : Point m} (inside : x ∈ D)
+    (smoothφ : ContDiffAt ℝ (↑order + 1) φ x) (zero : φ x = 0)
+    (regular : (fderiv ℝ φ x).range = ⊤) :
+    ∃ quotient : Point m → ℝ, ContDiffAt ℝ order quotient x ∧
+      ∀ᶠ y in 𝓝 x, ψ y = quotient y * φ y := by
+  let L := fderiv ℝ φ x
+  obtain ⟨normal, normalValue⟩ := LinearMap.range_eq_top.mp regular 1
+  change L normal = 1 at normalValue
+  let chart := fun y => y + (φ y - L y) • normal
+  have coordinate (y) : L (chart y) = φ y := by
+    simp only [chart, map_add, map_smul, normalValue, smul_eq_mul, mul_one]
+    ring
+  have chartSmooth : ContDiffAt ℝ (↑order + 1) chart x :=
+    contDiffAt_id.add ((smoothφ.sub L.contDiff.contDiffAt).smul contDiffAt_const)
+  have invertible : (fderiv ℝ chart x).IsInvertible := by
+    have differential : HasFDerivAt φ L x := (smoothφ.differentiableAt (by simp)).hasFDerivAt
+    have chartDerivative : HasFDerivAt chart
+        (ContinuousLinearMap.id ℝ (Point m) + (L - L).smulRight normal) x :=
+      (hasFDerivAt_id x).add ((differential.sub L.hasFDerivAt).smul_const normal)
+    refine ⟨ContinuousLinearEquiv.refl ℝ (Point m), ?_⟩
+    rw [chartDerivative.fderiv]
+    apply ContinuousLinearMap.ext
+    intro v
+    simp
+  obtain ⟨U, V, inverse, center, imageCenter, within, chartData, _⟩ :=
+    theorem_8_6_1 (f := chart) (p := order + 1) (domain.mem_nhds inside)
+      (by simpa only [Nat.cast_succ] using chartSmooth) (by simp) invertible
+  obtain ⟨openU, openV, _, intoU, leftInverse, rightInverse, _, inverseSmooth⟩ := chartData
+  let transformed := ψ ∘ inverse
+  have transformedSmooth (z) (inChart : z ∈ V) : ContDiffAt ℝ (↑order + 1) transformed z := by
+    have smoothInverse := inverseSmooth.contDiffAt (openV.mem_nhds inChart)
+    rw [Nat.cast_succ] at smoothInverse
+    exact (smoothψ.contDiffAt (domain.mem_nhds (within (intoU inChart)))).comp z smoothInverse
+  let projection := fun y => chart y - φ y • normal
+  let segment := fun z : Point m × ℝ => chord (projection z.1) (φ z.1 • normal) z.2
+  have segmentCenter (t) : segment (x, t) = chart x := by simp [segment, chord, projection, zero]
+  have segmentSmooth (t) : ContDiffAt ℝ (↑order + 1) segment (x, t) := by
+    have transverse : ContDiffAt ℝ (↑order + 1) (fun y => φ y • normal) x :=
+      smoothφ.smul contDiffAt_const
+    exact ((chartSmooth.sub transverse).comp (x, t) contDiffAt_fst).add
+      (contDiffAt_snd.smul (transverse.comp (x, t) contDiffAt_fst))
+  let integrand := fun z => fderiv ℝ transformed (segment z) normal
+  let quotient := fun y => ∫ t in (0 : ℝ)..1, integrand (y, t)
+  have tube : ∀ᶠ y in 𝓝 x, ∀ t ∈ Icc (0 : ℝ) 1, segment (y, t) ∈ V := by
+    apply isCompact_Icc.eventually_forall_of_forall_eventually
+    intro t _
+    exact (segmentSmooth t).continuousAt.eventually
+      (openV.eventually_mem (by rw [segmentCenter]; exact imageCenter))
+  refine ⟨quotient, segmentAverageRegularity order integrand ?_, ?_⟩
+  · intro t _
+    have smooth := transformedSmooth (segment (x, t)) (by rw [segmentCenter]; exact imageCenter)
+    exact (smooth.fderiv_right_succ.comp (x, t)
+      ((segmentSmooth t).of_le (by simp))).clm_apply contDiffAt_const
+  filter_upwards [openU.eventually_mem center, tube] with y inSource along
+  have onLevel : projection y ∈ V := by
+    simpa [segment, chord] using along 0 (left_mem_Icc.mpr zero_le_one)
+  have startsAtZero : transformed (projection y) = 0 := by
+    apply vanishes _ (within (intoU onLevel))
+    rw [← coordinate, rightInverse onLevel]
+    simp [projection, map_sub, map_smul, coordinate, normalValue, smul_eq_mul]
+  have alongDerivative (t) (ht : t ∈ uIcc (0 : ℝ) 1) :
+      HasDerivAt (fun s => transformed (segment (y, s))) (φ y * integrand (y, t)) t := by
+    rw [uIcc_of_le zero_le_one] at ht
+    have derivative := ((transformedSmooth _ (along t ht)).differentiableAt (by simp)).hasFDerivAt
+    simpa only [integrand, segment, map_smul, smul_eq_mul, Function.comp_def] using
+      derivative.comp_hasDerivAt t (chord_deriv (projection y) (φ y • normal) t)
+  have continuous : ContinuousOn (fun t => φ y * integrand (y, t)) (Icc 0 1) := by
+    intro t ht
+    have path : ContinuousAt (fun s => segment (y, s)) t :=
+      (chord_deriv (projection y) (φ y • normal) t).continuousAt
+    exact (continuousAt_const.mul (((transformedSmooth _ (along t ht)).continuousAt_fderiv
+      (by simp)).comp path |>.clm_apply continuousAt_const)).continuousWithinAt
+  have identity := integral_eq_sub_of_hasDerivAt alongDerivative
+    (continuous.intervalIntegrable_of_Icc zero_le_one)
+  have endpoint : segment (y, 1) = chart y := by simp [segment, chord, projection]
+  have start : segment (y, 0) = projection y := by simp [segment, chord]
+  rw [integral_const_mul, endpoint, start, startsAtZero, sub_zero, mul_comm] at identity
+  simpa only [quotient, transformed, Function.comp_apply, leftInverse inSource] using identity.symm
+
+-- If two continuous factors disagree, φ vanishes on a whole neighborhood.
+-- This contradicts regularity, even when the factors themselves are only C⁰.
+private theorem regularFactorUnique {φ ψ first second : Point m → ℝ} {x : Point m}
+    (regular : (fderiv ℝ φ x).range = ⊤) (firstContinuous : ContinuousAt first x)
+    (secondContinuous : ContinuousAt second x)
+    (firstFactor : ∀ᶠ y in 𝓝 x, ψ y = first y * φ y)
+    (secondFactor : ∀ᶠ y in 𝓝 x, ψ y = second y * φ y) : first x = second x := by
+  by_contra different
+  have locallyZero : φ =ᶠ[𝓝 x] fun _ => 0 := by
+    filter_upwards [firstFactor, secondFactor, (firstContinuous.sub secondContinuous).eventually_ne
+      (sub_ne_zero.mpr different)] with y left right unequal
+    exact (mul_eq_zero.mp (show (first y - second y) * φ y = 0 by
+      rw [sub_mul, ← left, ← right, sub_self])).resolve_left unequal
+  obtain ⟨v, mapsToOne⟩ := LinearMap.range_eq_top.mp regular 1
+  change fderiv ℝ φ x v = 1 at mapsToOne
+  rw [((hasFDerivAt_const (𝕜 := ℝ) (0 : ℝ) x).congr_of_eventuallyEq locallyZero).fderiv] at mapsToOne
+  exact zero_ne_one mapsToOne
+
+-- 535:68-70 Write k = order + 1. Glue the ordinary quotient to its
+-- transverse integral extensions; regularity is needed only at the zeros.
+theorem exercise_8_6_2_b (order : ℕ) {D : Set (Point m)} (domain : IsOpen D)
+    (φ ψ : Point m → ℝ) (smoothφ : ContDiffOn ℝ (↑order + 1) φ D)
+    (smoothψ : ContDiffOn ℝ (↑order + 1) ψ D) (vanishes : ∀ x ∈ D, φ x = 0 → ψ x = 0)
+    (regular : ∀ x ∈ D, φ x = 0 → (fderiv ℝ φ x).range = ⊤) :
+    ∃ θ : Point m → ℝ, ContDiffOn ℝ order θ D ∧ ∀ x ∈ D, ψ x = θ x * φ x := by
+  have localFactors (x) (inside : x ∈ D) : ∃ quotient : Point m → ℝ,
+      ContDiffAt ℝ order quotient x ∧ ∀ᶠ y in 𝓝 x, ψ y = quotient y * φ y := by
+    have smooth := smoothφ.contDiffAt (domain.mem_nhds inside)
+    by_cases zero : φ x = 0
+    · exact divideAtRegularZero order domain smoothψ vanishes inside smooth zero (regular x inside zero)
+    refine ⟨ψ / φ, ((smoothψ.contDiffAt (domain.mem_nhds inside)).div smooth zero).of_le
+      (by simp), ?_⟩
+    filter_upwards [smooth.continuousAt.eventually_ne zero] with y nonzero
+    exact (div_mul_cancel₀ (ψ y) nonzero).symm
+  choose! quotient smooth factor using localFactors
+  refine ⟨fun x => quotient x x, ?_, fun x inside => (factor x inside).self_of_nhds⟩
+  intro x inside
+  apply ContDiffAt.contDiffWithinAt
+  apply (smooth x inside).congr_of_eventuallyEq
+  filter_upwards [domain.eventually_mem inside, (smooth x inside).eventually (by simp),
+    eventually_eventually_nhds.mpr (factor x inside)] with y inDomain nearby agrees
+  by_cases zero : φ y = 0
+  · exact regularFactorUnique (regular y inDomain zero) (smooth y inDomain).continuousAt
+      nearby.continuousAt (factor y inDomain) agrees
+  exact mul_right_cancel₀ zero ((factor y inDomain).self_of_nhds.symm.trans agrees.self_of_nhds)
+
 -- 535:71-536:5 The real Cauchy–Riemann matrix has determinant a²+b², zero exactly for the zero differential.
 theorem exercise_8_6_3_a (a b : ℝ) : Matrix.det !![a,b;-b,a]=0 ↔ a=0 ∧ b=0 := by
   rw [Matrix.det_fin_two]; simp; constructor
@@ -492,6 +621,7 @@ abbrev MorsePivot := @p534_l60
 abbrev CompletePivotSquare := @p535_l06
 abbrev PolarDeterminantExercise := @exercise_8_6_1
 abbrev LevelCoordinate := @exercise_8_6_2_a
+abbrev RegularDivision := @exercise_8_6_2_b
 abbrev CauchyRiemannZero := @exercise_8_6_3_a
 abbrev CauchyRiemannInverse := @exercise_8_6_3_b
 abbrev CoordinateIndependence := @exercise_8_6_4_a
