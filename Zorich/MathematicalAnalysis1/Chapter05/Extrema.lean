@@ -269,19 +269,94 @@ theorem proposition_5_4_4 {n : ℕ}
 -- 258:42-259:15 figure OpticalTravelTime | Fig. 5.10: two straight segments on opposite sides of the interface with speeds c₁,c₂.
 def figure_5_10 (a h k u v t : ℝ) := √(h^2+t^2)/u + √(k^2+(a-t)^2)/v
 
+private lemma travelTimeRate {h k u v : ℝ} (firstHeight : 0 < h) (secondHeight : 0 < k)
+    (firstSpeed : 0 < u) (secondSpeed : 0 < v) (a x : ℝ) : HasDerivAt (figure_5_10 a h k u v)
+      (x / √(h^2+x^2) / u - (a-x) / √(k^2+(a-x)^2) / v) x := by
+  have position := hasDerivAt_id' x
+  have incoming := (((position.pow 2).const_add (h^2)).sqrt
+    (by change h^2+x^2 ≠ 0; positivity)).div_const u
+  have outgoing := ((((position.const_sub a).pow 2).const_add (k^2)).sqrt
+    (by change k^2+(a-x)^2 ≠ 0; positivity)).div_const v
+  convert! incoming.add outgoing using 1
+  norm_num
+  field_simp <;> ring
+
 -- 259:16-42 example SnellStationarity | A least-time interface point equates the two signed sines divided by their propagation speeds.
 theorem example_5_4_6 {h k u v : ℝ} (hh : 0 < h) (hk : 0 < k) (hu : 0 < u) (hv : 0 < v)
     (m : IsMinOn (figure_5_10 a h k u v) univ x) :
-    x / √(h^2+x^2) / u = (a-x) / √(k^2+(a-x)^2) / v := by
-  have z := hasDerivAt_id' x
-  have l := (((z.pow 2).const_add (h^2)).sqrt (by change h^2+x^2 ≠ 0; positivity)).div_const u
-  have r := ((((z.const_sub a).pow 2).const_add (k^2)).sqrt (by change k^2+(a-x)^2 ≠ 0; positivity)).div_const v
-  have e := (m.isLocalMin univ_mem).hasDerivAt_eq_zero (l.add r)
-  norm_num at e
-  field_simp at e ⊢
-  linarith
+    x / √(h^2+x^2) / u = (a-x) / √(k^2+(a-x)^2) / v :=
+  sub_eq_zero.mp ((m.isLocalMin univ_mem).hasDerivAt_eq_zero (travelTimeRate hh hk hu hv a x))
 
--- 259:36-42 open claim p259_l36 | Existence and uniqueness of the absolute minimum require coercivity and strict convexity, not just stationarity. Ratio form needs a nonzero second sine.
+private lemma signedSineIncreasing {h : ℝ} (height : 0 < h) :
+    StrictMono (fun x : ℝ => x / √(h^2+x^2)) := by
+  apply strictMono_of_deriv_pos
+  intro x
+  have position := hasDerivAt_id' x
+  have distance := ((position.pow 2).const_add (h^2)).sqrt (by change h^2+x^2 ≠ 0; positivity)
+  have distancePositive : 0 < √(h^2+x^2) := by positivity
+  rw [(position.fun_div distance distancePositive.ne').deriv]
+  apply div_pos _ (sq_pos_of_pos distancePositive)
+  norm_num
+  field_simp
+  nlinarith [sq_sqrt (show 0 ≤ h^2+x^2 by positivity), sq_pos_of_pos height]
+
+-- 259:36-42 claim SnellMinimum | The unique stationary point minimizes travel time, with the sine ratio defined off normal incidence.
+theorem p259_l36 {h k u v : ℝ} (firstHeight : 0 < h) (secondHeight : 0 < k)
+    (firstSpeed : 0 < u) (secondSpeed : 0 < v) (a : ℝ) :
+    let time := figure_5_10 a h k u v
+    ∃ x : ℝ, (∀ y, IsMinOn time univ y ↔ y = x) ∧
+      (∀ y, deriv time y = 0 ↔ y = x) ∧
+      (a ≠ 0 → (x / √(h^2+x^2)) / ((a-x) / √(k^2+(a-x)^2)) = u/v) := by
+  intro time
+  have rate (y : ℝ) : HasDerivAt time
+      (y / √(h^2+y^2) / u - (a-y) / √(k^2+(a-y)^2) / v) y :=
+    travelTimeRate firstHeight secondHeight firstSpeed secondSpeed a y
+  have increasing : StrictMono (deriv time) := by
+    intro x y order
+    rw [(rate x).deriv, (rate y).deriv]
+    exact sub_lt_sub (div_lt_div_of_pos_right (signedSineIncreasing firstHeight order) firstSpeed)
+      (div_lt_div_of_pos_right (signedSineIncreasing secondHeight (sub_lt_sub_left order a)) secondSpeed)
+  -- Outside this interval even the incoming leg costs more than the trip via zero.
+  let bound := time 0 * u
+  have lowerBound (y : ℝ) : |y| ≤ time y * u := by
+    apply (div_le_iff₀ firstSpeed).mp
+    have horizontal : |y| ≤ √(h^2+y^2) := by
+      rw [← sqrt_sq_eq_abs]
+      exact sqrt_le_sqrt (le_add_of_nonneg_left (sq_nonneg h))
+    exact le_add_of_le_of_nonneg (div_le_div_of_nonneg_right horizontal firstSpeed.le)
+      (div_nonneg (sqrt_nonneg _) secondSpeed.le)
+  have center : (0 : ℝ) ∈ Icc (-bound) bound := abs_le.mp (lowerBound 0)
+  have continuousTime : Continuous time := continuous_iff_continuousAt.mpr fun y => (rate y).continuousAt
+  obtain ⟨x, _, minimum⟩ := isCompact_Icc.exists_isMinOn ⟨0, center⟩ continuousTime.continuousOn
+  have leastTime : IsMinOn time univ x := by
+    refine isMinOn_iff.mpr fun y _ => ?_
+    by_cases inside : y ∈ Icc (-bound) bound
+    · exact isMinOn_iff.mp minimum y inside
+    apply (isMinOn_iff.mp minimum 0 center).trans
+    apply le_of_not_ge
+    intro cheaper
+    exact inside (abs_le.mp ((lowerBound y).trans (mul_le_mul_of_nonneg_right cheaper firstSpeed.le)))
+  have stationary := (leastTime.isLocalMin univ_mem).deriv_eq_zero
+  refine ⟨x, fun y => ⟨fun other => increasing.injective
+    ((other.isLocalMin univ_mem).deriv_eq_zero.trans stationary.symm), ?_⟩,
+    fun y => ⟨fun zero => increasing.injective (zero.trans stationary.symm), ?_⟩, ?_⟩
+  · rintro rfl
+    exact leastTime
+  · rintro rfl
+    exact stationary
+  intro oblique
+  have balance := example_5_4_6 firstHeight secondHeight firstSpeed secondSpeed leastTime
+  have secondSine : (a-x) / √(k^2+(a-x)^2) ≠ 0 := by
+    intro zero
+    rw [zero, zero_div] at balance
+    have firstDistance : 0 < √(h^2+x^2) := by positivity
+    have secondDistance : 0 < √(k^2+(a-x)^2) := by positivity
+    rw [div_eq_iff secondDistance.ne', zero_mul] at zero
+    rw [div_eq_iff firstSpeed.ne', zero_mul, div_eq_iff firstDistance.ne', zero_mul] at balance
+    exact oblique (by linarith)
+  rw [div_eq_div_iff secondSine secondSpeed.ne', mul_comm u]
+  exact (div_eq_div_iff firstSpeed.ne' secondSpeed.ne').mp balance
+
 -- 259:43-61 example PositiveBernoulli | Tangent comparison is strict off one for positive exponents other than one.
 theorem example_5_4_7 (hx : 0 < x) (hn : x ≠ 1) :
     (0 < p → p < 1 → x^p-p*x+p-1 < 0) ∧ (1 < p → 0 < x^p-p*x+p-1) := by
@@ -385,6 +460,7 @@ abbrev OscillatingDerivativeSigns := @p257_l36
 abbrev FirstNonzeroDerivativeTest := @proposition_5_4_4
 abbrev OpticalTravelTime := @figure_5_10
 abbrev SnellStationarity := @example_5_4_6
+abbrev SnellMinimum := @p259_l36
 abbrev PositiveBernoulli := @example_5_4_7
 abbrev NegativeBernoulli := @p259_l46
 abbrev WeightedYoung := @p260_l07
