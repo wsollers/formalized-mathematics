@@ -269,7 +269,7 @@ theorem exercise_8_7_7_b_other :
     have absoluteStationary : 2 * |x⁻¹| * sin |x⁻¹| - cos |x⁻¹| = 0 := by
       rcases le_total 0 x⁻¹ with sign | sign
       · rwa [abs_of_nonneg sign]
-      rw [abs_of_nonpos sign, sin_neg, cos_neg, mul_neg, neg_mul_neg]
+      rw [abs_of_nonpos sign, sin_neg, cos_neg, mul_neg (2 : ℝ) x⁻¹, neg_mul_neg]
       exact stationary
     let j := ⌊|x⁻¹| / π⌋₊
     have inLobe : |x⁻¹| ∈ Ico (j*π) (j*π+π) := by
