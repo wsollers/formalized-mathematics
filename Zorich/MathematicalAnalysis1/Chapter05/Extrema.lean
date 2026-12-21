@@ -432,7 +432,160 @@ theorem p260_l36 {n : ℕ} (X Y : Fin n → ℝ) (hx : ∀ i, 0 ≤ X i) (hy : �
     ∑ i, X i*Y i ≤ (∑ i, X i^p)^(1/p)*(∑ i, Y i^q)^(1/q) :=
   inner_le_Lp_mul_Lq_of_nonneg Finset.univ h (fun i _ => hx i) (fun i _ => hy i)
 
--- 260:36-261:16 open claim p260_l37 | Reverse Hölder requires positivity for whichever vector has negative exponent (also y for 0<p<1). Prove proportionality of power vectors in equality cases including zero vectors.
+-- §3.2 Definition 10 excludes a zero base for a negative exponent.
+-- For 0 < p < 1 it is q, not p, that is negative.
+def powerDomain (p x : ℝ) := 0 ≤ x ∧ (p < 0 → 0 < x)
+
+def proportionalVectors {ι : Type*} (X Y : ι → ℝ) :=
+  (∃ scale : ℝ, 0 ≤ scale ∧ ∀ i, X i = scale * Y i) ∨
+  (∃ scale : ℝ, 0 ≤ scale ∧ ∀ i, Y i = scale * X i)
+
+private theorem youngIncludingAxes (first : powerDomain p a) (second : powerDomain q b)
+    (pNonzero : p ≠ 0) (qNonzero : q ≠ 0) (nonunit : p ≠ 1)
+    (conjugate : 1/p + 1/q = 1) :
+    (1 < p → a^(1/p)*b^(1/q) ≤ 1/p*a + 1/q*b) ∧
+    (p < 1 → 1/p*a + 1/q*b ≤ a^(1/p)*b^(1/q)) ∧
+    (a^(1/p)*b^(1/q) = 1/p*a + 1/q*b ↔ a = b) := by
+  rcases first.1.eq_or_lt with zeroA | positiveA
+  · subst a
+    have positiveP := lt_of_le_of_ne (not_lt.mp fun negative => lt_irrefl _ (first.2 negative)) pNonzero.symm
+    rw [zero_rpow (one_div_ne_zero pNonzero), zero_mul, mul_zero, zero_add]
+    refine ⟨fun above => mul_nonneg (by linarith [(div_lt_one positiveP).mpr above]) second.1,
+      fun below => mul_nonpos_of_nonpos_of_nonneg
+        (by linarith [(one_lt_div positiveP).mpr below]) second.1, ?_⟩
+    rw [eq_comm, mul_eq_zero, or_iff_right (one_div_ne_zero qNonzero), eq_comm]
+  rcases second.1.eq_or_lt with zeroB | positiveB
+  · subst b
+    have positiveQ := lt_of_le_of_ne (not_lt.mp fun negative => lt_irrefl _ (second.2 negative)) qNonzero.symm
+    rw [zero_rpow (one_div_ne_zero qNonzero), mul_zero, mul_zero, add_zero]
+    refine ⟨fun above => (mul_pos (one_div_pos.mpr (zero_lt_one.trans above)) positiveA).le,
+      ?_, ?_⟩
+    · intro below
+      have negativeP : p < 0 := by
+        rcases pNonzero.lt_or_gt with negative | positive
+        · exact negative
+        linarith [(one_lt_div positive).mpr below, one_div_pos.mpr positiveQ]
+      exact (mul_neg_of_neg_of_pos (one_div_neg.mpr negativeP) positiveA).le
+    rw [eq_comm, mul_eq_zero, or_iff_right (one_div_ne_zero pNonzero)]
+  exact p260_l08 positiveA positiveB pNonzero nonunit conjugate
+
+section FinitePowers
+variable {ι : Type*} [Fintype ι]
+
+private theorem sumComparison {f g : ι → ℝ} (pointwise : ∀ i, f i ≤ g i) :
+    (∑ i, f i) ≤ ∑ i, g i ∧ ((∑ i, f i) = ∑ i, g i ↔ ∀ i, f i = g i) := by
+  refine ⟨Finset.sum_le_sum fun i _ => pointwise i, ?_, fun equal => Finset.sum_congr rfl
+    fun i _ => equal i⟩
+  intro equal i
+  have zeroGap : ∑ i, (g i - f i) = 0 := by rw [Finset.sum_sub_distrib, equal, sub_self]
+  exact (sub_eq_zero.mp ((Finset.sum_eq_zero_iff_of_nonneg
+    (fun j _ => sub_nonneg.mpr (pointwise j))).mp zeroGap i (Finset.mem_univ _))).symm
+
+private theorem normalizedProportional (X Y : ι → ℝ)
+    (sumX : 0 < ∑ i, X i) (sumY : 0 < ∑ i, Y i) :
+    (∀ i, X i / (∑ j, X j) = Y i / (∑ j, Y j)) ↔ proportionalVectors X Y := by
+  constructor
+  · intro equal
+    refine Or.inl ⟨(∑ j, X j) / (∑ j, Y j), (div_pos sumX sumY).le, fun i => ?_⟩
+    rw [div_mul_eq_mul_div₀, eq_div_iff sumY.ne', mul_comm (∑ j, X j)]
+    exact (div_eq_div_iff sumX.ne' sumY.ne').mp (equal i)
+  rintro (⟨scale, _, scaled⟩ | ⟨scale, _, scaled⟩) i
+  · rw [div_eq_div_iff sumX.ne' sumY.ne', scaled i, show ∑ j, X j = scale * ∑ j, Y j by
+      simp only [scaled, Finset.mul_sum]]
+    ring
+  · rw [div_eq_div_iff sumX.ne' sumY.ne', scaled i, show ∑ j, Y j = scale * ∑ j, X j by
+      simp only [scaled, Finset.mul_sum]]
+    ring
+
+-- 260:36-261:16 Normalize the two power vectors separately. Equality
+-- forces equality in every Young comparison, not just in their sum.
+theorem p260_l37 (X Y : ι → ℝ) (first : ∀ i, powerDomain p (X i))
+    (second : ∀ i, powerDomain q (Y i)) (pNonzero : p ≠ 0) (qNonzero : q ≠ 0)
+    (nonunit : p ≠ 1) (conjugate : 1/p + 1/q = 1) :
+    let product := ∑ i, X i * Y i
+    let bound := (∑ i, X i^p)^(1/p) * (∑ i, Y i^q)^(1/q)
+    (1 < p → product ≤ bound) ∧ (p < 1 → bound ≤ product) ∧
+      (product = bound ↔ proportionalVectors (fun i => X i^p) (fun i => Y i^q)) := by
+  intro product bound
+  let totalX := ∑ i, X i^p
+  let totalY := ∑ i, Y i^q
+  have firstPower (i : ι) := rpow_nonneg (first i).1 p
+  have secondPower (i : ι) := rpow_nonneg (second i).1 q
+  have nonnegativeX : 0 ≤ totalX := Finset.sum_nonneg fun i _ => firstPower i
+  have nonnegativeY : 0 ≤ totalY := Finset.sum_nonneg fun i _ => secondPower i
+  rcases nonnegativeX.eq_or_lt with zero | positiveX
+  · have vanishes (i : ι) : X i = 0 :=
+      (rpow_eq_zero (first i).1 pNonzero).mp ((Finset.sum_eq_zero_iff_of_nonneg
+        (fun j _ => firstPower j)).mp zero.symm i (Finset.mem_univ _))
+    have zeroProduct : product = 0 := by simp [product, vanishes]
+    have zeroBound : bound = 0 := by
+      change totalX^(1/p) * totalY^(1/q) = 0
+      rw [← zero, zero_rpow (one_div_ne_zero pNonzero), zero_mul]
+    rw [zeroProduct, zeroBound]
+    exact ⟨fun _ => le_rfl, fun _ => le_rfl, iff_of_true rfl
+      (Or.inl ⟨0, le_rfl, fun i => by simp [vanishes, zero_rpow pNonzero]⟩)⟩
+  rcases nonnegativeY.eq_or_lt with zero | positiveY
+  · have vanishes (i : ι) : Y i = 0 :=
+      (rpow_eq_zero (second i).1 qNonzero).mp ((Finset.sum_eq_zero_iff_of_nonneg
+        (fun j _ => secondPower j)).mp zero.symm i (Finset.mem_univ _))
+    have zeroProduct : product = 0 := by simp [product, vanishes]
+    have zeroBound : bound = 0 := by
+      change totalX^(1/p) * totalY^(1/q) = 0
+      rw [← zero, zero_rpow (one_div_ne_zero qNonzero), mul_zero]
+    rw [zeroProduct, zeroBound]
+    exact ⟨fun _ => le_rfl, fun _ => le_rfl, iff_of_true rfl
+      (Or.inr ⟨0, le_rfl, fun i => by simp [vanishes, zero_rpow qNonzero]⟩)⟩
+  have positiveBound : 0 < bound :=
+    mul_pos (rpow_pos_of_pos positiveX _) (rpow_pos_of_pos positiveY _)
+  let weightX := fun i => X i^p / totalX
+  let weightY := fun i => Y i^q / totalY
+  let contribution := fun i => X i * Y i / bound
+  let average := fun i => 1/p * weightX i + 1/q * weightY i
+  have comparison (i : ι) :
+      (1 < p → contribution i ≤ average i) ∧ (p < 1 → average i ≤ contribution i) ∧
+      (contribution i = average i ↔ weightX i = weightY i) := by
+    have domainX : powerDomain p (weightX i) :=
+      ⟨div_nonneg (firstPower i) positiveX.le, fun negative =>
+        div_pos (rpow_pos_of_pos ((first i).2 negative) _) positiveX⟩
+    have domainY : powerDomain q (weightY i) :=
+      ⟨div_nonneg (secondPower i) positiveY.le, fun negative =>
+        div_pos (rpow_pos_of_pos ((second i).2 negative) _) positiveY⟩
+    have rescale : (weightX i)^(1/p) * (weightY i)^(1/q) = contribution i := by
+      unfold weightX weightY
+      rw [div_rpow (firstPower i) positiveX.le, div_rpow (secondPower i) positiveY.le,
+        one_div, one_div, rpow_rpow_inv (first i).1 pNonzero, rpow_rpow_inv (second i).1 qNonzero,
+        div_mul_div_comm]
+      simp only [contribution, bound, totalX, totalY, one_div]
+    rw [← rescale]
+    exact youngIncludingAxes domainX domainY pNonzero qNonzero nonunit conjugate
+  have contributionSum : (∑ i, contribution i) = product / bound := by
+    simp only [contribution, product, Finset.sum_div]
+  have averageSum : (∑ i, average i) = 1 := by
+    have normalizedX : (∑ i, weightX i) = 1 := by
+      unfold weightX; rw [← Finset.sum_div]; exact div_self positiveX.ne'
+    have normalizedY : (∑ i, weightY i) = 1 := by
+      unfold weightY; rw [← Finset.sum_div]; exact div_self positiveY.ne'
+    unfold average
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, normalizedX, normalizedY,
+      mul_one, mul_one, conjugate]
+  have equalTerms : ((∑ i, contribution i) = ∑ i, average i) ↔
+      ∀ i, contribution i = average i := by
+    rcases nonunit.lt_or_gt with below | above
+    · have reverse := (sumComparison fun i => (comparison i).2.1 below).2
+      exact ⟨fun equal i => (reverse.mp equal.symm i).symm,
+        fun terms => (reverse.mpr fun i => (terms i).symm).symm⟩
+    exact (sumComparison fun i => (comparison i).1 above).2
+  refine ⟨fun above => ?_, fun below => ?_, ?_⟩
+  · have forward := (sumComparison fun i => (comparison i).1 above).1
+    rwa [contributionSum, averageSum, div_le_one positiveBound] at forward
+  · have reverse := (sumComparison fun i => (comparison i).2.1 below).1
+    rwa [averageSum, contributionSum, one_le_div positiveBound] at reverse
+  rw [contributionSum, averageSum, div_eq_one_iff_eq positiveBound.ne'] at equalTerms
+  rw [equalTerms, ← normalizedProportional _ _ positiveX positiveY]
+  exact forall_congr' fun i => (comparison i).2.2
+
+end FinitePowers
+
 -- 261:17-119 claim FiniteMinkowski | (5.90) Includes the n=3,p=2 triangle inequality for nonnegative coordinates.
 theorem p261_l17 {n : ℕ} (X Y : Fin n → ℝ) (hx : ∀ i, 0 ≤ X i) (hy : ∀ i, 0 ≤ Y i)
     (h : 1 < p) : (∑ i, (X i+Y i)^p)^(1/p) ≤ (∑ i, X i^p)^(1/p)+(∑ i, Y i^p)^(1/p) :=
@@ -468,6 +621,7 @@ abbrev NegativeBernoulli := @p259_l46
 abbrev WeightedYoung := @p260_l07
 abbrev YoungComparison := @p260_l08
 abbrev FiniteHolder := @p260_l36
+abbrev HolderComparison := @p260_l37
 abbrev FiniteMinkowski := @p261_l17
 abbrev SineExtrema := @example_5_4_8
 
