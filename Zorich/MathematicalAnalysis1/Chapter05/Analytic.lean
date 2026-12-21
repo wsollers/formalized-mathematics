@@ -213,8 +213,8 @@ private theorem differentiateOnDisk {c : ℕ → ℂ} {a : ℂ} {R : ℝ≥0∞}
     intro n
     simp only [powerSecant, geom₂_sum different, sub_sub_sub_cancel_right, mul_div_assoc, ← mul_sub]
   have diagonal (n : ℕ) : powerSecant c a n (z,z) = derivedCoefficients c n * offset^n := by
-    simp only [powerSecant, geom_sum₂_self, z, add_sub_cancel_left, Nat.add_sub_cancel,
-      derivedCoefficients]
+    simp only [powerSecant, z, add_sub_cancel_left]
+    rw [geom_sum₂_self, Nat.add_sub_cancel, derivedCoefficients]
     ring
   have converges := (ofScalars ℂ (derivedCoefficients c)).summable
     (Metric.eball_subset_eball (by rw [derivedRadius]; exact expansion.r_le) offsetInside)
