@@ -300,7 +300,8 @@ private theorem exceptionalRoot (modulus : k ∈ Ioo 0 1)
     · linarith
   · constructor
     · rw [mul_one_div_cancel squarePositive.ne', sub_self, mul_zero]
-    · field_simp
+    · intro repeatedRoot
+      field_simp [squarePositive.ne'] at repeatedRoot
       linarith
 
 -- 348:66-77 Lower a pole of order m+1 to order at most m. At m=0
@@ -333,7 +334,6 @@ theorem p348_l66 (m : ℕ) (modulus : k ∈ Ioo 0 1)
   rw [Nat.cast_succ, show (m : ℝ) + 1 = order from rfl, numerator,
     pow_succ (x^2 - a) (m+1), pow_succ (x^2 - a) m]
   field_simp
-  ring
 
 -- 348:78-88 open exercise exercise_5_7_5_l | The exceptional real poles now lower; conjugate poles and assembly of the full Legendre reduction remain.
 -- 348:89-93 exercise CubicLegendreChart | For x=√3 tan² φ−1, k²=(2+√3)/4, the transformed radical after clearing cos⁴ φ is the first-kind kernel at 2φ.
