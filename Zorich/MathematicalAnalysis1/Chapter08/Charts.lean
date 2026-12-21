@@ -88,11 +88,11 @@ private theorem unitChord {x y : Point 3} (unitX : ‖x‖ = 1) (unitY : ‖y‖
   have halfAngle := cos_two_mul_eq_one_sub (angle x y / 2)
   rw [show 2 * (angle x y / 2) = angle x y by ring, cosine] at halfAngle
   have sineNonnegative := sin_nonneg_of_nonneg_of_le_pi
-    (half_nonneg (angle_nonneg x y)) (by linarith [angle_le_pi x y, pi_pos])
+    (div_nonneg (angle_nonneg x y) (by norm_num : (0 : ℝ) ≤ 2)) (by linarith [angle_le_pi x y, pi_pos])
   have squares : dist x y ^ 2 = (2 * sin (angle x y / 2)) ^ 2 := by
     rw [dist_eq_norm, norm_sub_sq_real, unitX, unitY]
     linarith
-  exact (sq_eq_sq₀ dist_nonneg (by positivity)).mp squares
+  exact (sq_eq_sq₀ dist_nonneg (mul_nonneg (by norm_num) sineNonnegative)).mp squares
 
 -- Cut the curve when its angular distance from its start reaches the
 -- preceding level. No monotonicity or differentiability of the path is needed.
@@ -151,7 +151,8 @@ private theorem angleLengthBound (curve : ℝ → Point 3) (start finish : ℝ)
   have shrinking := (tendsto_const_div_atTop_nhds_zero_nat total).div_const (2 : ℝ)
   rw [zero_div] at shrinking
   have limit : Tendsto (fun n : ℕ => total * sinc (total / n / 2)) atTop (𝓝 total) := by
-    simpa only [sinc_zero, mul_one] using ((continuous_sinc.tendsto 0).comp shrinking).const_mul total
+    simpa only [Function.comp_apply, sinc_zero, mul_one] using
+      ((continuous_sinc.tendsto 0).comp shrinking).const_mul total
   apply le_of_tendsto (ENNReal.tendsto_ofReal limit)
   filter_upwards [eventually_gt_atTop 0] with n positive
   have pieces : (n : ℝ) ≠ 0 := by positivity
@@ -190,7 +191,7 @@ private theorem joiningMeridian (x y : Point 3) (unitX : ‖x‖ = 1) (unitY : �
         simp [endpoint, rotate.inner_map_map, innerMeridian, cos_angle, unitX, unitY]
   have alignsEnd : align endpoint = y :=
     Submodule.reflection_sub (by simp [endpoint, meridianUnit, unitY])
-  refine ⟨fun t => align (rotate (meridian t)), by rw [pole, fixesStart], alignsEnd, ?_, ?_⟩
+  refine ⟨fun t => align (rotate (meridian t)), (congrArg align pole).trans fixesStart, alignsEnd, ?_, ?_⟩
   · intro t; simp [meridianUnit]
   · intro s t; rw [align.inner_map_map, rotate.inner_map_map, innerMeridian]
 
@@ -220,7 +221,7 @@ theorem p559_l45 (x y : Point 3) (unitX : ‖x‖ = 1) (unitY : ‖y‖ = 1) :
     have arcAngle : angle (arc s) (arc t) = |s - t| := by
       rw [angle, arcUnit, arcUnit, one_mul, div_one, innerArc, ← cos_abs, arccos_cos (abs_nonneg _) separation]
     rw [unitChord (arcUnit s) (arcUnit t), arcAngle, Real.dist_eq, NNReal.coe_one, one_mul]
-    linarith [Real.sin_le (half_nonneg (abs_nonneg (s - t)))]
+    linarith [Real.sin_le (show 0 ≤ |s - t| / 2 by positivity)]
   refine ⟨arc, begins, ends, arcUnit, innerArc, shortArc.continuousOn, le_antisymm ?_ ?_⟩
   · have timeBound := (monotone_id.monotoneOn (s := (univ : Set ℝ))).eVariationOn_le
       (mem_univ 0) (mem_univ (angle x y))
