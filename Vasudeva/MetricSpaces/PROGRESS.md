@@ -19,7 +19,16 @@ records, not successful proof checks.
 | 0.10 | 15 | 1 | 0 | 16 |
 | 0.11 | 17 | 0 | 4 | 21 |
 | Chapter00, PDF 8–29, printed 1–22 | 157 | 15 | 8 | 180 |
-| Cumulative through Chapter00 | 157 | 15 | 8 | 180 |
+| 1.1 | 12 | 0 | 0 | 12 |
+| 1.2 | 44 | 0 | 2 | 46 |
+| 1.3 | 21 | 1 | 1 | 23 |
+| 1.4 | 47 | 0 | 0 | 47 |
+| 1.5 | 16 | 0 | 0 | 16 |
+| 1.6 | 43 | 0 | 2 | 45 |
+| Chapter01, PDF 30–70, printed 23–63 | 183 | 1 | 5 | 189 |
+| Cumulative through Chapter01 | 340 | 16 | 13 | 369 |
+
+## Chapter 0
 
 The 22 rendered pages include no separate exercise set. Inline checks are
 recorded with their statements, including the class partition, imaginary
@@ -35,5 +44,27 @@ bound membership and a strict grid comparison. `coverage/issues.json`
 links each to a separate counterexample and a usable correction. The
 manifest counts each draft once and excludes helpers and aliases.
 
-**Next:** Chapter01, PDF 30–70, printed 23–63. Chapters 1–6 are not
+## Chapter 1
+
+The 41 rendered pages cover inequalities, metric constructions,
+convergence, Cauchy sequences, completeness and completion. Inline tasks
+include the pole cases of the chordal triangle, independence of quotient
+representatives, uniform convergence of bounded maps, completeness of
+bounded sequences, the real chord metric and the converse for the clipped
+series. The example labels in 1.3.3 skip (vi); no extra part was inferred.
+
+All 17 end exercises have drafts, split into 26 exercise records.
+These distinguish 6(a–c), 7(a–b), both tasks of 9, the five convergence
+tests in 15 and both tasks of 17. Independent hint claims and corrections
+are separate from these records.
+
+Five original claims remain open, each linked to a counterexample. The
+area metric needs distinct endpoints and the reciprocal compression
+formula needs a positive input. Constant functions refute a blanket
+nonmetrizability claim for pointwise convergence. The hints to 2 and 6
+need, respectively, at least two coordinates and a translation that
+leaves zero fixed. The exercise drafts account for those exceptions.
+No Lean elaboration, compilation or tests were run.
+
+**Next:** Chapter02, PDF 71–109, printed 64–102. Chapters 2–6 are not
 included in the cumulative counts.

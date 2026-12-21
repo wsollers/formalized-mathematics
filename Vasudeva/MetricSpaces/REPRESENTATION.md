@@ -1,7 +1,7 @@
 # Representation
 
 Satish Shirali and Harkrishan L. Vasudeva, *Metric Spaces* (2006).
-`Vasudeva.MetricSpaces.Chapter00` is the common namespace for this unit.
+Each chapter uses its own `Vasudeva.MetricSpaces.ChapterNN` namespace.
 Each non-open source ID has a direct PascalCase abbreviation. Supporting
 constructions and private lemmas are not extra inventory items.
 
@@ -65,6 +65,52 @@ constructions and private lemmas are not extra inventory items.
   numerator and `k` as its predecessor. The latter may be zero.
   The two displays numbered (0.3) are distinguished by `_kernel` and
   `_rational`.
+
+## Chapter 1
+
+- **1.1.** Finite vectors use `Fin n`. A Hölder pair is expressed by
+  `Real.HolderConjugate`; the real powers in the sum estimates have
+  nonnegative bases. Infinite sums include summability or a proof of it.
+- **1.2.** `IsMetric` and `IsPseudometric` state laws for a supplied
+  real-valued distance, including nonemptiness. The `.space` constructors
+  install local Mathlib instances, so several distances on one carrier do
+  not compete. `SeparationQuotient` identifies points at distance zero.
+  `Tuple p n` is `PiLp` and `PowerSpace E p` is `lp` on `ℕ`; the finite
+  exponent formula uses `1 ≤ p` and `0 < p.toReal` to exclude infinity.
+  Exponent infinity gives the uniform norm, including on arbitrary bounded
+  maps. The normed codomain can specialize to real or complex scalars.
+- Continuous functions have the closed interval itself as domain. Area
+  uses the integral of the pointwise norm difference, extending a curve
+  by clamping arguments to its endpoints. Separation needs `a < b`. The
+  Riemann example uses Chapter 0's `RiemannData` representation (interval
+  integrability, boundedness and almost-everywhere continuity). The two
+  ambient functions differ **on** the interval, not just outside it.
+  `EReal` has two ends. `Option ℂ` has a single pole `none`; stereographic
+  projection uses `WithLp 2 (ℂ × ℝ)`. The real chord example uses half the
+  distance inherited from that sphere.
+- **1.3–1.4.** `Approaches`, `CauchyIn` and `CompleteFor` retain an
+  explicit distance. For the ambient metric use `Metric.tendsto_atTop`,
+  `Metric.cauchySeq_iff` and `SequentialCompleteness`. Series metrics
+  combine bounded pseudometrics with positive summable weights; their
+  componentwise limits use dominated convergence. `cutoff m` keeps
+  indices below `m`. Except where noted, index `i` means printed `i+1`.
+  The step transition starts at printed 2, so its slope is `i+2`.
+- **1.5.** A completion is a complete codomain and an isometry with
+  sequentially dense range. The class of a Cauchy path is sent to its
+  limit in `UniformSpace.Completion`; equality there is exactly the
+  zero-distance limit relation. This gives the quotient its metric,
+  completeness and dense constant-path embedding. Comparison isometries
+  fix the embedded space and preserve limits of representatives. These
+  arguments use the existing complete real numbers; they do not construct
+  that field independently of Chapter 0.
+- **1.6.** Fractional powers below one use separate rooted and unrooted
+  distances. Partition membership is a discrete coordinate. In the rail
+  metric, changes of height pass through the vertical axis. Windows for
+  continuous maps on the line have radii `i+1`. Continuously differentiable
+  functions on the unit interval are a closed graph of function/derivative
+  pairs with the sum norm. The integral criterion and uniqueness of the
+  derivative use `HasDerivWithinAt` at both endpoints. Exercise 13 alone
+  uses the printed positive indices directly, with the zeroth term unused.
 
 See `coverage/issues.json` for literal source claims that fail, their
 counterexamples, and the corrected statements used in the proofs.
