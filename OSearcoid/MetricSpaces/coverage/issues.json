@@ -24,7 +24,9 @@
     {"id":"p098_l37","pdf":[98,98],"lines":[37,38],"issue":"Symmetry under negation is not automatic away from the origin. Reflection in the specified center preserves each norm ball instead.","counterexample":"p098_l37_counterexample","correction":"p098_l38"},
     {"id":"p299_l35","pdf":[299,299],"lines":[33,39],"issue":"If only one closed set is empty, the other has infinite clearance from it. The selected half-distance construction does not supply a real radius then. Q 5.9 treats empty sets separately and uses half-clearance balls otherwise.","counterexample":"p299_l35_counterexample","correction":"exercise_5_9_separate"},
     {"id":"p104_l39","pdf":[104,104],"lines":[39,40],"issue":"The displayed set negates the fixed cutoff, not the running index. Taken literally it misses the next term. The corrected tail still gives the stated extended limits.","counterexample":"p104_l39_counterexample","correction":"p104_l39_tail"},
-    {"id":"p113_l40","pdf":[113,113],"lines":[40,46],"issue":"With the first positive index the integration interval is a singleton. Its zero integral alone cannot determine the endpoint value. The positive-length result suffices because p113_l47 uses all cutoffs, including ones strictly below each positive argument.","counterexample":"p113_l40_counterexample","correction":"p113_l40_proper"}
+    {"id":"p113_l40","pdf":[113,113],"lines":[40,46],"issue":"With the first positive index the integration interval is a singleton. Its zero integral alone cannot determine the endpoint value. The positive-length result suffices because p113_l47 uses all cutoffs, including ones strictly below each positive argument.","counterexample":"p113_l40_counterexample","correction":"p113_l40_proper"},
+    {"id":"p131_l27","pdf":[131,131],"lines":[26,32],"issue":"The quarter-diameter radius need not be positive, even on infinitely many indices. The positive-radius cover test cannot be applied at zero. The refinement theorem keeps the original indices in the zero case.","counterexample":"p131_l27_counterexample","correction":"p131_l42"},
+    {"id":"p138_l27","pdf":[138,138],"lines":[27,29],"issue":"There is no measure, topology of genericity, or counting convention on the class of nonempty closed convex subsets to quantify the stated prevalence of failure. The projection theorem, the whole-space counterexample and a family containing all coordinate vectors are treated separately.","correction":"p138_l27_family"}
   ],
   "resolved": [],
   "exclusions": [
@@ -63,6 +65,13 @@
     {"pdf":[101,101],"lines":[60,63],"reason":"The distinction between all infinite selections and just tails is recorded at exercise_6_1."},
     {"pdf":[109,109],"lines":[54,56],"reason":"The multiplicity convention is part of theorem_6_7_2_ii, which counts indices rather than distinct values."},
     {"pdf":[117,117],"lines":[22,31],"reason":"Section recap and exercise heading; the later completion result preview has its own p116_l42 entry."},
-    {"pdf":[300,300],"lines":[10,65],"reason":"Seven selected answers are linked in PROGRESS.md. Repeated conclusions, including the direct closure characterization in Q 6.13, share their exercise IDs. Fourteen additional constructions and estimates are indexed individually."}
+    {"pdf":[300,300],"lines":[10,65],"reason":"Seven selected answers are linked in PROGRESS.md. Repeated conclusions, including the direct closure characterization in Q 6.13, share their exercise IDs. Fourteen additional constructions and estimates are indexed individually."},
+    {"pdf":[120,120],"lines":[1,21],"reason":"Heading, epigraph and preview; the metric dependence and boundedness criteria are indexed at their first explicit formulations."},
+    {"pdf":[121,121],"lines":[30,33],"reason":"Closure and finite-union assertions recur as Q 7.3 and Q 7.1 and share those entries."},
+    {"pdf":[123,123],"lines":[13,15],"reason":"The hyperspace sketch illustrates the formula in p123_l09 without fixing additional distances."},
+    {"pdf":[124,124],"lines":[24,31],"reason":"The evaluation diagram illustrates theorem_7_4_2 without assigning numerical distances."},
+    {"pdf":[137,137],"lines":[42,44],"reason":"The two insufficiency examples are indexed by the hypothesis each satisfies, not the order of the prose references to the two conjuncts."},
+    {"pdf":[140,140],"lines":[9,15],"reason":"Recap and exercise heading; no additional mathematical assertions."},
+    {"pdf":[300,302],"lines":[66,13],"reason":"Chapter 7 selected answers: repeated conclusions share the question entries. The 23 additional estimates, constructions and intermediate claims are indexed separately."}
   ]
 }

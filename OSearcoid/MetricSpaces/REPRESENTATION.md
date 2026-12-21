@@ -206,3 +206,32 @@ coverage. These are uncompiled drafts.
   `Shrinks` and `commonLimits`. Universal closedness retains its
   original meaning via `universalIffComplete`; the simultaneous
   extension preview uses a dense embedding into Mathlib's completion.
+
+## Chapter 7
+
+- `Bornology.IsBounded` is compared with the Chapter 2 extended diameter,
+  including its empty-set value. `Metric.diam` is used for finite real
+  estimates on bounded sets. `TotallyBounded` admits either open or closed
+  finite covers at each positive scale. Comparisons between metrics pass
+  the chosen `MetricSpace` explicitly.
+- `ClosedBoundedSets` excludes the empty set. Its distance is
+  `Metric.hausdorffDist`, with a separate finiteness proof and a formula
+  using the two directed real suprema. The finite nets in Q 7.8 are
+  nonempty, so no convention about distance to an empty set is needed.
+- `BMap X Y` restricts arbitrary maps by bounded range, not continuity.
+  `UniformLimit` requires a finite bound on the errors at **every** index
+  as well as convergence of their real suprema. `note_7_7_7` compares
+  this with `TendstoUniformly`. Continuous ramps on `Segment` use the
+  Chapter 1 integral metric and the isometric inclusion into `BMap`.
+  Positive indices start at `n + 1`; derivative values in Q 7.12 use
+  `HasDerivWithinAt` on the closed interval, including the endpoints.
+- `lp` with exponents infinity, one and two supplies the sequence
+  spaces. The two convergence subspaces use inherited supremum distance.
+  `unitVector` and `p139_l24` identify the coordinate spikes exactly.
+- `NearestPointProperty` uses the Chapter 2 convention: the empty
+  space qualifies; pointlike minima are tested only on inhabited domains.
+  Superspaces are represented by isometric copies. The equivalence with
+  `ProperSpace` is proved, not assumed. Projection within a single Hilbert
+  space is weaker. Q 7.23 inducts on a finite spanning family, skipping
+  dependent generators; the scalar field is proper, covering both the
+  real and complex cases. The induction does not use norm equivalence.

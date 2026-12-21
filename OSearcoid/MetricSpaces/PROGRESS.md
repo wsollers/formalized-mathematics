@@ -36,7 +36,12 @@ Counts refer to source items, not successful checks.
 | Chapter 6 ancillary exercise items | 4 | 0 | 0 | 4 |
 | Chapter 6 independent selected-solution claims | 14 | 0 | 0 | 14 |
 | Chapter06, PDF 100–119 (printed 83–102), 300 (284) | 169 | 2 | 2 | 173 |
-| Book to date | 834 | 13 | 25 | 872 |
+| 7.1–7.13 and related claims | 141 | 7 | 2 | 150 |
+| Chapter 7 exercises | 29 | 0 | 0 | 29 |
+| Chapter 7 ancillary exercise items | 2 | 0 | 0 | 2 |
+| Chapter 7 independent selected-solution claims | 23 | 0 | 0 | 23 |
+| Chapter07, PDF 120–141 (printed 103–124), 300–302 (284–286) | 195 | 7 | 2 | 204 |
+| Book to date | 1029 | 20 | 27 | 1076 |
 
 ## Chapter 1
 
@@ -158,5 +163,21 @@ tail display (`p104_l39`) and the single degenerate interval inference
 prevents the corresponding example's conclusion. See `coverage/issues.json`.
 **Lean was not run and the proofs remain unverified.**
 
-Next: Chapter07, PDF 120–141 (printed 103–124); selected solutions
-begin at PDF 300 line 66. Chapters 7–13 and Appendices A–B are not yet inventoried.
+## Chapter 7
+
+Sections 7.1–7.13 and all Q 7.1–7.23 have drafts. Q 7.4, 7.11,
+7.12, 7.14 and 7.16 have separate part entries. Q 7.8 also records
+the cardinality of the limiting set, and Q 7.13 treats the first-index
+branch separately. The selected answers on PDF 300:66–302:13 cover
+Q 7.2, 7.4, 7.6, 7.9, 7.11, 7.16, 7.18, 7.19, 7.21, 7.22 and 7.23.
+Their additional claims include the diagonal separation argument and
+the two-stage subsequence extraction used in the spanning-set induction.
+
+Open: `p131_l27` uses a possibly zero covering radius; `p131_l42`
+handles this case separately. `p138_l27` gives no precise meaning to
+prevalence among closed convex sets. The projection theorem and a family
+failing the universal property have separate drafts. No question is open.
+**Lean was not run and the proofs remain unverified.**
+
+Next: Chapter08, PDF 142–163 (printed 125–146); selected solutions
+begin at PDF 302 line 14. Chapters 8–13 and Appendices A–B are not yet inventoried.
