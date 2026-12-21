@@ -59,7 +59,11 @@ Counts refer to source items, not successful checks.
 | Chapter 11 exercises | 14 | 0 | 0 | 14 |
 | Chapter 11 independent selected-solution claims | 16 | 0 | 2 | 18 |
 | Chapter11, PDF 207–220 (printed 191–204), 305–306 (289–290) | 133 | 0 | 8 | 141 |
-| Book to date | 1745 | 25 | 59 | 1829 |
+| 12.1–12.11, including separate repairs | 150 | 2 | 9 | 161 |
+| Chapter 12 exercises | 35 | 0 | 0 | 35 |
+| Chapter 12 independent selected-solution claims | 24 | 1 | 3 | 28 |
+| Chapter12, PDF 221–242 (printed 205–226), 306 (290) | 209 | 3 | 12 | 224 |
+| Book to date | 1954 | 28 | 71 | 2053 |
 
 ## Chapter 1
 
@@ -269,5 +273,24 @@ degenerate segment. See `coverage/issues.json` for counterexamples
 and corrected statements. **Lean was not run and the proofs remain
 unverified.**
 
-Next: Chapter12, PDF 221–242 (printed 205–226); selected solutions
-begin at PDF 306 line 5. Chapters 12–13 and Appendices A–B are not yet inventoried.
+## Chapter 12
+
+Both in-text questions (12.1.5 and 12.7.5) and all Q 12.1–12.26 have
+drafts. The 35 exercise records distinguish four planar sets in Q 12.3,
+both directions of Q 12.8, both cases of Q 12.11 and 12.14, and both
+tasks in Q 12.17, 12.25 and 12.26. Selected answers on PDF 306:5–74
+cover Q 12.2, 12.4, 12.9, 12.11, 12.12, 12.15, 12.16, 12.18, 12.20,
+12.24 and 12.25. PDF 307 has no Chapter 12 continuation.
+
+Twelve items remain open, none a numbered exercise. The exterior-disc
+example has a rectifiable path and a strict shortening argument, but
+not the sharp infimum. Sequence-space completeness is independent of
+the missing conjugate-exponent duality theorem. The remaining ten
+items concern empty families, cover clearances, tolerance-dependent
+subsequences, the direction of a length bound, the endpoint exclusion
+and three claims in the Q 12.24 answer. Counterexamples and corrected
+claims are linked in `coverage/issues.json`. **Lean was not run and the
+proofs remain unverified.**
+
+Next: Chapter13, PDF 243–260 (printed 227–244); selected solutions begin
+at PDF 307 line 3. Chapter 13 and Appendices A–B are not yet inventoried.

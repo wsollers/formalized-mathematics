@@ -368,3 +368,42 @@ coverage. These are uncompiled drafts.
   equivalent for points in the set. Segment containment uses only the
   real module structure; normed topology enters the path construction
   and open-set criterion.
+
+## Chapter 12
+
+- `CompactSpace` and `IsCompact` are linked to the book's bounded
+  nearest-point criterion, the latter property alone corresponding to
+  `ProperSpace`. `OpenCover` uses ambient opens; the finite intersection
+  test quantifies over **nonempty** finite subfamilies. Compactification
+  by a metric extension requires an isometry, unlike the topological
+  embedding into the Stone–Čech compactification.
+- Extended distance handles the empty complement. Real supremal
+  clearance is used only when each member of the cover is proper.
+  A uniform cover radius need not equal the sharp minimum.
+- A compact neighborhood contains an open neighborhood. The ball tests
+  use positive radii. For families of maps, evaluation is bundled in
+  `S →ᵇ Y` because the point evaluations on `S` are continuous; its metric
+  is the same supremum metric as for bounded maps without continuity.
+  Finite evaluation codes avoid choosing a different subsequence at each
+  tolerance and treating it as a single Cauchy subsequence.
+- `PrefixLength` is extended metric variation on a closed prefix of
+  `unitInterval`; `PathLength` takes the full interval. Partitions use
+  `n + 1` vertices for `n > 0` edges, may repeat vertices and extend
+  constantly beyond the last vertex when needed. `distanceRun` uses
+  real variation only with a finiteness hypothesis in the length
+  arguments. The infimum over paths retains infinite lengths. Pushing
+  partitions through the normalized clock gives the missing lower bound
+  in 12.9.7, including clocks with constant stretches.
+- The exterior-disc example uses paths in the complex plane whose
+  values all have norm strictly greater than one. After normalizing
+  speed, a small interpolation toward the straight chord stays in
+  the exterior by compactness and reduces the speed bound. This
+  proves nonattainment without presupposing an exact infimum.
+- Normed dimension results use `RCLike` for the real and complex fields.
+  `PowerNorm` uses a real exponent on ordinary `Fin n → ℝ` tuples, even
+  below one; the supremum case uses the existing product norm. `Memℓp`
+  and `lp` use extended nonnegative exponents and zero-based indices.
+  Harmonic roots and reciprocal logarithms have harmless initial zero
+  entries using Lean's total inverse. The surviving coordinates in
+  12.11.1 are those with **nonzero** interpolated value. The answer
+  to Q 12.24 requires distinguishing these from their complement.
