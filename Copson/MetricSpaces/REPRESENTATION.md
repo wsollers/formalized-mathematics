@@ -195,3 +195,36 @@ additional coverage. See `SOURCE.md` for the visual row convention.
   infinite families without gaps. A point chosen in each interval orders
   ties, with an all-points comparison. The affine transform of `Real.tanh`
   carries components to components. Isolation uses Chapter 3's ball test.
+
+## Chapter 6
+
+- An `OpenCover` is indexed. The finite and infinite variants count
+  distinct members via `Set.range`; a finite selection uses a `Finset`
+  of indices. `CompactSpace` and `SeqCompactSpace` have explicit cover
+  and subsequence tests. The subset predicates are related to the
+  corresponding subtype classes. Relative compactness takes ambient
+  closure first. `BolzanoWeierstrass` uses Chapter 3 accumulation.
+- `EpsilonNet` uses open balls and internal centers. `MeshRadius n`
+  is the reciprocal of `n + 1`. The diagonal selects increasing indices
+  within each previous row, not just values in its range. This suffices
+  without nested balls. A separate joint selection in a complete space
+  gives nested balls with a common center. `FiniteIntersectionProperty`
+  tests every finite set of indices, with closedness and infinitude of
+  the index type stated separately in the criterion.
+- The two-factor metric uses `WithLp 2`. Finite products use `PiLp`
+  at two, one and infinity, with the coordinate homeomorphisms comparing
+  their open sets. The plane uses two Euclidean coordinates. Exercise 3
+  equips Chapter 1's `ExtendedPlane` locally with Chapter 2's chordal
+  metric, including the distance to the added point.
+- `EquicontinuousFamily` means `UniformEquicontinuous` of evaluations
+  indexed by members of the family in `C(Icc a b, ℝ)`. The compactness
+  criterion uses the isometric identification with bounded continuous
+  functions. Equal subdivisions require `a < b`; sample vectors use
+  `Fin k` with coordinate zero for the first cell. A single cell on
+  `[-1,1]` with error three suffices for the fixed-mesh counterexample.
+- Section 48 sets infinite spaces and subspaces as the standing case.
+  Proofs that also hold for finite carriers do not require infinitude.
+  Exercises 6, 7 and 8(i) retain nonemptiness where needed for attaining
+  extrema and for Chapter 2's real `SetDistance`. Exercise 7 also states
+  the result for the extended `Diameter`. Exercise 8(ii) keeps strict
+  inclusion separate from ordinary neighborhood separation.

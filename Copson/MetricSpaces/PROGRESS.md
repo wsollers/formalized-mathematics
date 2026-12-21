@@ -42,7 +42,14 @@ refutations and repairs, not their aliases or helpers.
 | 75 | 23 | 0 | 1 | 24 |
 | 76 (including exercises) | 12 | 0 | 0 | 12 |
 | Chapter05, PDF 68–76 (printed 62, 64–71) | 128 | 6 | 7 | 141 |
-| Book to date | 726 | 42 | 33 | 801 |
+| 77–78 | 21 | 2 | 0 | 23 |
+| 79–80 | 22 | 3 | 0 | 25 |
+| 81–82 | 19 | 0 | 1 | 20 |
+| 83–85 | 21 | 0 | 0 | 21 |
+| 86–88 | 38 | 2 | 1 | 41 |
+| 89 (exercises) | 16 | 1 | 1 | 18 |
+| Chapter06, PDF 77–89 (printed 72–84) | 137 | 8 | 3 | 148 |
+| Book to date | 863 | 50 | 36 | 949 |
 
 Chapter 1, sections 1–12: the scan has no exercises, problems, hints or
 solutions in this unit. The lettered set identities and numbered field
@@ -112,5 +119,18 @@ half-open intervals, two strict bisection monotonicity claims, and
 the interval list omitting the whole line. The ledgers distinguish
 counterexamples and corrected statements from their originals.
 
-Next: Chapter06, PDF 77–89 (printed 72–84).
+Chapter 6, sections 47–55: all thirteen pages and all twelve exercises
+were inspected. Exercises 4 and 8 each have two parts. Thirteen of the
+fourteen questions or subparts have draft proofs. Exercise 8(ii) with
+strict inclusion fails even for infinite compact sets. A counterexample,
+ordinary separation and the exact criterion for strict separation are
+separate records. The metric in Exercise 3 reuses Chapter 2. There is no
+separate hint or solution section.
+
+Two proof steps also remain open as stated: refining an arbitrary selected
+ball by a smaller contained ball, and inferring a Cauchy sequence from a
+selection at a single mesh. Both have counterexamples and repairs. The
+compactness criteria and Arzelà theorem have independent draft proofs.
+
+Next: Chapter07, PDF 90–115 (printed 85–110).
 **Lean was not run; all drafts are unverified.**

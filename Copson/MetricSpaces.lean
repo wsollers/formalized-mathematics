@@ -58,3 +58,12 @@ import Copson.MetricSpaces.Chapter05.OpenComponents
 import Copson.MetricSpaces.Chapter05.LengthOrder
 import Copson.MetricSpaces.Chapter05.Compression
 import Copson.MetricSpaces.Chapter05.Exercises
+import Copson.MetricSpaces.Chapter06.Covers
+import Copson.MetricSpaces.Chapter06.Subsequences
+import Copson.MetricSpaces.Chapter06.Nets
+import Copson.MetricSpaces.Chapter06.Diagonal
+import Copson.MetricSpaces.Chapter06.Criteria
+import Copson.MetricSpaces.Chapter06.Products
+import Copson.MetricSpaces.Chapter06.Arzela
+import Copson.MetricSpaces.Chapter06.Sampling
+import Copson.MetricSpaces.Chapter06.Exercises

@@ -32,7 +32,10 @@
     {"id":"p073_l20","pdf":[73,73],"lines":[20,22],"issue":"Both half-open forms are empty for coincident endpoints. The two corrected assertions p073_l20_left and p073_l20_right use strictly ordered endpoints.","counterexample":"p073_l20_counterexample","correction":"p073_l20_left"},
     {"id":"p074_l04","pdf":[74,74],"lines":[4,4],"issue":"Bisection need not strictly increase the lower endpoint. The cut at zero with midpoint assigned to the right retains the lower endpoint at the first step. The weak bound is proved for ordered initial endpoints.","counterexample":"p074_l04_counterexample","correction":"p074_l04_corrected"},
     {"id":"p074_l05","pdf":[74,74],"lines":[5,5],"issue":"Bisection need not strictly decrease the upper endpoint. Assigning the midpoint to the left retains it. The weak bound is proved for ordered initial endpoints.","counterexample":"p074_l05_counterexample","correction":"p074_l05_corrected"},
-    {"id":"p075_l11_shapes","pdf":[75,75],"lines":[11,13],"issue":"The three displayed shapes omit the whole line, which is itself open and has one component.","counterexample":"p075_l11_counterexample","correction":"p075_l11_corrected"}
+    {"id":"p075_l11_shapes","pdf":[75,75],"lines":[11,13],"issue":"The three displayed shapes omit the whole line, which is itself open and has one component.","counterexample":"p075_l11_counterexample","correction":"p075_l11_corrected"},
+    {"id":"p082_l15","pdf":[82,82],"lines":[15,17],"issue":"A ball meeting a previously selected row need not lie inside its ball. In the compact space consisting of zero and [3/4,1], the constant row at 3/4 lies in the unit ball about zero, but every half-radius ball containing it also contains one. Refine indices instead. Jointly chosen nested balls remain possible.","counterexample":"p082_l15_counterexample","correction":"p082_l15_corrected"},
+    {"id":"p088_l30","pdf":[88,88],"lines":[30,31],"issue":"One mesh controls only one error scale. Alternating slopes on the symmetric unit interval have identical midpoint samples on a single cell but are not Cauchy. The uniform selection theorem p088_l02 is independent of this inference.","counterexample":"p088_l30_counterexample","correction":"p088_l30_corrected"},
+    {"id":"exercise_6_8_ii","pdf":[89,89],"lines":[17,18],"issue":"With the strict inclusion of Chapter 1 this fails even for two infinite disjoint compact intervals partitioning the carrier. Ordinary inclusion works; the strict version requires two distinct points outside the union.","counterexample":"exercise_6_8_ii_counterexample","correction":"exercise_6_8_ii_corrected"}
   ],
   "exclusions": [
     {"pdf":[8,8],"lines":[2,14],"reason":"A partial bibliographic transition and discussion of scope. The discontinuity itself is recorded as p007_l25."},
@@ -47,6 +50,11 @@
     {"pdf":[44,44],"lines":[21,24],"reason":"Letter conventions for open and closed sets only."},
     {"pdf":[58,58],"lines":[27,28],"reason":"The change of letter style distinguishes classes from representatives. It adds no second notion of distance."},
     {"pdf":[72,72],"lines":[4,4],"reason":"The reference to a later proof is navigational. All three product metrics and the continuous-image claim are inventoried here."},
-    {"pdf":[74,75],"lines":[36,2],"reason":"The maximality description repeats p072_l20. Separation, coverage and the interval conclusion have distinct entries."}
+    {"pdf":[74,75],"lines":[36,2],"reason":"The maximality description repeats p072_l20. Separation, coverage and the interval conclusion have distinct entries."},
+    {"pdf":[78,78],"lines":[18,20],"reason":"Alternative naming conventions only. The equivalence of the two compactness tests is inventoried separately."},
+    {"pdf":[78,78],"lines":[27,29],"reason":"Alternative names for compact and relatively compact sets do not introduce new predicates."},
+    {"pdf":[82,83],"lines":[33,3],"reason":"Review of the forward implication and announcement of the converse; see p079_l32 and p083_l25."},
+    {"pdf":[86,86],"lines":[26,26],"reason":"The assertion about closed rectangles repeats p085_l15."},
+    {"pdf":[87,88],"lines":[33,2],"reason":"The common tolerance hypothesis is the condition already inventoried at p087_l08."}
   ]
 }
