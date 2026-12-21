@@ -28,10 +28,10 @@ and links from the two semester review lists.
 | §5.2 Differentiation rules | 211–232 | 85 | 18 | 3 | 106 |
 | §5.3 Main theorems | 232–255 | 97 | 5 | 5 | 107 |
 | §5.4 Study of functions | 255–284 | 109 | 20 | 18 | 147 |
-| §5.5 Complex numbers and elementary functions | 284–308 | 114 | 19 | 7 | 140 |
+| §5.5 Complex numbers and elementary functions | 284–308 | 115 | 19 | 6 | 140 |
 | §5.6 Natural science applications | 308–326 | 71 | 0 | 6 | 77 |
 | §5.7 Primitives | 327–350 | 122 | 10 | 25 | 157 |
-| Chapter 5 | 192–350 | 661 | 74 | 66 | 801 |
+| Chapter 5 | 192–350 | 662 | 74 | 65 | 801 |
 | §6.1 Tagged sums and integrability | 351–369 | 85 | 1 | 2 | 88 |
 | §6.2 Linearity, additivity and monotonicity | 369–380 | 41 | 0 | 4 | 45 |
 | §6.3 The integral and the derivative | 380–395 | 70 | 1 | 6 | 77 |
@@ -96,7 +96,7 @@ and links from the two semester review lists.
 | §§F.3.5–6 Continuous and higher derivatives | 613–614 | 6 | 0 | 0 | 6 |
 | Problems 4–6 | 614 | 13 | 0 | 0 | 13 |
 | Appendix F | 606–614 | 72 | 1 | 6 | 79 |
-| Cumulative | 22–614 | 3,314 | 215 | 277 | 3,806 |
+| Cumulative | 22–614 | 3,315 | 215 | 276 | 3,806 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -276,7 +276,10 @@ gaps. A linked obstruction need not settle every clause of the problem.
   the inverse quadratic and selects the unique root on the outer circle.
   The focal equation then puts both opposite square roots on the centered
   ellipse, proving the double traversal rather than just containment.
-  The large-circle estimate and winding in Fig. 5.32 are still open.
+  For Fig. 5.32 (`figure_5_32`, printed p. 280), the supplied proof uses
+  (5.131) uniformly on large circles. The quotient by the leading power
+  has a continuous periodic argument, so the total argument gains exactly
+  one turn per degree. The film analogy is not used to prove root existence.
   The boundary test and Example 17 have explicit countercalculations.
 - §5.6: In Exercise 1(e,f) (`p323_l28`, printed p. 302) the supplied
   proof brackets the positive stationary speed ratio by exponential
@@ -476,14 +479,14 @@ exposition and review links within PDF 22–614, including 27 in F. The
 other four identify the front matter (1–21), references (615–618),
 subject index (619–628) and name index (629–630).
 
-Of the 277 open originals, 217 have both a linked obstruction and a
+Of the 276 open originals, 217 have both a linked obstruction and a
 correction. Five have an obstruction only (`p267_l04`, `exercise_5_7_1_a`,
 `exercise_5_7_4_b`, `exercise_5_7_5_j`, `exercise_8_6_4_e`); one has a
 correction only (`example_8_7_8`). These links do not establish every
 clause of the originals, especially the remaining integration constructions.
 
-The other 54 records concern proofs, missing model assumptions or
-interpretations. Chapters 1, 2, 3, 5, 6 and 8 contribute 1, 6, 2, 24, 2
+The other 53 records concern proofs, missing model assumptions or
+interpretations. Chapters 1, 2, 3, 5, 6 and 8 contribute 1, 6, 2, 23, 2
 and 19 respectively. Completing a full-rank system in `exercise_8_6_4_c`
 and flattening a regular level in `p540_l33` leave the deficient constant
 rank case and the converse chart problems open.

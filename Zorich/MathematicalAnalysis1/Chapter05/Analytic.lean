@@ -1,5 +1,7 @@
 import Mathlib.Analysis.Analytic.IteratedFDeriv
 import Mathlib.Analysis.Normed.Group.FunctionSeries
+import Mathlib.Analysis.Polynomial.Basic
+import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
 import Zorich.MathematicalAnalysis1.Chapter05.ComplexSeries
 import Zorich.MathematicalAnalysis1.Chapter05.TaylorProblems
 import Mathlib.Analysis.Complex.TaylorSeries
@@ -319,7 +321,63 @@ open Polynomial
 -- 300:55-60 counterexample ConstantPolynomial | The unit polynomial has no complex root.
 theorem p300_l56_obstruction : ¬ ∃ z : ℂ, IsRoot (1 : ℂ[X]) z := by simp [IsRoot]
 
--- 301:4-48 open figure figure_5_32 | Fig. 5.32: for a monic polynomial, prove the uniform small relative error on large circles in (5.131) and resulting winding around zero; the film argument is heuristic, not the algebraic proof.
+private theorem smallRelativeError {P : ℂ[X]} (monic : P.Monic) {ε : ℝ} (positive : 0 < ε) :
+    ∀ᶠ r : ℝ in atTop, ∀ z : ℂ, ‖z‖ = r → ‖P.eval z / z^P.natDegree - 1‖ < ε := by
+  have leading : P.eval ~[Bornology.cobounded ℂ] (fun z : ℂ => z^P.natDegree) := by
+    simpa only [monic.leadingCoeff, one_mul] using
+      (Polynomial.isEquivalent_cobounded_leading_monomial (P := P))
+  have nonzero : ∀ᶠ z : ℂ in Bornology.cobounded ℂ, z^P.natDegree ≠ 0 := by
+    filter_upwards [eventually_cobounded_le_norm (E := ℂ) 1] with z large
+    exact pow_ne_zero _ (norm_pos_iff.mp (zero_lt_one.trans_le large))
+  have close := Metric.tendsto_nhds.mp ((isEquivalent_iff_tendsto_one nonzero).mp leading)
+    ε positive
+  simp only [Pi.div_apply, dist_eq_norm] at close
+  rw [← comap_norm_atTop, eventually_comap] at close
+  exact close
+
+-- 301:4-48 figure LargeCircleWinding | A continuous argument of the image gains one full turn per degree.
+theorem figure_5_32 {P : ℂ[X]} (monic : P.Monic) (nonconstant : 0 < P.natDegree)
+    {ε : ℝ} (positive : 0 < ε) :
+    ∀ᶠ r : ℝ in atTop, (∀ z : ℂ, ‖z‖ = r → ‖P.eval z / z^P.natDegree - 1‖ < ε) ∧
+      ∃ phase : ℝ → ℝ, Continuous phase ∧
+        (∀ θ, ∃ ρ : ℝ, 0 < ρ ∧ P.eval (circleMap 0 r θ) = circleMap 0 ρ (phase θ)) ∧
+        phase (2*π) - phase 0 = P.natDegree * (2*π) ∧ phase 0 < phase (2*π) := by
+  filter_upwards [eventually_gt_atTop (0 : ℝ), smallRelativeError monic (lt_min positive zero_lt_one)]
+    with r radiusPositive close
+  refine ⟨fun z onCircle => (close z onCircle).trans_le (min_le_left _ _), ?_⟩
+  let ratio (θ : ℝ) := P.eval (circleMap 0 r θ) / (circleMap 0 r θ)^P.natDegree
+  have avoidsCut (θ : ℝ) : ratio θ ∈ slitPlane := by
+    have small : ‖ratio θ - 1‖ < 1 :=
+      (close _ ((norm_circleMap_zero r θ).trans (abs_of_pos radiusPositive))).trans_le
+        (min_le_right _ _)
+    simpa only [add_sub_cancel] using mem_slitPlane_of_norm_lt_one small
+  have leadNonzero (θ : ℝ) : (circleMap 0 r θ)^P.natDegree ≠ 0 :=
+    pow_ne_zero _ (circleMap_ne_center radiusPositive.ne')
+  have circleContinuous : Continuous (circleMap 0 r) := by
+    unfold circleMap
+    fun_prop
+  have ratioContinuous : Continuous ratio :=
+    (P.continuous.comp circleContinuous).div (circleContinuous.pow _) leadNonzero
+  -- Only the relative factor needs a single-valued argument. It returns to its initial value.
+  let phase (θ : ℝ) := (P.natDegree : ℝ) * θ + (ratio θ).arg
+  have correctionContinuous : Continuous (fun θ => (ratio θ).arg) :=
+    continuousOn_arg.comp_continuous ratioContinuous avoidsCut
+  have gain : phase (2*π) - phase 0 = P.natDegree * (2*π) := by
+    have returns : circleMap 0 r (2*π) = circleMap 0 r 0 := by
+      simpa only [zero_add] using periodic_circleMap 0 r 0
+    unfold phase ratio
+    rw [returns]
+    ring
+  refine ⟨phase, (continuous_const.mul continuous_id).add correctionContinuous, ?_, gain,
+    sub_pos.mp (by rw [gain]; positivity)⟩
+  intro θ
+  refine ⟨r^P.natDegree * ‖ratio θ‖, mul_pos (pow_pos radiusPositive _)
+    (norm_pos_iff.mpr (slitPlane_ne_zero (avoidsCut θ))), ?_⟩
+  unfold phase
+  rw [← circleMap_zero_mul, ← circleMap_zero_pow, circleMap_zero ‖ratio θ‖,
+    norm_mul_exp_arg_mul_I, mul_comm]
+  exact (div_mul_cancel₀ _ (leadNonzero θ)).symm
+
 -- 302:4-303:6 theorem ComplexRoot | Nonconstant complex polynomials have roots.
 abbrev theorem_5_5_2 := @Complex.exists_root
 
@@ -430,6 +488,7 @@ abbrev TaylorAnalyticCriterion := @corollary_5_5_1_b
 abbrev HolomorphicAnalytic := @p300_l49
 abbrev ComplexRoot := @theorem_5_5_2
 abbrev ConstantPolynomial := @p300_l56_obstruction
+abbrev LargeCircleWinding := @figure_5_32
 abbrev BoundedComplexSubsequence := @p302_l63
 abbrev DiskMinimum := @p302_l65
 abbrev ConjugateRoots := @remark_5_5_2
