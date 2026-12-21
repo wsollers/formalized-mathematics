@@ -76,7 +76,15 @@ not successful proof checks. Wilansky is an opt-in draft library.
 | 13.3 | 32 | 5 | 1 | 38 |
 | 13.4 | 56 | 7 | 0 | 63 |
 | Chapter13, PDF 298–318, printed 278–298 | 195 | 15 | 8 | 218 |
-| Cumulative | 3952 | 323 | 127 | 4402 |
+| 14.1 | 60 | 9 | 2 | 71 |
+| 14.2 | 30 | 1 | 0 | 31 |
+| 14.3 | 91 | 27 | 7 | 125 |
+| 14.4 | 41 | 6 | 2 | 49 |
+| 14.5 | 49 | 0 | 1 | 50 |
+| 14.6 | 21 | 0 | 0 | 21 |
+| 14.7 | 12 | 21 | 3 | 36 |
+| Chapter14, PDF 319–348, printed 299–328 | 304 | 64 | 15 | 383 |
+| Cumulative | 4256 | 387 | 142 | 4785 |
 
 ## Chapter 1
 
@@ -477,5 +485,42 @@ Eight literal claims remain open, each with a separate refutation draft:
   does not force equicontinuity (5).
 
 See [the inventory](coverage/manifest.json) and [issues and exclusions](coverage/issues.json).
-Chapter 14 and the appendix remain. Next: Chapter14, PDF 319–348,
-printed 299–328.
+
+## Chapter 14
+
+The 30 modules are **uncompiled, unverified Lean drafts**. All seven
+sections are inventoried. The last mathematical note is on PDF 345;
+346–348 are blank. Locators use the numbered text layer and follow
+problem bodies rather than detached number columns. The 112 numbered
+problems comprise 39 ordinary, 59 in the 100 series and 14 in the 200
+series. With subparts there are 161 records of kind `problem` (149
+implemented, 3 referenced, 9 open). Definitions, hints, repairs and
+counterexamples have their own records.
+
+| Section | Ordinary | Supplementary |
+|---|---|---|
+| 14.1 | 1–4 | 101–115, 201–204 |
+| 14.2 | 1–4 | 101–106, 201–202 |
+| 14.3 | 1–12 | 101–121, 201–204 |
+| 14.4 | 1–3 | 101–108, 201 |
+| 14.5 | 1–11 | 101–107, 201–202 |
+| 14.6 | 1–5 | 101–102, 201 |
+| 14.7 | None | None |
+
+Ten literal assertions have separate refutation drafts:
+
+- §14.1: finite countable products (105) and regular spaces without T1
+  (108).
+- §14.3: splitting and injectivity for the empty set (1), composition
+  closure (4), reversibility (102), the monic-to-dual-epic implication
+  (201), and balance of Banach contractions (202).
+- §14.5: zero is isolated but not a successor (103).
+- §14.7: normality alone does not force closed points (Example 3).
+
+Five further claims remain open: Kelley's Banach representation, Corson's
+complete diagonal example, the group uniformity comparison in 14.4.105,
+weak Banach nonnormality, and the final interval-product consistency note.
+See the [inventory](coverage/manifest.json) and
+[issues and exclusions](coverage/issues.json).
+
+Next: Appendix, PDF 349–388, printed 329–368, including tables and notes.

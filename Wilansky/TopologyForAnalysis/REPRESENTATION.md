@@ -577,3 +577,41 @@ aliases do not count as extra source items.
   `Commutes` requires both iterated limits and each inner limit.
   `WeakSpace` on the norm dual in 13.4.202 uses **all** continuous
   linear forms on that dual, rather than only the weak-star probes.
+
+## Chapter 14
+
+- `ExtremallyDisconnected` imposes no separation condition.
+  `TrivialConvergence` requires eventual equality to the given limit;
+  the indiscrete counterexample even fails eventual constancy.
+  `ConditionalJoins` asks for a least upper bound only for nonempty
+  bounded families. On clopens the empty and universal sets supply
+  both bounds. The Boolean spectrum uses two-valued characters in a
+  product, with an order isomorphism onto its clopens.
+- `MinimalMap` compares the image of every closed restriction with
+  the actual range. It does not require surjectivity. Gleason covers
+  use the Chapter 8 `Beta` of a discretized dense carrier, keeping
+  the retraction as well as the minimal surjection.
+- Composition `f ≫ g` applies `f` first. Subobjects and quotients refer
+  to specified arrows. `CategoricalRetract` uses a split epimorphism,
+  not a fixed subspace. Hausdorff and Tychonoff categories are full
+  subcategories of `TopCat`; `ProductBy` retains the projections and
+  unique mediator. The adjoint sought in 117–118 is a **left** adjoint.
+- `RealBanach` uses operator norm at most one. For 14.3.201 the hom-set
+  into the real line is only the closed unit ball (`ballPull`); the
+  full norm dual gives a different, Banach-valued functor (`pullDual`).
+  Both readings are treated separately. Extension along isometries is
+  distinct from categorical injectivity against all monomorphisms.
+- `DiagonalFilter` is defined before imposing uniformity laws.
+  `RegularParacompact` includes regularity. Finer filters are smaller
+  in Lean's order. `UniformlyCompletable` is existential over compatible
+  uniformities; it does not assert completeness in a prescribed one.
+- `CountableOrdinals` and `ClosedOrdinalInterval` are the strict and
+  inclusive initial intervals at `ω₁`. `OnePoint CountableOrdinals`
+  is identified with the latter by a homeomorphism. The closed plank
+  uses `OnePoint ℕ` in the first coordinate and this compactification
+  in the second; `Plank` removes only their joint endpoint.
+- The final comparison uses Chapter 4 complete separation and Chapter 8
+  zero sets. In Example 3 the unseparated normal case is tested using
+  nonempty finite subsets of the naturals with downward-closed opens.
+  Its corrected normal statement adds T1, without changing the separate
+  completely regular result.
