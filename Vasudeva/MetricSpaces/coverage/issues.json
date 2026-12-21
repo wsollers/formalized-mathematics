@@ -42,7 +42,17 @@
     {"id":"remark_4_1_12_ii","pdf":[168,168],"lines":[4,7],"issue":"The interval argument gives dimension one only. No matching general Brouwer theorem was located in the pinned sources and the higher-dimensional proof is not supplied here."},
     {"id":"theorem_4_1_16","pdf":[168,168],"lines":[22,33],"issue":"The empty family in an inhabited space has universal intersection but empty union. The book requires connected sets to be nonempty.","counterexample":"theorem_4_1_16_counterexample","correction":"theorem_4_1_16_corrected"},
     {"id":"p171_l03","pdf":[171,171],"lines":[3,5],"issue":"A large ball contains the whole connected fan. The clopen argument needs a neighborhood avoiding the common vertex.","counterexample":"p171_l03_counterexample","correction":"p171_l03_corrected"},
-    {"id":"p175_l14","pdf":[175,175],"lines":[14,17],"issue":"No disjoint pair can put a repeated point on opposite sides. The hint orders the two rationals strictly; the exercise draft uses distinct points.","counterexample":"p175_l14_counterexample","correction":"exercise_4_4_4"}
+    {"id":"p175_l14","pdf":[175,175],"lines":[14,17],"issue":"No disjoint pair can put a repeated point on opposite sides. The hint orders the two rationals strictly; the exercise draft uses distinct points.","counterexample":"p175_l14_counterexample","correction":"exercise_4_4_4"},
+    {"id":"p181_l08","pdf":[181,181],"lines":[8,33],"issue":"The mesh condition alone allows a single cell, with no interior division points. Require at least two cells for the interior grid.","counterexample":"p181_l08_counterexample","correction":"p181_l08_corrected"},
+    {"id":"p185_l38","pdf":[185,185],"lines":[38,39],"issue":"Finite bounded sets need not have accumulation points. The set version needs an infinite set; the bounded sequence version is valid.","counterexample":"p185_l38_counterexample","correction":"p185_l38_corrected"},
+    {"id":"proposition_5_3_4","pdf":[190,190],"lines":[9,14],"issue":"The empty set is closed and bounded but contains no extremum. Real supremum and infimum membership requires a nonempty set.","counterexample":"proposition_5_3_4_counterexample","correction":"proposition_5_3_4_corrected"},
+    {"id":"p192_l27","pdf":[192,192],"lines":[27,31],"issue":"Distance to an arbitrary member cannot be replaced by distance to the set in a strict upper estimate. Apply the triangle bound for the infimum itself.","counterexample":"p192_l27_counterexample","correction":"p192_l27_corrected"},
+    {"id":"p193_l27","pdf":[193,193],"lines":[27,35],"issue":"The finite union may be the whole space. Its complement is then empty, so a positive real distance to the complement is unavailable. The separation argument needs a nonempty exterior; the neighborhood theorem needs no such restriction.","counterexample":"p193_l27_counterexample","correction":"p193_l27_corrected"},
+    {"id":"p197_l34","pdf":[197,197],"lines":[28,40],"issue":"The displayed intervals with coincident endpoints are empty. Use balls centered at the dense samples, with the right endpoint increased rather than decreased.","counterexample":"p197_l34_counterexample","correction":"p197_l34_corrected"},
+    {"id":"p200_l39","pdf":[200,200],"lines":[30,81],"issue":"A zero-padded head need not belong to the original subset. Ambient centers suffice for total boundedness; an internal net is obtained separately.","counterexample":"p200_l39_counterexample","correction":"p200_l39_corrected"},
+    {"id":"exercise_5_6_9","pdf":[203,203],"lines":[50,56],"issue":"The distance expression omits the second function and leaves a free parameter. Even at parameter zero it can give a positive self-distance. The corrected result uses the uniform distance between the two functions.","counterexample":"exercise_5_6_9_counterexample","correction":"exercise_5_6_9_corrected"},
+    {"id":"p204_l44","pdf":[204,204],"lines":[43,47],"issue":"An orbit already at the fixed point has zero error forever. Error decreases weakly and decreases strictly only until the orbit hits the fixed point.","counterexample":"p204_l44_counterexample","correction":"p204_l44_corrected"},
+    {"id":"p205_l41","pdf":[205,205],"lines":[41,46],"issue":"Unequal endpoints in reverse order do not admit an intermediate point in the stated order. Order the endpoints before applying the mean value theorem; the absolute chord bound holds in either order.","counterexample":"p205_l41_counterexample","correction":"p205_l41_corrected"}
   ],
   "resolved": [
     {"id":"proposition_0_7_2","pdf":[17,17],"lines":[32,35],"reason":"The last domain symbol is read as the interval fixed in the statement. No other set is given."},
@@ -67,7 +77,12 @@
     {"id":"theorem_4_1_4","pdf":[165,165],"lines":[11,14],"reason":"Use nonempty intervals, allowing a singleton as a closed interval. Definition 4.1.1 and the subsequent subspace convention require inhabited connected sets."},
     {"id":"example_4_2_2_i","pdf":[170,170],"lines":[31,32],"reason":"As in the introduction, the two intervals separated by the positive gap are both nonempty, so their endpoints are ordered."},
     {"id":"example_4_2_2_iii","pdf":[170,171],"lines":[37,5],"reason":"Use the displayed closed horizontal half-segment here, distinct from the half-open segment in Example 4.1.19(ii). The non-refinement assertion requires the existence of one obstructing neighborhood."},
-    {"id":"definition_4_4_4","pdf":[175,175],"lines":[14,16],"reason":"For distinct points, the disconnection criterion corresponds to Mathlib total separation. The implication to singleton components uses the weaker total disconnectedness property."}
+    {"id":"definition_4_4_4","pdf":[175,175],"lines":[14,16],"reason":"For distinct points, the disconnection criterion corresponds to Mathlib total separation. The implication to singleton components uses the weaker total disconnectedness property."},
+    {"id":"p177_l29","pdf":[177,177],"lines":[28,29],"reason":"Euclidean dimension is positive in the noncompactness example. The zero-dimensional real space is a singleton."},
+    {"id":"theorem_5_3_5","pdf":[190,190],"lines":[16,23],"reason":"The metric space is inhabited by the convention of Definition 1.2.1. Extremizers and fixed points use that assumption explicitly."},
+    {"id":"theorem_5_5_6","pdf":[198,200],"lines":[30,81],"reason":"Coordinate zero represents the first position. Cutting after n terms starts the tail at source position n+1. The exponent is finite and at least one."},
+    {"id":"exercise_5_6_3","pdf":[202,202],"lines":[14,26],"reason":"The set distances in Exercises 3 and 4 are those of Definition 2.1.41, whose two arguments are nonempty. Only the first set is assumed compact."},
+    {"id":"exercise_5_6_9_corrected","pdf":[203,203],"lines":[50,56],"reason":"The relevant compactness criterion for the repaired metric is Theorem 5.5.5, not the exercise section."}
   ],
   "exclusions": [
     {"pdf":[8,8],"lines":[1,27],"reason":"Chapter outline, informal terminology and logical notation; the mathematical results are recorded where stated."},
@@ -95,6 +110,12 @@
     {"pdf":[163,163],"lines":[1,3],"reason":"Chapter heading and outline. The interval and Euclidean comparisons are separate claims."},
     {"pdf":[168,168],"lines":[39,41],"reason":"The informal comparison of degrees of disconnectedness specifies no ordering or invariant beyond the component decomposition, indexed separately."},
     {"pdf":[170,170],"lines":[24,27],"reason":"Section heading and motivation for local connectedness."},
-    {"pdf":[173,173],"lines":[22,24],"reason":"Reuses the completed sine graph for the failure of the converse; the counterexample is inventoried in Example 4.3.2(i)."}
+    {"pdf":[173,173],"lines":[22,24],"reason":"Reuses the completed sine graph for the failure of the converse; the counterexample is inventoried in Example 4.3.2(i)."},
+    {"pdf":[177,177],"lines":[1,2],"reason":"Chapter number and heading."},
+    {"pdf":[177,177],"lines":[24,28],"reason":"Overview of the later compactness comparisons, recorded at Theorem 5.2.8 and the local examples."},
+    {"pdf":[188,188],"lines":[22,24],"reason":"Preview of uniform continuity, covered by Theorem 5.3.10."},
+    {"pdf":[189,189],"lines":[29,33],"reason":"Section title and motivation for continuous images."},
+    {"pdf":[195,195],"lines":[1,5],"reason":"Section overview, without an additional mathematical assertion."},
+    {"pdf":[201,201],"lines":[20,20],"reason":"Exercise section heading. Subparts and independent hint claims are indexed separately."}
   ]
 }

@@ -46,7 +46,14 @@ records, not successful proof checks.
 | 4.3 | 15 | 2 | 0 | 17 |
 | 4.4 | 18 | 1 | 1 | 20 |
 | Chapter04, PDF 163–176, printed 156–169 | 96 | 14 | 5 | 115 |
-| Cumulative through Chapter04 | 923 | 54 | 43 | 1020 |
+| 5.1 (including introduction) | 38 | 15 | 1 | 54 |
+| 5.2 | 12 | 9 | 1 | 22 |
+| 5.3 | 12 | 4 | 1 | 17 |
+| 5.4 | 15 | 2 | 2 | 19 |
+| 5.5 | 27 | 4 | 2 | 33 |
+| 5.6 | 54 | 2 | 3 | 59 |
+| Chapter05, PDF 177–207, printed 170–200 | 158 | 36 | 10 | 204 |
+| Cumulative through Chapter05 | 1081 | 90 | 53 | 1224 |
 
 ## Chapter 0
 
@@ -159,5 +166,29 @@ finite-dimensional Brouwer fixed-point assertion in Remark 4.1.12(ii)
 has no draft proof. **Lean was not run and the proofs remain unverified.**
 No elaboration, compilation or tests were run.
 
-**Next:** Chapter05, PDF 177–207, printed 170–200. Chapters 5–6 are not
+## Chapter 5
+
+The 31 rendered pages cover finite subcovers, nets and subsequences,
+closed intersections, countable and local compactness, continuous
+images, Arzelà–Ascoli and the uniform tail criterion. Inline drafts
+include the grid and lattice constructions, the separated coordinate
+vectors, geometric ball chains, isolating covers, compact exhaustions
+and the finite-sample argument. Equations 5.1–5.9 have separate records.
+
+All 25 end exercises are inventoried in 31 exercise records: 28
+implemented, two referenced and one open. The three Dini counterexamples,
+the two requests in 11, and the bounds and failures in 22 and 23 are
+separate. Exercise 9 as printed does not define a metric. Its diagonal
+counterexample and the result for the usual uniform distance are separate
+from the open exercise.
+
+The other nine open claims concern a one-cell subdivision, finite
+bounded sets, extrema of the empty set, two distance-neighborhood
+arguments, an empty-interval cover, truncation outside the original
+set, stationary iterates and endpoint order in a mean-value hint.
+Each has a refutation and a repair in `coverage/issues.json`.
+**Lean was not run and the proofs remain unverified.** No elaboration,
+compilation or tests were run.
+
+**Next:** Chapter06, PDF 208–224, printed 201–217. Chapter 6 is not
 included in the cumulative counts.

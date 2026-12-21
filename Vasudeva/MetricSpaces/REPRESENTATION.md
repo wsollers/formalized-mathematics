@@ -239,5 +239,43 @@ constructions and private lemmas are not extra inventory items.
   Euclidean plane is `ℂ`. The rotation matrices are flattened row by row
   into `EuclideanSpace ℝ (Fin 4)` with the induced distance.
 
+## Chapter 5
+
+- **5.1.** `CompactSpace X` and `IsCompact S` are linked by the subtype
+  criterion. Open covers retain the index family; a `Finset` selects the
+  subcover. `FailsFiniteSubcover` includes openness and coverage, not just
+  the negative assertion. An ε-net uses a strict inequality. Ambient
+  ball centers need not lie in a subset, so `p182_l05` selects representatives
+  in occupied half-radius balls. `stepRadius n` is `1/(n+1)`; increasing
+  covers that start at the second reciprocal use `stepRadius (n+1)`.
+  Gaussian coordinates represent the Euclidean plane.
+- **5.2.** `HasSubsequenceLimits` uses a strictly increasing index map.
+  Accumulation is `AccPt x (𝓟 S)` and does not require `x ∈ S`. Countable
+  covers use natural-number indexing. A Lebesgue number controls whole
+  open balls, not just sets of a specified diameter.
+- **5.3–5.4.** Existential extrema and fixed points retain the book's
+  inhabited-space convention. The one-turn map uses `Circle.exp` on the
+  half-open unit interval. Compact neighborhoods are closures of open
+  balls, not assumed equal to closed balls. `Metric.thickening` agrees
+  with the strict `infDist` test on nonempty sets. `OpenExhaustion` puts
+  each closure inside the next open set.
+- **5.5.** A family of Chapter 1 `UnitCurve`s has a common uniform modulus
+  and a common absolute bound precisely in the senses of Definitions
+  5.5.1 and 5.5.3. Both predicates extend vacuously to empty families.
+  Sample convergence uses a countable product of compact intervals;
+  Cauchy convergence of the samples suffices for the uniform argument.
+  In `PowerSpace ℝ p` the first coordinate has index zero. `cutoff n`
+  retains the first n terms and `tail n` subtracts the cutoff. The
+  criterion requires finite `p ≥ 1`. Finite tuples use `PiLp`, including
+  the maximum metric at infinity.
+- **5.6.** Set distance retains the two nonemptiness arguments from
+  Definition 2.1.41. Strict contraction only compares distinct points;
+  no common factor below one is assumed. The initial iterate is at zero
+  and the requested positive iterates start at one. Equicontinuity for
+  indexed families is `UniformEquicontinuous`. `AnchoredJet` records
+  within-interval derivatives, including at the endpoints; the argument
+  for the quadratic remainder does not assume a continuous second
+  derivative.
+
 See `coverage/issues.json` for open source claims, counterexamples and
 the corrected statements used in the proofs.
