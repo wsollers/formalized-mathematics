@@ -118,7 +118,15 @@
     {"id":"problem_12_3_202_general","pdf":[286,287],"lines":[67,4],"issue":"Take two copies of a central extension, freezing opposite coordinates. The identification graph is closed by pointwise observations. Matched basis vectors converge to one in their respective copies but give a fixed nonidentity commutator in any common group coarsening, obstructing Hausdorffness.","counterexample":"problem_12_3_202_counterexample","correction":"problem_12_3_202_commutative"},
     {"id":"problem_12_4_111_every_unrestricted","pdf":[295,295],"lines":[47,49],"issue":"The whole space has no exterior vectors, so the universal condition is vacuous. Retaining properness restores the equivalence.","counterexample":"problem_12_4_111_counterexample","correction":"problem_12_4_111_every"},
     {"id":"problem_12_4_111_kernel_unrestricted","pdf":[295,295],"lines":[49,51],"issue":"The zero form has the whole space as kernel. Use a nonzero form, or impose properness of the kernel.","counterexample":"problem_12_4_111_counterexample","correction":"problem_12_4_111_kernel"},
-    {"id":"problem_12_4_120","pdf":[296,296],"lines":[39,50],"issue":"A fixed single column acting on the constant one sequence gives one rather than two. The repaired statement subtracts the input limit inside the column contribution; it preserves the row-variation, row-sum and column-limit assumptions.","counterexample":"problem_12_4_120_counterexample","correction":"problem_12_4_120_corrected"}
+    {"id":"problem_12_4_120","pdf":[296,296],"lines":[39,50],"issue":"A fixed single column acting on the constant one sequence gives one rather than two. The repaired statement subtracts the input limit inside the column contribution; it preserves the row-variation, row-sum and column-limit assumptions.","counterexample":"problem_12_4_120_counterexample","correction":"problem_12_4_120_corrected"},
+    {"id":"p300_l15","pdf":[300,300],"lines":[9,17],"issue":"A compact neighborhood need not be open, as the closed real interval around zero illustrates. The product is a neighborhood, which suffices for continuity.","counterexample":"p300_l15_counterexample","correction":"p300_l15_corrected"},
+    {"id":"problem_13_1_2","pdf":[301,301],"lines":[51,53],"issue":"A compact neighborhood at each point does not give a compact neighborhood basis. Evaluation into the Sierpiński space would force such a basis on the compact one-point extension of the rationals. Regularity of the target suffices instead.","counterexample":"problem_13_1_2_counterexample","correction":"problem_13_1_2_regular"},
+    {"id":"problem_13_1_102","pdf":[302,302],"lines":[26,27],"issue":"The designated function family can consist of a single nonconstant map. The density argument works for the full power, or any family containing all constant functions.","counterexample":"problem_13_1_102_counterexample","correction":"problem_13_1_102_corrected"},
+    {"id":"problem_13_1_110","pdf":[302,302],"lines":[52,56],"issue":"Every section of a continuous evaluation map must be continuous. Inverse-image windows do not repair a discontinuous member; assume continuity of each member.","counterexample":"problem_13_1_110_counterexample","correction":"problem_13_1_110_corrected"},
+    {"id":"problem_13_1_111","pdf":[302,302],"lines":[57,65],"issue":"An open cover of a regular source cannot make a discontinuous section continuous. With continuous members, closed neighborhoods subordinate to the cover give joint evaluation.","counterexample":"problem_13_1_111_counterexample","correction":"problem_13_1_111_corrected"},
+    {"id":"lemma_13_2_1","pdf":[305,305],"lines":[33,45],"issue":"Chapter 8 uses cofinality among closed compact sets. The product of the rationals with the initial-segment naturals has no nonempty closed compact sets, yet its real map space contains the nonmetrizable rational-domain map space. Cofinality among all compact sets suffices.","counterexample":"lemma_13_2_1_counterexample","correction":"lemma_13_2_1_corrected"},
+    {"id":"problem_13_2_2_a","pdf":[306,306],"lines":[24,25],"issue":"With only the whole ray as test, every range window about the inclusion accepts the zero function. Uniform convergence for the Euclidean metric separates them. The nonequality for the compressed metric is recorded separately.","counterexample":"problem_13_2_2_counterexample"},
+    {"id":"problem_13_3_5","pdf":[311,311],"lines":[35,36],"issue":"Finite tests cover the line but give only pointwise convergence. Shrinking tents with their limit are compact for those tests without being equicontinuous. Requiring a test neighborhood at each argument restores the implication.","counterexample":"problem_13_3_5_counterexample","correction":"problem_13_3_5_corrected"}
   ],
   "exclusions": [
     {"pdf":[21,21],"lines":[1,14],"reason":"Introduction and detached column labels. Mathematical entries are located by their explanatory column."},
@@ -260,6 +268,18 @@
     {"pdf":[283,283],"lines":[3,10],"reason":"Warning about competing quotient notation; group quotients and collapsed subspaces remain distinct."},
     {"pdf":[287,287],"lines":[13,18],"reason":"Motivation and bibliographic pointers for the functional analysis section."},
     {"pdf":[289,289],"lines":[36,40],"reason":"Historical attribution and motivation for the extension theorem."},
-    {"pdf":[292,292],"lines":[60,63],"reason":"Pointers to applications and references; the uniform boundedness result and its applications are recorded individually."}
+    {"pdf":[292,292],"lines":[60,63],"reason":"Pointers to applications and references; the uniform boundedness result and its applications are recorded individually."},
+    {"pdf":[298,298],"lines":[4,6],"reason":"Historical motivation for compact optimization; the minimum principles are separate entries."},
+    {"pdf":[298,298],"lines":[13,23],"reason":"Bibliography and roadmap for the two types of function topology."},
+    {"pdf":[299,299],"lines":[26,28],"reason":"Attribution and forward reference following the compact-open definition."},
+    {"pdf":[302,302],"lines":[1,14],"reason":"Folio, running header and detached labels; problems use body locators."},
+    {"pdf":[303,303],"lines":[24,35],"reason":"Section heading and motivation; the comparison for compact supports is inventoried as Theorem 13.2.3."},
+    {"pdf":[305,305],"lines":[28,32],"reason":"Literature and appendix pointers, not additional results."},
+    {"pdf":[307,307],"lines":[1,13],"reason":"Detached labels and running header; each supplementary problem is indexed by its mathematical body."},
+    {"pdf":[308,308],"lines":[20,30],"reason":"Introductory intuition for the pointwise and global equicontinuity definitions."},
+    {"pdf":[310,310],"lines":[29,36],"reason":"History and application references for the compactness criterion."},
+    {"pdf":[312,312],"lines":[1,17],"reason":"Motivation, history and attribution for the compactness equivalences."},
+    {"pdf":[314,314],"lines":[3,16],"reason":"Preview of the weak-topology argument; its steps are inventoried at their proofs."},
+    {"pdf":[318,318],"lines":[1,16],"reason":"Detached problem-number column and running header; all numbers are tracked at their bodies."}
   ]
 }

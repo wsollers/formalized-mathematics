@@ -71,7 +71,12 @@ not successful proof checks. Wilansky is an opt-in draft library.
 | 12.3 | 74 | 2 | 4 | 80 |
 | 12.4 | 117 | 15 | 3 | 135 |
 | Chapter12, PDF 257–297, printed 237–277 | 487 | 41 | 8 | 536 |
-| Cumulative | 3757 | 308 | 119 | 4184 |
+| 13.1 | 51 | 1 | 5 | 57 |
+| 13.2 | 56 | 2 | 2 | 60 |
+| 13.3 | 32 | 5 | 1 | 38 |
+| 13.4 | 56 | 7 | 0 | 63 |
+| Chapter13, PDF 298–318, printed 278–298 | 195 | 15 | 8 | 218 |
+| Cumulative | 3952 | 323 | 127 | 4402 |
 
 ## Chapter 1
 
@@ -442,6 +447,35 @@ separate corrected result:
   or a nonzero form. The matrix limit in 120 needs a centered input in
   the column contribution.
 
+## Chapter 13
+
+Inspected the 21 rendered pages on function spaces. The 21 modules are
+**uncompiled, unverified Lean drafts**. Locators use the numbered text
+layer, following the mathematical body when the number column is detached.
+The inventory includes all 71 numbered problems: 21 ordinary, 44 in the
+100 series and 6 in the 200 series. The 84 records of kind `problem`
+include subparts (74 implemented, 4 referenced, 6 open). Definitions,
+supporting claims, counterexamples and repairs are counted separately.
+
+| Section | Ordinary | Supplementary |
+|---|---|---|
+| 13.1 | 1–6 | 101–112 |
+| 13.2 | 1–7 | 101–113, 201–202 |
+| 13.3 | 1–5 | 101–103, 201–202 |
+| 13.4 | 1–3 | 101–116, 201–202 |
+
+Eight literal claims remain open, each with a separate refutation draft:
+
+- §13.1: a compact-neighborhood rectangle need not be open. Compact
+  neighborhoods alone do not ensure joint evaluation (2), a family
+  can lack constants (102), and joint evaluation requires continuity
+  of the individual maps (110–111).
+- §13.2: a cobase for only the closed compact sets need not give
+  metrizability (Lemma 1). Whole-ray windows fail to give uniform
+  convergence even for the Euclidean metric (2, first assertion).
+- §13.3: finite tests cover the domain but compactness for these tests
+  does not force equicontinuity (5).
+
 See [the inventory](coverage/manifest.json) and [issues and exclusions](coverage/issues.json).
-Chapters 13–14 and the appendix remain. Next: Chapter13, PDF 298–318,
-printed 278–298.
+Chapter 14 and the appendix remain. Next: Chapter14, PDF 319–348,
+printed 299–328.

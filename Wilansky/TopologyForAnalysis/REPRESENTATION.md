@@ -553,3 +553,27 @@ aliases do not count as extra source items.
   `ChainBounded` instead measures steps in the ambient space. In the
   counterexample, steps supported on short intervals have small outer
   volume regardless of amplitude; functions need not be measurable.
+
+## Chapter 13
+
+- `read : F → X → Y` gives the functions represented by a parameter
+  type. Separation statements require `read` to be injective. `Window`
+  uses `MapsTo`; `SetOpen` generates a topology from windows, and
+  `CompactTests` chooses all compact supports. `PointTopology` is
+  induced by `read` into the product. In Lean's topology order finer
+  means smaller, so the coarsest joint topology is an `IsGreatest`.
+- `Joint` is continuity of evaluation on `F × S` with the relative
+  topology on `S`. Continuous convergence takes two nets over a common
+  filter. `TestUniformity` pulls back `UniformOnFun`; directedness and
+  nonemptiness justify the single-test basis. Compact-open `C(X,Y)`
+  and product-subspace `PointwiseMaps X Y` are distinct constructions.
+- `Hemicompact` retains Chapter 8's **closed** compact tests.
+  `CompactCobase` uses all compact sets. For entire functions the index
+  `n : ℕ` represents radius `n+1` and weight `2⁻⁽ⁿ⁺¹⁾`; disk norms are
+  sup norms of bundled restrictions. The vector space uses real scalars.
+- Closure by sequences means Fréchet–Urysohn, not merely sequential.
+  `relativeHull` intersects product closure with the continuous maps.
+  `weakBy` induces the argument topology by a chosen set of functions.
+  `Commutes` requires both iterated limits and each inner limit.
+  `WeakSpace` on the norm dual in 13.4.202 uses **all** continuous
+  linear forms on that dual, rather than only the weak-star probes.
