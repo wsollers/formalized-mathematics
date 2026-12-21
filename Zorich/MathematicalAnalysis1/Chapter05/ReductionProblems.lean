@@ -66,7 +66,6 @@ theorem exercise_5_7_2_c (R : ℝ → ℝ → ℝ) (e : ∀ u v, R (-u) (-v) = R
     R ((u/v)*v) v = R u v ∧ ∀ z w, R (z*(-w)) (-w) = R (z*w) w := by
   rw [div_mul_cancel₀ _ p]; exact ⟨rfl,fun z w => by rw [mul_neg,e]⟩
 
--- 346:54-59 open claim p346_l54 | Lift the even/odd scalar identities to a rational-function representation on maximal charts, clearing removable denominator factors at reflected poles.
 -- 346:60-347:12 open exercise exercise_5_7_3_a | Second Euler substitution repeats x₂ and requires a nonnegative ratio; on a bounded real branch of a downward-opening quadratic this ratio is negative.
 -- 347:9-12 counterexample WrongRootRatio | For 1−x² at x=0 the radicand is positive but the root ratio is −1.
 theorem exercise_5_7_3_a_obstruction : 1-(-1:ℝ)^2 = 0 ∧ 1-(1:ℝ)^2 = 0 ∧
@@ -415,6 +414,204 @@ theorem p348_l23 (P Q : PlanePolynomial) (proper : Q ≠ 0) :
   field_simp [(sqrt_pos.mpr positive).ne']
   linear_combination identity
 
+-- Exercise 2 uses the same grouping as Exercise 5, but the symmetry
+-- allows the result to be evaluated everywhere the reduced input is defined.
+def reflectCoordinates (both : Bool) : PlanePolynomial →ₐ[ℝ] PlanePolynomial :=
+  MvPolynomial.aeval (fun i => if i || both then -MvPolynomial.X i else MvPolynomial.X i)
+
+private theorem reflectCoordinatesValue (both : Bool) (P : PlanePolynomial) (u v : ℝ) :
+    planeValue u v (reflectCoordinates both P) = planeValue (-u) (if both then -v else v) P := by
+  induction P using MvPolynomial.induction_on with
+  | C coefficient =>
+    simp [planeValue, reflectCoordinates, MvPolynomial.aeval_C, MvPolynomial.algebraMap_eq]
+  | add P Q first second => rw [map_add, map_add, first, second, map_add]
+  | mul_X P i previous =>
+    rw [map_mul, map_mul, previous, map_mul]
+    cases both <;> cases i <;> simp [planeValue, reflectCoordinates]
+
+-- Equality of rational functions is the cleared polynomial identity.
+def quotientSymmetry (P Q : PlanePolynomial) (both odd : Bool) :=
+  P * reflectCoordinates both Q =
+    (if odd then -1 else 1) * reflectCoordinates both P * Q
+
+private theorem reducedSymmetry {P Q top bottom factor : PlanePolynomial}
+    (reduced : IsRelPrime top bottom) (numerator : factor * top = P)
+    (denominator : factor * bottom = Q) (proper : Q ≠ 0) {both odd : Bool}
+    (symmetry : quotientSymmetry P Q both odd) (u v : ℝ) (defined : planeValue u v bottom ≠ 0) :
+    let reflected := planeValue (-u) (if both then -v else v)
+    reflected bottom ≠ 0 ∧ reflected top / reflected bottom =
+      (if odd then -1 else 1) * (planeValue u v top / planeValue u v bottom) := by
+  intro reflected
+  have factorNonzero : factor ≠ 0 :=
+    left_ne_zero_of_mul (show factor * bottom ≠ 0 by rwa [denominator])
+  have involution (R : PlanePolynomial) :
+      reflectCoordinates both (reflectCoordinates both R) = R := by
+    induction R using MvPolynomial.induction_on with
+    | C coefficient => simp [reflectCoordinates, MvPolynomial.aeval_C, MvPolynomial.algebraMap_eq]
+    | add R S first second => rw [map_add, map_add, first, second]
+    | mul_X R i previous =>
+      rw [map_mul, map_mul, previous]
+      cases both <;> cases i <;> simp [reflectCoordinates]
+  have reflectedNonzero : reflectCoordinates both factor ≠ 0 := by
+    intro zero
+    apply factorNonzero
+    rw [← involution factor, zero, map_zero]
+  have cleared : quotientSymmetry top bottom both odd := by
+    unfold quotientSymmetry at symmetry ⊢
+    rw [← numerator, ← denominator, map_mul, map_mul] at symmetry
+    apply mul_left_cancel₀ (mul_ne_zero factorNonzero reflectedNonzero)
+    linear_combination symmetry
+  unfold quotientSymmetry at cleared
+  obtain ⟨multiple, divides⟩ := reduced.symm.dvd_of_dvd_mul_left
+    (show bottom ∣ top * reflectCoordinates both bottom by rw [cleared]; exact dvd_mul_left _ _)
+  have otherDefined : reflected bottom ≠ 0 := by
+    intro vanishes
+    apply defined
+    have back := congrArg (reflectCoordinates both) divides
+    rw [involution, map_mul] at back
+    rw [back, map_mul, reflectCoordinatesValue, show planeValue (-u) (if both then -v else v)
+      bottom = 0 from vanishes, zero_mul]
+  refine ⟨otherDefined, ?_⟩
+  have atPoint := congrArg (planeValue u v) cleared
+  simp only [map_mul, reflectCoordinatesValue] at atPoint
+  dsimp only [reflected] at otherDefined ⊢
+  cases odd <;> simp at atPoint ⊢ <;> field_simp <;> nlinarith
+
+private theorem parityChart (top bottom : PlanePolynomial) (odd : Bool) :
+    ∃ N D : PlanePolynomial, ∀ u v : ℝ, planeValue u v bottom ≠ 0 →
+      planeValue (-u) v bottom ≠ 0 →
+      planeValue (-u) v top / planeValue (-u) v bottom =
+        (if odd then -1 else 1) * (planeValue u v top / planeValue u v bottom) →
+      planeValue (u^2) v D ≠ 0 ∧ planeValue u v top / planeValue u v bottom =
+        (if odd then u else 1) * (planeValue (u^2) v N / planeValue (u^2) v D) := by
+  obtain ⟨evenTop, oddTop, numerator, _⟩ := polynomialParity true top
+  obtain ⟨evenBottom, oddBottom, denominator, _⟩ := polynomialParity true bottom
+  let coordinate : PlanePolynomial := MvPolynomial.X true
+  refine ⟨if odd then oddTop * evenBottom - evenTop * oddBottom
+      else evenTop * evenBottom - coordinate * oddTop * oddBottom,
+    evenBottom^2 - coordinate * oddBottom^2, ?_⟩
+  intro u v defined reflectedDefined symmetry
+  have group (P E O : PlanePolynomial)
+      (split : P = squareAxis true E + MvPolynomial.X true * squareAxis true O) (t : ℝ) :
+      planeValue t v P = planeValue (t^2) v E + t * planeValue (t^2) v O := by
+    rw [split, map_add, map_mul, squareAxisValue, squareAxisValue]
+    simp [planeValue]
+  rw [group bottom _ _ denominator u] at defined
+  rw [group bottom _ _ denominator (-u), neg_sq, neg_mul, ← sub_eq_add_neg] at reflectedDefined
+  rw [group top _ _ numerator (-u), group bottom _ _ denominator (-u), neg_sq,
+    neg_mul, neg_mul, ← sub_eq_add_neg, ← sub_eq_add_neg,
+    group top _ _ numerator u, group bottom _ _ denominator u] at symmetry
+  have evaluation : planeValue (u^2) v coordinate = u^2 := by simp [planeValue, coordinate]
+  constructor
+  · rw [map_sub, map_pow, map_mul, map_pow, evaluation, ← mul_pow, sq_sub_sq]
+    exact mul_ne_zero defined reflectedDefined
+  rw [group top _ _ numerator u, group bottom _ _ denominator u]
+  cases odd
+  · simp only [Bool.false_eq_true, if_false, one_mul, map_sub, map_mul, map_pow, evaluation] at symmetry ⊢
+    exact exercise_5_7_2_a defined reflectedDefined symmetry
+  · simp only [if_true, neg_one_mul, map_sub, map_mul, map_pow, evaluation] at symmetry ⊢
+    exact exercise_5_7_2_b defined reflectedDefined (by rw [neg_div]; exact symmetry)
+
+-- Use either coordinate as scale. The second chart avoids introducing
+-- a pole at sin x = 0 when using the tangent substitution.
+private theorem rayPolynomial (P : PlanePolynomial) (swap : Bool) :
+    ∃ R : PlanePolynomial, ∀ s t : ℝ, planeValue s t R =
+      planeValue (if swap then s*t else s) (if swap then s else s*t) P := by
+  let scale : PlanePolynomial := MvPolynomial.X true
+  let product := scale * MvPolynomial.X false
+  let pull : PlanePolynomial →ₐ[ℝ] PlanePolynomial :=
+    MvPolynomial.aeval (fun i => if i = swap then product else scale)
+  refine ⟨pull P, ?_⟩
+  intro s t
+  induction P using MvPolynomial.induction_on with
+  | C coefficient =>
+    simp [pull, planeValue, MvPolynomial.aeval_C, MvPolynomial.algebraMap_eq]
+  | add P Q first second => rw [map_add, map_add, first, second, map_add]
+  | mul_X P i previous =>
+    rw [map_mul, map_mul, previous, map_mul]
+    cases swap <;> cases i <;> simp [pull, product, scale, planeValue]
+
+-- 346:54-59 Exercise 2(a–c). The reduced denominator fixes the maximal
+-- chart. Both substitutions include the Jacobian for pulling back a primitive.
+theorem p346_l54 (P Q : PlanePolynomial) (proper : Q ≠ 0) :
+    ∃ top bottom factor : PlanePolynomial, IsRelPrime top bottom ∧
+      factor * top = P ∧ factor * bottom = Q ∧
+      (∀ odd : Bool, quotientSymmetry P Q false odd →
+        ∃ N D : PlanePolynomial, (∀ u v : ℝ, planeValue u v bottom ≠ 0 →
+          planeValue (u^2) v D ≠ 0 ∧ planeValue u v top / planeValue u v bottom =
+            (if odd then u else 1) * (planeValue (u^2) v N / planeValue (u^2) v D)) ∧
+        (odd = true → ∀ x : ℝ, planeValue (cos x) (sin x) bottom ≠ 0 →
+          let t := sin x
+          planeValue (1 - t^2) t D ≠ 0 ∧
+          ∀ G : ℝ → ℝ, HasDerivAt G (planeValue (1 - t^2) t N / planeValue (1 - t^2) t D) t →
+            HasDerivAt (G ∘ sin) (planeValue (cos x) t top / planeValue (cos x) t bottom) x)) ∧
+      (quotientSymmetry P Q true false →
+        ∃ A B N D : PlanePolynomial,
+          (∀ u v : ℝ, v ≠ 0 → planeValue u v bottom ≠ 0 →
+            planeValue (v^2) (u/v) B ≠ 0 ∧ planeValue u v top / planeValue u v bottom =
+              planeValue (v^2) (u/v) A / planeValue (v^2) (u/v) B) ∧
+          ∀ x : ℝ, cos x ≠ 0 → planeValue (cos x) (sin x) bottom ≠ 0 →
+            let t := tan x
+            let z := 1 / (1 + t^2)
+            planeValue z t D ≠ 0 ∧ ∀ G : ℝ → ℝ,
+              HasDerivAt G ((planeValue z t N / planeValue z t D) / (1 + t^2)) t →
+              HasDerivAt (G ∘ tan)
+                (planeValue (cos x) (sin x) top / planeValue (cos x) (sin x) bottom) x) := by
+  obtain ⟨top, bottom, factor, reduced, numerator, denominator⟩ :=
+    UniqueFactorizationMonoid.exists_reduced_factors' P Q proper
+  refine ⟨top, bottom, factor, reduced, numerator, denominator, ?_, ?_⟩
+  · intro odd symmetry
+    obtain ⟨N, D, chart⟩ := parityChart top bottom odd
+    have formula (u v : ℝ) (defined : planeValue u v bottom ≠ 0) :
+        planeValue (u^2) v D ≠ 0 ∧ planeValue u v top / planeValue u v bottom =
+          (if odd then u else 1) * (planeValue (u^2) v N / planeValue (u^2) v D) := by
+      obtain ⟨otherDefined, reflected⟩ :=
+        reducedSymmetry reduced numerator denominator proper symmetry u v defined
+      exact chart u v defined otherDefined reflected
+    refine ⟨N, D, formula, ?_⟩
+    rintro rfl x defined
+    obtain ⟨noPole, value⟩ := formula (cos x) (sin x) defined
+    rw [cos_sq'] at noPole value
+    refine ⟨noPole, ?_⟩
+    intro G rate
+    rw [value, if_pos rfl, mul_comm]
+    exact rate.comp x (hasDerivAt_sin x)
+  intro symmetry
+  have ray (swap : Bool) :
+      ∃ N D : PlanePolynomial, ∀ s t : ℝ,
+        let point := planeValue (if swap then s*t else s) (if swap then s else s*t)
+        point bottom ≠ 0 → planeValue (s^2) t D ≠ 0 ∧
+          point top / point bottom = planeValue (s^2) t N / planeValue (s^2) t D := by
+    obtain ⟨rayTop, topValue⟩ := rayPolynomial top swap
+    obtain ⟨rayBottom, bottomValue⟩ := rayPolynomial bottom swap
+    obtain ⟨N, D, chart⟩ := parityChart rayTop rayBottom false
+    refine ⟨N, D, ?_⟩
+    intro s t point defined
+    have reflected := reducedSymmetry reduced numerator denominator proper symmetry
+      (if swap then s*t else s) (if swap then s else s*t) defined
+    have atPoint := chart s t
+    rw [bottomValue, bottomValue, topValue, topValue, neg_mul] at atPoint
+    cases swap <;> simp [point] at atPoint reflected defined ⊢ <;>
+      exact atPoint defined reflected.1 reflected.2
+  obtain ⟨A, B, ratioChart⟩ := ray true
+  obtain ⟨N, D, tangentChart⟩ := ray false
+  refine ⟨A, B, N, D, ?_, ?_⟩
+  · intro u v nonzero defined
+    have coordinate : v * (u/v) = u := by field_simp
+    simpa [coordinate] using ratioChart v (u/v) (by simpa [coordinate] using defined)
+  intro x cosineNonzero defined
+  have coordinate : cos x * tan x = sin x := by rw [tan_eq_sin_div_cos]; field_simp
+  have atPoint := tangentChart (cos x) (tan x)
+  obtain ⟨square, _, tangentRate⟩ := p340_l26 cosineNonzero
+  simp only [Bool.false_eq_true, if_false, coordinate, square] at atPoint
+  obtain ⟨noPole, value⟩ := atPoint defined
+  intro t z
+  refine ⟨noPole, ?_⟩
+  intro G rate
+  rw [value]
+  convert! rate.comp x tangentRate using 1
+  exact (div_mul_cancel₀ _ (by positivity : 1 + t^2 ≠ 0)).symm
+
 -- 348:37-46 open exercise exercise_5_7_5_i | The odd part uses t² as variable and a quadratic radical. Complete the reduction modulo elementary terms, including A normalization to ±1.
 -- 348:47-65 open exercise exercise_5_7_5_j | The four real changes of variable as written fail for m₁<0; need sign-dependent charts, permitted intervals and 0<k<1.
 -- 348:47-65 counterexample NegativeLeadingParameter | m₁=−2,m₂=−1 satisfy the size condition, but √m₁ has no real value.
@@ -739,6 +936,7 @@ abbrev OstrogradskiiExample := @exercise_5_7_1_d
 abbrev EvenNumeratorExtraction := @exercise_5_7_2_a
 abbrev OddNumeratorExtraction := @exercise_5_7_2_b
 abbrev SimultaneousSign := @exercise_5_7_2_c
+abbrev RationalTrigonometricParity := @p346_l54
 abbrev WrongRootRatio := @exercise_5_7_3_a_obstruction
 abbrev EulerInversion := @exercise_5_7_3_a_corrected
 abbrev SecantParametrization := @exercise_5_7_3_b
