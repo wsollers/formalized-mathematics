@@ -3,6 +3,7 @@ import Zorich.MathematicalAnalysis1.Chapter03.Growth
 import Mathlib.Analysis.Calculus.LHopital
 import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Mathlib.Order.Filter.Curry
 
 namespace Zorich.MathematicalAnalysis1.Chapter05
 noncomputable section
@@ -405,7 +406,102 @@ abbrev p270_l05 := @deriv.lhopital_zero_atTop
 -- 269:74-270:14 claim BottomZeroHopital | Zero over zero at negative infinity.
 abbrev p270_l06 := @deriv.lhopital_zero_atBot
 
--- 270:10-44 open claim p270_l10 | Divergent denominator case at either finite or infinite endpoint: justify the auxiliary point choice with both small ratios, including infinite derivative limits.
+private lemma endpointInterval {side : Filter ℝ}
+    (endpoint : side = atTop ∨ side = atBot ∨ (∃ a, side = 𝓝[>] a) ∨ (∃ b, side = 𝓝[<] b))
+    {s : Set ℝ} (nearby : s ∈ side) :
+    ∃ interval ∈ side, OrdConnected interval ∧ interval ⊆ s := by
+  rcases endpoint with rfl | rfl | ⟨a, rfl⟩ | ⟨b, rfl⟩
+  · obtain ⟨a, tail⟩ := eventually_atTop.mp (show ∀ᶠ x in atTop, x ∈ s from nearby)
+    exact ⟨Ici a, eventually_ge_atTop a, inferInstance, fun x hx => tail x hx⟩
+  · obtain ⟨b, tail⟩ := eventually_atBot.mp (show ∀ᶠ x in atBot, x ∈ s from nearby)
+    exact ⟨Iic b, eventually_le_atBot b, inferInstance, fun x hx => tail x hx⟩
+  · obtain ⟨b, order, subset⟩ := mem_nhdsGT_iff_exists_Ioo_subset.mp nearby
+    exact ⟨Ioo a b, Ioo_mem_nhdsGT order, inferInstance, subset⟩
+  obtain ⟨a, order, subset⟩ := mem_nhdsLT_iff_exists_Ioo_subset.mp nearby
+  exact ⟨Ioo a b, Ioo_mem_nhdsLT order, inferInstance, subset⟩
+
+private lemma secantInTarget {g : ℝ → ℝ} {interval target : Set ℝ}
+    (connected : OrdConnected interval)
+    (regular : ∀ z ∈ interval, DifferentiableAt ℝ f z ∧ DifferentiableAt ℝ g z ∧
+      deriv g z ≠ 0 ∧ deriv f z / deriv g z ∈ target)
+    {x y : ℝ} (left : x ∈ interval) (right : y ∈ interval) (order : x < y) :
+    (f y - f x) / (g y - g x) ∈ target := by
+  have between := connected.out left right
+  have numerator : DifferentiableOn ℝ f (Icc x y) :=
+    fun z hz => (regular z (between hz)).1.differentiableWithinAt
+  have denominator : DifferentiableOn ℝ g (Icc x y) :=
+    fun z hz => (regular z (between hz)).2.1.differentiableWithinAt
+  obtain ⟨z, interiorPoint, _, quotient⟩ := proposition_5_3_2 order
+    denominator.continuousOn (denominator.mono Ioo_subset_Icc_self)
+    numerator.continuousOn (numerator.mono Ioo_subset_Icc_self)
+  have nonzero (u : ℝ) (hu : u ∈ Ioo x y) :=
+    (regular u (between (Ioo_subset_Icc_self hu))).2.2.1
+  rw [(quotient nonzero).2]
+  exact (regular z (between (Ioo_subset_Icc_self interiorPoint))).2.2.2
+
+-- 270:10-44 claim DivergentDenominator | Cauchy's increment formula transfers finite and signed infinite limits when the denominator diverges in magnitude.
+theorem p270_l10 {g : ℝ → ℝ} {side target : Filter ℝ}
+    (endpoint : side = atTop ∨ side = atBot ∨ (∃ a, side = 𝓝[>] a) ∨ (∃ b, side = 𝓝[<] b))
+    (limitType : (∃ A, target = 𝓝 A) ∨ target = atTop ∨ target = atBot)
+    (numerator : ∀ᶠ x in side, DifferentiableAt ℝ f x)
+    (denominator : ∀ᶠ x in side, DifferentiableAt ℝ g x)
+    (nonzero : ∀ᶠ x in side, deriv g x ≠ 0)
+    (diverges : Tendsto (fun x => |g x|) side atTop)
+    (ratio : Tendsto (fun x => deriv f x / deriv g x) side target) :
+    Tendsto (fun x => f x / g x) side target := by
+  haveI : NeBot side := by
+    rcases endpoint with rfl | rfl | ⟨a, rfl⟩ | ⟨b, rfl⟩ <;> infer_instance
+  -- First choose y near the endpoint, then take x sufficiently far along the
+  -- same approach for both fixed numerators f(y) and g(y) to be negligible.
+  let pairs := side.curry side
+  have small (h : ℝ → ℝ) : Tendsto (fun p : ℝ × ℝ => h p.1 / g p.2) pairs (𝓝 0) := by
+    intro s neighborhood
+    apply mem_curry_iff.mpr
+    refine Eventually.of_forall fun y => ?_
+    have fixed : Tendsto (fun x => h y / g x) side (𝓝 0) := by
+      rw [tendsto_zero_iff_norm_tendsto_zero]
+      simpa only [Real.norm_eq_abs, abs_div] using diverges.const_div_atTop |h y|
+    exact fixed.eventually neighborhood
+  have distinct : ∀ᶠ p in pairs, g p.2 ≠ 0 ∧ g p.2 ≠ g p.1 := by
+    apply eventually_curry_iff.mpr
+    refine Eventually.of_forall fun y => ?_
+    filter_upwards [diverges.eventually (eventually_gt_atTop |g y|)] with x larger
+    exact ⟨abs_pos.mp ((abs_nonneg _).trans_lt larger), fun same => larger.ne (congrArg abs same.symm)⟩
+  let secant := fun p : ℝ × ℝ => (f p.2 - f p.1) / (g p.2 - g p.1)
+  have secantLimit : Tendsto secant pairs target := by
+    intro s neighborhood
+    have regular := numerator.and (denominator.and (nonzero.and (ratio.eventually neighborhood)))
+    obtain ⟨interval, near, connected, subset⟩ := endpointInterval endpoint regular
+    have onInterval (z : ℝ) (hz : z ∈ interval) : DifferentiableAt ℝ f z ∧
+        DifferentiableAt ℝ g z ∧ deriv g z ≠ 0 ∧ deriv f z / deriv g z ∈ s := subset hz
+    change ∀ᶠ p in pairs, secant p ∈ s
+    filter_upwards [prod_mem_curry near near, distinct] with p inInterval separated
+    have different : p.1 ≠ p.2 := fun same => separated.2 (congrArg g same.symm)
+    unfold secant
+    rcases different.lt_or_gt with forward | backward
+    · exact secantInTarget connected onInterval inInterval.1 inInterval.2 forward
+    rw [← neg_sub (f p.1) (f p.2), ← neg_sub (g p.1) (g p.2), neg_div_neg_eq]
+    exact secantInTarget connected onInterval inInterval.2 inInterval.1 backward
+  have factor : Tendsto (fun p : ℝ × ℝ => 1 - g p.1 / g p.2) pairs (𝓝 1) := by
+    simpa using (small g).const_sub 1
+  have reconstructed : Tendsto (fun p : ℝ × ℝ =>
+      secant p * (1 - g p.1 / g p.2) + f p.1 / g p.2) pairs target := by
+    rcases limitType with ⟨A, rfl⟩ | rfl | rfl
+    · simpa using (secantLimit.mul factor).add (small f)
+    · exact (secantLimit.atTop_mul_pos zero_lt_one factor).atTop_add (small f)
+    exact (secantLimit.atBot_mul_pos zero_lt_one factor).atBot_add (small f)
+  have original : Tendsto (fun p : ℝ × ℝ => f p.2 / g p.2) pairs target := by
+    apply reconstructed.congr'
+    filter_upwards [distinct] with p separated
+    have current := separated.1
+    have increment := sub_ne_zero.mpr separated.2
+    unfold secant
+    field_simp
+    ring
+  intro s neighborhood
+  obtain ⟨y, tail⟩ := (mem_curry_iff.mp (original neighborhood)).exists
+  exact tail
+
 -- 270:45-58 example SineRatioRevisited | Recompute the punctured ratio from the derivative, not as an independent basis for the sine derivative.
 theorem example_5_4_19 : Tendsto (fun x : ℝ => sin x/x) (𝓝[≠] 0) (𝓝 1) := by
   rw [show (fun x : ℝ => sin x/x) = slope sin 0 by ext x; simp [slope_def_field]]
@@ -471,6 +567,7 @@ abbrev RightZeroHopital := @proposition_5_4_8
 abbrev LeftZeroHopital := @p270_l04
 abbrev TopZeroHopital := @p270_l05
 abbrev BottomZeroHopital := @p270_l06
+abbrev DivergentDenominator := @p270_l10
 abbrev SineRatioRevisited := @example_5_4_19
 abbrev CotangentRatio := @example_5_4_20
 abbrev LogOverPower := @example_5_4_21
