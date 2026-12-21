@@ -209,7 +209,8 @@ private theorem waveArchPeak (j : ℕ) :
       (best : IsMaxOn (waveArch j) (Icc (j*π) (j*π+π)) v) : waveRoot j v := by
     have rate : HasDerivAt (waveArch j)
         ((-1 : ℝ)^j * -(exp (-v^2)*(2*v*sin v-cos v))) v := by
-      simpa only [waveArch, Pi.neg_apply, neg_mul, neg_neg] using
+      unfold waveArch
+      simpa only [Pi.neg_apply, neg_mul, neg_neg] using!
         ((exercise_8_7_7_b_away v).neg.const_mul ((-1 : ℝ)^j))
     have vanishes := (best.isLocalMax (Icc_mem_nhds inside.1 inside.2)).hasDerivAt_eq_zero rate
     apply stationaryWaveRoot ⟨inside.1.le, inside.2⟩
@@ -245,12 +246,14 @@ theorem exercise_8_7_7_b_other :
     refine ⟨root j, fun _ other => waveRootUnique other (root j), ?_, ?_⟩
     · filter_upwards [mem_nhdsWithin_of_mem_nhds (towards interval), self_mem_nhdsWithin]
         with x inside different
-      have distinct : x⁻¹ ≠ roots j := fun equal => different (by rw [← equal, inv_inv])
+      have distinct : x⁻¹ ≠ roots j := fun equal => different (by
+        rw [mem_singleton_iff, ← equal, inv_inv])
       have strict := peak j x⁻¹ inside distinct
       simpa only [exercise_8_7_7, inv_inv, mul_neg, neg_lt_neg_iff, waveArch] using strict
     · filter_upwards [mem_nhdsWithin_of_mem_nhds (reflected interval), self_mem_nhdsWithin]
         with x inside different
-      have distinct : -x⁻¹ ≠ roots j := fun equal => different (by rw [← equal, inv_neg, inv_inv, neg_neg])
+      have distinct : -x⁻¹ ≠ roots j := fun equal => different (by
+        rw [mem_singleton_iff, ← equal, inv_neg, inv_inv, neg_neg])
       have strict := peak j (-x⁻¹) inside distinct
       simpa only [exercise_8_7_7, inv_neg, inv_inv, neg_sq, sin_neg, mul_neg, neg_neg, waveArch]
         using strict
@@ -263,7 +266,7 @@ theorem exercise_8_7_7_b_other :
           (hasDerivAt_inv (inv_ne_zero nonzero)).continuousAt
     have stationary : 2*x⁻¹*sin x⁻¹-cos x⁻¹ = 0 := by
       simpa [exp_ne_zero] using inverseExtremum.hasDerivAt_eq_zero (exercise_8_7_7_b_away x⁻¹)
-    have absoluteStationary : 2*|x⁻¹|*sin |x⁻¹|-cos |x⁻¹| = 0 := by
+    have absoluteStationary : 2 * |x⁻¹| * sin |x⁻¹| - cos |x⁻¹| = 0 := by
       rcases le_total 0 x⁻¹ with sign | sign
       · rwa [abs_of_nonneg sign]
       rw [abs_of_nonpos sign, sin_neg, cos_neg, mul_neg, neg_mul_neg]
