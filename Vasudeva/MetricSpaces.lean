@@ -67,3 +67,13 @@ import Vasudeva.MetricSpaces.Chapter03.LimitExercises
 import Vasudeva.MetricSpaces.Chapter03.Interpolation
 import Vasudeva.MetricSpaces.Chapter03.BaireLimits
 import Vasudeva.MetricSpaces.Chapter03.EquationExercises
+import Vasudeva.MetricSpaces.Chapter04.Separations
+import Vasudeva.MetricSpaces.Chapter04.ContinuousTests
+import Vasudeva.MetricSpaces.Chapter04.Components
+import Vasudeva.MetricSpaces.Chapter04.Fan
+import Vasudeva.MetricSpaces.Chapter04.LocalFan
+import Vasudeva.MetricSpaces.Chapter04.Local
+import Vasudeva.MetricSpaces.Chapter04.Paths
+import Vasudeva.MetricSpaces.Chapter04.SineCurve
+import Vasudeva.MetricSpaces.Chapter04.Exercises
+import Vasudeva.MetricSpaces.Chapter04.Plane

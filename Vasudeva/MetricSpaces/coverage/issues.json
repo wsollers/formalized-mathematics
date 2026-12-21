@@ -37,7 +37,12 @@
     {"id":"exercise_3_8_11","pdf":[153,153],"lines":[46,55],"issue":"The inclusion of an open ray is continuous, open and injective but not onto. The open-or-closed criterion requires a bijection.","counterexample":"exercise_3_8_11_counterexample","correction":"exercise_3_8_11_corrected"},
     {"id":"p155_l01","pdf":[155,155],"lines":[1,2],"issue":"The displayed power sum omits the outer root. For a single coordinate of size two at exponent two it gives four instead of two. The shift preserves the rooted distance.","counterexample":"p155_l01_counterexample","correction":"exercise_3_8_16"},
     {"id":"exercise_3_8_18","pdf":[155,155],"lines":[44,45],"issue":"Chapter 1 defines isometry without surjectivity. A proper isometric inclusion cannot be a homeomorphism onto the whole target. The converse fails even for a bijection.","counterexample":"exercise_3_8_18_counterexample","correction":"exercise_3_8_18_corrected"},
-    {"id":"p157_l25","pdf":[157,157],"lines":[25,26],"issue":"A negative bound is vacuous on an empty closed set and impossible on the whole line. Require a nonnegative bound, automatic on a nonempty domain.","counterexample":"p157_l25_counterexample","correction":"exercise_3_8_22_bound"}
+    {"id":"p157_l25","pdf":[157,157],"lines":[25,26],"issue":"A negative bound is vacuous on an empty closed set and impossible on the whole line. Require a nonnegative bound, automatic on a nonempty domain.","counterexample":"p157_l25_counterexample","correction":"exercise_3_8_22_bound"},
+    {"id":"theorem_4_1_3_iv","pdf":[164,165],"lines":[33,8],"issue":"The empty set is proper in every inhabited space. A separating clopen set must also be nonempty.","counterexample":"theorem_4_1_3_iv_counterexample","correction":"theorem_4_1_3_iv_corrected"},
+    {"id":"remark_4_1_12_ii","pdf":[168,168],"lines":[4,7],"issue":"The interval argument gives dimension one only. No matching general Brouwer theorem was located in the pinned sources and the higher-dimensional proof is not supplied here."},
+    {"id":"theorem_4_1_16","pdf":[168,168],"lines":[22,33],"issue":"The empty family in an inhabited space has universal intersection but empty union. The book requires connected sets to be nonempty.","counterexample":"theorem_4_1_16_counterexample","correction":"theorem_4_1_16_corrected"},
+    {"id":"p171_l03","pdf":[171,171],"lines":[3,5],"issue":"A large ball contains the whole connected fan. The clopen argument needs a neighborhood avoiding the common vertex.","counterexample":"p171_l03_counterexample","correction":"p171_l03_corrected"},
+    {"id":"p175_l14","pdf":[175,175],"lines":[14,17],"issue":"No disjoint pair can put a repeated point on opposite sides. The hint orders the two rationals strictly; the exercise draft uses distinct points.","counterexample":"p175_l14_counterexample","correction":"exercise_4_4_4"}
   ],
   "resolved": [
     {"id":"proposition_0_7_2","pdf":[17,17],"lines":[32,35],"reason":"The last domain symbol is read as the interval fixed in the statement. No other set is given."},
@@ -58,7 +63,11 @@
     {"id":"equation_3_13","pdf":[133,133],"lines":[48,53],"reason":"The display is labeled 13.13, but the next line cites it as 3.13. Use the latter identifier. No separate display 3.14 was supplied."},
     {"id":"proposition_3_7_10","pdf":[145,146],"lines":[19,15],"reason":"The derivative identity and the supremum of the rectangular field both carry label 3.19. The first belongs to the equivalence proof; the second is the maximum in p146_l14, used in p146_l11."},
     {"id":"exercise_3_8_17_embed","pdf":[155,155],"lines":[3,21],"reason":"Read the uniform distance as the supremum of differences of the two maps at the same argument, consistent with lines 22–28. Each individual profile is real-valued."},
-    {"id":"p157_l27","pdf":[157,157],"lines":[27,37],"reason":"The two-endpoint formula applies to bounded gaps. Retain a continuous extension on any open rays or on the whole line when the closed set is empty."}
+    {"id":"p157_l27","pdf":[157,157],"lines":[27,37],"reason":"The two-endpoint formula applies to bounded gaps. Retain a continuous extension on any open rays or on the whole line when the closed set is empty."},
+    {"id":"theorem_4_1_4","pdf":[165,165],"lines":[11,14],"reason":"Use nonempty intervals, allowing a singleton as a closed interval. Definition 4.1.1 and the subsequent subspace convention require inhabited connected sets."},
+    {"id":"example_4_2_2_i","pdf":[170,170],"lines":[31,32],"reason":"As in the introduction, the two intervals separated by the positive gap are both nonempty, so their endpoints are ordered."},
+    {"id":"example_4_2_2_iii","pdf":[170,171],"lines":[37,5],"reason":"Use the displayed closed horizontal half-segment here, distinct from the half-open segment in Example 4.1.19(ii). The non-refinement assertion requires the existence of one obstructing neighborhood."},
+    {"id":"definition_4_4_4","pdf":[175,175],"lines":[14,16],"reason":"For distinct points, the disconnection criterion corresponds to Mathlib total separation. The implication to singleton components uses the weaker total disconnectedness property."}
   ],
   "exclusions": [
     {"pdf":[8,8],"lines":[1,27],"reason":"Chapter outline, informal terminology and logical notation; the mathematical results are recorded where stated."},
@@ -82,6 +91,10 @@
     {"pdf":[137,137],"lines":[26,30],"reason":"Transition to closed-domain extension. The precise extension assertions follow separately."},
     {"pdf":[139,139],"lines":[52,57],"reason":"Motivation for the fixed-point principle and later applications."},
     {"pdf":[144,144],"lines":[80,86],"reason":"Application heading and preview of the integral formulation."},
-    {"pdf":[161,161],"lines":[72,74],"reason":"Restates the sine example and previews both assertions of Exercise 30; no additional task."}
+    {"pdf":[161,161],"lines":[72,74],"reason":"Restates the sine example and previews both assertions of Exercise 30; no additional task."},
+    {"pdf":[163,163],"lines":[1,3],"reason":"Chapter heading and outline. The interval and Euclidean comparisons are separate claims."},
+    {"pdf":[168,168],"lines":[39,41],"reason":"The informal comparison of degrees of disconnectedness specifies no ordering or invariant beyond the component decomposition, indexed separately."},
+    {"pdf":[170,170],"lines":[24,27],"reason":"Section heading and motivation for local connectedness."},
+    {"pdf":[173,173],"lines":[22,24],"reason":"Reuses the completed sine graph for the failure of the converse; the counterexample is inventoried in Example 4.3.2(i)."}
   ]
 }

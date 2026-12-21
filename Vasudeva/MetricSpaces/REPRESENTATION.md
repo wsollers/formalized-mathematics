@@ -209,5 +209,35 @@ constructions and private lemmas are not extra inventory items.
   raised to the iterate number and divided by its factorial. A constant
   unit input difference attains this bound.
 
-See `coverage/issues.json` for literal source claims that fail, their
-counterexamples, and the corrected statements used in the proofs.
+## Chapter 4
+
+- **4.1.** `Separation` keeps the two inhabited sides, their cover and
+  both cross-closure conditions. `ConnectedSpace` includes nonemptiness;
+  for a subset use `IsConnected`, equivalently a connected subtype.
+  Real intervals are inhabited `OrdConnected` sets, including singletons.
+  The discrete two values are `false` and `true`. Point components use
+  `connectedComponent`, and components inside a set use
+  `connectedComponentIn`. The finite chain is indexed from 1 through `n`.
+- **4.1–4.2.** Plane graphs use real coordinate pairs with the product
+  topology. For numerical radii `fanBall` pulls the Euclidean ball back
+  along `Complex.equivRealProdCLM.symm`. Spoke `n` has slope `1/(n+1)`;
+  away from the vertex the quotient of the two coordinates is continuous
+  and takes values in a countable set. The horizontal part excludes its
+  left endpoint in 4.1.19(ii) but includes it in 4.2.2(iii). A connected
+  open basis excludes the empty set, as in Chapter 2.
+- **4.3.** `JoinedIn` describes a path with both endpoints and image
+  constrained to the given set. No injectivity is required. Pairwise
+  joining is vacuous on the empty set; the bridge to `IsPathConnected`
+  assumes nonemptiness. Open Euclidean sets use Mathlib's inhabited
+  connectedness and path connectedness on both sides. On the completed
+  sine graph, a path touching the limiting segment must stay there:
+  nearby parameter intervals miss a height attained arbitrarily close
+  to the axis.
+- **4.4.** Separating each distinct pair by complementary open sets is
+  `TotallySeparatedSpace`; this implies `TotallyDisconnectedSpace`.
+  For the uniform distance reuse Chapter 1's `UnitCurve`. The punctured
+  Euclidean plane is `ℂ`. The rotation matrices are flattened row by row
+  into `EuclideanSpace ℝ (Fin 4)` with the induced distance.
+
+See `coverage/issues.json` for open source claims, counterexamples and
+the corrected statements used in the proofs.

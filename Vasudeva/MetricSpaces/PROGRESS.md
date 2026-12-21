@@ -41,7 +41,12 @@ records, not successful proof checks.
 | 3.7 | 32 | 1 | 2 | 35 |
 | 3.8 | 72 | 3 | 6 | 81 |
 | Chapter03, PDF 110–162, printed 103–155 | 222 | 18 | 13 | 253 |
-| Cumulative through Chapter03 | 827 | 40 | 38 | 905 |
+| 4.1 | 52 | 8 | 3 | 63 |
+| 4.2 | 11 | 3 | 1 | 15 |
+| 4.3 | 15 | 2 | 0 | 17 |
+| 4.4 | 18 | 1 | 1 | 20 |
+| Chapter04, PDF 163–176, printed 156–169 | 96 | 14 | 5 | 115 |
+| Cumulative through Chapter04 | 923 | 54 | 43 | 1020 |
 
 ## Chapter 0
 
@@ -133,5 +138,26 @@ missing root and a negative bound on an empty domain. See
 **No Lean elaboration, compilation or tests were run.** These are
 unverified proof drafts, including the extension and iteration arguments.
 
-**Next:** Chapter04, PDF 163–176, printed 156–169. Chapters 4–6 are not
+## Chapter 4
+
+The 14 rendered pages cover separations, components, local connectedness
+and paths. Inline work includes the interval cuts, two-valued maps, the
+fixed-point and endpoint cases, the completed sine graph, the two fan
+variants and their components, and path reversal and concatenation.
+Three records capture mathematical properties of the figures.
+
+All eight end exercises have drafts in ten exercise records, with 8(a–c)
+separate. Hint records include the lobe separation, restriction to a
+subset, irrational cut, affine path of continuous functions, infinitely
+many detours in the punctured plane, radial projection and the rotation
+homeomorphism.
+
+Five items remain open. Four have separate refutations and repairs:
+the clopen set and the indexing family must be nonempty, the fan ball
+must avoid the vertex, and Exercise 4 needs distinct points. The general
+finite-dimensional Brouwer fixed-point assertion in Remark 4.1.12(ii)
+has no draft proof. **Lean was not run and the proofs remain unverified.**
+No elaboration, compilation or tests were run.
+
+**Next:** Chapter05, PDF 177–207, printed 170–200. Chapters 5–6 are not
 included in the cumulative counts.
