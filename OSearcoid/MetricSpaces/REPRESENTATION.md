@@ -1,7 +1,8 @@
 # Representation
 
 Mícheál Ó Searcóid, *Metric Spaces* (2007). Modules use
-`OSearcoid.MetricSpaces.ChapterNN` or `OSearcoid.MetricSpaces.AppendixA`.
+`OSearcoid.MetricSpaces.ChapterNN`, `OSearcoid.MetricSpaces.AppendixA`
+or `OSearcoid.MetricSpaces.AppendixB`.
 Source identifiers and direct PascalCase abbreviations are paired in
 the manifest. Helpers do not add coverage. These are uncompiled drafts.
 
@@ -460,3 +461,48 @@ the manifest. Helpers do not add coverage. These are uncompiled drafts.
   a total Boolean answer function for every partial-recursive program at input
   zero. `ComputablePred.halting_problem` excludes every computable answer
   function, not the existence of a mathematical function.
+
+## Appendix B
+
+- Ordinary subsets use `Set X`. For nested membership and the absence of
+  a universal set, `ZFSet` allows the same object to be a set and an
+  element. Complements are relative to the specified ambient set.
+  A relation is a set of ordered pairs; a single-valued graph determines
+  a function on its actual domain, not an arbitrary larger type.
+- `ℕ+` indexes the counting numbers. A length `n` tuple uses `Fin n.val`,
+  shifting printed index `i` to `i - 1`; dependent products use `Set.pi`.
+  Ordinary sequences and partial sums use the same shift to `ℕ`. The
+  factorial recurrence instead has an explicit initial value at zero.
+- `WellOrderedByMinima`, `EnumerativelyOrdered` and
+  `OrderCompleteForNonemptyBoundedSets` separate three order properties.
+  The enumerative condition forces each closed bounded interval to be
+  finite: a least bad right endpoint would have a predecessor in the
+  interval. Counting intervals on each side of a fixed origin then
+  distinguishes points.
+- Extended endpoints use `EReal` and Chapter 2's `lowerEnd` and `upperEnd`.
+  Partial addition and multiplication return `none` for opposite infinite
+  summands and zero times infinity. A real interval is nonempty and
+  order-connected; a singleton is an interval, the empty set is not.
+- Chains use Chapter 11's reflexive transitive closure of overlap, plus
+  nonemptiness of the family. A path of length zero permits a singleton
+  family containing the empty set. Axis copies use Chapter 1's `Slice`;
+  replacing the first `m` coordinates means replacing exactly the indices
+  whose zero-based values are less than `m`.
+- Cardinal comparisons use embeddings and equivalences. Continuous
+  real-valued functions on `[0,1]` are determined by countably many
+  samples, while constant functions embed `ℝ` in that function space.
+  The choice principles use sequences of inhabited sets and serial
+  graphs. A dependent path can start at a later index; finite selection
+  fills the omitted prefix. For the other construction, countable choice
+  selects rows of increasing finite length, then a least unused entry
+  supplies each new term. Neither argument is a model of choice-free ZF.
+- The algebra laws require no multiplicative identity. Closure uses
+  `Submodule` and `NonUnitalSubalgebra`. Copies use order, ordered-ring
+  or linear equivalences as appropriate. Minimal spanning sets are
+  identified with independent spanning sets; the empty basis is allowed.
+- Evaluation embeds `ℝ[X]` in the real function algebra. Degree `⊥`
+  belongs to zero, and `degreeLT ℝ (n + 1)` includes degree `n`. Only a
+  positive bound admits the square counterexample. Coefficients live in
+  `ℕ →₀ ℝ`, not `ℕ → ℝ`: the monomial basis is countable, whereas the
+  full sequence space has at least continuum rank. In bounded degree,
+  the coordinates are indexed by `Fin (n + 1)`.

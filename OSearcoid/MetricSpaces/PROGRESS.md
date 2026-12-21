@@ -71,7 +71,12 @@ Counts refer to source items, not successful checks.
 | A.4–A.9: proof methods and induction | 20 | 4 | 0 | 24 |
 | A.10–A.11: existence and assumptions | 6 | 4 | 0 | 10 |
 | AppendixA, PDF 261–266 (printed 245–250) | 43 | 9 | 0 | 52 |
-| Book to date | 2192 | 46 | 75 | 2313 |
+| B.1–B.8: sets, numbers, order and intervals | 64 | 18 | 0 | 82 |
+| B.9–B.16: products, families, functions, chains and equivalence | 65 | 5 | 1 | 71 |
+| B.17–B.19: cardinality, sequences and choice | 39 | 1 | 6 | 46 |
+| B.20–B.22: algebra, isomorphisms and dimension | 50 | 0 | 3 | 53 |
+| AppendixB, PDF 267–294 (printed 251–278) | 218 | 24 | 10 | 252 |
+| **Book total** | **2410** | **70** | **85** | **2565** |
 
 ## Chapter 1
 
@@ -330,5 +335,70 @@ noncomputable example, distinct from the logical witness rule.
 No new open items. The 75 earlier gaps remain in `coverage/issues.json`.
 **Lean was not run and the proofs remain unverified.**
 
-Next: AppendixB, PDF 267–294 (printed 251–278), then reconcile the
-selected solutions at PDF 295–307 and the book totals.
+## Appendix B
+
+All 22 sections are inventoried. There is no numbered exercise list.
+The four in-text tasks have drafts: `p277_l20` (associativity of
+difference), `p287_l14` (dependent to countable choice), `p287_l19`
+(distinct terms by countable selection) and `p292_l21` (coordinate
+copies). The three selection problems introduced on PDF 285 are counted
+at the principles and theorem on PDF 286–287, not twice.
+
+Four literal claims have separate counterexamples and corrections:
+`p282_l25` (a one-member chain), `p284_l20` (the cardinality of continuous
+real functions on the unit interval), `example_b_20_11_multiplication`
+(constant polynomials) and `example_b_21_4` (all sequences versus finite
+support). Six foundational claims remain open: `p286_l29`, `p286_l34`,
+`p287_l04`, `p287_l13`, `p288_l10` and `p293_l43_choice`. The classical
+constructions do not prove independence, necessity of choice, or a bound
+on its use across the book.
+
+## Final reconciliation
+
+These disjoint counts regroup the same [manifest](coverage/manifest.json)
+records. Chapter totals above already include the selected-solution items.
+
+| Scope | Implemented | Referenced | Open | Total |
+|---|---:|---:|---:|---:|
+| In-text question records | 89 | 1 | 2 | 92 |
+| Exercise records | 344 | 0 | 2 | 346 |
+| Independent selected-solution records | 210 | 1 | 17 | 228 |
+| Other records, including distinct repairs | 1767 | 68 | 64 | 1899 |
+| **Book total** | **2410** | **70** | **85** | **2565** |
+
+There are 42 numbered in-text questions and seven unnumbered tasks.
+Subparts and separate formulations account for the larger record count.
+The two open question statements, 5.4.7 and 10.11.6, need qualifications
+for a zero-dimensional space and an empty space respectively.
+
+All 244 numbered exercises have records. The table links the 108 selected
+answers to their original exercise numbers: in chapter `c`, suffix `n`
+means `exercise_c_n` and its subparts. The chapter notes give details.
+PDF ranges include continuations; printed pages are 279–291. References
+inside an answer are not additional answers.
+
+| Chapter | Q numbers | Selected answers (suffixes) | PDF |
+|---|---|---|---|
+| [1](#chapter-1) | 1–24 | 4, 7, 12, 14–17, 19, 20, 22, 24 | 295–296 |
+| [2](#chapter-2) | 1–12 | 3, 5, 8–10 | 296–297 |
+| [3](#chapter-3) | 1–19 | 1, 4, 8, 9, 11, 15, 19 | 297–298 |
+| [4](#chapter-4) | 1–30 | 2, 5–7, 10, 12–15, 19, 22, 23, 25–27 | 298–299 |
+| [5](#chapter-5) | 1–17 | 2, 4, 9, 10, 13, 14, 16 | 299–300 |
+| [6](#chapter-6) | 1–15 | 1, 4, 6–8, 13, 14 | 300 |
+| [7](#chapter-7) | 1–23 | 2, 4, 6, 9, 11, 16, 18, 19, 21–23 | 300–302 |
+| [8](#chapter-8) | 1–26 | 1, 3, 5, 8, 9, 12–14, 18, 19, 24 | 302–303 |
+| [9](#chapter-9) | 1–14 | 1, 4, 6, 10, 11, 13 | 303–304 |
+| [10](#chapter-10) | 1–16 | 3, 5, 7, 8, 10, 14, 16 | 304–305 |
+| [11](#chapter-11) | 1–10 | 4, 5, 8, 9 | 305–306 |
+| [12](#chapter-12) | 1–26 | 2, 4, 9, 11, 12, 15, 16, 18, 20, 24, 25 | 306 |
+| [13](#chapter-13) | 1–12 | 2–4, 6, 7, 10 | 307 |
+
+Q 4.24 needs inhabited factors for the projection implication. The answer
+to Q 8.8 at PDF 302:27–36 concerns a closed graph, not a closed range;
+`exercise_8_8_graph` does not close the original exercise. These are the
+only two open exercise records. The 17 open solution claims are separate
+from exercise status. All 85 open records are in [issues](coverage/issues.json)
+with the obstructions and available repairs.
+
+No mathematical pages remain in this source pass. **Lean was not run;
+all proof scripts remain unverified.** The library remains opt-in.

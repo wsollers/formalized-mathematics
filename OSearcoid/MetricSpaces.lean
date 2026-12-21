@@ -175,3 +175,16 @@ import OSearcoid.MetricSpaces.Chapter13.Intrinsic
 import OSearcoid.MetricSpaces.AppendixA.Statements
 import OSearcoid.MetricSpaces.AppendixA.Methods
 import OSearcoid.MetricSpaces.AppendixA.Existence
+import OSearcoid.MetricSpaces.AppendixB.Sets
+import OSearcoid.MetricSpaces.AppendixB.Numbers
+import OSearcoid.MetricSpaces.AppendixB.Order
+import OSearcoid.MetricSpaces.AppendixB.Extended
+import OSearcoid.MetricSpaces.AppendixB.Families
+import OSearcoid.MetricSpaces.AppendixB.Functions
+import OSearcoid.MetricSpaces.AppendixB.Chains
+import OSearcoid.MetricSpaces.AppendixB.Cardinality
+import OSearcoid.MetricSpaces.AppendixB.Selection
+import OSearcoid.MetricSpaces.AppendixB.Algebra
+import OSearcoid.MetricSpaces.AppendixB.Copies
+import OSearcoid.MetricSpaces.AppendixB.Polynomials
+import OSearcoid.MetricSpaces.AppendixB.Dimension

@@ -74,7 +74,17 @@
     {"id":"p247_l27","pdf":[247,247],"lines":[25,28],"issue":"The empty open set prevents this proof step. Restrict the intersection test to nonempty opens; the density conclusion itself holds.","counterexample":"p247_l27_counterexample","correction":"p247_l27_corrected"},
     {"id":"p248_l11","pdf":[248,248],"lines":[11,13],"issue":"Even for a fixed enumeration, arbitrarily late tiny neighborhoods of rational poles have dense union. A Baire point and its translate give terms that do not tend to zero. The compressed construction in Q 13.2 instead has a summable majorant.","counterexample":"p248_l11_counterexample","correction":"example_13_1_13_irrational"},
     {"id":"p256_l03","pdf":[256,256],"lines":[3,5],"issue":"The zero space has an empty basis. A maximum requires a nonempty basis; the equivalence theorem covers dimension zero independently.","counterexample":"p256_l03_empty","correction":"p256_l03_nonempty"},
-    {"id":"p307_l17","pdf":[307,307],"lines":[16,19],"issue":"Two points equidistant from the first puncture can have unequal distances to the next. The first gap vanishes but the sum is positive. Use uniform summability for compatibility instead.","counterexample":"p307_l17_counterexample","correction":"p307_l16"}
+    {"id":"p307_l17","pdf":[307,307],"lines":[16,19],"issue":"Two points equidistant from the first puncture can have unequal distances to the next. The first gap vanishes but the sum is positive. Use uniform summability for compatibility instead.","counterexample":"p307_l17_counterexample","correction":"p307_l16"},
+    {"id":"p282_l25","pdf":[282,282],"lines":[25,26],"issue":"A one-entry chain has no adjacency test. The singleton family containing only the empty set is therefore chained. With at least two members a first overlap supplies an element.","counterexample":"p282_l25_counterexample","correction":"p282_l25_corrected"},
+    {"id":"p284_l20","pdf":[284,284],"lines":[19,20],"issue":"For real-valued continuous maps, restriction to a countable dense set is injective, and constant maps give the reverse size bound. The strict inequality fails.","counterexample":"p284_l20_counterexample","correction":"p284_l20_corrected"},
+    {"id":"p286_l29","pdf":[286,286],"lines":[28,33],"issue":"Separating countable selection from finite choice in ZF requires a model without countable choice. The finite construction and the Lean proof with classical choice do not give that separation."},
+    {"id":"p286_l34","pdf":[286,286],"lines":[33,35],"issue":"Independence of full choice from ZF requires a relative consistency argument in both directions, not an application of Lean's choice principle."},
+    {"id":"p287_l04","pdf":[287,287],"lines":[4,13],"issue":"The countable-carrier selector is proved, but separating dependent choice from countable choice over ZF requires a model of countable choice failing dependent choice."},
+    {"id":"p287_l13","pdf":[287,287],"lines":[12,14],"issue":"The converse separation between full and dependent choice requires a model of ZF with dependent choice and without full choice. The classical implication alone is insufficient."},
+    {"id":"p288_l10","pdf":[288,288],"lines":[6,11],"issue":"A bound on the choice strength of every argument in the volume needs a formalization relative to weak set theory. Classical Mathlib imports do not certify that bound."},
+    {"id":"example_b_20_11_multiplication","pdf":[291,291],"lines":[14,17],"issue":"The nonclosure assertion includes degree bound zero. Constants are closed under multiplication; for positive n the square of X to the n has degree 2n.","counterexample":"example_b_20_11_counterexample","correction":"example_b_20_11_corrected"},
+    {"id":"example_b_21_4","pdf":[292,292],"lines":[27,32],"issue":"The coefficient rule fails for infinite support, and the full real sequence space has uncountable rank whereas the polynomial basis is countable. Finite support gives the indicated map.","counterexample":"example_b_21_4_counterexample","correction":"example_b_21_4_corrected"},
+    {"id":"p293_l43_choice","pdf":[293,294],"lines":[42,3],"issue":"The basis construction with choice does not show that some infinite-dimensional spaces can lack bases without it. A model witnessing that failure in a weaker foundation is needed."}
   ],
   "resolved": [],
   "exclusions": [
@@ -178,6 +188,15 @@
     {"pdf":[262,263],"lines":[27,12],"reason":"Alternative English readings are grouped by arrow direction in p262_l39, p263_l03 and the equivalences p263_l04 through p263_l12, not counted again per synonym."},
     {"pdf":[263,263],"lines":[18,22],"reason":"Editorial remarks about precision; the defining two-sided subset test is p263_l14."},
     {"pdf":[265,265],"lines":[27,28],"reason":"The illustration and credit add no proposition beyond the induction principle p265_l22."},
-    {"pdf":[266,266],"lines":[37,38],"reason":"Reading recommendation for the witness rule, not a further task or mathematical claim."}
+    {"pdf":[266,266],"lines":[37,38],"reason":"Reading recommendation for the witness rule, not a further task or mathematical claim."},
+    {"pdf":[267,267],"lines":[1,19],"reason":"Epigraph, orientation and terminology. The extensionality assertion recurs as definition_b_2_1_eq."},
+    {"pdf":[267,268],"lines":[24,6],"reason":"Letter conventions and pure-set background; nested membership is modeled by ZFSet at p268_l07 and finiteness at definition_b_17_3_finite."},
+    {"pdf":[278,278],"lines":[3,4],"reason":"The book declines to assign an absolute intersection to an empty family. Source intersection laws use inhabited families, not a further equation."},
+    {"pdf":[279,279],"lines":[4,17],"reason":"Examples of abbreviated function notation, with no domains fixed or separate mathematical assertions."},
+    {"pdf":[283,283],"lines":[29,32],"reason":"No global comparison axiom is postulated; B.17.1 uses actual maps between the two types."},
+    {"pdf":[285,285],"lines":[27,33],"reason":"The three selection requests are repeated as principle_b_19_1, principle_b_19_2 and theorem_b_19_3; the two further exercises have independent records."},
+    {"pdf":[288,288],"lines":[3,10],"reason":"Authorial vocabulary for witness use and choice. The book-wide foundational assertion is recorded separately at p288_l10."},
+    {"pdf":[291,291],"lines":[28,31],"reason":"Isomorphism here is contextual rather than a new common structure. The field, order and linear copies are indexed individually."},
+    {"pdf":[294,294],"lines":[17,23],"reason":"The coordinate reduction and evaluation map are example_b_22_5 and p294_l21. A bare coordinate vector has no specified evaluation operation on real arguments; this is a type distinction, not impossibility of transporting one."}
   ]
 }
