@@ -1,4 +1,5 @@
 import Mathlib.Analysis.Analytic.IteratedFDeriv
+import Mathlib.Analysis.Normed.Group.FunctionSeries
 import Zorich.MathematicalAnalysis1.Chapter05.ComplexSeries
 import Zorich.MathematicalAnalysis1.Chapter05.TaylorProblems
 import Mathlib.Analysis.Complex.TaylorSeries
@@ -116,7 +117,135 @@ theorem theorem_5_5_1 {c : ℕ → ℂ} {r : ℝ≥0∞} (h : HasFPowerSeriesOnB
   rw [iteratedDeriv_eq_iteratedFDeriv,h.iteratedFDeriv_eq_sum_of_completeSpace]
   simp [ofScalars_apply_eq, Fintype.card_perm, nsmul_eq_mul, Nat.factorial_ne_zero]
 
--- 299:8-300:30 open claim p299_l08 | Close the all-orders termwise derivative formula throughout the disk, including the equal-radius proof for the derived series and uniform inner-disk tail bound.
+section TermwiseDerivatives
+open scoped NNReal
+
+def derivedCoefficients (c : ℕ → ℂ) (n : ℕ) := ((n+1 : ℕ) : ℂ) * c (n+1)
+
+private theorem derivedRadius (c : ℕ → ℂ) :
+    (ofScalars ℂ (derivedCoefficients c)).radius = (ofScalars ℂ c).radius := by
+  apply le_antisymm
+  · apply ENNReal.le_of_forall_nnreal_lt
+    intro r inside
+    have majorant := (ofScalars ℂ (derivedCoefficients c)).summable_norm_mul_pow inside
+    apply (ofScalars ℂ c).le_radius_of_summable
+    rw [← summable_nat_add_iff 1]
+    apply Summable.of_nonneg_of_le (fun n => by positivity) _ (majorant.mul_right (r : ℝ))
+    intro n
+    rw [ofScalars_norm, ofScalars_norm, derivedCoefficients, norm_mul, Complex.norm_natCast,
+      pow_succ, ← mul_assoc]
+    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
+      (le_mul_of_one_le_left (norm_nonneg _) (by simp)) (by positivity)) (by positivity)
+  · apply (ofScalars ℂ c).radius_le_radius_derivSeries.trans
+    apply radius_le_of_le
+    intro n
+    rw [ofScalars_norm, norm_apply_eq_norm_coef]
+    have atOne := ((ofScalars ℂ c).derivSeries.coeff n).le_opNorm (1 : ℂ)
+    simpa only [derivSeries_coeff_one, coeff_ofScalars, nsmul_eq_mul, norm_one, mul_one,
+      derivedCoefficients] using atOne
+
+-- On the diagonal the same polynomial gives the derivative, with no division by zero.
+def powerSecant (c : ℕ → ℂ) (a : ℂ) (n : ℕ) (points : ℂ × ℂ) :=
+  c (n+1) * ∑ i ∈ Finset.range (n+1), (points.1-a)^i * (points.2-a)^(n+1-1-i)
+
+private theorem uniformPowerSecants (c : ℕ → ℂ) (a : ℂ) {r : ℝ≥0}
+    (inside : (r : ℝ≥0∞) < (ofScalars ℂ c).radius) :
+    TendstoUniformlyOn (fun N points => ∑ n ∈ Finset.range N, powerSecant c a n points)
+      (fun points => ∑' n, powerSecant c a n points) atTop
+      (Metric.closedBall a (r : ℝ) ×ˢ Metric.closedBall a (r : ℝ)) := by
+  rw [← derivedRadius c] at inside
+  apply tendstoUniformlyOn_tsum_nat (f := powerSecant c a)
+    ((ofScalars ℂ (derivedCoefficients c)).summable_norm_mul_pow inside)
+  rintro n ⟨u,v⟩ ⟨left,right⟩
+  have first : ‖u-a‖ ≤ (r : ℝ) := by simpa [Metric.mem_closedBall, dist_eq_norm] using left
+  have second : ‖v-a‖ ≤ (r : ℝ) := by simpa [Metric.mem_closedBall, dist_eq_norm] using right
+  rw [ofScalars_norm, derivedCoefficients, norm_mul, Complex.norm_natCast, powerSecant, norm_mul]
+  calc
+    _ ≤ ‖c (n+1)‖ * ∑ _i ∈ Finset.range (n+1), (r : ℝ)^n := by
+      apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
+      apply (norm_sum_le _ _).trans
+      apply Finset.sum_le_sum
+      intro i inRange
+      have index := Finset.mem_range.mp inRange
+      rw [norm_mul, norm_pow, norm_pow]
+      apply (mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) first i)
+        (pow_le_pow_left₀ (norm_nonneg _) second (n+1-1-i)) (by positivity) (by positivity)).trans
+      rw [← pow_add, show i+(n+1-1-i) = n by omega]
+    _ = _ := by simp; ring
+
+private theorem differentiateOnDisk {c : ℕ → ℂ} {a : ℂ} {R : ℝ≥0∞}
+    (expansion : HasFPowerSeriesOnBall f (ofScalars ℂ c) a R) :
+    HasFPowerSeriesOnBall (deriv f) (ofScalars ℂ (derivedCoefficients c)) a R := by
+  refine ⟨by rw [derivedRadius]; exact expansion.r_le, expansion.r_pos, ?_⟩
+  intro offset offsetInside
+  let z := a + offset
+  have pointInside : z ∈ Metric.eball a R := by
+    simpa [z, Metric.mem_eball, edist_eq_enorm_sub] using offsetInside
+  obtain ⟨r,nearer,inside⟩ := ENNReal.lt_iff_exists_nnreal_btwn.mp
+    (show edist z a < R from pointInside)
+  have neighborhood : Metric.closedBall a (r : ℝ) ∈ 𝓝 z :=
+    Metric.closedBall_mem_nhds_of_mem (by rw [← Metric.eball_coe]; exact nearer)
+  have uniform := uniformPowerSecants c a (inside.trans_le expansion.r_le)
+  have continuousSum := uniform.continuousOn (Frequently.of_forall (by
+    intro N
+    apply Continuous.continuousOn
+    unfold powerSecant
+    fun_prop))
+  have secantLimit := (continuousSum.continuousAt (prod_mem_nhds neighborhood neighborhood)).tendsto
+  have approach : Tendsto id (𝓝[≠] z) (𝓝 z) := tendsto_id.mono_left nhdsWithin_le_nhds
+  have varyFirst : Tendsto (fun u : ℂ => (u,z)) (𝓝[≠] z) (𝓝 (z,z)) :=
+    approach.prodMk_nhds tendsto_const_nhds
+  have sumAt (u : ℂ) (inDisk : u ∈ Metric.eball a R) :
+      HasSum (fun n => c n * (u-a)^n) (f u) := by
+    simpa only [ofScalars_apply_eq, smul_eq_mul] using expansion.hasSum_sub inDisk
+  have derivative : HasDerivAt f (∑' n, powerSecant c a n (z,z)) z := by
+    apply (p298_l17 f z _).1.mpr
+    apply (secantLimit.comp varyFirst).congr'
+    filter_upwards [mem_nhdsWithin_of_mem_nhds (Metric.isOpen_eball.mem_nhds pointInside),
+      self_mem_nhdsWithin] with u inDisk distinct
+    have different : u-a ≠ z-a := by simpa using (show u ≠ z from distinct)
+    have quotient := ((sumAt u inDisk).sub (sumAt z pointInside)).div_const (u-z)
+    have shifted := (hasSum_nat_add_iff' 1).mpr quotient
+    simp only [Finset.sum_range_one, pow_zero, mul_one, sub_self, zero_div, sub_zero] at shifted
+    change (∑' n, powerSecant c a n (u,z)) = (f u-f z)/(u-z)
+    rw [← shifted.tsum_eq]
+    apply tsum_congr
+    intro n
+    simp only [powerSecant, geom₂_sum different, sub_sub_sub_cancel_right, mul_div_assoc, ← mul_sub]
+  have diagonal (n : ℕ) : powerSecant c a n (z,z) = derivedCoefficients c n * offset^n := by
+    simp only [powerSecant, geom_sum₂_self, z, add_sub_cancel_left, Nat.add_sub_cancel,
+      derivedCoefficients]
+    ring
+  have converges := (ofScalars ℂ (derivedCoefficients c)).summable
+    (Metric.eball_subset_eball (by rw [derivedRadius]; exact expansion.r_le) offsetInside)
+  rw [show deriv f (a+offset) = _ from derivative.deriv]
+  simpa only [diagonal, ofScalars_apply_eq, smul_eq_mul] using converges.hasSum
+
+-- 299:8-300:30 claim TermwisePowerDerivatives | Uniform control of secants gives the derivative on the whole disk; iterate without shrinking the radius.
+theorem p299_l08 {c : ℕ → ℂ} {a : ℂ} {R : ℝ≥0∞}
+    (expansion : HasFPowerSeriesOnBall f (ofScalars ℂ c) a R) :
+    (ofScalars ℂ (derivedCoefficients c)).radius = (ofScalars ℂ c).radius ∧
+    (∀ r : ℝ≥0, (r : ℝ≥0∞) < R →
+      TendstoUniformlyOn (fun N points => ∑ n ∈ Finset.range N, powerSecant c a n points)
+        (fun points => ∑' n, powerSecant c a n points) atTop
+        (Metric.closedBall a (r : ℝ) ×ˢ Metric.closedBall a (r : ℝ))) ∧
+    ∀ k : ℕ, HasFPowerSeriesOnBall (iteratedDeriv k f)
+      (ofScalars ℂ (fun n => ((n+k).descFactorial k : ℂ) * c (n+k))) a R := by
+  refine ⟨derivedRadius c, fun _ inside => uniformPowerSecants c a (inside.trans_le expansion.r_le), ?_⟩
+  intro k
+  induction k with
+  | zero => simpa using expansion
+  | succ k previous =>
+    have next : (fun n => ((n+(k+1)).descFactorial (k+1) : ℂ) * c (n+(k+1))) =
+        derivedCoefficients (fun n => ((n+k).descFactorial k : ℂ) * c (n+k)) := by
+      funext n
+      rw [derivedCoefficients, Nat.descFactorial_succ, show n+(k+1)-k = n+1 by omega,
+        show n+(k+1) = n+1+k by omega, Nat.cast_mul, mul_assoc]
+    rw [iteratedDeriv_succ, next]
+    exact differentiateOnDisk previous
+
+end TermwiseDerivatives
+
 -- 300:31-39 definition LocalComplexSeries | Analyticity is a local convergent complex expansion.
 abbrev p300_l31 (f : ℂ → ℂ) (z : ℂ) := AnalyticAt ℂ f z
 
@@ -293,6 +422,7 @@ abbrev ComplexDifferential := @p298_l17
 abbrev ComplexDifferentiation := @example_5_5_16
 abbrev ShiftedPolynomialRate := @p298_l40
 abbrev PowerSeriesSmooth := @theorem_5_5_1
+abbrev TermwisePowerDerivatives := @p299_l08
 abbrev LocalComplexSeries := @p300_l31
 abbrev PowerSeriesInterior := @p300_l40
 abbrev ComplexTaylorNeighborhood := @corollary_5_5_1_a
