@@ -70,7 +70,11 @@
     {"id":"p240_l53","pdf":[240,240],"lines":[52,56],"issue":"Completeness is supplied independently by the lp instance. The Hölder pairing alone does not prove that all bounded functionals are represented with equality of norms; a surjective isometry is still missing."},
     {"id":"p306_l53","pdf":[306,306],"lines":[52,55],"issue":"The displayed index set is reversed. Opposite scalar values cancel at one half, giving zero instead of the indicated unit contribution. Sum over surviving coordinates.","counterexample":"p306_l53_counterexample","correction":"p306_l53_corrected"},
     {"id":"p306_l58_all","pdf":[306,306],"lines":[58,58],"issue":"Distinctness forces a nonempty set of changes, not a proper set of changes. A single coordinate can already change.","counterexample":"p306_l53_counterexample","correction":"p238_l39"},
-    {"id":"p306_l58","pdf":[306,306],"lines":[58,59],"issue":"Every coordinate can vanish at the interior weight. Use a changed coordinate instead: it vanishes at that weight but makes a nonzero contribution at an endpoint. The question itself has a separate proof.","counterexample":"p306_l53_counterexample","correction":"p306_l58_corrected"}
+    {"id":"p306_l58","pdf":[306,306],"lines":[58,59],"issue":"Every coordinate can vanish at the interior weight. Use a changed coordinate instead: it vanishes at that weight but makes a nonzero contribution at an endpoint. The question itself has a separate proof.","counterexample":"p306_l53_counterexample","correction":"p306_l58_corrected"},
+    {"id":"p247_l27","pdf":[247,247],"lines":[25,28],"issue":"The empty open set prevents this proof step. Restrict the intersection test to nonempty opens; the density conclusion itself holds.","counterexample":"p247_l27_counterexample","correction":"p247_l27_corrected"},
+    {"id":"p248_l11","pdf":[248,248],"lines":[11,13],"issue":"Even for a fixed enumeration, arbitrarily late tiny neighborhoods of rational poles have dense union. A Baire point and its translate give terms that do not tend to zero. The compressed construction in Q 13.2 instead has a summable majorant.","counterexample":"p248_l11_counterexample","correction":"example_13_1_13_irrational"},
+    {"id":"p256_l03","pdf":[256,256],"lines":[3,5],"issue":"The zero space has an empty basis. A maximum requires a nonempty basis; the equivalence theorem covers dimension zero independently.","counterexample":"p256_l03_empty","correction":"p256_l03_nonempty"},
+    {"id":"p307_l17","pdf":[307,307],"lines":[16,19],"issue":"Two points equidistant from the first puncture can have unequal distances to the next. The first gap vanishes but the sum is positive. Use uniform summability for compatibility instead.","counterexample":"p307_l17_counterexample","correction":"p307_l16"}
   ],
   "resolved": [],
   "exclusions": [
@@ -155,6 +159,18 @@
     {"pdf":[237,237],"lines":[34,37],"reason":"Finite dimensionality is the base predicate for 12.10.2. Its three equivalences are indexed under ii, iii and iv."},
     {"pdf":[240,240],"lines":[29,40],"reason":"The sketches carry no additional scale or interpolation data. Their open regions are indexed as p240_l29 and p240_l40."},
     {"pdf":[241,241],"lines":[3,11],"reason":"Chapter recap; the four normed-space conditions and all other conclusions are already indexed."},
-    {"pdf":[306,306],"lines":[5,74],"reason":"Repeated conclusions use Q 12.2, 12.4, 12.9, 12.11, 12.12, 12.15, 12.16, 12.18, 12.20, 12.24 and 12.25. Independent steps and the Q 12.24 answer defects are indexed separately. PDF 307 starts Chapter 13."}
+    {"pdf":[306,306],"lines":[5,74],"reason":"Repeated conclusions use Q 12.2, 12.4, 12.9, 12.11, 12.12, 12.15, 12.16, 12.18, 12.20, 12.24 and 12.25. Independent steps and the Q 12.24 answer defects are indexed separately. PDF 307 starts Chapter 13."},
+    {"pdf":[243,243],"lines":[1,22],"reason":"Heading, epigraph and motivation. The comparison convention is definition_13_1_2_stronger and doubles as criterion 13.1.1(ii)."},
+    {"pdf":[245,245],"lines":[17,18],"reason":"The starting predicate of 13.1.3 is p078_l14, compared with mutual inclusion in definition_13_1_2_equivalent."},
+    {"pdf":[246,246],"lines":[28,30],"reason":"The inverse criterion is indexed with exercise_13_3."},
+    {"pdf":[248,248],"lines":[6,8],"reason":"The general countable intersection assertion is exercise_13_2."},
+    {"pdf":[248,248],"lines":[14,25],"reason":"Recap of 13.1.3, 13.1.11 and Q 13.7, already indexed."},
+    {"pdf":[249,249],"lines":[26,31],"reason":"Both uniform pullback criteria are indexed as the two parts of Q 13.4."},
+    {"pdf":[250,251],"lines":[29,11],"reason":"Recap of the implications from uniform comparison and the five additional transfers under 13.2.7."},
+    {"pdf":[252,252],"lines":[11,14],"reason":"The two Lipschitz pullback criteria are indexed with Q 13.6."},
+    {"pdf":[253,253],"lines":[14,32],"reason":"Repeated transfers follow through 13.3.2, 13.2.7 and 13.1.3. Boundedness and the new subspace assertion are indexed separately."},
+    {"pdf":[258,258],"lines":[16,18],"reason":"The set-theoretic comparison points to B.17.2, outside this unit. The metric question and both pictured maps are indexed here."},
+    {"pdf":[259,259],"lines":[24,31],"reason":"Recap of the three comparisons. The additional compact-space observation is p259_l28."},
+    {"pdf":[307,307],"lines":[3,56],"reason":"Repeated conclusions are indexed with Q 13.2, 13.3, 13.4, 13.6, 13.7 and 13.10. The independent steps and failed upper bound have separate records. Sequential indexing permits repetitions; the empty family is treated separately."}
   ]
 }

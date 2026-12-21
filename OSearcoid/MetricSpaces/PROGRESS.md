@@ -63,7 +63,11 @@ Counts refer to source items, not successful checks.
 | Chapter 12 exercises | 35 | 0 | 0 | 35 |
 | Chapter 12 independent selected-solution claims | 24 | 1 | 3 | 28 |
 | Chapter12, PDF 221–242 (printed 205–226), 306 (290) | 209 | 3 | 12 | 224 |
-| Book to date | 1954 | 28 | 71 | 2053 |
+| 13.1–13.6, including separate repairs | 156 | 9 | 3 | 168 |
+| Chapter 13 exercises | 24 | 0 | 0 | 24 |
+| Chapter 13 independent selected-solution claims | 15 | 0 | 1 | 16 |
+| Chapter13, PDF 243–260 (printed 227–244), 307 (291) | 195 | 9 | 4 | 208 |
+| Book to date | 2149 | 37 | 75 | 2261 |
 
 ## Chapter 1
 
@@ -292,5 +296,23 @@ and three claims in the Q 12.24 answer. Counterexamples and corrected
 claims are linked in `coverage/issues.json`. **Lean was not run and the
 proofs remain unverified.**
 
-Next: Chapter13, PDF 243–260 (printed 227–244); selected solutions begin
-at PDF 307 line 3. Chapter 13 and Appendices A–B are not yet inventoried.
+## Chapter 13
+
+All eight in-text questions (13.1.8, 13.1.10, 13.1.11, 13.2.5–13.2.7,
+13.4.2 and 13.6.5) and Q 13.1–13.12 have drafts. The 24 exercise
+records separate both parts of Q 13.4–13.6 and 13.12, the three
+intervals in Q 13.8 and 13.11, and three comparisons plus two
+generalizations in Q 13.9. The latter extend the line and plane
+obstructions to all higher dimensions, not arbitrary pairs of
+dimensions. PDF 307:3–56 covers Q 13.2, 13.3, 13.4, 13.6, 13.7 and 13.10.
+
+Four literal claims remain open, none an exercise. The open-set
+intersection test needs a nonempty open set, basis lengths can form
+the empty set, and the uncompressed irrational series and a proposed
+single-coordinate upper bound fail. See `coverage/issues.json` for
+counterexamples and repairs. **Lean was not run and the proofs remain
+unverified.**
+
+Next: AppendixA, PDF 261–266 (printed 245–250), then AppendixB,
+PDF 267–294 (printed 251–278). Reconcile all selected solutions after
+the last appendix.

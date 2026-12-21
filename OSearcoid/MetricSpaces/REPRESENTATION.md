@@ -407,3 +407,32 @@ coverage. These are uncompiled drafts.
   entries using Lean's total inverse. The surviving coordinates in
   12.11.1 are those with **nonzero** interpolated value. The answer
   to Q 12.24 requires distinguishing these from their complement.
+
+## Chapter 13
+
+- Metric comparisons use explicit source and target instances. A
+  stronger source admits a continuous, uniformly continuous or
+  Lipschitz identity into the target. `TopologicallyEquivalent` is the
+  Chapter 4 equality of open families. Space equivalences instead allow
+  any bijection; `Homeomorph`, `UniformEquiv` and two positive bounds
+  on an `Equiv` distinguish the three cases. Subsets carry induced
+  metrics. Connectedness still includes the empty set.
+- The counting numbers start at zero in Lean: the discrete ball
+  centered at the first index is centered at zero. The series uses
+  weight `2⁻⁽ⁿ⁺¹⁾` at index `n`. Whole-space members have constant zero
+  clearance cost. A geometric majorant controls the compressed sum;
+  the uncompressed reciprocal series is treated separately. Complete
+  metrizability is expressed by a homeomorphic complete copy and by
+  a countable intersection in any isometric dense completion.
+- Finite products use a nonempty finite index type. The estimates
+  retain exact coordinate distances only for conserving metrics;
+  the comparison results specify when uniform equivalence suffices.
+  Real or complex norms are explicit `IsNorm` witnesses over `RCLike`,
+  converted to normed structures locally for linear map theorems.
+- In Q 13.9 a puncture distinguishes the line. To distinguish the
+  plane, encode two coordinates by a complex number and compare
+  images of opposite points on a cap in the higher-dimensional space.
+  A continuous logarithm of a nowhere-zero difference would violate
+  the antipodal condition on the unit circle. Q 13.12 uses Chapter 12
+  variation, taking the extended infimum before passing to real
+  distances under the hypothesis of a finite path for every pair.
