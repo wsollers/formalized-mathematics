@@ -286,8 +286,56 @@ theorem exercise_5_7_5_k_pole (m : ℕ) (p : 0 < ellipticPoly k x) (q : x^2-a �
   cases m <;> simp only [Pi.pow_apply,Pi.mul_apply,Pi.one_apply,Nat.cast_zero,Nat.cast_succ,Nat.add_sub_cancel,pow_zero,pow_succ] <;>
     field_simp <;> ring_nf <;> rw [s] <;> ring
 
--- 348:66-77 open claim p348_l66 | Finish the lowering for a=0,1,1/k² where the usual highest pole coefficient vanishes.
--- 348:78-88 open exercise exercise_5_7_5_l | Full Legendre reduction needs a linear combination in general, not necessarily a single canonical integral; branch-point and conjugate poles remain.
+-- At a simple root of T(z) = z(1-z)(1-k²z), the old leading term
+-- vanishes. Cancel z-a once and use (1-2m)T'(a) instead.
+private theorem exceptionalRoot (modulus : k ∈ Ioo 0 1)
+    (exceptional : a = 0 ∨ a = 1 ∨ a = 1 / k^2) :
+    a * (1 - a) * (1 - k^2 * a) = 0 ∧ 1 - 2 * (1 + k^2) * a + 3 * k^2 * a^2 ≠ 0 := by
+  have squarePositive := sq_pos_of_pos modulus.1
+  have squareSmall : k^2 < 1 := by nlinarith [modulus.1, modulus.2]
+  rcases exceptional with rfl | rfl | rfl
+  · norm_num
+  · constructor
+    · simp
+    · linarith
+  · constructor
+    · rw [mul_one_div_cancel squarePositive.ne', sub_self, mul_zero]
+    · field_simp
+      linarith
+
+-- 348:66-77 Lower a pole of order m+1 to order at most m. At m=0
+-- the remainder is a linear combination of the two basic power integrands.
+theorem p348_l66 (m : ℕ) (modulus : k ∈ Ioo 0 1)
+    (exceptional : a = 0 ∨ a = 1 ∨ a = 1 / k^2) :
+    let order := (m : ℝ) + 1
+    let coefficient := (1 - 2 * order) * (1 - 2 * (1 + k^2) * a + 3 * k^2 * a^2)
+    let remainder := fun z => (2 - 2 * order) * (3 * k^2 * a - (1 + k^2)) +
+      (3 - 2 * order) * k^2 * (z - a)
+    coefficient ≠ 0 ∧ ∀ x : ℝ, 0 < ellipticPoly k x → x^2 - a ≠ 0 →
+      HasDerivAt (fun t => t * p345_l05 k t / (t^2 - a)^(m+1))
+        (coefficient / ((x^2 - a)^(m+1) * p345_l05 k x) +
+          remainder (x^2) / ((x^2 - a)^m * p345_l05 k x)) x := by
+  intro order coefficient remainder
+  obtain ⟨root, simple⟩ := exceptionalRoot modulus exceptional
+  have orderPositive : 1 ≤ order := by
+    dsimp [order]
+    exact le_add_of_nonneg_left (Nat.cast_nonneg m)
+  refine ⟨mul_ne_zero (by linarith : 1 - 2 * order ≠ 0) simple, ?_⟩
+  intro x realBranch offPole
+  have radicalPositive : 0 < p345_l05 k x := sqrt_pos.mpr realBranch
+  have numerator :
+      (ellipticPoly k x + x^2 * (2*k^2*x^2 - (1+k^2))) * (x^2 - a) -
+          2 * order * x^2 * ellipticPoly k x =
+        (x^2 - a) * (coefficient + (x^2 - a) * remainder (x^2)) := by
+    dsimp only [ellipticPoly, coefficient, remainder]
+    linear_combination -2 * order * root
+  convert! exercise_5_7_5_k_pole (m+1) realBranch offPole using 1
+  rw [Nat.cast_succ, show (m : ℝ) + 1 = order from rfl, numerator,
+    pow_succ (x^2 - a) (m+1), pow_succ (x^2 - a) m]
+  field_simp
+  ring
+
+-- 348:78-88 open exercise exercise_5_7_5_l | The exceptional real poles now lower; conjugate poles and assembly of the full Legendre reduction remain.
 -- 348:89-93 exercise CubicLegendreChart | For x=√3 tan² φ−1, k²=(2+√3)/4, the transformed radical after clearing cos⁴ φ is the first-kind kernel at 2φ.
 theorem exercise_5_7_5_m (h : cos x ≠ 0) :
     (1+(√3*tan x^2-1)^3)*cos x^4 =
@@ -339,6 +387,7 @@ abbrev RadicalParity := @exercise_5_7_5_h
 abbrev NegativeLeadingParameter := @exercise_5_7_5_j_obstruction
 abbrev EllipticPowerRecurrence := @exercise_5_7_5_k_power
 abbrev EllipticPoleRecurrence := @exercise_5_7_5_k_pole
+abbrev ExceptionalPoleRecurrence := @p348_l66
 abbrev CubicLegendreChart := @exercise_5_7_5_m
 abbrev TrigonometricLegendreCharts := @exercise_5_7_5_n
 
