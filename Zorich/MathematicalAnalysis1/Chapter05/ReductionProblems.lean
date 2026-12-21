@@ -426,6 +426,7 @@ theorem p348_l89 :
   have firstKindRate := hasDerivWithinAt_univ.mp (normalized.2.2.2.1 angle (mem_univ _))
   apply HasDerivAt.hasDerivWithinAt
   convert! (firstKindRate.comp x angleRate).div_const (√(√3)) using 1
+  dsimp only
   rw [radical]
   field_simp <;> ring
 
