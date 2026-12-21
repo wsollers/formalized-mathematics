@@ -8,3 +8,15 @@ import Copson.MetricSpaces.Chapter01.Decimals
 import Copson.MetricSpaces.Chapter01.RealModels
 import Copson.MetricSpaces.Chapter01.Convergence
 import Copson.MetricSpaces.Chapter01.Mappings
+import Copson.MetricSpaces.Chapter02.MetricLaws
+import Copson.MetricSpaces.Chapter02.Compression
+import Copson.MetricSpaces.Chapter02.Subsets
+import Copson.MetricSpaces.Chapter02.RealLines
+import Copson.MetricSpaces.Chapter02.ComplexSpaces
+import Copson.MetricSpaces.Chapter02.Holder
+import Copson.MetricSpaces.Chapter02.Minkowski
+import Copson.MetricSpaces.Chapter02.IntegralBounds
+import Copson.MetricSpaces.Chapter02.Sequences
+import Copson.MetricSpaces.Chapter02.PowerSequences
+import Copson.MetricSpaces.Chapter02.Exercises
+import Copson.MetricSpaces.Chapter02.LimitMetric

@@ -1,7 +1,7 @@
 # Representation
 
 E. T. Copson, *Metric Spaces* (1968). The `Copson` library is opt-in.
-Chapter 1 uses `Copson.MetricSpaces.Chapter01`. Each source declaration
+Chapters use `Copson.MetricSpaces.ChapterNN`. Each source declaration
 has a direct PascalCase abbreviation. Internal constructions are not
 additional coverage. See `SOURCE.md` for the visual row convention.
 
@@ -54,3 +54,38 @@ additional coverage. See `SOURCE.md` for the visual row convention.
   and its extended radius. The continuation region is connected and
   open and properly contains the disc; the geometric series gives a
   concrete finite-positive-radius instance.
+
+## Chapter 2
+
+- `IsMetric` tests a curried real-valued function. Only separation and
+  the common-origin triangle law are inputs. Symmetry and nonnegativity
+  are proved, then `metricOfLaws` builds a `MetricSpace`. The converse
+  and the open-ball characterization allow several distances on one
+  carrier without changing global instances. `EquivalentMetrics`
+  compares open sets, not distances.
+- `Diameter` is `Metric.ediam` in `ℝ≥0∞`, including zero on the empty
+  set. `SetDistance` is the real `sInf` of `Set.image2 dist A B`,
+  not the Hausdorff metric. Real `IsLUB` and `IsGLB` statements require
+  nonempty distance sets. Exercise 7 keeps Chapter 1's strict inclusion.
+- `EReal` has two endpoints. The signed, angular and square-root
+  coordinates are separate functions. Exercise 5 proves both one-sided
+  limits and the joint limit using the product of `atTop` and `atBot`.
+  In contrast the complex plane has just one added point; use Chapter 1's
+  `spherePoint` and `Chord`. `Fin n` coordinates correspond to positions
+  1 through n. The real dimension comparison is a linear isometry.
+- `Real.HolderConjugate` encodes the reciprocal relation and positivity.
+  The two equality repairs require a nonzero second array, not positivity
+  of every entry; a zero first array is allowed. Integrals use Lebesgue
+  measure restricted to the real points strictly between ordered `EReal`
+  endpoints. Endpoints have measure zero. `MemLp` expresses finite
+  power integrals and measurability; signs need only hold almost everywhere.
+- `RCLike` covers real and complex entries. The weighted metric uses all
+  sequences, with index zero representing position one for both values
+  and weights. `lp` at infinity or at `ENNReal.ofReal p` gives the other
+  two carriers. Membership and the formula for the actual metric are
+  stated explicitly. Positive real exponents in the power space exceed one.
+- Exercise 3 uses functions on `Icc a b` itself. `projIcc` only supplies
+  a total argument for `derivWithin`, taken relative to the interval.
+  The continuous derivative trace and value at the left endpoint form
+  injective data, including for a degenerate interval. The quadratic
+  product in Exercise 6 uses `WithLp` for metric spaces, not vector spaces.
