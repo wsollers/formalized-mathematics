@@ -102,3 +102,16 @@ import OSearcoid.MetricSpaces.Chapter08.Infinity
 import OSearcoid.MetricSpaces.Chapter08.Projection
 import OSearcoid.MetricSpaces.Chapter08.Operators
 import OSearcoid.MetricSpaces.Chapter08.Differentiation
+import OSearcoid.MetricSpaces.Chapter09.Uniform
+import OSearcoid.MetricSpaces.Chapter09.Growth
+import OSearcoid.MetricSpaces.Chapter09.Examples
+import OSearcoid.MetricSpaces.Chapter09.Cantor
+import OSearcoid.MetricSpaces.Chapter09.Lipschitz
+import OSearcoid.MetricSpaces.Chapter09.Linear
+import OSearcoid.MetricSpaces.Chapter09.Slopes
+import OSearcoid.MetricSpaces.Chapter09.Unions
+import OSearcoid.MetricSpaces.Chapter09.Products
+import OSearcoid.MetricSpaces.Chapter09.Contractions
+import OSearcoid.MetricSpaces.Chapter09.RealExercises
+import OSearcoid.MetricSpaces.Chapter09.Images
+import OSearcoid.MetricSpaces.Chapter09.Evaluation

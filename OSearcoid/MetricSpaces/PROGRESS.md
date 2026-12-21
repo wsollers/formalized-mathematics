@@ -46,7 +46,11 @@ Counts refer to source items, not successful checks.
 | Chapter 8 ancillary exercise definition | 1 | 0 | 0 | 1 |
 | Chapter 8 independent selected-solution claims | 25 | 0 | 3 | 28 |
 | Chapter08, PDF 142–163 (printed 125–146), 302–303 (286–287) | 202 | 4 | 7 | 213 |
-| Book to date | 1231 | 24 | 34 | 1289 |
+| 9.1–9.9 and recap, including separate repairs | 121 | 1 | 9 | 131 |
+| Chapter 9 exercises | 22 | 0 | 0 | 22 |
+| Chapter 9 independent selected-solution claims | 14 | 0 | 2 | 16 |
+| Chapter09, PDF 164–180 (printed 147–163), 303–304 (287–288) | 157 | 1 | 11 | 169 |
+| Book to date | 1388 | 25 | 45 | 1458 |
 
 ## Chapter 1
 
@@ -205,5 +209,23 @@ answer's closed-graph version have drafts. Q 8.24 has an independent
 interval-integral proof. See `coverage/issues.json` for locators.
 **Lean was not run and the proofs remain unverified.**
 
-Next: Chapter09, PDF 164–180 (printed 147–163); selected solutions
-begin at PDF 303 line 57. Chapters 9–13 and Appendices A–B are not yet inventoried.
+## Chapter 9
+
+Sections 9.1–9.9, Q 9.2.4, Q 9.2.6 and both readings of Q 9.9.3
+are inventoried. All Q 9.1–9.14 have drafts. The 22 exercise records
+separate three domains in Q 9.3, four classes in Q 9.8, three
+conclusions in Q 9.9 and both implications of Q 9.10. PDF 303:57–304:11
+supplies selected answers to Q 9.1, 9.4, 9.6, 9.10, 9.11 and 9.13.
+
+Eleven source claims remain open, none an exercise. The pictured
+curve lacks data to verify the two lobe areas. Other issues concern
+strict diameter control, the full range versus a compact subset's
+image, signed slopes and interval scope, an empty minimum, two
+strict inequalities on diagonal pairs, the recap's missing ambient
+continuity, an empty evaluation family and division by vector
+outputs. Separate drafts give counterexamples or corrected statements;
+see `coverage/issues.json`. **Lean was not run and the proofs remain
+unverified.**
+
+Next: Chapter10, PDF 181–206 (printed 165–190); selected solutions
+begin at PDF 304 line 12. Chapters 10–13 and Appendices A–B are not yet inventoried.

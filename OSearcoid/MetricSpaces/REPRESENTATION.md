@@ -268,3 +268,32 @@ coverage. These are uncompiled drafts.
   metric, not a norm involving derivatives. Q 8.24 uses
   `TendstoUniformlyOn` and the interval fundamental theorem of calculus;
   on a singleton `HasDerivWithinAt` does not assert uniqueness.
+
+## Chapter 9
+
+- `UniformContinuousOn` uses two inputs in the subset. In contrast,
+  Theorem 9.1.5 requires continuity on the entire ambient space.
+  `CompactSpace` agrees with boundedness plus Chapter 7's
+  nearest-point property. A proper subspace here means one satisfying
+  `ProperSpace`, not necessarily a strict subset.
+- The Cantor parametrization concatenates finite covers of radii
+  `reciprocal n = 1/(n+1)`. Positions start at zero, and repeated
+  balls retain their positions. `Real.ofDigits` assigns ternary digit
+  two to membership and zero otherwise. The modulus belongs to the
+  inverse on the image, not to the membership encoding.
+- The chapter's Lipschitz constants are positive reals; `controlsOn`
+  restricts both inputs. The self-map definition of strong contraction
+  permits zero as well. Q 9.9.3 separates the literal all-pairs
+  quantifier from strict decrease on distinct pairs. Iteration uses
+  `Function.iterate` and includes the identity at index zero.
+- Conserving product metrics use `definition_1_6_2` and a local metric
+  instance. Q 9.6 uses a one-factor product of the positive ray,
+  with the metric pulled back along inversion. Q 9.8 uses isometric
+  embeddings, not necessarily surjections. Q 9.9 inverts only on the
+  range and does not assume continuity of the forward map.
+- Linear maps use `RCLike` scalars. Area is the signed interval
+  integral on `C(Segment, ℝ)`, using the earlier clamping convention.
+  Interval derivatives are within the interval, including endpoints.
+  Q 9.10 uses `BMap` for the original functions and Mathlib's bounded
+  continuous maps for evaluation on the family, so even the empty
+  family is allowed. Q 9.12–9.13 retain Chapter 7's `UniformLimit`.
