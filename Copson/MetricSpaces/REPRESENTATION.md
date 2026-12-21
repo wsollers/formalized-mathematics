@@ -161,3 +161,37 @@ additional coverage. See `SOURCE.md` for the visual row convention.
   to the symmetric angular integral with its normalization explicit.
   Exercise 12 uses the corresponding metric in each coordinate, and
   the exact completeness criterion accounts for either factor being empty.
+
+## Chapter 5
+
+- `Separated` requires both cross-intersections with closure to vanish.
+  Complete normality of metric spaces gives the equivalent `SeparatedNhds`
+  formulation. This does not require a positive `SetDistance`. The
+  criterion with disjoint ambient **closed** sets fails for the punctured
+  line. It works for closed subsets; Exercise 6 only requires disjointness
+  on the subset and works in general.
+- Use `IsPreconnected` for absence of a nontrivial separation, following
+  the visible clopen and closed-cover criteria. It permits the empty
+  set. `IsConnected` adds nonemptiness, needed when asserting existence
+  of a component. This is a translation convention, not a reconstruction
+  of the missing folio. `LinkedIn` compares subtype points; `Components`
+  collects `connectedComponentIn` only at members. `IsTotallyDisconnected`
+  restricts preconnected subsets to subsingletons. Products use `WithLp`
+  for the sum and quadratic distances and the ordinary pair metric for max.
+- Intervals are `OrdConnected` sets of reals. Extended extrema are taken
+  in `EReal` after coercion. A half-open interval needs ordered, distinct
+  endpoints to be neither open nor closed. Bisection starts at index zero
+  (position one) with ordered endpoints; interchange the closed sets if
+  needed. A step can retain either endpoint, so the proved bounds use
+  `Monotone` and `Antitone`, distinct from the strict Chapter 1 terminology.
+  The two zero cuts refute strictness of the update rule alone, not the
+  conditional under the impossible hypothesis of a disjoint nonempty
+  closed partition of the real line.
+- Open components include the whole line. Countability includes finite
+  families. In the unit interval `volume.real` measures component length.
+  `lengthBand` takes the first reciprocal threshold with denominator at
+  least two, so even the whole unit interval belongs to the first band.
+  The natural rank counts predecessors; sorting its range enumerates
+  infinite families without gaps. A point chosen in each interval orders
+  ties, with an all-points comparison. The affine transform of `Real.tanh`
+  carries components to components. Isolation uses Chapter 3's ball test.

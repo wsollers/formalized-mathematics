@@ -25,7 +25,14 @@
     {"id":"p061_l12","pdf":[61,61],"lines":[12,13],"issue":"Alternation between zero and one stays within two of zero without being Cauchy.","counterexample":"p061_l12_counterexample","correction":"p061_l12_corrected"},
     {"id":"p061_l17","pdf":[61,61],"lines":[17,17],"issue":"A double-tolerance bound for a single tolerance does not imply convergence to that approximating limit.","counterexample":"p061_l17_counterexample","correction":"p061_l12_corrected"},
     {"id":"exercise_4_10_hint","pdf":[66,66],"lines":[23,24],"issue":"Moving reciprocal singletons are Cauchy but their raw tail intersection is empty. Taking closure of each tail union yields the required limit.","counterexample":"exercise_4_10_hint_counterexample","correction":"exercise_4_10"},
-    {"id":"exercise_4_12_iii","pdf":[67,67],"lines":[13,14],"issue":"An empty factor makes the product complete independently of the other factor.","counterexample":"exercise_4_12_iii_counterexample","correction":"exercise_4_12_iii_corrected"}
+    {"id":"exercise_4_12_iii","pdf":[67,67],"lines":[13,14],"issue":"An empty factor makes the product complete independently of the other factor.","counterexample":"exercise_4_12_iii_counterexample","correction":"exercise_4_12_iii_corrected"},
+    {"id":"p068_l31","pdf":[68,69],"lines":[31,2],"issue":"Printed p. 63 is missing between PDF 68 (62) and PDF 69 (64). The proof of p068_l30 breaks off mid-sentence. Its visible statement has an independent proof. The preceding context for the argument at the top of PDF 69 is unavailable; no unseen claim or definition is reconstructed."},
+    {"id":"p069_l36","pdf":[69,69],"lines":[36,38],"issue":"Global disjointness of the two closed sets is too strong: the punctured line is disconnected with connected closure. The same step cannot justify the argument at PDF 70 lines 13–19; p070_l11 has an independent proof. See also exercise_5_6 for relative disjointness.","counterexample":"p069_l36_counterexample","correction":"p069_l36_corrected"},
+    {"id":"p072_l21","pdf":[72,72],"lines":[21,22],"issue":"Under the visible no-separation criteria the empty set qualifies but has no component. The missing folio cannot settle a separate nonemptiness convention.","counterexample":"p072_l21_counterexample","correction":"p072_l21_corrected"},
+    {"id":"p073_l20","pdf":[73,73],"lines":[20,22],"issue":"Both half-open forms are empty for coincident endpoints. The two corrected assertions p073_l20_left and p073_l20_right use strictly ordered endpoints.","counterexample":"p073_l20_counterexample","correction":"p073_l20_left"},
+    {"id":"p074_l04","pdf":[74,74],"lines":[4,4],"issue":"Bisection need not strictly increase the lower endpoint. The cut at zero with midpoint assigned to the right retains the lower endpoint at the first step. The weak bound is proved for ordered initial endpoints.","counterexample":"p074_l04_counterexample","correction":"p074_l04_corrected"},
+    {"id":"p074_l05","pdf":[74,74],"lines":[5,5],"issue":"Bisection need not strictly decrease the upper endpoint. Assigning the midpoint to the left retains it. The weak bound is proved for ordered initial endpoints.","counterexample":"p074_l05_counterexample","correction":"p074_l05_corrected"},
+    {"id":"p075_l11_shapes","pdf":[75,75],"lines":[11,13],"issue":"The three displayed shapes omit the whole line, which is itself open and has one component.","counterexample":"p075_l11_counterexample","correction":"p075_l11_corrected"}
   ],
   "exclusions": [
     {"pdf":[8,8],"lines":[2,14],"reason":"A partial bibliographic transition and discussion of scope. The discontinuity itself is recorded as p007_l25."},
@@ -38,6 +45,8 @@
     {"pdf":[40,41],"lines":[1,36],"reason":"Visually compared both pairs of scans. The same mathematical content on printed 34–35 is inventoried under PDF 38–39; the argument resumes on PDF 42."},
     {"pdf":[42,42],"lines":[22,27],"reason":"Notational variants and a restatement of the interior criterion already covered on PDF 36–38."},
     {"pdf":[44,44],"lines":[21,24],"reason":"Letter conventions for open and closed sets only."},
-    {"pdf":[58,58],"lines":[27,28],"reason":"The change of letter style distinguishes classes from representatives. It adds no second notion of distance."}
+    {"pdf":[58,58],"lines":[27,28],"reason":"The change of letter style distinguishes classes from representatives. It adds no second notion of distance."},
+    {"pdf":[72,72],"lines":[4,4],"reason":"The reference to a later proof is navigational. All three product metrics and the continuous-image claim are inventoried here."},
+    {"pdf":[74,75],"lines":[36,2],"reason":"The maximality description repeats p072_l20. Separation, coverage and the interval conclusion have distinct entries."}
   ]
 }

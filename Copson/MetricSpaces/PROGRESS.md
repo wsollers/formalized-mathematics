@@ -36,7 +36,13 @@ refutations and repairs, not their aliases or helpers.
 | 63–65 (through section 37) | 20 | 2 | 0 | 22 |
 | 65–67 (exercises) | 38 | 0 | 2 | 40 |
 | Chapter04, PDF 52–67 (printed 46–61) | 149 | 7 | 9 | 165 |
-| Book to date | 598 | 36 | 26 | 660 |
+| 68–69 (printed 62 and 64) | 21 | 0 | 2 | 23 |
+| 70–72 | 32 | 1 | 1 | 34 |
+| 73–74 | 40 | 5 | 3 | 48 |
+| 75 | 23 | 0 | 1 | 24 |
+| 76 (including exercises) | 12 | 0 | 0 | 12 |
+| Chapter05, PDF 68–76 (printed 62, 64–71) | 128 | 6 | 7 | 141 |
+| Book to date | 726 | 42 | 33 | 801 |
 
 Chapter 1, sections 1–12: the scan has no exercises, problems, hints or
 solutions in this unit. The lettered set identities and numbered field
@@ -91,6 +97,20 @@ theorem and two inferences from fixed-error approximations. Each has
 a counterexample and a repair in `coverage/issues.json`. The corrected
 approximation argument addresses both fixed-error inferences.
 
-Next: Chapter05, PDF 68–76 (printed 62, 64–71). The missing printed
-page 63 is a Chapter05 source gap as specified in `SOURCE.md`.
+Chapter 5: all nine available pages were inspected. **Printed p. 63
+is missing between PDF 68 and 69.** The open-set separation proof is
+cut off on printed 62; its statement is visible and has an independent
+draft proof. The argument on printed 64 is recorded only as visible.
+The missing context remains open (`p068_l31`); nothing on printed 63
+was inferred. All eight exercises on PDF 76 have complete draft proofs:
+ten questions or subparts, plus the metric in Exercise 7. No separate
+solutions or hints occur in this unit.
+
+Six further records remain open: the ambient disjoint closed cover
+criterion, the one-component claim for an empty set, unrestricted
+half-open intervals, two strict bisection monotonicity claims, and
+the interval list omitting the whole line. The ledgers distinguish
+counterexamples and corrected statements from their originals.
+
+Next: Chapter06, PDF 77–89 (printed 72–84).
 **Lean was not run; all drafts are unverified.**

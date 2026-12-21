@@ -47,3 +47,14 @@ import Copson.MetricSpaces.Chapter04.RampFormula
 import Copson.MetricSpaces.Chapter04.Hyperspace
 import Copson.MetricSpaces.Chapter04.RadialMeans
 import Copson.MetricSpaces.Chapter04.Hardy
+import Copson.MetricSpaces.Chapter05.Separation
+import Copson.MetricSpaces.Chapter05.Criteria
+import Copson.MetricSpaces.Chapter05.Unions
+import Copson.MetricSpaces.Chapter05.Components
+import Copson.MetricSpaces.Chapter05.DisconnectedExamples
+import Copson.MetricSpaces.Chapter05.Intervals
+import Copson.MetricSpaces.Chapter05.Bisection
+import Copson.MetricSpaces.Chapter05.OpenComponents
+import Copson.MetricSpaces.Chapter05.LengthOrder
+import Copson.MetricSpaces.Chapter05.Compression
+import Copson.MetricSpaces.Chapter05.Exercises

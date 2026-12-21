@@ -25,6 +25,12 @@ to reconstruct the missing material. PDF 7 also breaks off after a display:
 PDF 8 starts mid-discussion. Front matter (1–4) and index (148–149) serve
 as navigation.
 
+Chapter 05 inspection: PDF 68 ends in the proof of the open-set
+separation test. Its statement is visible; the draft gives an independent
+proof. PDF 69 starts with an argument about a disconnected ambient space.
+No heading, definition, statement or intervening argument from printed
+63 is inferred. The break is `p068_l31` in the coverage ledgers.
+
 `pNNN_lNN` identifies a starting PDF page and visual line. Count nonempty
 rows from 1 including running heads, folios, headings and displays; a
 display with stacked indices or fractions counts once, as do a folio and
