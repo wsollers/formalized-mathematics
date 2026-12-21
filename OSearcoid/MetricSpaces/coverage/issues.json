@@ -1,0 +1,21 @@
+{
+  "open": [
+    {"id":"p026_l14","pdf":[26,26],"lines":[10,15],"issue":"The graph labels a gap of 0.5525 without specifying the functions or certifying a maximizer. The general uniform metric is proved, not the illustrated decimal."},
+    {"id":"p027_l17","pdf":[27,27],"lines":[17,46],"issue":"The displayed ancestry is partial. Paths give upper bounds, but omitted ancestors preclude proving minimality or the asserted strict lower bound for the third pair. The independent countermodel p027_l16 is not historical data."},
+    {"id":"p036_l46","pdf":[36,36],"lines":[45,46],"issue":"Keeping the ordinary scalar norm on the rational field contradicts prime-adic homogeneity. The matching prime-adic scalar absolute value gives the coherent reading.","counterexample":"p036_l46_counterexample","correction":"example_1_7_7"},
+    {"id":"p037_l29","pdf":[37,37],"lines":[28,31],"issue":"An empty basis has no coefficient at which a maximum can occur. Adjoining zero preserves the nonempty case and handles the zero vector space.","counterexample":"p037_l29_counterexample","correction":"question_1_7_10"}
+  ],
+  "resolved": [],
+  "exclusions": [
+    {"pdf":[20,21],"lines":[1,9],"reason":"Heading, epigraph and empirical motivation; plane geometry is covered by p021_l10 and example_1_1_8."},
+    {"pdf":[24,24],"lines":[34,42],"reason":"Rounded axis labels are illustrative, without exact coordinate assignments. The exponential metric comparisons are indexed as p024_l30."},
+    {"pdf":[26,26],"lines":[59,60],"reason":"Forward reference to a later extension result, not a new construction here."},
+    {"pdf":[27,27],"lines":[47,52],"reason":"Motivation for profiles; the recovery formulas and their limitation are indexed on PDF 28."},
+    {"pdf":[30,30],"lines":[29,36],"reason":"Introduction to isometry; the mathematical identification is covered by example_1_4_2."},
+    {"pdf":[31,31],"lines":[35,42],"reason":"Preview of theorem_1_5_1 and a later application."},
+    {"pdf":[32,32],"lines":[28,35],"reason":"Motivation for comparing product metrics; the nonconserving example is exercise_1_20."},
+    {"pdf":[35,35],"lines":[3,18],"reason":"Motivating compatibility conditions are the explicit hypotheses of example_1_7_8."},
+    {"pdf":[37,38],"lines":[32,6],"reason":"Summary and heading repeat prior statements."},
+    {"pdf":[295,295],"lines":[1,6],"reason":"Heading and epigraph. The eleven relevant selected solutions are linked in PROGRESS.md; only independent additional claims receive separate entries."}
+  ]
+}
