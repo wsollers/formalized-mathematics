@@ -1,6 +1,8 @@
 import Zorich.MathematicalAnalysis1.Chapter08.Rank
 import Mathlib.LinearAlgebra.QuadraticForm.Signature
 import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+import Mathlib.Analysis.Calculus.DSlope
+import Mathlib.Analysis.Calculus.LHopital
 
 namespace Zorich.MathematicalAnalysis1.Chapter08
 noncomputable section
@@ -153,6 +155,139 @@ theorem exercise_8_6_5 (f : Point m → Point n) (x : Point m) (h : ContDiffAt �
   have j : LinearIndependent ℝ v := LinearIndependent.of_comp (fderiv ℝ f y).range.subtype hy
   simpa [p523_l10,A] using j.fintype_card_le_finrank
 
+-- The coefficient of the square at the critical point is half the second
+-- derivative. In one variable the quotient rule for limits suffices.
+private def squareCoefficient (f : ℝ → ℝ) (a : ℝ) :=
+  Function.update (fun x => (f x - f a) / (x - a)^2) a (deriv (deriv f) a / 2)
+
+private theorem squareCoefficientContinuous (f : ℝ → ℝ) (a : ℝ)
+    (smooth : ContDiffAt ℝ 3 f a) (stationary : deriv f a = 0) :
+    ContinuousAt (squareCoefficient f a) a := by
+  have second : DifferentiableAt ℝ (deriv f) a :=
+    (smooth.derivWithin (m := 1) (by norm_num)).differentiableAt one_ne_zero
+  apply continuousAt_update_same.mpr
+  apply HasDerivAt.lhopital_zero_nhdsNE (f' := deriv f) (g' := fun x => 2 * (x - a))
+  · filter_upwards [(smooth.eventually (by norm_num)).filter_mono nhdsWithin_le_nhds] with x regular
+    exact (regular.differentiableAt (by norm_num)).hasDerivAt.sub_const _
+  · filter_upwards with x
+    simpa using (((hasDerivAt_id' x).sub_const a).fun_pow 2)
+  · filter_upwards [self_mem_nhdsWithin] with x distinct
+    exact mul_ne_zero two_ne_zero (sub_ne_zero.mpr distinct)
+  · simpa using (smooth.continuousAt.tendsto.mono_left nhdsWithin_le_nhds).sub_const (f a)
+  · simpa using (((tendsto_id : Tendsto id (𝓝 a) (𝓝 a)).mono_left nhdsWithin_le_nhds).sub_const a).pow 2
+  · apply ((hasDerivAt_iff_tendsto_slope.mp second.hasDerivAt).div_const 2).congr'
+    filter_upwards with x
+    rw [slope_def_field, stationary, sub_zero, div_div, mul_comm (x - a)]
+
+private theorem scalarMorseCoordinate (f : ℝ → ℝ) (a sign : ℝ)
+    (smooth : ContDiffAt ℝ 3 f a) (stationary : deriv f a = 0)
+    (positive : 0 < sign * (deriv (deriv f) a / 2)) :
+    ∃ coordinate : ℝ → ℝ, coordinate a = 0 ∧ ContDiffAt ℝ 1 coordinate a ∧
+      deriv coordinate a ≠ 0 ∧ ∀ᶠ x in 𝓝 a, coordinate x ^ 2 = sign * (f x - f a) := by
+  let coefficient := squareCoefficient f a
+  let scale := fun x => Real.sqrt (sign * coefficient x)
+  let coordinate := fun x => (x - a) * scale x
+  have atCenter : coefficient a = deriv (deriv f) a / 2 := by simp [coefficient, squareCoefficient]
+  have continuousCoefficient : ContinuousAt coefficient a := squareCoefficientContinuous f a smooth stationary
+  have scalePositive : 0 < sign * coefficient a := by rwa [atCenter]
+  have scaleContinuous : ContinuousAt scale a := (continuousAt_const.mul continuousCoefficient).sqrt
+  have coordinateDerivative : HasDerivAt coordinate (scale a) a := by
+    apply hasDerivAt_iff_tendsto_slope.mpr
+    apply (scaleContinuous.tendsto.mono_left nhdsWithin_le_nhds).congr'
+    filter_upwards [self_mem_nhdsWithin] with x distinct
+    have nonzero := sub_ne_zero.mpr (show x ≠ a from distinct)
+    simp [slope_def_field, coordinate, nonzero]
+  have centerScale : scale a ≠ 0 := (Real.sqrt_pos.2 scalePositive).ne'
+  obtain ⟨U, within, openU, center⟩ := _root_.mem_nhds_iff.mp
+    (inter_mem (smooth.eventually (by norm_num))
+      ((continuousAt_const.mul continuousCoefficient).eventually (lt_mem_nhds scalePositive)))
+  have signedPositive (x) (inside : x ∈ U) : 0 < sign * coefficient x := (within inside).2
+  have regular (x) (inside : x ∈ U) : ContDiffAt ℝ 3 f x := (within inside).1
+  have away (x : ℝ) (distinct : x ≠ a) : coefficient =ᶠ[𝓝 x] fun y => (f y - f a) / (y - a)^2 := by
+    filter_upwards [isOpen_ne.mem_nhds distinct] with y different
+    exact Function.update_of_ne different _ _
+  have scaleDifferentiable (x) (inside : x ∈ U) (distinct : x ≠ a) : DifferentiableAt ℝ scale x := by
+    have quotient : DifferentiableAt ℝ coefficient x :=
+      ((((regular x inside).differentiableAt (by norm_num)).sub_const (f a)).div
+        ((differentiableAt_id.sub_const a).pow 2) (pow_ne_zero _ (sub_ne_zero.mpr distinct))).congr_of_eventuallyEq
+          (away x distinct)
+    exact (quotient.const_mul sign).sqrt (signedPositive x inside).ne'
+  have square (x) (inside : x ∈ U) : coordinate x ^ 2 = sign * (f x - f a) := by
+    have scaleSquare : scale x ^ 2 = sign * coefficient x := Real.sq_sqrt (signedPositive x inside).le
+    rw [show coordinate x = (x - a) * scale x from rfl, mul_pow, scaleSquare]
+    by_cases distinct : x = a
+    · simp [distinct]
+    rw [(away x distinct).self_of_nhds]
+    field_simp [sub_ne_zero.mpr distinct]
+  have differentiable (x) (inside : x ∈ U) : DifferentiableAt ℝ coordinate x := by
+    by_cases distinct : x = a
+    · subst x; exact coordinateDerivative.differentiableAt
+    exact (differentiableAt_id.sub_const a).mul (scaleDifferentiable x inside distinct)
+  -- Differentiate the square off the center. Cancelling x-a gives a
+  -- continuous expression in the divided difference of f' even at a.
+  have derivativeFormula (x) (inside : x ∈ U) :
+      deriv coordinate x = sign * dslope (deriv f) a x / (2 * scale x) := by
+    have nonzeroScale : scale x ≠ 0 := (Real.sqrt_pos.2 (signedPositive x inside)).ne'
+    apply (eq_div_iff (mul_ne_zero two_ne_zero nonzeroScale)).mpr
+    by_cases distinct : x = a
+    · subst x
+      rw [coordinateDerivative.deriv, dslope_same]
+      have scaleSquare : scale a ^ 2 = sign * (deriv (deriv f) a / 2) := by
+        simpa only [atCenter] using Real.sq_sqrt scalePositive.le
+      nlinarith
+    have squareRule : HasDerivAt (fun y => coordinate y ^ 2) (sign * deriv f x) x :=
+      (((regular x inside).differentiableAt (by norm_num)).hasDerivAt.sub_const
+        (f a) |>.const_mul sign).congr_of_eventuallyEq
+          (Eventually.mono (openU.mem_nhds inside) fun y membership => square y membership)
+    have equality := ((differentiable x inside).hasDerivAt.fun_pow 2).unique squareRule
+    norm_num only [coordinate, Nat.cast_ofNat, Nat.reduceSub, pow_one] at equality
+    rw [dslope_of_ne _ distinct, slope_def_field, stationary, sub_zero]
+    field_simp [sub_ne_zero.mpr distinct]
+    linear_combination equality
+  have continuousDerivative : ContinuousOn (deriv coordinate) U := by
+    have continuousScale : ContinuousOn scale U := by
+      intro x inside
+      by_cases distinct : x = a
+      · subst x; exact scaleContinuous.continuousWithinAt
+      exact (scaleDifferentiable x inside distinct).continuousAt.continuousWithinAt
+    have continuousSlope : ContinuousOn (dslope (deriv f) a) U := by
+      intro x inside
+      have derivativeRegular := ((regular x inside).derivWithin (m := 1) (by norm_num)).differentiableAt one_ne_zero
+      by_cases distinct : x = a
+      · subst x; exact (continuousAt_dslope_same.mpr derivativeRegular).continuousWithinAt
+      exact ((continuousAt_dslope_of_ne distinct).mpr derivativeRegular.continuousAt).continuousWithinAt
+    exact ((continuousOn_const.mul continuousSlope).div (continuousOn_const.mul continuousScale)
+      (fun x inside => mul_ne_zero two_ne_zero (Real.sqrt_pos.2 (signedPositive x inside)).ne')).congr
+        derivativeFormula
+  have smoothCoordinate : ContDiffOn ℝ 1 coordinate U := by
+    rw [show (1 : ℕ∞ω) = 0 + 1 from rfl, contDiffOn_succ_iff_deriv_of_isOpen openU]
+    exact ⟨fun x inside => (differentiable x inside).differentiableWithinAt,
+      by simp, contDiffOn_zero.mpr continuousDerivative⟩
+  exact ⟨coordinate, by simp [coordinate], smoothCoordinate.contDiffAt (openU.mem_nhds center),
+    coordinateDerivative.deriv.symm ▸ centerScale, Eventually.mono (openU.mem_nhds center)
+      fun x membership => square x membership⟩
+
+-- 536:45 Direct one-dimensional Morse reduction, with the critical value retained.
+theorem exercise_8_6_6_a (f : ℝ → ℝ) (a : ℝ) (smooth : ContDiffAt ℝ 3 f a)
+    (stationary : deriv f a = 0) (nondegenerate : deriv (deriv f) a ≠ 0) :
+    ∃ U V inverse coordinate, a ∈ U ∧ (0 : ℝ) ∈ V ∧ definition_8_6_1 1 V U inverse coordinate ∧
+      inverse 0 = a ∧ ∀ y ∈ V, f (inverse y) = f a + if 0 < deriv (deriv f) a then y^2 else -(y^2) := by
+  let sign : ℝ := if 0 < deriv (deriv f) a then 1 else -1
+  have positive : 0 < sign * (deriv (deriv f) a / 2) := by
+    unfold sign; split <;> linarith
+  obtain ⟨coordinate, origin, regular, nonzero, square⟩ :=
+    scalarMorseCoordinate f a sign smooth stationary positive
+  obtain ⟨U, V, inverse, source, target, within, chart, _⟩ := theorem_8_6_1 (p := 1)
+    square regular one_ne_zero (scalarUnit _ nonzero)
+  obtain ⟨openU, openV, forward, backward, left, right, smoothForward, smoothBackward⟩ := chart
+  refine ⟨U, V, inverse, coordinate, source, origin ▸ target,
+    ⟨openV, openU, backward, forward, right, left, smoothBackward, smoothForward⟩,
+    by rw [← origin, left source], ?_⟩
+  intro y inside
+  have identity : coordinate (inverse y) ^ 2 = sign * (f (inverse y) - f a) := within (backward inside)
+  rw [right inside] at identity
+  by_cases minimum : 0 < deriv (deriv f) a <;> simp [sign, minimum] at identity ⊢ <;> linarith
+
 -- 536:48-48 The cubic has vanishing second derivative at zero.
 theorem exercise_8_6_6_b_i : deriv (deriv (fun x : ℝ => x^3)) 0=0 := by
   have e : deriv (fun x : ℝ => x^3) = fun x => 3*x^2 := by funext x;simpa using ((hasDerivAt_id' x).pow 3).deriv
@@ -234,6 +369,7 @@ abbrev CoordinateExpression := @exercise_8_6_4_d
 abbrev PointRankFailure := @exercise_8_6_4_e_obstruction
 abbrev FibreHint := @hint_8_6_4_e
 abbrev RankLowerSemicontinuity := @exercise_8_6_5
+abbrev OneDimensionalMorse := @exercise_8_6_6_a
 abbrev CubicDegeneracy := @exercise_8_6_6_b_i
 abbrev ReciprocalPhaseFailure := @exercise_8_6_6_b_ii
 abbrev DampedSineDegeneracy := @exercise_8_6_6_b_iii
