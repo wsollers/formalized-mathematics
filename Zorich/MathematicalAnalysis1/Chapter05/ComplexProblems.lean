@@ -212,15 +212,18 @@ abbrev exercise_5_5_7_b := @FormalMultilinearSeries.changeOrigin_radius
 abbrev exercise_5_5_7_c := @HasFPowerSeriesOnBall.changeOrigin
 
 -- 307:54-308:11 open claim p307_l54 | Identify the scalar binomial coefficients in 7(a) with the formal changeOrigin series and justify their absolute convergence for the ordered input of 7(b,c).
--- 308:13-14 exercise JoukowskiFoci | For z on a circle of radius >1 the sum of distances of z+1/z to ±2 is constant.
-theorem exercise_5_5_8_a (z : ℂ) (h : 1 < ‖z‖) :
+private lemma joukowskiFocalSum (z : ℂ) (nonzero : z ≠ 0) :
     ‖z+z⁻¹-2‖+‖z+z⁻¹+2‖ = 2*(‖z‖+‖z‖⁻¹) := by
-  have k : z ≠ 0 := norm_pos_iff.mp (by linarith)
   rw [show z+z⁻¹-2 = (z-1)^2/z by field_simp <;> ring,
       show z+z⁻¹+2 = (z+1)^2/z by field_simp <;> ring,norm_div,norm_div,norm_pow,norm_pow]
-  have u : ‖z-1‖^2+‖z+1‖^2 = 2*(‖z‖^2+1) := by
+  have sumOfSquares : ‖z-1‖^2+‖z+1‖^2 = 2*(‖z‖^2+1) := by
     simp only [← normSq_eq_norm_sq,normSq_apply,sub_re,sub_im,add_re,add_im,one_re,one_im]; ring
-  rw [← add_div,u]; field_simp <;> ring
+  rw [← add_div,sumOfSquares]; field_simp <;> ring
+
+-- 308:13-14 exercise JoukowskiFoci | For z on a circle of radius >1 the sum of distances of z+1/z to ±2 is constant.
+theorem exercise_5_5_8_a (z : ℂ) (outside : 1 < ‖z‖) :
+    ‖z+z⁻¹-2‖+‖z+z⁻¹+2‖ = 2*(‖z‖+‖z‖⁻¹) :=
+  joukowskiFocalSum z (norm_pos_iff.mp (by linarith))
 
 -- 308:15-16 exercise SquaredJoukowski | The new foci are zero and four and opposite inputs are identified.
 theorem exercise_5_5_8_b (z : ℂ) :
@@ -237,7 +240,104 @@ theorem exercise_5_5_8_c (z a : ℂ) :
     simp only [← normSq_eq_norm_sq,normSq_apply,sub_re,sub_im,add_re,add_im]; ring
   linarith
 
--- 308:13-18 open claim p308_l13 | Prove surjectivity and traversal counts in 8(a–c); the focal identities give containment but not parametrization.
+private lemma complexSquareRoot (w : ℂ) : ∃ z : ℂ, z^2 = w := by
+  by_cases zero : w = 0
+  · exact ⟨0, by simp [zero]⟩
+  exact ⟨_, p287_l29 2 (by decide) zero 0⟩
+
+private lemma joukowskiPreimage (w : ℂ) : ∃ z : ℂ, z ≠ 0 ∧ z + z⁻¹ = w := by
+  obtain ⟨root, discriminant⟩ := complexSquareRoot (w^2 - 4)
+  let z := (w + root) / 2
+  have quadratic : z^2 + 1 = w * z := by
+    unfold z
+    linear_combination discriminant / 4
+  have nonzero : z ≠ 0 := by
+    intro zero
+    simp [zero] at quadratic
+  refine ⟨z, nonzero, mul_right_cancel₀ nonzero ?_⟩
+  rw [add_mul, inv_mul_cancel₀ nonzero, ← sq, quadratic]
+
+private lemma uniqueCirclePreimage (r : ℝ) (outside : 1 < r) (w : ℂ)
+    (onEllipse : ‖w-2‖ + ‖w+2‖ = 2*(r+r⁻¹)) :
+    ∃! z : ℂ, ‖z‖ = r ∧ z + z⁻¹ = w := by
+  obtain ⟨z, nonzero, image⟩ := joukowskiPreimage w
+  have positive : 0 < r := by linarith
+  have radiusPositive := norm_pos_iff.mpr nonzero
+  rw [← image, joukowskiFocalSum z nonzero] at onEllipse
+  have radii : ‖z‖ + ‖z‖⁻¹ = r + r⁻¹ := by linarith
+  -- The two roots are reciprocal. Only one can lie on the outer circle.
+  have alternatives : (‖z‖ - r) * (‖z‖ * r - 1) = 0 := by
+    calc
+      _ = ‖z‖ * r * ((‖z‖ + ‖z‖⁻¹) - (r + r⁻¹)) := by field_simp <;> ring
+      _ = 0 := by rw [radii, sub_self, mul_zero]
+  have preimage : ∃ x : ℂ, ‖x‖ = r ∧ x + x⁻¹ = w := by
+    rcases mul_eq_zero.mp alternatives with outer | inner
+    · exact ⟨z, sub_eq_zero.mp outer, image⟩
+    refine ⟨z⁻¹, ?_, by rw [inv_inv, add_comm, image]⟩
+    rw [norm_inv, ← one_div, div_eq_iff radiusPositive.ne', mul_comm]
+    exact (sub_eq_zero.mp inner).symm
+  obtain ⟨x, radius, value⟩ := preimage
+  refine ⟨x, ⟨radius, value⟩, ?_⟩
+  rintro y ⟨otherRadius, otherValue⟩
+  have xNonzero : x ≠ 0 := norm_pos_iff.mp (by rwa [radius])
+  have yNonzero : y ≠ 0 := norm_pos_iff.mp (by rwa [otherRadius])
+  have roots : (y - x) * (y*x - 1) = 0 := by
+    calc
+      _ = y*x*((y+y⁻¹) - (x+x⁻¹)) := by field_simp <;> ring
+      _ = 0 := by rw [value, otherValue, sub_self, mul_zero]
+  rcases mul_eq_zero.mp roots with same | reciprocal
+  · exact sub_eq_zero.mp same
+  have product := congrArg (fun u : ℂ => ‖u‖) (sub_eq_zero.mp reciprocal)
+  simp only [norm_mul, otherRadius, radius, norm_one] at product
+  nlinarith
+
+-- 308:13-18 claim EllipseTraversal | The outer circle covers the first ellipse once; squaring pairs exactly opposite points on each centered ellipse.
+theorem p308_l13 (r : ℝ) (outside : 1 < r) :
+    (∀ w : ℂ, ‖w-2‖ + ‖w+2‖ = 2*(r+r⁻¹) ↔
+      ∃! z : ℂ, ‖z‖ = r ∧ z + z⁻¹ = w) ∧
+    2*‖(2 : ℂ)‖ < 2*(r+r⁻¹) ∧
+    (∀ (a : ℂ) (length : ℝ), 2*‖a‖ < length → ∀ w : ℂ,
+      ‖w‖ + ‖w-a^2‖ = length^2/2 - ‖a‖^2 ↔
+        ∃ z : ℂ, z ≠ -z ∧ ∀ u : ℂ,
+          (‖u-a‖ + ‖u+a‖ = length ∧ u^2 = w) ↔ u = z ∨ u = -z) := by
+  constructor
+  · intro w
+    refine ⟨uniqueCirclePreimage r outside w, ?_⟩
+    rintro ⟨z, ⟨radius, rfl⟩, _⟩
+    rw [exercise_5_5_8_a z (by rwa [radius]), radius]
+  constructor
+  · have positive : 0 < r := by linarith
+    have gap : 0 < (r-1)^2/r := div_pos (sq_pos_of_pos (by linarith)) positive
+    rw [show (r-1)^2/r = r+r⁻¹-2 by field_simp <;> ring] at gap
+    norm_num
+    linarith
+  intro a length nondegenerate w
+  constructor
+  · intro focalSum
+    obtain ⟨z, square⟩ := complexSquareRoot w
+    rw [← square, exercise_5_5_8_c] at focalSum
+    have onEllipse : ‖z-a‖ + ‖z+a‖ = length := by
+      have positive : 0 < length := by linarith [norm_nonneg a]
+      have equalSquares : (‖z-a‖ + ‖z+a‖)^2 = length^2 := by linarith
+      rcases sq_eq_sq_iff_eq_or_eq_neg.mp equalSquares with same | negative
+      · exact same
+      linarith [norm_nonneg (z-a), norm_nonneg (z+a)]
+    have distinct : z ≠ -z := by
+      intro equal
+      have zero : z = 0 := by linear_combination equal / 2
+      simp only [zero, zero_sub, norm_neg, zero_add] at onEllipse
+      linarith
+    refine ⟨z, distinct, fun u => ⟨fun point =>
+      sq_eq_sq_iff_eq_or_eq_neg.mp (point.2.trans square.symm), ?_⟩⟩
+    rintro (same | opposite)
+    · subst u
+      exact ⟨onEllipse, square⟩
+    rw [opposite, neg_sq, show -z-a = -(z+a) by ring, show -z+a = -(z-a) by ring,
+      norm_neg, norm_neg, add_comm ‖z+a‖]
+    exact ⟨onEllipse, square⟩
+  rintro ⟨z, _, fiber⟩
+  obtain ⟨onEllipse, square⟩ := (fiber z).mpr (Or.inl rfl)
+  rw [← square, exercise_5_5_8_c, onEllipse]
 
 abbrev PolygonBound := @exercise_5_5_1_a
 abbrev FocalLocus := @exercise_5_5_1_b
@@ -272,6 +372,7 @@ abbrev RecenteredSum := @exercise_5_5_7_c
 abbrev JoukowskiFoci := @exercise_5_5_8_a
 abbrev SquaredJoukowski := @exercise_5_5_8_b
 abbrev SquaredCenteredEllipse := @exercise_5_5_8_c
+abbrev EllipseTraversal := @p308_l13
 
 end
 end Zorich.MathematicalAnalysis1.Chapter05
