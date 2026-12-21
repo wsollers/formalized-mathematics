@@ -591,7 +591,177 @@ theorem p261_l17 {n : ℕ} (X Y : Fin n → ℝ) (hx : ∀ i, 0 ≤ X i) (hy : �
     (h : 1 < p) : (∑ i, (X i+Y i)^p)^(1/p) ≤ (∑ i, X i^p)^(1/p)+(∑ i, Y i^p)^(1/p) :=
   Lp_add_le_of_nonneg Finset.univ h.le (fun i _ => hx i) (fun i _ => hy i)
 
--- 261:17-119 open claim p261_l18 | Reverse Minkowski (5.91) for p<1 excluding zero, positive entries for negative p, and exact collinearity conditions for equality remain.
+section Minkowski
+variable {ι : Type*} [Fintype ι]
+
+def powerLength (p : ℝ) (X : ι → ℝ) := (∑ i, X i^p)^(1/p)
+
+private theorem powerLengthScale {X : ι → ℝ} (nonnegative : ∀ i, 0 ≤ X i)
+    (pNonzero : p ≠ 0) {scale : ℝ} (positiveScale : 0 ≤ scale) :
+    powerLength p (fun i => scale * X i) = scale * powerLength p X := by
+  unfold powerLength
+  simp_rw [fun i => mul_rpow (z := p) positiveScale (nonnegative i)]
+  rw [← Finset.mul_sum, mul_rpow (rpow_nonneg positiveScale p)
+    (Finset.sum_nonneg fun i _ => rpow_nonneg (nonnegative i) p), one_div,
+    rpow_rpow_inv positiveScale pNonzero]
+
+private theorem lengthAddOfScale {X Y : ι → ℝ} (nonnegative : ∀ i, 0 ≤ Y i)
+    (pNonzero : p ≠ 0) {scale : ℝ} (positiveScale : 0 ≤ scale) (scaled : ∀ i, X i = scale * Y i) :
+    powerLength p (X + Y) = powerLength p X + powerLength p Y := by
+  have addScale : X + Y = fun i => (scale + 1) * Y i := by
+    funext i; rw [Pi.add_apply, scaled, add_mul, one_mul]
+  rw [addScale, powerLengthScale nonnegative pNonzero (add_nonneg positiveScale zero_le_one),
+    show X = fun i => scale * Y i from funext scaled,
+    powerLengthScale nonnegative pNonzero positiveScale, add_mul, one_mul]
+
+-- The common zeros contribute nothing. Remove them before taking the
+-- (p−1)-st power, which may have a negative exponent.
+private theorem supportSum (Z f : ι → ℝ) (vanishes : ∀ i, ¬ 0 < Z i → f i = 0) :
+    (∑ i : {i // 0 < Z i}, f i) = ∑ i, f i := by
+  have omitted : (∑ i : {i // ¬ 0 < Z i}, f i) = 0 :=
+    Finset.sum_eq_zero fun i _ => vanishes i i.property
+  simpa only [omitted, add_zero] using Fintype.sum_subtype_add_sum_subtype (fun i => 0 < Z i) f
+
+private theorem holderAgainstSum (X Z : ι → ℝ) (domain : ∀ i, powerDomain p (X i))
+    (dominated : ∀ i, X i ≤ Z i) (pNonzero : p ≠ 0) (nonunit : p ≠ 1)
+    (qNonzero : q ≠ 0) (conjugate : 1/p + 1/q = 1) (exponents : (p - 1) * q = p) :
+    let contribution := ∑ i, X i * Z i^(p-1)
+    let bound := powerLength p X * (∑ i, Z i^p)^(1/q)
+    (1 < p → contribution ≤ bound) ∧ (p < 1 → bound ≤ contribution) ∧
+      (contribution = bound → proportionalVectors X Z) := by
+  intro contribution bound
+  have commonZero (i : ι) (outside : ¬ 0 < Z i) : X i = 0 ∧ Z i = 0 := by
+    have lower := (domain i).1
+    have upper := not_lt.mp outside
+    constructor <;> linarith [dominated i]
+  let active := {i // 0 < Z i}
+  let weight := fun i : active => Z i^(p-1)
+  have power (i : active) : weight i ^ q = Z i^p := by
+    unfold weight; rw [← rpow_mul i.property.le, exponents]
+  have comparison := p260_l37 (fun i : active => X i) weight (fun i => domain i)
+    (fun i => ⟨rpow_nonneg i.property.le _, fun _ => rpow_pos_of_pos i.property _⟩)
+    pNonzero qNonzero nonunit conjugate
+  have dot : (∑ i : active, X i * weight i) = contribution :=
+    supportSum Z (fun i => X i * Z i^(p-1)) fun i outside => by
+      rw [(commonZero i outside).1, zero_mul]
+  have firstSum : (∑ i : active, X i^p) = ∑ i, X i^p :=
+    supportSum Z (fun i => X i^p) fun i outside => by
+      rw [(commonZero i outside).1, zero_rpow pNonzero]
+  have secondSum : (∑ i : active, weight i^q) = ∑ i, Z i^p := by
+    simp_rw [power]
+    exact supportSum Z (fun i => Z i^p) fun i outside => by
+      rw [(commonZero i outside).2, zero_rpow pNonzero]
+  dsimp only at comparison
+  rw [dot, firstSum, secondSum] at comparison
+  refine ⟨comparison.1, comparison.2.1, ?_⟩
+  intro equal
+  have proportional := comparison.2.2.mp equal
+  simp only [proportionalVectors, power] at proportional
+  rcases proportional with ⟨scale, sign, scaled⟩ | ⟨scale, sign, scaled⟩
+  · left
+    refine ⟨scale^(p⁻¹), rpow_nonneg sign _, ?_⟩
+    intro i
+    by_cases present : 0 < Z i
+    · have root := congrArg (fun t : ℝ => t^(p⁻¹)) (scaled ⟨i, present⟩)
+      simpa only [mul_rpow sign (rpow_nonneg present.le p), rpow_rpow_inv (domain i).1 pNonzero,
+        rpow_rpow_inv present.le pNonzero] using root
+    rw [(commonZero i present).1, (commonZero i present).2, mul_zero]
+  right
+  refine ⟨scale^(p⁻¹), rpow_nonneg sign _, ?_⟩
+  intro i
+  by_cases present : 0 < Z i
+  · have root := congrArg (fun t : ℝ => t^(p⁻¹)) (scaled ⟨i, present⟩)
+    simpa only [mul_rpow sign (rpow_nonneg (domain i).1 p), rpow_rpow_inv present.le pNonzero,
+      rpow_rpow_inv (domain i).1 pNonzero] using root
+  rw [(commonZero i present).1, (commonZero i present).2, mul_zero]
+
+-- 261:17-119 Apply Hölder twice against the same weight. Equality
+-- leaves no slack in either comparison, so X is collinear with X+Y.
+theorem p261_l18 (X Y : ι → ℝ) (first : ∀ i, powerDomain p (X i))
+    (second : ∀ i, powerDomain p (Y i)) (pNonzero : p ≠ 0) (nonunit : p ≠ 1) :
+    (1 < p → powerLength p (X + Y) ≤ powerLength p X + powerLength p Y) ∧
+    (p < 1 → powerLength p X + powerLength p Y ≤ powerLength p (X + Y)) ∧
+    (powerLength p (X + Y) = powerLength p X + powerLength p Y ↔ proportionalVectors X Y) := by
+  have sufficient : proportionalVectors X Y →
+      powerLength p (X + Y) = powerLength p X + powerLength p Y := by
+    rintro (⟨scale, sign, scaled⟩ | ⟨scale, sign, scaled⟩)
+    · exact lengthAddOfScale (fun i => (second i).1) pNonzero sign scaled
+    rw [add_comm X Y, add_comm (powerLength p X)]
+    exact lengthAddOfScale (fun i => (first i).1) pNonzero sign scaled
+  by_cases zeroX : ∀ i, X i = 0
+  · have proportional : proportionalVectors X Y :=
+      Or.inl ⟨0, le_rfl, fun i => by rw [zeroX, zero_mul]⟩
+    have equal := sufficient proportional
+    exact ⟨fun _ => equal.le, fun _ => equal.ge, iff_of_true equal proportional⟩
+  obtain ⟨j, nonzero⟩ := not_forall.mp zeroX
+  have positiveX := lt_of_le_of_ne (first j).1 nonzero.symm
+  let Z := X + Y
+  have firstBound (i : ι) : X i ≤ Z i := le_add_of_nonneg_right (second i).1
+  have secondBound (i : ι) : Y i ≤ Z i := le_add_of_nonneg_left (first i).1
+  have nonnegative (i : ι) := (first i).1.trans (firstBound i)
+  have positiveZ := positiveX.trans_le (firstBound j)
+  let q := p / (p - 1)
+  have difference := sub_ne_zero.mpr nonunit
+  have qNonzero : q ≠ 0 := div_ne_zero pNonzero difference
+  have conjugate : 1/p + 1/q = 1 := by unfold q; field_simp <;> ring
+  have exponents : (p - 1) * q = p := by unfold q; field_simp
+  let total := ∑ i, Z i^p
+  have totalPositive : 0 < total := Finset.sum_pos' (fun i _ => rpow_nonneg (nonnegative i) p)
+    ⟨j, Finset.mem_univ _, rpow_pos_of_pos positiveZ _⟩
+  let common := total^(1/q)
+  have commonPositive : 0 < common := rpow_pos_of_pos totalPositive _
+  let contribution := fun W : ι → ℝ => ∑ i, W i * Z i^(p-1)
+  have split : contribution X + contribution Y = powerLength p Z * common := by
+    have rescale : powerLength p Z * common = total := by
+      change total^(1/p) * total^(1/q) = total
+      rw [← rpow_add totalPositive, conjugate, rpow_one]
+    rw [rescale]
+    unfold contribution total
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [← add_mul, show X i + Y i = Z i from rfl]
+    by_cases zero : Z i = 0
+    · rw [zero, zero_mul, zero_rpow pNonzero]
+    rw [rpow_sub_one zero]; field_simp
+  have left := holderAgainstSum X Z first firstBound pNonzero nonunit qNonzero conjugate exponents
+  have right := holderAgainstSum Y Z second secondBound pNonzero nonunit qNonzero conjugate exponents
+  change (1 < p → contribution X ≤ powerLength p X * common) ∧
+    (p < 1 → powerLength p X * common ≤ contribution X) ∧
+    (contribution X = powerLength p X * common → proportionalVectors X Z) at left
+  change (1 < p → contribution Y ≤ powerLength p Y * common) ∧
+    (p < 1 → powerLength p Y * common ≤ contribution Y) ∧
+    (contribution Y = powerLength p Y * common → proportionalVectors Y Z) at right
+  refine ⟨fun above => ?_, fun below => ?_, ?_, sufficient⟩
+  · apply le_of_mul_le_mul_right _ commonPositive
+    rw [add_mul]; exact split.ge.trans (add_le_add (left.1 above) (right.1 above))
+  · apply le_of_mul_le_mul_right _ commonPositive
+    rw [add_mul]; exact (add_le_add (left.2.1 below) (right.2.1 below)).trans split.le
+  intro equal
+  change powerLength p Z = _ at equal
+  rw [equal, add_mul] at split
+  have tight : contribution X = powerLength p X * common := by
+    rcases nonunit.lt_or_gt with below | above
+    · linarith only [split, left.2.1 below, right.2.1 below]
+    linarith only [split, left.1 above, right.1 above]
+  have multiple : ∃ scale : ℝ, ∀ i, Z i = scale * X i := by
+    rcases left.2.2 tight with ⟨scale, _, scaled⟩ | ⟨scale, _, scaled⟩
+    · have notZero : scale ≠ 0 := by
+        intro zero
+        exact nonzero (by rw [scaled, zero, zero_mul])
+      refine ⟨scale⁻¹, fun i => ?_⟩
+      rw [scaled, inv_mul_cancel_left₀ notZero]
+    exact ⟨scale, scaled⟩
+  obtain ⟨scale, scaled⟩ := multiple
+  have relation (i : ι) : Y i = (scale - 1) * X i := by
+    have value : X i + Y i = scale * X i := scaled i
+    linarith
+  have sign : 0 ≤ scale - 1 := nonneg_of_mul_nonneg_left
+    (by rw [← relation]; exact (second j).1) positiveX
+  exact Or.inr ⟨scale - 1, sign, relation⟩
+
+end Minkowski
+
 -- 262:5-11 example SineExtrema | At cosine zeros the value must be ±1, giving the corresponding global extremum.
 theorem example_5_4_8 (h : cos x = 0) :
     (sin x = 1 ∧ IsLocalMax sin x) ∨ (sin x = -1 ∧ IsLocalMin sin x) := by
@@ -623,6 +793,7 @@ abbrev YoungComparison := @p260_l08
 abbrev FiniteHolder := @p260_l36
 abbrev HolderComparison := @p260_l37
 abbrev FiniteMinkowski := @p261_l17
+abbrev MinkowskiComparison := @p261_l18
 abbrev SineExtrema := @example_5_4_8
 
 end
