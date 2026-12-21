@@ -172,3 +172,6 @@ import OSearcoid.MetricSpaces.Chapter13.Steps
 import OSearcoid.MetricSpaces.Chapter13.Intervals
 import OSearcoid.MetricSpaces.Chapter13.Dimension
 import OSearcoid.MetricSpaces.Chapter13.Intrinsic
+import OSearcoid.MetricSpaces.AppendixA.Statements
+import OSearcoid.MetricSpaces.AppendixA.Methods
+import OSearcoid.MetricSpaces.AppendixA.Existence

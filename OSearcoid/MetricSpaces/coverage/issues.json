@@ -171,6 +171,13 @@
     {"pdf":[253,253],"lines":[14,32],"reason":"Repeated transfers follow through 13.3.2, 13.2.7 and 13.1.3. Boundedness and the new subspace assertion are indexed separately."},
     {"pdf":[258,258],"lines":[16,18],"reason":"The set-theoretic comparison points to B.17.2, outside this unit. The metric question and both pictured maps are indexed here."},
     {"pdf":[259,259],"lines":[24,31],"reason":"Recap of the three comparisons. The additional compact-space observation is p259_l28."},
-    {"pdf":[307,307],"lines":[3,56],"reason":"Repeated conclusions are indexed with Q 13.2, 13.3, 13.4, 13.6, 13.7 and 13.10. The independent steps and failed upper bound have separate records. Sequential indexing permits repetitions; the empty family is treated separately."}
+    {"pdf":[307,307],"lines":[3,56],"reason":"Repeated conclusions are indexed with Q 13.2, 13.3, 13.4, 13.6, 13.7 and 13.10. The independent steps and failed upper bound have separate records. Sequential indexing permits repetitions; the empty family is treated separately."},
+    {"pdf":[261,261],"lines":[1,16],"reason":"Title, epigraph and motivation for the appendix, without a mathematical assertion to prove."},
+    {"pdf":[261,261],"lines":[18,21],"reason":"Comments on pedagogical clarity and presentation rather than a further inference rule."},
+    {"pdf":[261,261],"lines":[24,29],"reason":"Foundational orientation and pointer to Appendix B. No set-theoretic axiom system or derivations are specified here; the actual background results belong to Appendix B."},
+    {"pdf":[262,263],"lines":[27,12],"reason":"Alternative English readings are grouped by arrow direction in p262_l39, p263_l03 and the equivalences p263_l04 through p263_l12, not counted again per synonym."},
+    {"pdf":[263,263],"lines":[18,22],"reason":"Editorial remarks about precision; the defining two-sided subset test is p263_l14."},
+    {"pdf":[265,265],"lines":[27,28],"reason":"The illustration and credit add no proposition beyond the induction principle p265_l22."},
+    {"pdf":[266,266],"lines":[37,38],"reason":"Reading recommendation for the witness rule, not a further task or mathematical claim."}
   ]
 }

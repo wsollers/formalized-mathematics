@@ -67,7 +67,11 @@ Counts refer to source items, not successful checks.
 | Chapter 13 exercises | 24 | 0 | 0 | 24 |
 | Chapter 13 independent selected-solution claims | 15 | 0 | 1 | 16 |
 | Chapter13, PDF 243–260 (printed 227–244), 307 (291) | 195 | 9 | 4 | 208 |
-| Book to date | 2149 | 37 | 75 | 2261 |
+| A.1–A.3: statements and equivalence | 17 | 1 | 0 | 18 |
+| A.4–A.9: proof methods and induction | 20 | 4 | 0 | 24 |
+| A.10–A.11: existence and assumptions | 6 | 4 | 0 | 10 |
+| AppendixA, PDF 261–266 (printed 245–250) | 43 | 9 | 0 | 52 |
+| Book to date | 2192 | 46 | 75 | 2313 |
 
 ## Chapter 1
 
@@ -313,6 +317,18 @@ single-coordinate upper bound fail. See `coverage/issues.json` for
 counterexamples and repairs. **Lean was not run and the proofs remain
 unverified.**
 
-Next: AppendixA, PDF 261–266 (printed 245–250), then AppendixB,
-PDF 267–294 (printed 251–278). Reconcile all selected solutions after
-the last appendix.
+## Appendix A
+
+All eleven sections are inventoried. There are no numbered exercises
+or selected answers for this appendix. Both in-text tasks are covered:
+`p264_l26` rules out the proposed counterexample under the empty-domain
+hypothesis, and `p266_l20` gives the rule for reasoning with a fresh
+witness. The induction result starts at an arbitrary integer and uses
+the whole preceding interval. The existence discussion includes a
+noncomputable example, distinct from the logical witness rule.
+
+No new open items. The 75 earlier gaps remain in `coverage/issues.json`.
+**Lean was not run and the proofs remain unverified.**
+
+Next: AppendixB, PDF 267–294 (printed 251–278), then reconcile the
+selected solutions at PDF 295–307 and the book totals.

@@ -1,9 +1,9 @@
 # Representation
 
 Mícheál Ó Searcóid, *Metric Spaces* (2007). Modules use
-`OSearcoid.MetricSpaces.ChapterNN`. Source identifiers and direct
-PascalCase abbreviations are paired in the manifest. Helpers do not add
-coverage. These are uncompiled drafts.
+`OSearcoid.MetricSpaces.ChapterNN` or `OSearcoid.MetricSpaces.AppendixA`.
+Source identifiers and direct PascalCase abbreviations are paired in
+the manifest. Helpers do not add coverage. These are uncompiled drafts.
 
 ## Chapter 1
 
@@ -436,3 +436,27 @@ coverage. These are uncompiled drafts.
   the antipodal condition on the unit circle. Q 13.12 uses Chapter 12
   variation, taking the extended infimum before passing to real
   distances under the hypothesis of a finite path for every pair.
+
+## Appendix A
+
+- `ProofFromAssumptions` expresses truth preservation for indexed
+  hypotheses in any situation. Its proof is a Lean term, not a new
+  syntax of derivations. The connectives are those of `Prop`, with
+  classical reasoning where needed. `SufficientFor P Q` means `P → Q`;
+  `NecessaryFor P Q` reverses that arrow. The minimum-arrow argument
+  concerns direct comparisons between three labels, not the cost of
+  arbitrary proofs.
+- Bounded quantifiers use `Set` membership, with no nonemptiness
+  convention. Population and paint examples are conditional deductions,
+  not empirical assertions. Colors are single-valued and the relevant
+  inequalities between colors are explicit.
+- `Int.leInduction` maintains all the assertions on `[start, k]`, not
+  only the last one. A rational countermodel to the same successor rule
+  and a predicate failing just past any chosen integer prefix illustrate
+  why the domain and the inductive step both matter.
+- The conclusion of `Exists.elim` does not depend on the local witness.
+  `Classical.choose` fixes one without uniqueness. To illustrate the
+  distinction between existence and an algorithm, the draft constructs
+  a total Boolean answer function for every partial-recursive program at input
+  zero. `ComputablePred.halting_problem` excludes every computable answer
+  function, not the existence of a mathematical function.
