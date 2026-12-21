@@ -66,7 +66,12 @@ not successful proof checks. Wilansky is an opt-in draft library.
 | 11.4 | 93 | 11 | 0 | 104 |
 | 11.5 | 69 | 6 | 0 | 75 |
 | Chapter11, PDF 220–256, printed 200–236 | 407 | 47 | 2 | 456 |
-| Cumulative | 3270 | 267 | 111 | 3648 |
+| 12.1 | 180 | 23 | 1 | 204 |
+| 12.2 | 116 | 1 | 0 | 117 |
+| 12.3 | 74 | 2 | 4 | 80 |
+| 12.4 | 117 | 15 | 3 | 135 |
+| Chapter12, PDF 257–297, printed 237–277 | 487 | 41 | 8 | 536 |
+| Cumulative | 3757 | 308 | 119 | 4184 |
 
 ## Chapter 1
 
@@ -405,6 +410,38 @@ separate repair. In §11.1 Example 3 the expanded section omits its
 upper endpoint. In §11.2 Problem 10 the proposed power is not real
 everywhere; the polynomial retraction solves the problem independently.
 
+## Chapter 12
+
+The 41 rendered pages cover group topologies, uniform structures and
+completions, quotient homomorphisms and real topological vector spaces.
+The 49 modules are drafts. **Lean was not run and the proofs remain
+unverified.** Locators use the numbered text layer, following the
+mathematical body when the problem numbers are detached.
+
+All 177 numbered problems are inventoried: 59 ordinary, 90 in the 100
+series and 28 in the 200 series. The 256 problem records include subparts
+(247 implemented, 2 referenced, 7 open). Independent notes, corrections
+and counterexamples have separate records.
+
+| Section | Ordinary | Supplementary |
+|---|---|---|
+| 12.1 | 1–23 | 101–124, 201–208 |
+| 12.2 | 1–7 | 101–131, 201–210 |
+| 12.3 | 1–13 | 101–109, 201–205 |
+| 12.4 | 1–16 | 101–126, 201–205 |
+
+Eight literal claims remain open. Each has a counterexample draft and a
+separate corrected result:
+
+- §12.1: a left-invariant pseudometric need not control conjugation.
+- §12.3: the proposed sign-dependent radius can fail subadditivity
+  (8), and a compact nonseparated torsion group need not have bounded
+  orders (108). In 201–202 the multiplication quotient and closed-graph
+  conclusions fail for general groups; the abelian versions are separate.
+- §12.4: two tests for maximal proper subspaces in 111 need properness
+  or a nonzero form. The matrix limit in 120 needs a centered input in
+  the column contribution.
+
 See [the inventory](coverage/manifest.json) and [issues and exclusions](coverage/issues.json).
-Chapters 12–14 and the appendix remain. Next: Chapter12, PDF 257–297,
-printed 237–277.
+Chapters 13–14 and the appendix remain. Next: Chapter13, PDF 298–318,
+printed 278–298.

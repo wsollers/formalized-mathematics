@@ -512,3 +512,44 @@ aliases do not count as extra source items.
   is reserved for the separated case, where comparison equivalences
   agree on the source. Neumann completeness tests closed totally
   bounded subsets, independently of sequential completeness.
+
+## Chapter 12
+
+- `Group` and `IsTopologicalGroup` do not imply commutativity or
+  separation. Normality belongs to the subgroup when cosets carry a
+  quotient group law; the underlying coset space needs no such law.
+  Hausdorffness is tested at the identity. Neither compactness nor a
+  compatible pseudometric is taken to imply it.
+- `LengthLaws` allows nonidentity zeros. `AbsoluteValueFunction` adds
+  preservation of null sequences under each fixed conjugation. Left
+  and right differences are `x⁻¹ * y` and `x * y⁻¹`; swapping coordinates
+  reconciles the right connector with Mathlib's basis. The bilateral
+  structure takes the infimum in Lean's uniformity order. Completeness
+  is always relative to the indicated structure.
+- The separated completion uses a dense group embedding. Nonseparated
+  completion constructions retain the original points. For bilateral
+  completeness of a first-countable quotient, the proof instead tests
+  the separated image in its completion and pulls completeness back
+  along a surjective uniform inducing map.
+- For §12.3 Problem 104, reflecting the Cauchy property of a prescribed
+  filter differs from finding any lift. In the latter counterexample,
+  finite integer tables are observed on finitely many whole rows and
+  a variable finite prefix of every row. The quotient remembers row
+  sums; no lift can eventually stabilize all the required entries.
+  For Problems 201–202 the two copies of a central extension carry
+  different topologies. Fixed commutators obstruct a common Hausdorff
+  group topology even when the identification graph is closed.
+- Scalar multiplication is over `ℝ`. A `Paranorm` has a sequential
+  joint scaling law, not absolute homogeneity. `WeakSpace` tests all
+  continuous linear forms, `WeakDual` tests evaluations, and
+  `RestrictedWeakStar` tests only a specified nonempty subset.
+  The unit interval representation pulls evaluations back to the
+  Cantor set, then interpolates across its gaps with the same weights
+  for every function.
+- Sequence coordinates use `ℕ`, starting with zero; `Finset.range n`
+  selects the first `n` terms. Problem 12.4.121 distinguishes the
+  printed bound on the input from the stronger coefficient bound.
+  `VectorBounded` uses dilates of zero neighborhoods. Chapter 11's
+  `ChainBounded` instead measures steps in the ambient space. In the
+  counterexample, steps supported on short intervals have small outer
+  volume regardless of amplitude; functions need not be measurable.
