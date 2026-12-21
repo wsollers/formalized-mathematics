@@ -72,8 +72,10 @@ private theorem continuousAverage (F : E × ℝ → G)
     apply isCompact_Icc.eventually_forall_of_forall_eventually
     intro t inside
     have continuousHere := (regular t inside).continuousAt
+    have fixedParameter : ContinuousAt (fun z : E × ℝ => (point, z.2)) (point, t) :=
+      continuousAt_const.prodMk continuousAt_snd
     have difference : ContinuousAt (fun z : E × ℝ => ‖F z - F (point, z.2)‖) (point, t) :=
-      (continuousHere.sub (continuousHere.comp (continuousAt_const.prodMk_nhds continuousAt_snd))).norm
+      (continuousHere.sub (continuousHere.comp_of_eq fixedParameter rfl)).norm
     exact ((regular t inside).eventually (by simp) |>.mono fun _ nearby => nearby.continuousAt).and
       (difference.eventually (gt_mem_nhds (by simpa using half_pos positive)))
   filter_upwards [uniform] with x bounds
