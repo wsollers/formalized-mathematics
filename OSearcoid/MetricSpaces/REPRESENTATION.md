@@ -175,3 +175,34 @@ coverage. These are uncompiled drafts.
   `IsNorm`. The illustrated plane shapes use original linear pullbacks,
   not measurements from the picture. `Fin 3 → ℝ` carries the maximum
   norm, `Euclidean 3` the Euclidean norm, and `sumNorm` the absolute sum.
+
+## Chapter 6
+
+- Lean index `n : ℕ` represents position `n + 1`, including the first
+  term in every series. `SequenceTail x m` is the image of `Set.Ici m`.
+  In `weave`, indices `2*n` and `2*n+1` therefore represent odd and even
+  positions respectively. A subsequence uses a `StrictMono` index map.
+  Visits count distinct indices, not distinct range values.
+- `Filter.Tendsto` at `atTop` represents convergence. `infiniteCore`
+  intersects closures along every infinite index set, whereas closure
+  of every tail characterizes `subsequenceLimit`. `convergesFor` and
+  `cauchyFor` select a particular metric on a fixed carrier. Finite
+  products distinguish product topology from conservation; `Cube` uses
+  the explicit supremum metric on countably many copies of `Segment`.
+- `UpperLimit` and `LowerLimit` apply `Filter.limsup` and `Filter.liminf`
+  to the pointwise `EReal` coercion. Tail identities connect them to the
+  book's extrema. Escape uses `atTop` or `atBot` on the real line.
+  `roots x n` has exponent `1 / (n + 1)`. For positive real series,
+  `positiveSeriesByPartialSums` relates `Summable` to ordinary partial
+  sum convergence, not to a convention about divergent `tsum` values.
+- `approximation` restricts the joined profiles to continuous functions
+  on `Segment`. The Chapter 1 area metric uses `intervalIntegral`.
+  The inverse square root is interval integrable by the real power
+  integral with exponent `-1/2`; changing one endpoint does not affect
+  the integral. `extendedArea endpoint` adjoins one function at a time
+  as `none : Option Curves`, never an entire family at zero distance.
+- The general one-point extension also uses `Option`, with `some` the
+  isometric embedding. Closed shrinking tails use Chapter 4's `Nest`,
+  `Shrinks` and `commonLimits`. Universal closedness retains its
+  original meaning via `universalIffComplete`; the simultaneous
+  extension preview uses a dense embedding into Mathlib's completion.

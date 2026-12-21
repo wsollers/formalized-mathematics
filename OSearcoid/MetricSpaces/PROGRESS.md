@@ -31,7 +31,12 @@ Counts refer to source items, not successful checks.
 | Chapter 5 ancillary exercise items | 3 | 0 | 0 | 3 |
 | Chapter 5 independent selected-solution claims | 11 | 0 | 1 | 12 |
 | Chapter05, PDF 88–99 (printed 71–82), 299–300 (283–284) | 150 | 4 | 10 | 164 |
-| Book to date | 665 | 11 | 23 | 699 |
+| 6.1–6.11 and related claims | 124 | 2 | 2 | 128 |
+| Chapter 6 exercises | 27 | 0 | 0 | 27 |
+| Chapter 6 ancillary exercise items | 4 | 0 | 0 | 4 |
+| Chapter 6 independent selected-solution claims | 14 | 0 | 0 | 14 |
+| Chapter06, PDF 100–119 (printed 83–102), 300 (284) | 169 | 2 | 2 | 173 |
+| Book to date | 834 | 13 | 25 | 872 |
 
 ## Chapter 1
 
@@ -133,5 +138,25 @@ unspecified drawing have explicit counterexamples and repairs; the drawing
 has a conditional chord criterion. See `coverage/issues.json`.
 **Lean was not run and the proofs remain unverified.**
 
-Next: Chapter06, PDF 100–119 (printed 83–102); selected solutions begin
-at PDF 300 line 10. Chapters 6–13 and Appendices A–B are not yet inventoried.
+## Chapter 6
+
+Both numbered questions (6.5.2, 6.8.7), the uniqueness question in
+6.11.2 and all Q 6.1–6.15 have drafts. The 27 exercise entries separate
+both limits in 6.2, all three parts of 6.3, the outer estimates and
+combined chain of 6.4, four assertions in 6.6, convergence and divergence
+in 6.7–6.8, domain and limit in 6.9, and implication and failed converse
+in 6.11. The two references are the extended-real limit definitions;
+the tail formulas have separate proofs.
+
+Selected solutions on PDF 300: Q 6.1 (line 11), 6.4 (12–35), 6.6
+(36–40), 6.7 (41–50), 6.8 (51–59), 6.13 (60–61), 6.14 (62–65).
+The direct density argument uses the sequential closure criterion.
+
+Two local statements remain open as written: the fixed-index negative
+tail display (`p104_l39`) and the single degenerate interval inference
+(`p113_l40`). Both have separate counterexamples and repairs; neither
+prevents the corresponding example's conclusion. See `coverage/issues.json`.
+**Lean was not run and the proofs remain unverified.**
+
+Next: Chapter07, PDF 120–141 (printed 103–124); selected solutions
+begin at PDF 300 line 66. Chapters 7–13 and Appendices A–B are not yet inventoried.

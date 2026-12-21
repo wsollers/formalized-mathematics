@@ -56,3 +56,14 @@ import OSearcoid.MetricSpaces.Chapter05.Normed
 import OSearcoid.MetricSpaces.Chapter05.Shapes
 import OSearcoid.MetricSpaces.Chapter05.Radii
 import OSearcoid.MetricSpaces.Chapter05.Separation
+import OSearcoid.MetricSpaces.Chapter06.Convergence
+import OSearcoid.MetricSpaces.Chapter06.ExtendedLimits
+import OSearcoid.MetricSpaces.Chapter06.Subspaces
+import OSearcoid.MetricSpaces.Chapter06.Subsequences
+import OSearcoid.MetricSpaces.Chapter06.Interleaving
+import OSearcoid.MetricSpaces.Chapter06.Cauchy
+import OSearcoid.MetricSpaces.Chapter06.Truncation
+import OSearcoid.MetricSpaces.Chapter06.SingularLimit
+import OSearcoid.MetricSpaces.Chapter06.Completion
+import OSearcoid.MetricSpaces.Chapter06.RootBounds
+import OSearcoid.MetricSpaces.Chapter06.Series

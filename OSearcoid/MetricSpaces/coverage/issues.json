@@ -22,7 +22,9 @@
     {"id":"p097_l22_literal","pdf":[97,97],"lines":[22,28],"issue":"The repeated passage from graphical containment to strict uniform bounds fails even for equal endpoint functions. Convexity of the actual uniform ball holds with the two strict uniform inequalities as hypotheses.","counterexample":"p097_l22","correction":"example_5_4_6"},
     {"id":"question_5_4_7","pdf":[97,97],"lines":[29,47],"issue":"The empty subset of the zero vector space passes all tests on nonzero rays. Require a nonempty region or a nontrivial space. Existence via the gauge and unconditional uniqueness have separate drafts.","counterexample":"p097_l45_counterexample","correction":"question_5_4_7_corrected"},
     {"id":"p098_l37","pdf":[98,98],"lines":[37,38],"issue":"Symmetry under negation is not automatic away from the origin. Reflection in the specified center preserves each norm ball instead.","counterexample":"p098_l37_counterexample","correction":"p098_l38"},
-    {"id":"p299_l35","pdf":[299,299],"lines":[33,39],"issue":"If only one closed set is empty, the other has infinite clearance from it. The selected half-distance construction does not supply a real radius then. Q 5.9 treats empty sets separately and uses half-clearance balls otherwise.","counterexample":"p299_l35_counterexample","correction":"exercise_5_9_separate"}
+    {"id":"p299_l35","pdf":[299,299],"lines":[33,39],"issue":"If only one closed set is empty, the other has infinite clearance from it. The selected half-distance construction does not supply a real radius then. Q 5.9 treats empty sets separately and uses half-clearance balls otherwise.","counterexample":"p299_l35_counterexample","correction":"exercise_5_9_separate"},
+    {"id":"p104_l39","pdf":[104,104],"lines":[39,40],"issue":"The displayed set negates the fixed cutoff, not the running index. Taken literally it misses the next term. The corrected tail still gives the stated extended limits.","counterexample":"p104_l39_counterexample","correction":"p104_l39_tail"},
+    {"id":"p113_l40","pdf":[113,113],"lines":[40,46],"issue":"With the first positive index the integration interval is a singleton. Its zero integral alone cannot determine the endpoint value. The positive-length result suffices because p113_l47 uses all cutoffs, including ones strictly below each positive argument.","counterexample":"p113_l40_counterexample","correction":"p113_l40_proper"}
   ],
   "resolved": [],
   "exclusions": [
@@ -56,6 +58,11 @@
     {"pdf":[92,92],"lines":[26,30],"reason":"Motivation and repetition of the ball-basis result at 5.2.2."},
     {"pdf":[98,98],"lines":[4,33],"reason":"The unparameterized diagrams supply shape classes, not exact coordinates. Entries for 5.4.8 give original realizations and retain both specified scale factors; no traced contours or inferred dimensions."},
     {"pdf":[98,98],"lines":[34,39],"reason":"Recap and exercise heading apart from the symmetry qualification recorded at p098_l37."},
-    {"pdf":[299,300],"lines":[27,9],"reason":"The seven selected answers are linked by exercise ID in PROGRESS.md. Independent constructions, the empty-set gap and the two distinct distance questions have separate entries."}
+    {"pdf":[299,300],"lines":[27,9],"reason":"The seven selected answers are linked by exercise ID in PROGRESS.md. Independent constructions, the empty-set gap and the two distinct distance questions have separate entries."},
+    {"pdf":[100,100],"lines":[1,17],"reason":"Title, epigraph and preview of convergence criteria and Cauchy extension; the null sequence terminology is indexed separately."},
+    {"pdf":[101,101],"lines":[60,63],"reason":"The distinction between all infinite selections and just tails is recorded at exercise_6_1."},
+    {"pdf":[109,109],"lines":[54,56],"reason":"The multiplicity convention is part of theorem_6_7_2_ii, which counts indices rather than distinct values."},
+    {"pdf":[117,117],"lines":[22,31],"reason":"Section recap and exercise heading; the later completion result preview has its own p116_l42 entry."},
+    {"pdf":[300,300],"lines":[10,65],"reason":"Seven selected answers are linked in PROGRESS.md. Repeated conclusions, including the direct closure characterization in Q 6.13, share their exercise IDs. Fourteen additional constructions and estimates are indexed individually."}
   ]
 }
