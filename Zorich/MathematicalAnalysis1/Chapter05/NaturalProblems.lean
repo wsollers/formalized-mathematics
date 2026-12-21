@@ -1,4 +1,6 @@
 import Zorich.MathematicalAnalysis1.Chapter05.Oscillation
+import Mathlib.Analysis.Calculus.Deriv.Star
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 
 namespace Zorich.MathematicalAnalysis1.Chapter05
 noncomputable section
@@ -398,7 +400,79 @@ theorem p326_l24 (z v : ℂ) :
   rintro ⟨s, bounds, rfl⟩
   exact ⟨arcsin s - phase.arg, by rw [along, sub_add_cancel, sin_arcsin bounds.1 bounds.2]⟩
 
--- 326:27-35 open exercise exercise_5_6_7_b | Use dτ/dt=|z|² off collisions, differentiate the squared orbit twice in τ, and identify the inverse-square coefficient with twice the invariant energy.
+private lemma complexRadiusSquare (z : ℂ) : (↑(‖z‖^2 : ℝ) : ℂ) = z * star z := by
+  rw [Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq]
+
+private lemma squaredOrbitRate {z v : ℝ → ℂ} {inverse : ℝ → ℝ} {s : ℝ}
+    (speed : HasDerivAt z (v t) t) (regular : z t ≠ 0)
+    (clockRate : HasDerivAt inverse (‖z t‖^2)⁻¹ s) (atTime : inverse s = t) :
+    HasDerivAt (fun u => (z (inverse u))^2) (2 * (v t / star (z t))) s := by
+  have conjugate := star_ne_zero.mpr regular
+  have simplifyRate : (‖z t‖^2 : ℝ)⁻¹ • (v t * z t + z t * v t) = 2 * (v t / star (z t)) := by
+    rw [Complex.real_smul, Complex.ofReal_inv, complexRadiusSquare]
+    field_simp
+    ring
+  have product := (speed.mul speed).scomp_of_eq s clockRate atTime.symm
+  rw [simplifyRate] at product
+  simpa only [Function.comp_def, Pi.mul_apply, sq] using product
+
+private lemma squaredOrbitAcceleration (z v : ℂ) (regular : z ≠ 0) :
+    (‖z‖^2 : ℝ)⁻¹ • (2 * ((-z * star z - v * star v) / (star z)^2)) =
+      (-(2 * (‖v‖^2 + ‖z‖^2)) / ‖z^2‖^3 : ℝ) • z^2 := by
+  have conjugate := star_ne_zero.mpr regular
+  rw [norm_pow, Complex.real_smul, Complex.real_smul, Complex.ofReal_inv,
+    Complex.ofReal_div, Complex.ofReal_neg, Complex.ofReal_mul, Complex.ofReal_add,
+    Complex.ofReal_pow (‖z‖^2) 3, complexRadiusSquare, complexRadiusSquare, Complex.ofReal_ofNat]
+  field_simp
+  ring
+
+-- 326:27-35 exercise SquaredOrbitForce | Squaring the orbit and changing the clock gives an inverse-square acceleration off collisions.
+theorem exercise_5_6_7_b (z v : ℝ → ℂ) (clock : ℝ → ℝ)
+    (speed : ∀ u, HasDerivAt z (v u) u) (acceleration : ∀ u, HasDerivAt v (-z u) u)
+    (rate : ∀ u, HasDerivAt clock (‖z u‖^2) u) (t : ℝ) (regular : z t ≠ 0) :
+    let conserved := ‖v 0‖^2 + ‖z 0‖^2
+    (∀ u, ‖v u‖^2 + ‖z u‖^2 = conserved) ∧
+    ∃ inverse : ℝ → ℝ, (∀ᶠ u in 𝓝 t, inverse (clock u) = u) ∧
+      (∀ᶠ s in 𝓝 (clock t), clock (inverse s) = s) ∧
+      let orbit := fun s => (z (inverse s))^2
+      HasDerivAt orbit (2 * (v t / star (z t))) (clock t) ∧
+      HasDerivAt (deriv orbit) ((-(2*conserved) / ‖orbit (clock t)‖^3) • orbit (clock t))
+        (clock t) := by
+  intro conserved
+  have constantEnergy (u : ℝ) : ‖v u‖^2 + ‖z u‖^2 = conserved := by
+    refine invariant (fun r => ‖v r‖^2 + ‖z r‖^2) ?_ u 0
+    intro r
+    convert! (acceleration r).norm_sq.add (speed r).norm_sq using 1
+    rw [inner_neg_right, real_inner_comm (z r) (v r)]
+    ring
+  have strict (u : ℝ) : HasStrictDerivAt clock (‖z u‖^2) u :=
+    hasStrictDerivAt_of_hasDerivAt_of_continuousAt (f' := fun r => ‖z r‖^2)
+      (Eventually.of_forall rate) ((speed u).continuousAt.norm.pow 2)
+  have nonzero := pow_ne_zero 2 (norm_ne_zero_iff.mpr regular)
+  let inverse := (strict t).localInverse clock _ t nonzero
+  have left : ∀ᶠ u in 𝓝 t, inverse (clock u) = u := (strict t).eventually_left_inverse nonzero
+  refine ⟨constantEnergy, inverse, left, (strict t).eventually_right_inverse nonzero, ?_⟩
+  intro orbit
+  have clockRate : HasDerivAt inverse (‖z t‖^2)⁻¹ (clock t) :=
+    ((strict t).to_localInverse nonzero).hasDerivAt
+  refine ⟨squaredOrbitRate (speed t) regular clockRate left.self_of_nhds, ?_⟩
+  -- Identify the first derivative on a neighborhood before differentiating again.
+  let transformedVelocity := fun u => 2 * (v u / star (z u))
+  have nearbyRate : deriv orbit =ᶠ[𝓝 (clock t)] transformedVelocity ∘ inverse := by
+    change ∀ᶠ s in 𝓝 (clock t), deriv orbit s = (transformedVelocity ∘ inverse) s
+    rw [← (strict t).map_nhds_eq nonzero, eventually_map]
+    filter_upwards [left.eventually_nhds, (speed t).continuousAt.eventually_ne regular] with u localLeft away
+    have localRate := ((strict u).to_local_left_inverse
+      (pow_ne_zero 2 (norm_ne_zero_iff.mpr away)) localLeft).hasDerivAt
+    rw [Function.comp_apply, localLeft.self_of_nhds]
+    exact (squaredOrbitRate (speed u) away localRate localLeft.self_of_nhds).deriv
+  have velocityRate := ((acceleration t).fun_div (speed t).star (star_ne_zero.mpr regular)).const_mul 2
+  have second := velocityRate.scomp_of_eq (clock t) clockRate left.self_of_nhds.symm
+  rw [squaredOrbitAcceleration (z t) (v t) regular, constantEnergy] at second
+  have current : orbit (clock t) = z t ^ 2 := by unfold orbit; rw [left.self_of_nhds]
+  rw [current]
+  exact second.congr_of_eventuallyEq nearbyRate
+
 -- 326:36-37 open exercise exercise_5_6_7_c | The focal identity applies to bounded noncollision orbits arising by squaring. Unrestricted inverse-square motion can be unbound; justify the converse only in the elliptic regime.
 -- 326:38-48 exercise EulerOrbit | Explicit simultaneous Euler step: initial unit circle data drift outward already at the first step.
 theorem exercise_5_6_7_d (h : ℝ) (p : 0 < h) :
@@ -434,6 +508,7 @@ abbrev SpatialEnergy := @exercise_5_6_6_c
 abbrev SpatialUniqueness := @exercise_5_6_6_d
 abbrev ComplexHarmonicModes := @exercise_5_6_7_a
 abbrev HarmonicOrbitShapes := @p326_l24
+abbrev SquaredOrbitForce := @exercise_5_6_7_b
 abbrev EulerOrbit := @exercise_5_6_7_d
 
 end
