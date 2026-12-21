@@ -233,7 +233,8 @@ private theorem scalarMorseCoordinate (f : ℝ → ℝ) (a sign : ℝ)
     · subst x
       rw [coordinateDerivative.deriv, dslope_same]
       have scaleSquare : scale a ^ 2 = sign * (deriv (deriv f) a / 2) := by
-        simpa only [atCenter] using Real.sq_sqrt scalePositive.le
+        rw [← atCenter]
+        exact Real.sq_sqrt scalePositive.le
       nlinarith
     have squareRule : HasDerivAt (fun y => coordinate y ^ 2) (sign * deriv f x) x :=
       (((regular x inside).differentiableAt (by norm_num)).hasDerivAt.sub_const
@@ -274,7 +275,9 @@ theorem exercise_8_6_6_a (f : ℝ → ℝ) (a : ℝ) (smooth : ContDiffAt ℝ 3 
       inverse 0 = a ∧ ∀ y ∈ V, f (inverse y) = f a + if 0 < deriv (deriv f) a then y^2 else -(y^2) := by
   let sign : ℝ := if 0 < deriv (deriv f) a then 1 else -1
   have positive : 0 < sign * (deriv (deriv f) a / 2) := by
-    unfold sign; split <;> linarith
+    rcases lt_or_gt_of_ne nondegenerate with negative | positive
+    · rw [show sign = -1 from if_neg negative.not_gt]; linarith
+    · rw [show sign = 1 from if_pos positive]; linarith
   obtain ⟨coordinate, origin, regular, nonzero, square⟩ :=
     scalarMorseCoordinate f a sign smooth stationary positive
   obtain ⟨U, V, inverse, source, target, within, chart, _⟩ := theorem_8_6_1 (p := 1)
