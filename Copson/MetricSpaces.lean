@@ -67,3 +67,16 @@ import Copson.MetricSpaces.Chapter06.Products
 import Copson.MetricSpaces.Chapter06.Arzela
 import Copson.MetricSpaces.Chapter06.Sampling
 import Copson.MetricSpaces.Chapter06.Exercises
+import Copson.MetricSpaces.Chapter07.Mappings
+import Copson.MetricSpaces.Chapter07.SequenceSpaces
+import Copson.MetricSpaces.Chapter07.Fourier
+import Copson.MetricSpaces.Chapter07.Continuity
+import Copson.MetricSpaces.Chapter07.EquivalentMetrics
+import Copson.MetricSpaces.Chapter07.ConnectedImages
+import Copson.MetricSpaces.Chapter07.CompactImages
+import Copson.MetricSpaces.Chapter07.Extensions
+import Copson.MetricSpaces.Chapter07.UniformLimits
+import Copson.MetricSpaces.Chapter07.RealExtension
+import Copson.MetricSpaces.Chapter07.Exercises
+import Copson.MetricSpaces.Chapter07.CompactExercises
+import Copson.MetricSpaces.Chapter07.Returns

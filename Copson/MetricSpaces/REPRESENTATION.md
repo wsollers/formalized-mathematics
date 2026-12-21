@@ -228,3 +228,50 @@ additional coverage. See `SOURCE.md` for the visual row convention.
   extrema and for Chapter 2's real `SetDistance`. Exercise 7 also states
   the result for the extended `Diameter`. Exercise 8(ii) keeps strict
   inclusion separate from ordinary neighborhood separation.
+
+## Chapter 7
+
+- `Mapping` uses inhabited carriers. Images and preimages are set
+  operations, not inverse functions. The inverse of an injection acts
+  on its range. The twelve properties of section 57 distinguish `⊂`
+  from `⊆`. A univalent map is injective on the indicated analytic
+  domain and bijective onto its own image.
+- Real and complex sequences use `RCLike`. Matrix indices are shifted
+  by one in each direction. `MatrixTransform` uses ordered partial
+  sums, so conditional convergence is allowed. The mean at index `n`
+  averages `n + 1` entries. Sequence distances reuse Chapter 2 and
+  `CompleteFor` from Chapter 4. The power exponent may equal one.
+- The coefficient sequence starts at **zero**, then uses positive and
+  negative frequencies in pairs. `PrintedCoefficientSequence` retains
+  the equal endpoints visible in the odd integral and the extra factor
+  of pi in the phases. Zero padding to a period of eight and selecting
+  every fourth frequency prove square summability without changing
+  the formulas. `NormalizedFourierSequence` instead uses period `2π`
+  with normalized Haar measure. `PeriodicSquareData` is the L² quotient;
+  lifting to the interval and ignoring one endpoint gives the stated
+  root mean square distance. This repair is separate from the three
+  open originals on PDF 93–94.
+- `LimitAlongPuncturedSet` excludes the center even at an isolated
+  adherent point. The repaired extension criterion uses the neighborhood
+  filter pulled back to the dense subtype, including the center where
+  present. Thus a point defect is not lost, and isolated values cannot
+  be chosen arbitrarily. The oscillation example deletes just zero.
+- Topological equivalence compares open sets; uniform equivalence uses
+  both center-independent radius controls. Connectedness is expressed
+  by `IsPreconnected` except where nonemptiness is required. Polygonal
+  joins use reflexive transitive closure of the segment relation. An
+  arc is an interval image, not necessarily injective.
+- `BoundedMaps` uses the discrete source topology solely to represent
+  arbitrary bounded functions with the supremum metric. Continuity
+  hypotheses elsewhere use the original metric topology. The first good
+  tail uses the least natural index. In the real extension construction
+  a missing closed side has gauge one; with both sides nonempty the
+  separator is the distance quotient. The initial approximation is zero
+  at stage zero. Strict exterior control needs a positive bound.
+- Exercise 14 uses continuous real maps on the unit interval, its
+  Lebesgue measure and powers starting at exponent one. Exercise 15
+  distinguishes ambient continuity from continuity on the subset.
+  Exercise 16 indexes the first closed set by zero. Exercise 18 starts
+  both orbits at zero, selects strictly increasing positive indices and
+  distinguishes a tolerance-dependent fixed base from consecutive
+  index differences. The latter give positive return times.

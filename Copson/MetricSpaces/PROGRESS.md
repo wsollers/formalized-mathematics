@@ -49,7 +49,16 @@ refutations and repairs, not their aliases or helpers.
 | 86–88 | 38 | 2 | 1 | 41 |
 | 89 (exercises) | 16 | 1 | 1 | 18 |
 | Chapter06, PDF 77–89 (printed 72–84) | 137 | 8 | 3 | 148 |
-| Book to date | 863 | 50 | 36 | 949 |
+| 90–92 | 34 | 9 | 0 | 43 |
+| 93–94 | 31 | 3 | 3 | 37 |
+| 95–98 | 42 | 3 | 2 | 47 |
+| 99–101 | 24 | 0 | 0 | 24 |
+| 102–106 | 39 | 0 | 4 | 43 |
+| 107–110 | 34 | 2 | 2 | 38 |
+| 111–112 (through section 69) | 18 | 0 | 1 | 19 |
+| 112–115 (exercises) | 53 | 1 | 3 | 57 |
+| Chapter07, PDF 90–115 (printed 85–110) | 275 | 18 | 15 | 308 |
+| Book to date | 1138 | 68 | 51 | 1257 |
 
 Chapter 1, sections 1–12: the scan has no exercises, problems, hints or
 solutions in this unit. The lettered set identities and numbered field
@@ -132,5 +141,23 @@ ball by a smaller contained ball, and inferring a Cauchy sequence from a
 selection at a single mesh. Both have counterexamples and repairs. The
 compactness criteria and Arzelà theorem have independent draft proofs.
 
-Next: Chapter07, PDF 90–115 (printed 85–110).
+Chapter 7, sections 56–69: all 26 pages, the twelve mapping properties
+and all eighteen exercises are inventoried. The exercises have 44
+questions or subparts, 41 with draft proofs. Three originals remain
+open: the ambient sign criterion in 15, nonemptiness in 16, and the
+fixed-base return inference in 18. Each has a separate refutation and
+repair. The remaining exercise records are five definitions and two
+supporting claims. Exercise 18 continues onto PDF 115; the predecessor
+and surjectivity arguments use convergent returns. No separate hint or
+solution section occurs here.
+
+The other twelve open records concern the printed Fourier normalization,
+reconstruction and distance identity; completeness under a homeomorphism;
+linear bounds for compression; three uses of punctured limits in extension;
+strict inclusion of a half-ball closure; strictly positive errors; extrema
+on an empty compact set; and a strict correction bound at zero. The
+ledger links each to its counterexample and corrected statement. Neither
+the drafts nor the earlier chapters have been compiled in this pass.
+
+Next: Chapter08, PDF 116–141 (printed 111–136).
 **Lean was not run; all drafts are unverified.**
