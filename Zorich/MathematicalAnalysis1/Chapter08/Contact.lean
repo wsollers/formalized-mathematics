@@ -51,6 +51,7 @@ private lemma gaussianWeightRate (p : ℝ[X]) (x : ℝ) :
     HasDerivAt (gaussianWeight p) (2*x*gaussianWeight (nextWeight p) x) x := by
   have rate := (expNegInvGlue.hasDerivAt_polynomial_eval_inv_mul p (x^2)).comp x
     ((hasDerivAt_id' x).pow 2)
+  change HasDerivAt (fun y => p.eval (y^2)⁻¹ * expNegInvGlue (y^2)) _ x
   simpa [gaussianWeight, nextWeight, Function.comp_def, Pi.pow_apply, mul_assoc,
     mul_left_comm, mul_comm] using rate
 
