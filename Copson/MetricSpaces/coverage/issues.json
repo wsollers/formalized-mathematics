@@ -12,7 +12,11 @@
     {"id":"p027_l16","pdf":[27,27],"lines":[16,17],"issue":"The empty subset has no pair distances and hence no real least upper bound. The extended diameter of the empty set is zero.","counterexample":"p027_l16_counterexample","correction":"p027_l16_corrected"},
     {"id":"p027_l29","pdf":[27,28],"lines":[29,2],"issue":"If either set is empty there are no cross distances, so a real greatest lower bound does not exist.","counterexample":"p027_l29_counterexample","correction":"p027_l29_corrected"},
     {"id":"p031_l14","pdf":[31,31],"lines":[14,15],"issue":"When the second array vanishes but the first does not, equality holds and the powered first array cannot be a scalar multiple of the second.","counterexample":"p031_l14_counterexample","correction":"p031_l14_corrected"},
-    {"id":"p032_l04","pdf":[32,32],"lines":[4,5],"issue":"A nonzero first array and zero second array give equality without a scalar expressing the first as a multiple of the second.","counterexample":"p032_l04_counterexample","correction":"p032_l04_corrected"}
+    {"id":"p032_l04","pdf":[32,32],"lines":[4,5],"issue":"A nonzero first array and zero second array give equality without a scalar expressing the first as a multiple of the second.","counterexample":"p032_l04_counterexample","correction":"p032_l04_corrected"},
+    {"id":"p038_l29","pdf":[38,38],"lines":[29,35],"issue":"The empty set has no real distance infimum and Mathlib assigns zero, but its closure is empty.","counterexample":"p038_l29_counterexample","correction":"p038_l29_corrected"},
+    {"id":"p042_l03","pdf":[42,42],"lines":[3,3],"issue":"The scan shows no closure bar on the last B. The resulting inclusion fails for a closed ray starting at one and the positive ray.","counterexample":"p042_l03_counterexample","correction":"p042_l03_corrected"},
+    {"id":"exercise_3_10_ii","pdf":[49,49],"lines":[23,25],"issue":"An empty competitor has zero real infDist everywhere, so the other set need not lie in its region.","counterexample":"exercise_3_10_ii_counterexample","correction":"exercise_3_10_ii_corrected"},
+    {"id":"exercise_3_21_v","pdf":[51,51],"lines":[9,11],"issue":"An empty factor makes the product closed even when the other factor is not closed.","counterexample":"exercise_3_21_v_counterexample","correction":"exercise_3_21_v_corrected"}
   ],
   "exclusions": [
     {"pdf":[8,8],"lines":[2,14],"reason":"A partial bibliographic transition and discussion of scope. The discontinuity itself is recorded as p007_l25."},
@@ -20,6 +24,10 @@
     {"pdf":[9,9],"lines":[21,27],"reason":"Conventional carrier names, including coordinate tuples and continuous functions; see REPRESENTATION.md."},
     {"pdf":[10,10],"lines":[13,15],"reason":"Alternative authors' inclusion notation, not another inclusion law."},
     {"pdf":[10,11],"lines":[34,4],"reason":"Variants of relative complement notation; the identity is p011_l20."},
-    {"pdf":[18,18],"lines":[23,25],"reason":"Bibliographic pointer following the field characterization."}
+    {"pdf":[18,18],"lines":[23,25],"reason":"Bibliographic pointer following the field characterization."},
+    {"pdf":[35,35],"lines":[7,25],"reason":"Terminology and shorthand only, apart from the separate surface and complex-disc entries."},
+    {"pdf":[40,41],"lines":[1,36],"reason":"Visually compared both pairs of scans. The same mathematical content on printed 34–35 is inventoried under PDF 38–39; the argument resumes on PDF 42."},
+    {"pdf":[42,42],"lines":[22,27],"reason":"Notational variants and a restatement of the interior criterion already covered on PDF 36–38."},
+    {"pdf":[44,44],"lines":[21,24],"reason":"Letter conventions for open and closed sets only."}
   ]
 }

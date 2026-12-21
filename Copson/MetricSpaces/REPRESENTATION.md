@@ -89,3 +89,35 @@ additional coverage. See `SOURCE.md` for the visual row convention.
   The continuous derivative trace and value at the left endpoint form
   injective data, including for a degenerate interval. The quadratic
   product in Exercise 6 uses `WithLp` for metric spaces, not vector spaces.
+
+## Chapter 3
+
+- Copson's spherical neighborhoods are `Metric.ball`, not `Metric.sphere`.
+  The latter is the equal-distance surface. Both strict and closed ball
+  statements keep positive radii. The Euclidean plane has `Fin 2`
+  coordinates; the ordinary pair metric is the maximum. The compression
+  and plane comparisons use Chapter 2's `EquivalentMetrics`.
+- Adherence means membership in `closure`. `IsolatedPoint` combines
+  adherence with a ball excluding all other members. Accumulation uses
+  `AccPt x (𝓟 A)` and `derivedSet A`, with an explicit punctured-ball
+  equivalence. `IsDiscrete` restricts the no-accumulation condition to
+  members, not the ambient space. Relative density of A with respect
+  to B means `B ⊆ closure A`; density in itself is `Preperfect A`.
+- `Exterior A` is `interior Aᶜ`. Keep `frontier A` distinct from the
+  book's `Boundary A = A ∩ frontier A`. Exercise 18 uses the two
+  composites of interior and closure, not general hull operators.
+- Relative statements use subtype sets, with `Subtype.val` images for
+  comparisons in the ambient space. The ray example adjoins `n + 1`
+  for `n : ℕ`. The shrinking intervals and growing segments likewise
+  use denominator `n + 1`, retaining the first interval.
+- Distances to sets use real `Metric.infDist`, whose empty-set value
+  is zero. The adherence criterion and Exercise 10's containments
+  need nonempty sets. The openness and separation assertions do not.
+  Exercise 19 keeps the bounded ambient metric, takes the supremum
+  **over B of distances to A**, and proves the metric laws on the
+  subtype of nonempty closed subsets. This is not `SetDistance`.
+- Exercise 20 constructs a metric from the stated asymmetric inputs
+  and derives `IsUltrametricDist` before using its ball theorems.
+  Exercise 21 uses the maximum product metric. Closure factors even
+  for empty rectangles; the closedness criterion includes both empty
+  factor alternatives explicitly.

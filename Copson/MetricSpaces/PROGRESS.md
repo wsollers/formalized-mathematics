@@ -21,7 +21,15 @@ refutations and repairs, not their aliases or helpers.
 | 33 | 13 | 1 | 0 | 14 |
 | 34 (exercises) | 12 | 0 | 0 | 12 |
 | Chapter02, PDF 25–34 (printed 21–30) | 118 | 8 | 5 | 131 |
-| Book to date | 280 | 22 | 13 | 315 |
+| 35–37 | 25 | 4 | 0 | 29 |
+| 38–39 (40–41 repeated) | 20 | 1 | 1 | 22 |
+| 42–43 | 27 | 1 | 1 | 29 |
+| 44–47 | 39 | 1 | 0 | 40 |
+| 48 | 5 | 0 | 0 | 5 |
+| 49 | 25 | 0 | 1 | 26 |
+| 50–51 | 28 | 0 | 1 | 29 |
+| Chapter03, PDF 35–51 (printed 31–45) | 169 | 7 | 4 | 180 |
+| Book to date | 449 | 29 | 17 | 495 |
 
 Chapter 1, sections 1–12: the scan has no exercises, problems, hints or
 solutions in this unit. The lettered set identities and numbered field
@@ -46,6 +54,21 @@ the reciprocal rewrite at zero, two empty-set extrema and two equality
 criteria with a vanishing second vector. These do not affect the metric
 construction, the inequalities themselves or the exercise count.
 
-Next: Chapter03, PDF 35–51 (printed 31–45). Reconcile the repeated
-folios 34–35 and record the missing printed page 63 in Chapter05 as
-specified in `SOURCE.md`. **Lean was not run; all drafts are unverified.**
+Chapter 3, sections 22–29: visually compared PDF 38 with 40 and 39
+with 41. The copies differ in placement but repeat printed 34–35;
+only the first copies are counted. The proof from printed 35 continues
+on PDF 42. All 21 exercises on PDF 48–51 are inventoried. The 57
+exercise-related records include 49 questions or subparts (47 drafted,
+two open), four definitions, two counterexamples and two corrections.
+There is no separate hint or solution section in this unit.
+
+Four originals remain open, with separate counterexamples and repairs:
+the unrestricted zero-distance criterion, the missing second closure in
+the final inclusion on PDF 42, Exercise 10's containments with an empty
+competitor, and Exercise 21's necessity direction for empty rectangles.
+The union theorem on PDF 39 and the other parts of both exercises have
+draft proofs.
+
+Next: Chapter04, PDF 52–67 (printed 46–61). The missing printed
+page 63 remains a Chapter05 source gap as specified in `SOURCE.md`.
+**Lean was not run; all drafts are unverified.**

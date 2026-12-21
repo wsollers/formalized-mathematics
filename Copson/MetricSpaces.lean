@@ -20,3 +20,15 @@ import Copson.MetricSpaces.Chapter02.Sequences
 import Copson.MetricSpaces.Chapter02.PowerSequences
 import Copson.MetricSpaces.Chapter02.Exercises
 import Copson.MetricSpaces.Chapter02.LimitMetric
+import Copson.MetricSpaces.Chapter03.Balls
+import Copson.MetricSpaces.Chapter03.OpenSets
+import Copson.MetricSpaces.Chapter03.Adherence
+import Copson.MetricSpaces.Chapter03.Closure
+import Copson.MetricSpaces.Chapter03.Frontier
+import Copson.MetricSpaces.Chapter03.Density
+import Copson.MetricSpaces.Chapter03.ClosedSets
+import Copson.MetricSpaces.Chapter03.Subspaces
+import Copson.MetricSpaces.Chapter03.MetricExercises
+import Copson.MetricSpaces.Chapter03.SetExercises
+import Copson.MetricSpaces.Chapter03.DirectedDistance
+import Copson.MetricSpaces.Chapter03.UltrametricsAndProducts
