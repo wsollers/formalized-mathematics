@@ -16,6 +16,7 @@ is claimed for an open item. See [the ledger](coverage/manifest.json) and
 | 4 | 90–119 | [LocalFractions](Chapter04/LocalFractions.lean) | 5 | 1 | 90 |
 | 5 | 120–139 | [IdealTheory](Chapter05/IdealTheory.lean) | 7 | 2 | 116 |
 | 6 | 140–171 | [Dimensions](Chapter06/Dimensions.lean) | 6 | 2 | 164 |
-| **Total** | |  | 47 | 9 | 767 |
+| 7 | 172–188 | [Duality](Chapter07/Duality.lean) | 8 | 2 | 76 |
+| **Total** | |  | 55 | 11 | 843 |
 
-Next: chapter 7, PDF 172.
+Next: chapter 8, PDF 189.

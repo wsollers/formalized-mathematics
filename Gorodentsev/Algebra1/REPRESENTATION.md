@@ -32,3 +32,7 @@ Ideal multiplication closure means membership in the ideal, not just the ambient
 ## 6 · Dimensions
 
 Unital scalar actions are `Module`; `Module.rank` is cardinal-valued, while dimension equalities in finite dimension use `Module.finrank`. The dimension identity does not require the ambient space to be finite. Congruence is explicitly subtraction into a submodule.
+
+## 7 · Duality
+
+Use the algebraic dual `Module.Dual`, not the continuous dual. `dualCoannihilator` takes a subset of the dual back to the original space without confusing it with the double dual. The matrix size uses finite index types.
