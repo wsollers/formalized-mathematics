@@ -1,0 +1,37 @@
+{
+  "open": [
+    {"id":"item_1_1_2","pdf":[18,18],"lines":[5,5],"issue":"Not formalized here: semantic interpretation and models of languages."},
+    {"id":"item_1_1_3","pdf":[18,18],"lines":[30,30],"issue":"Not formalized here: formal versus informal communication."},
+    {"id":"item_1_1_4","pdf":[18,18],"lines":[40,40],"issue":"Not formalized here: encoding infinite alphabets."},
+    {"id":"item_1_1_5","pdf":[19,19],"lines":[7,7],"issue":"Not formalized here: disambiguation of printed expressions."},
+    {"id":"item_1_2_1","pdf":[20,20],"lines":[5,5],"issue":"Not formalized here: six classes of symbols and their spelling."},
+    {"id":"item_1_2_4","pdf":[21,21],"lines":[15,15],"issue":"Not formalized here: individual example terms and their standard interpretations."},
+    {"id":"item_1_3_1","pdf":[23,23],"lines":[48,48],"issue":"Not formalized here: translation of membership expressions."},
+    {"id":"item_1_3_5","pdf":[24,24],"lines":[32,32],"issue":"Not formalized here: claimed partial-order reading does not follow from the printed formula without correction."},
+    {"id":"p024_l42","pdf":[24,24],"lines":[42,42],"issue":"Not encoded: Totality in membership syntax."},
+    {"id":"p024_l43","pdf":[24,24],"lines":[43,43],"issue":"Not encoded: Linearity in membership syntax."},
+    {"id":"p024_l44","pdf":[24,24],"lines":[44,44],"issue":"Not encoded: Ordinalhood in membership syntax."},
+    {"id":"p026_l03","pdf":[26,26],"lines":[3,3],"issue":"Not encoded: Matching the fifth closing parenthesis."},
+    {"id":"item_1_3_8","pdf":[26,26],"lines":[6,6],"issue":"Not formalized here: function-graph formula."},
+    {"id":"p026_l19","pdf":[26,26],"lines":[19,19],"issue":"Not encoded: Projection onto the second coordinate."},
+    {"id":"item_1_3_9","pdf":[26,26],"lines":[20,20],"issue":"Not formalized here: finiteness and proper subsets."},
+    {"id":"item_1_3_10","pdf":[26,26],"lines":[32,32],"issue":"Not formalized here: finite ordinal predicate."},
+    {"id":"p026_l36","pdf":[26,26],"lines":[36,36],"issue":"Not encoded: Ordinal addition in set syntax."},
+    {"id":"p026_l37","pdf":[26,26],"lines":[37,37],"issue":"Not encoded: Ordinal multiplication in set syntax."},
+    {"id":"item_1_3_11","pdf":[27,27],"lines":[6,6],"issue":"Not formalized here: topology via open sets."},
+    {"id":"item_1_3_14","pdf":[27,27],"lines":[38,38],"issue":"Not formalized here: unbound divisor in the displayed primality formula."},
+    {"id":"item_1_3_15","pdf":[27,27],"lines":[39,39],"issue":"Not formalized here: exponentiation in the Fermat translation."},
+    {"id":"item_1_3_16","pdf":[28,28],"lines":[27,27],"issue":"Not formalized here: arithmetic translation of the zeta conjecture."},
+    {"id":"item_1_3_17","pdf":[28,28],"lines":[63,63],"issue":"Not formalized here: higher-order alphabet and formation rules."},
+    {"id":"p029_l44","pdf":[29,29],"lines":[44,44],"issue":"Not encoded: Alternative syntactic encodings."},
+    {"id":"p030_l12","pdf":[30,30],"lines":[12,12],"issue":"Not encoded: Alternative first-order dialects."},
+    {"id":"p031_l26","pdf":[31,31],"lines":[26,26],"issue":"Not encoded: Features of natural and artificial languages."}
+  ],
+  "excluded": [
+    {"pdf":[1,16],"reason":"Front matter, orientation and navigation; not counted as chapter results."},
+    {"pdf":[384,389],"reason":"Reading list, index and any notation or axiom recap; cross-references are not new results."},
+    {"pdf":[189,189],"reason":"Part divider."},
+    {"pdf":[243,243],"reason":"Part divider."},
+    {"pdf":[336,336],"reason":"Part divider."}
+  ]
+}
