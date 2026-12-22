@@ -52,10 +52,13 @@ theorem theorem_4_14_counterexample : ¬ closedClassificationGoal := by
   letI : TopologicalSpace Empty := ⊥
   have hs : Surface Empty := ⟨inferInstance,fun x => nomatch x⟩
   have hn : Nonempty Empty := by
-    rcases h Empty hs inferInstance inferInstance with ⟨e⟩ | ⟨n,_,he⟩ | ⟨n,_,he⟩
-    · exact ⟨e.symm (Chapter01.equator 1)⟩
-    · exact sum_nonempty (1,1) he
-    · exact sum_nonempty (project (Chapter01.rim 1)) he
+    rcases h Empty hs inferInstance inferInstance with globe | torus | plane
+    · obtain ⟨e⟩ := globe
+      exact ⟨e.symm (Chapter01.equator 1)⟩
+    · obtain ⟨_,_,sum⟩ := torus
+      exact sum_nonempty (1,1) sum
+    · obtain ⟨_,_,sum⟩ := plane
+      exact sum_nonempty (project (Chapter01.rim 1)) sum
   exact hn.elim fun x => nomatch x
 abbrev EmptySpaceObstructsLiteralClosedClassification := theorem_4_14_counterexample
 

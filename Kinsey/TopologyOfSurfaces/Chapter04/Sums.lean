@@ -52,7 +52,7 @@ def Patch.edge (p : Patch X) (z : Circle) : p.rest :=
     subst w
     exact (lt_irrefl (1 : ℝ)) (by simpa [Chapter01.rim,z.norm_coe] using hw)⟩
 
-def definition_4_8 (_ : Surface X) (_ : Surface Y) (p : Patch X) (q : Patch Y)
+abbrev definition_4_8 (_ : Surface X) (_ : Surface Y) (p : Patch X) (q : Patch Y)
     (φ : Circle ≃ₜ Circle) := Glue p.edge (q.edge ∘ φ)
 abbrev ConnectedSum := @definition_4_8
 
