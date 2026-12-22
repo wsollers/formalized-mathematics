@@ -119,7 +119,8 @@ lemma mixed {f : Coeff} (hf : ContDiff ℝ 2 f) (i j : Fin 3) :
 
 lemma partial_diff {f : Coeff} (hf : ContDiff ℝ 2 f) (i : Fin 3) :
     Differentiable ℝ (partialD i f) :=
-  ((hf.fderiv_right (m := 1) le_rfl).differentiable_one).clm_apply differentiable_const
+  ((hf.fderiv_right (m := 1) le_rfl).differentiable_one).clm_apply
+    (differentiable_const (Pi.single i 1))
 
 theorem exercise_11_25_1_sq_corrected {f : Coeff} (h : ContDiff ℝ 2 f) :
     dOne (gradientCoeffs f) = 0 := by
@@ -141,7 +142,8 @@ abbrev ProductWithScalarForm := @exercise_11_25_1_mul
 
 theorem exercise_11_25_2_sq_corrected {a : Triple} (h : ∀ i, ContDiff ℝ 2 (a i)) :
     dTwo (dOne a) = 0 := by
-  simp only [dTwo,dOne,Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.cons_val_two]
+  simp only [dTwo,dOne,Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.cons_val_two,
+    Matrix.tail_cons,Matrix.head_cons]
   rw [partial_sub (partial_diff (h 1) 0) (partial_diff (h 0) 1),
     partial_sub (partial_diff (h 0) 2) (partial_diff (h 2) 0),
     partial_sub (partial_diff (h 2) 1) (partial_diff (h 1) 2),
@@ -158,7 +160,8 @@ abbrev AddCovectorDifferentials := @exercise_11_25_2_add
 theorem exercise_11_25_2_mul {a b : Triple} (ha : ∀ i, Differentiable ℝ (a i))
     (hb : ∀ i, Differentiable ℝ (b i)) :
     dTwo (wedge11 a b) = wedge12 b (dOne a) - wedge12 a (dOne b) := by
-  simp only [dTwo,wedge11,Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.cons_val_two]
+  simp only [dTwo,wedge11,Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.cons_val_two,
+    Matrix.tail_cons,Matrix.head_cons]
   rw [partial_sub ((ha 0).mul (hb 1)) ((ha 1).mul (hb 0)),
     partial_sub ((ha 2).mul (hb 0)) ((ha 0).mul (hb 2)),
     partial_sub ((ha 1).mul (hb 2)) ((ha 2).mul (hb 1))]
@@ -201,11 +204,17 @@ theorem theorem_11_23_3 {a b : Mixed} (ha : regular a) (hb : regular b) :
   have hgu : ∀ i, Differentiable ℝ (times g u i) := fun i => hg.mul (hu i)
   have hft : ∀ i, Differentiable ℝ (times f t i) := fun i => hf.mul (ht i)
   have hgv : ∀ i, Differentiable ℝ (times g v i) := fun i => hg.mul (hv i)
-  have hus : ∀ i, Differentiable ℝ (wedge11 u s i) := by
-    intro i; fin_cases i <;> simp [wedge11] <;> fun_prop
+  have wedgeDifferentiable : ∀ i, Differentiable ℝ (wedge11 u s i) := by
+    intro i
+    fin_cases i
+    · exact ((hu 0).mul (hs 1)).sub ((hu 1).mul (hs 0))
+    · exact ((hu 2).mul (hs 0)).sub ((hu 0).mul (hs 2))
+    · exact ((hu 1).mul (hs 2)).sub ((hu 2).mul (hs 1))
+  have sumDifferentiable : ∀ i, Differentiable ℝ ((times f t + wedge11 u s) i) :=
+    fun i => (hft i).add (wedgeDifferentiable i)
   simp only [exterior3,wedge,signByDegree,Prod.mk_add_mk,Prod.mk.injEq]
   rw [exercise_11_25_2_add hfs hgu,exercise_11_25_1_mul hf hs,exercise_11_25_1_mul hg hu,
-    top_add (fun i => (hft i).add (hus i)) hgv,top_add hft hus,
+    top_add sumDifferentiable hgv, top_add hft wedgeDifferentiable,
     top_mul hf ht,top_mul hg hv,exercise_11_25_2_mul hu hs]
   refine ⟨by simp,?_,?_,?_⟩
   · funext i; simp [gradientCoeffs,times,partial_mul hf hg] <;> ring

@@ -81,12 +81,14 @@ theorem p106_l07 :
 abbrev RampKernelWitness := p106_l07
 
 theorem exercise_2_5_7 :
-    letI := (Chapter01.example_1_2_2_x ℝ (zero_lt_one : (0 : ℝ) < 1)).space
+    letI areaMetric := (Chapter01.example_1_2_2_x ℝ (zero_lt_one : (0 : ℝ) < 1)).space
+    letI := areaMetric.toUniformSpace.toTopologicalSpace
     ¬IsClosed (vanish {leftEndpoint}) := by
-  letI := (Chapter01.example_1_2_2_x ℝ (zero_lt_one : (0 : ℝ) < 1)).space
+  letI areaMetric := (Chapter01.example_1_2_2_x ℝ (zero_lt_one : (0 : ℝ) < 1)).space
+  letI := areaMetric.toUniformSpace.toTopologicalSpace
   intro closed
   have converges : Tendsto Chapter01.ramp atTop (𝓝 (1 : UnitCurve)) :=
-    Metric.tendsto_atTop.mpr Chapter01.p050_l26.1
+    (@Chapter01.approaches_dist UnitCurve areaMetric Chapter01.ramp 1).mp Chapter01.p050_l26.1
   exact p106_l07.2 (closed.mem_of_tendsto converges (Eventually.of_forall fun n => (p106_l07.1 n).1))
 abbrev AreaKernelNotClosed := exercise_2_5_7
 

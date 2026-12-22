@@ -67,7 +67,7 @@ theorem p064_l11 {m n : ℕ} (later : n < m) :
     ← intervalIntegral.integral_add_adjacent_intervals (integrable 0 (1 / M)) (integrable (1 / M) 1),
     ← intervalIntegral.integral_add_adjacent_intervals (integrable (1 / M) (1 / N))
       (integrable (1 / N) 1), before, first, second, after]
-  simp
+  simp [M, N]
 abbrev RampSquareByTwoIntegrals := @p064_l11
 
 theorem p064_l13 {m n : ℕ} (later : n < m) :

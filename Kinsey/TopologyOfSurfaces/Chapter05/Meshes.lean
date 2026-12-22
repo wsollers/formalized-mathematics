@@ -42,7 +42,7 @@ private lemma checkMesh (L : Mesh m n) (a : Fin n → Fin m) (rest : Fin n → L
   rintro e hn ⟨i,hi⟩
   obtain ⟨x,y,hxy,rfl⟩ := card_eq_two.mp hn
   have hmem (j) : j ∈ edgeStar L {x,y} ↔
-      j ∈ univ.filter (fun t => x ∈ L t ∧ y ∈ L t) := by simp [edgeStar]
+      j ∈ univ.filter (fun t => x ∈ L t ∧ y ∈ L t) := by simp [mem_edgeStar_pair]
   have pos : 0 < edgeCount L x y := card_pos.mpr ⟨i,(hmem i).mp hi⟩
   obtain ⟨p,q,hpq,ht⟩ := card_eq_two.mp ((he x y hxy).resolve_left pos.ne')
   refine ⟨p,q,hpq,?_⟩

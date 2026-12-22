@@ -18,13 +18,17 @@ lemma cumulativeMono (weights : GeometricSimplex n) : Monotone (cumulative weigh
     (Finset.monotone_filter_right _ (fun _ _ before => before.trans ordered))
     (fun index _ _ => stdSimplex.zero_le weights index)
 
+private lemma initialSegmentSucc (index : Fin n) :
+    (Finset.univ.filter fun position => position ≤ index.succ) =
+      insert index.succ (Finset.univ.filter fun position => position ≤ index.castSucc) := by
+  ext position
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert]
+  rw [le_iff_eq_or_lt, Fin.le_castSucc_iff]
+
 lemma cumulativeSucc (weights : GeometricSimplex n) (index : Fin n) :
     cumulative weights index.succ = cumulative weights index.castSucc + weights index.succ := by
-  have split : (Finset.univ.filter fun position => position ≤ index.succ) =
-      insert index.succ (Finset.univ.filter fun position => position ≤ index.castSucc) := by
-    ext position; simp; omega
   unfold cumulative
-  rw [split, Finset.sum_insert (by simp), add_comm]
+  rw [initialSegmentSucc, Finset.sum_insert (by simp), add_comm]
 
 lemma cumulativeZero (weights : GeometricSimplex n) : cumulative weights 0 = weights 0 := by
   have singleton : (Finset.univ.filter fun position : Fin (n + 1) => position ≤ 0) = {0} := by
@@ -174,12 +178,17 @@ def selector (weights : GeometricSimplex n) (value : ℝ) (bound : value ≤ 1) 
 lemma select_le (weights : GeometricSimplex n) {value : ℝ} (bound : value ≤ 1)
     (index : Fin (n + 1)) :
     selector weights value bound ≤ index ↔ value ≤ cumulative weights index := by
-  unfold selector
+  let indices := Finset.univ.filter fun i => value ≤ cumulative weights i
+  have nonempty : indices.Nonempty := ⟨Fin.last n, Finset.mem_filter.mpr
+    ⟨Finset.mem_univ _, bound.trans_eq (cumulativeLast weights).symm⟩⟩
+  change indices.min' nonempty ≤ index ↔ _
   constructor
   · intro after
-    exact (Finset.mem_filter.mp (Finset.min'_mem _ _)).2.trans (cumulativeMono weights after)
+    have reached : value ≤ cumulative weights (indices.min' nonempty) :=
+      (Finset.mem_filter.mp (indices.min'_mem nonempty)).2
+    exact reached.trans (cumulativeMono weights after)
   · intro past
-    exact Finset.min'_le _ _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _, past⟩)
+    exact indices.min'_le index (Finset.mem_filter.mpr ⟨Finset.mem_univ _, past⟩)
 
 lemma selectorImage (projection : Fin (m + 1) →o Fin (n + 1)) (weights : GeometricSimplex m)
     {value : ℝ} (positive : 0 < value) (bound : value ≤ 1) :
@@ -211,7 +220,9 @@ theorem p234_l28 (first : GeometricSimplex m) (second : GeometricSimplex n) :
   let values : Fin (k + 1) ↪o ℝ := levels.orderEmbOfFin (by unfold k; omega)
   have covers : Set.range values = (levels : Set ℝ) := Finset.range_orderEmbOfFin _ _
   have bounded (index) : 0 < values index ∧ values index ≤ 1 := by
-    have member : values index ∈ levels := covers ▸ Set.mem_range_self index
+    have member : values index ∈ (levels : Set ℝ) := by
+      rw [← covers]
+      exact Set.mem_range_self index
     exact (Finset.mem_union.mp member).elim cutBounds cutBounds
   have last : values (Fin.last k) = 1 := by
     obtain ⟨index, equal⟩ := (show (1 : ℝ) ∈ Set.range values by rw [covers]; exact one)
@@ -229,9 +240,7 @@ theorem p234_l28 (first : GeometricSimplex m) (second : GeometricSimplex n) :
       rw [show (Finset.univ.filter fun position : Fin (k + 1) => position ≤ 0) = {0} by
         ext; simp, Finset.sum_singleton]; rfl
     | succ index previous =>
-      rw [show (Finset.univ.filter fun position => position ≤ index.succ) =
-          insert index.succ (Finset.univ.filter fun position => position ≤ index.castSucc) by
-            ext; simp; omega, Finset.sum_insert (by simp), previous]
+      rw [initialSegmentSucc, Finset.sum_insert (by simp), previous]
       exact sub_add_cancel _ _
   let weights : GeometricSimplex k := ⟨differences, fun index => (positive index).le, by
     simpa [Fin.le_last] using (telescope (Fin.last k)).trans last⟩
@@ -243,6 +252,6 @@ theorem p234_l28 (first : GeometricSimplex m) (second : GeometricSimplex n) :
   rw [← Finset.mem_coe, ← covers]
   exact ⟨fun member => ⟨member.2.choose, member.2.choose_spec.2⟩,
     fun ⟨index, same⟩ => ⟨same ▸ (bounded index).1.ne', index, Finset.mem_univ _, same⟩⟩
-abbrev SortedCutDifferences := p234_l28
+abbrev SortedCutDifferences := @p234_l28
 
 end Laures.ABasicCourseInTopology.Chapter11

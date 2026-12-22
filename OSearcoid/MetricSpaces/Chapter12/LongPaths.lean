@@ -51,10 +51,10 @@ theorem reciprocalCrossings {X : Type*} [MetricSpace X] (f : unitInterval → X)
   have positive (n) : 0 < tick n := by unfold tick; positivity
   have tends : Tendsto tick atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
   obtain ⟨k, small⟩ := (tends.eventually (gt_mem_nhds ends)).exists
-  let partial (n : ℕ) := ∑ i ∈ Finset.range n, tick i
-  have diverges : Tendsto partial atTop atTop := Real.tendsto_sum_range_one_div_nat_succ_atTop
+  let partialSums (n : ℕ) := ∑ i ∈ Finset.range n, tick i
+  have diverges : Tendsto partialSums atTop atTop := Real.tendsto_sum_range_one_div_nat_succ_atTop
   have crossing (n : ℕ) (later : k ≤ n) :
-      ∃ t, x t = tick n ∧ distanceRun f t + partial n ≤ distanceRun f 1 + partial k := by
+      ∃ t, x t = tick n ∧ distanceRun f t + partialSums n ≤ distanceRun f 1 + partialSums k := by
     induction n, later using Nat.le_induction with
     | base =>
       obtain ⟨t, member, value⟩ := intermediate_value_Icc
@@ -70,10 +70,10 @@ theorem reciprocalCrossings {X : Type*} [MetricSpace X] (f : unitInterval → X)
       have gap := vertical t u
       rw [value, next] at gap
       refine ⟨u, next, ?_⟩
-      rw [show partial (n+1) = partial n + tick n from Finset.sum_range_succ _ _]
+      rw [show partialSums (n+1) = partialSums n + tick n from Finset.sum_range_succ tick n]
       linarith [p234_l06_gap n, runBound finite member.2]
   obtain ⟨n, later, large⟩ := ((eventually_ge_atTop k).and
-    (diverges.eventually (eventually_gt_atTop (distanceRun f 1 + partial k)))).exists
+    (diverges.eventually (eventually_gt_atTop (distanceRun f 1 + partialSums k)))).exists
   obtain ⟨t, _, bound⟩ := crossing n later
   have nonnegative : 0 ≤ distanceRun f t := by rw [distanceRunEq]; exact ENNReal.toReal_nonneg
   linarith
@@ -86,8 +86,10 @@ abbrev AContinuousRealPathWithInfiniteLength := example_12_9_2
 
 def waveGraph := range (fun t : unitInterval => (!₂[t.val, wave t] : Plane))
 
-theorem example_12_9_3_connected : IsPathConnected waveGraph :=
-  isPathConnected_range (planeMap continuous_subtype_val (p234_l05.comp continuous_subtype_val))
+theorem example_12_9_3_connected : IsPathConnected waveGraph := by
+  unfold waveGraph
+  exact isPathConnected_iff.mpr ⟨range_nonempty _, example_11_8_6
+    (planeMap continuous_subtype_val (p234_l05.comp continuous_subtype_val))⟩
 abbrev TheDampedOscillationGraphIsPathConnected := example_12_9_3_connected
 
 theorem example_12_9_3_length (f : C(unitInterval, Plane)) (inside : ∀ t, f t ∈ waveGraph)
@@ -123,16 +125,19 @@ theorem example_12_9_4_path :
     have factor : exteriorArc t - exteriorArc u =
         -2 * z u * (Complex.exp (Complex.I * (↑(π*(t.val-u.val)) : ℂ)) - 1) := by
       unfold exteriorArc z
-      rw [mul_sub, Complex.ofReal_sub, mul_sub Complex.I, Complex.exp_sub]
-      field_simp [Complex.exp_ne_zero]
-      <;> ring
+      rw [mul_sub π, Complex.ofReal_sub, mul_sub Complex.I, mul_sub, mul_one,
+        mul_assoc (-2 : ℂ), ← Complex.exp_add, add_comm _ (_ - _), sub_add_cancel]
     rw [dist_eq_norm, factor, norm_mul, norm_mul, show ‖z u‖ = 1 from Complex.norm_exp_I_mul_ofReal _]
     have bound := Real.norm_exp_I_mul_ofReal_sub_one_le (x := π * (t.val-u.val))
     rw [Real.norm_eq_abs, abs_mul, abs_of_pos pi_pos] at bound
-    simpa [k, Subtype.dist_eq, Real.dist_eq, mul_assoc] using
-      mul_le_mul_of_nonneg_left bound (by norm_num : (0 : ℝ) ≤ 2)
+    rw [norm_neg, Complex.norm_two, mul_one, Subtype.dist_eq, Real.dist_eq]
+    change 2 * _ ≤ (2 * π) * |t.val - u.val|
+    rw [mul_assoc]
+    exact mul_le_mul_of_nonneg_left bound (by norm_num : (0 : ℝ) ≤ 2)
   refine ⟨by simp [exteriorArc], by simp [exteriorArc, mul_comm Complex.I, Complex.exp_pi_mul_I],
-    fun t => by norm_num [exteriorArc, norm_mul, Complex.norm_exp_I_mul_ofReal],
+    fun t => by
+      rw [exteriorArc, norm_mul, Complex.norm_exp_I_mul_ofReal, norm_neg, Complex.norm_two]
+      norm_num,
     speed.continuous, ne_top_of_le_ne_top ENNReal.ofReal_ne_top (exercise_12_15 speed 1)⟩
 abbrev ARectifiableExteriorArcFromMinusTwoToTwo := example_12_9_4_path
 
@@ -160,7 +165,7 @@ private theorem strictExteriorLength (f : C(unitInterval, ℂ)) (start : f 0 = -
     intro zero
     have vanishes : f t = 0 := Complex.ext crosses zero
     have := outside t
-    simp [vanishes] at this
+    norm_num [vanishes] at this
   have first : 2 < dist (f 0) (f t) := by
     rw [dist_eq_norm, start]
     simpa [crosses] using (Complex.abs_re_lt_norm (z := -2 - f t)).mpr (by simp [vertical])
@@ -208,7 +213,8 @@ theorem example_12_9_4_shorter (f : C(unitInterval, ℂ)) (start : f 0 = -2)
     apply slack.trans_le
     apply (sub_le_sub (mul_le_mul_of_nonneg_left low small.le)
       (mul_le_mul_of_nonneg_left (diameterBound t) positive.le)).trans
-    simpa [h, norm_smul, Real.norm_eq_abs, abs_of_pos small, abs_of_pos positive] using
+    simpa only [h, norm_neg, norm_smul, Real.norm_eq_abs, abs_of_pos small, abs_of_pos positive,
+      sub_neg_eq_add] using
       norm_sub_norm_le ((1-weight) • g t) (-(weight • diameterPoint t))
   let k : ℝ≥0 := ⟨(1-weight)*L + weight*4,
     add_nonneg (mul_nonneg small.le ENNReal.toReal_nonneg) (by positivity)⟩
@@ -224,7 +230,7 @@ theorem example_12_9_4_shorter (f : C(unitInterval, ℂ)) (start : f 0 = -2)
       mul_assoc, mul_assoc weight]
     exact add_le_add (mul_le_mul_of_nonneg_left (speed.dist_le_mul t u) small.le) le_rfl
   apply lt_of_le_of_lt (exercise_12_15 estimate 1)
-  rw [unitInterval.coe_one, mul_one]
+  rw [Set.Icc.coe_one, mul_one]
   have improved : (k : ℝ) < L := by dsimp [k]; nlinarith
   exact ((ENNReal.ofReal_lt_ofReal_iff (show 0 < L by linarith)).mpr improved).trans_eq
     (ENNReal.ofReal_toReal finite)

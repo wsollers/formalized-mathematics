@@ -15,7 +15,7 @@ abbrev RelativeOpensAreAmbientTraces := @theorem_4_4_1
 theorem p079_l36 (V : Set Z) (opened : IsOpen V) :
     interior (Zᶜ ∪ Subtype.val '' V) ∩ Z = Subtype.val '' V := by
   obtain ⟨U, ambient, rfl⟩ := (theorem_4_4_1 Z V).mp opened
-  rw [image_preimage_val]
+  rw [Subtype.image_preimage_val]
   have contains : U ⊆ Zᶜ ∪ Z ∩ U := by tauto_set
   have lower := interior_maximal contains ambient
   have upper : interior (Zᶜ ∪ Z ∩ U) ⊆ Zᶜ ∪ Z ∩ U := interior_subset
@@ -77,7 +77,8 @@ theorem exercise_4_10 :
     opensLift (Ioi (0 : ℝ)) ∧ ¬ closedLift (Ioi (0 : ℝ)) := by
   rw [corollary_4_4_2, exercise_4_6]
   refine ⟨isOpen_Ioi, fun closed => ?_⟩
-  exact lt_irrefl 0 (closed.frontier_subset (by rw [frontier_Ioi]; rfl : (0 : ℝ) ∈ frontier (Ioi 0)))
+  have boundary : (0 : ℝ) ∈ frontier (Ioi 0) := by rw [frontier_Ioi]; rfl
+  exact lt_irrefl (0 : ℝ) (mem_Ioi.mp (closed.frontier_subset boundary))
 abbrev PositiveRayLiftsOpensButNotClosedSets := exercise_4_10
 
 theorem p298_l30 :

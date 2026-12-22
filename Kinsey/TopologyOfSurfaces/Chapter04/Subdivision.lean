@@ -13,7 +13,7 @@ structure Incidences (V E F : Type*) where
   side : F → Fin 3 → E
   corner : F → Fin 3 → V
   cornerAt : F → Fin 3 → Bool → Fin 3
-  matches : ∀ f i b, tip (side f i) b = corner f (cornerAt f i b)
+  tipMatchesCorner : ∀ f i b, tip (side f i) b = corner f (cornerAt f i b)
   distinct : ∀ f i, cornerAt f i false ≠ cornerAt f i true
   opposite : ∀ f i b, cornerAt f i b ≠ i
 
@@ -37,10 +37,10 @@ def definition_4_10 : Incidences (NewPoint V E F) (NewSide E F) (Flag F) where
   side p := ![.inl (p.1,p.2.1),.inr (.inl (p.1,K.cornerAt p.1 p.2.1 p.2.2)),
     .inr (.inr (K.side p.1 p.2.1,p.2.2))]
   corner p := ![.inl (flagLabels K p).1,.inr (.inl (flagLabels K p).2.1),.inr (.inr p.1)]
-  cornerAt _ := ![fun b => if b then 2 else 1,fun b => if b then 2 else 0,
-    fun b => if b then 1 else 0]
-  matches p i b := by
-    fin_cases i <;> cases b <;> simp [flagLabels,K.matches]
+  cornerAt _ := ![fun b : Bool => if b then 2 else 1,fun b : Bool => if b then 2 else 0,
+    fun b : Bool => if b then 1 else 0]
+  tipMatchesCorner p i b := by
+    fin_cases i <;> cases b <;> simp [flagLabels, K.tipMatchesCorner]
   distinct f i := by fin_cases i <;> decide
   opposite f i b := by fin_cases i <;> cases b <;> decide
 abbrev BarycentricSubdivision := @definition_4_10

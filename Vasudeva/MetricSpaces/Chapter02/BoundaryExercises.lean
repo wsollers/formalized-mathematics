@@ -65,7 +65,7 @@ theorem p108_l58_counterexample : IsOpen (Ioi (0 : ℝ)) ∧ ¬ IsOpen (Ioi (0 :
   rw [compl_Ioi] at opened
   have equality := opened.interior_eq
   rw [interior_Iic] at equality
-  exact lt_irrefl (0 : ℝ) (show (0 : ℝ) ∈ Iio 0 by rw [equality]; exact le_rfl)
+  exact lt_irrefl (0 : ℝ) (show (0 : ℝ) ∈ Iio 0 by rw [equality]; exact self_mem_Iic)
 abbrev OpenComplementException := p108_l58_counterexample
 
 theorem exercise_2_5_20 {G : ℕ → Set ℝ} (opened : ∀ n, IsOpen (G n))

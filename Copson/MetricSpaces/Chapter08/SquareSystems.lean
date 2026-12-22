@@ -189,8 +189,14 @@ abbrev SquareImageBound := @p126_l10
 
 theorem p126_l11 (energy : MatrixSquareSum A k) (small : k^2 < 1) (c : SquareColumn) :
     ∃! x : SquareColumn, InfiniteSystem A c x := by
-  have criterion (x : SquareColumn) : InfiniteSystem A c x ↔ p126_l05 energy c x = x :=
-    (matrixFixedCriterion (p126_l02_b energy x)).trans Subtype.ext_iff.symm
+  have criterion (x : SquareColumn) : InfiniteSystem A c x ↔ p126_l05 energy c x = x := by
+    rw [matrixFixedCriterion (p126_l02_b energy x)]
+    constructor
+    · intro same
+      apply lp.ext
+      exact same
+    · intro same
+      exact congrArg (fun z : SquareColumn => (z : ℕ → ℂ)) same
   simp_rw [criterion]
   apply globalFixed (abs_nonneg k) (by nlinarith [sq_abs k])
   intro x y

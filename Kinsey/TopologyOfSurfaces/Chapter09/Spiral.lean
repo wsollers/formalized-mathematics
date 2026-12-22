@@ -114,8 +114,8 @@ lemma trivial_start : Subsingleton (definition_9_13 start) := by
   let back (u : BasedLoop start) : Path o o := {
     toFun := fun t => ⟨(u t).val.1,stays u t⟩
     continuous_toFun := by fun_prop
-    source' := Subtype.ext (by rw [u.source]; rfl)
-    target' := Subtype.ext (by rw [u.target]; rfl) }
+    source' := Subtype.ext (congrArg (fun x : Space => x.val.1) u.source)
+    target' := Subtype.ext (congrArg (fun x : Space => x.val.1) u.target) }
   have e (u : BasedLoop start) : (back u).map along.continuous = u := by
     apply Path.ext
     funext t

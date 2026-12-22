@@ -1,5 +1,6 @@
 import Vasudeva.MetricSpaces.Chapter03.Uniform
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Topology.Instances.Nat
 import Mathlib.Topology.Homeomorph.Lemmas
 
@@ -72,10 +73,9 @@ lemma undoShift {a : ℂ} (inside : ‖a‖ < 1) (opposite : ‖-a‖ < 1) (z : 
   apply Subtype.ext
   change diskShift (-a) (diskShift a z) = z.val
   rw [diskShift, div_eq_iff (shiftDenominator opposite (shiftIntoDisk inside z)), map_neg]
-  unfold diskShift
-  have nonzero := shiftDenominator inside z.property
-  field_simp
-  ring
+  have scaledShift : diskShift a z * (1 - conj a * z.val) = z.val - a :=
+    div_mul_cancel₀ (z.val - a) (shiftDenominator inside z.property)
+  linear_combination scaledShift
 
 -- 127:6-8 The fractional disk transformation has inverse given by negating the parameter.
 def example_3_5_2_iii (a : ℂ) (inside : ‖a‖ < 1) : Disk ≃ₜ Disk where
@@ -126,7 +126,7 @@ theorem p127_l15 : IsClosed counting ∧ IsComplete counting ∧ ¬Bornology.IsB
       ext x; simp only [counting, mem_preimage, mem_range, eq_sub_iff_add_eq]
     rw [identity]
     exact Nat.isClosedEmbedding_coe_real.isClosed_range.preimage (by fun_prop)
-  refine ⟨closed, closed.isComplete, ?_, isBounded_Icc.subset (s := Icc (0 : ℝ) 1) ?_, ?_⟩
+  refine ⟨closed, closed.isComplete, ?_, (Metric.isBounded_Icc (0 : ℝ) 1).subset ?_, ?_⟩
   · intro bounded
     obtain ⟨M, bound⟩ := bounded.bddAbove
     obtain ⟨n, large⟩ := exists_nat_gt M
@@ -136,7 +136,7 @@ theorem p127_l15 : IsClosed counting ∧ IsComplete counting ∧ ¬Bornology.IsB
   · intro complete
     have zero : (0 : ℝ) ∈ reciprocals := complete.isClosed.mem_of_tendsto
       tendsto_one_div_add_atTop_nhds_zero_nat
-      (Eventually.of_forall fun n => ⟨n, by rw [one_div]⟩)
+      (Eventually.of_forall fun n => ⟨n, by simp [one_div]⟩)
     exact lt_irrefl _ (reciprocalRange.2.1 0 zero)
 abbrev ReciprocalChangesMetricProperties := p127_l15
 

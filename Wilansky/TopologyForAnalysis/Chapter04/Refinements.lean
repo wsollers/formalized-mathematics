@@ -40,9 +40,9 @@ theorem problem_4_1_124_hint (A : Set X) (notOpen : ¬ IsOpen A) :
 abbrev SplittingComplementaryPieces := @problem_4_1_124_hint
 
 theorem problem_4_1_124 : ∃ t : TopologicalSpace ℝ, @T2Space ℝ t ∧
-    t ≠ (inferInstance : TopologicalSpace ℝ) ∧
-    @RelativeTopology ℝ t {0} = RelativeTopology {0} ∧
-    @RelativeTopology ℝ t {0}ᶜ = RelativeTopology {0}ᶜ := by
+    t ≠ NaturalRealTopology ∧
+    @RelativeTopology ℝ t {0} = @RelativeTopology ℝ NaturalRealTopology {0} ∧
+    @RelativeTopology ℝ t {0}ᶜ = @RelativeTopology ℝ NaturalRealTopology {0}ᶜ := by
   obtain ⟨strict,same⟩ := problem_4_1_124_hint _ (not_isOpen_singleton (0 : ℝ))
   exact ⟨_,t2Space_antitone strict.le inferInstance,strict.ne,same⟩
 abbrev TwoHausdorffGluings := problem_4_1_124

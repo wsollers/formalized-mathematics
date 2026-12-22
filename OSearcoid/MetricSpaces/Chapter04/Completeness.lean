@@ -87,7 +87,7 @@ theorem example_4_7_3 : Nest escapingRays ∧
     (∀ A ∈ escapingRays, IsClosed A ∧ Diameter A = ⊤) ∧ ⋂₀ escapingRays = ∅ := by
   refine ⟨⟨⟨_, 0, trivial, rfl⟩, ?_, ?_⟩, ?_, ?_⟩
   · rintro _ ⟨n, _, rfl⟩
-    exact ⟨_, le_rfl⟩
+    exact ⟨(n : ℝ) + 1, mem_Ici.mpr le_rfl⟩
   · rintro _ ⟨n, _, rfl⟩ _ ⟨m, _, rfl⟩
     exact (le_total ((m : ℝ) + 1) ((n : ℝ) + 1)).imp Ici_subset_Ici.mpr Ici_subset_Ici.mpr
   · rintro _ ⟨n, _, rfl⟩

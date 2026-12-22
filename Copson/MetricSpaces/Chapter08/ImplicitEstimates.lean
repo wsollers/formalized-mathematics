@@ -87,8 +87,8 @@ theorem p140_l10 (regular : ContDiffAt ℝ 1 F (0,0))
       (𝓝 (0,0)) (𝓝 0) := by
   have continuous : ContinuousAt (StateJacobian F) (0,0) :=
     (regular.continuousAt_fderiv one_ne_zero).clm_comp continuousAt_const
-  simpa [normalized] using ((continuousAt_const (y := ContinuousLinearMap.id ℝ
-    (StateVector n))).sub continuous).tendsto
+  simpa only [normalized, sub_self] using
+    Tendsto.const_sub (ContinuousLinearMap.id ℝ (StateVector n)) continuous.tendsto
 abbrev ResidualDerivativeTendsToZero := @p140_l10
 
 theorem p140_l13 (regular : ContDiffAt ℝ 1 F (0,0))

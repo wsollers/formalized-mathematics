@@ -17,7 +17,7 @@ theorem p208_l05 (initial : C(Z,C(N → I,X)))
     ∃ extensionMap : C((I × Z) × (N → I),X),
       (∀ point axis, extensionMap ((0,point),axis) = initial point axis) ∧
       ∀ pair axis, extensionMap (pair,axis.val) = sides pair axis := by
-  letI : CompactSpace ↥(Cube.boundary N) := (closedBoundary N).isCompact.compactSpace
+  letI : CompactSpace ↥(Cube.boundary N) := isCompact_iff_compactSpace.mp (closedBoundary N).isCompact
   let bottom : Set ((I × Z) × (N → I)) := {point | point.1.1 = 0}
   let wall : Set ((I × Z) × (N → I)) := {point | point.2 ∈ Cube.boundary N}
   let pasted (point : (I × Z) × (N → I)) :=
@@ -49,9 +49,9 @@ theorem p208_l05 (initial : C(Z,C(N → I,X)))
     ((exit.1,point.1.2),exit.2)
   have fixed (point : (I × Z) × (N → I)) (inside : point ∈ bottom ∪ wall) :
       retract point = point := by
-    dsimp [retract]
-    rw [(figure_9_5 N).2 (point.1.1,point.2) inside]
-    rfl
+    have inHorn : (point.1.1,point.2) ∈ horn N := inside
+    exact congrArg (fun pair : I × (N → I) => ((pair.1,point.1.2),pair.2))
+      ((figure_9_5 N).2 inHorn)
   refine ⟨⟨pasted ∘ retract,continuousPasting.comp_continuous
     (show Continuous retract by unfold retract; fun_prop)
     (fun point => (figure_9_5 N).1 (point.1.1,point.2))⟩,?_,?_⟩
@@ -93,8 +93,8 @@ theorem example_9_5_6 : SerreFibration (Endpoints (X := X)) := by
     intro point
     ext axis
     rcases casesBoundary axis with rfl|rfl
-    · simpa [endpoints] using congrArg Prod.fst (start point)
-    · simpa [endpoints,distinct] using congrArg Prod.snd (start point))
+    · simpa [endpoints] using! congrArg Prod.fst (start point)
+    · simpa [endpoints,distinct] using! congrArg Prod.snd (start point))
   let lift : C((I × Box dimension) × I,X) :=
     ⟨fun pair => extensionMap (pair.1,fun _ => pair.2),by fun_prop⟩
   refine ⟨lift.curry,funext fun pair => Prod.ext ?_ ?_,fun point => ContinuousMap.ext fun time =>

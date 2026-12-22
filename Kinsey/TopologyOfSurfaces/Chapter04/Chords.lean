@@ -11,13 +11,12 @@ private lemma obstruction {m n : ℕ} (L : Mesh m n) (a b c d : Fin n)
   have ha : rimVertex L a := by
     refine ⟨{a,c},⟨by simp [hac],k,?_⟩,by simp⟩
     ext t
-    simpa [edgeStar] using hk t
+    simpa [mem_edgeStar_pair] using hk t
   have hb : rimVertex L b := by
     refine ⟨{b,d},⟨by simp [hbd],l,?_⟩,by simp⟩
     ext t
-    simpa [edgeStar] using hl t
-  have mem (t : Fin m) : t ∈ edgeStar L {a,b} ↔ a ∈ L t ∧ b ∈ L t := by
-    simp [edgeStar]
+    simpa [mem_edgeStar_pair] using hl t
+  have mem := mem_edgeStar_pair L a b
   intro h
   obtain ⟨_,p,hp⟩ := h {a,b} (by simp [hab]) ⟨i,(mem i).mpr hi⟩ (by simp [ha,hb])
   have x := (mem i).mpr hi

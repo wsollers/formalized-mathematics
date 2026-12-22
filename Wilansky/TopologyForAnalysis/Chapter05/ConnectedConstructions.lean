@@ -33,8 +33,9 @@ theorem p093_l28 (bound : ENNReal) (small : bound < 1) :
   have large : bound < volume (Icc (0:ℝ) 1 \ Q) := by
     rw [measure_sdiff_null (count.measure_zero volume),Real.volume_Icc]
     simpa using small
-  obtain ⟨F,inside,compact,positive⟩ :=
-    (measurableSet_Icc.sdiff count.measurableSet).exists_lt_isCompact large
+  have measurable : MeasurableSet (Icc (0 : ℝ) 1 \ Q) :=
+    measurableSet_Icc.diff count.measurableSet
+  obtain ⟨F, inside, compact, positive⟩ := measurable.exists_lt_isCompact large
   have avoids : Q ⊆ Fᶜ := fun _ rational member => (inside member).2 rational
   have dense : Dense Fᶜ := (show Dense Q from Rat.denseRange_cast).mono avoids
   refine ⟨F,inside.trans sdiff_subset,compact.isClosed,fun all => ?_,?_,

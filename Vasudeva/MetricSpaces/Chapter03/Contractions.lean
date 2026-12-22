@@ -82,8 +82,9 @@ theorem example_3_7_2_iii {n : ℕ} (degree : 1 < n) :
     ∃ T : Icc 0 a → Icc 0 a, (∀ x, (T x).val = x.val ^ n) ∧ Contraction T := by
   intro a
   have positive : 0 < a := by unfold a; positivity
+  have above : (1 : ℝ) < n := by exact_mod_cast degree
   have small : a < 1 := (div_lt_one (by positivity : (0:ℝ) < n+1)).mpr
-    (by have : (1 : ℝ) < n := by exact_mod_cast degree; linarith)
+    (above.trans (lt_add_one _))
   apply p140_l44 degree positive
   refine lt_of_le_of_lt (mul_le_mul_of_nonneg_left
     (pow_le_of_le_one positive.le small.le (by omega : n-1 ≠ 0)) (Nat.cast_nonneg n)) ?_
@@ -153,7 +154,8 @@ theorem remark_3_7_5 :
     have eq : x.val + 1/x.val = x.val := congrArg Subtype.val same
     linarith [one_div_pos.mpr (pos x)]
   intro x y different
-  have lower := one_le_mul_of_one_le_of_one_le x.property y.property
+  have lower : 1 ≤ x.val * y.val :=
+    one_le_mul_of_one_le_of_one_le (mem_Ici.mp x.property) (mem_Ici.mp y.property)
   have identity : x.val + 1/x.val - (y.val + 1/y.val) =
       (x.val-y.val)*(1-1/(x.val*y.val)) := by
     field_simp [(pos x).ne', (pos y).ne']; ring

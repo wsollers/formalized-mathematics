@@ -167,8 +167,9 @@ theorem problem_2_5_108 : ∃ S ⊆ IrrationalNumbers, IsClosed S ∧ ¬ S.Count
   have positive : 0 < volume (Icc (0 : ℝ) 1 \ rationals) := by
     rw [measure_sdiff_null (small.measure_zero volume),Real.volume_Icc]
     norm_num
-  obtain ⟨K,included,compact,large⟩ :=
-    (measurableSet_Icc.sdiff small.measurableSet).exists_lt_isCompact positive
+  have measurable : MeasurableSet (Icc (0 : ℝ) 1 \ rationals) :=
+    measurableSet_Icc.diff small.measurableSet
+  obtain ⟨K, included, compact, large⟩ := measurable.exists_lt_isCompact positive
   exact ⟨K,fun _ inside => (included inside).2,compact.isClosed,
     fun countable => large.ne' (countable.measure_zero volume)⟩
 abbrev ClosedUncountableIrrationals := problem_2_5_108

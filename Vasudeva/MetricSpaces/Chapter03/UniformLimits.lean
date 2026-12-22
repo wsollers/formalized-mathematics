@@ -69,30 +69,35 @@ theorem figure_3_2 (n : ℕ) :
   have positive : 0 < (n+1 : ℝ) := by positivity
   refine ⟨by unfold spike; fun_prop, fun x => ⟨le_max_left _ _, max_le zero_le_one
     (sub_le_self _ (abs_nonneg _))⟩, ?_, ?_⟩
-  · simp [spike, mul_div_cancel₀ _ positive.ne']
+  · rw [spike, mul_div_cancel₀ _ positive.ne']
+    norm_num
   intro x
   simp only [spike, le_div_iff₀' positive, max_def, abs_eq_max_neg]
   split_ifs <;> nlinarith
 abbrev ShrinkingTriangleProfile := figure_3_2
+
+lemma spikeEventuallyZero (x : ℝ) : ∀ᶠ n in atTop, spike n x = 0 := by
+  by_cases left : x ≤ 0
+  · exact Eventually.of_forall fun n => by rw [(figure_3_2 n).2.2.2, if_pos left]
+  have shrinks : Tendsto (fun n : ℕ => 2/(n+1 : ℝ)) atTop (𝓝 0) := by
+    simpa [Function.comp_def] using
+      (tendsto_const_div_atTop_nhds_zero_nat (2 : ℝ)).comp (tendsto_add_atTop_nat 1)
+  filter_upwards [shrinks.eventually (gt_mem_nhds (lt_of_not_ge left))] with n right
+  have less := div_lt_div_of_pos_right (by norm_num : (1 : ℝ) < 2)
+    (by positivity : 0 < (n+1 : ℝ))
+  rw [(figure_3_2 n).2.2.2, if_neg left, if_neg (less.trans right).not_ge, if_neg right.not_ge]
 
 -- 130:44-131:7 The triangles converge pointwise to zero but not uniformly.
 theorem example_3_6_2_i :
     definition_3_6_1 spike (fun _ => 0) ∧ ¬TendstoUniformly spike (fun _ => 0) atTop := by
   constructor
   · intro x
-    apply tendsto_const_nhds.congr'
-    by_cases left : x ≤ 0
-    · exact Eventually.of_forall fun n => by rw [(figure_3_2 n).2.2.2, if_pos left]
-    have shrinks : Tendsto (fun n : ℕ => 2/(n+1 : ℝ)) atTop (𝓝 0) := by
-      simpa [mul_div_assoc] using tendsto_one_div_add_atTop_nhds_zero_nat.const_mul 2
-    filter_upwards [shrinks.eventually (gt_mem_nhds (lt_of_not_ge left))] with n right
-    have less := div_lt_div_of_pos_right (by norm_num : (1 : ℝ) < 2)
-      (by positivity : 0 < (n+1 : ℝ))
-    rw [(figure_3_2 n).2.2.2, if_neg left, if_neg (less.trans right).not_ge, if_neg right.not_ge]
+    exact tendsto_const_nhds.congr' ((spikeEventuallyZero x).mono fun _ zero => zero.symm)
   intro uniform
   obtain ⟨N, tail⟩ := definition_3_6_3.mp uniform (1/2) (by norm_num)
   have error := tail N le_rfl (1/(N+1 : ℝ))
-  norm_num [(figure_3_2 N).2.2.1, Real.dist_eq] at error
+  rw [(figure_3_2 N).2.2.1, Real.dist_eq] at error
+  norm_num at error
 abbrev PointwiseMovingTriangle := example_3_6_2_i
 
 def endpoint (x : ℝ) := if x = 1 then (1 : ℝ) else 0
@@ -136,7 +141,7 @@ abbrev PowerLimitNotUniform := example_3_6_2_ii
 -- 132:9-24 A reciprocal bound gives uniform convergence on the entire nonnegative ray.
 theorem example_3_6_2_iii :
     let g := fun n : ℕ => fun x : ℝ => x/(1+(n+1 : ℝ)*x)
-    (∀ n x, 0 ≤ x → g n x ∈ Icc 0 (1/(n+1 : ℝ))) ∧
+    (∀ (n : ℕ) (x : ℝ), 0 ≤ x → g n x ∈ Icc 0 (1/(n+1 : ℝ))) ∧
     TendstoUniformlyOn g (fun _ => 0) atTop (Ici 0) := by
   intro g
   have bound (n : ℕ) (x : ℝ) (positive : 0 ≤ x) : g n x ∈ Icc 0 (1/(n+1 : ℝ)) :=
@@ -179,8 +184,8 @@ theorem example_3_6_4 :
     filter_upwards [limit.eventually (lt_mem_nhds (sub_lt_self _ tolerance))] with n near x member
     have lower : π/2 - ε < angles n x := lt_of_lt_of_le near
       (arctan_mono (mul_le_mul_of_nonneg_left member (by positivity)))
-    rw [angleLimit, if_neg (positive.trans_le member).ne', Real.dist_eq,
-      abs_of_pos (sub_pos.mpr (arctan_lt_pi_div_two _))]
+    have upper : angles n x < π/2 := arctan_lt_pi_div_two _
+    rw [angleLimit, if_neg (positive.trans_le member).ne', Real.dist_eq, abs_of_pos (sub_pos.mpr upper)]
     linarith
   have fails : ¬TendstoUniformlyOn angles angleLimit atTop (Ioi 0) := by
     intro tends
@@ -216,7 +221,8 @@ theorem p133_l31_corrected {a x ε : ℝ} (positive : 0 < a) (member : a ≤ x)
   have reciprocal : ((n+1:ℝ)*x)⁻¹ < tan ε := by
     simpa [one_div] using one_div_lt_one_div_of_lt (inv_pos.mpr tangent) threshold
   rw [angles, angleLimit, if_neg pos.ne', (equation_3_11 (by positivity)).2]
-  exact (arctan_strictMono reciprocal).trans_eq (arctan_tan (by linarith [acute.1]) acute.2)
+  exact (arctan_strictMono reciprocal).trans_eq
+    (arctan_tan (by linarith [pi_div_two_pos, acute.1]) acute.2)
 abbrev StrictArctangentThreshold := @p133_l31_corrected
 
 -- 133:42-47 Use a common third-tolerance tail.

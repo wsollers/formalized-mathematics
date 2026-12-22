@@ -9,18 +9,21 @@ variable {m n : ℕ}
 def edgeCount (L : Mesh m n) (x y : Fin n) :=
   (Finset.univ.filter fun i => x ∈ L i ∧ y ∈ L i).card
 
+lemma mem_edgeStar_pair (L : Mesh m n) (x y : Fin n) (j : Fin m) :
+    j ∈ edgeStar L {x,y} ↔ x ∈ L j ∧ y ∈ L j := by
+  change ({x,y} : Finset _) ⊆ L j ↔ _
+  rw [Finset.insert_subset_iff,Finset.singleton_subset_iff]
+
 lemma degree_two {L : Mesh m n} (h : ClosedSurfaceIncidence L)
     {x y : Fin n} (hne : x ≠ y) {i : Fin m} (hx : x ∈ L i) (hy : y ∈ L i) :
     edgeCount L x y = 2 := by
-  have hi : i ∈ edgeStar L {x,y} := by
-    change ({x,y} : Finset _) ⊆ L i
-    simp [hx,hy]
+  have hi := (mem_edgeStar_pair L x y i).mpr ⟨hx,hy⟩
   obtain ⟨a,b,hab,he⟩ := h.2.2.1 {x,y} (by simp [hne]) ⟨i,hi⟩
   apply Finset.card_eq_two.mpr
   refine ⟨a,b,hab,?_⟩
   ext j
   have := Set.ext_iff.mp he j
-  simpa [edgeStar] using this
+  simpa [mem_edgeStar_pair] using this
 
 private def linkCheck (L : Mesh m n) : List (Fin m) → Bool
   | [] | [_] => true
@@ -52,7 +55,7 @@ private theorem certify (L : Mesh m n) (a : Fin n → Fin m) (rest : Fin n → L
   rintro e he ⟨i,hi⟩
   obtain ⟨x,y,hxy,rfl⟩ := Finset.card_eq_two.mp he
   let F := Finset.univ.filter fun j => x ∈ L j ∧ y ∈ L j
-  have mem (j : Fin m) : j ∈ edgeStar L {x,y} ↔ j ∈ F := by simp [edgeStar,F]
+  have mem (j : Fin m) : j ∈ edgeStar L {x,y} ↔ j ∈ F := by simp [mem_edgeStar_pair,F]
   have pos : 0 < F.card := Finset.card_pos.mpr ⟨i,(mem i).mp hi⟩
   have card : F.card = 2 := (edges x y hxy).resolve_left pos.ne'
   obtain ⟨p,q,hpq,hF⟩ := Finset.card_eq_two.mp card

@@ -56,7 +56,7 @@ theorem exercise_5_3_e (a : X) (_positive : 0 < r) :
     closedBall a r = ⋂ s ∈ Ici r, closedBall a s :=
   Subset.antisymm (fun _ member => mem_iInter₂.mpr fun _ larger =>
     (mem_closedBall.mp member).trans larger)
-    (fun _ member => mem_iInter₂.mp member r le_rfl)
+    (fun _ member => mem_iInter₂.mp member r (mem_Ici.mpr le_rfl))
 abbrev ClosedBallIntersectionIncludingItsOwnRadius := @exercise_5_3_e
 
 theorem exercise_5_3_f (a : X) (_positive : 0 < r) :

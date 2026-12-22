@@ -69,7 +69,7 @@ theorem p168_l12 [LocallyConnectedSpace X] {U : Set Y} (h : definition_7_15_basi
       apply Subtype.ext
       rw [he,he]
       exact congrArg (fun z : U × I => z.1.val) hab
-    exact Subtype.ext (congrArg Subtype.val ((e _).injective e'))
+    exact Subtype.ext (congrArg (fun x : ↥(label a).val => x.val) ((e (label a)).injective e'))
   have cg : Continuous g := by
     apply continuous_iff_continuousAt.mpr
     intro z

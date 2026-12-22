@@ -55,7 +55,14 @@ abbrev PositiveRayStretchIsMetric := exercise_4_12_metric
 private theorem bounds (a b : ℝ) : dist a b ≤ stretched a b ∧ stretched a b ≤ 2 * dist a b := by
   rw [Real.dist_eq]
   unfold stretched stretch
-  split_ifs <;> rw [abs_eq_max_neg, abs_eq_max_neg] <;> grind
+  split_ifs
+  · exact ⟨le_rfl, by linarith [abs_nonneg (a-b)]⟩
+  · rw [abs_of_nonpos (by linarith : a-b ≤ 0), abs_of_nonpos (by linarith : a-2*b ≤ 0)]
+    constructor <;> linarith
+  · rw [abs_of_nonneg (by linarith : 0 ≤ a-b), abs_of_nonneg (by linarith : 0 ≤ 2*a-b)]
+    constructor <;> linarith
+  · rw [← mul_sub, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
+    exact ⟨by linarith [abs_nonneg (a-b)], le_rfl⟩
 
 theorem exercise_4_12_topology :
     TopologicallyEquivalent exercise_4_12_metric.toSpace (inferInstance : MetricSpace ℝ) := by

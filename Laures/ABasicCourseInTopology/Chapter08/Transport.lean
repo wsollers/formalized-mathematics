@@ -48,7 +48,7 @@ def example_8_3_2_product (F : Type u) [TopologicalSpace F] [DiscreteTopology F]
   obtain ⟨γ⟩ := (secondProjectionCover F B).liftPathQuotient a x
   have constantLabel := ((IsLocallyConstant.iff_continuous _).mpr
     γ.continuous.fst).apply_eq_of_preconnectedSpace 1 0
-  simpa using constantLabel
+  simpa using! constantLabel
 abbrev ProductHasConstantTransport := @example_8_3_2_product
 
 variable {P Q : Cover.{u,v} B}

@@ -23,16 +23,10 @@ theorem exercise_3_8_19_pointwise :
     (continuous_const.mul (figure_3_2 n).1).continuousOn, ?_,
     fun n => 1/(n+1:ℝ), fun n => ⟨by positivity, (div_le_one (by positivity)).mpr
       (by simp)⟩, tendsto_one_div_add_atTop_nhds_zero_nat, ?_⟩
-  · intro x member
+  · intro x _
     apply tendsto_const_nhds.congr'
-    rcases member.1.eq_or_lt with rfl | positive
-    · exact Eventually.of_forall fun n => by simp [spike]
-    have shrinking : Tendsto (fun n : ℕ => 2/(n+1:ℝ)) atTop (𝓝 0) := by
-      simpa [mul_div_assoc] using tendsto_one_div_add_atTop_nhds_zero_nat.const_mul 2
-    filter_upwards [shrinking.eventually (gt_mem_nhds positive)] with n late
-    have lower := div_lt_div_of_pos_right (by norm_num : (1:ℝ) < 2) (by positivity : (0:ℝ) < n+1)
-    rw [(figure_3_2 n).2.2.2, if_neg positive.not_ge, if_neg (lower.trans late).not_ge,
-      if_neg late.not_ge, mul_zero]
+    filter_upwards [spikeEventuallyZero x] with n zero
+    simp [zero]
   · simp only [fun n => (figure_3_2 n).2.2.1, mul_one]
     exact tendsto_atTop_add_const_right _ _ tendsto_natCast_atTop_atTop
 abbrev MovingTentCounterexample := exercise_3_8_19_pointwise

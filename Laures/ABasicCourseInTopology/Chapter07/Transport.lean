@@ -80,11 +80,11 @@ lemma rectangle (H : C(I × I,X)) {a b c d : I} (ab : a ≤ b) (cd : c ≤ d)
     letI : ContractibleSpace I :=
       (convex_Icc _ _).contractibleSpace ⟨0,Set.left_mem_Icc.mpr zero_le_one⟩
     exact SimplyConnectedSpace.paths_homotopic _ _
-  have eq : (⟦r a⟧ : FundamentalGroupoid.mk (a,c) ⟶ FundamentalGroupoid.mk (a,d)) ≫
-      (⟦v d⟧ : FundamentalGroupoid.mk (a,d) ⟶ FundamentalGroupoid.mk (b,d)) =
-      (⟦v c⟧ : FundamentalGroupoid.mk (a,c) ⟶ FundamentalGroupoid.mk (b,c)) ≫
-      (⟦r b⟧ : FundamentalGroupoid.mk (b,c) ⟶ FundamentalGroupoid.mk (b,d)) :=
+  let horizontal (i : I) : FundamentalGroupoid.mk (i,c) ⟶ FundamentalGroupoid.mk (i,d) := ⟦r i⟧
+  let vertical (j : I) : FundamentalGroupoid.mk (a,j) ⟶ FundamentalGroupoid.mk (b,j) := ⟦v j⟧
+  have eq : horizontal a ≫ vertical d = vertical c ≫ horizontal b :=
     Path.Homotopic.Quotient.eq.mpr h
+  change HEq _ (F.map (horizontal a ≫ vertical d)) at l
   rw [eq] at l
   exact eq_of_heq (l.trans t.symm)
 

@@ -157,7 +157,8 @@ lemma read_const (x : X) (h : Small U V (Path.refl x)) :
   have v := k (Path.refl 0) (Path.refl x) h (fun _ => rfl)
   change HEq _ (F.map (𝟙 (FundamentalGroupoid.mk (0 : I)))) at v
   rw [F.map_id] at v
-  exact eq_of_heq (v.trans (by rw [e 0]))
+  have atZero : B x = F.obj ⟨0⟩ := e 0
+  exact eq_of_heq (v.trans (by rw [atZero]))
 
 def On (p : C(I,X)) (a b : I) := MapsTo p (Icc a b) U ∨ MapsTo p (Icc a b) V
 
@@ -191,19 +192,21 @@ lemma read_split (p : C(I,X)) {a b c : I} (ab : a ≤ b) (bc : b ≤ c)
       (fun t => (fixed (ai.trans (Icc.le_convexComb ij t))
         ((Icc.convexComb_le ij t).trans jc)).symm)
   have v := cmp le_rfl (ab.trans bc) le_rfl
-  have h : (⟦Path.id.subpath a c⟧ : FundamentalGroupoid.mk a ⟶ FundamentalGroupoid.mk c) =
-      (⟦Path.id.subpath a b⟧ : FundamentalGroupoid.mk a ⟶ FundamentalGroupoid.mk b) ≫
-      (⟦Path.id.subpath b c⟧ : FundamentalGroupoid.mk b ⟶ FundamentalGroupoid.mk c) :=
+  let segment (i j : I) : FundamentalGroupoid.mk i ⟶ FundamentalGroupoid.mk j :=
+    ⟦Path.id.subpath i j⟧
+  have h : segment a c = segment a b ≫ segment b c :=
     (Path.Homotopic.Quotient.eq.mpr ⟨Path.Homotopy.subpathTransSubpath Path.id a b c⟩).symm
+  change HEq _ (F.map (segment a c)) at v
   rw [h,F.map_comp] at v
   exact eq_of_heq (v.trans (compose_heq (obj le_rfl (ab.trans bc)) (obj ab bc)
     (obj (ab.trans bc) le_rfl) (cmp le_rfl ab bc) (cmp ab bc le_rfl)).symm)
 
 inductive Walk (L : LocalData U V B) (p : C(I,X)) : ∀ a b : I, (B (p a) ⟶ B (p b)) → Prop
   | short {a b : I} (h : a ≤ b) (s : Small U V (piece p a b)) :
-      Walk p a b (L.read _ s)
+      Walk L p a b (L.read (piece p a b) s)
   | append {a b c : I} {f : B (p a) ⟶ B (p b)} {g : B (p b) ⟶ B (p c)}
-      (ab : a ≤ b) (bc : b ≤ c) (l : Walk p a b f) (r : Walk p b c g) : Walk p a c (f ≫ g)
+      (ab : a ≤ b) (bc : b ≤ c) (l : Walk L p a b f) (r : Walk L p b c g) :
+      Walk L p a c (f ≫ g)
 
 theorem p147_l24 (p : C(I,X)) {a b : I} (h : a ≤ b) : ∃ f, L.Walk p a b f :=
   interval_induction L.cover p (fun a b => ∃ f, L.Walk p a b f)

@@ -26,7 +26,8 @@ def forgetPoint (x : X) : FundamentalGroup X x → Classes Circle X :=
     apply (joinedMaps _ _).mpr
     have hc : Continuous (closeLoop (x := x)) :=
       continuous_subtype_val.comp (exercise_6_1_99_fiber x).symm.continuous
-    exact ((figure_7_1 p q).mp h).map hc)
+    obtain ⟨path⟩ := (figure_7_1 p q).mp h
+    exact ⟨path.map hc⟩)
 
 private def stem (a : Path x y) (s : I) : Path x (a s) where
   toFun t := a (s*t)
@@ -107,8 +108,8 @@ theorem exercise_7_1_115_conjugate (x : X) (u v : FundamentalGroup X x) :
 abbrev ForgetPointFibers := @exercise_7_1_115_conjugate
 
 private lemma trackCentral (H : (ContinuousMap.id X).Homotopy (.id X)) (x : X)
-    (u : FundamentalGroup X x) : (⟦H.evalAt x⟧ : FundamentalGroup X x) * u =
-      u * ⟦H.evalAt x⟧ := by
+    (u : FundamentalGroup X x) : FundamentalGroup.fromPath (x := x) ⟦H.evalAt x⟧ * u =
+      u * FundamentalGroup.fromPath (x := x) ⟦H.evalAt x⟧ := by
   obtain ⟨p,rfl⟩ := Path.Homotopic.Quotient.mk_surjective u
   exact Path.Homotopic.Quotient.eq.mpr (p139_l18 H p)
 
@@ -142,7 +143,7 @@ private theorem split {G H : Type*} [Group G] [Group H] (s : G →* H) (r : H �
     rw [Subgroup.isComplement'_def,Subgroup.isComplement_iff_existsUnique]
     intro b
     refine ⟨(⟨b * (s (r b))⁻¹,by simp [MonoidHom.mem_ker,h (r b)]⟩,
-      ⟨s (r b),r b,rfl⟩),mul_inv_cancel_right _ _,?_⟩
+      ⟨s (r b),r b,rfl⟩),inv_mul_cancel_right b (s (r b)),?_⟩
     rintro ⟨⟨a,ha⟩,⟨_,c,rfl⟩⟩ e
     change a * s c = b at e
     change r a = 1 at ha

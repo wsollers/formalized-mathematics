@@ -91,7 +91,7 @@ theorem exercise_4_20_band :
       · refine ⟨z,?_,rfl⟩
         have hz : ‖z.val‖ ≤ 1 := mem_closedBall_zero_iff.mp z.property
         refine lt_of_le_of_ne hz fun he => ?_
-        let i : Circle := ⟨z.val,by simp [mem_sphere,he]⟩
+        let i : Circle := ⟨z.val,mem_sphere_zero_iff_norm.mpr he⟩
         exact h ⟨freeEdge i,((fill_seam e z _).mpr ⟨i,rfl,rfl⟩).symm⟩
       · exact (h ⟨x,rfl⟩).elim
   let p : Patch ProjectivePlane :=

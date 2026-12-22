@@ -38,7 +38,7 @@ theorem p299_l03 (product : definition_4_5_2_metric (X := X) space)
   have hits (i : ι) : ∃ y, y ∈ U i ∩ D i :=
     (dense i).inter_open_nonempty (U i) (localBox i).1 ⟨_, (localBox i).2⟩
   choose y member using hits
-  exact ⟨U, fun i => ⟨(localBox i).1, hits i⟩, subset, ⟨y, fun i _ => member i⟩,
+  exact ⟨U, fun i => ⟨(localBox i).1, ⟨y i, member i⟩⟩, subset, ⟨y, fun i _ => member i⟩,
     fun _ belongs => ⟨subset fun i _ => (belongs i trivial).1, fun i _ => (belongs i trivial).2⟩⟩
 abbrev OpenProductTestContainsABoxMeetingAllDenseFactors := @p299_l03
 
@@ -66,7 +66,9 @@ theorem p299_l11 (product : definition_4_5_2_metric (X := X) space)
   · unfold definition_4_5_2_metric at product
     rw [product, boxTopology]
     exact opened.preimage (continuous_apply j)
-  · change x j ∈ U; rwa [atIndex]
+  · change x j = u at atIndex
+    change x j ∈ U
+    rwa [atIndex]
   exact fun y inside belongs => disjoint_left.mp apart inside (belongs j trivial)
 abbrev MissingCoordinateOpenSetLiftsToDisjointCylinder := @p299_l11
 
@@ -115,12 +117,13 @@ theorem exercise_4_24_converse :
     definition_4_5_2_metric (X := fun _ : Fin 2 => ℝ) planeMetric ∧
     (∀ i, Dense (projection diagonal i)) ∧ ¬ denseFor planeMetric diagonal := by
   intro diagonal
-  have product := theorem_4_5_1 (p034_l04 2)
+  have product : definition_4_5_2_metric (X := fun _ : Fin 2 => ℝ) planeMetric :=
+    theorem_4_5_1 (p034_l04 2)
   refine ⟨product, fun i => ?_, ?_⟩
   · have full : projection diagonal i = univ :=
       eq_univ_of_forall fun x => ⟨fun _ => x, rfl, rfl⟩
     rw [full]; exact dense_univ
-  rw [productDensity product, dense_iff_closure_eq,
+  rw [productDensity product diagonal, dense_iff_closure_eq,
     (show IsClosed diagonal from isClosed_eq (continuous_apply 0) (continuous_apply 1)).closure_eq]
   intro all
   have onLine : (![0,1] : RawPlane) ∈ diagonal := all.symm.subset trivial
@@ -131,7 +134,9 @@ def signSplit : Set RawPlane :=
   {p | (0 < p 0 ∧ p 1 ∈ rationalLine) ∨ (p 0 < 0 ∧ p 1 ∈ rationalLineᶜ)}
 
 theorem p299_l19 : denseFor planeMetric signSplit := by
-  rw [productDensity (theorem_4_5_1 (p034_l04 2)), dense_iff_inter_open]
+  apply (productDensity (X := fun _ : Fin 2 => ℝ) (space := planeMetric)
+    (theorem_4_5_1 (p034_l04 2)) signSplit).mpr
+  rw [dense_iff_inter_open]
   rintro V opened ⟨p, inside⟩
   obtain ⟨U, box, subset⟩ := isOpen_pi_iff'.mp opened p inside
   have nonzero : Dense ({0}ᶜ : Set ℝ) := (exercise_4_2 _).mp interior_singleton

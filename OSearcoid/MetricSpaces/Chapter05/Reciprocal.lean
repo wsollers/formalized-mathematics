@@ -24,7 +24,8 @@ abbrev UsualRayBallHasPossiblyZeroLowerEndpoint := @example_5_3_2_usual
 theorem example_5_3_2_interval {a b : ℝ} (positive : 0 < a) (order : a < b) :
     let center : Ray := ⟨2*a*b/(a+b), by
       have posB : 0 < b := positive.trans order
-      exact div_pos (by positivity) (by positivity)⟩
+      change 0 < 2*a*b/(a+b)
+      positivity⟩
     0 < (b-a)/(2*a*b) ∧ rayInterval a b = reciprocalBall center ((b-a)/(2*a*b)) := by
   intro center
   have posB := positive.trans order
@@ -111,13 +112,12 @@ theorem example_5_3_2_topology :
     TopologicallyEquivalent example_1_1_12.1.toSpace (inferInstance : MetricSpace Ray) := by
   have inverseOpen (x : Ray) (r : ℝ) :
       reciprocalBall x r ∈ MetricTopology example_1_1_12.1.toSpace := by
-    letI := example_1_1_12.1.toSpace
-    exact (isOpen_ball : IsOpen (ball x r))
+    exact @Metric.isOpen_ball Ray example_1_1_12.1.toSpace.toPseudoMetricSpace x r
   apply Subset.antisymm
   · intro U opened
     have localCover : ∀ x ∈ U, ∃ r > 0, reciprocalBall x r ⊆ U := by
-      letI := example_1_1_12.1.toSpace
-      exact Metric.isOpen_iff.mp opened
+      exact (@Metric.isOpen_iff Ray example_1_1_12.1.toSpace.toPseudoMetricSpace U).mp opened
+    change IsOpen U
     apply isOpen_iff_forall_mem_open.mpr
     intro x inside
     obtain ⟨r, positive, contained⟩ := localCover x inside
@@ -135,8 +135,8 @@ theorem example_5_3_2_topology :
     refine ⟨ball x t, (ball_subset_ball (min_le_left _ _)).trans contained, ?_, mem_ball_self posT⟩
     rw [interval, (example_5_3_2_interval left (show x.val-t < x.val+t by linarith)).2]
     exact inverseOpen _ _
-  letI := example_1_1_12.1.toSpace
-  exact isOpen_iff_forall_mem_open.mpr intervals
+  exact (@isOpen_iff_forall_mem_open Ray (underlyingTopology example_1_1_12.1.toSpace) U).mpr
+    intervals
 abbrev ReciprocalAndUsualRayMetricsAreTopologicallyEquivalent := example_5_3_2_topology
 
 theorem p095_l12 (x : Ray) {r : ℝ} (_positive : 0 < r) :
@@ -144,6 +144,7 @@ theorem p095_l12 (x : Ray) {r : ℝ} (_positive : 0 < r) :
   have same : MetricTopology example_1_1_12.1.toSpace =
       MetricTopology (inferInstance : MetricSpace Ray) := example_5_3_2_topology
   rw [same]
+  change IsOpen (ball x r)
   exact isOpen_ball
 abbrev OrdinaryRayBallsAreOpenForReciprocalDistance := @p095_l12
 

@@ -6,7 +6,7 @@ noncomputable section
 
 open Complex Metric Chapter01
 
-/-- Three cones on intervals. Glue their bases in the same direction,
+/-! Three cones on intervals. Glue their bases in the same direction,
 and glue the right radial side of sector i to the next left side.
 Clipping the two real parameters gives the same quotient as restricting
 to the closed rectangles: the clipping map has a continuous section. -/
@@ -74,11 +74,12 @@ lemma inj {z w : ℂ} (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) (e : sheet z = sheet
   obtain ⟨a,h'⟩ := Prod.mk.inj h
   obtain ⟨b,c⟩ := Prod.mk.inj h'
   apply Complex.ext b
-  unfold side at a
-  split_ifs at a with s t
+  by_cases s : 0 ≤ z.im <;> by_cases t : 0 ≤ w.im
   · simpa [abs_of_nonneg s,abs_of_nonneg t] using c
-  · norm_num at a
-  · norm_num at a
+  · simp only [side,if_pos s,if_neg t] at a
+    exact False.elim ((by decide : (0 : Fin 3) ≠ 1) a)
+  · simp only [side,if_neg s,if_pos t] at a
+    exact False.elim ((by decide : (1 : Fin 3) ≠ 0) a)
   · simpa [abs_of_neg (not_le.mp s),abs_of_neg (not_le.mp t)] using c
 
 lemma separate {z : ℂ} (hz : ‖z‖ < 1) {t : ℝ} (ht : 0 < t) (ht' : t < 1) :
@@ -89,7 +90,9 @@ lemma separate {z : ℂ} (hz : ‖z‖ < 1) {t : ℝ} (ht : 0 < t) (ht' : t < 1)
   rw [pointCode z hz,local_code _ _ _ (by norm_num) ht.le ht',if_neg ht.ne'] at h
   have a : side z = 2 := congrArg Prod.fst h
   unfold side at a
-  split at a <;> norm_num at a
+  split at a
+  · exact (by decide : (0 : Fin 3) ≠ 2) a
+  · exact (by decide : (1 : Fin 3) ≠ 2) a
 
 private lemma noOddRim (d : Disc → ℂ) (hd : Continuous d) (hn : ∀ z, d z ≠ 0)
     (ho : ∀ z : Circle, d (rim (-z)) = -d (rim z)) : False := by
@@ -101,7 +104,7 @@ private lemma noOddRim (d : Disc → ℂ) (hd : Continuous d) (hn : ∀ z, d z �
   have hi : (L (rim z) - L (rim (-z))).im = 0 := sub_eq_zero.mpr he
   have hr := congrArg Complex.re h
   rw [exp_re,hi,Real.cos_zero,mul_one,neg_re,one_re] at hr
-  exact (Real.exp_pos _).not_ge (hr.le.trans neg_one_le_zero)
+  exact (Real.exp_pos _).not_ge (hr.le.trans (by norm_num))
 
 /-- Two sheets make a disc. A third supplies a way to move one
 of two opposite test points off that disc before the other reaches zero. -/
@@ -158,7 +161,7 @@ theorem exercise_6_13 : ¬ Chapter04.Surface Space := by
       have hf := (smul_eq_zero.mp hz).resolve_left (by linarith)
       change r • z.val = 0 at hf
       have h0 := (smul_eq_zero.mp hf).resolve_left hr.ne'
-      simp [t,h0] at ht
+      norm_num [t,h0] at ht
     · rename_i ht
       exact separate ((bound z).1.trans_lt hr1) (mul_pos hr (lt_of_not_ge ht))
         ((mul_le_of_le_one_right hr.le (bound z).2.2).trans_lt hr1)

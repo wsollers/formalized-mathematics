@@ -181,10 +181,11 @@ theorem p094_l12_counterexample :
   · have squares (x : ℝ) : ‖pulse (-2) 0 x - pulse 0 2 x‖ ^ 2 =
         (Ioc (-2 : ℝ) 2).indicator (fun _ => (1 : ℝ)) x := by
       rw [← Set.Ioc_union_Ioc_eq_Ioc (by norm_num : (-2 : ℝ) ≤ 0) (by norm_num : (0 : ℝ) ≤ 2)]
+      simp only [pulse, indicator, mem_union]
       by_cases first : x ∈ Ioc (-2 : ℝ) 0
       · have second : x ∉ Ioc (0 : ℝ) 2 := fun member => first.2.not_gt member.1
-        simp [pulse, indicator, first, second]
-      · by_cases second : x ∈ Ioc (0 : ℝ) 2 <;> simp [pulse, indicator, first, second]
+        simp [first, second]
+      · by_cases second : x ∈ Ioc (0 : ℝ) 2 <;> simp [first, second]
     have inside : Ioc (-2 : ℝ) 2 ⊆ Ioc (-π) π :=
       Ioc_subset_Ioc (by linarith [pi_gt_three]) (by linarith [pi_gt_three])
     unfold p094_l05

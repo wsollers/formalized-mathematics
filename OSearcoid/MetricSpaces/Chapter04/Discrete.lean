@@ -76,7 +76,8 @@ local instance inverseSpace : MetricSpace CountingWithInfinity := example_1_1_12
 
 private theorem reciprocalIndex (n : ℕ+) :
     inverseCoordinate (some n) = reciprocal (n.val - 1) := by
-  rw [inverseCoordinate, reciprocal, one_div, Nat.cast_sub n.property, Nat.cast_one, sub_add_cancel]
+  have positive : 1 ≤ n.val := n.property
+  rw [inverseCoordinate, reciprocal, one_div, Nat.cast_sub positive, Nat.cast_one, sub_add_cancel]
 
 theorem p079_l06 (n : ℕ+) : IsOpen ({some n} : Set CountingWithInfinity) := by
   have notLimit : inverseCoordinate (some n) ∉ AccumulationPoints (insert 0 reciprocals) :=
@@ -133,8 +134,8 @@ theorem example_4_3_9 (U : Set CountingWithInfinity) :
           (show (0 : ℝ) < n.val by exact_mod_cast n.property)]
         have bigger := large.trans (show (N : ℝ) < n.val by exact_mod_cast later)
         simpa [mul_comm] using (div_lt_iff₀ positive).mp bigger
-      have pos := n.property
-      exact ⟨n.val - 1, by change n.val - 1 < N; omega,
+      have pos : 1 ≤ n.val := n.property
+      exact ⟨n.val - 1, (Nat.sub_lt n.property Nat.one_pos).trans_le upper,
         congrArg some (Subtype.ext (Nat.sub_add_cancel pos))⟩
     exact Or.inl includes
   rintro (excludes | finite)

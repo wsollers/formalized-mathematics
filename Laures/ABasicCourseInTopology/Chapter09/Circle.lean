@@ -29,7 +29,8 @@ def example_9_1_2 : CircleTangent ≃ₜ Circle × ℝ where
     simp⟩
   left_inv point := Subtype.ext (Prod.ext rfl (tangentCoefficient point))
   right_inv pair := by
-    apply Prod.ext rfl
+    apply Prod.ext
+    · rfl
     dsimp only
     rw [← Circle.coe_inv_eq_conj,Circle.coe_inv,mul_assoc _ (pair.1 : ℂ),
       mul_inv_cancel₀ (Circle.coe_ne_zero _),mul_one]

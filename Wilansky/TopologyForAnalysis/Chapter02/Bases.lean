@@ -10,15 +10,16 @@ theorem p041_l61 [TopologicalSpace X] {U V : Set X} (first : IsOpen U) (second :
     IsOpen (U ∪ V) := first.union second
 abbrev TwoOpensForceUnion := @p041_l61
 
-theorem p042_l04 : ∃ t : TopologicalSpace ℝ, IsOpen[t] (Ioo 0 1) ∧
-    t ≠ (inferInstance : TopologicalSpace ℝ) ∧
-    ∀ U, IsOpen[t] U ↔ U = ∅ ∨ U = Ioo 0 1 ∨ U = univ := by
-  obtain ⟨t,opens⟩ := (p029_l20 _).1 (problem_2_1_2 (Ioo (0:ℝ) 1))
-  refine ⟨t,(opens _).1 (.inr (.inl rfl)),?_,fun U => (opens U).symm⟩
-  intro same
-  subst t
-  rcases (opens (Ioi 0)).2 isOpen_Ioi with empty | interval | full
-  · exact nonempty_Ioi.ne_empty empty
+theorem p042_l04 : ∃ topology : TopologicalSpace ℝ, IsOpen[topology] (Ioo 0 1) ∧
+    topology ≠ NaturalRealTopology ∧
+    ∀ U, IsOpen[topology] U ↔ U = ∅ ∨ U = Ioo 0 1 ∨ U = univ := by
+  have rayOpen : IsOpen[NaturalRealTopology] (Ioi 0) := isOpen_Ioi
+  obtain ⟨topology, opens⟩ := (p029_l20 _).1 (problem_2_1_2 (Ioo (0:ℝ) 1))
+  refine ⟨topology, (opens _).1 (.inr (.inl rfl)), ?_, fun U => (opens U).symm⟩
+  intro sameTopology
+  rw [sameTopology] at opens
+  rcases (opens (Ioi 0)).2 rayOpen with empty | interval | full
+  · simpa using Set.ext_iff.mp empty 1
   · simpa using Set.ext_iff.mp interval 1
   · simpa using Set.ext_iff.mp full 0
 abbrev OneIntervalUnderdeterminesTopology := p042_l04

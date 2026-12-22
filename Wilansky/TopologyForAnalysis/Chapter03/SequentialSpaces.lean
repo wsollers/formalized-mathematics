@@ -220,8 +220,8 @@ abbrev RapidFailureNotHereditary := problem_3_1_106_d
 theorem problem_3_1_105 : ¬ ∃ t : TopologicalSpace ℝ, ∀ u : Sequence ℝ, ∀ x,
     Tendsto u atTop (@nhds ℝ t x) ↔ RapidConvergence u x := by
   rintro ⟨t,characterization⟩
-  have finer : (inferInstance : TopologicalSpace ℝ) ≤ t := by
-    apply problem_3_1_104 inferInstance
+  have finer : NaturalRealTopology ≤ t := by
+    apply problem_3_1_104 (first := NaturalRealTopology) inferInstance
     intro u x ordinary
     obtain ⟨φ,increasing,fast⟩ := extractRapid ordinary
     exact ⟨φ,increasing,(characterization _ _).2 (Eventually.of_forall fast)⟩

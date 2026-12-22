@@ -44,7 +44,7 @@ theorem p306_l42 (g : C(unitInterval, X)) {r s : unitInterval}
   have start : clock r = s := by simp [clock]
   have finish : clock 1 = 1 := by
     dsimp [clock]
-    rw [unitInterval.coe_one, mul_comm, mul_div_cancel_right₀ _ positive.ne', add_sub_cancel]
+    rw [Set.Icc.coe_one, mul_comm, mul_div_cancel_right₀ _ positive.ne', add_sub_cancel]
     simp
   have trace : clock '' Icc r 1 = Icc s 1 := by
     rw [← start]
@@ -77,7 +77,7 @@ theorem p306_l44 {g : C(unitInterval, X)} {m : ℝ} (positive : 0 < m)
       PathLength h = ENNReal.ofReal (m * (1-s.val+r.val)) ∧ PathLength h < PathLength g := by
   obtain ⟨h, start, finish, _, _, sum⟩ := p306_l42 g before loop
   have tail := joinLengths g (show s ≤ (1 : unitInterval) from unitInterval.le_one')
-  rw [speed, speed, unitInterval.coe_one, mul_one] at tail
+  rw [speed, speed, Set.Icc.coe_one, mul_one] at tail
   have remaining := ENNReal.sub_eq_of_eq_add_rev ENNReal.ofReal_ne_top tail.symm
   rw [← ENNReal.ofReal_sub _ (mul_nonneg positive.le s.property.1)] at remaining
   have shorter : PathLength h = ENNReal.ofReal (m * (1-s.val+r.val)) := by
@@ -86,7 +86,7 @@ theorem p306_l44 {g : C(unitInterval, X)} {m : ℝ} (positive : 0 < m)
     congr 1; ring
   refine ⟨h, start, finish, shorter, ?_⟩
   change PathLength h < PrefixLength g 1
-  rw [shorter, speed, unitInterval.coe_one, mul_one]
+  rw [shorter, speed, Set.Icc.coe_one, mul_one]
   apply (ENNReal.ofReal_lt_ofReal_iff positive).mpr
   exact mul_lt_of_lt_one_right positive (by linarith [show r.val < s.val from before])
 abbrev DeletingAPositiveTimeLoopStrictlyDecreasesLength := @p306_l44

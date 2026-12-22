@@ -74,7 +74,7 @@ def associatedChart (chart : Trivialization G p) (law : Adapted chart) :
       refine Quotient.sound ⟨(chart point).2,Prod.ext ?_ rfl⟩
       change (chart point).2 • point = origin (p point)
       apply chartDeterminesPoint chart (by rw [bundle.over]; exact inside)
-      · rw [bundle.over,originAt _ inside]
+      · exact (bundle.over _ _).trans (originAt (p point) inside).symm
       · change (chart ((chart point).2 • point)).2 = (chart (origin (p point))).2
         rw [law _ _ inside,mul_inv_cancel]
         exact congrArg Prod.snd (chart.apply_symm_apply' inside).symm
@@ -171,11 +171,12 @@ def pairedChart (left : Trivialization G p) (right : Trivialization H q) :
     right.map_target (right.mem_target.mpr inside.1.2)⟩
   left_inv' _ inside := Prod.ext (left.symm_apply_mk_proj inside.1) (right.symm_apply_mk_proj inside.2)
   right_inv' pair inside := by
-    refine Prod.ext (Prod.ext ?_ ?_) (Prod.ext ?_ ?_)
-    · exact left.proj_symm_apply' (x := pair.2.1) inside.1.1
-    · exact right.proj_symm_apply' (x := pair.2.2) inside.1.2
-    · exact congrArg Prod.snd (left.apply_symm_apply' (x := pair.2.1) inside.1.1)
-    · exact congrArg Prod.snd (right.apply_symm_apply' (x := pair.2.2) inside.1.2)
+    have leftLabel := congrArg Prod.snd (left.apply_symm_apply' (x := pair.2.1) inside.1.1)
+    have rightLabel := congrArg Prod.snd (right.apply_symm_apply' (x := pair.2.2) inside.1.2)
+    apply Prod.ext
+    · exact Prod.ext (left.proj_symm_apply' (x := pair.2.1) inside.1.1)
+        (right.proj_symm_apply' (x := pair.2.2) inside.1.2)
+    · exact Prod.ext leftLabel rightLabel
   continuousOn_toFun := ((left.continuousOn_proj.comp continuous_fst.continuousOn
     fun _ inside => inside.1).prodMk (right.continuousOn_proj.comp continuous_snd.continuousOn
       fun _ inside => inside.2)).prodMk

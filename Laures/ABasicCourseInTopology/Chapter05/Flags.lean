@@ -31,7 +31,9 @@ theorem exercise_5_2_92_action : ContinuousSMul (Rigid ℂ n) (FullFlag n) := by
   have hc : Continuous (fun p : Rigid ℂ n × Planes ℂ n i.val => movePlane p.1 p.2) := by
     have hd := (continuous_id (X := Rigid ℂ n)).prodMap hp.continuous
     apply (hd.isClosedMap.isQuotientMap hd (Function.surjective_id.prodMap hp.surjective)).continuous_iff.mpr
-    simp only [Function.comp_def,Prod.map_apply,id_eq,move_span]
+    change Continuous (fun pair : Rigid ℂ n × Frame ℂ n i.val =>
+      movePlane pair.1 (frameSpan pair.2))
+    simp_rw [move_span]
     have joint : Continuous (fun pair : Rigid ℂ n × Frame ℂ n i.val => pair.1 • pair.2) :=
       continuous_smul
     exact hp.continuous.comp joint

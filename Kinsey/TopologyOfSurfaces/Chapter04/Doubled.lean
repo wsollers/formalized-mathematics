@@ -125,6 +125,8 @@ theorem p070_l21 : (∀ x : Doubled, RoundAt 2 x) ∧ ¬ T2Space Doubled := by
   have ho := (hu.preimage (continuous_sheet false)).inter (hv.preimage (continuous_sheet true))
   rw [eq] at ho
   have hc : IsClopen ({point} : Set Torus) := ⟨isClosed_singleton,ho⟩
+  letI : Nontrivial Torus :=
+    ⟨⟨(-1,1),point,fun e => Circle.neg_ne_self 1 (congrArg Prod.fst e)⟩⟩
   exact singleton_ne_univ _ (hc.eq_univ (singleton_nonempty _))
 abbrev LocalDiscsDoNotForceHausdorff := p070_l21
 

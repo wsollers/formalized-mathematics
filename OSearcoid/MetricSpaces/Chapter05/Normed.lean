@@ -131,7 +131,7 @@ theorem example_5_4_5_closed : Subtype.val '' closedBall lowerPoint 1 = {outlier
   · exact ⟨lowerPoint.property, mem_closedBall_self zero_le_one⟩
   rw [mem_singleton_iff] at member
   subst x
-  refine ⟨Or.inl le_rfl, ?_⟩
+  refine ⟨Or.inl (by change 0 ≤ (0 : Euclidean 2) 1; simp), ?_⟩
   change dist (0 : Euclidean 2) outlier ≤ 1
   rw [← sq_le_sq₀ dist_nonneg zero_le_one, raisedDistance]
   norm_num

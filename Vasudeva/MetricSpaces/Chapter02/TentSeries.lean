@@ -96,7 +96,7 @@ private lemma halfCell {a b : ℝ} (ordered : a ≤ b)
     by_contra! larger
     apply clear (2*j+2); push_cast; constructor <;> linarith
   have shift (t : ℝ) : Tent t = Tent (t-j) := by
-    simpa using (shiftTent (t-j) j).symm
+    simpa using shiftTent (t-j) j
   rw [shift b, shift a]
   by_cases first : a < (j : ℝ)+1/2
   · have half : b ≤ (j : ℝ)+1/2 := by
@@ -127,7 +127,7 @@ private lemma noCrossing {m n : ℕ} (earlier : m < n) (x : ℝ) (j : ℤ) :
     simp [mul_lt_mul_iff_left₀, show (0 : ℝ) < 5*10^d by positivity]
   have shifted : 10^(m+1+d)*(x + digitStep (m+1+d) x) =
       10^(m+1+d)*x + (if k % 5 = 4 then (-1 : ℝ) else 1) := by
-    rw [mul_add, digitStep, mul_div_cancel₀ _ (by positivity : (10 : ℝ)^(m+1+d) ≠ 0)]; rfl
+    rw [mul_add, digitStep, mul_div_cancel₀ _ (by positivity : (10 : ℝ)^(m+1+d) ≠ 0)]
   rw [(compare _).1, (compare _).2, (compare (x + _)).1, (compare x).2, shifted]
   split
   · rename_i last

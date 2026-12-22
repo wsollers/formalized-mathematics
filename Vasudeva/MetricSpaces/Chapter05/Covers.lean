@@ -1,4 +1,5 @@
 import Vasudeva.MetricSpaces.Chapter02.Diameter
+import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.Compactness.CountablyCompact
 
@@ -37,7 +38,7 @@ abbrev ReciprocalsEscapeHalfOpenInterval := p177_l07
 theorem p177_l08 {S : Set ℝ} (closed : IsClosed S) (bounded : IsBounded S) :
     IsSeqCompact S :=
   (isCompact_of_isClosed_isBounded closed bounded).isSeqCompact
-abbrev ClosedBoundedRealSubsequences := p177_l08
+abbrev ClosedBoundedRealSubsequences := @p177_l08
 
 theorem p177_l14 [ProperSpace X] {S : Set X} (closed : IsClosed S) (bounded : IsBounded S)
     {ι : Type*} (U : ι → Set X) (opened : ∀ i, IsOpen (U i)) (covers : S ⊆ ⋃ i, U i) :
@@ -48,7 +49,7 @@ abbrev RealAndEuclideanHeineBorel := @p177_l14
 theorem p177_l29 (n : ℕ) :
     LocallyCompactSpace (EuclideanSpace ℝ (Fin (n+1))) ∧
       ¬CompactSpace (EuclideanSpace ℝ (Fin (n+1))) :=
-  ⟨inferInstance, fun compact => NormedSpace.unbounded_univ ℝ _
+  ⟨inferInstance, fun compact => NormedSpace.unbounded_univ ℝ (EuclideanSpace ℝ (Fin (n+1)))
     (isCompact_univ_iff.mpr compact).isBounded⟩
 abbrev PositiveDimensionLocallyNotGloballyCompact := p177_l29
 
@@ -91,7 +92,7 @@ theorem proposition_5_1_4 (X : Type u) [MetricSpace X] :
     exact (finite indices).ne_empty fails
   · intro test ι F closed empty
     by_contra! noWitness
-    exact (test F closed (fun indices => nonempty_iff_ne_empty.mpr (noWitness indices))).ne_empty empty
+    exact (test F closed noWitness).ne_empty empty
 abbrev CompactClosedIntersectionTests := @proposition_5_1_4
 
 theorem theorem_5_1_5 {S : Set X} (compact : IsCompact S) : IsClosed S ∧ IsBounded S :=

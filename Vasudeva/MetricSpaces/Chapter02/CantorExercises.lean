@@ -49,7 +49,8 @@ theorem p108_l30_counterexample (k n : ℕ) :
     ¬ternaryGap k n ⊆ Ioo (-2 : ℝ) (-1) := by
   let t := (3*(k : ℝ)+3/2) / 3^(n+1)
   have inside : t ∈ ternaryGap k n := by
-    unfold t
+    unfold t ternaryGap
+    push_cast
     exact ⟨div_lt_div_of_pos_right (by linarith) (by positivity),
       div_lt_div_of_pos_right (by linarith) (by positivity)⟩
   intro fits
@@ -80,7 +81,7 @@ theorem exercise_2_5_16 : IsNowhereDense cantorSet := by
   rw [Real.ball_eq_Ioo] at fits
   obtain ⟨n, small⟩ := exists_pow_lt_of_lt_one
     (show 0 < ((x+r)-(x-r))/6 by linarith) (by norm_num : (1/3 : ℝ) < 1)
-  obtain ⟨k, ⟨y, inside⟩, contained⟩ := p108_l30_corrected n
+  obtain ⟨k, ⟨y, inside⟩, contained⟩ := p108_l30_corrected (a := x-r) (b := x+r) n
     (by rw [pow_succ]; linarith [show (0 : ℝ) < (1/3 : ℝ)^n by positivity])
   exact disjoint_left.mp (equation_2_3 k n) inside (fits (contained inside))
 abbrev CantorNowhereDense := exercise_2_5_16

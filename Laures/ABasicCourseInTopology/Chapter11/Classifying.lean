@@ -22,7 +22,8 @@ private lemma joinEndpoint {X : SSet.{u}} {degree : SimplexCategory}
   apply forgetK.injective
   change splitPoints _ _ (joinPoints _ _) = splitPoints _ _ _
   rw [splitJoin]
-  apply Prod.ext rfl
+  apply Prod.ext
+  · rfl
   apply (gluedSimplex 1).injective
   rw [Homeomorph.apply_symm_apply]
   let collapse := SimplexCategory.const degree ⦋0⦌ 0
