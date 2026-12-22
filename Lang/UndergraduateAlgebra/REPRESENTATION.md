@@ -94,3 +94,13 @@ are least significant first, no redundant leading zero, with zero represented
 by the empty list; without a normalization the printed finite-list
 uniqueness assertion would be false. Complex conjugation uses `conj`,
 complex absolute value the norm.
+
+## Chapter10
+
+`A ↪ B` bundles an injection; `A ≃ B` bundles a bijection. Cardinal
+comparisons involving sets view each set as a subtype. Denumerable means
+**countably infinite**, represented by cardinality `ℵ₀` (not just
+`Countable`). A family indexed by the positive integers is reindexed by
+`ℕ` via the successor bijection. Finite subsets are `Finset`. Finite
+products require a positive number of factors for the infinite cardinal
+formula. All choice principles come from Mathlib, including Zorn's lemma.

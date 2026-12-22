@@ -28781,5 +28781,1559 @@
     "mathlib": [],
     "status": "open",
     "issue": "Exercise 5 2: complex numbers: completed square with positive parameter. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p363_l11",
+    "kind": "example",
+    "pdf": [
+      363,
+      363
+    ],
+    "printed": [
+      "351",
+      "351"
+    ],
+    "lines": [
+      11,
+      15
+    ],
+    "summary": "Indexed families: constant family.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p363_l11: indexed families: constant family. The example still needs its construction and verification."
+  },
+  {
+    "id": "p363_l18",
+    "kind": "example",
+    "pdf": [
+      363,
+      363
+    ],
+    "printed": [
+      "351",
+      "351"
+    ],
+    "lines": [
+      18,
+      26
+    ],
+    "summary": "Indexed families: real sequence.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p363_l18: indexed families: real sequence. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter10_exercise_1_1",
+    "kind": "exercise",
+    "pdf": [
+      365,
+      365
+    ],
+    "printed": [
+      "353",
+      "353"
+    ],
+    "lines": [
+      51,
+      53
+    ],
+    "summary": "Preimage respects both binary lattice operations.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "exercise_1_1",
+    "alias": "BinaryPreimages",
+    "mathlib": [
+      "Set.preimage_union",
+      "Set.preimage_inter"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter10_exercise_1_2",
+    "kind": "exercise",
+    "pdf": [
+      366,
+      366
+    ],
+    "printed": [
+      "354",
+      "354"
+    ],
+    "lines": [
+      4,
+      10
+    ],
+    "summary": "Preimage respects arbitrary unions and intersections.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "exercise_1_2",
+    "alias": "IndexedPreimages",
+    "mathlib": [
+      "Set.preimage_iUnion",
+      "Set.preimage_iInter"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter10_exercise_1_3",
+    "kind": "exercise",
+    "pdf": [
+      366,
+      366
+    ],
+    "printed": [
+      "354",
+      "354"
+    ],
+    "lines": [
+      11,
+      12
+    ],
+    "summary": "A surjection admits an injective right inverse.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "exercise_1_3",
+    "alias": "ChooseASection",
+    "mathlib": [
+      "Function.surjInv",
+      "Function.injective_surjInv",
+      "Function.rightInverse_surjInv"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p366_l26",
+    "kind": "example",
+    "pdf": [
+      366,
+      366
+    ],
+    "printed": [
+      "354",
+      "354"
+    ],
+    "lines": [
+      26,
+      31
+    ],
+    "summary": "Maximal elements: subgroup order.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p366_l26: maximal elements: subgroup order. The example still needs its construction and verification."
+  },
+  {
+    "id": "p366_l32",
+    "kind": "example",
+    "pdf": [
+      366,
+      366
+    ],
+    "printed": [
+      "354",
+      "354"
+    ],
+    "lines": [
+      32,
+      35
+    ],
+    "summary": "Maximal elements: ideal order.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p366_l32: maximal elements: ideal order. The example still needs its construction and verification."
+  },
+  {
+    "id": "p367_l04",
+    "kind": "example",
+    "pdf": [
+      367,
+      367
+    ],
+    "printed": [
+      "355",
+      "355"
+    ],
+    "lines": [
+      4,
+      6
+    ],
+    "summary": "Maximal elements: subset order.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p367_l04: maximal elements: subset order. The example still needs its construction and verification."
+  },
+  {
+    "id": "p367_l44",
+    "kind": "example",
+    "pdf": [
+      367,
+      367
+    ],
+    "printed": [
+      "355",
+      "355"
+    ],
+    "lines": [
+      44,
+      45
+    ],
+    "summary": "Maximal elements: linear order.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p367_l44: maximal elements: linear order. The example still needs its construction and verification."
+  },
+  {
+    "id": "p368_l37",
+    "kind": "claim",
+    "pdf": [
+      368,
+      368
+    ],
+    "printed": [
+      "356",
+      "356"
+    ],
+    "lines": [
+      37,
+      38
+    ],
+    "summary": "Upper bounds for nonempty chains ensure a maximal element in a nonempty poset.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "p368_l37",
+    "alias": "ZornPrinciple",
+    "mathlib": [
+      "zorn_le_nonempty"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter10_theorem_2_1",
+    "kind": "theorem",
+    "pdf": [
+      368,
+      368
+    ],
+    "printed": [
+      "356",
+      "356"
+    ],
+    "lines": [
+      40,
+      41
+    ],
+    "summary": "A nonzero commutative ring has a maximal ideal.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "theorem_2_1",
+    "alias": "MaximalIdealExistence",
+    "mathlib": [
+      "Ideal.exists_maximal"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter10_theorem_2_2",
+    "kind": "theorem",
+    "pdf": [
+      369,
+      369
+    ],
+    "printed": [
+      "357",
+      "357"
+    ],
+    "lines": [
+      26,
+      27
+    ],
+    "summary": "Every vector space has a basis indexed by a subset of the space.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "theorem_2_2",
+    "alias": "BasisExistence",
+    "mathlib": [
+      "Module.Basis.exists_basis"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter10_exercise_2_1",
+    "kind": "exercise",
+    "pdf": [
+      370,
+      370
+    ],
+    "printed": [
+      "358",
+      "358"
+    ],
+    "lines": [
+      29,
+      30
+    ],
+    "summary": "Maximal elements: inductivity of ideal and subset posets.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 1: maximal elements: inductivity of ideal and subset posets. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter10_exercise_2_2",
+    "kind": "exercise",
+    "pdf": [
+      370,
+      370
+    ],
+    "printed": [
+      "358",
+      "358"
+    ],
+    "lines": [
+      31,
+      32
+    ],
+    "summary": "Maximal elements: independence of chain union.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 2: maximal elements: independence of chain union. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter10_exercise_2_3",
+    "kind": "exercise",
+    "pdf": [
+      370,
+      370
+    ],
+    "printed": [
+      "358",
+      "358"
+    ],
+    "lines": [
+      33,
+      36
+    ],
+    "summary": "Maximal elements: maximal submodule.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 3: maximal elements: maximal submodule. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter10_exercise_2_4",
+    "kind": "exercise",
+    "pdf": [
+      370,
+      371
+    ],
+    "printed": [
+      "358",
+      "359"
+    ],
+    "lines": [
+      37,
+      3
+    ],
+    "summary": "Maximal elements: maximal ideal avoiding a subset.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 4: maximal elements: maximal ideal avoiding a subset. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter10_exercise_2_5",
+    "kind": "exercise",
+    "pdf": [
+      371,
+      371
+    ],
+    "printed": [
+      "359",
+      "359"
+    ],
+    "lines": [
+      4,
+      6
+    ],
+    "summary": "Either the first type embeds in the second or a subset of it is equivalent to the second.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "exercise_2_5",
+    "alias": "CompareByEmbedding",
+    "mathlib": [
+      "Function.Embedding.total",
+      "Equiv.ofInjective"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p371_l08",
+    "kind": "definition",
+    "pdf": [
+      371,
+      371
+    ],
+    "printed": [
+      "359",
+      "359"
+    ],
+    "lines": [
+      8,
+      11
+    ],
+    "summary": "Equal cardinality is witnessed by a bijection.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "p371_l08",
+    "alias": "Equinumerous",
+    "mathlib": [
+      "Equiv"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "p371_l12",
+    "kind": "definition",
+    "pdf": [
+      371,
+      371
+    ],
+    "printed": [
+      "359",
+      "359"
+    ],
+    "lines": [
+      12,
+      13
+    ],
+    "summary": "Cardinality domination is witnessed by an injection.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "p371_l12",
+    "alias": "Embeddable",
+    "mathlib": [
+      "Function.Embedding"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "p371_l14",
+    "kind": "claim",
+    "pdf": [
+      371,
+      371
+    ],
+    "printed": [
+      "359",
+      "359"
+    ],
+    "lines": [
+      14,
+      16
+    ],
+    "summary": "Compose the two injections.",
+    "dependencies": [
+      "p371_l12"
+    ],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "p371_l14",
+    "alias": "EmbeddingTransitivity",
+    "mathlib": [
+      "Function.Embedding.trans"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p371_l17",
+    "kind": "claim",
+    "pdf": [
+      371,
+      371
+    ],
+    "printed": [
+      "359",
+      "359"
+    ],
+    "lines": [
+      17,
+      20
+    ],
+    "summary": "Compose two bijections.",
+    "dependencies": [
+      "p371_l08"
+    ],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "p371_l17",
+    "alias": "EquinumerousTransitivity",
+    "mathlib": [
+      "Equiv.trans"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p371_l21",
+    "kind": "claim",
+    "pdf": [
+      371,
+      371
+    ],
+    "printed": [
+      "359",
+      "359"
+    ],
+    "lines": [
+      21,
+      24
+    ],
+    "summary": "Embeddability is total.",
+    "dependencies": [
+      "p371_l12"
+    ],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "p371_l21",
+    "alias": "CardinalComparison",
+    "mathlib": [
+      "Function.Embedding.total"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p371_l25",
+    "kind": "definition",
+    "pdf": [
+      371,
+      371
+    ],
+    "printed": [
+      "359",
+      "359"
+    ],
+    "lines": [
+      25,
+      27
+    ],
+    "summary": "Cardinality exactly that of the natural numbers.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "p371_l25",
+    "alias": "Denumerable",
+    "mathlib": [
+      "Cardinal.aleph0"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "chapter10_theorem_3_1",
+    "kind": "theorem",
+    "pdf": [
+      371,
+      371
+    ],
+    "printed": [
+      "359",
+      "359"
+    ],
+    "lines": [
+      28,
+      28
+    ],
+    "summary": "Infinite subsets of countable sets are denumerable.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "theorem_3_1",
+    "alias": "DenumerableSubset",
+    "mathlib": [
+      "Cardinal.mk_eq_aleph0"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter10_theorem_3_2",
+    "kind": "theorem",
+    "pdf": [
+      372,
+      372
+    ],
+    "printed": [
+      "360",
+      "360"
+    ],
+    "lines": [
+      4,
+      4
+    ],
+    "summary": "The square of a denumerable set is denumerable.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "theorem_3_2",
+    "alias": "DenumerableSquare",
+    "mathlib": [
+      "Cardinal.mul_eq_self"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter10_corollary_3_3",
+    "kind": "corollary",
+    "pdf": [
+      373,
+      373
+    ],
+    "printed": [
+      "361",
+      "361"
+    ],
+    "lines": [
+      4,
+      6
+    ],
+    "summary": "A nonempty finite product of a denumerable set is denumerable.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "corollary_3_3",
+    "alias": "DenumerableFinitePower",
+    "mathlib": [
+      "Cardinal.power_nat_eq",
+      "Cardinal.power_natCast",
+      "Cardinal.mk_fin"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter10_corollary_3_4",
+    "kind": "corollary",
+    "pdf": [
+      373,
+      373
+    ],
+    "printed": [
+      "361",
+      "361"
+    ],
+    "lines": [
+      7,
+      10
+    ],
+    "summary": "A sequence of denumerable subsets has denumerable union.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "corollary_3_4",
+    "alias": "DenumerableUnion",
+    "mathlib": [
+      "Cardinal.mk_le_aleph0_iff",
+      "Set.countable_iUnion",
+      "Cardinal.mk_le_mk_of_subset"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter10_theorem_3_5",
+    "kind": "theorem",
+    "pdf": [
+      373,
+      373
+    ],
+    "printed": [
+      "361",
+      "361"
+    ],
+    "lines": [
+      32,
+      34
+    ],
+    "summary": "Two injections in opposite directions give a bijection.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "theorem_3_5",
+    "alias": "SchroederBernstein",
+    "mathlib": [
+      "Function.Embedding.schroeder_bernstein"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter10_lemma_3_6",
+    "kind": "lemma",
+    "pdf": [
+      375,
+      375
+    ],
+    "printed": [
+      "363",
+      "363"
+    ],
+    "lines": [
+      4,
+      5
+    ],
+    "summary": "Cardinal comparison: disjoint covering.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lemma 3 6: cardinal comparison: disjoint covering. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter10_theorem_3_7",
+    "kind": "theorem",
+    "pdf": [
+      375,
+      375
+    ],
+    "printed": [
+      "363",
+      "363"
+    ],
+    "lines": [
+      40,
+      42
+    ],
+    "summary": "Multiplication by a denumerable cardinal preserves infinite cardinalities.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "theorem_3_7",
+    "alias": "AbsorbDenumerableProduct",
+    "mathlib": [
+      "Cardinal.mul_eq_left",
+      "Cardinal.aleph0_le_mk"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter10_corollary_3_8",
+    "kind": "corollary",
+    "pdf": [
+      376,
+      376
+    ],
+    "printed": [
+      "364",
+      "364"
+    ],
+    "lines": [
+      11,
+      12
+    ],
+    "summary": "An infinite set absorbs a finite nonempty factor.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "corollary_3_8",
+    "alias": "AbsorbFiniteProduct",
+    "mathlib": [
+      "Cardinal.mul_eq_left",
+      "Cardinal.mk_lt_aleph0",
+      "Cardinal.mk_ne_zero"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter10_corollary_3_9",
+    "kind": "corollary",
+    "pdf": [
+      376,
+      376
+    ],
+    "printed": [
+      "364",
+      "364"
+    ],
+    "lines": [
+      16,
+      18
+    ],
+    "summary": "An infinite set absorbs a union with any set of no greater cardinality.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "corollary_3_9",
+    "alias": "AbsorbSmallerUnion",
+    "mathlib": [
+      "Cardinal.mk_union_le",
+      "Cardinal.add_eq_left",
+      "Cardinal.mk_le_mk_of_subset"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter10_theorem_3_10",
+    "kind": "theorem",
+    "pdf": [
+      376,
+      376
+    ],
+    "printed": [
+      "364",
+      "364"
+    ],
+    "lines": [
+      29,
+      29
+    ],
+    "summary": "Every infinite cardinal is its own square.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "theorem_3_10",
+    "alias": "InfiniteSquare",
+    "mathlib": [
+      "Cardinal.mul_eq_self"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter10_corollary_3_11",
+    "kind": "corollary",
+    "pdf": [
+      378,
+      378
+    ],
+    "printed": [
+      "366",
+      "366"
+    ],
+    "lines": [
+      10,
+      12
+    ],
+    "summary": "Every positive finite power of an infinite type has the same cardinality.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "corollary_3_11",
+    "alias": "PositiveFinitePower",
+    "mathlib": [
+      "Cardinal.power_nat_eq",
+      "Cardinal.power_natCast",
+      "Cardinal.mk_fin"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter10_corollary_3_12",
+    "kind": "corollary",
+    "pdf": [
+      378,
+      378
+    ],
+    "printed": [
+      "366",
+      "366"
+    ],
+    "lines": [
+      14,
+      18
+    ],
+    "summary": "Cardinal comparison: finite products of varying cardinality.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Corollary 3 12: cardinal comparison: finite products of varying cardinality. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter10_corollary_3_13",
+    "kind": "corollary",
+    "pdf": [
+      378,
+      378
+    ],
+    "printed": [
+      "366",
+      "366"
+    ],
+    "lines": [
+      23,
+      25
+    ],
+    "summary": "The family of finite subsets of an infinite type has the original cardinality.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "corollary_3_13",
+    "alias": "FiniteSubsets",
+    "mathlib": [
+      "Cardinal.mk_finset_of_infinite"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter10_theorem_3_14",
+    "kind": "theorem",
+    "pdf": [
+      379,
+      379
+    ],
+    "printed": [
+      "367",
+      "367"
+    ],
+    "lines": [
+      19,
+      23
+    ],
+    "summary": "Binary functions form a strictly larger type.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "theorem_3_14",
+    "alias": "BinaryFunctionsLarger",
+    "mathlib": [
+      "Cardinal.mk_bool",
+      "Cardinal.cantor"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter10_corollary_3_15",
+    "kind": "corollary",
+    "pdf": [
+      380,
+      380
+    ],
+    "printed": [
+      "368",
+      "368"
+    ],
+    "lines": [
+      4,
+      5
+    ],
+    "summary": "The power set is strictly larger than the underlying set.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "corollary_3_15",
+    "alias": "PowerSetLarger",
+    "mathlib": [
+      "Cardinal.mk_set",
+      "Cardinal.cantor"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter10_exercise_3_1",
+    "kind": "exercise",
+    "pdf": [
+      380,
+      380
+    ],
+    "printed": [
+      "368",
+      "368"
+    ],
+    "lines": [
+      17,
+      17
+    ],
+    "summary": "Cardinal comparison: finite subset bound.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 1: cardinal comparison: finite subset bound. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter10_exercise_3_2",
+    "kind": "exercise",
+    "pdf": [
+      380,
+      380
+    ],
+    "printed": [
+      "368",
+      "368"
+    ],
+    "lines": [
+      18,
+      21
+    ],
+    "summary": "Cardinal comparison: subsets of exact size.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 2: cardinal comparison: subsets of exact size. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter10_exercise_3_3",
+    "kind": "exercise",
+    "pdf": [
+      380,
+      380
+    ],
+    "printed": [
+      "368",
+      "368"
+    ],
+    "lines": [
+      22,
+      25
+    ],
+    "summary": "Cardinal comparison: countable family of infinite sets.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 3: cardinal comparison: countable family of infinite sets. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter10_exercise_3_4",
+    "kind": "exercise",
+    "pdf": [
+      380,
+      380
+    ],
+    "printed": [
+      "368",
+      "368"
+    ],
+    "lines": [
+      26,
+      28
+    ],
+    "summary": "Cardinal comparison: complex field extensions.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 4: cardinal comparison: complex field extensions. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter10_exercise_3_5",
+    "kind": "exercise",
+    "pdf": [
+      380,
+      380
+    ],
+    "printed": [
+      "368",
+      "368"
+    ],
+    "lines": [
+      29,
+      30
+    ],
+    "summary": "Cardinal comparison: cardinality under algebraic extension.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 5: cardinal comparison: cardinality under algebraic extension. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter10_exercise_3_6",
+    "kind": "exercise",
+    "pdf": [
+      380,
+      380
+    ],
+    "printed": [
+      "368",
+      "368"
+    ],
+    "lines": [
+      31,
+      31
+    ],
+    "summary": "Strict domination supplies both the weak bound and inequality.",
+    "dependencies": [
+      "chapter10_corollary_3_15"
+    ],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "exercise_3_6",
+    "alias": "PowerSetComparison",
+    "mathlib": [],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter10_exercise_3_7",
+    "kind": "exercise",
+    "pdf": [
+      380,
+      380
+    ],
+    "printed": [
+      "368",
+      "368"
+    ],
+    "lines": [
+      32,
+      35
+    ],
+    "summary": "Cardinal comparison: function sets.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 7: cardinal comparison: function sets. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter10_exercise_3_8_a",
+    "kind": "exercise",
+    "pdf": [
+      381,
+      381
+    ],
+    "printed": [
+      "369",
+      "369"
+    ],
+    "lines": [
+      6,
+      6
+    ],
+    "summary": "Cardinal comparison: cardinal arithmetic (part a).",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 8 a: cardinal comparison: cardinal arithmetic (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter10_exercise_3_8_b",
+    "kind": "exercise",
+    "pdf": [
+      381,
+      381
+    ],
+    "printed": [
+      "369",
+      "369"
+    ],
+    "lines": [
+      7,
+      7
+    ],
+    "summary": "Cardinal comparison: cardinal arithmetic (part b).",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 8 b: cardinal comparison: cardinal arithmetic (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter10_exercise_3_8_c",
+    "kind": "exercise",
+    "pdf": [
+      381,
+      381
+    ],
+    "printed": [
+      "369",
+      "369"
+    ],
+    "lines": [
+      8,
+      8
+    ],
+    "summary": "Cardinal comparison: cardinal arithmetic (part c).",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 8 c: cardinal comparison: cardinal arithmetic (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter10_exercise_3_8_d",
+    "kind": "exercise",
+    "pdf": [
+      381,
+      381
+    ],
+    "printed": [
+      "369",
+      "369"
+    ],
+    "lines": [
+      9,
+      9
+    ],
+    "summary": "Cardinal comparison: cardinal arithmetic (part d).",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 8 d: cardinal comparison: cardinal arithmetic (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter10_exercise_3_9",
+    "kind": "exercise",
+    "pdf": [
+      381,
+      381
+    ],
+    "printed": [
+      "369",
+      "369"
+    ],
+    "lines": [
+      10,
+      18
+    ],
+    "summary": "Cardinal comparison: closed overfield of controlled size.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 9: cardinal comparison: closed overfield of controlled size. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter10_exercise_3_10",
+    "kind": "exercise",
+    "pdf": [
+      381,
+      381
+    ],
+    "printed": [
+      "369",
+      "369"
+    ],
+    "lines": [
+      19,
+      20
+    ],
+    "summary": "Cardinal comparison: rational function field.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 10: cardinal comparison: rational function field. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter10_exercise_3_11_a",
+    "kind": "exercise",
+    "pdf": [
+      381,
+      381
+    ],
+    "printed": [
+      "369",
+      "369"
+    ],
+    "lines": [
+      24,
+      24
+    ],
+    "summary": "Sequences in a finite alphabet with at least two letters have continuum size.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "exercise_3_11_a",
+    "alias": "FiniteAlphabetSequences",
+    "mathlib": [
+      "Cardinal.nat_power_aleph0",
+      "Cardinal.mk_nat",
+      "Cardinal.mk_fin"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter10_exercise_3_11_b",
+    "kind": "exercise",
+    "pdf": [
+      381,
+      381
+    ],
+    "printed": [
+      "369",
+      "369"
+    ],
+    "lines": [
+      25,
+      25
+    ],
+    "summary": "Binary sequences have continuum size.",
+    "dependencies": [
+      "chapter10_exercise_3_11_a"
+    ],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "exercise_3_11_b",
+    "alias": "BinarySequences",
+    "mathlib": [],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter10_exercise_3_11_c",
+    "kind": "exercise",
+    "pdf": [
+      381,
+      381
+    ],
+    "printed": [
+      "369",
+      "369"
+    ],
+    "lines": [
+      26,
+      26
+    ],
+    "summary": "The left-closed unit interval has continuum size.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "exercise_3_11_c",
+    "alias": "HalfOpenInterval",
+    "mathlib": [
+      "Cardinal.mk_Ico_real"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter10_exercise_3_11_d",
+    "kind": "exercise",
+    "pdf": [
+      381,
+      381
+    ],
+    "printed": [
+      "369",
+      "369"
+    ],
+    "lines": [
+      27,
+      27
+    ],
+    "summary": "The real line itself has continuum size.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "exercise_3_11_d",
+    "alias": "RealCardinality",
+    "mathlib": [
+      "Cardinal.mk_real"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter10_exercise_3_12",
+    "kind": "exercise",
+    "pdf": [
+      381,
+      381
+    ],
+    "printed": [
+      "369",
+      "369"
+    ],
+    "lines": [
+      29,
+      29
+    ],
+    "summary": "Natural-valued sequences are equinumerous with the reals.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "exercise_3_12",
+    "alias": "NaturalSequences",
+    "mathlib": [
+      "Cardinal.aleph0_power_aleph0",
+      "Cardinal.mk_nat",
+      "Cardinal.mk_real"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter10_exercise_3_13",
+    "kind": "exercise",
+    "pdf": [
+      381,
+      381
+    ],
+    "printed": [
+      "369",
+      "369"
+    ],
+    "lines": [
+      30,
+      30
+    ],
+    "summary": "Real and natural sequences and individual real numbers have equal cardinality.",
+    "dependencies": [
+      "chapter10_exercise_3_12"
+    ],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "exercise_3_13",
+    "alias": "RealSequences",
+    "mathlib": [
+      "Cardinal.continuum_power_aleph0",
+      "Cardinal.mk_nat",
+      "Cardinal.mk_real"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p381_l36",
+    "kind": "example",
+    "pdf": [
+      381,
+      381
+    ],
+    "printed": [
+      "369",
+      "369"
+    ],
+    "lines": [
+      36,
+      38
+    ],
+    "summary": "Well-ordering: positive integers and finite sets.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p381_l36: well-ordering: positive integers and finite sets. The example still needs its construction and verification."
+  },
+  {
+    "id": "p381_l39",
+    "kind": "example",
+    "pdf": [
+      381,
+      381
+    ],
+    "printed": [
+      "369",
+      "369"
+    ],
+    "lines": [
+      39,
+      40
+    ],
+    "summary": "Well-ordering: adjoining a top element.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p381_l39: well-ordering: adjoining a top element. The example still needs its construction and verification."
+  },
+  {
+    "id": "p382_l04",
+    "kind": "example",
+    "pdf": [
+      382,
+      382
+    ],
+    "printed": [
+      "370",
+      "370"
+    ],
+    "lines": [
+      4,
+      6
+    ],
+    "summary": "Well-ordering: concatenating two orders.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p382_l04: well-ordering: concatenating two orders. The example still needs its construction and verification."
+  },
+  {
+    "id": "p382_l11",
+    "kind": "example",
+    "pdf": [
+      382,
+      382
+    ],
+    "printed": [
+      "370",
+      "370"
+    ],
+    "lines": [
+      11,
+      20
+    ],
+    "summary": "Well-ordering: countable concatenation.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p382_l11: well-ordering: countable concatenation. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter10_theorem_4_1",
+    "kind": "theorem",
+    "pdf": [
+      382,
+      382
+    ],
+    "printed": [
+      "370",
+      "370"
+    ],
+    "lines": [
+      21,
+      21
+    ],
+    "summary": "Every type admits a well-founded linear order.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "theorem_4_1",
+    "alias": "WellOrdering",
+    "mathlib": [
+      "exists_wellFoundedLT"
+    ],
+    "status": "implemented"
   }
 ]

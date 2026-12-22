@@ -7,3 +7,4 @@ import Lang.UndergraduateAlgebra.Chapter06.LinearGroups
 import Lang.UndergraduateAlgebra.Chapter07.FieldTheory
 import Lang.UndergraduateAlgebra.Chapter08.FiniteFields
 import Lang.UndergraduateAlgebra.Chapter09.OrderedFields
+import Lang.UndergraduateAlgebra.Chapter10.Sets

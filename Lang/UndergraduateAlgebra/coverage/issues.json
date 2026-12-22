@@ -11963,6 +11963,342 @@
         24
       ],
       "issue": "Exercise 5 2: complex numbers: completed square with positive parameter. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "p363_l11",
+      "pdf": [
+        363,
+        363
+      ],
+      "lines": [
+        11,
+        15
+      ],
+      "issue": "Example p363_l11: indexed families: constant family. The example still needs its construction and verification."
+    },
+    {
+      "id": "p363_l18",
+      "pdf": [
+        363,
+        363
+      ],
+      "lines": [
+        18,
+        26
+      ],
+      "issue": "Example p363_l18: indexed families: real sequence. The example still needs its construction and verification."
+    },
+    {
+      "id": "p366_l26",
+      "pdf": [
+        366,
+        366
+      ],
+      "lines": [
+        26,
+        31
+      ],
+      "issue": "Example p366_l26: maximal elements: subgroup order. The example still needs its construction and verification."
+    },
+    {
+      "id": "p366_l32",
+      "pdf": [
+        366,
+        366
+      ],
+      "lines": [
+        32,
+        35
+      ],
+      "issue": "Example p366_l32: maximal elements: ideal order. The example still needs its construction and verification."
+    },
+    {
+      "id": "p367_l04",
+      "pdf": [
+        367,
+        367
+      ],
+      "lines": [
+        4,
+        6
+      ],
+      "issue": "Example p367_l04: maximal elements: subset order. The example still needs its construction and verification."
+    },
+    {
+      "id": "p367_l44",
+      "pdf": [
+        367,
+        367
+      ],
+      "lines": [
+        44,
+        45
+      ],
+      "issue": "Example p367_l44: maximal elements: linear order. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter10_exercise_2_1",
+      "pdf": [
+        370,
+        370
+      ],
+      "lines": [
+        29,
+        30
+      ],
+      "issue": "Exercise 2 1: maximal elements: inductivity of ideal and subset posets. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter10_exercise_2_2",
+      "pdf": [
+        370,
+        370
+      ],
+      "lines": [
+        31,
+        32
+      ],
+      "issue": "Exercise 2 2: maximal elements: independence of chain union. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter10_exercise_2_3",
+      "pdf": [
+        370,
+        370
+      ],
+      "lines": [
+        33,
+        36
+      ],
+      "issue": "Exercise 2 3: maximal elements: maximal submodule. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter10_exercise_2_4",
+      "pdf": [
+        370,
+        371
+      ],
+      "lines": [
+        37,
+        3
+      ],
+      "issue": "Exercise 2 4: maximal elements: maximal ideal avoiding a subset. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter10_lemma_3_6",
+      "pdf": [
+        375,
+        375
+      ],
+      "lines": [
+        4,
+        5
+      ],
+      "issue": "Lemma 3 6: cardinal comparison: disjoint covering. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter10_corollary_3_12",
+      "pdf": [
+        378,
+        378
+      ],
+      "lines": [
+        14,
+        18
+      ],
+      "issue": "Corollary 3 12: cardinal comparison: finite products of varying cardinality. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter10_exercise_3_1",
+      "pdf": [
+        380,
+        380
+      ],
+      "lines": [
+        17,
+        17
+      ],
+      "issue": "Exercise 3 1: cardinal comparison: finite subset bound. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter10_exercise_3_2",
+      "pdf": [
+        380,
+        380
+      ],
+      "lines": [
+        18,
+        21
+      ],
+      "issue": "Exercise 3 2: cardinal comparison: subsets of exact size. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter10_exercise_3_3",
+      "pdf": [
+        380,
+        380
+      ],
+      "lines": [
+        22,
+        25
+      ],
+      "issue": "Exercise 3 3: cardinal comparison: countable family of infinite sets. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter10_exercise_3_4",
+      "pdf": [
+        380,
+        380
+      ],
+      "lines": [
+        26,
+        28
+      ],
+      "issue": "Exercise 3 4: cardinal comparison: complex field extensions. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter10_exercise_3_5",
+      "pdf": [
+        380,
+        380
+      ],
+      "lines": [
+        29,
+        30
+      ],
+      "issue": "Exercise 3 5: cardinal comparison: cardinality under algebraic extension. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter10_exercise_3_7",
+      "pdf": [
+        380,
+        380
+      ],
+      "lines": [
+        32,
+        35
+      ],
+      "issue": "Exercise 3 7: cardinal comparison: function sets. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter10_exercise_3_8_a",
+      "pdf": [
+        381,
+        381
+      ],
+      "lines": [
+        6,
+        6
+      ],
+      "issue": "Exercise 3 8 a: cardinal comparison: cardinal arithmetic (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter10_exercise_3_8_b",
+      "pdf": [
+        381,
+        381
+      ],
+      "lines": [
+        7,
+        7
+      ],
+      "issue": "Exercise 3 8 b: cardinal comparison: cardinal arithmetic (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter10_exercise_3_8_c",
+      "pdf": [
+        381,
+        381
+      ],
+      "lines": [
+        8,
+        8
+      ],
+      "issue": "Exercise 3 8 c: cardinal comparison: cardinal arithmetic (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter10_exercise_3_8_d",
+      "pdf": [
+        381,
+        381
+      ],
+      "lines": [
+        9,
+        9
+      ],
+      "issue": "Exercise 3 8 d: cardinal comparison: cardinal arithmetic (part d). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter10_exercise_3_9",
+      "pdf": [
+        381,
+        381
+      ],
+      "lines": [
+        10,
+        18
+      ],
+      "issue": "Exercise 3 9: cardinal comparison: closed overfield of controlled size. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter10_exercise_3_10",
+      "pdf": [
+        381,
+        381
+      ],
+      "lines": [
+        19,
+        20
+      ],
+      "issue": "Exercise 3 10: cardinal comparison: rational function field. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "p381_l36",
+      "pdf": [
+        381,
+        381
+      ],
+      "lines": [
+        36,
+        38
+      ],
+      "issue": "Example p381_l36: well-ordering: positive integers and finite sets. The example still needs its construction and verification."
+    },
+    {
+      "id": "p381_l39",
+      "pdf": [
+        381,
+        381
+      ],
+      "lines": [
+        39,
+        40
+      ],
+      "issue": "Example p381_l39: well-ordering: adjoining a top element. The example still needs its construction and verification."
+    },
+    {
+      "id": "p382_l04",
+      "pdf": [
+        382,
+        382
+      ],
+      "lines": [
+        4,
+        6
+      ],
+      "issue": "Example p382_l04: well-ordering: concatenating two orders. The example still needs its construction and verification."
+    },
+    {
+      "id": "p382_l11",
+      "pdf": [
+        382,
+        382
+      ],
+      "lines": [
+        11,
+        20
+      ],
+      "issue": "Example p382_l11: well-ordering: countable concatenation. The example still needs its construction and verification."
     }
   ],
   "exclusions": [
