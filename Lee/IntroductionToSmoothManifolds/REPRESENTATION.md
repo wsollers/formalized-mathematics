@@ -57,3 +57,9 @@ space for boundary charts, with Lebesgue volume. The argument for 6.7
 works with any family, without reducing to a countable atlas. The bridge to
 rectangle coverings (Appendix C) remains open.
 
+## 7 Lie Groups
+
+Multiplicative notation `1`, `x⁻¹` and `x * y` is used throughout. The
+division criterion assumes only the ambient smooth atlas and group data.
+The two required structure fields are proved separately by composition.
+

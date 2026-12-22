@@ -16,6 +16,7 @@ parent does not imply every part is open. No chapter is complete.
 | 4 Submersions, Immersions, and Embeddings | 95–115 | 4 | 1 | 125 | 130 |
 | 5 Submanifolds | 116–142 | 3 | 1 | 160 | 164 |
 | 6 Sard's Theorem | 143–167 | 2 | 0 | 109 | 111 |
-| Total | 19–167 | 32 | 9 | 760 | 801 |
+| 7 Lie Groups | 168–191 | 3 | 2 | 190 | 195 |
+| Total | 19–191 | 35 | 11 | 950 | 996 |
 
-Next: PDF 168.
+Next: PDF 192.
