@@ -52,7 +52,7 @@ abbrev AssociativityOfMaps := @p029_l17
 
 theorem p029_l20 : Function.Injective (fun _ : Empty => ()) ∧
     ¬ Function.HasLeftInverse (fun _ : Empty => ()) := by
-  refine ⟨fun x => nomatch x, ?_⟩
+  refine ⟨by intro x; exact Empty.elim x, ?_⟩
   rintro ⟨g, _⟩
   exact Empty.elim (g ())
 abbrev EmptyDomainObstruction := @p029_l20

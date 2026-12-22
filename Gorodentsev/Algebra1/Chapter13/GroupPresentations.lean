@@ -8,9 +8,9 @@ namespace Gorodentsev.Algebra1.Chapter13
 
 theorem p325_l04 {X : Type*} (f : X → G) :
     ∃! g : FreeGroup X →* G, ∀ x, g (FreeGroup.of x) = f x := by
-  refine ⟨FreeGroup.lift f, fun _ => FreeGroup.lift_apply_of f, ?_⟩
+  refine ⟨FreeGroup.lift f, fun _ => FreeGroup.lift_apply_of, ?_⟩
   intro g hg
-  exact DFunLike.ext _ _ fun _ => FreeGroup.lift_unique f g hg
+  exact DFunLike.ext _ _ fun _ => FreeGroup.lift_unique g hg
 abbrev UniversalFreeGroup := @p325_l04
 
 theorem lemma_13_1 : IsSimpleGroup (alternatingGroup (Fin 5)) := alternatingGroup.isSimpleGroup (by simp)
