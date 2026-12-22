@@ -58,3 +58,11 @@ Represent metric automorphisms by real linear isometric equivalences.
 Symmetry is the inner-product condition on a linear endomorphism. The
 exponential statements apply to complete normed real operator algebras;
 `HasSum` includes convergence, not just a formal series identity.
+
+## Chapter08
+
+The ambient measure is any additive Haar measure on a finite-dimensional
+real normed space; the same normalization occurs on each side. Null sets need
+not be measurable. The Jacobian is an absolute real determinant, and the
+integral theorem includes preservation of integrability. Singular-value
+nullity here treats equal dimensions only, not the general Sard theorem.

@@ -2279,6 +2279,174 @@
         30
       ],
       "issue": "Compute the uniquely determined vertical component of the canonical spray."
+    },
+    {
+      "id": "p193_l12_cover",
+      "pdf": [
+        193,
+        193
+      ],
+      "lines": [
+        12,
+        17
+      ],
+      "issue": "Compare nullity with countable rectangle covers of arbitrarily small total volume."
+    },
+    {
+      "id": "chapter08_exercise_cubes",
+      "pdf": [
+        193,
+        193
+      ],
+      "lines": [
+        18,
+        21
+      ],
+      "issue": "Replace rectangles with cubes while retaining the small-volume bound."
+    },
+    {
+      "id": "chapter08_lemma_1_1",
+      "pdf": [
+        194,
+        194
+      ],
+      "lines": [
+        7,
+        9
+      ],
+      "issue": "Prove nullity of Lipschitz images without assuming differentiability."
+    },
+    {
+      "id": "chapter08_lemma_1_3",
+      "pdf": [
+        194,
+        194
+      ],
+      "lines": [
+        28,
+        30
+      ],
+      "issue": "Show that lower-dimensional Lipschitz images have zero ambient volume."
+    },
+    {
+      "id": "chapter08_theorem_1_4",
+      "pdf": [
+        195,
+        195
+      ],
+      "lines": [
+        14,
+        16
+      ],
+      "issue": "Establish Sard across dimensions and patch the charts using countability."
+    },
+    {
+      "id": "chapter08_proposition_2_1",
+      "pdf": [
+        199,
+        199
+      ],
+      "lines": [
+        29,
+        34
+      ],
+      "issue": "Identify signed block volume with determinant using the geometric construction."
+    },
+    {
+      "id": "p202_l01_cube",
+      "pdf": [
+        202,
+        202
+      ],
+      "lines": [
+        1,
+        6
+      ],
+      "issue": "Verify volume normalization for the particular standard cube."
+    },
+    {
+      "id": "chapter08_corollary_2_7",
+      "pdf": [
+        205,
+        205
+      ],
+      "lines": [
+        56,
+        68
+      ],
+      "issue": "Remove the null boundary before using injectivity on the interior."
+    },
+    {
+      "id": "p206_l10",
+      "pdf": [
+        206,
+        206
+      ],
+      "lines": [
+        10,
+        13
+      ],
+      "issue": "Relate sign of the coordinate determinant to orientation of the atlas."
+    },
+    {
+      "id": "chapter08_lemma_4_1",
+      "pdf": [
+        209,
+        209
+      ],
+      "lines": [
+        14,
+        16
+      ],
+      "issue": "Bound a positive functional on each space of functions supported in a compact set."
+    },
+    {
+      "id": "chapter08_lemma_4_2",
+      "pdf": [
+        209,
+        209
+      ],
+      "lines": [
+        29,
+        37
+      ],
+      "issue": "Glue agreeing local functionals via partitions of unity."
+    },
+    {
+      "id": "chapter08_theorem_4_3",
+      "pdf": [
+        210,
+        210
+      ],
+      "lines": [
+        29,
+        42
+      ],
+      "issue": "Construct the unique positive functional of an unsigned continuous top form."
+    },
+    {
+      "id": "chapter08_theorem_4_4",
+      "pdf": [
+        211,
+        211
+      ],
+      "lines": [
+        4,
+        15
+      ],
+      "issue": "Construct the oriented functional without absolute values."
+    },
+    {
+      "id": "chapter08_theorem_4_5",
+      "pdf": [
+        212,
+        212
+      ],
+      "lines": [
+        3,
+        14
+      ],
+      "issue": "Establish unique integration of compactly supported top forms."
     }
   ],
   "exclusions": [

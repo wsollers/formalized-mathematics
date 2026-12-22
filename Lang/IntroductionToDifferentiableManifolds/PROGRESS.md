@@ -18,4 +18,5 @@ anchor in each row is a place to resume, not a completion boundary.
 | Chapter05 · Operations on vector fields and differential forms | 6 | 2 | 30 | PDF 119, line 1 |
 | Chapter06 · Frobenius | 3 | 1 | 17 | PDF 157, line 1 |
 | Chapter07 · Metrics | 4 | 2 | 21 | PDF 172, line 9 |
-| **Total** | **41** | **15** | **190** | |
+| Chapter08 · Integration of forms | 7 | 1 | 14 | PDF 193, line 12 |
+| **Total** | **48** | **16** | **204** | |

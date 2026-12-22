@@ -5995,5 +5995,547 @@
     "mathlib": [],
     "status": "open",
     "issue": "Compute the uniquely determined vertical component of the canonical spray."
+  },
+  {
+    "id": "p193_l12",
+    "kind": "definition",
+    "pdf": [
+      193,
+      193
+    ],
+    "printed": [
+      "180",
+      "180"
+    ],
+    "lines": [
+      12,
+      14
+    ],
+    "summary": "Nullity for ambient Lebesgue measure.",
+    "dependencies": [],
+    "file": "Chapter08/ChangeOfVariables.lean",
+    "declaration": "p193_l12",
+    "alias": "NullSet",
+    "mathlib": [
+      "Measure"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "p193_l12_cover",
+    "kind": "claim",
+    "pdf": [
+      193,
+      193
+    ],
+    "printed": [
+      "180",
+      "180"
+    ],
+    "lines": [
+      12,
+      17
+    ],
+    "summary": "Compare nullity with countable rectangle covers of arbitrarily small total volume.",
+    "dependencies": [],
+    "file": "Chapter08/ChangeOfVariables.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Compare nullity with countable rectangle covers of arbitrarily small total volume."
+  },
+  {
+    "id": "chapter08_exercise_cubes",
+    "kind": "exercise",
+    "pdf": [
+      193,
+      193
+    ],
+    "printed": [
+      "180",
+      "180"
+    ],
+    "lines": [
+      18,
+      21
+    ],
+    "summary": "Replace rectangles with cubes while retaining the small-volume bound.",
+    "dependencies": [],
+    "file": "Chapter08/ChangeOfVariables.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Replace rectangles with cubes while retaining the small-volume bound."
+  },
+  {
+    "id": "chapter08_lemma_1_1",
+    "kind": "lemma",
+    "pdf": [
+      194,
+      194
+    ],
+    "printed": [
+      "181",
+      "181"
+    ],
+    "lines": [
+      7,
+      9
+    ],
+    "summary": "Prove nullity of Lipschitz images without assuming differentiability.",
+    "dependencies": [],
+    "file": "Chapter08/ChangeOfVariables.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove nullity of Lipschitz images without assuming differentiability."
+  },
+  {
+    "id": "chapter08_lemma_1_2",
+    "kind": "lemma",
+    "pdf": [
+      194,
+      194
+    ],
+    "printed": [
+      "181",
+      "181"
+    ],
+    "lines": [
+      18,
+      20
+    ],
+    "summary": "A differentiable endomap sends null subsets of its domain to null sets.",
+    "dependencies": [
+      "p193_l12"
+    ],
+    "file": "Chapter08/ChangeOfVariables.lean",
+    "declaration": "lemma_1_2",
+    "alias": "NullImage",
+    "mathlib": [
+      "MeasureTheory.addHaar_image_eq_zero_of_differentiableOn_of_addHaar_eq_zero"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter08_lemma_1_3",
+    "kind": "lemma",
+    "pdf": [
+      194,
+      194
+    ],
+    "printed": [
+      "181",
+      "181"
+    ],
+    "lines": [
+      28,
+      30
+    ],
+    "summary": "Show that lower-dimensional Lipschitz images have zero ambient volume.",
+    "dependencies": [],
+    "file": "Chapter08/ChangeOfVariables.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Show that lower-dimensional Lipschitz images have zero ambient volume."
+  },
+  {
+    "id": "chapter08_theorem_1_4",
+    "kind": "theorem",
+    "pdf": [
+      195,
+      195
+    ],
+    "printed": [
+      "182",
+      "182"
+    ],
+    "lines": [
+      14,
+      16
+    ],
+    "summary": "Establish Sard across dimensions and patch the charts using countability.",
+    "dependencies": [],
+    "file": "Chapter08/ChangeOfVariables.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Establish Sard across dimensions and patch the charts using countability."
+  },
+  {
+    "id": "chapter08_theorem_1_4_equal_dimension",
+    "kind": "theorem",
+    "pdf": [
+      195,
+      195
+    ],
+    "printed": [
+      "182",
+      "182"
+    ],
+    "lines": [
+      14,
+      16
+    ],
+    "summary": "Equal-dimensional chart version of critical-value nullity.",
+    "dependencies": [],
+    "file": "Chapter08/ChangeOfVariables.lean",
+    "declaration": "theorem_1_4_equal_dimension",
+    "alias": "CriticalImageInOneChart",
+    "mathlib": [
+      "MeasureTheory.addHaar_image_eq_zero_of_det_fderivWithin_eq_zero"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter08_proposition_2_1",
+    "kind": "proposition",
+    "pdf": [
+      199,
+      199
+    ],
+    "printed": [
+      "186",
+      "186"
+    ],
+    "lines": [
+      29,
+      34
+    ],
+    "summary": "Identify signed block volume with determinant using the geometric construction.",
+    "dependencies": [],
+    "file": "Chapter08/ChangeOfVariables.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Identify signed block volume with determinant using the geometric construction."
+  },
+  {
+    "id": "chapter08_corollary_2_2",
+    "kind": "corollary",
+    "pdf": [
+      202,
+      202
+    ],
+    "printed": [
+      "189",
+      "189"
+    ],
+    "lines": [
+      1,
+      6
+    ],
+    "summary": "A set of unit volume has image volume equal to the absolute determinant.",
+    "dependencies": [
+      "chapter08_corollary_2_3"
+    ],
+    "file": "Chapter08/ChangeOfVariables.lean",
+    "declaration": "corollary_2_2",
+    "alias": "UnitVolumeImage",
+    "mathlib": [
+      "MeasureTheory.Measure.addHaar_image_linearMap"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p202_l01_cube",
+    "kind": "claim",
+    "pdf": [
+      202,
+      202
+    ],
+    "printed": [
+      "189",
+      "189"
+    ],
+    "lines": [
+      1,
+      6
+    ],
+    "summary": "Verify volume normalization for the particular standard cube.",
+    "dependencies": [],
+    "file": "Chapter08/ChangeOfVariables.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Verify volume normalization for the particular standard cube."
+  },
+  {
+    "id": "chapter08_corollary_2_3",
+    "kind": "corollary",
+    "pdf": [
+      202,
+      202
+    ],
+    "printed": [
+      "189",
+      "189"
+    ],
+    "lines": [
+      10,
+      14
+    ],
+    "summary": "Linear images scale volume by the absolute determinant, including singular maps.",
+    "dependencies": [],
+    "file": "Chapter08/ChangeOfVariables.lean",
+    "declaration": "corollary_2_3",
+    "alias": "LinearVolumeScaling",
+    "mathlib": [
+      "MeasureTheory.Measure.addHaar_image_linearMap"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter08_proposition_2_4",
+    "kind": "proposition",
+    "pdf": [
+      202,
+      202
+    ],
+    "printed": [
+      "189",
+      "189"
+    ],
+    "lines": [
+      27,
+      34
+    ],
+    "summary": "Measure of an injective differentiable image as a Jacobian integral.",
+    "dependencies": [],
+    "file": "Chapter08/ChangeOfVariables.lean",
+    "declaration": "proposition_2_4",
+    "alias": "VolumeAsJacobianIntegral",
+    "mathlib": [
+      "MeasureTheory.lintegral_abs_det_fderiv_eq_addHaar_image"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter08_corollary_2_5",
+    "kind": "corollary",
+    "pdf": [
+      204,
+      204
+    ],
+    "printed": [
+      "191",
+      "191"
+    ],
+    "lines": [
+      7,
+      14
+    ],
+    "summary": "Integrate a weight on the image via the Jacobian on the source.",
+    "dependencies": [],
+    "file": "Chapter08/ChangeOfVariables.lean",
+    "declaration": "corollary_2_5",
+    "alias": "WeightedIntegral",
+    "mathlib": [
+      "MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter08_theorem_2_6",
+    "kind": "theorem",
+    "pdf": [
+      204,
+      204
+    ],
+    "printed": [
+      "191",
+      "191"
+    ],
+    "lines": [
+      33,
+      44
+    ],
+    "summary": "The transformed integrand is integrable and gives the same integral.",
+    "dependencies": [
+      "chapter08_corollary_2_5"
+    ],
+    "file": "Chapter08/ChangeOfVariables.lean",
+    "declaration": "theorem_2_6",
+    "alias": "IntegrableChangeOfVariables",
+    "mathlib": [
+      "MeasureTheory.integrableOn_image_iff_integrableOn_abs_det_fderiv_smul"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter08_corollary_2_7",
+    "kind": "corollary",
+    "pdf": [
+      205,
+      205
+    ],
+    "printed": [
+      "192",
+      "192"
+    ],
+    "lines": [
+      56,
+      68
+    ],
+    "summary": "Remove the null boundary before using injectivity on the interior.",
+    "dependencies": [],
+    "file": "Chapter08/ChangeOfVariables.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Remove the null boundary before using injectivity on the interior."
+  },
+  {
+    "id": "p206_l10",
+    "kind": "claim",
+    "pdf": [
+      206,
+      206
+    ],
+    "printed": [
+      "193",
+      "193"
+    ],
+    "lines": [
+      10,
+      13
+    ],
+    "summary": "Relate sign of the coordinate determinant to orientation of the atlas.",
+    "dependencies": [],
+    "file": "Chapter08/ChangeOfVariables.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Relate sign of the coordinate determinant to orientation of the atlas."
+  },
+  {
+    "id": "chapter08_lemma_4_1",
+    "kind": "lemma",
+    "pdf": [
+      209,
+      209
+    ],
+    "printed": [
+      "196",
+      "196"
+    ],
+    "lines": [
+      14,
+      16
+    ],
+    "summary": "Bound a positive functional on each space of functions supported in a compact set.",
+    "dependencies": [],
+    "file": "Chapter08/ChangeOfVariables.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Bound a positive functional on each space of functions supported in a compact set."
+  },
+  {
+    "id": "chapter08_lemma_4_2",
+    "kind": "lemma",
+    "pdf": [
+      209,
+      209
+    ],
+    "printed": [
+      "196",
+      "196"
+    ],
+    "lines": [
+      29,
+      37
+    ],
+    "summary": "Glue agreeing local functionals via partitions of unity.",
+    "dependencies": [],
+    "file": "Chapter08/ChangeOfVariables.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Glue agreeing local functionals via partitions of unity."
+  },
+  {
+    "id": "chapter08_theorem_4_3",
+    "kind": "theorem",
+    "pdf": [
+      210,
+      210
+    ],
+    "printed": [
+      "197",
+      "197"
+    ],
+    "lines": [
+      29,
+      42
+    ],
+    "summary": "Construct the unique positive functional of an unsigned continuous top form.",
+    "dependencies": [],
+    "file": "Chapter08/ChangeOfVariables.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Construct the unique positive functional of an unsigned continuous top form."
+  },
+  {
+    "id": "chapter08_theorem_4_4",
+    "kind": "theorem",
+    "pdf": [
+      211,
+      211
+    ],
+    "printed": [
+      "198",
+      "198"
+    ],
+    "lines": [
+      4,
+      15
+    ],
+    "summary": "Construct the oriented functional without absolute values.",
+    "dependencies": [],
+    "file": "Chapter08/ChangeOfVariables.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Construct the oriented functional without absolute values."
+  },
+  {
+    "id": "chapter08_theorem_4_5",
+    "kind": "theorem",
+    "pdf": [
+      212,
+      212
+    ],
+    "printed": [
+      "199",
+      "199"
+    ],
+    "lines": [
+      3,
+      14
+    ],
+    "summary": "Establish unique integration of compactly supported top forms.",
+    "dependencies": [],
+    "file": "Chapter08/ChangeOfVariables.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Establish unique integration of compactly supported top forms."
   }
 ]
