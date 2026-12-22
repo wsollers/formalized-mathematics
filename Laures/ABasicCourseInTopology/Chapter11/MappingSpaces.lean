@@ -19,17 +19,28 @@ def p237_l22 [LocallyCompactSpace Y] (n : ℕ) :
   (MappingSpaceSimplex Y Z n).trans (Homeomorph.curry.symm.toEquiv)
 abbrev LocallyCompactParameters := p237_l22
 
+private def restrictFamily {source target : SimplexCategory} (arrow : source ⟶ target)
+    (family : C(GeometricSimplex target.len × Y, Z)) : C(GeometricSimplex source.len × Y, Z) :=
+  family.comp (ContinuousMap.prodMap ⟨_, stdSimplex.continuous_map arrow.toOrderHom⟩
+    (ContinuousMap.id Y))
+
+private lemma restrictFamily_comp {source middle target : SimplexCategory}
+    (first : source ⟶ middle) (second : middle ⟶ target)
+    (family : C(GeometricSimplex target.len × Y, Z)) :
+    restrictFamily Y Z (first ≫ second) family =
+      restrictFamily Y Z first (restrictFamily Y Z second family) := by
+  refine ContinuousMap.ext fun pair => ?_
+  exact congrArg (fun weights => family (weights, pair.2))
+    (stdSimplex.map_comp_apply first.toOrderHom second.toOrderHom pair.1).symm
+
 def p237_l25 : SSet.{u} where
   obj degree := C(GeometricSimplex degree.unop.len × Y, Z)
-  map restriction := ↾fun family => family.comp
-    (ContinuousMap.prodMap ⟨_, stdSimplex.continuous_map restriction.unop.toOrderHom⟩
-      (ContinuousMap.id Y))
+  map restriction := ↾(restrictFamily Y Z restriction.unop)
   map_id degree := by
     refine ConcreteCategory.hom_ext _ _ fun family => ContinuousMap.ext fun pair => ?_
-    exact congrArg family (Prod.ext (stdSimplex.map_id_apply _) rfl)
+    exact congrArg (fun weights => family (weights, pair.2)) (stdSimplex.map_id_apply pair.1)
   map_comp first second := by
-    refine ConcreteCategory.hom_ext _ _ fun family => ContinuousMap.ext fun pair => ?_
-    exact congrArg family (Prod.ext (stdSimplex.map_comp_apply _ _ _).symm rfl)
+    exact ConcreteCategory.hom_ext _ _ (restrictFamily_comp Y Z second.unop first.unop)
 abbrev ParameterizedMappingSet := p237_l25
 
 def p237_l31_corrected [LocallyCompactSpace Y] :

@@ -55,8 +55,8 @@ theorem p235_l13 (X Y : SSet.{u})
       ι := { app := first
              naturality := by
                intro source target arrow
-               rw [Category.comp_id]
-               exact (compatible arrow).trans (agree source).symm } }
+               exact (compatible arrow).trans
+                 ((agree source).symm.trans (Category.comp_id (first source)).symm) } }
   let universal := ColimitOfRepresentables X
   refine ⟨universal.desc cocone, fun object => ⟨universal.fac cocone object,
     (universal.fac cocone object).trans (agree object)⟩, ?_⟩
@@ -108,7 +108,8 @@ def joinPoints : Glued X → Glued Y → Glued (X ⊗ Y) :=
     cases related with
     | reindex arrow simplex weights =>
       obtain ⟨⟨degree, label⟩, point⟩ := first
-      simpa only [op_id, X.map_id, types_id_apply, SimplexCategory.id_toOrderHom,
+      have fixed : X.map (𝟙 degree).op label = label := X.map_id_apply (op degree) label
+      simpa only [fixed, SimplexCategory.id_toOrderHom,
         OrderHom.id_coe, stdSimplex.map_id_apply] using
         joinPieces_move (X := X) (Y := Y) (𝟙 degree) arrow label simplex point weights)) (by
     intro source target related
@@ -118,7 +119,8 @@ def joinPoints : Glued X → Glued Y → Glued (X ⊗ Y) :=
       obtain ⟨⟨degree, label⟩, point⟩ := piece
       cases related with
       | reindex arrow simplex weights =>
-        simpa only [op_id, Y.map_id, types_id_apply, SimplexCategory.id_toOrderHom,
+        have fixed : Y.map (𝟙 degree).op label = label := Y.map_id_apply (op degree) label
+        simpa only [fixed, SimplexCategory.id_toOrderHom,
           OrderHom.id_coe, stdSimplex.map_id_apply] using
           joinPieces_move (X := X) (Y := Y) arrow (𝟙 degree) simplex label weights point)
 
@@ -203,8 +205,9 @@ def theorem_11_2_8 (X Y : SSet.{u}) :
   left_inv := joinSplit
   right_inv point := forgetK.injective (splitJoin _ _)
   continuous_toFun := by
-    letI : LocalGeneration (Pieces (X ⊗ Y)) := LocalSpacesGenerated
-    letI : LocalGeneration (Glued (X ⊗ Y)) := GeneratedQuotients isQuotientMap_quot_mk
+    letI : LocalGeneration (SSet.toTop.obj (X ⊗ Y)) := RealizationLocallyGenerated _
+    letI : LocalGeneration (Glued (X ⊗ Y)) :=
+      theorem_4_5_5_a (gluedHomeomorph (X ⊗ Y)).symm.isQuotientMap
     exact liftK (splitPoints X Y).continuous
   continuous_invFun := GeneratedProductDescent X Y
 abbrev RealizationProduct := theorem_11_2_8
