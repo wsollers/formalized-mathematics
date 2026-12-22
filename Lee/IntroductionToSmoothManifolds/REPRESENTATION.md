@@ -162,3 +162,14 @@ Mathlib uses the reverse membership order, so the equality-of-orbits
 proof explicitly reverses equality. The openness argument only needs
 each action map continuous. The quotient type carries its quotient topology.
 
+## 22 Symplectic Manifolds
+
+Work on finite-dimensional real vector spaces. `ω.IsAlt` and
+`ω.Nondegenerate` model a symplectic tensor. The `toDual` equivalence
+accounts for the book's contraction convention; `ω.orthogonal` reverses
+the two slots, so the first membership lemma proves the conversion.
+`Disjoint` means intersection is bottom. The numerical condition uses twice
+the dimension, not truncated natural-number division. The orthogonality
+arguments only require the hypotheses shown, even when the book supplies
+both alternation and nondegeneracy. Problem 22-1 is the proof of 22.5.
+

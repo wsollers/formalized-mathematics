@@ -31,6 +31,7 @@ parent does not imply every part is open. No chapter is complete.
 | 19 Distributions and Foliations | 508–532 | 3 | 0 | 112 | 115 |
 | 20 The Exponential Map | 533–557 | 2 | 1 | 115 | 118 |
 | 21 Quotient Manifolds | 558–581 | 2 | 2 | 139 | 143 |
-| Total | 19–581 | 78 | 30 | 3005 | 3113 |
+| 22 Symplectic Manifolds | 582–613 | 9 | 6 | 191 | 206 |
+| Total | 19–613 | 87 | 36 | 3196 | 3319 |
 
-Next: PDF 582.
+Next: PDF 614.
