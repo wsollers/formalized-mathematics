@@ -49,3 +49,11 @@ they do not stand in for well-definedness of operations on representatives.
 Dedekind cuts are actual rational subsets, ordered by inclusion. The
 supremum argument uses union, not completeness of a pre-existing `ℝ`.
 The later ordered-field exercises use the standard structures separately.
+
+## Chapter06 · Cardinal numbers and choice
+
+Work with types in one universe (subsets use their subtypes). An equivalence
+is a bijection, an embedding is an injection. Cardinal order on the quotient
+and arithmetic on it use `Cardinal`. Choice statements below hold in Lean;
+proving several of them using choice is **not** the equivalence over a
+choice-free axiom system. CH is stated, never assumed.

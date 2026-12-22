@@ -159,7 +159,7 @@ theorem theorem_5RB {A : Set (Set ℚ)} (h : ∀ x ∈ A, p123_l11 x) (ne : A.No
   · intro e
     have sub := Set.sUnion_subset ub
     rw [e] at sub
-    exact hb.2.1 (Set.eq_univ_of_univ_subset sub)
+    exact hb.2.1 (Set.Subset.antisymm (Set.subset_univ _) sub)
   · exact fun _ t => Set.sUnion_subset fun _ k => t k
 abbrev SupremumOfCuts := @theorem_5RB
 
