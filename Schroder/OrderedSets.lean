@@ -9,3 +9,4 @@ import Schroder.OrderedSets.Chapter08.Lattices
 import Schroder.OrderedSets.Chapter09.Truncations
 import Schroder.OrderedSets.Chapter10.Dimension
 import Schroder.OrderedSets.Chapter11.Intervals
+import Schroder.OrderedSets.Chapter12.Products
