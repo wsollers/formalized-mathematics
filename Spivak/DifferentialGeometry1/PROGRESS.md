@@ -11,3 +11,4 @@ contain multiple unseparated items. Counts are not percentages of the text.
 |---|---:|---:|---:|---:|---|
 | Chapter01 · Manifolds | 16–41 | 18 | 2 | 76 | `p016_l01_scope` |
 | Chapter02 · Differentiable structures | 42–77 | 14 | 3 | 96 | `p042_l01_scope` |
+| Chapter03 · Tangent bundle and addendum | 78–121 | 15 | 3 | 120 | `p078_l01_scope` |

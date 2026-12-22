@@ -21,3 +21,11 @@ Use `∞` for smoothness. Ranks refer to finite-dimensional tangent spaces;
 the image criterion for regular values works without differentiability.
 Partitions use the σ-compact case. PDF 507:10–18 corrects Theorem 9 and
 Problems 30 and 32; see the corresponding open records.
+
+## Chapter03 · Tangent bundle and addendum
+
+The position tag is retained in the model tangent map. Manifold tangent
+vectors use `TangentSpace`, with the global smooth derivation model kept
+separate. Sections in projection form include continuity. The dependent
+field calculations are algebraic before imposing regularity. Orientation
+comparison uses the sign of an invertible change of basis. See PDF 507:19–25.

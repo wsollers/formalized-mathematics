@@ -3,3 +3,5 @@ import Spivak.DifferentialGeometry1.Chapter01.Examples
 import Spivak.DifferentialGeometry1.Chapter02.SmoothStructure
 import Spivak.DifferentialGeometry1.Chapter02.Rank
 import Spivak.DifferentialGeometry1.Chapter02.Partitions
+import Spivak.DifferentialGeometry1.Chapter03.Tangents
+import Spivak.DifferentialGeometry1.Chapter03.Bundles
