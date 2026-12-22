@@ -102,13 +102,19 @@ theorem problem_2_6_108_a : closure[RightHalfOpenTopology] (Ioo (0:ℝ) 1) = Ico
     inside.1.trans_lt left,lt_of_lt_of_le right (min_le_right _ _)⟩
 abbrev RightClosureOpenInterval := problem_2_6_108_a
 
-theorem problem_2_6_108_b : @interior ℝ RightHalfOpenTopology (Ioo (0:ℝ) 1) = Ioo 0 1 :=
-  (isOpen_Ioo.mono p044_l13.le).interior_eq
+private theorem unitIntervalRightOpen : IsOpen[RightHalfOpenTopology] (Ioo (0:ℝ) 1) :=
+  isOpen_Ioo.mono p044_l13.le
+
+theorem problem_2_6_108_b : @interior ℝ RightHalfOpenTopology (Ioo (0:ℝ) 1) = Ioo 0 1 := by
+  letI := RightHalfOpenTopology
+  exact unitIntervalRightOpen.interior_eq
 abbrev RightInteriorOpenInterval := problem_2_6_108_b
 
 theorem problem_2_6_108_c : closure[RightHalfOpenTopology] (Ioc (0:ℝ) 1) = Icc 0 1 := by
+  have unitIntervalRightClosed : IsClosed[RightHalfOpenTopology] (Icc (0:ℝ) 1) :=
+    isClosed_Icc.mono p044_l13.le
   letI := RightHalfOpenTopology
-  refine Subset.antisymm (closure_minimal Ioc_subset_Icc_self (isClosed_Icc.mono p044_l13.le)) ?_
+  refine Subset.antisymm (closure_minimal Ioc_subset_Icc_self unitIntervalRightClosed) ?_
   rintro x ⟨lower,upper⟩
   rcases upper.eq_or_lt with rfl | below
   · exact subset_closure ⟨one_pos,le_rfl⟩
@@ -117,7 +123,7 @@ abbrev RightClosureLeftOpenInterval := problem_2_6_108_c
 
 theorem problem_2_6_108_d : @interior ℝ RightHalfOpenTopology (Ioc (0:ℝ) 1) = Ioo 0 1 := by
   letI := RightHalfOpenTopology
-  refine Subset.antisymm ?_ (interior_maximal Ioo_subset_Ioc_self (isOpen_Ioo.mono p044_l13.le))
+  refine Subset.antisymm ?_ (interior_maximal Ioo_subset_Ioc_self unitIntervalRightOpen)
   intro x member
   obtain ⟨b,above,included⟩ := (rightNeighborhood _ _).1 (mem_interior_iff_mem_nhds.1 member)
   obtain ⟨y,left,right⟩ := exists_between above
