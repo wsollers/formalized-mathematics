@@ -51,7 +51,7 @@ theorem p104_l43 {N : ℕ} (positive : 0 < N) {x y : ℝ}
     apply different
     rw [div_eq_div_iff kpos.ne' lpos.ne']
     exact_mod_cast sub_eq_zero.mp equal
-  have gap : (1 : ℤ) ≤ |a*l - b*k| := by omega
+  have gap : (1 : ℤ) ≤ |a*l - b*k| := Int.one_le_abs distinct
   have scaled : (1:ℝ) ≤ |(a:ℝ)*l - (b:ℝ)*k| := by exact_mod_cast gap
   rw [div_sub_div _ _ kpos.ne' lpos.ne', mul_comm (k:ℝ) (b:ℝ), abs_div,
     abs_of_pos (mul_pos kpos lpos)]
