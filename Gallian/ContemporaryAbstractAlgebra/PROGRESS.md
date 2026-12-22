@@ -35,5 +35,6 @@ last chapter of each block. Imports are collected in the book root.
 | 20 | [Extension fields](Chapter20/SplittingAndMultiplicity.lean) | 369–383 | 7 | 5 | 54 |
 | 21 | [Algebraic extensions](Chapter21/DegreeAndAlgebraicity.lean) | 385–395 | 9 | 5 | 49 |
 | 22 | [Finite fields](Chapter22/FiniteFieldStructure.lean) | 397–406 | 6 | 1 | 45 |
-Total: 256 | 71 | 1819 (implemented, referenced, open).
-Next: chapter 23, PDF 408.
+| 23 | [Geometric constructions](Chapter23/QuadraticObstructions.lean) | 408–415 | 8 | 0 | 45 |
+Total: 264 | 71 | 1864 (implemented, referenced, open).
+Next: chapter 24, PDF 418.

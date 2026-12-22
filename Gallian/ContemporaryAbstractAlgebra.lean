@@ -21,3 +21,4 @@ import Gallian.ContemporaryAbstractAlgebra.Chapter19.BasesAndDimension
 import Gallian.ContemporaryAbstractAlgebra.Chapter20.SplittingAndMultiplicity
 import Gallian.ContemporaryAbstractAlgebra.Chapter21.DegreeAndAlgebraicity
 import Gallian.ContemporaryAbstractAlgebra.Chapter22.FiniteFieldStructure
+import Gallian.ContemporaryAbstractAlgebra.Chapter23.QuadraticObstructions
