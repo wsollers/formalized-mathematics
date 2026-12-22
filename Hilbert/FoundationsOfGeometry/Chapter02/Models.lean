@@ -41,7 +41,7 @@ abbrev NegativeFirstCoordinateObstruction := p023_l22_counterexample
 
 theorem p023_l22_corrected (a b : ℝ) (nonzero : a ≠ 0) :
     Real.sqrt (a ^ 2 + b ^ 2) = |a| * Real.sqrt (1 + (b / a) ^ 2) := by
-  have factor : a ^ 2 + b ^ 2 = a ^ 2 * (1 + (b / a) ^ 2) := by field_simp; ring
+  have factor : a ^ 2 + b ^ 2 = a ^ 2 * (1 + (b / a) ^ 2) := by field_simp
   rw [factor, Real.sqrt_mul (sq_nonneg a), Real.sqrt_sq_eq_abs]
 abbrev FactorRadiusWithAbsoluteValue := p023_l22_corrected
 
