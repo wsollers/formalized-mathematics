@@ -25,3 +25,4 @@ import Gallian.ContemporaryAbstractAlgebra.Chapter23.QuadraticObstructions
 import Gallian.ContemporaryAbstractAlgebra.Chapter24.ConjugacyAndSylow
 import Gallian.ContemporaryAbstractAlgebra.Chapter25.SimpleGroups
 import Gallian.ContemporaryAbstractAlgebra.Chapter26.WordsAndPresentations
+import Gallian.ContemporaryAbstractAlgebra.Chapter27.Isometries

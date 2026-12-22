@@ -39,5 +39,6 @@ last chapter of each block. Imports are collected in the book root.
 | 24 | [Sylow theorems](Chapter24/ConjugacyAndSylow.lean) | 418–433 | 16 | 3 | 65 |
 | 25 | [Finite simple groups](Chapter25/SimpleGroups.lean) | 435–447 | 6 | 0 | 37 |
 | 26 | [Generators and relations](Chapter26/WordsAndPresentations.lean) | 452–465 | 8 | 4 | 43 |
-Total: 294 | 78 | 2009 (implemented, referenced, open).
-Next: chapter 27, PDF 468.
+| 27 | [Symmetry groups](Chapter27/Isometries.lean) | 468–474 | 6 | 1 | 27 |
+Total: 300 | 79 | 2036 (implemented, referenced, open).
+Next: chapter 28, PDF 476.
