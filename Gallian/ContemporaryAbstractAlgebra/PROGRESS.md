@@ -37,5 +37,6 @@ last chapter of each block. Imports are collected in the book root.
 | 22 | [Finite fields](Chapter22/FiniteFieldStructure.lean) | 397–406 | 6 | 1 | 45 |
 | 23 | [Geometric constructions](Chapter23/QuadraticObstructions.lean) | 408–415 | 8 | 0 | 45 |
 | 24 | [Sylow theorems](Chapter24/ConjugacyAndSylow.lean) | 418–433 | 16 | 3 | 65 |
-Total: 280 | 74 | 1929 (implemented, referenced, open).
-Next: chapter 25, PDF 435.
+| 25 | [Finite simple groups](Chapter25/SimpleGroups.lean) | 435–447 | 6 | 0 | 37 |
+Total: 286 | 74 | 1966 (implemented, referenced, open).
+Next: chapter 26, PDF 452.
