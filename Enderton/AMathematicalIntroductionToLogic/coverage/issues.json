@@ -1,0 +1,13 @@
+{
+  "open": [
+    {"id":"p017_l32","pdf":[17,17],"lines":[32,36],"issue":"Derive length recovery and injectivity for the nested code with this alphabet hypothesis."},
+    {"id":"p019_l10","pdf":[19,19],"lines":[10,12],"issue":"Prove existence and uniqueness of a class containing each point."},
+    {"id":"p019_l23","pdf":[19,19],"lines":[23,30],"issue":"Construct the enumeration in increasing order of the given injection values."},
+    {"id":"p023_l14","pdf":[23,23],"lines":[14,22],"issue":"Count nonzero polynomials and their finite root sets and supply the reverse bound."},
+    {"id":"p023_l23","pdf":[23,23],"lines":[23,25],"issue":"Show removing the algebraic numbers preserves continuum size."}
+  ],
+  "excluded": [
+    {"pdf":[1,13],"reason":"Front matter, orientation and navigation; not counted as chapter results."},
+    {"pdf":[320,330],"reason":"Reading list, index and any notation or axiom recap; cross-references are not new results."}
+  ]
+}
