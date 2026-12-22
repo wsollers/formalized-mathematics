@@ -20,4 +20,5 @@ anchor in each row is a place to resume, not a completion boundary.
 | Chapter07 · Metrics | 4 | 2 | 21 | PDF 172, line 9 |
 | Chapter08 · Integration of forms | 7 | 1 | 14 | PDF 193, line 12 |
 | Chapter09 · Stokes | 2 | 1 | 11 | PDF 214, line 3 |
-| **Total** | **50** | **17** | **215** | |
+| Chapter10 · Applications of Stokes | 5 | 0 | 28 | PDF 227, line 22 |
+| **Total** | **55** | **17** | **243** | |

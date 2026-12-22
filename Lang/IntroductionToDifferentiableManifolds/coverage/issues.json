@@ -2579,6 +2579,342 @@
         12
       ],
       "issue": "Verify negligible singular locus for finite unions of lower-dimensional images."
+    },
+    {
+      "id": "chapter10_example_support",
+      "pdf": [
+        227,
+        227
+      ],
+      "lines": [
+        22,
+        27
+      ],
+      "issue": "Compute support of a coordinate top form from its coefficient."
+    },
+    {
+      "id": "chapter10_theorem_1_1",
+      "pdf": [
+        228,
+        228
+      ],
+      "lines": [
+        5,
+        15
+      ],
+      "issue": "Prove integration classifies top cohomology in the compact connected oriented case."
+    },
+    {
+      "id": "chapter10_theorem_1_2",
+      "pdf": [
+        228,
+        228
+      ],
+      "lines": [
+        31,
+        42
+      ],
+      "issue": "Treat top compactly supported cohomology without compactness of the manifold."
+    },
+    {
+      "id": "chapter10_lemma_1_3",
+      "pdf": [
+        229,
+        229
+      ],
+      "lines": [
+        1,
+        11
+      ],
+      "issue": "Construct a compactly supported primitive for a zero-integral form; check the ambient dimension."
+    },
+    {
+      "id": "chapter10_lemma_1_4",
+      "pdf": [
+        229,
+        229
+      ],
+      "lines": [
+        14,
+        31
+      ],
+      "issue": "Carry out parameter-dependent primitive construction on a smaller cube."
+    },
+    {
+      "id": "chapter10_lemma_1_5",
+      "pdf": [
+        232,
+        232
+      ],
+      "lines": [
+        19,
+        31
+      ],
+      "issue": "Normalize a local class using a form of nonzero integral."
+    },
+    {
+      "id": "chapter10_lemma_1_6",
+      "pdf": [
+        232,
+        232
+      ],
+      "lines": [
+        41,
+        53
+      ],
+      "issue": "Propagate the local comparison over a connected oriented manifold."
+    },
+    {
+      "id": "p234_l17_unique",
+      "pdf": [
+        234,
+        234
+      ],
+      "lines": [
+        17,
+        23
+      ],
+      "issue": "Establish uniqueness and the converse for arbitrary nonzero top forms."
+    },
+    {
+      "id": "chapter10_proposition_2_1",
+      "pdf": [
+        235,
+        235
+      ],
+      "lines": [
+        3,
+        16
+      ],
+      "issue": "Prove the product formula for two frames and the square Gram determinant identity."
+    },
+    {
+      "id": "chapter10_proposition_2_2",
+      "pdf": [
+        235,
+        235
+      ],
+      "lines": [
+        25,
+        34
+      ],
+      "issue": "Apply the determinant identity fiberwise and express wedge powers of duals."
+    },
+    {
+      "id": "chapter10_example_divergence",
+      "pdf": [
+        236,
+        236
+      ],
+      "lines": [
+        7,
+        18
+      ],
+      "issue": "Evaluate divergence in standard coordinates."
+    },
+    {
+      "id": "chapter10_proposition_2_3",
+      "pdf": [
+        236,
+        236
+      ],
+      "lines": [
+        31,
+        33
+      ],
+      "issue": "Prove the product formula with the negative divergence Laplacian."
+    },
+    {
+      "id": "chapter10_corollary_2_4",
+      "pdf": [
+        237,
+        237
+      ],
+      "lines": [
+        25,
+        30
+      ],
+      "issue": "Derive the conjugation formula for a positive weight."
+    },
+    {
+      "id": "chapter10_example_density",
+      "pdf": [
+        239,
+        239
+      ],
+      "lines": [
+        34,
+        42
+      ],
+      "issue": "Relate metric volume density to the square root of the coordinate determinant."
+    },
+    {
+      "id": "chapter10_proposition_2_5",
+      "pdf": [
+        240,
+        240
+      ],
+      "lines": [
+        16,
+        28
+      ],
+      "issue": "Derive divergence for a nonconstant volume density."
+    },
+    {
+      "id": "chapter10_proposition_2_6",
+      "pdf": [
+        241,
+        241
+      ],
+      "lines": [
+        1,
+        16
+      ],
+      "issue": "Compute the gradient using the inverse metric matrix."
+    },
+    {
+      "id": "chapter10_proposition_2_7",
+      "pdf": [
+        241,
+        241
+      ],
+      "lines": [
+        36,
+        45
+      ],
+      "issue": "Apply the gradient to a scalar via its coordinates."
+    },
+    {
+      "id": "chapter10_proposition_2_8",
+      "pdf": [
+        241,
+        241
+      ],
+      "lines": [
+        46,
+        57
+      ],
+      "issue": "Verify the weighted divergence formula for the local Laplacian."
+    },
+    {
+      "id": "chapter10_theorem_2_9",
+      "pdf": [
+        242,
+        242
+      ],
+      "lines": [
+        19,
+        22
+      ],
+      "issue": "Recover the metric from the product formula for the Laplacian."
+    },
+    {
+      "id": "chapter10_example_orthant",
+      "pdf": [
+        242,
+        242
+      ],
+      "lines": [
+        35,
+        47
+      ],
+      "issue": "Evaluate the invariant Laplacian on the positive orthant."
+    },
+    {
+      "id": "chapter10_theorem_3_1",
+      "pdf": [
+        243,
+        243
+      ],
+      "lines": [
+        44,
+        49
+      ],
+      "issue": "Integrate the Lie derivative of a volume form as boundary flux."
+    },
+    {
+      "id": "chapter10_theorem_3_2",
+      "pdf": [
+        244,
+        244
+      ],
+      "lines": [
+        15,
+        26
+      ],
+      "issue": "Obtain the Gauss identity with the outward unit normal."
+    },
+    {
+      "id": "chapter10_proposition_3_3",
+      "pdf": [
+        246,
+        246
+      ],
+      "lines": [
+        1,
+        10
+      ],
+      "issue": "Establish the global adjoint relation for compact support."
+    },
+    {
+      "id": "chapter10_theorem_3_4",
+      "pdf": [
+        246,
+        246
+      ],
+      "lines": [
+        14,
+        24
+      ],
+      "issue": "Derive Green identities with boundary terms and the book sign convention."
+    },
+    {
+      "id": "chapter10_corollary_3_5",
+      "pdf": [
+        246,
+        246
+      ],
+      "lines": [
+        35,
+        41
+      ],
+      "issue": "Deduce Hopf rigidity and check connectedness in the conclusion."
+    },
+    {
+      "id": "p248_l01",
+      "pdf": [
+        248,
+        248
+      ],
+      "lines": [
+        1,
+        19
+      ],
+      "issue": "Split the exterior derivative by complex bidegree and prove the coordinate formulas."
+    },
+    {
+      "id": "chapter10_theorem_4_1",
+      "pdf": [
+        248,
+        249
+      ],
+      "lines": [
+        56,
+        16
+      ],
+      "issue": "Establish the sphere formula in several variables, including normalization."
+    },
+    {
+      "id": "chapter10_theorem_5_1",
+      "pdf": [
+        251,
+        251
+      ],
+      "lines": [
+        24,
+        34
+      ],
+      "issue": "Relate the divisor integral to the logarithmic current, including singular points."
     }
   ],
   "exclusions": [

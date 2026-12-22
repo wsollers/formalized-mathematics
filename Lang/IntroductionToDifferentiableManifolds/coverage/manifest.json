@@ -6879,5 +6879,803 @@
     "mathlib": [],
     "status": "open",
     "issue": "Verify negligible singular locus for finite unions of lower-dimensional images."
+  },
+  {
+    "id": "chapter10_example_support",
+    "kind": "example",
+    "pdf": [
+      227,
+      227
+    ],
+    "printed": [
+      "214",
+      "214"
+    ],
+    "lines": [
+      22,
+      27
+    ],
+    "summary": "Compute support of a coordinate top form from its coefficient.",
+    "dependencies": [],
+    "file": "Chapter10/Volume.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Compute support of a coordinate top form from its coefficient."
+  },
+  {
+    "id": "chapter10_theorem_1_1",
+    "kind": "theorem",
+    "pdf": [
+      228,
+      228
+    ],
+    "printed": [
+      "215",
+      "215"
+    ],
+    "lines": [
+      5,
+      15
+    ],
+    "summary": "Prove integration classifies top cohomology in the compact connected oriented case.",
+    "dependencies": [],
+    "file": "Chapter10/Volume.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove integration classifies top cohomology in the compact connected oriented case."
+  },
+  {
+    "id": "chapter10_theorem_1_2",
+    "kind": "theorem",
+    "pdf": [
+      228,
+      228
+    ],
+    "printed": [
+      "215",
+      "215"
+    ],
+    "lines": [
+      31,
+      42
+    ],
+    "summary": "Treat top compactly supported cohomology without compactness of the manifold.",
+    "dependencies": [],
+    "file": "Chapter10/Volume.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Treat top compactly supported cohomology without compactness of the manifold."
+  },
+  {
+    "id": "chapter10_lemma_1_3",
+    "kind": "lemma",
+    "pdf": [
+      229,
+      229
+    ],
+    "printed": [
+      "216",
+      "216"
+    ],
+    "lines": [
+      1,
+      11
+    ],
+    "summary": "Construct a compactly supported primitive for a zero-integral form; check the ambient dimension.",
+    "dependencies": [],
+    "file": "Chapter10/Volume.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Construct a compactly supported primitive for a zero-integral form; check the ambient dimension."
+  },
+  {
+    "id": "chapter10_lemma_1_4",
+    "kind": "lemma",
+    "pdf": [
+      229,
+      229
+    ],
+    "printed": [
+      "216",
+      "216"
+    ],
+    "lines": [
+      14,
+      31
+    ],
+    "summary": "Carry out parameter-dependent primitive construction on a smaller cube.",
+    "dependencies": [],
+    "file": "Chapter10/Volume.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Carry out parameter-dependent primitive construction on a smaller cube."
+  },
+  {
+    "id": "chapter10_lemma_1_5",
+    "kind": "lemma",
+    "pdf": [
+      232,
+      232
+    ],
+    "printed": [
+      "219",
+      "219"
+    ],
+    "lines": [
+      19,
+      31
+    ],
+    "summary": "Normalize a local class using a form of nonzero integral.",
+    "dependencies": [],
+    "file": "Chapter10/Volume.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Normalize a local class using a form of nonzero integral."
+  },
+  {
+    "id": "chapter10_lemma_1_6",
+    "kind": "lemma",
+    "pdf": [
+      232,
+      232
+    ],
+    "printed": [
+      "219",
+      "219"
+    ],
+    "lines": [
+      41,
+      53
+    ],
+    "summary": "Propagate the local comparison over a connected oriented manifold.",
+    "dependencies": [],
+    "file": "Chapter10/Volume.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Propagate the local comparison over a connected oriented manifold."
+  },
+  {
+    "id": "p234_l07",
+    "kind": "claim",
+    "pdf": [
+      234,
+      234
+    ],
+    "printed": [
+      "221",
+      "221"
+    ],
+    "lines": [
+      7,
+      9
+    ],
+    "summary": "The determinant between orthonormal bases is one of the two signs.",
+    "dependencies": [],
+    "file": "Chapter10/Volume.lean",
+    "declaration": "p234_l07",
+    "alias": "OrthonormalTransitionSign",
+    "mathlib": [
+      "OrthonormalBasis.det_to_matrix_orthonormalBasis_real"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p234_l10",
+    "kind": "claim",
+    "pdf": [
+      234,
+      234
+    ],
+    "printed": [
+      "221",
+      "221"
+    ],
+    "lines": [
+      10,
+      13
+    ],
+    "summary": "Orthonormal bases induce the same determinant form exactly when their orientations agree.",
+    "dependencies": [],
+    "file": "Chapter10/Volume.lean",
+    "declaration": "p234_l10",
+    "alias": "SameOrientation",
+    "mathlib": [
+      "OrthonormalBasis.same_orientation_iff_det_eq_det"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p234_l17",
+    "kind": "claim",
+    "pdf": [
+      234,
+      234
+    ],
+    "printed": [
+      "221",
+      "221"
+    ],
+    "lines": [
+      17,
+      20
+    ],
+    "summary": "The metric volume form evaluates to one on an oriented orthonormal basis.",
+    "dependencies": [],
+    "file": "Chapter10/Volume.lean",
+    "declaration": "p234_l17",
+    "alias": "NormalizedVolume",
+    "mathlib": [
+      "Orientation.volumeForm_robust",
+      "Module.Basis.det_self"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p234_l17_unique",
+    "kind": "claim",
+    "pdf": [
+      234,
+      234
+    ],
+    "printed": [
+      "221",
+      "221"
+    ],
+    "lines": [
+      17,
+      23
+    ],
+    "summary": "Establish uniqueness and the converse for arbitrary nonzero top forms.",
+    "dependencies": [],
+    "file": "Chapter10/Volume.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Establish uniqueness and the converse for arbitrary nonzero top forms."
+  },
+  {
+    "id": "p234_l21_absolute",
+    "kind": "claim",
+    "pdf": [
+      234,
+      234
+    ],
+    "printed": [
+      "221",
+      "221"
+    ],
+    "lines": [
+      21,
+      23
+    ],
+    "summary": "Orientation does not affect the absolute volume of an orthonormal frame.",
+    "dependencies": [],
+    "file": "Chapter10/Volume.lean",
+    "declaration": "p234_l21_absolute",
+    "alias": "UnitAbsoluteVolume",
+    "mathlib": [
+      "Orientation.abs_volumeForm_apply_of_orthonormal"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter10_proposition_2_1",
+    "kind": "proposition",
+    "pdf": [
+      235,
+      235
+    ],
+    "printed": [
+      "222",
+      "222"
+    ],
+    "lines": [
+      3,
+      16
+    ],
+    "summary": "Prove the product formula for two frames and the square Gram determinant identity.",
+    "dependencies": [],
+    "file": "Chapter10/Volume.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove the product formula for two frames and the square Gram determinant identity."
+  },
+  {
+    "id": "chapter10_proposition_2_2",
+    "kind": "proposition",
+    "pdf": [
+      235,
+      235
+    ],
+    "printed": [
+      "222",
+      "222"
+    ],
+    "lines": [
+      25,
+      34
+    ],
+    "summary": "Apply the determinant identity fiberwise and express wedge powers of duals.",
+    "dependencies": [],
+    "file": "Chapter10/Volume.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Apply the determinant identity fiberwise and express wedge powers of duals."
+  },
+  {
+    "id": "chapter10_example_divergence",
+    "kind": "example",
+    "pdf": [
+      236,
+      236
+    ],
+    "printed": [
+      "223",
+      "223"
+    ],
+    "lines": [
+      7,
+      18
+    ],
+    "summary": "Evaluate divergence in standard coordinates.",
+    "dependencies": [],
+    "file": "Chapter10/Volume.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Evaluate divergence in standard coordinates."
+  },
+  {
+    "id": "chapter10_proposition_2_3",
+    "kind": "proposition",
+    "pdf": [
+      236,
+      236
+    ],
+    "printed": [
+      "223",
+      "223"
+    ],
+    "lines": [
+      31,
+      33
+    ],
+    "summary": "Prove the product formula with the negative divergence Laplacian.",
+    "dependencies": [],
+    "file": "Chapter10/Volume.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove the product formula with the negative divergence Laplacian."
+  },
+  {
+    "id": "chapter10_corollary_2_4",
+    "kind": "corollary",
+    "pdf": [
+      237,
+      237
+    ],
+    "printed": [
+      "224",
+      "224"
+    ],
+    "lines": [
+      25,
+      30
+    ],
+    "summary": "Derive the conjugation formula for a positive weight.",
+    "dependencies": [],
+    "file": "Chapter10/Volume.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Derive the conjugation formula for a positive weight."
+  },
+  {
+    "id": "chapter10_example_density",
+    "kind": "example",
+    "pdf": [
+      239,
+      239
+    ],
+    "printed": [
+      "226",
+      "226"
+    ],
+    "lines": [
+      34,
+      42
+    ],
+    "summary": "Relate metric volume density to the square root of the coordinate determinant.",
+    "dependencies": [],
+    "file": "Chapter10/Volume.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Relate metric volume density to the square root of the coordinate determinant."
+  },
+  {
+    "id": "chapter10_proposition_2_5",
+    "kind": "proposition",
+    "pdf": [
+      240,
+      240
+    ],
+    "printed": [
+      "227",
+      "227"
+    ],
+    "lines": [
+      16,
+      28
+    ],
+    "summary": "Derive divergence for a nonconstant volume density.",
+    "dependencies": [],
+    "file": "Chapter10/Volume.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Derive divergence for a nonconstant volume density."
+  },
+  {
+    "id": "chapter10_proposition_2_6",
+    "kind": "proposition",
+    "pdf": [
+      241,
+      241
+    ],
+    "printed": [
+      "228",
+      "228"
+    ],
+    "lines": [
+      1,
+      16
+    ],
+    "summary": "Compute the gradient using the inverse metric matrix.",
+    "dependencies": [],
+    "file": "Chapter10/Volume.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Compute the gradient using the inverse metric matrix."
+  },
+  {
+    "id": "chapter10_proposition_2_7",
+    "kind": "proposition",
+    "pdf": [
+      241,
+      241
+    ],
+    "printed": [
+      "228",
+      "228"
+    ],
+    "lines": [
+      36,
+      45
+    ],
+    "summary": "Apply the gradient to a scalar via its coordinates.",
+    "dependencies": [],
+    "file": "Chapter10/Volume.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Apply the gradient to a scalar via its coordinates."
+  },
+  {
+    "id": "chapter10_proposition_2_8",
+    "kind": "proposition",
+    "pdf": [
+      241,
+      241
+    ],
+    "printed": [
+      "228",
+      "228"
+    ],
+    "lines": [
+      46,
+      57
+    ],
+    "summary": "Verify the weighted divergence formula for the local Laplacian.",
+    "dependencies": [],
+    "file": "Chapter10/Volume.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Verify the weighted divergence formula for the local Laplacian."
+  },
+  {
+    "id": "chapter10_theorem_2_9",
+    "kind": "theorem",
+    "pdf": [
+      242,
+      242
+    ],
+    "printed": [
+      "229",
+      "229"
+    ],
+    "lines": [
+      19,
+      22
+    ],
+    "summary": "Recover the metric from the product formula for the Laplacian.",
+    "dependencies": [],
+    "file": "Chapter10/Volume.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Recover the metric from the product formula for the Laplacian."
+  },
+  {
+    "id": "chapter10_example_orthant",
+    "kind": "example",
+    "pdf": [
+      242,
+      242
+    ],
+    "printed": [
+      "229",
+      "229"
+    ],
+    "lines": [
+      35,
+      47
+    ],
+    "summary": "Evaluate the invariant Laplacian on the positive orthant.",
+    "dependencies": [],
+    "file": "Chapter10/Volume.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Evaluate the invariant Laplacian on the positive orthant."
+  },
+  {
+    "id": "chapter10_theorem_3_1",
+    "kind": "theorem",
+    "pdf": [
+      243,
+      243
+    ],
+    "printed": [
+      "230",
+      "230"
+    ],
+    "lines": [
+      44,
+      49
+    ],
+    "summary": "Integrate the Lie derivative of a volume form as boundary flux.",
+    "dependencies": [],
+    "file": "Chapter10/Volume.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Integrate the Lie derivative of a volume form as boundary flux."
+  },
+  {
+    "id": "chapter10_theorem_3_2",
+    "kind": "theorem",
+    "pdf": [
+      244,
+      244
+    ],
+    "printed": [
+      "231",
+      "231"
+    ],
+    "lines": [
+      15,
+      26
+    ],
+    "summary": "Obtain the Gauss identity with the outward unit normal.",
+    "dependencies": [],
+    "file": "Chapter10/Volume.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Obtain the Gauss identity with the outward unit normal."
+  },
+  {
+    "id": "chapter10_proposition_3_3",
+    "kind": "proposition",
+    "pdf": [
+      246,
+      246
+    ],
+    "printed": [
+      "233",
+      "233"
+    ],
+    "lines": [
+      1,
+      10
+    ],
+    "summary": "Establish the global adjoint relation for compact support.",
+    "dependencies": [],
+    "file": "Chapter10/Volume.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Establish the global adjoint relation for compact support."
+  },
+  {
+    "id": "chapter10_theorem_3_4",
+    "kind": "theorem",
+    "pdf": [
+      246,
+      246
+    ],
+    "printed": [
+      "233",
+      "233"
+    ],
+    "lines": [
+      14,
+      24
+    ],
+    "summary": "Derive Green identities with boundary terms and the book sign convention.",
+    "dependencies": [],
+    "file": "Chapter10/Volume.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Derive Green identities with boundary terms and the book sign convention."
+  },
+  {
+    "id": "chapter10_corollary_3_5",
+    "kind": "corollary",
+    "pdf": [
+      246,
+      246
+    ],
+    "printed": [
+      "233",
+      "233"
+    ],
+    "lines": [
+      35,
+      41
+    ],
+    "summary": "Deduce Hopf rigidity and check connectedness in the conclusion.",
+    "dependencies": [],
+    "file": "Chapter10/Volume.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Deduce Hopf rigidity and check connectedness in the conclusion."
+  },
+  {
+    "id": "p248_l01",
+    "kind": "claim",
+    "pdf": [
+      248,
+      248
+    ],
+    "printed": [
+      "235",
+      "235"
+    ],
+    "lines": [
+      1,
+      19
+    ],
+    "summary": "Split the exterior derivative by complex bidegree and prove the coordinate formulas.",
+    "dependencies": [],
+    "file": "Chapter10/Circle.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Split the exterior derivative by complex bidegree and prove the coordinate formulas."
+  },
+  {
+    "id": "chapter10_theorem_4_1",
+    "kind": "theorem",
+    "pdf": [
+      248,
+      249
+    ],
+    "printed": [
+      "235",
+      "236"
+    ],
+    "lines": [
+      56,
+      16
+    ],
+    "summary": "Establish the sphere formula in several variables, including normalization.",
+    "dependencies": [],
+    "file": "Chapter10/Circle.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Establish the sphere formula in several variables, including normalization."
+  },
+  {
+    "id": "chapter10_theorem_4_1_circle",
+    "kind": "theorem",
+    "pdf": [
+      248,
+      249
+    ],
+    "printed": [
+      "235",
+      "236"
+    ],
+    "lines": [
+      56,
+      13
+    ],
+    "summary": "Recover a holomorphic value by the circle integral in one complex dimension.",
+    "dependencies": [],
+    "file": "Chapter10/Circle.lean",
+    "declaration": "theorem_4_1_circle",
+    "alias": "CauchyAtCenter",
+    "mathlib": [
+      "DifferentiableOn.circleIntegral_sub_inv_smul"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter10_theorem_5_1",
+    "kind": "theorem",
+    "pdf": [
+      251,
+      251
+    ],
+    "printed": [
+      "238",
+      "238"
+    ],
+    "lines": [
+      24,
+      34
+    ],
+    "summary": "Relate the divisor integral to the logarithmic current, including singular points.",
+    "dependencies": [],
+    "file": "Chapter10/Circle.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Relate the divisor integral to the logarithmic current, including singular points."
   }
 ]

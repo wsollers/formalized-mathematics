@@ -8,3 +8,5 @@ import Lang.IntroductionToDifferentiableManifolds.Chapter06.GraphAndLieGroup
 import Lang.IntroductionToDifferentiableManifolds.Chapter07.Operators
 import Lang.IntroductionToDifferentiableManifolds.Chapter08.ChangeOfVariables
 import Lang.IntroductionToDifferentiableManifolds.Chapter09.Rectangles
+import Lang.IntroductionToDifferentiableManifolds.Chapter10.Circle
+import Lang.IntroductionToDifferentiableManifolds.Chapter10.Volume

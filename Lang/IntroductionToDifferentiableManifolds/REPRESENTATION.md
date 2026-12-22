@@ -74,3 +74,10 @@ is signed by `(-1)^i` for zero-based `i`. This absorbs the permutation in
 the differential. Outward flux is upper minus lower; both faces use the same
 remaining `Fin n` coordinates. The integral theorem is in components, not
 a construction of global integration on manifolds with boundary.
+
+## Chapter10
+
+Orthonormal bases use `Fin n`. The determinant of a change of basis
+distinguishes the two orientations; volume normalization assumes the supplied
+rank witness. The circle integral specialization uses Mathlib's positive
+orientation. It is not the several-variable sphere-integral identity.
