@@ -89,8 +89,7 @@ theorem proposition_3_28 (h : definition_3_26 P) (p : P) :
     exact ⟨u, fun _ hz => hu.1 hz⟩
   · apply zorn_le_nonempty_Ici₀ (OrderDual.toDual p) _ (OrderDual.toDual p) le_rfl
     intro C _ hc y hy
-    have hd : IsChain (· ≤ ·) (C : Set P) := fun _ hx _ hz ne => (hc hx hz ne).symm
-    obtain ⟨l, hl⟩ := (h C hd ⟨y, hy⟩).2
+    obtain ⟨l, hl⟩ := (h C hc.symm ⟨y, hy⟩).2
     exact ⟨l, fun _ hz => hl.1 hz⟩
 abbrev ExtremalPointsAround := @proposition_3_28
 
