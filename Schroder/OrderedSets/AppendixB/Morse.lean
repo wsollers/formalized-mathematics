@@ -63,7 +63,7 @@ abbrev Straightening := @definition_B_19
 
 theorem p391_l50 (P : Set (S × S)) (x : S) (h : ¬∃ y, (x,y) ∈ P) :
     definition_B_19 P (r := 0) (fun _ => x) :=
-  ⟨fun _ _ _ => Subsingleton.elim _ _, fun i => Fin.elim0 i, h⟩
+  ⟨fun i j _ => (Fin.eq_zero i).trans (Fin.eq_zero j).symm, fun i => Fin.elim0 i, h⟩
 abbrev StationaryStraightening := @p391_l50
 
 noncomputable def definition_B_20 (P : Set (S × S)) (x y : S) :=
