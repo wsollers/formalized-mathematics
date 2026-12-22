@@ -11,6 +11,7 @@ is claimed for an open item. See [the ledger](coverage/manifest.json) and
 | Chapter | PDF | Module | Implemented | Referenced | Open |
 |---|---:|---|---:|---:|---:|
 | 1 | 19–36 | [FiniteMaps](Chapter01/FiniteMaps.lean) | 14 | 2 | 113 |
-| **Total** | |  | 14 | 2 | 113 |
+| 2 | 37–58 | [Residues](Chapter02/Residues.lean) | 9 | 1 | 118 |
+| **Total** | |  | 23 | 3 | 231 |
 
-Next: chapter 2, PDF 37.
+Next: chapter 3, PDF 59.
