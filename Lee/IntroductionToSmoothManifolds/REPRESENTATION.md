@@ -155,3 +155,10 @@ single point after expanding the brackets.
 not the group-level `Ad`. The endomorphism bracket is the commutator.
 The verification via the Jacobi identity works in arbitrary dimension.
 
+## 21 Quotient Manifolds
+
+For a left action `p ∼ q` means that an element moves `p` to `q`.
+Mathlib uses the reverse membership order, so the equality-of-orbits
+proof explicitly reverses equality. The openness argument only needs
+each action map continuous. The quotient type carries its quotient topology.
+
