@@ -17,6 +17,7 @@ is claimed for an open item. See [the ledger](coverage/manifest.json) and
 | V | 266–327 | [DomainsAndPolynomials](Chapter05/DomainsAndPolynomials.lean) | 15 | 0 | 311 |
 | VI | 328–407 | [MatricesAndBases](Chapter06/MatricesAndBases.lean) | 9 | 0 | 297 |
 | VII | 408–505 | [FieldTowers](Chapter07/FieldTowers.lean) | 10 | 0 | 381 |
-| **Total** | |  | 95 | 3 | 1943 |
+| VIII | 506–581 | [TensorAndDual](Chapter08/TensorAndDual.lean) | 17 | 0 | 286 |
+| **Total** | |  | 112 | 3 | 2229 |
 
-Next: chapter VIII, PDF 506.
+Next: chapter IX, PDF 582.

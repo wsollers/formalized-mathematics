@@ -5,3 +5,4 @@ import Aluffi.AlgebraChapter0.Chapter04.FiniteGroupStructure
 import Aluffi.AlgebraChapter0.Chapter05.DomainsAndPolynomials
 import Aluffi.AlgebraChapter0.Chapter06.MatricesAndBases
 import Aluffi.AlgebraChapter0.Chapter07.FieldTowers
+import Aluffi.AlgebraChapter0.Chapter08.TensorAndDual
