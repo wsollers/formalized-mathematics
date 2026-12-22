@@ -154,14 +154,14 @@ abbrev WhiskeredSphereHasCutPoint := figure_5_22_tail
 
 theorem p110_l26 (V E F : Type) [Fintype V] [Fintype E] [Fintype F] :
     euler (Fintype.card (NewPoint V E F)) (Fintype.card (NewSide E F))
-      (Fintype.card (Flag F)) = euler (Fintype.card V) (Fintype.card E) (Fintype.card F) := by
-  simp [euler,NewPoint,NewSide,Flag]
+      (Fintype.card (Chapter04.Flag F)) = euler (Fintype.card V) (Fintype.card E) (Fintype.card F) := by
+  simp [euler,NewPoint,NewSide,Chapter04.Flag]
   <;> ring
 abbrev BarycentricCountsWithSharedEdges := p110_l26
 
 theorem exercise_5_8 :
     euler (Fintype.card (NewPoint (Fin 3) (Fin 3) Unit))
-      (Fintype.card (NewSide (Fin 3) Unit)) (Fintype.card (Flag Unit)) = euler 3 3 1 := by
+      (Fintype.card (NewSide (Fin 3) Unit)) (Fintype.card (Chapter04.Flag Unit)) = euler 3 3 1 := by
   simpa using p110_l26 (Fin 3) (Fin 3) Unit
 abbrev TriangleBarycentricEuler := exercise_5_8
 

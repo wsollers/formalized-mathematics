@@ -95,22 +95,22 @@ lemma grid (H : C(I × I,X)) : L.Commutes H zero_le_one zero_le_one := by
     let A := m (Nat.le_succ n)
     have h (k : ℕ) : L.Commutes H A (show t 0 ≤ t k from m (Nat.zero_le _)) := by
       induction k with
-      | zero => unfold Commutes; rw [L.trace_self,L.trace_self,Category.id_comp,Category.comp_id]
+      | zero => unfold Commutes; erw [L.trace_self,L.trace_self,Category.id_comp,Category.comp_id]
       | succ k ih =>
         have cell := L.rectangle H A (m (Nat.le_succ k)) (s n k)
         unfold Commutes at *
-        rw [L.trace_split _ (m (Nat.zero_le k)) (m (Nat.le_succ k)),
+        erw [L.trace_split _ (m (Nat.zero_le k)) (m (Nat.le_succ k)),
           L.trace_split (row H (t (n+1))) (m (Nat.zero_le k)) (m (Nat.le_succ k)),
           Category.assoc,cell,← Category.assoc,ih,Category.assoc]
     obtain ⟨N,hN⟩ := e
     simpa only [z,hN N le_rfl] using h N
   have h (k : ℕ) : L.Commutes H (show t 0 ≤ t k from m (Nat.zero_le _)) zero_le_one := by
     induction k with
-    | zero => unfold Commutes; rw [L.trace_self,L.trace_self,Category.id_comp,Category.comp_id]
+    | zero => unfold Commutes; erw [L.trace_self,L.trace_self,Category.id_comp,Category.comp_id]
     | succ k ih =>
       have cell := along k
       unfold Commutes at *
-      rw [L.trace_split (col H 1) (m (Nat.zero_le k)) (m (Nat.le_succ k)),
+      erw [L.trace_split (col H 1) (m (Nat.zero_le k)) (m (Nat.le_succ k)),
         L.trace_split (col H 0) (m (Nat.zero_le k)) (m (Nat.le_succ k)),
         ← Category.assoc,ih,Category.assoc,cell,Category.assoc]
   obtain ⟨N,hN⟩ := e
@@ -128,7 +128,7 @@ lemma send_short {x y : X} (p : Path x y) (h : Small U V p) : L.send p = L.read 
   have k : Small U V (piece p.toContinuousMap 0 1) := h.comp (Icc.convexComb 0 1)
   have e := L.send_heq p
   rw [L.trace_short _ k] at e
-  exact eq_of_heq (e.trans (L.read_heq k h (by simp [piece_eq])))
+  exact eq_of_heq (e.trans (L.read_heq k h (fun t => congrArg p (Icc.convexComb_zero_one t))))
 
 theorem p148_l32 {x y : X} {p q : Path x y} (h : p.Homotopic q) : L.send p = L.send q := by
   obtain ⟨H⟩ := h
@@ -145,8 +145,7 @@ theorem p148_l32 {x y : X} {p q : Path x y} (h : p.Homotopic q) : L.send p = L.s
     (congrArg B (H.target 1)) left (L.const_trace (col T 1) y H.target zero_le_one)
   have k := compose_heq (congrArg B (H.source 0)) (congrArg B (H.source 1))
     (congrArg B (H.target 1)) (L.const_trace (col T 0) x H.source zero_le_one) right
-  rw [e] at j
-  simpa using eq_of_heq (j.symm.trans k)
+  simpa using eq_of_heq (j.symm.trans ((heq_of_eq e).trans k))
 
 lemma clock (p q : C(I,X)) (r : I → I) (m : Monotone r)
     (aff : ∀ i j t, r (Icc.convexComb i j t) = Icc.convexComb (r i) (r j) t)
@@ -166,6 +165,11 @@ lemma clock (p q : C(I,X)) (r : I → I) (m : Monotone r)
     rw [L.trace_short ab s,L.trace_short (m ab) s']
     exact L.read_heq _ _ h
 
+private lemma traceEndpoints (p : C(I,X)) {a b c d : I} (ab : a ≤ b) (cd : c ≤ d)
+    (start : a = c) (finish : b = d) : HEq (L.trace p ab) (L.trace p cd) := by
+  subst c d
+  rfl
+
 lemma send_trans {x y z : X} (p : Path x y) (q : Path y z) :
     L.send (p.trans q) = L.send p ≫ L.send q := by
   let r := p.trans q
@@ -174,25 +178,34 @@ lemma send_trans {x y z : X} (p : Path x y) (q : Path y z) :
     have h := (figure_6_1 ⟨(p.toContinuousMap,q.toContinuousMap),p.target.trans q.source.symm⟩ 1).1
     rw [show early 1 = c from Subtype.ext (by norm_num [early,c])] at h
     exact h.trans p.target
-  have l := L.clock p.toContinuousMap r.toContinuousMap early
-    (by intro i j h; change i.val / 2 ≤ j.val / 2; exact div_le_div_of_nonneg_right h (by norm_num))
+  have earlyMonotone : Monotone early := by
+    intro i j h
+    change i.val / 2 ≤ j.val / 2
+    exact div_le_div_of_nonneg_right h (by norm_num)
+  have lateMonotone : Monotone late := by
+    intro i j h
+    change (i.val+1)/2 ≤ (j.val+1)/2
+    exact div_le_div_of_nonneg_right (add_le_add_left (show i.val ≤ j.val from h) 1) (by norm_num)
+  have earlyTrace := L.clock p.toContinuousMap r.toContinuousMap early earlyMonotone
     (by intro i j t; apply Subtype.ext; simp [early,Icc.coe_convexComb]; ring)
     (fun t => (figure_6_1 ⟨(p.toContinuousMap,q.toContinuousMap),p.target.trans q.source.symm⟩ t).1.symm)
     zero_le_one
-  have k := L.clock q.toContinuousMap r.toContinuousMap late
-    (by intro i j h; change (i.val+1)/2 ≤ (j.val+1)/2
-        exact div_le_div_of_nonneg_right (add_le_add_left h _) (by norm_num))
+  have lateTrace := L.clock q.toContinuousMap r.toContinuousMap late lateMonotone
     (by intro i j t; apply Subtype.ext; simp [late,Icc.coe_convexComb]; ring)
     (fun t => (figure_6_1 ⟨(p.toContinuousMap,q.toContinuousMap),p.target.trans q.source.symm⟩ t).2.symm)
     zero_le_one
-  simp only [show early 0 = 0 from Subtype.ext (by norm_num [early]),
-    show early 1 = c from Subtype.ext (by norm_num [early,c])] at l
-  simp only [show late 0 = c from Subtype.ext (by norm_num [late,c]),
-    show late 1 = 1 from Subtype.ext (by norm_num [late])] at k
-  have d := L.send_heq r
-  rw [L.trace_split _ (show (0 : I) ≤ c from c.property.1) (show c ≤ 1 from c.property.2)] at d
-  exact eq_of_heq (d.trans (compose_heq (congrArg B r.source.symm) (congrArg B mid.symm)
-    (congrArg B r.target.symm) ((L.send_heq p).trans l) ((L.send_heq q).trans k)).symm)
+  have firstHalf := earlyTrace.trans (L.traceEndpoints r.toContinuousMap (earlyMonotone zero_le_one)
+    (show (0 : I) ≤ c from c.property.1)
+    (show early 0 = 0 from Subtype.ext (by norm_num [early]))
+    (show early 1 = c from Subtype.ext (by norm_num [early,c])))
+  have secondHalf := lateTrace.trans (L.traceEndpoints r.toContinuousMap (lateMonotone zero_le_one)
+    (show c ≤ 1 from c.property.2)
+    (show late 0 = c from Subtype.ext (by norm_num [late,c]))
+    (show late 1 = 1 from Subtype.ext (by norm_num [late])))
+  have joinedTrace := L.send_heq r
+  rw [L.trace_split _ (show (0 : I) ≤ c from c.property.1) (show c ≤ 1 from c.property.2)] at joinedTrace
+  exact eq_of_heq (joinedTrace.trans (compose_heq (congrArg B r.source.symm) (congrArg B mid.symm)
+    (congrArg B r.target.symm) ((L.send_heq p).trans firstHalf) ((L.send_heq q).trans secondHalf)).symm)
 
 def p149_l04 : PathGroupoid X ⥤ D where
   obj x := B x.as

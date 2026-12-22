@@ -72,7 +72,7 @@ private lemma normalizeGrid (point : Glued (Grid.{u} m n)) (weights : GeometricS
   let chain : (Grid m n).nonDegenerate cell.dim := ⟨cell.simplex, cell.nonDegenerate⟩
   let first := SSet.stdSimplex.asOrderHom chain.val.1
   let second := SSet.stdSimplex.asOrderHom chain.val.2
-  let restriction := SimplexCategory.Hom.mk (cutProjection weights original)
+  let restriction : ⦋k⦌ ⟶ ⦋cell.dim⦌ := SimplexCategory.Hom.mk (cutProjection weights original)
   have recovered : stdSimplex.map restriction.toOrderHom weights = original :=
     cutProjection_recovers weights positive original (by
       rw [← JointBreakpoints chain original]; exact refines)
@@ -113,7 +113,7 @@ theorem p234_l22_cover (first : GeometricSimplex m) (second : GeometricSimplex n
     (QuotientOfNondegenerateCells (Grid m n)).surjective point
   let face : (Grid m n).nonDegenerate cell.dim := ⟨cell.simplex, cell.nonDegenerate⟩
   obtain ⟨chain, inclusion, agrees⟩ := ExtendGridChain face
-  let restriction := SimplexCategory.Hom.mk inclusion.toOrderHom
+  let restriction : ⦋cell.dim⦌ ⟶ ⦋m + n⦌ := SimplexCategory.Hom.mk inclusion.toOrderHom
   have factor : (Grid m n).map restriction.op chain.val = face.val :=
     objEquiv.injective (DFunLike.ext _ _ agrees)
   refine ⟨chain, stdSimplex.map inclusion original, ?_⟩

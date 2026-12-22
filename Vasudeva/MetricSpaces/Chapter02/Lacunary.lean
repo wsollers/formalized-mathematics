@@ -72,7 +72,7 @@ private lemma gridBend (n : ℕ) (j : ℤ) :
     have difference : bend LacunaryCosine (j*(π/3^n)) (π/3^n) =
         2 * (bend LacunaryCosine y h - bend cos y h) := by
       unfold bend
-      rw [rescale (y+h), rescale (y-h), rescale y, mul_add, mul_sub, center, scale]
+      rw [rescale (y+h), rescale (y-h), rescale y, mul_add 3 y h, mul_sub 3 y h, center, scale]
       ring
     rw [difference, abs_mul, abs_of_pos (by norm_num : (0:ℝ) < 2)] at previous
     have error : h^2 ≤ 16/9^(n+1) := by

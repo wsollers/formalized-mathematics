@@ -213,9 +213,10 @@ theorem example_12_9_4_shorter (f : C(unitInterval, ℂ)) (start : f 0 = -2)
     apply slack.trans_le
     apply (sub_le_sub (mul_le_mul_of_nonneg_left low small.le)
       (mul_le_mul_of_nonneg_left (diameterBound t) positive.le)).trans
-    simpa only [h, norm_neg, norm_smul, Real.norm_eq_abs, abs_of_pos small, abs_of_pos positive,
-      sub_neg_eq_add] using
-      norm_sub_norm_le ((1-weight) • g t) (-(weight • diameterPoint t))
+    have lowerBound := norm_sub_norm_le ((1-weight) • g t) (-(weight • diameterPoint t))
+    rw [norm_neg, norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
+      abs_of_pos small, abs_of_pos positive, sub_neg_eq_add] at lowerBound
+    exact lowerBound
   let k : ℝ≥0 := ⟨(1-weight)*L + weight*4,
     add_nonneg (mul_nonneg small.le ENNReal.toReal_nonneg) (by positivity)⟩
   have estimate : LipschitzWith k h := by
@@ -231,7 +232,9 @@ theorem example_12_9_4_shorter (f : C(unitInterval, ℂ)) (start : f 0 = -2)
     exact add_le_add (mul_le_mul_of_nonneg_left (speed.dist_le_mul t u) small.le) le_rfl
   apply lt_of_le_of_lt (exercise_12_15 estimate 1)
   rw [Set.Icc.coe_one, mul_one]
-  have improved : (k : ℝ) < L := by dsimp [k]; nlinarith
+  have improved : (k : ℝ) < L := by
+    change (1-weight)*L + weight*4 < L
+    linarith [mul_lt_mul_of_pos_left longer positive]
   exact ((ENNReal.ofReal_lt_ofReal_iff (show 0 < L by linarith)).mpr improved).trans_eq
     (ENNReal.ofReal_toReal finite)
 abbrev EveryRectifiableExteriorCrossingAdmitsAShorterExteriorCrossing :=

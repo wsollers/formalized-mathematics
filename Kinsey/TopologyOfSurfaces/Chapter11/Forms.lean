@@ -218,7 +218,11 @@ theorem theorem_11_23_3 {a b : Mixed} (ha : regular a) (hb : regular b) :
     top_mul hf ht,top_mul hg hv,exercise_11_25_2_mul hu hs]
   refine ⟨by simp,?_,?_,?_⟩
   · funext i; simp [gradientCoeffs,times,partial_mul hf hg] <;> ring
-  · funext i; fin_cases i <;> simp [times,wedge11] <;> ring
+  · have zeroTimes (a : Triple) : times 0 a = 0 := by
+      funext i
+      simp [times]
+    simp only [zeroTimes,zero_add,add_zero]
+    funext i; fin_cases i <;> simp [times,wedge11] <;> ring
   · simp [wedge12] <;> ring
 abbrev GradedLeibnizInThreeVariables := @theorem_11_23_3
 

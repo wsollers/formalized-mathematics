@@ -26,16 +26,17 @@ def p210_l05 (map : C(X,Y)) (base : X) (n : ℕ) :
     intro left right
     obtain ⟨first,rfl⟩ := Quotient.exists_rep left
     obtain ⟨second,rfl⟩ := Quotient.exists_rep right
-    change inducedMap map base (n+1) (⟦first⟧ * ⟦second⟧) =
-      (⟦loopImage map first⟧ : HigherGroup (n+1) (map base)) * ⟦loopImage map second⟧
-    rw [p142_l33,p142_l33]
     have commute : loopImage map (GenLoop.transAt 0 second first) =
         GenLoop.transAt 0 (loopImage map second) (loopImage map first) := by
       apply GenLoop.ext
       intro point
-      simp only [loopImage,GenLoop.transAt,GenLoop.coe_copy,GenLoop.mk_apply,ContinuousMap.comp_apply]
+      simp only [loopImage,GenLoop.transAt,GenLoop.coe_copy,GenLoop.mk_apply,
+        ContinuousMap.comp_apply,GenLoop.coe_coe]
       split <;> rfl
-    exact congrArg Quotient.mk' commute
+    have sourceProduct := p142_l33 n base first second
+    have targetProduct := p142_l33 n (map base) (loopImage map first) (loopImage map second)
+    exact (congrArg (inducedMap map base (n+1)) sourceProduct).trans
+      ((congrArg Quotient.mk' commute).trans targetProduct.symm)
 abbrev InducedHigherGroupHom := @p210_l05
 
 theorem p210_l17 (projection : C(X,Y)) (base : X) (n : ℕ)
@@ -86,7 +87,7 @@ def LeftLifting (inclusion : C(A,B)) (projection : C(X,Y)) :=
 def p211_l19 (inclusion : C(A,B)) :=
   ∀ {E D : Type*} [TopologicalSpace E] [TopologicalSpace D] (projection : C(E,D)),
     SerreFibration projection → AcyclicMap projection → LeftLifting inclusion projection
-abbrev Cofibration := @p211_l19
+abbrev Cofibration.{u,v,w,z} := @p211_l19.{u,v,w,z}
 
 -- On each face the logarithm is a lift of a constant map. Opposite faces
 -- have the same value by comparing both with a transverse face.
@@ -101,7 +102,7 @@ lemma cubeLogarithm (base : Circle) (loop : ↥(GenLoop (Fin (n+2)) Circle base)
     (ContinuousMap.const _ angleAtBase) (by
       intro point
       change loop.val (fun index => 0 * point index) = Wrap angleAtBase
-      simpa only [zero_mul,wrapBase] using origin)
+      simpa only [zero_mul,wrapBase] using! origin)
   let angle := lift.curry 1
   have reads (point) : Wrap (angle point) = loop.val point := by
     simpa [angle,shrink] using DFunLike.congr_fun over (1,point)

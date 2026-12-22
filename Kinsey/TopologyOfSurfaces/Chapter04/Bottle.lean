@@ -51,7 +51,7 @@ lemma model_cont : Continuous model := by
 
 lemma fibers (p q : Square) : model p = model q ↔ KleinSeams p q := by
   have hnorm (r : Square) : ‖(model r).1‖ = 1 + |off r.1| := by
-    simp [model,norm_mul,Circle.norm_coe,Complex.norm_real,Real.norm_of_nonneg
+    simp only [model,norm_mul,Circle.norm_coe,mul_one,Complex.norm_real,Real.norm_of_nonneg
       (show 0 ≤ 1 + |off r.1| by positivity)]
   have eq (p q : Square) : model p = model q ↔
       |off p.1| = |off q.1| ∧ loopMap p.2 = loopMap q.2 ∧
@@ -110,8 +110,9 @@ lemma strip (p q : Square) : model (into p) = model (into q) ↔ twist p q := by
     change 1 - (1 + 2*p.2.val)/4 = (1 + 2*q.2.val)/4 ↔ _
     constructor <;> intro h <;> linarith
   rw [fibers,KleinSeams,p073_l06]
-  simp only [ends,(narrow q).1,(narrow q).2,and_false,or_false,a,b,twist,Prod.ext_iff]
-  change p.2 = q.2 ∧ p.1 = q.1 ∨ _ ↔ p.1 = q.1 ∧ p.2 = q.2 ∨ _
+  have secondCoordinate (r : Square) : (into r).2 = r.1 := rfl
+  simp only [ends,(narrow q).1,(narrow q).2,and_false,or_false,a,b,secondCoordinate,
+    twist,Prod.ext_iff]
   rw [and_comm]
 
 end Bottle
@@ -138,6 +139,7 @@ theorem figure_4_23 : ContainsMobiusBand KleinBottle := by
     intro p q
     change mobiusMap p = mobiusMap q ↔ g p = g q
     rw [twist_fiber,← strip,Subtype.ext_iff]
+    change (f p).val = (f q).val ↔ f p = f q
     exact Subtype.ext_iff.symm
   obtain ⟨j⟩ := p078_l02 (IsQuotientMap.of_surjective_continuous mobius_surj mobius_cont)
     (IsQuotientMap.of_surjective_continuous

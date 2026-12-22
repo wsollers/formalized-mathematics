@@ -83,8 +83,8 @@ theorem equation_3_24 (f : C(Icc a b × ℝ, ℝ)) {m M : ℝ} (positive : 0 < m
       (1 - 2/(M+m)*ratio)*(u x-v x) := by
     simp only [relax, ContinuousMap.coe_mk, ratio]
     field_simp [sub_ne_zero.mpr same]; ring
-  rw [Real.dist_eq, identity, abs_mul, ← Real.dist_eq]
-  exact mul_le_mul control (ContinuousMap.dist_apply_le_dist _) dist_nonneg factor
+  rw [Real.dist_eq, identity, abs_mul, ← Real.dist_eq (u x) (v x)]
+  exact mul_le_mul control (ContinuousMap.dist_apply_le_dist x) dist_nonneg factor
 abbrev SecantContractionEstimate := @equation_3_24
 
 -- 158:51-159:49 The zero level on a vertical strip is the graph of one continuous function.

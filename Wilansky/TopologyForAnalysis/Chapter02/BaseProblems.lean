@@ -31,8 +31,7 @@ theorem problem_2_6_4 (X : Type*) : generateFrom ({univ} : Set (Set X)) = ⊤ :=
   apply top_unique
   apply le_generateFrom
   intro U member
-  rw [mem_singleton_iff.1 member]
-  exact isOpen_univ
+  exact (isOpen_top_iff U).2 (.inr (mem_singleton_iff.mp member))
 abbrev WholeGeneratorIndiscrete := problem_2_6_4
 
 theorem problem_2_6_5 (X : Type*) :
@@ -84,8 +83,8 @@ theorem problem_2_6_7_hint : Subbase strips := by
       have vertical : IsOpen (Prod.fst ⁻¹' U : Set (ℝ × ℝ)) :=
         isOpen_generateFrom_of_mem ⟨U,first,⟨x,left⟩,.inl rfl⟩
       exact Filter.mem_of_superset ((vertical.inter horizontal).mem_nhds ⟨left,right⟩) included
-  rw [generates]
-  exact generatedSubbase _
+  have sameSubbase := congrArg (fun topology => @Subbase _ topology strips) generates
+  exact sameSubbase.mpr (generatedSubbase strips)
 abbrev CoordinateStripsGeneratePlane := problem_2_6_7_hint
 
 theorem problem_2_6_7_b : (∀ W ∈ strips, (W ∩ diagonal ℝ).Nonempty) ∧ ¬ Dense (diagonal ℝ) := by
@@ -141,10 +140,10 @@ theorem problem_2_6_102_a : ¬ IsTopologicalBasis closedIntervals := by
 abbrev ClosedIntervalsNotEuclideanBase := problem_2_6_102_a
 
 theorem problem_2_6_102_b : IsTopologicalBasis (t := ⊥) closedIntervals := by
-  letI : TopologicalSpace ℝ := ⊥
-  apply isTopologicalBasis_of_isOpen_of_nhds (fun _ _ => trivial)
+  apply isTopologicalBasis_of_isOpen_of_nhds (t := ⊥) (s := closedIntervals)
+    (fun _ _ => trivial)
   intro x U inside _
-  exact ⟨{x},⟨x,x,Icc_self.symm⟩,rfl,singleton_subset_iff.2 inside⟩
+  exact ⟨{x}, ⟨x, x, (Icc_self x).symm⟩, rfl, singleton_subset_iff.2 inside⟩
 abbrev ClosedIntervalsDiscreteBase := problem_2_6_102_b
 
 theorem problem_2_6_102_c : basisConditions closedIntervals :=
@@ -159,8 +158,9 @@ theorem problem_2_6_103 :
     ext ⟨s,t⟩
     simp
   rw [linePair]
-  exact IsOpen.inter (isOpen_generateFrom_of_mem ⟨x,.inl rfl⟩)
-    (isOpen_generateFrom_of_mem ⟨y,.inr rfl⟩)
+  apply GenerateOpen.inter
+  · exact .basic _ ⟨x, .inl rfl⟩
+  · exact .basic _ ⟨y, .inr rfl⟩
 abbrev CoordinateLinesDiscrete := problem_2_6_103
 
 end Wilansky.TopologyForAnalysis.Chapter02

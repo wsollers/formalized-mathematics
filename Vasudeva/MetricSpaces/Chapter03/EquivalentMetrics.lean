@@ -21,7 +21,7 @@ lemma identityContinuous (first : IsMetric d) (second : IsMetric e) :
     @Continuous X X (metricTopology first) (metricTopology second) id ↔
     ∀ u x, Approaches d u x → Approaches e u x := by
   letI := first.space
-  have sequential : @SequentialSpace X (metricTopology first) := inferInstance
+  have sequential : SequentialSpace X := inferInstance
   have criterion := @continuous_iff_seqContinuous X X (metricTopology first)
     (metricTopology second) sequential id
   rw [criterion]
@@ -45,7 +45,7 @@ theorem remark_3_5_5 (first : IsMetric d) (second : IsMetric e) :
       fun both u x => ⟨both.1 u x, both.2 u x⟩⟩
   refine ⟨criterion, criterion.trans ?_⟩
   simp only [continuous_def, preimage_id]
-  exact ⟨fun both => TopologicalSpace.ext fun s => ⟨both.2 s, both.1 s⟩,
+  exact ⟨fun both => TopologicalSpace.ext_iff.mpr fun s => ⟨both.2 s, both.1 s⟩,
     fun equal => by rw [equal]; simp⟩
 abbrev EquivalentTopologyCriterion := @remark_3_5_5
 
@@ -133,17 +133,18 @@ theorem example_3_5_7_iii :
         intro t member
         rw [uIcc_of_le zero_le_one] at member
         simp [extension, projIcc_of_mem zero_le_one member, powers, Real.norm_eq_abs,
-          abs_of_nonneg (pow_nonneg member.1 (n+1))]
+          abs_of_nonneg member.1]
       · simp [integral_pow, Nat.cast_add]
     · apply le_antisymm ((ContinuousMap.dist_le zero_le_one).mpr ?_)
       · simpa [powers, Real.dist_eq] using ContinuousMap.dist_apply_le_dist
           (f := powers n) (g := 0) (⟨1, by simp⟩ : UnitSegment)
       intro t
-      simpa [powers, Real.dist_eq, abs_of_nonneg (pow_nonneg t.property.1 (n+1))] using
-        pow_le_one₀ t.property.1 t.property.2 (n+1)
+      simpa [powers, Real.dist_eq, abs_of_nonneg t.property.1] using
+        pow_le_one₀ (n := n+1) t.property.1 t.property.2
   refine ⟨formula, fun same => ?_⟩
-  have tends : Tendsto (fun n => 1 / ((n+1 : ℝ)+1)) atTop (𝓝 0) := by
-    simpa using tendsto_one_div_add_atTop_nhds_zero_nat.comp (tendsto_add_atTop_nat 1)
+  have tends : Tendsto (fun n : ℕ => 1 / ((n+1 : ℝ)+1)) atTop (𝓝 0) := by
+    simpa [Function.comp_def] using
+      (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).comp (tendsto_add_atTop_nat 1)
   have areaLimit : Approaches (areaDistance zero_le_one) powers 0 := by
     intro ε positive
     obtain ⟨N, tail⟩ := eventually_atTop.mp (tends.eventually (gt_mem_nhds positive))
@@ -184,7 +185,7 @@ theorem example_3_5_7_iv :
   rw [tsum_eq_single n]
   · simp [compress, lp.single_apply, Real.dist_eq]; ring
   · intro k different
-    simp [lp.single_apply_ne ∞ n _ different, compress]
+    simp [Pi.single_eq_of_ne different, compress]
 abbrev MovingVectorMetricGap := example_3_5_7_iv
 
 -- 129:57-130:24 On finite complex points chordal and Euclidean convergence agree.

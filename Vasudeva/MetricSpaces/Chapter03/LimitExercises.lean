@@ -55,10 +55,10 @@ theorem p156_l53 :
     have positive : 0 < 1+x := by positivity
     refine ⟨?_, div_nonneg (add_nonneg (mul_nonneg (mul_nonneg first positive.le)
       (cos_nonneg_of_mem_Icc (acute inside))) (sign x inside)) (sq_nonneg _)⟩
-    convert ((hasDerivAt_id' x).div ((hasDerivAt_id' x).const_add 1) positive.ne').mul
-      (hasDerivAt_sin x) using 1
-    field_simp
-    ring
+    have product := ((hasDerivAt_id' x).div ((hasDerivAt_id' x).const_add 1) positive.ne').mul
+      (hasDerivAt_sin x)
+    apply product.congr_deriv
+    field_simp <;> ring
 abbrev SineRatioMonotonicity := p156_l53
 
 -- 156:49-63 The geometric sine series is uniformly summable on the unit segment.

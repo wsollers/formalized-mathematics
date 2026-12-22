@@ -37,13 +37,13 @@ theorem theorem_8_1_1_iv : ContinuousAt f z ↔ ∀ V : Set Y, IsOpen V → f z 
     ∃ U : Set X, IsOpen U ∧ z ∈ U ∧ f '' U ⊆ V := by
   constructor
   · intro localLimit V opened member
-    obtain ⟨U, included, openU, center⟩ := mem_nhds_iff.mp
+    obtain ⟨U, included, openU, center⟩ := _root_.mem_nhds_iff.mp
       (localLimit.preimage_mem_nhds (opened.mem_nhds member))
     exact ⟨U, openU, center, image_subset_iff.mpr included⟩
   intro test
   apply tendsto_def.mpr
   intro S neighborhood
-  obtain ⟨V, inside, opened, member⟩ := mem_nhds_iff.mp neighborhood
+  obtain ⟨V, inside, opened, member⟩ := _root_.mem_nhds_iff.mp neighborhood
   obtain ⟨U, openU, center, maps⟩ := test V opened member
   exact mem_of_superset (openU.mem_nhds center) (image_subset_iff.mp (maps.trans inside))
 abbrev LocalOpenSetCriterion := @theorem_8_1_1_iv

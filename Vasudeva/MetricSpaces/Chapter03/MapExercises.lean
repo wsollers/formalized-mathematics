@@ -50,9 +50,8 @@ theorem exercise_3_8_2 :
   refine ⟨ε/3, by positivity, ?_⟩
   rintro ⟨x,y⟩ small
   simp only [Prod.dist_eq, Real.dist_eq, sub_zero, max_lt_iff] at small
-  simp only [Real.dist_eq, zero_pow, OfNat.ofNat_ne_zero, not_false_eq_true,
-    sub_zero, zero_div]
-  exact (p150_l47 x y).2.2.trans_lt (by linarith [small.1, small.2])
+  have estimate : 3/2*(|x|+|y|) < ε := by linarith [small.1, small.2]
+  simpa [Real.dist_eq] using (p150_l47 x y).2.2.trans_lt estimate
 abbrev CubicAtOrigin := exercise_3_8_2
 
 -- 151:1-27 Inverse images preserve the interior inclusion precisely for continuous maps.
@@ -249,7 +248,7 @@ theorem p153_l03 (angle : Circle → ℝ)
   have limit : Tendsto t atTop (𝓝 (2*π)) := by
     simpa [t] using tendsto_one_div_add_atTop_nhds_zero_nat.const_sub (2*π)
   have circle : Tendsto (fun n => Circle.exp (t n)) atTop (𝓝 1) := by
-    simpa using (isLocalHomeomorph_circleExp.continuous.tendsto _).comp limit
+    simpa [Function.comp_def] using (isLocalHomeomorph_circleExp.continuous.tendsto _).comp limit
   have back : Tendsto (fun n => angle (Circle.exp (t n))) atTop (𝓝 (2*π)) := by
     apply limit.congr'
     filter_upwards [limit.eventually (lt_mem_nhds (by positivity : 0 < 2*π))] with n positive
@@ -293,9 +292,9 @@ def exercise_3_8_10 : PuncturedSphere ≃ₜ ℂ where
       intro eq
       simp [hit, fromSphere, (sub_eq_zero.mp eq).symm] at back
     have first : Continuous (fun p : PuncturedSphere => p.val.fst) :=
-      WithLp.continuous_fst.comp continuous_subtype_val
+      (WithLp.continuous_fst 2 ℂ ℝ).comp continuous_subtype_val
     have denominator : Continuous (fun p : PuncturedSphere => 1-p.val.snd) :=
-      continuous_const.sub (WithLp.continuous_snd.comp continuous_subtype_val)
+      continuous_const.sub ((WithLp.continuous_snd 2 ℂ ℝ).comp continuous_subtype_val)
     exact continuousPair ((Complex.continuous_re.comp first).div denominator nonzero)
       ((Complex.continuous_im.comp first).div denominator nonzero)
   continuous_invFun := example_3_1_13_iv.1.subtype_mk _

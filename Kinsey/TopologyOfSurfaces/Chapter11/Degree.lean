@@ -58,10 +58,9 @@ theorem exercise_11_6 (e : Coordinate n) : Degree e (ContinuousMap.id (Sphere n)
 abbrev IdentityDegree := @exercise_11_6
 
 theorem exercise_11_7 (e : Coordinate n) (f : Sphere n ≃ₜ Sphere n) :
-    Degree e f.toContinuousMap = 1 ∨ Degree e f.toContinuousMap = -1 := by
-  apply Int.eq_one_or_neg_one_of_mul_eq_one (v := Degree e f.symm.toContinuousMap)
-  rw [← exercise_11_5, show f.toContinuousMap.comp f.symm.toContinuousMap =
-    ContinuousMap.id _ by ext x; simp, exercise_11_6]
+    Degree e f = 1 ∨ Degree e f = -1 := by
+  apply Int.eq_one_or_neg_one_of_mul_eq_one (v := Degree e f.symm)
+  rw [← exercise_11_5, f.toContinuousMap_comp_symm, exercise_11_6]
 abbrev HomeomorphismDegree := @exercise_11_7
 
 theorem exercise_11_8 (hn : 0 < n) (e : Coordinate n) (z : Sphere n) :
@@ -115,18 +114,19 @@ variable {D : Type} [TopologicalSpace D]
 
 theorem p233_l08 (e : Coordinate n) (v : C(D, Point (n+1))) (c : C(Sphere n,D))
     (h : ∀ x, v (c x) ≠ 0) (u : Sphere n ≃ₜ Sphere n) :
-    Winding e v (c.comp u.toContinuousMap) (fun x => h (u x)) =
-      Winding e v c h * Degree e u.toContinuousMap ∧
-    (Degree e u.toContinuousMap = 1 ∨ Degree e u.toContinuousMap = -1) :=
-  ⟨exercise_11_5 e (Direction (v.comp c) h) u.toContinuousMap, exercise_11_7 e u⟩
+    Winding e v (c.comp (u : C(Sphere n, Sphere n))) (fun x => h (u x)) =
+      Winding e v c h * Degree e u ∧
+    (Degree e u = 1 ∨ Degree e u = -1) :=
+  ⟨exercise_11_5 e (Direction (v.comp c) h) u, exercise_11_7 e u⟩
 abbrev ReparametrizationSign := @p233_l08
 
 theorem exercise_11_10 (e : Coordinate n) (v : C(Point (n+1), Point (n+1)))
     (g : Point (n+1) ≃ₜ Point (n+1)) (c : C(Sphere n, Point (n+1)))
     (h : ∀ x, v (c x) ≠ 0) :
-    ∃ h' : ∀ x, (v.comp g.symm.toContinuousMap) ((g.toContinuousMap.comp c) x) ≠ 0,
-      Winding e v c h = Winding e (v.comp g.symm.toContinuousMap)
-        (g.toContinuousMap.comp c) h' := by
+    ∃ h' : ∀ x, (v.comp (g.symm : C(Point (n+1), Point (n+1))))
+        (((g : C(Point (n+1), Point (n+1))).comp c) x) ≠ 0,
+      Winding e v c h = Winding e (v.comp (g.symm : C(Point (n+1), Point (n+1))))
+        ((g : C(Point (n+1), Point (n+1))).comp c) h' := by
   refine ⟨by simpa using h, ?_⟩
   apply congrArg (Degree e)
   apply ContinuousMap.ext

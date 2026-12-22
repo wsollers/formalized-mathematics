@@ -93,7 +93,8 @@ theorem example_3_6_13_i {p : ℝ} (large : 1 < p) :
   have finite : Summable (fun n : ℕ => 1/(n+1 : ℝ)^p) := by
     simpa using (summable_nat_add_iff 1).mpr (Real.summable_one_div_nat_rpow.mpr large)
   have control (n : ℕ) (x : ℝ) : |terms n x| ≤ 1/(n+1 : ℝ)^p := by
-    rw [terms, abs_div, abs_of_pos (by positivity : 0 < (n+1 : ℝ)^p)]
+    unfold terms
+    rw [abs_div, abs_of_pos (by positivity : 0 < (n+1 : ℝ)^p)]
     exact div_le_div_of_nonneg_right (abs_sin_le_one _) (by positivity)
   have uniform := (theorem_3_6_12 finite control).1
   exact ⟨_, uniform, corollary_3_6_10 (fun n => by unfold terms; fun_prop) uniform⟩
@@ -150,7 +151,7 @@ theorem example_3_6_13_ii {r : ℕ → ℝ} (dense : DenseRange r) {a b : ℝ} (
     (massPositive m)).and (tends.eventually (Ioo_mem_nhds inside.1 inside.2))).exists
   let t := r m + 1/(n+1 : ℝ)
   have single : translated r n m t = mass m := by
-    simp [translated, t, (figure_3_2 n).2.2.1]
+    simp only [translated, t, add_sub_cancel_left, (figure_3_2 n).2.2.1, mul_one]
   have lower : mass m ≤ forest r n t := single.ge.trans
     (((example_3_6_13_ii_sum r n).2.2 t).le_tsum m fun k _ => (translatedBounds r n k t).1)
   have small := bound t member

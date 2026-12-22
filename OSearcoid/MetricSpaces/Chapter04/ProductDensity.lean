@@ -139,7 +139,7 @@ theorem p299_l19 : denseFor planeMetric signSplit := by
   rw [dense_iff_inter_open]
   rintro V opened ⟨p, inside⟩
   obtain ⟨U, box, subset⟩ := isOpen_pi_iff'.mp opened p inside
-  have nonzero : Dense ({0}ᶜ : Set ℝ) := (exercise_4_2 _).mp interior_singleton
+  have nonzero : Dense ({0}ᶜ : Set ℝ) := (exercise_4_2 _).mp (interior_singleton (0 : ℝ))
   obtain ⟨x, left, different⟩ := nonzero.inter_open_nonempty (U 0) (box 0).1 ⟨_, (box 0).2⟩
   have within (y : ℝ) (right : y ∈ U 1) : (![x,y] : RawPlane) ∈ V := by
     apply subset

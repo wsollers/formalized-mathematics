@@ -39,7 +39,7 @@ theorem exercise_3_8_13_limit {n : ℕ} (dimension : 0 < n) (x y : Fin n → ℝ
   have upper : Tendsto (fun p : ℝ => (n:ℝ)^(1/p)*dist x y) atTop (𝓝 (dist x y)) := by
     have regular : ContinuousAt (fun t : ℝ => (n:ℝ)^t) 0 :=
       continuousAt_const.rpow continuousAt_id (Or.inl (by positivity))
-    simpa using (regular.tendsto.comp exponent).mul_const (dist x y)
+    simpa [Function.comp_def] using (regular.tendsto.comp exponent).mul_const (dist x y)
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds upper
     ((eventually_gt_atTop 0).mono fun _ positive => (p154_l19 x y positive).1)
     ((eventually_gt_atTop 0).mono fun _ positive => (p154_l19 x y positive).2)
@@ -59,9 +59,9 @@ def smoothPower (n : ℕ) : SmoothPair :=
   ⟨(⟨fun t => t.val^(n+1)/(n+1 : ℝ), by fun_prop⟩, ⟨fun t => t.val^n, by fun_prop⟩), by
     intro t
     have derivative : HasDerivAt (fun x : ℝ => x^(n+1)/(n+1:ℝ)) (t.val^n) t.val := by
-      convert (hasDerivAt_pow (n+1) t.val).div_const (n+1:ℝ) using 1
-      push_cast
+      apply ((hasDerivAt_pow (n+1) t.val).div_const (n+1:ℝ)).congr_deriv
       rw [Nat.add_sub_cancel]
+      push_cast
       field_simp
     apply derivative.hasDerivWithinAt.congr
     · intro x inside
@@ -130,7 +130,7 @@ theorem p155_l01_counterexample :
   rw [size, tsum_eq_single 0]
   · norm_num [x, lp.single_apply_self, Real.dist_eq]
   · intro i different
-    simp [x, lp.single_apply_ne 2 0 _ different]
+    simp [x, Pi.single_eq_of_ne different]
 abbrev MissingSquareRoot := p155_l01_counterexample
 
 def distanceProfile (base x : X) : X →ᵇ ℝ :=

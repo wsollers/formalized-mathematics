@@ -22,7 +22,8 @@ lemma displacement (z : Circle) (a : FundamentalGroup Circle z) (u : Wrap ⁻¹'
   let h := p.source.trans (show Wrap u.val = z from u.property).symm
   let q := figure_6_6.liftPath p u h
   have e : Lifts ((closeLoop p).comp around) q := by
-    ext t
+    apply ContinuousMap.ext
+    intro t
     exact (congrFun (figure_6_6.liftPath_lifts p u h) t).trans (close_turn p t).symm
   exact (p127_l24 _ q e).trans (congrArg (q 1 - ·) (figure_6_6.liftPath_zero p u h))
 
@@ -33,7 +34,7 @@ def turnsHom (z : Circle) : FundamentalGroup Circle z →* Multiplicative ℤ wh
     apply congrArg Multiplicative.ofAdd (show turns z 1 = 0 from ?_)
     have e := displacement z 1 ⟨t,ht⟩
     rw [FundamentalGroup.one_def,figure_6_6.monodromy_refl] at e
-    simpa using e
+    simpa using! e
   map_mul' a b := by
     obtain ⟨t,ht⟩ := wrap_surj z
     let u : Wrap ⁻¹' {z} := ⟨t,ht⟩
@@ -55,7 +56,8 @@ def exercise_7_1_111 (z : Circle) : Multiplicative ℤ ≃* FundamentalGroup Cir
     let E := FundamentalGroup.fundamentalGroupMulEquivOfPathConnected z 1
     have comm : c * a = a * c := E.injective (by
       rw [map_mul,map_mul,exercise_7_1_113])
-    simpa [comm] using hc
+    rw [comm,mul_inv_cancel_right] at hc
+    exact hc
   · intro n
     obtain ⟨q,hq⟩ := p128_l22 n.toAdd
     obtain ⟨p,hp⟩ := exercise_7_1_115_surjective PathConnectedSpace.joined z q
@@ -82,7 +84,7 @@ theorem exercise_7_1_111_natural (f : CircleMaps) (z : Circle) (n : ℤ) :
       turns (f z) (FundamentalGroup.map f z a) = Degree f * turns z a := by
     obtain ⟨p,rfl⟩ := Path.Homotopic.Quotient.mk_surjective a
     change Degree (closeLoop (p.map f.continuous)) = Degree f * Degree (closeLoop p)
-    rw [close_unique _ (f.comp (closeLoop p)) (fun t => congrArg f (close_turn p t)),
+    rw [close_unique (p.map f.continuous) (f.comp (closeLoop p)) (fun t => congrArg f (close_turn p t)),
       exercise_6_4_108]
   apply (exercise_7_1_111 (f z)).symm.injective
   rw [MulEquiv.symm_apply_apply]
@@ -109,7 +111,7 @@ abbrev EmbeddingKillsGenerator := exercise_7_1_114_embedding
 theorem exercise_7_1_114_quotient :
     IsQuotientMap around ∧ ¬ Function.Surjective (FundamentalGroup.map around 0) := by
   refine ⟨turn_identification,fun h => ?_⟩
-  haveI : ContractibleSpace I := (convex_Icc _ _).contractibleSpace ⟨0,left_mem_Icc.mpr zero_le_one⟩
+  haveI : ContractibleSpace I := (convex_Icc _ _).contractibleSpace ⟨0,Set.left_mem_Icc.mpr zero_le_one⟩
   haveI : Subsingleton (FundamentalGroup Circle (around 0)) := h.subsingleton
   exact example_7_1_19_circle.2 (p142_l20.mpr ⟨PathConnectedSpace.joined,around 0,inferInstance⟩)
 abbrev IdentificationMissesGenerator := exercise_7_1_114_quotient

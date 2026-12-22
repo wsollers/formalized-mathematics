@@ -25,14 +25,14 @@ abbrev ActionOnSingularGroups := @p203_l17
 
 theorem p201_l20 (e : X ≃ₜ Y) (x : X) :
     Nonempty (definition_9_13 x ≃* definition_9_13 (e x)) := by
-  let f := definition_9_16 e.toContinuousMap x
+  let f := definition_9_16 (e : C(X,Y)) x
   have inj : Function.Injective f := by
     intro a b h
     obtain ⟨p,rfl⟩ := (p201_l08 x).1 a
     obtain ⟨q,rfl⟩ := (p201_l08 x).1 b
     have hp : (p.map e.continuous).Homotopic (q.map e.continuous) :=
       ((p201_l08 (e x)).2 _ _).1 h
-    have hq := (hp.map e.symm.toContinuousMap).pathCast
+    have hq := (hp.map (e.symm : C(Y,X))).pathCast
       (e.symm_apply_apply x).symm (e.symm_apply_apply x).symm
     apply ((p201_l08 x).2 _ _).2
     have cancel (r : Path x x) :
@@ -67,12 +67,13 @@ private lemma slide (p q : Turn) : (p.trans q).Homotopic (together p q) := by
     map_zero_left := fun s => ?_
     map_one_left := fun s => ?_
     prop' := fun t s hs => ?_ }⟩
-  · rw [F.toHomotopy.apply_zero,G.toHomotopy.apply_zero]
+  · change F.toHomotopy (0,s) * G.toHomotopy (0,s) = _
+    rw [F.toHomotopy.apply_zero,G.toHomotopy.apply_zero]
     change p.trans (.refl _) s * (Path.refl _).trans q s = p.trans q s
     simp only [Path.trans_apply]
     split <;> simp
-  · rw [F.toHomotopy.apply_one,G.toHomotopy.apply_one]
-    rfl
+  · change F.toHomotopy (1,s) * G.toHomotopy (1,s) = p s * q s
+    rw [F.toHomotopy.apply_one,G.toHomotopy.apply_one] <;> rfl
   · rcases hs with rfl | h
     · simp
     · rw [Set.mem_singleton_iff] at h

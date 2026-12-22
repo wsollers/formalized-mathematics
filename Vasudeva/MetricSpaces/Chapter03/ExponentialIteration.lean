@@ -57,13 +57,15 @@ theorem example_3_7_14 :
       ∀ u : ℝ → ℝ, u 0 = 0 → (∀ t, HasDerivAt u (t+u t) t) → u = answer := by
   intro answer
   refine ⟨by simp [answer], fun t => ?_, ?_⟩
-  · convert ((hasDerivAt_exp t).sub (hasDerivAt_id' t)).sub_const 1 using 1
+  · apply (((hasDerivAt_exp t).sub (hasDerivAt_id' t)).sub_const 1).congr_deriv
     unfold answer; ring
   intro u initial derivative
   let invariant := fun t : ℝ => (u t+t+1)*exp (-t)
   have zero (t : ℝ) : HasDerivAt invariant 0 t := by
-    convert (((derivative t).add (hasDerivAt_id' t)).add_const 1).mul
-      ((hasDerivAt_id' t).neg.exp) using 1
+    have product := (((derivative t).add (hasDerivAt_id' t)).add_const 1).mul
+      ((hasDerivAt_id' t).neg.exp)
+    apply product.congr_deriv
+    change (t + u t + 1) * exp (-t) + (u t + t + 1) * (exp (-t) * -1) = 0
     ring
   funext t
   have same := is_const_of_deriv_eq_zero (fun x => (zero x).differentiableAt)

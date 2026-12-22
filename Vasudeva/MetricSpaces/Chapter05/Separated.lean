@@ -10,7 +10,8 @@ theorem remark_5_1_6_discrete [Infinite X] (unit : UnitDiscrete X) :
     (∀ A : Set X, IsClosed A ∧ IsBounded A) ∧
     FailsFiniteSubcover univ (fun x : X => {x}) ∧ ¬CompactSpace X := by
   have failure : FailsFiniteSubcover univ (fun x : X => {x}) := by
-    refine ⟨fun _ => example_2_1_6_iii unit _, by simp, fun indices cover => ?_⟩
+    refine ⟨fun _ => example_2_1_6_iii unit _, fun x _ => mem_iUnion.mpr ⟨x, rfl⟩,
+      fun indices cover => ?_⟩
     obtain ⟨x, missing⟩ := indices.exists_notMem
     exact missing (by simpa using cover (mem_univ x))
   refine ⟨fun A => ⟨isOpen_compl_iff.mp (example_2_1_6_iii unit _),
@@ -77,9 +78,10 @@ theorem remark_5_1_6_power (p : ℝ≥0∞) [Fact (1 ≤ p)] :
   have positive : 0 < p := one_pos.trans_le Fact.out
   obtain ⟨closed, failure⟩ := spacedCover (u := basis p) fun i j different => by
     rw [dist_eq_norm]
-    simpa [basis, lp.coeFn_sub, lp.single_apply_ne p j _ different] using
+    simpa [basis, lp.coeFn_sub, Pi.single_eq_of_ne different] using
       lp.norm_apply_le_norm positive.ne' (basis p i - basis p j) i
-  refine ⟨closed, (isBounded_closedBall (0 : PowerSpace ℝ p) 1).subset ?_, failure.notCompact⟩
+  refine ⟨closed, (isBounded_closedBall (x := (0 : PowerSpace ℝ p)) (r := 1)).subset ?_,
+    failure.notCompact⟩
   rintro _ ⟨i,rfl⟩
   simp [mem_closedBall, basis, lp.norm_single positive]
 abbrev NoncompactCoordinateVectors := @remark_5_1_6_power
@@ -105,7 +107,9 @@ theorem example_5_1_9_iii :
   refine ⟨impossible, fun bounded => ?_⟩
   obtain ⟨A, finite, covers⟩ := Metric.totallyBounded_iff.mp bounded
     (1 / Real.sqrt 2) (by positivity)
-  exact impossible ⟨A, finite, fun i => mem_iUnion₂.mp (covers (mem_range_self i))⟩
+  refine impossible ⟨A, finite, fun i => ?_⟩
+  obtain ⟨center, selected, near⟩ := mem_iUnion₂.mp (covers (mem_range_self i))
+  exact ⟨center, selected, mem_ball.mp near⟩
 abbrev AxisNetRequiresInfinitelyManyCenters := example_5_1_9_iii
 
 theorem p182_l10 : ¬TotallyBounded (univ : Set (PowerSpace ℝ 2)) :=
@@ -117,7 +121,7 @@ theorem equation_5_1 {u : ℕ → X} {x : X} (fails : ¬Tendsto u atTop (𝓝 x)
   rw [Metric.tendsto_atTop] at fails
   push Not at fails
   obtain ⟨δ, positive, often⟩ := fails
-  exact ⟨δ/2, half_pos positive, by simpa using often⟩
+  exact ⟨δ/2, half_pos positive, by rwa [show 2 * (δ/2) = δ by ring]⟩
 abbrev FailureOfConvergenceAtTwiceRadius := @equation_5_1
 
 theorem p184_l21 {u : ℕ → X} {x : X} (cauchy : CauchySeq u)
@@ -127,6 +131,7 @@ theorem p184_l21 {u : ℕ → X} {x : X} (cauchy : CauchySeq u)
   obtain ⟨N, close⟩ := Metric.cauchySeq_iff.mp cauchy ε positive
   obtain ⟨k, late, far⟩ := often N
   refine ⟨ε, positive, (finite_lt_nat N).subset fun m inside => ?_⟩
+  change m < N
   by_contra! later
   have near : dist (u m) x < ε := inside
   linarith [dist_triangle (u k) (u m) x, close k late m later]

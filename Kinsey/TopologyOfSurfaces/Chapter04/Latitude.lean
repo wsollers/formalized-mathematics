@@ -50,7 +50,7 @@ lemma polar_cap (a : ℝ) (ha : 0 ≤ a) (ha' : a < 1) (s : ℝ) (hs : s^2 = 1) 
       rw [mem_ball,dist_zero_right]
       nlinarith⟩
   have bound (z : ↥(ball (0 : ℂ) (latitude a))) : a^2 < 1 - normSq z.val := by
-    have hz : ‖z.val‖ < latitude a := by simpa [mem_ball] using z.property
+    have hz : ‖z.val‖ < latitude a := mem_ball_zero_iff.mp z.property
     rw [normSq_eq_norm_sq]
     nlinarith [norm_nonneg z.val]
   let g (z : ↥(ball (0 : ℂ) (latitude a))) : ↥{p : S | a < s*p.val.2} :=
@@ -92,14 +92,25 @@ theorem exercise_4_20_cylinder :
     change 1/2 < p.val.2 at hp
     change p.val.2 < -(1/2) at hq
     linarith
-  · simpa [upper] using polar_cap (1/2) (by norm_num) (by norm_num) 1 (by norm_num)
+  · have upperCap : upper (1/2) = {p : S | 1/2 < (1 : ℝ)*p.val.2} := by
+      ext p
+      simp [upper]
+    rw [upperCap]
+    exact polar_cap _ (by norm_num) (by norm_num) _ (by norm_num)
   · have h : lower (1/2) = {p : S | 1/2 < -1*p.val.2} := by
       ext p
       simp only [lower,mem_setOf_eq]
       constructor <;> intro h <;> linarith
     rw [h]
     exact polar_cap _ (by norm_num) (by norm_num) _ (by norm_num)
-  · have hc : Continuous zone := by unfold zone latitude; fun_prop
+  · have hc : Continuous zone := by
+      have heightContinuous : Continuous (fun p : Cylinder => p.2.val - 1/2) := by fun_prop
+      have radiusContinuous : Continuous (fun p : Cylinder => latitude (p.2.val - 1/2)) :=
+        (continuous_const.sub (heightContinuous.pow 2)).sqrt
+      have directionContinuous : Continuous (fun p : Cylinder => (p.1 : ℂ)) :=
+        continuous_subtype_val.comp continuous_fst
+      exact (((continuous_ofReal.comp radiusContinuous).mul directionContinuous).prodMk
+        heightContinuous).subtype_mk _
     refine ⟨(hc.isClosedEmbedding zone_inj).isEmbedding.toHomeomorph.trans
       (Homeomorph.setCongr ?_)⟩
     ext p

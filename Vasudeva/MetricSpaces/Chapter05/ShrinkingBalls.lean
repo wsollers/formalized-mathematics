@@ -74,7 +74,7 @@ theorem p185_l24 {u : ℕ → X} {x : X} (limit : Tendsto u atTop (𝓝 x))
     shrinking.eventually (gt_mem_nhds (half_pos positive))] with n near small
   intro y contained
   apply within
-  rw [mem_ball] at near contained ⊢
+  rw [mem_ball] at contained ⊢
   linarith [dist_triangle y (u n) x]
 abbrev ShrinkingBallsEnterLimitNeighborhood := @p185_l24
 

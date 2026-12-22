@@ -37,7 +37,7 @@ theorem definition_6_1_3 :
   intro test
   apply tendsto_def.mpr
   intro S neighborhood
-  obtain ⟨U, subset, opened, member⟩ := mem_nhds_iff.mp neighborhood
+  obtain ⟨U, subset, opened, member⟩ := _root_.mem_nhds_iff.mp neighborhood
   exact (test U opened member).mono fun _ inside => subset inside
 abbrev ConvergenceByOpenTails := @definition_6_1_3
 
@@ -143,11 +143,11 @@ theorem singletonTail : p102_l17 x z ↔ ∀ᶠ n in atTop, x n = z := by
   change _ ↔ ∀ᶠ n in atTop, x n ∈ ({z} : Set X)
   rw [← tailTest]
   refine exists_congr fun m => ⟨fun equality => equality.subset, fun subset => ?_⟩
-  have member : x m ∈ SequenceTail x m := mem_image_of_mem _ (mem_Ici_self _)
+  have member : x m ∈ SequenceTail x m := mem_image_of_mem x (mem_Ici.mpr (le_refl m))
   exact subset.antisymm (singleton_subset_iff.mpr ((mem_singleton_iff.mp (subset member)) ▸ member))
 
 theorem example_6_1_5 (constant : p102_l17 x z) : Tendsto x atTop (𝓝 z) :=
-  tendsto_const_nhds.congr' (singletonTail.mp constant).symm
+  tendsto_const_nhds.congr' ((singletonTail.mp constant).mono fun _ equal => equal.symm)
 abbrev SingletonTailForcesConvergence := @example_6_1_5
 
 theorem example_6_1_5_constant (z : X) :
@@ -187,7 +187,7 @@ theorem p103_l03 :
   refine ⟨fun _ => false, tendsto_const_nhds, ?_⟩
   apply tendsto_def.mpr
   intro S neighborhood
-  obtain ⟨U, subset, opened, member⟩ := mem_nhds_iff.mp neighborhood
+  obtain ⟨U, subset, opened, member⟩ := _root_.mem_nhds_iff.mp neighborhood
   have opened := (TopologicalSpace.isOpen_top_iff U).mp opened
   rcases opened with rfl | rfl
   · exact (notMem_empty _ member).elim
@@ -195,22 +195,19 @@ theorem p103_l03 :
 abbrev IndiscreteTwoPointSpaceAllowsTwoLimits := p103_l03
 
 theorem p103_l17 : ¬ ∃ z, convergesFor (example_1_1_7 ℝ).toSpace reciprocal z := by
-  have fixed : ∀ z, convergesFor (example_1_1_7 ℝ).toSpace reciprocal z →
-      ∀ᶠ n in atTop, reciprocal n = z := by
-    letI := (example_1_1_7 ℝ).toSpace
-    letI : DiscreteTopology ℝ := discreteTopology_iff_forall_isOpen.mpr
-      fun U => ((example_4_3_6 ℝ).2.2 U).2
-    exact fun _ limit => singletonTail.mp (example_6_1_6.mp limit)
   rintro ⟨z, limit⟩
-  have stable := fixed z limit
-  have zero := tendsto_nhds_unique (tendsto_const_nhds.congr' stable.symm) example_6_1_7
+  have tail := (@definition_6_1_3 ℝ (example_1_1_7 ℝ).toSpace reciprocal z).mp limit
+    {z} ((example_4_3_6 ℝ).2.2 {z}).2 (mem_singleton z)
+  have stable : ∀ᶠ n in atTop, reciprocal n = z := (tailTest (S := {z})).mp tail
+  have usualLimit : Tendsto reciprocal atTop (𝓝 z) := example_6_1_5 (singletonTail.mpr stable)
+  have zero := tendsto_nhds_unique usualLimit example_6_1_7
   obtain ⟨n, equal⟩ := stable.exists
   exact (show 0 < reciprocal n by unfold reciprocal; positivity).ne' (equal.trans zero)
 abbrev DiscreteRealMetricPreventsReciprocalConvergence := p103_l17
 
 theorem theorem_6_2_3 {first second : MetricSpace X} (same : TopologicallyEquivalent first second)
     (x : ℕ → X) (z : X) : convergesFor first x z ↔ convergesFor second x z :=
-  p071_l24 same (fun topology => letI := topology; Tendsto x atTop (𝓝 z))
+  p071_l24 same (fun topology => Tendsto x atTop (@nhds X topology z))
 abbrev TopologicallyEquivalentMetricsPreserveSequenceLimits := @theorem_6_2_3
 
 theorem exercise_6_15 : ∃ d : MetricSpace ℝ, ∃ z : ℝ, z ≠ 0 ∧ convergesFor d reciprocal z := by
@@ -225,8 +222,11 @@ theorem exercise_6_15 : ∃ d : MetricSpace ℝ, ∃ z : ℝ, z ≠ 0 ∧ conver
   have limit : Tendsto (permutation ∘ reciprocal) atTop (𝓝 (permutation (-1))) := by
     rw [image, show permutation (-1) = 0 by simp [permutation]]
     exact example_6_1_7
-  exact (Metric.tendsto_nhds.mpr (Metric.tendsto_nhds.mp limit) :
-    letI := d; Tendsto reciprocal atTop (𝓝 (-1)))
+  refine (@theorem_6_1_2_iv ℝ d reciprocal (-1)).mpr ?_
+  intro radius positive
+  rw [tailTest]
+  have near := Metric.tendsto_nhds.mp limit radius positive
+  exact near
 abbrev SwappingZeroAndMinusOneMovesTheReciprocalLimit := exercise_6_15
 
 end OSearcoid.MetricSpaces.Chapter06

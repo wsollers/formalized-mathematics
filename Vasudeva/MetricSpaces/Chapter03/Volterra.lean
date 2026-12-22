@@ -28,11 +28,10 @@ lemma integralStep (regular : Continuous w) (primitive : ∀ t, HasDerivAt G (w 
   have continuous := continuous_iff_continuousAt.mpr (fun s => (primitive s).continuousAt)
   have derivative (s : ℝ) :
       HasDerivAt (fun y => G y^(n+1)/(n+1).factorial) (G s^n / n.factorial * w s) s := by
-    convert ((primitive s).pow (n+1)).div_const ((n+1).factorial:ℝ) using 1
-    rw [Nat.factorial_succ]
+    apply (((primitive s).pow (n+1)).div_const ((n+1).factorial:ℝ)).congr_deriv
+    rw [Nat.factorial_succ, Nat.add_sub_cancel]
     push_cast
-    simp only [Nat.add_sub_cancel]
-    field_simp; ring
+    field_simp <;> ring
   have result := intervalIntegral.integral_eq_sub_of_hasDerivAt
     (a := 0) (b := t) (fun s _ => derivative s)
     (((continuous.pow n).div_const _).mul regular |>.intervalIntegrable _ _)

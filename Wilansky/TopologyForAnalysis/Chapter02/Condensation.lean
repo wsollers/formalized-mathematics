@@ -15,7 +15,7 @@ def problem_2_5_201_condensation (S : Set X) := {x | ∀ N ∈ 𝓝 x, ¬ (N ∩
 abbrev CondensationPoints := @problem_2_5_201_condensation
 abbrev problem_2_5_201_self (S : Set X) := Preperfect S
 abbrev SelfDense := @problem_2_5_201_self
-theorem problem_2_5_201_perfect (S : Set X) : Perfect S ↔ IsClosed S ∧ SelfDense S := perfect_def
+theorem problem_2_5_201_perfect (S : Set X) : Perfect S ↔ IsClosed S ∧ SelfDense S := perfect_def S
 abbrev PerfectSetCriterion := @problem_2_5_201_perfect
 
 private theorem condensationClosed (S : Set X) : IsClosed (CondensationPoints S) := by
@@ -29,7 +29,7 @@ private theorem condensationClosed (S : Set X) : IsClosed (CondensationPoints S)
   exact mem_of_superset (opened.mem_nhds inside) fun y member condenses =>
     condenses N (mem_of_superset (opened.mem_nhds member) included) small
 
-private theorem countableExceptions [TopologicalSpace.SecondCountableTopology X] (S : Set X) :
+private theorem countableExceptions [SecondCountableTopology X] (S : Set X) :
     (S \ CondensationPoints S).Countable := by
   obtain ⟨basis,countable,_,generates⟩ := TopologicalSpace.exists_countable_basis X
   let sparse := {U ∈ basis | (U ∩ S).Countable}

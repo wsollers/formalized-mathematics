@@ -10,10 +10,8 @@ open scoped Topology ENNReal
 def definition_2_4_9 (A : Set ℝ) := ∃ F : ℕ → Set ℝ, (∀ n, IsClosed (F n)) ∧ A = ⋃ n, F n
 abbrev CountableClosedUnion := definition_2_4_9
 
-theorem example_2_4_10_i {F : Set ℝ} (closed : IsClosed F) : CountableClosedUnion F := by
-  refine ⟨fun n => if n = 0 then F else ∅, fun n => ?_, ?_⟩
-  · split <;> exacts [closed, isClosed_empty]
-  · ext x; simp
+theorem example_2_4_10_i {F : Set ℝ} (closed : IsClosed F) : CountableClosedUnion F :=
+  ⟨fun _ => F, fun _ => closed, by simp⟩
 abbrev ClosedSetsAreFSigma := @example_2_4_10_i
 theorem example_2_4_10_ii : CountableClosedUnion rationalPoints := by
   obtain ⟨u, enumerates⟩ := example_2_3_13_i.2.2.1.exists_eq_range
@@ -91,8 +89,8 @@ theorem p103_l23_counterexample :
       rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩
       unfold f; split_ifs <;> norm_num [Real.dist_eq]
     rw [ENNReal.ofReal_one] at bound
-    exact (biInf_le ediam (show range f ∈ (𝓝 (0 : ℝ)).map f from
-      Eventually.of_forall fun x => mem_range_self x)).trans bound
+    have covers : range f ∈ (𝓝 (0 : ℝ)).map f := range_mem_map
+    exact (biInf_le ediam covers).trans bound
 abbrev SingleJumpWidth := p103_l23_counterexample
 
 def oscillationLevel (f : ℝ → ℝ) (n : ℕ) :=
@@ -110,9 +108,11 @@ theorem theorem_2_4_13 (f : ℝ → ℝ) :
     simp only [definition_2_4_11_point, iInf_lt_iff] at small
     obtain ⟨a, b, contains, bound⟩ := small
     refine mem_of_superset (isOpen_Ioo.mem_nhds contains) fun y inside => ?_
+    change ¬ENNReal.ofReal (stepRadius n) ≤ oscillation f y
     apply not_le.mpr
     rw [definition_2_4_11_point]
-    exact (iInf_le_of_le a (iInf_le_of_le b (iInf_le _ inside))).trans_lt bound
+    refine lt_of_le_of_lt ?_ bound
+    exact iInf_le_of_le a (iInf_le_of_le b (iInf_le _ inside))
   have union : {x | ¬ContinuousAt f x} = ⋃ n, oscillationLevel f n := by
     ext x
     simp only [mem_setOf_eq, ← proposition_2_4_12, mem_iUnion, oscillationLevel]

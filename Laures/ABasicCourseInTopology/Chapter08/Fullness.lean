@@ -72,7 +72,7 @@ theorem theorem_8_4_2 (f : P.total → Q.total) (overBase : ∀ x, Q.p (f x) = P
   have inChart : P.p x ∈ inverseBranch.source := (overBase x) ▸ localHomeomorphism.apply_self_mem_localInverseAt_source
   obtain ⟨U,neighborhood,pathConnected,contained⟩ := p118_l12.mp ‹LocallyPathConnectedSpace P.total› x _
     ((inverseBranch.open_source.preimage P.covering.continuous).mem_nhds inChart)
-  apply ((inverseBranch.continuousAt inChart).comp x P.covering.continuous.continuousAt).congr
+  apply ((inverseBranch.continuousAt inChart).comp P.covering.continuous.continuousAt).congr
   filter_upwards [neighborhood] with y nearby
   obtain ⟨joiningPath,pathStaysInside⟩ := pathConnected.joinedIn _ (mem_of_mem_nhds neighborhood) y nearby
   let projectedPath := joiningPath.map P.covering.continuous

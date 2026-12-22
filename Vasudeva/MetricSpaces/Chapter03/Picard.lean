@@ -44,7 +44,8 @@ theorem p147_l10 (start : x₀ ∈ Icc a b) (regular : ContinuousOn (uncurry f) 
       (M * |x.val - x₀|)^n / n.factorial * dist u v := by
   intro T
   induction n generalizing x with
-  | zero => simpa using (ContinuousMap.dist_apply_le_dist (f := u.val) (g := v.val) x)
+  | zero =>
+    simpa [Subtype.dist_eq] using (ContinuousMap.dist_apply_le_dist (f := u.val) (g := v.val) x)
   | succ n previous =>
     let first := T^[n] u
     let second := T^[n] v
@@ -67,7 +68,7 @@ theorem p147_l10 (start : x₀ ∈ Icc a b) (regular : ContinuousOn (uncurry f) 
       unfold factor
       push_cast
       rw [mul_pow]
-      exact le_of_eq (by field_simp; ring)
+      exact le_of_eq (by field_simp)
 abbrev PicardFactorialControl := @p147_l10
 
 def picardConclusion (start : x₀ ∈ Icc a b) (regular : ContinuousOn (uncurry f) (Icc a b ×ˢ J))
@@ -139,7 +140,7 @@ theorem p146_l19_counterexample :
       ¬0 < min (1:ℝ) (1/0) := by
   intro I field
   refine ⟨continuousOn_const, fun _ _ _ _ _ _ => by simp [field], ⟨?_, ?_⟩, by norm_num⟩
-  · rintro _ ⟨p, _, rfl⟩; simp [field]
+  · rintro _ ⟨p, _, rfl⟩; simp [field, Function.uncurry]
   · intro bound upper
     exact upper ⟨(0,0), by norm_num [I], by simp [field]⟩
 abbrev ZeroFieldRadiusException := p146_l19_counterexample
@@ -195,7 +196,8 @@ theorem theorem_3_7_12 (width : 0 < a) (height : 0 < b) (positive : 0 < M)
     p146_l11 width height (p146_l14 width height regular).isLUB
   have subset : I ⊆ Icc (x₀-a) (x₀+a) := Icc_subset_Icc (by linarith) (by linarith)
   have continuous := regular.mono (prod_mono subset (Subset.refl J))
-  exact ⟨pos, start, continuous, stable, solvePicard start ⟨by linarith, by linarith⟩
+  have initial : y₀ ∈ J := ⟨by linarith, by linarith⟩
+  exact ⟨pos, start, continuous, stable, solvePicard start initial
     isClosed_Icc continuous stable positive (fun t inside => bound t (subset inside))⟩
 abbrev RectangularPicard := @theorem_3_7_12
 

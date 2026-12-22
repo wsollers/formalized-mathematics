@@ -15,7 +15,7 @@ lemma fold_fiber (p q : Cylinder) :
     foldBand p = foldBand q ↔ p.2 = q.2 ∧
       (p.1 = q.1 ∨ (p.2 = 1 ∧ p.1 = -q.1)) := by
   have norm (r : Cylinder) : ‖(foldBand r).2‖ = 1-r.2.val := by
-    simp [foldBand,norm_mul,Circle.norm_coe,Complex.norm_real,
+    simp only [foldBand,norm_mul,Circle.norm_coe,mul_one,Complex.norm_real,
       Real.norm_of_nonneg (sub_nonneg.mpr r.2.property.2)]
   constructor
   · intro h
@@ -111,7 +111,7 @@ theorem p072_l15 :
   ext x
   obtain ⟨⟨s,t⟩,rfl⟩ := mobius_surj x
   have norm : ‖(sweep (s,t)).2‖ = |2*t.val-1| := by
-    simp [sweep,height,norm_mul,Circle.norm_coe,Complex.norm_real,Real.norm_eq_abs]
+    simp only [sweep,height,norm_mul,Circle.norm_coe,mul_one,Complex.norm_real,Real.norm_eq_abs]
   constructor
   · rintro ⟨z,h⟩
     have he : foldBand (z,0) = sweep (s,t) := congrArg Subtype.val h

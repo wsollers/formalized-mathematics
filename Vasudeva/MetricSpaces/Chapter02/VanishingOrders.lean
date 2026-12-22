@@ -58,8 +58,9 @@ private lemma locallyStratified (chain : ∀ n, DerivativeChain F n)
       intro y belongs i order
       rcases order.eq_or_lt with equal | greater
       · subst i
-        exact (intervalConstant chain (J := J) inferInstance inter_subset_left _
-          (fun z hz => top z hz _ le_rfl) belongs inside).trans (member.2.2 _ (by omega))
+        exact (intervalConstant chain (J := J) inferInstance inter_subset_left (k+1+d)
+          (fun z hz => top z hz _ le_rfl) belongs inside).trans
+          (member.2.2 (k+1+d) (Nat.le_add_right (k+1) d))
       · exact top y belongs i greater
   have zeros := lower n (uniform n (by omega))
   apply mem_interior.mpr
@@ -82,11 +83,11 @@ private lemma topReachesSingular (chain : ∀ n, DerivativeChain F n)
   let indices := {j | F j y ≠ 0}
   have finite : indices.Finite := (finite_Iio n).subset
     (fun j value => lt_of_not_ge fun later => value (bound j later))
-  obtain ⟨k, value, last⟩ := finite.exists_max_image id ⟨i, nonzero⟩
+  obtain ⟨k, value, last⟩ := Set.exists_max_image indices id finite ⟨i, nonzero⟩
   have atTop : y ∈ stratum F k (F k y) := by
     refine ⟨within point, rfl, fun j later => ?_⟩
     by_contra nonzero'
-    exact (not_le.mpr later) (last j nonzero')
+    exact (show k < j from later).not_ge (last j nonzero')
   let S := stratum F k (F k y)
   have closed : IsClosed S := by
     let layer := fun j c => segment ∩ (F j ⁻¹' ({c} : Set ℝ))

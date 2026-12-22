@@ -23,7 +23,7 @@ theorem p177_l09 (G A : Type*) [Group G] [Finite G] [Finite A] [Nontrivial A]
       obtain ⟨a,b,distinct⟩ := exists_pair_ne A
       exact ⟨⟨a,one_smul _ _⟩,⟨b,one_smul _ _⟩,fun e => distinct (congrArg Subtype.val e)⟩
   rw [sum_card_fixedBy_eq_card_orbits_mul_card_group,Fintype.card_eq_one_iff.mpr
-    ⟨Classical.arbitrary _,fun _ => Subsingleton.elim _ _⟩] at strictCount
+    ⟨Quotient.mk (orbitRel G A) (Classical.arbitrary A),fun _ => Subsingleton.elim _ _⟩] at strictCount
   simp at strictCount
 abbrev TransitiveDerangement := p177_l09
 
@@ -43,9 +43,12 @@ theorem exercise_8_3_141 {B X : Type*} [TopologicalSpace B] [TopologicalSpace X]
   obtain ⟨γ⟩ := g
   refine ⟨γ,fun x l projectsToLoop => ?_⟩
   have overBase : p x = b := by simpa using congrFun projectsToLoop 0
-  apply noFixedPoint ⟨x,overBase⟩
+  let sheet : Fiber p b := ⟨x,overBase⟩
+  apply noFixedPoint sheet
+  change coveringMap.monodromy (.mk γ) sheet = sheet
   apply coveringMap.monodromy_eq_of_map_eq (.mk l)
   rw [← Path.Homotopic.Quotient.mk_cast]
-  exact congrArg Path.Homotopic.Quotient.mk (Path.ext projectsToLoop)
+  apply congrArg Path.Homotopic.Quotient.mk
+  exact Path.ext projectsToLoop
 abbrev NoClosedLiftAnywhere := @exercise_8_3_141
 end Laures.ABasicCourseInTopology.Chapter08

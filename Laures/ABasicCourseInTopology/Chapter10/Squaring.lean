@@ -90,7 +90,7 @@ lemma pairsAgree (first second : RootChart) (left : BranchValues first)
   constructor
   · intro equality
     exact eq_of_heq (TopCat.Presheaf.EtaleSpace.mk.inj equality).2
-  · exact congrArg (TopCat.Presheaf.EtaleSpace.mk point)
+  · exact congrArg (TopCat.Presheaf.EtaleSpace.mk (F := pushed) point)
 
 def composeSquare : functions.presheaf ⟶ pushed where
   app _ := ↾fun value =>
@@ -115,7 +115,8 @@ abbrev SquareDirectImageOnRootSets := exercise_10_3_169_direct
 
 def exercise_10_3_169_directSpace :
     Quotient (Setoid.ker pairGerm) ≃ₜ EtaleSpace pushed :=
-  pairQuotient.homeomorph
+  IsQuotientMap.homeomorph (f := (⟨pairGerm,pairQuotient.continuous⟩ : C(PairAtlas,EtaleSpace pushed)))
+    pairQuotient
 abbrev SquareDirectImageSpaceByRootPairs := exercise_10_3_169_directSpace
 
 def exercise_10_3_169_inverse : pulled ≅ functions := by
@@ -161,8 +162,9 @@ def exercise_10_3_169_inverse : pulled ≅ functions := by
           (fun point : image => inSource point.property)).subtype_mk _)⟩
     refine ⟨family.germ image (square root) ⟨root, contains, rfl⟩ descended, ?_⟩
     rw [generated]
-    apply family.germ_ext patch contains (homOfLE (fun test inside => ⟨test, inside, rfl⟩))
-      (homOfLE inf_le_left)
+    have inPreimage : patch ≤ (Opens.map square).obj image :=
+      fun test inside => ⟨test, inside, rfl⟩
+    apply family.germ_ext patch contains (homOfLE inPreimage) (homOfLE inf_le_left)
     apply Subtype.ext
     funext test
     exact congrArg value.val (Subtype.ext (recovers test))

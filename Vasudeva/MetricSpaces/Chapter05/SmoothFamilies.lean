@@ -75,15 +75,14 @@ theorem p207_l12 (jet : AnchoredJet f g h) (x : UnitSegment) :
     have member : t ∈ UnitSegment := ⟨inside.1.le, inside.2.le.trans x.property.2⟩
     have neighborhood : UnitSegment ∈ 𝓝 t :=
       Icc_mem_nhds inside.1 (inside.2.trans_le x.property.2)
-    convert ((jet.first t member).hasDerivAt neighborhood).add
+    have derivative := ((jet.first t member).hasDerivAt neighborhood).add
       (((hasDerivAt_id' t).const_sub x.val).mul ((jet.second t member).hasDerivAt neighborhood))
-      using 1
+    apply derivative.congr_deriv
     ring
   have weightSlope (t : ℝ) (_ : t ∈ Ioo 0 x.val) :
       HasDerivAt weight (-2*(x.val-t)) t := by
-    convert ((hasDerivAt_id' t).const_sub x.val).pow 2 using 1
-    norm_num
-    ring
+    apply (((hasDerivAt_id' t).const_sub x.val).pow 2).congr_deriv
+    norm_num <;> ring
   obtain ⟨t, inside, identity⟩ := exists_ratio_hasDerivAt_eq_ratio_slope
     remainder (fun t => (x.val-t)*h t) positive regular slope weight
       (fun t => -2*(x.val-t)) (by unfold weight; fun_prop) weightSlope
