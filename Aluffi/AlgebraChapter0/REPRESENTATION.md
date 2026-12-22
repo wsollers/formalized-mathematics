@@ -32,3 +32,7 @@ A domain has both `CommRing` and `IsDomain`. UFD and PID hypotheses add `UniqueF
 ## VI · MatricesAndBases
 
 A basis can be indexed by a subtype of the vector space, with its inclusion as the vector family. Matrices use arbitrary finite row and column types, so the zero-size case is not excluded. Row rank is column rank of the transpose. The adjoint in the cofactor formula is the adjugate, not a Hilbert space adjoint. A finite presentation concerns generators and relations, not finite cardinality.
+
+## VII · FieldTowers
+
+The inclusions of a tower are `Algebra` instances compatible via `IsScalarTower`. The field degree is `Module.finrank` only in the presence of finiteness; a finitely generated algebra is not initially assumed module finite. The chapter uses Galois for finite extensions; the library’s `IsGalois` alone does not impose finiteness. Subgroups are ordered dually in the correspondence. The complex closure theorem recurs here with a different source argument, not a second library axiom.
