@@ -23,6 +23,7 @@ is claimed for an open item. See [the ledger](coverage/manifest.json) and
 | 11 | 269–294 | [ProjectiveCoordinates](Chapter11/ProjectiveCoordinates.lean) | 4 | 1 | 76 |
 | 12 | 295–323 | [Groups](Chapter12/Groups.lean) | 7 | 1 | 156 |
 | 13 | 324–349 | [GroupPresentations](Chapter13/GroupPresentations.lean) | 7 | 0 | 87 |
-| **Total** | |  | 94 | 14 | 1499 |
+| 14 | 350–375 | [Torsion](Chapter14/Torsion.lean) | 4 | 1 | 130 |
+| **Total** | |  | 98 | 15 | 1629 |
 
-Next: chapter 14, PDF 350.
+Next: chapter 15, PDF 376.

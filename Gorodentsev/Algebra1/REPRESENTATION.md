@@ -60,3 +60,7 @@ Group maps use the bundled type `G →* H`. The right regular action uses multip
 ## 13 · GroupPresentations
 
 The free group lift retains the actual homomorphism and uniqueness. Group order is `Nat.card`. Nontriviality is necessary for the center conclusion, and Sylow indices give the prime-free part of the finite group order. Simplicity uses cardinality at least five.
+
+## 14 · Torsion
+
+Torsion over a domain means annihilation by a nonzero scalar. `Submodule.torsion` uses non-zero-divisors, identified with nonzero elements here. Free-module rank is cardinal-valued, and the inequality in a finite-rank ambient module uses `finrank`.
