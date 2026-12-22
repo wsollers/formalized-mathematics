@@ -106,27 +106,31 @@ private theorem newRing (p : Space) {earlier : Set RingData} (small : earlier.Co
   let ring : RingData := ⟨p,slope,scale,fun zero => avoids (.inl zero)⟩
   refine ⟨ring,anchorMember ring,fun old member => disjoint_left.mpr ?_⟩
   intro q onNew onOld
-  have different : q ≠ ring.anchor := fun same => newPoint old member (same ▸ onOld)
+  have different : q ≠ ring.anchor := by
+    intro same
+    change q = p at same
+    exact newPoint old member (same ▸ onOld)
   exact avoids (.inr ⟨q,mem_iUnion₂.mpr ⟨old,member,onOld,(location onNew).1⟩,
     determinesScale onNew different⟩)
 
-private def previous {p : Space} [LinearOrder Space]
-    (past : ∀ q, q < p → Option RingData) : Set RingData :=
-  {ring | ∃ q, ∃ h : q < p, past q h = some ring}
+-- The recursion follows the chosen well-order, not the coordinatewise order on triples.
+private def previous (order : LinearOrder Space) {p : Space}
+    (past : ∀ q, order.lt q p → Option RingData) : Set RingData :=
+  {ring | ∃ q, ∃ h : order.lt q p, past q h = some ring}
 
-private theorem stage [LinearOrder Space] (p : Space) (small : (Iio p).Countable)
-    (past : ∀ q, q < p → Option RingData) :
+private theorem stage (order : LinearOrder Space) (p : Space)
+    (small : {q | order.lt q p}.Countable) (past : ∀ q, order.lt q p → Option RingData) :
     ∃ result : Option RingData,
-      (result = none → ∃ old ∈ previous past, p ∈ trace old) ∧
+      (result = none → ∃ old ∈ previous order past, p ∈ trace old) ∧
       ∀ ring, result = some ring → p ∈ trace ring ∧
-        ∀ old ∈ previous past, Disjoint (trace ring) (trace old) := by
-  by_cases covered : ∃ old ∈ previous past, p ∈ trace old
+        ∀ old ∈ previous order past, Disjoint (trace ring) (trace old) := by
+  by_cases covered : ∃ old ∈ previous order past, p ∈ trace old
   · exact ⟨none,fun _ => covered,by simp⟩
   haveI := small.to_subtype
-  have few : (previous past).Countable := by
-    apply ((countable_range (fun q : Iio p => past q.val q.property)).preimage
+  have few : (previous order past).Countable := by
+    apply ((countable_range (fun q : {q // order.lt q p} => past q.val q.property)).preimage
       (show Function.Injective (some : RingData → Option RingData) from
-        fun _ _ equal => Option.some.inj equal).injOn).mono
+        fun _ _ equal => Option.some.inj equal)).mono
     rintro old ⟨q,less,hit⟩
     exact ⟨⟨q,less⟩,hit⟩
   obtain ⟨ring,hit,apart⟩ := newRing p few (fun old member inRing => covered ⟨old,member,inRing⟩)
@@ -136,21 +140,22 @@ private theorem stage [LinearOrder Space] (p : Space) (small : (Iio p).Countable
   exact ⟨hit,apart⟩
 
 theorem problem_10_2_204 (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
-    ∃ parts : Set (Set (ℝ × ℝ × ℝ)), ⋃₀ parts = univ ∧ parts.PairwiseDisjoint id ∧
+    ∃ parts : Set (Set (ℝ × ℝ × ℝ)), ⋃₀ parts = Set.univ ∧ parts.PairwiseDisjoint id ∧
       ∀ part ∈ parts, ∃ e : Circle → ℝ × ℝ × ℝ, IsEmbedding e ∧ range e = part := by
   classical
   obtain ⟨order,founded,smaller⟩ := problem_10_2_202 Space
-  have small (p : Space) : (Iio p).Countable := by
+  have spaceSize : #Space = 𝔠 := by simp [Space,mk_prod,mk_real,continuum_mul_self]
+  have small (p : Space) : {q | order.lt q p}.Countable := by
     rw [countable_iff_lt_aleph_one,← ch]
-    exact (smaller p).trans_eq (by simp [Space,mk_prod,mk_real,continuum_mul_self])
-  let step := fun p past => (stage p (small p) past).choose
-  let select := wellFounded_lt.fix (C := fun _ : Space => Option RingData) step
+    exact (smaller p).trans_eq spaceSize
+  let step := fun p past => (stage order p (small p) past).choose
+  let select := founded.wf.fix (C := fun _ : Space => Option RingData) step
   have rule (p : Space) : select p = step p (fun q _ => select q) :=
-    WellFounded.fix_eq _ _ _
+    founded.wf.fix_eq step p
   let parts := {A : Set Space | ∃ p ring, select p = some ring ∧ trace ring = A}
   refine ⟨parts,eq_univ_of_forall ?_,?_,?_⟩
   · intro p
-    have data := (stage p (small p) (fun q _ => select q)).choose_spec
+    have data := (stage order p (small p) (fun q _ => select q)).choose_spec
     cases result : select p with
     | none =>
       obtain ⟨old,⟨q,_,chosen⟩,member⟩ := data.1 ((rule p).symm.trans result)
@@ -159,11 +164,11 @@ theorem problem_10_2_204 (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
       exact mem_sUnion.mpr ⟨_,⟨p,ring,result,rfl⟩,
         (data.2 ring ((rule p).symm.trans result)).1⟩
   · rintro _ ⟨p,left,first,rfl⟩ _ ⟨q,right,second,rfl⟩ distinct
-    have separates {a b : Space} {r s : RingData} (less : a < b)
+    have separates {a b : Space} {r s : RingData} (less : order.lt a b)
         (ra : select a = some r) (sb : select b = some s) : Disjoint (trace s) (trace r) :=
-      ((stage b (small b) (fun c _ => select c)).choose_spec.2 s
+      ((stage order b (small b) (fun c _ => select c)).choose_spec.2 s
         ((rule b).symm.trans sb)).2 r ⟨a,less,ra⟩
-    rcases lt_trichotomy p q with before | same | before
+    rcases @lt_trichotomy Space order p q with before | same | before
     · exact (separates before first second).symm
     · subst q
       exact (distinct (congrArg trace (Option.some.inj (first.symm.trans second)))).elim

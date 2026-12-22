@@ -67,8 +67,8 @@ theorem problem_10_1_201_unique [T0Space X] {a b : BaseCode X}
     obtain ⟨i, within⟩ := q.refines V near
     rw [← same i] at within
     exact mem_of_superset ((p.neighborhoods i).2.mem_nhds (p.neighborhoods i).1) within
-  have center := (inseparable_iff_nhds_eq.mpr
-    (le_antisymm (forward equal) (forward fun i => (equal i).symm))).eq
+  have center : a.center = b.center := nhds_injective
+    (le_antisymm (forward equal) (forward fun i => (equal i).symm))
   have entries := funext equal
   cases a; cases b; cases center; cases entries; rfl
 abbrev ShrinkingCodeDeterminesCenter := @problem_10_1_201_unique
@@ -139,7 +139,8 @@ theorem problem_10_1_201 :
   · intro a U near
     obtain ⟨n, inside⟩ := a.refines U near
     rw [← problem_10_1_201_image a n] at inside
-    exact mem_of_superset (ball_mem_nhds a (reciprocalPositive n)) (image_subset_iff.mp inside)
+    exact mem_map.mpr (mem_of_superset (ball_mem_nhds a (reciprocalPositive n))
+      (image_subset_iff.mp inside))
   · intro a U near
     obtain ⟨r, positive, small⟩ := Metric.mem_nhds_iff.mp (mem_map.mp near)
     obtain ⟨n, below⟩ := smallReciprocal positive
