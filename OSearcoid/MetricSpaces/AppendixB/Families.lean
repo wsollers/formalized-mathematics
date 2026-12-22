@@ -24,7 +24,7 @@ abbrev CartesianPower := @p276_l12
 def p276_l14 (X : Type*) : OrderedTuple 1 X ≃ X where
   toFun tuple := tuple 0
   invFun x _ := x
-  left_inv tuple := funext fun i => congrArg tuple (Subsingleton.elim _ i)
+  left_inv tuple := funext fun i => congrArg tuple (Fin.eq_zero i).symm
   right_inv _ := rfl
 abbrev OneCoordinateProduct := p276_l14
 

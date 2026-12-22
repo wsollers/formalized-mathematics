@@ -84,7 +84,7 @@ lemma edge_open (k : Fin G.strokes) {s : Set ℝ} (hs : IsOpen s) :
       exact hs
     · have he : edge (G := G) j ⁻¹' (edge k '' s) = ∅ := by
         ext
-        simp [h.symm]
+        simp [Ne.symm h]
       rw [he]
       exact isOpen_empty
   · rintro i ⟨t, _, h⟩

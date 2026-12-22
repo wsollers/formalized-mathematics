@@ -62,9 +62,8 @@ theorem p289_l13 (A B : Set V) (a : V) (c : K) :
     c • B = (fun b => c • b) '' B ∧
     {a} + c • B = (fun b => a + c • b) '' B := by
   refine ⟨rfl, add_comm _ _, rfl, ?_⟩
-  ext x
-  change (∃ y ∈ ({a} : Set V), ∃ z ∈ (fun b => c • b) '' B, y + z = x) ↔ _
-  simp [mem_image]
+  change image2 (· + ·) {a} ((fun b => c • b) '' B) = _
+  rw [image2_singleton_left, image_image]
 abbrev VectorSetSumsScalingsAndTranslations := @p289_l13
 end
 

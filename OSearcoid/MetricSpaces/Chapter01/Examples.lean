@@ -58,11 +58,9 @@ theorem example_1_1_18 : IsMetric endpointGap ∧
     rw [formula]
     exact pullMetric (metricDist _) Subtype.val Subtype.val_injective
   intro a b equal
-  have leftA : a.val.1 ∈ Set.Icc b.val.1 b.val.2 := equal ▸ Set.left_mem_Icc.mpr a.property
-  have rightA : a.val.2 ∈ Set.Icc b.val.1 b.val.2 := equal ▸ Set.right_mem_Icc.mpr a.property
-  have leftB : b.val.1 ∈ Set.Icc a.val.1 a.val.2 := equal.symm ▸ Set.left_mem_Icc.mpr b.property
-  have rightB : b.val.2 ∈ Set.Icc a.val.1 a.val.2 := equal.symm ▸ Set.right_mem_Icc.mpr b.property
-  exact Subtype.ext (Prod.ext (le_antisymm leftB.1 leftA.1) (le_antisymm rightA.2 rightB.2))
+  change Set.Icc a.val.1 a.val.2 = Set.Icc b.val.1 b.val.2 at equal
+  obtain ⟨left, right⟩ := (Set.Icc_eq_Icc_iff a.property).mp equal
+  exact Subtype.ext (Prod.ext left right)
 abbrev ClosedIntervalMetric := example_1_1_18
 
 theorem p026_l29 : endpointGap ⟨(0.5, 2.2), by norm_num⟩ ⟨(1.5, 2.8), by norm_num⟩ = 1 := by

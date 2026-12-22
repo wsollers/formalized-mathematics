@@ -109,7 +109,7 @@ private theorem tailSupremum {K : Type*} [ConditionallyCompleteLinearOrder K]
   intro a bound
   obtain ⟨n, later⟩ := eventually_atTop.1 (show ∀ᶠ n in atTop, x n ≤ a from bound)
   refine (csInf_le (bounded.mono peakCandidate) (show sSup (x '' Ici n) ∈ peaks from
-    mem_range_self n)).trans (csSup_le ⟨x n, mem_image_of_mem _ le_rfl⟩ ?_)
+    mem_range_self n)).trans (csSup_le ⟨x n, mem_image_of_mem x self_mem_Ici⟩ ?_)
   rintro _ ⟨k, after, rfl⟩
   exact later k after
 

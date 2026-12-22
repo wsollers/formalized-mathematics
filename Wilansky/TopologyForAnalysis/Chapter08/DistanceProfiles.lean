@@ -4,6 +4,7 @@ import Mathlib.Topology.MetricSpace.Kuratowski
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Chapter08
 open Set Topology TopologicalSpace BoundedContinuousFunction lp
+open scoped ENNReal
 variable {M : Type*} [PseudoMetricSpace M]
 
 theorem p165_l05 {X : Type*} [TopologicalSpace X] (f g : X →ᵇ ℝ) :
@@ -59,7 +60,8 @@ theorem problem_8_2_104 {D : Set M} (dense : Dense D) (z x y : M) :
     dist (RestrictedProfile D z x) (RestrictedProfile D z y) = dist x y := by
   rw [← example_8_2_1 z x y]
   apply le_antisymm
-  · exact (BoundedContinuousFunction.dist_le dist_nonneg).mpr fun t => dist_coe_le_dist t.val
+  · exact (BoundedContinuousFunction.dist_le dist_nonneg).mpr fun t =>
+      dist_coe_le_dist (f := DistanceProfile z x) (g := DistanceProfile z y) t.val
   · apply (BoundedContinuousFunction.dist_le dist_nonneg).mpr
     let bound := dist (RestrictedProfile D z x) (RestrictedProfile D z y)
     have closed := isClosed_le ((DistanceProfile z x).continuous.dist

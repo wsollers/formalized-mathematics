@@ -71,8 +71,8 @@ abbrev SignOnSummands := @p051_l13
 theorem theorem_3_1_2_counterexample :
     ¬ ConnectedBySums Empty ∧ (∀ s : Set Empty, IsClopen s → s = ∅ ∨ s = univ) ∧
       DiscreteTest Empty ∧ (∀ f : Empty → Bool, Continuous f → ∀ x y, f x = f y) :=
-  ⟨fun h => h.1.elim nofun,fun s _ => Or.inl (eq_empty_of_forall_notMem fun x => nomatch x),
-    fun _ _ _ _ _ x => nomatch x, fun _ _ x => nomatch x⟩
+  ⟨fun h => h.1.elim nofun,fun s _ => Or.inl (eq_empty_of_forall_notMem fun x => Empty.elim x),
+    by intro D _ _ f hf x; exact Empty.elim x, fun _ _ x => Empty.elim x⟩
 abbrev EmptyPassesAllTests := theorem_3_1_2_counterexample
 
 theorem theorem_3_1_2_corrected [Nonempty X] :
@@ -80,7 +80,8 @@ theorem theorem_3_1_2_corrected [Nonempty X] :
     (ConnectedBySums X ↔ DiscreteTest X) ∧
     (ConnectedBySums X ↔ ∀ f : X → Bool, Continuous f → ∀ x y, f x = f y) := by
   have h : ConnectedBySums X ↔ PreconnectedSpace X :=
-    sums_iff.trans ⟨fun h => h.toPreconnectedSpace, fun h => ⟨h, inferInstance⟩⟩
+    sums_iff.trans ⟨fun h => h.toPreconnectedSpace,
+      fun h => { toPreconnectedSpace := h, toNonempty := inferInstance }⟩
   refine ⟨h.trans preconnectedSpace_iff_clopen, h.trans ⟨?_,?_⟩, h.trans ⟨?_,?_⟩⟩
   · intro hc D _ _ f hf
     exact p051_l09 f hf
@@ -91,7 +92,7 @@ abbrev TestsForConnectedness := @theorem_3_1_2_corrected
 
 theorem p051_l18 : TopologicalProperty ConnectedSpace :=
   fun e => e.connectedSpace_iff
-abbrev ConnectivityInvariant := p051_l18
+abbrev ConnectivityInvariant := @p051_l18
 
 abbrev p051_l21 (I : Set ℝ) := I.OrdConnected
 abbrev RealInterval := p051_l21
@@ -126,7 +127,7 @@ abbrev IntervalImage := @p052_l10
 theorem corollary_3_1_6_counterexample :
     ∃ Z : Empty → Set ℝ, (∀ i, IsConnected (Z i)) ∧
       (∀ i j, (Z i ∩ Z j).Nonempty) ∧ ¬ IsConnected (⋃ i, Z i) :=
-  ⟨fun _ => univ,fun i => nomatch i,fun i => nomatch i,by
+  ⟨fun _ => univ,fun i => Empty.elim i,fun i => Empty.elim i,by
     simpa using example_3_1_3_counterexample.2⟩
 abbrev EmptyUnion := corollary_3_1_6_counterexample
 

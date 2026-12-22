@@ -27,7 +27,8 @@ def figure_8_1 (U : Set B) (F : Type*) [TopologicalSpace F] [DiscreteTopology F]
   invFun z := (z.2,z.1)
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := continuous_prod_of_discrete_right.mpr fun _ => continuous_sigmaMk
+  continuous_toFun := continuous_prod_of_discrete_right.mpr fun i =>
+    continuous_sigmaMk (σ := fun _ : F => ↥U) (i := i)
   continuous_invFun := continuous_sigma_iff.mpr fun _ => continuous_id.prodMk continuous_const
 abbrev SheetsAsSum := @figure_8_1
 

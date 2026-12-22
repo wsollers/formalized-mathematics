@@ -2,6 +2,7 @@ import Mathlib.Topology.Metrizable.Uniformity
 
 noncomputable section
 open Set
+open scoped Topology
 namespace Copson.MetricSpaces.Chapter09
 
 variable {X Y : Type*}
@@ -66,7 +67,7 @@ abbrev OpenRegion := @p147_l20
 
 theorem p147_l23 (X : Type*) [MetricSpace X] :
     IsTopologyFamily {region : Set X | ∀ x ∈ region, ∃ radius > 0, Metric.ball x radius ⊆ region} :=
-  (p147_l19 _).mpr ⟨inferInstance, fun _ => Metric.isOpen_iff.symm⟩
+  (p147_l19 _).mpr ⟨inferInstance, fun region => (p147_l08 region).1.symm⟩
 abbrev MetricBallsDetermineTopology := p147_l23
 
 abbrev p147_l24 (X : Type*) [TopologicalSpace X] := TopologicalSpace.MetrizableSpace X

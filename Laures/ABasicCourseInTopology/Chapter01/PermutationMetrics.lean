@@ -31,7 +31,8 @@ theorem p017_l08 (i : Fin n) (w : List (Fin n)) :
   constructor
   · intro h
     have := congrArg List.length h
-    simp at this
+    simp only [List.length_cons] at this
+    omega
   · simp [actionOf, adjacent, ← mul_assoc]
 abbrev RedundantAdjacentPair := @p017_l08
 
@@ -57,6 +58,7 @@ private theorem inverse_le (σ : Perm (Fin (n+1))) : p017_l09 σ⁻¹ ≤ p017_l
   obtain ⟨w, hw, rfl⟩ := shortest σ
   have he : (actionOf w)⁻¹ = actionOf w.reverse := by
     simp [actionOf, List.prod_inv_reverse, List.map_reverse, Function.comp_def, adjacent]
+    rfl
   rw [he, ← hw]
   simpa using length_le w.reverse
 
@@ -65,11 +67,11 @@ private theorem length_metric {G : Type*} [Group G] (L : G → ℕ)
     (hm : ∀ a b, L (a*b) ≤ L a + L b) :
     definition_1_1_1 (fun a b => (L (a⁻¹*b) : ℝ)) := by
   refine ⟨fun _ _ => Nat.cast_nonneg _, fun a b => ?_, fun a b => ?_, fun a b c => ?_⟩
-  · simp [hz, eq_comm]
+  · simp only [Nat.cast_eq_zero, hz, inv_mul_eq_one]
   · simpa using congrArg (Nat.cast : ℕ → ℝ) (hi (b⁻¹*a))
   · have h : L (a⁻¹*c) ≤ L (a⁻¹*b) + L (b⁻¹*c) := by
       simpa [mul_assoc] using hm (a⁻¹*b) (b⁻¹*c)
-    exact_mod_cast h
+    simpa only [Nat.cast_add] using (Nat.cast_le (α := ℝ)).mpr h
 
 theorem exercise_1_1_5_metric (n : ℕ) :
     definition_1_1_1 (fun a b : Perm (Fin (n+1)) => (p017_l09 (a⁻¹*b) : ℝ)) := by
@@ -147,7 +149,7 @@ theorem exercise_1_1_6 (n : ℕ) :
     definition_1_1_1 (fun a b : Perm (Fin n) => (exercise_1_1_6_count (a⁻¹*b) : ℝ)) := by
   apply length_metric (@exercise_1_1_6_count n)
   · intro σ; simp [exercise_1_1_6_count, Perm.support_eq_empty_iff]
-  · intro σ; rw [exercise_1_1_6_count, Perm.support_inv]; rfl
+  · intro σ; rw [exercise_1_1_6_count, Perm.support_inv]
   · intro a b
     exact (Finset.card_le_card (Perm.support_mul_le a b)).trans (Finset.card_union_le _ _)
 abbrev MovedPointDistance := exercise_1_1_6

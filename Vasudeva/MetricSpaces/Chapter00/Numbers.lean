@@ -147,7 +147,8 @@ theorem p013_l19 : p013_l15 (0, 1) * p013_l15 (0, 1) = p013_l15 (-1, 0) := by
 abbrev ImaginaryUnitSquare := p013_l19
 
 theorem p013_l21 (x y : ℝ) : p013_l15 (x, y) = (x : ℂ) + Complex.I * y := by
-  ext <;> simp [p013_l15]
+  rw [mul_comm Complex.I]
+  exact Complex.mk_eq_add_mul_I x y
 abbrev ComplexDecomposition := p013_l21
 
 theorem p013_l23 (x y : ℝ) : ‖p013_l15 (x, y)‖ = Real.sqrt (x ^ 2 + y ^ 2) :=

@@ -97,6 +97,7 @@ theorem example_3_2_4_ratio_corrected (hs : IsClosed S) (ht : IsClosed T) (hd : 
         (le_add_of_nonneg_right infDist_nonneg)⟩,fun x hx => ?_,fun x hx => ?_⟩
   · simp [infDist_zero_of_mem hx]
   · have hh := hp x
+    change infDist x S / (infDist x S + infDist x T) = 1
     rw [infDist_zero_of_mem hx,add_zero] at hh ⊢
     exact div_self hh.ne'
 abbrev MetricDistanceRatio := @example_3_2_4_ratio_corrected

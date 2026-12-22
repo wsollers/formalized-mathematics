@@ -31,7 +31,10 @@ theorem figure_11_1 (n : ℕ) :
     convexHull ℝ (Set.range fun index : Fin (n + 1) => Pi.single index (1 : ℝ)) =
       stdSimplex ℝ (Fin (n + 1)) := by
   refine ⟨?_, (HullAndCentroid n).1⟩
-  simpa using (Pi.basisFun ℝ (Fin (n + 1))).linearIndependent.affineIndependent
+  have vertices : ⇑(Pi.basisFun ℝ (Fin (n + 1))) =
+      (fun index => Pi.single index (1 : ℝ)) := funext fun i => Pi.basisFun_apply _ _ i
+  rw [← vertices]
+  exact (Pi.basisFun ℝ (Fin (n + 1))).linearIndependent.affineIndependent
 abbrev IndependentSimplexVertices := figure_11_1
 
 theorem p230_l37 {n k : ℕ} (images : Fin (n + 1) → Fin k → ℝ) :

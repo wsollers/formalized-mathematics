@@ -79,11 +79,10 @@ theorem example_2_1_5 (X : Type*) [Infinite X] :
     ¬ IsTopology {U : Set X | U.Finite ∨ U = univ} := by
   intro family
   obtain ⟨topology, agrees⟩ := (p029_l20 _).1 family
-  letI := topology
   have discrete := eq_bot_of_singletons_open (t := topology)
     (fun x => (agrees {x}).1 (.inl (finite_singleton _)))
   obtain ⟨point⟩ := (inferInstance : Nonempty X)
-  have opened : IsOpen ({point}ᶜ : Set X) := by rw [discrete]; trivial
+  have opened : IsOpen[topology] ({point}ᶜ : Set X) := by rw [discrete]; trivial
   rcases (agrees _).2 opened with finite | whole
   · exact (finite_singleton point).infinite_compl finite
   · exact (show point ∈ ({point}ᶜ : Set X) by rw [whole]; trivial) rfl
@@ -125,7 +124,7 @@ theorem p031_l49 [TopologicalSpace X] (F : Set X) : IsClosed F ↔ IsOpen Fᶜ :
 abbrev ClosedComplementTest := @p031_l49
 
 theorem example_2_1_9 (F : Set X) : IsClosed[.cofinite] F ↔ F = univ ∨ F.Finite := by
-  rw [← isOpen_compl_iff, example_2_1_3, compl_empty_iff, compl_compl]
+  rw [← @isOpen_compl_iff X F .cofinite, example_2_1_3, compl_empty_iff, compl_compl]
 abbrev CofiniteClosedSets := @example_2_1_9
 
 theorem p031_l56 :
@@ -149,8 +148,9 @@ theorem p031_l56 :
     fun opened => oddInfinite (opened evenInfinite.nonempty)⟩
 abbrev EvenPositivesNeither := p031_l56
 
-theorem p031_l56_whole : @IsClopen ℕ+ .cofinite univ :=
-  ⟨isClosed_univ, isOpen_univ⟩
+theorem p031_l56_whole : @IsClopen ℕ+ .cofinite univ := by
+  letI : TopologicalSpace ℕ+ := .cofinite
+  exact ⟨isClosed_univ, isOpen_univ⟩
 abbrev PositiveIntegersClopen := p031_l56_whole
 
 end Wilansky.TopologyForAnalysis.Chapter02

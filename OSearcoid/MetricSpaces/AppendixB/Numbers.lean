@@ -30,7 +30,8 @@ theorem p270_l03 :
   refine ⟨⟨subset_univ _, fun all => ?_⟩, ⟨subset_univ _, fun all => ?_⟩,
     ⟨subset_univ _, fun all => irrational_sqrt_two (all (mem_univ _))⟩⟩
   · obtain ⟨n, zero⟩ := all (mem_univ (0 : ℤ))
-    exact (ne_of_gt n.pos) (by exact_mod_cast zero)
+    change (n.val : ℤ) = 0 at zero
+    exact n.ne_zero (Nat.cast_eq_zero.mp zero)
   · obtain ⟨z, half⟩ := all (mem_univ (1 / 2 : ℚ))
     have positive : 0 < z := by exact_mod_cast (show (0 : ℚ) < z by rw [half]; norm_num)
     have small : z < 1 := by exact_mod_cast (show (z : ℚ) < 1 by rw [half]; norm_num)
@@ -50,7 +51,7 @@ theorem theorem_b_4_1 {z : ℂ} {a b : ℝ} (parts : z = a + Complex.I * b) :
 abbrev UniqueRealAndImaginaryParts := @theorem_b_4_1
 
 theorem definition_b_6_9 (x : ℝ) : IsGreatest {z : ℤ | (z : ℝ) ≤ x} ⌊x⌋ :=
-  ⟨Int.floor_le _, fun _ member => Int.le_floor.mpr member⟩
+  ⟨Int.floor_le x, fun _ member => Int.le_floor.mpr member⟩
 abbrev IntegerPartAsGreatestInteger := definition_b_6_9
 
 theorem definition_b_6_10 (z : ℂ) : ‖z‖ = Real.sqrt (z.re ^ 2 + z.im ^ 2) := by

@@ -93,64 +93,69 @@ abbrev UniformLimitOfPrimitives := @p131_l13
 def leftMoment (g : ℝ → ℝ) (t : ℝ) := ∫ u in (0 : ℝ)..t, u * g u
 def rightMoment (g : ℝ → ℝ) (t : ℝ) := ∫ u in t..1, (1-u) * g u
 
-def p131_l02 (λ₀ : ℝ) (g : ℝ → ℝ) (t : ℝ) :=
-  -λ₀*(1-t)*leftMoment g t - λ₀*t*rightMoment g t
+def p131_l02 (scale : ℝ) (g : ℝ → ℝ) (t : ℝ) :=
+  -scale*(1-t)*leftMoment g t - scale*t*rightMoment g t
 abbrev GreenPosition := p131_l02
 
-def p131_l22 (λ₀ : ℝ) (g : ℝ → ℝ) (t : ℝ) :=
-  λ₀*leftMoment g t - λ₀*rightMoment g t
+def p131_l22 (scale : ℝ) (g : ℝ → ℝ) (t : ℝ) :=
+  scale*leftMoment g t - scale*rightMoment g t
 abbrev GreenSlope := p131_l22
 
-variable {g h : ℝ → ℝ} {λ₀ M : ℝ}
+variable {g h : ℝ → ℝ} {scale M : ℝ}
 
 private lemma moments (regular : Continuous g) (t : ℝ) :
     HasDerivAt (leftMoment g) (t*g t) t ∧
     HasDerivAt (rightMoment g) (-((1-t)*g t)) t :=
-  ⟨integralRight (continuous_id.mul regular) 0 t,
-    integralLeft ((continuous_const.sub continuous_id).mul regular) 1 t⟩
+  ⟨integralRight (g := fun u => u * g u) (by fun_prop) 0 t,
+    integralLeft (g := fun u => (1-u) * g u) (by fun_prop) 1 t⟩
 
-theorem p131_l21 (regular : Continuous g) (λ₀ t : ℝ) :
-    HasDerivAt (GreenPosition λ₀ g) (GreenSlope λ₀ g t) t := by
+theorem p131_l21 (regular : Continuous g) (scale t : ℝ) :
+    HasDerivAt (GreenPosition scale g) (GreenSlope scale g t) t := by
   obtain ⟨left, right⟩ := moments regular t
-  convert ((((hasDerivAt_id' t).const_sub 1).const_mul (-λ₀)).mul left).sub
-    (((hasDerivAt_id' t).const_mul λ₀).mul right) using 1
+  have derivative := ((((hasDerivAt_id' t).const_sub 1).const_mul (-scale)).mul left).sub
+    (((hasDerivAt_id' t).const_mul scale).mul right)
+  refine derivative.congr_deriv ?_
   unfold GreenSlope p131_l22
   ring
 abbrev GreenPositionDerivative := @p131_l21
 
-theorem p131_l05 (regular : Continuous g) (λ₀ : ℝ) :
-    GreenPosition λ₀ g 0 = 0 ∧ GreenPosition λ₀ g 1 = 0 ∧
-      ∀ t, HasDerivAt (GreenSlope λ₀ g) (λ₀*g t) t := by
+theorem p131_l05 (regular : Continuous g) (scale : ℝ) :
+    GreenPosition scale g 0 = 0 ∧ GreenPosition scale g 1 = 0 ∧
+      ∀ t, HasDerivAt (GreenSlope scale g) (scale*g t) t := by
   refine ⟨by simp [GreenPosition, p131_l02, leftMoment],
     by simp [GreenPosition, p131_l02, rightMoment], fun t => ?_⟩
   obtain ⟨left, right⟩ := moments regular t
-  convert (left.const_mul λ₀).sub (right.const_mul λ₀) using 1
+  refine ((left.const_mul scale).sub (right.const_mul scale)).congr_deriv ?_
   ring
 abbrev GreenBoundaryAndAcceleration := @p131_l05
 
-theorem p132_l04 (left : Continuous g) (right : Continuous h) (λ₀ t : ℝ) :
-    GreenSlope λ₀ g t - GreenSlope λ₀ h t = GreenSlope λ₀ (fun u => g u-h u) t := by
+theorem p132_l04 (left : Continuous g) (right : Continuous h) (scale t : ℝ) :
+    GreenSlope scale g t - GreenSlope scale h t = GreenSlope scale (fun u => g u-h u) t := by
+  have leftWeight {f : ℝ → ℝ} (hf : Continuous f) : Continuous (fun u => u * f u) := by fun_prop
+  have rightWeight {f : ℝ → ℝ} (hf : Continuous f) : Continuous (fun u => (1-u) * f u) := by fun_prop
   simp only [GreenSlope, p131_l22, leftMoment, rightMoment, mul_sub]
-  rw [intervalIntegral.integral_sub ((continuous_id.mul left).intervalIntegrable _ _)
-        ((continuous_id.mul right).intervalIntegrable _ _),
-      intervalIntegral.integral_sub (((continuous_const.sub continuous_id).mul left).intervalIntegrable _ _)
-        (((continuous_const.sub continuous_id).mul right).intervalIntegrable _ _)]
+  rw [intervalIntegral.integral_sub ((leftWeight left).intervalIntegrable 0 t)
+        ((leftWeight right).intervalIntegrable 0 t),
+      intervalIntegral.integral_sub ((rightWeight left).intervalIntegrable t 1)
+        ((rightWeight right).intervalIntegrable t 1)]
   ring
 abbrev GreenSlopeDifference := @p132_l04
 
-theorem p131_l24 (λ₀ : ℝ) (nonneg : 0 ≤ M) (bound : ∀ u ∈ unitSegment, |g u| ≤ M)
+theorem p131_l24 (scale : ℝ) (nonneg : 0 ≤ M) (bound : ∀ u ∈ unitSegment, |g u| ≤ M)
     {t : ℝ} (inside : t ∈ unitSegment) :
-    |GreenSlope λ₀ g t| ≤ |λ₀|*M/2*(1-2*t+2*t^2) ∧
-      |λ₀|*M/2*(1-2*t+2*t^2) ≤ |λ₀|*M/2 := by
+    |GreenSlope scale g t| ≤ |scale|*M/2*(1-2*t+2*t^2) ∧
+      |scale|*M/2*(1-2*t+2*t^2) ≤ |scale|*M/2 := by
   have left : ‖leftMoment g t‖ ≤ ∫ u in (0 : ℝ)..t, M*u := by
-    apply intervalIntegral.norm_integral_le_of_norm_le inside.1 _ (by
-      exact (continuous_const.mul continuous_id).intervalIntegrable _ _)
+    unfold leftMoment
+    refine intervalIntegral.norm_integral_le_of_norm_le inside.1 ?_
+      ((show Continuous (fun u : ℝ => M*u) by fun_prop).intervalIntegrable _ _)
     refine Eventually.of_forall fun u hu => ?_
     rw [Real.norm_eq_abs, abs_mul, abs_of_pos hu.1, mul_comm]
     exact mul_le_mul_of_nonneg_right (bound _ ⟨hu.1.le, hu.2.trans inside.2⟩) hu.1.le
   have right : ‖rightMoment g t‖ ≤ ∫ u in t..1, M*(1-u) := by
-    apply intervalIntegral.norm_integral_le_of_norm_le inside.2 _ (by
-      exact (continuous_const.mul (continuous_const.sub continuous_id)).intervalIntegrable _ _)
+    unfold rightMoment
+    refine intervalIntegral.norm_integral_le_of_norm_le inside.2 ?_
+      ((show Continuous (fun u : ℝ => M*(1-u)) by fun_prop).intervalIntegrable _ _)
     refine Eventually.of_forall fun u hu => ?_
     rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (sub_nonneg.mpr hu.2), mul_comm]
     exact mul_le_mul_of_nonneg_right (bound _ ⟨inside.1.trans hu.1.le, hu.2⟩) (sub_nonneg.mpr hu.2)
@@ -160,10 +165,11 @@ theorem p131_l24 (λ₀ : ℝ) (nonneg : 0 ≤ M) (bound : ∀ u ∈ unitSegment
       (continuous_id.intervalIntegrable _ _), intervalIntegral.integral_const, smul_eq_mul,
     integral_id] at right
   constructor
-  · apply (abs_sub _ _).trans
+  · unfold GreenSlope p131_l22
+    apply (abs_sub _ _).trans
     rw [abs_mul, abs_mul]
-    nlinarith [mul_le_mul_of_nonneg_left left (abs_nonneg λ₀),
-      mul_le_mul_of_nonneg_left right (abs_nonneg λ₀)]
+    nlinarith [mul_le_mul_of_nonneg_left left (abs_nonneg scale),
+      mul_le_mul_of_nonneg_left right (abs_nonneg scale)]
   · exact mul_le_of_le_one_right (by positivity)
       (by nlinarith [mul_nonneg inside.1 (sub_nonneg.mpr inside.2)])
 abbrev GreenSlopeSharpBound := @p131_l24
@@ -185,14 +191,15 @@ theorem p131_l07_b {x v : ℝ → ℝ} (zero : x 0 = 0) (regular : ContinuousOn 
     (velocity : ∀ t ∈ unitSegment, HasDerivWithinAt x (v t) unitSegment t) :
     ∃! w : SlopeTrace, EqOn (Position w) x unitSegment := by
   let w : SlopeTrace := ⟨unitSegment.restrict v, continuousOn_iff_continuous_restrict.mp regular⟩
-  have matches (t : ℝ) (ht : t ∈ unitSegment) : trace w t = v t := by
+  have trace_eq (t : ℝ) (ht : t ∈ unitSegment) : trace w t = v t := by
     simp [trace, w, projIcc_of_mem zero_le_one ht]
   refine ⟨w, fun t ht => ?_, fun z same => ?_⟩
   · have integral := primitiveDifference (x := x) (continuousTrace w).continuousOn
-      (fun u hu => by rw [matches u hu]; exact velocity u hu) ht
+      (fun u hu => by rw [trace_eq u hu]; exact velocity u hu) ht
     simpa [Position, p131_l15, zero] using integral
-  · ext t
-    rw [← trace_at z t, ← trace_at w t, matches t t.property]
+  · apply ContinuousMap.ext
+    intro t
+    rw [← trace_at z t, ← trace_at w t, trace_eq t t.property]
     exact UniqueDiffWithinAt.eq_deriv unitSegment (uniqueDiffOn_Icc zero_lt_one _ t.property)
       (((p131_l16 z).2 t).hasDerivWithinAt.congr_of_mem (fun _ hu => (same hu).symm) t.property)
       (velocity _ t.property)
@@ -200,18 +207,18 @@ abbrev UniqueSlopeRepresentation := @p131_l07_b
 
 theorem p130_l24 (regular : Continuous g) {x v : ℝ → ℝ}
     (velocity : ∀ t ∈ unitSegment, HasDerivWithinAt x (v t) unitSegment t)
-    (acceleration : ∀ t ∈ unitSegment, HasDerivWithinAt v (λ₀*g t) unitSegment t)
+    (acceleration : ∀ t ∈ unitSegment, HasDerivWithinAt v (scale*g t) unitSegment t)
     {t} (inside : t ∈ unitSegment) :
-    v t = v 0 + λ₀*(∫ u in (0 : ℝ)..t, g u) ∧
-    x t = v 0 * t + x 0 + λ₀*(∫ u in (0 : ℝ)..t, (t-u)*g u) := by
-  have first := primitiveDifference (continuous_const.mul regular).continuousOn acceleration inside
+    v t = v 0 + scale*(∫ u in (0 : ℝ)..t, g u) ∧
+    x t = v 0 * t + x 0 + scale*(∫ u in (0 : ℝ)..t, (t-u)*g u) := by
+  have first := primitiveDifference (v := fun u => scale * g u) (by fun_prop) acceleration inside
   rw [intervalIntegral.integral_const_mul] at first
   have second := primitiveDifference
-    (show ContinuousOn (fun u => λ₀*((t-u)*g u)) unitSegment by fun_prop)
+    (show ContinuousOn (fun u => scale*((t-u)*g u)) unitSegment by fun_prop)
     (x := fun u => x u + (t-u)*v u) (by
       intro u hu
-      convert (velocity u hu).add
-        (((hasDerivWithinAt_id _ _).const_sub t).mul (acceleration u hu)) using 1
+      refine ((velocity u hu).add
+        (((hasDerivAt_id' u).hasDerivWithinAt.const_sub t).mul (acceleration u hu))).congr_deriv ?_
       ring) inside
   rw [intervalIntegral.integral_const_mul] at second
   exact ⟨by linarith, by linarith⟩
@@ -219,33 +226,37 @@ abbrev TwoSuccessiveIntegrations := @p130_l24
 
 theorem p130_l27 (regular : Continuous g) {x v : ℝ → ℝ}
     (velocity : ∀ t ∈ unitSegment, HasDerivWithinAt x (v t) unitSegment t)
-    (acceleration : ∀ t ∈ unitSegment, HasDerivWithinAt v (λ₀*g t) unitSegment t)
+    (acceleration : ∀ t ∈ unitSegment, HasDerivWithinAt v (scale*g t) unitSegment t)
     (left : x 0 = 0) (right : x 1 = 0) :
-    v 0 + λ₀ * rightMoment g 0 = 0 ∧ EqOn v (GreenSlope λ₀ g) unitSegment := by
-  have initial : v 0 + λ₀ * rightMoment g 0 = 0 := by
+    v 0 + scale * rightMoment g 0 = 0 ∧ EqOn v (GreenSlope scale g) unitSegment := by
+  have initial : v 0 + scale * rightMoment g 0 = 0 := by
     simpa [rightMoment, left, right, eq_comm] using
       (p130_l24 regular velocity acceleration (show (1 : ℝ) ∈ unitSegment by simp [unitSegment])).2
   refine ⟨initial, fun t ht => ?_⟩
-  have constant := primitiveDifference (v := fun _ => 0) (x := fun u => v u-GreenSlope λ₀ g u)
-    continuousOn_const (fun u hu => by simpa using (acceleration u hu).sub
-      ((p131_l05 regular λ₀).2.2 u).hasDerivWithinAt) ht
-  have start : GreenSlope λ₀ g 0 = v 0 := by
+  have constant := primitiveDifference (v := fun _ => 0) (x := fun u => v u-GreenSlope scale g u)
+    continuousOn_const (fun u hu =>
+      ((acceleration u hu).sub ((p131_l05 regular scale).2.2 u).hasDerivWithinAt).congr_deriv
+        (sub_self _)) ht
+  have start : GreenSlope scale g 0 = v 0 := by
     simp [GreenSlope, p131_l22, leftMoment]; linarith
-  simpa [start, eq_comm, sub_eq_zero] using constant
+  rw [intervalIntegral.integral_zero, start, sub_self, sub_zero] at constant
+  exact sub_eq_zero.mp constant.symm
 abbrev BoundaryDeterminesInitialSlope := @p130_l27
 
 theorem p131_l02_formula (regular : Continuous g) {x v : ℝ → ℝ}
     (velocity : ∀ t ∈ unitSegment, HasDerivWithinAt x (v t) unitSegment t)
-    (acceleration : ∀ t ∈ unitSegment, HasDerivWithinAt v (λ₀*g t) unitSegment t)
+    (acceleration : ∀ t ∈ unitSegment, HasDerivWithinAt v (scale*g t) unitSegment t)
     (left : x 0 = 0) (right : x 1 = 0) :
-    EqOn x (GreenPosition λ₀ g) unitSegment := by
+    EqOn x (GreenPosition scale g) unitSegment := by
   have slopes := (p130_l27 regular velocity acceleration left right).2
   intro t ht
   have constant := primitiveDifference (v := fun _ => 0)
-    (x := fun u => x u - GreenPosition λ₀ g u)
-    continuousOn_const (fun u hu => by
-      simpa [slopes hu] using (velocity u hu).sub (p131_l21 regular λ₀ u).hasDerivWithinAt) ht
-  simpa [left, (p131_l05 regular λ₀).1, eq_comm, sub_eq_zero] using constant
+    (x := fun u => x u - GreenPosition scale g u)
+    continuousOn_const (fun u hu =>
+      ((velocity u hu).sub (p131_l21 regular scale u).hasDerivWithinAt).congr_deriv
+        (sub_eq_zero.mpr (slopes hu))) ht
+  rw [intervalIntegral.integral_zero, left, (p131_l05 regular scale).1, sub_self, sub_zero] at constant
+  exact sub_eq_zero.mp constant.symm
 abbrev GreenRepresentationOfPosition := @p131_l02_formula
 
 end Copson.MetricSpaces.Chapter08

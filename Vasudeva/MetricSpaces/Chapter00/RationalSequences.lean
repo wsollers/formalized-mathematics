@@ -57,12 +57,13 @@ theorem p021_l16 : Equivalence (fun x y : RationalCauchy => x ≈ y) :=
 abbrev RationalEquivalenceLaws := p021_l16
 
 theorem p021_l36 (x y : RationalCauchy) : {z | z ≈ x} = {z | z ≈ y} ↔ x ≈ y := by
+  change ((fun z : RationalCauchy => z ≈ x) = (fun z : RationalCauchy => z ≈ y)) ↔ x ≈ y
   constructor
   · intro equal
-    have member : x ∈ {z | z ≈ x} := Setoid.refl _
-    rwa [equal] at member
+    exact (congrFun equal x).mp (Setoid.refl x)
   · intro same
-    ext z
+    funext z
+    apply propext
     exact ⟨fun related => Setoid.trans related same,
       fun related => Setoid.trans related (Setoid.symm same)⟩
 abbrev EqualRationalClasses := p021_l36

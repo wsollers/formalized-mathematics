@@ -153,8 +153,10 @@ theorem p006_l13 (terms : Sequence ℂ) (limit : ℂ) :
       field_simp
     rw [p005_l27]
     unfold NullSequence p005_l17 at *
-    simpa only [recover, zero_mul, zero_div] using
+    have quotient :=
       (small.mul (tendsto_const_nhds (x := Real.sqrt (1 + ‖limit‖ ^ 2)))).div height (away limit)
+    simp only [zero_mul, zero_div] at quotient
+    exact quotient.congr fun n => recover (terms n)
   · intro convergence
     have normLimit := (p005_l27 terms limit).mp convergence
     unfold NullSequence p005_l17 at *

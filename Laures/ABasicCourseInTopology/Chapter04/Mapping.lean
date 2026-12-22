@@ -36,11 +36,11 @@ def example_4_4_2 (n : ℕ) (Y : Type*) [TopologicalSpace Y] :
 abbrev MapsOnFiniteDiscrete := example_4_4_2
 
 theorem p080_l39 {n : ℕ} (U : Fin n → Set Y) (K : Set (Fin n)) (V : Set Y) :
-    (example_4_4_2 n Y) ⁻¹' pi univ U = ⋂ j, p080_l23 {j} (U j) ∧
+    (example_4_4_2 n Y) ⁻¹' Set.pi univ U = ⋂ j, p080_l23 {j} (U j) ∧
       (example_4_4_2 n Y).symm ⁻¹' p080_l23 K V = ⋂ j ∈ K, (Function.eval j) ⁻¹' V := by
   constructor
   · ext f
-    simp [pi, p080_l23, MapsTo, example_4_4_2]
+    simp [Set.pi, p080_l23, MapsTo, example_4_4_2]
   · ext f
     simp [p080_l23, MapsTo, example_4_4_2, Function.eval]
 abbrev TuplePreimages := @p080_l39
@@ -74,7 +74,9 @@ theorem p081_l20 {ε : ℝ} (he : ε < 1/2) (S : Finset I) :
   intro h
   obtain ⟨x, hx, hf⟩ := mem_iUnion₂.mp (h (mem_univ f))
   have hlt : |g x - (x : ℝ)| < ε := by
-    simpa only [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq] using hf (mem_singleton x)
+    have hdist : dist (f x) x < ε := hf (mem_singleton x)
+    rw [Subtype.dist_eq, Real.dist_eq] at hdist
+    exact hdist
   rcases le_or_gt (1/2 : ℝ) x.val with h | h
   · have hz : g x = 0 := hg (show x ∈ A from ⟨hx,h⟩)
     linarith [(abs_lt.mp hlt).1]

@@ -13,6 +13,7 @@ import Mathlib.Topology.Sets.Opens
 noncomputable section
 namespace Laures.ABasicCourseInTopology.Chapter01
 open CategoryTheory Set Opposite
+open scoped Topology
 universe u v
 
 section Spaces
@@ -33,8 +34,9 @@ theorem p026_l36 : Nonempty (X ≃ₜ Y) ↔ ∃ f : X → Y, ∃ g : Y → X,
     exact ⟨e,e.symm,e.continuous,e.symm.continuous,funext e.symm_apply_apply,
       funext e.apply_symm_apply⟩
   · rintro ⟨f,g,hf,hg,l,r⟩
-    exact ⟨{ toFun := f, invFun := g, left_inv := congrFun l, right_inv := congrFun r,
-      continuous_toFun := hf, continuous_invFun := hg }⟩
+    exact ⟨{ toEquiv := ⟨f, g, congrFun l, congrFun r⟩
+             continuous_toFun := hf
+             continuous_invFun := hg }⟩
 abbrev HomeomorphicByMutualInverses := @p026_l36
 
 theorem p026_l42 (e : X ≃ₜ Y) : Function.Bijective e := e.bijective
@@ -45,10 +47,11 @@ theorem p026_l43 (A : Type*) [Nontrivial A] :
     ¬ Continuous[⊤,⊥] (id : A → A) := by
   refine ⟨Function.bijective_id, continuous_id_of_le bot_le, fun h => ?_⟩
   obtain ⟨x,y,hxy⟩ := exists_pair_ne A
-  have ho : IsOpen[⊤] ({x} : Set A) := h.isOpen_preimage {x} trivial
+  have ho : IsOpen[⊤] ({x} : Set A) := continuous_def.mp h {x} trivial
   rcases (TopologicalSpace.isOpen_top_iff _).mp ho with he|he
   · exact (singleton_nonempty x).ne_empty he
-  · exact hxy (show y = x from he.symm ▸ mem_univ y).symm
+  · have hy : y ∈ ({x} : Set A) := by rw [he]; trivial
+    exact hxy (mem_singleton_iff.mp hy).symm
 abbrev DiscreteToIndiscreteBijection := p026_l43
 
 theorem p027_l05 [CompactSpace X] [T2Space Y] {f : X → Y}
@@ -177,7 +180,7 @@ theorem p027_l39 :
   letI : TopologicalSpace Bool := ⊥
   refine ⟨⟨{false},trivial⟩,⟨{true},trivial⟩,?_,?_⟩
   · exact fun h => Bool.false_ne_true (h (show false ∈ ({false} : Set Bool) from rfl))
-  · exact fun h => Bool.true_ne_false (h (show true ∈ ({true} : Set Bool) from rfl))
+  · exact fun h => Bool.false_ne_true.symm (h (show true ∈ ({true} : Set Bool) from rfl))
 abbrev IncomparableOpenSets := p027_l39
 
 abbrev p027_l41 (n : ℕ) := Fin (n+1)

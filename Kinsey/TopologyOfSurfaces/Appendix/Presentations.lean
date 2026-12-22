@@ -1,4 +1,5 @@
 import Kinsey.TopologyOfSurfaces.Appendix.Groups
+import Mathlib.Algebra.EuclideanDomain.Int
 import Mathlib.Algebra.Module.FinitePresentation
 import Mathlib.GroupTheory.PresentedGroup
 import Mathlib.RingTheory.PrincipalIdealDomain

@@ -13,16 +13,16 @@ private def bent (x : ℝ) := x * |x|
 
 private theorem firstSlope (x : ℝ) : HasDerivAt bent (2 * |x|) x := by
   rcases lt_trichotomy x 0 with negative | rfl | positive
-  · convert (hasDerivAt_id' x).mul (hasDerivAt_abs_neg negative) using 1
-    simp [abs_of_neg negative]; ring
+  · rw [show 2 * |x| = 1 * |x| + x * (-1) by rw [abs_of_neg negative]; ring]
+    exact (hasDerivAt_id' x).mul (hasDerivAt_abs_neg negative)
   · rw [abs_zero, mul_zero, hasDerivAt_iff_tendsto_slope_zero]
     have limit : Tendsto (fun t : ℝ => |t|) (𝓝[≠] 0) (𝓝 0) :=
       by simpa using (continuous_id.abs.tendsto (0:ℝ)).mono_left nhdsWithin_le_nhds
     apply limit.congr'
     filter_upwards [self_mem_nhdsWithin] with t nonzero
     simp [bent, smul_eq_mul, ← mul_assoc, show t ≠ 0 from nonzero]
-  · convert (hasDerivAt_id' x).mul (hasDerivAt_abs_pos positive) using 1
-    simp [abs_of_pos positive]; ring
+  · rw [show 2 * |x| = 1 * |x| + x * 1 by rw [abs_of_pos positive]; ring]
+    exact (hasDerivAt_id' x).mul (hasDerivAt_abs_pos positive)
 
 private theorem secondSlope {x : ℝ} (away : x ≠ 0) :
     HasDerivAt (deriv bent) (2 * (SignType.sign x : ℝ)) x := by
@@ -50,7 +50,9 @@ theorem problem_9_3_109 :
       apply Polynomial.eq_of_infinite_eval_eq
       apply (Ioi_infinite (0:ℝ)).mono
       intro x positive
-      simp [represents, bent, abs_of_pos (show 0 < x from positive), pow_two]
+      change polynomial.eval x = (Polynomial.X ^ 2 : Polynomial ℝ).eval x
+      rw [represents, bent, abs_of_pos (show 0 < x from positive), Polynomial.eval_pow,
+        Polynomial.eval_X, pow_two]
     have contradiction := represents (-1)
     norm_num [forced, bent] at contradiction
 abbrev PointwiseVanishingAtExistingOrdersDoesNotImplyPolynomial := problem_9_3_109

@@ -57,7 +57,7 @@ private lemma rootUpperLimit : Tendsto rootCoordinate atTop (𝓝 1) := by
 private lemma rootLowerLimit : Tendsto rootCoordinate atBot (𝓝 (-1)) := by
   have reverse : Tendsto (fun x : ℝ => -rootCoordinate (-x)) atBot (𝓝 (-1)) :=
     (rootUpperLimit.comp tendsto_neg_atBot_atTop).neg
-  simpa [rootCoordinate, neg_div] using reverse
+  exact reverse.congr fun x => by simp [rootCoordinate, neg_div]
 
 theorem exercise_2_5_ii :
     IsMetric extendedRootDistance ∧

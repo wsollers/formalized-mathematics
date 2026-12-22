@@ -63,7 +63,7 @@ private theorem gridClosed : IsClosed grid :=
     (Real.isClosed_range_intCast.preimage Complex.continuous_im)
 
 private theorem pointsLimit : Tendsto (fun n => (reciprocal n : ℂ)) atTop (𝓝 0) := by
-  simpa only [Complex.ofReal_zero] using
+  simpa only [Function.comp_def, Complex.ofReal_zero] using
     (Complex.continuous_ofReal.tendsto 0).comp reciprocalLimit
 
 private theorem grows {A : Set ℂ} (h : ∀ n : ℕ, (n : ℂ) ∈ A) : ¬ IsBounded A := by

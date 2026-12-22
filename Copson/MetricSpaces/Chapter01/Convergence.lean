@@ -50,7 +50,7 @@ theorem p021_l06 (lower : BddBelow (range terms)) (upper : BddAbove (range terms
   constructor
   · have small := eventually_lt_of_limsup_lt
       (lt_add_of_pos_right (limsup terms atTop) positive) (tailUpper upper)
-    rw [← Nat.cofinite_eq_atTop, eventually_cofinite] at small
+    rw [← Nat.cofinite_eq_atTop, eventually_cofinite, Nat.cofinite_eq_atTop] at small
     exact small.subset fun _ large => not_lt_of_ge (le_of_lt large)
   · exact Nat.frequently_atTop_iff_infinite.mp
       (frequently_lt_of_lt_limsup (tailLower lower).isCoboundedUnder_le
@@ -64,7 +64,7 @@ theorem p021_l08 (lower : BddBelow (range terms)) (upper : BddAbove (range terms
     ∃ indices : ℕ → ℕ, StrictMono indices ∧
       IsLeast {index | nearAt terms 0 index} (indices 0) ∧
       (∀ n, IsLeast {index | indices n < index ∧ nearAt terms (n + 1) index} (indices (n + 1))) ∧
-      (∀ n, limsup terms atTop - 1 / ((n : ℝ) + 1) < terms (indices n) ∧
+      (∀ n : ℕ, limsup terms atTop - 1 / ((n : ℝ) + 1) < terms (indices n) ∧
         terms (indices n) < limsup terms atTop + 1 / ((n : ℝ) + 1)) ∧
       Tendsto (terms ∘ indices) atTop (𝓝 (limsup terms atTop)) := by
   classical

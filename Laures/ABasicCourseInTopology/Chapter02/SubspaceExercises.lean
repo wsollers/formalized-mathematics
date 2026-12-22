@@ -9,7 +9,7 @@ variable {X : Type*} [TopologicalSpace X] (S : Set X)
 
 theorem exercise_2_1_24_metric {A : Type*} [MetricSpace A] (F : Set A) :
     (∀ x y : F, dist x y = dist x.val y.val) ∧
-    (inferInstance : MetricSpace F).toTopologicalSpace =
+    (inferInstance : MetricSpace F).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace =
       induced (Subtype.val : F → A) inferInstance :=
   ⟨fun _ _ => rfl, rfl⟩
 abbrev RestrictedMetricTopology := @exercise_2_1_24_metric

@@ -35,8 +35,9 @@ lemma compress_subadditive {a b : ℝ} (left : 0 ≤ a) (right : 0 ≤ b) :
     (div_le_div_of_nonneg_left right (by positivity) (by linarith))
 
 theorem theorem_1_1_2 (x y : ℝ) : compress |x+y| ≤ compress |x| + compress |y| :=
-  (proposition_1_1_1.monotoneOn (abs_nonneg _) (add_nonneg (abs_nonneg _) (abs_nonneg _))
-    (abs_add_le x y)).trans (compress_subadditive (abs_nonneg _) (abs_nonneg _))
+  (proposition_1_1_1.monotoneOn (Set.mem_Ici.mpr (abs_nonneg (x+y)))
+    (Set.mem_Ici.mpr (add_nonneg (abs_nonneg x) (abs_nonneg y)))
+    (abs_add_le x y)).trans (compress_subadditive (abs_nonneg x) (abs_nonneg y))
 abbrev CompressedAbsoluteSum := theorem_1_1_2
 
 theorem proposition_1_1_3 {a b weight : ℝ} (left : 0 < a) (right : 0 < b)

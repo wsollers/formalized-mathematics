@@ -83,7 +83,7 @@ theorem exercise_a_2 (P : ZMod 6 → Prop) :
     have h23 (h2 : (2 : ZMod 6) ∈ H) (h3 : (3 : ZMod 6) ∈ H) : False :=
       h1 (by rw [show (1 : ZMod 6) = 3-2 by decide]; exact H.sub_mem h3 h2)
     by_cases h2 : (2 : ZMod 6) ∈ H
-    · have h3 := h23 h2
+    · have h3 : (3 : ZMod 6) ∉ H := h23 h2
       right; right; left
       funext x; apply propext; rw [← h]
       rcases all x with rfl | rfl | rfl | rfl | rfl | rfl <;>

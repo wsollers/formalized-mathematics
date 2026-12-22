@@ -198,7 +198,8 @@ private theorem lowerBoundOfPowerSum {small large result exponent : ℕ}
     by_contra! bounded
     have gap := powerGap ordered bounded degree
     have powerOrder := Nat.pow_le_pow_left (Nat.succ_le_of_lt larger) exponent
-    omega
+    rw [equation] at gap
+    exact (not_lt_of_ge powerOrder) gap
   exact ⟨lower, lower.trans_le ordered, (lower.trans_le ordered).trans larger⟩
 
 theorem p023_l45 {a b c : ℕ+} {n : ℕ} (degree : 2 < n)

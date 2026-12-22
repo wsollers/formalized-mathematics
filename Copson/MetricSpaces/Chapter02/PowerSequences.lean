@@ -44,12 +44,12 @@ theorem p033_l14 (exponent : 1 < p) (x y : PowerSequences K p) (count : ℕ) :
       (∑ i ∈ range count, ‖y i‖ ^ p) ^ (1 / p) ≤
     (∑' i, ‖x i‖ ^ p) ^ (1 / p) + (∑' i, ‖y i‖ ^ p) ^ (1 / p) := by
   have positive := zero_lt_one.trans exponent
-  have partial (z : PowerSequences K p) :
+  have partialBound (z : PowerSequences K p) :
       (∑ i ∈ range count, ‖z i‖ ^ p) ^ (1 / p) ≤ (∑' i, ‖z i‖ ^ p) ^ (1 / p) := by
     have finite := (p033_l05 exponent z).mp (lp.memℓp z)
     exact Real.rpow_le_rpow (sum_nonneg fun i _ => Real.rpow_nonneg (norm_nonneg _) _)
       (finite.sum_le_tsum _ fun i _ => Real.rpow_nonneg (norm_nonneg _) _) (by positivity)
-  exact add_le_add (partial x) (partial y)
+  exact add_le_add (partialBound x) (partialBound y)
 abbrev PartialToInfiniteBound := @p033_l14
 
 theorem p033_l15 (exponent : 1 < p) (x y : PowerSequences K p) :

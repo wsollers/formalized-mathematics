@@ -7,7 +7,7 @@ import Mathlib.Tactic.Linarith
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Chapter01
 open Set Function
-open scoped RealInnerProductSpace
+open scoped InnerProductSpace
 
 theorem p025_l05 : Nonempty (Field ℝ) ∧ Nonempty (LinearOrder ℝ) ∧ IsStrictOrderedRing ℝ :=
   ⟨⟨inferInstance⟩, ⟨inferInstance⟩, inferInstance⟩

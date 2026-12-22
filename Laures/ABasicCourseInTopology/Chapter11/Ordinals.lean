@@ -2,6 +2,7 @@ import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
 import Mathlib.AlgebraicTopology.SimplexCategory.MorphismProperty
 import Mathlib.Data.Fintype.Powerset
 import Mathlib.Data.Finset.Sort
+import Mathlib.SetTheory.Cardinal.Finite
 
 noncomputable section
 namespace Laures.ABasicCourseInTopology.Chapter11
@@ -40,13 +41,18 @@ private theorem spacing {length bound : ℕ} (chain : Fin (length + 1) ↪o Fin 
     (chain first).val + last.val ≤ (chain last).val + first.val := by
   induction last using Fin.induction with
   | zero =>
-    have : first = 0 := by omega
+    have : first = 0 := le_antisymm ordered (Fin.zero_le _)
     subst first; exact le_rfl
   | succ previous inductionStep =>
     by_cases equal : first = previous.succ
     · subst first; exact le_rfl
-    have gap := inductionStep (by omega)
-    have step := chain.strictMono (show previous.castSucc < previous.succ from Fin.castSucc_lt_succ)
+    have lt : first < previous.succ := lt_of_le_of_ne ordered equal
+    change first.val < previous.val + 1 at lt
+    have gap := inductionStep (show first ≤ previous.castSucc from Nat.le_of_lt_succ lt)
+    have step : (chain previous.castSucc).val < (chain previous.succ).val :=
+      chain.strictMono (show previous.castSucc < previous.succ from Fin.castSucc_lt_succ)
+    change (chain first).val + previous.val ≤ (chain previous.castSucc).val + first.val at gap
+    change (chain first).val + (previous.val + 1) ≤ (chain previous.succ).val + first.val
     omega
 
 private def removeOffsets {m n : ℕ} (chain : Fin (m + 1) ↪o Fin (m + n + 1)) :
@@ -73,12 +79,13 @@ def offsetPositions (m n : ℕ) :
   right_inv chain := by
     ext index
     have gap := spacing chain 0 index (Fin.zero_le _)
+    rw [Fin.val_zero] at gap
     change (chain index).val - index.val + index.val = _
     omega
 
 theorem p225_l06 (m n : ℕ) :
     Nat.card (⦋m⦌ ⟶ ⦋n⦌) = (m + n + 1).choose (m + 1) := by
-  rw [Nat.card_congr (homEquivOrderHom.trans
+  rw [Nat.card_congr ((homEquivOrderHom (a := ⦋m⦌) (b := ⦋n⦌)).trans
     ((offsetPositions m n).trans (increasingRanges _ _)))]
   simp [Nat.card_eq_fintype_card, Fintype.card_finset_len]
 abbrev NumberOfOrdinalMaps := p225_l06

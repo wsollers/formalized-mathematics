@@ -40,7 +40,7 @@ abbrev TotalNonemptyRelation := @p015_l20
 
 theorem p015_l18_counterexample :
     p015_l14 (∅ : Set (Empty × Empty)) ∧ ¬(∅ : Set (Empty × Empty)).Nonempty :=
-  ⟨fun x => nomatch x, by simp⟩
+  ⟨fun x => Empty.elim x, by simp⟩
 abbrev EmptyTotalRelation := p015_l18_counterexample
 
 theorem p015_l18_corrected [Nonempty X] {graph : Set (X × X)} (total : p015_l14 graph) :
@@ -52,8 +52,9 @@ abbrev InhabitedTotalRelation := @p015_l18_corrected
 
 theorem p015_l22 (relation : X → X → Prop) :
     Equivalence relation ↔ Reflexive relation ∧ Symmetric relation ∧ Transitive relation :=
-  ⟨fun equiv => ⟨equiv.refl, equiv.symm, equiv.trans⟩,
-   fun laws => ⟨laws.1, laws.2.1, laws.2.2⟩⟩
+  ⟨fun equiv => ⟨equiv.refl, fun ⦃_ _⦄ h => equiv.symm h,
+      fun ⦃_ _ _⦄ h₁ h₂ => equiv.trans h₁ h₂⟩,
+   fun laws => ⟨laws.1, fun h => laws.2.1 h, fun h₁ h₂ => laws.2.2 h₁ h₂⟩⟩
 abbrev EquivalenceLaws := @p015_l22
 
 theorem p015_l25 : Transitive (fun x y : ℕ => x < y) ∧

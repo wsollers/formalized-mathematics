@@ -44,8 +44,10 @@ lemma ternary_eq (bits : ℕ → Bool) :
 theorem example_6_1_2_iii :
     (∀ bits, ternary bits ∈ Icc (0 : ℝ) 1) ∧ Function.Injective ternary ∧
       range ternary = cantorSet := by
-  refine ⟨fun bits => by rw [ternary_eq]; exact cantorSet_subset_unitInterval
-    (cantorSetEquivNatToBool.symm bits).property, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_⟩
+  · intro bits
+    rw [ternary_eq]
+    exact cantorSet_subset_unitInterval (cantorSetEquivNatToBool.symm bits).property
   · intro left right same
     rw [ternary_eq, ternary_eq] at same
     exact cantorSetEquivNatToBool.symm.injective (Subtype.ext same)

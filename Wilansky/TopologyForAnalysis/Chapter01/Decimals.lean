@@ -83,7 +83,6 @@ private theorem canonicalOfReal {x : ℝ} (inUnit : x ∈ Ico (0 : ℝ) 1) :
   have split := ofDigits_eq_sum_add_ofDigits (Real.digits x 10) start
   rw [ofDigits_digits (by decide : 1 < 10) inUnit, constant, ofDigits_const_last_eq_one] at split
   have scaled := congrArg (fun y : ℝ => (↑(10 : ℕ) : ℝ) ^ start * y) split
-  dsimp only at scaled
   rw [mul_add, ofDigits_digits_sum_eq inUnit, mul_one, mul_inv_cancel₀ (by positivity)] at scaled
   exact (Nat.lt_floor_add_one _).ne scaled
 

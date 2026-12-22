@@ -46,8 +46,7 @@ theorem p025_l41 {x : ℚ} (nonzero : x ≠ 0) :
       padicValNat.eq_zero_of_not_dvd denominator]
     simp
   unfold primeLength
-  rw [padicNorm.eq_zpow_of_nonzero nonzero]
-  norm_cast
+  rw [padicNorm.eq_zpow_of_nonzero nonzero, Rat.cast_zpow, Rat.cast_natCast]
 abbrev UniquePrimeExponent := @p025_l41
 
 theorem primeLengthLaws :

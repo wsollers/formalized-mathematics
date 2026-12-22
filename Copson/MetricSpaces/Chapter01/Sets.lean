@@ -24,7 +24,10 @@ theorem p008_l23 :
   refine ⟨(Ioo_infinite (by norm_num : (-1 : ℚ) < 1)).image
     (Rat.cast_injective (α := ℝ)).injOn, ?_⟩
   rintro _ ⟨q, ⟨lower, upper⟩, rfl⟩
-  exact ⟨by exact_mod_cast lower, by exact_mod_cast upper⟩
+  change (-1 : ℝ) < (q : ℝ) ∧ (q : ℝ) < 1
+  constructor
+  · simpa only [Rat.cast_neg, Rat.cast_one] using (Rat.cast_lt (K := ℝ)).mpr lower
+  · simpa only [Rat.cast_one] using (Rat.cast_lt (K := ℝ)).mpr upper
 abbrev BoundedInfiniteRationals := p008_l23
 
 theorem p008_l24 {X : Type*} (members : Set X) :
@@ -37,7 +40,7 @@ theorem p008_l26 :
 abbrev PositiveIntegerExamples := p008_l26
 
 theorem p008_l37 : ¬(Ioo (0 : ℝ) 1).Countable := by
-  rw [Real.Ioo_countable_iff]
+  rw [Cardinal.Real.Ioo_countable_iff]
   norm_num
 abbrev UncountableOpenUnitInterval := p008_l37
 
@@ -112,7 +115,7 @@ abbrev IncompatibleResidues := p009_l34
 variable {X : Type*} (A B C : Set X)
 
 theorem p010_l03 : A = B ↔ A ⊆ B ∧ B ⊆ A :=
-  ⟨fun equal => ⟨equal.le, equal.ge⟩, fun mutual => Subset.antisymm mutual.1 mutual.2⟩
+  ⟨fun equal => ⟨equal.le, equal.ge⟩, fun inclusions => Subset.antisymm inclusions.1 inclusions.2⟩
 abbrev MutualInclusion := @p010_l03
 
 theorem p010_l05 : A ⊆ B ↔ ∀ x ∈ A, x ∈ B :=
@@ -201,8 +204,8 @@ theorem p012_l08 {n : ℕ} (_positive : 0 < n) (family : Fin n → Set X) (x : X
     x ∈ ⋂ i, family i ↔ ∀ i, x ∈ family i := mem_iInter
 abbrev FiniteIntersectionMembership := @p012_l08
 
-theorem p012_l11 : (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ ∧ (A ∩ B)ᶜ = Aᶜ ∪ Bᶜ := by
-  constructor <;> ext x <;> simp [not_and_or]
+theorem p012_l11 : (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ ∧ (A ∩ B)ᶜ = Aᶜ ∪ Bᶜ :=
+  ⟨Set.compl_union A B, Set.compl_inter A B⟩
 abbrev BinaryDeMorgan := @p012_l11
 
 theorem p012_l24 {ι : Type*} (family : ι → Set X) (x : X) :
@@ -260,7 +263,8 @@ theorem p014_l22_counterexample :
     let first : Set ℕ := univ
     let second : Set ℕ := ∅
     let last : Set ℕ := univ
-    (first ∪ second)ᶜ ∪ lastᶜ ≠ (first ∩ last)ᶜ ∪ (second ∩ last)ᶜ := by simp
+    (first ∪ second)ᶜ ∪ lastᶜ ≠ (first ∩ last)ᶜ ∪ (second ∩ last)ᶜ := by
+  simp [Set.empty_ne_univ]
 abbrev ComplementedUnionMismatch := p014_l22_counterexample
 
 theorem p014_l22_corrected :

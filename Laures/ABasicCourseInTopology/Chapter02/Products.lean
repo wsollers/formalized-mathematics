@@ -44,7 +44,7 @@ theorem p034_l04 (f : ∀ i, M → A i) :
     rintro _ ⟨i,V,hV,rfl⟩
     have hc : Continuous[FamilyInduced f,tA i] (f i) :=
       continuous_iff_le_induced.mpr (iInf_le _ i)
-    exact hc.isOpen_preimage _ hV
+    exact continuous_def.mp hc V hV
   · refine le_iInf fun i => continuous_iff_le_induced.mp (continuous_def.mpr ?_)
     exact fun V hV => GenerateOpen.basic _ ⟨i,V,hV,rfl⟩
 abbrev GeneratedByCylinders := @p034_l04
@@ -52,7 +52,7 @@ abbrev GeneratedByCylinders := @p034_l04
 theorem p034_l05 (f : ∀ i, M → A i) :
     @IsTopologicalBasis M (FamilyInduced f)
       ((fun a => ⋂₀ a) '' {a : Set (Set M) | a.Finite ∧ a ⊆ InitialSubbasis f}) :=
-  isTopologicalBasis_of_subbasis (p034_l04 f)
+  isTopologicalBasis_of_subbasis (t := FamilyInduced f) (p034_l04 f)
 abbrev FiniteCylinderBasis := @p034_l05
 
 theorem p034_l06 (f : ∀ i, M → A i) (t : TopologicalSpace M) :
@@ -106,7 +106,7 @@ abbrev OpenRectangleTest := @example_2_2_3
 
 theorem example_2_2_3_metric {A B : Type*} [MetricSpace A] [MetricSpace B] (x y : A × B) :
     dist x y = max (dist x.1 y.1) (dist x.2 y.2) ∧
-    (inferInstance : MetricSpace (A × B)).toTopologicalSpace =
+    (inferInstance : MetricSpace (A × B)).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace =
       induced Prod.fst (inferInstance : TopologicalSpace A) ⊓
       induced Prod.snd (inferInstance : TopologicalSpace B) := ⟨rfl, rfl⟩
 abbrev MaxDistanceProduct := @example_2_2_3_metric

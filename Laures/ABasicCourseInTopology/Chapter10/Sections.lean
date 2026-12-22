@@ -54,13 +54,21 @@ def example_10_1_3_representable (region : Opens X) :
     { hom := ↾fun lift => homOfLE (fun point member => by
         have over : (lift.val ⟨point, member⟩).val = point := lift.property.2 _
         exact over ▸ (lift.val ⟨point, member⟩).property)
-      inv := ↾fun inclusion =>
-        ⟨inclusion, (Opens.isOpenEmbedding_of_le inclusion.le).continuous, fun _ => rfl⟩
+      inv := ↾fun (inclusion : unop domain ⟶ region) =>
+        ⟨Opens.inclusion inclusion.le, (Opens.isOpenEmbedding_of_le inclusion.le).continuous,
+          fun _ => rfl⟩
       hom_inv_id := by
-        ext lift : 1
-        exact Subtype.ext (funext fun point => Subtype.ext (lift.property.2 point).symm)
-      inv_hom_id := by ext; apply Subsingleton.elim })
-    (by intros; ext; apply Subsingleton.elim)
+        refine ConcreteCategory.hom_ext _ _ fun lift => ?_
+        apply Subtype.ext
+        funext point
+        apply Subtype.ext
+        exact (lift.property.2 point).symm
+      inv_hom_id := ConcreteCategory.hom_ext _ _ fun _ =>
+        @Subsingleton.elim (unop domain ⟶ region) _ _ _ })
+    (by
+      intro _ target _
+      exact ConcreteCategory.hom_ext _ _ fun _ =>
+        @Subsingleton.elim (unop target ⟶ region) _ _ _)
 abbrev InclusionSectionsRepresentable := @example_10_1_3_representable
 
 abbrev example_10_1_3_constant (X : TopCat.{u}) (labels : Type u) : SetPresheaf X :=
@@ -107,8 +115,12 @@ def example_10_1_5_projection (X : TopCat.{u}) :
         ⟨fun point => (point.val, value.val point),
           continuous_subtype_val.prodMk value.property, fun _ => rfl⟩
       hom_inv_id := by
-        ext lift : 1
-        exact Subtype.ext (funext fun point => Prod.ext (lift.property.2 point).symm rfl)
+        refine ConcreteCategory.hom_ext _ _ fun lift => ?_
+        apply Subtype.ext
+        funext point
+        apply Prod.ext
+        · exact (lift.property.2 point).symm
+        · rfl
       inv_hom_id := rfl }) (by intros; rfl)
 abbrev RealFunctionsAsProductSections := example_10_1_5_projection
 

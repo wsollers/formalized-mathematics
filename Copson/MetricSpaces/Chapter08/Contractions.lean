@@ -82,8 +82,9 @@ theorem p118_l05 (invariant : MapsTo f s s) (start : a ∈ s) (contracts : Contr
     Tendsto (fun n => f^[n] a) atTop (𝓝 y) := by
   rw [tendsto_iff_dist_tendsto_zero]
   exact squeeze_zero (fun _ => dist_nonneg) (p118_l04 invariant start contracts member fixed)
-    (by simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one contracts.1.1.le contracts.2).mul_const
-      (dist a y))
+    (by
+      have decay := tendsto_pow_atTop_nhds_zero_of_lt_one contracts.1.1.le contracts.2
+      simpa using decay.mul_const (dist a y))
 abbrev IterationConvergesToFixedPoint := @p118_l05
 
 theorem p118_l07 (invariant : MapsTo f s s) (start : a ∈ s) (contracts : ContractionOn k s f)
@@ -228,7 +229,7 @@ abbrev LocalPowerFixedPoint := @p120_l14
 theorem p120_l15_counterexample :
     ∃ f : ℝ → ℝ, ContractionOn (1/2) (ball 0 1) (f^[2]) ∧
       dist 0 (f^[2] 0) < 1*(1-1/2) ∧ ∀ x ∈ ball 0 1, f x ≠ x := by
-  let f := fun x : ℝ => if x = 2 then 0 else 2
+  let f : ℝ → ℝ := fun x => if x = 2 then 0 else 2
   have outside (x : ℝ) (member : x ∈ ball (0 : ℝ) 1) : x ≠ 2 := by
     rintro rfl
     norm_num [mem_ball, Real.dist_eq] at member

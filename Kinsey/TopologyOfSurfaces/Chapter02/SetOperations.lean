@@ -41,10 +41,10 @@ theorem exercise_2_12_example :
     ∃ A B : Set ℝ, closure (A ∩ B) = ∅ ∧ (closure A ∩ closure B).Nonempty := by
   refine ⟨Iio 0, Ioi 0, ?_, 0, ?_⟩
   · have h : Iio (0 : ℝ) ∩ Ioi 0 = ∅ :=
-      eq_empty_of_forall_notMem fun _ hx => lt_asymm hx.1 hx.2
+      eq_empty_of_forall_notMem fun _ hx => lt_asymm (mem_Iio.mp hx.1) (mem_Ioi.mp hx.2)
     rw [h, closure_empty]
   · rw [closure_Iio, closure_Ioi]
-    exact ⟨le_rfl, le_rfl⟩
+    exact ⟨mem_Iic.mpr le_rfl, mem_Ici.mpr le_rfl⟩
 abbrev OppositeRaysTouch := exercise_2_12_example
 
 theorem exercise_2_13 {A B : Set X} (h : IsOpen A) (k : IsOpen B) :

@@ -34,7 +34,7 @@ lemma reach_mono {s t : Finset E} (h : s ⊆ t) {x y : V} (r : Reach L s x y) :
 
 lemma respects {s : Finset E} {x y : V} (r : Reach L s x y)
     {A : Type} (c : V → A) (hc : ConstantOnEdges L s c) : c x = c y := by
-  have h := r (fun z => c x = c z) (fun e he => by rw [hc e he])
+  have h := r (fun z => c x = c z) (fun e he => congrArg (fun a => c x = a) (hc e he))
   exact (iff_of_eq h).mp rfl
 
 theorem p097_l24 (s : Finset E) (x y : V) :

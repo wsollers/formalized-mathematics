@@ -29,6 +29,7 @@ abbrev BasisConditions := @definition_3_3
 
 theorem p043_l24 (B : Set (Set X)) :
     definition_3_3 B ↔ @IsTopologicalBasis X (generateFrom B) B := by
+  letI := generateFrom B
   constructor
   · rintro ⟨cover, refineAt⟩
     exact ⟨refineAt, eq_univ_iff_forall.mpr fun x => mem_sUnion.mpr (cover x), rfl⟩
@@ -130,26 +131,14 @@ def RefinesAtPoints (C B : Set (Set X)) :=
 
 theorem theorem_3_10 {B C : Set (Set X)} (hb : definition_3_3 B) (hc : definition_3_3 C) :
     definition_3_9 B C ↔ RefinesAtPoints C B ∧ RefinesAtPoints B C := by
-  have b := (p043_l24 B).mp hb
-  have c := (p043_l24 C).mp hc
-  constructor
-  · intro e
-    unfold definition_3_9 at e
-    exact ⟨fun U hu => c.isOpen_iff.mp (e ▸ b.isOpen hu),
-      fun U hu => b.isOpen_iff.mp (e.symm ▸ c.isOpen hu)⟩
-  · rintro ⟨h, k⟩
-    apply TopologicalSpace.ext_iff.mpr
-    intro U
-    rw [b.isOpen_iff, c.isOpen_iff]
-    constructor
-    · intro hu x hx
-      obtain ⟨V,hV,hxV,hVU⟩ := hu x hx
-      obtain ⟨W,hW,hxW,hWV⟩ := h V hV x hxV
-      exact ⟨W,hW,hxW,hWV.trans hVU⟩
-    · intro hu x hx
-      obtain ⟨V,hV,hxV,hVU⟩ := hu x hx
-      obtain ⟨W,hW,hxW,hWV⟩ := k V hV x hxV
-      exact ⟨W,hW,hxW,hWV.trans hVU⟩
+  have order_iff (D F : Set (Set X)) (hd : definition_3_3 D) :
+      generateFrom D ≤ generateFrom F ↔ RefinesAtPoints D F := by
+    letI := generateFrom D
+    have d : IsTopologicalBasis D := (p043_l24 D).mp hd
+    rw [le_generateFrom_iff_subset_isOpen]
+    exact ⟨fun h U hu => d.isOpen_iff.mp (h hu),
+      fun h {U} hu => d.isOpen_iff.mpr (h U hu)⟩
+  rw [definition_3_9, le_antisymm_iff, order_iff B C hb, order_iff C B hc, and_comm]
 abbrev MutualRefinement := @theorem_3_10
 
 theorem exercise_3_5 {B C : Set (Set X)} (hb : definition_3_3 B) (hc : definition_3_3 C) :

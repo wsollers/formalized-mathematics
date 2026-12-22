@@ -80,6 +80,7 @@ theorem example_2_4_16_kernel (x y : X) :
       cases h with
       | glue z =>
         apply propext
+        change (x = z.val ∨ x ∈ S ∧ z.val ∈ S) ↔ x ∈ S
         exact ⟨fun h => h.elim (fun e => e.symm ▸ z.property) And.left,
           fun hx => Or.inr ⟨hx,z.property⟩⟩
     intro h

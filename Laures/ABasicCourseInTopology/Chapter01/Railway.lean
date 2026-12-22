@@ -47,9 +47,9 @@ private theorem rail_triangle (x y z : E2) : rail x z ≤ rail x y + rail y z :=
     simpa using add_le_add (rail_ge x 0) (rail_ge 0 z)
   by_cases k : radial x y
   · have hn : ¬ radial y z := fun l => h (radial_trans hy k l)
-    rw [rail y z, if_neg hn]
+    rw [show rail y z = ‖y‖ + ‖z‖ by simp [rail, hn]]
     linarith [norm_sub_norm_le x y, rail_ge x y]
-  rw [rail x y, if_neg k]
+  rw [show rail x y = ‖x‖ + ‖y‖ by simp [rail, k]]
   linarith [norm_sub_norm_le z y, rail_ge z y, rail_comm z y]
 
 theorem exercise_1_1_4_metric : definition_1_1_1 (fun x y : Disk => rail x.val y.val) := by
@@ -100,41 +100,48 @@ abbrev RailwayNotUnitDiscrete := exercise_1_1_4_circle_counterexample
 
 abbrev Rim := {x : Disk // ‖x.val‖ = 1}
 
-theorem exercise_1_1_4_circle_topology :
-    letI := metricOf exercise_1_1_4_metric
-    DiscreteTopology Rim := by
-  letI := metricOf exercise_1_1_4_metric
+private abbrev railwayTopology :=
+  (metricOf exercise_1_1_4_metric).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
+
+private theorem separatedSubsetDiscrete {X : Type*} [MetricSpace X] (P : X → Prop)
+    (separated : ∀ x y, P x → P y → x ≠ y → dist x y = 2) :
+    DiscreteTopology (Subtype P) := by
   refine discreteTopology_iff_forall_isOpen.mpr fun S =>
     Metric.isOpen_iff.mpr fun x hx => ⟨1,one_pos,fun y hy => ?_⟩
   by_cases h : y = x
   · exact h.symm ▸ hx
-  change rail y.val.val x.val.val < 1 at hy
-  rw [exercise_1_1_4_circle_corrected _ _ y.property x.property
-    (fun he => h (Subtype.ext (Subtype.ext he)))] at hy
+  change dist y.val x.val < 1 at hy
+  rw [separated _ _ y.property x.property (fun he => h (Subtype.ext he))] at hy
   norm_num at hy
+
+theorem exercise_1_1_4_circle_topology :
+    letI := railwayTopology
+    DiscreteTopology Rim :=
+  @separatedSubsetDiscrete Disk (metricOf exercise_1_1_4_metric) (fun x => ‖x.val‖ = 1)
+    fun x y hx hy h => exercise_1_1_4_circle_corrected _ _ hx hy (fun he => h (Subtype.ext he))
 abbrev RailwayCircleIsDiscrete := exercise_1_1_4_circle_topology
 
 def center : Disk := ⟨0, by simp⟩
 def halfway : Disk := ⟨(1/2 : ℝ) • east, by rw [norm_smul, east_norm]; norm_num⟩
 
+private theorem railwayNeighborhood (x : Disk) (U : Set Disk) :
+    letI := railwayTopology
+    U ∈ 𝓝 x ↔ ∃ r > (0 : ℝ), {y : Disk | rail y.val x.val < r} ⊆ U :=
+  @Metric.mem_nhds_iff Disk (metricOf exercise_1_1_4_metric).toPseudoMetricSpace x U
+
 theorem exercise_1_1_4_origin (U : Set Disk) :
-    letI := metricOf exercise_1_1_4_metric
+    letI := railwayTopology
     U ∈ 𝓝 center ↔ ∃ r > (0 : ℝ), {y : Disk | ‖y.val‖ < r} ⊆ U := by
-  letI := metricOf exercise_1_1_4_metric
-  rw [Metric.mem_nhds_iff]
-  have he (r : ℝ) : Metric.ball center r = {y : Disk | ‖y.val‖ < r} := by
-    ext y
-    change rail y.val 0 < r ↔ ‖y.val‖ < r
-    simp [rail, radial]
-  simp only [he]
+  letI := railwayTopology
+  simpa [center, rail, radial] using railwayNeighborhood center U
 abbrev RailwayAtCentre := exercise_1_1_4_origin
 
 theorem exercise_1_1_4_half (U : Set Disk) :
-    letI := metricOf exercise_1_1_4_metric
+    letI := railwayTopology
     U ∈ 𝓝 halfway ↔ ∃ r : ℝ, 0 < r ∧ r ≤ 1/2 ∧
       {y : Disk | radial y.val halfway.val ∧ ‖y.val - halfway.val‖ < r} ⊆ U := by
-  letI := metricOf exercise_1_1_4_metric
-  rw [Metric.mem_nhds_iff]
+  letI := railwayTopology
+  rw [railwayNeighborhood]
   have hv : ‖halfway.val‖ = (1/2 : ℝ) := by
     change ‖(1/2 : ℝ) • east‖ = _
     rw [norm_smul, east_norm]; norm_num

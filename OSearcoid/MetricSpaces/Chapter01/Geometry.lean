@@ -133,11 +133,11 @@ theorem example_1_1_12 :
   have injective : Function.Injective inverseCoordinate := by
     rintro (_ | a) (_ | b) equality
     · rfl
-    · simp [inverseCoordinate, (positive b).ne'] at equality
-    · simp [inverseCoordinate, (positive a).ne'] at equality
+    · exact False.elim ((inv_pos.mpr (positive b)).ne equality)
+    · exact False.elim ((inv_pos.mpr (positive a)).ne' equality)
     · apply congrArg some
-      apply Subtype.ext
-      exact_mod_cast inv_injective (show ((a : ℕ) : ℝ)⁻¹ = ((b : ℕ) : ℝ)⁻¹ from equality)
+      change ((a : ℕ) : ℝ)⁻¹ = ((b : ℕ) : ℝ)⁻¹ at equality
+      exact PNat.coe_injective (Nat.cast_injective (inv_injective equality))
   refine ⟨pullMetric example_1_1_3.1 (fun a : Set.Ioi (0 : ℝ) => a.val⁻¹)
       (inv_injective.comp Subtype.val_injective), (example_1_1_11 _).mpr injective,
       by simp [inverseDistance], ?_⟩

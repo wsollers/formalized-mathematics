@@ -123,7 +123,8 @@ abbrev NoncompactIntersection := exercise_4_1_73
 theorem exercise_4_1_74 : ¬ LocallyCompactSpace ℚ := by
   intro h
   obtain ⟨q, x, hx⟩ := nonempty_interior_of_iUnion_of_closed
-    (f := fun q : ℚ => {q}) (fun _ => isClosed_singleton) (by simp)
+    (f := fun q : ℚ => {q}) (fun _ => isClosed_singleton)
+    (eq_univ_of_forall fun q => mem_iUnion.mpr ⟨q, rfl⟩)
   rw [interior_singleton] at hx
   exact hx
 abbrev RationalsNotLocallyCompact := exercise_4_1_74

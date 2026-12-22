@@ -90,7 +90,8 @@ theorem p008_l18 :
   let outer : Set ℂ := {z | 1 < ‖z‖}
   have splitSet : (sphere (0 : ℂ) 1)ᶜ = ball 0 1 ∪ outer := by
     ext z
-    simp [outer, mem_sphere, mem_ball, ne_iff_lt_or_gt]
+    rw [mem_compl_iff, mem_sphere_zero_iff_norm, mem_union, mem_ball_zero_iff]
+    exact ne_iff_lt_or_gt
   let scale (p : Circle × ℝ) := (p.2 : ℂ) * (p.1 : ℂ)
   have hc : Continuous scale :=
     (Complex.continuous_ofReal.comp continuous_snd).mul
@@ -101,9 +102,8 @@ theorem p008_l18 :
     · intro hz
       have hp : 0 < ‖z‖ := zero_lt_one.trans (show 1 < ‖z‖ from hz)
       have hn := Complex.ofReal_ne_zero.mpr hp.ne'
-      let w : Circle := ⟨z / (‖z‖ : ℂ), by
-        rw [mem_sphere_zero_iff_norm, norm_div, Complex.norm_real, Real.norm_of_nonneg hp.le,
-          div_self hp.ne']⟩
+      let w : Circle := ⟨z / (‖z‖ : ℂ), mem_sphere_zero_iff_norm.mpr (by
+        rw [norm_div, Complex.norm_real, Real.norm_of_nonneg hp.le, div_self hp.ne'])⟩
       exact ⟨(w, ‖z‖), ⟨mem_univ _, hz⟩, mul_div_cancel₀ z hn⟩
     · rintro ⟨⟨z, r⟩, ⟨-, hr⟩, rfl⟩
       change 1 < r at hr
@@ -137,10 +137,15 @@ theorem p008_l20 {X : Type*} [TopologicalSpace X] [PreconnectedSpace X]
   let bridge (b : X) := (up ∪ ({b} ×ˢ univ)) ∪ down
   have hc (b : X) : IsPreconnected (bridge b) := by
     have h : IsPreconnected up := isPreconnected_univ.prod isPreconnected_Ioi
-    exact (h.union (b, 1) ⟨trivial, zero_lt_one⟩ ⟨rfl, trivial⟩
-      (isPreconnected_singleton.prod isPreconnected_univ)).union (b, -1)
-      (Or.inr ⟨rfl, trivial⟩) ⟨trivial, neg_one_lt_zero⟩
+    have joined : IsPreconnected (up ∪ ({b} ×ˢ univ)) := by
+      refine IsPreconnected.union (b, (1 : ℝ)) ?_ ?_ h
+        (isPreconnected_singleton.prod isPreconnected_univ)
+      · exact ⟨trivial, mem_Ioi.mpr zero_lt_one⟩
+      · exact ⟨rfl, trivial⟩
+    refine IsPreconnected.union (b, (-1 : ℝ)) ?_ ?_ joined
       (isPreconnected_univ.prod isPreconnected_Iio)
+    · exact Or.inr ⟨rfl, trivial⟩
+    · exact ⟨trivial, mem_Iio.mpr neg_one_lt_zero⟩
   have hs (b : X) (hb : b ∉ s) : bridge b ⊆ (s ×ˢ ({0} : Set ℝ))ᶜ := by
     rintro ⟨x, y⟩ ((hu | hm) | hd) ⟨hx, hy⟩
     · exact (show 0 < y from hu.2).ne' hy
@@ -148,7 +153,8 @@ theorem p008_l20 {X : Type*} [TopologicalSpace X] [PreconnectedSpace X]
     · exact (show y < 0 from hd.2).ne hy
   apply isPreconnected_of_forall (a, 1)
   rintro ⟨x, y⟩ h
-  have hp (b : X) : (a, (1 : ℝ)) ∈ bridge b := Or.inl (Or.inl ⟨trivial, zero_lt_one⟩)
+  have hp (b : X) : (a, (1 : ℝ)) ∈ bridge b :=
+    Or.inl (Or.inl ⟨trivial, mem_Ioi.mpr zero_lt_one⟩)
   rcases lt_trichotomy y 0 with hy | rfl | hy
   · exact ⟨_, hs a ha, hp a, Or.inr ⟨trivial, hy⟩, hc a⟩
   · exact ⟨_, hs x (fun hx => h ⟨hx, rfl⟩), hp x, Or.inl (Or.inr ⟨rfl, trivial⟩), hc x⟩
@@ -166,12 +172,14 @@ theorem p008_l21 :
   refine ⟨?_, ?_, isConnected_univ.prod isConnected_Ioi,
     isConnected_univ.prod isConnected_Iio, ?_⟩
   · ext p
-    simp [ne_iff_lt_or_gt, or_comm]
+    simp only [mem_compl_iff, mem_prod, mem_univ, true_and, mem_singleton_iff, mem_union,
+      mem_Ioi, mem_Iio]
+    exact ne_iff_lt_or_gt.trans or_comm
   · intro h
     have hn : ((0 : ℝ), (-1 : ℝ)) ∈ ((univ : Set ℝ) ×ˢ ({0} : Set ℝ))ᶜ := by simp
     have hp : ((0 : ℝ), (1 : ℝ)) ∈ ((univ : Set ℝ) ×ˢ ({0} : Set ℝ))ᶜ := by simp
     obtain ⟨z, hz, he⟩ := h.intermediate_value hn hp continuous_snd.continuousOn
-      (show (0 : ℝ) ∈ Icc (-1) 1 from ⟨neg_one_le_zero, zero_le_one⟩)
+      (show (0 : ℝ) ∈ Icc (-1) 1 from ⟨neg_one_lt_zero.le, zero_le_one⟩)
     exact hz ⟨trivial, he⟩
   · intro R
     obtain ⟨r, hr⟩ := exists_gt (max R 0)

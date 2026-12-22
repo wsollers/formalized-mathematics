@@ -43,7 +43,7 @@ private theorem cluster_of_zero {a : ℕ → M} {x : M}
     (min ε (1 / (N + 1 : ℝ))) (lt_min hε (by positivity))
   rw [Prod.dist_eq, max_lt_iff] at hn
   have he : 1 / (n + 1 : ℝ) < 1 / (N + 1 : ℝ) := by
-    simpa [graphAtHeight, Real.dist_eq, abs_of_pos (show 0 < 1 / (n + 1 : ℝ) by positivity)]
+    simpa [graphAtHeight, Real.dist_eq, abs_of_pos (show 0 < (n : ℝ) + 1 by positivity)]
       using hn.2.trans_le (min_le_right _ _)
   have hN : N ≤ n := by
     by_contra! hlt
@@ -70,7 +70,7 @@ private theorem compact_of_pseudocompact (h : Pseudocompact M) : CompactSpace M 
     have he := infDist_le_dist_of_mem (x := (a n, (0 : ℝ)))
       (mem_range_self (f := graphAtHeight a) n)
     simpa [g, Prod.dist_eq, graphAtHeight, Real.dist_eq, abs_of_pos
-      (show 0 < 1 / (n + 1 : ℝ) by positivity), max_eq_right (by positivity :
+      (show 0 < (n : ℝ) + 1 by positivity), max_eq_right (by positivity :
         (0 : ℝ) ≤ 1 / (n + 1 : ℝ))] using he
   have hlo := one_div_le_one_div_of_le (gp _) hub
   rw [one_div_one_div] at hlo

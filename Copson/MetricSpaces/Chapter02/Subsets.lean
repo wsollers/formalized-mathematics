@@ -92,7 +92,8 @@ abbrev SetDistanceSymmetry := @p028_l02
 
 theorem p028_l04 :
     Disjoint (Ioi (0 : ℝ)) (Iio 0) ∧ SetDistance (Ioi (0 : ℝ)) (Iio 0) = 0 := by
-  refine ⟨disjoint_left.mpr fun _ positive negative => (lt_asymm positive negative), ?_⟩
+  refine ⟨disjoint_left.mpr fun _ positive negative =>
+    lt_asymm (mem_Ioi.mp positive) (mem_Iio.mp negative), ?_⟩
   have greatest := p027_l29_corrected (nonempty_Ioi (0 : ℝ)) (nonempty_Iio (0 : ℝ))
   apply le_antisymm _ (greatest.2 (p027_l26 _ _))
   by_contra! positive
@@ -112,7 +113,7 @@ abbrev p028_l10 (point : X) (B : Set X) := Metric.infDist point B
 abbrev PointDistance := @p028_l10
 
 theorem p028_l11 : (0 : ℝ) ∉ Ioi 0 ∧ Metric.infDist (0 : ℝ) (Ioi 0) = 0 :=
-  ⟨lt_irrefl _, Metric.infDist_zero_of_mem_closure (by rw [closure_Ioi]; exact le_rfl)⟩
+  ⟨by simp, Metric.infDist_zero_of_mem_closure (by rw [closure_Ioi]; exact self_mem_Ici)⟩
 abbrev ZeroDistanceOutsideSet := p028_l11
 
 theorem p028_l13 (a b : X) : SetDistance {a} {b} = dist a b := by

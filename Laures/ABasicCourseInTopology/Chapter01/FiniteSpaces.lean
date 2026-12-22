@@ -51,21 +51,25 @@ abbrev Matches (r : A → A → Bool) (s : B → B → Bool) (f : A → B) :=
   ∀ x y, r x y = s (f x) (f y)
 
 def realize {r : A → A → Bool} {s : B → B → Bool} (e : A ≃ B)
-    (h : Matches r s e) : @Homeomorph A B (space r) (space s) where
-  toEquiv := e
-  continuous_toFun := continuous_def.mpr fun _ ho x y he =>
-    ho (e x) (e y) (by rwa [← h])
-  continuous_invFun := continuous_def.mpr fun _ ho x y he =>
-    ho (e.symm x) (e.symm y) (by simpa [h] using he)
+    (h : Matches r s e) : @Homeomorph A B (space r) (space s) := by
+  letI := space r
+  letI := space s
+  exact {
+    toEquiv := e
+    continuous_toFun := continuous_def.mpr fun _ ho x y he =>
+      ho (e x) (e y) ((h x y).symm.trans he)
+    continuous_invFun := continuous_def.mpr fun _ ho x y he =>
+      ho (e.symm x) (e.symm y) (by rw [h (e.symm x) (e.symm y)]; simpa using he) }
 
 theorem reflects {r : A → A → Bool} {s : B → B → Bool} (hr : Valid r) (hs : Valid s)
     (e : @Homeomorph A B (space r) (space s)) : Matches r s e := by
+  letI := space r
+  letI := space s
   intro x y
   apply Bool.eq_iff_iff.mpr
-  have aux {A B : Type*} [TopologicalSpace A] [TopologicalSpace B] (g : A ≃ₜ B) (a b : A) :
-      a ⤳ b ↔ g a ⤳ g b :=
-    ⟨fun h => h.map g.continuous,fun h => by simpa using h.map g.symm.continuous⟩
-  simpa only [← spec_iff, readSpec hr, readSpec hs] using aux e x y
+  have aux : x ⤳ y ↔ e x ⤳ e y :=
+    ⟨fun h => h.map e.continuous,fun h => by simpa using h.map e.symm.continuous⟩
+  simpa only [← spec_iff, readSpec hr, readSpec hs] using aux
 
 variable {n m k : ℕ}
 structure Labels (n m : ℕ) where
@@ -100,8 +104,9 @@ theorem census (p : Labels n m) (R : Fin k → Fin n → Fin n → Bool)
     exact realize (p.perm j) h
   refine ⟨i,⟨e⟩,?_⟩
   rintro l ⟨e'⟩
-  let g := e'.symm.trans e
-  obtain ⟨a,ha⟩ := p.all g.toEquiv
+  let g := @Homeomorph.trans _ _ _ (space (R l)) t (space (R i))
+    (@Homeomorph.symm _ _ t (space (R l)) e') e
+  obtain ⟨a,ha⟩ := p.all (@Homeomorph.toEquiv _ _ (space (R l)) (space (R i)) g)
   apply distinct l i a
   change Matches _ _ (p.perm a)
   rw [ha]
@@ -146,7 +151,7 @@ theorem threeCensus : Classifies (fun i => space (representatives₃ i)) := by
   intro r hr
   have he : r = three (r 0 1) (r 0 2) (r 1 0) (r 1 2) (r 2 0) (r 2 1) := by
     funext x y
-    fin_cases x <;> fin_cases y <;> simp [three,hr.1]
+    fin_cases x <;> fin_cases y <;> first | rfl | exact hr.1 _
   rw [he]
   exact all _ _ _ _ _ _ (by rw [← he]; exact hr)
 
@@ -155,6 +160,7 @@ def autos (r : Fin 3 → Fin 3 → Bool) : Finset (Fin 6) :=
 
 theorem countAutos {r : Fin 3 → Fin 3 → Bool} (hr : Valid r) :
     Nat.card (@Homeomorph _ _ (space r) (space r)) = (autos r).card := by
+  letI := space r
   let F (j : ↥(autos r)) : @Homeomorph _ _ (space r) (space r) :=
     realize (triples.perm j.val) (Finset.mem_filter.mp j.property).2
   have hb : Function.Bijective F := by
@@ -179,7 +185,7 @@ theorem exercise_1_4_22 : Classifies (fun i => space (representatives₂ i)) := 
   intro r hr
   have he : r = two (r 0 1) (r 1 0) := by
     funext x y
-    fin_cases x <;> fin_cases y <;> simp [two,hr.1]
+    fin_cases x <;> fin_cases y <;> first | rfl | exact hr.1 _
   rw [he]
   exact all _ _
 abbrev ThreeTwoPointSpaces := exercise_1_4_22
@@ -191,15 +197,17 @@ theorem exercise_1_4_23_subgroup (X : Type*) [TopologicalSpace X] :
     Homeomorph.toEquiv_injective⟩, by rw [Nat.card_perm,Nat.card_fin]; rfl⟩
 abbrev SymmetrySubgroup := @exercise_1_4_23_subgroup
 
+private def conjugateHomeomorphs {A B : Type*} [TopologicalSpace A] [TopologicalSpace B]
+    (e : A ≃ₜ B) : (A ≃ₜ A) ≃ (B ≃ₜ B) where
+  toFun f := (e.symm.trans f).trans e
+  invFun f := (e.trans f).trans e.symm
+  left_inv f := by ext x; simp
+  right_inv f := by ext x; simp
+
 theorem exercise_1_4_23_a (t : TopologicalSpace (Fin 3)) :
     Nat.card (@Homeomorph _ _ t t) ≠ 3 := by
   obtain ⟨i,⟨e⟩,_⟩ := example_1_2_3 t
-  let u := space (representatives₃ i)
-  let conj : @Homeomorph _ _ t t ≃ @Homeomorph _ _ u u :=
-    { toFun := fun f => (e.symm.trans f).trans e
-      invFun := fun f => (e.trans f).trans e.symm
-      left_inv := fun f => by ext x; simp
-      right_inv := fun f => by ext x; simp }
+  let conj := @conjugateHomeomorphs _ _ t (space (representatives₃ i)) e
   have v : ∀ j, Valid (representatives₃ j) := by decide
   have c : ∀ j, (autos (representatives₃ j)).card ≠ 3 := by decide
   rw [Nat.card_congr conj, countAutos (v i)]

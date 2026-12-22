@@ -10,11 +10,12 @@ def weightedAreaForm (weight : ℝ) (x y : ℂ) : ℂ :=
 
 lemma weightedAreaLaws (weight : ℝ) : IsInnerForm Complex.ofRealHom (weightedAreaForm weight) where
   addFirst x z y := by
-    ext <;> simp [weightedAreaForm] <;> ring
+    apply Complex.ext <;> simp [weightedAreaForm] <;> ring
   scaleFirst scalar x y := by
-    ext <;> simp [weightedAreaForm, Complex.smul_re, Complex.smul_im, smul_eq_mul] <;> ring
+    apply Complex.ext <;> simp [weightedAreaForm, Complex.smul_re, Complex.smul_im,
+      smul_eq_mul] <;> ring
   swap x y := by
-    ext <;> simp [weightedAreaForm] <;> ring
+    apply Complex.ext <;> simp [weightedAreaForm] <;> ring
   nonnegative x := add_nonneg (mul_self_nonneg _) (mul_self_nonneg _)
   definite x := by
     constructor
@@ -23,7 +24,7 @@ lemma weightedAreaLaws (weight : ℝ) : IsInnerForm Complex.ofRealHom (weightedA
       rw [Complex.normSq_apply]
       exact congrArg Complex.re null
     · rintro rfl
-      ext <;> simp [weightedAreaForm]
+      apply Complex.ext <;> simp [weightedAreaForm]
 
 theorem p145_l12_counterexample :
     ∃ pairing : ℂ → ℂ → ℂ, IsInnerForm Complex.ofRealHom pairing ∧
@@ -57,9 +58,11 @@ private lemma scalarEquality {K E : Type*} [RCLike K] [NormedAddCommGroup E]
     [InnerProductSpace K E] (x y : E) :
     ‖inner K y x‖ ^ 2 = RCLike.re (inner K x x) * RCLike.re (inner K y y) ↔
       ¬ LinearIndependent K ![x, y] := by
+  have equalityCase : ‖inner K y x‖ = ‖y‖ * ‖x‖ ↔ y = 0 ∨ ∃ scalar : K, x = scalar • y :=
+    (norm_inner_eq_norm_tfae K y x).out 0 2
   rw [inner_self_eq_norm_sq, inner_self_eq_norm_sq, mul_comm (‖x‖ ^ 2), ← mul_pow,
     sq_eq_sq₀ (norm_nonneg _) (mul_nonneg (norm_nonneg _) (norm_nonneg _)),
-    (norm_inner_eq_norm_tfae K y x).out 0 2, linearIndependent_fin2]
+    equalityCase, linearIndependent_fin2]
   change (y = 0 ∨ ∃ scalar : K, x = scalar • y) ↔
     ¬ (y ≠ 0 ∧ ∀ scalar : K, scalar • y ≠ x)
   constructor

@@ -4,13 +4,13 @@ noncomputable section
 open Function Metric Set Filter Topology
 namespace Copson.MetricSpaces.Chapter08
 
-variable {F : ℝ → ℝ} {a b m M δ k λ₀ x y : ℝ}
+variable {F : ℝ → ℝ} {a b m M δ k stepSize x y : ℝ}
 
 def p137_l25 (F : ℝ → ℝ) (a δ m M : ℝ) :=
   0 < m ∧ ∀ x ∈ ball a δ, ∀ y ∈ ball a δ, x ≠ y → (F x-F y)/(x-y) ∈ Icc m M
 abbrev SecantBounds := p137_l25
 
-def p137_l32 (F : ℝ → ℝ) (λ₀ x t : ℝ) := x+λ₀*(t-F x)
+def p137_l32 (F : ℝ → ℝ) (stepSize x t : ℝ) := x+stepSize*(t-F x)
 abbrev InverseIteration := p137_l32
 
 theorem p138_l04 (data : SecantBounds F a δ m M) : ContinuousOn F (ball a δ) := by
@@ -26,8 +26,8 @@ theorem p138_l04 (data : SecantBounds F a δ m M) : ContinuousOn F (ball a δ) :
     (sub_ne_zero.mpr same)] at bound
 abbrev SecantContinuity := @p138_l04
 
-theorem p138_l05 (data : SecantBounds F a δ m M) (λ₀ : ℝ) (s : Set ℝ) :
-    ContinuousOn (uncurry (InverseIteration F λ₀)) (ball a δ ×ˢ s) :=
+theorem p138_l05 (data : SecantBounds F a δ m M) (stepSize : ℝ) (s : Set ℝ) :
+    ContinuousOn (uncurry (InverseIteration F stepSize)) (ball a δ ×ˢ s) :=
   continuousOn_fst.add (continuousOn_const.mul (continuousOn_snd.sub
     ((p138_l04 data).comp continuousOn_fst (fun _ hp => hp.1))))
 abbrev JointInverseIterationContinuity := @p138_l05
@@ -54,11 +54,11 @@ theorem p138_l05_counterexample :
 abbrev LocalSecantsDoNotControlExterior := p138_l05_counterexample
 
 theorem p138_l09 (different : x ≠ y) (t : ℝ) :
-    dist (InverseIteration F λ₀ x t) (InverseIteration F λ₀ y t) ≤ k * dist x y ↔
-      λ₀ * ((F x-F y)/(x-y)) ∈ Icc (1-k) (1+k) := by
+    dist (InverseIteration F stepSize x t) (InverseIteration F stepSize y t) ≤ k * dist x y ↔
+      stepSize * ((F x-F y)/(x-y)) ∈ Icc (1-k) (1+k) := by
   have ne := sub_ne_zero.mpr different
-  have expression : InverseIteration F λ₀ x t - InverseIteration F λ₀ y t =
-      (1-λ₀*((F x-F y)/(x-y))) * (x-y) := by
+  have expression : InverseIteration F stepSize x t - InverseIteration F stepSize y t =
+      (1-stepSize*((F x-F y)/(x-y))) * (x-y) := by
     unfold InverseIteration p137_l32
     field_simp
     <;> ring
@@ -68,9 +68,9 @@ theorem p138_l09 (different : x ≠ y) (t : ℝ) :
 abbrev SecantContractionEquivalence := @p138_l09
 
 theorem p138_l14 (positive : 0 < m) (ordered : m ≤ M) :
-    let λ₀ := 2/(M+m)
+    let stepSize := 2/(M+m)
     let k := (M-m)/(M+m)
-    0 < λ₀ ∧ 0 ≤ k ∧ k < 1 ∧ λ₀*m = 1-k ∧ λ₀*M = 1+k := by
+    0 < stepSize ∧ 0 ≤ k ∧ k < 1 ∧ stepSize*m = 1-k ∧ stepSize*M = 1+k := by
   have denominator : 0 < M+m := by linarith
   exact ⟨by positivity, div_nonneg (sub_nonneg.mpr ordered) denominator.le,
     (div_lt_iff₀ denominator).mpr (by linarith), by field_simp; ring, by field_simp; ring⟩
@@ -95,11 +95,11 @@ theorem p138_l15_corrected (data : SecantBounds F a δ m M) (strict : m < M) (t 
       (mul_le_mul_of_nonneg_left slope.2 step.le).trans high.le⟩
 abbrev BalancedInverseContraction := @p138_l15_corrected
 
-theorem p138_l18 (base : F a = b) (positive : 0 < λ₀) (balance : λ₀*m = 1-k) (t : ℝ) :
-    dist a (InverseIteration F λ₀ a t) < δ*(1-k) ↔ |t-b| < m*δ := by
-  rw [Real.dist_eq, InverseIteration, p137_l32, base, show a-(a+λ₀*(t-b)) = -(λ₀*(t-b)) by ring,
+theorem p138_l18 (base : F a = b) (positive : 0 < stepSize) (balance : stepSize*m = 1-k) (t : ℝ) :
+    dist a (InverseIteration F stepSize a t) < δ*(1-k) ↔ |t-b| < m*δ := by
+  rw [Real.dist_eq, InverseIteration, p137_l32, base, show a-(a+stepSize*(t-b)) = -(stepSize*(t-b)) by ring,
     abs_neg, abs_mul,
-    abs_of_pos positive, ← balance, show δ*(λ₀*m) = λ₀*(m*δ) by ring, mul_lt_mul_iff_right₀ positive]
+    abs_of_pos positive, ← balance, show δ*(stepSize*m) = stepSize*(m*δ) by ring, mul_lt_mul_iff_right₀ positive]
 abbrev InverseDisplacementTest := @p138_l18
 
 theorem p137_l28 (data : SecantBounds F a δ m M) (radius : 0 < δ) (base : F a = b) :
@@ -109,20 +109,20 @@ theorem p137_l28 (data : SecantBounds F a δ m M) (radius : 0 < δ) (base : F a 
   let upper := max M m + m
   have positive := data.1
   have strict : m < upper := lt_add_of_le_of_pos (le_max_right _ _) positive
-  let λ₀ := 2/(upper+m)
+  let stepSize := 2/(upper+m)
   let k := (upper-m)/(upper+m)
   obtain ⟨step, _, _, low, _⟩ := p138_l14 positive strict.le
   have enlarged : SecantBounds F a δ m upper := by
     refine ⟨positive, fun x left y right different => ?_⟩
     have slope := data.2 x left y right different
     exact ⟨slope.1, slope.2.trans (le_add_of_le_of_nonneg (le_max_left _ _) positive.le)⟩
-  have setup : ParameterData (InverseIteration F λ₀) a b δ (m*δ) k := by
+  have setup : ParameterData (InverseIteration F stepSize) a b δ (m*δ) k := by
     exact ⟨radius, mul_pos positive radius, p138_l05 data _ _, fun t ht =>
       ⟨p138_l15_corrected enlarged strict t,
         (p138_l18 base step low t).mpr (by simpa [mem_ball, Real.dist_eq] using ht)⟩⟩
   obtain ⟨α, regular, solves, unique⟩ := p137_l03 setup
-  have criterion (z t : ℝ) : InverseIteration F λ₀ z t = z ↔ F z = t := by
-    simp [InverseIteration, p137_l32, show λ₀ ≠ 0 from step.ne', sub_eq_zero, eq_comm]
+  have criterion (z t : ℝ) : InverseIteration F stepSize z t = z ↔ F z = t := by
+    simp [InverseIteration, p137_l32, show stepSize ≠ 0 from step.ne', sub_eq_zero, eq_comm]
   exact ⟨α, (unique _ (mem_ball_self (mul_pos positive radius)) _ (mem_ball_self radius)
       ((criterion _ _).mpr base)).symm, regular, fun t ht =>
     ⟨(solves t ht).1, (criterion _ _).mp (solves t ht).2,

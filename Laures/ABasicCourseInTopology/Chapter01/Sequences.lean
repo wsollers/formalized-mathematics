@@ -88,11 +88,12 @@ theorem p016_l06 (F : Filter (I → ℝ))
 abbrev NoCountablePointwiseBase := p016_l06
 
 theorem p016_l10 : ¬ ∃ m : MetricSpace (I → ℝ),
-    letI := m
+    letI := m.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
     ∀ u : ℕ → I → ℝ, Tendsto u atTop (𝓝 0) ↔
       ∀ x, Tendsto (fun n => u n x) atTop (𝓝 0) := by
   rintro ⟨m, hm⟩
-  letI := m
+  letI := m.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
+  haveI := (@p015_l36 (I → ℝ) m 0).1
   exact p016_l06 (𝓝 0) hm inferInstance
 abbrev NoPointwiseMetric := p016_l10
 

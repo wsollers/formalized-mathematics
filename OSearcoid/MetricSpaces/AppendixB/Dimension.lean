@@ -31,7 +31,7 @@ theorem definition_b_22_1_basis (S : Set V) :
     (span K S = ⊤ ∧ ∀ T : Set V, T ⊂ S → span K T ≠ ⊤) ↔
       span K S = ⊤ ∧ LinearIndepOn K id S := by
   rw [linearIndepOn_iff_notMem_span]
-  simp only [id_eq, image_id]
+  simp only [id_eq, Set.image_id']
   constructor
   · rintro ⟨spans, minimal⟩
     refine ⟨spans, fun x member redundant => ?_⟩

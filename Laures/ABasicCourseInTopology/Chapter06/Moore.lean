@@ -28,7 +28,8 @@ def p112_l21 (x y : X) : p112_l17 x y ≃
     before := fun _ h => (IccExtend_of_le_left _ _ h).trans q.2.property.1
     after := fun _ h => (IccExtend_of_right_le _ _ h).trans q.2.property.2 }
   left_inv p := by
-    apply p112_l17.ext rfl
+    apply p112_l17.ext
+    · rfl
     ext t
     change IccExtend p.nonneg (fun s => p.curve s.val) t = p.curve t
     rcases le_total t 0 with h | h

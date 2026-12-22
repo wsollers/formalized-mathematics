@@ -33,12 +33,14 @@ theorem p061_l29_corrected : T35Space X ↔ T1Space X ∧
   constructor
   · exact fun _ => ⟨inferInstance,CompletelyRegularSpace.completely_regular⟩
   · rintro ⟨h₁,h⟩
-    exact ⟨inferInstance,⟨h⟩⟩
+    haveI : CompletelyRegularSpace X := ⟨h⟩
+    exact ⟨⟩
 abbrev CompleteRegularityCriterion := @p061_l29_corrected
 
-private theorem emptyNormal [IsEmpty X] : T4Space X :=
-  ⟨inferInstance,⟨fun A B _ _ d =>
-    ⟨A,B,isOpen_discrete _,isOpen_discrete _,Subset.rfl,Subset.rfl,d⟩⟩⟩
+private theorem emptyNormal [IsEmpty X] : T4Space X := by
+  haveI : NormalSpace X := ⟨fun A B _ _ d =>
+    ⟨A,B,isOpen_discrete _,isOpen_discrete _,Subset.rfl,Subset.rfl,d⟩⟩
+  exact ⟨⟩
 
 theorem p061_l31 : (UnrestrictedPointSeparation X → T3Space X) ∧ (T35Space X → T3Space X) := by
   constructor

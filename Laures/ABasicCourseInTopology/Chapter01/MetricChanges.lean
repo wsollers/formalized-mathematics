@@ -70,7 +70,7 @@ variable [MetricSpace X]
 theorem exercise_1_1_3_metric :
     definition_1_1_1 (fun x y : X => squash (dist x y)) ∧
     ∀ x y : X, squash (dist x y) < 1 := by
-  refine ⟨⟨fun x y => ?_, fun x y => ?_, fun x y => by rw [dist_comm], fun x y z => ?_⟩,
+  refine ⟨⟨fun x y => ?_, fun x y => ?_, fun x y => congrArg squash (dist_comm x y), fun x y z => ?_⟩,
     fun x y => ?_⟩
   · unfold squash; positivity
   · have h : 0 < 1 + dist x y := by positivity
@@ -95,7 +95,9 @@ theorem exercise_1_1_3_limits {α : Type*} (l : Filter α) (u : α → X) (x : X
     exact lt_of_not_ge fun h' => not_le.mpr hi ((squash_le hε.le dist_nonneg).mpr h')
   · intro h
     have hd := tendsto_iff_dist_tendsto_zero.mp h
-    simpa [squash] using hd.div (tendsto_const_nhds.add hd) (by norm_num : (1 : ℝ) + 0 ≠ 0)
+    have hdiv := hd.div (tendsto_const_nhds.add hd) (by norm_num : (1 : ℝ) + 0 ≠ 0)
+    rw [zero_div] at hdiv
+    exact hdiv
 abbrev BoundedMetricLimits := @exercise_1_1_3_limits
 
 end Laures.ABasicCourseInTopology.Chapter01

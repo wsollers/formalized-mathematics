@@ -122,17 +122,17 @@ private lemma nestedKernel (n : ℕ) (x : IntervalFunctions a b) (s : Icc a b) :
     rw [agreesH (show ((s : ℝ),u) ∈ triangle a b from ⟨s.property, lower, hu.2⟩),
       agreesJ (show (u,t) ∈ triangle a b from ⟨⟨lower, hu.2.trans s.property.2⟩, ht.1, hu.1⟩)]
 
-theorem p135_l21 (λ₀ : ℝ) (n : ℕ) (x : IntervalFunctions a b) (s : Icc a b) :
-    (VolterraStep order regular 0 λ₀)^[n+1] x s =
-      λ₀^(n+1) * ∫ t in a..(s : ℝ), IteratedKernel K n (s,t) * extendInterval order x t := by
+theorem p135_l21 (scale : ℝ) (n : ℕ) (x : IntervalFunctions a b) (s : Icc a b) :
+    (VolterraStep order regular 0 scale)^[n+1] x s =
+      scale^(n+1) * ∫ t in a..(s : ℝ), IteratedKernel K n (s,t) * extendInterval order x t := by
   induction n generalizing s with
   | zero => simp [VolterraStep, p134_l23, integralStep, integralPart, IteratedKernel, p135_l11]
   | succ n previous =>
-    let linear := VolterraStep order regular 0 λ₀
+    let linear := VolterraStep order regular 0 scale
     rw [iterate_succ_apply']
     change (0 : IntervalFunctions a b) s +
-      λ₀ * (∫ u in a..(s : ℝ), K (s,u) * extendInterval order (linear^[n+1] x) u) = _
-    rw [ContinuousMap.zero_apply, zero_add, ← nestedKernel order regular, pow_succ' λ₀ (n+1),
+      scale * (∫ u in a..(s : ℝ), K (s,u) * extendInterval order (linear^[n+1] x) u) = _
+    rw [ContinuousMap.zero_apply, zero_add, ← nestedKernel order regular, pow_succ' scale (n+1),
       mul_assoc]
     congr 1
     rw [← intervalIntegral.integral_const_mul]
@@ -144,29 +144,29 @@ theorem p135_l21 (λ₀ : ℝ) (n : ℕ) (x : IntervalFunctions a b) (s : Icc a 
     rw [projIcc_of_mem order member, previous ⟨u,member⟩, mul_left_comm]
 abbrev VolterraPowerKernelFormula := @p135_l21
 
-theorem p135_l09_kernel (φ : IntervalFunctions a b) (λ₀ : ℝ) (n : ℕ)
+theorem p135_l09_kernel (φ : IntervalFunctions a b) (scale : ℝ) (n : ℕ)
     (x : IntervalFunctions a b) (s : Icc a b) :
-    (VolterraStep order regular φ λ₀)^[n+1] x s =
-      φ s + (∑ i ∈ Finset.range n, λ₀^(i+1) *
+    (VolterraStep order regular φ scale)^[n+1] x s =
+      φ s + (∑ i ∈ Finset.range n, scale^(i+1) *
         ∫ t in a..(s : ℝ), IteratedKernel K i (s,t) * extendInterval order φ t) +
-      λ₀^(n+1) * ∫ t in a..(s : ℝ), IteratedKernel K n (s,t) * extendInterval order x t := by
-  rw [p135_l09_corrected order regular φ λ₀ (n+1) x, Finset.sum_range_succ',
+      scale^(n+1) * ∫ t in a..(s : ℝ), IteratedKernel K n (s,t) * extendInterval order x t := by
+  rw [p135_l09_corrected order regular φ scale (n+1) x, Finset.sum_range_succ',
     ContinuousMap.add_apply, ContinuousMap.add_apply, add_comm _ (φ s),
-    p135_l21 order regular λ₀ n x s]
+    p135_l21 order regular scale n x s]
   congr 1
   congr 1
   rw [ContinuousMap.sum_apply]
-  exact Finset.sum_congr rfl fun i _ => p135_l21 order regular λ₀ i φ s
+  exact Finset.sum_congr rfl fun i _ => p135_l21 order regular scale i φ s
 abbrev VolterraAffineKernelExpansion := @p135_l09_kernel
 
-theorem p135_l21_b (φ : IntervalFunctions a b) (λ₀ : ℝ) (n : ℕ)
+theorem p135_l21_b (φ : IntervalFunctions a b) (scale : ℝ) (n : ℕ)
     (x y : IntervalFunctions a b) (s : Icc a b) :
-    let step := VolterraStep order regular φ λ₀
+    let step := VolterraStep order regular φ scale
     step^[n+1] x s - step^[n+1] y s =
-      λ₀^(n+1) * ∫ t in a..(s : ℝ), IteratedKernel K n (s,t) *
+      scale^(n+1) * ∫ t in a..(s : ℝ), IteratedKernel K n (s,t) *
         (extendInterval order x t - extendInterval order y t) := by
   intro step
-  let linear := VolterraStep order regular 0 λ₀
+  let linear := VolterraStep order regular 0 scale
   have difference (m : ℕ) : step^[m] x - step^[m] y = linear^[m] (x-y) := by
     induction m with
     | zero => rfl
@@ -174,25 +174,25 @@ theorem p135_l21_b (φ : IntervalFunctions a b) (λ₀ : ℝ) (n : ℕ)
       rw [iterate_succ_apply', iterate_succ_apply', iterate_succ_apply', ← previous]
       ext u
       rw [ContinuousMap.sub_apply]
-      change integralStep order (triangleData regular) φ λ₀ _ u -
-        integralStep order (triangleData regular) φ λ₀ _ u = _
+      change integralStep order (triangleData regular) φ scale _ u -
+        integralStep order (triangleData regular) φ scale _ u = _
       rw [integral_difference]
       simp [linear, VolterraStep, p134_l23, integralStep, integralPart, extendInterval]
   rw [← ContinuousMap.sub_apply, difference]
-  exact p135_l21 order regular λ₀ n (x-y) s
+  exact p135_l21 order regular scale n (x-y) s
 abbrev VolterraPowerDifferenceKernel := @p135_l21_b
 
 theorem p135_l22 {M : ℝ} (positive : 0 < M) (bound : ∀ p ∈ triangle a b, |K p| ≤ M)
-    (φ : IntervalFunctions a b) (λ₀ : ℝ) (n : ℕ)
+    (φ : IntervalFunctions a b) (scale : ℝ) (n : ℕ)
     (x y : IntervalFunctions a b) (s : Icc a b) :
-    let step := VolterraStep order regular φ λ₀
+    let step := VolterraStep order regular φ scale
     let weight := fun t : ℝ => M^(n+1) * ((s : ℝ)-t)^n / (n.factorial : ℝ)
     dist (step^[n+1] x s) (step^[n+1] y s) ≤
-      |λ₀|^(n+1) * ∫ t in a..(s : ℝ), weight t * |extendInterval order x t - extendInterval order y t| := by
+      |scale|^(n+1) * ∫ t in a..(s : ℝ), weight t * |extendInterval order x t - extendInterval order y t| := by
   intro step weight
   have weightContinuous : Continuous weight := by unfold weight; fun_prop
   have gapContinuous := (extend_continuous order x).sub (extend_continuous order y)
-  rw [Real.dist_eq, p135_l21_b order regular φ λ₀ n x y s, abs_mul, abs_pow]
+  rw [Real.dist_eq, p135_l21_b order regular φ scale n x y s, abs_mul, abs_pow]
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   rw [← Real.norm_eq_abs]
   refine intervalIntegral.norm_integral_le_of_norm_le s.property.1

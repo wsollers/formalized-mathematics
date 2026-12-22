@@ -25,9 +25,8 @@ abbrev SingletonCriterion := @p267_l23
 theorem p268_l07 (x : ZFSet) :
     x ∈ ({x} : ZFSet) ∧ ({x} : ZFSet) ∈ ({{x}} : ZFSet) ∧ x ∉ ({{x}} : ZFSet) := by
   refine ⟨ZFSet.mem_singleton.mpr rfl, ZFSet.mem_singleton.mpr rfl, fun member => ?_⟩
-  have self : x ∈ x := by
-    conv_rhs => rw [ZFSet.mem_singleton.mp member]
-    exact ZFSet.mem_singleton.mpr rfl
+  have self : x ∈ ({x} : ZFSet) := ZFSet.mem_singleton.mpr rfl
+  rw [← ZFSet.mem_singleton.mp member] at self
   exact ZFSet.mem_irrefl x self
 abbrev MembershipIsNotTransitive := @p268_l07
 

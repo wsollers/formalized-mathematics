@@ -113,7 +113,7 @@ theorem p264_l38 (opposingConclusions : ¬P → Q ∧ ¬Q) : P := by
   exact negative positive
 abbrev ContradictionByOpposingConclusions := @p264_l38
 
-theorem p265_l03 (recover : ¬P → P) : P := not_imp_self.mp recover
+theorem p265_l03 (recover : ¬P → P) : P := _root_.not_imp_self.mp recover
 abbrev RecoverTheGoalFromItsOwnNegation := @p265_l03
 
 theorem p265_l05 (consequence : ¬P → Q) (knownFalse : ¬Q) : P :=

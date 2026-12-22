@@ -34,7 +34,9 @@ lemma continuousRadial : Continuous (radialMap map) := by
     have onRegion : ContinuousOn (radialMap map) region :=
       continuousOn_iff_continuous_restrict.mpr
         ((continuous_subtype_val.norm.smul (map.continuous.comp direction).subtype_val).congr
-          (fun point => (dif_pos point.property).symm))
+          (fun point => by
+            have h : point.val ≠ 0 := point.property
+            simp only [Set.restrict_apply, radialMap, dif_pos h, Pi.smul_apply', Function.comp_apply]))
     exact onRegion.continuousAt (isOpen_compl_singleton.mem_nhds nonzero)
   · have zero := not_ne_iff.mp nonzero
     subst vector
@@ -43,13 +45,14 @@ lemma continuousRadial : Continuous (radialMap map) := by
     simp only [radialNorm]
     simpa using (continuous_id.norm.tendsto (0 : Rn (m+1)))
 
-def p211_l35 : C(LatitudeSphere m,LatitudeSphere n) where
-  toFun point := ⟨(point.val.1,radialMap map point.val.2),by
-    dsimp only
-    rw [radialNorm]
-    exact point.property⟩
-  continuous_toFun := (continuous_subtype_val.fst.prodMk
-    ((continuousRadial map).comp continuous_subtype_val.snd)).subtype_mk _
+def p211_l35 (map : C(↥(UnitSphere m),↥(UnitSphere n))) :
+    C(LatitudeSphere m,LatitudeSphere n) := by
+  let f (point : LatitudeSphere m) := (point.val.1, radialMap map point.val.2)
+  have coords : Continuous (fun point : LatitudeSphere m => point.val) := continuous_subtype_val
+  have hf : Continuous f := coords.fst.prodMk ((continuousRadial map).comp coords.snd)
+  have onSphere (point : LatitudeSphere m) : (f point).1 ^ 2 + ‖(f point).2‖ ^ 2 = 1 := by
+    simpa only [f, radialNorm] using point.property
+  exact ⟨fun point => ⟨f point, onSphere point⟩, hf.subtype_mk onSphere⟩
 abbrev SuspendSphereMap := @p211_l35
 
 theorem p212_l04 (point : LatitudeSphere m) :
