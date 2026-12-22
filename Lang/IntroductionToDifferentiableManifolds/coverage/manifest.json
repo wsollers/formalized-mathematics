@@ -3911,5 +3911,925 @@
     "mathlib": [],
     "status": "open",
     "issue": "Prove tubular neighborhood uniqueness with the specified isotopy."
+  },
+  {
+    "id": "chapter05_proposition_1_1",
+    "kind": "proposition",
+    "pdf": [
+      119,
+      119
+    ],
+    "printed": [
+      "106",
+      "106"
+    ],
+    "lines": [
+      1,
+      9
+    ],
+    "summary": "Prove unique action on functions with loss of one order.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove unique action on functions with loss of one order."
+  },
+  {
+    "id": "chapter05_proposition_1_2",
+    "kind": "proposition",
+    "pdf": [
+      119,
+      119
+    ],
+    "printed": [
+      "106",
+      "106"
+    ],
+    "lines": [
+      23,
+      28
+    ],
+    "summary": "Recover a vector field from its derivation and prove Leibniz.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Recover a vector field from its derivation and prove Leibniz."
+  },
+  {
+    "id": "chapter05_proposition_1_3",
+    "kind": "proposition",
+    "pdf": [
+      119,
+      120
+    ],
+    "printed": [
+      "106",
+      "107"
+    ],
+    "lines": [
+      43,
+      13
+    ],
+    "summary": "Glue the bracket and establish global uniqueness and regularity.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Glue the bracket and establish global uniqueness and regularity."
+  },
+  {
+    "id": "chapter05_proposition_1_3_local",
+    "kind": "proposition",
+    "pdf": [
+      120,
+      120
+    ],
+    "printed": [
+      "107",
+      "107"
+    ],
+    "lines": [
+      10,
+      13
+    ],
+    "summary": "The coordinate bracket differentiates each field along the other with opposite signs.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": "proposition_1_3_local",
+    "alias": "BracketInCoordinates",
+    "mathlib": [
+      "VectorField.lieBracket_eq"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter05_proposition_1_3_action",
+    "kind": "proposition",
+    "pdf": [
+      120,
+      120
+    ],
+    "printed": [
+      "107",
+      "107"
+    ],
+    "lines": [
+      14,
+      28
+    ],
+    "summary": "Acting on a twice differentiable scalar function gives the commutator of the two derivatives.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": "proposition_1_3_action",
+    "alias": "BracketActsByCommutator",
+    "mathlib": [
+      "VectorField.fderiv_apply_lieBracket"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter05_corollary_1_4",
+    "kind": "corollary",
+    "pdf": [
+      120,
+      120
+    ],
+    "printed": [
+      "107",
+      "107"
+    ],
+    "lines": [
+      29,
+      45
+    ],
+    "summary": "Establish global bilinearity, skew symmetry and Jacobi with regularity losses.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Establish global bilinearity, skew symmetry and Jacobi with regularity losses."
+  },
+  {
+    "id": "chapter05_corollary_1_4_swap",
+    "kind": "corollary",
+    "pdf": [
+      120,
+      120
+    ],
+    "printed": [
+      "107",
+      "107"
+    ],
+    "lines": [
+      29,
+      32
+    ],
+    "summary": "Swapping the two arguments changes the sign.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": "corollary_1_4_swap",
+    "alias": "BracketAntisymmetry",
+    "mathlib": [
+      "VectorField.lieBracket_swap"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter05_theorem_1_5",
+    "kind": "theorem",
+    "pdf": [
+      122,
+      123
+    ],
+    "printed": [
+      "109",
+      "110"
+    ],
+    "lines": [
+      65,
+      5
+    ],
+    "summary": "Commute the two local flows on their common domain.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Commute the two local flows on their common domain."
+  },
+  {
+    "id": "p124_l49",
+    "kind": "claim",
+    "pdf": [
+      124,
+      124
+    ],
+    "printed": [
+      "111",
+      "111"
+    ],
+    "lines": [
+      49,
+      49
+    ],
+    "summary": "Reconcile the Lie derivative via flow pullbacks and the bracket.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Reconcile the Lie derivative via flow pullbacks and the bracket."
+  },
+  {
+    "id": "chapter05_proposition_3_1",
+    "kind": "proposition",
+    "pdf": [
+      127,
+      127
+    ],
+    "printed": [
+      "114",
+      "114"
+    ],
+    "lines": [
+      4,
+      11
+    ],
+    "summary": "Separate alternating forms by local vector fields.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Separate alternating forms by local vector fields."
+  },
+  {
+    "id": "chapter05_proposition_3_2",
+    "kind": "proposition",
+    "pdf": [
+      127,
+      128
+    ],
+    "printed": [
+      "114",
+      "115"
+    ],
+    "lines": [
+      34,
+      22
+    ],
+    "summary": "Construct and characterize the global exterior derivative.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Construct and characterize the global exterior derivative."
+  },
+  {
+    "id": "chapter05_proposition_3_3_exd_1",
+    "kind": "proposition",
+    "pdf": [
+      130,
+      130
+    ],
+    "printed": [
+      "117",
+      "117"
+    ],
+    "lines": [
+      9,
+      9
+    ],
+    "summary": "Prove the signed wedge product rule globally.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove the signed wedge product rule globally."
+  },
+  {
+    "id": "chapter05_proposition_3_3_exd_2",
+    "kind": "proposition",
+    "pdf": [
+      130,
+      130
+    ],
+    "printed": [
+      "117",
+      "117"
+    ],
+    "lines": [
+      10,
+      10
+    ],
+    "summary": "Transfer the coordinate square-zero proof to manifolds.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Transfer the coordinate square-zero proof to manifolds."
+  },
+  {
+    "id": "chapter05_theorem_a",
+    "kind": "theorem",
+    "pdf": [
+      130,
+      130
+    ],
+    "printed": [
+      "117",
+      "117"
+    ],
+    "lines": [
+      26,
+      38
+    ],
+    "summary": "Establish the alternating universal property and dimension.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Establish the alternating universal property and dimension."
+  },
+  {
+    "id": "chapter05_theorem_b",
+    "kind": "theorem",
+    "pdf": [
+      131,
+      131
+    ],
+    "printed": [
+      "118",
+      "118"
+    ],
+    "lines": [
+      3,
+      14
+    ],
+    "summary": "Construct the unique exterior product of decomposables.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Construct the unique exterior product of decomposables."
+  },
+  {
+    "id": "p131_l36",
+    "kind": "definition",
+    "pdf": [
+      131,
+      131
+    ],
+    "printed": [
+      "118",
+      "118"
+    ],
+    "lines": [
+      36,
+      39
+    ],
+    "summary": "Alternating covariant tensors varying over a chart, before imposing regularity.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": "p131_l36",
+    "alias": "CoordinateForm",
+    "mathlib": [
+      "ContinuousAlternatingMap"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "chapter05_example_plane",
+    "kind": "example",
+    "pdf": [
+      134,
+      134
+    ],
+    "printed": [
+      "121",
+      "121"
+    ],
+    "lines": [
+      14,
+      25
+    ],
+    "summary": "Compute the exterior derivative of a planar one-form.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Compute the exterior derivative of a planar one-form."
+  },
+  {
+    "id": "chapter05_proposition_3_4_add",
+    "kind": "proposition",
+    "pdf": [
+      134,
+      134
+    ],
+    "printed": [
+      "121",
+      "121"
+    ],
+    "lines": [
+      40,
+      40
+    ],
+    "summary": "The coordinate exterior derivative is additive at differentiability points.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": "proposition_3_4_add",
+    "alias": "ExteriorDerivativeAdd",
+    "mathlib": [
+      "extDeriv_add"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter05_proposition_3_4_smul",
+    "kind": "proposition",
+    "pdf": [
+      134,
+      134
+    ],
+    "printed": [
+      "121",
+      "121"
+    ],
+    "lines": [
+      40,
+      40
+    ],
+    "summary": "The coordinate exterior derivative commutes with constant scalars.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": "proposition_3_4_smul",
+    "alias": "ExteriorDerivativeScale",
+    "mathlib": [
+      "extDeriv_smul"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter05_proposition_3_4_wedge",
+    "kind": "proposition",
+    "pdf": [
+      134,
+      134
+    ],
+    "printed": [
+      "121",
+      "121"
+    ],
+    "lines": [
+      40,
+      46
+    ],
+    "summary": "Derive the signed product rule and uniqueness in coordinates.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Derive the signed product rule and uniqueness in coordinates."
+  },
+  {
+    "id": "chapter05_proposition_3_5",
+    "kind": "proposition",
+    "pdf": [
+      135,
+      135
+    ],
+    "printed": [
+      "122",
+      "122"
+    ],
+    "lines": [
+      32,
+      32
+    ],
+    "summary": "The second exterior derivative of a sufficiently smooth form is zero in coordinates.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": "proposition_3_5",
+    "alias": "ExteriorDerivativeSquaresToZero",
+    "mathlib": [
+      "extDeriv_extDeriv"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter05_example_1",
+    "kind": "example",
+    "pdf": [
+      137,
+      138
+    ],
+    "printed": [
+      "124",
+      "125"
+    ],
+    "lines": [
+      56,
+      5
+    ],
+    "summary": "Compute pullbacks of the individual coordinate differentials.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Compute pullbacks of the individual coordinate differentials."
+  },
+  {
+    "id": "chapter05_example_2",
+    "kind": "example",
+    "pdf": [
+      138,
+      138
+    ],
+    "printed": [
+      "125",
+      "125"
+    ],
+    "lines": [
+      23,
+      34
+    ],
+    "summary": "Evaluate the planar form on a parametrized curve.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Evaluate the planar form on a parametrized curve."
+  },
+  {
+    "id": "chapter05_example_3",
+    "kind": "example",
+    "pdf": [
+      138,
+      139
+    ],
+    "printed": [
+      "125",
+      "126"
+    ],
+    "lines": [
+      55,
+      6
+    ],
+    "summary": "Compute the pullback of a top form by the Jacobian determinant.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Compute the pullback of a top form by the Jacobian determinant."
+  },
+  {
+    "id": "p139_l12",
+    "kind": "definition",
+    "pdf": [
+      139,
+      139
+    ],
+    "printed": [
+      "126",
+      "126"
+    ],
+    "lines": [
+      12,
+      12
+    ],
+    "summary": "Closedness means vanishing exterior derivative.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": "p139_l12",
+    "alias": "ClosedForm",
+    "mathlib": [
+      "extDeriv"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "chapter05_theorem_4_1",
+    "kind": "theorem",
+    "pdf": [
+      139,
+      139
+    ],
+    "printed": [
+      "126",
+      "126"
+    ],
+    "lines": [
+      16,
+      21
+    ],
+    "summary": "Construct a primitive on a ball for closed forms of positive degree.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Construct a primitive on a ball for closed forms of positive degree."
+  },
+  {
+    "id": "chapter05_example_contraction",
+    "kind": "example",
+    "pdf": [
+      141,
+      141
+    ],
+    "printed": [
+      "128",
+      "128"
+    ],
+    "lines": [
+      16,
+      26
+    ],
+    "summary": "Expand contraction of the coordinate volume form with signs.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Expand contraction of the coordinate volume form with signs."
+  },
+  {
+    "id": "chapter05_proposition_5_1",
+    "kind": "proposition",
+    "pdf": [
+      142,
+      142
+    ],
+    "printed": [
+      "129",
+      "129"
+    ],
+    "lines": [
+      16,
+      27
+    ],
+    "summary": "Derive the Lie derivative formula on evaluations of forms.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Derive the Lie derivative formula on evaluations of forms."
+  },
+  {
+    "id": "chapter05_proposition_5_2",
+    "kind": "proposition",
+    "pdf": [
+      143,
+      143
+    ],
+    "printed": [
+      "130",
+      "130"
+    ],
+    "lines": [
+      32,
+      43
+    ],
+    "summary": "Differentiate pullback by a time-dependent flow.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Differentiate pullback by a time-dependent flow."
+  },
+  {
+    "id": "chapter05_proposition_5_3",
+    "kind": "proposition",
+    "pdf": [
+      143,
+      144
+    ],
+    "printed": [
+      "130",
+      "131"
+    ],
+    "lines": [
+      51,
+      9
+    ],
+    "summary": "Prove Cartan and derivation identities including signs.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove Cartan and derivation identities including signs."
+  },
+  {
+    "id": "chapter05_proposition_6_1",
+    "kind": "proposition",
+    "pdf": [
+      147,
+      148
+    ],
+    "printed": [
+      "134",
+      "135"
+    ],
+    "lines": [
+      48,
+      1
+    ],
+    "summary": "Produce the bundle duality from a nonsingular tensor.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Produce the bundle duality from a nonsingular tensor."
+  },
+  {
+    "id": "chapter05_proposition_6_2",
+    "kind": "proposition",
+    "pdf": [
+      149,
+      149
+    ],
+    "printed": [
+      "136",
+      "136"
+    ],
+    "lines": [
+      21,
+      25
+    ],
+    "summary": "Prove invariance of the symplectic form along the specified flow.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove invariance of the symplectic form along the specified flow."
+  },
+  {
+    "id": "chapter05_proposition_6_3",
+    "kind": "proposition",
+    "pdf": [
+      150,
+      150
+    ],
+    "printed": [
+      "137",
+      "137"
+    ],
+    "lines": [
+      17,
+      17
+    ],
+    "summary": "Deduce mutual conservation from the antisymmetric Poisson bracket.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Deduce mutual conservation from the antisymmetric Poisson bracket."
+  },
+  {
+    "id": "chapter05_proposition_7_1",
+    "kind": "proposition",
+    "pdf": [
+      151,
+      151
+    ],
+    "printed": [
+      "138",
+      "138"
+    ],
+    "lines": [
+      33,
+      49
+    ],
+    "summary": "Construct the tautological form and verify the local expression.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Construct the tautological form and verify the local expression."
+  },
+  {
+    "id": "chapter05_proposition_7_2",
+    "kind": "proposition",
+    "pdf": [
+      151,
+      152
+    ],
+    "printed": [
+      "138",
+      "139"
+    ],
+    "lines": [
+      53,
+      6
+    ],
+    "summary": "Derive the canonical symplectic form in product coordinates.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Derive the canonical symplectic form in product coordinates."
+  },
+  {
+    "id": "chapter05_example_standard",
+    "kind": "example",
+    "pdf": [
+      152,
+      152
+    ],
+    "printed": [
+      "139",
+      "139"
+    ],
+    "lines": [
+      35,
+      45
+    ],
+    "summary": "Validate the alternating block pairing and nondegeneracy.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Validate the alternating block pairing and nondegeneracy."
+  },
+  {
+    "id": "chapter05_example_constant",
+    "kind": "example",
+    "pdf": [
+      154,
+      154
+    ],
+    "printed": [
+      "141",
+      "141"
+    ],
+    "lines": [
+      1,
+      9
+    ],
+    "summary": "Express the standard symplectic pairing in coordinate forms.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Express the standard symplectic pairing in coordinate forms."
+  },
+  {
+    "id": "chapter05_theorem_8_1",
+    "kind": "theorem",
+    "pdf": [
+      154,
+      154
+    ],
+    "printed": [
+      "141",
+      "141"
+    ],
+    "lines": [
+      17,
+      22
+    ],
+    "summary": "Straighten a closed nonsingular two-form near a point.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Straighten a closed nonsingular two-form near a point."
   }
 ]

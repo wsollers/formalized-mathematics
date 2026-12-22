@@ -1463,6 +1463,366 @@
         5
       ],
       "issue": "Prove tubular neighborhood uniqueness with the specified isotopy."
+    },
+    {
+      "id": "chapter05_proposition_1_1",
+      "pdf": [
+        119,
+        119
+      ],
+      "lines": [
+        1,
+        9
+      ],
+      "issue": "Prove unique action on functions with loss of one order."
+    },
+    {
+      "id": "chapter05_proposition_1_2",
+      "pdf": [
+        119,
+        119
+      ],
+      "lines": [
+        23,
+        28
+      ],
+      "issue": "Recover a vector field from its derivation and prove Leibniz."
+    },
+    {
+      "id": "chapter05_proposition_1_3",
+      "pdf": [
+        119,
+        120
+      ],
+      "lines": [
+        43,
+        13
+      ],
+      "issue": "Glue the bracket and establish global uniqueness and regularity."
+    },
+    {
+      "id": "chapter05_corollary_1_4",
+      "pdf": [
+        120,
+        120
+      ],
+      "lines": [
+        29,
+        45
+      ],
+      "issue": "Establish global bilinearity, skew symmetry and Jacobi with regularity losses."
+    },
+    {
+      "id": "chapter05_theorem_1_5",
+      "pdf": [
+        122,
+        123
+      ],
+      "lines": [
+        65,
+        5
+      ],
+      "issue": "Commute the two local flows on their common domain."
+    },
+    {
+      "id": "p124_l49",
+      "pdf": [
+        124,
+        124
+      ],
+      "lines": [
+        49,
+        49
+      ],
+      "issue": "Reconcile the Lie derivative via flow pullbacks and the bracket."
+    },
+    {
+      "id": "chapter05_proposition_3_1",
+      "pdf": [
+        127,
+        127
+      ],
+      "lines": [
+        4,
+        11
+      ],
+      "issue": "Separate alternating forms by local vector fields."
+    },
+    {
+      "id": "chapter05_proposition_3_2",
+      "pdf": [
+        127,
+        128
+      ],
+      "lines": [
+        34,
+        22
+      ],
+      "issue": "Construct and characterize the global exterior derivative."
+    },
+    {
+      "id": "chapter05_proposition_3_3_exd_1",
+      "pdf": [
+        130,
+        130
+      ],
+      "lines": [
+        9,
+        9
+      ],
+      "issue": "Prove the signed wedge product rule globally."
+    },
+    {
+      "id": "chapter05_proposition_3_3_exd_2",
+      "pdf": [
+        130,
+        130
+      ],
+      "lines": [
+        10,
+        10
+      ],
+      "issue": "Transfer the coordinate square-zero proof to manifolds."
+    },
+    {
+      "id": "chapter05_theorem_a",
+      "pdf": [
+        130,
+        130
+      ],
+      "lines": [
+        26,
+        38
+      ],
+      "issue": "Establish the alternating universal property and dimension."
+    },
+    {
+      "id": "chapter05_theorem_b",
+      "pdf": [
+        131,
+        131
+      ],
+      "lines": [
+        3,
+        14
+      ],
+      "issue": "Construct the unique exterior product of decomposables."
+    },
+    {
+      "id": "chapter05_example_plane",
+      "pdf": [
+        134,
+        134
+      ],
+      "lines": [
+        14,
+        25
+      ],
+      "issue": "Compute the exterior derivative of a planar one-form."
+    },
+    {
+      "id": "chapter05_proposition_3_4_wedge",
+      "pdf": [
+        134,
+        134
+      ],
+      "lines": [
+        40,
+        46
+      ],
+      "issue": "Derive the signed product rule and uniqueness in coordinates."
+    },
+    {
+      "id": "chapter05_example_1",
+      "pdf": [
+        137,
+        138
+      ],
+      "lines": [
+        56,
+        5
+      ],
+      "issue": "Compute pullbacks of the individual coordinate differentials."
+    },
+    {
+      "id": "chapter05_example_2",
+      "pdf": [
+        138,
+        138
+      ],
+      "lines": [
+        23,
+        34
+      ],
+      "issue": "Evaluate the planar form on a parametrized curve."
+    },
+    {
+      "id": "chapter05_example_3",
+      "pdf": [
+        138,
+        139
+      ],
+      "lines": [
+        55,
+        6
+      ],
+      "issue": "Compute the pullback of a top form by the Jacobian determinant."
+    },
+    {
+      "id": "chapter05_theorem_4_1",
+      "pdf": [
+        139,
+        139
+      ],
+      "lines": [
+        16,
+        21
+      ],
+      "issue": "Construct a primitive on a ball for closed forms of positive degree."
+    },
+    {
+      "id": "chapter05_example_contraction",
+      "pdf": [
+        141,
+        141
+      ],
+      "lines": [
+        16,
+        26
+      ],
+      "issue": "Expand contraction of the coordinate volume form with signs."
+    },
+    {
+      "id": "chapter05_proposition_5_1",
+      "pdf": [
+        142,
+        142
+      ],
+      "lines": [
+        16,
+        27
+      ],
+      "issue": "Derive the Lie derivative formula on evaluations of forms."
+    },
+    {
+      "id": "chapter05_proposition_5_2",
+      "pdf": [
+        143,
+        143
+      ],
+      "lines": [
+        32,
+        43
+      ],
+      "issue": "Differentiate pullback by a time-dependent flow."
+    },
+    {
+      "id": "chapter05_proposition_5_3",
+      "pdf": [
+        143,
+        144
+      ],
+      "lines": [
+        51,
+        9
+      ],
+      "issue": "Prove Cartan and derivation identities including signs."
+    },
+    {
+      "id": "chapter05_proposition_6_1",
+      "pdf": [
+        147,
+        148
+      ],
+      "lines": [
+        48,
+        1
+      ],
+      "issue": "Produce the bundle duality from a nonsingular tensor."
+    },
+    {
+      "id": "chapter05_proposition_6_2",
+      "pdf": [
+        149,
+        149
+      ],
+      "lines": [
+        21,
+        25
+      ],
+      "issue": "Prove invariance of the symplectic form along the specified flow."
+    },
+    {
+      "id": "chapter05_proposition_6_3",
+      "pdf": [
+        150,
+        150
+      ],
+      "lines": [
+        17,
+        17
+      ],
+      "issue": "Deduce mutual conservation from the antisymmetric Poisson bracket."
+    },
+    {
+      "id": "chapter05_proposition_7_1",
+      "pdf": [
+        151,
+        151
+      ],
+      "lines": [
+        33,
+        49
+      ],
+      "issue": "Construct the tautological form and verify the local expression."
+    },
+    {
+      "id": "chapter05_proposition_7_2",
+      "pdf": [
+        151,
+        152
+      ],
+      "lines": [
+        53,
+        6
+      ],
+      "issue": "Derive the canonical symplectic form in product coordinates."
+    },
+    {
+      "id": "chapter05_example_standard",
+      "pdf": [
+        152,
+        152
+      ],
+      "lines": [
+        35,
+        45
+      ],
+      "issue": "Validate the alternating block pairing and nondegeneracy."
+    },
+    {
+      "id": "chapter05_example_constant",
+      "pdf": [
+        154,
+        154
+      ],
+      "lines": [
+        1,
+        9
+      ],
+      "issue": "Express the standard symplectic pairing in coordinate forms."
+    },
+    {
+      "id": "chapter05_theorem_8_1",
+      "pdf": [
+        154,
+        154
+      ],
+      "lines": [
+        17,
+        22
+      ],
+      "issue": "Straighten a closed nonsingular two-form near a point."
     }
   ],
   "exclusions": [

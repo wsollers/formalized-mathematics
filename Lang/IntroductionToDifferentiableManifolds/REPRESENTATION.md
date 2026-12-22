@@ -36,3 +36,11 @@ to the indicated interval. Compare two intervals by passing to the open interval
 with maximum lower endpoint and minimum upper endpoint. The uniqueness
 statement below is for finite endpoints; the global variant permits all ℝ.
 The vector field is a differentiable section of the tangent bundle.
+
+## Chapter05
+
+In a real chart the bracket is `DW · V − DV · W`. Forms are alternating
+continuous multilinear maps on `Fin n`; `extDeriv` uses the alternating sum
+without an extra factorial. These results are chart calculations; the global
+compatibility and uniqueness statements remain separate. `minSmoothness ℝ 2`
+is the twice differentiable threshold used by Mathlib.
