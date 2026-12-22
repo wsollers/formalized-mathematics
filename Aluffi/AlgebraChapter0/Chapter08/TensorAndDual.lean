@@ -81,7 +81,7 @@ abbrev DualMatrixTranspose := @lemma_8_5_15
 theorem exercise_8_5_10 {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
     (b : Module.Basis ι R M) (c : Module.Basis κ R N) (f : M →ₗ[R] N) (i : ι) (j : κ) :
     LinearMap.toMatrix c.dualBasis b.dualBasis (Module.Dual.transpose f) i j =
-      LinearMap.toMatrix b c f j i := by rw [lemma_8_5_15 b c f]; rfl
+      LinearMap.toMatrix b c f j i := by rw [lemma_8_5_15 b c f, Matrix.transpose_apply]
 abbrev DualMatrixEntry := @exercise_8_5_10
 
 theorem lemma_8_6_2 (A X : Type u) [CommRing A] [AddCommGroup X] [Module A X] :
