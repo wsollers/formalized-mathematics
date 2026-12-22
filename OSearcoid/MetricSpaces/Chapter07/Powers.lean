@@ -104,7 +104,7 @@ theorem exercise_7_12_formula (n : ℕ) (x : Segment) :
     HasDerivWithinAt (scaledPower n) (powerMap n x) Segment x.val := by
   have derivative := ((hasDerivAt_pow (n+1) x.val).div_const ((n : ℝ)+1)).hasDerivWithinAt
     (s := (Segment : Set ℝ))
-  convert derivative using 1
+  refine derivative.congr_deriv ?_
   simp only [powerMap, Nat.cast_add, Nat.cast_one, Nat.add_sub_cancel]
   field_simp
 abbrev DerivativesOfScaledPowersIncludingEndpoints := exercise_7_12_formula

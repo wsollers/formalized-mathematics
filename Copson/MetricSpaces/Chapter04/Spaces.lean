@@ -106,8 +106,8 @@ theorem p062_l22 {x y : SquareSequences ℂ} {ε : ℝ} (near : dist x y ≤ ε)
       Real.sqrt (∑ i ∈ Finset.range count, ‖y i‖ ^ 2) ∧
     Real.sqrt (∑ i ∈ Finset.range count, ‖x i - y i‖ ^ 2) +
       Real.sqrt (∑ i ∈ Finset.range count, ‖y i‖ ^ 2) ≤ ε + ‖y‖ := by
-  let partial := fun z : SquareSequences ℂ => Real.sqrt (∑ i ∈ Finset.range count, ‖z i‖ ^ 2)
-  have smaller (z : SquareSequences ℂ) : partial z ≤ ‖z‖ :=
+  let partialNorm := fun z : SquareSequences ℂ => Real.sqrt (∑ i ∈ Finset.range count, ‖z i‖ ^ 2)
+  have smaller (z : SquareSequences ℂ) : partialNorm z ≤ ‖z‖ :=
     (Real.sqrt_le_sqrt (partialSquareBound z count)).trans_eq (Real.sqrt_sq (norm_nonneg _))
   rw [dist_eq_norm] at near
   refine ⟨?_, add_le_add ((smaller (x - y)).trans near) (smaller y)⟩

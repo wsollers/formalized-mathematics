@@ -7,11 +7,11 @@ open Set Metric
 namespace Copson.MetricSpaces.Chapter03
 
 abbrev rayAndIntegers := Iic (0 : ℝ) ∪ range (fun n : ℕ => (n : ℝ) + 1)
-abbrev originInRay : rayAndIntegers := ⟨0, Or.inl le_rfl⟩
+abbrev originInRay : rayAndIntegers := ⟨0, Or.inl self_mem_Iic⟩
 
 private lemma rayOrLarge (x : rayAndIntegers) : x.val ≤ 0 ∨ 1 ≤ x.val := by
   rcases x.property with nonpositive | ⟨n, value⟩
-  · exact Or.inl nonpositive
+  · exact Or.inl (mem_Iic.mp nonpositive)
   · right
     rw [← value]
     exact le_add_of_nonneg_left (Nat.cast_nonneg n)
@@ -25,7 +25,7 @@ theorem p045_l35 :
     rw [Real.ball_zero_eq_Ioo] at near
     exact ⟨near.1, (rayOrLarge x).resolve_right near.2.not_ge⟩
   · rintro ⟨lower, upper⟩
-    refine ⟨⟨y, Or.inl upper⟩, ?_, rfl⟩
+    refine ⟨⟨y, Or.inl (mem_Iic.mpr upper)⟩, ?_, rfl⟩
     change y ∈ ball (0 : ℝ) 1
     rw [Real.ball_zero_eq_Ioo]
     exact ⟨lower, upper.trans_lt zero_lt_one⟩

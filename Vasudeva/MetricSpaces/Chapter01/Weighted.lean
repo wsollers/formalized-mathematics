@@ -78,6 +78,7 @@ lemma limit (u : ℕ → X) (x : X) :
       (Eventually.of_forall fun n k => by
         rw [Real.norm_eq_abs, abs_of_nonneg (family.nonnegative _ _ _)]
         exact family.bound _ _ _)
+    change Tendsto (fun n => ∑' k, w k * d k (u n) x) atTop (𝓝 0)
     simpa only [tsum_zero] using series
 
 end Components
@@ -105,7 +106,7 @@ def seriesDistance : (ℕ → X) → (ℕ → X) → ℝ :=
 
 theorem example_1_2_4_ii (X : Type*) [Nonempty X] [MetricSpace X] :
     definition_1_2_1 (seriesDistance : (ℕ → X) → (ℕ → X) → ℝ) :=
-  (compressedFamily (Y := fun _ => X) (fun k x => x k) fun _ _ => funext).metric
+  (compressedFamily (Y := fun _ => X) (fun k (x : ℕ → X) => x k) fun _ _ => funext).metric
 abbrev GeometricallyWeightedMetric := @example_1_2_4_ii
 
 theorem example_1_3_3_v (u : ℕ → ℕ → X) (x : ℕ → X) :
@@ -131,11 +132,13 @@ abbrev GeometricCoordinateConvergence := @example_1_3_3_v
 def inverseSquares (k : ℕ) := (1 : ℝ) / ((k : ℝ) + 1)^2
 
 lemma inverseSquaresSummable : Summable inverseSquares := by
-  simpa [inverseSquares] using (summable_nat_add_iff 1).mpr
+  change Summable (fun k : ℕ => (1 : ℝ) / ((k : ℝ) + 1)^2)
+  simpa using (summable_nat_add_iff 1).mpr
     (Real.summable_one_div_nat_pow.mpr (by decide : 1 < 2))
 
 theorem p068_l39 : HasSum inverseSquares (Real.pi ^ 2 / 6) := by
-  simpa [inverseSquares] using (hasSum_nat_add_iff' 1).mpr hasSum_zeta_two
+  change HasSum (fun k : ℕ => (1 : ℝ) / ((k : ℝ) + 1)^2) (Real.pi ^ 2 / 6)
+  simpa using (hasSum_nat_add_iff' 1).mpr hasSum_zeta_two
 abbrev InverseSquareWeightSum := p068_l39
 
 def clipped (k : ℕ) (x y : ℕ → ℝ) := min 1 (dist (x k) (y k))

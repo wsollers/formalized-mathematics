@@ -51,7 +51,8 @@ theorem projectionQuotient : IsQuotientMap (reflectPoint (X := X)) :=
 
 theorem p092_l16 (x y : X) :
     reflectPoint x = reflectPoint y ↔ ∀ r : Setoid X, relationClosed r → r.r x y :=
-  ⟨Quotient.exact, Quotient.sound⟩
+  show Quotient.mk (p092_l14 X) x = Quotient.mk (p092_l14 X) y ↔ (p092_l14 X).r x y from
+    Quotient.eq
 abbrev ReflectionKernel := @p092_l16
 
 theorem p092_l19 [LocalGeneration X] : WeakDiagonal (Reflected X) := by

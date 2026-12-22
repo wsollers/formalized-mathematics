@@ -34,8 +34,12 @@ def etaleCounit (X : TopCat.{u}) : etalePresheaves X ⋙ EtaleFunctor X ⟶ 𝟭
       arrow.hom.left ((EvaluateSectionGerm source.obj).left germ)
     induction germ using germ_induction with
     | basic region lift point =>
-      rw [mapGerms_section, evaluation_section, evaluation_section]
-      rfl
+      let onSections : SectionPresheaf source.obj.hom ⟶ SectionPresheaf target.obj.hom :=
+        ((SectionsFunctor X).map arrow.hom).1
+      refine (congrArg (EvaluateSectionGerm target.obj).left
+        (mapGerms_section onSections lift point)).trans ?_
+      refine (evaluation_section target.obj (onSections.app (op region) lift) point).trans ?_
+      exact congrArg arrow.hom.left (evaluation_section source.obj lift point).symm
 
 def p219_l13 (X : TopCat.{u}) : EtaleFunctor X ⊣ etalePresheaves X where
   unit := GermUnit X
@@ -66,7 +70,10 @@ lemma unit_stalk (family : SetPresheaf X) (point : X) :
       (TopCat.Presheaf.stalkFunctor (Type u) point).map ((GermUnit X).app family) = id := by
     funext germ
     obtain ⟨region, member, value, rfl⟩ := family.exists_germ_eq germ
-    rw [Function.comp_apply, TopCat.Presheaf.stalkFunctor_map_germ_apply]
+    let onSections : family ⟶ SectionPresheaf (GermProjection family) :=
+      (GermUnit X).app family
+    refine (congrArg comparison
+      (TopCat.Presheaf.stalkFunctor_map_germ_apply region point member onSections value)).trans ?_
     exact liftStalk_germ (𝟙 X) family point region member value
   rw [identity]
   exact Function.bijective_id

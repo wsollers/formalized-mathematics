@@ -78,6 +78,8 @@ theorem p195_l28 (source target : ι) (base : B)
     refine equality ?_ ?_ ?_
     · exact inTarget
     · exact inTarget
+    change chart (assemble data F ⟨source,⟨base,inSource⟩,value⟩) =
+      chart (assemble data F ⟨target,⟨base,inTarget⟩,other⟩)
     rw [coordinate,coordinate,data.diagonal target base inTarget,one_smul,change]
 abbrev GluingRelation := @p195_l28
 

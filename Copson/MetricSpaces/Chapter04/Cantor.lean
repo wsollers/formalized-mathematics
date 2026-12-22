@@ -117,7 +117,7 @@ theorem p056_l15_counterexample :
   have ambient : Tendsto (Subtype.val ∘ interiorReciprocal) atTop (𝓝 (0 : ℝ)) :=
     (tendsto_add_atTop_iff_nat 1).mpr tendsto_one_div_add_atTop_nhds_zero_nat
   have tends : Tendsto (Subtype.val ∘ terms) atTop (𝓝 (0 : ℝ)) := by
-    simpa only [zero_div] using ambient.div_const 8
+    simpa only [Function.comp_def, terms, zero_div] using ambient.div_const 8
   have cauchy := (isometryCauchy isometry_subtype_coe terms).mp tends.cauchySeq
   obtain ⟨indices, increasing, control, nested⟩ := p056_l06 cauchy
   refine ⟨terms, cauchy, ?_, indices, increasing, control, nested, fun nest => (nest.2 0).2 ?_⟩
@@ -156,7 +156,7 @@ theorem p056_l15_corrected (intersection : cantorCondition X)
   · push Not at descends
     obtain ⟨start, stable⟩ := descends
     have inside : centers start ∈ family start := mem_closedBall_self (positive _).le
-    refine ⟨_, mem_iInter.mpr fun n => ?_⟩
+    refine ⟨centers start, mem_iInter.mpr fun n => ?_⟩
     rcases le_or_gt n start with early | late
     · exact nested early inside
     · exact stable n late inside

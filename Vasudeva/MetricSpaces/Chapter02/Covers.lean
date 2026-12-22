@@ -2,6 +2,7 @@ import Vasudeva.MetricSpaces.Chapter02.Bases
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Data.Real.Archimedean
 import Mathlib.Tactic.FinCases
+import Mathlib.Topology.Metrizable.Uniformity
 
 noncomputable section
 namespace Vasudeva.MetricSpaces.Chapter02
@@ -38,6 +39,10 @@ theorem example_2_3_9_i :
     exact (show n = m by omega) ▸ chosen
 abbrev IntegerIntervalCovers := example_2_3_9_i
 
+section
+
+local instance : MetricSpace (Fin 5) := TopologicalSpace.metrizableSpaceMetric (Fin 5)
+
 theorem example_2_3_9_ii :
     let U : Fin 4 → Set (Fin 5) := ![{0}, {1,2}, {2,3}, {0,3,4}]
     IndexedOpenCover U univ ∧ OpenSubcover U univ {1,2,3} ∧ ({1,2,3} : Set (Fin 4)) ≠ univ := by
@@ -45,14 +50,22 @@ theorem example_2_3_9_ii :
   have covers : IndexedOpenCover U {1,2,3} := by
     refine ⟨fun _ _ => isOpen_discrete _, ?_⟩
     intro x
-    fin_cases x <;> simp [U, Fin.exists_fin_succ]
+    have choices : ∀ y : Fin 5, y ∈ ({1,2} : Set (Fin 5)) ∨ y ∈ ({0,3,4} : Set (Fin 5)) := by
+      simp only [mem_insert_iff, mem_singleton_iff]
+      decide
+    rcases choices x with left | right
+    · exact ⟨1, by simp, left⟩
+    · exact ⟨3, by simp, right⟩
   refine ⟨⟨fun _ _ => isOpen_discrete _, fun x => ?_⟩, ⟨subset_univ _, covers⟩, ?_⟩
   · obtain ⟨i, _, member⟩ := covers.2 x
     exact ⟨i, trivial, member⟩
   · intro equality
-    have atZero := equality.symm ▸ (mem_univ (0 : Fin 4))
-    norm_num at atZero
+    have atZero : (0 : Fin 4) ∈ ({1,2,3} : Set (Fin 4)) := by rw [equality]; trivial
+    simp only [mem_insert_iff, mem_singleton_iff] at atZero
+    exact (by decide : ¬ ((0 : Fin 4) = 1 ∨ (0 : Fin 4) = 2 ∨ (0 : Fin 4) = 3)) atZero
 abbrev FivePointSubcover := example_2_3_9_ii
+
+end
 
 theorem example_2_3_9_iii : let U := fun i : Fin 3 => {n : ℤ | ∃ k : ℤ, n = 3*k + i.val}
     IndexedOpenCover U univ ∧ ∀ S, OpenSubcover U univ S → S = univ := by
@@ -66,7 +79,7 @@ theorem example_2_3_9_iii : let U := fun i : Fin 3 => {n : ℤ | ∃ k : ℤ, n 
   exact same ▸ member
 abbrev ResidueClassCover := example_2_3_9_iii
 
-private lemma expandingCover (x : X) (r : ℕ → ℝ) (large : ∀ n, (n : ℝ) + 1 ≤ r n)
+private lemma expandingCover (x : X) (r : ℕ → ℝ) (large : ∀ n : ℕ, (n : ℝ) + 1 ≤ r n)
     (removed : Set ℕ) (finite : removed.Finite) :
     IndexedOpenCover (fun n => ball x (r n)) removedᶜ := by
   refine ⟨fun _ _ => isOpen_ball, fun y => ?_⟩
@@ -79,8 +92,8 @@ private lemma expandingCover (x : X) (r : ℕ → ℝ) (large : ∀ n, (n : ℝ)
     linarith [large (m+N+1)]
 
 theorem example_2_3_9_iv (removed : Set ℕ) (finite : removed.Finite) :
-    IndexedOpenCover (fun n => Ioo (-((n : ℝ)+1)) (n+1)) removedᶜ ∧
-    IndexedOpenCover (fun n => {z : ℂ | ‖z+17‖ < ((n : ℝ)+1) ^ (3/2 : ℝ)}) removedᶜ := by
+    IndexedOpenCover (fun n : ℕ => Ioo (-((n : ℝ)+1)) (n+1)) removedᶜ ∧
+    IndexedOpenCover (fun n : ℕ => {z : ℂ | ‖z+17‖ < ((n : ℝ)+1) ^ (3/2 : ℝ)}) removedᶜ := by
   constructor
   · simpa [Real.ball_eq_Ioo] using expandingCover (0 : ℝ) (fun n => n+1) (fun _ => le_rfl) removed finite
   · have large (n : ℕ) : (n : ℝ)+1 ≤ ((n : ℝ)+1) ^ (3/2 : ℝ) := by
@@ -91,8 +104,8 @@ theorem example_2_3_9_iv (removed : Set ℕ) (finite : removed.Finite) :
 abbrev CofiniteBallCovers := example_2_3_9_iv
 
 theorem p091_l24 :
-    Set.Infinite {S : Set ℕ | IndexedOpenCover (fun n => Ioo (-((n : ℝ)+1)) (n+1)) S ∧
-      IndexedOpenCover (fun n => {z : ℂ | ‖z+17‖ < ((n : ℝ)+1) ^ (3/2 : ℝ)}) S} := by
+    Set.Infinite {S : Set ℕ | IndexedOpenCover (fun n : ℕ => Ioo (-((n : ℝ)+1)) (n+1)) S ∧
+      IndexedOpenCover (fun n : ℕ => {z : ℂ | ‖z+17‖ < ((n : ℝ)+1) ^ (3/2 : ℝ)}) S} := by
   refine (infinite_range_of_injective (f := fun n : ℕ => ({n} : Set ℕ)ᶜ)
     (fun _ _ equal => singleton_injective (compl_injective equal))).mono ?_
   rintro _ ⟨n, rfl⟩

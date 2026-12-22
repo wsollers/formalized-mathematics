@@ -34,7 +34,7 @@ lemma Separation.clopen (parts : Separation A B) : IsClopen A := by
   have complement : A = Bᶜ := by
     ext x
     have covered : x ∈ A ∪ B := by rw [parts.2.2.1]; trivial
-    exact ⟨disjoint_left.mp parts.disjoint, covered.resolve_right⟩
+    exact ⟨fun member => disjoint_left.mp parts.disjoint member, covered.resolve_right⟩
   exact ⟨parts.closed, by rw [complement]; exact parts.symm.closed.isOpen_compl⟩
 
 lemma separationOfClosed (left : A.Nonempty) (right : B.Nonempty)
@@ -49,7 +49,7 @@ lemma separationOfOpen (left : A.Nonempty) (right : B.Nonempty)
   have complement : B = Aᶜ := by
     ext x
     have covered : x ∈ A ∪ B := by rw [cover]; trivial
-    exact ⟨disjoint_left.mp apart.symm, covered.resolve_left⟩
+    exact ⟨fun member => disjoint_left.mp apart.symm member, covered.resolve_left⟩
   apply separationOfClosed left right cover apart
   · rw [complement] at openRight
     exact isOpen_compl_iff.mp openRight
@@ -129,7 +129,7 @@ theorem p165_l17 {S : Set ℝ} {x y z : ℝ} (first : x ∈ S) (second : y ∈ S
     (isOpen_lt continuous_const continuous_subtype_val)
   · exact eq_univ_of_forall fun p => lt_or_gt_of_ne (show p.val ≠ z from
       fun equal => missing (equal ▸ p.property))
-  · exact disjoint_left.mpr fun _ lower upper => lt_asymm lower upper
+  · exact disjoint_left.mpr fun p lower upper => (show p.val < z from lower).asymm upper
 abbrev CutAtMissingIntermediatePoint := @p165_l17
 
 theorem p165_l30 {S : Set ℝ} {x y : ℝ} (first : x ∈ S) (ordered : x ≤ y) :
@@ -150,7 +150,7 @@ abbrev SupremumOfTruncatedSide := @p165_l30
 theorem example_4_1_2_i_line : ¬IsPreconnected (Ico (-1 : ℝ) 0 ∪ Ioc 0 1) :=
   disconnectedByOpenCut (isOpen_Iio (a := 0)) (isOpen_Ioi (a := 0))
     (fun _ member => member.imp And.right And.left)
-    (disjoint_left.mpr fun _ below above => lt_asymm below above)
+    (disjoint_left.mpr fun x below above => (show x < 0 from below).asymm above)
     ⟨-1, .inl ⟨le_rfl, by norm_num⟩, by norm_num⟩
     ⟨1, .inr ⟨by norm_num, le_rfl⟩, by norm_num⟩
 abbrev PuncturedSegment := example_4_1_2_i_line
@@ -181,7 +181,7 @@ theorem example_4_1_2_i_plane :
     ¬IsPreconnected (closedBall (0 : ℂ) 1 ∪ closedBall (3 : ℂ) 1) := by
   have apart : Disjoint (closedBall (0 : ℂ) 1) (closedBall 3 1) := by
     refine disjoint_left.mpr fun z atZero atThree => ?_
-    simpa using figure_4_2 z atZero z atThree
+    exact (figure_4_2 z atZero z atThree).not_gt (by simp)
   have left := mem_closedBall_self (x := (0 : ℂ)) (show (0 : ℝ) ≤ 1 by norm_num)
   have right := mem_closedBall_self (x := (3 : ℂ)) (show (0 : ℝ) ≤ 1 by norm_num)
   intro together
@@ -196,7 +196,7 @@ lemma rationalCut {c : ℝ} (irrational : Irrational c) {p q : ℚ}
     Separation {r : ℚ | (r : ℝ) < c} {r : ℚ | c < (r : ℝ)} := by
   apply separationOfOpen ⟨p, lower⟩ ⟨q, upper⟩
   · exact eq_univ_of_forall fun r => lt_or_gt_of_ne (fun eq => irrational ⟨r, eq⟩)
-  · exact disjoint_left.mpr fun _ below above => lt_asymm below above
+  · exact disjoint_left.mpr fun r below above => (show (r : ℝ) < c from below).asymm above
   · exact isOpen_lt Rat.continuous_coe_real continuous_const
   · exact isOpen_lt continuous_const Rat.continuous_coe_real
 

@@ -69,7 +69,7 @@ private theorem adapted_step (F : FullFlag n) (i : Fin n) :
 private theorem prefix (F : FullFlag n) (j : Fin (n+1)) :
     (F.val j).val = span ℂ (range (adapted F ∘ Fin.castLE (Nat.le_of_lt_succ j.isLt))) := by
   let a := Fin.castLE (Nat.le_of_lt_succ j.isLt)
-  have ha : Function.Injective a := fun _ _ e => Fin.ext (congrArg Fin.val e)
+  have ha : Function.Injective a := Fin.castLE_injective (Nat.le_of_lt_succ j.isLt)
   apply Eq.symm
   apply Submodule.eq_of_le_of_finrank_eq
   · apply span_le.mpr

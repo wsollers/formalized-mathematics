@@ -62,7 +62,7 @@ theorem p286_l05 (first : X) (step : ℕ → X → X) :
   funext n
   induction n with
   | zero => exact initial
-  | succ n previous => rw [rule, previous]; rfl
+  | succ n previous => rw [rule, previous]
 abbrev RecurrenceDeterminesAUniqueSequence := @p286_l05
 
 theorem p286_l11 (n : ℕ+) : SquareSequence n = n.val * n.val ∧
@@ -106,6 +106,7 @@ private theorem followSelector {graph : RelationGraph X X}
     (step : ∀ a, (a.val, (next a).val) ∈ graph) :
     ∃ path : ℕ → X, ∀ n, (path n, path (n + 1)) ∈ graph := by
   refine ⟨fun n => (next^[n] initial).val, fun n => ?_⟩
+  change ((next^[n] initial).val, (next^[n.succ] initial).val) ∈ graph
   rw [iterate_succ_apply']; exact step _
 
 theorem p287_l07 [Countable X] (choice : CountableSelection X) (graph : RelationGraph X X)
@@ -158,6 +159,7 @@ theorem p287_l14 (dependent : DependentSelection (ℕ × X)) : CountableSelectio
     | succ n previous => exact (steps n).2.1.trans (congrArg Nat.succ previous)
   obtain ⟨early, valid⟩ := p286_l28 A inhabited (Finset.range start)
   refine ⟨fun n => if n < start then early n else (path (n - start)).2, fun n => ?_⟩
+  change (if n < start then early n else (path (n - start)).2) ∈ A n
   split
   · exact valid n (Finset.mem_range.mpr ‹n < start›)
   · have member : (path (n - start)).2 ∈ A (path (n - start)).1 := (steps _).1
@@ -197,12 +199,14 @@ theorem p287_l19 [Infinite X] (choice : CountableSelection (ℕ → X)) :
     have impossible := Fintype.card_le_of_injective label injective
     simp at impossible
   let pick (used : Finset X) := row used.card (Nat.find (fresh used))
+  have pickFresh (used : Finset X) : pick used ∉ used :=
+    Nat.find_spec (p := fun k => row used.card k ∉ used) (fresh used)
   let used : ℕ → Finset X := Nat.rec ∅ (fun _ earlier => insert (pick earlier) earlier)
   have nested : Monotone used := monotone_nat_of_le_succ (fun _ => Finset.subset_insert _ _)
   have distinct {m n : ℕ} (lt : m < n) : pick (used m) ≠ pick (used n) := by
     have old : pick (used m) ∈ used n :=
       nested (show m + 1 ≤ n from lt) (Finset.mem_insert_self _ _)
-    exact fun same => Nat.find_spec (fresh (used n)) (same ▸ old)
+    exact fun same => pickFresh (used n) (same ▸ old)
   refine ⟨fun n => pick (used n), fun m n equal => ?_⟩
   exact le_antisymm (le_of_not_gt fun gt => distinct gt equal.symm)
     (le_of_not_gt fun lt => distinct lt equal)

@@ -66,7 +66,7 @@ theorem p101_l04 : IsQuotientMap (frameSpan (K := K) (n := n) (k := k)) := by
     refine continuous_finsetSum _ fun i _ => ?_
     have hi : Continuous (fun v : Frame K n k => v.val i) :=
       (continuous_apply i).comp continuous_subtype_val
-    exact (hi.inner continuous_const).smul hi
+    exact (hi.inner (𝕜 := K) (continuous_const (y := x))).smul hi
   exact hc.isClosedMap.isQuotientMap hc p100_l32
 abbrev SpanGivesQuotientTopology := @p101_l04
 
@@ -96,8 +96,8 @@ theorem p101_l05 :
       (frameIso p.1 (p.2 (axes K k i)) : Coord K n))
     simp_rw [frameIso_formula]
     exact continuous_finsetSum _ fun j _ =>
-      (continuous_const.inner (continuousRigid.comp
-        (continuous_snd.prodMk continuous_const))).smul
+      ((continuous_const (y := axes K k j)).inner (𝕜 := K) (continuousRigid.comp
+        (continuous_snd.prodMk (continuous_const (y := axes K k i))))).smul
         ((continuous_apply j).comp (continuous_subtype_val.comp continuous_fst))
   · exact fun v => Subtype.ext (funext (frameIso_apply v))
   · intro v A B
@@ -180,7 +180,7 @@ def p101_l08 (hk : k ≤ n) (P : Planes K n k) :
     change Continuous (fun g => movePlane g (frameSpan v))
     simp_rw [move_span]
     exact p101_l04.continuous.comp (continuous_id.smul continuous_const)
-  exact (isHomeomorph_iff_continuous_bijective.mpr (f := ofQuotientStabilizer (Rigid K n) P)
+  exact ((isHomeomorph_iff_continuous_bijective (f := ofQuotientStabilizer (Rigid K n) P)).mpr
     ⟨(QuotientGroup.isQuotientMap_mk _).continuous_iff.mpr h,
       injective_ofQuotientStabilizer _ _,fun Q => by
         obtain ⟨g,rfl⟩ := exists_smul_eq (Rigid K n) P Q

@@ -68,8 +68,9 @@ def signedTerm (a b sign : ℝ) (t : ℝ) := sign * affineTerm a b t
 theorem signedSlope (a b sign t : ℝ) :
     HasDerivAt (signedTerm a b sign) (sign*(a-b)) t := by
   unfold signedTerm affineTerm
-  convert (((hasDerivAt_id' t).mul_const a).add
-    (((hasDerivAt_const t (1 : ℝ)).sub (hasDerivAt_id' t)).mul_const b)).const_mul sign using 1
+  have slope := (((hasDerivAt_id' t).mul_const a).add
+    (((hasDerivAt_const t (1 : ℝ)).sub (hasDerivAt_id' t)).mul_const b)).const_mul sign
+  refine slope.congr_deriv ?_
   ring
 
 theorem p239_l22 (J : Finset (Fin n)) (sign : Fin n → ℝ) (t : ℝ)
@@ -91,8 +92,8 @@ theorem p239_l28 (J : Finset (Fin n)) (sign : Fin n → ℝ) (t : ℝ)
   have second := ((signedSlope (x i) (y i) (sign i) t).rpow_const
     (p := p-1) (.inl (positive i member).ne')).const_mul (sign i * (x i-y i) * p)
   rw [show p-1-1 = p-2 by ring] at second
-  convert second using 1
-  linear_combination -(p * (p-1) * signedTerm (x i) (y i) (sign i) t ^ (p-2) * (x i-y i)^2)
+  refine second.congr_deriv ?_
+  linear_combination (p * (p-1) * signedTerm (x i) (y i) (sign i) t ^ (p-2) * (x i-y i)^2)
     * unit i member
 abbrev TwiceDifferentiatingThePowerSumRemovesTheCoordinateSigns := @p239_l28
 
@@ -163,7 +164,7 @@ theorem p239_l36 (positive : 0 < p) (w : ℝ) (x y : Fin n → ℝ) :
   · exact Finset.sum_subset (Finset.subset_univ J) (by
       intro i _ missed
       simp [J] at missed
-      simp [missed, Real.zero_rpow positive.ne'])
+      simp [affineTerm, missed, Real.zero_rpow positive.ne'])
   intro t
   exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ J) (fun _ _ _ => by positivity)
 abbrev DroppingVanishingCoordinatesPreservesTheMiddleAndOnlyLowersOtherValues := @p239_l36

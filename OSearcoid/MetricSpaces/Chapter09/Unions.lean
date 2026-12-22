@@ -16,7 +16,7 @@ theorem p175_l25 (inhabited : ∀ A ∈ family, A.Nonempty)
   intro A member
   have impossible := allPairs A member A member
   obtain ⟨x, inside⟩ := inhabited A member
-  rw [example_2_7_3_inter ⟨x, inside, inside⟩] at impossible
+  rw [example_2_7_3_inter (A := A) (B := A) ⟨x, inside, inside⟩] at impossible
   exact lt_irrefl _ impossible
 abbrev IncludingDiagonalPairsForcesTheFamilyEmpty := @p175_l25
 

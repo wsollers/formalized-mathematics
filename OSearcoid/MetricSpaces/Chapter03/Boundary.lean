@@ -100,8 +100,7 @@ abbrev DiscInteriorAccumulatesOffBoundary := @p056_l04
 
 theorem theorem_3_1_6_i (outside : x ∉ S) :
     x ∈ Boundary S ↔ x ∈ AccumulationPoints S := by
-  rw [definition_3_1_1, theorem_2_6_4_i outside,
-    p045_l41 (show x ∈ Sᶜ from outside), and_true]
+  simp [definition_3_1_1, theorem_2_6_4_i outside, p045_l41 (show x ∈ Sᶜ from outside)]
 abbrev OutsideBoundaryByAccumulation := @theorem_3_1_6_i
 
 theorem theorem_3_1_6_ii (inside : x ∈ S) :

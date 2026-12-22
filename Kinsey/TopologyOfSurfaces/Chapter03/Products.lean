@@ -34,12 +34,15 @@ abbrev SecondProjection := definition_3_28_right
 theorem p054_l15 :
     ∃ S : Set (ℝ × ℝ), IsOpen S ∧ ∀ U V : Set ℝ, S ≠ U ×ˢ V := by
   let S := {p : ℝ × ℝ | p.1 < p.2}
-  refine ⟨S, isOpen_lt continuous_fst continuous_snd, fun U V e => ?_⟩
-  have a : ((0,1) : ℝ × ℝ) ∈ U ×ˢ V := e ▸ (show ((0,1) : ℝ × ℝ) ∈ S from zero_lt_one)
-  have b : ((2,3) : ℝ × ℝ) ∈ U ×ˢ V := e ▸ (show ((2,3) : ℝ × ℝ) ∈ S by
+  refine ⟨S, isOpen_lt continuous_fst continuous_snd, fun U V rectangle => ?_⟩
+  have firstPoint : ((0,1) : ℝ × ℝ) ∈ U ×ˢ V := rectangle ▸ (show ((0,1) : ℝ × ℝ) ∈ S by
+    change (0 : ℝ) < 1; exact zero_lt_one)
+  have secondPoint : ((2,3) : ℝ × ℝ) ∈ U ×ˢ V := rectangle ▸ (show ((2,3) : ℝ × ℝ) ∈ S by
     change (2 : ℝ) < 3; norm_num)
-  have c : ((2,1) : ℝ × ℝ) ∈ S := by rw [e]; exact ⟨b.1,a.2⟩
-  exact (by norm_num : ¬ (2 : ℝ) < 1) c
+  have mixedCorner : ((2,1) : ℝ × ℝ) ∈ S := by
+    rw [rectangle]
+    exact ⟨secondPoint.1, firstPoint.2⟩
+  exact (by norm_num : ¬ (2 : ℝ) < 1) mixedCorner
 abbrev OpenSetNotRectangle := p054_l15
 
 theorem exercise_3_28_x (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y] :

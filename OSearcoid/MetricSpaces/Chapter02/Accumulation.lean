@@ -99,7 +99,7 @@ abbrev InternalAccumulationCriterion := @theorem_2_6_4_ii
 theorem theorem_2_6_4_iii (x : X) (S : Set X) :
     x ∈ AccumulationPoints S ↔ x ∉ IsolatedPoints S ∧ PointDistance x S = 0 := by
   by_cases inside : x ∈ S
-  · rw [theorem_2_6_4_ii inside, p045_l41 inside, and_true]
+  · simp [theorem_2_6_4_ii inside, p045_l41 inside]
   simp [theorem_2_6_4_i inside, IsolatedPoints, definition_2_5_1, inside]
 abbrev AccumulationByNonisolationAndClosure := @theorem_2_6_4_iii
 

@@ -29,6 +29,7 @@ private lemma triangleSwap {s : ℝ} (ordered : a ≤ s) {g : ℝ → ℝ → �
       simp [cut, inside, indicator, uncurry]
     have interval : Icc a s ∩ Iic u = Icc a u :=
       Set.ext fun t => ⟨fun h => ⟨h.1.1, h.2⟩, fun h => ⟨⟨h.1, h.2.trans hu.2⟩, h.2⟩⟩
+    change (∫ t in a..u, g u t) = ∫ t in Icc a s, cut u t
     rw [sectionEq, setIntegral_indicator measurableSet_Iic, interval,
       intervalIntegral.integral_of_le hu.1, integral_Icc_eq_integral_Ioc]
   · apply setIntegral_congr_fun measurableSet_Icc
@@ -38,6 +39,7 @@ private lemma triangleSwap {s : ℝ} (ordered : a ≤ s) {g : ℝ → ℝ → �
       simp [cut, inside, indicator, uncurry]
     have interval : Icc a s ∩ Ici t = Icc t s :=
       Set.ext fun u => ⟨fun h => ⟨h.2, h.1.2⟩, fun h => ⟨⟨ht.1.trans h.1, h.2⟩, h.1⟩⟩
+    change (∫ u in Icc a s, cut u t) = ∫ u in t..s, g u t
     rw [sectionEq, setIntegral_indicator measurableSet_Ici, interval,
       intervalIntegral.integral_of_le ht.2, integral_Icc_eq_integral_Ioc]
 
@@ -54,7 +56,7 @@ private lemma extendKernel (ordered : a ≤ b) (regular : ContinuousOn K (triang
   refine ⟨K ∘ project, regular.comp_continuous joint range, fun p hp => ?_⟩
   have second : p.2 ∈ Icc a b := ⟨hp.2.1, hp.2.2.trans hp.1.2⟩
   simp [project, clip, projIcc_of_mem ordered hp.1, projIcc_of_mem ordered second,
-    min_eq_right hp.2.2]
+    min_eq_right (show p.2 ≤ p.1 from hp.2.2)]
 
 private lemma extendIterate (ordered : a ≤ b) (regular : ContinuousOn K (triangle a b))
     (n : ℕ) : ∃ H : Kernel, Continuous H ∧ EqOn H (IteratedKernel K n) (triangle a b) := by
@@ -64,7 +66,9 @@ private lemma extendIterate (ordered : a ≤ b) (regular : ContinuousOn K (trian
     obtain ⟨H, continuousH, agreesH⟩ := extendKernel ordered regular
     obtain ⟨J, continuousJ, agreesJ⟩ := previous
     let g := fun (p : ℝ × ℝ) (u : ℝ) => H (p.1,u) * J (u,p.2)
-    have joint : Continuous (uncurry g) := by unfold g uncurry; fun_prop
+    have joint : Continuous (uncurry g) :=
+      (continuousH.comp (continuous_fst.fst.prodMk continuous_snd)).mul
+        (continuousJ.comp (continuous_snd.prodMk continuous_fst.snd))
     have upper := intervalIntegral.continuous_parametric_intervalIntegral_of_continuous
       (μ := volume) (a₀ := a) joint continuous_fst
     have lower := intervalIntegral.continuous_parametric_intervalIntegral_of_continuous
@@ -78,7 +82,7 @@ private lemma extendIterate (ordered : a ≤ b) (regular : ContinuousOn K (trian
     change _ = ∫ u in p.2..p.1, K (p.1,u) * IteratedKernel K n (u,p.2)
     apply intervalIntegral.integral_congr
     intro u hu
-    rw [uIcc_of_le hp.2.2] at hu
+    rw [uIcc_of_le (show p.2 ≤ p.1 from hp.2.2)] at hu
     have lower := hp.2.1.trans hu.1
     exact congrArg₂ (· * ·) (agreesH (show (p.1,u) ∈ triangle a b from ⟨hp.1, lower, hu.2⟩))
       (agreesJ (show (u,p.2) ∈ triangle a b from
@@ -94,19 +98,19 @@ private lemma nestedKernel (n : ℕ) (x : IntervalFunctions a b) (s : Icc a b) :
   obtain ⟨H, continuousH, agreesH⟩ := extendKernel order regular
   obtain ⟨J, continuousJ, agreesJ⟩ := extendIterate order regular n
   let g := fun u t => (H (s,u) * J (u,t)) * extendInterval order x t
-  have joint : Continuous (uncurry g) := by
-    have continuous := extend_continuous order x
-    unfold g uncurry
-    fun_prop
+  have joint : Continuous (uncurry g) :=
+    ((continuousH.comp ((continuous_const (y := (s : ℝ))).prodMk continuous_fst)).mul
+      continuousJ).mul ((extend_continuous order x).comp continuous_snd)
   refine Eq.trans ?_ ((triangleSwap s.property.1 joint).trans ?_)
   · apply intervalIntegral.integral_congr
     intro u hu
     rw [uIcc_of_le s.property.1] at hu
+    dsimp only
     rw [← intervalIntegral.integral_const_mul]
     apply intervalIntegral.integral_congr
     intro t ht
     rw [uIcc_of_le hu.1] at ht
-    unfold g
+    dsimp only [g]
     rw [agreesH (show ((s : ℝ),u) ∈ triangle a b from ⟨s.property, hu⟩),
       agreesJ (show (u,t) ∈ triangle a b from ⟨⟨hu.1, hu.2.trans s.property.2⟩, ht⟩), mul_assoc]
   · apply intervalIntegral.integral_congr
@@ -118,7 +122,7 @@ private lemma nestedKernel (n : ℕ) (x : IntervalFunctions a b) (s : Icc a b) :
     intro u hu
     rw [uIcc_of_le ht.2] at hu
     have lower := ht.1.trans hu.1
-    unfold g
+    dsimp only [g]
     rw [agreesH (show ((s : ℝ),u) ∈ triangle a b from ⟨s.property, lower, hu.2⟩),
       agreesJ (show (u,t) ∈ triangle a b from ⟨⟨lower, hu.2.trans s.property.2⟩, ht.1, hu.1⟩)]
 
@@ -140,7 +144,7 @@ theorem p135_l21 (scale : ℝ) (n : ℕ) (x : IntervalFunctions a b) (s : Icc a 
     intro u hu
     rw [uIcc_of_le s.property.1] at hu
     have member : u ∈ Icc a b := ⟨hu.1, hu.2.trans s.property.2⟩
-    unfold extendInterval linear
+    change K (s,u) * ((VolterraStep order regular 0 scale)^[n+1] x) (projIcc a b order u) = _
     rw [projIcc_of_mem order member, previous ⟨u,member⟩, mul_left_comm]
 abbrev VolterraPowerKernelFormula := @p135_l21
 
@@ -151,7 +155,7 @@ theorem p135_l09_kernel (φ : IntervalFunctions a b) (scale : ℝ) (n : ℕ)
         ∫ t in a..(s : ℝ), IteratedKernel K i (s,t) * extendInterval order φ t) +
       scale^(n+1) * ∫ t in a..(s : ℝ), IteratedKernel K n (s,t) * extendInterval order x t := by
   rw [p135_l09_corrected order regular φ scale (n+1) x, Finset.sum_range_succ',
-    ContinuousMap.add_apply, ContinuousMap.add_apply, add_comm _ (φ s),
+    ContinuousMap.add_apply, ContinuousMap.add_apply, iterate_zero_apply, add_comm _ (φ s),
     p135_l21 order regular scale n x s]
   congr 1
   congr 1

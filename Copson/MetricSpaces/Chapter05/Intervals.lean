@@ -126,7 +126,8 @@ abbrev ExtendedEndpointsOfUnboundedIntervals := @p074_l17
 theorem p074_l19 {x : ℝ} (missing : x ∉ A) (left : (A ∩ Iio x).Nonempty)
     (right : (A ∩ Ioi x).Nonempty) : ¬ IsPreconnected A := by
   refine (p069_l32 _).mpr ⟨Iio x, Ioi x, isOpen_Iio, isOpen_Ioi,
-    disjoint_left.mpr fun _ below above => lt_asymm below above, ?_, left, right⟩
+    disjoint_left.mpr fun _ below above =>
+      lt_asymm (mem_Iio.mp below) (mem_Ioi.mp above), ?_, left, right⟩
   exact fun y member => lt_or_gt_of_ne fun equal => missing (equal ▸ member)
 abbrev MissingInteriorPointDisconnects := @p074_l19
 

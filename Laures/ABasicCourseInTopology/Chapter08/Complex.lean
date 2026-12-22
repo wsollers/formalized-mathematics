@@ -18,7 +18,7 @@ def p166_l10 : Ioi (0 : ℝ) × Circle ≃ₜ NonzeroPlane where
   invFun z := (⟨‖z.val‖,norm_pos_iff.mpr z.property⟩,
     ⟨z.val / ‖z.val‖,by
       change z.val / (‖z.val‖ : ℂ) ∈ Metric.sphere (0 : ℂ) 1
-      rw [Metric.mem_sphere_zero_iff_norm,norm_div,Complex.norm_real,Real.norm_eq_abs,
+      rw [mem_sphere_zero_iff_norm,norm_div,Complex.norm_real,Real.norm_eq_abs,
         abs_norm,div_self (norm_ne_zero_iff.mpr z.property)]⟩)
   left_inv := by
     rintro ⟨⟨r,radiusInRay⟩,z⟩

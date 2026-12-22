@@ -156,6 +156,7 @@ theorem theorem_9_9_4_ii (strong : StrongContraction f) (x : X) :
   obtain ⟨k, limits, bound⟩ := strong
   apply cauchySeq_of_le_geometric k (dist x (f x)) limits.2
   intro n
+  change dist (f^[n] x) (f^[n.succ] x) ≤ dist x (f x) * k^n
   rw [iterate_succ_apply, mul_comm]
   exact p178_l36 limits.1 bound x (f x) n
 abbrev EveryStrongContractionOrbitIsCauchy := @theorem_9_9_4_ii

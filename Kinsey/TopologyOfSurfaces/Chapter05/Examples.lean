@@ -27,11 +27,25 @@ theorem figure_5_6 :
     SpanningTree chain ({0,1,2,4,6,8} : Finset (Fin 10)) ∧
     SpanningTree chain ({0,1,2,3,7,8} : Finset (Fin 10)) ∧
     ({0,1,2,4,6,8} : Finset (Fin 10)) ≠ {0,1,2,3,7,8} := by
+  have constantAlongChain (p : Fin 7 → Prop) (edge01 : p 0 = p 1) (edge02 : p 0 = p 2)
+      (edge03 : p 0 = p 3) (edge04 : p 0 = p 4) (edge45 : p 4 = p 5) (edge56 : p 5 = p 6)
+      (vertex : Fin 7) : p vertex = p 0 := by
+    fin_cases vertex
+    · rfl
+    · exact edge01.symm
+    · exact edge02.symm
+    · exact edge03.symm
+    · exact edge04.symm
+    · exact (edge04.trans edge45).symm
+    · exact ((edge04.trans edge45).trans edge56).symm
   refine ⟨?_,?_,by decide⟩ <;> refine tree_by_size ?_ (by decide) <;>
-    refine connect chain _ (0 : Fin 7) ?_ <;> intro p hp w <;>
-    simp [ConstantOnEdges,forall_mem_insert] at hp <;>
-    change Fin 7 at w <;> fin_cases w <;>
-    simp [ports,chain,ofPairs] at hp ⊢ <;> grind
+    refine connect chain _ (0 : Fin 7) ?_ <;> intro p onEdge vertex <;>
+    refine constantAlongChain p (onEdge (0 : Fin 10) (by decide)) (onEdge (1 : Fin 10) (by decide))
+      (onEdge (2 : Fin 10) (by decide)) ?_ ?_ (onEdge (8 : Fin 10) (by decide)) vertex
+  · exact onEdge (4 : Fin 10) (by decide)
+  · exact onEdge (6 : Fin 10) (by decide)
+  · exact onEdge (3 : Fin 10) (by decide)
+  · exact onEdge (7 : Fin 10) (by decide)
 abbrev TwoDistinctSpanningTrees := figure_5_6
 
 theorem figure_5_2_c :
@@ -48,10 +62,18 @@ theorem figure_5_2_b :
   have ht : SpanningTree diamond ({0,1,2,3,4,5} : Finset (Fin 7)) := by
     refine tree_by_size ?_ (by decide)
     refine connect diamond _ (0 : Fin 7) ?_
-    intro p hp w
-    simp [ConstantOnEdges,forall_mem_insert] at hp
-    change Fin 7 at w
-    fin_cases w <;> simp [ports,diamond,ofPairs] at hp ⊢ <;> grind
+    intro p onEdge vertex
+    have edge01 := onEdge (0 : Fin 7) (by decide)
+    have path02 := edge01.trans (onEdge (2 : Fin 7) (by decide))
+    change Fin 7 at vertex
+    fin_cases vertex
+    · rfl
+    · exact edge01.symm
+    · exact path02.symm
+    · exact (onEdge (1 : Fin 7) (by decide)).symm
+    · exact (onEdge (3 : Fin 7) (by decide)).symm
+    · exact (path02.trans (onEdge (4 : Fin 7) (by decide))).symm
+    · exact (path02.trans (onEdge (5 : Fin 7) (by decide))).symm
   have h := from_tree ht
   exact ⟨h,rfl,rfl,by decide,(theorem_5_6 diamond h _).mpr (by decide),
     fun t => (by decide : GraphEuler diamond ≠ 1) (theorem_5_5 _ t)⟩

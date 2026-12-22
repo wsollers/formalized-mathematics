@@ -27,7 +27,7 @@ theorem compactFrames : CompactSpace (Frame K n k) := by
       isClosed_eq ((continuous_apply i).inner (continuous_apply j)) continuous_const
   exact (isCompact_univ_pi (s := fun _ : Fin k => Metric.sphere (0 : Coord K n) 1)
     (fun _ => isCompact_sphere _ _)).of_isClosed_subset hc
-    (fun v hv i _ => Metric.mem_sphere_zero_iff_norm.mpr (hv.1 i))
+    (fun v hv i _ => mem_sphere_zero_iff_norm.mpr (hv.1 i))
 
 def asBasis (v : Frame K n n) : OrthonormalBasis (Fin n) K (Coord K n) :=
   OrthonormalBasis.mk v.property (Submodule.eq_top_of_finrank_eq
@@ -50,10 +50,11 @@ theorem compactRigid : CompactSpace (Rigid K n) := by
     exact continuous_subtype_val
   have hs : Function.Surjective F := by
     intro g
-    refine ⟨⟨_,(axes K n).orthonormal.comp_linearIsometryEquiv g⟩,?_⟩
+    let v : Frame K n n := ⟨_,(axes K n).orthonormal.comp_linearIsometryEquiv g⟩
+    refine ⟨v,?_⟩
     apply (axes K n).toBasis.ext_linearIsometryEquiv
     intro i
-    simp [F,axes]
+    exact ((axes K n).equiv_apply_basis (asBasis v) (Equiv.refl _) i).trans (asBasis_apply v i)
   exact hs.compactSpace hc
 
 theorem continuousRigid : Continuous (fun p : Rigid K n × Coord K n => p.1 p.2) := by
@@ -65,7 +66,7 @@ theorem continuousRigid : Continuous (fun p : Rigid K n × Coord K n => p.1 p.2)
   rw [show (fun p : Rigid K n × Coord K n => p.1 p.2) =
     (fun p => ∑ i, ⟪axes K n i, p.2⟫_K • p.1 (axes K n i)) from funext fun p => eq p.1 p.2]
   exact continuous_finsetSum _ fun i _ =>
-    (continuous_const.inner continuous_snd).smul
+    ((continuous_const (y := axes K n i)).inner (𝕜 := K) continuous_snd).smul
       (((continuous_apply i).comp hb).comp continuous_fst)
 
 scoped instance rigidGroup : IsTopologicalGroup (Rigid K n) where
@@ -86,13 +87,13 @@ scoped instance rigidGroup : IsTopologicalGroup (Rigid K n) where
     change Continuous (fun g : Rigid K n => g.symm (axes K n j))
     simp_rw [e]
     exact continuous_finsetSum _ fun i _ =>
-      ((continuousRigid.comp (continuous_id.prodMk continuous_const)).inner
-        continuous_const).smul continuous_const
+      ((continuousRigid.comp (continuous_id.prodMk (continuous_const (y := axes K n i)))).inner
+        (𝕜 := K) (continuous_const (y := axes K n j))).smul (continuous_const (y := axes K n i))
 
 theorem figure_5_1 (x : Coord ℝ 2) :
     (range (fun g : Rigid ℝ 2 => g x)) = Metric.sphere 0 ‖x‖ := by
   ext y
-  rw [Metric.mem_sphere_zero_iff_norm]
+  rw [mem_sphere_zero_iff_norm]
   exact ⟨by rintro ⟨g,rfl⟩; exact g.norm_map _, fun h => ⟨_,Submodule.reflection_sub h.symm⟩⟩
 abbrev PlanarOrthogonalOrbits := figure_5_1
 
@@ -107,7 +108,7 @@ theorem example_5_2_4_completion (v : Frame K n k) (hk : k ≤ n) :
     ∃ b : OrthonormalBasis (Fin n) K (Coord K n), ∀ i, b (Fin.castLE hk i) = v.val i := by
   classical
   let j : Fin k → Fin n := Fin.castLE hk
-  have hj : Function.Injective j := fun _ _ e => Fin.ext (congrArg Fin.val e)
+  have hj : Function.Injective j := Fin.castLE_injective hk
   let w := Function.extend j v.val (fun _ => (0 : Coord K n))
   have hw (i) : w (j i) = v.val i := hj.extend_apply _ _ _
   have ho : Orthonormal K ((range j).restrict w) := by
@@ -140,7 +141,7 @@ scoped instance frameContinuous : ContinuousSMul (Rigid K n) (Frame K n k) where
     (continuous_id.prodMap continuous_subtype_val)).subtype_mk _
 
 theorem example_5_2_4_transitive (hk : k ≤ n) : Transitive (Rigid K n) (Frame K n k) := by
-  have hj : Function.Injective (Fin.castLE hk) := fun _ _ e => Fin.ext (congrArg Fin.val e)
+  have hj := Fin.castLE_injective hk
   refine ⟨⟨⟨_,(axes K n).orthonormal.comp _ hj⟩⟩, ⟨fun v w => ?_⟩⟩
   obtain ⟨b,hb⟩ := example_5_2_4_completion v hk
   obtain ⟨c,hc⟩ := example_5_2_4_completion w hk
@@ -151,13 +152,13 @@ abbrev FrameTransitivity := @example_5_2_4_transitive
 
 theorem p100_l15 (x y : Metric.sphere (0 : Coord K n) 1) :
     ∃ g : Rigid K n, g x.val = y.val := by
-  let v : Frame K n 1 := ⟨fun _ => x.val,fun _ => Metric.mem_sphere_zero_iff_norm.mp x.property,
+  let v : Frame K n 1 := ⟨fun _ => x.val,fun _ => mem_sphere_zero_iff_norm.mp x.property,
     fun i j h => (h (Subsingleton.elim i j)).elim⟩
-  let w : Frame K n 1 := ⟨fun _ => y.val,fun _ => Metric.mem_sphere_zero_iff_norm.mp y.property,
+  let w : Frame K n 1 := ⟨fun _ => y.val,fun _ => mem_sphere_zero_iff_norm.mp y.property,
     fun i j h => (h (Subsingleton.elim i j)).elim⟩
   have hn : 1 ≤ n := by
     cases n with
-    | zero => exact (ne_zero_of_mem_unit_sphere x.property (Subsingleton.elim _ _)).elim
+    | zero => exact (ne_zero_of_mem_unit_sphere x (by ext i; exact Fin.elim0 i)).elim
     | succ => omega
   letI := (example_5_2_4_transitive (K := K) hn).2
   obtain ⟨g,hg⟩ := exists_smul_eq (Rigid K n) v w
@@ -167,8 +168,8 @@ abbrev UnitSphereTransitivity := @p100_l15
 def homogeneousChart {G X : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [CompactSpace G] [TopologicalSpace X] [T2Space X] [MulAction G X] [ContinuousSMul G X]
     [IsPretransitive G X] (x : X) : (G ⧸ stabilizer G x) ≃ₜ X :=
-  (isHomeomorph_iff_continuous_bijective.mpr
-    (f := ofQuotientStabilizer G x) ⟨(QuotientGroup.isQuotientMap_mk _).continuous_iff.mpr
+  ((isHomeomorph_iff_continuous_bijective (f := ofQuotientStabilizer G x)).mpr
+    ⟨(QuotientGroup.isQuotientMap_mk _).continuous_iff.mpr
       (continuous_id.smul continuous_const), injective_ofQuotientStabilizer G x, fun y => by
         obtain ⟨g,hg⟩ := exists_smul_eq G x y
         exact ⟨QuotientGroup.mk g,hg⟩⟩).homeomorph _
@@ -181,8 +182,8 @@ def example_5_2_4_stiefel (hk : k ≤ n) (v : Frame K n k) :
 abbrev FrameQuotientChart := @example_5_2_4_stiefel
 
 def oneFrameSphere : Frame K n 1 ≃ₜ Metric.sphere (0 : Coord K n) 1 where
-  toFun v := ⟨v.val 0,Metric.mem_sphere_zero_iff_norm.mpr (v.property.1 0)⟩
-  invFun x := ⟨fun _ => x.val,fun _ => Metric.mem_sphere_zero_iff_norm.mp x.property,
+  toFun v := ⟨v.val 0,mem_sphere_zero_iff_norm.mpr (v.property.1 0)⟩
+  invFun x := ⟨fun _ => x.val,fun _ => mem_sphere_zero_iff_norm.mp x.property,
     fun i j h => (h (Subsingleton.elim i j)).elim⟩
   left_inv v := Subtype.ext (funext fun i => congrArg v.val (Subsingleton.elim 0 i))
   right_inv _ := rfl

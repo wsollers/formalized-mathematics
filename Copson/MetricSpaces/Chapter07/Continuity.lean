@@ -31,7 +31,8 @@ abbrev PlaneLimitAlongCurve := @p094_l30
 theorem p094_l34 :
     Tendsto f (𝓝[≠] a) (𝓝 b) ↔ ∀ ε > 0, ∃ δ > 0,
       ∀ x ∈ ball a δ, x ≠ a → f x ∈ ball b ε := by
-  simpa using (p094_l23 (f := f) (b := b) (a := a) (A := univ) (by simp))
+  simpa [← compl_eq_univ_sdiff] using
+    (p094_l23 (f := f) (b := b) (a := a) (A := univ) (by simp))
 abbrev UnrestrictedPuncturedLimit := @p094_l34
 
 theorem p095_l07 : ContinuousAt f a ↔ Tendsto f (𝓝[≠] a) (𝓝 (f a)) :=
@@ -78,8 +79,9 @@ theorem p095_l22 (failure : ¬ ContinuousAt f a) :
     fun n => (chosen n).property, tendsto_iff_dist_tendsto_zero.mpr ?_, fun limit => ?_⟩
   · refine squeeze_zero (fun _ => dist_nonneg) ?_ tendsto_one_div_add_atTop_nhds_zero_nat
     rintro (_ | n)
-    · simpa using near.le
-    · simpa [points, Nat.cast_succ, add_assoc] using (lt_min_iff.mp (closer n (chosen n))).1.le
+    · simpa [points, chosen] using near.le
+    · simp only [Nat.cast_succ, add_assoc, one_add_one_eq_two]
+      exact (lt_min_iff.mp (closer n (chosen n))).1.le
   · obtain ⟨n, short⟩ := (Metric.tendsto_nhds.mp limit ε positive).exists
     exact short.not_ge (chosen n).property
 abbrev ShrinkingDiscontinuityWitness := @p095_l22
@@ -136,7 +138,7 @@ abbrev DiscFraction := p096_l36
 
 private lemma denominator {c : ℂ} (small : ‖c‖ < 1) (z : Disc) :
     1 - conj c * z.val ≠ 0 := by
-  have bounded : ‖z.val‖ ≤ 1 := by simpa [mem_closedBall] using z.property
+  have bounded : ‖z.val‖ ≤ 1 := by simpa only [dist_zero_right] using mem_closedBall.mp z.property
   have short : ‖conj c * z.val‖ < 1 := by
     rw [norm_mul, RCLike.norm_conj]
     exact (mul_le_of_le_one_right (norm_nonneg _) bounded).trans_lt small
@@ -144,7 +146,7 @@ private lemma denominator {c : ℂ} (small : ‖c‖ < 1) (z : Disc) :
 
 private def discAction (c : ℂ) (small : ‖c‖ < 1) (z : Disc) : Disc := by
   refine ⟨DiscFraction c z, ?_⟩
-  have bounded : ‖z.val‖ ≤ 1 := by simpa [mem_closedBall] using z.property
+  have bounded : ‖z.val‖ ≤ 1 := by simpa only [dist_zero_right] using mem_closedBall.mp z.property
   rw [mem_closedBall, dist_zero_right, DiscFraction, p096_l36, norm_div,
     div_le_one (norm_pos_iff.mpr (denominator small z)),
     ← sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)]
@@ -163,10 +165,12 @@ private lemma undoDiscAction (c : ℂ) (small : ‖c‖ < 1) (negative : ‖-c�
   apply Subtype.ext
   apply (div_eq_iff (denominator negative (discAction c small z))).mpr
   change DiscFraction c z - -c = z.val * (1 - conj (-c) * DiscFraction c z)
-  rw [map_neg, DiscFraction, p096_l36]
-  have valid := denominator small z
-  field_simp
-  ring
+  have cancel : DiscFraction c z * (1 - conj c * z.val) = z.val - c :=
+    div_mul_cancel₀ _ (denominator small z)
+  rw [map_neg, ← sub_eq_zero]
+  calc
+    _ = DiscFraction c z * (1 - conj c * z.val) - (z.val - c) := by ring
+    _ = 0 := sub_eq_zero.mpr cancel
 
 theorem p097_l02 {c : ℂ} (small : ‖c‖ < 1) :
     ∃ h : Disc ≃ₜ Disc, ∀ z, (h z).val = DiscFraction c z := by

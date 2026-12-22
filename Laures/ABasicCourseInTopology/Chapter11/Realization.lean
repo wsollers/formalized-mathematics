@@ -162,13 +162,14 @@ theorem remark_11_2_7 (X : SSet.{u}) : Chapter04.LocalGeneration (SSet.toTop.obj
   letI : LocallyCompactSpace (Pieces X) := by
     constructor
     rintro ⟨label, point⟩ neighborhood member
-    let includePiece : GeometricSimplex label.1.len → Pieces X := fun point => ⟨label, point⟩
-    have hc : Continuous includePiece := continuous_sigmaMk
-    have ho : IsOpenMap includePiece := isOpenMap_sigmaMk
-    have preimage : includePiece ⁻¹' neighborhood ∈ 𝓝 point := hc.continuousAt member
+    let cells := fun index : Σ degree, X.obj (op degree) => GeometricSimplex index.1.len
+    let includePiece : GeometricSimplex label.1.len → Pieces X := @Sigma.mk _ cells label
+    have inclusionContinuous : Continuous includePiece := continuous_sigmaMk (σ := cells) (i := label)
+    have inclusionOpen : IsOpenMap includePiece := isOpenMap_sigmaMk (σ := cells) (i := label)
+    have preimage : includePiece ⁻¹' neighborhood ∈ 𝓝 point := inclusionContinuous.continuousAt member
     obtain ⟨compact, near, inside, isCompact⟩ := local_compact_nhds preimage
-    exact ⟨includePiece '' compact, ho.image_mem_nhds near,
-      Set.image_subset_iff.mpr inside, isCompact.image hc⟩
+    exact ⟨includePiece '' compact, inclusionOpen.image_mem_nhds near,
+      Set.image_subset_iff.mpr inside, isCompact.image inclusionContinuous⟩
   letI : Chapter04.LocalGeneration (Pieces X) := Chapter04.examples_4_5_2_local
   letI : Chapter04.LocalGeneration (Glued X) :=
     Chapter04.theorem_4_5_5_a isQuotientMap_quot_mk

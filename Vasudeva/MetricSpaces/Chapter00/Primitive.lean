@@ -66,6 +66,22 @@ private theorem distanceInStep (center : c ∈ Icc x y) (inside : z ∈ Icc x y)
   rw [abs_le]
   constructor <;> linarith [center.1, center.2, inside.1, inside.2]
 
+private theorem segmentDeviation (order : x < y) {bound : ℝ}
+    (data : BoxIntegral.Integrable (segmentBox order) IntegrationParams.Riemann
+      (fun p => f (p ())) (volume : Measure (Unit → ℝ)).toBoxAdditive.toSMul)
+    (close : ∀ t ∈ Icc x y, ‖f t - f c‖ ≤ bound) :
+    |segmentValue f (segmentBox order) - (y - x) * f c| ≤ (y - x) * bound := by
+  have difference := data.hasIntegral.sub (BoxIntegral.hasIntegral_const (f c))
+  have estimate := BoxIntegral.norm_integral_le_of_le_const
+    (I := segmentBox order) (l := IntegrationParams.Riemann) (c := bound)
+    (f := (fun p : Unit → ℝ => f (p ())) - fun _ => f c)
+    (fun p member => close (p ()) ⟨member.1 (), member.2 ()⟩)
+    (volume : Measure (Unit → ℝ))
+  rw [difference.integral_eq, Real.norm_eq_abs, BoxAdditiveMap.toSMul_apply,
+    Box.volume_apply, Fintype.prod_unique, smul_eq_mul, measureReal_def,
+    Box.volume_apply', Fintype.prod_unique] at estimate
+  exact estimate
+
 theorem proposition_0_8_1 {value : ℝ} (integral : TaggedIntegral f a b value) :
     (∀ x ∈ Icc a b, TaggedIntegral f a x (primitive f a x)) ∧
     ContinuousOn (primitive f a) (Icc a b) ∧
@@ -148,25 +164,14 @@ theorem proposition_0_8_1 {value : ℝ} (integral : TaggedIntegral f a b value) 
     intro x y order left right middle length
     have subset : segmentBox order ≤ segmentBox strict :=
       Box.le_iff_bounds.mpr ⟨fun _ => left, fun _ => right⟩
-    have difference := (data.to_subbox subset).hasIntegral.sub (BoxIntegral.hasIntegral_const (f c))
-    have estimate : ‖segmentValue f (segmentBox order) -
-        BoxAdditiveMap.volume (segmentBox order) (f c)‖ ≤
-        (volume : Measure (Unit → ℝ)).real (segmentBox order) * (ε / 2) := by
-      unfold segmentValue BoxAdditiveMap.volume
-      rw [← difference.integral_eq]
-      refine BoxIntegral.norm_integral_le_of_le_const ?_ volume
-      intro p member
-      have point : p () ∈ Icc x y := ⟨member.1 (), member.2 ()⟩
-      change ‖f (p ()) - f c‖ ≤ ε / 2
-      rw [← dist_eq_norm]
-      apply le_of_lt
-      apply close (Icc_subset_Icc left right point)
-      rw [Real.dist_eq] at near ⊢
-      exact (distanceInStep middle point).trans_lt (by rwa [length])
-    rw [Real.norm_eq_abs, BoxAdditiveMap.volume_apply, Fintype.prod_unique, smul_eq_mul,
-      measureReal_def, Box.volume_apply', Fintype.prod_unique] at estimate
     rw [← length, mul_comm (ε / 2)]
-    exact estimate
+    refine segmentDeviation (f := f) (c := c) order (data.to_subbox subset) ?_
+    intro t point
+    rw [← dist_eq_norm]
+    apply le_of_lt
+    apply close (Icc_subset_Icc left right point)
+    rw [Real.dist_eq] at near ⊢
+    exact (distanceInStep middle point).trans_lt (by rwa [length])
 abbrev TaggedFundamentalTheorem := @proposition_0_8_1
 
 end Vasudeva.MetricSpaces.Chapter00

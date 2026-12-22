@@ -205,14 +205,15 @@ private lemma rankCell (n : ℕ) (bits : ℕ → Bool) : ternary bits ∈ cell n
     let tail := fun k => bits (k+1)
     have bound := rankBound n tail
     have member := previous tail
-    rw [digitRecursion, rank, cell]
+    rw [digitRecursion, rank]
     cases first : bits 0
-    · simp only [Bool.false_eq_true, if_false, zero_add, if_pos bound]
-      exact mem_image_of_mem _ member
-    · simp only [if_pos (show true = true from rfl),
-        if_neg (not_lt.mpr (Nat.le_add_right (2^n) (rank n tail))),
+    · change (0 + ternary tail) / 3 ∈ cell (n+1) (0 + rank n tail)
+      rw [zero_add, zero_add, cell, if_pos bound]
+      exact ⟨ternary tail, member, rfl⟩
+    · change (2 + ternary tail) / 3 ∈ cell (n+1) (2^n + rank n tail)
+      rw [cell, if_neg (not_lt.mpr (Nat.le_add_right (2^n) (rank n tail))),
         Nat.add_sub_cancel_left]
-      exact mem_image_of_mem _ member
+      exact ⟨ternary tail, member, rfl⟩
 
 theorem p220_l61 (x : cantorSet) (n : ℕ) :
     ∃! k : ℕ, k < 2^(n+1) ∧ x.val ∈ cell (n+1) k ∧
@@ -234,8 +235,9 @@ abbrev ParityOfContainingInterval := p220_l61
 theorem p220_l72 (x : cantorSet) :
     HasSum (fun i => ((digit (cantorSetEquivNatToBool x i)).val : ℝ) / 3 ^ (i+1)) x.val := by
   have sum : Summable (fun i => ((digit (cantorSetEquivNatToBool x i)).val : ℝ) / 3 ^ (i+1)) := by
-    simpa [Real.ofDigitsTerm, Function.comp_def, div_eq_mul_inv] using
-      (Real.summable_ofDigitsTerm (digits := digit ∘ cantorSetEquivNatToBool x))
+    have terms := Real.summable_ofDigitsTerm (digits := digit ∘ cantorSetEquivNatToBool x)
+    unfold Real.ofDigitsTerm at terms
+    simpa [Function.comp_def, div_eq_mul_inv] using terms
   have equal : ternary (cantorSetEquivNatToBool x) = x.val := by
     rw [ternary_eq, Equiv.symm_apply_apply]
   have result := sum.hasSum

@@ -81,7 +81,7 @@ theorem exercise_5_1_84_circle :
     · have hx : x = 0 := norm_eq_zero.mp (by simpa [hy] using h)
       exact ⟨1, by simp [hx,hy]⟩
     have hr : ‖x/y‖ = 1 := by rw [norm_div, h, div_self (norm_ne_zero_iff.mpr hy)]
-    exact ⟨⟨x/y,Metric.mem_sphere_zero_iff_norm.mpr hr⟩, div_mul_cancel₀ _ hy⟩
+    exact ⟨⟨x/y,mem_sphere_zero_iff_norm.mpr hr⟩, div_mul_cancel₀ _ hy⟩
   · rintro ⟨g,rfl⟩
     rw [Circle.smul_def, norm_smul, Circle.norm_coe, one_mul]
 abbrev CircleOrbitRadius := exercise_5_1_84_circle

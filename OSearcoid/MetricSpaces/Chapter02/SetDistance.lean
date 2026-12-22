@@ -84,7 +84,8 @@ theorem p049_l15_counterexample :
     ⟨fun A B => Subtype.ext ((allEqual A).trans (allEqual B).symm)⟩
   apply (example_1_1_4 _ _).mpr
   funext A B
-  rw [allEqual A, allEqual B, example_2_7_3_inter ⟨(), trivial, trivial⟩, ENNReal.toReal_zero]
+  rw [allEqual A, allEqual B, example_2_7_3_inter (A := (univ : Set Unit)) (B := univ)
+    ⟨(), mem_univ _, mem_univ _⟩, ENNReal.toReal_zero]
 abbrev OnePointHyperspaceIsMetric := p049_l15_counterexample
 
 abbrev p049_l19 (A B : Set X) := hausdorffEDist A B

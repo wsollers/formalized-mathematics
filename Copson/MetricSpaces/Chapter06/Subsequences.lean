@@ -128,6 +128,7 @@ theorem p080_l02_b (infinite : A.Infinite) {radius : X → ℝ}
     mem_iUnion.mpr ⟨x, mem_ball_self (isolates x).1⟩⟩, ?_⟩
   refine infinite_of_injOn_mapsTo (f := fun x => ball x (radius x)) ?_ ?_ infinite
   · intro x inA y _ same
+    change ball x (radius x) = ball y (radius y) at same
     have near : x ∈ ball y (radius y) := by
       rw [← same]
       exact mem_ball_self (isolates x).1
@@ -177,7 +178,7 @@ theorem p080_l20 {first : X} (grows : ∀ n, 1 + dist first (terms n) <
     1 < |dist first (terms m) - dist first (terms n)| ∧
     |dist first (terms m) - dist first (terms n)| ≤ dist (terms m) (terms n) := by
   have increasing : StrictMono (fun n => dist first (terms n)) :=
-    strictMono_nat_of_lt_succ fun n => by dsimp; linarith [grows n]
+    strictMono_nat_of_lt_succ fun n => (lt_add_of_pos_left _ one_pos).trans (grows n)
   have gap := (grows n).trans_le (increasing.monotone (Nat.succ_le_of_lt later))
   exact ⟨gap, (lt_sub_iff_add_lt.mpr gap).trans_le (le_abs_self _), Chapter04.p053_l11 _ _ _⟩
 abbrev RadialGrowthSeparatesAllPairs := @p080_l20

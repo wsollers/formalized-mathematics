@@ -47,10 +47,10 @@ abbrev Represents := @p261_l02
 theorem p260_l35 (f : G →+ H) (g : Fin n → G) (h : Fin m → H)
     (hh : Submodule.span ℤ (Set.range h) = ⊤) :
     ∃ M : Matrix (Fin m) (Fin n) ℤ, Represents f g h M := by
-  have cols (j : Fin n) : ∃ v, Decode h v = f (g j) :=
-    Submodule.mem_span_range_iff_exists_fun.mp (by rw [hh]; trivial)
-  choose v hv using cols
-  exact ⟨Matrix.of (fun i j => v j i), hv⟩
+  have imageCoordinates (j : Fin n) : ∃ v, Decode h v = f (g j) :=
+    (Submodule.mem_span_range_iff_exists_fun ℤ (v := h) (x := f (g j))).mp (by rw [hh]; trivial)
+  choose column representsImage using imageCoordinates
+  exact ⟨Matrix.of (fun i j => column j i), representsImage⟩
 abbrev ChooseImageColumns := @p260_l35
 
 theorem p261_l05 {f : G →+ H} {g : Fin n → G} {h : Fin m → H}

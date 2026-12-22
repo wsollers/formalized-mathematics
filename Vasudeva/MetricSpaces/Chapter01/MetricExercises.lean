@@ -1,5 +1,7 @@
 import Vasudeva.MetricSpaces.Chapter01.Sequences
 import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Pow
 
 noncomputable section
@@ -152,7 +154,8 @@ theorem p067_l09 :
   intro gap
   have formula : deriv gap = fun x => 1-2*x := by
     funext x
-    simpa [gap] using ((hasDerivAt_id' x).sub ((hasDerivAt_id' x).pow 2)).deriv
+    apply HasDerivAt.deriv
+    simpa using! (hasDerivAt_id' x).sub ((hasDerivAt_id' x).pow 2)
   have bound (t : ℝ) : gap t ≤ gap (1/2) := by
     unfold gap; nlinarith [sq_nonneg (t-1/2)]
   rw [formula]
@@ -235,6 +238,7 @@ theorem exercise_1_6_15_7_b (u : ℕ → ℝ) (x : ℝ) :
     funext a b
     by_cases same : a = b <;> simp [rail, detour, same]
   rw [diagonal]
+  change Approaches rail (fun n => (u n, u n)) (x,x) ↔ _
   simpa only [and_self_left] using exercise_1_6_15_7_a (fun n => (u n, u n)) (x,x)
 abbrev DetourConvergence := exercise_1_6_15_7_b
 

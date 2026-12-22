@@ -41,14 +41,17 @@ def p182_l31 (H : Subgroup G) : Weyl H ≃* Aut (cosets H) := by
     have cosetEquation : translate H (coset H 1) v⁻¹ = translate H (coset H 1) w⁻¹ :=
       congrArg (fun k : Aut (cosets H) => k.hom.app (SingleObj.star G) (coset H 1)) e
     rw [← firstRepresentative,← representative,(p103_l04 H).2,(p103_l04 H).2,one_mul,one_mul,QuotientGroup.eq] at cosetEquation
-    exact inv_injective (firstRepresentative.symm.trans ((QuotientGroup.eq.mpr cosetEquation).trans representative))
+    have sameClass : wclass H m = wclass H n := by
+      apply QuotientGroup.eq.mpr
+      exact cosetEquation
+    exact inv_injective (firstRepresentative.symm.trans (sameClass.trans representative))
   intro k
   let f := k.hom.app (SingleObj.star G)
   have equivariant (g : G) (q : G ⧸ H) : f (g • q) = g • f q :=
     ConcreteCategory.congr_hom (k.hom.naturality (X := SingleObj.star G)
       (Y := SingleObj.star G) g) q
   obtain ⟨n,cosetEquation,_,representative⟩ := p103_l07 H f equivariant
-  let m : Subgroup.normalizer H := ⟨n,representative (k.app (SingleObj.star G)).toEquiv.injective⟩
+  let m : NormalizingSubgroup H := ⟨n,representative (k.app (SingleObj.star G)).toEquiv.injective⟩
   refine ⟨(wclass H m)⁻¹,Iso.ext ?_⟩
   change translation ((wclass H m)⁻¹)⁻¹ = k.hom
   rw [inv_inv]

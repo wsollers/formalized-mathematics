@@ -187,8 +187,10 @@ theorem exercise_5_3_98 {Y : Type*} [TopologicalSpace Y] [MulAction G Y] [Contin
   constructor
   refine isProperMap_of_comp_of_surj (continuous_id.prodMap hp.continuous)
     (continuous_smul.prodMk continuous_snd) ?_ (Function.surjective_id.prodMap hs)
-  simpa only [Function.comp_def,Prod.map_apply,id_eq,f.property] using
-    (hp.prodMap hp).comp (ProperSMul.isProperMap_smul_pair (G := G) (X := X))
+  have equivariant (g : G) (x : X) : f.val (g • x) = g • f.val x := f.property g x
+  change IsProperMap (fun p : G × X => (p.1 • f.val p.2, f.val p.2))
+  simp_rw [← equivariant]
+  exact (hp.prodMap hp).comp (ProperSMul.isProperMap_smul_pair (G := G) (X := X))
 abbrev ProperEquivariantDescent := @exercise_5_3_98
 
 theorem p106_l27 : ProperSMul G G ∧ range (Transport G G) = univ ∧

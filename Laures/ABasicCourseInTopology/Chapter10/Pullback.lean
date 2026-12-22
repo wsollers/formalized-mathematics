@@ -86,8 +86,10 @@ def pullbackByGerms (family : SetSheaf Y) (result : SetSheaf X)
       transport.app (op region) value :=
     ConcreteCategory.congr_hom (NatTrans.congr_app factors (op region)) value
   change onStalks (before.hom (original.germ region (along point) member value)) = _
-  unfold onStalks
-  rw [generated, TopCat.Presheaf.stalkFunctor_map_germ_apply, factorsHere]
+  refine (congrArg onStalks generated).trans ?_
+  refine (TopCat.Presheaf.stalkFunctor_map_germ_apply ((Opens.map along).obj region) point member
+    map ((adjunction.unit.app original).app (op region) value)).trans ?_
+  exact congrArg (target.germ ((Opens.map along).obj region) point member) factorsHere
 
 def pullbackComparison (family : SetSheaf Y) :
     (TopCat.Sheaf.pullback (Type u) along).obj family ≅ pulledSections along family := by

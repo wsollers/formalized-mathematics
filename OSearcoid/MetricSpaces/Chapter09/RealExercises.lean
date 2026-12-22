@@ -69,7 +69,8 @@ theorem exercise_9_4 : (range spacedInterval).Infinite ∧
     by_contra different
     obtain ⟨x, inside⟩ := (p303_l62 n).2.1
     have conflict := separation n m different
-    rw [← same, example_2_7_3_inter ⟨x, inside, inside⟩] at conflict
+    rw [← same, example_2_7_3_inter (A := spacedInterval n) (B := spacedInterval n)
+      ⟨x, inside, inside⟩] at conflict
     norm_num at conflict
   refine ⟨infinite_range_of_injective injective, fun n => ⟨(p303_l62 n).1, (p303_l62 n).2.2⟩,
     separation, fun uniform => ?_⟩

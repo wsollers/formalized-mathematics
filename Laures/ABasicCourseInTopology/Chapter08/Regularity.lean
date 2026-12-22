@@ -93,7 +93,8 @@ theorem p184_l14 [PathConnectedSpace X] [LocallyPathConnectedSpace X] (coveringM
     ext l
     rw [k]
     exact (Subgroup.mem_normalizer_iff''.mp
-      (show g ∈ Subgroup.normalizer (imageAt coveringMap x) by rw [Subgroup.normalizer_eq_top]; trivial) l).symm
+      (show g ∈ Subgroup.normalizer (imageAt coveringMap x : Set (FundamentalGroup B b)) by
+        rw [Subgroup.normalizer_eq_top]; trivial) l).symm
   exact fun y z => deckFromEqualImages coveringMap ((equalImages y).trans (equalImages z).symm)
 abbrev NormalExactlyTransitive := @p184_l14
 

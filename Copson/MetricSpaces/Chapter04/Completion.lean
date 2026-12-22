@@ -45,7 +45,7 @@ lemma represented_eq_iff (u v : Representatives X) :
     represented u = represented v ↔ Asymptotic u v := by
   constructor
   · intro same
-    simpa only [same, dist_self] using p059_l12 u v
+    simpa only [Asymptotic, p058_l09, same, dist_self] using p059_l12 u v
   · exact fun vanishes => eq_of_dist_eq_zero (tendsto_nhds_unique (p059_l12 u v) vanishes)
 
 theorem p058_l11 (u : Representatives X) (offset : ℕ) :

@@ -24,7 +24,7 @@ theorem exercise_7_18_i [CompactSpace X] (f : X → X) (a b : X) :
   obtain ⟨limit, indices, increasing, selected⟩ := CompactSpace.tendsto_subseq
     (fun n => (Orbit f a (n + 1), Orbit f b (n + 1)))
   exact ⟨fun n => indices n + 1, limit.1, limit.2, fun _ _ less =>
-    Nat.succ_lt_succ (increasing less), fun _ => Nat.succ_pos _, selected.fst, selected.snd⟩
+    Nat.succ_lt_succ (increasing less), fun _ => Nat.succ_pos _, selected.fst_nhds, selected.snd_nhds⟩
 abbrev TwoOrbitsCommonConvergentSelection := @exercise_7_18_i
 
 private lemma growsUnderIteration (expands : ∀ x y, dist x y ≤ dist (f x) (f y))

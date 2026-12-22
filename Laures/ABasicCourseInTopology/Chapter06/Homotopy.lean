@@ -151,11 +151,13 @@ def p124_l26 (e : X ≃ₕ Y) : Components X ≃ Components Y where
 abbrev ComponentsHomotopyInvariant := @p124_l26
 
 theorem p124_l08 : Nonempty (Components I) ∧ Subsingleton (Components I) :=
-  ⟨inferInstance,inferInstance⟩
+  pathConnectedSpace_iff_zerothHomotopy.mp (isPathConnected_iff_pathConnectedSpace.mp
+    ((convex_Icc (0 : ℝ) 1).isPathConnected ⟨0, Set.left_mem_Icc.mpr zero_le_one⟩))
 abbrev IntervalSingleComponent := p124_l08
 
 theorem p124_l11 (s t : I) : Function.Bijective (p114_l21 (ContinuousMap.snd : C(I × X,X))) ∧
     p114_l21 (example_6_3_2 (X := X) s) = p114_l21 (example_6_3_2 t) := by
+  letI := p124_l08.2
   have inj : Function.Injective (p114_l21 (ContinuousMap.snd : C(I × X,X))) :=
     fun _ _ h => theorem_6_2_9.injective (Prod.ext (Subsingleton.elim _ _) h)
   refine ⟨⟨inj,remark_6_2_8 _ fun x => ⟨(s,x),rfl⟩⟩,?_⟩

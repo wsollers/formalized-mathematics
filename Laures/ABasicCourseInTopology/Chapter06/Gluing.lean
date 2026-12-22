@@ -136,8 +136,8 @@ theorem exercise_6_2_100_3_pushout (f : C(A,X)) (g : C(A,Y)) (hx : PairwiseJoine
       (e.apply_symm_apply x).symm (e.apply_symm_apply y).symm⟩
   · intro h
     have c (x : X) (y : Y) : Joined (pushLeft f g x) (pushRight f g y) := by
-      rcases h with ⟨a⟩|h|h
-      · exact cross a x y
+      rcases h with ha|h|h
+      · exact cross (Classical.choice ha) x y
       · exact isEmptyElim x
       · exact isEmptyElim y
     intro p q

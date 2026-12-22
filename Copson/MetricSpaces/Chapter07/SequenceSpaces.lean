@@ -181,7 +181,7 @@ theorem p093_l14_b : ∃ input : ℕ → ℝ, CesaroLimit input 0 ∧
     ¬ ∃ value, Tendsto input atTop (𝓝 value) := by
   let input := fun n : ℕ => (-1 : ℝ) ^ n
   refine ⟨input, ?_, ?_⟩
-  · have partial (n : ℕ) : 2 * (∑ i ∈ Finset.range n, input i) = 1 - (-1 : ℝ) ^ n := by
+  · have partialSum (n : ℕ) : 2 * (∑ i ∈ Finset.range n, input i) = 1 - (-1 : ℝ) ^ n := by
       induction n with
       | zero => simp
       | succ n previous => rw [Finset.sum_range_succ, mul_add, previous, pow_succ]; unfold input; ring
@@ -192,12 +192,12 @@ theorem p093_l14_b : ∃ input : ℕ → ℝ, CesaroLimit input 0 ∧
     apply mul_le_of_le_one_right (by positivity)
     rw [Real.norm_eq_abs, abs_le]
     have bounded := abs_le.mp (le_of_eq (show |(-1 : ℝ) ^ (n + 1)| = 1 by simp [abs_pow]))
-    constructor <;> linarith [partial (n + 1)]
+    constructor <;> linarith [partialSum (n + 1)]
   · rintro ⟨value, converges⟩
     have even := converges.comp (show StrictMono (fun n : ℕ => 2 * n) from
-      fun _ _ less => by dsimp; omega).tendsto_atTop
+      fun _ _ less => by omega).tendsto_atTop
     have odd := converges.comp (show StrictMono (fun n : ℕ => 2 * n + 1) from
-      fun _ _ less => by dsimp; omega).tendsto_atTop
+      fun _ _ less => by omega).tendsto_atTop
     have atEven : Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 value) := by
       simpa only [Function.comp_def, input, pow_mul, neg_one_sq, one_pow] using even
     have atOdd : Tendsto (fun _ : ℕ => (-1 : ℝ)) atTop (𝓝 value) := by

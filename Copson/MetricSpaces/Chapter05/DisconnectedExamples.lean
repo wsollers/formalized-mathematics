@@ -41,8 +41,9 @@ theorem p073_l02 {cut : ℝ} (irrational : Irrational cut) (positive : 0 < cut)
   obtain ⟨b, right, upper⟩ := exists_rat_btwn bounded
   have continuous : Continuous (fun q : ℚ => (q : ℝ)) := Rat.continuous_coe_real
   refine ⟨(p068_l30 (isOpen_lt continuous continuous_const)
-    (isOpen_lt continuous_const continuous)).mpr (disjoint_left.mpr fun _ below above =>
-      lt_asymm below above), fun q _ => lt_or_gt_of_ne (irrational.ne_rat q).symm,
+    (isOpen_lt continuous_const continuous)).mpr (disjoint_left.mpr fun q below above =>
+      lt_asymm (show (q : ℝ) < cut from below) (show cut < (q : ℝ) from above)),
+    fun q _ => lt_or_gt_of_ne (irrational.ne_rat q).symm,
     ⟨a, ⟨?_, ?_⟩, left⟩, ⟨b, ⟨?_, ?_⟩, right⟩⟩
   · exact_mod_cast lower
   · exact_mod_cast left.trans bounded
@@ -62,7 +63,8 @@ theorem p073_l03 :
     p068_l23 (fun _ member => member.2.2) (fun _ member => member.2.1)
       ((p068_l30 (isOpen_lt continuous (continuous_const (y := (2 : ℚ))))
         (isOpen_lt (continuous_const (y := (2 : ℚ))) continuous)).mpr
-          (disjoint_left.mpr fun _ below above => lt_asymm below above))⟩
+          (disjoint_left.mpr fun q below above =>
+            lt_asymm (show q ^ 2 < 2 from below) (show 2 < q ^ 2 from above)))⟩
   rintro q ⟨positive, bounded⟩
   have notEqual : q ^ 2 ≠ 2 := by
     intro equal

@@ -14,7 +14,7 @@ local instance directionTopology : TopologicalSpace (Directions K n) :=
   Chapter02.lineTopology K (Coord K n)
 
 def p101_l15 (x : UnitVectors K n) : Directions K n :=
-  mk K x.val (ne_zero_of_mem_unit_sphere x.property)
+  mk K x.val (ne_zero_of_mem_unit_sphere x)
 abbrev HomogeneousCoordinates := @p101_l15
 
 theorem p101_l20 :
@@ -28,7 +28,7 @@ theorem unitProjection : IsQuotientMap (p101_l15 (K := K) (n := n)) := by
   let P := {v : Coord K n // v ≠ 0}
   let c : P → K := fun x => ((‖x.val‖⁻¹ : ℝ) : K)
   let r : P → UnitVectors K n := fun x => ⟨c x • x.val, by
-    apply Metric.mem_sphere_zero_iff_norm.mpr
+    apply mem_sphere_zero_iff_norm.mpr
     rw [norm_smul,show ‖c x‖ = ‖x.val‖⁻¹ from
       (RCLike.norm_ofReal _).trans (abs_of_nonneg (by positivity)),
       inv_mul_cancel₀ (norm_ne_zero_iff.mpr x.property)]⟩
@@ -38,7 +38,7 @@ theorem unitProjection : IsQuotientMap (p101_l15 (K := K) (n := n)) := by
   have hq := (p101_l20 (K := K) (n := n)).1
   refine IsQuotientMap.of_comp hr
     (hq.continuous.comp (continuous_subtype_val.subtype_mk
-      (fun x : UnitVectors K n => ne_zero_of_mem_unit_sphere x.property))) ?_
+      (fun x : UnitVectors K n => ne_zero_of_mem_unit_sphere x))) ?_
   rw [show p101_l15 ∘ r = mk' K from funext fun x =>
     (mk_eq_mk_iff' K _ _ _ _).mpr ⟨c x,rfl⟩]
   exact hq
@@ -49,9 +49,9 @@ theorem p101_l16 (x y : UnitVectors K n) :
   constructor
   · rintro ⟨a,ha⟩
     have h : ‖a‖ = 1 := by
-      simpa [norm_smul,Metric.mem_sphere_zero_iff_norm.mp x.property,
-        Metric.mem_sphere_zero_iff_norm.mp y.property] using congrArg norm ha
-    exact ⟨⟨a,Metric.mem_sphere_zero_iff_norm.mpr h⟩,Subtype.ext ha⟩
+      simpa [norm_smul,mem_sphere_zero_iff_norm.mp x.property,
+        mem_sphere_zero_iff_norm.mp y.property] using congrArg norm ha
+    exact ⟨⟨a,mem_sphere_zero_iff_norm.mpr h⟩,Subtype.ext ha⟩
   · rintro ⟨a,ha⟩
     exact ⟨a.val,congrArg Subtype.val ha⟩
 abbrev UnitPhaseCriterion := @p101_l16

@@ -54,7 +54,7 @@ theorem p070_l33 (first : IsPreconnected A) (second : IsPreconnected B)
 abbrev UnionOfMeetingConnectedSets := @p070_l33
 
 theorem p071_l07 (first : IsPreconnected A) (second : IsPreconnected B)
-    (meet : (A ∩ B).Nonempty) {part : Set (A ∪ B)} (clopen : IsClopen part)
+    (meet : (A ∩ B).Nonempty) {part : Set (A ∪ B : Set X)} (clopen : IsClopen part)
     (occupied : part.Nonempty) : part = univ :=
   (p069_l18 _).mp (p070_l33 first second meet) part clopen occupied
 abbrev ClopenPartOfOverlappingUnion := @p071_l07

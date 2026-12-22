@@ -6,21 +6,23 @@ open Set Topology MulAction Subgroup
 
 variable {G : Type*} [Group G] (H : Subgroup G)
 
-abbrev p102_l23 := normalizer H
+abbrev p102_l23 := normalizer (H : Set G)
 abbrev NormalizingSubgroup := @p102_l23
 
 theorem p102_l25 (K : Subgroup G) (h : H ≤ K) :
-    (H.subgroupOf K).Normal ↔ K ≤ normalizer H := normal_subgroupOf_iff_le_normalizer h
+    (H.subgroupOf K).Normal ↔ K ≤ NormalizingSubgroup H := normal_subgroupOf_iff_le_normalizer h
 abbrev MaximalNormalizingSubgroup := @p102_l25
 
-abbrev p102_l26 := normalizer H ⧸ H.subgroupOf (normalizer H)
+abbrev p102_l26 := NormalizingSubgroup H ⧸ H.subgroupOf (NormalizingSubgroup H)
 abbrev Weyl := @p102_l26
 
-abbrev wclass (n : normalizer H) : p102_l26 H := QuotientGroup.mk n
+abbrev wclass (n : NormalizingSubgroup H) : Weyl H := QuotientGroup.mk n
 
 private def point (w : p102_l26 H) : fixedPoints H (G ⧸ H) := by
-  let f : p102_l26 H → G ⧸ H := Quotient.lift (fun n : normalizer H => coset H n.val)
-    fun n m e => QuotientGroup.eq.mpr (QuotientGroup.leftRel_apply.mp e)
+  let f : Weyl H → G ⧸ H := Quotient.lift (fun n : NormalizingSubgroup H => coset H n.val)
+    fun n m e => by
+      have related := QuotientGroup.leftRel_apply.mp e
+      exact (QuotientGroup.eq (s := H) (a := n.val) (b := m.val)).mpr related
   refine ⟨f w, fun h => ?_⟩
   obtain ⟨n,rfl⟩ := QuotientGroup.mk_surjective w
   change coset H (h.val*n.val) = coset H n.val
@@ -56,7 +58,7 @@ abbrev EquivariantWeylTranslations := @p103_l06
 
 theorem p103_l07 (f : G ⧸ H → G ⧸ H) (hf : ∀ (g : G) q, f (g • q) = g • f q) :
     ∃ n : G, (∀ g, f (coset H g) = coset H (g*n)) ∧
-      (∀ h ∈ H, n⁻¹*h*n ∈ H) ∧ (Function.Injective f → n ∈ normalizer H) := by
+      (∀ h ∈ H, n⁻¹*h*n ∈ H) ∧ (Function.Injective f → n ∈ NormalizingSubgroup H) := by
   obtain ⟨n,hn⟩ := QuotientGroup.mk_surjective (f (coset H 1))
   have F (g : G) : f (coset H g) = coset H (g*n) := by
     have e := hf g (coset H 1)
@@ -79,14 +81,15 @@ theorem p103_l11 (f : G ⧸ H → G ⧸ H) :
   constructor
   · rintro ⟨hh,hf⟩
     obtain ⟨n,en,_,hn⟩ := p103_l07 H f hf
-    let m : normalizer H := ⟨n,hn hh.isEmbedding.injective⟩
+    let m : NormalizingSubgroup H := ⟨n,hn hh.isEmbedding.injective⟩
     refine ⟨wclass H m, fun q => ?_, fun v hv => ?_⟩
     · obtain ⟨g,rfl⟩ := QuotientGroup.mk_surjective q
       exact en g
     · obtain ⟨k,rfl⟩ := QuotientGroup.mk_surjective v
       have e : coset H (1*k.val) = coset H (1*n) := (hv (coset H 1)).symm.trans (en 1)
       rw [one_mul, one_mul, QuotientGroup.eq] at e
-      exact QuotientGroup.eq.mpr e
+      apply QuotientGroup.eq.mpr
+      exact e
   · rintro ⟨w,hw,_⟩
     rw [funext hw]
     refine ⟨isHomeomorph_iff_exists_inverse.mpr
@@ -107,6 +110,7 @@ theorem p103_l13 (n : ℕ) (X : Type*) [TopologicalSpace X] :
     letI : TopologicalSpace (p103_l12 n) := ⊥
     definition_5_1_4_right (permute (n := n) (X := X)) := by
   letI : TopologicalSpace (p103_l12 n) := ⊥
+  letI : DiscreteTopology (p103_l12 n) := ⟨rfl⟩
   exact ⟨continuous_prod_of_discrete_right.mpr fun σ =>
     continuous_pi fun i => continuous_apply (σ i), fun _ => rfl, fun _ _ _ => rfl⟩
 abbrev PermutationAction := p103_l13

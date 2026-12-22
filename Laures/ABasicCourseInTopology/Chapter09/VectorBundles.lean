@@ -75,7 +75,7 @@ lemma reverseColumns {Z : Type*} [TopologicalSpace Z] (point : Z → B)
   intro center
   let matrix (z : Z) := (source (point z)).toMatrix (target (point z))
   letI : Invertible (matrix center) := Basis.invertibleToMatrix _ _
-  have regular := Matrix.isUnit_iff_isUnit_det.mp (isUnit_of_invertible (matrix center))
+  have regular := Matrix.isUnit_det_of_invertible (matrix center)
   have inverse : ContinuousAt Ring.inverse (matrix center).det := by
     rw [Ring.inverse_eq_inv']
     exact continuousAt_inv₀ regular.ne_zero

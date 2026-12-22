@@ -195,18 +195,21 @@ private theorem momentPolynomial (n : ℕ) (f : ℝ → ℝ) (continuous : Conti
     intro t
     let w := fun s : ℝ => (1 - (t - s)^2)^n
     have weight : ContinuousOn w (Icc 0 1) := by unfold w; fun_prop
-    have base := (continuous.mul weight).intervalIntegrable_of_Icc (μ := volume) zero_le_one
-    have linear := ((continuous.mul continuousOn_id).mul weight).intervalIntegrable_of_Icc
-      (μ := volume) zero_le_one
-    have quadratic := ((continuous.mul (continuousOn_id.pow 2)).mul weight).intervalIntegrable_of_Icc
-      (μ := volume) zero_le_one
+    have base : IntervalIntegrable (fun s => f s * w s) volume 0 1 :=
+      (continuous.mul weight).intervalIntegrable_of_Icc zero_le_one
+    have linear : IntervalIntegrable (fun s => f s * s * w s) volume 0 1 :=
+      ((continuous.mul continuousOn_id).mul weight).intervalIntegrable_of_Icc zero_le_one
+    have quadratic : IntervalIntegrable (fun s => f s * s ^ 2 * w s) volume 0 1 :=
+      ((continuous.mul (continuousOn_id.pow 2)).mul weight).intervalIntegrable_of_Icc zero_le_one
     simp only [eval_sub, eval_add, eval_mul, eval_pow, eval_X, eval_one, eval_ofNat,
       first, second, third]
     rw [← intervalIntegral.integral_const_mul, ← intervalIntegral.integral_const_mul,
-      ← intervalIntegral.integral_add (base.const_mul _) (linear.const_mul _),
-      ← intervalIntegral.integral_sub ((base.const_mul _).add (linear.const_mul _)) quadratic]
+      ← intervalIntegral.integral_add (base.const_mul (1 - t^2)) (linear.const_mul (2*t)),
+      ← intervalIntegral.integral_sub
+        ((base.const_mul (1 - t^2)).add (linear.const_mul (2*t))) quadratic]
     apply integral_congr
     intro s _
+    simp only [w, pow_succ]
     ring
 
 theorem p020_l13 (continuous : ContinuousOn f (Icc 0 1))

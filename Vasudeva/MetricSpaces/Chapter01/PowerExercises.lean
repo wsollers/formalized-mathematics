@@ -175,8 +175,8 @@ theorem exercise_1_6_12 :
       Tendsto (fun n => cutoff (n+1) x) atTop (𝓝 x) := by
   have member : Memℓp (fun i : ℕ => 1 / ((i : ℝ)+1)) 2 := by
     rw [memℓp_gen_iff (by norm_num : 0 < (2 : ℝ≥0∞).toReal)]
-    simpa [Real.norm_eq_abs, Real.rpow_two, sq_abs, div_pow, inverseSquares]
-      using p068_l39.summable
+    have series : Summable (fun i : ℕ => (1 : ℝ) / ((i : ℝ)+1)^2) := inverseSquaresSummable
+    simpa [Real.norm_eq_abs, Real.rpow_two, sq_abs, div_pow] using series
   let x : PowerSpace ℝ 2 := ⟨_, member⟩
   exact ⟨x, fun _ => rfl, ((lp.hasSum_single (by norm_num : (2 : ℝ≥0∞) ≠ ∞)
     x).tendsto_sum_nat).comp (tendsto_add_atTop_nat 1)⟩

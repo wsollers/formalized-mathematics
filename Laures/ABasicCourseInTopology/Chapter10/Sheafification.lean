@@ -70,9 +70,10 @@ def example_10_3_3 (X : TopCat.{u}) (labels : Type u) [TopologicalSpace labels]
     let map := (TopCat.Presheaf.stalkFunctor (Type u) point).map inclusion
     have constantValue (region : Opens X) (member : point ∈ region) (label : labels) :
         evaluate (map (source.germ region point member label)) = label := by
-      unfold map
-      rw [TopCat.Presheaf.stalkFunctor_map_germ_apply]
-      exact TopCat.stalkToFiber_germ (TopCat.continuousLocal X labels) _ _ _ _
+      refine (congrArg evaluate
+        (TopCat.Presheaf.stalkFunctor_map_germ_apply region point member inclusion label)).trans ?_
+      exact TopCat.stalkToFiber_germ (TopCat.continuousLocal X labels) region point member
+        (inclusion.app (op region) label)
     apply (isIso_iff_bijective _).mpr
     apply (Function.Bijective.of_comp_iff' evaluate.bijective _).mp
     constructor

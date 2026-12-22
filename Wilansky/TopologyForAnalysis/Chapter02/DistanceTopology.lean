@@ -47,7 +47,8 @@ theorem example_2_3_1_b : IsOpen (Ioo (0 : ℝ) 1) ∧
 abbrev OpenUnitIntervalCells := example_2_3_1_b
 
 theorem example_2_3_2 (n : ℕ+) :
-    DistanceTopology (dist : RealSpace n → RealSpace n → ℝ) = inferInstance := p035_l32
+    DistanceTopology (dist : RealSpace n → RealSpace n → ℝ) =
+      (inferInstance : TopologicalSpace (RealSpace n)) := p035_l32
 abbrev EuclideanTopology := example_2_3_2
 
 theorem theorem_2_3_1 [PseudoMetricSpace X] (x : X) (r : ℝ) : IsOpen (ball x r) := isOpen_ball

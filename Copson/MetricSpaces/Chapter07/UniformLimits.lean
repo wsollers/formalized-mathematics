@@ -156,7 +156,7 @@ theorem p109_l12 (x y a : X) : |dist x a - dist y a| ≤ dist x y :=
 abbrev DistanceToPointError := @p109_l12
 
 theorem p109_l13 {A : Set X} (_inhabited : A.Nonempty) : UniformContinuous (infDist · A) :=
-  lipschitz_infDist_pt.uniformContinuous
+  uniformContinuous_infDist_pt A
 abbrev DistanceToSetContinuousUniformly := @p109_l13
 
 variable {A : Set X} {f g : X → ℝ}

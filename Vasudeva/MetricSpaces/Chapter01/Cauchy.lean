@@ -53,7 +53,8 @@ theorem p051_l40 :
   have tends : Tendsto dyadic atTop (𝓝 1) := by
     have zero := (tendsto_pow_atTop_nhds_zero_of_lt_one
       (by norm_num : (0 : ℝ) ≤ 1/2) (by norm_num)).comp (tendsto_add_atTop_nat 1)
-    simpa [dyadic, Function.comp_def] using (tendsto_const_nhds (x := (1 : ℝ))).sub zero
+    change Tendsto (fun n : ℕ => 1 - (1/2 : ℝ)^(n+1)) atTop (𝓝 1)
+    simpa only [Function.comp_def, sub_zero] using (tendsto_const_nhds (x := (1 : ℝ))).sub zero
   refine ⟨fun m n order => ?_, tends.cauchySeq, tends⟩
   have smaller := pow_le_pow_of_le_one (by norm_num : (0 : ℝ) ≤ 1/2)
     (by norm_num) (Nat.add_le_add_right order 1)
@@ -70,7 +71,8 @@ theorem p052_l35 (n : ℕ) : 1/2 ≤ harmonicSum (2*n+1) - harmonicSum n := by
     (1 : ℝ)/2 = ∑ _i ∈ Finset.range (n+1), 1 / (2*((n : ℝ)+1)) := by
       simp; field_simp
     _ ≤ _ := Finset.sum_le_sum fun i member => by
-      have below : (i : ℝ) < n+1 := by exact_mod_cast Finset.mem_range.mp member
+      have below : (i : ℝ) ≤ n := by
+        exact_mod_cast Nat.le_of_lt_succ (Finset.mem_range.mp member)
       push_cast
       exact one_div_le_one_div_of_le (by positivity) (by linarith)
 abbrev DoubledHarmonicGap := p052_l35
@@ -101,7 +103,7 @@ theorem p053_l03 (n : ℕ) (t : UnitSegment) :
     rw [show t.val - ((n : ℝ)+1)*t.val / ((n : ℝ)+1+t.val) =
       t.val^2 / ((n : ℝ)+1+t.val) by field_simp; ring, abs_of_nonneg (by positivity)]
   refine ⟨formula, formula.le.trans ?_⟩
-  exact div_le_div₀ (by nlinarith [t.property.2]) zero_le_one (by positivity)
+  exact div_le_div₀ zero_le_one (pow_le_one₀ nonneg t.property.2) (by positivity)
     (le_add_of_nonneg_right nonneg)
 abbrev UniformRationalError := p053_l03
 
@@ -158,7 +160,7 @@ theorem p056_l46 {n : ℕ} [NeZero n] (u : Fin n → ℝ) :
     exact Finset.sum_le_sum fun i _ => by
       simpa [← sq] using mul_le_mul_of_nonneg_left (below i) (abs_nonneg (u i))
   · simpa using Finset.sum_le_card_nsmul (Finset.univ : Finset (Fin n)) (fun i => |u i|)
-      (⨆ i, |u i|) (fun i _ => le_ciSup (finite_range _).bddAbove i)
+      (⨆ i, |u i|) (fun i _ => le_ciSup (finite_range (fun j => |u j|)).bddAbove i)
   · rw [← Real.sqrt_sq_eq_abs]
     exact Real.sqrt_le_sqrt (Finset.single_le_sum (f := fun i => u i ^ 2)
       (fun _ _ => sq_nonneg _) (Finset.mem_univ i))
@@ -179,7 +181,8 @@ theorem p056_l94 {n : ℕ} (u : ℕ → Fin n → ℝ) (x : Fin n → ℝ) :
   have limit (v : Fin n → ℝ) :
       Tendsto (WithLp.toLp 2 ∘ u) atTop (𝓝 (WithLp.toLp 2 v)) ↔
       Tendsto (WithLp.toLp ∞ ∘ u) atTop (𝓝 (WithLp.toLp ∞ v)) :=
-    (example_1_3_3_ii _ _).trans (example_1_3_3_iii _ _).symm
+    (example_1_3_3_ii (WithLp.toLp 2 ∘ u) (WithLp.toLp 2 v)).trans
+      (example_1_3_3_iii (WithLp.toLp ∞ ∘ u) (WithLp.toLp ∞ v)).symm
   refine ⟨?_, limit x⟩
   rw [p051_l33, p051_l33]
   exact ⟨fun ⟨v, tends⟩ => ⟨_, (limit v.ofLp).mp tends⟩,

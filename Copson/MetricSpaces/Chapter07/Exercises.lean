@@ -132,7 +132,8 @@ abbrev GaussianImageNeedNotBeOpen := exercise_7_8_i
 theorem exercise_7_8_ii : ∃ F : Set ℝ, IsClosed F ∧ ¬ IsClosed (Gaussian '' F) := by
   refine ⟨univ, isClosed_univ, fun closed => ?_⟩
   have vanishes : Tendsto Gaussian atTop (𝓝 0) :=
-    Real.tendsto_exp_atBot.comp (tendsto_pow_atTop (by decide : (2 : ℕ) ≠ 0)).neg_atTop
+    Real.tendsto_exp_atBot.comp
+      (tendsto_neg_atTop_atBot.comp (tendsto_pow_atTop (by decide : (2 : ℕ) ≠ 0)))
   obtain ⟨x, _, zero⟩ := closed.mem_of_tendsto vanishes
     (Eventually.of_forall fun x => mem_image_of_mem _ (mem_univ x))
   exact (Real.exp_pos _).ne' zero
@@ -159,7 +160,7 @@ theorem exercise_7_10 {value : X → ℝ} {a : X} (opened : IsOpen A) (member : 
 abbrev PositivityPersistsOnBall := @exercise_7_10
 
 theorem exercise_7_11_i (_inhabited : A.Nonempty) : UniformContinuous (infDist · A) :=
-  lipschitz_infDist_pt.uniformContinuous
+  uniformContinuous_infDist_pt A
 abbrev UniformPointSetDistance := @exercise_7_11_i
 
 theorem exercise_7_11_ii (left : A.Nonempty) (right : B.Nonempty)
@@ -167,9 +168,11 @@ theorem exercise_7_11_ii (left : A.Nonempty) (right : B.Nonempty)
     let U := {x | infDist x A < infDist x B}
     let V := {x | infDist x B < infDist x A}
     IsOpen U ∧ IsOpen V ∧ A ⊆ U ∧ B ⊆ V ∧ Disjoint U V := by
-  refine ⟨isOpen_lt continuous_infDist_pt continuous_infDist_pt,
-    isOpen_lt continuous_infDist_pt continuous_infDist_pt, ?_, ?_,
-    disjoint_left.mpr fun _ smaller larger => lt_asymm smaller larger⟩
+  refine ⟨isOpen_lt (continuous_infDist_pt A) (continuous_infDist_pt B),
+    isOpen_lt (continuous_infDist_pt B) (continuous_infDist_pt A), ?_, ?_,
+    disjoint_left.mpr fun x smaller larger =>
+      lt_asymm (show infDist x A < infDist x B from smaller)
+        (show infDist x B < infDist x A from larger)⟩
   · intro x member
     change infDist x A < infDist x B
     rw [infDist_zero_of_mem member]
@@ -181,7 +184,7 @@ theorem exercise_7_11_ii (left : A.Nonempty) (right : B.Nonempty)
 abbrev NearerRegionsSeparate := @exercise_7_11_ii
 
 theorem exercise_7_11_iii (A B : Set X) : IsClosed {x | infDist x A = infDist x B} :=
-  isClosed_eq continuous_infDist_pt continuous_infDist_pt
+  isClosed_eq (continuous_infDist_pt A) (continuous_infDist_pt B)
 abbrev EquidistanceLocusClosed := @exercise_7_11_iii
 
 theorem exercise_7_12 {value : EuclideanSpace ℝ (Fin 2) → ℝ} (regular : Continuous value) :

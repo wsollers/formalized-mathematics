@@ -56,13 +56,13 @@ theorem p198_l04_open (reference : Planes ℝ n k) :
       push_neg at failure
       obtain ⟨x,inPlane,normal,nonzero⟩ := failure
       obtain ⟨frame,rfl⟩ := p100_l32 plane
-      let unit : ↥sphere := ⟨normalize x,Metric.mem_sphere_zero_iff_norm.mpr (norm_normalize nonzero)⟩
+      let unit : ↥sphere := ⟨normalize x,mem_sphere_zero_iff_norm.mpr (norm_normalize nonzero)⟩
       exact ⟨(frame,unit),⟨(frameSpan frame).val.starProjection_eq_self_iff.mpr
         ((frameSpan frame).val.smul_mem ‖x‖⁻¹ inPlane),(reference.valᗮ).smul_mem ‖x‖⁻¹ normal⟩,rfl⟩
     · rintro ⟨pair,⟨fixed,normal⟩,rfl⟩ transverse
       have zero := Submodule.disjoint_def.mp transverse (vector pair)
         ((read pair).val.starProjection_eq_self_iff.mp fixed) normal
-      have unit : ‖vector pair‖ = 1 := Metric.mem_sphere_zero_iff_norm.mp pair.2.property
+      have unit : ‖vector pair‖ = 1 := mem_sphere_zero_iff_norm.mp pair.2.property
       exact zero_ne_one ((norm_zero _).symm.trans ((congrArg norm zero).symm.trans unit))
   rw [← isClosed_compl_iff,complement]
   exact (p101_l04.continuous.comp continuous_fst).isClosedMap _ closed

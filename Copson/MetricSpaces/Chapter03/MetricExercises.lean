@@ -145,7 +145,9 @@ theorem exercise_3_10_i (A B : Set X) :
     IsOpen (nearer A B) ∧ IsOpen (nearer B A) ∧ Disjoint (nearer A B) (nearer B A) :=
   ⟨isOpen_lt (continuous_infDist_pt A) (continuous_infDist_pt B),
     isOpen_lt (continuous_infDist_pt B) (continuous_infDist_pt A),
-    disjoint_left.mpr fun _ first second => lt_asymm first second⟩
+    disjoint_left.mpr fun x first second =>
+      lt_asymm (show infDist x A < infDist x B from first)
+        (show infDist x B < infDist x A from second)⟩
 abbrev StrictDistanceRegionsDisjointOpen := @exercise_3_10_i
 
 theorem exercise_3_10_ii_counterexample :

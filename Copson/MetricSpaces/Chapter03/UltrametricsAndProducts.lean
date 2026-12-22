@@ -20,7 +20,9 @@ theorem exercise_3_20_i (distance : X → X → ℝ) (nonnegative : ∀ x y, 0 �
     refine ⟨separates, fun x y z => (strong y z x).trans ?_⟩
     rw [symmetric y x, symmetric z x]
     exact max_le (le_add_of_nonneg_right (nonnegative x z)) (le_add_of_nonneg_left (nonnegative x y))
-  refine ⟨laws, ⟨fun x y z => ?_⟩⟩
+  refine ⟨laws, ?_⟩
+  letI : MetricSpace X := metricOfLaws laws
+  refine ⟨fun x y z => ?_⟩
   change distance x z ≤ max (distance x y) (distance y z)
   rw [symmetric y z]
   exact strong x z y
