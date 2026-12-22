@@ -16,3 +16,4 @@ import Gallian.ContemporaryAbstractAlgebra.Chapter14.Ideals
 import Gallian.ContemporaryAbstractAlgebra.Chapter15.MapsAndFractions
 import Gallian.ContemporaryAbstractAlgebra.Chapter16.PolynomialDivision
 import Gallian.ContemporaryAbstractAlgebra.Chapter17.Irreducibility
+import Gallian.ContemporaryAbstractAlgebra.Chapter18.PrimeElements

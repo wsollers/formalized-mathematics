@@ -30,5 +30,6 @@ last chapter of each block. Imports are collected in the book root.
 | 15 | [Ring homomorphisms](Chapter15/MapsAndFractions.lean) | 295–306 | 14 | 2 | 91 |
 | 16 | [Polynomial rings](Chapter16/PolynomialDivision.lean) | 308–318 | 8 | 2 | 55 |
 | 17 | [Factorization of polynomials](Chapter17/Irreducibility.lean) | 320–335 | 6 | 3 | 71 |
-Total: 214 | 49 | 1557 (implemented, referenced, open).
-Next: chapter 18, PDF 337.
+| 18 | [Divisibility in integral domains](Chapter18/PrimeElements.lean) | 337–357 | 10 | 4 | 83 |
+Total: 224 | 53 | 1640 (implemented, referenced, open).
+Next: chapter 19, PDF 360.
