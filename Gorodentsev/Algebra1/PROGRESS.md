@@ -21,6 +21,7 @@ is claimed for an open item. See [the ledger](coverage/manifest.json) and
 | 9 | 221–244 | [Determinants](Chapter09/Determinants.lean) | 8 | 0 | 92 |
 | 10 | 245–268 | [EuclideanGeometry](Chapter10/EuclideanGeometry.lean) | 7 | 1 | 112 |
 | 11 | 269–294 | [ProjectiveCoordinates](Chapter11/ProjectiveCoordinates.lean) | 4 | 1 | 76 |
-| **Total** | |  | 80 | 13 | 1256 |
+| 12 | 295–323 | [Groups](Chapter12/Groups.lean) | 7 | 1 | 156 |
+| **Total** | |  | 87 | 14 | 1412 |
 
-Next: chapter 12, PDF 295.
+Next: chapter 13, PDF 324.

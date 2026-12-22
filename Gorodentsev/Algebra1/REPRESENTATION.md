@@ -52,3 +52,7 @@ Use the real inner product and its induced norm, not the sup norm on a product. 
 ## 11 · ProjectiveCoordinates
 
 `Projectivization` quotients nonzero representatives. Its equivalence with the book's lines is recorded explicitly. Finite projective counts are indexed by the dimension of the vector space, one higher than the projective dimension. Polynomial evaluation over infinite fields does not give injectivity over arbitrary finite fields.
+
+## 12 · Groups
+
+Group maps use the bundled type `G →* H`. The right regular action uses multiplication on the right by the inverse. Subgroup and element orders are expressed via `Nat.card` and `orderOf` with finiteness assumptions explicit.
