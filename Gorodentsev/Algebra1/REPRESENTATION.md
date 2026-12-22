@@ -28,3 +28,7 @@ Series and polynomials are distinct. `Polynomial.roots` records multiplicity. A 
 ## 5 · IdealTheory
 
 Ideal multiplication closure means membership in the ideal, not just the ambient ring. `IsNoetherianRing` packages finite generation in Mathlib. The statements about factorization separate the ambient integral domain from its unique-factorization instance. A commutative ring is not assumed nontrivial automatically.
+
+## 6 · Dimensions
+
+Unital scalar actions are `Module`; `Module.rank` is cardinal-valued, while dimension equalities in finite dimension use `Module.finrank`. The dimension identity does not require the ambient space to be finite. Congruence is explicitly subtraction into a submodule.
