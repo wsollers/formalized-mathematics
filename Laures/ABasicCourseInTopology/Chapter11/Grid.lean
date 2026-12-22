@@ -32,7 +32,7 @@ theorem p233_l26 (simplex : Grid.{u} m n _⦋m + n⦌) :
       ∀ index, (simplex.1 index).val + (simplex.2 index).val = index.val := by
   rw [nonDegenerate_max_dim_iff simplex rfl]
   exact ⟨fun equal index => congrArg Fin.val (DFunLike.congr_fun equal index),
-    fun rank => OrderHom.ext (fun index => Fin.ext (rank index))⟩
+    fun rank => DFunLike.ext _ _ (fun index => Fin.ext (rank index))⟩
 abbrev RankAlongMaximalChain := @p233_l26
 
 private def fromRanks (horizontal : Fin (m + n + 1) → ℕ)
@@ -96,9 +96,12 @@ theorem p233_l27 (chain : (Grid.{u} m n).nonDegenerate k) :
     Finset.le_sup (Finset.mem_univ index)
   have verticalBound : vertical index ≤ n := Nat.le_of_lt_succ (chain.val.2 index).isLt
   have through : walk (rank index) = horizontal index := by
-    unfold lower at floor
-    unfold walk
-    omega
+    have leftBound : (rank index).val - n ≤ horizontal index := by omega
+    have lowerBound : horizontal index ≤ lower (rank index) index := by
+      unfold lower
+      exact le_min le_rfl (by omega)
+    exact le_antisymm (max_le leftBound ceiling)
+      ((lowerBound.trans floor).trans (le_max_right _ _))
   exact Prod.ext (Fin.ext through) (Fin.ext (show
     (rank index).val - walk (rank index) = vertical index by omega))
 abbrev ExtendGridChain := @p233_l27
@@ -136,17 +139,20 @@ private lemma prefixRank (chain : Maximal.{u} m n) (time : Fin (m + n + 1)) :
   have ranks := (RankAlongMaximalChain chain.val).mp chain.property
   induction time using Fin.induction with
   | zero =>
-    have := ranks 0
-    simp [movesBefore]
-    omega
+    have start := ranks 0
+    rw [Fin.val_zero] at start
+    exact (Nat.count_zero _).trans (Nat.eq_zero_of_add_eq_zero_right start).symm
   | succ index previous =>
     have left := ranks index.castSucc
     have right := ranks index.succ
-    have increasing := SSet.stdSimplex.monotone_apply chain.val.1 index.castSucc_le_succ
-    have other := SSet.stdSimplex.monotone_apply chain.val.2 index.castSucc_le_succ
-    simp only [Fin.val_succ, moveStep, horizontalSteps, Finset.mem_filter, Finset.mem_univ,
-      true_and]
-    unfold horizontalSteps at previous
+    have increasing : (chain.val.1 index.castSucc).val ≤ (chain.val.1 index.succ).val :=
+      SSet.stdSimplex.monotone_apply chain.val.1 index.castSucc_le_succ
+    have other : (chain.val.2 index.castSucc).val ≤ (chain.val.2 index.succ).val :=
+      SSet.stdSimplex.monotone_apply chain.val.2 index.castSucc_le_succ
+    rw [Fin.val_castSucc] at left previous
+    rw [Fin.val_succ] at right
+    rw [Fin.val_succ, moveStep, previous]
+    simp only [horizontalSteps, Finset.mem_filter, Finset.mem_univ, true_and, Fin.lt_def]
     split <;> omega
 
 def p233_l32 (m n : ℕ) :
@@ -161,17 +167,15 @@ def p233_l32 (m n : ℕ) :
     let walk (time : Fin (m + n + 1)) := movesBefore steps.val time.val
     have progress (a b : Fin (m + n + 1)) (ordered : a ≤ b) :
         walk a ≤ walk b ∧ walk b + a.val ≤ walk a + b.val := by
-      induction b using Fin.induction with
-      | zero =>
-        obtain rfl : a = 0 := by omega
-        exact ⟨le_rfl, le_rfl⟩
-      | succ index previous =>
-        by_cases same : a = index.succ
-        · subst a; exact ⟨le_rfl, le_rfl⟩
-        have earlier := previous (by omega)
-        have next : walk index.succ = walk index.castSucc +
-            if index ∈ steps.val then 1 else 0 := moveStep _ _
-        split at next <;> omega
+      let moved := fun position => position ∈ steps.val.image Fin.val
+      have orderedValues : a.val ≤ b.val := ordered
+      refine ⟨Nat.count_monotone moved orderedValues, ?_⟩
+      have decompose : walk b = walk a +
+          Nat.count (fun position => moved (a.val + position)) (b.val - a.val) := by
+        simpa only [Nat.add_sub_of_le orderedValues] using
+          Nat.count_add moved a.val (b.val - a.val)
+      have bound := Nat.count_le (fun position => moved (a.val + position)) (n := b.val - a.val)
+      omega
     refine fromRanks walk (fun time => ?_) progress
     have first : walk 0 = 0 := Nat.count_zero _
     have last : walk (Fin.last _) = m := (moveTotal _).trans steps.property
@@ -180,14 +184,15 @@ def p233_l32 (m n : ℕ) :
     simp only [Fin.val_last] at finish
     omega
   left_inv chain := by
-    apply nonDegenerate_ext₁
+    refine nonDegenerate_ext₁ ?_ rfl
     apply SSet.stdSimplex.ext
     exact fun index => Fin.ext (prefixRank chain index)
   right_inv steps := by
     apply Subtype.ext
     ext index
-    rw [horizontalSteps, Finset.mem_filter, Finset.mem_univ, true_and]
-    change movesBefore steps.val index.val < movesBefore steps.val (index.val + 1) ↔ _
+    change index ∈ Finset.univ.filter (fun position : Fin (m + n) =>
+      movesBefore steps.val position.val < movesBefore steps.val (position.val + 1)) ↔ index ∈ steps.val
+    rw [Finset.mem_filter, Finset.mem_univ, true_and]
     rw [moveStep]
     split <;> simp_all
 abbrev StaircaseEncoding := p233_l32
@@ -204,10 +209,11 @@ theorem figure_11_2 :
       (count : movesBefore positions.val index.val = horizontal.val)
       (rank : horizontal.val + vertical.val = index.val) :
       objEquiv chain.val index = (horizontal, vertical) := by
-    have prefix := prefixRank chain index
-    rw [steps, count] at prefix
+    have horizontalRank := prefixRank chain index
+    rw [steps, count] at horizontalRank
     have total := (RankAlongMaximalChain chain.val).mp chain.property index
-    exact Prod.ext (Fin.ext prefix.symm) (Fin.ext (show (chain.val.2 index).val = _ by omega))
+    exact Prod.ext (Fin.ext horizontalRank.symm)
+      (Fin.ext (show (chain.val.2 index).val = vertical.val by omega))
   exact ⟨chain, steps, point 0 0 0 (by decide) rfl, point 1 1 0 (by decide) rfl,
     point 3 1 2 (by decide) rfl, point 5 2 3 (by decide) rfl⟩
 abbrev IllustratedStaircase := figure_11_2
@@ -224,11 +230,12 @@ theorem p233_l41 :
       (objEquiv chain.val 1 = (1,0) ∨ objEquiv chain.val 1 = (0,1)) := by
   refine ⟨NumberOfMaximalChains 1 1, fun chain => ?_⟩
   have rank := (RankAlongMaximalChain chain.val).mp chain.property
-  have start := rank 0
-  have middle := rank 1
-  have finish := rank 2
-  simp only [Prod.ext_iff, objEquiv_apply_fst, objEquiv_apply_snd]
-  omega
+  have start : ∀ a b : Fin 2, a.val + b.val = 0 → (a,b) = (0,0) := by decide
+  have middle : ∀ a b : Fin 2, a.val + b.val = 1 → (a,b) = (1,0) ∨ (a,b) = (0,1) := by decide
+  have finish : ∀ a b : Fin 2, a.val + b.val = 2 → (a,b) = (1,1) := by decide
+  exact ⟨start (chain.val.1 0) (chain.val.2 0) (rank 0),
+    finish (chain.val.1 2) (chain.val.2 2) (rank 2),
+    middle (chain.val.1 1) (chain.val.2 1) (rank 1)⟩
 abbrev SquareTriangulation := p233_l41
 
 theorem p233_l28_counterexample :
@@ -248,13 +255,16 @@ theorem p233_l30_counterexample :
     apply Subtype.ext
     apply Subtype.ext
     apply objEquiv.injective
-    apply OrderHom.ext
+    apply DFunLike.ext
     intro index
     fin_cases index
     · exact (SquareTriangulation.2 first.val).1.trans (SquareTriangulation.2 second.val).1.symm
     · exact first.property.trans second.property.symm
     · exact (SquareTriangulation.2 first.val).2.1.trans (SquareTriangulation.2 second.val).2.1.symm
-  exact Nat.card_le_one_iff_subsingleton.mpr inferInstance
+  rcases isEmpty_or_nonempty {chain : Maximal.{u} 1 1 // objEquiv chain.val 1 = (1,0)} with
+    empty | ⟨chain⟩
+  · simp
+  · exact (Nat.card_of_subsingleton chain).le
 abbrev ExteriorSideHasAtMostOneCompletion := p233_l30_counterexample
 
 def p234_l06 (chain : Maximal.{u} m n) :

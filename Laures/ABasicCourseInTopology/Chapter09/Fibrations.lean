@@ -79,17 +79,25 @@ def p209_l17 (base : X) :
   continuous_invFun := continuous_subtype_val.snd.subtype_mk _
 abbrev BasedPathPullback := @p209_l17
 
+private def shortenPath (base : X) (pair : I × StartingAt base) : StartingAt base :=
+  ⟨⟨fun time => pair.2.val (pair.1 * time),
+    pair.2.val.continuous.comp (continuous_const.mul continuous_id)⟩,
+    (congrArg pair.2.val (mul_zero pair.1)).trans pair.2.property⟩
+
 def example_9_5_10_contraction (base : X) :
     (ContinuousMap.const (StartingAt base)
       (⟨ContinuousMap.const I base,rfl⟩ : StartingAt base)).Homotopy (ContinuousMap.id _) where
-  toFun pair := ⟨⟨fun time => pair.2.val (pair.1 * time),by fun_prop⟩,
-    by simpa using pair.2.property⟩
-  continuous_toFun := Continuous.subtype_mk (ContinuousMap.continuous_of_continuous_uncurry _
-    (by change Continuous (fun pair : (I × StartingAt base) × I =>
-          pair.1.2.val (pair.1.1 * pair.2)); fun_prop)) _
-  map_zero_left path := Subtype.ext (ContinuousMap.ext fun time => by
-    change path.val (0 * time) = base
-    rw [zero_mul,path.property])
+  toFun := shortenPath base
+  continuous_toFun := by
+    unfold shortenPath
+    apply Continuous.subtype_mk
+    apply ContinuousMap.continuous_of_continuous_uncurry
+    change Continuous (fun pair : (I × StartingAt base) × I =>
+      pair.1.2.val (pair.1.1 * pair.2))
+    exact continuous_eval.comp ((continuous_subtype_val.comp continuous_fst.snd).prodMk
+      (continuous_fst.fst.mul continuous_snd))
+  map_zero_left path := Subtype.ext (ContinuousMap.ext fun time =>
+    (congrArg path.val (zero_mul time)).trans path.property)
   map_one_left path := Subtype.ext (ContinuousMap.ext fun time => congrArg path.val (one_mul time))
 abbrev ShrinkBasedPaths := @example_9_5_10_contraction
 

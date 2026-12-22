@@ -25,7 +25,8 @@ abbrev EuclideanCoordinateTest := @example_3_1_13_i
 lemma continuousPair {u v : X → ℝ} (first : Continuous u) (second : Continuous v) :
     Continuous (fun x => (⟨u x, v x⟩ : ℂ)) := by
   have identity : (fun x => (⟨u x, v x⟩ : ℂ)) =
-      (fun x => (u x : ℂ) + v x * Complex.I) := by funext x; ext <;> simp
+      (fun x => (u x : ℂ) + v x * Complex.I) :=
+    funext fun x => (Complex.re_add_im (⟨u x, v x⟩ : ℂ)).symm
   rw [identity]
   exact (Complex.continuous_ofReal.comp first).add
     ((Complex.continuous_ofReal.comp second).mul continuous_const)

@@ -22,7 +22,7 @@ theorem planeMap {T : Type*} [TopologicalSpace T] {x y : T → ℝ}
     fin_cases i
     · exact first
     exact second
-  exact PiLp.continuous_toLp.comp coordinates
+  exact (PiLp.continuous_toLp 2 (fun _ : Fin 2 => ℝ)).comp coordinates
 
 theorem p215_l14 :
     ∃ f : C(unitInterval, Plane), f 0 = f 1 ∧ f 0 ≠ f ⟨1/3, by norm_num⟩ ∧

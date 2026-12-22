@@ -21,7 +21,10 @@ lemma rightArea (n : ℕ) : area (1/2) 1 (extendCurve (transition n)) (fun _ => 
     have inside : t ∈ UnitSegment := ⟨by linarith [member.1], member.2⟩
     have above : 1 ≤ steep n * (t - 1/2) + 1 := by
       linarith [mul_nonneg positive.le (sub_nonneg.mpr member.1)]
-    simp [extendCurve, projIcc_of_mem zero_le_one inside, transition, min_eq_left above]
+    change ‖extendCurve (transition n) t - 1‖ = 0
+    rw [extendCurve, projIcc_of_mem zero_le_one inside]
+    change ‖max 0 (min 1 (steep n * (t - 1/2) + 1)) - 1‖ = 0
+    rw [min_eq_left above, max_eq_right zero_le_one, sub_self, norm_zero]
   rw [integral_congr agrees, intervalIntegral.integral_zero]
 
 theorem p053_l69 (n : ℕ) : stepError (transition n) = 1 / (2 * steep n) := by

@@ -29,10 +29,10 @@ def homologyIso (e : X ≃ₕ Y) (k : ℕ) : singular X k ≅ singular Y k where
   inv := (homology k).map (TopCat.ofHom e.invFun)
   hom_inv_id := by
     rw [← Functor.map_comp,← TopCat.ofHom_comp,theorem_9_2 e.left_inv,
-      TopCat.ofHom_id,Functor.map_id]
+      TopCat.ofHom_id,CategoryTheory.Functor.map_id]
   inv_hom_id := by
     rw [← Functor.map_comp,← TopCat.ofHom_comp,theorem_9_2 e.right_inv,
-      TopCat.ofHom_id,Functor.map_id]
+      TopCat.ofHom_id,CategoryTheory.Functor.map_id]
 
 def retractEquiv {i : C(X,Y)} {r : C(Y,X)} (h : Function.LeftInverse r i)
     (H : (i.comp r).Homotopic (ContinuousMap.id Y)) : X ≃ₕ Y where
@@ -40,7 +40,6 @@ def retractEquiv {i : C(X,Y)} {r : C(Y,X)} (h : Function.LeftInverse r i)
   invFun := r
   left_inv := by
     rw [show r.comp i = ContinuousMap.id X from ContinuousMap.ext h]
-    exact .refl _
   right_inv := H
 
 theorem exercise_9_1 {A : Set X} (r : C(X,A)) (hr : Retraction A r)
@@ -51,8 +50,9 @@ theorem exercise_9_1 {A : Set X} (r : C(X,A)) (hr : Retraction A r)
       𝟙 (singular X k) := by
   constructor
   · rw [← Functor.map_comp,← TopCat.ofHom_comp,(p192_l34 A r).1 hr,
-      TopCat.ofHom_id,Functor.map_id]
-  · rw [← Functor.map_comp,← TopCat.ofHom_comp,theorem_9_2 H,TopCat.ofHom_id,Functor.map_id]
+      TopCat.ofHom_id,CategoryTheory.Functor.map_id]
+  · rw [← Functor.map_comp,← TopCat.ofHom_comp,theorem_9_2 H,
+      TopCat.ofHom_id,CategoryTheory.Functor.map_id]
 abbrev InclusionAndRetractionInverseInHomology := @exercise_9_1
 
 theorem theorem_9_5 {A : Set X} (h : DeformationRetract A) (k : ℕ) :

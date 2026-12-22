@@ -19,9 +19,9 @@ def commonLimits (F : Set (Set X)) := ⋂ A ∈ F, closure A
 def limitingGap (F : Set (Set X)) (x : X) := ⨆ A ∈ F, PointDistance x A
 
 theorem p083_l22 : Nest shrinkingIntervals ∧ ⋂₀ shrinkingIntervals = ∅ := by
-  refine ⟨⟨⟨_, 1, zero_lt_one, rfl⟩, ?_, ?_⟩, p296_l44.1⟩
+  refine ⟨⟨exercise_2_8_c.1, ?_, ?_⟩, p296_l44.1⟩
   · rintro _ ⟨r, positive, rfl⟩
-    exact nonempty_Ioo.mpr positive
+    exact nonempty_Ioo.mpr (mem_Ioi.mp positive)
   rintro _ ⟨r, _, rfl⟩ _ ⟨s, _, rfl⟩
   exact (le_total r s).imp (fun order _ member => ⟨member.1, member.2.trans_le order⟩)
     (fun order _ member => ⟨member.1, member.2.trans_le order⟩)

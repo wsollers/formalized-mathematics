@@ -102,7 +102,7 @@ theorem question_4_3_3_inter :
   have notOpen : ¬ IsOpen (⋂₀ C) := by
     rw [intersection, ← interior_eq_iff_isOpen, interior_singleton]
     simp
-  exact ⟨fun finite => notOpen (theorem_4_3_2_iv ⟨_, 1, zero_lt_one, rfl⟩ finite opened),
+  exact ⟨fun finite => notOpen (theorem_4_3_2_iv ⟨_, 1, mem_Ioi.mpr zero_lt_one, rfl⟩ finite opened),
     opened, intersection, by rw [intersection]; exact isClosed_singleton, notOpen⟩
 abbrev ShrinkingOpenIntervalsLoseOpenness := question_4_3_3_inter
 

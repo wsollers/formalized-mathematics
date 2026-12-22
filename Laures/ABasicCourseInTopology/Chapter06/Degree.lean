@@ -107,7 +107,7 @@ theorem theorem_6_4_8 (f g : CircleMaps) : Degree (f*g) = Degree f + Degree g :=
   obtain ⟨q,hq⟩ := hasLiftAround g
   have e : Lifts ((f*g).comp around) (p+q) := ContinuousMap.ext fun t =>
     (wrap_add (p t) (q t)).trans (congrArg₂ (· * ·) (DFunLike.congr_fun hp t) (DFunLike.congr_fun hq t))
-  apply Int.cast_injective (R := ℝ)
+  apply Int.cast_injective (α := ℝ)
   rw [Int.cast_add,p127_l24 _ _ e,p127_l24 _ _ hp,p127_l24 _ _ hq]
   simp only [ContinuousMap.add_apply]
   ring

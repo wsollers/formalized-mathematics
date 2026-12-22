@@ -140,7 +140,7 @@ theorem p060_l65 (u : ℕ → ℂ) (cauchy : CauchyIn chord (some ∘ u))
       nlinarith [Real.sqrt_nonneg (1 + ‖u m‖^2)]
     exact (div_lt_iff₀' (half_pos positive)).mp (far.trans_le size)
   exact ⟨N, fun n large => (example_1_2_2_xiii.triangle _ (some (u m)) none).trans_lt
-    (by simpa only [add_halves] using add_lt_add (close n large m later) near)⟩
+    (by simpa only [Function.comp_apply, add_halves] using add_lt_add (close n large m later) near)⟩
 abbrev UnboundedChordalCauchyLimit := p060_l65
 
 theorem p060_l92 {z w : ℂ} {M ε : ℝ} (first : ‖z‖ < M) (second : ‖w‖ < M)
@@ -157,8 +157,9 @@ theorem p060_l92 {z w : ℂ} {M ε : ℝ} (first : ‖z‖ < M) (second : ‖w�
   rw [← sq, Real.sq_sqrt (by positivity)] at upper
   have bottom := one_le_mul_of_one_le_of_one_le (lower z) (lower w)
   rw [(p041_l12 z w).1] at small ⊢
-  exact ⟨by linarith [((div_lt_iff₀ (zero_lt_one.trans_le bottom)).mp small).trans_le
-    (mul_le_mul_of_nonneg_left upper positive.le)], div_le_self (by positivity) bottom⟩
+  have scaled := ((div_lt_iff₀ (zero_lt_one.trans_le bottom)).mp small).trans_le
+    (mul_le_mul_of_nonneg_left upper positive.le)
+  exact ⟨by linarith only [scaled], div_le_self (by positivity) bottom⟩
 abbrev BoundedChordComparison := @p060_l92
 
 theorem p063_l18 {X : Type*} [MetricSpace X] (u v : Paths X) (m n : ℕ) :

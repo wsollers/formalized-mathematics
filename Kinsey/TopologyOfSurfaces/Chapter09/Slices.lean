@@ -62,7 +62,6 @@ theorem theorem_9_5_simplicial {A : Set X} [CompactSpace A] (K : Frame A) (L : F
   let i := inclusion A
   have e : (r.comp i).Homotopic (ContinuousMap.id A) := by
     rw [show r.comp i = ContinuousMap.id A from (p192_l34 A r).1 hr]
-    exact .refl _
   have left : (induced L K r.continuous j).comp (induced K L i.continuous j) =
       LinearMap.id := by
     rw [← corollary_8_20]

@@ -19,9 +19,9 @@ def definition_9_2_4_over (p : X → B) (q : Y → B) (arrow : PrincipalArrow G 
   ∀ point, q (arrow.val point) = p point
 abbrev OverIdentity := @definition_9_2_4_over
 
-structure PrincipalObject (G : Type*) [Group G] [TopologicalSpace G] where
-  total : GSpace G
-  base : Type*
+structure PrincipalObject.{g,t,b} (G : Type g) [Group G] [TopologicalSpace G] where
+  total : GSpace.{g,t} G
+  base : Type b
   [topology : TopologicalSpace base]
   projection : total.carrier → base
   principal : Principal G projection
@@ -123,13 +123,14 @@ theorem theorem_9_2_5 (source : Principal G p) (target : Principal G q)
       continuousAt_id same).smul continuousOrigin).congr ?_
     filter_upwards [same] with point projects
     apply bijective.1
-    rw [arrow.property,target.divide projects]
-    exact (equivalence.apply_symm_apply point).symm
+    exact (arrow.property (target.division (arrow.val (origin point)) point) (origin point)).trans
+      ((target.divide projects).trans (equivalence.apply_symm_apply point).symm)
   refine ⟨⟨⟨equivalence.symm,continuousInverse⟩,?_⟩,?_,equivalence.symm_apply_apply,equivalence.apply_symm_apply⟩
   · intro g point
     apply equivalence.injective
-    rw [equivalence.apply_symm_apply]
-    exact ((arrow.property g _).trans (congrArg (g • ·) (equivalence.apply_symm_apply point))).symm
+    exact (equivalence.apply_symm_apply (g • point)).trans
+      ((arrow.property g (equivalence.symm point)).trans
+        (congrArg (g • ·) (equivalence.apply_symm_apply point))).symm
   · intro point
     exact (over (equivalence.symm point)).symm.trans (congrArg q (equivalence.apply_symm_apply point))
 abbrev PrincipalArrowIsomorphism := @theorem_9_2_5

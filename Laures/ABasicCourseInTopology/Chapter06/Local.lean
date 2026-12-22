@@ -18,9 +18,7 @@ theorem p118_l12 : LocallyPathConnectedSpace X ↔
     constructor
     intro x
     rw [hasBasis_self]
-    intro U hu
-    obtain ⟨V,hv,hc,hs⟩ := h x U hu
-    exact ⟨V,⟨hv,hc⟩,hs⟩
+    exact h x
 abbrev LocallyJoinedCriterion := @p118_l12
 
 theorem p118_l16 {n : ℕ} {U : Set (Rn n)} (h : IsOpen U) : LocallyPathConnectedSpace U :=
@@ -38,7 +36,7 @@ theorem p118_l17 {n : ℕ} (h : ∀ x : X, ∃ V ∈ 𝓝 x, ∃ U : Set (Rn n),
   obtain ⟨A,ha,hc,hs⟩ := p118_l12.mp ‹LocallyPathConnectedSpace V› v _
     (continuous_subtype_val.continuousAt.preimage_mem_nhds hw)
   have hn := IsEmbedding.subtypeVal.isInducing.image_mem_nhdsWithin ha
-  rw [Subtype.range_val, nhdsWithin_of_mem hv] at hn
+  rw [Subtype.range_val, nhdsWithin_eq_nhds.mpr hv] at hn
   exact ⟨_,hn,hc.image continuous_subtype_val,image_subset_iff.mpr hs⟩
 abbrev LocallyEuclideanSpaces := @p118_l17
 
@@ -70,7 +68,7 @@ theorem p118_l16_notlocal : ¬ LocallyPathConnectedSpace Comb := by
   let o : Comb := ⟨(0,1),Or.inl (Or.inl rfl)⟩
   let W : Set Comb := {p | 0 < p.val.2}
   have ho : IsOpen W := isOpen_lt continuous_const continuous_subtype_val.snd
-  obtain ⟨V,hv,hc,hs⟩ := p118_l12.mp h o W (ho.mem_nhds zero_lt_one)
+  obtain ⟨V,hv,hc,hs⟩ := p118_l12.mp h o W (ho.mem_nhds (show (0 : ℝ) < 1 from zero_lt_one))
   let p : ℕ → Comb := fun n => ⟨(1 / (n + 1 : ℝ),1),Or.inl (Or.inr ⟨n,rfl⟩)⟩
   have hp : Tendsto p atTop (𝓝 o) := tendsto_subtype_rng.mpr
     (tendsto_one_div_add_atTop_nhds_zero_nat.prodMk_nhds tendsto_const_nhds)
@@ -131,8 +129,10 @@ theorem figure_6_2_cc [Uncountable X] (h : ∀ S : Set X, IsOpen S ↔ S = ∅ �
       rw [← isClosed_compl_iff,show {t | p t = x}ᶜ = p ⁻¹' (range p \ {x}) by
         ext t; simp [mem_range_self]]
       exact (closed _ (hr.mono diff_subset)).preimage p.continuous
-    exact hne (p.target.symm.trans (show p 1 = x from (c.eq_univ ⟨0,p.source⟩).symm ▸
-      mem_univ (1 : I))).symm
+    have endpoint : (1 : I) ∈ {t | p t = x} := by
+      rw [c.eq_univ ⟨0,p.source⟩]
+      exact mem_univ _
+    exact hne (p.target.symm.trans endpoint).symm
 abbrev CocountableConnectivity := @figure_6_2_cc
 
 end Laures.ABasicCourseInTopology.Chapter06

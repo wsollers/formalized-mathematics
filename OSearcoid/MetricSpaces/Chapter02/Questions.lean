@@ -86,7 +86,8 @@ theorem exercise_2_3 : IsLUB lowerInterval firstUpper ∧
       (fun y member => by
         rw [Real.dist_eq, Real.dist_eq]
         exact (by norm_num; linarith [member.2] : |(4 : ℝ) - 1| ≤ 4 - y).trans (le_abs_self _))
-    simpa [PointDistance, definition_2_2_1, Real.dist_eq] using nearest
+    refine nearest.trans ?_
+    norm_num [Real.dist_eq]
   exact ⟨lub, gap, by rw [gap]; norm_num⟩
 abbrev SubspaceSupremumThreeUnitsAway := exercise_2_3
 
@@ -94,7 +95,7 @@ theorem exercise_2_4 :
     ∃ (x : ℝ) (A B : Set ℝ), A.Nonempty ∧ B.Nonempty ∧ A ⊆ B ∧ (B \ A).Nonempty ∧
       (PointDistance x B : EReal) + Diameter (B \ A) < (PointDistance x A : EReal) := by
   have remainder : ({0, 1} : Set ℝ) \ {1} = {0} := by
-    ext y; simp; grind
+    ext y; simp
   refine ⟨0, {1}, {0, 1}, ⟨1, rfl⟩, ⟨0, by simp⟩, by simp,
     ⟨0, by simp⟩, ?_⟩
   rw [remainder, example_2_1_2_singleton, p045_l41 (by simp : (0 : ℝ) ∈ ({0, 1} : Set ℝ)),
@@ -141,18 +142,19 @@ theorem p296_l44 : ⋂₀ shrinkingIntervals = ∅ ∧
   constructor
   · refine eq_empty_of_forall_notMem fun x member => ?_
     have first := sInter_subset_of_mem
-      (show Ioo (0 : ℝ) 1 ∈ shrinkingIntervals from ⟨1, zero_lt_one, rfl⟩) member
+      (show Ioo (0 : ℝ) 1 ∈ shrinkingIntervals from ⟨1, mem_Ioi.mpr zero_lt_one, rfl⟩) member
     exact (lt_irrefl x) (sInter_subset_of_mem
-      (show Ioo 0 x ∈ shrinkingIntervals from ⟨x, first.1, rfl⟩) member).2
+      (show Ioo 0 x ∈ shrinkingIntervals from ⟨x, mem_Ioi.mpr first.1, rfl⟩) member).2
   apply mem_sInter.mpr
   rintro _ ⟨_, ⟨r, positive, rfl⟩, rfl⟩
+  rw [mem_Ioi] at positive
   rw [theorem_2_6_4_i (by simp : (0 : ℝ) ∉ Ioo 0 r)]
   exact mem_closure_iff_infEDist_zero.mp ((isGLB_Ioo positive).mem_closure (nonempty_Ioo.mpr positive))
 abbrev ShrinkingIntervalsLoseCommonLimit := p296_l44
 
 theorem exercise_2_8_c : shrinkingIntervals.Nonempty ∧
     AccumulationPoints (⋂₀ shrinkingIntervals) ⊂ ⋂₀ (AccumulationPoints '' shrinkingIntervals) := by
-  refine ⟨⟨_, 1, zero_lt_one, rfl⟩, exercise_2_8_a _, fun reverse => ?_⟩
+  refine ⟨⟨_, 1, mem_Ioi.mpr zero_lt_one, rfl⟩, exercise_2_8_a _, fun reverse => ?_⟩
   have impossible := reverse p296_l44.2
   rw [p296_l44.1, exercise_2_6 finite_empty] at impossible
   exact impossible
@@ -162,24 +164,27 @@ theorem p296_l50 : ⋃₀ shiftedRays = Ioi 0 ∧ (0 : ℝ) ∈ AccumulationPoin
     (0 : ℝ) ∉ ⋃₀ (AccumulationPoints '' shiftedRays) := by
   have union : ⋃₀ shiftedRays = Ioi 0 := by
     ext x
+    rw [mem_Ioi]
     constructor
     · rintro ⟨_, ⟨r, positive, rfl⟩, above⟩
-      exact lt_trans positive above
+      exact (mem_Ioi.mp positive).trans (mem_Ioi.mp above)
     intro above
-    exact ⟨Ioi (x / 2), ⟨x / 2, half_pos above, rfl⟩, half_lt_self above⟩
+    exact ⟨Ioi (x / 2), ⟨x / 2, mem_Ioi.mpr (half_pos above), rfl⟩,
+      mem_Ioi.mpr (half_lt_self above)⟩
   refine ⟨union, ?_, ?_⟩
   · rw [union, theorem_2_6_4_i (by simp : (0 : ℝ) ∉ Ioi 0)]
     apply mem_closure_iff_infEDist_zero.mp
     simp [closure_Ioi]
   rintro ⟨_, ⟨_, ⟨r, positive, rfl⟩, rfl⟩, limit⟩
   have closed := mem_closure_iff_infEDist_zero.mpr ((theorem_2_6_4_iii _ _).mp limit).2
-  rw [closure_Ioi] at closed
-  exact (not_le.mpr positive) closed
+  rw [closure_Ioi, mem_Ici] at closed
+  exact (mem_Ioi.mp positive).not_ge closed
 abbrev ShiftedRaysAcquireNewLimit := p296_l50
 
 theorem exercise_2_8_d : shiftedRays.Nonempty ∧
     ⋃₀ (AccumulationPoints '' shiftedRays) ⊂ AccumulationPoints (⋃₀ shiftedRays) :=
-  ⟨⟨_, 1, zero_lt_one, rfl⟩, exercise_2_8_b _, fun reverse => p296_l50.2.2 (reverse p296_l50.2.1)⟩
+  ⟨⟨_, 1, mem_Ioi.mpr zero_lt_one, rfl⟩, exercise_2_8_b _,
+    fun reverse => p296_l50.2.2 (reverse p296_l50.2.1)⟩
 abbrev StrictAccumulationOfUnion := exercise_2_8_d
 
 theorem exercise_2_12 (S : Set ℝ) (x : ℝ) : {s | Nearest x S s}.encard ≤ 2 := by

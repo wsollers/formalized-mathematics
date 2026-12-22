@@ -164,7 +164,8 @@ theorem p074_l17 : ¬ IsClosed sineGraph ∧ ¬ IsClosed puncturedSineGraph ∧
   have extra := example_3_3_5_axis (show (0 : Plane) ∈ axisSegment by
     norm_num [axisSegment])
   refine ⟨fun closed => extra.2 (closed.frontier_subset extra.1), ?_,
-    frontier_subset_iff_isClosed.mp ?_, p074_l15 ?_⟩
+    frontier_subset_iff_isClosed.mp ?_,
+    p074_l15 (f := fun x : {x : ℝ // x ≠ 0} => Real.sin (1 / x.val)) ?_⟩
   · intro closed
     have subset : sineGraph ⊆ puncturedSineGraph := fun _ member => ⟨member.1.ne', member.2⟩
     have impossible := closure_minimal subset closed (frontier_subset_closure extra.1)

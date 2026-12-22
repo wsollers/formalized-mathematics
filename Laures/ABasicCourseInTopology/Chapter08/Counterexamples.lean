@@ -3,6 +3,7 @@ import Laures.ABasicCourseInTopology.Chapter06.Lifting
 import Laures.ABasicCourseInTopology.Chapter04.SeparationExamples
 import Laures.ABasicCourseInTopology.Chapter04.OnePoint
 import Mathlib.Analysis.Complex.CoveringMap
+import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.RingTheory.RootsOfUnity.Complex
 
 noncomputable section
@@ -56,7 +57,7 @@ abbrev positiveTurn : Ioi (0 : ℝ) → Circle := Wrap ∘ Subtype.val
 theorem exercise_8_1_127 : ¬ Covering positiveTurn := by
   intro assumedCovering
   let descendingPath : C(I,ℝ) := ⟨fun t => 1 - t.val,by fun_prop⟩
-  let startPoint : Ioi (0 : ℝ) := ⟨1,zero_lt_one⟩
+  let startPoint : Ioi (0 : ℝ) := ⟨1,mem_Ioi.mpr zero_lt_one⟩
   obtain ⟨positiveLift,⟨projectsToPath,startsAtOne⟩,_⟩ := p170_l20 assumedCovering (Wrap.comp descendingPath) startPoint (by simp [descendingPath,startPoint,positiveTurn])
   have uniqueRealLift := figure_6_6.eq_of_comp_eq (continuous_subtype_val.comp positiveLift.continuous)
     descendingPath.continuous projectsToPath 0 (by simp [descendingPath,startsAtOne,startPoint])

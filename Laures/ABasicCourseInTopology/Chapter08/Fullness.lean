@@ -48,7 +48,7 @@ theorem p177_l30 {X : Type*} [TopologicalSpace X] {p : X → B} (coveringMap : C
   obtain ⟨A,smallerNeighborhood,pathConnected,contained⟩ := p118_l12.mp ‹LocallyPathConnectedSpace V›
     ⟨x,mem_of_mem_nhds chartNeighborhood⟩ _ (continuous_subtype_val.continuousAt.preimage_mem_nhds neighborhood)
   have imageNeighborhood := IsEmbedding.subtypeVal.isInducing.image_mem_nhdsWithin smallerNeighborhood
-  rw [Subtype.range_val,nhdsWithin_of_mem chartNeighborhood] at imageNeighborhood
+  rw [Subtype.range_val,nhdsWithin_eq_nhds.mpr chartNeighborhood] at imageNeighborhood
   exact ⟨_,imageNeighborhood,pathConnected.image continuous_subtype_val,image_subset_iff.mpr contained⟩
 abbrev LocalPathsUpstairs := @p177_l30
 

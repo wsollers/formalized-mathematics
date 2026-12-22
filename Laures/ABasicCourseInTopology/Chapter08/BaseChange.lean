@@ -30,7 +30,7 @@ lemma reversePullbackTransport (coveringMap : Covering p) (homotopy : f.Homotopy
     (coveringMap.eq_liftPath_iff' _).mpr ⟨funext fun t => congrFun (coveringMap.liftPath_lifts ..) (reverseTime t),
       by simp [reverseTime]⟩
   apply Subtype.ext
-  apply Prod.ext rfl
+  refine Prod.ext rfl ?_
   change coveringMap.liftPath (basePath.comp reverseTime) (liftedPath 1) reverseStart 1 = z.val.2
   rw [← reverseLift,ContinuousMap.comp_apply,show reverseTime 1 = 0 from unitInterval.symm_one]
   exact coveringMap.liftPath_zero ..

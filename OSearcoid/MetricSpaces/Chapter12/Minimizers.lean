@@ -169,7 +169,7 @@ theorem p236_l35 (nearest : definition_7_11_2 X) (distinct : a ≠ b)
     apply p236_l23 distinct
     rw [ENNReal.coe_add, show (m : ℝ≥0∞) = pathInfimum a b from ENNReal.coe_toNNReal finite]
     exact ENNReal.lt_add_right finite (by exact_mod_cast δ.property.ne')
-  let one : Ioi (0 : ℝ≥0) := ⟨1, zero_lt_one⟩
+  let one : Ioi (0 : ℝ≥0) := ⟨1, mem_Ioi.mpr zero_lt_one⟩
   letI : Nonempty (Ioi (0 : ℝ≥0)) := ⟨one⟩
   obtain ⟨f, all⟩ := IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed family
     (fun δ ε => ⟨min δ ε, ordered (min_le_left _ _), ordered (min_le_right _ _)⟩)

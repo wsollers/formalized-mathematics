@@ -35,8 +35,11 @@ def gluedSimplex (n : ℕ) : Glued (Δ[n] : SSet.{u}) ≃ₜ GeometricSimplex n 
     induction point using Quot.ind with
     | _ piece =>
       obtain ⟨⟨degree, simplex⟩, weights⟩ := piece
-      exact (chart_reindex (X := Δ[n]) (SSet.stdSimplex.objEquiv simplex)
+      have reindexed := (chart_reindex (X := Δ[n]) (SSet.stdSimplex.objEquiv simplex)
         (SSet.stdSimplex.objEquiv.symm (𝟙 ⦋n⦌)) weights).symm
+      rw [SSet.stdSimplex.map_objEquiv_symm, Quiver.Hom.unop_op, Category.comp_id,
+        Equiv.symm_apply_apply] at reindexed
+      exact reindexed
   right_inv weights := stdSimplex.map_id_apply weights
   continuous_toFun := (barycentricProjection n).continuous
   continuous_invFun := (chart _).continuous
@@ -62,7 +65,7 @@ abbrev RealizedCellAttachments := exercise_11_2_175_cells
 theorem p233_l09 (X : SSet.{u}) :
     (⨆ n, SkeletonThrough X n) = ⊤ ∧
     Nonempty ((SSet.relativeCellComplex X).Cells ≃ X.N) := by
-  refine ⟨?_, ⟨SSet.relativeCellComplexCellsEquiv X⟩⟩
+  refine ⟨?_, ⟨SSet.relativeCellComplexCellsEquiv (X := X)⟩⟩
   apply top_unique
   rw [← X.iSup_skeleton]
   exact iSup_le (fun n => le_iSup_of_le n (X.skeleton.monotone (Nat.le_succ n)))

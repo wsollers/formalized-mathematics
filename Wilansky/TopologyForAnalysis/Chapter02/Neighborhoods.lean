@@ -94,9 +94,11 @@ abbrev ZeroDistanceToNonemptySet := @example_2_5_1_corrected
 theorem lemma_2_5_1 (first second : TopologicalSpace X) :
     first ≤ second ↔ ∀ S, closure[first] S ⊆ closure[second] S := by
   refine ⟨fun finer _ => closure.mono finer, fun smaller U opened => ?_⟩
+  have complementBound : closure[second] Uᶜ ⊆ Uᶜ := by
+    letI := second
+    exact opened.isClosed_compl.closure_subset
   letI := first
-  exact isClosed_compl_iff.1 (isClosed_of_closure_subset
-    ((smaller Uᶜ).trans opened.isClosed_compl.closure_subset))
+  exact isClosed_compl_iff.1 (isClosed_of_closure_subset ((smaller Uᶜ).trans complementBound))
 abbrev RefinementByClosures := @lemma_2_5_1
 
 theorem theorem_2_5_3 (first second : TopologicalSpace X) :

@@ -60,12 +60,12 @@ theorem p055_l05 : Irrational (Real.exp 1) := by
     exact lt_of_lt_of_le (lt_add_of_pos_right sum (by positivity)) bound
   have upper : Real.exp 1 < sum + 1/(n.factorial : ℝ) := by
     have estimate := Real.exp_bound' zero_le_one le_rfl (Nat.succ_pos n)
-    simp only [one_pow, one_mul, Nat.factorial_succ, Nat.cast_mul, Nat.cast_add,
-      Nat.cast_one] at estimate
+    simp only [one_pow, one_mul, Nat.factorial_succ, Nat.cast_mul, Nat.cast_succ,
+      Nat.cast_add, Nat.cast_one] at estimate
     apply estimate.trans_lt
     apply add_lt_add_right
     field_simp
-    nlinarith
+    nlinarith only [realLarge, sq_nonneg (n : ℝ)]
   have between : (0 : ℝ) < (n.factorial : ℝ) * Real.exp 1 - n.factorial * sum ∧
       (n.factorial : ℝ) * Real.exp 1 - n.factorial * sum < 1 := by
     constructor

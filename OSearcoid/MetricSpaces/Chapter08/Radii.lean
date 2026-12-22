@@ -124,7 +124,7 @@ theorem p144_l50_counterexample : ¬ AntitoneOn
   intro reverse
   have identity (ε : ℝ) (positive : 0 < ε) : sSup (GoodRadii (id : ℝ → ℝ) 0 ε) = ε :=
     (p145_l14 isometry_id positive ⟨ε, by simp [Real.dist_eq, abs_of_pos positive]⟩).csSup_eq
-  have bad := reverse (show (1 : ℝ) ∈ Ioi 0 from zero_lt_one)
+  have bad := reverse (show (1 : ℝ) ∈ Ioi 0 from mem_Ioi.mpr zero_lt_one)
     (show (2 : ℝ) ∈ Ioi 0 by norm_num) (by norm_num)
   rw [identity _ zero_lt_one, identity _ (by norm_num)] at bad
   norm_num at bad

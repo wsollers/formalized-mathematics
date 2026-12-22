@@ -115,7 +115,7 @@ theorem p234_l22_cover (first : GeometricSimplex m) (second : GeometricSimplex n
   obtain ⟨chain, inclusion, agrees⟩ := ExtendGridChain face
   let restriction := SimplexCategory.Hom.mk inclusion.toOrderHom
   have factor : (Grid m n).map restriction.op chain.val = face.val :=
-    objEquiv.injective (OrderHom.ext agrees)
+    objEquiv.injective (DFunLike.ext _ _ agrees)
   refine ⟨chain, stdSimplex.map inclusion original, ?_⟩
   change gridProjection m n (chart chain.val (stdSimplex.map restriction.toOrderHom original)) = _
   rw [← chart_reindex restriction chain.val, factor]

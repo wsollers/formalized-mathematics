@@ -218,7 +218,7 @@ theorem example_8_8_3 : Continuous (fun x : Plane => (!₂[x 1,x 0] : Plane)) :=
   have coordinates : Continuous (fun x : Plane => ![x 1,x 0]) := by
     apply continuous_pi
     intro i; fin_cases i <;> simp <;> fun_prop
-  exact PiLp.continuous_toLp.comp coordinates
+  exact (PiLp.continuous_toLp 2 (fun _ : Fin 2 => ℝ)).comp coordinates
 abbrev ReflectionAcrossTheDiagonalIsContinuous := example_8_8_3
 
 theorem p157_l13 {f : ℝ → ℝ} (injective : Function.Injective f) :

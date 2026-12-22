@@ -34,10 +34,11 @@ theorem exercise_7_13 : IsEmpty (Icc (-1 : ℝ) 1 ≃ₜ closedBall (0 : ℂ) 1)
   let boundary : Circle → closedBall (0 : ℂ) 1 :=
     fun z => ⟨z, by simp [mem_closedBall, Circle.norm_coe]⟩
   have regular : Continuous boundary := continuous_subtype_val.subtype_mk _
-  exact noCircleEmbedding (fun z => (equivalence.symm (boundary z)).val)
+  apply noCircleEmbedding (fun z => (equivalence.symm (boundary z)).val)
     (continuous_subtype_val.comp (equivalence.symm.continuous.comp regular))
-    (fun _ _ same => Circle.coe_injective (congrArg Subtype.val
-      (equivalence.symm.injective (Subtype.ext same))))
+  intro z w same
+  have equal : boundary z = boundary w := equivalence.symm.injective (Subtype.ext same)
+  exact Circle.coe_injective (congrArg (fun p : closedBall (0 : ℂ) 1 => p.val) equal)
 abbrev IntervalNotHomeomorphicToClosedDisc := exercise_7_13
 
 def exercise_7_14_family : Set C(I, ℝ) :=
@@ -173,7 +174,7 @@ abbrev ClosedNestedIntersection := @exercise_7_16_i
 theorem exercise_7_16_ii_counterexample :
     ∃ family : ℕ → Set (Icc (0 : ℝ) 1), (∀ n, IsClosed (family n)) ∧
       (∀ n, family (n + 1) ⊆ family n) ∧ (⋂ n, family n) = ∅ :=
-  ⟨fun _ => ∅, fun _ => isClosed_empty, fun _ => Subset.rfl, by simp⟩
+  ⟨fun _ => ∅, fun _ => isClosed_empty, fun _ => Subset.rfl, Set.iInter_const (ι := ℕ) ∅⟩
 abbrev EmptyTermsCanEmptyIntersection := exercise_7_16_ii_counterexample
 
 theorem exercise_7_16_ii_corrected (closed : ∀ n, IsClosed (sets n))
@@ -218,7 +219,7 @@ abbrev CommonImageHasCommonPreimage := @exercise_7_16_v
 theorem exercise_7_17 (X : Type*) [MetricSpace X] :
     (∀ x y : X × X, dist x y = max (dist x.1 y.1) (dist x.2 y.2)) ∧
     UniformContinuous (fun pair : X × X => dist pair.1 pair.2) :=
-  ⟨Prod.dist_eq, uniformContinuous_dist⟩
+  ⟨fun _ _ => Prod.dist_eq, uniformContinuous_dist⟩
 abbrev UniformDistanceOnMaximumProduct := exercise_7_17
 
 end Copson.MetricSpaces.Chapter07

@@ -76,7 +76,7 @@ theorem example_5_3_2_unbounded (x : Ray) {r : ℝ} (positive : 0 < r)
 abbrev ReciprocalBallFromPoleOnwardIsARay := @example_5_3_2_unbounded
 
 theorem p095_l07_counterexample :
-    let one : Ray := ⟨1, zero_lt_one⟩
+    let one : Ray := ⟨1, mem_Ioi.mpr zero_lt_one⟩
     (∀ a b : ℝ, 0 < a → ball one 1 ≠ rayInterval a b) ∧
     (∀ x : Ray, ∀ r > 0, ball one 1 ≠ reciprocalBall x r) := by
   intro one

@@ -126,8 +126,14 @@ def p140_l12 : HoGroupoids.{u} ⥤ Type u where
       refine ConcreteCategory.hom_ext _ _ fun a => ?_
       exact Quotient.inductionOn a fun x => Quotient.sound ⟨i.app x⟩)
   map_id _ := ConcreteCategory.hom_ext _ _ fun x => Quotient.inductionOn x fun _ => rfl
-  map_comp f g := Quotient.inductionOn f fun _ => Quotient.inductionOn g fun _ =>
-    ConcreteCategory.hom_ext _ _ fun x => Quotient.inductionOn x fun _ => rfl
+  map_comp f g := by
+    induction f using Quotient.inductionOn with
+    | _ F =>
+      induction g using Quotient.inductionOn with
+      | _ G =>
+        refine ConcreteCategory.hom_ext _ _ fun x => ?_
+        induction x using Quotient.inductionOn with
+        | _ a => exact Quotient.sound ⟨Iso.refl (G.obj (F.obj a))⟩
 abbrev TakeIsoClasses := p140_l12
 
 def isoComponents (X : Type*) [TopologicalSpace X] :

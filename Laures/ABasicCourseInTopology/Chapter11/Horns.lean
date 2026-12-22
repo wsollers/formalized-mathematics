@@ -25,8 +25,10 @@ abbrev HornContainsItsDistinguishedVertex := p236_l19_counterexample
 
 theorem p236_l19_corrected {n degree : ℕ} (index : Fin (n + 1))
     (simplex : (Δ[n] _⦋degree⦌ : Type u)) :
-    simplex ∈ Λ[n, index].obj _ ↔ ∃ other ≠ index, other ∉ Set.range simplex :=
-  SSet.mem_horn_iff_notMem_range simplex index
+    simplex ∈ Λ[n, index].obj _ ↔ ∃ other ≠ index, other ∉ Set.range simplex := by
+  rw [SSet.mem_horn_iff_notMem_range]
+  exact ⟨fun ⟨vertex, different, absent⟩ => ⟨vertex, different, absent⟩,
+    fun ⟨vertex, different, absent⟩ => ⟨vertex, different, absent⟩⟩
 abbrev HornOmitsAnotherVertex := @p236_l19_corrected
 
 abbrev p236_l23 {X Y : SSet.{u}} (projection : X ⟶ Y) :=
@@ -37,15 +39,21 @@ abbrev FibrantSimplicialSet := p236_l28
 
 -- A fork has two edges with a common initial point, but no edge from 1 to 2.
 def forkMap {n : ℕ} (high low : Fin (n + 1)) : (Λ[2, 0] : SSet.{u}) ⟶ Δ[n] where
-  app degree := ↾fun simplex => SSet.stdSimplex.objMk ⟨fun point =>
-    if simplex.val point = 0 then 0 else if simplex.val point = 1 then high else low, by
+  app degree := ↾fun simplex =>
+    let vertices := SSet.stdSimplex.asOrderHom simplex.val
+    SSet.stdSimplex.objMk ⟨fun point =>
+      if vertices point = 0 then 0 else if vertices point = 1 then high else low, by
       intro first last ordered
-      have weak := SSet.stdSimplex.monotone_apply simplex.val ordered
       obtain ⟨missing, different, absent⟩ :=
         (p236_l19_corrected 0 simplex.val).mp simplex.property
-      have first_ne : simplex.val first ≠ missing := fun equality => absent ⟨first, equality⟩
-      have last_ne : simplex.val last ≠ missing := fun equality => absent ⟨last, equality⟩
-      split_ifs <;> omega⟩
+      have fork : ∀ a b c : Fin 3, a ≤ b → c ≠ 0 → a ≠ c → b ≠ c → a = 0 ∨ a = b := by
+        decide
+      rcases fork _ _ missing (vertices.monotone ordered) different
+          (fun equality => absent ⟨first, equality⟩) (fun equality => absent ⟨last, equality⟩)
+          with initial | same
+      · rw [if_pos initial]
+        exact Fin.zero_le _
+      · simp only [same, le_refl]⟩
   naturality _ _ _ := ConcreteCategory.hom_ext _ _ fun _ => rfl
 
 theorem figure_11_3 {n : ℕ} (high low : Fin (n + 1)) (reversed : low < high) :
@@ -65,7 +73,7 @@ abbrev ReversedForkCannotExtend := @figure_11_3
 
 theorem p236_l32 (n : ℕ) : ¬ SSet.KanComplex (Δ[n + 1] : SSet.{u}) := by
   intro fibrant
-  exact figure_11_3 1 (0 : Fin (n + 2)) (by omega)
+  exact figure_11_3 1 (0 : Fin (n + 2)) (by simp [Fin.lt_def])
     (SSet.KanComplex.hornFilling (forkMap 1 0))
 abbrev PositiveSimplexNotFibrant := p236_l32
 
@@ -81,7 +89,7 @@ private def minimumWeight (point : GeometricSimplex (n + 1)) :=
 
 private theorem minimumNonneg (point : GeometricSimplex (n + 1)) :
     0 ≤ minimumWeight index point :=
-  Finset.le_inf' _ (fun vertex _ => stdSimplex.zero_le point vertex)
+  Finset.le_inf' (othersNonempty index) point.val (fun vertex _ => stdSimplex.zero_le point vertex)
 
 private def redistributed (point : GeometricSimplex (n + 1)) (vertex : Fin (n + 2)) :=
   point vertex - minimumWeight index point +
@@ -97,7 +105,8 @@ def hornRetraction : C(GeometricSimplex (n + 1), Walls ({index}ᶜ : Set (Fin (n
     · simp only [redistributed, if_neg distinguished, add_zero]
       exact sub_nonneg.mpr (Finset.inf'_le _ (by simp [otherVertices, distinguished])), by
     simp [redistributed, Finset.sum_add_distrib, Finset.sum_sub_distrib,
-      Finset.sum_const, nsmul_eq_mul, stdSimplex.sum_eq_one]⟩, by
+      Finset.sum_const, nsmul_eq_mul, stdSimplex.sum_eq_one]
+    ring⟩, by
     obtain ⟨vertex, member, minimum⟩ :=
       Finset.exists_mem_eq_inf' (othersNonempty index) point.val
     have other := (Finset.mem_erase.mp member).1
@@ -112,7 +121,12 @@ def hornRetraction : C(GeometricSimplex (n + 1), Walls ({index}ᶜ : Set (Fin (n
     apply continuous_pi
     intro vertex
     simp only [redistributed]
-    split <;> fun_prop
+    have coordinate : Continuous (fun point : GeometricSimplex (n + 1) => point.val vertex) :=
+      (continuous_apply vertex).comp continuous_subtype_val
+    apply (coordinate.sub continuousMin).add
+    split
+    · exact continuous_const.mul continuousMin
+    · exact continuous_const
 
 lemma hornRetraction_fixed (point : Walls ({index}ᶜ : Set (Fin (n + 2)))) :
     hornRetraction index point.val = point := by
@@ -127,8 +141,10 @@ lemma hornRetraction_fixed (point : Walls ({index}ᶜ : Set (Fin (n + 2)))) :
   simp [redistributed, minimum]
 
 def retractGlued : gluing.obj (Δ[n + 1] : SSet.{u}) ⟶ gluing.obj (Λ[n + 1, index] : SSet) :=
-  TopCat.ofHom ((RealizedHorn index).symm.toContinuousMap.comp
-    ((hornRetraction index).comp (barycentricProjection _)))
+  TopCat.ofHom ⟨fun point => (RealizedHorn index).symm
+    (hornRetraction index (barycentricProjection (n + 1) point)),
+    (RealizedHorn index).symm.continuous.comp ((hornRetraction index).continuous.comp
+      (barycentricProjection (n + 1)).continuous)⟩
 
 theorem retractGlued_left :
     gluing.{u}.map Λ[n + 1, index].ι ≫ retractGlued index = 𝟙 _ := by

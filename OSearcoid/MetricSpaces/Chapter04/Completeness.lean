@@ -13,9 +13,9 @@ def traceNest (f : X → Y) (z : Y) := ballTrace f z '' Ioi 0
 
 theorem p085_l08 (limit : z ∈ closure (range f)) :
     Nest (traceNest f z) ∧ ∀ A ∈ traceNest f z, IsClosed A := by
-  refine ⟨⟨⟨_, 1, zero_lt_one, rfl⟩, ?_, ?_⟩, ?_⟩
+  refine ⟨⟨⟨_, 1, mem_Ioi.mpr zero_lt_one, rfl⟩, ?_, ?_⟩, ?_⟩
   · rintro _ ⟨r, positive, rfl⟩
-    obtain ⟨_, ⟨x, rfl⟩, near⟩ := Metric.mem_closure_iff.mp limit r positive
+    obtain ⟨_, ⟨x, rfl⟩, near⟩ := Metric.mem_closure_iff.mp limit r (mem_Ioi.mp positive)
     exact ⟨x, subset_closure (show x ∈ f ⁻¹' ball z r from
       mem_ball.mpr ((dist_comm _ _).trans_lt near))⟩
   · rintro _ ⟨r, _, rfl⟩ _ ⟨s, _, rfl⟩
@@ -45,7 +45,7 @@ theorem p085_l11 (copy : Isometry f) (outside : z ∉ range f) :
     obtain ⟨r, _, above, below⟩ := ENNReal.lt_iff_exists_real_btwn.mp
       (bot_lt_iff_ne_bot.mpr nonzero)
     have positive := ENNReal.ofReal_pos.mp above
-    have member : ballTrace f z (r/2) ∈ traceNest f z := ⟨_, half_pos positive, rfl⟩
+    have member : ballTrace f z (r/2) ∈ traceNest f z := ⟨_, mem_Ioi.mpr (half_pos positive), rfl⟩
     have upper := p085_l10 copy z (half_pos positive)
     rw [mul_div_cancel₀ _ (by norm_num : (2 : ℝ) ≠ 0)] at upper
     exact below.not_ge ((iInf₂_le _ member).trans upper)
@@ -53,7 +53,7 @@ theorem p085_l11 (copy : Isometry f) (outside : z ∉ range f) :
   intro x common
   have positive := dist_pos.mpr (show f x ≠ z from fun equal => outside ⟨x, equal⟩)
   have member : ballTrace f z (dist (f x) z / 2) ∈ traceNest f z :=
-    ⟨_, half_pos positive, rfl⟩
+    ⟨_, mem_Ioi.mpr (half_pos positive), rfl⟩
   have within : x ∈ f ⁻¹' closedBall z (dist (f x) z / 2) :=
     closure_minimal (preimage_mono ball_subset_closedBall)
       (isClosed_closedBall.preimage copy.continuous) (mem_sInter.mp common _ member)

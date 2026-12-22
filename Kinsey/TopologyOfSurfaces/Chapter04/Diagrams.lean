@@ -64,7 +64,7 @@ theorem figure_4_9 :
   intro join t
   ext x
   cases x with
-  | inl p => simp [join,Prod.ext_iff]
+  | inl p => simp [join,Prod.ext_iff]; exact eq_comm
   | inr s => simp [join,Prod.ext_iff]; grind
 abbrev ThreeEdgeCopiesAndFourthUpperEndpoint := figure_4_9
 

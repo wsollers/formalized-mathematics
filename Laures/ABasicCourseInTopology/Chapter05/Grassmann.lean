@@ -80,11 +80,8 @@ def frameIso (v : Frame K n k) : Coord K k ≃ₗᵢ[K] (frameSpan v).val :=
 private theorem orthonormalImage (P : Submodule K (Coord K n))
     (e : Coord K k ≃ₗᵢ[K] P) (A : Rigid K k) :
     Orthonormal K (fun i => (e (A (axes K k i)) : Coord K n)) := by
-  apply orthonormal_iff_ite.mpr
-  intro i j
-  exact (e.inner_map_map (A (axes K k i)) (A (axes K k j))).trans
-    ((A.inner_map_map (axes K k i) (axes K k j)).trans
-      (orthonormal_iff_ite.mp (axes K k).orthonormal i j))
+  let includePlane : Coord K k →ₗᵢ[K] Coord K n := P.subtypeₗᵢ.comp e.toLinearIsometry
+  exact ((axes K k).orthonormal.comp_linearIsometryEquiv A).comp_linearIsometry includePlane
 
 def reframe (v : Frame K n k) (A : Rigid K k) : Frame K n k :=
   ⟨_,orthonormalImage (frameSpan v).val (frameIso v) A⟩
@@ -119,7 +116,8 @@ theorem p101_l05 :
     have h := congrArg (frameSpan v).val.subtype
       (congrArg (frameIso v) (congrArg A ((axes K k).sum_repr' x)))
     rw [frameIso_formula]
-    simpa only [map_sum,map_smul,Submodule.subtype_apply,Submodule.coe_sum,Submodule.coe_smul] using h
+    simpa only [x,reframe,map_sum,map_smul,Submodule.subtype_apply,Submodule.coe_sum,
+      Submodule.coe_smul] using h
   · intro v A B h
     apply (axes K k).toBasis.ext_linearIsometryEquiv
     intro i

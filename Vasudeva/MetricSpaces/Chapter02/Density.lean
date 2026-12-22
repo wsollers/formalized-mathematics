@@ -39,9 +39,9 @@ def realize := Polynomial.toContinuousMapOnAlgHom (Icc (0 : ℝ) 1)
 def rationalCurves : Set UnitCurve := range fun q : ℚ[X] => realize (q.map (algebraMap ℚ ℝ))
 
 private lemma rationalPolynomialCount : Countable ℚ[X] := by
-  exact Function.Injective.countable (f := fun p : ℚ[X] => (p.toFinsupp : ℕ →₀ ℚ))
-    (by intro p q equal; exact (Polynomial.eta p).symm.trans
-      ((congrArg Polynomial.ofFinsupp equal).trans (Polynomial.eta q)))
+  refine Function.Injective.countable (f := fun p : ℚ[X] => p.toFinsupp.coeff) ?_
+  intro p q equal
+  exact Polynomial.toFinsupp_injective (AddMonoidAlgebra.coeff_injective equal)
 
 theorem p092_l27 (n : ℕ) :
     Nonempty ({p : ℚ[X] // p.degree = n} ≃ (Fin (n+1) → ℚ)) := by
@@ -51,7 +51,9 @@ theorem p092_l27 (n : ℕ) :
   have injective : Function.Injective f := by
     intro i j equal
     have coefficient := congrArg (fun p : {p : ℚ[X] // p.degree = n} => p.val.coeff n) equal
-    simpa [f, Polynomial.coeff_C_mul_X_pow] using coefficient
+    simp only [f, Polynomial.coeff_C_mul_X_pow, if_pos (Eq.refl n)] at coefficient
+    have same : (i : ℚ) = (j : ℚ) := add_right_cancel coefficient
+    exact_mod_cast same
   letI := Infinite.of_injective f injective
   infer_instance
 abbrev FixedDegreeCardinality := p092_l27
@@ -111,7 +113,7 @@ theorem example_2_3_13_v (finite : p ≠ ∞) :
       unfold cutoff headSum
       rw [Fin.sum_univ_eq_sum_range (fun i => lp.single p i (x i))]
     rw [same]
-    refine closure_mono ?_ (continuous.mem_closure_image (dense (fun i => x i.val)))
+    refine closure_mono ?_ (mem_closure_image continuous.continuousAt (dense (fun i => x i.val)))
     rintro _ ⟨_, ⟨v, rfl⟩, rfl⟩
     exact mem_iUnion.mpr ⟨n, v, rfl⟩
   have converges : Tendsto (fun n => cutoff n x) atTop (𝓝 x) :=
@@ -162,12 +164,18 @@ theorem p093_l47 (u : ℕ → SupSequences) :
     apply memℓp_infty
     refine ⟨1, ?_⟩
     rintro _ ⟨n, rfl⟩
+    change ‖diagonal n‖ ≤ 1
     unfold diagonal; split <;> simp
   refine ⟨⟨diagonal, bounded⟩, fun n => ?_, fun n => ?_⟩
   · change diagonal n = 0 ∨ diagonal n = 1
     unfold diagonal; split <;> simp
   · change diagonal n ≠ u n n
-    unfold diagonal; split <;> grind
+    unfold diagonal
+    split
+    · rename_i one
+      exact fun equal => zero_ne_one (equal.trans one)
+    · rename_i notOne
+      exact fun equal => notOne equal.symm
 abbrev BinaryDiagonal := p093_l47
 
 theorem p094_l01 : ¬binaries.Countable := by

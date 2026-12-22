@@ -22,7 +22,7 @@ def totalDiagram (U : Type u) [TopologicalSpace U] : SimplicialObject TopCat.{u}
 def totalResolution (U : Type u) [TopologicalSpace U] :
     FiberResolution (ContinuousMap.const U (PUnit.unit : PUnit.{u + 1})) ≅ totalDiagram U :=
   NatIso.ofComponents (fun degree => TopCat.isoOfHomeo (TotalRelationTuples U degree.unop.len))
-    (fun _ _ _ => rfl)
+    (fun _ => rfl)
 
 abbrev ThickPoint (U : Type u) [TopologicalSpace U] := SpaceRealization (totalDiagram U)
 
@@ -34,9 +34,10 @@ private def addInitial {source target : SimplexCategory} (arrow : source ⟶ tar
     | zero => exact Fin.zero_le _
     | succ first =>
       cases last using Fin.cases with
-      | zero => omega
-      | succ last => exact Fin.succ_le_succ_iff.mpr
-          (arrow.toOrderHom.monotone (Fin.succ_le_succ_iff.mp ordered))⟩
+      | zero => exact False.elim (Nat.not_succ_le_zero first.val ordered)
+      | succ last =>
+        exact Fin.succ_le_succ_iff.mpr (arrow.toOrderHom.monotone
+          (Fin.succ_le_succ_iff.mp ordered))⟩
 
 private def coneWeights {n : ℕ} (time : I) (weights : GeometricSimplex n) :
     GeometricSimplex (n + 1) :=
@@ -56,9 +57,12 @@ private lemma coneNatural {source target : SimplexCategory} (arrow : source ⟶ 
     rfl
   have fixed := stdSimplex.map_vertex (S := ℝ) (addInitial arrow).toOrderHom 0
   apply stdSimplex.ext
-  rw [stdSimplex.map_coe]
-  unfold coneWeights
-  simp only [map_add, map_smul]
+  change FunOnFinite.linearMap ℝ ℝ (addInitial arrow).toOrderHom
+      (time.val • (stdSimplex.vertex (S := ℝ) 0).val +
+        (1 - time.val) • (stdSimplex.map Fin.succ weights).val) =
+    time.val • (stdSimplex.vertex (S := ℝ) 0).val +
+      (1 - time.val) • (stdSimplex.map Fin.succ (stdSimplex.map arrow.toOrderHom weights)).val
+  rw [map_add, map_smul, map_smul]
   rw [show FunOnFinite.linearMap ℝ ℝ (addInitial arrow).toOrderHom
       (stdSimplex.vertex (S := ℝ) 0).val = (stdSimplex.vertex (S := ℝ) 0).val from
       congrArg Subtype.val fixed,
@@ -91,15 +95,19 @@ private lemma coneContinuous (base : U) : Continuous (fun pair : I × ThickPoint
   rw [rearrange.symm.isQuotientMap.continuous_iff]
   apply continuous_sigma
   intro degree
-  apply continuous_quot_mk.comp
-  apply continuous_sigmaMk.comp
+  change Continuous (fun pair : ((Fin (degree.len + 1) → U) × GeometricSimplex degree.len) × I =>
+    Quot.mk (SpaceRelation (totalDiagram U))
+      ⟨⦋degree.len + 1⦌, Fin.cons base pair.1.1, coneWeights pair.2 pair.1.2⟩)
+  apply (continuous_quot_mk (r := SpaceRelation (totalDiagram U))).comp'
+  apply (continuous_sigmaMk (i := ⦋degree.len + 1⦌)).comp'
   apply Continuous.prodMk
   · apply continuous_pi
     intro index
     cases index using Fin.cases with
     | zero => exact continuous_const
     | succ index => exact (continuous_apply index).comp continuous_fst.fst
-  · apply Continuous.subtype_mk
+  · unfold coneWeights
+    apply Continuous.subtype_mk
     exact (continuous_snd.subtype_val.smul continuous_const).add
       ((continuous_const.sub continuous_snd.subtype_val).smul
         (continuous_subtype_val.comp ((stdSimplex.continuous_map Fin.succ).comp continuous_fst.snd)))
@@ -122,7 +130,8 @@ theorem p242_l10_corrected (base : U) : ContractibleSpace (ThickPoint U) := by
       have initial : coneWeights 0 weights = stdSimplex.map shift.toOrderHom weights := by
         apply stdSimplex.ext
         simp [coneWeights, shift]
-      change Quot.mk _ ⟨_, Fin.cons base tuple, coneWeights 0 weights⟩ = _
+      change Quot.mk (SpaceRelation (totalDiagram U))
+        ⟨⦋degree.len + 1⦌, Fin.cons base tuple, coneWeights 0 weights⟩ = _
       rw [initial]
       exact move.symm
   · intro point
@@ -134,7 +143,8 @@ theorem p242_l10_corrected (base : U) : ContractibleSpace (ThickPoint U) := by
         (Fin.cons base tuple) (stdSimplex.vertex 0))
       have final : coneWeights 1 weights = stdSimplex.vertex 0 := by
         apply stdSimplex.ext; simp [coneWeights]
-      change Quot.mk _ ⟨_, Fin.cons base tuple, coneWeights 1 weights⟩ = _
+      change Quot.mk (SpaceRelation (totalDiagram U))
+        ⟨⦋degree.len + 1⦌, Fin.cons base tuple, coneWeights 1 weights⟩ = _
       rw [final]
       rw [stdSimplex.map_vertex] at move
       exact move.symm
@@ -174,8 +184,9 @@ private theorem firstActiveExists {n : ℕ} (weights : GeometricSimplex n) :
       simpa [support, Finset.Nonempty] using empty
     have total := stdSimplex.sum_eq_one weights
     exact zero_ne_one ((Finset.sum_eq_zero (fun vertex _ => allZero vertex)).symm.trans total)
-  exact ⟨support.min' inhabited, (Finset.mem_filter.mp (Finset.min'_mem _ _)).2,
-    fun other active => Finset.min'_le _ _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _, active⟩)⟩
+  refine ⟨support.min' inhabited, (Finset.mem_filter.mp (Finset.min'_mem support inhabited)).2, ?_⟩
+  intro other active
+  exact Finset.min'_le support other (Finset.mem_filter.mpr ⟨Finset.mem_univ other, active⟩)
 
 private def firstActive {n : ℕ} (weights : GeometricSimplex n) :=
   (firstActiveExists weights).choose
@@ -218,7 +229,8 @@ def translate (element : G) : ThickPoint G → ThickPoint G :=
       intro left right related
       cases related with
       | move arrow tuple weights =>
-        exact Quot.sound (.move arrow (fun index => element * tuple index) weights))
+        exact Quot.sound (SpaceRelation.move (diagram := totalDiagram G) arrow
+          (fun index => element * tuple index) weights))
 
 theorem p242_l19 [IsTopologicalGroup G] :
     (∀ point : ThickPoint G, translate 1 point = point) ∧
@@ -234,10 +246,18 @@ theorem p242_l19 [IsTopologicalGroup G] :
     induction point using Quot.ind with
     | _ piece => simp [translate, mul_assoc]
   · intro element
-    exact isQuotientMap_quot_mk.continuous_iff.mpr (continuous_sigma fun _ =>
-      continuous_quot_mk.comp (continuous_sigmaMk.comp
-        ((continuous_pi fun index => continuous_const.mul
-          ((continuous_apply index).comp continuous_fst)).prodMk continuous_snd)))
+    apply (isQuotientMap_quot_mk (r := SpaceRelation (totalDiagram G))).continuous_iff.mpr
+    apply continuous_sigma
+    intro degree
+    change Continuous (fun pair : (Fin (degree.len + 1) → G) × GeometricSimplex degree.len =>
+      Quot.mk (SpaceRelation (totalDiagram G))
+        ⟨degree, fun index => element * pair.1 index, pair.2⟩)
+    apply (continuous_quot_mk (r := SpaceRelation (totalDiagram G))).comp'
+    apply (continuous_sigmaMk (i := degree)).comp'
+    apply Continuous.prodMk _ continuous_snd
+    apply continuous_pi
+    intro index
+    exact continuous_const.mul ((continuous_apply index).comp continuous_fst)
   · intro element point fixed
     have image : leadingLabel (translate element point) = element * leadingLabel point := by
       induction point using Quot.ind with | _ piece => rfl

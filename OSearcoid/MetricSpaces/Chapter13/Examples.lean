@@ -47,7 +47,7 @@ theorem question_13_1_10_counts :
 abbrev InversionMakesTheCountingSequenceCauchy := question_13_1_10_counts
 
 def halfRay : Set Ray := {x | 1/2 < x.val}
-def rayOne : Ray := ⟨1, zero_lt_one⟩
+def rayOne : Ray := ⟨1, mem_Ioi.mpr zero_lt_one⟩
 
 theorem example_13_1_12_ball :
     halfRay = reciprocalBall rayOne 1 ∧ ¬ IsBounded halfRay ∧ boundedFor inversion halfRay := by

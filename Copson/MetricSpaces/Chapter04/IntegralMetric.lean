@@ -45,7 +45,8 @@ lemma squareIntegralDistance (ordered : a ≤ b) (f g : C(Icc a b, ℝ)) :
   have represents : (intoSquareIntegral a b (f - g) : Icc a b → ℝ) =ᵐ[intervalVolume a b] f - g :=
     ContinuousMap.coeFn_toLp (p := 2) (𝕜 := ℝ) (intervalVolume a b) (f - g)
   filter_upwards [represents] with t same
-  simp [real_inner_self_eq_norm_sq, same, errorSquare, Real.norm_eq_abs]
+  simp only [real_inner_self_eq_norm_sq, same, Pi.sub_apply, Real.norm_eq_abs, sq_abs,
+    errorSquare, projIcc_val]
 
 theorem p064_l02 (ordered : a < b) : Chapter02.IsMetric (Chapter01.RootIntegratedSquare ordered.le) := by
   have injective : Function.Injective (intoSquareIntegral a b) := by

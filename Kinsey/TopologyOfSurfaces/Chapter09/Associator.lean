@@ -49,11 +49,15 @@ private lemma pace_cont : Continuous (fun u : I × I => pace p q r u.1 u.2.val) 
     (fun u => (sub_pos.mpr (figure_9_13 u.1).2.2.1).ne'))
   refine Continuous.if_le c (Continuous.if_le d e s b ?_) s a ?_
   · intro u hu
-    dsimp only [Function.comp_apply] at hu ⊢
+    change u.2.val = cut₂ u.1 at hu
+    change q.extend (4*(u.2.val-cut₁ u.1)) = r.extend ((u.2.val-cut₂ u.1)/(1-cut₂ u.1))
     rw [hu]
     exact exercise_9_8_second q r u.1
   · intro u hu
-    dsimp only [Function.comp_apply] at hu ⊢
+    change u.2.val = cut₁ u.1 at hu
+    change p.extend (u.2.val / cut₁ u.1) =
+      if u.2.val ≤ cut₂ u.1 then q.extend (4*(u.2.val-cut₁ u.1))
+      else r.extend ((u.2.val-cut₂ u.1)/(1-cut₂ u.1))
     rw [hu,if_pos (figure_9_13 u.1).2.1.le]
     exact exercise_9_8_first p q u.1
 

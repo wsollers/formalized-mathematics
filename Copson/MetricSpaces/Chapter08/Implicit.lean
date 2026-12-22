@@ -95,13 +95,14 @@ theorem p139_l21 (A : StateVector n ≃L[ℝ] StateVector n)
 abbrev NormalizedJacobian := @p139_l21
 
 theorem p139_l22 (A : StateVector n ≃L[ℝ] StateVector n) (smooth : DifferentiableAt ℝ F u)
-    (matches : A.toContinuousLinearMap = StateJacobian F u) :
+    (jacobianEq : A.toContinuousLinearMap = StateJacobian F u) :
     StateJacobian (NormalizedSystem F A) u = ContinuousLinearMap.id ℝ _ ∧
       ∀ p, NormalizedSystem F A p = 0 ↔ F p = 0 := by
   constructor
-  · rw [p139_l21 A smooth, ← matches]
-    ext v
-    simp
+  · rw [p139_l21 A smooth, ← jacobianEq]
+    apply ContinuousLinearMap.ext
+    intro v
+    exact A.symm_apply_apply v
   · intro p
     simp [NormalizedSystem, p139_l20]
 abbrev IdentityJacobianSameZeros := @p139_l22
@@ -130,15 +131,17 @@ theorem p139_l10 (opened : IsOpen S) (inside : u ∈ S)
     exact ⟨hp, by simpa only [zero] using equation⟩
   obtain ⟨δ, radius, localGraph⟩ := Metric.mem_nhds_iff.mp graph
   have regularity : ContDiffAt ℝ 1 α u.1 := smooth.contDiffAt_implicitFunction one_ne_zero invertible
-  have nearby : ∀ᶠ t in 𝓝 u.1, t ∈ ball u.1 δ ∧ α t ∈ ball u.2 δ ∧ ContDiffAt ℝ 1 α t :=
-    (ball_mem_nhds _ radius).and ((regularity.continuousAt.eventually
-      (isOpen_ball.mem_nhds (by rw [base]; exact mem_ball_self radius))).and
-        (regularity.eventually (by simp)))
+  have nearParameter : ∀ᶠ t in 𝓝 u.1, t ∈ ball u.1 δ := ball_mem_nhds _ radius
+  have nearState : ∀ᶠ t in 𝓝 u.1, α t ∈ ball u.2 δ :=
+    regularity.continuousAt.eventually (show ∀ᶠ x in 𝓝 (α u.1), x ∈ ball u.2 δ by
+      rw [base]
+      exact ball_mem_nhds _ radius)
+  have nearby := nearParameter.and (nearState.and (regularity.eventually (by simp)))
   obtain ⟨γ, width, small⟩ := Metric.mem_nhds_iff.mp nearby
   refine ⟨α, γ, δ, width, radius, base, fun t ht => (small ht).2.2.contDiffWithinAt, ?_⟩
   intro t ht
   have pair (x) (hx : x ∈ ball u.2 δ) : (t,x) ∈ ball u δ :=
-    mem_ball.mpr (by rw [Prod.dist_eq]; exact max_lt (small ht).1 hx)
+    mem_ball.mpr (by rw [Prod.dist_eq]; exact max_lt (mem_ball.mp (small ht).1) (mem_ball.mp hx))
   have member := (small ht).2.1
   obtain ⟨valid, solves⟩ := localGraph (pair _ member)
   exact ⟨member, valid, solves.mpr rfl, fun x hx => (localGraph (pair _ hx)).2⟩
@@ -166,7 +169,10 @@ theorem p141_l02 (opened : IsOpen S) (inside : (0,0) ∈ S)
       ContinuousOn α (ball 0 γ) ∧ ∀ t ∈ ball 0 γ, α t ∈ ball 0 δ ∧ F (t,α t) = 0 ∧
         ∀ x ∈ ball 0 δ, F (t,x) = 0 ↔ α t = x := by
   have regular : (StateJacobian F (0,0)).det ≠ 0 := by
-    rw [normalized]; simp
+    rw [normalized]
+    change LinearMap.det (LinearMap.id : StateVector n →ₗ[ℝ] StateVector n) ≠ 0
+    rw [LinearMap.det_id]
+    exact one_ne_zero
   obtain ⟨α, γ, δ, width, radius, base, differentiable, graph⟩ :=
     p139_l10 opened inside (p139_l07.mp smooth) regular zero
   exact ⟨α, γ, δ, width, radius, base, differentiable.continuousOn, fun t ht =>

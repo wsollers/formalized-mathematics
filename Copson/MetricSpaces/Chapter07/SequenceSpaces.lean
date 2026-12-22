@@ -171,7 +171,9 @@ abbrev TriangularMatrixTakesMeans := @p093_l13
 
 theorem p093_l14 {input : ℕ → K} {value : K} (limit : Tendsto input atTop (𝓝 value)) :
     Tendsto (means input) atTop (𝓝 value) := by
-  simpa [means] using (tendsto_add_atTop_iff_nat 1).mpr limit.cesaro_smul
+  change Tendsto (fun n : ℕ => ((n : ℝ) + 1)⁻¹ • ∑ i ∈ Finset.range (n + 1), input i)
+    atTop (𝓝 value)
+  simpa using (tendsto_add_atTop_iff_nat 1).mpr limit.cesaro_smul
 abbrev MeansPreserveLimits := @p093_l14
 
 abbrev p093_l15 (input : ℕ → K) (value : K) := Tendsto (means input) atTop (𝓝 value)
@@ -194,14 +196,19 @@ theorem p093_l14_b : ∃ input : ℕ → ℝ, CesaroLimit input 0 ∧
     have bounded := abs_le.mp (le_of_eq (show |(-1 : ℝ) ^ (n + 1)| = 1 by simp [abs_pow]))
     constructor <;> linarith [partialSum (n + 1)]
   · rintro ⟨value, converges⟩
-    have even := converges.comp (show StrictMono (fun n : ℕ => 2 * n) from
-      fun _ _ less => by omega).tendsto_atTop
-    have odd := converges.comp (show StrictMono (fun n : ℕ => 2 * n + 1) from
-      fun _ _ less => by omega).tendsto_atTop
+    have evenIndices : StrictMono (fun n : ℕ => 2 * n) :=
+      fun _ _ less => mul_lt_mul_of_pos_left less (by decide)
+    have oddIndices : StrictMono (fun n : ℕ => 2 * n + 1) :=
+      fun _ _ less => Nat.succ_lt_succ (evenIndices less)
+    have even := converges.comp evenIndices.tendsto_atTop
+    have odd := converges.comp oddIndices.tendsto_atTop
     have atEven : Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 value) := by
       simpa only [Function.comp_def, input, pow_mul, neg_one_sq, one_pow] using even
     have atOdd : Tendsto (fun _ : ℕ => (-1 : ℝ)) atTop (𝓝 value) := by
-      simpa only [Function.comp_def, input, pow_succ, pow_mul, neg_one_sq, one_pow, one_mul] using odd
+      have oddValue (n : ℕ) : input (2 * n + 1) = -1 := by
+        unfold input
+        rw [pow_succ, pow_mul, neg_one_sq, one_pow, one_mul]
+      simpa only [Function.comp_def, oddValue] using odd
     have positive := tendsto_nhds_unique atEven tendsto_const_nhds
     have negative := tendsto_nhds_unique atOdd tendsto_const_nhds
     linarith

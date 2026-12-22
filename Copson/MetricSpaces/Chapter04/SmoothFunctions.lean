@@ -92,7 +92,8 @@ theorem p063_l32 (terms : ℕ → SmoothInterval ordered)
     exact (max_le (le_add_of_nonneg_right dist_nonneg)
       (le_add_of_nonneg_left dist_nonneg)).trans_lt (bound m lateM n lateN)
   obtain ⟨⟨value, slope⟩, converges⟩ := cauchySeq_tendsto_of_complete dataCauchy
-  have slopes : Tendsto (fun n => derivativeTrace ordered (terms n)) atTop (𝓝 slope) := converges.snd
+  have slopes : Tendsto (fun n => derivativeTrace ordered (terms n)) atTop (𝓝 slope) :=
+    converges.snd_nhds
   have degenerate (same : a = b) : slope = 0 := by
     apply tendsto_nhds_unique slopes
     refine tendsto_const_nhds.congr' (Eventually.of_forall fun n => ?_)
@@ -113,7 +114,7 @@ theorem p063_l32 (terms : ℕ → SmoothInterval ordered)
   rw [← derivative] at slopes
   have values : Tendsto (fun n => initialValue (terms n)) atTop (𝓝 (initialValue limit)) := by
     rw [initial]
-    exact converges.fst
+    exact converges.fst_nhds
   have initialErrors := tendsto_iff_dist_tendsto_zero.mp values
   have slopeErrors := tendsto_iff_dist_tendsto_zero.mp slopes
   refine ⟨limit, ?_, ContinuousMap.tendsto_iff_tendstoUniformly.mp slopes, ?_⟩

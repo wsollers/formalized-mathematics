@@ -160,7 +160,7 @@ theorem exercise_4_25 :
   obtain ⟨a, negative, left⟩ := (dense 0).inter_open_nonempty (Iio 0) isOpen_Iio
     ⟨-1, by norm_num⟩
   obtain ⟨b, positive, right⟩ := (dense 0).inter_open_nonempty (Ioi 0) isOpen_Ioi
-    ⟨1, zero_lt_one⟩
+    ⟨1, mem_Ioi.mpr zero_lt_one⟩
   obtain ⟨y, member⟩ := (dense 1).nonempty
   have row (x : ℝ) (belongs : x ∈ D 0) :
       (0 < x ∧ y ∈ rationalLine) ∨ (x < 0 ∧ y ∉ rationalLine) := by

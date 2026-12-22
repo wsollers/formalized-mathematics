@@ -38,7 +38,7 @@ def turnsHom (z : Circle) : FundamentalGroup Circle z →* Multiplicative ℤ wh
     obtain ⟨t,ht⟩ := wrap_surj z
     let u : Wrap ⁻¹' {z} := ⟨t,ht⟩
     apply congrArg Multiplicative.ofAdd (show turns z (a*b) = turns z a + turns z b from ?_)
-    apply Int.cast_injective (R := ℝ)
+    apply Int.cast_injective (α := ℝ)
     rw [Int.cast_add,displacement z (a*b) u,displacement z b u,
       displacement z a (figure_6_6.monodromy b u),FundamentalGroup.mul_def,
       figure_6_6.monodromy_trans_apply]

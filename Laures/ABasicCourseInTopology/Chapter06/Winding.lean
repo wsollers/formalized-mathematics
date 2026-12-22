@@ -76,7 +76,7 @@ theorem p132_l32 (γ : PlaneLoop a) (h : RegularTrace γ) :
     apply Circle.ext
     exact (angular (L t.val)).trans (congrArg NormedSpace.normalize (hL _))
   have hd : Degree ((bearing a).comp γ) = n := by
-    apply Int.cast_injective (R := ℝ)
+    apply Int.cast_injective (α := ℝ)
     rw [p127_l24 _ _ hq]
     change (L 1).im/(2*π) - (L 0).im/(2*π) = (n : ℝ)
     rw [hn]

@@ -82,9 +82,13 @@ theorem problem_2_5_9_b (S : Set X) : (closure S)ᶜ = interior Sᶜ := interior
 abbrev ExteriorInteriorIdentity := @problem_2_5_9_b
 
 theorem problem_2_5_10 (first second : TopologicalSpace X) :
-    first ≤ second ↔ ∀ F, IsClosed[second] F → IsClosed[first] F :=
-  ⟨fun finer _ closed => closed.mono finer, fun transfer U opened =>
-    (by letI := first; exact isClosed_compl_iff.1 (transfer _ opened.isClosed_compl))⟩
+    first ≤ second ↔ ∀ F, IsClosed[second] F → IsClosed[first] F := by
+  refine ⟨fun finer _ closed => closed.mono finer, fun transfer U opened => ?_⟩
+  have complementClosed : IsClosed[second] Uᶜ := by
+    letI := second
+    exact opened.isClosed_compl
+  letI := first
+  exact isClosed_compl_iff.1 (transfer Uᶜ complementClosed)
 abbrev ClosedSetRefinement := @problem_2_5_10
 
 theorem problem_2_5_11 (S : Set X) : Dense S ↔ ∀ U, IsOpen U → U.Nonempty → (U ∩ S).Nonempty :=

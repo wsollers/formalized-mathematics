@@ -129,15 +129,15 @@ theorem exercise_3_7 :
     letI := example_1_1_17.toSpace
     Boundary constantMaps = constantMaps := by
   classical
-  letI := example_1_1_17.toSpace
+  letI uniformMetricSpace := example_1_1_17.toSpace
+  letI := uniformMetricSpace.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
   let left : Segment := ⟨0, le_rfl, zero_le_one⟩
   let right : Segment := ⟨1, zero_le_one, le_rfl⟩
   letI : Nonempty Segment := ⟨left⟩
   have evaluation (t : Segment) : Continuous (fun f : Segment → Segment => f t) := by
-    apply LipschitzWith.continuous (K := 1)
-    apply LipschitzWith.of_dist_le_mul
+    suffices LipschitzWith 1 (fun f : Segment → Segment => f t) from this.continuous
+    apply LipschitzWith.mk_one
     intro f g
-    rw [NNReal.coe_one, one_mul]
     change |(f t).val - (g t).val| ≤ ⨆ i, |(f i).val - (g i).val|
     apply le_ciSup _ t
     refine ⟨1, ?_⟩
@@ -146,7 +146,8 @@ theorem exercise_3_7 :
     constructor <;> linarith [(f i).property.1, (f i).property.2, (g i).property.1, (g i).property.2]
   have closed : IsClosed constantMaps := by
     have description : constantMaps = ⋂ x : Segment, ⋂ y : Segment, {f | f x = f y} := by
-      ext f; simp [constantMaps]
+      ext f
+      simp only [constantMaps, mem_setOf_eq, mem_iInter]
     rw [description]
     exact isClosed_iInter fun x => isClosed_iInter fun y => isClosed_eq (evaluation x) (evaluation y)
   refine Subset.antisymm closed.frontier_subset fun f constant => ?_
@@ -176,9 +177,11 @@ theorem exercise_3_12_boundary {S : Set ℝ} (countable : S.Countable) : S ⊆ B
 abbrev CountableRealSetsLieOnBoundary := @exercise_3_12_boundary
 
 theorem exercise_3_13 :
-    letI := (example_1_1_7 ℕ).toSpace
+    letI discreteSpace := (example_1_1_7 ℕ).toSpace
+    letI := discreteSpace.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
     ∀ S : Set ℕ, S.Nonempty → S.Countable → (interior S).Nonempty := by
-  letI := (example_1_1_7 ℕ).toSpace
+  letI discreteSpace := (example_1_1_7 ℕ).toSpace.toPseudoMetricSpace
+  letI := discreteSpace.toUniformSpace.toTopologicalSpace
   rintro S ⟨n, member⟩ _
   refine ⟨n, mem_interior_iff_mem_nhds.mpr (Metric.mem_nhds_iff.mpr ⟨1, zero_lt_one, ?_⟩)⟩
   intro m near
