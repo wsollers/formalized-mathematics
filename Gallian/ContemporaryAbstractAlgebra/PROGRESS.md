@@ -28,5 +28,6 @@ last chapter of each block. Imports are collected in the book root.
 | 13 | [Integral domains](Chapter13/DomainsAndCharacteristic.lean) | 264–275 | 13 | 2 | 88 |
 | 14 | [Ideals and factor rings](Chapter14/Ideals.lean) | 277–294 | 9 | 2 | 144 |
 | 15 | [Ring homomorphisms](Chapter15/MapsAndFractions.lean) | 295–306 | 14 | 2 | 91 |
-Total: 200 | 44 | 1431 (implemented, referenced, open).
-Next: chapter 16, PDF 308.
+| 16 | [Polynomial rings](Chapter16/PolynomialDivision.lean) | 308–318 | 8 | 2 | 55 |
+Total: 208 | 46 | 1486 (implemented, referenced, open).
+Next: chapter 17, PDF 320.

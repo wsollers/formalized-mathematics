@@ -14,3 +14,4 @@ import Gallian.ContemporaryAbstractAlgebra.Chapter12.RingLaws
 import Gallian.ContemporaryAbstractAlgebra.Chapter13.DomainsAndCharacteristic
 import Gallian.ContemporaryAbstractAlgebra.Chapter14.Ideals
 import Gallian.ContemporaryAbstractAlgebra.Chapter15.MapsAndFractions
+import Gallian.ContemporaryAbstractAlgebra.Chapter16.PolynomialDivision
