@@ -1,0 +1,1247 @@
+[
+  {
+    "id": "p013_l11",
+    "kind": "definition",
+    "pdf": [
+      13,
+      13
+    ],
+    "printed": [
+      "1",
+      "1"
+    ],
+    "lines": [
+      11,
+      16
+    ],
+    "summary": "Subset includes the case of equality.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": "p013_l11",
+    "alias": "ContainedIn",
+    "mathlib": [
+      "Set.Subset"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "p013_l16",
+    "kind": "claim",
+    "pdf": [
+      13,
+      13
+    ],
+    "printed": [
+      "1",
+      "1"
+    ],
+    "lines": [
+      16,
+      19
+    ],
+    "summary": "The positive integers form a proper subset of all integers.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": "p013_l16",
+    "alias": "PositiveIntegersProper",
+    "mathlib": [
+      "Set.Ioi",
+      "Set.ssubset_def"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p013_l20",
+    "kind": "claim",
+    "pdf": [
+      13,
+      13
+    ],
+    "printed": [
+      "1",
+      "1"
+    ],
+    "lines": [
+      20,
+      24
+    ],
+    "summary": "The two integer rays with common endpoint one meet at one.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": "p013_l20",
+    "alias": "OneAtIntersection",
+    "mathlib": [
+      "Set.Ici",
+      "Set.Iic"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p013_l25",
+    "kind": "claim",
+    "pdf": [
+      13,
+      14
+    ],
+    "printed": [
+      "1",
+      "2"
+    ],
+    "lines": [
+      25,
+      5
+    ],
+    "summary": "The nonnegative and nonpositive integers cover the ambient set.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": "p013_l25",
+    "alias": "IntegerRaysCover",
+    "mathlib": [
+      "le_total"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p014_l07",
+    "kind": "claim",
+    "pdf": [
+      14,
+      14
+    ],
+    "printed": [
+      "2",
+      "2"
+    ],
+    "lines": [
+      7,
+      9
+    ],
+    "summary": "No integer has both strict signs.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": "p014_l07",
+    "alias": "NoOppositeStrictSigns",
+    "mathlib": [
+      "not_lt_of_ge"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p014_l23",
+    "kind": "claim",
+    "pdf": [
+      14,
+      14
+    ],
+    "printed": [
+      "2",
+      "2"
+    ],
+    "lines": [
+      23,
+      29
+    ],
+    "summary": "Relate the stated positive-integer well-ordering principle and induction.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Relate the stated positive-integer well-ordering principle and induction."
+  },
+  {
+    "id": "p015_l10",
+    "kind": "example",
+    "pdf": [
+      15,
+      15
+    ],
+    "printed": [
+      "3",
+      "3"
+    ],
+    "lines": [
+      10,
+      14
+    ],
+    "summary": "Twice the sum through n equals n times its successor.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": "p015_l10",
+    "alias": "TriangularSum",
+    "mathlib": [
+      "Finset.sum_range_succ"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter01_theorem_2_1",
+    "kind": "theorem",
+    "pdf": [
+      16,
+      16
+    ],
+    "printed": [
+      "4",
+      "4"
+    ],
+    "lines": [
+      19,
+      22
+    ],
+    "summary": "The quotient and remainder are characterized by the equation and half-open remainder bounds.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": "theorem_2_1",
+    "alias": "EuclideanDivision",
+    "mathlib": [
+      "Int.ediv_emod_unique''"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter01_exercise_2_1",
+    "kind": "exercise",
+    "pdf": [
+      17,
+      17
+    ],
+    "printed": [
+      "5",
+      "5"
+    ],
+    "lines": [
+      11,
+      23
+    ],
+    "summary": "Integer arithmetic: Pascal recurrence.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 1: integer arithmetic: Pascal recurrence. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter01_exercise_2_2",
+    "kind": "exercise",
+    "pdf": [
+      17,
+      17
+    ],
+    "printed": [
+      "5",
+      "5"
+    ],
+    "lines": [
+      24,
+      24
+    ],
+    "summary": "Integer arithmetic: induction on the missing binomial display.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 2: integer arithmetic: induction on the missing binomial display. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter01_exercise_2_3_a",
+    "kind": "exercise",
+    "pdf": [
+      17,
+      17
+    ],
+    "printed": [
+      "5",
+      "5"
+    ],
+    "lines": [
+      26,
+      26
+    ],
+    "summary": "The first n positive odd numbers sum to the square of n.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": "exercise_2_3_a",
+    "alias": "SumOfOddNumbers",
+    "mathlib": [
+      "Finset.sum_range_succ"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter01_exercise_2_3_b",
+    "kind": "exercise",
+    "pdf": [
+      17,
+      17
+    ],
+    "printed": [
+      "5",
+      "5"
+    ],
+    "lines": [
+      27,
+      27
+    ],
+    "summary": "The sum of the first n positive squares, with denominator cleared.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": "exercise_2_3_b",
+    "alias": "SumOfSquares",
+    "mathlib": [
+      "Finset.sum_range_succ"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter01_exercise_2_3_c",
+    "kind": "exercise",
+    "pdf": [
+      17,
+      17
+    ],
+    "printed": [
+      "5",
+      "5"
+    ],
+    "lines": [
+      28,
+      28
+    ],
+    "summary": "Four times the sum of consecutive cubes is the square of n times its successor.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": "exercise_2_3_c",
+    "alias": "SumOfCubes",
+    "mathlib": [
+      "Finset.sum_range_succ"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter01_exercise_2_4",
+    "kind": "exercise",
+    "pdf": [
+      17,
+      17
+    ],
+    "printed": [
+      "5",
+      "5"
+    ],
+    "lines": [
+      29,
+      38
+    ],
+    "summary": "Integer arithmetic: damaged factorial identity.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 4: integer arithmetic: damaged factorial identity. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter01_exercise_2_5",
+    "kind": "exercise",
+    "pdf": [
+      17,
+      17
+    ],
+    "printed": [
+      "5",
+      "5"
+    ],
+    "lines": [
+      39,
+      41
+    ],
+    "summary": "Integer arithmetic: integer part and remainder with uniqueness, then division without induction.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 5: integer arithmetic: integer part and remainder with uniqueness, then division without induction. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p018_l01",
+    "kind": "claim",
+    "pdf": [
+      18,
+      18
+    ],
+    "printed": [
+      "6",
+      "6"
+    ],
+    "lines": [
+      1,
+      11
+    ],
+    "summary": "Identify the printed closure characterization with ideals of the integer ring.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Identify the printed closure characterization with ideals of the integer ring."
+  },
+  {
+    "id": "p018_l12",
+    "kind": "example",
+    "pdf": [
+      18,
+      18
+    ],
+    "printed": [
+      "6",
+      "6"
+    ],
+    "lines": [
+      12,
+      14
+    ],
+    "summary": "Greatest common divisors: integral linear combinations generate an ideal.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p018_l12: greatest common divisors: integral linear combinations generate an ideal. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter01_theorem_3_1",
+    "kind": "theorem",
+    "pdf": [
+      18,
+      18
+    ],
+    "printed": [
+      "6",
+      "6"
+    ],
+    "lines": [
+      26,
+      28
+    ],
+    "summary": "Greatest common divisors: principal generation of integer ideals.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 3 1: greatest common divisors: principal generation of integer ideals. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter01_theorem_3_2",
+    "kind": "theorem",
+    "pdf": [
+      18,
+      18
+    ],
+    "printed": [
+      "6",
+      "6"
+    ],
+    "lines": [
+      35,
+      37
+    ],
+    "summary": "Greatest common divisors: positive generator as gcd.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 3 2: greatest common divisors: positive generator as gcd. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "p019_l28",
+    "kind": "definition",
+    "pdf": [
+      19,
+      19
+    ],
+    "printed": [
+      "7",
+      "7"
+    ],
+    "lines": [
+      28,
+      30
+    ],
+    "summary": "Positive primes use the natural-number convention.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": "p019_l28",
+    "alias": "PositivePrime",
+    "mathlib": [
+      "Nat.Prime"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "chapter01_theorem_4_1",
+    "kind": "theorem",
+    "pdf": [
+      19,
+      19
+    ],
+    "printed": [
+      "7",
+      "7"
+    ],
+    "lines": [
+      31,
+      35
+    ],
+    "summary": "Unique factorization: existence and uniqueness of prime products.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 4 1: unique factorization: existence and uniqueness of prime products. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter01_lemma_4_2",
+    "kind": "lemma",
+    "pdf": [
+      20,
+      20
+    ],
+    "printed": [
+      "8",
+      "8"
+    ],
+    "lines": [
+      18,
+      19
+    ],
+    "summary": "A prime divisor of an integer product divides one of its factors.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": "lemma_4_2",
+    "alias": "PrimeDividesProduct",
+    "mathlib": [
+      "Prime.dvd_or_dvd"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter01_exercise_4_1",
+    "kind": "exercise",
+    "pdf": [
+      21,
+      21
+    ],
+    "printed": [
+      "9",
+      "9"
+    ],
+    "lines": [
+      36,
+      40
+    ],
+    "summary": "There is a prime larger than any specified natural number.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": "exercise_4_1",
+    "alias": "UnboundedPrimes",
+    "mathlib": [
+      "Nat.exists_infinite_primes"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter01_exercise_4_2_a",
+    "kind": "exercise",
+    "pdf": [
+      22,
+      22
+    ],
+    "printed": [
+      "10",
+      "10"
+    ],
+    "lines": [
+      6,
+      6
+    ],
+    "summary": "Unique factorization: twin primes below one hundred and the unresolved infinitude question (part a).",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 2 a: unique factorization: twin primes below one hundred and the unresolved infinitude question (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter01_exercise_4_2_b",
+    "kind": "exercise",
+    "pdf": [
+      22,
+      22
+    ],
+    "printed": [
+      "10",
+      "10"
+    ],
+    "lines": [
+      7,
+      8
+    ],
+    "summary": "Unique factorization: twin primes below one hundred and the unresolved infinitude question (part b).",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 2 b: unique factorization: twin primes below one hundred and the unresolved infinitude question (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter01_exercise_4_3",
+    "kind": "exercise",
+    "pdf": [
+      22,
+      22
+    ],
+    "printed": [
+      "10",
+      "10"
+    ],
+    "lines": [
+      9,
+      13
+    ],
+    "summary": "Unique factorization: primes one more than a square, finite list and unresolved infinitude.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 3: unique factorization: primes one more than a square, finite list and unresolved infinitude. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter01_exercise_4_4",
+    "kind": "exercise",
+    "pdf": [
+      22,
+      24
+    ],
+    "printed": [
+      "10",
+      "12"
+    ],
+    "lines": [
+      14,
+      14
+    ],
+    "summary": "Unique factorization: odd iterates of the three-times-plus-one process.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 4: unique factorization: odd iterates of the three-times-plus-one process. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p024_l15",
+    "kind": "claim",
+    "pdf": [
+      24,
+      24
+    ],
+    "printed": [
+      "12",
+      "12"
+    ],
+    "lines": [
+      15,
+      24
+    ],
+    "summary": "Prove the correspondence between equivalences and partitions of an arbitrary set.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove the correspondence between equivalences and partitions of an arbitrary set."
+  },
+  {
+    "id": "p025_l04",
+    "kind": "claim",
+    "pdf": [
+      25,
+      25
+    ],
+    "printed": [
+      "13",
+      "13"
+    ],
+    "lines": [
+      4,
+      11
+    ],
+    "summary": "Integer congruence is an equivalence relation.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": "p025_l04",
+    "alias": "CongruenceEquivalence",
+    "mathlib": [
+      "Int.ModEq.refl",
+      "Int.ModEq.symm",
+      "Int.ModEq.trans"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p025_l13",
+    "kind": "claim",
+    "pdf": [
+      25,
+      25
+    ],
+    "printed": [
+      "13",
+      "13"
+    ],
+    "lines": [
+      13,
+      13
+    ],
+    "summary": "Multiplication by the same integer preserves a congruence.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": "p025_l13",
+    "alias": "MultiplyCongruence",
+    "mathlib": [
+      "Int.ModEq.mul_right"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p025_l14",
+    "kind": "claim",
+    "pdf": [
+      25,
+      25
+    ],
+    "printed": [
+      "13",
+      "13"
+    ],
+    "lines": [
+      14,
+      16
+    ],
+    "summary": "Congruences modulo the same integer can be multiplied and added.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": "p025_l14",
+    "alias": "CongruenceArithmetic",
+    "mathlib": [
+      "Int.ModEq.mul",
+      "Int.ModEq.add"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter01_exercise_5_1",
+    "kind": "exercise",
+    "pdf": [
+      25,
+      26
+    ],
+    "printed": [
+      "13",
+      "14"
+    ],
+    "lines": [
+      32,
+      3
+    ],
+    "summary": "Congruence classes: base expansion and uniqueness.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 1: congruence classes: base expansion and uniqueness. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter01_exercise_5_2_a",
+    "kind": "exercise",
+    "pdf": [
+      26,
+      26
+    ],
+    "printed": [
+      "14",
+      "14"
+    ],
+    "lines": [
+      10,
+      11
+    ],
+    "summary": "Congruence classes: prime exponents of gcd and lcm (part a).",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 2 a: congruence classes: prime exponents of gcd and lcm (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter01_exercise_5_2_b",
+    "kind": "exercise",
+    "pdf": [
+      26,
+      26
+    ],
+    "printed": [
+      "14",
+      "14"
+    ],
+    "lines": [
+      12,
+      14
+    ],
+    "summary": "Congruence classes: prime exponents of gcd and lcm (part b).",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 2 b: congruence classes: prime exponents of gcd and lcm (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter01_exercise_5_3_a",
+    "kind": "exercise",
+    "pdf": [
+      26,
+      26
+    ],
+    "printed": [
+      "14",
+      "14"
+    ],
+    "lines": [
+      16,
+      16
+    ],
+    "summary": "Congruence classes: explicit gcd and lcm computations (part a).",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 3 a: congruence classes: explicit gcd and lcm computations (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter01_exercise_5_3_b",
+    "kind": "exercise",
+    "pdf": [
+      26,
+      26
+    ],
+    "printed": [
+      "14",
+      "14"
+    ],
+    "lines": [
+      17,
+      17
+    ],
+    "summary": "Congruence classes: explicit gcd and lcm computations (part b).",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 3 b: congruence classes: explicit gcd and lcm computations (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter01_exercise_5_4_a",
+    "kind": "exercise",
+    "pdf": [
+      26,
+      26
+    ],
+    "printed": [
+      "14",
+      "14"
+    ],
+    "lines": [
+      19,
+      20
+    ],
+    "summary": "Congruence classes: least representatives and Euler counts (part a).",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 4 a: congruence classes: least representatives and Euler counts (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter01_exercise_5_4_b",
+    "kind": "exercise",
+    "pdf": [
+      26,
+      26
+    ],
+    "printed": [
+      "14",
+      "14"
+    ],
+    "lines": [
+      21,
+      22
+    ],
+    "summary": "Congruence classes: least representatives and Euler counts (part b).",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 4 b: congruence classes: least representatives and Euler counts (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter01_exercise_5_4_c",
+    "kind": "exercise",
+    "pdf": [
+      26,
+      26
+    ],
+    "printed": [
+      "14",
+      "14"
+    ],
+    "lines": [
+      23,
+      25
+    ],
+    "summary": "Congruence classes: least representatives and Euler counts (part c).",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 4 c: congruence classes: least representatives and Euler counts (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter01_exercise_5_4_d",
+    "kind": "exercise",
+    "pdf": [
+      26,
+      26
+    ],
+    "printed": [
+      "14",
+      "14"
+    ],
+    "lines": [
+      26,
+      26
+    ],
+    "summary": "Congruence classes: least representatives and Euler counts (part d).",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 4 d: congruence classes: least representatives and Euler counts (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter01_exercise_5_5",
+    "kind": "exercise",
+    "pdf": [
+      26,
+      26
+    ],
+    "printed": [
+      "14",
+      "14"
+    ],
+    "lines": [
+      27,
+      33
+    ],
+    "summary": "Congruence classes: simultaneous residues.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 5: congruence classes: simultaneous residues. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter01_exercise_5_6",
+    "kind": "exercise",
+    "pdf": [
+      26,
+      26
+    ],
+    "printed": [
+      "14",
+      "14"
+    ],
+    "lines": [
+      34,
+      42
+    ],
+    "summary": "Congruence classes: decomposition of a rational reciprocal.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 6: congruence classes: decomposition of a rational reciprocal. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter01_exercise_5_7",
+    "kind": "exercise",
+    "pdf": [
+      26,
+      27
+    ],
+    "printed": [
+      "14",
+      "15"
+    ],
+    "lines": [
+      43,
+      3
+    ],
+    "summary": "Congruence classes: prime-power decomposition for rationals.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 7: congruence classes: prime-power decomposition for rationals. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter01_exercise_5_8",
+    "kind": "exercise",
+    "pdf": [
+      27,
+      27
+    ],
+    "printed": [
+      "15",
+      "15"
+    ],
+    "lines": [
+      4,
+      6
+    ],
+    "summary": "Congruence classes: prime divisibility of binomial coefficients.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 8: congruence classes: prime divisibility of binomial coefficients. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter01_exercise_5_9",
+    "kind": "exercise",
+    "pdf": [
+      27,
+      27
+    ],
+    "printed": [
+      "15",
+      "15"
+    ],
+    "lines": [
+      7,
+      7
+    ],
+    "summary": "Congruence classes: prime-power binomial congruence.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 9: congruence classes: prime-power binomial congruence. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter01_exercise_5_10",
+    "kind": "exercise",
+    "pdf": [
+      27,
+      27
+    ],
+    "printed": [
+      "15",
+      "15"
+    ],
+    "lines": [
+      8,
+      13
+    ],
+    "summary": "Congruence classes: composite counterexamples for binomial divisibility.",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 10: congruence classes: composite counterexamples for binomial divisibility. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter01_exercise_5_11_a",
+    "kind": "exercise",
+    "pdf": [
+      27,
+      27
+    ],
+    "printed": [
+      "15",
+      "15"
+    ],
+    "lines": [
+      14,
+      15
+    ],
+    "summary": "Congruence classes: decimal tests for divisibility (part a).",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 11 a: congruence classes: decimal tests for divisibility (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter01_exercise_5_11_b",
+    "kind": "exercise",
+    "pdf": [
+      27,
+      27
+    ],
+    "printed": [
+      "15",
+      "15"
+    ],
+    "lines": [
+      16,
+      17
+    ],
+    "summary": "Congruence classes: decimal tests for divisibility (part b).",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 11 b: congruence classes: decimal tests for divisibility (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter01_exercise_5_11_c",
+    "kind": "exercise",
+    "pdf": [
+      27,
+      27
+    ],
+    "printed": [
+      "15",
+      "15"
+    ],
+    "lines": [
+      18,
+      23
+    ],
+    "summary": "Congruence classes: decimal tests for divisibility (part c).",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 11 c: congruence classes: decimal tests for divisibility (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter01_exercise_5_12_a",
+    "kind": "exercise",
+    "pdf": [
+      27,
+      27
+    ],
+    "printed": [
+      "15",
+      "15"
+    ],
+    "lines": [
+      28,
+      29
+    ],
+    "summary": "Congruence classes: palindromic primes, parity and unresolved infinitude (part a).",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 12 a: congruence classes: palindromic primes, parity and unresolved infinitude (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter01_exercise_5_12_b",
+    "kind": "exercise",
+    "pdf": [
+      27,
+      27
+    ],
+    "printed": [
+      "15",
+      "15"
+    ],
+    "lines": [
+      30,
+      31
+    ],
+    "summary": "Congruence classes: palindromic primes, parity and unresolved infinitude (part b).",
+    "dependencies": [],
+    "file": "Chapter01/Integers.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 12 b: congruence classes: palindromic primes, parity and unresolved infinitude (part b). A solution with the specified hypotheses and construction is outstanding."
+  }
+]

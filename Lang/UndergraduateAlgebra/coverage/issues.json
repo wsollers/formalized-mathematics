@@ -1,0 +1,440 @@
+{
+  "open": [
+    {
+      "id": "p014_l23",
+      "pdf": [
+        14,
+        14
+      ],
+      "lines": [
+        23,
+        29
+      ],
+      "issue": "Relate the stated positive-integer well-ordering principle and induction."
+    },
+    {
+      "id": "chapter01_exercise_2_1",
+      "pdf": [
+        17,
+        17
+      ],
+      "lines": [
+        11,
+        23
+      ],
+      "issue": "Exercise 2 1: integer arithmetic: Pascal recurrence. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter01_exercise_2_2",
+      "pdf": [
+        17,
+        17
+      ],
+      "lines": [
+        24,
+        24
+      ],
+      "issue": "Exercise 2 2: integer arithmetic: induction on the missing binomial display. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter01_exercise_2_4",
+      "pdf": [
+        17,
+        17
+      ],
+      "lines": [
+        29,
+        38
+      ],
+      "issue": "Exercise 2 4: integer arithmetic: damaged factorial identity. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter01_exercise_2_5",
+      "pdf": [
+        17,
+        17
+      ],
+      "lines": [
+        39,
+        41
+      ],
+      "issue": "Exercise 2 5: integer arithmetic: integer part and remainder with uniqueness, then division without induction. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "p018_l01",
+      "pdf": [
+        18,
+        18
+      ],
+      "lines": [
+        1,
+        11
+      ],
+      "issue": "Identify the printed closure characterization with ideals of the integer ring."
+    },
+    {
+      "id": "p018_l12",
+      "pdf": [
+        18,
+        18
+      ],
+      "lines": [
+        12,
+        14
+      ],
+      "issue": "Example p018_l12: greatest common divisors: integral linear combinations generate an ideal. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter01_theorem_3_1",
+      "pdf": [
+        18,
+        18
+      ],
+      "lines": [
+        26,
+        28
+      ],
+      "issue": "Theorem 3 1: greatest common divisors: principal generation of integer ideals. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter01_theorem_3_2",
+      "pdf": [
+        18,
+        18
+      ],
+      "lines": [
+        35,
+        37
+      ],
+      "issue": "Theorem 3 2: greatest common divisors: positive generator as gcd. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter01_theorem_4_1",
+      "pdf": [
+        19,
+        19
+      ],
+      "lines": [
+        31,
+        35
+      ],
+      "issue": "Theorem 4 1: unique factorization: existence and uniqueness of prime products. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter01_exercise_4_2_a",
+      "pdf": [
+        22,
+        22
+      ],
+      "lines": [
+        6,
+        6
+      ],
+      "issue": "Exercise 4 2 a: unique factorization: twin primes below one hundred and the unresolved infinitude question (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter01_exercise_4_2_b",
+      "pdf": [
+        22,
+        22
+      ],
+      "lines": [
+        7,
+        8
+      ],
+      "issue": "Exercise 4 2 b: unique factorization: twin primes below one hundred and the unresolved infinitude question (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter01_exercise_4_3",
+      "pdf": [
+        22,
+        22
+      ],
+      "lines": [
+        9,
+        13
+      ],
+      "issue": "Exercise 4 3: unique factorization: primes one more than a square, finite list and unresolved infinitude. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter01_exercise_4_4",
+      "pdf": [
+        22,
+        24
+      ],
+      "lines": [
+        14,
+        14
+      ],
+      "issue": "Exercise 4 4: unique factorization: odd iterates of the three-times-plus-one process. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "p024_l15",
+      "pdf": [
+        24,
+        24
+      ],
+      "lines": [
+        15,
+        24
+      ],
+      "issue": "Prove the correspondence between equivalences and partitions of an arbitrary set."
+    },
+    {
+      "id": "chapter01_exercise_5_1",
+      "pdf": [
+        25,
+        26
+      ],
+      "lines": [
+        32,
+        3
+      ],
+      "issue": "Exercise 5 1: congruence classes: base expansion and uniqueness. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter01_exercise_5_2_a",
+      "pdf": [
+        26,
+        26
+      ],
+      "lines": [
+        10,
+        11
+      ],
+      "issue": "Exercise 5 2 a: congruence classes: prime exponents of gcd and lcm (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter01_exercise_5_2_b",
+      "pdf": [
+        26,
+        26
+      ],
+      "lines": [
+        12,
+        14
+      ],
+      "issue": "Exercise 5 2 b: congruence classes: prime exponents of gcd and lcm (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter01_exercise_5_3_a",
+      "pdf": [
+        26,
+        26
+      ],
+      "lines": [
+        16,
+        16
+      ],
+      "issue": "Exercise 5 3 a: congruence classes: explicit gcd and lcm computations (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter01_exercise_5_3_b",
+      "pdf": [
+        26,
+        26
+      ],
+      "lines": [
+        17,
+        17
+      ],
+      "issue": "Exercise 5 3 b: congruence classes: explicit gcd and lcm computations (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter01_exercise_5_4_a",
+      "pdf": [
+        26,
+        26
+      ],
+      "lines": [
+        19,
+        20
+      ],
+      "issue": "Exercise 5 4 a: congruence classes: least representatives and Euler counts (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter01_exercise_5_4_b",
+      "pdf": [
+        26,
+        26
+      ],
+      "lines": [
+        21,
+        22
+      ],
+      "issue": "Exercise 5 4 b: congruence classes: least representatives and Euler counts (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter01_exercise_5_4_c",
+      "pdf": [
+        26,
+        26
+      ],
+      "lines": [
+        23,
+        25
+      ],
+      "issue": "Exercise 5 4 c: congruence classes: least representatives and Euler counts (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter01_exercise_5_4_d",
+      "pdf": [
+        26,
+        26
+      ],
+      "lines": [
+        26,
+        26
+      ],
+      "issue": "Exercise 5 4 d: congruence classes: least representatives and Euler counts (part d). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter01_exercise_5_5",
+      "pdf": [
+        26,
+        26
+      ],
+      "lines": [
+        27,
+        33
+      ],
+      "issue": "Exercise 5 5: congruence classes: simultaneous residues. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter01_exercise_5_6",
+      "pdf": [
+        26,
+        26
+      ],
+      "lines": [
+        34,
+        42
+      ],
+      "issue": "Exercise 5 6: congruence classes: decomposition of a rational reciprocal. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter01_exercise_5_7",
+      "pdf": [
+        26,
+        27
+      ],
+      "lines": [
+        43,
+        3
+      ],
+      "issue": "Exercise 5 7: congruence classes: prime-power decomposition for rationals. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter01_exercise_5_8",
+      "pdf": [
+        27,
+        27
+      ],
+      "lines": [
+        4,
+        6
+      ],
+      "issue": "Exercise 5 8: congruence classes: prime divisibility of binomial coefficients. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter01_exercise_5_9",
+      "pdf": [
+        27,
+        27
+      ],
+      "lines": [
+        7,
+        7
+      ],
+      "issue": "Exercise 5 9: congruence classes: prime-power binomial congruence. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter01_exercise_5_10",
+      "pdf": [
+        27,
+        27
+      ],
+      "lines": [
+        8,
+        13
+      ],
+      "issue": "Exercise 5 10: congruence classes: composite counterexamples for binomial divisibility. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter01_exercise_5_11_a",
+      "pdf": [
+        27,
+        27
+      ],
+      "lines": [
+        14,
+        15
+      ],
+      "issue": "Exercise 5 11 a: congruence classes: decimal tests for divisibility (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter01_exercise_5_11_b",
+      "pdf": [
+        27,
+        27
+      ],
+      "lines": [
+        16,
+        17
+      ],
+      "issue": "Exercise 5 11 b: congruence classes: decimal tests for divisibility (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter01_exercise_5_11_c",
+      "pdf": [
+        27,
+        27
+      ],
+      "lines": [
+        18,
+        23
+      ],
+      "issue": "Exercise 5 11 c: congruence classes: decimal tests for divisibility (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter01_exercise_5_12_a",
+      "pdf": [
+        27,
+        27
+      ],
+      "lines": [
+        28,
+        29
+      ],
+      "issue": "Exercise 5 12 a: congruence classes: palindromic primes, parity and unresolved infinitude (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter01_exercise_5_12_b",
+      "pdf": [
+        27,
+        27
+      ],
+      "lines": [
+        30,
+        31
+      ],
+      "issue": "Exercise 5 12 b: congruence classes: palindromic primes, parity and unresolved infinitude (part b). A solution with the specified hypotheses and construction is outstanding."
+    }
+  ],
+  "exclusions": [
+    {
+      "pdf": [
+        1,
+        12
+      ],
+      "reason": "Front matter and contents used for identification and navigation."
+    },
+    {
+      "pdf": [
+        391,
+        399
+      ],
+      "reason": "Bibliography, index or publisher listings; navigation only."
+    }
+  ]
+}
