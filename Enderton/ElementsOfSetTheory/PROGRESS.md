@@ -20,6 +20,7 @@ ambiguous. See [source](SOURCE.md), [representation](REPRESENTATION.md),
 | Chapter07 | 177–218 | 25 | 2 | 72 | 178:8 `p178_l08` |
 | Chapter08 | 219–250 | 14 | 1 | 48 | 220:27 `p220_l27` |
 | Chapter09 | 251–272 | 16 | 2 | 30 | 258:9 `theorem_9E` |
-| Total | 11–272 | 223 | 9 | 421 | 11:16 `p011_l16` |
+| AppendixA | 273–278 | 12 | 0 | 3 | 273:8 `p273_l08` |
+| Total | 11–278 | 235 | 9 | 424 | 11:16 `p011_l16` |
 
-Next: PDF 273, AppendixA.
+Next: return to the first unresolved locator in each chapter and audit remaining source coverage.

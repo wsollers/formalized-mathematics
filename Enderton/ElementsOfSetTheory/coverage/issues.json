@@ -420,7 +420,10 @@
     {"id":"exercise_9_17","pdf":[272,272],"lines":[20,24],"issue":"No complete solution in this representation. Pending: König for products."},
     {"id":"exercise_9_18","pdf":[272,272],"lines":[25,27],"issue":"No complete solution in this representation. Pending: normality counterexamples."},
     {"id":"exercise_9_19","pdf":[272,272],"lines":[28,30],"issue":"No complete solution in this representation. Pending: small subsets in stages."},
-    {"id":"exercise_9_20","pdf":[272,272],"lines":[31,33],"issue":"No complete solution in this representation. Pending: normal operations preserve cofinality."}
+    {"id":"exercise_9_20","pdf":[272,272],"lines":[31,33],"issue":"No complete solution in this representation. Pending: normal operations preserve cofinality."},
+    {"id":"p273_l08","pdf":[273,274],"lines":[8,28],"issue":"Remaining syntax or explicit construction: Explicit Boolean tables for the connective primitives."},
+    {"id":"p276_l04","pdf":[276,276],"lines":[4,4],"issue":"Remaining syntax or explicit construction: Finite admiration relation counterexample."},
+    {"id":"p277_l19","pdf":[277,277],"lines":[19,19],"issue":"Remaining syntax or explicit construction: Mechanical elimination of all defined symbols with capture avoidance."}
   ],
   "excluded": [
     {"pdf":[1,10],"reason":"Front matter, orientation and navigation; not counted as chapter results."},

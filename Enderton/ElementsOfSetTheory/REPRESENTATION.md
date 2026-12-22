@@ -83,3 +83,9 @@ reflexivity. For cardinal cofinality take the initial ordinal first. The
 source admits zero and one as regular, so use the equality definition
 rather than Mathlib’s `IsRegular`, which requires infinitude. Statements
 about `V` in the metatheory do not assert internal satisfaction of ZF.
+
+## AppendixA · Notation, logic and proofs
+
+Connective and quantifier laws are semantic equivalences in classical
+`Prop`. A formula context with a fresh variable is modeled by a predicate
+on `ZFSet`. These substitutions do not define a syntax-level compiler.
