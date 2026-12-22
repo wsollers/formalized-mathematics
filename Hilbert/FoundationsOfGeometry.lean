@@ -5,3 +5,4 @@ import Hilbert.FoundationsOfGeometry.Chapter03.Proportion
 import Hilbert.FoundationsOfGeometry.Chapter04.Content
 import Hilbert.FoundationsOfGeometry.Chapter05.Desargues
 import Hilbert.FoundationsOfGeometry.Chapter06.Archimedes
+import Hilbert.FoundationsOfGeometry.Chapter07.Constructions

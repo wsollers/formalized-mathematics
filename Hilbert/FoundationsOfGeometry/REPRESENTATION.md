@@ -69,3 +69,12 @@ Bracket the scaled second factor by consecutive integers. Centrality of the
 integer endpoints bounds the scaled commutator by that same first factor,
 a contradiction. This version needs no division. The relation in §33
 alone proves the obstruction, not existence of Hilbert's ordered series ring.
+
+## VII. Constructions
+
+Use a real subfield for the numerical closure test in §37; the variable
+parameter problem and its geometric realization are separate. Total
+positivity in §38 quantifies strictly over real embeddings, including
+the empty family. `NonnegativeRationalFourSquares` applies the integral
+four-square theorem to the numerator times the denominator, then divides
+each witness by the denominator. This proves the constant case only.

@@ -13,6 +13,7 @@ Only the Actions run at the corresponding commit checks elaboration.
 | Chapter04 | 12 | 0 | 14 |
 | Chapter05 | 9 | 0 | 16 |
 | Chapter06 | 4 | 0 | 9 |
-| Total | 98 | 0 | 91 |
+| Chapter07 | 7 | 0 | 16 |
+| Total | 105 | 0 | 107 |
 
-Last recorded PDF page: 78. See [source map](SOURCE.md) for part boundaries.
+Last recorded PDF page: 87. See [source map](SOURCE.md) for part boundaries.
