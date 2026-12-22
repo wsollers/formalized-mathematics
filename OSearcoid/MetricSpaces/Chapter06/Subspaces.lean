@@ -89,9 +89,13 @@ include product indices
 
 theorem theorem_6_5_1_limit (w : ∀ i, E i) : convergesFor space x w ↔
     ∀ i, Tendsto (fun n => x n i) atTop (𝓝 (w i)) := by
-  have same : TopologicallyEquivalent space (inferInstance : MetricSpace (∀ i, E i)) :=
-    Eq.trans product (Set.ext fun U => boxTopology U)
-  exact (theorem_6_2_3 same x w).trans tendsto_pi_nhds
+  have same : underlyingTopology space = (inferInstance : TopologicalSpace (∀ i, E i)) := by
+    apply TopologicalSpace.ext_iff.mpr
+    intro U
+    exact (Set.ext_iff.mp product U).trans (boxTopology U)
+  change Tendsto x atTop (@nhds _ (underlyingTopology space) w) ↔ _
+  rw [same]
+  exact tendsto_pi_nhds
 abbrev ProductLimitsAreExactlyCoordinateLimits := @theorem_6_5_1_limit
 
 theorem theorem_6_5_1 : (∃ w, convergesFor space x w) ↔

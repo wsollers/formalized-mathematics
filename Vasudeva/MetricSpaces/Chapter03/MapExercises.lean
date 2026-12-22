@@ -51,7 +51,10 @@ theorem exercise_3_8_2 :
   rintro ⟨x,y⟩ small
   simp only [Prod.dist_eq, Real.dist_eq, sub_zero, max_lt_iff] at small
   have estimate : 3/2*(|x|+|y|) < ε := by linarith [small.1, small.2]
-  simpa [Real.dist_eq] using (p150_l47 x y).2.2.trans_lt estimate
+  have origin : ((0 : ℝ)^3 - 0^3)/(0^2 + 0^2) = 0 := by norm_num
+  change dist ((x^3-y^3)/(x^2+y^2)) (((0 : ℝ)^3 - 0^3)/(0^2 + 0^2)) < ε
+  rw [origin, Real.dist_eq, sub_zero]
+  exact (p150_l47 x y).2.2.trans_lt estimate
 abbrev CubicAtOrigin := exercise_3_8_2
 
 -- 151:1-27 Inverse images preserve the interior inclusion precisely for continuous maps.

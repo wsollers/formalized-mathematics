@@ -5,7 +5,7 @@ import Laures.ABasicCourseInTopology.Chapter06.Homotopy
 noncomputable section
 namespace Laures.ABasicCourseInTopology.Chapter11
 open CategoryTheory Limits Simplicial Opposite MonoidalCategory Chapter04
-open scoped unitInterval
+open scoped unitInterval ContinuousMap
 universe u
 variable {C D : Type u} [SmallCategory C] [SmallCategory D]
 

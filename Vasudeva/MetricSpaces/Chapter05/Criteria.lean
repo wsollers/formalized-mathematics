@@ -47,11 +47,11 @@ abbrev AccumulationEquivalentToSubsequenceLimits := @proposition_5_2_1
 theorem p186_l08 {u : ℕ → X} (finite : (range u).Finite) :
     ∃ x, ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ n, u (φ n) = x := by
   have repeats : ∃ x ∈ range u, ∃ᶠ n in atTop, u n = x := by
-    by_contra! noRepeat
+    by_contra noRepeat
     have avoids : ∀ᶠ n in atTop, ∀ x ∈ range u, u n ≠ x := by
       apply (eventually_all_finite finite).mpr
       intro x member
-      simpa [Frequently] using noRepeat x member
+      exact not_frequently.mp fun often => noRepeat ⟨x, member, often⟩
     obtain ⟨n, omitted⟩ := avoids.exists
     exact omitted _ (mem_range_self n) rfl
   obtain ⟨x, _, often⟩ := repeats
@@ -68,14 +68,21 @@ theorem p186_l11 {u : ℕ → X} {x : X} (limit : x ∈ derivedSet (range u)) :
       (proposition_2_1_19 limit (radiusPositive n)).exists_notMem_finite
         ((finite_Iic previous).image u)
     exact ⟨j, lt_of_not_ge fun early => newPoint (mem_image_of_mem u (mem_Iic.mpr early)), near⟩
-  let φ : ℕ → ℕ := Nat.rec (Nat.find (later 0 0)) fun n previous =>
-    Nat.find (later (n+1) previous)
+  have firstVisit (n previous : ℕ) :
+      ∃ k, previous < k ∧ dist (u k) x < stepRadius n ∧
+        ∀ j, previous < j → dist (u j) x < stepRadius n → k ≤ j := by
+    have existsVisit := later n previous
+    obtain ⟨past, near⟩ := Nat.find_spec existsVisit
+    exact ⟨Nat.find existsVisit, past, near,
+      fun j laterIndex closer => Nat.find_min' existsVisit ⟨laterIndex, closer⟩⟩
+  choose visit past near earliest using firstVisit
+  let φ : ℕ → ℕ := Nat.rec (visit 0 0) fun n previous => visit (n+1) previous
   have close (n : ℕ) : dist (u (φ n)) x < stepRadius n := by
     cases n with
-    | zero => exact (Nat.find_spec (later 0 0)).2
-    | succ n => exact (Nat.find_spec (later (n+1) (φ n))).2
-  refine ⟨φ, strictMono_nat_of_lt_succ fun n => (Nat.find_spec (later (n+1) (φ n))).1,
-    close, fun n j past near => Nat.find_min' (later (n+1) (φ n)) ⟨past, near⟩, ?_⟩
+    | zero => exact near 0 0
+    | succ n => exact near (n+1) (φ n)
+  refine ⟨φ, strictMono_nat_of_lt_succ fun n => past (n+1) (φ n),
+    close, fun n => earliest (n+1) (φ n), ?_⟩
   exact Metric.tendsto_nhds.mpr fun ε positive =>
     (radiusLimit.eventually (gt_mem_nhds positive)).mono fun n small => (close n).trans small
 abbrev FirstLaterVisitsConvergeToLimitPoint := @p186_l11
@@ -125,7 +132,7 @@ theorem definition_5_2_7 (X : Type*) [MetricSpace X] :
   isCountablyCompact_univ_iff.symm.trans isCountablyCompact_iff_countable_open_cover
 abbrev CountableCoverCriterion := @definition_5_2_7
 
-theorem p187_l36 (Y : Type*) [TopologicalSpace Y] [TopologicalSpace.SecondCountableTopology Y] :
+theorem p187_l36 (Y : Type*) [TopologicalSpace Y] [SecondCountableTopology Y] :
     CountablyCompactSpace Y ↔ CompactSpace Y := by
   rw [← isCountablyCompact_univ_iff, ← isCompact_univ_iff]
   exact ⟨IsCountablyCompact.isCompact, IsCompact.isCountablyCompact⟩

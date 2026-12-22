@@ -167,9 +167,9 @@ theorem theorem_6_10_1 (conserving : definition_1_6_2 d) (u : ℕ → ∀ i, E i
     cauchyFor conserving.1.toSpace u ↔ ∀ i, CauchySeq (fun n => u n i) := by
   have test : cauchyFor conserving.1.toSpace u ↔
       ∀ r > 0, ∃ w, ∃ k, ∀ n ≥ k, d (u n) w < r := by
-    letI := conserving.1.toSpace
-    simpa only [cauchyFor, SequenceTail, definition_6_1_1, image_subset_iff, subset_def,
-      mem_Ici, mem_preimage, mem_ball] using (definition_6_8_1 (x := u))
+    have tails := @definition_6_8_1 _ conserving.1.toSpace u
+    simp only [SequenceTail, definition_6_1_1, image_subset_iff] at tails
+    exact tails
   rw [test]
   constructor
   · intro joint i

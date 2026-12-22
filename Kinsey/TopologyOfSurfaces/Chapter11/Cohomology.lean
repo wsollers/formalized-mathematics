@@ -55,9 +55,10 @@ lemma paramDerivative (a : Form H k) (p : Param M n) :
     Differentiable ℝ (a.val n p) := (smoothParam a p).differentiable (by simp)
 
 lemma differentiates {a : LocalForm n k} (ha : ContDiff ℝ ∞ a) :
-    ContDiff ℝ ∞ (extDeriv a) :=
-  (alternatizeUncurryFinCLM (n := k) ℝ (Domain n) ℝ).contDiff.comp
-    (ha.fderiv_right (m := ∞) (by simp))
+    ContDiff ℝ ∞ (extDeriv a) := by
+  let alternate := alternatizeUncurryFinCLM (n := k) ℝ (Domain n) ℝ
+  change ContDiff ℝ ∞ (alternate ∘ fderiv ℝ a)
+  exact alternate.contDiff.comp (contDiff_infty_iff_fderiv.mp ha).2
 
 def p250_l04 (H : SmoothSubmanifold d M) (k : ℕ) : Form H k →+ Form H (k+1) where
   toFun a := ⟨fun n p => extDeriv (a.val n p), by
@@ -65,7 +66,8 @@ def p250_l04 (H : SmoothSubmanifold d M) (k : ℕ) : Form H k →+ Form H (k+1) 
     have h := funext (a.property.2 n m p g hg)
     change extDeriv (a.val m (restrictParam p g hg)) x = _
     rw [h]
-    exact extDeriv_pullback (paramDerivative a p (g x)) hg.contDiffAt (by simp)⟩
+    have twiceSmooth : ContDiff ℝ 2 g := contDiff_infty.mp hg 2
+    exact extDeriv_pullback (paramDerivative a p (g x)) twiceSmooth.contDiffAt (by simp)⟩
   map_zero' := by
     apply Subtype.ext; funext n p x
     change extDeriv (0 : LocalForm n k) x = 0
@@ -77,7 +79,8 @@ abbrev Exterior := @p250_l04
 
 theorem p250_l05 (a : Form H k) : Exterior H (k+1) (Exterior H k a) = 0 := by
   apply Subtype.ext; funext n p
-  exact extDeriv_extDeriv (smoothParam a p) (by simp)
+  have twiceSmooth : ContDiff ℝ 2 (a.val n p) := contDiff_infty.mp (smoothParam a p) 2
+  exact extDeriv_extDeriv twiceSmooth (by simp)
 abbrev ExteriorSquared := @p250_l05
 
 def definition_11_28 (H : SmoothSubmanifold d M) (k : ℕ) : AddSubgroup (Form H k) :=

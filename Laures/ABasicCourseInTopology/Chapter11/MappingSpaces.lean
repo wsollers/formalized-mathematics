@@ -4,7 +4,7 @@ import Laures.ABasicCourseInTopology.Chapter06.Homotopy
 noncomputable section
 namespace Laures.ABasicCourseInTopology.Chapter11
 open CategoryTheory Simplicial Opposite
-open scoped unitInterval
+open scoped unitInterval ContinuousMap
 universe u
 
 variable (Y Z : Type u) [TopologicalSpace Y] [TopologicalSpace Z]

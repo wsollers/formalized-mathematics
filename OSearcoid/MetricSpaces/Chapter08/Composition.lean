@@ -20,7 +20,7 @@ abbrev CompositionPreservesContinuity := @theorem_8_5_1
 
 theorem p153_l34_counterexample :
     ∃ (X : Type) (space : MetricSpace X) (u : X → ℝ),
-      @Continuous X ℝ space.toTopologicalSpace inferInstance (rationalMark ∘ u) ∧
+      @Continuous X ℝ (underlyingTopology space) inferInstance (rationalMark ∘ u) ∧
       ¬ Continuous ((range u).restrict rationalMark) := by
   let unit := (example_1_1_7 ℝ).toSpace
   refine ⟨ℝ, unit, id, continuous_def.mpr fun _ _ =>

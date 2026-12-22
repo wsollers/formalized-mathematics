@@ -77,7 +77,6 @@ abbrev SupremumMetricOnSignedUnitSequences := exercise_4_28_metric
 
 theorem exercise_4_28 : ¬ separableFor exercise_4_28_metric.toSpace := by
   classical
-  letI := exercise_4_28_metric.toSpace
   intro separable
   obtain ⟨D, countable, dense⟩ := (separableForCriterion _).mp separable
   letI : Countable D := countable.to_subtype
@@ -85,7 +84,8 @@ theorem exercise_4_28 : ¬ separableFor exercise_4_28_metric.toSpace := by
   let code (A : Set ℕ) : BoundedSequences :=
     fun i => if i ∈ A then ⟨1, by norm_num, le_rfl⟩ else ⟨-1, le_rfl, by norm_num⟩
   have approximates (A : Set ℕ) : ∃ y : D, uniformGap entry (code A) y.val < 1 := by
-    obtain ⟨y, member, close⟩ := (show Dense D from dense).exists_dist_lt (code A) zero_lt_one
+    obtain ⟨y, member, close⟩ := @Dense.exists_dist_lt BoundedSequences
+      exercise_4_28_metric.toSpace.toPseudoMetricSpace D dense (code A) 1 zero_lt_one
     exact ⟨⟨y, member⟩, close⟩
   choose near bound using approximates
   have decode (A : Set ℕ) (i : ℕ) : i ∈ A ↔ 0 < entry (near A).val i := by

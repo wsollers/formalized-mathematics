@@ -102,6 +102,7 @@ lemma grid (H : C(I × I,X)) : L.Commutes H zero_le_one zero_le_one := by
         erw [L.trace_split _ (m (Nat.zero_le k)) (m (Nat.le_succ k)),
           L.trace_split (row H (t (n+1))) (m (Nat.zero_le k)) (m (Nat.le_succ k)),
           Category.assoc,cell,← Category.assoc,ih,Category.assoc]
+        rfl
     obtain ⟨N,hN⟩ := e
     simpa only [z,hN N le_rfl] using h N
   have h (k : ℕ) : L.Commutes H (show t 0 ≤ t k from m (Nat.zero_le _)) zero_le_one := by
@@ -113,6 +114,7 @@ lemma grid (H : C(I × I,X)) : L.Commutes H zero_le_one zero_le_one := by
       erw [L.trace_split (col H 1) (m (Nat.zero_le k)) (m (Nat.le_succ k)),
         L.trace_split (col H 0) (m (Nat.zero_le k)) (m (Nat.le_succ k)),
         ← Category.assoc,ih,Category.assoc,cell,Category.assoc]
+      rfl
   obtain ⟨N,hN⟩ := e
   simpa only [z,hN N le_rfl] using h N
 

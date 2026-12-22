@@ -36,7 +36,7 @@ lemma fill_seam {f : MobiusBand → ProjectivePlane}
     rw [freeEdge,e]
     apply congrArg project
     apply Subtype.ext
-    simp [halfDisc,polar,outer]
+    simp [halfDisc,Chapter01.rim,polar,outer]
     <;> ring
   constructor
   · intro h

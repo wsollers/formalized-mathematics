@@ -81,7 +81,7 @@ private lemma normalizeGrid (point : Glued (Grid.{u} m n)) (weights : GeometricS
     apply objEquiv.injective
     rw [refinedSimplex, Equiv.apply_symm_apply, ← objEquiv_naturality]
     apply OrderHom.ext
-    intro index
+    funext index
     exact Prod.ext (selectorImage first original (cutPositive weights positive index)
       (cutBound weights index)) (selectorImage second original (cutPositive weights positive index)
       (cutBound weights index))

@@ -15,7 +15,16 @@ abbrev LocalDistanceCriterion := @theorem_8_1_1_i
 
 theorem theorem_8_1_1_ii : ContinuousAt f z ↔
     ∀ ε > 0, ∃ δ > 0, f '' ball z δ ⊆ ball (f z) ε := by
-  simp only [theorem_8_1_1_i, image_subset_iff, subset_def, mem_preimage, mem_ball]
+  rw [theorem_8_1_1_i]
+  constructor
+  · intro controls ε positive
+    obtain ⟨δ, small, bound⟩ := controls ε positive
+    refine ⟨δ, small, ?_⟩
+    rintro _ ⟨x, near, rfl⟩
+    exact mem_ball.mpr (bound (mem_ball.mp near))
+  intro images ε positive
+  obtain ⟨δ, small, included⟩ := images ε positive
+  exact ⟨δ, small, fun {x} near => mem_ball.mp (included (mem_image_of_mem f (mem_ball.mpr near)))⟩
 abbrev CenteredBallImageCriterion := @theorem_8_1_1_ii
 
 theorem theorem_8_1_1_iii : ContinuousAt f z ↔ ∀ y r, f z ∈ ball y r →
@@ -164,7 +173,7 @@ abbrev EveryFiniteDomainMapIsUniversallyMetricContinuous := @question_8_3_5
 
 theorem p148_l31 : ∃ f : Bool → Bool, f false ≠ f true ∧
     ∀ domain target : MetricSpace Bool,
-      @Continuous Bool Bool domain.toTopologicalSpace target.toTopologicalSpace f := by
+      @Continuous Bool Bool (underlyingTopology domain) (underlyingTopology target) f := by
   refine ⟨id, Bool.false_ne_true, fun domain target => ?_⟩
   exact @question_8_3_5 Bool Bool domain target inferInstance id
 abbrev NonconstantUniversalMetricContinuityWitness := p148_l31
@@ -172,12 +181,12 @@ abbrev NonconstantUniversalMetricContinuityWitness := p148_l31
 theorem p148_l32 {A B : Type*} (g : A → B)
     (universal : ∀ domain : TopologicalSpace A, ∀ target : TopologicalSpace B,
       @Continuous A B domain target g) (a b : A) : g a = g b := by
-  have test := (universal ⊤ ⊥).isOpen_preimage {g a} (by trivial)
-  change g ⁻¹' {g a} = ∅ ∨ g ⁻¹' {g a} = univ at test
-  rcases test with empty | all
-  · exact False.elim ((show a ∈ g ⁻¹' {g a} from rfl) |> fun member =>
-      (show a ∉ g ⁻¹' {g a} by simp [empty]) member)
-  · exact Eq.symm (show b ∈ g ⁻¹' {g a} by rw [all]; trivial)
+  have opened := (@continuous_def A B ⊤ ⊥ g).mp (universal ⊤ ⊥) {g a} (by trivial)
+  rcases (TopologicalSpace.isOpen_top_iff _).mp opened with empty | all
+  · have member : a ∈ g ⁻¹' {g a} := rfl
+    rw [empty] at member
+    exact (notMem_empty _ member).elim
+  exact Eq.symm (show b ∈ g ⁻¹' {g a} by rw [all]; trivial)
 abbrev UniversalTopologicalContinuityForcesConstancy := @p148_l32
 
 end OSearcoid.MetricSpaces.Chapter08

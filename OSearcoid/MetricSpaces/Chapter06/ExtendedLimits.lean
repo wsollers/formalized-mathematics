@@ -202,7 +202,7 @@ abbrev NegativeCountingEscapesWithBothExtremaAtBottom := example_6_3_5
 theorem p104_l40 (m : ℕ) : upperTail descending m = extended descending m ∧
     lowerTail descending m = ⊥ := by
   refine ⟨le_antisymm (iSup₂_le fun n later => EReal.coe_le_coe_iff.mpr ?_)
-    (le_iSup₂ m le_rfl), bot_unique ?_⟩
+    (le_iSup₂ (f := fun n (_ : m ≤ n) => extended descending n) m le_rfl), bot_unique ?_⟩
   · unfold descending
     linarith [Nat.cast_le (α := ℝ) |>.mpr later]
   exact (le_iSup (lowerTail descending) m).trans_eq

@@ -6,7 +6,7 @@ import Mathlib.CategoryTheory.LiftingProperties.Adjunction
 noncomputable section
 namespace Laures.ABasicCourseInTopology.Chapter11
 open CategoryTheory Simplicial Opposite Chapter03 Chapter06
-open scoped SSet.modelCategoryQuillen unitInterval
+open scoped SSet.modelCategoryQuillen unitInterval ContinuousMap
 universe u
 
 theorem componentLabels (X : SSet.{u}) {D : Type*} (label : ZerothHomotopy (Glued X) → D)
@@ -30,9 +30,11 @@ theorem p235_l23 (X : SSet.{u}) : ¬ Nonempty (SineSpace ≃ₕ Glued X) := by
   letI : DiscreteTopology (ZerothHomotopy (Glued X)) := ⟨rfl⟩
   apply SineConnectivityProfile.2.1
   intro first second
-  have equal := ConstantIntoDiscrete _ ((componentLabels X id).comp equivalence.continuous)
-    first second
-  exact Quotient.exact ((ComponentsHomotopyInvariant equivalence).injective equal)
+  have equal : ZerothHomotopy.mk first = ZerothHomotopy.mk second := by
+    apply (ComponentsHomotopyInvariant equivalence).injective
+    exact ConstantIntoDiscrete _ ((componentLabels X id).comp equivalence.continuous)
+      first second
+  exact Quotient.exact equal
 abbrev SineNotRealizableUpToHomotopy := p235_l23
 
 theorem p235_l25 (space : TopCat.{u}) (n : ℕ) :
@@ -69,7 +71,7 @@ theorem p236_l37_counterexample :
       stdSimplexHomeomorphUnitInterval point.val = 0 := by
     obtain ⟨index, other, zero⟩ := point.property
     have different : index ≠ 0 := other
-    obtain rfl : index = 1 := by omega
+    obtain rfl : index = 1 := (by decide : ∀ i : Fin 2, i ≠ 0 → i = 1) index different
     exact Subtype.ext zero
   let toInterval := (RealizedHorn (0 : Fin 2)).symm.trans equivalence
   have equal := stdSimplexHomeomorphUnitInterval.injective

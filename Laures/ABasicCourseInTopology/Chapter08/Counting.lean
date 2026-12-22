@@ -80,7 +80,7 @@ theorem universalImpliesSemilocal [LocallyPathConnectedSpace B] (universal : Uni
   obtain ⟨U,⟨openSet,contains,pathConnected⟩,inside⟩ :=
     (isOpen_isPathConnected_basis b).mem_iff.mp
       (branch.open_source.mem_nhds (projects ▸ localHomeomorphism.apply_self_mem_localInverseAt_source))
-  refine ⟨U,contains,openSet,pathConnected,fun y loop loopInside => ?_⟩
+  refine ⟨U,contains,openSet,pathConnected,fun {y} loop loopInside => ?_⟩
   let lifted : Path (branch y) (branch y) := {
     toFun := branch ∘ loop
     continuous_toFun := branch.continuousOn.comp_continuous loop.continuous

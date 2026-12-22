@@ -96,18 +96,18 @@ variable {ι : Type*} [Fintype ι] [Nonempty ι] {E : ι → Type*} [∀ i, Metr
   {space : MetricSpace (∀ i, E i)}
 
 private theorem productTopology (product : definition_4_5_2_metric space) :
-    space.toTopologicalSpace = (inferInstance : TopologicalSpace (∀ i, E i)) :=
+    underlyingTopology space = (inferInstance : TopologicalSpace (∀ i, E i)) :=
   TopologicalSpace.ext (by ext U; exact Set.ext_iff.mp (canonicalProduct product) U)
 
 theorem p211_l19 (product : definition_4_5_2_metric space) {sets : ∀ i, Set (E i)}
     (connected : ∀ i, IsPreconnected (sets i)) :
-    @IsPreconnected _ space.toTopologicalSpace (univ.pi sets) := by
+    @IsPreconnected _ (underlyingTopology space) (univ.pi sets) := by
   rw [productTopology product]
   exact isPreconnected_univ_pi connected
 abbrev FiniteProductsOfConnectedSubsetsAreConnected := @p211_l19
 
 theorem theorem_11_4_4 [∀ i, Nonempty (E i)] (product : definition_4_5_2_metric space) :
-    @PreconnectedSpace (∀ i, E i) space.toTopologicalSpace ↔ ∀ i, PreconnectedSpace (E i) := by
+    @PreconnectedSpace (∀ i, E i) (underlyingTopology space) ↔ ∀ i, PreconnectedSpace (E i) := by
   classical
   rw [productTopology product]
   constructor

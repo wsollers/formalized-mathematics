@@ -71,9 +71,9 @@ abbrev TwoLoopCoordinates := p124_l12
 
 theorem p124_l07 (m n : ℤ) :
     TwoLoopCoordinates (m • atom 0 + n • atom 1) = (m,n) := by
-  change ((m • atom (0 : Fin 2) + n • atom 1) 0,
-    (m • atom (0 : Fin 2) + n • atom 1) 1) = (m,n)
-  simp [atom,Finsupp.single_apply]
+  let trips : Chain (Fin 2) := m • atom 0 + n • atom 1
+  change (trips 0,trips 1) = (m,n)
+  simp [trips,atom,Finsupp.single_apply]
 abbrev SignedLoopTrips := p124_l07
 
 def figure_6_4 :

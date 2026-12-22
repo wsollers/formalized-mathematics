@@ -75,8 +75,11 @@ lemma oddSeam {f : MobiusBand → ℂ} (hf : Valid f) (hn : ¬ HasRoot f) :
       ∀ t, g (0,t) = -g (1,unitInterval.symm t) := by
   letI : ContractibleSpace unitInterval :=
     (convex_Icc (0 : ℝ) 1).contractibleSpace ⟨0,le_rfl,zero_le_one⟩
-  letI : LocallyPathConnectedSpace unitInterval :=
-    (convex_Icc (0 : ℝ) 1).locallyPathConnectedSpace
+  have intervalConvex : Convex ℝ unitInterval := convex_Icc 0 1
+  letI : LocallyPathConnectedSpace ↥(unitInterval ×ˢ unitInterval) :=
+    (intervalConvex.prod intervalConvex).locallyPathConnectedSpace
+  letI : LocallyPathConnectedSpace Square :=
+    (Homeomorph.Set.prod unitInterval unitInterval).isQuotientMap.locallyPathConnectedSpace
   obtain ⟨L,hL⟩ := Chapter01.lift_log (0,0) (f ∘ mobiusMap)
     (hf.1.comp mobius_cont) (fun x => hf.2 _)
   obtain ⟨g,hg,h⟩ := halveLog L hL
@@ -134,8 +137,10 @@ theorem exercise_4_4_sphere : CompactSpace Chapter01.Globe ∧ ¬ Obstruction Ch
   rcases (collapse_fiber _ _).mp e with rfl | ⟨hx,hy⟩
   · rfl
   rw [Complex.normSq_eq_norm_sq] at hx hy
-  let a : Circle := ⟨x.val,by rw [Metric.mem_sphere,dist_zero_right]; nlinarith [norm_nonneg x.val]⟩
-  let b : Circle := ⟨y.val,by rw [Metric.mem_sphere,dist_zero_right]; nlinarith [norm_nonneg y.val]⟩
+  have xOnRim : ‖x.val‖ = 1 := by nlinarith [norm_nonneg x.val]
+  have yOnRim : ‖y.val‖ = 1 := by nlinarith [norm_nonneg y.val]
+  let a : Circle := ⟨x.val,mem_sphere_zero_iff_norm.mpr xOnRim⟩
+  let b : Circle := ⟨y.val,mem_sphere_zero_iff_norm.mpr yOnRim⟩
   rcases same with he | he <;> exact (he a).trans (he b).symm
 abbrev SphereHasNoSquareRootObstruction := exercise_4_4_sphere
 
@@ -167,6 +172,7 @@ theorem exercise_4_4_band :
   · exact congrArg (fun p => a p * b p) e
   change (x = 0 ∧ y = 1) ∨ (x = 1 ∧ y = 0) at side
   change t.val + r.val = 1 at ht
+  simp only [Pi.mul_apply]
   rcases side with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
   · rw [show r = unitInterval.symm t from Subtype.ext (by rw [unitInterval.coe_symm_eq]; linarith),
       sa,sb,neg_mul_neg]

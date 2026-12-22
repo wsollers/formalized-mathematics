@@ -9,7 +9,9 @@ open scoped unitInterval
 
 abbrev euclid := Complex.orthonormalBasisOneI.repr
 def toRound : Circle ≃ₜ ↥(UnitSphere 1) :=
-  euclid.toHomeomorph.subtype fun z => by simp [Metric.mem_sphere,UnitSphere,p032_l11,euclid]
+  euclid.toHomeomorph.subtype fun z => by
+    change z ∈ Metric.sphere (0 : ℂ) 1 ↔ ‖euclid z‖ = 1
+    rw [mem_sphere_zero_iff_norm,euclid.norm_map]
 
 def direction (z : Circle) := sphereLine 1 (toRound z)
 
@@ -20,7 +22,9 @@ theorem projectivePhase :
   have s : Function.Surjective (fun z : Circle => z^2) := by
     intro z
     obtain ⟨t,rfl⟩ := wrap_surj z
-    exact ⟨Wrap (t/2),by rw [pow_two,← wrap_add,add_halves]⟩
+    refine ⟨Wrap (t/2),?_⟩
+    change Wrap (t/2) ^ (2 : ℕ) = Wrap t
+    rw [pow_two,← wrap_add,add_halves]
   apply equalFiberHomeomorph p (c.isClosedMap.isQuotientMap c s)
   intro x y
   rw [direction,direction,sphereLine,sphereLine,mk_eq_mk_iff']
@@ -60,7 +64,7 @@ def stripCore : LineDiskBundle ≃ₕ RealProjective 1 where
   right_inv := sameMap fun _ => rfl
   left_inv := ⟨{
     toFun := fun z => ⟨(z.2.val.1,⟨z.1.val • z.2.val.2.val,by
-      have h : ‖z.2.val.2.val‖ ≤ 1 := by simpa using z.2.val.2.property
+      have h : ‖z.2.val.2.val‖ ≤ 1 := mem_closedBall_zero_iff.mp z.2.val.2.property
       simpa [Metric.mem_closedBall,norm_smul,Real.norm_eq_abs,abs_of_nonneg z.1.property.1] using
         mul_le_one₀ z.1.property.2 (norm_nonneg _) h⟩),by
       rw [map_smul]; exact z.2.val.1.submodule.smul_mem _ z.2.property⟩
@@ -85,7 +89,7 @@ theorem exercise_7_3_122_boundary :
     intro t
     change turn t ^ (2 : ℤ) = projectivePhase.choose (direction (turn t * 1))
     rw [mul_one,projectivePhase.choose_spec]
-    simp
+    exact zpow_natCast (turn t) 2
   change Multiplicative.ofAdd (Degree (closeLoop p)) = _
   rw [e,example_6_4_3_degree]
 abbrev BoundaryWindsTwice := exercise_7_3_122_boundary

@@ -88,7 +88,7 @@ theorem figure_6_2 :
     constructor
     · exact fun h => ⟨h.1, h.2.le⟩
     · rintro ⟨product, nonnegative⟩
-      exact ⟨product, nonnegative.lt_of_ne fun zero => by simp [← zero] at product⟩
+      exact ⟨product, nonnegative.lt_of_ne fun zero => by norm_num [← zero] at product⟩
   constructor
   · rw [closedForm]
     exact (isClosed_le continuous_const (continuous_fst.mul continuous_snd)).inter
@@ -107,7 +107,7 @@ theorem remark_6_2_9 : ¬ IsClosedMap (Prod.fst : ℝ × ℝ → ℝ) := by
   rw [figure_6_2.2] at rayClosed
   have zero : (0 : ℝ) ∈ closure (Ioi 0) := by rw [closure_Ioi]; exact self_mem_Ici
   rw [rayClosed.closure_eq] at zero
-  exact lt_irrefl _ zero
+  exact lt_irrefl (0 : ℝ) (mem_Ioi.mp zero)
 abbrev FirstProjectionNeedNotBeClosed := remark_6_2_9
 
 theorem proposition_6_2_10 (f : Z → ∀ i, X i) :
@@ -123,7 +123,7 @@ theorem p214_l27_counterexample :
     ext x
     by_cases zero : x = 0 <;> simp [f, zero]
   refine ⟨f, ?_, isOpen_Ioi, by rw [singleton]; exact not_isOpen_singleton 0⟩
-  exact ⟨fun _ _ => trivial⟩
+  exact continuous_bot
 abbrev WrongAmbientTopologyForPreimages := p214_l27_counterexample
 
 theorem p214_l27_corrected {f : Z → ∀ i, X i}

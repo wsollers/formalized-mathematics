@@ -151,7 +151,7 @@ abbrev RepetitionOrAccumulationOfRange := @theorem_6_7_2_v
 theorem theorem_6_7_2_vi : subsequenceLimit x z ↔
     {n | x n = z}.Infinite ∨ ∃ S ⊆ range x, z ∈ AccumulationPoints S := by
   rw [theorem_6_7_2_v]
-  exact or_congr_right' ⟨fun adjacent => ⟨_, Subset.rfl, adjacent⟩,
+  exact or_congr_right' fun _ => ⟨fun adjacent => ⟨_, Subset.rfl, adjacent⟩,
     fun ⟨_, subset, adjacent⟩ => theorem_2_6_5 subset adjacent⟩
 abbrev RepetitionOrAccumulationOfSomeRangeSubset := @theorem_6_7_2_vi
 

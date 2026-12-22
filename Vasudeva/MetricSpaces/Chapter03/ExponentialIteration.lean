@@ -19,14 +19,17 @@ lemma expPartialStep (n : ℕ) (x : ℝ) :
   have rewriteStep : (fun t : ℝ => t + expPartial n t) =
       (fun t : ℝ => (∑ k ∈ Finset.range (n+2), t^k/k.factorial) - 1) := by
     funext t; unfold expPartial; ring
+  have splitConstant : (∑ k ∈ Finset.range (n+2+1), x^k/(k.factorial:ℝ)) =
+      (∑ k ∈ Finset.range (n+2), x^(k+1)/((k+1).factorial:ℝ)) + 1 := by
+    rw [Finset.sum_range_succ']
+    simp
   rw [rewriteStep]
   rw [intervalIntegral.integral_sub
     ((continuous_finsetSum _ (fun k _ => regular k)).intervalIntegrable _ _)
     (intervalIntegrable_const : IntervalIntegrable (fun _ => (1:ℝ)) MeasureTheory.volume 0 x),
     intervalIntegral.integral_finsetSum (fun k _ => (regular k).intervalIntegrable _ _),
-    intervalIntegral.integral_const, expPartial, show n+1+2 = n+2+1 by omega,
-    Finset.sum_range_succ']
-  simp only [term, pow_zero, Nat.factorial_zero, Nat.cast_one, div_one, sub_zero, smul_eq_mul]
+    intervalIntegral.integral_const, expPartial, show n+1+2 = n+2+1 by omega, splitConstant]
+  simp only [term, sub_zero, smul_eq_mul, mul_one]
   ring
 
 -- 148:35-149:43 Successive integrations produce the exponential tail after degree one.
@@ -39,7 +42,7 @@ theorem example_3_7_14_iteration (x : ℝ) :
     induction n with
     | zero =>
       funext t
-      simp [expPartial, Finset.sum_range_succ]; ring
+      simp [expPartial, Finset.sum_range_succ]
     | succ n previous =>
       rw [Function.iterate_succ_apply', previous]
       funext t

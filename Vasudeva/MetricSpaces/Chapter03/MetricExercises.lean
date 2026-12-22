@@ -157,8 +157,9 @@ theorem exercise_3_8_17_embed (base : X) : Isometry (distanceProfile base) ∧
     · have estimate := BoundedContinuousFunction.dist_coe_le_dist
         (f := distanceProfile base x) (g := distanceProfile base y) x
       change dist (dist x x - dist x base) (dist x y - dist x base) ≤ _ at estimate
-      simpa only [Real.dist_eq, sub_sub_sub_cancel_right, dist_self, zero_sub, abs_neg,
-        abs_of_nonneg dist_nonneg] using estimate
+      rw [Real.dist_eq, sub_sub_sub_cancel_right, dist_self, zero_sub, abs_neg,
+        abs_of_nonneg dist_nonneg] at estimate
+      exact estimate
   intro x
   apply LipschitzWith.of_dist_le_mul
   intro y z
@@ -197,8 +198,8 @@ theorem p155_l32 {Z : Type*} [MetricSpace Z] {i : X → Y} {j : X → Z}
     rintro ⟨_, x, rfl⟩ ⟨_, y, rfl⟩
     rw [agrees, agrees, second.2.1.dist_eq]
     exact (first.2.1.dist_eq x y).symm
-  obtain ⟨g, regular, extends, _⟩ := theorem_3_4_9 dense preserves.uniformContinuous
-  have values (x : X) : g (i x) = j x := (extends ⟨i x, mem_range_self x⟩).trans (agrees x)
+  obtain ⟨g, regular, onImage, _⟩ := theorem_3_4_9 dense preserves.uniformContinuous
+  have values (x : X) : g (i x) = j x := (onImage ⟨i x, mem_range_self x⟩).trans (agrees x)
   have iso : Isometry g := by
     apply Isometry.of_dist_eq
     intro y z

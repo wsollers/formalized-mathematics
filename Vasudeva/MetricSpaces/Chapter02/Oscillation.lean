@@ -11,7 +11,7 @@ def definition_2_4_9 (A : Set ℝ) := ∃ F : ℕ → Set ℝ, (∀ n, IsClosed 
 abbrev CountableClosedUnion := definition_2_4_9
 
 theorem example_2_4_10_i {F : Set ℝ} (closed : IsClosed F) : CountableClosedUnion F :=
-  ⟨fun _ => F, fun _ => closed, by simp⟩
+  ⟨fun _ => F, fun _ => closed, (iUnion_const (ι := ℕ) F).symm⟩
 abbrev ClosedSetsAreFSigma := @example_2_4_10_i
 theorem example_2_4_10_ii : CountableClosedUnion rationalPoints := by
   obtain ⟨u, enumerates⟩ := example_2_3_13_i.2.2.1.exists_eq_range

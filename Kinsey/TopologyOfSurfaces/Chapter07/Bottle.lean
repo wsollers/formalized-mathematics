@@ -84,8 +84,10 @@ lemma liftSky (p : Sky → Circle) (hp : Continuous p) :
     rcases (collapse_fiber x y).mp e with rfl|⟨hx,hy⟩
     · rfl
     rw [Complex.normSq_eq_norm_sq] at hx hy
-    let u : Circle := ⟨x.val,by rw [mem_sphere,dist_zero_right]; nlinarith [norm_nonneg x.val]⟩
-    let v : Circle := ⟨y.val,by rw [mem_sphere,dist_zero_right]; nlinarith [norm_nonneg y.val]⟩
+    have xOnRim : ‖x.val‖ = 1 := by nlinarith [norm_nonneg x.val]
+    have yOnRim : ‖y.val‖ = 1 := by nlinarith [norm_nonneg y.val]
+    let u : Circle := ⟨x.val,mem_sphere_zero_iff_norm.mpr xOnRim⟩
+    let v : Circle := ⟨y.val,mem_sphere_zero_iff_norm.mpr yOnRim⟩
     exact wrapCover.const_of_comp (b.continuous.comp Chapter01.rim_continuous)
       (fun i j => by
         simp only [comp_apply,val]

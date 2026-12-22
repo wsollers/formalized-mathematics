@@ -20,7 +20,7 @@ abbrev Semilocal := definition_8_4_4
 lemma Inside.trans {U : Set B} {p : Path a b} {q : Path b c}
     (pathInside : Inside U p) (secondPathInside : Inside U q) : Inside U (p.trans q) := by
   intro t
-  have inRange := mem_range_self (p.trans q) t
+  have inRange : (p.trans q) t ∈ range (p.trans q) := mem_range_self t
   rw [Path.trans_range] at inRange
   rcases inRange with ⟨s,onFirstPath⟩|⟨s,onSecondPath⟩
   · exact onFirstPath ▸ pathInside s
@@ -31,14 +31,15 @@ theorem p179_l08 : Semilocal B ↔
   constructor
   · intro localCondition b
     obtain ⟨U,baseInDomain,openDomain,pathConnected,localCriterion⟩ := localCondition b
-    refine ⟨U,baseInDomain,openDomain,pathConnected,fun x y p q pathInside secondPathInside => ?_⟩
+    refine ⟨U,baseInDomain,openDomain,pathConnected,fun {x y} p q pathInside secondPathInside => ?_⟩
     have trivialDifference := localCriterion (p.trans q.symm) (pathInside.trans (fun s => secondPathInside (unitInterval.symm s)))
-    exact Path.Homotopic.Quotient.eq.mp (by
-      apply (cancel_mono (⟦q.symm⟧ : FundamentalGroupoid.mk y ⟶ FundamentalGroupoid.mk x)).mp
-      exact Path.Homotopic.Quotient.eq.mpr (trivialDifference.trans (Path.Homotopic.trans_symm q).symm))
+    apply (FundamentalGroupoid.fromPath_eq_iff_homotopic p q).mp
+    apply (cancel_mono (FundamentalGroupoid.fromPath (.mk q.symm))).mp
+    exact Path.Homotopic.Quotient.eq.mpr (trivialDifference.trans (Path.Homotopic.trans_symm q).symm)
   · intro localCondition b
     obtain ⟨U,baseInDomain,openDomain,pathConnected,localCriterion⟩ := localCondition b
-    exact ⟨U,baseInDomain,openDomain,pathConnected,fun x p pathInside => localCriterion p _ pathInside (fun _ => by simpa using pathInside 0)⟩
+    exact ⟨U,baseInDomain,openDomain,pathConnected,fun {x} p pathInside =>
+      localCriterion p (Path.refl x) pathInside (fun _ => by simpa using pathInside 0)⟩
 abbrev PathIndependentCharts := @p179_l08
 
 theorem example_8_4_5 (simplyConnectedNeighborhoods : ∀ b : B, ∃ U : Set B, b ∈ U ∧ IsOpen U ∧ IsSimplyConnected U) :
@@ -47,7 +48,7 @@ theorem example_8_4_5 (simplyConnectedNeighborhoods : ∀ b : B, ∃ U : Set B, 
   intro b
   obtain ⟨U,baseInDomain,openDomain,simplyConnectedDomain⟩ := simplyConnectedNeighborhoods b
   letI := simplyConnectedDomain.simplyConnectedSpace
-  refine ⟨U,baseInDomain,openDomain,simplyConnectedDomain.isPathConnected,fun x y p q pathInside secondPathInside => ?_⟩
+  refine ⟨U,baseInDomain,openDomain,simplyConnectedDomain.isPathConnected,fun {x y} p q pathInside secondPathInside => ?_⟩
   have startInDomain : x ∈ U := by simpa using pathInside 0
   have endInDomain : y ∈ U := by simpa using pathInside 1
   let restrictPath (a : Path x y) (pathInDomain : Inside U a) : Path (⟨x,startInDomain⟩ : U) ⟨y,endInDomain⟩ :=
@@ -108,16 +109,16 @@ abbrev SumProjection := @p179_l25
 instance p180_l11 : TopologicalSpace (Total system) where
   IsOpen W := ∀ z ∈ W, ∃ U : Set B, IsOpen U ∧ z.base ∈ U ∧
     ∀ {y} (p : Path z.base y), Inside U p → (⟨y,transportPath system p z.value⟩ : Total system) ∈ W
-  isOpen_univ := fun _ _ => ⟨univ,isOpen_univ,trivial,fun _ _ _ => trivial⟩
+  isOpen_univ := fun _ _ => ⟨univ,isOpen_univ,trivial,fun _ _ => trivial⟩
   isOpen_inter _ _ openLeft openRight z inIntersection := by
     obtain ⟨U,openFirst,firstMem,continueFirst⟩ := openLeft z inIntersection.1
     obtain ⟨V,openSecond,secondMem,continueSecond⟩ := openRight z inIntersection.2
-    exact ⟨U ∩ V,openFirst.inter openSecond,⟨firstMem,secondMem⟩,fun _ p pathInside =>
+    exact ⟨U ∩ V,openFirst.inter openSecond,⟨firstMem,secondMem⟩,fun p pathInside =>
       ⟨continueFirst p (fun t => (pathInside t).1),continueSecond p (fun t => (pathInside t).2)⟩⟩
   isOpen_sUnion _ openFamily z inUnion := by
     obtain ⟨W,inFamily,containsPoint⟩ := mem_sUnion.mp inUnion
     obtain ⟨U,openPatch,baseInPatch,continueInSet⟩ := openFamily W inFamily z containsPoint
-    exact ⟨U,openPatch,baseInPatch,fun _ p pathInside =>
+    exact ⟨U,openPatch,baseInPatch,fun p pathInside =>
       mem_sUnion.mpr ⟨W,inFamily,continueInSet p pathInside⟩⟩
 abbrev ContinuationTopology := @p180_l11
 

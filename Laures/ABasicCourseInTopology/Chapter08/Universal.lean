@@ -90,7 +90,7 @@ lemma semilocalUpstairs (coveringMap : Covering p) (semilocal : Semilocal B) : S
   obtain ⟨V,⟨openPatch,containsPoint,joinedPatch⟩,projectsInside⟩ :=
     (isOpen_isPathConnected_basis x).mem_iff.mp
       ((openDomain.preimage coveringMap.continuous).mem_nhds containsImage)
-  refine ⟨V,containsPoint,openPatch,joinedPatch,fun y loop inside => ?_⟩
+  refine ⟨V,containsPoint,openPatch,joinedPatch,fun {y} loop inside => ?_⟩
   apply Path.Homotopic.Quotient.eq.mp
   apply coveringMap.injective_path_homotopic_map y y
   exact Path.Homotopic.Quotient.eq.mpr

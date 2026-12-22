@@ -3,7 +3,8 @@ import Laures.ABasicCourseInTopology.Chapter08.Fullness
 noncomputable section
 namespace Laures.ABasicCourseInTopology.Chapter08
 open Set Topology Chapter05
-variable {B X : Type*} [TopologicalSpace B] [TopologicalSpace X] {p : X → B}
+universe u v
+variable {B : Type u} {X : Type v} [TopologicalSpace B] [TopologicalSpace X] {p : X → B}
   (coveringMap : Covering p) (H : Subgroup (Deck p))
 
 theorem theorem_8_5_6_free [ConnectedSpace X] (coveringMap : Covering p) :
@@ -30,7 +31,8 @@ def intermediateProjection (coveringMap : Covering p) (H : Subgroup (Deck p)) : 
 
 private lemma orbitSheets {b : B} {U : Set B} (baseInDomain : b ∈ U) (connectedDomain : IsPathConnected U)
     (coveringMap : Covering p) (H : Subgroup (Deck p)) (sheets : Sheets p U (Fiber p b)) :
-    ∃ F : Type _, Nonempty (Sheets (intermediateProjection coveringMap H) U F) := by
+    ∃ F : Type v, Nonempty (Sheets (intermediateProjection coveringMap H) U F) := by
+  letI : ContinuousConstSMul H X := ⟨fun g => g.val.val.continuous⟩
   let orbitProjection := project H (X := X)
   let basePoint : U := ⟨b,baseInDomain⟩
   let labelOrbit (i : Fiber p b) := orbitProjection (sheets.branch i basePoint)
@@ -46,17 +48,20 @@ private lemma orbitSheets {b : B} {U : Set B} (baseInDomain : b ∈ U) (connecte
       (g.val.val.continuous.comp (sheets.continuousBranch j)) (sheets.continuousBranch i)
       (funext fun y => (g.val.property _).trans ((sheets.over j y).trans (sheets.over i y).symm)) u agreeAtPoint
     exact Quotient.sound ⟨g,congrFun agreeEverywhere v⟩
-  refine ⟨orbitLabels,⟨⟨fun r => orbitProjection ∘ sheets.branch (representative r),fun r => (p096_l26 H).continuous.comp (sheets.continuousBranch _),
-    fun r => openProjection.comp (sheets.openBranch _),fun _ _ => sheets.over _ _,?_⟩⟩⟩
+  refine ⟨↥orbitLabels,⟨⟨fun r => orbitProjection ∘ sheets.branch (representative r),
+    fun r => (p096_l26 H).continuous.comp (sheets.continuousBranch (representative r)),
+    fun r => openProjection.comp (sheets.openBranch (representative r)),
+    fun r point => sheets.over (representative r) point,?_⟩⟩⟩
   intro z u
   obtain ⟨x,rfl⟩ := (p096_l26 H).surjective z
   intro overPoint
   obtain ⟨i,branchValue,_⟩ := sheets.unique x u overPoint
   let orbit : orbitLabels := ⟨labelOrbit i,i,rfl⟩
-  refine ⟨orbit,(propagateEquality _ _ basePoint u (representsOrbit orbit)).trans
+  refine ⟨orbit,(propagateEquality (representative orbit) i basePoint u (representsOrbit orbit)).trans
     (congrArg orbitProjection branchValue),fun otherOrbit otherBranch => ?_⟩
-  exact Subtype.ext ((representsOrbit otherOrbit).symm.trans (propagateEquality _ _ u basePoint
-    (otherBranch.trans (congrArg orbitProjection branchValue.symm))))
+  exact Subtype.ext ((representsOrbit otherOrbit).symm.trans
+    (propagateEquality (representative otherOrbit) i u basePoint
+      (otherBranch.trans (congrArg orbitProjection branchValue.symm))))
 
 theorem theorem_8_5_6_factor [ConnectedSpace X] [LocallyPathConnectedSpace X]
     (coveringMap : Covering p) (H : Subgroup (Deck p)) :

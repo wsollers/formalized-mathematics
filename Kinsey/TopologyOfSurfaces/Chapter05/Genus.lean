@@ -67,7 +67,7 @@ structure BoundaryParam (X : Type) [TopologicalSpace X] (k : ℕ) where
   embedding : IsEmbedding rim
   cover : Set.range rim = {x | BoundaryPoint 1 x}
 
-def definition_5_16 {X : Type} [TopologicalSpace X] {k : ℕ} (p : BoundaryParam X k) :=
+abbrev definition_5_16 {X : Type} [TopologicalSpace X] {k : ℕ} (p : BoundaryParam X k) :=
   Glue p.rim (fun z : Fin k × Circle => (z.1,Chapter01.rim z.2))
 abbrev AssociatedSurface := @definition_5_16
 
@@ -76,13 +76,17 @@ private lemma boundary_forward {X Y : Type} [TopologicalSpace X] [TopologicalSpa
   obtain ⟨r,hr,U,hu,hx,f,hf⟩ := hx
   let V := e.symm ⁻¹' U
   have hv : e x ∈ V := by simpa [V] using hx
+  have imageInChart (z : U) : e z.val ∈ V := by
+    change e.symm (e z.val) ∈ U
+    rw [e.symm_apply_apply]
+    exact z.property
   let g : V ≃ₜ U :=
     { toFun := fun y => ⟨e.symm y.val,y.property⟩
-      invFun := fun z => ⟨e z.val,by simpa [V] using z.property⟩
+      invFun := fun z => ⟨e z.val,imageInChart z⟩
       left_inv := fun y => Subtype.ext (e.apply_symm_apply _)
       right_inv := fun z => Subtype.ext (e.symm_apply_apply _)
       continuous_toFun := (e.symm.continuous.comp continuous_subtype_val).subtype_mk _
-      continuous_invFun := (e.continuous.comp continuous_subtype_val).subtype_mk _ }
+      continuous_invFun := (e.continuous.comp continuous_subtype_val).subtype_mk imageInChart }
   refine ⟨r,hr,V,hu.preimage e.symm.continuous,hv,g.trans f,?_⟩
   change (f (g ⟨e x,hv⟩)).val = 0
   rw [show g ⟨e x,hv⟩ = ⟨x,hx⟩ from Subtype.ext (e.symm_apply_apply x)]

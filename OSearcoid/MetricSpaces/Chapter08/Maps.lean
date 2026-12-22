@@ -31,16 +31,17 @@ theorem p302_l23 (X : Type*) (x : X) (r : ℝ) (positive : 0 < r) :
 abbrev PositiveClosedBallsInTheUnitDiscreteMetric := p302_l23
 
 theorem p302_l25 (nondiscrete : ¬ DiscreteTopology X) :
+    let sourceTopology : TopologicalSpace X := inferInstance
     let target := (example_1_1_7 X).toSpace
-    (¬ @Continuous X X _ target.toTopologicalSpace id) ∧
-      ∀ x : X, ∀ r > 0, IsClosed (id ⁻¹' (letI := target; closedBall x r)) := by
+    (¬ @Continuous X X sourceTopology (underlyingTopology target) id) ∧
+      ∀ x : X, ∀ r > 0, IsClosed[sourceTopology] (id ⁻¹' (letI := target; closedBall x r)) := by
   constructor
   · intro continuous
     apply nondiscrete
     apply discreteTopology_iff_isOpen_singleton.mpr
     intro x
     letI : Nonempty X := ⟨x⟩
-    exact continuous.isOpen_preimage {x} (((example_4_3_6 X).2.2 {x}).2)
+    exact continuous_def.mp continuous {x} (((example_4_3_6 X).2.2 {x}).2)
   intro x r positive
   rcases p302_l23 X x r positive with singleton | all
   · rw [singleton, preimage_id]; exact isClosed_singleton
@@ -48,8 +49,9 @@ theorem p302_l25 (nondiscrete : ¬ DiscreteTopology X) :
 abbrev NondiscreteToDiscreteIdentityPassesOnlyTheClosedBallTest := @p302_l25
 
 theorem exercise_8_5 :
-    ∃ target : MetricSpace ℚ, (¬ @Continuous ℚ ℚ inferInstance target.toTopologicalSpace id) ∧
-      ∀ x : ℚ, ∀ r > 0, IsClosed (id ⁻¹' (letI := target; closedBall x r)) :=
+    let sourceTopology : TopologicalSpace ℚ := inferInstance
+    ∃ target : MetricSpace ℚ, (¬ @Continuous ℚ ℚ sourceTopology (underlyingTopology target) id) ∧
+      ∀ x : ℚ, ∀ r > 0, IsClosed[sourceTopology] (id ⁻¹' (letI := target; closedBall x r)) :=
   ⟨_, p302_l25 exercise_4_15.2⟩
 abbrev ClosedBallPreimagesDoNotTestContinuity := exercise_8_5
 

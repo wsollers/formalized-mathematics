@@ -36,11 +36,12 @@ theorem proposition_3_6_14 (closed : IsClosed A) (regular : ContinuousOn f A) (p
   let L := {x ∈ A | f x ≤ -(M/3)}
   let R := {x ∈ A | M/3 ≤ f x}
   obtain ⟨left, right, first, second, apart⟩ := p137_l44 closed regular positive lower upper
-  have denom := p123_l28 left right apart first second
+  have denom : ∀ x, 0 < infDist x L + infDist x R := p123_l28 left right apart first second
   let g := fun x => M/3 * ((infDist x L - infDist x R)/(infDist x L + infDist x R))
   have norm (x : X) : |g x| = M/3 * (|infDist x L - infDist x R| /
       (infDist x L + infDist x R)) := by
-    rw [g, abs_mul, abs_div, abs_of_pos (denom x), abs_of_pos (by positivity : 0 < M/3)]
+    unfold g
+    rw [abs_mul, abs_of_pos (by positivity : 0 < M/3), abs_div, abs_of_pos (denom x)]
   have bound (x : X) : |g x| ≤ M/3 := by
     rw [norm]
     exact mul_le_of_le_one_right (by positivity) ((div_le_one (denom x)).mpr
@@ -64,12 +65,16 @@ theorem proposition_3_6_14 (closed : IsClosed A) (regular : ContinuousOn f A) (p
   by_cases small : f x ≤ -(M/3)
   · have zero := infDist_zero_of_mem (show x ∈ L from ⟨member, small⟩)
     have value : g x = -(M/3) := by
-      rw [g, ← mul_div_assoc, div_eq_iff nonzero, zero]; ring
+      unfold g
+      rw [← mul_div_assoc, div_eq_iff nonzero, zero]
+      ring
     rw [value, abs_le]; constructor <;> linarith
   by_cases large : M/3 ≤ f x
   · have zero := infDist_zero_of_mem (show x ∈ R from ⟨member, large⟩)
     have value : g x = M/3 := by
-      rw [g, ← mul_div_assoc, div_eq_iff nonzero, zero]; ring
+      unfold g
+      rw [← mul_div_assoc, div_eq_iff nonzero, zero]
+      ring
     rw [value, abs_le]; constructor <;> linarith
   rw [abs_le]; constructor <;> linarith [abs_le.mp (bound x)]
 abbrev OneThirdCorrection := @proposition_3_6_14
@@ -169,10 +174,11 @@ theorem remark_3_6_16 (closed : IsClosed A) (regular : ContinuousOn f A) :
   obtain ⟨h, within, agrees⟩ := squeezed.exists_restrict_eq_forall_mem_of_closed bounds
     (nonempty_Ioo.mpr (by linarith [Real.pi_pos])) closed
   refine ⟨h, within, continuous_iff_continuousAt.mpr fun x =>
-    (Real.continuousAt_tan (Real.cos_pos_of_mem_Ioo
-      (by simpa [neg_div] using within x)).ne').comp h.continuous.continuousAt, ?_⟩
+    (Real.continuousAt_tan.mpr (Real.cos_pos_of_mem_Ioo (within x)).ne').comp'
+      h.continuous.continuousAt, ?_⟩
   intro x member
   have same : h x = Real.arctan (f x) := DFunLike.congr_fun agrees ⟨x, member⟩
+  change Real.tan (h x) = f x
   rw [same, Real.tan_arctan]
 abbrev UnboundedTietze := @remark_3_6_16
 
