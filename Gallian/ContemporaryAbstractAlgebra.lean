@@ -7,3 +7,4 @@ import Gallian.ContemporaryAbstractAlgebra.Chapter05.CyclesAndParity
 import Gallian.ContemporaryAbstractAlgebra.Chapter06.Transport
 import Gallian.ContemporaryAbstractAlgebra.Chapter07.IndexAndOrbits
 import Gallian.ContemporaryAbstractAlgebra.Chapter08.ProductGroups
+import Gallian.ContemporaryAbstractAlgebra.Chapter09.Normality
