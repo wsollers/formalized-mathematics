@@ -16,3 +16,6 @@ import Spivak.DifferentialGeometry1.Chapter07.Alternation
 import Spivak.DifferentialGeometry1.Chapter07.Forms
 import Spivak.DifferentialGeometry1.Chapter08.Cubes
 import Spivak.DifferentialGeometry1.Chapter08.Cohomology
+import Spivak.DifferentialGeometry1.Chapter09.Products
+import Spivak.DifferentialGeometry1.Chapter09.Paths
+import Spivak.DifferentialGeometry1.Chapter09.Variations

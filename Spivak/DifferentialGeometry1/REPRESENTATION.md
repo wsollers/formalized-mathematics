@@ -70,3 +70,12 @@ a given type of cubes. Signs follow the source, including the augmentation in
 dimension zero. The cohomology layer is algebraic: take the input vector space
 to be the closed forms, and the submodule to be boundaries from the correct
 support class. PDF 508:27 requires adjacent overlaps in Problem 20.
+
+## Chapter09 · Riemannian metrics and tubular neighborhoods
+
+Inner products are real and positive definite. Norm preservation alone is not
+used to infer preservation of the pairing for a nonlinear function. Path
+lengths and distances are extended nonnegative reals; the distance uses C¹
+competitors, and the comparison to the printed piecewise-smooth infimum is
+open. Velocity and normal subspace calculations are fiberwise. The energy
+has factor one half and variations retain both fixed endpoints.
