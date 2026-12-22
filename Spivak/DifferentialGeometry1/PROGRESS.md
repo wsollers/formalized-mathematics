@@ -18,3 +18,4 @@ contain multiple unseparated items. Counts are not percentages of the text.
 | Chapter07 · Alternating tensors and differential forms | 216–253 | 15 | 2 | 107 | `p216_l01_scope` |
 | Chapter08 · Integration, chains and cohomology | 254–315 | 14 | 3 | 137 | `p254_l01_scope` |
 | Chapter09 · Riemannian metrics and tubular neighborhoods | 316–385 | 18 | 1 | 155 | `p316_l01_scope` |
+| Chapter10 · Lie groups, invariant derivations and exponentials | 386–433 | 18 | 3 | 140 | `p386_l01_scope` |

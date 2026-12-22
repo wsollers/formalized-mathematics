@@ -19,3 +19,6 @@ import Spivak.DifferentialGeometry1.Chapter08.Cohomology
 import Spivak.DifferentialGeometry1.Chapter09.Products
 import Spivak.DifferentialGeometry1.Chapter09.Paths
 import Spivak.DifferentialGeometry1.Chapter09.Variations
+import Spivak.DifferentialGeometry1.Chapter10.Groups
+import Spivak.DifferentialGeometry1.Chapter10.Invariant
+import Spivak.DifferentialGeometry1.Chapter10.Exponential

@@ -79,3 +79,11 @@ lengths and distances are extended nonnegative reals; the distance uses C¹
 competitors, and the comparison to the printed piecewise-smooth infimum is
 open. Velocity and normal subspace calculations are fiberwise. The energy
 has factor one half and variations retain both fixed endpoints.
+
+## Chapter10 · Lie groups, invariant derivations and exponentials
+
+Real Lie groups use `LieGroup I ∞`. Left-invariant derivations form a Lie
+algebra without a chosen basis. The one-parameter subgroup laws are algebraic
+before continuity or smoothness. The exponential identity uses the complete
+normed algebra series for commuting arguments, not BCH. Point symmetries
+use `a * b⁻¹ * a`. The corrected problem assumptions are on PDF 508:28–32.

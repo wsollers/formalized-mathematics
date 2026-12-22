@@ -26,3 +26,4 @@ The contents identify topics, not numbered sections. The scope rows follow these
 | Chapter07 · Alternating tensors and differential forms | 216–253 | 201–238 |
 | Chapter08 · Integration, chains and cohomology | 254–315 | 239–300 |
 | Chapter09 · Riemannian metrics and tubular neighborhoods | 316–385 | 301–370 |
+| Chapter10 · Lie groups, invariant derivations and exponentials | 386–433 | 371–418 |
