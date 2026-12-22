@@ -8135,6 +8135,930 @@
         43
       ],
       "issue": "Exercise 9 25 c: polynomials in operators: commutator action (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_1_1_a",
+      "pdf": [
+        245,
+        245
+      ],
+      "lines": [
+        4,
+        5
+      ],
+      "issue": "Exercise 1 1 a: general linear groups: affine group (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_1_1_b",
+      "pdf": [
+        245,
+        245
+      ],
+      "lines": [
+        6,
+        6
+      ],
+      "issue": "Exercise 1 1 b: general linear groups: affine group (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_1_1_c",
+      "pdf": [
+        245,
+        245
+      ],
+      "lines": [
+        7,
+        10
+      ],
+      "issue": "Exercise 1 1 c: general linear groups: affine group (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_1_1_d",
+      "pdf": [
+        245,
+        245
+      ],
+      "lines": [
+        11,
+        12
+      ],
+      "issue": "Exercise 1 1 d: general linear groups: affine group (part d). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_1_2",
+      "pdf": [
+        245,
+        245
+      ],
+      "lines": [
+        13,
+        14
+      ],
+      "issue": "Exercise 1 2: general linear groups: matrix periods. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_1_5",
+      "pdf": [
+        245,
+        245
+      ],
+      "lines": [
+        29,
+        59
+      ],
+      "issue": "Exercise 1 5: general linear groups: unipotent matrices. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_1_6",
+      "pdf": [
+        245,
+        246
+      ],
+      "lines": [
+        60,
+        7
+      ],
+      "issue": "Exercise 1 6: general linear groups: triangular matrices. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_1_8_a",
+      "pdf": [
+        246,
+        246
+      ],
+      "lines": [
+        11,
+        34
+      ],
+      "issue": "Exercise 1 8 a: general linear groups: triangular subgroup filtration (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_1_8_b",
+      "pdf": [
+        246,
+        246
+      ],
+      "lines": [
+        35,
+        36
+      ],
+      "issue": "Exercise 1 8 b: general linear groups: triangular subgroup filtration (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_1_8_c",
+      "pdf": [
+        246,
+        246
+      ],
+      "lines": [
+        37,
+        37
+      ],
+      "issue": "Exercise 1 8 c: general linear groups: triangular subgroup filtration (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_1_8_d",
+      "pdf": [
+        246,
+        246
+      ],
+      "lines": [
+        38,
+        42
+      ],
+      "issue": "Exercise 1 8 d: general linear groups: triangular subgroup filtration (part d). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_1_8_e",
+      "pdf": [
+        246,
+        247
+      ],
+      "lines": [
+        43,
+        3
+      ],
+      "issue": "Exercise 1 8 e: general linear groups: triangular subgroup filtration (part e). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_1_9_a",
+      "pdf": [
+        247,
+        247
+      ],
+      "lines": [
+        9,
+        10
+      ],
+      "issue": "Exercise 1 9 a: general linear groups: flags (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_1_9_b",
+      "pdf": [
+        247,
+        247
+      ],
+      "lines": [
+        11,
+        12
+      ],
+      "issue": "Exercise 1 9 b: general linear groups: flags (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_1_9_c",
+      "pdf": [
+        247,
+        247
+      ],
+      "lines": [
+        13,
+        16
+      ],
+      "issue": "Exercise 1 9 c: general linear groups: flags (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_1_10",
+      "pdf": [
+        247,
+        247
+      ],
+      "lines": [
+        17,
+        40
+      ],
+      "issue": "Exercise 1 10: general linear groups: explicit finite matrix counts. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_1_11_a",
+      "pdf": [
+        247,
+        247
+      ],
+      "lines": [
+        43,
+        45
+      ],
+      "issue": "Exercise 1 11 a: general linear groups: unitriangular counts (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_1_11_b",
+      "pdf": [
+        247,
+        247
+      ],
+      "lines": [
+        46,
+        50
+      ],
+      "issue": "Exercise 1 11 b: general linear groups: unitriangular counts (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_1_12",
+      "pdf": [
+        247,
+        247
+      ],
+      "lines": [
+        51,
+        52
+      ],
+      "issue": "Exercise 1 12: general linear groups: order in dimension two. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_1_13",
+      "pdf": [
+        247,
+        248
+      ],
+      "lines": [
+        53,
+        3
+      ],
+      "issue": "Exercise 1 13: general linear groups: product count and rearrangement. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "p248_l31",
+      "pdf": [
+        248,
+        248
+      ],
+      "lines": [
+        31,
+        34
+      ],
+      "issue": "Exhibit a diagonal preimage for each determinant value."
+    },
+    {
+      "id": "chapter06_lemma_2_1",
+      "pdf": [
+        248,
+        248
+      ],
+      "lines": [
+        37,
+        41
+      ],
+      "issue": "Lemma 2 1: two-dimensional matrix groups: scalar center. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter06_lemma_2_2",
+      "pdf": [
+        249,
+        249
+      ],
+      "lines": [
+        24,
+        30
+      ],
+      "issue": "Lemma 2 2: two-dimensional matrix groups: Borel maximality. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter06_lemma_2_3",
+      "pdf": [
+        249,
+        249
+      ],
+      "lines": [
+        31,
+        34
+      ],
+      "issue": "Lemma 2 3: two-dimensional matrix groups: Bruhat cells. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter06_exercise_2_1",
+      "pdf": [
+        250,
+        250
+      ],
+      "lines": [
+        39,
+        39
+      ],
+      "issue": "Exercise 2 1: two-dimensional matrix groups: projective order. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_2_2",
+      "pdf": [
+        250,
+        250
+      ],
+      "lines": [
+        40,
+        40
+      ],
+      "issue": "Exercise 2 2: two-dimensional matrix groups: scalar center. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_2_3",
+      "pdf": [
+        250,
+        251
+      ],
+      "lines": [
+        41,
+        3
+      ],
+      "issue": "Exercise 2 3: two-dimensional matrix groups: order in general dimension. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_2_4",
+      "pdf": [
+        251,
+        251
+      ],
+      "lines": [
+        4,
+        6
+      ],
+      "issue": "Exercise 2 4: two-dimensional matrix groups: two-element field action. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_2_5",
+      "pdf": [
+        251,
+        251
+      ],
+      "lines": [
+        7,
+        8
+      ],
+      "issue": "Exercise 2 5: two-dimensional matrix groups: three-element field action. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_2_6",
+      "pdf": [
+        251,
+        251
+      ],
+      "lines": [
+        9,
+        18
+      ],
+      "issue": "Exercise 2 6: two-dimensional matrix groups: primitive-root construction. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_2_7",
+      "pdf": [
+        251,
+        251
+      ],
+      "lines": [
+        19,
+        25
+      ],
+      "issue": "Exercise 2 7: two-dimensional matrix groups: odd primitive-root construction. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_lemma_3_1",
+      "pdf": [
+        251,
+        251
+      ],
+      "lines": [
+        32,
+        44
+      ],
+      "issue": "Lemma 3 1: special linear groups: special center. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter06_lemma_3_2",
+      "pdf": [
+        252,
+        252
+      ],
+      "lines": [
+        4,
+        10
+      ],
+      "issue": "Lemma 3 2: special linear groups: unipotent generators. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter06_lemma_3_3",
+      "pdf": [
+        252,
+        252
+      ],
+      "lines": [
+        36,
+        36
+      ],
+      "issue": "Lemma 3 3: special linear groups: special Bruhat cells. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter06_lemma_3_4",
+      "pdf": [
+        252,
+        252
+      ],
+      "lines": [
+        39,
+        39
+      ],
+      "issue": "Lemma 3 4: special linear groups: special Borel maximality. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter06_lemma_3_5",
+      "pdf": [
+        252,
+        252
+      ],
+      "lines": [
+        41,
+        42
+      ],
+      "issue": "Lemma 3 5: special linear groups: normal core. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter06_lemma_3_6",
+      "pdf": [
+        253,
+        253
+      ],
+      "lines": [
+        37,
+        38
+      ],
+      "issue": "Lemma 3 6: special linear groups: perfectness. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter06_lemma_3_7",
+      "pdf": [
+        254,
+        254
+      ],
+      "lines": [
+        27,
+        28
+      ],
+      "issue": "Lemma 3 7: special linear groups: normal subgroup alternatives. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter06_theorem_3_8",
+      "pdf": [
+        255,
+        255
+      ],
+      "lines": [
+        10,
+        11
+      ],
+      "issue": "Theorem 3 8: special linear groups: projective simplicity. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter06_exercise_3_1_a",
+      "pdf": [
+        255,
+        255
+      ],
+      "lines": [
+        34,
+        34
+      ],
+      "issue": "Exercise 3 1 a: special linear groups: upper half-plane action (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_3_1_b",
+      "pdf": [
+        255,
+        256
+      ],
+      "lines": [
+        35,
+        3
+      ],
+      "issue": "Exercise 3 1 b: special linear groups: upper half-plane action (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_3_2_a",
+      "pdf": [
+        256,
+        256
+      ],
+      "lines": [
+        9,
+        10
+      ],
+      "issue": "Exercise 3 2 a: special linear groups: rotation subgroup (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_3_2_b",
+      "pdf": [
+        256,
+        256
+      ],
+      "lines": [
+        11,
+        12
+      ],
+      "issue": "Exercise 3 2 b: special linear groups: rotation subgroup (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_3_2_c",
+      "pdf": [
+        256,
+        256
+      ],
+      "lines": [
+        13,
+        15
+      ],
+      "issue": "Exercise 3 2 c: special linear groups: rotation subgroup (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_3_3_a",
+      "pdf": [
+        256,
+        256
+      ],
+      "lines": [
+        25,
+        27
+      ],
+      "issue": "Exercise 3 3 a: special linear groups: diagonal action (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_3_3_b",
+      "pdf": [
+        256,
+        256
+      ],
+      "lines": [
+        28,
+        36
+      ],
+      "issue": "Exercise 3 3 b: special linear groups: diagonal action (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_3_3_c",
+      "pdf": [
+        256,
+        256
+      ],
+      "lines": [
+        37,
+        41
+      ],
+      "issue": "Exercise 3 3 c: special linear groups: diagonal action (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_3_3_d",
+      "pdf": [
+        256,
+        256
+      ],
+      "lines": [
+        42,
+        45
+      ],
+      "issue": "Exercise 3 3 d: special linear groups: diagonal action (part d). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_3_4_a",
+      "pdf": [
+        256,
+        256
+      ],
+      "lines": [
+        48,
+        49
+      ],
+      "issue": "Exercise 3 4 a: special linear groups: three-element field (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_3_4_b",
+      "pdf": [
+        256,
+        256
+      ],
+      "lines": [
+        50,
+        51
+      ],
+      "issue": "Exercise 3 4 b: special linear groups: three-element field (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_3_4_c",
+      "pdf": [
+        256,
+        257
+      ],
+      "lines": [
+        52,
+        3
+      ],
+      "issue": "Exercise 3 4 c: special linear groups: three-element field (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_3_5",
+      "pdf": [
+        257,
+        257
+      ],
+      "lines": [
+        4,
+        6
+      ],
+      "issue": "Exercise 3 5: special linear groups: unipotent Sylow subgroups. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_3_6",
+      "pdf": [
+        257,
+        257
+      ],
+      "lines": [
+        7,
+        8
+      ],
+      "issue": "Exercise 3 6: special linear groups: Sylow conjugacy. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_3_7",
+      "pdf": [
+        257,
+        257
+      ],
+      "lines": [
+        9,
+        12
+      ],
+      "issue": "Exercise 3 7: special linear groups: matrices over a principal ring. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_3_8",
+      "pdf": [
+        257,
+        257
+      ],
+      "lines": [
+        13,
+        16
+      ],
+      "issue": "Exercise 3 8: special linear groups: completion of a primitive row. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_3_9",
+      "pdf": [
+        257,
+        257
+      ],
+      "lines": [
+        17,
+        18
+      ],
+      "issue": "Exercise 3 9: special linear groups: special subgroup. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_3_10",
+      "pdf": [
+        257,
+        257
+      ],
+      "lines": [
+        19,
+        32
+      ],
+      "issue": "Exercise 3 10: special linear groups: triangular decomposition over fractions. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_theorem_4_1",
+      "pdf": [
+        258,
+        258
+      ],
+      "lines": [
+        26,
+        29
+      ],
+      "issue": "Theorem 4 1: Iwasawa factorization: Iwasawa decomposition. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter06_theorem_4_2",
+      "pdf": [
+        261,
+        261
+      ],
+      "lines": [
+        9,
+        21
+      ],
+      "issue": "Theorem 4 2: Iwasawa factorization: stabilizer of the imaginary unit. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter06_theorem_4_3",
+      "pdf": [
+        262,
+        262
+      ],
+      "lines": [
+        33,
+        38
+      ],
+      "issue": "Theorem 4 3: Iwasawa factorization: second stabilizer. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter06_theorem_4_4",
+      "pdf": [
+        263,
+        263
+      ],
+      "lines": [
+        44,
+        45
+      ],
+      "issue": "Theorem 4 4: Iwasawa factorization: complex decomposition. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "p264_l15",
+      "pdf": [
+        264,
+        264
+      ],
+      "lines": [
+        15,
+        18
+      ],
+      "issue": "Show positivity of a matrix times its conjugate transpose, using invertibility for definiteness."
+    },
+    {
+      "id": "chapter06_theorem_5_1",
+      "pdf": [
+        264,
+        264
+      ],
+      "lines": [
+        19,
+        20
+      ],
+      "issue": "Theorem 5 1: polar and Cartan factorization: positive cone. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter06_theorem_5_2",
+      "pdf": [
+        264,
+        264
+      ],
+      "lines": [
+        32,
+        34
+      ],
+      "issue": "Theorem 5 2: polar and Cartan factorization: simultaneous diagonalization. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter06_corollary_5_3",
+      "pdf": [
+        265,
+        265
+      ],
+      "lines": [
+        11,
+        12
+      ],
+      "issue": "Corollary 5 3: polar and Cartan factorization: positive square root. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter06_theorem_5_4",
+      "pdf": [
+        265,
+        265
+      ],
+      "lines": [
+        19,
+        23
+      ],
+      "issue": "Theorem 5 4: polar and Cartan factorization: Cartan decomposition. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter06_theorem_5_5",
+      "pdf": [
+        265,
+        265
+      ],
+      "lines": [
+        37,
+        38
+      ],
+      "issue": "Theorem 5 5: polar and Cartan factorization: polar decomposition. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter06_exercise_5_1",
+      "pdf": [
+        266,
+        266
+      ],
+      "lines": [
+        16,
+        22
+      ],
+      "issue": "Exercise 5 1: polar and Cartan factorization: real forms. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_5_2",
+      "pdf": [
+        266,
+        266
+      ],
+      "lines": [
+        23,
+        25
+      ],
+      "issue": "Exercise 5 2: polar and Cartan factorization: Hermitian and skew-Hermitian decomposition. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_5_3",
+      "pdf": [
+        266,
+        266
+      ],
+      "lines": [
+        26,
+        27
+      ],
+      "issue": "Exercise 5 3: polar and Cartan factorization: orthogonality. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "p267_l14",
+      "pdf": [
+        267,
+        267
+      ],
+      "lines": [
+        14,
+        25
+      ],
+      "issue": "Derive all diagonal-conjugation weights on matrix units."
+    },
+    {
+      "id": "p268_l10",
+      "pdf": [
+        268,
+        268
+      ],
+      "lines": [
+        10,
+        17
+      ],
+      "issue": "Check trace-zero closure, bilinearity and the asserted failure of associativity with dimension restrictions."
+    },
+    {
+      "id": "chapter06_theorem_6_1",
+      "pdf": [
+        269,
+        269
+      ],
+      "lines": [
+        4,
+        6
+      ],
+      "issue": "Theorem 6 1: conjugation: diagonal normalizer. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter06_theorem_6_2",
+      "pdf": [
+        269,
+        269
+      ],
+      "lines": [
+        17,
+        20
+      ],
+      "issue": "Theorem 6 2: conjugation: Weyl permutations. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter06_exercise_6_1",
+      "pdf": [
+        269,
+        269
+      ],
+      "lines": [
+        28,
+        31
+      ],
+      "issue": "Exercise 6 1: conjugation: regular diagonal elements. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_6_2",
+      "pdf": [
+        269,
+        269
+      ],
+      "lines": [
+        32,
+        34
+      ],
+      "issue": "Exercise 6 2: conjugation: real compact normalizer. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter06_exercise_6_3",
+      "pdf": [
+        269,
+        269
+      ],
+      "lines": [
+        35,
+        37
+      ],
+      "issue": "Exercise 6 3: conjugation: Weyl action in two and higher dimensions. A solution with the specified hypotheses and construction is outstanding."
     }
   ],
   "exclusions": [

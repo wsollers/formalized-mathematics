@@ -19017,5 +19017,2244 @@
     "mathlib": [],
     "status": "open",
     "issue": "Exercise 9 25 c: polynomials in operators: commutator action (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p244_l11",
+    "kind": "definition",
+    "pdf": [
+      244,
+      244
+    ],
+    "printed": [
+      "232",
+      "232"
+    ],
+    "lines": [
+      11,
+      21
+    ],
+    "summary": "Invertible square matrices with the unit group law.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": "p244_l11",
+    "alias": "GeneralLinearGroup",
+    "mathlib": [
+      "Matrix.GeneralLinearGroup"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "p244_l21",
+    "kind": "claim",
+    "pdf": [
+      244,
+      244
+    ],
+    "printed": [
+      "232",
+      "232"
+    ],
+    "lines": [
+      21,
+      24
+    ],
+    "summary": "Over a field a square matrix is a unit iff its determinant is nonzero.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": "p244_l21",
+    "alias": "InvertibleByDeterminant",
+    "mathlib": [
+      "Matrix.isUnit_iff_isUnit_det",
+      "isUnit_iff_ne_zero"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter06_exercise_1_1_a",
+    "kind": "exercise",
+    "pdf": [
+      245,
+      245
+    ],
+    "printed": [
+      "233",
+      "233"
+    ],
+    "lines": [
+      4,
+      5
+    ],
+    "summary": "General linear groups: affine group (part a).",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 1 a: general linear groups: affine group (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_1_1_b",
+    "kind": "exercise",
+    "pdf": [
+      245,
+      245
+    ],
+    "printed": [
+      "233",
+      "233"
+    ],
+    "lines": [
+      6,
+      6
+    ],
+    "summary": "General linear groups: affine group (part b).",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 1 b: general linear groups: affine group (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_1_1_c",
+    "kind": "exercise",
+    "pdf": [
+      245,
+      245
+    ],
+    "printed": [
+      "233",
+      "233"
+    ],
+    "lines": [
+      7,
+      10
+    ],
+    "summary": "General linear groups: affine group (part c).",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 1 c: general linear groups: affine group (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_1_1_d",
+    "kind": "exercise",
+    "pdf": [
+      245,
+      245
+    ],
+    "printed": [
+      "233",
+      "233"
+    ],
+    "lines": [
+      11,
+      12
+    ],
+    "summary": "General linear groups: affine group (part d).",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 1 d: general linear groups: affine group (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_1_2",
+    "kind": "exercise",
+    "pdf": [
+      245,
+      245
+    ],
+    "printed": [
+      "233",
+      "233"
+    ],
+    "lines": [
+      13,
+      14
+    ],
+    "summary": "General linear groups: matrix periods.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 2: general linear groups: matrix periods. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_1_3",
+    "kind": "exercise",
+    "pdf": [
+      245,
+      245
+    ],
+    "printed": [
+      "233",
+      "233"
+    ],
+    "lines": [
+      15,
+      16
+    ],
+    "summary": "A change of basis preserves the order of an invertible matrix.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": "exercise_1_3",
+    "alias": "ConjugationOrder",
+    "mathlib": [
+      "MulAut.conj",
+      "MulEquiv.orderOf_eq"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter06_exercise_1_4_a",
+    "kind": "exercise",
+    "pdf": [
+      245,
+      245
+    ],
+    "printed": [
+      "233",
+      "233"
+    ],
+    "lines": [
+      22,
+      25
+    ],
+    "summary": "Raising the operator to a power raises the eigenvalue to the same power.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": "exercise_1_4_a",
+    "alias": "PowerEigenvalue",
+    "mathlib": [
+      "Module.End.HasEigenvector.pow_apply",
+      "Module.End.mem_eigenspace_iff"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter06_exercise_1_4_b",
+    "kind": "exercise",
+    "pdf": [
+      245,
+      245
+    ],
+    "printed": [
+      "233",
+      "233"
+    ],
+    "lines": [
+      26,
+      28
+    ],
+    "summary": "An eigenvalue of a finite-period operator is a root of unity.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": "exercise_1_4_b",
+    "alias": "FiniteOrderEigenvalue",
+    "mathlib": [
+      "Module.End.HasEigenvalue.exists_hasEigenvector",
+      "smul_left_injective",
+      "Module.End.HasEigenvector.pow_apply"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter06_exercise_1_5",
+    "kind": "exercise",
+    "pdf": [
+      245,
+      245
+    ],
+    "printed": [
+      "233",
+      "233"
+    ],
+    "lines": [
+      29,
+      59
+    ],
+    "summary": "General linear groups: unipotent matrices.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 5: general linear groups: unipotent matrices. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_1_6",
+    "kind": "exercise",
+    "pdf": [
+      245,
+      246
+    ],
+    "printed": [
+      "233",
+      "234"
+    ],
+    "lines": [
+      60,
+      7
+    ],
+    "summary": "General linear groups: triangular matrices.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 6: general linear groups: triangular matrices. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_1_7",
+    "kind": "exercise",
+    "pdf": [
+      246,
+      246
+    ],
+    "printed": [
+      "234",
+      "234"
+    ],
+    "lines": [
+      8,
+      10
+    ],
+    "summary": "Adding a nilpotent matrix to the identity produces an invertible matrix.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": "exercise_1_7",
+    "alias": "NilpotentMatrixUnit",
+    "mathlib": [
+      "IsNilpotent.isUnit_one_add"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter06_exercise_1_8_a",
+    "kind": "exercise",
+    "pdf": [
+      246,
+      246
+    ],
+    "printed": [
+      "234",
+      "234"
+    ],
+    "lines": [
+      11,
+      34
+    ],
+    "summary": "General linear groups: triangular subgroup filtration (part a).",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 8 a: general linear groups: triangular subgroup filtration (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_1_8_b",
+    "kind": "exercise",
+    "pdf": [
+      246,
+      246
+    ],
+    "printed": [
+      "234",
+      "234"
+    ],
+    "lines": [
+      35,
+      36
+    ],
+    "summary": "General linear groups: triangular subgroup filtration (part b).",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 8 b: general linear groups: triangular subgroup filtration (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_1_8_c",
+    "kind": "exercise",
+    "pdf": [
+      246,
+      246
+    ],
+    "printed": [
+      "234",
+      "234"
+    ],
+    "lines": [
+      37,
+      37
+    ],
+    "summary": "General linear groups: triangular subgroup filtration (part c).",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 8 c: general linear groups: triangular subgroup filtration (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_1_8_d",
+    "kind": "exercise",
+    "pdf": [
+      246,
+      246
+    ],
+    "printed": [
+      "234",
+      "234"
+    ],
+    "lines": [
+      38,
+      42
+    ],
+    "summary": "General linear groups: triangular subgroup filtration (part d).",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 8 d: general linear groups: triangular subgroup filtration (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_1_8_e",
+    "kind": "exercise",
+    "pdf": [
+      246,
+      247
+    ],
+    "printed": [
+      "234",
+      "235"
+    ],
+    "lines": [
+      43,
+      3
+    ],
+    "summary": "General linear groups: triangular subgroup filtration (part e).",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 8 e: general linear groups: triangular subgroup filtration (part e). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_1_9_a",
+    "kind": "exercise",
+    "pdf": [
+      247,
+      247
+    ],
+    "printed": [
+      "235",
+      "235"
+    ],
+    "lines": [
+      9,
+      10
+    ],
+    "summary": "General linear groups: flags (part a).",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 9 a: general linear groups: flags (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_1_9_b",
+    "kind": "exercise",
+    "pdf": [
+      247,
+      247
+    ],
+    "printed": [
+      "235",
+      "235"
+    ],
+    "lines": [
+      11,
+      12
+    ],
+    "summary": "General linear groups: flags (part b).",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 9 b: general linear groups: flags (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_1_9_c",
+    "kind": "exercise",
+    "pdf": [
+      247,
+      247
+    ],
+    "printed": [
+      "235",
+      "235"
+    ],
+    "lines": [
+      13,
+      16
+    ],
+    "summary": "General linear groups: flags (part c).",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 9 c: general linear groups: flags (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_1_10",
+    "kind": "exercise",
+    "pdf": [
+      247,
+      247
+    ],
+    "printed": [
+      "235",
+      "235"
+    ],
+    "lines": [
+      17,
+      40
+    ],
+    "summary": "General linear groups: explicit finite matrix counts.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 10: general linear groups: explicit finite matrix counts. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_1_11_a",
+    "kind": "exercise",
+    "pdf": [
+      247,
+      247
+    ],
+    "printed": [
+      "235",
+      "235"
+    ],
+    "lines": [
+      43,
+      45
+    ],
+    "summary": "General linear groups: unitriangular counts (part a).",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 11 a: general linear groups: unitriangular counts (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_1_11_b",
+    "kind": "exercise",
+    "pdf": [
+      247,
+      247
+    ],
+    "printed": [
+      "235",
+      "235"
+    ],
+    "lines": [
+      46,
+      50
+    ],
+    "summary": "General linear groups: unitriangular counts (part b).",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 11 b: general linear groups: unitriangular counts (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_1_12",
+    "kind": "exercise",
+    "pdf": [
+      247,
+      247
+    ],
+    "printed": [
+      "235",
+      "235"
+    ],
+    "lines": [
+      51,
+      52
+    ],
+    "summary": "General linear groups: order in dimension two.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 12: general linear groups: order in dimension two. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_1_13",
+    "kind": "exercise",
+    "pdf": [
+      247,
+      248
+    ],
+    "printed": [
+      "235",
+      "236"
+    ],
+    "lines": [
+      53,
+      3
+    ],
+    "summary": "General linear groups: product count and rearrangement.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 13: general linear groups: product count and rearrangement. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p247_l53_product",
+    "kind": "claim",
+    "pdf": [
+      247,
+      247
+    ],
+    "printed": [
+      "235",
+      "235"
+    ],
+    "lines": [
+      53,
+      55
+    ],
+    "summary": "Count invertible matrices over a finite field by successive column choices.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": "p247_l53_product",
+    "alias": "GeneralLinearOrder",
+    "mathlib": [
+      "Matrix.card_GL_field"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p248_l08",
+    "kind": "claim",
+    "pdf": [
+      248,
+      248
+    ],
+    "printed": [
+      "236",
+      "236"
+    ],
+    "lines": [
+      8,
+      10
+    ],
+    "summary": "The coordinate expression for a two-dimensional determinant.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": "p248_l08",
+    "alias": "TwoByTwoDeterminant",
+    "mathlib": [
+      "Matrix.det_fin_two"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p248_l12",
+    "kind": "claim",
+    "pdf": [
+      248,
+      248
+    ],
+    "printed": [
+      "236",
+      "236"
+    ],
+    "lines": [
+      12,
+      15
+    ],
+    "summary": "The determinant of a product is the product of determinants.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": "p248_l12",
+    "alias": "DeterminantMultiplicative",
+    "mathlib": [
+      "Matrix.det_mul"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p248_l16",
+    "kind": "claim",
+    "pdf": [
+      248,
+      248
+    ],
+    "printed": [
+      "236",
+      "236"
+    ],
+    "lines": [
+      16,
+      26
+    ],
+    "summary": "The two-dimensional invertibility criterion in entries.",
+    "dependencies": [
+      "p244_l21",
+      "p248_l08"
+    ],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": "p248_l16",
+    "alias": "TwoByTwoInvertibility",
+    "mathlib": [],
+    "status": "implemented"
+  },
+  {
+    "id": "p248_l27",
+    "kind": "definition",
+    "pdf": [
+      248,
+      248
+    ],
+    "printed": [
+      "236",
+      "236"
+    ],
+    "lines": [
+      27,
+      30
+    ],
+    "summary": "The determinant on invertible matrices has values in the unit group.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": "p248_l27",
+    "alias": "DeterminantHomomorphism",
+    "mathlib": [
+      "Matrix.GeneralLinearGroup.det"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "p248_l31",
+    "kind": "claim",
+    "pdf": [
+      248,
+      248
+    ],
+    "printed": [
+      "236",
+      "236"
+    ],
+    "lines": [
+      31,
+      34
+    ],
+    "summary": "Exhibit a diagonal preimage for each determinant value.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exhibit a diagonal preimage for each determinant value."
+  },
+  {
+    "id": "chapter06_lemma_2_1",
+    "kind": "lemma",
+    "pdf": [
+      248,
+      248
+    ],
+    "printed": [
+      "236",
+      "236"
+    ],
+    "lines": [
+      37,
+      41
+    ],
+    "summary": "Two-dimensional matrix groups: scalar center.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lemma 2 1: two-dimensional matrix groups: scalar center. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter06_lemma_2_2",
+    "kind": "lemma",
+    "pdf": [
+      249,
+      249
+    ],
+    "printed": [
+      "237",
+      "237"
+    ],
+    "lines": [
+      24,
+      30
+    ],
+    "summary": "Two-dimensional matrix groups: Borel maximality.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lemma 2 2: two-dimensional matrix groups: Borel maximality. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter06_lemma_2_3",
+    "kind": "lemma",
+    "pdf": [
+      249,
+      249
+    ],
+    "printed": [
+      "237",
+      "237"
+    ],
+    "lines": [
+      31,
+      34
+    ],
+    "summary": "Two-dimensional matrix groups: Bruhat cells.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lemma 2 3: two-dimensional matrix groups: Bruhat cells. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter06_exercise_2_1",
+    "kind": "exercise",
+    "pdf": [
+      250,
+      250
+    ],
+    "printed": [
+      "238",
+      "238"
+    ],
+    "lines": [
+      39,
+      39
+    ],
+    "summary": "Two-dimensional matrix groups: projective order.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 1: two-dimensional matrix groups: projective order. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_2_2",
+    "kind": "exercise",
+    "pdf": [
+      250,
+      250
+    ],
+    "printed": [
+      "238",
+      "238"
+    ],
+    "lines": [
+      40,
+      40
+    ],
+    "summary": "Two-dimensional matrix groups: scalar center.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 2: two-dimensional matrix groups: scalar center. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_2_3",
+    "kind": "exercise",
+    "pdf": [
+      250,
+      251
+    ],
+    "printed": [
+      "238",
+      "239"
+    ],
+    "lines": [
+      41,
+      3
+    ],
+    "summary": "Two-dimensional matrix groups: order in general dimension.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 3: two-dimensional matrix groups: order in general dimension. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_2_4",
+    "kind": "exercise",
+    "pdf": [
+      251,
+      251
+    ],
+    "printed": [
+      "239",
+      "239"
+    ],
+    "lines": [
+      4,
+      6
+    ],
+    "summary": "Two-dimensional matrix groups: two-element field action.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 4: two-dimensional matrix groups: two-element field action. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_2_5",
+    "kind": "exercise",
+    "pdf": [
+      251,
+      251
+    ],
+    "printed": [
+      "239",
+      "239"
+    ],
+    "lines": [
+      7,
+      8
+    ],
+    "summary": "Two-dimensional matrix groups: three-element field action.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 5: two-dimensional matrix groups: three-element field action. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_2_6",
+    "kind": "exercise",
+    "pdf": [
+      251,
+      251
+    ],
+    "printed": [
+      "239",
+      "239"
+    ],
+    "lines": [
+      9,
+      18
+    ],
+    "summary": "Two-dimensional matrix groups: primitive-root construction.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 6: two-dimensional matrix groups: primitive-root construction. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_2_7",
+    "kind": "exercise",
+    "pdf": [
+      251,
+      251
+    ],
+    "printed": [
+      "239",
+      "239"
+    ],
+    "lines": [
+      19,
+      25
+    ],
+    "summary": "Two-dimensional matrix groups: odd primitive-root construction.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 7: two-dimensional matrix groups: odd primitive-root construction. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p251_l27",
+    "kind": "definition",
+    "pdf": [
+      251,
+      251
+    ],
+    "printed": [
+      "239",
+      "239"
+    ],
+    "lines": [
+      27,
+      31
+    ],
+    "summary": "The special linear subgroup is the determinant kernel.",
+    "dependencies": [
+      "p248_l27"
+    ],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": "p251_l27",
+    "alias": "SpecialLinearSubgroup",
+    "mathlib": [
+      "MonoidHom.ker"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "p251_l29",
+    "kind": "claim",
+    "pdf": [
+      251,
+      251
+    ],
+    "printed": [
+      "239",
+      "239"
+    ],
+    "lines": [
+      29,
+      31
+    ],
+    "summary": "Determinant one is exactly membership in the normal special subgroup.",
+    "dependencies": [
+      "p251_l27"
+    ],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": "p251_l29",
+    "alias": "SpecialLinearNormal",
+    "mathlib": [
+      "MonoidHom.normal_ker",
+      "MonoidHom.mem_ker",
+      "Units.ext"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter06_lemma_3_1",
+    "kind": "lemma",
+    "pdf": [
+      251,
+      251
+    ],
+    "printed": [
+      "239",
+      "239"
+    ],
+    "lines": [
+      32,
+      44
+    ],
+    "summary": "Special linear groups: special center.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lemma 3 1: special linear groups: special center. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter06_lemma_3_2",
+    "kind": "lemma",
+    "pdf": [
+      252,
+      252
+    ],
+    "printed": [
+      "240",
+      "240"
+    ],
+    "lines": [
+      4,
+      10
+    ],
+    "summary": "Special linear groups: unipotent generators.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lemma 3 2: special linear groups: unipotent generators. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter06_lemma_3_3",
+    "kind": "lemma",
+    "pdf": [
+      252,
+      252
+    ],
+    "printed": [
+      "240",
+      "240"
+    ],
+    "lines": [
+      36,
+      36
+    ],
+    "summary": "Special linear groups: special Bruhat cells.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lemma 3 3: special linear groups: special Bruhat cells. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter06_lemma_3_4",
+    "kind": "lemma",
+    "pdf": [
+      252,
+      252
+    ],
+    "printed": [
+      "240",
+      "240"
+    ],
+    "lines": [
+      39,
+      39
+    ],
+    "summary": "Special linear groups: special Borel maximality.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lemma 3 4: special linear groups: special Borel maximality. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter06_lemma_3_5",
+    "kind": "lemma",
+    "pdf": [
+      252,
+      252
+    ],
+    "printed": [
+      "240",
+      "240"
+    ],
+    "lines": [
+      41,
+      42
+    ],
+    "summary": "Special linear groups: normal core.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lemma 3 5: special linear groups: normal core. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter06_lemma_3_6",
+    "kind": "lemma",
+    "pdf": [
+      253,
+      253
+    ],
+    "printed": [
+      "241",
+      "241"
+    ],
+    "lines": [
+      37,
+      38
+    ],
+    "summary": "Special linear groups: perfectness.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lemma 3 6: special linear groups: perfectness. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter06_lemma_3_7",
+    "kind": "lemma",
+    "pdf": [
+      254,
+      254
+    ],
+    "printed": [
+      "242",
+      "242"
+    ],
+    "lines": [
+      27,
+      28
+    ],
+    "summary": "Special linear groups: normal subgroup alternatives.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lemma 3 7: special linear groups: normal subgroup alternatives. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter06_theorem_3_8",
+    "kind": "theorem",
+    "pdf": [
+      255,
+      255
+    ],
+    "printed": [
+      "243",
+      "243"
+    ],
+    "lines": [
+      10,
+      11
+    ],
+    "summary": "Special linear groups: projective simplicity.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 3 8: special linear groups: projective simplicity. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter06_exercise_3_1_a",
+    "kind": "exercise",
+    "pdf": [
+      255,
+      255
+    ],
+    "printed": [
+      "243",
+      "243"
+    ],
+    "lines": [
+      34,
+      34
+    ],
+    "summary": "Special linear groups: upper half-plane action (part a).",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 1 a: special linear groups: upper half-plane action (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_3_1_b",
+    "kind": "exercise",
+    "pdf": [
+      255,
+      256
+    ],
+    "printed": [
+      "243",
+      "244"
+    ],
+    "lines": [
+      35,
+      3
+    ],
+    "summary": "Special linear groups: upper half-plane action (part b).",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 1 b: special linear groups: upper half-plane action (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_3_2_a",
+    "kind": "exercise",
+    "pdf": [
+      256,
+      256
+    ],
+    "printed": [
+      "244",
+      "244"
+    ],
+    "lines": [
+      9,
+      10
+    ],
+    "summary": "Special linear groups: rotation subgroup (part a).",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 2 a: special linear groups: rotation subgroup (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_3_2_b",
+    "kind": "exercise",
+    "pdf": [
+      256,
+      256
+    ],
+    "printed": [
+      "244",
+      "244"
+    ],
+    "lines": [
+      11,
+      12
+    ],
+    "summary": "Special linear groups: rotation subgroup (part b).",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 2 b: special linear groups: rotation subgroup (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_3_2_c",
+    "kind": "exercise",
+    "pdf": [
+      256,
+      256
+    ],
+    "printed": [
+      "244",
+      "244"
+    ],
+    "lines": [
+      13,
+      15
+    ],
+    "summary": "Special linear groups: rotation subgroup (part c).",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 2 c: special linear groups: rotation subgroup (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_3_3_a",
+    "kind": "exercise",
+    "pdf": [
+      256,
+      256
+    ],
+    "printed": [
+      "244",
+      "244"
+    ],
+    "lines": [
+      25,
+      27
+    ],
+    "summary": "Special linear groups: diagonal action (part a).",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 3 a: special linear groups: diagonal action (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_3_3_b",
+    "kind": "exercise",
+    "pdf": [
+      256,
+      256
+    ],
+    "printed": [
+      "244",
+      "244"
+    ],
+    "lines": [
+      28,
+      36
+    ],
+    "summary": "Special linear groups: diagonal action (part b).",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 3 b: special linear groups: diagonal action (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_3_3_c",
+    "kind": "exercise",
+    "pdf": [
+      256,
+      256
+    ],
+    "printed": [
+      "244",
+      "244"
+    ],
+    "lines": [
+      37,
+      41
+    ],
+    "summary": "Special linear groups: diagonal action (part c).",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 3 c: special linear groups: diagonal action (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_3_3_d",
+    "kind": "exercise",
+    "pdf": [
+      256,
+      256
+    ],
+    "printed": [
+      "244",
+      "244"
+    ],
+    "lines": [
+      42,
+      45
+    ],
+    "summary": "Special linear groups: diagonal action (part d).",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 3 d: special linear groups: diagonal action (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_3_4_a",
+    "kind": "exercise",
+    "pdf": [
+      256,
+      256
+    ],
+    "printed": [
+      "244",
+      "244"
+    ],
+    "lines": [
+      48,
+      49
+    ],
+    "summary": "Special linear groups: three-element field (part a).",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 4 a: special linear groups: three-element field (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_3_4_b",
+    "kind": "exercise",
+    "pdf": [
+      256,
+      256
+    ],
+    "printed": [
+      "244",
+      "244"
+    ],
+    "lines": [
+      50,
+      51
+    ],
+    "summary": "Special linear groups: three-element field (part b).",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 4 b: special linear groups: three-element field (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_3_4_c",
+    "kind": "exercise",
+    "pdf": [
+      256,
+      257
+    ],
+    "printed": [
+      "244",
+      "245"
+    ],
+    "lines": [
+      52,
+      3
+    ],
+    "summary": "Special linear groups: three-element field (part c).",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 4 c: special linear groups: three-element field (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_3_5",
+    "kind": "exercise",
+    "pdf": [
+      257,
+      257
+    ],
+    "printed": [
+      "245",
+      "245"
+    ],
+    "lines": [
+      4,
+      6
+    ],
+    "summary": "Special linear groups: unipotent Sylow subgroups.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 5: special linear groups: unipotent Sylow subgroups. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_3_6",
+    "kind": "exercise",
+    "pdf": [
+      257,
+      257
+    ],
+    "printed": [
+      "245",
+      "245"
+    ],
+    "lines": [
+      7,
+      8
+    ],
+    "summary": "Special linear groups: Sylow conjugacy.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 6: special linear groups: Sylow conjugacy. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_3_7",
+    "kind": "exercise",
+    "pdf": [
+      257,
+      257
+    ],
+    "printed": [
+      "245",
+      "245"
+    ],
+    "lines": [
+      9,
+      12
+    ],
+    "summary": "Special linear groups: matrices over a principal ring.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 7: special linear groups: matrices over a principal ring. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_3_8",
+    "kind": "exercise",
+    "pdf": [
+      257,
+      257
+    ],
+    "printed": [
+      "245",
+      "245"
+    ],
+    "lines": [
+      13,
+      16
+    ],
+    "summary": "Special linear groups: completion of a primitive row.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 8: special linear groups: completion of a primitive row. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_3_9",
+    "kind": "exercise",
+    "pdf": [
+      257,
+      257
+    ],
+    "printed": [
+      "245",
+      "245"
+    ],
+    "lines": [
+      17,
+      18
+    ],
+    "summary": "Special linear groups: special subgroup.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 9: special linear groups: special subgroup. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_3_10",
+    "kind": "exercise",
+    "pdf": [
+      257,
+      257
+    ],
+    "printed": [
+      "245",
+      "245"
+    ],
+    "lines": [
+      19,
+      32
+    ],
+    "summary": "Special linear groups: triangular decomposition over fractions.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 10: special linear groups: triangular decomposition over fractions. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_theorem_4_1",
+    "kind": "theorem",
+    "pdf": [
+      258,
+      258
+    ],
+    "printed": [
+      "246",
+      "246"
+    ],
+    "lines": [
+      26,
+      29
+    ],
+    "summary": "Iwasawa factorization: Iwasawa decomposition.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 4 1: Iwasawa factorization: Iwasawa decomposition. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter06_theorem_4_2",
+    "kind": "theorem",
+    "pdf": [
+      261,
+      261
+    ],
+    "printed": [
+      "249",
+      "249"
+    ],
+    "lines": [
+      9,
+      21
+    ],
+    "summary": "Iwasawa factorization: stabilizer of the imaginary unit.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 4 2: Iwasawa factorization: stabilizer of the imaginary unit. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter06_theorem_4_3",
+    "kind": "theorem",
+    "pdf": [
+      262,
+      262
+    ],
+    "printed": [
+      "250",
+      "250"
+    ],
+    "lines": [
+      33,
+      38
+    ],
+    "summary": "Iwasawa factorization: second stabilizer.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 4 3: Iwasawa factorization: second stabilizer. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter06_theorem_4_4",
+    "kind": "theorem",
+    "pdf": [
+      263,
+      263
+    ],
+    "printed": [
+      "251",
+      "251"
+    ],
+    "lines": [
+      44,
+      45
+    ],
+    "summary": "Iwasawa factorization: complex decomposition.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 4 4: Iwasawa factorization: complex decomposition. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "p264_l15",
+    "kind": "claim",
+    "pdf": [
+      264,
+      264
+    ],
+    "printed": [
+      "252",
+      "252"
+    ],
+    "lines": [
+      15,
+      18
+    ],
+    "summary": "Show positivity of a matrix times its conjugate transpose, using invertibility for definiteness.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Show positivity of a matrix times its conjugate transpose, using invertibility for definiteness."
+  },
+  {
+    "id": "chapter06_theorem_5_1",
+    "kind": "theorem",
+    "pdf": [
+      264,
+      264
+    ],
+    "printed": [
+      "252",
+      "252"
+    ],
+    "lines": [
+      19,
+      20
+    ],
+    "summary": "Polar and Cartan factorization: positive cone.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 5 1: polar and Cartan factorization: positive cone. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter06_theorem_5_2",
+    "kind": "theorem",
+    "pdf": [
+      264,
+      264
+    ],
+    "printed": [
+      "252",
+      "252"
+    ],
+    "lines": [
+      32,
+      34
+    ],
+    "summary": "Polar and Cartan factorization: simultaneous diagonalization.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 5 2: polar and Cartan factorization: simultaneous diagonalization. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter06_corollary_5_3",
+    "kind": "corollary",
+    "pdf": [
+      265,
+      265
+    ],
+    "printed": [
+      "253",
+      "253"
+    ],
+    "lines": [
+      11,
+      12
+    ],
+    "summary": "Polar and Cartan factorization: positive square root.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Corollary 5 3: polar and Cartan factorization: positive square root. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter06_theorem_5_4",
+    "kind": "theorem",
+    "pdf": [
+      265,
+      265
+    ],
+    "printed": [
+      "253",
+      "253"
+    ],
+    "lines": [
+      19,
+      23
+    ],
+    "summary": "Polar and Cartan factorization: Cartan decomposition.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 5 4: polar and Cartan factorization: Cartan decomposition. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter06_theorem_5_5",
+    "kind": "theorem",
+    "pdf": [
+      265,
+      265
+    ],
+    "printed": [
+      "253",
+      "253"
+    ],
+    "lines": [
+      37,
+      38
+    ],
+    "summary": "Polar and Cartan factorization: polar decomposition.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 5 5: polar and Cartan factorization: polar decomposition. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter06_exercise_5_1",
+    "kind": "exercise",
+    "pdf": [
+      266,
+      266
+    ],
+    "printed": [
+      "254",
+      "254"
+    ],
+    "lines": [
+      16,
+      22
+    ],
+    "summary": "Polar and Cartan factorization: real forms.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 1: polar and Cartan factorization: real forms. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_5_2",
+    "kind": "exercise",
+    "pdf": [
+      266,
+      266
+    ],
+    "printed": [
+      "254",
+      "254"
+    ],
+    "lines": [
+      23,
+      25
+    ],
+    "summary": "Polar and Cartan factorization: Hermitian and skew-Hermitian decomposition.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 2: polar and Cartan factorization: Hermitian and skew-Hermitian decomposition. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_5_3",
+    "kind": "exercise",
+    "pdf": [
+      266,
+      266
+    ],
+    "printed": [
+      "254",
+      "254"
+    ],
+    "lines": [
+      26,
+      27
+    ],
+    "summary": "Polar and Cartan factorization: orthogonality.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 3: polar and Cartan factorization: orthogonality. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p267_l14",
+    "kind": "claim",
+    "pdf": [
+      267,
+      267
+    ],
+    "printed": [
+      "255",
+      "255"
+    ],
+    "lines": [
+      14,
+      25
+    ],
+    "summary": "Derive all diagonal-conjugation weights on matrix units.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Derive all diagonal-conjugation weights on matrix units."
+  },
+  {
+    "id": "p268_l04",
+    "kind": "definition",
+    "pdf": [
+      268,
+      268
+    ],
+    "printed": [
+      "256",
+      "256"
+    ],
+    "lines": [
+      4,
+      9
+    ],
+    "summary": "The Lie product is the associative commutator.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": "p268_l04",
+    "alias": "MatrixCommutator",
+    "mathlib": [
+      "Matrix.mul"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "p268_l10",
+    "kind": "claim",
+    "pdf": [
+      268,
+      268
+    ],
+    "printed": [
+      "256",
+      "256"
+    ],
+    "lines": [
+      10,
+      17
+    ],
+    "summary": "Check trace-zero closure, bilinearity and the asserted failure of associativity with dimension restrictions.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Check trace-zero closure, bilinearity and the asserted failure of associativity with dimension restrictions."
+  },
+  {
+    "id": "p268_l17",
+    "kind": "claim",
+    "pdf": [
+      268,
+      268
+    ],
+    "printed": [
+      "256",
+      "256"
+    ],
+    "lines": [
+      17,
+      21
+    ],
+    "summary": "The adjoint action satisfies the derivation identity for the bracket.",
+    "dependencies": [
+      "p268_l04"
+    ],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": "p268_l17",
+    "alias": "CommutatorDerivation",
+    "mathlib": [
+      "mul_add",
+      "add_mul",
+      "mul_assoc"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter06_theorem_6_1",
+    "kind": "theorem",
+    "pdf": [
+      269,
+      269
+    ],
+    "printed": [
+      "257",
+      "257"
+    ],
+    "lines": [
+      4,
+      6
+    ],
+    "summary": "Conjugation: diagonal normalizer.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 6 1: conjugation: diagonal normalizer. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter06_theorem_6_2",
+    "kind": "theorem",
+    "pdf": [
+      269,
+      269
+    ],
+    "printed": [
+      "257",
+      "257"
+    ],
+    "lines": [
+      17,
+      20
+    ],
+    "summary": "Conjugation: Weyl permutations.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 6 2: conjugation: Weyl permutations. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter06_exercise_6_1",
+    "kind": "exercise",
+    "pdf": [
+      269,
+      269
+    ],
+    "printed": [
+      "257",
+      "257"
+    ],
+    "lines": [
+      28,
+      31
+    ],
+    "summary": "Conjugation: regular diagonal elements.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 1: conjugation: regular diagonal elements. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_6_2",
+    "kind": "exercise",
+    "pdf": [
+      269,
+      269
+    ],
+    "printed": [
+      "257",
+      "257"
+    ],
+    "lines": [
+      32,
+      34
+    ],
+    "summary": "Conjugation: real compact normalizer.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 2: conjugation: real compact normalizer. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter06_exercise_6_3",
+    "kind": "exercise",
+    "pdf": [
+      269,
+      269
+    ],
+    "printed": [
+      "257",
+      "257"
+    ],
+    "lines": [
+      35,
+      37
+    ],
+    "summary": "Conjugation: Weyl action in two and higher dimensions.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 3: conjugation: Weyl action in two and higher dimensions. A solution with the specified hypotheses and construction is outstanding."
   }
 ]

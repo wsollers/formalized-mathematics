@@ -53,3 +53,13 @@ the **domain** for the left side: a map to a different space does not
 in general compute the dimension of its codomain. For the matrix version
 vectors are functions on a finite index type. `HasEigenvector` includes
 nonvanishing; `eigenspace` itself contains zero.
+
+## Chapter06
+
+`Matrix.GeneralLinearGroup` is the group of units of the matrix ring.
+The special subgroup is the kernel of the determinant homomorphism with
+values in units, so its elements also live in GL. In Exercise 1.4 a square
+matrix acts as an endomorphism of the coordinate space; the argument works
+on arbitrary vector spaces. The finite group count records the first product
+only; its rearrangement is outstanding. Commutator identities are proved
+in the full matrix algebra and so apply in particular to trace-zero matrices.
