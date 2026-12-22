@@ -9844,5 +9844,4873 @@
     "mathlib": [],
     "status": "open",
     "issue": "Exercise 4 2: fields of fractions: automorphisms of a fraction field. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p121_l24",
+    "kind": "example",
+    "pdf": [
+      121,
+      121
+    ],
+    "printed": [
+      "109",
+      "109"
+    ],
+    "lines": [
+      24,
+      29
+    ],
+    "summary": "Polynomial evaluation: quadratic adjunction.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p121_l24: polynomial evaluation: quadratic adjunction. The example still needs its construction and verification."
+  },
+  {
+    "id": "p121_l35",
+    "kind": "example",
+    "pdf": [
+      121,
+      121
+    ],
+    "printed": [
+      "109",
+      "109"
+    ],
+    "lines": [
+      35,
+      36
+    ],
+    "summary": "Polynomial evaluation: generation by variable.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p121_l35: polynomial evaluation: generation by variable. The example still needs its construction and verification."
+  },
+  {
+    "id": "p122_l32",
+    "kind": "example",
+    "pdf": [
+      122,
+      122
+    ],
+    "printed": [
+      "110",
+      "110"
+    ],
+    "lines": [
+      32,
+      35
+    ],
+    "summary": "Polynomial evaluation: degree and leading term.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p122_l32: polynomial evaluation: degree and leading term. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter04_theorem_1_1",
+    "kind": "theorem",
+    "pdf": [
+      123,
+      123
+    ],
+    "printed": [
+      "111",
+      "111"
+    ],
+    "lines": [
+      7,
+      10
+    ],
+    "summary": "The degree bounds the number of roots even counted with multiplicity.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "theorem_1_1",
+    "alias": "NumberOfRoots",
+    "mathlib": [
+      "Polynomial.card_roots"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter04_lemma_1_2",
+    "kind": "lemma",
+    "pdf": [
+      123,
+      123
+    ],
+    "printed": [
+      "111",
+      "111"
+    ],
+    "lines": [
+      12,
+      16
+    ],
+    "summary": "Polynomial evaluation: translated expansion.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lemma 1 2: polynomial evaluation: translated expansion. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter04_corollary_1_3",
+    "kind": "corollary",
+    "pdf": [
+      124,
+      124
+    ],
+    "printed": [
+      "112",
+      "112"
+    ],
+    "lines": [
+      7,
+      12
+    ],
+    "summary": "Evaluation at all points determines a polynomial over an infinite field.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "corollary_1_3",
+    "alias": "InfiniteFieldDetermination",
+    "mathlib": [
+      "Polynomial.eq_of_infinite_eval_eq",
+      "Set.infinite_univ"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter04_theorem_1_4",
+    "kind": "theorem",
+    "pdf": [
+      124,
+      124
+    ],
+    "printed": [
+      "112",
+      "112"
+    ],
+    "lines": [
+      24,
+      25
+    ],
+    "summary": "The product degree formula includes zero factors.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "theorem_1_4",
+    "alias": "DegreeOfProduct",
+    "mathlib": [
+      "Polynomial.degree_mul"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter04_corollary_1_5",
+    "kind": "corollary",
+    "pdf": [
+      124,
+      124
+    ],
+    "printed": [
+      "112",
+      "112"
+    ],
+    "lines": [
+      34,
+      35
+    ],
+    "summary": "The polynomial ring over a field is a domain.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "corollary_1_5",
+    "alias": "PolynomialDomain",
+    "mathlib": [
+      "IsDomain"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter04_theorem_1_6",
+    "kind": "theorem",
+    "pdf": [
+      125,
+      125
+    ],
+    "printed": [
+      "113",
+      "113"
+    ],
+    "lines": [
+      17,
+      22
+    ],
+    "summary": "There is a unique quotient and remainder subject to strict degree decrease.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "theorem_1_6",
+    "alias": "DivisionWithRemainder",
+    "mathlib": [
+      "EuclideanDomain.div_add_mod'",
+      "Polynomial.degree_mod_lt",
+      "Polynomial.degree_le_of_dvd",
+      "Polynomial.degree_sub_le"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter04_corollary_1_7",
+    "kind": "corollary",
+    "pdf": [
+      126,
+      126
+    ],
+    "printed": [
+      "114",
+      "114"
+    ],
+    "lines": [
+      27,
+      31
+    ],
+    "summary": "A root supplies a monic linear factor.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "corollary_1_7",
+    "alias": "FactorAtRoot",
+    "mathlib": [
+      "Polynomial.dvd_iff_isRoot"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter04_corollary_1_8",
+    "kind": "corollary",
+    "pdf": [
+      126,
+      126
+    ],
+    "printed": [
+      "114",
+      "114"
+    ],
+    "lines": [
+      37,
+      41
+    ],
+    "summary": "Polynomial evaluation: splitting from root existence.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Corollary 1 8: polynomial evaluation: splitting from root existence. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter04_corollary_1_9",
+    "kind": "corollary",
+    "pdf": [
+      127,
+      127
+    ],
+    "printed": [
+      "115",
+      "115"
+    ],
+    "lines": [
+      15,
+      16
+    ],
+    "summary": "Natural-degree form of the root bound.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "corollary_1_9",
+    "alias": "RootBoundByNaturalDegree",
+    "mathlib": [
+      "Polynomial.card_roots'"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p127_l22",
+    "kind": "example",
+    "pdf": [
+      127,
+      127
+    ],
+    "printed": [
+      "115",
+      "115"
+    ],
+    "lines": [
+      22,
+      25
+    ],
+    "summary": "Polynomial evaluation: finite field functions.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p127_l22: polynomial evaluation: finite field functions. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter04_theorem_1_10",
+    "kind": "theorem",
+    "pdf": [
+      127,
+      127
+    ],
+    "printed": [
+      "115",
+      "115"
+    ],
+    "lines": [
+      33,
+      34
+    ],
+    "summary": "Every finite multiplicative subgroup of a field is cyclic.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "theorem_1_10",
+    "alias": "FiniteUnitSubgroup",
+    "mathlib": [
+      "isCyclic_subgroup_units"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter04_exercise_1_1_a",
+    "kind": "exercise",
+    "pdf": [
+      129,
+      129
+    ],
+    "printed": [
+      "117",
+      "117"
+    ],
+    "lines": [
+      6,
+      7
+    ],
+    "summary": "Polynomial evaluation: explicit long division (part a).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 1 a: polynomial evaluation: explicit long division (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_1_1_b",
+    "kind": "exercise",
+    "pdf": [
+      129,
+      129
+    ],
+    "printed": [
+      "117",
+      "117"
+    ],
+    "lines": [
+      8,
+      9
+    ],
+    "summary": "Polynomial evaluation: explicit long division (part b).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 1 b: polynomial evaluation: explicit long division (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_1_1_c",
+    "kind": "exercise",
+    "pdf": [
+      129,
+      129
+    ],
+    "printed": [
+      "117",
+      "117"
+    ],
+    "lines": [
+      10,
+      11
+    ],
+    "summary": "Polynomial evaluation: explicit long division (part c).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 1 c: polynomial evaluation: explicit long division (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_1_1_d",
+    "kind": "exercise",
+    "pdf": [
+      129,
+      129
+    ],
+    "printed": [
+      "117",
+      "117"
+    ],
+    "lines": [
+      12,
+      13
+    ],
+    "summary": "Polynomial evaluation: explicit long division (part d).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 1 d: polynomial evaluation: explicit long division (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_1_2",
+    "kind": "exercise",
+    "pdf": [
+      129,
+      129
+    ],
+    "printed": [
+      "117",
+      "117"
+    ],
+    "lines": [
+      14,
+      16
+    ],
+    "summary": "Monic division can be performed inside the integer polynomial ring.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "exercise_1_2",
+    "alias": "MonicIntegerDivision",
+    "mathlib": [
+      "Polynomial.modByMonic_add_div",
+      "Polynomial.degree_modByMonic_lt"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter04_exercise_1_3",
+    "kind": "exercise",
+    "pdf": [
+      129,
+      129
+    ],
+    "printed": [
+      "117",
+      "117"
+    ],
+    "lines": [
+      17,
+      18
+    ],
+    "summary": "Polynomial evaluation: real roots by continuity.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 3: polynomial evaluation: real roots by continuity. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_1_4",
+    "kind": "exercise",
+    "pdf": [
+      129,
+      129
+    ],
+    "printed": [
+      "117",
+      "117"
+    ],
+    "lines": [
+      19,
+      27
+    ],
+    "summary": "Polynomial evaluation: complex root bounds.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 4: polynomial evaluation: complex root bounds. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_1_5",
+    "kind": "exercise",
+    "pdf": [
+      129,
+      129
+    ],
+    "printed": [
+      "117",
+      "117"
+    ],
+    "lines": [
+      28,
+      30
+    ],
+    "summary": "Polynomial evaluation: cube roots of unity.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 5: polynomial evaluation: cube roots of unity. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_1_6",
+    "kind": "exercise",
+    "pdf": [
+      129,
+      129
+    ],
+    "printed": [
+      "117",
+      "117"
+    ],
+    "lines": [
+      31,
+      32
+    ],
+    "summary": "Polynomial evaluation: general roots of unity.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 6: polynomial evaluation: general roots of unity. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_1_7",
+    "kind": "exercise",
+    "pdf": [
+      129,
+      129
+    ],
+    "printed": [
+      "117",
+      "117"
+    ],
+    "lines": [
+      33,
+      36
+    ],
+    "summary": "Polynomial evaluation: polynomial automorphisms.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 7: polynomial evaluation: polynomial automorphisms. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_1_8",
+    "kind": "exercise",
+    "pdf": [
+      129,
+      130
+    ],
+    "printed": [
+      "117",
+      "118"
+    ],
+    "lines": [
+      37,
+      3
+    ],
+    "summary": "Polynomial evaluation: product of nonzero elements.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 8: polynomial evaluation: product of nonzero elements. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p129_l39",
+    "kind": "example",
+    "pdf": [
+      129,
+      129
+    ],
+    "printed": [
+      "117",
+      "117"
+    ],
+    "lines": [
+      39,
+      43
+    ],
+    "summary": "Polynomial evaluation: prime field product.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p129_l39: polynomial evaluation: prime field product. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter04_exercise_1_9",
+    "kind": "exercise",
+    "pdf": [
+      130,
+      130
+    ],
+    "printed": [
+      "118",
+      "118"
+    ],
+    "lines": [
+      4,
+      7
+    ],
+    "summary": "Polynomial evaluation: square root of minus one.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 9: polynomial evaluation: square root of minus one. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_1_10",
+    "kind": "exercise",
+    "pdf": [
+      130,
+      130
+    ],
+    "printed": [
+      "118",
+      "118"
+    ],
+    "lines": [
+      8,
+      10
+    ],
+    "summary": "The variable raised to the field cardinality and the variable induce the same function.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "exercise_1_10",
+    "alias": "CardinalityPowerFunction",
+    "mathlib": [
+      "FiniteField.pow_card",
+      "Polynomial.eval_pow"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter04_exercise_1_11",
+    "kind": "exercise",
+    "pdf": [
+      130,
+      130
+    ],
+    "printed": [
+      "118",
+      "118"
+    ],
+    "lines": [
+      11,
+      14
+    ],
+    "summary": "Degree below the cardinality restores uniqueness of a polynomial function.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "exercise_1_11",
+    "alias": "FiniteFieldDetermination",
+    "mathlib": [
+      "Polynomial.eq_of_degrees_lt_of_eval_finset_eq"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter04_exercise_1_12",
+    "kind": "exercise",
+    "pdf": [
+      130,
+      130
+    ],
+    "printed": [
+      "118",
+      "118"
+    ],
+    "lines": [
+      15,
+      19
+    ],
+    "summary": "Polynomial evaluation: reduction of degree.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 12: polynomial evaluation: reduction of degree. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_1_13",
+    "kind": "exercise",
+    "pdf": [
+      130,
+      130
+    ],
+    "printed": [
+      "118",
+      "118"
+    ],
+    "lines": [
+      20,
+      22
+    ],
+    "summary": "A polynomial zero at one specified point and one elsewhere.",
+    "dependencies": [
+      "chapter04_exercise_1_15"
+    ],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "exercise_1_13",
+    "alias": "IndicatorAwayFrom",
+    "mathlib": [],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter04_exercise_1_14",
+    "kind": "exercise",
+    "pdf": [
+      130,
+      130
+    ],
+    "printed": [
+      "118",
+      "118"
+    ],
+    "lines": [
+      23,
+      25
+    ],
+    "summary": "A polynomial selecting one prescribed field element.",
+    "dependencies": [
+      "chapter04_exercise_1_15"
+    ],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "exercise_1_14",
+    "alias": "IndicatorAt",
+    "mathlib": [],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter04_exercise_1_15",
+    "kind": "exercise",
+    "pdf": [
+      130,
+      130
+    ],
+    "printed": [
+      "118",
+      "118"
+    ],
+    "lines": [
+      26,
+      30
+    ],
+    "summary": "Every function of a finite field to itself is polynomial.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "exercise_1_15",
+    "alias": "FiniteFieldInterpolation",
+    "mathlib": [
+      "Lagrange.interpolate",
+      "Lagrange.eval_interpolate_at_node"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter04_theorem_2_1",
+    "kind": "theorem",
+    "pdf": [
+      130,
+      130
+    ],
+    "printed": [
+      "118",
+      "118"
+    ],
+    "lines": [
+      38,
+      41
+    ],
+    "summary": "Every ideal in a univariate polynomial ring over a field has one generator.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "theorem_2_1",
+    "alias": "PrincipalPolynomialIdeals",
+    "mathlib": [
+      "IsPrincipalIdealRing.principal"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter04_theorem_2_2",
+    "kind": "theorem",
+    "pdf": [
+      131,
+      131
+    ],
+    "printed": [
+      "119",
+      "119"
+    ],
+    "lines": [
+      26,
+      28
+    ],
+    "summary": "Polynomial gcd: polynomial gcd.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 2 2: polynomial gcd: polynomial gcd. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter04_exercise_2_1",
+    "kind": "exercise",
+    "pdf": [
+      132,
+      132
+    ],
+    "printed": [
+      "120",
+      "120"
+    ],
+    "lines": [
+      18,
+      18
+    ],
+    "summary": "The indicated linear polynomial divides each power difference.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "exercise_2_1",
+    "alias": "DividePowerMinusOne",
+    "mathlib": [
+      "Polynomial.dvd_iff_isRoot"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter04_exercise_2_2",
+    "kind": "exercise",
+    "pdf": [
+      132,
+      132
+    ],
+    "printed": [
+      "120",
+      "120"
+    ],
+    "lines": [
+      19,
+      20
+    ],
+    "summary": "Factor the specified quartic into integer quadratics.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "exercise_2_2",
+    "alias": "QuarticFactorization",
+    "mathlib": [
+      "Polynomial.X"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter04_exercise_2_3",
+    "kind": "exercise",
+    "pdf": [
+      132,
+      132
+    ],
+    "printed": [
+      "120",
+      "120"
+    ],
+    "lines": [
+      21,
+      21
+    ],
+    "summary": "Polynomial gcd: quotient of odd power plus one.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 3: polynomial gcd: quotient of odd power plus one. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p132_l28",
+    "kind": "example",
+    "pdf": [
+      132,
+      132
+    ],
+    "printed": [
+      "120",
+      "120"
+    ],
+    "lines": [
+      28,
+      31
+    ],
+    "summary": "Factorization over a field: irreducibles over complex numbers.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p132_l28: factorization over a field: irreducibles over complex numbers. The example still needs its construction and verification."
+  },
+  {
+    "id": "p132_l32",
+    "kind": "example",
+    "pdf": [
+      132,
+      132
+    ],
+    "printed": [
+      "120",
+      "120"
+    ],
+    "lines": [
+      32,
+      32
+    ],
+    "summary": "Factorization over a field: real quadratic.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p132_l32: factorization over a field: real quadratic. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter04_theorem_3_1",
+    "kind": "theorem",
+    "pdf": [
+      132,
+      132
+    ],
+    "printed": [
+      "120",
+      "120"
+    ],
+    "lines": [
+      33,
+      38
+    ],
+    "summary": "Factorization over a field: irreducible factorization.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 3 1: factorization over a field: irreducible factorization. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter04_lemma_3_2",
+    "kind": "lemma",
+    "pdf": [
+      133,
+      133
+    ],
+    "printed": [
+      "121",
+      "121"
+    ],
+    "lines": [
+      12,
+      13
+    ],
+    "summary": "An irreducible polynomial dividing a product divides a factor.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "lemma_3_2",
+    "alias": "IrreducibleDividesProduct",
+    "mathlib": [
+      "Irreducible.prime",
+      "Prime.dvd_or_dvd"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter04_corollary_3_3",
+    "kind": "corollary",
+    "pdf": [
+      134,
+      134
+    ],
+    "printed": [
+      "122",
+      "122"
+    ],
+    "lines": [
+      8,
+      11
+    ],
+    "summary": "Factorization over a field: uniqueness.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Corollary 3 3: factorization over a field: uniqueness. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter04_corollary_3_4",
+    "kind": "corollary",
+    "pdf": [
+      134,
+      134
+    ],
+    "printed": [
+      "122",
+      "122"
+    ],
+    "lines": [
+      12,
+      24
+    ],
+    "summary": "Factorization over a field: factorization over closed fields.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Corollary 3 4: factorization over a field: factorization over closed fields. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter04_proposition_3_5",
+    "kind": "proposition",
+    "pdf": [
+      135,
+      135
+    ],
+    "printed": [
+      "123",
+      "123"
+    ],
+    "lines": [
+      10,
+      14
+    ],
+    "summary": "Constant multiples, sums and the product rule for the formal derivative.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "proposition_3_5",
+    "alias": "FormalDerivativeLaws",
+    "mathlib": [
+      "Polynomial.derivative_C_mul",
+      "Polynomial.derivative_add",
+      "Polynomial.derivative_mul"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter04_theorem_3_6",
+    "kind": "theorem",
+    "pdf": [
+      136,
+      136
+    ],
+    "printed": [
+      "124",
+      "124"
+    ],
+    "lines": [
+      4,
+      6
+    ],
+    "summary": "A root of a nonzero polynomial is multiple exactly when it kills the derivative.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "theorem_3_6",
+    "alias": "MultipleRoot",
+    "mathlib": [
+      "Polynomial.one_lt_rootMultiplicity_iff_isRoot"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p136_l21",
+    "kind": "example",
+    "pdf": [
+      136,
+      136
+    ],
+    "printed": [
+      "124",
+      "124"
+    ],
+    "lines": [
+      21,
+      24
+    ],
+    "summary": "Factorization over a field: roots of unity.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p136_l21: factorization over a field: roots of unity. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter04_exercise_3_1",
+    "kind": "exercise",
+    "pdf": [
+      136,
+      137
+    ],
+    "printed": [
+      "124",
+      "125"
+    ],
+    "lines": [
+      39,
+      3
+    ],
+    "summary": "Factorization over a field: quadratic criterion.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 1: factorization over a field: quadratic criterion. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_2_a",
+    "kind": "exercise",
+    "pdf": [
+      137,
+      137
+    ],
+    "printed": [
+      "125",
+      "125"
+    ],
+    "lines": [
+      4,
+      5
+    ],
+    "summary": "Factorization over a field: cubic criterion (part a).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 2 a: factorization over a field: cubic criterion (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_2_b",
+    "kind": "exercise",
+    "pdf": [
+      137,
+      137
+    ],
+    "printed": [
+      "125",
+      "125"
+    ],
+    "lines": [
+      6,
+      7
+    ],
+    "summary": "Factorization over a field: cubic criterion (part b).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 2 b: factorization over a field: cubic criterion (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_3",
+    "kind": "exercise",
+    "pdf": [
+      137,
+      137
+    ],
+    "printed": [
+      "125",
+      "125"
+    ],
+    "lines": [
+      8,
+      12
+    ],
+    "summary": "Factorization over a field: monic irreducibles.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 3: factorization over a field: monic irreducibles. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_4_a",
+    "kind": "exercise",
+    "pdf": [
+      137,
+      137
+    ],
+    "printed": [
+      "125",
+      "125"
+    ],
+    "lines": [
+      15,
+      16
+    ],
+    "summary": "Factorization over a field: change of coefficient field (part a).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 4 a: factorization over a field: change of coefficient field (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_4_b",
+    "kind": "exercise",
+    "pdf": [
+      137,
+      137
+    ],
+    "printed": [
+      "125",
+      "125"
+    ],
+    "lines": [
+      17,
+      32
+    ],
+    "summary": "Factorization over a field: change of coefficient field (part b).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 4 b: factorization over a field: change of coefficient field (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p137_l19",
+    "kind": "example",
+    "pdf": [
+      137,
+      137
+    ],
+    "printed": [
+      "125",
+      "125"
+    ],
+    "lines": [
+      19,
+      21
+    ],
+    "summary": "Factorization over a field: conjugate coefficients.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p137_l19: factorization over a field: conjugate coefficients. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter04_exercise_3_5_a",
+    "kind": "exercise",
+    "pdf": [
+      137,
+      137
+    ],
+    "printed": [
+      "125",
+      "125"
+    ],
+    "lines": [
+      33,
+      34
+    ],
+    "summary": "Factorization over a field: complex conjugate roots (part a).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 5 a: factorization over a field: complex conjugate roots (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_5_b",
+    "kind": "exercise",
+    "pdf": [
+      137,
+      137
+    ],
+    "printed": [
+      "125",
+      "125"
+    ],
+    "lines": [
+      35,
+      39
+    ],
+    "summary": "Factorization over a field: complex conjugate roots (part b).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 5 b: factorization over a field: complex conjugate roots (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_6",
+    "kind": "exercise",
+    "pdf": [
+      137,
+      137
+    ],
+    "printed": [
+      "125",
+      "125"
+    ],
+    "lines": [
+      40,
+      43
+    ],
+    "summary": "Factorization over a field: extension of scalars.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 6: factorization over a field: extension of scalars. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_7_a",
+    "kind": "exercise",
+    "pdf": [
+      137,
+      138
+    ],
+    "printed": [
+      "125",
+      "126"
+    ],
+    "lines": [
+      44,
+      3
+    ],
+    "summary": "Factorization over a field: separability in characteristic zero (part a).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 7 a: factorization over a field: separability in characteristic zero (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_7_b",
+    "kind": "exercise",
+    "pdf": [
+      138,
+      138
+    ],
+    "printed": [
+      "126",
+      "126"
+    ],
+    "lines": [
+      4,
+      5
+    ],
+    "summary": "Factorization over a field: separability in characteristic zero (part b).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 7 b: factorization over a field: separability in characteristic zero (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_7_c",
+    "kind": "exercise",
+    "pdf": [
+      138,
+      138
+    ],
+    "printed": [
+      "126",
+      "126"
+    ],
+    "lines": [
+      6,
+      7
+    ],
+    "summary": "Factorization over a field: separability in characteristic zero (part c).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 7 c: factorization over a field: separability in characteristic zero (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_7_d",
+    "kind": "exercise",
+    "pdf": [
+      138,
+      138
+    ],
+    "printed": [
+      "126",
+      "126"
+    ],
+    "lines": [
+      8,
+      9
+    ],
+    "summary": "Factorization over a field: separability in characteristic zero (part d).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 7 d: factorization over a field: separability in characteristic zero (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_7_e",
+    "kind": "exercise",
+    "pdf": [
+      138,
+      138
+    ],
+    "printed": [
+      "126",
+      "126"
+    ],
+    "lines": [
+      10,
+      12
+    ],
+    "summary": "Factorization over a field: separability in characteristic zero (part e).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 7 e: factorization over a field: separability in characteristic zero (part e). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_8_a",
+    "kind": "exercise",
+    "pdf": [
+      138,
+      138
+    ],
+    "printed": [
+      "126",
+      "126"
+    ],
+    "lines": [
+      14,
+      14
+    ],
+    "summary": "Factorization over a field: explicit multiplicities (part a).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 8 a: factorization over a field: explicit multiplicities (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_8_b",
+    "kind": "exercise",
+    "pdf": [
+      138,
+      138
+    ],
+    "printed": [
+      "126",
+      "126"
+    ],
+    "lines": [
+      15,
+      15
+    ],
+    "summary": "Factorization over a field: explicit multiplicities (part b).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 8 b: factorization over a field: explicit multiplicities (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_8_c",
+    "kind": "exercise",
+    "pdf": [
+      138,
+      138
+    ],
+    "printed": [
+      "126",
+      "126"
+    ],
+    "lines": [
+      16,
+      16
+    ],
+    "summary": "Factorization over a field: explicit multiplicities (part c).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 8 c: factorization over a field: explicit multiplicities (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_9_a",
+    "kind": "exercise",
+    "pdf": [
+      138,
+      138
+    ],
+    "printed": [
+      "126",
+      "126"
+    ],
+    "lines": [
+      17,
+      19
+    ],
+    "summary": "Factorization over a field: evaluation kernel (part a).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 9 a: factorization over a field: evaluation kernel (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_9_b",
+    "kind": "exercise",
+    "pdf": [
+      138,
+      138
+    ],
+    "printed": [
+      "126",
+      "126"
+    ],
+    "lines": [
+      20,
+      22
+    ],
+    "summary": "Factorization over a field: evaluation kernel (part b).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 9 b: factorization over a field: evaluation kernel (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_10_a",
+    "kind": "exercise",
+    "pdf": [
+      138,
+      138
+    ],
+    "printed": [
+      "126",
+      "126"
+    ],
+    "lines": [
+      30,
+      33
+    ],
+    "summary": "Factorization over a field: gcd and lcm (part a).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 10 a: factorization over a field: gcd and lcm (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_10_b",
+    "kind": "exercise",
+    "pdf": [
+      138,
+      138
+    ],
+    "printed": [
+      "126",
+      "126"
+    ],
+    "lines": [
+      34,
+      36
+    ],
+    "summary": "Factorization over a field: gcd and lcm (part b).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 10 b: factorization over a field: gcd and lcm (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_11_a",
+    "kind": "exercise",
+    "pdf": [
+      138,
+      138
+    ],
+    "printed": [
+      "126",
+      "126"
+    ],
+    "lines": [
+      39,
+      39
+    ],
+    "summary": "Factorization over a field: gcd computations (part a).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 11 a: factorization over a field: gcd computations (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_11_b",
+    "kind": "exercise",
+    "pdf": [
+      138,
+      138
+    ],
+    "printed": [
+      "126",
+      "126"
+    ],
+    "lines": [
+      40,
+      40
+    ],
+    "summary": "Factorization over a field: gcd computations (part b).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 11 b: factorization over a field: gcd computations (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_12",
+    "kind": "exercise",
+    "pdf": [
+      138,
+      139
+    ],
+    "printed": [
+      "126",
+      "127"
+    ],
+    "lines": [
+      41,
+      3
+    ],
+    "summary": "Factorization over a field: quotient field.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 12: factorization over a field: quotient field. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_13_a",
+    "kind": "exercise",
+    "pdf": [
+      139,
+      139
+    ],
+    "printed": [
+      "127",
+      "127"
+    ],
+    "lines": [
+      6,
+      6
+    ],
+    "summary": "Factorization over a field: primitive roots (part a).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 13 a: factorization over a field: primitive roots (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_13_b",
+    "kind": "exercise",
+    "pdf": [
+      139,
+      139
+    ],
+    "printed": [
+      "127",
+      "127"
+    ],
+    "lines": [
+      7,
+      7
+    ],
+    "summary": "Factorization over a field: primitive roots (part b).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 13 b: factorization over a field: primitive roots (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_13_c",
+    "kind": "exercise",
+    "pdf": [
+      139,
+      139
+    ],
+    "printed": [
+      "127",
+      "127"
+    ],
+    "lines": [
+      8,
+      11
+    ],
+    "summary": "Factorization over a field: primitive roots (part c).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 13 c: factorization over a field: primitive roots (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_13_d",
+    "kind": "exercise",
+    "pdf": [
+      139,
+      139
+    ],
+    "printed": [
+      "127",
+      "127"
+    ],
+    "lines": [
+      12,
+      12
+    ],
+    "summary": "Factorization over a field: primitive roots (part d).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 13 d: factorization over a field: primitive roots (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_14_a",
+    "kind": "exercise",
+    "pdf": [
+      139,
+      139
+    ],
+    "printed": [
+      "127",
+      "127"
+    ],
+    "lines": [
+      17,
+      23
+    ],
+    "summary": "Factorization over a field: rational function expansions (part a).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 14 a: factorization over a field: rational function expansions (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_14_b",
+    "kind": "exercise",
+    "pdf": [
+      139,
+      139
+    ],
+    "printed": [
+      "127",
+      "127"
+    ],
+    "lines": [
+      24,
+      28
+    ],
+    "summary": "Factorization over a field: rational function expansions (part b).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 14 b: factorization over a field: rational function expansions (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_14_c",
+    "kind": "exercise",
+    "pdf": [
+      139,
+      139
+    ],
+    "printed": [
+      "127",
+      "127"
+    ],
+    "lines": [
+      29,
+      42
+    ],
+    "summary": "Factorization over a field: rational function expansions (part c).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 14 c: factorization over a field: rational function expansions (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_15",
+    "kind": "exercise",
+    "pdf": [
+      139,
+      140
+    ],
+    "printed": [
+      "127",
+      "128"
+    ],
+    "lines": [
+      43,
+      3
+    ],
+    "summary": "Factorization over a field: logarithmic derivative.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 15: factorization over a field: logarithmic derivative. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_16",
+    "kind": "exercise",
+    "pdf": [
+      140,
+      140
+    ],
+    "printed": [
+      "128",
+      "128"
+    ],
+    "lines": [
+      4,
+      30
+    ],
+    "summary": "Factorization over a field: distinct roots and degree bounds.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 16: factorization over a field: distinct roots and degree bounds. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_17",
+    "kind": "exercise",
+    "pdf": [
+      140,
+      140
+    ],
+    "printed": [
+      "128",
+      "128"
+    ],
+    "lines": [
+      31,
+      35
+    ],
+    "summary": "Factorization over a field: polynomial power equations.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 17: factorization over a field: polynomial power equations. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_18",
+    "kind": "exercise",
+    "pdf": [
+      140,
+      140
+    ],
+    "printed": [
+      "128",
+      "128"
+    ],
+    "lines": [
+      36,
+      40
+    ],
+    "summary": "Factorization over a field: unequal exponents.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 18: factorization over a field: unequal exponents. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_3_19",
+    "kind": "exercise",
+    "pdf": [
+      140,
+      141
+    ],
+    "printed": [
+      "128",
+      "129"
+    ],
+    "lines": [
+      41,
+      3
+    ],
+    "summary": "Factorization over a field: characteristic zero relation.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 19: factorization over a field: characteristic zero relation. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_lemma_4_1",
+    "kind": "lemma",
+    "pdf": [
+      141,
+      141
+    ],
+    "printed": [
+      "129",
+      "129"
+    ],
+    "lines": [
+      33,
+      40
+    ],
+    "summary": "Partial fractions: coprime fractions.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lemma 4 1: partial fractions: coprime fractions. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter04_theorem_4_2",
+    "kind": "theorem",
+    "pdf": [
+      142,
+      142
+    ],
+    "printed": [
+      "130",
+      "130"
+    ],
+    "lines": [
+      7,
+      19
+    ],
+    "summary": "Partial fractions: partial fractions.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 4 2: partial fractions: partial fractions. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter04_theorem_4_3",
+    "kind": "theorem",
+    "pdf": [
+      143,
+      143
+    ],
+    "printed": [
+      "131",
+      "131"
+    ],
+    "lines": [
+      48,
+      55
+    ],
+    "summary": "Partial fractions: uniqueness of fractions.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 4 3: partial fractions: uniqueness of fractions. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "p145_l06",
+    "kind": "example",
+    "pdf": [
+      145,
+      145
+    ],
+    "printed": [
+      "133",
+      "133"
+    ],
+    "lines": [
+      6,
+      16
+    ],
+    "summary": "Partial fractions: distinct poles.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p145_l06: partial fractions: distinct poles. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter04_theorem_4_4",
+    "kind": "theorem",
+    "pdf": [
+      145,
+      145
+    ],
+    "printed": [
+      "133",
+      "133"
+    ],
+    "lines": [
+      19,
+      25
+    ],
+    "summary": "Partial fractions: polynomial base expansion.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 4 4: partial fractions: polynomial base expansion. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter04_theorem_4_5",
+    "kind": "theorem",
+    "pdf": [
+      146,
+      146
+    ],
+    "printed": [
+      "134",
+      "134"
+    ],
+    "lines": [
+      16,
+      28
+    ],
+    "summary": "Partial fractions: prime power expansion.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 4 5: partial fractions: prime power expansion. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter04_corollary_4_6",
+    "kind": "corollary",
+    "pdf": [
+      146,
+      146
+    ],
+    "printed": [
+      "134",
+      "134"
+    ],
+    "lines": [
+      36,
+      39
+    ],
+    "summary": "Partial fractions: linear expansion.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Corollary 4 6: partial fractions: linear expansion. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "p147_l04",
+    "kind": "example",
+    "pdf": [
+      147,
+      147
+    ],
+    "printed": [
+      "135",
+      "135"
+    ],
+    "lines": [
+      4,
+      16
+    ],
+    "summary": "Partial fractions: computed partial fractions.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p147_l04: partial fractions: computed partial fractions. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter04_exercise_4_1_a",
+    "kind": "exercise",
+    "pdf": [
+      147,
+      147
+    ],
+    "printed": [
+      "135",
+      "135"
+    ],
+    "lines": [
+      30,
+      31
+    ],
+    "summary": "Partial fractions: decompose fractions (part a).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 1 a: partial fractions: decompose fractions (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_4_1_b",
+    "kind": "exercise",
+    "pdf": [
+      147,
+      147
+    ],
+    "printed": [
+      "135",
+      "135"
+    ],
+    "lines": [
+      32,
+      34
+    ],
+    "summary": "Partial fractions: decompose fractions (part b).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 1 b: partial fractions: decompose fractions (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_4_2",
+    "kind": "exercise",
+    "pdf": [
+      147,
+      147
+    ],
+    "printed": [
+      "135",
+      "135"
+    ],
+    "lines": [
+      35,
+      44
+    ],
+    "summary": "Partial fractions: existence of decomposition.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 2: partial fractions: existence of decomposition. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_4_3_a",
+    "kind": "exercise",
+    "pdf": [
+      147,
+      147
+    ],
+    "printed": [
+      "135",
+      "135"
+    ],
+    "lines": [
+      46,
+      46
+    ],
+    "summary": "Partial fractions: expansion at two (part a).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 3 a: partial fractions: expansion at two (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_4_3_b",
+    "kind": "exercise",
+    "pdf": [
+      147,
+      147
+    ],
+    "printed": [
+      "135",
+      "135"
+    ],
+    "lines": [
+      47,
+      47
+    ],
+    "summary": "Partial fractions: expansion at two (part b).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 3 b: partial fractions: expansion at two (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_4_3_c",
+    "kind": "exercise",
+    "pdf": [
+      147,
+      147
+    ],
+    "printed": [
+      "135",
+      "135"
+    ],
+    "lines": [
+      48,
+      48
+    ],
+    "summary": "Partial fractions: expansion at two (part c).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 3 c: partial fractions: expansion at two (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_4_3_d",
+    "kind": "exercise",
+    "pdf": [
+      147,
+      147
+    ],
+    "printed": [
+      "135",
+      "135"
+    ],
+    "lines": [
+      49,
+      49
+    ],
+    "summary": "Partial fractions: expansion at two (part d).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 3 d: partial fractions: expansion at two (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_4_4",
+    "kind": "exercise",
+    "pdf": [
+      147,
+      148
+    ],
+    "printed": [
+      "135",
+      "136"
+    ],
+    "lines": [
+      50,
+      3
+    ],
+    "summary": "Partial fractions: expansion at three.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 4: partial fractions: expansion at three. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p149_l13",
+    "kind": "example",
+    "pdf": [
+      149,
+      149
+    ],
+    "printed": [
+      "137",
+      "137"
+    ],
+    "lines": [
+      13,
+      20
+    ],
+    "summary": "Integral coefficients: reduction modulo integer.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p149_l13: integral coefficients: reduction modulo integer. The example still needs its construction and verification."
+  },
+  {
+    "id": "p149_l21",
+    "kind": "definition",
+    "pdf": [
+      149,
+      149
+    ],
+    "printed": [
+      "137",
+      "137"
+    ],
+    "lines": [
+      21,
+      24
+    ],
+    "summary": "The coefficients have no common nonunit divisor.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "p149_l21",
+    "alias": "PrimitivePolynomial",
+    "mathlib": [
+      "Polynomial.IsPrimitive"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "chapter04_lemma_5_1",
+    "kind": "lemma",
+    "pdf": [
+      149,
+      149
+    ],
+    "printed": [
+      "137",
+      "137"
+    ],
+    "lines": [
+      25,
+      27
+    ],
+    "summary": "Integral coefficients: primitive normalization.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lemma 5 1: integral coefficients: primitive normalization. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter04_lemma_5_2",
+    "kind": "lemma",
+    "pdf": [
+      149,
+      149
+    ],
+    "printed": [
+      "137",
+      "137"
+    ],
+    "lines": [
+      34,
+      35
+    ],
+    "summary": "The product of primitive integer polynomials is primitive.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "lemma_5_2",
+    "alias": "PrimitiveProductIntegers",
+    "mathlib": [
+      "Polynomial.IsPrimitive.mul"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter04_theorem_5_3",
+    "kind": "theorem",
+    "pdf": [
+      151,
+      151
+    ],
+    "printed": [
+      "139",
+      "139"
+    ],
+    "lines": [
+      6,
+      11
+    ],
+    "summary": "Integral coefficients: scaling both factors to integer coefficients.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 5 3: integral coefficients: scaling both factors to integer coefficients. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "p151_l06_irreducibility",
+    "kind": "claim",
+    "pdf": [
+      151,
+      151
+    ],
+    "printed": [
+      "139",
+      "139"
+    ],
+    "lines": [
+      6,
+      9
+    ],
+    "summary": "Irreducibility of a primitive integer polynomial is unchanged over the rationals.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "p151_l06_irreducibility",
+    "alias": "IntegralGaussCriterion",
+    "mathlib": [
+      "Polynomial.IsPrimitive.Int.irreducible_iff_irreducible_map_cast"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter04_theorem_5_4",
+    "kind": "theorem",
+    "pdf": [
+      151,
+      151
+    ],
+    "printed": [
+      "139",
+      "139"
+    ],
+    "lines": [
+      28,
+      35
+    ],
+    "summary": "Integral coefficients: Eisenstein criterion.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 5 4: integral coefficients: Eisenstein criterion. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "p152_l12",
+    "kind": "example",
+    "pdf": [
+      152,
+      152
+    ],
+    "printed": [
+      "140",
+      "140"
+    ],
+    "lines": [
+      12,
+      13
+    ],
+    "summary": "Integral coefficients: Eisenstein example.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p152_l12: integral coefficients: Eisenstein example. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter04_theorem_5_5",
+    "kind": "theorem",
+    "pdf": [
+      152,
+      152
+    ],
+    "printed": [
+      "140",
+      "140"
+    ],
+    "lines": [
+      16,
+      20
+    ],
+    "summary": "Integral coefficients: reduction criterion.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 5 5: integral coefficients: reduction criterion. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "p152_l32",
+    "kind": "example",
+    "pdf": [
+      152,
+      152
+    ],
+    "printed": [
+      "140",
+      "140"
+    ],
+    "lines": [
+      32,
+      35
+    ],
+    "summary": "Integral coefficients: cubic modulo three.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p152_l32: integral coefficients: cubic modulo three. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter04_exercise_5_1",
+    "kind": "exercise",
+    "pdf": [
+      153,
+      153
+    ],
+    "printed": [
+      "141",
+      "141"
+    ],
+    "lines": [
+      9,
+      12
+    ],
+    "summary": "Integral coefficients: integral roots.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 1: integral coefficients: integral roots. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_5_2",
+    "kind": "exercise",
+    "pdf": [
+      153,
+      153
+    ],
+    "printed": [
+      "141",
+      "141"
+    ],
+    "lines": [
+      13,
+      18
+    ],
+    "summary": "Integral coefficients: first irreducibility list.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 2: integral coefficients: first irreducibility list. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_5_3_a",
+    "kind": "exercise",
+    "pdf": [
+      153,
+      153
+    ],
+    "printed": [
+      "141",
+      "141"
+    ],
+    "lines": [
+      21,
+      21
+    ],
+    "summary": "Integral coefficients: second irreducibility list (part a).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 3 a: integral coefficients: second irreducibility list (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_5_3_b",
+    "kind": "exercise",
+    "pdf": [
+      153,
+      153
+    ],
+    "printed": [
+      "141",
+      "141"
+    ],
+    "lines": [
+      22,
+      22
+    ],
+    "summary": "Integral coefficients: second irreducibility list (part b).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 3 b: integral coefficients: second irreducibility list (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_5_3_c",
+    "kind": "exercise",
+    "pdf": [
+      153,
+      153
+    ],
+    "printed": [
+      "141",
+      "141"
+    ],
+    "lines": [
+      23,
+      23
+    ],
+    "summary": "Integral coefficients: second irreducibility list (part c).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 3 c: integral coefficients: second irreducibility list (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_5_3_d",
+    "kind": "exercise",
+    "pdf": [
+      153,
+      153
+    ],
+    "printed": [
+      "141",
+      "141"
+    ],
+    "lines": [
+      24,
+      24
+    ],
+    "summary": "Integral coefficients: second irreducibility list (part d).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 3 d: integral coefficients: second irreducibility list (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_5_4",
+    "kind": "exercise",
+    "pdf": [
+      153,
+      153
+    ],
+    "printed": [
+      "141",
+      "141"
+    ],
+    "lines": [
+      25,
+      32
+    ],
+    "summary": "Integral coefficients: rational root criterion.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 4: integral coefficients: rational root criterion. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_5_5_a",
+    "kind": "exercise",
+    "pdf": [
+      153,
+      153
+    ],
+    "printed": [
+      "141",
+      "141"
+    ],
+    "lines": [
+      34,
+      34
+    ],
+    "summary": "Integral coefficients: rational roots (part a).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 5 a: integral coefficients: rational roots (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_5_5_b",
+    "kind": "exercise",
+    "pdf": [
+      153,
+      153
+    ],
+    "printed": [
+      "141",
+      "141"
+    ],
+    "lines": [
+      35,
+      35
+    ],
+    "summary": "Integral coefficients: rational roots (part b).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 5 b: integral coefficients: rational roots (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_5_5_c",
+    "kind": "exercise",
+    "pdf": [
+      153,
+      153
+    ],
+    "printed": [
+      "141",
+      "141"
+    ],
+    "lines": [
+      36,
+      36
+    ],
+    "summary": "Integral coefficients: rational roots (part c).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 5 c: integral coefficients: rational roots (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_5_5_d",
+    "kind": "exercise",
+    "pdf": [
+      153,
+      153
+    ],
+    "printed": [
+      "141",
+      "141"
+    ],
+    "lines": [
+      37,
+      37
+    ],
+    "summary": "Integral coefficients: rational roots (part d).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 5 d: integral coefficients: rational roots (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_5_5_e",
+    "kind": "exercise",
+    "pdf": [
+      153,
+      153
+    ],
+    "printed": [
+      "141",
+      "141"
+    ],
+    "lines": [
+      38,
+      38
+    ],
+    "summary": "Integral coefficients: rational roots (part e).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 5 e: integral coefficients: rational roots (part e). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_5_6",
+    "kind": "exercise",
+    "pdf": [
+      153,
+      154
+    ],
+    "printed": [
+      "141",
+      "142"
+    ],
+    "lines": [
+      39,
+      5
+    ],
+    "summary": "Integral coefficients: prime cyclotomic example.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 6: integral coefficients: prime cyclotomic example. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_5_7_a",
+    "kind": "exercise",
+    "pdf": [
+      154,
+      154
+    ],
+    "printed": [
+      "142",
+      "142"
+    ],
+    "lines": [
+      20,
+      26
+    ],
+    "summary": "Integral coefficients: continuity of roots (part a).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 7 a: integral coefficients: continuity of roots (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_5_7_b",
+    "kind": "exercise",
+    "pdf": [
+      154,
+      154
+    ],
+    "printed": [
+      "142",
+      "142"
+    ],
+    "lines": [
+      27,
+      29
+    ],
+    "summary": "Integral coefficients: continuity of roots (part b).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 7 b: integral coefficients: continuity of roots (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_5_8_a",
+    "kind": "exercise",
+    "pdf": [
+      155,
+      155
+    ],
+    "printed": [
+      "143",
+      "143"
+    ],
+    "lines": [
+      4,
+      4
+    ],
+    "summary": "Integral coefficients: irreducibles of prescribed degree (part a).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 8 a: integral coefficients: irreducibles of prescribed degree (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_5_8_b",
+    "kind": "exercise",
+    "pdf": [
+      155,
+      155
+    ],
+    "printed": [
+      "143",
+      "143"
+    ],
+    "lines": [
+      5,
+      14
+    ],
+    "summary": "Integral coefficients: irreducibles of prescribed degree (part b).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 8 b: integral coefficients: irreducibles of prescribed degree (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_5_9",
+    "kind": "exercise",
+    "pdf": [
+      155,
+      155
+    ],
+    "printed": [
+      "143",
+      "143"
+    ],
+    "lines": [
+      15,
+      20
+    ],
+    "summary": "Integral coefficients: factorial generalization.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 9: integral coefficients: factorial generalization. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p155_l30",
+    "kind": "example",
+    "pdf": [
+      155,
+      155
+    ],
+    "printed": [
+      "143",
+      "143"
+    ],
+    "lines": [
+      30,
+      31
+    ],
+    "summary": "Principal and factorial domains: principal examples.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p155_l30: principal and factorial domains: principal examples. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter04_proposition_6_1",
+    "kind": "proposition",
+    "pdf": [
+      156,
+      156
+    ],
+    "printed": [
+      "144",
+      "144"
+    ],
+    "lines": [
+      29,
+      32
+    ],
+    "summary": "Principal and factorial domains: gcd generator.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Proposition 6 1: principal and factorial domains: gcd generator. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter04_theorem_6_2",
+    "kind": "theorem",
+    "pdf": [
+      156,
+      156
+    ],
+    "printed": [
+      "144",
+      "144"
+    ],
+    "lines": [
+      41,
+      41
+    ],
+    "summary": "Principal ideal domains are unique factorization domains.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "theorem_6_2",
+    "alias": "PrincipalDomainsFactorial",
+    "mathlib": [
+      "IsPrincipalIdealRing",
+      "UniqueFactorizationMonoid"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter04_lemma_6_3",
+    "kind": "lemma",
+    "pdf": [
+      157,
+      157
+    ],
+    "printed": [
+      "145",
+      "145"
+    ],
+    "lines": [
+      32,
+      34
+    ],
+    "summary": "The prime-divisor alternative for an irreducible in a PID.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "lemma_6_3",
+    "alias": "IrreducibleInPrincipalDomain",
+    "mathlib": [
+      "Irreducible.prime",
+      "Prime.dvd_or_dvd"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter04_proposition_6_4",
+    "kind": "proposition",
+    "pdf": [
+      158,
+      158
+    ],
+    "printed": [
+      "146",
+      "146"
+    ],
+    "lines": [
+      17,
+      18
+    ],
+    "summary": "An irreducible in a factorial domain generates a prime ideal and conversely.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "proposition_6_4",
+    "alias": "PrimePrincipalIdeal",
+    "mathlib": [
+      "Ideal.span_singleton_prime",
+      "Prime.irreducible",
+      "Irreducible.prime"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter04_lemma_6_5",
+    "kind": "lemma",
+    "pdf": [
+      159,
+      159
+    ],
+    "printed": [
+      "147",
+      "147"
+    ],
+    "lines": [
+      7,
+      9
+    ],
+    "summary": "Principal and factorial domains: primitive normalization over UFD.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lemma 6 5: principal and factorial domains: primitive normalization over UFD. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter04_lemma_6_6",
+    "kind": "lemma",
+    "pdf": [
+      159,
+      159
+    ],
+    "printed": [
+      "147",
+      "147"
+    ],
+    "lines": [
+      12,
+      13
+    ],
+    "summary": "Primitive polynomials over a factorial domain are closed under multiplication.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "lemma_6_6",
+    "alias": "PrimitiveProductFactorial",
+    "mathlib": [
+      "Polynomial.IsPrimitive.mul"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter04_theorem_6_7",
+    "kind": "theorem",
+    "pdf": [
+      159,
+      159
+    ],
+    "printed": [
+      "147",
+      "147"
+    ],
+    "lines": [
+      15,
+      21
+    ],
+    "summary": "Principal and factorial domains: scaling both factors over a UFD.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 6 7: principal and factorial domains: scaling both factors over a UFD. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter04_lemma_6_8",
+    "kind": "lemma",
+    "pdf": [
+      159,
+      159
+    ],
+    "printed": [
+      "147",
+      "147"
+    ],
+    "lines": [
+      31,
+      37
+    ],
+    "summary": "Principal and factorial domains: irreducible factors.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lemma 6 8: principal and factorial domains: irreducible factors. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter04_theorem_6_9",
+    "kind": "theorem",
+    "pdf": [
+      160,
+      160
+    ],
+    "printed": [
+      "148",
+      "148"
+    ],
+    "lines": [
+      12,
+      12
+    ],
+    "summary": "Unique factorization passes to one polynomial variable.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "theorem_6_9",
+    "alias": "FactorialPolynomialRing",
+    "mathlib": [
+      "Polynomial.uniqueFactorizationMonoid"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter04_theorem_6_10",
+    "kind": "theorem",
+    "pdf": [
+      161,
+      161
+    ],
+    "printed": [
+      "149",
+      "149"
+    ],
+    "lines": [
+      20,
+      28
+    ],
+    "summary": "Principal and factorial domains: general Eisenstein.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 6 10: principal and factorial domains: general Eisenstein. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "p161_l30",
+    "kind": "example",
+    "pdf": [
+      161,
+      161
+    ],
+    "printed": [
+      "149",
+      "149"
+    ],
+    "lines": [
+      30,
+      31
+    ],
+    "summary": "Principal and factorial domains: rational functions.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p161_l30: principal and factorial domains: rational functions. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter04_theorem_6_11",
+    "kind": "theorem",
+    "pdf": [
+      162,
+      162
+    ],
+    "printed": [
+      "150",
+      "150"
+    ],
+    "lines": [
+      13,
+      25
+    ],
+    "summary": "Principal and factorial domains: general reduction.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 6 11: principal and factorial domains: general reduction. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter04_exercise_6_1_a",
+    "kind": "exercise",
+    "pdf": [
+      162,
+      162
+    ],
+    "printed": [
+      "150",
+      "150"
+    ],
+    "lines": [
+      50,
+      50
+    ],
+    "summary": "Principal and factorial domains: localization at a rational prime (part a).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 1 a: principal and factorial domains: localization at a rational prime (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_6_1_b",
+    "kind": "exercise",
+    "pdf": [
+      162,
+      162
+    ],
+    "printed": [
+      "150",
+      "150"
+    ],
+    "lines": [
+      51,
+      51
+    ],
+    "summary": "Principal and factorial domains: localization at a rational prime (part b).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 1 b: principal and factorial domains: localization at a rational prime (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_6_2_a",
+    "kind": "exercise",
+    "pdf": [
+      162,
+      162
+    ],
+    "printed": [
+      "150",
+      "150"
+    ],
+    "lines": [
+      55,
+      55
+    ],
+    "summary": "Principal and factorial domains: localization at a polynomial (part a).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 2 a: principal and factorial domains: localization at a polynomial (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_6_2_b",
+    "kind": "exercise",
+    "pdf": [
+      162,
+      162
+    ],
+    "printed": [
+      "150",
+      "150"
+    ],
+    "lines": [
+      56,
+      56
+    ],
+    "summary": "Principal and factorial domains: localization at a polynomial (part b).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 2 b: principal and factorial domains: localization at a polynomial (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_6_3_a",
+    "kind": "exercise",
+    "pdf": [
+      162,
+      162
+    ],
+    "printed": [
+      "150",
+      "150"
+    ],
+    "lines": [
+      60,
+      60
+    ],
+    "summary": "Principal and factorial domains: general localization (part a).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 3 a: principal and factorial domains: general localization (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_6_3_b",
+    "kind": "exercise",
+    "pdf": [
+      162,
+      163
+    ],
+    "printed": [
+      "150",
+      "151"
+    ],
+    "lines": [
+      61,
+      3
+    ],
+    "summary": "Principal and factorial domains: general localization (part b).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 3 b: principal and factorial domains: general localization (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_6_3_c",
+    "kind": "exercise",
+    "pdf": [
+      163,
+      163
+    ],
+    "printed": [
+      "151",
+      "151"
+    ],
+    "lines": [
+      4,
+      5
+    ],
+    "summary": "Principal and factorial domains: general localization (part c).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 3 c: principal and factorial domains: general localization (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_6_3_d",
+    "kind": "exercise",
+    "pdf": [
+      163,
+      163
+    ],
+    "printed": [
+      "151",
+      "151"
+    ],
+    "lines": [
+      6,
+      7
+    ],
+    "summary": "Principal and factorial domains: general localization (part d).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 3 d: principal and factorial domains: general localization (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_6_4",
+    "kind": "exercise",
+    "pdf": [
+      163,
+      163
+    ],
+    "printed": [
+      "151",
+      "151"
+    ],
+    "lines": [
+      8,
+      10
+    ],
+    "summary": "Principal and factorial domains: prime linear element.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 4: principal and factorial domains: prime linear element. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_6_5",
+    "kind": "exercise",
+    "pdf": [
+      163,
+      163
+    ],
+    "printed": [
+      "151",
+      "151"
+    ],
+    "lines": [
+      11,
+      12
+    ],
+    "summary": "Principal and factorial domains: nonprincipal ideal.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 5: principal and factorial domains: nonprincipal ideal. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_6_6_a",
+    "kind": "exercise",
+    "pdf": [
+      163,
+      163
+    ],
+    "printed": [
+      "151",
+      "151"
+    ],
+    "lines": [
+      19,
+      19
+    ],
+    "summary": "Principal and factorial domains: trigonometric polynomials (part a).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 6 a: principal and factorial domains: trigonometric polynomials (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_6_6_b",
+    "kind": "exercise",
+    "pdf": [
+      163,
+      163
+    ],
+    "printed": [
+      "151",
+      "151"
+    ],
+    "lines": [
+      20,
+      24
+    ],
+    "summary": "Principal and factorial domains: trigonometric polynomials (part b).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 6 b: principal and factorial domains: trigonometric polynomials (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_6_6_c",
+    "kind": "exercise",
+    "pdf": [
+      163,
+      163
+    ],
+    "printed": [
+      "151",
+      "151"
+    ],
+    "lines": [
+      25,
+      29
+    ],
+    "summary": "Principal and factorial domains: trigonometric polynomials (part c).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 6 c: principal and factorial domains: trigonometric polynomials (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_6_7_a",
+    "kind": "exercise",
+    "pdf": [
+      163,
+      163
+    ],
+    "printed": [
+      "151",
+      "151"
+    ],
+    "lines": [
+      32,
+      32
+    ],
+    "summary": "Principal and factorial domains: restricted rational coefficient ring (part a).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 7 a: principal and factorial domains: restricted rational coefficient ring (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_6_7_b",
+    "kind": "exercise",
+    "pdf": [
+      163,
+      163
+    ],
+    "printed": [
+      "151",
+      "151"
+    ],
+    "lines": [
+      33,
+      33
+    ],
+    "summary": "Principal and factorial domains: restricted rational coefficient ring (part b).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 7 b: principal and factorial domains: restricted rational coefficient ring (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_6_8_a",
+    "kind": "exercise",
+    "pdf": [
+      163,
+      163
+    ],
+    "printed": [
+      "151",
+      "151"
+    ],
+    "lines": [
+      38,
+      38
+    ],
+    "summary": "Principal and factorial domains: quadratic nonfactorial ring (part a).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 8 a: principal and factorial domains: quadratic nonfactorial ring (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_6_8_b",
+    "kind": "exercise",
+    "pdf": [
+      163,
+      163
+    ],
+    "printed": [
+      "151",
+      "151"
+    ],
+    "lines": [
+      39,
+      40
+    ],
+    "summary": "Principal and factorial domains: quadratic nonfactorial ring (part b).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 8 b: principal and factorial domains: quadratic nonfactorial ring (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_6_8_c",
+    "kind": "exercise",
+    "pdf": [
+      163,
+      163
+    ],
+    "printed": [
+      "151",
+      "151"
+    ],
+    "lines": [
+      41,
+      41
+    ],
+    "summary": "Principal and factorial domains: quadratic nonfactorial ring (part c).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 8 c: principal and factorial domains: quadratic nonfactorial ring (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_6_8_d",
+    "kind": "exercise",
+    "pdf": [
+      163,
+      164
+    ],
+    "printed": [
+      "151",
+      "152"
+    ],
+    "lines": [
+      42,
+      3
+    ],
+    "summary": "Principal and factorial domains: quadratic nonfactorial ring (part d).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 8 d: principal and factorial domains: quadratic nonfactorial ring (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_6_8_e",
+    "kind": "exercise",
+    "pdf": [
+      164,
+      164
+    ],
+    "printed": [
+      "152",
+      "152"
+    ],
+    "lines": [
+      4,
+      6
+    ],
+    "summary": "Principal and factorial domains: quadratic nonfactorial ring (part e).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 8 e: principal and factorial domains: quadratic nonfactorial ring (part e). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_6_9_a",
+    "kind": "exercise",
+    "pdf": [
+      164,
+      164
+    ],
+    "printed": [
+      "152",
+      "152"
+    ],
+    "lines": [
+      12,
+      12
+    ],
+    "summary": "Principal and factorial domains: real quadratic ring (part a).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 9 a: principal and factorial domains: real quadratic ring (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_6_9_b",
+    "kind": "exercise",
+    "pdf": [
+      164,
+      164
+    ],
+    "printed": [
+      "152",
+      "152"
+    ],
+    "lines": [
+      13,
+      14
+    ],
+    "summary": "Principal and factorial domains: real quadratic ring (part b).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 9 b: principal and factorial domains: real quadratic ring (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_6_10",
+    "kind": "exercise",
+    "pdf": [
+      164,
+      164
+    ],
+    "printed": [
+      "152",
+      "152"
+    ],
+    "lines": [
+      15,
+      17
+    ],
+    "summary": "Principal and factorial domains: odd prime decomposition.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 10: principal and factorial domains: odd prime decomposition. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_6_11",
+    "kind": "exercise",
+    "pdf": [
+      164,
+      164
+    ],
+    "printed": [
+      "152",
+      "152"
+    ],
+    "lines": [
+      18,
+      18
+    ],
+    "summary": "Principal and factorial domains: quadratic square test.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 11: principal and factorial domains: quadratic square test. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p166_l04",
+    "kind": "example",
+    "pdf": [
+      166,
+      166
+    ],
+    "printed": [
+      "154",
+      "154"
+    ],
+    "lines": [
+      4,
+      7
+    ],
+    "summary": "Multivariable polynomials: monomial total degree.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p166_l04: multivariable polynomials: monomial total degree. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter04_theorem_7_1",
+    "kind": "theorem",
+    "pdf": [
+      166,
+      166
+    ],
+    "printed": [
+      "154",
+      "154"
+    ],
+    "lines": [
+      19,
+      21
+    ],
+    "summary": "Total degrees add on nonzero products in several variables.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "theorem_7_1",
+    "alias": "TotalDegreeOfProduct",
+    "mathlib": [
+      "MvPolynomial.totalDegree_mul_of_isDomain"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter04_theorem_7_2",
+    "kind": "theorem",
+    "pdf": [
+      168,
+      168
+    ],
+    "printed": [
+      "156",
+      "156"
+    ],
+    "lines": [
+      12,
+      18
+    ],
+    "summary": "Over an infinite field pointwise evaluation detects polynomial equality.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "theorem_7_2",
+    "alias": "MultivariableDetermination",
+    "mathlib": [
+      "MvPolynomial.funext"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p169_l08",
+    "kind": "example",
+    "pdf": [
+      169,
+      169
+    ],
+    "printed": [
+      "157",
+      "157"
+    ],
+    "lines": [
+      8,
+      12
+    ],
+    "summary": "Multivariable polynomials: real functional dependence.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p169_l08: multivariable polynomials: real functional dependence. The example still needs its construction and verification."
+  },
+  {
+    "id": "p169_l28",
+    "kind": "example",
+    "pdf": [
+      169,
+      169
+    ],
+    "printed": [
+      "157",
+      "157"
+    ],
+    "lines": [
+      28,
+      30
+    ],
+    "summary": "Multivariable polynomials: rational values.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p169_l28: multivariable polynomials: rational values. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter04_exercise_7_1",
+    "kind": "exercise",
+    "pdf": [
+      169,
+      169
+    ],
+    "printed": [
+      "157",
+      "157"
+    ],
+    "lines": [
+      37,
+      38
+    ],
+    "summary": "Multivariable polynomials: two-variable ideal.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 1: multivariable polynomials: two-variable ideal. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_7_2",
+    "kind": "exercise",
+    "pdf": [
+      169,
+      170
+    ],
+    "printed": [
+      "157",
+      "158"
+    ],
+    "lines": [
+      39,
+      3
+    ],
+    "summary": "Multivariable polynomials: irreducible difference.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 2: multivariable polynomials: irreducible difference. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_7_3",
+    "kind": "exercise",
+    "pdf": [
+      170,
+      170
+    ],
+    "printed": [
+      "158",
+      "158"
+    ],
+    "lines": [
+      4,
+      24
+    ],
+    "summary": "Multivariable polynomials: necessity of infinitude.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 3: multivariable polynomials: necessity of infinitude. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_7_4",
+    "kind": "exercise",
+    "pdf": [
+      170,
+      170
+    ],
+    "printed": [
+      "158",
+      "158"
+    ],
+    "lines": [
+      25,
+      41
+    ],
+    "summary": "Multivariable polynomials: finite field version.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 4: multivariable polynomials: finite field version. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_7_5",
+    "kind": "exercise",
+    "pdf": [
+      170,
+      170
+    ],
+    "printed": [
+      "158",
+      "158"
+    ],
+    "lines": [
+      42,
+      43
+    ],
+    "summary": "Multivariable polynomials: reduced polynomial.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 5: multivariable polynomials: reduced polynomial. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_7_6",
+    "kind": "exercise",
+    "pdf": [
+      170,
+      171
+    ],
+    "printed": [
+      "158",
+      "159"
+    ],
+    "lines": [
+      44,
+      3
+    ],
+    "summary": "Multivariable polynomials: Chevalley theorem.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 6: multivariable polynomials: Chevalley theorem. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_theorem_8_1",
+    "kind": "theorem",
+    "pdf": [
+      171,
+      171
+    ],
+    "printed": [
+      "159",
+      "159"
+    ],
+    "lines": [
+      39,
+      41
+    ],
+    "summary": "Symmetry: expression in elementary symmetric polynomials.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 8 1: symmetry: expression in elementary symmetric polynomials. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter04_theorem_8_2",
+    "kind": "theorem",
+    "pdf": [
+      172,
+      172
+    ],
+    "printed": [
+      "160",
+      "160"
+    ],
+    "lines": [
+      32,
+      33
+    ],
+    "summary": "Symmetry: algebraic independence.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 8 2: symmetry: algebraic independence. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "p173_l20",
+    "kind": "example",
+    "pdf": [
+      173,
+      173
+    ],
+    "printed": [
+      "161",
+      "161"
+    ],
+    "lines": [
+      20,
+      24
+    ],
+    "summary": "Symmetry: alternating product.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p173_l20: symmetry: alternating product. The example still needs its construction and verification."
+  },
+  {
+    "id": "p174_l16",
+    "kind": "example",
+    "pdf": [
+      174,
+      174
+    ],
+    "printed": [
+      "162",
+      "162"
+    ],
+    "lines": [
+      16,
+      17
+    ],
+    "summary": "Symmetry: quadratic discriminant.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p174_l16: symmetry: quadratic discriminant. The example still needs its construction and verification."
+  },
+  {
+    "id": "p174_l20",
+    "kind": "example",
+    "pdf": [
+      174,
+      174
+    ],
+    "printed": [
+      "162",
+      "162"
+    ],
+    "lines": [
+      20,
+      22
+    ],
+    "summary": "Symmetry: cubic discriminant.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p174_l20: symmetry: cubic discriminant. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter04_exercise_8_1",
+    "kind": "exercise",
+    "pdf": [
+      176,
+      176
+    ],
+    "printed": [
+      "164",
+      "164"
+    ],
+    "lines": [
+      26,
+      29
+    ],
+    "summary": "Symmetry: cubic discriminant.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 8 1: symmetry: cubic discriminant. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_8_2",
+    "kind": "exercise",
+    "pdf": [
+      176,
+      176
+    ],
+    "printed": [
+      "164",
+      "164"
+    ],
+    "lines": [
+      30,
+      31
+    ],
+    "summary": "Symmetry: depressed cubic.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 8 2: symmetry: depressed cubic. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_8_3",
+    "kind": "exercise",
+    "pdf": [
+      176,
+      176
+    ],
+    "printed": [
+      "164",
+      "164"
+    ],
+    "lines": [
+      32,
+      34
+    ],
+    "summary": "Symmetry: multiple-root test.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 8 3: symmetry: multiple-root test. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_8_4",
+    "kind": "exercise",
+    "pdf": [
+      176,
+      177
+    ],
+    "printed": [
+      "164",
+      "165"
+    ],
+    "lines": [
+      35,
+      3
+    ],
+    "summary": "Symmetry: root product identity.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 8 4: symmetry: root product identity. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_lemma_9_1",
+    "kind": "lemma",
+    "pdf": [
+      177,
+      177
+    ],
+    "printed": [
+      "165",
+      "165"
+    ],
+    "lines": [
+      37,
+      40
+    ],
+    "summary": "Mason–Stothers: derivative multiplicities.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lemma 9 1: Mason–Stothers: derivative multiplicities. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter04_proposition_9_2",
+    "kind": "proposition",
+    "pdf": [
+      178,
+      178
+    ],
+    "printed": [
+      "166",
+      "166"
+    ],
+    "lines": [
+      12,
+      19
+    ],
+    "summary": "Mason–Stothers: distinct root degree.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Proposition 9 2: Mason–Stothers: distinct root degree. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter04_proposition_9_3",
+    "kind": "proposition",
+    "pdf": [
+      179,
+      179
+    ],
+    "printed": [
+      "167",
+      "167"
+    ],
+    "lines": [
+      9,
+      14
+    ],
+    "summary": "Mason–Stothers: irreducible multiplicity formula.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Proposition 9 3: Mason–Stothers: irreducible multiplicity formula. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter04_theorem_9_4",
+    "kind": "theorem",
+    "pdf": [
+      179,
+      179
+    ],
+    "printed": [
+      "167",
+      "167"
+    ],
+    "lines": [
+      28,
+      30
+    ],
+    "summary": "Mason–Stothers: Mason–Stothers.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 9 4: Mason–Stothers: Mason–Stothers. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter04_theorem_9_5",
+    "kind": "theorem",
+    "pdf": [
+      181,
+      181
+    ],
+    "printed": [
+      "169",
+      "169"
+    ],
+    "lines": [
+      15,
+      17
+    ],
+    "summary": "Mason–Stothers: polynomial Fermat.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 9 5: Mason–Stothers: polynomial Fermat. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter04_exercise_9_1",
+    "kind": "exercise",
+    "pdf": [
+      182,
+      182
+    ],
+    "printed": [
+      "170",
+      "170"
+    ],
+    "lines": [
+      16,
+      16
+    ],
+    "summary": "Mason–Stothers: derivative coprimality.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 1: Mason–Stothers: derivative coprimality. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_9_2",
+    "kind": "exercise",
+    "pdf": [
+      182,
+      182
+    ],
+    "printed": [
+      "170",
+      "170"
+    ],
+    "lines": [
+      17,
+      17
+    ],
+    "summary": "Mason–Stothers: prove Proposition 9.3.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 2: Mason–Stothers: prove Proposition 9.3. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_9_3",
+    "kind": "exercise",
+    "pdf": [
+      182,
+      182
+    ],
+    "printed": [
+      "170",
+      "170"
+    ],
+    "lines": [
+      18,
+      20
+    ],
+    "summary": "Mason–Stothers: rational coefficient Mason theorem.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 3: Mason–Stothers: rational coefficient Mason theorem. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_9_4",
+    "kind": "exercise",
+    "pdf": [
+      182,
+      182
+    ],
+    "printed": [
+      "170",
+      "170"
+    ],
+    "lines": [
+      21,
+      27
+    ],
+    "summary": "Mason–Stothers: integer root-count analogue.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 4: Mason–Stothers: integer root-count analogue. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_9_5",
+    "kind": "exercise",
+    "pdf": [
+      182,
+      182
+    ],
+    "printed": [
+      "170",
+      "170"
+    ],
+    "lines": [
+      28,
+      29
+    ],
+    "summary": "Mason–Stothers: integer examples.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 5: Mason–Stothers: integer examples. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_9_6",
+    "kind": "exercise",
+    "pdf": [
+      182,
+      183
+    ],
+    "printed": [
+      "170",
+      "171"
+    ],
+    "lines": [
+      30,
+      3
+    ],
+    "summary": "Mason–Stothers: Davenport bound.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 6: Mason–Stothers: Davenport bound. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p185_l18",
+    "kind": "example",
+    "pdf": [
+      185,
+      185
+    ],
+    "printed": [
+      "173",
+      "173"
+    ],
+    "lines": [
+      18,
+      30
+    ],
+    "summary": "Abc bounds: Hall conjecture.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p185_l18: abc bounds: Hall conjecture. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter04_exercise_10_1",
+    "kind": "exercise",
+    "pdf": [
+      187,
+      187
+    ],
+    "printed": [
+      "175",
+      "175"
+    ],
+    "lines": [
+      30,
+      31
+    ],
+    "summary": "Abc bounds: gcd restriction.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 10 1: abc bounds: gcd restriction. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_10_2",
+    "kind": "exercise",
+    "pdf": [
+      187,
+      187
+    ],
+    "printed": [
+      "175",
+      "175"
+    ],
+    "lines": [
+      32,
+      32
+    ],
+    "summary": "Abc bounds: Szpiro implication.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 10 2: abc bounds: Szpiro implication. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_10_3_a",
+    "kind": "exercise",
+    "pdf": [
+      187,
+      187
+    ],
+    "printed": [
+      "175",
+      "175"
+    ],
+    "lines": [
+      35,
+      37
+    ],
+    "summary": "Abc bounds: prime congruence conjecture and abc implication (part a).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 10 3 a: abc bounds: prime congruence conjecture and abc implication (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter04_exercise_10_3_b",
+    "kind": "exercise",
+    "pdf": [
+      187,
+      187
+    ],
+    "printed": [
+      "175",
+      "175"
+    ],
+    "lines": [
+      38,
+      43
+    ],
+    "summary": "Abc bounds: prime congruence conjecture and abc implication (part b).",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 10 3 b: abc bounds: prime congruence conjecture and abc implication (part b). A solution with the specified hypotheses and construction is outstanding."
   }
 ]

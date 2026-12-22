@@ -4223,6 +4223,2058 @@
         27
       ],
       "issue": "Exercise 4 2: fields of fractions: automorphisms of a fraction field. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "p121_l24",
+      "pdf": [
+        121,
+        121
+      ],
+      "lines": [
+        24,
+        29
+      ],
+      "issue": "Example p121_l24: polynomial evaluation: quadratic adjunction. The example still needs its construction and verification."
+    },
+    {
+      "id": "p121_l35",
+      "pdf": [
+        121,
+        121
+      ],
+      "lines": [
+        35,
+        36
+      ],
+      "issue": "Example p121_l35: polynomial evaluation: generation by variable. The example still needs its construction and verification."
+    },
+    {
+      "id": "p122_l32",
+      "pdf": [
+        122,
+        122
+      ],
+      "lines": [
+        32,
+        35
+      ],
+      "issue": "Example p122_l32: polynomial evaluation: degree and leading term. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter04_lemma_1_2",
+      "pdf": [
+        123,
+        123
+      ],
+      "lines": [
+        12,
+        16
+      ],
+      "issue": "Lemma 1 2: polynomial evaluation: translated expansion. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter04_corollary_1_8",
+      "pdf": [
+        126,
+        126
+      ],
+      "lines": [
+        37,
+        41
+      ],
+      "issue": "Corollary 1 8: polynomial evaluation: splitting from root existence. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "p127_l22",
+      "pdf": [
+        127,
+        127
+      ],
+      "lines": [
+        22,
+        25
+      ],
+      "issue": "Example p127_l22: polynomial evaluation: finite field functions. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter04_exercise_1_1_a",
+      "pdf": [
+        129,
+        129
+      ],
+      "lines": [
+        6,
+        7
+      ],
+      "issue": "Exercise 1 1 a: polynomial evaluation: explicit long division (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_1_1_b",
+      "pdf": [
+        129,
+        129
+      ],
+      "lines": [
+        8,
+        9
+      ],
+      "issue": "Exercise 1 1 b: polynomial evaluation: explicit long division (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_1_1_c",
+      "pdf": [
+        129,
+        129
+      ],
+      "lines": [
+        10,
+        11
+      ],
+      "issue": "Exercise 1 1 c: polynomial evaluation: explicit long division (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_1_1_d",
+      "pdf": [
+        129,
+        129
+      ],
+      "lines": [
+        12,
+        13
+      ],
+      "issue": "Exercise 1 1 d: polynomial evaluation: explicit long division (part d). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_1_3",
+      "pdf": [
+        129,
+        129
+      ],
+      "lines": [
+        17,
+        18
+      ],
+      "issue": "Exercise 1 3: polynomial evaluation: real roots by continuity. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_1_4",
+      "pdf": [
+        129,
+        129
+      ],
+      "lines": [
+        19,
+        27
+      ],
+      "issue": "Exercise 1 4: polynomial evaluation: complex root bounds. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_1_5",
+      "pdf": [
+        129,
+        129
+      ],
+      "lines": [
+        28,
+        30
+      ],
+      "issue": "Exercise 1 5: polynomial evaluation: cube roots of unity. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_1_6",
+      "pdf": [
+        129,
+        129
+      ],
+      "lines": [
+        31,
+        32
+      ],
+      "issue": "Exercise 1 6: polynomial evaluation: general roots of unity. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_1_7",
+      "pdf": [
+        129,
+        129
+      ],
+      "lines": [
+        33,
+        36
+      ],
+      "issue": "Exercise 1 7: polynomial evaluation: polynomial automorphisms. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_1_8",
+      "pdf": [
+        129,
+        130
+      ],
+      "lines": [
+        37,
+        3
+      ],
+      "issue": "Exercise 1 8: polynomial evaluation: product of nonzero elements. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "p129_l39",
+      "pdf": [
+        129,
+        129
+      ],
+      "lines": [
+        39,
+        43
+      ],
+      "issue": "Example p129_l39: polynomial evaluation: prime field product. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter04_exercise_1_9",
+      "pdf": [
+        130,
+        130
+      ],
+      "lines": [
+        4,
+        7
+      ],
+      "issue": "Exercise 1 9: polynomial evaluation: square root of minus one. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_1_12",
+      "pdf": [
+        130,
+        130
+      ],
+      "lines": [
+        15,
+        19
+      ],
+      "issue": "Exercise 1 12: polynomial evaluation: reduction of degree. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_theorem_2_2",
+      "pdf": [
+        131,
+        131
+      ],
+      "lines": [
+        26,
+        28
+      ],
+      "issue": "Theorem 2 2: polynomial gcd: polynomial gcd. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter04_exercise_2_3",
+      "pdf": [
+        132,
+        132
+      ],
+      "lines": [
+        21,
+        21
+      ],
+      "issue": "Exercise 2 3: polynomial gcd: quotient of odd power plus one. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "p132_l28",
+      "pdf": [
+        132,
+        132
+      ],
+      "lines": [
+        28,
+        31
+      ],
+      "issue": "Example p132_l28: factorization over a field: irreducibles over complex numbers. The example still needs its construction and verification."
+    },
+    {
+      "id": "p132_l32",
+      "pdf": [
+        132,
+        132
+      ],
+      "lines": [
+        32,
+        32
+      ],
+      "issue": "Example p132_l32: factorization over a field: real quadratic. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter04_theorem_3_1",
+      "pdf": [
+        132,
+        132
+      ],
+      "lines": [
+        33,
+        38
+      ],
+      "issue": "Theorem 3 1: factorization over a field: irreducible factorization. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter04_corollary_3_3",
+      "pdf": [
+        134,
+        134
+      ],
+      "lines": [
+        8,
+        11
+      ],
+      "issue": "Corollary 3 3: factorization over a field: uniqueness. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter04_corollary_3_4",
+      "pdf": [
+        134,
+        134
+      ],
+      "lines": [
+        12,
+        24
+      ],
+      "issue": "Corollary 3 4: factorization over a field: factorization over closed fields. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "p136_l21",
+      "pdf": [
+        136,
+        136
+      ],
+      "lines": [
+        21,
+        24
+      ],
+      "issue": "Example p136_l21: factorization over a field: roots of unity. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter04_exercise_3_1",
+      "pdf": [
+        136,
+        137
+      ],
+      "lines": [
+        39,
+        3
+      ],
+      "issue": "Exercise 3 1: factorization over a field: quadratic criterion. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_2_a",
+      "pdf": [
+        137,
+        137
+      ],
+      "lines": [
+        4,
+        5
+      ],
+      "issue": "Exercise 3 2 a: factorization over a field: cubic criterion (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_2_b",
+      "pdf": [
+        137,
+        137
+      ],
+      "lines": [
+        6,
+        7
+      ],
+      "issue": "Exercise 3 2 b: factorization over a field: cubic criterion (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_3",
+      "pdf": [
+        137,
+        137
+      ],
+      "lines": [
+        8,
+        12
+      ],
+      "issue": "Exercise 3 3: factorization over a field: monic irreducibles. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_4_a",
+      "pdf": [
+        137,
+        137
+      ],
+      "lines": [
+        15,
+        16
+      ],
+      "issue": "Exercise 3 4 a: factorization over a field: change of coefficient field (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_4_b",
+      "pdf": [
+        137,
+        137
+      ],
+      "lines": [
+        17,
+        32
+      ],
+      "issue": "Exercise 3 4 b: factorization over a field: change of coefficient field (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "p137_l19",
+      "pdf": [
+        137,
+        137
+      ],
+      "lines": [
+        19,
+        21
+      ],
+      "issue": "Example p137_l19: factorization over a field: conjugate coefficients. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter04_exercise_3_5_a",
+      "pdf": [
+        137,
+        137
+      ],
+      "lines": [
+        33,
+        34
+      ],
+      "issue": "Exercise 3 5 a: factorization over a field: complex conjugate roots (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_5_b",
+      "pdf": [
+        137,
+        137
+      ],
+      "lines": [
+        35,
+        39
+      ],
+      "issue": "Exercise 3 5 b: factorization over a field: complex conjugate roots (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_6",
+      "pdf": [
+        137,
+        137
+      ],
+      "lines": [
+        40,
+        43
+      ],
+      "issue": "Exercise 3 6: factorization over a field: extension of scalars. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_7_a",
+      "pdf": [
+        137,
+        138
+      ],
+      "lines": [
+        44,
+        3
+      ],
+      "issue": "Exercise 3 7 a: factorization over a field: separability in characteristic zero (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_7_b",
+      "pdf": [
+        138,
+        138
+      ],
+      "lines": [
+        4,
+        5
+      ],
+      "issue": "Exercise 3 7 b: factorization over a field: separability in characteristic zero (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_7_c",
+      "pdf": [
+        138,
+        138
+      ],
+      "lines": [
+        6,
+        7
+      ],
+      "issue": "Exercise 3 7 c: factorization over a field: separability in characteristic zero (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_7_d",
+      "pdf": [
+        138,
+        138
+      ],
+      "lines": [
+        8,
+        9
+      ],
+      "issue": "Exercise 3 7 d: factorization over a field: separability in characteristic zero (part d). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_7_e",
+      "pdf": [
+        138,
+        138
+      ],
+      "lines": [
+        10,
+        12
+      ],
+      "issue": "Exercise 3 7 e: factorization over a field: separability in characteristic zero (part e). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_8_a",
+      "pdf": [
+        138,
+        138
+      ],
+      "lines": [
+        14,
+        14
+      ],
+      "issue": "Exercise 3 8 a: factorization over a field: explicit multiplicities (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_8_b",
+      "pdf": [
+        138,
+        138
+      ],
+      "lines": [
+        15,
+        15
+      ],
+      "issue": "Exercise 3 8 b: factorization over a field: explicit multiplicities (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_8_c",
+      "pdf": [
+        138,
+        138
+      ],
+      "lines": [
+        16,
+        16
+      ],
+      "issue": "Exercise 3 8 c: factorization over a field: explicit multiplicities (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_9_a",
+      "pdf": [
+        138,
+        138
+      ],
+      "lines": [
+        17,
+        19
+      ],
+      "issue": "Exercise 3 9 a: factorization over a field: evaluation kernel (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_9_b",
+      "pdf": [
+        138,
+        138
+      ],
+      "lines": [
+        20,
+        22
+      ],
+      "issue": "Exercise 3 9 b: factorization over a field: evaluation kernel (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_10_a",
+      "pdf": [
+        138,
+        138
+      ],
+      "lines": [
+        30,
+        33
+      ],
+      "issue": "Exercise 3 10 a: factorization over a field: gcd and lcm (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_10_b",
+      "pdf": [
+        138,
+        138
+      ],
+      "lines": [
+        34,
+        36
+      ],
+      "issue": "Exercise 3 10 b: factorization over a field: gcd and lcm (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_11_a",
+      "pdf": [
+        138,
+        138
+      ],
+      "lines": [
+        39,
+        39
+      ],
+      "issue": "Exercise 3 11 a: factorization over a field: gcd computations (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_11_b",
+      "pdf": [
+        138,
+        138
+      ],
+      "lines": [
+        40,
+        40
+      ],
+      "issue": "Exercise 3 11 b: factorization over a field: gcd computations (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_12",
+      "pdf": [
+        138,
+        139
+      ],
+      "lines": [
+        41,
+        3
+      ],
+      "issue": "Exercise 3 12: factorization over a field: quotient field. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_13_a",
+      "pdf": [
+        139,
+        139
+      ],
+      "lines": [
+        6,
+        6
+      ],
+      "issue": "Exercise 3 13 a: factorization over a field: primitive roots (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_13_b",
+      "pdf": [
+        139,
+        139
+      ],
+      "lines": [
+        7,
+        7
+      ],
+      "issue": "Exercise 3 13 b: factorization over a field: primitive roots (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_13_c",
+      "pdf": [
+        139,
+        139
+      ],
+      "lines": [
+        8,
+        11
+      ],
+      "issue": "Exercise 3 13 c: factorization over a field: primitive roots (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_13_d",
+      "pdf": [
+        139,
+        139
+      ],
+      "lines": [
+        12,
+        12
+      ],
+      "issue": "Exercise 3 13 d: factorization over a field: primitive roots (part d). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_14_a",
+      "pdf": [
+        139,
+        139
+      ],
+      "lines": [
+        17,
+        23
+      ],
+      "issue": "Exercise 3 14 a: factorization over a field: rational function expansions (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_14_b",
+      "pdf": [
+        139,
+        139
+      ],
+      "lines": [
+        24,
+        28
+      ],
+      "issue": "Exercise 3 14 b: factorization over a field: rational function expansions (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_14_c",
+      "pdf": [
+        139,
+        139
+      ],
+      "lines": [
+        29,
+        42
+      ],
+      "issue": "Exercise 3 14 c: factorization over a field: rational function expansions (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_15",
+      "pdf": [
+        139,
+        140
+      ],
+      "lines": [
+        43,
+        3
+      ],
+      "issue": "Exercise 3 15: factorization over a field: logarithmic derivative. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_16",
+      "pdf": [
+        140,
+        140
+      ],
+      "lines": [
+        4,
+        30
+      ],
+      "issue": "Exercise 3 16: factorization over a field: distinct roots and degree bounds. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_17",
+      "pdf": [
+        140,
+        140
+      ],
+      "lines": [
+        31,
+        35
+      ],
+      "issue": "Exercise 3 17: factorization over a field: polynomial power equations. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_18",
+      "pdf": [
+        140,
+        140
+      ],
+      "lines": [
+        36,
+        40
+      ],
+      "issue": "Exercise 3 18: factorization over a field: unequal exponents. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_3_19",
+      "pdf": [
+        140,
+        141
+      ],
+      "lines": [
+        41,
+        3
+      ],
+      "issue": "Exercise 3 19: factorization over a field: characteristic zero relation. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_lemma_4_1",
+      "pdf": [
+        141,
+        141
+      ],
+      "lines": [
+        33,
+        40
+      ],
+      "issue": "Lemma 4 1: partial fractions: coprime fractions. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter04_theorem_4_2",
+      "pdf": [
+        142,
+        142
+      ],
+      "lines": [
+        7,
+        19
+      ],
+      "issue": "Theorem 4 2: partial fractions: partial fractions. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter04_theorem_4_3",
+      "pdf": [
+        143,
+        143
+      ],
+      "lines": [
+        48,
+        55
+      ],
+      "issue": "Theorem 4 3: partial fractions: uniqueness of fractions. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "p145_l06",
+      "pdf": [
+        145,
+        145
+      ],
+      "lines": [
+        6,
+        16
+      ],
+      "issue": "Example p145_l06: partial fractions: distinct poles. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter04_theorem_4_4",
+      "pdf": [
+        145,
+        145
+      ],
+      "lines": [
+        19,
+        25
+      ],
+      "issue": "Theorem 4 4: partial fractions: polynomial base expansion. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter04_theorem_4_5",
+      "pdf": [
+        146,
+        146
+      ],
+      "lines": [
+        16,
+        28
+      ],
+      "issue": "Theorem 4 5: partial fractions: prime power expansion. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter04_corollary_4_6",
+      "pdf": [
+        146,
+        146
+      ],
+      "lines": [
+        36,
+        39
+      ],
+      "issue": "Corollary 4 6: partial fractions: linear expansion. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "p147_l04",
+      "pdf": [
+        147,
+        147
+      ],
+      "lines": [
+        4,
+        16
+      ],
+      "issue": "Example p147_l04: partial fractions: computed partial fractions. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter04_exercise_4_1_a",
+      "pdf": [
+        147,
+        147
+      ],
+      "lines": [
+        30,
+        31
+      ],
+      "issue": "Exercise 4 1 a: partial fractions: decompose fractions (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_4_1_b",
+      "pdf": [
+        147,
+        147
+      ],
+      "lines": [
+        32,
+        34
+      ],
+      "issue": "Exercise 4 1 b: partial fractions: decompose fractions (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_4_2",
+      "pdf": [
+        147,
+        147
+      ],
+      "lines": [
+        35,
+        44
+      ],
+      "issue": "Exercise 4 2: partial fractions: existence of decomposition. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_4_3_a",
+      "pdf": [
+        147,
+        147
+      ],
+      "lines": [
+        46,
+        46
+      ],
+      "issue": "Exercise 4 3 a: partial fractions: expansion at two (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_4_3_b",
+      "pdf": [
+        147,
+        147
+      ],
+      "lines": [
+        47,
+        47
+      ],
+      "issue": "Exercise 4 3 b: partial fractions: expansion at two (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_4_3_c",
+      "pdf": [
+        147,
+        147
+      ],
+      "lines": [
+        48,
+        48
+      ],
+      "issue": "Exercise 4 3 c: partial fractions: expansion at two (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_4_3_d",
+      "pdf": [
+        147,
+        147
+      ],
+      "lines": [
+        49,
+        49
+      ],
+      "issue": "Exercise 4 3 d: partial fractions: expansion at two (part d). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_4_4",
+      "pdf": [
+        147,
+        148
+      ],
+      "lines": [
+        50,
+        3
+      ],
+      "issue": "Exercise 4 4: partial fractions: expansion at three. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "p149_l13",
+      "pdf": [
+        149,
+        149
+      ],
+      "lines": [
+        13,
+        20
+      ],
+      "issue": "Example p149_l13: integral coefficients: reduction modulo integer. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter04_lemma_5_1",
+      "pdf": [
+        149,
+        149
+      ],
+      "lines": [
+        25,
+        27
+      ],
+      "issue": "Lemma 5 1: integral coefficients: primitive normalization. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter04_theorem_5_3",
+      "pdf": [
+        151,
+        151
+      ],
+      "lines": [
+        6,
+        11
+      ],
+      "issue": "Theorem 5 3: integral coefficients: scaling both factors to integer coefficients. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter04_theorem_5_4",
+      "pdf": [
+        151,
+        151
+      ],
+      "lines": [
+        28,
+        35
+      ],
+      "issue": "Theorem 5 4: integral coefficients: Eisenstein criterion. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "p152_l12",
+      "pdf": [
+        152,
+        152
+      ],
+      "lines": [
+        12,
+        13
+      ],
+      "issue": "Example p152_l12: integral coefficients: Eisenstein example. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter04_theorem_5_5",
+      "pdf": [
+        152,
+        152
+      ],
+      "lines": [
+        16,
+        20
+      ],
+      "issue": "Theorem 5 5: integral coefficients: reduction criterion. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "p152_l32",
+      "pdf": [
+        152,
+        152
+      ],
+      "lines": [
+        32,
+        35
+      ],
+      "issue": "Example p152_l32: integral coefficients: cubic modulo three. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter04_exercise_5_1",
+      "pdf": [
+        153,
+        153
+      ],
+      "lines": [
+        9,
+        12
+      ],
+      "issue": "Exercise 5 1: integral coefficients: integral roots. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_5_2",
+      "pdf": [
+        153,
+        153
+      ],
+      "lines": [
+        13,
+        18
+      ],
+      "issue": "Exercise 5 2: integral coefficients: first irreducibility list. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_5_3_a",
+      "pdf": [
+        153,
+        153
+      ],
+      "lines": [
+        21,
+        21
+      ],
+      "issue": "Exercise 5 3 a: integral coefficients: second irreducibility list (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_5_3_b",
+      "pdf": [
+        153,
+        153
+      ],
+      "lines": [
+        22,
+        22
+      ],
+      "issue": "Exercise 5 3 b: integral coefficients: second irreducibility list (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_5_3_c",
+      "pdf": [
+        153,
+        153
+      ],
+      "lines": [
+        23,
+        23
+      ],
+      "issue": "Exercise 5 3 c: integral coefficients: second irreducibility list (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_5_3_d",
+      "pdf": [
+        153,
+        153
+      ],
+      "lines": [
+        24,
+        24
+      ],
+      "issue": "Exercise 5 3 d: integral coefficients: second irreducibility list (part d). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_5_4",
+      "pdf": [
+        153,
+        153
+      ],
+      "lines": [
+        25,
+        32
+      ],
+      "issue": "Exercise 5 4: integral coefficients: rational root criterion. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_5_5_a",
+      "pdf": [
+        153,
+        153
+      ],
+      "lines": [
+        34,
+        34
+      ],
+      "issue": "Exercise 5 5 a: integral coefficients: rational roots (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_5_5_b",
+      "pdf": [
+        153,
+        153
+      ],
+      "lines": [
+        35,
+        35
+      ],
+      "issue": "Exercise 5 5 b: integral coefficients: rational roots (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_5_5_c",
+      "pdf": [
+        153,
+        153
+      ],
+      "lines": [
+        36,
+        36
+      ],
+      "issue": "Exercise 5 5 c: integral coefficients: rational roots (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_5_5_d",
+      "pdf": [
+        153,
+        153
+      ],
+      "lines": [
+        37,
+        37
+      ],
+      "issue": "Exercise 5 5 d: integral coefficients: rational roots (part d). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_5_5_e",
+      "pdf": [
+        153,
+        153
+      ],
+      "lines": [
+        38,
+        38
+      ],
+      "issue": "Exercise 5 5 e: integral coefficients: rational roots (part e). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_5_6",
+      "pdf": [
+        153,
+        154
+      ],
+      "lines": [
+        39,
+        5
+      ],
+      "issue": "Exercise 5 6: integral coefficients: prime cyclotomic example. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_5_7_a",
+      "pdf": [
+        154,
+        154
+      ],
+      "lines": [
+        20,
+        26
+      ],
+      "issue": "Exercise 5 7 a: integral coefficients: continuity of roots (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_5_7_b",
+      "pdf": [
+        154,
+        154
+      ],
+      "lines": [
+        27,
+        29
+      ],
+      "issue": "Exercise 5 7 b: integral coefficients: continuity of roots (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_5_8_a",
+      "pdf": [
+        155,
+        155
+      ],
+      "lines": [
+        4,
+        4
+      ],
+      "issue": "Exercise 5 8 a: integral coefficients: irreducibles of prescribed degree (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_5_8_b",
+      "pdf": [
+        155,
+        155
+      ],
+      "lines": [
+        5,
+        14
+      ],
+      "issue": "Exercise 5 8 b: integral coefficients: irreducibles of prescribed degree (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_5_9",
+      "pdf": [
+        155,
+        155
+      ],
+      "lines": [
+        15,
+        20
+      ],
+      "issue": "Exercise 5 9: integral coefficients: factorial generalization. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "p155_l30",
+      "pdf": [
+        155,
+        155
+      ],
+      "lines": [
+        30,
+        31
+      ],
+      "issue": "Example p155_l30: principal and factorial domains: principal examples. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter04_proposition_6_1",
+      "pdf": [
+        156,
+        156
+      ],
+      "lines": [
+        29,
+        32
+      ],
+      "issue": "Proposition 6 1: principal and factorial domains: gcd generator. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter04_lemma_6_5",
+      "pdf": [
+        159,
+        159
+      ],
+      "lines": [
+        7,
+        9
+      ],
+      "issue": "Lemma 6 5: principal and factorial domains: primitive normalization over UFD. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter04_theorem_6_7",
+      "pdf": [
+        159,
+        159
+      ],
+      "lines": [
+        15,
+        21
+      ],
+      "issue": "Theorem 6 7: principal and factorial domains: scaling both factors over a UFD. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter04_lemma_6_8",
+      "pdf": [
+        159,
+        159
+      ],
+      "lines": [
+        31,
+        37
+      ],
+      "issue": "Lemma 6 8: principal and factorial domains: irreducible factors. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter04_theorem_6_10",
+      "pdf": [
+        161,
+        161
+      ],
+      "lines": [
+        20,
+        28
+      ],
+      "issue": "Theorem 6 10: principal and factorial domains: general Eisenstein. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "p161_l30",
+      "pdf": [
+        161,
+        161
+      ],
+      "lines": [
+        30,
+        31
+      ],
+      "issue": "Example p161_l30: principal and factorial domains: rational functions. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter04_theorem_6_11",
+      "pdf": [
+        162,
+        162
+      ],
+      "lines": [
+        13,
+        25
+      ],
+      "issue": "Theorem 6 11: principal and factorial domains: general reduction. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter04_exercise_6_1_a",
+      "pdf": [
+        162,
+        162
+      ],
+      "lines": [
+        50,
+        50
+      ],
+      "issue": "Exercise 6 1 a: principal and factorial domains: localization at a rational prime (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_6_1_b",
+      "pdf": [
+        162,
+        162
+      ],
+      "lines": [
+        51,
+        51
+      ],
+      "issue": "Exercise 6 1 b: principal and factorial domains: localization at a rational prime (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_6_2_a",
+      "pdf": [
+        162,
+        162
+      ],
+      "lines": [
+        55,
+        55
+      ],
+      "issue": "Exercise 6 2 a: principal and factorial domains: localization at a polynomial (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_6_2_b",
+      "pdf": [
+        162,
+        162
+      ],
+      "lines": [
+        56,
+        56
+      ],
+      "issue": "Exercise 6 2 b: principal and factorial domains: localization at a polynomial (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_6_3_a",
+      "pdf": [
+        162,
+        162
+      ],
+      "lines": [
+        60,
+        60
+      ],
+      "issue": "Exercise 6 3 a: principal and factorial domains: general localization (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_6_3_b",
+      "pdf": [
+        162,
+        163
+      ],
+      "lines": [
+        61,
+        3
+      ],
+      "issue": "Exercise 6 3 b: principal and factorial domains: general localization (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_6_3_c",
+      "pdf": [
+        163,
+        163
+      ],
+      "lines": [
+        4,
+        5
+      ],
+      "issue": "Exercise 6 3 c: principal and factorial domains: general localization (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_6_3_d",
+      "pdf": [
+        163,
+        163
+      ],
+      "lines": [
+        6,
+        7
+      ],
+      "issue": "Exercise 6 3 d: principal and factorial domains: general localization (part d). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_6_4",
+      "pdf": [
+        163,
+        163
+      ],
+      "lines": [
+        8,
+        10
+      ],
+      "issue": "Exercise 6 4: principal and factorial domains: prime linear element. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_6_5",
+      "pdf": [
+        163,
+        163
+      ],
+      "lines": [
+        11,
+        12
+      ],
+      "issue": "Exercise 6 5: principal and factorial domains: nonprincipal ideal. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_6_6_a",
+      "pdf": [
+        163,
+        163
+      ],
+      "lines": [
+        19,
+        19
+      ],
+      "issue": "Exercise 6 6 a: principal and factorial domains: trigonometric polynomials (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_6_6_b",
+      "pdf": [
+        163,
+        163
+      ],
+      "lines": [
+        20,
+        24
+      ],
+      "issue": "Exercise 6 6 b: principal and factorial domains: trigonometric polynomials (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_6_6_c",
+      "pdf": [
+        163,
+        163
+      ],
+      "lines": [
+        25,
+        29
+      ],
+      "issue": "Exercise 6 6 c: principal and factorial domains: trigonometric polynomials (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_6_7_a",
+      "pdf": [
+        163,
+        163
+      ],
+      "lines": [
+        32,
+        32
+      ],
+      "issue": "Exercise 6 7 a: principal and factorial domains: restricted rational coefficient ring (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_6_7_b",
+      "pdf": [
+        163,
+        163
+      ],
+      "lines": [
+        33,
+        33
+      ],
+      "issue": "Exercise 6 7 b: principal and factorial domains: restricted rational coefficient ring (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_6_8_a",
+      "pdf": [
+        163,
+        163
+      ],
+      "lines": [
+        38,
+        38
+      ],
+      "issue": "Exercise 6 8 a: principal and factorial domains: quadratic nonfactorial ring (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_6_8_b",
+      "pdf": [
+        163,
+        163
+      ],
+      "lines": [
+        39,
+        40
+      ],
+      "issue": "Exercise 6 8 b: principal and factorial domains: quadratic nonfactorial ring (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_6_8_c",
+      "pdf": [
+        163,
+        163
+      ],
+      "lines": [
+        41,
+        41
+      ],
+      "issue": "Exercise 6 8 c: principal and factorial domains: quadratic nonfactorial ring (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_6_8_d",
+      "pdf": [
+        163,
+        164
+      ],
+      "lines": [
+        42,
+        3
+      ],
+      "issue": "Exercise 6 8 d: principal and factorial domains: quadratic nonfactorial ring (part d). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_6_8_e",
+      "pdf": [
+        164,
+        164
+      ],
+      "lines": [
+        4,
+        6
+      ],
+      "issue": "Exercise 6 8 e: principal and factorial domains: quadratic nonfactorial ring (part e). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_6_9_a",
+      "pdf": [
+        164,
+        164
+      ],
+      "lines": [
+        12,
+        12
+      ],
+      "issue": "Exercise 6 9 a: principal and factorial domains: real quadratic ring (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_6_9_b",
+      "pdf": [
+        164,
+        164
+      ],
+      "lines": [
+        13,
+        14
+      ],
+      "issue": "Exercise 6 9 b: principal and factorial domains: real quadratic ring (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_6_10",
+      "pdf": [
+        164,
+        164
+      ],
+      "lines": [
+        15,
+        17
+      ],
+      "issue": "Exercise 6 10: principal and factorial domains: odd prime decomposition. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_6_11",
+      "pdf": [
+        164,
+        164
+      ],
+      "lines": [
+        18,
+        18
+      ],
+      "issue": "Exercise 6 11: principal and factorial domains: quadratic square test. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "p166_l04",
+      "pdf": [
+        166,
+        166
+      ],
+      "lines": [
+        4,
+        7
+      ],
+      "issue": "Example p166_l04: multivariable polynomials: monomial total degree. The example still needs its construction and verification."
+    },
+    {
+      "id": "p169_l08",
+      "pdf": [
+        169,
+        169
+      ],
+      "lines": [
+        8,
+        12
+      ],
+      "issue": "Example p169_l08: multivariable polynomials: real functional dependence. The example still needs its construction and verification."
+    },
+    {
+      "id": "p169_l28",
+      "pdf": [
+        169,
+        169
+      ],
+      "lines": [
+        28,
+        30
+      ],
+      "issue": "Example p169_l28: multivariable polynomials: rational values. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter04_exercise_7_1",
+      "pdf": [
+        169,
+        169
+      ],
+      "lines": [
+        37,
+        38
+      ],
+      "issue": "Exercise 7 1: multivariable polynomials: two-variable ideal. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_7_2",
+      "pdf": [
+        169,
+        170
+      ],
+      "lines": [
+        39,
+        3
+      ],
+      "issue": "Exercise 7 2: multivariable polynomials: irreducible difference. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_7_3",
+      "pdf": [
+        170,
+        170
+      ],
+      "lines": [
+        4,
+        24
+      ],
+      "issue": "Exercise 7 3: multivariable polynomials: necessity of infinitude. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_7_4",
+      "pdf": [
+        170,
+        170
+      ],
+      "lines": [
+        25,
+        41
+      ],
+      "issue": "Exercise 7 4: multivariable polynomials: finite field version. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_7_5",
+      "pdf": [
+        170,
+        170
+      ],
+      "lines": [
+        42,
+        43
+      ],
+      "issue": "Exercise 7 5: multivariable polynomials: reduced polynomial. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_7_6",
+      "pdf": [
+        170,
+        171
+      ],
+      "lines": [
+        44,
+        3
+      ],
+      "issue": "Exercise 7 6: multivariable polynomials: Chevalley theorem. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_theorem_8_1",
+      "pdf": [
+        171,
+        171
+      ],
+      "lines": [
+        39,
+        41
+      ],
+      "issue": "Theorem 8 1: symmetry: expression in elementary symmetric polynomials. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter04_theorem_8_2",
+      "pdf": [
+        172,
+        172
+      ],
+      "lines": [
+        32,
+        33
+      ],
+      "issue": "Theorem 8 2: symmetry: algebraic independence. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "p173_l20",
+      "pdf": [
+        173,
+        173
+      ],
+      "lines": [
+        20,
+        24
+      ],
+      "issue": "Example p173_l20: symmetry: alternating product. The example still needs its construction and verification."
+    },
+    {
+      "id": "p174_l16",
+      "pdf": [
+        174,
+        174
+      ],
+      "lines": [
+        16,
+        17
+      ],
+      "issue": "Example p174_l16: symmetry: quadratic discriminant. The example still needs its construction and verification."
+    },
+    {
+      "id": "p174_l20",
+      "pdf": [
+        174,
+        174
+      ],
+      "lines": [
+        20,
+        22
+      ],
+      "issue": "Example p174_l20: symmetry: cubic discriminant. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter04_exercise_8_1",
+      "pdf": [
+        176,
+        176
+      ],
+      "lines": [
+        26,
+        29
+      ],
+      "issue": "Exercise 8 1: symmetry: cubic discriminant. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_8_2",
+      "pdf": [
+        176,
+        176
+      ],
+      "lines": [
+        30,
+        31
+      ],
+      "issue": "Exercise 8 2: symmetry: depressed cubic. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_8_3",
+      "pdf": [
+        176,
+        176
+      ],
+      "lines": [
+        32,
+        34
+      ],
+      "issue": "Exercise 8 3: symmetry: multiple-root test. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_8_4",
+      "pdf": [
+        176,
+        177
+      ],
+      "lines": [
+        35,
+        3
+      ],
+      "issue": "Exercise 8 4: symmetry: root product identity. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_lemma_9_1",
+      "pdf": [
+        177,
+        177
+      ],
+      "lines": [
+        37,
+        40
+      ],
+      "issue": "Lemma 9 1: Mason–Stothers: derivative multiplicities. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter04_proposition_9_2",
+      "pdf": [
+        178,
+        178
+      ],
+      "lines": [
+        12,
+        19
+      ],
+      "issue": "Proposition 9 2: Mason–Stothers: distinct root degree. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter04_proposition_9_3",
+      "pdf": [
+        179,
+        179
+      ],
+      "lines": [
+        9,
+        14
+      ],
+      "issue": "Proposition 9 3: Mason–Stothers: irreducible multiplicity formula. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter04_theorem_9_4",
+      "pdf": [
+        179,
+        179
+      ],
+      "lines": [
+        28,
+        30
+      ],
+      "issue": "Theorem 9 4: Mason–Stothers: Mason–Stothers. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter04_theorem_9_5",
+      "pdf": [
+        181,
+        181
+      ],
+      "lines": [
+        15,
+        17
+      ],
+      "issue": "Theorem 9 5: Mason–Stothers: polynomial Fermat. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter04_exercise_9_1",
+      "pdf": [
+        182,
+        182
+      ],
+      "lines": [
+        16,
+        16
+      ],
+      "issue": "Exercise 9 1: Mason–Stothers: derivative coprimality. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_9_2",
+      "pdf": [
+        182,
+        182
+      ],
+      "lines": [
+        17,
+        17
+      ],
+      "issue": "Exercise 9 2: Mason–Stothers: prove Proposition 9.3. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_9_3",
+      "pdf": [
+        182,
+        182
+      ],
+      "lines": [
+        18,
+        20
+      ],
+      "issue": "Exercise 9 3: Mason–Stothers: rational coefficient Mason theorem. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_9_4",
+      "pdf": [
+        182,
+        182
+      ],
+      "lines": [
+        21,
+        27
+      ],
+      "issue": "Exercise 9 4: Mason–Stothers: integer root-count analogue. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_9_5",
+      "pdf": [
+        182,
+        182
+      ],
+      "lines": [
+        28,
+        29
+      ],
+      "issue": "Exercise 9 5: Mason–Stothers: integer examples. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_9_6",
+      "pdf": [
+        182,
+        183
+      ],
+      "lines": [
+        30,
+        3
+      ],
+      "issue": "Exercise 9 6: Mason–Stothers: Davenport bound. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "p185_l18",
+      "pdf": [
+        185,
+        185
+      ],
+      "lines": [
+        18,
+        30
+      ],
+      "issue": "Example p185_l18: abc bounds: Hall conjecture. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter04_exercise_10_1",
+      "pdf": [
+        187,
+        187
+      ],
+      "lines": [
+        30,
+        31
+      ],
+      "issue": "Exercise 10 1: abc bounds: gcd restriction. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_10_2",
+      "pdf": [
+        187,
+        187
+      ],
+      "lines": [
+        32,
+        32
+      ],
+      "issue": "Exercise 10 2: abc bounds: Szpiro implication. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_10_3_a",
+      "pdf": [
+        187,
+        187
+      ],
+      "lines": [
+        35,
+        37
+      ],
+      "issue": "Exercise 10 3 a: abc bounds: prime congruence conjecture and abc implication (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter04_exercise_10_3_b",
+      "pdf": [
+        187,
+        187
+      ],
+      "lines": [
+        38,
+        43
+      ],
+      "issue": "Exercise 10 3 b: abc bounds: prime congruence conjecture and abc implication (part b). A solution with the specified hypotheses and construction is outstanding."
     }
   ],
   "exclusions": [

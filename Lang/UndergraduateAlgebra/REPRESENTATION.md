@@ -33,3 +33,13 @@ commutative domains. `IsField` states the field property without choosing
 an inverse operation. The kernel and quotient results in §3 are reused in
 exercises 18–19. A fraction field is specified by its universal embedding,
 not by exposing a choice of representatives.
+
+## Chapter04
+
+`Polynomial.degree` has codomain `WithBot ℕ`, so zero has degree `⊥`.
+`roots` counts multiplicity and bounds distinct roots as well. In §1 the
+interpolation argument uses all field elements as nodes. `IsPrincipalIdealRing`
+only asserts principal generation, hence the additional domain assumption
+for the PID theorem. The irreducibility version of Gauss's lemma does not
+yet return the two scaling factors for a particular factorization. The
+conjectures in §10 are not used as background facts.
