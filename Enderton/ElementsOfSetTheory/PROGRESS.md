@@ -19,6 +19,7 @@ ambiguous. See [source](SOURCE.md), [representation](REPRESENTATION.md),
 | Chapter06 | 138–176 | 25 | 1 | 50 | 143:13 `exercise_6_1` |
 | Chapter07 | 177–218 | 25 | 2 | 72 | 178:8 `p178_l08` |
 | Chapter08 | 219–250 | 14 | 1 | 48 | 220:27 `p220_l27` |
-| Total | 11–250 | 207 | 7 | 391 | 11:16 `p011_l16` |
+| Chapter09 | 251–272 | 16 | 2 | 30 | 258:9 `theorem_9E` |
+| Total | 11–272 | 223 | 9 | 421 | 11:16 `p011_l16` |
 
-Next: PDF 251, Chapter09.
+Next: PDF 273, AppendixA.

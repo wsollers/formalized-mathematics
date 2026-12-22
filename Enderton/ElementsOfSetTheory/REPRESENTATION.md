@@ -74,3 +74,12 @@ the factors and of the arguments of a normal function matters. `IsNormal`
 means strictly increasing and continuous at limits. Arbitrary class
 operations are represented by universe-preserving functions, so no
 quantification over all definable classes in the object theory is claimed.
+
+## Chapter09 · Special topics
+
+Well-foundedness is tested on the whole typed carrier, with the book’s
+predecessor orientation. Closure uses nonempty paths and does not add
+reflexivity. For cardinal cofinality take the initial ordinal first. The
+source admits zero and one as regular, so use the equality definition
+rather than Mathlib’s `IsRegular`, which requires infinitude. Statements
+about `V` in the metatheory do not assert internal satisfaction of ZF.
