@@ -103,12 +103,13 @@ abbrev RuleClosed := @p050_l48
 def problem_3_1_206_topology (rule : ConvergenceRule X) (subseq : SubsequenceLaw rule) :
     TopologicalSpace X where
   IsOpen U := RuleClosed rule Uᶜ
-  isOpen_univ u _ inside _ := inside 0 trivial
+  isOpen_univ _ _ inside _ := (inside 0 trivial).elim
   isOpen_inter U V left right u x avoids limit member := by
     by_cases often : ∃ᶠ n in atTop, u n ∉ U
     · obtain ⟨φ,increasing,outside⟩ := extraction_of_frequently_atTop often
       exact left (u ∘ φ) x outside (subseq u x limit φ increasing) member.1
-    · have tail : ∀ᶠ n in atTop, u n ∈ U := by simpa [Frequently] using often
+    · have tail : ∀ᶠ n in atTop, u n ∈ U := by
+        simpa only [not_frequently, not_not] using often
       obtain ⟨φ,increasing,inside⟩ := extraction_of_frequently_atTop tail.frequently
       exact right (u ∘ φ) x (fun n h => avoids _ ⟨inside n,h⟩)
         (subseq u x limit φ increasing) member.2
@@ -134,8 +135,7 @@ theorem ruleLimit {rule : ConvergenceRule X} (subseq : SubsequenceLaw rule)
   apply mem_of_superset (x := u ⁻¹' U) _ (preimage_mono inside)
   change ∀ᶠ n in atTop, u n ∈ U
   by_contra missing
-  obtain ⟨φ,increasing,outside⟩ := extraction_of_frequently_atTop
-    (show ∃ᶠ n in atTop, u n ∉ U by simpa [Frequently] using missing)
+  obtain ⟨φ,increasing,outside⟩ := extraction_of_frequently_atTop (not_eventually.mp missing)
   exact opened (u ∘ φ) x outside (subseq u x limit φ increasing) member
 
 theorem problem_3_1_206 {rule : ConvergenceRule X} (constant : ConstantLaw rule)

@@ -30,7 +30,7 @@ theorem example_3_1_3_b (X : Type*) [Uncountable X] :
     CocountableTopology X ≠ ⊥ ∧ SequentiallyEquivalent (CocountableTopology X) ⊥ := by
   refine ⟨fun discrete => ?_,fun u x limit =>
     (problem_3_1_2 u x).2 ((example_3_1_3_a u x).1 limit),problem_3_1_9 bot_le⟩
-  obtain ⟨x⟩ := inferInstanceAs (Nonempty X)
+  obtain ⟨x⟩ := (inferInstance : Nonempty X)
   have opened : IsOpen[CocountableTopology X] ({x} : Set X) := by rw [discrete]; trivial
   have small := (countable_singleton x).union (opened ⟨x,rfl⟩)
   rw [union_compl_self] at small
@@ -42,7 +42,7 @@ theorem ultrafilterTail (u : Sequence (Ultrafilter ℕ)) (x : Ultrafilter ℕ)
     (limit : Tendsto u atTop (𝓝 x)) : ∀ᶠ n in atTop, u n = x := by
   classical
   by_contra failure
-  have often : ∃ᶠ n in atTop, u n ≠ x := by simpa [Frequently] using failure
+  have often : ∃ᶠ n in atTop, u n ≠ x := not_eventually.mp failure
   have eventuallyContains (S : Set ℕ) (near : S ∈ x) : ∀ᶠ n in atTop, S ∈ u n :=
     limit.eventually (eventually_mem_set.mpr ((ultrafilter_isOpen_basic S).mem_nhds near))
   let neighborhoods := {S : Set ℕ // S ∈ x}
@@ -68,14 +68,14 @@ theorem ultrafilterTail (u : Sequence (Ultrafilter ℕ)) (x : Ultrafilter ℕ)
   by_cases even : evenLayers ∈ x
   · obtain ⟨n,tail⟩ := eventually_atTop.1 (eventuallyContains _ even)
     obtain ⟨k,late,hit⟩ := visits (2*n+1) (sets (2*n+1))
-    obtain ⟨a,member,odd⟩ := nonempty_of_mem (inter_mem (tail k (by omega)) hit)
+    obtain ⟨a,member,odd⟩ := Filter.nonempty_of_mem (inter_mem (tail k (by omega)) hit)
     obtain ⟨j,other⟩ := mem_iUnion.1 member
     rcases lt_or_gt_of_ne (show 2*j ≠ 2*n+1 by omega) with before | after
     · exact disjoint_left.1 (separate before) other odd
     · exact disjoint_left.1 (separate after) odd other
   · obtain ⟨n,tail⟩ := eventually_atTop.1 (eventuallyContains _ (Ultrafilter.compl_mem_iff_notMem.2 even))
     obtain ⟨k,late,hit⟩ := visits (2*n) (sets (2*n))
-    obtain ⟨_,outside,inside⟩ := nonempty_of_mem (inter_mem (tail k (by omega)) hit)
+    obtain ⟨_,outside,inside⟩ := Filter.nonempty_of_mem (inter_mem (tail k (by omega)) hit)
     exact outside (mem_iUnion.2 ⟨n,inside⟩)
 
 theorem p047_l22 : CompactSpace (Ultrafilter ℕ) ∧ T4Space (Ultrafilter ℕ) ∧
@@ -179,7 +179,10 @@ theorem problem_3_1_103 :
   letI : TopologicalSpace ℕ := .cofinite
   let u := fun n : ℕ => if n % 2 = 0 then n else 0
   refine ⟨u,?_,fun limit => ?_⟩
-  · have many := infinite_range_of_injective (f := fun n : ℕ => 2*n) (by intro i j h; omega)
+  · have many := infinite_range_of_injective (f := fun n : ℕ => 2*n) (by
+      intro i j equal
+      change 2 * i = 2 * j at equal
+      omega)
     apply many.mono
     rintro _ ⟨n,rfl⟩; exact ⟨2*n,by simp [u]⟩
   · have opened : IsOpen ({0}ᶜ : Set ℕ) := fun _ => by simp
