@@ -45,9 +45,12 @@ theorem p142_l20 (label : V → R) (onto : Function.Surjective label)
     apply cells_ext
     intro x
     simp only [LinearMap.comp_apply,f,g,onAtom]
-    exact (Submodule.Quotient.eq _).mpr
-      ((p135_l22 L _ _).mpr ((hc _ _).mp (hrep (label x))))
-  apply computation_6_15 _ _ (fun _ => rfl) f
+    have reachable : Reach L Finset.univ (rep (label x)) x :=
+      (hc (rep (label x)) x).mp (hrep (label x))
+    have sameClass := (p135_l22 L (rep (label x)) x).mpr reachable
+    exact (Submodule.Quotient.eq (LinearMap.range (incidence L))
+      (x := atom (rep (label x))) (y := atom x)).mpr sameClass
+  refine computation_6_15 (0 : Chain V →ₗ[ℤ] Null) (incidence L) (fun _ => rfl) f ?_ ?_
   · exact fun t => ⟨g t,rfl,LinearMap.congr_fun fg t⟩
   · intro x _
     constructor

@@ -81,7 +81,7 @@ theorem exercise_6_6_1_repair (a h c j e : ℤ) :
     ((a,h,c,j,e) ∈ LinearMap.range b ↔
       c = -a ∧ j = -a + e ∧ ∃ r : ℤ, h = a - e - 2*r) := by
   constructor
-  · simp [IsCycle,definition_6_8,d,Prod.ext_iff]
+  · simp [IsCycle,definition_6_8,d,Prod.ext_iff] <;> omega
   · constructor
     · rintro ⟨⟨s,t,r⟩,h'⟩
       simp [b] at h'
