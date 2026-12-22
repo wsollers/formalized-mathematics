@@ -47,7 +47,9 @@ abbrev ExactForm := @p233_l06
 /-- Exact forms in coordinates are closed. -/
 theorem p233_l10 {form : ModelForm E (k + 1)} (h : ExactForm form) : ClosedForm form := by
   obtain ⟨primitive, hSmooth, rfl⟩ := h
-  exact ExteriorSquareZero hSmooth (by simp)
+  apply ExteriorSquareZero hSmooth
+  rw [minSmoothness_of_isRCLikeNormedField]
+  exact WithTop.coe_le_coe.mpr le_top
 abbrev ExactImpliesClosed := @p233_l10
 
 end Spivak.DifferentialGeometry1.Chapter07
