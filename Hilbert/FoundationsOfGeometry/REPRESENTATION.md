@@ -58,3 +58,14 @@ The affine calculation starts with a common scale and translation; it is
 not the deduction of this representation from incidence alone. In §27 the
 vertical case is separate. In §29 simultaneous left scaling preserves both
 the nonzero normal and the zero locus; right multiplication was not used.
+
+## VI. Commutativity
+
+Theorem 38 takes a `Ring` with a strict linear order and `Archimedean`,
+not a `Field` or `CommRing`. Instead of bounding both factors by multiples
+of a small increment as on pp. 69–70, scale a hypothetical positive
+commutator by a natural number until it exceeds the positive first factor.
+Bracket the scaled second factor by consecutive integers. Centrality of the
+integer endpoints bounds the scaled commutator by that same first factor,
+a contradiction. This version needs no division. The relation in §33
+alone proves the obstruction, not existence of Hilbert's ordered series ring.
