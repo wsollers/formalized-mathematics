@@ -12,6 +12,7 @@ parent does not imply every part is open. No chapter is complete.
 |---|---:|---:|---:|---:|---:|
 | 1 Smooth Manifolds | 19–49 | 10 | 2 | 165 | 177 |
 | 2 Smooth Maps | 50–67 | 9 | 3 | 101 | 113 |
-| Total | 19–67 | 19 | 5 | 266 | 290 |
+| 3 Tangent Vectors | 68–94 | 4 | 2 | 100 | 106 |
+| Total | 19–94 | 23 | 7 | 366 | 396 |
 
-Next: PDF 68.
+Next: PDF 95.

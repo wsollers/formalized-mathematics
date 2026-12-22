@@ -29,3 +29,10 @@ bundles both directions. `TopologicalSpace.Opens` supplies an inherited
 atlas. The composition proof keeps all three models independent. The
 pointwise ring and algebra structures are those on bundled smooth functions.
 
+## 3 Tangent Vectors
+
+`PointDerivation I x` uses the evaluation action at `x` rather than
+identifying the tangent space with a model vector space. `fdifferential`
+is the induced linear map on derivations. The bridge to the geometric
+`TangentSpace` model is not assumed.
+
