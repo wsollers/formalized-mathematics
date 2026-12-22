@@ -1,1 +1,2 @@
 import Enderton.AMathematicalIntroductionToLogic.Chapter00.SetsAndSequences
+import Enderton.AMathematicalIntroductionToLogic.Chapter01.SententialLogic
