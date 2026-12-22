@@ -68,3 +68,7 @@ Torsion over a domain means annihilation by a nonzero scalar. `Submodule.torsion
 ## 15 · Eigenvectors
 
 An operator lives in `Module.End`. Spectrum in the base field means eigenvalues, not a list with algebraic multiplicities. Existence over an algebraically closed field needs a nonzero space. Distinct eigenvalues are witnessed by an injective indexing function.
+
+## 16 · BilinearPairings
+
+`LinearMap.BilinForm` is curried in the first slot. The right correlation therefore uses `flip`; its image dimension must not be identified with other ranks without proof. The odd-size determinant argument needs two nonzero in the field. The basic identities do not require this restriction.
