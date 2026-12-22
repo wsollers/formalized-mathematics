@@ -6275,6 +6275,1866 @@
         43
       ],
       "issue": "Exercise 10 3 b: abc bounds: prime congruence conjecture and abc implication (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "p189_l18",
+      "pdf": [
+        189,
+        189
+      ],
+      "lines": [
+        18,
+        21
+      ],
+      "issue": "Example p189_l18: linear independence: continuous functions. The example still needs its construction and verification."
+    },
+    {
+      "id": "p189_l25",
+      "pdf": [
+        189,
+        189
+      ],
+      "lines": [
+        25,
+        26
+      ],
+      "issue": "Example p189_l25: linear independence: all functions. The example still needs its construction and verification."
+    },
+    {
+      "id": "p190_l06",
+      "pdf": [
+        190,
+        190
+      ],
+      "lines": [
+        6,
+        11
+      ],
+      "issue": "Example p190_l06: linear independence: coordinate vectors. The example still needs its construction and verification."
+    },
+    {
+      "id": "p190_l20",
+      "pdf": [
+        190,
+        190
+      ],
+      "lines": [
+        20,
+        22
+      ],
+      "issue": "Example p190_l20: linear independence: field over itself. The example still needs its construction and verification."
+    },
+    {
+      "id": "p191_l22",
+      "pdf": [
+        191,
+        191
+      ],
+      "lines": [
+        22,
+        24
+      ],
+      "issue": "Example p191_l22: linear independence: standard basis. The example still needs its construction and verification."
+    },
+    {
+      "id": "p191_l29",
+      "pdf": [
+        191,
+        191
+      ],
+      "lines": [
+        29,
+        34
+      ],
+      "issue": "Example p191_l29: linear independence: real functions. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter05_theorem_1_1",
+      "pdf": [
+        193,
+        193
+      ],
+      "lines": [
+        35,
+        38
+      ],
+      "issue": "Theorem 1 1: linear independence: basis selection. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter05_exercise_1_1_a",
+      "pdf": [
+        196,
+        196
+      ],
+      "lines": [
+        27,
+        27
+      ],
+      "issue": "Exercise 1 1 a: linear independence: independence checks (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_1_1_b",
+      "pdf": [
+        196,
+        196
+      ],
+      "lines": [
+        28,
+        28
+      ],
+      "issue": "Exercise 1 1 b: linear independence: independence checks (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_1_1_c",
+      "pdf": [
+        196,
+        196
+      ],
+      "lines": [
+        29,
+        29
+      ],
+      "issue": "Exercise 1 1 c: linear independence: independence checks (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_1_1_d",
+      "pdf": [
+        196,
+        196
+      ],
+      "lines": [
+        30,
+        30
+      ],
+      "issue": "Exercise 1 1 d: linear independence: independence checks (part d). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_1_1_e",
+      "pdf": [
+        196,
+        196
+      ],
+      "lines": [
+        31,
+        31
+      ],
+      "issue": "Exercise 1 1 e: linear independence: independence checks (part e). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_1_1_f",
+      "pdf": [
+        196,
+        196
+      ],
+      "lines": [
+        32,
+        32
+      ],
+      "issue": "Exercise 1 1 f: linear independence: independence checks (part f). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_1_1_g",
+      "pdf": [
+        196,
+        196
+      ],
+      "lines": [
+        33,
+        33
+      ],
+      "issue": "Exercise 1 1 g: linear independence: independence checks (part g). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_1_1_h",
+      "pdf": [
+        196,
+        196
+      ],
+      "lines": [
+        34,
+        34
+      ],
+      "issue": "Exercise 1 1 h: linear independence: independence checks (part h). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_1_2_a",
+      "pdf": [
+        196,
+        196
+      ],
+      "lines": [
+        37,
+        37
+      ],
+      "issue": "Exercise 1 2 a: linear independence: linear combinations (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_1_2_b",
+      "pdf": [
+        196,
+        196
+      ],
+      "lines": [
+        38,
+        38
+      ],
+      "issue": "Exercise 1 2 b: linear independence: linear combinations (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_1_2_c",
+      "pdf": [
+        196,
+        196
+      ],
+      "lines": [
+        39,
+        39
+      ],
+      "issue": "Exercise 1 2 c: linear independence: linear combinations (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_1_2_d",
+      "pdf": [
+        196,
+        197
+      ],
+      "lines": [
+        40,
+        3
+      ],
+      "issue": "Exercise 1 2 d: linear independence: linear combinations (part d). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_1_3_a",
+      "pdf": [
+        197,
+        197
+      ],
+      "lines": [
+        5,
+        5
+      ],
+      "issue": "Exercise 1 3 a: linear independence: coordinate systems (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_1_3_b",
+      "pdf": [
+        197,
+        197
+      ],
+      "lines": [
+        6,
+        6
+      ],
+      "issue": "Exercise 1 3 b: linear independence: coordinate systems (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_1_3_c",
+      "pdf": [
+        197,
+        197
+      ],
+      "lines": [
+        7,
+        7
+      ],
+      "issue": "Exercise 1 3 c: linear independence: coordinate systems (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_1_4",
+      "pdf": [
+        197,
+        197
+      ],
+      "lines": [
+        8,
+        9
+      ],
+      "issue": "Exercise 1 4: linear independence: two by two dependence. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_1_5",
+      "pdf": [
+        197,
+        197
+      ],
+      "lines": [
+        10,
+        10
+      ],
+      "issue": "Exercise 1 5: linear independence: quadratic irrational pair. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_1_6",
+      "pdf": [
+        197,
+        197
+      ],
+      "lines": [
+        11,
+        11
+      ],
+      "issue": "Exercise 1 6: linear independence: cubic radical pair. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_1_7",
+      "pdf": [
+        197,
+        197
+      ],
+      "lines": [
+        12,
+        13
+      ],
+      "issue": "Exercise 1 7: linear independence: rational dependence. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_theorem_2_5",
+      "pdf": [
+        199,
+        199
+      ],
+      "lines": [
+        26,
+        26
+      ],
+      "issue": "Theorem 2 5: dimension: automorphism group. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter05_exercise_2_1",
+      "pdf": [
+        199,
+        199
+      ],
+      "lines": [
+        34,
+        36
+      ],
+      "issue": "Exercise 2 1: dimension: basis extension. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "p199_l37_literal",
+      "pdf": [
+        199,
+        199
+      ],
+      "lines": [
+        37,
+        38
+      ],
+      "issue": "The printed codomain formula requires an endomorphism or equal finite dimensions; a zero map from a line to a plane refutes the unrestricted codomain version."
+    },
+    {
+      "id": "chapter05_exercise_3_1_a",
+      "pdf": [
+        203,
+        203
+      ],
+      "lines": [
+        37,
+        37
+      ],
+      "issue": "Exercise 3 1 a: matrix coordinates: exhibit bases (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_3_1_b",
+      "pdf": [
+        203,
+        204
+      ],
+      "lines": [
+        38,
+        3
+      ],
+      "issue": "Exercise 3 1 b: matrix coordinates: exhibit bases (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_3_1_c",
+      "pdf": [
+        204,
+        204
+      ],
+      "lines": [
+        4,
+        5
+      ],
+      "issue": "Exercise 3 1 c: matrix coordinates: exhibit bases (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_3_3_a",
+      "pdf": [
+        204,
+        204
+      ],
+      "lines": [
+        9,
+        9
+      ],
+      "issue": "Exercise 3 3 a: matrix coordinates: center (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_3_3_b",
+      "pdf": [
+        204,
+        204
+      ],
+      "lines": [
+        10,
+        11
+      ],
+      "issue": "Exercise 3 3 b: matrix coordinates: center (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "p204_l23",
+      "pdf": [
+        204,
+        204
+      ],
+      "lines": [
+        23,
+        24
+      ],
+      "issue": "Example p204_l23: modules: left ideals. The example still needs its construction and verification."
+    },
+    {
+      "id": "p204_l37",
+      "pdf": [
+        204,
+        204
+      ],
+      "lines": [
+        37,
+        41
+      ],
+      "issue": "Example p204_l37: modules: generated module. The example still needs its construction and verification."
+    },
+    {
+      "id": "p205_l12",
+      "pdf": [
+        205,
+        205
+      ],
+      "lines": [
+        12,
+        16
+      ],
+      "issue": "Example p205_l12: modules: action via endomorphisms. The example still needs its construction and verification."
+    },
+    {
+      "id": "p205_l40",
+      "pdf": [
+        205,
+        205
+      ],
+      "lines": [
+        40,
+        45
+      ],
+      "issue": "Example p205_l40: modules: column vectors. The example still needs its construction and verification."
+    },
+    {
+      "id": "p206_l17",
+      "pdf": [
+        206,
+        206
+      ],
+      "lines": [
+        17,
+        21
+      ],
+      "issue": "Example p206_l17: modules: composition of linear maps. The example still needs its construction and verification."
+    },
+    {
+      "id": "p207_l15",
+      "pdf": [
+        207,
+        207
+      ],
+      "lines": [
+        15,
+        27
+      ],
+      "issue": "Example p207_l15: modules: right multiplication. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter05_theorem_4_1",
+      "pdf": [
+        208,
+        208
+      ],
+      "lines": [
+        29,
+        33
+      ],
+      "issue": "Theorem 4 1: modules: annihilator. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter05_theorem_4_2",
+      "pdf": [
+        209,
+        209
+      ],
+      "lines": [
+        7,
+        14
+      ],
+      "issue": "Theorem 4 2: modules: Wedderburn–Rieffel. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter05_theorem_4_3",
+      "pdf": [
+        210,
+        210
+      ],
+      "lines": [
+        11,
+        12
+      ],
+      "issue": "Theorem 4 3: modules: Schur lemma. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "p210_l20",
+      "pdf": [
+        210,
+        210
+      ],
+      "lines": [
+        20,
+        26
+      ],
+      "issue": "Example p210_l20: modules: simple ideals. The example still needs its construction and verification."
+    },
+    {
+      "id": "p210_l27",
+      "pdf": [
+        210,
+        210
+      ],
+      "lines": [
+        27,
+        28
+      ],
+      "issue": "Example p210_l27: modules: endomorphism ring. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter05_proposition_4_4",
+      "pdf": [
+        211,
+        211
+      ],
+      "lines": [
+        26,
+        38
+      ],
+      "issue": "Proposition 4 4: modules: submodule operations. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter05_exercise_4_1",
+      "pdf": [
+        212,
+        212
+      ],
+      "lines": [
+        5,
+        6
+      ],
+      "issue": "Exercise 4 1: modules: regular module. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_4_2",
+      "pdf": [
+        212,
+        212
+      ],
+      "lines": [
+        7,
+        8
+      ],
+      "issue": "Exercise 4 2: modules: maps out of the regular module. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_4_3",
+      "pdf": [
+        212,
+        212
+      ],
+      "lines": [
+        9,
+        11
+      ],
+      "issue": "Exercise 4 3: modules: postcomposition action. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_4_4",
+      "pdf": [
+        212,
+        212
+      ],
+      "lines": [
+        12,
+        15
+      ],
+      "issue": "Exercise 4 4: modules: annihilator of a left ideal. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_4_5_a",
+      "pdf": [
+        212,
+        212
+      ],
+      "lines": [
+        18,
+        18
+      ],
+      "issue": "Exercise 4 5 a: modules: simple module examples (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_4_5_b",
+      "pdf": [
+        212,
+        212
+      ],
+      "lines": [
+        19,
+        22
+      ],
+      "issue": "Exercise 4 5 b: modules: simple module examples (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_4_6",
+      "pdf": [
+        212,
+        212
+      ],
+      "lines": [
+        23,
+        26
+      ],
+      "issue": "Exercise 4 6: modules: transport under isomorphism. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_4_7",
+      "pdf": [
+        212,
+        212
+      ],
+      "lines": [
+        27,
+        28
+      ],
+      "issue": "Exercise 4 7: modules: maps between simple modules. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_4_8",
+      "pdf": [
+        212,
+        212
+      ],
+      "lines": [
+        29,
+        36
+      ],
+      "issue": "Exercise 4 8: modules: Schur lemma details. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_4_9",
+      "pdf": [
+        212,
+        212
+      ],
+      "lines": [
+        37,
+        41
+      ],
+      "issue": "Exercise 4 9: modules: free module construction. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_4_10_a",
+      "pdf": [
+        212,
+        212
+      ],
+      "lines": [
+        45,
+        45
+      ],
+      "issue": "Exercise 4 10 a: modules: finite generators (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_4_10_b",
+      "pdf": [
+        212,
+        213
+      ],
+      "lines": [
+        46,
+        3
+      ],
+      "issue": "Exercise 4 10 b: modules: finite generators (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_4_11",
+      "pdf": [
+        213,
+        213
+      ],
+      "lines": [
+        4,
+        5
+      ],
+      "issue": "Exercise 4 11: modules: polynomial ideals. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_4_12",
+      "pdf": [
+        213,
+        213
+      ],
+      "lines": [
+        6,
+        9
+      ],
+      "issue": "Exercise 4 12: modules: polynomial module structure. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_4_13",
+      "pdf": [
+        213,
+        213
+      ],
+      "lines": [
+        10,
+        11
+      ],
+      "issue": "Exercise 4 13: modules: Hom as a module. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_4_14",
+      "pdf": [
+        213,
+        213
+      ],
+      "lines": [
+        12,
+        16
+      ],
+      "issue": "Exercise 4 14: modules: two-dimensional example. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_4_15",
+      "pdf": [
+        213,
+        213
+      ],
+      "lines": [
+        17,
+        20
+      ],
+      "issue": "Exercise 4 15: modules: polynomials in that example. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_4_16",
+      "pdf": [
+        213,
+        213
+      ],
+      "lines": [
+        21,
+        24
+      ],
+      "issue": "Exercise 4 16: modules: exact sequences. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_4_17",
+      "pdf": [
+        213,
+        213
+      ],
+      "lines": [
+        25,
+        31
+      ],
+      "issue": "Exercise 4 17: modules: abelian exactness. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_4_18",
+      "pdf": [
+        213,
+        214
+      ],
+      "lines": [
+        32,
+        3
+      ],
+      "issue": "Exercise 4 18: modules: endomorphism ring. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_4_19",
+      "pdf": [
+        214,
+        214
+      ],
+      "lines": [
+        4,
+        13
+      ],
+      "issue": "Exercise 4 19: modules: matrix ring. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_4_20",
+      "pdf": [
+        214,
+        214
+      ],
+      "lines": [
+        14,
+        17
+      ],
+      "issue": "Exercise 4 20: modules: matrix coefficients. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_4_21",
+      "pdf": [
+        214,
+        214
+      ],
+      "lines": [
+        18,
+        32
+      ],
+      "issue": "Exercise 4 21: modules: endomorphism algebra. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_4_22",
+      "pdf": [
+        214,
+        214
+      ],
+      "lines": [
+        33,
+        39
+      ],
+      "issue": "Exercise 4 22: modules: subring action. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_4_23_a",
+      "pdf": [
+        214,
+        214
+      ],
+      "lines": [
+        42,
+        43
+      ],
+      "issue": "Exercise 4 23 a: modules: division algebra (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_4_23_b",
+      "pdf": [
+        214,
+        215
+      ],
+      "lines": [
+        44,
+        4
+      ],
+      "issue": "Exercise 4 23 b: modules: division algebra (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_4_23_c",
+      "pdf": [
+        215,
+        215
+      ],
+      "lines": [
+        5,
+        7
+      ],
+      "issue": "Exercise 4 23 c: modules: division algebra (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_4_24_a",
+      "pdf": [
+        215,
+        215
+      ],
+      "lines": [
+        12,
+        13
+      ],
+      "issue": "Exercise 4 24 a: modules: central field action (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_4_24_b",
+      "pdf": [
+        215,
+        215
+      ],
+      "lines": [
+        14,
+        15
+      ],
+      "issue": "Exercise 4 24 b: modules: central field action (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "p216_l09",
+      "pdf": [
+        216,
+        216
+      ],
+      "lines": [
+        9,
+        11
+      ],
+      "issue": "Example p216_l09: quotients: quotient example. The example still needs its construction and verification."
+    },
+    {
+      "id": "p216_l20",
+      "pdf": [
+        216,
+        216
+      ],
+      "lines": [
+        20,
+        27
+      ],
+      "issue": "Example p216_l20: quotients: quotient map. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter05_exercise_5_1",
+      "pdf": [
+        216,
+        216
+      ],
+      "lines": [
+        39,
+        43
+      ],
+      "issue": "Exercise 5 1: quotients: quotient basis. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_5_2",
+      "pdf": [
+        216,
+        217
+      ],
+      "lines": [
+        44,
+        12
+      ],
+      "issue": "Exercise 5 2: quotients: induced operator. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_5_3_a",
+      "pdf": [
+        217,
+        217
+      ],
+      "lines": [
+        16,
+        16
+      ],
+      "issue": "Exercise 5 3 a: quotients: function quotient (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_5_3_b",
+      "pdf": [
+        217,
+        217
+      ],
+      "lines": [
+        17,
+        17
+      ],
+      "issue": "Exercise 5 3 b: quotients: function quotient (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_5_4",
+      "pdf": [
+        217,
+        217
+      ],
+      "lines": [
+        18,
+        21
+      ],
+      "issue": "Exercise 5 4: quotients: polynomial space. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_5_5_a",
+      "pdf": [
+        217,
+        217
+      ],
+      "lines": [
+        24,
+        28
+      ],
+      "issue": "Exercise 5 5 a: quotients: invariant subspace (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_5_5_b",
+      "pdf": [
+        217,
+        217
+      ],
+      "lines": [
+        29,
+        30
+      ],
+      "issue": "Exercise 5 5 b: quotients: invariant subspace (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_theorem_6_1",
+      "pdf": [
+        218,
+        218
+      ],
+      "lines": [
+        4,
+        8
+      ],
+      "issue": "Theorem 6 1: free abelian groups: free rank. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter05_theorem_6_2",
+      "pdf": [
+        218,
+        218
+      ],
+      "lines": [
+        14,
+        18
+      ],
+      "issue": "Theorem 6 2: free abelian groups: discrete subgroups. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter05_theorem_6_3",
+      "pdf": [
+        219,
+        219
+      ],
+      "lines": [
+        30,
+        32
+      ],
+      "issue": "Theorem 6 3: free abelian groups: subgroup basis. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter05_theorem_6_4",
+      "pdf": [
+        220,
+        220
+      ],
+      "lines": [
+        9,
+        10
+      ],
+      "issue": "Theorem 6 4: free abelian groups: adapted basis. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter05_corollary_6_5",
+      "pdf": [
+        220,
+        220
+      ],
+      "lines": [
+        22,
+        24
+      ],
+      "issue": "Corollary 6 5: free abelian groups: quotient decomposition. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter05_theorem_6_6",
+      "pdf": [
+        220,
+        220
+      ],
+      "lines": [
+        34,
+        37
+      ],
+      "issue": "Theorem 6 6: free abelian groups: finite abelian classification. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter05_exercise_6_1",
+      "pdf": [
+        221,
+        221
+      ],
+      "lines": [
+        32,
+        36
+      ],
+      "issue": "Exercise 6 1: free abelian groups: finite generation and torsion. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_6_2",
+      "pdf": [
+        221,
+        222
+      ],
+      "lines": [
+        37,
+        3
+      ],
+      "issue": "Exercise 6 2: free abelian groups: generators modulo torsion. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_theorem_7_1",
+      "pdf": [
+        222,
+        222
+      ],
+      "lines": [
+        40,
+        43
+      ],
+      "issue": "Theorem 7 1: modules over a principal domain: primary decomposition. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter05_theorem_7_2",
+      "pdf": [
+        223,
+        223
+      ],
+      "lines": [
+        14,
+        24
+      ],
+      "issue": "Theorem 7 2: modules over a principal domain: cyclic modules. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter05_lemma_7_3",
+      "pdf": [
+        224,
+        224
+      ],
+      "lines": [
+        4,
+        5
+      ],
+      "issue": "Lemma 7 3: modules over a principal domain: lifting an element. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter05_exercise_7_1",
+      "pdf": [
+        226,
+        226
+      ],
+      "lines": [
+        26,
+        29
+      ],
+      "issue": "Exercise 7 1: modules over a principal domain: coprime annihilators. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_7_2",
+      "pdf": [
+        226,
+        226
+      ],
+      "lines": [
+        30,
+        31
+      ],
+      "issue": "Exercise 7 2: modules over a principal domain: common annihilator. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_7_3",
+      "pdf": [
+        226,
+        226
+      ],
+      "lines": [
+        32,
+        32
+      ],
+      "issue": "Exercise 7 3: modules over a principal domain: simple module quotient. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_7_4",
+      "pdf": [
+        226,
+        226
+      ],
+      "lines": [
+        33,
+        33
+      ],
+      "issue": "Exercise 7 4: modules over a principal domain: nonprime quotient. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_7_5",
+      "pdf": [
+        226,
+        226
+      ],
+      "lines": [
+        34,
+        35
+      ],
+      "issue": "Exercise 7 5: modules over a principal domain: coprime decomposition. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "p227_l15",
+      "pdf": [
+        227,
+        227
+      ],
+      "lines": [
+        15,
+        17
+      ],
+      "issue": "Example p227_l15: eigenspaces: differentiation. The example still needs its construction and verification."
+    },
+    {
+      "id": "p227_l18",
+      "pdf": [
+        227,
+        227
+      ],
+      "lines": [
+        18,
+        27
+      ],
+      "issue": "Example p227_l18: eigenspaces: diagonal entries. The example still needs its construction and verification."
+    },
+    {
+      "id": "p230_l04",
+      "pdf": [
+        230,
+        230
+      ],
+      "lines": [
+        4,
+        16
+      ],
+      "issue": "Example p230_l04: eigenspaces: explicit characteristic polynomial. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter05_theorem_8_4",
+      "pdf": [
+        230,
+        230
+      ],
+      "lines": [
+        38,
+        42
+      ],
+      "issue": "Theorem 8 4: eigenspaces: matrix root criterion and existence over closed fields in positive dimension. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter05_exercise_8_1",
+      "pdf": [
+        231,
+        231
+      ],
+      "lines": [
+        30,
+        32
+      ],
+      "issue": "Exercise 8 1: eigenspaces: split characteristic polynomial. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_8_2",
+      "pdf": [
+        231,
+        231
+      ],
+      "lines": [
+        33,
+        35
+      ],
+      "issue": "Exercise 8 2: eigenspaces: inverse eigenvalues. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_8_3",
+      "pdf": [
+        231,
+        231
+      ],
+      "lines": [
+        36,
+        38
+      ],
+      "issue": "Exercise 8 3: eigenspaces: derivative on trigonometric functions. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_8_4",
+      "pdf": [
+        231,
+        232
+      ],
+      "lines": [
+        39,
+        3
+      ],
+      "issue": "Exercise 8 4: eigenspaces: differentiation. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_8_5",
+      "pdf": [
+        232,
+        232
+      ],
+      "lines": [
+        4,
+        6
+      ],
+      "issue": "Exercise 8 5: eigenspaces: matrix in a basis. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_8_6",
+      "pdf": [
+        232,
+        232
+      ],
+      "lines": [
+        7,
+        8
+      ],
+      "issue": "Exercise 8 6: eigenspaces: swapped products. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_8_7",
+      "pdf": [
+        232,
+        232
+      ],
+      "lines": [
+        9,
+        13
+      ],
+      "issue": "Exercise 8 7: eigenspaces: independence of characters. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "p232_l32",
+      "pdf": [
+        232,
+        232
+      ],
+      "lines": [
+        32,
+        33
+      ],
+      "issue": "Example p232_l32: polynomials in operators: split polynomial. The example still needs its construction and verification."
+    },
+    {
+      "id": "p233_l09_matrix",
+      "pdf": [
+        233,
+        233
+      ],
+      "lines": [
+        9,
+        11
+      ],
+      "issue": "State the matrix variant explicitly and connect matrix evaluation to the associated endomorphism."
+    },
+    {
+      "id": "p234_l22",
+      "pdf": [
+        234,
+        234
+      ],
+      "lines": [
+        22,
+        24
+      ],
+      "issue": "Example p234_l22: polynomials in operators: eigenline. The example still needs its construction and verification."
+    },
+    {
+      "id": "p234_l25",
+      "pdf": [
+        234,
+        234
+      ],
+      "lines": [
+        25,
+        28
+      ],
+      "issue": "Example p234_l25: polynomials in operators: eigenspace. The example still needs its construction and verification."
+    },
+    {
+      "id": "p234_l29",
+      "pdf": [
+        234,
+        234
+      ],
+      "lines": [
+        29,
+        30
+      ],
+      "issue": "Example p234_l29: polynomials in operators: polynomial kernel. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter05_theorem_9_2",
+      "pdf": [
+        234,
+        234
+      ],
+      "lines": [
+        37,
+        40
+      ],
+      "issue": "Theorem 9 2: polynomials in operators: coprime decomposition. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "p235_l19",
+      "pdf": [
+        235,
+        235
+      ],
+      "lines": [
+        19,
+        21
+      ],
+      "issue": "Example p235_l19: polynomials in operators: differential equations. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter05_theorem_9_3",
+      "pdf": [
+        235,
+        235
+      ],
+      "lines": [
+        22,
+        31
+      ],
+      "issue": "Theorem 9 3: polynomials in operators: differential operators. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter05_theorem_9_4",
+      "pdf": [
+        236,
+        236
+      ],
+      "lines": [
+        4,
+        10
+      ],
+      "issue": "Theorem 9 4: polynomials in operators: single-root equations. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter05_lemma_9_5",
+      "pdf": [
+        237,
+        237
+      ],
+      "lines": [
+        10,
+        13
+      ],
+      "issue": "Lemma 9 5: polynomials in operators: cyclic subspace. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter05_theorem_9_6",
+      "pdf": [
+        238,
+        238
+      ],
+      "lines": [
+        36,
+        47
+      ],
+      "issue": "Theorem 9 6: polynomials in operators: triangularization. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter05_exercise_9_1",
+      "pdf": [
+        240,
+        240
+      ],
+      "lines": [
+        11,
+        13
+      ],
+      "issue": "Exercise 9 1: polynomials in operators: diagonal evaluation. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_2",
+      "pdf": [
+        240,
+        240
+      ],
+      "lines": [
+        14,
+        14
+      ],
+      "issue": "Exercise 9 2: polynomials in operators: image as kernel. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_3",
+      "pdf": [
+        240,
+        240
+      ],
+      "lines": [
+        15,
+        19
+      ],
+      "issue": "Exercise 9 3: polynomials in operators: operator identity. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_4",
+      "pdf": [
+        240,
+        240
+      ],
+      "lines": [
+        20,
+        25
+      ],
+      "issue": "Exercise 9 4: polynomials in operators: direct decomposition. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_5",
+      "pdf": [
+        240,
+        240
+      ],
+      "lines": [
+        26,
+        34
+      ],
+      "issue": "Exercise 9 5: polynomials in operators: second decomposition. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_6",
+      "pdf": [
+        240,
+        240
+      ],
+      "lines": [
+        35,
+        36
+      ],
+      "issue": "Exercise 9 6: polynomials in operators: minimal polynomial. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_7",
+      "pdf": [
+        240,
+        240
+      ],
+      "lines": [
+        37,
+        39
+      ],
+      "issue": "Exercise 9 7: polynomials in operators: invariant restrictions. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_8",
+      "pdf": [
+        240,
+        241
+      ],
+      "lines": [
+        40,
+        3
+      ],
+      "issue": "Exercise 9 8: polynomials in operators: commuting operators. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_9",
+      "pdf": [
+        241,
+        241
+      ],
+      "lines": [
+        4,
+        7
+      ],
+      "issue": "Exercise 9 9: polynomials in operators: simultaneous diagonalization. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_10",
+      "pdf": [
+        241,
+        241
+      ],
+      "lines": [
+        8,
+        9
+      ],
+      "issue": "Exercise 9 10: polynomials in operators: diagonal plus nilpotent. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_11",
+      "pdf": [
+        241,
+        241
+      ],
+      "lines": [
+        10,
+        13
+      ],
+      "issue": "Exercise 9 11: polynomials in operators: cyclic nilpotent block. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_12",
+      "pdf": [
+        241,
+        241
+      ],
+      "lines": [
+        14,
+        15
+      ],
+      "issue": "Exercise 9 12: polynomials in operators: characteristic polynomial and cyclicity. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_13",
+      "pdf": [
+        241,
+        241
+      ],
+      "lines": [
+        16,
+        18
+      ],
+      "issue": "Exercise 9 13: polynomials in operators: cyclic representation. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_14",
+      "pdf": [
+        241,
+        241
+      ],
+      "lines": [
+        19,
+        24
+      ],
+      "issue": "Exercise 9 14: polynomials in operators: characteristic factors. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_15",
+      "pdf": [
+        241,
+        241
+      ],
+      "lines": [
+        25,
+        25
+      ],
+      "issue": "Exercise 9 15: polynomials in operators: nonzero nilpotence. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_16",
+      "pdf": [
+        241,
+        241
+      ],
+      "lines": [
+        26,
+        45
+      ],
+      "issue": "Exercise 9 16: polynomials in operators: nilpotent basis. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_17_a",
+      "pdf": [
+        241,
+        241
+      ],
+      "lines": [
+        47,
+        47
+      ],
+      "issue": "Exercise 9 17 a: polynomials in operators: commutant (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_17_b",
+      "pdf": [
+        241,
+        241
+      ],
+      "lines": [
+        48,
+        49
+      ],
+      "issue": "Exercise 9 17 b: polynomials in operators: commutant (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_17_c",
+      "pdf": [
+        241,
+        242
+      ],
+      "lines": [
+        50,
+        3
+      ],
+      "issue": "Exercise 9 17 c: polynomials in operators: commutant (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_18",
+      "pdf": [
+        242,
+        242
+      ],
+      "lines": [
+        4,
+        8
+      ],
+      "issue": "Exercise 9 18: polynomials in operators: simple spaces. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_19",
+      "pdf": [
+        242,
+        242
+      ],
+      "lines": [
+        9,
+        12
+      ],
+      "issue": "Exercise 9 19: polynomials in operators: finite dimension. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_20",
+      "pdf": [
+        242,
+        242
+      ],
+      "lines": [
+        13,
+        17
+      ],
+      "issue": "Exercise 9 20: polynomials in operators: plane example. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_21_a",
+      "pdf": [
+        242,
+        242
+      ],
+      "lines": [
+        22,
+        23
+      ],
+      "issue": "Exercise 9 21 a: polynomials in operators: ordered basis (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_21_b",
+      "pdf": [
+        242,
+        242
+      ],
+      "lines": [
+        24,
+        25
+      ],
+      "issue": "Exercise 9 21 b: polynomials in operators: ordered basis (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_21_c",
+      "pdf": [
+        242,
+        242
+      ],
+      "lines": [
+        26,
+        27
+      ],
+      "issue": "Exercise 9 21 c: polynomials in operators: ordered basis (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_21_d",
+      "pdf": [
+        242,
+        242
+      ],
+      "lines": [
+        28,
+        30
+      ],
+      "issue": "Exercise 9 21 d: polynomials in operators: ordered basis (part d). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_22",
+      "pdf": [
+        242,
+        242
+      ],
+      "lines": [
+        31,
+        36
+      ],
+      "issue": "Exercise 9 22: polynomials in operators: intertwining. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_23",
+      "pdf": [
+        242,
+        243
+      ],
+      "lines": [
+        37,
+        14
+      ],
+      "issue": "Exercise 9 23: polynomials in operators: equivalence of operator pairs. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_24_a",
+      "pdf": [
+        243,
+        243
+      ],
+      "lines": [
+        22,
+        23
+      ],
+      "issue": "Exercise 9 24 a: polynomials in operators: matrix maps (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_24_b",
+      "pdf": [
+        243,
+        243
+      ],
+      "lines": [
+        24,
+        28
+      ],
+      "issue": "Exercise 9 24 b: polynomials in operators: matrix maps (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_25_a",
+      "pdf": [
+        243,
+        243
+      ],
+      "lines": [
+        33,
+        36
+      ],
+      "issue": "Exercise 9 25 a: polynomials in operators: commutator action (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_25_b",
+      "pdf": [
+        243,
+        243
+      ],
+      "lines": [
+        37,
+        40
+      ],
+      "issue": "Exercise 9 25 b: polynomials in operators: commutator action (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter05_exercise_9_25_c",
+      "pdf": [
+        243,
+        243
+      ],
+      "lines": [
+        41,
+        43
+      ],
+      "issue": "Exercise 9 25 c: polynomials in operators: commutator action (part c). A solution with the specified hypotheses and construction is outstanding."
     }
   ],
   "exclusions": [

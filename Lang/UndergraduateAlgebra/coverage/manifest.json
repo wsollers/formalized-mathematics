@@ -14712,5 +14712,4310 @@
     "mathlib": [],
     "status": "open",
     "issue": "Exercise 10 3 b: abc bounds: prime congruence conjecture and abc implication (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p189_l18",
+    "kind": "example",
+    "pdf": [
+      189,
+      189
+    ],
+    "printed": [
+      "177",
+      "177"
+    ],
+    "lines": [
+      18,
+      21
+    ],
+    "summary": "Linear independence: continuous functions.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p189_l18: linear independence: continuous functions. The example still needs its construction and verification."
+  },
+  {
+    "id": "p189_l25",
+    "kind": "example",
+    "pdf": [
+      189,
+      189
+    ],
+    "printed": [
+      "177",
+      "177"
+    ],
+    "lines": [
+      25,
+      26
+    ],
+    "summary": "Linear independence: all functions.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p189_l25: linear independence: all functions. The example still needs its construction and verification."
+  },
+  {
+    "id": "p190_l06",
+    "kind": "example",
+    "pdf": [
+      190,
+      190
+    ],
+    "printed": [
+      "178",
+      "178"
+    ],
+    "lines": [
+      6,
+      11
+    ],
+    "summary": "Linear independence: coordinate vectors.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p190_l06: linear independence: coordinate vectors. The example still needs its construction and verification."
+  },
+  {
+    "id": "p190_l20",
+    "kind": "example",
+    "pdf": [
+      190,
+      190
+    ],
+    "printed": [
+      "178",
+      "178"
+    ],
+    "lines": [
+      20,
+      22
+    ],
+    "summary": "Linear independence: field over itself.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p190_l20: linear independence: field over itself. The example still needs its construction and verification."
+  },
+  {
+    "id": "p191_l22",
+    "kind": "example",
+    "pdf": [
+      191,
+      191
+    ],
+    "printed": [
+      "179",
+      "179"
+    ],
+    "lines": [
+      22,
+      24
+    ],
+    "summary": "Linear independence: standard basis.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p191_l22: linear independence: standard basis. The example still needs its construction and verification."
+  },
+  {
+    "id": "p191_l29",
+    "kind": "example",
+    "pdf": [
+      191,
+      191
+    ],
+    "printed": [
+      "179",
+      "179"
+    ],
+    "lines": [
+      29,
+      34
+    ],
+    "summary": "Linear independence: real functions.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p191_l29: linear independence: real functions. The example still needs its construction and verification."
+  },
+  {
+    "id": "p193_l04",
+    "kind": "example",
+    "pdf": [
+      193,
+      193
+    ],
+    "printed": [
+      "181",
+      "181"
+    ],
+    "lines": [
+      4,
+      16
+    ],
+    "summary": "Only the trivial combination of the two given real vectors vanishes.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": "p193_l04",
+    "alias": "IndependentRealPair",
+    "mathlib": [
+      "Prod.fst",
+      "Prod.snd"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p193_l17",
+    "kind": "example",
+    "pdf": [
+      193,
+      193
+    ],
+    "printed": [
+      "181",
+      "181"
+    ],
+    "lines": [
+      17,
+      25
+    ],
+    "summary": "Determine the coefficients representing the first standard vector in the second pair.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": "p193_l17",
+    "alias": "CoordinatesInRealPair",
+    "mathlib": [
+      "Prod.ext_iff"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter05_theorem_1_1",
+    "kind": "theorem",
+    "pdf": [
+      193,
+      193
+    ],
+    "printed": [
+      "181",
+      "181"
+    ],
+    "lines": [
+      35,
+      38
+    ],
+    "summary": "Linear independence: basis selection.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 1 1: linear independence: basis selection. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter05_theorem_1_2",
+    "kind": "theorem",
+    "pdf": [
+      194,
+      194
+    ],
+    "printed": [
+      "182",
+      "182"
+    ],
+    "lines": [
+      44,
+      46
+    ],
+    "summary": "Assigning values on a basis defines exactly one linear map.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": "theorem_1_2",
+    "alias": "PrescribedBasisImages",
+    "mathlib": [
+      "Module.Basis.constr",
+      "Module.Basis.constr_basis",
+      "Module.Basis.ext"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter05_exercise_1_1_a",
+    "kind": "exercise",
+    "pdf": [
+      196,
+      196
+    ],
+    "printed": [
+      "184",
+      "184"
+    ],
+    "lines": [
+      27,
+      27
+    ],
+    "summary": "Linear independence: independence checks (part a).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 1 a: linear independence: independence checks (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_1_1_b",
+    "kind": "exercise",
+    "pdf": [
+      196,
+      196
+    ],
+    "printed": [
+      "184",
+      "184"
+    ],
+    "lines": [
+      28,
+      28
+    ],
+    "summary": "Linear independence: independence checks (part b).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 1 b: linear independence: independence checks (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_1_1_c",
+    "kind": "exercise",
+    "pdf": [
+      196,
+      196
+    ],
+    "printed": [
+      "184",
+      "184"
+    ],
+    "lines": [
+      29,
+      29
+    ],
+    "summary": "Linear independence: independence checks (part c).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 1 c: linear independence: independence checks (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_1_1_d",
+    "kind": "exercise",
+    "pdf": [
+      196,
+      196
+    ],
+    "printed": [
+      "184",
+      "184"
+    ],
+    "lines": [
+      30,
+      30
+    ],
+    "summary": "Linear independence: independence checks (part d).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 1 d: linear independence: independence checks (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_1_1_e",
+    "kind": "exercise",
+    "pdf": [
+      196,
+      196
+    ],
+    "printed": [
+      "184",
+      "184"
+    ],
+    "lines": [
+      31,
+      31
+    ],
+    "summary": "Linear independence: independence checks (part e).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 1 e: linear independence: independence checks (part e). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_1_1_f",
+    "kind": "exercise",
+    "pdf": [
+      196,
+      196
+    ],
+    "printed": [
+      "184",
+      "184"
+    ],
+    "lines": [
+      32,
+      32
+    ],
+    "summary": "Linear independence: independence checks (part f).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 1 f: linear independence: independence checks (part f). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_1_1_g",
+    "kind": "exercise",
+    "pdf": [
+      196,
+      196
+    ],
+    "printed": [
+      "184",
+      "184"
+    ],
+    "lines": [
+      33,
+      33
+    ],
+    "summary": "Linear independence: independence checks (part g).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 1 g: linear independence: independence checks (part g). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_1_1_h",
+    "kind": "exercise",
+    "pdf": [
+      196,
+      196
+    ],
+    "printed": [
+      "184",
+      "184"
+    ],
+    "lines": [
+      34,
+      34
+    ],
+    "summary": "Linear independence: independence checks (part h).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 1 h: linear independence: independence checks (part h). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_1_2_a",
+    "kind": "exercise",
+    "pdf": [
+      196,
+      196
+    ],
+    "printed": [
+      "184",
+      "184"
+    ],
+    "lines": [
+      37,
+      37
+    ],
+    "summary": "Linear independence: linear combinations (part a).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 2 a: linear independence: linear combinations (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_1_2_b",
+    "kind": "exercise",
+    "pdf": [
+      196,
+      196
+    ],
+    "printed": [
+      "184",
+      "184"
+    ],
+    "lines": [
+      38,
+      38
+    ],
+    "summary": "Linear independence: linear combinations (part b).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 2 b: linear independence: linear combinations (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_1_2_c",
+    "kind": "exercise",
+    "pdf": [
+      196,
+      196
+    ],
+    "printed": [
+      "184",
+      "184"
+    ],
+    "lines": [
+      39,
+      39
+    ],
+    "summary": "Linear independence: linear combinations (part c).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 2 c: linear independence: linear combinations (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_1_2_d",
+    "kind": "exercise",
+    "pdf": [
+      196,
+      197
+    ],
+    "printed": [
+      "184",
+      "185"
+    ],
+    "lines": [
+      40,
+      3
+    ],
+    "summary": "Linear independence: linear combinations (part d).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 2 d: linear independence: linear combinations (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_1_3_a",
+    "kind": "exercise",
+    "pdf": [
+      197,
+      197
+    ],
+    "printed": [
+      "185",
+      "185"
+    ],
+    "lines": [
+      5,
+      5
+    ],
+    "summary": "Linear independence: coordinate systems (part a).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 3 a: linear independence: coordinate systems (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_1_3_b",
+    "kind": "exercise",
+    "pdf": [
+      197,
+      197
+    ],
+    "printed": [
+      "185",
+      "185"
+    ],
+    "lines": [
+      6,
+      6
+    ],
+    "summary": "Linear independence: coordinate systems (part b).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 3 b: linear independence: coordinate systems (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_1_3_c",
+    "kind": "exercise",
+    "pdf": [
+      197,
+      197
+    ],
+    "printed": [
+      "185",
+      "185"
+    ],
+    "lines": [
+      7,
+      7
+    ],
+    "summary": "Linear independence: coordinate systems (part c).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 3 c: linear independence: coordinate systems (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_1_4",
+    "kind": "exercise",
+    "pdf": [
+      197,
+      197
+    ],
+    "printed": [
+      "185",
+      "185"
+    ],
+    "lines": [
+      8,
+      9
+    ],
+    "summary": "Linear independence: two by two dependence.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 4: linear independence: two by two dependence. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_1_5",
+    "kind": "exercise",
+    "pdf": [
+      197,
+      197
+    ],
+    "printed": [
+      "185",
+      "185"
+    ],
+    "lines": [
+      10,
+      10
+    ],
+    "summary": "Linear independence: quadratic irrational pair.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 5: linear independence: quadratic irrational pair. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_1_6",
+    "kind": "exercise",
+    "pdf": [
+      197,
+      197
+    ],
+    "printed": [
+      "185",
+      "185"
+    ],
+    "lines": [
+      11,
+      11
+    ],
+    "summary": "Linear independence: cubic radical pair.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 6: linear independence: cubic radical pair. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_1_7",
+    "kind": "exercise",
+    "pdf": [
+      197,
+      197
+    ],
+    "printed": [
+      "185",
+      "185"
+    ],
+    "lines": [
+      12,
+      13
+    ],
+    "summary": "Linear independence: rational dependence.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 7: linear independence: rational dependence. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_theorem_2_1",
+    "kind": "theorem",
+    "pdf": [
+      197,
+      197
+    ],
+    "printed": [
+      "185",
+      "185"
+    ],
+    "lines": [
+      18,
+      22
+    ],
+    "summary": "A family larger than the dimension must be dependent.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": "theorem_2_1",
+    "alias": "TooManyVectors",
+    "mathlib": [
+      "LinearIndependent.fintype_card_le_finrank"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter05_theorem_2_2",
+    "kind": "theorem",
+    "pdf": [
+      198,
+      198
+    ],
+    "printed": [
+      "186",
+      "186"
+    ],
+    "lines": [
+      16,
+      17
+    ],
+    "summary": "All finite bases have equal cardinality.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": "theorem_2_2",
+    "alias": "BasisSizes",
+    "mathlib": [
+      "Module.finrank_eq_card_basis"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p198_l19",
+    "kind": "definition",
+    "pdf": [
+      198,
+      198
+    ],
+    "printed": [
+      "186",
+      "186"
+    ],
+    "lines": [
+      19,
+      21
+    ],
+    "summary": "The finite dimension over the specified field.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": "p198_l19",
+    "alias": "Dimension",
+    "mathlib": [
+      "Module.finrank"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "chapter05_corollary_2_3",
+    "kind": "corollary",
+    "pdf": [
+      198,
+      198
+    ],
+    "printed": [
+      "186",
+      "186"
+    ],
+    "lines": [
+      22,
+      23
+    ],
+    "summary": "A subspace containing an independent family as large as the dimension is the whole space.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": "corollary_2_3",
+    "alias": "FullIndependentFamily",
+    "mathlib": [
+      "LinearIndependent.span_eq_top_of_card_eq_finrank'",
+      "Submodule.span_le"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter05_theorem_2_4",
+    "kind": "theorem",
+    "pdf": [
+      198,
+      198
+    ],
+    "printed": [
+      "186",
+      "186"
+    ],
+    "lines": [
+      33,
+      36
+    ],
+    "summary": "Trivial kernel or full image forces bijectivity in equal finite dimension.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": "theorem_2_4",
+    "alias": "EqualDimensionIsomorphism",
+    "mathlib": [
+      "LinearMap.injective_iff_surjective_of_finrank_eq_finrank",
+      "LinearMap.ker_eq_bot",
+      "LinearMap.range_eq_top"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter05_theorem_2_5",
+    "kind": "theorem",
+    "pdf": [
+      199,
+      199
+    ],
+    "printed": [
+      "187",
+      "187"
+    ],
+    "lines": [
+      26,
+      26
+    ],
+    "summary": "Dimension: automorphism group.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 2 5: dimension: automorphism group. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter05_exercise_2_1",
+    "kind": "exercise",
+    "pdf": [
+      199,
+      199
+    ],
+    "printed": [
+      "187",
+      "187"
+    ],
+    "lines": [
+      34,
+      36
+    ],
+    "summary": "Dimension: basis extension.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 1: dimension: basis extension. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_2_2",
+    "kind": "exercise",
+    "pdf": [
+      199,
+      199
+    ],
+    "printed": [
+      "187",
+      "187"
+    ],
+    "lines": [
+      37,
+      38
+    ],
+    "summary": "The dimension of the domain is rank plus nullity.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": "exercise_2_2",
+    "alias": "RankNullity",
+    "mathlib": [
+      "LinearMap.finrank_range_add_finrank_ker"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p199_l37_literal",
+    "kind": "claim",
+    "pdf": [
+      199,
+      199
+    ],
+    "printed": [
+      "187",
+      "187"
+    ],
+    "lines": [
+      37,
+      38
+    ],
+    "summary": "The printed codomain formula requires an endomorphism or equal finite dimensions; a zero map from a line to a plane refutes the unrestricted codomain version.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "The printed codomain formula requires an endomorphism or equal finite dimensions; a zero map from a line to a plane refutes the unrestricted codomain version."
+  },
+  {
+    "id": "chapter05_exercise_2_3_a",
+    "kind": "exercise",
+    "pdf": [
+      199,
+      199
+    ],
+    "printed": [
+      "187",
+      "187"
+    ],
+    "lines": [
+      40,
+      40
+    ],
+    "summary": "The set of pairwise sums is the carrier of the join.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": "exercise_2_3_a",
+    "alias": "SubspaceSum",
+    "mathlib": [
+      "Submodule.mem_sup"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter05_exercise_2_3_b",
+    "kind": "exercise",
+    "pdf": [
+      200,
+      200
+    ],
+    "printed": [
+      "188",
+      "188"
+    ],
+    "lines": [
+      4,
+      6
+    ],
+    "summary": "A product with coordinatewise operations has additive dimension.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": "exercise_2_3_b",
+    "alias": "ProductDimension",
+    "mathlib": [
+      "Module.finrank_prod"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter05_exercise_2_3_c",
+    "kind": "exercise",
+    "pdf": [
+      200,
+      200
+    ],
+    "printed": [
+      "188",
+      "188"
+    ],
+    "lines": [
+      7,
+      9
+    ],
+    "summary": "The dimension formula for a sum and an intersection.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": "exercise_2_3_c",
+    "alias": "DimensionFormula",
+    "mathlib": [
+      "Submodule.finrank_sup_add_finrank_inf_eq"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter05_theorem_3_1",
+    "kind": "theorem",
+    "pdf": [
+      202,
+      202
+    ],
+    "printed": [
+      "190",
+      "190"
+    ],
+    "lines": [
+      12,
+      14
+    ],
+    "summary": "Matrices act on coordinate vectors by a linear equivalence with linear maps.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": "theorem_3_1",
+    "alias": "StandardMatrixEquivalence",
+    "mathlib": [
+      "Matrix.toLin'"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter05_theorem_3_2",
+    "kind": "theorem",
+    "pdf": [
+      203,
+      203
+    ],
+    "printed": [
+      "191",
+      "191"
+    ],
+    "lines": [
+      20,
+      22
+    ],
+    "summary": "In arbitrary bases the matrix assignment is a linear equivalence.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": "theorem_3_2",
+    "alias": "BasisMatrixEquivalence",
+    "mathlib": [
+      "LinearMap.toMatrix"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter05_exercise_3_1_a",
+    "kind": "exercise",
+    "pdf": [
+      203,
+      203
+    ],
+    "printed": [
+      "191",
+      "191"
+    ],
+    "lines": [
+      37,
+      37
+    ],
+    "summary": "Matrix coordinates: exhibit bases (part a).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 1 a: matrix coordinates: exhibit bases (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_3_1_b",
+    "kind": "exercise",
+    "pdf": [
+      203,
+      204
+    ],
+    "printed": [
+      "191",
+      "192"
+    ],
+    "lines": [
+      38,
+      3
+    ],
+    "summary": "Matrix coordinates: exhibit bases (part b).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 1 b: matrix coordinates: exhibit bases (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_3_1_c",
+    "kind": "exercise",
+    "pdf": [
+      204,
+      204
+    ],
+    "printed": [
+      "192",
+      "192"
+    ],
+    "lines": [
+      4,
+      5
+    ],
+    "summary": "Matrix coordinates: exhibit bases (part c).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 1 c: matrix coordinates: exhibit bases (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_3_2",
+    "kind": "exercise",
+    "pdf": [
+      204,
+      204
+    ],
+    "printed": [
+      "192",
+      "192"
+    ],
+    "lines": [
+      6,
+      6
+    ],
+    "summary": "The dimension of the space of linear maps is the product of dimensions.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": "exercise_3_2",
+    "alias": "DimensionOfHom",
+    "mathlib": [
+      "Module.finrank_linearMap"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter05_exercise_3_3_a",
+    "kind": "exercise",
+    "pdf": [
+      204,
+      204
+    ],
+    "printed": [
+      "192",
+      "192"
+    ],
+    "lines": [
+      9,
+      9
+    ],
+    "summary": "Matrix coordinates: center (part a).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 3 a: matrix coordinates: center (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_3_3_b",
+    "kind": "exercise",
+    "pdf": [
+      204,
+      204
+    ],
+    "printed": [
+      "192",
+      "192"
+    ],
+    "lines": [
+      10,
+      11
+    ],
+    "summary": "Matrix coordinates: center (part b).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 3 b: matrix coordinates: center (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p204_l23",
+    "kind": "example",
+    "pdf": [
+      204,
+      204
+    ],
+    "printed": [
+      "192",
+      "192"
+    ],
+    "lines": [
+      23,
+      24
+    ],
+    "summary": "Modules: left ideals.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p204_l23: modules: left ideals. The example still needs its construction and verification."
+  },
+  {
+    "id": "p204_l37",
+    "kind": "example",
+    "pdf": [
+      204,
+      204
+    ],
+    "printed": [
+      "192",
+      "192"
+    ],
+    "lines": [
+      37,
+      41
+    ],
+    "summary": "Modules: generated module.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p204_l37: modules: generated module. The example still needs its construction and verification."
+  },
+  {
+    "id": "p205_l12",
+    "kind": "example",
+    "pdf": [
+      205,
+      205
+    ],
+    "printed": [
+      "193",
+      "193"
+    ],
+    "lines": [
+      12,
+      16
+    ],
+    "summary": "Modules: action via endomorphisms.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p205_l12: modules: action via endomorphisms. The example still needs its construction and verification."
+  },
+  {
+    "id": "p205_l40",
+    "kind": "example",
+    "pdf": [
+      205,
+      205
+    ],
+    "printed": [
+      "193",
+      "193"
+    ],
+    "lines": [
+      40,
+      45
+    ],
+    "summary": "Modules: column vectors.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p205_l40: modules: column vectors. The example still needs its construction and verification."
+  },
+  {
+    "id": "p206_l17",
+    "kind": "example",
+    "pdf": [
+      206,
+      206
+    ],
+    "printed": [
+      "194",
+      "194"
+    ],
+    "lines": [
+      17,
+      21
+    ],
+    "summary": "Modules: composition of linear maps.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p206_l17: modules: composition of linear maps. The example still needs its construction and verification."
+  },
+  {
+    "id": "p207_l15",
+    "kind": "example",
+    "pdf": [
+      207,
+      207
+    ],
+    "printed": [
+      "195",
+      "195"
+    ],
+    "lines": [
+      15,
+      27
+    ],
+    "summary": "Modules: right multiplication.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p207_l15: modules: right multiplication. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter05_theorem_4_1",
+    "kind": "theorem",
+    "pdf": [
+      208,
+      208
+    ],
+    "printed": [
+      "196",
+      "196"
+    ],
+    "lines": [
+      29,
+      33
+    ],
+    "summary": "Modules: annihilator.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 4 1: modules: annihilator. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter05_theorem_4_2",
+    "kind": "theorem",
+    "pdf": [
+      209,
+      209
+    ],
+    "printed": [
+      "197",
+      "197"
+    ],
+    "lines": [
+      7,
+      14
+    ],
+    "summary": "Modules: Wedderburn–Rieffel.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 4 2: modules: Wedderburn–Rieffel. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter05_theorem_4_3",
+    "kind": "theorem",
+    "pdf": [
+      210,
+      210
+    ],
+    "printed": [
+      "198",
+      "198"
+    ],
+    "lines": [
+      11,
+      12
+    ],
+    "summary": "Modules: Schur lemma.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 4 3: modules: Schur lemma. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "p210_l20",
+    "kind": "example",
+    "pdf": [
+      210,
+      210
+    ],
+    "printed": [
+      "198",
+      "198"
+    ],
+    "lines": [
+      20,
+      26
+    ],
+    "summary": "Modules: simple ideals.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p210_l20: modules: simple ideals. The example still needs its construction and verification."
+  },
+  {
+    "id": "p210_l27",
+    "kind": "example",
+    "pdf": [
+      210,
+      210
+    ],
+    "printed": [
+      "198",
+      "198"
+    ],
+    "lines": [
+      27,
+      28
+    ],
+    "summary": "Modules: endomorphism ring.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p210_l27: modules: endomorphism ring. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter05_proposition_4_4",
+    "kind": "proposition",
+    "pdf": [
+      211,
+      211
+    ],
+    "printed": [
+      "199",
+      "199"
+    ],
+    "lines": [
+      26,
+      38
+    ],
+    "summary": "Modules: submodule operations.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Proposition 4 4: modules: submodule operations. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter05_exercise_4_1",
+    "kind": "exercise",
+    "pdf": [
+      212,
+      212
+    ],
+    "printed": [
+      "200",
+      "200"
+    ],
+    "lines": [
+      5,
+      6
+    ],
+    "summary": "Modules: regular module.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 1: modules: regular module. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_4_2",
+    "kind": "exercise",
+    "pdf": [
+      212,
+      212
+    ],
+    "printed": [
+      "200",
+      "200"
+    ],
+    "lines": [
+      7,
+      8
+    ],
+    "summary": "Modules: maps out of the regular module.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 2: modules: maps out of the regular module. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_4_3",
+    "kind": "exercise",
+    "pdf": [
+      212,
+      212
+    ],
+    "printed": [
+      "200",
+      "200"
+    ],
+    "lines": [
+      9,
+      11
+    ],
+    "summary": "Modules: postcomposition action.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 3: modules: postcomposition action. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_4_4",
+    "kind": "exercise",
+    "pdf": [
+      212,
+      212
+    ],
+    "printed": [
+      "200",
+      "200"
+    ],
+    "lines": [
+      12,
+      15
+    ],
+    "summary": "Modules: annihilator of a left ideal.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 4: modules: annihilator of a left ideal. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_4_5_a",
+    "kind": "exercise",
+    "pdf": [
+      212,
+      212
+    ],
+    "printed": [
+      "200",
+      "200"
+    ],
+    "lines": [
+      18,
+      18
+    ],
+    "summary": "Modules: simple module examples (part a).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 5 a: modules: simple module examples (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_4_5_b",
+    "kind": "exercise",
+    "pdf": [
+      212,
+      212
+    ],
+    "printed": [
+      "200",
+      "200"
+    ],
+    "lines": [
+      19,
+      22
+    ],
+    "summary": "Modules: simple module examples (part b).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 5 b: modules: simple module examples (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_4_6",
+    "kind": "exercise",
+    "pdf": [
+      212,
+      212
+    ],
+    "printed": [
+      "200",
+      "200"
+    ],
+    "lines": [
+      23,
+      26
+    ],
+    "summary": "Modules: transport under isomorphism.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 6: modules: transport under isomorphism. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_4_7",
+    "kind": "exercise",
+    "pdf": [
+      212,
+      212
+    ],
+    "printed": [
+      "200",
+      "200"
+    ],
+    "lines": [
+      27,
+      28
+    ],
+    "summary": "Modules: maps between simple modules.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 7: modules: maps between simple modules. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_4_8",
+    "kind": "exercise",
+    "pdf": [
+      212,
+      212
+    ],
+    "printed": [
+      "200",
+      "200"
+    ],
+    "lines": [
+      29,
+      36
+    ],
+    "summary": "Modules: Schur lemma details.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 8: modules: Schur lemma details. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_4_9",
+    "kind": "exercise",
+    "pdf": [
+      212,
+      212
+    ],
+    "printed": [
+      "200",
+      "200"
+    ],
+    "lines": [
+      37,
+      41
+    ],
+    "summary": "Modules: free module construction.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 9: modules: free module construction. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_4_10_a",
+    "kind": "exercise",
+    "pdf": [
+      212,
+      212
+    ],
+    "printed": [
+      "200",
+      "200"
+    ],
+    "lines": [
+      45,
+      45
+    ],
+    "summary": "Modules: finite generators (part a).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 10 a: modules: finite generators (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_4_10_b",
+    "kind": "exercise",
+    "pdf": [
+      212,
+      213
+    ],
+    "printed": [
+      "200",
+      "201"
+    ],
+    "lines": [
+      46,
+      3
+    ],
+    "summary": "Modules: finite generators (part b).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 10 b: modules: finite generators (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_4_11",
+    "kind": "exercise",
+    "pdf": [
+      213,
+      213
+    ],
+    "printed": [
+      "201",
+      "201"
+    ],
+    "lines": [
+      4,
+      5
+    ],
+    "summary": "Modules: polynomial ideals.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 11: modules: polynomial ideals. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_4_12",
+    "kind": "exercise",
+    "pdf": [
+      213,
+      213
+    ],
+    "printed": [
+      "201",
+      "201"
+    ],
+    "lines": [
+      6,
+      9
+    ],
+    "summary": "Modules: polynomial module structure.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 12: modules: polynomial module structure. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_4_13",
+    "kind": "exercise",
+    "pdf": [
+      213,
+      213
+    ],
+    "printed": [
+      "201",
+      "201"
+    ],
+    "lines": [
+      10,
+      11
+    ],
+    "summary": "Modules: Hom as a module.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 13: modules: Hom as a module. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_4_14",
+    "kind": "exercise",
+    "pdf": [
+      213,
+      213
+    ],
+    "printed": [
+      "201",
+      "201"
+    ],
+    "lines": [
+      12,
+      16
+    ],
+    "summary": "Modules: two-dimensional example.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 14: modules: two-dimensional example. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_4_15",
+    "kind": "exercise",
+    "pdf": [
+      213,
+      213
+    ],
+    "printed": [
+      "201",
+      "201"
+    ],
+    "lines": [
+      17,
+      20
+    ],
+    "summary": "Modules: polynomials in that example.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 15: modules: polynomials in that example. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_4_16",
+    "kind": "exercise",
+    "pdf": [
+      213,
+      213
+    ],
+    "printed": [
+      "201",
+      "201"
+    ],
+    "lines": [
+      21,
+      24
+    ],
+    "summary": "Modules: exact sequences.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 16: modules: exact sequences. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_4_17",
+    "kind": "exercise",
+    "pdf": [
+      213,
+      213
+    ],
+    "printed": [
+      "201",
+      "201"
+    ],
+    "lines": [
+      25,
+      31
+    ],
+    "summary": "Modules: abelian exactness.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 17: modules: abelian exactness. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_4_18",
+    "kind": "exercise",
+    "pdf": [
+      213,
+      214
+    ],
+    "printed": [
+      "201",
+      "202"
+    ],
+    "lines": [
+      32,
+      3
+    ],
+    "summary": "Modules: endomorphism ring.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 18: modules: endomorphism ring. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_4_19",
+    "kind": "exercise",
+    "pdf": [
+      214,
+      214
+    ],
+    "printed": [
+      "202",
+      "202"
+    ],
+    "lines": [
+      4,
+      13
+    ],
+    "summary": "Modules: matrix ring.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 19: modules: matrix ring. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_4_20",
+    "kind": "exercise",
+    "pdf": [
+      214,
+      214
+    ],
+    "printed": [
+      "202",
+      "202"
+    ],
+    "lines": [
+      14,
+      17
+    ],
+    "summary": "Modules: matrix coefficients.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 20: modules: matrix coefficients. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_4_21",
+    "kind": "exercise",
+    "pdf": [
+      214,
+      214
+    ],
+    "printed": [
+      "202",
+      "202"
+    ],
+    "lines": [
+      18,
+      32
+    ],
+    "summary": "Modules: endomorphism algebra.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 21: modules: endomorphism algebra. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_4_22",
+    "kind": "exercise",
+    "pdf": [
+      214,
+      214
+    ],
+    "printed": [
+      "202",
+      "202"
+    ],
+    "lines": [
+      33,
+      39
+    ],
+    "summary": "Modules: subring action.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 22: modules: subring action. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_4_23_a",
+    "kind": "exercise",
+    "pdf": [
+      214,
+      214
+    ],
+    "printed": [
+      "202",
+      "202"
+    ],
+    "lines": [
+      42,
+      43
+    ],
+    "summary": "Modules: division algebra (part a).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 23 a: modules: division algebra (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_4_23_b",
+    "kind": "exercise",
+    "pdf": [
+      214,
+      215
+    ],
+    "printed": [
+      "202",
+      "203"
+    ],
+    "lines": [
+      44,
+      4
+    ],
+    "summary": "Modules: division algebra (part b).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 23 b: modules: division algebra (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_4_23_c",
+    "kind": "exercise",
+    "pdf": [
+      215,
+      215
+    ],
+    "printed": [
+      "203",
+      "203"
+    ],
+    "lines": [
+      5,
+      7
+    ],
+    "summary": "Modules: division algebra (part c).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 23 c: modules: division algebra (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_4_24_a",
+    "kind": "exercise",
+    "pdf": [
+      215,
+      215
+    ],
+    "printed": [
+      "203",
+      "203"
+    ],
+    "lines": [
+      12,
+      13
+    ],
+    "summary": "Modules: central field action (part a).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 24 a: modules: central field action (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_4_24_b",
+    "kind": "exercise",
+    "pdf": [
+      215,
+      215
+    ],
+    "printed": [
+      "203",
+      "203"
+    ],
+    "lines": [
+      14,
+      15
+    ],
+    "summary": "Modules: central field action (part b).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 24 b: modules: central field action (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p216_l09",
+    "kind": "example",
+    "pdf": [
+      216,
+      216
+    ],
+    "printed": [
+      "204",
+      "204"
+    ],
+    "lines": [
+      9,
+      11
+    ],
+    "summary": "Quotients: quotient example.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p216_l09: quotients: quotient example. The example still needs its construction and verification."
+  },
+  {
+    "id": "p216_l20",
+    "kind": "example",
+    "pdf": [
+      216,
+      216
+    ],
+    "printed": [
+      "204",
+      "204"
+    ],
+    "lines": [
+      20,
+      27
+    ],
+    "summary": "Quotients: quotient map.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p216_l20: quotients: quotient map. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter05_exercise_5_1",
+    "kind": "exercise",
+    "pdf": [
+      216,
+      216
+    ],
+    "printed": [
+      "204",
+      "204"
+    ],
+    "lines": [
+      39,
+      43
+    ],
+    "summary": "Quotients: quotient basis.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 1: quotients: quotient basis. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_5_2",
+    "kind": "exercise",
+    "pdf": [
+      216,
+      217
+    ],
+    "printed": [
+      "204",
+      "205"
+    ],
+    "lines": [
+      44,
+      12
+    ],
+    "summary": "Quotients: induced operator.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 2: quotients: induced operator. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_5_3_a",
+    "kind": "exercise",
+    "pdf": [
+      217,
+      217
+    ],
+    "printed": [
+      "205",
+      "205"
+    ],
+    "lines": [
+      16,
+      16
+    ],
+    "summary": "Quotients: function quotient (part a).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 3 a: quotients: function quotient (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_5_3_b",
+    "kind": "exercise",
+    "pdf": [
+      217,
+      217
+    ],
+    "printed": [
+      "205",
+      "205"
+    ],
+    "lines": [
+      17,
+      17
+    ],
+    "summary": "Quotients: function quotient (part b).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 3 b: quotients: function quotient (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_5_4",
+    "kind": "exercise",
+    "pdf": [
+      217,
+      217
+    ],
+    "printed": [
+      "205",
+      "205"
+    ],
+    "lines": [
+      18,
+      21
+    ],
+    "summary": "Quotients: polynomial space.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 4: quotients: polynomial space. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_5_5_a",
+    "kind": "exercise",
+    "pdf": [
+      217,
+      217
+    ],
+    "printed": [
+      "205",
+      "205"
+    ],
+    "lines": [
+      24,
+      28
+    ],
+    "summary": "Quotients: invariant subspace (part a).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 5 a: quotients: invariant subspace (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_5_5_b",
+    "kind": "exercise",
+    "pdf": [
+      217,
+      217
+    ],
+    "printed": [
+      "205",
+      "205"
+    ],
+    "lines": [
+      29,
+      30
+    ],
+    "summary": "Quotients: invariant subspace (part b).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 5 b: quotients: invariant subspace (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_theorem_6_1",
+    "kind": "theorem",
+    "pdf": [
+      218,
+      218
+    ],
+    "printed": [
+      "206",
+      "206"
+    ],
+    "lines": [
+      4,
+      8
+    ],
+    "summary": "Free abelian groups: free rank.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 6 1: free abelian groups: free rank. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter05_theorem_6_2",
+    "kind": "theorem",
+    "pdf": [
+      218,
+      218
+    ],
+    "printed": [
+      "206",
+      "206"
+    ],
+    "lines": [
+      14,
+      18
+    ],
+    "summary": "Free abelian groups: discrete subgroups.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 6 2: free abelian groups: discrete subgroups. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter05_theorem_6_3",
+    "kind": "theorem",
+    "pdf": [
+      219,
+      219
+    ],
+    "printed": [
+      "207",
+      "207"
+    ],
+    "lines": [
+      30,
+      32
+    ],
+    "summary": "Free abelian groups: subgroup basis.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 6 3: free abelian groups: subgroup basis. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter05_theorem_6_4",
+    "kind": "theorem",
+    "pdf": [
+      220,
+      220
+    ],
+    "printed": [
+      "208",
+      "208"
+    ],
+    "lines": [
+      9,
+      10
+    ],
+    "summary": "Free abelian groups: adapted basis.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 6 4: free abelian groups: adapted basis. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter05_corollary_6_5",
+    "kind": "corollary",
+    "pdf": [
+      220,
+      220
+    ],
+    "printed": [
+      "208",
+      "208"
+    ],
+    "lines": [
+      22,
+      24
+    ],
+    "summary": "Free abelian groups: quotient decomposition.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Corollary 6 5: free abelian groups: quotient decomposition. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter05_theorem_6_6",
+    "kind": "theorem",
+    "pdf": [
+      220,
+      220
+    ],
+    "printed": [
+      "208",
+      "208"
+    ],
+    "lines": [
+      34,
+      37
+    ],
+    "summary": "Free abelian groups: finite abelian classification.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 6 6: free abelian groups: finite abelian classification. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter05_exercise_6_1",
+    "kind": "exercise",
+    "pdf": [
+      221,
+      221
+    ],
+    "printed": [
+      "209",
+      "209"
+    ],
+    "lines": [
+      32,
+      36
+    ],
+    "summary": "Free abelian groups: finite generation and torsion.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 1: free abelian groups: finite generation and torsion. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_6_2",
+    "kind": "exercise",
+    "pdf": [
+      221,
+      222
+    ],
+    "printed": [
+      "209",
+      "210"
+    ],
+    "lines": [
+      37,
+      3
+    ],
+    "summary": "Free abelian groups: generators modulo torsion.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 2: free abelian groups: generators modulo torsion. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_theorem_7_1",
+    "kind": "theorem",
+    "pdf": [
+      222,
+      222
+    ],
+    "printed": [
+      "210",
+      "210"
+    ],
+    "lines": [
+      40,
+      43
+    ],
+    "summary": "Modules over a principal domain: primary decomposition.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 7 1: modules over a principal domain: primary decomposition. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter05_theorem_7_2",
+    "kind": "theorem",
+    "pdf": [
+      223,
+      223
+    ],
+    "printed": [
+      "211",
+      "211"
+    ],
+    "lines": [
+      14,
+      24
+    ],
+    "summary": "Modules over a principal domain: cyclic modules.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 7 2: modules over a principal domain: cyclic modules. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter05_lemma_7_3",
+    "kind": "lemma",
+    "pdf": [
+      224,
+      224
+    ],
+    "printed": [
+      "212",
+      "212"
+    ],
+    "lines": [
+      4,
+      5
+    ],
+    "summary": "Modules over a principal domain: lifting an element.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lemma 7 3: modules over a principal domain: lifting an element. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter05_exercise_7_1",
+    "kind": "exercise",
+    "pdf": [
+      226,
+      226
+    ],
+    "printed": [
+      "214",
+      "214"
+    ],
+    "lines": [
+      26,
+      29
+    ],
+    "summary": "Modules over a principal domain: coprime annihilators.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 1: modules over a principal domain: coprime annihilators. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_7_2",
+    "kind": "exercise",
+    "pdf": [
+      226,
+      226
+    ],
+    "printed": [
+      "214",
+      "214"
+    ],
+    "lines": [
+      30,
+      31
+    ],
+    "summary": "Modules over a principal domain: common annihilator.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 2: modules over a principal domain: common annihilator. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_7_3",
+    "kind": "exercise",
+    "pdf": [
+      226,
+      226
+    ],
+    "printed": [
+      "214",
+      "214"
+    ],
+    "lines": [
+      32,
+      32
+    ],
+    "summary": "Modules over a principal domain: simple module quotient.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 3: modules over a principal domain: simple module quotient. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_7_4",
+    "kind": "exercise",
+    "pdf": [
+      226,
+      226
+    ],
+    "printed": [
+      "214",
+      "214"
+    ],
+    "lines": [
+      33,
+      33
+    ],
+    "summary": "Modules over a principal domain: nonprime quotient.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 4: modules over a principal domain: nonprime quotient. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_7_5",
+    "kind": "exercise",
+    "pdf": [
+      226,
+      226
+    ],
+    "printed": [
+      "214",
+      "214"
+    ],
+    "lines": [
+      34,
+      35
+    ],
+    "summary": "Modules over a principal domain: coprime decomposition.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 5: modules over a principal domain: coprime decomposition. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p227_l15",
+    "kind": "example",
+    "pdf": [
+      227,
+      227
+    ],
+    "printed": [
+      "215",
+      "215"
+    ],
+    "lines": [
+      15,
+      17
+    ],
+    "summary": "Eigenspaces: differentiation.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p227_l15: eigenspaces: differentiation. The example still needs its construction and verification."
+  },
+  {
+    "id": "p227_l18",
+    "kind": "example",
+    "pdf": [
+      227,
+      227
+    ],
+    "printed": [
+      "215",
+      "215"
+    ],
+    "lines": [
+      18,
+      27
+    ],
+    "summary": "Eigenspaces: diagonal entries.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p227_l18: eigenspaces: diagonal entries. The example still needs its construction and verification."
+  },
+  {
+    "id": "p227_l28",
+    "kind": "example",
+    "pdf": [
+      227,
+      227
+    ],
+    "printed": [
+      "215",
+      "215"
+    ],
+    "lines": [
+      28,
+      30
+    ],
+    "summary": "Nonzero scaling preserves an eigenvector and its eigenvalue.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": "p227_l28",
+    "alias": "ScaleEigenvector",
+    "mathlib": [
+      "Module.End.hasEigenvector_iff",
+      "Submodule.smul_mem",
+      "smul_ne_zero"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter05_theorem_8_1",
+    "kind": "theorem",
+    "pdf": [
+      227,
+      227
+    ],
+    "printed": [
+      "215",
+      "215"
+    ],
+    "lines": [
+      31,
+      34
+    ],
+    "summary": "Every nonzero vector in the span of eigenvectors of a fixed eigenvalue is again one.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": "theorem_8_1",
+    "alias": "SpanOfEigenvectors",
+    "mathlib": [
+      "Submodule.span_le",
+      "Module.End.hasEigenvector_iff"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter05_theorem_8_2",
+    "kind": "theorem",
+    "pdf": [
+      228,
+      228
+    ],
+    "printed": [
+      "216",
+      "216"
+    ],
+    "lines": [
+      9,
+      15
+    ],
+    "summary": "Distinct eigenvalues give independent eigenvectors.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": "theorem_8_2",
+    "alias": "IndependentEigenvectors",
+    "mathlib": [
+      "Module.End.eigenvectors_linearIndependent'"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter05_theorem_8_3",
+    "kind": "theorem",
+    "pdf": [
+      229,
+      229
+    ],
+    "printed": [
+      "217",
+      "217"
+    ],
+    "lines": [
+      18,
+      20
+    ],
+    "summary": "Eigenvalues are exactly the spectrum in finite dimension.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": "theorem_8_3",
+    "alias": "EigenvalueSpectrum",
+    "mathlib": [
+      "Module.End.hasEigenvalue_iff_mem_spectrum"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p230_l04",
+    "kind": "example",
+    "pdf": [
+      230,
+      230
+    ],
+    "printed": [
+      "218",
+      "218"
+    ],
+    "lines": [
+      4,
+      16
+    ],
+    "summary": "Eigenspaces: explicit characteristic polynomial.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p230_l04: eigenspaces: explicit characteristic polynomial. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter05_theorem_8_4",
+    "kind": "theorem",
+    "pdf": [
+      230,
+      230
+    ],
+    "printed": [
+      "218",
+      "218"
+    ],
+    "lines": [
+      38,
+      42
+    ],
+    "summary": "Eigenspaces: matrix root criterion and existence over closed fields in positive dimension.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 8 4: eigenspaces: matrix root criterion and existence over closed fields in positive dimension. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "p230_l38_root",
+    "kind": "claim",
+    "pdf": [
+      230,
+      230
+    ],
+    "printed": [
+      "218",
+      "218"
+    ],
+    "lines": [
+      38,
+      41
+    ],
+    "summary": "The eigenvalue criterion in terms of the characteristic polynomial.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": "p230_l38_root",
+    "alias": "EigenvalueRoot",
+    "mathlib": [
+      "Module.End.hasEigenvalue_iff_isRoot_charpoly"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter05_theorem_8_5",
+    "kind": "theorem",
+    "pdf": [
+      231,
+      231
+    ],
+    "printed": [
+      "219",
+      "219"
+    ],
+    "lines": [
+      4,
+      6
+    ],
+    "summary": "Conjugation preserves the characteristic polynomial.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": "theorem_8_5",
+    "alias": "ConjugateCharacteristicPolynomial",
+    "mathlib": [
+      "Matrix.charpoly_units_conj'"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter05_exercise_8_1",
+    "kind": "exercise",
+    "pdf": [
+      231,
+      231
+    ],
+    "printed": [
+      "219",
+      "219"
+    ],
+    "lines": [
+      30,
+      32
+    ],
+    "summary": "Eigenspaces: split characteristic polynomial.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 8 1: eigenspaces: split characteristic polynomial. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_8_2",
+    "kind": "exercise",
+    "pdf": [
+      231,
+      231
+    ],
+    "printed": [
+      "219",
+      "219"
+    ],
+    "lines": [
+      33,
+      35
+    ],
+    "summary": "Eigenspaces: inverse eigenvalues.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 8 2: eigenspaces: inverse eigenvalues. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_8_3",
+    "kind": "exercise",
+    "pdf": [
+      231,
+      231
+    ],
+    "printed": [
+      "219",
+      "219"
+    ],
+    "lines": [
+      36,
+      38
+    ],
+    "summary": "Eigenspaces: derivative on trigonometric functions.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 8 3: eigenspaces: derivative on trigonometric functions. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_8_4",
+    "kind": "exercise",
+    "pdf": [
+      231,
+      232
+    ],
+    "printed": [
+      "219",
+      "220"
+    ],
+    "lines": [
+      39,
+      3
+    ],
+    "summary": "Eigenspaces: differentiation.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 8 4: eigenspaces: differentiation. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_8_5",
+    "kind": "exercise",
+    "pdf": [
+      232,
+      232
+    ],
+    "printed": [
+      "220",
+      "220"
+    ],
+    "lines": [
+      4,
+      6
+    ],
+    "summary": "Eigenspaces: matrix in a basis.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 8 5: eigenspaces: matrix in a basis. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_8_6",
+    "kind": "exercise",
+    "pdf": [
+      232,
+      232
+    ],
+    "printed": [
+      "220",
+      "220"
+    ],
+    "lines": [
+      7,
+      8
+    ],
+    "summary": "Eigenspaces: swapped products.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 8 6: eigenspaces: swapped products. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_8_7",
+    "kind": "exercise",
+    "pdf": [
+      232,
+      232
+    ],
+    "printed": [
+      "220",
+      "220"
+    ],
+    "lines": [
+      9,
+      13
+    ],
+    "summary": "Eigenspaces: independence of characters.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 8 7: eigenspaces: independence of characters. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p232_l32",
+    "kind": "example",
+    "pdf": [
+      232,
+      232
+    ],
+    "printed": [
+      "220",
+      "220"
+    ],
+    "lines": [
+      32,
+      33
+    ],
+    "summary": "Polynomials in operators: split polynomial.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p232_l32: polynomials in operators: split polynomial. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter05_theorem_9_1",
+    "kind": "theorem",
+    "pdf": [
+      233,
+      233
+    ],
+    "printed": [
+      "221",
+      "221"
+    ],
+    "lines": [
+      9,
+      11
+    ],
+    "summary": "An endomorphism of a finite-dimensional space admits a nonzero annihilating polynomial.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": "theorem_9_1",
+    "alias": "AnnihilatingPolynomial",
+    "mathlib": [
+      "LinearMap.charpoly_monic",
+      "LinearMap.aeval_self_charpoly"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p233_l09_matrix",
+    "kind": "claim",
+    "pdf": [
+      233,
+      233
+    ],
+    "printed": [
+      "221",
+      "221"
+    ],
+    "lines": [
+      9,
+      11
+    ],
+    "summary": "State the matrix variant explicitly and connect matrix evaluation to the associated endomorphism.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "State the matrix variant explicitly and connect matrix evaluation to the associated endomorphism."
+  },
+  {
+    "id": "p234_l22",
+    "kind": "example",
+    "pdf": [
+      234,
+      234
+    ],
+    "printed": [
+      "222",
+      "222"
+    ],
+    "lines": [
+      22,
+      24
+    ],
+    "summary": "Polynomials in operators: eigenline.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p234_l22: polynomials in operators: eigenline. The example still needs its construction and verification."
+  },
+  {
+    "id": "p234_l25",
+    "kind": "example",
+    "pdf": [
+      234,
+      234
+    ],
+    "printed": [
+      "222",
+      "222"
+    ],
+    "lines": [
+      25,
+      28
+    ],
+    "summary": "Polynomials in operators: eigenspace.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p234_l25: polynomials in operators: eigenspace. The example still needs its construction and verification."
+  },
+  {
+    "id": "p234_l29",
+    "kind": "example",
+    "pdf": [
+      234,
+      234
+    ],
+    "printed": [
+      "222",
+      "222"
+    ],
+    "lines": [
+      29,
+      30
+    ],
+    "summary": "Polynomials in operators: polynomial kernel.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p234_l29: polynomials in operators: polynomial kernel. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter05_theorem_9_2",
+    "kind": "theorem",
+    "pdf": [
+      234,
+      234
+    ],
+    "printed": [
+      "222",
+      "222"
+    ],
+    "lines": [
+      37,
+      40
+    ],
+    "summary": "Polynomials in operators: coprime decomposition.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 9 2: polynomials in operators: coprime decomposition. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "p235_l19",
+    "kind": "example",
+    "pdf": [
+      235,
+      235
+    ],
+    "printed": [
+      "223",
+      "223"
+    ],
+    "lines": [
+      19,
+      21
+    ],
+    "summary": "Polynomials in operators: differential equations.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p235_l19: polynomials in operators: differential equations. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter05_theorem_9_3",
+    "kind": "theorem",
+    "pdf": [
+      235,
+      235
+    ],
+    "printed": [
+      "223",
+      "223"
+    ],
+    "lines": [
+      22,
+      31
+    ],
+    "summary": "Polynomials in operators: differential operators.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 9 3: polynomials in operators: differential operators. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter05_theorem_9_4",
+    "kind": "theorem",
+    "pdf": [
+      236,
+      236
+    ],
+    "printed": [
+      "224",
+      "224"
+    ],
+    "lines": [
+      4,
+      10
+    ],
+    "summary": "Polynomials in operators: single-root equations.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 9 4: polynomials in operators: single-root equations. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter05_lemma_9_5",
+    "kind": "lemma",
+    "pdf": [
+      237,
+      237
+    ],
+    "printed": [
+      "225",
+      "225"
+    ],
+    "lines": [
+      10,
+      13
+    ],
+    "summary": "Polynomials in operators: cyclic subspace.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lemma 9 5: polynomials in operators: cyclic subspace. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter05_theorem_9_6",
+    "kind": "theorem",
+    "pdf": [
+      238,
+      238
+    ],
+    "printed": [
+      "226",
+      "226"
+    ],
+    "lines": [
+      36,
+      47
+    ],
+    "summary": "Polynomials in operators: triangularization.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 9 6: polynomials in operators: triangularization. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter05_theorem_9_7",
+    "kind": "theorem",
+    "pdf": [
+      239,
+      239
+    ],
+    "printed": [
+      "227",
+      "227"
+    ],
+    "lines": [
+      22,
+      23
+    ],
+    "summary": "Substituting a square matrix into its characteristic polynomial gives zero.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": "theorem_9_7",
+    "alias": "CayleyHamilton",
+    "mathlib": [
+      "Matrix.aeval_self_charpoly"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter05_exercise_9_1",
+    "kind": "exercise",
+    "pdf": [
+      240,
+      240
+    ],
+    "printed": [
+      "228",
+      "228"
+    ],
+    "lines": [
+      11,
+      13
+    ],
+    "summary": "Polynomials in operators: diagonal evaluation.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 1: polynomials in operators: diagonal evaluation. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_2",
+    "kind": "exercise",
+    "pdf": [
+      240,
+      240
+    ],
+    "printed": [
+      "228",
+      "228"
+    ],
+    "lines": [
+      14,
+      14
+    ],
+    "summary": "Polynomials in operators: image as kernel.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 2: polynomials in operators: image as kernel. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_3",
+    "kind": "exercise",
+    "pdf": [
+      240,
+      240
+    ],
+    "printed": [
+      "228",
+      "228"
+    ],
+    "lines": [
+      15,
+      19
+    ],
+    "summary": "Polynomials in operators: operator identity.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 3: polynomials in operators: operator identity. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_4",
+    "kind": "exercise",
+    "pdf": [
+      240,
+      240
+    ],
+    "printed": [
+      "228",
+      "228"
+    ],
+    "lines": [
+      20,
+      25
+    ],
+    "summary": "Polynomials in operators: direct decomposition.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 4: polynomials in operators: direct decomposition. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_5",
+    "kind": "exercise",
+    "pdf": [
+      240,
+      240
+    ],
+    "printed": [
+      "228",
+      "228"
+    ],
+    "lines": [
+      26,
+      34
+    ],
+    "summary": "Polynomials in operators: second decomposition.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 5: polynomials in operators: second decomposition. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_6",
+    "kind": "exercise",
+    "pdf": [
+      240,
+      240
+    ],
+    "printed": [
+      "228",
+      "228"
+    ],
+    "lines": [
+      35,
+      36
+    ],
+    "summary": "Polynomials in operators: minimal polynomial.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 6: polynomials in operators: minimal polynomial. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_7",
+    "kind": "exercise",
+    "pdf": [
+      240,
+      240
+    ],
+    "printed": [
+      "228",
+      "228"
+    ],
+    "lines": [
+      37,
+      39
+    ],
+    "summary": "Polynomials in operators: invariant restrictions.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 7: polynomials in operators: invariant restrictions. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_8",
+    "kind": "exercise",
+    "pdf": [
+      240,
+      241
+    ],
+    "printed": [
+      "228",
+      "229"
+    ],
+    "lines": [
+      40,
+      3
+    ],
+    "summary": "Polynomials in operators: commuting operators.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 8: polynomials in operators: commuting operators. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_9",
+    "kind": "exercise",
+    "pdf": [
+      241,
+      241
+    ],
+    "printed": [
+      "229",
+      "229"
+    ],
+    "lines": [
+      4,
+      7
+    ],
+    "summary": "Polynomials in operators: simultaneous diagonalization.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 9: polynomials in operators: simultaneous diagonalization. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_10",
+    "kind": "exercise",
+    "pdf": [
+      241,
+      241
+    ],
+    "printed": [
+      "229",
+      "229"
+    ],
+    "lines": [
+      8,
+      9
+    ],
+    "summary": "Polynomials in operators: diagonal plus nilpotent.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 10: polynomials in operators: diagonal plus nilpotent. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_11",
+    "kind": "exercise",
+    "pdf": [
+      241,
+      241
+    ],
+    "printed": [
+      "229",
+      "229"
+    ],
+    "lines": [
+      10,
+      13
+    ],
+    "summary": "Polynomials in operators: cyclic nilpotent block.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 11: polynomials in operators: cyclic nilpotent block. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_12",
+    "kind": "exercise",
+    "pdf": [
+      241,
+      241
+    ],
+    "printed": [
+      "229",
+      "229"
+    ],
+    "lines": [
+      14,
+      15
+    ],
+    "summary": "Polynomials in operators: characteristic polynomial and cyclicity.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 12: polynomials in operators: characteristic polynomial and cyclicity. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_13",
+    "kind": "exercise",
+    "pdf": [
+      241,
+      241
+    ],
+    "printed": [
+      "229",
+      "229"
+    ],
+    "lines": [
+      16,
+      18
+    ],
+    "summary": "Polynomials in operators: cyclic representation.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 13: polynomials in operators: cyclic representation. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_14",
+    "kind": "exercise",
+    "pdf": [
+      241,
+      241
+    ],
+    "printed": [
+      "229",
+      "229"
+    ],
+    "lines": [
+      19,
+      24
+    ],
+    "summary": "Polynomials in operators: characteristic factors.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 14: polynomials in operators: characteristic factors. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_15",
+    "kind": "exercise",
+    "pdf": [
+      241,
+      241
+    ],
+    "printed": [
+      "229",
+      "229"
+    ],
+    "lines": [
+      25,
+      25
+    ],
+    "summary": "Polynomials in operators: nonzero nilpotence.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 15: polynomials in operators: nonzero nilpotence. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_16",
+    "kind": "exercise",
+    "pdf": [
+      241,
+      241
+    ],
+    "printed": [
+      "229",
+      "229"
+    ],
+    "lines": [
+      26,
+      45
+    ],
+    "summary": "Polynomials in operators: nilpotent basis.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 16: polynomials in operators: nilpotent basis. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_17_a",
+    "kind": "exercise",
+    "pdf": [
+      241,
+      241
+    ],
+    "printed": [
+      "229",
+      "229"
+    ],
+    "lines": [
+      47,
+      47
+    ],
+    "summary": "Polynomials in operators: commutant (part a).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 17 a: polynomials in operators: commutant (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_17_b",
+    "kind": "exercise",
+    "pdf": [
+      241,
+      241
+    ],
+    "printed": [
+      "229",
+      "229"
+    ],
+    "lines": [
+      48,
+      49
+    ],
+    "summary": "Polynomials in operators: commutant (part b).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 17 b: polynomials in operators: commutant (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_17_c",
+    "kind": "exercise",
+    "pdf": [
+      241,
+      242
+    ],
+    "printed": [
+      "229",
+      "230"
+    ],
+    "lines": [
+      50,
+      3
+    ],
+    "summary": "Polynomials in operators: commutant (part c).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 17 c: polynomials in operators: commutant (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_18",
+    "kind": "exercise",
+    "pdf": [
+      242,
+      242
+    ],
+    "printed": [
+      "230",
+      "230"
+    ],
+    "lines": [
+      4,
+      8
+    ],
+    "summary": "Polynomials in operators: simple spaces.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 18: polynomials in operators: simple spaces. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_19",
+    "kind": "exercise",
+    "pdf": [
+      242,
+      242
+    ],
+    "printed": [
+      "230",
+      "230"
+    ],
+    "lines": [
+      9,
+      12
+    ],
+    "summary": "Polynomials in operators: finite dimension.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 19: polynomials in operators: finite dimension. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_20",
+    "kind": "exercise",
+    "pdf": [
+      242,
+      242
+    ],
+    "printed": [
+      "230",
+      "230"
+    ],
+    "lines": [
+      13,
+      17
+    ],
+    "summary": "Polynomials in operators: plane example.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 20: polynomials in operators: plane example. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_21_a",
+    "kind": "exercise",
+    "pdf": [
+      242,
+      242
+    ],
+    "printed": [
+      "230",
+      "230"
+    ],
+    "lines": [
+      22,
+      23
+    ],
+    "summary": "Polynomials in operators: ordered basis (part a).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 21 a: polynomials in operators: ordered basis (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_21_b",
+    "kind": "exercise",
+    "pdf": [
+      242,
+      242
+    ],
+    "printed": [
+      "230",
+      "230"
+    ],
+    "lines": [
+      24,
+      25
+    ],
+    "summary": "Polynomials in operators: ordered basis (part b).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 21 b: polynomials in operators: ordered basis (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_21_c",
+    "kind": "exercise",
+    "pdf": [
+      242,
+      242
+    ],
+    "printed": [
+      "230",
+      "230"
+    ],
+    "lines": [
+      26,
+      27
+    ],
+    "summary": "Polynomials in operators: ordered basis (part c).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 21 c: polynomials in operators: ordered basis (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_21_d",
+    "kind": "exercise",
+    "pdf": [
+      242,
+      242
+    ],
+    "printed": [
+      "230",
+      "230"
+    ],
+    "lines": [
+      28,
+      30
+    ],
+    "summary": "Polynomials in operators: ordered basis (part d).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 21 d: polynomials in operators: ordered basis (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_22",
+    "kind": "exercise",
+    "pdf": [
+      242,
+      242
+    ],
+    "printed": [
+      "230",
+      "230"
+    ],
+    "lines": [
+      31,
+      36
+    ],
+    "summary": "Polynomials in operators: intertwining.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 22: polynomials in operators: intertwining. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_23",
+    "kind": "exercise",
+    "pdf": [
+      242,
+      243
+    ],
+    "printed": [
+      "230",
+      "231"
+    ],
+    "lines": [
+      37,
+      14
+    ],
+    "summary": "Polynomials in operators: equivalence of operator pairs.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 23: polynomials in operators: equivalence of operator pairs. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_24_a",
+    "kind": "exercise",
+    "pdf": [
+      243,
+      243
+    ],
+    "printed": [
+      "231",
+      "231"
+    ],
+    "lines": [
+      22,
+      23
+    ],
+    "summary": "Polynomials in operators: matrix maps (part a).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 24 a: polynomials in operators: matrix maps (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_24_b",
+    "kind": "exercise",
+    "pdf": [
+      243,
+      243
+    ],
+    "printed": [
+      "231",
+      "231"
+    ],
+    "lines": [
+      24,
+      28
+    ],
+    "summary": "Polynomials in operators: matrix maps (part b).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 24 b: polynomials in operators: matrix maps (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_25_a",
+    "kind": "exercise",
+    "pdf": [
+      243,
+      243
+    ],
+    "printed": [
+      "231",
+      "231"
+    ],
+    "lines": [
+      33,
+      36
+    ],
+    "summary": "Polynomials in operators: commutator action (part a).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 25 a: polynomials in operators: commutator action (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_25_b",
+    "kind": "exercise",
+    "pdf": [
+      243,
+      243
+    ],
+    "printed": [
+      "231",
+      "231"
+    ],
+    "lines": [
+      37,
+      40
+    ],
+    "summary": "Polynomials in operators: commutator action (part b).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 25 b: polynomials in operators: commutator action (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter05_exercise_9_25_c",
+    "kind": "exercise",
+    "pdf": [
+      243,
+      243
+    ],
+    "printed": [
+      "231",
+      "231"
+    ],
+    "lines": [
+      41,
+      43
+    ],
+    "summary": "Polynomials in operators: commutator action (part c).",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 25 c: polynomials in operators: commutator action (part c). A solution with the specified hypotheses and construction is outstanding."
   }
 ]

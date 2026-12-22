@@ -2,3 +2,4 @@ import Lang.UndergraduateAlgebra.Chapter01.Integers
 import Lang.UndergraduateAlgebra.Chapter02.GroupLaws
 import Lang.UndergraduateAlgebra.Chapter03.Rings
 import Lang.UndergraduateAlgebra.Chapter04.Polynomials
+import Lang.UndergraduateAlgebra.Chapter05.LinearAlgebra

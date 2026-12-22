@@ -43,3 +43,13 @@ only asserts principal generation, hence the additional domain assumption
 for the PID theorem. The irreducibility version of Gauss's lemma does not
 yet return the two scaling factors for a particular factorization. The
 conjectures in §10 are not used as background facts.
+
+## Chapter05
+
+A finite family is indexed by a finite type, including the empty
+family. A basis is bundled as `Module.Basis`, linear maps use `→ₗ`, and
+finite dimensions are `Module.finrank`. The rank-nullity exercise uses
+the **domain** for the left side: a map to a different space does not
+in general compute the dimension of its codomain. For the matrix version
+vectors are functions on a finite index type. `HasEigenvector` includes
+nonvanishing; `eigenspace` itself contains zero.

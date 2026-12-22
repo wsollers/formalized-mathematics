@@ -15,4 +15,5 @@ anchor in each row is a place to resume, not a completion boundary.
 | Chapter02 · Groups | 17 | 1 | 245 | PDF 29, line 29 |
 | Chapter03 · Rings | 19 | 2 | 72 | PDF 95, line 16 |
 | Chapter04 · Polynomials | 29 | 1 | 171 | PDF 121, line 24 |
-| **Total** | **79** | **6** | **523** | |
+| Chapter05 · Vector spaces and modules | 22 | 1 | 155 | PDF 189, line 18 |
+| **Total** | **101** | **7** | **678** | |
