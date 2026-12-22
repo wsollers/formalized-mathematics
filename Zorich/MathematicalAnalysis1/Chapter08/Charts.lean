@@ -4,6 +4,7 @@ import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
 import Mathlib.Topology.EMetricSpace.BoundedVariation
+import Mathlib.Topology.Algebra.Module.Cardinality
 
 namespace Zorich.MathematicalAnalysis1.Chapter08
 noncomputable section
@@ -62,6 +63,268 @@ theorem exercise_8_7_2_a (u v : ℝ) (h : u∈Ioo 0 π) (j : v∈Ioo (-π) π) :
 theorem exercise_8_7_2_b (u : ℝ) (h : u∈Ioo 0 π) (z : Point n) :
     arccos (cos u)=u ∧ (sin u)⁻¹ • (sin u • z)=z ∧ (sin 0 • z=0) ∧ (sin π • z=0) := by
   exact ⟨arccos_cos h.1.le h.2.le,inv_smul_smul₀ (sin_pos_of_pos_of_lt_pi h.1 h.2).ne' _,by simp,by simp⟩
+
+-- Only the last angle goes round a full circle.
+def sphereAngleBox (n : ℕ) : Set (Fin n → ℝ) :=
+  univ.pi fun index => Ioo (if index.val + 1 = n then -π else 0) π
+
+private theorem angleBox_step (angles : Fin (n+2) → ℝ) :
+    angles ∈ sphereAngleBox (n+2) ↔
+      angles 0 ∈ Ioo 0 π ∧ (fun index : Fin (n+1) => angles index.succ) ∈ sphereAngleBox (n+1) := by
+  simp only [sphereAngleBox, mem_pi, mem_univ, forall_const, Fin.forall_fin_succ,
+    Fin.val_zero, Fin.val_succ, Nat.succ.injEq, Nat.zero_ne_succ, if_false]
+
+private theorem polarPlane (radius : ℝ) (angles : Fin 1 → ℝ) :
+    p522_l04 radius angles = Fin.cons (radius * cos (angles 0))
+      (fun _ : Fin 1 => radius * sin (angles 0)) := by
+  rw [polarCoordinates_split]
+  congr 1
+  funext index
+  simp [p522_l04]
+
+private theorem polarUnique {radius otherRadius : ℝ} {angles otherAngles : Fin (n+1) → ℝ}
+    (positive : 0 < radius) (otherPositive : 0 < otherRadius)
+    (inside : angles ∈ sphereAngleBox (n+1)) (otherInside : otherAngles ∈ sphereAngleBox (n+1))
+    (samePoint : p522_l04 radius angles = p522_l04 otherRadius otherAngles) :
+    radius = otherRadius ∧ angles = otherAngles := by
+  induction n generalizing radius otherRadius with
+  | zero =>
+    rw [polarPlane, polarPlane, Fin.cons_inj] at samePoint
+    have samePair : (radius, angles 0) = (otherRadius, otherAngles 0) := by
+      apply polarCoord.symm.injOn
+      · exact ⟨positive, by simpa using inside 0 (mem_univ _)⟩
+      · exact ⟨otherPositive, by simpa using otherInside 0 (mem_univ _)⟩
+      exact Prod.ext samePoint.1 (congrFun samePoint.2 0)
+    refine ⟨congrArg Prod.fst samePair, ?_⟩
+    funext index
+    rw [Subsingleton.elim index 0]
+    exact congrArg Prod.snd samePair
+  | succ n recoverTail =>
+    obtain ⟨first, remaining⟩ := (angleBox_step angles).mp inside
+    obtain ⟨otherFirst, otherRemaining⟩ := (angleBox_step otherAngles).mp otherInside
+    rw [polarCoordinates_split radius angles, polarCoordinates_split otherRadius otherAngles,
+      Fin.cons_inj] at samePoint
+    obtain ⟨sameTailRadius, sameTail⟩ := recoverTail
+      (mul_pos positive (sin_pos_of_mem_Ioo first))
+      (mul_pos otherPositive (sin_pos_of_mem_Ioo otherFirst)) remaining otherRemaining samePoint.2
+    have samePair : (radius, angles 0) = (otherRadius, otherAngles 0) := by
+      apply polarCoord.symm.injOn
+      · exact ⟨positive, lt_trans (neg_lt_zero.mpr pi_pos) first.1, first.2⟩
+      · exact ⟨otherPositive, lt_trans (neg_lt_zero.mpr pi_pos) otherFirst.1, otherFirst.2⟩
+      exact Prod.ext samePoint.1 sameTailRadius
+    refine ⟨congrArg Prod.fst samePair, ?_⟩
+    funext index
+    cases index using Fin.cases with
+    | zero => exact congrArg Prod.snd samePair
+    | succ index => exact congrFun sameTail index
+
+-- A nonzero last Cartesian coordinate avoids all poles and the azimuth cut.
+private theorem polarRepresentative (point : Fin (n+2) → ℝ)
+    (offCut : point (Fin.last (n+1)) ≠ 0) :
+    ∃ radius : ℝ, 0 < radius ∧ ∃ angles ∈ sphereAngleBox (n+1), p522_l04 radius angles = point := by
+  induction n with
+  | zero =>
+    let pair := (point 0, point (Fin.last 1))
+    have inSource : pair ∈ polarCoord.source := Or.inr offCut
+    obtain ⟨positive, azimuth⟩ := polarCoord.map_source inSource
+    have recovered := polarCoord.left_inv inSource
+    refine ⟨(polarCoord pair).1, positive, fun _ => (polarCoord pair).2, ?_, ?_⟩
+    · intro index _
+      rw [Subsingleton.elim index 0]
+      simpa using (show (polarCoord pair).2 ∈ Ioo (-π) π from azimuth)
+    · rw [polarPlane]
+      funext index
+      cases index using Fin.cases with
+      | zero => exact congrArg Prod.fst recovered
+      | succ index =>
+        rw [Subsingleton.elim index 0, Fin.cons_succ]
+        exact congrArg Prod.snd recovered
+  | succ n representTail =>
+    obtain ⟨tailRadius, tailPositive, tailAngles, tailInside, tailPoint⟩ :=
+      representTail (fun index => point index.succ) offCut
+    let pair := (point 0, tailRadius)
+    have inSource : pair ∈ polarCoord.source := Or.inr tailPositive.ne'
+    obtain ⟨positive, inclination⟩ := polarCoord.map_source inSource
+    have recovered := polarCoord.left_inv inSource
+    have radial : (polarCoord pair).1 * sin (polarCoord pair).2 = tailRadius :=
+      congrArg Prod.snd recovered
+    have firstPositive : 0 < (polarCoord pair).2 := by
+      by_contra! nonpositive
+      exact tailPositive.not_ge (radial ▸ mul_nonpos_of_nonneg_of_nonpos
+        (le_of_lt positive) (sin_nonpos_of_nonpos_of_neg_pi_le nonpositive inclination.1.le))
+    refine ⟨(polarCoord pair).1, positive, Fin.cons (polarCoord pair).2 tailAngles, ?_, ?_⟩
+    · rw [angleBox_step]
+      simpa only [Fin.cons_zero, Fin.cons_succ] using
+        And.intro (show (polarCoord pair).2 ∈ Ioo 0 π from ⟨firstPositive, inclination.2⟩) tailInside
+    · rw [polarCoordinates_split]
+      simp only [Fin.cons_zero, Fin.cons_succ, radial, tailPoint]
+      have horizontal : (polarCoord pair).1 * cos (polarCoord pair).2 = point 0 :=
+        congrArg Prod.fst recovered
+      rw [horizontal]
+      exact Fin.cons_self_tail point
+
+private theorem polarRadiusSquared (radius : ℝ) (angles : Fin n → ℝ) :
+    ∑ index, (p522_l04 radius angles index)^2 = radius^2 := by
+  induction n generalizing radius with
+  | zero => simp [p522_l04, Fin.sum_univ_succ]
+  | succ n tailLength =>
+    rw [polarCoordinates_split, Fin.sum_univ_succ]
+    simp only [Fin.cons_zero, Fin.cons_succ, tailLength]
+    linear_combination radius^2 * sin_sq_add_cos_sq (angles 0)
+
+private theorem maximalAngleBox {larger : Set (Fin (n+1) → ℝ)} (openLarger : IsOpen larger)
+    (extendsBox : sphereAngleBox (n+1) ⊆ larger)
+    (unique : InjOn (p522_l04 (m := n+1) 1) larger) : larger = sphereAngleBox (n+1) := by
+  let closedBox : Set (Fin (n+1) → ℝ) :=
+    univ.pi fun index => Icc (if index.val + 1 = n+1 then -π else 0) π
+  have closed : IsClosed closedBox := isClosed_set_pi fun _ _ => isClosed_Icc
+  have boxInterior : interior closedBox = sphereAngleBox (n+1) := by
+    simp only [closedBox, interior_pi_set finite_univ, interior_Icc, sphereAngleBox]
+  have contained : larger ⊆ closedBox := by
+    intro angles inLarger
+    by_contra outside
+    obtain ⟨intervals, neighborhoods, rectangle⟩ :=
+      isOpen_pi_iff'.mp (openLarger.inter closed.isOpen_compl) angles ⟨inLarger, outside⟩
+    have denseAngles := (countable_range (fun k : ℤ => (k : ℝ) * π)).dense_compl ℝ
+    choose generic avoidsZeros inIntervals using fun index =>
+      denseAngles.exists_mem_open (neighborhoods index).1 ⟨angles index, (neighborhoods index).2⟩
+    have inRectangle := rectangle (show generic ∈ univ.pi intervals from fun i _ => inIntervals i)
+    have offCut : p522_l04 1 generic (Fin.last (n+1)) ≠ 0 := by
+      simp only [p522_l04, Fin.val_last, lt_self_iff_false, dite_false, mul_one, one_mul]
+      exact Finset.prod_ne_zero_iff.mpr fun i _ zeroSine =>
+        avoidsZeros i (Real.sin_eq_zero_iff.mp zeroSine)
+    obtain ⟨radius, positive, canonical, inside, samePoint⟩ :=
+      polarRepresentative (p522_l04 1 generic) offCut
+    have length := polarRadiusSquared radius canonical
+    rw [samePoint, polarRadiusSquared] at length
+    have unitRadius : radius = 1 := by nlinarith
+    subst radius
+    have coincident := unique (extendsBox inside) inRectangle.1 samePoint
+    have inInterior : canonical ∈ interior closedBox := by rwa [boxInterior]
+    exact inRectangle.2 (coincident ▸ interior_subset inInterior)
+  refine Subset.antisymm ?_ extendsBox
+  rw [← boxInterior]
+  exact interior_maximal contained openLarger
+
+private def polarBox (n : ℕ) : Set (Fin (n+1) → ℝ) :=
+  {parameters | 0 < parameters 0 ∧ (fun i : Fin n => parameters i.succ) ∈ sphereAngleBox n}
+
+-- The Jacobian gives local inverses. Uniqueness in the box makes them agree on overlaps.
+private theorem smoothPolarInverse (n : ℕ) :
+    ∃ inverse, definition_8_6_1 ∞ (polarBox (n+1))
+      (polarCoordinates (n+1) '' polarBox (n+1)) (polarCoordinates (n+1)) inverse := by
+  let forward := polarCoordinates (n+1)
+  let domain := polarBox (n+1)
+  let inverse := Function.invFunOn forward domain
+  have openBox : IsOpen (sphereAngleBox (n+1)) :=
+    isOpen_set_pi finite_univ fun _ _ => isOpen_Ioo
+  have openDomain : IsOpen domain :=
+    (isOpen_lt continuous_const (continuous_apply 0)).inter
+      (openBox.preimage (continuous_pi fun i => continuous_apply i.succ))
+  have unique : InjOn forward domain := by
+    intro parameters inside other otherInside samePoint
+    obtain ⟨sameRadius, sameAngles⟩ :=
+      polarUnique (n := n) (angles := fun i => parameters i.succ)
+        (otherAngles := fun i => other i.succ) inside.1 otherInside.1 inside.2 otherInside.2 samePoint
+    funext index
+    cases index using Fin.cases with
+    | zero => exact sameRadius
+    | succ i => exact congrFun sameAngles i
+  have recover : LeftInvOn inverse forward domain := unique.leftInvOn_invFunOn
+  have neighborhood (point) (inImage : point ∈ forward '' domain) (order : ℕ) :
+      ∃ patch ∈ 𝓝 point, patch ⊆ forward '' domain ∧ ContDiffAt ℝ order inverse point := by
+    obtain ⟨parameters, inside, rfl⟩ := inImage
+    have regular : (fderiv ℝ forward parameters).det ≠ 0 := by
+      rw [(p522_l11 (n+1) parameters).1]
+      refine mul_ne_zero (pow_ne_zero _ (ne_of_gt inside.1)) (Finset.prod_ne_zero_iff.mpr ?_)
+      intro index _
+      by_cases last : index.val + 1 = n+1
+      · simp [last]
+      have bounds : parameters index.succ ∈ Ioo 0 π := by
+        simpa only [if_neg last] using inside.2 index (mem_univ _)
+      exact pow_ne_zero _ (sin_pos_of_mem_Ioo bounds).ne'
+    have invertible : (fderiv ℝ forward parameters).IsInvertible :=
+      ⟨(fderiv ℝ forward parameters).toContinuousLinearEquivOfDetNeZero regular, by simp⟩
+    obtain ⟨source, patch, localInverse, _, inPatch, withinDomain, chart, _⟩ :=
+      theorem_8_6_1 (p := order+1) (openDomain.mem_nhds inside)
+        (polarCoordinates_smooth (n+1) (order+1 : ℕ)).contDiffAt (by simp) invertible
+    obtain ⟨_, openPatch, _, localMaps, _, localRight, _, localSmooth⟩ := chart
+    have patchNear := openPatch.mem_nhds inPatch
+    refine ⟨patch, patchNear, fun y hy => ⟨localInverse y, withinDomain (localMaps hy),
+      localRight hy⟩, ?_⟩
+    apply ((localSmooth.contDiffAt patchNear).of_le (by simp)).congr_of_eventuallyEq
+    filter_upwards [patchNear] with y hy
+    exact (congrArg inverse (localRight hy).symm).trans (recover (withinDomain (localMaps hy)))
+  refine ⟨inverse, openDomain, isOpen_iff_mem_nhds.mpr ?_, mapsTo_image _ _,
+    fun _ inImage => Function.invFunOn_mem inImage, recover, fun _ inImage =>
+      Function.invFunOn_eq inImage, (polarCoordinates_smooth _ ∞).contDiffOn, ?_⟩
+  · intro point inImage
+    obtain ⟨patch, near, subset, _⟩ := neighborhood point inImage 0
+    exact mem_of_superset near subset
+  · apply contDiffOn_infty.mpr
+    intro order point inImage
+    obtain ⟨_, _, _, smooth⟩ := neighborhood point inImage order
+    exact smooth.contDiffWithinAt
+
+-- 559:31-40 Supplied proof for (8.117) at unit radius. The image is relatively
+-- open in the sphere, with an inverse that extends smoothly to an ambient open set.
+theorem exercise_8_7_2_b_maximal (n : ℕ) :
+    let sphereMap := p522_l04 (m := n+1) 1
+    let box := sphereAngleBox (n+1)
+    IsOpen box ∧ ContDiff ℝ ∞ sphereMap ∧
+    (∃ patch inverse, IsOpen patch ∧
+      sphereMap '' box = patch ∩ {point | ∑ i, (point i)^2 = (1 : ℝ)} ∧
+      ContDiffOn ℝ ∞ inverse patch ∧ LeftInvOn inverse sphereMap box) ∧
+    (∀ larger, IsOpen larger → box ⊆ larger → InjOn sphereMap larger → larger = box) := by
+  intro sphereMap box
+  obtain ⟨inverse, _, openImage, _, _, recover, _, _, smooth⟩ := smoothPolarInverse n
+  refine ⟨isOpen_set_pi finite_univ fun _ _ => isOpen_Ioo, ?_,
+    ⟨_, fun point i => inverse point i.succ, openImage, ?_, ?_, ?_⟩,
+    fun _ => maximalAngleBox⟩
+  · apply contDiff_pi.mpr
+    intro coordinate
+    unfold sphereMap p522_l04
+    split <;> fun_prop
+  · ext point
+    constructor
+    · rintro ⟨angles, inside, rfl⟩
+      refine ⟨⟨Fin.cons 1 angles, ?_, ?_⟩, ?_⟩
+      · simpa only [polarBox, mem_setOf_eq, Fin.cons_zero, Fin.cons_succ, zero_lt_one,
+          true_and] using inside
+      · simp only [sphereMap, polarCoordinates, Fin.cons_zero, Fin.cons_succ]
+      · simpa only [sphereMap, mem_setOf_eq, one_pow] using polarRadiusSquared 1 angles
+    · rintro ⟨⟨parameters, inside, rfl⟩, unitLength⟩
+      change ∑ i, (p522_l04 (parameters 0) (fun j : Fin (n+1) => parameters j.succ) i)^2 = 1
+        at unitLength
+      rw [polarRadiusSquared] at unitLength
+      have positive : 0 < parameters 0 := inside.1
+      have unitRadius : parameters 0 = 1 := by nlinarith
+      exact ⟨fun j => parameters j.succ, inside.2, by unfold sphereMap polarCoordinates; rw [unitRadius]⟩
+  · intro point inImage
+    apply ContDiffAt.contDiffWithinAt
+    apply contDiffAt_pi.mpr
+    intro index
+    exact (contDiffAt_apply index.succ _).comp point (smooth.contDiffAt (openImage.mem_nhds inImage))
+  · intro angles inside
+    have packed : Fin.cons (α := fun _ : Fin (n+2) => ℝ) 1 angles ∈ polarBox (n+1) := by
+      simpa only [polarBox, mem_setOf_eq, Fin.cons_zero, Fin.cons_succ, zero_lt_one,
+        true_and] using inside
+    have unpacked := recover packed
+    funext index
+    simpa only [sphereMap, polarCoordinates, Fin.cons_zero, Fin.cons_succ] using
+      congrFun unpacked index.succ
+
+-- In three dimensions (8.116) writes the same coordinates in the order x,y,z.
+theorem sphereAngleBox_three (angles : Fin 2 → ℝ) :
+    (angles ∈ sphereAngleBox 2 ↔ angles 0 ∈ Ioo 0 π ∧ angles 1 ∈ Ioo (-π) π) ∧
+    figure_8_6 1 (angles 0) (angles 1) =
+      (p522_l04 1 angles 1, p522_l04 1 angles 2, p522_l04 1 angles 0) := by
+  constructor
+  · simp [sphereAngleBox, Fin.forall_fin_succ]
+  · rw [polarCoordinates_split, polarPlane]
+    rfl
+
+-- 559:41-42 A positive-dimensional compact sphere has no single chart with open nonempty Euclidean image.
 
 -- 559:41-42 A positive-dimensional compact sphere has no single chart with open nonempty Euclidean image.
 theorem exercise_8_7_2_c [NeZero k] (g : sphere (0:Point (k+1)) 1 → Point k) (c : Continuous g) : ¬ IsOpen (Set.range g) := by
@@ -440,6 +703,7 @@ abbrev ProjectGraph := @exercise_8_7_1_b
 abbrev SmoothTransition := @exercise_8_7_1_c
 abbrev SphereSeam := @exercise_8_7_2_a
 abbrev PolarSeamRecursion := @exercise_8_7_2_b
+abbrev MaximalSphereChart := @exercise_8_7_2_b_maximal
 abbrev NoGlobalSphereChart := @exercise_8_7_2_c
 abbrev TwoSphereCharts := @exercise_8_7_2_d
 abbrev GreatCircleDistance := @p559_l45

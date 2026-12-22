@@ -114,6 +114,18 @@ private def packPlane (m : ℕ) : ((ℝ × ℝ) × (Fin m → ℝ)) ≃L[ℝ] (F
   (ContinuousLinearEquiv.prodAssoc ℝ ℝ ℝ (Fin m → ℝ)).trans
     (((ContinuousLinearEquiv.refl ℝ ℝ).prodCongr (packRadius m)).trans (packRadius (m+1)))
 
+theorem polarCoordinates_split (radius : ℝ) (angles : Fin (m+1) → ℝ) :
+    p522_l04 radius angles = Fin.cons (radius * cos (angles 0))
+      (p522_l04 (radius * sin (angles 0)) (fun j : Fin m => angles j.succ)) := by
+  funext coordinate
+  cases coordinate using Fin.cases with
+  | zero => simp [p522_l04]
+  | succ i =>
+    rw [Fin.cons_succ]
+    unfold p522_l04
+    rw [Finset.prod_filter, Fin.prod_univ_succ, Finset.prod_filter]
+    by_cases terminal : i.val < m <;> simp [terminal, mul_assoc]
+
 -- The plane block outputs the first Cartesian coordinate and the new radius.
 -- Packing each block in the same order on both sides preserves the sign.
 private theorem polarCoordinates_step (m : ℕ) :
@@ -122,19 +134,7 @@ private theorem polarCoordinates_step (m : ℕ) :
       (packPlane m ∘ Prod.map polarCoord.symm id ∘ (packPlane m).symm) := by
   funext parameters
   let angles : Fin (m+1) → ℝ := fun j => parameters j.succ
-  have splitCoordinates : p522_l04 (parameters 0) angles =
-      Fin.cons (parameters 0 * cos (angles 0))
-        (p522_l04 (parameters 0 * sin (angles 0)) (fun j : Fin m => angles j.succ)) := by
-    funext coordinate
-    cases coordinate using Fin.cases with
-    | zero => simp [p522_l04]
-    | succ i =>
-      rw [Fin.cons_succ]
-      unfold p522_l04
-      rw [Finset.prod_filter, Fin.prod_univ_succ, Finset.prod_filter]
-      by_cases terminal : i.val < m
-      · simp [terminal, mul_assoc]
-      · simp [terminal, mul_assoc]
+  have splitCoordinates := polarCoordinates_split (parameters 0) angles
   rw [Function.comp_apply, Function.comp_apply, Function.comp_apply]
   change p522_l04 (parameters 0) angles =
     packRadius (m+1) (Prod.map id (polarCoordinates m)

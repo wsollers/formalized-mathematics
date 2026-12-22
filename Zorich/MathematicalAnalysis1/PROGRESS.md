@@ -47,8 +47,8 @@ and links from the two semester review lists.
 | §8.4 Mean values, Taylor expansion and extrema | 474–500 | 101 | 2 | 6 | 109 |
 | §8.5 Implicit functions | 500–518 | 64 | 0 | 2 | 66 |
 | §8.6 Inverses, rank and Morse reduction | 518–537 | 68 | 2 | 7 | 77 |
-| §8.7 Surfaces and constrained extrema | 537–563 | 139 | 4 | 16 | 159 |
-| Chapter 8 | 447–563 | 503 | 16 | 41 | 560 |
+| §8.7 Surfaces and constrained extrema | 537–563 | 140 | 4 | 15 | 159 |
+| Chapter 8 | 447–563 | 504 | 16 | 40 | 560 |
 | Midterms 1: Introduction | 564–565 | 23 | 1 | 0 | 24 |
 | Midterms 2: One-variable differential calculus | 565–568 | 22 | 3 | 3 | 28 |
 | Midterms 3: Integration and several variables | 568–569 | 25 | 6 | 1 | 32 |
@@ -96,7 +96,7 @@ and links from the two semester review lists.
 | §§F.3.5–6 Continuous and higher derivatives | 613–614 | 6 | 0 | 0 | 6 |
 | Problems 4–6 | 614 | 13 | 0 | 0 | 13 |
 | Appendix F | 606–614 | 72 | 1 | 6 | 79 |
-| Cumulative | 22–614 | 3,330 | 216 | 260 | 3,806 |
+| Cumulative | 22–614 | 3,331 | 216 | 259 | 3,806 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -368,7 +368,7 @@ There are no other unfinished proofs recorded for Chapter 7.
 **Chapter 8.** The five exercise lists restart at §8.3.4, §8.4.7, §8.5.5,
 §8.6.6 and §8.7.4. The counts include both hints. The 25 modules cover
 linear maps through the final mechanical interpretation of multipliers.
-Of 41 open records, 30 have a separate obstruction or corrected reading.
+Of 40 open records, 30 have a separate obstruction or corrected reading.
 Examples include the gravity term, signed homogeneity, the radial
 exponent, the index condition for Taylor words, negative masses, the
 image at deficient rank, closed graph endpoints and unsigned distance.
@@ -393,6 +393,12 @@ Theorem 1 supplies local inverses wherever that product is nonzero.
 Exercise 8.6.1 (`exercise_8_6_1`, printed p. 515) reuses the calculation
 with radius and angles separated. Its citation (8.118) gives the answer;
 the underlying transformation is (8.117).
+In §8.7 Exercise 2(a–b) (`exercise_8_7_2_b_maximal`, printed p. 539),
+the supplied proof uses (8.117) at unit radius and (8.118) for regularity.
+Successive planar inversions give uniqueness, so the local smooth inverses
+agree. Every strict open enlargement contains angles outside the closed
+box with no vanishing sine. Their last Cartesian coordinate is nonzero,
+so the same point has a representative in the original box.
 For great-circle distance in §8.7 Exercise 2(e) (`p559_l45`, printed p. 539),
 the supplied proof cuts an arbitrary continuous path at equal increments
 of angular distance from its start. Chord sums give the lower bound in
@@ -416,9 +422,9 @@ the supplied proof adds one coordinate at a time. The determinant ratio
 gives the sign of each new square. This proves sufficiency for leading
 minors, while restriction gives necessity for every principal minor.
 Applying the same argument to the negative matrix gives the second test.
-The remaining nine proof gaps include the minimal-surface variation, coordinate
+The remaining eight proof gaps include the minimal-surface variation, coordinate
 selection and chart assembly for the rank and dependence theorems,
-elementary factorization, the successive Morse pivots, surface and sphere
+elementary factorization, the successive Morse pivots, surface
 chart inverses and the distance Hessian. The
 constrained second-variation test is drafted independently of the full
 rank and Morse normal forms.
@@ -541,15 +547,15 @@ exposition and review links within PDF 22–614, including 27 in F. The
 other four identify the front matter (1–21), references (615–618),
 subject index (619–628) and name index (629–630).
 
-Of the 260 open originals, 217 have both a linked obstruction and a
+Of the 259 open originals, 217 have both a linked obstruction and a
 correction. Five have an obstruction only (`p267_l04`, `exercise_5_7_1_a`,
 `exercise_5_7_4_b`, `exercise_5_7_5_j`, `exercise_8_6_4_e`); one has a
 correction only (`example_8_7_8`). These links do not establish every
 clause of the originals, especially the remaining integration constructions.
 
-The other 37 records concern proofs, missing model assumptions or
+The other 36 records concern proofs, missing model assumptions or
 interpretations. Chapters 1, 2, 3, 5, 6 and 8 contribute 1, 6, 2, 15, 2
-and 11 respectively. Completing a full-rank system in `exercise_8_6_4_c`
+and 10 respectively. Completing a full-rank system in `exercise_8_6_4_c`
 and flattening a regular level in `p540_l33` leave the deficient constant
 rank case and the converse chart problems open.
 
