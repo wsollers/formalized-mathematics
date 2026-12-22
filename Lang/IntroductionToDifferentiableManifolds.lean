@@ -5,3 +5,4 @@ import Lang.IntroductionToDifferentiableManifolds.Chapter03.Tangent
 import Lang.IntroductionToDifferentiableManifolds.Chapter04.IntegralCurves
 import Lang.IntroductionToDifferentiableManifolds.Chapter05.LocalCalculus
 import Lang.IntroductionToDifferentiableManifolds.Chapter06.GraphAndLieGroup
+import Lang.IntroductionToDifferentiableManifolds.Chapter07.Operators

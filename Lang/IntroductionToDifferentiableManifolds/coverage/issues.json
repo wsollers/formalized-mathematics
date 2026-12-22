@@ -2027,6 +2027,258 @@
         7
       ],
       "issue": "Equip the identity leaf with a Lie subgroup structure."
+    },
+    {
+      "id": "chapter07_example_duality",
+      "pdf": [
+        172,
+        172
+      ],
+      "lines": [
+        9,
+        18
+      ],
+      "issue": "Verify Euclidean self-duality and the indefinite examples."
+    },
+    {
+      "id": "chapter07_proposition_1_1",
+      "pdf": [
+        173,
+        174
+      ],
+      "lines": [
+        45,
+        4
+      ],
+      "issue": "Construct fiber metrics using partitions of unity."
+    },
+    {
+      "id": "p175_l18",
+      "pdf": [
+        175,
+        175
+      ],
+      "lines": [
+        18,
+        18
+      ],
+      "issue": "Relate isometric automorphisms to the equation involving the adjoint."
+    },
+    {
+      "id": "p175_l22",
+      "pdf": [
+        175,
+        175
+      ],
+      "lines": [
+        22,
+        30
+      ],
+      "issue": "Prove the topological direct sum decomposition into symmetric and skew parts."
+    },
+    {
+      "id": "chapter07_proposition_2_2",
+      "pdf": [
+        176,
+        176
+      ],
+      "lines": [
+        17,
+        24
+      ],
+      "issue": "Analyze exponentiation of symmetric and skew operators and conjugation."
+    },
+    {
+      "id": "chapter07_proposition_2_3",
+      "pdf": [
+        177,
+        177
+      ],
+      "lines": [
+        4,
+        5
+      ],
+      "issue": "Realize the metric group as a closed submanifold."
+    },
+    {
+      "id": "chapter07_proposition_2_4",
+      "pdf": [
+        177,
+        177
+      ],
+      "lines": [
+        7,
+        14
+      ],
+      "issue": "Prove the smooth global logarithm on positive symmetric operators."
+    },
+    {
+      "id": "chapter07_proposition_2_5",
+      "pdf": [
+        177,
+        177
+      ],
+      "lines": [
+        18,
+        24
+      ],
+      "issue": "Establish the smooth polar decomposition."
+    },
+    {
+      "id": "chapter07_theorem_3_1",
+      "pdf": [
+        179,
+        179
+      ],
+      "lines": [
+        17,
+        28
+      ],
+      "issue": "Relate metric structures to reduction of the bundle group."
+    },
+    {
+      "id": "chapter07_proposition_4_1",
+      "pdf": [
+        182,
+        182
+      ],
+      "lines": [
+        10,
+        17
+      ],
+      "issue": "Produce the fiberwise radial compression isomorphism."
+    },
+    {
+      "id": "chapter07_corollary_4_2",
+      "pdf": [
+        182,
+        182
+      ],
+      "lines": [
+        21,
+        23
+      ],
+      "issue": "Obtain compressibility from a partition of unity."
+    },
+    {
+      "id": "chapter07_proposition_4_3",
+      "pdf": [
+        182,
+        183
+      ],
+      "lines": [
+        33,
+        4
+      ],
+      "issue": "Convert a bundle isomorphism into a metric one by deformation."
+    },
+    {
+      "id": "chapter07_theorem_4_4",
+      "pdf": [
+        183,
+        183
+      ],
+      "lines": [
+        16,
+        24
+      ],
+      "issue": "Compare metric tubular neighborhoods by isotopy."
+    },
+    {
+      "id": "chapter07_theorem_5_1",
+      "pdf": [
+        184,
+        184
+      ],
+      "lines": [
+        7,
+        15
+      ],
+      "issue": "Straighten the function at a nondegenerate critical point."
+    },
+    {
+      "id": "chapter07_theorem_5_2",
+      "pdf": [
+        185,
+        185
+      ],
+      "lines": [
+        1,
+        7
+      ],
+      "issue": "Normalize an invertible symmetric family by a smooth congruence."
+    },
+    {
+      "id": "chapter07_corollary_5_3",
+      "pdf": [
+        185,
+        186
+      ],
+      "lines": [
+        43,
+        3
+      ],
+      "issue": "Derive the signed-square normal form."
+    },
+    {
+      "id": "p187_l19",
+      "pdf": [
+        187,
+        187
+      ],
+      "lines": [
+        19,
+        23
+      ],
+      "issue": "Prove positivity of length distance by the exit estimate."
+    },
+    {
+      "id": "chapter07_proposition_6_1",
+      "pdf": [
+        188,
+        188
+      ],
+      "lines": [
+        2,
+        5
+      ],
+      "issue": "Compare the Riemannian distance topology to the original one."
+    },
+    {
+      "id": "p188_l06",
+      "pdf": [
+        188,
+        188
+      ],
+      "lines": [
+        6,
+        13
+      ],
+      "issue": "Endpoint matching alone allows backtracking; check monotonicity before claiming length invariance."
+    },
+    {
+      "id": "chapter07_theorem_7_1",
+      "pdf": [
+        191,
+        191
+      ],
+      "lines": [
+        7,
+        9
+      ],
+      "issue": "Verify the Hamiltonian field of kinetic energy is a spray."
+    },
+    {
+      "id": "chapter07_proposition_7_2",
+      "pdf": [
+        192,
+        192
+      ],
+      "lines": [
+        21,
+        30
+      ],
+      "issue": "Compute the uniquely determined vertical component of the canonical spray."
     }
   ],
   "exclusions": [

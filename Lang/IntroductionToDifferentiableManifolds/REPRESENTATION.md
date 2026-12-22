@@ -51,3 +51,10 @@ In a graph chart the image fiber at `x` is `Set.range (fun u => (u, A x u))`.
 The criterion is pointwise on the chart, not an assertion that all distributions
 have a global graph. The Lie algebra is the tangent space at the identity;
 `mulInvariantVectorField` transports a vector by left multiplication.
+
+## Chapter07
+
+Represent metric automorphisms by real linear isometric equivalences.
+Symmetry is the inner-product condition on a linear endomorphism. The
+exponential statements apply to complete normed real operator algebras;
+`HasSum` includes convergence, not just a formal series identity.
