@@ -6,3 +6,4 @@ import Schroder.OrderedSets.Chapter05.Constraints
 import Schroder.OrderedSets.Chapter06.Graphs
 import Schroder.OrderedSets.Chapter07.Sums
 import Schroder.OrderedSets.Chapter08.Lattices
+import Schroder.OrderedSets.Chapter09.Truncations
