@@ -20,5 +20,6 @@ last chapter of each block. Imports are collected in the book root.
 | 5 | [Permutation groups](Chapter05/CyclesAndParity.lean) | 110–133 | 13 | 4 | 96 |
 | 6 | [Isomorphisms](Chapter06/Transport.lean) | 137–151 | 10 | 3 | 60 |
 | 7 | [Cosets and Lagrange](Chapter07/IndexAndOrbits.lean) | 153–168 | 10 | 3 | 73 |
-Total: 124 | 32 | 612 (implemented, referenced, open).
-Next: chapter 8, PDF 170.
+| 8 | [External direct products](Chapter08/ProductGroups.lean) | 170–192 | 8 | 1 | 141 |
+Total: 132 | 33 | 753 (implemented, referenced, open).
+Next: chapter 9, PDF 193.
