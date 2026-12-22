@@ -18,6 +18,7 @@ ambiguous. See [source](SOURCE.md), [representation](REPRESENTATION.md),
 | Chapter04 | 164–189 | 11 | 1 | 56 | 164:4 `item_4_1_1` |
 | Chapter05 | 190–217 | 16 | 1 | 59 | 190:4 `item_5_1_1` |
 | Chapter06 | 218–243 | 16 | 2 | 62 | 218:11 `item_6_1_2` |
-| Total | 17–243 | 93 | 9 | 407 | 18:5 `item_1_1_2` |
+| Chapter07 | 244–270 | 19 | 1 | 80 | 244:4 `item_7_1_1` |
+| Total | 17–270 | 112 | 10 | 487 | 18:5 `item_1_1_2` |
 
-Next: PDF 244, Chapter07.
+Next: PDF 271, Chapter08.

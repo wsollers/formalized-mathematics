@@ -76,3 +76,16 @@ at parameter one and polynomial continuation remain separate. Complexity
 is represented by its finite upper cuts; the empty cut family represents
 infinity. The comparison lemma is conditional on a class of families,
 without postulating a universal or optimal interpreter.
+
+## Chapter07 · Gödel’s incompleteness theorem
+
+Numberings and proof codes use the predecessor of a positive integer. A
+translator is implemented on valid codes by a total computable map with
+arbitrary behavior elsewhere. The bridge to the source’s partial translator
+is tracked separately. Expressions are lists, with zero-based positions and
+ordinary (unshifted) length; the empty word is included. Membership in the
+sets of truths and theorems is a metatheoretic predicate on codes. The
+incompleteness implications do not assert arithmetic representability,
+truth, or enumerability of a particular axiom system. Proof cost is encoded
+by a monotone binary predicate meaning that a proof fits the given bound.
+Unboundedly many distinct codes witness the absence of a recursive bound.
