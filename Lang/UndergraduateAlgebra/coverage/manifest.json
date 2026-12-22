@@ -7583,5 +7583,2266 @@
     "mathlib": [],
     "status": "open",
     "issue": "Exercise 9 11: Sylow theory: normalizer iteration. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p095_l16",
+    "kind": "example",
+    "pdf": [
+      95,
+      95
+    ],
+    "printed": [
+      "83",
+      "83"
+    ],
+    "lines": [
+      16,
+      16
+    ],
+    "summary": "Rings and units: integer ring.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p095_l16: rings and units: integer ring. The example still needs its construction and verification."
+  },
+  {
+    "id": "p095_l17",
+    "kind": "example",
+    "pdf": [
+      95,
+      95
+    ],
+    "printed": [
+      "83",
+      "83"
+    ],
+    "lines": [
+      17,
+      18
+    ],
+    "summary": "Rings and units: rational, real and complex rings.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p095_l17: rings and units: rational, real and complex rings. The example still needs its construction and verification."
+  },
+  {
+    "id": "p095_l19",
+    "kind": "example",
+    "pdf": [
+      95,
+      95
+    ],
+    "printed": [
+      "83",
+      "83"
+    ],
+    "lines": [
+      19,
+      21
+    ],
+    "summary": "Rings and units: continuous functions.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p095_l19: rings and units: continuous functions. The example still needs its construction and verification."
+  },
+  {
+    "id": "p096_l11",
+    "kind": "example",
+    "pdf": [
+      96,
+      96
+    ],
+    "printed": [
+      "84",
+      "84"
+    ],
+    "lines": [
+      11,
+      14
+    ],
+    "summary": "Rings and units: endomorphism ring.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p096_l11: rings and units: endomorphism ring. The example still needs its construction and verification."
+  },
+  {
+    "id": "p097_l37",
+    "kind": "example",
+    "pdf": [
+      97,
+      97
+    ],
+    "printed": [
+      "85",
+      "85"
+    ],
+    "lines": [
+      37,
+      38
+    ],
+    "summary": "Rings and units: integer and rational subrings.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p097_l37: rings and units: integer and rational subrings. The example still needs its construction and verification."
+  },
+  {
+    "id": "p098_l04",
+    "kind": "example",
+    "pdf": [
+      98,
+      98
+    ],
+    "printed": [
+      "86",
+      "86"
+    ],
+    "lines": [
+      4,
+      5
+    ],
+    "summary": "Rings and units: differentiable functions.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p098_l04: rings and units: differentiable functions. The example still needs its construction and verification."
+  },
+  {
+    "id": "p098_l06",
+    "kind": "definition",
+    "pdf": [
+      98,
+      98
+    ],
+    "printed": [
+      "86",
+      "86"
+    ],
+    "lines": [
+      6,
+      11
+    ],
+    "summary": "Lang requires a nonzero commutative ring without zero divisors.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": "p098_l06",
+    "alias": "IntegralRing",
+    "mathlib": [
+      "IsDomain"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "p098_l14",
+    "kind": "example",
+    "pdf": [
+      98,
+      98
+    ],
+    "printed": [
+      "86",
+      "86"
+    ],
+    "lines": [
+      14,
+      15
+    ],
+    "summary": "The integers and any field have the domain property.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": "p098_l14",
+    "alias": "IntegerAndFieldDomains",
+    "mathlib": [
+      "IsDomain"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter03_exercise_1_1",
+    "kind": "exercise",
+    "pdf": [
+      98,
+      98
+    ],
+    "printed": [
+      "86",
+      "86"
+    ],
+    "lines": [
+      35,
+      36
+    ],
+    "summary": "Rings and units: rationals localized at a prime.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 1: rings and units: rationals localized at a prime. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_1_2",
+    "kind": "exercise",
+    "pdf": [
+      98,
+      98
+    ],
+    "printed": [
+      "86",
+      "86"
+    ],
+    "lines": [
+      37,
+      38
+    ],
+    "summary": "Rings and units: unit criterion in that ring.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 2: rings and units: unit criterion in that ring. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_1_3",
+    "kind": "exercise",
+    "pdf": [
+      98,
+      98
+    ],
+    "printed": [
+      "86",
+      "86"
+    ],
+    "lines": [
+      39,
+      40
+    ],
+    "summary": "Cancel a nonzero factor on the left.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": "exercise_1_3",
+    "alias": "DomainCancellation",
+    "mathlib": [
+      "mul_left_cancel₀"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter03_exercise_1_4",
+    "kind": "exercise",
+    "pdf": [
+      98,
+      98
+    ],
+    "printed": [
+      "86",
+      "86"
+    ],
+    "lines": [
+      41,
+      42
+    ],
+    "summary": "Multiplication by a nonzero element of a domain is injective.",
+    "dependencies": [
+      "chapter03_exercise_1_3"
+    ],
+    "file": "Chapter03/Rings.lean",
+    "declaration": "exercise_1_4",
+    "alias": "MultiplyInjectively",
+    "mathlib": [],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter03_exercise_1_5",
+    "kind": "exercise",
+    "pdf": [
+      98,
+      98
+    ],
+    "printed": [
+      "86",
+      "86"
+    ],
+    "lines": [
+      43,
+      44
+    ],
+    "summary": "A finite integral ring is a field.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": "exercise_1_5",
+    "alias": "FiniteDomainIsField",
+    "mathlib": [
+      "Finite.isField_of_domain"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter03_exercise_1_6",
+    "kind": "exercise",
+    "pdf": [
+      98,
+      99
+    ],
+    "printed": [
+      "86",
+      "87"
+    ],
+    "lines": [
+      45,
+      3
+    ],
+    "summary": "Rings and units: commutativity of a Boolean ring.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 6: rings and units: commutativity of a Boolean ring. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_1_7",
+    "kind": "exercise",
+    "pdf": [
+      99,
+      99
+    ],
+    "printed": [
+      "87",
+      "87"
+    ],
+    "lines": [
+      4,
+      7
+    ],
+    "summary": "Adding or subtracting a nilpotent from one gives a unit.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": "exercise_1_7",
+    "alias": "NilpotentPerturbations",
+    "mathlib": [
+      "IsNilpotent.isUnit_one_add",
+      "IsNilpotent.isUnit_one_sub"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter03_exercise_1_8",
+    "kind": "exercise",
+    "pdf": [
+      99,
+      99
+    ],
+    "printed": [
+      "87",
+      "87"
+    ],
+    "lines": [
+      8,
+      8
+    ],
+    "summary": "Rings and units: unit group construction.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 8: rings and units: unit group construction. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_1_9",
+    "kind": "exercise",
+    "pdf": [
+      99,
+      99
+    ],
+    "printed": [
+      "87",
+      "87"
+    ],
+    "lines": [
+      9,
+      10
+    ],
+    "summary": "Rings and units: center as subring.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 9: rings and units: center as subring. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_1_10",
+    "kind": "exercise",
+    "pdf": [
+      99,
+      99
+    ],
+    "printed": [
+      "87",
+      "87"
+    ],
+    "lines": [
+      11,
+      13
+    ],
+    "summary": "Rings and units: rational quadratic field.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 10: rings and units: rational quadratic field. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_1_11",
+    "kind": "exercise",
+    "pdf": [
+      99,
+      99
+    ],
+    "printed": [
+      "87",
+      "87"
+    ],
+    "lines": [
+      14,
+      16
+    ],
+    "summary": "Rings and units: integral quadratic subring.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 11: rings and units: integral quadratic subring. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_1_12",
+    "kind": "exercise",
+    "pdf": [
+      99,
+      99
+    ],
+    "printed": [
+      "87",
+      "87"
+    ],
+    "lines": [
+      17,
+      18
+    ],
+    "summary": "Rings and units: Gaussian integers.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 12: rings and units: Gaussian integers. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_1_13",
+    "kind": "exercise",
+    "pdf": [
+      99,
+      99
+    ],
+    "printed": [
+      "87",
+      "87"
+    ],
+    "lines": [
+      19,
+      20
+    ],
+    "summary": "Rings and units: rational complex subfield.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 13: rings and units: rational complex subfield. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_1_14",
+    "kind": "exercise",
+    "pdf": [
+      99,
+      99
+    ],
+    "printed": [
+      "87",
+      "87"
+    ],
+    "lines": [
+      21,
+      28
+    ],
+    "summary": "Rings and units: transport along a bijection.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 14: rings and units: transport along a bijection. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_1_15",
+    "kind": "exercise",
+    "pdf": [
+      99,
+      99
+    ],
+    "printed": [
+      "87",
+      "87"
+    ],
+    "lines": [
+      29,
+      33
+    ],
+    "summary": "Rings and units: nontrivial zero divisors.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 15: rings and units: nontrivial zero divisors. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p100_l04",
+    "kind": "example",
+    "pdf": [
+      100,
+      100
+    ],
+    "printed": [
+      "88",
+      "88"
+    ],
+    "lines": [
+      4,
+      5
+    ],
+    "summary": "Ideals: vanishing functions.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p100_l04: ideals: vanishing functions. The example still needs its construction and verification."
+  },
+  {
+    "id": "p100_l07",
+    "kind": "example",
+    "pdf": [
+      100,
+      100
+    ],
+    "printed": [
+      "88",
+      "88"
+    ],
+    "lines": [
+      7,
+      9
+    ],
+    "summary": "Ideals: even integers.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p100_l07: ideals: even integers. The example still needs its construction and verification."
+  },
+  {
+    "id": "p100_l10",
+    "kind": "example",
+    "pdf": [
+      100,
+      100
+    ],
+    "printed": [
+      "88",
+      "88"
+    ],
+    "lines": [
+      10,
+      13
+    ],
+    "summary": "Ideals: principal left ideals.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p100_l10: ideals: principal left ideals. The example still needs its construction and verification."
+  },
+  {
+    "id": "p100_l29",
+    "kind": "example",
+    "pdf": [
+      100,
+      100
+    ],
+    "printed": [
+      "88",
+      "88"
+    ],
+    "lines": [
+      29,
+      30
+    ],
+    "summary": "Ideals: product of left ideals.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p100_l29: ideals: product of left ideals. The example still needs its construction and verification."
+  },
+  {
+    "id": "p100_l34",
+    "kind": "example",
+    "pdf": [
+      100,
+      100
+    ],
+    "printed": [
+      "88",
+      "88"
+    ],
+    "lines": [
+      34,
+      35
+    ],
+    "summary": "Ideals: sum of left ideals.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p100_l34: ideals: sum of left ideals. The example still needs its construction and verification."
+  },
+  {
+    "id": "p101_l06",
+    "kind": "example",
+    "pdf": [
+      101,
+      101
+    ],
+    "printed": [
+      "89",
+      "89"
+    ],
+    "lines": [
+      6,
+      8
+    ],
+    "summary": "Ideals: right multiples of a left ideal.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p101_l06: ideals: right multiples of a left ideal. The example still needs its construction and verification."
+  },
+  {
+    "id": "p101_l09",
+    "kind": "example",
+    "pdf": [
+      101,
+      101
+    ],
+    "printed": [
+      "89",
+      "89"
+    ],
+    "lines": [
+      9,
+      10
+    ],
+    "summary": "Ideals: integer ideals.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p101_l09: ideals: integer ideals. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter03_exercise_2_1",
+    "kind": "exercise",
+    "pdf": [
+      101,
+      101
+    ],
+    "printed": [
+      "89",
+      "89"
+    ],
+    "lines": [
+      12,
+      12
+    ],
+    "summary": "Only trivial ideals occur in a field.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": "exercise_2_1",
+    "alias": "FieldIdeals",
+    "mathlib": [
+      "Ideal.eq_bot_or_top"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter03_exercise_2_2",
+    "kind": "exercise",
+    "pdf": [
+      101,
+      101
+    ],
+    "printed": [
+      "89",
+      "89"
+    ],
+    "lines": [
+      13,
+      14
+    ],
+    "summary": "Ideals: squares of ideals.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 2: ideals: squares of ideals. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_2_3",
+    "kind": "exercise",
+    "pdf": [
+      101,
+      101
+    ],
+    "printed": [
+      "89",
+      "89"
+    ],
+    "lines": [
+      15,
+      16
+    ],
+    "summary": "Ideals: ideal of the localized integers.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 3: ideals: ideal of the localized integers. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_2_4",
+    "kind": "exercise",
+    "pdf": [
+      101,
+      101
+    ],
+    "printed": [
+      "89",
+      "89"
+    ],
+    "lines": [
+      17,
+      18
+    ],
+    "summary": "Ideals: intersection for left, right and two-sided ideals.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 4: ideals: intersection for left, right and two-sided ideals. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_2_5",
+    "kind": "exercise",
+    "pdf": [
+      101,
+      101
+    ],
+    "printed": [
+      "89",
+      "89"
+    ],
+    "lines": [
+      19,
+      22
+    ],
+    "summary": "The annihilator of one element is a left ideal.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": "exercise_2_5",
+    "alias": "LeftAnnihilator",
+    "mathlib": [
+      "Ideal"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter03_exercise_2_6",
+    "kind": "exercise",
+    "pdf": [
+      101,
+      101
+    ],
+    "printed": [
+      "89",
+      "89"
+    ],
+    "lines": [
+      23,
+      26
+    ],
+    "summary": "Ideals: two-sided annihilator.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 6: ideals: two-sided annihilator. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_2_7_a",
+    "kind": "exercise",
+    "pdf": [
+      101,
+      101
+    ],
+    "printed": [
+      "89",
+      "89"
+    ],
+    "lines": [
+      27,
+      29
+    ],
+    "summary": "An ideal product lies in both factors.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": "exercise_2_7_a",
+    "alias": "ProductInIntersection",
+    "mathlib": [
+      "Ideal.mul_le_inf"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter03_exercise_2_7_b",
+    "kind": "exercise",
+    "pdf": [
+      101,
+      101
+    ],
+    "printed": [
+      "89",
+      "89"
+    ],
+    "lines": [
+      30,
+      33
+    ],
+    "summary": "Ideals: ideal product and intersection (part b).",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 7 b: ideals: ideal product and intersection (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_2_8",
+    "kind": "exercise",
+    "pdf": [
+      101,
+      101
+    ],
+    "printed": [
+      "89",
+      "89"
+    ],
+    "lines": [
+      34,
+      39
+    ],
+    "summary": "Ideals: calculus example.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 8: ideals: calculus example. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_2_9",
+    "kind": "exercise",
+    "pdf": [
+      101,
+      102
+    ],
+    "printed": [
+      "89",
+      "90"
+    ],
+    "lines": [
+      40,
+      3
+    ],
+    "summary": "Ideals: ideal of functions vanishing on a subset.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 9: ideals: ideal of functions vanishing on a subset. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p102_l05",
+    "kind": "definition",
+    "pdf": [
+      102,
+      102
+    ],
+    "printed": [
+      "90",
+      "90"
+    ],
+    "lines": [
+      5,
+      12
+    ],
+    "summary": "Ring maps preserve addition, multiplication and the unit.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": "p102_l05",
+    "alias": "RingHomomorphism",
+    "mathlib": [
+      "RingHom"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "p102_l13",
+    "kind": "claim",
+    "pdf": [
+      102,
+      102
+    ],
+    "printed": [
+      "90",
+      "90"
+    ],
+    "lines": [
+      13,
+      18
+    ],
+    "summary": "The elements sent to zero form a two-sided ideal.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": "p102_l13",
+    "alias": "KernelTwoSided",
+    "mathlib": [
+      "RingHom.ker",
+      "RingHom.mem_ker"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p102_l19",
+    "kind": "example",
+    "pdf": [
+      102,
+      102
+    ],
+    "printed": [
+      "90",
+      "90"
+    ],
+    "lines": [
+      19,
+      22
+    ],
+    "summary": "Ring homomorphisms: point evaluation.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p102_l19: ring homomorphisms: point evaluation. The example still needs its construction and verification."
+  },
+  {
+    "id": "p102_l23",
+    "kind": "example",
+    "pdf": [
+      102,
+      102
+    ],
+    "printed": [
+      "90",
+      "90"
+    ],
+    "lines": [
+      23,
+      24
+    ],
+    "summary": "Ring homomorphisms: function restriction.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p102_l23: ring homomorphisms: function restriction. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter03_theorem_3_1",
+    "kind": "theorem",
+    "pdf": [
+      105,
+      105
+    ],
+    "printed": [
+      "93",
+      "93"
+    ],
+    "lines": [
+      10,
+      15
+    ],
+    "summary": "The quotient by a kernel is isomorphic to the image, compatibly with the map.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": "theorem_3_1",
+    "alias": "QuotientByKernel",
+    "mathlib": [
+      "RingHom.quotientKerEquivRange"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p105_l32",
+    "kind": "example",
+    "pdf": [
+      105,
+      105
+    ],
+    "printed": [
+      "93",
+      "93"
+    ],
+    "lines": [
+      32,
+      35
+    ],
+    "summary": "Ring homomorphisms: residue ring.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p105_l32: ring homomorphisms: residue ring. The example still needs its construction and verification."
+  },
+  {
+    "id": "p105_l36",
+    "kind": "example",
+    "pdf": [
+      105,
+      105
+    ],
+    "printed": [
+      "93",
+      "93"
+    ],
+    "lines": [
+      36,
+      40
+    ],
+    "summary": "Ring homomorphisms: canonical map from integers.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p105_l36: ring homomorphisms: canonical map from integers. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter03_theorem_3_2",
+    "kind": "theorem",
+    "pdf": [
+      107,
+      107
+    ],
+    "printed": [
+      "95",
+      "95"
+    ],
+    "lines": [
+      14,
+      14
+    ],
+    "summary": "Ring homomorphisms: domain characteristic.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 3 2: ring homomorphisms: domain characteristic. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "p107_l39",
+    "kind": "example",
+    "pdf": [
+      107,
+      107
+    ],
+    "printed": [
+      "95",
+      "95"
+    ],
+    "lines": [
+      39,
+      44
+    ],
+    "summary": "Ring homomorphisms: residue units.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p107_l39: ring homomorphisms: residue units. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter03_theorem_3_3",
+    "kind": "theorem",
+    "pdf": [
+      107,
+      107
+    ],
+    "printed": [
+      "95",
+      "95"
+    ],
+    "lines": [
+      45,
+      48
+    ],
+    "summary": "Ring homomorphisms: power automorphism of a cyclic group.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 3 3: ring homomorphisms: power automorphism of a cyclic group. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter03_theorem_3_4",
+    "kind": "theorem",
+    "pdf": [
+      108,
+      108
+    ],
+    "printed": [
+      "96",
+      "96"
+    ],
+    "lines": [
+      42,
+      48
+    ],
+    "summary": "Maximal ideals are prime; domain and field quotients characterize prime and maximal ideals.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": "theorem_3_4",
+    "alias": "PrimeAndMaximalQuotients",
+    "mathlib": [
+      "Ideal.IsMaximal.isPrime",
+      "Ideal.Quotient.isDomain_iff_prime",
+      "Ideal.Quotient.maximal_ideal_iff_isField_quotient"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter03_exercise_3_1",
+    "kind": "exercise",
+    "pdf": [
+      109,
+      109
+    ],
+    "printed": [
+      "97",
+      "97"
+    ],
+    "lines": [
+      10,
+      11
+    ],
+    "summary": "Exhibit a subring with exactly the prescribed image.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": "exercise_3_1",
+    "alias": "ImageSubring",
+    "mathlib": [
+      "RingHom.range"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter03_exercise_3_2",
+    "kind": "exercise",
+    "pdf": [
+      109,
+      109
+    ],
+    "printed": [
+      "97",
+      "97"
+    ],
+    "lines": [
+      12,
+      13
+    ],
+    "summary": "Ring homomorphisms: field maps.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 2: ring homomorphisms: field maps. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_3_3_a",
+    "kind": "exercise",
+    "pdf": [
+      109,
+      109
+    ],
+    "printed": [
+      "97",
+      "97"
+    ],
+    "lines": [
+      14,
+      17
+    ],
+    "summary": "Ring homomorphisms: residue units and Euler counts (part a).",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 3 a: ring homomorphisms: residue units and Euler counts (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_3_3_b",
+    "kind": "exercise",
+    "pdf": [
+      109,
+      109
+    ],
+    "printed": [
+      "97",
+      "97"
+    ],
+    "lines": [
+      18,
+      19
+    ],
+    "summary": "Ring homomorphisms: residue units and Euler counts (part b).",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 3 b: ring homomorphisms: residue units and Euler counts (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_3_4_a",
+    "kind": "exercise",
+    "pdf": [
+      109,
+      109
+    ],
+    "printed": [
+      "97",
+      "97"
+    ],
+    "lines": [
+      20,
+      21
+    ],
+    "summary": "Ring homomorphisms: quotients by an integer (part a).",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 4 a: ring homomorphisms: quotients by an integer (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_3_4_b",
+    "kind": "exercise",
+    "pdf": [
+      109,
+      109
+    ],
+    "printed": [
+      "97",
+      "97"
+    ],
+    "lines": [
+      22,
+      24
+    ],
+    "summary": "Ring homomorphisms: quotients by an integer (part b).",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 4 b: ring homomorphisms: quotients by an integer (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_3_4_c",
+    "kind": "exercise",
+    "pdf": [
+      109,
+      109
+    ],
+    "printed": [
+      "97",
+      "97"
+    ],
+    "lines": [
+      25,
+      25
+    ],
+    "summary": "Ring homomorphisms: quotients by an integer (part c).",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 4 c: ring homomorphisms: quotients by an integer (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_3_5_a",
+    "kind": "exercise",
+    "pdf": [
+      109,
+      109
+    ],
+    "printed": [
+      "97",
+      "97"
+    ],
+    "lines": [
+      26,
+      27
+    ],
+    "summary": "Ring homomorphisms: binomial powers (part a).",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 5 a: ring homomorphisms: binomial powers (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_3_5_b",
+    "kind": "exercise",
+    "pdf": [
+      109,
+      109
+    ],
+    "printed": [
+      "97",
+      "97"
+    ],
+    "lines": [
+      28,
+      30
+    ],
+    "summary": "Ring homomorphisms: binomial powers (part b).",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 5 b: ring homomorphisms: binomial powers (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_3_6",
+    "kind": "exercise",
+    "pdf": [
+      109,
+      109
+    ],
+    "printed": [
+      "97",
+      "97"
+    ],
+    "lines": [
+      31,
+      32
+    ],
+    "summary": "Identity of the cardinality power and the corresponding unit identity.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": "exercise_3_6",
+    "alias": "PowersInFiniteFields",
+    "mathlib": [
+      "FiniteField.pow_card",
+      "FiniteField.pow_card_sub_one_eq_one"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter03_exercise_3_7",
+    "kind": "exercise",
+    "pdf": [
+      109,
+      110
+    ],
+    "printed": [
+      "97",
+      "98"
+    ],
+    "lines": [
+      33,
+      3
+    ],
+    "summary": "Ring homomorphisms: Chinese remainder theorem.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 7: ring homomorphisms: Chinese remainder theorem. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_3_8",
+    "kind": "exercise",
+    "pdf": [
+      110,
+      110
+    ],
+    "printed": [
+      "98",
+      "98"
+    ],
+    "lines": [
+      4,
+      5
+    ],
+    "summary": "Ring homomorphisms: powers of coprime ideals.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 8: ring homomorphisms: powers of coprime ideals. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_3_9",
+    "kind": "exercise",
+    "pdf": [
+      110,
+      110
+    ],
+    "printed": [
+      "98",
+      "98"
+    ],
+    "lines": [
+      6,
+      10
+    ],
+    "summary": "Ring homomorphisms: map between nested quotients.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 9: ring homomorphisms: map between nested quotients. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p110_l09",
+    "kind": "example",
+    "pdf": [
+      110,
+      110
+    ],
+    "printed": [
+      "98",
+      "98"
+    ],
+    "lines": [
+      9,
+      10
+    ],
+    "summary": "Ring homomorphisms: reduction between moduli.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p110_l09: ring homomorphisms: reduction between moduli. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter03_exercise_3_10",
+    "kind": "exercise",
+    "pdf": [
+      110,
+      110
+    ],
+    "printed": [
+      "98",
+      "98"
+    ],
+    "lines": [
+      11,
+      15
+    ],
+    "summary": "Ring homomorphisms: product ring.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 10: ring homomorphisms: product ring. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_3_11",
+    "kind": "exercise",
+    "pdf": [
+      110,
+      110
+    ],
+    "printed": [
+      "98",
+      "98"
+    ],
+    "lines": [
+      16,
+      19
+    ],
+    "summary": "Ring homomorphisms: coordinate criterion.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 11: ring homomorphisms: coordinate criterion. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_3_12_a",
+    "kind": "exercise",
+    "pdf": [
+      110,
+      110
+    ],
+    "printed": [
+      "98",
+      "98"
+    ],
+    "lines": [
+      20,
+      23
+    ],
+    "summary": "Ring homomorphisms: coprime ideal products and intersections (part a).",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 12 a: ring homomorphisms: coprime ideal products and intersections (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_3_12_b",
+    "kind": "exercise",
+    "pdf": [
+      110,
+      110
+    ],
+    "printed": [
+      "98",
+      "98"
+    ],
+    "lines": [
+      24,
+      25
+    ],
+    "summary": "Ring homomorphisms: coprime ideal products and intersections (part b).",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 12 b: ring homomorphisms: coprime ideal products and intersections (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p110_l25",
+    "kind": "example",
+    "pdf": [
+      110,
+      110
+    ],
+    "printed": [
+      "98",
+      "98"
+    ],
+    "lines": [
+      25,
+      30
+    ],
+    "summary": "Ring homomorphisms: coprime integer ideals.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p110_l25: ring homomorphisms: coprime integer ideals. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter03_exercise_3_12_c",
+    "kind": "exercise",
+    "pdf": [
+      110,
+      110
+    ],
+    "printed": [
+      "98",
+      "98"
+    ],
+    "lines": [
+      26,
+      27
+    ],
+    "summary": "Ring homomorphisms: coprime ideal products and intersections (part c).",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 12 c: ring homomorphisms: coprime ideal products and intersections (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_3_12_d",
+    "kind": "exercise",
+    "pdf": [
+      110,
+      110
+    ],
+    "printed": [
+      "98",
+      "98"
+    ],
+    "lines": [
+      28,
+      30
+    ],
+    "summary": "Ring homomorphisms: coprime ideal products and intersections (part d).",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 12 d: ring homomorphisms: coprime ideal products and intersections (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_3_12_e",
+    "kind": "exercise",
+    "pdf": [
+      110,
+      110
+    ],
+    "printed": [
+      "98",
+      "98"
+    ],
+    "lines": [
+      31,
+      34
+    ],
+    "summary": "Ring homomorphisms: coprime ideal products and intersections (part e).",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 12 e: ring homomorphisms: coprime ideal products and intersections (part e). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_3_13_a",
+    "kind": "exercise",
+    "pdf": [
+      110,
+      111
+    ],
+    "printed": [
+      "98",
+      "99"
+    ],
+    "lines": [
+      44,
+      3
+    ],
+    "summary": "Ring homomorphisms: arithmetic functions (part a).",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 13 a: ring homomorphisms: arithmetic functions (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_3_13_b",
+    "kind": "exercise",
+    "pdf": [
+      111,
+      111
+    ],
+    "printed": [
+      "99",
+      "99"
+    ],
+    "lines": [
+      4,
+      7
+    ],
+    "summary": "Ring homomorphisms: arithmetic functions (part b).",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 13 b: ring homomorphisms: arithmetic functions (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_3_13_c",
+    "kind": "exercise",
+    "pdf": [
+      111,
+      111
+    ],
+    "printed": [
+      "99",
+      "99"
+    ],
+    "lines": [
+      8,
+      25
+    ],
+    "summary": "Ring homomorphisms: arithmetic functions (part c).",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 13 c: ring homomorphisms: arithmetic functions (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_3_14",
+    "kind": "exercise",
+    "pdf": [
+      111,
+      111
+    ],
+    "printed": [
+      "99",
+      "99"
+    ],
+    "lines": [
+      26,
+      28
+    ],
+    "summary": "Ring homomorphisms: pullback of an ideal.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 14: ring homomorphisms: pullback of an ideal. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_3_15",
+    "kind": "exercise",
+    "pdf": [
+      111,
+      111
+    ],
+    "printed": [
+      "99",
+      "99"
+    ],
+    "lines": [
+      29,
+      31
+    ],
+    "summary": "Ring homomorphisms: nilradical.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 15: ring homomorphisms: nilradical. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_3_16",
+    "kind": "exercise",
+    "pdf": [
+      111,
+      111
+    ],
+    "printed": [
+      "99",
+      "99"
+    ],
+    "lines": [
+      32,
+      33
+    ],
+    "summary": "Ring homomorphisms: reduced quotient.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 16: ring homomorphisms: reduced quotient. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_3_17",
+    "kind": "exercise",
+    "pdf": [
+      111,
+      111
+    ],
+    "printed": [
+      "99",
+      "99"
+    ],
+    "lines": [
+      34,
+      37
+    ],
+    "summary": "Ring homomorphisms: prime ideals of the integers.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 17: ring homomorphisms: prime ideals of the integers. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_3_18",
+    "kind": "exercise",
+    "pdf": [
+      111,
+      111
+    ],
+    "printed": [
+      "99",
+      "99"
+    ],
+    "lines": [
+      38,
+      40
+    ],
+    "summary": "Maximality implies primality.",
+    "dependencies": [
+      "chapter03_theorem_3_4"
+    ],
+    "file": "Chapter03/Rings.lean",
+    "declaration": "exercise_3_18",
+    "alias": "MaximalImpliesPrime",
+    "mathlib": [],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter03_exercise_3_19_a",
+    "kind": "exercise",
+    "pdf": [
+      111,
+      111
+    ],
+    "printed": [
+      "99",
+      "99"
+    ],
+    "lines": [
+      42,
+      42
+    ],
+    "summary": "Primality is equivalent to the domain property of the quotient.",
+    "dependencies": [
+      "chapter03_theorem_3_4"
+    ],
+    "file": "Chapter03/Rings.lean",
+    "declaration": "exercise_3_19_a",
+    "alias": "DomainQuotient",
+    "mathlib": [],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter03_exercise_3_19_b",
+    "kind": "exercise",
+    "pdf": [
+      111,
+      111
+    ],
+    "printed": [
+      "99",
+      "99"
+    ],
+    "lines": [
+      43,
+      43
+    ],
+    "summary": "Maximality is equivalent to the field property of the quotient.",
+    "dependencies": [
+      "chapter03_theorem_3_4"
+    ],
+    "file": "Chapter03/Rings.lean",
+    "declaration": "exercise_3_19_b",
+    "alias": "FieldQuotient",
+    "mathlib": [],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter03_exercise_3_20",
+    "kind": "exercise",
+    "pdf": [
+      111,
+      111
+    ],
+    "printed": [
+      "99",
+      "99"
+    ],
+    "lines": [
+      44,
+      45
+    ],
+    "summary": "In prime characteristic the p-th power preserves addition.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": "exercise_3_20",
+    "alias": "FrobeniusAddition",
+    "mathlib": [
+      "add_pow_char"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter03_exercise_3_21",
+    "kind": "exercise",
+    "pdf": [
+      111,
+      112
+    ],
+    "printed": [
+      "99",
+      "100"
+    ],
+    "lines": [
+      46,
+      3
+    ],
+    "summary": "Ring homomorphisms: finite field automorphism.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 21: ring homomorphisms: finite field automorphism. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_3_22",
+    "kind": "exercise",
+    "pdf": [
+      112,
+      112
+    ],
+    "printed": [
+      "100",
+      "100"
+    ],
+    "lines": [
+      4,
+      8
+    ],
+    "summary": "Ring homomorphisms: restriction of functions.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 22: ring homomorphisms: restriction of functions. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_3_23",
+    "kind": "exercise",
+    "pdf": [
+      112,
+      112
+    ],
+    "printed": [
+      "100",
+      "100"
+    ],
+    "lines": [
+      9,
+      12
+    ],
+    "summary": "Ring homomorphisms: evaluation quotient and maximality.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 23: ring homomorphisms: evaluation quotient and maximality. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter03_exercise_3_24",
+    "kind": "exercise",
+    "pdf": [
+      112,
+      112
+    ],
+    "printed": [
+      "100",
+      "100"
+    ],
+    "lines": [
+      13,
+      18
+    ],
+    "summary": "The commutator of additive derivations satisfies the Leibniz rule.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": "exercise_3_24",
+    "alias": "CommutatorOfDerivations",
+    "mathlib": [
+      "AddMonoidHom.comp",
+      "map_add"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p112_l19",
+    "kind": "example",
+    "pdf": [
+      112,
+      112
+    ],
+    "printed": [
+      "100",
+      "100"
+    ],
+    "lines": [
+      19,
+      29
+    ],
+    "summary": "Ring homomorphisms: vector fields as derivations.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p112_l19: ring homomorphisms: vector fields as derivations. The example still needs its construction and verification."
+  },
+  {
+    "id": "p113_l10",
+    "kind": "claim",
+    "pdf": [
+      113,
+      114
+    ],
+    "printed": [
+      "101",
+      "102"
+    ],
+    "lines": [
+      10,
+      20
+    ],
+    "summary": "Reconstruct fraction equivalence and the well-defined addition and multiplication on classes.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Reconstruct fraction equivalence and the well-defined addition and multiplication on classes."
+  },
+  {
+    "id": "p115_l14",
+    "kind": "example",
+    "pdf": [
+      115,
+      115
+    ],
+    "printed": [
+      "103",
+      "103"
+    ],
+    "lines": [
+      14,
+      22
+    ],
+    "summary": "Fields of fractions: obstruction to embedding the rational field.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p115_l14: fields of fractions: obstruction to embedding the rational field. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter03_exercise_4_1",
+    "kind": "exercise",
+    "pdf": [
+      116,
+      116
+    ],
+    "printed": [
+      "104",
+      "104"
+    ],
+    "lines": [
+      4,
+      24
+    ],
+    "summary": "A domain embedding extends uniquely to its fraction field.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": "exercise_4_1",
+    "alias": "UniqueFractionFieldExtension",
+    "mathlib": [
+      "IsFractionRing.lift",
+      "IsFractionRing.lift_algebraMap",
+      "IsFractionRing.lift_unique"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter03_exercise_4_2",
+    "kind": "exercise",
+    "pdf": [
+      116,
+      116
+    ],
+    "printed": [
+      "104",
+      "104"
+    ],
+    "lines": [
+      25,
+      27
+    ],
+    "summary": "Fields of fractions: automorphisms of a fraction field.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 2: fields of fractions: automorphisms of a fraction field. A solution with the specified hypotheses and construction is outstanding."
   }
 ]

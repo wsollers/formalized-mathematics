@@ -13,4 +13,5 @@ anchor in each row is a place to resume, not a completion boundary.
 |---|---:|---:|---:|---|
 | Chapter01 · Integers | 14 | 2 | 35 | PDF 14, line 23 |
 | Chapter02 · Groups | 17 | 1 | 245 | PDF 29, line 29 |
-| **Total** | **31** | **3** | **280** | |
+| Chapter03 · Rings | 19 | 2 | 72 | PDF 95, line 16 |
+| **Total** | **50** | **5** | **352** | |

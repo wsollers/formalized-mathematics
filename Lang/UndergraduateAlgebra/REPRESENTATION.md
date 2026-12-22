@@ -24,3 +24,12 @@ Use bundled homomorphisms `G →* H` and equivalences `G ≃* H`.
 `Nat.card` is only interpreted as order for finite groups; the finite-order
 witness is positive. For the subgroup chain `K ≤ H ≤ G`, `K.relIndex H`
 means the index of K in H. The product has coordinatewise multiplication.
+
+## Chapter03
+
+Rings are unital, not necessarily commutative. `Ideal R` is a left
+ideal; quotients require two-sidedness. Lang's integral rings are
+commutative domains. `IsField` states the field property without choosing
+an inverse operation. The kernel and quotient results in §3 are reused in
+exercises 18–19. A fraction field is specified by its universal embedding,
+not by exposing a choice of representatives.

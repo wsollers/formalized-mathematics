@@ -3359,6 +3359,870 @@
         44
       ],
       "issue": "Exercise 9 11: Sylow theory: normalizer iteration. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "p095_l16",
+      "pdf": [
+        95,
+        95
+      ],
+      "lines": [
+        16,
+        16
+      ],
+      "issue": "Example p095_l16: rings and units: integer ring. The example still needs its construction and verification."
+    },
+    {
+      "id": "p095_l17",
+      "pdf": [
+        95,
+        95
+      ],
+      "lines": [
+        17,
+        18
+      ],
+      "issue": "Example p095_l17: rings and units: rational, real and complex rings. The example still needs its construction and verification."
+    },
+    {
+      "id": "p095_l19",
+      "pdf": [
+        95,
+        95
+      ],
+      "lines": [
+        19,
+        21
+      ],
+      "issue": "Example p095_l19: rings and units: continuous functions. The example still needs its construction and verification."
+    },
+    {
+      "id": "p096_l11",
+      "pdf": [
+        96,
+        96
+      ],
+      "lines": [
+        11,
+        14
+      ],
+      "issue": "Example p096_l11: rings and units: endomorphism ring. The example still needs its construction and verification."
+    },
+    {
+      "id": "p097_l37",
+      "pdf": [
+        97,
+        97
+      ],
+      "lines": [
+        37,
+        38
+      ],
+      "issue": "Example p097_l37: rings and units: integer and rational subrings. The example still needs its construction and verification."
+    },
+    {
+      "id": "p098_l04",
+      "pdf": [
+        98,
+        98
+      ],
+      "lines": [
+        4,
+        5
+      ],
+      "issue": "Example p098_l04: rings and units: differentiable functions. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter03_exercise_1_1",
+      "pdf": [
+        98,
+        98
+      ],
+      "lines": [
+        35,
+        36
+      ],
+      "issue": "Exercise 1 1: rings and units: rationals localized at a prime. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_1_2",
+      "pdf": [
+        98,
+        98
+      ],
+      "lines": [
+        37,
+        38
+      ],
+      "issue": "Exercise 1 2: rings and units: unit criterion in that ring. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_1_6",
+      "pdf": [
+        98,
+        99
+      ],
+      "lines": [
+        45,
+        3
+      ],
+      "issue": "Exercise 1 6: rings and units: commutativity of a Boolean ring. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_1_8",
+      "pdf": [
+        99,
+        99
+      ],
+      "lines": [
+        8,
+        8
+      ],
+      "issue": "Exercise 1 8: rings and units: unit group construction. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_1_9",
+      "pdf": [
+        99,
+        99
+      ],
+      "lines": [
+        9,
+        10
+      ],
+      "issue": "Exercise 1 9: rings and units: center as subring. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_1_10",
+      "pdf": [
+        99,
+        99
+      ],
+      "lines": [
+        11,
+        13
+      ],
+      "issue": "Exercise 1 10: rings and units: rational quadratic field. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_1_11",
+      "pdf": [
+        99,
+        99
+      ],
+      "lines": [
+        14,
+        16
+      ],
+      "issue": "Exercise 1 11: rings and units: integral quadratic subring. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_1_12",
+      "pdf": [
+        99,
+        99
+      ],
+      "lines": [
+        17,
+        18
+      ],
+      "issue": "Exercise 1 12: rings and units: Gaussian integers. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_1_13",
+      "pdf": [
+        99,
+        99
+      ],
+      "lines": [
+        19,
+        20
+      ],
+      "issue": "Exercise 1 13: rings and units: rational complex subfield. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_1_14",
+      "pdf": [
+        99,
+        99
+      ],
+      "lines": [
+        21,
+        28
+      ],
+      "issue": "Exercise 1 14: rings and units: transport along a bijection. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_1_15",
+      "pdf": [
+        99,
+        99
+      ],
+      "lines": [
+        29,
+        33
+      ],
+      "issue": "Exercise 1 15: rings and units: nontrivial zero divisors. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "p100_l04",
+      "pdf": [
+        100,
+        100
+      ],
+      "lines": [
+        4,
+        5
+      ],
+      "issue": "Example p100_l04: ideals: vanishing functions. The example still needs its construction and verification."
+    },
+    {
+      "id": "p100_l07",
+      "pdf": [
+        100,
+        100
+      ],
+      "lines": [
+        7,
+        9
+      ],
+      "issue": "Example p100_l07: ideals: even integers. The example still needs its construction and verification."
+    },
+    {
+      "id": "p100_l10",
+      "pdf": [
+        100,
+        100
+      ],
+      "lines": [
+        10,
+        13
+      ],
+      "issue": "Example p100_l10: ideals: principal left ideals. The example still needs its construction and verification."
+    },
+    {
+      "id": "p100_l29",
+      "pdf": [
+        100,
+        100
+      ],
+      "lines": [
+        29,
+        30
+      ],
+      "issue": "Example p100_l29: ideals: product of left ideals. The example still needs its construction and verification."
+    },
+    {
+      "id": "p100_l34",
+      "pdf": [
+        100,
+        100
+      ],
+      "lines": [
+        34,
+        35
+      ],
+      "issue": "Example p100_l34: ideals: sum of left ideals. The example still needs its construction and verification."
+    },
+    {
+      "id": "p101_l06",
+      "pdf": [
+        101,
+        101
+      ],
+      "lines": [
+        6,
+        8
+      ],
+      "issue": "Example p101_l06: ideals: right multiples of a left ideal. The example still needs its construction and verification."
+    },
+    {
+      "id": "p101_l09",
+      "pdf": [
+        101,
+        101
+      ],
+      "lines": [
+        9,
+        10
+      ],
+      "issue": "Example p101_l09: ideals: integer ideals. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter03_exercise_2_2",
+      "pdf": [
+        101,
+        101
+      ],
+      "lines": [
+        13,
+        14
+      ],
+      "issue": "Exercise 2 2: ideals: squares of ideals. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_2_3",
+      "pdf": [
+        101,
+        101
+      ],
+      "lines": [
+        15,
+        16
+      ],
+      "issue": "Exercise 2 3: ideals: ideal of the localized integers. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_2_4",
+      "pdf": [
+        101,
+        101
+      ],
+      "lines": [
+        17,
+        18
+      ],
+      "issue": "Exercise 2 4: ideals: intersection for left, right and two-sided ideals. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_2_6",
+      "pdf": [
+        101,
+        101
+      ],
+      "lines": [
+        23,
+        26
+      ],
+      "issue": "Exercise 2 6: ideals: two-sided annihilator. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_2_7_b",
+      "pdf": [
+        101,
+        101
+      ],
+      "lines": [
+        30,
+        33
+      ],
+      "issue": "Exercise 2 7 b: ideals: ideal product and intersection (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_2_8",
+      "pdf": [
+        101,
+        101
+      ],
+      "lines": [
+        34,
+        39
+      ],
+      "issue": "Exercise 2 8: ideals: calculus example. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_2_9",
+      "pdf": [
+        101,
+        102
+      ],
+      "lines": [
+        40,
+        3
+      ],
+      "issue": "Exercise 2 9: ideals: ideal of functions vanishing on a subset. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "p102_l19",
+      "pdf": [
+        102,
+        102
+      ],
+      "lines": [
+        19,
+        22
+      ],
+      "issue": "Example p102_l19: ring homomorphisms: point evaluation. The example still needs its construction and verification."
+    },
+    {
+      "id": "p102_l23",
+      "pdf": [
+        102,
+        102
+      ],
+      "lines": [
+        23,
+        24
+      ],
+      "issue": "Example p102_l23: ring homomorphisms: function restriction. The example still needs its construction and verification."
+    },
+    {
+      "id": "p105_l32",
+      "pdf": [
+        105,
+        105
+      ],
+      "lines": [
+        32,
+        35
+      ],
+      "issue": "Example p105_l32: ring homomorphisms: residue ring. The example still needs its construction and verification."
+    },
+    {
+      "id": "p105_l36",
+      "pdf": [
+        105,
+        105
+      ],
+      "lines": [
+        36,
+        40
+      ],
+      "issue": "Example p105_l36: ring homomorphisms: canonical map from integers. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter03_theorem_3_2",
+      "pdf": [
+        107,
+        107
+      ],
+      "lines": [
+        14,
+        14
+      ],
+      "issue": "Theorem 3 2: ring homomorphisms: domain characteristic. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "p107_l39",
+      "pdf": [
+        107,
+        107
+      ],
+      "lines": [
+        39,
+        44
+      ],
+      "issue": "Example p107_l39: ring homomorphisms: residue units. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter03_theorem_3_3",
+      "pdf": [
+        107,
+        107
+      ],
+      "lines": [
+        45,
+        48
+      ],
+      "issue": "Theorem 3 3: ring homomorphisms: power automorphism of a cyclic group. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter03_exercise_3_2",
+      "pdf": [
+        109,
+        109
+      ],
+      "lines": [
+        12,
+        13
+      ],
+      "issue": "Exercise 3 2: ring homomorphisms: field maps. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_3_3_a",
+      "pdf": [
+        109,
+        109
+      ],
+      "lines": [
+        14,
+        17
+      ],
+      "issue": "Exercise 3 3 a: ring homomorphisms: residue units and Euler counts (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_3_3_b",
+      "pdf": [
+        109,
+        109
+      ],
+      "lines": [
+        18,
+        19
+      ],
+      "issue": "Exercise 3 3 b: ring homomorphisms: residue units and Euler counts (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_3_4_a",
+      "pdf": [
+        109,
+        109
+      ],
+      "lines": [
+        20,
+        21
+      ],
+      "issue": "Exercise 3 4 a: ring homomorphisms: quotients by an integer (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_3_4_b",
+      "pdf": [
+        109,
+        109
+      ],
+      "lines": [
+        22,
+        24
+      ],
+      "issue": "Exercise 3 4 b: ring homomorphisms: quotients by an integer (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_3_4_c",
+      "pdf": [
+        109,
+        109
+      ],
+      "lines": [
+        25,
+        25
+      ],
+      "issue": "Exercise 3 4 c: ring homomorphisms: quotients by an integer (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_3_5_a",
+      "pdf": [
+        109,
+        109
+      ],
+      "lines": [
+        26,
+        27
+      ],
+      "issue": "Exercise 3 5 a: ring homomorphisms: binomial powers (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_3_5_b",
+      "pdf": [
+        109,
+        109
+      ],
+      "lines": [
+        28,
+        30
+      ],
+      "issue": "Exercise 3 5 b: ring homomorphisms: binomial powers (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_3_7",
+      "pdf": [
+        109,
+        110
+      ],
+      "lines": [
+        33,
+        3
+      ],
+      "issue": "Exercise 3 7: ring homomorphisms: Chinese remainder theorem. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_3_8",
+      "pdf": [
+        110,
+        110
+      ],
+      "lines": [
+        4,
+        5
+      ],
+      "issue": "Exercise 3 8: ring homomorphisms: powers of coprime ideals. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_3_9",
+      "pdf": [
+        110,
+        110
+      ],
+      "lines": [
+        6,
+        10
+      ],
+      "issue": "Exercise 3 9: ring homomorphisms: map between nested quotients. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "p110_l09",
+      "pdf": [
+        110,
+        110
+      ],
+      "lines": [
+        9,
+        10
+      ],
+      "issue": "Example p110_l09: ring homomorphisms: reduction between moduli. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter03_exercise_3_10",
+      "pdf": [
+        110,
+        110
+      ],
+      "lines": [
+        11,
+        15
+      ],
+      "issue": "Exercise 3 10: ring homomorphisms: product ring. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_3_11",
+      "pdf": [
+        110,
+        110
+      ],
+      "lines": [
+        16,
+        19
+      ],
+      "issue": "Exercise 3 11: ring homomorphisms: coordinate criterion. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_3_12_a",
+      "pdf": [
+        110,
+        110
+      ],
+      "lines": [
+        20,
+        23
+      ],
+      "issue": "Exercise 3 12 a: ring homomorphisms: coprime ideal products and intersections (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_3_12_b",
+      "pdf": [
+        110,
+        110
+      ],
+      "lines": [
+        24,
+        25
+      ],
+      "issue": "Exercise 3 12 b: ring homomorphisms: coprime ideal products and intersections (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "p110_l25",
+      "pdf": [
+        110,
+        110
+      ],
+      "lines": [
+        25,
+        30
+      ],
+      "issue": "Example p110_l25: ring homomorphisms: coprime integer ideals. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter03_exercise_3_12_c",
+      "pdf": [
+        110,
+        110
+      ],
+      "lines": [
+        26,
+        27
+      ],
+      "issue": "Exercise 3 12 c: ring homomorphisms: coprime ideal products and intersections (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_3_12_d",
+      "pdf": [
+        110,
+        110
+      ],
+      "lines": [
+        28,
+        30
+      ],
+      "issue": "Exercise 3 12 d: ring homomorphisms: coprime ideal products and intersections (part d). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_3_12_e",
+      "pdf": [
+        110,
+        110
+      ],
+      "lines": [
+        31,
+        34
+      ],
+      "issue": "Exercise 3 12 e: ring homomorphisms: coprime ideal products and intersections (part e). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_3_13_a",
+      "pdf": [
+        110,
+        111
+      ],
+      "lines": [
+        44,
+        3
+      ],
+      "issue": "Exercise 3 13 a: ring homomorphisms: arithmetic functions (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_3_13_b",
+      "pdf": [
+        111,
+        111
+      ],
+      "lines": [
+        4,
+        7
+      ],
+      "issue": "Exercise 3 13 b: ring homomorphisms: arithmetic functions (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_3_13_c",
+      "pdf": [
+        111,
+        111
+      ],
+      "lines": [
+        8,
+        25
+      ],
+      "issue": "Exercise 3 13 c: ring homomorphisms: arithmetic functions (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_3_14",
+      "pdf": [
+        111,
+        111
+      ],
+      "lines": [
+        26,
+        28
+      ],
+      "issue": "Exercise 3 14: ring homomorphisms: pullback of an ideal. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_3_15",
+      "pdf": [
+        111,
+        111
+      ],
+      "lines": [
+        29,
+        31
+      ],
+      "issue": "Exercise 3 15: ring homomorphisms: nilradical. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_3_16",
+      "pdf": [
+        111,
+        111
+      ],
+      "lines": [
+        32,
+        33
+      ],
+      "issue": "Exercise 3 16: ring homomorphisms: reduced quotient. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_3_17",
+      "pdf": [
+        111,
+        111
+      ],
+      "lines": [
+        34,
+        37
+      ],
+      "issue": "Exercise 3 17: ring homomorphisms: prime ideals of the integers. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_3_21",
+      "pdf": [
+        111,
+        112
+      ],
+      "lines": [
+        46,
+        3
+      ],
+      "issue": "Exercise 3 21: ring homomorphisms: finite field automorphism. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_3_22",
+      "pdf": [
+        112,
+        112
+      ],
+      "lines": [
+        4,
+        8
+      ],
+      "issue": "Exercise 3 22: ring homomorphisms: restriction of functions. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter03_exercise_3_23",
+      "pdf": [
+        112,
+        112
+      ],
+      "lines": [
+        9,
+        12
+      ],
+      "issue": "Exercise 3 23: ring homomorphisms: evaluation quotient and maximality. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "p112_l19",
+      "pdf": [
+        112,
+        112
+      ],
+      "lines": [
+        19,
+        29
+      ],
+      "issue": "Example p112_l19: ring homomorphisms: vector fields as derivations. The example still needs its construction and verification."
+    },
+    {
+      "id": "p113_l10",
+      "pdf": [
+        113,
+        114
+      ],
+      "lines": [
+        10,
+        20
+      ],
+      "issue": "Reconstruct fraction equivalence and the well-defined addition and multiplication on classes."
+    },
+    {
+      "id": "p115_l14",
+      "pdf": [
+        115,
+        115
+      ],
+      "lines": [
+        14,
+        22
+      ],
+      "issue": "Example p115_l14: fields of fractions: obstruction to embedding the rational field. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter03_exercise_4_2",
+      "pdf": [
+        116,
+        116
+      ],
+      "lines": [
+        25,
+        27
+      ],
+      "issue": "Exercise 4 2: fields of fractions: automorphisms of a fraction field. A solution with the specified hypotheses and construction is outstanding."
     }
   ],
   "exclusions": [
