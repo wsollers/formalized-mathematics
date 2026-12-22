@@ -14,9 +14,10 @@ A dot is a numbered text item, a hyphen a chapter problem. Letters suffix
 subparts. `pNNN_lNN` locates an unnumbered item. Italic keyword groups are
 term anchors, not assertions of distinct concepts. Page-level `_prose`
 records explicitly retain residual unnumbered claims, diagrams, proof steps,
-examples, roman lists and any unseparated subclaims for individual review.
-Source text extraction loses symbols. Selected formulas were checked in
-private renders, not every page. No claim of exhaustive item-level review.
+examples and any unseparated subclaims for individual review.
+A `_clause` suffix separates individually located Roman list items,
+conditions and proof steps from term anchors. Source text extraction loses
+symbols. Selected formulas were checked in private renders, not every page. No claim of exhaustive item-level review.
 
 | Unit | PDF | Printed |
 |---|---:|---:|
@@ -45,3 +46,4 @@ private renders, not every page. No claim of exhaustive item-level review.
 | Appendix A: Review of Topology | 614–634 | 596–616 |
 | Appendix B: Review of Linear Algebra | 635–659 | 617–641 |
 | Appendix C: Review of Calculus | 660–680 | 642–662 |
+| Appendix D: Review of Differential Equations | 681–692 | 663–674 |

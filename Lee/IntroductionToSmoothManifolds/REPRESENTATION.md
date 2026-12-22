@@ -9,8 +9,10 @@ A map already bundled with its laws supplies data, not a proof of existence.
 The comparison with local extension through a boundary is not implicit:
 `ContMDiff` uses derivatives within the model. Remaining bridges are open.
 See `coverage/manifest.json` for individual source coordinates and Mathlib
-names. Dependencies identify local declarations, explicit source links and
-component obligations; they are not a transitive proof graph.
+names. Dependencies identify local declarations, earlier source links and
+component obligations. `cross_references` preserves pointers to later
+examples and problems or a parallel open statement, without making those
+references proof prerequisites.
 
 ## 1 Smooth Manifolds
 
@@ -199,3 +201,14 @@ on a functional, not division in a ring of operators. Use `ContDiffOn`
 for the assertions on a specified open set; C.30 does not require that set
 to be convex. A contraction factor is a nonnegative real strictly below one.
 
+## Appendix D: Review of Differential Equations
+
+`J` is the common time interval containing the initial time. Trajectories
+can be extended arbitrarily away from `J`; `HasDerivAt` is used at its
+interior points. D.4 needs no global Lipschitz constant: apply the compact
+restriction theorem on the union of the two trajectories over the closed
+segment between the comparison times. D.1(b) and D.6(b) only need one
+continuous derivative. The latter uses time as an additional state variable.
+For D.7(a,b) the inequalities specify the connected regular domain containing
+zero. The seven calculations verify the displayed candidates and the given
+initial data; no claim about maximality is implicit in a derivative formula.
