@@ -1,0 +1,14 @@
+# Reading the Lean statements
+
+The namespace `Aluffi.AlgebraChapter0.ChapterNN` records the chapter. The source ID is
+the declaration name; each PascalCase name is a direct abbreviation. Types model
+ambient sets, `Set` models subsets, `⊆` permits equality, and `Equiv` bundles an
+invertible function. Cardinality and dimension hypotheses are separate from the
+choice of index type. Mathlib class instances carry the operations and their laws;
+reusing a definition does not count as a proof of its consequences. Source and
+library dependencies are listed separately. Definitions living in a different
+universe or representation need a comparison before using a stronger statement.
+
+## I · FunctionsAndMorphisms
+
+Sets as objects become types, not a single universal set. `Equivalence` concerns a supplied relation; `Quotient` has the same equality rule as the class presentation. The nonempty-source assumption for extending an inverse off the image is kept in Proposition 2.1. For arbitrary categories `f ≫ g` reads as the book’s composition in reverse written order. Hom universes and object universes need not agree.

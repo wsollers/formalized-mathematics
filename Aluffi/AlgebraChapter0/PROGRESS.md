@@ -1,0 +1,16 @@
+# Algebra: Chapter 0 · source pass
+
+`Aluffi.lean` imports `Aluffi.AlgebraChapter0` for the default CI discovery path.
+Lean was not run locally. All proof scripts remain **unverified**. Implemented
+counts completed draft statements and proofs, referenced counts direct reuse,
+and open counts unresolved records, not a count of independent theorems.
+Part anchors, selected hints and residual prose windows are included. No theorem
+is claimed for an open item. See [the ledger](coverage/manifest.json) and
+[the gap list](coverage/issues.json) for locations, status and dependencies.
+
+| Chapter | PDF | Module | Implemented | Referenced | Open |
+|---|---:|---|---:|---:|---:|
+| I | 24–63 | [FunctionsAndMorphisms](Chapter01/FunctionsAndMorphisms.lean) | 16 | 3 | 84 |
+| **Total** | |  | 16 | 3 | 84 |
+
+Next: chapter II, PDF 64.
