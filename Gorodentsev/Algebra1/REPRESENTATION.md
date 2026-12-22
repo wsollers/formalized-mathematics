@@ -64,3 +64,7 @@ The free group lift retains the actual homomorphism and uniqueness. Group order 
 ## 14 · Torsion
 
 Torsion over a domain means annihilation by a nonzero scalar. `Submodule.torsion` uses non-zero-divisors, identified with nonzero elements here. Free-module rank is cardinal-valued, and the inequality in a finite-rank ambient module uses `finrank`.
+
+## 15 · Eigenvectors
+
+An operator lives in `Module.End`. Spectrum in the base field means eigenvalues, not a list with algebraic multiplicities. Existence over an algebraically closed field needs a nonzero space. Distinct eigenvalues are witnessed by an injective indexing function.

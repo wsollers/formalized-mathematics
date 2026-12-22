@@ -24,6 +24,7 @@ is claimed for an open item. See [the ledger](coverage/manifest.json) and
 | 12 | 295–323 | [Groups](Chapter12/Groups.lean) | 7 | 1 | 156 |
 | 13 | 324–349 | [GroupPresentations](Chapter13/GroupPresentations.lean) | 7 | 0 | 87 |
 | 14 | 350–375 | [Torsion](Chapter14/Torsion.lean) | 4 | 1 | 130 |
-| **Total** | |  | 98 | 15 | 1629 |
+| 15 | 376–401 | [Eigenvectors](Chapter15/Eigenvectors.lean) | 5 | 4 | 137 |
+| **Total** | |  | 103 | 19 | 1766 |
 
-Next: chapter 15, PDF 376.
+Next: chapter 16, PDF 402.
