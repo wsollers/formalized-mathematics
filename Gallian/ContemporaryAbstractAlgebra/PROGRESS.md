@@ -32,5 +32,6 @@ last chapter of each block. Imports are collected in the book root.
 | 17 | [Factorization of polynomials](Chapter17/Irreducibility.lean) | 320–335 | 6 | 3 | 71 |
 | 18 | [Divisibility in integral domains](Chapter18/PrimeElements.lean) | 337–357 | 10 | 4 | 83 |
 | 19 | [Vector spaces](Chapter19/BasesAndDimension.lean) | 360–366 | 10 | 7 | 31 |
-Total: 234 | 60 | 1671 (implemented, referenced, open).
-Next: chapter 20, PDF 369.
+| 20 | [Extension fields](Chapter20/SplittingAndMultiplicity.lean) | 369–383 | 7 | 5 | 54 |
+Total: 241 | 65 | 1725 (implemented, referenced, open).
+Next: chapter 21, PDF 385.
