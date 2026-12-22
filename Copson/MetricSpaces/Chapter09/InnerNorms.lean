@@ -12,7 +12,7 @@ variable {K E : Type*} [RCLike K] [AddCommGroup E] [Module K E]
 include laws
 
 theorem p145_l24 (x : E) : pairing x x = ((DiagonalNorm pairing x ^ 2 : ℝ) : ℂ) := by
-  ext
+  apply Complex.ext
   · exact (Real.sq_sqrt (laws.nonnegative x)).symm
   · exact diagonalImaginaryPart laws x
 abbrev DiagonalIsSquaredNorm := @p145_l24
@@ -87,8 +87,9 @@ abbrev ComplexModulusEstimate := @p145_l30_corrected
 theorem p145_l31 {E : Type*} [AddCommGroup E] [Module ℂ E] {pairing : E → E → ℂ}
     (laws : IsInnerForm (RingHom.id ℂ) pairing) (x y : E) :
     DiagonalNorm pairing (x + y) ≤ DiagonalNorm pairing x + DiagonalNorm pairing y := by
-  apply le_of_sq_le_sq _ (add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
-  exact (p145_l29 laws x y).trans ((p145_l30_corrected laws x y).trans_eq (by ring))
+  refine le_of_sq_le_sq ?_ ?_
+  · exact (p145_l29 laws x y).trans ((p145_l30_corrected laws x y).trans_eq (by ring))
+  · exact add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
 abbrev ComplexInnerTriangle := @p145_l31
 
 theorem p145_l31_real {E : Type*} [AddCommGroup E] [Module ℝ E] {pairing : E → E → ℂ}
@@ -99,9 +100,10 @@ theorem p145_l31_real {E : Type*} [AddCommGroup E] [Module ℝ E] {pairing : E �
     apply le_of_sq_le_sq _ (by positivity)
     rw [mul_pow, Real.sq_sqrt (laws.nonnegative _), Real.sq_sqrt (laws.nonnegative _)]
     exact p145_l12_real laws x y
-  apply le_of_sq_le_sq _ (add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
-  rw [p145_l28 laws]
-  linarith
+  refine le_of_sq_le_sq ?_ ?_
+  · rw [p145_l28 laws]
+    linarith
+  · exact add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
 abbrev RealInnerTriangleByRealPart := @p145_l31_real
 
 theorem p146_l02 {E : Type*} [AddCommGroup E] [Module ℂ E] {pairing : E → E → ℂ}

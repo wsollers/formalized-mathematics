@@ -107,8 +107,8 @@ theorem p257_l12 : IsRankBasis ({(1,0),(0,1)} : Set (ℤ × ℤ)) := by
     have h := hi.inl_union_inr hi
     change LinearIndepOn ℤ id
       (LinearMap.inl ℤ ℤ ℤ '' {1} ∪ LinearMap.inr ℤ ℤ ℤ '' {1}) at h
-    simpa [IntegralIndependence, definition_a_5_2, LinearMap.inl_apply,
-      LinearMap.inr_apply] using h
+    simpa only [IntegralIndependence, definition_a_5_2, Set.image_singleton,
+      LinearMap.inl_apply, LinearMap.inr_apply, Set.singleton_union] using h
 abbrev IntegerPlaneBasis := p257_l12
 
 theorem p257_l14 (s : Set (ZMod 2)) : IsRankBasis s ↔ s = ∅ := emptyBasisOfFinite _ s
@@ -144,25 +144,31 @@ theorem p257_l19 (A : Type) [AddCommGroup A] : ∃ s : Set A, IsRankBasis s := b
   exact ⟨s, by simpa using hs, hi⟩
 abbrev ExistenceOfRankBasis := p257_l19
 
+private lemma finrankOfSpanningMultiples {R : Type} [CommRing R] [IsDomain R]
+    [Module R G] [Module.Finite R G] (N : Submodule R G)
+    (hN : ∀ x : G, ∃ k : R, k ≠ 0 ∧ k • x ∈ N) :
+    Module.finrank R G = Module.finrank R N := by
+  have hz : Module.finrank R (G ⧸ N) = 0 := by
+    apply Module.finrank_eq_zero_iff_isTorsion.mpr
+    intro q
+    obtain ⟨x, rfl⟩ := N.mkQ_surjective q
+    obtain ⟨k, hk, h⟩ := hN x
+    refine ⟨⟨k, mem_nonZeroDivisors_of_ne_zero hk⟩, ?_⟩
+    change k • N.mkQ x = 0
+    rw [← map_smul, mkQ_apply, Submodule.Quotient.mk_eq_zero]
+    exact h
+  rw [← N.finrank_quotient_add_finrank, hz, zero_add]
+
 theorem p257_l21 [Module.Finite ℤ G] {s : Set G} (hs : IsRankBasis s) :
     s.Finite ∧ IntegralRank G = Nat.card s := by
   classical
   have hi : LinearIndepOn ℤ id s := hs.2
   letI : Finite s := hi.linearIndependent_restrict.finite
   letI := Fintype.ofFinite s
-  have hz : Module.finrank ℤ (G ⧸ span ℤ s) = 0 := by
-    apply Module.finrank_eq_zero_iff_isTorsion.mpr
-    intro q
-    obtain ⟨x, rfl⟩ := (span ℤ s).mkQ_surjective q
-    obtain ⟨k, hk, h⟩ := hs.1 x
-    refine ⟨⟨k, mem_nonZeroDivisors_of_ne_zero hk⟩, ?_⟩
-    change k • (span ℤ s).mkQ x = 0
-    rw [← map_smul, mkQ_apply, Submodule.Quotient.mk_eq_zero]
-    exact h
   refine ⟨Set.toFinite _, ?_⟩
-  have he := Submodule.finrank_quotient_add_finrank (span ℤ s)
-  rw [hz, zero_add, finrank_span_set_eq_card hi] at he
-  simpa [IntegralRank, definition_a_6, Nat.card_eq_fintype_card] using he.symm
+  have he := finrankOfSpanningMultiples (span ℤ s) hs.1
+  simpa [IntegralRank, definition_a_6, Nat.card_eq_fintype_card] using
+    he.trans (finrank_span_set_eq_card hi)
 abbrev RankCountsBasis := @p257_l21
 
 theorem theorem_a_7 [Module.Finite ℤ G] {s t : Set G}

@@ -47,7 +47,7 @@ def exercise_4_4_80_sum_homeomorph (X Y Z : Type*) [TopologicalSpace X] [Topolog
   continuous_invFun := by
     apply ContinuousMap.continuous_compactOpen.mpr
     intro K hK U hU
-    have he : {p : C(X,Z) × C(Y,Z) | MapsTo (splitSum.symm p) K U} =
+    have he : {p : C(X,Z) × C(Y,Z) | MapsTo (splitSum.invFun p) K U} =
         p080_l23 (Sum.inl ⁻¹' K) U ×ˢ p080_l23 (Sum.inr ⁻¹' K) U := by
       ext p
       constructor

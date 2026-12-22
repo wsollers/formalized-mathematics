@@ -69,8 +69,10 @@ private theorem lineSpaceT2 (K : Type*) [RCLike K] (n : ℕ) :
     apply hq.isCoinducing.isOpen_preimage.mp
     let shift (a : Kˣ) (p : P) : P :=
       ⟨(a : K) • p.val,smul_ne_zero a.ne_zero p.property⟩
-    have hc (a : Kˣ) : Continuous (shift a) :=
-      (continuous_const.smul continuous_subtype_val).subtype_mk _
+    have hc (a : Kˣ) : Continuous (shift a) := by
+      unfold shift
+      apply Continuous.subtype_mk
+      exact continuous_subtype_val.const_smul (a : K)
     have he : q ⁻¹' (q '' U) = ⋃ a : Kˣ, shift a ⁻¹' U := by
       ext p
       constructor

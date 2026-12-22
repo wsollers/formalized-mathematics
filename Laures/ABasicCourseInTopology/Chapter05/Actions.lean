@@ -87,7 +87,9 @@ abbrev TrivialAction := @definition_5_1_7
 
 theorem example_5_1_6_abelian {A : Type*} [CommGroup A] :
     definition_5_1_7 (fun g x : A => g*x*g⁻¹) :=
-  fun g x => by rw [mul_comm g, mul_inv_cancel_right]
+  fun g x => by
+    change g * x * g⁻¹ = x
+    rw [mul_comm g, mul_inv_cancel_right]
 abbrev AbelianConjugation := @example_5_1_6_abelian
 
 def forgetHomeo (e : X ≃ₜ X) : C(X,X) := ⟨e, e.continuous⟩
@@ -134,10 +136,9 @@ theorem theorem_5_1_8 (X : Type*) [TopologicalSpace X] [CompactSpace X] [T2Space
       definition_5_1_4_left (fun (e : X ≃ₜ X) x => e x) := by
   have hc : Continuous (forgetHomeo (X := X)) := continuous_induced_dom
   have htop : IsTopologicalGroup (X ≃ₜ X) := by
-    constructor
-    · exact ⟨autContinuous.mpr (Chapter04.corollary_4_4_10.comp (hc.prodMap hc))⟩
-    · constructor
-      apply autContinuous.mpr
+    refine { continuous_mul := ?_, continuous_inv := ?_ }
+    · exact autContinuous.mpr (Chapter04.corollary_4_4_10.comp (hc.prodMap hc))
+    · apply autContinuous.mpr
       refine ContinuousMap.continuous_compactOpen.mpr fun K hK U hU => ?_
       change IsOpen {e : X ≃ₜ X | MapsTo e.symm K U}
       simp_rw [p095_l31]

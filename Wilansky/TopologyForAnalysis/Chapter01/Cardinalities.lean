@@ -20,9 +20,11 @@ theorem p025_l15 (X : Type*) : Countable X ↔ Finite X ∨ CountablyInfinite X 
     rcases finite_or_infinite X with finite | infinite
     · exact Or.inl finite
     · exact Or.inr (inferInstance : Nonempty (X ≃ ℕ+))
-  · rintro (finite | ⟨enumeration⟩)
+  · rintro (finite | countablyInfinite)
     · infer_instance
-    · exact enumeration.injective.countable
+    · change Nonempty (X ≃ ℕ+) at countablyInfinite
+      obtain ⟨enumeration⟩ := countablyInfinite
+      exact enumeration.injective.countable
 abbrev CountableDichotomy := p025_l15
 
 theorem p025_l16 (X : Type*) : Uncountable X ↔ ¬Countable X :=
@@ -48,7 +50,7 @@ theorem problem_1_2_103 {X : Type*} {list : ℕ+ → X} (exhaustive : Surjective
     Countable X := exhaustive.countable
 abbrev CountableByEnumeration := @problem_1_2_103
 
-theorem problem_1_2_104 : ∃ blocks : ℕ+ → Set ℕ+, (⋃ i, blocks i) = univ ∧
+theorem problem_1_2_104 : ∃ blocks : ℕ+ → Set ℕ+, (⋃ i, blocks i) = Set.univ ∧
     (∀ i, (blocks i).Infinite) ∧ Pairwise (fun i j => Disjoint (blocks i) (blocks j)) := by
   let pair : ℕ+ × ℕ+ ≃ ℕ+ := Classical.choice inferInstance
   refine ⟨fun i => range (fun j => pair (i, j)), ?_, ?_, ?_⟩
@@ -115,7 +117,7 @@ abbrev PowerSetStrictlyLarger := problem_1_2_203
 
 theorem problem_1_2_204_counterexample :
     Nonempty ((Unit × Unit) ≃ Unit) ∧ ¬(Infinite Unit ∨ IsEmpty Unit) := by
-  refine ⟨⟨Equiv.equivOfSubsingletonOfSubsingleton Prod.fst (fun x => (x, x))⟩, ?_⟩
+  refine ⟨⟨subsingletonProdSelfEquiv⟩, ?_⟩
   rintro (infinite | empty)
   · exact infinite.not_finite inferInstance
   · exact empty.false ()
@@ -136,7 +138,7 @@ theorem problem_1_2_204_corrected (X : Type*) :
   · rintro (infinite | small)
     · apply Cardinal.eq.mp
       rw [← Cardinal.mul_def, Cardinal.mul_eq_self (aleph0_le_mk X)]
-    · exact ⟨Equiv.equivOfSubsingletonOfSubsingleton Prod.fst (fun x => (x, x))⟩
+    · exact ⟨subsingletonProdSelfEquiv⟩
 abbrev SquareBijectionCriterion := problem_1_2_204_corrected
 
 theorem problem_1_2_205_size : #(Equiv.Perm ℕ+) = 2 ^ #ℕ+ := mk_perm_eq_two_power

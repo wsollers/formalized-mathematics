@@ -50,7 +50,9 @@ theorem example_2_2_1 (X : Type*) : IsMetric (discreteDistance (X := X)) := by
     · subst x; simp [discreteDistance]
     by_cases right : y = z
     · subst z; simp [discreteDistance]
-    by_cases equal : x = z <;> norm_num [discreteDistance, left, right, equal]
+    unfold discreteDistance
+    rw [if_neg left, if_neg right]
+    split <;> norm_num
   · simp [discreteDistance, different]
 abbrev DiscreteMetricLaw := example_2_2_1
 
@@ -139,8 +141,9 @@ theorem p033_l45 (point : RealSpace 2) :
     point ∈ UnitSphere 1 ↔ point 0 ^ 2 + point 1 ^ 2 = 1 := by
   change dist point 0 = 1 ↔ _
   rw [dist_zero_right]
-  have square := EuclideanSpace.real_norm_sq_eq point
-  rw [Fin.sum_univ_two] at square
+  have square : ‖point‖ ^ 2 = point 0 ^ 2 + point 1 ^ 2 :=
+    (EuclideanSpace.real_norm_sq_eq (n := Fin 2) point).trans
+      (Fin.sum_univ_two (fun i : Fin 2 => point i ^ 2))
   constructor <;> intro equality <;> nlinarith [norm_nonneg point]
 abbrev PlaneCircleEquation := p033_l45
 
@@ -204,8 +207,10 @@ theorem example_2_2_7 :
     let height := fun point : RealSpace 3 => point 2
     letI := asSpace (pullbackLaw height)
     (∀ x y : RealSpace 3, dist x y = |(x-y) 2|) ∧ Isometry height ∧ ¬ IsometryInto height := by
-  intro height space
-  refine ⟨fun x y => Real.dist_eq _ _, isometry_iff_dist_eq.2 (fun _ _ => rfl), ?_⟩
+  intro height
+  letI := asSpace (pullbackLaw height)
+  refine ⟨fun x y => Real.dist_eq (height x) (height y),
+    isometry_iff_dist_eq.2 (fun _ _ => rfl), ?_⟩
   intro embedding
   have same : triple 0 0 0 = triple 1 0 0 := embedding.1 rfl
   have impossible : (0 : ℝ) = 1 := congrArg (fun point : RealSpace 3 => point 0) same

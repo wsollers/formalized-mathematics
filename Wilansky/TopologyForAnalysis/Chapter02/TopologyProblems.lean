@@ -1,5 +1,6 @@
 import Wilansky.TopologyForAnalysis.Chapter02.OpenFamilies
 import Mathlib.Data.Set.Countable
+import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import Mathlib.Tactic.Tauto
 
 noncomputable section
@@ -61,7 +62,9 @@ theorem problem_2_1_4 :
     ¬ IsTopology ({∅, {0}, {1}, univ} : Set (Set (Fin 3))) := by
   intro topology
   have included : ({ {0}, {1} } : Set (Set (Fin 3))) ⊆ {∅, {0}, {1}, univ} := by
-    simp
+    intro U member
+    simp only [mem_insert_iff, mem_singleton_iff] at member ⊢
+    tauto
   have member := topology.2.2.2 _ included (insert_nonempty _ _)
   simp only [sUnion_insert, sUnion_singleton, mem_insert_iff, mem_singleton_iff] at member
   rcases member with equal | equal | equal | equal
@@ -110,8 +113,9 @@ theorem problem_2_1_5_a :
     rintro x ⟨left, right⟩
     obtain ⟨a, belowA, rayA⟩ := (rayCriterion U).1 first x left
     obtain ⟨b, belowB, rayB⟩ := (rayCriterion V).1 second x right
-    exact ⟨max a b, max_lt belowA belowB, fun y above =>
-      ⟨rayA (lt_of_le_of_lt (le_max_left _ _) above), rayB (lt_of_le_of_lt (le_max_right _ _) above)⟩⟩
+    exact ⟨max a b, max_lt belowA belowB, subset_inter
+      ((Ioi_subset_Ioi (le_max_left a b)).trans rayA)
+      ((Ioi_subset_Ioi (le_max_right a b)).trans rayB)⟩
   · intro parts included _
     apply (rayCriterion _).2
     rintro x ⟨U, member, inside⟩
@@ -127,17 +131,18 @@ theorem problem_2_1_5_b :
     ext x
     constructor
     · rintro ⟨_, ⟨a, positive,rfl⟩, above⟩
-      exact lt_of_lt_of_le positive above
-    · exact fun positive => ⟨Ici x, ⟨x,positive,rfl⟩, le_rfl⟩
+      exact mem_Ioi.mpr ((mem_Ioi.mp positive).trans_le (mem_Ici.mp above))
+    · exact fun positive => ⟨Ici x, ⟨x,positive,rfl⟩, mem_Ici.mpr le_rfl⟩
   have member := topology.2.2.2 parts (by
     rintro _ ⟨a, _, rfl⟩
-    exact .inr (.inr ⟨a,rfl⟩)) ⟨Ici 1, 1, one_pos, rfl⟩
+    exact .inr (.inr ⟨a,rfl⟩)) ⟨Ici 1, 1, mem_Ioi.mpr one_pos, rfl⟩
   rw [union] at member
   rcases member with empty | whole | ⟨a,equal⟩
   · exact (nonempty_Ioi _).ne_empty empty
   · simpa using Set.ext_iff.mp whole 0
-  · have positive : 0 < a := (Set.ext_iff.mp equal a).2 le_rfl
-    have impossible : a ≤ a/2 := (Set.ext_iff.mp equal _).1 (half_pos positive)
+  · have positive : 0 < a := mem_Ioi.mp ((Set.ext_iff.mp equal a).2 (mem_Ici.mpr le_rfl))
+    have impossible : a ≤ a/2 :=
+      mem_Ici.mp ((Set.ext_iff.mp equal _).1 (mem_Ioi.mpr (half_pos positive)))
     linarith
 abbrev ClosedUpperRaysFail := problem_2_1_5_b
 

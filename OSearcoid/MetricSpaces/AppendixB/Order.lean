@@ -1,4 +1,5 @@
 import OSearcoid.MetricSpaces.AppendixB.Sets
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Data.PNat.Find
 import Mathlib.Data.PNat.Interval
 import Mathlib.Data.Real.Basic
@@ -43,8 +44,7 @@ variable [LinearOrder X] {S : Set X} {x y : X}
 theorem definition_b_6_3_bounds (_inhabited : S.Nonempty) :
     (x ∈ lowerBounds S ↔ ∀ a ∈ S, x ≤ a) ∧
     (x ∈ upperBounds S ↔ ∀ a ∈ S, a ≤ x) :=
-  ⟨⟨fun bound _ => bound, fun bound a => bound a⟩,
-    ⟨fun bound _ => bound, fun bound a => bound a⟩⟩
+  ⟨mem_lowerBounds, mem_upperBounds⟩
 abbrev LowerAndUpperBounds := @definition_b_6_3_bounds
 
 theorem definition_b_6_3 (_inhabited : S.Nonempty) :
@@ -120,7 +120,7 @@ theorem p272_l22 : WellOrderedByMinima ℕ+ ∧ EnumerativelyOrdered ℕ+ := by
 abbrev CountingOrderHasMinimaAndBoundedMaxima := p272_l22
 
 theorem theorem_b_6_8 : OrderCompleteForNonemptyBoundedSets ℝ :=
-  fun S inhabited bounded => ⟨sSup S, isLUB_csSup inhabited bounded⟩
+  fun _ inhabited bounded => Real.exists_isLUB inhabited bounded
 abbrev RealOrderCompleteness := theorem_b_6_8
 
 end OSearcoid.MetricSpaces.AppendixB

@@ -57,11 +57,13 @@ theorem p020_l25 : range signs = {(-1 : ℝ), 1} ∧
     · rintro ⟨n, rfl⟩
       by_cases h : n % 2 = 0
       · exact Or.inl (by simpa only [show 2*(n/2) = n by omega] using he (n/2))
-      · exact Or.inr (by simpa only [show 2*(n/2)+1 = n by omega] using ho (n/2))
+      · exact Or.inr (mem_singleton_iff.mpr (by
+          simpa only [show 2*(n/2)+1 = n by omega] using ho (n/2)))
     · rintro (rfl | hx)
       · exact ⟨0, he 0⟩
       · exact ⟨1, (ho 0).trans (mem_singleton_iff.mp hx).symm⟩
-  refine ⟨hr, ?_, by rw [hr, (finite_insert _ (finite_singleton _)).isClosed.closure_eq]⟩
+  have hc : IsClosed ({(-1 : ℝ), 1} : Set ℝ) := (Set.Finite.insert _ (finite_singleton _)).isClosed
+  refine ⟨hr, ?_, by rw [hr, hc.closure_eq]⟩
   ext x
   exact clusterPair (u := signs) (a := -1) (b := 1)
     (by simp only [he]; exact tendsto_const_nhds)
@@ -152,7 +154,7 @@ theorem p021_l29 : (1/4 : ℝ) ∈ closure (range repeats) ∧
     rw [p020_l29.1]
     exact ⟨3, by norm_num [reciprocal]⟩
   refine ⟨subset_closure h, fun hc => ?_, fun _ => 1/4, fun _ => h, tendsto_const_nhds.mapClusterPt⟩
-  have he : (1/4 : ℝ) ∈ {(1 : ℝ), 0} := by rw [← p020_l29.2]; exact hc
+  have he : (1/4 : ℝ) ∈ ({1, 0} : Set ℝ) := by rw [← p020_l29.2]; exact hc
   norm_num at he
 abbrev QuarterDistinguishesLimits := p021_l29
 

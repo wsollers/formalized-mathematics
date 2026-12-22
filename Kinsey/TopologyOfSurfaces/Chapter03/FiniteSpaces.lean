@@ -43,8 +43,8 @@ theorem figure_3_1 :
       intro z
       cases x <;> cases y <;> cases z <;> simp_all
     · rintro (rfl | rfl | ⟨x,hx,rfl⟩)
-      · exact isOpen_empty
-      · exact isOpen_univ
+      · exact @isOpen_empty Bool (pairSpace p)
+      · exact @isOpen_univ Bool (pairSpace p)
       · intro a b ha h
         exact (ha ((mem_singleton_iff.mp h).symm ▸ hx)).elim
   refine ⟨spec, fun t => ?_⟩
@@ -70,7 +70,12 @@ theorem figure_3_1 :
       intro e
       have hx := eq_univ_iff_forall.mp e (!x)
       cases x <;> simp at hx
-    simp [hne]
+    constructor
+    · exact fun hx => Or.inr (Or.inr ⟨x, hx, rfl⟩)
+    · rintro (he | hu | ⟨y, hy, he⟩)
+      · exact (singleton_ne_empty x he).elim
+      · exact (hne hu).elim
+      · exact (singleton_eq_singleton_iff.mp he).symm ▸ hy
 
 abbrev TwoPointTopologies := figure_3_1
 

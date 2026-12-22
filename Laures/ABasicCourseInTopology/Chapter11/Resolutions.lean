@@ -12,7 +12,7 @@ abbrev SpacePieces (diagram : SimplicialObject TopCat.{u}) :=
   Σ degree : SimplexCategory, (diagram.obj (op degree)) × GeometricSimplex degree.len
 
 inductive SpaceRelation (diagram : SimplicialObject TopCat.{u}) :
-    SpacePieces diagram → SpacePieces diagram → Prop
+    SpacePieces diagram → SpacePieces diagram → Prop where
   | move {source target : SimplexCategory} (arrow : source ⟶ target)
       (label : diagram.obj (op target)) (weights : GeometricSimplex source.len) :
       SpaceRelation diagram ⟨source, diagram.map arrow.op label, weights⟩
@@ -28,22 +28,29 @@ def constantDiagram (X : Type u) [TopologicalSpace X] : SimplicialObject TopCat.
 
 def p242_l04 (X : Type u) [TopologicalSpace X] :
     SpaceRealization (constantDiagram X) ≃ₜ X where
-  toFun := Quot.lift (fun piece => piece.2.1) (by intro _ _ related; cases related; rfl)
+  toFun := Quot.lift (fun piece : SpacePieces (constantDiagram X) => piece.2.1)
+    (by intro _ _ related; cases related; rfl)
   invFun point := Quot.mk _ ⟨⦋0⦌, point, stdSimplex.vertex 0⟩
   left_inv point := by
     induction point using Quot.ind with
     | _ piece =>
       obtain ⟨degree, label, weights⟩ := piece
-      have move := Quot.sound (SpaceRelation.move (constantDiagram X)
-        (SimplexCategory.const degree ⦋0⦌ 0) label weights)
-      rw [Subsingleton.elim (stdSimplex.map _ weights)
-        (stdSimplex.vertex (0 : Fin 1))] at move
+      let collapse := SimplexCategory.const degree ⦋0⦌ 0
+      have move := Quot.sound (SpaceRelation.move (constantDiagram X) collapse label weights)
+      rw [Subsingleton.elim (stdSimplex.map collapse.toOrderHom weights)
+        (stdSimplex.vertex (0 : Fin 1) : GeometricSimplex 0)] at move
       exact move.symm
   right_inv _ := rfl
-  continuous_toFun := isQuotientMap_quot_mk.continuous_iff.mpr
-    (continuous_sigma (fun _ => continuous_fst))
-  continuous_invFun := continuous_quot_mk.comp
-    (continuous_sigmaMk.comp (continuous_id.prodMk continuous_const))
+  continuous_toFun := by
+    apply (isQuotientMap_quot_mk (r := SpaceRelation (constantDiagram X))).continuous_iff.mpr
+    apply continuous_sigma
+    intro degree
+    change Continuous (fun pair : X × GeometricSimplex degree.len => pair.1)
+    exact continuous_fst
+  continuous_invFun := by
+    apply (continuous_quot_mk (r := SpaceRelation (constantDiagram X))).comp'
+    apply (continuous_sigmaMk (i := ⦋0⦌)).comp'
+    exact continuous_id'.prodMk continuous_const
 abbrev RealizationOfConstantSpace := p242_l04
 
 abbrev FiberTuples (projection : C(U,X)) (n : ℕ) :=
@@ -54,8 +61,11 @@ def p241_l19 (projection : C(U,X)) : SimplicialObject TopCat.{u} where
   map restriction := TopCat.ofHom {
     toFun := fun tuple => ⟨tuple.val ∘ restriction.unop.toOrderHom,
       fun first second => tuple.property _ _⟩
-    continuous_toFun := (continuous_pi fun index =>
-      (continuous_apply _).comp continuous_subtype_val).subtype_mk _ }
+    continuous_toFun := by
+      apply Continuous.subtype_mk
+      apply continuous_pi
+      intro index
+      exact (continuous_apply (restriction.unop.toOrderHom index)).comp continuous_subtype_val }
   map_id _ := rfl
   map_comp _ _ := rfl
 abbrev FiberResolution := @p241_l19
@@ -67,11 +77,17 @@ def p241_l22 (projection : C(U,X)) : FiberTuples projection 1 ≃ₜ DoubleFiber
   toFun tuple := ⟨(tuple.val 0, tuple.val 1), tuple.property _ _⟩
   invFun pair := ⟨![pair.val.1, pair.val.2], by
     intro first second
-    fin_cases first <;> fin_cases second <;> first | rfl | exact pair.property | exact pair.property.symm⟩
+    fin_cases first <;> fin_cases second
+    · rfl
+    · exact pair.property
+    · exact pair.property.symm
+    · rfl⟩
   left_inv tuple := by apply Subtype.ext; funext index; fin_cases index <;> rfl
   right_inv _ := rfl
-  continuous_toFun := (((continuous_apply 0).comp continuous_subtype_val).prodMk
-    ((continuous_apply 1).comp continuous_subtype_val)).subtype_mk _
+  continuous_toFun := by
+    apply Continuous.subtype_mk
+    exact ((continuous_apply (0 : Fin 2)).comp continuous_subtype_val).prodMk
+      ((continuous_apply (1 : Fin 2)).comp continuous_subtype_val)
   continuous_invFun := by
     apply Continuous.subtype_mk
     apply continuous_pi
@@ -92,10 +108,12 @@ theorem p241_l25 (relation : Setoid U) (first second : U) :
 abbrev RecoverRelationByProjection := @p241_l25
 
 def p241_l36 (projection : C(U,X)) : FiberResolution projection ⟶ constantDiagram X where
-  app degree := TopCat.ofHom ⟨fun tuple => projection (tuple.val 0),
-    projection.continuous.comp ((continuous_apply _).comp continuous_subtype_val)⟩
+  app degree := TopCat.ofHom ⟨fun tuple : FiberTuples projection degree.unop.len =>
+    projection (tuple.val 0), projection.continuous.comp
+      ((continuous_apply (0 : Fin (degree.unop.len + 1))).comp continuous_subtype_val)⟩
   naturality source target restriction := by
-    ext tuple
+    refine ConcreteCategory.hom_ext _ _ fun tuple => ?_
+    change FiberTuples projection source.unop.len at tuple
     exact tuple.property (restriction.unop.toOrderHom 0) 0
 abbrev ResolutionAugmentation := @p241_l36
 
@@ -113,28 +131,35 @@ def p242_l12 (U : Type u) [TopologicalSpace U] :
     FiberResolution (ContinuousMap.id U) ≅ constantDiagram U where
   hom := ResolutionAugmentation _
   inv := {
-    app degree := TopCat.ofHom ⟨fun point => ⟨fun _ => point, fun _ _ => rfl⟩,
-      (continuous_pi fun _ => continuous_id).subtype_mk _⟩
+    app degree := TopCat.ofHom ⟨fun point : U =>
+      (⟨fun _ => point, fun _ _ => rfl⟩ : FiberTuples (ContinuousMap.id U) degree.unop.len),
+      by apply Continuous.subtype_mk; exact continuous_pi fun _ => continuous_id⟩
     naturality := by intros; rfl }
   hom_inv_id := by
     apply NatTrans.ext
     funext degree
-    ext tuple : 1
+    refine ConcreteCategory.hom_ext _ _ fun tuple => ?_
+    change FiberTuples (ContinuousMap.id U) degree.unop.len at tuple
     exact Subtype.ext (funext (fun index => tuple.property 0 index))
   inv_hom_id := by apply NatTrans.ext; rfl
 abbrev IdentityResolution := p242_l12
 
 def p242_l15 (U : Type u) [TopologicalSpace U] :
     SpaceRealization (FiberResolution (ContinuousMap.id U)) ≃ₜ U where
-  toFun := Quot.lift (fun piece => piece.2.1.val 0) (by
+  toFun := Quot.lift (fun piece : SpacePieces (FiberResolution (ContinuousMap.id U)) =>
+    (piece.2.1 : FiberTuples (ContinuousMap.id U) piece.1.len).val 0) (by
     intro left right related
     cases related with
-    | move arrow tuple weights => exact tuple.property _ _)
-  invFun point := Quot.mk _ ⟨⦋0⦌, ⟨fun _ => point, fun _ _ => rfl⟩, stdSimplex.vertex 0⟩
+    | @move source target arrow tuple weights =>
+      change FiberTuples (ContinuousMap.id U) target.len at tuple
+      exact tuple.property (arrow.toOrderHom 0) 0)
+  invFun point := Quot.mk _ ⟨⦋0⦌,
+    (⟨fun _ => point, fun _ _ => rfl⟩ : FiberTuples (ContinuousMap.id U) 0), stdSimplex.vertex 0⟩
   left_inv point := by
     induction point using Quot.ind with
     | _ piece =>
       obtain ⟨degree, tuple, weights⟩ := piece
+      change FiberTuples (ContinuousMap.id U) degree.len at tuple
       let singleton : FiberTuples (ContinuousMap.id U) 0 :=
         ⟨fun _ => tuple.val 0, fun _ _ => rfl⟩
       let collapse := SimplexCategory.const degree ⦋0⦌ 0
@@ -142,14 +167,23 @@ def p242_l15 (U : Type u) [TopologicalSpace U] :
         collapse singleton weights)
       have constant : (FiberResolution (ContinuousMap.id U)).map collapse.op singleton = tuple :=
         Subtype.ext (funext fun index => tuple.property 0 index)
-      rw [constant, Subsingleton.elim (stdSimplex.map _ weights)
-        (stdSimplex.vertex (0 : Fin 1))] at move
+      rw [constant, Subsingleton.elim (stdSimplex.map collapse.toOrderHom weights)
+        (stdSimplex.vertex (0 : Fin 1) : GeometricSimplex 0)] at move
       exact move.symm
   right_inv _ := rfl
-  continuous_toFun := isQuotientMap_quot_mk.continuous_iff.mpr (continuous_sigma
-    (fun _ => (continuous_apply 0).comp (continuous_subtype_val.comp continuous_fst)))
-  continuous_invFun := continuous_quot_mk.comp (continuous_sigmaMk.comp
-    (((continuous_pi fun _ => continuous_id).subtype_mk _).prodMk continuous_const))
+  continuous_toFun := by
+    apply (isQuotientMap_quot_mk (r := SpaceRelation (FiberResolution (ContinuousMap.id U)))).continuous_iff.mpr
+    apply continuous_sigma
+    intro degree
+    change Continuous (fun pair : FiberTuples (ContinuousMap.id U) degree.len ×
+      GeometricSimplex degree.len => pair.1.val 0)
+    exact (continuous_apply (0 : Fin (degree.len + 1))).comp (continuous_subtype_val.comp continuous_fst)
+  continuous_invFun := by
+    apply (continuous_quot_mk (r := SpaceRelation (FiberResolution (ContinuousMap.id U)))).comp'
+    apply (continuous_sigmaMk (i := ⦋0⦌)).comp'
+    apply Continuous.prodMk _ continuous_const
+    apply Continuous.subtype_mk
+    exact continuous_pi fun _ => continuous_id
 abbrev RealizedIdentityResolution := p242_l15
 
 end Laures.ABasicCourseInTopology.Chapter11

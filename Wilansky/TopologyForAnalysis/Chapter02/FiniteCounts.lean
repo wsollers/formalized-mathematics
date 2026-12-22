@@ -41,7 +41,8 @@ theorem passes_iff (family : FamilyCode n) :
     refine ⟨emptyMember, ⟨_,whole,Finset.coe_univ⟩, ?_, ?_⟩
     · rintro _ ⟨U,first,rfl⟩ _ ⟨V,second,rfl⟩
       exact ⟨_,(binary U first V second).1,Finset.coe_inter U V⟩
-    · intro parts included _
+    · intro parts included inhabited
+      clear inhabited
       induction parts, Set.toFinite parts using Set.Finite.induction_on with
       | empty => simpa using emptyMember
       | @insert U rest _ _ induction =>

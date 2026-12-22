@@ -26,6 +26,7 @@ theorem p053_l19 (q : ℝ) (hq : Irrational q) :
   let U := {r : ℚ | q < (r : ℝ)}
   have e : U = {r : ℚ | q ≤ (r : ℝ)} := by
     ext r
+    change q < (r : ℝ) ↔ q ≤ (r : ℝ)
     exact ⟨fun h => le_of_lt h,fun h => lt_of_le_of_ne h (fun he => hq ⟨r,he.symm⟩)⟩
   have hc : IsClosed U := by
     rw [e]

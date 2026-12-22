@@ -80,17 +80,24 @@ private lemma halfTurn (b : Bool) : turn (phase b 1) = turn (phase (!b) 0) := by
 
 private lemma halfKernel (b c : Bool) (t s : I) (h : turn (phase b t) = turn (phase c s)) :
     (b = c ∧ t = s) ∨ (c = !b ∧ t = 1 ∧ s = 0) ∨ (b = !c ∧ s = 1 ∧ t = 0) := by
-  have ht := t.property
-  have hs := s.property
+  have ht₀ := t.property.1
+  have ht₁ := t.property.2
+  have hs₀ := s.property.1
+  have hs₁ := s.property.2
   have he : (phase b t).val = (phase c s).val ∨
       ((phase b t).val = 0 ∨ (phase b t).val = 1) ∧
       ((phase c s).val = 0 ∨ (phase c s).val = 1) := by
     simpa only [mem_insert_iff,mem_singleton_iff,Subtype.ext_iff,
       Set.Icc.coe_zero,Set.Icc.coe_one] using (example_2_4_7_kernel _ _).mp h
   cases b <;> cases c <;>
-    simp [phase,Subtype.ext_iff,mem_Icc] at he ht hs ⊢ <;>
+    simp only [phase, Bool.false_eq_true, ↓reduceIte] at he <;>
     rcases he with e|⟨e|e,f|f⟩ <;>
-    first | linarith | left; constructor <;> linarith | right; constructor <;> linarith
+    first
+    | exact Or.inl ⟨rfl, Subtype.ext (by linarith)⟩
+    | exact Or.inr (Or.inl ⟨rfl, Subtype.ext (by change t.val = 1; linarith),
+        Subtype.ext (by change s.val = 0; linarith)⟩)
+    | exact Or.inr (Or.inr ⟨rfl, Subtype.ext (by change s.val = 1; linarith),
+        Subtype.ext (by change t.val = 0; linarith)⟩)
 
 theorem exercise_2_4_43_odd (n : ℤ) (hn : ¬ Even n) :
     Nonempty (CutStrip n ≃ₜ Band) ∧ ConnectedSpace (CutStrip n) := by
@@ -99,7 +106,15 @@ theorem exercise_2_4_43_odd (n : ℤ) (hn : ¬ Even n) :
     apply continuous_prod_of_discrete_left.mpr
     intro b
     have hp : Continuous (phase b) := by
-      cases b <;> simp only [phase, Bool.false_eq_true, ↓reduceIte] <;> fun_prop
+      cases b
+      · change Continuous (fun t : I => (⟨t.val / 2, by
+          constructor <;> linarith [t.property.1, t.property.2]⟩ : I))
+        apply Continuous.subtype_mk
+        fun_prop
+      · change Continuous (fun t : I => (⟨(t.val + 1) / 2, by
+          constructor <;> linarith [t.property.1, t.property.2]⟩ : I))
+        apply Continuous.subtype_mk
+        fun_prop
     exact (turn_identification.continuous.comp (hp.comp continuous_fst)).prodMk continuous_snd
   have hs : Surjective F := by
     rintro ⟨z,r⟩

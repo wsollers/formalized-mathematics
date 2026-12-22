@@ -18,7 +18,8 @@ private theorem sortedEnumeration {X : Type*} [Infinite X] (code : X → ℕ)
   intro first second earlier
   change code ((Equiv.ofInjective code unique).symm (sorted first)) <
     code ((Equiv.ofInjective code unique).symm (sorted second))
-  rw [Equiv.apply_ofInjective_symm, Equiv.apply_ofInjective_symm]
+  rw [Equiv.apply_ofInjective_symm unique (sorted first),
+    Equiv.apply_ofInjective_symm unique (sorted second)]
   exact sorted.strictMono earlier
 
 theorem p008_l30 {X : Type*} (members : Set X) :
@@ -32,7 +33,7 @@ theorem p008_l30 {X : Type*} (members : Set X) :
     exact ⟨listing⟩
   · rintro ⟨listing⟩
     exact ⟨infinite_coe_iff.mp (Infinite.of_injective listing listing.injective),
-      countable_coe_iff.mp (Countable.of_injective listing.symm listing.symm.injective)⟩
+      countable_coe_iff.mp listing.symm.injective.countable⟩
 abbrev DenumerableIffListing := @p008_l30
 
 theorem p008_l31 : p008_l29 (Ioc (0 : ℚ) 1) :=
@@ -161,8 +162,8 @@ abbrev TranslatedRationalSlice := p013_l12
 def alternatingTranslation : ℕ ≃ ℤ where
   toFun i := if i % 2 = 0 then -((i / 2 : ℕ) : ℤ) else ((i / 2 : ℕ) : ℤ) + 1
   invFun n := if 0 < n then (2 * n - 1).toNat else (-2 * n).toNat
-  left_inv := by intro i; split_ifs <;> omega
-  right_inv := by intro n; split_ifs <;> omega
+  left_inv := by intro i; dsimp only; split_ifs <;> omega
+  right_inv := by intro n; dsimp only; split_ifs <;> omega
 
 theorem p013_l17 :
     (⋃ n : ℤ, Ioc (n : ℚ) (n + 1)) = univ ∧

@@ -59,8 +59,13 @@ abbrev LocalSpacesGenerated := @examples_4_5_2_local
 theorem p087_l17 (a : ℕ → X) (x : X) (h : Tendsto a atTop (𝓝 x)) :
     ∃ f : C(↥reciprocalSet,X),
       f (exercise_4_1_71_nat OnePoint.infty) = x ∧ ∀ n : ℕ, f (exercise_4_1_71_nat n) = a n := by
-  refine ⟨(OnePoint.continuousMapMkNat a x h).comp exercise_4_1_71_nat.symm.toContinuousMap,
-    ?_, fun n => ?_⟩ <;> simp [OnePoint.continuousMapMkNat, OnePoint.continuousMapMkDiscrete]
+  let g := OnePoint.continuousMapMkNat a x h
+  let e := exercise_4_1_71_nat
+  refine ⟨⟨g ∘ e.symm, g.continuous.comp e.symm.continuous⟩, ?_, fun n => ?_⟩
+  · change g (e.symm (e OnePoint.infty)) = x
+    rw [e.symm_apply_apply] <;> rfl
+  · change g (e.symm (e n)) = a n
+    rw [e.symm_apply_apply] <;> rfl
 abbrev ReciprocalProbe := @p087_l17
 
 theorem p087_l19_counterexample : (2 : ℝ) ∉ reciprocalSet := by
@@ -119,14 +124,15 @@ abbrev GeneratedSums := @theorem_4_5_5_b
 theorem theorem_4_5_5_c [LocalGeneration X] [LocalGeneration Y] (M : Set X) (f : Y → KSpace M) :
     Continuous f ↔ Continuous (fun y => (forgetK (f y)).val) :=
   ⟨fun h => continuous_subtype_val.comp (continuousForget.comp h), fun h =>
-    liftK (h.subtype_mk (fun y => (forgetK (f y)).property))⟩
+    liftK (Y := ↥M) (f := fun y => forgetK (f y))
+      (h.subtype_mk (fun y => (forgetK (f y)).property))⟩
 abbrev GeneratedSubspaceProperty := @theorem_4_5_5_c
 
 theorem theorem_4_5_5_d [LocalGeneration Y] [∀ j, LocalGeneration (F j)]
     (f : Y → KSpace (∀ j, F j)) :
     Continuous f ↔ ∀ j, Continuous (fun y => forgetK (f y) j) :=
   ⟨fun h j => (continuous_apply j).comp (continuousForget.comp h),
-    fun h => liftK (continuous_pi h)⟩
+    fun h => liftK (Y := ∀ j, F j) (f := fun y => forgetK (f y)) (continuous_pi h)⟩
 abbrev GeneratedProductProperty := @theorem_4_5_5_d
 
 abbrev definition_4_5_6_product (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :=

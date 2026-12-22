@@ -69,7 +69,9 @@ theorem reflects {r : A → A → Bool} {s : B → B → Bool} (hr : Valid r) (h
   apply Bool.eq_iff_iff.mpr
   have aux : x ⤳ y ↔ e x ⤳ e y :=
     ⟨fun h => h.map e.continuous,fun h => by simpa using h.map e.symm.continuous⟩
-  simpa only [← spec_iff, readSpec hr, readSpec hs] using aux
+  have reflected := (spec_iff (space r) x y).trans
+    (aux.trans (spec_iff (space s) (e x) (e y)).symm)
+  rwa [readSpec hr, readSpec hs] at reflected
 
 variable {n m k : ℕ}
 structure Labels (n m : ℕ) where

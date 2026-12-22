@@ -19,7 +19,7 @@ inductive Identifications : {m n : ℕ} → (⦋m⦌ ⟶ ⦋n⦌) → List ℕ �
       (ordered : ∀ smaller ∈ tail, smaller < edge.val) :
       Identifications (σ edge ≫ arrow) (edge.val :: tail)
 
-variable {m n : ℕ} {arrow : ⦋m⦌ ⟶ ⦋n⦌} {indices : List ℕ}
+variable {m n : ℕ} {arrow : ⦋m⦌ ⟶ ⦋n⦌} {positions : List ℕ}
 
 def Omits (arrow : ⦋m⦌ ⟶ ⦋n⦌) (vertex : Fin (n + 1)) : Prop :=
   ∀ point, arrow.toOrderHom point ≠ vertex
@@ -40,8 +40,9 @@ private lemma merge_before_fold (edge : Fin (m + 1)) (point : Fin m) :
   · rw [Fin.succAbove_of_castSucc_lt _ _ before, Fin.predAbove_castSucc_of_le _ _ before.le,
       Fin.predAbove_succ_of_lt _ _ before]
     rfl
-  · rw [Fin.succAbove_of_le_castSucc _ _ after,
-      Fin.predAbove_castSucc_of_lt _ _ (by omega), Fin.predAbove_succ_of_le _ _ (by omega)]
+  · have later : edge < point.succ := after.trans_lt Fin.castSucc_lt_succ
+    rw [Fin.succAbove_of_le_castSucc _ _ after,
+      Fin.predAbove_castSucc_of_lt _ _ later, Fin.predAbove_succ_of_le _ _ later.le]
     rfl
 
 private lemma positions_after_insertion {length : ℕ} (pivot : Fin (length + 1))
@@ -67,27 +68,29 @@ private lemma positions_after_insertion {length : ℕ} (pivot : Fin (length + 1)
     rw [Fin.succAbove_of_castSucc_lt _ _ (ordered _ member)]
     exact Or.inr member
 
-theorem Insertions.indices (word : Insertions arrow indices) :
-    indices.Pairwise (· > ·) ∧
-    ∀ position, position ∈ indices ↔ ∃ vertex, vertex.val = position ∧ Omits arrow vertex := by
+theorem Insertions.indices (word : Insertions arrow positions) :
+    positions.Pairwise (· > ·) ∧
+    ∀ position, position ∈ positions ↔ ∃ vertex, vertex.val = position ∧ Omits arrow vertex := by
   induction word with
   | empty =>
     refine ⟨.nil, fun position => ⟨by simp, ?_⟩⟩
     rintro ⟨vertex, _, omitted⟩; exact (omitted vertex rfl).elim
-  | skip vertex rest ordered inductionStep =>
-    exact ⟨.cons ordered inductionStep.1, positions_after_insertion vertex _ ordered _ _
+  | @skip m n arrow tail vertex rest ordered inductionStep =>
+    exact ⟨.cons ordered inductionStep.1, positions_after_insertion vertex tail ordered
+      (Omits arrow) (Omits (arrow ≫ δ vertex))
       (fun _ => Fin.succAbove_ne _ _) (omit_after_skip vertex) inductionStep.2⟩
 
-theorem Identifications.indices (word : Identifications arrow indices) :
-    indices.Pairwise (· > ·) ∧
-    ∀ position, position ∈ indices ↔ ∃ edge, edge.val = position ∧ Merges arrow edge := by
+theorem Identifications.indices (word : Identifications arrow positions) :
+    positions.Pairwise (· > ·) ∧
+    ∀ position, position ∈ positions ↔ ∃ edge, edge.val = position ∧ Merges arrow edge := by
   induction word with
   | empty =>
     refine ⟨.nil, fun position => ⟨by simp, ?_⟩⟩
     rintro ⟨edge, _, merged⟩
     exact ((show edge.castSucc < edge.succ from Fin.castSucc_lt_succ).ne merged).elim
-  | fold edge rest ordered inductionStep =>
-    refine ⟨.cons ordered inductionStep.1, positions_after_insertion edge _ ordered _ _
+  | @fold m n arrow tail edge rest ordered inductionStep =>
+    refine ⟨.cons ordered inductionStep.1, positions_after_insertion edge tail ordered
+      (Merges arrow) (Merges (σ edge ≫ arrow))
       ?_ (merge_before_fold edge) inductionStep.2⟩
     simp [Merges, SimplexCategory.σ, SimplexCategory.comp_toOrderHom]
 

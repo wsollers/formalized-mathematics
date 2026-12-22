@@ -94,7 +94,7 @@ theorem p028_l04 :
     Disjoint (Ioi (0 : ℝ)) (Iio 0) ∧ SetDistance (Ioi (0 : ℝ)) (Iio 0) = 0 := by
   refine ⟨disjoint_left.mpr fun _ positive negative =>
     lt_asymm (mem_Ioi.mp positive) (mem_Iio.mp negative), ?_⟩
-  have greatest := p027_l29_corrected (nonempty_Ioi (0 : ℝ)) (nonempty_Iio (0 : ℝ))
+  have greatest := p027_l29_corrected (A := Ioi (0 : ℝ)) (B := Iio 0) nonempty_Ioi nonempty_Iio
   apply le_antisymm _ (greatest.2 (p027_l26 _ _))
   by_contra! positive
   let gap := SetDistance (Ioi (0 : ℝ)) (Iio 0)

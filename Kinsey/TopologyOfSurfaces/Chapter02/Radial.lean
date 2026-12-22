@@ -85,7 +85,8 @@ private lemma invertRadial (f g : ℝ → ℝ) (hf : f 0 = 0) (hg : g 0 = 0)
   · simp [hx, radial]
   have hn := norm_ne_zero_iff.mpr hx
   have hk : f ‖x‖ ≠ 0 := fun h => hn (by rw [← he,h,hg])
-  rw [radial g, radius f hf x hp, he, radial, smul_smul,
+  change (g ‖radial f x‖ / ‖radial f x‖) • radial f x = x
+  rw [radius f hf x hp, he, radial, smul_smul,
     show ‖x‖ / f ‖x‖ * (f ‖x‖ / ‖x‖) = 1 by field_simp, one_smul]
 
 private lemma radialContinuous {X : Type*} [TopologicalSpace X] (p : X → E)
@@ -102,7 +103,7 @@ private lemma radialContinuous {X : Type*} [TopologicalSpace X] (p : X → E)
   · exact (hc.continuousAt.div hp.norm.continuousAt (norm_ne_zero_iff.mpr h)).smul hp.continuousAt
 
 private lemma inBall (x : ball (0 : E) 1) : ‖(x : E)‖ ∈ Ico (0:ℝ) 1 :=
-  ⟨norm_nonneg _,by simpa [mem_ball] using x.property⟩
+  ⟨norm_nonneg _, mem_ball_zero_iff.mp x.property⟩
 
 def p031_l18 (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] : ball (0 : E) 1 ≃ₜ E where
   toFun x := radial blow x.val

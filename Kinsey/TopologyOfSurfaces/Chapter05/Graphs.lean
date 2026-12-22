@@ -26,9 +26,9 @@ private lemma basin_open {p : Fin G.vertices → Prop}
   constructor
   · intro k
     by_cases h : p (ports G k false)
-    · rw [show edge k ⁻¹' basin G p = Set.univ by ext; simp [basin,h]]
+    · rw [show edge k ⁻¹' basin G p = Set.univ from Set.eq_univ_iff_forall.mpr fun _ => h]
       exact isOpen_univ
-    · rw [show edge k ⁻¹' basin G p = ∅ by ext; simp [basin,h]]
+    · rw [show edge k ⁻¹' basin G p = ∅ from Set.eq_empty_of_forall_notMem fun _ => h]
       exact isOpen_empty
   · rintro ⟨k,b⟩ hb
     refine ⟨1,zero_lt_one,fun _ _ => ?_⟩

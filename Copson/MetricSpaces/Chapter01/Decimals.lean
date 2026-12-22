@@ -24,7 +24,7 @@ private lemma properValue {digits : Decimal} (notNines : ∃ i, (digits i).val <
   · intro n
     unfold ofDigitsTerm
     apply mul_le_mul_of_nonneg_right _ (by positivity)
-    exact_mod_cast (show (digits n).val ≤ (9 : Fin 10).val from Nat.le_of_lt_succ (digits n).isLt)
+    exact Nat.cast_le.mpr (show (digits n).val ≤ 9 from Nat.le_of_lt_succ (digits n).isLt)
   · unfold ofDigitsTerm
     exact mul_lt_mul_of_pos_right (by exact_mod_cast smaller) (by positivity)
 
@@ -46,8 +46,8 @@ private lemma canonicalExpansion {x : ℝ} (member : x ∈ Ico 0 1) :
   rw [ofDigits_digits (b := 10) (by decide) member, nines,
     show ofDigits (fun _ : ℕ => (9 : Fin 10)) = 1 from ofDigits_const_last_eq_one 9] at expansion
   have scaled := congrArg (fun value : ℝ => (↑(10 : ℕ) : ℝ) ^ start * value) expansion
-  dsimp only at scaled
-  rw [mul_add, ofDigits_digits_sum_eq member, mul_one, mul_inv_cancel₀ (by positivity)] at scaled
+  rw [mul_add, ofDigits_digits_sum_eq (b := 10) member start, mul_one,
+    mul_inv_cancel₀ (by positivity)] at scaled
   exact (Nat.lt_floor_add_one _).ne scaled
 
 theorem p020_l02 {x : ℝ} (member : x ∈ Ico 0 1) :

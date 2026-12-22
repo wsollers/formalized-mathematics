@@ -143,8 +143,8 @@ abbrev GreenSlopeDifference := @p132_l04
 
 theorem p131_l24 (scale : ℝ) (nonneg : 0 ≤ M) (bound : ∀ u ∈ unitSegment, |g u| ≤ M)
     {t : ℝ} (inside : t ∈ unitSegment) :
-    |GreenSlope scale g t| ≤ |scale|*M/2*(1-2*t+2*t^2) ∧
-      |scale|*M/2*(1-2*t+2*t^2) ≤ |scale|*M/2 := by
+    |GreenSlope scale g t| ≤ |scale| * M/2*(1-2*t+2*t^2) ∧
+      |scale| * M/2*(1-2*t+2*t^2) ≤ |scale| * M/2 := by
   have left : ‖leftMoment g t‖ ≤ ∫ u in (0 : ℝ)..t, M*u := by
     unfold leftMoment
     refine intervalIntegral.norm_integral_le_of_norm_le inside.1 ?_

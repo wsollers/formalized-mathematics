@@ -88,10 +88,11 @@ theorem example_1_1_15 : IsMetric chargedDistance ∧
   by_cases equal : a = b
   · subst b
     simp [chargedDistance, ((example_1_1_10 2).zero a a).mpr rfl]
+  rw [if_neg equal]
   by_cases left : a = 0
   · have right : b ≠ 0 := fun hb => equal (left.trans hb.symm)
-    simp [chargedDistance, originFee, equal, left, right, add_comm]
-  by_cases right : b = 0 <;> simp [chargedDistance, originFee, equal, left, right, add_comm]
+    simp [chargedDistance, originFee, left, right, add_comm]
+  by_cases right : b = 0 <;> simp [chargedDistance, originFee, left, right, add_comm]
 abbrev OriginSurcharge := example_1_1_15
 
 theorem p295_l08 (u v w z : ℝ) :

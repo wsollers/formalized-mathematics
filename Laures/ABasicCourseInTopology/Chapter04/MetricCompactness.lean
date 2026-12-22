@@ -69,9 +69,13 @@ private theorem compact_of_pseudocompact (h : Pseudocompact M) : CompactSpace M 
   have hub : g (a n) ≤ 1 / (n + 1 : ℝ) := by
     have he := infDist_le_dist_of_mem (x := (a n, (0 : ℝ)))
       (mem_range_self (f := graphAtHeight a) n)
-    simpa [g, Prod.dist_eq, graphAtHeight, Real.dist_eq, abs_of_pos
-      (show 0 < (n : ℝ) + 1 by positivity), max_eq_right (by positivity :
-        (0 : ℝ) ≤ 1 / (n + 1 : ℝ))] using he
+    refine he.trans ?_
+    rw [Prod.dist_eq]
+    apply max_le
+    · change dist (a n) (a n) ≤ _
+      rw [dist_self]
+      positivity
+    · simp [graphAtHeight, Real.dist_eq, abs_of_pos (show 0 < (n : ℝ) + 1 by positivity)]
   have hlo := one_div_le_one_div_of_le (gp _) hub
   rw [one_div_one_div] at hlo
   have hhi : 1 / g (a n) ≤ B := hB ⟨a n, rfl⟩

@@ -22,7 +22,7 @@ theorem p222_l28 (family : AbelianSheaves X) {small large : Opens X}
     family.presheaf.map (homOfLE inside).op (first + second) =
       family.presheaf.map (homOfLE inside).op first +
         family.presheaf.map (homOfLE inside).op second :=
-  map_add (family.presheaf.map (homOfLE inside).op) first second
+  map_add (family.presheaf.map (homOfLE inside).op).hom first second
 abbrev RestrictionIsAdditive := @p222_l28
 
 abbrev p222_l30_rings (X : TopCat.{u}) := X.Sheaf RingCat.{u}

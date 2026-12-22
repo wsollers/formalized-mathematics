@@ -55,10 +55,12 @@ private lemma cross (u : Finset F) (hu : u.Nonempty) (hn : u ≠ univ) :
     constructor
     · intro hl
       by_contra hr
-      exact no ⟨e,_,hr,⟨fun eq => hr (eq ▸ hl),by simp [endsOf]⟩,by simp [endsOf,hl]⟩
+      exact no ⟨e,_,hr,⟨fun eq => hr (eq ▸ hl),by simp [endsOf]⟩,
+        insert_subset (mem_insert_of_mem hl) (singleton_subset_iff.mpr (mem_insert_self _ _))⟩
     · intro hr
       by_contra hl
-      exact no ⟨e,_,hl,⟨fun eq => hl (eq.symm ▸ hr),by simp [endsOf]⟩,by simp [endsOf,hr]⟩
+      exact no ⟨e,_,hl,⟨fun eq => hl (eq.symm ▸ hr),by simp [endsOf]⟩,
+        insert_subset (mem_insert_self _ _) (singleton_subset_iff.mpr (mem_insert_of_mem hr))⟩
   exact eq_univ_of_forall fun y => (iff_of_eq (M.dual.2 a y _ h)).mp ha
 
 /-- Expand the active countries through a dual forest. Each newly
@@ -79,7 +81,7 @@ private lemma reserve (u : Finset F) (hu : u.Nonempty) (s : Finset E)
     rcases mem_insert.mp hd with rfl | h
     · exact he'
     exact (hs _ h).trans (subset_insert _ _)
-  obtain ⟨t,ht,eq⟩ := M.reserve (insert x u) (insert_nonempty _ _) (insert e s) h'
+  obtain ⟨t,ht,eq⟩ := reserve (insert x u) (insert_nonempty _ _) (insert e s) h'
   rw [card_insert_of_notMem hx,card_insert_of_notMem (free e he)] at ht
   refine ⟨t,by omega,fun p => (eq p).trans ⟨?_,?_⟩⟩
   · intro hp d hd
@@ -138,7 +140,7 @@ private lemma third {s : Finset E}
   apply hi (mem d cd) (mem e h)
   symm
   apply eq_of_subset_of_card_le
-  · simpa [endsOf] using And.intro hd.2 hk.2
+  · exact insert_subset hd.2 (singleton_subset_iff.mpr hk.2)
   · simp [endsOf,hd.1,hs _ (mem e h)]
 
 /-- Components left after deleting representatives of distinct country
@@ -171,7 +173,8 @@ private lemma junctions {s : Finset E} (hsize : 3 ≤ s.card)
       by_contra! hn
       exact ha (propext (iff_of_false hn.1 hn.2))
     have sub : ({d,k,e} : Finset E) ⊆ s.bipartiteAbove r (c v) := by
-      simp [touched d cd,touched k ck,touched e h]
+      exact insert_subset (touched d cd)
+        (insert_subset (touched k ck) (singleton_subset_iff.mpr (touched e h)))
     simpa [hde,hke,hdk] using card_le_card sub
   · intro e _
     apply le_trans _ (card_le_two (a := c (M.vertex e false)) (b := c (M.vertex e true)))

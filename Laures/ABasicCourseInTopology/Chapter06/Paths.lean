@@ -47,10 +47,10 @@ abbrev Splice := @p110_l16
 
 def early : C(I,I) :=
   ⟨fun t => ⟨t.val / 2, by constructor <;> linarith [t.property.1,t.property.2]⟩,
-    Continuous.subtype_mk (by fun_prop) _⟩
+    by apply Continuous.subtype_mk; fun_prop⟩
 def late : C(I,I) :=
   ⟨fun t => ⟨(t.val + 1) / 2, by constructor <;> linarith [t.property.1,t.property.2]⟩,
-    Continuous.subtype_mk (by fun_prop) _⟩
+    by apply Continuous.subtype_mk; fun_prop⟩
 
 theorem figure_6_1 (z : Composable X) (t : I) :
     p110_l16 z (early t) = z.val.1 t ∧ p110_l16 z (late t) = z.val.2 t := by
@@ -129,7 +129,11 @@ abbrev PathsPartition := @p111_l25
 theorem p111_l26 : ¬ Continuous (p111_l25 (X := ℝ)).symm := by
   classical
   let f : (Σ z : ℝ × ℝ, Path z.1 z.2) → Bool := fun z => decide (z.1.1 = 0)
-  have hf : Continuous f := continuous_sigma fun _ => continuous_const
+  have hf : Continuous f := by
+    apply continuous_sigma
+    intro z
+    change Continuous (fun _ : Path z.1 z.2 => decide (z.1.1 = 0))
+    exact continuous_const
   intro h
   have he := Chapter03.p051_l09 _ (hf.comp (h.comp p110_l09.continuous)) (0 : ℝ) 1
   change decide ((0 : ℝ) = 0) = decide ((1 : ℝ) = 0) at he

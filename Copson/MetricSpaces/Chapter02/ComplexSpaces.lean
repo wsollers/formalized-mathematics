@@ -65,14 +65,13 @@ theorem p029_l19 : Set.BijOn spherePoint Set.univ {point | ‖point‖ = 1} := b
       | some w =>
         rw [p006_l08, div_eq_zero_iff] at zero
         rcases zero with numerator | denominator
-        · have eq : z = w := by simpa using numerator
+        · have eq : z = w := by simpa [sub_eq_zero] using numerator
           rw [eq]
         · exfalso
           revert denominator
           exact ne_of_gt (by positivity)
   refine ⟨fun x _ => (p006_l09 x).1, injective.injOn, ?_⟩
   rw [Set.SurjOn, Set.image_univ, p006_l10]
-  exact Set.Subset.rfl
 abbrev StereographicBijection := p029_l19
 
 theorem p029_l30 (z w : ℂ) :
@@ -102,10 +101,7 @@ theorem p025_l21 :
     unfold chord
     rw [p006_l08]
     norm_num
-    all_goals
-      have positive : 0 < Real.sqrt 2 := by positivity
-      rw [lt_div_iff₀ positive]
-      nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+    exact Real.lt_sqrt_of_sq_lt (by norm_num)
   have bounded : IsBoundedMetric chord :=
     ⟨2, by norm_num, fun z w => p006_l18 (some z) (some w)⟩
   have small := (p027_l07 p029_l15.1 0 1).2

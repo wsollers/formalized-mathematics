@@ -122,7 +122,7 @@ theorem p037_l34 (s : Set X) (inhabited : s.Nonempty) :
       ∀ x y : s, discrete (x : X) y = discrete x y := by
   classical
   have same (x y : s) : discrete (x : X) y = discrete x y := by
-    simp only [discrete, Subtype.val_inj]
+    by_cases equal : x = y <;> simp [discrete, Subtype.val_inj, equal]
   letI : Nonempty s := inhabited.to_subtype
   exact ⟨by simp_rw [same]; exact example_1_2_2_v _, same⟩
 abbrev DiscreteSubspace := @p037_l34
@@ -169,23 +169,27 @@ abbrev SequencePowerDistance := @example_1_2_2_vii
 theorem example_1_2_2_ix {a b : ℝ} (order : a ≤ b) (f g : C(Icc a b, E)) :
     dist f g = ⨆ x, ‖f x - g x‖ ∧ ∃ x, dist f g = ‖f x - g x‖ := by
   letI : Nonempty (Icc a b) := ⟨⟨a, left_mem_Icc.mpr order⟩⟩
-  rw [ContinuousMap.dist_eq_iSup]
-  simp_rw [dist_eq_norm]
+  constructor
+  · rw [ContinuousMap.dist_eq_iSup]
+    simp only [dist_eq_norm]
   obtain ⟨point, _, maximum⟩ := isCompact_univ.exists_isMaxOn univ_nonempty
-    (f.continuous.sub g.continuous).norm.continuousOn
-  exact ⟨rfl, point, le_antisymm (ciSup_le fun x => maximum (mem_univ x))
-    (le_ciSup ⟨_, fun _ ⟨x, eq⟩ => eq ▸ maximum (mem_univ x)⟩ point)⟩
+    (f.continuous.dist g.continuous).continuousOn
+  refine ⟨point, ?_⟩
+  rw [← dist_eq_norm]
+  exact le_antisymm (ContinuousMap.dist_le_iff_of_nonempty.mpr fun x => maximum (mem_univ x))
+    (ContinuousMap.dist_apply_le_dist point)
 abbrev MaximumVerticalSeparation := @example_1_2_2_ix
 
 theorem p039_l26 {a b : ℝ} :
     ∃ includeMap : C(Icc a b, E) → BoundedMaps (Icc a b) E,
       Isometry includeMap ∧ ∀ f x, includeMap f x = f x := by
   let includeMap : C(Icc a b, E) → BoundedMaps (Icc a b) E :=
-    fun f => ⟨f, memℓp_infty (isCompact_range f.continuous.norm).bddAbove⟩
+    fun f => ⟨fun x => f x, memℓp_infty (E := fun _ : Icc a b => E) (f := fun x => f x)
+      (isCompact_range f.continuous.norm).bddAbove⟩
   refine ⟨includeMap, Isometry.of_dist_eq fun f g => ?_, fun _ _ => rfl⟩
   rw [dist_eq_norm, lp.norm_eq_ciSup, ContinuousMap.dist_eq_iSup]
-  simp_rw [dist_eq_norm]
-  rfl
+  change (⨆ x, ‖f x - g x‖) = ⨆ x, dist (f x) (g x)
+  simp only [dist_eq_norm]
 abbrev ContinuousSubspaceIsometry := @p039_l26
 
 end Vasudeva.MetricSpaces.Chapter01

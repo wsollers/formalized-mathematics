@@ -66,10 +66,12 @@ lemma commonOpen {point : X} (first second : OpenNhds point)
   obtain ⟨leftPoint, inLeft, leftEq⟩ := test.property.1
   obtain ⟨rightPoint, inRight, rightEq⟩ := test.property.2
   constructor
-  · exact (show leftPoint = (⟨test.val, toLeft test.property.1⟩ : first.1)
-      from Subtype.ext leftEq) ▸ (show left leftPoint ∈ zone from inLeft)
-  · exact (show rightPoint = (⟨test.val, toRight test.property.2⟩ : second.1)
-      from Subtype.ext rightEq) ▸ (show right rightPoint ∈ zone from inRight)
+  · have eq : leftPoint = (⟨test.val, toLeft test.property.1⟩ : first.1) := Subtype.ext leftEq
+    rw [eq] at inLeft
+    exact inLeft
+  · have eq : rightPoint = (⟨test.val, toRight test.property.2⟩ : second.1) := Subtype.ext rightEq
+    rw [eq] at inRight
+    exact inRight
 
 def example_10_2_2_locallyConstant (labels : Type u) [TopologicalSpace labels]
     [DiscreteTopology labels] (point : X) :
@@ -98,8 +100,10 @@ theorem p217_l04 : ¬ Function.Injective (EvaluateRealGerm (space := TopCat.of �
   intro injective
   have coincide : family.germ ⊤ 0 trivial identity = family.germ ⊤ 0 trivial zero :=
     injective ((TopCat.stalkToFiber_germ (TopCat.continuousLocal (TopCat.of ℝ) ℝ)
-      ⊤ 0 trivial identity).trans (TopCat.stalkToFiber_germ _ _ _ _ zero).symm)
-  obtain ⟨region, member, _, _, equal⟩ := family.germ_eq 0 trivial trivial identity zero coincide
+      ⊤ 0 trivial identity).trans
+        (TopCat.stalkToFiber_germ (TopCat.continuousLocal (TopCat.of ℝ) ℝ) ⊤ 0 trivial zero).symm)
+  obtain ⟨region, member, _, _, equal⟩ :=
+    family.germ_eq (U := ⊤) (V := ⊤) 0 trivial trivial identity zero coincide
   have vanishes (point : region) : (point.val : ℝ) = 0 :=
     congrArg (fun value : Sections family region => value.val point) equal
   obtain ⟨point, inside, nonzero⟩ := Filter.Eventually.exists

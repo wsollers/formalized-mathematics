@@ -75,8 +75,10 @@ def upperEnd (A : Set ℝ) : EReal := ⨆ x ∈ A, (x : EReal)
 def lowerEnd (A : Set ℝ) : EReal := ⨅ x ∈ A, (x : EReal)
 
 theorem theorem_2_1_4 (A : Set ℝ) : Diameter A = upperEnd A - lowerEnd A := by
-  have upper {x : ℝ} (member : x ∈ A) : (x : EReal) ≤ upperEnd A := le_iSup₂ x member
-  have lower {x : ℝ} (member : x ∈ A) : lowerEnd A ≤ (x : EReal) := iInf₂_le x member
+  have upper {x : ℝ} (member : x ∈ A) : (x : EReal) ≤ upperEnd A :=
+    le_iSup₂ (f := fun (y : ℝ) (_ : y ∈ A) => (y : EReal)) x member
+  have lower {x : ℝ} (member : x ∈ A) : lowerEnd A ≤ (x : EReal) :=
+    iInf₂_le (f := fun (y : ℝ) (_ : y ∈ A) => (y : EReal)) x member
   apply le_antisymm
   · refine iSup₂_le fun x memberX => iSup₂_le fun y memberY => ?_
     rw [Real.dist_eq]

@@ -29,14 +29,14 @@ abbrev TriangleKernelAndDatumBounds := @p134_l29
 theorem p134_l30 (positive : 0 < M) (bound : ∀ p ∈ triangle a b, |K p| ≤ M)
     (scale : ℝ) (x y : IntervalFunctions a b) (s : Icc a b) :
     dist (VolterraStep order regular φ scale x s) (VolterraStep order regular φ scale y s)
-      ≤ |scale|*M*(b-a)*dist x y :=
+      ≤ |scale| * M*(b-a)*dist x y :=
   integral_estimate order (triangleData regular) positive bound φ x y scale s
 abbrev VolterraPointEstimate := @p134_l30
 
 theorem p135_l02 (positive : 0 < M) (bound : ∀ p ∈ triangle a b, |K p| ≤ M)
     (scale : ℝ) (x y : IntervalFunctions a b) :
     dist (VolterraStep order regular φ scale x) (VolterraStep order regular φ scale y)
-      ≤ |scale|*M*(b-a)*dist x y := by
+      ≤ |scale| * M*(b-a)*dist x y := by
   have width := sub_nonneg.mpr order
   exact (ContinuousMap.dist_le (by positivity)).mpr
     (p134_l30 order regular φ positive bound scale x y)
@@ -55,7 +55,7 @@ theorem p135_l03_counterexample (scale : ℝ) :
 abbrev ZeroKernelAlwaysContracts := @p135_l03_counterexample
 
 theorem p135_l03_corrected (positive : 0 < M) (bound : ∀ p ∈ triangle a b, |K p| ≤ M)
-    (small : |scale|*M*(b-a) < 1) :
+    (small : |scale| * M*(b-a) < 1) :
     ∃ k, ContractionOn k univ (VolterraStep order regular φ scale) := by
   obtain ⟨k, lower, upper⟩ := exists_between small
   have width := sub_nonneg.mpr order
@@ -170,12 +170,12 @@ abbrev VolterraAffineIterates := @p135_l09_corrected
 theorem p135_l23 (positive : 0 < M) (bound : ∀ p ∈ triangle a b, |K p| ≤ M)
     (scale : ℝ) (x y : IntervalFunctions a b) (n : ℕ) (s : Icc a b) :
     let step := VolterraStep order regular φ scale
-    dist (step^[n] x s) (step^[n] y s) ≤ (|scale|*M*(s-a))^n/n.factorial * dist x y := by
+    dist (step^[n] x s) (step^[n] y s) ≤ (|scale| * M*(s-a))^n/n.factorial * dist x y := by
   intro step
   induction n generalizing s with
   | zero => simpa using ContinuousMap.dist_apply_le_dist (f := x) (g := y) s
   | succ n previous =>
-    let C := M*(|scale|*M)^n/(n.factorial : ℝ)*dist x y
+    let C := M*(|scale| * M)^n/(n.factorial : ℝ)*dist x y
     let u := step^[n] x
     let v := step^[n] y
     have estimate : ‖∫ t in a..(s : ℝ), K (s,t) * (extendInterval order u t -
@@ -205,7 +205,7 @@ abbrev VolterraFactorialPointEstimate := @p135_l23
 theorem p136_l02 (positive : 0 < M) (bound : ∀ p ∈ triangle a b, |K p| ≤ M)
     (scale : ℝ) (n : ℕ) (x y : IntervalFunctions a b) :
     let step := VolterraStep order regular φ scale
-    dist (step^[n] x) (step^[n] y) ≤ (|scale|*M*(b-a))^n/n.factorial * dist x y := by
+    dist (step^[n] x) (step^[n] y) ≤ (|scale| * M*(b-a))^n/n.factorial * dist x y := by
   intro step
   have width := sub_nonneg.mpr order
   apply (ContinuousMap.dist_le (by positivity)).mpr
@@ -230,7 +230,7 @@ theorem p136_l06_corrected (scale : ℝ) :
     ∃ n : ℕ, 0 < n ∧ ∃ k, ContractionOn k univ ((VolterraStep order regular φ scale)^[n]) := by
   obtain ⟨M, positive, bound⟩ := kernel_bound (triangleData regular)
   obtain ⟨n, large, small⟩ := ((eventually_gt_atTop 0).and
-    ((p136_l04 (|scale|*M*(b-a))).eventually (gt_mem_nhds (show (0 : ℝ) < 1/2 by norm_num)))).exists
+    ((p136_l04 (|scale| * M*(b-a))).eventually (gt_mem_nhds (show (0 : ℝ) < 1/2 by norm_num)))).exists
   refine ⟨n, large, 1/2, ⟨by norm_num, ?_⟩, by norm_num⟩
   intro x _ y _
   exact (p136_l02 order regular φ positive bound scale n x y).trans
@@ -240,7 +240,7 @@ abbrev SomeVolterraIterateContracts := @p136_l06_corrected
 theorem p136_l12 (positive : 0 < M) (bound : ∀ p ∈ triangle a b, |K p| ≤ M)
     {m : ℝ} (size : ∀ t, |φ t| ≤ m) (scale : ℝ) (n : ℕ) :
     let step := VolterraStep order regular φ scale
-    dist (step^[n] 0) 0 ≤ m * ∑ i ∈ Finset.range n, (|scale|*M*(b-a))^i/i.factorial := by
+    dist (step^[n] 0) 0 ≤ m * ∑ i ∈ Finset.range n, (|scale| * M*(b-a))^i/i.factorial := by
   intro step
   have nonneg := (abs_nonneg _).trans (size ⟨a,le_rfl,order⟩)
   have width := sub_nonneg.mpr order

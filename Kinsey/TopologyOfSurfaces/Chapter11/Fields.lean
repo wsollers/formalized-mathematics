@@ -130,6 +130,8 @@ theorem exercise_11_1_8 : Plot v8 {0} := by
   apply plot (by unfold v8; fun_prop) (finite_singleton _)
   rintro ⟨x,y⟩
   simp [v8, Prod.ext_iff, and_congr_right_iff]
+  rintro rfl
+  simp
 abbrev QuadraticVerticalArrows := exercise_11_1_8
 
 theorem p228_l13 {n : ℕ} (v : (Fin n → ℝ) → Fin n → ℝ)
@@ -145,31 +147,37 @@ abbrev Portrait := @p229_l02
 
 def branch (y : ℝ) := 3 * (|y| ^ ((3 : ℝ)⁻¹)) ^ 2
 
+private lemma continuous_branch : Continuous branch := by
+  unfold branch
+  fun_prop (disch := norm_num)
+
 lemma branch_cube (t : ℝ) : branch (t^3) = 3*t^2 := by
   unfold branch
   rw [abs_pow, show (3 : ℝ) = ((3 : ℕ) : ℝ) by norm_num,
     Real.pow_rpow_inv_natCast (abs_nonneg _) (by decide : (3 : ℕ) ≠ 0), sq_abs]
 
+private lemma cube_velocity (t : ℝ) : HasDerivAt (fun x : ℝ => x^3) (branch (t^3)) t := by
+  rw [branch_cube]
+  simpa using! hasDerivAt_pow 3 t
+
 theorem p228_l26_counterexample :
     ∃ v : XY → XY, Continuous v ∧ (∀ p, v p ≠ 0) ∧
       ∃ γ ∈ Portrait v univ, ∃ δ ∈ Portrait v univ,
         γ 0 = δ 0 ∧ ∀ t : ℝ, t ≠ 0 → γ t ≠ δ t := by
-  refine ⟨fun p => (1,branch p.2), by unfold branch; fun_prop,
+  refine ⟨fun p => (1,branch p.2), continuous_const.prodMk (continuous_branch.comp continuous_snd),
     fun p => by simp [Prod.ext_iff], fun t => (t,0), ?_, fun t => (t,t^3), ?_,
-    by simp, fun t ht => by simp [ht]⟩
+    by simp, fun t ht => by simp [Ne.symm (pow_ne_zero 3 ht)]⟩
   · intro t _
     simpa [branch, Real.zero_rpow] using (hasDerivAt_id' t).prodMk (hasDerivAt_const t (0:ℝ))
   · intro t _
-    rw [branch_cube]
-    simpa using (hasDerivAt_id' t).prodMk ((hasDerivAt_id' t).pow 3)
+    exact (hasDerivAt_id' t).prodMk (cube_velocity t)
 abbrev BranchingAtRegularPoint := p228_l26_counterexample
 
 theorem p228_l27 : Continuous branch ∧ (∀ x, branch x = 0 ↔ x = 0) ∧
     (fun _ => (0:ℝ)) ∈ Portrait branch univ ∧ (fun t => t^3) ∈ Portrait branch univ := by
-  refine ⟨by unfold branch; fun_prop, fun x => ?_, fun t _ => ?_, fun t _ => ?_⟩
+  refine ⟨continuous_branch, fun x => ?_, fun t _ => ?_, fun t _ => cube_velocity t⟩
   · simp [branch, Real.rpow_eq_zero_iff_of_nonneg (abs_nonneg _)]
   · simpa [branch] using hasDerivAt_const t (0:ℝ)
-  · rw [branch_cube]; simpa using (hasDerivAt_id' t).pow 3
 abbrev BranchingAtIsolatedZero := p228_l27
 
 theorem p228_l26_local {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]

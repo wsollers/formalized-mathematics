@@ -28,23 +28,24 @@ def toPointFamily (family : SetSheaf PointSpace.{u}) :
     { app := fun _ => ↾fun value point => family.presheaf.map (wholePoint point).op value
       naturality := by
         intro large small inclusion
-        ext value point
-        change family.presheaf.map (wholePoint point).op (family.presheaf.map inclusion value) =
-          family.presheaf.map (wholePoint (inclusion.unop point)).op value
-        rw [← ConcreteCategory.comp_apply, ← Functor.map_comp]
-        rfl }
+        refine ConcreteCategory.hom_ext _ _ fun value => ?_
+        funext point
+        exact ConcreteCategory.congr_hom
+          (family.presheaf.map_comp inclusion (wholePoint (region := small.unop) point).op).symm
+          value }
 
 lemma pointFamilyIso (family : SetSheaf PointSpace.{u}) : IsIso (toPointFamily family) := by
-  apply isIso_of_fully_faithful (TopCat.Sheaf.forget _ _)
-  change IsIso (toPointFamily family).1
-  apply NatIso.isIso_of_isIso_app
+  apply (ObjectProperty.isIso_hom_iff (toPointFamily family)).mp
+  apply (NatTrans.isIso_iff_isIso_app _).mpr
   rintro ⟨region⟩
   apply (isIso_iff_bijective _).mpr
+  change Function.Bijective (fun (value : Sections family.presheaf region) (point : region) =>
+    family.presheaf.map (wholePoint (region := region) point).op value)
   by_cases empty : region = ⊥
   · subst region
     letI := EmptySectionUnique family
-    letI := EmptySectionUnique (pointFamily.obj ((globalSections PointSpace).obj family))
-    exact ⟨fun _ _ _ => Subsingleton.elim _ _, fun _ => ⟨default, Subsingleton.elim _ _⟩⟩
+    exact ⟨fun _ _ _ => Subsingleton.elim _ _,
+      fun _ => ⟨default, funext fun point => False.elim point.property⟩⟩
   · have full : region = ⊤ := by
       apply top_unique
       obtain ⟨point, member⟩ := Set.nonempty_iff_ne_empty.mpr
@@ -67,22 +68,22 @@ def exercise_10_1_162 : SetSheaf PointSpace.{u} ≌ Type u where
   functor := globalSections PointSpace
   inverse := pointFamily
   unitIso := NatIso.ofComponents
-    (fun family => by
-      letI := pointFamilyIso family
-      exact asIso (toPointFamily family))
+    (fun family => @asIso _ _ _ _ (toPointFamily family) (pointFamilyIso family))
     (by
       intro source target arrow
       apply (TopCat.Sheaf.forget _ _).map_injective
       apply TopCat.Presheaf.ext
       intro region
-      ext value point
+      refine ConcreteCategory.hom_ext _ _ fun value => ?_
+      funext point
       exact (ConcreteCategory.congr_hom (arrow.1.naturality (wholePoint point).op) value).symm)
   counitIso := NatIso.ofComponents (fun labels =>
     { hom := ↾fun values => values ⟨PUnit.unit, trivial⟩
       inv := ↾fun value _ => value
       hom_inv_id := by
-        ext values point
-        exact congrArg values (Subsingleton.elim _ _)
+        refine ConcreteCategory.hom_ext _ _ fun values => ?_
+        funext point
+        exact congrArg values (Subsingleton.elim ⟨PUnit.unit, trivial⟩ point)
       inv_hom_id := rfl }) (by intros; rfl)
   functor_unitIso_comp := by
     intro family

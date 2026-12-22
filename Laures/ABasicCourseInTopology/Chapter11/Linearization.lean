@@ -42,7 +42,7 @@ def p239_l18 (groups : SimplicialObject AddCommGrpCat.{u}) :
     (Functor.const SimplexCategoryᵒᵖ).obj (PUnit.{u + 1}) ⟶ underlyingSet groups where
   app degree := ↾fun _ => (0 : groups.obj degree)
   naturality source target restriction := by
-    ext point : 1
+    refine ConcreteCategory.hom_ext _ _ fun point => ?_
     exact (map_zero (groups.map restriction).hom).symm
 abbrev ZeroSection := p239_l18
 
@@ -84,7 +84,7 @@ def p239_l43 (space : TopCat.{u}) (n : ℕ) : AddCommGrpCat.{u} :=
 abbrev IntegralSingularHomology := p239_l43
 
 def p240_l07 (coefficients : AddCommGrpCat.{u}) (n : ℕ) : TopCat.{u} ⥤ AddCommGrpCat.{u} :=
-  (singularHomologyFunctor AddCommGrpCat n).obj coefficients
+  (singularHomologyFunctor.{u} AddCommGrpCat.{u} n).obj coefficients
 abbrev HomologyWithCoefficients := p240_l07
 
 def dualCoboundary (complex : ChainComplex AddCommGrpCat.{u} ℕ)
@@ -102,7 +102,7 @@ def singularCochains (space : TopCat.{u}) (coefficients : AddCommGrpCat.{u}) :
   refine CochainComplex.of (fun n => AddCommGrpCat.of (complex.X n ⟶ coefficients))
     (dualCoboundary complex coefficients) ?_
   intro n
-  ext cochain : 1
+  refine ConcreteCategory.hom_ext _ _ fun cochain => ?_
   change complex.d (n + 2) (n + 1) ≫ complex.d (n + 1) n ≫ cochain = 0
   rw [← Category.assoc, complex.d_comp_d, zero_comp]
 

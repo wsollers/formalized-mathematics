@@ -12,7 +12,7 @@ def clamp (x : ℝ) : Segment := projIcc 0 1 zero_le_one x
 def pointGap (f g : C(Segment, ℝ)) (x : ℝ) := |f (clamp x) - g (clamp x)|
 
 theorem gapContinuous (f g : C(Segment, ℝ)) : Continuous (pointGap f g) := by
-  have continuous : Continuous clamp := continuous_projIcc
+  have continuous : Continuous clamp := continuous_projIcc (h := (zero_le_one : (0 : ℝ) ≤ 1))
   exact ((f.continuous.comp continuous).sub (g.continuous.comp continuous)).abs
 
 def areaGap (f g : C(Segment, ℝ)) := ∫ x in (0 : ℝ)..1, pointGap f g x
@@ -58,7 +58,7 @@ theorem exercise_1_13_b :
     fun _ inside => (if_neg inside.1.ne').symm
   have gapZero : Set.EqOn (fun _ => (0 : ℝ)) (fun x => |spike x - 0|) (Ioo 0 1) := by
     intro x inside
-    rw [← vanishes inside]; simp
+    simp [spike, inside.1.ne']
   have integrable : IntervalIntegrable (fun _ => (0 : ℝ)) volume 0 1 := intervalIntegrable_const
   refine ⟨spike, fun _ => 0, ?_, integrable.congr_uIoo ?_, integrable, integrable.congr_uIoo ?_, ?_⟩
   · intro equal

@@ -133,6 +133,7 @@ theorem p060_l24 (h : Separators X) (ha : IsClosed A) (f : C(A,ℝ)) (F : C(X,�
       ((continuous_const.mul hg.1).mul F.continuous)
     intro x
     apply abs_lt.mp
+    change |π/2 * G x * F x| < π/2
     rw [mul_assoc,abs_mul,abs_of_pos (by positivity : 0 < π/2)]
     apply mul_lt_of_lt_one_right (by positivity)
     by_cases e : |F x| = 1

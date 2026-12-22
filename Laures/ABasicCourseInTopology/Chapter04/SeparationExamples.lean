@@ -111,8 +111,10 @@ theorem figure_4_4_quotient :
     rw [he] at hc
     have h := hc.closure_eq
     rw [closure_Ico zero_ne_one] at h
-    exact lt_irrefl (1 : ℝ) ((show (1 : ℝ) ∈ stripe by rw [← h]; exact right_mem_Icc.mpr
-      zero_le_one).2)
+    have endpoint : (1 : ℝ) ∈ stripe := by
+      rw [← h]
+      exact right_mem_Icc.mpr zero_le_one
+    exact lt_irrefl (1 : ℝ) endpoint.2
   · intro hc
     let g : C(ℝ, ℝ) := ⟨fun r => max r 1, continuous_id.max continuous_const⟩
     obtain ⟨k, hk, _⟩ := (example_2_4_16_maps stripe ⟨0, start⟩ g).mpr (by

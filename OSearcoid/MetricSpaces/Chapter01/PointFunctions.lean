@@ -37,10 +37,11 @@ def threePositions : Option Bool → ℝ
 theorem p028_l26 :
     ∃ d e : Option Bool → Option Bool → ℝ, IsMetric d ∧ IsMetric e ∧ d none = e none ∧ d ≠ e := by
   have injective : Function.Injective threePositions := by
-    rintro (_ | (_ | _)) (_ | (_ | _)) equal <;> norm_num [threePositions] at equal ⊢
+    rintro (_ | (_ | _)) (_ | (_ | _)) equal <;> try rfl
+    all_goals norm_num [threePositions] at equal
   refine ⟨discrete, _, example_1_1_7 _, pullMetric example_1_1_3.1 threePositions injective, ?_, ?_⟩
   · funext x
-    rcases x with _ | (_ | _) <;> norm_num [discrete, threePositions]
+    rcases x with _ | (_ | _) <;> norm_num [discrete, threePositions] <;> decide
   intro equal
   have impossible := congrFun (congrFun equal (some false)) (some true)
   norm_num [discrete, threePositions] at impossible

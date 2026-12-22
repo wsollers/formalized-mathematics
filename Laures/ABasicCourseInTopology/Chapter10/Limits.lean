@@ -65,8 +65,8 @@ lemma distinct (point : Bool) : first (patch point) ≠ second (patch point) := 
   let leg := collapse.1.app domain
   let distinguish : pushout leg leg ⟶ Bool :=
     pushout.desc (↾fun _ => false) (↾fun _ => true) (by
-      ext impossible : 1
-      exact (impossible ⟨point, rfl⟩).elim)
+      refine ConcreteCategory.hom_ext _ _ fun impossible => ?_
+      exact Empty.elim (impossible ⟨point, rfl⟩))
   intro coincident
   have equality := congrArg (fun value => distinguish ((pushoutObjIso collapse.1 collapse.1
     domain).hom value)) coincident
@@ -74,7 +74,9 @@ lemma distinct (point : Bool) : first (patch point) ≠ second (patch point) := 
     distinguish) (unitSection _)) =
     ((secondCopy.app domain ≫ (pushoutObjIso collapse.1 collapse.1 domain).hom ≫
     distinguish) (unitSection _)) at equality
-  simp [firstCopy, secondCopy, distinguish, leg] at equality
+  simp only [firstCopy, secondCopy, distinguish, leg, inl_comp_pushoutObjIso_hom_assoc,
+    inr_comp_pushoutObjIso_hom_assoc, pushout.inl_desc, pushout.inr_desc] at equality
+  exact Bool.false_ne_true equality
 
 lemma alternatives (region : Opens base) (value : Sections doubled region) :
     value = first region ∨ value = second region := by
@@ -86,13 +88,15 @@ lemma alternatives (region : Opens base) (value : Sections doubled region) :
     subst localValue
     apply comparison.toEquiv.injective
     exact agrees.symm.trans
-      (ConcreteCategory.congr_hom (inl_comp_pushoutObjIso_hom _ _ _) (unitSection region)).symm
+      (ConcreteCategory.congr_hom (inl_comp_pushoutObjIso_hom collapse.1 collapse.1 (op region))
+        (unitSection region)).symm
   · right
     have unique : localValue = unitSection region := funext fun _ => Subsingleton.elim _ _
     subst localValue
     apply comparison.toEquiv.injective
     exact agrees.symm.trans
-      (ConcreteCategory.congr_hom (inr_comp_pushoutObjIso_hom _ _ _) (unitSection region)).symm
+      (ConcreteCategory.congr_hom (inr_comp_pushoutObjIso_hom collapse.1 collapse.1 (op region))
+        (unitSection region)).symm
 
 lemma agreeOffDiagonal (left right : Bool) (different : left ≠ right) :
     first (patch left ⊓ patch right) = second (patch left ⊓ patch right) := by
@@ -122,14 +126,19 @@ theorem exercise_10_1_161_failure : ¬ doubled.IsSheaf := by
   intro glues
   have compatible : doubled.IsCompatible patch mixed := by
     intro left right
-    cases left <;> cases right <;>
-      simp only [mixed, Bool.false_eq_true, if_false, if_true, restrictFirst, restrictSecond]
-    · exact agreeOffDiagonal _ _ Bool.false_ne_true
-    · exact (agreeOffDiagonal _ _ (Ne.symm Bool.false_ne_true)).symm
-  obtain ⟨value, matches, _⟩ := glues.isSheafUniqueGluing patch mixed compatible
+    cases left <;> cases right
+    · rfl
+    · exact (restrictFirst (Opens.infLELeft _ _)).trans
+        ((agreeOffDiagonal false true Bool.false_ne_true).trans
+          (restrictSecond (Opens.infLERight _ _)).symm)
+    · exact (restrictSecond (Opens.infLELeft _ _)).trans
+        ((agreeOffDiagonal true false Bool.false_ne_true.symm).symm.trans
+          (restrictFirst (Opens.infLERight _ _)).symm)
+    · rfl
+  obtain ⟨value, glued, _⟩ := glues.isSheafUniqueGluing patch mixed compatible
   rcases alternatives _ value with rfl | rfl
-  · exact distinct true ((restrictFirst (Opens.leSupr patch true)).symm.trans (matches true))
-  · exact distinct false ((matches false).symm.trans (restrictSecond (Opens.leSupr patch false)))
+  · exact distinct true ((restrictFirst (Opens.leSupr patch true)).symm.trans (glued true))
+  · exact distinct false ((glued false).symm.trans (restrictSecond (Opens.leSupr patch false)))
 abbrev PresheafPushoutCanFailToGlue := exercise_10_1_161_failure
 
 end Laures.ABasicCourseInTopology.Chapter10

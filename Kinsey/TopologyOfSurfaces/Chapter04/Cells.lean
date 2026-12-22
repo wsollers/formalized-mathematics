@@ -68,8 +68,15 @@ theorem p062_l24 {i : I} (hi : CellCondition C i) (x : X) :
     x ∈ closure (C.core i) ↔ x ∈ C.core i ∨ ∃ j ∈ C.faces i, x ∈ C.core j := by
   have h := Set.ext_iff.mp hi.1.2.2.2 x
   simp only [mem_sdiff,mem_iUnion] at h
-  have h' : x ∈ C.core i → x ∈ closure (C.core i) := fun hx => subset_closure hx
-  tauto
+  constructor
+  · intro hx
+    by_cases hc : x ∈ C.core i
+    · exact Or.inl hc
+    · obtain ⟨j, hj, hxj⟩ := h.mp ⟨hx, hc⟩
+      exact Or.inr ⟨j, hj, hxj⟩
+  · rintro (hc | ⟨j, hj, hxj⟩)
+    · exact subset_closure hc
+    · exact (h.mpr ⟨j, hj, hxj⟩).1
 abbrev ClosedCellDecomposition := @p062_l24
 
 def FaceClosed (K : Set I) : Prop := ∀ i ∈ K, C.faces i ⊆ K

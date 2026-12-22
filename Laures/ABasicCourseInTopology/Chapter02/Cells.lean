@@ -22,7 +22,8 @@ def rimIn (n : ℕ) : C(↥(Rim n),↥(Disk n)) :=
     continuous_subtype_val.subtype_mk _⟩
 
 theorem rim_closed (n : ℕ) : IsClosedEmbedding (rimIn n) :=
-  (rimIn n).continuous.isClosedEmbedding (fun _ _ h => Subtype.ext (congrArg Subtype.val h))
+  (rimIn n).continuous.isClosedEmbedding fun _ _ h =>
+    Subtype.ext (congrArg (fun x : Disk n => x.val) h)
 
 abbrev definition_2_4_17 {n : ℕ} (f : C(↥(Rim n),X)) := Pushout f (rimIn n)
 abbrev AttachCell := @definition_2_4_17

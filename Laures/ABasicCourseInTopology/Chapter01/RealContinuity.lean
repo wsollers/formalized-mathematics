@@ -52,14 +52,17 @@ theorem exercise_1_1_9_b : ∃ f : ℝ → ℝ, ∀ x, ContinuousAt f x ↔ Irra
       rw [show f y = _ from dif_pos hr, abs_of_pos (by positivity)]
       exact lt_of_le_of_lt (one_div_le_one_div_of_le (by positivity)
         (add_le_add_left (Nat.cast_le.mpr hn) _)) hN
-    · simpa [f, hr] using hε
+    · rw [show f y = 0 from dif_neg hr, abs_zero]
+      exact hε
 abbrev ExactlyIrrationalContinuity := exercise_1_1_9_b
 
 theorem exercise_1_1_9_c : ∃ f : ℝ → ℝ, ∀ x, ContinuousAt f x ↔ x = 0 := by
   refine ⟨rationalPart id, fun x => ⟨rationalPartNecessary continuous_id, ?_⟩⟩
   rintro rfl
   refine Metric.continuousAt_iff.mpr fun ε hε => ⟨ε, hε, fun y hy => ?_⟩
-  by_cases h : Irrational y <;> simp [rationalPart, h, hy, hε]
+  by_cases h : Irrational y
+  · simp [rationalPart, h, hε]
+  · simpa [rationalPart, h] using hy
 abbrev ExactlyZeroContinuity := exercise_1_1_9_c
 
 theorem exercise_1_1_9_d : ¬ ∃ f : ℝ → ℝ, ∀ x,

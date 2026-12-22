@@ -19,6 +19,7 @@ private theorem vertical (x : ℝ) : Continuous (point x) := by
   refine continuous_id.prodMk (continuous_pi fun r => ?_)
   by_cases h : x = r
   · simp [h]
+    exact continuous_const
   · exact continuous_const.div (continuous_const.add continuous_id.abs)
       (fun t => ne_of_gt (add_pos_of_pos_of_nonneg (abs_pos.mpr (sub_ne_zero.mpr h)) (abs_nonneg t)))
 
@@ -35,7 +36,7 @@ private theorem sheetSeparable : SeparableSpace sheet := by
     have H : ({0}ᶜ : Set ℝ) ⊆ point x ⁻¹' closure (range j) :=
       fun r hr => subset_closure ⟨(x,⟨r,hr⟩),rfl⟩
     have hd' : Dense ({0}ᶜ : Set ℝ) := by
-      simpa using (dense_univ.sdiff_singleton (0 : ℝ))
+      exact (dense_univ.sdiff_singleton (0 : ℝ)).mono fun _ hx => hx.2
     exact closure_minimal H (isClosed_closure.preimage (vertical x)) (hd' t)
   exact hd.separableSpace hc
 

@@ -125,7 +125,7 @@ def bouquet : Set (Circle × Circle) :=
 
 theorem figure_1_5 :
     IsConnected bouquet ∧ ¬ IsConnected (bouquet \ {(1, 1)}) ∧
-    ¬ definition_1_2 bouquet (bouquet \ {(1, 1)}) := by
+    ¬ definition_1_2 bouquet (bouquet \ {(1, 1)} : Set (Circle × Circle)) := by
   have hc : IsConnected bouquet :=
     (isConnected_univ.prod isConnected_singleton).union
       ⟨(1, 1), ⟨trivial, rfl⟩, ⟨rfl, trivial⟩⟩ (isConnected_singleton.prod isConnected_univ)

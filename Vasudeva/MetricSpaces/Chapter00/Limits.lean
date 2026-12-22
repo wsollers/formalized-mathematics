@@ -33,7 +33,7 @@ theorem p015_l10 (f : ℝ → ℝ) (S : Set ℝ) (a limit : ℝ) :
     Tendsto f (𝓝[S \ {a}] a) (𝓝 limit) ↔
     ∀ ε > 0, ∃ δ > 0, ∀ x ∈ S, 0 < |x - a| → |x - a| < δ → |f x - limit| < ε := by
   rw [Metric.tendsto_nhdsWithin_nhds]
-  simp only [Real.dist_eq, mem_sdiff, mem_singleton_iff, abs_pos, sub_ne_zero, and_imp]
+  simp only [Real.dist_eq, Set.mem_sdiff, mem_singleton_iff, abs_pos, sub_ne_zero, and_imp]
 abbrev DeletedLimitCriterion := p015_l10
 
 theorem p015_l19 {g : ℝ → ℝ} (agree : EqOn f g (S \ {a})) :
@@ -136,13 +136,13 @@ theorem proposition_0_5_3 (interval : OrdConnected S) (continuous : ContinuousOn
   rcases le_total a b with increasing | decreasing
   · have inside := interval.out left right
     obtain ⟨c, interior, value⟩ := between.elim
-      (intermediate_value_Ioo increasing (continuous.mono inside))
-      (intermediate_value_Ioo' increasing (continuous.mono inside))
+      (fun member => intermediate_value_Ioo increasing (continuous.mono inside) member)
+      (fun member => intermediate_value_Ioo' increasing (continuous.mono inside) member)
     exact ⟨c, inside (Ioo_subset_Icc_self interior), Or.inl interior, value⟩
   · have inside := interval.out right left
     obtain ⟨c, interior, value⟩ := between.elim
-      (intermediate_value_Ioo' decreasing (continuous.mono inside))
-      (intermediate_value_Ioo decreasing (continuous.mono inside))
+      (fun member => intermediate_value_Ioo' decreasing (continuous.mono inside) member)
+      (fun member => intermediate_value_Ioo decreasing (continuous.mono inside) member)
     exact ⟨c, inside (Ioo_subset_Icc_self interior), Or.inr interior, value⟩
 abbrev IntermediateValueEitherOrientation := @proposition_0_5_3
 

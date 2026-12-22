@@ -157,14 +157,14 @@ theorem exercise_1_2_12_counterexample :
   obtain ⟨U,hU,hx⟩ := mem_sUnion.mp h
   rcases hS hU with ⟨a,b,rfl⟩ | ⟨k,_,rfl⟩ | ⟨g,_,rfl⟩
   · exact hx.1.ne (Subsingleton.elim _ _)
-  · exact (ne_of_lt hx) (Subsingleton.elim _ _)
-  · exact (ne_of_lt hx) (Subsingleton.elim _ _)
+  · exact (mem_Ioi.mp hx).ne (Subsingleton.elim _ _)
+  · exact (mem_Iio.mp hx).ne (Subsingleton.elim _ _)
 abbrev MissingEndpointCounterexample := exercise_1_2_12_counterexample
 
 theorem exercise_1_2_12_corrected [LinearOrder X] [TopologicalSpace X] [OrderTopology X] :
     (inferInstance : TopologicalSpace X) =
       generateFrom {U | (∃ a, U = Ioi a) ∨ (∃ b, U = Iio b)} := by
-  rw [OrderTopology.topology_eq_generate_intervals, Preorder.topology]
+  rw [OrderTopology.topology_eq_generate_intervals (α := X), Preorder.topology]
   congr 1
   ext U
   simp [exists_or]

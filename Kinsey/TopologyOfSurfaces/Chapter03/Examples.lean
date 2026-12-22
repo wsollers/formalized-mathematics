@@ -4,6 +4,7 @@ import Mathlib.Tactic.Linarith
 
 namespace Kinsey.TopologyOfSurfaces.Chapter03
 open Set TopologicalSpace Metric
+open scoped Topology
 noncomputable section
 
 def boxes (edge : ℝ → ℝ → Set ℝ) : Set (Set ℂ) :=
@@ -68,8 +69,9 @@ theorem p046_l22_basis : @IsTopologicalBasis ℝ lowerLine p046_l22 := by
        ⟨hc.trans hy.1, lt_of_lt_of_le hy.2 (min_le_right _ _)⟩⟩⟩
 abbrev LowerLimitBasis := p046_l22_basis
 
-lemma lower_open {a b : ℝ} (h : a < b) : IsOpen[lowerLine] (Ico a b) :=
-  p046_l22_basis.isOpen ⟨a,b,h,rfl⟩
+lemma lower_open {a b : ℝ} (h : a < b) : IsOpen[lowerLine] (Ico a b) := by
+  letI := lowerLine
+  exact p046_l22_basis.isOpen ⟨a,b,h,rfl⟩
 
 theorem p046_l26 :
     IsOpen[lowerLine] (Ico (0 : ℝ) 1) ∧

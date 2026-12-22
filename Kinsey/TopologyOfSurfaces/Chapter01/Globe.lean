@@ -90,7 +90,7 @@ private lemma no_injection (f : Globe → ℂ) (hf : Continuous f) (hi : Functio
   have him : (L z - L (↑(-z) : ℂ)).im = 0 := sub_eq_zero.mpr he
   have hr := congrArg Complex.re heq
   rw [exp_re, him, Real.cos_zero, mul_one, neg_re, one_re] at hr
-  exact (Real.exp_pos (L z - L (↑(-z) : ℂ)).re).not_ge (hr.le.trans neg_one_le_zero)
+  exact (Real.exp_pos (L z - L (↑(-z) : ℂ)).re).not_ge (hr.le.trans neg_one_lt_zero.le)
 
 theorem figure_1_6 :
     ¬ IsPreconnected shellᶜ ∧

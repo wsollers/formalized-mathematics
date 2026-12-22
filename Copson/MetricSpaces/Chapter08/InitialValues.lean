@@ -60,7 +60,8 @@ abbrev ShrinkTimeWindow := @p127_l22
 theorem p127_l24 (width : 0 < γ) (radius : 0 < δ) (positive : 0 < K) (nonneg : 0 ≤ M)
     (short : γ*(M+K*δ) < δ) : M*γ < δ*(1-K*γ) ∧ K*γ ∈ Ioo (0 : ℝ) 1 := by
   refine ⟨by linarith, by positivity, ?_⟩
-  exact lt_of_mul_lt_mul_right (a := K*γ) (b := 1) (by nlinarith [mul_nonneg nonneg width.le]) radius.le
+  apply lt_of_mul_lt_mul_right _ radius.le
+  linarith [mul_nonneg nonneg width.le]
 abbrev PicardConstants := @p127_l24
 
 theorem p127_l26 {path : ℝ → E} {times : Set ℝ}
@@ -96,15 +97,17 @@ theorem p128_l05 (regular : ContinuousField field t₀ γ a δ) (center : t₀ �
     path t₀ = a ∧ ∀ t ∈ window t₀ γ,
       HasDerivWithinAt path (field t (path t)) (window t₀ γ) t := by
   refine ⟨(fixed center).symm.trans ODE.picard_apply₀, fun t time => ?_⟩
-  exact (ODE.hasDerivWithinAt_picard_Icc center regular curve (fun _ ht => inside ht) a time)
-    .congr_of_mem (fun _ member => (fixed member).symm) time
+  have derivative := ODE.hasDerivWithinAt_picard_Icc center regular curve (fun _ ht => inside ht) a time
+  exact derivative.congr_of_mem (fun _ member => (fixed member).symm) time
 abbrev IntegralImpliesDifferential := @p128_l05
 
 abbrev p128_l09 (n : ℕ) (γ : ℝ) := C(Icc (-γ) γ, StateVector n)
 abbrev StateCurves := p128_l09
 
 theorem p128_l11 {n : ℕ} (x y : StateCurves n γ) :
-    dist x y = ⨆ t, ‖x t-y t‖ := by simp only [ContinuousMap.dist_eq_iSup, dist_eq_norm]
+    dist x y = ⨆ t, ‖x t-y t‖ := by
+  rw [ContinuousMap.dist_eq_iSup]
+  simp only [dist_eq_norm]
 abbrev UniformStateDistance := @p128_l11
 
 theorem p128_l12 (n : ℕ) (γ : ℝ) : CompleteSpace (StateCurves n γ) := inferInstance

@@ -24,8 +24,9 @@ theorem p117_l23_counterexample : ∃ g : ℝ → ℝ,
     | succ n previous =>
       rw [iterate_succ_apply', previous, pow_succ]
       simp [g, show (1/2 : ℝ)^n ≠ 0 by positivity, div_eq_mul_inv]
-  exact ⟨g, by simp_rw [formula]; exact tendsto_pow_atTop_nhds_zero_of_lt_one
-    (by norm_num) (by norm_num), by simp [g]⟩
+  refine ⟨g, ?_, by simp [g]⟩
+  simp_rw [formula]
+  exact tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
 abbrev DiscontinuousIterationMissesRoot := p117_l23_counterexample
 
 theorem p117_l23_corrected (limit : Tendsto (fun n => f^[n] start) atTop (𝓝 root))
@@ -115,9 +116,9 @@ theorem p121_l06 (nonzero : deriv f start ≠ 0)
   have first : DifferentiableAt ℝ f start := by
     by_contra fails
     exact nonzero (deriv_zero_of_not_differentiableAt fails)
-  convert (hasDerivAt_id' start).sub (first.hasDerivAt.div twice.hasDerivAt nonzero) using 1
-  field_simp
-  ring
+  have derivative := (hasDerivAt_id' start).sub (first.hasDerivAt.div twice.hasDerivAt nonzero)
+  refine derivative.congr_deriv ?_
+  field_simp <;> ring
 abbrev NewtonDerivative := @p121_l06
 
 def p121_l02 (f : ℝ → ℝ) (a b k : ℝ) :=
@@ -161,11 +162,12 @@ theorem p121_l11_counterexample :
   refine ⟨?_, by norm_num, by rw [slope]; norm_num [g], ?_⟩
   · unfold NewtonData p121_l02
     rw [slope]
+    simp only [div_one]
     refine ⟨by unfold g; fun_prop, by unfold g; fun_prop, fun x _ =>
       ⟨one_ne_zero, differentiableAt_const _, by simp⟩⟩
-  · intro x member
-    rw [p120_l31 (by rw [slope]; exact one_ne_zero)]
-    unfold g
+  · intro x member fixed
+    have zero := (p120_l31 (f := g) (start := x) (by rw [slope]; exact one_ne_zero)).mp fixed
+    unfold g at zero
     linarith [member.2.2]
 abbrev NewtonIntervalEscape := p121_l11_counterexample
 
@@ -178,7 +180,7 @@ theorem p121_l11_corrected (data : NewtonData f a b k) (small : k < 1)
   have nonneg := (abs_nonneg _).trans (data.2.2 start (Ioo_subset_Icc_self seed)).2.2
   have positive : 0 < δ := pos_of_mul_pos_left ((abs_nonneg _).trans_lt initial) (sub_pos.mpr small).le
   have near : dist start (NewtonStep f start) < δ*(1-k) := by
-    simpa [Real.dist_eq, NewtonStep, p120_l30] using initial
+    simpa only [Real.dist_eq, NewtonStep, p120_l30, sub_sub_cancel] using initial
   have bound := fun x (hx : x ∈ ball start δ) y (hy : y ∈ ball start δ) =>
     p121_l09 data x (inside hx) y (inside hy)
   have invariant := ballInvariant positive nonneg bound near

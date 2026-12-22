@@ -19,7 +19,7 @@ theorem corollary_11_1_4_unique (first second : SimplexCategory ⥤ C)
   have all := SimplexCategory.morphismProperty_eq_top
     (MorphismProperty.naturalityProperty (F₁ := first) (F₂ := second)
       (fun ordinal => eqToHom (objects ordinal))) faces folds
-  apply Functor.ext objects
+  refine CategoryTheory.Functor.ext objects ?_
   intro source target arrow
   have natural : first.map arrow ≫ eqToHom (objects target) =
       eqToHom (objects source) ≫ second.map arrow := all.symm.le arrow (by simp)

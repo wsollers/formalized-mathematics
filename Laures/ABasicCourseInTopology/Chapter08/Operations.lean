@@ -25,7 +25,10 @@ theorem remark_8_1_4 {p : C(X,B)} (coveringMap : Covering p) (g : C(T,B)) :
         Prod.ext (Subtype.ext (z.val.property.trans (chartOverBase (forgetParameter z)).symm)) rfl
       exact Subtype.ext (Subtype.ext (Prod.ext rfl (congrArg Subtype.val
         ((congrArg chart.symm chartCoordinates).trans (chart.symm_apply_apply _)))))
-    right_inv := fun y => Prod.ext rfl (congrArg Prod.snd (chart.apply_symm_apply _))
+    right_inv := fun y => by
+      apply Prod.ext
+      · rfl
+      · exact congrArg Prod.snd (chart.apply_symm_apply (baseMap y.1, y.2))
     continuous_toFun := by unfold forgetParameter; fun_prop
     continuous_invFun := by unfold pullbackSection baseMap; fun_prop }
   exact IsEvenlyCovered.to_isEvenlyCovered_preimage (I := Fiber p (g t))

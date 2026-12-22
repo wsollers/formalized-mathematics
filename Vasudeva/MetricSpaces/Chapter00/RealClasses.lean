@@ -121,7 +121,7 @@ theorem proposition_0_10_8 :
     ∀ x y : ℚ, embedRational (x + y) = embedRational x + embedRational y ∧
       embedRational (x * y) = embedRational x * embedRational y ∧
       (embedRational x < embedRational y ↔ x < y) ∧ embedRational |x| = |embedRational x| := by
-  have formula : embedRational = fun q => (q : ℝ) := funext fun _ => Real.mk_const
+  have formula : embedRational = fun q : ℚ => (q : ℝ) := funext fun _ => Real.mk_const
   rw [formula]
   exact ⟨Rat.cast_injective, Rat.cast_zero, Rat.cast_one,
     fun x y => ⟨Rat.cast_add x y, Rat.cast_mul x y, Rat.cast_lt, Rat.cast_abs x⟩⟩

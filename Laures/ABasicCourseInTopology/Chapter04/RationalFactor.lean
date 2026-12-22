@@ -29,9 +29,10 @@ private theorem closedCurtain : IsClosed curtain := by
     rintro n ⟨⟨x,y⟩, he, hx⟩
     change x = (n : ℝ) + min (1/2 : ℝ) |(y : ℝ) - center n| at he
     change x < (N : ℝ) at hx
-    have hn : (n : ℝ) < N := by linarith [show 0 ≤ min (1/2 : ℝ) |(y : ℝ) - center n|
-      from le_min (by norm_num) (abs_nonneg _)]
-    exact_mod_cast hn
+    have nonneg : 0 ≤ min (1/2 : ℝ) |(y : ℝ) - center n| :=
+      le_min (by norm_num) (abs_nonneg _)
+    have hn : (n : ℝ) < N := by linarith
+    exact mem_Iio.mpr (Nat.cast_lt.mp hn)
   exact h.isClosed_iUnion fun n => isClosed_eq continuous_fst
     (continuous_const.add (continuous_const.min
       (((Rat.continuous_coe_real.comp continuous_snd).sub continuous_const).abs)))

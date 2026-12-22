@@ -57,7 +57,7 @@ lemma graph_in_box {v : SlopeTrace} (inside : v ∈ closedBall 0 δ) {t : ℝ}
 
 theorem p131_l25 (regular : Continuous F) (nonneg : 0 ≤ M) (bound : ∀ p ∈ box δ, |F p| ≤ M)
     {v : SlopeTrace} (inside : v ∈ closedBall 0 δ) (scale : ℝ) :
-    dist (BoundaryOperator regular scale v) 0 ≤ |scale|*M/2 := by
+    dist (BoundaryOperator regular scale v) 0 ≤ |scale| * M/2 := by
   apply (ContinuousMap.dist_le (by positivity)).mpr
   intro t
   have estimate := p131_l24 (g := forcing F v) scale nonneg
@@ -87,7 +87,7 @@ abbrev ForceDifferenceBound := @p132_l10
 theorem p132_l16 (data : BoundaryData F δ μ ν) (scale : ℝ) (v : SlopeTrace)
     (left : v ∈ closedBall 0 δ) (w : SlopeTrace) (right : w ∈ closedBall 0 δ) :
     dist (BoundaryOperator data.1 scale v) (BoundaryOperator data.1 scale w) ≤
-      |scale|*(μ+ν)/2 * dist v w := by
+      |scale| * (μ+ν)/2 * dist v w := by
   have nonneg := add_nonneg data.2.1 data.2.2.1
   apply (ContinuousMap.dist_le (by positivity)).mpr
   intro t
@@ -153,12 +153,12 @@ theorem p131_l05_position (regular : Continuous F) (v : SlopeTrace) :
 abbrev GreenEquationInPositionCoordinates := @p131_l05_position
 
 theorem p132_l19 (data : BoundaryData F δ μ ν) (radius : 0 < δ) (positive : 0 < M)
-    (bound : ∀ p ∈ box δ, |F p| ≤ M) (small : |scale|*M < 2*δ)
-    (short : |scale|*(μ+ν) < 2) : ∃! v, BoundarySolution F scale δ v := by
+    (bound : ∀ p ∈ box δ, |F p| ≤ M) (small : |scale| * M < 2*δ)
+    (short : |scale| * (μ+ν) < 2) : ∃! v, BoundarySolution F scale δ v := by
   have invariant := (p131_l26 data.1 positive bound ((lt_div_iff₀ positive).mpr small)).mono_right
     ball_subset_closedBall
   have nonneg := add_nonneg data.2.1 data.2.2.1
-  have ratio : |scale|*(μ+ν)/2 < 1 := by linarith
+  have ratio : |scale| * (μ+ν)/2 < 1 := by linarith
   obtain ⟨v, inside, fixed, _⟩ := completeInvariant isClosed_closedBall.isComplete invariant
     (mem_closedBall_self radius.le) (by positivity) ratio (p132_l16 data scale)
   refine ⟨v, (p131_l05_iff data.1 v).mpr ⟨inside, fixed⟩, ?_⟩
@@ -173,7 +173,7 @@ theorem p132_l19_test_counterexample :
       (∀ p ∈ box 1, |constant p| ≤ 1) ∧
       |(3/2 : ℝ)| * 1 < 2 * 1 ∧ |(3/2 : ℝ)| * (1+0) < 2 ∧
       ¬ dist (0 : SlopeTrace) (BoundaryOperator data.1 (3/2) 0) <
-        1 * (1-|(3/2 : ℝ)|*(1+0)/2) := by
+        1 * (1-|(3/2 : ℝ)| * (1+0)/2) := by
   intro constant
   have data : BoundaryData constant 1 1 0 :=
     ⟨continuous_const, zero_le_one, le_rfl, fun x y z w t _ _ => by
@@ -197,9 +197,9 @@ theorem p130_l09 (data : BoundaryData F δ μ ν) (radius : 0 < δ) :
   have bound (p) (hp : p ∈ box δ) : |F p| ≤ M :=
     (maximum ⟨p, hp, rfl⟩).trans (le_max_right _ _)
   have small := (continuous_abs.mul continuous_const).continuousAt
-    (x := (0 : ℝ)) |>.eventually (gt_mem_nhds (show |(0 : ℝ)|*M < 2*δ by simp [radius]))
+    (x := (0 : ℝ)) |>.eventually (gt_mem_nhds (show |(0 : ℝ)| * M < 2*δ by simp [radius]))
   have short := (continuous_abs.mul continuous_const).continuousAt
-    (x := (0 : ℝ)) |>.eventually (gt_mem_nhds (show |(0 : ℝ)|*(μ+ν) < 2 by norm_num))
+    (x := (0 : ℝ)) |>.eventually (gt_mem_nhds (show |(0 : ℝ)| * (μ+ν) < 2 by norm_num))
   exact (small.and short).mono fun _ good => p132_l19 data radius positive bound good.1 good.2
 abbrev SmallParameterBoundaryTheorem := @p130_l09
 

@@ -56,7 +56,8 @@ def integralPart (upper : ℝ → ℝ) (K : Kernel) (x : IntervalFunctions a b) 
 lemma integralPart_continuous (data : IntegralData a b upper K) (x : IntervalFunctions a b) :
     Continuous (integralPart order upper K x) := by
   let clipped := fun (s : Icc a b) (t : ℝ) => max a (min t (upper s))
-  have regular : Continuous (uncurry fun s t => K (s, clipped s t) * extendInterval order x t) := by
+  have regular : Continuous (uncurry fun (s : Icc a b) t =>
+      K (s, clipped s t) * extendInterval order x t) := by
     have joint : Continuous (fun p : Icc a b × ℝ => ((p.1 : ℝ), clipped p.1 p.2)) :=
       (continuous_subtype_val.comp continuous_fst).prodMk (continuous_const.max
         (continuous_snd.min (data.limit.comp (continuous_subtype_val.comp continuous_fst))))
@@ -95,8 +96,8 @@ lemma integral_estimate (data : IntegralData a b upper K) (positive : 0 < M)
     (bound : ∀ p ∈ integralRegion a b upper, |K p| ≤ M)
     (φ x y : IntervalFunctions a b) (scale : ℝ) (s : Icc a b) :
     dist (integralStep order data φ scale x s) (integralStep order data φ scale y s) ≤
-      |scale|*M*(b-a)*dist x y := by
-  rw [Real.dist_eq, integral_difference order data, abs_mul, ← Real.norm_eq_abs (∫ _ in _.._, _)]
+      |scale| * M*(b-a)*dist x y := by
+  rw [Real.dist_eq, integral_difference order data, abs_mul]
   have interval := data.range s.property
   have estimate : ‖∫ t in a..upper s, K (s,t) * (extendInterval order x t - extendInterval order y t)‖
       ≤ M * dist x y * |upper s - a| := by
@@ -104,11 +105,12 @@ lemma integral_estimate (data : IntegralData a b upper K) (positive : 0 < M)
     intro t ht
     rw [uIoc_of_le interval.1] at ht
     rw [Real.norm_eq_abs, abs_mul, ← Real.dist_eq]
-    exact mul_le_mul (bound _ ⟨s.property, ht.1.le, ht.2⟩)
-      (ContinuousMap.dist_apply_le_dist (projIcc a b order t)) dist_nonneg positive.le
-  rw [abs_of_nonneg (sub_nonneg.mpr interval.1)] at estimate
+    exact mul_le_mul (bound (s,t) ⟨s.property, ht.1.le, ht.2⟩)
+      (ContinuousMap.dist_apply_le_dist (f := x) (g := y) (projIcc a b order t))
+      dist_nonneg positive.le
+  rw [Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr interval.1)] at estimate
   apply (mul_le_mul_of_nonneg_left estimate (abs_nonneg scale)).trans
-  nlinarith [mul_nonneg (show 0 ≤ |scale|*M*dist x y by positivity) (sub_nonneg.mpr interval.2)]
+  nlinarith [mul_nonneg (show 0 ≤ |scale| * M*dist x y by positivity) (sub_nonneg.mpr interval.2)]
 
 abbrev square := fun (a b : ℝ) => Icc a b ×ˢ Icc a b
 
@@ -132,17 +134,17 @@ abbrev CompactKernelAndDatumBounds := @p133_l18
 theorem p133_l21 (positive : 0 < M) (bound : ∀ p ∈ square a b, |K p| ≤ M)
     (scale : ℝ) (x y : IntervalFunctions a b) (s : Icc a b) :
     dist (FredholmStep order regular φ scale x s) (FredholmStep order regular φ scale y s)
-      ≤ |scale|*M*(b-a)*dist x y :=
+      ≤ |scale| * M*(b-a)*dist x y :=
   integral_estimate order (squareData regular) positive bound φ x y scale s
 abbrev FredholmPointEstimate := @p133_l21
 
 theorem p133_l24 (positive : 0 < M) (bound : ∀ p ∈ square a b, |K p| ≤ M)
-    (small : |scale|*M*(b-a) ≤ k) (x y : IntervalFunctions a b) :
+    (small : |scale| * M*(b-a) ≤ k) (x y : IntervalFunctions a b) :
     dist (FredholmStep order regular φ scale x) (FredholmStep order regular φ scale y) ≤ k * dist x y := by
   have width := sub_nonneg.mpr order
-  exact ((ContinuousMap.dist_le (by positivity)).mpr
-    (p133_l21 order regular φ positive bound scale x y)).trans
-    (mul_le_mul_of_nonneg_right small dist_nonneg)
+  refine le_trans ?_ (mul_le_mul_of_nonneg_right small (show 0 ≤ dist x y from dist_nonneg))
+  exact (ContinuousMap.dist_le (by positivity)).mpr
+    (p133_l21 order regular φ positive bound scale x y)
 abbrev FredholmUniformEstimate := @p133_l24
 
 theorem p133_l28 (scale : ℝ) : FredholmStep order regular φ scale 0 = φ := by
@@ -151,7 +153,7 @@ theorem p133_l28 (scale : ℝ) : FredholmStep order regular φ scale 0 = φ := b
 abbrev FredholmAtZero := @p133_l28
 
 theorem p133_l30 (positive : 0 < M) (bound : ∀ p ∈ square a b, |K p| ≤ M)
-    (small : |scale|*M*(b-a) ≤ k) (ratio : k ∈ Ioo (0 : ℝ) 1)
+    (small : |scale| * M*(b-a) ≤ k) (ratio : k ∈ Ioo (0 : ℝ) 1)
     {m : ℝ} (size : ∀ s, |φ s| ≤ m) (large : m/(1-k) < δ) :
     ∃! x, x ∈ ball 0 δ ∧ FredholmStep order regular φ scale x = x := by
   have nonneg := (abs_nonneg _).trans (size ⟨a,le_rfl,order⟩)
@@ -166,9 +168,10 @@ abbrev FredholmBallSolution := @p133_l30
 theorem p133_l03 : ∀ᶠ scale in 𝓝 (0 : ℝ), ∃! x, FredholmStep order regular φ scale x = x := by
   obtain ⟨M, positive, bound⟩ := kernel_bound (squareData regular)
   have width := sub_nonneg.mpr order
-  have near : ∀ᶠ r in 𝓝 (0 : ℝ), |r|*M*(b-a) < 1 :=
-    ((continuous_abs.mul continuous_const).mul continuous_const).continuousAt.eventually
-      (gt_mem_nhds (by simp))
+  have continuousFactor : Continuous (fun r : ℝ => |r| * M*(b-a)) := by fun_prop
+  have near : ∀ᶠ r in 𝓝 (0 : ℝ), |r| * M*(b-a) < 1 :=
+    (continuousFactor.tendsto 0).eventually
+      (gt_mem_nhds (show |(0 : ℝ)| * M*(b-a) < 1 by simp))
   exact near.mono fun r small => globalFixed (by positivity) small
     (p133_l24 order regular φ positive bound le_rfl)
 abbrev FredholmExistenceUniqueness := @p133_l03
@@ -185,8 +188,10 @@ theorem p134_l08 {x y : IntervalFunctions a b} (solves : FredholmStep order regu
   ext s
   have first := DFunLike.congr_fun solves s
   have second := DFunLike.congr_fun null s
+  have extend_sum (t : ℝ) : extendInterval order (x+y) t =
+      extendInterval order x t + extendInterval order y t := rfl
   simp only [FredholmStep, p133_l11, integralStep, integralPart, ContinuousMap.coe_mk,
-    ContinuousMap.zero_apply, ContinuousMap.add_apply, extendInterval, mul_add] at first second ⊢
+    ContinuousMap.zero_apply, ContinuousMap.add_apply, extend_sum, mul_add] at first second ⊢
   rw [intervalIntegral.integral_add (row_integrable order (squareData regular) x s)
     (row_integrable order (squareData regular) y s)]
   linarith

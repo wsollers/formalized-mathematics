@@ -211,9 +211,9 @@ abbrev FrobeniusEigenvalueDisc := @p123_l16
 theorem p123_l17 (small : (∑ i, ∑ j, ‖A i j‖^2) < 1) : IsUnit (1-A) := by
   rw [isUnit_iff_isUnit_det, isUnit_iff_ne_zero]
   intro singular
-  obtain ⟨v, different, kernel⟩ := (Matrix.exists_mulVec_eq_zero_iff (1-A)).mpr singular
+  obtain ⟨v, different, kernel⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr singular
   rw [sub_mulVec, one_mulVec, sub_eq_zero] at kernel
-  have short := p123_l16 A small (z := 1) different (by rw [one_smul, kernel.symm])
+  have short := p123_l16 A small (z := 1) different (by rw [one_smul]; exact kernel.symm)
   simp at short
 abbrev FrobeniusCriterionNonsingular := @p123_l17
 

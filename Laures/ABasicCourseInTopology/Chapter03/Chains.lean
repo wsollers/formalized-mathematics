@@ -146,7 +146,7 @@ theorem p058_l37 (n : ℕ) (x : X) :
   have lo' : 2 * (level (C n) x : ℝ) ≤ level (C (n+1)) x + 1 := by exact_mod_cast lo
   have hp : 0 ≤ (1/2 : ℝ)^n := by positivity
   unfold p058_l30
-  rw [pow_succ]
+  rw [pow_succ (1/2 : ℝ) n]
   have h := mul_le_mul_of_nonneg_right hi' hp
   have h' := mul_le_mul_of_nonneg_right lo' hp
   constructor
@@ -233,9 +233,9 @@ theorem p059_l27 : UrysohnFunction A B (stairLimit C) := by
   · exact isClosed_Icc.mem_of_tendsto (p058_l33 C refines x).2.1
       (Eventually.of_forall fun n => (p058_l32 (C n) x).1)
   · exact tendsto_nhds_unique (p058_l33 C refines x).2.1
-      (tendsto_const_nhds.congr (Eventually.of_forall fun n => ((p058_l32 (C n) x).2.1 hx).symm))
+      (tendsto_const_nhds.congr fun n => ((p058_l32 (C n) x).2.1 hx).symm)
   · exact tendsto_nhds_unique (p058_l33 C refines x).2.1
-      (tendsto_const_nhds.congr (Eventually.of_forall fun n => ((p058_l32 (C n) x).2.2 hx).symm))
+      (tendsto_const_nhds.congr fun n => ((p058_l32 (C n) x).2.2 hx).symm)
 abbrev StaircaseLimitSeparator := @p059_l27
 
 end Laures.ABasicCourseInTopology.Chapter03

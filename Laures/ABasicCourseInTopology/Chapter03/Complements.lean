@@ -110,7 +110,7 @@ theorem p061_l24 : ContinuousOn jump ({0}ᶜ : Set ℝ) ∧
     have h₁ := closure_minimal hr (isClosed_singleton.preimage hF)
     rw [closure_Iio] at h₀
     rw [closure_Ioi] at h₁
-    exact zero_ne_one ((show F 0 = 0 from h₀ le_rfl).symm.trans (h₁ le_rfl))
+    exact zero_ne_one ((show F 0 = 0 from h₀ self_mem_Iic).symm.trans (h₁ self_mem_Ici))
 abbrev NoExtensionAcrossJump := p061_l24
 
 theorem p057_l12_counterexample :
