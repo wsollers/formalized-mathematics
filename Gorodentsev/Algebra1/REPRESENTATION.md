@@ -72,3 +72,7 @@ An operator lives in `Module.End`. Spectrum in the base field means eigenvalues,
 ## 16 · BilinearPairings
 
 `LinearMap.BilinForm` is curried in the first slot. The right correlation therefore uses `flip`; its image dimension must not be identified with other ranks without proof. The odd-size determinant argument needs two nonzero in the field. The basic identities do not require this restriction.
+
+## 17 · Polarization
+
+The book starts with quadratic polynomials. Statements here concern their evaluated quadratic maps; the polynomial comparison remains open. `QuadraticMap.associatedHom` includes the factor one half, unlike `polarBilin`. `[Invertible (2 : K)]` enforces the characteristic restriction.

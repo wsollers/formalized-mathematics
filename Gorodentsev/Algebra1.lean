@@ -14,3 +14,4 @@ import Gorodentsev.Algebra1.Chapter13.GroupPresentations
 import Gorodentsev.Algebra1.Chapter14.Torsion
 import Gorodentsev.Algebra1.Chapter15.Eigenvectors
 import Gorodentsev.Algebra1.Chapter16.BilinearPairings
+import Gorodentsev.Algebra1.Chapter17.Polarization
