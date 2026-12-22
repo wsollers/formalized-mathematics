@@ -14,5 +14,6 @@ last chapter of each block. Imports are collected in the book root.
 |---:|---|---:|---:|---:|---:|
 | 0 | [Preliminaries](Chapter00/IntegersAndMappings.lean) | 18–41 | 31 | 10 | 70 |
 | 1 | [Introduction to groups](Chapter01/SquareSymmetries.lean) | 44–53 | 12 | 2 | 22 |
-Total: 43 | 12 | 92 (implemented, referenced, open).
-Next: chapter 2, PDF 55.
+| 2 | [Groups](Chapter02/OperationsAndCancellation.lean) | 55–71 | 17 | 3 | 59 |
+Total: 60 | 15 | 151 (implemented, referenced, open).
+Next: chapter 3, PDF 72.

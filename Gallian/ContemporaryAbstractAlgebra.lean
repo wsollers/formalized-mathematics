@@ -1,2 +1,3 @@
 import Gallian.ContemporaryAbstractAlgebra.Chapter00.IntegersAndMappings
 import Gallian.ContemporaryAbstractAlgebra.Chapter01.SquareSymmetries
+import Gallian.ContemporaryAbstractAlgebra.Chapter02.OperationsAndCancellation
