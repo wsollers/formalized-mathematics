@@ -1,0 +1,20 @@
+# Michael Spivak, A Comprehensive Introduction to Differential Geometry, Volume One (third edition, Publish or Perish)
+
+Private scan: 508 PDF pages, SHA-256
+`e3807dfea701d0bb828d2f14b44d3d060acbabb95ea3f80cf035d1f0a27d310f`. No scan, extracted text or page images are included.
+
+Source identifiers `pNNN_lNN` use one-based PDF pages and nonempty OCR rows,
+including headings, folios and formula fragments. A span ends at the indicated
+row on its final page. Printed folios are tracked separately (PDF minus 15).
+Suffixes distinguish claims sharing a row. OCR can reorder display fragments,
+confuse numerals and omit labels. Problem locators are provisional; the row,
+not an inferred problem number, controls. Broad scope gaps include unsegmented
+prose, examples, exercises, subparts, hints and any missed or conflated labels.
+A numbered claim gap may overlap a proved part or special case. A full visual
+collation against the rendered scan has not been completed.
+
+The contents identify topics, not numbered sections. The scope rows follow these topics and the addenda. Correction sheets (PDF 507–508) amend the corresponding printed items; see representation notes. No OCR text was recovered on PDF 473, 491 or 505, which may be blank separators.
+
+| Unit | PDF | Printed |
+|---|---:|---:|
+| Chapter01 · Manifolds | 16–41 | 1–26 |

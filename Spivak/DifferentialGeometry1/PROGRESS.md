@@ -1,0 +1,12 @@
+# Michael Spivak, A Comprehensive Introduction to Differential Geometry, Volume One (third edition, Publish or Perish)
+
+Draft. **Lean was not run locally; these proof scripts remain unverified.**
+The author and book imports are part of [CI discovery](../../BUILD.md).
+[Manifest](coverage/manifest.json) and [issues](coverage/issues.json) distinguish
+proved scripts, reused definitions and unresolved work. Open rows count
+obligations, not distinct theorems: section gaps overlap item rows and may
+contain multiple unseparated items. Counts are not percentages of the text.
+
+| Unit | PDF | Implemented | Referenced | Open | First unresolved scope |
+|---|---:|---:|---:|---:|---|
+| Chapter01 · Manifolds | 16–41 | 18 | 2 | 76 | `p016_l01_scope` |
