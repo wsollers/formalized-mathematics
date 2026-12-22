@@ -26,6 +26,7 @@ parent does not imply every part is open. No chapter is complete.
 | 14 Differential Forms | 367–394 | 3 | 1 | 127 | 131 |
 | 15 Orientations | 395–417 | 3 | 1 | 120 | 124 |
 | 16 Integration on Manifolds | 418–457 | 4 | 0 | 201 | 205 |
-| Total | 19–457 | 66 | 21 | 2421 | 2508 |
+| 17 De Rham Cohomology | 458–484 | 3 | 2 | 118 | 123 |
+| Total | 19–484 | 69 | 23 | 2539 | 2631 |
 
-Next: PDF 458.
+Next: PDF 485.

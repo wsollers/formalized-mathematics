@@ -36,3 +36,4 @@ private renders, not every page. No claim of exhaustive item-level review.
 | 14 Differential Forms | 367–394 | 349–376 |
 | 15 Orientations | 395–417 | 377–399 |
 | 16 Integration on Manifolds | 418–457 | 400–439 |
+| 17 De Rham Cohomology | 458–484 | 440–466 |

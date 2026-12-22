@@ -125,3 +125,11 @@ not of multilinear maps. `e` supplies the dimension witness in 16.35(b,c).
 The absolute value distinguishes density transport from the signed law
 in 14.9. No manifold integral is identified with a coordinate integral yet.
 
+## 17 De Rham Cohomology
+
+Model three successive real form spaces by `U`, `V`, `W` with adjacent
+linear arrows. The zero-composite law is an explicit input to the inclusion,
+not a proof of the geometric `d² = 0` claim. `comap` along the kernel
+inclusion realizes exact forms as a subspace of closed ones. The zero object
+is tested with `Subsingleton`, not by selecting representatives canonically.
+
