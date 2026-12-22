@@ -27,5 +27,6 @@ last chapter of each block. Imports are collected in the book root.
 | 12 | [Introduction to rings](Chapter12/RingLaws.lean) | 252–262 | 8 | 2 | 68 |
 | 13 | [Integral domains](Chapter13/DomainsAndCharacteristic.lean) | 264–275 | 13 | 2 | 88 |
 | 14 | [Ideals and factor rings](Chapter14/Ideals.lean) | 277–294 | 9 | 2 | 144 |
-Total: 186 | 42 | 1340 (implemented, referenced, open).
-Next: chapter 15, PDF 295.
+| 15 | [Ring homomorphisms](Chapter15/MapsAndFractions.lean) | 295–306 | 14 | 2 | 91 |
+Total: 200 | 44 | 1431 (implemented, referenced, open).
+Next: chapter 16, PDF 308.
