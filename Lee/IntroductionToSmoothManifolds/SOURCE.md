@@ -42,3 +42,4 @@ private renders, not every page. No claim of exhaustive item-level review.
 | 20 The Exponential Map | 533–557 | 515–539 |
 | 21 Quotient Manifolds | 558–581 | 540–563 |
 | 22 Symplectic Manifolds | 582–613 | 564–595 |
+| Appendix A: Review of Topology | 614–634 | 596–616 |

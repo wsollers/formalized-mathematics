@@ -20,3 +20,4 @@ import Lee.IntroductionToSmoothManifolds.Chapter19.Involutivity
 import Lee.IntroductionToSmoothManifolds.Chapter20.Adjoint
 import Lee.IntroductionToSmoothManifolds.Chapter21.OrbitSpace
 import Lee.IntroductionToSmoothManifolds.Chapter22.SymplecticComplements
+import Lee.IntroductionToSmoothManifolds.AppendixA.ContinuousMaps

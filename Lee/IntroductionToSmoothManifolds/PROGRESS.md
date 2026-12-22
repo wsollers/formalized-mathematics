@@ -32,6 +32,7 @@ parent does not imply every part is open. No chapter is complete.
 | 20 The Exponential Map | 533–557 | 2 | 1 | 115 | 118 |
 | 21 Quotient Manifolds | 558–581 | 2 | 2 | 139 | 143 |
 | 22 Symplectic Manifolds | 582–613 | 9 | 6 | 191 | 206 |
-| Total | 19–613 | 87 | 36 | 3196 | 3319 |
+| Appendix A: Review of Topology | 614–634 | 17 | 0 | 280 | 297 |
+| Total | 19–634 | 104 | 36 | 3476 | 3616 |
 
-Next: PDF 614.
+Next: PDF 635.

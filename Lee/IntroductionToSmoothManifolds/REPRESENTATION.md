@@ -173,3 +173,11 @@ the dimension, not truncated natural-number division. The orthogonality
 arguments only require the hypotheses shown, even when the book supplies
 both alternation and nondegeneracy. Problem 22-1 is the proof of 22.5.
 
+## Appendix A: Review of Topology
+
+A.2(b) uses equality of every pair of values and hence includes maps with
+empty source and target. Sequence convergence uses the filter at infinity on
+`ℕ`; a finite change or a shift to positive indexing makes no difference.
+`IsHomeomorph` is the predicate on the given unbundled function. Compactness
+here is a finite-subcover property, separate from Hausdorff separation.
+
