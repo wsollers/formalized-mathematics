@@ -1,0 +1,476 @@
+{
+  "open": [
+    {
+      "id": "p015_l02",
+      "pdf": [
+        15,
+        15
+      ],
+      "lines": [
+        2,
+        8
+      ],
+      "issue": "Package the disjoint Hom-family convention using dependent source and target indices."
+    },
+    {
+      "id": "p015_l45",
+      "pdf": [
+        15,
+        15
+      ],
+      "lines": [
+        45,
+        47
+      ],
+      "issue": "Prove the cubic homeomorphism lacks a differentiable inverse at zero."
+    },
+    {
+      "id": "p016_l03",
+      "pdf": [
+        16,
+        16
+      ],
+      "lines": [
+        3,
+        5
+      ],
+      "issue": "Identify composition on automorphisms with a group operation."
+    },
+    {
+      "id": "p016_l08",
+      "pdf": [
+        16,
+        16
+      ],
+      "lines": [
+        8,
+        19
+      ],
+      "issue": "Encode both variance conventions for multiargument functors."
+    },
+    {
+      "id": "p016_l23",
+      "pdf": [
+        16,
+        16
+      ],
+      "lines": [
+        23,
+        31
+      ],
+      "issue": "Recover natural transformations and their category from the naturality square."
+    },
+    {
+      "id": "p017_l06",
+      "pdf": [
+        17,
+        17
+      ],
+      "lines": [
+        6,
+        14
+      ],
+      "issue": "Compare signed permutation symmetry with vanishing at repeated arguments over the reals."
+    },
+    {
+      "id": "p017_l20",
+      "pdf": [
+        17,
+        17
+      ],
+      "lines": [
+        20,
+        21
+      ],
+      "issue": "Relate invertibility of an endomorphism to its determinant."
+    },
+    {
+      "id": "p017_l22",
+      "pdf": [
+        17,
+        17
+      ],
+      "lines": [
+        22,
+        26
+      ],
+      "issue": "Compare the norm with an infimum over admissible bounds, including the zero domain."
+    },
+    {
+      "id": "p017_l30",
+      "pdf": [
+        17,
+        17
+      ],
+      "lines": [
+        30,
+        33
+      ],
+      "issue": "Compare the two coordinate norms and independence of topology from basis."
+    },
+    {
+      "id": "p018_l09",
+      "pdf": [
+        18,
+        18
+      ],
+      "lines": [
+        9,
+        11
+      ],
+      "issue": "Construct the orthonormal-coordinate isometry including the basis-vector formula."
+    },
+    {
+      "id": "p018_l12",
+      "pdf": [
+        18,
+        18
+      ],
+      "lines": [
+        12,
+        15
+      ],
+      "issue": "Reconcile matrix dimensions with the source convention for linear maps."
+    },
+    {
+      "id": "chapter01_proposition_2_1",
+      "pdf": [
+        18,
+        18
+      ],
+      "lines": [
+        28,
+        35
+      ],
+      "issue": "Construct the iterated currying isometry for an arbitrary number of factors."
+    },
+    {
+      "id": "p019_l09",
+      "pdf": [
+        19,
+        19
+      ],
+      "lines": [
+        9,
+        17
+      ],
+      "issue": "Bridge neighbourhood tangency and the norm little-o formulation."
+    },
+    {
+      "id": "p020_l11",
+      "pdf": [
+        20,
+        20
+      ],
+      "lines": [
+        11,
+        22
+      ],
+      "issue": "Derive the diagonal formula from local homogeneity of degree p."
+    },
+    {
+      "id": "chapter01_proposition_3_3",
+      "pdf": [
+        20,
+        20
+      ],
+      "lines": [
+        36,
+        43
+      ],
+      "issue": "Establish permutation symmetry of the iterated derivative."
+    },
+    {
+      "id": "chapter01_proposition_3_4",
+      "pdf": [
+        20,
+        21
+      ],
+      "lines": [
+        44,
+        3
+      ],
+      "issue": "Prove the product criterion including the order-p derivative formula."
+    },
+    {
+      "id": "chapter01_proposition_3_5",
+      "pdf": [
+        21,
+        21
+      ],
+      "lines": [
+        15,
+        28
+      ],
+      "issue": "Recover the total derivative and its regularity from all partials."
+    },
+    {
+      "id": "chapter01_proposition_3_7_formula",
+      "pdf": [
+        21,
+        21
+      ],
+      "lines": [
+        36,
+        37
+      ],
+      "issue": "Show the order-p derivative commutes with linear postcomposition."
+    },
+    {
+      "id": "chapter01_proposition_3_8",
+      "pdf": [
+        21,
+        22
+      ],
+      "lines": [
+        38,
+        5
+      ],
+      "issue": "Prove multilinear smoothness, derivative truncation and bilinear product rule."
+    },
+    {
+      "id": "chapter01_proposition_3_9",
+      "pdf": [
+        22,
+        22
+      ],
+      "lines": [
+        6,
+        18
+      ],
+      "issue": "Check the sign in the inversion derivative before proving smooth inversion."
+    },
+    {
+      "id": "p023_l01",
+      "pdf": [
+        23,
+        23
+      ],
+      "lines": [
+        1,
+        4
+      ],
+      "issue": "Derive a uniform limit from the uniform Cauchy condition on a compact interval."
+    },
+    {
+      "id": "p023_l05",
+      "pdf": [
+        23,
+        23
+      ],
+      "lines": [
+        5,
+        6
+      ],
+      "issue": "Approximate a continuous function uniformly by interval step maps."
+    },
+    {
+      "id": "p023_l07",
+      "pdf": [
+        23,
+        23
+      ],
+      "lines": [
+        7,
+        18
+      ],
+      "issue": "Prove step-integral independence under common refinement."
+    },
+    {
+      "id": "p023_l19",
+      "pdf": [
+        23,
+        23
+      ],
+      "lines": [
+        19,
+        37
+      ],
+      "issue": "Establish independence, linearity and oriented additivity for the extended integral."
+    },
+    {
+      "id": "chapter01_proposition_4_1",
+      "pdf": [
+        23,
+        23
+      ],
+      "lines": [
+        39,
+        46
+      ],
+      "issue": "Pass a linear functional through the ruled integral."
+    },
+    {
+      "id": "p024_l01",
+      "pdf": [
+        24,
+        24
+      ],
+      "lines": [
+        1,
+        16
+      ],
+      "issue": "Derive the integral remainder formula along the segment."
+    },
+    {
+      "id": "chapter01_corollary_4_2",
+      "pdf": [
+        24,
+        24
+      ],
+      "lines": [
+        25,
+        32
+      ],
+      "issue": "Bound the increment by length times the derivative supremum on the segment."
+    },
+    {
+      "id": "chapter01_corollary_4_3",
+      "pdf": [
+        24,
+        24
+      ],
+      "lines": [
+        43,
+        46
+      ],
+      "issue": "Apply the bound to the remainder relative to a fixed linearization."
+    },
+    {
+      "id": "chapter01_corollary_4_4",
+      "pdf": [
+        25,
+        25
+      ],
+      "lines": [
+        10,
+        22
+      ],
+      "issue": "Deduce the little-o Taylor remainder in the domain norm."
+    },
+    {
+      "id": "chapter01_lemma_5_1",
+      "pdf": [
+        25,
+        25
+      ],
+      "lines": [
+        26,
+        38
+      ],
+      "issue": "The empty metric space has no fixed point; nonempty variant recorded separately."
+    },
+    {
+      "id": "chapter01_theorem_5_2",
+      "pdf": [
+        26,
+        26
+      ],
+      "lines": [
+        4,
+        11
+      ],
+      "issue": "Obtain a local inverse of matching differentiability order, with the correct codomain."
+    },
+    {
+      "id": "chapter01_proposition_5_3",
+      "pdf": [
+        27,
+        27
+      ],
+      "lines": [
+        27,
+        28
+      ],
+      "issue": "Upgrade the inverse from first order to order p."
+    },
+    {
+      "id": "chapter01_lemma_5_4",
+      "pdf": [
+        27,
+        27
+      ],
+      "lines": [
+        34,
+        40
+      ],
+      "issue": "Check closed ball endpoints and prove the near-identity image estimate."
+    },
+    {
+      "id": "chapter01_corollary_5_5",
+      "pdf": [
+        28,
+        28
+      ],
+      "lines": [
+        22,
+        29
+      ],
+      "issue": "Straighten an immersion with derivative equal to a first-factor isomorphism."
+    },
+    {
+      "id": "chapter01_corollary_5_6",
+      "pdf": [
+        29,
+        29
+      ],
+      "lines": [
+        4,
+        14
+      ],
+      "issue": "Extend straightening to complemented derivative range."
+    },
+    {
+      "id": "chapter01_corollary_5_7",
+      "pdf": [
+        29,
+        30
+      ],
+      "lines": [
+        34,
+        1
+      ],
+      "issue": "Construct local projection coordinates from an invertible second partial."
+    },
+    {
+      "id": "chapter01_corollary_5_8",
+      "pdf": [
+        30,
+        30
+      ],
+      "lines": [
+        15,
+        24
+      ],
+      "issue": "Reduce a surjection to a first-factor projection."
+    },
+    {
+      "id": "chapter01_theorem_5_9",
+      "pdf": [
+        30,
+        30
+      ],
+      "lines": [
+        26,
+        39
+      ],
+      "issue": "Construct the local implicit function with uniqueness and order-p regularity."
+    }
+  ],
+  "exclusions": [
+    {
+      "pdf": [
+        1,
+        13
+      ],
+      "reason": "Front matter and contents used for identification and navigation."
+    },
+    {
+      "pdf": [
+        256,
+        263
+      ],
+      "reason": "Bibliography, index or publisher listings; navigation only."
+    }
+  ]
+}

@@ -1,0 +1,1377 @@
+[
+  {
+    "id": "p015_l02",
+    "kind": "claim",
+    "pdf": [
+      15,
+      15
+    ],
+    "printed": [
+      "2",
+      "2"
+    ],
+    "lines": [
+      2,
+      8
+    ],
+    "summary": "Package the disjoint Hom-family convention using dependent source and target indices.",
+    "dependencies": [],
+    "file": "Chapter01/Categories.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Package the disjoint Hom-family convention using dependent source and target indices."
+  },
+  {
+    "id": "p015_l09",
+    "kind": "claim",
+    "pdf": [
+      15,
+      15
+    ],
+    "printed": [
+      "2",
+      "2"
+    ],
+    "lines": [
+      9,
+      10
+    ],
+    "summary": "The two identity laws for arrows.",
+    "dependencies": [],
+    "file": "Chapter01/Categories.lean",
+    "declaration": "p015_l09",
+    "alias": "MorphismsHaveUnits",
+    "mathlib": [
+      "Category.id_comp",
+      "Category.comp_id"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p015_l11",
+    "kind": "claim",
+    "pdf": [
+      15,
+      15
+    ],
+    "printed": [
+      "2",
+      "2"
+    ],
+    "lines": [
+      11,
+      11
+    ],
+    "summary": "Either bracketing of a composable triple agrees.",
+    "dependencies": [],
+    "file": "Chapter01/Categories.lean",
+    "declaration": "p015_l11",
+    "alias": "AssociativeComposition",
+    "mathlib": [
+      "Category.assoc"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p015_l18",
+    "kind": "definition",
+    "pdf": [
+      15,
+      15
+    ],
+    "printed": [
+      "2",
+      "2"
+    ],
+    "lines": [
+      18,
+      19
+    ],
+    "summary": "Endomorphisms have the same source and target.",
+    "dependencies": [],
+    "file": "Chapter01/Categories.lean",
+    "declaration": "p015_l18",
+    "alias": "Endomorphism",
+    "mathlib": [
+      "Quiver.Hom"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "p015_l36",
+    "kind": "definition",
+    "pdf": [
+      15,
+      15
+    ],
+    "printed": [
+      "2",
+      "2"
+    ],
+    "lines": [
+      36,
+      38
+    ],
+    "summary": "An arrow admitting a two-sided inverse.",
+    "dependencies": [],
+    "file": "Chapter01/Categories.lean",
+    "declaration": "p015_l36",
+    "alias": "InvertibleArrow",
+    "mathlib": [
+      "CategoryTheory.IsIso"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "p015_l45",
+    "kind": "claim",
+    "pdf": [
+      15,
+      15
+    ],
+    "printed": [
+      "2",
+      "2"
+    ],
+    "lines": [
+      45,
+      47
+    ],
+    "summary": "Prove the cubic homeomorphism lacks a differentiable inverse at zero.",
+    "dependencies": [],
+    "file": "Chapter01/Categories.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove the cubic homeomorphism lacks a differentiable inverse at zero."
+  },
+  {
+    "id": "p016_l03",
+    "kind": "claim",
+    "pdf": [
+      16,
+      16
+    ],
+    "printed": [
+      "3",
+      "3"
+    ],
+    "lines": [
+      3,
+      5
+    ],
+    "summary": "Identify composition on automorphisms with a group operation.",
+    "dependencies": [],
+    "file": "Chapter01/Categories.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Identify composition on automorphisms with a group operation."
+  },
+  {
+    "id": "p016_l06",
+    "kind": "definition",
+    "pdf": [
+      16,
+      16
+    ],
+    "printed": [
+      "3",
+      "3"
+    ],
+    "lines": [
+      6,
+      7
+    ],
+    "summary": "A section is a right inverse in functional order.",
+    "dependencies": [],
+    "file": "Chapter01/Categories.lean",
+    "declaration": "p016_l06",
+    "alias": "IsSection",
+    "mathlib": [
+      "CategoryStruct.comp"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "p016_l08",
+    "kind": "claim",
+    "pdf": [
+      16,
+      16
+    ],
+    "printed": [
+      "3",
+      "3"
+    ],
+    "lines": [
+      8,
+      19
+    ],
+    "summary": "Encode both variance conventions for multiargument functors.",
+    "dependencies": [],
+    "file": "Chapter01/Categories.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Encode both variance conventions for multiargument functors."
+  },
+  {
+    "id": "p016_l23",
+    "kind": "claim",
+    "pdf": [
+      16,
+      16
+    ],
+    "printed": [
+      "3",
+      "3"
+    ],
+    "lines": [
+      23,
+      31
+    ],
+    "summary": "Recover natural transformations and their category from the naturality square.",
+    "dependencies": [],
+    "file": "Chapter01/Categories.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Recover natural transformations and their category from the naturality square."
+  },
+  {
+    "id": "p017_l06",
+    "kind": "claim",
+    "pdf": [
+      17,
+      17
+    ],
+    "printed": [
+      "4",
+      "4"
+    ],
+    "lines": [
+      6,
+      14
+    ],
+    "summary": "Compare signed permutation symmetry with vanishing at repeated arguments over the reals.",
+    "dependencies": [],
+    "file": "Chapter01/Categories.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Compare signed permutation symmetry with vanishing at repeated arguments over the reals."
+  },
+  {
+    "id": "p017_l20",
+    "kind": "claim",
+    "pdf": [
+      17,
+      17
+    ],
+    "printed": [
+      "4",
+      "4"
+    ],
+    "lines": [
+      20,
+      21
+    ],
+    "summary": "Relate invertibility of an endomorphism to its determinant.",
+    "dependencies": [],
+    "file": "Chapter01/Categories.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Relate invertibility of an endomorphism to its determinant."
+  },
+  {
+    "id": "p017_l22",
+    "kind": "claim",
+    "pdf": [
+      17,
+      17
+    ],
+    "printed": [
+      "4",
+      "4"
+    ],
+    "lines": [
+      22,
+      26
+    ],
+    "summary": "Compare the norm with an infimum over admissible bounds, including the zero domain.",
+    "dependencies": [],
+    "file": "Chapter01/Categories.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Compare the norm with an infimum over admissible bounds, including the zero domain."
+  },
+  {
+    "id": "p017_l30",
+    "kind": "claim",
+    "pdf": [
+      17,
+      17
+    ],
+    "printed": [
+      "4",
+      "4"
+    ],
+    "lines": [
+      30,
+      33
+    ],
+    "summary": "Compare the two coordinate norms and independence of topology from basis.",
+    "dependencies": [],
+    "file": "Chapter01/Categories.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Compare the two coordinate norms and independence of topology from basis."
+  },
+  {
+    "id": "p018_l01",
+    "kind": "claim",
+    "pdf": [
+      18,
+      18
+    ],
+    "printed": [
+      "5",
+      "5"
+    ],
+    "lines": [
+      1,
+      3
+    ],
+    "summary": "A linear isometry is one-to-one.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": "p018_l01",
+    "alias": "NormPreservingInjection",
+    "mathlib": [
+      "LinearIsometry.injective"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p018_l09",
+    "kind": "claim",
+    "pdf": [
+      18,
+      18
+    ],
+    "printed": [
+      "5",
+      "5"
+    ],
+    "lines": [
+      9,
+      11
+    ],
+    "summary": "Construct the orthonormal-coordinate isometry including the basis-vector formula.",
+    "dependencies": [],
+    "file": "Chapter01/Categories.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Construct the orthonormal-coordinate isometry including the basis-vector formula."
+  },
+  {
+    "id": "p018_l12",
+    "kind": "claim",
+    "pdf": [
+      18,
+      18
+    ],
+    "printed": [
+      "5",
+      "5"
+    ],
+    "lines": [
+      12,
+      15
+    ],
+    "summary": "Reconcile matrix dimensions with the source convention for linear maps.",
+    "dependencies": [],
+    "file": "Chapter01/Categories.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Reconcile matrix dimensions with the source convention for linear maps."
+  },
+  {
+    "id": "chapter01_proposition_2_1",
+    "kind": "proposition",
+    "pdf": [
+      18,
+      18
+    ],
+    "printed": [
+      "5",
+      "5"
+    ],
+    "lines": [
+      28,
+      35
+    ],
+    "summary": "Construct the iterated currying isometry for an arbitrary number of factors.",
+    "dependencies": [],
+    "file": "Chapter01/Categories.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Construct the iterated currying isometry for an arbitrary number of factors."
+  },
+  {
+    "id": "p019_l09",
+    "kind": "claim",
+    "pdf": [
+      19,
+      19
+    ],
+    "printed": [
+      "6",
+      "6"
+    ],
+    "lines": [
+      9,
+      17
+    ],
+    "summary": "Bridge neighbourhood tangency and the norm little-o formulation.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Bridge neighbourhood tangency and the norm little-o formulation."
+  },
+  {
+    "id": "p019_l18",
+    "kind": "definition",
+    "pdf": [
+      19,
+      19
+    ],
+    "printed": [
+      "6",
+      "6"
+    ],
+    "lines": [
+      18,
+      22
+    ],
+    "summary": "Derivative in normed spaces with its specified linear part.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": "p019_l18",
+    "alias": "DerivativeAt",
+    "mathlib": [
+      "HasFDerivAt"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "p019_l23",
+    "kind": "claim",
+    "pdf": [
+      19,
+      19
+    ],
+    "printed": [
+      "6",
+      "6"
+    ],
+    "lines": [
+      23,
+      25
+    ],
+    "summary": "The linear part at a point is unique.",
+    "dependencies": [
+      "p019_l18"
+    ],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": "p019_l23",
+    "alias": "UniqueDifferential",
+    "mathlib": [
+      "HasFDerivAt.unique"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter01_proposition_3_1",
+    "kind": "proposition",
+    "pdf": [
+      19,
+      19
+    ],
+    "printed": [
+      "6",
+      "6"
+    ],
+    "lines": [
+      29,
+      35
+    ],
+    "summary": "The derivative of a composite is the composite of the derivatives.",
+    "dependencies": [
+      "p019_l18"
+    ],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": "proposition_3_1",
+    "alias": "ChainRule",
+    "mathlib": [
+      "HasFDerivAt.comp"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p020_l08",
+    "kind": "definition",
+    "pdf": [
+      20,
+      20
+    ],
+    "printed": [
+      "7",
+      "7"
+    ],
+    "lines": [
+      8,
+      10
+    ],
+    "summary": "Continuous differentiability of prescribed order on an open domain.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": "p020_l08",
+    "alias": "RegularOn",
+    "mathlib": [
+      "ContDiffOn"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "p020_l11",
+    "kind": "claim",
+    "pdf": [
+      20,
+      20
+    ],
+    "printed": [
+      "7",
+      "7"
+    ],
+    "lines": [
+      11,
+      22
+    ],
+    "summary": "Derive the diagonal formula from local homogeneity of degree p.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Derive the diagonal formula from local homogeneity of degree p."
+  },
+  {
+    "id": "chapter01_proposition_3_2",
+    "kind": "proposition",
+    "pdf": [
+      20,
+      20
+    ],
+    "printed": [
+      "7",
+      "7"
+    ],
+    "lines": [
+      23,
+      24
+    ],
+    "summary": "Compose maps of the same differentiability order on matching domains.",
+    "dependencies": [
+      "p020_l08"
+    ],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": "proposition_3_2",
+    "alias": "RegularComposition",
+    "mathlib": [
+      "ContDiffOn.comp"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter01_proposition_3_3",
+    "kind": "proposition",
+    "pdf": [
+      20,
+      20
+    ],
+    "printed": [
+      "7",
+      "7"
+    ],
+    "lines": [
+      36,
+      43
+    ],
+    "summary": "Establish permutation symmetry of the iterated derivative.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Establish permutation symmetry of the iterated derivative."
+  },
+  {
+    "id": "chapter01_proposition_3_4",
+    "kind": "proposition",
+    "pdf": [
+      20,
+      21
+    ],
+    "printed": [
+      "7",
+      "8"
+    ],
+    "lines": [
+      44,
+      3
+    ],
+    "summary": "Prove the product criterion including the order-p derivative formula.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove the product criterion including the order-p derivative formula."
+  },
+  {
+    "id": "chapter01_proposition_3_5",
+    "kind": "proposition",
+    "pdf": [
+      21,
+      21
+    ],
+    "printed": [
+      "8",
+      "8"
+    ],
+    "lines": [
+      15,
+      28
+    ],
+    "summary": "Recover the total derivative and its regularity from all partials.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Recover the total derivative and its regularity from all partials."
+  },
+  {
+    "id": "chapter01_proposition_3_6",
+    "kind": "proposition",
+    "pdf": [
+      21,
+      21
+    ],
+    "printed": [
+      "8",
+      "8"
+    ],
+    "lines": [
+      31,
+      33
+    ],
+    "summary": "A continuous linear map is its own derivative at every point.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": "proposition_3_6",
+    "alias": "DerivativeOfLinearMap",
+    "mathlib": [
+      "ContinuousLinearMap.hasFDerivAt"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter01_proposition_3_7_regularity",
+    "kind": "proposition",
+    "pdf": [
+      21,
+      21
+    ],
+    "printed": [
+      "8",
+      "8"
+    ],
+    "lines": [
+      34,
+      36
+    ],
+    "summary": "Regularity survives continuous linear postcomposition.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": "proposition_3_7_regularity",
+    "alias": "LinearPostcomposition",
+    "mathlib": [
+      "ContinuousLinearMap.contDiff",
+      "ContDiff.comp_contDiffOn"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter01_proposition_3_7_formula",
+    "kind": "proposition",
+    "pdf": [
+      21,
+      21
+    ],
+    "printed": [
+      "8",
+      "8"
+    ],
+    "lines": [
+      36,
+      37
+    ],
+    "summary": "Show the order-p derivative commutes with linear postcomposition.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Show the order-p derivative commutes with linear postcomposition."
+  },
+  {
+    "id": "chapter01_proposition_3_8",
+    "kind": "proposition",
+    "pdf": [
+      21,
+      22
+    ],
+    "printed": [
+      "8",
+      "9"
+    ],
+    "lines": [
+      38,
+      5
+    ],
+    "summary": "Prove multilinear smoothness, derivative truncation and bilinear product rule.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove multilinear smoothness, derivative truncation and bilinear product rule."
+  },
+  {
+    "id": "chapter01_proposition_3_9",
+    "kind": "proposition",
+    "pdf": [
+      22,
+      22
+    ],
+    "printed": [
+      "9",
+      "9"
+    ],
+    "lines": [
+      6,
+      18
+    ],
+    "summary": "Check the sign in the inversion derivative before proving smooth inversion.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Check the sign in the inversion derivative before proving smooth inversion."
+  },
+  {
+    "id": "chapter01_proposition_3_10_i",
+    "kind": "proposition",
+    "pdf": [
+      22,
+      22
+    ],
+    "printed": [
+      "9",
+      "9"
+    ],
+    "lines": [
+      23,
+      27
+    ],
+    "summary": "Evaluate a varying linear map on the second coordinate.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": "proposition_3_10_i",
+    "alias": "RegularEvaluation",
+    "mathlib": [
+      "ContDiffOn.comp",
+      "ContDiffOn.clm_apply",
+      "contDiffOn_fst",
+      "contDiffOn_snd"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter01_proposition_3_10_ii",
+    "kind": "proposition",
+    "pdf": [
+      22,
+      22
+    ],
+    "printed": [
+      "9",
+      "9"
+    ],
+    "lines": [
+      28,
+      30
+    ],
+    "summary": "Compose two varying families of operators.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": "proposition_3_10_ii",
+    "alias": "RegularOperatorProduct",
+    "mathlib": [
+      "ContDiffOn.clm_comp"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter01_proposition_3_10_iii",
+    "kind": "proposition",
+    "pdf": [
+      22,
+      22
+    ],
+    "printed": [
+      "9",
+      "9"
+    ],
+    "lines": [
+      31,
+      33
+    ],
+    "summary": "Scale an operator family by a varying scalar.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": "proposition_3_10_iii",
+    "alias": "RegularOperatorScaling",
+    "mathlib": [
+      "ContDiffOn.smul"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter01_proposition_3_10_iv",
+    "kind": "proposition",
+    "pdf": [
+      22,
+      22
+    ],
+    "printed": [
+      "9",
+      "9"
+    ],
+    "lines": [
+      34,
+      35
+    ],
+    "summary": "Add two operator families pointwise.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": "proposition_3_10_iv",
+    "alias": "RegularOperatorSum",
+    "mathlib": [
+      "ContDiffOn.add"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p023_l01",
+    "kind": "claim",
+    "pdf": [
+      23,
+      23
+    ],
+    "printed": [
+      "10",
+      "10"
+    ],
+    "lines": [
+      1,
+      4
+    ],
+    "summary": "Derive a uniform limit from the uniform Cauchy condition on a compact interval.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Derive a uniform limit from the uniform Cauchy condition on a compact interval."
+  },
+  {
+    "id": "p023_l05",
+    "kind": "claim",
+    "pdf": [
+      23,
+      23
+    ],
+    "printed": [
+      "10",
+      "10"
+    ],
+    "lines": [
+      5,
+      6
+    ],
+    "summary": "Approximate a continuous function uniformly by interval step maps.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Approximate a continuous function uniformly by interval step maps."
+  },
+  {
+    "id": "p023_l07",
+    "kind": "claim",
+    "pdf": [
+      23,
+      23
+    ],
+    "printed": [
+      "10",
+      "10"
+    ],
+    "lines": [
+      7,
+      18
+    ],
+    "summary": "Prove step-integral independence under common refinement.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove step-integral independence under common refinement."
+  },
+  {
+    "id": "p023_l19",
+    "kind": "claim",
+    "pdf": [
+      23,
+      23
+    ],
+    "printed": [
+      "10",
+      "10"
+    ],
+    "lines": [
+      19,
+      37
+    ],
+    "summary": "Establish independence, linearity and oriented additivity for the extended integral.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Establish independence, linearity and oriented additivity for the extended integral."
+  },
+  {
+    "id": "chapter01_proposition_4_1",
+    "kind": "proposition",
+    "pdf": [
+      23,
+      23
+    ],
+    "printed": [
+      "10",
+      "10"
+    ],
+    "lines": [
+      39,
+      46
+    ],
+    "summary": "Pass a linear functional through the ruled integral.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Pass a linear functional through the ruled integral."
+  },
+  {
+    "id": "p024_l01",
+    "kind": "claim",
+    "pdf": [
+      24,
+      24
+    ],
+    "printed": [
+      "11",
+      "11"
+    ],
+    "lines": [
+      1,
+      16
+    ],
+    "summary": "Derive the integral remainder formula along the segment.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Derive the integral remainder formula along the segment."
+  },
+  {
+    "id": "chapter01_corollary_4_2",
+    "kind": "corollary",
+    "pdf": [
+      24,
+      24
+    ],
+    "printed": [
+      "11",
+      "11"
+    ],
+    "lines": [
+      25,
+      32
+    ],
+    "summary": "Bound the increment by length times the derivative supremum on the segment.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Bound the increment by length times the derivative supremum on the segment."
+  },
+  {
+    "id": "chapter01_corollary_4_3",
+    "kind": "corollary",
+    "pdf": [
+      24,
+      24
+    ],
+    "printed": [
+      "11",
+      "11"
+    ],
+    "lines": [
+      43,
+      46
+    ],
+    "summary": "Apply the bound to the remainder relative to a fixed linearization.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Apply the bound to the remainder relative to a fixed linearization."
+  },
+  {
+    "id": "chapter01_corollary_4_4",
+    "kind": "corollary",
+    "pdf": [
+      25,
+      25
+    ],
+    "printed": [
+      "12",
+      "12"
+    ],
+    "lines": [
+      10,
+      22
+    ],
+    "summary": "Deduce the little-o Taylor remainder in the domain norm.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Deduce the little-o Taylor remainder in the domain norm."
+  },
+  {
+    "id": "chapter01_lemma_5_1",
+    "kind": "lemma",
+    "pdf": [
+      25,
+      25
+    ],
+    "printed": [
+      "12",
+      "12"
+    ],
+    "lines": [
+      26,
+      38
+    ],
+    "summary": "The empty metric space has no fixed point; nonempty variant recorded separately.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "The empty metric space has no fixed point; nonempty variant recorded separately."
+  },
+  {
+    "id": "chapter01_lemma_5_1_nonempty",
+    "kind": "lemma",
+    "pdf": [
+      25,
+      25
+    ],
+    "printed": [
+      "12",
+      "12"
+    ],
+    "lines": [
+      26,
+      38
+    ],
+    "summary": "In a nonempty complete metric space all orbits converge to a unique fixed point.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": "lemma_5_1_nonempty",
+    "alias": "ContractionLimit",
+    "mathlib": [
+      "ContractingWith.fixedPoint_isFixedPt",
+      "ContractingWith.fixedPoint_unique",
+      "ContractingWith.tendsto_iterate_fixedPoint"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter01_theorem_5_2",
+    "kind": "theorem",
+    "pdf": [
+      26,
+      26
+    ],
+    "printed": [
+      "13",
+      "13"
+    ],
+    "lines": [
+      4,
+      11
+    ],
+    "summary": "Obtain a local inverse of matching differentiability order, with the correct codomain.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Obtain a local inverse of matching differentiability order, with the correct codomain."
+  },
+  {
+    "id": "chapter01_proposition_5_3",
+    "kind": "proposition",
+    "pdf": [
+      27,
+      27
+    ],
+    "printed": [
+      "14",
+      "14"
+    ],
+    "lines": [
+      27,
+      28
+    ],
+    "summary": "Upgrade the inverse from first order to order p.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Upgrade the inverse from first order to order p."
+  },
+  {
+    "id": "chapter01_lemma_5_4",
+    "kind": "lemma",
+    "pdf": [
+      27,
+      27
+    ],
+    "printed": [
+      "14",
+      "14"
+    ],
+    "lines": [
+      34,
+      40
+    ],
+    "summary": "Check closed ball endpoints and prove the near-identity image estimate.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Check closed ball endpoints and prove the near-identity image estimate."
+  },
+  {
+    "id": "chapter01_corollary_5_5",
+    "kind": "corollary",
+    "pdf": [
+      28,
+      28
+    ],
+    "printed": [
+      "15",
+      "15"
+    ],
+    "lines": [
+      22,
+      29
+    ],
+    "summary": "Straighten an immersion with derivative equal to a first-factor isomorphism.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Straighten an immersion with derivative equal to a first-factor isomorphism."
+  },
+  {
+    "id": "chapter01_corollary_5_6",
+    "kind": "corollary",
+    "pdf": [
+      29,
+      29
+    ],
+    "printed": [
+      "16",
+      "16"
+    ],
+    "lines": [
+      4,
+      14
+    ],
+    "summary": "Extend straightening to complemented derivative range.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Extend straightening to complemented derivative range."
+  },
+  {
+    "id": "chapter01_corollary_5_7",
+    "kind": "corollary",
+    "pdf": [
+      29,
+      30
+    ],
+    "printed": [
+      "16",
+      "17"
+    ],
+    "lines": [
+      34,
+      1
+    ],
+    "summary": "Construct local projection coordinates from an invertible second partial.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Construct local projection coordinates from an invertible second partial."
+  },
+  {
+    "id": "chapter01_corollary_5_8",
+    "kind": "corollary",
+    "pdf": [
+      30,
+      30
+    ],
+    "printed": [
+      "17",
+      "17"
+    ],
+    "lines": [
+      15,
+      24
+    ],
+    "summary": "Reduce a surjection to a first-factor projection.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Reduce a surjection to a first-factor projection."
+  },
+  {
+    "id": "chapter01_theorem_5_9",
+    "kind": "theorem",
+    "pdf": [
+      30,
+      30
+    ],
+    "printed": [
+      "17",
+      "17"
+    ],
+    "lines": [
+      26,
+      39
+    ],
+    "summary": "Construct the local implicit function with uniqueness and order-p regularity.",
+    "dependencies": [],
+    "file": "Chapter01/Derivatives.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Construct the local implicit function with uniqueness and order-p regularity."
+  }
+]

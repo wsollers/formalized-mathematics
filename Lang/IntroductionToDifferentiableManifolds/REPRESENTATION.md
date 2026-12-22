@@ -1,0 +1,16 @@
+# Representation
+
+Declarations live under `Lang.IntroductionToDifferentiableManifolds`. Names starting with a PDF row
+refer to unnumbered material. PascalCase abbreviations are direct aliases;
+there is no second proof or duplicate coverage credit. Dependencies name
+other source records; `mathlib` lists principal reused declarations.
+Standalone proofs using only library facts have no local prerequisites.
+
+## Chapter01
+
+Composition is diagrammatic in `CategoryTheory`; Lang's g after f is `f ≫ g`.
+Use real normed spaces and continuous linear derivatives, not formal partials.
+Pointwise differentiability is local; on a domain the maps are total extensions
+and `Set.MapsTo` tracks the range. The chain rule and operator calculus do not
+require finite dimension. The fixed-point statement needs a nonempty space;
+`ContractingWith` allows zero as well as a positive contraction constant.
