@@ -45,7 +45,7 @@ theorem theorem_9C {r : A → A → Prop} (h : WellFounded r) : WellFounded (Tra
 abbrev ClosureWellFounded := @theorem_9C
 
 theorem corollary_9D {r : A → A → Prop} (h : WellFounded r) : IsTrans A (TransGen r) ∧ ∀ x, ¬TransGen r x x :=
-  ⟨inferInstance, fun _ t => (theorem_9C h).asymmetric t t⟩
+  ⟨inferInstance, fun x t => (theorem_9C h).asymmetric x x t t⟩
 abbrev ClosureStrictOrder := @corollary_9D
 
 theorem exercise_9_1 {r : A → A → Prop} (h : WellFounded r) : WellFounded (TransGen r) := theorem_9C h

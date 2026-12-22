@@ -4,6 +4,8 @@ import Mathlib.Tactic.Tauto
 noncomputable section
 namespace Enderton.ElementsOfSetTheory.Chapter02
 
+open scoped ZFSet
+
 theorem extensionality {A B : ZFSet} (h : ∀ x, x ∈ A ↔ x ∈ B) : A = B := ZFSet.ext h
 abbrev Extensionality := @extensionality
 

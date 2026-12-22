@@ -5,6 +5,8 @@ import Mathlib.Tactic.Tauto
 noncomputable section
 namespace Enderton.ElementsOfSetTheory.AppendixA
 
+open scoped ZFSet
+
 theorem p274_l29 (p q : Prop) : ¬(p ∧ q) ↔ ¬p ∨ ¬q := by tauto
 abbrev NegatedConjunction := @p274_l29
 

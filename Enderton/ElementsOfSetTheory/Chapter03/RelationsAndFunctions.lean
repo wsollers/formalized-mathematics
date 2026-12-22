@@ -4,6 +4,8 @@ import Mathlib.Logic.Function.Basic
 noncomputable section
 namespace Enderton.ElementsOfSetTheory.Chapter03
 
+open scoped ZFSet
+
 variable {A B C D : Type*}
 
 abbrev p046_l15 := ZFSet.pair
@@ -35,7 +37,8 @@ theorem exercise_3_2_b {U V W : ZFSet} (ne : U.Nonempty) (h : U.prod V = U.prod 
   apply ZFSet.ext
   intro b
   have e : ZFSet.pair a b ∈ U.prod V ↔ ZFSet.pair a b ∈ U.prod W := by rw [h]
-  simpa only [ZFSet.pair_mem_prod, ha, true_and] using e
+  rw [ZFSet.pair_mem_prod, ZFSet.pair_mem_prod] at e
+  exact ⟨fun hb => (e.mp ⟨ha, hb⟩).2, fun hb => (e.mpr ⟨ha, hb⟩).2⟩
 abbrev LeftProductCancellation := @exercise_3_2_b
 
 def p050_l21 (R : A → B → Prop) : Set A := {x | ∃ y, R x y}

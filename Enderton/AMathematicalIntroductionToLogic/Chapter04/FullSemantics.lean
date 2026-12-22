@@ -72,7 +72,7 @@ theorem exercise_4_1_1_corrected {A : Type*} (z : A) (s : A → A) (nz : ∀ x, 
     | succ m ih =>
       cases n with
       | zero => exact (nz (g m) h).elim
-      | succ n => exact congrArg Nat.succ (ih n (inj (show s (g m) = s (g n) from h)))
+      | succ n => exact congrArg Nat.succ (ih (inj (show s (g m) = s (g n) from h)))
   exact ⟨Equiv.ofBijective g ⟨one, onto⟩, rfl, fun _ => rfl⟩
 abbrev PeanoCategoricity := @exercise_4_1_1_corrected
 

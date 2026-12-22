@@ -6,6 +6,7 @@ noncomputable section
 namespace Enderton.AMathematicalIntroductionToLogic.Chapter00
 
 open Cardinal
+universe u
 
 theorem p015_l05 {α : Type*} (A B : Set α) : A = B ↔ ∀ x, x ∈ A ↔ x ∈ B := Set.ext_iff
 abbrev SetExtensionality := @p015_l05
@@ -96,7 +97,7 @@ abbrev MaximalMember := @p020_l28
 abbrev p021_l13 (α β : Type*) := Nonempty (α ≃ β)
 abbrev Equinumerous := @p021_l13
 
-theorem p021_l21 {α β : Type*} : Cardinal.mk α = Cardinal.mk β ↔ p021_l13 α β := Cardinal.eq
+theorem p021_l21 {α β : Type u} : Cardinal.mk α = Cardinal.mk β ↔ p021_l13 α β := Cardinal.eq
 abbrev CardinalInvariant := @p021_l21
 
 abbrev p021_l42 (α β : Type*) := Nonempty (α ↪ β)
@@ -108,7 +109,7 @@ theorem schroeder_bernstein_a {α β : Type*} (h : p021_l42 α β) (k : p021_l42
   exact Function.Embedding.antisymm f g
 abbrev MutualEmbeddings := @schroeder_bernstein_a
 
-theorem schroeder_bernstein_b {κ λ' : Cardinal} (h : κ ≤ λ') (k : λ' ≤ κ) : κ = λ' := le_antisymm h k
+theorem schroeder_bernstein_b {a b : Cardinal} (h : a ≤ b) (k : b ≤ a) : a = b := le_antisymm h k
 abbrev CardinalAntisymmetry := @schroeder_bernstein_b
 
 theorem theorem_0C_a (α β : Type*) : p021_l42 α β ∨ p021_l42 β α := Function.Embedding.total α β
