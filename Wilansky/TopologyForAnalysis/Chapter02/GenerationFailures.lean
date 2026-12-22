@@ -57,7 +57,7 @@ theorem problem_2_6_204 :
     let parts := range fun n : ℕ => ({n+1} : Set ℕ)
     have included : parts ⊆ ⋃ n, {U | IsOpen[initialStage n] U} := by
       rintro _ ⟨n,rfl⟩
-      exact mem_iUnion.2 ⟨n+1,.inr (singleton_subset_iff.2 le_rfl)⟩
+      exact mem_iUnion.2 ⟨n+1,.inr (singleton_subset_iff.2 self_mem_Iic)⟩
     have contains (n : ℕ) : n+1 ∈ ⋃₀ parts := ⟨_,⟨n,rfl⟩,rfl⟩
     obtain ⟨n,opened⟩ := mem_iUnion.1 (topology.2.2.2 parts included (range_nonempty _))
     rcases opened with whole | bounded
