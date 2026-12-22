@@ -51,6 +51,20 @@
     {"id":"theorem_23","pdf":[40,40],"lines":[12,22],"issue":"Need the bridge to geometric parallelism, including exclusion of coincident joins.","partial":"theorem_23_coordinates"},
     {"id":"p040_l24","pdf":[40,41],"lines":[24,2],"issue":"A geometric construction of additive inverses is missing."},
     {"id":"p041_l22","pdf":[41,42],"lines":[22,5],"issue":"Missing coordinate realization in both dimensions."},
-    {"id":"p042_l06","pdf":[42,42],"lines":[6,42],"issue":"Need the dyadic separation and completion arguments."}
+    {"id":"p042_l06","pdf":[42,42],"lines":[6,42],"issue":"Need the dyadic separation and completion arguments."},
+    {"id":"p043_l16","pdf":[43,43],"lines":[16,19],"issue":"Need conditions on the endpoints and simplicity of the cutting path."},
+    {"id":"theorem_24","pdf":[44,44],"lines":[2,4],"issue":"Common refinement of two geometric triangulations has not been proved.","partial":"theorem_24_content"},
+    {"id":"theorem_25","pdf":[45,45],"lines":[6,7],"issue":"Construct the congruent supplementary triangles."},
+    {"id":"theorem_26","pdf":[45,45],"lines":[10,11],"issue":"Measure equality is not a dissection.","partial":"theorem_26_measure"},
+    {"id":"theorem_27","pdf":[45,45],"lines":[18,19],"issue":"Requires both parallelogram constructions."},
+    {"id":"p046_l02","pdf":[46,46],"lines":[2,22],"issue":"Need the long thin triangle and the bound for every finite subdivision."},
+    {"id":"theorem_28","pdf":[46,46],"lines":[23,24],"issue":"The measure must first descend to dissection classes.","partial":"theorem_28_measure"},
+    {"id":"theorem_29","pdf":[47,47],"lines":[15,17],"issue":"Only a common-altitude fan is established; the transverse refinement is missing.","partial":"theorem_29_fan"},
+    {"id":"p049_l02","pdf":[49,49],"lines":[2,5],"issue":"Need common refinement."},
+    {"id":"p049_l33","pdf":[49,50],"lines":[33,27],"issue":"Missing the geometric rearrangement and reciprocal construction."},
+    {"id":"theorem_30","pdf":[51,51],"lines":[5,7],"issue":"The converse and geometric well-definedness are missing.","partial":"theorem_30_forward"},
+    {"id":"p051_l08","pdf":[51,51],"lines":[8,10],"issue":"Need rectangle measure under dissection."},
+    {"id":"theorem_31","pdf":[51,51],"lines":[11,14],"issue":"The omitted piece must have positive measure and the reassembly must preserve it.","partial":"theorem_31_measure"},
+    {"id":"p051_l27","pdf":[51,52],"lines":[27,5],"issue":"Need a positive-area subdivision of the remainder."}
   ]
 }

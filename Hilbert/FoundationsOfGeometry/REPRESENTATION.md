@@ -40,3 +40,13 @@ only. The cross product of two intercept directions tests parallel directions
 and does not exclude coincident lines. These calculations do not establish
 the synthetic construction of segment arithmetic from Pascal. The original
 geometric results remain separate open records.
+
+## IV. Area versus content
+
+`Equidecomposable` pairs lists of triangles in a chosen order; a decomposition
+may list its pieces in any order. The content calculation starts **after**
+passing to dissection classes. An `AddCommMonoid` models juxtaposition and
+does not assume cancellation. Equal content uses a shared supplement.
+Cancellation is valid in the target of an additive real measure. Neither
+well-definedness under arbitrary refinements nor injectivity on content
+classes is inferred from the common-altitude fan calculation.
