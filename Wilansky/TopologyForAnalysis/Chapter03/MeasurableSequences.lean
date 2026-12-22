@@ -1,5 +1,6 @@
 import Wilansky.TopologyForAnalysis.Chapter03.SequentialSpaces
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+import Mathlib.MeasureTheory.Measure.Real
 
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Chapter03
@@ -18,8 +19,9 @@ def measureRule (u : Sequence (MeasurableReal Ω)) (f : MeasurableReal Ω) :=
 theorem aeSubsequence : SubsequenceLaw (aeRule μ) :=
   fun _ _ limit _ increasing => limit.mono fun _ pointwise => pointwise.comp increasing.tendsto_atTop
 
-theorem measureSubsequence : SubsequenceLaw (measureRule μ) :=
-  fun _ _ limit _ increasing => TendstoInMeasure.comp limit increasing.tendsto_atTop
+theorem measureSubsequence : SubsequenceLaw (measureRule μ) := by
+  intro u f limit φ increasing
+  exact TendstoInMeasure.comp (f := fun n => (u n).val) (ns := φ) limit increasing.tendsto_atTop
 
 theorem problem_3_1_207_a {u : Sequence (MeasurableReal Ω)} {f : MeasurableReal Ω}
     (limit : aeRule μ u f) : measureRule μ u f :=
@@ -47,11 +49,11 @@ theorem measureFailure : HereditaryFailure (measureRule μ) := by
   intro u f failure
   unfold measureRule at failure
   rw [exists_seq_tendstoInMeasure_atTop_iff (fun n => (u n).property.aestronglyMeasurable)] at failure
-  push Not at failure
-  obtain ⟨φ,increasing,avoids⟩ := failure
+  obtain ⟨φ, failureAlong⟩ := not_forall.mp failure
+  obtain ⟨increasing, noFurtherLimit⟩ := not_imp_iff_and_not.mp failureAlong
   refine ⟨φ,increasing,fun ψ later limit => ?_⟩
   obtain ⟨ρ,strict,pointwise⟩ := problem_3_1_207_b μ limit
-  exact avoids (ψ ∘ ρ) (later.comp strict) pointwise
+  exact noFurtherLimit ⟨ψ ∘ ρ, later.comp strict, pointwise⟩
 
 theorem measureDiagonal : DiagonalLaw (measureRule μ) := by
   intro rows centers f each outer

@@ -44,7 +44,7 @@ theorem problem_3_1_204_c : ¬ @FrechetUrysohnSpace ℝ ReciprocalLine := by
   intro frechet
   let S := {x : ℝ | Irrational x}
   have adherent : (0 : ℝ) ∈ closure[ReciprocalLine] S := by
-    apply mem_closure_iff.2
+    apply (@mem_closure_iff ℝ ReciprocalLine _ _).2
     intro U opened member
     obtain ⟨n,inside⟩ := (opened.1 member).exists
     obtain ⟨r,positive,ball⟩ := Metric.mem_nhds_iff.1
@@ -73,6 +73,7 @@ theorem problem_3_1_204_c : ¬ @FrechetUrysohnSpace ℝ ReciprocalLine := by
   have zero : (0 : ℝ) ∈ (range u)ᶜ := by
     rintro ⟨k,equal⟩
     exact not_irrational_zero (equal ▸ (show Irrational (u k) from irrational k))
+  letI := ReciprocalLine
   obtain ⟨k,outside⟩ := (limit.eventually (eventually_mem_set.mpr (excludes.mem_nhds zero))).exists
   exact outside (mem_range_self k)
 abbrev ReciprocalLineNotClosureSequential := problem_3_1_204_c

@@ -74,7 +74,7 @@ abbrev EqualityByFilterLimits := @theorem_3_2_2_b
 
 theorem problem_3_2_104 (f : X → Y) (x : X) :
     BaseFilter (problem_3_2_5_a f (p052_l50 (pure x))) = pure (f x) := by
-  rw [imageBaseFilter,originalBase,map_pure]
+  rw [imageBaseFilter f (p052_l50 (pure x)), originalBase, map_pure]
 abbrev PointFilterDirectImage := @problem_3_2_104
 
 theorem problem_3_2_103 [TopologicalSpace Y] (f : X → Y) (x : X) :
@@ -88,7 +88,8 @@ abbrev p055_l31 (x : X) : Filter X := pure x ⊔ Filter.cofinite
 abbrev FrechetAtPoint := @p055_l31
 
 theorem problem_3_2_105_a (x : X) : IsProperFilter {A : Set X | x ∈ A ∧ Aᶜ.Finite} :=
-  (p051_l38 _).2 ⟨FrechetAtPoint x,inferInstance,rfl⟩
+  (p051_l38 _).2 ⟨FrechetAtPoint x,
+    neBot_of_le (show pure x ≤ FrechetAtPoint x from le_sup_left),rfl⟩
 abbrev FrechetAtPointProper := @problem_3_2_105_a
 
 theorem problem_3_2_105_b [Finite X] (x : X) : FrechetAtPoint x = pure x := by
@@ -159,6 +160,7 @@ theorem problem_3_2_203 : ∃ t s : TopologicalSpace Bool, t ≠ s ∧
     ⟨true,by rw [nhds_top]; exact le_top⟩⟩
   have opened := (opens {false}).2 (Or.inr (Or.inl rfl))
   rw [equal] at opened
+  letI : TopologicalSpace Bool := ⊤
   have near := opened.mem_nhds (show false ∈ ({false} : Set Bool) from rfl)
   rw [nhds_top] at near
   exact Bool.noConfusion (show true = false from mem_top_iff_forall.mp near true)

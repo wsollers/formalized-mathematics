@@ -213,7 +213,7 @@ abbrev InjectiveIsotone := @p058_l51
 
 theorem problem_3_3_203 (X : Type*) [LinearOrder X] [Countable X] [DenselyOrdered X]
     [Nonempty X] [NoMinOrder X] [NoMaxOrder X] : Nonempty (X ≃o ℚ) :=
-  Order.iso_of_countable_dense
+  Order.iso_of_countable_dense X ℚ
 abbrev CountableDenseOrderIsRational := problem_3_3_203
 
 def p058_l52 := {q : ℚ | ∃ (m : ℤ) (k : ℕ), q = (m : ℚ) / 2^k}
@@ -241,7 +241,8 @@ theorem problem_3_3_203_hint (X : Type*) [LinearOrder X] [Countable X] [DenselyO
     push_cast
     field_simp
     <;> ring⟩
-  exact ⟨Order.iso_of_countable_dense,Order.iso_of_countable_dense⟩
+  exact ⟨Order.iso_of_countable_dense X DyadicRationals,
+    Order.iso_of_countable_dense ℚ DyadicRationals⟩
 abbrev DyadicIntermediateOrder := problem_3_3_203_hint
 
 end Wilansky.TopologyForAnalysis.Chapter03

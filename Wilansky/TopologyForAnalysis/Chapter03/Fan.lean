@@ -85,8 +85,8 @@ theorem problem_3_1_203_a (z : X) (blocks : ℕ → Set X) :
   have small := ((p051_l05 z blocks N).1 near).2 k
   have avoids := (injective.tendsto_cofinite.mono_left atTop_le_cofinite)
     (show (blocks k \ N)ᶜ ∈ Filter.cofinite by rw [mem_cofinite,compl_compl]; exact small)
-  exact mem_of_superset avoids fun n h => Classical.byContradiction
-    fun outside => h ⟨(sequence n).property.1,outside⟩
+  exact mem_map.mpr (mem_of_superset (mem_map.mp avoids) fun n h => Classical.byContradiction
+    fun outside => h ⟨(sequence n).property.1,outside⟩)
 abbrev BlockFanClosureSequential := @problem_3_1_203_a
 
 theorem problem_3_1_208_c :
@@ -139,7 +139,8 @@ theorem problem_3_1_203_hint :
     apply disjoint_left.2
     rintro _ ⟨i,rfl⟩ ⟨j,same⟩
     obtain ⟨s,hs⟩ := Nat.exists_eq_add_of_le (show k+1 ≤ l from earlier)
-    rw [hs,pow_add,pow_succ,mul_assoc,mul_assoc] at same
+    change 2^l * (2*j+1) = 2^k * (2*i+1) at same
+    simp only [hs, pow_add, pow_one, mul_assoc] at same
     have impossible := Nat.eq_of_mul_eq_mul_left (by positivity : 0 < (2 : ℕ)^k) same
     omega
   have disjoint : Pairwise (fun i j => Disjoint (OddMultipleBlock i) (OddMultipleBlock j)) :=
