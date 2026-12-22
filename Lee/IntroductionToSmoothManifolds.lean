@@ -15,3 +15,4 @@ import Lee.IntroductionToSmoothManifolds.Chapter14.Alternation
 import Lee.IntroductionToSmoothManifolds.Chapter15.OrderedBases
 import Lee.IntroductionToSmoothManifolds.Chapter16.Densities
 import Lee.IntroductionToSmoothManifolds.Chapter17.Cohomology
+import Lee.IntroductionToSmoothManifolds.Chapter18.SingularDual

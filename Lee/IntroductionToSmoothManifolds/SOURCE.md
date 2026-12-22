@@ -37,3 +37,4 @@ private renders, not every page. No claim of exhaustive item-level review.
 | 15 Orientations | 395–417 | 377–399 |
 | 16 Integration on Manifolds | 418–457 | 400–439 |
 | 17 De Rham Cohomology | 458–484 | 440–466 |
+| 18 The de Rham Theorem | 485–507 | 467–489 |

@@ -133,3 +133,10 @@ not a proof of the geometric `d² = 0` claim. `comap` along the kernel
 inclusion realizes exact forms as a subspace of closed ones. The zero object
 is tested with `Subsingleton`, not by selecting representatives canonically.
 
+## 18 The de Rham Theorem
+
+Inputs are the three abelian chain groups or the induced homology maps,
+not a postulated homology computation. `A →+ ℝ` follows the special
+real-coefficient convention of PDF 490. Composition is **reversed**.
+The universal coefficient theorem and integration comparison are not used.
+
