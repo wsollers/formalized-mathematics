@@ -6537,5 +6537,347 @@
     "mathlib": [],
     "status": "open",
     "issue": "Establish unique integration of compactly supported top forms."
+  },
+  {
+    "id": "p214_l01",
+    "kind": "definition",
+    "pdf": [
+      214,
+      214
+    ],
+    "printed": [
+      "201",
+      "201"
+    ],
+    "lines": [
+      1,
+      9
+    ],
+    "summary": "Deleting one coordinate gives the common domain for both faces.",
+    "dependencies": [],
+    "file": "Chapter09/Rectangles.lean",
+    "declaration": "p214_l01",
+    "alias": "FaceDomain",
+    "mathlib": [
+      "Set.Icc",
+      "Fin.succAbove"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "p214_l03_boundary",
+    "kind": "claim",
+    "pdf": [
+      214,
+      214
+    ],
+    "printed": [
+      "201",
+      "201"
+    ],
+    "lines": [
+      3,
+      9
+    ],
+    "summary": "Prove the union of closed faces is exactly the box frontier.",
+    "dependencies": [],
+    "file": "Chapter09/Rectangles.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove the union of closed faces is exactly the box frontier."
+  },
+  {
+    "id": "p214_l10",
+    "kind": "claim",
+    "pdf": [
+      214,
+      214
+    ],
+    "printed": [
+      "201",
+      "201"
+    ],
+    "lines": [
+      10,
+      34
+    ],
+    "summary": "Derive vanishing of off-index pullbacks from repeated arguments.",
+    "dependencies": [],
+    "file": "Chapter09/Rectangles.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Derive vanishing of off-index pullbacks from repeated arguments."
+  },
+  {
+    "id": "p214_l35",
+    "kind": "claim",
+    "pdf": [
+      214,
+      214
+    ],
+    "printed": [
+      "201",
+      "201"
+    ],
+    "lines": [
+      35,
+      61
+    ],
+    "summary": "Relate the form-level oriented boundary operator and exterior derivative to the signed coefficient identity.",
+    "dependencies": [],
+    "file": "Chapter09/Rectangles.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Relate the form-level oriented boundary operator and exterior derivative to the signed coefficient identity."
+  },
+  {
+    "id": "chapter09_stokes_rectangles_components",
+    "kind": "claim",
+    "pdf": [
+      214,
+      214
+    ],
+    "printed": [
+      "201",
+      "201"
+    ],
+    "lines": [
+      54,
+      61
+    ],
+    "summary": "The integral of the alternating component differential equals the sum of oriented face integrals.",
+    "dependencies": [
+      "p214_l01"
+    ],
+    "file": "Chapter09/Rectangles.lean",
+    "declaration": "stokes_rectangles_components",
+    "alias": "RectangularStokes",
+    "mathlib": [
+      "MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable'"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p215_l31_line",
+    "kind": "claim",
+    "pdf": [
+      215,
+      216
+    ],
+    "printed": [
+      "202",
+      "203"
+    ],
+    "lines": [
+      31,
+      5
+    ],
+    "summary": "The integral of a coordinate derivative gives upper minus lower endpoint values.",
+    "dependencies": [],
+    "file": "Chapter09/Rectangles.lean",
+    "declaration": "p215_l31_line",
+    "alias": "StokesAlongCoordinate",
+    "mathlib": [
+      "intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter09_theorem_2_1",
+    "kind": "theorem",
+    "pdf": [
+      216,
+      216
+    ],
+    "printed": [
+      "203",
+      "203"
+    ],
+    "lines": [
+      17,
+      29
+    ],
+    "summary": "Patch the half-space and interior chart identities for compact support.",
+    "dependencies": [],
+    "file": "Chapter09/Rectangles.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Patch the half-space and interior chart identities for compact support."
+  },
+  {
+    "id": "chapter09_corollary_2_2",
+    "kind": "corollary",
+    "pdf": [
+      218,
+      218
+    ],
+    "printed": [
+      "205",
+      "205"
+    ],
+    "lines": [
+      31,
+      35
+    ],
+    "summary": "Deduce vanishing on a manifold without boundary.",
+    "dependencies": [],
+    "file": "Chapter09/Rectangles.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Deduce vanishing on a manifold without boundary."
+  },
+  {
+    "id": "chapter09_corollary_2_3",
+    "kind": "corollary",
+    "pdf": [
+      219,
+      219
+    ],
+    "printed": [
+      "206",
+      "206"
+    ],
+    "lines": [
+      10,
+      24
+    ],
+    "summary": "Extend Stokes to almost compact support under the stated integrability conditions.",
+    "dependencies": [],
+    "file": "Chapter09/Rectangles.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Extend Stokes to almost compact support under the stated integrability conditions."
+  },
+  {
+    "id": "p221_l05",
+    "kind": "claim",
+    "pdf": [
+      221,
+      221
+    ],
+    "printed": [
+      "208",
+      "208"
+    ],
+    "lines": [
+      5,
+      20
+    ],
+    "summary": "Distinguish regular and singular boundary points in local charts.",
+    "dependencies": [],
+    "file": "Chapter09/Rectangles.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Distinguish regular and singular boundary points in local charts."
+  },
+  {
+    "id": "p221_l45",
+    "kind": "claim",
+    "pdf": [
+      221,
+      222
+    ],
+    "printed": [
+      "208",
+      "209"
+    ],
+    "lines": [
+      45,
+      6
+    ],
+    "summary": "Relate the stated rate of vanishing of tubular volume to negligible sets.",
+    "dependencies": [],
+    "file": "Chapter09/Rectangles.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Relate the stated rate of vanishing of tubular volume to negligible sets."
+  },
+  {
+    "id": "chapter09_theorem_3_1",
+    "kind": "theorem",
+    "pdf": [
+      222,
+      222
+    ],
+    "printed": [
+      "209",
+      "209"
+    ],
+    "lines": [
+      17,
+      37
+    ],
+    "summary": "Control singular boundary contributions by cutoff forms.",
+    "dependencies": [],
+    "file": "Chapter09/Rectangles.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Control singular boundary contributions by cutoff forms."
+  },
+  {
+    "id": "chapter09_lemma_3_2",
+    "kind": "lemma",
+    "pdf": [
+      224,
+      224
+    ],
+    "printed": [
+      "211",
+      "211"
+    ],
+    "lines": [
+      7,
+      17
+    ],
+    "summary": "Construct a smooth cutoff with the uniform derivative bound.",
+    "dependencies": [],
+    "file": "Chapter09/Rectangles.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Construct a smooth cutoff with the uniform derivative bound."
+  },
+  {
+    "id": "chapter09_theorem_3_3",
+    "kind": "theorem",
+    "pdf": [
+      226,
+      226
+    ],
+    "printed": [
+      "213",
+      "213"
+    ],
+    "lines": [
+      1,
+      12
+    ],
+    "summary": "Verify negligible singular locus for finite unions of lower-dimensional images.",
+    "dependencies": [],
+    "file": "Chapter09/Rectangles.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Verify negligible singular locus for finite unions of lower-dimensional images."
   }
 ]

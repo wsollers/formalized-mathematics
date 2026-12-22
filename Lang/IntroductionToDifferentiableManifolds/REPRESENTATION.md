@@ -66,3 +66,11 @@ real normed space; the same normalization occurs on each side. Null sets need
 not be measurable. The Jacobian is an absolute real determinant, and the
 integral theorem includes preservation of integrability. Singular-value
 nullity here treats equal dimensions only, not the general Sard theorem.
+
+## Chapter09
+
+For a box of dimension `n + 1`, the coefficient with coordinate `i` omitted
+is signed by `(-1)^i` for zero-based `i`. This absorbs the permutation in
+the differential. Outward flux is upper minus lower; both faces use the same
+remaining `Fin n` coordinates. The integral theorem is in components, not
+a construction of global integration on manifolds with boundary.

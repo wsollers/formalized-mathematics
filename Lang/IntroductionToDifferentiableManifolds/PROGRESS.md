@@ -19,4 +19,5 @@ anchor in each row is a place to resume, not a completion boundary.
 | Chapter06 · Frobenius | 3 | 1 | 17 | PDF 157, line 1 |
 | Chapter07 · Metrics | 4 | 2 | 21 | PDF 172, line 9 |
 | Chapter08 · Integration of forms | 7 | 1 | 14 | PDF 193, line 12 |
-| **Total** | **48** | **16** | **204** | |
+| Chapter09 · Stokes | 2 | 1 | 11 | PDF 214, line 3 |
+| **Total** | **50** | **17** | **215** | |

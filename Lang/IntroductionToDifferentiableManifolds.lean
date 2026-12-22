@@ -7,3 +7,4 @@ import Lang.IntroductionToDifferentiableManifolds.Chapter05.LocalCalculus
 import Lang.IntroductionToDifferentiableManifolds.Chapter06.GraphAndLieGroup
 import Lang.IntroductionToDifferentiableManifolds.Chapter07.Operators
 import Lang.IntroductionToDifferentiableManifolds.Chapter08.ChangeOfVariables
+import Lang.IntroductionToDifferentiableManifolds.Chapter09.Rectangles
