@@ -55,7 +55,8 @@ theorem p048_l43 {ι : Type*} {source : Filter ι} {u : ι → ℝ} (positive : 
       field_simp
       ring
     rw [← restored]
-    simpa using limit.div ((tendsto_const_nhds (x := (1 : ℝ))).sub limit) (by norm_num)
+    simpa [Pi.div_def] using
+      limit.div ((tendsto_const_nhds (x := (1 : ℝ))).sub limit) (by norm_num)
   · intro limit
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds limit
       (fun i => (compressBounds (positive i)).1) (fun i => (compressBounds (positive i)).2.2)

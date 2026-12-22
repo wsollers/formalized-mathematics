@@ -15,7 +15,11 @@ theorem p051_l38 (family : Set (Set X)) :
     IsProperFilter family ↔ ∃ F : Filter X, F.NeBot ∧ family = F.sets := by
   constructor
   · rintro ⟨whole,noEmpty,inter,up⟩
-    let F : Filter X := ⟨family,whole,fun _ _ h s => up _ h _ s,fun _ _ h k => inter _ h _ k⟩
+    let F : Filter X := {
+      sets := family
+      univ_sets := whole
+      sets_of_superset := fun member larger => up _ member _ larger
+      inter_sets := fun left right => inter _ left _ right }
     exact ⟨F,⟨fun bottom => noEmpty (empty_mem_iff_bot.2 bottom)⟩,rfl⟩
   · rintro ⟨F,proper,rfl⟩
     exact ⟨univ_mem,empty_notMem F,fun _ first _ second => inter_mem first second,
@@ -39,6 +43,7 @@ theorem p052_l03 (x y : X) : IndiscreteFilter x = IndiscreteFilter y ∧
 abbrev PointFilterLaws := @p052_l03
 
 theorem example_3_2_2_a (x : X) : @nhds X ⊥ x = pure x := by
+  letI : TopologicalSpace X := ⊥
   apply le_antisymm _ (pure_le_nhds x)
   exact le_pure_iff.mpr ((show IsOpen[⊥] ({x} : Set X) from trivial).mem_nhds rfl)
 abbrev DiscreteNeighborhoodFilter := @example_3_2_2_a
@@ -173,7 +178,8 @@ theorem problem_3_2_5_b (f : X → Y) (F : Filter X) [F.NeBot] :
     ext U
     constructor
     · rintro ⟨A,member,rfl⟩
-      exact mem_of_superset (show A ∈ F from member) (subset_preimage_image _ _)
+      exact mem_map.mpr (mem_of_superset (show A ∈ F from member)
+        (subset_preimage_image f A))
     · intro member; exact ⟨f ⁻¹' U,member,image_preimage_eq U onto⟩
 abbrev DirectFilterImagesRequireOnto := @problem_3_2_5_b
 
@@ -201,7 +207,7 @@ abbrev PointFilterConverges := @example_3_2_6_a
 theorem singleBase {A : Set X} (inhabited : A.Nonempty) : IsFilterBase {A} := by
   refine ⟨⟨A,rfl⟩,?_,?_⟩
   · rintro _ rfl; exact inhabited
-  · rintro _ rfl _ rfl; exact ⟨A,rfl,subset_inter Subset.rfl Subset.rfl⟩
+  · rintro _ rfl _ rfl; exact ⟨_,rfl,subset_inter Subset.rfl Subset.rfl⟩
 
 theorem example_3_2_6_b (x : X) :
     BaseFilter (singleBase (singleton_nonempty x)) = pure x := by
