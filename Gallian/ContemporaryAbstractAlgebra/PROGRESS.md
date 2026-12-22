@@ -18,5 +18,6 @@ last chapter of each block. Imports are collected in the book root.
 | 3 | [Finite groups and subgroups](Chapter03/SubgroupCriteria.lean) | 72–85 | 14 | 7 | 91 |
 | 4 | [Cyclic groups](Chapter04/PowersAndGenerators.lean) | 87–109 | 17 | 0 | 141 |
 | 5 | [Permutation groups](Chapter05/CyclesAndParity.lean) | 110–133 | 13 | 4 | 96 |
-Total: 104 | 26 | 479 (implemented, referenced, open).
-Next: chapter 6, PDF 137.
+| 6 | [Isomorphisms](Chapter06/Transport.lean) | 137–151 | 10 | 3 | 60 |
+Total: 114 | 29 | 539 (implemented, referenced, open).
+Next: chapter 7, PDF 153.

@@ -4,3 +4,4 @@ import Gallian.ContemporaryAbstractAlgebra.Chapter02.OperationsAndCancellation
 import Gallian.ContemporaryAbstractAlgebra.Chapter03.SubgroupCriteria
 import Gallian.ContemporaryAbstractAlgebra.Chapter04.PowersAndGenerators
 import Gallian.ContemporaryAbstractAlgebra.Chapter05.CyclesAndParity
+import Gallian.ContemporaryAbstractAlgebra.Chapter06.Transport
