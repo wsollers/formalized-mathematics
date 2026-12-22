@@ -50,7 +50,7 @@ theorem p203_l10 :
     exact lower
   refine ⟨fun n => ?_, fun m n different => ?_, fun φ increasing cauchy => ?_⟩
   · rw [mem_closedBall, dist_zero_right]
-    apply (ContinuousMap.norm_le zero_le_one).mpr
+    apply (ContinuousMap.norm_le (risingStep n) zero_le_one).mpr
     intro x
     rw [Real.norm_eq_abs]
     exact (stepBound n x).trans (by norm_num)

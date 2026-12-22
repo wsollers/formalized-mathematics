@@ -28,7 +28,7 @@ theorem p196_l24 (K : Set UnitCurve) : IsBounded K ↔ definition_5_5_3 K := by
     exact (f.norm_coe_le_norm x).trans ((bound f inside).trans (le_max_left _ _))
   · rintro ⟨M, positive, bound⟩
     exact isBounded_iff_forall_norm_le.mpr ⟨M, fun f inside =>
-      (ContinuousMap.norm_le positive.le).mpr fun x => by
+      (ContinuousMap.norm_le f positive.le).mpr fun x => by
         simpa [Real.norm_eq_abs] using bound f inside x⟩
 abbrev UniformBoundEqualsMetricBound := p196_l24
 
@@ -52,10 +52,11 @@ abbrev FiniteFamiliesUniformlyBounded := @example_5_5_4_i
 
 lemma primitiveEstimate (f : UnitCurve) (x y : UnitSegment) :
     dist (primitiveAt x f) (primitiveAt y f) ≤ ‖f‖ * dist x y := by
-  have sum := intervalIntegral.integral_add_adjacent_intervals
+  have sum := intervalIntegral.integral_add_adjacent_intervals (μ := MeasureTheory.volume)
     ((continuousExtension f).intervalIntegrable (0 : ℝ) y.val)
     ((continuousExtension f).intervalIntegrable y.val x.val)
-  rw [dist_eq_norm, primitiveAt, primitiveAt, ← sum, add_sub_cancel_left]
+  rw [dist_eq_norm, primitiveAt, primitiveAt, ← sum, add_sub_cancel_left,
+    Subtype.dist_eq, Real.dist_eq]
   exact intervalIntegral.norm_integral_le_of_norm_le_const (fun t _ =>
     f.norm_coe_le_norm (projIcc 0 1 zero_le_one t))
 
@@ -86,8 +87,9 @@ theorem example_5_5_4_ii :
     have zero : g origin = 0 := by
       obtain ⟨f, _, rfl⟩ := inside
       simp [primitive, origin, primitiveAt]
-    simpa [zero, Real.dist_eq, Subtype.dist_eq, origin, abs_of_nonneg x.property.1] using
-      example_5_5_2_ii.1 g inside x origin
+    have estimate := example_5_5_2_ii.1 g inside x origin
+    rw [zero] at estimate
+    simpa [Real.dist_eq, Subtype.dist_eq, origin, abs_of_nonneg x.property.1] using estimate
   exact ⟨bound, 1, one_pos, fun g inside x => (bound g inside x).trans x.property.2⟩
 abbrev UnitBoundForPrimitives := example_5_5_4_ii
 
@@ -148,7 +150,9 @@ theorem p197_l34_corrected {points : ℕ → UnitSegment} (dense : DenseRange po
       intro x _
       obtain ⟨_, ⟨i, rfl⟩, near⟩ := Metric.mem_closure_iff.mp (dense x) δ positive
       exact mem_iUnion.mpr ⟨i, near⟩)
-  exact ⟨indices, fun x => mem_iUnion₂.mp (covers (mem_univ x))⟩
+  refine ⟨indices, fun x => ?_⟩
+  obtain ⟨i, selected, near⟩ := mem_iUnion₂.mp (covers (mem_univ x))
+  exact ⟨i, selected, mem_ball.mp near⟩
 abbrev FiniteDenseSampleCover := @p197_l34_corrected
 
 theorem equation_5_6 {u : ℕ → UnitCurve} {points : ℕ → UnitSegment}

@@ -142,7 +142,9 @@ theorem remark_5_3_9 : Continuous wrap ∧ Bijective wrap ∧
     obtain ⟨t, image⟩ := bijective.2 z
     refine ⟨⟨t.val/(2*π), div_nonneg t.property.1 positive.le,
       (div_lt_iff₀ positive).mpr (by simpa using t.property.2)⟩, ?_⟩
-    simpa [wrap, positive.ne'] using image
+    change Circle.exp (2*π*(t.val/(2*π))) = z
+    rw [mul_div_cancel₀ _ positive.ne']
+    exact image
   · intro g inverse regular
     exact p191_l13.2 (g 1) (by
       simpa [Function.comp_def, inverse _] using regular.tendsto.comp p191_l13.1)
