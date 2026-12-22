@@ -24,3 +24,4 @@ private renders, not every page. No claim of exhaustive item-level review.
 | 2 Smooth Maps | 50–67 | 32–49 |
 | 3 Tangent Vectors | 68–94 | 50–76 |
 | 4 Submersions, Immersions, and Embeddings | 95–115 | 77–97 |
+| 5 Submanifolds | 116–142 | 98–124 |

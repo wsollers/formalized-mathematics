@@ -42,3 +42,10 @@ is the induced linear map on derivations. The bridge to the geometric
 inverses. Proposition 4.6(f) returns a bundled inverse with the *same*
 forward map. It does not assume the connected patches of Theorem 4.5.
 
+## 5 Submanifolds
+
+For a subspace `S : Set M`, `Subtype.val` is its inclusion. Properness of
+the inclusion is topological. The domain restriction lemma is proved more
+generally for any smooth parametrization `i : P → M` and hence also for
+a smooth immersion carrying a finer topology on its domain.
+

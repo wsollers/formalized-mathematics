@@ -14,6 +14,7 @@ parent does not imply every part is open. No chapter is complete.
 | 2 Smooth Maps | 50–67 | 9 | 3 | 101 | 113 |
 | 3 Tangent Vectors | 68–94 | 4 | 2 | 100 | 106 |
 | 4 Submersions, Immersions, and Embeddings | 95–115 | 4 | 1 | 125 | 130 |
-| Total | 19–115 | 27 | 8 | 491 | 526 |
+| 5 Submanifolds | 116–142 | 3 | 1 | 160 | 164 |
+| Total | 19–142 | 30 | 9 | 651 | 690 |
 
-Next: PDF 116.
+Next: PDF 143.
