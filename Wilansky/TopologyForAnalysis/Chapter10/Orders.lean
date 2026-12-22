@@ -40,15 +40,13 @@ theorem p209_l32 (a : A) : ∃ piece : OrderedPiece A, piece.domain = {a} := by
     fun _ inside ⟨x,hit⟩ => ⟨x,hit,fun _ member => ⟨inside hit,inside member⟩⟩⟩
 abbrev SingletonWellOrderedPiece := @p209_l32
 
-theorem problem_10_2_1_a : IsPartialOrder (OrderedPiece A) EndExtends := by
-  constructor
-  · constructor
-    · exact ⟨fun _ => ⟨Subset.rfl,fun _ _ h => h,fun _ _ h _ => h⟩⟩
-    · exact ⟨fun _ _ _ left right => ⟨left.1.trans right.1,
-        fun x y h => right.2.1 x y (left.2.1 x y h),
-        fun x y h hy => left.2.2 x y (right.2.2 x y h (left.1 hy)) hy⟩⟩
-  · constructor
-    intro first second left right
+theorem problem_10_2_1_a : IsPartialOrder (OrderedPiece A) EndExtends where
+  refl _ := ⟨Subset.rfl,fun _ _ edge => edge,fun _ _ edge _ => edge⟩
+  trans _ _ _ left right :=
+    ⟨left.1.trans right.1,
+      fun x y edge => right.2.1 x y (left.2.1 x y edge),
+      fun x y edge inside => left.2.2 x y (right.2.2 x y edge (left.1 inside)) inside⟩
+  antisymm first second left right := by
     have domains := Subset.antisymm left.1 right.1
     have relations : first.rel = second.rel :=
       funext fun x => funext fun y => propext ⟨left.2.1 x y,right.2.1 x y⟩
@@ -124,7 +122,7 @@ theorem p209_l63 (chain : Set (OrderedPiece A)) (maximal : IsMaxChain EndExtends
 abbrev MaximalChainHasMaximalUnion := @p209_l63
 
 theorem p210_l04 (piece : OrderedPiece A) (maximal : ∀ q, EndExtends piece q → q = piece) :
-    piece.domain = univ := by
+    piece.domain = Set.univ := by
   apply eq_univ_of_forall
   intro a
   by_contra missing
@@ -207,7 +205,8 @@ theorem problem_10_2_119_corrected [TopologicalSpace A] [T1Space A] (x : A) :
   constructor
   · rintro ⟨V, near, least⟩
     apply isOpen_iff_mem_nhds.mpr
-    rintro _ rfl
+    intro point inSingleton
+    rw [mem_singleton_iff.mp inSingleton]
     refine Filter.mem_of_superset near (fun y member => ?_)
     by_contra different
     exact least (show {y}ᶜ ∈ 𝓝 x from isOpen_compl_singleton.mem_nhds
@@ -226,11 +225,11 @@ theorem problem_10_2_202 (X : Type*) : ∃ (_ : LinearOrder X), InitiallyOrdered
 abbrev WellOrderWithSmallInitialSegments := problem_10_2_202
 
 theorem problem_10_2_203 (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
-    ∃ (_ : LinearOrder unitInterval), WellFoundedLT unitInterval ∧
-      ∀ a : unitInterval, volume (Subtype.val '' Iio a : Set ℝ) = 0 := by
+    ∃ order : LinearOrder unitInterval, @WellFoundedLT unitInterval order.toLT ∧
+      ∀ a : unitInterval, volume (Subtype.val '' {x : unitInterval | order.lt x a} : Set ℝ) = 0 := by
   obtain ⟨order,founded,small⟩ := problem_10_2_202 unitInterval
   refine ⟨order,founded,fun a => ?_⟩
-  have countable : (Iio a).Countable := by
+  have countable : {x : unitInterval | order.lt x a}.Countable := by
     rw [countable_iff_lt_aleph_one, ← ch, ← Cardinal.mk_real]
     exact (small a).trans_le (mk_le_of_injective (Subtype.val_injective (p := (· ∈ unitInterval))))
   exact (countable.image _).measure_zero _
@@ -238,6 +237,7 @@ abbrev InitialSegmentsOfIntervalNullUnderCH := problem_10_2_203
 
 theorem problem_10_2_205_forward (S : Set ℝ) (ordered : WellOrderedOn S (· ≤ ·)) :
     @IsDiscrete ℝ RightHalfOpenTopology S := by
+  letI := RightHalfOpenTopology
   apply isDiscrete_iff_forall_mem_exists_isOpen.mpr
   intro x member
   obtain ⟨b,above,bound⟩ : ∃ b > x, ∀ y ∈ S, x < y → b ≤ y := by
@@ -254,11 +254,13 @@ abbrev WellOrderedRealSubsetHalfOpenDiscrete := problem_10_2_205_forward
 theorem problem_10_2_205_reverse :
     ∃ S : Set ℝ, @IsDiscrete ℝ RightHalfOpenTopology S ∧ ¬ WellOrderedOn S (· ≤ ·) := by
   refine ⟨range (fun z : ℤ => (z : ℝ)),?_,?_⟩
-  · apply isDiscrete_iff_forall_mem_exists_isOpen.mpr
+  · letI := RightHalfOpenTopology
+    apply isDiscrete_iff_forall_mem_exists_isOpen.mpr
     rintro _ ⟨z,rfl⟩
     refine ⟨Ico (z : ℝ) (z+1), (p044_l09 _ _).2, Subset.antisymm ?_
       (singleton_subset_iff.mpr ⟨⟨le_rfl,lt_add_one _⟩,mem_range_self z⟩)⟩
     rintro _ ⟨inside, w,rfl⟩
+    change (z : ℝ) ≤ (w : ℝ) ∧ (w : ℝ) < (z : ℝ) + 1 at inside
     have lower : z ≤ w := by exact_mod_cast inside.1
     have upper : w < z+1 := by exact_mod_cast inside.2
     exact congrArg Int.cast (show w = z by omega)
