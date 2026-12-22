@@ -1,0 +1,23 @@
+# Introduction to Smooth Manifolds
+
+John M. Lee, Graduate Texts in Mathematics 218, 2nd edition, Springer (2013).
+DOI 10.1007/978-1-4419-9982-5. Private PDF, 726 pages; SHA-256
+`67802551192afabbf43661c5886db33d5f152bb0cfaf1f422a23f3a004d36066`.
+The title and imprint are on PDF 5–6. No scans or extracts are distributed.
+
+Pages and nonblank lines are one-based in the supplied per-page extraction.
+Printed Arabic page = PDF page − 18. Ranges include endpoints; `lines`
+gives the start line on the first page and end line on the last. For open
+records the ranges locate the obligation, sometimes including following
+context or stopping at its first statement; consult continuations and hints.
+A dot is a numbered text item, a hyphen a chapter problem. Letters suffix
+subparts. `pNNN_lNN` locates an unnumbered item. Italic keyword groups are
+term anchors, not assertions of distinct concepts. Page-level `_prose`
+records explicitly retain residual unnumbered claims, diagrams, proof steps,
+examples, roman lists and any unseparated subclaims for individual review.
+Source text extraction loses symbols. Selected formulas were checked in
+private renders, not every page. No claim of exhaustive item-level review.
+
+| Unit | PDF | Printed |
+|---|---:|---:|
+| 1 Smooth Manifolds | 19–49 | 1–31 |

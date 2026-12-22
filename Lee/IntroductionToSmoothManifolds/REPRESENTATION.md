@@ -1,0 +1,24 @@
+# Representation notes
+
+Use the shared [notation](../../NOTATION.md). `ℝⁿ` is `EuclideanSpace ℝ (Fin n)`;
+coordinate indices are shifted down by one. Manifold lemmas using independent
+models `I`, `J`, `K` apply in particular to real finite-dimensional charts.
+`M`, `N`, `P` can have different universes. Hypotheses used only to obtain
+ambient structures are not needed by lemmas valid for all such structures.
+A map already bundled with its laws supplies data, not a proof of existence.
+The comparison with local extension through a boundary is not implicit:
+`ContMDiff` uses derivatives within the model. Remaining bridges are open.
+See `coverage/manifest.json` for individual source coordinates and Mathlib
+names. Dependencies identify local declarations, explicit source links and
+component obligations; they are not a transitive proof graph.
+
+## 1 Smooth Manifolds
+
+`p020_l34` keeps Hausdorff separation and a countable base in addition to
+charts. Unlike Kinsey’s surface convention, no countability argument is
+implicit. A chosen `ChartedSpace` carries the pointwise chart choices.
+Proposition 1.11(b) remains open: Mathlib uses nonempty connectedness classes;
+for an empty carrier the equivalence of the two vacuous conditions is separate.
+Local finiteness is indexed. Use the index type of the collection itself
+for the book’s family without repetitions.
+
