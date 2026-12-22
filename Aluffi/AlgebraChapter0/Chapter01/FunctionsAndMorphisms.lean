@@ -1,5 +1,6 @@
 import Mathlib.Data.Fintype.Perm
 import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Data.Setoid.Partition
 import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
 
@@ -8,12 +9,80 @@ open CategoryTheory CategoryTheory.Limits
 variable {A B D E : Type*}
 namespace Aluffi.AlgebraChapter0.Chapter01
 
+theorem p024_l18 (S T : Set A) : S = T ↔ ∀ a, a ∈ S ↔ a ∈ T := Set.ext_iff
+abbrev MembershipExtensionality := @p024_l18
+
+theorem p026_l05 (a : ℤ) : (∃ n : ℤ, a = 2 * n) ↔ ∃! n : ℤ, a = 2 * n := by
+  refine ⟨?_, fun h => h.exists⟩
+  rintro ⟨n, rfl⟩
+  exact ⟨n, rfl, fun y hy => by omega⟩
+abbrev UniqueIntegerHalf := @p026_l05
+
+theorem p026_l16 : (∀ a : ℤ, ∃ b : ℤ, b = 2 * a) ∧ ¬ (∃ b : ℤ, ∀ a : ℤ, b = 2 * a) := by
+  refine ⟨fun a => ⟨2 * a, rfl⟩, ?_⟩
+  rintro ⟨b, h⟩
+  exact (show (2 : ℤ) * 0 ≠ 2 * 1 by decide) ((h 0).symm.trans (h 1))
+abbrev QuantifierOrderMatters := @p026_l16
+
+theorem p026_l43 (S T : Set A) : ∅ ⊆ S ∧ S ⊆ S ∧ (S ⊆ T → T ⊆ S → S = T) :=
+  ⟨Set.empty_subset S, Set.Subset.refl S, Set.Subset.antisymm⟩
+abbrev InclusionLaws := @p026_l43
+
 abbrev definition_1_1_1 (r : A → A → Prop) := Equivalence r
 abbrev EquivalenceRelation := @definition_1_1_1
+
+theorem p030_l21 (P : Set (Set A)) : Setoid.IsPartition P ↔
+    ∅ ∉ P ∧ P.PairwiseDisjoint id ∧ ⋃₀ P = Set.univ := by
+  refine ⟨fun h => ⟨h.1, h.pairwiseDisjoint, h.sUnion_eq_univ⟩, ?_⟩
+  rintro ⟨hne, hd, hu⟩
+  refine hd.isPartition_of_exists_of_ne_empty ?_ hne
+  intro a
+  exact Set.mem_sUnion.mp (show a ∈ ⋃₀ P from hu.symm ▸ Set.mem_univ a)
+abbrev PartitionCharacterization := @p030_l21
+
+abbrev definition_1_1_2 (s : Setoid A) := s.classes
+abbrev QuotientAsClasses := @definition_1_1_2
+
+theorem p030_l33 (s : Setoid A) : ∃ e : Quotient s ≃ ↥(QuotientAsClasses s),
+    ∀ a, (e (Quotient.mk s a) : Set A) = {x | s.r x a} :=
+  ⟨Setoid.quotientEquivClasses s, Setoid.quotientEquivClasses_mk_eq s⟩
+abbrev QuotientClassCorrespondence := @p030_l33
 
 theorem p031_l06 (s : Setoid A) (a b : A) : Quotient.mk s a = Quotient.mk s b ↔ s.r a b :=
   Quotient.eq
 abbrev ClassesCoincide := @p031_l06
+
+theorem p031_l16 (E : A → A → Prop) : ¬ ∃ r, ∀ x, E x r ↔ ¬ E x x := by
+  rintro ⟨r, h⟩
+  have hn : ¬ E r r := fun e => (h r).mp e e
+  exact hn ((h r).mpr hn)
+abbrev RussellObstruction := @p031_l16
+
+theorem exercise_1_1_2 (s : Setoid A) : ∅ ∉ s.classes ∧ s.classes.PairwiseDisjoint id ∧
+    ⋃₀ s.classes = Set.univ := (p030_l21 s.classes).mp (Setoid.isPartition_classes s)
+abbrev ClassesPartitionCarrier := @exercise_1_1_2
+
+theorem exercise_1_1_3 (P : Set (Set A)) (h : Setoid.IsPartition P) : ∃! s : Setoid A, s.classes = P := by
+  refine ⟨Setoid.mkClasses P h.2, Setoid.classes_mkClasses P h, ?_⟩
+  intro s hs
+  exact Setoid.classes_inj.mpr (hs.trans (Setoid.classes_mkClasses P h).symm)
+abbrev RecoverRelationFromPartition := @exercise_1_1_3
+
+theorem exercise_1_1_5 : ∃ r : ℕ → ℕ → Prop, (∀ x, r x x) ∧ (∀ x y, r x y → r y x) ∧
+    (r 0 1 ∧ r 1 2 ∧ ¬ r 0 2) ∧ ¬ Setoid.IsPartition (Set.range fun x => {y | r y x}) := by
+  let r : ℕ → ℕ → Prop := fun x y => x = y ∨ x = 1 ∨ y = 1
+  refine ⟨r, fun _ => Or.inl rfl, ?_, by simp [r], ?_⟩
+  · rintro x y (h | h | h)
+    · exact Or.inl h.symm
+    · exact Or.inr (Or.inr h)
+    · exact Or.inr (Or.inl h)
+  · intro h
+    have he : {y | r y 1} = {y | r y 2} :=
+      (h.2 1).unique ⟨⟨1, rfl⟩, by simp [r]⟩ ⟨⟨2, rfl⟩, by simp [r]⟩
+    have hz : 0 ∈ {y | r y 1} := by simp [r]
+    rw [he] at hz
+    simpa [r] using hz
+abbrev OverlappingClasses := @exercise_1_1_5
 
 theorem p034_l03 (f : A → B) (g : B → D) (h : D → E) : h ∘ (g ∘ f) = (h ∘ g) ∘ f := rfl
 abbrev CompositionAssociativity := @p034_l03
