@@ -11,3 +11,4 @@ import Schroder.OrderedSets.Chapter10.Dimension
 import Schroder.OrderedSets.Chapter11.Intervals
 import Schroder.OrderedSets.Chapter12.Products
 import Schroder.OrderedSets.Chapter13.Enumeration
+import Schroder.OrderedSets.AppendixA.Homology
