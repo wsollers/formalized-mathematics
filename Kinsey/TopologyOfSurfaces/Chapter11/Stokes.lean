@@ -65,37 +65,40 @@ lemma faceValue (a : Form H k) (p : Param M (k+1)) (i : Fin (k+1)) (t : ℝ) (x 
 
 lemma stokesCube (a : Form H k) (p : Param M (k+1)) :
     pair (Exterior H k a) (atom p) = pair a (border M k (atom p)) := by
-  let f (i : Fin (k+1)) (x : Domain (k+1)) :=
+  let signedComponent (i : Fin (k+1)) (x : Domain (k+1)) :=
     (-1 : ℝ)^i.val • a.val (k+1) p x (i.removeNth (axes (k+1)))
-  have hd (i : Fin (k+1)) := (paramDerivative a p).continuousAlternatingMap_apply_const
-    (i.removeNth (axes (k+1)))
-  have hf (i) : Differentiable ℝ (f i) := (hd i).const_smul ((-1 : ℝ)^i.val)
-  have hdiv (x : Domain (k+1)) :
+  have componentDifferentiable (i : Fin (k+1)) :=
+    (paramDerivative a p).continuousAlternatingMap_apply_const
+      (i.removeNth (axes (k+1)))
+  have signedDifferentiable (i) : Differentiable ℝ (signedComponent i) :=
+    (componentDifferentiable i).const_smul ((-1 : ℝ)^i.val)
+  have exteriorAsDivergence (x : Domain (k+1)) :
       (Exterior H k a).val (k+1) p x (axes (k+1)) =
-        ∑ i : Fin (k+1), fderiv ℝ (f i) x (Pi.single i 1) := by
+        ∑ i : Fin (k+1), fderiv ℝ (signedComponent i) x (Pi.single i 1) := by
     change extDeriv (a.val (k+1) p) x (axes (k+1)) = _
     rw [extDeriv_apply (paramDerivative a p x)]
     refine Finset.sum_congr rfl fun i _ => ?_
-    unfold f
-    rw [fderiv_fun_const_smul (hd i x)]
+    unfold signedComponent
+    rw [fderiv_fun_const_smul (componentDifferentiable i x)]
     simp [axes,zsmul_eq_mul]
-  have hi := integrablePlot (Exterior H k a) p
-  simp_rw [hdiv] at hi
-  have he := integral_divergence_of_hasFDerivAt_off_countable'
-    (0 : Domain (k+1)) 1 zero_le_one f (fun i => fderiv ℝ (f i)) ∅ countable_empty
-    (fun i => (hf i).continuous.continuousOn)
-    (fun x _ i => (hf i x).hasFDerivAt) hi
+  have divergenceIntegrable := integrablePlot (Exterior H k a) p
+  simp_rw [exteriorAsDivergence] at divergenceIntegrable
+  have divergenceIntegral := integral_divergence_of_hasFDerivAt_off_countable'
+    (0 : Domain (k+1)) 1 zero_le_one signedComponent
+    (fun i => fderiv ℝ (signedComponent i)) ∅ countable_empty
+    (fun i => (signedDifferentiable i).continuous.continuousOn)
+    (fun x _ i => (signedDifferentiable i x).hasFDerivAt) divergenceIntegrable
   rw [pairing_atom]
-  simp_rw [hdiv]
-  rw [he]
+  simp_rw [exteriorAsDivergence]
+  rw [divergenceIntegral]
   unfold border ExtendCells
   rw [onAtom,map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [map_smul,map_sub,pairing_atom,pairing_atom]
   simp_rw [faceValue]
-  change ((∫ x in Icc (0 : Domain k) 1, f i (insertFace i 1 x)) -
-    ∫ x in Icc (0 : Domain k) 1, f i (insertFace i 0 x)) = _
-  simp [f,smul_eq_mul,zsmul_eq_mul,integral_const_mul,mul_sub]
+  change ((∫ x in Icc (0 : Domain k) 1, signedComponent i (insertFace i 1 x)) -
+    ∫ x in Icc (0 : Domain k) 1, signedComponent i (insertFace i 0 x)) = _
+  simp [signedComponent,smul_eq_mul,zsmul_eq_mul,integral_const_mul,mul_sub]
 
 theorem theorem_11_26_cubical (a : Form H k) (c : Chain (Param M (k+1))) :
     pair (Exterior H k a) c = pair a (border M k c) := by

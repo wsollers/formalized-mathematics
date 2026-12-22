@@ -30,22 +30,24 @@ lemma same_change {f : unitInterval → ℂ} {L M : C(unitInterval, ℂ)}
     rw [exp_add,exp_sub,hL,hL,← hM,← hM,div_mul_cancel₀ _ (exp_ne_zero _)]
   exact sub_eq_iff_eq_add.mpr (congrFun he 1)
 
-private lemma liftIntervalLog (f : C(unitInterval, ℂ)) (hf : ∀ t, f t ≠ 0) :
+private lemma liftIntervalLog (f : C(unitInterval, ℂ)) (neverZero : ∀ t, f t ≠ 0) :
     ∃ L : C(unitInterval, ℂ), ∀ t, exp (L t) = f t := by
   have intervalConvex : Convex ℝ unitInterval := convex_Icc 0 1
   letI : ContractibleSpace unitInterval := intervalConvex.contractibleSpace ⟨0,le_rfl,zero_le_one⟩
   letI : LocallyPathConnectedSpace unitInterval := intervalConvex.locallyPathConnectedSpace
-  exact Chapter01.lift_log 0 f f.continuous hf
+  exact Chapter01.lift_log 0 f f.continuous neverZero
 
 theorem p230_l22 (f : C(unitInterval, ℂ)) (hf : ∀ t, f t ≠ 0) (h : f 0 = f 1) :
     ∃! k, Turns f k := by
-  obtain ⟨L,hL⟩ := liftIntervalLog f hf
-  obtain ⟨k,hk⟩ := exp_eq_exp_iff_exists_int.mp ((hL 1).trans (h.symm.trans (hL 0).symm))
-  have he : L 1 - L 0 = k * period := by rw [hk]; unfold period; ring
-  refine ⟨k,⟨h,L,hL,he⟩,?_⟩
-  rintro m ⟨_,M,hM,hm⟩
-  have H := mul_right_cancel₀ period_ne (hm.symm.trans ((same_change hM hL).trans he))
-  exact_mod_cast H
+  obtain ⟨L, expLift⟩ := liftIntervalLog f hf
+  obtain ⟨k, endpointShift⟩ :=
+    exp_eq_exp_iff_exists_int.mp ((expLift 1).trans (h.symm.trans (expLift 0).symm))
+  have liftChange : L 1 - L 0 = k * period := by rw [endpointShift]; unfold period; ring
+  refine ⟨k, ⟨h, L, expLift, liftChange⟩, ?_⟩
+  rintro m ⟨_, M, expOtherLift, otherChange⟩
+  have sameTurnCount := mul_right_cancel₀ period_ne
+    (otherChange.symm.trans ((same_change expOtherLift expLift).trans liftChange))
+  exact_mod_cast sameTurnCount
 abbrev UniqueIntegralTurnCount := p230_l22
 
 theorem p236_l02 {f : unitInterval → ℂ} {k : ℤ} (h : Turns f k)
@@ -119,12 +121,12 @@ abbrev Edge := {γ : C(unitInterval,ℂ) // ∀ t, v (γ t) ≠ 0}
 lemma edge_lift (a : Edge v) :
     ∃ k : ℤ, ∃ L : C(unitInterval,ℂ), (∀ t, exp (L t) = v (a.val t)) ∧
       L 1 - L 0 = log (v (a.val 1)) - log (v (a.val 0)) + k * period := by
-  obtain ⟨L,hL⟩ := liftIntervalLog (v.comp a.val) a.property
-  simp only [ContinuousMap.comp_apply] at hL
-  have e : exp (L 1 - L 0) = exp (log (v (a.val 1)) - log (v (a.val 0))) := by
-    rw [exp_sub,exp_sub,hL,hL,exp_log (a.property _),exp_log (a.property _)] <;> rfl
-  obtain ⟨k,hk⟩ := exp_eq_exp_iff_exists_int.mp e
-  exact ⟨k,L,hL,hk⟩
+  obtain ⟨L, expLift⟩ := liftIntervalLog (v.comp a.val) a.property
+  simp only [ContinuousMap.comp_apply] at expLift
+  have sameEndpointRatio : exp (L 1 - L 0) = exp (log (v (a.val 1)) - log (v (a.val 0))) := by
+    rw [exp_sub,exp_sub,expLift,expLift,exp_log (a.property _),exp_log (a.property _)] <;> rfl
+  obtain ⟨k, periodShift⟩ := exp_eq_exp_iff_exists_int.mp sameEndpointRatio
+  exact ⟨k, L, expLift, periodShift⟩
 
 def windingChain : Chain (Edge v) →ₗ[ℤ] ℤ :=
   ExtendCells (fun a => (edge_lift v a).choose)
@@ -160,32 +162,32 @@ def Patch (c : Chain (Edge v)) :=
 
 lemma patch_zero (c : Chain (Edge v)) (hc : Patch v c) : windingChain v c = 0 := by
   classical
-  obtain ⟨h,φ,hφ⟩ := hc
+  obtain ⟨isCycle, φ, primitiveOnEdge⟩ := hc
   let L (a : Edge v) : C(unitInterval,ℂ) :=
-    if ha : a ∈ c.support then ⟨φ ∘ a.val,(hφ a ha).1⟩ else
+    if inSupport : a ∈ c.support then ⟨φ ∘ a.val, (primitiveOnEdge a inSupport).1⟩ else
       (edge_lift v a).choose_spec.choose
-  have liftOnSupport (a : Edge v) (ha : a ∈ c.support) (t : unitInterval) :
+  have liftOnSupport (a : Edge v) (inSupport : a ∈ c.support) (t : unitInterval) :
       L a t = φ (a.val t) := by
     unfold L
-    rw [dif_pos ha] <;> rfl
-  have hL (a : Edge v) (t : unitInterval) : exp (L a t) = v (a.val t) := by
-    by_cases ha : a ∈ c.support
-    · rw [liftOnSupport a ha]
-      exact (hφ a ha).2 t
+    rw [dif_pos inSupport] <;> rfl
+  have expLift (a : Edge v) (t : unitInterval) : exp (L a t) = v (a.val t) := by
+    by_cases inSupport : a ∈ c.support
+    · rw [liftOnSupport a inSupport]
+      exact (primitiveOnEdge a inSupport).2 t
     · unfold L
-      rw [dif_neg ha]
+      rw [dif_neg inSupport]
       exact (edge_lift v a).choose_spec.choose_spec.1 t
-  have e : angleChanges v L c = (ExtendCells φ).comp (edgeEnds v) c := by
+  have changeAtBoundary : angleChanges v L c = (ExtendCells φ).comp (edgeEnds v) c := by
     conv_lhs => rw [← Finsupp.sum_single c]
     conv_rhs => rw [← Finsupp.sum_single c]
     simp only [Finsupp.sum,map_sum]
-    refine Finset.sum_congr rfl fun a ha => ?_
+    refine Finset.sum_congr rfl fun a inSupport => ?_
     rw [show Finsupp.single a (c a) = (c a) • atom a by simp [atom,Finsupp.smul_single],
       map_smul,map_smul]
-    simp [angleChanges,edgeEnds,ExtendCells,liftOnSupport a ha]
-  rw [p234_l04_cycle v c h L hL,LinearMap.comp_apply,h,map_zero] at e
-  change (windingChain v c : ℂ) * period = 0 at e
-  exact_mod_cast (mul_eq_zero.mp e).resolve_right period_ne
+    simp [angleChanges,edgeEnds,ExtendCells,liftOnSupport a inSupport]
+  rw [p234_l04_cycle v c isCycle L expLift,LinearMap.comp_apply,isCycle,map_zero] at changeAtBoundary
+  change (windingChain v c : ℂ) * period = 0 at changeAtBoundary
+  exact_mod_cast (mul_eq_zero.mp changeAtBoundary).resolve_right period_ne
 
 theorem p234_l04_loop (a : Edge v) (h : a.val 0 = a.val 1) :
     Turns (fun t => v (a.val t)) (windingChain v (atom a)) := by
