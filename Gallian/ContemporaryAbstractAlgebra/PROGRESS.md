@@ -44,5 +44,6 @@ last chapter of each block. Imports are collected in the book root.
 | 29 | [Counting with groups](Chapter29/OrbitCounting.lean) | 502–510 | 8 | 2 | 17 |
 | 30 | [Cayley digraphs](Chapter30/CayleyDigraphs.lean) | 513–529 | 8 | 0 | 46 |
 | 31 | [Algebraic coding theory](Chapter31/LinearCodes.lean) | 533–555 | 16 | 3 | 48 |
-Total: 344 | 84 | 2187 (implemented, referenced, open).
-Next: chapter 32, PDF 560.
+| 32 | [Galois theory and radicals](Chapter32/GaloisTheory.lean) | 560–574 | 25 | 3 | 33 |
+Total: 369 | 87 | 2220 (implemented, referenced, open).
+Next: chapter 33, PDF 576.
