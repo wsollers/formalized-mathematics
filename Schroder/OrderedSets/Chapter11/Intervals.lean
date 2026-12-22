@@ -69,9 +69,9 @@ def definition_11_18 (P : Type u) [PartialOrder P] (k : ℕ) : Prop :=
 abbrev IntervalDimension := @definition_11_18
 
 theorem exercise_11_17_a (J : Set (Set P)) (h : ∀ A ∈ J, ∃ a b, a ≤ b ∧ A = Icc a b) :
-    IsPartialOrder J (fun X Y => p020_l45 X Y) := by
-  refine { refl := fun X => (proposition_1_3 (P := P)).1 X
-           trans := fun X Y Z => (proposition_1_3 (P := P)).2.1 X Y Z
+    IsPartialOrder J (fun X Y => p020_l45 X.val Y.val) := by
+  refine { refl := fun X => (proposition_1_3 (P := P)).1 X.val
+           trans := fun X Y Z => (proposition_1_3 (P := P)).2.1 X.val Y.val Z.val
            antisymm := ?_ }
   intro X Y xy yx
   have sub (A B : Set P) (hb : B ∈ J) (ab : p020_l45 A B) (ba : p020_l45 B A) : A ⊆ B := by
@@ -80,7 +80,7 @@ theorem exercise_11_17_a (J : Set (Set P)) (h : ∀ A ∈ J, ∃ a b, a ≤ b �
     obtain ⟨s, hs, ts⟩ := ab.1 t ht
     obtain ⟨r, hr, rt⟩ := ba.2 t ht
     exact ⟨hr.1.trans rt, ts.trans hs.2⟩
-  exact Subtype.ext (Subset.antisymm (sub _ _ Y.property xy yx) (sub _ _ X.property yx xy))
+  exact Subtype.ext (Subset.antisymm (sub X.val Y.val Y.property xy yx) (sub Y.val X.val X.property yx xy))
 abbrev DominationOrdersIntervals := @exercise_11_17_a
 
 def definition_11_15 {ι : Type*} (F : ι → Type*) [∀ i, PartialOrder (F i)]

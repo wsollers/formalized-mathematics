@@ -34,7 +34,7 @@ structure definition_5_11 (X Y : Type*) where
 abbrev BinaryNetwork := definition_5_11
 
 def definition_5_12 (C : definition_5_11 X Y) (S : Set X) (f : S → Y) : Prop :=
-  (∀ x, f x ∈ C.unary x) ∧ ∀ x y : S, x ≠ y → C.binary x y (f x) (f y)
+  (∀ x : S, f x ∈ C.unary x.val) ∧ ∀ x y : S, x ≠ y → C.binary x y (f x) (f y)
 abbrev ConsistentAssignment := @definition_5_12
 
 def p136_l13 (C : definition_5_11 X Y) (f : X → Y) : Prop :=
@@ -64,7 +64,8 @@ abbrev NetworkSolutionTest := @example_5_13_solution
 
 def definition_5_14 {r : ℕ} (C : definition_5_11 (Fin r) Y) : Set ((Set (Fin r × Y))ᵒᵈ) :=
   {A | ∃ k : ℕ, k ≤ r ∧ ∃ f : {i : Fin r // i.val < k} → Y,
-    (∀ i, f i ∈ C.domain i) ∧ OrderDual.ofDual A = range (fun i : {i : Fin r // i.val < k} => (i.val, f i))}
+    (∀ i : {i : Fin r // i.val < k}, f i ∈ C.domain i.val) ∧
+    OrderDual.ofDual A = range (fun i : {i : Fin r // i.val < k} => (i.val, f i))}
 abbrev SearchSpace := @definition_5_14
 
 def definition_5_18 (C : definition_5_11 X Y) (S : Set X) (f : S → Y) : Prop :=

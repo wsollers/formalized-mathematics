@@ -205,8 +205,8 @@ abbrev RankStrictlyIncreases := @p040_l31
 
 theorem p051_l09_counterexample : definition_2_31_1 0 ≠ 1 := by
   let A := {s : Set (Set (Fin 0)) | IsAntichain (· ≤ ·) s}
-  let u : A := ⟨∅, by simp⟩
-  let v : A := ⟨{∅}, by simp⟩
+  let u : A := ⟨∅, IsAntichain.empty⟩
+  let v : A := ⟨{∅}, IsAntichain.singleton⟩
   intro h
   have ho : Nat.card A = 1 := h
   haveI : Subsingleton A := (Nat.card_eq_one_iff_unique.mp ho).1
