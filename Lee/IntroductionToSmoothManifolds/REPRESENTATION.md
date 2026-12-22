@@ -69,3 +69,9 @@ The real bracket is `⁅x, y⁆`. A Lie subalgebra is a linear subspace closed
 under the bracket. Exercise 8.34 uses the actual kernel and range submodules
 of the underlying linear map; no finite-dimensional hypothesis is needed.
 
+## 9 Integral Curves and Flows
+
+A global continuous flow is `Flow ℝ M`, in time-first convention. Unlike
+maximal local flows it is defined on all of `ℝ × M`. The homeomorphism
+statement is separate from smooth dependence on time and the initial point.
+

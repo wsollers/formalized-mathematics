@@ -18,6 +18,7 @@ parent does not imply every part is open. No chapter is complete.
 | 6 Sard's Theorem | 143–167 | 2 | 0 | 109 | 111 |
 | 7 Lie Groups | 168–191 | 3 | 2 | 190 | 195 |
 | 8 Vector Fields | 192–222 | 4 | 0 | 199 | 203 |
-| Total | 19–222 | 39 | 11 | 1149 | 1199 |
+| 9 Integral Curves and Flows | 223–266 | 3 | 3 | 205 | 211 |
+| Total | 19–266 | 42 | 14 | 1354 | 1410 |
 
-Next: PDF 223.
+Next: PDF 267.
