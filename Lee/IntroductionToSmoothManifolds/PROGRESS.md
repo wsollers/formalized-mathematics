@@ -34,6 +34,7 @@ parent does not imply every part is open. No chapter is complete.
 | 22 Symplectic Manifolds | 582–613 | 9 | 6 | 191 | 206 |
 | Appendix A: Review of Topology | 614–634 | 17 | 0 | 280 | 297 |
 | Appendix B: Review of Linear Algebra | 635–659 | 19 | 0 | 196 | 215 |
-| Total | 19–659 | 123 | 36 | 3672 | 3831 |
+| Appendix C: Review of Calculus | 660–680 | 13 | 0 | 123 | 136 |
+| Total | 19–680 | 136 | 36 | 3795 | 3967 |
 
-Next: PDF 660.
+Next: PDF 681.

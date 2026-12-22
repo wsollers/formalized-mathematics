@@ -22,3 +22,4 @@ import Lee.IntroductionToSmoothManifolds.Chapter21.OrbitSpace
 import Lee.IntroductionToSmoothManifolds.Chapter22.SymplecticComplements
 import Lee.IntroductionToSmoothManifolds.AppendixA.ContinuousMaps
 import Lee.IntroductionToSmoothManifolds.AppendixB.LinearMaps
+import Lee.IntroductionToSmoothManifolds.AppendixC.TotalDerivatives

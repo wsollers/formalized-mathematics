@@ -44,3 +44,4 @@ private renders, not every page. No claim of exhaustive item-level review.
 | 22 Symplectic Manifolds | 582–613 | 564–595 |
 | Appendix A: Review of Topology | 614–634 | 596–616 |
 | Appendix B: Review of Linear Algebra | 635–659 | 617–641 |
+| Appendix C: Review of Calculus | 660–680 | 642–662 |

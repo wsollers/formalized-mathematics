@@ -189,3 +189,13 @@ indexed by `Fin` starting at zero. Nonsingularity means `IsUnit` of the
 matrix, not the existence of a total inverse operation. The inverse formula
 therefore assumes nonsingularity, even though Lean can form `A⁻¹` always.
 
+## Appendix C: Review of Calculus
+
+Use `HasFDerivAt` at interior points of open domains. Maps are total with
+arbitrary extensions away from the neighborhood of interest. Continuous
+linear maps and bounded bilinear maps carry the continuity automatic in
+finite dimensions. The quotient rule uses the inverse square as a scalar
+on a functional, not division in a ring of operators. Use `ContDiffOn`
+for the assertions on a specified open set; C.30 does not require that set
+to be convex. A contraction factor is a nonnegative real strictly below one.
+
