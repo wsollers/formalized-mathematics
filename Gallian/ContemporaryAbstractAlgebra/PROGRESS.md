@@ -45,5 +45,6 @@ last chapter of each block. Imports are collected in the book root.
 | 30 | [Cayley digraphs](Chapter30/CayleyDigraphs.lean) | 513–529 | 8 | 0 | 46 |
 | 31 | [Algebraic coding theory](Chapter31/LinearCodes.lean) | 533–555 | 16 | 3 | 48 |
 | 32 | [Galois theory and radicals](Chapter32/GaloisTheory.lean) | 560–574 | 25 | 3 | 33 |
-Total: 369 | 87 | 2220 (implemented, referenced, open).
-Next: chapter 33, PDF 576.
+| 33 | [Cyclotomic extensions](Chapter33/CyclotomicExtensions.lean) | 576–589 | 28 | 1 | 44 |
+Total: 397 | 88 | 2264 (implemented, referenced, open).
+Next: resolve open entries from chapter 0 and review remaining unlabelled claims.

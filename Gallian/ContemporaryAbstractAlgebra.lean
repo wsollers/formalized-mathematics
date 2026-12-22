@@ -31,3 +31,4 @@ import Gallian.ContemporaryAbstractAlgebra.Chapter29.OrbitCounting
 import Gallian.ContemporaryAbstractAlgebra.Chapter30.CayleyDigraphs
 import Gallian.ContemporaryAbstractAlgebra.Chapter31.LinearCodes
 import Gallian.ContemporaryAbstractAlgebra.Chapter32.GaloisTheory
+import Gallian.ContemporaryAbstractAlgebra.Chapter33.CyclotomicExtensions
