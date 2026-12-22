@@ -2,3 +2,4 @@ import Enderton.AMathematicalIntroductionToLogic.Chapter00.SetsAndSequences
 import Enderton.AMathematicalIntroductionToLogic.Chapter01.SententialLogic
 import Enderton.AMathematicalIntroductionToLogic.Chapter02.FirstOrderSemantics
 import Enderton.AMathematicalIntroductionToLogic.Chapter03.RecursionAndIndices
+import Enderton.AMathematicalIntroductionToLogic.Chapter04.FullSemantics

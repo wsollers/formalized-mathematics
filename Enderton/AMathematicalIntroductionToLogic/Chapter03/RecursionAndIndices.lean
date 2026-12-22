@@ -39,7 +39,8 @@ theorem theorem_36H {α : Type*} [Primcodable α] (R : α → Prop) :
     REPred R ↔ ∃ f : α →. Unit, Partrec f ∧ ∀ a, R a ↔ (f a).Dom := by
   constructor
   · intro h
-    exact ⟨fun a => Part.assert (R a) (fun _ => Part.some ()), h, fun a => by simp⟩
+    exact ⟨fun a => Part.assert (R a) (fun _ => Part.some ()), h, fun _ =>
+      ⟨fun ha => ⟨ha, trivial⟩, fun ha => ha.elim (fun h _ => h)⟩⟩
   · rintro ⟨f, hf, he⟩
     exact hf.dom_re.of_eq fun a => (he a).symm
 abbrev SemidecisionDomain := @theorem_36H

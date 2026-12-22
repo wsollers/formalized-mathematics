@@ -43,3 +43,15 @@ is the domain predicate of its partial evaluation. Rice is stated for
 extensional sets of program indices. These statements concern Mathlib’s
 numbering, not a proof that the book’s syntax numbering agrees with it.
 The arithmetical representation theorems are tracked separately.
+
+## Chapter04 · Second-order logic
+
+Use full semantics (all predicates and functions). A matrix in a
+comprehension instance is its interpretation with all other parameters
+fixed. This dependency discipline excludes the new bound variable.
+The categoricity argument uses the intended universally quantified
+individual variables in S2 (PDF 300:9 appears to have a capital X);
+the literal OCR reading remains open. The finite-spectrum obstruction
+is a semantic component only, not the syntax theorem 41A. General
+pre-structures use specified domains rather than silently quantifying over
+all predicates.
