@@ -73,7 +73,7 @@ private def cone (base : U) (time : I) : ThickPoint U → ThickPoint U :=
       intro left right related
       cases related with
       | move arrow tuple weights =>
-        have move := Quot.sound (SpaceRelation.move (totalDiagram U) (addInitial arrow)
+        have move := Quot.sound (SpaceRelation.move (diagram := totalDiagram U) (addInitial arrow)
           (Fin.cons base tuple) (coneWeights time weights))
         have prepend : (totalDiagram U).map (addInitial arrow).op (Fin.cons base tuple) =
             Fin.cons base ((totalDiagram U).map arrow.op tuple) := by
@@ -117,7 +117,7 @@ theorem p242_l10_corrected (base : U) : ContractibleSpace (ThickPoint U) := by
       obtain ⟨degree, tuple, weights⟩ := piece
       let shift : degree ⟶ ⦋degree.len + 1⦌ :=
         SimplexCategory.Hom.mk ⟨Fin.succ, fun _ _ ordered => Fin.succ_le_succ_iff.mpr ordered⟩
-      have move := Quot.sound (SpaceRelation.move (totalDiagram U) shift
+      have move := Quot.sound (SpaceRelation.move (diagram := totalDiagram U) shift
         (Fin.cons base tuple) weights)
       have initial : coneWeights 0 weights = stdSimplex.map shift.toOrderHom weights := by
         apply stdSimplex.ext
@@ -130,7 +130,7 @@ theorem p242_l10_corrected (base : U) : ContractibleSpace (ThickPoint U) := by
     | _ piece =>
       obtain ⟨degree, tuple, weights⟩ := piece
       let select := SimplexCategory.const ⦋0⦌ ⦋degree.len + 1⦌ 0
-      have move := Quot.sound (SpaceRelation.move (totalDiagram U) select
+      have move := Quot.sound (SpaceRelation.move (diagram := totalDiagram U) select
         (Fin.cons base tuple) (stdSimplex.vertex 0))
       have final : coneWeights 1 weights = stdSimplex.vertex 0 := by
         apply stdSimplex.ext; simp [coneWeights]

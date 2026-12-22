@@ -14,7 +14,7 @@ lemma areaTriangle {f g h : ℝ → E} (order : a ≤ b)
     (last : IntervalIntegrable h volume a b) :
     area a b f h ≤ area a b f g + area a b g h := by
   unfold area
-  rw [← integral_add (first.sub middle).norm (middle.sub last).norm]
+  rw [← intervalIntegral.integral_add (first.sub middle).norm (middle.sub last).norm]
   exact integral_mono_on order (first.sub last).norm
     ((first.sub middle).norm.add (middle.sub last).norm) (fun t _ => p030_l24 _ _ (g t))
 
@@ -85,7 +85,7 @@ theorem example_1_2_6 (order : a ≤ b) :
   let jump : RiemannCurves a b := ⟨endpointJump a, jumpData⟩
   have zero : d jump one = 0 := by
     change (∫ t in a..b, ‖endpointJump a t - 1‖) = 0
-    rw [← integral_zero (a := a) (b := b) (μ := volume) (E := ℝ)]
+    rw [← intervalIntegral.integral_zero (a := a) (b := b) (μ := volume) (E := ℝ)]
     exact integral_congr_Ioo_of_le order fun t inside => by simp [endpointJump, inside.1.ne']
   have different : jump.val a ≠ one.val a := by simp [jump, one, endpointJump]
   refine ⟨⟨⟨one⟩, fun _ _ => integral_nonneg_of_forall order (fun _ => norm_nonneg _),
@@ -135,9 +135,10 @@ theorem p050_l40 (n : ℕ) :
       ContinuousMap.one_apply, Real.norm_eq_abs]
     change |min 1 (k*t) - 1| = _
     rw [min_eq_left above, sub_self, abs_zero]
-  rw [integral_congr first, integral_congr last, integral_zero, add_zero,
-    integral_sub intervalIntegrable_const ((continuous_const.mul continuous_id').intervalIntegrable _ _),
-    integral_const, integral_const_mul, integral_id, smul_eq_mul]
+  rw [integral_congr first, integral_congr last, intervalIntegral.integral_zero, add_zero,
+    intervalIntegral.integral_sub intervalIntegrable_const
+      ((continuous_const.mul continuous_id').intervalIntegrable _ _),
+    intervalIntegral.integral_const, intervalIntegral.integral_const_mul, integral_id, smul_eq_mul]
   field_simp
   ring
 abbrev RisingRampArea := p050_l40

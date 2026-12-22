@@ -181,6 +181,7 @@ theorem p054_l21 : CauchySeq PositiveFactorialSums ∧
   have bounded : BddAbove (range (fun n => (Chapter01.factorialSum n : ℝ))) := by
     refine ⟨3, ?_⟩
     rintro _ ⟨n, rfl⟩
+    change (Chapter01.factorialSum n : ℝ) ≤ 3
     exact_mod_cast (Chapter01.p018_l17.2.1 n).le
   have realLimit := tendsto_atTop_ciSup
     (show Monotone (fun n => (Chapter01.factorialSum n : ℝ)) from

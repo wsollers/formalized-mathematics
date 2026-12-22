@@ -81,7 +81,7 @@ abbrev ThickNondenseGivesClosedCover := @problem_2_5_103_d
 end
 
 theorem problem_2_5_104_a : closedPair ℝ := by
-  refine problem_2_5_103_d ⟨Ioi 0,by rw [isOpen_Ioi.interior_eq]; exact nonempty_Ioi _,?_⟩
+  refine problem_2_5_103_d ⟨Ioi 0,by rw [isOpen_Ioi.interior_eq]; exact nonempty_Ioi,?_⟩
   intro dense
   have impossible := dense (-1)
   rw [closure_Ioi] at impossible

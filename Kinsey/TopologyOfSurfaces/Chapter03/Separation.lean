@@ -43,7 +43,7 @@ theorem p052_l13 :
     @T0Space Bool oneOpen ∧ ¬ @T1Space Bool oneOpen := by
   letI : TopologicalSpace Bool := oneOpen
   have spec (U) : IsOpen[oneOpen] U ↔ U = ∅ ∨ U = univ ∨ U = {true} := by
-    simp [oneOpen,figure_3_1.1]
+    exact (figure_3_1.1 (fun x => x = true) U).trans (by simp)
   refine ⟨spec,(definition_3_20 _).mpr ?_,fun h => ?_⟩
   · intro x y h
     refine ⟨{true}, (spec _).mpr (Or.inr (Or.inr rfl)), ?_⟩

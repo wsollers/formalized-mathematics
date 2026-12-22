@@ -48,7 +48,8 @@ include factors
 private theorem evaluationOnto (i : ι) : Function.Surjective (fun x : ∀ j, X j => x i) := by
   classical
   intro target
-  exact ⟨Function.update (fun j => (factors j).some) i target, Function.update_self _ _ _⟩
+  let base := fun j => (factors j).some
+  exact ⟨Function.update base i target, Function.update_self i target base⟩
 
 theorem p299_l11 (product : definition_4_5_2_metric (X := X) space)
     {D : ∀ i, Set (X i)} (j : ι) (missing : ¬ Dense (D j)) :

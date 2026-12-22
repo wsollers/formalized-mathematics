@@ -142,7 +142,8 @@ abbrev ShiftExtendedRay := problem_2_2_104_reverse
 theorem problem_2_2_104 : ¬ AreIsometric Ray ExtendedRay := by
   rintro ⟨mapping, ⟨_,preserves⟩, onto⟩
   obtain ⟨x,atIsolated⟩ := onto ⟨-1,.inl rfl⟩
-  let next : Ray := ⟨x.val+1/2, add_nonneg x.property (by norm_num)⟩
+  have halfNonnegative : (0 : ℝ) ≤ 1/2 := by norm_num
+  let next : Ray := ⟨x.val+1/2, mem_Ici.mpr (add_nonneg (mem_Ici.mp x.property) halfNonnegative)⟩
   have half : dist next x = 1/2 := by
     change dist (x.val+1/2) x.val = _
     norm_num [Real.dist_eq]

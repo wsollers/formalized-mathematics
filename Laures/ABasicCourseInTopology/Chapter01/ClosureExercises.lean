@@ -13,7 +13,7 @@ theorem exercise_1_3_15_a :
   rw [(isOpen_Ioi.prod isClosed_singleton.isOpen_compl).frontier_eq, closure_prod_eq,
     closure_Ioi, closure_compl_singleton]
   ext p
-  simp only [mem_sdiff, mem_prod, mem_Ici, mem_univ, mem_Ioi, mem_compl_iff,
+  simp only [Set.mem_sdiff, mem_prod, mem_Ici, mem_univ, mem_Ioi, mem_compl_iff,
     mem_singleton_iff, mem_setOf_eq]
   grind
 abbrev SlitHalfPlaneBoundary := exercise_1_3_15_a

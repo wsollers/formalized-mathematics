@@ -55,7 +55,7 @@ theorem p236_l05 : ¬ Nonempty (SineSpace ≃ₕ Bool) := by
     exact PathPreservesDiscreteValue (ContinuousMap.id _) ⟨homotopy.evalAt point⟩
   have same := ConstantIntoDiscrete _ equivalence.continuous
     (equivalence.invFun true) (equivalence.invFun false)
-  exact Bool.true_ne_false ((fixed _).symm.trans (same.trans (fixed _)))
+  exact Bool.false_ne_true.symm ((fixed _).symm.trans (same.trans (fixed _)))
 abbrev SineNotZeroSphere := p236_l05
 
 def p236_l11 (space : TopCat.{u}) : SSet.toTop.obj (SingularFunctor.obj space) ⟶ space :=

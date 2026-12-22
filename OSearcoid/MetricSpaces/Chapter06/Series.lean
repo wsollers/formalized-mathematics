@@ -176,7 +176,7 @@ theorem exercise_6_9_limit (z w : ℂ) : Tendsto (fun n : ℕ => z^(n+1)) atTop 
     have fixed : w = w*z := tendsto_nhds_unique shifted (by simpa [pow_succ] using limit.mul_const z)
     have zero : w = 0 := by
       have product : w*(1-z) = 0 := by rw [mul_sub, mul_one, ← fixed, sub_self]
-      exact (mul_eq_zero.mp product).resolve_right (sub_ne_zero.mpr one.symm)
+      exact (mul_eq_zero.mp product).resolve_right (sub_ne_zero.mpr (Ne.symm one))
     subst w
     exact Or.inl ⟨tendsto_pow_atTop_nhds_zero_iff_norm_lt_one.mp limit, rfl⟩
   rintro (⟨small, rfl⟩ | ⟨rfl, rfl⟩)

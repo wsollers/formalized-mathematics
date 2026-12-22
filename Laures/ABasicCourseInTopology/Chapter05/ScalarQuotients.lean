@@ -51,7 +51,7 @@ theorem exercise_5_1_84_units :
     by_cases hy : y = 0
     · have hx : x = 0 := by simpa [hy] using h
       exact ⟨1, by simp [hx,hy]⟩
-    have hx : x ≠ 0 := h.symm ▸ hy
+    have hx : x ≠ 0 := Eq.mpr h hy
     exact ⟨Units.mk0 (x/y) (div_ne_zero hx hy), div_mul_cancel₀ _ hy⟩
   · rintro ⟨g,rfl⟩
     change ((g : ℂ)*y ≠ 0) = (y ≠ 0)

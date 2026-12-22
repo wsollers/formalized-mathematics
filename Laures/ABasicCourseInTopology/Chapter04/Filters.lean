@@ -99,7 +99,7 @@ abbrev IntersectUltrafilter := @p078_l06
 
 theorem theorem_4_3_9 (X : Type*) [TopologicalSpace X] :
     CompactSpace X ↔ ∀ u : Ultrafilter X, ∃ x : X, u.toFilter ≤ 𝓝 x := by
-  rw [← isCompact_univ_iff, isCompact_iff_ultrafilter_le_nhds']
+  rw [← isCompact_univ_iff, isCompact_iff_ultrafilter_le_nhds]
   simp
 abbrev UltrafilterCompactness := theorem_4_3_9
 
@@ -114,7 +114,7 @@ theorem p078_l17 {J : Type*} (U : J → Set X)
       ⟨fun h => hx (iUnion₂_mono' (fun i hi => ⟨i, Finset.mem_union_left t hi, Subset.rfl⟩) h),
        fun h => hx (iUnion₂_mono' (fun i hi => ⟨i, Finset.mem_union_right s hi, Subset.rfl⟩) h)⟩⟩
   · rintro ⟨t, he⟩
-    exact hn t (by rw [compl_eq_empty_iff.mp he])
+    exact hn t (Set.compl_empty_iff.mp he).symm.subset
 abbrev FiniteCoverObstructionBasis := @p078_l17
 
 variable {J : Type*} {F : J → Type*}
@@ -127,7 +127,8 @@ theorem p078_l30 (u : Ultrafilter (∀ i, F i)) (i : J) (S : Set (F i)) :
   · intro h
     exact ⟨Function.eval i ⁻¹' S, h, (Function.surjective_eval i).image_preimage S⟩
   · rintro ⟨A, ha, rfl⟩
-    exact mem_of_superset (show A ∈ u.toFilter from ha) (subset_preimage_image _ _)
+    change Function.eval i ⁻¹' (Function.eval i '' A) ∈ u.toFilter
+    exact mem_of_superset ha (subset_preimage_image _ _)
 abbrev ExactProjectionUltrafilter := @p078_l30
 
 theorem p078_l39 (u : Ultrafilter (∀ i, F i)) (i : J) (G : ProperFilter (F i))
@@ -154,7 +155,8 @@ abbrev ProjectedRefinementBasis := @p078_l39
 
 theorem p079_l10 [∀ i, TopologicalSpace (F i)] (u : Filter (∀ i, F i)) (x : ∀ i, F i) :
     u ≤ 𝓝 x ↔ ∀ i, map (Function.eval i) u ≤ 𝓝 (x i) := by
-  simpa only [Tendsto, map_id] using (tendsto_pi_nhds (f := id) (g := x) (u := u))
+  simpa only [Tendsto, map_id, id_eq, Function.eval] using
+    (tendsto_pi_nhds (f := id) (g := x) (u := u))
 abbrev CoordinateFilterLimits := @p079_l10
 
 theorem theorem_4_3_1 (F : J → Type*) [∀ i, TopologicalSpace (F i)] [∀ i, CompactSpace (F i)] :

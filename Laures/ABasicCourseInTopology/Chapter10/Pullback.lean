@@ -38,7 +38,7 @@ def p221_l31 (family : SetSheaf Y) :
           fun point => (lift.val point).property.symm.trans (congrArg along (lift.property.2 point))⟩
       hom_inv_id := rfl
       inv_hom_id := by
-        ext lift : 1
+        refine ConcreteCategory.hom_ext _ _ fun lift => ?_
         exact Subtype.ext (funext fun point =>
           Subtype.ext (Prod.ext (lift.property.2 point).symm rfl)) })
     (by intros; rfl)

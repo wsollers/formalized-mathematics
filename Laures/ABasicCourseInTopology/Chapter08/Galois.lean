@@ -12,11 +12,11 @@ def p186_l26 : Actions (Deck P.p) where
     (⟨f.val.comp ⟨(g⁻¹ : Deck P.p).val,(g⁻¹ : Deck P.p).val.continuous⟩,
       fun z => (f.property _).trans ((g⁻¹ : Deck P.p).property z)⟩ : OverMap P Q))
   map_id _ := by
-    ext f : 1
+    refine ConcreteCategory.hom_ext _ _ fun f => ?_
     exact Subtype.ext (ContinuousMap.ext fun x =>
       congrArg f.val (congrArg (fun g : Deck P.p => g.val x) inv_one))
   map_comp g k := by
-    ext f : 1
+    refine ConcreteCategory.hom_ext _ _ fun f => ?_
     exact Subtype.ext (ContinuousMap.ext fun x => congrArg f.val
       (congrArg (fun d : Deck P.p => d.val x) (mul_inv_rev (k : Deck P.p) g)))
 abbrev InversePrecomposition := @p186_l26
@@ -25,9 +25,9 @@ def homAction : Cover.{u,u} B ⥤ Actions (Deck P.p) where
   obj := p186_l26 P
   map {Q R} f := {
     app := fun _ => ↾(fun g : P ⟶ Q => g ≫ f)
-    naturality := by intros; ext x : 1; rfl }
-  map_id _ := by ext x y : 2; rfl
-  map_comp _ _ := by ext x y : 2; rfl
+    naturality := fun {_ _} _ => ConcreteCategory.hom_ext _ _ fun _ => rfl }
+  map_id _ := NatTrans.ext (funext fun _ => ConcreteCategory.hom_ext _ _ fun _ => rfl)
+  map_comp _ _ := NatTrans.ext (funext fun _ => ConcreteCategory.hom_ext _ _ fun _ => rfl)
 
 variable [LocallyPathConnectedSpace B]
 
@@ -35,7 +35,7 @@ def p186_l23 (simplyConnectedTotal : SimplyConnectedSpace P.total) {b : B} (x : 
     coyoneda.obj (Opposite.op P) ≅
       Monodromy B ⋙ (evaluation (FundamentalGroupoid B) (Type u)).obj ⟨b⟩ :=
   NatIso.ofComponents (fun Q => (theorem_8_5_13 P Q simplyConnectedTotal x).toIso)
-    (by intro Q R f; ext g : 1; exact p186_l10 simplyConnectedTotal x g f)
+    (fun {_ _} f => ConcreteCategory.hom_ext _ _ fun g => p186_l10 simplyConnectedTotal x g f)
 abbrev RepresentableFiber := @p186_l23
 
 variable [ConnectedSpace B]
@@ -50,7 +50,7 @@ def p187_l16 (simplyConnectedTotal : SimplyConnectedSpace P.total) {b : B} (x : 
   refine NatIso.ofComponents (fun Q => NatIso.ofComponents
     (fun _ => (theorem_8_5_13 P Q simplyConnectedTotal x).toIso) ?_) ?_
   · intro i j g
-    ext f : 1
+    refine ConcreteCategory.hom_ext _ _ fun f => ?_
     apply Subtype.ext
     change f.val ((g⁻¹ : Deck P.p).val x.val) =
       (Q.covering.monodromy (loopDeckEquivalence.symm g) (onFiber (P := P) (Q := Q) f.val f.property b x)).val
@@ -60,7 +60,7 @@ def p187_l16 (simplyConnectedTotal : SimplyConnectedSpace P.total) {b : B} (x : 
     change ((loopDeckEquivalence (loopDeckEquivalence.symm g))⁻¹ : Deck P.p).val x.val = _ at endpointFormula
     rwa [loopDeckEquivalence.apply_symm_apply] at endpointFormula
   · intro Q R f
-    ext i g : 2
+    refine NatTrans.ext (funext fun i => ConcreteCategory.hom_ext _ _ fun g => ?_)
     exact p186_l10 simplyConnectedTotal x g f
 abbrev EquivariantEvaluation := @p187_l16
 

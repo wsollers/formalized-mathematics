@@ -44,7 +44,7 @@ def example_8_3_2_product (F : Type u) [TopologicalSpace F] [DiscreteTopology F]
       fun _ => rfl⟩
   refine NatIso.ofComponents (fun b => (identifyFiber b).toIso) ?_
   intro b c a
-  ext x : 1
+  refine ConcreteCategory.hom_ext _ _ fun x => ?_
   obtain ⟨γ⟩ := (secondProjectionCover F B).liftPathQuotient a x
   have constantLabel := ((IsLocallyConstant.iff_continuous _).mpr
     γ.continuous.fst).apply_eq_of_preconnectedSpace 1 0
@@ -73,7 +73,9 @@ def theorem_8_3_4 (B : Type u) [TopologicalSpace B] : Cover.{u,v} B ⥤ LocalSys
   obj P := CoveringTransportFunctor P.covering
   map {P Q} f := {
     app := fun b => ↾(onFiber (P := P) (Q := Q) f.val f.property b.as)
-    naturality := by intro b c a; ext x : 1; exact (p175_l14 f a x).symm }
+    naturality := by
+      intro b c a
+      exact ConcreteCategory.hom_ext _ _ fun x => (p175_l14 f a x).symm }
   map_id _ := by ext; rfl
   map_comp _ _ := by ext; rfl
 abbrev Monodromy := theorem_8_3_4

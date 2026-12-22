@@ -190,7 +190,7 @@ theorem p140_l24_counterexample {δ k : ℝ} (radius : 0 < δ) (small : k < 1) :
       ¬ dist (step 0) (step 2) ≤ k * dist (0 : ℝ) 2 := by
   intro F step
   refine ⟨by unfold F; fun_prop, by norm_num [F], ?_, mem_ball_self radius, ?_⟩
-  · simpa [F] using (hasDerivAt_id' (0 : ℝ)).sub ((hasDerivAt_id' (0 : ℝ)).pow 2)
+  · simpa [F] using! (hasDerivAt_id' (0 : ℝ)).fun_sub ((hasDerivAt_id' (0 : ℝ)).fun_pow 2)
   · norm_num [step, F, Real.dist_eq]
     linarith
 abbrev OneSmallStateDoesNotSuffice := @p140_l24_counterexample

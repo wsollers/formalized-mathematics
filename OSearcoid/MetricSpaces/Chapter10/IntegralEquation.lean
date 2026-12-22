@@ -14,7 +14,7 @@ def heldCurve (f : C(Icc (0 : ℝ) r,ℝ)) (t : ℝ) := f (projIcc 0 r radius.1.
 
 theorem heldIntegrable (f : C(Icc (0 : ℝ) r,ℝ)) (a b : ℝ) :
     IntervalIntegrable (heldCurve radius f) volume a b :=
-  (f.continuous.comp continuous_projIcc).intervalIntegrable _ _
+  (f.continuous.comp (continuous_projIcc (h := radius.1.le))).intervalIntegrable _ _
 
 def exercise_10_12_operator (f : C(Icc (0 : ℝ) r,ℝ)) : C(Icc (0 : ℝ) r,ℝ) where
   toFun x := initial + ∫ t in (0:ℝ)..x.val, heldCurve radius f t

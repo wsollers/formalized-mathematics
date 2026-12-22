@@ -208,7 +208,7 @@ theorem example_1_4_14_i (X : Type*) [Nonempty X] :
   classical
   have fixed (u : ℕ → X) (cauchy : CauchyIn discrete u) : ∃ N, ∀ n ≥ N, u n = u N := by
     obtain ⟨N, near⟩ := cauchy 1 zero_lt_one
-    exact ⟨N, fun n large => by simpa [discrete] using near n large N le_rfl⟩
+    exact ⟨N, fun n large => eq_of_discrete_lt_one (near n large N le_rfl)⟩
   refine ⟨fun u cauchy => ?_, fixed⟩
   obtain ⟨N, same⟩ := fixed u cauchy
   exact ⟨u N, (example_1_3_3_iv u _).mpr (eventually_atTop.mpr ⟨N, same⟩)⟩

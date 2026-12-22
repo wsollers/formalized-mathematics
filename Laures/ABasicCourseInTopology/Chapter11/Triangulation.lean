@@ -133,14 +133,14 @@ theorem p234_l23 (left right : Maximal.{u} m n) (first second : GeometricSimplex
   have same : cuts first = cuts second := by rw [← joint left, equal, joint]
   obtain ⟨k, weights, levels, positive⟩ := SortedCutDifferences first second
   rw [same, Finset.union_idempotent] at levels
-  have strict (target : GeometricSimplex (m + n)) (matches : cuts weights = cuts target) :
+  have strict (target : GeometricSimplex (m + n)) (sameCuts : cuts weights = cuts target) :
       StrictMono (cutProjection weights target) := by
     have increasing : StrictMono (cumulative weights) := by
       apply Fin.strictMono_iff_lt_succ.mpr
       intro step; rw [cumulativeSucc]; exact lt_add_of_pos_right _ (positive _)
     intro earlier later before
     have member : cumulative weights earlier ∈ cuts target := by
-      rw [← matches]
+      rw [← sameCuts]
       exact Finset.mem_erase.mpr ⟨(cutPositive weights positive earlier).ne',
         Finset.mem_image.mpr ⟨_, Finset.mem_univ _, rfl⟩⟩
     obtain ⟨index, _, reaches⟩ := Finset.mem_image.mp (Finset.mem_erase.mp member).2

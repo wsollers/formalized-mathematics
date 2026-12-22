@@ -17,7 +17,7 @@ theorem p042_l04 : ∃ t : TopologicalSpace ℝ, IsOpen[t] (Ioo 0 1) ∧ t ≠ i
   intro same
   subst t
   rcases (opens (Ioi 0)).2 isOpen_Ioi with empty | interval | full
-  · exact (nonempty_Ioi _).ne_empty empty
+  · exact nonempty_Ioi.ne_empty empty
   · simpa using Set.ext_iff.mp interval 1
   · simpa using Set.ext_iff.mp full 0
 abbrev OneIntervalUnderdeterminesTopology := p042_l04

@@ -80,10 +80,10 @@ def example_10_3_7_locallyConstant (X : TopCat.{u}) (family : SetSheaf PointSpac
       inv := ↾fun value =>
         ⟨labels ∘ value.val, encode.comp value.property, fun _ => Subsingleton.elim _ _⟩
       hom_inv_id := by
-        ext lift : 1
+        refine ConcreteCategory.hom_ext _ _ fun lift => ?_
         exact Subtype.ext (funext fun point => labels.apply_symm_apply (lift.val point))
       inv_hom_id := by
-        ext value : 1
+        refine ConcreteCategory.hom_ext _ _ fun value => ?_
         exact Subtype.ext (funext fun point => labels.symm_apply_apply (value.val point)) })
     (by intros; rfl)
 abbrev PullFromPointGivesLocallyConstant := example_10_3_7_locallyConstant

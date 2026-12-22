@@ -62,7 +62,7 @@ theorem p188_l38 (H K : Subgroup G) :
     rw [mul_one,preservesBasepoint] at cosetIdentity
     exact cosetIdentity.trans (congrArg (fun a : G => (QuotientGroup.mk a : G ⧸ K)) (mul_one g))
   refine ⟨⟨fun f g => Subtype.ext ?_⟩,?_⟩
-  · ext i q : 2
+  · refine NatTrans.ext (funext fun i => ConcreteCategory.hom_ext _ _ fun q => ?_)
     obtain ⟨a,rfl⟩ := QuotientGroup.mk_surjective q
     exact (mapOnCosets f a).trans (mapOnCosets g a).symm
   constructor
@@ -77,7 +77,7 @@ theorem p188_l38 (H K : Subgroup G) :
     QuotientGroup.eq.mpr (inclusion (QuotientGroup.leftRel_apply.mp eq))
   refine ⟨⟨SingleObj.natTrans ↾inducedMap ?_,rfl⟩⟩
   intro a
-  ext q : 1
+  refine ConcreteCategory.hom_ext _ _ fun q => ?_
   obtain ⟨g,rfl⟩ := QuotientGroup.mk_surjective q
   rfl
 abbrev PointedCosetMaps := @p188_l38

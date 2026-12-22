@@ -107,6 +107,7 @@ def exercise_5_1_86 (f : GMaps G X Y) : C(OrbitSpace G X, OrbitSpace G Y) where
     ((p096_l26 G).continuous.comp f.val.continuous)
 abbrev InducedOrbitMap := @exercise_5_1_86
 
+omit [MulAction G Y] in
 theorem orbitHomeo {f : X → Y} (hq : IsQuotientMap f)
     (he : ∀ x y, f x = f y ↔ ∃ g : G, g • y = x) :
     ∃ e : OrbitSpace G X ≃ₜ Y, ∀ x, e (project G x) = f x := by

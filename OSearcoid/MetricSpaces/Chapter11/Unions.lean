@@ -113,8 +113,9 @@ theorem theorem_11_4_4 [∀ i, Nonempty (E i)] (product : definition_4_5_2_metri
   constructor
   · intro connected i
     letI := connected
+    let base := fun j => Classical.arbitrary (E j)
     have onto : Function.Surjective (fun x : ∀ j, E j => x i) := fun value =>
-      ⟨Function.update (fun j => Classical.arbitrary (E j)) i value, Function.update_self _ _ _⟩
+      ⟨Function.update base i value, Function.update_self i value base⟩
     exact preconnectedSpace_iff_univ.mpr
       (by rw [← onto.range_eq]; exact isPreconnected_range (continuous_apply i))
   intro factors

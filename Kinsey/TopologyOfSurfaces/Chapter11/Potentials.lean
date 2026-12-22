@@ -24,7 +24,7 @@ lemma split_form (L : XY →L[ℝ] ℝ) (q : XY) :
   calc
     L q = L (q.1 • ((1,0):XY) + q.2 • ((0,1):XY)) := by
       congr 1; ext <;> simp
-    _ = _ := by simp
+    _ = _ := by simp only [map_add, map_smul, smul_eq_mul]
 
 theorem p229_l14 {F : XY → ℝ} {γ : ℝ → XY} {t c : ℝ} {w : XY}
     (hF : DifferentiableAt ℝ F (γ t)) (hγ : HasDerivAt γ w t)
@@ -116,9 +116,9 @@ abbrev TwiceSmoothPotential := @p230_l04
 
 theorem p230_l08 {F : XY → ℝ} (hf : ContDiff ℝ 2 F) (p a b : XY) :
     fderiv ℝ (fun q => fderiv ℝ F q b) p a = fderiv ℝ (fun q => fderiv ℝ F q a) p b := by
-  have hd := (hf.fderiv_right (m := 1) (by simp)).differentiable_one p
-  rw [fderiv_clm_apply hd (differentiableAt_const _),
-      fderiv_clm_apply hd (differentiableAt_const _)]
+  have hd := (hf.fderiv_right (m := 1) le_rfl).differentiable_one p
+  rw [fderiv_clm_apply hd (differentiableAt_const b),
+      fderiv_clm_apply hd (differentiableAt_const a)]
   simpa using (hf.contDiffAt (x := p)).isSymmSndFDerivAt (by simp) a b
 abbrev InterchangeSecondPartials := @p230_l08
 
@@ -227,7 +227,8 @@ theorem p237_l26 (F : XY → ℝ) (p : XY) (_ : DifferentiableAt ℝ F p) :
     have h₂ := congrArg Prod.snd h
     change fderiv ℝ F p (0,1) = 0 at h₁
     change -fderiv ℝ F p (1,0) = 0 at h₂
-    ext w; rw [split_form]; simp [h₁,neg_eq_zero.mp h₂]
+    refine ContinuousLinearMap.ext fun w => ?_
+    rw [split_form]; simp [h₁,neg_eq_zero.mp h₂]
   · intro h; simp [Critical,definition_11_2,LevelField,p229_l17,h,Prod.ext_iff]
 abbrev HorizontalTangentTest := p237_l26
 

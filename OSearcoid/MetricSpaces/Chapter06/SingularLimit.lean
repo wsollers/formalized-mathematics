@@ -11,7 +11,7 @@ def traceOf (g : Curves) (t : ℝ) := g (clamp t)
 def errorOn (g : Curves) (a : ℝ) := ∫ t in a..1, |traceOf g t - singular t|
 
 theorem traceContinuous (g : Curves) : Continuous (traceOf g) :=
-  g.continuous.comp (show Continuous clamp from continuous_projIcc)
+  g.continuous.comp clampContinuous
 
 theorem traceApproximation (n : ℕ) {t : ℝ} (inside : t ∈ Icc (0 : ℝ) 1) :
     traceOf (approximation n) t = TruncatedProfile n t := by

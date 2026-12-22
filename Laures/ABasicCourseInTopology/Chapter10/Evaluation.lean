@@ -12,8 +12,9 @@ abbrev evaluateLift (point : X) :=
 lemma evaluate_over (point : X) (germ : Stalk (liftSheaf along projection) point) :
     projection (evaluateLift along projection point germ) = along point := by
   obtain ⟨region, member, lift, rfl⟩ := (liftSheaf along projection).exists_germ_eq germ
-  rw [evaluateLift, TopCat.stalkToFiber_germ]
-  exact lift.property.2 _
+  exact (congrArg projection
+    (TopCat.stalkToFiber_germ (liftCondition along projection) region point member lift)).trans
+      (lift.property.2 ⟨point, member⟩)
 
 variable {projection}
 
@@ -43,7 +44,7 @@ lemma lift_through (localHomeomorphism : IsLocalHomeomorph projection)
         (fun test => test.property),
       fun test => localHomeomorphism.apply_localInverseAt_of_mem test.property⟩
   refine ⟨(liftSheaf along projection).germ patch point member lift, ?_⟩
-  rw [evaluateLift, TopCat.stalkToFiber_germ]
+  refine (TopCat.stalkToFiber_germ (liftCondition along projection) patch point member lift).trans ?_
   change chart (along point) = chosen
   rw [← over]; exact localHomeomorphism.localInverseAt_apply_self
 
@@ -122,7 +123,7 @@ def germLift (along : X ⟶ Y) (family : SetPresheaf Y) :
         ((along.hom.continuous.comp continuous_subtype_val).subtype_mk _), fun _ => rfl⟩
   naturality := by
     intro large small inclusion
-    ext value : 1
+    refine ConcreteCategory.hom_ext _ _ fun value => ?_
     apply Subtype.ext
     funext point
     exact congrArg (TopCat.Presheaf.EtaleSpace.mk (along point.val))
@@ -135,8 +136,10 @@ lemma liftStalk_germ (along : X ⟶ Y) (family : SetPresheaf Y) (point : X) (reg
         ((germLift along family).app (op region) value)) = family.germ region (along point) member value := by
   apply (stalkAsFiber family (along point)).injective
   unfold liftStalk
-  rw [Equiv.trans_apply, Equiv.apply_symm_apply]
+  rw [Equiv.trans_apply]
+  refine ((stalkAsFiber family (along point)).apply_symm_apply _).trans ?_
   apply Subtype.ext
-  exact TopCat.stalkToFiber_germ (liftCondition along (GermProjection family)) _ _ _ _
+  exact TopCat.stalkToFiber_germ (liftCondition along (GermProjection family))
+    ((Opens.map along).obj region) point member ((germLift along family).app (op region) value)
 
 end Laures.ABasicCourseInTopology.Chapter10

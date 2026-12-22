@@ -110,16 +110,16 @@ lemma partial_mul {f g : Coeff} (hf : Differentiable ℝ f) (hg : Differentiable
 lemma mixed {f : Coeff} (hf : ContDiff ℝ 2 f) (i j : Fin 3) :
     partialD i (partialD j f) = partialD j (partialD i f) := by
   funext p
-  have hd := (hf.fderiv_right (m := 1) (by simp)).differentiable_one p
+  have hd := (hf.fderiv_right (m := 1) le_rfl).differentiable_one p
   unfold partialD
-  rw [fderiv_clm_apply hd (differentiableAt_const _),
-    fderiv_clm_apply hd (differentiableAt_const _)]
+  rw [fderiv_clm_apply hd (differentiableAt_const (Pi.single j 1)),
+    fderiv_clm_apply hd (differentiableAt_const (Pi.single i 1))]
   simpa using (hf.contDiffAt (x := p)).isSymmSndFDerivAt (by simp)
     (Pi.single i 1) (Pi.single j 1)
 
 lemma partial_diff {f : Coeff} (hf : ContDiff ℝ 2 f) (i : Fin 3) :
     Differentiable ℝ (partialD i f) :=
-  ((hf.fderiv_right (m := 1) (by simp)).differentiable_one).clm_apply differentiable_const
+  ((hf.fderiv_right (m := 1) le_rfl).differentiable_one).clm_apply differentiable_const
 
 theorem exercise_11_25_1_sq_corrected {f : Coeff} (h : ContDiff ℝ 2 f) :
     dOne (gradientCoeffs f) = 0 := by

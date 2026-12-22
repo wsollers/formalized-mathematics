@@ -46,7 +46,7 @@ def forkMap {n : ℕ} (high low : Fin (n + 1)) : (Λ[2, 0] : SSet.{u}) ⟶ Δ[n]
       have first_ne : simplex.val first ≠ missing := fun equality => absent ⟨first, equality⟩
       have last_ne : simplex.val last ≠ missing := fun equality => absent ⟨last, equality⟩
       split_ifs <;> omega⟩
-  naturality _ _ _ := by ext simplex : 1; rfl
+  naturality _ _ _ := ConcreteCategory.hom_ext _ _ fun _ => rfl
 
 theorem figure_11_3 {n : ℕ} (high low : Fin (n + 1)) (reversed : low < high) :
     ¬ ∃ extension : (Δ[2] : SSet.{u}) ⟶ Δ[n],

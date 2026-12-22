@@ -81,6 +81,7 @@ theorem example_2_1_18_i : derivedSet (range stepRadius) = {0} := by
     refine ((finite_Iio N).image stepRadius).subset ?_
     rintro _ ⟨near, n, rfl⟩
     refine ⟨n, ?_, rfl⟩
+    change n < N
     by_contra! late
     have left := mem_ball.mp near
     rw [dist_comm] at left
@@ -166,7 +167,7 @@ theorem p077_l36 {a b : ℝ} (order : a < b) :
   have base : derivedSet (Ioo a b) = Icc a b := by
     obtain ⟨u, left, right⟩ := exists_between order
     obtain ⟨v, middle, last⟩ := exists_between right
-    exact (example_2_1_18_vi_corrected inferInstance
+    exact (example_2_1_18_vi_corrected (I := Ioo a b) inferInstance
       ⟨u, ⟨left, right⟩, v, ⟨left.trans middle, last⟩, middle.ne⟩).trans (closure_Ioo order.ne)
   have squeeze {J : Set ℝ} (inner : Ioo a b ⊆ J) (outer : J ⊆ Icc a b) :
       derivedSet J = Icc a b :=

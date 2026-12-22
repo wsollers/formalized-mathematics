@@ -17,8 +17,9 @@ def p166_l10 : Ioi (0 : ℝ) × Circle ≃ₜ NonzeroPlane where
     (ne_of_gt z.1.property)) (Circle.coe_ne_zero _)⟩
   invFun z := (⟨‖z.val‖,norm_pos_iff.mpr z.property⟩,
     ⟨z.val / ‖z.val‖,by
-      change ‖z.val / (‖z.val‖ : ℂ)‖ = 1
-      rw [norm_div,Complex.norm_real,Real.norm_eq_abs,abs_norm,div_self (norm_ne_zero_iff.mpr z.property)]⟩)
+      change z.val / (‖z.val‖ : ℂ) ∈ Metric.sphere (0 : ℂ) 1
+      rw [Metric.mem_sphere_zero_iff_norm,norm_div,Complex.norm_real,Real.norm_eq_abs,
+        abs_norm,div_self (norm_ne_zero_iff.mpr z.property)]⟩)
   left_inv := by
     rintro ⟨⟨r,radiusInRay⟩,z⟩
     have positiveRadius : 0 < r := radiusInRay
@@ -93,7 +94,9 @@ theorem p168_l16_counterexample :
     ¬ Covering escapingProjection := by
   refine ⟨fun x => ⟨⟨(x,0),by simp [escapingRelation]⟩,rfl⟩,?_,?_⟩
   · rintro ⟨⟨x,y⟩,onCurve⟩
-    have verticalDerivative := (hasDerivAt_id' y).mul (((hasDerivAt_id' y).const_mul x).sub_const 1)
+    have verticalDerivative : HasDerivAt (fun t => t * (x*t - 1))
+        (1 * (x*y - 1) + y * (x*1)) y :=
+      (hasDerivAt_id' y).mul (((hasDerivAt_id' y).const_mul x).sub_const 1)
     change deriv (fun t => t * (x*t - 1)) y ≠ 0
     rw [verticalDerivative.deriv]
     change y * (x*y - 1) = 0 at onCurve

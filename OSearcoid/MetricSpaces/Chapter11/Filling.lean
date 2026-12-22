@@ -193,7 +193,7 @@ theorem p217_l23 : ∃ path : unitInterval → Plane, Continuous path ∧
     ⟨fun x => ((f x).1.val, (f x).2.val), by fun_prop⟩
   obtain ⟨g, agrees⟩ := ContinuousMap.exists_restrict_eq isClosed_cantorSet coordinates
   let clamp := projIcc (0 : ℝ) 1 zero_le_one
-  have regular : Continuous clamp := continuous_projIcc
+  have regular : Continuous clamp := continuous_projIcc (h := (zero_le_one : (0 : ℝ) ≤ 1))
   let path (t : unitInterval) : Plane :=
     !₂[(clamp (g t.val).1).val, (clamp (g t.val).2).val]
   refine ⟨path, planeMap (by fun_prop) (by fun_prop), ?_⟩

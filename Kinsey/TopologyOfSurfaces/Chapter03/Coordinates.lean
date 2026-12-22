@@ -51,10 +51,8 @@ theorem p051_l02 {i j : ℕ} (h : i ≠ j) : dist (p050_l34 i) (p050_l34 j) = Re
   change dist (lp.single 2 i (1 : ℝ) : ℓ²(ℕ, ℝ)) (lp.single 2 j 1) = _
   have hz : inner ℝ (lp.single 2 i (1 : ℝ) : ℓ²(ℕ, ℝ)) (lp.single 2 j 1) = 0 := by
     rw [lp.inner_single_left, lp.single_apply_ne _ _ _ h, inner_zero_right]
-  rw [dist_eq_norm, ← Real.sqrt_sq (norm_nonneg _),
-    norm_sub_sq_eq_norm_sq_add_norm_sq_real hz,
-    lp.norm_single (by norm_num),lp.norm_single (by norm_num)]
-  norm_num
+  rw [dist_eq_norm, norm_sub_eq_sqrt_iff_real_inner_eq_zero.mpr hz]
+  norm_num [lp.norm_single (p := 2) (by norm_num)]
 abbrev DistinctAxesEquidistant := @p051_l02
 
 theorem exercise_3_18 : Bornology.IsBounded axes := by

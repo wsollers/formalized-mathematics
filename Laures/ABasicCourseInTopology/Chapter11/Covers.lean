@@ -103,7 +103,7 @@ theorem p242_l28_counterexample :
     exact Set.ext fun ⟨⟩ => ⟨fun _ => memberSecond, fun _ => memberFirst⟩
   have same : point true = point false :=
     equivalence.symm.injective (nerveEquiv.injective (unique _ _))
-  exact Bool.true_ne_false (congrArg (fun simplex => simplex.val 0) same)
+  exact Bool.false_ne_true.symm (congrArg (fun simplex => simplex.val 0) same)
 abbrev RepeatedCoverDistinguishesNerves := p242_l28_counterexample
 
 end Laures.ABasicCourseInTopology.Chapter11

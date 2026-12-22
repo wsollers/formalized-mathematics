@@ -62,11 +62,11 @@ def p124_l22 : HoTop.{u} ⥤ Type u where
   obj X := Components X.space
   map {X Y} f := TypeCat.ofHom (Quotient.lift (fun g : C(X.space,Y.space) => p114_l21 g)
     (fun _ _ h => theorem_6_3_11 h) f)
-  map_id X := by ext z; induction z; rfl
+  map_id X := by ext z; obtain ⟨x,rfl⟩ := ZerothHomotopy.mk_surjective z; rfl
   map_comp {X Y Z} f g := by
     refine Quotient.inductionOn (show Classes X.space Y.space from f) fun a => ?_
     refine Quotient.inductionOn (show Classes Y.space Z.space from g) fun b => ?_
-    ext z; induction z; rfl
+    ext z; obtain ⟨x,rfl⟩ := ZerothHomotopy.mk_surjective z; rfl
 abbrev ComponentsOnHomotopyCategory := p124_l22
 
 theorem p124_l25 : p122_l20 ⋙ p124_l22 = example_6_2_7 := rfl

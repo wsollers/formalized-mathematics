@@ -152,6 +152,7 @@ theorem proposition_0_8_1 {value : ℝ} (integral : TaggedIntegral f a b value) 
     have estimate : ‖segmentValue f (segmentBox order) -
         BoxAdditiveMap.volume (segmentBox order) (f c)‖ ≤
         (volume : Measure (Unit → ℝ)).real (segmentBox order) * (ε / 2) := by
+      unfold segmentValue BoxAdditiveMap.volume
       rw [← difference.integral_eq]
       refine BoxIntegral.norm_integral_le_of_le_const ?_ volume
       intro p member
@@ -161,7 +162,7 @@ theorem proposition_0_8_1 {value : ℝ} (integral : TaggedIntegral f a b value) 
       apply le_of_lt
       apply close (Icc_subset_Icc left right point)
       rw [Real.dist_eq] at near ⊢
-      exact (distanceInStep middle point).trans_lt (length ▸ near)
+      exact (distanceInStep middle point).trans_lt (by rwa [length])
     rw [Real.norm_eq_abs, BoxAdditiveMap.volume_apply, Fintype.prod_unique, smul_eq_mul,
       measureReal_def, Box.volume_apply', Fintype.prod_unique] at estimate
     rw [← length, mul_comm (ε / 2)]

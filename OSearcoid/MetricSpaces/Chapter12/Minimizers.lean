@@ -32,7 +32,10 @@ theorem p306_l42 (g : C(unitInterval, X)) {r s : unitInterval}
     sub_pos.mpr ((show r.val < s.val from before).trans_le s.property.2)
   let clock (t : unitInterval) : unitInterval :=
     projIcc 0 1 zero_le_one (s.val + (t.val-r.val)*(1-s.val)/(1-r.val))
-  have regular : Continuous clock := continuous_projIcc.comp (by fun_prop)
+  have regular : Continuous clock :=
+    (continuous_projIcc (h := (zero_le_one : (0 : ℝ) ≤ 1))).comp
+      (show Continuous (fun t : unitInterval => s.val + (t.val-r.val)*(1-s.val)/(1-r.val)) by
+        fun_prop)
   have ordered : Monotone clock := by
     intro x y order
     apply monotone_projIcc

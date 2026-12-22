@@ -18,7 +18,7 @@ def p218_l19 (X : TopCat.{u}) : 𝟭 (SetPresheaf X) ⟶ EtaleFunctor X ⋙ etal
     intro source target arrow
     apply TopCat.Presheaf.ext
     intro region
-    ext value : 1
+    refine ConcreteCategory.hom_ext _ _ fun value => ?_
     exact Subtype.ext (funext fun point => (mapGerms_section arrow value point).symm)
 abbrev GermUnit := p218_l19
 
@@ -53,7 +53,7 @@ def p219_l13 (X : TopCat.{u}) : EtaleFunctor X ⊣ etalePresheaves X where
   right_triangle_components space := by
     apply TopCat.Presheaf.ext
     intro region
-    ext lift : 1
+    refine ConcreteCategory.hom_ext _ _ fun lift => ?_
     exact Subtype.ext (funext fun point => evaluation_section space.obj lift point)
 abbrev GermSectionAdjunction := p219_l13
 

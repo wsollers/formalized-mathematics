@@ -174,7 +174,7 @@ def example_8_8_5 (product : definition_4_5_2_metric space) (j : ι) (a : ∀ i,
   refine { toFun := fun x => x.val j
            invFun := insertCoord
            left_inv := ?_
-           right_inv := fun t => Function.update_self _ _ _
+           right_inv := fun t => Function.update_self j t a
            continuous_toFun := (show Continuous (fun x : ∀ i, E i => x j) from
              theorem_8_8_1 product j).comp continuous_subtype_val
            continuous_invFun := (show Continuous (fun t => (insertCoord t).val) from
@@ -183,7 +183,7 @@ def example_8_8_5 (product : definition_4_5_2_metric space) (j : ι) (a : ∀ i,
   apply Subtype.ext
   funext i
   by_cases equal : i = j
-  · subst i; exact Function.update_self _ _ _
+  · subst i; exact Function.update_self j (x.val j) a
   exact (Function.update_of_ne equal _ _).trans (x.property i equal).symm
 abbrev CoordinateSliceIsHomeomorphicToItsFactor := @example_8_8_5
 

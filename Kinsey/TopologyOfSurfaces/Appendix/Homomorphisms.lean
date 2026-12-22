@@ -97,7 +97,7 @@ abbrev TwoSixToBitMaps := exercise_a_12_4
 theorem exercise_a_12_5 (f : ℤ →+ ℤ) :
     (∃! k : ℤ, ∀ x, f x = x*k) ∧ (∀ k x : ℤ, zmultiplesHom ℤ k x = x*k) := by
   refine ⟨⟨f 1, ?_, ?_⟩, by simp [zsmul_eq_mul]⟩
-  · intro x; simpa [zsmul_eq_mul] using f.apply_int x
+  · intro x; simpa [zsmul_eq_mul] using AddMonoidHom.apply_int ℤ f x
   · intro k hk; simpa using (hk 1).symm
 abbrev IntegerEndomorphisms := exercise_a_12_5
 

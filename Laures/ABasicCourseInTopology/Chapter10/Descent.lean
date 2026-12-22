@@ -23,7 +23,7 @@ lemma twice (family : SetSheaf X) {small middle large : Opens X}
 lemma unchanged (family : SetSheaf X) {region : Opens X} (value : Value family region) :
     restrict family le_rfl value = value := by
   change family.presheaf.map (𝟙 _) value = value
-  rw [Functor.map_id]; rfl
+  exact ConcreteCategory.congr_hom (family.presheaf.map_id _) value
 
 /-- For a test open inside the patch, its preimage under the inclusion
 is the same test open, now regarded as an open of the patch. -/
@@ -75,7 +75,7 @@ def assignments : SetPresheaf X where
   obj region := Matching atlas region.unop
   map inclusion := ↾fun family =>
     { read := fun i test inside => family.read i test (inside.trans inclusion.unop.le)
-      natural := fun i inside withinRegion =>
+      natural := fun i {_ _} inside withinRegion =>
         family.natural i inside (withinRegion.trans inclusion.unop.le)
       agrees := fun i j test inside => family.agrees i j test (inside.trans inclusion.unop.le) }
   map_id _ := rfl
@@ -153,7 +153,7 @@ lemma assemble : ∃! value : Matching atlas (iSup cover),
     apply matching_ext
     intro i test inside inPatch
     exact (unchanged _ _).symm.trans (restricts i test _ inPatch j test le_rfl inside)
-  · intro other matches
+  · intro other alsoGlues
     apply matching_ext
     intro i test covered inPatch
     apply determined cover _ covered
@@ -162,12 +162,12 @@ lemma assemble : ∃! value : Matching atlas (iSup cover),
       restrict _ inside (read i test covered inPatch)
     rw [other.natural, restricts i test _ _ j _ _ inCover]
     exact congrArg (fun family : Matching atlas (cover j) =>
-      family.read i small inCover (inside.trans inPatch)) (matches j)
+      family.read i small inCover (inside.trans inPatch)) (alsoGlues j)
 
 end Gluing
 
 def glued : SetSheaf X :=
-  ⟨assignments atlas, (SheafExactlyUniqueGluing _).mpr fun _ cover locals =>
+  ⟨assignments atlas, (SheafExactlyUniqueGluing (assignments atlas)).mpr fun {_} cover locals =>
     assemble atlas cover locals⟩
 
 def chart (i : Index) {region : Opens X} (inside : region ≤ patch i) :
@@ -198,9 +198,9 @@ structure Realization (family : SetSheaf X) where
     atlas.change i j inFirst inSecond (identify i inFirst value) = identify j inSecond value
 
 def canonical : Realization atlas (glued atlas) where
-  identify i := chart atlas i
-  natural i inside inPatch value := value.natural i inside le_rfl inPatch
-  agrees i j inFirst inSecond value := value.agrees i j _ le_rfl inFirst inSecond
+  identify i {_} inside := chart atlas i inside
+  natural i {_ _} inside inPatch value := value.natural i inside le_rfl inPatch
+  agrees i j {_} inFirst inSecond value := value.agrees i j _ le_rfl inFirst inSecond
 
 variable {family : SetSheaf X} (model : Realization atlas family)
 
@@ -212,7 +212,7 @@ def compare : family ⟶ glued atlas :=
           agrees := by intros; rw [model.agrees] }
       naturality := by
         intro _ _ inclusion
-        ext value : 1
+        refine ConcreteCategory.hom_ext _ _ fun value => ?_
         apply matching_ext
         intro i test inside inPatch
         exact congrArg (model.identify i inPatch)
@@ -246,7 +246,7 @@ lemma comparison_unique (arrow : family ⟶ glued atlas)
   apply (TopCat.Sheaf.forget _ _).map_injective
   apply TopCat.Presheaf.ext
   intro region
-  ext value : 1
+  refine ConcreteCategory.hom_ext _ _ fun value => ?_
   apply matching_ext
   intro i test inside inPatch
   exact (congrArg (chart atlas i inPatch)

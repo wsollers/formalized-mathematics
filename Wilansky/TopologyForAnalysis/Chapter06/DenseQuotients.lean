@@ -63,7 +63,7 @@ theorem problem_6_7_3 : ∃ f : ℝ → Bool, Surjective f ∧
       exact (notClosed (isOpen_compl_iff.mp (same ▸ (show IsOpen (f ⁻¹' U) from opened)))).elim
     exact .inl (eq_empty_iff_forall_notMem.mpr (by intro b; cases b <;> assumption))
   intro dense
-  obtain ⟨x,positive,member⟩ := dense.inter_open_nonempty (Ioi 1) isOpen_Ioi (nonempty_Ioi _)
+  obtain ⟨x,positive,member⟩ := dense.inter_open_nonempty (Ioi 1) isOpen_Ioi nonempty_Ioi
   simp [f,not_le.mpr (show 1 < x from positive)] at member
 abbrev IndiscreteQuotientWithNondenseFiber := problem_6_7_3
 

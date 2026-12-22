@@ -96,7 +96,7 @@ abbrev RealLineConnectivity := figure_6_2_line
 theorem figure_6_2_sum : LocallyConnectedSpace (ℝ ⊕ ℝ) ∧ ¬ ConnectedSpace (ℝ ⊕ ℝ) := by
   refine ⟨inferInstance,fun h => ?_⟩
   obtain ⟨f,hf,hl,hr⟩ := Chapter03.p051_l13 (X := ℝ) (Y := ℝ)
-  exact Bool.true_ne_false ((hl 0).symm.trans ((Chapter03.p051_l09 f hf _ _).trans (hr 0)))
+  exact Bool.false_ne_true.symm ((hl 0).symm.trans ((Chapter03.p051_l09 f hf _ _).trans (hr 0)))
 abbrev TwoLinesConnectivity := figure_6_2_sum
 
 theorem figure_6_2_cc [Uncountable X] (h : ∀ S : Set X, IsOpen S ↔ S = ∅ ∨ Sᶜ.Countable) :

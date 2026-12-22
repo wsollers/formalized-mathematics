@@ -162,7 +162,7 @@ theorem remark_11_2_7 (X : SSet.{u}) : Chapter04.LocalGeneration (SSet.toTop.obj
   letI : LocallyCompactSpace (Pieces X) := by
     constructor
     rintro ⟨label, point⟩ neighborhood member
-    let includePiece : GeometricSimplex label.1.len → Pieces X := Sigma.mk label
+    let includePiece : GeometricSimplex label.1.len → Pieces X := fun point => ⟨label, point⟩
     have hc : Continuous includePiece := continuous_sigmaMk
     have ho : IsOpenMap includePiece := isOpenMap_sigmaMk
     have preimage : includePiece ⁻¹' neighborhood ∈ 𝓝 point := hc.continuousAt member

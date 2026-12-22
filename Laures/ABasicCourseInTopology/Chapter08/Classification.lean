@@ -64,7 +64,8 @@ abbrev RecoverAllTransports := @p180_l20
 
 def p180_l16 : system ≅ CoveringTransportFunctor (p180_l15 system semilocal).covering :=
   NatIso.ofComponents (fun b => (p180_l17 system b.as).toIso) (by
-    rintro ⟨a⟩ ⟨b⟩ ⟨p⟩; ext x : 1; exact (p180_l20 system semilocal p x).symm)
+    rintro ⟨a⟩ ⟨b⟩ ⟨p⟩
+    exact ConcreteCategory.hom_ext _ _ fun x => (p180_l20 system semilocal p x).symm)
 abbrev RecoveredSystem := @p180_l16
 
 theorem theorem_8_4_6 (semilocal : Semilocal B) : (Monodromy.{u,u} B).IsEquivalence :=

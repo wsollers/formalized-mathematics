@@ -24,7 +24,8 @@ private lemma from_tree {G : Drawing} {s : Finset (Fin G.strokes)}
     reach_mono _ (subset_univ _) (h.1.2 x y)⟩
 
 theorem figure_5_6 :
-    SpanningTree chain {0,1,2,4,6,8} ∧ SpanningTree chain {0,1,2,3,7,8} ∧
+    SpanningTree chain ({0,1,2,4,6,8} : Finset (Fin 10)) ∧
+    SpanningTree chain ({0,1,2,3,7,8} : Finset (Fin 10)) ∧
     ({0,1,2,4,6,8} : Finset (Fin 10)) ≠ {0,1,2,3,7,8} := by
   refine ⟨?_,?_,by decide⟩ <;> refine tree_by_size ?_ (by decide) <;>
     refine connect chain _ (0 : Fin 7) ?_ <;> intro p hp w <;>
@@ -44,7 +45,7 @@ abbrev FourIndependentCycles := figure_5_2_c
 theorem figure_5_2_b :
     Graph diamond ∧ diamond.vertices = 7 ∧ diamond.strokes = 7 ∧
     GraphEuler diamond = 0 ∧ IndependentCycleCount diamond 1 ∧ ¬ Tree diamond := by
-  have ht : SpanningTree diamond {0,1,2,3,4,5} := by
+  have ht : SpanningTree diamond ({0,1,2,3,4,5} : Finset (Fin 7)) := by
     refine tree_by_size ?_ (by decide)
     refine connect diamond _ (0 : Fin 7) ?_
     intro p hp w
@@ -58,8 +59,9 @@ abbrev DiamondWithThreeLeaves := figure_5_2_b
 
 theorem figure_5_5 :
     ({3,4} ∆ {4,5} : Finset (Fin 10)) = {3,5} ∧
-    (∀ i : Fin 10, i ∈ ({3,4,5} : Finset _) → ports chain i false = 0 ∧ ports chain i true = 4) ∧
-    ports chain 9 false = ports chain 9 true := by decide
+    (∀ i : Fin 10, i ∈ ({3,4,5} : Finset _) →
+      ports chain i false = (0 : Fin 7) ∧ ports chain i true = (4 : Fin 7)) ∧
+    ports chain (9 : Fin 10) false = ports chain (9 : Fin 10) true := by decide
 abbrev DependentPairCycleAndLoop := figure_5_5
 
 def forkLoop := ofPairs (v := 5) ![(0,1),(0,2),(0,3),(0,4),(4,4)]
@@ -69,10 +71,10 @@ theorem figure_5_7 : Graph forkLoop ∧ forkLoop.count 1 = 3 ∧
   refine ⟨(p097_l24_connected _).mpr ?_,by decide⟩
   refine connect forkLoop _ (0 : Fin 5) ?_
   intro p hp w
-  have a := hp 0 (mem_univ _)
-  have b := hp 1 (mem_univ _)
-  have c := hp 2 (mem_univ _)
-  have d := hp 3 (mem_univ _)
+  have a := hp (0 : Fin 5) (mem_univ _)
+  have b := hp (1 : Fin 5) (mem_univ _)
+  have c := hp (2 : Fin 5) (mem_univ _)
+  have d := hp (3 : Fin 5) (mem_univ _)
   change Fin 5 at w
   fin_cases w <;> simp [ports,forkLoop,ofPairs] at a b c d ⊢ <;> grind
 abbrev ThreeEndpointsAndTwoBranches := figure_5_7
@@ -98,23 +100,23 @@ private lemma two {G : Drawing} (hn : G.vertices = 2) (e : Fin G.strokes)
   rw [hw]
 
 theorem exercise_5_3_1 : ∃ G, Graph G ∧ G.count 1 = 1 :=
-  ⟨Outline.loopTail.graph,two rfl 1 (by decide),by decide⟩
+  ⟨Outline.loopTail.graph,two rfl (1 : Fin 2) (by decide),by decide⟩
 abbrev ExactlyOneEndpoint := exercise_5_3_1
 
 theorem exercise_5_3_2 : ∃ G, Graph G ∧ G.count 1 = 0 :=
-  ⟨Outline.theta.graph,two rfl 0 (by decide),by decide⟩
+  ⟨Outline.theta.graph,two rfl (0 : Fin 3) (by decide),by decide⟩
 abbrev NoEndpoints := exercise_5_3_2
 
 theorem exercise_5_3_3 : ∃ G, Graph G ∧ ∀ v, Endpoint (G := G) v :=
-  ⟨Outline.arc.graph,two rfl 0 (by decide),by unfold Endpoint p101_l20; decide⟩
+  ⟨Outline.arc.graph,two rfl (0 : Fin 1) (by decide),by unfold Endpoint p101_l20; decide⟩
 abbrev EveryVertexAnEndpoint := exercise_5_3_3
 
 theorem exercise_5_3_4 : ∃ G, Graph G ∧ ∀ v, ¬ BranchVertex (G := G) v :=
-  ⟨Outline.arc.graph,two rfl 0 (by decide),by unfold BranchVertex p101_l21; decide⟩
+  ⟨Outline.arc.graph,two rfl (0 : Fin 1) (by decide),by unfold BranchVertex p101_l21; decide⟩
 abbrev NoBranchVertices := exercise_5_3_4
 
 theorem exercise_5_3_5 : ∃ G, Graph G ∧ ∀ v, BranchVertex (G := G) v :=
-  ⟨Outline.theta.graph,two rfl 0 (by decide),by unfold BranchVertex p101_l21; decide⟩
+  ⟨Outline.theta.graph,two rfl (0 : Fin 3) (by decide),by unfold BranchVertex p101_l21; decide⟩
 abbrev AllBranchVertices := exercise_5_3_5
 
 end Kinsey.TopologyOfSurfaces.Chapter05

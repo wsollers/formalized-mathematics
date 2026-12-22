@@ -38,12 +38,12 @@ def p282_l43 (j : Fin n.val) (base : ∀ i, E i) : E j ≃ Chapter01.Slice j bas
   toFun value := ⟨Function.update base j value, fun i different =>
     Function.update_of_ne different _ _⟩
   invFun point := point.val j
-  left_inv value := Function.update_self _ _ _
+  left_inv value := Function.update_self j value base
   right_inv point := by
     apply Subtype.ext
     funext i
     by_cases same : i = j
-    · subst i; exact Function.update_self _ _ _
+    · subst i; exact Function.update_self j (point.val j) base
     · exact (Function.update_of_ne same _ _).trans (point.property i same).symm
 abbrev CoordinateCopyBijection := @p282_l43
 

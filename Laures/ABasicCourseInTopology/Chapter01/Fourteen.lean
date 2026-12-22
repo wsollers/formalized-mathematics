@@ -135,7 +135,8 @@ private theorem injForm : Function.Injective (form witness) := by
       z.2.2.2.2.2) h
     fin_cases i <;> simpa [trace,codes] using hh
   have ht := Set.ext_iff.mp he 7
-  have eq : b = c := by cases b <;> cases c <;> simp_all [form]
+  have eq : b = c := by
+    cases b <;> cases c <;> first | rfl | simp [form, no i, no j] at ht
   subst c
   have hs : seven witness i = seven witness j := by cases b <;> simpa [form] using he
   have hinj : ∀ i j, codes i = codes j → i = j := by decide

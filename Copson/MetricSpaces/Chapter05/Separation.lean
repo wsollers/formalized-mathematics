@@ -55,7 +55,8 @@ theorem p068_l18 : Separated (Iio (0 : ℝ)) (Ioi 0) ∧ SetDistance (Iio (0 : �
 abbrev SeparatedRaysWithZeroGap := p068_l18
 
 theorem p068_l20 : Disjoint (Iio (0 : ℝ)) (Ici 0) ∧ ¬ Separated (Iio (0 : ℝ)) (Ici 0) := by
-  refine ⟨disjoint_left.mpr fun _ negative nonnegative => not_lt.mpr nonnegative negative,
+  refine ⟨disjoint_left.mpr fun _ negative nonnegative =>
+      not_lt.mpr (mem_Ici.mp nonnegative) (mem_Iio.mp negative),
     fun apart => disjoint_left.mp apart.2 ?_ (show (0 : ℝ) ∈ Ici 0 from self_mem_Ici)⟩
   rw [closure_Iio]
   exact self_mem_Iic

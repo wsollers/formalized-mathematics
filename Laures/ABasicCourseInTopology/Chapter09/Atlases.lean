@@ -166,8 +166,7 @@ theorem p195_l07 [IsTopologicalGroup (F ≃ₜ F)] [ContinuousSMul (F ≃ₜ F) 
     transition ⟨point,inside⟩ else 1,continuousOn_iff_continuous_restrict.mpr ?_,?_⟩
   · exact transition.continuous.congr fun point => by simp [Set.restrict,point.property]
   · intro point inside value
-    rw [dif_pos inside]
-    rfl
+    simp only [dif_pos inside] <;> rfl
 abbrev FullSymmetryBundle := @p195_l07
 
 theorem p195_l10 [CompactSpace F] [T2Space F] (localProducts : LocallyTrivial F p) :

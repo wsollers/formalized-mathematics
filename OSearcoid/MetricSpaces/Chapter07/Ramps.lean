@@ -14,8 +14,7 @@ def asBounded (f : C(Segment, ℝ)) : BMap Segment ℝ :=
 
 theorem p129_l03 (f : C(Segment, ℝ)) : BoundedFunction f ∧
     IntervalIntegrable (fun t => f (clamp t)) volume (0 : ℝ) 1 :=
-  ⟨(asBounded f).property, (f.continuous.comp
-    (show Continuous clamp from continuous_projIcc)).intervalIntegrable _ _⟩
+  ⟨(asBounded f).property, (f.continuous.comp clampContinuous).intervalIntegrable _ _⟩
 abbrev ContinuousIntervalMapsAreBoundedAndIntegrable := p129_l03
 
 theorem p129_l12 : Isometry asBounded := by
@@ -94,7 +93,7 @@ theorem example_7_7_5_pointwise : PointwiseLimit (fun n x => ramp n x) leftMark 
   by_cases zero : x.val = 0
   · exact Eventually.of_forall fun n => by
       simp [leftMark, zero, example_7_7_5_formula, (reciprocalBounds n).1]
-  filter_upwards [example_6_1_7.eventually (gt_mem_nhds (lt_of_le_of_ne x.property.1 zero.symm))]
+  filter_upwards [example_6_1_7.eventually (gt_mem_nhds (lt_of_le_of_ne x.property.1 (Ne.symm zero)))]
     with n small
   simp [leftMark, zero, example_7_7_5_formula, small.not_gt]
 abbrev RampsConvergePointwiseToLeftEndpointIndicator := example_7_7_5_pointwise

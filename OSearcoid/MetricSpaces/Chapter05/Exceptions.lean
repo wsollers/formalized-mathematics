@@ -155,8 +155,7 @@ theorem question_5_1_8_closure :
     rw [p090_l36.2, ← p090_l36.1, closure_closedBall]
   have extra : closedBall eight 7 = upperPiece ∪ {x | x.val = 1} := by
     rw [← p090_l36.2, ← question_5_1_8_open.2.1]
-    ext x
-    exact le_iff_lt_or_eq
+    exact ball_union_sphere.symm
   refine ⟨closed, extra, ?_⟩
   rw [closed, extra]
   intro same

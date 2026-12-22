@@ -9,11 +9,13 @@ open MeasureTheory Set
 
 def clamp (x : ℝ) : Segment := projIcc 0 1 zero_le_one x
 
+theorem clampContinuous : Continuous clamp :=
+  continuous_projIcc (h := (zero_le_one : (0 : ℝ) ≤ 1))
+
 def pointGap (f g : C(Segment, ℝ)) (x : ℝ) := |f (clamp x) - g (clamp x)|
 
-theorem gapContinuous (f g : C(Segment, ℝ)) : Continuous (pointGap f g) := by
-  have continuous : Continuous clamp := continuous_projIcc (h := (zero_le_one : (0 : ℝ) ≤ 1))
-  exact ((f.continuous.comp continuous).sub (g.continuous.comp continuous)).abs
+theorem gapContinuous (f g : C(Segment, ℝ)) : Continuous (pointGap f g) :=
+  ((f.continuous.comp clampContinuous).sub (g.continuous.comp clampContinuous)).abs
 
 def areaGap (f g : C(Segment, ℝ)) := ∫ x in (0 : ℝ)..1, pointGap f g x
 

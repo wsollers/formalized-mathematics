@@ -68,7 +68,8 @@ def exercise_6_1_99_fiber (x : X) : {f : FreeLoops X // f 1 = x} ≃ₜ BasedLoo
     invFun := fun p => ⟨b p,by rw [← p041_l30.1,hb]; exact p.source⟩
     continuous_toFun := continuous_induced_rng.mpr
       ((ContinuousMap.continuous_precomp around).comp continuous_subtype_val)
-    continuous_invFun := b.continuous.subtype_mk _
+    continuous_invFun := b.continuous.subtype_mk (fun p => by
+      rw [← p041_l30.1,hb]; exact p.source)
     left_inv := by
       intro f
       apply Subtype.ext
@@ -86,7 +87,7 @@ abbrev FreeLoopsPartition := @p112_l07
 theorem p112_l08 : ¬ Continuous (p112_l07 (X := ℝ)).symm := by
   classical
   let f : (Σ x : ℝ, BasedLoops x) → Bool := fun z => decide (z.1 = 0)
-  have hf : Continuous f := continuous_sigma fun _ => continuous_const
+  have hf : Continuous f := continuous_sigma fun x => continuous_const (y := decide (x = 0))
   intro h
   have he := Chapter03.p051_l09 _ (hf.comp (h.comp (ContinuousMap.continuous_const' (X := Circle))))
     (0 : ℝ) 1

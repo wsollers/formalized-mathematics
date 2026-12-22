@@ -11,8 +11,8 @@ variable {G : Type u} [Group G]
 def cosets (H : Subgroup G) : Actions G where
   obj _ := G ⧸ H
   map g := ↾(fun q => (g : G) • q)
-  map_id _ := by ext x : 1; exact one_smul _ _
-  map_comp g k := by ext x : 1; exact mul_smul (k : G) g x
+  map_id _ := ConcreteCategory.hom_ext _ _ fun x => one_smul G x
+  map_comp g k := ConcreteCategory.hom_ext _ _ fun x => mul_smul (k : G) g x
 
 abbrev definition_8_5_2 (G : Type u) [Group G] :=
   InducedCategory (Actions G) (cosets (G := G))
@@ -23,11 +23,12 @@ def p182_l31 (H : Subgroup G) : Weyl H ≃* Aut (cosets H) := by
   letI : DiscreteTopology G := ⟨rfl⟩
   let translation (w : Weyl H) : cosets H ⟶ cosets H :=
     SingleObj.natTrans ↾(fun q => translate H q w)
-      (fun g => by ext q : 1; exact (p103_l06 H w).2 g q)
+      (fun g => ConcreteCategory.hom_ext _ _ fun q => (p103_l06 H w).2 g q)
   have composeTranslations (v w : Weyl H) : translation v ≫ translation w = translation (v*w) := by
-    ext i q : 2
+    refine NatTrans.ext (funext fun i => ConcreteCategory.hom_ext _ _ fun q => ?_)
     exact (p103_l04 H).1.2.2 q v w
-  have translateIdentity : translation 1 = 𝟙 _ := by ext i q : 2; exact (p103_l04 H).1.2.1 q
+  have translateIdentity : translation 1 = 𝟙 _ :=
+    NatTrans.ext (funext fun _ => ConcreteCategory.hom_ext _ _ fun q => (p103_l04 H).1.2.1 q)
   let inverseTranslation (w : Weyl H) : Aut (cosets H) :=
     ⟨translation w⁻¹,translation w,by rw [composeTranslations,inv_mul_cancel,translateIdentity],by rw [composeTranslations,mul_inv_cancel,translateIdentity]⟩
   apply MulEquiv.ofBijective (⟨⟨inverseTranslation,Iso.ext (by change translation (1 : Weyl H)⁻¹ = _; rw [inv_one,translateIdentity])⟩,
@@ -51,7 +52,7 @@ def p182_l31 (H : Subgroup G) : Weyl H ≃* Aut (cosets H) := by
   refine ⟨(wclass H m)⁻¹,Iso.ext ?_⟩
   change translation ((wclass H m)⁻¹)⁻¹ = k.hom
   rw [inv_inv]
-  ext i q : 2
+  refine NatTrans.ext (funext fun i => ConcreteCategory.hom_ext _ _ fun q => ?_)
   obtain ⟨g,rfl⟩ := QuotientGroup.mk_surjective q
   exact (cosetEquation g).symm
 abbrev WeylActsByInverseTranslation := @p182_l31
@@ -73,7 +74,7 @@ def p181_l29 (P : Cover.{u,u} B) [ConnectedSpace P.total] {b : B} (x : Fiber P.p
     exact ⟨QuotientGroup.mk g,transportsToTarget⟩
   let f := equivariantBijection.choose
   exact NatIso.ofComponents (fun _ => f.toIso)
-    (by intro i j g; ext q : 1; exact equivariantBijection.choose_spec g q)
+    (fun {_ _} g => ConcreteCategory.hom_ext _ _ fun q => equivariantBijection.choose_spec g q)
 abbrev FiberAsHomogeneousSpace := @p181_l29
 
 def corollary_8_5_5 (P : Cover.{u,u} B) [ConnectedSpace P.total] {b : B}

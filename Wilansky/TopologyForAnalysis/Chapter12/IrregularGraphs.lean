@@ -98,7 +98,7 @@ theorem problem_12_2_119_separated :
   rw [image_id] at ray
   letI : TopologicalSpace ℝ := ⊤
   rcases (IndiscreteTopology.isOpen_iff _).mp ray with empty | full
-  · exact (nonempty_Ioi (0 : ℝ)).ne_empty empty
+  · exact nonempty_Ioi.ne_empty empty
   exact lt_irrefl (0 : ℝ) (show (0 : ℝ) ∈ Ioi 0 by rw [full]; trivial)
 abbrev IndiscreteRealTargetDefeatsOpenMapping := problem_12_2_119_separated -- 280:10-11
 theorem problem_12_2_124_separated :

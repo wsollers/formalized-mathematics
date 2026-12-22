@@ -21,7 +21,7 @@ abbrev RectangleBallCriterion := @p222_l08
 private lemma puncture (x : X) (y : Y) (A : Set X) (B : Set Y) :
     (A ×ˢ B) \ {(x,y)} = ((A \ {x}) ×ˢ B) ∪ (A ×ˢ (B \ {y})) := by
   ext ⟨a,b⟩
-  simp only [mem_sdiff, mem_prod, mem_singleton_iff, Prod.mk.injEq, mem_union]
+  simp only [Set.mem_sdiff, mem_prod, mem_singleton_iff, Prod.mk.injEq, mem_union]
   tauto
 
 theorem p222_l10 (x : X) (y : Y) (r : ℝ) (A : Set X) (B : Set Y) :

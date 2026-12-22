@@ -124,7 +124,7 @@ theorem p174_l17_absolute (interval : OrdConnected I) (nondegenerate : I.Nontriv
   by_cases same : a = b
   · simp [same]
   have estimate := small a first b second same
-  rwa [abs_div, div_le_iff₀ (abs_pos.mpr (sub_ne_zero.mpr same.symm)), ← Real.dist_eq,
+  rwa [abs_div, div_le_iff₀ (abs_pos.mpr (sub_ne_zero.mpr (Ne.symm same))), ← Real.dist_eq,
     ← Real.dist_eq] at estimate
 abbrev UnboundedDerivativesForceArbitrarilyLargeAbsoluteSecants := @p174_l17_absolute
 

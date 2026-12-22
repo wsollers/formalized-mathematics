@@ -96,7 +96,7 @@ theorem exercise_7_14_iv : ¬ IsCompact PinnedTraces := by
           (show t.val < 1 from below))).comp increasing.tendsto_atTop)
   have adherent : (1 : I) ∈ closure (Iio (1 : I)) := by
     rw [closure_Iio' (show ∃ t : I, t < 1 from ⟨0, zero_lt_one⟩)]
-    exact le_rfl
+    exact self_mem_Iic
   exact zero_ne_one ((zero.closure trace.continuous continuous_const adherent).symm.trans pinned.2.1)
 abbrev PowerTracesWitnessNoncompactness := exercise_7_14_iv
 

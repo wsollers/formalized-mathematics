@@ -104,7 +104,7 @@ theorem exercise_6_2_100_3_sum [Nonempty X] [Nonempty Y] (hx : PairwiseJoined X)
   obtain ⟨x⟩ := ‹Nonempty X›
   obtain ⟨y⟩ := ‹Nonempty Y›
   intro h
-  exact Bool.true_ne_false (p113_l26
+  exact Bool.false_ne_true.symm (p113_l26
     (⟨Sum.elim (fun _ => true) (fun _ => false),continuous_const.sumElim continuous_const⟩ :
       C(X ⊕ Y,Bool)) (h (.inl x) (.inr y)))
 abbrev NonemptySumDisconnected := @exercise_6_2_100_3_sum

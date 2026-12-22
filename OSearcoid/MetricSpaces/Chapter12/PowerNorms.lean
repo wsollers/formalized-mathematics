@@ -69,8 +69,10 @@ theorem p306_l49 (positive : 0 < p) {i j : Fin n} (different : i ≠ j) :
   have terms (k : Fin n) : |(axis i + axis j) k| ^ p = axis i k + axis j k := by
     by_cases first : k = i
     · subst k; simp [axis, different]
-    by_cases second : k = j <;> simp [axis, first, second, Real.zero_rpow positive.ne']
-  simp [PowerNorm, definition_12_11_2, terms, Finset.sum_add_distrib,
+    by_cases second : k = j
+    · subst k; simp [axis, Ne.symm different]
+    simp [axis, first, second, Real.zero_rpow positive.ne']
+  simp only [PowerNorm, definition_12_11_2, terms, Finset.sum_add_distrib,
     show ∀ k : Fin n, ∑ l, axis k l = 1 by intro k; simp [axis], one_add_one_eq_two]
 abbrev TwoCoordinateAxesHavePowerSumTwo := @p306_l49
 
@@ -103,7 +105,10 @@ theorem p239_l51 : ¬ Convex ℝ {x : Fin 2 → ℝ | PowerNorm (1/2) x < 1} := 
   have outside : PowerNorm (1/2) ((1/2 : ℝ) • a + (1/2 : ℝ) • b) < 1 :=
     convex insideA insideB (by norm_num) (by norm_num) (by norm_num)
   rw [normFormula] at outside
-  norm_num [a, b, Real.sqrt_div] at outside
+  have sqrtFour : Real.sqrt 4 = 2 :=
+    (Real.sqrt_eq_iff_eq_sq (by norm_num : (0 : ℝ) ≤ 4) (by norm_num : (0 : ℝ) ≤ 2)).mpr
+      (by norm_num)
+  norm_num [a, b, Real.sqrt_div, sqrtFour] at outside
 abbrev ThePlaneHalfPowerOpenUnitRegionIsNotConvex := p239_l51
 
 theorem powerBounds {x : Fin n → ℝ} (positive : 0 < p) :
@@ -148,7 +153,7 @@ theorem exercise_12_22 [NeZero n] (x : Fin n → ℝ) :
     simpa only [one_div] using (tendsto_inv_atTop_zero : Tendsto Inv.inv atTop (𝓝 (0 : ℝ)))
   have limit : Tendsto (fun p : ℝ => (n : ℝ) ^ (1 / p) * ‖x‖) atTop (𝓝 ‖x‖) := by
     simpa using ((tendsto_const_nhds (x := (n : ℝ))).rpow exponent
-      (.inl (by positivity))).mul (tendsto_const_nhds (x := ‖x‖))
+      (.inl (Nat.cast_ne_zero.mpr (NeZero.ne n)))).mul (tendsto_const_nhds (x := ‖x‖))
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds limit
     ((eventually_gt_atTop 0).mono fun _ positive => (powerBounds positive).1)
     ((eventually_gt_atTop 0).mono fun _ positive => (powerBounds positive).2)

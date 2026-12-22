@@ -109,7 +109,7 @@ theorem corollary_8_4_3 (B : Type u) [TopologicalSpace B] [LocallyPathConnectedS
     rw [realizedMapOnFiber,realizedMapOnFiber]
     exact (ConcreteCategory.congr_hom (transformation.naturality (X := ⟨b⟩) (Y := ⟨c⟩) a) x).symm
   refine ⟨⟨⟨_,continuousRealization⟩,realizedMapOverBase transformation⟩,?_⟩
-  ext b x : 2
+  refine NatTrans.ext (funext fun b => ConcreteCategory.hom_ext _ _ fun x => ?_)
   exact realizedMapOnFiber transformation x
 abbrev FullyFaithfulTransport := corollary_8_4_3
 

@@ -39,12 +39,12 @@ theorem p042_l03_counterexample :
   intro contains
   have limit : (0 : ℝ) ∈ closure (Ioi 0) := by
     rw [closure_Ioi]
-    exact le_rfl
+    exact self_mem_Ici
   have impossible := contains (closure_mono subset_union_right limit)
   rw [isClosed_Ici.closure_eq] at impossible
   rcases impossible with large | positive
-  · exact zero_lt_one.not_ge large
-  · exact lt_irrefl _ positive
+  · exact zero_lt_one.not_ge (mem_Ici.mp large)
+  · exact lt_irrefl _ (mem_Ioi.mp positive)
 abbrev MissingSecondClosureLosesEndpoint := p042_l03_counterexample
 
 theorem p042_l03_corrected (A B : Set X) : closure (A ∪ B) ⊆ closure A ∪ closure B :=
@@ -75,10 +75,10 @@ theorem p042_l05 :
   refine ⟨family, p042_l07 family, fun reverse => ?_⟩
   have endpoint : (0 : ℝ) ∈ closure (⋃ i, family i) := by
     rw [covered, closure_Ioi]
-    exact le_rfl
+    exact self_mem_Ici
   obtain ⟨i, inside⟩ := mem_iUnion.mp (reverse endpoint)
   rw [show closure (family i) = {i.val} from isClosed_singleton.closure_eq] at inside
-  exact (ne_of_lt i.property) (mem_singleton_iff.mp inside)
+  exact (ne_of_lt (mem_Ioi.mp i.property)) (mem_singleton_iff.mp inside)
 abbrev InfiniteSingletonUnionFailure := p042_l05
 
 theorem p042_l14 (family : ι → Set X) :

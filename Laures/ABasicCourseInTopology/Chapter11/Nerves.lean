@@ -37,7 +37,7 @@ def p240_l30 : nerve (C × D) ≅ nerve C ⊗ nerve D :=
       (diagram ⋙ CategoryTheory.Prod.fst C D, diagram ⋙ CategoryTheory.Prod.snd C D)
     invFun := fun pair => pair.1.prod' pair.2
     left_inv := fun _ => rfl
-    right_inv := fun _ => rfl }) (fun _ _ _ => by ext diagram : 1; rfl)
+    right_inv := fun _ => rfl }) (fun {_ _} _ => ConcreteCategory.hom_ext _ _ fun _ => rfl)
 abbrev NerveProducts := p240_l30
 
 abbrev p240_l32 : SSet.hoFunctor ⊣ CategoricalNerve.{u} := nerveAdjunction

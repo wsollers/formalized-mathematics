@@ -21,7 +21,7 @@ def definition_6_2_1_space (X : Type*) [TopologicalSpace X] := ∀ x y : X, Join
 abbrev PairwiseJoined := definition_6_2_1_space
 
 theorem theorem_6_2_2_counterexample : PairwiseJoined Empty ∧ ¬ ConnectedSpace Empty :=
-  ⟨fun x => nomatch x,fun h => isEmptyElim (Classical.choice h.toNonempty)⟩
+  ⟨(fun x => nomatch x), fun h => h.toNonempty.elim nofun⟩
 abbrev EmptyPairwiseJoined := theorem_6_2_2_counterexample
 
 theorem theorem_6_2_2_corrected [Nonempty X] (h : PairwiseJoined X) : ConnectedSpace X := by
@@ -70,8 +70,8 @@ abbrev SingleObjectGroupFunctors := example_6_2_6
 def example_6_2_7 : TopCat.{u} ⥤ Type u where
   obj X := Components X
   map f := TypeCat.ofHom (p114_l21 f.hom)
-  map_id X := by ext z; induction z; rfl
-  map_comp f g := by ext z; induction z; rfl
+  map_id X := by ext z; obtain ⟨x,rfl⟩ := mk_surjective z; rfl
+  map_comp f g := by ext z; obtain ⟨x,rfl⟩ := mk_surjective z; rfl
 abbrev PathComponentFunctor := example_6_2_7
 
 def example_6_2_7_paths : TopCat.{u} ⥤ TopCat.{u} where
@@ -146,7 +146,7 @@ theorem theorem_6_2_11 :
   let l : X → X ⊕ Y := Sum.inl
   let r : Y → X ⊕ Y := Sum.inr
   have diff (x : X) (y : Y) (e : mk (l x) = mk (r y)) : False := by
-    exact Bool.true_ne_false (p113_l26
+    exact Bool.false_ne_true.symm (p113_l26
       (⟨Sum.elim (fun _ => true) (fun _ => false),continuous_const.sumElim continuous_const⟩ :
         C(X ⊕ Y,Bool)) ((p114_l19 _ _).mp e))
   constructor

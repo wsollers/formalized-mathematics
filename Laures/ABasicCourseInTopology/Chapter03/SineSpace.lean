@@ -71,7 +71,7 @@ theorem p054_l33_local : ¬ LocallyConnectedSpace SineSpace := by
   · exact hz.ne (ha.1.symm.trans hqz)
   · have huz : u = z := (congrArg Prod.fst hu).trans hqz
     rw [← hu,huz] at hlt
-    exact (lt_irrefl (1 : ℝ)) (heq ▸ (show sin z⁻¹ < 1 from hlt))
+    exact (ne_of_lt (show sin z⁻¹ < 1 from hlt)) heq
 abbrev SineSpaceNotLocallyConnected := p054_l33_local
 
 end Laures.ABasicCourseInTopology.Chapter03

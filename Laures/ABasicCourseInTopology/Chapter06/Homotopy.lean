@@ -100,7 +100,7 @@ def classComponents [LocallyCompactSpace X] : Classes X Y ≃ Components C(X,Y) 
   toFun := Quotient.lift mk (fun f g h => sound ((joinedMaps f g).mp h).somePath)
   invFun := ZerothHomotopy.lift classOf fun f g p => (p121_l23 f g).mpr ((joinedMaps f g).mpr ⟨p⟩)
   left_inv q := Quotient.inductionOn q fun _ => rfl
-  right_inv q := by induction q; rfl
+  right_inv q := by obtain ⟨f,rfl⟩ := ZerothHomotopy.mk_surjective q; rfl
 
 theorem p121_l29 [Nonempty X] (a b : Y) :
     (ContinuousMap.const X a).Homotopic (ContinuousMap.const X b) ↔ Joined a b := by
@@ -120,7 +120,7 @@ def example_6_3_6_point : Classes Unit X ≃ Components X where
     fun _ _ p => (p121_l23 _ _).mpr ((p121_l29 _ _).mpr ⟨p⟩)
   left_inv q := Quotient.inductionOn q fun f =>
     congrArg classOf (ContinuousMap.ext fun x => congrArg f (Subsingleton.elim () x))
-  right_inv q := by induction q; rfl
+  right_inv q := by obtain ⟨x,rfl⟩ := ZerothHomotopy.mk_surjective q; rfl
 abbrev PointClasses := @example_6_3_6_point
 
 def example_6_3_6_circle : Classes Circle X ≃ Components (FreeLoops X) := classComponents
@@ -175,7 +175,7 @@ abbrev NullMapsOnInhabitedDomain := @exercise_6_3_102_corrected
 theorem exercise_6_3_102_counterexample :
     (∀ f g : C(Empty,Bool), f.Nullhomotopic → g.Nullhomotopic → f.Homotopic g) ∧
     ¬ PairwiseJoined Bool := by
-  refine ⟨fun f g _ _ => ?_,fun h => Bool.true_ne_false (p113_l26 (ContinuousMap.id Bool)
+  refine ⟨fun f g _ _ => ?_,fun h => Bool.false_ne_true.symm (p113_l26 (ContinuousMap.id Bool)
     (h true false))⟩
   rw [show f = g from ContinuousMap.ext fun x => nomatch x]
 abbrev EmptyDomainNullMaps := exercise_6_3_102_counterexample

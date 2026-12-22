@@ -58,13 +58,17 @@ theorem example_1_3_3_iii {n : ℕ} (u : ℕ → Tuple ∞ n) (x : Tuple ∞ n) 
   example_1_3_3_ii u x
 abbrev MaximumMetricCoordinateLimits := @example_1_3_3_iii
 
+lemma eq_of_discrete_lt_one {x y : X} (near : discrete x y < 1) : x = y := by
+  by_contra different
+  simp [discrete, different] at near
+
 theorem example_1_3_3_iv (u : ℕ → X) (x : X) :
     Approaches discrete u x ↔ ∀ᶠ n in atTop, u n = x := by
   classical
   constructor
   · intro tends
     obtain ⟨start, bound⟩ := tends 1 zero_lt_one
-    exact eventually_atTop.mpr ⟨start, fun n large => by simpa [discrete] using bound n large⟩
+    exact eventually_atTop.mpr ⟨start, fun n large => eq_of_discrete_lt_one (bound n large)⟩
   · intro fixed ε positive
     exact eventually_atTop.mp (fixed.mono fun n same => by simpa [discrete, same])
 abbrev DiscreteLimit := @example_1_3_3_iv
@@ -78,7 +82,7 @@ theorem example_1_3_3_vii {p : ℝ≥0∞} [Fact (1 ≤ p)] {u : ℕ → PowerSp
 abbrev PowerSequenceCoordinateLimit := @example_1_3_3_vii
 
 theorem p048_l60 {p : ℝ≥0∞} [Fact (1 ≤ p)] (x : PowerSpace ℝ p) :
-    let moving := fun n => x + lp.single p n (1 : ℝ)
+    let moving : ℕ → PowerSpace ℝ p := fun n => x + lp.single p n (1 : ℝ)
     (∀ i, Tendsto (fun n => moving n i) atTop (𝓝 (x i))) ∧
       (∀ n, dist (moving n) x = 1) ∧ ¬Tendsto moving atTop (𝓝 x) := by
   have positive : 0 < p := zero_lt_one.trans_le Fact.out
@@ -87,7 +91,8 @@ theorem p048_l60 {p : ℝ≥0∞} [Fact (1 ≤ p)] (x : PowerSpace ℝ p) :
   refine ⟨fun i => ?_, far, fun tends => ?_⟩
   · apply tendsto_const_nhds.congr'
     filter_upwards [eventually_gt_atTop i] with n larger
-    simp [lp.coeFn_add, lp.single_apply_ne p n _ larger.ne]
+    simp only [lp.coeFn_add, Pi.add_apply,
+      lp.single_apply_ne (E := fun _ : ℕ => ℝ) p n 1 larger.ne, add_zero]
   · obtain ⟨start, bound⟩ := Metric.tendsto_atTop.mp tends 1 zero_lt_one
     exact (far start).ge.not_gt (bound start le_rfl)
 abbrev MovingUnitVector := @p048_l60
@@ -163,8 +168,11 @@ theorem example_1_3_5_iii [Nonempty S] (u : ℕ → BoundedMaps S E) (x : Bounde
   · intro uniform ε positive
     filter_upwards [uniform _ (half_pos positive)] with n small
     rw [dist_comm, dist_eq_norm]
-    exact lt_of_le_of_lt (lp.norm_le_of_forall_le' (ε/2) fun t => by
-      simpa only [dist_eq_norm] using (small t).le) (half_lt_self positive)
+    refine lt_of_le_of_lt (lp.norm_le_of_forall_le' (ε/2) ?_) (half_lt_self positive)
+    intro t
+    change ‖x t - u n t‖ ≤ ε / 2
+    rw [← dist_eq_norm]
+    exact (small t).le
 abbrev UniformBoundedFunctionLimit := @example_1_3_5_iii
 
 end Vasudeva.MetricSpaces.Chapter01

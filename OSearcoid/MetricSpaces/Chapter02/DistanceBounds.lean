@@ -57,12 +57,13 @@ private theorem unitBallDistance (center z : ℂ) (outside : 1 ≤ dist z center
   have length : ‖z - center‖ = radius := (dist_eq_norm _ _).symm
   have onBall : foot ∈ closedBall center 1 := by
     rw [mem_closedBall, dist_eq_norm]
-    dsimp [foot]
+    unfold foot
+    apply le_of_eq
     rw [add_sub_cancel_left, norm_smul, length, Real.norm_eq_abs,
       abs_of_pos (inv_pos.mpr positive), inv_mul_cancel₀ positive.ne']
   refine pointDistance_of_bound onBall ?_ ?_
   · rw [dist_eq_norm, show z - foot = (1 - radius⁻¹) • (z - center) by
-      dsimp [foot]; rw [sub_smul, one_smul]; abel,
+      unfold foot; rw [sub_smul, one_smul]; abel,
       norm_smul, Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr (inv_le_one_of_one_le₀ outside)),
       length, sub_mul, one_mul, inv_mul_cancel₀ positive.ne']
   intro y member

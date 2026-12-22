@@ -93,9 +93,9 @@ theorem p135_l17 (positive : 0 < M) (bound : ∀ p ∈ triangle a b, |K p| ≤ M
             (fun u => C*(u-p.2)^n)).intervalIntegrable _ _)
         have lower := inside.2.1.trans hu.1.le
         rw [Real.norm_eq_abs, abs_mul]
-        exact (mul_le_mul (bound _ ⟨inside.1, lower, hu.2⟩)
+        exact (mul_le_mul (bound (p.1,u) ⟨inside.1, lower, hu.2⟩)
           (previous (u,p.2) ⟨⟨lower, hu.2.trans inside.1.2⟩, inside.2.1, hu.1.le⟩)
-          (abs_nonneg _) positive.le).trans_eq (by dsimp [C]; ring)
+          (abs_nonneg _) positive.le).trans_eq (by dsimp [C] <;> ring)
       _ = _ := by
         rw [intervalIntegral.integral_const_mul, power_primitive, Nat.factorial_succ]
         dsimp [C]
@@ -187,15 +187,18 @@ theorem p135_l23 (positive : 0 < M) (bound : ∀ p ∈ triangle a b, |K p| ≤ M
       rw [Real.norm_eq_abs, abs_mul, ← Real.dist_eq]
       unfold extendInterval
       rw [projIcc_of_mem order time]
-      exact (mul_le_mul (bound _ ⟨s.property, ht.1.le, ht.2⟩) (previous ⟨t,time⟩)
-        dist_nonneg positive.le).trans_eq (by dsimp [C]; ring)
+      exact (mul_le_mul (bound (s,t) ⟨s.property, ht.1.le, ht.2⟩) (previous ⟨t,time⟩)
+        dist_nonneg positive.le).trans_eq (by
+          dsimp [C]
+          rw [mul_pow (|scale| * M) (t-a)]
+          ring)
     rw [iterate_succ_apply', iterate_succ_apply', Real.dist_eq]
     change |integralStep order (triangleData regular) φ scale u s -
       integralStep order (triangleData regular) φ scale v s| ≤ _
     rw [integral_difference, abs_mul]
     rw [Real.norm_eq_abs, intervalIntegral.integral_const_mul, power_primitive] at estimate
     apply (mul_le_mul_of_nonneg_left estimate (abs_nonneg scale)).trans_eq
-    rw [Nat.factorial_succ]
+    rw [Nat.factorial_succ, mul_pow (|scale| * M) ((s : ℝ)-a)]
     dsimp [C]
     push_cast
     field_simp

@@ -22,7 +22,7 @@ lemma rightArea (n : ℕ) : area (1/2) 1 (extendCurve (transition n)) (fun _ => 
     have above : 1 ≤ steep n * (t - 1/2) + 1 := by
       linarith [mul_nonneg positive.le (sub_nonneg.mpr member.1)]
     simp [extendCurve, projIcc_of_mem inside, transition, min_eq_left above]
-  rw [integral_congr agrees, integral_zero]
+  rw [integral_congr agrees, intervalIntegral.integral_zero]
 
 theorem p053_l69 (n : ℕ) : stepError (transition n) = 1 / (2 * steep n) := by
   rw [stepError, rightArea, add_zero]
@@ -62,9 +62,10 @@ theorem p053_l69 (n : ℕ) : stepError (transition n) = 1 / (2 * steep n) := by
     ring
   change (∫ t in (0 : ℝ)..(1/2), error t) = 1 / (2*k)
   rw [← integral_add_adjacent_intervals (regular.intervalIntegrable 0 start)
-    (regular.intervalIntegrable _ _), integral_congr first, integral_zero, zero_add,
-    integral_congr last, integral_add ((continuous_const.mul continuous_id').intervalIntegrable _ _)
-      intervalIntegrable_const, integral_const_mul, integral_id, integral_const, smul_eq_mul]
+    (regular.intervalIntegrable _ _), integral_congr first, intervalIntegral.integral_zero, zero_add,
+    integral_congr last, intervalIntegral.integral_add
+      ((continuous_const.mul continuous_id').intervalIntegrable _ _) intervalIntegrable_const,
+    intervalIntegral.integral_const_mul, integral_id, intervalIntegral.integral_const, smul_eq_mul]
   unfold start
   field_simp
   ring

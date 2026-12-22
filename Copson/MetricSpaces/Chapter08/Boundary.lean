@@ -102,8 +102,8 @@ lemma trace_fixed_iff (regular : Continuous F) (v : SlopeTrace) :
     BoundaryOperator regular scale v = v ↔ EqOn (trace v) (GreenSlope scale (forcing F v)) unitSegment := by
   constructor
   · intro fixed t time
-    simpa [BoundaryOperator, p131_l17] using
-      congrArg (fun w : SlopeTrace => trace w (⟨t,time⟩ : unitSegment)) fixed.symm
+    exact (trace_at v ⟨t, time⟩).trans
+      (congrArg (fun w : SlopeTrace => w ⟨t, time⟩) fixed.symm)
   · intro equal
     ext t
     exact (equal t.property).symm.trans (trace_at v t)
@@ -125,8 +125,9 @@ theorem p131_l05_iff (regular : Continuous F) (v : SlopeTrace) :
     constructor
     · have difference := primitiveDifference (v := fun _ => 0)
         (x := fun t => Position v t - GreenPosition scale (forcing F v) t)
-        continuousOn_const (fun t ht => by
-          simpa [equal ht] using (((p131_l16 v).2 t).sub (p131_l21 along scale t)).hasDerivWithinAt)
+        continuousOn_const (fun t ht =>
+          (((p131_l16 v).2 t).sub (p131_l21 along scale t)).hasDerivWithinAt.congr_deriv
+            (sub_eq_zero.mpr (equal ht)))
         (show (1 : ℝ) ∈ unitSegment by simp [unitSegment])
       simpa [ends.1, ends.2.1, (p131_l16 v).1, eq_comm] using difference
     · intro t ht
@@ -143,9 +144,12 @@ theorem p131_l05_position (regular : Continuous F) (v : SlopeTrace) :
   · intro equal t ht
     have difference := primitiveDifference (v := fun _ => 0)
       (x := fun u => Position v u - GreenPosition scale (forcing F v) u)
-      continuousOn_const (fun u hu => by
-        simpa [equal hu] using (((p131_l16 v).2 u).sub (p131_l21 along scale u)).hasDerivWithinAt) ht
-    simpa [(p131_l05 along scale).1, (p131_l16 v).1, eq_comm, sub_eq_zero] using difference
+      continuousOn_const (fun u hu =>
+        (((p131_l16 v).2 u).sub (p131_l21 along scale u)).hasDerivWithinAt.congr_deriv
+          (sub_eq_zero.mpr (equal hu))) ht
+    rw [intervalIntegral.integral_zero, (p131_l16 v).1, (p131_l05 along scale).1,
+      sub_self, sub_zero] at difference
+    exact sub_eq_zero.mp difference.symm
   · intro equal t ht
     exact UniqueDiffWithinAt.eq_deriv unitSegment (uniqueDiffOn_Icc zero_lt_one _ ht)
       ((p131_l16 v).2 t).hasDerivWithinAt
@@ -205,7 +209,7 @@ abbrev SmallParameterBoundaryTheorem := @p130_l09
 
 theorem p132_l24_counterexample :
     HasDerivAt (fun t : ℝ => t^2) 0 0 ∧ (0 : ℝ)^2 = 0 ∧ (1 : ℝ)^2 - 0*1 - 0 ≠ 0 := by
-  exact ⟨by simpa using (hasDerivAt_id' (0 : ℝ)).pow 2, by norm_num, by norm_num⟩
+  exact ⟨by simpa using! (hasDerivAt_id' (0 : ℝ)).fun_pow 2, by norm_num, by norm_num⟩
 abbrev InitialSlopeDoesNotFixRightEndpoint := p132_l24_counterexample
 
 theorem p132_l24_corrected (x : ℝ → ℝ) (a b : ℝ) :
@@ -224,7 +228,7 @@ theorem p132_l24_initial {x v : ℝ → ℝ} (a b : ℝ)
         HasDerivWithinAt w (scale * F (y t+(b*t+a),w t+b,t)) unitSegment t := by
   intro y w
   refine ⟨by simp [y, w, sub_eq_zero], fun t ht => ⟨?_, ?_⟩⟩
-  · simpa [y, w] using (velocity t ht).sub
+  · simpa [y, w] using! (velocity t ht).fun_sub
       (((hasDerivAt_id' t).const_mul b).add_const a).hasDerivWithinAt
   · simpa [y, w] using (acceleration t ht).sub_const b
 abbrev ShiftToZeroInitialData := @p132_l24_initial

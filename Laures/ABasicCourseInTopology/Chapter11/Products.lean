@@ -19,7 +19,7 @@ theorem p234_l36 (Y : SSet.{u}) (K : TopCat.{u}) [LocallyCompactSpace K] :
         intro smaller larger target pre pairing
         apply SSet.hom_ext
         intro degree
-        ext simplex : 1
+        refine ConcreteCategory.hom_ext _ _ fun simplex => ?_
         change SSet.yonedaEquiv.symm simplex ▷ Y ≫ _ =
           SSet.yonedaEquiv.symm (pre.app degree simplex) ▷ Y ≫ pairing
         rw [← SSet.yonedaEquiv_symm_comp]
@@ -108,7 +108,7 @@ def joinPoints : Glued X → Glued Y → Glued (X ⊗ Y) :=
     cases related with
     | reindex arrow simplex weights =>
       obtain ⟨⟨degree, label⟩, point⟩ := first
-      simpa only [op_id, Functor.map_id, types_id_apply, SimplexCategory.id_toOrderHom,
+      simpa only [op_id, X.map_id, types_id_apply, SimplexCategory.id_toOrderHom,
         OrderHom.id_coe, stdSimplex.map_id_apply] using
         joinPieces_move (X := X) (Y := Y) (𝟙 degree) arrow label simplex point weights)) (by
     intro source target related
@@ -118,7 +118,7 @@ def joinPoints : Glued X → Glued Y → Glued (X ⊗ Y) :=
       obtain ⟨⟨degree, label⟩, point⟩ := piece
       cases related with
       | reindex arrow simplex weights =>
-        simpa only [op_id, Functor.map_id, types_id_apply, SimplexCategory.id_toOrderHom,
+        simpa only [op_id, Y.map_id, types_id_apply, SimplexCategory.id_toOrderHom,
           OrderHom.id_coe, stdSimplex.map_id_apply] using
           joinPieces_move (X := X) (Y := Y) arrow (𝟙 degree) simplex label weights point)
 

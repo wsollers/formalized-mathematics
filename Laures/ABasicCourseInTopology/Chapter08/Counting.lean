@@ -34,12 +34,12 @@ def cosetMaps [K.Normal] (inclusion : H ≤ K) : (cosets H ⟶ cosets K) ≃ G �
   invFun point := SingleObj.natTrans
     ↾(fun q => Subgroup.quotientMapOfLE inclusion q * point) (by
       intro g
-      ext q : 1
+      refine ConcreteCategory.hom_ext _ _ fun q => ?_
       obtain ⟨a,rfl⟩ := QuotientGroup.mk_surjective q
       change QuotientGroup.mk' K (g*a) * point = QuotientGroup.mk' K g * (QuotientGroup.mk' K a * point)
       rw [map_mul,mul_assoc])
   left_inv f := by
-    ext i q : 2
+    refine NatTrans.ext (funext fun i => ConcreteCategory.hom_ext _ _ fun q => ?_)
     obtain ⟨g,rfl⟩ := QuotientGroup.mk_surjective q
     exact (cosetMapFormula f g).symm
   right_inv point := one_mul _

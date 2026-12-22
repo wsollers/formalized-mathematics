@@ -22,7 +22,7 @@ private def bendOrder : ℝ ≃o ℝ :=
   { Equiv.ofBijective bend ⟨p296_l08, bendOnto⟩ with map_rel_iff' := bendStrict.le_iff_le }
 
 theorem p099_l48 (a b : ℝ) :
-    (letI := exercise_1_15.toSpace; dist a b) = dist (bend a) (bend b) := by
+    exercise_1_15.toSpace.dist a b = dist (bend a) (bend b) := by
   change (if a < 0 then if b < 0 then |b-a| else b^2-a
     else if b < 0 then a^2-b else |b^2-a^2|) = |bend a-bend b|
   unfold bend
@@ -51,9 +51,9 @@ private theorem realFamily (e : ℝ ≃o ℝ) :
     e.symm_apply_apply]
 
 theorem exercise_5_12 :
-    (letI := exercise_1_15.toSpace; ballFamily (dist : ℝ → ℝ → ℝ)) =
+    ballFamily exercise_1_15.toSpace.dist =
       ballFamily (dist : ℝ → ℝ → ℝ) := by
-  have formula : (letI := exercise_1_15.toSpace; (dist : ℝ → ℝ → ℝ)) =
+  have formula : exercise_1_15.toSpace.dist =
       (fun a b => dist (bendOrder a) (bendOrder b)) :=
     funext fun a => funext (p099_l48 a)
   exact (congrArg ballFamily formula).trans
@@ -102,14 +102,14 @@ private theorem allCenters (mate : Four → Four) (twice : Function.Involutive m
     by_cases same : x = y
     · subst y; split_ifs <;> simp [oppositeGap, positive, (moves x).symm]
     by_cases paired : mate x = y <;> split_ifs <;>
-      simp [oppositeGap, same, same.symm, paired, eq_comm] <;> grind
+      simp [oppositeGap, same, Ne.symm same, paired, eq_comm] <;> grind
   simp_rw [form]
   split_ifs
   · rfl
   · ext B
     constructor
     · rintro ⟨x, rfl⟩; exact ⟨mate x, rfl⟩
-    rintro ⟨x, rfl⟩; exact ⟨mate x, by rw [twice x]⟩
+    rintro ⟨x, rfl⟩; exact ⟨mate x, by simp only [twice x]⟩
   simp
 
 theorem p092_l20_radii :

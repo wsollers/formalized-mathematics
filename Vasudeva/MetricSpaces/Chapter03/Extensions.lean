@@ -32,8 +32,11 @@ abbrev ClosedEqualizer := @theorem_3_2_2
 
 -- 116:33-117:3 Dense agreement determines a continuous map.
 theorem corollary_3_2_3 (first : Continuous f) (second : Continuous g)
-    (dense : Dense {x | f x = g x}) : f = g :=
-  funext fun x => (theorem_3_2_2 first second).closure_eq ▸ dense x
+    (dense : Dense {x | f x = g x}) : f = g := by
+  funext x
+  have member := dense x
+  rw [(theorem_3_2_2 first second).closure_eq] at member
+  exact member
 abbrev DenseUniqueness := @corollary_3_2_3
 
 -- 117:9-14 Every ambient accumulation point is one of any dense subset.
@@ -41,7 +44,7 @@ theorem p117_l09 (dense : Dense A) {x : X} (point : AccPt x (𝓟 univ)) :
     AccPt x (𝓟 A) := by
   apply accPt_iff_nhds.mpr
   intro U neighborhood
-  obtain ⟨V, inside, opened, center⟩ := mem_nhds_iff.mp neighborhood
+  obtain ⟨V, inside, opened, center⟩ := _root_.mem_nhds_iff.mp neighborhood
   obtain ⟨y, ⟨within, _⟩, distinct⟩ := accPt_iff_nhds.mp point V (opened.mem_nhds center)
   obtain ⟨z, member, near, different⟩ := dense.exists_mem_open (opened.sdiff isClosed_singleton)
     (show (V \ {x}).Nonempty from ⟨y, within, distinct⟩)
@@ -96,8 +99,12 @@ lemma oscillatesRight {δ y : ℝ} (positive : 0 < δ) (value : y ∈ Icc (-1 : 
 theorem equation_3_1 {b : ℝ} (limit : Tendsto reciprocalSine (𝓝[≠] 0) (𝓝 b)) :
     ∃ δ > 0, ∀ x, 0 < |x| → |x| < δ → |reciprocalSine x - b| < 1 := by
   obtain ⟨δ, positive, control⟩ := Metric.tendsto_nhdsWithin_nhds.mp limit 1 one_pos
-  exact ⟨δ, positive, fun x nonzero close => by simpa [Real.dist_eq] using
-    control (x := x) (abs_pos.mp nonzero) (by simpa [Real.dist_eq] using close)⟩
+  refine ⟨δ, positive, ?_⟩
+  intro x nonzero close
+  rw [← Real.dist_eq]
+  apply control
+  · exact abs_pos.mp nonzero
+  · simpa [Real.dist_eq] using close
 abbrev UnitErrorAtZero := @equation_3_1
 
 -- 118:10-18 Unit peaks force a positive putative limit below two.

@@ -31,8 +31,10 @@ def transpose (pairing : X ⊗ Y ⟶ Z) : X ⟶ MappingObject Y Z where
     refine ConcreteCategory.hom_ext _ _ fun simplex => ?_
     change SSet.yonedaEquiv.symm (X.map restriction simplex) ▷ Y ≫ pairing =
       SSet.stdSimplex.map restriction.unop ▷ Y ≫ SSet.yonedaEquiv.symm simplex ▷ Y ≫ pairing
-    rw [← SSet.yonedaEquiv_symm_naturality_left restriction.unop, comp_whiskerRight,
-      Category.assoc]
+    have reindex : SSet.stdSimplex.map restriction.unop ≫ SSet.yonedaEquiv.symm simplex =
+        SSet.yonedaEquiv.symm (X.map restriction simplex) :=
+      SSet.yonedaEquiv_symm_naturality_left restriction.unop simplex
+    rw [← reindex, comp_whiskerRight, Category.assoc]
 
 def evaluateTranspose (family : X ⟶ MappingObject Y Z) : X ⊗ Y ⟶ Z where
   app degree := ↾fun pair =>
@@ -48,8 +50,17 @@ def evaluateTranspose (family : X ⟶ MappingObject Y Z) : X ⊗ Y ⟶ Z where
       Z.map restriction ((family.app source simplex).app source
         (SSet.stdSimplex.objEquiv.symm (𝟙 _), argument))
     rw [compatibility]
-    exact ConcreteCategory.congr_hom ((family.app source simplex).naturality restriction)
-      (SSet.stdSimplex.objEquiv.symm (𝟙 _), argument)
+    let input : (SSet.stdSimplex.obj source.unop ⊗ Y).obj source :=
+      (SSet.stdSimplex.objEquiv.symm (𝟙 source.unop), argument)
+    have natural : (family.app source simplex).app target
+        (SSet.stdSimplex.objEquiv.symm (restriction.unop ≫ 𝟙 source.unop), Y.map restriction argument) =
+        Z.map restriction ((family.app source simplex).app source input) :=
+      ConcreteCategory.congr_hom ((family.app source simplex).naturality restriction) input
+    change (family.app source simplex).app target
+      (SSet.stdSimplex.objEquiv.symm (𝟙 target.unop ≫ restriction.unop), Y.map restriction argument) = _
+    rw [Category.id_comp]
+    rw [Category.comp_id] at natural
+    exact natural
 
 def theorem_11_1_12 (X Y Z : SSet.{u}) : (X ⊗ Y ⟶ Z) ≃ (X ⟶ MappingObject Y Z) where
   toFun := transpose
@@ -74,7 +85,14 @@ def theorem_11_1_12 (X Y Z : SSet.{u}) : (X ⊗ Y ⟶ Z) ≃ (X ⟶ MappingObjec
       ConcreteCategory.congr_hom (family.naturality restriction) simplex
     change (family.app probe (X.map restriction simplex)).app probe
       (SSet.stdSimplex.objEquiv.symm (𝟙 _), argument) = _
-    rw [compatibility]; rfl
+    rw [compatibility]
+    change (family.app degree simplex).app probe
+      (SSet.stdSimplex.objEquiv.symm (𝟙 probe.unop ≫ SSet.stdSimplex.objEquiv arrow), argument) =
+        (family.app degree simplex).app probe (arrow, argument)
+    rw [Category.id_comp] <;>
+      exact congrArg (fun a : (SSet.stdSimplex.obj degree.unop).obj probe =>
+        (family.app degree simplex).app probe (a, argument))
+        (SSet.stdSimplex.objEquiv.symm_apply_apply arrow)
 abbrev SimplicialCurrying := theorem_11_1_12
 
 def changeFamily {Y' Z' : SSet.{u}} (input : Y' ⟶ Y) (output : Z ⟶ Z') :
@@ -115,7 +133,7 @@ def exercise_11_1_173 (X Y Z : SSet.{u}) :
     intro degree
     refine ConcreteCategory.hom_ext _ _ fun simplex => ?_
     change (SSet.yonedaEquiv.symm simplex ▷ Y ≫ _) =
-      SSet.yonedaEquiv.symm ((SSet.stdSimplex.map restriction.unop).app degree simplex) ▷ Y ≫ _
+      SSet.yonedaEquiv.symm ((SSet.stdSimplex.map restriction.unop ▷ X).app degree simplex) ▷ Y ≫ _
     rw [← SSet.yonedaEquiv_symm_comp]
     rfl)
 abbrev InternalCurrying := exercise_11_1_173

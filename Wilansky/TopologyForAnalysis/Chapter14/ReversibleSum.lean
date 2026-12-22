@@ -42,8 +42,8 @@ private theorem mixedReversible : Reversible mixedLine := by
     exact False.elim (outside ⟨n,congrArg projectLine hit⟩)
   have onto : Function.Surjective onLine := by
     intro y
-    obtain ⟨_,below,a,rfl⟩ := dense.inter_open_nonempty (Iio y) isOpen_Iio (nonempty_Iio y)
-    obtain ⟨_,above,b,rfl⟩ := dense.inter_open_nonempty (Ioi y) isOpen_Ioi (nonempty_Ioi y)
+    obtain ⟨_,below,a,rfl⟩ := dense.inter_open_nonempty (Iio y) isOpen_Iio nonempty_Iio
+    obtain ⟨_,above,b,rfl⟩ := dense.inter_open_nonempty (Ioi y) isOpen_Ioi nonempty_Ioi
     exact intermediate_value_univ a b regular ⟨le_of_lt below,le_of_lt above⟩
   let linePerm := Equiv.ofBijective onLine ⟨one,onto⟩
   apply continuous_sum_dom.mpr

@@ -17,8 +17,8 @@ abbrev HausdorffImpliesWeak := @p091_l06
 theorem example_4_5_11 [LocallyCompactSpace X] : T2Space X ↔ WeakDiagonal X := by
   letI : LocalGeneration X := examples_4_5_2_local
   letI : LocalGeneration (X × X) := example_4_5_7
-  exact ⟨fun _ => p091_l06, fun h => t2_iff_isClosed_diagonal.mpr
-    (h.2.preimage (pairContinuous continuous_fst continuous_snd))⟩
+  refine ⟨fun _ => p091_l06 (X := X), fun h => (t2_iff_isClosed_diagonal (X := X)).mpr ?_⟩
+  exact h.2.preimage (pairContinuous (X := X) (Y := X) (Z := X × X) continuous_fst continuous_snd)
 abbrev LocalWeakSeparation := @example_4_5_11
 
 theorem closedAgreement [LocalGeneration X] (hy : WeakDiagonal Y)
@@ -79,16 +79,18 @@ theorem theorem_4_5_12_c_subspace (hx : WeakDiagonal X) (M : Set X) :
   let i := fun x : KSpace M => (forgetK x).val
   have hi : Continuous i := continuous_subtype_val.comp continuousForget
   have inj : Function.Injective i := Subtype.val_injective.comp forgetK.injective
-  simpa only [inj.eq_iff] using closedAgreement hx (hi.comp firstContinuous) (hi.comp secondContinuous)
+  simpa only [Function.comp_apply, inj.eq_iff] using
+    closedAgreement hx (hi.comp firstContinuous) (hi.comp secondContinuous)
 abbrev WeakSubspaces := @theorem_4_5_12_c_subspace
 
 variable {J : Type u} {F : J → Type u} [∀ j, TopologicalSpace (F j)]
 
 theorem p091_l31 :
     {p : KProd (KSpace (∀ j, F j)) (KSpace (∀ j, F j)) | firstK p = secondK p} =
-      ⋂ j, {p | forgetK (firstK p) j = forgetK (secondK p) j} := by
+      ⋂ j, {p : KProd (KSpace (∀ j, F j)) (KSpace (∀ j, F j)) |
+        forgetK (firstK p) j = forgetK (secondK p) j} := by
   ext p
-  exact ⟨fun h => mem_iInter.mpr fun j => congrArg (fun x => forgetK x j) h,
+  exact ⟨fun h => mem_iInter.mpr fun j => congrArg (fun x : KSpace (∀ j, F j) => forgetK x j) h,
     fun h => forgetK.injective (funext (mem_iInter.mp h))⟩
 abbrev ProductDiagonalByProjection := @p091_l31
 
@@ -177,7 +179,13 @@ theorem theorem_4_5_12_e (h : ∀ j, WeakDiagonal (F j)) : WeakDiagonal (Σ j, F
         eq_empty_of_forall_notMem fun _ hp => he (congrArg Sigma.fst hp)
       rw [hem]
       exact isClosed_empty
-  simpa only [preimage_preimage, e.symm_comp_self, preimage_id] using hc.preimage e.continuous
+  have preimage : e ⁻¹' (e.symm ⁻¹' D) = D := by
+    ext p
+    change e.symm (e p) ∈ D ↔ p ∈ D
+    rw [e.symm_apply_apply]
+  change IsClosed D
+  rw [← preimage]
+  exact hc.preimage e.continuous
 abbrev WeakSums := @theorem_4_5_12_e
 
 end Laures.ABasicCourseInTopology.Chapter04

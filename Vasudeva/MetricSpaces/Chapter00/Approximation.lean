@@ -117,9 +117,9 @@ theorem p019_l49 (positive : 0 < n) :
     · filter_upwards [ae_restrict_mem measurableSet_Ioc] with t member
       exact pow_nonneg (sub_nonneg.mpr (squareBound (abs_le.mpr ⟨member.1.le, member.2⟩))) n
   have integralValue : (∫ t in -(1/r)..1/r, 1 - n * t ^ 2) = 4 / (3 * r) := by
-    rw [integral_sub intervalIntegrable_const
+    rw [intervalIntegral.integral_sub intervalIntegrable_const
       ((by fun_prop : Continuous (fun t : ℝ => (n : ℝ) * t ^ 2)).intervalIntegrable _ _),
-      integral_const, smul_eq_mul, integral_const_mul, integral_pow]
+      intervalIntegral.integral_const, smul_eq_mul, intervalIntegral.integral_const_mul, integral_pow]
     norm_num
     rw [← square]
     field_simp
@@ -154,7 +154,7 @@ theorem p020_l01 (positive : 0 < n) : (∫ t in (-1 : ℝ)..1, CompactKernel n t
       apply integral_congr
       rw [uIcc_of_le (by norm_num : (-1 : ℝ) ≤ 1)]
       exact fun t member => if_pos (abs_le.mpr member)
-    _ = 1 := by rw [integral_const_mul]; exact inv_mul_cancel₀ pos.ne'
+    _ = 1 := by rw [intervalIntegral.integral_const_mul]; exact inv_mul_cancel₀ pos.ne'
 abbrev KernelUnitMass := @p020_l01
 
 theorem equation_0_3_kernel (vanishes : ∀ s ∉ Ioo 0 1, f s = 0) (positive : 0 < n) (t : ℝ) :
@@ -202,9 +202,9 @@ private theorem momentPolynomial (n : ℕ) (f : ℝ → ℝ) (continuous : Conti
       (μ := volume) zero_le_one
     simp only [eval_sub, eval_add, eval_mul, eval_pow, eval_X, eval_one, eval_ofNat,
       first, second, third]
-    rw [← integral_const_mul, ← integral_const_mul, ← integral_add
-      (base.const_mul _) (linear.const_mul _), ← integral_sub
-      ((base.const_mul _).add (linear.const_mul _)) quadratic]
+    rw [← intervalIntegral.integral_const_mul, ← intervalIntegral.integral_const_mul,
+      ← intervalIntegral.integral_add (base.const_mul _) (linear.const_mul _),
+      ← intervalIntegral.integral_sub ((base.const_mul _).add (linear.const_mul _)) quadratic]
     apply integral_congr
     intro s _
     ring
@@ -215,13 +215,14 @@ theorem p020_l13 (continuous : ContinuousOn f (Icc 0 1))
   obtain ⟨P, formula⟩ := momentPolynomial n f continuous
   refine ⟨C (mass n)⁻¹ * P, ?_⟩
   intro t inside
-  rw [equation_0_3_kernel vanishes positive t, eval_mul, eval_C, formula, ← integral_const_mul]
+  rw [equation_0_3_kernel vanishes positive t, eval_mul, eval_C, formula,
+    ← intervalIntegral.integral_const_mul]
   apply integral_congr
   rw [uIcc_of_le zero_le_one]
   intro s member
   have bound : |t - s| ≤ 1 := abs_le.mpr (by
     constructor <;> linarith [inside.1, inside.2, member.1, member.2])
-  rw [CompactKernel, p019_l29, if_pos bound]
+  simp only [CompactKernel, p019_l29, if_pos bound]
   ring
 abbrev PolynomialOnUnitInterval := @p020_l13
 
@@ -234,7 +235,8 @@ theorem p020_l15_bound (continuous : ContinuousOn f (Icc 0 1))
   rintro _ ⟨t, rfl⟩
   by_cases inside : t ∈ Icc (0 : ℝ) 1
   · exact largest inside
-  · rw [vanishes t inside, abs_zero]
+  · change |f t| ≤ |f x|
+    rw [vanishes t inside, abs_zero]
     exact abs_nonneg _
 abbrev GlobalModulusMaximum := @p020_l15_bound
 
@@ -256,8 +258,8 @@ theorem p020_l15 (continuous : Continuous f) (positive : 0 < n) {M δ ε : ℝ}
   have translated : Continuous (fun s => f (t - s)) := continuous.comp (continuous_const.sub continuous_id)
   have identity : KernelAverage f n t - f t =
       ∫ s in (-1 : ℝ)..1, f (t-s) * CompactKernel n s - f t * CompactKernel n s := by
-    rw [integral_sub (kernel.continuousOn_mul translated.continuousOn) (kernel.const_mul _),
-      integral_const_mul, p020_l01 positive, mul_one]
+    rw [intervalIntegral.integral_sub (kernel.continuousOn_mul translated.continuousOn)
+      (kernel.const_mul _), intervalIntegral.integral_const_mul, p020_l01 positive, mul_one]
     rfl
   rw [identity, ← Real.norm_eq_abs]
   refine (intervalIntegral.norm_integral_le_of_norm_le (by norm_num) ?_ majorant).trans ?_
@@ -268,7 +270,7 @@ theorem p020_l15 (continuous : Continuous f) (positive : 0 < n) {M δ ε : ℝ}
       rw [CompactKernel, p019_l29, if_pos inside]
       exact mul_nonneg (inv_nonneg.mpr massPos.le) (pow_nonneg
         (sub_nonneg.mpr (squareBound inside)) _)
-    rw [← sub_mul, Real.norm_eq_abs, abs_mul, abs_of_nonneg weight]
+    simp only [← sub_mul, Real.norm_eq_abs, abs_mul, abs_of_nonneg weight]
     by_cases near : |s| < δ
     · have error := close (t-s) t (by simpa using near)
       exact le_add_of_le_of_nonneg (mul_le_mul_of_nonneg_right error.le weight) (by positivity)
@@ -276,8 +278,9 @@ theorem p020_l15 (continuous : Continuous f) (positive : 0 < n) {M δ ε : ℝ}
         linarith [abs_sub (f (t-s)) (f t), bound (t-s), bound t]
       exact le_add_of_nonneg_of_le (by positivity) (mul_le_mul error
         (equation_0_2 positive radius (le_of_not_gt near) inside).2 weight (by positivity))
-  · rw [integral_add scaled intervalIntegrable_const, integral_const_mul, p020_l01 positive,
-      integral_const, smul_eq_mul]
+  · rw [intervalIntegral.integral_add scaled intervalIntegrable_const,
+      intervalIntegral.integral_const_mul, p020_l01 positive, intervalIntegral.integral_const,
+      smul_eq_mul]
     unfold tail
     exact le_of_eq (by ring)
 abbrev KernelApproximationError := @p020_l15
@@ -287,12 +290,11 @@ theorem p020_l43 {δ : ℝ} (positive : 0 < δ) (small : δ < 1) :
   have lower : 0 ≤ 1 - δ ^ 2 := by nlinarith
   have upper : 1 - δ ^ 2 < 1 := by nlinarith
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
-    (tendsto_pow_const_mul_const_pow_of_lt_one 1 lower upper)
+    (tendsto_self_mul_const_pow_of_lt_one lower upper)
   · intro n
     exact mul_nonneg (Real.sqrt_nonneg _) (pow_nonneg lower n)
   · intro n
-    rw [pow_one]
-    apply mul_le_mul_of_nonneg_right _ (pow_nonneg lower _)
+    refine mul_le_mul_of_nonneg_right ?_ (pow_nonneg lower n)
     rw [Real.sqrt_le_self_iff]
     rcases Nat.eq_zero_or_pos n with zero | pos
     · exact Or.inl (by simp [zero])
@@ -345,6 +347,6 @@ theorem p020_l47_corrected {δ : ℝ} (radius : 0 < δ) (small : δ < 1) :
     _ = (Real.sqrt n)^2 * β := by ring
     _ = (n : ℝ) * β := by rw [Real.sq_sqrt (by positivity)]
     _ ≤ _ := by linarith
-abbrev CorrectedReciprocalBound := p020_l47_corrected
+abbrev CorrectedReciprocalBound := @p020_l47_corrected
 
 end Vasudeva.MetricSpaces.Chapter00

@@ -25,17 +25,17 @@ def p237_l25 : SSet.{u} where
     (ContinuousMap.prodMap ⟨_, stdSimplex.continuous_map restriction.unop.toOrderHom⟩
       (ContinuousMap.id Y))
   map_id degree := by
-    ext family pair : 2
+    refine ConcreteCategory.hom_ext _ _ fun family => ContinuousMap.ext fun pair => ?_
     exact congrArg family (Prod.ext (stdSimplex.map_id_apply _) rfl)
   map_comp first second := by
-    ext family pair : 2
+    refine ConcreteCategory.hom_ext _ _ fun family => ContinuousMap.ext fun pair => ?_
     exact congrArg family (Prod.ext (stdSimplex.map_comp_apply _ _ _).symm rfl)
 abbrev ParameterizedMappingSet := p237_l25
 
 def p237_l31_corrected [LocallyCompactSpace Y] :
     SingularFunctor.obj (TopCat.of C(Y,Z)) ≅ ParameterizedMappingSet Y Z :=
   NatIso.ofComponents (fun degree => (LocallyCompactParameters Y Z degree.unop.len).toIso)
-    (fun _ _ _ => by ext family pair : 2; rfl)
+    (fun {_ _} _ => ConcreteCategory.hom_ext _ _ fun _ => ContinuousMap.ext fun _ => rfl)
 abbrev SingularCompactOpenComparison := p237_l31_corrected
 
 theorem p237_l31_counterexample :

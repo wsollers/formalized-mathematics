@@ -161,12 +161,14 @@ theorem exercise_5_2_88 : IndiscreteTopology (ℝ ⧸ rationals) := by
     rintro _ ⟨t,rfl⟩
     have he : π x = π (x + (t : ℝ)) :=
       QuotientAddGroup.eq.mpr (by rw [neg_add_cancel_left]; exact ⟨t,rfl⟩)
-    exact he ▸ (show π x ∈ S from hq)
+    change π (x + (t : ℝ)) ∈ S
+    rw [← he]
+    exact hq
   refine ⟨top_unique (TopologicalSpace.le_def.mpr fun U hu =>
     (TopologicalSpace.isOpen_top_iff U).mpr ?_)⟩
   rcases Uᶜ.eq_empty_or_nonempty with he|he
-  · right; simpa using congrArg HasCompl.compl he
-  · left; simpa using congrArg HasCompl.compl (all _ hu.isClosed_compl he)
+  · right; exact Set.compl_empty_iff.mp he
+  · left; exact Set.compl_univ_iff.mp (all _ hu.isClosed_compl he)
 abbrev RationalQuotientIndiscrete := exercise_5_2_88
 
 theorem exercise_5_2_89 [ConnectedSpace H] : ConnectedSpace G ↔ ConnectedSpace (G ⧸ H) := by

@@ -137,8 +137,7 @@ private theorem minimaFromWellFounded {X : Type*} [LinearOrder X]
 
 theorem p284_l23 : ∃ order : LinearOrder ℝ, @WellOrderedByMinima ℝ order ∧ Uncountable ℝ := by
   let order := IsWellOrder.linearOrder (@WellOrderingRel ℝ)
-  exact ⟨order, @minimaFromWellFounded ℝ order
-    (inferInstanceAs (IsWellOrder ℝ WellOrderingRel)).wf, inferInstance⟩
+  exact ⟨order, @minimaFromWellFounded ℝ order WellOrderingRel.isWellOrder.wf, inferInstance⟩
 abbrev AnUncountableWellOrder := p284_l23
 
 theorem p284_l24 : Countable ℤ ∧ ¬WellOrderedByMinima ℤ :=
