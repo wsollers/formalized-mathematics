@@ -102,3 +102,16 @@ with other compatible encodings is still open. For HNN, identify the two
 embedded copies of the subgroup by an isomorphism; the book’s stable letter
 is inverse to Mathlib’s. Ordinary binary free products are treated as the
 case of trivial amalgamation, not a proof about arbitrary amalgams.
+
+## Chapter09 · Constructive universe and computation
+
+A partial map is a `PFun`; the pointed extension is exhibited on option
+models. `Nat.Partrec.Code` is a concrete, denumerable programming system
+for one input and one output; natural codes represent positive integers.
+The compiler is proved total and preserves the entire partial value, not
+just successful computations. Uniformity for arbitrary constructive worlds
+is a separate problem. Graph flags and vertices are disjoint sorts (tag by
+sum injections if a common ambient set is wanted). The flag permutation
+of a graph isomorphism is contravariant as printed. An orientation uses
+`Bool`, with true for input. The strict descent lemma is about vertex
+heights, not a construction of a continuous geometric realization.
