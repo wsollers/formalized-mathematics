@@ -1,1 +1,2 @@
 import Gallian.ContemporaryAbstractAlgebra.Chapter00.IntegersAndMappings
+import Gallian.ContemporaryAbstractAlgebra.Chapter01.SquareSymmetries
