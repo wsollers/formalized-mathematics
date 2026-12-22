@@ -80,3 +80,7 @@ The book starts with quadratic polynomials. Statements here concern their evalua
 ## 18 · ScalarRestriction
 
 For realification the carrier is unchanged. On the two real coordinates of a complexified space, conjugation reverses the second component. The textbook uses complex linearity in its first argument, whereas Mathlib uses linearity in the second; the displayed pairings reverse the arguments.
+
+## 19 · HermitianAdjoints
+
+The book pairing of `u,w` is `⟪w,u⟫_ℂ`. Adjoint statements here are about finite-dimensional linear maps, not unrestricted adjoints on incomplete spaces. The printed norm-recovery formula on PDF 494 needs a separate source check: its extracted right side is real while a complex pairing need not be.
