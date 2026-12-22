@@ -44,3 +44,11 @@ model of forcing or independence. Forcing conditions are ordered stronger
 below weaker; the family of ground-model subsets is an explicit parameter.
 In 5.1(III) the extraction shows equality rather than membership on the
 right. The substitution claim is left open rather than silently repaired.
+
+## Chapter04 · The continuum problem and constructible sets
+
+The `F` operations are on pure sets. The closure argument works for any
+family of unary and binary maps; it constructs a predicate on `ZFSet`, not
+a proof that this predicate is a small pure set. Bounded characterizations
+are proved in the ambient universe. No internal satisfaction, absoluteness,
+constructibility or relative consistency result is inferred from them.
