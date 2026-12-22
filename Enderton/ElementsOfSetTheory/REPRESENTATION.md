@@ -13,3 +13,11 @@ matching Halmos. `⊆` permits equality and is distinct from `∈`. A class
 is represented in the metalanguage by a predicate on `ZFSet`, without
 assuming that predicate is the extension of a set. The Russell argument
 does not need regularity.
+
+## Chapter02 · Axioms and operations
+
+Existence assertions are proved in the model `ZFSet`; separation is
+parametric in a property, not a derivability claim for a syntactic schema.
+`⋂₀ A` is used as an intersection satisfying the membership law only
+under `A.Nonempty`; Mathlib’s default at the empty family is not a
+universal set. Set difference is relative to its first operand.

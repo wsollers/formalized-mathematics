@@ -12,6 +12,7 @@ ambiguous. See [source](SOURCE.md), [representation](REPRESENTATION.md),
 | Module | PDF | Implemented | Referenced | Open | First unresolved source |
 |---|---:|---:|---:|---:|---|
 | Chapter01 | 11–26 | 13 | 1 | 19 | 11:16 `p011_l16` |
-| Total | 11–26 | 13 | 1 | 19 | 11:16 `p011_l16` |
+| Chapter02 | 27–44 | 39 | 0 | 47 | 35:26 `p035_l26` |
+| Total | 11–44 | 52 | 1 | 66 | 11:16 `p011_l16` |
 
-Next: PDF 27, Chapter02.
+Next: PDF 45, Chapter03.
