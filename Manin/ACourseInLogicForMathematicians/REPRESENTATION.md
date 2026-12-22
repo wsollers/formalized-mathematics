@@ -62,3 +62,17 @@ computability use Mathlib’s `Primcodable` machines; no equivalence with
 Manin’s inductive description syntax or proof of Church’s thesis is assumed.
 An indexed family is extended by empty fibers off its base, so the diagonal
 predicate includes only base points.
+
+## Chapter06 · Diophantine sets and algorithmic undecidability
+
+A code `n : ℕ` denotes the positive integer `n + 1`; the graph of a
+positive-valued function returns the value minus one. `Dioph` uses integer
+polynomial functions in the codes. Coordinates are indexed by a type; only
+finitely many enter a polynomial expression. In the positive-value theorem
+the output is an actual integer, not its code. For Pell’s sequence the
+library uses the actual argument and index and includes index zero;
+projection is over the unused first coordinate of a four-tuple. Claims
+at parameter one and polynomial continuation remain separate. Complexity
+is represented by its finite upper cuts; the empty cut family represents
+infinity. The comparison lemma is conditional on a class of families,
+without postulating a universal or optimal interpreter.
