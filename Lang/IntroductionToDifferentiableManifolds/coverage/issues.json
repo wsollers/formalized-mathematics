@@ -925,6 +925,30 @@
       "issue": "Promote fiberwise surjectivity to local split exactness."
     },
     {
+      "id": "p065_l08",
+      "pdf": [
+        65,
+        65
+      ],
+      "lines": [
+        8,
+        12
+      ],
+      "issue": "Establish contravariance of the continuous dual on linear maps and its regularity in bundle coordinates."
+    },
+    {
+      "id": "p065_l13",
+      "pdf": [
+        65,
+        65
+      ],
+      "lines": [
+        13,
+        20
+      ],
+      "issue": "Check contravariance in the argument space and covariance in the codomain of the alternating map functor."
+    },
+    {
       "id": "chapter03_theorem_4_1",
       "pdf": [
         65,
@@ -1609,6 +1633,18 @@
       "issue": "Construct the unique exterior product of decomposables."
     },
     {
+      "id": "p133_l34",
+      "pdf": [
+        133,
+        133
+      ],
+      "lines": [
+        34,
+        37
+      ],
+      "issue": "Identify the alternating product of multilinear forms with the exterior product of sections under the canonical isomorphism, including normalization."
+    },
+    {
       "id": "chapter05_example_plane",
       "pdf": [
         134,
@@ -1799,6 +1835,18 @@
         45
       ],
       "issue": "Validate the alternating block pairing and nondegeneracy."
+    },
+    {
+      "id": "p152_l52",
+      "pdf": [
+        152,
+        153
+      ],
+      "lines": [
+        52,
+        15
+      ],
+      "issue": "Construct a linear equivalence taking a given nondegenerate alternating two-form in even dimension to the standard block form by pullback."
     },
     {
       "id": "chapter05_example_constant",
@@ -2075,6 +2123,42 @@
         30
       ],
       "issue": "Prove the topological direct sum decomposition into symmetric and skew parts."
+    },
+    {
+      "id": "p176_l01",
+      "pdf": [
+        176,
+        176
+      ],
+      "lines": [
+        1,
+        9
+      ],
+      "issue": "Check the operator logarithm coefficients against the print and prove convergence in an explicit neighborhood of the identity."
+    },
+    {
+      "id": "p176_l09",
+      "pdf": [
+        176,
+        176
+      ],
+      "lines": [
+        9,
+        10
+      ],
+      "issue": "Prove the logarithm addition law for commuting operators on a common sufficiently small neighborhood where the product also lies in the chosen branch."
+    },
+    {
+      "id": "p176_l13",
+      "pdf": [
+        176,
+        176
+      ],
+      "lines": [
+        13,
+        16
+      ],
+      "issue": "Relate the radius of a scalar series to the corresponding operator series; smoothness inside the operator radius is separate."
     },
     {
       "id": "chapter07_proposition_2_2",
@@ -2389,6 +2473,42 @@
       "issue": "Relate sign of the coordinate determinant to orientation of the atlas."
     },
     {
+      "id": "p206_l25",
+      "pdf": [
+        206,
+        206
+      ],
+      "lines": [
+        25,
+        27
+      ],
+      "issue": "Build the opposite orientation of a connected oriented manifold and show distinctness, treating dimension zero under the atlas convention separately."
+    },
+    {
+      "id": "p206_l28_plane",
+      "pdf": [
+        206,
+        206
+      ],
+      "lines": [
+        28,
+        29
+      ],
+      "issue": "Verify nonorientability of the real projective plane by tracking the orientation of its double cover."
+    },
+    {
+      "id": "p206_l28_strip",
+      "pdf": [
+        206,
+        206
+      ],
+      "lines": [
+        28,
+        29
+      ],
+      "issue": "Verify nonorientability of the Möbius strip using orientation transport around the central circle."
+    },
+    {
       "id": "chapter08_lemma_4_1",
       "pdf": [
         209,
@@ -2675,6 +2795,18 @@
         23
       ],
       "issue": "Establish uniqueness and the converse for arbitrary nonzero top forms."
+    },
+    {
+      "id": "p234_l38",
+      "pdf": [
+        234,
+        234
+      ],
+      "lines": [
+        38,
+        39
+      ],
+      "issue": "Classify the normalized metric volume forms on a connected orientable manifold as the two possible global signs, distinguishing the empty case."
     },
     {
       "id": "chapter10_proposition_2_1",

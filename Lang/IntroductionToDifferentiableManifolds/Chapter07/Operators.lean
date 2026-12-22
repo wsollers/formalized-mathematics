@@ -1,3 +1,5 @@
+import Mathlib.Analysis.Calculus.ContDiff.Defs
+import Mathlib.Analysis.Analytic.ChangeOrigin
 import Mathlib.Analysis.Normed.Algebra.Exponential
 import Mathlib.Analysis.InnerProductSpace.Symmetric
 
@@ -30,5 +32,15 @@ theorem proposition_2_1_product {R : Type*} [NormedRing R] [NormedAlgebra ℚ R]
     (h : Commute A B) : NormedSpace.exp (A + B) = NormedSpace.exp A * NormedSpace.exp B :=
   NormedSpace.exp_add_of_commute h
 abbrev CommutingExponential := @proposition_2_1_product
+
+theorem p176_l12 {R : Type*} [NormedRing R] [NormedAlgebra ℝ R] [CompleteSpace R] :
+    ContDiff ℝ ⊤ (NormedSpace.exp : R → R) :=
+  contDiff_iff_contDiffAt.mpr fun x => (NormedSpace.exp_analytic (𝕂 := ℝ) x).contDiffAt
+abbrev SmoothOperatorExponential := @p176_l12
+
+theorem p176_l13_operator_series {R : Type*} [NormedAddCommGroup R] [NormedSpace ℝ R] [CompleteSpace R]
+    (p : FormalMultilinearSeries ℝ R R) : ContDiffOn ℝ ⊤ p.sum (Metric.eball 0 p.radius) :=
+  p.analyticOnNhd.contDiffOn_of_completeSpace
+abbrev SmoothOperatorSeries := @p176_l13_operator_series
 
 end Lang.IntroductionToDifferentiableManifolds.Chapter07

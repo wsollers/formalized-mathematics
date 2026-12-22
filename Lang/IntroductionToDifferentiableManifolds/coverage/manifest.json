@@ -2680,6 +2680,54 @@
     "issue": "Promote fiberwise surjectivity to local split exactness."
   },
   {
+    "id": "p065_l08",
+    "kind": "example",
+    "pdf": [
+      65,
+      65
+    ],
+    "printed": [
+      "52",
+      "52"
+    ],
+    "lines": [
+      8,
+      12
+    ],
+    "summary": "Establish contravariance of the continuous dual on linear maps and its regularity in bundle coordinates.",
+    "dependencies": [],
+    "file": "Chapter03/Tangent.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Establish contravariance of the continuous dual on linear maps and its regularity in bundle coordinates."
+  },
+  {
+    "id": "p065_l13",
+    "kind": "example",
+    "pdf": [
+      65,
+      65
+    ],
+    "printed": [
+      "52",
+      "52"
+    ],
+    "lines": [
+      13,
+      20
+    ],
+    "summary": "Check contravariance in the argument space and covariance in the codomain of the alternating map functor.",
+    "dependencies": [],
+    "file": "Chapter03/Tangent.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Check contravariance in the argument space and covariance in the codomain of the alternating map functor."
+  },
+  {
     "id": "chapter03_theorem_4_1",
     "kind": "theorem",
     "pdf": [
@@ -4301,6 +4349,30 @@
     "status": "referenced"
   },
   {
+    "id": "p133_l34",
+    "kind": "exercise",
+    "pdf": [
+      133,
+      133
+    ],
+    "printed": [
+      "120",
+      "120"
+    ],
+    "lines": [
+      34,
+      37
+    ],
+    "summary": "Identify the alternating product of multilinear forms with the exterior product of sections under the canonical isomorphism, including normalization.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Identify the alternating product of multilinear forms with the exterior product of sections under the canonical isomorphism, including normalization."
+  },
+  {
     "id": "chapter05_example_plane",
     "kind": "example",
     "pdf": [
@@ -4783,6 +4855,30 @@
     "mathlib": [],
     "status": "open",
     "issue": "Validate the alternating block pairing and nondegeneracy."
+  },
+  {
+    "id": "p152_l52",
+    "kind": "exercise",
+    "pdf": [
+      152,
+      153
+    ],
+    "printed": [
+      "139",
+      "140"
+    ],
+    "lines": [
+      52,
+      15
+    ],
+    "summary": "Construct a linear equivalence taking a given nondegenerate alternating two-form in even dimension to the standard block form by pullback.",
+    "dependencies": [],
+    "file": "Chapter05/LocalCalculus.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Construct a linear equivalence taking a given nondegenerate alternating two-form in even dimension to the standard block form by pullback."
   },
   {
     "id": "chapter05_example_constant",
@@ -5585,6 +5681,131 @@
     "alias": "CommutingExponential",
     "mathlib": [
       "NormedSpace.exp_add_of_commute"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p176_l01",
+    "kind": "claim",
+    "pdf": [
+      176,
+      176
+    ],
+    "printed": [
+      "163",
+      "163"
+    ],
+    "lines": [
+      1,
+      9
+    ],
+    "summary": "Check the operator logarithm coefficients against the print and prove convergence in an explicit neighborhood of the identity.",
+    "dependencies": [],
+    "file": "Chapter07/Operators.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Check the operator logarithm coefficients against the print and prove convergence in an explicit neighborhood of the identity."
+  },
+  {
+    "id": "p176_l09",
+    "kind": "claim",
+    "pdf": [
+      176,
+      176
+    ],
+    "printed": [
+      "163",
+      "163"
+    ],
+    "lines": [
+      9,
+      10
+    ],
+    "summary": "Prove the logarithm addition law for commuting operators on a common sufficiently small neighborhood where the product also lies in the chosen branch.",
+    "dependencies": [],
+    "file": "Chapter07/Operators.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove the logarithm addition law for commuting operators on a common sufficiently small neighborhood where the product also lies in the chosen branch."
+  },
+  {
+    "id": "p176_l12",
+    "kind": "exercise",
+    "pdf": [
+      176,
+      176
+    ],
+    "printed": [
+      "163",
+      "163"
+    ],
+    "lines": [
+      12,
+      13
+    ],
+    "summary": "Exponentiation on a complete real normed operator algebra is smooth at every point.",
+    "dependencies": [],
+    "file": "Chapter07/Operators.lean",
+    "declaration": "p176_l12",
+    "alias": "SmoothOperatorExponential",
+    "mathlib": [
+      "NormedSpace.exp_analytic",
+      "AnalyticAt.contDiffAt",
+      "contDiff_iff_contDiffAt"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p176_l13",
+    "kind": "claim",
+    "pdf": [
+      176,
+      176
+    ],
+    "printed": [
+      "163",
+      "163"
+    ],
+    "lines": [
+      13,
+      16
+    ],
+    "summary": "Relate the radius of a scalar series to the corresponding operator series; smoothness inside the operator radius is separate.",
+    "dependencies": [],
+    "file": "Chapter07/Operators.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Relate the radius of a scalar series to the corresponding operator series; smoothness inside the operator radius is separate."
+  },
+  {
+    "id": "p176_l13_operator_series",
+    "kind": "claim",
+    "pdf": [
+      176,
+      176
+    ],
+    "printed": [
+      "163",
+      "163"
+    ],
+    "lines": [
+      13,
+      16
+    ],
+    "summary": "The sum of a Banach-space power series is smooth throughout its open convergence ball.",
+    "dependencies": [],
+    "file": "Chapter07/Operators.lean",
+    "declaration": "p176_l13_operator_series",
+    "alias": "SmoothOperatorSeries",
+    "mathlib": [
+      "FormalMultilinearSeries.analyticOnNhd",
+      "AnalyticOnNhd.contDiffOn_of_completeSpace"
     ],
     "status": "implemented"
   },
@@ -6419,6 +6640,78 @@
     "issue": "Relate sign of the coordinate determinant to orientation of the atlas."
   },
   {
+    "id": "p206_l25",
+    "kind": "exercise",
+    "pdf": [
+      206,
+      206
+    ],
+    "printed": [
+      "193",
+      "193"
+    ],
+    "lines": [
+      25,
+      27
+    ],
+    "summary": "Build the opposite orientation of a connected oriented manifold and show distinctness, treating dimension zero under the atlas convention separately.",
+    "dependencies": [],
+    "file": "Chapter08/ChangeOfVariables.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Build the opposite orientation of a connected oriented manifold and show distinctness, treating dimension zero under the atlas convention separately."
+  },
+  {
+    "id": "p206_l28_plane",
+    "kind": "example",
+    "pdf": [
+      206,
+      206
+    ],
+    "printed": [
+      "193",
+      "193"
+    ],
+    "lines": [
+      28,
+      29
+    ],
+    "summary": "Verify nonorientability of the real projective plane by tracking the orientation of its double cover.",
+    "dependencies": [],
+    "file": "Chapter08/ChangeOfVariables.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Verify nonorientability of the real projective plane by tracking the orientation of its double cover."
+  },
+  {
+    "id": "p206_l28_strip",
+    "kind": "example",
+    "pdf": [
+      206,
+      206
+    ],
+    "printed": [
+      "193",
+      "193"
+    ],
+    "lines": [
+      28,
+      29
+    ],
+    "summary": "Verify nonorientability of the Möbius strip using orientation transport around the central circle.",
+    "dependencies": [],
+    "file": "Chapter08/ChangeOfVariables.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Verify nonorientability of the Möbius strip using orientation transport around the central circle."
+  },
+  {
     "id": "chapter08_lemma_4_1",
     "kind": "lemma",
     "pdf": [
@@ -7172,6 +7465,30 @@
       "Orientation.abs_volumeForm_apply_of_orthonormal"
     ],
     "status": "implemented"
+  },
+  {
+    "id": "p234_l38",
+    "kind": "exercise",
+    "pdf": [
+      234,
+      234
+    ],
+    "printed": [
+      "221",
+      "221"
+    ],
+    "lines": [
+      38,
+      39
+    ],
+    "summary": "Classify the normalized metric volume forms on a connected orientable manifold as the two possible global signs, distinguishing the empty case.",
+    "dependencies": [],
+    "file": "Chapter10/Volume.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Classify the normalized metric volume forms on a connected orientable manifold as the two possible global signs, distinguishing the empty case."
   },
   {
     "id": "chapter10_proposition_2_1",
