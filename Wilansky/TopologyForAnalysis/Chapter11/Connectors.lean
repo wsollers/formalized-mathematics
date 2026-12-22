@@ -150,7 +150,7 @@ abbrev ClosureByExpansions := @theorem_11_1_3 -- 224:32-48 Filter.HasBasis.biInt
 
 theorem theorem_11_1_4 : RegularSpace X ∧ (T0Space X ↔ T3Space X) ∧
     (T0Space X ↔ (𝓤 X).ker = diagonal X) :=
-  ⟨inferInstance,RegularSpace.t0Space_iff_t3Space,t0Space_iff_ker_uniformity⟩
+  ⟨inferInstance,RegularSpace.t3Space_iff_t0Space.symm,t0Space_iff_ker_uniformity⟩
 abbrev RegularityAndSeparation := @theorem_11_1_4 -- 225:14-31 t0Space_iff_ker_uniformity
 
 abbrev p225_l32 (X : Type*) [UniformSpace X] := T0Space X
@@ -179,8 +179,8 @@ theorem theorem_11_1_6 :
   apply hasBasis_self.mpr
   intro U member
   obtain ⟨V,⟨entourage,closed⟩,small⟩ := uniformity_hasBasis_closed.mem_iff.mp member
-  exact ⟨SetRel.symmetrize V,⟨symmetrize_mem_uniformity entourage,
-    closed.inter (closed.preimage continuous_swap),inferInstance⟩,
+  exact ⟨SetRel.symmetrize V, symmetrize_mem_uniformity entourage,
+    ⟨closed.inter (closed.preimage continuous_swap), inferInstance⟩,
     SetRel.symmetrize_subset_self.trans small⟩
 abbrev ClosedSymmetricBasis := @theorem_11_1_6 -- 226:20-36 uniformity_hasBasis_closed
 
