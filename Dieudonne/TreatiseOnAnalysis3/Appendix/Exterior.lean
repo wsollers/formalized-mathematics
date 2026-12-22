@@ -68,7 +68,7 @@ theorem p388_l10 {B : LinearMap.BilinForm R M} (h : B.IsAlt) (x : M) :
   intro y hy z hz
   obtain ⟨a, rfl⟩ := Submodule.mem_span_singleton.mp hy
   obtain ⟨b, rfl⟩ := Submodule.mem_span_singleton.mp hz
-  rw [map_smul, LinearMap.smul_apply, map_smul, h.self_eq_zero, smul_zero, smul_zero]
+  rw [map_smul, map_smul B, LinearMap.smul_apply, h.self_eq_zero, smul_zero, smul_zero]
 abbrev IsotropicLine := @p388_l10
 
 /-- A.16.4 · A linear automorphism preserving the specified form. -/

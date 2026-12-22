@@ -43,7 +43,7 @@ abbrev ProductSectionGraph := @p098_l25
 
 /-- 16.13.1 · Fiber-coordinate changes compose on triple overlaps, for a common model fiber. -/
 theorem p105_l24 [TopologicalSpace X] [TopologicalSpace B] [TopologicalSpace F] {π : X → B}
-    (u v w : Trivialization F π) {b : B} (hu : b ∈ u.baseSet) (hv : b ∈ v.baseSet) (x : F) :
+    (u v w : Bundle.Trivialization F π) {b : B} (hu : b ∈ u.baseSet) (hv : b ∈ v.baseSet) (x : F) :
     v.coordChange w b (u.coordChange v b x) = u.coordChange w b x :=
   u.coordChange_coordChange v w hu hv x
 abbrev TransitionCocycle := @p105_l24

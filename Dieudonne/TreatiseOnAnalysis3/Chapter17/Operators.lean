@@ -37,16 +37,16 @@ abbrev BracketSkew := @p322_l31_skew
 variable {p : ℕ} {r : WithTop ℕ∞}
 
 /-- 17.15.3(i) · Two exterior derivatives vanish in vector-space coordinates. -/
-theorem p332_l47 {ω : E → E [⋀^Fin p]→L[ℝ] ℝ} (h : ContDiff ℝ r ω) (hr : minSmoothness ℝ 2 ≤ r) :
-    extDeriv (extDeriv ω) = 0 := extDeriv_extDeriv h hr
+theorem p332_l47 {form : E → E [⋀^Fin p]→L[ℝ] ℝ} (h : ContDiff ℝ r form) (hr : minSmoothness ℝ 2 ≤ r) :
+    extDeriv (extDeriv form) = 0 := extDeriv_extDeriv h hr
 abbrev ExteriorSquareZero := @p332_l47
 
 /-- 17.15.3(ii) · The coordinate exterior derivative is natural under pullback. -/
 theorem p333_l05 {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {ω : F → F [⋀^Fin p]→L[ℝ] ℝ} {f : E → F} {x : E} (hω : DifferentiableAt ℝ ω (f x))
+    {form : F → F [⋀^Fin p]→L[ℝ] ℝ} {f : E → F} {x : E} (hForm : DifferentiableAt ℝ form (f x))
     (hf : ContDiffAt ℝ r f x) (hr : minSmoothness ℝ 2 ≤ r) :
-    extDeriv (fun y => (ω (f y)).compContinuousLinearMap (fderiv ℝ f y)) x =
-      (extDeriv ω (f x)).compContinuousLinearMap (fderiv ℝ f x) := extDeriv_pullback hω hf hr
+    extDeriv (fun y => (form (f y)).compContinuousLinearMap (fderiv ℝ f y)) x =
+      (extDeriv form (f x)).compContinuousLinearMap (fderiv ℝ f x) := extDeriv_pullback hForm hf hr
 abbrev PullbackCommutes := @p333_l05
 
 end Dieudonne.TreatiseOnAnalysis3.Chapter17
