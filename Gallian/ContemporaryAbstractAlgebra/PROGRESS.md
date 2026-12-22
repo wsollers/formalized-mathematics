@@ -40,5 +40,6 @@ last chapter of each block. Imports are collected in the book root.
 | 25 | [Finite simple groups](Chapter25/SimpleGroups.lean) | 435–447 | 6 | 0 | 37 |
 | 26 | [Generators and relations](Chapter26/WordsAndPresentations.lean) | 452–465 | 8 | 4 | 43 |
 | 27 | [Symmetry groups](Chapter27/Isometries.lean) | 468–474 | 6 | 1 | 27 |
-Total: 300 | 79 | 2036 (implemented, referenced, open).
-Next: chapter 28, PDF 476.
+| 28 | [Frieze and crystallographic groups](Chapter28/StripActions.lean) | 476–496 | 12 | 0 | 40 |
+Total: 312 | 79 | 2076 (implemented, referenced, open).
+Next: chapter 29, PDF 502.
