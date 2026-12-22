@@ -61,3 +61,12 @@ continuous alternating maps and the signed deletion convention for `extDeriv`.
 Exactness includes a sufficiently regular primitive and is formulated in
 positive degree. PDF 508:19–26 supplies a corrected diagram, volume reference
 and cross-product problem.
+
+## Chapter08 · Integration, chains and cohomology
+
+The interval formula uses `IntervalIntegrable`, not an unproved identity with
+all tagged sums. The chain group is the finitely supported integer module on
+a given type of cubes. Signs follow the source, including the augmentation in
+dimension zero. The cohomology layer is algebraic: take the input vector space
+to be the closed forms, and the submodule to be boundaries from the correct
+support class. PDF 508:27 requires adjacent overlaps in Problem 20.

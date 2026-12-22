@@ -14,3 +14,5 @@ import Spivak.DifferentialGeometry1.Chapter06.Related
 import Spivak.DifferentialGeometry1.Chapter06.Leaves
 import Spivak.DifferentialGeometry1.Chapter07.Alternation
 import Spivak.DifferentialGeometry1.Chapter07.Forms
+import Spivak.DifferentialGeometry1.Chapter08.Cubes
+import Spivak.DifferentialGeometry1.Chapter08.Cohomology
