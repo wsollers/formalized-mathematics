@@ -29,5 +29,6 @@ last chapter of each block. Imports are collected in the book root.
 | 14 | [Ideals and factor rings](Chapter14/Ideals.lean) | 277–294 | 9 | 2 | 144 |
 | 15 | [Ring homomorphisms](Chapter15/MapsAndFractions.lean) | 295–306 | 14 | 2 | 91 |
 | 16 | [Polynomial rings](Chapter16/PolynomialDivision.lean) | 308–318 | 8 | 2 | 55 |
-Total: 208 | 46 | 1486 (implemented, referenced, open).
-Next: chapter 17, PDF 320.
+| 17 | [Factorization of polynomials](Chapter17/Irreducibility.lean) | 320–335 | 6 | 3 | 71 |
+Total: 214 | 49 | 1557 (implemented, referenced, open).
+Next: chapter 18, PDF 337.
