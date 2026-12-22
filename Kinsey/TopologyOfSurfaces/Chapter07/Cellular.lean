@@ -97,8 +97,10 @@ theorem p158_l07 {Z : Type} [TopologicalSpace Z] (K : Cells I X) (L : Cells J Y)
     (hf : definition_7_1_b K L f r) (hg : definition_7_1_b L M g s) :
     definition_7_1_b K M (g ∘ f) (r.thenMap s) := by
   refine ⟨hg.1.comp hf.1,fun i => ?_⟩
-  rw [← image_image,hf.2]
-  exact hg.2 _
+  calc
+    (g ∘ f) '' K.core i = g '' (f '' K.core i) := (image_image g f (K.core i)).symm
+    _ = g '' L.core (r.dest i) := by rw [hf.2 i]
+    _ = M.core ((r.thenMap s).dest i) := hg.2 (r.dest i)
 abbrev CompositeCellImages := @p158_l07
 
 theorem theorem_7_5 (r : Route d e) (s : Route e a) (k : ℕ) :

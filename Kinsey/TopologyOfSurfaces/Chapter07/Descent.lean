@@ -98,13 +98,15 @@ structure System where
 
 attribute [instance] System.group
 
+private def windowBoundary (S : System) : ∀ k : ℕ, S.C k →ₗ[ℤ] S.C (k-1)
+  | 0 => 0
+  | n+1 => S.d n
+
 def System.window (S : System) (k : ℕ) : Window where
   U := S.C (k+1)
   C := S.C k
   L := S.C (k-1)
-  d := match k with
-    | 0 => 0
-    | n+1 => S.d n
+  d := windowBoundary S k
   b := S.d k
   square := by cases k with
     | zero => intro x; rfl

@@ -169,7 +169,7 @@ theorem exercise_7_4_cells (s t : Set unitInterval) (ht : t.Nonempty) :
   refine ⟨?_,?_,?_⟩
   · rw [image_image]
     change (loopMap ∘ Prod.fst) '' (s ×ˢ t) = _
-    rw [← image_image]
+    refine (image_image loopMap Prod.fst (s ×ˢ t)).symm.trans ?_
     ext z
     exact ⟨fun ⟨x,⟨p,hp,e⟩,h⟩ => ⟨x,e ▸ hp.1,h⟩,fun ⟨x,hx,h⟩ =>
       ⟨x,⟨(x,ht.some),⟨hx,ht.some_mem⟩,rfl⟩,h⟩⟩
