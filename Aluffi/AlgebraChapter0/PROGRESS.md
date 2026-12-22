@@ -11,6 +11,7 @@ is claimed for an open item. See [the ledger](coverage/manifest.json) and
 | Chapter | PDF | Module | Implemented | Referenced | Open |
 |---|---:|---|---:|---:|---:|
 | I | 24–63 | [FunctionsAndMorphisms](Chapter01/FunctionsAndMorphisms.lean) | 16 | 3 | 84 |
-| **Total** | |  | 16 | 3 | 84 |
+| II | 64–141 | [GroupOrders](Chapter02/GroupOrders.lean) | 17 | 0 | 291 |
+| **Total** | |  | 33 | 3 | 375 |
 
-Next: chapter II, PDF 64.
+Next: chapter III, PDF 142.

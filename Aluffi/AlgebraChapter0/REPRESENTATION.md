@@ -12,3 +12,7 @@ universe or representation need a comparison before using a stronger statement.
 ## I · FunctionsAndMorphisms
 
 Sets as objects become types, not a single universal set. `Equivalence` concerns a supplied relation; `Quotient` has the same equality rule as the class presentation. The nonempty-source assumption for extending an inverse off the image is kept in Proposition 2.1. For arbitrary categories `f ≫ g` reads as the book’s composition in reverse written order. Hom universes and object universes need not agree.
+
+## II · GroupOrders
+
+A multiplicative `Group` need not be commutative or finite. `orderOf` is zero for infinite order; `IsOfFinOrder` is therefore separate from the order function. Proposition 1.13 has an undefined lcm quotient at exponent zero. Its gcd version is meaningful there, so it is proved separately. Morphisms are bundled monoid homomorphisms; `⧸` on a normal subgroup gives the group quotient.
