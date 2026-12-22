@@ -115,3 +115,20 @@ sum injections if a common ambient set is wanted). The flag permutation
 of a graph isomorphism is contravariant as printed. An orientation uses
 `Bool`, with true for input. The strict descent lemma is about vertex
 heights, not a construction of a continuous geometric realization.
+
+## Chapter10 · Model theory
+
+`Language.Theory` is any set of sentences; the book’s theory in §3.1
+additionally requires satisfiability and closure. A complete satisfiable
+sentence set in the membership sense is `Theory.IsMaximal`, not merely
+`Theory.IsComplete`. Consequence is semantic in this chapter. We use
+nonempty bundled models, and keep symbols and model carriers in one universe
+for cardinal comparisons. Formula instances in Exercise 2.4 are evaluated
+under arbitrary assignments: the arguments already denote values of the
+closed terms. For §1.2 equality is among the reflected atoms. §1.4(ii) has
+the source and target assignments exchanged in print. §1.6 uses precisely
+a binary addition symbol, no parameters, and the automorphism of negation.
+Types are sets of formulas rather than sets of sentences with names.
+The misspelled reference to §4.6 on PDF 354 is not its heading; the actual
+section begins on PDF 358. The definition of principal filter on PDF 343
+omits a restriction on the proposed generator and is not used here.

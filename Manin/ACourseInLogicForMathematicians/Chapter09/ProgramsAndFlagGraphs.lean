@@ -65,7 +65,7 @@ theorem item_9_3_3_nat : item_9_3_2_b Code.eval := by
 abbrev UniversalInterpreter := @item_9_3_3_nat
 
 theorem item_9_3_4 : Primrec₂ Code.comp ∧ ∀ p q, Code.eval (Code.comp p q) = (Code.eval p).comp (Code.eval q) :=
-  ⟨Code.primrec₂_comp, fun _ _ => by funext n; rw [Code.eval]; rfl⟩
+  ⟨Code.primrec₂_comp, fun _ _ => by funext n; simp only [Code.eval, PFun.comp_apply, Part.bind_eq_bind]⟩
 abbrev CompileComposition := @item_9_3_4
 
 theorem item_9_3_4_syntax : Code.comp (Code.comp .zero .zero) .zero ≠ Code.comp .zero (Code.comp .zero .zero) ∧

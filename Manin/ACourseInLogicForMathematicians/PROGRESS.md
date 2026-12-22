@@ -21,6 +21,7 @@ ambiguous. See [source](SOURCE.md), [representation](REPRESENTATION.md),
 | Chapter07 | 244–270 | 19 | 1 | 80 | 244:4 `item_7_1_1` |
 | Chapter08 | 271–292 | 16 | 3 | 64 | 271:46 `item_8_1_2` |
 | Chapter09 | 293–336 | 25 | 1 | 90 | 293:4 `item_9_1_1` |
-| Total | 17–336 | 153 | 14 | 641 | 18:5 `item_1_1_2` |
+| Chapter10 | 337–383 | 37 | 9 | 143 | 338:25 `item_10_1_4_ii` |
+| Total | 17–383 | 190 | 23 | 784 | 18:5 `item_1_1_2` |
 
-Next: PDF 337, Chapter10.
+Next: return to the first unresolved locator in each chapter and audit remaining source coverage.
