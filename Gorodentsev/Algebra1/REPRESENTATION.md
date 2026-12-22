@@ -1,0 +1,14 @@
+# Reading the Lean statements
+
+The namespace `Gorodentsev.Algebra1.ChapterNN` records the chapter. The source ID is
+the declaration name; each PascalCase name is a direct abbreviation. Types model
+ambient sets, `Set` models subsets, `⊆` permits equality, and `Equiv` bundles an
+invertible function. Cardinality and dimension hypotheses are separate from the
+choice of index type. Mathlib class instances carry the operations and their laws;
+reusing a definition does not count as a proof of its consequences. Source and
+library dependencies are listed separately. Definitions living in a different
+universe or representation need a comparison before using a stronger statement.
+
+## 1 · FiniteMaps
+
+Subset counts use `Set X`; inverse claims distinguish `Function.LeftInverse` from `Function.RightInverse`. Lemma 1.1 as printed omits a nonempty-domain hypothesis: the empty-to-singleton map is a counterexample. The corrected implication and obstruction are separate from the open original. Chain completeness is not a complete lattice.
