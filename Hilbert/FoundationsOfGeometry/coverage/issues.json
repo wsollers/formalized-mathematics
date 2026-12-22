@@ -65,6 +65,22 @@
     {"id":"theorem_30","pdf":[51,51],"lines":[5,7],"issue":"The converse and geometric well-definedness are missing.","partial":"theorem_30_forward"},
     {"id":"p051_l08","pdf":[51,51],"lines":[8,10],"issue":"Need rectangle measure under dissection."},
     {"id":"theorem_31","pdf":[51,51],"lines":[11,14],"issue":"The omitted piece must have positive measure and the reassembly must preserve it.","partial":"theorem_31_measure"},
-    {"id":"p051_l27","pdf":[51,52],"lines":[27,5],"issue":"Need a positive-area subdivision of the remainder."}
+    {"id":"p051_l27","pdf":[51,52],"lines":[27,5],"issue":"Need a positive-area subdivision of the remainder."},
+    {"id":"theorem_32","pdf":[53,53],"lines":[17,26],"issue":"The coordinate calculation lacks the synthetic derivation of a common affine ratio from the side hypotheses.","partial":"theorem_32_center"},
+    {"id":"p054_l05","pdf":[54,54],"lines":[5,32],"issue":"Need the spatial incidence proof."},
+    {"id":"theorem_33","pdf":[55,55],"lines":[5,10],"issue":"Missing ellipse modification, incidence and congruence checks and failing triangles."},
+    {"id":"p055_l33","pdf":[55,55],"lines":[33,45],"issue":"Need the ellipse tangency calculation and bound on the intercepted coordinate."},
+    {"id":"p056_l02","pdf":[56,57],"lines":[2,7],"issue":"The piecewise arcs and the boundary conventions are not constructed."},
+    {"id":"p058_l06","pdf":[58,60],"lines":[6,5],"issue":"Construct and identify projections between the two axes."},
+    {"id":"p060_l06","pdf":[60,61],"lines":[6,17],"issue":"Missing auxiliary parallels and perspective triangles."},
+    {"id":"p061_l18","pdf":[61,66],"lines":[18,9],"issue":"Missing the two projection arguments; ring laws cannot substitute for them."},
+    {"id":"p066_l18","pdf":[66,66],"lines":[18,23],"issue":"Need unique intersection of coordinate parallels."},
+    {"id":"theorem_34","pdf":[66,66],"lines":[24,31],"issue":"The two normal forms are available, but the geometry-to-equation correspondence is missing.","partial":"p068_l17"},
+    {"id":"p068_l25","pdf":[68,68],"lines":[25,30],"issue":"An explicit noncentral coefficient and noncollinear witnesses are needed."},
+    {"id":"p069_l02","pdf":[69,69],"lines":[2,29],"issue":"Derive the order comparisons and compatibility geometrically."},
+    {"id":"p070_l11","pdf":[70,70],"lines":[11,17],"issue":"Need the quotient of pairs of independent plane equations by common locus."},
+    {"id":"p070_l18","pdf":[70,71],"lines":[18,33],"issue":"Coordinate elimination, order compatibility and Pasch still need proofs."},
+    {"id":"theorem_35","pdf":[72,72],"lines":[15,18],"issue":"Recovering equations on the section does not prove existence of the whole model.","partial":"p072_l08"},
+    {"id":"p072_l21","pdf":[72,72],"lines":[21,26],"issue":"Need incidence and order for flats of each dimension."}
   ]
 }

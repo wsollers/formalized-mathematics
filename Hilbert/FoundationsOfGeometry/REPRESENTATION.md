@@ -50,3 +50,11 @@ does not assume cancellation. Equal content uses a shared supplement.
 Cancellation is valid in the target of an additive real measure. Neither
 well-definedness under arbitrary refinements nor injectivity on content
 classes is inferred from the common-altitude fan calculation.
+
+## V. Desargues and left coordinates
+
+`DivisionRing` deliberately does not grant commutative multiplication.
+The affine calculation starts with a common scale and translation; it is
+not the deduction of this representation from incidence alone. In §27 the
+vertical case is separate. In §29 simultaneous left scaling preserves both
+the nonzero normal and the zero locus; right multiplication was not used.
