@@ -34,3 +34,12 @@ fixed metatheoretic universe (arbitrary `Type u`). The compactness records
 for sentences do not assert compactness of arbitrary open formulas.
 `Generated` takes both the premises and logical basis as parameters;
 its induction principle is not a soundness or completeness theorem.
+
+## Chapter03 · Undecidability
+
+`ComputablePred` and `REPred` concern encoded inputs, not Lean’s
+`Decidable` instance. A program is a `Nat.Partrec.Code`; a halting event
+is the domain predicate of its partial evaluation. Rice is stated for
+extensional sets of program indices. These statements concern Mathlib’s
+numbering, not a proof that the book’s syntax numbering agrees with it.
+The arithmetical representation theorems are tracked separately.
