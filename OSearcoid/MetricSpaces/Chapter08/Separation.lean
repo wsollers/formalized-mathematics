@@ -30,7 +30,7 @@ theorem p147_l10 :
     intro countable
     have empty := exercise_3_12_interior countable
     rw [interior_Ici] at empty
-    exact (nonempty_Ioi _).ne_empty empty
+    exact (nonempty_Ioi : (Ioi (1 : ℝ)).Nonempty).ne_empty empty
   letI := exceptionalPointTopology
   constructor
   · intro x a limit
@@ -44,9 +44,9 @@ theorem p147_l10 :
     by_contra distinct
     exact member ⟨mem_range_self _, distinct⟩
   intro continuous
-  have opened : IsOpen (Iio (1:ℝ)) := continuous.isOpen_preimage _ usual
+  have opened : IsOpen (Iio (1:ℝ)) := continuous_def.mp continuous _ usual
   change (0:ℝ) ∈ Iio 1 → (Iio (1:ℝ))ᶜ.Countable at opened
-  exact many (by simpa using opened zero_lt_one)
+  exact many (by simpa using opened (mem_Iio.mpr zero_lt_one))
 abbrev SequenceTestsCanMissDiscontinuityOutsideMetricSpaces := p147_l10
 
 theorem question_8_3_8 (z : X) : Continuous (PointFunction z) :=
@@ -76,7 +76,7 @@ theorem exercise_8_6 (closed : IsClosed A) : Continuous (fun x => PointDistance 
 abbrev ExtendedDistanceToAClosedSetIsContinuous := @exercise_8_6
 
 theorem exercise_8_6_real (inhabited : A.Nonempty) (closed : IsClosed A) :
-    Continuous (fun x => infDist x A) := continuous_infDist_pt
+    Continuous (fun x => infDist x A) := continuous_infDist_pt A
 abbrev RealDistanceToANonemptyClosedSetIsContinuous := @exercise_8_6_real
 
 def separator (A B : Set X) (x : X) := infDist x B / (infDist x A + infDist x B)
@@ -93,7 +93,7 @@ theorem p152_l09 (x : X) : 0 < infDist x A + infDist x B := by
   exact add_pos_of_pos_of_nonneg ((left.notMem_iff_infDist_pos hasA).mp member) infDist_nonneg
 
 theorem example_8_3_12 : Continuous (separator A B) :=
-  continuous_infDist_pt.div (continuous_infDist_pt.add continuous_infDist_pt)
+  (continuous_infDist_pt B).div ((continuous_infDist_pt A).add (continuous_infDist_pt B))
     fun x => (p152_l09 left right hasA hasB apart x).ne'
 
 theorem p152_l20 (x : X) : (x ∈ A → separator A B x = 1) ∧
@@ -126,7 +126,8 @@ theorem p152_l22 :
   dsimp only
   rw [upper, lower]
   exact ⟨isOpen_Ioi.preimage continuous, isOpen_Iio.preimage continuous,
-    disjoint_left.mpr fun _ above below => lt_asymm above below,
+    disjoint_left.mpr fun x above below => lt_asymm
+      (show 1/2 < separator A B x from above) (show separator A B x < 1/2 from below),
     fun x inside => by norm_num [(values x).1 inside],
     fun x inside => by norm_num [(values x).2.1 inside]⟩
 

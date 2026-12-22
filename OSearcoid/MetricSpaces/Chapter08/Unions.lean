@@ -66,8 +66,11 @@ theorem p156_l21 : ContinuousOn quadrantValue upperHalf ∧
   constructor
   · exact (continuous_const.max Complex.continuous_re.neg).continuousOn.congr
       fun z member => if_pos member
-  apply (continuous_const.max Complex.continuous_im.neg).continuousOn.congr
+  have lowerFormula : Continuous (fun z : ℂ => max 0 (-z.im)) :=
+    continuous_const.max Complex.continuous_im.neg
+  apply lowerFormula.continuousOn.congr
   intro z member
+  change quadrantValue z = max 0 (-z.im)
   unfold quadrantValue
   split
   · next upper =>

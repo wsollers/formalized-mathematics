@@ -126,7 +126,8 @@ theorem p144_l50_counterexample : ¬ AntitoneOn
     (p145_l14 isometry_id positive ⟨ε, by simp [Real.dist_eq, abs_of_pos positive]⟩).csSup_eq
   have bad := reverse (show (1 : ℝ) ∈ Ioi 0 from mem_Ioi.mpr zero_lt_one)
     (show (2 : ℝ) ∈ Ioi 0 by norm_num) (by norm_num)
-  rw [identity _ zero_lt_one, identity _ (by norm_num)] at bad
+  change sSup (GoodRadii (id : ℝ → ℝ) 0 2) ≤ sSup (GoodRadii (id : ℝ → ℝ) 0 1) at bad
+  rw [identity 1 zero_lt_one, identity 2 (by norm_num)] at bad
   norm_num at bad
 abbrev IdentityRadiiRefuteReversedMonotonicity := p144_l50_counterexample
 

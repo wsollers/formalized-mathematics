@@ -63,7 +63,7 @@ theorem theorem_8_2_2 (member : z ∈ S) : ContinuousWithinAt f S z ↔
 abbrev LocalContinuityByIsolationOrPuncturedLimit := @theorem_8_2_2
 
 theorem exercise_8_4 (isolated : z ∈ IsolatedPoints univ) (f : X → Y) : ContinuousAt f z :=
-  continuousWithinAt_univ.mp ((theorem_8_2_2 (mem_univ _)).mpr (.inl isolated))
+  (continuousWithinAt_univ f z).mp ((theorem_8_2_2 (mem_univ _)).mpr (.inl isolated))
 abbrev IsolatedPointsRequireNoFunctionHypotheses := @exercise_8_4
 
 theorem p146_l10 : PuncturedLimit (fun x : ℝ => if x = 1 then 1 / 4 else x ^ 2)
@@ -72,8 +72,8 @@ theorem p146_l10 : PuncturedLimit (fun x : ℝ => if x = 1 then 1 / 4 else x ^ 2
     accPt_principal_iff_nhdsWithin, ← compl_eq_univ_sdiff]
   refine ⟨inferInstance, ?_⟩
   have limit : Tendsto (fun x : ℝ => x ^ 2) (𝓝[≠] 1) (𝓝 1) := by
-    simpa using ((continuous_id.pow 2 : Continuous (fun x : ℝ => x ^ 2)).continuousWithinAt
-      (x := 1) (s := {1}ᶜ)).tendsto
+    have square : Continuous (fun x : ℝ => x ^ 2) := continuous_id.pow 2
+    simpa using (square.continuousWithinAt (x := 1) (s := {1}ᶜ)).tendsto
   apply limit.congr'
   filter_upwards [self_mem_nhdsWithin] with x (different : x ≠ 1)
   simp [different]
@@ -150,8 +150,8 @@ theorem example_8_2_4 (value : ℝ) :
           simpa [ray] using (continuous.continuousWithinAt (x := 0) (s := {0}ᶜ)).tendsto
         filter_upwards [self_mem_nhdsWithin] with t (nonzero : t ≠ 0)
         intro equality
-        exact nonzero (by simpa [ray] using congrArg (fun p : Plane => p 0)
-          (show ray t = 0 from equality))
+        have first := congrArg (fun p : Plane => p 0) (show ray t = 0 from equality)
+        exact nonzero (by simpa [ray] using first)
       apply tendsto_nhds_unique (limit.comp approaches)
       apply tendsto_const_nhds.congr'
       filter_upwards [self_mem_nhdsWithin] with t (nonzero : t ≠ 0)
@@ -170,12 +170,14 @@ theorem exercise_8_2 {x : ℝ} (positive : 0 < x) :
   · intro failure
     by_contra notInteger
     have lower := (Int.floor_le x).lt_of_ne (fun equality => notInteger ⟨_, equality.symm⟩)
-    exact failure ((Int.continuousOn_floor ⌊x⌋).continuousAt
+    exact failure ((continuousOn_floor (α := ℝ) ⌊x⌋).continuousAt
       (mem_of_superset (Ioo_mem_nhds lower (Int.lt_floor_add_one x)) Ioo_subset_Ico_self))
   rintro ⟨n, rfl⟩ continuous
   have impossible := tendsto_nhds_unique
-    (continuous.continuousWithinAt (s := Iio (n : ℝ))).tendsto (Int.tendsto_floor_left' n)
-  simp at impossible
+    (continuous.continuousWithinAt (s := Iio (n : ℝ))).tendsto (tendsto_floor_left' (α := ℝ) n)
+  change (⌊(n : ℝ)⌋ : ℝ) = (n : ℝ) - 1 at impossible
+  rw [Int.floor_intCast] at impossible
+  linarith
 abbrev FloorJumpsExactlyAtPositiveIntegers := @exercise_8_2
 
 end OSearcoid.MetricSpaces.Chapter08

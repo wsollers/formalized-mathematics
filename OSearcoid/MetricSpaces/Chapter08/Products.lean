@@ -18,14 +18,20 @@ def intoMetric {D : Type*} (space : MetricSpace D) (f : Y → D) :=
   letI := space
   Continuous f
 
-theorem changeDomain {D : Type*} [MetricSpace D] {space : MetricSpace D}
-    (same : MetricTopology space = {U | IsOpen U}) {f : D → Y} (continuous : Continuous f) :
+private theorem transferDomain {D : Type*} {topology : TopologicalSpace D} {space : MetricSpace D}
+    (same : MetricTopology space = {U | @IsOpen D topology U}) {f : D → Y}
+    (continuous : @Continuous D Y topology inferInstance f) :
     fromMetric space f := by
   apply continuous_def.mpr
   intro V opened
   change f ⁻¹' V ∈ MetricTopology space
   rw [same]
-  exact opened.preimage continuous
+  exact continuous_def.mp continuous V opened
+
+theorem changeDomain {D : Type*} [MetricSpace D] {space : MetricSpace D}
+    (same : MetricTopology space = {U | IsOpen U}) {f : D → Y} (continuous : Continuous f) :
+    fromMetric space f :=
+  transferDomain same continuous
 
 section Pairs
 variable {space : MetricSpace (X × Y)}
@@ -33,7 +39,7 @@ variable {space : MetricSpace (X × Y)}
 theorem question_8_3_9 {metric : MetricSpace (X × X)}
     (product : MetricTopology metric = {U | IsOpen U}) :
     fromMetric metric (fun p => dist p.1 p.2) :=
-  changeDomain product (continuous_fst.dist continuous_snd)
+  transferDomain product (continuous_fst.dist continuous_snd)
 abbrev DistanceIsContinuousForEveryProductMetric := @question_8_3_9
 
 theorem p150_l38 (x y a b : X) :
@@ -46,8 +52,8 @@ abbrev DistanceErrorBoundedByCoordinateErrors := @p150_l38
 theorem question_8_3_10 {metric : MetricSpace (ℝ × ℝ)}
     (product : MetricTopology metric = {U | IsOpen U}) :
     fromMetric metric (fun p => p.1 + p.2) ∧ fromMetric metric (fun p => p.1 * p.2) :=
-  ⟨changeDomain product (continuous_fst.add continuous_snd),
-    changeDomain product (continuous_fst.mul continuous_snd)⟩
+  ⟨transferDomain product (continuous_fst.add continuous_snd),
+    transferDomain product (continuous_fst.mul continuous_snd)⟩
 abbrev RealSumAndProductContinuousInAnyProductMetric := @question_8_3_10
 
 theorem p151_l04 (x y a b : ℝ) : |x + y - (a + b)| ≤ |x-a| + |y-b| := by
@@ -56,7 +62,7 @@ theorem p151_l04 (x y a b : ℝ) : |x + y - (a + b)| ≤ |x-a| + |y-b| := by
 abbrev SumErrorEstimate := p151_l04
 
 theorem p151_l06 (x y a b : ℝ) :
-    |x*y-a*b| ≤ |x-a|*|b| + |y-b|*|a| + |x-a|*|y-b| := by
+    |x*y-a*b| ≤ |x-a| * |b| + |y-b| * |a| + |x-a| * |y-b| := by
   rw [show x*y-a*b = (x-a)*b + (y-b)*a + (x-a)*(y-b) by ring]
   exact (abs_add_le _ _).trans (add_le_add
     ((abs_add_le _ _).trans_eq (by rw [abs_mul, abs_mul])) (abs_mul _ _).le)
@@ -65,36 +71,31 @@ abbrev ProductErrorIncludingTheMixedIncrement := p151_l06
 theorem exercise_8_12_add {metric : MetricSpace (ℂ × ℂ)}
     (product : MetricTopology metric = {U | IsOpen U}) :
     fromMetric metric (fun p => p.1 + p.2) :=
-  changeDomain product (continuous_fst.add continuous_snd)
+  transferDomain product (continuous_fst.add continuous_snd)
 abbrev ContinuousComplexAdditionForEveryProductMetric := @exercise_8_12_add
 
 theorem exercise_8_12_mul {metric : MetricSpace (ℂ × ℂ)}
     (product : MetricTopology metric = {U | IsOpen U}) :
     fromMetric metric (fun p => p.1 * p.2) :=
-  changeDomain product (continuous_fst.mul continuous_snd)
+  transferDomain product (continuous_fst.mul continuous_snd)
 abbrev ContinuousComplexMultiplicationForEveryProductMetric := @exercise_8_12_mul
 
 theorem p302_l40 {x : ℕ → ℂ × ℂ} {z : ℂ × ℂ} (limit : Tendsto x atTop (𝓝 z)) :
     Tendsto (fun n => (x n).1 + (x n).2) atTop (𝓝 (z.1 + z.2)) ∧
     Tendsto (fun n => (x n).1 * (x n).2) atTop (𝓝 (z.1 * z.2)) :=
-  ⟨limit.fst.add limit.snd, limit.fst.mul limit.snd⟩
+  ⟨limit.fst_nhds.add limit.snd_nhds, limit.fst_nhds.mul limit.snd_nhds⟩
 abbrev ComplexPairConvergencePassesToSumAndProduct := @p302_l40
 
 theorem p302_l46 {f : X → Y} (continuous : Continuous f) {a : X} {b : Y} {x : ℕ → X}
     (limit : Tendsto (fun n => (x n, f (x n))) atTop (𝓝 (a,b))) : b = f a :=
-  tendsto_nhds_unique limit.snd ((continuous.tendsto a).comp limit.fst)
+  tendsto_nhds_unique limit.snd_nhds ((continuous.tendsto a).comp limit.fst_nhds)
 abbrev LimitsOfGraphSequencesStayOnTheGraph := @p302_l46
 
 theorem exercise_8_13 (product : MetricTopology space = {U | IsOpen U})
     {f : X → Y} (continuous : Continuous f) :
     letI := space
     IsClosed {p : X × Y | p.2 = f p.1} := by
-  have canonical : IsClosed {p : X × Y | p.2 = f p.1} :=
-    isClosed_eq continuous_snd (continuous.comp continuous_fst)
-  apply isOpen_compl_iff.mp
-  change {p : X × Y | p.2 = f p.1}ᶜ ∈ MetricTopology space
-  rw [product]
-  exact canonical.isOpen_compl
+  exact isClosed_eq continuous_snd (continuous.comp continuous_fst)
 abbrev GraphOfAContinuousMapIsClosedInAnyProductMetric := @exercise_8_13
 
 end Pairs
@@ -105,9 +106,9 @@ variable {ι : Type*} {E : ι → Type*} [∀ i, MetricSpace (E i)]
 theorem p158_l45 (topology : TopologicalSpace (∀ i, E i))
     (projections : ∀ i, @Continuous _ _ topology _ (fun x : ∀ j, E j => x i))
     (U : Set (∀ i, E i)) (opened : IsOpen U) : @IsOpen _ topology U := by
-  have comparison : @Continuous (∀ i, E i) (∀ i, E i) topology inferInstance id :=
+  have comparison : @Continuous (∀ i, E i) (∀ i, E i) topology Pi.topologicalSpace id :=
     continuous_pi_iff.mpr projections
-  exact comparison.isOpen_preimage U opened
+  exact continuous_def.mp comparison U opened
 abbrev ArbitraryProductTopologyIsCoarsestForCoordinateContinuity := @p158_l45
 
 variable [Fintype ι] [Nonempty ι] {space : MetricSpace (∀ i, E i)}
@@ -118,7 +119,7 @@ theorem canonicalProduct (product : definition_4_5_2_metric space) :
 
 theorem theorem_8_8_1 (product : definition_4_5_2_metric space) (j : ι) :
     fromMetric space (fun x => x j) :=
-  changeDomain (canonicalProduct product) (continuous_apply j)
+  transferDomain (canonicalProduct product) (continuous_apply j)
 abbrev NaturalProjectionIsContinuous := @theorem_8_8_1
 
 theorem theorem_8_8_2 (product : definition_4_5_2_metric space) (f : Z → ∀ i, E i) :
@@ -133,17 +134,22 @@ theorem p302_l50 (projections : ∀ i, fromMetric space (fun x => x i))
     (U : ∀ i, Set (E i)) (opened : ∀ i, IsOpen (U i)) :
     univ.pi U = ⋂ i, (fun x : ∀ j, E j => x i) ⁻¹' U i ∧ univ.pi U ∈ MetricTopology space := by
   have equality : univ.pi U = ⋂ i, (fun x : ∀ j, E j => x i) ⁻¹' U i := by
-    ext; simp [mem_pi]
+    ext; simp [Set.mem_pi]
   refine ⟨equality, ?_⟩
   rw [equality]
-  letI := space
-  exact isOpen_iInter_of_finite fun i => (opened i).preimage (projections i)
+  letI := underlyingTopology space
+  change IsOpen (⋂ i, (fun x : ∀ j, E j => x i) ⁻¹' U i)
+  apply isOpen_iInter_of_finite
+  intro i
+  have projection : Continuous (fun x : ∀ j, E j => x i) := projections i
+  exact (opened i).preimage projection
 abbrev FiniteOpenBoxesAreIntersectionsOfCoordinatePreimages := @p302_l50
 
 theorem exercise_8_14 (projections : ∀ i, fromMetric space (fun x => x i)) :
     definition_4_5_2_topology E ⊆ MetricTopology space := by
   rintro _ ⟨family, boxes, rfl⟩
-  letI := space
+  letI := underlyingTopology space
+  change IsOpen (⋃₀ family)
   apply isOpen_sUnion
   intro B member
   obtain ⟨U, opened, rfl⟩ := boxes member
@@ -153,9 +159,7 @@ abbrev ContinuousProjectionsForceEveryProductOpenSet := @exercise_8_14
 theorem exercise_8_22 (product : definition_4_5_2_metric space) (j : ι) :
     letI := space
     IsOpenMap (fun x : ∀ i, E i => x j) := by
-  have translate : ∀ U ∈ MetricTopology space, IsOpen U := by
-    rw [canonicalProduct product]; exact fun _ h => h
-  exact fun U opened => isOpenMap_eval j U (translate U opened)
+  exact isOpenMap_eval j
 abbrev EveryCoordinateProjectionIsOpen := @exercise_8_22
 
 open Classical in
@@ -164,8 +168,8 @@ def example_8_8_5 (product : definition_4_5_2_metric space) (j : ι) (a : ∀ i,
     Slice j a ≃ₜ E j := by
   let insertCoord (t : E j) : Slice j a :=
     ⟨Function.update a j t, fun i ne => Function.update_of_ne ne _ _⟩
-  have continuous : intoMetric space (fun t => (insertCoord t).val) := by
-    rw [theorem_8_8_2 product]
+  have continuous : Continuous (fun t => (insertCoord t).val) := by
+    rw [continuous_pi_iff]
     intro i
     by_cases equal : i = j
     · subst i; simp [insertCoord, continuous_id']
@@ -175,10 +179,8 @@ def example_8_8_5 (product : definition_4_5_2_metric space) (j : ι) (a : ∀ i,
            invFun := insertCoord
            left_inv := ?_
            right_inv := fun t => Function.update_self j t a
-           continuous_toFun := (show Continuous (fun x : ∀ i, E i => x j) from
-             theorem_8_8_1 product j).comp continuous_subtype_val
-           continuous_invFun := (show Continuous (fun t => (insertCoord t).val) from
-             continuous).subtype_mk _ }
+           continuous_toFun := (continuous_apply j).comp continuous_subtype_val
+           continuous_invFun := continuous.subtype_mk _ }
   intro x
   apply Subtype.ext
   funext i
@@ -199,6 +201,7 @@ end Families
 theorem p157_l41 :
     ∃ space : MetricSpace (Fin 1 → ℝ), definition_4_5_2_metric (X := fun _ => ℝ) space ∧
       (letI := space
+       letI := @PseudoMetricSpace.toPseudoEMetricSpace _ space.toPseudoMetricSpace
        ¬ Isometry (fun x : Slice (0 : Fin 1) (fun _ => (0:ℝ)) => x.val 0)) := by
   have unit : dist (fun _ : Fin 1 => (0:ℝ)) (fun _ => 1) = 1 := by
     rw [p034_l07 (example_1_6_3 (fun _ : Fin 1 => ℝ)).2.2]
@@ -208,8 +211,9 @@ theorem p157_l41 :
   let second : Slice (0 : Fin 1) (fun _ => (0:ℝ)) :=
     ⟨fun _ => 1, fun i distinct => (distinct (Subsingleton.elim i 0)).elim⟩
   refine ⟨scaled.toSpace, product, fun preserves => ?_⟩
-  have conflict := preserves.dist_eq first second
-  change dist (0:ℝ) 1 = 2 * dist (fun _ : Fin 1 => (0:ℝ)) (fun _ => 1) at conflict
+  have conflict : dist (0:ℝ) 1 = 2 * dist (fun _ : Fin 1 => (0:ℝ)) (fun _ => 1) := by
+    letI := scaled.toSpace.toPseudoMetricSpace
+    exact preserves.dist_eq first second
   rw [unit] at conflict
   norm_num [Real.dist_eq] at conflict
 abbrev AScaledOneFactorProductDistortsTheNaturalSliceProjection := p157_l41
@@ -247,10 +251,12 @@ theorem note_8_8_6 : Continuous (fun _ : ℝ => (0:ℝ)) ∧ IsOpen (Ioi (0:ℝ)
     ¬ ∃ V : Set ℝ, (fun _ : ℝ => (0:ℝ)) ⁻¹' V = Ioi 0 := by
   refine ⟨continuous_const, isOpen_Ioi, ?_⟩
   rintro ⟨V, equality⟩
-  have member : (1:ℝ) ∈ (fun _ : ℝ => (0:ℝ)) ⁻¹' V := by rw [equality]; exact zero_lt_one
+  have member : (1:ℝ) ∈ (fun _ : ℝ => (0:ℝ)) ⁻¹' V := by
+    rw [equality]
+    exact mem_Ioi.mpr zero_lt_one
   have other : (0:ℝ) ∈ (fun _ : ℝ => (0:ℝ)) ⁻¹' V := member
   rw [equality] at other
-  exact lt_irrefl _ other
+  exact lt_irrefl (0 : ℝ) (mem_Ioi.mp other)
 abbrev AContinuousMapNeedNotGenerateAllDomainOpens := note_8_8_6
 
 theorem p158_l49 : (∀ i : ℕ, IsOpen ({false} : Set Bool)) ∧
