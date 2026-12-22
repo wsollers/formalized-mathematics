@@ -1,0 +1,27 @@
+{
+  "open": [
+    {"id":"p011_l16","pdf":[11,11],"lines":[16,20],"issue":"Supply the required formal interpretation and proof for prime enumeration below ten."},
+    {"id":"p012_l23","pdf":[12,12],"lines":[23,27],"issue":"Supply the required formal interpretation and proof for equality with the quartic root set."},
+    {"id":"p013_l20","pdf":[13,13],"lines":[20,20],"issue":"Supply the required formal interpretation and proof for union of a pair with a singleton."},
+    {"id":"p013_l22","pdf":[13,13],"lines":[22,22],"issue":"Supply the required formal interpretation and proof for finite intersection."},
+    {"id":"p014_l14","pdf":[14,14],"lines":[14,17],"issue":"Supply the required formal interpretation and proof for geopolitical illustration distinguishing object levels."},
+    {"id":"p014_l18","pdf":[14,14],"lines":[18,19],"issue":"Supply the required formal interpretation and proof for number of subsets of a finite set."},
+    {"id":"p015_l12","pdf":[15,16],"lines":[12,5],"issue":"Supply the required formal interpretation and proof for Berry description paradox."},
+    {"id":"exercise_1_1_a","pdf":[16,16],"lines":[37,38],"issue":"Compute both truth values with nested singleton membership. Pending: membership versus inclusion for the displayed pair."},
+    {"id":"exercise_1_1_b","pdf":[16,16],"lines":[39,40],"issue":"Compute both truth values with nested singleton membership. Pending: membership versus inclusion for the displayed pair."},
+    {"id":"exercise_1_1_c","pdf":[16,16],"lines":[41,42],"issue":"Compute both truth values with nested singleton membership. Pending: membership versus inclusion for the displayed pair."},
+    {"id":"exercise_1_1_d","pdf":[16,16],"lines":[43,44],"issue":"Compute both truth values with nested singleton membership. Pending: membership versus inclusion for the displayed pair."},
+    {"id":"exercise_1_1_e","pdf":[16,17],"lines":[45,2],"issue":"Compute both truth values with nested singleton membership. Pending: membership versus inclusion for the displayed pair."},
+    {"id":"p018_l03","pdf":[18,18],"lines":[3,7],"issue":"Supply the required formal interpretation and proof for hierarchy with possible atoms."},
+    {"id":"exercise_1_5_a","pdf":[19,19],"lines":[29,29],"issue":"Evaluate the hierarchy, separately respecting the atom assumptions. Pending: two ranks."},
+    {"id":"exercise_1_5_b","pdf":[19,19],"lines":[30,31],"issue":"Evaluate the hierarchy, separately respecting the atom assumptions. Pending: two ranks."},
+    {"id":"exercise_1_6","pdf":[19,19],"lines":[32,33],"issue":"Evaluate the hierarchy, separately respecting the atom assumptions. Pending: successor stages below three."},
+    {"id":"exercise_1_7_a","pdf":[19,19],"lines":[35,35],"issue":"Evaluate the hierarchy, separately respecting the atom assumptions. Pending: first two requested levels."},
+    {"id":"exercise_1_7_b","pdf":[19,19],"lines":[35,36],"issue":"Evaluate the hierarchy, separately respecting the atom assumptions. Pending: first two requested levels."},
+    {"id":"p020_l36","pdf":[20,20],"lines":[36,38],"issue":"Supply the required formal interpretation and proof for axiomatic method versus informal universe."}
+  ],
+  "excluded": [
+    {"pdf":[1,10],"reason":"Front matter, orientation and navigation; not counted as chapter results."},
+    {"pdf":[279,289],"reason":"Reading list, index and any notation or axiom recap; cross-references are not new results."}
+  ]
+}
