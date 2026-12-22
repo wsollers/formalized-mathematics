@@ -43,5 +43,6 @@ last chapter of each block. Imports are collected in the book root.
 | 28 | [Frieze and crystallographic groups](Chapter28/StripActions.lean) | 476–496 | 12 | 0 | 40 |
 | 29 | [Counting with groups](Chapter29/OrbitCounting.lean) | 502–510 | 8 | 2 | 17 |
 | 30 | [Cayley digraphs](Chapter30/CayleyDigraphs.lean) | 513–529 | 8 | 0 | 46 |
-Total: 328 | 81 | 2139 (implemented, referenced, open).
-Next: chapter 31, PDF 533.
+| 31 | [Algebraic coding theory](Chapter31/LinearCodes.lean) | 533–555 | 16 | 3 | 48 |
+Total: 344 | 84 | 2187 (implemented, referenced, open).
+Next: chapter 32, PDF 560.

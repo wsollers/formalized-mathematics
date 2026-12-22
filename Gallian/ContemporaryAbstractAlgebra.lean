@@ -29,3 +29,4 @@ import Gallian.ContemporaryAbstractAlgebra.Chapter27.Isometries
 import Gallian.ContemporaryAbstractAlgebra.Chapter28.StripActions
 import Gallian.ContemporaryAbstractAlgebra.Chapter29.OrbitCounting
 import Gallian.ContemporaryAbstractAlgebra.Chapter30.CayleyDigraphs
+import Gallian.ContemporaryAbstractAlgebra.Chapter31.LinearCodes
