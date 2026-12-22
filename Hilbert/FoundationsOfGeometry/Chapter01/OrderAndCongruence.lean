@@ -1,5 +1,7 @@
 import Hilbert.FoundationsOfGeometry.Chapter01.Connection
 import Mathlib.Data.List.Perm.Basic
+import Mathlib.Data.Set.Insert
+import Mathlib.Logic.Equiv.Fin.Rotate
 
 namespace Hilbert.FoundationsOfGeometry.Chapter01
 
@@ -54,6 +56,18 @@ def p011_l12 : List Point → Set Point
   | [A] => {A}
   | A :: B :: rest => insert A (p009_l13 between A B ∪ p011_l12 (B :: rest))
 abbrev BrokenLineTrace := @p011_l12
+
+def sideInterior {n : ℕ} (vertex : Fin n → Point) (index : Fin n) : Set Point :=
+  p009_l13 between (vertex index) (vertex (finRotate n index))
+
+def polygonTrace {n : ℕ} (vertex : Fin n → Point) : Set Point :=
+  {X | ∃ index, X = vertex index ∨ X ∈ sideInterior between vertex index}
+
+def p011_l15 {n : ℕ} (vertex : Fin n → Point) : Prop :=
+  3 ≤ n ∧ Function.Injective vertex ∧
+    (∀ i j, vertex i ∉ sideInterior between vertex j) ∧
+    ∀ i j, i ≠ j → Disjoint (sideInterior between vertex i) (sideInterior between vertex j)
+abbrev SimplePolygon := @p011_l15
 
 def p012_l22 (plane line : Set Point) (A : Point) (candidate : Set Point) : Prop :=
   candidate ∈ space.lines ∧ candidate ⊆ plane ∧ A ∈ candidate ∧ Disjoint candidate line
@@ -113,9 +127,83 @@ def p013_l31 : Prop :=
     equalLength A B A' B' → equalLength B C B' C' → equalLength A C A' C'
 abbrev AddAdjacentSegments := @p013_l31
 
+def rayThrough (origin direction : Point) : Set Point :=
+  {X | ∃ line ∈ space.lines, origin ∈ line ∧ direction ∈ line ∧
+    X ∈ p011_l06 between line origin direction}
+
+abbrev AngleData (Point : Type*) := Point × Set (Set Point)
+
+def p014_l03_angle (vertex left right : Point) : AngleData Point :=
+  (vertex, {rayThrough space between vertex left, rayThrough space between vertex right})
+abbrev AngleAt := @p014_l03_angle
+
+theorem p014_l06 (vertex left right : Point) :
+    p014_l03_angle space between vertex left right =
+      p014_l03_angle space between vertex right left := by
+  unfold p014_l03_angle
+  rw [Set.pair_comm]
+abbrev ReverseAngleSides := @p014_l06
+
+def isAngle (angle : AngleData Point) : Prop :=
+  ∃ vertex left right, Noncollinear space vertex left right ∧
+    angle = p014_l03_angle space between vertex left right
+
+variable (equalAngle : AngleData Point → AngleData Point → Prop)
+
+def p014_l31 : Prop :=
+  ∀ original first second, isAngle space between original → isAngle space between first →
+    isAngle space between second → equalAngle original first → equalAngle original second →
+    equalAngle first second
+abbrev AnglesCongruentToCommonOriginal := @p014_l31
+
+def p015_l02 : Prop :=
+  ∀ A B C A' B' C', Noncollinear space A B C → Noncollinear space A' B' C' →
+    equalLength A B A' B' → equalLength A C A' C' →
+    equalAngle (p014_l03_angle space between A B C) (p014_l03_angle space between A' B' C') →
+    equalAngle (p014_l03_angle space between B A C) (p014_l03_angle space between B' A' C') ∧
+      equalAngle (p014_l03_angle space between C A B) (p014_l03_angle space between C' A' B')
+abbrev IncludedAnglePostulate := @p015_l02
+
 def p015_l23 {n : ℕ} (first second : Fin n → Point) : Prop :=
   ∀ i j, i ≠ j → equalLength (first i) (first j) (second i) (second j)
 abbrev CongruentPointSeries := @p015_l23
+
+def p016_l06 (vertex shared left right : Point) : Prop :=
+  Noncollinear space vertex shared left ∧ Noncollinear space vertex shared right ∧
+    between left vertex right
+abbrev SupplementaryAt := @p016_l06
+
+def p016_l08 (vertex left right oppositeLeft oppositeRight : Point) : Prop :=
+  Noncollinear space vertex left right ∧ Noncollinear space vertex oppositeLeft oppositeRight ∧
+    between left vertex oppositeLeft ∧ between right vertex oppositeRight
+abbrev VerticalAt := @p016_l08
+
+def p016_l09 (vertex left right : Point) : Prop :=
+  ∃ opposite, p016_l06 space between vertex left right opposite ∧
+    equalAngle (p014_l03_angle space between vertex left right)
+      (p014_l03_angle space between vertex left opposite)
+abbrev RightAngleAt := @p016_l09
+
+def p016_l10 (A B C A' B' C' : Point) : Prop :=
+  Noncollinear space A B C ∧ Noncollinear space A' B' C' ∧
+    equalLength A B A' B' ∧ equalLength A C A' C' ∧ equalLength B C B' C' ∧
+    equalAngle (p014_l03_angle space between A B C) (p014_l03_angle space between A' B' C') ∧
+    equalAngle (p014_l03_angle space between B A C) (p014_l03_angle space between B' A' C') ∧
+    equalAngle (p014_l03_angle space between C A B) (p014_l03_angle space between C' A' B')
+abbrev CongruentTriangles := @p016_l10
+
+theorem p019_l13 (included : p015_l02 space between equalLength equalAngle)
+    (reverseLength : ∀ A B C D, equalLength A B C D → equalLength C D A B)
+    (selfAngle : ∀ angle, isAngle space between angle → equalAngle angle angle)
+    (A B C : Point) (triangle : Noncollinear space C A B) (legs : equalLength C A C B) :
+    equalAngle (p014_l03_angle space between A C B) (p014_l03_angle space between B C A) := by
+  have swapped : Noncollinear space C B A := by
+    rintro ⟨line, valid, onC, onB, onA⟩
+    exact triangle ⟨line, valid, onC, onA, onB⟩
+  have apex := selfAngle (p014_l03_angle space between C A B) ⟨C, A, B, triangle, rfl⟩
+  exact (included C A B C B A triangle swapped legs (reverseLength _ _ _ _ legs)
+    (by rw [p014_l06 space between C B A]; exact apex)).1
+abbrev EqualLegsGiveEqualBaseAngles := @p019_l13
 
 def p020_l25 (plane : Set Point) (center radialPoint : Point) : Set Point :=
   {X ∈ plane | equalLength center X center radialPoint}

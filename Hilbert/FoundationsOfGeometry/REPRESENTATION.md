@@ -14,7 +14,13 @@ identifies the entire common locus, not just a line contained in it.
 
 `between A X B` denotes strict collinear betweenness, not closed segment
 membership. `HalfRay` uses a direction point on the line other than the
-origin. `SameSide` is relative to the ambient line, plane or space in use.
+origin. A polygon lists its vertices once in cyclic order; only the open
+sides must be disjoint, so adjacent sides may share a vertex. An angle
+retains the vertex but not the order of the rays. `isAngle` restricts
+the raw data to angles represented by noncollinear triples. IV.6 gives
+two angle comparisons and does not assume Theorem 10. The argument on
+printed p. 14 for an equilateral triangle uses only two equal legs.
+`SameSide` is relative to the ambient line, plane or space in use.
 `ParallelThrough` records all incidence conditions; Theorem 8 isolates the
 uniqueness clause by fixing a plane and a line in it. The abstract comparison
 law `CommonOriginal` applies separately to segments and angles. In
