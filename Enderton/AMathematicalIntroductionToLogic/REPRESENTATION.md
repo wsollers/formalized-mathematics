@@ -22,3 +22,15 @@ connectives are tags, not meta-level connectives. Classical propositions
 encode the two truth values extensionally; equality uses `propext`.
 The semantics ranges over assignments on the given alphabet. Relating
 these trees to parsing the original character strings remains separate.
+
+## Chapter02 · First-order logic
+
+Use Mathlib’s equality language and nonempty structures. Formula free
+variables are external names and bound variables are intrinsically scoped.
+Substitution below is simultaneous, capture avoiding; specializing it to
+one free variable does not settle the separate printed-string parsing
+problem. `Consequence` quantifies over structures and assignments in a
+fixed metatheoretic universe (arbitrary `Type u`). The compactness records
+for sentences do not assert compactness of arbitrary open formulas.
+`Generated` takes both the premises and logical basis as parameters;
+its induction principle is not a soundness or completeness theorem.

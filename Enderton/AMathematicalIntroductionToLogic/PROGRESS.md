@@ -13,6 +13,7 @@ ambiguous. See [source](SOURCE.md), [representation](REPRESENTATION.md),
 |---|---:|---:|---:|---:|---|
 | Chapter00 | 14–23 | 21 | 6 | 5 | 17:32 `p017_l32` |
 | Chapter01 | 24–79 | 22 | 0 | 99 | 24:5 `p024_l05` |
-| Total | 14–79 | 43 | 6 | 104 | 17:32 `p017_l32` |
+| Chapter02 | 80–194 | 19 | 5 | 225 | 82:4 `p082_l04` |
+| Total | 14–194 | 62 | 11 | 329 | 17:32 `p017_l32` |
 
-Next: PDF 80, Chapter02.
+Next: PDF 195, Chapter03.
