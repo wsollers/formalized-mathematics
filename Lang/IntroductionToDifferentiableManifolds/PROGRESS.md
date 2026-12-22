@@ -14,4 +14,5 @@ anchor in each row is a place to resume, not a completion boundary.
 | Chapter01 · Differential calculus | 13 | 5 | 38 | PDF 15, line 2 |
 | Chapter02 · Manifolds | 7 | 2 | 26 | PDF 33, line 14 |
 | Chapter03 · Vector bundles | 4 | 2 | 19 | PDF 50, line 23 |
-| **Total** | **24** | **9** | **83** | |
+| Chapter04 · Vector fields and differential equations | 4 | 1 | 39 | PDF 75, line 17 |
+| **Total** | **28** | **10** | **122** | |

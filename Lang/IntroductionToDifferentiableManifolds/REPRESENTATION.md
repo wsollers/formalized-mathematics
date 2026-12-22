@@ -28,3 +28,11 @@ Tangent spaces are dependent fibers and their disjoint union is `TangentBundle`.
 The identities below are about the underlying tangent map, not a proof of
 the regularity upgrade on total spaces. The linear splitting statements
 are fiberwise consequences, not the global bundle splitting theorem.
+
+## Chapter04
+
+An integral curve is a function on ℝ whose derivative condition is restricted
+to the indicated interval. Compare two intervals by passing to the open interval
+with maximum lower endpoint and minimum upper endpoint. The uniqueness
+statement below is for finite endpoints; the global variant permits all ℝ.
+The vector field is a differentiable section of the tangent bundle.

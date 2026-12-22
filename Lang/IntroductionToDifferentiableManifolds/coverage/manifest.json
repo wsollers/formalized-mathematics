@@ -2847,5 +2847,1069 @@
     "mathlib": [],
     "status": "open",
     "issue": "Construct a finite complement making a finite-type bundle trivial."
+  },
+  {
+    "id": "chapter04_proposition_1_1",
+    "kind": "proposition",
+    "pdf": [
+      75,
+      75
+    ],
+    "printed": [
+      "62",
+      "62"
+    ],
+    "lines": [
+      17,
+      26
+    ],
+    "summary": "Obtain a local flow with the stated common time and ball estimates.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Obtain a local flow with the stated common time and ball estimates."
+  },
+  {
+    "id": "chapter04_corollary_1_2",
+    "kind": "corollary",
+    "pdf": [
+      76,
+      76
+    ],
+    "printed": [
+      "63",
+      "63"
+    ],
+    "lines": [
+      32,
+      35
+    ],
+    "summary": "Establish joint continuity and Lipschitz dependence in the curve norm.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Establish joint continuity and Lipschitz dependence in the curve norm."
+  },
+  {
+    "id": "chapter04_theorem_1_3",
+    "kind": "theorem",
+    "pdf": [
+      77,
+      77
+    ],
+    "printed": [
+      "64",
+      "64"
+    ],
+    "lines": [
+      3,
+      9
+    ],
+    "summary": "Treat the autonomous equation on an arbitrary open subset of the coordinate space.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Treat the autonomous equation on an arbitrary open subset of the coordinate space."
+  },
+  {
+    "id": "chapter04_proposition_1_4",
+    "kind": "proposition",
+    "pdf": [
+      80,
+      80
+    ],
+    "printed": [
+      "67",
+      "67"
+    ],
+    "lines": [
+      8,
+      16
+    ],
+    "summary": "Bound the distance of two approximate solutions with separate error budgets.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Bound the distance of two approximate solutions with separate error budgets."
+  },
+  {
+    "id": "chapter04_lemma_1_5",
+    "kind": "lemma",
+    "pdf": [
+      81,
+      81
+    ],
+    "printed": [
+      "68",
+      "68"
+    ],
+    "lines": [
+      3,
+      10
+    ],
+    "summary": "Derive the integral inequality with the stated exponential bound.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Derive the integral inequality with the stated exponential bound."
+  },
+  {
+    "id": "chapter04_corollary_1_6",
+    "kind": "corollary",
+    "pdf": [
+      81,
+      81
+    ],
+    "printed": [
+      "68",
+      "68"
+    ],
+    "lines": [
+      30,
+      36
+    ],
+    "summary": "Construct the Lipschitz flow for a nonautonomous right hand side.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Construct the Lipschitz flow for a nonautonomous right hand side."
+  },
+  {
+    "id": "chapter04_corollary_1_7",
+    "kind": "corollary",
+    "pdf": [
+      81,
+      82
+    ],
+    "printed": [
+      "68",
+      "69"
+    ],
+    "lines": [
+      46,
+      6
+    ],
+    "summary": "Extend existence under the uniform Lipschitz condition.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Extend existence under the uniform Lipschitz condition."
+  },
+  {
+    "id": "chapter04_corollary_1_8",
+    "kind": "corollary",
+    "pdf": [
+      82,
+      83
+    ],
+    "printed": [
+      "69",
+      "70"
+    ],
+    "lines": [
+      34,
+      6
+    ],
+    "summary": "Handle continuation at the endpoint of a bounded interval.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Handle continuation at the endpoint of a bounded interval."
+  },
+  {
+    "id": "chapter04_proposition_1_9",
+    "kind": "proposition",
+    "pdf": [
+      83,
+      84
+    ],
+    "printed": [
+      "70",
+      "71"
+    ],
+    "lines": [
+      46,
+      5
+    ],
+    "summary": "Construct a parameter-dependent solution operator for the linear equation.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Construct a parameter-dependent solution operator for the linear equation."
+  },
+  {
+    "id": "chapter04_corollary_1_10",
+    "kind": "corollary",
+    "pdf": [
+      85,
+      85
+    ],
+    "printed": [
+      "72",
+      "72"
+    ],
+    "lines": [
+      14,
+      22
+    ],
+    "summary": "Evaluate the solution operator on arbitrary initial data.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Evaluate the solution operator on arbitrary initial data."
+  },
+  {
+    "id": "chapter04_theorem_1_11",
+    "kind": "theorem",
+    "pdf": [
+      85,
+      85
+    ],
+    "printed": [
+      "72",
+      "72"
+    ],
+    "lines": [
+      24,
+      32
+    ],
+    "summary": "Prove local regularity in time and initial data.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove local regularity in time and initial data."
+  },
+  {
+    "id": "chapter04_lemma_1_12",
+    "kind": "lemma",
+    "pdf": [
+      88,
+      88
+    ],
+    "printed": [
+      "75",
+      "75"
+    ],
+    "lines": [
+      14,
+      22
+    ],
+    "summary": "Obtain a common time and neighborhood along a trajectory.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Obtain a common time and neighborhood along a trajectory."
+  },
+  {
+    "id": "chapter04_theorem_1_13",
+    "kind": "theorem",
+    "pdf": [
+      88,
+      88
+    ],
+    "printed": [
+      "75",
+      "75"
+    ],
+    "lines": [
+      38,
+      39
+    ],
+    "summary": "Glue regularity on the full flow domain.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Glue regularity on the full flow domain."
+  },
+  {
+    "id": "p091_l17",
+    "kind": "claim",
+    "pdf": [
+      91,
+      91
+    ],
+    "printed": [
+      "78",
+      "78"
+    ],
+    "lines": [
+      17,
+      27
+    ],
+    "summary": "Identify tangent vectors with equivalence classes of curves through a point.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Identify tangent vectors with equivalence classes of curves through a point."
+  },
+  {
+    "id": "p091_l28",
+    "kind": "definition",
+    "pdf": [
+      91,
+      91
+    ],
+    "printed": [
+      "78",
+      "78"
+    ],
+    "lines": [
+      28,
+      38
+    ],
+    "summary": "The tangent equation on an interval, with initial value imposed separately.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": "p091_l28",
+    "alias": "IntegralCurveOn",
+    "mathlib": [
+      "IsMIntegralCurveOn"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "p091_l38",
+    "kind": "claim",
+    "pdf": [
+      91,
+      91
+    ],
+    "printed": [
+      "78",
+      "78"
+    ],
+    "lines": [
+      38,
+      39
+    ],
+    "summary": "A continuously differentiable field has a local integral curve through a prescribed point.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": "p091_l38",
+    "alias": "LocalIntegralCurve",
+    "mathlib": [
+      "exists_isMIntegralCurveAt_of_contMDiffAt_boundaryless"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter04_theorem_2_1",
+    "kind": "theorem",
+    "pdf": [
+      92,
+      92
+    ],
+    "printed": [
+      "79",
+      "79"
+    ],
+    "lines": [
+      1,
+      3
+    ],
+    "summary": "Handle arbitrary open intervals including half-lines without choosing finite endpoints globally.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Handle arbitrary open intervals including half-lines without choosing finite endpoints globally."
+  },
+  {
+    "id": "chapter04_theorem_2_1_bounded",
+    "kind": "theorem",
+    "pdf": [
+      92,
+      92
+    ],
+    "printed": [
+      "79",
+      "79"
+    ],
+    "lines": [
+      1,
+      3
+    ],
+    "summary": "Solutions with matching initial values agree on the overlap of two bounded open time intervals.",
+    "dependencies": [
+      "p091_l28"
+    ],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": "theorem_2_1_bounded",
+    "alias": "AgreementOnOverlap",
+    "mathlib": [
+      "isMIntegralCurveOn_Ioo_eqOn_of_contMDiff_boundaryless",
+      "IsMIntegralCurveOn.mono"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter04_theorem_2_1_global",
+    "kind": "theorem",
+    "pdf": [
+      92,
+      92
+    ],
+    "printed": [
+      "79",
+      "79"
+    ],
+    "lines": [
+      1,
+      3
+    ],
+    "summary": "Two global integral curves agreeing at zero coincide.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": "theorem_2_1_global",
+    "alias": "GlobalUniqueness",
+    "mathlib": [
+      "isMIntegralCurve_Ioo_eq_of_contMDiff_boundaryless"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p092_l04_local",
+    "kind": "claim",
+    "pdf": [
+      92,
+      92
+    ],
+    "printed": [
+      "79",
+      "79"
+    ],
+    "lines": [
+      4,
+      12
+    ],
+    "summary": "Coincidence at one time implies coincidence on a neighborhood.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": "p092_l04_local",
+    "alias": "LocalUniqueness",
+    "mathlib": [
+      "isMIntegralCurveAt_eventuallyEq_of_contMDiffAt_boundaryless"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p092_l14",
+    "kind": "claim",
+    "pdf": [
+      92,
+      92
+    ],
+    "printed": [
+      "79",
+      "79"
+    ],
+    "lines": [
+      14,
+      23
+    ],
+    "summary": "Glue all solutions to a maximal interval and define the flow on its natural domain.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Glue all solutions to a maximal interval and define the flow on its natural domain."
+  },
+  {
+    "id": "chapter04_theorem_2_2",
+    "kind": "theorem",
+    "pdf": [
+      92,
+      93
+    ],
+    "printed": [
+      "79",
+      "80"
+    ],
+    "lines": [
+      32,
+      4
+    ],
+    "summary": "Prove time translation of maximal domains and the composition law.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove time translation of maximal domains and the composition law."
+  },
+  {
+    "id": "chapter04_theorem_2_3",
+    "kind": "theorem",
+    "pdf": [
+      93,
+      93
+    ],
+    "printed": [
+      "80",
+      "80"
+    ],
+    "lines": [
+      13,
+      18
+    ],
+    "summary": "Show escape from every compact set near a finite maximal endpoint.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Show escape from every compact set near a finite maximal endpoint."
+  },
+  {
+    "id": "chapter04_corollary_2_4",
+    "kind": "corollary",
+    "pdf": [
+      93,
+      93
+    ],
+    "printed": [
+      "80",
+      "80"
+    ],
+    "lines": [
+      26,
+      27
+    ],
+    "summary": "Prove completeness of vector fields on compact manifolds.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove completeness of vector fields on compact manifolds."
+  },
+  {
+    "id": "chapter04_proposition_2_5",
+    "kind": "proposition",
+    "pdf": [
+      93,
+      94
+    ],
+    "printed": [
+      "80",
+      "81"
+    ],
+    "lines": [
+      34,
+      2
+    ],
+    "summary": "Establish completeness from uniform coordinate estimates.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Establish completeness from uniform coordinate estimates."
+  },
+  {
+    "id": "chapter04_theorem_2_6",
+    "kind": "theorem",
+    "pdf": [
+      94,
+      94
+    ],
+    "printed": [
+      "81",
+      "81"
+    ],
+    "lines": [
+      7,
+      11
+    ],
+    "summary": "Prove openness and joint smoothness of the manifold flow.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove openness and joint smoothness of the manifold flow."
+  },
+  {
+    "id": "chapter04_corollary_2_7",
+    "kind": "corollary",
+    "pdf": [
+      95,
+      95
+    ],
+    "printed": [
+      "82",
+      "82"
+    ],
+    "lines": [
+      10,
+      12
+    ],
+    "summary": "Derive openness of fixed-time slices.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Derive openness of fixed-time slices."
+  },
+  {
+    "id": "chapter04_corollary_2_8",
+    "kind": "corollary",
+    "pdf": [
+      95,
+      95
+    ],
+    "printed": [
+      "82",
+      "82"
+    ],
+    "lines": [
+      13,
+      15
+    ],
+    "summary": "Check the printed directions of semicontinuity against openness of the flow domain.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Check the printed directions of semicontinuity against openness of the flow domain."
+  },
+  {
+    "id": "chapter04_theorem_2_9",
+    "kind": "theorem",
+    "pdf": [
+      95,
+      95
+    ],
+    "printed": [
+      "82",
+      "82"
+    ],
+    "lines": [
+      16,
+      21
+    ],
+    "summary": "Construct fixed-time isomorphisms with inverse at negative time.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Construct fixed-time isomorphisms with inverse at negative time."
+  },
+  {
+    "id": "chapter04_corollary_2_10",
+    "kind": "corollary",
+    "pdf": [
+      95,
+      95
+    ],
+    "printed": [
+      "82",
+      "82"
+    ],
+    "lines": [
+      23,
+      29
+    ],
+    "summary": "Restrict a fixed-time map to a neighborhood of the initial condition.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Restrict a fixed-time map to a neighborhood of the initial condition."
+  },
+  {
+    "id": "chapter04_proposition_2_11",
+    "kind": "proposition",
+    "pdf": [
+      95,
+      95
+    ],
+    "printed": [
+      "82",
+      "82"
+    ],
+    "lines": [
+      36,
+      39
+    ],
+    "summary": "Prove that a trajectory meeting a zero of the field is constant.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove that a trajectory meeting a zero of the field is constant."
+  },
+  {
+    "id": "chapter04_proposition_2_12",
+    "kind": "proposition",
+    "pdf": [
+      96,
+      96
+    ],
+    "printed": [
+      "83",
+      "83"
+    ],
+    "lines": [
+      8,
+      14
+    ],
+    "summary": "Verify the limiting time and prove the limiting point is stationary.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Verify the limiting time and prove the limiting point is stationary."
+  },
+  {
+    "id": "chapter04_proposition_2_13",
+    "kind": "proposition",
+    "pdf": [
+      96,
+      96
+    ],
+    "printed": [
+      "83",
+      "83"
+    ],
+    "lines": [
+      34,
+      39
+    ],
+    "summary": "Construct a flow-box chart at a nonzero point.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Construct a flow-box chart at a nonzero point."
+  },
+  {
+    "id": "chapter04_theorem_3_1",
+    "kind": "theorem",
+    "pdf": [
+      101,
+      101
+    ],
+    "printed": [
+      "88",
+      "88"
+    ],
+    "lines": [
+      21,
+      23
+    ],
+    "summary": "Construct a spray by partition of unity.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Construct a spray by partition of unity."
+  },
+  {
+    "id": "chapter04_proposition_3_2",
+    "kind": "proposition",
+    "pdf": [
+      102,
+      102
+    ],
+    "printed": [
+      "89",
+      "89"
+    ],
+    "lines": [
+      3,
+      13
+    ],
+    "summary": "Characterize sprays by their coordinate components.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Characterize sprays by their coordinate components."
+  },
+  {
+    "id": "chapter04_example_flat",
+    "kind": "example",
+    "pdf": [
+      103,
+      103
+    ],
+    "printed": [
+      "90",
+      "90"
+    ],
+    "lines": [
+      8,
+      11
+    ],
+    "summary": "Reconcile the displayed pair with the type of the second component of the flat spray.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Reconcile the displayed pair with the type of the second component of the flat spray."
+  },
+  {
+    "id": "chapter04_proposition_3_3",
+    "kind": "proposition",
+    "pdf": [
+      104,
+      104
+    ],
+    "printed": [
+      "91",
+      "91"
+    ],
+    "lines": [
+      12,
+      21
+    ],
+    "summary": "Derive the quadratic coordinate-change law.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Derive the quadratic coordinate-change law."
+  },
+  {
+    "id": "chapter04_proposition_3_4",
+    "kind": "proposition",
+    "pdf": [
+      104,
+      104
+    ],
+    "printed": [
+      "91",
+      "91"
+    ],
+    "lines": [
+      23,
+      29
+    ],
+    "summary": "Glue compatible quadratic data to a spray.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Glue compatible quadratic data to a spray."
+  },
+  {
+    "id": "chapter04_theorem_4_1",
+    "kind": "theorem",
+    "pdf": [
+      109,
+      109
+    ],
+    "printed": [
+      "96",
+      "96"
+    ],
+    "lines": [
+      19,
+      22
+    ],
+    "summary": "Prove the exponential is locally invertible with identity derivative at zero.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove the exponential is locally invertible with identity derivative at zero."
+  },
+  {
+    "id": "chapter04_proposition_4_2",
+    "kind": "proposition",
+    "pdf": [
+      110,
+      110
+    ],
+    "printed": [
+      "97",
+      "97"
+    ],
+    "lines": [
+      5,
+      12
+    ],
+    "summary": "Obtain geodesics by exponentiating radial segments.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Obtain geodesics by exponentiating radial segments."
+  },
+  {
+    "id": "chapter04_corollary_4_3",
+    "kind": "corollary",
+    "pdf": [
+      111,
+      111
+    ],
+    "printed": [
+      "98",
+      "98"
+    ],
+    "lines": [
+      1,
+      9
+    ],
+    "summary": "Construct exponential neighborhoods varying with base point.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Construct exponential neighborhoods varying with base point."
+  },
+  {
+    "id": "chapter04_theorem_5_1",
+    "kind": "theorem",
+    "pdf": [
+      112,
+      112
+    ],
+    "printed": [
+      "99",
+      "99"
+    ],
+    "lines": [
+      1,
+      5
+    ],
+    "summary": "Construct tubular neighborhoods of closed submanifolds.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Construct tubular neighborhoods of closed submanifolds."
+  },
+  {
+    "id": "chapter04_proposition_6_1",
+    "kind": "proposition",
+    "pdf": [
+      115,
+      115
+    ],
+    "printed": [
+      "102",
+      "102"
+    ],
+    "lines": [
+      7,
+      15
+    ],
+    "summary": "Compare a bundle tubular map with its normal linearization by isotopy.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Compare a bundle tubular map with its normal linearization by isotopy."
+  },
+  {
+    "id": "chapter04_theorem_6_2",
+    "kind": "theorem",
+    "pdf": [
+      116,
+      117
+    ],
+    "printed": [
+      "103",
+      "104"
+    ],
+    "lines": [
+      33,
+      5
+    ],
+    "summary": "Prove tubular neighborhood uniqueness with the specified isotopy.",
+    "dependencies": [],
+    "file": "Chapter04/IntegralCurves.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove tubular neighborhood uniqueness with the specified isotopy."
   }
 ]
