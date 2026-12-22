@@ -16,3 +16,7 @@ Subset counts use `Set X`; inverse claims distinguish `Function.LeftInverse` fro
 ## 2 · Residues
 
 `NonUnitalCommRing` retains rings without a distinguished unit. `IsCoprime` is Bézout coprimality rather than just absence of common factors. Integer congruence uses `Int.ModEq`. A ring map in this chapter need not preserve one; the field embedding assertion is not silently specialized to unital maps.
+
+## 3 · PolynomialRoots
+
+Series and polynomials are distinct. `Polynomial.roots` records multiplicity. A `Finset` of evaluation points is used for distinct roots, so the zero polynomial is explicitly excluded from the root bound. Finite multiplicative subgroups lie in the units.
