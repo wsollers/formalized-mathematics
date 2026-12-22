@@ -135,14 +135,15 @@ theorem problem_2_6_201_b_exclusive : ZeroDimensional mixedPlane := by
     (fun p => (diagonal p).1) (fun p => (diagonal p).2) ?_
   intro x y r left right
   change max |y.val.1 - x.val.1| |y.val.2 - x.val.2| < r
-  rw [abs_lt] at left right
+  simp only [Pi.add_apply, Pi.sub_apply, abs_lt] at left right
   rw [max_lt_iff,abs_lt,abs_lt]
   constructor <;> constructor <;> linarith
 abbrev ExactlyOneRationalClopenBase := problem_2_6_201_b_exclusive
 
 theorem problem_2_6_202 : ¬ ZeroDimensional ℝ := by
   intro zero
-  obtain ⟨V,clopen,inside,included⟩ := clopenLocalTest.1 zero 0 (Iio 1) zero_lt_one isOpen_Iio
+  obtain ⟨V,clopen,inside,included⟩ :=
+    clopenLocalTest.1 zero 0 (Iio 1) (mem_Iio.mpr zero_lt_one) isOpen_Iio
   exact lt_irrefl (1:ℝ) (included (show (1:ℝ) ∈ V by rw [clopen.eq_univ ⟨_,inside⟩]; trivial))
 abbrev RealLineNotZeroDimensional := problem_2_6_202
 

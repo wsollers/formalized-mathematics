@@ -14,7 +14,10 @@ theorem problem_2_6_110_formula (a d : ℤ) :
   ext x
   constructor
   · rintro ⟨k,equal⟩
-    exact ⟨k,by rw [mul_comm,← equal]; ring⟩
+    refine ⟨k,?_⟩
+    change a + k*d = x
+    rw [mul_comm k d,← equal]
+    ring
   · rintro ⟨k,rfl⟩
     exact ⟨k,by ring⟩
 abbrev CongruenceClassFormula := problem_2_6_110_formula
@@ -71,7 +74,12 @@ theorem problem_2_6_111_a :
   constructor
   · rintro ⟨p,prime,divides⟩ (rfl | rfl) <;> exact prime.not_dvd_one (by simpa using divides)
   · intro nonunit
-    exact Nat.exists_prime_and_dvd (by omega)
+    have absoluteValueNotOne : z.natAbs ≠ 1 := by
+      intro absoluteValueOne
+      apply nonunit
+      rcases Int.natAbs_eq z with sign | sign <;> rw [absoluteValueOne] at sign <;> omega
+    obtain ⟨p,prime,divides⟩ := Nat.exists_prime_and_dvd absoluteValueNotOne
+    exact ⟨p,prime,divides⟩
 abbrev PrimeMultiplesCoverNonunits := problem_2_6_111_a
 
 theorem problem_2_6_111_b :
