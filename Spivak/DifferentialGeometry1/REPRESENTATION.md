@@ -95,3 +95,18 @@ The cochain complex laws are expressed in adjacent degrees by linear maps.
 maps. The alternating sum of ranks has integer values and starts with a
 positive sign. Euler cancellation takes symmetry as input, separately from
 the geometric duality theorem. A normalized vector is used only off a zero.
+
+## AppendixA · Non-paracompact manifolds and ordinals
+
+Here the Hausdorff condition is separated from local Euclidean structure;
+no metric is assumed in the definition. The metrization lemmas handle one
+fixed chart model, not an implicit countability condition on all components.
+An initial segment is represented by `InitialSeg`; for a proper segment use
+`PrincipalSeg`. The countable ordinals are represented by the carrier of the
+initial ordinal for `ℵ₁`. A cofinal sequence uses `ℕ` starting at 0. Its
+nonempty, no-maximum domain models a nonzero limit, not the empty ordinal.
+The long ray uses the lexicographic product with the half-open real interval;
+only its ordered carrier is defined. Prüfer gluing uses positive height,
+whereas the two sides of the Kneser chart shift height coordinates in
+opposite directions. The two coordinate computations do not assert that
+the quotient spaces have the claimed topology.

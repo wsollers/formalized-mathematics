@@ -28,3 +28,4 @@ The contents identify topics, not numbered sections. The scope rows follow these
 | Chapter09 · Riemannian metrics and tubular neighborhoods | 316–385 | 301–370 |
 | Chapter10 · Lie groups, invariant derivations and exponentials | 386–433 | 371–418 |
 | Chapter11 · Exact sequences, Euler characteristic and duality | 434–472 | 419–457 |
+| AppendixA · Non-paracompact manifolds and ordinals | 474–490 | 459–475 |

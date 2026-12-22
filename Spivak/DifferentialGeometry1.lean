@@ -26,3 +26,6 @@ import Spivak.DifferentialGeometry1.Chapter11.Complexes
 import Spivak.DifferentialGeometry1.Chapter11.Euler
 import Spivak.DifferentialGeometry1.Chapter11.Duality
 import Spivak.DifferentialGeometry1.Chapter11.Index
+import Spivak.DifferentialGeometry1.AppendixA.Metrization
+import Spivak.DifferentialGeometry1.AppendixA.Ordinals
+import Spivak.DifferentialGeometry1.AppendixA.Examples

@@ -20,3 +20,4 @@ contain multiple unseparated items. Counts are not percentages of the text.
 | Chapter09 · Riemannian metrics and tubular neighborhoods | 316–385 | 18 | 1 | 155 | `p316_l01_scope` |
 | Chapter10 · Lie groups, invariant derivations and exponentials | 386–433 | 18 | 3 | 140 | `p386_l01_scope` |
 | Chapter11 · Exact sequences, Euler characteristic and duality | 434–472 | 19 | 0 | 75 | `p434_l01_scope` |
+| AppendixA · Non-paracompact manifolds and ordinals | 474–490 | 34 | 2 | 58 | `p474_l01_scope` |
