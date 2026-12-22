@@ -161,8 +161,8 @@ theorem p038_l14_counterexample : dist (0 : ℤ) 2 ≠ discreteDistance (0 : ℤ
   norm_num [Int.dist_eq,discreteDistance]
 abbrev IntegerMetricNotUnitValued := p038_l14_counterexample
 
-theorem p038_l14_corrected : DistanceTopology (dist : ℤ → ℤ → ℝ) = DistanceTopology discreteDistance := by
-  rw [p035_l32,discreteTopologyFormula,p037_l61.1]
+theorem p038_l14_corrected : DistanceTopology (dist : ℤ → ℤ → ℝ) = DistanceTopology discreteDistance :=
+  (p035_l32 (X := ℤ)).trans (IntegerEuclideanDiscrete.1.trans (discreteTopologyFormula ℤ).symm)
 abbrev EquivalentIntegerDistances := p038_l14_corrected
 
 theorem example_2_4_2 (z : ℂ) : ‖z‖ = Real.sqrt (z.re^2 + z.im^2) := by

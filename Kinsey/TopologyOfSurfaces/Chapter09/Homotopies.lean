@@ -33,12 +33,14 @@ theorem p190_l19_counterexample :
   refine ⟨fun s => ?_,fun t => ?_,fun hc => ?_⟩
   · by_cases h : s = 0
     · simp [h,ratio]
+      exact continuous_const
     · unfold ratio
       exact (continuous_const.mul continuous_subtype_val).div
         (continuous_const.add (continuous_subtype_val.pow 2)) fun _ =>
           (add_pos_of_pos_of_nonneg (sq_pos_of_ne_zero h) (sq_nonneg _)).ne'
   · by_cases h : (t : ℝ) = 0
     · simp [h,ratio]
+      exact continuous_const
     · unfold ratio
       exact (continuous_id.mul continuous_const).div
         ((continuous_id.pow 2).add continuous_const) fun _ =>

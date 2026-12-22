@@ -77,12 +77,17 @@ def frameIso (v : Frame K n k) : Coord K k ≃ₗᵢ[K] (frameSpan v).val :=
     (frameIso v (axes K k i) : Coord K n) = v.val i := by
   rw [frameIso, OrthonormalBasis.equiv_apply_basis, Equiv.refl_apply, frameBasis_val]
 
+private theorem orthonormalImage (P : Submodule K (Coord K n))
+    (e : Coord K k ≃ₗᵢ[K] P) (A : Rigid K k) :
+    Orthonormal K (fun i => (e (A (axes K k i)) : Coord K n)) := by
+  apply orthonormal_iff_ite.mpr
+  intro i j
+  exact (e.inner_map_map (A (axes K k i)) (A (axes K k j))).trans
+    ((A.inner_map_map (axes K k i) (axes K k j)).trans
+      (orthonormal_iff_ite.mp (axes K k).orthonormal i j))
+
 def reframe (v : Frame K n k) (A : Rigid K k) : Frame K n k :=
-  ⟨fun i => (frameIso v (A (axes K k i)) : Coord K n), by
-    have orthogonal : Orthonormal K (fun i => frameIso v (A (axes K k i))) :=
-      ((axes K k).orthonormal.comp_linearIsometryEquiv A).comp_linearIsometryEquiv
-        (E' := ↥(frameSpan v).val) (frameIso v)
-    exact orthogonal.comp_linearIsometry (frameSpan v).val.subtypeₗᵢ⟩
+  ⟨_,orthonormalImage (frameSpan v).val (frameIso v) A⟩
 
 private theorem frameIso_formula (v : Frame K n k) (x : Coord K k) :
     (frameIso v x : Coord K n) = ∑ i, ⟪axes K k i,x⟫_K • v.val i := by

@@ -14,7 +14,7 @@ abbrev Skin (n : ℕ) := ↥(sphere (0 : Point n) 1)
 
 variable {n : ℕ}
 
-lemma bound (x : Solid n) : ‖x.val‖ ≤ 1 := by simpa [mem_closedBall] using x.property
+lemma bound (x : Solid n) : ‖x.val‖ ≤ 1 := mem_closedBall_zero_iff.mp x.property
 lemma unit (x : Skin n) : ‖x.val‖ = 1 := by simpa [mem_sphere] using x.property
 
 def clip (x : Point n) : Solid n :=

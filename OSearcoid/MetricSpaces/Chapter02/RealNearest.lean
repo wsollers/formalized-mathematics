@@ -85,15 +85,22 @@ theorem theorem_2_8_4 (copy : Isometry line) (z : Y) : ∃ s, Nearest z (range l
   linarith
 abbrev IsometricRealLineHasNearestPoints := @theorem_2_8_4
 
+private theorem isometryForMetric {Z : Type*} {d : Z → Z → ℝ} (metric : IsMetric d)
+    (f : ℝ → Z) (preserves : ∀ u v : ℝ, d (f u) (f v) = |u - v|) :
+    letI := metric.toSpace
+    Isometry f := by
+  letI := metric.toSpace
+  exact isometry_iff_dist_eq.mpr preserves
+
 theorem example_2_8_5 (a b : Euclidean 2) (direction : b ≠ 0)
     (d : Euclidean 2 → Euclidean 2 → ℝ) (metric : IsMetric d)
     (unitSpeed : ∀ u v : ℝ, d (a + u • b) (a + v • b) = |u - v|) :
     letI := metric.toSpace
+    letI := @PseudoMetricSpace.toPseudoEMetricSpace _ metric.toSpace.toPseudoMetricSpace
     let line := fun t : ℝ => a + t • b
     Isometry line ∧ ∀ z, ∃ s, Nearest z (range line) s := by
-  letI := metric.toSpace
-  have copy : Isometry (fun t : ℝ => a + t • b) := isometry_iff_dist_eq.mpr unitSpeed
-  exact ⟨copy, theorem_2_8_4 copy⟩
+  have copy := isometryForMetric metric (fun t : ℝ => a + t • b) unitSpeed
+  exact ⟨copy, @theorem_2_8_4 _ metric.toSpace _ copy⟩
 abbrev NearestOnUnitSpeedAffineLine := example_2_8_5
 
 theorem p051_l36 : Isometry ((↑) : ℝ → ℂ) ∧
@@ -122,25 +129,32 @@ theorem boxMetric : IsMetric boxDistance :=
 
 theorem example_2_8_6 :
     letI := boxMetric.toSpace
+    letI := @PseudoMetricSpace.toPseudoEMetricSpace _ boxMetric.toSpace.toPseudoMetricSpace
     Isometry ((↑) : ℝ → ℂ) ∧ PointDistance Complex.I (range ((↑) : ℝ → ℂ)) = 1 ∧
     ∀ x : ℝ, Nearest Complex.I (range ((↑) : ℝ → ℂ)) x ↔ x ∈ Icc (-1 : ℝ) 1 := by
   letI := boxMetric.toSpace
-  have formula (x : ℝ) : dist Complex.I (x : ℂ) = max |x| 1 := by
-    change boxDistance Complex.I x = _
+  have formula (x : ℝ) : boxDistance Complex.I x = max |x| 1 := by
     simp [boxDistance]
   have gap : PointDistance Complex.I (range ((↑) : ℝ → ℂ)) = ENNReal.ofReal 1 := by
     refine pointDistance_of_bound (mem_range_self (f := ((↑) : ℝ → ℂ)) 0) ?_ ?_
-    · simp [formula]
+    · change boxDistance Complex.I ((0 : ℝ) : ℂ) = 1
+      rw [formula]
+      norm_num
     rintro _ ⟨x, rfl⟩
+    change 1 ≤ boxDistance Complex.I x
     rw [formula]; exact le_max_right _ _
-  refine ⟨isometry_iff_dist_eq.mpr ?_, gap.trans ENNReal.ofReal_one, fun x => ?_⟩
+  refine ⟨isometryForMetric boxMetric Complex.ofReal ?_, gap.trans ENNReal.ofReal_one, fun x => ?_⟩
   · intro x y
-    change boxDistance x y = dist x y
-    simp [boxDistance, Real.dist_eq]
-  unfold Nearest definition_2_8_1
-  rw [gap, edist_dist, ENNReal.ofReal_eq_ofReal_iff dist_nonneg zero_le_one, formula,
-    max_eq_right_iff, abs_le]
-  exact and_iff_right (mem_range_self x)
+    simp [boxDistance, max_eq_left (abs_nonneg (x - y))]
+  rw [nearest_range_iff Complex.ofReal Complex.I x]
+  change (∀ y : ℝ, boxDistance Complex.I x ≤ boxDistance Complex.I y) ↔ _
+  simp only [formula]
+  constructor
+  · intro least
+    have atZero : max |(0 : ℝ)| 1 ≤ 1 := max_le (by simp) le_rfl
+    exact abs_le.mp ((le_max_left _ _).trans ((least 0).trans atZero))
+  intro inside y
+  exact (max_le (abs_le.mpr inside) le_rfl).trans (le_max_right _ _)
 abbrev SupMetricRealAxisNearestSegment := example_2_8_6
 
 end OSearcoid.MetricSpaces.Chapter02

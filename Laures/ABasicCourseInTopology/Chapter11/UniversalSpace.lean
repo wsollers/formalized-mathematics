@@ -189,7 +189,9 @@ private lemma firstActive_map {m n : ℕ} (index : Fin (m + 1) →o Fin (n + 1))
   · apply target.2
     rw [weightAt]
     exact (lt_of_lt_of_le (lt_of_le_of_ne (stdSimplex.zero_le weights _) source.1.symm)
-      (Finset.single_le_sum (f := weights.val) (fun vertex _ => stdSimplex.zero_le weights vertex)
+      (Finset.single_le_sum (f := weights.val)
+        (s := Finset.univ.filter fun vertex => index vertex = index (firstActive weights))
+        (fun vertex _ => stdSimplex.zero_le weights vertex)
         (Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩))).ne'
   · by_contra! before
     apply target.1

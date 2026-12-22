@@ -45,7 +45,8 @@ abbrev OneSliceSuffices := @p170_l29
 theorem theorem_8_2_2 (coveringMap : Covering p) (f : C(Z,X)) (H : C(I × Z,B))
     (initialCondition : ∀ z, H (0,z) = p (f z)) :
     ∃! F : C(I × Z,X), p ∘ F = H ∧ ∀ z, F (0,z) = f z :=
-  ⟨coveringMap.liftHomotopy H f initialCondition,⟨coveringMap.liftHomotopy_lifts ..,coveringMap.liftHomotopy_zero ..⟩,
+  ⟨coveringMap.liftHomotopy H f initialCondition,
+    ⟨coveringMap.liftHomotopy_lifts ..,coveringMap.liftHomotopy_zero H f initialCondition⟩,
     fun F => (coveringMap.eq_liftHomotopy_iff' initialCondition F).mpr⟩
 abbrev LiftDeformation := @theorem_8_2_2
 

@@ -135,7 +135,7 @@ private theorem section_start (n : ℤ) (z : Circle) : sectionMap n z 1 = z := b
 private def splitMap (f : CircleMaps) : Coordinates :=
   (Multiplicative.ofAdd (Degree f),f 1,
     ⟨f / sectionMap (Degree f) (f 1),by rw [degree_div,section_degree,sub_self],
-      by rw [div_apply,section_start,div_self]⟩)
+      by rw [div_apply,section_start,div_self']⟩)
 private def joinMap (v : Coordinates) := sectionMap v.1.toAdd v.2.1 * v.2.2.val
 
 def p131_l21 : CircleMaps ≃ₜ Coordinates where

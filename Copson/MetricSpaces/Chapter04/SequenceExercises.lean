@@ -50,7 +50,7 @@ theorem exercise_4_3_terms (n i : ℕ) :
   rw [harmonicPartial, lp.coeFn_sum]
   refine (Finset.sum_apply (M := fun _ : ℕ => ℝ) i (Finset.range (n + 1))
     (fun j => Pi.single j (harmonicVector j))).trans ?_
-  rw [Finset.sum_pi_single, Finset.mem_range, Nat.lt_succ_iff] <;> rfl
+  simp only [Finset.sum_pi_single, Finset.mem_range, Nat.lt_succ_iff, harmonicVector]
 abbrev HarmonicTruncationCoordinates := exercise_4_3_terms
 
 def truncatedHarmonic (n : ℕ) : FiniteSequences :=

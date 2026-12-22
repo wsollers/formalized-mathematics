@@ -34,7 +34,8 @@ theorem p173_l15 (p : X → Y) (hp : IsCoveringMap p) (n : ℕ)
     have eq := comm (g z)
     change _ = H (H.symm (k z.1,z.2)) at eq
     rw [H.apply_symm_apply] at eq
-    exact Prod.ext (Subtype.ext (congrArg (fun a : U × Fin n => a.1.val) eq)) (congrArg Prod.snd eq)
+    exact Prod.ext (Subtype.ext (congrArg (fun a : U × Fin n => a.1.val) eq))
+      (congrArg (fun a : U × Fin n => a.2) eq)
   · have hc := hp.continuous
     unfold f j; fun_prop
   · unfold g k; fun_prop

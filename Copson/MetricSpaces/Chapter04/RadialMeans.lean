@@ -60,7 +60,7 @@ lemma radialTriangle {f g : ℂ → ℂ} (left : ContinuousOn f disc) (right : C
           _ ≤ (a * b) * (‖f z‖ + ‖g z‖) ^ 2 := by
             gcongr; exact norm_add_le _ _
           _ ≤ _ := by nlinarith [sq_nonneg (b * ‖f z‖ - a * ‖g z‖)])
-    rw [circleAverage_fun_add partF.circleIntegrable' partG.circleIntegrable',
+    rw [circleAverage_add partF.circleIntegrable' partG.circleIntegrable',
       averageScale _ _ r, averageScale _ _ r, averageScale _ _ r,
       ← radialSquare, ← radialSquare, ← radialSquare] at estimate
     apply (sq_le_sq₀ (radialNonneg _ _) (by positivity : 0 ≤ a + b)).mp
@@ -95,13 +95,15 @@ private lemma averageNormBound {f : ℂ → ℂ} (continuous : ContinuousOn f di
     circleAverage (fun z => ‖f z‖) 0 r.val ≤ radial f r := by
   let average := circleAverage (fun z => ‖f z‖) 0 r.val
   have norms := (continuous.mono (circleInDisc r)).norm
+  have squares : ContinuousOn (fun z => ‖f z‖ ^ 2) (sphere 0 |r.val|) := norms.pow 2
   have scaled : ContinuousOn (fun z => (2 * average) * ‖f z‖) (sphere 0 |r.val|) :=
     continuousOn_const.mul norms
   have constant : ContinuousOn (fun _ : ℂ => average ^ 2) (sphere 0 |r.val|) := continuousOn_const
   have comparison := circleAverage_mono scaled.circleIntegrable'
-    ((norms.pow 2).add constant).circleIntegrable' (fun z _ => by
+    (squares.add constant).circleIntegrable' (fun z _ => by
+      simp only [Pi.add_apply]
       nlinarith [sq_nonneg (‖f z‖ - average)])
-  rw [circleAverage_fun_add (norms.pow 2).circleIntegrable' constant.circleIntegrable',
+  rw [circleAverage_add squares.circleIntegrable' constant.circleIntegrable',
     circleAverage_const, averageScale _ _ r, ← radialSquare] at comparison
   change 2 * average * average ≤ radial f r ^ 2 + average ^ 2 at comparison
   change average ≤ radial f r

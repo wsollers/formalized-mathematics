@@ -44,7 +44,8 @@ theorem p059_l26 (p : Plane) (outside : p ∉ hyperbola) :
     let radius := min 1 (|1 - p 0 * p 1| / (1 + |p 0| + |p 1|))
     0 < radius ∧ ∀ q ∈ hyperbola, radius ≤ dist p q := by
   let radius := min 1 (|1 - p 0 * p 1| / (1 + |p 0| + |p 1|))
-  have residual := abs_pos.mpr (sub_ne_zero.mpr (mt (onHyperbola p).mpr outside).symm)
+  have offCurve : p 0 * p 1 ≠ 1 := mt (onHyperbola p).mpr outside
+  have residual := abs_pos.mpr (sub_ne_zero.mpr offCurve.symm)
   have denominator : 0 < 1 + |p 0| + |p 1| := by positivity
   have cap : radius ≤ 1 := min_le_left _ _
   have estimate : radius * (1 + |p 0| + |p 1|) ≤ |1 - p 0 * p 1| :=
@@ -135,8 +136,9 @@ theorem p297_l34 {b c x : ℝ} (positive : 0 < b) (miss : c ≠ sin (1/b))
       abs_of_pos (mul_pos inDomain positive), div_le_div_iff₀ (by positivity) (by positivity)]
     calc
       _ ≤ r * b^2 := mul_le_mul_of_nonneg_right near.le (sq_nonneg _)
-      _ ≤ _ := by nlinarith [mul_le_mul_of_nonneg_left
-        (show b^2 ≤ 2*(x*b) by nlinarith) nonnegative]
+      _ ≤ r * (2 * (x*b)) := mul_le_mul_of_nonneg_left
+        (by nlinarith [mul_lt_mul_of_pos_right lower positive]) nonnegative
+      _ = 2 * r * (x*b) := by ring
   have separation : r + 2*r/b^2 ≤ |sin (1/b)-c| := by
     rw [add_comm, ← le_sub_iff_add_le, div_le_iff₀ (by positivity)]
     have upper : r * (b^2+2) ≤ |sin (1/b)-c| * b^2 :=

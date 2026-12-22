@@ -15,7 +15,7 @@ private theorem normalLift :
     ∃! q : C(CircleMaps,Paths ℝ), ∀ f, Lifts (normalizedLoops f) (q f) ∧ q f 0 = 0 :=
   exercise_6_4_110 normalizedLoops (ContinuousMap.const _ 0) fun f => by
     change f (turn 0) / f 1 = Wrap 0
-    rw [p041_l30.1,div_self,wrap_zero]
+    rw [p041_l30.1,div_self',wrap_zero]
 
 def travel := normalLift.exists.choose
 @[simp] theorem travel_start (f : CircleMaps) : travel f 0 = 0 := (normalLift.exists.choose_spec f).2
@@ -23,7 +23,7 @@ theorem travel_spec (f : CircleMaps) (t : I) : Wrap (travel f t) = f (turn t) / 
   DFunLike.congr_fun (normalLift.exists.choose_spec f).1 t
 
 theorem p127_l25 (f : CircleMaps) : ∃ n : ℤ, travel f 1 = n := by
-  have h : Wrap (travel f 1) = Wrap 0 := by rw [travel_spec,p041_l30.2,div_self,wrap_zero]
+  have h : Wrap (travel f 1) = Wrap 0 := by rw [travel_spec,p041_l30.2,div_self',wrap_zero]
   simpa only [sub_zero] using (p125_l36 _ _).mp h
 abbrev IntegralTravel := p127_l25
 

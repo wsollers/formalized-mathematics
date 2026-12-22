@@ -44,7 +44,7 @@ theorem figure_3_9 (a : ℝ) (b : unitInterval) {r : ℝ} (hr : 0 < r) (hs : r <
     have hi : n < 1 := by exact_mod_cast (show (n : ℝ) < 1 by linarith)
     have h0 : n = 0 := by omega
     rw [h0,Int.cast_zero,add_zero] at hn
-    exact Subtype.ext (Prod.ext hn.symm (congrArg Prod.snd he))
+    exact Subtype.ext (Prod.ext hn.symm (congrArg (fun p : Cylinder => p.2) he))
 abbrev RoundCylinderChart := @figure_3_9
 
 theorem figure_3_9_1 {a b r : ℝ} (hr : 0 < r) (ha : r < a) (ha' : a+r < 1)

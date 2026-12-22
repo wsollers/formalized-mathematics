@@ -22,7 +22,7 @@ def analytic : TopCat.LocalPredicate fun _ : line => ℝ where
   res := by
     intro small large inclusion value localExpansions point
     obtain ⟨extension, patch, member, inside, atPoint, agrees⟩ :=
-      localExpansions (inclusion point)
+      localExpansions ⟨point.val, inclusion.le point.property⟩
     exact ⟨extension, patch ⊓ small, ⟨member, point.property⟩, inf_le_right,
       atPoint, fun test => agrees ⟨test.val, test.property.1⟩⟩
   locality := by
@@ -60,9 +60,9 @@ lemma expansion_unique {center : ℝ} {germ : Stalk family center} {first second
   apply firstSeries.eq_formalMultilinearSeries_of_eventually secondSeries
   filter_upwards [patch.isOpen.mem_nhds member] with point inside
   let test : patch := ⟨point, inside⟩
-  exact (onFirst (toFirst test)).trans
+  exact (onFirst ⟨test.val, toFirst.le test.property⟩).trans
     ((congrArg (fun value : Sections family patch => value.val test) same).trans
-      (onSecond (toSecond test)).symm)
+      (onSecond ⟨test.val, toSecond.le test.property⟩).symm)
 
 lemma germ_unique {center : ℝ} {first second : Stalk family center} {series : ConvergentSeries}
     (left : Expands center first series) (right : Expands center second series) : first = second := by
@@ -110,8 +110,9 @@ def exercise_10_2_166 (domain : Opens Taylor.line) (center : domain) :
     Stalk ((RestrictionToOpen domain).obj Taylor.functions).presheaf center ≃
       Taylor.ConvergentSeries :=
   let restriction := (OpenPullbackIsRestriction domain).app Taylor.functions
-  let onStalks := (TopCat.Sheaf.forget (Type 0) _ ⋙
-    TopCat.Presheaf.stalkFunctor (Type 0) center).mapIso restriction.symm
+  let domainSpace := (Opens.toTopCat Taylor.line).obj domain
+  let onStalks := (TopCat.Sheaf.forget (Type 0) domainSpace ⋙
+    TopCat.Presheaf.stalkFunctor (X := domainSpace) (Type 0) center).mapIso restriction.symm
   onStalks.toEquiv.trans ((stalkOnPullback domain.inclusion' Taylor.functions center).trans
     (Taylor.coefficients center.val))
 abbrev AnalyticGermsAreConvergentSeries := exercise_10_2_166

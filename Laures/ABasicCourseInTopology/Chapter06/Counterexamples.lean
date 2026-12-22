@@ -110,6 +110,7 @@ theorem exercise_6_2_100_4 : ∃ S : Set SineSpace, IsPathConnected S ∧ ¬ IsP
   obtain ⟨x,hx,y,hy,e⟩ := figure_3_3 0 ε he
   refine ⟨q ⟨y,hy⟩,mem_range_self _,?_⟩
   change dist ((0,0) : ℝ × ℝ) (y,sin y⁻¹) < ε
+  change (y,sin y⁻¹) = (x,sin 0) at e
   rw [e]
   simpa [Prod.dist_eq,Real.dist_eq,abs_of_pos hx.1,max_lt_iff,he] using hx.2
 abbrev ClosureCanLosePaths := exercise_6_2_100_4

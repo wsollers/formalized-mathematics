@@ -119,14 +119,15 @@ def objectIso (C : Type*) [Category C] : Setoid C where
 
 def p140_l12 : HoGroupoids.{u} ⥤ Type u where
   obj A := Quotient (objectIso A.bundle)
-  map := Quotient.lift (fun F => Quotient.map F.obj
-    (by rintro _ _ ⟨i⟩; exact ⟨F.mapIso i⟩)) (by
+  map {A B} := Quotient.lift (fun F : A.bundle ⥤ B.bundle =>
+    ↾(Quotient.map (sa := objectIso A.bundle) (sb := objectIso B.bundle) F.obj
+      (by rintro _ _ ⟨i⟩; exact ⟨F.mapIso i⟩))) (by
       rintro F G ⟨i⟩
-      funext a
+      refine ConcreteCategory.hom_ext _ _ fun a => ?_
       exact Quotient.inductionOn a fun x => Quotient.sound ⟨i.app x⟩)
-  map_id _ := funext fun x => Quotient.inductionOn x fun _ => rfl
+  map_id _ := ConcreteCategory.hom_ext _ _ fun x => Quotient.inductionOn x fun _ => rfl
   map_comp f g := Quotient.inductionOn f fun _ => Quotient.inductionOn g fun _ =>
-    funext fun x => Quotient.inductionOn x fun _ => rfl
+    ConcreteCategory.hom_ext _ _ fun x => Quotient.inductionOn x fun _ => rfl
 abbrev TakeIsoClasses := p140_l12
 
 def isoComponents (X : Type*) [TopologicalSpace X] :
@@ -135,8 +136,8 @@ def isoComponents (X : Type*) [TopologicalSpace X] :
     (remark_7_1_6 a.as b.as).trans ⟨fun h => Quotient.exact h,fun h => Quotient.sound h⟩
 
 theorem p140_l13 (f : C(X,Y)) (a : Quotient (objectIso (PathGroupoid X))) :
-    isoComponents Y (Quotient.map (s₁ := objectIso (PathGroupoid X))
-      (s₂ := objectIso (PathGroupoid Y)) (FundamentalGroupoid.map f).obj
+    isoComponents Y (Quotient.map (sa := objectIso (PathGroupoid X))
+      (sb := objectIso (PathGroupoid Y)) (FundamentalGroupoid.map f).obj
       (by rintro _ _ ⟨i⟩; exact ⟨(FundamentalGroupoid.map f).mapIso i⟩) a) =
     p114_l21 f (isoComponents X a) := Quotient.inductionOn a fun _ => rfl
 abbrev NaturalComponentFactorization := @p140_l13
@@ -172,14 +173,14 @@ def collapseTo {A B : Type} (b : Cluster B) : Cluster A ⥤ Cluster B where
 def example_7_1_15 (i : Fin 3) : Cluster Unit ≌ Cluster (Fin 3) :=
   CategoryTheory.Equivalence.mk (collapseTo ⟨i⟩) (collapseTo ⟨()⟩)
     (NatIso.ofComponents (fun _ => (Groupoid.isoEquivHom ..).symm ⟨trivial⟩)
-      (fun _ => Subsingleton.elim _ _))
+      (fun _ => rfl))
     (NatIso.ofComponents (fun _ => (Groupoid.isoEquivHom ..).symm ⟨trivial⟩)
-      (fun _ => Subsingleton.elim _ _))
+      (fun _ => rfl))
 abbrev ThreePointEquivalence := example_7_1_15
 
 theorem figure_7_4 {A : Type} (a b : Cluster A) :
     Nonempty (a ≅ b) ∧ Subsingleton (End a) :=
-  ⟨⟨(Groupoid.isoEquivHom ..).symm ⟨trivial⟩⟩,inferInstance⟩
+  ⟨⟨(Groupoid.isoEquivHom ..).symm ⟨trivial⟩⟩,(p136_l22 a a).1⟩
 abbrev TrivialPointGroups := @figure_7_4
 
 theorem p141_l34 {A B : Type*} [Groupoid B] (s : A → B)

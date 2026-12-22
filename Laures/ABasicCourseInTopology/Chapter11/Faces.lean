@@ -120,6 +120,7 @@ private theorem normalizeFace (rule : FaceRule complex allowed) (point : Walls a
       have positive := lt_of_le_of_ne (stdSimplex.zero_le weights (active index))
         ((nonzero _).mp ⟨index, rfl⟩).symm
       exact (lt_of_lt_of_le positive (Finset.single_le_sum (f := weights.val)
+        (s := Finset.univ.filter fun source => simplex.val source = simplex.val (active index))
         (fun vertex _ => stdSimplex.zero_le weights vertex)
         (Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩))).ne'
     let liftIndex := fun index => Function.invFun support (simplex.val (active index))

@@ -24,8 +24,7 @@ abbrev Disc (E : Type) [NormedAddCommGroup E] := ↥(Metric.closedBall (0 : E) 1
 def origin : Disc E := ⟨0,Metric.mem_closedBall_self zero_le_one⟩
 abbrev Without (x : X) := ↥({x}ᶜ : Set X)
 
-lemma bound (x : Disc E) : ‖x.val‖ ≤ 1 := by
-  simpa [Metric.mem_closedBall] using x.property
+lemma bound (x : Disc E) : ‖x.val‖ ≤ 1 := mem_closedBall_zero_iff.mp x.property
 
 def factor (t : I) (r : ℝ) := (1-t.val)/r + t.val
 

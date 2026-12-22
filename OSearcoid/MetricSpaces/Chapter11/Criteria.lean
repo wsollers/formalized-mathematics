@@ -56,8 +56,9 @@ theorem theorem_11_1_1_v (X : Type*) [MetricSpace X] :
       ∀ f : X → Bool, Continuous f → f = (fun _ => false) ∨ f = (fun _ => true) := by
   constructor
   · intro connected
-    rcases isEmpty_or_nonempty X with empty | ⟨base⟩
+    rcases isEmpty_or_nonempty X with empty | inhabited
     · exact .inl empty
+    let base := inhabited.some
     right
     intro f continuous
     have fixed : f = fun _ => f base := funext fun _ => connected.constant continuous
@@ -138,7 +139,8 @@ theorem p210_l11 [Countable X] {a b : X} (distinct : a ≠ b) :
     ∃ r ∈ Ioo 0 (dist a b), (∀ x, dist x a ≠ r) ∧ ball a r = closedBall a r ∧
       IsClopen (ball a r) ∧ a ∈ ball a r ∧ b ∉ ball a r := by
   have gap : ¬ Ioo 0 (dist a b) ⊆ range (fun x => dist x a) := fun cover =>
-    (dist_pos.mpr distinct).not_ge (Real.Ioo_countable_iff.mp ((countable_range _).mono cover))
+    (dist_pos.mpr distinct).not_ge
+      (Cardinal.Real.Ioo_countable_iff.mp ((countable_range _).mono cover))
   obtain ⟨r, between, missed⟩ := not_subset.mp gap
   have avoids (x : X) : dist x a ≠ r := fun hit => missed ⟨x, hit⟩
   have balls : ball a r = closedBall a r :=

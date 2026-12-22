@@ -54,32 +54,34 @@ lemma collapse_fiber (x y : Disc) : collapse x = collapse y ↔ sameAfterCollaps
 lemma collapse_surj : Surjective collapse := by
   rintro ⟨⟨z,t⟩,h⟩
   change normSq z + t ^ 2 = 1 at h
-  have ht : -1 ≤ t := by nlinarith [normSq_nonneg z]
-  by_cases e : t = -1
+  have heightBound : -1 ≤ t := by nlinarith [normSq_nonneg z]
+  by_cases southPole : t = -1
   · subst t
     have hz : z = 0 := normSq_eq_zero.mp (by linarith)
     subst z
     refine ⟨rim 1,Subtype.ext ?_⟩
     norm_num [collapse,shrink,rim]
-  let a := Real.sqrt ((1 + t) / 2)
-  have ha : 0 < a := Real.sqrt_pos.mpr (by linarith)
-  have ha2 : a * a = (1 + t) / 2 := Real.mul_self_sqrt (by linarith)
-  let w : ℂ := z / ((2 * a : ℝ) : ℂ)
-  have hw : normSq w = (1 - t) / 2 := by
+  let scale := Real.sqrt ((1 + t) / 2)
+  have radicandPositive : 0 < (1 + t) / 2 := by
+    linarith [lt_of_le_of_ne heightBound (Ne.symm southPole)]
+  have scalePositive : 0 < scale := Real.sqrt_pos.mpr radicandPositive
+  have scaleSquared : scale * scale = (1 + t) / 2 := Real.mul_self_sqrt radicandPositive.le
+  let w : ℂ := z / ((2 * scale : ℝ) : ℂ)
+  have radiusSquared : normSq w = (1 - t) / 2 := by
     dsimp only [w]
     rw [normSq_div,normSq_ofReal]
     apply (div_eq_iff (by positivity)).mpr
-    nlinarith [congrArg (fun u : ℝ => 2 * (1 - t) * u) ha2]
-  have hm : w ∈ closedBall (0 : ℂ) 1 := by
+    nlinarith [congrArg (fun u : ℝ => 2 * (1 - t) * u) scaleSquared]
+  have inDisc : w ∈ closedBall (0 : ℂ) 1 := by
     rw [mem_closedBall,dist_zero_right,← not_lt,← one_lt_normSq_iff]
     linarith
-  let x : Disc := ⟨w,hm⟩
-  have hsh : shrink x = a := by
-    change Real.sqrt (1 - normSq w) = a
+  let x : Disc := ⟨w,inDisc⟩
+  have recoverScale : shrink x = scale := by
+    change Real.sqrt (1 - normSq w) = scale
     rw [show 1 - normSq w = (1+t)/2 by linarith]
   refine ⟨x,Subtype.ext (Prod.ext ?_ ?_)⟩
   · change ((2 * shrink x : ℝ) : ℂ) * w = z
-    rw [hsh]
+    rw [recoverScale]
     exact mul_div_cancel₀ z (ofReal_ne_zero.mpr (by positivity))
   · change 1 - 2 * normSq w = t
     linarith

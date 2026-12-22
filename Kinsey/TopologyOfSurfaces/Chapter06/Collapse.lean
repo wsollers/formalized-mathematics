@@ -60,8 +60,9 @@ theorem p139_l06_realization (n : ℕ) (hn : 1 < n) :
     isCompact_iff_compactSpace.mp (isCompact_closedBall _ _)
   let u : Set (closedDisc n) := Subtype.val ⁻¹' ball (0 : Point n) 1
   have ho : IsOpen u := isOpen_ball.preimage continuous_subtype_val
+  letI : LocallyCompactSpace u := ho.locallyCompactSpace
   have rim (x : closedDisc n) : x ∉ u ↔ ‖x.val‖ = 1 := by
-    have hx : ‖x.val‖ ≤ 1 := by simpa [mem_closedBall] using x.property
+    have hx : ‖x.val‖ ≤ 1 := mem_closedBall_zero_iff.mp x.property
     simp only [u,mem_preimage,mem_ball,dist_zero_right,not_lt]
     exact ⟨fun h => le_antisymm hx h,fun h => h.ge⟩
   have onto : Function.Surjective (pinch u) := by

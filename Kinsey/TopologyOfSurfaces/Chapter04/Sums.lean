@@ -77,7 +77,7 @@ lemma restore_cap (h : Surface X) (p : Patch X) (a : Circle → A)
   intro x y
   constructor
   · intro eq
-    have hn : ‖(e y).val‖ ≤ 1 := by simpa [mem_closedBall] using (e y).property
+    have hn : ‖(e y).val‖ ≤ 1 := mem_closedBall_zero_iff.mp (e y).property
     have heq : ‖(e y).val‖ = 1 := le_antisymm hn (not_lt.mp fun hy =>
       x.property ⟨e y,hy,eq.symm⟩)
     let u : Circle := ⟨(e y).val,by simp [mem_sphere,heq]⟩

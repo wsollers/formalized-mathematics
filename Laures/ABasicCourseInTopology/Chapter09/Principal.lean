@@ -89,12 +89,15 @@ def bundleAction (bundle : PrincipalBundle G p) : MulAction G X where
     let chart := preferred bundle (p point)
     have member := (preferredSpec bundle (p point)).1
     have inside := (preferredSpec bundle (p point)).2
-    have translated : p (move bundle h point) ∈ chart.baseSet := by rw [moveOver]; exact inside
+    have translated : p (move bundle h point) ∈ chart.baseSet := by
+      rw [moveOver bundle h point]
+      exact inside
     change move bundle (g*h) point = move bundle g (move bundle h point)
     rw [p197_l11 bundle chart member g _ translated]
     change slide chart (g*h) point = _
     unfold slide
-    rw [moveOver,show (chart (move bundle h point)).2 = _ from slideRead chart h point inside,
+    rw [moveOver bundle h point,
+      show (chart (move bundle h point)).2 = (chart point).2 * h⁻¹ from slideRead chart h point inside,
       mul_inv_rev,mul_assoc]
 
 theorem p197_l12 (bundle : PrincipalBundle G p) :
@@ -106,14 +109,18 @@ theorem p197_l12 (bundle : PrincipalBundle G p) :
   rintro ⟨g,point⟩
   let chart := preferred bundle (p point)
   have inside := (preferredSpec bundle (p point)).2
-  have openSource := chart.open_source.mem_nhds (chart.mem_source.mpr (x := point) inside)
+  have inSource : point ∈ chart.source := chart.mem_source.mpr inside
+  have openSource := chart.open_source.mem_nhds inSource
+  have chartAt : ContinuousAt (fun pair : G × X => chart pair.2) (g,point) :=
+    (chart.toOpenPartialHomeomorph.continuousAt inSource).comp_of_eq continuous_snd.continuousAt rfl
   have coordinates : ContinuousAt (fun pair : G × X => (p pair.2,(chart pair.2).2 * pair.1⁻¹)) (g,point) :=
     ((locallyTrivialContinuous (p195_l06 bundle)).comp continuous_snd).continuousAt.prodMk
-      (((chart.toOpenPartialHomeomorph.continuousAt (chart.mem_source.mpr inside)).comp
-        continuous_snd.continuousAt).snd.mul continuous_fst.continuousAt.inv)
+      (chartAt.snd.mul continuous_fst.continuousAt.inv)
+  have inTarget : (p point,(chart point).2 * g⁻¹) ∈ chart.target := chart.mem_target.mpr inside
   refine ((chart.toOpenPartialHomeomorph.continuousAt_symm
-    (chart.mem_target.mpr inside)).comp coordinates).congr ?_
-  filter_upwards [continuous_snd.continuousAt.preimage_mem_nhds openSource] with pair inChart
+    inTarget).comp_of_eq coordinates rfl).congr ?_
+  filter_upwards [(continuous_snd.continuousAt (x := (g,point))).preimage_mem_nhds openSource]
+    with pair inChart
   exact (p197_l11 bundle chart (preferredSpec bundle _).1 pair.1 pair.2 (chart.mem_source.mp inChart)).symm
 abbrev ContinuousPrincipalAction := @p197_l12
 
@@ -153,7 +160,7 @@ lemma adaptedTransition (bundle : Principal G p) {source target : Trivialization
   have samePoint : value⁻¹ • origin = source.toOpenPartialHomeomorph.symm (base,value) := by
     apply chartDeterminesPoint source (by rw [bundle.over,projects]; exact inSource)
     · rw [bundle.over,projects,source.proj_symm_apply' inSource]
-    · rw [sourceLaw _ _ (by rwa [projects]),source.apply_symm_apply' inSource]
+    · rw [sourceLaw _ _ (by rwa [projects]),source.apply_symm_apply' (x := value) inSource]
       have label : source origin = (base,1) := source.apply_symm_apply' inSource
       rw [label,inv_inv,one_mul]
   have equation := targetLaw value⁻¹ origin (by rwa [projects])
@@ -173,8 +180,8 @@ def Principal.asBundle [ContinuousSMul G X] (bundle : Principal G p) : Principal
   apply ContinuousAt.continuousWithinAt
   have pointInTarget : source.toOpenPartialHomeomorph.symm (base,1) ∈ target.source := by
     rw [target.mem_source,source.proj_symm_apply' inside.2]; exact inside.1
-  exact ((target.toOpenPartialHomeomorph.continuousAt pointInTarget).comp
-    (source.continuousAt_symm_prodMk_left inside.2)).snd
+  exact ((target.toOpenPartialHomeomorph.continuousAt pointInTarget).comp_of_eq
+    (source.continuousAt_symm_prodMk_left (v := 1) inside.2) rfl).snd
 
 theorem theorem_9_2_2_free (bundle : Principal G p) : Free G X := by
   intro point
@@ -198,7 +205,9 @@ theorem p197_l21 (bundle : Principal G p) (base : B) :
     invFun label := ⟨chart.toOpenPartialHomeomorph.symm (base,label),chart.proj_symm_apply' inside⟩
     left_inv point := Subtype.ext (by
       change chart.toOpenPartialHomeomorph.symm (base,(chart point.val).2) = point.val
-      rw [← show p point.val = base from point.property,chart.symm_apply_mk_proj (member point)])
+      exact (congrArg (fun b => chart.toOpenPartialHomeomorph.symm (b,(chart point.val).2))
+        (show p point.val = base from point.property).symm).trans
+          (chart.symm_apply_mk_proj (member point)))
     right_inv label := congrArg Prod.snd (chart.apply_symm_apply' inside)
     continuous_toFun := (chart.toOpenPartialHomeomorph.continuousOn.comp_continuous
       continuous_subtype_val member).snd

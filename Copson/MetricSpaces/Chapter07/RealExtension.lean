@@ -14,8 +14,12 @@ private def gauge (A : Set X) (x : X) :=
 
 private lemma gaugeRegular (A : Set X) : Continuous (gauge A) := by
   by_cases inhabited : A.Nonempty
-  · simpa [gauge, inhabited] using (continuous_infDist_pt (s := A))
-  · simp [gauge, inhabited, continuous_const]
+  · have same : gauge A = fun x => infDist x A := by funext x; simp [gauge, inhabited]
+    rw [same]
+    exact continuous_infDist_pt A
+  · have same : gauge A = fun _ => 1 := by funext x; simp [gauge, inhabited]
+    rw [same]
+    exact continuous_const
 
 private lemma gaugeZero {x : X} (inside : x ∈ A) : gauge A x = 0 := by
   simp [gauge, show A.Nonempty from ⟨_, inside⟩, infDist_zero_of_mem inside]
@@ -97,15 +101,18 @@ theorem p111_l28_corrected (closed : IsClosed F) (regular : ContinuousOn f F)
   obtain ⟨continuous, low, high, middle⟩ := p111_l12 left right apart
   have small (x) : |sign x| ≤ 1 := by
     by_cases first : x ∈ lower
-    · simp [sign, low x first]
+    · rw [show sign x = -1 from low x first]
+      norm_num
     by_cases second : x ∈ upper
-    · simp [sign, high x second]
+    · rw [show sign x = 1 from high x second]
+      norm_num
     exact (middle x ⟨first, second⟩).le
   have size (x) : |M / 3 * sign x| ≤ M / 3 := by
     rw [abs_mul, abs_of_pos (by positivity : 0 < M / 3)]
     exact mul_le_of_le_one_right (by positivity) (small x)
   refine ⟨fun x => M / 3 * sign x, continuous_const.mul continuous, size, ?_, ?_⟩
   · intro x member
+    change |f x - M / 3 * sign x| ≤ 2 * M / 3
     obtain ⟨below, above⟩ := abs_le.mp (bound x member)
     by_cases first : f x ≤ -(M/3)
     · have equal : sign x = -1 := low x ⟨member, below, first⟩
@@ -119,6 +126,7 @@ theorem p111_l28_corrected (closed : IsClosed F) (regular : ContinuousOn f F)
     rw [abs_le]
     constructor <;> linarith
   · intro x outside
+    change |M / 3 * sign x| < M / 3
     rw [abs_mul, abs_of_pos (by positivity : 0 < M / 3)]
     exact mul_lt_of_lt_one_right (by positivity)
       (middle x ⟨fun member => outside member.1, fun member => outside member.1⟩)
@@ -201,7 +209,8 @@ theorem p112_l16 (positive : 0 < M)
 abbrev GeometricTailEstimate := @p112_l16
 
 private lemma decay (M : ℝ) : Tendsto (ResidualBudget M) atTop (𝓝 0) := by
-  simpa [ResidualBudget, p112_l14] using
+  change Tendsto (fun n : ℕ => (2 / 3 : ℝ) ^ n * M) atTop (𝓝 0)
+  simpa only [zero_mul] using
     (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0 : ℝ) ≤ 2/3)
       (by norm_num : (2 : ℝ)/3 < 1)).mul_const M
 

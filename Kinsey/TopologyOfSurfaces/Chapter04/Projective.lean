@@ -53,7 +53,7 @@ lemma polar_norm (p : Cylinder) : ‖(polar p).val‖ = p.2.val := by
 
 lemma polar_surj : Surjective polar := by
   intro z
-  have hz : ‖z.val‖ ≤ 1 := by simpa [mem_closedBall] using z.property
+  have hz : ‖z.val‖ ≤ 1 := mem_closedBall_zero_iff.mp z.property
   refine ⟨(Circle.exp z.val.arg,⟨‖z.val‖,norm_nonneg _,hz⟩),Subtype.ext ?_⟩
   exact Complex.norm_mul_exp_arg_mul_I z.val
 

@@ -36,7 +36,8 @@ lemma integratedSquare (ordered : a ≤ b) (f g : C(Icc a b, ℝ)) :
 lemma squareIntegralDistance (ordered : a ≤ b) (f g : C(Icc a b, ℝ)) :
     dist (intoSquareIntegral a b f) (intoSquareIntegral a b g) =
       Chapter01.RootIntegratedSquare ordered f g := by
-  apply (sq_eq_sq₀ dist_nonneg (Real.sqrt_nonneg _)).mp
+  have nonnegative : 0 ≤ Chapter01.RootIntegratedSquare ordered f g := Real.sqrt_nonneg _
+  apply (sq_eq_sq₀ dist_nonneg nonnegative).mp
   rw [integratedSquare ordered, intervalIntegral.integral_of_le ordered,
     ← integral_Icc_eq_integral_Ioc, ← integral_subtype_comap measurableSet_Icc,
     dist_eq_norm, ← map_sub, ← real_inner_self_eq_norm_sq, L2.inner_def]
@@ -44,8 +45,7 @@ lemma squareIntegralDistance (ordered : a ≤ b) (f g : C(Icc a b, ℝ)) :
   have represents : (intoSquareIntegral a b (f - g) : Icc a b → ℝ) =ᵐ[intervalVolume a b] f - g :=
     ContinuousMap.coeFn_toLp (p := 2) (𝕜 := ℝ) (intervalVolume a b) (f - g)
   filter_upwards [represents] with t same
-  rw [real_inner_self_eq_norm_sq, same]
-  simp [errorSquare, Real.norm_eq_abs]
+  simp [real_inner_self_eq_norm_sq, same, errorSquare, Real.norm_eq_abs]
 
 theorem p064_l02 (ordered : a < b) : Chapter02.IsMetric (Chapter01.RootIntegratedSquare ordered.le) := by
   have injective : Function.Injective (intoSquareIntegral a b) := by

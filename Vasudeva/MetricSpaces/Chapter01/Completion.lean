@@ -52,11 +52,9 @@ abbrev UnitIntervalCompletions := p062_l04
 
 theorem p062_l06 (a b : ℝ) :
     definition_1_5_1 (fun f : polynomialFunctions (Icc a b) => (f : C(Icc a b, ℝ))) := by
-  refine completion_of_dense
-    (isometry_subtype_coe (s := (polynomialFunctions (Icc a b) : Set C(Icc a b, ℝ)))) ?_
-  intro f
-  rw [Subtype.range_coe]
-  exact continuousMap_mem_polynomialFunctions_closure a b f
+  let polynomials : Set C(Icc a b, ℝ) := polynomialFunctions (Icc a b)
+  have dense : Dense polynomials := fun f => continuousMap_mem_polynomialFunctions_closure a b f
+  exact completion_of_dense (isometry_subtype_coe (s := polynomials)) dense.denseRange_val
 abbrev PolynomialCompletion := p062_l06
 
 theorem definition_1_5_2 (embed : X → Y) :
@@ -83,12 +81,16 @@ private theorem ontoExtension {embed : X → Y} (completion : definition_1_5_1 e
   exact ⟨⟨Equiv.ofBijective _ ⟨iso.injective, onto⟩, iso⟩,
     Completion.extension_coe completion.2.1.uniformContinuous⟩
 
+private theorem canonicalCompletion (X : Type*) [MetricSpace X] :
+    definition_1_5_1 ((↑) : X → Completion X) :=
+  completion_of_dense Completion.coe_isometry Completion.denseRange_coe
+
 theorem theorem_1_5_3 (X : Type*) [MetricSpace X] :
     definition_1_5_1 ((↑) : X → Completion X) ∧
     ∀ {Y Z : Type*} [MetricSpace Y] [MetricSpace Z] (left : X → Y) (right : X → Z),
       definition_1_5_1 left → definition_1_5_1 right →
         ∃ e : Y ≃ᵢ Z, ∀ x, e (left x) = right x := by
-  refine ⟨completion_of_dense Completion.coe_isometry Completion.denseRange_coe, ?_⟩
+  refine ⟨canonicalCompletion X, ?_⟩
   intro Y Z _ _ left right first second
   letI := first.1
   letI := second.1
@@ -158,7 +160,7 @@ theorem p063_l21 (X : Type*) [MetricSpace X] [Nonempty X] :
   letI : Nonempty (Quotient (pathSetoid X)) :=
     ⟨Quotient.mk (pathSetoid X) ⟨fun _ => x, tendsto_const_nhds.cauchySeq⟩⟩
   refine ⟨⟨injective, fun y => ?_⟩, pullMetric injective⟩
-  obtain ⟨u, tends⟩ := (theorem_1_5_3 X).1.2.2 y
+  obtain ⟨u, tends⟩ := (canonicalCompletion X).2.2 y
   have cauchy : CauchySeq u := by
     simpa only [Metric.cauchySeq_iff, Function.comp_apply, Completion.dist_eq] using tends.cauchySeq
   exact ⟨Quotient.mk _ ⟨u, cauchy⟩, tendsto_nhds_unique (p064_l08 ⟨u, cauchy⟩) tends⟩

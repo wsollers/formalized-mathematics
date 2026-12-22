@@ -62,7 +62,7 @@ def pointLabels (family : SetSheaf PointSpace.{u}) :
   left_inv value := (pointStalk family).symm_apply_apply value
   right_inv := by
     rintro ⟨⟨⟩, germ⟩
-    exact congrArg (TopCat.Presheaf.EtaleSpace.mk PUnit.unit)
+    exact congrArg (fun value => (⟨PUnit.unit, value⟩ : EtaleSpace family.presheaf))
       ((pointStalk family).apply_symm_apply germ)
 
 def example_10_3_7_locallyConstant (X : TopCat.{u}) (family : SetSheaf PointSpace.{u})

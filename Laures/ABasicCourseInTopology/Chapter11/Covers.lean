@@ -35,13 +35,23 @@ def doubleOverlap :
 def p241_l32 :
     (Σ first, Σ second, ↥(cover first ∩ cover second)) ≃ₜ DoubleFiber (CoverProjection cover) := by
   apply (doubleOverlap cover).toHomeomorphOfContinuousOpen
-  · exact continuous_sigma fun _ => continuous_sigma fun _ =>
-      ((continuous_sigmaMk.comp (continuous_subtype_val.subtype_mk _)).prodMk
-        (continuous_sigmaMk.comp (continuous_subtype_val.subtype_mk _))).subtype_mk _
+  · refine continuous_sigma fun first => continuous_sigma fun second => ?_
+    have left : Continuous (fun point : ↥(cover first ∩ cover second) =>
+        (⟨point.val, point.property.1⟩ : cover first)) := by
+      apply Continuous.subtype_mk
+      exact continuous_subtype_val
+    have right : Continuous (fun point : ↥(cover first ∩ cover second) =>
+        (⟨point.val, point.property.2⟩ : cover second)) := by
+      apply Continuous.subtype_mk
+      exact continuous_subtype_val
+    apply Continuous.subtype_mk
+    exact ((continuous_sigmaMk (σ := fun index => ↥(cover index)) (i := first)).comp left).prodMk
+      ((continuous_sigmaMk (σ := fun index => ↥(cover index)) (i := second)).comp right)
   · refine isOpenMap_sigma.mpr fun first => isOpenMap_sigma.mpr fun second => ?_
     intro subset opened
     obtain ⟨ambient, ambientOpen, rfl⟩ := isOpen_induced_iff.mp opened
-    let left := Sigma.mk first '' ((Subtype.val : cover first → X) ⁻¹' ambient)
+    let left := @Sigma.mk J (fun index => ↥(cover index)) first ''
+      ((Subtype.val : cover first → X) ⁻¹' ambient)
     let right := Set.range (@Sigma.mk J (fun index => ↥(cover index)) second)
     have leftOpen : IsOpen left := isOpenMap_sigmaMk _ (ambientOpen.preimage continuous_subtype_val)
     have rightOpen : IsOpen right := isOpenMap_sigmaMk.isOpen_range
@@ -59,7 +69,10 @@ def p241_l32 :
         exact equality
       refine ⟨⟨leftPoint.val, leftPoint.property, same.symm ▸ rightPoint.property⟩, member, ?_⟩
       apply Subtype.ext
-      exact Prod.ext leftEq ((congrArg (Sigma.mk second) (Subtype.ext same)).trans rightEq)
+      have sameRight : (⟨leftPoint.val, same.symm ▸ rightPoint.property⟩ : cover second) =
+          rightPoint := Subtype.ext same
+      exact Prod.ext leftEq ((congrArg (@Sigma.mk J (fun index => ↥(cover index)) second)
+        sameRight).trans rightEq)
 abbrev PairwiseIntersections := @p241_l32
 
 def p242_l21 (indices : Set J) : Set X := ⋂ index ∈ indices, cover index

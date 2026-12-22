@@ -91,7 +91,8 @@ def p241_l11 (base : G) : SingleObj (Aut base) ≌ (IsomorphicTo base).FullSubca
     exact Iso.ext (congrArg (fun arrow : center ⟶ center => arrow.hom) equal)⟩
   letI : inclusion.EssSurj := ⟨by
     rintro ⟨object, ⟨iso⟩⟩
-    exact ⟨SingleObj.star _, ⟨ObjectProperty.isoMk iso⟩⟩⟩
+    exact ⟨SingleObj.star _, ⟨ObjectProperty.isoMk (IsomorphicTo base) iso⟩⟩⟩
+  letI : inclusion.IsEquivalence := {}
   exact inclusion.asEquivalence
 abbrev VertexAutomorphismCategory := @p241_l11
 

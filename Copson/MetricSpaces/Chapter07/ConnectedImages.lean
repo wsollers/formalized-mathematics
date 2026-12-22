@@ -94,7 +94,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {U : Set E}
 theorem p100_l08 (x y : ℝ) (a z : ℂ) (r : ℝ) :
     (Complex.mk x y : ℂ) = x + y * Complex.I ∧
       dist z a = ‖z - a‖ ∧ (z ∈ ball a r ↔ ‖z - a‖ < r) :=
-  ⟨by ext <;> simp, dist_eq_norm _ _, by rw [mem_ball, dist_eq_norm]⟩
+  ⟨Complex.mk_eq_add_mul_I x y, dist_eq_norm _ _, by rw [mem_ball, dist_eq_norm]⟩
 abbrev PlaneCoordinatesAndDiscs := p100_l08
 
 def p100_l11 (U : Set E) :=
@@ -141,10 +141,10 @@ theorem p101_l02 {V W : Set E} {x y : E} (path : p100_l11 U x y) (initial : x �
     ∃ a ∈ V, ∃ b ∈ W, segment ℝ a b ⊆ U := by
   induction path with
   | refl => exact (final initial).elim
-  | @tail z y previous link inductive =>
+  | @tail z y previous link crossing =>
     by_cases inside : z ∈ V
     · exact ⟨z, inside, y, (cover (link (right_mem_segment ℝ z y))).resolve_left final, link⟩
-    · exact inductive inside
+    · exact crossing inside
 abbrev ChainCrossesPartition := @p101_l02
 
 def p101_l07 (x y : E) (t : ℝ) := (1 - t) • x + t • y
@@ -165,8 +165,8 @@ theorem p101_l11 (x y : E) {V W : Set E} (left : IsOpen V) (right : IsOpen W)
       Disjoint first second ∧ (first = ∅ ∨ second = ∅) := by
   intro first second
   have regular := (p101_l08 x y).1
-  have opened := isOpen_Ioo.inter (left.preimage regular)
-  have also := isOpen_Ioo.inter (right.preimage regular)
+  have opened : IsOpen first := isOpen_Ioo.inter (left.preimage regular)
+  have also : IsOpen second := isOpen_Ioo.inter (right.preimage regular)
   have disjoint : Disjoint first second :=
     disjoint_left.mpr fun _ a b => disjoint_left.mp apart a.2 b.2
   have full : first ∪ second = Ioo 0 1 := by

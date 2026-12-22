@@ -46,7 +46,8 @@ def tailDigits (digits : Ternary) : Ternary := fun i => digits (i+1)
 
 private theorem valueStep (digits : Ternary) :
     ofDigits digits = ((digits 0).val + ofDigits (tailDigits digits))/3 := by
-  simpa only [Nat.cast_ofNat, tailDigits] using headValue digits
+  unfold tailDigits
+  simpa only [Nat.cast_ofNat] using headValue digits
 
 theorem stageDigits (n : ℕ) (x : ℝ) :
     x ∈ preCantorSet n ↔ ∃ digits : Ternary, ofDigits digits = x ∧ ∀ i < n, digits i ≠ 1 := by

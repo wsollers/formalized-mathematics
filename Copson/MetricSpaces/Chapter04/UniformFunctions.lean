@@ -67,7 +67,7 @@ theorem p063_l23 (ordered : a < b) :
         (max_eq_left (sub_nonpos.mpr member.2))
     have endpoint := values ⟨b, ordered.le, le_rfl⟩
     simp only [vanishes, Polynomial.eval_zero, max_eq_right (sub_nonneg.mpr right.le)] at endpoint
-    exact (sub_pos.mpr right).ne' endpoint
+    exact (sub_pos.mpr right).ne endpoint
   · have dense : limit ∈ closure (polynomialTraces a b) :=
       continuousMap_mem_polynomialFunctions_closure a b limit
     obtain ⟨approximants, polynomial, converges⟩ := mem_closure_iff_seq_limit.mp dense

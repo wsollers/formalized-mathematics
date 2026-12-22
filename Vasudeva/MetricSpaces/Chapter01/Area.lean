@@ -135,10 +135,12 @@ theorem p050_l40 (n : ℕ) :
       ContinuousMap.one_apply, Real.norm_eq_abs]
     change |min 1 (k*t) - 1| = _
     rw [min_eq_left above, sub_self, abs_zero]
+  have linear : IntervalIntegrable (fun t => k*t) volume 0 (1/k) :=
+    (continuous_id'.intervalIntegrable _ _).const_mul k
   rw [integral_congr first, integral_congr last, intervalIntegral.integral_zero, add_zero,
-    intervalIntegral.integral_sub intervalIntegrable_const
-      ((continuous_const.mul continuous_id').intervalIntegrable _ _),
-    intervalIntegral.integral_const, intervalIntegral.integral_const_mul, integral_id, smul_eq_mul]
+    intervalIntegral.integral_sub intervalIntegrable_const linear,
+    intervalIntegral.integral_const, intervalIntegral.integral_const_mul k (fun t => t),
+    integral_id, smul_eq_mul]
   field_simp
   ring
 abbrev RisingRampArea := p050_l40

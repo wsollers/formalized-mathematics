@@ -62,12 +62,14 @@ theorem p053_l69 (n : ℕ) : stepError (transition n) = 1 / (2 * steep n) := by
     change ‖max 0 (min 1 (k*(t-1/2)+1))‖ = _
     rw [min_eq_right high, max_eq_right low, Real.norm_eq_abs, abs_of_nonneg low]
     ring
+  have linear : IntervalIntegrable (fun t => k*t) volume start (1/2) :=
+    (continuous_id'.intervalIntegrable _ _).const_mul k
   change (∫ t in (0 : ℝ)..(1/2), error t) = 1 / (2*k)
   rw [← integral_add_adjacent_intervals (regular.intervalIntegrable 0 start)
     (regular.intervalIntegrable _ _), integral_congr first, intervalIntegral.integral_zero, zero_add,
-    integral_congr last, intervalIntegral.integral_add
-      ((continuous_const.mul continuous_id').intervalIntegrable _ _) intervalIntegrable_const,
-    intervalIntegral.integral_const_mul, integral_id, intervalIntegral.integral_const, smul_eq_mul]
+    integral_congr last, intervalIntegral.integral_add linear intervalIntegrable_const,
+    intervalIntegral.integral_const_mul k (fun t => t), integral_id, intervalIntegral.integral_const,
+    smul_eq_mul]
   unfold start
   field_simp
   ring

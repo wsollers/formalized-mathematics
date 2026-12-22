@@ -24,8 +24,9 @@ theorem p060_l23_circle :
 abbrev CircleAndDiscBoundaryFixedPoints := p060_l23_circle
 
 theorem p060_l25 :
-    Boundary (Boundary rationalLine) = ∅ ∧ Boundary (Boundary rationalLine) ≠ Boundary rationalLine :=
-  by rw [example_3_2_4.1, Boundary, frontier_univ]; simp
+    Boundary (Boundary rationalLine) = ∅ ∧ Boundary (Boundary rationalLine) ≠ Boundary rationalLine := by
+  rw [example_3_2_4.1, Boundary, frontier_univ]
+  exact ⟨rfl, Set.empty_ne_univ⟩
 abbrev BoundaryIterationCanShrink := p060_l25
 
 theorem theorem_3_3_6 (S : Set X) : Boundary (Boundary S) ⊆ Boundary S :=
@@ -145,7 +146,7 @@ private theorem adjoinClosedSegment {A : Set ℝ} (full : Boundary A = univ) :
   have dense : closure A = univ := by rw [closure_eq_self_union_frontier, full]; simp
   have thin : interior A = ∅ := by rw [← self_sdiff_frontier, full]; simp
   rw [Boundary, frontier, closure_union, dense, univ_union, union_comm A,
-    interior_union_isClosed_of_interior_empty isClosed_Icc thin, interior_Icc, univ_sdiff]
+    interior_union_isClosed_of_interior_empty isClosed_Icc thin, interior_Icc, ← compl_eq_univ_sdiff]
 
 theorem question_3_5_3_add :
     Icc 0 1 ⊆ Boundary rationalLine ∧ Boundary (rationalLine ∪ Icc 0 1) = (Ioo 0 1)ᶜ ∧

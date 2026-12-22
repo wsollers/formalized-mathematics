@@ -81,7 +81,7 @@ lemma divisionContinuousAt {first second : D → X} {center : D}
     (same : ∀ᶠ point in 𝓝 center, p (first point) = p (second point)) :
     ContinuousAt (fun point => bundle.division (first point) (second point)) center := by
   obtain ⟨chart,inside,law⟩ := bundle.charts (p (first center))
-  have inFirst := chart.mem_source.mpr (x := first center) inside
+  have inFirst : first center ∈ chart.source := chart.mem_source.mpr inside
   have inSecond : second center ∈ chart.source :=
     chart.mem_source.mpr (same.self_of_nhds ▸ inside)
   refine ((((chart.toOpenPartialHomeomorph.continuousAt inSecond).comp secondContinuous).snd.inv.mul

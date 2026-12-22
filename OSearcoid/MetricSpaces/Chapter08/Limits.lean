@@ -38,7 +38,8 @@ theorem p302_l17_counterexample :
     PuncturedLimit (id : ℝ → ℝ) univ 0 0 ∧
       ¬ ∀ x ∈ (univ : Set ℝ) \ {0}, dist (id x) 0 < 1 := by
   refine ⟨⟨?_, tendsto_id.mono_left nhdsWithin_le_nhds⟩, fun all => ?_⟩
-  · rw [accumulation_eq_derivedSet, mem_derivedSet, accPt_principal_iff_nhdsWithin, univ_sdiff]
+  · rw [accumulation_eq_derivedSet, mem_derivedSet, accPt_principal_iff_nhdsWithin,
+      ← compl_eq_univ_sdiff]
     infer_instance
   have bad := all 1 (by simp)
   norm_num [Real.dist_eq] at bad
@@ -68,7 +69,7 @@ abbrev IsolatedPointsRequireNoFunctionHypotheses := @exercise_8_4
 theorem p146_l10 : PuncturedLimit (fun x : ℝ => if x = 1 then 1 / 4 else x ^ 2)
     univ 1 1 := by
   rw [PuncturedLimit, definition_8_2_1, accumulation_eq_derivedSet, mem_derivedSet,
-    accPt_principal_iff_nhdsWithin, univ_sdiff]
+    accPt_principal_iff_nhdsWithin, ← compl_eq_univ_sdiff]
   refine ⟨inferInstance, ?_⟩
   have limit : Tendsto (fun x : ℝ => x ^ 2) (𝓝[≠] 1) (𝓝 1) := by
     simpa using ((continuous_id.pow 2 : Continuous (fun x : ℝ => x ^ 2)).continuousWithinAt

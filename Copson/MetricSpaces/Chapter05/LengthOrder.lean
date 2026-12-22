@@ -34,6 +34,7 @@ private lemma packingBound (opened : IsOpen U) (bounded : U ⊆ Ioo (0 : ℝ) 1)
         (fun C member => (p075_l11 opened (part C member)).measurableSet)
         (fun C member => finiteVolume bounded (part C member))).symm
       _ ≤ volume.real (Ioo (0 : ℝ) 1) := measureReal_mono total
+        (by rw [Real.volume_Ioo]; exact ENNReal.ofReal_ne_top)
       _ = 1 := by norm_num [Real.volume_real_Ioo]
   have castBound := (div_le_iff₀ (by exact_mod_cast positive : (0 : ℝ) < n)).mp estimate
   rw [one_mul] at castBound
@@ -198,7 +199,8 @@ theorem p075_l28 (opened : IsOpen U) (bounded : U ⊆ Ioo (0 : ℝ) 1)
   rw [← ordered]
   change i < j ↔ rank ((Equiv.ofInjective rank injective).symm (sorted i)) <
     rank ((Equiv.ofInjective rank injective).symm (sorted j))
-  rw [Equiv.apply_ofInjective_symm, Equiv.apply_ofInjective_symm]
+  rw [Equiv.apply_ofInjective_symm injective (sorted i),
+    Equiv.apply_ofInjective_symm injective (sorted j)]
   exact sorted.strictMono.lt_iff_lt.symm
 abbrev OrderedEnumerationOfInfiniteComponents := @p075_l28
 

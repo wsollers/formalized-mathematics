@@ -62,7 +62,7 @@ theorem p137_l16 (data : ParameterData f a b δ γ k) {α : T → X}
     TendstoUniformlyOn (ParameterIteration f a) α atTop (closedBall b r) ∧
       ContinuousOn α (closedBall b r) := by
   have limit := p137_l15 data solves
-  have sub := closedBall_subset_ball smaller
+  have sub : closedBall b r ⊆ ball b γ := closedBall_subset_ball smaller
   exact ⟨limit.mono sub, (limit.continuousOn (Eventually.of_forall (p137_l17 data)).frequently).mono sub⟩
 abbrev ClosedParameterBallLimit := @p137_l16
 
@@ -80,7 +80,8 @@ theorem p137_l03 [CompleteSpace X] (data : ParameterData f a b δ γ k) :
   classical
   let α := fun t => if ht : t ∈ ball b γ then (p137_l09 data t ht).choose else a
   have solves (t) (ht : t ∈ ball b γ) : α t ∈ ball a δ ∧ f (α t) t = α t := by
-    simpa [α, ht] using (p137_l09 data t ht).choose_spec.1
+    simp only [α, dif_pos ht]
+    exact (p137_l09 data t ht).choose_spec.1
   exact ⟨α, (p137_l15 data solves).continuousOn (Eventually.of_forall (p137_l17 data)).frequently, solves,
     fun t ht x member fixed => (p137_l09 data t ht).unique ⟨member, fixed⟩ (solves t ht)⟩
 abbrev ContinuousParameterFixedPoint := @p137_l03

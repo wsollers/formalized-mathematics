@@ -58,7 +58,7 @@ def flattenCap (p : ProjectivePlane) : Chapter01.Disc :=
   ⟨p.val.1,by
     obtain ⟨z,hz⟩ := p.property
     rw [← hz,Metric.mem_closedBall,dist_zero_right]
-    have h : ‖z.val‖ ≤ 1 := by simpa [Metric.mem_closedBall] using z.property
+    have h : ‖z.val‖ ≤ 1 := mem_closedBall_zero_iff.mp z.property
     change ‖z.val^2‖ ≤ 1
     rw [norm_pow]; nlinarith [norm_nonneg z.val]⟩
 
@@ -74,7 +74,7 @@ theorem p163_l04_counterexample :
   refine ⟨continuous_subtype_val.fst.subtype_mk _,fun _ => rfl,?_,?_,?_,?_⟩
   · intro u
     obtain ⟨z,hz⟩ := IsAlgClosed.exists_pow_nat_eq u.val (show 0 < 2 by decide)
-    have h : ‖u.val‖ ≤ 1 := by simpa [Metric.mem_closedBall] using u.property
+    have h : ‖u.val‖ ≤ 1 := mem_closedBall_zero_iff.mp u.property
     rw [← hz,norm_pow] at h
     refine ⟨project ⟨z,?_⟩,Subtype.ext hz⟩
     rw [Metric.mem_closedBall,dist_zero_right]

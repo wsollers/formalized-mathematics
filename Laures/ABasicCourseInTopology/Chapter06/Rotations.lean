@@ -19,7 +19,9 @@ def rotationPart : C(SL(2,ℝ),↥rotations) :=
       rw [removeTranslation,mul_smul]
       exact inv_smul_eq_iff.mpr (toSL2R_smul_I _).symm
     rw [mul_smul,e,toSL2R_smul_I]⟩,
-    (continuous_const.mul removeTranslation_continuous).subtype_mk _⟩
+    by
+      apply Continuous.subtype_mk
+      exact continuous_const.mul removeTranslation_continuous⟩
 
 def exercise_6_3_106 : ↥rotations ≃ₕ SL(2,ℝ) where
   toFun := ⟨Subtype.val,continuous_subtype_val⟩

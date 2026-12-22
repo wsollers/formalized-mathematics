@@ -144,7 +144,7 @@ theorem p127_l23 {p : Paths Circle} {q r : Paths ℝ} (hq : Lifts p q) (hr : Lif
     ∃ n : ℤ, ∀ t, q t = r t + n := by
   have h (t : I) : Wrap (q t - r t) = 1 := by
     rw [wrap_sub,show Wrap (q t) = p t from DFunLike.congr_fun hq t,
-      show Wrap (r t) = p t from DFunLike.congr_fun hr t,div_self]
+      show Wrap (r t) = p t from DFunLike.congr_fun hr t,div_self']
   obtain ⟨n,hn⟩ := (p125_l36 _ _).mp ((h 0).trans wrap_zero.symm)
   refine ⟨n,fun t => ?_⟩
   have e := figure_6_6.const_of_comp (q.continuous.sub r.continuous)

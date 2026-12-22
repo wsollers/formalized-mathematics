@@ -7,7 +7,7 @@ noncomputable section
 private abbrev D := Chapter01.Disc
 
 def halfDisc (z : D) : D := ⟨z.val / 2,by
-  have hz : ‖z.val‖ ≤ 1 := by simpa [mem_closedBall] using z.property
+  have hz : ‖z.val‖ ≤ 1 := mem_closedBall_zero_iff.mp z.property
   rw [mem_closedBall,dist_zero_right,norm_div]
   norm_num
   linarith⟩
@@ -19,7 +19,7 @@ def filling (z : D) := project (halfDisc z)
 
 lemma fill_inj : Injective filling := by
   intro x y h
-  have hx : ‖x.val‖ ≤ 1 := by simpa [mem_closedBall] using x.property
+  have hx : ‖x.val‖ ≤ 1 := mem_closedBall_zero_iff.mp x.property
   rcases (figure_4_29.1 _ _).mp h with e | ⟨he,_⟩
   · apply Subtype.ext
     have e' : x.val / 2 = y.val / 2 := congrArg Subtype.val e
@@ -42,7 +42,7 @@ lemma fill_seam {f : MobiusBand → ProjectivePlane}
   · intro h
     obtain ⟨p,rfl⟩ := band_surj x
     rw [e] at h
-    have hz : ‖z.val‖ ≤ 1 := by simpa [mem_closedBall] using z.property
+    have hz : ‖z.val‖ ≤ 1 := mem_closedBall_zero_iff.mp z.property
     have eq : halfDisc z = polar (outer p) := by
       rcases (figure_4_29.1 _ _).mp h with he | ⟨he,_⟩
       · exact he
@@ -89,7 +89,7 @@ theorem exercise_4_20_band :
     · intro h
       obtain ⟨z | x,rfl⟩ := cap_cover e u
       · refine ⟨z,?_,rfl⟩
-        have hz : ‖z.val‖ ≤ 1 := by simpa [mem_closedBall] using z.property
+        have hz : ‖z.val‖ ≤ 1 := mem_closedBall_zero_iff.mp z.property
         refine lt_of_le_of_ne hz fun he => ?_
         let i : Circle := ⟨z.val,by simp [mem_sphere,he]⟩
         exact h ⟨freeEdge i,((fill_seam e z _).mpr ⟨i,rfl,rfl⟩).symm⟩

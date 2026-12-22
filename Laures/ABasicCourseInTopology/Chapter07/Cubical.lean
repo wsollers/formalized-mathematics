@@ -1,4 +1,5 @@
 import Laures.ABasicCourseInTopology.Chapter07.Groupoids
+import Laures.ABasicCourseInTopology.Chapter02.Cells
 import Laures.ABasicCourseInTopology.Chapter03.QuotientSeparation
 import Mathlib.Topology.Compactification.OnePoint.Sphere
 import Mathlib.Order.Interval.Set.IsoIoo
@@ -67,7 +68,7 @@ def centered (n : ℕ) : ↥((wall n)ᶜ) ≃ₜ (Fin n → OpenUnit) where
     have h := (z.val i).property
     have a : (z.val i).val ≠ 0 := fun e => z.property ⟨i,Or.inl (Subtype.ext e)⟩
     have b : (z.val i).val ≠ 1 := fun e => z.property ⟨i,Or.inr (Subtype.ext e)⟩
-    constructor <;> linarith [h.1,h.2]⟩
+    constructor <;> linarith [lt_of_le_of_ne h.1 a.symm,lt_of_le_of_ne h.2 b]⟩
   invFun z := ⟨fun i => ⟨((z i).val+1)/2,by
     constructor <;> linarith [(z i).property.1,(z i).property.2]⟩,by
     rintro ⟨i,h|h⟩
@@ -77,14 +78,19 @@ def centered (n : ℕ) : ↥((wall n)ᶜ) ≃ₜ (Fin n → OpenUnit) where
     linarith [(z i).property.2]⟩
   left_inv _ := Subtype.ext (funext fun _ => Subtype.ext (by dsimp; ring))
   right_inv _ := funext fun _ => Subtype.ext (by dsimp; ring)
-  continuous_toFun := by fun_prop
+  continuous_toFun := by
+    apply continuous_pi
+    intro i
+    apply Continuous.subtype_mk
+    exact (continuous_const.mul ((continuous_apply i).comp
+      continuous_subtype_val).subtype_val).sub continuous_const
   continuous_invFun := by fun_prop
 
 def sphere (n : ℕ) : Collapse (wall n) ≃ₜ ↥(UnitSphere n) := by
   let e := (centered n).trans (Homeomorph.piCongrRight
     (fun _ => (orderIsoIooNegOneOne ℝ).symm.toHomeomorph))
   let r : OnePoint (Fin n → ℝ) ≃ₜ ↥(Rim (n+1)) :=
-    onePointEquivSphereOfFinrankEq (ι := Fin (n+1)) (by simp)
+    onePointEquivSphereOfFinrankEq (ι := Fin (n+1)) (V := Fin n → ℝ) (by simp)
   exact (((compactify (closed n)).trans e.onePointCongr).trans r).trans
     (Homeomorph.setCongr (Set.ext fun _ => rim_norm))
 
