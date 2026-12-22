@@ -123,6 +123,13 @@ theorem p027_l21 {f g : ℝ → ℝ} (smaller : p027_l14 f g) (h : ℝ → ℝ) 
   Filter.Eventually.mono smaller fun t strict => by dsimp; linarith
 abbrev TranslateEventualInequality := @p027_l21
 
+theorem p027_l23 {f g h : ℝ → ℝ} (smaller : p027_l14 f g)
+    (positive : p027_l14 (fun _ => 0) h) :
+    p027_l14 (fun t => f t * h t) (fun t => g t * h t) :=
+  Filter.Eventually.mono (Filter.Eventually.and smaller positive) fun _ both =>
+    mul_lt_mul_of_pos_right both.1 both.2
+abbrev MultiplyEventualInequalityByPositive := @p027_l23
+
 theorem p027_l25 (n : ℕ) : p027_l14 (fun _ => n) id :=
   eventually_gt_atTop (n : ℝ)
 abbrev ParameterExceedsEachNatural := p027_l25

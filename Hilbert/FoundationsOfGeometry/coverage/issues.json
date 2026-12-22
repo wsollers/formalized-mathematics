@@ -39,7 +39,6 @@
     {"id":"p025_l23","pdf":[25,25],"lines":[23,24],"issue":"The segment transport and full interpretation remain."},
     {"id":"p026_l35","pdf":[26,26],"lines":[35,35],"issue":"The example refutes full SAS; IV.6 itself requires a separate angle witness."},
     {"id":"p026_l41","pdf":[26,27],"lines":[41,13],"issue":"One needs germs, exclusion of the zero germ and control of zeros and poles."},
-    {"id":"p027_l23","pdf":[27,27],"lines":[23,24],"issue":"The ordered field of germs is not constructed."},
     {"id":"p027_l31","pdf":[27,27],"lines":[31,46],"issue":"Need the plane model and interpretation of all remaining groups."},
     {"id":"p029_l40","pdf":[29,29],"lines":[40,49],"issue":"The eventual-order witness still lacks a field of germs."},
     {"id":"theorem_21","pdf":[30,30],"lines":[13,16],"issue":"The field calculation is not the synthetic proof by angle operators and cyclic quadrilaterals.","partial":"theorem_21_coordinates"},
