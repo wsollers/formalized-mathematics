@@ -31,3 +31,12 @@ remaining laws. In §11 the arguments of `ShearedLength` are coordinate
 differences. The two dot products are ordinary Euclidean ones, not those
 of the sheared metric. In §12 eventual comparison is on representatives;
 no field structure on all real functions is claimed.
+
+## III. Proportion
+
+The seventeen laws in §13 concern the real numbers, not Lean's `Complex`.
+In §§14–17 we use commuting field coordinates for the algebraic consequences
+only. The cross product of two intercept directions tests parallel directions
+and does not exclude coincident lines. These calculations do not establish
+the synthetic construction of segment arithmetic from Pascal. The original
+geometric results remain separate open records.

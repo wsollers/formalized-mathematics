@@ -40,6 +40,17 @@
     {"id":"p026_l35","pdf":[26,26],"lines":[35,35],"issue":"The example refutes full SAS; IV.6 itself requires a separate angle witness."},
     {"id":"p026_l41","pdf":[26,27],"lines":[41,13],"issue":"One needs germs, exclusion of the zero germ and control of zeros and poles."},
     {"id":"p027_l23","pdf":[27,27],"lines":[23,24],"issue":"The ordered field of germs is not constructed."},
-    {"id":"p027_l31","pdf":[27,27],"lines":[31,46],"issue":"Need the plane model and interpretation of all remaining groups."}
+    {"id":"p027_l31","pdf":[27,27],"lines":[31,46],"issue":"Need the plane model and interpretation of all remaining groups."},
+    {"id":"p029_l40","pdf":[29,29],"lines":[40,49],"issue":"The eventual-order witness still lacks a field of germs."},
+    {"id":"theorem_21","pdf":[30,30],"lines":[13,16],"issue":"The field calculation is not the synthetic proof by angle operators and cyclic quadrilaterals.","partial":"theorem_21_coordinates"},
+    {"id":"p030_l17","pdf":[30,34],"lines":[17,23],"issue":"Need synthetic projection, cancellation and treatment of coincident auxiliary points."},
+    {"id":"p035_l09","pdf":[35,35],"lines":[9,22],"issue":"Missing construction of the quotient by congruence."},
+    {"id":"p035_l23","pdf":[35,38],"lines":[23,9],"issue":"Derive the laws geometrically, without assuming field multiplication."},
+    {"id":"p039_l04","pdf":[39,39],"lines":[4,6],"issue":"Triangle angles are not yet constructed."},
+    {"id":"theorem_22","pdf":[39,40],"lines":[7,6],"issue":"The common-scale computation does not establish the general reduction by altitudes.","partial":"p039_l21"},
+    {"id":"theorem_23","pdf":[40,40],"lines":[12,22],"issue":"Need the bridge to geometric parallelism, including exclusion of coincident joins.","partial":"theorem_23_coordinates"},
+    {"id":"p040_l24","pdf":[40,41],"lines":[24,2],"issue":"A geometric construction of additive inverses is missing."},
+    {"id":"p041_l22","pdf":[41,42],"lines":[22,5],"issue":"Missing coordinate realization in both dimensions."},
+    {"id":"p042_l06","pdf":[42,42],"lines":[6,42],"issue":"Need the dyadic separation and completion arguments."}
   ]
 }

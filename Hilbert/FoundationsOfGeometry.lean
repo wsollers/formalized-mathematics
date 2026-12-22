@@ -1,3 +1,4 @@
 import Hilbert.FoundationsOfGeometry.Chapter01.Connection
 import Hilbert.FoundationsOfGeometry.Chapter01.OrderAndCongruence
 import Hilbert.FoundationsOfGeometry.Chapter02.Models
+import Hilbert.FoundationsOfGeometry.Chapter03.Proportion
