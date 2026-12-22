@@ -21,3 +21,12 @@ parametric in a property, not a derivability claim for a syntactic schema.
 `⋂₀ A` is used as an intersection satisfying the membership law only
 under `A.Nonempty`; Mathlib’s default at the empty family is not a
 universal set. Set difference is relative to its first operand.
+
+## Chapter03 · Relations and functions
+
+Kuratowski pairs, products and the double union are untyped `ZFSet`
+constructions. For graph laws use a binary predicate `R x y` on typed
+carriers; even a non-relation set induces such a predicate by testing
+membership of its ordered pairs. Converse discards non-pair elements; the
+double-converse statement is therefore only about graphs. Total maps in
+3J use subtypes as needed, retaining the nonempty source assumption.
