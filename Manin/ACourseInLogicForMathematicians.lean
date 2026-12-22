@@ -1,1 +1,2 @@
 import Manin.ACourseInLogicForMathematicians.Chapter01.ExpressionsAndTranslations
+import Manin.ACourseInLogicForMathematicians.Chapter02.TruthAndSelfReference

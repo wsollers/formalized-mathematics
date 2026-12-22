@@ -16,3 +16,13 @@ interpretation and arithmetic translations use `ℕ`; no derivability follows.
 In 3.5 the displayed antecedent expresses transitivity of the set, not
 transitivity of the relation on its members. In 3.14 the missing universal
 binder of the divisor variable must not be silently inserted.
+
+## Chapter02 · Truth and deducibility
+
+`Fin n` shifts the source positions down by one. Mathlib bound indices
+separate binding from valuation of free variables. The soundness rules
+are semantic statements only, distinct from the source’s sequence
+calculus. SELF is a separate syntax with arbitrary finite symbol strings
+as payloads; the diagonal witnesses are evaluated using the recursive
+naming rule, not a truth predicate assumed to exist. PDF 100 repeats the
+label 12.6 where the surrounding numbering suggests 12.16; use a page ID.
