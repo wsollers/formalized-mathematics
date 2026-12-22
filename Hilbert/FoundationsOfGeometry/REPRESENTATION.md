@@ -78,3 +78,15 @@ positivity in §38 quantifies strictly over real embeddings, including
 the empty family. `NonnegativeRationalFourSquares` applies the integral
 four-square theorem to the numerator times the denominator, then divides
 each witness by the denominator. This proves the constant case only.
+
+## Appendix. Displacements
+
+The group `G` is the given displacement group, not all permutations.
+Its rotation subgroup at a center is the stabilizer. The orbit is defined
+even for the center itself, but only a distinct starting point gives a
+true circle in Hilbert's sense. Approximation of
+source and target triangles simultaneously is closure in a product of two
+triple spaces, not just closedness of each separate orbit. Allow repeated
+entries, as in the special cases on p. 90. Fixing the center or repeating
+one coordinate gives continuous maps whose preimages prove those cases.
+These results hold without constructing the orientation-preserving action.

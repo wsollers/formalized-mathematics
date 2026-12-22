@@ -6,3 +6,4 @@ import Hilbert.FoundationsOfGeometry.Chapter04.Content
 import Hilbert.FoundationsOfGeometry.Chapter05.Desargues
 import Hilbert.FoundationsOfGeometry.Chapter06.Archimedes
 import Hilbert.FoundationsOfGeometry.Chapter07.Constructions
+import Hilbert.FoundationsOfGeometry.Appendix.Displacements
