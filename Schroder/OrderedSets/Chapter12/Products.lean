@@ -4,6 +4,7 @@ import Mathlib.Order.CompleteLattice.Basic
 namespace Schroder.OrderedSets.Chapter12
 
 open Set Chapter01 Chapter04
+universe u v w
 variable {P Q X Y Z : Type*} [PartialOrder P] [PartialOrder Q] [PartialOrder X]
   [PartialOrder Y] [PartialOrder Z]
 
@@ -62,10 +63,10 @@ def definition_12_28 {ι : Type*} {F G : ι → Type*} [∀ i, PartialOrder (F i
   ⟨fun x i => f i (x i), fun _ _ h i => (f i).monotone (h i)⟩
 abbrev CoordinatewiseMap := @definition_12_28
 
-def definition_12_35 (P : Type*) [PartialOrder P] : Prop :=
-  ∀ (A B : Type*) [PartialOrder A] [PartialOrder B], (P ≃o (A × B)) →
+def definition_12_35 (P : Type u) [PartialOrder P] : Prop :=
+  ∀ (A : Type v) (B : Type w) [PartialOrder A] [PartialOrder B], (P ≃o (A × B)) →
     (Nonempty A ∧ Subsingleton A) ∨ (Nonempty B ∧ Subsingleton B)
-abbrev ProductIndecomposable := @definition_12_35
+abbrev ProductIndecomposable := @definition_12_35.{u, v, w}
 
 theorem proposition_12_39_product : Nonempty (X × Y ≃o Y × X) ∧
     Nonempty ((X × Y) × Z ≃o X × Y × Z) :=
@@ -107,8 +108,6 @@ def definition_12_16 {n : ℕ} (f : P × X →o P × X) (r : X → P →o P)
     (∀ j : Fin (n + 1), 0 < j.val → r x (a j) = a j) ∧
     (definition_12_13 f).1 x (a (Fin.last n)) = a (Fin.last n)
 abbrev SpecialFence := @definition_12_16
-
-universe u
 
 def definition_12_29 (P : Type u) [PartialOrder P] : Prop :=
   ∀ (A B : Type u) (U : A → Type u) (V : B → Type u)
