@@ -56,3 +56,7 @@ Use the real inner product and its induced norm, not the sup norm on a product. 
 ## 12 · Groups
 
 Group maps use the bundled type `G →* H`. The right regular action uses multiplication on the right by the inverse. Subgroup and element orders are expressed via `Nat.card` and `orderOf` with finiteness assumptions explicit.
+
+## 13 · GroupPresentations
+
+The free group lift retains the actual homomorphism and uniqueness. Group order is `Nat.card`. Nontriviality is necessary for the center conclusion, and Sylow indices give the prime-free part of the finite group order. Simplicity uses cardinality at least five.
