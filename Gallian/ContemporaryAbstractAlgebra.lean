@@ -8,3 +8,4 @@ import Gallian.ContemporaryAbstractAlgebra.Chapter06.Transport
 import Gallian.ContemporaryAbstractAlgebra.Chapter07.IndexAndOrbits
 import Gallian.ContemporaryAbstractAlgebra.Chapter08.ProductGroups
 import Gallian.ContemporaryAbstractAlgebra.Chapter09.Normality
+import Gallian.ContemporaryAbstractAlgebra.Chapter10.KernelsAndImages
