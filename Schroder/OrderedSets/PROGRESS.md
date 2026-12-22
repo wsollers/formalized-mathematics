@@ -1,8 +1,8 @@
 # Ordered Sets — first pass
 
-Through Chapter 12, PDF 340. **Not verified.** No Lean, Lake or local build was run. Only CI can establish elaboration and compilation. This is a partial formalization; the source inventory is not a claim that every exercise, proof or prose statement has been resolved.
+Through Chapter 13, PDF 364. **Not verified.** No Lean, Lake or local build was run. Only CI can establish elaboration and compilation. This is a partial formalization; the source inventory is not a claim that every exercise, proof or prose statement has been resolved.
 
-1,712 indexed rows: 265 implemented (uncompiled definitions and proof scripts), 85 referenced, 1,362 open. There are 319 distinct source declarations, including 141 theorem scripts, each with a direct readable alias. Multiple rows can refer to the same declaration. Of 736 exercise and subpart rows, 694 are open.
+1,791 indexed rows: 276 implemented (uncompiled definitions and proof scripts), 85 referenced, 1,430 open. There are 330 distinct source declarations, including 145 theorem scripts, each with a direct readable alias. Multiple rows can refer to the same declaration. Of 768 exercise and subpart rows, 724 are open.
 
 | Ch. | PDF | Decls. | Implemented | Referenced | Open | Included | Major gaps |
 |---|---|---:|---:|---:|---:|---|---|
@@ -18,7 +18,8 @@ Through Chapter 12, PDF 340. **Not verified.** No Lean, Lake or local build was 
 | 10 | 265–287 | 14 | 13 | 3 | 104 | Order extensions, realizers and dimension | Extension counts, extremal dimension bounds and critical pairs |
 | 11 | 288–304 | 11 | 10 | 1 | 68 | Interval representations and nested filters | Converse representation, collapsibility and reconstruction |
 | 12 | 305–340 | 21 | 16 | 10 | 135 | Products, evaluation and refinement | Fixed-point product theorem and refinement proof |
+| 13 | 341–364 | 11 | 11 | 0 | 68 | Normalized gradings and exponential series | Counting identities and asymptotic estimates |
 
 [Manifest](coverage/manifest.json) · [Open items and exclusions](coverage/issues.json) · [Model choices](REPRESENTATION.md) · [Source coordinates](SOURCE.md)
 
-Next source pass: Chapter 13, PDF 341.
+Next source pass: Appendix A, PDF 365.
