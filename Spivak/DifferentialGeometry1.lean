@@ -1,2 +1,5 @@
 import Spivak.DifferentialGeometry1.Chapter01.LocalModels
 import Spivak.DifferentialGeometry1.Chapter01.Examples
+import Spivak.DifferentialGeometry1.Chapter02.SmoothStructure
+import Spivak.DifferentialGeometry1.Chapter02.Rank
+import Spivak.DifferentialGeometry1.Chapter02.Partitions

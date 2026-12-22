@@ -18,3 +18,4 @@ The contents identify topics, not numbered sections. The scope rows follow these
 | Unit | PDF | Printed |
 |---|---:|---:|
 | Chapter01 · Manifolds | 16–41 | 1–26 |
+| Chapter02 · Differentiable structures | 42–77 | 27–62 |

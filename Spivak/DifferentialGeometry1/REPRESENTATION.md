@@ -14,3 +14,10 @@ numbered from zero. The boundary follows PDF 507:4–8 rather than the erroneous
 existential half-space test. Other corrections on 507:2–3,9 concern the metric
 and the pictures on printed 14 and 22. Spheres are metric spheres, projective
 points are antipodal pairs, and no quotient topology is inferred from the pairs.
+
+## Chapter02 · Differentiable structures
+
+Use `∞` for smoothness. Ranks refer to finite-dimensional tangent spaces;
+the image criterion for regular values works without differentiability.
+Partitions use the σ-compact case. PDF 507:10–18 corrects Theorem 9 and
+Problems 30 and 32; see the corresponding open records.
