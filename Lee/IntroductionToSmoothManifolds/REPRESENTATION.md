@@ -110,3 +110,11 @@ proved, not taken as a new axiom. For a top form a `Fin n`-indexed basis
 records the dimension hypothesis. Proposition 14.9 handles singular as
 well as nonsingular endomorphisms and keeps the determinant sign.
 
+## 15 Orientations
+
+For an old basis `e` and a comparison basis `f`, coefficients of `e` in
+`f` give determinant `f.det e`. Orientation equality uses rays of top forms.
+Two classes are exhibited constructively given a starting ordered basis:
+exhaustion by two representatives and proof they are inequivalent.
+The positive-dimensional case requires `[NeZero n]`.
+

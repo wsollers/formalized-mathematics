@@ -24,6 +24,7 @@ parent does not imply every part is open. No chapter is complete.
 | 12 Tensors | 322–344 | 2 | 2 | 144 | 148 |
 | 13 Riemannian Metrics | 345–366 | 2 | 0 | 139 | 141 |
 | 14 Differential Forms | 367–394 | 3 | 1 | 127 | 131 |
-| Total | 19–394 | 59 | 20 | 2100 | 2179 |
+| 15 Orientations | 395–417 | 3 | 1 | 120 | 124 |
+| Total | 19–417 | 62 | 21 | 2220 | 2303 |
 
-Next: PDF 395.
+Next: PDF 418.
