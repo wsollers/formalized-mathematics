@@ -34,5 +34,6 @@ last chapter of each block. Imports are collected in the book root.
 | 19 | [Vector spaces](Chapter19/BasesAndDimension.lean) | 360–366 | 10 | 7 | 31 |
 | 20 | [Extension fields](Chapter20/SplittingAndMultiplicity.lean) | 369–383 | 7 | 5 | 54 |
 | 21 | [Algebraic extensions](Chapter21/DegreeAndAlgebraicity.lean) | 385–395 | 9 | 5 | 49 |
-Total: 250 | 70 | 1774 (implemented, referenced, open).
-Next: chapter 22, PDF 397.
+| 22 | [Finite fields](Chapter22/FiniteFieldStructure.lean) | 397–406 | 6 | 1 | 45 |
+Total: 256 | 71 | 1819 (implemented, referenced, open).
+Next: chapter 23, PDF 408.
