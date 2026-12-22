@@ -76,3 +76,7 @@ An operator lives in `Module.End`. Spectrum in the base field means eigenvalues,
 ## 17 · Polarization
 
 The book starts with quadratic polynomials. Statements here concern their evaluated quadratic maps; the polynomial comparison remains open. `QuadraticMap.associatedHom` includes the factor one half, unlike `polarBilin`. `[Invertible (2 : K)]` enforces the characteristic restriction.
+
+## 18 · ScalarRestriction
+
+For realification the carrier is unchanged. On the two real coordinates of a complexified space, conjugation reverses the second component. The textbook uses complex linearity in its first argument, whereas Mathlib uses linearity in the second; the displayed pairings reverse the arguments.

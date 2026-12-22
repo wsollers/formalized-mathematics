@@ -27,6 +27,7 @@ is claimed for an open item. See [the ledger](coverage/manifest.json) and
 | 15 | 376–401 | [Eigenvectors](Chapter15/Eigenvectors.lean) | 5 | 4 | 137 |
 | 16 | 402–435 | [BilinearPairings](Chapter16/BilinearPairings.lean) | 4 | 2 | 100 |
 | 17 | 436–472 | [Polarization](Chapter17/Polarization.lean) | 4 | 1 | 144 |
-| **Total** | |  | 111 | 22 | 2010 |
+| 18 | 473–493 | [ScalarRestriction](Chapter18/ScalarRestriction.lean) | 6 | 0 | 59 |
+| **Total** | |  | 117 | 22 | 2069 |
 
-Next: chapter 18, PDF 473.
+Next: chapter 19, PDF 494.
