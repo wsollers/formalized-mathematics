@@ -81,7 +81,7 @@ abbrev InverseClassification := @p180_l26
 abbrev Actions (G : Type u) [Group G] := SingleObj G ⥤ Type u
 
 abbrev restrictAt (b : B) : LocalSystem.{u,u} B ⥤ Actions (FundamentalGroup B b) :=
-  (whiskeringLeft _ _ _).obj (includePoint b)
+  (Functor.whiskeringLeft _ _ _).obj (includePoint b)
 
 omit [LocallyPathConnectedSpace B] in
 theorem p181_l10 [PathConnectedSpace B] (b : B) : (restrictAt b).IsEquivalence := by

@@ -50,7 +50,8 @@ lemma forward_stay (F : C ⥤ E) (Q : E → Prop) (x : C) (h : Q (F.obj x)) :
 
 def retractTo (L : ∀ x, Leg P x) : C ⥤ Marked P where
   obj x := (L x).start
-  map {x y} f := (L x).arrow ≫ f ≫ inv (L y).arrow
+  map {x y} f := show (L x).start.pt ⟶ (L y).start.pt from
+    (L x).arrow ≫ f ≫ inv (L y).arrow
   map_id x := by
     change (L x).arrow ≫ 𝟙 x ≫ inv (L x).arrow = 𝟙 (L x).start.pt
     simp
@@ -61,9 +62,11 @@ def retractTo (L : ∀ x, Leg P x) : C ⥤ Marked P where
 
 theorem figure_7_8 (L : ∀ x, Leg P x) (n : ∀ x h, L x = stay x h) :
     forget P ⋙ retractTo L = 𝟭 _ := by
-  apply Functor.hext (fun x => congrArg Leg.start (n x.pt x.mem))
+  refine Functor.hext ?_ ?_
+  · exact fun x => congrArg Leg.start (n x.pt x.mem)
   intro x y f
-  change HEq ((L x.pt).arrow ≫ (f : x.pt ⟶ y.pt) ≫ inv (L y.pt).arrow) f
+  let arrow : x.pt ⟶ y.pt := f
+  change HEq ((L x.pt).arrow ≫ arrow ≫ inv (L y.pt).arrow) arrow
   rw [n x.pt x.mem,n y.pt y.mem]
   simp [stay]
 abbrev RetractionByWhiskering := @figure_7_8
@@ -71,7 +74,8 @@ abbrev RetractionByWhiskering := @figure_7_8
 lemma retract_square (F : C ⥤ E) (L : ∀ x, Leg (Q ∘ F.obj) x) (K : ∀ y, Leg Q y)
     (h : ∀ x, K (F.obj x) = forward F Q (L x)) :
     F ⋙ retractTo K = retractTo L ⋙ onMarks F Q := by
-  apply Functor.hext (fun x => congrArg Leg.start (h x))
+  refine Functor.hext ?_ ?_
+  · exact fun x => congrArg Leg.start (h x)
   intro x y f
   change HEq ((K (F.obj x)).arrow ≫ F.map f ≫ inv (K (F.obj y)).arrow)
     (F.map ((L x).arrow ≫ f ≫ inv (L y).arrow))
@@ -97,7 +101,8 @@ abbrev mRight (A U V : Set X) := onMarks (restrictRight U V) (over A V)
 abbrev mInc (A U : Set X) := onMarks (inclusion U) (mark A)
 
 lemma marks_commute : mLeft A U V ⋙ mInc A U = mRight A U V ⋙ mInc A V := by
-  apply Functor.hext (fun _ => rfl)
+  refine Functor.hext ?_ ?_
+  · exact fun _ => rfl
   rintro _ _ ⟨p⟩
   rfl
 
@@ -141,24 +146,30 @@ theorem corollary_7_2_5 (o : TwoOpen U V) (hu : Hits A U) (hv : Hits A V)
     unfold L
     split
     · rename_i h
-      rw [connectors_fixed A hw ⟨⟨_,x.as.property,h⟩⟩ a,forward_stay]
+      unfold W
+      erw [connectors_fixed A hw ⟨⟨x.as.val,x.as.property,h⟩⟩ a,forward_stay]
     exact connectors_fixed A hu x a
   have fr (x : PathGroupoid ↥V) (a : over A V x) : R x = stay x a := by
     unfold R
     split
     · rename_i h
-      rw [connectors_fixed A hw ⟨⟨_,h,x.as.property⟩⟩ a,forward_stay]
+      unfold W
+      erw [connectors_fixed A hw ⟨⟨x.as.val,h,x.as.property⟩⟩ a,forward_stay]
     exact connectors_fixed A hv x a
   have fb (x : PathGroupoid X) (a : mark A x) : B x = stay x a := by
     unfold B
     split
-    · rw [fl _ a,forward_stay]
-    · rw [fr _ a,forward_stay]
-  exact p150_l06 (p146_l24 o) (marks_commute A)
+    · rename_i inside
+      erw [fl ⟨⟨x.as,inside⟩⟩ a,forward_stay]
+    · rename_i outside
+      erw [fr ⟨⟨x.as,(o.mem x.as).resolve_left outside⟩⟩ a,forward_stay]
+  exact p150_l06 (p146_l24 o) (marks_commute A (U := U) (V := V))
     (retractTo W) (retractTo L) (retractTo R) (retractTo B)
     (forget _) (forget _) (forget _)
-    (retract_square _ W L l) (retract_square _ W R r)
-    (retract_square _ L B u) (retract_square _ R B v)
+    (retract_square (Q := over A U) (restrictLeft U V) W L l)
+    (retract_square (Q := over A V) (restrictRight U V) W R r)
+    (retract_square (Q := mark A) (inclusion U) L B u)
+    (retract_square (Q := mark A) (inclusion V) R B v)
     rfl rfl (figure_7_8 L fl) (figure_7_8 R fr) (figure_7_8 B fb)
 abbrev VanKampenOnRepresentatives := @corollary_7_2_5
 

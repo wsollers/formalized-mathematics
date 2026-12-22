@@ -66,7 +66,8 @@ lemma isolate_end (x : C) (h : Isolated x) (f : End x →* G) (p : End x) :
 lemma isolate_comp (F : C ⥤ E) (x : C) (h : Isolated x) (k : Isolated (F.obj x))
     (inj : Function.Injective F.obj) (g : End (F.obj x) →* G) :
     F ⋙ isolate _ k g = isolate x h (g.comp (F.mapEnd x)) := by
-  apply Functor.hext (fun _ => rfl)
+  refine Functor.hext ?_ ?_
+  · exact fun _ => rfl
   intro a b p
   by_cases e : x = a
   · subst a
