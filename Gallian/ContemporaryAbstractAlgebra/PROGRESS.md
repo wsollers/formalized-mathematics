@@ -36,5 +36,6 @@ last chapter of each block. Imports are collected in the book root.
 | 21 | [Algebraic extensions](Chapter21/DegreeAndAlgebraicity.lean) | 385–395 | 9 | 5 | 49 |
 | 22 | [Finite fields](Chapter22/FiniteFieldStructure.lean) | 397–406 | 6 | 1 | 45 |
 | 23 | [Geometric constructions](Chapter23/QuadraticObstructions.lean) | 408–415 | 8 | 0 | 45 |
-Total: 264 | 71 | 1864 (implemented, referenced, open).
-Next: chapter 24, PDF 418.
+| 24 | [Sylow theorems](Chapter24/ConjugacyAndSylow.lean) | 418–433 | 16 | 3 | 65 |
+Total: 280 | 74 | 1929 (implemented, referenced, open).
+Next: chapter 25, PDF 435.

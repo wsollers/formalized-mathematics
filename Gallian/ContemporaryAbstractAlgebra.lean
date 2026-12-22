@@ -22,3 +22,4 @@ import Gallian.ContemporaryAbstractAlgebra.Chapter20.SplittingAndMultiplicity
 import Gallian.ContemporaryAbstractAlgebra.Chapter21.DegreeAndAlgebraicity
 import Gallian.ContemporaryAbstractAlgebra.Chapter22.FiniteFieldStructure
 import Gallian.ContemporaryAbstractAlgebra.Chapter23.QuadraticObstructions
+import Gallian.ContemporaryAbstractAlgebra.Chapter24.ConjugacyAndSylow
