@@ -52,3 +52,13 @@ family of unary and binary maps; it constructs a predicate on `ZFSet`, not
 a proof that this predicate is a small pure set. Bounded characterizations
 are proved in the ambient universe. No internal satisfaction, absoluteness,
 constructibility or relative consistency result is inferred from them.
+
+## Chapter05 · Recursive functions and Church’s thesis
+
+Code the positive integer `x` by `x - 1 : ℕ`. Thus code zero represents
+one, truncated predecessor fixes zero, and the source remainder in `[1,x]`
+has code `(y - 1) % x`. Binary functions take a pair of codes. RE and
+computability use Mathlib’s `Primcodable` machines; no equivalence with
+Manin’s inductive description syntax or proof of Church’s thesis is assumed.
+An indexed family is extended by empty fibers off its base, so the diagonal
+predicate includes only base points.
