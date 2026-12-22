@@ -16,5 +16,6 @@ last chapter of each block. Imports are collected in the book root.
 | 1 | [Introduction to groups](Chapter01/SquareSymmetries.lean) | 44–53 | 12 | 2 | 22 |
 | 2 | [Groups](Chapter02/OperationsAndCancellation.lean) | 55–71 | 17 | 3 | 59 |
 | 3 | [Finite groups and subgroups](Chapter03/SubgroupCriteria.lean) | 72–85 | 14 | 7 | 91 |
-Total: 74 | 22 | 242 (implemented, referenced, open).
-Next: chapter 4, PDF 87.
+| 4 | [Cyclic groups](Chapter04/PowersAndGenerators.lean) | 87–109 | 17 | 0 | 141 |
+Total: 91 | 22 | 383 (implemented, referenced, open).
+Next: chapter 5, PDF 110.

@@ -2,3 +2,4 @@ import Gallian.ContemporaryAbstractAlgebra.Chapter00.IntegersAndMappings
 import Gallian.ContemporaryAbstractAlgebra.Chapter01.SquareSymmetries
 import Gallian.ContemporaryAbstractAlgebra.Chapter02.OperationsAndCancellation
 import Gallian.ContemporaryAbstractAlgebra.Chapter03.SubgroupCriteria
+import Gallian.ContemporaryAbstractAlgebra.Chapter04.PowersAndGenerators
