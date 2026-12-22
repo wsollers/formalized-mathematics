@@ -18,4 +18,5 @@ anchor in each row is a place to resume, not a completion boundary.
 | Chapter05 · Vector spaces and modules | 22 | 1 | 155 | PDF 189, line 18 |
 | Chapter06 · Linear groups | 11 | 4 | 77 | PDF 245, line 4 |
 | Chapter07 · Field theory | 16 | 3 | 177 | PDF 270, line 14 |
-| **Total** | **128** | **14** | **932** | |
+| Chapter08 · Finite fields | 16 | 0 | 35 | PDF 322, line 34 |
+| **Total** | **144** | **14** | **967** | |

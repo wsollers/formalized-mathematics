@@ -73,3 +73,13 @@ and the bottom intermediate field is the image of F. The degree is the
 finite vector-space dimension; the embedding count uses separability,
 provided in characteristic zero. Distinguish the relative field
 `algebraicClosure ℚ ℂ` from the type `AlgebraicClosure F`.
+
+## Chapter08
+
+`Fintype.card` counts field elements, including zero. For relative
+Frobenius the exponent is the **base** cardinality. Taking the base to
+be `ZMod p` recovers the p-th power map; degree then means dimension over
+the prime field. Embeddability of one finite field into another is the
+intrinsic version of inclusion in a fixed algebraic closure. The
+cyclotomic Galois group uses automorphisms over ℚ, not all permutations
+of the primitive roots.

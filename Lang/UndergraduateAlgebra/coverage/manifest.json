@@ -25990,5 +25990,1254 @@
     "mathlib": [],
     "status": "open",
     "issue": "Exercise 7 8: infinite extensions: all finite quotients. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p322_l06",
+    "kind": "claim",
+    "pdf": [
+      322,
+      322
+    ],
+    "printed": [
+      "310",
+      "310"
+    ],
+    "lines": [
+      6,
+      9
+    ],
+    "summary": "Every ring endomorphism of the prime field is the identity.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": "p322_l06",
+    "alias": "PrimeFieldEndomorphism",
+    "mathlib": [
+      "RingHom.ext_zmod"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter08_theorem_1_1",
+    "kind": "theorem",
+    "pdf": [
+      322,
+      322
+    ],
+    "printed": [
+      "310",
+      "310"
+    ],
+    "lines": [
+      10,
+      10
+    ],
+    "summary": "The field size is a positive power of its prime characteristic.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": "theorem_1_1",
+    "alias": "PrimePowerCardinality",
+    "mathlib": [
+      "FiniteField.card"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p322_l19",
+    "kind": "claim",
+    "pdf": [
+      322,
+      322
+    ],
+    "printed": [
+      "310",
+      "310"
+    ],
+    "lines": [
+      19,
+      28
+    ],
+    "summary": "The cardinality power fixes every field element.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": "p322_l19",
+    "alias": "CardinalPower",
+    "mathlib": [
+      "FiniteField.pow_card"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p322_l29",
+    "kind": "claim",
+    "pdf": [
+      322,
+      322
+    ],
+    "printed": [
+      "310",
+      "310"
+    ],
+    "lines": [
+      29,
+      34
+    ],
+    "summary": "The roots of the cardinality-power difference list all elements without repetitions.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": "p322_l29",
+    "alias": "DistinctFiniteFieldRoots",
+    "mathlib": [
+      "FiniteField.roots_X_pow_card_sub_X"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p322_l34",
+    "kind": "claim",
+    "pdf": [
+      322,
+      322
+    ],
+    "printed": [
+      "310",
+      "310"
+    ],
+    "lines": [
+      34,
+      36
+    ],
+    "summary": "Exclude additional roots in every ambient extension.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exclude additional roots in every ambient extension."
+  },
+  {
+    "id": "chapter08_theorem_1_2",
+    "kind": "theorem",
+    "pdf": [
+      322,
+      322
+    ],
+    "printed": [
+      "310",
+      "310"
+    ],
+    "lines": [
+      39,
+      40
+    ],
+    "summary": "The finite field is the splitting field of its cardinality-power difference.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": "theorem_1_2",
+    "alias": "FiniteSplittingField",
+    "mathlib": [
+      "FiniteField.isSplittingField_sub"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p323_l04",
+    "kind": "claim",
+    "pdf": [
+      323,
+      323
+    ],
+    "printed": [
+      "311",
+      "311"
+    ],
+    "lines": [
+      4,
+      6
+    ],
+    "summary": "Finite fields of equal size are isomorphic.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": "p323_l04",
+    "alias": "SameSizeIsomorphism",
+    "mathlib": [
+      "FiniteField.ringEquivOfCardEq"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter08_theorem_1_3",
+    "kind": "theorem",
+    "pdf": [
+      323,
+      323
+    ],
+    "printed": [
+      "311",
+      "311"
+    ],
+    "lines": [
+      19,
+      20
+    ],
+    "summary": "Finite field structure: identify the embedded fixed-point set, not just the abstract model.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 1 3: finite field structure: identify the embedded fixed-point set, not just the abstract model. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "p323_l19_existence",
+    "kind": "claim",
+    "pdf": [
+      323,
+      323
+    ],
+    "printed": [
+      "311",
+      "311"
+    ],
+    "lines": [
+      19,
+      20
+    ],
+    "summary": "The canonical splitting field has the specified prime power size.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": "p323_l19_existence",
+    "alias": "ExistenceAtPrimePowerSize",
+    "mathlib": [
+      "GaloisField.card"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter08_exercise_1_1_a",
+    "kind": "exercise",
+    "pdf": [
+      324,
+      324
+    ],
+    "printed": [
+      "312",
+      "312"
+    ],
+    "lines": [
+      25,
+      25
+    ],
+    "summary": "Finite field structure: irreducible factors of the cardinality-power difference (part a).",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 1 a: finite field structure: irreducible factors of the cardinality-power difference (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter08_exercise_1_1_b",
+    "kind": "exercise",
+    "pdf": [
+      324,
+      325
+    ],
+    "printed": [
+      "312",
+      "313"
+    ],
+    "lines": [
+      26,
+      3
+    ],
+    "summary": "Finite field structure: irreducible factors of the cardinality-power difference (part b).",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 1 b: finite field structure: irreducible factors of the cardinality-power difference (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter08_theorem_2_1",
+    "kind": "theorem",
+    "pdf": [
+      325,
+      325
+    ],
+    "printed": [
+      "313",
+      "313"
+    ],
+    "lines": [
+      5,
+      7
+    ],
+    "summary": "The p-th power map is an automorphism over the prime field.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": "theorem_2_1",
+    "alias": "FrobeniusAutomorphism",
+    "mathlib": [
+      "FiniteField.frobeniusAlgEquivOfAlgebraic",
+      "FiniteField.coe_frobeniusAlgEquivOfAlgebraic",
+      "ZMod.card"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter08_theorem_2_2",
+    "kind": "theorem",
+    "pdf": [
+      325,
+      325
+    ],
+    "printed": [
+      "313",
+      "313"
+    ],
+    "lines": [
+      20,
+      20
+    ],
+    "summary": "The period of relative Frobenius is the extension degree.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": "theorem_2_2",
+    "alias": "FrobeniusOrder",
+    "mathlib": [
+      "FiniteField.orderOf_frobeniusAlgEquivOfAlgebraic"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter08_theorem_2_3",
+    "kind": "theorem",
+    "pdf": [
+      325,
+      325
+    ],
+    "printed": [
+      "313",
+      "313"
+    ],
+    "lines": [
+      27,
+      29
+    ],
+    "summary": "One finite field embeds over the base in another precisely when their degrees divide.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": "theorem_2_3",
+    "alias": "SubfieldDegreeCriterion",
+    "mathlib": [
+      "FiniteField.nonempty_algHom_iff_finrank_dvd"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter08_theorem_2_4",
+    "kind": "theorem",
+    "pdf": [
+      326,
+      326
+    ],
+    "printed": [
+      "314",
+      "314"
+    ],
+    "lines": [
+      23,
+      24
+    ],
+    "summary": "Frobenius powers with exponent below the degree enumerate automorphisms bijectively.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": "theorem_2_4",
+    "alias": "AutomorphismsByFrobenius",
+    "mathlib": [
+      "FiniteField.bijective_frobeniusAlgEquivOfAlgebraic_pow"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p326_l32",
+    "kind": "claim",
+    "pdf": [
+      326,
+      326
+    ],
+    "printed": [
+      "314",
+      "314"
+    ],
+    "lines": [
+      32,
+      34
+    ],
+    "summary": "Spell out the subfield–subgroup correspondence in the finite-field model.",
+    "dependencies": [
+      "chapter07_theorem_4_2",
+      "chapter08_theorem_2_3"
+    ],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Apply the finite Galois correspondence and prove compatibility with the divisibility description."
+  },
+  {
+    "id": "p327_l05",
+    "kind": "claim",
+    "pdf": [
+      327,
+      327
+    ],
+    "printed": [
+      "315",
+      "315"
+    ],
+    "lines": [
+      5,
+      6
+    ],
+    "summary": "A finite field extension with finite top field is simple.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": "p327_l05",
+    "alias": "FinitePrimitiveElement",
+    "mathlib": [
+      "Field.exists_primitive_element_of_finite_top"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter08_theorem_3_1",
+    "kind": "theorem",
+    "pdf": [
+      327,
+      327
+    ],
+    "printed": [
+      "315",
+      "315"
+    ],
+    "lines": [
+      7,
+      7
+    ],
+    "summary": "The units of a finite field form a cyclic group.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": "theorem_3_1",
+    "alias": "MultiplicativeGroupCyclic",
+    "mathlib": [
+      "IsCyclic"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p327_l10",
+    "kind": "claim",
+    "pdf": [
+      327,
+      327
+    ],
+    "printed": [
+      "315",
+      "315"
+    ],
+    "lines": [
+      10,
+      14
+    ],
+    "summary": "Prove the order-of-sum formula under coprimality in additive notation.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove the order-of-sum formula under coprimality in additive notation."
+  },
+  {
+    "id": "chapter08_lemma_3_2",
+    "kind": "lemma",
+    "pdf": [
+      327,
+      327
+    ],
+    "printed": [
+      "315",
+      "315"
+    ],
+    "lines": [
+      15,
+      17
+    ],
+    "summary": "In a finite commutative group every order divides a maximal order.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": "lemma_3_2",
+    "alias": "MaximalOrderIsExponent",
+    "mathlib": [
+      "Monoid.ExponentExists.of_finite",
+      "Monoid.exists_orderOf_eq_exponent",
+      "Monoid.orderOf_le_exponent",
+      "Monoid.order_dvd_exponent"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p328_l10",
+    "kind": "example",
+    "pdf": [
+      328,
+      328
+    ],
+    "printed": [
+      "316",
+      "316"
+    ],
+    "lines": [
+      10,
+      16
+    ],
+    "summary": "There is a primitive unit residue class modulo each prime.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": "p328_l10",
+    "alias": "PrimitiveResidueClass",
+    "mathlib": [
+      "IsCyclic.exists_generator"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter08_exercise_3_1",
+    "kind": "exercise",
+    "pdf": [
+      328,
+      328
+    ],
+    "printed": [
+      "316",
+      "316"
+    ],
+    "lines": [
+      19,
+      20
+    ],
+    "summary": "Primitive elements: least primitive roots.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 1: primitive elements: least primitive roots. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter08_exercise_3_2",
+    "kind": "exercise",
+    "pdf": [
+      328,
+      328
+    ],
+    "printed": [
+      "316",
+      "316"
+    ],
+    "lines": [
+      21,
+      23
+    ],
+    "summary": "Primitive elements: primes with specified primitive root.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 2: primitive elements: primes with specified primitive root. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter08_exercise_3_3",
+    "kind": "exercise",
+    "pdf": [
+      328,
+      328
+    ],
+    "printed": [
+      "316",
+      "316"
+    ],
+    "lines": [
+      24,
+      25
+    ],
+    "summary": "Primitive elements: power of a generator.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 3: primitive elements: power of a generator. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter08_exercise_3_4",
+    "kind": "exercise",
+    "pdf": [
+      328,
+      328
+    ],
+    "printed": [
+      "316",
+      "316"
+    ],
+    "lines": [
+      26,
+      31
+    ],
+    "summary": "Primitive elements: quadratic residue counts.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 4: primitive elements: quadratic residue counts. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p329_l06",
+    "kind": "claim",
+    "pdf": [
+      329,
+      329
+    ],
+    "printed": [
+      "317",
+      "317"
+    ],
+    "lines": [
+      6,
+      19
+    ],
+    "summary": "Construct a compatible directed union of splitting fields and prove it algebraically closed.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Construct a compatible directed union of splitting fields and prove it algebraically closed."
+  },
+  {
+    "id": "p330_l10",
+    "kind": "claim",
+    "pdf": [
+      330,
+      330
+    ],
+    "printed": [
+      "318",
+      "318"
+    ],
+    "lines": [
+      10,
+      20
+    ],
+    "summary": "Package coefficient reduction modulo p and verify its ring laws.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Package coefficient reduction modulo p and verify its ring laws."
+  },
+  {
+    "id": "chapter08_theorem_5_1",
+    "kind": "theorem",
+    "pdf": [
+      330,
+      330
+    ],
+    "printed": [
+      "318",
+      "318"
+    ],
+    "lines": [
+      21,
+      22
+    ],
+    "summary": "The rational cyclotomic Galois group identifies with units modulo the conductor parameter.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": "theorem_5_1",
+    "alias": "CyclotomicAutomorphisms",
+    "mathlib": [
+      "IsCyclotomicExtension.autEquivPow",
+      "Polynomial.cyclotomic.irreducible_rat"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter08_exercise_5_1",
+    "kind": "exercise",
+    "pdf": [
+      331,
+      331
+    ],
+    "printed": [
+      "319",
+      "319"
+    ],
+    "lines": [
+      22,
+      23
+    ],
+    "summary": "Cyclotomic polynomials: finite torsion in number fields.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 1: cyclotomic polynomials: finite torsion in number fields. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter08_exercise_5_2_a",
+    "kind": "exercise",
+    "pdf": [
+      331,
+      331
+    ],
+    "printed": [
+      "319",
+      "319"
+    ],
+    "lines": [
+      24,
+      25
+    ],
+    "summary": "Cyclotomic polynomials: roots of unity in explicit fields (part a).",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 2 a: cyclotomic polynomials: roots of unity in explicit fields (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter08_exercise_5_2_b",
+    "kind": "exercise",
+    "pdf": [
+      331,
+      331
+    ],
+    "printed": [
+      "319",
+      "319"
+    ],
+    "lines": [
+      26,
+      28
+    ],
+    "summary": "Cyclotomic polynomials: roots of unity in explicit fields (part b).",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 2 b: cyclotomic polynomials: roots of unity in explicit fields (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter08_exercise_5_3",
+    "kind": "exercise",
+    "pdf": [
+      331,
+      331
+    ],
+    "printed": [
+      "319",
+      "319"
+    ],
+    "lines": [
+      29,
+      31
+    ],
+    "summary": "Cyclotomic polynomials: odd conductor.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 3: cyclotomic polynomials: odd conductor. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter08_exercise_5_4",
+    "kind": "exercise",
+    "pdf": [
+      331,
+      331
+    ],
+    "printed": [
+      "319",
+      "319"
+    ],
+    "lines": [
+      32,
+      34
+    ],
+    "summary": "Cyclotomic polynomials: cyclic degree construction.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 4: cyclotomic polynomials: cyclic degree construction. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter08_exercise_5_5",
+    "kind": "exercise",
+    "pdf": [
+      331,
+      332
+    ],
+    "printed": [
+      "319",
+      "320"
+    ],
+    "lines": [
+      35,
+      3
+    ],
+    "summary": "Cyclotomic polynomials: infinitely many cyclic extensions.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 5: cyclotomic polynomials: infinitely many cyclic extensions. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter08_exercise_5_6",
+    "kind": "exercise",
+    "pdf": [
+      332,
+      332
+    ],
+    "printed": [
+      "320",
+      "320"
+    ],
+    "lines": [
+      4,
+      6
+    ],
+    "summary": "Cyclotomic polynomials: finite abelian realization.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 6: cyclotomic polynomials: finite abelian realization. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter08_exercise_5_7",
+    "kind": "exercise",
+    "pdf": [
+      332,
+      332
+    ],
+    "printed": [
+      "320",
+      "320"
+    ],
+    "lines": [
+      7,
+      10
+    ],
+    "summary": "Cyclotomic polynomials: sum of two radicals.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 7: cyclotomic polynomials: sum of two radicals. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter08_exercise_5_8",
+    "kind": "exercise",
+    "pdf": [
+      332,
+      332
+    ],
+    "printed": [
+      "320",
+      "320"
+    ],
+    "lines": [
+      11,
+      17
+    ],
+    "summary": "Cyclotomic polynomials: seventh-root splitting field.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 8: cyclotomic polynomials: seventh-root splitting field. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter08_exercise_5_9_a",
+    "kind": "exercise",
+    "pdf": [
+      332,
+      332
+    ],
+    "printed": [
+      "320",
+      "320"
+    ],
+    "lines": [
+      20,
+      20
+    ],
+    "summary": "Cyclotomic polynomials: prime radical Galois action (part a).",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 9 a: cyclotomic polynomials: prime radical Galois action (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter08_exercise_5_9_b",
+    "kind": "exercise",
+    "pdf": [
+      332,
+      332
+    ],
+    "printed": [
+      "320",
+      "320"
+    ],
+    "lines": [
+      21,
+      25
+    ],
+    "summary": "Cyclotomic polynomials: prime radical Galois action (part b).",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 9 b: cyclotomic polynomials: prime radical Galois action (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter08_exercise_5_9_c",
+    "kind": "exercise",
+    "pdf": [
+      332,
+      332
+    ],
+    "printed": [
+      "320",
+      "320"
+    ],
+    "lines": [
+      26,
+      28
+    ],
+    "summary": "Cyclotomic polynomials: prime radical Galois action (part c).",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 9 c: cyclotomic polynomials: prime radical Galois action (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter08_exercise_5_9_d",
+    "kind": "exercise",
+    "pdf": [
+      332,
+      332
+    ],
+    "printed": [
+      "320",
+      "320"
+    ],
+    "lines": [
+      29,
+      43
+    ],
+    "summary": "Cyclotomic polynomials: prime radical Galois action (part d).",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 9 d: cyclotomic polynomials: prime radical Galois action (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter08_exercise_5_9_e",
+    "kind": "exercise",
+    "pdf": [
+      332,
+      332
+    ],
+    "printed": [
+      "320",
+      "320"
+    ],
+    "lines": [
+      44,
+      49
+    ],
+    "summary": "Cyclotomic polynomials: prime radical Galois action (part e).",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 9 e: cyclotomic polynomials: prime radical Galois action (part e). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter08_exercise_5_9_f",
+    "kind": "exercise",
+    "pdf": [
+      332,
+      332
+    ],
+    "printed": [
+      "320",
+      "320"
+    ],
+    "lines": [
+      50,
+      50
+    ],
+    "summary": "Cyclotomic polynomials: prime radical Galois action (part f).",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 9 f: cyclotomic polynomials: prime radical Galois action (part f). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter08_exercise_5_10",
+    "kind": "exercise",
+    "pdf": [
+      332,
+      333
+    ],
+    "printed": [
+      "320",
+      "321"
+    ],
+    "lines": [
+      51,
+      8
+    ],
+    "summary": "Cyclotomic polynomials: two radicals.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 10: cyclotomic polynomials: two radicals. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter08_exercise_5_11",
+    "kind": "exercise",
+    "pdf": [
+      333,
+      333
+    ],
+    "printed": [
+      "321",
+      "321"
+    ],
+    "lines": [
+      9,
+      9
+    ],
+    "summary": "Cyclotomic polynomials: generalization.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 11: cyclotomic polynomials: generalization. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p333_l17",
+    "kind": "claim",
+    "pdf": [
+      333,
+      333
+    ],
+    "printed": [
+      "321",
+      "321"
+    ],
+    "lines": [
+      17,
+      26
+    ],
+    "summary": "Cyclotomic polynomials: inverse limit of prime-power units.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Claim p333_l17: cyclotomic polynomials: inverse limit of prime-power units. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter08_exercise_5_12_a",
+    "kind": "exercise",
+    "pdf": [
+      333,
+      333
+    ],
+    "printed": [
+      "321",
+      "321"
+    ],
+    "lines": [
+      21,
+      23
+    ],
+    "summary": "Cyclotomic polynomials: inverse limit of cyclotomic groups (part a).",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 12 a: cyclotomic polynomials: inverse limit of cyclotomic groups (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter08_exercise_5_12_b",
+    "kind": "exercise",
+    "pdf": [
+      333,
+      333
+    ],
+    "printed": [
+      "321",
+      "321"
+    ],
+    "lines": [
+      24,
+      25
+    ],
+    "summary": "Cyclotomic polynomials: inverse limit of cyclotomic groups (part b).",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 12 b: cyclotomic polynomials: inverse limit of cyclotomic groups (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter08_exercise_5_12_c",
+    "kind": "exercise",
+    "pdf": [
+      333,
+      333
+    ],
+    "printed": [
+      "321",
+      "321"
+    ],
+    "lines": [
+      26,
+      26
+    ],
+    "summary": "Cyclotomic polynomials: inverse limit of cyclotomic groups (part c).",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 12 c: cyclotomic polynomials: inverse limit of cyclotomic groups (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p334_l38",
+    "kind": "claim",
+    "pdf": [
+      334,
+      334
+    ],
+    "printed": [
+      "322",
+      "322"
+    ],
+    "lines": [
+      38,
+      43
+    ],
+    "summary": "Further field theory: class field characterization.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Claim p334_l38: further field theory: class field characterization. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "p336_l14",
+    "kind": "claim",
+    "pdf": [
+      336,
+      336
+    ],
+    "printed": [
+      "324",
+      "324"
+    ],
+    "lines": [
+      14,
+      26
+    ],
+    "summary": "Further field theory: Galois representation attached to the discriminant form.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Claim p336_l14: further field theory: Galois representation attached to the discriminant form. The claim has no proof in this chapter yet."
   }
 ]
