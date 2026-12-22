@@ -82,3 +82,10 @@ component the identity. The existence and uniqueness proof uses continuous
 functions and sections as maps with predicates, so it retains the pointwise
 inverse, not just a cardinality equality. Smoothness uses the product model.
 
+## 11 The Cotangent Bundle
+
+`Module.Dual ℝ V` is the algebraic dual, not the continuous dual. The
+transpose reverses composition; only the bijectivity of canonical evaluation
+uses the finite-dimensional hypothesis. Linear maps encode both additivity
+and scalar compatibility.
+
