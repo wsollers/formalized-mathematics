@@ -1,3 +1,4 @@
 import Lee.IntroductionToSmoothManifolds.Chapter01.Charts
 import Lee.IntroductionToSmoothManifolds.Chapter02.SmoothMaps
 import Lee.IntroductionToSmoothManifolds.Chapter03.Derivations
+import Lee.IntroductionToSmoothManifolds.Chapter04.LocalInverses

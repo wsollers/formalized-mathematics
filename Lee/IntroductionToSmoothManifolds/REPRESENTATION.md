@@ -36,3 +36,9 @@ identifying the tangent space with a model vector space. `fdifferential`
 is the induced linear map on derivations. The bridge to the geometric
 `TangentSpace` model is not assumed.
 
+## 4 Submersions, Immersions, and Embeddings
+
+`IsLocalDiffeomorph` is a pointwise existence assertion for partial smooth
+inverses. Proposition 4.6(f) returns a bundled inverse with the *same*
+forward map. It does not assume the connected patches of Theorem 4.5.
+
