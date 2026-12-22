@@ -24,3 +24,7 @@ Rings have a unit but may be trivial. `Ideal` is a left ideal in the general cas
 ## IV · FiniteGroupStructure
 
 Prime hypotheses are `Fact p.Prime`. The book’s p-groups are finite; Mathlib’s more general `IsPGroup p G` is paired with `Finite G`. A `Sylow p G` is maximal among p-subgroups; its order is related to the exact prime power by `card_eq_multiplicity`. Acting on these objects by `g • P` is conjugation. Permutation cycle types omit fixed points, whose count is determined on a common finite carrier.
+
+## V · DomainsAndPolynomials
+
+A domain has both `CommRing` and `IsDomain`. UFD and PID hypotheses add `UniqueFactorizationMonoid` and `IsPrincipalIdealRing`. Root counts use a multiset, not a set. In the low-degree criterion the lower bound rules out constants and the zero polynomial. The natural-number direction of the two-squares statement uses nonnegative representatives; the converse and transport to the integer formulation remain separate.

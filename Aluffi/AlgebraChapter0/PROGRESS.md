@@ -14,6 +14,7 @@ is claimed for an open item. See [the ledger](coverage/manifest.json) and
 | II | 64–141 | [GroupOrders](Chapter02/GroupOrders.lean) | 17 | 0 | 291 |
 | III | 142–209 | [RingsAndQuotients](Chapter03/RingsAndQuotients.lean) | 13 | 0 | 294 |
 | IV | 210–265 | [FiniteGroupStructure](Chapter04/FiniteGroupStructure.lean) | 15 | 0 | 285 |
-| **Total** | |  | 61 | 3 | 954 |
+| V | 266–327 | [DomainsAndPolynomials](Chapter05/DomainsAndPolynomials.lean) | 15 | 0 | 311 |
+| **Total** | |  | 76 | 3 | 1265 |
 
-Next: chapter V, PDF 266.
+Next: chapter VI, PDF 328.

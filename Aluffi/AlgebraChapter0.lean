@@ -2,3 +2,4 @@ import Aluffi.AlgebraChapter0.Chapter01.FunctionsAndMorphisms
 import Aluffi.AlgebraChapter0.Chapter02.GroupOrders
 import Aluffi.AlgebraChapter0.Chapter03.RingsAndQuotients
 import Aluffi.AlgebraChapter0.Chapter04.FiniteGroupStructure
+import Aluffi.AlgebraChapter0.Chapter05.DomainsAndPolynomials
