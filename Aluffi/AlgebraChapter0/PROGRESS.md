@@ -18,6 +18,7 @@ is claimed for an open item. See [the ledger](coverage/manifest.json) and
 | VI | 328–407 | [MatricesAndBases](Chapter06/MatricesAndBases.lean) | 9 | 0 | 297 |
 | VII | 408–505 | [FieldTowers](Chapter07/FieldTowers.lean) | 10 | 0 | 381 |
 | VIII | 506–581 | [TensorAndDual](Chapter08/TensorAndDual.lean) | 17 | 0 | 286 |
-| **Total** | |  | 112 | 3 | 2229 |
+| IX | 582–721 | [CochainHomotopy](Chapter09/CochainHomotopy.lean) | 17 | 3 | 319 |
+| **Total** | |  | 129 | 6 | 2548 |
 
-Next: chapter IX, PDF 582.
+Next: revisit the first residual window, PDF 24, and reconcile the numbered gaps with the rendered pages.
