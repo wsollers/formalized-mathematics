@@ -125,10 +125,10 @@ theorem example_4_3_3 {a b : P} (hu : Ioi a ⊆ Ici b) (hl : Iio a ⊆ Iic b)
     · subst x
       rcases e.eq_or_lt with rfl | lt
       · exact le_rfl
-      · simpa only [if_pos rfl, if_neg lt.ne.symm] using (show b ≤ y from hu lt)
+      · simpa [lt.ne.symm] using (show b ≤ y from hu lt)
     · by_cases hy : y = a
       · subst y
-        simpa only [if_neg hx, if_pos rfl] using (show x ≤ b from hl (lt_of_le_of_ne e hx))
+        simpa [hx] using (show x ≤ b from hl (lt_of_le_of_ne e hx))
       · simpa only [if_neg hx, if_neg hy] using e
   · intro x
     by_cases hx : x = a <;> simp [hx]
