@@ -87,3 +87,11 @@ algebra without a chosen basis. The one-parameter subgroup laws are algebraic
 before continuity or smoothness. The exponential identity uses the complete
 normed algebra series for commuting arguments, not BCH. Point symmetries
 use `a * b⁻¹ * a`. The corrected problem assumptions are on PDF 508:28–32.
+
+## Chapter11 · Exact sequences, Euler characteristic and duality
+
+The cochain complex laws are expressed in adjacent degrees by linear maps.
+`Function.Exact` uses equality of kernel and image; the endpoints use zero
+maps. The alternating sum of ranks has integer values and starts with a
+positive sign. Euler cancellation takes symmetry as input, separately from
+the geometric duality theorem. A normalized vector is used only off a zero.

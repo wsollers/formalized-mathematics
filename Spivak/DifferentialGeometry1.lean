@@ -22,3 +22,7 @@ import Spivak.DifferentialGeometry1.Chapter09.Variations
 import Spivak.DifferentialGeometry1.Chapter10.Groups
 import Spivak.DifferentialGeometry1.Chapter10.Invariant
 import Spivak.DifferentialGeometry1.Chapter10.Exponential
+import Spivak.DifferentialGeometry1.Chapter11.Complexes
+import Spivak.DifferentialGeometry1.Chapter11.Euler
+import Spivak.DifferentialGeometry1.Chapter11.Duality
+import Spivak.DifferentialGeometry1.Chapter11.Index

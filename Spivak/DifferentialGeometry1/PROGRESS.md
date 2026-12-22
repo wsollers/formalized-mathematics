@@ -19,3 +19,4 @@ contain multiple unseparated items. Counts are not percentages of the text.
 | Chapter08 · Integration, chains and cohomology | 254–315 | 14 | 3 | 137 | `p254_l01_scope` |
 | Chapter09 · Riemannian metrics and tubular neighborhoods | 316–385 | 18 | 1 | 155 | `p316_l01_scope` |
 | Chapter10 · Lie groups, invariant derivations and exponentials | 386–433 | 18 | 3 | 140 | `p386_l01_scope` |
+| Chapter11 · Exact sequences, Euler characteristic and duality | 434–472 | 19 | 0 | 75 | `p434_l01_scope` |
