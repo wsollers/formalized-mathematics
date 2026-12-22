@@ -49,3 +49,11 @@ the inclusion is topological. The domain restriction lemma is proved more
 generally for any smooth parametrization `i : P → M` and hence also for
 a smooth immersion carrying a finer topology on its domain.
 
+## 6 Sard's Theorem
+
+`p146_l15` takes an indexed chart family, their domains and an ambient
+measure. Use the family of **all** smooth charts, extended into Euclidean
+space for boundary charts, with Lebesgue volume. The argument for 6.7
+works with any family, without reducing to a countable atlas. The bridge to
+rectangle coverings (Appendix C) remains open.
+

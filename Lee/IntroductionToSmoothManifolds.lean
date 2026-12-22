@@ -3,3 +3,4 @@ import Lee.IntroductionToSmoothManifolds.Chapter02.SmoothMaps
 import Lee.IntroductionToSmoothManifolds.Chapter03.Derivations
 import Lee.IntroductionToSmoothManifolds.Chapter04.LocalInverses
 import Lee.IntroductionToSmoothManifolds.Chapter05.Restriction
+import Lee.IntroductionToSmoothManifolds.Chapter06.ChartNullSets

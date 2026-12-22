@@ -15,6 +15,7 @@ parent does not imply every part is open. No chapter is complete.
 | 3 Tangent Vectors | 68–94 | 4 | 2 | 100 | 106 |
 | 4 Submersions, Immersions, and Embeddings | 95–115 | 4 | 1 | 125 | 130 |
 | 5 Submanifolds | 116–142 | 3 | 1 | 160 | 164 |
-| Total | 19–142 | 30 | 9 | 651 | 690 |
+| 6 Sard's Theorem | 143–167 | 2 | 0 | 109 | 111 |
+| Total | 19–167 | 32 | 9 | 760 | 801 |
 
-Next: PDF 143.
+Next: PDF 168.
