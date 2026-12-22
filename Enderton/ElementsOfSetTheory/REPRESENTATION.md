@@ -30,3 +30,12 @@ carriers; even a non-relation set induces such a predicate by testing
 membership of its ordered pairs. Converse discards non-pair elements; the
 double-converse statement is therefore only about graphs. Total maps in
 3J use subtypes as needed, retaining the nonempty source assumption.
+
+## Chapter04 · Natural numbers
+
+Use `insert x x` for the untyped successor. Rather than presuppose a least
+inductive set, separate it from an inductive witness, then show its members
+are exactly the values of `numeral`. Numerical equations use `ℕ`. The
+categoricity argument is the independent typed recursion proof also used
+in the second-order logic chapter; it uses injectivity, omission of zero
+and induction on arbitrary subsets, not a first-order induction scheme.

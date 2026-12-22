@@ -14,6 +14,7 @@ ambiguous. See [source](SOURCE.md), [representation](REPRESENTATION.md),
 | Chapter01 | 11–26 | 13 | 1 | 19 | 11:16 `p011_l16` |
 | Chapter02 | 27–44 | 39 | 0 | 47 | 35:26 `p035_l26` |
 | Chapter03 | 45–75 | 18 | 1 | 89 | 48:32 `exercise_3_1` |
-| Total | 11–75 | 70 | 2 | 155 | 11:16 `p011_l16` |
+| Chapter04 | 76–99 | 37 | 1 | 38 | 80:5 `exercise_4_1` |
+| Total | 11–99 | 107 | 3 | 193 | 11:16 `p011_l16` |
 
-Next: PDF 76, Chapter04.
+Next: PDF 100, Chapter05.
