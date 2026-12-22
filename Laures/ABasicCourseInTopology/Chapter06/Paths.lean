@@ -132,7 +132,7 @@ theorem p111_l26 : ¬ Continuous (p111_l25 (X := ℝ)).symm := by
   have hf : Continuous f := by
     apply continuous_sigma
     intro z
-    change Continuous (fun _ : Path z.1 z.2 => decide (z.1.1 = 0))
+    change Continuous (fun _ : Path z.1 z.2 => decide (z.1 = 0))
     exact continuous_const
   intro h
   have he := Chapter03.p051_l09 _ (hf.comp (h.comp p110_l09.continuous)) (0 : ℝ) 1

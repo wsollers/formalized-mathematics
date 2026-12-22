@@ -75,7 +75,7 @@ theorem exercise_3_1_53_corrected {I : Set ℝ} (f : I → ℝ) :
         left_inv := fun _ => rfl
         right_inv := fun _ => hi rfl
         continuous_toFun := h
-        continuous_invFun := hg.subtype_mk _ }
+        continuous_invFun := by apply Continuous.subtype_mk; exact hg }
     exact ⟨isConnected_iff_connectedSpace.mpr
       (e.connectedSpace_iff.mp (Subtype.connectedSpace ⟨hne,hI.isPreconnected⟩)),
       e.symm.isOpenEmbedding.locallyConnectedSpace⟩

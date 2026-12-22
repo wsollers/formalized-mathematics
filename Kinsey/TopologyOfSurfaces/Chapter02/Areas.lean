@@ -67,11 +67,12 @@ private lemma finiteArea {A : Set ℂ} (h : IsBounded A) :
 theorem p040_l11 {A : Set ℂ} (h : IsBounded A) (p : CutLine) :
     area A p + area A (-p) = volume.real A := by
   letI := finiteArea h
-  have he : below (-p) =ᵐ[volume.restrict A] (below p)ᶜ := by
+  have he : below (-p) =ᵐ[volume.restrict A] ((below p)ᶜ : Set ℂ) := by
     filter_upwards [offLine A p] with z hz
     apply propext
-    simp only [below,mem_setOf_eq,mem_compl_iff,flipHeight]
-    grind
+    change height (-p) z < 0 ↔ ¬ height p z < 0
+    rw [flipHeight, neg_lt_zero, not_lt]
+    exact ⟨fun h => h.le, fun h => lt_of_le_of_ne h (Ne.symm hz)⟩
   rw [area, area, measureReal_congr he, measureReal_add_measureReal_compl (lowerMeasurable p),
     measureReal_restrict_apply_univ]
 abbrev AreaDecomposition := @p040_l11
@@ -141,7 +142,7 @@ lemma increasingExcess {A : Set ℂ} (ha : IsBounded A) (u : Circle) :
     change ⟪(u:ℂ),z⟫ - s < 0 at hz
     change ⟪(u:ℂ),z⟫ - t < 0
     linarith
-  dsimp [excess]
+  change area A (u,s) - area A (-(u,s)) ≤ area A (u,t) - area A (-(u,t))
   linarith [p040_l11 ha (u,s),p040_l11 ha (u,t)]
 
 theorem p041_l02 {A : Set ℂ} {R : ℝ} (hr : 0 < R) (h : A ⊆ ball 0 R) (u : Circle) :

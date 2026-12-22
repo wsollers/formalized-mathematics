@@ -48,11 +48,12 @@ def RealLinks (X : Type*) [TopologicalSpace X] : Prop :=
   ∀ x y : X, ∃ f : ℝ → X, Continuous f ∧ x ∈ range f ∧ y ∈ range f
 
 theorem exercise_3_1_52_counterexample : RealLinks Empty ∧ ¬ ConnectedSpace Empty :=
-  ⟨fun x => nomatch x,fun h => h.toNonempty.elim nofun⟩
+  ⟨(fun x => nomatch x), fun h => h.toNonempty.elim nofun⟩
 abbrev EmptyHasVacuousLinks := exercise_3_1_52_counterexample
 
 theorem exercise_3_1_52_corrected (h : RealLinks X) : ConnectedSpace X ↔ Nonempty X := by
-  refine ⟨fun hc => hc.toNonempty,fun hn => ⟨preconnectedSpace_iff_univ.mpr ?_,hn⟩⟩
+  refine ⟨fun hc => hc.toNonempty,fun hn =>
+    { toPreconnectedSpace := preconnectedSpace_iff_univ.mpr ?_, toNonempty := hn }⟩
   apply isPreconnected_of_forall_pair
   intro x _ y _
   obtain ⟨f,hf,hx,hy⟩ := h x y

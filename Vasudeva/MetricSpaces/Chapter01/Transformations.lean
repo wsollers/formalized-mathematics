@@ -15,9 +15,24 @@ def extendEnds (radius : ℝ) (f : ℝ → ℝ) : EReal → ℝ
 lemma extendEnds_injective {radius : ℝ} {f : ℝ → ℝ} (positive : 0 < radius)
     (inside : ∀ x, f x ∈ Ioo (-radius) radius) (injective : Function.Injective f) :
     Function.Injective (extendEnds radius f) := by
+  have separated : -radius < radius := neg_lt_self positive
   intro x y
-  induction x using EReal.rec <;> induction y using EReal.rec <;>
-    simp [extendEnds, injective.eq_iff] <;> grind [Set.mem_Ioo]
+  induction x using EReal.rec <;> induction y using EReal.rec <;> intro equal
+  · rfl
+  · rename_i y
+    exact ((inside y).1.ne equal).elim
+  · exact (separated.ne equal).elim
+  · rename_i x
+    exact ((inside x).1.ne' equal).elim
+  · rename_i x y
+    change f x = f y at equal
+    exact EReal.coe_eq_coe_iff.mpr (injective equal)
+  · rename_i x
+    exact ((inside x).2.ne equal).elim
+  · exact (separated.ne' equal).elim
+  · rename_i y
+    exact ((inside y).2.ne' equal).elim
+  · rfl
 
 def signedCompression (x : ℝ) := x / (1 + |x|)
 
@@ -42,8 +57,8 @@ theorem example_1_2_2_xi :
   refine ⟨inj, ?_, ?_⟩
   · intro x
     induction x using EReal.rec with
-    | bot => norm_num [extendEnds]
-    | top => norm_num [extendEnds]
+    | bot => exact left_mem_Icc.mpr (by norm_num : (-1 : ℝ) ≤ 1)
+    | top => exact right_mem_Icc.mpr (by norm_num : (-1 : ℝ) ≤ 1)
     | coe x => exact Ioo_subset_Icc_self (signedInside x)
   · simpa only [Real.dist_eq] using pullMetric inj
 abbrev CompactifiedRealMetric := example_1_2_2_xi

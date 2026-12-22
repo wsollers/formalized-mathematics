@@ -138,7 +138,7 @@ theorem problem_2_1_5_b :
     exact .inr (.inr ⟨a,rfl⟩)) ⟨Ici 1, 1, mem_Ioi.mpr one_pos, rfl⟩
   rw [union] at member
   rcases member with empty | whole | ⟨a,equal⟩
-  · exact (nonempty_Ioi _).ne_empty empty
+  · exact nonempty_Ioi.ne_empty empty
   · simpa using Set.ext_iff.mp whole 0
   · have positive : 0 < a := mem_Ioi.mp ((Set.ext_iff.mp equal a).2 (mem_Ici.mpr le_rfl))
     have impossible : a ≤ a/2 :=

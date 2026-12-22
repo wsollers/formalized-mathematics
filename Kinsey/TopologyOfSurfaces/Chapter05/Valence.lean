@@ -59,9 +59,10 @@ private lemma total_on (s : Finset G.Point) (hs : ∀ v, node v ∈ s) :
   · intro x hx
     obtain ⟨v,_,rfl⟩ := mem_image.mp hx
     exact hs v
-  · rintro (v | k t) _ hn
-    · exact (hn (mem_image_of_mem _ (mem_univ v))).elim
-    · simp [defect,valence]
+  · intro x _ hn
+    cases x with
+    | node v => exact (hn (mem_image_of_mem _ (mem_univ v))).elim
+    | edge k t => simp [defect,valence]
 
 theorem theorem_5_7 (e : G.Point ≃ₜ H.Point) : GraphEuler G = GraphEuler H := by
   classical

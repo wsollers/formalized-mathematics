@@ -69,6 +69,7 @@ lemma integralPart_continuous (data : IntegralData a b upper K) (x : IntervalFun
   intro s
   apply intervalIntegral.integral_congr
   intro t ht
+  change t ∈ uIcc a (upper s) at ht
   rw [uIcc_of_le (data.range s.property).1] at ht
   simp [clipped, min_eq_left ht.2, max_eq_right ht.1]
 

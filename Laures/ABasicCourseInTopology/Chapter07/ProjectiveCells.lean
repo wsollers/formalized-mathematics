@@ -6,8 +6,9 @@ noncomputable section
 namespace Laures.ABasicCourseInTopology.Chapter07
 open Chapter02 Projectivization Topology Set
 
-def splitFrame (n : ℕ) : Rn n × ℝ ≃L[ℝ] Rn (n+1) :=
-  (LinearEquiv.ofFinrankEq (R := ℝ) _ _ (by simp [Rn,Module.finrank_prod])).toContinuousLinearEquiv
+def splitFrame (n : ℕ) : (Rn n × ℝ) ≃L[ℝ] Rn (n+1) :=
+  (LinearEquiv.ofFinrankEq (R := ℝ) (Rn n × ℝ) (Rn (n+1))
+    (by simp [Rn,Module.finrank_prod])).toContinuousLinearEquiv
 
 def rimLines (m : ℕ) : C(↥(Rim (m+1)),RealProjective m) :=
   ⟨fun z => sphereLine m ⟨z.val,rim_norm.mp z.property⟩,
@@ -23,7 +24,7 @@ def capVector (x : Disk n) : Rn (n+1) := splitFrame n (x.val,1 - ‖x.val‖)
 
 lemma cap_ne (x : Disk n) : capVector x ≠ 0 := by
   intro h
-  have e := (splitFrame n).injective (h.trans (map_zero _).symm)
+  have e := (splitFrame n).injective (h.trans (map_zero (splitFrame n)).symm)
   have a : x.val = 0 := congrArg Prod.fst e
   have b : 1 - ‖x.val‖ = 0 := congrArg Prod.snd e
   simp [a] at b
@@ -42,8 +43,10 @@ theorem capLine_surjective (n : ℕ) : Function.Surjective (capLine n) := by
     by_contra! h
     have hz : z = 0 := norm_eq_zero.mp (le_antisymm (by unfold d at h; linarith [abs_nonneg t])
       (norm_nonneg _))
-    have ht : t = 0 := abs_eq_zero.mp (by unfold d at h; simp [hz] at h; exact le_antisymm h (abs_nonneg _))
-    exact hw (by rw [hz,ht]; exact map_zero _)
+    have ht : t = 0 := abs_eq_zero.mp (by
+      unfold d at h
+      linarith [norm_nonneg z, abs_nonneg t])
+    exact hw (by rw [hz,ht]; exact map_zero (splitFrame n))
   let a : ℝ := if t < 0 then -d⁻¹ else d⁻¹
   have ha : ‖a‖ = d⁻¹ := by unfold a; split <;> simp [Real.norm_eq_abs,abs_of_pos hd]
   have ht : a*t = d⁻¹ * |t| := by
@@ -53,10 +56,11 @@ theorem capLine_surjective (n : ℕ) : Function.Surjective (capLine n) := by
     rw [abs_of_nonneg (le_of_not_gt ‹_›)]
   have eq : ‖a • z‖ + a*t = 1 := by rw [norm_smul,ha,ht,← mul_add]; exact inv_mul_cancel₀ hd.ne'
   let x : Disk n := ⟨a • z,disk_norm.mpr (by
-    have : 0 ≤ a*t := ht.symm ▸ mul_nonneg (inv_nonneg.mpr hd.le) (abs_nonneg _)
+    have : 0 ≤ a*t := by rw [ht]; exact mul_nonneg (inv_nonneg.mpr hd.le) (abs_nonneg _)
     linarith)⟩
-  refine ⟨x,(mk_eq_mk_iff' ℝ _ _ _ _).mpr ⟨a,?_⟩⟩
-  rw [← map_smul]
+  refine ⟨x,(mk_eq_mk_iff' ℝ (capVector x) (splitFrame n (z,t)) (cap_ne x) hw).mpr ⟨a,?_⟩⟩
+  change a • splitFrame n (z,t) = splitFrame n (a • z,1 - ‖a • z‖)
+  rw [← (splitFrame n).map_smul]
   exact congrArg (splitFrame n) (Prod.ext rfl (show a*t = 1 - ‖a • z‖ by linarith))
 
 theorem cap_fiber (x y : Disk n) :
@@ -66,7 +70,7 @@ theorem cap_fiber (x y : Disk n) :
   constructor
   · rintro ⟨a,h⟩
     unfold capVector at h
-    rw [← map_smul] at h
+    rw [← (splitFrame n).map_smul] at h
     have e := (splitFrame n).injective h
     have l : a • y.val = x.val := congrArg Prod.fst e
     have r : a * (1-‖y.val‖) = 1-‖x.val‖ := congrArg Prod.snd e
@@ -82,7 +86,7 @@ theorem cap_fiber (x y : Disk n) :
   · rintro (rfl|⟨h,e⟩)
     · exact ⟨1,one_smul _ _⟩
     have hy : ‖y.val‖ = 1 := by simpa [e] using h
-    exact ⟨-1,by unfold capVector; rw [← map_smul,h,e,hy]; simp⟩
+    exact ⟨-1,by unfold capVector; rw [← (splitFrame n).map_smul,h,e,hy]; simp⟩
 abbrev AntipodesOnlyAtRim := @cap_fiber
 
 theorem exercise_7_3_123_cell (m : ℕ) :
@@ -94,23 +98,32 @@ theorem exercise_7_3_123_cell (m : ℕ) :
   let E : C(RealProjective m,RealProjective n) := by
     let v (l : RealProjective m) := splitFrame n (l.rep,0)
     have nz (l) : v l ≠ 0 := fun h => l.rep_nonzero
-      (congrArg Prod.fst ((splitFrame n).injective (h.trans (map_zero _).symm)))
+      (congrArg Prod.fst ((splitFrame n).injective (h.trans (map_zero (splitFrame n)).symm)))
     let F (l : RealProjective m) := mk ℝ (v l) (nz l)
-    have eq (z : {z : Rn n // z ≠ 0}) : F (mk' ℝ z) =
-        mk ℝ (splitFrame n (z.val,0)) (fun h => z.property
-          (congrArg Prod.fst ((splitFrame n).injective (h.trans (map_zero _).symm)))) := by
+    let includeVector (z : {z : Rn n // z ≠ 0}) : {w : Rn (n+1) // w ≠ 0} :=
+      ⟨splitFrame n (z.val,0), fun h => z.property
+        (congrArg Prod.fst ((splitFrame n).injective (h.trans (map_zero (splitFrame n)).symm)))⟩
+    have eq (z : {z : Rn n // z ≠ 0}) : F (mk' ℝ z) = mk' ℝ (includeVector z) := by
       obtain ⟨c,hc⟩ := (mk_eq_mk_iff' ℝ _ _ _ _).mp (mk_rep (mk' ℝ z))
-      exact (mk_eq_mk_iff' ℝ _ _ _ _).mpr ⟨c,by rw [← map_smul]; simp [v,hc]⟩
+      exact (mk_eq_mk_iff' ℝ (v (mk' ℝ z)) (splitFrame n (z.val,0))
+        (nz _) (includeVector z).property).mpr ⟨c,by
+        rw [← (splitFrame n).map_smul]
+        exact congrArg (splitFrame n) (Prod.ext hc (smul_zero c))⟩
     refine ⟨F,(lineProjection ℝ (Rn n)).continuous_iff.mpr ?_⟩
+    change Continuous (fun z : {z : Rn n // z ≠ 0} => F (mk' ℝ z))
     rw [funext eq]
-    exact (lineProjection ℝ _).continuous.comp (Continuous.subtype_mk (by fun_prop) _)
+    have continuousInclude : Continuous includeVector := by
+      apply Continuous.subtype_mk
+      exact (splitFrame n).continuous.comp (continuous_subtype_val.prodMk continuous_const)
+    exact (lineProjection ℝ (Rn (n+1))).continuous.comp continuousInclude
   have seam : E ∘ f = capLine n ∘ g := by
     funext z
     obtain ⟨c,hc⟩ := (mk_eq_mk_iff' ℝ _ _ _ _).mp (mk_rep (f z))
-    apply (mk_eq_mk_iff' ℝ _ _ _ _).mpr
-    refine ⟨c,?_⟩
+    refine (mk_eq_mk_iff' ℝ (splitFrame n ((f z).rep,0)) (capVector (g z))
+      (fun h => (f z).rep_nonzero (congrArg Prod.fst
+        ((splitFrame n).injective (h.trans (map_zero (splitFrame n)).symm)))) (cap_ne _)).mpr ⟨c,?_⟩
     change c • splitFrame n (z.val,1-‖z.val‖) = splitFrame n ((f z).rep,0)
-    rw [← map_smul,rim_norm.mp z.property,sub_self]
+    rw [← (splitFrame n).map_smul,rim_norm.mp z.property,sub_self]
     exact congrArg _ (Prod.ext hc (smul_zero _))
   let H := pushDesc f g E (capLine n) seam
   have s : Function.Surjective (pushRight f g) := by
@@ -160,13 +173,13 @@ def height (v : Rn 3) := ((splitFrame 2).symm v).2
 abbrev Upper := {z : ↥(UnitSphere 2) // 0 ≤ height z.val}
 
 lemma coordinates (x : Disk 2) :
-    (splitFrame 2).symm (normalize (capVector x)) =
+    (splitFrame 2).symm (NormedSpace.normalize (capVector x)) =
       ‖capVector x‖⁻¹ • (x.val,1 - ‖x.val‖) := by
-  rw [normalize,map_smul,capVector,ContinuousLinearEquiv.symm_apply_apply]
+  rw [NormedSpace.normalize,(splitFrame 2).symm.map_smul,capVector,ContinuousLinearEquiv.symm_apply_apply]
 
 def place (x : Disk 2) : Upper :=
-  ⟨⟨normalize (capVector x),norm_normalize (cap_ne x)⟩,by
-    unfold height
+  ⟨⟨NormedSpace.normalize (capVector x),norm_normalize (cap_ne x)⟩,by
+    change 0 ≤ ((splitFrame 2).symm (NormedSpace.normalize (capVector x))).2
     rw [coordinates]
     exact mul_nonneg (inv_nonneg.mpr (norm_nonneg _)) (sub_nonneg.mpr (disk_norm.mp x.property))⟩
 
@@ -179,7 +192,7 @@ lemma radial_pos (z : Upper) : 0 < radial z.val.val := by
   change ‖w.1‖ + w.2 ≤ 0 at hn
   have e : w = 0 := Prod.ext (norm_eq_zero.mp (by linarith [norm_nonneg w.1]))
     (by change w.2 = 0; linarith [norm_nonneg w.1])
-  have k : z.val.val = 0 := (splitFrame 2).symm.injective (e.trans (map_zero _).symm)
+  have k : z.val.val = 0 := (splitFrame 2).symm.injective (e.trans (map_zero (splitFrame 2).symm).symm)
   simpa [k] using (show ‖z.val.val‖ = 1 from z.val.property)
 
 def flatten (z : Upper) : Disk 2 :=
@@ -190,15 +203,15 @@ def flatten (z : Upper) : Disk 2 :=
 
 lemma retract (x : Disk 2) : flatten (place x) = x := by
   have pos : 0 < ‖capVector x‖ := norm_pos_iff.mpr (cap_ne x)
-  have e : radial (normalize (capVector x)) = ‖capVector x‖⁻¹ := by
+  have e : radial (NormedSpace.normalize (capVector x)) = ‖capVector x‖⁻¹ := by
     unfold radial height
     rw [coordinates]
     change ‖‖capVector x‖⁻¹ • x.val‖ + ‖capVector x‖⁻¹ * (1 - ‖x.val‖) = _
     rw [norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr pos)]
     ring
   apply Subtype.ext
-  change (radial (normalize (capVector x)))⁻¹ •
-    ((splitFrame 2).symm (normalize (capVector x))).1 = x.val
+  change (radial (NormedSpace.normalize (capVector x)))⁻¹ •
+    ((splitFrame 2).symm (NormedSpace.normalize (capVector x))).1 = x.val
   rw [e,coordinates,inv_inv]
   exact smul_inv_smul₀ pos.ne' _
 
@@ -212,10 +225,10 @@ lemma section_eq (z : Upper) : place (flatten z) = z := by
     exact (inv_mul_cancel₀ p.ne').symm
   have h : capVector (flatten z) = t⁻¹ • z.val.val := by
     apply (splitFrame 2).symm.injective
-    rw [capVector,ContinuousLinearEquiv.symm_apply_apply,map_smul]
+    rw [capVector,ContinuousLinearEquiv.symm_apply_apply,(splitFrame 2).symm.map_smul]
     exact Prod.ext rfl k
   refine Subtype.ext (Subtype.ext ?_)
-  change normalize (capVector (flatten z)) = z.val.val
+  change NormedSpace.normalize (capVector (flatten z)) = z.val.val
   rw [h,normalize_smul_of_pos (inv_pos.mpr p)]
   exact normalize_eq_self_of_norm_eq_one z.val.property
 end Hemisphere
@@ -230,7 +243,7 @@ theorem p157_l28 : ∃ h : ↥(Disk 2) ≃ₜ Upper, ∀ x,
   let e := (isHomeomorph_iff_continuous_bijective.mpr
     ⟨c,Function.LeftInverse.injective retract,Function.RightInverse.surjective section_eq⟩).homeomorph place
   refine ⟨e,fun x => ⟨?_,(mk_eq_mk_iff' ℝ _ _ _ _).mpr ⟨‖capVector x‖⁻¹,rfl⟩⟩⟩
-  change ((splitFrame 2).symm (normalize (capVector x))).2 = 0 ↔ _
+  change ((splitFrame 2).symm (NormedSpace.normalize (capVector x))).2 = 0 ↔ _
   rw [coordinates,rim_norm]
   change ‖capVector x‖⁻¹ * (1 - ‖x.val‖) = 0 ↔ _
   rw [mul_eq_zero,or_iff_right (inv_ne_zero (norm_ne_zero_iff.mpr (cap_ne x))),

@@ -165,9 +165,10 @@ theorem exercise_1_2_12_corrected [LinearOrder X] [TopologicalSpace X] [OrderTop
     (inferInstance : TopologicalSpace X) =
       generateFrom {U | (∃ a, U = Ioi a) ∨ (∃ b, U = Iio b)} := by
   rw [OrderTopology.topology_eq_generate_intervals (α := X), Preorder.topology]
-  congr 1
+  apply congrArg generateFrom
   ext U
-  simp [exists_or]
+  change (∃ a, U = Ioi a ∨ U = Iio a) ↔ _
+  exact exists_or
 abbrev AllRaysOrderTopology := @exercise_1_2_12_corrected
 
 end Laures.ABasicCourseInTopology.Chapter01

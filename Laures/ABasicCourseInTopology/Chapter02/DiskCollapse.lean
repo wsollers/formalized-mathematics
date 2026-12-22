@@ -87,7 +87,8 @@ private def diskComplement (n : ℕ) :
     exact lt_of_le_of_ne (disk_norm.mp x.val.property) (fun h => x.property (rim_norm.mpr h))⟩
   invFun x := ⟨⟨x.val,ball_subset_closedBall x.property⟩,by
     intro h
-    exact (show ‖x.val‖ < 1 by simpa [mem_ball] using x.property).ne (rim_norm.mp h)⟩
+    exact (show ‖x.val‖ < 1 by
+      simpa only [mem_ball,dist_zero_right] using x.property).ne (rim_norm.mp h)⟩
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun := continuous_subtype_val.subtype_val.subtype_mk _

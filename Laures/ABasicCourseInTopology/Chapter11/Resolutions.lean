@@ -36,7 +36,7 @@ def p242_l04 (X : Type u) [TopologicalSpace X] :
     | _ piece =>
       obtain ⟨degree, label, weights⟩ := piece
       let collapse := SimplexCategory.const degree ⦋0⦌ 0
-      have move := Quot.sound (SpaceRelation.move (constantDiagram X) collapse label weights)
+      have move := Quot.sound (SpaceRelation.move (diagram := constantDiagram X) collapse label weights)
       rw [Subsingleton.elim (stdSimplex.map collapse.toOrderHom weights)
         (stdSimplex.vertex (0 : Fin 1) : GeometricSimplex 0)] at move
       exact move.symm
@@ -163,7 +163,7 @@ def p242_l15 (U : Type u) [TopologicalSpace U] :
       let singleton : FiberTuples (ContinuousMap.id U) 0 :=
         ⟨fun _ => tuple.val 0, fun _ _ => rfl⟩
       let collapse := SimplexCategory.const degree ⦋0⦌ 0
-      have move := Quot.sound (SpaceRelation.move (FiberResolution (ContinuousMap.id U))
+      have move := Quot.sound (SpaceRelation.move (diagram := FiberResolution (ContinuousMap.id U))
         collapse singleton weights)
       have constant : (FiberResolution (ContinuousMap.id U)).map collapse.op singleton = tuple :=
         Subtype.ext (funext fun index => tuple.property 0 index)

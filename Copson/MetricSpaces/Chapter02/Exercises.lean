@@ -12,15 +12,14 @@ variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]
 theorem exercise_2_6_i :
     IsMetric (fun x y : X × Y => dist x.1 y.1 + dist x.2 y.2) := by
   refine ⟨fun x y => ?_, fun x y z => ?_⟩
-  · constructor
-    · intro zero
-      exact Prod.ext (eq_of_dist_eq_zero (by linarith [dist_nonneg (x := x.1) (y := y.1),
-        dist_nonneg (x := x.2) (y := y.2)]))
-        (eq_of_dist_eq_zero (by linarith [dist_nonneg (x := x.1) (y := y.1),
-          dist_nonneg (x := x.2) (y := y.2)]))
-    · rintro rfl
-      simp
-  · linarith [dist_triangle_left y.1 z.1 x.1, dist_triangle_left y.2 z.2 x.2]
+  · change dist x.1 y.1 + dist x.2 y.2 = 0 ↔ x = y
+    have first : 0 ≤ dist x.1 y.1 := dist_nonneg
+    have second : 0 ≤ dist x.2 y.2 := dist_nonneg
+    rw [add_eq_zero_iff_of_nonneg first second, dist_eq_zero, dist_eq_zero]
+    exact Prod.ext_iff.symm
+  · change dist y.1 z.1 + dist y.2 z.2 ≤
+      (dist x.1 y.1 + dist x.2 y.2) + (dist x.1 z.1 + dist x.2 z.2)
+    linarith [dist_triangle_left y.1 z.1 x.1, dist_triangle_left y.2 z.2 x.2]
 abbrev ProductSumMetric := @exercise_2_6_i
 
 theorem exercise_2_6_ii :
@@ -105,6 +104,7 @@ theorem exercise_2_4_ii {X : Type*} {distance : X → X → ℝ} (laws : IsMetri
     IsMetric (fun x y => min (distance x y) 1) := by
   constructor
   · intro x y
+    change min (distance x y) 1 = 0 ↔ x = y
     by_cases short : distance x y ≤ 1
     · rw [min_eq_left short, laws.1]
     · rw [min_eq_right (le_of_not_ge short)]

@@ -26,7 +26,8 @@ private theorem zeroPoint (ε : ℝ) (hε : 0 < ε) :
 theorem p054_l33_connected : IsConnected SineSpace := by
   have hg : IsConnected positiveGraph :=
     isConnected_Ioi.image _ (continuousOn_id.prodMk
-      (continuousOn_id.inv₀ (fun _ hx => ne_of_gt hx)).sin)
+      (Real.continuous_sin.comp_continuousOn'
+        (continuousOn_id.inv₀ (fun _ hx => ne_of_gt (mem_Ioi.mp hx)))))
   have h0 : ((0,0) : ℝ × ℝ) ∈ closure positiveGraph := by
     apply Metric.mem_closure_iff.mpr
     intro ε hε
@@ -50,7 +51,7 @@ theorem p054_l33_local : ¬ LocallyConnectedSpace SineSpace := by
   let o : SineSpace := ⟨(0,0),Or.inl ⟨rfl,trivial⟩⟩
   let U : Set SineSpace := {p | p.val.2 < 1}
   have hU : IsOpen U := isOpen_lt continuous_subtype_val.snd continuous_const
-  obtain ⟨V,hV,hc,hs⟩ := p054_l29.mp hl o U (hU.mem_nhds zero_lt_one)
+  obtain ⟨V,hV,hc,hs⟩ := p054_l29.mp hl o U (hU.mem_nhds (show (0 : ℝ) < 1 from zero_lt_one))
   obtain ⟨ε,hε,he⟩ := Metric.mem_nhds_iff.mp hV
   obtain ⟨x,⟨hx,hx'⟩,hg⟩ := zeroPoint ε hε
   let p : SineSpace := ⟨(x,0),Or.inr hg⟩

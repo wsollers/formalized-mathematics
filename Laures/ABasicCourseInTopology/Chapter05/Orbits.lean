@@ -37,11 +37,10 @@ def p096_l13 [TopologicalSpace G] : CategoryTheory.Category (GSpace G) where
   assoc _ _ _ := rfl
 abbrev ActionCategory := p096_l13
 
-def p096_l14_space [TopologicalSpace G] (T : Type*) [TopologicalSpace T] : GSpace G where
-  carrier := T
-  space := inferInstance
-  action := { smul := fun _ x => x, one_smul := fun _ => rfl, mul_smul := fun _ _ _ => rfl }
-  joint := ⟨continuous_snd⟩
+def p096_l14_space [TopologicalSpace G] (T : Type*) [TopologicalSpace T] : GSpace G := by
+  letI : MulAction G T :=
+    { smul := fun _ x => x, one_smul := fun _ => rfl, mul_smul := fun _ _ _ => rfl }
+  exact { carrier := T, joint := ⟨continuous_snd⟩ }
 abbrev SpaceWithTrivialAction := p096_l14_space
 
 theorem p096_l14 [Subsingleton G] : (∀ g : G, ∀ x : X, g • x = x) ∧
@@ -75,6 +74,7 @@ theorem p096_l22 (h : Free G X) (x : X) :
     BijOn (fun g : G => g • x) univ (orbit G x) := by
   refine ⟨fun g _ => ⟨g,rfl⟩, ?_, ?_⟩
   · intro g _ k _ e
+    change g • x = k • x at e
     have a : k⁻¹ * g ∈ stabilizer G x := by
       change (k⁻¹ * g) • x = x
       rw [mul_smul, e, inv_smul_smul]

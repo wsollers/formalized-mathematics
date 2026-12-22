@@ -56,9 +56,9 @@ abbrev SeparatedRaysWithZeroGap := p068_l18
 
 theorem p068_l20 : Disjoint (Iio (0 : ℝ)) (Ici 0) ∧ ¬ Separated (Iio (0 : ℝ)) (Ici 0) := by
   refine ⟨disjoint_left.mpr fun _ negative nonnegative => not_lt.mpr nonnegative negative,
-    fun apart => disjoint_left.mp apart.2 ?_ (show (0 : ℝ) ∈ Ici 0 from le_rfl)⟩
+    fun apart => disjoint_left.mp apart.2 ?_ (show (0 : ℝ) ∈ Ici 0 from self_mem_Ici)⟩
   rw [closure_Iio]
-  exact le_rfl
+  exact self_mem_Iic
 abbrev DisjointRaysNotSeparated := p068_l20
 
 theorem p068_l23 {C D : Set X} (left : C ⊆ A) (right : D ⊆ B)

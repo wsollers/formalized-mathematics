@@ -70,11 +70,12 @@ private theorem taggedOfRegularData (order : a ≤ b) (data : RiemannData f a b)
   have closedBox : BoxIntegral.Box.Icc box = coord ⁻¹' Icc a b := by
     ext point
     change ((∀ i, a ≤ point i) ∧ (∀ i, point i ≤ b)) ↔ a ≤ point () ∧ point () ≤ b
-    simp
+    exact ⟨fun bounds => ⟨bounds.1 (), bounds.2 ()⟩,
+      fun bounds => ⟨fun () => bounds.1, fun () => bounds.2⟩⟩
   have halfBox : (box : Set (Unit → ℝ)) = coord ⁻¹' Ioc a b := by
     ext point
     change (∀ i, point i ∈ Ioc a b) ↔ point () ∈ Ioc a b
-    simp
+    exact ⟨fun inside => inside (), fun inside => fun () => inside⟩
   have interval : IntegrableOn (f ∘ coord) box volume := by
     rw [halfBox]
     exact (preserves.integrableOn_comp_preimage coord.measurableEmbedding).mpr data.integrable.1
@@ -85,7 +86,7 @@ private theorem taggedOfRegularData (order : a ≤ b) (data : RiemannData f a b)
     filter_upwards [transfer.quasiMeasurePreserving.tendsto_ae.eventually data.regular]
       with x continuous
     have projection : Continuous coord := continuous_apply ()
-    exact continuous.comp x projection.continuousWithinAt (fun _ member => member)
+    exact continuous.comp projection.continuousWithinAt (fun _ member => member)
   obtain ⟨M, bound⟩ := data.bounded
   have tagged := BoxIntegral.integrable_of_bounded_and_ae_continuousWithinAt
     (I := box) (f := f ∘ coord)
@@ -95,8 +96,10 @@ private theorem taggedOfRegularData (order : a ≤ b) (data : RiemannData f a b)
   have agrees := (interval.hasBoxIntegral ⊥ rfl).unique (tagged.hasIntegral.mono bot_le)
   rw [intervalIntegral.integral_of_le strict.le,
     ← preserves.setIntegral_preimage_emb coord.measurableEmbedding f (Ioc a b),
-    ← halfBox, agrees]
-  exact tagged.hasIntegral
+    ← halfBox]
+  have result := tagged.hasIntegral
+  rw [← agrees] at result
+  exact result
 
 theorem p018_l23 (order : a ≤ b) (continuous : ContinuousOn f (Icc a b)) :
     TaggedIntegral f a b (∫ x in a..b, f x) := by

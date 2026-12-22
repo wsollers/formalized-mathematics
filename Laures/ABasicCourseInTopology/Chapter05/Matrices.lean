@@ -45,11 +45,14 @@ theorem example_5_1_2_sl :
   ⟨inferInstance, SpecialLinearGroup.isClosedEmbedding_toGL, SpecialLinearGroup.range_toGL⟩
 abbrev DeterminantOneSubgroup := example_5_1_2_sl
 
+private theorem closedUnitary : IsClosed (unitaryGroup (Fin n) K : Set (Mat n K)) :=
+  isClosed_unitary
+
 open scoped Matrix.Norms.Elementwise in
 theorem example_5_1_2_unitary :
     IsTopologicalGroup (unitaryGroup (Fin n) K) ∧ CompactSpace (unitaryGroup (Fin n) K) := by
   refine ⟨inferInstance, isCompact_iff_compactSpace.mp ?_⟩
-  apply (isCompact_closedBall (0 : Mat n K) 1).of_isClosed_subset isClosed_unitary
+  apply (isCompact_closedBall (0 : Mat n K) 1).of_isClosed_subset (closedUnitary n K)
   intro A hA
   simpa [Metric.mem_closedBall] using entrywise_sup_norm_bound_of_unitary hA
 abbrev OrthogonalAndUnitaryCompact := example_5_1_2_unitary
@@ -84,12 +87,14 @@ private lemma rankOne (A : Mat 1 ℂ) :
     simp
 
 def example_5_1_2_circle : unitaryGroup (Fin 1) ℂ ≃ₜ Circle where
-  toFun A := ⟨A.val 0 0, Metric.mem_sphere_zero_iff_norm.mpr ((rankOne _).mp A.property)⟩
+  toFun A := ⟨A.val 0 0, mem_sphere_zero_iff_norm.mpr ((rankOne _).mp A.property)⟩
   invFun z := ⟨Matrix.of (fun _ _ => (z : ℂ)), (rankOne _).mpr (Circle.norm_coe z)⟩
   left_inv A := Subtype.ext (Matrix.ext fun i j => by
     rw [Subsingleton.elim i 0, Subsingleton.elim j 0]; rfl)
   right_inv _ := rfl
-  continuous_toFun := Continuous.subtype_mk (by fun_prop) _
+  continuous_toFun := by
+    apply Continuous.subtype_mk
+    exact continuous_subtype_val.matrix_elem (0 : Fin 1) (0 : Fin 1)
   continuous_invFun := (continuous_matrix fun _ _ => continuous_subtype_val).subtype_mk _
 abbrev RankOneUnitaryCircle := example_5_1_2_circle
 
@@ -103,7 +108,9 @@ variable {n K} {G : Type*} [Group G] [TopologicalSpace G]
 theorem example_5_1_6_matrix (A : G →* Mat n K) (hc : Continuous A) :
     definition_5_1_4_left (fun g v => A g *ᵥ v) :=
   ⟨(hc.comp continuous_fst).matrix_mulVec continuous_snd, by simp,
-    fun g h v => by rw [mulVec_mulVec, map_mul]⟩
+    fun g h v => by
+      change A g *ᵥ (A h *ᵥ v) = A (g * h) *ᵥ v
+      rw [mulVec_mulVec, map_mul]⟩
 abbrev MatrixAction := @example_5_1_6_matrix
 
 def p097_l08 (k : Type*) [Field k] (G V : Type*) [Group G] [TopologicalSpace G]
@@ -135,7 +142,7 @@ def p097_l11 (G : Type*) [Group G] [TopologicalSpace G] (n : ℕ) :
     exact Units.isOpenEmbedding_val.isInducing.continuous_iff.mpr h⟩
   invFun A := ⟨{
     toFun := fun g => Matrix.toLin' (A.val g).val
-    map_one' := by simp
+    map_one' := by simp; rfl
     map_mul' := fun g h => by rw [map_mul, Units.val_mul, Matrix.toLin'_mul, Module.End.mul_eq_comp]
     }, (Units.continuous_val.comp (A.property.comp continuous_fst)).matrix_mulVec continuous_snd⟩
   left_inv ρ := Subtype.ext (MonoidHom.ext fun g => Matrix.toLin'_toMatrix' (ρ.val g))

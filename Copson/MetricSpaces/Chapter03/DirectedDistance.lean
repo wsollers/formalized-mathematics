@@ -89,7 +89,7 @@ theorem exercise_3_19_iv :
         ((containmentTest bounded A.property.1 A.property.2 B.property.2).mp bounds.1))
     · intro same
       subst B
-      rw [max_self]
+      simp only [max_self]
       exact le_antisymm
         ((containmentTest bounded A.property.1 A.property.2 A.property.2).mpr Subset.rfl)
         (directedNonnegative bounded A.property.2 A.property.2)

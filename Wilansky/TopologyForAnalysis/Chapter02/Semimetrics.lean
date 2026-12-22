@@ -204,13 +204,15 @@ theorem pullbackLaw [PseudoMetricSpace Y] (projection : X → Y) :
     fun _ _ _ => dist_triangle _ _ _⟩
 
 theorem example_2_2_7 :
-    let height := fun point : RealSpace 3 => point 2
-    letI := asSpace (pullbackLaw height)
-    (∀ x y : RealSpace 3, dist x y = |(x-y) 2|) ∧ Isometry height ∧ ¬ IsometryInto height := by
-  intro height
-  letI := asSpace (pullbackLaw height)
+    let height : RealSpace 3 → ℝ := fun point => point 2
+    let heightSpace := asSpace (pullbackLaw height)
+    (∀ x y : RealSpace 3, @dist _ heightSpace.toDist x y = |(x-y) 2|) ∧
+      @Isometry (RealSpace 3) ℝ heightSpace.toPseudoEMetricSpace inferInstance height ∧
+      ¬ @IsometryInto (RealSpace 3) ℝ heightSpace inferInstance height := by
+  intro height heightSpace
   refine ⟨fun x y => Real.dist_eq (height x) (height y),
-    isometry_iff_dist_eq.2 (fun _ _ => rfl), ?_⟩
+    (@isometry_iff_dist_eq (RealSpace 3) ℝ heightSpace inferInstance height).2
+      (fun _ _ => rfl), ?_⟩
   intro embedding
   have same : triple 0 0 0 = triple 1 0 0 := embedding.1 rfl
   have impossible : (0 : ℝ) = 1 := congrArg (fun point : RealSpace 3 => point 0) same

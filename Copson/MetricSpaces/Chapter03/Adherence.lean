@@ -89,9 +89,10 @@ theorem p038_l24 (accumulated : AccPt x (𝓟 A)) {y : X} (different : y ≠ x) 
 abbrev CloserDistinctWitness := @p038_l24
 
 theorem p038_l27 : (0 : ℝ) ∉ Ioi 0 ∧ AccPt (0 : ℝ) (𝓟 (Ioi 0)) := by
-  refine ⟨lt_irrefl _, (p038_l20 _ _).mpr ⟨?_, fun isolated => (lt_irrefl _) (isolatedMember isolated)⟩⟩
+  have outside : (0 : ℝ) ∉ Ioi 0 := by simp
+  refine ⟨outside, (p038_l20 _ _).mpr ⟨?_, fun isolated => outside (isolatedMember isolated)⟩⟩
   rw [closure_Ioi]
-  exact le_rfl
+  exact self_mem_Ici
 abbrev AccumulationOutsideTheSet := p038_l27
 
 theorem p038_l29_counterexample :

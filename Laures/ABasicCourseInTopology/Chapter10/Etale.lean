@@ -35,8 +35,11 @@ theorem p217_l31 (value : Sections family region) : Continuous (GermSection fami
   rintro _ ⟨other, comparison, rfl⟩
   apply isOpen_iff_mem_nhds.mpr
   rintro point ⟨inside, agree⟩
+  change point.val ∈ other at inside
+  change family.germ region point.val point.property value =
+    family.germ other point.val inside comparison at agree
   obtain ⟨patch, member, toRegion, toOther, same⟩ :=
-    family.germ_eq point point.property inside value comparison agree
+    family.germ_eq (U := region) (V := other) point.val point.property inside value comparison agree
   filter_upwards [(patch.isOpen.preimage continuous_subtype_val).mem_nhds member] with test inPatch
   exact ⟨toOther.le inPatch, family.germ_ext patch inPatch toRegion toOther same⟩
 abbrev GermSectionContinuous := @p217_l31
@@ -57,16 +60,17 @@ theorem p217_l37 (value : Sections family region) :
 abbrev GermImageOpen := @p217_l37
 
 def p217_l40 (value : Sections family region) :
-    Set.range (GermSection family value) ≃ₜ region where
-  toFun germ := ⟨germ.val.base, by
-    obtain ⟨point, equality⟩ := germ.property
-    rw [← equality]
-    exact point.property⟩
-  invFun point := ⟨GermSection family value point, point, rfl⟩
-  left_inv := by rintro ⟨_, point, rfl⟩; rfl
-  right_inv _ := rfl
-  continuous_toFun := ((GermProjection family).hom.continuous.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (GermSectionContinuous value).subtype_mk _
+    Set.range (GermSection family value) ≃ₜ region := by
+  have inside (germ : Set.range (GermSection family value)) : germ.val.base ∈ region := by
+    obtain ⟨_,point,rfl⟩ := germ
+    exact point.property
+  exact {
+    toFun := fun germ => ⟨germ.val.base, inside germ⟩
+    invFun := Set.rangeFactorization (GermSection family value)
+    left_inv := by rintro ⟨_, point, rfl⟩; rfl
+    right_inv := fun _ => rfl
+    continuous_toFun := ((GermProjection family).hom.continuous.comp continuous_subtype_val).subtype_mk inside
+    continuous_invFun := (GermSectionContinuous value).rangeFactorization }
 abbrev GermImageChart := @p217_l40
 
 lemma germEmbedding (value : Sections family region) : IsOpenEmbedding (GermSection family value) :=
@@ -131,11 +135,13 @@ def germSpaces (X : TopCat.{u}) : SetPresheaf X ⥤ Over X where
     ext germ
     change mapGerms (𝟙 family) germ = germ
     simp [mapGerms]
+    rfl
   map_comp first second := by
     apply Over.OverMorphism.ext
     ext germ
     change mapGerms (first ≫ second) germ = mapGerms second (mapGerms first germ)
     simp [mapGerms]
+    rfl
 
 def localProjections (X : TopCat.{u}) : ObjectProperty (Over X) :=
   fun space => IsLocalHomeomorph space.hom

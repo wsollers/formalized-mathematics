@@ -87,7 +87,7 @@ theorem upperEnd_real (finite : upperEnd A = endpoint) : A.Nonempty ∧ IsLUB A 
   · simp [upperEnd] at finite
   refine ⟨inhabited, fun x member => EReal.coe_le_coe_iff.mp ?_,
     fun bound above => EReal.coe_le_coe_iff.mp ?_⟩
-  · rw [← finite]; exact le_iSup₂ x member
+  · exact (le_upperEnd member).trans_eq finite
   rw [← finite]
   exact iSup₂_le fun _ member => EReal.coe_le_coe_iff.mpr (above member)
 
@@ -96,7 +96,7 @@ theorem lowerEnd_real (finite : lowerEnd A = endpoint) : A.Nonempty ∧ IsGLB A 
   · simp [lowerEnd] at finite
   refine ⟨inhabited, fun x member => EReal.coe_le_coe_iff.mp ?_,
     fun bound below => EReal.coe_le_coe_iff.mp ?_⟩
-  · rw [← finite]; exact iInf₂_le x member
+  · exact finite.symm.le.trans (lowerEnd_le member)
   rw [← finite]
   exact le_iInf₂ fun _ member => EReal.coe_le_coe_iff.mpr (below member)
 
@@ -106,8 +106,7 @@ theorem theorem_2_2_5_i (z : ℝ) (A : Set ℝ) :
   cases finite : upperEnd A with
   | bot =>
     have empty : A = ∅ := eq_empty_of_forall_notMem fun x member =>
-      EReal.coe_ne_bot x (le_bot_iff.mp ((show (x : EReal) ≤ upperEnd A from
-        le_iSup₂ x member).trans_eq finite))
+      EReal.coe_ne_bot x (le_bot_iff.mp ((le_upperEnd member).trans_eq finite))
     simp [empty, PointDistance, definition_2_2_1]
   | top => simp
   | coe endpoint =>
@@ -129,8 +128,7 @@ theorem theorem_2_2_5_ii (z : ℝ) (A : Set ℝ) :
   cases finite : lowerEnd A with
   | top =>
     have empty : A = ∅ := eq_empty_of_forall_notMem fun x member =>
-      EReal.coe_ne_top x (top_le_iff.mp (finite.symm.le.trans
-        (show lowerEnd A ≤ (x : EReal) from iInf₂_le x member)))
+      EReal.coe_ne_top x (top_le_iff.mp (finite.symm.le.trans (lowerEnd_le member)))
     simp [empty, PointDistance, definition_2_2_1]
   | bot => simp
   | coe endpoint =>

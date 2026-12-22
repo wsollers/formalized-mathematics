@@ -61,20 +61,21 @@ def p012_l07 {X : Type*} [TopologicalSpace X] (s : Set X) : ℕ := if Encloses s
 
 abbrev CavityFlag := @p012_l07
 
+private theorem encloses_image {A B : Type*} [TopologicalSpace A] [TopologicalSpace B]
+    (f : A ≃ₜ B) (t : Set A) (h : Encloses t) : Encloses (f '' t) := by
+  obtain ⟨hn, x, hx, hc⟩ := h
+  refine ⟨?_, f x, ?_, (p007_l18 f t x hx hc).1⟩
+  · rw [← f.image_compl, f.isPreconnected_image]
+    exact hn
+  · rw [← f.image_compl]
+    exact mem_image_of_mem _ hx
+
 theorem p012_l06_invariant {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (e : X ≃ₜ Y) (s : Set X) : p012_l06 X = p012_l06 Y ∧ p012_l07 s = p012_l07 (e '' s) := by
   classical
-  have forward {A B : Type*} [TopologicalSpace A] [TopologicalSpace B]
-      (f : A ≃ₜ B) (t : Set A) (h : Encloses t) : Encloses (f '' t) := by
-    obtain ⟨hn, x, hx, hc⟩ := h
-    refine ⟨?_, f x, ?_, (p007_l18 f t x hx hc).1⟩
-    · rw [← f.image_compl, f.isPreconnected_image]
-      exact hn
-    · rw [← f.image_compl]
-      exact mem_image_of_mem _ hx
   have iff' : Encloses s ↔ Encloses (e '' s) := by
-    refine ⟨forward e s, fun h => ?_⟩
-    simpa only [e.image_symm, e.preimage_image] using forward e.symm _ h
+    refine ⟨encloses_image e s, fun h => ?_⟩
+    simpa only [e.image_symm, e.preimage_image] using encloses_image e.symm _ h
   simp [p012_l06, p012_l07, e.connectedSpace_iff, iff']
 
 abbrev FlagTransport := @p012_l06_invariant

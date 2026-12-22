@@ -74,19 +74,21 @@ abbrev DiameterMonotone := @theorem_2_1_3
 def upperEnd (A : Set ℝ) : EReal := ⨆ x ∈ A, (x : EReal)
 def lowerEnd (A : Set ℝ) : EReal := ⨅ x ∈ A, (x : EReal)
 
+theorem le_upperEnd {A : Set ℝ} {x : ℝ} (member : x ∈ A) : (x : EReal) ≤ upperEnd A :=
+  le_iSup₂ (f := fun (y : ℝ) (_ : y ∈ A) => (y : EReal)) x member
+
+theorem lowerEnd_le {A : Set ℝ} {x : ℝ} (member : x ∈ A) : lowerEnd A ≤ (x : EReal) :=
+  iInf₂_le (f := fun (y : ℝ) (_ : y ∈ A) => (y : EReal)) x member
+
 theorem theorem_2_1_4 (A : Set ℝ) : Diameter A = upperEnd A - lowerEnd A := by
-  have upper {x : ℝ} (member : x ∈ A) : (x : EReal) ≤ upperEnd A :=
-    le_iSup₂ (f := fun (y : ℝ) (_ : y ∈ A) => (y : EReal)) x member
-  have lower {x : ℝ} (member : x ∈ A) : lowerEnd A ≤ (x : EReal) :=
-    iInf₂_le (f := fun (y : ℝ) (_ : y ∈ A) => (y : EReal)) x member
   apply le_antisymm
   · refine iSup₂_le fun x memberX => iSup₂_le fun y memberY => ?_
     rw [Real.dist_eq]
     rcases le_total y x with order | order
     · rw [abs_of_nonneg (sub_nonneg.mpr order), EReal.coe_sub]
-      exact EReal.sub_le_sub (upper memberX) (lower memberY)
+      exact EReal.sub_le_sub (le_upperEnd memberX) (lowerEnd_le memberY)
     rw [abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr order), EReal.coe_sub]
-    exact EReal.sub_le_sub (upper memberY) (lower memberX)
+    exact EReal.sub_le_sub (le_upperEnd memberY) (lowerEnd_le memberX)
   by_cases infinite : Diameter A = ⊤
   · rw [infinite]; exact le_top
   rcases A.eq_empty_or_nonempty with rfl | ⟨point, member⟩

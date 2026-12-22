@@ -3,6 +3,7 @@ import Mathlib.Topology.ContinuousOn
 
 namespace Kinsey.TopologyOfSurfaces.Chapter03
 open Set
+open scoped Topology
 noncomputable section
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
@@ -24,7 +25,7 @@ theorem p048_l16 : IsOpen (Iio (0 : ℝ)) ∧ ¬ IsOpen (Ici (0 : ℝ)) ∧ ¬ C
     intro h
     have h0 : (0 : ℝ) ∈ interior (Ici 0) := h.interior_eq.symm ▸ self_mem_Ici
     rw [interior_Ici] at h0
-    exact lt_irrefl _ h0
+    exact lt_irrefl _ (mem_Ioi.mp h0)
   refine ⟨isOpen_Iio,hn,fun h => hn ?_⟩
   rw [← p048_l14.2]
   exact (isOpen_discrete _).preimage h
@@ -32,15 +33,18 @@ abbrev UsualJumpDiscontinuous := p048_l16
 
 theorem p048_l19 : IsOpen[lowerLine] (Iio (0 : ℝ)) ∧ IsOpen[lowerLine] (Ici (0 : ℝ)) ∧
     Continuous[lowerLine, inferInstance] p048_l10 := by
+  letI := lowerLine
   have l : IsOpen[lowerLine] (Iio (0 : ℝ)) := by
     apply p046_l22_basis.isOpen_iff.mpr
     intro x hx
-    exact ⟨Ico x 0,⟨x,0,hx,rfl⟩,⟨le_rfl,hx⟩,fun _ h => h.2⟩
+    have hneg := mem_Iio.mp hx
+    exact ⟨Ico x 0,⟨x,0,hneg,rfl⟩,⟨le_rfl,hneg⟩,fun _ h => mem_Iio.mpr h.2⟩
   have r : IsOpen[lowerLine] (Ici (0 : ℝ)) := by
     apply p046_l22_basis.isOpen_iff.mpr
     intro x hx
     have he : x < x + 1 := by linarith
-    exact ⟨Ico x (x+1),⟨x,x+1,he,rfl⟩,⟨le_rfl,he⟩,fun _ h => le_trans hx h.1⟩
+    exact ⟨Ico x (x+1),⟨x,x+1,he,rfl⟩,⟨le_rfl,he⟩,
+      fun _ h => mem_Ici.mpr ((mem_Ici.mp hx).trans h.1)⟩
   refine ⟨l,r,continuous_def.mpr ?_⟩
   intro U _
   apply p046_l22_basis.isOpen_iff.mpr

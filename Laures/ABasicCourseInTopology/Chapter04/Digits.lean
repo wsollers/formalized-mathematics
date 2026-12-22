@@ -13,7 +13,7 @@ private theorem pole_bij : Function.Bijective pole := by
   constructor
   · intro a b h
     have he := congrArg (fun x : UnitSphere 0 => x.val 0) h
-    cases a <;> cases b <;> norm_num [pole] at he ⊢
+    cases a <;> cases b <;> first | rfl | norm_num [pole] at he
   · intro x
     have hn : ‖x.val‖ = 1 := x.property
     have hx : |x.val 0| = 1 := by

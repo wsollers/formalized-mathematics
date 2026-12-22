@@ -69,10 +69,8 @@ private lemma firstEigenline (A : Matrix (Fin (n+1)) (Fin (n+1)) ℂ) :
       mulVec_mulVec, left, one_mulVec]
   obtain ⟨polynomial, energy⟩ := changeCoordinates A U right
   refine ⟨B, z, polynomial, energy, ?_, fun i nonzero => ?_⟩
-  · change B.col 0 0 = z
-    simp [column]
-  · change B.col 0 i = 0
-    simp [column, Pi.single_apply, nonzero]
+  · simpa using congrFun column 0
+  · simpa [Pi.single_apply, nonzero, nonzero.symm] using congrFun column i
 
 private lemma removeEigenline (B : Matrix (Fin (n+1)) (Fin (n+1)) ℂ) (z : ℂ)
     (corner : B 0 0 = z) (zeros : ∀ i, i ≠ 0 → B i 0 = 0) :

@@ -55,8 +55,8 @@ lemma pointFamilyIso (family : SetSheaf PointSpace.{u}) : IsIso (toPointFamily f
     let star : (⊤ : Opens PointSpace.{u}) := ⟨PUnit.unit, trivial⟩
     have evaluates (value : Sections family.presheaf ⊤) (point : (⊤ : Opens PointSpace)) :
         family.presheaf.map (wholePoint point).op value = value := by
-      rw [show (wholePoint point).op = 𝟙 _ from Subsingleton.elim _ _, Functor.map_id]
-      rfl
+      rw [show (wholePoint point).op = 𝟙 _ from Subsingleton.elim _ _]
+      exact ConcreteCategory.congr_hom (family.presheaf.map_id _) value
     constructor
     · intro first second equality
       exact (evaluates first star).symm.trans ((congrFun equality star).trans (evaluates second star))
@@ -89,7 +89,8 @@ def exercise_10_1_162 : SetSheaf PointSpace.{u} ≌ Type u where
     intro family
     change family.presheaf.map (wholePoint (region := ⊤) ⟨PUnit.unit, trivial⟩).op = 𝟙 _
     rw [show (wholePoint (region := ⊤) ⟨PUnit.unit, trivial⟩).op = 𝟙 _ from
-      Subsingleton.elim _ _, Functor.map_id]
+      Subsingleton.elim _ _]
+    exact family.presheaf.map_id _
 abbrev SheavesOnPointAreSets := exercise_10_1_162
 
 abbrev exercise_10_1_163 (region : Opens X) :

@@ -58,7 +58,8 @@ abbrev IntegerDiscCoverEscapes := p050_l13
 
 theorem p050_l15 (X : Type*) [TopologicalSpace X] :
     definition_3_16_finite univ (fun _ : Unit => (univ : Set X)) univ := by
-  simp [definition_3_16_finite, definition_3_16_subcover, definition_3_16_cover]
+  exact ⟨⟨⟨fun _ => isOpen_univ, fun _ hx => mem_iUnion.mpr ⟨(), hx⟩⟩,
+    fun _ hx => mem_iUnion₂.mpr ⟨(), mem_univ _, hx⟩⟩, finite_univ⟩
 abbrev TrivialFiniteCover := p050_l15
 
 def tailInterval (n : ℕ) : Set ℝ := Ioo (1 / ((n : ℝ) + 1)) 1
@@ -140,7 +141,7 @@ theorem p051_l25 :
     refine ⟨x,Filter.Tendsto.mapClusterPt ?_⟩
     apply _root_.tendsto_nhds.mpr
     intro U ho hx
-    exact Eventually.of_forall fun n => ho x (u n) (subset_iUnion _ n) hx
+    exact Eventually.of_forall fun n => ho x (u n) (subset_iUnion (fun i => (u i).val) n) hx
   · intro h
     let D (x : SmallSets) := {y : SmallSets | y.val ⊆ x.val}
     have ho (x) : IsOpen (D x) := fun _ _ hz hy => hz.trans hy

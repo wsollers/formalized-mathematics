@@ -75,7 +75,7 @@ theorem Insertions.indices (word : Insertions arrow positions) :
   | empty =>
     refine ⟨.nil, fun position => ⟨by simp, ?_⟩⟩
     rintro ⟨vertex, _, omitted⟩; exact (omitted vertex rfl).elim
-  | @skip m n arrow tail vertex rest ordered inductionStep =>
+  | @skip n arrow tail vertex rest ordered inductionStep =>
     exact ⟨.cons ordered inductionStep.1, positions_after_insertion vertex tail ordered
       (Omits arrow) (Omits (arrow ≫ δ vertex))
       (fun _ => Fin.succAbove_ne _ _) (omit_after_skip vertex) inductionStep.2⟩

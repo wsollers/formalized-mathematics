@@ -69,14 +69,20 @@ theorem p258_l14 (H : Submodule ℤ G) {s : Set H} (hs : IsRankBasis s) :
       ((Submodule.Quotient.mk_eq_zero H).mpr (hin hx))
   · intro x
     obtain ⟨a, ha, hm⟩ := ht (H.mkQ x)
-    rw [← map_span, ← map_smul] at hm
-    obtain ⟨y, hy, he⟩ := hm
+    let q := H.mkQ.toAddMonoidHom.toIntLinearMap
+    have mapped : q (a • x) ∈ (span ℤ t).map q := by
+      rw [map_span, map_smul]
+      exact hm
+    obtain ⟨y, hy, he⟩ := mapped
+    change H.mkQ y = H.mkQ (a • x) at he
     have hd : a • x - y ∈ H := by
       rw [← Submodule.Quotient.mk_eq_zero H, ← mkQ_apply, map_sub, he, sub_self]
     obtain ⟨b, hb, hu⟩ := hs.1 ⟨_, hd⟩
     have hv : b • (a • x - y) ∈ span ℤ (H.subtype '' s) := by
-      rw [← map_span]
-      exact ⟨_, hu, rfl⟩
+      let i := H.subtype.toAddMonoidHom.toIntLinearMap
+      have hmem := mem_map_of_mem (f := i) hu
+      rw [map_span, map_smul] at hmem
+      exact hmem
     refine ⟨b*a, mul_ne_zero hb ha, ?_⟩
     rw [mul_smul, ← sub_add_cancel (a • x) y, smul_add]
     exact add_mem (span_mono Set.subset_union_left hv)
@@ -159,7 +165,7 @@ abbrev QuotientByWholeGroup := exercise_a_8_whole
 variable {B : Type} [AddGroup B]
 
 def imageComm (f : G →+ B) : AddCommGroup f.range where
-  __ := inferInstanceAs (AddGroup f.range)
+  __ := (inferInstance : AddGroup f.range)
   add_comm x y := by
     obtain ⟨a, rfl⟩ := f.rangeRestrict_surjective x
     obtain ⟨b, rfl⟩ := f.rangeRestrict_surjective y

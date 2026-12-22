@@ -44,7 +44,8 @@ theorem p033_l04 :
     unfold reciprocal
     constructor
     · positivity
-    · rw [div_lt_iff₀ (by positivity)]; simp
+    · rw [div_lt_iff₀ (by positivity), one_mul]
+      exact lt_add_of_pos_left _ (by positivity)
   have ht : Tendsto (fun n => reciprocal (n+1)) atTop (𝓝 0) :=
     reciprocalLimit.comp (tendsto_add_atTop_nat 1)
   exact ⟨h,ht.mapClusterPt,fun k =>
@@ -78,7 +79,7 @@ theorem lemma_2_25 (n : ℕ) : IsCompact (cube n) := by
   have h := isCompact_univ_pi (s := fun _ : Fin n => Icc (-1 : ℝ) 1) (fun _ => isCompact_Icc)
   have eq : cube n = e ⁻¹' univ.pi (fun _ => Icc (-1 : ℝ) 1) := by
     ext x
-    simp [cube,Set.mem_pi,e]
+    rw [mem_preimage, mem_univ_pi] <;> rfl
   rw [eq]
   exact e.isCompact_preimage.mpr h
 abbrev EuclideanCubeCompact := lemma_2_25

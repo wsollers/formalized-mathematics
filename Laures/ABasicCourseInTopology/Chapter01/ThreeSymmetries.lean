@@ -34,6 +34,7 @@ private theorem chain : ∀ a b c : Point, a ≠ b → b ≠ c →
 
 private theorem parts (g : Symmetry) (i : Fin 3) :
     ∃ j : Fin 3, ∀ l : Fin 3, g (l,i) = (l,j) := by
+  letI : TopologicalSpace Point := space relation
   have m := reflects valid valid g
   obtain ⟨j,h₀,h₁,h₂⟩ := chain (g (0,i)) (g (1,i)) (g (2,i))
     (g.injective.ne (by simp)) (g.injective.ne (by simp))
@@ -43,6 +44,7 @@ private theorem parts (g : Symmetry) (i : Fin 3) :
   exacts [h₀,h₁,h₂]
 
 theorem bijective : Function.Bijective rotation := by
+  letI : TopologicalSpace Point := space relation
   constructor
   · intro i j he
     have h : ((0 : Fin 3),0+i) = (0,0+j) := DFunLike.congr_fun he (0,0)
@@ -64,16 +66,17 @@ theorem bijective : Function.Bijective rotation := by
     have shift_eq (i : Fin 3) : f i = i + f 0 := by
       fin_cases i
       · simp
-      · simpa [add_comm] using step 0
-      · have e : f 2 = f 1 + 1 := step 1
+      · change f 1 = 1 + f 0
+        exact (show f 1 = f 0 + 1 from step 0).trans (add_comm _ _)
+      · change f 2 = 2 + f 0
+        have e : f 2 = f 1 + 1 := step 1
         have d : f 1 = f 0 + 1 := step 0
-        rw [e,d,add_assoc,add_comm (f 0)]
-        rfl
+        rw [e,d,add_assoc,add_comm (f 0)] <;> rfl
     refine ⟨f 0,?_⟩
     apply DFunLike.ext
     rintro ⟨l,i⟩
     change (l,i + f 0) = g (l,i)
-    rw [hf,shift_eq]
+    rw [hf,shift_eq i]
 
 end DirectedTriangle
 

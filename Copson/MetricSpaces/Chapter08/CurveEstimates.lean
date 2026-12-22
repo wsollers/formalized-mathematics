@@ -64,8 +64,10 @@ theorem p128_l23 {g : ℝ → ℝ} (nonneg : 0 ≤ t) (regular : ContinuousOn g 
   have continuous : ContinuousOn g (uIcc 0 t) := by rwa [uIcc_of_le nonneg]
   have variance : 0 ≤ ∫ u in (0 : ℝ)..t, (g u)^2 - 2*mean*g u + mean^2 :=
     intervalIntegral.integral_nonneg nonneg (fun u _ => by nlinarith [sq_nonneg (g u-mean)])
-  have squared := (continuous.pow 2).intervalIntegrable (μ := volume)
-  have scaled := ((continuousOn_const (c := 2*mean)).mul continuous).intervalIntegrable (μ := volume)
+  have squared : IntervalIntegrable (fun u => g u ^ 2) volume 0 t :=
+    (continuous.pow 2).intervalIntegrable
+  have scaled : IntervalIntegrable (fun u => 2*mean*g u) volume 0 t :=
+    ((continuousOn_const (c := 2*mean)).mul continuous).intervalIntegrable
   rw [intervalIntegral.integral_add (squared.sub scaled) (continuous_const.intervalIntegrable _ _),
     intervalIntegral.integral_sub squared scaled, intervalIntegral.integral_const_mul,
     intervalIntegral.integral_const, smul_eq_mul, sub_zero] at variance
@@ -101,6 +103,7 @@ theorem p129_l05_corrected {g h : ℝ → ℝ} {K D : ℝ} (nonneg : 0 ≤ t)
     apply intervalIntegral.integral_mono_on nonneg (second.pow 2).intervalIntegrable
       (continuous_const.intervalIntegrable _ _)
     intro u hu
+    change h u ^ 2 ≤ D ^ 2
     rw [← sq_abs (h u)]
     exact pow_le_pow_left₀ (abs_nonneg _) (uniform u hu) 2
   simpa [smul_eq_mul] using upper
@@ -114,7 +117,7 @@ theorem p127_l19 {x : ℝ → StateVector n} {t₀ : ℝ} {a : StateVector n}
       ∀ u, HasDerivAt shifted (transformed u (shifted u)) u ↔
         HasDerivAt x (F (t₀+u) (x (t₀+u))) (t₀+u) := by
   intro shifted transformed
-  refine ⟨by simp [shifted], fun u => ?_⟩
+  refine ⟨by simp [shifted, sub_eq_zero], fun u => ?_⟩
   have value : transformed u (shifted u) = F (t₀+u) (x (t₀+u)) := by
     simp [transformed, shifted]
   rw [value]

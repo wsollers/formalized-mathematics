@@ -86,7 +86,7 @@ theorem theorem_1_6_4 {e : (∀ i, X i) → (∀ i, X i) → ℝ}
   constructor
   · intro target
     exact ⟨⟨Function.update a j target, fun i different =>
-      Function.update_of_ne different _ _⟩, Function.update_self _ _ _⟩
+      Function.update_of_ne different _ _⟩, Function.update_self j target a⟩
   intro x y
   apply le_antisymm
   · refine (conserves.2 x.val y.val).2.trans_eq ?_
@@ -117,7 +117,7 @@ theorem example_1_6_5 (a b : Euclidean 3) (nonzero : b ≠ 0) :
   constructor
   · rintro ⟨t, rfl⟩; exact ⟨t / ‖b‖, rfl⟩
   rintro ⟨t, rfl⟩
-  exact ⟨t * ‖b‖, by rw [mul_div_cancel_right₀ _ length.ne']⟩
+  exact ⟨t * ‖b‖, by simp only [mul_div_cancel_right₀ _ length.ne']⟩
 abbrev UnitSpeedAffineLine := example_1_6_5
 
 end OSearcoid.MetricSpaces.Chapter01

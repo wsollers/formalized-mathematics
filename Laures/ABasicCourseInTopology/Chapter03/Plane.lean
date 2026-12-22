@@ -85,7 +85,8 @@ private def movePoint (K : Set Plane) (hc : IsClosed K) (a b : Plane)
   have cont (p q : Plane) (hp : p ∉ K) : ContinuousOn (f q) (K ∪ {p}) := by
     rw [continuousOn_union_iff_of_isClosed hc isClosed_singleton]
     exact ⟨continuousOn_id.congr fun x hx => if_pos hx,
-      continuousOn_const.congr fun x hx => by rw [show x = p from hx]; exact if_neg hp⟩
+      (show ContinuousOn (fun _ : Plane => q) {p} from continuousOn_const).congr
+        fun x hx => if_neg (show x ∉ K from (show x = p from hx).symm ▸ hp)⟩
   exact { toFun := fun x => ⟨_,maps a b x⟩
           invFun := fun x => ⟨_,maps b a x⟩
           left_inv := fun x => Subtype.ext (inv a b ha hb x)
@@ -101,6 +102,7 @@ private theorem sideClopen (T : Set Plane) (hT : ∀ x : Plane, x.1 = 0 → x �
   refine ⟨?_,isOpen_lt continuous_const (continuous_const.mul continuous_subtype_val.fst)⟩
   have e : side T s = {x : ↥(Tᶜ : Set Plane) | 0 ≤ s * x.val.1} := by
     ext x
+    change 0 < s * x.val.1 ↔ 0 ≤ s * x.val.1
     exact ⟨fun h => le_of_lt h,fun h => lt_of_le_of_ne h
       (Ne.symm (mul_ne_zero hs (fun h => x.property (hT _ h))))⟩
   rw [e]
@@ -140,8 +142,15 @@ theorem p060_l32 : ∃ A B : Set (ℝ × ℝ), IsClosed A ∧ IsClosed B ∧ Non
     ⟨movePoint K hc _ _ (by norm_num [K]) (by norm_num [K])⟩,?_⟩
   rintro ⟨e⟩
   have he (p : Plane) : (1 * Real.exp p.1,p.2) ∉ A ↔ p ∈ (univ : Set Plane) := by
-    simp [A,K,Prod.ext_iff]
-    <;> intros <;> linarith [Real.exp_pos p.1]
+    refine ⟨fun _ => mem_univ _, fun _ h => ?_⟩
+    rcases h with (h | h) | h
+    · exact (show 1 * Real.exp p.1 ≠ 0 by positivity) h
+    · have eq : 1 * Real.exp p.1 = -1 := congrArg Prod.fst
+        (show (1 * Real.exp p.1,p.2) = (-1,0) from h)
+      linarith [Real.exp_pos p.1]
+    · have eq : 1 * Real.exp p.1 = -2 := congrArg Prod.fst
+        (show (1 * Real.exp p.1,p.2) = (-2,0) from h)
+      linarith [Real.exp_pos p.1]
   let L := (Homeomorph.Set.univ Plane).symm.trans (chart A univ 1 (by norm_num) he)
   have hL : IsPreconnected (side A 1) :=
     (isConnected_iff_connectedSpace.mpr (L.connectedSpace_iff.mp inferInstance)).2

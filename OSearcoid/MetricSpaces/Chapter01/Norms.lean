@@ -119,7 +119,7 @@ theorem exercise_1_24_max (n : ℕ) [NeZero n] :
   · intro x
     simpa [dist_zero_right, Real.norm_eq_abs] using maxMetric x 0
   intro x y
-  apply (pi_norm_le_iff_of_nonempty).mpr
+  apply (pi_norm_le_iff_of_nonempty (x + y)).mpr
   intro i
   exact (norm_add_le (x i) (y i)).trans (add_le_add (norm_le_pi_norm x i) (norm_le_pi_norm y i))
 abbrev MaxNormTriangleAndLaws := @exercise_1_24_max
@@ -149,7 +149,10 @@ theorem p036_l46_counterexample : ¬ IsNorm ℚ (primeLength 2) := by
   have two : padicNorm 2 2 = (2 : ℚ)⁻¹ := by
     simpa using padicNorm.padicNorm_p (show 1 < 2 by decide)
   have ordinary : ‖(2 : ℚ)‖ = 2 := by rw [← Rat.norm_cast_real]; norm_num
-  norm_num [smul_eq_mul, primeLength, two, padicNorm.one, ordinary] at scale
+  rw [smul_eq_mul, mul_one, ordinary] at scale
+  unfold primeLength at scale
+  rw [two, padicNorm.one] at scale
+  norm_num at scale
 abbrev OrdinaryScalarHomogeneityFails := p036_l46_counterexample
 
 theorem example_1_7_9 {𝕜 V : Type*} [RCLike 𝕜] [AddCommGroup V] [Module 𝕜 V]

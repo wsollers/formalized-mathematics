@@ -85,9 +85,12 @@ abbrev TransitionFunction := @p193_l15
 
 def p192_l04 (left right : X ≃ₜ B × F)
     (overLeft : ∀ point, (left point).1 = p point)
-    (overRight : ∀ point, (right point).1 = p point) : C(B,F ≃ₜ F) :=
-  (TransitionFunction (globalChart left overLeft) (globalChart right overRight)).comp
-    ⟨fun base => ⟨base,by exact ⟨trivial,trivial⟩⟩, continuous_id.subtype_mk _⟩
+    (overRight : ∀ point, (right point).1 = p point) : C(B,F ≃ₜ F) := by
+  let target := globalChart left overLeft
+  let source := globalChart right overRight
+  have inside (base : B) : base ∈ target.baseSet ∩ source.baseSet := ⟨trivial,trivial⟩
+  exact (TransitionFunction target source).comp
+    ⟨fun base => ⟨base,inside base⟩, continuous_id.subtype_mk inside⟩
 abbrev ContinuousFamilyOfSymmetries := @p192_l04
 
 theorem p192_l07_corrected [LocallyCompactSpace F] (change : C(B,F ≃ₜ F))

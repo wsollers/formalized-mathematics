@@ -35,12 +35,15 @@ private def tag (x : Labels) : ambient := by
     intro r
     by_cases hr : r = 0
     · simp [spike, hr]
+      exact continuous_const
     by_cases he : x.val = r.val
     · simp [spike, hr, he]
+      exact continuous_const
     simp only [spike, if_neg hr]
     exact continuous_const.div (continuous_const.add (continuous_id.pow 2)) fun t =>
       (add_pos_of_pos_of_nonneg (sq_pos_of_ne_zero (sub_ne_zero.mpr he)) (sq_nonneg t)).ne'
-  have hd : Dense ({0}ᶜ : Set ℝ) := by simpa using (dense_univ.sdiff_singleton (0 : ℝ))
+  have hd : Dense ({0}ᶜ : Set ℝ) :=
+    (dense_univ.sdiff_singleton (0 : ℝ)).mono fun _ hx => hx.2
   exact ⟨spike x 0, closure_minimal
     (show ({0}ᶜ : Set ℝ) ⊆ spike x ⁻¹' ambient from
       fun t ht => subset_closure ⟨(x,⟨t,ht⟩),rfl⟩)

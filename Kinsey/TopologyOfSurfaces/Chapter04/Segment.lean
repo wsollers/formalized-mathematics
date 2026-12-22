@@ -53,8 +53,8 @@ theorem figure_4_1_segment :
     | none => exact edge_data
     | some b => exact vertex_data b
   have hc : CellComplex intervalCells univ :=
-    ⟨finite_univ,fun i _ => ⟨data i,fun j _ => data j,fun _ _ _ _ => separated⟩,
-      fun _ _ => subset_univ _,fun _ _ _ _ => separated⟩
+    ⟨finite_univ,fun i _ => ⟨data i,fun j _ => data j,separated.set_pairwise _⟩,
+      fun _ _ => subset_univ _,separated.set_pairwise _⟩
   refine ⟨hc,Subset.antisymm ?_ ?_⟩
   · intro x hx
     obtain ⟨i,⟨_,hi⟩,_⟩ := (p064_l16 _ hc x).mp hx

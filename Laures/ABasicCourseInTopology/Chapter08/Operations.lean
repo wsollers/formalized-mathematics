@@ -28,7 +28,8 @@ theorem remark_8_1_4 {p : C(X,B)} (coveringMap : Covering p) (g : C(T,B)) :
     right_inv := fun y => by
       apply Prod.ext
       · rfl
-      · exact congrArg Prod.snd (chart.apply_symm_apply (baseMap y.1, y.2))
+      · have coordinates := congrArg Prod.snd (chart.apply_symm_apply (baseMap y.1, y.2))
+        exact coordinates
     continuous_toFun := by unfold forgetParameter; fun_prop
     continuous_invFun := by unfold pullbackSection baseMap; fun_prop }
   exact IsEvenlyCovered.to_isEvenlyCovered_preimage (I := Fiber p (g t))

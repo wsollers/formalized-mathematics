@@ -67,7 +67,7 @@ theorem figure_5_2_a :
     ∃ G : Drawing, Tree G ∧ G.vertices = 9 ∧ G.strokes = 8 ∧
       ∃ v, G.degree v = 8 := by
   let l := [0,0,0,0,0,0,0,0]
-  have h : GoodParents l := by unfold GoodParents; decide
+  let h : GoodParents l := by unfold GoodParents; decide
   exact ⟨rooted l h,p098_l22 _ _,rfl,rfl,(0 : Fin 9),by decide⟩
 abbrev EightSpokeStar := figure_5_2_a
 
@@ -75,7 +75,7 @@ theorem figure_5_2_d :
     ∃ G : Drawing, Tree G ∧ G.vertices = 12 ∧ G.strokes = 11 ∧
       G.count 4 = 2 ∧ G.count 3 = 2 ∧ G.count 1 = 8 := by
   let l := [0,0,0,0,1,1,1,2,2,3,3]
-  have h : GoodParents l := by unfold GoodParents; decide
+  let h : GoodParents l := by unfold GoodParents; decide
   exact ⟨rooted l h,p098_l22 _ _,rfl,rfl,by decide⟩
 abbrev TwelveVertexTree := figure_5_2_d
 

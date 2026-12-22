@@ -92,15 +92,15 @@ abbrev OpenBallDiameterBound := @theorem_5_1_10_i
 theorem theorem_5_1_10_iii {a z : X} (_radius : 0 < r) (_other : 0 < s)
     (inside : z ∈ ball a r) : ball a s ⊆ ball z (r+s) := by
   intro x member
-  exact mem_ball.mpr (by linarith [dist_triangle_right x z a, mem_ball.mp inside,
-    mem_ball.mp member])
+  rw [mem_ball] at inside member ⊢
+  linarith [dist_triangle_right x z a]
 abbrev OpenBallRecenteringInclusion := @theorem_5_1_10_iii
 
 theorem theorem_5_1_10_iv {a z : X} (_radius : 0 < r) (_other : 0 < s)
     (inside : z ∈ closedBall a r) : closedBall a s ⊆ closedBall z (r+s) := by
   intro x member
-  exact mem_closedBall.mpr (by linarith [dist_triangle_right x z a, mem_closedBall.mp inside,
-    mem_closedBall.mp member])
+  rw [mem_closedBall] at inside member ⊢
+  linarith [dist_triangle_right x z a]
 abbrev ClosedBallRecenteringInclusion := @theorem_5_1_10_iv
 
 theorem question_5_1_11 (x : X) :

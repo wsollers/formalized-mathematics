@@ -10,7 +10,7 @@ universe u v
 abbrev Pieces (X : SSet.{u}) := Σ label : Σ degree, X.obj (op degree),
   GeometricSimplex label.1.len
 
-inductive Identification (X : SSet.{u}) : Pieces X → Pieces X → Prop
+inductive Identification (X : SSet.{u}) : Pieces X → Pieces X → Prop where
   | reindex {source target : SimplexCategory} (arrow : source ⟶ target)
       (simplex : X.obj (op target)) (point : GeometricSimplex source.len) :
       Identification X ⟨⟨source, X.map arrow.op simplex⟩, point⟩
@@ -28,12 +28,12 @@ def chart {degree : SimplexCategory} (simplex : X.obj (op degree)) :
 lemma chart_reindex {source target : SimplexCategory} (arrow : source ⟶ target)
     (simplex : X.obj (op target)) (point : GeometricSimplex source.len) :
     chart (X.map arrow.op simplex) point = chart simplex (stdSimplex.map arrow.toOrderHom point) :=
-  Quot.sound (.reindex arrow simplex point)
+  Quot.sound (Identification.reindex (X := X) arrow simplex point)
 
 theorem p233_l06 (function : Glued X → Z) :
     Continuous function ↔ ∀ (degree : SimplexCategory) (simplex : X.obj (op degree)),
       Continuous (function ∘ chart simplex) := by
-  rw [isQuotientMap_quot_mk.continuous_iff, continuous_sigma_iff]
+  rw [(isQuotientMap_quot_mk (r := Identification X)).continuous_iff, continuous_sigma_iff]
   exact ⟨fun continuousOnPieces degree simplex => continuousOnPieces ⟨degree, simplex⟩,
     fun continuousOnCharts label => continuousOnCharts label.1 label.2⟩
 abbrev ContinuousOnSimplices := @p233_l06
@@ -45,7 +45,7 @@ def mapGlued (transformation : X ⟶ Y) : C(Glued X, Glued Y) where
       cases related with
       | reindex arrow simplex point =>
         dsimp
-        rw [ConcreteCategory.congr_hom (transformation.naturality arrow.op) simplex]
+        rw [transformation.naturality_apply arrow.op simplex]
         exact chart_reindex arrow _ point)
   continuous_toFun := (p233_l06 _).mpr (fun _ simplex =>
     (chart (transformation.app _ simplex)).continuous)
@@ -55,9 +55,12 @@ def gluing : SSet.{u} ⥤ TopCat.{u} where
   map transformation := TopCat.ofHom (mapGlued transformation)
   map_id X := by
     ext point
+    change Glued X at point
     induction point using Quot.ind with | _ piece => rfl
-  map_comp first second := by
+  map_comp := by
+    intro X Y Z first second
     ext point
+    change Glued X at point
     induction point using Quot.ind with | _ piece => rfl
 
 def glueSingular {space : TopCat.{u}} (family : X ⟶ SingularFunctor.obj space) :
@@ -68,8 +71,7 @@ def glueSingular {space : TopCat.{u}} (family : X ⟶ SingularFunctor.obj space)
       cases related with
       | reindex arrow simplex point =>
         dsimp
-        rw [ConcreteCategory.congr_hom (family.naturality arrow.op) simplex]
-        rfl)
+        rw [family.naturality_apply arrow.op simplex] <;> rfl)
   continuous_toFun := (p233_l06 _).mpr (fun _ simplex =>
     (space.toSSetObjEquiv _ (family.app _ simplex)).continuous)
 
@@ -78,7 +80,7 @@ def restrictToCharts {space : TopCat.{u}} (function : gluing.obj X ⟶ space) :
   app degree := ↾fun simplex => (space.toSSetObjEquiv degree).symm
     (function.hom.comp (chart simplex))
   naturality source target restriction := by
-    ext simplex : 1
+    refine ConcreteCategory.hom_ext _ _ fun simplex => ?_
     apply (space.toSSetObjEquiv target).injective
     ext point
     exact congrArg function (chart_reindex restriction.unop simplex point)
@@ -89,11 +91,12 @@ def p232_l24 (X : SSet.{u}) (space : TopCat.{u}) :
   invFun family := TopCat.ofHom (glueSingular family)
   left_inv function := by
     ext point
+    change Glued X at point
     induction point using Quot.ind with | _ piece => rfl
   right_inv family := by
     apply SSet.hom_ext
     intro degree
-    ext simplex : 1
+    refine ConcreteCategory.hom_ext _ _ fun simplex => ?_
     apply (space.toSSetObjEquiv degree).injective
     ext point; rfl
 abbrev RestrictionAndGluing := p232_l24
@@ -104,12 +107,13 @@ def gluingAdjunction : gluing.{u} ⊣ SingularFunctor.{u} :=
     homEquiv_naturality_left_symm := by
       intro X Y space transformation family
       ext point
+      change Glued X at point
       induction point using Quot.ind with | _ piece => rfl
     homEquiv_naturality_right := by
       intro X source target first second
       apply SSet.hom_ext
       intro degree
-      ext simplex : 1
+      refine ConcreteCategory.hom_ext _ _ fun simplex => ?_
       apply (target.toSSetObjEquiv degree).injective
       ext point; rfl }
 
@@ -125,13 +129,14 @@ def assemble (piece : CellPieces X) : Glued X := chart piece.1.simplex piece.2
 
 theorem p232_l10 (X : SSet.{u}) : IsQuotientMap (assemble (X := X)) := by
   refine ⟨?_, ?_⟩
-  · refine ⟨TopologicalSpace.ext fun openSet => ?_⟩
-    change IsOpen openSet ↔ IsOpen (assemble ⁻¹' openSet)
+  · apply isCoinducing_iff.mpr
+    intro openSet
+    symm
     constructor
     · exact fun opened => opened.preimage (continuous_sigma_iff.mpr
         (fun cell => (chart cell.simplex).continuous))
     · intro onCells
-      apply isQuotientMap_quot_mk.isCoinducing.isOpen_preimage.mp
+      apply (isQuotientMap_quot_mk (r := Identification X)).isCoinducing.isOpen_preimage.mp
       rw [isOpen_sigma_iff]
       rintro ⟨⟨degree⟩, simplex⟩
       obtain ⟨dimension, arrow, _, representative, rfl⟩ := X.exists_nonDegenerate simplex
@@ -154,6 +159,16 @@ theorem p232_l10 (X : SSet.{u}) : IsQuotientMap (assemble (X := X)) := by
 abbrev QuotientOfNondegenerateCells := p232_l10
 
 theorem remark_11_2_7 (X : SSet.{u}) : Chapter04.LocalGeneration (SSet.toTop.obj X) := by
+  letI : LocallyCompactSpace (Pieces X) := by
+    constructor
+    rintro ⟨label, point⟩ neighborhood member
+    let includePiece : GeometricSimplex label.1.len → Pieces X := Sigma.mk label
+    have hc : Continuous includePiece := continuous_sigmaMk
+    have ho : IsOpenMap includePiece := isOpenMap_sigmaMk
+    have preimage : includePiece ⁻¹' neighborhood ∈ 𝓝 point := hc.continuousAt member
+    obtain ⟨compact, near, inside, isCompact⟩ := local_compact_nhds preimage
+    exact ⟨includePiece '' compact, ho.image_mem_nhds near,
+      Set.image_subset_iff.mpr inside, isCompact.image hc⟩
   letI : Chapter04.LocalGeneration (Pieces X) := Chapter04.examples_4_5_2_local
   letI : Chapter04.LocalGeneration (Glued X) :=
     Chapter04.theorem_4_5_5_a isQuotientMap_quot_mk

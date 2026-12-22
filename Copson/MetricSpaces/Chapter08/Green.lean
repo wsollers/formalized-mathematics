@@ -161,8 +161,9 @@ theorem p131_l24 (scale : ℝ) (nonneg : 0 ≤ M) (bound : ∀ u ∈ unitSegment
     exact mul_le_mul_of_nonneg_right (bound _ ⟨inside.1.trans hu.1.le, hu.2⟩) (sub_nonneg.mpr hu.2)
   rw [Real.norm_eq_abs, intervalIntegral.integral_const_mul, integral_id] at left
   rw [Real.norm_eq_abs, intervalIntegral.integral_const_mul,
-    intervalIntegral.integral_sub (continuous_const.intervalIntegrable _ _)
-      (continuous_id.intervalIntegrable _ _), intervalIntegral.integral_const, smul_eq_mul,
+    intervalIntegral.integral_sub (f := fun _ : ℝ => (1 : ℝ)) (g := fun u => u)
+      (continuous_const.intervalIntegrable t 1) (continuous_id.intervalIntegrable t 1),
+    intervalIntegral.integral_const, smul_eq_mul,
     integral_id] at right
   constructor
   · unfold GreenSlope p131_l22

@@ -120,7 +120,9 @@ private lemma equator (x y : Disk n) : upper n x = lower n y ↔ x = y ∧ x.val
     rw [h0] at hsq
     exact ⟨rfl,rim_norm.mpr (by nlinarith [norm_nonneg x.val])⟩
   · rintro ⟨rfl,hx⟩
-    exact Subtype.ext (by simp [upper,lower,cap,height,rim_norm.mp hx])
+    apply Subtype.ext
+    change assemble (1 * height x) x.val = assemble (-1 * height x) x.val
+    simp [height,rim_norm.mp hx]
 
 private lemma coverCaps (z : UnitSphere n) : ∃ x : Disk n, upper n x = z ∨ lower n x = z := by
   let v : Rn n := WithLp.toLp 2 (fun i : Fin n => z.val i.succ)

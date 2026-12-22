@@ -18,7 +18,7 @@ theorem example_2_1_2_i (x a b : ℝ) (positive : 0 < r) (ordered : a < b) :
     ball x r = Ioo (x-r) (x+r) ∧ closedBall x r = Icc (x-r) (x+r) ∧
     x+r - (x-r) = 2*r ∧ 0 < (b-a)/2 ∧
     ball ((a+b)/2) ((b-a)/2) = Ioo a b ∧ closedBall ((a+b)/2) ((b-a)/2) = Icc a b := by
-  refine ⟨Real.ball_eq_Ioo _ _, Real.closedBall_eq_Icc _ _, by ring, by linarith, ?_, ?_⟩
+  refine ⟨Real.ball_eq_Ioo _ _, Real.closedBall_eq_Icc, by ring, by linarith, ?_, ?_⟩
   · rw [Real.ball_eq_Ioo]; congr 1 <;> ring
   · rw [Real.closedBall_eq_Icc]; congr 1 <;> ring
 abbrev IntervalBallCorrespondence := @example_2_1_2_i
@@ -31,16 +31,17 @@ abbrev DiskEquation := @example_2_1_2_ii
 
 theorem figure_2_2 (point : Tuple 1 2) :
     point ∈ ball 0 1 ↔ |point 0| + |point 1| < 1 := by
-  simp [mem_ball, PiLp.dist_eq_of_L1, Fin.sum_univ_two, Real.dist_eq]
+  simp only [mem_ball, dist_zero_right, PiLp.norm_eq_of_L1, Fin.sum_univ_two, Real.norm_eq_abs]
 abbrev DiamondEquation := figure_2_2
 
 theorem figure_2_3 (point : Tuple ∞ 2) :
     point ∈ ball 0 1 ↔ |point 0| < 1 ∧ |point 1| < 1 := by
   have maximum (f : Fin 2 → ℝ) : (⨆ i, f i) = max (f 0) (f 1) := by
-    refine le_antisymm (ciSup_le fun i => ?_) (max_le
-      (le_ciSup (finite_range f).bddAbove _) (le_ciSup (finite_range f).bddAbove _))
-    exact Fin.forall_fin_two.mpr ⟨le_max_left _ _, le_max_right _ _⟩ i
-  simp [mem_ball, PiLp.dist_eq_iSup, Real.dist_eq, maximum, max_lt_iff]
+    refine le_antisymm (ciSup_le ?_) (max_le
+      (le_ciSup (finite_range f).bddAbove 0) (le_ciSup (finite_range f).bddAbove 1))
+    rw [Fin.forall_fin_two]
+    exact ⟨le_max_left _ _, le_max_right _ _⟩
+  simp only [mem_ball, dist_zero_right, PiLp.norm_eq_ciSup, maximum, max_lt_iff, Real.norm_eq_abs]
 abbrev SquareEquation := figure_2_3
 
 def UnitDiscrete (X : Type*) [MetricSpace X] : Prop :=

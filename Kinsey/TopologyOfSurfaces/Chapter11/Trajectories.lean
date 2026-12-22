@@ -112,12 +112,20 @@ theorem figure_11_4_counterexample : terrain 0 ≠
   norm_num [terrain]
 abbrev ReversedFirstComponent := figure_11_4_counterexample
 
+private lemma velocity_components {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] {γ : ℝ → E × F} {v : E × F} {t : ℝ}
+    (h : HasDerivAt γ v t) :
+    HasDerivAt (fun s => (γ s).1) v.1 t ∧ HasDerivAt (fun s => (γ s).2) v.2 t := by
+  have h₁ := (hasFDerivAt_fst (𝕜 := ℝ) (p := γ t)).comp_hasDerivAt t h
+  have h₂ := (hasFDerivAt_snd (𝕜 := ℝ) (p := γ t)).comp_hasDerivAt t h
+  exact ⟨h₁, h₂⟩
+
 /-- The invariant and the orientation on each side of the two nullclines. -/
 lemma cubic_dir {x y : ℝ → ℝ} {t : ℝ}
     (hx : HasDerivAt x (y t^2 - x t^2) t) (hy : HasDerivAt y (2*x t*y t) t) :
     HasDerivAt (fun s => y s^3/3 - x s^2*y s) 0 t ∧
     (0 < deriv x t ↔ |x t| < |y t|) ∧ (0 < deriv y t ↔ 0 < x t*y t) := by
-  refine ⟨(((hy.pow 3).div_const 3).sub ((hx.pow 2).mul hy)).congr_deriv (by ring), ?_⟩
+  refine ⟨(((hy.fun_pow 3).div_const 3).sub ((hx.fun_pow 2).mul hy)).congr_deriv (by ring), ?_⟩
   rw [hx.deriv,hy.deriv, sub_pos, sq_lt_sq]
   exact ⟨Iff.rfl, by constructor <;> intro h <;> linarith⟩
 
@@ -131,8 +139,7 @@ theorem exercise_11_2_7 (a b : ℝ) : ∃ (x y : ℝ → ℝ) (J : Set ℝ),
   have hzero : (0 : ℝ) ∈ J := ⟨by linarith,by linarith⟩
   let F (t : ℝ) := (γ t).2^3/3 - (γ t).1^2*(γ t).2
   have H (t : ℝ) (ht : t ∈ J) := cubic_dir (x := fun t => (γ t).1) (y := fun t => (γ t).2)
-    (t := t) (hasFDerivAt_fst.comp_hasDerivAt t (h t ht))
-    (hasFDerivAt_snd.comp_hasDerivAt t (h t ht))
+    (t := t) (velocity_components (h t ht)).1 (velocity_components (h t ht)).2
   refine ⟨fun t => (γ t).1,fun t => (γ t).2,J,
     ⟨hγ,isOpen_Ioo.mem_nhds hzero,h⟩,fun t ht => ⟨?_,(H t ht).2⟩⟩
   have hc : F t = F 0 := isOpen_Ioo.is_const_of_deriv_eq_zero isPreconnected_Ioo
@@ -156,21 +163,21 @@ theorem exercise_11_2_8 (a b : ℝ) :
   let K := Ioo (0-ε) (0+ε)
   have hzero : (0 : ℝ) ∈ K := ⟨by linarith,by linarith⟩
   have df (t) (ht : t ∈ K) : HasDerivAt f (g t) t :=
-    hasFDerivAt_fst.comp_hasDerivAt t (hasFDerivAt_snd.comp_hasDerivAt t (h t ht))
+    (velocity_components (velocity_components (h t ht)).2).1
   have dg (t) (ht : t ∈ K) : HasDerivAt g (u t^2*f t) t :=
-    hasFDerivAt_snd.comp_hasDerivAt t (hasFDerivAt_snd.comp_hasDerivAt t (h t ht))
+    (velocity_components (velocity_components (h t ht)).2).2
   have hs : {t | 0 < f t} ∈ 𝓝 (0:ℝ) :=
     (df 0 hzero).continuousAt (Ioi_mem_nhds (show 0 < f 0 by simp [f,hγ]))
   refine ⟨⟨u,f,g,K ∩ {t | 0 < f t},⟨by simp [u,f,g,hγ],
     inter_mem (isOpen_Ioo.mem_nhds hzero) hs,fun t ht => ?_⟩,
     fun t ht => ⟨ht.2,df t ht.1,dg t ht.1⟩⟩,fun x y => ?_⟩
   · have hp : 0 < f t := ht.2
-    have du : HasDerivAt u (u t) t := hasFDerivAt_fst.comp_hasDerivAt t (h t ht.1)
+    have du : HasDerivAt u (u t) t := (velocity_components (h t ht.1)).1
     apply HasDerivAt.prodMk du
     apply ((dg t ht.1).div (df t ht.1) hp.ne').congr_deriv
     simp only [v8]; field_simp <;> ring
   · simp only [v8, sub_pos, sq_lt_sq, sub_eq_zero]
-    exact ⟨Iff.rfl, eq_comm.trans sq_eq_sq_iff_eq_or_eq_neg⟩
+    exact ⟨trivial, eq_comm.trans sq_eq_sq_iff_eq_or_eq_neg⟩
 abbrev LinearizedQuadraticPortrait := @exercise_11_2_8
 
 end

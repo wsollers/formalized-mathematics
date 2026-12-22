@@ -46,7 +46,8 @@ theorem p090_l04 [LocalGeneration X] (g : X → KHom Y Z) :
   · intro h
     exact (p089_l20 _).mp (continuousForget.comp h)
   · intro h
-    exact liftK ((p089_l20 (fun x => forgetK (g x))).mpr h)
+    exact liftK (Y := ProbeMap Y Z) (f := fun x => forgetK (g x))
+      ((p089_l20 (fun x => forgetK (g x))).mpr h)
 abbrev TestGeneratedMaps := @p090_l04
 
 theorem p090_l18 :
@@ -86,14 +87,19 @@ theorem p090_l21 [LocalGeneration X] [LocalGeneration Y] :
     Continuous (curryK : KHom (KProd X Y) Z → KHom X (KHom Y Z)) := by
   apply (p090_l09 _).mpr
   apply (p090_l09 _).mpr
-  exact applyK (firstContinuous.comp firstContinuous)
+  exact applyK (X := KProd (KProd (KHom (KProd X Y) Z) X) Y) (Y := KProd X Y) (Z := Z)
+    (g := fun p => firstK (firstK p)) (f := fun p => pairK (secondK (firstK p)) (secondK p))
+    (firstContinuous.comp firstContinuous)
     (pairContinuous (secondContinuous.comp firstContinuous) secondContinuous)
 abbrev GeneratedCurryContinuous := @p090_l21
 
 theorem p090_l24 :
     Continuous (uncurryK : KHom X (KHom Y Z) → KHom (KProd X Y) Z) := by
   apply (p090_l09 _).mpr
-  exact applyK (applyK firstContinuous (firstContinuous.comp secondContinuous))
+  exact applyK (X := KProd (KHom X (KHom Y Z)) (KProd X Y)) (Y := Y) (Z := Z)
+    (g := fun p => runK (firstK p) (firstK (secondK p))) (f := fun p => secondK (secondK p))
+    (applyK (g := firstK) (f := fun p => firstK (secondK p))
+      firstContinuous (firstContinuous.comp secondContinuous))
     (secondContinuous.comp secondContinuous)
 abbrev GeneratedUncurryContinuous := @p090_l24
 

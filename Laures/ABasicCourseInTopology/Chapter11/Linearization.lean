@@ -104,7 +104,7 @@ def singularCochains (space : TopCat.{u}) (coefficients : AddCommGrpCat.{u}) :
   intro n
   refine ConcreteCategory.hom_ext _ _ fun cochain => ?_
   change complex.d (n + 2) (n + 1) ≫ complex.d (n + 1) n ≫ cochain = 0
-  rw [← Category.assoc, complex.d_comp_d, zero_comp]
+  rw [← Category.assoc, complex.d_comp_d, Limits.zero_comp]
 
 def p240_l08 (space : TopCat.{u}) (coefficients : AddCommGrpCat.{u}) (n : ℕ) :=
   (singularCochains space coefficients).homology n

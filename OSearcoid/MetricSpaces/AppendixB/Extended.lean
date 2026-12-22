@@ -134,8 +134,8 @@ theorem p275_l21 {S : Set ℝ} : RealInterval S ↔ S.Nonempty ∧ S.OrdConnecte
   · rintro ⟨inhabited, interior⟩
     refine ⟨inhabited, ordConnected_of_Ioo ?_⟩
     intro a left b right _ x between
-    exact interior x ((iInf₂_le a left).trans_lt (EReal.coe_lt_coe_iff.mpr between.1))
-      ((EReal.coe_lt_coe_iff.mpr between.2).trans_le (le_iSup₂ b right))
+    exact interior x ((lowerEnd_le left).trans_lt (EReal.coe_lt_coe_iff.mpr between.1))
+      ((EReal.coe_lt_coe_iff.mpr between.2).trans_le (le_upperEnd right))
   · rintro ⟨inhabited, connected⟩
     refine ⟨inhabited, fun x lower upper => ?_⟩
     simp only [lowerEnd, upperEnd, iInf_lt_iff, lt_iSup_iff, EReal.coe_lt_coe_iff] at lower upper
@@ -151,7 +151,7 @@ theorem p275_l22 {S : Set ℝ} : RealInterval S ↔
   constructor
   · rintro ⟨⟨point, member⟩, interior⟩
     have ends : ∀ x ∈ S, lowerEnd S ≤ x ∧ (x : EReal) ≤ upperEnd S :=
-      fun x inside => ⟨iInf₂_le x inside, le_iSup₂ x inside⟩
+      fun _ inside => ⟨lowerEnd_le inside, le_upperEnd inside⟩
     have bounds := ends point member
     have lowerCases : lowerEnd S = ⊥ ∨ ∃ a : ℝ, lowerEnd S = a := by
       rcases (definition_b_7_1_order (lowerEnd S)).1 with low | finite | high
@@ -199,7 +199,7 @@ theorem p275_l22 {S : Set ℝ} : RealInterval S ↔
     · exact ⟨univ_nonempty, inferInstance⟩
 abbrev TenFormsOfRealInterval := @p275_l22
 
-theorem p275_l23 (a : ℝ) : Icc a a = {a} := Icc_self
+theorem p275_l23 (a : ℝ) : Icc a a = {a} := Icc_self a
 abbrev DegenerateIntervalIsSingleton := p275_l23
 
 end OSearcoid.MetricSpaces.AppendixB

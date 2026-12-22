@@ -1,4 +1,5 @@
 import Vasudeva.MetricSpaces.Chapter00.Limits
+import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.ExtendFrom
 import Mathlib.Topology.Instances.Nat
 import Mathlib.Topology.MetricSpace.Sequences
@@ -57,7 +58,7 @@ theorem definition_3_1_4 (f : X → Y) (point : AccPt a (𝓟 A)) (b : Y) :
     Tendsto f (𝓝[A \ {a}] a) (𝓝 b) ↔ ∀ ε > 0, ∃ δ > 0,
       ∀ x ∈ A, 0 < dist x a → dist x a < δ → dist (f x) b < ε := by
   rw [Metric.tendsto_nhdsWithin_nhds]
-  simp only [mem_sdiff, mem_singleton_iff, dist_pos, and_imp]
+  simp only [Set.mem_sdiff, mem_singleton_iff, dist_pos, and_imp]
 abbrev MetricDeletedLimit := @definition_3_1_4
 
 -- 112:1-2 The limiting point may be omitted or assigned a different value.

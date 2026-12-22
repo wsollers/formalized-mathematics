@@ -17,6 +17,7 @@ private theorem belowClearance (U : J → Set X) (x : X) (j : J) :
   apply le_csSup _ (mem_range_self j)
   refine ⟨1, ?_⟩
   rintro _ ⟨i,rfl⟩
+  change clearance (U i) x ≤ 1
   unfold clearance
   split <;> simp
 
@@ -37,6 +38,7 @@ theorem p067_l04 {U : J → Set X} (h : definition_4_1_1_cover U) :
     haveI : Nonempty J := ⟨i⟩
     apply csSup_le (range_nonempty _)
     rintro _ ⟨j,rfl⟩
+    change clearance (U j) x ≤ p066_l26 U y + dist x y
     have hb := belowClearance U y j
     unfold clearance at hb ⊢
     split
@@ -73,6 +75,7 @@ theorem p067_l13_corrected {U : J → Set X} (h : definition_4_1_1_cover U) {δ 
     (range_nonempty (fun i => clearance (U i) x)) ((half_lt_self hd).trans_le (hb x))
   refine ⟨j,fun y hy => ?_⟩
   by_contra hn
+  change δ / 2 < clearance (U j) x at hj
   rw [clearance, if_pos (show (U j)ᶜ.Nonempty from ⟨y,hn⟩)] at hj
   exact ((lt_min_iff.mp hj).2.trans_le (infDist_le_dist_of_mem
     (show y ∈ (U j)ᶜ from hn))).not_ge (mem_ball'.mp hy).le
@@ -131,7 +134,7 @@ theorem p067_l15 (h : ¬ TotallyBounded (univ : Set X)) :
     ∃ ε > (0 : ℝ), ∃ a : ℕ → X, ∀ m n, m ≠ n → ε ≤ dist (a m) (a n) := by
   rw [Metric.totallyBounded_iff] at h
   obtain ⟨ε, hε⟩ := not_forall.mp h
-  obtain ⟨he,h⟩ := not_imp.mp hε
+  obtain ⟨he,h⟩ := _root_.not_imp.mp hε
   have aux : ∀ s : Set X, s.Finite → ∃ x : X, ∀ y ∈ s, ε ≤ dist x y := by
     intro s hs
     have hmiss : ¬ univ ⊆ ⋃ y ∈ s, ball y ε := fun hcov => h ⟨s, hs, hcov⟩
@@ -164,7 +167,7 @@ theorem p067_l25 {a : ℕ → X} {ε : ℝ} (he : 0 < ε)
         have heq : hp.choose = n := by
           by_contra hn
           have ht := dist_triangle (a hp.choose) x (a n)
-          rw [dist_comm (a hp.choose)] at ht
+          rw [dist_comm (a hp.choose) x] at ht
           linarith [h _ _ hn,hp.choose_spec]
         rw [heq]
     · next hp =>

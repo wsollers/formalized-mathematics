@@ -77,11 +77,11 @@ private lemma reps {A B : Type} [DecidableEq A] (f : A → B) (s : Finset A) :
       exact hf _ h
     refine ⟨insert a t,insert_subset_insert a ht,?_,?_⟩
     · intro x hx y hy h
-      rcases mem_insert.mp hx with rfl | hx <;> rcases mem_insert.mp hy with rfl | hy
+      rcases mem_insert.mp hx with rfl | hxt <;> rcases mem_insert.mp hy with rfl | hyt
       · rfl
-      · exact (he ⟨y,hy,h.symm⟩).elim
-      · exact (he ⟨x,hx,h⟩).elim
-      · exact hi hx hy h
+      · exact (he ⟨y,hyt,h.symm⟩).elim
+      · exact (he ⟨x,hxt,h⟩).elim
+      · exact hi hxt hyt h
     intro x hx
     rcases mem_insert.mp hx with rfl | h
     · exact ⟨_,mem_insert_self _ _,rfl⟩
@@ -113,7 +113,10 @@ lemma representative_count (u : Finset F) :
           have := congrArg Finset.card he
           simp [endsOf,eq,hne] at this
         obtain ⟨d,hd,eq⟩ := hf e (mem_filter.mpr
-          ⟨mem_univ _,by change endsOf M.country e ⊆ u; simp [he,hx,hy'],ne⟩)
+          ⟨mem_univ _,by
+            change endsOf M.country e ⊆ u
+            rw [he]
+            exact insert_subset hx (singleton_subset_iff.mpr hy'),ne⟩)
         have hd' := eq.trans he
         exact ⟨d,(mem_bipartiteAbove r).mpr ⟨hd,by unfold r; simp [hd']⟩,hd'⟩
       choose i hi' eq using pick
