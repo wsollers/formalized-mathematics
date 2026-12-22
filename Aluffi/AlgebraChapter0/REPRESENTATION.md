@@ -20,3 +20,7 @@ A multiplicative `Group` need not be commutative or finite. `orderOf` is zero fo
 ## III · RingsAndQuotients
 
 Rings have a unit but may be trivial. `Ideal` is a left ideal in the general case, so the quotient statements retain `IsTwoSided`. The book defines prime and maximal ideals through quotient rings; the comparisons below use Mathlib’s predicates. `Module R M` uses left scalars, and `Module.Finite` means finitely generated, not finite cardinality.
+
+## IV · FiniteGroupStructure
+
+Prime hypotheses are `Fact p.Prime`. The book’s p-groups are finite; Mathlib’s more general `IsPGroup p G` is paired with `Finite G`. A `Sylow p G` is maximal among p-subgroups; its order is related to the exact prime power by `card_eq_multiplicity`. Acting on these objects by `g • P` is conjugation. Permutation cycle types omit fixed points, whose count is determined on a common finite carrier.
