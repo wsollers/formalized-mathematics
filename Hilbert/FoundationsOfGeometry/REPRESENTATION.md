@@ -56,7 +56,11 @@ classes is inferred from the common-altitude fan calculation.
 `DivisionRing` deliberately does not grant commutative multiplication.
 The affine calculation starts with a common scale and translation; it is
 not the deduction of this representation from incidence alone. In §27 the
-vertical case is separate. In §29 simultaneous left scaling preserves both
+vertical case is separate. The graph of right multiplication by a noncentral
+scalar cannot satisfy any nondegenerate left equation. This argument applies
+in any division ring. The supplied rational quaternion example witnesses the
+algebraic obstruction, not the existence of an ordered countermodel (§33).
+In §29 simultaneous left scaling preserves both
 the nonzero normal and the zero locus; right multiplication was not used.
 
 ## VI. Commutativity

@@ -12,9 +12,9 @@ Only the Actions run at the corresponding commit checks elaboration.
 | Chapter02 | 16 | 0 | 11 |
 | Chapter03 | 24 | 0 | 11 |
 | Chapter04 | 12 | 0 | 14 |
-| Chapter05 | 9 | 0 | 16 |
+| Chapter05 | 11 | 0 | 15 |
 | Chapter06 | 4 | 0 | 9 |
 | Chapter07 | 7 | 0 | 16 |
-| Total | 117 | 1 | 125 |
+| Total | 119 | 1 | 124 |
 
 Last recorded PDF page: 97. See [source map](SOURCE.md) for part boundaries.

@@ -75,7 +75,6 @@
     {"id":"p061_l18","pdf":[61,66],"lines":[18,9],"issue":"Missing the two projection arguments; ring laws cannot substitute for them."},
     {"id":"p066_l18","pdf":[66,66],"lines":[18,23],"issue":"Need unique intersection of coordinate parallels."},
     {"id":"theorem_34","pdf":[66,66],"lines":[24,31],"issue":"The two normal forms are available, but the geometry-to-equation correspondence is missing.","partial":"p068_l17"},
-    {"id":"p068_l25","pdf":[68,68],"lines":[25,30],"issue":"An explicit noncentral coefficient and noncollinear witnesses are needed."},
     {"id":"p069_l02","pdf":[69,69],"lines":[2,29],"issue":"Derive the order comparisons and compatibility geometrically."},
     {"id":"p070_l11","pdf":[70,70],"lines":[11,17],"issue":"Need the quotient of pairs of independent plane equations by common locus."},
     {"id":"p070_l18","pdf":[70,71],"lines":[18,33],"issue":"Coordinate elimination, order compatibility and Pasch still need proofs."},

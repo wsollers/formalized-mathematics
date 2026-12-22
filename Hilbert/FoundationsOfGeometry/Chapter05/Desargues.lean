@@ -1,8 +1,11 @@
 import Mathlib.Algebra.Module.Basic
 import Mathlib.Algebra.Field.Basic
 import Mathlib.Algebra.GroupWithZero.Action.Units
+import Mathlib.Algebra.Quaternion
+import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.NoncommRing
+import Mathlib.Tactic.NormNum
 
 namespace Hilbert.FoundationsOfGeometry.Chapter05
 
@@ -61,6 +64,41 @@ theorem theorem_34_vertical (a c x : D) (nonzero : a ≠ 0) :
   · intro solution
     rw [solution, mul_inv_cancel_left₀ nonzero]
 abbrev VerticalCoordinate := @theorem_34_vertical
+
+-- The graph y = x * slope contains (0,0) and (1,slope). A left
+-- equation through these points forces y = slope * x instead.
+theorem p068_l25 (slope witness : D) (noncentral : witness * slope ≠ slope * witness) :
+    ¬ ∃ a b c : D, (a ≠ 0 ∨ b ≠ 0) ∧ ∀ x : D, a * x + b * (x * slope) + c = 0 := by
+  rintro ⟨a, b, c, normal, onLine⟩
+  have throughOrigin : c = 0 := by simpa using onLine 0
+  subst c
+  have throughUnit : a + b * slope = 0 := by simpa using onLine 1
+  have coefficient := eq_neg_iff_add_eq_zero.mpr throughUnit
+  have nonzero : b ≠ 0 := by
+    intro zero
+    have vanishes : a = 0 := by simpa [zero] using throughUnit
+    exact normal.elim (fun h => h vanishes) (fun h => h zero)
+  have third := onLine witness
+  rw [add_zero, coefficient, neg_mul, mul_assoc] at third
+  apply noncentral
+  apply mul_left_cancel₀ nonzero
+  rw [← sub_eq_zero, sub_eq_add_neg, add_comm]
+  exact third
+abbrev RightSlopeIsNotALeftLine := @p068_l25
+
+theorem p068_l25_example :
+    ∃ slope : Quaternion ℚ, ¬ ∃ a b c : Quaternion ℚ, (a ≠ 0 ∨ b ≠ 0) ∧
+      ∀ x : Quaternion ℚ, a * x + b * (x * slope) + c = 0 := by
+  let i : Quaternion ℚ := ⟨0, 1, 0, 0⟩
+  let j : Quaternion ℚ := ⟨0, 0, 1, 0⟩
+  refine ⟨i, p068_l25 i j ?_⟩
+  intro commute
+  have components := congrArg (fun q : Quaternion ℚ => q.imK) commute
+  change (j * i).imK = (i * j).imK at components
+  rw [Quaternion.imK_mul, Quaternion.imK_mul] at components
+  change (0 : ℚ) * 0 + 0 * 0 - 1 * 1 + 0 * 0 = 0 * 0 + 1 * 1 - 0 * 0 + 0 * 0 at components
+  norm_num at components
+abbrev QuaternionRightSlopeCounterexample := p068_l25_example
 
 def p070_l04 (u v w r x y z : D) : Prop :=
   (u ≠ 0 ∨ v ≠ 0 ∨ w ≠ 0) ∧ u*x + v*y + w*z + r = 0
