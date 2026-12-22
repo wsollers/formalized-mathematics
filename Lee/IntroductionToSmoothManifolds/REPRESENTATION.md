@@ -149,3 +149,9 @@ the distribution from tangent planes. The cutoff-and-locality step in the
 converse of 19.2 remains open. In 19.4 the coefficients are evaluated at a
 single point after expanding the brackets.
 
+## 20 The Exponential Map
+
+`LieAlgebra.ad ℝ L` is the infinitesimal adjoint representation on `L`,
+not the group-level `Ad`. The endomorphism bracket is the commutator.
+The verification via the Jacobi identity works in arbitrary dimension.
+

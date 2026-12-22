@@ -39,3 +39,4 @@ private renders, not every page. No claim of exhaustive item-level review.
 | 17 De Rham Cohomology | 458–484 | 440–466 |
 | 18 The de Rham Theorem | 485–507 | 467–489 |
 | 19 Distributions and Foliations | 508–532 | 490–514 |
+| 20 The Exponential Map | 533–557 | 515–539 |

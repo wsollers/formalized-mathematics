@@ -17,3 +17,4 @@ import Lee.IntroductionToSmoothManifolds.Chapter16.Densities
 import Lee.IntroductionToSmoothManifolds.Chapter17.Cohomology
 import Lee.IntroductionToSmoothManifolds.Chapter18.SingularDual
 import Lee.IntroductionToSmoothManifolds.Chapter19.Involutivity
+import Lee.IntroductionToSmoothManifolds.Chapter20.Adjoint

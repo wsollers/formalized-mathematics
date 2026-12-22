@@ -29,6 +29,7 @@ parent does not imply every part is open. No chapter is complete.
 | 17 De Rham Cohomology | 458–484 | 3 | 2 | 118 | 123 |
 | 18 The de Rham Theorem | 485–507 | 2 | 4 | 100 | 106 |
 | 19 Distributions and Foliations | 508–532 | 3 | 0 | 112 | 115 |
-| Total | 19–532 | 74 | 27 | 2751 | 2852 |
+| 20 The Exponential Map | 533–557 | 2 | 1 | 115 | 118 |
+| Total | 19–557 | 76 | 28 | 2866 | 2970 |
 
-Next: PDF 533.
+Next: PDF 558.
