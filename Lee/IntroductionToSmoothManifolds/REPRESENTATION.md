@@ -89,3 +89,10 @@ transpose reverses composition; only the bijectivity of canonical evaluation
 uses the finite-dimensional hypothesis. Linear maps encode both additivity
 and scalar compatibility.
 
+## 12 Tensors
+
+A covariant tensor is a real-valued multilinear map. Use `Fin k` for a
+fixed arity. Two-slot products use a curried bilinear map; ordered real
+pairs replace a two-coordinate column in the elementary example. The
+abstract universal construction and its comparison remain separate.
+

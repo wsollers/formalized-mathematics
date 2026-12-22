@@ -21,6 +21,7 @@ parent does not imply every part is open. No chapter is complete.
 | 9 Integral Curves and Flows | 223–266 | 3 | 3 | 205 | 211 |
 | 10 Vector Bundles | 267–289 | 3 | 0 | 151 | 154 |
 | 11 The Cotangent Bundle | 290–321 | 7 | 3 | 185 | 195 |
-| Total | 19–321 | 52 | 17 | 1690 | 1759 |
+| 12 Tensors | 322–344 | 2 | 2 | 144 | 148 |
+| Total | 19–344 | 54 | 19 | 1834 | 1907 |
 
-Next: PDF 322.
+Next: PDF 345.
