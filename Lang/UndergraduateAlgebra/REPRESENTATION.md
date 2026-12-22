@@ -83,3 +83,14 @@ the prime field. Embeddability of one finite field into another is the
 intrinsic version of inclusion in a fixed algebraic closure. The
 cyclotomic Galois group uses automorphisms over ℚ, not all permutations
 of the primitive roots.
+
+## Chapter09
+
+Linear orders on commutative rings use `IsStrictOrderedRing`. Rational
+embeddings are unital ring maps. Sequences have domain `ℕ+` and convergence
+means `Tendsto` at `atTop`. The ℝ completeness and Archimedean facts do
+not purport to give the book's explicit quotient construction. Digits
+are least significant first, no redundant leading zero, with zero represented
+by the empty list; without a normalization the printed finite-list
+uniqueness assertion would be false. Complex conjugation uses `conj`,
+complex absolute value the norm.

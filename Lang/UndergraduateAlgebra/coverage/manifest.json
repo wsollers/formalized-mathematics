@@ -27239,5 +27239,1547 @@
     "mathlib": [],
     "status": "open",
     "issue": "Claim p336_l14: further field theory: Galois representation attached to the discriminant form. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "p338_l05_ordering",
+    "kind": "claim",
+    "pdf": [
+      338,
+      338
+    ],
+    "printed": [
+      "326",
+      "326"
+    ],
+    "lines": [
+      5,
+      14
+    ],
+    "summary": "Prove equivalence between the positive cone axioms and the bundled ordered ring used here.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove equivalence between the positive cone axioms and the bundled ordered ring used here."
+  },
+  {
+    "id": "p338_l13",
+    "kind": "definition",
+    "pdf": [
+      338,
+      338
+    ],
+    "printed": [
+      "326",
+      "326"
+    ],
+    "lines": [
+      13,
+      14
+    ],
+    "summary": "The positive cone of the ordered ring.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "p338_l13",
+    "alias": "PositiveCone",
+    "mathlib": [
+      "Set.Ioi"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "p338_l15",
+    "kind": "claim",
+    "pdf": [
+      338,
+      338
+    ],
+    "printed": [
+      "326",
+      "326"
+    ],
+    "lines": [
+      15,
+      17
+    ],
+    "summary": "The unit and all positive natural multiples of it are positive.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "p338_l15",
+    "alias": "PositiveNumerals",
+    "mathlib": [
+      "zero_lt_one",
+      "Nat.cast_pos"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p338_l19",
+    "kind": "claim",
+    "pdf": [
+      338,
+      338
+    ],
+    "printed": [
+      "326",
+      "326"
+    ],
+    "lines": [
+      19,
+      24
+    ],
+    "summary": "Products with one or two negative factors have the expected strict signs.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "p338_l19",
+    "alias": "SignsOfProducts",
+    "mathlib": [
+      "mul_pos_of_neg_of_neg",
+      "mul_neg_of_pos_of_neg"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p338_l25",
+    "kind": "claim",
+    "pdf": [
+      338,
+      338
+    ],
+    "printed": [
+      "326",
+      "326"
+    ],
+    "lines": [
+      25,
+      25
+    ],
+    "summary": "A nonzero square is strictly positive.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "p338_l25",
+    "alias": "NonzeroSquare",
+    "mathlib": [
+      "sq_pos_of_ne_zero"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p339_l12",
+    "kind": "claim",
+    "pdf": [
+      339,
+      339
+    ],
+    "printed": [
+      "327",
+      "327"
+    ],
+    "lines": [
+      12,
+      15
+    ],
+    "summary": "Strict comparison is positivity of the difference.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "p339_l12",
+    "alias": "PositiveDifference",
+    "mathlib": [
+      "sub_pos"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p339_l18",
+    "kind": "claim",
+    "pdf": [
+      339,
+      339
+    ],
+    "printed": [
+      "327",
+      "327"
+    ],
+    "lines": [
+      18,
+      19
+    ],
+    "summary": "Strict comparison is transitive.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "p339_l18",
+    "alias": "StrictTransitivity",
+    "mathlib": [
+      "lt_trans"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p339_l20",
+    "kind": "claim",
+    "pdf": [
+      339,
+      339
+    ],
+    "printed": [
+      "327",
+      "327"
+    ],
+    "lines": [
+      20,
+      21
+    ],
+    "summary": "Multiplication by a positive element preserves strict comparison.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "p339_l20",
+    "alias": "StrictPositiveMultiplication",
+    "mathlib": [
+      "mul_lt_mul_of_pos_right"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p339_l22",
+    "kind": "claim",
+    "pdf": [
+      339,
+      339
+    ],
+    "printed": [
+      "327",
+      "327"
+    ],
+    "lines": [
+      22,
+      23
+    ],
+    "summary": "Translation preserves strict comparison.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "p339_l22",
+    "alias": "StrictTranslation",
+    "mathlib": [
+      "add_lt_add_left"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p339_l25",
+    "kind": "claim",
+    "pdf": [
+      339,
+      339
+    ],
+    "printed": [
+      "327",
+      "327"
+    ],
+    "lines": [
+      25,
+      26
+    ],
+    "summary": "Taking reciprocals reverses strict comparison on positive elements.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "p339_l25",
+    "alias": "ReciprocalReversal",
+    "mathlib": [
+      "one_div_lt_one_div_of_lt"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter09_theorem_1_1",
+    "kind": "theorem",
+    "pdf": [
+      339,
+      339
+    ],
+    "printed": [
+      "327",
+      "327"
+    ],
+    "lines": [
+      41,
+      45
+    ],
+    "summary": "Ordered rings: order on fractions.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 1 1: ordered rings: order on fractions. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "p340_l27",
+    "kind": "claim",
+    "pdf": [
+      340,
+      340
+    ],
+    "printed": [
+      "328",
+      "328"
+    ],
+    "lines": [
+      27,
+      38
+    ],
+    "summary": "Absolute value is the unique nonnegative element with the original square.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "p340_l27",
+    "alias": "AbsoluteSquareRoot",
+    "mathlib": [
+      "abs_nonneg",
+      "sq_abs",
+      "sq_eq_sq₀"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p341_l05",
+    "kind": "claim",
+    "pdf": [
+      341,
+      341
+    ],
+    "printed": [
+      "329",
+      "329"
+    ],
+    "lines": [
+      5,
+      5
+    ],
+    "summary": "Absolute value is nonnegative and strictly positive away from zero.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "p341_l05",
+    "alias": "AbsolutePositivity",
+    "mathlib": [
+      "abs_nonneg",
+      "abs_pos"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p341_l06",
+    "kind": "claim",
+    "pdf": [
+      341,
+      341
+    ],
+    "printed": [
+      "329",
+      "329"
+    ],
+    "lines": [
+      6,
+      6
+    ],
+    "summary": "Absolute value is multiplicative.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "p341_l06",
+    "alias": "AbsoluteMultiplication",
+    "mathlib": [
+      "abs_mul"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p341_l07",
+    "kind": "claim",
+    "pdf": [
+      341,
+      341
+    ],
+    "printed": [
+      "329",
+      "329"
+    ],
+    "lines": [
+      7,
+      8
+    ],
+    "summary": "The absolute value satisfies the triangle inequality.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "p341_l07",
+    "alias": "TriangleInequality",
+    "mathlib": [
+      "abs_add_le"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter09_exercise_1_1_a",
+    "kind": "exercise",
+    "pdf": [
+      341,
+      341
+    ],
+    "printed": [
+      "329",
+      "329"
+    ],
+    "lines": [
+      22,
+      22
+    ],
+    "summary": "Each element is bounded above by its absolute value.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "exercise_1_1_a",
+    "alias": "BoundByAbsolute",
+    "mathlib": [
+      "le_abs_self"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter09_exercise_1_1_b",
+    "kind": "exercise",
+    "pdf": [
+      341,
+      341
+    ],
+    "printed": [
+      "329",
+      "329"
+    ],
+    "lines": [
+      23,
+      23
+    ],
+    "summary": "Compare nonnegative square roots whenever both exist.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "exercise_1_1_b",
+    "alias": "MonotoneSquareRoots",
+    "mathlib": [
+      "sq_le_sq₀"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter09_exercise_1_2",
+    "kind": "exercise",
+    "pdf": [
+      341,
+      341
+    ],
+    "printed": [
+      "329",
+      "329"
+    ],
+    "lines": [
+      24,
+      26
+    ],
+    "summary": "Ordered rings: positive leading coefficient order.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 2: ordered rings: positive leading coefficient order. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter09_exercise_1_3",
+    "kind": "exercise",
+    "pdf": [
+      341,
+      341
+    ],
+    "printed": [
+      "329",
+      "329"
+    ],
+    "lines": [
+      27,
+      31
+    ],
+    "summary": "The sign symmetry and three rearranged triangle inequalities.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "exercise_1_3",
+    "alias": "ReverseTriangles",
+    "mathlib": [
+      "abs_neg",
+      "abs_add_le",
+      "sub_le_iff_le_add"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter09_exercise_1_4",
+    "kind": "exercise",
+    "pdf": [
+      341,
+      341
+    ],
+    "printed": [
+      "329",
+      "329"
+    ],
+    "lines": [
+      32,
+      33
+    ],
+    "summary": "Every unital embedding of the rationals into an ordered field is strictly increasing.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "exercise_1_4",
+    "alias": "RationalEmbeddingOrder",
+    "mathlib": [
+      "map_ratCast",
+      "Rat.cast_strictMono"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p342_l09",
+    "kind": "definition",
+    "pdf": [
+      342,
+      342
+    ],
+    "printed": [
+      "330",
+      "330"
+    ],
+    "lines": [
+      9,
+      16
+    ],
+    "summary": "The source indexes sequences by positive integers.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "p342_l09",
+    "alias": "Sequence",
+    "mathlib": [
+      "PNat"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "p342_l17",
+    "kind": "claim",
+    "pdf": [
+      342,
+      342
+    ],
+    "printed": [
+      "330",
+      "330"
+    ],
+    "lines": [
+      17,
+      23
+    ],
+    "summary": "Reconcile the positive-index non-strict epsilon criterion with Mathlib Cauchy sequences over the reals.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Reconcile the positive-index non-strict epsilon criterion with Mathlib Cauchy sequences over the reals."
+  },
+  {
+    "id": "chapter09_theorem_2_1",
+    "kind": "theorem",
+    "pdf": [
+      343,
+      343
+    ],
+    "printed": [
+      "331",
+      "331"
+    ],
+    "lines": [
+      43,
+      45
+    ],
+    "summary": "Completeness: least upper bound from completeness and Archimedean property.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 2 1: completeness: least upper bound from completeness and Archimedean property. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter09_lemma_3_1",
+    "kind": "lemma",
+    "pdf": [
+      346,
+      346
+    ],
+    "printed": [
+      "334",
+      "334"
+    ],
+    "lines": [
+      16,
+      17
+    ],
+    "summary": "Real completion: Cauchy boundedness.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lemma 3 1: real completion: Cauchy boundedness. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter09_lemma_3_2",
+    "kind": "lemma",
+    "pdf": [
+      346,
+      346
+    ],
+    "printed": [
+      "334",
+      "334"
+    ],
+    "lines": [
+      26,
+      26
+    ],
+    "summary": "Real completion: ring of rational Cauchy sequences.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lemma 3 2: real completion: ring of rational Cauchy sequences. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter09_lemma_3_3",
+    "kind": "lemma",
+    "pdf": [
+      347,
+      347
+    ],
+    "printed": [
+      "335",
+      "335"
+    ],
+    "lines": [
+      25,
+      26
+    ],
+    "summary": "Real completion: null ideal.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lemma 3 3: real completion: null ideal. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter09_theorem_3_4",
+    "kind": "theorem",
+    "pdf": [
+      348,
+      348
+    ],
+    "printed": [
+      "336",
+      "336"
+    ],
+    "lines": [
+      18,
+      18
+    ],
+    "summary": "Real completion: quotient is a field.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 3 4: real completion: quotient is a field. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter09_lemma_3_5",
+    "kind": "lemma",
+    "pdf": [
+      348,
+      348
+    ],
+    "printed": [
+      "336",
+      "336"
+    ],
+    "lines": [
+      22,
+      25
+    ],
+    "summary": "Real completion: eventual separation from zero.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lemma 3 5: real completion: eventual separation from zero. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter09_lemma_3_6",
+    "kind": "lemma",
+    "pdf": [
+      349,
+      349
+    ],
+    "printed": [
+      "337",
+      "337"
+    ],
+    "lines": [
+      44,
+      46
+    ],
+    "summary": "Real completion: sign trichotomy.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lemma 3 6: real completion: sign trichotomy. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter09_lemma_3_7",
+    "kind": "lemma",
+    "pdf": [
+      350,
+      350
+    ],
+    "printed": [
+      "338",
+      "338"
+    ],
+    "lines": [
+      22,
+      25
+    ],
+    "summary": "Real completion: invariance modulo null sequences.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lemma 3 7: real completion: invariance modulo null sequences. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter09_theorem_3_8",
+    "kind": "theorem",
+    "pdf": [
+      351,
+      351
+    ],
+    "printed": [
+      "339",
+      "339"
+    ],
+    "lines": [
+      13,
+      13
+    ],
+    "summary": "The natural numbers are cofinal in the reals.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "theorem_3_8",
+    "alias": "RealArchimedean",
+    "mathlib": [
+      "exists_nat_gt"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter09_lemma_3_9",
+    "kind": "lemma",
+    "pdf": [
+      351,
+      351
+    ],
+    "printed": [
+      "339",
+      "339"
+    ],
+    "lines": [
+      25,
+      27
+    ],
+    "summary": "Real completion: eventual bounds.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lemma 3 9: real completion: eventual bounds. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter09_lemma_3_10",
+    "kind": "lemma",
+    "pdf": [
+      352,
+      352
+    ],
+    "printed": [
+      "340",
+      "340"
+    ],
+    "lines": [
+      4,
+      5
+    ],
+    "summary": "Real completion: limit of representatives.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lemma 3 10: real completion: limit of representatives. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter09_theorem_3_11",
+    "kind": "theorem",
+    "pdf": [
+      352,
+      352
+    ],
+    "printed": [
+      "340",
+      "340"
+    ],
+    "lines": [
+      14,
+      14
+    ],
+    "summary": "Every real Cauchy sequence converges.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "theorem_3_11",
+    "alias": "RealCompleteness",
+    "mathlib": [
+      "cauchySeq_tendsto_of_complete"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter09_exercise_3_1",
+    "kind": "exercise",
+    "pdf": [
+      353,
+      353
+    ],
+    "printed": [
+      "341",
+      "341"
+    ],
+    "lines": [
+      34,
+      38
+    ],
+    "summary": "Every positive real has exactly one positive square root.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "exercise_3_1",
+    "alias": "UniquePositiveSquareRoot",
+    "mathlib": [
+      "Real.sqrt_pos",
+      "Real.sq_sqrt",
+      "sq_eq_sq₀"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter09_exercise_3_2",
+    "kind": "exercise",
+    "pdf": [
+      353,
+      353
+    ],
+    "printed": [
+      "341",
+      "341"
+    ],
+    "lines": [
+      39,
+      40
+    ],
+    "summary": "Real automorphisms preserve order by squares and fix every real by rational density.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "exercise_3_2",
+    "alias": "RealAutomorphismIdentity",
+    "mathlib": [
+      "Real.sq_sqrt",
+      "exists_rat_btwn",
+      "map_ratCast"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter09_exercise_3_3",
+    "kind": "exercise",
+    "pdf": [
+      354,
+      354
+    ],
+    "printed": [
+      "342",
+      "342"
+    ],
+    "lines": [
+      4,
+      14
+    ],
+    "summary": "Real completion: prime-adic absolute value.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 3: real completion: prime-adic absolute value. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter09_exercise_3_4_a",
+    "kind": "exercise",
+    "pdf": [
+      354,
+      354
+    ],
+    "printed": [
+      "342",
+      "342"
+    ],
+    "lines": [
+      20,
+      22
+    ],
+    "summary": "Real completion: axioms of absolute values (part a).",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 4 a: real completion: axioms of absolute values (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter09_exercise_3_4_b",
+    "kind": "exercise",
+    "pdf": [
+      354,
+      354
+    ],
+    "printed": [
+      "342",
+      "342"
+    ],
+    "lines": [
+      23,
+      26
+    ],
+    "summary": "Real completion: axioms of absolute values (part b).",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 4 b: real completion: axioms of absolute values (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter09_exercise_3_4_c",
+    "kind": "exercise",
+    "pdf": [
+      354,
+      354
+    ],
+    "printed": [
+      "342",
+      "342"
+    ],
+    "lines": [
+      27,
+      33
+    ],
+    "summary": "Real completion: axioms of absolute values (part c).",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 4 c: real completion: axioms of absolute values (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter09_exercise_3_4_d",
+    "kind": "exercise",
+    "pdf": [
+      354,
+      355
+    ],
+    "printed": [
+      "342",
+      "343"
+    ],
+    "lines": [
+      34,
+      3
+    ],
+    "summary": "Real completion: axioms of absolute values (part d).",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 4 d: real completion: axioms of absolute values (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter09_exercise_3_5",
+    "kind": "exercise",
+    "pdf": [
+      355,
+      355
+    ],
+    "printed": [
+      "343",
+      "343"
+    ],
+    "lines": [
+      4,
+      10
+    ],
+    "summary": "Real completion: nonarchimedean condition.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 5: real completion: nonarchimedean condition. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter09_exercise_3_6_a",
+    "kind": "exercise",
+    "pdf": [
+      355,
+      355
+    ],
+    "printed": [
+      "343",
+      "343"
+    ],
+    "lines": [
+      13,
+      14
+    ],
+    "summary": "Real completion: valuation ring (part a).",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 6 a: real completion: valuation ring (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter09_exercise_3_6_b",
+    "kind": "exercise",
+    "pdf": [
+      355,
+      355
+    ],
+    "printed": [
+      "343",
+      "343"
+    ],
+    "lines": [
+      15,
+      17
+    ],
+    "summary": "Real completion: valuation ring (part b).",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 6 b: real completion: valuation ring (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter09_theorem_4_1",
+    "kind": "theorem",
+    "pdf": [
+      355,
+      355
+    ],
+    "printed": [
+      "343",
+      "343"
+    ],
+    "lines": [
+      19,
+      25
+    ],
+    "summary": "Expansions in a base: resolve unnormalized leading-zero ambiguity.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 4 1: expansions in a base: resolve unnormalized leading-zero ambiguity. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "p355_l19_normalized",
+    "kind": "claim",
+    "pdf": [
+      355,
+      355
+    ],
+    "printed": [
+      "343",
+      "343"
+    ],
+    "lines": [
+      19,
+      25
+    ],
+    "summary": "Unique finite digit expansion after removal of redundant leading zeros.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "p355_l19_normalized",
+    "alias": "NormalizedRadixExpansion",
+    "mathlib": [
+      "Nat.digits_lt_base",
+      "Nat.ofDigits_digits",
+      "Nat.getLast_digit_ne_zero",
+      "Nat.digits_ofDigits"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p355_l19_padding",
+    "kind": "claim",
+    "pdf": [
+      355,
+      355
+    ],
+    "printed": [
+      "343",
+      "343"
+    ],
+    "lines": [
+      19,
+      25
+    ],
+    "summary": "A trailing zero in least-significant-first order preserves the value but changes the list. State and prove the equivalence modulo this padding.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "A trailing zero in least-significant-first order preserves the value but changes the list. State and prove the equivalence modulo this padding."
+  },
+  {
+    "id": "chapter09_theorem_4_2",
+    "kind": "theorem",
+    "pdf": [
+      356,
+      356
+    ],
+    "printed": [
+      "344",
+      "344"
+    ],
+    "lines": [
+      21,
+      25
+    ],
+    "summary": "Expansions in a base: truncated fractional expansions.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 4 2: expansions in a base: truncated fractional expansions. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter09_theorem_4_3",
+    "kind": "theorem",
+    "pdf": [
+      357,
+      357
+    ],
+    "printed": [
+      "345",
+      "345"
+    ],
+    "lines": [
+      5,
+      14
+    ],
+    "summary": "Expansions in a base: construction from infinite digits.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 4 3: expansions in a base: construction from infinite digits. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter09_corollary_4_4",
+    "kind": "corollary",
+    "pdf": [
+      357,
+      357
+    ],
+    "printed": [
+      "345",
+      "345"
+    ],
+    "lines": [
+      30,
+      30
+    ],
+    "summary": "There is no enumeration of the reals.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "corollary_4_4",
+    "alias": "RealUncountability",
+    "mathlib": [
+      "Cardinal.not_countable_real"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p358_l22",
+    "kind": "claim",
+    "pdf": [
+      358,
+      358
+    ],
+    "printed": [
+      "346",
+      "346"
+    ],
+    "lines": [
+      22,
+      29
+    ],
+    "summary": "Every complex number is recovered from its two real coordinates.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "p358_l22",
+    "alias": "ComplexCoordinates",
+    "mathlib": [
+      "Complex.re_add_im"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p358_l30",
+    "kind": "claim",
+    "pdf": [
+      358,
+      359
+    ],
+    "printed": [
+      "346",
+      "347"
+    ],
+    "lines": [
+      30,
+      10
+    ],
+    "summary": "The two coordinates of a complex product.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "p358_l30",
+    "alias": "ComplexProduct",
+    "mathlib": [
+      "Complex.mul_re",
+      "Complex.mul_im"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p359_l19",
+    "kind": "claim",
+    "pdf": [
+      359,
+      359
+    ],
+    "printed": [
+      "347",
+      "347"
+    ],
+    "lines": [
+      19,
+      21
+    ],
+    "summary": "The real embedding in the complex field is injective.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "p359_l19",
+    "alias": "RealEmbedding",
+    "mathlib": [
+      "Complex.ofReal_injective"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p359_l22",
+    "kind": "claim",
+    "pdf": [
+      359,
+      359
+    ],
+    "printed": [
+      "347",
+      "347"
+    ],
+    "lines": [
+      22,
+      25
+    ],
+    "summary": "A complex number times its conjugate is its squared length.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "p359_l22",
+    "alias": "ProductWithConjugate",
+    "mathlib": [
+      "Complex.mul_conj",
+      "Complex.normSq_apply"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p359_l26",
+    "kind": "claim",
+    "pdf": [
+      359,
+      360
+    ],
+    "printed": [
+      "347",
+      "348"
+    ],
+    "lines": [
+      26,
+      7
+    ],
+    "summary": "Identify the explicit inverse of a nonzero complex number in terms of its conjugate and norm.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Identify the explicit inverse of a nonzero complex number in terms of its conjugate and norm."
+  },
+  {
+    "id": "p360_l04",
+    "kind": "claim",
+    "pdf": [
+      360,
+      360
+    ],
+    "printed": [
+      "348",
+      "348"
+    ],
+    "lines": [
+      4,
+      5
+    ],
+    "summary": "The complex norm is the nonnegative square root of the sum of coordinate squares.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "p360_l04",
+    "alias": "ComplexModulus",
+    "mathlib": [
+      "Complex.norm_def",
+      "Complex.normSq_apply"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p360_l08",
+    "kind": "claim",
+    "pdf": [
+      360,
+      360
+    ],
+    "printed": [
+      "348",
+      "348"
+    ],
+    "lines": [
+      8,
+      13
+    ],
+    "summary": "Norm and conjugation respect products; conjugation is additive and the norm subadditive.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "p360_l08",
+    "alias": "ModulusAndConjugation",
+    "mathlib": [
+      "norm_add_le",
+      "norm_mul",
+      "map_add",
+      "map_mul"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p360_l15",
+    "kind": "claim",
+    "pdf": [
+      360,
+      360
+    ],
+    "printed": [
+      "348",
+      "348"
+    ],
+    "lines": [
+      15,
+      20
+    ],
+    "summary": "Supply real positive and complex nth-root constructions.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Supply real positive and complex nth-root constructions."
+  },
+  {
+    "id": "p360_l21",
+    "kind": "claim",
+    "pdf": [
+      360,
+      360
+    ],
+    "printed": [
+      "348",
+      "348"
+    ],
+    "lines": [
+      21,
+      23
+    ],
+    "summary": "State maximum attainment with nonemptiness required for the compact set.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "State maximum attainment with nonemptiness required for the compact set."
+  },
+  {
+    "id": "chapter09_theorem_5_1",
+    "kind": "theorem",
+    "pdf": [
+      360,
+      360
+    ],
+    "printed": [
+      "348",
+      "348"
+    ],
+    "lines": [
+      25,
+      26
+    ],
+    "summary": "Every positive-degree polynomial over the complex field has a root.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "theorem_5_1",
+    "alias": "FundamentalTheoremOfAlgebra",
+    "mathlib": [
+      "Complex.exists_root"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter09_exercise_5_1",
+    "kind": "exercise",
+    "pdf": [
+      362,
+      362
+    ],
+    "printed": [
+      "350",
+      "350"
+    ],
+    "lines": [
+      17,
+      20
+    ],
+    "summary": "Irreducible real polynomials have degree one or two.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": "exercise_5_1",
+    "alias": "RealIrreducibleDegrees",
+    "mathlib": [
+      "Irreducible.natDegree_le_two",
+      "Irreducible.natDegree_pos"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter09_exercise_5_2",
+    "kind": "exercise",
+    "pdf": [
+      362,
+      362
+    ],
+    "printed": [
+      "350",
+      "350"
+    ],
+    "lines": [
+      21,
+      24
+    ],
+    "summary": "Complex numbers: completed square with positive parameter.",
+    "dependencies": [],
+    "file": "Chapter09/OrderedFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 2: complex numbers: completed square with positive parameter. A solution with the specified hypotheses and construction is outstanding."
   }
 ]

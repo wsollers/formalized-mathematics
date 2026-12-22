@@ -11603,6 +11603,366 @@
         26
       ],
       "issue": "Claim p336_l14: further field theory: Galois representation attached to the discriminant form. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "p338_l05_ordering",
+      "pdf": [
+        338,
+        338
+      ],
+      "lines": [
+        5,
+        14
+      ],
+      "issue": "Prove equivalence between the positive cone axioms and the bundled ordered ring used here."
+    },
+    {
+      "id": "chapter09_theorem_1_1",
+      "pdf": [
+        339,
+        339
+      ],
+      "lines": [
+        41,
+        45
+      ],
+      "issue": "Theorem 1 1: ordered rings: order on fractions. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter09_exercise_1_2",
+      "pdf": [
+        341,
+        341
+      ],
+      "lines": [
+        24,
+        26
+      ],
+      "issue": "Exercise 1 2: ordered rings: positive leading coefficient order. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "p342_l17",
+      "pdf": [
+        342,
+        342
+      ],
+      "lines": [
+        17,
+        23
+      ],
+      "issue": "Reconcile the positive-index non-strict epsilon criterion with Mathlib Cauchy sequences over the reals."
+    },
+    {
+      "id": "chapter09_theorem_2_1",
+      "pdf": [
+        343,
+        343
+      ],
+      "lines": [
+        43,
+        45
+      ],
+      "issue": "Theorem 2 1: completeness: least upper bound from completeness and Archimedean property. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter09_lemma_3_1",
+      "pdf": [
+        346,
+        346
+      ],
+      "lines": [
+        16,
+        17
+      ],
+      "issue": "Lemma 3 1: real completion: Cauchy boundedness. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter09_lemma_3_2",
+      "pdf": [
+        346,
+        346
+      ],
+      "lines": [
+        26,
+        26
+      ],
+      "issue": "Lemma 3 2: real completion: ring of rational Cauchy sequences. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter09_lemma_3_3",
+      "pdf": [
+        347,
+        347
+      ],
+      "lines": [
+        25,
+        26
+      ],
+      "issue": "Lemma 3 3: real completion: null ideal. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter09_theorem_3_4",
+      "pdf": [
+        348,
+        348
+      ],
+      "lines": [
+        18,
+        18
+      ],
+      "issue": "Theorem 3 4: real completion: quotient is a field. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter09_lemma_3_5",
+      "pdf": [
+        348,
+        348
+      ],
+      "lines": [
+        22,
+        25
+      ],
+      "issue": "Lemma 3 5: real completion: eventual separation from zero. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter09_lemma_3_6",
+      "pdf": [
+        349,
+        349
+      ],
+      "lines": [
+        44,
+        46
+      ],
+      "issue": "Lemma 3 6: real completion: sign trichotomy. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter09_lemma_3_7",
+      "pdf": [
+        350,
+        350
+      ],
+      "lines": [
+        22,
+        25
+      ],
+      "issue": "Lemma 3 7: real completion: invariance modulo null sequences. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter09_lemma_3_9",
+      "pdf": [
+        351,
+        351
+      ],
+      "lines": [
+        25,
+        27
+      ],
+      "issue": "Lemma 3 9: real completion: eventual bounds. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter09_lemma_3_10",
+      "pdf": [
+        352,
+        352
+      ],
+      "lines": [
+        4,
+        5
+      ],
+      "issue": "Lemma 3 10: real completion: limit of representatives. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter09_exercise_3_3",
+      "pdf": [
+        354,
+        354
+      ],
+      "lines": [
+        4,
+        14
+      ],
+      "issue": "Exercise 3 3: real completion: prime-adic absolute value. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter09_exercise_3_4_a",
+      "pdf": [
+        354,
+        354
+      ],
+      "lines": [
+        20,
+        22
+      ],
+      "issue": "Exercise 3 4 a: real completion: axioms of absolute values (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter09_exercise_3_4_b",
+      "pdf": [
+        354,
+        354
+      ],
+      "lines": [
+        23,
+        26
+      ],
+      "issue": "Exercise 3 4 b: real completion: axioms of absolute values (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter09_exercise_3_4_c",
+      "pdf": [
+        354,
+        354
+      ],
+      "lines": [
+        27,
+        33
+      ],
+      "issue": "Exercise 3 4 c: real completion: axioms of absolute values (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter09_exercise_3_4_d",
+      "pdf": [
+        354,
+        355
+      ],
+      "lines": [
+        34,
+        3
+      ],
+      "issue": "Exercise 3 4 d: real completion: axioms of absolute values (part d). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter09_exercise_3_5",
+      "pdf": [
+        355,
+        355
+      ],
+      "lines": [
+        4,
+        10
+      ],
+      "issue": "Exercise 3 5: real completion: nonarchimedean condition. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter09_exercise_3_6_a",
+      "pdf": [
+        355,
+        355
+      ],
+      "lines": [
+        13,
+        14
+      ],
+      "issue": "Exercise 3 6 a: real completion: valuation ring (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter09_exercise_3_6_b",
+      "pdf": [
+        355,
+        355
+      ],
+      "lines": [
+        15,
+        17
+      ],
+      "issue": "Exercise 3 6 b: real completion: valuation ring (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter09_theorem_4_1",
+      "pdf": [
+        355,
+        355
+      ],
+      "lines": [
+        19,
+        25
+      ],
+      "issue": "Theorem 4 1: expansions in a base: resolve unnormalized leading-zero ambiguity. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "p355_l19_padding",
+      "pdf": [
+        355,
+        355
+      ],
+      "lines": [
+        19,
+        25
+      ],
+      "issue": "A trailing zero in least-significant-first order preserves the value but changes the list. State and prove the equivalence modulo this padding."
+    },
+    {
+      "id": "chapter09_theorem_4_2",
+      "pdf": [
+        356,
+        356
+      ],
+      "lines": [
+        21,
+        25
+      ],
+      "issue": "Theorem 4 2: expansions in a base: truncated fractional expansions. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter09_theorem_4_3",
+      "pdf": [
+        357,
+        357
+      ],
+      "lines": [
+        5,
+        14
+      ],
+      "issue": "Theorem 4 3: expansions in a base: construction from infinite digits. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "p359_l26",
+      "pdf": [
+        359,
+        360
+      ],
+      "lines": [
+        26,
+        7
+      ],
+      "issue": "Identify the explicit inverse of a nonzero complex number in terms of its conjugate and norm."
+    },
+    {
+      "id": "p360_l15",
+      "pdf": [
+        360,
+        360
+      ],
+      "lines": [
+        15,
+        20
+      ],
+      "issue": "Supply real positive and complex nth-root constructions."
+    },
+    {
+      "id": "p360_l21",
+      "pdf": [
+        360,
+        360
+      ],
+      "lines": [
+        21,
+        23
+      ],
+      "issue": "State maximum attainment with nonemptiness required for the compact set."
+    },
+    {
+      "id": "chapter09_exercise_5_2",
+      "pdf": [
+        362,
+        362
+      ],
+      "lines": [
+        21,
+        24
+      ],
+      "issue": "Exercise 5 2: complex numbers: completed square with positive parameter. A solution with the specified hypotheses and construction is outstanding."
     }
   ],
   "exclusions": [

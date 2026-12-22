@@ -19,4 +19,5 @@ anchor in each row is a place to resume, not a completion boundary.
 | Chapter06 · Linear groups | 11 | 4 | 77 | PDF 245, line 4 |
 | Chapter07 · Field theory | 16 | 3 | 177 | PDF 270, line 14 |
 | Chapter08 · Finite fields | 16 | 0 | 35 | PDF 322, line 34 |
-| **Total** | **144** | **14** | **967** | |
+| Chapter09 · Real and complex numbers | 30 | 2 | 30 | PDF 338, line 5 |
+| **Total** | **174** | **16** | **997** | |
