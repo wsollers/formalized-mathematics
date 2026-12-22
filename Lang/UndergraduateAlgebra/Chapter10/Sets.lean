@@ -42,9 +42,10 @@ theorem theorem_2_2 (K V : Type*) [Field K] [AddCommGroup V] [Module K V] :
 abbrev BasisExistence := @theorem_2_2
 
 theorem exercise_2_5 (A B : Type*) : Nonempty (A ↪ B) ∨ ∃ s : Set A, Nonempty (s ≃ B) := by
-  rcases Function.Embedding.total A B with h | ⟨e⟩
-  · exact Or.inl h
-  · exact Or.inr ⟨Set.range e, ⟨(Equiv.ofInjective e e.injective).symm⟩⟩
+  rcases Function.Embedding.total A B with forward | backward
+  · exact Or.inl forward
+  · obtain ⟨e⟩ := backward
+    exact Or.inr ⟨Set.range e, ⟨(Equiv.ofInjective e e.injective).symm⟩⟩
 abbrev CompareByEmbedding := @exercise_2_5
 
 abbrev p371_l08 (A B : Type*) := Nonempty (A ≃ B)

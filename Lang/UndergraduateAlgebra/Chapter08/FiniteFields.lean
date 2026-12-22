@@ -70,7 +70,7 @@ theorem theorem_3_1 (K : Type*) [Field K] [Finite K] : IsCyclic Kˣ := inferInst
 abbrev MultiplicativeGroupCyclic := @theorem_3_1
 
 theorem lemma_3_2 {G : Type*} [CommGroup G] [Finite G] (z : G)
-    (hz : ∀ x, orderOf x ≤ orderOf z) (y : G) : orderOf y ∣ orderOf z := by
+    (hz : ∀ x : G, orderOf x ≤ orderOf z) (y : G) : orderOf y ∣ orderOf z := by
   have he : Monoid.ExponentExists G := Monoid.ExponentExists.of_finite
   obtain ⟨x, hx⟩ := Monoid.exists_orderOf_eq_exponent he
   have h : orderOf z = Monoid.exponent G :=

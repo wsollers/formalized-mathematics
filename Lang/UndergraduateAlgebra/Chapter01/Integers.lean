@@ -45,7 +45,8 @@ abbrev TriangularSum := @p015_l10
 theorem theorem_2_1 (n m : ℤ) (hm : 0 < m) :
     ∃ q r : ℤ, ∀ a b : ℤ, (n = a * m + b ∧ 0 ≤ b ∧ b < m) ↔ q = a ∧ r = b := by
   refine ⟨n / m, n % m, fun a b => ?_⟩
-  rw [Int.ediv_emod_unique'' hm.ne', abs_of_pos hm, add_comm b, mul_comm m, eq_comm (a * m + b)]
+  rw [Int.ediv_emod_unique'' hm.ne', abs_of_pos hm, add_comm b, mul_comm m]
+  exact and_congr eq_comm Iff.rfl
 abbrev EuclideanDivision := @theorem_2_1
 
 theorem exercise_2_3_a (n : ℕ) : (∑ i ∈ Finset.range n, (2 * i + 1)) = n ^ 2 := by

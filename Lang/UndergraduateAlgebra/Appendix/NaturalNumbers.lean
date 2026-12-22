@@ -1,5 +1,6 @@
 import Mathlib.Data.PNat.Equiv
 import Mathlib.Data.Nat.Find
+import Mathlib.Order.Bounds.Defs
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Algebra.Order.Group.Nat

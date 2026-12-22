@@ -36,7 +36,8 @@ theorem exercise_1_4_b {V : Type*} [AddCommGroup V] [Module K V] {A : Module.End
     ∃ k : ℕ, 0 < k ∧ a ^ k = 1 := by
   obtain ⟨v, hv⟩ := ha.exists_hasEigenvector
   refine ⟨m, hm, smul_left_injective K hv.2 ?_⟩
-  rw [← hv.pow_apply, h, Module.End.one_apply, one_smul]
+  change a ^ m • v = (1 : K) • v
+  rw [← hv.pow_apply m, h, Module.End.one_apply, one_smul]
 abbrev FiniteOrderEigenvalue := @exercise_1_4_b
 
 theorem exercise_1_7 {A : Matrix n n K} (h : IsNilpotent A) : IsUnit (1 + A) := h.isUnit_one_add
