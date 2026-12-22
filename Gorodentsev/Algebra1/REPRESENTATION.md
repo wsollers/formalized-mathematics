@@ -13,6 +13,8 @@ universe or representation need a comparison before using a stronger statement.
 
 Subset counts use `Set X`; inverse claims distinguish `Function.LeftInverse` from `Function.RightInverse`. Lemma 1.1 as printed omits a nonempty-domain hypothesis: the empty-to-singleton map is a counterexample. The corrected implication and obstruction are separate from the open original. Chain completeness is not a complete lattice.
 
+Exercise 1.2 uses the induction principle for binary set expressions: a property of the two projections preserved by pointwise intersection and union must hold of every such expression. Containing the shared point at a fixed pair of inputs is one such property, and difference fails it. The selected hint records the stronger two-member closure calculation.
+
 ## 2 · Residues
 
 `NonUnitalCommRing` retains rings without a distinguished unit. `IsCoprime` is Bézout coprimality rather than just absence of common factors. Integer congruence uses `Int.ModEq`. A ring map in this chapter need not preserve one; the field embedding assertion is not silently specialized to unital maps.

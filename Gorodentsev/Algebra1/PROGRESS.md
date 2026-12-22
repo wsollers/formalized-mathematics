@@ -10,7 +10,7 @@ is claimed for an open item. See [the ledger](coverage/manifest.json) and
 
 | Chapter | PDF | Module | Implemented | Referenced | Open |
 |---|---:|---|---:|---:|---:|
-| 1 | 19–36 | [FiniteMaps](Chapter01/FiniteMaps.lean) | 14 | 2 | 113 |
+| 1 | 19–36 | [FiniteMaps](Chapter01/FiniteMaps.lean) | 24 | 2 | 110 |
 | 2 | 37–58 | [Residues](Chapter02/Residues.lean) | 9 | 1 | 118 |
 | 3 | 59–89 | [PolynomialRoots](Chapter03/PolynomialRoots.lean) | 6 | 1 | 166 |
 | 4 | 90–119 | [LocalFractions](Chapter04/LocalFractions.lean) | 5 | 1 | 90 |
@@ -30,6 +30,6 @@ is claimed for an open item. See [the ledger](coverage/manifest.json) and
 | 18 | 473–493 | [ScalarRestriction](Chapter18/ScalarRestriction.lean) | 6 | 0 | 59 |
 | 19 | 494–515 | [HermitianAdjoints](Chapter19/HermitianAdjoints.lean) | 6 | 1 | 97 |
 | 20 | 516–531 | [QuaternionNorm](Chapter20/QuaternionNorm.lean) | 8 | 0 | 47 |
-| **Total** | |  | 131 | 23 | 2213 |
+| **Total** | |  | 141 | 23 | 2210 |
 
-Next: revisit the first residual window, PDF 19, and reconcile the numbered gaps with the rendered pages.
+Next: check the remaining conventions on PDF 19–20; enumerate the two function sets in Exercise 1.3 (PDF 20, lines 29–30).

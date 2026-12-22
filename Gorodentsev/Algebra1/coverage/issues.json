@@ -1,8 +1,7 @@
 {
   "open": [
-    {"id":"prose_1_1","pdf":[19,25],"lines":[1,47],"issue":"Split residual prose, conventions, diagrams and worked calculations on finite maps and fibers into claims; check any implicit subquestions or embedded hints not indexed separately."},
-    {"id":"exercise_1_2","pdf":[20,20],"lines":[6,8],"issue":"Supply the construction or answer and justify each requested step for Exercise 1.2 (finite maps and fibers)."},
-    {"id":"exercise_1_3","pdf":[20,21],"lines":[29,5],"issue":"Supply the construction or answer and justify each requested step for Exercise 1.3 (finite maps and fibers)."},
+    {"id":"prose_1_1","pdf":[19,25],"lines":[1,47],"issue":"Check the remaining conventions on cardinality, proper subsets and set operations on PDF 19–20; split the examples and counting arguments after the fiber criteria on PDF 20–25."},
+    {"id":"exercise_1_3","pdf":[20,20],"lines":[29,30],"issue":"Provide exhaustive lists, not just cardinalities, and classify which of the functions are injective or surjective."},
     {"id":"exercise_1_4","pdf":[21,21],"lines":[6,14],"issue":"Supply the construction or answer and justify each requested step for Exercise 1.4 (finite maps and fibers)."},
     {"id":"exercise_1_4_a","pdf":[21,21],"lines":[7,7],"issue":"Resolve part a of Exercise 1.4 (finite maps and fibers) under the parent assumptions; check inline boundaries against the display."},
     {"id":"exercise_1_4_b","pdf":[21,21],"lines":[7,7],"issue":"Resolve part b of Exercise 1.4 (finite maps and fibers) under the parent assumptions; check inline boundaries against the display."},
@@ -98,8 +97,6 @@
     {"id":"problem_1_18","pdf":[36,36],"lines":[11,16],"issue":"Resolve the independent problem, including all cases and proof restrictions for Problem 1.18 (chains and upper bounds)."},
     {"id":"problem_1_19","pdf":[36,36],"lines":[17,21],"issue":"Resolve the independent problem, including all cases and proof restrictions for Problem 1.19 (chains and upper bounds)."},
     {"id":"problem_1_20","pdf":[36,36],"lines":[22,30],"issue":"Resolve the independent problem, including all cases and proof restrictions for Problem 1.20 (chains and upper bounds)."},
-    {"id":"hint_1_1","pdf":[532,532],"lines":[2,2],"issue":"Check the indicated route for Exercise 1.1 and discharge any independent intermediate assertions."},
-    {"id":"hint_1_2","pdf":[532,532],"lines":[3,8],"issue":"Check the indicated route for Exercise 1.2 and discharge any independent intermediate assertions."},
     {"id":"hint_1_3","pdf":[532,532],"lines":[9,11],"issue":"Check the indicated route for Exercise 1.3 and discharge any independent intermediate assertions."},
     {"id":"hint_1_5","pdf":[532,532],"lines":[12,16],"issue":"Check the indicated route for Exercise 1.5 and discharge any independent intermediate assertions."},
     {"id":"hint_1_6","pdf":[532,532],"lines":[17,20],"issue":"Check the indicated route for Exercise 1.6 and discharge any independent intermediate assertions."},
