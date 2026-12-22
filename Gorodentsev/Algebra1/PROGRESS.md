@@ -29,6 +29,7 @@ is claimed for an open item. See [the ledger](coverage/manifest.json) and
 | 17 | 436–472 | [Polarization](Chapter17/Polarization.lean) | 4 | 1 | 144 |
 | 18 | 473–493 | [ScalarRestriction](Chapter18/ScalarRestriction.lean) | 6 | 0 | 59 |
 | 19 | 494–515 | [HermitianAdjoints](Chapter19/HermitianAdjoints.lean) | 6 | 1 | 97 |
-| **Total** | |  | 123 | 23 | 2166 |
+| 20 | 516–531 | [QuaternionNorm](Chapter20/QuaternionNorm.lean) | 8 | 0 | 47 |
+| **Total** | |  | 131 | 23 | 2213 |
 
-Next: chapter 20, PDF 516.
+Next: revisit the first residual window, PDF 19, and reconcile the numbered gaps with the rendered pages.

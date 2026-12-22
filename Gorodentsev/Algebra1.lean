@@ -17,3 +17,4 @@ import Gorodentsev.Algebra1.Chapter16.BilinearPairings
 import Gorodentsev.Algebra1.Chapter17.Polarization
 import Gorodentsev.Algebra1.Chapter18.ScalarRestriction
 import Gorodentsev.Algebra1.Chapter19.HermitianAdjoints
+import Gorodentsev.Algebra1.Chapter20.QuaternionNorm

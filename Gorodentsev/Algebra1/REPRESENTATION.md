@@ -84,3 +84,7 @@ For realification the carrier is unchanged. On the two real coordinates of a com
 ## 19 · HermitianAdjoints
 
 The book pairing of `u,w` is `⟪w,u⟫_ℂ`. Adjoint statements here are about finite-dimensional linear maps, not unrestricted adjoints on incomplete spaces. The printed norm-recovery formula on PDF 494 needs a separate source check: its extracted right side is real while a complex pairing need not be.
+
+## 20 · QuaternionNorm
+
+Use `Quaternion ℝ` for the four-coordinate algebra and `star` for quaternionic conjugation. The real-valued squared norm is distinguished from its scalar embedding in the algebra. Equivalence with the matrix realization, the covering homomorphism and the Hopf construction still need separate proofs.
