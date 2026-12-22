@@ -41,5 +41,6 @@ last chapter of each block. Imports are collected in the book root.
 | 26 | [Generators and relations](Chapter26/WordsAndPresentations.lean) | 452–465 | 8 | 4 | 43 |
 | 27 | [Symmetry groups](Chapter27/Isometries.lean) | 468–474 | 6 | 1 | 27 |
 | 28 | [Frieze and crystallographic groups](Chapter28/StripActions.lean) | 476–496 | 12 | 0 | 40 |
-Total: 312 | 79 | 2076 (implemented, referenced, open).
-Next: chapter 29, PDF 502.
+| 29 | [Counting with groups](Chapter29/OrbitCounting.lean) | 502–510 | 8 | 2 | 17 |
+Total: 320 | 81 | 2093 (implemented, referenced, open).
+Next: chapter 30, PDF 513.
