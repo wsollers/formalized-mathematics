@@ -13,3 +13,4 @@ import Lee.IntroductionToSmoothManifolds.Chapter12.CovariantTensors
 import Lee.IntroductionToSmoothManifolds.Chapter13.MetricPullback
 import Lee.IntroductionToSmoothManifolds.Chapter14.Alternation
 import Lee.IntroductionToSmoothManifolds.Chapter15.OrderedBases
+import Lee.IntroductionToSmoothManifolds.Chapter16.Densities

@@ -25,6 +25,7 @@ parent does not imply every part is open. No chapter is complete.
 | 13 Riemannian Metrics | 345–366 | 2 | 0 | 139 | 141 |
 | 14 Differential Forms | 367–394 | 3 | 1 | 127 | 131 |
 | 15 Orientations | 395–417 | 3 | 1 | 120 | 124 |
-| Total | 19–417 | 62 | 21 | 2220 | 2303 |
+| 16 Integration on Manifolds | 418–457 | 4 | 0 | 201 | 205 |
+| Total | 19–457 | 66 | 21 | 2421 | 2508 |
 
-Next: PDF 418.
+Next: PDF 458.

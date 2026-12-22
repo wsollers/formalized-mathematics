@@ -118,3 +118,10 @@ Two classes are exhibited constructively given a starting ordered basis:
 exhaustion by two representatives and proof they are inequivalent.
 The positive-dimensional case requires `[NeZero n]`.
 
+## 16 Integration on Manifolds
+
+Linear densities are a submodule of all real functions on ordered tuples,
+not of multilinear maps. `e` supplies the dimension witness in 16.35(b,c).
+The absolute value distinguishes density transport from the signed law
+in 14.9. No manifold integral is identified with a coordinate integral yet.
+
