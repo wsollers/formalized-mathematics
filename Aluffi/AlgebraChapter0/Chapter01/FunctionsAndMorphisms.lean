@@ -1,5 +1,6 @@
 import Mathlib.Data.Fintype.Perm
 import Mathlib.Data.Fintype.BigOperators
+import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
 
 noncomputable section
