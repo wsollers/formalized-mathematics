@@ -1,0 +1,17 @@
+# Gallian — initial pass
+
+Lean was not run locally. Proof scripts remain unverified. Counts measure
+records, not sections solved: `implemented` includes new definitions,
+`referenced` covers direct aliases, `open` includes incomplete questions,
+parts and source gaps. A parent question and lettered parts can both be
+open. Open topic tags assist navigation, not substitutes for statements.
+The index is not exhaustive for prose, diagrams, displaced labels, subparts
+or independent claims in solutions. See the manifest for exact locations
+and the issue list for outstanding work. Supplement rows belong to the
+last chapter of each block. Imports are collected in the book root.
+
+| Chapter | Module | PDF | Implemented | Referenced | Open |
+|---:|---|---:|---:|---:|---:|
+| 0 | [Preliminaries](Chapter00/IntegersAndMappings.lean) | 18–41 | 31 | 10 | 70 |
+Total: 31 | 10 | 70 (implemented, referenced, open).
+Next: chapter 1, PDF 44.
