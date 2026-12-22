@@ -22,6 +22,7 @@ parent does not imply every part is open. No chapter is complete.
 | 10 Vector Bundles | 267–289 | 3 | 0 | 151 | 154 |
 | 11 The Cotangent Bundle | 290–321 | 7 | 3 | 185 | 195 |
 | 12 Tensors | 322–344 | 2 | 2 | 144 | 148 |
-| Total | 19–344 | 54 | 19 | 1834 | 1907 |
+| 13 Riemannian Metrics | 345–366 | 2 | 0 | 139 | 141 |
+| Total | 19–366 | 56 | 19 | 1973 | 2048 |
 
-Next: PDF 345.
+Next: PDF 367.

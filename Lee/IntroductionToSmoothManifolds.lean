@@ -10,3 +10,4 @@ import Lee.IntroductionToSmoothManifolds.Chapter09.GlobalFlows
 import Lee.IntroductionToSmoothManifolds.Chapter10.ProductSections
 import Lee.IntroductionToSmoothManifolds.Chapter11.DualMaps
 import Lee.IntroductionToSmoothManifolds.Chapter12.CovariantTensors
+import Lee.IntroductionToSmoothManifolds.Chapter13.MetricPullback

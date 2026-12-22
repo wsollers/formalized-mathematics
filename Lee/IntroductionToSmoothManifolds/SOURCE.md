@@ -32,3 +32,4 @@ private renders, not every page. No claim of exhaustive item-level review.
 | 10 Vector Bundles | 267–289 | 249–271 |
 | 11 The Cotangent Bundle | 290–321 | 272–303 |
 | 12 Tensors | 322–344 | 304–326 |
+| 13 Riemannian Metrics | 345–366 | 327–348 |

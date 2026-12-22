@@ -96,3 +96,10 @@ fixed arity. Two-slot products use a curried bilinear map; ordered real
 pairs replace a two-coordinate column in the elementary example. The
 abstract universal construction and its comparison remain separate.
 
+## 13 Riemannian Metrics
+
+The linear argument behind 13.9 is recorded separately, for a general
+positive quadratic diagonal. For the full metric theorem one must still
+assemble those fibers and establish smoothness of the tensor field.
+The Euclidean formula uses the standard inner product on `EuclideanSpace`.
+
