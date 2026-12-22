@@ -88,4 +88,13 @@ theorem theorem_5_1 (n : ℕ) [NeZero n] (L : Type*) [Field L] [Algebra ℚ L] [
   ⟨IsCyclotomicExtension.autEquivPow L (cyclotomic.irreducible_rat (Nat.pos_of_ne_zero (NeZero.ne n)))⟩
 abbrev CyclotomicAutomorphisms := @theorem_5_1
 
+theorem p327_l10 {A : Type*} [AddCommGroup A] (x y : A) (h : (addOrderOf x).Coprime (addOrderOf y)) :
+    addOrderOf (x + y) = addOrderOf x * addOrderOf y := by
+  have hc : AddCommute x y := add_comm x y
+  exact hc.addOrderOf_add_eq_mul_addOrderOf_of_coprime h
+abbrev CoprimeAdditivePeriods := @p327_l10
+
+theorem p331_l18 {n : ℕ} (h : 0 < n) : Irreducible (cyclotomic n ℚ) := cyclotomic.irreducible_rat h
+abbrev RationalCyclotomicIrreducibility := @p331_l18
+
 end Lang.UndergraduateAlgebra.Chapter08

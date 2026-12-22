@@ -1,3 +1,4 @@
+import Mathlib.Data.Set.Prod
 import Mathlib.Data.Set.Lattice.Image
 import Mathlib.Data.Set.Countable
 import Mathlib.SetTheory.Cardinal.Arithmetic
@@ -160,5 +161,29 @@ abbrev RealSequences := @exercise_3_13
 
 theorem theorem_4_1 (A : Type*) : ∃ (_ : LinearOrder A), WellFoundedLT A := exists_wellFoundedLT A
 abbrev WellOrdering := @theorem_4_1
+
+theorem p365_l07 {A B ι : Type*} (X : ι → Set A) (Z : Set B) :
+    (⋃ i, X i) ×ˢ Z = ⋃ i, X i ×ˢ Z := Set.iUnion_prod_const
+abbrev ProductOfIndexedUnion := @p365_l07
+
+theorem p365_l13 {A B ι : Type*} {X : ι → Set A} (h : ∀ i j, i ≠ j → Disjoint (X i) (X j)) (Z : Set B) :
+    ∀ i j, i ≠ j → Disjoint (X i ×ˢ Z) (X j ×ˢ Z) := by
+  intro i j hij
+  exact Set.disjoint_left.mpr fun _ hx hy => Set.disjoint_left.mp (h i j hij) hx.1 hy.1
+abbrev DisjointProductFamily := @p365_l13
+
+theorem p365_l18 {A B : Type*} (X Y : Set A) (Z : Set B) :
+    (X ∩ Y) ×ˢ Z = X ×ˢ Z ∩ Y ×ˢ Z := Set.inter_prod
+abbrev ProductOfIntersection := @p365_l18
+
+theorem p365_l24 {A : Type*} (Y Z : Set A) : (Y ∪ Z)ᶜ = Yᶜ ∩ Zᶜ ∧ (Y ∩ Z)ᶜ = Yᶜ ∪ Zᶜ :=
+  ⟨compl_sup, compl_inf⟩
+abbrev BinaryDeMorgan := @p365_l24
+
+theorem p365_l38_union {A ι : Type*} (Y : ι → Set A) : (⋃ i, Y i)ᶜ = ⋂ i, (Y i)ᶜ := Set.compl_iUnion Y
+abbrev ComplementOfFamilyUnion := @p365_l38_union
+
+theorem p365_l38_inter {A ι : Type*} (Y : ι → Set A) : (⋂ i, Y i)ᶜ = ⋃ i, (Y i)ᶜ := Set.compl_iInter Y
+abbrev ComplementOfFamilyIntersection := @p365_l38_inter
 
 end Lang.UndergraduateAlgebra.Chapter10

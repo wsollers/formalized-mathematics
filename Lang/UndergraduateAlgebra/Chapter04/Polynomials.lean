@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Algebra.Polynomial.FieldDivision
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
@@ -166,5 +167,16 @@ abbrev TotalDegreeOfProduct := @theorem_7_1
 theorem theorem_7_2 [Infinite K] {σ : Type*} {f g : MvPolynomial σ K}
     (h : ∀ x, MvPolynomial.eval x f = MvPolynomial.eval x g) : f = g := MvPolynomial.funext h
 abbrev MultivariableDetermination := @theorem_7_2
+
+theorem p135_l37 (p : K[X]) (m : ℕ) :
+    derivative (p ^ m) = C (m : K) * p ^ (m - 1) * derivative p := Polynomial.derivative_pow p m
+abbrev DerivativeOfPower := @p135_l37
+
+theorem p175_l12 (x y z : K) (h : z = -(x + y)) :
+    (x - y) ^ 2 * (x - z) ^ 2 * (y - z) ^ 2 =
+      -4 * (x * y + x * z + y * z) ^ 3 - 27 * (-(x * y * z)) ^ 2 := by
+  subst z
+  ring
+abbrev DepressedCubicDiscriminant := @p175_l12
 
 end Lang.UndergraduateAlgebra.Chapter04

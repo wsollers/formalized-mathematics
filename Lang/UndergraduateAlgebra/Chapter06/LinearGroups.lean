@@ -1,3 +1,4 @@
+import Mathlib.GroupTheory.Commutator.Basic
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Eigenspace.Basic
@@ -78,5 +79,8 @@ theorem p268_l17 (X Y Z : Matrix n n K) :
   unfold p268_l04
   noncomm_ring
 abbrev CommutatorDerivation := @p268_l17
+
+theorem p254_l17 (G : Type*) [Group G] : (⁅(⊤ : Subgroup G), (⊤ : Subgroup G)⁆).Normal := inferInstance
+abbrev DerivedSubgroupNormal := @p254_l17
 
 end Lang.UndergraduateAlgebra.Chapter06

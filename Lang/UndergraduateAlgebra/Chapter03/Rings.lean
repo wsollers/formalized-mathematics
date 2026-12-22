@@ -113,4 +113,30 @@ theorem exercise_4_1 {D K L : Type*} [CommRing D] [IsDomain D] [Field K] [Field 
     fun _ h => (IsFractionRing.lift_unique hf h).symm⟩
 abbrev UniqueFractionFieldExtension := @exercise_4_1
 
+theorem p096_l04 {S : Type*} (f g : S → R) (x : S) :
+    (f + g) x = f x + g x ∧ (f * g) x = f x * g x := ⟨rfl, rfl⟩
+abbrev FunctionRingOperations := @p096_l04
+
+theorem p097_l13 (x y : R) : -x * y = -(x * y) := neg_mul x y
+abbrev NegateFirstFactor := @p097_l13
+
+theorem p097_l16 (x y : R) : -x * -y = x * y := neg_mul_neg x y
+abbrev NegateBothFactors := @p097_l16
+
+theorem p098_l19 (x y z : Rˣ) : (x * y) * z = x * (y * z) ∧ 1 * x = x ∧ x * 1 = x ∧
+    x⁻¹ * x = 1 ∧ x * x⁻¹ = 1 :=
+  ⟨mul_assoc x y z, one_mul x, mul_one x, inv_mul_cancel x, mul_inv_cancel x⟩
+abbrev UnitGroupLaws := @p098_l19
+
+theorem p098_l24 {K : Type*} [Field K] (x : K) : IsUnit x ↔ x ≠ 0 := isUnit_iff_ne_zero
+abbrev FieldUnits := @p098_l24
+
+theorem p106_l29 (R : Type*) [Ring R] (m n : ℤ) : ((m * n : ℤ) : R) = (m : R) * n := Int.cast_mul m n
+abbrev SignedIntegerProducts := @p106_l29
+
+theorem p114_l08 {D : Type*} [CommRing D] {a b c d x y z w : D}
+    (h : a * y = x * b) (k : c * w = z * d) : a * c * (y * w) = x * z * (b * d) := by
+  rw [mul_mul_mul_comm a c y w, h, k, mul_mul_mul_comm x b z d]
+abbrev FractionProductWellDefined := @p114_l08
+
 end Lang.UndergraduateAlgebra.Chapter03

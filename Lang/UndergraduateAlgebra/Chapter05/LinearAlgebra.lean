@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Module.Submodule.Equiv
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 import Mathlib.LinearAlgebra.Matrix.ToLin
@@ -133,5 +134,39 @@ abbrev AnnihilatingPolynomial := @theorem_9_1
 theorem theorem_9_7 {n : Type*} [Fintype n] [DecidableEq n] (A : Matrix n n K) :
     aeval A A.charpoly = 0 := Matrix.aeval_self_charpoly A
 abbrev CayleyHamilton := @theorem_9_7
+
+theorem p194_l38 {U : Type*} [AddCommGroup U] [Module K U] (f : V →ₗ[K] W) (g : W →ₗ[K] U) :
+    ∃ h : V →ₗ[K] U, ∀ x, h x = g (f x) := ⟨g.comp f, fun _ => rfl⟩
+abbrev LinearComposite := @p194_l38
+
+theorem p195_l17_ker (f : V →ₗ[K] W) : ∃ U : Submodule K V, ∀ x, x ∈ U ↔ f x = 0 :=
+  ⟨LinearMap.ker f, fun _ => LinearMap.mem_ker⟩
+abbrev KernelSubspace := @p195_l17_ker
+
+theorem p195_l17_range (f : V →ₗ[K] W) : ∃ U : Submodule K W, ∀ y, y ∈ U ↔ ∃ x, f x = y :=
+  ⟨LinearMap.range f, fun _ => LinearMap.mem_range⟩
+abbrev ImageSubspace := @p195_l17_range
+
+theorem p195_l21 (f : V →ₗ[K] W) : Function.Injective f ↔ LinearMap.ker f = ⊥ := LinearMap.ker_eq_bot.symm
+abbrev InjectiveExactlyZeroKernel := @p195_l21
+
+theorem p195_l29 (f : V →ₗ[K] W) (h : Function.Bijective f) :
+    ∃ g : W →ₗ[K] V, (∀ x, g (f x) = x) ∧ (∀ y, f (g y) = y) := by
+  let e := LinearEquiv.ofBijective f h
+  exact ⟨e.symm.toLinearMap, e.symm_apply_apply, e.apply_symm_apply⟩
+abbrev InverseIsLinear := @p195_l29
+
+theorem p196_l18 (f g : V →ₗ[K] W) (c : K) (v : V) :
+    (f + g) v = f v + g v ∧ (c • f) v = c • f v := ⟨rfl, rfl⟩
+abbrev LinearMapSpaceOperations := @p196_l18
+
+theorem p206_l25 {R M N : Type*} [Ring R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
+    (f : M →ₗ[R] N) : (∃ e : M ≃ₗ[R] N, e.toLinearMap = f) ↔ Function.Bijective f := by
+  constructor
+  · rintro ⟨e, rfl⟩
+    exact e.bijective
+  · intro h
+    exact ⟨LinearEquiv.ofBijective f h, rfl⟩
+abbrev ModuleIsomorphismCriterion := @p206_l25
 
 end Lang.UndergraduateAlgebra.Chapter05

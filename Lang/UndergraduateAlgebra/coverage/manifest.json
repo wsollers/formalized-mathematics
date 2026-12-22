@@ -2384,6 +2384,108 @@
     "status": "implemented"
   },
   {
+    "id": "p041_l13_bij",
+    "kind": "claim",
+    "pdf": [
+      41,
+      41
+    ],
+    "printed": [
+      "29",
+      "29"
+    ],
+    "lines": [
+      13,
+      24
+    ],
+    "summary": "Compositions of bijections are bijective.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": "p041_l13_bij",
+    "alias": "BijectiveComposite",
+    "mathlib": [
+      "Function.Bijective.comp"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p041_l13_inj",
+    "kind": "claim",
+    "pdf": [
+      41,
+      41
+    ],
+    "printed": [
+      "29",
+      "29"
+    ],
+    "lines": [
+      13,
+      16
+    ],
+    "summary": "Compositions of injections are injective.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": "p041_l13_inj",
+    "alias": "InjectiveComposite",
+    "mathlib": [
+      "Function.Injective.comp"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p041_l13_surj",
+    "kind": "exercise",
+    "pdf": [
+      41,
+      41
+    ],
+    "printed": [
+      "29",
+      "29"
+    ],
+    "lines": [
+      13,
+      24
+    ],
+    "summary": "Compositions of surjections are surjective.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": "p041_l13_surj",
+    "alias": "SurjectiveComposite",
+    "mathlib": [
+      "Function.Surjective.comp"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p041_l33",
+    "kind": "exercise",
+    "pdf": [
+      41,
+      41
+    ],
+    "printed": [
+      "29",
+      "29"
+    ],
+    "lines": [
+      33,
+      35
+    ],
+    "summary": "A left and a right inverse coincide; in particular two inverses coincide.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": "p041_l33",
+    "alias": "InverseUnique",
+    "mathlib": [
+      "Function.LeftInverse",
+      "Function.RightInverse",
+      "funext"
+    ],
+    "status": "implemented"
+  },
+  {
     "id": "p042_l06",
     "kind": "example",
     "pdf": [
@@ -2797,6 +2899,32 @@
     "issue": "Example p045_l19: homomorphisms: third multiplicative map. The example still needs its construction and verification."
   },
   {
+    "id": "p045_l23",
+    "kind": "exercise",
+    "pdf": [
+      45,
+      45
+    ],
+    "printed": [
+      "33",
+      "33"
+    ],
+    "lines": [
+      23,
+      29
+    ],
+    "summary": "A map into a product preserves multiplication precisely when all its coordinates do.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": "p045_l23",
+    "alias": "CoordinateHomomorphisms",
+    "mathlib": [
+      "funext",
+      "congrFun"
+    ],
+    "status": "implemented"
+  },
+  {
     "id": "p046_l04",
     "kind": "claim",
     "pdf": [
@@ -2843,6 +2971,32 @@
     "alias": "HomPreservesInverse",
     "mathlib": [
       "map_inv"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p046_l36",
+    "kind": "exercise",
+    "pdf": [
+      46,
+      46
+    ],
+    "printed": [
+      "34",
+      "34"
+    ],
+    "lines": [
+      36,
+      38
+    ],
+    "summary": "The fiber over the group identity is a subgroup.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": "p046_l36",
+    "alias": "KernelSubgroup",
+    "mathlib": [
+      "MonoidHom.ker",
+      "MonoidHom.mem_ker"
     ],
     "status": "implemented"
   },
@@ -2992,6 +3146,31 @@
     "mathlib": [],
     "status": "open",
     "issue": "Example p049_l32: homomorphisms: conjugation action. The example still needs its construction and verification."
+  },
+  {
+    "id": "p050_l08",
+    "kind": "exercise",
+    "pdf": [
+      50,
+      50
+    ],
+    "printed": [
+      "38",
+      "38"
+    ],
+    "lines": [
+      8,
+      12
+    ],
+    "summary": "The sums of members of two additive subgroups form their join.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": "p050_l08",
+    "alias": "SumOfSubgroups",
+    "mathlib": [
+      "AddSubgroup.mem_sup"
+    ],
+    "status": "implemented"
   },
   {
     "id": "chapter02_theorem_3_2",
@@ -3958,6 +4137,30 @@
     "mathlib": [],
     "status": "open",
     "issue": "Theorem 4 10: cosets and normality: solvability and normal series. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "p063_l13",
+    "kind": "exercise",
+    "pdf": [
+      63,
+      63
+    ],
+    "printed": [
+      "51",
+      "51"
+    ],
+    "lines": [
+      13,
+      15
+    ],
+    "summary": "Show that a commutative group with no proper nontrivial normal subgroup is trivial or cyclic of prime order, retaining the book’s convention on simplicity.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Show that a commutative group with no proper nontrivial normal subgroup is trivial or cyclic of prime order, retaining the book’s convention on simplicity."
   },
   {
     "id": "chapter02_exercise_4_1",
@@ -6721,6 +6924,32 @@
     "issue": "Exercise 7 12 b: finite abelian groups: Euler function identities (part b). A solution with the specified hypotheses and construction is outstanding."
   },
   {
+    "id": "p087_l12",
+    "kind": "exercise",
+    "pdf": [
+      87,
+      87
+    ],
+    "printed": [
+      "75",
+      "75"
+    ],
+    "lines": [
+      12,
+      15
+    ],
+    "summary": "Elements that fix the specified point form a subgroup.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": "p087_l12",
+    "alias": "IsotropySubgroup",
+    "mathlib": [
+      "MulAction.stabilizer",
+      "MulAction.mem_stabilizer_iff"
+    ],
+    "status": "implemented"
+  },
+  {
     "id": "p087_l16",
     "kind": "example",
     "pdf": [
@@ -7657,6 +7886,32 @@
     "issue": "Example p095_l19: rings and units: continuous functions. The example still needs its construction and verification."
   },
   {
+    "id": "p096_l04",
+    "kind": "exercise",
+    "pdf": [
+      96,
+      96
+    ],
+    "printed": [
+      "84",
+      "84"
+    ],
+    "lines": [
+      4,
+      10
+    ],
+    "summary": "The function ring has pointwise addition and multiplication.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": "p096_l04",
+    "alias": "FunctionRingOperations",
+    "mathlib": [
+      "Pi.add_apply",
+      "Pi.mul_apply"
+    ],
+    "status": "implemented"
+  },
+  {
     "id": "p096_l11",
     "kind": "example",
     "pdf": [
@@ -7679,6 +7934,56 @@
     "mathlib": [],
     "status": "open",
     "issue": "Example p096_l11: rings and units: endomorphism ring. The example still needs its construction and verification."
+  },
+  {
+    "id": "p097_l13",
+    "kind": "exercise",
+    "pdf": [
+      97,
+      97
+    ],
+    "printed": [
+      "85",
+      "85"
+    ],
+    "lines": [
+      13,
+      15
+    ],
+    "summary": "Negating the left factor negates the product, without commutativity.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": "p097_l13",
+    "alias": "NegateFirstFactor",
+    "mathlib": [
+      "neg_mul"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p097_l16",
+    "kind": "exercise",
+    "pdf": [
+      97,
+      97
+    ],
+    "printed": [
+      "85",
+      "85"
+    ],
+    "lines": [
+      16,
+      18
+    ],
+    "summary": "Negating both factors preserves the product in any ring.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": "p097_l16",
+    "alias": "NegateBothFactors",
+    "mathlib": [
+      "neg_mul_neg"
+    ],
+    "status": "implemented"
   },
   {
     "id": "p097_l37",
@@ -7775,6 +8080,61 @@
     "alias": "IntegerAndFieldDomains",
     "mathlib": [
       "IsDomain"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p098_l19",
+    "kind": "exercise",
+    "pdf": [
+      98,
+      98
+    ],
+    "printed": [
+      "86",
+      "86"
+    ],
+    "lines": [
+      19,
+      24
+    ],
+    "summary": "The units of a ring satisfy associativity, identity and inverse laws under multiplication.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": "p098_l19",
+    "alias": "UnitGroupLaws",
+    "mathlib": [
+      "Units",
+      "mul_assoc",
+      "one_mul",
+      "mul_one",
+      "inv_mul_cancel",
+      "mul_inv_cancel"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p098_l24",
+    "kind": "example",
+    "pdf": [
+      98,
+      98
+    ],
+    "printed": [
+      "86",
+      "86"
+    ],
+    "lines": [
+      24,
+      25
+    ],
+    "summary": "The units of a field are exactly its nonzero elements.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": "p098_l24",
+    "alias": "FieldUnits",
+    "mathlib": [
+      "isUnit_iff_ne_zero"
     ],
     "status": "implemented"
   },
@@ -8240,6 +8600,30 @@
     "issue": "Example p100_l29: ideals: product of left ideals. The example still needs its construction and verification."
   },
   {
+    "id": "p100_l33",
+    "kind": "exercise",
+    "pdf": [
+      100,
+      100
+    ],
+    "printed": [
+      "88",
+      "88"
+    ],
+    "lines": [
+      33,
+      33
+    ],
+    "summary": "Establish associativity of the finite-sum product of three left ideals over a possibly noncommutative ring.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Establish associativity of the finite-sum product of three left ideals over a possibly noncommutative ring."
+  },
+  {
     "id": "p100_l34",
     "kind": "example",
     "pdf": [
@@ -8262,6 +8646,126 @@
     "mathlib": [],
     "status": "open",
     "issue": "Example p100_l34: ideals: sum of left ideals. The example still needs its construction and verification."
+  },
+  {
+    "id": "p100_l37",
+    "kind": "exercise",
+    "pdf": [
+      100,
+      100
+    ],
+    "printed": [
+      "88",
+      "88"
+    ],
+    "lines": [
+      37,
+      39
+    ],
+    "summary": "Prove left distributivity of ideal products over the sum of two left ideals.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove left distributivity of ideal products over the sum of two left ideals."
+  },
+  {
+    "id": "p101_l04_right_product",
+    "kind": "exercise",
+    "pdf": [
+      101,
+      101
+    ],
+    "printed": [
+      "89",
+      "89"
+    ],
+    "lines": [
+      4,
+      5
+    ],
+    "summary": "Prove closure and associativity of the product of right ideals.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove closure and associativity of the product of right ideals."
+  },
+  {
+    "id": "p101_l04_right_sum",
+    "kind": "exercise",
+    "pdf": [
+      101,
+      101
+    ],
+    "printed": [
+      "89",
+      "89"
+    ],
+    "lines": [
+      4,
+      5
+    ],
+    "summary": "Check right-ideal sums and their distributivity with the product.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Check right-ideal sums and their distributivity with the product."
+  },
+  {
+    "id": "p101_l04_two_sided_product",
+    "kind": "exercise",
+    "pdf": [
+      101,
+      101
+    ],
+    "printed": [
+      "89",
+      "89"
+    ],
+    "lines": [
+      4,
+      5
+    ],
+    "summary": "Check closure and associativity of the product of two-sided ideals without a commutative-ring restriction.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Check closure and associativity of the product of two-sided ideals without a commutative-ring restriction."
+  },
+  {
+    "id": "p101_l04_two_sided_sum",
+    "kind": "exercise",
+    "pdf": [
+      101,
+      101
+    ],
+    "printed": [
+      "89",
+      "89"
+    ],
+    "lines": [
+      4,
+      5
+    ],
+    "summary": "Check the sum and distributive laws for two-sided ideals.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Check the sum and distributive laws for two-sided ideals."
   },
   {
     "id": "p101_l06",
@@ -8725,6 +9229,31 @@
     "mathlib": [],
     "status": "open",
     "issue": "Example p105_l36: ring homomorphisms: canonical map from integers. The example still needs its construction and verification."
+  },
+  {
+    "id": "p106_l29",
+    "kind": "exercise",
+    "pdf": [
+      106,
+      106
+    ],
+    "printed": [
+      "94",
+      "94"
+    ],
+    "lines": [
+      29,
+      31
+    ],
+    "summary": "The canonical map of the integers preserves products regardless of signs.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": "p106_l29",
+    "alias": "SignedIntegerProducts",
+    "mathlib": [
+      "Int.cast_mul"
+    ],
+    "status": "implemented"
   },
   {
     "id": "chapter03_theorem_3_2",
@@ -9771,6 +10300,31 @@
     "issue": "Reconstruct fraction equivalence and the well-defined addition and multiplication on classes."
   },
   {
+    "id": "p114_l08",
+    "kind": "exercise",
+    "pdf": [
+      114,
+      114
+    ],
+    "printed": [
+      "102",
+      "102"
+    ],
+    "lines": [
+      8,
+      11
+    ],
+    "summary": "Cross multiplication of equivalent numerators and denominators is preserved by products.",
+    "dependencies": [],
+    "file": "Chapter03/Rings.lean",
+    "declaration": "p114_l08",
+    "alias": "FractionProductWellDefined",
+    "mathlib": [
+      "mul_mul_mul_comm"
+    ],
+    "status": "implemented"
+  },
+  {
     "id": "p115_l14",
     "kind": "example",
     "pdf": [
@@ -9844,6 +10398,30 @@
     "mathlib": [],
     "status": "open",
     "issue": "Exercise 4 2: fields of fractions: automorphisms of a fraction field. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p119_l19",
+    "kind": "exercise",
+    "pdf": [
+      119,
+      119
+    ],
+    "printed": [
+      "107",
+      "107"
+    ],
+    "lines": [
+      19,
+      21
+    ],
+    "summary": "Relate the printed coefficient convolution to polynomial multiplication and verify the remaining commutative-ring axioms for that presentation.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Relate the printed coefficient convolution to polynomial multiplication and verify the remaining commutative-ring axioms for that presentation."
   },
   {
     "id": "p121_l24",
@@ -10951,6 +11529,31 @@
       "Polynomial.derivative_C_mul",
       "Polynomial.derivative_add",
       "Polynomial.derivative_mul"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p135_l37",
+    "kind": "exercise",
+    "pdf": [
+      135,
+      135
+    ],
+    "printed": [
+      "123",
+      "123"
+    ],
+    "lines": [
+      37,
+      39
+    ],
+    "summary": "The formal derivative of a power is the product of its exponent, the preceding power and the derivative.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "p135_l37",
+    "alias": "DerivativeOfPower",
+    "mathlib": [
+      "Polynomial.derivative_pow"
     ],
     "status": "implemented"
   },
@@ -13848,6 +14451,78 @@
     "issue": "Exercise 6 11: principal and factorial domains: quadratic square test. A solution with the specified hypotheses and construction is outstanding."
   },
   {
+    "id": "p165_l15",
+    "kind": "exercise",
+    "pdf": [
+      165,
+      165
+    ],
+    "printed": [
+      "153",
+      "153"
+    ],
+    "lines": [
+      15,
+      17
+    ],
+    "summary": "Show that the ideal generated by the two variables in the bivariate ring over a field is not principal.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Show that the ideal generated by the two variables in the bivariate ring over a field is not principal."
+  },
+  {
+    "id": "p165_l17",
+    "kind": "exercise",
+    "pdf": [
+      165,
+      165
+    ],
+    "printed": [
+      "153",
+      "153"
+    ],
+    "lines": [
+      17,
+      18
+    ],
+    "summary": "Show maximality of that ideal and identify its residue field with the coefficient field by evaluation at the origin.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Show maximality of that ideal and identify its residue field with the coefficient field by evaluation at the origin."
+  },
+  {
+    "id": "p165_l18",
+    "kind": "claim",
+    "pdf": [
+      165,
+      165
+    ],
+    "printed": [
+      "153",
+      "153"
+    ],
+    "lines": [
+      18,
+      19
+    ],
+    "summary": "Extend the origin-ideal computation to every finite number of variables.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Extend the origin-ideal computation to every finite number of variables."
+  },
+  {
     "id": "p166_l04",
     "kind": "example",
     "pdf": [
@@ -14114,6 +14789,30 @@
     "issue": "Exercise 7 6: multivariable polynomials: Chevalley theorem. A solution with the specified hypotheses and construction is outstanding."
   },
   {
+    "id": "p171_l20",
+    "kind": "exercise",
+    "pdf": [
+      171,
+      171
+    ],
+    "printed": [
+      "159",
+      "159"
+    ],
+    "lines": [
+      20,
+      21
+    ],
+    "summary": "Prove homogeneity of the elementary symmetric polynomial of each indicated degree in the variables.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove homogeneity of the elementary symmetric polynomial of each indicated degree in the variables."
+  },
+  {
     "id": "chapter04_theorem_8_1",
     "kind": "theorem",
     "pdf": [
@@ -14232,6 +14931,31 @@
     "mathlib": [],
     "status": "open",
     "issue": "Example p174_l20: symmetry: cubic discriminant. The example still needs its construction and verification."
+  },
+  {
+    "id": "p175_l12",
+    "kind": "exercise",
+    "pdf": [
+      175,
+      175
+    ],
+    "printed": [
+      "163",
+      "163"
+    ],
+    "lines": [
+      12,
+      23
+    ],
+    "summary": "For three roots summing to zero the squared Vandermonde equals the discriminant in the two remaining coefficients.",
+    "dependencies": [],
+    "file": "Chapter04/Polynomials.lean",
+    "declaration": "p175_l12",
+    "alias": "DepressedCubicDiscriminant",
+    "mathlib": [
+      "ring"
+    ],
+    "status": "implemented"
   },
   {
     "id": "chapter04_exercise_8_1",
@@ -14933,6 +15657,31 @@
     "issue": "Theorem 1 1: linear independence: basis selection. The claim has no proof in this chapter yet."
   },
   {
+    "id": "p194_l38",
+    "kind": "exercise",
+    "pdf": [
+      194,
+      194
+    ],
+    "printed": [
+      "182",
+      "182"
+    ],
+    "lines": [
+      38,
+      43
+    ],
+    "summary": "The composite of two linear maps again has a linear representative.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": "p194_l38",
+    "alias": "LinearComposite",
+    "mathlib": [
+      "LinearMap.comp"
+    ],
+    "status": "implemented"
+  },
+  {
     "id": "chapter05_theorem_1_2",
     "kind": "theorem",
     "pdf": [
@@ -14956,6 +15705,136 @@
       "Module.Basis.constr",
       "Module.Basis.constr_basis",
       "Module.Basis.ext"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p195_l17_ker",
+    "kind": "exercise",
+    "pdf": [
+      195,
+      195
+    ],
+    "printed": [
+      "183",
+      "183"
+    ],
+    "lines": [
+      17,
+      20
+    ],
+    "summary": "The zero fiber of a linear map is a subspace.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": "p195_l17_ker",
+    "alias": "KernelSubspace",
+    "mathlib": [
+      "LinearMap.ker",
+      "LinearMap.mem_ker"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p195_l17_range",
+    "kind": "exercise",
+    "pdf": [
+      195,
+      195
+    ],
+    "printed": [
+      "183",
+      "183"
+    ],
+    "lines": [
+      17,
+      20
+    ],
+    "summary": "The image of a linear map is a subspace.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": "p195_l17_range",
+    "alias": "ImageSubspace",
+    "mathlib": [
+      "LinearMap.range",
+      "LinearMap.mem_range"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p195_l21",
+    "kind": "claim",
+    "pdf": [
+      195,
+      195
+    ],
+    "printed": [
+      "183",
+      "183"
+    ],
+    "lines": [
+      21,
+      28
+    ],
+    "summary": "A linear map is injective exactly when its kernel is zero.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": "p195_l21",
+    "alias": "InjectiveExactlyZeroKernel",
+    "mathlib": [
+      "LinearMap.ker_eq_bot"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p195_l29",
+    "kind": "exercise",
+    "pdf": [
+      195,
+      196
+    ],
+    "printed": [
+      "183",
+      "184"
+    ],
+    "lines": [
+      29,
+      5
+    ],
+    "summary": "A bijective linear map has a linear two-sided inverse.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": "p195_l29",
+    "alias": "InverseIsLinear",
+    "mathlib": [
+      "LinearEquiv.ofBijective",
+      "LinearEquiv.symm_apply_apply",
+      "LinearEquiv.apply_symm_apply"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p196_l18",
+    "kind": "exercise",
+    "pdf": [
+      196,
+      196
+    ],
+    "printed": [
+      "184",
+      "184"
+    ],
+    "lines": [
+      18,
+      21
+    ],
+    "summary": "The linear-map space has pointwise addition and scalar multiplication.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": "p196_l18",
+    "alias": "LinearMapSpaceOperations",
+    "mathlib": [
+      "LinearMap.add_apply",
+      "LinearMap.smul_apply"
     ],
     "status": "implemented"
   },
@@ -16029,6 +16908,32 @@
     "mathlib": [],
     "status": "open",
     "issue": "Example p206_l17: modules: composition of linear maps. The example still needs its construction and verification."
+  },
+  {
+    "id": "p206_l25",
+    "kind": "exercise",
+    "pdf": [
+      206,
+      206
+    ],
+    "printed": [
+      "194",
+      "194"
+    ],
+    "lines": [
+      25,
+      29
+    ],
+    "summary": "Module isomorphisms are precisely the bijective module maps.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": "p206_l25",
+    "alias": "ModuleIsomorphismCriterion",
+    "mathlib": [
+      "LinearEquiv.ofBijective",
+      "LinearEquiv.bijective"
+    ],
+    "status": "implemented"
   },
   {
     "id": "p207_l15",
@@ -17301,6 +18206,78 @@
     "mathlib": [],
     "status": "open",
     "issue": "Exercise 6 2: free abelian groups: generators modulo torsion. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p222_l29",
+    "kind": "exercise",
+    "pdf": [
+      222,
+      222
+    ],
+    "printed": [
+      "210",
+      "210"
+    ],
+    "lines": [
+      29,
+      30
+    ],
+    "summary": "Produce a common nonzero annihilator for a finitely generated torsion module over a principal ideal domain.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Produce a common nonzero annihilator for a finitely generated torsion module over a principal ideal domain."
+  },
+  {
+    "id": "p222_l33",
+    "kind": "exercise",
+    "pdf": [
+      222,
+      222
+    ],
+    "printed": [
+      "210",
+      "210"
+    ],
+    "lines": [
+      33,
+      33
+    ],
+    "summary": "Show that the quotient by a prime element of the principal ideal domain is simple as a module.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Show that the quotient by a prime element of the principal ideal domain is simple as a module."
+  },
+  {
+    "id": "p222_l34",
+    "kind": "exercise",
+    "pdf": [
+      222,
+      222
+    ],
+    "printed": [
+      "210",
+      "210"
+    ],
+    "lines": [
+      34,
+      38
+    ],
+    "summary": "Construct the inverse to scalar multiplication by an element coprime to a fixed annihilator of the module.",
+    "dependencies": [],
+    "file": "Chapter05/LinearAlgebra.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Construct the inverse to scalar multiplication by an element coprime to a fixed annihilator of the module."
   },
   {
     "id": "chapter05_theorem_7_1",
@@ -20244,6 +21221,31 @@
     "issue": "Lemma 3 6: special linear groups: perfectness. The claim has no proof in this chapter yet."
   },
   {
+    "id": "p254_l17",
+    "kind": "exercise",
+    "pdf": [
+      254,
+      254
+    ],
+    "printed": [
+      "242",
+      "242"
+    ],
+    "lines": [
+      17,
+      18
+    ],
+    "summary": "The derived subgroup of an arbitrary group is normal.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": "p254_l17",
+    "alias": "DerivedSubgroupNormal",
+    "mathlib": [
+      "Subgroup.commutator_normal"
+    ],
+    "status": "implemented"
+  },
+  {
     "id": "chapter06_lemma_3_7",
     "kind": "lemma",
     "pdf": [
@@ -21184,6 +22186,30 @@
     "mathlib": [],
     "status": "open",
     "issue": "Theorem 6 2: conjugation: Weyl permutations. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "p269_l22",
+    "kind": "exercise",
+    "pdf": [
+      269,
+      269
+    ],
+    "printed": [
+      "257",
+      "257"
+    ],
+    "lines": [
+      22,
+      24
+    ],
+    "summary": "Check the rank-two Weyl group construction, distinguishing a permutation matrix from a determinant-one representative.",
+    "dependencies": [],
+    "file": "Chapter06/LinearGroups.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Check the rank-two Weyl group construction, distinguishing a permutation matrix from a determinant-one representative."
   },
   {
     "id": "chapter06_exercise_6_1",
@@ -22330,6 +23356,30 @@
     "issue": "Theorem 2 1: embeddings: extension to a simple field. The claim has no proof in this chapter yet."
   },
   {
+    "id": "p281_l23",
+    "kind": "exercise",
+    "pdf": [
+      281,
+      281
+    ],
+    "printed": [
+      "269",
+      "269"
+    ],
+    "lines": [
+      23,
+      25
+    ],
+    "summary": "Verify multiplicativity, injectivity and preservation of constants for evaluation at a conjugate root after well-definedness.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Verify multiplicativity, injectivity and preservation of constants for evaluation at a conjugate root after well-definedness."
+  },
+  {
     "id": "chapter07_theorem_2_2",
     "kind": "theorem",
     "pdf": [
@@ -23151,6 +24201,30 @@
     "issue": "Exercise 3 4: splitting fields: radical extension. A solution with the specified hypotheses and construction is outstanding."
   },
   {
+    "id": "p292_l19",
+    "kind": "theorem",
+    "pdf": [
+      292,
+      292
+    ],
+    "printed": [
+      "280",
+      "280"
+    ],
+    "lines": [
+      19,
+      23
+    ],
+    "summary": "Prove irreducibility of the binomial under the prime-divisor nonpower tests and the additional negative-four-times-fourth-power exception when four divides the exponent.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove irreducibility of the binomial under the prime-divisor nonpower tests and the additional negative-four-times-fourth-power exception when four divides the exponent."
+  },
+  {
     "id": "chapter07_exercise_3_5",
     "kind": "exercise",
     "pdf": [
@@ -23467,6 +24541,30 @@
       "Complex.isAlgClosed"
     ],
     "status": "implemented"
+  },
+  {
+    "id": "p299_l32",
+    "kind": "exercise",
+    "pdf": [
+      299,
+      299
+    ],
+    "printed": [
+      "287",
+      "287"
+    ],
+    "lines": [
+      32,
+      35
+    ],
+    "summary": "Produce the real and imaginary coordinates of a complex square root using only real square roots, including points on the real axis.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Produce the real and imaginary coordinates of a complex square root using only real square roots, including points on the real axis."
   },
   {
     "id": "chapter07_exercise_4_1",
@@ -26443,7 +27541,7 @@
   },
   {
     "id": "p327_l10",
-    "kind": "claim",
+    "kind": "exercise",
     "pdf": [
       327,
       327
@@ -26456,14 +27554,15 @@
       10,
       14
     ],
-    "summary": "Prove the order-of-sum formula under coprimality in additive notation.",
+    "summary": "The sum of elements with coprime additive orders has order the product.",
     "dependencies": [],
     "file": "Chapter08/FiniteFields.lean",
-    "declaration": null,
-    "alias": null,
-    "mathlib": [],
-    "status": "open",
-    "issue": "Prove the order-of-sum formula under coprimality in additive notation."
+    "declaration": "p327_l10",
+    "alias": "CoprimeAdditivePeriods",
+    "mathlib": [
+      "AddCommute.addOrderOf_add_eq_mul_addOrderOf_of_coprime"
+    ],
+    "status": "implemented"
   },
   {
     "id": "chapter08_lemma_3_2",
@@ -26684,6 +27783,31 @@
     "alias": "CyclotomicAutomorphisms",
     "mathlib": [
       "IsCyclotomicExtension.autEquivPow",
+      "Polynomial.cyclotomic.irreducible_rat"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p331_l18",
+    "kind": "exercise",
+    "pdf": [
+      331,
+      331
+    ],
+    "printed": [
+      "319",
+      "319"
+    ],
+    "lines": [
+      18,
+      20
+    ],
+    "summary": "Every positive-index cyclotomic polynomial is irreducible over the rationals.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": "p331_l18",
+    "alias": "RationalCyclotomicIrreducibility",
+    "mathlib": [
       "Polynomial.cyclotomic.irreducible_rat"
     ],
     "status": "implemented"
@@ -27239,6 +28363,54 @@
     "mathlib": [],
     "status": "open",
     "issue": "Claim p336_l14: further field theory: Galois representation attached to the discriminant form. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "p337_l21_group",
+    "kind": "exercise",
+    "pdf": [
+      337,
+      337
+    ],
+    "printed": [
+      "325",
+      "325"
+    ],
+    "lines": [
+      21,
+      23
+    ],
+    "summary": "Verify closure of Cauchy sequences under the group operations for the finite-index subgroup topology.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Verify closure of Cauchy sequences under the group operations for the finite-index subgroup topology."
+  },
+  {
+    "id": "p337_l21_normal",
+    "kind": "exercise",
+    "pdf": [
+      337,
+      337
+    ],
+    "printed": [
+      "325",
+      "325"
+    ],
+    "lines": [
+      21,
+      23
+    ],
+    "summary": "Prove that the sequences eventually lying in each finite-index subgroup form a normal subgroup of the Cauchy sequences.",
+    "dependencies": [],
+    "file": "Chapter08/FiniteFields.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove that the sequences eventually lying in each finite-index subgroup form a normal subgroup of the Cauchy sequences."
   },
   {
     "id": "p338_l05_ordering",
@@ -28831,6 +30003,157 @@
     "issue": "Example p363_l18: indexed families: real sequence. The example still needs its construction and verification."
   },
   {
+    "id": "p365_l07",
+    "kind": "claim",
+    "pdf": [
+      365,
+      365
+    ],
+    "printed": [
+      "353",
+      "353"
+    ],
+    "lines": [
+      7,
+      12
+    ],
+    "summary": "Cartesian product with a fixed set distributes over an indexed union.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "p365_l07",
+    "alias": "ProductOfIndexedUnion",
+    "mathlib": [
+      "Set.iUnion_prod_const"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p365_l13",
+    "kind": "claim",
+    "pdf": [
+      365,
+      365
+    ],
+    "printed": [
+      "353",
+      "353"
+    ],
+    "lines": [
+      13,
+      17
+    ],
+    "summary": "Products of pairwise disjoint sets with a fixed factor are still pairwise disjoint.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "p365_l13",
+    "alias": "DisjointProductFamily",
+    "mathlib": [
+      "Set.disjoint_left"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p365_l18",
+    "kind": "exercise",
+    "pdf": [
+      365,
+      365
+    ],
+    "printed": [
+      "353",
+      "353"
+    ],
+    "lines": [
+      18,
+      20
+    ],
+    "summary": "Cartesian product with a fixed set distributes over binary intersection.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "p365_l18",
+    "alias": "ProductOfIntersection",
+    "mathlib": [
+      "Set.inter_prod"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p365_l24",
+    "kind": "exercise",
+    "pdf": [
+      365,
+      365
+    ],
+    "printed": [
+      "353",
+      "353"
+    ],
+    "lines": [
+      24,
+      27
+    ],
+    "summary": "Complement interchanges unions and intersections.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "p365_l24",
+    "alias": "BinaryDeMorgan",
+    "mathlib": [
+      "compl_sup",
+      "compl_inf"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p365_l38_inter",
+    "kind": "exercise",
+    "pdf": [
+      365,
+      365
+    ],
+    "printed": [
+      "353",
+      "353"
+    ],
+    "lines": [
+      38,
+      40
+    ],
+    "summary": "The complement of an intersection is the union of the complements.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "p365_l38_inter",
+    "alias": "ComplementOfFamilyIntersection",
+    "mathlib": [
+      "Set.compl_iInter"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p365_l38_union",
+    "kind": "exercise",
+    "pdf": [
+      365,
+      365
+    ],
+    "printed": [
+      "353",
+      "353"
+    ],
+    "lines": [
+      38,
+      40
+    ],
+    "summary": "The complement of a union is the intersection of the complements.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": "p365_l38_union",
+    "alias": "ComplementOfFamilyUnion",
+    "mathlib": [
+      "Set.compl_iUnion"
+    ],
+    "status": "implemented"
+  },
+  {
     "id": "chapter10_exercise_1_1",
     "kind": "exercise",
     "pdf": [
@@ -29615,6 +30938,30 @@
       "Cardinal.mul_eq_self"
     ],
     "status": "implemented"
+  },
+  {
+    "id": "p377_l24",
+    "kind": "exercise",
+    "pdf": [
+      377,
+      377
+    ],
+    "printed": [
+      "365",
+      "365"
+    ],
+    "lines": [
+      24,
+      29
+    ],
+    "summary": "Show directly that the map obtained by gluing a chain of partial bijections to squares is injective on the union.",
+    "dependencies": [],
+    "file": "Chapter10/Sets.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Show directly that the map obtained by gluing a chain of partial bijections to squares is injective on the union."
   },
   {
     "id": "chapter10_corollary_3_11",

@@ -1,3 +1,5 @@
+import Mathlib.GroupTheory.GroupAction.Defs
+import Mathlib.Algebra.Group.Subgroup.Lattice
 import Mathlib.GroupTheory.Index
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
@@ -88,5 +90,41 @@ theorem exercise_5_2 (hp : Nat.Prime (Nat.card G)) : IsCyclic G := by
   letI : Fact (Nat.card G).Prime := ⟨hp⟩
   exact isCyclic_of_prime_card (p := Nat.card G) rfl
 abbrev PrimeOrderCyclic := @exercise_5_2
+
+theorem p041_l13_inj {S T U : Type*} {f : S → T} {g : T → U} (hf : Function.Injective f)
+    (hg : Function.Injective g) : Function.Injective (g ∘ f) := hg.comp hf
+abbrev InjectiveComposite := @p041_l13_inj
+
+theorem p041_l13_surj {S T U : Type*} {f : S → T} {g : T → U} (hf : Function.Surjective f)
+    (hg : Function.Surjective g) : Function.Surjective (g ∘ f) := hg.comp hf
+abbrev SurjectiveComposite := @p041_l13_surj
+
+theorem p041_l13_bij {S T U : Type*} {f : S → T} {g : T → U} (hf : Function.Bijective f)
+    (hg : Function.Bijective g) : Function.Bijective (g ∘ f) := hg.comp hf
+abbrev BijectiveComposite := @p041_l13_bij
+
+theorem p041_l33 {S T : Type*} {f : S → T} {g h : T → S} (hg : Function.LeftInverse g f)
+    (hh : Function.RightInverse h f) : g = h := by
+  funext x
+  exact (congrArg g (hh x)).symm.trans (hg (h x))
+abbrev InverseUnique := @p041_l33
+
+theorem p045_l23 {ι : Type*} {B : ι → Type*} [∀ i, Group (B i)] (f : G → (i : ι) → B i) :
+    (∀ x y, f (x * y) = f x * f y) ↔ ∀ i x y, f (x * y) i = f x i * f y i :=
+  ⟨fun h i x y => congrFun (h x y) i, fun h x y => funext fun i => h i x y⟩
+abbrev CoordinateHomomorphisms := @p045_l23
+
+theorem p046_l36 (f : G →* H) : ∃ K : Subgroup G, ∀ g, g ∈ K ↔ f g = 1 :=
+  ⟨f.ker, fun _ => MonoidHom.mem_ker⟩
+abbrev KernelSubgroup := @p046_l36
+
+theorem p050_l08 {A : Type*} [AddCommGroup A] (B C : AddSubgroup A) (a : A) :
+    a ∈ B ⊔ C ↔ ∃ b ∈ B, ∃ c ∈ C, b + c = a := AddSubgroup.mem_sup
+abbrev SumOfSubgroups := @p050_l08
+
+theorem p087_l12 (G : Type*) [Group G] {S : Type*} [MulAction G S] (a : S) :
+    ∃ H : Subgroup G, ∀ g, g ∈ H ↔ g • a = a :=
+  ⟨MulAction.stabilizer G a, fun _ => MulAction.mem_stabilizer_iff⟩
+abbrev IsotropySubgroup := @p087_l12
 
 end Lang.UndergraduateAlgebra.Chapter02
