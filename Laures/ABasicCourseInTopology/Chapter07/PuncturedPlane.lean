@@ -115,7 +115,8 @@ theorem quotientP : IsQuotientMap P := by
 lemma fibers (x y : S × ℝ) : B x = B y ↔ P x = P y := by
   rw [Subtype.ext_iff,Subtype.ext_iff,Prod.ext_iff]
   change (sphereLine 1 x.1 = sphereLine 1 y.1 ∧ x.2 • x.1.val = y.2 • y.1.val) ↔
-    encode x.1.val x.2 _ = encode y.1.val y.2 _
+    encode x.1.val x.2 (fun e => nz x.1 (congrArg Prod.fst e)) =
+      encode y.1.val y.2 (fun e => nz y.1 (congrArg Prod.fst e))
   simp only [sphereLine,mk_eq_mk_iff',equal]
   have sq (a : ℝ) (h : a • y.1.val = x.1.val) : a*a = 1 := by
     have n : |a| = 1 := by
@@ -160,7 +161,8 @@ theorem exercise_7_3_122_puncture (x : RealProjective 2) :
   obtain ⟨e,he⟩ := Strip.move x hole
   let h : {l : Lines // l ≠ x} ≃ₜ Chart := e.subtype fun l => by
     change l ≠ x ↔ e l ≠ hole
-    rw [← he,e.injective.eq_iff]
+    rw [← he]
+    exact (not_congr e.injective.eq_iff).symm
   exact ⟨h.trans Strip.chart.symm⟩
 abbrev PuncturedPlaneBundle := exercise_7_3_122_puncture
 
