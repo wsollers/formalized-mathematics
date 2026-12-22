@@ -103,7 +103,7 @@ abbrev CountableComponentsInInhabitedSpacesAreSingletons := @p213_l17_inhabited
 theorem p305_l65 (component : Component C) :
     Cᶜ = ⋃ D ∈ {D : Set X | Component D} \ {C}, D := by
   ext x
-  simp only [mem_iUnion, mem_sdiff, mem_setOf_eq, mem_singleton_iff, mem_compl_iff]
+  simp only [mem_iUnion, Set.mem_sdiff, mem_setOf_eq, mem_singleton_iff, mem_compl_iff]
   constructor
   · intro outside
     exact ⟨_, ⟨p213_l30 x, fun equal => outside (equal ▸ mem_connectedComponent)⟩,
