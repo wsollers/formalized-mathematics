@@ -14,6 +14,7 @@ is claimed for an open item. See [the ledger](coverage/manifest.json) and
 | 2 | 37–58 | [Residues](Chapter02/Residues.lean) | 9 | 1 | 118 |
 | 3 | 59–89 | [PolynomialRoots](Chapter03/PolynomialRoots.lean) | 6 | 1 | 166 |
 | 4 | 90–119 | [LocalFractions](Chapter04/LocalFractions.lean) | 5 | 1 | 90 |
-| **Total** | |  | 34 | 5 | 487 |
+| 5 | 120–139 | [IdealTheory](Chapter05/IdealTheory.lean) | 7 | 2 | 116 |
+| **Total** | |  | 41 | 7 | 603 |
 
-Next: chapter 5, PDF 120.
+Next: chapter 6, PDF 140.

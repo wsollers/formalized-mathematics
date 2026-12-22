@@ -24,3 +24,7 @@ Series and polynomials are distinct. `Polynomial.roots` records multiplicity. A 
 ## 4 · LocalFractions
 
 `Localization` works even with zero divisors; a third denominator must witness cross-product equality. `bernoulli` uses negative one half at index one, unlike `bernoulli'` in the Todd series. Formal-series identities are not replaced by analytic convergence results.
+
+## 5 · IdealTheory
+
+Ideal multiplication closure means membership in the ideal, not just the ambient ring. `IsNoetherianRing` packages finite generation in Mathlib. The statements about factorization separate the ambient integral domain from its unique-factorization instance. A commutative ring is not assumed nontrivial automatically.
