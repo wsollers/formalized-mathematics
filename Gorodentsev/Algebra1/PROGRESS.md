@@ -19,6 +19,7 @@ is claimed for an open item. See [the ledger](coverage/manifest.json) and
 | 7 | 172–188 | [Duality](Chapter07/Duality.lean) | 8 | 2 | 76 |
 | 8 | 189–220 | [MatrixProducts](Chapter08/MatrixProducts.lean) | 6 | 0 | 133 |
 | 9 | 221–244 | [Determinants](Chapter09/Determinants.lean) | 8 | 0 | 92 |
-| **Total** | |  | 69 | 11 | 1068 |
+| 10 | 245–268 | [EuclideanGeometry](Chapter10/EuclideanGeometry.lean) | 7 | 1 | 112 |
+| **Total** | |  | 76 | 12 | 1180 |
 
-Next: chapter 10, PDF 245.
+Next: chapter 11, PDF 269.

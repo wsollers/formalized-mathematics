@@ -44,3 +44,7 @@ Matrix dimensions may be any finite index types. Transposition reverses products
 ## 9 · Determinants
 
 Use `Matrix.det` over a commutative unital ring. The inverse formula assumes an invertible determinant, not merely a nonzero one. `aeval` uses scalar matrices for coefficients of the characteristic polynomial.
+
+## 10 · EuclideanGeometry
+
+Use the real inner product and its induced norm, not the sup norm on a product. A finite-dimensional summand admits orthogonal projection even in an incomplete ambient space. The projection characterizations remain distinct obligations.
