@@ -1,0 +1,33 @@
+{
+  "open": [
+    {"id":"theorem_3","pdf":[10,10],"lines":[5,6],"issue":"Iteration needs nesting of subsegments derived from II.4."},
+    {"id":"theorem_4","pdf":[10,10],"lines":[7,11],"issue":"Missing insertion and classification of all compatible enumerations."},
+    {"id":"theorem_5","pdf":[10,10],"lines":[13,17],"issue":"Need transitivity and exactly two nonempty classes from Pasch."},
+    {"id":"p011_l15","pdf":[11,11],"lines":[15,21],"issue":"Simplicity must distinguish shared endpoints from intersections of interiors."},
+    {"id":"theorem_6","pdf":[11,12],"lines":[24,5],"issue":"Missing polygonal paths on each side and the exterior-line conclusion."},
+    {"id":"theorem_7","pdf":[12,12],"lines":[7,14],"issue":"Need compatibility across transverse sections."},
+    {"id":"p014_l03","pdf":[14,14],"lines":[3,17],"issue":"Missing the two connected regions and characterization of the convex one."},
+    {"id":"p014_l18","pdf":[14,14],"lines":[18,30],"issue":"Need the angle interior and side predicate for transport."},
+    {"id":"p014_l31","pdf":[14,14],"lines":[31,33],"issue":"The general comparison is represented but the angle type is missing."},
+    {"id":"p015_l02","pdf":[15,15],"lines":[2,11],"issue":"Missing the triangle interpretation of an angle between two rays."},
+    {"id":"theorem_9","pdf":[15,15],"lines":[29,33],"issue":"Need the contradiction to unique segment placement."},
+    {"id":"p016_l06","pdf":[16,16],"lines":[6,17],"issue":"Need opposite rays and common-vertex incidence."},
+    {"id":"theorem_10","pdf":[16,16],"lines":[18,35],"issue":"Identify the transported endpoint by unique placement."},
+    {"id":"theorem_11","pdf":[17,17],"lines":[2,4],"issue":"Missing the auxiliary triangle and ray intersection argument."},
+    {"id":"theorem_12","pdf":[17,17],"lines":[6,22],"issue":"Construct the triangles on extended rays."},
+    {"id":"p017_l23","pdf":[17,17],"lines":[23,24],"issue":"Apply the supplement lemma twice."},
+    {"id":"theorem_13","pdf":[17,17],"lines":[25,30],"issue":"Need the opposite-side intersection and its transport."},
+    {"id":"theorem_14","pdf":[18,18],"lines":[16,21],"issue":"The relative sides of the intermediate ray appear unspecified; reflection can change the angle."},
+    {"id":"theorem_15","pdf":[18,19],"lines":[24,12],"issue":"Rule out strict interior placement of a copied right angle."},
+    {"id":"p019_l13","pdf":[19,19],"lines":[13,18],"issue":"Exchange the equal sides in IV.6."},
+    {"id":"theorem_16","pdf":[19,19],"lines":[19,21],"issue":"Resolve the intermediate ray condition first."},
+    {"id":"p019_l22","pdf":[19,19],"lines":[22,31],"issue":"Series alone do not compare angles or establish planarity."},
+    {"id":"theorem_17","pdf":[20,20],"lines":[2,6],"issue":"Construct the image and prove uniqueness."},
+    {"id":"theorem_18","pdf":[20,20],"lines":[7,17],"issue":"The printed test uses the augmented figure; reflection fixing the original plane can give two images. Need a formal countermodel."},
+    {"id":"theorem_19","pdf":[20,20],"lines":[20,23],"issue":"Need both implications for both pairs of angles."},
+    {"id":"theorem_20","pdf":[20,20],"lines":[24,24],"issue":"Need angle addition along the parallel through a vertex."},
+    {"id":"p020_l28","pdf":[20,20],"lines":[28,32],"issue":"Missing perpendicular bisector construction and both angle consequences."},
+    {"id":"p021_l16","pdf":[21,21],"lines":[16,20],"issue":"Needs structure-preserving embeddings of the five groups."},
+    {"id":"p021_l21","pdf":[21,21],"lines":[21,29],"issue":"The accumulation assertion needs infinitude; the representation argument is absent."}
+  ]
+}
