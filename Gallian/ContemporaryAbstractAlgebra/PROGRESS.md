@@ -33,5 +33,6 @@ last chapter of each block. Imports are collected in the book root.
 | 18 | [Divisibility in integral domains](Chapter18/PrimeElements.lean) | 337–357 | 10 | 4 | 83 |
 | 19 | [Vector spaces](Chapter19/BasesAndDimension.lean) | 360–366 | 10 | 7 | 31 |
 | 20 | [Extension fields](Chapter20/SplittingAndMultiplicity.lean) | 369–383 | 7 | 5 | 54 |
-Total: 241 | 65 | 1725 (implemented, referenced, open).
-Next: chapter 21, PDF 385.
+| 21 | [Algebraic extensions](Chapter21/DegreeAndAlgebraicity.lean) | 385–395 | 9 | 5 | 49 |
+Total: 250 | 70 | 1774 (implemented, referenced, open).
+Next: chapter 22, PDF 397.

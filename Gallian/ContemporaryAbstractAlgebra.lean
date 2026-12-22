@@ -19,3 +19,4 @@ import Gallian.ContemporaryAbstractAlgebra.Chapter17.Irreducibility
 import Gallian.ContemporaryAbstractAlgebra.Chapter18.PrimeElements
 import Gallian.ContemporaryAbstractAlgebra.Chapter19.BasesAndDimension
 import Gallian.ContemporaryAbstractAlgebra.Chapter20.SplittingAndMultiplicity
+import Gallian.ContemporaryAbstractAlgebra.Chapter21.DegreeAndAlgebraicity
