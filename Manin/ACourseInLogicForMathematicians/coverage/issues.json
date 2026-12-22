@@ -127,13 +127,28 @@
     {"id":"p100_l29","pdf":[100,100],"lines":[29,29],"issue":"Separate argument or syntax required: Quantum tautologies under the repeated label."},
     {"id":"p101_l32","pdf":[101,101],"lines":[32,32],"issue":"Separate argument or syntax required: Modular structures."},
     {"id":"p101_l47","pdf":[101,101],"lines":[47,47],"issue":"Separate argument or syntax required: Modular questions."},
-    {"id":"item_2_12_17","pdf":[102,102],"lines":[27,27],"issue":"Not formalized here: orthohelium symmetries."}
+    {"id":"item_2_12_17","pdf":[102,102],"lines":[27,27],"issue":"Not formalized here: orthohelium symmetries."},
+    {"id":"item_A_1","pdf":[103,103],"lines":[22,22],"issue":"Not formalized here: naive comprehension and the restrictions needed."},
+    {"id":"item_A_2","pdf":[103,103],"lines":[33,33],"issue":"Not formalized here: separation of classes from sets."},
+    {"id":"item_A_3","pdf":[104,104],"lines":[8,8],"issue":"Not formalized here: explicit early stages."},
+    {"id":"item_A_4","pdf":[104,104],"lines":[37,37],"issue":"Not formalized here: well orders and segments."},
+    {"id":"item_A_5","pdf":[105,105],"lines":[14,14],"issue":"Not formalized here: well-order comparison."},
+    {"id":"item_A_7","pdf":[106,106],"lines":[14,14],"issue":"Not formalized here: existence and uniqueness of ordinal representatives."},
+    {"id":"item_A_8","pdf":[106,106],"lines":[43,43],"issue":"Not formalized here: natural and limit ordinal examples."},
+    {"id":"item_A_9","pdf":[107,107],"lines":[12,12],"issue":"Not formalized here: induction from union closure."},
+    {"id":"item_A_10","pdf":[107,107],"lines":[21,21],"issue":"Not formalized here: set-valued transfinite recursion."},
+    {"id":"item_A_11","pdf":[107,107],"lines":[33,33],"issue":"Not formalized here: initial ordinal convention."},
+    {"id":"item_A_15","pdf":[108,108],"lines":[33,33],"issue":"Not formalized here: remaining closure operations."},
+    {"id":"item_A_16","pdf":[108,108],"lines":[37,37],"issue":"Not formalized here: relations, functions, families as sets."},
+    {"id":"item_A_17","pdf":[109,109],"lines":[36,36],"issue":"Not formalized here: ascending direction contradicted by finite stages; see the descending correction.","correction":"item_A_17_corrected"},
+    {"id":"item_A_18","pdf":[110,110],"lines":[3,3],"issue":"Not formalized here: link to the axioms of set theory."}
   ],
   "excluded": [
     {"pdf":[1,16],"reason":"Front matter, orientation and navigation; not counted as chapter results."},
     {"pdf":[384,389],"reason":"Reading list, index and any notation or axiom recap; cross-references are not new results."},
     {"pdf":[189,189],"reason":"Part divider."},
     {"pdf":[243,243],"reason":"Part divider."},
-    {"pdf":[336,336],"reason":"Part divider."}
+    {"pdf":[336,336],"reason":"Part divider."},
+    {"pdf":[110,117],"lines":[26,33],"reason":"Closing essay on truth and cognition, beginning after Appendix paragraph 18. Historical and philosophical prose, not treated as a new formal calculus."}
   ]
 }

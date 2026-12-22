@@ -26,3 +26,11 @@ calculus. SELF is a separate syntax with arbitrary finite symbol strings
 as payloads; the diagonal witnesses are evaluated using the recursive
 naming rule, not a truth predicate assumed to exist. PDF 100 repeats the
 label 12.6 where the surrounding numbering suggests 12.16; use a page ID.
+
+## AppendixA · The von Neumann universe
+
+The universe is a class, represented by the predicate of belonging to a
+stage. Ordinals as pure sets are distinguished from their `Ordinal`
+indices. Paragraph 17 literally displays an ascending chain; foundation
+excludes descending chains only. The correction uses that direction,
+without claiming that every finite chain must end in the empty set.
