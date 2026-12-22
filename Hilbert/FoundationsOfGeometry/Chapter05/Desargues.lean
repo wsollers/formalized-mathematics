@@ -110,7 +110,7 @@ theorem p070_l07 (u v w r x y z scale : D) (nonzero : scale ≠ 0) :
   have factor : scale*u*x + scale*v*y + scale*w*z + scale*r =
       scale * (u*x + v*y + w*z + r) := by simp only [mul_add, mul_assoc]
   rw [factor]
-  simp only [mul_eq_zero, nonzero, false_or]
+  simp only [ne_eq, mul_eq_zero, nonzero, false_or]
 abbrev LeftScalingPreservesPlane := @p070_l07
 
 theorem p072_l08 (u v r x y : D) :
