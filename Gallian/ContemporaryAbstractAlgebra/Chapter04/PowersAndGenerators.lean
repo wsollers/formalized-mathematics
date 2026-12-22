@@ -29,7 +29,7 @@ theorem p089_l18 (x : G) : Nat.card (Subgroup.zpowers x) = orderOf x := by
 abbrev CardinalityOfGeneratedGroup := @p089_l18
 
 theorem p090_l32 (x : G) (k : ℕ) (hk : 0 < k) :
-    orderOf (x ^ k) = orderOf x / Nat.gcd (orderOf x) k := orderOf_pow' hk.ne'
+    orderOf (x ^ k) = orderOf x / Nat.gcd (orderOf x) k := orderOf_pow' x hk.ne'
 abbrev OrderOfPower := @p090_l32
 
 theorem p091_l09 [Finite G] [IsCyclic G] (x : G) : orderOf x ∣ Nat.card G := orderOf_dvd_natCard x
@@ -57,20 +57,19 @@ abbrev CountElementsOfOrder := @theorem_4_4
 
 theorem exercise_4_8_a (a : G) (ha : orderOf a = 15) :
     orderOf (a ^ 3) = 5 ∧ orderOf (a ^ 6) = 5 ∧ orderOf (a ^ 9) = 5 ∧ orderOf (a ^ 12) = 5 := by
-  simp only [orderOf_pow' (n := 3) (by decide), orderOf_pow' (n := 6) (by decide), orderOf_pow' (n := 9) (by decide), orderOf_pow' (n := 12) (by decide), ha]
-  decide
+  simp only [orderOf_pow' a (n := 3) (by decide), orderOf_pow' a (n := 6) (by decide),
+    orderOf_pow' a (n := 9) (by decide), orderOf_pow' a (n := 12) (by decide), ha] <;> decide
 abbrev OrderFifteenPowersA := @exercise_4_8_a
 
 theorem exercise_4_8_b (a : G) (ha : orderOf a = 15) :
     orderOf (a ^ 5) = 3 ∧ orderOf (a ^ 10) = 3 := by
-  simp only [orderOf_pow' (n := 5) (by decide), orderOf_pow' (n := 10) (by decide), ha]
-  decide
+  simp only [orderOf_pow' a (n := 5) (by decide), orderOf_pow' a (n := 10) (by decide), ha] <;> decide
 abbrev OrderFifteenPowersB := @exercise_4_8_b
 
 theorem exercise_4_8_c (a : G) (ha : orderOf a = 15) :
     orderOf (a ^ 2) = 15 ∧ orderOf (a ^ 4) = 15 ∧ orderOf (a ^ 8) = 15 ∧ orderOf (a ^ 14) = 15 := by
-  simp only [orderOf_pow' (n := 2) (by decide), orderOf_pow' (n := 4) (by decide), orderOf_pow' (n := 8) (by decide), orderOf_pow' (n := 14) (by decide), ha]
-  decide
+  simp only [orderOf_pow' a (n := 2) (by decide), orderOf_pow' a (n := 4) (by decide),
+    orderOf_pow' a (n := 8) (by decide), orderOf_pow' a (n := 14) (by decide), ha] <;> decide
 abbrev OrderFifteenPowersC := @exercise_4_8_c
 
 theorem exercise_4_11 (a : G) : Subgroup.zpowers a⁻¹ = Subgroup.zpowers a := by rw [Subgroup.zpowers_inv]
@@ -93,11 +92,11 @@ abbrev CommonExponent := @exercise_4_31
 theorem supplement_4_8 (a b : G) : (∃ x, x * a * x = b) ↔ ∃ c, a * b = c ^ 2 := by
   constructor
   · rintro ⟨x, rfl⟩
-    exact ⟨a * x, by group⟩
+    exact ⟨a * x, by simp only [pow_two, mul_assoc]⟩
   · rintro ⟨c, h⟩
     refine ⟨a⁻¹ * c, ?_⟩
     apply mul_left_cancel (a := a)
-    rw [h]
+    rw [h, pow_two]
     group
 abbrev SandwichEquation := @supplement_4_8
 

@@ -43,7 +43,7 @@ theorem theorem_18_4 (δ : D → ℕ) (h : p346_l29 δ) (I : Ideal D) :
   classical
   by_cases hn : ∃ n : ℕ, ∃ a ∈ I, a ≠ (0 : D) ∧ δ a = n
   · obtain ⟨b, hb, hne, hδ⟩ := Nat.find_spec hn
-    refine ⟨b, le_antisymm ?_ (Ideal.span_singleton_le_iff_mem.mpr hb)⟩
+    refine ⟨b, le_antisymm ?_ ((Ideal.span_singleton_le_iff_mem I).mpr hb)⟩
     intro a ha
     obtain ⟨q, r, he, hr⟩ := h.2 a b hne
     have hri : r ∈ I := by
@@ -55,7 +55,7 @@ theorem theorem_18_4 (δ : D → ℕ) (h : p346_l29 δ) (I : Ideal D) :
       rw [hδ] at hlt
       exact not_lt_of_ge hmin hlt
     exact Ideal.mem_span_singleton.mpr ⟨q, by rw [he, hz, add_zero]⟩
-  · refine ⟨0, le_antisymm ?_ (Ideal.span_singleton_le_iff_mem.mpr I.zero_mem)⟩
+  · refine ⟨0, le_antisymm ?_ ((Ideal.span_singleton_le_iff_mem I).mpr I.zero_mem)⟩
     intro a ha
     have hz : a = 0 := by
       by_contra hne

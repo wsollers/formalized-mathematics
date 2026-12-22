@@ -51,9 +51,9 @@ abbrev CosineDoublingMembership := @exercise_23_7
 theorem p411_l07 (hπ : Transcendental ℚ Real.pi) (s : ℝ) (hs : IsAlgebraic ℚ s) : s ^ 2 ≠ Real.pi := by
   intro he
   have h : s ∈ algebraicClosure ℚ ℝ := mem_algebraicClosure_iff.mpr hs
-  have hsq := (algebraicClosure ℚ ℝ).pow_mem h 2
-  rw [he] at hsq
-  exact hπ (mem_algebraicClosure_iff.mp hsq)
+  apply hπ
+  rw [← he]
+  exact mem_algebraicClosure_iff.mp ((algebraicClosure ℚ ℝ).pow_mem h 2)
 abbrev TranscendenceObstructsSquaring := @p411_l07
 
 theorem supplement_23_5 {E : Type*} [Field E] [CharZero E] (a : E) (h : a ^ 2 + a + 1 = 0) :

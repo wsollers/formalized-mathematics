@@ -1,5 +1,6 @@
 import Mathlib.RingTheory.NonUnitalSubring.Defs
 import Mathlib.Algebra.Ring.Pi
+import Mathlib.Data.Finite.Defs
 
 noncomputable section
 namespace Gallian.ContemporaryAbstractAlgebra.Chapter12
@@ -44,9 +45,9 @@ abbrev SubringTest := @theorem_12_3
 theorem example_12_8 : (∃ T : NonUnitalSubring R, (T : Set R) = {0}) ∧
     ∃ T : NonUnitalSubring R, (T : Set R) = Set.univ := by
   constructor
-  · apply theorem_12_3 _ ⟨0, rfl⟩
+  · apply theorem_12_3 ({0} : Set R) ⟨0, rfl⟩
     simp
-  · apply theorem_12_3 _ ⟨0, Set.mem_univ _⟩
+  · apply theorem_12_3 (Set.univ : Set R) ⟨0, Set.mem_univ _⟩
     simp
 abbrev TrivialAndWholeSubrings := @example_12_8
 

@@ -16,7 +16,7 @@ theorem example_15_1 (n : ℕ) (_hn : 0 < n) :
 abbrev ReductionOntoResidues := @example_15_1
 
 theorem p298_l23 {R S : Type*} [NonUnitalRing R] [NonUnitalRing S] (f : NonUnitalRingHom R S)
-    (r : R) (n : ℕ) : f (n • r) = n • f r := map_nsmul f r n
+    (r : R) (n : ℕ) : f (n • r) = n • f r := map_nsmul f n r
 abbrev MultiplesPreserved := @p298_l23
 
 theorem p298_l28 {R S : Type*} [NonUnitalCommRing R] [NonUnitalRing S]

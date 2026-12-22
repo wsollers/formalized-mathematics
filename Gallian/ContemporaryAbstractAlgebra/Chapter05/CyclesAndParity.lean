@@ -37,7 +37,7 @@ abbrev TranspositionDecomposition := @theorem_5_4
 
 theorem theorem_5_5 (l m : List (Perm A)) (hl : ∀ g ∈ l, IsSwap g)
     (hm : ∀ g ∈ m, IsSwap g) (h : l.prod = m.prod) : (-1 : ℤˣ) ^ l.length = (-1) ^ m.length := by
-  rw [← sign_prod_list_swap hl, ← sign_prod_list_swap hm, h]
+  exact (sign_prod_list_swap hl).symm.trans ((congrArg sign h).trans (sign_prod_list_swap hm))
 abbrev ParityIndependentOfSwapList := @theorem_5_5
 
 def p120_l19 (σ : Perm A) : Prop := sign σ = 1

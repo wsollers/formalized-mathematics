@@ -25,6 +25,7 @@ abbrev NecklaceAverage := @p506_l05
 
 theorem p506_l10 : Fintype.card (Fin 6 → Fin 3) = 729 := by
   rw [Fintype.card_fun, Fintype.card_fin, Fintype.card_fin]
+  decide
 abbrev UnrestrictedEdgeColorings := @p506_l10
 
 theorem p508_l03 : (3 ^ 6 + 8 * 3 ^ 2 + 3 * 3 ^ 4) / 12 = 87 := by decide

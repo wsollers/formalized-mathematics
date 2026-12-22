@@ -22,7 +22,7 @@ abbrev OneStepSubgroupTest := @theorem_3_1
 
 theorem example_3_4 (A : Type*) [CommGroup A] :
     ∃ H : Subgroup A, (H : Set A) = {x | x ^ 2 = 1} := by
-  apply theorem_3_1 _ ⟨1, one_pow 2⟩
+  apply theorem_3_1 {x : A | x ^ 2 = 1} ⟨1, one_pow 2⟩
   intro x hx y hy
   change x ^ 2 = 1 at hx
   change y ^ 2 = 1 at hy
@@ -32,9 +32,9 @@ abbrev InvolutionsWithIdentity := @example_3_4
 
 theorem example_3_5 (A : Type*) [CommGroup A] :
     ∃ H : Subgroup A, (H : Set A) = Set.range (fun x : A => x ^ 2) := by
-  apply theorem_3_1 _ ⟨1, 1, one_pow 2⟩
+  apply theorem_3_1 (Set.range (fun x : A => x ^ 2)) ⟨1, 1, one_pow 2⟩
   rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩
-  exact ⟨x * y⁻¹, by rw [mul_pow, inv_pow]⟩
+  exact ⟨x * y⁻¹, by simp only [mul_pow, inv_pow]⟩
 abbrev SquaresSubgroup := @example_3_5
 
 theorem theorem_3_2 (S : Set G) (hs : S.Nonempty)
@@ -45,7 +45,7 @@ abbrev TwoStepSubgroupTest := @theorem_3_2
 
 theorem theorem_3_3 (S : Set G) (hs : S.Nonempty) (hf : S.Finite)
     (hm : ∀ a ∈ S, ∀ b ∈ S, a * b ∈ S) : ∃ H : Subgroup G, (H : Set G) = S := by
-  letI : Finite S := hf.finite_toSet
+  letI : Finite S := hf
   have onto (a : G) (ha : a ∈ S) (b : G) (hb : b ∈ S) : ∃ x ∈ S, a * x = b := by
     let f : S → S := fun x => ⟨a * x.1, hm a ha x.1 x.2⟩
     have hi : Function.Injective f := by

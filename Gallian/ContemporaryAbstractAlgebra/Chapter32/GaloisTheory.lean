@@ -30,7 +30,7 @@ abbrev AutomorphismComposition := @p561_l13
 
 theorem p562_l06 (σ : E ≃+* E) (x : E) (hx : x ^ 2 = 2) : σ x = x ∨ σ x = -x := by
   apply sq_eq_sq_iff_eq_or_eq_neg.mp
-  simpa [hx] using congrArg σ hx
+  rw [← map_pow, hx, map_ofNat]
 abbrev ImagesOfSquareRootsOfTwo := @p562_l06
 
 theorem theorem_32_1 (f : F[X]) [IsSplittingField F E f] (hF : CharZero F ∨ Finite F) :

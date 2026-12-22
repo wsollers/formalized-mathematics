@@ -66,7 +66,7 @@ theorem exercise_28_1  : Nonempty (p479_l10.range ≃* Multiplicative (ℤ × ZM
     · simpa using congrArg Prod.fst h
     · have cases₂ : ∀ t : ZMod 2, t = 0 ∨ t = 1 := by decide
       rcases cases₂ a.toAdd.2 with ha | ha <;> rcases cases₂ b.toAdd.2 with hb | hb <;>
-        norm_num [ha, hb] at h ⊢
+        norm_num [ha, hb] at h <;> simp [ha, hb]
   exact ⟨(MonoidHom.ofInjective hi).symm⟩
 abbrev SixthFriezeDirectProduct := @exercise_28_1
 

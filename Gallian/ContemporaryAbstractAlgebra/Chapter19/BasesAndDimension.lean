@@ -57,7 +57,7 @@ theorem exercise_19_2 (s : Set V) (hne : s.Nonempty) (ha : ∀ x ∈ s, ∀ y �
   exact ⟨{ carrier := s
            zero_mem' := by simpa using hm 0 x hx
            add_mem' := fun hu hv => ha _ hu _ hv
-           smul_mem' := fun a hu => hm a _ hu }, rfl⟩
+           smul_mem' := fun a u hu => hm a u hu }, rfl⟩
 abbrev SubspaceCriterion := @exercise_19_2
 
 theorem exercise_19_20 [FiniteDimensional F V] (U : Submodule F V) (h : U ≠ ⊤) :
