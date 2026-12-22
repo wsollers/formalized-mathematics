@@ -23,5 +23,6 @@ last chapter of each block. Imports are collected in the book root.
 | 8 | [External direct products](Chapter08/ProductGroups.lean) | 170–192 | 8 | 1 | 141 |
 | 9 | [Normal subgroups and factor groups](Chapter09/Normality.lean) | 193–213 | 11 | 1 | 100 |
 | 10 | [Group homomorphisms](Chapter10/KernelsAndImages.lean) | 215–231 | 9 | 2 | 83 |
-Total: 152 | 36 | 936 (implemented, referenced, open).
-Next: chapter 11, PDF 233.
+| 11 | [Finite abelian groups](Chapter11/CyclicFactors.lean) | 233–248 | 4 | 0 | 104 |
+Total: 156 | 36 | 1040 (implemented, referenced, open).
+Next: chapter 12, PDF 252.
