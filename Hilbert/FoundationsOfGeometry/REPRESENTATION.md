@@ -20,3 +20,14 @@ uniqueness clause by fixing a plane and a line in it. The abstract comparison
 law `CommonOriginal` applies separately to segments and angles. In
 `ArchimedeanStepping` the sequence starts at the original point, index zero.
 The maximality condition in the French-edition note is not assumed.
+
+## II. Coordinate models
+
+The domain in §9 is the intersection of real subfields closed under the
+extra square root. Radius factorization requires an absolute value for a
+negative first coordinate and a separate zero case. In §10 the chord
+calculation proves failure of parallel uniqueness, not the validity of all
+remaining laws. In §11 the arguments of `ShearedLength` are coordinate
+differences. The two dot products are ordinary Euclidean ones, not those
+of the sheared metric. In §12 eventual comparison is on representatives;
+no field structure on all real functions is claimed.

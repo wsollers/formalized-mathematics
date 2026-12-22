@@ -28,6 +28,18 @@
     {"id":"theorem_20","pdf":[20,20],"lines":[24,24],"issue":"Need angle addition along the parallel through a vertex."},
     {"id":"p020_l28","pdf":[20,20],"lines":[28,32],"issue":"Missing perpendicular bisector construction and both angle consequences."},
     {"id":"p021_l16","pdf":[21,21],"lines":[16,20],"issue":"Needs structure-preserving embeddings of the five groups."},
-    {"id":"p021_l21","pdf":[21,21],"lines":[21,29],"issue":"The accumulation assertion needs infinitude; the representation argument is absent."}
+    {"id":"p021_l21","pdf":[21,21],"lines":[21,29],"issue":"The accumulation assertion needs infinitude; the representation argument is absent."},
+    {"id":"p022_l05","pdf":[22,22],"lines":[5,9],"issue":"The interpretation of all five groups is not complete."},
+    {"id":"p022_l22","pdf":[22,22],"lines":[22,34],"issue":"The full model needs line normalization, uniqueness and the crossing argument."},
+    {"id":"p023_l22","pdf":[23,23],"lines":[22,30],"issue":"It fails at minus one and zero; at a zero first coordinate the quotient also needs separate treatment.","counterexample":"p023_l22_counterexample","correction":"p023_l22_corrected"},
+    {"id":"p023_l31","pdf":[23,23],"lines":[31,40],"issue":"Need countability, spatial extension, angle placement and Archimedean stepping."},
+    {"id":"p024_l08","pdf":[24,24],"lines":[8,13],"issue":"No separating model for each individual law is supplied here."},
+    {"id":"p024_l14","pdf":[24,24],"lines":[14,29],"issue":"Requires the transported alternate angle and supplementary-angle comparison."},
+    {"id":"p024_l30_model","pdf":[24,25],"lines":[30,5],"issue":"The chord witness does not construct the transformation group and prove all other laws.","partial":"p024_l30"},
+    {"id":"p025_l23","pdf":[25,25],"lines":[23,24],"issue":"The segment transport and full interpretation remain."},
+    {"id":"p026_l35","pdf":[26,26],"lines":[35,35],"issue":"The example refutes full SAS; IV.6 itself requires a separate angle witness."},
+    {"id":"p026_l41","pdf":[26,27],"lines":[41,13],"issue":"One needs germs, exclusion of the zero germ and control of zeros and poles."},
+    {"id":"p027_l23","pdf":[27,27],"lines":[23,24],"issue":"The ordered field of germs is not constructed."},
+    {"id":"p027_l31","pdf":[27,27],"lines":[31,46],"issue":"Need the plane model and interpretation of all remaining groups."}
   ]
 }

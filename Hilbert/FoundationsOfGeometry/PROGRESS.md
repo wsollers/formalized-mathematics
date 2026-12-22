@@ -8,6 +8,7 @@ Only the Actions run at the corresponding commit checks elaboration.
 | Part | Implemented | Referenced | Open |
 |---|---:|---:|---:|
 | Chapter01 | 34 | 0 | 29 |
-| Total | 34 | 0 | 29 |
+| Chapter02 | 15 | 0 | 12 |
+| Total | 49 | 0 | 41 |
 
-Last recorded PDF page: 21. See [source map](SOURCE.md) for part boundaries.
+Last recorded PDF page: 27. See [source map](SOURCE.md) for part boundaries.
