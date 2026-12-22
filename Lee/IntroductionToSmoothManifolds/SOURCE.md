@@ -27,3 +27,4 @@ private renders, not every page. No claim of exhaustive item-level review.
 | 5 Submanifolds | 116–142 | 98–124 |
 | 6 Sard's Theorem | 143–167 | 125–149 |
 | 7 Lie Groups | 168–191 | 150–173 |
+| 8 Vector Fields | 192–222 | 174–204 |

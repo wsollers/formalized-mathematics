@@ -63,3 +63,9 @@ Multiplicative notation `1`, `x⁻¹` and `x * y` is used throughout. The
 division criterion assumes only the ambient smooth atlas and group data.
 The two required structure fields are proved separately by composition.
 
+## 8 Vector Fields
+
+The real bracket is `⁅x, y⁆`. A Lie subalgebra is a linear subspace closed
+under the bracket. Exercise 8.34 uses the actual kernel and range submodules
+of the underlying linear map; no finite-dimensional hypothesis is needed.
+
