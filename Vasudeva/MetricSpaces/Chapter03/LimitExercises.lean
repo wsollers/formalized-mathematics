@@ -58,6 +58,7 @@ theorem p156_l53 :
     have product := ((hasDerivAt_id' x).div ((hasDerivAt_id' x).const_add 1) positive.ne').mul
       (hasDerivAt_sin x)
     apply product.congr_deriv
+    simp only [Pi.div_apply]
     field_simp <;> ring
 abbrev SineRatioMonotonicity := p156_l53
 
@@ -71,7 +72,8 @@ theorem exercise_3_8_20 :
   refine (theorem_3_6_12 finite (terms := terms) ?_).1
   intro n x
   have lower := x.property.1
-  rw [terms, abs_pow]
+  unfold terms
+  rw [abs_pow]
   apply pow_le_pow_left₀ (abs_nonneg _)
   rw [abs_mul, abs_of_nonneg (by positivity : 0 ≤ x.val/(1+x.val))]
   exact (mul_le_of_le_one_right (by positivity) (abs_sin_le_one _)).trans
