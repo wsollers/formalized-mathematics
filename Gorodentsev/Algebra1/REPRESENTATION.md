@@ -36,3 +36,7 @@ Unital scalar actions are `Module`; `Module.rank` is cardinal-valued, while dime
 ## 7 · Duality
 
 Use the algebraic dual `Module.Dual`, not the continuous dual. `dualCoannihilator` takes a subset of the dual back to the original space without confusing it with the double dual. The matrix size uses finite index types.
+
+## 8 · MatrixProducts
+
+Matrix dimensions may be any finite index types. Transposition reverses products over a field; multiplication retains factor order in the noncommutative chapter section. Uniqueness of a putative multiplicative identity does not require the ambient ring to have one.
