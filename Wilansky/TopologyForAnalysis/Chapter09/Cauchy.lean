@@ -162,7 +162,7 @@ abbrev CompactMemberGivesLimit := @lemma_9_1_3
 
 theorem problem_9_1_2 {F G : Filter X} [G.NeBot] (small : Cauchy F) (finer : G ≤ F)
     {x : X} (limit : G ≤ 𝓝 x) : F ≤ 𝓝 x :=
-  le_nhds_of_cauchy_adhp small (NeBot.of_le (le_inf limit finer))
+  le_nhds_of_cauchy_adhp small (neBot_of_le (le_inf limit finer))
 abbrev CauchyFilterInheritsRefinementLimit := @problem_9_1_2
 
 theorem problem_9_1_3 {terms : ℕ → X} (small : CauchySeq terms)
