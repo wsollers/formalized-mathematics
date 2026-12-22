@@ -1,8 +1,8 @@
 # Ordered Sets — first pass
 
-Through Chapter 10, PDF 287. **Not verified.** No Lean, Lake or local build was run. Only CI can establish elaboration and compilation. This is a partial formalization; the source inventory is not a claim that every exercise, proof or prose statement has been resolved.
+Through Chapter 11, PDF 304. **Not verified.** No Lean, Lake or local build was run. Only CI can establish elaboration and compilation. This is a partial formalization; the source inventory is not a claim that every exercise, proof or prose statement has been resolved.
 
-1,472 indexed rows: 239 implemented (uncompiled definitions and proof scripts), 74 referenced, 1,159 open. There are 287 distinct source declarations, including 127 theorem scripts, each with a direct readable alias. Multiple rows can refer to the same declaration. Of 646 exercise and subpart rows, 606 are open.
+1,551 indexed rows: 249 implemented (uncompiled definitions and proof scripts), 75 referenced, 1,227 open. There are 298 distinct source declarations, including 133 theorem scripts, each with a direct readable alias. Multiple rows can refer to the same declaration. Of 676 exercise and subpart rows, 635 are open.
 
 | Ch. | PDF | Decls. | Implemented | Referenced | Open | Included | Major gaps |
 |---|---|---:|---:|---:|---:|---|---|
@@ -16,7 +16,8 @@ Through Chapter 10, PDF 287. **Not verified.** No Lean, Lake or local build was 
 | 8 | 210–237 | 33 | 27 | 7 | 133 | Lattice fixed points and density of principal cuts | Davis converse, completion structure and representation |
 | 9 | 238–264 | 23 | 22 | 5 | 113 | Face lattices, simplicial maps and realizations | Deletion criteria, affine extensions and acyclicity |
 | 10 | 265–287 | 14 | 13 | 3 | 104 | Order extensions, realizers and dimension | Extension counts, extremal dimension bounds and critical pairs |
+| 11 | 288–304 | 11 | 10 | 1 | 68 | Interval representations and nested filters | Converse representation, collapsibility and reconstruction |
 
 [Manifest](coverage/manifest.json) · [Open items and exclusions](coverage/issues.json) · [Model choices](REPRESENTATION.md) · [Source coordinates](SOURCE.md)
 
-Next source pass: Chapter 11, PDF 288.
+Next source pass: Chapter 12, PDF 305.
