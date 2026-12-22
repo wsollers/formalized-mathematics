@@ -28,3 +28,7 @@ Prime hypotheses are `Fact p.Prime`. The book’s p-groups are finite; Mathlib�
 ## V · DomainsAndPolynomials
 
 A domain has both `CommRing` and `IsDomain`. UFD and PID hypotheses add `UniqueFactorizationMonoid` and `IsPrincipalIdealRing`. Root counts use a multiset, not a set. In the low-degree criterion the lower bound rules out constants and the zero polynomial. The natural-number direction of the two-squares statement uses nonnegative representatives; the converse and transport to the integer formulation remain separate.
+
+## VI · MatricesAndBases
+
+A basis can be indexed by a subtype of the vector space, with its inclusion as the vector family. Matrices use arbitrary finite row and column types, so the zero-size case is not excluded. Row rank is column rank of the transpose. The adjoint in the cofactor formula is the adjugate, not a Hilbert space adjoint. A finite presentation concerns generators and relations, not finite cardinality.
