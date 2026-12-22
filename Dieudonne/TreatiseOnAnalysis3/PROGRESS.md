@@ -11,3 +11,4 @@ contain multiple unseparated items. Counts are not percentages of the text.
 |---|---:|---:|---:|---:|---|
 | Chapter16 · Differential manifolds | 19–247 | 49 | 16 | 606 | `p019_l01_scope` |
 | Chapter17 · Distributions and differential operators | 248–364 | 32 | 10 | 268 | `p248_l01_scope` |
+| Appendix · Multilinear algebra | 365–395 | 41 | 6 | 56 | `p365_l01_scope` |

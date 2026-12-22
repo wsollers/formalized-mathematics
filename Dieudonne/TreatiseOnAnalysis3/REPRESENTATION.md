@@ -35,3 +35,15 @@ Convolution on point masses and separated products records the actual test
 values without assuming general convolution exists. Exterior differentiation
 uses Mathlib's alternating sum on vector spaces. Connections use covariant
 derivatives (section, point, direction); the geometric equivalence is open.
+
+## Appendix · Multilinear algebra
+
+The appendix continues the earlier volume at A.8. `Module`, `Module.Dual`,
+`TensorProduct` and `TensorPower` keep the commutative base ring explicit;
+annihilator dimension and double-perpendicular claims use fields. Dual maps
+reverse composition. Exterior multiplication uses the quotient construction,
+not an unproved identification with alternating tensors. Interior multiplication
+is the transpose of **right** multiplication on the full algebra dual. The
+symmetric algebra is also a quotient. Identities valid without rational scalars
+are proved over general commutative rings. For A.18 the Leibniz equation is
+kept separate from linearity, and its commutator proof needs no associativity.

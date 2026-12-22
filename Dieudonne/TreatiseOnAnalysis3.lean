@@ -10,3 +10,7 @@ import Dieudonne.TreatiseOnAnalysis3.Chapter17.Distributions
 import Dieudonne.TreatiseOnAnalysis3.Chapter17.Products
 import Dieudonne.TreatiseOnAnalysis3.Chapter17.Operators
 import Dieudonne.TreatiseOnAnalysis3.Chapter17.Connections
+import Dieudonne.TreatiseOnAnalysis3.Appendix.Duality
+import Dieudonne.TreatiseOnAnalysis3.Appendix.Tensors
+import Dieudonne.TreatiseOnAnalysis3.Appendix.Exterior
+import Dieudonne.TreatiseOnAnalysis3.Appendix.Derivations
