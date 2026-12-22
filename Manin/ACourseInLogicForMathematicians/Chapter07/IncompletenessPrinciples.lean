@@ -19,7 +19,7 @@ private theorem translate_trans {S : Type} {N M K : S → ℕ}
     (h : item_7_1_2_trans N M) (k : item_7_1_2_trans M K) : item_7_1_2_trans N K := by
   obtain ⟨f, hf, ef⟩ := h
   obtain ⟨g, hg, eg⟩ := k
-  exact ⟨fun n => g (f n), hg.comp hf, fun x => by rw [ef, eg]⟩
+  exact ⟨g ∘ f, hg.comp hf, fun x => (congrArg g (ef x)).trans (eg x)⟩
 
 theorem item_7_1_3_a (S : Type) : Equivalence (item_7_1_2_eq (S := S)) := by
   constructor

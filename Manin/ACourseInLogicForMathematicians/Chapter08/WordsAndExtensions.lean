@@ -29,9 +29,9 @@ theorem item_8_1_1_unit : (1 : FreeGroup ℕ).toWord = [] := FreeGroup.toWord_on
 abbrev EmptyWordIdentity := @item_8_1_1_unit
 
 theorem item_8_1_1_free {G : Type} [Group G] (s : ℕ → G) : ∃! f : FreeGroup ℕ →* G, ∀ n, f (.of n) = s n := by
-  refine ⟨FreeGroup.lift s, fun n => FreeGroup.lift_apply_of s, ?_⟩
+  refine ⟨FreeGroup.lift s, fun _ => FreeGroup.lift_apply_of, ?_⟩
   intro f hf
-  exact FreeGroup.ext_hom _ _ (fun n => (hf n).trans (FreeGroup.lift_apply_of s).symm)
+  exact FreeGroup.ext_hom _ _ (fun n => (hf n).trans FreeGroup.lift_apply_of.symm)
 abbrev FreeGenerators := @item_8_1_1_free
 
 def item_8_1_1_code (s : ℕ × Bool) := if s.2 then 2*s.1+1 else 2*s.1
@@ -86,7 +86,7 @@ theorem item_8_2_5_rel {G : Type} [Group G] {A B : Subgroup G} (φ : A ≃* B) (
 abbrev StableLetterRelation := @item_8_2_5_rel
 
 theorem item_8_2_6_a {G : Type} [Group G] {A B : Subgroup G} (φ : A ≃* B) :
-    Function.Injective (HNNExtension.of : G →* item_8_2_5 φ) := HNNExtension.of_injective
+    Function.Injective (HNNExtension.of : G →* item_8_2_5 φ) := HNNExtension.of_injective φ
 abbrev BaseGroupEmbedding := @item_8_2_6_a
 
 def item_8_4_1_a {G : Type} [Group G] (H : Subgroup G) :=

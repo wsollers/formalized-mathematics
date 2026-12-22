@@ -66,10 +66,12 @@ abbrev GodelRemainderGraph := @item_6_3_2
 abbrev item_6_5_2 {a : ℕ} (ha : 1 < a) (n : ℕ) := (Pell.xn ha n, Pell.yn ha n)
 abbrev PellCoordinates := @item_6_5_2
 
+open scoped Dioph in
 theorem item_6_5_3 : Dioph {v : Vector3 ℕ 3 | ∃ h : 1 < v &0, Pell.yn h (v &1) = v &2} := by
-  have h := Dioph.vec_ex1_dioph 3
-    (Dioph.pell_dioph.reindex_dioph (Fin2 4) [&1, &2, &0, &3])
-  exact Dioph.ext h (fun v => ⟨fun ⟨_, ha, _, hy⟩ => ⟨ha, hy⟩,
+  have projected : Dioph {v : Vector3 ℕ 3 | ∃ x, ∃ h : 1 < v &0,
+      Pell.xn h (v &1) = x ∧ Pell.yn h (v &1) = v &2} :=
+    Dioph.vec_ex1_dioph 3 (Dioph.pell_dioph.reindex_dioph (Fin2 4) [&1, &2, &0, &3])
+  exact Dioph.ext projected (fun v => ⟨fun ⟨_, ha, _, hy⟩ => ⟨ha, hy⟩,
     fun ⟨ha, hy⟩ => ⟨Pell.xn ha (v &1), ha, rfl, hy⟩⟩)
 abbrev PellOrdinateGraph := @item_6_5_3
 

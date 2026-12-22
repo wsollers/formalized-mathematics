@@ -26,7 +26,7 @@ def item_3_1_5 : Prop := (2 ^ ℵ₀ : Cardinal.{0}) = ℵ₁
 abbrev ContinuumHypothesis := @item_3_1_5
 
 def item_3_1_5_gch : Prop := ∀ a : Cardinal.{u}, ℵ₀ ≤ a → 2^a = Order.succ a
-abbrev GeneralizedContinuumHypothesis := @item_3_1_5_gch
+abbrev GeneralizedContinuumHypothesis := @item_3_1_5_gch.{u}
 
 theorem p125_l16 (a b : B) : a ≤ b ↔ a ⊓ b = a := inf_eq_left.symm
 abbrev BooleanValueOrder := @p125_l16
