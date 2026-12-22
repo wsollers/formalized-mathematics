@@ -69,7 +69,7 @@ lemma stokesCube (a : Form H k) (p : Param M (k+1)) :
     (-1 : ℝ)^i.val • a.val (k+1) p x (i.removeNth (axes (k+1)))
   have hd (i : Fin (k+1)) := (paramDerivative a p).continuousAlternatingMap_apply_const
     (i.removeNth (axes (k+1)))
-  have hf (i) : Differentiable ℝ (f i) := (hd i).const_smul _
+  have hf (i) : Differentiable ℝ (f i) := (hd i).const_smul ((-1 : ℝ)^i.val)
   have hdiv (x : Domain (k+1)) :
       (Exterior H k a).val (k+1) p x (axes (k+1)) =
         ∑ i : Fin (k+1), fderiv ℝ (f i) x (Pi.single i 1) := by

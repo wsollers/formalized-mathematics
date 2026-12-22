@@ -30,9 +30,16 @@ lemma same_change {f : unitInterval → ℂ} {L M : C(unitInterval, ℂ)}
     rw [exp_add,exp_sub,hL,hL,← hM,← hM,div_mul_cancel₀ _ (exp_ne_zero _)]
   exact sub_eq_iff_eq_add.mpr (congrFun he 1)
 
+private lemma liftIntervalLog (f : C(unitInterval, ℂ)) (hf : ∀ t, f t ≠ 0) :
+    ∃ L : C(unitInterval, ℂ), ∀ t, exp (L t) = f t := by
+  have intervalConvex : Convex ℝ unitInterval := convex_Icc 0 1
+  letI : ContractibleSpace unitInterval := intervalConvex.contractibleSpace ⟨0,le_rfl,zero_le_one⟩
+  letI : LocallyPathConnectedSpace unitInterval := intervalConvex.locallyPathConnectedSpace
+  exact Chapter01.lift_log 0 f f.continuous hf
+
 theorem p230_l22 (f : C(unitInterval, ℂ)) (hf : ∀ t, f t ≠ 0) (h : f 0 = f 1) :
     ∃! k, Turns f k := by
-  obtain ⟨L,hL⟩ := Chapter01.lift_log 0 f f.continuous hf
+  obtain ⟨L,hL⟩ := liftIntervalLog f hf
   obtain ⟨k,hk⟩ := exp_eq_exp_iff_exists_int.mp ((hL 1).trans (h.symm.trans (hL 0).symm))
   have he : L 1 - L 0 = k * period := by rw [hk]; unfold period; ring
   refine ⟨k,⟨h,L,hL,he⟩,?_⟩
@@ -66,7 +73,8 @@ lemma turns_conj {f : unitInterval → ℂ} {k : ℤ} (h : Turns f k) :
     fun t => by change exp (conj (L t)) = _; rw [exp_conj,hL],?_⟩
   change conj (L 1) - conj (L 0) = _
   rw [← map_sub,hk]
-  simp [period]
+  have conjugateTwo : conj (2 : ℂ) = 2 := by rw [← one_add_one_eq_two,map_add,map_one]
+  simp [period,conjugateTwo]
 
 theorem figure_11_7 : Turns (fun t => conj (loop t)) (-1) := turns_conj figure_11_6
 abbrev NegativeReflectedTurn := figure_11_7
@@ -75,7 +83,9 @@ lemma turns_sq {f : unitInterval → ℂ} {k : ℤ} (h : Turns f k) :
     Turns (fun t => f t ^ 2) (2*k) := by
   obtain ⟨he,L,hL,hk⟩ := h
   refine ⟨congrArg (fun z => z^2) he,⟨fun t => L t + L t,by fun_prop⟩,?_,?_⟩
-  · intro t; change exp (L t + L t) = _; rw [exp_add,hL,sq]
+  · intro t
+    change exp (L t + L t) = f t ^ 2
+    rw [exp_add,hL,sq]
   · change L 1 + L 1 - (L 0 + L 0) = _
     push_cast; linear_combination 2 * hk
 
@@ -109,7 +119,8 @@ abbrev Edge := {γ : C(unitInterval,ℂ) // ∀ t, v (γ t) ≠ 0}
 lemma edge_lift (a : Edge v) :
     ∃ k : ℤ, ∃ L : C(unitInterval,ℂ), (∀ t, exp (L t) = v (a.val t)) ∧
       L 1 - L 0 = log (v (a.val 1)) - log (v (a.val 0)) + k * period := by
-  obtain ⟨L,hL⟩ := Chapter01.lift_log 0 (v.comp a.val) (v.comp a.val).continuous a.property
+  obtain ⟨L,hL⟩ := liftIntervalLog (v.comp a.val) a.property
+  simp only [ContinuousMap.comp_apply] at hL
   have e : exp (L 1 - L 0) = exp (log (v (a.val 1)) - log (v (a.val 0))) := by
     rw [exp_sub,exp_sub,hL,hL,exp_log (a.property _),exp_log (a.property _)] <;> rfl
   obtain ⟨k,hk⟩ := exp_eq_exp_iff_exists_int.mp e
@@ -153,10 +164,17 @@ lemma patch_zero (c : Chain (Edge v)) (hc : Patch v c) : windingChain v c = 0 :=
   let L (a : Edge v) : C(unitInterval,ℂ) :=
     if ha : a ∈ c.support then ⟨φ ∘ a.val,(hφ a ha).1⟩ else
       (edge_lift v a).choose_spec.choose
+  have liftOnSupport (a : Edge v) (ha : a ∈ c.support) (t : unitInterval) :
+      L a t = φ (a.val t) := by
+    unfold L
+    rw [dif_pos ha] <;> rfl
   have hL (a : Edge v) (t : unitInterval) : exp (L a t) = v (a.val t) := by
     by_cases ha : a ∈ c.support
-    · simpa [L,ha] using (hφ a ha).2 t
-    · simpa [L,ha] using (edge_lift v a).choose_spec.choose_spec.1 t
+    · rw [liftOnSupport a ha]
+      exact (hφ a ha).2 t
+    · unfold L
+      rw [dif_neg ha]
+      exact (edge_lift v a).choose_spec.choose_spec.1 t
   have e : angleChanges v L c = (ExtendCells φ).comp (edgeEnds v) c := by
     conv_lhs => rw [← Finsupp.sum_single c]
     conv_rhs => rw [← Finsupp.sum_single c]
@@ -164,7 +182,7 @@ lemma patch_zero (c : Chain (Edge v)) (hc : Patch v c) : windingChain v c = 0 :=
     refine Finset.sum_congr rfl fun a ha => ?_
     rw [show Finsupp.single a (c a) = (c a) • atom a by simp [atom,Finsupp.smul_single],
       map_smul,map_smul]
-    simp [angleChanges,edgeEnds,ExtendCells,L,ha]
+    simp [angleChanges,edgeEnds,ExtendCells,liftOnSupport a ha]
   rw [p234_l04_cycle v c h L hL,LinearMap.comp_apply,h,map_zero] at e
   change (windingChain v c : ℂ) * period = 0 at e
   exact_mod_cast (mul_eq_zero.mp e).resolve_right period_ne
