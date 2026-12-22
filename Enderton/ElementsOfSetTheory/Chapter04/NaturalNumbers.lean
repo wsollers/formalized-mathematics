@@ -87,6 +87,7 @@ abbrev TransitiveSuccessor := @exercise_4_2
 
 theorem theorem_4F {x : ZFSet} (hx : p078_l26 x) : x.IsTransitive := by
   obtain ⟨n, rfl⟩ := exists_numeral hx
+  clear hx
   induction n with
   | zero => exact isTransitive_empty
   | succ n ih => exact exercise_4_2 ih
@@ -134,7 +135,7 @@ theorem p083_l40 {A : Type*} (a : A) (f : A → A) : ∃! h : ℕ → A, h 0 = a
   funext n
   induction n with
   | zero => exact h
-  | succ n ih => rw [h', ih]; rfl
+  | succ n ih => rw [h', ih]
 abbrev RecursionOnNaturals := @p083_l40
 
 theorem theorem_4H {A : Type*} (e : A) (s : A → A) (nz : ∀ x, s x ≠ e) (inj : Function.Injective s)
