@@ -23,6 +23,7 @@ abbrev WeakenedIntersectionCondition := problem_2_6_112_hint
 
 theorem problem_2_6_112 (t : TopologicalSpace (Fin 4)) :
     ¬ IsTopologicalBasis (t := t) threeCandidates := by
+  letI := t
   intro basis
   obtain ⟨W,member,inside,included⟩ := basis.exists_subset_inter
     {0,1,2} (by simp [threeCandidates]) {1,2,3} (by simp [threeCandidates]) 2 (by simp)

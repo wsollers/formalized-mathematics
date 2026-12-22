@@ -18,17 +18,19 @@ def productBoundary (conserves : definition_1_6_2 e) (S : Set (∀ i, X i)) :=
   Boundary S
 
 def productClosure (conserves : definition_1_6_2 e) (S : Set (∀ i, X i)) :=
-  letI := conserves.1.toSpace
+  letI := conserves.1.toSpace.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
   closure S
 
 theorem productEdge (a : ∀ i, X i) (S : Set (∀ i, X i)) :
     a ∈ productBoundary conserves S ↔
       (∀ ε : ℝ, 0 < ε → ∃ y ∈ S, e a y < ε) ∧
       (∀ ε : ℝ, 0 < ε → ∃ y ∈ Sᶜ, e a y < ε) := by
-  letI := conserves.1.toSpace
+  letI productMetric := conserves.1.toSpace.toPseudoMetricSpace
+  letI := productMetric.toUniformSpace.toTopologicalSpace
   change a ∈ frontier S ↔ _
-  rw [frontier_eq_closure_inter_closure, mem_inter_iff, Metric.mem_closure_iff,
-    Metric.mem_closure_iff]
+  rw [frontier_eq_closure_inter_closure, mem_inter_iff]
+  exact and_congr (Metric.mem_closure_iff (a := a) (s := S))
+    (Metric.mem_closure_iff (a := a) (s := Sᶜ))
 
 include indices factors
 
@@ -50,13 +52,14 @@ theorem exercise_3_11_lift (limit : a ∈ productClosure conserves S) (i : ι)
     (edge : a i ∈ Boundary (projection S i)) : a ∈ productBoundary conserves S := by
   apply (productEdge conserves a S).mpr
   constructor
-  · letI := conserves.1.toSpace
+  · letI := conserves.1.toSpace.toPseudoMetricSpace
     exact (Metric.mem_closure_iff (s := S) (a := a)).mp limit
   intro ε positive
   rw [Boundary, frontier_eq_closure_inter_closure] at edge
   obtain ⟨t, outside, close⟩ := Metric.mem_closure_iff.mp edge.2 ε positive
   obtain ⟨onto, preserves⟩ := theorem_1_6_4 conserves i a
   obtain ⟨y, coordinate⟩ := onto t
+  change y.val i = t at coordinate
   let base : Slice i a := ⟨a, fun _ _ => rfl⟩
   refine ⟨y.val, fun inside => outside ⟨y.val, inside, coordinate⟩, ?_⟩
   change e base.val y.val < ε

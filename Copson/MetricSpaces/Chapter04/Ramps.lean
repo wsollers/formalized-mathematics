@@ -86,8 +86,12 @@ theorem p064_l14 (left : a < center) (right : center < b) :
           Ramp a b center n point ≤ 1 by linarith)) (show 0 ≤ 1 +
           (Ramp a b center m point - Ramp a b center n point) by linarith)]
       _ = width := by simp
-  apply (sq_lt_sq₀ (Real.sqrt_nonneg _) positive.le).mp
-  rw [integratedSquare, ← intervalIntegral.integral_add_adjacent_intervals
+  have nonnegative : 0 ≤ RootIntegratedSquare ordered (Ramp a b center m) (Ramp a b center n) :=
+    Real.sqrt_nonneg _
+  apply (sq_lt_sq₀ nonnegative positive.le).mp
+  rw [integratedSquare]
+  change (∫ t in a..b, error t) < ε ^ 2
+  rw [← intervalIntegral.integral_add_adjacent_intervals
     (integrable a center) (integrable center b), before, zero_add,
     ← intervalIntegral.integral_add_adjacent_intervals (integrable center (center + width))
       (integrable (center + width) b), after, add_zero]
@@ -114,7 +118,7 @@ private lemma plateauLimit {ordered : a ≤ b} {terms : ℕ → C(Icc a b, ℝ)}
   have continuous : Continuous error :=
     (continuous_const.sub (limit.continuous.comp continuous_projIcc)).pow 2
   exact (intervalIntegral.integral_pos strict continuous.continuousOn (fun _ _ => sq_nonneg _)
-    ⟨t, member, sq_pos_of_ne_zero (sub_ne_zero.mpr different.symm)⟩).ne' zero
+    ⟨t, member, sq_pos_of_ne_zero (sub_ne_zero.mpr (Ne.symm different))⟩).ne' zero
 
 theorem p064_l21 (left : a < center) (right : center < b) (limit : C(Icc a b, ℝ))
     (converges : Tendsto (fun n => RootIntegratedSquare (left.trans right).le

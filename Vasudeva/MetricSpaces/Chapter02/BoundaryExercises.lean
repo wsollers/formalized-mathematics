@@ -120,6 +120,7 @@ theorem exercise_2_5_22_basis :
     letI := Chapter01.exercise_1_6_7_b.space
     definition_2_3_4 detourBasis := by
   letI := Chapter01.exercise_1_6_7_b.space
+  letI := Chapter01.exercise_1_6_7_b.space.toPseudoMetricSpace
   have origin (r : ℝ) : ball (0 : ℝ) r = detourBall 0 r := rfl
   have window (r : ℝ) : ball (0 : ℝ) (2*r) = Ioo (-r) r := by
     rw [origin, exercise_2_5_22_origin, Real.ball_eq_Ioo]

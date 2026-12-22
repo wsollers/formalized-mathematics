@@ -37,8 +37,9 @@ abbrev ProgressionBaseConditions := problem_2_6_110_a
 
 def arithmeticTopology := generateFrom progressions
 
-theorem problem_2_6_110_b : IsTopologicalBasis (t := arithmeticTopology) progressions :=
-  ⟨problem_2_6_110_a.2,problem_2_6_110_a.1,rfl⟩
+theorem problem_2_6_110_b : IsTopologicalBasis (t := arithmeticTopology) progressions := by
+  letI := arithmeticTopology
+  exact ⟨problem_2_6_110_a.2, problem_2_6_110_a.1, rfl⟩
 abbrev ArithmeticProgressionBasis := problem_2_6_110_b
 
 theorem problem_2_6_110_hint (a d : ℤ) (nonzero : d ≠ 0) :

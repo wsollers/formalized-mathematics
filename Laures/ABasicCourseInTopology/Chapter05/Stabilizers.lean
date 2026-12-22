@@ -14,7 +14,8 @@ def blocks (P : Submodule K (Coord K n)) (A : IsoOn P) (B : IsoOn Pᗮ) : Rigid 
   let e := WithLp.linearEquiv 2 K (P × Pᗮ)
   let L := e.trans ((A.toLinearEquiv.prodCongr B.toLinearEquiv).trans e.symm)
   let T : WithLp 2 (P × Pᗮ) ≃ₗᵢ[K] WithLp 2 (P × Pᗮ) :=
-    { L with norm_map' := fun x => by
+    { toLinearEquiv := L
+      norm_map' := fun x => by
         rw [← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _), WithLp.prod_norm_sq_eq_of_L2,
           WithLp.prod_norm_sq_eq_of_L2]
         change ‖A x.fst‖ ^ 2 + ‖B x.snd‖ ^ 2 = _
@@ -124,11 +125,13 @@ abbrev SingleVectorStabilizer := @p100_l16
 
 def p100_l28 (P : Planes K n k) :
     (P.val ≃ₗᵢ[K] Coord K k) × (P.valᗮ ≃ₗᵢ[K] Coord K (n-k)) := by
-  have h := P.val.finrank_add_finrank_orthogonal
-  rw [P.property] at h
-  simp only [Coord,finrank_euclideanSpace, Fintype.card_fin] at h
+  have dimensions : k + finrank K P.valᗮ = n := by
+    have sum := P.val.finrank_add_finrank_orthogonal
+    rw [P.property] at sum
+    exact sum.trans (by simp [Coord])
+  have complementRank : finrank K P.valᗮ = n - k := by omega
   exact ⟨(stdOrthonormalBasis K P.val).equiv (axes K k) (finCongr P.property),
-    (stdOrthonormalBasis K P.valᗮ).equiv (axes K (n-k)) (finCongr (by omega))⟩
+    (stdOrthonormalBasis K P.valᗮ).equiv (axes K (n-k)) (finCongr complementRank)⟩
 abbrev BlockCoordinates := @p100_l28
 
 end Laures.ABasicCourseInTopology.Chapter05

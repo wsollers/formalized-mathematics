@@ -34,7 +34,7 @@ theorem figure_4_29 :
         ((1-‖w.val‖ : ℝ) : ℂ)*w.val := congrArg Prod.snd h
     rw [← show ‖z.val‖ = ‖w.val‖ by rw [e,norm_neg]] at h₂
     exact Or.inl (Subtype.ext (mul_left_cancel₀
-      (Complex.ofReal_ne_zero.mpr (sub_ne_zero.mpr he.symm)) h₂))
+      (Complex.ofReal_ne_zero.mpr (sub_ne_zero.mpr (Ne.symm he))) h₂))
   · rintro (rfl | ⟨h,e⟩)
     · rfl
     · rw [e,norm_neg] at h

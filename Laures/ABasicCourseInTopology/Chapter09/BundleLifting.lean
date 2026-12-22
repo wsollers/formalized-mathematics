@@ -104,11 +104,13 @@ lemma moveAcrossSlab {motion : C(I × Z,B)} {initial : C(Z,X)} {lower upper : I}
         have zeroHeight : height nearby = 0 := Subtype.ext (not_not.mp
           (fun nonzero => away (subset_closure (show nearby ∈ Function.support (bumps center) from nonzero))))
         change max _ (min upper (height nearby)) = _
-        rw [zeroHeight,min_eq_right (show (0 : I) ≤ upper from bot_le),max_eq_left bot_le]
+        rw [zeroHeight,min_eq_right (show (0 : I) ≤ upper from bot_le),
+          max_eq_left (show (0 : I) ≤ front nearby from bot_le)]
       · intro index member point onPlateau
         change max (front point) (min upper (height point)) = upper
         rcases Finset.mem_insert.mp member with rfl|earlier
-        · have full : height point = 1 := Subtype.ext (interior_subset onPlateau)
+        · have atTop : point ∈ {z | bumps index z = 1} := interior_subset onPlateau
+          have full : height point = 1 := Subtype.ext atTop
           rw [full,min_eq_left (show upper ≤ (1 : I) from le_top),max_eq_right (bounds point).2]
         · rw [completed index earlier point onPlateau,max_eq_left (min_le_left _ _)]
   obtain ⟨front,lift,_,completed⟩ := process centers

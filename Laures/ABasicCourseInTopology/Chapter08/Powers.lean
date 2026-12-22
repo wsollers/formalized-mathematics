@@ -20,8 +20,8 @@ private theorem absPower (z : Circle) : z ^ n.natAbs = 1 ↔ z ^ n = 1 := by
   | negSucc k => simp [zpow_negSucc]
 
 def kernelEquivRoots : PowerKernel n ≃* rootsOfUnity n.natAbs Circle where
-  toFun z := ⟨toUnits z.val,mem_rootsOfUnity'.mpr ((absPower n z.val).mpr z.property)⟩
-  invFun z := ⟨z.val.val,(absPower n _).mp (mem_rootsOfUnity'.mp z.property)⟩
+  toFun z := ⟨toUnits z.val,(mem_rootsOfUnity' _ _).mpr ((absPower n z.val).mpr z.property)⟩
+  invFun z := ⟨z.val.val,(absPower n _).mp ((mem_rootsOfUnity' _ _).mp z.property)⟩
   left_inv _ := Subtype.ext rfl
   right_inv _ := Subtype.ext (Units.ext rfl)
   map_mul' _ _ := Subtype.ext (Units.ext rfl)
@@ -46,14 +46,16 @@ theorem figure_8_2 (z : Circle) : Nat.card (Fiber (PowerMap 3) z) = 3 := p163_l3
 abbrev TripleCircle := figure_8_2
 
 def example_8_1_3_exponential (z : Circle) : Fiber Wrap z ≃ ℤ := by
-  obtain ⟨a,rfl⟩ := wrap_surj z
+  let a := (wrap_surj z).choose
+  have projects : Wrap a = z := (wrap_surj z).choose_spec
   refine (Equiv.ofBijective (fun k : ℤ =>
-    (⟨a+k,(p125_l36 _ a).mpr ⟨k,by ring⟩⟩ : Fiber Wrap (Wrap a))) ⟨?_,?_⟩).symm
+    (⟨a+k,((p125_l36 (a+k) a).mpr ⟨k,by ring⟩).trans projects⟩ : Fiber Wrap z)) ⟨?_,?_⟩).symm
   · intro i j sameLift
     have sameTranslate : a + (i : ℝ) = a + (j : ℝ) := congrArg Subtype.val sameLift
     exact_mod_cast add_left_cancel sameTranslate
   · rintro ⟨t,sameAngle⟩
-    obtain ⟨k,integerDifference⟩ := (p125_l36 _ _).mp sameAngle
+    change Wrap t = z at sameAngle
+    obtain ⟨k,integerDifference⟩ := (p125_l36 t a).mp (sameAngle.trans projects.symm)
     exact ⟨k,Subtype.ext (show a + (k : ℝ) = t by linarith)⟩
 abbrev CountableExponentialFiber := example_8_1_3_exponential
 
@@ -85,8 +87,9 @@ private def sheetsFromSections {X B : Type*} [TopologicalSpace X] [TopologicalSp
   branch := sections
   continuousBranch := continuousSections
   openBranch i := (coveringMap.isLocalHomeomorph.isOpenEmbedding_of_comp
-    (show IsOpenEmbedding (p ∘ sections i) by rw [show p ∘ sections i = Subtype.val from funext (sectionsOverBase i)]
-                                      exact openDomain.isOpenEmbedding_subtypeVal) (continuousSections i)).isOpenMap
+    (show IsOpenEmbedding (p ∘ sections i) by
+      rw [show p ∘ sections i = Subtype.val from funext (sectionsOverBase i)]
+      exact openDomain.isOpenEmbedding_subtypeVal) (continuousSections i)).isOpenMap
   over := sectionsOverBase
   unique := uniqueSection
 

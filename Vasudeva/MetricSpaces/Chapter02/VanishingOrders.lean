@@ -199,8 +199,10 @@ theorem exercise_2_5_18_pointwise (F : ℕ → ℝ → ℝ) (chain : ∀ n, Deri
       induction i, later using Nat.le_induction with
       | base =>
         intro y member
-        exact interior_subset (show (⟨y, member.1⟩ : singular F) ∈ interior (zeros n) by
-          rw [← equality]; exact fits member.2)
+        change (⟨y, member.1⟩ : singular F) ∈ zeros n
+        apply interior_subset
+        rw [← equality]
+        exact fits member.2
       | succ i _ previous =>
         intro y member
         have unique : UniqueDiffWithinAt ℝ S y := (mem_derivedSet.mp (perfect member)).uniqueDiffWithinAt

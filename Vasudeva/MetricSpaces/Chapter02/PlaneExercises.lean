@@ -123,8 +123,8 @@ theorem exercise_2_5_12 :
   apply Subset.antisymm
   · rintro _ ⟨⟨z, belongs⟩, member, rfl⟩
     rcases belongs with inside | inside
-    · have left : dist z (-1) ^ 2 ≤ 1 := by simpa [dist_eq_norm, sub_neg_eq_add] using
-        (show ‖z + 1‖ ^ 2 ≤ 1 from inside)
+    · have left : dist z (-1) ^ 2 ≤ 1 := by
+        simpa [dist_eq_norm, sub_neg_eq_add] using (show ‖z + 1‖ ^ 2 ≤ 1 from inside)
       have right : dist z 1 ^ 2 ≤ 1 := by
         have near : dist z 1 ≤ 1 := member
         nlinarith [dist_nonneg (x := z) (y := (1 : ℂ))]

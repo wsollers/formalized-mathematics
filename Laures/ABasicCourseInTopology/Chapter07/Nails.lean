@@ -65,7 +65,7 @@ lemma leftLetter : ∃ a : FundamentalGroup ↥L (inc inter_subset_left origin),
   apply retractLetter _ s r (Subtype.ext (Subtype.ext (sub_self _)))
   intro z
   apply Circle.coe_injective
-  change normalize (z.val-1-(-1)) = z.val
+  change NormedSpace.normalize (z.val-1-(-1)) = z.val
   rw [sub_neg_eq_add,sub_add_cancel,normalize_eq_self_of_norm_eq_one z.norm_coe]
 
 lemma rightLetter : ∃ b : FundamentalGroup ↥R (inc inter_subset_right origin), b ≠ 1 := by
@@ -80,7 +80,7 @@ lemma rightLetter : ∃ b : FundamentalGroup ↥R (inc inter_subset_right origin
   apply retractLetter _ s r (Subtype.ext (Subtype.ext (sub_self _)))
   intro z
   apply Circle.coe_injective
-  change normalize (1-(1-z.val)) = z.val
+  change NormedSpace.normalize (1-(1-z.val)) = z.val
   rw [sub_sub_cancel,normalize_eq_self_of_norm_eq_one z.norm_coe]
 
 lemma killed {X Y T : Type} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace T]

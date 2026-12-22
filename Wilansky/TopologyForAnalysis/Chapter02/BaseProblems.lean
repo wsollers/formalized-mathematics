@@ -41,16 +41,21 @@ theorem problem_2_6_5 (X : Type*) :
 abbrev SingletonGeneratorsDiscrete := problem_2_6_5
 
 theorem problem_2_6_6 {first second : TopologicalSpace X} {B C : Set (Set X)}
-    (one : IsTopologicalBasis (t := first) B) (two : IsTopologicalBasis (t := second) C) :
+    (firstBasis : IsTopologicalBasis (t := first) B)
+    (secondBasis : IsTopologicalBasis (t := second) C) :
     second ≤ first ↔ ∀ x, ∀ V ∈ B, x ∈ V → ∃ W ∈ C, x ∈ W ∧ W ⊆ V := by
-  refine ⟨fun finer x V member inside =>
-    two.exists_subset_of_mem_open inside (finer _ (one.isOpen member)), ?_⟩
-  intro refinement U opened
-  apply two.isOpen_iff.2
-  intro x inside
-  obtain ⟨V,member,contains,included⟩ := one.exists_subset_of_mem_open inside opened
-  obtain ⟨W,belongs,point,smaller⟩ := refinement x V member contains
-  exact ⟨W,belongs,point,smaller.trans included⟩
+  constructor
+  · intro finer x V member inside
+    have openInFirst := IsTopologicalBasis.isOpen (t := first) firstBasis member
+    exact IsTopologicalBasis.exists_subset_of_mem_open (t := second) secondBasis
+      inside (finer V openInFirst)
+  · intro refinement U opened
+    apply (IsTopologicalBasis.isOpen_iff (t := second) secondBasis).2
+    intro x inside
+    obtain ⟨V, member, contains, included⟩ :=
+      IsTopologicalBasis.exists_subset_of_mem_open (t := first) firstBasis inside opened
+    obtain ⟨W, belongs, point, smaller⟩ := refinement x V member contains
+    exact ⟨W, belongs, point, smaller.trans included⟩
 abbrev BasisRefinementTest := @problem_2_6_6
 
 theorem problem_2_6_7_a [TopologicalSpace X] {B : Set (Set X)} (basis : IsTopologicalBasis B)
@@ -142,7 +147,8 @@ theorem problem_2_6_102_b : IsTopologicalBasis (t := ⊥) closedIntervals := by
   exact ⟨{x},⟨x,x,Icc_self.symm⟩,rfl,singleton_subset_iff.2 inside⟩
 abbrev ClosedIntervalsDiscreteBase := problem_2_6_102_b
 
-theorem problem_2_6_102_c : basisConditions closedIntervals := problem_2_6_1 problem_2_6_102_b
+theorem problem_2_6_102_c : basisConditions closedIntervals :=
+  @problem_2_6_1 ℝ ⊥ closedIntervals problem_2_6_102_b
 abbrev ClosedIntervalBaseConditions := problem_2_6_102_c
 
 theorem problem_2_6_103 :

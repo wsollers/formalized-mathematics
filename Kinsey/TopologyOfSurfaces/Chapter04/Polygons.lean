@@ -39,6 +39,7 @@ abbrev Opposing := p087_l10
 theorem p087_l09_cases (p q : Mark) (h : p.label = q.label) :
     (Twisted p q ∨ Opposing p q) ∧ ¬ (Twisted p q ∧ Opposing p q) := by
   simp [Twisted,Opposing,p087_l09,p087_l10,h]
+  exact Classical.em _
 abbrev PairTypesExhaustive := p087_l09_cases
 
 /-- Two corners name the same vertex precisely when every assignment
@@ -77,7 +78,7 @@ theorem p088_l03 (p : Pairs n) (i j : Fin n) :
     | refl => rfl
     | symm _ _ _ ih => exact ih.symm
     | trans _ _ _ _ _ ih jh => exact ih.trans jh
-abbrev CornerEquivalenceClosure := p088_l03
+abbrev CornerEquivalenceClosure := @p088_l03
 
 def threeVertices : Pairs 6 := [(0,3),(1,4),(1,4),(2,5),(2,5),(3,0)]
 

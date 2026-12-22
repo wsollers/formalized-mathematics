@@ -58,7 +58,7 @@ abbrev ExtendedVariationEqualsTheEndpointPartitionSupremum := @p233_l47
 
 theorem joinLengths (f : unitInterval → X) {r s : unitInterval} (order : r ≤ s) :
     PrefixLength f r + eVariationOn f (Icc r s) = PrefixLength f s := by
-  simpa only [univ_inter] using
+  simpa only [PrefixLength, definition_12_9_1, univ_inter] using
     (eVariationOn.Icc_add_Icc f unitInterval.nonneg' order (mem_univ r))
 
 theorem theorem_12_9_5 (f : unitInterval → X) {r s : unitInterval} (order : r ≤ s) :
@@ -156,7 +156,11 @@ theorem p235_l56 (f : C(unitInterval, X)) (finite : PathLength f ≠ ∞)
       (div_le_one positive).mpr (bounds x).2⟩
   have regular : Continuous clock := (continuous.div_const L).subtype_mk _
   have initial : clock 0 = 0 := Subtype.ext (by simp [clock, start])
-  have final : clock 1 = 1 := Subtype.ext (by simp [clock, finish, div_self positive.ne'])
+  have final : clock 1 = 1 := by
+    apply Subtype.ext
+    change distanceRun f 1 / L = 1
+    rw [finish]
+    exact div_self positive.ne'
   refine ⟨clock, regular, fun _ _ before =>
     div_le_div_of_nonneg_right (p235_l48 finite before) positive.le, ?_, initial, final,
     fun x => (mul_div_cancel₀ _ positive.ne').symm⟩
@@ -260,8 +264,9 @@ theorem theorem_12_9_7 (f : C(unitInterval, X)) (finite : PathLength f ≠ ∞)
     rw [atLift, atLift, ← mul_sub, abs_mul, abs_of_pos positive, Subtype.dist_eq, Real.dist_eq]
     exact le_rfl
   let g : C(unitInterval, X) := ⟨path, speed.continuous⟩
-  refine ⟨g, initial ▸ factors 0, final ▸ factors 1,
-    Subset.antisymm (range_comp_subset_range _ _) (range_subset_iff.mpr fun x =>
+  refine ⟨g, (congrArg path initial.symm).trans (factors 0),
+    (congrArg path final.symm).trans (factors 1),
+    Subset.antisymm (range_comp_subset_range lift ⇑f) (range_subset_iff.mpr fun x =>
       ⟨clock x, factors x⟩), speed, fun t => le_antisymm (exercise_12_15 speed t) ?_⟩
   have lower := p236_l15_reverse (g := path) (f := ⇑f) ordered (funext factors) (lift t)
   rw [rightInverse] at lower

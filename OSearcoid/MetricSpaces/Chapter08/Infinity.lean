@@ -100,7 +100,7 @@ def liftSequence (a : Convergent X) : ContinuousPart CountingWithInfinity X := b
   exact ⟨⟨withLimit a, bounded⟩, (theorem_8_10_1_iii _).mpr (tendsToLimit a)⟩
 
 def cutSequence (a : ContinuousPart CountingWithInfinity X) : Convergent X :=
-  ⟨⟨a.val.val ∘ finiteIndex, a.val.property.subset (range_comp_subset_range _ _)⟩,
+  ⟨⟨a.val.val ∘ finiteIndex, a.val.property.subset (range_comp_subset_range finiteIndex a.val.val)⟩,
     a.val.val none, (theorem_8_10_1_iii _).mp a.property⟩
 
 theorem p161_l32 (a b : Convergent X) : dist (liftSequence a) (liftSequence b) = dist a b := by

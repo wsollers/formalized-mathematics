@@ -66,7 +66,7 @@ abbrev HalfToleranceSquare := p121_l51
 -- 122:1-21 Distance to a set is nonexpanding.
 theorem example_3_4_2_ii (A : Set X) :
     LipschitzWith 1 (infDist · A) ∧ UniformContinuous (infDist · A) :=
-  ⟨lipschitz_infDist_pt, lipschitz_infDist_pt.uniformContinuous⟩
+  ⟨lipschitz_infDist_pt A, (lipschitz_infDist_pt A).uniformContinuous⟩
 abbrev DistanceToSetUniform := @example_3_4_2_ii
 
 -- 122:25-38 Adjacent reciprocal arguments in the open unit segment have unit image gap.
@@ -76,15 +76,15 @@ theorem figure_3_1 (δ : ℝ) (positive : 0 < δ) :
   obtain ⟨n, large⟩ := exists_nat_gt (max 1 δ⁻¹)
   obtain ⟨above, enough⟩ := max_lt_iff.mp large
   have pos : 0 < (n : ℝ) := zero_lt_one.trans above
-  have small : (n : ℝ)⁻¹ < δ := by simpa [one_div] using
-    one_div_lt_one_div_of_lt (inv_pos.mpr positive) enough
+  have small : (n : ℝ)⁻¹ < δ := (inv_lt_comm₀ pos positive).mpr enough
   have smaller : (n + 1 : ℝ)⁻¹ < (n : ℝ)⁻¹ := by
     simpa [one_div] using one_div_lt_one_div_of_lt pos (lt_add_one (n : ℝ))
   have inside := inv_lt_one_of_one_lt₀ above
-  refine ⟨n, ⟨inv_pos.mpr pos, inside⟩, ⟨by positivity, smaller.trans inside⟩, ?_, ?_⟩
+  have nextPositive : 0 < (n + 1 : ℝ)⁻¹ := by positivity
+  refine ⟨n, ⟨inv_pos.mpr pos, inside⟩, ⟨nextPositive, smaller.trans inside⟩, ?_, ?_⟩
   · rw [Real.dist_eq, abs_of_pos (sub_pos.mpr smaller)]
-    exact (sub_lt_self _ (by positivity)).trans small
-  · simp [Real.dist_eq]
+    exact (sub_lt_self _ nextPositive).trans small
+  · rw [Real.dist_eq, inv_inv, inv_inv, show (n : ℝ) - (n+1) = -1 by ring, abs_neg, abs_one]
 abbrev ReciprocalNeighbors := figure_3_1
 
 -- 122:22-123:2 Reciprocal fails uniform continuity on the open unit interval.
@@ -151,8 +151,8 @@ theorem corollary_3_4_5 (left : IsClosed A) (right : IsClosed B) (apart : Disjoi
     ∃ U V, IsOpen U ∧ IsOpen V ∧ A ⊆ U ∧ B ⊆ V ∧ Disjoint U V := by
   obtain ⟨u, regular, zero, one, _⟩ := theorem_3_4_4 left right apart
   refine ⟨u ⁻¹' Iio (1/2), u ⁻¹' Ioi (1/2), isOpen_Iio.preimage regular,
-    isOpen_Ioi.preimage regular, ?_, ?_, disjoint_left.mpr fun _ below above =>
-      (mem_Iio.mp below).not_ge (mem_Ioi.mp above).le⟩
+    isOpen_Ioi.preimage regular, ?_, ?_, disjoint_left.mpr fun x below above =>
+      (show u x < 1/2 from below).asymm above⟩
   · intro x member; simp [zero x member]
   · intro x member; norm_num [one x member]
 abbrev DisjointOpenNeighborhoods := @corollary_3_4_5
@@ -164,15 +164,18 @@ abbrev UniformComposition := @theorem_3_4_6
 
 -- 124:34-42 A continuous reciprocal sends a positive Cauchy sequence to the counting numbers.
 theorem example_3_4_7 :
-    let path := fun n : ℕ => (⟨1 / (n + 1 : ℝ), by positivity⟩ : Ioi (0 : ℝ))
+    let path := fun n : ℕ => (⟨1 / (n + 1 : ℝ), mem_Ioi.mpr (by positivity)⟩ : Ioi (0 : ℝ))
     let reciprocal := fun x : Ioi (0 : ℝ) => (x : ℝ)⁻¹
     Continuous reciprocal ∧ CauchySeq path ∧ (∀ n, reciprocal (path n) = n + (1 : ℝ)) ∧
       ¬CauchySeq (reciprocal ∘ path) := by
   intro path reciprocal
   have formula : ∀ n, reciprocal (path n) = n + (1 : ℝ) := by simp [path, reciprocal, one_div]
-  refine ⟨continuous_subtype_val.inv₀ fun x => x.property.ne', ?_, formula, ?_⟩
-  · exact Metric.cauchySeq_iff.mpr (Metric.cauchySeq_iff.mp
-      tendsto_one_div_add_atTop_nhds_zero_nat.cauchySeq)
+  refine ⟨continuous_subtype_val.inv₀ fun x => (mem_Ioi.mp x.property).ne', ?_, formula, ?_⟩
+  · have realCauchy := (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).cauchySeq
+    apply Metric.cauchySeq_iff.mpr
+    intro ε positive
+    obtain ⟨N, close⟩ := Metric.cauchySeq_iff.mp realCauchy ε positive
+    exact ⟨N, fun m late n later => close m late n later⟩
   · intro cauchy
     obtain ⟨N, tail⟩ := Metric.cauchySeq_iff.mp cauchy 1 one_pos
     have bound := tail N le_rfl (N+1) (Nat.le_succ N)

@@ -17,8 +17,7 @@ lemma circle_nontrivial : ¬ Subsingleton (definition_9_13 (1 : Circle)) := by
     apply simply_connected_iff_loops_nullhomotopic.mpr
     refine ⟨inferInstance,fun x p => ((p201_l08 x).2 _ _).1 ?_⟩
     exact (theorem_9_15_corrected x 1).injective (Subsingleton.elim _ _)
-  letI := hs
-  obtain ⟨L,hL⟩ := Chapter01.lift_log (1 : Circle) (fun z => (z : ℂ))
+  obtain ⟨L,hL⟩ := @Chapter01.lift_log Circle _ hs inferInstance 1 (fun z => (z : ℂ))
     continuous_subtype_val Circle.coe_ne_zero
   exact Chapter01.no_power_log 1 one_ne_zero L L.continuous (fun z => by simpa using hL z)
 
@@ -28,7 +27,7 @@ def trace (r : ℝ) : ℝ × Circle := (r,Circle.exp r⁻¹)
 def locus := trace '' Ioi 0 ∪ ({0} ×ˢ (univ : Set Circle))
 abbrev Space := ↥locus
 
-def start : Space := ⟨trace 1,Or.inl ⟨1,zero_lt_one,rfl⟩⟩
+def start : Space := ⟨trace 1,Or.inl ⟨1,mem_Ioi.mpr zero_lt_one,rfl⟩⟩
 def rim : C(Circle,Space) :=
   ⟨fun z => ⟨(0,z),Or.inr ⟨rfl,trivial⟩⟩,by fun_prop⟩
 def angle : C(Space,Circle) := ⟨fun p => p.val.2,continuous_subtype_val.snd⟩
@@ -36,7 +35,7 @@ def angle : C(Space,Circle) := ⟨fun p => p.val.2,continuous_subtype_val.snd⟩
 lemma connected : ConnectedSpace Space := by
   have hc : ContinuousOn trace (Ioi 0) :=
     continuousOn_id.prodMk (Circle.exp.continuous.comp_continuousOn
-      (continuousOn_id.inv₀ fun _ hr => (show 0 < _ from hr).ne'))
+      (continuousOn_id.inv₀ fun r hr => (show (0 : ℝ) < r from hr).ne'))
   have h := isConnected_Ioi.image trace hc
   have limit : ((0,1) : ℝ × Circle) ∈ closure (trace '' Ioi 0) := by
     let a (n : ℕ) : ℝ := (1/((n:ℝ)+1))/(2*π)
@@ -111,7 +110,7 @@ lemma trivial_start : Subsingleton (definition_9_13 start) := by
   obtain ⟨p,rfl⟩ := a x
   obtain ⟨q,rfl⟩ := a y
   apply ((p201_l08 start).2 _ _).2
-  let o : ↥(Ioi (0 : ℝ)) := ⟨1,zero_lt_one⟩
+  let o : ↥(Ioi (0 : ℝ)) := ⟨1,mem_Ioi.mpr zero_lt_one⟩
   let back (u : BasedLoop start) : Path o o := {
     toFun := fun t => ⟨(u t).val.1,stays u t⟩
     continuous_toFun := by fun_prop
@@ -126,16 +125,17 @@ lemma trivial_start : Subsingleton (definition_9_13 start) := by
     · rw [← hr]; rfl
     · exact ((stays u t).ne' h.1).elim
   letI : ContractibleSpace ↥(Ioi (0 : ℝ)) :=
-    (convex_Ioi _).contractibleSpace ⟨1,zero_lt_one⟩
+    (convex_Ioi _).contractibleSpace ⟨o.val,o.property⟩
   have h := (SimplyConnectedSpace.paths_homotopic (back p) (back q)).map along
   rwa [e,e] at h
 
 lemma split : Function.LeftInverse (definition_9_16 angle (rim 1)) (definition_9_16 rim 1) := by
+  change ∀ x : definition_9_13 (1 : Circle),
+    definition_9_16 angle (rim 1) (definition_9_16 rim 1 x) = x
   intro x
-  obtain ⟨p,rfl⟩ := (p201_l08 _).1 x
-  rw [(p202_l16 rim p).1,(p202_l16 angle _).1]
-  exact congrArg loopClass (show (p.map rim.continuous).map angle.continuous = p from
-    Path.ext (by rfl))
+  obtain ⟨p,rfl⟩ := (p201_l08 (1 : Circle)).1 x
+  have roundTrip : (p.map rim.continuous).map angle.continuous = p := Path.ext (by rfl)
+  exact congrArg (loopClass (x := (1 : Circle))) roundTrip
 
 lemma nontrivial_rim : ¬ Subsingleton (definition_9_13 (rim 1)) := by
   intro h

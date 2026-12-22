@@ -130,8 +130,11 @@ theorem theorem_2_4_6 {ι : Type*} (f : ι → ℝ → ℝ) (continuous : ∀ i,
       show |f i x| ≤ (n : ℝ)+1 by linarith [bound i]⟩
   obtain ⟨x, member⟩ := (dense_iUnion_interior_of_closed closed cover).nonempty
   obtain ⟨n, inside⟩ := mem_iUnion.mp member
-  exact ⟨(n : ℝ)+1, by positivity, _, ⟨x, inside⟩, isOpen_interior,
-    fun _ belongs => mem_iInter.mp (interior_subset belongs)⟩
+  refine ⟨(n : ℝ)+1, by positivity, interior (F n), ⟨x, inside⟩, isOpen_interior, ?_⟩
+  intro y belongs i
+  have member : y ∈ F n := interior_subset belongs
+  have bound := mem_iInter.mp member i
+  exact bound
 abbrev OsgoodLocalBound := @theorem_2_4_6
 
 abbrev segment := Icc (0 : ℝ) 1
@@ -179,7 +182,10 @@ theorem theorem_2_4_7 {F : ℕ → ℝ → ℝ} (tower : PrimitiveTower F)
     rw [← equality] at inside
     refine descendZero tower opened (n+1) ?_ x ⟨x.property, inside⟩
     rintro t ⟨belongs, near⟩
-    exact interior_subset (show (⟨t, belongs⟩ : segment) ∈ interior (Z n) by rw [← equality]; exact near)
+    change (⟨t, belongs⟩ : segment) ∈ Z n
+    apply interior_subset
+    rw [← equality]
+    exact near
   exact fun x member => closure_minimal zeros closedBase (dense ⟨x, member⟩)
 abbrev PointwiseVanishingPrimitives := @theorem_2_4_7
 

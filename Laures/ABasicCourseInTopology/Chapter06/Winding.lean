@@ -22,14 +22,14 @@ def p132_l17 (γ : PlaneLoop a) : ℂ :=
 abbrev WindingIntegral := @p132_l17
 
 def bearing (a : ℂ) : C(Avoid a,Circle) :=
-  ⟨fun z => ⟨normalize (z.val-a),mem_sphere_zero_iff_norm.mpr
+  ⟨fun z => ⟨NormedSpace.normalize (z.val-a),mem_sphere_zero_iff_norm.mpr
     (norm_normalize (sub_ne_zero.mpr z.property))⟩,by
     have h : Continuous (fun z : Avoid a => z.val-a) := continuous_subtype_val.sub continuous_const
     exact ((h.norm.inv₀ fun z => norm_ne_zero_iff.mpr
       (sub_ne_zero.mpr z.property)).smul h).subtype_mk _⟩
 
 private theorem angular (z : ℂ) :
-    (Wrap (z.im / (2*π)) : ℂ) = normalize (Complex.exp z) := by
+    (Wrap (z.im / (2*π)) : ℂ) = NormedSpace.normalize (Complex.exp z) := by
   rw [wrap_exp,mul_div_cancel₀ _ (show 2*π ≠ 0 by positivity),Circle.coe_exp,NormedSpace.normalize,
     Complex.norm_exp,Complex.real_smul,Complex.ofReal_inv,Complex.ofReal_exp]
   rw [← Complex.exp_neg,← Complex.exp_add]
@@ -47,11 +47,13 @@ private theorem logAlong (f : ℝ → ℂ) (hn : ∀ t, f t ≠ 0) (hf : Differe
       hg.aestronglyMeasurable.stronglyMeasurableAtFilter hg.continuousAt).const_add _
   let F := fun t => f t * Complex.exp (-L t)
   have hF (t) : HasDerivAt F 0 t := by
-    have he := (hf t).hasDerivAt.mul (hL t).neg.cexp
-    convert he using 1
-    dsimp [g]
-    field_simp [hn t]
-    <;> ring
+    have he : HasDerivAt F (deriv f t * Complex.exp (-L t) +
+        f t * (Complex.exp (-L t) * -g t)) t := (hf t).hasDerivAt.mul (hL t).neg.cexp
+    have vanishes : deriv f t * Complex.exp (-L t) + f t * (Complex.exp (-L t) * -g t) = 0 := by
+      unfold g
+      field_simp [hn t]
+      <;> ring
+    rwa [vanishes] at he
   refine ⟨⟨L,continuous_iff_continuousAt.mpr fun t => (hL t).continuousAt⟩,fun t => ?_,?_⟩
   · have e := is_const_of_deriv_eq_zero (f := F) (fun s => (hF s).differentiableAt)
       (fun s => (hF s).deriv) t 0
@@ -65,7 +67,8 @@ private theorem logAlong (f : ℝ → ℂ) (hn : ∀ t, f t ≠ 0) (hf : Differe
 
 theorem p132_l32 (γ : PlaneLoop a) (h : RegularTrace γ) :
     WindingIntegral γ = (Degree ((bearing a).comp γ) : ℂ) := by
-  obtain ⟨L,hL,hI⟩ := logAlong _ (fun t => sub_ne_zero.mpr (γ (Wrap t)).property) h.1 h.2
+  obtain ⟨L,hL,hI⟩ := logAlong (displacement γ)
+    (fun t => sub_ne_zero.mpr (γ (Wrap t)).property) h.1 h.2
   have e : Complex.exp (L 1) = Complex.exp (L 0) := by
     rw [hL,hL,displacement,displacement,show Wrap 1 = Wrap 0 from Chapter02.turn_ends.symm]
   obtain ⟨n,hn⟩ := Complex.exp_eq_exp_iff_exists_int.mp e
@@ -96,7 +99,9 @@ theorem p132_l29 {γ δ : PlaneLoop a} (hγ : RegularTrace γ) (hδ : RegularTra
 abbrev WindingHomotopyInvariant := @p132_l29
 
 def planarPower (n : ℤ) : PlaneLoop 0 :=
-  ⟨fun z => ⟨(PowerMap n z).val,normOneNonzero (PowerMap n z).norm_coe⟩,by fun_prop⟩
+  ⟨fun z => ⟨(PowerMap n z).val,normOneNonzero (PowerMap n z).norm_coe⟩,by
+    apply Continuous.subtype_mk
+    exact continuous_subtype_val.comp (PowerMap n).continuous⟩
 
 theorem p132_l28 (n : ℤ) : WindingIntegral (planarPower n) = (n : ℂ) := by
   let c : ℂ := n * (2 * π * Complex.I)
@@ -113,13 +118,13 @@ theorem p132_l28 (n : ℤ) : WindingIntegral (planarPower n) = (n : ℂ) := by
     have hd (t : ℝ) := (((hasDerivAt_id' t).ofReal_comp).mul_const c).cexp
     exact ⟨fun t => (hd t).differentiableAt,by
       simp_rw [show deriv (fun t : ℝ => Complex.exp (t*c)) =
-        (fun t => Complex.exp (t*c) * (((1 : ℝ) : ℂ)*c)) from funext fun t => (hd t).deriv]
+        (fun t : ℝ => Complex.exp (t*c) * (((1 : ℝ) : ℂ)*c)) from funext fun t => (hd t).deriv]
       fun_prop⟩
   have k : (bearing 0).comp (planarPower n) = PowerMap n := by
     apply ContinuousMap.ext
     intro z
     apply Circle.ext
-    change normalize ((PowerMap n z).val - 0) = _
+    change NormedSpace.normalize ((PowerMap n z).val - 0) = _
     rw [sub_zero,normalize_eq_self_of_norm_eq_one (PowerMap n z).norm_coe]
   rw [p132_l32 _ h,k,example_6_4_3_degree]
 abbrev WindingOfPowers := p132_l28

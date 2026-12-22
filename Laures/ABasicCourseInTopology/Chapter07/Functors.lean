@@ -125,7 +125,10 @@ def p140_l12 : HoGroupoids.{u} ⥤ Type u where
       rintro F G ⟨i⟩
       refine ConcreteCategory.hom_ext _ _ fun a => ?_
       exact Quotient.inductionOn a fun x => Quotient.sound ⟨i.app x⟩)
-  map_id _ := ConcreteCategory.hom_ext _ _ fun x => Quotient.inductionOn x fun _ => rfl
+  map_id _ := by
+    refine ConcreteCategory.hom_ext _ _ fun x => ?_
+    induction x using Quotient.inductionOn with
+    | _ a => exact Quotient.sound ⟨Iso.refl a⟩
   map_comp f g := by
     induction f using Quotient.inductionOn with
     | _ F =>

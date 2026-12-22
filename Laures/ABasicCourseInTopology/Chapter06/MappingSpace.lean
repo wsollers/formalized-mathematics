@@ -19,8 +19,12 @@ def p131_l06 (f g : CircleMaps) : ↥(pathComponent f) ≃ₜ ↥(pathComponent 
   invFun h := ⟨f/g*h.val,by
     have k := (Joined.refl (f/g)).mul (show Joined g h.val from h.property)
     rwa [div_mul_cancel] at k⟩
-  left_inv h := Subtype.ext (by change f/g*(g/f*h.val) = h.val; group)
-  right_inv h := Subtype.ext (by change g/f*(f/g*h.val) = h.val; group)
+  left_inv h := Subtype.ext (by
+    change f/g*(g/f*h.val) = h.val
+    rw [← mul_assoc,div_mul_div_cancel,div_self',one_mul])
+  right_inv h := Subtype.ext (by
+    change g/f*(f/g*h.val) = h.val
+    rw [← mul_assoc,div_mul_div_cancel,div_self',one_mul])
   continuous_toFun := (continuous_const.mul continuous_subtype_val).subtype_mk _
   continuous_invFun := (continuous_const.mul continuous_subtype_val).subtype_mk _
 abbrev TranslateComponents := p131_l06
@@ -150,13 +154,15 @@ def p131_l21 : CircleMaps ≃ₜ Coordinates where
       rw [theorem_6_4_8,section_degree,h.property.1,add_zero]
     have he : (sectionMap n.toAdd z * h.val) 1 = z := by
       rw [mul_apply,section_start,h.property.2,mul_one]
-    simp only [splitMap,joinMap,hd,he,Multiplicative.ofAdd_toAdd,mul_div_cancel_left]
+    simp only [splitMap,joinMap,hd,he,ofAdd_toAdd,mul_div_cancel_left]
   continuous_toFun := by
     have h : Continuous (fun f : CircleMaps => sectionMap (Degree f) (f 1)) :=
       ((continuous_of_discreteTopology (f := PowerMap)).comp theorem_6_4_10).mul
         (continuous_const'.comp (continuous_eval_const 1))
-    exact ((continuous_of_discreteTopology (f := Multiplicative.ofAdd)).comp theorem_6_4_10).prodMk
-      ((continuous_eval_const 1).prodMk ((continuous_id.div h).subtype_mk _))
+    refine ((continuous_of_discreteTopology (f := Multiplicative.ofAdd)).comp theorem_6_4_10).prodMk
+      ((continuous_eval_const 1).prodMk ?_)
+    apply Continuous.subtype_mk
+    exact continuous_id.div' h
   continuous_invFun := by
     have h : Continuous (fun n : Multiplicative ℤ => PowerMap n.toAdd) :=
       continuous_of_discreteTopology
@@ -183,7 +189,7 @@ def corollary_6_4_12 : CircleMaps ≃ₕ (ℤ × Circle) := by
     continuous_toFun := continuous_of_discreteTopology
     continuous_invFun := continuous_of_discreteTopology }
   letI := theorem_6_4_11
-  obtain ⟨k⟩ := ContractibleSpace.hequiv_unit ↥BasedKernel
+  let k := Classical.choice (ContractibleSpace.hequiv_unit ↥BasedKernel)
   exact p131_l21.toHomotopyEquiv.trans (e.toHomotopyEquiv.prodCongr
     (((HomotopyEquiv.refl Circle).prodCongr k).trans (Homeomorph.prodUnique Circle Unit).toHomotopyEquiv))
 abbrev CircleMapHomotopyType := corollary_6_4_12

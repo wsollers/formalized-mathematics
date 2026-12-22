@@ -57,7 +57,7 @@ theorem p140_l04 (t : StateVector m) (x y : StateVector n) (i j : Fin n)
   have derivative (s) (inside : s ∈ uIcc (x j) (y j)) :
       HasDerivAt g (StateJacobian F (t, coordinateLine x y j s) (PiLp.single 2 j 1) i) s := by
     have line : HasDerivAt (coordinateLine x y j) (PiLp.single 2 j 1) s := by
-      simpa [coordinateLine] using (((hasDerivAt_id' s).sub_const (y j)).smul_const
+      simpa only [one_smul] using! (((hasDerivAt_id' s).sub_const (y j)).smul_const
         (PiLp.single 2 j (1 : ℝ) : StateVector n)).const_add (MixedState x y j.val)
     have joint := (hasFDerivAt_prodMk_right (𝕜 := ℝ) t (coordinateLine x y j s)).comp_hasDerivAt s line
     exact (PiLp.proj 2 (fun _ : Fin n => ℝ) i (𝕜 := ℝ)).hasFDerivAt.comp_hasDerivAt s
@@ -70,7 +70,7 @@ theorem p140_l04 (t : StateVector m) (x y : StateVector n) (i j : Fin n)
     ext k
     by_cases equal : k = j
     · subst k; simp [coordinateLine, MixedState, p139_l33]
-    · have compare : k.val < j.val + 1 ↔ k.val < j.val := by omega
+    · have compare : k ≤ j ↔ k < j := ⟨fun le => lt_of_le_of_ne le equal, le_of_lt⟩
       simp [coordinateLine, MixedState, p139_l33, PiLp.single_apply, equal, compare]
   exact ⟨s, inside, by simpa only [(derivative s inside).deriv, g, start, finish] using value⟩
 abbrev MixedCoordinateIncrement := @p140_l04
@@ -87,7 +87,7 @@ theorem p140_l10 (regular : ContDiffAt ℝ 1 F (0,0))
       (𝓝 (0,0)) (𝓝 0) := by
   have continuous : ContinuousAt (StateJacobian F) (0,0) :=
     (regular.continuousAt_fderiv one_ne_zero).clm_comp continuousAt_const
-  simpa [normalized] using ((continuousAt_const (c := ContinuousLinearMap.id ℝ
+  simpa [normalized] using ((continuousAt_const (y := ContinuousLinearMap.id ℝ
     (StateVector n))).sub continuous).tendsto
 abbrev ResidualDerivativeTendsToZero := @p140_l10
 
@@ -170,7 +170,7 @@ theorem p140_l21 (smooth : ContDiffAt ℝ 1 F (0,0))
       ∀ x ∈ ball (0 : StateVector n) δ, ∀ y ∈ ball (0 : StateVector n) δ, x ≠ y →
        (∀ i, |ImplicitIteration F x t i - ImplicitIteration F y t i| < ε * ‖x-y‖ * Real.sqrt n) ∧
        ‖ImplicitIteration F x t - ImplicitIteration F y t‖ < n * ε * ‖x-y‖ := by
-  have size : (0 : ℝ) < n := by positivity
+  have size : (0 : ℝ) < n := Nat.cast_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne n))
   let C := min (ε * Real.sqrt n) (n * ε)
   have good : 0 < C := by unfold C; positivity
   obtain ⟨δ, radius, estimate⟩ := p140_l19 smooth normalized (half_pos good)
@@ -198,7 +198,8 @@ abbrev OneSmallStateDoesNotSuffice := @p140_l24_counterexample
 theorem p140_l25 (continuous : ContinuousAt F (0,0)) (zero : F (0,0) = 0) :
     Tendsto (fun t => dist 0 (ImplicitIteration F 0 t)) (𝓝 0) (𝓝 0) := by
   have limit : ContinuousAt (fun t => F (t,0)) 0 :=
-    continuous.comp (continuousAt_id.prodMk continuousAt_const)
+    continuous.comp' (f := fun t : StateVector m => (t, (0 : StateVector n)))
+      (continuousAt_id.prodMk continuousAt_const)
   simpa [ImplicitIteration, p139_l26, zero] using limit.norm.tendsto
 abbrev CenterDisplacementVanishes := @p140_l25
 
@@ -214,7 +215,7 @@ theorem p140_l28 (smooth : ContDiffAt ℝ 1 F (0,0))
     ((p140_l25 smooth.continuousAt zero).eventually (gt_mem_nhds (mul_pos positive (sub_pos.mpr ratio.2))))
   refine ⟨δ, min δ h, positive, lt_min positive width, ?_, fun t ht => ?_⟩
   · have cont : ContinuousOn F (ball (0,0) s) :=
-      fun _ hp => (regular hp).continuousAt.continuousWithinAt
+      fun p hp => (show ContDiffAt ℝ 1 F p from regular hp).continuousAt.continuousWithinAt
     apply continuousOn_fst.sub
     apply cont.comp (continuousOn_snd.prodMk continuousOn_fst)
     intro p hp

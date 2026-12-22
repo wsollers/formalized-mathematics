@@ -39,7 +39,7 @@ def associatedChart (chart : Trivialization G p) (law : Adapted chart) :
     unfold label
     rw [← rep]
     change (chart (g • pair.1)).2 • (g • pair.2) = _
-    rw [law _ _ inside,mul_smul,inv_smul_smul]; rfl
+    rw [law _ _ inside,mul_smul,inv_smul_smul]
   let origin (base : B) := chart.toOpenPartialHomeomorph.symm (base,1)
   have originAt (base) (inside : base ∈ chart.baseSet) : p (origin base) = base :=
     chart.proj_symm_apply' inside
@@ -72,6 +72,7 @@ def associatedChart (chart : Trivialization G p) (law : Adapted chart) :
       change project G (origin (p point),label (project G (point,value))) = project G (point,value)
       rw [readOrbit _ inside]
       refine Quotient.sound ⟨(chart point).2,Prod.ext ?_ rfl⟩
+      change (chart point).2 • point = origin (p point)
       apply chartDeterminesPoint chart (by rw [bundle.over]; exact inside)
       · rw [bundle.over,originAt _ inside]
       · change (chart ((chart point).2 • point)).2 = (chart (origin (p point))).2
@@ -123,8 +124,8 @@ theorem structuredAssociated [FaithfulSMul G F] :
   apply ContinuousAt.continuousWithinAt
   have inLeft : (chart right).toOpenPartialHomeomorph.symm (base,1) ∈ (chart left).source := by
     rw [(chart left).mem_source,(chart right).proj_symm_apply' member.2]; exact member.1
-  exact (((chart left).toOpenPartialHomeomorph.continuousAt inLeft).comp
-    ((chart right).continuousAt_symm_prodMk_left member.2)).snd
+  exact (((chart left).toOpenPartialHomeomorph.continuousAt inLeft).comp_of_eq
+    ((chart right).continuousAt_symm_prodMk_left (v := 1) member.2) rfl).snd
 
 def definition_9_2_7 (projection : Y → B) :=
   {identify : AssociatedSpace G X F ≃ₜ Y //
@@ -169,10 +170,12 @@ def pairedChart (left : Trivialization G p) (right : Trivialization H q) :
   map_target' _ inside := ⟨left.map_target (left.mem_target.mpr inside.1.1),
     right.map_target (right.mem_target.mpr inside.1.2)⟩
   left_inv' _ inside := Prod.ext (left.symm_apply_mk_proj inside.1) (right.symm_apply_mk_proj inside.2)
-  right_inv' pair inside := Prod.ext
-    (Prod.ext (left.proj_symm_apply' inside.1.1) (right.proj_symm_apply' inside.1.2))
-    (Prod.ext (congrArg Prod.snd (left.apply_symm_apply' inside.1.1))
-      (congrArg Prod.snd (right.apply_symm_apply' inside.1.2)))
+  right_inv' pair inside := by
+    refine Prod.ext (Prod.ext ?_ ?_) (Prod.ext ?_ ?_)
+    · exact left.proj_symm_apply' (x := pair.2.1) inside.1.1
+    · exact right.proj_symm_apply' (x := pair.2.2) inside.1.2
+    · exact congrArg Prod.snd (left.apply_symm_apply' (x := pair.2.1) inside.1.1)
+    · exact congrArg Prod.snd (right.apply_symm_apply' (x := pair.2.2) inside.1.2)
   continuousOn_toFun := ((left.continuousOn_proj.comp continuous_fst.continuousOn
     fun _ inside => inside.1).prodMk (right.continuousOn_proj.comp continuous_snd.continuousOn
       fun _ inside => inside.2)).prodMk

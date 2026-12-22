@@ -51,7 +51,7 @@ def forkMap {n : ℕ} (high low : Fin (n + 1)) : (Λ[2, 0] : SSet.{u}) ⟶ Δ[n]
       rcases fork _ _ missing (vertices.monotone ordered) different
           (fun equality => absent ⟨first, equality⟩) (fun equality => absent ⟨last, equality⟩)
           with initial | same
-      · rw [if_pos initial]
+      · simp only [if_pos initial]
         exact Fin.zero_le _
       · simp only [same, le_refl]⟩
   naturality _ _ _ := ConcreteCategory.hom_ext _ _ fun _ => rfl
@@ -110,7 +110,10 @@ def hornRetraction : C(GeometricSimplex (n + 1), Walls ({index}ᶜ : Set (Fin (n
     obtain ⟨vertex, member, minimum⟩ :=
       Finset.exists_mem_eq_inf' (othersNonempty index) point.val
     have other := (Finset.mem_erase.mp member).1
-    exact ⟨vertex, other, by simp [redistributed, other, minimumWeight, minimum]⟩⟩
+    refine ⟨vertex, other, ?_⟩
+    change redistributed index point vertex = 0
+    have attained : minimumWeight index point = point vertex := minimum
+    rw [redistributed, if_neg other, attained, sub_self, add_zero]⟩
   continuous_toFun := by
     have continuousMin : Continuous (minimumWeight index) :=
       Continuous.finset_inf'_apply (f := fun vertex (point : GeometricSimplex (n + 1)) =>

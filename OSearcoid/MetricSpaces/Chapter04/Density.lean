@@ -15,7 +15,7 @@ theorem theorem_4_2_1 (S : Set X) :
     ((∀ x, PointDistance x S = 0) ↔ closure S = univ) ∧
     (closure S = univ ↔ ∀ U, IsOpen U → U.Nonempty → (U ∩ S).Nonempty) := by
   refine ⟨?_, dense_iff_closure_eq.symm.trans dense_iff_inter_open⟩
-  rw [theorem_3_6_10_i, eq_univ_iff_forall]
+  simp only [theorem_3_6_10_i, eq_univ_iff_forall, mem_setOf_eq]
 abbrev ZeroDistanceFullClosureAndOpenTests := @theorem_4_2_1
 
 theorem definition_4_2_2 (S : Set X) : Dense S ↔ closure S = univ := dense_iff_closure_eq
@@ -43,7 +43,9 @@ abbrev EuclideanRationalTuplesDense := example_4_2_4
 theorem p076_l14 {n : ℕ} [NeZero n] (x : Euclidean n) {ε : ℝ} (positive : 0 < ε) :
     ∃ q ∈ rationalTuples n, (∀ i, |x i - q i| < ε / √(n : ℝ)) ∧
       dist x (WithLp.toLp 2 q) < ε := by
-  have threshold : 0 < min ε (ε / √(n : ℝ)) := by positivity
+  have dimension : 0 < (n : ℝ) := Nat.cast_pos.mpr (Nat.pos_of_neZero n)
+  have threshold : 0 < min ε (ε / √(n : ℝ)) :=
+    lt_min positive (div_pos positive (Real.sqrt_pos.mpr dimension))
   obtain ⟨_, ⟨q, member, rfl⟩, near⟩ := (example_4_2_4 n).exists_dist_lt x threshold
   refine ⟨q, member, fun i => ?_, near.trans_le (min_le_left _ _)⟩
   rw [← Real.dist_eq]
@@ -65,7 +67,7 @@ abbrev DyadicRationals := example_4_2_5_dyadics
 theorem example_4_2_5_dense : Dense DyadicRationals := by
   apply dense_iff_exists_between.mpr
   intro a b order
-  obtain ⟨n, large⟩ := exists_lt_pow (show (1 : ℝ) < 2 by norm_num) (1 / (b - a))
+  obtain ⟨n, large⟩ := pow_unbounded_of_one_lt (1 / (b - a)) (show (1 : ℝ) < 2 by norm_num)
   have largeNext := large.trans (pow_lt_pow_right₀ (by norm_num : (1 : ℝ) < 2)
     (Nat.lt_succ_self n))
   have width := (div_lt_iff₀ (sub_pos.mpr order)).mp largeNext
@@ -144,7 +146,7 @@ theorem exercise_4_18 (X : Type*) [MetricSpace X] :
     have void : interior ({x} : Set X) = ∅ := by
       apply eq_empty_of_forall_notMem
       intro y inside
-      have equal : y = x := interior_subset inside
+      have equal : y = x := mem_singleton_iff.mp (interior_subset inside)
       subst y
       exact notOpen (interior_eq_iff_isOpen.mp
         (Subset.antisymm interior_subset (singleton_subset_iff.mpr inside)))

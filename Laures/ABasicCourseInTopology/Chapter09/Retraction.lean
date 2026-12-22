@@ -113,7 +113,9 @@ theorem figure_9_5 (N : Type) [Fintype N] :
       · simpa [faceWeight,bottom] using weightBound pair none
       · rcases edge with low|high
         · simpa [faceWeight,low] using weightBound pair (some index)
-        · simpa [faceWeight,high] using weightBound pair (some index)
+        · have bound := weightBound pair (some index)
+          norm_num [faceWeight,high] at bound
+          exact bound
     apply Prod.ext
     · apply Subtype.ext
       change 2 - (2 - pair.1.val) / radius pair = pair.1.val

@@ -55,18 +55,20 @@ theorem p082_l44 (X : Type*) :
 abbrev TaggedRayIsADisjointCopy := @p082_l44
 
 theorem example_4_6_1 (z : X) :
-    letI := (example_4_6_1_metric z).1.toSpace
+    letI attachedSpace := (example_4_6_1_metric z).1.toSpace
+    letI := attachedSpace.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
     let original := range (Sum.inl : X → X ⊕ Ray)
     Isometry (Sum.inl : X → X ⊕ Ray) ∧
     PointDistance (Sum.inl z) (range (Sum.inr : Ray → X ⊕ Ray)) = 0 ∧
       Sum.inl z ∈ original ∩ Boundary original ∧ ¬ IsOpen original := by
-  letI := (example_4_6_1_metric z).1.toSpace
+  letI attachedSpace := (example_4_6_1_metric z).1.toSpace
+  letI := attachedSpace.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
   let original := range (Sum.inl : X → X ⊕ Ray)
   let ray := range (Sum.inr : Ray → X ⊕ Ray)
   have near : Sum.inl z ∈ closure ray := by
-    apply Metric.mem_closure_iff.mpr
+    apply (Metric.mem_closure_iff (s := ray) (a := Sum.inl z)).mpr
     intro r positive
-    let t : Ray := ⟨r/2, half_pos positive⟩
+    let t : Ray := ⟨r/2, mem_Ioi.mpr (half_pos positive)⟩
     refine ⟨Sum.inr t, ⟨t, rfl⟩, ?_⟩
     change attachedDistance z (.inl z) (.inr t) < r
     rw [(example_4_6_1_metric z).2.2.2, dist_self, zero_add]

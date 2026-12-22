@@ -64,8 +64,8 @@ theorem p145_l21_corrected (ordered : a < b) :
         apply intervalIntegral.integral_pos ordered
           ((f.continuous.comp continuous_projIcc).norm.pow 2).continuousOn
           (fun _ _ => sq_nonneg _)
-        exact ⟨point.val, point.property, by simpa using sq_pos_of_ne_zero
-          (norm_ne_zero_iff.mpr nonzero)⟩
+        refine ⟨point.val, point.property, ?_⟩
+        simpa only [projIcc_val] using sq_pos_of_ne_zero (norm_ne_zero_iff.mpr nonzero)
       unfold TracePairing p145_l20 at vanishes
       simp only [Complex.mul_conj, Complex.normSq_eq_norm_sq, intervalIntegral.integral_ofReal,
         Complex.ofReal_eq_zero] at vanishes

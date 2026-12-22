@@ -10,7 +10,7 @@ abbrev PlaneDisk := ↥(Metric.closedBall (0 : ℂ) 1)
 
 def boundaryIn : C(Circle,PlaneDisk) :=
   ⟨fun z => ⟨z.val,by simpa [Metric.mem_closedBall] using z.norm_coe.le⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    by apply Continuous.subtype_mk; exact continuous_subtype_val⟩
 
 theorem corollary_6_4_5_retract : ¬ ∃ r : C(PlaneDisk,Circle),
     r.comp boundaryIn = ContinuousMap.id Circle := by
@@ -40,7 +40,7 @@ private def hitTime (x d : ℂ) := root (‖d‖^2) ⟪x,d⟫_ℝ (1-‖x‖^2)
 
 private lemma reachesBoundary (x : PlaneDisk) (d : ℂ) (hd : d ≠ 0) :
     0 ≤ hitTime x.val d ∧ ‖x.val + hitTime x.val d • d‖ = 1 := by
-  have hx : ‖x.val‖ ≤ 1 := by simpa [Metric.mem_closedBall] using x.property
+  have hx : ‖x.val‖ ≤ 1 := by simpa only [dist_zero_right] using Metric.mem_closedBall.mp x.property
   have hc : 0 ≤ 1-‖x.val‖^2 := by nlinarith [norm_nonneg x.val]
   have e := root_eq (b := ⟪x.val,d⟫_ℝ) (pow_pos (norm_pos_iff.mpr hd) 2) hc
   refine ⟨e.1,?_⟩
@@ -69,14 +69,15 @@ theorem figure_6_7 (f : C(PlaneDisk,PlaneDisk)) (h : ∀ x, f x ≠ x) :
     ⟨_,(reachesBoundary x _ (hd x)).1,rfl⟩⟩
   have hb : 0 ≤ ⟪z.val,d (boundaryIn z)⟫_ℝ := by
     let y := (f (boundaryIn z)).val
-    have hy : ‖y‖ ≤ 1 := by simpa [Metric.mem_closedBall,y] using (f (boundaryIn z)).property
+    have hy : ‖y‖ ≤ 1 := by
+      simpa only [y,dist_zero_right] using Metric.mem_closedBall.mp (f (boundaryIn z)).property
     change 0 ≤ ⟪z.val,z.val-y⟫_ℝ
     rw [inner_sub_right,real_inner_self_eq_norm_sq,z.norm_coe]
     have hzy := real_inner_le_norm z.val y
     rw [z.norm_coe] at hzy
     linarith
   have e : hitTime z.val (d (boundaryIn z)) = 0 := by
-    simp [hitTime,root,z.norm_coe,Real.sqrt_sq hb]
+    rw [hitTime,root,z.norm_coe,one_pow,sub_self,mul_zero,add_zero,Real.sqrt_sq hb,sub_self,zero_div]
   apply Circle.ext
   change z.val + hitTime z.val (d (boundaryIn z)) • d (boundaryIn z) = z.val
   rw [e,zero_smul,add_zero]

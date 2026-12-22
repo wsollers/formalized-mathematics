@@ -2,6 +2,7 @@ import Kinsey.TopologyOfSurfaces.Chapter09.Loops
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Analysis.Complex.Basic
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.GroupTheory.Perm.Fin
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Push
@@ -17,7 +18,8 @@ abbrev Relabel := Equiv.Perm Labels
 def triples : Set (Labels → ℂ) := {x | Injective x}
 abbrev Ordered := ↥triples
 
-def initial : Ordered := ⟨fun i => (i.val : ℂ),fun _ _ h => Fin.ext (by exact_mod_cast h)⟩
+def initial : Ordered :=
+  ⟨fun i => (i.val : ℂ),fun _ _ h => Fin.ext (Nat.cast_injective (R := ℂ) h)⟩
 
 instance : LocallyCompactSpace Ordered := by
   apply IsOpen.locallyCompactSpace
@@ -36,8 +38,13 @@ instance : MulAction Relabel Ordered where
   mul_smul _ _ _ := rfl
 
 instance : ContinuousConstSMul Relabel Ordered where
-  continuous_const_smul g := Continuous.subtype_mk
-    (continuous_pi fun i => (continuous_apply (g.symm i)).comp continuous_subtype_val) _
+  continuous_const_smul g := by
+    apply continuous_induced_rng.mpr
+    change Continuous (fun x : Ordered => fun i => x.val (g.symm i))
+    apply continuous_pi
+    intro i
+    exact (continuous_apply (A := fun _ : Labels => ℂ) (g.symm i)).comp
+      (show Continuous (fun x : Ordered => x.val) from continuous_subtype_val)
 
 instance : IsCancelSMul Relabel Ordered := by
   apply isCancelSMul_iff_eq_one_of_smul_eq.mpr
@@ -78,8 +85,8 @@ instance : PathConnectedSpace Ordered where
     exact ⟨{
       toFun := fun t => ⟨line (p t),Classical.byContradiction (hp t)⟩
       continuous_toFun := by unfold line; fun_prop
-      source' := Subtype.ext (by rw [p.source]; exact a)
-      target' := Subtype.ext (by rw [p.target]; exact b) }⟩
+      source' := Subtype.ext ((congrArg line p.source).trans a)
+      target' := Subtype.ext ((congrArg line p.target).trans b) }⟩
 
 abbrev Unordered := Quotient (MulAction.orbitRel Relabel Ordered)
 def forget : Ordered → Unordered := Quotient.mk _
@@ -102,8 +109,7 @@ theorem theorem_9_14_nonabelian :
   rw [map_mul,map_mul,hp,hq] at h'
   have ne : a*b ≠ b*a := by
     intro e
-    have h0 := DFunLike.congr_fun e 0
-    norm_num [a,b,Equiv.swap_apply_def] at h0
+    exact (by decide : (1 : Fin 3) ≠ 2) (DFunLike.congr_fun e 0)
   exact ne (congrArg unop h')
 abbrev NoncommutingLoopsOfUnorderedTriples := theorem_9_14_nonabelian
 

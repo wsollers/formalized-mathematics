@@ -58,7 +58,7 @@ abbrev UnionOfClosuresBound := @problem_2_5_7
 
 theorem problem_2_5_8_a : closure (Iio (0:ℝ) ∩ Ioi 0) ≠ closure (Iio 0) ∩ closure (Ioi 0) := by
   have empty : Iio (0:ℝ) ∩ Ioi 0 = ∅ := eq_empty_of_forall_notMem fun _ member =>
-    (not_lt.mpr member.1.le) member.2
+    (mem_Iio.mp member.1).asymm (mem_Ioi.mp member.2)
   rw [empty,closure_empty,closure_Iio,closure_Ioi]
   exact fun same => by simpa using Set.ext_iff.mp same 0
 abbrev AdjacentOpenRays := problem_2_5_8_a
@@ -191,7 +191,10 @@ theorem problem_2_5_16_b :
     · rintro rfl U near
       obtain ⟨V,included,opened,inside⟩ := mem_nhds_iff.1 near
       exact ⟨1,⟨included (by rw [opened inside]; trivial),rfl⟩,by decide⟩
-  exact ⟨limit,by rw [closure_eq_self_union_derivedSet,limit]; simp⟩
+  refine ⟨limit, ?_⟩
+  rw [closure_eq_self_union_derivedSet, limit]
+  ext x
+  simp [or_comm]
 abbrev ThreePointClusterCalculation := problem_2_5_16_b
 
 end Wilansky.TopologyForAnalysis.Chapter02

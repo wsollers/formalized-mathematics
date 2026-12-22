@@ -172,7 +172,7 @@ def p233_l32 (m n : ℕ) :
       refine ⟨Nat.count_monotone moved orderedValues, ?_⟩
       have decompose : walk b = walk a +
           Nat.count (fun position => moved (a.val + position)) (b.val - a.val) := by
-        simpa only [Nat.add_sub_of_le orderedValues] using
+        simpa only [walk, movesBefore, moved, Nat.add_sub_of_le orderedValues] using
           Nat.count_add moved a.val (b.val - a.val)
       have bound := Nat.count_le (fun position => moved (a.val + position)) (n := b.val - a.val)
       omega
@@ -192,7 +192,7 @@ def p233_l32 (m n : ℕ) :
     ext index
     change index ∈ Finset.univ.filter (fun position : Fin (m + n) =>
       movesBefore steps.val position.val < movesBefore steps.val (position.val + 1)) ↔ index ∈ steps.val
-    rw [Finset.mem_filter, Finset.mem_univ, true_and]
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
     rw [moveStep]
     split <;> simp_all
 abbrev StaircaseEncoding := p233_l32
@@ -204,7 +204,7 @@ theorem figure_11_2 :
   let positions : {steps : Finset (Fin 6) // steps.card = 3} := ⟨{0,3,5}, by decide⟩
   let chain := (StaircaseEncoding.{u} 3 3).symm positions
   have steps : horizontalSteps chain = positions.val :=
-    congrArg Subtype.val ((StaircaseEncoding 3 3).apply_symm_apply positions)
+    congrArg Subtype.val ((StaircaseEncoding.{u} 3 3).apply_symm_apply positions)
   have point (index : Fin 7) (horizontal vertical : Fin 4)
       (count : movesBefore positions.val index.val = horizontal.val)
       (rank : horizontal.val + vertical.val = index.val) :
@@ -261,10 +261,13 @@ theorem p233_l30_counterexample :
     · exact (SquareTriangulation.2 first.val).1.trans (SquareTriangulation.2 second.val).1.symm
     · exact first.property.trans second.property.symm
     · exact (SquareTriangulation.2 first.val).2.1.trans (SquareTriangulation.2 second.val).2.1.symm
-  rcases isEmpty_or_nonempty {chain : Maximal.{u} 1 1 // objEquiv chain.val 1 = (1,0)} with
-    empty | ⟨chain⟩
-  · simp
-  · exact (Nat.card_of_subsingleton chain).le
+  let completions := {chain : Maximal.{u} 1 1 // objEquiv chain.val 1 = (1,0)}
+  by_cases existsChain : Nonempty completions
+  · exact (Nat.card_of_subsingleton (Classical.choice existsChain)).le
+  · letI : IsEmpty completions := not_nonempty_iff.mp existsChain
+    change Nat.card completions ≤ 1
+    rw [Nat.card_of_isEmpty]
+    exact zero_le_one
 abbrev ExteriorSideHasAtMostOneCompletion := p233_l30_counterexample
 
 def p234_l06 (chain : Maximal.{u} m n) :

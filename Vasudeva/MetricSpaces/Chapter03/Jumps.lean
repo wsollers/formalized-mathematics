@@ -15,9 +15,9 @@ def irrationalSegment := {x : ℝ | x ∈ Icc 0 1 ∧ Irrational x}
 def enumerates (r : ℕ → ℝ) := range r = {x | x ∈ Icc 0 1 ∧ ¬Irrational x}
 
 lemma massPositive (n : ℕ) : 0 < mass n := by unfold mass; positivity
-lemma massSum : Summable mass := by
-  simpa [mass, pow_succ] using (summable_geometric_of_lt_one
-    (by norm_num : (0 : ℝ) ≤ 1/2) (by norm_num)).mul_right (1/2)
+lemma massSum : Summable mass :=
+  (summable_nat_add_iff 1).mpr
+    (summable_geometric_of_lt_one (by norm_num : (0 : ℝ) ≤ 1/2) (by norm_num))
 
 variable (r : ℕ → ℝ)
 lemma belowBound (x : ℝ) (n : ℕ) : ‖belowMass r x n‖ ≤ mass n := by

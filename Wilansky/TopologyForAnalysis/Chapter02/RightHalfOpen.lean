@@ -10,6 +10,7 @@ def example_2_6_3 := generateFrom halfOpenIntervals
 abbrev RightHalfOpenTopology := example_2_6_3
 
 theorem p044_l08 : IsTopologicalBasis (t := RightHalfOpenTopology) halfOpenIntervals := by
+  letI := RightHalfOpenTopology
   refine ⟨?_,eq_univ_of_forall fun x => ⟨Ico x (x+1),⟨_,_,rfl⟩,le_rfl,lt_add_one _⟩,rfl⟩
   rintro _ ⟨a,b,rfl⟩ _ ⟨c,d,rfl⟩ x member
   exact ⟨_,⟨_,_,Ico_inter_Ico⟩,member,Subset.rfl⟩
@@ -17,6 +18,7 @@ abbrev RightHalfOpenBasis := p044_l08
 
 theorem rightNeighborhood (x : ℝ) (N : Set ℝ) :
     N ∈ @nhds ℝ RightHalfOpenTopology x ↔ ∃ b > x, Ico x b ⊆ N := by
+  letI := RightHalfOpenTopology
   rw [p044_l08.mem_nhds_iff]
   constructor
   · rintro ⟨_,⟨a,b,rfl⟩,⟨lower,upper⟩,included⟩
@@ -48,7 +50,7 @@ abbrev RightHalfOpenZeroDimensional := p044_l11
 theorem p044_l13 : RightHalfOpenTopology < (inferInstance : TopologicalSpace ℝ) := by
   refine lt_of_le_not_ge ?_ (fun reverse => problem_2_1_1_a (reverse _ (p044_l09 0 1).2))
   intro U opened
-  apply p044_l08.isOpen_iff.2
+  apply (IsTopologicalBasis.isOpen_iff (t := RightHalfOpenTopology) p044_l08).2
   intro x inside
   obtain ⟨r,positive,included⟩ := (example_2_1_7 _).1 opened x inside
   refine ⟨Ico x (x+r),⟨_,_,rfl⟩,⟨le_rfl,by linarith⟩,fun y member => ?_⟩

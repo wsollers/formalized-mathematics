@@ -33,7 +33,8 @@ abbrev RowPhase := p124_l10
 theorem p124_l11 (z : ℂ) : ‖RowPhase z‖ = 1 ∧ z * RowPhase z = (‖z‖ : ℂ) := by
   by_cases vanishing : z = 0
   · simp [RowPhase, p124_l10, vanishing]
-  · simp [RowPhase, p124_l10, vanishing, norm_div, norm_ne_zero_iff.mpr vanishing]
+  · simp [RowPhase, p124_l10, vanishing, norm_div, norm_ne_zero_iff.mpr vanishing,
+      mul_div_cancel₀ _ vanishing]
 
 abbrev RowPhaseProperties := p124_l11
 
@@ -99,6 +100,7 @@ theorem p124_l25 (rows : RowSumBound A k) (c x y : BoundedColumn) (i : ℕ) :
   change ‖(p124_l22 rows c x - p124_l22 rows c y) i‖ ≤ _
   rw [p124_l24]
   have absolute := (p124_l18 rows (x-y) i).1.norm
+  change ‖∑' j, A i j * (x-y) j‖ ≤ _
   simpa only [norm_mul, lp.coeFn_sub, Pi.sub_apply] using norm_tsum_le_tsum_norm absolute
 abbrev BoundedRowTriangle := @p124_l25
 
@@ -117,12 +119,18 @@ lemma matrixFixedCriterion {x c y : ℕ → ℂ} (product : MatrixTransform A x 
     InfiniteSystem A c x ↔ y + c = x := by
   rw [← eq_sub_iff_add_eq]
   exact ⟨fun solution => funext fun i => tendsto_nhds_unique (product i) (solution i),
-    fun equal => equal ▸ product⟩
+    fun equal => by rw [equal] at product; exact product⟩
 
 theorem p125_l06 (rows : RowSumBound A k) (positive : 0 < k) (small : k < 1)
     (c : BoundedColumn) : ∃! x : BoundedColumn, InfiniteSystem A c x := by
-  have criterion (x : BoundedColumn) : InfiniteSystem A c x ↔ p124_l22 rows c x = x :=
-    (matrixFixedCriterion (p124_l19_b rows x)).trans Subtype.ext_iff.symm
+  have criterion (x : BoundedColumn) : InfiniteSystem A c x ↔ p124_l22 rows c x = x := by
+    rw [matrixFixedCriterion (p124_l19_b rows x)]
+    constructor
+    · intro same
+      apply lp.ext
+      exact same
+    · intro same
+      exact congrArg (fun z : BoundedColumn => (z : ℕ → ℂ)) same
   simp_rw [criterion]
   exact globalFixed positive.le small (p124_l26 rows c)
 abbrev UniqueBoundedColumnSolution := @p125_l06

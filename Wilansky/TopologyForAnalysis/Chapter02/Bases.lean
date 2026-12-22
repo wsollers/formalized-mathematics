@@ -10,7 +10,8 @@ theorem p041_l61 [TopologicalSpace X] {U V : Set X} (first : IsOpen U) (second :
     IsOpen (U ∪ V) := first.union second
 abbrev TwoOpensForceUnion := @p041_l61
 
-theorem p042_l04 : ∃ t : TopologicalSpace ℝ, IsOpen[t] (Ioo 0 1) ∧ t ≠ inferInstance ∧
+theorem p042_l04 : ∃ t : TopologicalSpace ℝ, IsOpen[t] (Ioo 0 1) ∧
+    t ≠ (inferInstance : TopologicalSpace ℝ) ∧
     ∀ U, IsOpen[t] U ↔ U = ∅ ∨ U = Ioo 0 1 ∨ U = univ := by
   obtain ⟨t,opens⟩ := (p029_l20 _).1 (problem_2_1_2 (Ioo (0:ℝ) 1))
   refine ⟨t,(opens _).1 (.inr (.inl rfl)),?_,fun U => (opens U).symm⟩
@@ -96,22 +97,32 @@ theorem example_2_6_2 [PseudoMetricSpace X] :
 abbrev GlobalReciprocalCellBase := @example_2_6_2
 
 theorem theorem_2_6_1 {first second : TopologicalSpace X} {B : Set (Set X)}
-    (one : IsTopologicalBasis (t := first) B) (two : IsTopologicalBasis (t := second) B) :
-    first = second := one.eq_generateFrom.trans two.eq_generateFrom.symm
+    (firstBasis : IsTopologicalBasis (t := first) B)
+    (secondBasis : IsTopologicalBasis (t := second) B) : first = second := by
+  have firstGenerated : first = generateFrom B := by
+    letI := first
+    exact firstBasis.eq_generateFrom
+  letI := second
+  exact firstGenerated.trans secondBasis.eq_generateFrom.symm
 abbrev CommonBaseDeterminesTopology := @theorem_2_6_1
 
 def basisConditions (B : Set (Set X)) := ⋃₀ B = univ ∧
   ∀ U ∈ B, ∀ V ∈ B, ∀ x ∈ U ∩ V, ∃ W ∈ B, x ∈ W ∧ W ⊆ U ∩ V
 
+private theorem generatedBasis {B : Set (Set X)} (valid : basisConditions B) :
+    IsTopologicalBasis (t := generateFrom B) B := by
+  letI := generateFrom B
+  exact ⟨valid.2, valid.1, rfl⟩
+
 theorem theorem_2_6_2 {B : Set (Set X)} (valid : basisConditions B) :
     ∃! t : TopologicalSpace X, IsTopologicalBasis (t := t) B :=
-  ⟨generateFrom B,⟨valid.2,valid.1,rfl⟩,fun _ basis => basis.eq_generateFrom⟩
+  ⟨generateFrom B, generatedBasis valid, fun _ basis => theorem_2_6_1 basis (generatedBasis valid)⟩
 abbrev UniqueBaseTopology := @theorem_2_6_2
 
 theorem p043_l06 {B : Set (Set X)} (valid : basisConditions B) (U : Set X) :
-    IsOpen[generateFrom B] U ↔ ∃ parts ⊆ B, U = ⋃₀ parts :=
-  (show IsTopologicalBasis (t := generateFrom B) B from
-    ⟨valid.2,valid.1,rfl⟩).open_iff_eq_sUnion
+    IsOpen[generateFrom B] U ↔ ∃ parts ⊆ B, U = ⋃₀ parts := by
+  letI := generateFrom B
+  exact (generatedBasis valid).open_iff_eq_sUnion
 abbrev OpenUnionsConstruction := @p043_l06
 
 def finiteIntersections (B : Set (Set X)) :=
@@ -138,16 +149,19 @@ theorem theorem_2_6_3 [TopologicalSpace X] (B : Set (Set X)) :
       exact ⟨_,⟨family,⟨finite,included⟩,rfl⟩,contains,smaller⟩
 abbrev SubbaseNeighborhoodTest := @theorem_2_6_3
 
-theorem generatedSubbase (B : Set (Set X)) : @Subbase _ (generateFrom B) B :=
-  ⟨fun _ member => isOpen_generateFrom_of_mem member,isTopologicalBasis_of_subbasis rfl⟩
+theorem generatedSubbase (B : Set (Set X)) : @Subbase _ (generateFrom B) B := by
+  letI := generateFrom B
+  exact ⟨fun _ member => isOpen_generateFrom_of_mem member, isTopologicalBasis_of_subbasis (s := B) rfl⟩
 
 theorem theorem_2_6_4 {B : Set (Set X)} (_cover : ⋃₀ B = univ) :
     ∃! t : TopologicalSpace X, @Subbase _ t B :=
   ⟨generateFrom B,generatedSubbase B,fun _ basis => theorem_2_6_1 basis.2 (generatedSubbase B).2⟩
 abbrev UniqueSubbaseTopology := @theorem_2_6_4
 
-theorem p043_l51 (B : Set (Set X)) : basisConditions (finiteIntersections B) :=
-  ⟨(generatedSubbase B).2.sUnion_eq,(generatedSubbase B).2.exists_subset_inter⟩
+theorem p043_l51 (B : Set (Set X)) : basisConditions (finiteIntersections B) := by
+  letI := generateFrom B
+  have basis := (generatedSubbase B).2
+  exact ⟨basis.sUnion_eq, basis.exists_subset_inter⟩
 abbrev FiniteMeetsSatisfyBaseConditions := @p043_l51
 
 theorem p043_l57 (B : Set (Set X)) :

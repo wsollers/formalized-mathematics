@@ -24,7 +24,7 @@ theorem p141_l10 (u d : StateVector m × StateVector n)
     have derivative (r : ℝ) (hr : r ∈ Icc (0 : ℝ) 1) :
         HasDerivAt g (fderiv ℝ F (segmentPoint u d r) d i) r := by
       have line : HasDerivAt (segmentPoint u d) d r := by
-        simpa [segmentPoint] using ((hasDerivAt_id' r).smul_const d).const_add u
+        simpa only [one_smul] using! ((hasDerivAt_id' r).smul_const d).const_add u
       exact (PiLp.proj 2 (fun _ : Fin n => ℝ) i (𝕜 := ℝ)).hasFDerivAt.comp_hasDerivAt r
         ((smooth r hr).hasFDerivAt.comp_hasDerivAt r line)
     apply exists_hasDerivAt_eq_zero (f := g) zero_lt_one
@@ -67,7 +67,8 @@ theorem p141_l19_system {S : Set (StateVector m × StateVector n)}
     exact ((smooth.contDiffAt (opened.mem_nhds u.property)).continuousAt_fderiv one_ne_zero).comp
       continuous_subtype_val.continuousAt
   have column : Continuous (fun u : S => StateJacobian F u (PiLp.single 2 j 1)) :=
-    derivative.clm_apply (continuous_const (c := (0, PiLp.single 2 j (1 : ℝ))))
+    derivative.clm_apply (continuous_const
+      (y := ((0, PiLp.single 2 j (1 : ℝ)) : StateVector m × StateVector n)))
   exact (PiLp.proj 2 (fun _ : Fin n => ℝ) i (𝕜 := ℝ)).continuous.comp column
 abbrev MixedJacobianDeterminantOnOpenSet := @p141_l19_system
 
@@ -78,8 +79,8 @@ theorem p141_l21 {P : Type*} [TopologicalSpace P] {A : P → Matrix (Fin n) (Fin
   have value : (MixedRows A (fun _ => p)).det = 1 := by
     have same : MixedRows A (fun _ => p) = A p := by ext i j; rfl
     rw [same, base, det_one]
-  exact ⟨value, (p141_l19 regular).continuousAt.eventually
-    (lt_mem_nhds (by rw [value]; norm_num))⟩
+  have lower : 1/2 < (MixedRows A (fun _ => p)).det := by rw [value]; norm_num
+  exact ⟨value, (p141_l19 regular).continuousAt.eventually (lt_mem_nhds lower)⟩
 abbrev MixedDeterminantBoundedAwayFromZero := @p141_l21
 
 theorem p141_l24 (A : Matrix (Fin n) (Fin n) ℝ) (B : Matrix (Fin n) (Fin m) ℝ)
@@ -130,7 +131,7 @@ theorem p141_l26_counterexample {jump : ℝ} (nonzero : jump ≠ 0) :
       ((right.continuousWithinAt (x := jump) (s := Ioi jump)).tendsto.congr' same.symm)
     simp only [coefficient, choose, le_refl, if_true] at equal
     exact nonzero (by linarith)
-abbrev ArbitraryRolleSelectionCanJump := p141_l26_counterexample
+abbrev ArbitraryRolleSelectionCanJump := @p141_l26_counterexample
 
 theorem p141_l26_corrected (choose : ℝ → ℝ) (inside : ∀ h, choose h ∈ Ioo (0 : ℝ) 1) :
     Tendsto (fun h => h * choose h) (𝓝 0) (𝓝 0) := by

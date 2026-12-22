@@ -18,25 +18,31 @@ theorem p093_l21 (f g : ContinuousIntervalData) :
   simp only [dist_eq_norm]
 abbrev IntervalSupremumMetric := p093_l21
 
+private def frequencyIndex : ℤ → ℕ
+  | .ofNat 0 => 0
+  | .ofNat (n + 1) => 2 * n + 1
+  | .negSucc n => 2 * n + 2
+
 def p093_l27 : ℕ ≃ ℤ where
   toFun
     | 0 => 0
     | n + 1 => if n % 2 = 0 then Int.ofNat (n / 2 + 1) else Int.negSucc (n / 2)
-  invFun
-    | .ofNat 0 => 0
-    | .ofNat (n + 1) => 2 * n + 1
-    | .negSucc n => 2 * n + 2
+  invFun := frequencyIndex
   left_inv := by
     rintro (_ | n)
     · rfl
-    · split <;> dsimp <;> omega
+    · change frequencyIndex (if n % 2 = 0 then Int.ofNat (n / 2 + 1) else
+        Int.negSucc (n / 2)) = n + 1
+      split <;> rw [frequencyIndex] <;> omega
   right_inv := by
     rintro ((_ | n) | n)
     · rfl
-    · dsimp
-      split <;> omega
-    · dsimp
-      split <;> omega
+    · change (if (2 * n) % 2 = 0 then Int.ofNat (2 * n / 2 + 1) else
+        Int.negSucc (2 * n / 2)) = Int.ofNat (n + 1)
+      rw [if_pos (show (2 * n) % 2 = 0 by omega), show 2 * n / 2 = n by omega]
+    · change (if (2 * n + 1) % 2 = 0 then Int.ofNat ((2 * n + 1) / 2 + 1) else
+        Int.negSucc ((2 * n + 1) / 2)) = Int.negSucc n
+      rw [if_neg (show (2 * n + 1) % 2 ≠ 0 by omega), show (2 * n + 1) / 2 = n by omega]
 abbrev AlternatingFrequencyOrder := p093_l27
 
 theorem p093_l27_b (n : ℕ) :
@@ -174,8 +180,11 @@ theorem p094_l12_counterexample :
       pulseCoefficient (by norm_num) right, shift]
   · have squares (x : ℝ) : ‖pulse (-2) 0 x - pulse 0 2 x‖ ^ 2 =
         (Ioc (-2 : ℝ) 2).indicator (fun _ => (1 : ℝ)) x := by
-      simp only [pulse, indicator, mem_Ioc]
-      split_ifs <;> norm_num <;> linarith
+      rw [← Set.Ioc_union_Ioc_eq_Ioc (by norm_num : (-2 : ℝ) ≤ 0) (by norm_num : (0 : ℝ) ≤ 2)]
+      by_cases first : x ∈ Ioc (-2 : ℝ) 0
+      · have second : x ∉ Ioc (0 : ℝ) 2 := fun member => first.2.not_gt member.1
+        simp [pulse, indicator, first, second]
+      · by_cases second : x ∈ Ioc (0 : ℝ) 2 <;> simp [pulse, indicator, first, second]
     have inside : Ioc (-2 : ℝ) 2 ⊆ Ioc (-π) π :=
       Ioc_subset_Ioc (by linarith [pi_gt_three]) (by linarith [pi_gt_three])
     unfold p094_l05
@@ -220,7 +229,6 @@ theorem p093_l28_formula (f : PeriodicSquareData) (n : ℕ) :
     push_cast
     have nonzero : (π : ℂ) ≠ 0 := by exact_mod_cast pi_pos.ne'
     field_simp
-    ring
   simp_rw [kernel, smul_eq_mul]
 abbrev PeriodNormalizedKernel := p093_l28_formula
 
@@ -264,7 +272,7 @@ theorem p094_l12_corrected (f g : PeriodicSquareData) :
           show -π + 2 * π = π by ring, smul_eq_mul]
   rw [integral] at sum
   have reordered := (p093_l27.hasSum_iff).mpr sum
-  simpa only [Function.comp_apply, p093_l28_corrected, ← fourierBasis_repr, map_sub,
+  simpa only [Function.comp_def, p093_l28_corrected, ← fourierBasis_repr, map_sub,
     lp.coeFn_sub, Pi.sub_apply] using reordered
 abbrev ParsevalForDifferences := p094_l12_corrected
 
@@ -277,7 +285,7 @@ theorem p094_l05_b (f g : PeriodicSquareData) :
   rw [LinearIsometryEquiv.norm_map] at energy
   have reordered : HasSum (fun n => ‖p093_l28_corrected f n - p093_l28_corrected g n‖ ^ 2)
       (‖f - g‖ ^ 2) := by
-    simpa only [Function.comp_apply, map_sub, lp.coeFn_sub, Pi.sub_apply, fourierBasis_repr,
+    simpa only [Function.comp_def, map_sub, lp.coeFn_sub, Pi.sub_apply, fourierBasis_repr,
       p093_l28_corrected] using (p093_l27.hasSum_iff).mpr energy
   rw [p094_l05, (p094_l12_corrected f g).unique reordered, Real.sqrt_sq (norm_nonneg _),
     dist_eq_norm]

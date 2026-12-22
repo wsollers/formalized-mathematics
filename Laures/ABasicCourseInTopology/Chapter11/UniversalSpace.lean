@@ -47,6 +47,11 @@ private def coneWeights {n : ℕ} (time : I) (weights : GeometricSimplex n) :
       (stdSimplex.map Fin.succ weights).property time.property.1
       (sub_nonneg.mpr time.property.2) (by ring)⟩
 
+private lemma coneWeightsCoe {n : ℕ} (time : I) (weights : GeometricSimplex n) :
+    ⇑(coneWeights time weights) =
+      time.val • ⇑(stdSimplex.vertex (S := ℝ) (0 : Fin (n + 2))) +
+        (1 - time.val) • ⇑(stdSimplex.map Fin.succ weights) := rfl
+
 private lemma coneNatural {source target : SimplexCategory} (arrow : source ⟶ target)
     (time : I) (weights : GeometricSimplex source.len) :
     stdSimplex.map (addInitial arrow).toOrderHom (coneWeights time weights) =
@@ -55,21 +60,13 @@ private lemma coneNatural {source target : SimplexCategory} (arrow : source ⟶ 
       stdSimplex.map Fin.succ (stdSimplex.map arrow.toOrderHom weights) := by
     rw [stdSimplex.map_comp_apply, stdSimplex.map_comp_apply]
     rfl
-  have fixed := stdSimplex.map_vertex (S := ℝ) (addInitial arrow).toOrderHom 0
+  have fixed : stdSimplex.map (addInitial arrow).toOrderHom
+      (stdSimplex.vertex (S := ℝ) (0 : Fin (source.len + 2))) =
+      stdSimplex.vertex (0 : Fin (target.len + 2)) :=
+    stdSimplex.map_vertex (S := ℝ) (addInitial arrow).toOrderHom 0
   apply stdSimplex.ext
-  change FunOnFinite.linearMap ℝ ℝ (addInitial arrow).toOrderHom
-      (time.val • (stdSimplex.vertex (S := ℝ) 0).val +
-        (1 - time.val) • (stdSimplex.map Fin.succ weights).val) =
-    time.val • (stdSimplex.vertex (S := ℝ) 0).val +
-      (1 - time.val) • (stdSimplex.map Fin.succ (stdSimplex.map arrow.toOrderHom weights)).val
-  rw [map_add, map_smul, map_smul]
-  rw [show FunOnFinite.linearMap ℝ ℝ (addInitial arrow).toOrderHom
-      (stdSimplex.vertex (S := ℝ) 0).val = (stdSimplex.vertex (S := ℝ) 0).val from
-      congrArg Subtype.val fixed,
-    show FunOnFinite.linearMap ℝ ℝ (addInitial arrow).toOrderHom
-      (stdSimplex.map Fin.succ weights).val =
-      (stdSimplex.map Fin.succ (stdSimplex.map arrow.toOrderHom weights)).val from
-      congrArg Subtype.val shifted]
+  rw [stdSimplex.map_coe, coneWeightsCoe, coneWeightsCoe, map_add, map_smul, map_smul,
+    ← stdSimplex.map_coe, ← stdSimplex.map_coe, fixed, shifted]
 
 private def cone (base : U) (time : I) : ThickPoint U → ThickPoint U :=
   Quot.lift (fun piece : SpacePieces (totalDiagram U) =>

@@ -58,7 +58,10 @@ theorem figure_4_16 :
       (unitInterval.symm_inj.mp (congrArg (fun z : Cylinder => z.2) h)),fun p q => ?_,
     ⟨quotientModel (IsQuotientMap.of_surjective_continuous hs hc)⟩⟩
   change (first p.1,p.2) = (second q.1,unitInterval.symm q.2) ↔ _
-  rw [Prod.mk.injEq,join_arcs,Subtype.ext_iff,unitInterval.coe_symm_eq,eq_sub_iff_add_eq]
+  rw [Prod.mk.injEq,join_arcs]
+  apply and_congr_right
+  intro _
+  rw [Subtype.ext_iff,unitInterval.coe_symm_eq,eq_sub_iff_add_eq]
 abbrev PairedReversedStripsGiveCylinder := figure_4_16
 
 /-- A transverse cut keeps both banks. Piece i is parameterized upwards

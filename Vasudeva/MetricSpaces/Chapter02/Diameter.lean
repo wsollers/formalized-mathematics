@@ -63,17 +63,18 @@ theorem example_2_1_42_ii (unit : UnitDiscrete X) (A : Set X) :
   have bounded : IsBounded A := Metric.isBounded_iff.mpr ⟨1, fun x _ y _ => bound x y⟩
   refine ⟨fun finite => ?_, bounded, ?_⟩
   · obtain ⟨b, cap⟩ := finite.bddAbove
+    have positive : (0 : ℝ) < max 1 (b+1) := one_pos.trans_le (le_max_left _ _)
     exact (lt_max_of_lt_right (show b < b+1 by linarith)).not_ge
-      (cap (show max 1 (b+1) ∈ Ioi (0 : ℝ) from one_pos.trans_le (le_max_left _ _)))
+      (cap (mem_Ioi.mpr positive))
   · rintro ⟨x, left, y, right, different⟩
     exact le_antisymm (diam_le_of_forall_dist_le zero_le_one (fun x _ y _ => bound x y))
       ((unit x y different).symm.le.trans (dist_le_diam_of_mem bounded left right))
 abbrev PositiveRayAndDiscreteDiameter := @example_2_1_42_ii
 
 theorem example_2_1_42_iii :
-    letI := example_1_2_4_i.1.space
+    letI := example_1_2_4_i.1.space.toPseudoMetricSpace
     (∀ S : Set ℝ, IsBounded S) ∧ diam (univ : Set ℝ) = 1 := by
-  letI := example_1_2_4_i.1.space
+  letI := example_1_2_4_i.1.space.toPseudoMetricSpace
   have bound (x y : ℝ) : dist x y ≤ 1 := (compress_lt_one (abs_nonneg (x-y))).le
   have bounded (S : Set ℝ) : IsBounded S :=
     Metric.isBounded_iff.mpr ⟨1, fun x _ y _ => bound x y⟩
@@ -86,9 +87,8 @@ theorem example_2_1_42_iii :
     (mem_univ (1/(1-D))) (mem_univ (0 : ℝ))
   change compress |1/(1-D) - 0| ≤ D at contradict
   rw [sub_zero, abs_of_pos (by positivity), compress, div_le_iff₀ (by positivity)] at contradict
-  have small : D < 1 := smaller
   field_simp at contradict
-  nlinarith
+  nlinarith [pow_pos positive 2]
 abbrev CompressedRealDiameter := example_2_1_42_iii
 
 def axis (n : ℕ) : PowerSpace ℝ 2 := lp.single 2 n 1
@@ -163,7 +163,10 @@ theorem p084_l46 : let K := fun n => {q : ℚ | |(q : ℝ) - Real.sqrt 2| < step
   refine ⟨fun _ _ earlier _ near => lt_of_lt_of_le near (radiusAntitone earlier), fun n => ?_, ?_⟩
   · obtain ⟨q, left, right⟩ := exists_rat_btwn
       (show Real.sqrt 2 < Real.sqrt 2 + stepRadius n by linarith [radiusPositive n])
-    exact ⟨q, abs_lt.mpr ⟨by linarith [radiusPositive n], by linarith⟩⟩
+    refine ⟨q, ?_⟩
+    change |(q : ℝ) - Real.sqrt 2| < stepRadius n
+    rw [abs_of_pos (sub_pos.mpr left)]
+    linarith
   · apply eq_empty_of_forall_notMem
     intro q all
     have distinct : (q : ℝ) ≠ Real.sqrt 2 := fun equal => irrational_sqrt_two ⟨q, equal⟩
@@ -207,7 +210,7 @@ theorem theorem_2_1_44 (X : Type*) [MetricSpace X] : CompleteSpace X ↔
     let F := fun n => closure (u '' Ici n)
     have nested : Antitone F := fun _ _ earlier =>
       closure_mono (image_mono (Ici_subset_Ici.mpr earlier))
-    have within (n : ℕ) : u n ∈ F n := subset_closure ⟨n, le_rfl, rfl⟩
+    have within (n : ℕ) : u n ∈ F n := subset_closure ⟨n, self_mem_Ici, rfl⟩
     have shrinks : Tendsto (fun n => ediam (F n)) atTop (𝓝 0) := by
       rw [ENNReal.tendsto_nhds_zero]
       intro ε positive

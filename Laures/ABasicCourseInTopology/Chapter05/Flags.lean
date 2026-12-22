@@ -12,7 +12,7 @@ abbrev FullFlag (n : ℕ) :=
 
 scoped instance flagAction : MulAction (Rigid ℂ n) (FullFlag n) where
   smul g F := ⟨fun i => movePlane g (F.val i), fun _ _ h => map_mono (F.property h)⟩
-  one_smul F := Subtype.ext (funext fun i => one_smul _ (F.val i))
+  one_smul F := Subtype.ext (funext fun i => one_smul (Rigid ℂ n) (F.val i))
   mul_smul g h F := Subtype.ext (funext fun i => mul_smul g h (F.val i))
 
 theorem exercise_5_2_92_action : ContinuousSMul (Rigid ℂ n) (FullFlag n) := by
@@ -32,17 +32,20 @@ theorem exercise_5_2_92_action : ContinuousSMul (Rigid ℂ n) (FullFlag n) := by
     have hd := (continuous_id (X := Rigid ℂ n)).prodMap hp.continuous
     apply (hd.isClosedMap.isQuotientMap hd (Function.surjective_id.prodMap hp.surjective)).continuous_iff.mpr
     simp only [Function.comp_def,Prod.map_apply,id_eq,move_span]
-    exact hp.continuous.comp continuous_smul
-  exact hc.comp (continuous_fst.prodMk ((continuous_apply i).comp
-    (continuous_subtype_val.comp continuous_snd)))
+    have joint : Continuous (fun pair : Rigid ℂ n × Frame ℂ n i.val => pair.1 • pair.2) :=
+      continuous_smul
+    exact hp.continuous.comp joint
+  have coordinate : Continuous (fun F : FullFlag n => F.val i) :=
+    (continuous_apply (A := fun j : Fin (n+1) => Planes ℂ n j.val) i).comp continuous_subtype_val
+  exact hc.comp (continuous_fst.prodMk (coordinate.comp continuous_snd))
 abbrev UnitaryFlagAction := @exercise_5_2_92_action
 
 def layer (F : FullFlag n) (i : Fin n) :=
   (F.val i.castSucc).valᗮ ⊓ (F.val i.succ).val
 
 private theorem layerRank (F : FullFlag n) (i : Fin n) : finrank ℂ (layer F i) = 1 :=
-  finrank_add_inf_finrank_orthogonal' (F.property (Fin.castSucc_lt_succ i).le)
-    (by rw [(F.val _).property,(F.val _).property]; rfl)
+  finrank_add_inf_finrank_orthogonal' (F.property i.castSucc_le_succ)
+    (by rw [(F.val i.castSucc).property,(F.val i.succ).property] <;> rfl)
 
 private def vec (F : FullFlag n) (i : Fin n) : layer F i :=
   stdOrthonormalBasis ℂ (layer F i) ⟨0,by rw [layerRank]; decide⟩
@@ -66,7 +69,7 @@ private theorem adapted_step (F : FullFlag n) (i : Fin n) :
   simp only [adapted,asBasis_apply]
   exact (vec F i).property
 
-private theorem prefix (F : FullFlag n) (j : Fin (n+1)) :
+private theorem adaptedPrefixSpan (F : FullFlag n) (j : Fin (n+1)) :
     (F.val j).val = span ℂ (range (adapted F ∘ Fin.castLE (Nat.le_of_lt_succ j.isLt))) := by
   let a := Fin.castLE (Nat.le_of_lt_succ j.isLt)
   have ha : Function.Injective a := Fin.castLE_injective (Nat.le_of_lt_succ j.isLt)
@@ -85,7 +88,7 @@ private theorem flagMap (F E : FullFlag n) (g : Rigid ℂ n)
   apply Subtype.ext
   apply Submodule.eq_of_le_of_finrank_eq _ (((g • F).val j).property.trans (E.val j).property.symm)
   change (F.val j).val.map g.toLinearEquiv.toLinearMap ≤ (E.val j).val
-  rw [prefix F j,map_span]
+  rw [adaptedPrefixSpan F j,map_span]
   apply span_le.mpr
   rintro _ ⟨_,⟨i,rfl⟩,rfl⟩
   let a := Fin.castLE (Nat.le_of_lt_succ j.isLt) i
@@ -107,8 +110,10 @@ theorem exercise_5_2_92_stabilizer (F : FullFlag n) (g : Rigid ℂ n) :
       ∀ i, ∃ c : ℂ, ‖c‖ = 1 ∧ g (adapted F i) = c • adapted F i := by
   constructor
   · intro hg i
-    have hm (j : Fin (n+1)) : (F.val j).val.map g.toLinearEquiv.toLinearMap = (F.val j).val :=
-      congrArg (fun E : FullFlag n => (E.val j).val) (show g • F = F from hg)
+    have hm (j : Fin (n+1)) : (F.val j).val.map g.toLinearEquiv.toLinearMap = (F.val j).val := by
+      have fixed : movePlane g (F.val j) = F.val j :=
+        congrArg (fun E : FullFlag n => E.val j) (show g • F = F from hg)
+      exact congrArg Subtype.val fixed
     have hp : g (adapted F i) ∈ layer F i := by
       obtain ⟨ho,hs⟩ := adapted_step F i
       constructor
@@ -117,7 +122,7 @@ theorem exercise_5_2_92_stabilizer (F : FullFlag n) (g : Rigid ℂ n) :
       · rw [← hm i.succ]
         exact ⟨_,hs,rfl⟩
     have hline : ℂ ∙ adapted F i = layer F i :=
-      Submodule.eq_of_le_of_finrank_eq (span_singleton_le_iff_mem.mpr (adapted_step F i))
+      Submodule.eq_of_le_of_finrank_eq ((span_singleton_le_iff_mem _ _).mpr (adapted_step F i))
         (by rw [layerRank,finrank_span_singleton ((adapted F).orthonormal.ne_zero i)])
     rw [← hline,mem_span_singleton] at hp
     obtain ⟨c,hc⟩ := hp

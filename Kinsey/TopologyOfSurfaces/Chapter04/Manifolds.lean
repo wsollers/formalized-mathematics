@@ -116,7 +116,7 @@ theorem figure_4_22_space (a b c d : ℝ) (hb : b < 0) (hd : 0 < d) :
   · left; simpa [f,e] using hb.ne
   by_cases e' : t.val = 1
   · left; simpa [f,e'] using hd.ne'
-  exact Or.inr (mul_ne_zero e (sub_ne_zero.mpr e'.symm))
+  exact Or.inr (mul_ne_zero e (sub_ne_zero.mpr (Ne.symm e')))
 abbrev ArchAvoidingLine := figure_4_22_space
 
 def definition_4_7 (X : Type*) [TopologicalSpace X] :=
