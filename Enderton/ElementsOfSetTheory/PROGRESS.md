@@ -15,6 +15,7 @@ ambiguous. See [source](SOURCE.md), [representation](REPRESENTATION.md),
 | Chapter02 | 27–44 | 39 | 0 | 47 | 35:26 `p035_l26` |
 | Chapter03 | 45–75 | 18 | 1 | 89 | 48:32 `exercise_3_1` |
 | Chapter04 | 76–99 | 37 | 1 | 38 | 80:5 `exercise_4_1` |
-| Total | 11–99 | 107 | 3 | 193 | 11:16 `p011_l16` |
+| Chapter05 | 100–137 | 36 | 0 | 28 | 106:5 `lemma_5ZE` |
+| Total | 11–137 | 143 | 3 | 221 | 11:16 `p011_l16` |
 
-Next: PDF 100, Chapter05.
+Next: PDF 138, Chapter06.

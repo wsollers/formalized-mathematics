@@ -39,3 +39,13 @@ are exactly the values of `numeral`. Numerical equations use `ℕ`. The
 categoricity argument is the independent typed recursion proof also used
 in the second-order logic chapter; it uses injectivity, omission of zero
 and induction on arbitrary subsets, not a first-order induction scheme.
+
+## Chapter05 · Construction of the real numbers
+
+Integer representatives are pairs of naturals; `difference` maps them to
+`ℤ` and equality there is proved equivalent to the source relation. The
+arithmetic laws after passage to a quotient are stated for standard types;
+they do not stand in for well-definedness of operations on representatives.
+Dedekind cuts are actual rational subsets, ordered by inclusion. The
+supremum argument uses union, not completeness of a pre-existing `ℝ`.
+The later ordered-field exercises use the standard structures separately.
