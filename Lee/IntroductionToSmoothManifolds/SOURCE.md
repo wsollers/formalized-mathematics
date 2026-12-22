@@ -33,3 +33,4 @@ private renders, not every page. No claim of exhaustive item-level review.
 | 11 The Cotangent Bundle | 290–321 | 272–303 |
 | 12 Tensors | 322–344 | 304–326 |
 | 13 Riemannian Metrics | 345–366 | 327–348 |
+| 14 Differential Forms | 367–394 | 349–376 |

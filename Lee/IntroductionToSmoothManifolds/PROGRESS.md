@@ -23,6 +23,7 @@ parent does not imply every part is open. No chapter is complete.
 | 11 The Cotangent Bundle | 290–321 | 7 | 3 | 185 | 195 |
 | 12 Tensors | 322–344 | 2 | 2 | 144 | 148 |
 | 13 Riemannian Metrics | 345–366 | 2 | 0 | 139 | 141 |
-| Total | 19–366 | 56 | 19 | 1973 | 2048 |
+| 14 Differential Forms | 367–394 | 3 | 1 | 127 | 131 |
+| Total | 19–394 | 59 | 20 | 2100 | 2179 |
 
-Next: PDF 367.
+Next: PDF 395.

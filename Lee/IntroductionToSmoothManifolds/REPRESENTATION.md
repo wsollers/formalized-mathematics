@@ -103,3 +103,10 @@ positive quadratic diagonal. For the full metric theorem one must still
 assemble those fibers and establish smoothness of the tensor field.
 The Euclidean formula uses the standard inner product on `EuclideanSpace`.
 
+## 14 Differential Forms
+
+`AlternatingMap` uses vanishing on repeated arguments. The swap law is
+proved, not taken as a new axiom. For a top form a `Fin n`-indexed basis
+records the dimension hypothesis. Proposition 14.9 handles singular as
+well as nonsingular endomorphisms and keeps the determinant sign.
+
