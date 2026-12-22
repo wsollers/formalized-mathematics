@@ -2233,5 +2233,619 @@
     "mathlib": [],
     "status": "open",
     "issue": "Prove invariance of the boundary under half-space chart isomorphisms."
+  },
+  {
+    "id": "p050_l23",
+    "kind": "claim",
+    "pdf": [
+      50,
+      51
+    ],
+    "printed": [
+      "37",
+      "38"
+    ],
+    "lines": [
+      23,
+      17
+    ],
+    "summary": "Reconcile bundle charts, fiber linearity and smooth transition maps with a dependent bundle.",
+    "dependencies": [],
+    "file": "Chapter03/Tangent.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Reconcile bundle charts, fiber linearity and smooth transition maps with a dependent bundle."
+  },
+  {
+    "id": "chapter03_proposition_1_1",
+    "kind": "proposition",
+    "pdf": [
+      52,
+      52
+    ],
+    "printed": [
+      "39",
+      "39"
+    ],
+    "lines": [
+      9,
+      17
+    ],
+    "summary": "Extract smoothness of an operator-valued family from evaluation in finite dimension.",
+    "dependencies": [],
+    "file": "Chapter03/Tangent.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Extract smoothness of an operator-valued family from evaluation in finite dimension."
+  },
+  {
+    "id": "chapter03_proposition_1_2",
+    "kind": "proposition",
+    "pdf": [
+      52,
+      53
+    ],
+    "printed": [
+      "39",
+      "40"
+    ],
+    "lines": [
+      40,
+      9
+    ],
+    "summary": "Construct the total space and its smooth structure from trivialization data.",
+    "dependencies": [],
+    "file": "Chapter03/Tangent.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Construct the total space and its smooth structure from trivialization data."
+  },
+  {
+    "id": "chapter03_proposition_1_3",
+    "kind": "proposition",
+    "pdf": [
+      55,
+      55
+    ],
+    "printed": [
+      "42",
+      "42"
+    ],
+    "lines": [
+      18,
+      24
+    ],
+    "summary": "Assemble local linear representatives to a smooth morphism of total spaces.",
+    "dependencies": [],
+    "file": "Chapter03/Tangent.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Assemble local linear representatives to a smooth morphism of total spaces."
+  },
+  {
+    "id": "p055_l32",
+    "kind": "claim",
+    "pdf": [
+      55,
+      55
+    ],
+    "printed": [
+      "42",
+      "42"
+    ],
+    "lines": [
+      32,
+      36
+    ],
+    "summary": "Establish closure of bundle morphisms under composition.",
+    "dependencies": [],
+    "file": "Chapter03/Tangent.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Establish closure of bundle morphisms under composition."
+  },
+  {
+    "id": "p056_l13",
+    "kind": "claim",
+    "pdf": [
+      56,
+      56
+    ],
+    "printed": [
+      "43",
+      "43"
+    ],
+    "lines": [
+      13,
+      22
+    ],
+    "summary": "Glue agreeing local bundle morphisms uniquely.",
+    "dependencies": [],
+    "file": "Chapter03/Tangent.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Glue agreeing local bundle morphisms uniquely."
+  },
+  {
+    "id": "chapter03_proposition_1_4",
+    "kind": "proposition",
+    "pdf": [
+      56,
+      57
+    ],
+    "printed": [
+      "43",
+      "44"
+    ],
+    "lines": [
+      25,
+      5
+    ],
+    "summary": "Verify pullback bundle regularity and its canonical comparison morphism.",
+    "dependencies": [],
+    "file": "Chapter03/Tangent.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Verify pullback bundle regularity and its canonical comparison morphism."
+  },
+  {
+    "id": "p058_l05",
+    "kind": "definition",
+    "pdf": [
+      58,
+      58
+    ],
+    "printed": [
+      "45",
+      "45"
+    ],
+    "lines": [
+      5,
+      8
+    ],
+    "summary": "The disjoint union of tangent fibers.",
+    "dependencies": [],
+    "file": "Chapter03/Tangent.lean",
+    "declaration": "p058_l05",
+    "alias": "TotalTangentSpace",
+    "mathlib": [
+      "TangentBundle"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "p058_l14",
+    "kind": "claim",
+    "pdf": [
+      58,
+      58
+    ],
+    "printed": [
+      "45",
+      "45"
+    ],
+    "lines": [
+      14,
+      30
+    ],
+    "summary": "Construct the order p minus one transition functions using the chart derivative.",
+    "dependencies": [],
+    "file": "Chapter03/Tangent.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Construct the order p minus one transition functions using the chart derivative."
+  },
+  {
+    "id": "p059_l03",
+    "kind": "definition",
+    "pdf": [
+      59,
+      59
+    ],
+    "printed": [
+      "46",
+      "46"
+    ],
+    "lines": [
+      3,
+      5
+    ],
+    "summary": "Differentiate on each fiber.",
+    "dependencies": [
+      "p058_l05"
+    ],
+    "file": "Chapter03/Tangent.lean",
+    "declaration": "p059_l03",
+    "alias": "TangentLift",
+    "mathlib": [
+      "tangentMap"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "p059_l05",
+    "kind": "claim",
+    "pdf": [
+      59,
+      59
+    ],
+    "printed": [
+      "46",
+      "46"
+    ],
+    "lines": [
+      5,
+      14
+    ],
+    "summary": "Prove order p minus one regularity of the tangent lift as a bundle morphism.",
+    "dependencies": [],
+    "file": "Chapter03/Tangent.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove order p minus one regularity of the tangent lift as a bundle morphism."
+  },
+  {
+    "id": "p059_l08",
+    "kind": "claim",
+    "pdf": [
+      59,
+      59
+    ],
+    "printed": [
+      "46",
+      "46"
+    ],
+    "lines": [
+      8,
+      12
+    ],
+    "summary": "The tangent map covers the original map.",
+    "dependencies": [
+      "p059_l03"
+    ],
+    "file": "Chapter03/Tangent.lean",
+    "declaration": "p059_l08",
+    "alias": "TangentProjection",
+    "mathlib": [
+      "tangentMap_proj"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p059_l15_comp",
+    "kind": "claim",
+    "pdf": [
+      59,
+      59
+    ],
+    "printed": [
+      "46",
+      "46"
+    ],
+    "lines": [
+      15,
+      16
+    ],
+    "summary": "Differentiating composable morphisms respects composition.",
+    "dependencies": [
+      "p059_l03"
+    ],
+    "file": "Chapter03/Tangent.lean",
+    "declaration": "p059_l15_comp",
+    "alias": "TangentComposition",
+    "mathlib": [
+      "tangentMap_comp"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p059_l15_id",
+    "kind": "claim",
+    "pdf": [
+      59,
+      59
+    ],
+    "printed": [
+      "46",
+      "46"
+    ],
+    "lines": [
+      15,
+      16
+    ],
+    "summary": "The tangent lift preserves identities.",
+    "dependencies": [
+      "p059_l03"
+    ],
+    "file": "Chapter03/Tangent.lean",
+    "declaration": "p059_l15_id",
+    "alias": "TangentIdentity",
+    "mathlib": [
+      "tangentMap_id"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p060_l03",
+    "kind": "claim",
+    "pdf": [
+      60,
+      60
+    ],
+    "printed": [
+      "47",
+      "47"
+    ],
+    "lines": [
+      3,
+      13
+    ],
+    "summary": "Prove smooth factorization of a morphism landing in a subbundle.",
+    "dependencies": [],
+    "file": "Chapter03/Tangent.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Prove smooth factorization of a morphism landing in a subbundle."
+  },
+  {
+    "id": "p060_l14",
+    "kind": "claim",
+    "pdf": [
+      60,
+      60
+    ],
+    "printed": [
+      "47",
+      "47"
+    ],
+    "lines": [
+      14,
+      26
+    ],
+    "summary": "Identify the induced subbundle structure independently of presentation.",
+    "dependencies": [],
+    "file": "Chapter03/Tangent.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Identify the induced subbundle structure independently of presentation."
+  },
+  {
+    "id": "chapter03_proposition_3_1",
+    "kind": "proposition",
+    "pdf": [
+      62,
+      62
+    ],
+    "printed": [
+      "49",
+      "49"
+    ],
+    "lines": [
+      8,
+      17
+    ],
+    "summary": "Promote fiberwise injectivity to local split exactness.",
+    "dependencies": [],
+    "file": "Chapter03/Tangent.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Promote fiberwise injectivity to local split exactness."
+  },
+  {
+    "id": "chapter03_proposition_3_2",
+    "kind": "proposition",
+    "pdf": [
+      63,
+      63
+    ],
+    "printed": [
+      "50",
+      "50"
+    ],
+    "lines": [
+      16,
+      26
+    ],
+    "summary": "Promote fiberwise surjectivity to local split exactness.",
+    "dependencies": [],
+    "file": "Chapter03/Tangent.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Promote fiberwise surjectivity to local split exactness."
+  },
+  {
+    "id": "chapter03_theorem_4_1",
+    "kind": "theorem",
+    "pdf": [
+      65,
+      66
+    ],
+    "printed": [
+      "52",
+      "53"
+    ],
+    "lines": [
+      41,
+      9
+    ],
+    "summary": "Lift a smooth bifunctor of vector spaces to bundles with fixed base.",
+    "dependencies": [],
+    "file": "Chapter03/Tangent.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lift a smooth bifunctor of vector spaces to bundles with fixed base."
+  },
+  {
+    "id": "chapter03_theorem_4_2",
+    "kind": "theorem",
+    "pdf": [
+      67,
+      67
+    ],
+    "printed": [
+      "54",
+      "54"
+    ],
+    "lines": [
+      9,
+      18
+    ],
+    "summary": "Lift natural transformations compatibly with the chosen variance.",
+    "dependencies": [],
+    "file": "Chapter03/Tangent.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lift natural transformations compatibly with the chosen variance."
+  },
+  {
+    "id": "chapter03_example_dual",
+    "kind": "example",
+    "pdf": [
+      68,
+      68
+    ],
+    "printed": [
+      "55",
+      "55"
+    ],
+    "lines": [
+      1,
+      8
+    ],
+    "summary": "Construct the dual bundle and identify its fibers.",
+    "dependencies": [],
+    "file": "Chapter03/Tangent.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Construct the dual bundle and identify its fibers."
+  },
+  {
+    "id": "chapter03_proposition_5_1",
+    "kind": "proposition",
+    "pdf": [
+      70,
+      70
+    ],
+    "printed": [
+      "57",
+      "57"
+    ],
+    "lines": [
+      5,
+      13
+    ],
+    "summary": "Verify smooth addition of morphisms over the same base map.",
+    "dependencies": [],
+    "file": "Chapter03/Tangent.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Verify smooth addition of morphisms over the same base map."
+  },
+  {
+    "id": "chapter03_proposition_5_2",
+    "kind": "proposition",
+    "pdf": [
+      71,
+      71
+    ],
+    "printed": [
+      "58",
+      "58"
+    ],
+    "lines": [
+      1,
+      9
+    ],
+    "summary": "Use a partition of unity to construct a global retraction with split kernel.",
+    "dependencies": [],
+    "file": "Chapter03/Tangent.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Use a partition of unity to construct a global retraction with split kernel."
+  },
+  {
+    "id": "chapter03_proposition_5_2_fiber",
+    "kind": "proposition",
+    "pdf": [
+      71,
+      71
+    ],
+    "printed": [
+      "58",
+      "58"
+    ],
+    "lines": [
+      1,
+      7
+    ],
+    "summary": "A left inverse on a fiber maps onto the entire source fiber.",
+    "dependencies": [],
+    "file": "Chapter03/Tangent.lean",
+    "declaration": "proposition_5_2_fiber",
+    "alias": "RetractionSurjective",
+    "mathlib": [
+      "Function.LeftInverse.surjective"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter03_proposition_5_3",
+    "kind": "proposition",
+    "pdf": [
+      71,
+      71
+    ],
+    "printed": [
+      "58",
+      "58"
+    ],
+    "lines": [
+      26,
+      29
+    ],
+    "summary": "Construct a finite complement making a finite-type bundle trivial.",
+    "dependencies": [],
+    "file": "Chapter03/Tangent.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Construct a finite complement making a finite-type bundle trivial."
   }
 ]

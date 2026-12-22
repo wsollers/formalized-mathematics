@@ -21,3 +21,10 @@ require finite dimension. The fixed-point statement needs a nonempty space;
 statements below use that convention, not the book's variable-dimensional
 atlas. `ContMDiff` uses explicit real models with corners; paracompactness
 alone in Mathlib does not include Hausdorff separation, so retain `T2Space`.
+
+## Chapter03
+
+Tangent spaces are dependent fibers and their disjoint union is `TangentBundle`.
+The identities below are about the underlying tangent map, not a proof of
+the regularity upgrade on total spaces. The linear splitting statements
+are fiberwise consequences, not the global bundle splitting theorem.

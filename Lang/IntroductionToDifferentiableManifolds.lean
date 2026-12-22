@@ -1,3 +1,4 @@
 import Lang.IntroductionToDifferentiableManifolds.Chapter01.Categories
 import Lang.IntroductionToDifferentiableManifolds.Chapter01.Derivatives
 import Lang.IntroductionToDifferentiableManifolds.Chapter02.Charts
+import Lang.IntroductionToDifferentiableManifolds.Chapter03.Tangent
