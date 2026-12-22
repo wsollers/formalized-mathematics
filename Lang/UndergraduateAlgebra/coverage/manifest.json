@@ -21256,5 +21256,4739 @@
     "mathlib": [],
     "status": "open",
     "issue": "Exercise 6 3: conjugation: Weyl action in two and higher dimensions. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p270_l05",
+    "kind": "definition",
+    "pdf": [
+      270,
+      270
+    ],
+    "printed": [
+      "258",
+      "258"
+    ],
+    "lines": [
+      5,
+      13
+    ],
+    "summary": "Algebraicity means vanishing of a nonzero polynomial over the base.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": "p270_l05",
+    "alias": "AlgebraicElement",
+    "mathlib": [
+      "IsAlgebraic"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "p270_l14",
+    "kind": "example",
+    "pdf": [
+      270,
+      270
+    ],
+    "printed": [
+      "258",
+      "258"
+    ],
+    "lines": [
+      14,
+      18
+    ],
+    "summary": "Algebraic extensions: algebraic and transcendental constants.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p270_l14: algebraic extensions: algebraic and transcendental constants. The example still needs its construction and verification."
+  },
+  {
+    "id": "p270_l19",
+    "kind": "definition",
+    "pdf": [
+      270,
+      270
+    ],
+    "printed": [
+      "258",
+      "258"
+    ],
+    "lines": [
+      19,
+      21
+    ],
+    "summary": "Finite-dimensional extension of the base field.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": "p270_l19",
+    "alias": "FiniteExtension",
+    "mathlib": [
+      "FiniteDimensional"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "p270_l22",
+    "kind": "example",
+    "pdf": [
+      270,
+      270
+    ],
+    "printed": [
+      "258",
+      "258"
+    ],
+    "lines": [
+      22,
+      23
+    ],
+    "summary": "Algebraic extensions: complex basis and infinite real degree.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p270_l22: algebraic extensions: complex basis and infinite real degree. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter07_theorem_1_1",
+    "kind": "theorem",
+    "pdf": [
+      270,
+      270
+    ],
+    "printed": [
+      "258",
+      "258"
+    ],
+    "lines": [
+      24,
+      25
+    ],
+    "summary": "Every element of a finite extension is algebraic.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": "theorem_1_1",
+    "alias": "FiniteImpliesAlgebraic",
+    "mathlib": [
+      "IsIntegral.of_finite",
+      "IsIntegral.isAlgebraic"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter07_proposition_1_2",
+    "kind": "proposition",
+    "pdf": [
+      271,
+      271
+    ],
+    "printed": [
+      "259",
+      "259"
+    ],
+    "lines": [
+      8,
+      11
+    ],
+    "summary": "The monic minimal polynomial generates all annihilators and is irreducible.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": "proposition_1_2",
+    "alias": "MinimalPolynomialGenerator",
+    "mathlib": [
+      "IsAlgebraic.isIntegral",
+      "minpoly.monic",
+      "minpoly.irreducible",
+      "minpoly.dvd_iff"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p271_l16",
+    "kind": "definition",
+    "pdf": [
+      271,
+      271
+    ],
+    "printed": [
+      "259",
+      "259"
+    ],
+    "lines": [
+      16,
+      19
+    ],
+    "summary": "Degree of the associated monic irreducible polynomial.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": "p271_l16",
+    "alias": "ElementDegree",
+    "mathlib": [
+      "minpoly",
+      "Polynomial.natDegree"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "chapter07_theorem_1_3",
+    "kind": "theorem",
+    "pdf": [
+      271,
+      271
+    ],
+    "printed": [
+      "259",
+      "259"
+    ],
+    "lines": [
+      20,
+      22
+    ],
+    "summary": "A simple algebraic extension has a power basis and the degree of the minimal polynomial.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": "theorem_1_3",
+    "alias": "PowerBasisDegree",
+    "mathlib": [
+      "IntermediateField.adjoin.powerBasis",
+      "IntermediateField.adjoin.finrank"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter07_theorem_1_4",
+    "kind": "theorem",
+    "pdf": [
+      272,
+      272
+    ],
+    "printed": [
+      "260",
+      "260"
+    ],
+    "lines": [
+      5,
+      7
+    ],
+    "summary": "Successive finite extensions are finite with multiplicative degrees.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": "theorem_1_4",
+    "alias": "TowerLaw",
+    "mathlib": [
+      "FiniteDimensional.trans",
+      "Module.finrank_mul_finrank"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p274_l30",
+    "kind": "example",
+    "pdf": [
+      274,
+      274
+    ],
+    "printed": [
+      "262",
+      "262"
+    ],
+    "lines": [
+      30,
+      32
+    ],
+    "summary": "Algebraic extensions: closed field.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p274_l30: algebraic extensions: closed field. The example still needs its construction and verification."
+  },
+  {
+    "id": "p275_l19",
+    "kind": "example",
+    "pdf": [
+      275,
+      275
+    ],
+    "printed": [
+      "263",
+      "263"
+    ],
+    "lines": [
+      19,
+      20
+    ],
+    "summary": "Algebraic extensions: two cube roots.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p275_l19: algebraic extensions: two cube roots. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter07_proposition_1_5",
+    "kind": "proposition",
+    "pdf": [
+      276,
+      276
+    ],
+    "printed": [
+      "264",
+      "264"
+    ],
+    "lines": [
+      7,
+      10
+    ],
+    "summary": "Algebraic extensions: composite bound.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Proposition 1 5: algebraic extensions: composite bound. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter07_theorem_1_6",
+    "kind": "theorem",
+    "pdf": [
+      276,
+      276
+    ],
+    "printed": [
+      "264",
+      "264"
+    ],
+    "lines": [
+      31,
+      34
+    ],
+    "summary": "Algebraic extensions: distinct roots.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 1 6: algebraic extensions: distinct roots. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter07_exercise_1_1",
+    "kind": "exercise",
+    "pdf": [
+      277,
+      277
+    ],
+    "printed": [
+      "265",
+      "265"
+    ],
+    "lines": [
+      21,
+      21
+    ],
+    "summary": "Algebraic extensions: square root of two.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 1: algebraic extensions: square root of two. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_1_2",
+    "kind": "exercise",
+    "pdf": [
+      277,
+      277
+    ],
+    "printed": [
+      "265",
+      "265"
+    ],
+    "lines": [
+      22,
+      23
+    ],
+    "summary": "Algebraic extensions: quadratic irreducibility.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 2: algebraic extensions: quadratic irreducibility. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_1_3",
+    "kind": "exercise",
+    "pdf": [
+      277,
+      277
+    ],
+    "printed": [
+      "265",
+      "265"
+    ],
+    "lines": [
+      24,
+      25
+    ],
+    "summary": "Algebraic extensions: prime radical polynomial.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 3: algebraic extensions: prime radical polynomial. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_1_4_a",
+    "kind": "exercise",
+    "pdf": [
+      277,
+      277
+    ],
+    "printed": [
+      "265",
+      "265"
+    ],
+    "lines": [
+      27,
+      27
+    ],
+    "summary": "Algebraic extensions: extension degree computations (part a).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 4 a: algebraic extensions: extension degree computations (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_1_4_b",
+    "kind": "exercise",
+    "pdf": [
+      277,
+      277
+    ],
+    "printed": [
+      "265",
+      "265"
+    ],
+    "lines": [
+      28,
+      28
+    ],
+    "summary": "Algebraic extensions: extension degree computations (part b).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 4 b: algebraic extensions: extension degree computations (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_1_4_c",
+    "kind": "exercise",
+    "pdf": [
+      277,
+      277
+    ],
+    "printed": [
+      "265",
+      "265"
+    ],
+    "lines": [
+      29,
+      29
+    ],
+    "summary": "Algebraic extensions: extension degree computations (part c).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 4 c: algebraic extensions: extension degree computations (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_1_4_d",
+    "kind": "exercise",
+    "pdf": [
+      277,
+      277
+    ],
+    "printed": [
+      "265",
+      "265"
+    ],
+    "lines": [
+      30,
+      30
+    ],
+    "summary": "Algebraic extensions: extension degree computations (part d).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 4 d: algebraic extensions: extension degree computations (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_1_4_e",
+    "kind": "exercise",
+    "pdf": [
+      277,
+      277
+    ],
+    "printed": [
+      "265",
+      "265"
+    ],
+    "lines": [
+      31,
+      31
+    ],
+    "summary": "Algebraic extensions: extension degree computations (part e).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 4 e: algebraic extensions: extension degree computations (part e). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_1_5",
+    "kind": "exercise",
+    "pdf": [
+      277,
+      277
+    ],
+    "printed": [
+      "265",
+      "265"
+    ],
+    "lines": [
+      32,
+      33
+    ],
+    "summary": "Algebraic extensions: third roots.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 5: algebraic extensions: third roots. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_1_6",
+    "kind": "exercise",
+    "pdf": [
+      277,
+      277
+    ],
+    "printed": [
+      "265",
+      "265"
+    ],
+    "lines": [
+      34,
+      34
+    ],
+    "summary": "Algebraic extensions: cosine degree.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 6: algebraic extensions: cosine degree. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_1_7",
+    "kind": "exercise",
+    "pdf": [
+      277,
+      277
+    ],
+    "printed": [
+      "265",
+      "265"
+    ],
+    "lines": [
+      35,
+      38
+    ],
+    "summary": "Algebraic extensions: two radicals.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 7: algebraic extensions: two radicals. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_1_8",
+    "kind": "exercise",
+    "pdf": [
+      277,
+      277
+    ],
+    "printed": [
+      "265",
+      "265"
+    ],
+    "lines": [
+      39,
+      40
+    ],
+    "summary": "Algebraic extensions: composite bounds.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 8: algebraic extensions: composite bounds. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_1_9",
+    "kind": "exercise",
+    "pdf": [
+      277,
+      278
+    ],
+    "printed": [
+      "265",
+      "266"
+    ],
+    "lines": [
+      41,
+      3
+    ],
+    "summary": "Algebraic extensions: cube root and root of unity.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 9: algebraic extensions: cube root and root of unity. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_1_10",
+    "kind": "exercise",
+    "pdf": [
+      278,
+      278
+    ],
+    "printed": [
+      "266",
+      "266"
+    ],
+    "lines": [
+      4,
+      5
+    ],
+    "summary": "Algebraic extensions: extensions of prime degrees.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 10: algebraic extensions: extensions of prime degrees. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_1_11",
+    "kind": "exercise",
+    "pdf": [
+      278,
+      278
+    ],
+    "printed": [
+      "266",
+      "266"
+    ],
+    "lines": [
+      6,
+      6
+    ],
+    "summary": "Algebraic extensions: prove Proposition 1.5.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 11: algebraic extensions: prove Proposition 1.5. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_1_12",
+    "kind": "exercise",
+    "pdf": [
+      278,
+      278
+    ],
+    "printed": [
+      "266",
+      "266"
+    ],
+    "lines": [
+      7,
+      13
+    ],
+    "summary": "Algebraic extensions: composite degrees.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 12: algebraic extensions: composite degrees. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_1_13",
+    "kind": "exercise",
+    "pdf": [
+      278,
+      278
+    ],
+    "printed": [
+      "266",
+      "266"
+    ],
+    "lines": [
+      14,
+      17
+    ],
+    "summary": "Algebraic extensions: quadratic extensions.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 13: algebraic extensions: quadratic extensions. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_1_14",
+    "kind": "exercise",
+    "pdf": [
+      278,
+      278
+    ],
+    "printed": [
+      "266",
+      "266"
+    ],
+    "lines": [
+      18,
+      20
+    ],
+    "summary": "Algebraic extensions: quadratic polynomials.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 14: algebraic extensions: quadratic polynomials. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_1_15",
+    "kind": "exercise",
+    "pdf": [
+      278,
+      278
+    ],
+    "printed": [
+      "266",
+      "266"
+    ],
+    "lines": [
+      21,
+      24
+    ],
+    "summary": "Algebraic extensions: roots of a fixed complex number.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 15: algebraic extensions: roots of a fixed complex number. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_1_16",
+    "kind": "exercise",
+    "pdf": [
+      278,
+      278
+    ],
+    "printed": [
+      "266",
+      "266"
+    ],
+    "lines": [
+      25,
+      26
+    ],
+    "summary": "The algebraic numbers constitute an intermediate field of the complex numbers.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": "exercise_1_16",
+    "alias": "AlgebraicNumbersFormAField",
+    "mathlib": [
+      "algebraicClosure",
+      "mem_algebraicClosure_iff"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter07_exercise_1_17",
+    "kind": "exercise",
+    "pdf": [
+      278,
+      278
+    ],
+    "printed": [
+      "266",
+      "266"
+    ],
+    "lines": [
+      27,
+      29
+    ],
+    "summary": "Algebraic extensions: odd degree.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 17: algebraic extensions: odd degree. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_1_18",
+    "kind": "exercise",
+    "pdf": [
+      278,
+      278
+    ],
+    "printed": [
+      "266",
+      "266"
+    ],
+    "lines": [
+      30,
+      32
+    ],
+    "summary": "Algebraic extensions: sum and product of algebraic elements.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 18: algebraic extensions: sum and product of algebraic elements. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_1_19",
+    "kind": "exercise",
+    "pdf": [
+      278,
+      278
+    ],
+    "printed": [
+      "266",
+      "266"
+    ],
+    "lines": [
+      33,
+      34
+    ],
+    "summary": "Algebraic extensions: radical example.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 19: algebraic extensions: radical example. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_1_20_a",
+    "kind": "exercise",
+    "pdf": [
+      278,
+      278
+    ],
+    "printed": [
+      "266",
+      "266"
+    ],
+    "lines": [
+      37,
+      37
+    ],
+    "summary": "Algebraic extensions: quadratic basis (part a).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 20 a: algebraic extensions: quadratic basis (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_1_20_b",
+    "kind": "exercise",
+    "pdf": [
+      278,
+      278
+    ],
+    "printed": [
+      "266",
+      "266"
+    ],
+    "lines": [
+      38,
+      46
+    ],
+    "summary": "Algebraic extensions: quadratic basis (part b).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 20 b: algebraic extensions: quadratic basis (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_1_20_c",
+    "kind": "exercise",
+    "pdf": [
+      278,
+      279
+    ],
+    "printed": [
+      "266",
+      "267"
+    ],
+    "lines": [
+      47,
+      3
+    ],
+    "summary": "Algebraic extensions: quadratic basis (part c).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 20 c: algebraic extensions: quadratic basis (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_1_21",
+    "kind": "exercise",
+    "pdf": [
+      279,
+      279
+    ],
+    "printed": [
+      "267",
+      "267"
+    ],
+    "lines": [
+      4,
+      5
+    ],
+    "summary": "Algebraic extensions: root over finite field.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 21: algebraic extensions: root over finite field. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_1_22",
+    "kind": "exercise",
+    "pdf": [
+      279,
+      279
+    ],
+    "printed": [
+      "267",
+      "267"
+    ],
+    "lines": [
+      6,
+      8
+    ],
+    "summary": "Algebraic extensions: rational functions.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 22: algebraic extensions: rational functions. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_1_23",
+    "kind": "exercise",
+    "pdf": [
+      279,
+      279
+    ],
+    "printed": [
+      "267",
+      "267"
+    ],
+    "lines": [
+      9,
+      13
+    ],
+    "summary": "Algebraic extensions: transcendental generators.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 23: algebraic extensions: transcendental generators. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_1_24",
+    "kind": "exercise",
+    "pdf": [
+      279,
+      279
+    ],
+    "printed": [
+      "267",
+      "267"
+    ],
+    "lines": [
+      14,
+      18
+    ],
+    "summary": "Algebraic extensions: irreducible polynomial construction.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 24: algebraic extensions: irreducible polynomial construction. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_theorem_2_1",
+    "kind": "theorem",
+    "pdf": [
+      281,
+      281
+    ],
+    "printed": [
+      "269",
+      "269"
+    ],
+    "lines": [
+      4,
+      9
+    ],
+    "summary": "Embeddings: extension to a simple field.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 2 1: embeddings: extension to a simple field. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter07_theorem_2_2",
+    "kind": "theorem",
+    "pdf": [
+      282,
+      282
+    ],
+    "printed": [
+      "270",
+      "270"
+    ],
+    "lines": [
+      12,
+      15
+    ],
+    "summary": "Embeddings: embedding count.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 2 2: embeddings: embedding count. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter07_theorem_2_3",
+    "kind": "theorem",
+    "pdf": [
+      282,
+      282
+    ],
+    "printed": [
+      "270",
+      "270"
+    ],
+    "lines": [
+      39,
+      41
+    ],
+    "summary": "The chosen base-field embedding extends into an algebraically closed field.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": "theorem_2_3",
+    "alias": "ExtensionOfEmbedding",
+    "mathlib": [
+      "IsAlgClosed.lift"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p283_l14",
+    "kind": "example",
+    "pdf": [
+      283,
+      283
+    ],
+    "printed": [
+      "271",
+      "271"
+    ],
+    "lines": [
+      14,
+      15
+    ],
+    "summary": "Embeddings: embeddings of radical field.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p283_l14: embeddings: embeddings of radical field. The example still needs its construction and verification."
+  },
+  {
+    "id": "p283_l24",
+    "kind": "example",
+    "pdf": [
+      283,
+      283
+    ],
+    "printed": [
+      "271",
+      "271"
+    ],
+    "lines": [
+      24,
+      25
+    ],
+    "summary": "Embeddings: translated square root.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p283_l24: embeddings: translated square root. The example still needs its construction and verification."
+  },
+  {
+    "id": "p283_l26",
+    "kind": "example",
+    "pdf": [
+      283,
+      283
+    ],
+    "printed": [
+      "271",
+      "271"
+    ],
+    "lines": [
+      26,
+      30
+    ],
+    "summary": "Embeddings: inseparability.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p283_l26: embeddings: inseparability. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter07_corollary_2_4",
+    "kind": "corollary",
+    "pdf": [
+      283,
+      283
+    ],
+    "printed": [
+      "271",
+      "271"
+    ],
+    "lines": [
+      39,
+      41
+    ],
+    "summary": "For finite separable extensions the embeddings into a closed field are counted by degree.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": "corollary_2_4",
+    "alias": "EmbeddingCount",
+    "mathlib": [
+      "AlgHom.card"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter07_theorem_2_5",
+    "kind": "theorem",
+    "pdf": [
+      284,
+      284
+    ],
+    "printed": [
+      "272",
+      "272"
+    ],
+    "lines": [
+      20,
+      22
+    ],
+    "summary": "A finite characteristic-zero extension is generated by one element.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": "theorem_2_5",
+    "alias": "PrimitiveElement",
+    "mathlib": [
+      "Field.exists_primitive_element"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p284_l42",
+    "kind": "example",
+    "pdf": [
+      284,
+      284
+    ],
+    "printed": [
+      "272",
+      "272"
+    ],
+    "lines": [
+      42,
+      43
+    ],
+    "summary": "Embeddings: quadratic generators.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p284_l42: embeddings: quadratic generators. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter07_exercise_2_1_a",
+    "kind": "exercise",
+    "pdf": [
+      286,
+      286
+    ],
+    "printed": [
+      "274",
+      "274"
+    ],
+    "lines": [
+      12,
+      12
+    ],
+    "summary": "Embeddings: explicit primitive elements (part a).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 1 a: embeddings: explicit primitive elements (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_2_1_b",
+    "kind": "exercise",
+    "pdf": [
+      286,
+      286
+    ],
+    "printed": [
+      "274",
+      "274"
+    ],
+    "lines": [
+      13,
+      13
+    ],
+    "summary": "Embeddings: explicit primitive elements (part b).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 1 b: embeddings: explicit primitive elements (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_2_1_c",
+    "kind": "exercise",
+    "pdf": [
+      286,
+      286
+    ],
+    "printed": [
+      "274",
+      "274"
+    ],
+    "lines": [
+      14,
+      14
+    ],
+    "summary": "Embeddings: explicit primitive elements (part c).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 1 c: embeddings: explicit primitive elements (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_2_1_d",
+    "kind": "exercise",
+    "pdf": [
+      286,
+      286
+    ],
+    "printed": [
+      "274",
+      "274"
+    ],
+    "lines": [
+      15,
+      16
+    ],
+    "summary": "Embeddings: explicit primitive elements (part d).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 1 d: embeddings: explicit primitive elements (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_2_2",
+    "kind": "exercise",
+    "pdf": [
+      286,
+      286
+    ],
+    "printed": [
+      "274",
+      "274"
+    ],
+    "lines": [
+      17,
+      19
+    ],
+    "summary": "Embeddings: algebraic conjugates.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 2: embeddings: algebraic conjugates. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_2_3_a",
+    "kind": "exercise",
+    "pdf": [
+      286,
+      286
+    ],
+    "printed": [
+      "274",
+      "274"
+    ],
+    "lines": [
+      27,
+      27
+    ],
+    "summary": "Embeddings: embeddings (part a).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 3 a: embeddings: embeddings (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_2_3_b",
+    "kind": "exercise",
+    "pdf": [
+      286,
+      286
+    ],
+    "printed": [
+      "274",
+      "274"
+    ],
+    "lines": [
+      28,
+      29
+    ],
+    "summary": "Embeddings: embeddings (part b).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 3 b: embeddings: embeddings (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_2_4",
+    "kind": "exercise",
+    "pdf": [
+      286,
+      286
+    ],
+    "printed": [
+      "274",
+      "274"
+    ],
+    "lines": [
+      30,
+      37
+    ],
+    "summary": "Embeddings: minimal polynomial.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 4: embeddings: minimal polynomial. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_2_5",
+    "kind": "exercise",
+    "pdf": [
+      286,
+      287
+    ],
+    "printed": [
+      "274",
+      "275"
+    ],
+    "lines": [
+      38,
+      3
+    ],
+    "summary": "Embeddings: finite extension.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 5: embeddings: finite extension. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_2_6",
+    "kind": "exercise",
+    "pdf": [
+      287,
+      287
+    ],
+    "printed": [
+      "275",
+      "275"
+    ],
+    "lines": [
+      4,
+      12
+    ],
+    "summary": "Embeddings: matrix of multiplication.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 6: embeddings: matrix of multiplication. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_theorem_3_1",
+    "kind": "theorem",
+    "pdf": [
+      287,
+      287
+    ],
+    "printed": [
+      "275",
+      "275"
+    ],
+    "lines": [
+      43,
+      45
+    ],
+    "summary": "The canonical splitting field has the required splitting and generation properties.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": "theorem_3_1",
+    "alias": "SplittingFieldExists",
+    "mathlib": [
+      "Polynomial.IsSplittingField.splittingField"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter07_theorem_3_2",
+    "kind": "theorem",
+    "pdf": [
+      288,
+      288
+    ],
+    "printed": [
+      "276",
+      "276"
+    ],
+    "lines": [
+      15,
+      21
+    ],
+    "summary": "Two splitting fields are isomorphic over the ground field.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": "theorem_3_2",
+    "alias": "SplittingFieldUniqueness",
+    "mathlib": [
+      "Polynomial.IsSplittingField.algEquiv"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p290_l04",
+    "kind": "example",
+    "pdf": [
+      290,
+      290
+    ],
+    "printed": [
+      "278",
+      "278"
+    ],
+    "lines": [
+      4,
+      5
+    ],
+    "summary": "Splitting fields: rational automorphisms.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p290_l04: splitting fields: rational automorphisms. The example still needs its construction and verification."
+  },
+  {
+    "id": "p290_l06",
+    "kind": "example",
+    "pdf": [
+      290,
+      290
+    ],
+    "printed": [
+      "278",
+      "278"
+    ],
+    "lines": [
+      6,
+      7
+    ],
+    "summary": "Splitting fields: radical automorphisms.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p290_l06: splitting fields: radical automorphisms. The example still needs its construction and verification."
+  },
+  {
+    "id": "p290_l08",
+    "kind": "example",
+    "pdf": [
+      290,
+      290
+    ],
+    "printed": [
+      "278",
+      "278"
+    ],
+    "lines": [
+      8,
+      11
+    ],
+    "summary": "Splitting fields: quadratic involution.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p290_l08: splitting fields: quadratic involution. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter07_theorem_3_3",
+    "kind": "theorem",
+    "pdf": [
+      290,
+      290
+    ],
+    "printed": [
+      "278",
+      "278"
+    ],
+    "lines": [
+      25,
+      26
+    ],
+    "summary": "Splitting fields: normal extensions.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 3 3: splitting fields: normal extensions. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter07_theorem_3_4",
+    "kind": "theorem",
+    "pdf": [
+      291,
+      291
+    ],
+    "printed": [
+      "279",
+      "279"
+    ],
+    "lines": [
+      11,
+      13
+    ],
+    "summary": "Splitting fields: normal splitting.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 3 4: splitting fields: normal splitting. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter07_exercise_3_1_a",
+    "kind": "exercise",
+    "pdf": [
+      291,
+      291
+    ],
+    "printed": [
+      "279",
+      "279"
+    ],
+    "lines": [
+      28,
+      33
+    ],
+    "summary": "Splitting fields: Artin–Schreier (part a).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 1 a: splitting fields: Artin–Schreier (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_3_1_b",
+    "kind": "exercise",
+    "pdf": [
+      291,
+      291
+    ],
+    "printed": [
+      "279",
+      "279"
+    ],
+    "lines": [
+      34,
+      36
+    ],
+    "summary": "Splitting fields: Artin–Schreier (part b).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 1 b: splitting fields: Artin–Schreier (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_3_1_c",
+    "kind": "exercise",
+    "pdf": [
+      291,
+      291
+    ],
+    "printed": [
+      "279",
+      "279"
+    ],
+    "lines": [
+      37,
+      39
+    ],
+    "summary": "Splitting fields: Artin–Schreier (part c).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 1 c: splitting fields: Artin–Schreier (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_3_1_d",
+    "kind": "exercise",
+    "pdf": [
+      291,
+      291
+    ],
+    "printed": [
+      "279",
+      "279"
+    ],
+    "lines": [
+      40,
+      41
+    ],
+    "summary": "Splitting fields: Artin–Schreier (part d).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 1 d: splitting fields: Artin–Schreier (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_3_1_e",
+    "kind": "exercise",
+    "pdf": [
+      291,
+      291
+    ],
+    "printed": [
+      "279",
+      "279"
+    ],
+    "lines": [
+      42,
+      43
+    ],
+    "summary": "Splitting fields: Artin–Schreier (part e).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 1 e: splitting fields: Artin–Schreier (part e). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_3_2",
+    "kind": "exercise",
+    "pdf": [
+      291,
+      291
+    ],
+    "printed": [
+      "279",
+      "279"
+    ],
+    "lines": [
+      44,
+      47
+    ],
+    "summary": "Splitting fields: roots of unity.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 2: splitting fields: roots of unity. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_3_3_a",
+    "kind": "exercise",
+    "pdf": [
+      291,
+      292
+    ],
+    "printed": [
+      "279",
+      "280"
+    ],
+    "lines": [
+      48,
+      3
+    ],
+    "summary": "Splitting fields: characteristic p (part a).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 3 a: splitting fields: characteristic p (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_3_3_b",
+    "kind": "exercise",
+    "pdf": [
+      292,
+      292
+    ],
+    "printed": [
+      "280",
+      "280"
+    ],
+    "lines": [
+      4,
+      8
+    ],
+    "summary": "Splitting fields: characteristic p (part b).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 3 b: splitting fields: characteristic p (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_3_4",
+    "kind": "exercise",
+    "pdf": [
+      292,
+      292
+    ],
+    "printed": [
+      "280",
+      "280"
+    ],
+    "lines": [
+      9,
+      23
+    ],
+    "summary": "Splitting fields: radical extension.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 4: splitting fields: radical extension. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_3_5",
+    "kind": "exercise",
+    "pdf": [
+      292,
+      292
+    ],
+    "printed": [
+      "280",
+      "280"
+    ],
+    "lines": [
+      24,
+      29
+    ],
+    "summary": "Splitting fields: chains.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 5: splitting fields: chains. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_3_6",
+    "kind": "exercise",
+    "pdf": [
+      292,
+      292
+    ],
+    "printed": [
+      "280",
+      "280"
+    ],
+    "lines": [
+      30,
+      39
+    ],
+    "summary": "Splitting fields: algebraic extensions.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 6: splitting fields: algebraic extensions. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_theorem_4_1",
+    "kind": "theorem",
+    "pdf": [
+      292,
+      292
+    ],
+    "printed": [
+      "280",
+      "280"
+    ],
+    "lines": [
+      44,
+      47
+    ],
+    "summary": "The full Galois group fixes exactly the base field.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": "theorem_4_1",
+    "alias": "FixedFieldOfFullGroup",
+    "mathlib": [
+      "IsGalois.fixedField_top"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter07_theorem_4_2",
+    "kind": "theorem",
+    "pdf": [
+      293,
+      293
+    ],
+    "printed": [
+      "281",
+      "281"
+    ],
+    "lines": [
+      14,
+      19
+    ],
+    "summary": "The fixing and fixed-field maps are inverse; the extension over each intermediate field is Galois.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": "theorem_4_2",
+    "alias": "GaloisCorrespondence",
+    "mathlib": [
+      "IsGalois.tower_top_intermediateField",
+      "IsGalois.fixedField_fixingSubgroup",
+      "IntermediateField.fixingSubgroup_fixedField"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter07_theorem_4_3",
+    "kind": "theorem",
+    "pdf": [
+      295,
+      295
+    ],
+    "printed": [
+      "283",
+      "283"
+    ],
+    "lines": [
+      11,
+      21
+    ],
+    "summary": "Galois correspondence: normal subgroups and quotients.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 4 3: Galois correspondence: normal subgroups and quotients. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter07_corollary_4_4",
+    "kind": "corollary",
+    "pdf": [
+      296,
+      296
+    ],
+    "printed": [
+      "284",
+      "284"
+    ],
+    "lines": [
+      4,
+      6
+    ],
+    "summary": "Galois correspondence: abelian intermediate fields.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Corollary 4 4: Galois correspondence: abelian intermediate fields. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter07_theorem_4_5",
+    "kind": "theorem",
+    "pdf": [
+      296,
+      296
+    ],
+    "printed": [
+      "284",
+      "284"
+    ],
+    "lines": [
+      12,
+      23
+    ],
+    "summary": "Galois correspondence: compositum.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 4 5: Galois correspondence: compositum. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter07_corollary_4_6",
+    "kind": "corollary",
+    "pdf": [
+      297,
+      297
+    ],
+    "printed": [
+      "285",
+      "285"
+    ],
+    "lines": [
+      25,
+      30
+    ],
+    "summary": "Galois correspondence: first degree corollary.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Corollary 4 6: Galois correspondence: first degree corollary. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter07_corollary_4_7",
+    "kind": "corollary",
+    "pdf": [
+      298,
+      298
+    ],
+    "printed": [
+      "286",
+      "286"
+    ],
+    "lines": [
+      14,
+      16
+    ],
+    "summary": "Galois correspondence: second degree corollary.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Corollary 4 7: Galois correspondence: second degree corollary. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter07_lemma_4_8",
+    "kind": "lemma",
+    "pdf": [
+      298,
+      298
+    ],
+    "printed": [
+      "286",
+      "286"
+    ],
+    "lines": [
+      24,
+      27
+    ],
+    "summary": "Galois correspondence: embedding lemma.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lemma 4 8: Galois correspondence: embedding lemma. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter07_theorem_4_9",
+    "kind": "theorem",
+    "pdf": [
+      298,
+      298
+    ],
+    "printed": [
+      "286",
+      "286"
+    ],
+    "lines": [
+      38,
+      41
+    ],
+    "summary": "Galois correspondence: Artin fixed fields.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 4 9: Galois correspondence: Artin fixed fields. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "p298_l38_degree",
+    "kind": "claim",
+    "pdf": [
+      298,
+      298
+    ],
+    "printed": [
+      "286",
+      "286"
+    ],
+    "lines": [
+      38,
+      41
+    ],
+    "summary": "For a subgroup of the automorphisms of a finite extension the fixed-field degree equals its order.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": "p298_l38_degree",
+    "alias": "FixedFieldDegree",
+    "mathlib": [
+      "IntermediateField.finrank_fixedField_eq_card"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter07_theorem_4_10",
+    "kind": "theorem",
+    "pdf": [
+      299,
+      299
+    ],
+    "printed": [
+      "287",
+      "287"
+    ],
+    "lines": [
+      24,
+      25
+    ],
+    "summary": "The complex field is algebraically closed.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": "theorem_4_10",
+    "alias": "ComplexAlgebraicClosure",
+    "mathlib": [
+      "Complex.isAlgClosed"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter07_exercise_4_1",
+    "kind": "exercise",
+    "pdf": [
+      300,
+      300
+    ],
+    "printed": [
+      "288",
+      "288"
+    ],
+    "lines": [
+      14,
+      17
+    ],
+    "summary": "Galois correspondence: primitive roots.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 1: Galois correspondence: primitive roots. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_2",
+    "kind": "exercise",
+    "pdf": [
+      300,
+      300
+    ],
+    "printed": [
+      "288",
+      "288"
+    ],
+    "lines": [
+      18,
+      21
+    ],
+    "summary": "Galois correspondence: cyclotomic automorphisms.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 2: Galois correspondence: cyclotomic automorphisms. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_3_a",
+    "kind": "exercise",
+    "pdf": [
+      300,
+      300
+    ],
+    "printed": [
+      "288",
+      "288"
+    ],
+    "lines": [
+      22,
+      29
+    ],
+    "summary": "Galois correspondence: composite and intersection (part a).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 3 a: Galois correspondence: composite and intersection (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_3_b",
+    "kind": "exercise",
+    "pdf": [
+      300,
+      300
+    ],
+    "printed": [
+      "288",
+      "288"
+    ],
+    "lines": [
+      30,
+      47
+    ],
+    "summary": "Galois correspondence: composite and intersection (part b).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 3 b: Galois correspondence: composite and intersection (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_4_a",
+    "kind": "exercise",
+    "pdf": [
+      300,
+      301
+    ],
+    "printed": [
+      "288",
+      "289"
+    ],
+    "lines": [
+      48,
+      3
+    ],
+    "summary": "Galois correspondence: abelian extensions (part a).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 4 a: Galois correspondence: abelian extensions (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_4_b",
+    "kind": "exercise",
+    "pdf": [
+      301,
+      301
+    ],
+    "printed": [
+      "289",
+      "289"
+    ],
+    "lines": [
+      4,
+      5
+    ],
+    "summary": "Galois correspondence: abelian extensions (part b).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 4 b: Galois correspondence: abelian extensions (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_4_c",
+    "kind": "exercise",
+    "pdf": [
+      301,
+      301
+    ],
+    "printed": [
+      "289",
+      "289"
+    ],
+    "lines": [
+      6,
+      9
+    ],
+    "summary": "Galois correspondence: abelian extensions (part c).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 4 c: Galois correspondence: abelian extensions (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_4_d",
+    "kind": "exercise",
+    "pdf": [
+      301,
+      301
+    ],
+    "printed": [
+      "289",
+      "289"
+    ],
+    "lines": [
+      10,
+      14
+    ],
+    "summary": "Galois correspondence: abelian extensions (part d).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 4 d: Galois correspondence: abelian extensions (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_5_a",
+    "kind": "exercise",
+    "pdf": [
+      301,
+      301
+    ],
+    "printed": [
+      "289",
+      "289"
+    ],
+    "lines": [
+      15,
+      16
+    ],
+    "summary": "Galois correspondence: cyclic extensions (part a).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 5 a: Galois correspondence: cyclic extensions (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_5_b",
+    "kind": "exercise",
+    "pdf": [
+      301,
+      301
+    ],
+    "printed": [
+      "289",
+      "289"
+    ],
+    "lines": [
+      17,
+      17
+    ],
+    "summary": "Galois correspondence: cyclic extensions (part b).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 5 b: Galois correspondence: cyclic extensions (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_6",
+    "kind": "exercise",
+    "pdf": [
+      301,
+      301
+    ],
+    "printed": [
+      "289",
+      "289"
+    ],
+    "lines": [
+      18,
+      19
+    ],
+    "summary": "Galois correspondence: degree bounds.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 6: Galois correspondence: degree bounds. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_7",
+    "kind": "exercise",
+    "pdf": [
+      301,
+      301
+    ],
+    "printed": [
+      "289",
+      "289"
+    ],
+    "lines": [
+      20,
+      25
+    ],
+    "summary": "Galois correspondence: fourth roots.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 7: Galois correspondence: fourth roots. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_8",
+    "kind": "exercise",
+    "pdf": [
+      301,
+      301
+    ],
+    "printed": [
+      "289",
+      "289"
+    ],
+    "lines": [
+      26,
+      30
+    ],
+    "summary": "Galois correspondence: general radical extensions.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 8: Galois correspondence: general radical extensions. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_9",
+    "kind": "exercise",
+    "pdf": [
+      301,
+      301
+    ],
+    "printed": [
+      "289",
+      "289"
+    ],
+    "lines": [
+      31,
+      34
+    ],
+    "summary": "Galois correspondence: quartic Galois group.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 9: Galois correspondence: quartic Galois group. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_10",
+    "kind": "exercise",
+    "pdf": [
+      301,
+      301
+    ],
+    "printed": [
+      "289",
+      "289"
+    ],
+    "lines": [
+      35,
+      36
+    ],
+    "summary": "Galois correspondence: tower counterexample.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 10: Galois correspondence: tower counterexample. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_11",
+    "kind": "exercise",
+    "pdf": [
+      301,
+      301
+    ],
+    "printed": [
+      "289",
+      "289"
+    ],
+    "lines": [
+      37,
+      40
+    ],
+    "summary": "Galois correspondence: subgroup lattice.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 11: Galois correspondence: subgroup lattice. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_12_a",
+    "kind": "exercise",
+    "pdf": [
+      301,
+      301
+    ],
+    "printed": [
+      "289",
+      "289"
+    ],
+    "lines": [
+      41,
+      42
+    ],
+    "summary": "Galois correspondence: quartic splitting field (part a).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 12 a: Galois correspondence: quartic splitting field (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_12_b",
+    "kind": "exercise",
+    "pdf": [
+      301,
+      301
+    ],
+    "printed": [
+      "289",
+      "289"
+    ],
+    "lines": [
+      43,
+      45
+    ],
+    "summary": "Galois correspondence: quartic splitting field (part b).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 12 b: Galois correspondence: quartic splitting field (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_13",
+    "kind": "exercise",
+    "pdf": [
+      301,
+      302
+    ],
+    "printed": [
+      "289",
+      "290"
+    ],
+    "lines": [
+      46,
+      3
+    ],
+    "summary": "Galois correspondence: generators.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 13: Galois correspondence: generators. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_14_a",
+    "kind": "exercise",
+    "pdf": [
+      302,
+      302
+    ],
+    "printed": [
+      "290",
+      "290"
+    ],
+    "lines": [
+      5,
+      6
+    ],
+    "summary": "Galois correspondence: symmetric group (part a).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 14 a: Galois correspondence: symmetric group (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_14_b",
+    "kind": "exercise",
+    "pdf": [
+      302,
+      302
+    ],
+    "printed": [
+      "290",
+      "290"
+    ],
+    "lines": [
+      7,
+      7
+    ],
+    "summary": "Galois correspondence: symmetric group (part b).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 14 b: Galois correspondence: symmetric group (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_14_c",
+    "kind": "exercise",
+    "pdf": [
+      302,
+      302
+    ],
+    "printed": [
+      "290",
+      "290"
+    ],
+    "lines": [
+      8,
+      8
+    ],
+    "summary": "Galois correspondence: symmetric group (part c).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 14 c: Galois correspondence: symmetric group (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_14_d",
+    "kind": "exercise",
+    "pdf": [
+      302,
+      302
+    ],
+    "printed": [
+      "290",
+      "290"
+    ],
+    "lines": [
+      9,
+      10
+    ],
+    "summary": "Galois correspondence: symmetric group (part d).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 14 d: Galois correspondence: symmetric group (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_14_e",
+    "kind": "exercise",
+    "pdf": [
+      302,
+      302
+    ],
+    "printed": [
+      "290",
+      "290"
+    ],
+    "lines": [
+      11,
+      12
+    ],
+    "summary": "Galois correspondence: symmetric group (part e).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 14 e: Galois correspondence: symmetric group (part e). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_15",
+    "kind": "exercise",
+    "pdf": [
+      302,
+      302
+    ],
+    "printed": [
+      "290",
+      "290"
+    ],
+    "lines": [
+      13,
+      17
+    ],
+    "summary": "Galois correspondence: prime degree.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 15: Galois correspondence: prime degree. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_16",
+    "kind": "exercise",
+    "pdf": [
+      302,
+      302
+    ],
+    "printed": [
+      "290",
+      "290"
+    ],
+    "lines": [
+      18,
+      21
+    ],
+    "summary": "Galois correspondence: algebraic closures.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 16: Galois correspondence: algebraic closures. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_17",
+    "kind": "exercise",
+    "pdf": [
+      302,
+      302
+    ],
+    "printed": [
+      "290",
+      "290"
+    ],
+    "lines": [
+      22,
+      27
+    ],
+    "summary": "Galois correspondence: extension of embeddings.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 17: Galois correspondence: extension of embeddings. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_18_a",
+    "kind": "exercise",
+    "pdf": [
+      302,
+      302
+    ],
+    "printed": [
+      "290",
+      "290"
+    ],
+    "lines": [
+      32,
+      34
+    ],
+    "summary": "Galois correspondence: radical pairing (part a).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 18 a: Galois correspondence: radical pairing (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_18_b",
+    "kind": "exercise",
+    "pdf": [
+      302,
+      302
+    ],
+    "printed": [
+      "290",
+      "290"
+    ],
+    "lines": [
+      35,
+      35
+    ],
+    "summary": "Galois correspondence: radical pairing (part b).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 18 b: Galois correspondence: radical pairing (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_18_c",
+    "kind": "exercise",
+    "pdf": [
+      302,
+      302
+    ],
+    "printed": [
+      "290",
+      "290"
+    ],
+    "lines": [
+      36,
+      40
+    ],
+    "summary": "Galois correspondence: radical pairing (part c).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 18 c: Galois correspondence: radical pairing (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_18_d",
+    "kind": "exercise",
+    "pdf": [
+      302,
+      303
+    ],
+    "printed": [
+      "290",
+      "291"
+    ],
+    "lines": [
+      41,
+      3
+    ],
+    "summary": "Galois correspondence: radical pairing (part d).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 18 d: Galois correspondence: radical pairing (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_18_e",
+    "kind": "exercise",
+    "pdf": [
+      303,
+      303
+    ],
+    "printed": [
+      "291",
+      "291"
+    ],
+    "lines": [
+      4,
+      5
+    ],
+    "summary": "Galois correspondence: radical pairing (part e).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 18 e: Galois correspondence: radical pairing (part e). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_18_f",
+    "kind": "exercise",
+    "pdf": [
+      303,
+      303
+    ],
+    "printed": [
+      "291",
+      "291"
+    ],
+    "lines": [
+      6,
+      15
+    ],
+    "summary": "Galois correspondence: radical pairing (part f).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 18 f: Galois correspondence: radical pairing (part f). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_19_a",
+    "kind": "exercise",
+    "pdf": [
+      303,
+      303
+    ],
+    "printed": [
+      "291",
+      "291"
+    ],
+    "lines": [
+      16,
+      18
+    ],
+    "summary": "Galois correspondence: cyclic characters (part a).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 19 a: Galois correspondence: cyclic characters (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_19_b",
+    "kind": "exercise",
+    "pdf": [
+      303,
+      303
+    ],
+    "printed": [
+      "291",
+      "291"
+    ],
+    "lines": [
+      19,
+      20
+    ],
+    "summary": "Galois correspondence: cyclic characters (part b).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 19 b: Galois correspondence: cyclic characters (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_20",
+    "kind": "exercise",
+    "pdf": [
+      303,
+      303
+    ],
+    "printed": [
+      "291",
+      "291"
+    ],
+    "lines": [
+      21,
+      25
+    ],
+    "summary": "Galois correspondence: product characters.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 20: Galois correspondence: product characters. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_21",
+    "kind": "exercise",
+    "pdf": [
+      303,
+      303
+    ],
+    "printed": [
+      "291",
+      "291"
+    ],
+    "lines": [
+      26,
+      45
+    ],
+    "summary": "Galois correspondence: abelian pairings.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 21: Galois correspondence: abelian pairings. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_4_22",
+    "kind": "exercise",
+    "pdf": [
+      303,
+      304
+    ],
+    "printed": [
+      "291",
+      "292"
+    ],
+    "lines": [
+      46,
+      3
+    ],
+    "summary": "Galois correspondence: Kummer quotient.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 22: Galois correspondence: Kummer quotient. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_theorem_5_1",
+    "kind": "theorem",
+    "pdf": [
+      305,
+      305
+    ],
+    "printed": [
+      "293",
+      "293"
+    ],
+    "lines": [
+      21,
+      24
+    ],
+    "summary": "Low-degree extensions: transitive permutation action.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 5 1: low-degree extensions: transitive permutation action. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter07_theorem_5_2",
+    "kind": "theorem",
+    "pdf": [
+      305,
+      305
+    ],
+    "printed": [
+      "293",
+      "293"
+    ],
+    "lines": [
+      40,
+      42
+    ],
+    "summary": "Low-degree extensions: discriminant.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 5 2: low-degree extensions: discriminant. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "p306_l22",
+    "kind": "example",
+    "pdf": [
+      306,
+      306
+    ],
+    "printed": [
+      "294",
+      "294"
+    ],
+    "lines": [
+      22,
+      24
+    ],
+    "summary": "Low-degree extensions: cubic discriminant.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p306_l22: low-degree extensions: cubic discriminant. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter07_exercise_5_1_a",
+    "kind": "exercise",
+    "pdf": [
+      306,
+      306
+    ],
+    "printed": [
+      "294",
+      "294"
+    ],
+    "lines": [
+      30,
+      30
+    ],
+    "summary": "Low-degree extensions: first Galois group list (part a).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 1 a: low-degree extensions: first Galois group list (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_5_1_b",
+    "kind": "exercise",
+    "pdf": [
+      306,
+      306
+    ],
+    "printed": [
+      "294",
+      "294"
+    ],
+    "lines": [
+      31,
+      31
+    ],
+    "summary": "Low-degree extensions: first Galois group list (part b).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 1 b: low-degree extensions: first Galois group list (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_5_1_c",
+    "kind": "exercise",
+    "pdf": [
+      306,
+      306
+    ],
+    "printed": [
+      "294",
+      "294"
+    ],
+    "lines": [
+      32,
+      32
+    ],
+    "summary": "Low-degree extensions: first Galois group list (part c).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 1 c: low-degree extensions: first Galois group list (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_5_1_d",
+    "kind": "exercise",
+    "pdf": [
+      306,
+      306
+    ],
+    "printed": [
+      "294",
+      "294"
+    ],
+    "lines": [
+      33,
+      33
+    ],
+    "summary": "Low-degree extensions: first Galois group list (part d).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 1 d: low-degree extensions: first Galois group list (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_5_2",
+    "kind": "exercise",
+    "pdf": [
+      306,
+      307
+    ],
+    "printed": [
+      "294",
+      "295"
+    ],
+    "lines": [
+      34,
+      3
+    ],
+    "summary": "Low-degree extensions: cubic case.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 2: low-degree extensions: cubic case. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_5_3_a",
+    "kind": "exercise",
+    "pdf": [
+      307,
+      307
+    ],
+    "printed": [
+      "295",
+      "295"
+    ],
+    "lines": [
+      6,
+      6
+    ],
+    "summary": "Low-degree extensions: second Galois group list (part a).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 3 a: low-degree extensions: second Galois group list (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_5_3_b",
+    "kind": "exercise",
+    "pdf": [
+      307,
+      307
+    ],
+    "printed": [
+      "295",
+      "295"
+    ],
+    "lines": [
+      7,
+      7
+    ],
+    "summary": "Low-degree extensions: second Galois group list (part b).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 3 b: low-degree extensions: second Galois group list (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_5_3_c",
+    "kind": "exercise",
+    "pdf": [
+      307,
+      307
+    ],
+    "printed": [
+      "295",
+      "295"
+    ],
+    "lines": [
+      8,
+      8
+    ],
+    "summary": "Low-degree extensions: second Galois group list (part c).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 3 c: low-degree extensions: second Galois group list (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_5_3_d",
+    "kind": "exercise",
+    "pdf": [
+      307,
+      307
+    ],
+    "printed": [
+      "295",
+      "295"
+    ],
+    "lines": [
+      9,
+      9
+    ],
+    "summary": "Low-degree extensions: second Galois group list (part d).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 3 d: low-degree extensions: second Galois group list (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_5_3_e",
+    "kind": "exercise",
+    "pdf": [
+      307,
+      307
+    ],
+    "printed": [
+      "295",
+      "295"
+    ],
+    "lines": [
+      10,
+      10
+    ],
+    "summary": "Low-degree extensions: second Galois group list (part e).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 3 e: low-degree extensions: second Galois group list (part e). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_5_3_f",
+    "kind": "exercise",
+    "pdf": [
+      307,
+      307
+    ],
+    "printed": [
+      "295",
+      "295"
+    ],
+    "lines": [
+      11,
+      12
+    ],
+    "summary": "Low-degree extensions: second Galois group list (part f).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 3 f: low-degree extensions: second Galois group list (part f). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_5_4_a",
+    "kind": "exercise",
+    "pdf": [
+      307,
+      307
+    ],
+    "printed": [
+      "295",
+      "295"
+    ],
+    "lines": [
+      15,
+      15
+    ],
+    "summary": "Low-degree extensions: third Galois group list (part a).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 4 a: low-degree extensions: third Galois group list (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_5_4_b",
+    "kind": "exercise",
+    "pdf": [
+      307,
+      307
+    ],
+    "printed": [
+      "295",
+      "295"
+    ],
+    "lines": [
+      16,
+      16
+    ],
+    "summary": "Low-degree extensions: third Galois group list (part b).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 4 b: low-degree extensions: third Galois group list (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_5_4_c",
+    "kind": "exercise",
+    "pdf": [
+      307,
+      307
+    ],
+    "printed": [
+      "295",
+      "295"
+    ],
+    "lines": [
+      17,
+      17
+    ],
+    "summary": "Low-degree extensions: third Galois group list (part c).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 4 c: low-degree extensions: third Galois group list (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_5_4_d",
+    "kind": "exercise",
+    "pdf": [
+      307,
+      307
+    ],
+    "printed": [
+      "295",
+      "295"
+    ],
+    "lines": [
+      18,
+      18
+    ],
+    "summary": "Low-degree extensions: third Galois group list (part d).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 4 d: low-degree extensions: third Galois group list (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_5_4_e",
+    "kind": "exercise",
+    "pdf": [
+      307,
+      307
+    ],
+    "printed": [
+      "295",
+      "295"
+    ],
+    "lines": [
+      19,
+      19
+    ],
+    "summary": "Low-degree extensions: third Galois group list (part e).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 4 e: low-degree extensions: third Galois group list (part e). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_5_4_f",
+    "kind": "exercise",
+    "pdf": [
+      307,
+      307
+    ],
+    "printed": [
+      "295",
+      "295"
+    ],
+    "lines": [
+      20,
+      21
+    ],
+    "summary": "Low-degree extensions: third Galois group list (part f).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 4 f: low-degree extensions: third Galois group list (part f). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_5_4_g",
+    "kind": "exercise",
+    "pdf": [
+      307,
+      307
+    ],
+    "printed": [
+      "295",
+      "295"
+    ],
+    "lines": [
+      22,
+      22
+    ],
+    "summary": "Low-degree extensions: third Galois group list (part g).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 4 g: low-degree extensions: third Galois group list (part g). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_5_4_h",
+    "kind": "exercise",
+    "pdf": [
+      307,
+      307
+    ],
+    "printed": [
+      "295",
+      "295"
+    ],
+    "lines": [
+      23,
+      23
+    ],
+    "summary": "Low-degree extensions: third Galois group list (part h).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 4 h: low-degree extensions: third Galois group list (part h). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_5_5_a",
+    "kind": "exercise",
+    "pdf": [
+      307,
+      307
+    ],
+    "printed": [
+      "295",
+      "295"
+    ],
+    "lines": [
+      37,
+      37
+    ],
+    "summary": "Low-degree extensions: cubic discriminant (part a).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 5 a: low-degree extensions: cubic discriminant (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_5_5_b",
+    "kind": "exercise",
+    "pdf": [
+      307,
+      307
+    ],
+    "printed": [
+      "295",
+      "295"
+    ],
+    "lines": [
+      38,
+      38
+    ],
+    "summary": "Low-degree extensions: cubic discriminant (part b).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 5 b: low-degree extensions: cubic discriminant (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_5_6_a",
+    "kind": "exercise",
+    "pdf": [
+      307,
+      307
+    ],
+    "printed": [
+      "295",
+      "295"
+    ],
+    "lines": [
+      42,
+      42
+    ],
+    "summary": "Low-degree extensions: comparison of cubics (part a).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 6 a: low-degree extensions: comparison of cubics (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_5_6_b",
+    "kind": "exercise",
+    "pdf": [
+      307,
+      307
+    ],
+    "printed": [
+      "295",
+      "295"
+    ],
+    "lines": [
+      43,
+      45
+    ],
+    "summary": "Low-degree extensions: comparison of cubics (part b).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 6 b: low-degree extensions: comparison of cubics (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_5_7",
+    "kind": "exercise",
+    "pdf": [
+      307,
+      308
+    ],
+    "printed": [
+      "295",
+      "296"
+    ],
+    "lines": [
+      46,
+      3
+    ],
+    "summary": "Low-degree extensions: depressed cubic.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 7: low-degree extensions: depressed cubic. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_5_8",
+    "kind": "exercise",
+    "pdf": [
+      308,
+      308
+    ],
+    "printed": [
+      "296",
+      "296"
+    ],
+    "lines": [
+      4,
+      6
+    ],
+    "summary": "Low-degree extensions: quartic example.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 8: low-degree extensions: quartic example. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_5_9_a",
+    "kind": "exercise",
+    "pdf": [
+      308,
+      308
+    ],
+    "printed": [
+      "296",
+      "296"
+    ],
+    "lines": [
+      8,
+      8
+    ],
+    "summary": "Low-degree extensions: second quartic (part a).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 9 a: low-degree extensions: second quartic (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_5_9_b",
+    "kind": "exercise",
+    "pdf": [
+      308,
+      308
+    ],
+    "printed": [
+      "296",
+      "296"
+    ],
+    "lines": [
+      9,
+      9
+    ],
+    "summary": "Low-degree extensions: second quartic (part b).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 9 b: low-degree extensions: second quartic (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_5_10_a",
+    "kind": "exercise",
+    "pdf": [
+      308,
+      308
+    ],
+    "printed": [
+      "296",
+      "296"
+    ],
+    "lines": [
+      12,
+      12
+    ],
+    "summary": "Low-degree extensions: explicit radical field (part a).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 10 a: low-degree extensions: explicit radical field (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_5_10_b",
+    "kind": "exercise",
+    "pdf": [
+      308,
+      308
+    ],
+    "printed": [
+      "296",
+      "296"
+    ],
+    "lines": [
+      13,
+      13
+    ],
+    "summary": "Low-degree extensions: explicit radical field (part b).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 10 b: low-degree extensions: explicit radical field (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_5_11",
+    "kind": "exercise",
+    "pdf": [
+      308,
+      308
+    ],
+    "printed": [
+      "296",
+      "296"
+    ],
+    "lines": [
+      14,
+      16
+    ],
+    "summary": "Low-degree extensions: intermediate degrees.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 11: low-degree extensions: intermediate degrees. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_theorem_6_1",
+    "kind": "theorem",
+    "pdf": [
+      308,
+      308
+    ],
+    "printed": [
+      "296",
+      "296"
+    ],
+    "lines": [
+      27,
+      30
+    ],
+    "summary": "Radical towers: roots of unity.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 6 1: radical towers: roots of unity. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter07_theorem_6_2",
+    "kind": "theorem",
+    "pdf": [
+      309,
+      309
+    ],
+    "printed": [
+      "297",
+      "297"
+    ],
+    "lines": [
+      6,
+      10
+    ],
+    "summary": "Radical towers: cyclic radicals.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 6 2: radical towers: cyclic radicals. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter07_theorem_6_3",
+    "kind": "theorem",
+    "pdf": [
+      310,
+      310
+    ],
+    "printed": [
+      "298",
+      "298"
+    ],
+    "lines": [
+      32,
+      33
+    ],
+    "summary": "Radical towers: solvable group.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 6 3: radical towers: solvable group. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter07_theorem_6_4",
+    "kind": "theorem",
+    "pdf": [
+      311,
+      311
+    ],
+    "printed": [
+      "299",
+      "299"
+    ],
+    "lines": [
+      17,
+      29
+    ],
+    "summary": "Radical towers: generic polynomial.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 6 4: radical towers: generic polynomial. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter07_exercise_6_1",
+    "kind": "exercise",
+    "pdf": [
+      313,
+      313
+    ],
+    "printed": [
+      "301",
+      "301"
+    ],
+    "lines": [
+      9,
+      10
+    ],
+    "summary": "Radical towers: solvable composites.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 1: radical towers: solvable composites. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_6_2",
+    "kind": "exercise",
+    "pdf": [
+      313,
+      313
+    ],
+    "printed": [
+      "301",
+      "301"
+    ],
+    "lines": [
+      11,
+      12
+    ],
+    "summary": "Radical towers: solvable groups and extensions.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 2: radical towers: solvable groups and extensions. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_6_3_a",
+    "kind": "exercise",
+    "pdf": [
+      313,
+      313
+    ],
+    "printed": [
+      "301",
+      "301"
+    ],
+    "lines": [
+      19,
+      20
+    ],
+    "summary": "Radical towers: radical towers (part a).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 3 a: radical towers: radical towers (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_6_3_b",
+    "kind": "exercise",
+    "pdf": [
+      313,
+      313
+    ],
+    "printed": [
+      "301",
+      "301"
+    ],
+    "lines": [
+      21,
+      22
+    ],
+    "summary": "Radical towers: radical towers (part b).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 3 b: radical towers: radical towers (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_6_3_c",
+    "kind": "exercise",
+    "pdf": [
+      313,
+      313
+    ],
+    "printed": [
+      "301",
+      "301"
+    ],
+    "lines": [
+      23,
+      24
+    ],
+    "summary": "Radical towers: radical towers (part c).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 3 c: radical towers: radical towers (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_6_3_d",
+    "kind": "exercise",
+    "pdf": [
+      313,
+      313
+    ],
+    "printed": [
+      "301",
+      "301"
+    ],
+    "lines": [
+      25,
+      26
+    ],
+    "summary": "Radical towers: radical towers (part d).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 3 d: radical towers: radical towers (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_6_3_e",
+    "kind": "exercise",
+    "pdf": [
+      313,
+      313
+    ],
+    "printed": [
+      "301",
+      "301"
+    ],
+    "lines": [
+      27,
+      28
+    ],
+    "summary": "Radical towers: radical towers (part e).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 3 e: radical towers: radical towers (part e). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_6_3_f",
+    "kind": "exercise",
+    "pdf": [
+      313,
+      314
+    ],
+    "printed": [
+      "301",
+      "302"
+    ],
+    "lines": [
+      29,
+      3
+    ],
+    "summary": "Radical towers: radical towers (part f).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 3 f: radical towers: radical towers (part f). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_theorem_7_1",
+    "kind": "theorem",
+    "pdf": [
+      314,
+      314
+    ],
+    "printed": [
+      "302",
+      "302"
+    ],
+    "lines": [
+      23,
+      23
+    ],
+    "summary": "Infinite extensions: countable algebraic closure.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 7 1: infinite extensions: countable algebraic closure. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter07_theorem_7_2",
+    "kind": "theorem",
+    "pdf": [
+      315,
+      315
+    ],
+    "printed": [
+      "303",
+      "303"
+    ],
+    "lines": [
+      4,
+      5
+    ],
+    "summary": "Infinite extensions: rational functions.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 7 2: infinite extensions: rational functions. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter07_corollary_7_3",
+    "kind": "corollary",
+    "pdf": [
+      315,
+      315
+    ],
+    "printed": [
+      "303",
+      "303"
+    ],
+    "lines": [
+      18,
+      19
+    ],
+    "summary": "Infinite extensions: independent complex numbers.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Corollary 7 3: infinite extensions: independent complex numbers. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter07_theorem_7_4",
+    "kind": "theorem",
+    "pdf": [
+      315,
+      315
+    ],
+    "printed": [
+      "303",
+      "303"
+    ],
+    "lines": [
+      28,
+      30
+    ],
+    "summary": "The canonical construction supplies an algebraic closure of any field.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": "theorem_7_4",
+    "alias": "AlgebraicClosureExists",
+    "mathlib": [
+      "AlgebraicClosure",
+      "IsAlgClosure"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter07_theorem_7_5",
+    "kind": "theorem",
+    "pdf": [
+      316,
+      316
+    ],
+    "printed": [
+      "304",
+      "304"
+    ],
+    "lines": [
+      16,
+      17
+    ],
+    "summary": "Algebraic closures are isomorphic over the given field.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": "theorem_7_5",
+    "alias": "AlgebraicClosureUniqueness",
+    "mathlib": [
+      "IsAlgClosure.equiv"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter07_exercise_7_1",
+    "kind": "exercise",
+    "pdf": [
+      318,
+      318
+    ],
+    "printed": [
+      "306",
+      "306"
+    ],
+    "lines": [
+      5,
+      20
+    ],
+    "summary": "Infinite extensions: inverse system.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 1: infinite extensions: inverse system. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p318_l16",
+    "kind": "example",
+    "pdf": [
+      318,
+      318
+    ],
+    "printed": [
+      "306",
+      "306"
+    ],
+    "lines": [
+      16,
+      18
+    ],
+    "summary": "Infinite extensions: inverse system of residue rings.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p318_l16: infinite extensions: inverse system of residue rings. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter07_exercise_7_2_a",
+    "kind": "exercise",
+    "pdf": [
+      318,
+      318
+    ],
+    "printed": [
+      "306",
+      "306"
+    ],
+    "lines": [
+      21,
+      22
+    ],
+    "summary": "Infinite extensions: surjectivity (part a).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 2 a: infinite extensions: surjectivity (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_7_2_b",
+    "kind": "exercise",
+    "pdf": [
+      318,
+      319
+    ],
+    "printed": [
+      "306",
+      "307"
+    ],
+    "lines": [
+      23,
+      3
+    ],
+    "summary": "Infinite extensions: surjectivity (part b).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 2 b: infinite extensions: surjectivity (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_7_3",
+    "kind": "exercise",
+    "pdf": [
+      319,
+      319
+    ],
+    "printed": [
+      "307",
+      "307"
+    ],
+    "lines": [
+      4,
+      19
+    ],
+    "summary": "Infinite extensions: Galois limit.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 3: infinite extensions: Galois limit. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_7_4_a",
+    "kind": "exercise",
+    "pdf": [
+      319,
+      319
+    ],
+    "printed": [
+      "307",
+      "307"
+    ],
+    "lines": [
+      25,
+      25
+    ],
+    "summary": "Infinite extensions: finite index completion (part a).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 4 a: infinite extensions: finite index completion (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_7_4_b",
+    "kind": "exercise",
+    "pdf": [
+      319,
+      319
+    ],
+    "printed": [
+      "307",
+      "307"
+    ],
+    "lines": [
+      26,
+      31
+    ],
+    "summary": "Infinite extensions: finite index completion (part b).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 4 b: infinite extensions: finite index completion (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_7_4_c",
+    "kind": "exercise",
+    "pdf": [
+      319,
+      319
+    ],
+    "printed": [
+      "307",
+      "307"
+    ],
+    "lines": [
+      32,
+      40
+    ],
+    "summary": "Infinite extensions: finite index completion (part c).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 4 c: infinite extensions: finite index completion (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_7_5_a",
+    "kind": "exercise",
+    "pdf": [
+      320,
+      320
+    ],
+    "printed": [
+      "308",
+      "308"
+    ],
+    "lines": [
+      4,
+      4
+    ],
+    "summary": "Infinite extensions: restricted completion (part a).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 5 a: infinite extensions: restricted completion (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_7_5_b",
+    "kind": "exercise",
+    "pdf": [
+      320,
+      320
+    ],
+    "printed": [
+      "308",
+      "308"
+    ],
+    "lines": [
+      4,
+      4
+    ],
+    "summary": "Infinite extensions: restricted completion (part b).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 5 b: infinite extensions: restricted completion (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_7_5_c",
+    "kind": "exercise",
+    "pdf": [
+      320,
+      320
+    ],
+    "printed": [
+      "308",
+      "308"
+    ],
+    "lines": [
+      4,
+      5
+    ],
+    "summary": "Infinite extensions: restricted completion (part c).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 5 c: infinite extensions: restricted completion (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_7_6_a",
+    "kind": "exercise",
+    "pdf": [
+      320,
+      320
+    ],
+    "printed": [
+      "308",
+      "308"
+    ],
+    "lines": [
+      9,
+      10
+    ],
+    "summary": "Infinite extensions: prime-power completion (part a).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 6 a: infinite extensions: prime-power completion (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_7_6_b",
+    "kind": "exercise",
+    "pdf": [
+      320,
+      320
+    ],
+    "printed": [
+      "308",
+      "308"
+    ],
+    "lines": [
+      11,
+      12
+    ],
+    "summary": "Infinite extensions: prime-power completion (part b).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 6 b: infinite extensions: prime-power completion (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_7_6_c",
+    "kind": "exercise",
+    "pdf": [
+      320,
+      320
+    ],
+    "printed": [
+      "308",
+      "308"
+    ],
+    "lines": [
+      13,
+      13
+    ],
+    "summary": "Infinite extensions: prime-power completion (part c).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 6 c: infinite extensions: prime-power completion (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_7_6_d",
+    "kind": "exercise",
+    "pdf": [
+      320,
+      320
+    ],
+    "printed": [
+      "308",
+      "308"
+    ],
+    "lines": [
+      14,
+      14
+    ],
+    "summary": "Infinite extensions: prime-power completion (part d).",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 6 d: infinite extensions: prime-power completion (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_7_7",
+    "kind": "exercise",
+    "pdf": [
+      320,
+      320
+    ],
+    "printed": [
+      "308",
+      "308"
+    ],
+    "lines": [
+      15,
+      24
+    ],
+    "summary": "Infinite extensions: convergence.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 7: infinite extensions: convergence. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter07_exercise_7_8",
+    "kind": "exercise",
+    "pdf": [
+      320,
+      320
+    ],
+    "printed": [
+      "308",
+      "308"
+    ],
+    "lines": [
+      25,
+      30
+    ],
+    "summary": "Infinite extensions: all finite quotients.",
+    "dependencies": [],
+    "file": "Chapter07/FieldTheory.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 8: infinite extensions: all finite quotients. A solution with the specified hypotheses and construction is outstanding."
   }
 ]

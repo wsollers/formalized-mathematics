@@ -9059,6 +9059,2130 @@
         37
       ],
       "issue": "Exercise 6 3: conjugation: Weyl action in two and higher dimensions. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "p270_l14",
+      "pdf": [
+        270,
+        270
+      ],
+      "lines": [
+        14,
+        18
+      ],
+      "issue": "Example p270_l14: algebraic extensions: algebraic and transcendental constants. The example still needs its construction and verification."
+    },
+    {
+      "id": "p270_l22",
+      "pdf": [
+        270,
+        270
+      ],
+      "lines": [
+        22,
+        23
+      ],
+      "issue": "Example p270_l22: algebraic extensions: complex basis and infinite real degree. The example still needs its construction and verification."
+    },
+    {
+      "id": "p274_l30",
+      "pdf": [
+        274,
+        274
+      ],
+      "lines": [
+        30,
+        32
+      ],
+      "issue": "Example p274_l30: algebraic extensions: closed field. The example still needs its construction and verification."
+    },
+    {
+      "id": "p275_l19",
+      "pdf": [
+        275,
+        275
+      ],
+      "lines": [
+        19,
+        20
+      ],
+      "issue": "Example p275_l19: algebraic extensions: two cube roots. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter07_proposition_1_5",
+      "pdf": [
+        276,
+        276
+      ],
+      "lines": [
+        7,
+        10
+      ],
+      "issue": "Proposition 1 5: algebraic extensions: composite bound. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter07_theorem_1_6",
+      "pdf": [
+        276,
+        276
+      ],
+      "lines": [
+        31,
+        34
+      ],
+      "issue": "Theorem 1 6: algebraic extensions: distinct roots. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter07_exercise_1_1",
+      "pdf": [
+        277,
+        277
+      ],
+      "lines": [
+        21,
+        21
+      ],
+      "issue": "Exercise 1 1: algebraic extensions: square root of two. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_1_2",
+      "pdf": [
+        277,
+        277
+      ],
+      "lines": [
+        22,
+        23
+      ],
+      "issue": "Exercise 1 2: algebraic extensions: quadratic irreducibility. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_1_3",
+      "pdf": [
+        277,
+        277
+      ],
+      "lines": [
+        24,
+        25
+      ],
+      "issue": "Exercise 1 3: algebraic extensions: prime radical polynomial. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_1_4_a",
+      "pdf": [
+        277,
+        277
+      ],
+      "lines": [
+        27,
+        27
+      ],
+      "issue": "Exercise 1 4 a: algebraic extensions: extension degree computations (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_1_4_b",
+      "pdf": [
+        277,
+        277
+      ],
+      "lines": [
+        28,
+        28
+      ],
+      "issue": "Exercise 1 4 b: algebraic extensions: extension degree computations (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_1_4_c",
+      "pdf": [
+        277,
+        277
+      ],
+      "lines": [
+        29,
+        29
+      ],
+      "issue": "Exercise 1 4 c: algebraic extensions: extension degree computations (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_1_4_d",
+      "pdf": [
+        277,
+        277
+      ],
+      "lines": [
+        30,
+        30
+      ],
+      "issue": "Exercise 1 4 d: algebraic extensions: extension degree computations (part d). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_1_4_e",
+      "pdf": [
+        277,
+        277
+      ],
+      "lines": [
+        31,
+        31
+      ],
+      "issue": "Exercise 1 4 e: algebraic extensions: extension degree computations (part e). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_1_5",
+      "pdf": [
+        277,
+        277
+      ],
+      "lines": [
+        32,
+        33
+      ],
+      "issue": "Exercise 1 5: algebraic extensions: third roots. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_1_6",
+      "pdf": [
+        277,
+        277
+      ],
+      "lines": [
+        34,
+        34
+      ],
+      "issue": "Exercise 1 6: algebraic extensions: cosine degree. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_1_7",
+      "pdf": [
+        277,
+        277
+      ],
+      "lines": [
+        35,
+        38
+      ],
+      "issue": "Exercise 1 7: algebraic extensions: two radicals. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_1_8",
+      "pdf": [
+        277,
+        277
+      ],
+      "lines": [
+        39,
+        40
+      ],
+      "issue": "Exercise 1 8: algebraic extensions: composite bounds. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_1_9",
+      "pdf": [
+        277,
+        278
+      ],
+      "lines": [
+        41,
+        3
+      ],
+      "issue": "Exercise 1 9: algebraic extensions: cube root and root of unity. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_1_10",
+      "pdf": [
+        278,
+        278
+      ],
+      "lines": [
+        4,
+        5
+      ],
+      "issue": "Exercise 1 10: algebraic extensions: extensions of prime degrees. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_1_11",
+      "pdf": [
+        278,
+        278
+      ],
+      "lines": [
+        6,
+        6
+      ],
+      "issue": "Exercise 1 11: algebraic extensions: prove Proposition 1.5. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_1_12",
+      "pdf": [
+        278,
+        278
+      ],
+      "lines": [
+        7,
+        13
+      ],
+      "issue": "Exercise 1 12: algebraic extensions: composite degrees. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_1_13",
+      "pdf": [
+        278,
+        278
+      ],
+      "lines": [
+        14,
+        17
+      ],
+      "issue": "Exercise 1 13: algebraic extensions: quadratic extensions. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_1_14",
+      "pdf": [
+        278,
+        278
+      ],
+      "lines": [
+        18,
+        20
+      ],
+      "issue": "Exercise 1 14: algebraic extensions: quadratic polynomials. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_1_15",
+      "pdf": [
+        278,
+        278
+      ],
+      "lines": [
+        21,
+        24
+      ],
+      "issue": "Exercise 1 15: algebraic extensions: roots of a fixed complex number. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_1_17",
+      "pdf": [
+        278,
+        278
+      ],
+      "lines": [
+        27,
+        29
+      ],
+      "issue": "Exercise 1 17: algebraic extensions: odd degree. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_1_18",
+      "pdf": [
+        278,
+        278
+      ],
+      "lines": [
+        30,
+        32
+      ],
+      "issue": "Exercise 1 18: algebraic extensions: sum and product of algebraic elements. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_1_19",
+      "pdf": [
+        278,
+        278
+      ],
+      "lines": [
+        33,
+        34
+      ],
+      "issue": "Exercise 1 19: algebraic extensions: radical example. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_1_20_a",
+      "pdf": [
+        278,
+        278
+      ],
+      "lines": [
+        37,
+        37
+      ],
+      "issue": "Exercise 1 20 a: algebraic extensions: quadratic basis (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_1_20_b",
+      "pdf": [
+        278,
+        278
+      ],
+      "lines": [
+        38,
+        46
+      ],
+      "issue": "Exercise 1 20 b: algebraic extensions: quadratic basis (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_1_20_c",
+      "pdf": [
+        278,
+        279
+      ],
+      "lines": [
+        47,
+        3
+      ],
+      "issue": "Exercise 1 20 c: algebraic extensions: quadratic basis (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_1_21",
+      "pdf": [
+        279,
+        279
+      ],
+      "lines": [
+        4,
+        5
+      ],
+      "issue": "Exercise 1 21: algebraic extensions: root over finite field. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_1_22",
+      "pdf": [
+        279,
+        279
+      ],
+      "lines": [
+        6,
+        8
+      ],
+      "issue": "Exercise 1 22: algebraic extensions: rational functions. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_1_23",
+      "pdf": [
+        279,
+        279
+      ],
+      "lines": [
+        9,
+        13
+      ],
+      "issue": "Exercise 1 23: algebraic extensions: transcendental generators. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_1_24",
+      "pdf": [
+        279,
+        279
+      ],
+      "lines": [
+        14,
+        18
+      ],
+      "issue": "Exercise 1 24: algebraic extensions: irreducible polynomial construction. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_theorem_2_1",
+      "pdf": [
+        281,
+        281
+      ],
+      "lines": [
+        4,
+        9
+      ],
+      "issue": "Theorem 2 1: embeddings: extension to a simple field. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter07_theorem_2_2",
+      "pdf": [
+        282,
+        282
+      ],
+      "lines": [
+        12,
+        15
+      ],
+      "issue": "Theorem 2 2: embeddings: embedding count. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "p283_l14",
+      "pdf": [
+        283,
+        283
+      ],
+      "lines": [
+        14,
+        15
+      ],
+      "issue": "Example p283_l14: embeddings: embeddings of radical field. The example still needs its construction and verification."
+    },
+    {
+      "id": "p283_l24",
+      "pdf": [
+        283,
+        283
+      ],
+      "lines": [
+        24,
+        25
+      ],
+      "issue": "Example p283_l24: embeddings: translated square root. The example still needs its construction and verification."
+    },
+    {
+      "id": "p283_l26",
+      "pdf": [
+        283,
+        283
+      ],
+      "lines": [
+        26,
+        30
+      ],
+      "issue": "Example p283_l26: embeddings: inseparability. The example still needs its construction and verification."
+    },
+    {
+      "id": "p284_l42",
+      "pdf": [
+        284,
+        284
+      ],
+      "lines": [
+        42,
+        43
+      ],
+      "issue": "Example p284_l42: embeddings: quadratic generators. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter07_exercise_2_1_a",
+      "pdf": [
+        286,
+        286
+      ],
+      "lines": [
+        12,
+        12
+      ],
+      "issue": "Exercise 2 1 a: embeddings: explicit primitive elements (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_2_1_b",
+      "pdf": [
+        286,
+        286
+      ],
+      "lines": [
+        13,
+        13
+      ],
+      "issue": "Exercise 2 1 b: embeddings: explicit primitive elements (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_2_1_c",
+      "pdf": [
+        286,
+        286
+      ],
+      "lines": [
+        14,
+        14
+      ],
+      "issue": "Exercise 2 1 c: embeddings: explicit primitive elements (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_2_1_d",
+      "pdf": [
+        286,
+        286
+      ],
+      "lines": [
+        15,
+        16
+      ],
+      "issue": "Exercise 2 1 d: embeddings: explicit primitive elements (part d). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_2_2",
+      "pdf": [
+        286,
+        286
+      ],
+      "lines": [
+        17,
+        19
+      ],
+      "issue": "Exercise 2 2: embeddings: algebraic conjugates. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_2_3_a",
+      "pdf": [
+        286,
+        286
+      ],
+      "lines": [
+        27,
+        27
+      ],
+      "issue": "Exercise 2 3 a: embeddings: embeddings (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_2_3_b",
+      "pdf": [
+        286,
+        286
+      ],
+      "lines": [
+        28,
+        29
+      ],
+      "issue": "Exercise 2 3 b: embeddings: embeddings (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_2_4",
+      "pdf": [
+        286,
+        286
+      ],
+      "lines": [
+        30,
+        37
+      ],
+      "issue": "Exercise 2 4: embeddings: minimal polynomial. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_2_5",
+      "pdf": [
+        286,
+        287
+      ],
+      "lines": [
+        38,
+        3
+      ],
+      "issue": "Exercise 2 5: embeddings: finite extension. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_2_6",
+      "pdf": [
+        287,
+        287
+      ],
+      "lines": [
+        4,
+        12
+      ],
+      "issue": "Exercise 2 6: embeddings: matrix of multiplication. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "p290_l04",
+      "pdf": [
+        290,
+        290
+      ],
+      "lines": [
+        4,
+        5
+      ],
+      "issue": "Example p290_l04: splitting fields: rational automorphisms. The example still needs its construction and verification."
+    },
+    {
+      "id": "p290_l06",
+      "pdf": [
+        290,
+        290
+      ],
+      "lines": [
+        6,
+        7
+      ],
+      "issue": "Example p290_l06: splitting fields: radical automorphisms. The example still needs its construction and verification."
+    },
+    {
+      "id": "p290_l08",
+      "pdf": [
+        290,
+        290
+      ],
+      "lines": [
+        8,
+        11
+      ],
+      "issue": "Example p290_l08: splitting fields: quadratic involution. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter07_theorem_3_3",
+      "pdf": [
+        290,
+        290
+      ],
+      "lines": [
+        25,
+        26
+      ],
+      "issue": "Theorem 3 3: splitting fields: normal extensions. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter07_theorem_3_4",
+      "pdf": [
+        291,
+        291
+      ],
+      "lines": [
+        11,
+        13
+      ],
+      "issue": "Theorem 3 4: splitting fields: normal splitting. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter07_exercise_3_1_a",
+      "pdf": [
+        291,
+        291
+      ],
+      "lines": [
+        28,
+        33
+      ],
+      "issue": "Exercise 3 1 a: splitting fields: Artin–Schreier (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_3_1_b",
+      "pdf": [
+        291,
+        291
+      ],
+      "lines": [
+        34,
+        36
+      ],
+      "issue": "Exercise 3 1 b: splitting fields: Artin–Schreier (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_3_1_c",
+      "pdf": [
+        291,
+        291
+      ],
+      "lines": [
+        37,
+        39
+      ],
+      "issue": "Exercise 3 1 c: splitting fields: Artin–Schreier (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_3_1_d",
+      "pdf": [
+        291,
+        291
+      ],
+      "lines": [
+        40,
+        41
+      ],
+      "issue": "Exercise 3 1 d: splitting fields: Artin–Schreier (part d). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_3_1_e",
+      "pdf": [
+        291,
+        291
+      ],
+      "lines": [
+        42,
+        43
+      ],
+      "issue": "Exercise 3 1 e: splitting fields: Artin–Schreier (part e). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_3_2",
+      "pdf": [
+        291,
+        291
+      ],
+      "lines": [
+        44,
+        47
+      ],
+      "issue": "Exercise 3 2: splitting fields: roots of unity. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_3_3_a",
+      "pdf": [
+        291,
+        292
+      ],
+      "lines": [
+        48,
+        3
+      ],
+      "issue": "Exercise 3 3 a: splitting fields: characteristic p (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_3_3_b",
+      "pdf": [
+        292,
+        292
+      ],
+      "lines": [
+        4,
+        8
+      ],
+      "issue": "Exercise 3 3 b: splitting fields: characteristic p (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_3_4",
+      "pdf": [
+        292,
+        292
+      ],
+      "lines": [
+        9,
+        23
+      ],
+      "issue": "Exercise 3 4: splitting fields: radical extension. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_3_5",
+      "pdf": [
+        292,
+        292
+      ],
+      "lines": [
+        24,
+        29
+      ],
+      "issue": "Exercise 3 5: splitting fields: chains. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_3_6",
+      "pdf": [
+        292,
+        292
+      ],
+      "lines": [
+        30,
+        39
+      ],
+      "issue": "Exercise 3 6: splitting fields: algebraic extensions. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_theorem_4_3",
+      "pdf": [
+        295,
+        295
+      ],
+      "lines": [
+        11,
+        21
+      ],
+      "issue": "Theorem 4 3: Galois correspondence: normal subgroups and quotients. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter07_corollary_4_4",
+      "pdf": [
+        296,
+        296
+      ],
+      "lines": [
+        4,
+        6
+      ],
+      "issue": "Corollary 4 4: Galois correspondence: abelian intermediate fields. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter07_theorem_4_5",
+      "pdf": [
+        296,
+        296
+      ],
+      "lines": [
+        12,
+        23
+      ],
+      "issue": "Theorem 4 5: Galois correspondence: compositum. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter07_corollary_4_6",
+      "pdf": [
+        297,
+        297
+      ],
+      "lines": [
+        25,
+        30
+      ],
+      "issue": "Corollary 4 6: Galois correspondence: first degree corollary. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter07_corollary_4_7",
+      "pdf": [
+        298,
+        298
+      ],
+      "lines": [
+        14,
+        16
+      ],
+      "issue": "Corollary 4 7: Galois correspondence: second degree corollary. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter07_lemma_4_8",
+      "pdf": [
+        298,
+        298
+      ],
+      "lines": [
+        24,
+        27
+      ],
+      "issue": "Lemma 4 8: Galois correspondence: embedding lemma. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter07_theorem_4_9",
+      "pdf": [
+        298,
+        298
+      ],
+      "lines": [
+        38,
+        41
+      ],
+      "issue": "Theorem 4 9: Galois correspondence: Artin fixed fields. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter07_exercise_4_1",
+      "pdf": [
+        300,
+        300
+      ],
+      "lines": [
+        14,
+        17
+      ],
+      "issue": "Exercise 4 1: Galois correspondence: primitive roots. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_2",
+      "pdf": [
+        300,
+        300
+      ],
+      "lines": [
+        18,
+        21
+      ],
+      "issue": "Exercise 4 2: Galois correspondence: cyclotomic automorphisms. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_3_a",
+      "pdf": [
+        300,
+        300
+      ],
+      "lines": [
+        22,
+        29
+      ],
+      "issue": "Exercise 4 3 a: Galois correspondence: composite and intersection (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_3_b",
+      "pdf": [
+        300,
+        300
+      ],
+      "lines": [
+        30,
+        47
+      ],
+      "issue": "Exercise 4 3 b: Galois correspondence: composite and intersection (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_4_a",
+      "pdf": [
+        300,
+        301
+      ],
+      "lines": [
+        48,
+        3
+      ],
+      "issue": "Exercise 4 4 a: Galois correspondence: abelian extensions (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_4_b",
+      "pdf": [
+        301,
+        301
+      ],
+      "lines": [
+        4,
+        5
+      ],
+      "issue": "Exercise 4 4 b: Galois correspondence: abelian extensions (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_4_c",
+      "pdf": [
+        301,
+        301
+      ],
+      "lines": [
+        6,
+        9
+      ],
+      "issue": "Exercise 4 4 c: Galois correspondence: abelian extensions (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_4_d",
+      "pdf": [
+        301,
+        301
+      ],
+      "lines": [
+        10,
+        14
+      ],
+      "issue": "Exercise 4 4 d: Galois correspondence: abelian extensions (part d). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_5_a",
+      "pdf": [
+        301,
+        301
+      ],
+      "lines": [
+        15,
+        16
+      ],
+      "issue": "Exercise 4 5 a: Galois correspondence: cyclic extensions (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_5_b",
+      "pdf": [
+        301,
+        301
+      ],
+      "lines": [
+        17,
+        17
+      ],
+      "issue": "Exercise 4 5 b: Galois correspondence: cyclic extensions (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_6",
+      "pdf": [
+        301,
+        301
+      ],
+      "lines": [
+        18,
+        19
+      ],
+      "issue": "Exercise 4 6: Galois correspondence: degree bounds. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_7",
+      "pdf": [
+        301,
+        301
+      ],
+      "lines": [
+        20,
+        25
+      ],
+      "issue": "Exercise 4 7: Galois correspondence: fourth roots. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_8",
+      "pdf": [
+        301,
+        301
+      ],
+      "lines": [
+        26,
+        30
+      ],
+      "issue": "Exercise 4 8: Galois correspondence: general radical extensions. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_9",
+      "pdf": [
+        301,
+        301
+      ],
+      "lines": [
+        31,
+        34
+      ],
+      "issue": "Exercise 4 9: Galois correspondence: quartic Galois group. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_10",
+      "pdf": [
+        301,
+        301
+      ],
+      "lines": [
+        35,
+        36
+      ],
+      "issue": "Exercise 4 10: Galois correspondence: tower counterexample. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_11",
+      "pdf": [
+        301,
+        301
+      ],
+      "lines": [
+        37,
+        40
+      ],
+      "issue": "Exercise 4 11: Galois correspondence: subgroup lattice. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_12_a",
+      "pdf": [
+        301,
+        301
+      ],
+      "lines": [
+        41,
+        42
+      ],
+      "issue": "Exercise 4 12 a: Galois correspondence: quartic splitting field (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_12_b",
+      "pdf": [
+        301,
+        301
+      ],
+      "lines": [
+        43,
+        45
+      ],
+      "issue": "Exercise 4 12 b: Galois correspondence: quartic splitting field (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_13",
+      "pdf": [
+        301,
+        302
+      ],
+      "lines": [
+        46,
+        3
+      ],
+      "issue": "Exercise 4 13: Galois correspondence: generators. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_14_a",
+      "pdf": [
+        302,
+        302
+      ],
+      "lines": [
+        5,
+        6
+      ],
+      "issue": "Exercise 4 14 a: Galois correspondence: symmetric group (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_14_b",
+      "pdf": [
+        302,
+        302
+      ],
+      "lines": [
+        7,
+        7
+      ],
+      "issue": "Exercise 4 14 b: Galois correspondence: symmetric group (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_14_c",
+      "pdf": [
+        302,
+        302
+      ],
+      "lines": [
+        8,
+        8
+      ],
+      "issue": "Exercise 4 14 c: Galois correspondence: symmetric group (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_14_d",
+      "pdf": [
+        302,
+        302
+      ],
+      "lines": [
+        9,
+        10
+      ],
+      "issue": "Exercise 4 14 d: Galois correspondence: symmetric group (part d). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_14_e",
+      "pdf": [
+        302,
+        302
+      ],
+      "lines": [
+        11,
+        12
+      ],
+      "issue": "Exercise 4 14 e: Galois correspondence: symmetric group (part e). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_15",
+      "pdf": [
+        302,
+        302
+      ],
+      "lines": [
+        13,
+        17
+      ],
+      "issue": "Exercise 4 15: Galois correspondence: prime degree. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_16",
+      "pdf": [
+        302,
+        302
+      ],
+      "lines": [
+        18,
+        21
+      ],
+      "issue": "Exercise 4 16: Galois correspondence: algebraic closures. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_17",
+      "pdf": [
+        302,
+        302
+      ],
+      "lines": [
+        22,
+        27
+      ],
+      "issue": "Exercise 4 17: Galois correspondence: extension of embeddings. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_18_a",
+      "pdf": [
+        302,
+        302
+      ],
+      "lines": [
+        32,
+        34
+      ],
+      "issue": "Exercise 4 18 a: Galois correspondence: radical pairing (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_18_b",
+      "pdf": [
+        302,
+        302
+      ],
+      "lines": [
+        35,
+        35
+      ],
+      "issue": "Exercise 4 18 b: Galois correspondence: radical pairing (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_18_c",
+      "pdf": [
+        302,
+        302
+      ],
+      "lines": [
+        36,
+        40
+      ],
+      "issue": "Exercise 4 18 c: Galois correspondence: radical pairing (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_18_d",
+      "pdf": [
+        302,
+        303
+      ],
+      "lines": [
+        41,
+        3
+      ],
+      "issue": "Exercise 4 18 d: Galois correspondence: radical pairing (part d). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_18_e",
+      "pdf": [
+        303,
+        303
+      ],
+      "lines": [
+        4,
+        5
+      ],
+      "issue": "Exercise 4 18 e: Galois correspondence: radical pairing (part e). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_18_f",
+      "pdf": [
+        303,
+        303
+      ],
+      "lines": [
+        6,
+        15
+      ],
+      "issue": "Exercise 4 18 f: Galois correspondence: radical pairing (part f). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_19_a",
+      "pdf": [
+        303,
+        303
+      ],
+      "lines": [
+        16,
+        18
+      ],
+      "issue": "Exercise 4 19 a: Galois correspondence: cyclic characters (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_19_b",
+      "pdf": [
+        303,
+        303
+      ],
+      "lines": [
+        19,
+        20
+      ],
+      "issue": "Exercise 4 19 b: Galois correspondence: cyclic characters (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_20",
+      "pdf": [
+        303,
+        303
+      ],
+      "lines": [
+        21,
+        25
+      ],
+      "issue": "Exercise 4 20: Galois correspondence: product characters. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_21",
+      "pdf": [
+        303,
+        303
+      ],
+      "lines": [
+        26,
+        45
+      ],
+      "issue": "Exercise 4 21: Galois correspondence: abelian pairings. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_4_22",
+      "pdf": [
+        303,
+        304
+      ],
+      "lines": [
+        46,
+        3
+      ],
+      "issue": "Exercise 4 22: Galois correspondence: Kummer quotient. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_theorem_5_1",
+      "pdf": [
+        305,
+        305
+      ],
+      "lines": [
+        21,
+        24
+      ],
+      "issue": "Theorem 5 1: low-degree extensions: transitive permutation action. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter07_theorem_5_2",
+      "pdf": [
+        305,
+        305
+      ],
+      "lines": [
+        40,
+        42
+      ],
+      "issue": "Theorem 5 2: low-degree extensions: discriminant. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "p306_l22",
+      "pdf": [
+        306,
+        306
+      ],
+      "lines": [
+        22,
+        24
+      ],
+      "issue": "Example p306_l22: low-degree extensions: cubic discriminant. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter07_exercise_5_1_a",
+      "pdf": [
+        306,
+        306
+      ],
+      "lines": [
+        30,
+        30
+      ],
+      "issue": "Exercise 5 1 a: low-degree extensions: first Galois group list (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_5_1_b",
+      "pdf": [
+        306,
+        306
+      ],
+      "lines": [
+        31,
+        31
+      ],
+      "issue": "Exercise 5 1 b: low-degree extensions: first Galois group list (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_5_1_c",
+      "pdf": [
+        306,
+        306
+      ],
+      "lines": [
+        32,
+        32
+      ],
+      "issue": "Exercise 5 1 c: low-degree extensions: first Galois group list (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_5_1_d",
+      "pdf": [
+        306,
+        306
+      ],
+      "lines": [
+        33,
+        33
+      ],
+      "issue": "Exercise 5 1 d: low-degree extensions: first Galois group list (part d). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_5_2",
+      "pdf": [
+        306,
+        307
+      ],
+      "lines": [
+        34,
+        3
+      ],
+      "issue": "Exercise 5 2: low-degree extensions: cubic case. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_5_3_a",
+      "pdf": [
+        307,
+        307
+      ],
+      "lines": [
+        6,
+        6
+      ],
+      "issue": "Exercise 5 3 a: low-degree extensions: second Galois group list (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_5_3_b",
+      "pdf": [
+        307,
+        307
+      ],
+      "lines": [
+        7,
+        7
+      ],
+      "issue": "Exercise 5 3 b: low-degree extensions: second Galois group list (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_5_3_c",
+      "pdf": [
+        307,
+        307
+      ],
+      "lines": [
+        8,
+        8
+      ],
+      "issue": "Exercise 5 3 c: low-degree extensions: second Galois group list (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_5_3_d",
+      "pdf": [
+        307,
+        307
+      ],
+      "lines": [
+        9,
+        9
+      ],
+      "issue": "Exercise 5 3 d: low-degree extensions: second Galois group list (part d). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_5_3_e",
+      "pdf": [
+        307,
+        307
+      ],
+      "lines": [
+        10,
+        10
+      ],
+      "issue": "Exercise 5 3 e: low-degree extensions: second Galois group list (part e). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_5_3_f",
+      "pdf": [
+        307,
+        307
+      ],
+      "lines": [
+        11,
+        12
+      ],
+      "issue": "Exercise 5 3 f: low-degree extensions: second Galois group list (part f). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_5_4_a",
+      "pdf": [
+        307,
+        307
+      ],
+      "lines": [
+        15,
+        15
+      ],
+      "issue": "Exercise 5 4 a: low-degree extensions: third Galois group list (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_5_4_b",
+      "pdf": [
+        307,
+        307
+      ],
+      "lines": [
+        16,
+        16
+      ],
+      "issue": "Exercise 5 4 b: low-degree extensions: third Galois group list (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_5_4_c",
+      "pdf": [
+        307,
+        307
+      ],
+      "lines": [
+        17,
+        17
+      ],
+      "issue": "Exercise 5 4 c: low-degree extensions: third Galois group list (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_5_4_d",
+      "pdf": [
+        307,
+        307
+      ],
+      "lines": [
+        18,
+        18
+      ],
+      "issue": "Exercise 5 4 d: low-degree extensions: third Galois group list (part d). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_5_4_e",
+      "pdf": [
+        307,
+        307
+      ],
+      "lines": [
+        19,
+        19
+      ],
+      "issue": "Exercise 5 4 e: low-degree extensions: third Galois group list (part e). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_5_4_f",
+      "pdf": [
+        307,
+        307
+      ],
+      "lines": [
+        20,
+        21
+      ],
+      "issue": "Exercise 5 4 f: low-degree extensions: third Galois group list (part f). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_5_4_g",
+      "pdf": [
+        307,
+        307
+      ],
+      "lines": [
+        22,
+        22
+      ],
+      "issue": "Exercise 5 4 g: low-degree extensions: third Galois group list (part g). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_5_4_h",
+      "pdf": [
+        307,
+        307
+      ],
+      "lines": [
+        23,
+        23
+      ],
+      "issue": "Exercise 5 4 h: low-degree extensions: third Galois group list (part h). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_5_5_a",
+      "pdf": [
+        307,
+        307
+      ],
+      "lines": [
+        37,
+        37
+      ],
+      "issue": "Exercise 5 5 a: low-degree extensions: cubic discriminant (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_5_5_b",
+      "pdf": [
+        307,
+        307
+      ],
+      "lines": [
+        38,
+        38
+      ],
+      "issue": "Exercise 5 5 b: low-degree extensions: cubic discriminant (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_5_6_a",
+      "pdf": [
+        307,
+        307
+      ],
+      "lines": [
+        42,
+        42
+      ],
+      "issue": "Exercise 5 6 a: low-degree extensions: comparison of cubics (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_5_6_b",
+      "pdf": [
+        307,
+        307
+      ],
+      "lines": [
+        43,
+        45
+      ],
+      "issue": "Exercise 5 6 b: low-degree extensions: comparison of cubics (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_5_7",
+      "pdf": [
+        307,
+        308
+      ],
+      "lines": [
+        46,
+        3
+      ],
+      "issue": "Exercise 5 7: low-degree extensions: depressed cubic. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_5_8",
+      "pdf": [
+        308,
+        308
+      ],
+      "lines": [
+        4,
+        6
+      ],
+      "issue": "Exercise 5 8: low-degree extensions: quartic example. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_5_9_a",
+      "pdf": [
+        308,
+        308
+      ],
+      "lines": [
+        8,
+        8
+      ],
+      "issue": "Exercise 5 9 a: low-degree extensions: second quartic (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_5_9_b",
+      "pdf": [
+        308,
+        308
+      ],
+      "lines": [
+        9,
+        9
+      ],
+      "issue": "Exercise 5 9 b: low-degree extensions: second quartic (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_5_10_a",
+      "pdf": [
+        308,
+        308
+      ],
+      "lines": [
+        12,
+        12
+      ],
+      "issue": "Exercise 5 10 a: low-degree extensions: explicit radical field (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_5_10_b",
+      "pdf": [
+        308,
+        308
+      ],
+      "lines": [
+        13,
+        13
+      ],
+      "issue": "Exercise 5 10 b: low-degree extensions: explicit radical field (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_5_11",
+      "pdf": [
+        308,
+        308
+      ],
+      "lines": [
+        14,
+        16
+      ],
+      "issue": "Exercise 5 11: low-degree extensions: intermediate degrees. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_theorem_6_1",
+      "pdf": [
+        308,
+        308
+      ],
+      "lines": [
+        27,
+        30
+      ],
+      "issue": "Theorem 6 1: radical towers: roots of unity. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter07_theorem_6_2",
+      "pdf": [
+        309,
+        309
+      ],
+      "lines": [
+        6,
+        10
+      ],
+      "issue": "Theorem 6 2: radical towers: cyclic radicals. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter07_theorem_6_3",
+      "pdf": [
+        310,
+        310
+      ],
+      "lines": [
+        32,
+        33
+      ],
+      "issue": "Theorem 6 3: radical towers: solvable group. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter07_theorem_6_4",
+      "pdf": [
+        311,
+        311
+      ],
+      "lines": [
+        17,
+        29
+      ],
+      "issue": "Theorem 6 4: radical towers: generic polynomial. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter07_exercise_6_1",
+      "pdf": [
+        313,
+        313
+      ],
+      "lines": [
+        9,
+        10
+      ],
+      "issue": "Exercise 6 1: radical towers: solvable composites. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_6_2",
+      "pdf": [
+        313,
+        313
+      ],
+      "lines": [
+        11,
+        12
+      ],
+      "issue": "Exercise 6 2: radical towers: solvable groups and extensions. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_6_3_a",
+      "pdf": [
+        313,
+        313
+      ],
+      "lines": [
+        19,
+        20
+      ],
+      "issue": "Exercise 6 3 a: radical towers: radical towers (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_6_3_b",
+      "pdf": [
+        313,
+        313
+      ],
+      "lines": [
+        21,
+        22
+      ],
+      "issue": "Exercise 6 3 b: radical towers: radical towers (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_6_3_c",
+      "pdf": [
+        313,
+        313
+      ],
+      "lines": [
+        23,
+        24
+      ],
+      "issue": "Exercise 6 3 c: radical towers: radical towers (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_6_3_d",
+      "pdf": [
+        313,
+        313
+      ],
+      "lines": [
+        25,
+        26
+      ],
+      "issue": "Exercise 6 3 d: radical towers: radical towers (part d). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_6_3_e",
+      "pdf": [
+        313,
+        313
+      ],
+      "lines": [
+        27,
+        28
+      ],
+      "issue": "Exercise 6 3 e: radical towers: radical towers (part e). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_6_3_f",
+      "pdf": [
+        313,
+        314
+      ],
+      "lines": [
+        29,
+        3
+      ],
+      "issue": "Exercise 6 3 f: radical towers: radical towers (part f). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_theorem_7_1",
+      "pdf": [
+        314,
+        314
+      ],
+      "lines": [
+        23,
+        23
+      ],
+      "issue": "Theorem 7 1: infinite extensions: countable algebraic closure. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter07_theorem_7_2",
+      "pdf": [
+        315,
+        315
+      ],
+      "lines": [
+        4,
+        5
+      ],
+      "issue": "Theorem 7 2: infinite extensions: rational functions. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter07_corollary_7_3",
+      "pdf": [
+        315,
+        315
+      ],
+      "lines": [
+        18,
+        19
+      ],
+      "issue": "Corollary 7 3: infinite extensions: independent complex numbers. The claim has no proof in this chapter yet."
+    },
+    {
+      "id": "chapter07_exercise_7_1",
+      "pdf": [
+        318,
+        318
+      ],
+      "lines": [
+        5,
+        20
+      ],
+      "issue": "Exercise 7 1: infinite extensions: inverse system. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "p318_l16",
+      "pdf": [
+        318,
+        318
+      ],
+      "lines": [
+        16,
+        18
+      ],
+      "issue": "Example p318_l16: infinite extensions: inverse system of residue rings. The example still needs its construction and verification."
+    },
+    {
+      "id": "chapter07_exercise_7_2_a",
+      "pdf": [
+        318,
+        318
+      ],
+      "lines": [
+        21,
+        22
+      ],
+      "issue": "Exercise 7 2 a: infinite extensions: surjectivity (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_7_2_b",
+      "pdf": [
+        318,
+        319
+      ],
+      "lines": [
+        23,
+        3
+      ],
+      "issue": "Exercise 7 2 b: infinite extensions: surjectivity (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_7_3",
+      "pdf": [
+        319,
+        319
+      ],
+      "lines": [
+        4,
+        19
+      ],
+      "issue": "Exercise 7 3: infinite extensions: Galois limit. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_7_4_a",
+      "pdf": [
+        319,
+        319
+      ],
+      "lines": [
+        25,
+        25
+      ],
+      "issue": "Exercise 7 4 a: infinite extensions: finite index completion (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_7_4_b",
+      "pdf": [
+        319,
+        319
+      ],
+      "lines": [
+        26,
+        31
+      ],
+      "issue": "Exercise 7 4 b: infinite extensions: finite index completion (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_7_4_c",
+      "pdf": [
+        319,
+        319
+      ],
+      "lines": [
+        32,
+        40
+      ],
+      "issue": "Exercise 7 4 c: infinite extensions: finite index completion (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_7_5_a",
+      "pdf": [
+        320,
+        320
+      ],
+      "lines": [
+        4,
+        4
+      ],
+      "issue": "Exercise 7 5 a: infinite extensions: restricted completion (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_7_5_b",
+      "pdf": [
+        320,
+        320
+      ],
+      "lines": [
+        4,
+        4
+      ],
+      "issue": "Exercise 7 5 b: infinite extensions: restricted completion (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_7_5_c",
+      "pdf": [
+        320,
+        320
+      ],
+      "lines": [
+        4,
+        5
+      ],
+      "issue": "Exercise 7 5 c: infinite extensions: restricted completion (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_7_6_a",
+      "pdf": [
+        320,
+        320
+      ],
+      "lines": [
+        9,
+        10
+      ],
+      "issue": "Exercise 7 6 a: infinite extensions: prime-power completion (part a). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_7_6_b",
+      "pdf": [
+        320,
+        320
+      ],
+      "lines": [
+        11,
+        12
+      ],
+      "issue": "Exercise 7 6 b: infinite extensions: prime-power completion (part b). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_7_6_c",
+      "pdf": [
+        320,
+        320
+      ],
+      "lines": [
+        13,
+        13
+      ],
+      "issue": "Exercise 7 6 c: infinite extensions: prime-power completion (part c). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_7_6_d",
+      "pdf": [
+        320,
+        320
+      ],
+      "lines": [
+        14,
+        14
+      ],
+      "issue": "Exercise 7 6 d: infinite extensions: prime-power completion (part d). A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_7_7",
+      "pdf": [
+        320,
+        320
+      ],
+      "lines": [
+        15,
+        24
+      ],
+      "issue": "Exercise 7 7: infinite extensions: convergence. A solution with the specified hypotheses and construction is outstanding."
+    },
+    {
+      "id": "chapter07_exercise_7_8",
+      "pdf": [
+        320,
+        320
+      ],
+      "lines": [
+        25,
+        30
+      ],
+      "issue": "Exercise 7 8: infinite extensions: all finite quotients. A solution with the specified hypotheses and construction is outstanding."
     }
   ],
   "exclusions": [

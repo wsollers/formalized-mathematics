@@ -4,3 +4,4 @@ import Lang.UndergraduateAlgebra.Chapter03.Rings
 import Lang.UndergraduateAlgebra.Chapter04.Polynomials
 import Lang.UndergraduateAlgebra.Chapter05.LinearAlgebra
 import Lang.UndergraduateAlgebra.Chapter06.LinearGroups
+import Lang.UndergraduateAlgebra.Chapter07.FieldTheory

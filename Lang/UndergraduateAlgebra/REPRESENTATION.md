@@ -63,3 +63,13 @@ matrix acts as an endomorphism of the coordinate space; the argument works
 on arbitrary vector spaces. The finite group count records the first product
 only; its rearrangement is outstanding. Commutator identities are proved
 in the full matrix algebra and so apply in particular to trace-zero matrices.
+
+## Chapter07
+
+Extensions are `Algebra F E` structures on fields, not inclusions of
+underlying types. The selected embedding of F in the algebraic closure
+is part of that structure. `IntermediateField` records subextensions,
+and the bottom intermediate field is the image of F. The degree is the
+finite vector-space dimension; the embedding count uses separability,
+provided in characteristic zero. Distinguish the relative field
+`algebraicClosure ℚ ℂ` from the type `AlgebraicClosure F`.
