@@ -48,3 +48,7 @@ Use `Matrix.det` over a commutative unital ring. The inverse formula assumes an 
 ## 10 · EuclideanGeometry
 
 Use the real inner product and its induced norm, not the sup norm on a product. A finite-dimensional summand admits orthogonal projection even in an incomplete ambient space. The projection characterizations remain distinct obligations.
+
+## 11 · ProjectiveCoordinates
+
+`Projectivization` quotients nonzero representatives. Its equivalence with the book's lines is recorded explicitly. Finite projective counts are indexed by the dimension of the vector space, one higher than the projective dimension. Polynomial evaluation over infinite fields does not give injectivity over arbitrary finite fields.
