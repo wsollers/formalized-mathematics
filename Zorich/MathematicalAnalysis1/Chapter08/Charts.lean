@@ -71,8 +71,7 @@ def sphereAngleBox (n : ℕ) : Set (Fin n → ℝ) :=
 private theorem angleBox_step (angles : Fin (n+2) → ℝ) :
     angles ∈ sphereAngleBox (n+2) ↔
       angles 0 ∈ Ioo 0 π ∧ (fun index : Fin (n+1) => angles index.succ) ∈ sphereAngleBox (n+1) := by
-  simp only [sphereAngleBox, mem_pi, mem_univ, forall_const, Fin.forall_fin_succ,
-    Fin.val_zero, Fin.val_succ, Nat.succ.injEq, Nat.zero_ne_succ, if_false]
+  simp [sphereAngleBox, Set.mem_pi, Fin.forall_fin_succ]
 
 private theorem polarPlane (radius : ℝ) (angles : Fin 1 → ℝ) :
     p522_l04 radius angles = Fin.cons (radius * cos (angles 0))
@@ -97,7 +96,7 @@ private theorem polarUnique {radius otherRadius : ℝ} {angles otherAngles : Fin
       exact Prod.ext samePoint.1 (congrFun samePoint.2 0)
     refine ⟨congrArg Prod.fst samePair, ?_⟩
     funext index
-    rw [Subsingleton.elim index 0]
+    rw [show index = 0 by omega]
     exact congrArg Prod.snd samePair
   | succ n recoverTail =>
     obtain ⟨first, remaining⟩ := (angleBox_step angles).mp inside
@@ -130,14 +129,14 @@ private theorem polarRepresentative (point : Fin (n+2) → ℝ)
     have recovered := polarCoord.left_inv inSource
     refine ⟨(polarCoord pair).1, positive, fun _ => (polarCoord pair).2, ?_, ?_⟩
     · intro index _
-      rw [Subsingleton.elim index 0]
+      rw [show index = 0 by omega]
       simpa using (show (polarCoord pair).2 ∈ Ioo (-π) π from azimuth)
     · rw [polarPlane]
       funext index
       cases index using Fin.cases with
       | zero => exact congrArg Prod.fst recovered
       | succ index =>
-        rw [Subsingleton.elim index 0, Fin.cons_succ]
+        rw [show index = 0 by omega, Fin.cons_succ]
         exact congrArg Prod.snd recovered
   | succ n representTail =>
     obtain ⟨tailRadius, tailPositive, tailAngles, tailInside, tailPoint⟩ :=
@@ -166,7 +165,7 @@ private theorem polarRepresentative (point : Fin (n+2) → ℝ)
 private theorem polarRadiusSquared (radius : ℝ) (angles : Fin n → ℝ) :
     ∑ index, (p522_l04 radius angles index)^2 = radius^2 := by
   induction n generalizing radius with
-  | zero => simp [p522_l04, Fin.sum_univ_succ]
+  | zero => simp [p522_l04]
   | succ n tailLength =>
     rw [polarCoordinates_split, Fin.sum_univ_succ]
     simp only [Fin.cons_zero, Fin.cons_succ, tailLength]
@@ -304,7 +303,8 @@ theorem exercise_8_7_2_b_maximal (n : ℕ) :
     apply ContDiffAt.contDiffWithinAt
     apply contDiffAt_pi.mpr
     intro index
-    exact (contDiffAt_apply index.succ _).comp point (smooth.contDiffAt (openImage.mem_nhds inImage))
+    exact (contDiffAt_apply ℝ ℝ index.succ _).comp point
+      (smooth.contDiffAt (openImage.mem_nhds inImage))
   · intro angles inside
     have packed : Fin.cons (α := fun _ : Fin (n+2) => ℝ) 1 angles ∈ polarBox (n+1) := by
       simpa only [polarBox, mem_setOf_eq, Fin.cons_zero, Fin.cons_succ, zero_lt_one,
