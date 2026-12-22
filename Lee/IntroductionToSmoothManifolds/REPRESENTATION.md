@@ -140,3 +140,12 @@ not a postulated homology computation. `A →+ ℝ` follows the special
 real-coefficient convention of PDF 490. Composition is **reversed**.
 The universal coefficient theorem and integration comparison are not used.
 
+## 19 Distributions and Foliations
+
+For an open region `U`, `L U` stands for its Lie algebra of smooth vector
+fields and `D U` for the submodule of sections taking values in the
+distribution. This is a section-level calculation, not a construction of
+the distribution from tangent planes. The cutoff-and-locality step in the
+converse of 19.2 remains open. In 19.4 the coefficients are evaluated at a
+single point after expanding the brackets.
+

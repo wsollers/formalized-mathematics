@@ -28,6 +28,7 @@ parent does not imply every part is open. No chapter is complete.
 | 16 Integration on Manifolds | 418–457 | 4 | 0 | 201 | 205 |
 | 17 De Rham Cohomology | 458–484 | 3 | 2 | 118 | 123 |
 | 18 The de Rham Theorem | 485–507 | 2 | 4 | 100 | 106 |
-| Total | 19–507 | 71 | 27 | 2639 | 2737 |
+| 19 Distributions and Foliations | 508–532 | 3 | 0 | 112 | 115 |
+| Total | 19–532 | 74 | 27 | 2751 | 2852 |
 
-Next: PDF 508.
+Next: PDF 533.
