@@ -48,7 +48,7 @@ abbrev SylowContainment := @theorem_4_2_8
 
 theorem p222_l23 [Finite G] (P : Sylow p G) :
     Nat.card (Sylow p G) ∣ P.index ∧ Nat.card (Sylow p G) ≡ 1 [MOD p] :=
-  ⟨P.card_dvd_index, Sylow.card_sylow_modEq_one p G⟩
+  ⟨P.card_dvd_index, card_sylow_modEq_one p G⟩
 abbrev SylowNumber := @p222_l23
 
 theorem corollary_4_3_13 (N : Subgroup G) [N.Normal] : IsSolvable G ↔ IsSolvable N ∧ IsSolvable (G ⧸ N) := by
