@@ -40,3 +40,7 @@ Use the algebraic dual `Module.Dual`, not the continuous dual. `dualCoannihilato
 ## 8 · MatrixProducts
 
 Matrix dimensions may be any finite index types. Transposition reverses products over a field; multiplication retains factor order in the noncommutative chapter section. Uniqueness of a putative multiplicative identity does not require the ambient ring to have one.
+
+## 9 · Determinants
+
+Use `Matrix.det` over a commutative unital ring. The inverse formula assumes an invertible determinant, not merely a nonzero one. `aeval` uses scalar matrices for coefficients of the characteristic polynomial.
