@@ -89,3 +89,16 @@ incompleteness implications do not assert arithmetic representability,
 truth, or enumerability of a particular axiom system. Proof cost is encoded
 by a monotone binary predicate meaning that a proof fits the given bound.
 Unboundedly many distinct codes witness the absence of a recursive bound.
+
+## Chapter08 · Recursive groups
+
+A positive letter is `(i, true)`, numbered `2(i+1)` before shifting to a
+natural code. The inverse uses the preceding odd number. Distinguish a word
+from its class in `FreeGroup ℕ`. Recursive presentation uses a surjection
+from a subgroup with RE representatives and RE kernel representatives, both
+tested on reduced lists in the standard encoding. This is the quotient
+presentation by the first isomorphism theorem. The computability comparison
+with other compatible encodings is still open. For HNN, identify the two
+embedded copies of the subgroup by an isomorphism; the book’s stable letter
+is inverse to Mathlib’s. Ordinary binary free products are treated as the
+case of trivial amalgamation, not a proof about arbitrary amalgams.

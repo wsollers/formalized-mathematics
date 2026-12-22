@@ -6,3 +6,4 @@ import Manin.ACourseInLogicForMathematicians.Chapter04.ConstructibleOperations
 import Manin.ACourseInLogicForMathematicians.Chapter05.PositiveComputability
 import Manin.ACourseInLogicForMathematicians.Chapter06.DiophantineGraphs
 import Manin.ACourseInLogicForMathematicians.Chapter07.IncompletenessPrinciples
+import Manin.ACourseInLogicForMathematicians.Chapter08.WordsAndExtensions

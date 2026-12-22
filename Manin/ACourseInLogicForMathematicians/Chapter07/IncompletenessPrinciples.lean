@@ -131,7 +131,7 @@ theorem item_7_8_4_a {D : ℕ → Prop} {fits : ℕ → ℕ → Prop} (hu : ¬Co
   by_contra no
   obtain ⟨f, hf, ef⟩ := ComputablePred.computable_iff.mp hc
   have hg : Computable (fun p => max b (r p)) :=
-    Primrec.nat_max.to_comp.comp (Computable.pair (Computable.const b) hr)
+    Primrec.nat_max.to_comp.comp (Computable.const b) hr
   apply hu
   apply ComputablePred.computable_iff.mpr
   refine ⟨fun p => f (p, max b (r p)), hf.comp (Computable.pair Computable.id hg), ?_⟩
