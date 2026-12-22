@@ -4,38 +4,38 @@ import Mathlib.Data.Real.Basic
 noncomputable section
 namespace Lee.IntroductionToSmoothManifolds.Chapter22
 
-open Module LinearMap
+open Module
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
-  {ω : BilinForm ℝ V} (S : Submodule ℝ V)
+  {ω : LinearMap.BilinForm ℝ V} (S : Submodule ℝ V)
 
 abbrev p583_l04 (h : ω.Nondegenerate) : V ≃ₗ[ℝ] Dual ℝ V := ω.toDual h
 abbrev ContractionEquivalence := @p583_l04
 
 theorem p583_l42 (ha : ω.IsAlt) (v : V) : v ∈ ω.orthogonal S ↔ ∀ w ∈ S, ω v w = 0 := by
-  rw [BilinForm.mem_orthogonal_iff]
+  rw [LinearMap.BilinForm.mem_orthogonal_iff]
   exact ⟨fun h w hw => ha.isRefl w v (h w hw), fun h w hw => ha.isRefl v w (h w hw)⟩
 abbrev SymplecticComplement := @p583_l42
 
 theorem lemma_22_3 (h : ω.Nondegenerate) : finrank ℝ S + finrank ℝ (ω.orthogonal S) = finrank ℝ V := by
-  have ht := BilinForm.finrank_add_finrank_orthogonal' (B := ω) S
+  have ht := LinearMap.BilinForm.finrank_add_finrank_orthogonal' (B := ω) S
   rwa [h.ker_eq_bot, inf_bot_eq, finrank_bot, add_zero] at ht
 abbrev ComplementDimension := @lemma_22_3
 
 theorem exercise_22_4 (ha : ω.IsAlt) (h : ω.Nondegenerate) : ω.orthogonal (ω.orthogonal S) = S :=
-  BilinForm.orthogonal_orthogonal h ha.isRefl S
+  LinearMap.BilinForm.orthogonal_orthogonal h ha.isRefl S
 abbrev DoubleComplement := @exercise_22_4
 
-abbrev p584_l21 (ω : BilinForm ℝ V) (W : Submodule ℝ V) := Disjoint W (ω.orthogonal W)
+abbrev p584_l21 (ω : LinearMap.BilinForm ℝ V) (W : Submodule ℝ V) := Disjoint W (ω.orthogonal W)
 abbrev SymplecticSubspace := @p584_l21
 
-abbrev p584_l22 (ω : BilinForm ℝ V) (W : Submodule ℝ V) := W ≤ ω.orthogonal W
+abbrev p584_l22 (ω : LinearMap.BilinForm ℝ V) (W : Submodule ℝ V) := W ≤ ω.orthogonal W
 abbrev Isotropic := @p584_l22
 
-abbrev p584_l23 (ω : BilinForm ℝ V) (W : Submodule ℝ V) := ω.orthogonal W ≤ W
+abbrev p584_l23 (ω : LinearMap.BilinForm ℝ V) (W : Submodule ℝ V) := ω.orthogonal W ≤ W
 abbrev Coisotropic := @p584_l23
 
-abbrev p584_l24 (ω : BilinForm ℝ V) (W : Submodule ℝ V) := W = ω.orthogonal W
+abbrev p584_l24 (ω : LinearMap.BilinForm ℝ V) (W : Submodule ℝ V) := W = ω.orthogonal W
 abbrev Lagrangian := @p584_l24
 
 theorem proposition_22_5_a (ha : ω.IsAlt) (h : ω.Nondegenerate) : p584_l21 ω S ↔ p584_l21 ω (ω.orthogonal S) := by
@@ -45,11 +45,11 @@ theorem proposition_22_5_a (ha : ω.IsAlt) (h : ω.Nondegenerate) : p584_l21 ω 
 abbrev SymplecticComplementCriterion := @proposition_22_5_a
 
 theorem proposition_22_5_b (ha : ω.IsAlt) : p584_l21 ω S ↔ (ω.restrict S).Nondegenerate :=
-  ((BilinForm.restrict_nondegenerate_iff_isCompl_orthogonal ha.isRefl).trans
-    (BilinForm.isCompl_orthogonal_iff_disjoint ha.isRefl)).symm
+  ((LinearMap.BilinForm.restrict_nondegenerate_iff_isCompl_orthogonal ha.isRefl).trans
+    (LinearMap.BilinForm.isCompl_orthogonal_iff_disjoint ha.isRefl)).symm
 abbrev RestrictionNondegenerate := @proposition_22_5_b
 
-theorem proposition_22_5_c (ω : BilinForm ℝ V) : p584_l22 ω S ↔ ω.restrict S = 0 := by
+theorem proposition_22_5_c (ω : LinearMap.BilinForm ℝ V) : p584_l22 ω S ↔ ω.restrict S = 0 := by
   constructor
   · intro h
     apply LinearMap.ext

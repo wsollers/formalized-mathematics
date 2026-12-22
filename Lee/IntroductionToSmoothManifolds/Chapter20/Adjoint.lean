@@ -9,6 +9,7 @@ variable {L : Type*} [LieRing L] [LieAlgebra ℝ L]
 abbrev p552_l42 (X : L) := LieAlgebra.ad ℝ L X
 abbrev AdjointEndomorphism := @p552_l42
 
+attribute [local instance 100] LieRing.ofAssociativeRing in
 theorem proposition_20_25 (L : Type*) [LieRing L] [LieAlgebra ℝ L] :
     ∃ ρ : L →ₗ⁅ℝ⁆ Module.End ℝ L, ∀ X Y, ρ X Y = ⁅X, Y⁆ :=
   ⟨LieAlgebra.ad ℝ L, fun _ _ => rfl⟩

@@ -41,6 +41,7 @@ abbrev DensityDeterminedByBasis := @proposition_16_35_b
 theorem proposition_16_35_c (e : Module.Basis (Fin n) ℝ V) (ω : AlternatingMap ℝ V ℝ (Fin n)) :
     p446_l15 (fun v => |ω v|) := by
   intro T v
+  change |ω (T ∘ v)| = |LinearMap.det T| * |ω v|
   rw [Chapter14.proposition_14_9 e ω T v, abs_mul]
 abbrev AbsoluteTopFormDensity := @proposition_16_35_c
 

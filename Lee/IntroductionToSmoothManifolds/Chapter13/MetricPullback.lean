@@ -3,7 +3,7 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 noncomputable section
 namespace Lee.IntroductionToSmoothManifolds.Chapter13
 
-open scoped RealInnerProductSpace
+open scoped InnerProductSpace
 
 theorem p346_l49 {n : ℕ} (v w : EuclideanSpace ℝ (Fin n)) :
     ⟪v, w⟫_ℝ = ∑ i, v i * w i := by

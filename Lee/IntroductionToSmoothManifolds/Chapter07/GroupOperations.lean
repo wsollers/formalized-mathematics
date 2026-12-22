@@ -22,7 +22,7 @@ theorem proposition_7_1 [IsManifold I ∞ G]
     (h : ContMDiff (I.prod I) I ∞ (fun p : G × G => p.1 * p.2⁻¹)) : LieGroup I ∞ G := by
   have hi : ContMDiff I I ∞ (fun g : G => g⁻¹) := by
     have hc : ContMDiff I I ∞ (fun _ : G => (1 : G)) := contMDiff_const
-    simpa only [Function.comp_def, one_mul] using h.comp (hc.prodMk contMDiff_id)
+    simpa only [Function.comp_def, one_mul, id_eq] using h.comp (hc.prodMk contMDiff_id)
   have hm : ContMDiff (I.prod I) I ∞ (fun p : G × G => p.1 * p.2) := by
     have h₁ : ContMDiff (I.prod I) I ∞ (@Prod.fst G G) := contMDiff_fst
     have h₂ : ContMDiff (I.prod I) I ∞ (@Prod.snd G G) := contMDiff_snd

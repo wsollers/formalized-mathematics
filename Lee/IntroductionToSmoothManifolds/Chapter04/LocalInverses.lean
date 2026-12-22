@@ -21,7 +21,7 @@ abbrev LocalDiffeomorphism := @p097_l10
 
 theorem proposition_4_6_a {F : M → N} {G : N → P} (hF : IsLocalDiffeomorph I J ∞ F)
     (hG : IsLocalDiffeomorph J K ∞ G) : IsLocalDiffeomorph I K ∞ (G ∘ F) :=
-  fun p => (hF p).comp (hG (F p))
+  fun p => IsLocalDiffeomorphAt.comp (K := K) (P := P) (hF p) (hG (F p))
 abbrev LocalDiffeomorphismComposition := @proposition_4_6_a
 
 theorem proposition_4_6_c {F : M → N} (h : IsLocalDiffeomorph I J ∞ F) :
