@@ -24,5 +24,6 @@ last chapter of each block. Imports are collected in the book root.
 | 9 | [Normal subgroups and factor groups](Chapter09/Normality.lean) | 193–213 | 11 | 1 | 100 |
 | 10 | [Group homomorphisms](Chapter10/KernelsAndImages.lean) | 215–231 | 9 | 2 | 83 |
 | 11 | [Finite abelian groups](Chapter11/CyclicFactors.lean) | 233–248 | 4 | 0 | 104 |
-Total: 156 | 36 | 1040 (implemented, referenced, open).
-Next: chapter 12, PDF 252.
+| 12 | [Introduction to rings](Chapter12/RingLaws.lean) | 252–262 | 8 | 2 | 68 |
+Total: 164 | 38 | 1108 (implemented, referenced, open).
+Next: chapter 13, PDF 264.
