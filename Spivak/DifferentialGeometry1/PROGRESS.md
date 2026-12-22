@@ -15,3 +15,4 @@ contain multiple unseparated items. Counts are not percentages of the text.
 | Chapter04 · Tensors, pullback and contraction | 122–149 | 14 | 5 | 49 | `p122_l01_scope` |
 | Chapter05 · Vector fields, differential equations and addenda | 150–193 | 13 | 0 | 87 | `p150_l01_scope` |
 | Chapter06 · Integral manifolds and related fields | 194–215 | 12 | 1 | 30 | `p194_l01_scope` |
+| Chapter07 · Alternating tensors and differential forms | 216–253 | 15 | 2 | 107 | `p216_l01_scope` |

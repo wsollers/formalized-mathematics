@@ -52,3 +52,12 @@ rank and the tangency criterion are separated from local smooth frames and
 immersion data. The unique lift below is pointwise, not a proof of smoothness.
 `RelatedOperators` is an intertwining law on test functions. Leaf slices are
 modeled as fibers of a transverse coordinate map before imposing a topology.
+
+## Chapter07 · Alternating tensors and differential forms
+
+Alternation divides the signed permutation sum by the factorial. The exterior
+algebra calculation is a separate quotient-algebra version. Model forms use
+continuous alternating maps and the signed deletion convention for `extDeriv`.
+Exactness includes a sufficiently regular primitive and is formulated in
+positive degree. PDF 508:19–26 supplies a corrected diagram, volume reference
+and cross-product problem.

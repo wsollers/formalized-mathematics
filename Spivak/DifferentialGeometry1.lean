@@ -12,3 +12,5 @@ import Spivak.DifferentialGeometry1.Chapter05.Brackets
 import Spivak.DifferentialGeometry1.Chapter06.Distributions
 import Spivak.DifferentialGeometry1.Chapter06.Related
 import Spivak.DifferentialGeometry1.Chapter06.Leaves
+import Spivak.DifferentialGeometry1.Chapter07.Alternation
+import Spivak.DifferentialGeometry1.Chapter07.Forms
