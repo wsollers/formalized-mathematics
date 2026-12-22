@@ -44,3 +44,10 @@ continuous multilinear maps on `Fin n`; `extDeriv` uses the alternating sum
 without an extra factorial. These results are chart calculations; the global
 compatibility and uniqueness statements remain separate. `minSmoothness ℝ 2`
 is the twice differentiable threshold used by Mathlib.
+
+## Chapter06
+
+In a graph chart the image fiber at `x` is `Set.range (fun u => (u, A x u))`.
+The criterion is pointwise on the chart, not an assertion that all distributions
+have a global graph. The Lie algebra is the tangent space at the identity;
+`mulInvariantVectorField` transports a vector by left multiplication.

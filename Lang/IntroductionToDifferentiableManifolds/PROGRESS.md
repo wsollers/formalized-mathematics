@@ -16,4 +16,5 @@ anchor in each row is a place to resume, not a completion boundary.
 | Chapter03 · Vector bundles | 4 | 2 | 19 | PDF 50, line 23 |
 | Chapter04 · Vector fields and differential equations | 4 | 1 | 39 | PDF 75, line 17 |
 | Chapter05 · Operations on vector fields and differential forms | 6 | 2 | 30 | PDF 119, line 1 |
-| **Total** | **34** | **12** | **152** | |
+| Chapter06 · Frobenius | 3 | 1 | 17 | PDF 157, line 1 |
+| **Total** | **37** | **13** | **169** | |

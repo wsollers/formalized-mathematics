@@ -4,3 +4,4 @@ import Lang.IntroductionToDifferentiableManifolds.Chapter02.Charts
 import Lang.IntroductionToDifferentiableManifolds.Chapter03.Tangent
 import Lang.IntroductionToDifferentiableManifolds.Chapter04.IntegralCurves
 import Lang.IntroductionToDifferentiableManifolds.Chapter05.LocalCalculus
+import Lang.IntroductionToDifferentiableManifolds.Chapter06.GraphAndLieGroup
