@@ -42,5 +42,6 @@ last chapter of each block. Imports are collected in the book root.
 | 27 | [Symmetry groups](Chapter27/Isometries.lean) | 468–474 | 6 | 1 | 27 |
 | 28 | [Frieze and crystallographic groups](Chapter28/StripActions.lean) | 476–496 | 12 | 0 | 40 |
 | 29 | [Counting with groups](Chapter29/OrbitCounting.lean) | 502–510 | 8 | 2 | 17 |
-Total: 320 | 81 | 2093 (implemented, referenced, open).
-Next: chapter 30, PDF 513.
+| 30 | [Cayley digraphs](Chapter30/CayleyDigraphs.lean) | 513–529 | 8 | 0 | 46 |
+Total: 328 | 81 | 2139 (implemented, referenced, open).
+Next: chapter 31, PDF 533.
