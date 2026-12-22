@@ -455,6 +455,318 @@
         39
       ],
       "issue": "Construct the local implicit function with uniqueness and order-p regularity."
+    },
+    {
+      "id": "p033_l14",
+      "pdf": [
+        33,
+        33
+      ],
+      "lines": [
+        14,
+        25
+      ],
+      "issue": "Reconcile variable models and differentiable changes of charts with a maximal atlas."
+    },
+    {
+      "id": "p034_l06",
+      "pdf": [
+        34,
+        34
+      ],
+      "lines": [
+        6,
+        14
+      ],
+      "issue": "Establish local constancy of linear model type from intersecting charts."
+    },
+    {
+      "id": "p034_l15",
+      "pdf": [
+        34,
+        34
+      ],
+      "lines": [
+        15,
+        28
+      ],
+      "issue": "Verify the compatibility relation and replace isomorphic models by a single model."
+    },
+    {
+      "id": "p034_l41",
+      "pdf": [
+        34,
+        34
+      ],
+      "lines": [
+        41,
+        47
+      ],
+      "issue": "Restrict an atlas to an open subset."
+    },
+    {
+      "id": "p034_l48",
+      "pdf": [
+        34,
+        35
+      ],
+      "lines": [
+        48,
+        2
+      ],
+      "issue": "Glue compatible manifold structures uniquely across open sets."
+    },
+    {
+      "id": "chapter02_example_cubic",
+      "pdf": [
+        35,
+        35
+      ],
+      "lines": [
+        3,
+        7
+      ],
+      "issue": "Build the cubic atlas and compare with the usual structure via the cube map."
+    },
+    {
+      "id": "p035_l08",
+      "pdf": [
+        35,
+        35
+      ],
+      "lines": [
+        8,
+        16
+      ],
+      "issue": "Check the product atlas descends to equivalence classes."
+    },
+    {
+      "id": "p035_l24",
+      "pdf": [
+        35,
+        35
+      ],
+      "lines": [
+        24,
+        26
+      ],
+      "issue": "Transfer differentiability from one pair of charts to any admissible pair."
+    },
+    {
+      "id": "chapter02_proposition_2_2_i",
+      "pdf": [
+        38,
+        38
+      ],
+      "lines": [
+        3,
+        10
+      ],
+      "issue": "Recover immersion from injectivity of the derivative in coordinates."
+    },
+    {
+      "id": "chapter02_proposition_2_2_ii",
+      "pdf": [
+        38,
+        38
+      ],
+      "lines": [
+        11,
+        14
+      ],
+      "issue": "Prove the coordinate submersion criterion."
+    },
+    {
+      "id": "chapter02_proposition_2_3_i",
+      "pdf": [
+        39,
+        39
+      ],
+      "lines": [
+        15,
+        19
+      ],
+      "issue": "Deduce the intrinsic immersion test from the tangent map."
+    },
+    {
+      "id": "chapter02_proposition_2_3_ii",
+      "pdf": [
+        39,
+        39
+      ],
+      "lines": [
+        19,
+        22
+      ],
+      "issue": "Prove the intrinsic submersion criterion."
+    },
+    {
+      "id": "chapter02_example_sphere",
+      "pdf": [
+        39,
+        39
+      ],
+      "lines": [
+        23,
+        29
+      ],
+      "issue": "Exhibit sphere as a regular level set with its tangent hyperplanes."
+    },
+    {
+      "id": "p040_l05",
+      "pdf": [
+        40,
+        40
+      ],
+      "lines": [
+        5,
+        28
+      ],
+      "issue": "Show transversality implies a manifold preimage."
+    },
+    {
+      "id": "chapter02_proposition_2_4",
+      "pdf": [
+        40,
+        40
+      ],
+      "lines": [
+        37,
+        45
+      ],
+      "issue": "Relate transversality to surjectivity modulo the tangent subspace."
+    },
+    {
+      "id": "chapter02_proposition_2_5",
+      "pdf": [
+        42,
+        43
+      ],
+      "lines": [
+        18,
+        3
+      ],
+      "issue": "Identify the transverse inverse diagonal as a manifold fiber product."
+    },
+    {
+      "id": "chapter02_proposition_2_6",
+      "pdf": [
+        43,
+        43
+      ],
+      "lines": [
+        22,
+        27
+      ],
+      "issue": "Glue local fiber products with their projections."
+    },
+    {
+      "id": "chapter02_proposition_2_7",
+      "pdf": [
+        43,
+        43
+      ],
+      "lines": [
+        38,
+        43
+      ],
+      "issue": "Construct pullback of a product projection by an arbitrary morphism."
+    },
+    {
+      "id": "chapter02_proposition_3_2_shrink",
+      "pdf": [
+        44,
+        44
+      ],
+      "lines": [
+        22,
+        24
+      ],
+      "issue": "Shrink a locally finite cover with closure control."
+    },
+    {
+      "id": "p044_l28",
+      "pdf": [
+        44,
+        45
+      ],
+      "lines": [
+        28,
+        3
+      ],
+      "issue": "Match subordinate partitions with supports and locally finite chart domains."
+    },
+    {
+      "id": "chapter02_theorem_3_3",
+      "pdf": [
+        45,
+        45
+      ],
+      "lines": [
+        23,
+        28
+      ],
+      "issue": "Refine to concentric chart balls whose smaller domains still cover."
+    },
+    {
+      "id": "chapter02_corollary_3_4",
+      "pdf": [
+        46,
+        46
+      ],
+      "lines": [
+        7,
+        8
+      ],
+      "issue": "Construct a subordinate partition for a second-countable manifold."
+    },
+    {
+      "id": "chapter02_lemma_3_5",
+      "pdf": [
+        46,
+        46
+      ],
+      "lines": [
+        40,
+        43
+      ],
+      "issue": "Produce a smooth cutoff with prescribed plateau and positive locus."
+    },
+    {
+      "id": "chapter02_proposition_4_1",
+      "pdf": [
+        48,
+        48
+      ],
+      "lines": [
+        2,
+        11
+      ],
+      "issue": "Prove independence of derivatives of half-space extensions."
+    },
+    {
+      "id": "chapter02_proposition_4_2",
+      "pdf": [
+        48,
+        48
+      ],
+      "lines": [
+        16,
+        19
+      ],
+      "issue": "Show that interior points mapping to the boundary have tangential image derivative."
+    },
+    {
+      "id": "chapter02_proposition_4_3",
+      "pdf": [
+        49,
+        49
+      ],
+      "lines": [
+        6,
+        14
+      ],
+      "issue": "Prove invariance of the boundary under half-space chart isomorphisms."
     }
   ],
   "exclusions": [

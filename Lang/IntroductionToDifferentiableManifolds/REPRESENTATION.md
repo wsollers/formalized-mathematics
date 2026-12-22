@@ -14,3 +14,10 @@ Pointwise differentiability is local; on a domain the maps are total extensions
 and `Set.MapsTo` tracks the range. The chain rule and operator calculus do not
 require finite dimension. The fixed-point statement needs a nonempty space;
 `ContractingWith` allows zero as well as a positive contraction constant.
+
+## Chapter02
+
+`ChartedSpace` has one model per space. The chart laws and differentiability
+statements below use that convention, not the book's variable-dimensional
+atlas. `ContMDiff` uses explicit real models with corners; paracompactness
+alone in Mathlib does not include Hausdorff separation, so retain `T2Space`.

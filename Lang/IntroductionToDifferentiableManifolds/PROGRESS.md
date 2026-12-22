@@ -12,4 +12,5 @@ anchor in each row is a place to resume, not a completion boundary.
 | Part | Implemented | Referenced | Open | First gap |
 |---|---:|---:|---:|---|
 | Chapter01 · Differential calculus | 13 | 5 | 38 | PDF 15, line 2 |
-| **Total** | **13** | **5** | **38** | |
+| Chapter02 · Manifolds | 7 | 2 | 26 | PDF 33, line 14 |
+| **Total** | **20** | **7** | **64** | |
