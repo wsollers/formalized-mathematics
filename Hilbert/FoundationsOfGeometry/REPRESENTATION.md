@@ -13,7 +13,11 @@ the lines and planes compared in Theorems 1 and 8 must likewise be distinct.
 identifies the entire common locus, not just a line contained in it.
 
 `between A X B` denotes strict collinear betweenness, not closed segment
-membership. `HalfRay` uses a direction point on the line other than the
+membership. The supplied proof of Theorem 3 makes distinctness explicit.
+II.3 rules out the wrong middle points in the arrangement from II.4.
+Interpolating inside a minimal initial segment would then shrink it, so
+the original segment cannot be finite. No coordinates or density of the
+real numbers are used. `HalfRay` uses a direction point on the line other than the
 origin. A polygon lists its vertices once in cyclic order; only the open
 sides must be disjoint, so adjacent sides may share a vertex. An angle
 retains the vertex but not the order of the rays. `isAngle` restricts

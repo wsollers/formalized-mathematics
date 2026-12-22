@@ -1,6 +1,5 @@
 {
   "open": [
-    {"id":"theorem_3","pdf":[10,10],"lines":[5,6],"issue":"Iteration needs nesting of subsegments derived from II.4."},
     {"id":"theorem_4","pdf":[10,10],"lines":[7,11],"issue":"Missing insertion and classification of all compatible enumerations."},
     {"id":"theorem_5","pdf":[10,10],"lines":[13,17],"issue":"Need transitivity and exactly two nonempty classes from Pasch."},
     {"id":"theorem_6","pdf":[11,12],"lines":[24,5],"issue":"Missing polygonal paths on each side and the exterior-line conclusion."},

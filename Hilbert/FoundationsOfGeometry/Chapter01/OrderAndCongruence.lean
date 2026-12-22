@@ -2,6 +2,7 @@ import Hilbert.FoundationsOfGeometry.Chapter01.Connection
 import Mathlib.Data.List.Perm.Basic
 import Mathlib.Data.Set.Insert
 import Mathlib.Logic.Equiv.Fin.Rotate
+import Mathlib.Order.Preorder.Finite
 
 namespace Hilbert.FoundationsOfGeometry.Chapter01
 
@@ -42,6 +43,71 @@ def p009_l18 : Prop :=
     (line ∩ p009_l13 between A B).Nonempty →
     (line ∩ p009_l13 between B C).Nonempty ∨ (line ∩ p009_l13 between A C).Nonempty
 abbrev Pasch := @p009_l18
+
+section Interpolation
+
+variable {space between} {line : Set Point}
+
+-- Betweenness refers to three distinct points, as in the linear axioms.
+private theorem nestedInterior (reverse : p009_l03 between)
+    (middle : p009_l08 space between) (four : p009_l10 space between)
+    (strict : ∀ A B C, between A B C → A ≠ B ∧ B ≠ C ∧ A ≠ C)
+    (valid : line ∈ space.lines) {A Y X B : Point}
+    (onA : A ∈ line) (onY : Y ∈ line) (onX : X ∈ line) (onB : B ∈ line)
+    (inner : between A Y X) (outer : between A X B) : between A Y B := by
+  have excludes {a b c : Point} (ha : a ∈ line) (hb : b ∈ line) (hc : c ∈ line)
+      (ordered : between a b c) : ¬ between b a c ∧ ¬ between a c b := by
+    obtain ⟨ab, bc, ac⟩ := strict a b c ordered
+    rcases middle line valid a ha b hb c hc ab bc ac with chosen | left | right
+    · exact chosen.2
+    · exact (left.2.1 ordered).elim
+    · exact (right.2.1 ordered).elim
+  obtain ⟨ay, yx, ax⟩ := strict A Y X inner
+  obtain ⟨_, xb, ab⟩ := strict A X B outer
+  obtain ⟨notXAB, notABX⟩ := excludes onA onX onB outer
+  obtain ⟨notYAX, notAXY⟩ := excludes onA onY onX inner
+  have yb : Y ≠ B := fun same => notABX (same ▸ inner)
+  have distinct : [A, Y, X, B].Nodup := by simp [ay, ax, ab, yx, yb, xb]
+  have collinear : ∀ Z ∈ [A, Y, X, B], Z ∈ line := by simp [onA, onY, onX, onB]
+  obtain ⟨p, q, r, s, perm, pqr, pqs, prs, qrs⟩ :=
+    four line valid [A, Y, X, B] rfl distinct collinear
+  have position (Z : Point) (member : Z ∈ [A, Y, X, B]) :
+      Z = p ∨ Z = q ∨ Z = r ∨ Z = s := by simpa using perm.mem_iff.mp member
+  have posA := position A (by simp)
+  have posY := position Y (by simp)
+  have posX := position X (by simp)
+  have posB := position B (by simp)
+  have rqp := reverse _ _ _ pqr
+  have sqp := reverse _ _ _ pqs
+  have srp := reverse _ _ _ prs
+  have srq := reverse _ _ _ qrs
+  -- Of the orders in II.4 only A,Y,X,B and its reverse can remain.
+  grind only
+
+theorem theorem_3 (reverse : p009_l03 between) (interpolate : p009_l05 space between)
+    (middle : p009_l08 space between) (four : p009_l10 space between)
+    (strict : ∀ A B C, between A B C → A ≠ B ∧ B ≠ C ∧ A ≠ C)
+    (valid : line ∈ space.lines) {A B : Point} (onA : A ∈ line) (onB : B ∈ line)
+    (distinct : A ≠ B) : (line ∩ p009_l13 between A B).Infinite := by
+  let initial := fun endpoint => line ∩ p009_l13 between A endpoint
+  have nonempty : (initial B).Nonempty := by
+    obtain ⟨X, onX, inside⟩ := (interpolate line valid A onA B onB distinct).1
+    exact ⟨X, onX, inside⟩
+  intro finite
+  obtain ⟨X, inside, minimal⟩ := Set.Finite.exists_minimalFor initial (initial B) finite nonempty
+  have ax := (strict A X B inside.2).1
+  obtain ⟨Y, onY, inner⟩ := (interpolate line valid A onA X inside.1 ax).1
+  have onSegment : Y ∈ initial B :=
+    ⟨onY, nestedInterior reverse middle four strict valid onA onY inside.1 onB inner inside.2⟩
+  have contained : initial Y ⊆ initial X := by
+    intro Z member
+    exact ⟨member.1, nestedInterior reverse middle four strict valid onA member.1 onY
+      inside.1 member.2 inner⟩
+  have self : Y ∈ initial Y := minimal onSegment contained (show Y ∈ initial X from ⟨onY, inner⟩)
+  exact (strict A Y Y self.2).2.1 rfl
+abbrev InfinitelyManyInteriorPoints := @theorem_3
+
+end Interpolation
 
 def p011_l06 (line : Set Point) (origin direction : Point) : Set Point :=
   {X ∈ line | X ≠ origin ∧ ¬ between direction origin X}
