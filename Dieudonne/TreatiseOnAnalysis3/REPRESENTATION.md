@@ -22,3 +22,16 @@ positive reference form uses its given measure and an integrable coefficient.
 The fixed-dimensional Sard statement is not arbitrary-dimensional Sard.
 Homotopies use the unit interval. Coverings use `IsCoveringMap`; lifting uses
 continuous maps and does not assert smooth structure on the universal cover.
+
+## Chapter17 · Distributions and differential operators
+
+The initial differentiability class is complex-valued with real derivatives.
+`TestFunction` and `Distribution` specialize the real scalar Euclidean case;
+`dsupport` lives in the ambient model and may meet the boundary. We use the
+full model for statements about support, and do not identify a global complex
+current with a real functional. Weak convergence is stated pointwise on tests,
+not as convergence in the compact-convergence topology of the bundled dual.
+Convolution on point masses and separated products records the actual test
+values without assuming general convolution exists. Exterior differentiation
+uses Mathlib's alternating sum on vector spaces. Connections use covariant
+derivatives (section, point, direction); the geometric equivalence is open.

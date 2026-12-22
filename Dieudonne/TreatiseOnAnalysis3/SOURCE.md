@@ -16,3 +16,4 @@ collation against the rendered scan has not been completed.
 | Unit | PDF | Printed |
 |---|---:|---:|
 | Chapter16 · Differential manifolds | 19–247 | 1–229 |
+| Chapter17 · Distributions and differential operators | 248–364 | 230–346 |

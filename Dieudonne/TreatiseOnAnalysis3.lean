@@ -5,3 +5,8 @@ import Dieudonne.TreatiseOnAnalysis3.Chapter16.Bundles
 import Dieudonne.TreatiseOnAnalysis3.Chapter16.Forms
 import Dieudonne.TreatiseOnAnalysis3.Chapter16.Integration
 import Dieudonne.TreatiseOnAnalysis3.Chapter16.Coverings
+import Dieudonne.TreatiseOnAnalysis3.Chapter17.Tests
+import Dieudonne.TreatiseOnAnalysis3.Chapter17.Distributions
+import Dieudonne.TreatiseOnAnalysis3.Chapter17.Products
+import Dieudonne.TreatiseOnAnalysis3.Chapter17.Operators
+import Dieudonne.TreatiseOnAnalysis3.Chapter17.Connections
