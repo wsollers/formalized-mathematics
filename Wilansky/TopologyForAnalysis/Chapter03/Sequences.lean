@@ -115,7 +115,7 @@ abbrev FiniteFirstCountable := @example_3_1_4
 
 theorem problem_3_1_1 {u : Sequence X} (constant : ∀ᶠ n in atTop, u n = x) :
     Tendsto u atTop (𝓝 x) := by
-  exact tendsto_const_nhds.congr' constant.symm
+  exact tendsto_const_nhds.congr' (constant.mono fun _ equal => equal.symm)
 abbrev EventuallyConstantConverges := @problem_3_1_1
 
 theorem problem_3_1_3 {u : Sequence X} (inside : ∀ n, u n ∈ S)
