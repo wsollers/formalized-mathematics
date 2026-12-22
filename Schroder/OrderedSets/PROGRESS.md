@@ -1,8 +1,8 @@
 # Ordered Sets — first pass
 
-Through Chapter 7, PDF 209. **Not verified.** No Lean, Lake or local build was run. Only CI can establish elaboration and compilation. This is a partial formalization; the source inventory is not a claim that every exercise, proof or prose statement has been resolved.
+Through Chapter 8, PDF 237. **Not verified.** No Lean, Lake or local build was run. Only CI can establish elaboration and compilation. This is a partial formalization; the source inventory is not a claim that every exercise, proof or prose statement has been resolved.
 
-1,045 indexed rows: 177 implemented (uncompiled definitions and proof scripts), 59 referenced, 809 open. There are 217 distinct source declarations, including 92 theorem scripts, each with a direct readable alias. Multiple rows can refer to the same declaration. Of 447 exercise and subpart rows, 416 are open.
+1,212 indexed rows: 204 implemented (uncompiled definitions and proof scripts), 66 referenced, 942 open. There are 250 distinct source declarations, including 110 theorem scripts, each with a direct readable alias. Multiple rows can refer to the same declaration. Of 527 exercise and subpart rows, 493 are open.
 
 | Ch. | PDF | Decls. | Implemented | Referenced | Open | Included | Major gaps |
 |---|---|---:|---:|---:|---:|---|---|
@@ -13,7 +13,8 @@ Through Chapter 7, PDF 209. **Not verified.** No Lean, Lake or local build was r
 | 5 | 127–167 | 23 | 20 | 6 | 158 | Binary networks and local consistency | Algorithm correctness, complexity and clique recovery |
 | 6 | 168–184 | 20 | 12 | 8 | 87 | Graph maps, clique invariants and graph retractions | Cycle criterion, graph bounds and directed constructions |
 | 7 | 185–209 | 18 | 15 | 5 | 92 | Lexicographic sums and autonomous blocks | Canonical decomposition, comparability invariance and reductions |
+| 8 | 210–237 | 33 | 27 | 7 | 133 | Lattice fixed points and density of principal cuts | Davis converse, completion structure and representation |
 
 [Manifest](coverage/manifest.json) · [Open items and exclusions](coverage/issues.json) · [Model choices](REPRESENTATION.md) · [Source coordinates](SOURCE.md)
 
-Next source pass: Chapter 8, PDF 210.
+Next source pass: Chapter 9, PDF 238.
