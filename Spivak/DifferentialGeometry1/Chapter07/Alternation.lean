@@ -51,7 +51,7 @@ abbrev DegreeOneSquare := @p218_l19
 
 /-- Problem 1 · The inverse on arguments makes this a left action. -/
 theorem p242_l03 (σ τ : Equiv.Perm (Fin k)) (v : Fin k → V) :
-    v ∘ (σ * τ)⁻¹ = (v ∘ τ⁻¹) ∘ σ⁻¹ := by rw [mul_inv_rev]; rfl
+    v ∘ (σ * τ).symm = (v ∘ τ.symm) ∘ σ.symm := rfl
 abbrev PermutationAction := @p242_l03
 
 end Spivak.DifferentialGeometry1.Chapter07

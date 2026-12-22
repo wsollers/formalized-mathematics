@@ -33,7 +33,8 @@ theorem p205_l30 {A B : Type*} [AddCommGroup A] [AddCommGroup B] (P : B →+ A)
     {X X' : A → A} {Y Y' : B → B} (h : RelatedOperators P X Y) (h' : RelatedOperators P X' Y') :
     RelatedOperators P (fun a => X (X' a) - X' (X a)) (fun b => Y (Y' b) - Y' (Y b)) := by
   intro b
-  rw [h' b, h b, h, h', map_sub]
+  change X (X' (P b)) - X' (X (P b)) = P (Y (Y' b) - Y' (Y b))
+  rw [h' b, h b, h (Y' b), h' (Y b), map_sub]
 abbrev RelatedCommutators := @p205_l30
 
 end Spivak.DifferentialGeometry1.Chapter06

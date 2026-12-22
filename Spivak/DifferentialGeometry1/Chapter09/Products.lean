@@ -5,7 +5,7 @@ import Mathlib.Tactic.Ring
 
 noncomputable section
 namespace Spivak.DifferentialGeometry1.Chapter09
-open scoped RealInnerProductSpace
+open scoped InnerProductSpace
 variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [NormedAddCommGroup W] [InnerProductSpace ℝ W]
 
@@ -53,7 +53,7 @@ theorem p326_l09 (f : V →ₗ[ℝ] W) : (∀ v, ⟪f v, f v⟫_ℝ = 0 → v = 
   · intro h x hx
     apply h
     rw [map_zero]
-    simpa [real_inner_self_eq_norm_sq] using hx
+    exact (inner_self_eq_zero (𝕜 := ℝ)).mp hx
 abbrev PullbackDefiniteness := @p326_l09
 
 /-- The normal plane is the orthogonal complement of the tangent image. -/

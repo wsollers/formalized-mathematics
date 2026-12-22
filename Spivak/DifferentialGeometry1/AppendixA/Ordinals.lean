@@ -3,6 +3,7 @@ import Mathlib.SetTheory.Cardinal.Arithmetic
 import Mathlib.SetTheory.Ordinal.Arithmetic
 import Mathlib.Order.CountableDenseLinearOrder
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Data.Rat.Encodable
 import Mathlib.Tactic.Choose
 
 noncomputable section
