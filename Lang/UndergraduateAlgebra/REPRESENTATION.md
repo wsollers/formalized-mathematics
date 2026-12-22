@@ -104,3 +104,17 @@ comparisons involving sets view each set as a subtype. Denumerable means
 `ℕ` via the successor bijection. Finite subsets are `Finset`. Finite
 products require a positive number of factors for the infinite cardinal
 formula. All choice principles come from Mathlib, including Zorn's lemma.
+
+## Appendix
+
+We use the standard `ℕ`, `Nat.succ` and `ℤ`, proving the recursion
+properties and their uniqueness rather than creating new arithmetic types.
+The successor map into positive naturals is `Nat.succPNat`. `Fin n`
+indexes the book's `Jₙ` by subtracting one; the explicit equivalence
+`OneBasedInitialSegment` shifts back. Deleting an element uses
+`finSuccAboveEquiv` on those indices. `ℤ` uses nonnegative naturals and
+`Int.negSucc n` for the negative of `n+1`. In §3 a finite set of previous
+choices represents a prefix, and `pick` acts on its complement by choosing
+one element outside that finite set. The element with index `0` is the
+book's first choice. The successor marks in both recurrences were checked
+against the printed formulas (PDF 384 and 386).

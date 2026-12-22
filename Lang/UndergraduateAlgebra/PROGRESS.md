@@ -21,4 +21,5 @@ anchor in each row is a place to resume, not a completion boundary.
 | Chapter08 · Finite fields | 16 | 0 | 35 | PDF 322, line 34 |
 | Chapter09 · Real and complex numbers | 30 | 2 | 30 | PDF 338, line 5 |
 | Chapter10 · Sets | 31 | 3 | 28 | PDF 363, line 11 |
-| **Total** | **205** | **19** | **1025** | |
+| Appendix · Natural numbers, integers and infinite sets | 58 | 2 | 0 | Reconcile prose |
+| **Total** | **263** | **21** | **1025** | |

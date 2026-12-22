@@ -30335,5 +30335,1550 @@
       "exists_wellFoundedLT"
     ],
     "status": "implemented"
+  },
+  {
+    "id": "appendix_nn_1",
+    "kind": "claim",
+    "pdf": [
+      384,
+      384
+    ],
+    "printed": [
+      "373",
+      "373"
+    ],
+    "lines": [
+      7,
+      9
+    ],
+    "summary": "There is a natural outside the successor image, namely zero.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "nn_1",
+    "alias": "NaturalZero",
+    "mathlib": [
+      "Nat.succ_ne_zero"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "appendix_nn_2",
+    "kind": "claim",
+    "pdf": [
+      384,
+      384
+    ],
+    "printed": [
+      "373",
+      "373"
+    ],
+    "lines": [
+      10,
+      12
+    ],
+    "summary": "Zero has a nonzero successor and successor bijects the naturals with the positive naturals.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "nn_2",
+    "alias": "PositiveSuccessors",
+    "mathlib": [
+      "Nat.succ_ne_zero",
+      "Equiv.pnatEquivNat"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "appendix_nn_3",
+    "kind": "claim",
+    "pdf": [
+      384,
+      384
+    ],
+    "printed": [
+      "373",
+      "373"
+    ],
+    "lines": [
+      13,
+      16
+    ],
+    "summary": "A successor-closed set containing zero is all of the naturals.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "nn_3",
+    "alias": "SuccessorClosedSubset",
+    "mathlib": [
+      "Set.eq_univ_iff_forall",
+      "Nat.rec"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p384_l17",
+    "kind": "claim",
+    "pdf": [
+      384,
+      384
+    ],
+    "printed": [
+      "373",
+      "373"
+    ],
+    "lines": [
+      17,
+      17
+    ],
+    "summary": "One is the successor of zero.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p384_l17",
+    "alias": "SuccessorOfZero",
+    "mathlib": [
+      "Nat.succ"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "appendix_lemma_1_1",
+    "kind": "lemma",
+    "pdf": [
+      384,
+      384
+    ],
+    "printed": [
+      "373",
+      "373"
+    ],
+    "lines": [
+      19,
+      24
+    ],
+    "summary": "Successor-preserving functions agreeing at zero coincide.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "lemma_1_1",
+    "alias": "SuccessorRecursionUnique",
+    "mathlib": [
+      "funext",
+      "Nat.rec"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p385_l08",
+    "kind": "claim",
+    "pdf": [
+      385,
+      385
+    ],
+    "printed": [
+      "374",
+      "374"
+    ],
+    "lines": [
+      8,
+      27
+    ],
+    "summary": "For each initial value addition is the unique solution to successor recursion.",
+    "dependencies": [
+      "appendix_lemma_1_1"
+    ],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p385_l08",
+    "alias": "AdditionByRecursion",
+    "mathlib": [
+      "Nat.add_zero",
+      "Nat.add_succ"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p385_l16",
+    "kind": "claim",
+    "pdf": [
+      385,
+      385
+    ],
+    "printed": [
+      "374",
+      "374"
+    ],
+    "lines": [
+      16,
+      16
+    ],
+    "summary": "Addition by zero leaves every natural unchanged.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p385_l16",
+    "alias": "ZeroAddedOnLeft",
+    "mathlib": [
+      "Nat.zero_add"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p385_l19",
+    "kind": "claim",
+    "pdf": [
+      385,
+      385
+    ],
+    "printed": [
+      "374",
+      "374"
+    ],
+    "lines": [
+      19,
+      25
+    ],
+    "summary": "Taking a successor in the left argument takes a successor of the sum.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p385_l19",
+    "alias": "SuccessorOnLeft",
+    "mathlib": [
+      "Nat.succ_add"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p385_l29",
+    "kind": "claim",
+    "pdf": [
+      385,
+      385
+    ],
+    "printed": [
+      "374",
+      "374"
+    ],
+    "lines": [
+      29,
+      36
+    ],
+    "summary": "Addition commutes on the natural numbers.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p385_l29",
+    "alias": "NaturalAdditionCommutes",
+    "mathlib": [
+      "Nat.add_comm"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p385_l37",
+    "kind": "claim",
+    "pdf": [
+      385,
+      385
+    ],
+    "printed": [
+      "374",
+      "374"
+    ],
+    "lines": [
+      37,
+      46
+    ],
+    "summary": "Nested additions agree regardless of association.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p385_l37",
+    "alias": "NaturalAdditionAssociates",
+    "mathlib": [
+      "Nat.add_assoc"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p385_l47",
+    "kind": "claim",
+    "pdf": [
+      385,
+      386
+    ],
+    "printed": [
+      "374",
+      "375"
+    ],
+    "lines": [
+      47,
+      10
+    ],
+    "summary": "The common left summand cancels.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p385_l47",
+    "alias": "CancelNaturalAddition",
+    "mathlib": [
+      "Nat.add_left_cancel"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "appendix_lemma_1_2",
+    "kind": "lemma",
+    "pdf": [
+      386,
+      386
+    ],
+    "printed": [
+      "375",
+      "375"
+    ],
+    "lines": [
+      13,
+      18
+    ],
+    "summary": "The initial value and a fixed self-map uniquely determine a sequence.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "lemma_1_2",
+    "alias": "IterationUnique",
+    "mathlib": [
+      "funext",
+      "Nat.rec"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p386_l19",
+    "kind": "claim",
+    "pdf": [
+      386,
+      386
+    ],
+    "printed": [
+      "375",
+      "375"
+    ],
+    "lines": [
+      19,
+      26
+    ],
+    "summary": "Repeated addition starting at zero gives the unique product function.",
+    "dependencies": [
+      "appendix_lemma_1_2"
+    ],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p386_l19",
+    "alias": "MultiplicationByRecursion",
+    "mathlib": [
+      "Nat.mul_zero",
+      "Nat.mul_succ"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p386_l27_assoc",
+    "kind": "claim",
+    "pdf": [
+      386,
+      386
+    ],
+    "printed": [
+      "375",
+      "375"
+    ],
+    "lines": [
+      27,
+      27
+    ],
+    "summary": "Natural multiplication is associative.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p386_l27_assoc",
+    "alias": "NaturalProductAssociates",
+    "mathlib": [
+      "Nat.mul_assoc"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p386_l27_comm",
+    "kind": "claim",
+    "pdf": [
+      386,
+      386
+    ],
+    "printed": [
+      "375",
+      "375"
+    ],
+    "lines": [
+      27,
+      27
+    ],
+    "summary": "Natural multiplication is commutative.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p386_l27_comm",
+    "alias": "NaturalProductCommutes",
+    "mathlib": [
+      "Nat.mul_comm"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p386_l27_distrib",
+    "kind": "claim",
+    "pdf": [
+      386,
+      386
+    ],
+    "printed": [
+      "375",
+      "375"
+    ],
+    "lines": [
+      27,
+      29
+    ],
+    "summary": "Multiplication distributes over addition.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p386_l27_distrib",
+    "alias": "NaturalProductDistributes",
+    "mathlib": [
+      "Nat.mul_add"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p386_l30",
+    "kind": "claim",
+    "pdf": [
+      386,
+      386
+    ],
+    "printed": [
+      "375",
+      "375"
+    ],
+    "lines": [
+      30,
+      31
+    ],
+    "summary": "One has no additive inverse among the natural numbers.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p386_l30",
+    "alias": "MissingAdditiveInverse",
+    "mathlib": [
+      "Nat.succ_ne_zero"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p386_l31",
+    "kind": "claim",
+    "pdf": [
+      386,
+      386
+    ],
+    "printed": [
+      "375",
+      "375"
+    ],
+    "lines": [
+      31,
+      32
+    ],
+    "summary": "One is a multiplicative identity.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p386_l31",
+    "alias": "NaturalMultiplicativeUnit",
+    "mathlib": [
+      "Nat.one_mul"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p386_l33",
+    "kind": "claim",
+    "pdf": [
+      386,
+      386
+    ],
+    "printed": [
+      "375",
+      "375"
+    ],
+    "lines": [
+      33,
+      34
+    ],
+    "summary": "A nonzero natural factor cancels.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p386_l33",
+    "alias": "CancelNaturalProduct",
+    "mathlib": [
+      "Nat.mul_left_cancel",
+      "Nat.pos_of_ne_zero"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p386_l34",
+    "kind": "claim",
+    "pdf": [
+      386,
+      386
+    ],
+    "printed": [
+      "375",
+      "375"
+    ],
+    "lines": [
+      34,
+      35
+    ],
+    "summary": "A nonzero product has two nonzero factors.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p386_l34",
+    "alias": "NonzeroFactors",
+    "mathlib": [
+      "Nat.zero_mul",
+      "Nat.mul_zero"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p386_l36",
+    "kind": "definition",
+    "pdf": [
+      386,
+      386
+    ],
+    "printed": [
+      "375",
+      "375"
+    ],
+    "lines": [
+      36,
+      42
+    ],
+    "summary": "An order is reflexive, transitive and antisymmetric.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p386_l36",
+    "alias": "PartialOrdering",
+    "mathlib": [
+      "PartialOrder"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "p387_l04",
+    "kind": "definition",
+    "pdf": [
+      387,
+      387
+    ],
+    "printed": [
+      "376",
+      "376"
+    ],
+    "lines": [
+      4,
+      6
+    ],
+    "summary": "The partial order with all pairs comparable is a linear order.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p387_l04",
+    "alias": "TotalOrdering",
+    "mathlib": [
+      "LinearOrder"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "p387_l06",
+    "kind": "claim",
+    "pdf": [
+      387,
+      387
+    ],
+    "printed": [
+      "376",
+      "376"
+    ],
+    "lines": [
+      6,
+      6
+    ],
+    "summary": "Strict comparison is weak comparison plus distinctness.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p387_l06",
+    "alias": "StrictComparison",
+    "mathlib": [
+      "lt_iff_le_and_ne"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p387_l07",
+    "kind": "claim",
+    "pdf": [
+      387,
+      387
+    ],
+    "printed": [
+      "376",
+      "376"
+    ],
+    "lines": [
+      7,
+      9
+    ],
+    "summary": "Natural comparison is equivalent to adjoining a summand.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p387_l07",
+    "alias": "OrderByAddition",
+    "mathlib": [
+      "Nat.exists_eq_add_of_le",
+      "Nat.le_add_right"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p387_l09",
+    "kind": "claim",
+    "pdf": [
+      387,
+      387
+    ],
+    "printed": [
+      "376",
+      "376"
+    ],
+    "lines": [
+      9,
+      21
+    ],
+    "summary": "All pairs of naturals are comparable.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p387_l09",
+    "alias": "NaturalTotalOrder",
+    "mathlib": [
+      "Nat.le_total"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p387_l22",
+    "kind": "claim",
+    "pdf": [
+      387,
+      387
+    ],
+    "printed": [
+      "376",
+      "376"
+    ],
+    "lines": [
+      22,
+      27
+    ],
+    "summary": "Strict inequality can be tested at some common translate.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p387_l22",
+    "alias": "SomeTranslation",
+    "mathlib": [
+      "Nat.add_lt_add_iff_right"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p387_l28",
+    "kind": "claim",
+    "pdf": [
+      387,
+      387
+    ],
+    "printed": [
+      "376",
+      "376"
+    ],
+    "lines": [
+      28,
+      30
+    ],
+    "summary": "Strict inequality can be tested by some common nonzero multiplier.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p387_l28",
+    "alias": "SomePositiveMultiple",
+    "mathlib": [
+      "Nat.mul_lt_mul_right",
+      "Nat.pos_of_ne_zero"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p387_l31_add",
+    "kind": "claim",
+    "pdf": [
+      387,
+      387
+    ],
+    "printed": [
+      "376",
+      "376"
+    ],
+    "lines": [
+      31,
+      31
+    ],
+    "summary": "Strict inequality is unchanged by all translations.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p387_l31_add",
+    "alias": "EveryTranslation",
+    "mathlib": [
+      "Nat.add_lt_add_iff_right"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p387_l31_mul",
+    "kind": "claim",
+    "pdf": [
+      387,
+      387
+    ],
+    "printed": [
+      "376",
+      "376"
+    ],
+    "lines": [
+      31,
+      31
+    ],
+    "summary": "Strict inequality is unchanged by every nonzero natural multiplier.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p387_l31_mul",
+    "alias": "EveryPositiveMultiple",
+    "mathlib": [
+      "Nat.mul_lt_mul_right",
+      "Nat.pos_of_ne_zero"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p387_l32",
+    "kind": "claim",
+    "pdf": [
+      387,
+      387
+    ],
+    "printed": [
+      "376",
+      "376"
+    ],
+    "lines": [
+      32,
+      34
+    ],
+    "summary": "A natural between successive naturals must be an endpoint.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p387_l32",
+    "alias": "NoInterveningNatural",
+    "mathlib": [
+      "Nat.le_succ_iff"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p387_l35",
+    "kind": "claim",
+    "pdf": [
+      387,
+      387
+    ],
+    "printed": [
+      "376",
+      "376"
+    ],
+    "lines": [
+      35,
+      45
+    ],
+    "summary": "A nonempty subset of the naturals has a least member.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p387_l35",
+    "alias": "LeastNatural",
+    "mathlib": [
+      "Nat.find",
+      "Nat.find_spec",
+      "Nat.find_min'"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p387_l46",
+    "kind": "claim",
+    "pdf": [
+      387,
+      387
+    ],
+    "printed": [
+      "376",
+      "376"
+    ],
+    "lines": [
+      46,
+      48
+    ],
+    "summary": "Shifting the index by one identifies the first n positive naturals with Fin n.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p387_l46",
+    "alias": "OneBasedInitialSegment",
+    "mathlib": [
+      "Fin.ext",
+      "Subtype.ext"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p387_l49",
+    "kind": "claim",
+    "pdf": [
+      387,
+      387
+    ],
+    "printed": [
+      "376",
+      "376"
+    ],
+    "lines": [
+      49,
+      50
+    ],
+    "summary": "The sole endomorphism of a singleton is bijective.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p387_l49",
+    "alias": "SingletonMap",
+    "mathlib": [
+      "Subsingleton.elim",
+      "Function.bijective_id"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p387_l50",
+    "kind": "claim",
+    "pdf": [
+      387,
+      387
+    ],
+    "printed": [
+      "376",
+      "376"
+    ],
+    "lines": [
+      50,
+      56
+    ],
+    "summary": "Composing equivalences preserves equinumerosity.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p387_l50",
+    "alias": "EquinumerosityTransitive",
+    "mathlib": [
+      "Equiv.trans"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p388_l04",
+    "kind": "claim",
+    "pdf": [
+      388,
+      388
+    ],
+    "printed": [
+      "377",
+      "377"
+    ],
+    "lines": [
+      4,
+      25
+    ],
+    "summary": "Skipping a specified element identifies the complement with the preceding initial segment.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p388_l04",
+    "alias": "RemoveOneIndex",
+    "mathlib": [
+      "finSuccAboveEquiv"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p388_l26",
+    "kind": "claim",
+    "pdf": [
+      388,
+      388
+    ],
+    "printed": [
+      "377",
+      "377"
+    ],
+    "lines": [
+      26,
+      33
+    ],
+    "summary": "An injection of a finite set into itself is bijective.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p388_l26",
+    "alias": "FiniteInjectionBijective",
+    "mathlib": [
+      "Finite.injective_iff_bijective"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p388_l34",
+    "kind": "claim",
+    "pdf": [
+      388,
+      388
+    ],
+    "printed": [
+      "377",
+      "377"
+    ],
+    "lines": [
+      34,
+      40
+    ],
+    "summary": "No injection exists from a longer to a shorter finite segment.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p388_l34",
+    "alias": "NoInjectionToShorterSegment",
+    "mathlib": [
+      "Fintype.card_le_of_injective",
+      "Fintype.card_fin"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p389_l04",
+    "kind": "claim",
+    "pdf": [
+      389,
+      389
+    ],
+    "printed": [
+      "378",
+      "378"
+    ],
+    "lines": [
+      4,
+      6
+    ],
+    "summary": "Counting n elements means equivalence with Fin n.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p389_l04",
+    "alias": "CardinalityByBijection",
+    "mathlib": [
+      "Fintype.equivFinOfCardEq",
+      "Fintype.card_congr",
+      "Fintype.card_fin"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p389_l06",
+    "kind": "claim",
+    "pdf": [
+      389,
+      389
+    ],
+    "printed": [
+      "378",
+      "378"
+    ],
+    "lines": [
+      6,
+      7
+    ],
+    "summary": "The size of an initial segment equivalent to a fixed type is unique.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p389_l06",
+    "alias": "CardinalityUnique",
+    "mathlib": [
+      "Fintype.card_congr",
+      "Fintype.card_fin"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p389_l07",
+    "kind": "claim",
+    "pdf": [
+      389,
+      389
+    ],
+    "printed": [
+      "378",
+      "378"
+    ],
+    "lines": [
+      7,
+      8
+    ],
+    "summary": "Cardinality zero is equivalent to emptiness.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p389_l07",
+    "alias": "ZeroCardinality",
+    "mathlib": [
+      "Fintype.card_eq_zero_iff"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p389_l08",
+    "kind": "claim",
+    "pdf": [
+      389,
+      389
+    ],
+    "printed": [
+      "378",
+      "378"
+    ],
+    "lines": [
+      8,
+      10
+    ],
+    "summary": "Finiteness means equivalence to some finite initial segment.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p389_l08",
+    "alias": "FinitenessByBijection",
+    "mathlib": [
+      "finite_iff_exists_equiv_fin"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p389_l11",
+    "kind": "claim",
+    "pdf": [
+      389,
+      389
+    ],
+    "printed": [
+      "378",
+      "378"
+    ],
+    "lines": [
+      11,
+      13
+    ],
+    "summary": "Disjoint union adds sizes.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p389_l11",
+    "alias": "DisjointUnionCount",
+    "mathlib": [
+      "Finset.card_union_of_disjoint"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p389_l14",
+    "kind": "claim",
+    "pdf": [
+      389,
+      389
+    ],
+    "printed": [
+      "378",
+      "378"
+    ],
+    "lines": [
+      14,
+      16
+    ],
+    "summary": "A Cartesian product multiplies finite sizes.",
+    "dependencies": [],
+    "file": "Appendix/NaturalNumbers.lean",
+    "declaration": "p389_l14",
+    "alias": "ProductCount",
+    "mathlib": [
+      "Finset.card_product"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p389_l18",
+    "kind": "claim",
+    "pdf": [
+      389,
+      389
+    ],
+    "printed": [
+      "378",
+      "378"
+    ],
+    "lines": [
+      18,
+      22
+    ],
+    "summary": "Every integer is a natural or the negative of a positive natural.",
+    "dependencies": [],
+    "file": "Appendix/Integers.lean",
+    "declaration": "p389_l18",
+    "alias": "IntegerRepresentatives",
+    "mathlib": [
+      "Int.ofNat",
+      "Int.negSucc"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p389_l22",
+    "kind": "claim",
+    "pdf": [
+      389,
+      389
+    ],
+    "printed": [
+      "378",
+      "378"
+    ],
+    "lines": [
+      22,
+      23
+    ],
+    "summary": "Integer addition agrees with natural addition.",
+    "dependencies": [],
+    "file": "Appendix/Integers.lean",
+    "declaration": "p389_l22",
+    "alias": "AdditionExtendsNaturals",
+    "mathlib": [
+      "Nat.cast_add"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p389_l23",
+    "kind": "claim",
+    "pdf": [
+      389,
+      389
+    ],
+    "printed": [
+      "378",
+      "378"
+    ],
+    "lines": [
+      23,
+      26
+    ],
+    "summary": "Integer zero is a two-sided additive identity.",
+    "dependencies": [],
+    "file": "Appendix/Integers.lean",
+    "declaration": "p389_l23",
+    "alias": "IntegerAdditiveIdentity",
+    "mathlib": [
+      "zero_add",
+      "add_zero"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p389_l27_a",
+    "kind": "claim",
+    "pdf": [
+      389,
+      389
+    ],
+    "printed": [
+      "378",
+      "378"
+    ],
+    "lines": [
+      27,
+      30
+    ],
+    "summary": "The larger positive term leaves the nonnegative excess in either order.",
+    "dependencies": [],
+    "file": "Appendix/Integers.lean",
+    "declaration": "p389_l27_a",
+    "alias": "AddSmallerNegative",
+    "mathlib": [
+      "Int.add_comm"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p389_l31_b",
+    "kind": "claim",
+    "pdf": [
+      389,
+      389
+    ],
+    "printed": [
+      "378",
+      "378"
+    ],
+    "lines": [
+      31,
+      31
+    ],
+    "summary": "The larger negative term leaves the negated excess, including zero.",
+    "dependencies": [],
+    "file": "Appendix/Integers.lean",
+    "declaration": "p389_l31_b",
+    "alias": "AddLargerNegative",
+    "mathlib": [
+      "Int.add_comm"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p389_l32_c",
+    "kind": "claim",
+    "pdf": [
+      389,
+      389
+    ],
+    "printed": [
+      "378",
+      "378"
+    ],
+    "lines": [
+      32,
+      32
+    ],
+    "summary": "The sum of the negatives is the negative of the sum.",
+    "dependencies": [],
+    "file": "Appendix/Integers.lean",
+    "declaration": "p389_l32_c",
+    "alias": "AddTwoNegatives",
+    "mathlib": [
+      "Nat.cast_add",
+      "neg_add"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p389_l33",
+    "kind": "claim",
+    "pdf": [
+      389,
+      389
+    ],
+    "printed": [
+      "378",
+      "378"
+    ],
+    "lines": [
+      33,
+      34
+    ],
+    "summary": "Natural magnitudes in a mixed-sign sum are always comparable by an excess.",
+    "dependencies": [],
+    "file": "Appendix/Integers.lean",
+    "declaration": "p389_l33",
+    "alias": "ExhaustMixedSums",
+    "mathlib": [
+      "Nat.exists_eq_add_of_le",
+      "Nat.le_total"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p389_l35",
+    "kind": "claim",
+    "pdf": [
+      389,
+      389
+    ],
+    "printed": [
+      "378",
+      "378"
+    ],
+    "lines": [
+      35,
+      35
+    ],
+    "summary": "The integer addition laws include associativity, commutativity and inverses.",
+    "dependencies": [],
+    "file": "Appendix/Integers.lean",
+    "declaration": "p389_l35",
+    "alias": "IntegerAdditiveGroup",
+    "mathlib": [
+      "add_assoc",
+      "add_comm",
+      "neg_add_cancel"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p389_l36",
+    "kind": "claim",
+    "pdf": [
+      389,
+      389
+    ],
+    "printed": [
+      "378",
+      "378"
+    ],
+    "lines": [
+      36,
+      37
+    ],
+    "summary": "Integer multiplication agrees with natural multiplication.",
+    "dependencies": [],
+    "file": "Appendix/Integers.lean",
+    "declaration": "p389_l36",
+    "alias": "MultiplicationExtendsNaturals",
+    "mathlib": [
+      "Nat.cast_mul"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p389_l37",
+    "kind": "claim",
+    "pdf": [
+      389,
+      389
+    ],
+    "printed": [
+      "378",
+      "378"
+    ],
+    "lines": [
+      37,
+      37
+    ],
+    "summary": "Zero annihilates on either side.",
+    "dependencies": [],
+    "file": "Appendix/Integers.lean",
+    "declaration": "p389_l37",
+    "alias": "AbsorbingIntegerZero",
+    "mathlib": [
+      "zero_mul",
+      "mul_zero"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p389_l38",
+    "kind": "claim",
+    "pdf": [
+      389,
+      389
+    ],
+    "printed": [
+      "378",
+      "378"
+    ],
+    "lines": [
+      38,
+      39
+    ],
+    "summary": "A single negation negates the product in either order.",
+    "dependencies": [],
+    "file": "Appendix/Integers.lean",
+    "declaration": "p389_l38",
+    "alias": "OneNegativeFactor",
+    "mathlib": [
+      "neg_mul",
+      "mul_comm"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p389_l40",
+    "kind": "claim",
+    "pdf": [
+      389,
+      389
+    ],
+    "printed": [
+      "378",
+      "378"
+    ],
+    "lines": [
+      40,
+      41
+    ],
+    "summary": "Two negations cancel in a product.",
+    "dependencies": [],
+    "file": "Appendix/Integers.lean",
+    "declaration": "p389_l40",
+    "alias": "TwoNegativeFactors",
+    "mathlib": [
+      "neg_mul_neg"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p390_l04",
+    "kind": "claim",
+    "pdf": [
+      390,
+      390
+    ],
+    "printed": [
+      "379",
+      "379"
+    ],
+    "lines": [
+      4,
+      6
+    ],
+    "summary": "Integer multiplication is commutative, associative, unital and distributive, with no zero divisors.",
+    "dependencies": [],
+    "file": "Appendix/Integers.lean",
+    "declaration": "p390_l04",
+    "alias": "IntegerDomain",
+    "mathlib": [
+      "Int.instIsDomain",
+      "mul_comm",
+      "mul_assoc",
+      "one_mul",
+      "mul_add"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p390_l07",
+    "kind": "claim",
+    "pdf": [
+      390,
+      390
+    ],
+    "printed": [
+      "379",
+      "379"
+    ],
+    "lines": [
+      7,
+      10
+    ],
+    "summary": "The strict ordered ring structure has precisely the nonzero naturals as positive elements.",
+    "dependencies": [],
+    "file": "Appendix/Integers.lean",
+    "declaration": "p390_l07",
+    "alias": "OrderedIntegerRing",
+    "mathlib": [
+      "Int.instIsStrictOrderedRing",
+      "Int.toNat_of_nonneg"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p390_l12",
+    "kind": "claim",
+    "pdf": [
+      390,
+      390
+    ],
+    "printed": [
+      "379",
+      "379"
+    ],
+    "lines": [
+      12,
+      13
+    ],
+    "summary": "Infinite means not finite, and an infinite type has an element.",
+    "dependencies": [],
+    "file": "Appendix/InfiniteSets.lean",
+    "declaration": "p390_l12",
+    "alias": "InfiniteExactlyNotFinite",
+    "mathlib": [
+      "not_finite_iff_infinite",
+      "Infinite.nonempty"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p390_l14",
+    "kind": "claim",
+    "pdf": [
+      390,
+      390
+    ],
+    "printed": [
+      "379",
+      "379"
+    ],
+    "lines": [
+      14,
+      27
+    ],
+    "summary": "Every infinite set contains a subset enumerated without repetition by the natural numbers.",
+    "dependencies": [
+      "p390_l15"
+    ],
+    "file": "Appendix/InfiniteSets.lean",
+    "declaration": "p390_l14",
+    "alias": "DenumerableSubset",
+    "mathlib": [
+      "Infinite.exists_notMem_finset",
+      "Equiv.ofInjective",
+      "Classical.choose"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p390_l15",
+    "kind": "claim",
+    "pdf": [
+      390,
+      390
+    ],
+    "printed": [
+      "379",
+      "379"
+    ],
+    "lines": [
+      15,
+      25
+    ],
+    "summary": "A fixed choice outside each finite prefix determines a unique succession of prefixes and distinct new choices.",
+    "dependencies": [],
+    "file": "Appendix/InfiniteSets.lean",
+    "declaration": "p390_l15",
+    "alias": "SuccessiveFreshChoices",
+    "mathlib": [
+      "Nat.rec",
+      "monotone_nat_of_le_succ",
+      "Finset.subset_insert",
+      "Finset.mem_insert_self",
+      "Function.Injective.of_lt_imp_ne"
+    ],
+    "status": "implemented"
   }
 ]

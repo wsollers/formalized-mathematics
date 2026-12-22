@@ -1,3 +1,6 @@
+import Lang.UndergraduateAlgebra.Appendix.InfiniteSets
+import Lang.UndergraduateAlgebra.Appendix.Integers
+import Lang.UndergraduateAlgebra.Appendix.NaturalNumbers
 import Lang.UndergraduateAlgebra.Chapter01.Integers
 import Lang.UndergraduateAlgebra.Chapter02.GroupLaws
 import Lang.UndergraduateAlgebra.Chapter03.Rings
