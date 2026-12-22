@@ -13,9 +13,13 @@ abbrev InteriorOfRectangle := @exercise_6_5_1_a
 theorem p222_l08 (x : X) (y : Y) {r : ℝ} (positive : 0 < r) (A : Set X) (B : Set Y) :
     ball (x,y) r ⊆ A ×ˢ B ↔ ball x r ⊆ A ∧ ball y r ⊆ B := by
   rw [← ball_prod_same]
-  exact ⟨fun fits => ⟨fun _ close => (fits ⟨close, mem_ball_self positive⟩).1,
-    fun _ close => (fits ⟨mem_ball_self positive, close⟩).2⟩, fun both =>
-      Set.prod_mono both.1 both.2⟩
+  refine ⟨fun fits => ⟨?_, ?_⟩, fun both => Set.prod_mono both.1 both.2⟩
+  · intro a close
+    have member : (a,y) ∈ A ×ˢ B := fits ⟨close, mem_ball_self positive⟩
+    exact member.1
+  · intro b close
+    have member : (x,b) ∈ A ×ˢ B := fits ⟨mem_ball_self positive, close⟩
+    exact member.2
 abbrev RectangleBallCriterion := @p222_l08
 
 private lemma puncture (x : X) (y : Y) (A : Set X) (B : Set Y) :
@@ -61,7 +65,9 @@ theorem p222_l20 [CompactSpace X] [Nonempty X] {F : Set (X × Y)} (closed : IsCl
     (fun x => ball x (radius x)) (fun _ => isOpen_ball) (by
       intro x _
       exact mem_iUnion.mpr ⟨x, mem_ball_self (positive x)⟩)
-  have covers (a : X) := mem_iUnion₂.mp (cover (mem_univ a))
+  have covers (a : X) : ∃ x ∈ centers, a ∈ ball x (radius x) := by
+    obtain ⟨x, selected, close⟩ := mem_iUnion₂.mp (cover (mem_univ a))
+    exact ⟨x, selected, close⟩
   obtain ⟨x, selected, _⟩ := covers (Classical.arbitrary X)
   have inhabited : centers.Nonempty := ⟨x, selected⟩
   let r := centers.inf' inhabited radius
@@ -105,7 +111,9 @@ theorem p222_l51 {f : X → Y} (closed : IsClosed (graph f)) {F : Set Y} (closed
   constructor
   · rintro ⟨⟨a,b⟩, ⟨member, equation⟩, rfl⟩
     change b = f a at equation
-    exact equation ▸ (show b ∈ F from member)
+    change f a ∈ F
+    rw [← equation]
+    exact member
   · exact fun member => ⟨(x, f x), ⟨member, rfl⟩, rfl⟩
 abbrev GraphProjectionRealizesPreimage := @p222_l51
 

@@ -58,7 +58,8 @@ def productMetric : MetricSpace (∀ i, X i) :=
     have decompose : productFilter = ⨅ i, Filter.comap
         (fun pair : (∀ j, X j) × (∀ j, X j) => (pair.1 i, pair.2 i)) (𝓤 (X i)) :=
       Pi.uniformity X
-    letI := (proposition_6_3_1 bounded).space
+    letI seriesMetric := (proposition_6_3_1 bounded).space
+    letI : UniformSpace (∀ i, X i) := seriesMetric.toUniformSpace
     change productFilter = 𝓤 (∀ i, X i)
     apply le_antisymm
     · suffices Tendsto id productFilter (𝓤 (∀ i, X i)) from tendsto_id'.mp this
@@ -71,6 +72,7 @@ def productMetric : MetricSpace (∀ i, X i) :=
       have limit := tendsto_tsum_of_dominated_convergence
         (f := terms) (g := fun _ => 0) geometricSummable tends
         (Eventually.of_forall fun pair i => by
+          unfold terms
           rw [Real.norm_eq_abs, abs_of_nonneg ((coordinateFamily bounded).nonnegative pair.1 pair.2 i)]
           exact (coordinateFamily bounded).bound pair.1 pair.2 i)
       rw [tsum_zero] at limit
