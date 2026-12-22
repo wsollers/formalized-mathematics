@@ -16,3 +16,7 @@ Sets as objects become types, not a single universal set. `Equivalence` concerns
 ## II · GroupOrders
 
 A multiplicative `Group` need not be commutative or finite. `orderOf` is zero for infinite order; `IsOfFinOrder` is therefore separate from the order function. Proposition 1.13 has an undefined lcm quotient at exponent zero. Its gcd version is meaningful there, so it is proved separately. Morphisms are bundled monoid homomorphisms; `⧸` on a normal subgroup gives the group quotient.
+
+## III · RingsAndQuotients
+
+Rings have a unit but may be trivial. `Ideal` is a left ideal in the general case, so the quotient statements retain `IsTwoSided`. The book defines prime and maximal ideals through quotient rings; the comparisons below use Mathlib’s predicates. `Module R M` uses left scalars, and `Module.Finite` means finitely generated, not finite cardinality.
