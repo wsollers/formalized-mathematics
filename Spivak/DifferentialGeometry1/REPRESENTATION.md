@@ -44,3 +44,11 @@ coincidence time is arbitrary (PDF 508:11–15); the proof here still assumes
 one Lipschitz bound on the region. The flow laws below do not assert existence
 or smoothness. Commutators of operators and manifold brackets are distinguished.
 The corrected Problem 17(d) is included in the problem gap.
+
+## Chapter06 · Integral manifolds and related fields
+
+The distribution data are submodules of individual tangent fibers. Constant
+rank and the tangency criterion are separated from local smooth frames and
+immersion data. The unique lift below is pointwise, not a proof of smoothness.
+`RelatedOperators` is an intertwining law on test functions. Leaf slices are
+modeled as fibers of a transverse coordinate map before imposing a topology.

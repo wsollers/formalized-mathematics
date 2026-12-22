@@ -9,3 +9,6 @@ import Spivak.DifferentialGeometry1.Chapter04.Duals
 import Spivak.DifferentialGeometry1.Chapter04.Tensors
 import Spivak.DifferentialGeometry1.Chapter05.Equations
 import Spivak.DifferentialGeometry1.Chapter05.Brackets
+import Spivak.DifferentialGeometry1.Chapter06.Distributions
+import Spivak.DifferentialGeometry1.Chapter06.Related
+import Spivak.DifferentialGeometry1.Chapter06.Leaves

@@ -14,3 +14,4 @@ contain multiple unseparated items. Counts are not percentages of the text.
 | Chapter03 · Tangent bundle and addendum | 78–121 | 15 | 3 | 120 | `p078_l01_scope` |
 | Chapter04 · Tensors, pullback and contraction | 122–149 | 14 | 5 | 49 | `p122_l01_scope` |
 | Chapter05 · Vector fields, differential equations and addenda | 150–193 | 13 | 0 | 87 | `p150_l01_scope` |
+| Chapter06 · Integral manifolds and related fields | 194–215 | 12 | 1 | 30 | `p194_l01_scope` |

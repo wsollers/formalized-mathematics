@@ -22,3 +22,4 @@ The contents identify topics, not numbered sections. The scope rows follow these
 | Chapter03 · Tangent bundle and addendum | 78–121 | 63–106 |
 | Chapter04 · Tensors, pullback and contraction | 122–149 | 107–134 |
 | Chapter05 · Vector fields, differential equations and addenda | 150–193 | 135–178 |
+| Chapter06 · Integral manifolds and related fields | 194–215 | 179–200 |
