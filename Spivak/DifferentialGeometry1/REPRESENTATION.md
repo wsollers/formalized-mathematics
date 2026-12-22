@@ -36,3 +36,11 @@ Algebraic duals are real linear maps. Differential evaluation is in the
 point derivation model. Covariant slots accept vectors, contravariant slots
 accept covectors. The trace agreement uses an arbitrary finite basis.
 PDF 507:26–28 and 508:1–10 amend Theorem 2 and Problems 9–10.
+
+## Chapter05 · Vector fields, differential equations and addenda
+
+Use real time and `HasDerivAt` on the specified interval. For Theorem 3 the
+coincidence time is arbitrary (PDF 508:11–15); the proof here still assumes
+one Lipschitz bound on the region. The flow laws below do not assert existence
+or smoothness. Commutators of operators and manifold brackets are distinguished.
+The corrected Problem 17(d) is included in the problem gap.
