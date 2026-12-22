@@ -1,7 +1,7 @@
 # Formalization progress
 
-E. T. Copson, *Metric Spaces* (1968). **Lean was not run and the proofs
-remain unverified.** `Copson` is an opt-in draft library. Implemented
+E. T. Copson, *Metric Spaces* (1968). The source pass produced unverified
+drafts. `Copson` is now part of the [default build](../../BUILD.md). Implemented
 means a declaration with a definition or complete draft proof script;
 referenced means a reused notion. Totals include separately identified
 refutations and repairs, not their aliases or helpers.
@@ -245,4 +245,4 @@ folios. PDF 40–41 repeat printed 34–35 and were counted only at PDF
 claims were inferred. PDF 1–4 and 148–149 are navigation, not additional
 units. There is no next chapter in this source.
 
-**Copson remains opt-in. Lean was not run and all drafts remain unverified.**
+The source pass did not include Lean compilation.

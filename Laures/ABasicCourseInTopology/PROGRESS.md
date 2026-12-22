@@ -1,7 +1,7 @@
 # Formalization progress
 
 Gerd Laures and Markus Szymik, *A Basic Course in Topology* (2025).
-Lean was not run and the proofs remain unverified. Counts are source-item
+The source pass produced unverified drafts. Counts are source-item
 records, not proof checks. Separate counterexamples and corrections do not
 close a false original statement.
 
@@ -243,4 +243,4 @@ any open part as open gives 158 fully drafted labels, two referenced labels
 (163 and 164), and 15 with outstanding parts: 4, 12, 29, 52, 53, 70, 75,
 102, 123, 124, 125, 126, 145, 147 and 160. Exercises 75 and 124 each
 contribute two open records. Counterexamples and repairs are not additional
-exercise labels. The author remains opt-in, outside the default targets.
+exercise labels. The [default build](../../BUILD.md) now includes Laures.

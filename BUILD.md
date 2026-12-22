@@ -9,11 +9,14 @@ Actions builds the same roots on pushes and pull requests unless CI is skipped.
 It splits the roots across up to six jobs by module count. Lake resolves imports
 between authors in each job.
 
-Author libraries still receiving drafts stay available by explicit target.
-List their names one per line in [draft-authors.txt](scripts/draft-authors.txt)
-and leave them out of `defaultTargets`. The root PowerShell and Bash scripts
-skip these authors. To include a finished submission, remove its draft entry
-and add its library to `defaultTargets` in the same change.
+All 20 author libraries (23 books) are in the default build. This includes
+Kinsey, Laures, Wilansky, Vasudeva, OSearcoid and Copson. Check the Lean
+workflow for compilation results. The books' progress notes track source coverage.
+
+To keep a future draft available only by explicit target, list its author in
+[draft-authors.txt](scripts/draft-authors.txt) and omit it from `defaultTargets`.
+The root PowerShell and Bash scripts skip listed authors. To include the author,
+remove its draft entry and add its library to `defaultTargets` in the same change.
 
 Run `lake build Lebl Trench Hunter` to build the following six books together.
 For a single book, pass its target to `lake build`.

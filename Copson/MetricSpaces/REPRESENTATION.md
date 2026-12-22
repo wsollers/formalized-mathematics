@@ -1,6 +1,6 @@
 # Representation
 
-E. T. Copson, *Metric Spaces* (1968). The `Copson` library is opt-in.
+E. T. Copson, *Metric Spaces* (1968). The [default build](../../BUILD.md) includes `Copson`.
 Chapters use `Copson.MetricSpaces.ChapterNN`. Each source declaration
 has a direct PascalCase abbreviation. Internal constructions are not
 additional coverage. See `SOURCE.md` for the visual row convention.

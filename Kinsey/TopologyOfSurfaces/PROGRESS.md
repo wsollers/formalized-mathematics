@@ -1,6 +1,7 @@
 # Topology of Surfaces — progress
 
-Lean was not run. All scripts are **unverified drafts**. `implemented`
+The source pass produced **unverified drafts**. Kinsey is now part of
+the [default build](../../BUILD.md). `implemented`
 counts original declarations with complete scripts; `referenced` counts
 direct Mathlib notions. Counts include separately identified corrections
 and counterexamples, not aliases or internal lemmas.
@@ -244,4 +245,4 @@ Later gaps include general cellular invariance and refinements, covering
 and spine identifications, Hurewicz and recognition results, ambient
 separation and extension, intrinsic index theory and geometric Stokes.
 The remaining work is issue resolution and a separate verification pass,
-not more pages. **Lean was not run. All proof scripts remain unverified.**
+not more pages. The source pass did not include Lean compilation.

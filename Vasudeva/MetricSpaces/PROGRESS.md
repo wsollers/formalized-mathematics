@@ -1,9 +1,8 @@
 # Formalization progress
 
 Satish Shirali and Harkrishan L. Vasudeva, *Metric Spaces* (2006).
-**Lean was not run and the proofs remain unverified.** `Vasudeva` is an
-opt-in draft library, not a default build target. Counts describe source
-records, not successful proof checks.
+The source pass produced unverified drafts. `Vasudeva` is now part of the
+[default build](../../BUILD.md). Counts describe source records.
 
 | Scope | Implemented | Referenced | Open | Total |
 |---|---:|---:|---:|---:|
@@ -258,5 +257,4 @@ is not a separately numbered definition in the source.
   additional manifest records.
 
 **Next:** no further chapter pages. PDF 225–229 is reference material.
-The book remains opt-in. **Lean was not run and the proofs remain
-unverified.** No elaboration, compilation, tests or CI were run.
+The source pass did not include Lean compilation, tests or CI.

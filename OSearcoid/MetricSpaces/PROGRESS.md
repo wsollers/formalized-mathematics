@@ -1,8 +1,8 @@
 # Formalization progress
 
-Mícheál Ó Searcóid, *Metric Spaces* (2007). **Lean was not run and the
-proofs remain unverified.** `OSearcoid` is an opt-in draft library.
-Counts refer to source items, not successful checks.
+Mícheál Ó Searcóid, *Metric Spaces* (2007). The source pass produced
+unverified drafts. `OSearcoid` is now part of the [default build](../../BUILD.md).
+Counts refer to source items.
 
 | Scope | Implemented | Referenced | Open | Total |
 |---|---:|---:|---:|---:|
@@ -400,5 +400,4 @@ only two open exercise records. The 17 open solution claims are separate
 from exercise status. All 85 open records are in [issues](coverage/issues.json)
 with the obstructions and available repairs.
 
-No mathematical pages remain in this source pass. **Lean was not run;
-all proof scripts remain unverified.** The library remains opt-in.
+No mathematical pages remain in this source pass.

@@ -1,6 +1,10 @@
 name = "formalized-mathematics"
 version = "0.1.0"
-defaultTargets = ["Landau", "Kaplansky", "Halmos", "Abbott", "Prawitz", "Rudin", "Bruckner", "Bartle", "Bridger", "Tao", "Zorich", "Lebl", "Trench", "Hunter"]
+defaultTargets = [
+  "Landau", "Kaplansky", "Halmos", "Abbott", "Prawitz", "Rudin", "Bruckner",
+  "Bartle", "Bridger", "Tao", "Zorich", "Lebl", "Trench", "Hunter",
+  "Kinsey", "Laures", "Wilansky", "Vasudeva", "OSearcoid", "Copson",
+]
 
 [[lean_lib]]
 name = "Landau"

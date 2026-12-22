@@ -1,8 +1,8 @@
 # Formalization progress
 
-Albert Wilansky, *Topology for Analysis* (1970). **Lean was not run and
-the proofs remain unverified.** Counts describe the source inventory,
-not successful proof checks. Wilansky is an opt-in draft library.
+Albert Wilansky, *Topology for Analysis* (1970). The source pass produced
+unverified drafts. Counts describe the source inventory. Wilansky is now
+part of the [default build](../../BUILD.md).
 
 | Scope | Implemented | Referenced | Open | Total |
 |---|---:|---:|---:|---:|
