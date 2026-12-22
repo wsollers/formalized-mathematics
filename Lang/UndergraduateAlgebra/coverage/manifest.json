@@ -1243,5 +1243,6345 @@
     "mathlib": [],
     "status": "open",
     "issue": "Exercise 5 12 b: congruence classes: palindromic primes, parity and unresolved infinitude (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p029_l29",
+    "kind": "example",
+    "pdf": [
+      29,
+      29
+    ],
+    "printed": [
+      "17",
+      "17"
+    ],
+    "lines": [
+      29,
+      32
+    ],
+    "summary": "Groups and subgroups: additive rationals.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p029_l29: groups and subgroups: additive rationals. The example still needs its construction and verification."
+  },
+  {
+    "id": "p029_l33",
+    "kind": "example",
+    "pdf": [
+      29,
+      29
+    ],
+    "printed": [
+      "17",
+      "17"
+    ],
+    "lines": [
+      33,
+      34
+    ],
+    "summary": "Groups and subgroups: real and complex units.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p029_l33: groups and subgroups: real and complex units. The example still needs its construction and verification."
+  },
+  {
+    "id": "p030_l07",
+    "kind": "example",
+    "pdf": [
+      30,
+      30
+    ],
+    "printed": [
+      "18",
+      "18"
+    ],
+    "lines": [
+      7,
+      8
+    ],
+    "summary": "Groups and subgroups: unit circle.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p030_l07: groups and subgroups: unit circle. The example still needs its construction and verification."
+  },
+  {
+    "id": "p030_l09",
+    "kind": "example",
+    "pdf": [
+      30,
+      30
+    ],
+    "printed": [
+      "18",
+      "18"
+    ],
+    "lines": [
+      9,
+      10
+    ],
+    "summary": "Groups and subgroups: signs.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p030_l09: groups and subgroups: signs. The example still needs its construction and verification."
+  },
+  {
+    "id": "p030_l11",
+    "kind": "example",
+    "pdf": [
+      30,
+      30
+    ],
+    "printed": [
+      "18",
+      "18"
+    ],
+    "lines": [
+      11,
+      12
+    ],
+    "summary": "Groups and subgroups: fourth roots.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p030_l11: groups and subgroups: fourth roots. The example still needs its construction and verification."
+  },
+  {
+    "id": "p030_l13",
+    "kind": "example",
+    "pdf": [
+      30,
+      30
+    ],
+    "printed": [
+      "18",
+      "18"
+    ],
+    "lines": [
+      13,
+      18
+    ],
+    "summary": "A direct product multiplies in each coordinate.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": "p030_l13",
+    "alias": "ProductLaw",
+    "mathlib": [
+      "Prod.instMul"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p030_l13_group",
+    "kind": "claim",
+    "pdf": [
+      30,
+      30
+    ],
+    "printed": [
+      "18",
+      "18"
+    ],
+    "lines": [
+      13,
+      26
+    ],
+    "summary": "Verify the product group laws, identity and finite-family generalization.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Verify the product group laws, identity and finite-family generalization."
+  },
+  {
+    "id": "p030_l27",
+    "kind": "example",
+    "pdf": [
+      30,
+      30
+    ],
+    "printed": [
+      "18",
+      "18"
+    ],
+    "lines": [
+      27,
+      30
+    ],
+    "summary": "Groups and subgroups: Euclidean space.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p030_l27: groups and subgroups: Euclidean space. The example still needs its construction and verification."
+  },
+  {
+    "id": "p031_l34",
+    "kind": "example",
+    "pdf": [
+      31,
+      31
+    ],
+    "printed": [
+      "19",
+      "19"
+    ],
+    "lines": [
+      34,
+      35
+    ],
+    "summary": "Groups and subgroups: rational subgroup.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p031_l34: groups and subgroups: rational subgroup. The example still needs its construction and verification."
+  },
+  {
+    "id": "p032_l16",
+    "kind": "example",
+    "pdf": [
+      32,
+      32
+    ],
+    "printed": [
+      "20",
+      "20"
+    ],
+    "lines": [
+      16,
+      22
+    ],
+    "summary": "Groups and subgroups: integer generator.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p032_l16: groups and subgroups: integer generator. The example still needs its construction and verification."
+  },
+  {
+    "id": "p032_l28",
+    "kind": "example",
+    "pdf": [
+      32,
+      32
+    ],
+    "printed": [
+      "20",
+      "20"
+    ],
+    "lines": [
+      28,
+      32
+    ],
+    "summary": "Groups and subgroups: subgroup generated by one element.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p032_l28: groups and subgroups: subgroup generated by one element. The example still needs its construction and verification."
+  },
+  {
+    "id": "p034_l21",
+    "kind": "example",
+    "pdf": [
+      34,
+      34
+    ],
+    "printed": [
+      "22",
+      "22"
+    ],
+    "lines": [
+      21,
+      27
+    ],
+    "summary": "Groups and subgroups: integer subgroups.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p034_l21: groups and subgroups: integer subgroups. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter02_theorem_1_1",
+    "kind": "theorem",
+    "pdf": [
+      35,
+      35
+    ],
+    "printed": [
+      "23",
+      "23"
+    ],
+    "lines": [
+      20,
+      23
+    ],
+    "summary": "Groups and subgroups: cyclic subgroup size and enumeration.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 1 1: groups and subgroups: cyclic subgroup size and enumeration. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "p035_l35",
+    "kind": "example",
+    "pdf": [
+      35,
+      35
+    ],
+    "printed": [
+      "23",
+      "23"
+    ],
+    "lines": [
+      35,
+      35
+    ],
+    "summary": "Groups and subgroups: order two.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p035_l35: groups and subgroups: order two. The example still needs its construction and verification."
+  },
+  {
+    "id": "p035_l36",
+    "kind": "example",
+    "pdf": [
+      35,
+      35
+    ],
+    "printed": [
+      "23",
+      "23"
+    ],
+    "lines": [
+      36,
+      37
+    ],
+    "summary": "Groups and subgroups: order four.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p035_l36: groups and subgroups: order four. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter02_exercise_1_1",
+    "kind": "exercise",
+    "pdf": [
+      35,
+      35
+    ],
+    "printed": [
+      "23",
+      "23"
+    ],
+    "lines": [
+      39,
+      39
+    ],
+    "summary": "Cancel a common left group factor.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": "exercise_1_1",
+    "alias": "CancelLeft",
+    "mathlib": [
+      "mul_left_cancel"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter02_exercise_1_2",
+    "kind": "exercise",
+    "pdf": [
+      35,
+      35
+    ],
+    "printed": [
+      "23",
+      "23"
+    ],
+    "lines": [
+      40,
+      41
+    ],
+    "summary": "Finite direct product order multiplies.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": "exercise_1_2",
+    "alias": "OrderOfProduct",
+    "mathlib": [
+      "Nat.card_prod"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter02_exercise_1_3",
+    "kind": "exercise",
+    "pdf": [
+      36,
+      36
+    ],
+    "printed": [
+      "24",
+      "24"
+    ],
+    "lines": [
+      4,
+      9
+    ],
+    "summary": "Groups and subgroups: inverse of a word in both notations.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 3: groups and subgroups: inverse of a word in both notations. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_1_4_a",
+    "kind": "exercise",
+    "pdf": [
+      36,
+      36
+    ],
+    "printed": [
+      "24",
+      "24"
+    ],
+    "lines": [
+      10,
+      11
+    ],
+    "summary": "If a positive power is one then another positive power represents the inverse.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": "exercise_1_4_a",
+    "alias": "InverseAsPositivePower",
+    "mathlib": [
+      "pow_add",
+      "pow_succ"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter02_exercise_1_4_b",
+    "kind": "exercise",
+    "pdf": [
+      36,
+      36
+    ],
+    "printed": [
+      "24",
+      "24"
+    ],
+    "lines": [
+      12,
+      13
+    ],
+    "summary": "Every element in a finite group has a positive power equal to one.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": "exercise_1_4_b",
+    "alias": "FinitePeriod",
+    "mathlib": [
+      "orderOf_pos",
+      "pow_orderOf_eq_one"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter02_exercise_1_5",
+    "kind": "exercise",
+    "pdf": [
+      36,
+      36
+    ],
+    "printed": [
+      "24",
+      "24"
+    ],
+    "lines": [
+      14,
+      16
+    ],
+    "summary": "Groups and subgroups: positive words in finite generators.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 5: groups and subgroups: positive words in finite generators. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_1_6",
+    "kind": "exercise",
+    "pdf": [
+      36,
+      36
+    ],
+    "printed": [
+      "24",
+      "24"
+    ],
+    "lines": [
+      17,
+      17
+    ],
+    "summary": "A group in which every square is the unit is commutative.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": "exercise_1_6",
+    "alias": "ExponentTwoCommutes",
+    "mathlib": [
+      "mul_inv_rev",
+      "inv_eq_of_mul_eq_one_left"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter02_exercise_1_7",
+    "kind": "exercise",
+    "pdf": [
+      36,
+      36
+    ],
+    "printed": [
+      "24",
+      "24"
+    ],
+    "lines": [
+      18,
+      20
+    ],
+    "summary": "Groups and subgroups: presentation of the four-element group.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 7: groups and subgroups: presentation of the four-element group. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_1_8",
+    "kind": "exercise",
+    "pdf": [
+      36,
+      37
+    ],
+    "printed": [
+      "24",
+      "25"
+    ],
+    "lines": [
+      21,
+      3
+    ],
+    "summary": "Groups and subgroups: order-eight presentation.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 8: groups and subgroups: order-eight presentation. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_1_9_a",
+    "kind": "exercise",
+    "pdf": [
+      37,
+      37
+    ],
+    "printed": [
+      "25",
+      "25"
+    ],
+    "lines": [
+      10,
+      12
+    ],
+    "summary": "Groups and subgroups: quaternion presentation (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 9 a: groups and subgroups: quaternion presentation (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_1_9_b",
+    "kind": "exercise",
+    "pdf": [
+      37,
+      37
+    ],
+    "printed": [
+      "25",
+      "25"
+    ],
+    "lines": [
+      13,
+      18
+    ],
+    "summary": "Groups and subgroups: quaternion presentation (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 9 b: groups and subgroups: quaternion presentation (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_1_10",
+    "kind": "exercise",
+    "pdf": [
+      37,
+      37
+    ],
+    "printed": [
+      "25",
+      "25"
+    ],
+    "lines": [
+      19,
+      22
+    ],
+    "summary": "Groups and subgroups: order-twelve presentation.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 10: groups and subgroups: order-twelve presentation. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_1_11",
+    "kind": "exercise",
+    "pdf": [
+      37,
+      37
+    ],
+    "printed": [
+      "25",
+      "25"
+    ],
+    "lines": [
+      23,
+      30
+    ],
+    "summary": "Groups and subgroups: matrix realizations.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 11: groups and subgroups: matrix realizations. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_1_12",
+    "kind": "exercise",
+    "pdf": [
+      37,
+      37
+    ],
+    "printed": [
+      "25",
+      "25"
+    ],
+    "lines": [
+      31,
+      34
+    ],
+    "summary": "Groups and subgroups: order-twelve realization.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 12: groups and subgroups: order-twelve realization. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_1_13",
+    "kind": "exercise",
+    "pdf": [
+      37,
+      38
+    ],
+    "printed": [
+      "25",
+      "26"
+    ],
+    "lines": [
+      35,
+      3
+    ],
+    "summary": "Groups and subgroups: subgroup membership under translation.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 13: groups and subgroups: subgroup membership under translation. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_1_14",
+    "kind": "exercise",
+    "pdf": [
+      38,
+      38
+    ],
+    "printed": [
+      "26",
+      "26"
+    ],
+    "lines": [
+      4,
+      9
+    ],
+    "summary": "Groups and subgroups: commuting generators.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 14: groups and subgroups: commuting generators. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_1_15",
+    "kind": "exercise",
+    "pdf": [
+      38,
+      38
+    ],
+    "printed": [
+      "26",
+      "26"
+    ],
+    "lines": [
+      10,
+      13
+    ],
+    "summary": "Groups and subgroups: roots of unity.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 15: groups and subgroups: roots of unity. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_1_16",
+    "kind": "exercise",
+    "pdf": [
+      38,
+      38
+    ],
+    "printed": [
+      "26",
+      "26"
+    ],
+    "lines": [
+      14,
+      15
+    ],
+    "summary": "Groups and subgroups: subgroups of a cyclic group.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 16: groups and subgroups: subgroups of a cyclic group. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_1_17_a",
+    "kind": "exercise",
+    "pdf": [
+      38,
+      38
+    ],
+    "printed": [
+      "26",
+      "26"
+    ],
+    "lines": [
+      18,
+      18
+    ],
+    "summary": "Groups and subgroups: cyclic powers and their orders (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 17 a: groups and subgroups: cyclic powers and their orders (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_1_17_b",
+    "kind": "exercise",
+    "pdf": [
+      38,
+      38
+    ],
+    "printed": [
+      "26",
+      "26"
+    ],
+    "lines": [
+      19,
+      19
+    ],
+    "summary": "Groups and subgroups: cyclic powers and their orders (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 17 b: groups and subgroups: cyclic powers and their orders (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_1_17_c",
+    "kind": "exercise",
+    "pdf": [
+      38,
+      38
+    ],
+    "printed": [
+      "26",
+      "26"
+    ],
+    "lines": [
+      20,
+      21
+    ],
+    "summary": "Groups and subgroups: cyclic powers and their orders (part c).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 17 c: groups and subgroups: cyclic powers and their orders (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_1_18",
+    "kind": "exercise",
+    "pdf": [
+      38,
+      38
+    ],
+    "printed": [
+      "26",
+      "26"
+    ],
+    "lines": [
+      22,
+      23
+    ],
+    "summary": "Groups and subgroups: coprime cyclic orders.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 18: groups and subgroups: coprime cyclic orders. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_1_19_a",
+    "kind": "exercise",
+    "pdf": [
+      38,
+      38
+    ],
+    "printed": [
+      "26",
+      "26"
+    ],
+    "lines": [
+      24,
+      25
+    ],
+    "summary": "Groups and subgroups: products in finite abelian groups (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 19 a: groups and subgroups: products in finite abelian groups (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_1_19_b",
+    "kind": "exercise",
+    "pdf": [
+      38,
+      38
+    ],
+    "printed": [
+      "26",
+      "26"
+    ],
+    "lines": [
+      26,
+      27
+    ],
+    "summary": "Groups and subgroups: products in finite abelian groups (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 1 19 b: groups and subgroups: products in finite abelian groups (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p038_l42",
+    "kind": "example",
+    "pdf": [
+      38,
+      38
+    ],
+    "printed": [
+      "26",
+      "26"
+    ],
+    "lines": [
+      42,
+      45
+    ],
+    "summary": "Maps and permutations: squaring on the reals.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p038_l42: maps and permutations: squaring on the reals. The example still needs its construction and verification."
+  },
+  {
+    "id": "p039_l13",
+    "kind": "example",
+    "pdf": [
+      39,
+      39
+    ],
+    "printed": [
+      "27",
+      "27"
+    ],
+    "lines": [
+      13,
+      15
+    ],
+    "summary": "Maps and permutations: failure of injectivity.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p039_l13: maps and permutations: failure of injectivity. The example still needs its construction and verification."
+  },
+  {
+    "id": "p039_l22",
+    "kind": "example",
+    "pdf": [
+      39,
+      39
+    ],
+    "printed": [
+      "27",
+      "27"
+    ],
+    "lines": [
+      22,
+      23
+    ],
+    "summary": "Maps and permutations: real polynomial map.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p039_l22: maps and permutations: real polynomial map. The example still needs its construction and verification."
+  },
+  {
+    "id": "p040_l04",
+    "kind": "example",
+    "pdf": [
+      40,
+      40
+    ],
+    "printed": [
+      "28",
+      "28"
+    ],
+    "lines": [
+      4,
+      7
+    ],
+    "summary": "Maps and permutations: permutations of an initial segment.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p040_l04: maps and permutations: permutations of an initial segment. The example still needs its construction and verification."
+  },
+  {
+    "id": "p040_l08",
+    "kind": "example",
+    "pdf": [
+      40,
+      40
+    ],
+    "printed": [
+      "28",
+      "28"
+    ],
+    "lines": [
+      8,
+      12
+    ],
+    "summary": "The identity is bijective.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": "p040_l08",
+    "alias": "IdentityBijection",
+    "mathlib": [
+      "Function.bijective_id"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p040_l08_inclusion",
+    "kind": "claim",
+    "pdf": [
+      40,
+      40
+    ],
+    "printed": [
+      "28",
+      "28"
+    ],
+    "lines": [
+      8,
+      15
+    ],
+    "summary": "Describe the inclusion of a subset as a restricted identity.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Describe the inclusion of a subset as a restricted identity."
+  },
+  {
+    "id": "p040_l26",
+    "kind": "example",
+    "pdf": [
+      40,
+      40
+    ],
+    "printed": [
+      "28",
+      "28"
+    ],
+    "lines": [
+      26,
+      30
+    ],
+    "summary": "Maps and permutations: composition order.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p040_l26: maps and permutations: composition order. The example still needs its construction and verification."
+  },
+  {
+    "id": "p040_l31",
+    "kind": "claim",
+    "pdf": [
+      40,
+      40
+    ],
+    "printed": [
+      "28",
+      "28"
+    ],
+    "lines": [
+      31,
+      37
+    ],
+    "summary": "Ordinary composition associates.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": "p040_l31",
+    "alias": "MappingCompositionAssociative",
+    "mathlib": [
+      "Function.comp_assoc"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p042_l06",
+    "kind": "example",
+    "pdf": [
+      42,
+      42
+    ],
+    "printed": [
+      "30",
+      "30"
+    ],
+    "lines": [
+      6,
+      9
+    ],
+    "summary": "Maps and permutations: real inverse example.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p042_l06: maps and permutations: real inverse example. The example still needs its construction and verification."
+  },
+  {
+    "id": "p042_l10",
+    "kind": "example",
+    "pdf": [
+      42,
+      42
+    ],
+    "printed": [
+      "30",
+      "30"
+    ],
+    "lines": [
+      10,
+      12
+    ],
+    "summary": "Maps and permutations: positive real inverse.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p042_l10: maps and permutations: positive real inverse. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter02_proposition_2_1",
+    "kind": "proposition",
+    "pdf": [
+      42,
+      42
+    ],
+    "printed": [
+      "30",
+      "30"
+    ],
+    "lines": [
+      19,
+      20
+    ],
+    "summary": "Maps and permutations: group of permutations.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Proposition 2 1: maps and permutations: group of permutations. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "p042_l34",
+    "kind": "example",
+    "pdf": [
+      42,
+      42
+    ],
+    "printed": [
+      "30",
+      "30"
+    ],
+    "lines": [
+      34,
+      37
+    ],
+    "summary": "Maps and permutations: plane transformations.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p042_l34: maps and permutations: plane transformations. The example still needs its construction and verification."
+  },
+  {
+    "id": "p043_l44",
+    "kind": "example",
+    "pdf": [
+      43,
+      43
+    ],
+    "printed": [
+      "31",
+      "31"
+    ],
+    "lines": [
+      44,
+      46
+    ],
+    "summary": "Maps and permutations: real preimages.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p043_l44: maps and permutations: real preimages. The example still needs its construction and verification."
+  },
+  {
+    "id": "p044_l04",
+    "kind": "example",
+    "pdf": [
+      44,
+      44
+    ],
+    "printed": [
+      "32",
+      "32"
+    ],
+    "lines": [
+      4,
+      8
+    ],
+    "summary": "Maps and permutations: inclusion preimages.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p044_l04: maps and permutations: inclusion preimages. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter02_exercise_2_1",
+    "kind": "exercise",
+    "pdf": [
+      44,
+      44
+    ],
+    "printed": [
+      "32",
+      "32"
+    ],
+    "lines": [
+      19,
+      25
+    ],
+    "summary": "A map with a two-sided inverse is bijective.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": "exercise_2_1",
+    "alias": "InverseGivesBijection",
+    "mathlib": [
+      "Function.LeftInverse.injective",
+      "Function.RightInverse.surjective"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter02_exercise_2_2",
+    "kind": "exercise",
+    "pdf": [
+      44,
+      44
+    ],
+    "printed": [
+      "32",
+      "32"
+    ],
+    "lines": [
+      26,
+      26
+    ],
+    "summary": "Maps and permutations: inverse permutation of a composite.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 2: maps and permutations: inverse permutation of a composite. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_2_3",
+    "kind": "exercise",
+    "pdf": [
+      44,
+      44
+    ],
+    "printed": [
+      "32",
+      "32"
+    ],
+    "lines": [
+      27,
+      33
+    ],
+    "summary": "Maps and permutations: pointwise operations on maps.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 3: maps and permutations: pointwise operations on maps. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_2_4",
+    "kind": "exercise",
+    "pdf": [
+      44,
+      44
+    ],
+    "printed": [
+      "32",
+      "32"
+    ],
+    "lines": [
+      34,
+      35
+    ],
+    "summary": "Maps and permutations: noncommuting permutations.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 4: maps and permutations: noncommuting permutations. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_2_5",
+    "kind": "exercise",
+    "pdf": [
+      44,
+      44
+    ],
+    "printed": [
+      "32",
+      "32"
+    ],
+    "lines": [
+      36,
+      39
+    ],
+    "summary": "Maps and permutations: transport of a group law.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 2 5: maps and permutations: transport of a group law. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_2_6",
+    "kind": "exercise",
+    "pdf": [
+      44,
+      44
+    ],
+    "printed": [
+      "32",
+      "32"
+    ],
+    "lines": [
+      40,
+      44
+    ],
+    "summary": "Preimages preserve binary union and intersection.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": "exercise_2_6",
+    "alias": "InverseImageOperations",
+    "mathlib": [
+      "Set.preimage_union",
+      "Set.preimage_inter"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p045_l05",
+    "kind": "definition",
+    "pdf": [
+      45,
+      45
+    ],
+    "printed": [
+      "33",
+      "33"
+    ],
+    "lines": [
+      5,
+      10
+    ],
+    "summary": "Bundled multiplicative map between groups.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": "p045_l05",
+    "alias": "GroupHomomorphism",
+    "mathlib": [
+      "MonoidHom"
+    ],
+    "status": "referenced"
+  },
+  {
+    "id": "p045_l05_bridge",
+    "kind": "claim",
+    "pdf": [
+      45,
+      45
+    ],
+    "printed": [
+      "33",
+      "33"
+    ],
+    "lines": [
+      5,
+      10
+    ],
+    "summary": "Derive the unital condition from multiplication preservation without bundling the unit law first.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Derive the unital condition from multiplication preservation without bundling the unit law first."
+  },
+  {
+    "id": "p045_l11",
+    "kind": "example",
+    "pdf": [
+      45,
+      45
+    ],
+    "printed": [
+      "33",
+      "33"
+    ],
+    "lines": [
+      11,
+      14
+    ],
+    "summary": "Homomorphisms: commutative power map.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p045_l11: homomorphisms: commutative power map. The example still needs its construction and verification."
+  },
+  {
+    "id": "p045_l15",
+    "kind": "example",
+    "pdf": [
+      45,
+      45
+    ],
+    "printed": [
+      "33",
+      "33"
+    ],
+    "lines": [
+      15,
+      18
+    ],
+    "summary": "Homomorphisms: second multiplicative map.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p045_l15: homomorphisms: second multiplicative map. The example still needs its construction and verification."
+  },
+  {
+    "id": "p045_l19",
+    "kind": "example",
+    "pdf": [
+      45,
+      45
+    ],
+    "printed": [
+      "33",
+      "33"
+    ],
+    "lines": [
+      19,
+      22
+    ],
+    "summary": "Homomorphisms: third multiplicative map.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p045_l19: homomorphisms: third multiplicative map. The example still needs its construction and verification."
+  },
+  {
+    "id": "p046_l04",
+    "kind": "claim",
+    "pdf": [
+      46,
+      46
+    ],
+    "printed": [
+      "34",
+      "34"
+    ],
+    "lines": [
+      4,
+      6
+    ],
+    "summary": "The image of the identity is the identity.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": "p046_l04",
+    "alias": "HomPreservesUnit",
+    "mathlib": [
+      "map_one"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p046_l09",
+    "kind": "claim",
+    "pdf": [
+      46,
+      46
+    ],
+    "printed": [
+      "34",
+      "34"
+    ],
+    "lines": [
+      9,
+      12
+    ],
+    "summary": "A homomorphism commutes with inversion.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": "p046_l09",
+    "alias": "HomPreservesInverse",
+    "mathlib": [
+      "map_inv"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p046_l39",
+    "kind": "example",
+    "pdf": [
+      46,
+      46
+    ],
+    "printed": [
+      "34",
+      "34"
+    ],
+    "lines": [
+      39,
+      41
+    ],
+    "summary": "Homomorphisms: conjugation by an element.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p046_l39: homomorphisms: conjugation by an element. The example still needs its construction and verification."
+  },
+  {
+    "id": "p048_l04",
+    "kind": "example",
+    "pdf": [
+      48,
+      48
+    ],
+    "printed": [
+      "36",
+      "36"
+    ],
+    "lines": [
+      4,
+      6
+    ],
+    "summary": "Homomorphisms: exponential.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p048_l04: homomorphisms: exponential. The example still needs its construction and verification."
+  },
+  {
+    "id": "p048_l07",
+    "kind": "example",
+    "pdf": [
+      48,
+      48
+    ],
+    "printed": [
+      "36",
+      "36"
+    ],
+    "lines": [
+      7,
+      12
+    ],
+    "summary": "Homomorphisms: abelian homomorphism.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p048_l07: homomorphisms: abelian homomorphism. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter02_theorem_3_1",
+    "kind": "theorem",
+    "pdf": [
+      48,
+      48
+    ],
+    "printed": [
+      "36",
+      "36"
+    ],
+    "lines": [
+      25,
+      30
+    ],
+    "summary": "A trivial kernel gives isomorphism onto the image, and onto the codomain if surjective.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": "theorem_3_1",
+    "alias": "TrivialKernel",
+    "mathlib": [
+      "MonoidHom.ker_eq_bot_iff",
+      "MonoidHom.rangeRestrict_surjective",
+      "MulEquiv.ofBijective"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p049_l06",
+    "kind": "example",
+    "pdf": [
+      49,
+      49
+    ],
+    "printed": [
+      "37",
+      "37"
+    ],
+    "lines": [
+      6,
+      8
+    ],
+    "summary": "Homomorphisms: left translation.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p049_l06: homomorphisms: left translation. The example still needs its construction and verification."
+  },
+  {
+    "id": "p049_l32",
+    "kind": "example",
+    "pdf": [
+      49,
+      49
+    ],
+    "printed": [
+      "37",
+      "37"
+    ],
+    "lines": [
+      32,
+      35
+    ],
+    "summary": "Homomorphisms: conjugation action.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p049_l32: homomorphisms: conjugation action. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter02_theorem_3_2",
+    "kind": "theorem",
+    "pdf": [
+      50,
+      50
+    ],
+    "printed": [
+      "38",
+      "38"
+    ],
+    "lines": [
+      27,
+      33
+    ],
+    "summary": "Homomorphisms: direct-sum decomposition.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 3 2: homomorphisms: direct-sum decomposition. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "p050_l34",
+    "kind": "example",
+    "pdf": [
+      50,
+      50
+    ],
+    "printed": [
+      "38",
+      "38"
+    ],
+    "lines": [
+      34,
+      37
+    ],
+    "summary": "Homomorphisms: homomorphisms as a group.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p050_l34: homomorphisms: homomorphisms as a group. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter02_exercise_3_1",
+    "kind": "exercise",
+    "pdf": [
+      51,
+      51
+    ],
+    "printed": [
+      "39",
+      "39"
+    ],
+    "lines": [
+      25,
+      28
+    ],
+    "summary": "Homomorphisms: real multiplicative group.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 1: homomorphisms: real multiplicative group. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_3_2",
+    "kind": "exercise",
+    "pdf": [
+      51,
+      51
+    ],
+    "printed": [
+      "39",
+      "39"
+    ],
+    "lines": [
+      29,
+      32
+    ],
+    "summary": "Homomorphisms: complex multiplicative group.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 2: homomorphisms: complex multiplicative group. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_3_3",
+    "kind": "exercise",
+    "pdf": [
+      51,
+      51
+    ],
+    "printed": [
+      "39",
+      "39"
+    ],
+    "lines": [
+      33,
+      33
+    ],
+    "summary": "Homomorphisms: automorphisms inside permutations.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 3: homomorphisms: automorphisms inside permutations. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_3_4_a",
+    "kind": "exercise",
+    "pdf": [
+      52,
+      52
+    ],
+    "printed": [
+      "40",
+      "40"
+    ],
+    "lines": [
+      6,
+      6
+    ],
+    "summary": "Homomorphisms: inner automorphisms (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 4 a: homomorphisms: inner automorphisms (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_3_4_b",
+    "kind": "exercise",
+    "pdf": [
+      52,
+      52
+    ],
+    "printed": [
+      "40",
+      "40"
+    ],
+    "lines": [
+      7,
+      7
+    ],
+    "summary": "Homomorphisms: inner automorphisms (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 4 b: homomorphisms: inner automorphisms (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_3_5",
+    "kind": "exercise",
+    "pdf": [
+      52,
+      52
+    ],
+    "printed": [
+      "40",
+      "40"
+    ],
+    "lines": [
+      8,
+      11
+    ],
+    "summary": "Homomorphisms: compose conjugations.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 5: homomorphisms: compose conjugations. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_3_6",
+    "kind": "exercise",
+    "pdf": [
+      52,
+      52
+    ],
+    "printed": [
+      "40",
+      "40"
+    ],
+    "lines": [
+      12,
+      12
+    ],
+    "summary": "Homomorphisms: inversion and commutativity.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 6: homomorphisms: inversion and commutativity. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_3_7_a",
+    "kind": "exercise",
+    "pdf": [
+      52,
+      52
+    ],
+    "printed": [
+      "40",
+      "40"
+    ],
+    "lines": [
+      13,
+      15
+    ],
+    "summary": "Homomorphisms: stabilizers in a permutation group (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 7 a: homomorphisms: stabilizers in a permutation group (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_3_7_b",
+    "kind": "exercise",
+    "pdf": [
+      52,
+      52
+    ],
+    "printed": [
+      "40",
+      "40"
+    ],
+    "lines": [
+      16,
+      17
+    ],
+    "summary": "Homomorphisms: stabilizers in a permutation group (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 7 b: homomorphisms: stabilizers in a permutation group (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_3_7_c",
+    "kind": "exercise",
+    "pdf": [
+      52,
+      52
+    ],
+    "printed": [
+      "40",
+      "40"
+    ],
+    "lines": [
+      18,
+      18
+    ],
+    "summary": "Homomorphisms: stabilizers in a permutation group (part c).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 7 c: homomorphisms: stabilizers in a permutation group (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_3_8",
+    "kind": "exercise",
+    "pdf": [
+      52,
+      52
+    ],
+    "printed": [
+      "40",
+      "40"
+    ],
+    "lines": [
+      19,
+      20
+    ],
+    "summary": "Exhibit the inverse image as a subgroup with exactly the stated carrier.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": "exercise_3_8",
+    "alias": "PreimageSubgroup",
+    "mathlib": [
+      "Subgroup.comap"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter02_exercise_3_9",
+    "kind": "exercise",
+    "pdf": [
+      52,
+      52
+    ],
+    "printed": [
+      "40",
+      "40"
+    ],
+    "lines": [
+      22,
+      25
+    ],
+    "summary": "Homomorphisms: agreement on generators.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 9: homomorphisms: agreement on generators. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_3_10",
+    "kind": "exercise",
+    "pdf": [
+      52,
+      52
+    ],
+    "printed": [
+      "40",
+      "40"
+    ],
+    "lines": [
+      26,
+      29
+    ],
+    "summary": "Order of an element is invariant under isomorphism.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": "exercise_3_10",
+    "alias": "IsomorphismPreservesPeriod",
+    "mathlib": [
+      "orderOf_injective"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter02_exercise_3_11",
+    "kind": "exercise",
+    "pdf": [
+      52,
+      52
+    ],
+    "printed": [
+      "40",
+      "40"
+    ],
+    "lines": [
+      30,
+      32
+    ],
+    "summary": "Homomorphisms: image of a cyclic group.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 11: homomorphisms: image of a cyclic group. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_3_12",
+    "kind": "exercise",
+    "pdf": [
+      52,
+      52
+    ],
+    "printed": [
+      "40",
+      "40"
+    ],
+    "lines": [
+      33,
+      34
+    ],
+    "summary": "Homomorphisms: power homomorphisms.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 12: homomorphisms: power homomorphisms. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_3_13",
+    "kind": "exercise",
+    "pdf": [
+      52,
+      52
+    ],
+    "printed": [
+      "40",
+      "40"
+    ],
+    "lines": [
+      35,
+      39
+    ],
+    "summary": "Homomorphisms: additive decompositions.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 13: homomorphisms: additive decompositions. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_3_14_a",
+    "kind": "exercise",
+    "pdf": [
+      52,
+      52
+    ],
+    "printed": [
+      "40",
+      "40"
+    ],
+    "lines": [
+      40,
+      40
+    ],
+    "summary": "Homomorphisms: direct sum criterion (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 14 a: homomorphisms: direct sum criterion (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_3_14_b",
+    "kind": "exercise",
+    "pdf": [
+      52,
+      52
+    ],
+    "printed": [
+      "40",
+      "40"
+    ],
+    "lines": [
+      41,
+      48
+    ],
+    "summary": "Homomorphisms: direct sum criterion (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 14 b: homomorphisms: direct sum criterion (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_3_15",
+    "kind": "exercise",
+    "pdf": [
+      52,
+      53
+    ],
+    "printed": [
+      "40",
+      "41"
+    ],
+    "lines": [
+      49,
+      3
+    ],
+    "summary": "Homomorphisms: abelian group maps.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 15: homomorphisms: abelian group maps. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_3_16_a",
+    "kind": "exercise",
+    "pdf": [
+      53,
+      53
+    ],
+    "printed": [
+      "41",
+      "41"
+    ],
+    "lines": [
+      5,
+      5
+    ],
+    "summary": "Homomorphisms: finite abelian orders (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 16 a: homomorphisms: finite abelian orders (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_3_16_b",
+    "kind": "exercise",
+    "pdf": [
+      53,
+      53
+    ],
+    "printed": [
+      "41",
+      "41"
+    ],
+    "lines": [
+      6,
+      7
+    ],
+    "summary": "Homomorphisms: finite abelian orders (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 16 b: homomorphisms: finite abelian orders (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_3_17",
+    "kind": "exercise",
+    "pdf": [
+      53,
+      53
+    ],
+    "printed": [
+      "41",
+      "41"
+    ],
+    "lines": [
+      8,
+      12
+    ],
+    "summary": "Homomorphisms: finite group with restricted subgroups.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 3 17: homomorphisms: finite group with restricted subgroups. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p053_l24",
+    "kind": "example",
+    "pdf": [
+      53,
+      53
+    ],
+    "printed": [
+      "41",
+      "41"
+    ],
+    "lines": [
+      24,
+      27
+    ],
+    "summary": "Cosets and normality: translated subgroup.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p053_l24: cosets and normality: translated subgroup. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter02_theorem_4_1",
+    "kind": "theorem",
+    "pdf": [
+      53,
+      53
+    ],
+    "printed": [
+      "41",
+      "41"
+    ],
+    "lines": [
+      36,
+      37
+    ],
+    "summary": "Cosets and normality: coset dichotomy.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 4 1: cosets and normality: coset dichotomy. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter02_theorem_4_2",
+    "kind": "theorem",
+    "pdf": [
+      54,
+      54
+    ],
+    "printed": [
+      "42",
+      "42"
+    ],
+    "lines": [
+      29,
+      31
+    ],
+    "summary": "Cosets and normality: size of a coset.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 4 2: cosets and normality: size of a coset. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter02_theorem_4_3",
+    "kind": "theorem",
+    "pdf": [
+      55,
+      55
+    ],
+    "printed": [
+      "43",
+      "43"
+    ],
+    "lines": [
+      16,
+      22
+    ],
+    "summary": "Order equals index times subgroup order, with divisibilities and the tower formula.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": "theorem_4_3",
+    "alias": "LagrangeAndIndices",
+    "mathlib": [
+      "Subgroup.card_mul_index",
+      "Subgroup.card_subgroup_dvd_card",
+      "orderOf_dvd_natCard",
+      "Subgroup.relIndex_mul_index"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "p055_l36",
+    "kind": "example",
+    "pdf": [
+      55,
+      55
+    ],
+    "printed": [
+      "43",
+      "43"
+    ],
+    "lines": [
+      36,
+      38
+    ],
+    "summary": "Cosets and normality: symmetric group.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p055_l36: cosets and normality: symmetric group. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter02_theorem_4_4",
+    "kind": "theorem",
+    "pdf": [
+      56,
+      56
+    ],
+    "printed": [
+      "44",
+      "44"
+    ],
+    "lines": [
+      22,
+      27
+    ],
+    "summary": "Cosets and normality: fibers as cosets.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 4 4: cosets and normality: fibers as cosets. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter02_theorem_4_5",
+    "kind": "theorem",
+    "pdf": [
+      57,
+      57
+    ],
+    "printed": [
+      "45",
+      "45"
+    ],
+    "lines": [
+      26,
+      30
+    ],
+    "summary": "Cosets and normality: criterion for a quotient group.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 4 5: cosets and normality: criterion for a quotient group. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter02_corollary_4_6",
+    "kind": "corollary",
+    "pdf": [
+      58,
+      58
+    ],
+    "printed": [
+      "46",
+      "46"
+    ],
+    "lines": [
+      4,
+      9
+    ],
+    "summary": "Cosets and normality: kernel of quotient projection.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Corollary 4 6: cosets and normality: kernel of quotient projection. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter02_corollary_4_7",
+    "kind": "corollary",
+    "pdf": [
+      58,
+      58
+    ],
+    "printed": [
+      "46",
+      "46"
+    ],
+    "lines": [
+      28,
+      32
+    ],
+    "summary": "Cosets and normality: first isomorphism theorem.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Corollary 4 7: cosets and normality: first isomorphism theorem. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "p059_l22",
+    "kind": "example",
+    "pdf": [
+      59,
+      59
+    ],
+    "printed": [
+      "47",
+      "47"
+    ],
+    "lines": [
+      22,
+      23
+    ],
+    "summary": "Cosets and normality: integer lattice quotient.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p059_l22: cosets and normality: integer lattice quotient. The example still needs its construction and verification."
+  },
+  {
+    "id": "p059_l34",
+    "kind": "example",
+    "pdf": [
+      59,
+      59
+    ],
+    "printed": [
+      "47",
+      "47"
+    ],
+    "lines": [
+      34,
+      35
+    ],
+    "summary": "Cosets and normality: complex units quotient.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p059_l34: cosets and normality: complex units quotient. The example still needs its construction and verification."
+  },
+  {
+    "id": "p060_l14",
+    "kind": "example",
+    "pdf": [
+      60,
+      60
+    ],
+    "printed": [
+      "48",
+      "48"
+    ],
+    "lines": [
+      14,
+      16
+    ],
+    "summary": "Cosets and normality: finite index.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p060_l14: cosets and normality: finite index. The example still needs its construction and verification."
+  },
+  {
+    "id": "p060_l32",
+    "kind": "example",
+    "pdf": [
+      60,
+      60
+    ],
+    "printed": [
+      "48",
+      "48"
+    ],
+    "lines": [
+      32,
+      36
+    ],
+    "summary": "Cosets and normality: integer quotient.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p060_l32: cosets and normality: integer quotient. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter02_theorem_4_8",
+    "kind": "theorem",
+    "pdf": [
+      61,
+      61
+    ],
+    "printed": [
+      "49",
+      "49"
+    ],
+    "lines": [
+      6,
+      18
+    ],
+    "summary": "Cosets and normality: quotient by a pulled-back subgroup.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 4 8: cosets and normality: quotient by a pulled-back subgroup. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter02_theorem_4_9",
+    "kind": "theorem",
+    "pdf": [
+      61,
+      61
+    ],
+    "printed": [
+      "49",
+      "49"
+    ],
+    "lines": [
+      19,
+      29
+    ],
+    "summary": "Cosets and normality: second isomorphism theorem.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 4 9: cosets and normality: second isomorphism theorem. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter02_theorem_4_10",
+    "kind": "theorem",
+    "pdf": [
+      62,
+      62
+    ],
+    "printed": [
+      "50",
+      "50"
+    ],
+    "lines": [
+      6,
+      7
+    ],
+    "summary": "Cosets and normality: solvability and normal series.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 4 10: cosets and normality: solvability and normal series. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter02_exercise_4_1",
+    "kind": "exercise",
+    "pdf": [
+      63,
+      63
+    ],
+    "printed": [
+      "51",
+      "51"
+    ],
+    "lines": [
+      17,
+      18
+    ],
+    "summary": "Cosets and normality: coset test.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 1: cosets and normality: coset test. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_2_a",
+    "kind": "exercise",
+    "pdf": [
+      63,
+      63
+    ],
+    "printed": [
+      "51",
+      "51"
+    ],
+    "lines": [
+      20,
+      21
+    ],
+    "summary": "Cosets and normality: fibers of a homomorphism (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 2 a: cosets and normality: fibers of a homomorphism (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_2_b",
+    "kind": "exercise",
+    "pdf": [
+      63,
+      63
+    ],
+    "printed": [
+      "51",
+      "51"
+    ],
+    "lines": [
+      22,
+      24
+    ],
+    "summary": "Cosets and normality: fibers of a homomorphism (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 2 b: cosets and normality: fibers of a homomorphism (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_3",
+    "kind": "exercise",
+    "pdf": [
+      63,
+      64
+    ],
+    "printed": [
+      "51",
+      "52"
+    ],
+    "lines": [
+      25,
+      3
+    ],
+    "summary": "Cosets and normality: index formula without finiteness of ambient group.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 3: cosets and normality: index formula without finiteness of ambient group. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_4",
+    "kind": "exercise",
+    "pdf": [
+      64,
+      64
+    ],
+    "printed": [
+      "52",
+      "52"
+    ],
+    "lines": [
+      4,
+      6
+    ],
+    "summary": "Cosets and normality: prime index.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 4: cosets and normality: prime index. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_5",
+    "kind": "exercise",
+    "pdf": [
+      64,
+      64
+    ],
+    "printed": [
+      "52",
+      "52"
+    ],
+    "lines": [
+      7,
+      8
+    ],
+    "summary": "Cosets and normality: inner automorphisms.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 5: cosets and normality: inner automorphisms. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_6",
+    "kind": "exercise",
+    "pdf": [
+      64,
+      64
+    ],
+    "printed": [
+      "52",
+      "52"
+    ],
+    "lines": [
+      9,
+      9
+    ],
+    "summary": "Cosets and normality: intersection of normal subgroups.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 6: cosets and normality: intersection of normal subgroups. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_7_a",
+    "kind": "exercise",
+    "pdf": [
+      64,
+      64
+    ],
+    "printed": [
+      "52",
+      "52"
+    ],
+    "lines": [
+      13,
+      13
+    ],
+    "summary": "Cosets and normality: inverse image of normal subgroup (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 7 a: cosets and normality: inverse image of normal subgroup (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_7_b",
+    "kind": "exercise",
+    "pdf": [
+      64,
+      64
+    ],
+    "printed": [
+      "52",
+      "52"
+    ],
+    "lines": [
+      14,
+      14
+    ],
+    "summary": "Cosets and normality: inverse image of normal subgroup (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 7 b: cosets and normality: inverse image of normal subgroup (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_8",
+    "kind": "exercise",
+    "pdf": [
+      64,
+      64
+    ],
+    "printed": [
+      "52",
+      "52"
+    ],
+    "lines": [
+      15,
+      17
+    ],
+    "summary": "Cosets and normality: surjection and normality.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 8: cosets and normality: surjection and normality. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_9",
+    "kind": "exercise",
+    "pdf": [
+      64,
+      64
+    ],
+    "printed": [
+      "52",
+      "52"
+    ],
+    "lines": [
+      18,
+      18
+    ],
+    "summary": "Cosets and normality: second isomorphism theorem.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 9: cosets and normality: second isomorphism theorem. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_10",
+    "kind": "exercise",
+    "pdf": [
+      64,
+      64
+    ],
+    "printed": [
+      "52",
+      "52"
+    ],
+    "lines": [
+      19,
+      22
+    ],
+    "summary": "Cosets and normality: center.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 10: cosets and normality: center. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_11",
+    "kind": "exercise",
+    "pdf": [
+      64,
+      64
+    ],
+    "printed": [
+      "52",
+      "52"
+    ],
+    "lines": [
+      23,
+      25
+    ],
+    "summary": "Cosets and normality: normalizer.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 11: cosets and normality: normalizer. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_12_a",
+    "kind": "exercise",
+    "pdf": [
+      64,
+      64
+    ],
+    "printed": [
+      "52",
+      "52"
+    ],
+    "lines": [
+      26,
+      28
+    ],
+    "summary": "Cosets and normality: affine transformations (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 12 a: cosets and normality: affine transformations (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_12_b",
+    "kind": "exercise",
+    "pdf": [
+      64,
+      64
+    ],
+    "printed": [
+      "52",
+      "52"
+    ],
+    "lines": [
+      29,
+      30
+    ],
+    "summary": "Cosets and normality: affine transformations (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 12 b: cosets and normality: affine transformations (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_13",
+    "kind": "exercise",
+    "pdf": [
+      64,
+      64
+    ],
+    "printed": [
+      "52",
+      "52"
+    ],
+    "lines": [
+      31,
+      32
+    ],
+    "summary": "Cosets and normality: integer lattice quotient.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 13: cosets and normality: integer lattice quotient. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_14",
+    "kind": "exercise",
+    "pdf": [
+      64,
+      64
+    ],
+    "printed": [
+      "52",
+      "52"
+    ],
+    "lines": [
+      33,
+      38
+    ],
+    "summary": "Cosets and normality: period lattice.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 14: cosets and normality: period lattice. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_15",
+    "kind": "exercise",
+    "pdf": [
+      64,
+      64
+    ],
+    "printed": [
+      "52",
+      "52"
+    ],
+    "lines": [
+      39,
+      41
+    ],
+    "summary": "Cosets and normality: canonical real coset representative.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 15: cosets and normality: canonical real coset representative. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_16",
+    "kind": "exercise",
+    "pdf": [
+      64,
+      65
+    ],
+    "printed": [
+      "52",
+      "53"
+    ],
+    "lines": [
+      42,
+      3
+    ],
+    "summary": "Cosets and normality: complex ray representative.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 16: cosets and normality: complex ray representative. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_17_a",
+    "kind": "exercise",
+    "pdf": [
+      65,
+      65
+    ],
+    "printed": [
+      "53",
+      "53"
+    ],
+    "lines": [
+      6,
+      6
+    ],
+    "summary": "Cosets and normality: generating families (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 17 a: cosets and normality: generating families (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_17_b",
+    "kind": "exercise",
+    "pdf": [
+      65,
+      65
+    ],
+    "printed": [
+      "53",
+      "53"
+    ],
+    "lines": [
+      7,
+      8
+    ],
+    "summary": "Cosets and normality: generating families (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 17 b: cosets and normality: generating families (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_17_c",
+    "kind": "exercise",
+    "pdf": [
+      65,
+      65
+    ],
+    "printed": [
+      "53",
+      "53"
+    ],
+    "lines": [
+      9,
+      12
+    ],
+    "summary": "Cosets and normality: generating families (part c).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 17 c: cosets and normality: generating families (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_18",
+    "kind": "exercise",
+    "pdf": [
+      65,
+      65
+    ],
+    "printed": [
+      "53",
+      "53"
+    ],
+    "lines": [
+      13,
+      14
+    ],
+    "summary": "Cosets and normality: order-eight quotient.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 18: cosets and normality: order-eight quotient. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_19",
+    "kind": "exercise",
+    "pdf": [
+      65,
+      65
+    ],
+    "printed": [
+      "53",
+      "53"
+    ],
+    "lines": [
+      15,
+      17
+    ],
+    "summary": "Cosets and normality: quaternion quotient.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 19: cosets and normality: quaternion quotient. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_20",
+    "kind": "exercise",
+    "pdf": [
+      65,
+      65
+    ],
+    "printed": [
+      "53",
+      "53"
+    ],
+    "lines": [
+      18,
+      21
+    ],
+    "summary": "Cosets and normality: order-twelve quotient.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 20: cosets and normality: order-twelve quotient. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_21_a",
+    "kind": "exercise",
+    "pdf": [
+      65,
+      65
+    ],
+    "printed": [
+      "53",
+      "53"
+    ],
+    "lines": [
+      22,
+      23
+    ],
+    "summary": "Cosets and normality: commutative quotient (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 21 a: cosets and normality: commutative quotient (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_21_b",
+    "kind": "exercise",
+    "pdf": [
+      65,
+      65
+    ],
+    "printed": [
+      "53",
+      "53"
+    ],
+    "lines": [
+      24,
+      32
+    ],
+    "summary": "Cosets and normality: commutative quotient (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 21 b: cosets and normality: commutative quotient (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_22_a",
+    "kind": "exercise",
+    "pdf": [
+      65,
+      65
+    ],
+    "printed": [
+      "53",
+      "53"
+    ],
+    "lines": [
+      33,
+      33
+    ],
+    "summary": "Cosets and normality: commutator subgroup (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 22 a: cosets and normality: commutator subgroup (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_22_b",
+    "kind": "exercise",
+    "pdf": [
+      65,
+      65
+    ],
+    "printed": [
+      "53",
+      "53"
+    ],
+    "lines": [
+      34,
+      34
+    ],
+    "summary": "Cosets and normality: commutator subgroup (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 22 b: cosets and normality: commutator subgroup (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_23",
+    "kind": "exercise",
+    "pdf": [
+      65,
+      65
+    ],
+    "printed": [
+      "53",
+      "53"
+    ],
+    "lines": [
+      35,
+      36
+    ],
+    "summary": "Cosets and normality: product with a normal subgroup.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 23: cosets and normality: product with a normal subgroup. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_24_a",
+    "kind": "exercise",
+    "pdf": [
+      65,
+      65
+    ],
+    "printed": [
+      "53",
+      "53"
+    ],
+    "lines": [
+      37,
+      37
+    ],
+    "summary": "Cosets and normality: solvable subgroups and quotients (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 24 a: cosets and normality: solvable subgroups and quotients (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_24_b",
+    "kind": "exercise",
+    "pdf": [
+      65,
+      65
+    ],
+    "printed": [
+      "53",
+      "53"
+    ],
+    "lines": [
+      38,
+      39
+    ],
+    "summary": "Cosets and normality: solvable subgroups and quotients (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 24 b: cosets and normality: solvable subgroups and quotients (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_25_a",
+    "kind": "exercise",
+    "pdf": [
+      65,
+      65
+    ],
+    "printed": [
+      "53",
+      "53"
+    ],
+    "lines": [
+      40,
+      40
+    ],
+    "summary": "Cosets and normality: simple abelian groups (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 25 a: cosets and normality: simple abelian groups (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_25_b",
+    "kind": "exercise",
+    "pdf": [
+      65,
+      65
+    ],
+    "printed": [
+      "53",
+      "53"
+    ],
+    "lines": [
+      41,
+      45
+    ],
+    "summary": "Cosets and normality: simple abelian groups (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 25 b: cosets and normality: simple abelian groups (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_26",
+    "kind": "exercise",
+    "pdf": [
+      65,
+      66
+    ],
+    "printed": [
+      "53",
+      "54"
+    ],
+    "lines": [
+      46,
+      3
+    ],
+    "summary": "Cosets and normality: subgroups ordered by inclusion.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 26: cosets and normality: subgroups ordered by inclusion. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_27",
+    "kind": "exercise",
+    "pdf": [
+      66,
+      66
+    ],
+    "printed": [
+      "54",
+      "54"
+    ],
+    "lines": [
+      4,
+      10
+    ],
+    "summary": "Cosets and normality: subgroup intersections.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 27: cosets and normality: subgroup intersections. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_28",
+    "kind": "exercise",
+    "pdf": [
+      66,
+      66
+    ],
+    "printed": [
+      "54",
+      "54"
+    ],
+    "lines": [
+      11,
+      15
+    ],
+    "summary": "Cosets and normality: subgroups above a fixed one.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 28: cosets and normality: subgroups above a fixed one. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_29_a",
+    "kind": "exercise",
+    "pdf": [
+      66,
+      66
+    ],
+    "printed": [
+      "54",
+      "54"
+    ],
+    "lines": [
+      21,
+      21
+    ],
+    "summary": "Cosets and normality: finite-index core (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 29 a: cosets and normality: finite-index core (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_29_b",
+    "kind": "exercise",
+    "pdf": [
+      66,
+      66
+    ],
+    "printed": [
+      "54",
+      "54"
+    ],
+    "lines": [
+      22,
+      22
+    ],
+    "summary": "Cosets and normality: finite-index core (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 29 b: cosets and normality: finite-index core (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_29_c",
+    "kind": "exercise",
+    "pdf": [
+      66,
+      66
+    ],
+    "printed": [
+      "54",
+      "54"
+    ],
+    "lines": [
+      23,
+      25
+    ],
+    "summary": "Cosets and normality: finite-index core (part c).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 29 c: cosets and normality: finite-index core (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_30",
+    "kind": "exercise",
+    "pdf": [
+      66,
+      66
+    ],
+    "printed": [
+      "54",
+      "54"
+    ],
+    "lines": [
+      26,
+      33
+    ],
+    "summary": "Cosets and normality: smallest prime index.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 30: cosets and normality: smallest prime index. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_4_31",
+    "kind": "exercise",
+    "pdf": [
+      66,
+      67
+    ],
+    "printed": [
+      "54",
+      "55"
+    ],
+    "lines": [
+      34,
+      10
+    ],
+    "summary": "Cosets and normality: two subgroup indices.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 4 31: cosets and normality: two subgroup indices. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_theorem_5_1",
+    "kind": "theorem",
+    "pdf": [
+      67,
+      67
+    ],
+    "printed": [
+      "55",
+      "55"
+    ],
+    "lines": [
+      21,
+      27
+    ],
+    "summary": "Cyclic groups: cyclic groups of equal order.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 5 1: cyclic groups: cyclic groups of equal order. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter02_theorem_5_2",
+    "kind": "theorem",
+    "pdf": [
+      68,
+      68
+    ],
+    "printed": [
+      "56",
+      "56"
+    ],
+    "lines": [
+      10,
+      22
+    ],
+    "summary": "Cyclic groups: maps on generators.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 5 2: cyclic groups: maps on generators. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter02_theorem_5_3",
+    "kind": "theorem",
+    "pdf": [
+      68,
+      68
+    ],
+    "printed": [
+      "56",
+      "56"
+    ],
+    "lines": [
+      34,
+      35
+    ],
+    "summary": "Cyclic groups: subgroups of cyclic groups.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 5 3: cyclic groups: subgroups of cyclic groups. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter02_theorem_5_4",
+    "kind": "theorem",
+    "pdf": [
+      69,
+      69
+    ],
+    "printed": [
+      "57",
+      "57"
+    ],
+    "lines": [
+      17,
+      20
+    ],
+    "summary": "Cyclic groups: divisors of cyclic group orders.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 5 4: cyclic groups: divisors of cyclic group orders. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter02_exercise_5_1_a",
+    "kind": "exercise",
+    "pdf": [
+      69,
+      69
+    ],
+    "printed": [
+      "57",
+      "57"
+    ],
+    "lines": [
+      23,
+      26
+    ],
+    "summary": "Cyclic groups: classification in order four (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 1 a: cyclic groups: classification in order four (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_5_1_b",
+    "kind": "exercise",
+    "pdf": [
+      69,
+      69
+    ],
+    "printed": [
+      "57",
+      "57"
+    ],
+    "lines": [
+      27,
+      27
+    ],
+    "summary": "Cyclic groups: classification in order four (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 1 b: cyclic groups: classification in order four (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_5_2",
+    "kind": "exercise",
+    "pdf": [
+      69,
+      69
+    ],
+    "printed": [
+      "57",
+      "57"
+    ],
+    "lines": [
+      28,
+      28
+    ],
+    "summary": "Every group of prime order is cyclic.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": "exercise_5_2",
+    "alias": "PrimeOrderCyclic",
+    "mathlib": [
+      "isCyclic_of_prime_card"
+    ],
+    "status": "implemented"
+  },
+  {
+    "id": "chapter02_exercise_5_3_a",
+    "kind": "exercise",
+    "pdf": [
+      69,
+      69
+    ],
+    "printed": [
+      "57",
+      "57"
+    ],
+    "lines": [
+      33,
+      33
+    ],
+    "summary": "Cyclic groups: orders of powers (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 3 a: cyclic groups: orders of powers (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_5_3_b",
+    "kind": "exercise",
+    "pdf": [
+      69,
+      69
+    ],
+    "printed": [
+      "57",
+      "57"
+    ],
+    "lines": [
+      34,
+      34
+    ],
+    "summary": "Cyclic groups: orders of powers (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 3 b: cyclic groups: orders of powers (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_5_4",
+    "kind": "exercise",
+    "pdf": [
+      69,
+      69
+    ],
+    "printed": [
+      "57",
+      "57"
+    ],
+    "lines": [
+      35,
+      36
+    ],
+    "summary": "Cyclic groups: prime order generators.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 4: cyclic groups: prime order generators. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_5_5",
+    "kind": "exercise",
+    "pdf": [
+      69,
+      69
+    ],
+    "printed": [
+      "57",
+      "57"
+    ],
+    "lines": [
+      37,
+      41
+    ],
+    "summary": "Cyclic groups: isomorphisms of cyclic groups.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 5: cyclic groups: isomorphisms of cyclic groups. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_5_6",
+    "kind": "exercise",
+    "pdf": [
+      69,
+      69
+    ],
+    "printed": [
+      "57",
+      "57"
+    ],
+    "lines": [
+      42,
+      44
+    ],
+    "summary": "Cyclic groups: order-eight subgroup.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 6: cyclic groups: order-eight subgroup. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_5_7",
+    "kind": "exercise",
+    "pdf": [
+      69,
+      69
+    ],
+    "printed": [
+      "57",
+      "57"
+    ],
+    "lines": [
+      45,
+      46
+    ],
+    "summary": "Cyclic groups: order-twelve subgroup.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 7: cyclic groups: order-twelve subgroup. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_5_8",
+    "kind": "exercise",
+    "pdf": [
+      69,
+      69
+    ],
+    "printed": [
+      "57",
+      "57"
+    ],
+    "lines": [
+      47,
+      48
+    ],
+    "summary": "Cyclic groups: cyclic quotient by center.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 8: cyclic groups: cyclic quotient by center. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_5_9",
+    "kind": "exercise",
+    "pdf": [
+      69,
+      70
+    ],
+    "printed": [
+      "57",
+      "58"
+    ],
+    "lines": [
+      49,
+      3
+    ],
+    "summary": "Cyclic groups: finite subgroup constraints.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 9: cyclic groups: finite subgroup constraints. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_5_10_a",
+    "kind": "exercise",
+    "pdf": [
+      70,
+      70
+    ],
+    "printed": [
+      "58",
+      "58"
+    ],
+    "lines": [
+      6,
+      6
+    ],
+    "summary": "Cyclic groups: dihedral example (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 10 a: cyclic groups: dihedral example (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_5_10_b",
+    "kind": "exercise",
+    "pdf": [
+      70,
+      70
+    ],
+    "printed": [
+      "58",
+      "58"
+    ],
+    "lines": [
+      7,
+      7
+    ],
+    "summary": "Cyclic groups: dihedral example (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 10 b: cyclic groups: dihedral example (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_5_11_a",
+    "kind": "exercise",
+    "pdf": [
+      70,
+      70
+    ],
+    "printed": [
+      "58",
+      "58"
+    ],
+    "lines": [
+      9,
+      10
+    ],
+    "summary": "Cyclic groups: quaternion example (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 11 a: cyclic groups: quaternion example (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_5_11_b",
+    "kind": "exercise",
+    "pdf": [
+      70,
+      70
+    ],
+    "printed": [
+      "58",
+      "58"
+    ],
+    "lines": [
+      11,
+      11
+    ],
+    "summary": "Cyclic groups: quaternion example (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 11 b: cyclic groups: quaternion example (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_5_12_a",
+    "kind": "exercise",
+    "pdf": [
+      70,
+      70
+    ],
+    "printed": [
+      "58",
+      "58"
+    ],
+    "lines": [
+      12,
+      16
+    ],
+    "summary": "Cyclic groups: two normal factors (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 12 a: cyclic groups: two normal factors (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_5_12_b",
+    "kind": "exercise",
+    "pdf": [
+      70,
+      70
+    ],
+    "printed": [
+      "58",
+      "58"
+    ],
+    "lines": [
+      17,
+      21
+    ],
+    "summary": "Cyclic groups: two normal factors (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 12 b: cyclic groups: two normal factors (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_5_13",
+    "kind": "exercise",
+    "pdf": [
+      70,
+      70
+    ],
+    "printed": [
+      "58",
+      "58"
+    ],
+    "lines": [
+      22,
+      24
+    ],
+    "summary": "Cyclic groups: normal subgroup orders.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 13: cyclic groups: normal subgroup orders. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_5_14",
+    "kind": "exercise",
+    "pdf": [
+      70,
+      70
+    ],
+    "printed": [
+      "58",
+      "58"
+    ],
+    "lines": [
+      25,
+      27
+    ],
+    "summary": "Cyclic groups: normal subgroup quotient.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 14: cyclic groups: normal subgroup quotient. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_5_15_a",
+    "kind": "exercise",
+    "pdf": [
+      70,
+      70
+    ],
+    "printed": [
+      "58",
+      "58"
+    ],
+    "lines": [
+      30,
+      31
+    ],
+    "summary": "Cyclic groups: abelian normal subgroup (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 15 a: cyclic groups: abelian normal subgroup (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_5_15_b",
+    "kind": "exercise",
+    "pdf": [
+      70,
+      70
+    ],
+    "printed": [
+      "58",
+      "58"
+    ],
+    "lines": [
+      32,
+      33
+    ],
+    "summary": "Cyclic groups: abelian normal subgroup (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 15 b: cyclic groups: abelian normal subgroup (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_5_16",
+    "kind": "exercise",
+    "pdf": [
+      70,
+      71
+    ],
+    "printed": [
+      "58",
+      "59"
+    ],
+    "lines": [
+      34,
+      7
+    ],
+    "summary": "Cyclic groups: groups of prime-square order.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 5 16: cyclic groups: groups of prime-square order. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_theorem_6_1",
+    "kind": "theorem",
+    "pdf": [
+      71,
+      71
+    ],
+    "printed": [
+      "59",
+      "59"
+    ],
+    "lines": [
+      20,
+      21
+    ],
+    "summary": "Permutations: transposition decomposition.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 6 1: permutations: transposition decomposition. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter02_theorem_6_2",
+    "kind": "theorem",
+    "pdf": [
+      73,
+      73
+    ],
+    "printed": [
+      "61",
+      "61"
+    ],
+    "lines": [
+      9,
+      12
+    ],
+    "summary": "Permutations: normal series.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 6 2: permutations: normal series. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter02_theorem_6_3",
+    "kind": "theorem",
+    "pdf": [
+      73,
+      73
+    ],
+    "printed": [
+      "61",
+      "61"
+    ],
+    "lines": [
+      31,
+      31
+    ],
+    "summary": "Permutations: failure of solvability.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 6 3: permutations: failure of solvability. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter02_theorem_6_4",
+    "kind": "theorem",
+    "pdf": [
+      75,
+      75
+    ],
+    "printed": [
+      "63",
+      "63"
+    ],
+    "lines": [
+      21,
+      25
+    ],
+    "summary": "Permutations: sign homomorphism.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 6 4: permutations: sign homomorphism. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter02_corollary_6_5",
+    "kind": "corollary",
+    "pdf": [
+      77,
+      77
+    ],
+    "printed": [
+      "65",
+      "65"
+    ],
+    "lines": [
+      8,
+      10
+    ],
+    "summary": "Permutations: parity independence.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Corollary 6 5: permutations: parity independence. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter02_corollary_6_6",
+    "kind": "corollary",
+    "pdf": [
+      77,
+      77
+    ],
+    "printed": [
+      "65",
+      "65"
+    ],
+    "lines": [
+      11,
+      11
+    ],
+    "summary": "Permutations: sign of cycles.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Corollary 6 6: permutations: sign of cycles. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter02_exercise_6_1_a",
+    "kind": "exercise",
+    "pdf": [
+      78,
+      78
+    ],
+    "printed": [
+      "66",
+      "66"
+    ],
+    "lines": [
+      5,
+      5
+    ],
+    "summary": "Permutations: permutation signs (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 1 a: permutations: permutation signs (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_6_1_b",
+    "kind": "exercise",
+    "pdf": [
+      78,
+      78
+    ],
+    "printed": [
+      "66",
+      "66"
+    ],
+    "lines": [
+      5,
+      5
+    ],
+    "summary": "Permutations: permutation signs (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 1 b: permutations: permutation signs (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_6_1_c",
+    "kind": "exercise",
+    "pdf": [
+      78,
+      78
+    ],
+    "printed": [
+      "66",
+      "66"
+    ],
+    "lines": [
+      5,
+      5
+    ],
+    "summary": "Permutations: permutation signs (part c).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 1 c: permutations: permutation signs (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_6_1_d",
+    "kind": "exercise",
+    "pdf": [
+      78,
+      78
+    ],
+    "printed": [
+      "66",
+      "66"
+    ],
+    "lines": [
+      5,
+      5
+    ],
+    "summary": "Permutations: permutation signs (part d).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 1 d: permutations: permutation signs (part d). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_6_1_e",
+    "kind": "exercise",
+    "pdf": [
+      78,
+      78
+    ],
+    "printed": [
+      "66",
+      "66"
+    ],
+    "lines": [
+      5,
+      5
+    ],
+    "summary": "Permutations: permutation signs (part e).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 1 e: permutations: permutation signs (part e). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_6_1_f",
+    "kind": "exercise",
+    "pdf": [
+      78,
+      78
+    ],
+    "printed": [
+      "66",
+      "66"
+    ],
+    "lines": [
+      5,
+      33
+    ],
+    "summary": "Permutations: permutation signs (part f).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 1 f: permutations: permutation signs (part f). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_6_2",
+    "kind": "exercise",
+    "pdf": [
+      78,
+      78
+    ],
+    "printed": [
+      "66",
+      "66"
+    ],
+    "lines": [
+      34,
+      34
+    ],
+    "summary": "Permutations: transposition factorizations.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 2: permutations: transposition factorizations. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_6_3",
+    "kind": "exercise",
+    "pdf": [
+      78,
+      78
+    ],
+    "printed": [
+      "66",
+      "66"
+    ],
+    "lines": [
+      35,
+      36
+    ],
+    "summary": "Permutations: number of odd permutations.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 3: permutations: number of odd permutations. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_6_4",
+    "kind": "exercise",
+    "pdf": [
+      78,
+      78
+    ],
+    "printed": [
+      "66",
+      "66"
+    ],
+    "lines": [
+      37,
+      40
+    ],
+    "summary": "Permutations: small solvable symmetric groups.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 4: permutations: small solvable symmetric groups. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_6_5",
+    "kind": "exercise",
+    "pdf": [
+      78,
+      78
+    ],
+    "printed": [
+      "66",
+      "66"
+    ],
+    "lines": [
+      41,
+      43
+    ],
+    "summary": "Permutations: order of a cycle.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 5: permutations: order of a cycle. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_6_6",
+    "kind": "exercise",
+    "pdf": [
+      78,
+      78
+    ],
+    "printed": [
+      "66",
+      "66"
+    ],
+    "lines": [
+      44,
+      46
+    ],
+    "summary": "Permutations: disjoint cycles.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 6: permutations: disjoint cycles. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_6_7",
+    "kind": "exercise",
+    "pdf": [
+      78,
+      78
+    ],
+    "printed": [
+      "66",
+      "66"
+    ],
+    "lines": [
+      47,
+      47
+    ],
+    "summary": "Permutations: cycle factorizations.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 7: permutations: cycle factorizations. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_6_8",
+    "kind": "exercise",
+    "pdf": [
+      78,
+      78
+    ],
+    "printed": [
+      "66",
+      "66"
+    ],
+    "lines": [
+      48,
+      52
+    ],
+    "summary": "Permutations: dihedral action of order eight.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 8: permutations: dihedral action of order eight. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_6_9",
+    "kind": "exercise",
+    "pdf": [
+      78,
+      78
+    ],
+    "printed": [
+      "66",
+      "66"
+    ],
+    "lines": [
+      53,
+      54
+    ],
+    "summary": "Permutations: dihedral action of order twelve.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 9: permutations: dihedral action of order twelve. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_6_10",
+    "kind": "exercise",
+    "pdf": [
+      78,
+      78
+    ],
+    "printed": [
+      "66",
+      "66"
+    ],
+    "lines": [
+      55,
+      58
+    ],
+    "summary": "Permutations: even permutations and cycles.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 10: permutations: even permutations and cycles. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_6_11_a",
+    "kind": "exercise",
+    "pdf": [
+      78,
+      78
+    ],
+    "printed": [
+      "66",
+      "66"
+    ],
+    "lines": [
+      60,
+      61
+    ],
+    "summary": "Permutations: finite two-groups (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 11 a: permutations: finite two-groups (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_6_11_b",
+    "kind": "exercise",
+    "pdf": [
+      78,
+      78
+    ],
+    "printed": [
+      "66",
+      "66"
+    ],
+    "lines": [
+      62,
+      65
+    ],
+    "summary": "Permutations: finite two-groups (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 11 b: permutations: finite two-groups (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_6_12",
+    "kind": "exercise",
+    "pdf": [
+      78,
+      79
+    ],
+    "printed": [
+      "66",
+      "67"
+    ],
+    "lines": [
+      66,
+      3
+    ],
+    "summary": "Permutations: even group order.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 6 12: permutations: even group order. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_theorem_7_1",
+    "kind": "theorem",
+    "pdf": [
+      79,
+      79
+    ],
+    "printed": [
+      "67",
+      "67"
+    ],
+    "lines": [
+      20,
+      24
+    ],
+    "summary": "Finite abelian groups: primary components.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 7 1: finite abelian groups: primary components. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "p080_l06",
+    "kind": "example",
+    "pdf": [
+      80,
+      80
+    ],
+    "printed": [
+      "68",
+      "68"
+    ],
+    "lines": [
+      6,
+      7
+    ],
+    "summary": "Finite abelian groups: two primary factors.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p080_l06: finite abelian groups: two primary factors. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter02_theorem_7_2",
+    "kind": "theorem",
+    "pdf": [
+      80,
+      80
+    ],
+    "printed": [
+      "68",
+      "68"
+    ],
+    "lines": [
+      8,
+      12
+    ],
+    "summary": "Finite abelian groups: cyclic decomposition of finite abelian p-groups.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 7 2: finite abelian groups: cyclic decomposition of finite abelian p-groups. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter02_lemma_7_3",
+    "kind": "lemma",
+    "pdf": [
+      80,
+      80
+    ],
+    "printed": [
+      "68",
+      "68"
+    ],
+    "lines": [
+      23,
+      24
+    ],
+    "summary": "Finite abelian groups: lifting an element of a quotient.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lemma 7 3: finite abelian groups: lifting an element of a quotient. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter02_exercise_7_1",
+    "kind": "exercise",
+    "pdf": [
+      82,
+      82
+    ],
+    "printed": [
+      "70",
+      "70"
+    ],
+    "lines": [
+      30,
+      33
+    ],
+    "summary": "Finite abelian groups: subgroup in a finite abelian group.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 1: finite abelian groups: subgroup in a finite abelian group. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_7_2_a",
+    "kind": "exercise",
+    "pdf": [
+      82,
+      82
+    ],
+    "printed": [
+      "70",
+      "70"
+    ],
+    "lines": [
+      35,
+      36
+    ],
+    "summary": "Finite abelian groups: structure theorem applications (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 2 a: finite abelian groups: structure theorem applications (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_7_2_b",
+    "kind": "exercise",
+    "pdf": [
+      82,
+      83
+    ],
+    "printed": [
+      "70",
+      "71"
+    ],
+    "lines": [
+      37,
+      3
+    ],
+    "summary": "Finite abelian groups: structure theorem applications (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 2 b: finite abelian groups: structure theorem applications (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_7_3_a",
+    "kind": "exercise",
+    "pdf": [
+      83,
+      83
+    ],
+    "printed": [
+      "71",
+      "71"
+    ],
+    "lines": [
+      7,
+      8
+    ],
+    "summary": "Finite abelian groups: kernel and image decomposition (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 3 a: finite abelian groups: kernel and image decomposition (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_7_3_b",
+    "kind": "exercise",
+    "pdf": [
+      83,
+      83
+    ],
+    "printed": [
+      "71",
+      "71"
+    ],
+    "lines": [
+      9,
+      12
+    ],
+    "summary": "Finite abelian groups: kernel and image decomposition (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 3 b: finite abelian groups: kernel and image decomposition (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_7_4",
+    "kind": "exercise",
+    "pdf": [
+      83,
+      83
+    ],
+    "printed": [
+      "71",
+      "71"
+    ],
+    "lines": [
+      13,
+      15
+    ],
+    "summary": "Finite abelian groups: residue units.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 4: finite abelian groups: residue units. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_7_5",
+    "kind": "exercise",
+    "pdf": [
+      83,
+      83
+    ],
+    "printed": [
+      "71",
+      "71"
+    ],
+    "lines": [
+      16,
+      20
+    ],
+    "summary": "Finite abelian groups: cyclic generators.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 5: finite abelian groups: cyclic generators. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_7_6_a",
+    "kind": "exercise",
+    "pdf": [
+      83,
+      83
+    ],
+    "printed": [
+      "71",
+      "71"
+    ],
+    "lines": [
+      21,
+      29
+    ],
+    "summary": "Finite abelian groups: prime factor decomposition of units (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 6 a: finite abelian groups: prime factor decomposition of units (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_7_6_b",
+    "kind": "exercise",
+    "pdf": [
+      83,
+      83
+    ],
+    "printed": [
+      "71",
+      "71"
+    ],
+    "lines": [
+      30,
+      31
+    ],
+    "summary": "Finite abelian groups: prime factor decomposition of units (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 6 b: finite abelian groups: prime factor decomposition of units (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_7_7",
+    "kind": "exercise",
+    "pdf": [
+      83,
+      84
+    ],
+    "printed": [
+      "71",
+      "72"
+    ],
+    "lines": [
+      32,
+      3
+    ],
+    "summary": "Finite abelian groups: Euler function.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 7: finite abelian groups: Euler function. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_7_8",
+    "kind": "exercise",
+    "pdf": [
+      84,
+      84
+    ],
+    "printed": [
+      "72",
+      "72"
+    ],
+    "lines": [
+      4,
+      10
+    ],
+    "summary": "Finite abelian groups: prime power unit groups.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 8: finite abelian groups: prime power unit groups. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_7_9_a",
+    "kind": "exercise",
+    "pdf": [
+      84,
+      84
+    ],
+    "printed": [
+      "72",
+      "72"
+    ],
+    "lines": [
+      11,
+      13
+    ],
+    "summary": "Finite abelian groups: odd prime powers (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 9 a: finite abelian groups: odd prime powers (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_7_9_b",
+    "kind": "exercise",
+    "pdf": [
+      84,
+      84
+    ],
+    "printed": [
+      "72",
+      "72"
+    ],
+    "lines": [
+      14,
+      14
+    ],
+    "summary": "Finite abelian groups: odd prime powers (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 9 b: finite abelian groups: odd prime powers (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_7_9_c",
+    "kind": "exercise",
+    "pdf": [
+      84,
+      84
+    ],
+    "printed": [
+      "72",
+      "72"
+    ],
+    "lines": [
+      15,
+      20
+    ],
+    "summary": "Finite abelian groups: odd prime powers (part c).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 9 c: finite abelian groups: odd prime powers (part c). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_7_10",
+    "kind": "exercise",
+    "pdf": [
+      84,
+      84
+    ],
+    "printed": [
+      "72",
+      "72"
+    ],
+    "lines": [
+      21,
+      22
+    ],
+    "summary": "Finite abelian groups: odd prime units.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 10: finite abelian groups: odd prime units. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_7_11_a",
+    "kind": "exercise",
+    "pdf": [
+      84,
+      84
+    ],
+    "printed": [
+      "72",
+      "72"
+    ],
+    "lines": [
+      23,
+      24
+    ],
+    "summary": "Finite abelian groups: powers of two (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 11 a: finite abelian groups: powers of two (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_7_11_b",
+    "kind": "exercise",
+    "pdf": [
+      84,
+      84
+    ],
+    "printed": [
+      "72",
+      "72"
+    ],
+    "lines": [
+      25,
+      26
+    ],
+    "summary": "Finite abelian groups: powers of two (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 11 b: finite abelian groups: powers of two (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_7_12_a",
+    "kind": "exercise",
+    "pdf": [
+      84,
+      84
+    ],
+    "printed": [
+      "72",
+      "72"
+    ],
+    "lines": [
+      28,
+      30
+    ],
+    "summary": "Finite abelian groups: Euler function identities (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 12 a: finite abelian groups: Euler function identities (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_7_12_b",
+    "kind": "exercise",
+    "pdf": [
+      84,
+      85
+    ],
+    "printed": [
+      "72",
+      "73"
+    ],
+    "lines": [
+      31,
+      3
+    ],
+    "summary": "Finite abelian groups: Euler function identities (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 7 12 b: finite abelian groups: Euler function identities (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "p087_l16",
+    "kind": "example",
+    "pdf": [
+      87,
+      87
+    ],
+    "printed": [
+      "75",
+      "75"
+    ],
+    "lines": [
+      16,
+      18
+    ],
+    "summary": "Group actions: subgroup action.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p087_l16: group actions: subgroup action. The example still needs its construction and verification."
+  },
+  {
+    "id": "p088_l04",
+    "kind": "example",
+    "pdf": [
+      88,
+      88
+    ],
+    "printed": [
+      "76",
+      "76"
+    ],
+    "lines": [
+      4,
+      8
+    ],
+    "summary": "Group actions: self conjugation.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p088_l04: group actions: self conjugation. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter02_proposition_8_1",
+    "kind": "proposition",
+    "pdf": [
+      88,
+      88
+    ],
+    "printed": [
+      "76",
+      "76"
+    ],
+    "lines": [
+      20,
+      24
+    ],
+    "summary": "Group actions: orbit and stabilizer.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Proposition 8 1: group actions: orbit and stabilizer. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter02_proposition_8_2",
+    "kind": "proposition",
+    "pdf": [
+      88,
+      88
+    ],
+    "printed": [
+      "76",
+      "76"
+    ],
+    "lines": [
+      34,
+      40
+    ],
+    "summary": "Group actions: cosets and orbits.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Proposition 8 2: group actions: cosets and orbits. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter02_proposition_8_3",
+    "kind": "proposition",
+    "pdf": [
+      88,
+      88
+    ],
+    "printed": [
+      "76",
+      "76"
+    ],
+    "lines": [
+      41,
+      42
+    ],
+    "summary": "Group actions: action on cosets.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Proposition 8 3: group actions: action on cosets. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter02_proposition_8_4",
+    "kind": "proposition",
+    "pdf": [
+      89,
+      89
+    ],
+    "printed": [
+      "77",
+      "77"
+    ],
+    "lines": [
+      17,
+      18
+    ],
+    "summary": "Group actions: orbit dichotomy.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Proposition 8 4: group actions: orbit dichotomy. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "p090_l04",
+    "kind": "example",
+    "pdf": [
+      90,
+      90
+    ],
+    "printed": [
+      "78",
+      "78"
+    ],
+    "lines": [
+      4,
+      7
+    ],
+    "summary": "Group actions: conjugacy classes.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Example p090_l04: group actions: conjugacy classes. The example still needs its construction and verification."
+  },
+  {
+    "id": "chapter02_proposition_8_5",
+    "kind": "proposition",
+    "pdf": [
+      90,
+      90
+    ],
+    "printed": [
+      "78",
+      "78"
+    ],
+    "lines": [
+      8,
+      16
+    ],
+    "summary": "Group actions: class counting.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Proposition 8 5: group actions: class counting. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter02_exercise_8_1",
+    "kind": "exercise",
+    "pdf": [
+      90,
+      90
+    ],
+    "printed": [
+      "78",
+      "78"
+    ],
+    "lines": [
+      18,
+      20
+    ],
+    "summary": "Group actions: stabilizers in one orbit.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 8 1: group actions: stabilizers in one orbit. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_8_2",
+    "kind": "exercise",
+    "pdf": [
+      90,
+      90
+    ],
+    "printed": [
+      "78",
+      "78"
+    ],
+    "lines": [
+      21,
+      24
+    ],
+    "summary": "Group actions: kernel of an action.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 8 2: group actions: kernel of an action. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_8_3_a",
+    "kind": "exercise",
+    "pdf": [
+      90,
+      90
+    ],
+    "printed": [
+      "78",
+      "78"
+    ],
+    "lines": [
+      25,
+      26
+    ],
+    "summary": "Group actions: prime-power action (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 8 3 a: group actions: prime-power action (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_8_3_b",
+    "kind": "exercise",
+    "pdf": [
+      90,
+      90
+    ],
+    "printed": [
+      "78",
+      "78"
+    ],
+    "lines": [
+      27,
+      27
+    ],
+    "summary": "Group actions: prime-power action (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 8 3 b: group actions: prime-power action (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_8_4_a",
+    "kind": "exercise",
+    "pdf": [
+      90,
+      90
+    ],
+    "printed": [
+      "78",
+      "78"
+    ],
+    "lines": [
+      29,
+      34
+    ],
+    "summary": "Group actions: fixed point counting (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 8 4 a: group actions: fixed point counting (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_8_4_b",
+    "kind": "exercise",
+    "pdf": [
+      90,
+      90
+    ],
+    "printed": [
+      "78",
+      "78"
+    ],
+    "lines": [
+      35,
+      35
+    ],
+    "summary": "Group actions: fixed point counting (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 8 4 b: group actions: fixed point counting (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_8_5",
+    "kind": "exercise",
+    "pdf": [
+      90,
+      91
+    ],
+    "printed": [
+      "78",
+      "79"
+    ],
+    "lines": [
+      36,
+      5
+    ],
+    "summary": "Group actions: orbits of a finite action.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 8 5: group actions: orbits of a finite action. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_8_6_a",
+    "kind": "exercise",
+    "pdf": [
+      91,
+      91
+    ],
+    "printed": [
+      "79",
+      "79"
+    ],
+    "lines": [
+      11,
+      11
+    ],
+    "summary": "Group actions: action on maps (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 8 6 a: group actions: action on maps (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_8_6_b",
+    "kind": "exercise",
+    "pdf": [
+      91,
+      91
+    ],
+    "printed": [
+      "79",
+      "79"
+    ],
+    "lines": [
+      12,
+      18
+    ],
+    "summary": "Group actions: action on maps (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 8 6 b: group actions: action on maps (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_theorem_9_1",
+    "kind": "theorem",
+    "pdf": [
+      91,
+      91
+    ],
+    "printed": [
+      "79",
+      "79"
+    ],
+    "lines": [
+      23,
+      25
+    ],
+    "summary": "Sylow theory: center of a p-group.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 9 1: Sylow theory: center of a p-group. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter02_lemma_9_2",
+    "kind": "lemma",
+    "pdf": [
+      91,
+      91
+    ],
+    "printed": [
+      "79",
+      "79"
+    ],
+    "lines": [
+      39,
+      40
+    ],
+    "summary": "Sylow theory: prime-order elements.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Lemma 9 2: Sylow theory: prime-order elements. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter02_theorem_9_3",
+    "kind": "theorem",
+    "pdf": [
+      92,
+      92
+    ],
+    "printed": [
+      "80",
+      "80"
+    ],
+    "lines": [
+      11,
+      12
+    ],
+    "summary": "Sylow theory: existence of Sylow subgroups.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 9 3: Sylow theory: existence of Sylow subgroups. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter02_theorem_9_4",
+    "kind": "theorem",
+    "pdf": [
+      92,
+      92
+    ],
+    "printed": [
+      "80",
+      "80"
+    ],
+    "lines": [
+      42,
+      47
+    ],
+    "summary": "Sylow theory: Sylow conjugacy and counts.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Theorem 9 4: Sylow theory: Sylow conjugacy and counts. The claim has no proof in this chapter yet."
+  },
+  {
+    "id": "chapter02_exercise_9_1",
+    "kind": "exercise",
+    "pdf": [
+      94,
+      94
+    ],
+    "printed": [
+      "82",
+      "82"
+    ],
+    "lines": [
+      10,
+      11
+    ],
+    "summary": "Sylow theory: Sylow orders.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 1: Sylow theory: Sylow orders. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_9_2",
+    "kind": "exercise",
+    "pdf": [
+      94,
+      94
+    ],
+    "printed": [
+      "82",
+      "82"
+    ],
+    "lines": [
+      12,
+      12
+    ],
+    "summary": "Sylow theory: order fifteen.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 2: Sylow theory: order fifteen. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_9_3_a",
+    "kind": "exercise",
+    "pdf": [
+      94,
+      94
+    ],
+    "printed": [
+      "82",
+      "82"
+    ],
+    "lines": [
+      14,
+      14
+    ],
+    "summary": "Sylow theory: Sylow groups in the symmetric group on three letters (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 3 a: Sylow theory: Sylow groups in the symmetric group on three letters (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_9_3_b",
+    "kind": "exercise",
+    "pdf": [
+      94,
+      94
+    ],
+    "printed": [
+      "82",
+      "82"
+    ],
+    "lines": [
+      15,
+      15
+    ],
+    "summary": "Sylow theory: Sylow groups in the symmetric group on three letters (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 3 b: Sylow theory: Sylow groups in the symmetric group on three letters (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_9_4_a",
+    "kind": "exercise",
+    "pdf": [
+      94,
+      94
+    ],
+    "printed": [
+      "82",
+      "82"
+    ],
+    "lines": [
+      16,
+      16
+    ],
+    "summary": "Sylow theory: order twelve (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 4 a: Sylow theory: order twelve (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_9_4_b",
+    "kind": "exercise",
+    "pdf": [
+      94,
+      94
+    ],
+    "printed": [
+      "82",
+      "82"
+    ],
+    "lines": [
+      17,
+      17
+    ],
+    "summary": "Sylow theory: order twelve (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 4 b: Sylow theory: order twelve (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_9_5_a",
+    "kind": "exercise",
+    "pdf": [
+      94,
+      94
+    ],
+    "printed": [
+      "82",
+      "82"
+    ],
+    "lines": [
+      19,
+      19
+    ],
+    "summary": "Sylow theory: nonabelian prime-power groups (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 5 a: Sylow theory: nonabelian prime-power groups (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_9_5_b",
+    "kind": "exercise",
+    "pdf": [
+      94,
+      94
+    ],
+    "printed": [
+      "82",
+      "82"
+    ],
+    "lines": [
+      20,
+      21
+    ],
+    "summary": "Sylow theory: nonabelian prime-power groups (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 5 b: Sylow theory: nonabelian prime-power groups (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_9_6_a",
+    "kind": "exercise",
+    "pdf": [
+      94,
+      94
+    ],
+    "printed": [
+      "82",
+      "82"
+    ],
+    "lines": [
+      22,
+      24
+    ],
+    "summary": "Sylow theory: normalizers (part a).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 6 a: Sylow theory: normalizers (part a). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_9_6_b",
+    "kind": "exercise",
+    "pdf": [
+      94,
+      94
+    ],
+    "printed": [
+      "82",
+      "82"
+    ],
+    "lines": [
+      25,
+      26
+    ],
+    "summary": "Sylow theory: normalizers (part b).",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 6 b: Sylow theory: normalizers (part b). A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_9_7",
+    "kind": "exercise",
+    "pdf": [
+      94,
+      94
+    ],
+    "printed": [
+      "82",
+      "82"
+    ],
+    "lines": [
+      27,
+      29
+    ],
+    "summary": "Sylow theory: order six.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 7: Sylow theory: order six. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_9_8",
+    "kind": "exercise",
+    "pdf": [
+      94,
+      94
+    ],
+    "printed": [
+      "82",
+      "82"
+    ],
+    "lines": [
+      30,
+      32
+    ],
+    "summary": "Sylow theory: noncommutative order eight.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 8: Sylow theory: noncommutative order eight. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_9_9",
+    "kind": "exercise",
+    "pdf": [
+      94,
+      94
+    ],
+    "printed": [
+      "82",
+      "82"
+    ],
+    "lines": [
+      33,
+      40
+    ],
+    "summary": "Sylow theory: normal Sylow subgroups.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 9: Sylow theory: normal Sylow subgroups. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_9_10",
+    "kind": "exercise",
+    "pdf": [
+      94,
+      94
+    ],
+    "printed": [
+      "82",
+      "82"
+    ],
+    "lines": [
+      41,
+      42
+    ],
+    "summary": "Sylow theory: product of two prime orders.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 10: Sylow theory: product of two prime orders. A solution with the specified hypotheses and construction is outstanding."
+  },
+  {
+    "id": "chapter02_exercise_9_11",
+    "kind": "exercise",
+    "pdf": [
+      94,
+      94
+    ],
+    "printed": [
+      "82",
+      "82"
+    ],
+    "lines": [
+      43,
+      44
+    ],
+    "summary": "Sylow theory: normalizer iteration.",
+    "dependencies": [],
+    "file": "Chapter02/GroupLaws.lean",
+    "declaration": null,
+    "alias": null,
+    "mathlib": [],
+    "status": "open",
+    "issue": "Exercise 9 11: Sylow theory: normalizer iteration. A solution with the specified hypotheses and construction is outstanding."
   }
 ]

@@ -17,3 +17,10 @@ inclusive PDF range includes the instructions and any following hints;
 separate subparts start at the letter where recoverable. Some OCR rows
 interleave neighboring columns, so consult the rendered exercise before
 attempting a numerical answer.
+
+## Chapter02
+
+Use bundled homomorphisms `G →* H` and equivalences `G ≃* H`.
+`Nat.card` is only interpreted as order for finite groups; the finite-order
+witness is positive. For the subgroup chain `K ≤ H ≤ G`, `K.relIndex H`
+means the index of K in H. The product has coordinatewise multiplication.

@@ -12,4 +12,5 @@ anchor in each row is a place to resume, not a completion boundary.
 | Part | Implemented | Referenced | Open | First gap |
 |---|---:|---:|---:|---|
 | Chapter01 · Integers | 14 | 2 | 35 | PDF 14, line 23 |
-| **Total** | **14** | **2** | **35** | |
+| Chapter02 · Groups | 17 | 1 | 245 | PDF 29, line 29 |
+| **Total** | **31** | **3** | **280** | |
