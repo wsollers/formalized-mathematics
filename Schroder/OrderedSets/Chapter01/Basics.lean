@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Data.Real.Basic
 import Mathlib.Order.Interval.Finset.Basic
 import Mathlib.Order.Cover
@@ -247,5 +249,76 @@ theorem exercise_1_12_c : ∃ f : ℝ → ℝ, Function.Bijective f ∧ (∀ x y
   rintro ⟨e, he⟩
   exact exercise_1_11_c.2 (he ▸ (show Monotone ⇑e from e.monotone))
 abbrev DenseCoverBijection := exercise_1_12_c
+
+abbrev definition_1_32 (P Q : Type*) [PartialOrder P] [PartialOrder Q] := Nonempty (P ≃o Q)
+abbrev SameOrderType := @definition_1_32
+
+noncomputable def definition_1_33 (P C : Type*) [PartialOrder P] [Finite P] [PartialOrder C] : ℕ :=
+  Nat.card {x : P // Nonempty ({y : P // y ≠ x} ≃o C)}
+noncomputable abbrev CardMultiplicity := @definition_1_33
+
+universe u
+
+def SameDeck (P Q : Type u) [PartialOrder P] [PartialOrder Q] [Finite P] [Finite Q] : Prop :=
+  ∀ (C : Type u) [PartialOrder C], definition_1_33 P C = definition_1_33 Q C
+
+def definition_1_35 (P : Type u) [PartialOrder P] [Finite P] : Prop :=
+  ∀ (Q : Type u) [PartialOrder Q] [Finite Q], SameDeck P Q → Nonempty (P ≃o Q)
+abbrev Reconstructible := @definition_1_35
+
+def definition_1_38 {ι X : Type*} (F : ι → Type*) [∀ i, PartialOrder (F i)] (v : ι → X) : Prop :=
+  ∀ i j, Nonempty (F i ≃o F j) → v i = v j
+abbrev OrderInvariant := @definition_1_38
+
+def definition_1_39 {ι X : Type*} (F : ι → Type*) [∀ i, PartialOrder (F i)]
+    [∀ i, Finite (F i)] (v : ι → X) : Prop :=
+  definition_1_38 F v ∧ ∀ i j, SameDeck (F i) (F j) → v i = v j
+abbrev ReconstructibleParameter := @definition_1_39
+
+def definition_1_35_class {ι : Type*} (F : ι → Type u) [∀ i, PartialOrder (F i)] [∀ i, Finite (F i)] : Prop :=
+  ∀ i, definition_1_35 (F i)
+abbrev ReconstructibleFamily := @definition_1_35_class
+
+def definition_1_35_recognizable {ι : Type*} (F : ι → Type u) [∀ i, PartialOrder (F i)]
+    [∀ i, Finite (F i)] : Prop :=
+  ∀ i (Q : Type u) [PartialOrder Q] [Finite Q], SameDeck (F i) Q → ∃ j, Nonempty (F j ≃o Q)
+abbrev RecognizableFamily := @definition_1_35_recognizable
+
+theorem exercise_1_2_corrected {ι : Type*} [Nonempty ι] (r : ι → P → P → Prop)
+    (h : ∀ i, IsPartialOrder P (r i)) : IsPartialOrder P (fun x y => ∀ i, r i x y) := by
+  obtain ⟨i⟩ := (inferInstance : Nonempty ι)
+  exact { refl := fun x j => (h j).refl x
+          trans := fun x y z a b j => (h j).trans x y z (a j) (b j)
+          antisymm := fun x y a b => (h i).antisymm x y (a i) (b i) }
+abbrev NonemptyIntersectionOfOrders := @exercise_1_2_corrected
+
+theorem exercise_1_2_counterexample : ¬ IsPartialOrder Bool (fun x y => ∀ _ : Empty, x = y) := by
+  intro h
+  have eq := h.antisymm false true (fun i => nomatch i) (fun i => nomatch i)
+  cases eq
+abbrev EmptyIntersectionIsUniversal := exercise_1_2_counterexample
+
+theorem exercise_1_3_b (r : P → P → Prop) (irr : ∀ x, ¬r x x)
+    (tr : ∀ x y z, r x y → r y z → r x z) : IsPartialOrder P (fun x y => r x y ∨ x = y) := by
+  refine { refl := fun _ => Or.inr rfl, trans := ?_, antisymm := ?_ }
+  · rintro x y z (h | rfl) (k | rfl)
+    · exact Or.inl (tr x y z h k)
+    · exact Or.inl h
+    · exact Or.inl k
+    · exact Or.inr rfl
+  · rintro x y (h | e) (k | d)
+    · exact (irr x (tr x y x h k)).elim
+    · exact d.symm
+    · exact e
+    · exact e
+abbrev ReflexiveClosureOfStrictOrder := @exercise_1_3_b
+
+theorem example_1_2_6 : IsPartialOrder ℕ (· ∣ ·) :=
+  { refl := dvd_refl, trans := fun _ _ _ => dvd_trans, antisymm := fun _ _ => Nat.dvd_antisymm }
+abbrev DivisibilityOrder := example_1_2_6
+
+theorem example_1_6_4 : (∀ x y : ℝ, ¬x ⋖ y) ∧ (∀ x y : ℚ, ¬x ⋖ y) :=
+  ⟨fun _ _ => not_covBy, fun _ _ => not_covBy⟩
+abbrev DenseNumberSystemsHaveNoCovers := example_1_6_4
 
 end Schroder.OrderedSets.Chapter01
