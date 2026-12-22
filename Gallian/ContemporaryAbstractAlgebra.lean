@@ -11,3 +11,4 @@ import Gallian.ContemporaryAbstractAlgebra.Chapter09.Normality
 import Gallian.ContemporaryAbstractAlgebra.Chapter10.KernelsAndImages
 import Gallian.ContemporaryAbstractAlgebra.Chapter11.CyclicFactors
 import Gallian.ContemporaryAbstractAlgebra.Chapter12.RingLaws
+import Gallian.ContemporaryAbstractAlgebra.Chapter13.DomainsAndCharacteristic
