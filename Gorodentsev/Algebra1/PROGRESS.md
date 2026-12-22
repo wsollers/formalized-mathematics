@@ -13,6 +13,7 @@ is claimed for an open item. See [the ledger](coverage/manifest.json) and
 | 1 | 19–36 | [FiniteMaps](Chapter01/FiniteMaps.lean) | 14 | 2 | 113 |
 | 2 | 37–58 | [Residues](Chapter02/Residues.lean) | 9 | 1 | 118 |
 | 3 | 59–89 | [PolynomialRoots](Chapter03/PolynomialRoots.lean) | 6 | 1 | 166 |
-| **Total** | |  | 29 | 4 | 397 |
+| 4 | 90–119 | [LocalFractions](Chapter04/LocalFractions.lean) | 5 | 1 | 90 |
+| **Total** | |  | 34 | 5 | 487 |
 
-Next: chapter 4, PDF 90.
+Next: chapter 5, PDF 120.

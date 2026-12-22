@@ -20,3 +20,7 @@ Subset counts use `Set X`; inverse claims distinguish `Function.LeftInverse` fro
 ## 3 · PolynomialRoots
 
 Series and polynomials are distinct. `Polynomial.roots` records multiplicity. A `Finset` of evaluation points is used for distinct roots, so the zero polynomial is explicitly excluded from the root bound. Finite multiplicative subgroups lie in the units.
+
+## 4 · LocalFractions
+
+`Localization` works even with zero divisors; a third denominator must witness cross-product equality. `bernoulli` uses negative one half at index one, unlike `bernoulli'` in the Todd series. Formal-series identities are not replaced by analytic convergence results.
