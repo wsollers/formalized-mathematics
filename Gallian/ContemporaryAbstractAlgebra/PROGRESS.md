@@ -38,5 +38,6 @@ last chapter of each block. Imports are collected in the book root.
 | 23 | [Geometric constructions](Chapter23/QuadraticObstructions.lean) | 408–415 | 8 | 0 | 45 |
 | 24 | [Sylow theorems](Chapter24/ConjugacyAndSylow.lean) | 418–433 | 16 | 3 | 65 |
 | 25 | [Finite simple groups](Chapter25/SimpleGroups.lean) | 435–447 | 6 | 0 | 37 |
-Total: 286 | 74 | 1966 (implemented, referenced, open).
-Next: chapter 26, PDF 452.
+| 26 | [Generators and relations](Chapter26/WordsAndPresentations.lean) | 452–465 | 8 | 4 | 43 |
+Total: 294 | 78 | 2009 (implemented, referenced, open).
+Next: chapter 27, PDF 468.
