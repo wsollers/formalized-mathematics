@@ -29,3 +29,10 @@ vectors use `TangentSpace`, with the global smooth derivation model kept
 separate. Sections in projection form include continuity. The dependent
 field calculations are algebraic before imposing regularity. Orientation
 comparison uses the sign of an invertible change of basis. See PDF 507:19–25.
+
+## Chapter04 · Tensors, pullback and contraction
+
+Algebraic duals are real linear maps. Differential evaluation is in the
+point derivation model. Covariant slots accept vectors, contravariant slots
+accept covectors. The trace agreement uses an arbitrary finite basis.
+PDF 507:26–28 and 508:1–10 amend Theorem 2 and Problems 9–10.

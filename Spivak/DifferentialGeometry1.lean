@@ -5,3 +5,5 @@ import Spivak.DifferentialGeometry1.Chapter02.Rank
 import Spivak.DifferentialGeometry1.Chapter02.Partitions
 import Spivak.DifferentialGeometry1.Chapter03.Tangents
 import Spivak.DifferentialGeometry1.Chapter03.Bundles
+import Spivak.DifferentialGeometry1.Chapter04.Duals
+import Spivak.DifferentialGeometry1.Chapter04.Tensors
