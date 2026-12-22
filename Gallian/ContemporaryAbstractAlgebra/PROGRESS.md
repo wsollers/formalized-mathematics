@@ -26,5 +26,6 @@ last chapter of each block. Imports are collected in the book root.
 | 11 | [Finite abelian groups](Chapter11/CyclicFactors.lean) | 233–248 | 4 | 0 | 104 |
 | 12 | [Introduction to rings](Chapter12/RingLaws.lean) | 252–262 | 8 | 2 | 68 |
 | 13 | [Integral domains](Chapter13/DomainsAndCharacteristic.lean) | 264–275 | 13 | 2 | 88 |
-Total: 177 | 40 | 1196 (implemented, referenced, open).
-Next: chapter 14, PDF 277.
+| 14 | [Ideals and factor rings](Chapter14/Ideals.lean) | 277–294 | 9 | 2 | 144 |
+Total: 186 | 42 | 1340 (implemented, referenced, open).
+Next: chapter 15, PDF 295.
