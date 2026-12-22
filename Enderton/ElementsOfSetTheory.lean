@@ -4,3 +4,4 @@ import Enderton.ElementsOfSetTheory.Chapter03.RelationsAndFunctions
 import Enderton.ElementsOfSetTheory.Chapter04.NaturalNumbers
 import Enderton.ElementsOfSetTheory.Chapter05.NumberSystems
 import Enderton.ElementsOfSetTheory.Chapter06.CardinalsAndChoice
+import Enderton.ElementsOfSetTheory.Chapter07.OrdersAndRank

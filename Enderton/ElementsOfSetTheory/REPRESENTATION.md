@@ -57,3 +57,12 @@ is a bijection, an embedding is an injection. Cardinal order on the quotient
 and arithmetic on it use `Cardinal`. Choice statements below hold in Lean;
 proving several of them using choice is **not** the equivalence over a
 choice-free axiom system. CH is stated, never assumed.
+
+## Chapter07 · Orderings and ordinals
+
+A structure has a typed carrier and a binary relation; `RelIso` preserves
+and reflects that relation. Induction takes the actual well-foundedness
+hypothesis. Use `ZFSet.IsOrdinal` on pure sets and `Ordinal` for order
+numbers. The `toZFSet` and `rank` bridge keeps membership distinct from
+comparison of types. Since `ZFSet` is already well founded, this does not
+show that regularity follows from the other axioms.
