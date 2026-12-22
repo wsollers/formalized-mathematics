@@ -43,3 +43,4 @@ private renders, not every page. No claim of exhaustive item-level review.
 | 21 Quotient Manifolds | 558–581 | 540–563 |
 | 22 Symplectic Manifolds | 582–613 | 564–595 |
 | Appendix A: Review of Topology | 614–634 | 596–616 |
+| Appendix B: Review of Linear Algebra | 635–659 | 617–641 |

@@ -33,6 +33,7 @@ parent does not imply every part is open. No chapter is complete.
 | 21 Quotient Manifolds | 558–581 | 2 | 2 | 139 | 143 |
 | 22 Symplectic Manifolds | 582–613 | 9 | 6 | 191 | 206 |
 | Appendix A: Review of Topology | 614–634 | 17 | 0 | 280 | 297 |
-| Total | 19–634 | 104 | 36 | 3476 | 3616 |
+| Appendix B: Review of Linear Algebra | 635–659 | 19 | 0 | 196 | 215 |
+| Total | 19–659 | 123 | 36 | 3672 | 3831 |
 
-Next: PDF 635.
+Next: PDF 660.

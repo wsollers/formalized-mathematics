@@ -181,3 +181,11 @@ empty source and target. Sequence convergence uses the filter at infinity on
 `IsHomeomorph` is the predicate on the given unbundled function. Compactness
 here is a finite-subcover property, separate from Hausdorff separation.
 
+## Appendix B: Review of Linear Algebra
+
+Vector spaces use real scalars; no finite-dimensionality is required for
+the extension or factorization statements. Matrix rows and columns are
+indexed by `Fin` starting at zero. Nonsingularity means `IsUnit` of the
+matrix, not the existence of a total inverse operation. The inverse formula
+therefore assumes nonsingularity, even though Lean can form `A⁻¹` always.
+
