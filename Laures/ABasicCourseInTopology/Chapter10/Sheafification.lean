@@ -15,7 +15,8 @@ abbrev GeometricSheafification := definition_10_3_1
 def theorem_10_3_2 (X : TopCat.{u}) :
     GeometricSheafification X ⊣ TopCat.Sheaf.forget (Type u) X :=
   ((GermSectionAdjunction X).comp (SheafEtaleEquivalence X).symm.toAdjunction).ofNatIsoRight
-    (isoWhiskerRight (SheafEtaleEquivalence X).unitIso.symm (TopCat.Sheaf.forget (Type u) X))
+    (Functor.isoWhiskerRight (SheafEtaleEquivalence X).unitIso.symm
+      (TopCat.Sheaf.forget (Type u) X))
 abbrev SheafificationAdjunction := theorem_10_3_2
 
 def p220_l27_corrected (family : SetPresheaf X) (target : SetSheaf X) :
@@ -46,11 +47,13 @@ def stalkwiseExtension {family : SetPresheaf X} {target : SetSheaf X}
     letI : IsIso (stalk.map (toSheafify site family)) :=
       TopCat.Presheaf.stalkFunctor_map_unit_toSheafify_isIso point (Type u) family
     letI : IsIso (stalk.map (toSheafify site family) ≫ stalk.map extension.1) := by
-      rw [← stalk.map_comp, factor]
-      exact invertible point
+      have mapped : stalk.map (toSheafify site family) ≫ stalk.map extension.1 = stalk.map arrow :=
+        (stalk.map_comp (toSheafify site family) extension.1).symm.trans
+          (congrArg (fun f : family ⟶ target.presheaf => stalk.map f) factor)
+      exact mapped.symm ▸ (show IsIso (stalk.map arrow) from invertible point)
     exact IsIso.of_isIso_comp_left (stalk.map (toSheafify site family)) _
-  letI := TopCat.Presheaf.isIso_of_stalkFunctor_map_iso extension
-  exact asIso extension
+  exact @asIso _ _ _ _ extension
+    ((TopCat.Presheaf.isIso_iff_stalkFunctor_map_iso extension).mpr stalkMaps)
 
 def constantMap (X : TopCat.{u}) (labels : Type u) [TopologicalSpace labels]
     [DiscreteTopology labels] :

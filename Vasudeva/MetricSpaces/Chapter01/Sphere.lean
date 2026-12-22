@@ -34,7 +34,7 @@ theorem p041_l01 : Function.LeftInverse fromSphere stereo ∧
     simp only [fromSphere, stereo, WithLp.toLp_snd, WithLp.toLp_fst, if_neg north, factor,
       Option.some.injEq]
     have := scale_pos z
-    ext <;> dsimp <;> field_simp
+    apply Complex.ext <;> dsimp <;> field_simp
   · rintro (_ | z)
     · simp [stereo, WithLp.prod_norm_sq_eq_of_L2]
     simp only [stereo, WithLp.prod_norm_sq_eq_of_L2, WithLp.toLp_snd, WithLp.toLp_fst,
@@ -56,7 +56,7 @@ theorem p040_l44 : range stereo = {p | ‖p‖^2 = (1 : ℝ)} := by
       exact norm_eq_zero.mp (by nlinarith)
     exact ⟨none, (WithLp.equiv 2 _).injective (Prod.ext zero.symm north.symm)⟩
   let z : ℂ := ⟨point.fst.re / (1-point.snd), point.fst.im / (1-point.snd)⟩
-  have denominator : 1-point.snd ≠ 0 := sub_ne_zero.mpr north.symm
+  have denominator : 1-point.snd ≠ 0 := sub_ne_zero.mpr (Ne.symm north)
   have size : ‖z‖^2 = (1 + point.snd) / (1 - point.snd) := by
     simp only [Complex.sq_norm, Complex.normSq_apply, z] at sphere ⊢
     field_simp
@@ -65,7 +65,8 @@ theorem p040_l44 : range stereo = {p | ‖p‖^2 = (1 : ℝ)} := by
     rw [scale, size]; field_simp; ring
   refine ⟨some z, (WithLp.equiv 2 _).injective (Prod.ext ?_ ?_)⟩
   · change (⟨2*z.re / scale z, 2*z.im / scale z⟩ : ℂ) = point.fst
-    rw [factor]; ext <;> dsimp [z] <;> field_simp
+    rw [factor]
+    apply Complex.ext <;> dsimp [z] <;> field_simp
   · change (‖z‖^2 - 1) / scale z = point.snd
     rw [factor, size]; field_simp; ring
 abbrev SphereParametrization := p040_l44
@@ -137,7 +138,8 @@ theorem example_1_4_14_iii : CompleteFor chord := by
   have closed : IsClosed (range stereo) := by
     rw [p040_l44]
     exact isClosed_eq (continuous_norm.pow 2) continuous_const
-  obtain ⟨z, rfl⟩ := closed.mem_of_tendsto tends (Eventually.of_forall fun n => mem_range_self _ _)
+  obtain ⟨z, rfl⟩ := closed.mem_of_tendsto tends
+    (Eventually.of_forall fun n => mem_range_self (u n))
   exact ⟨z, Metric.tendsto_atTop.mp tends⟩
 abbrev CompleteExtendedComplexPlane := example_1_4_14_iii
 
@@ -147,7 +149,7 @@ def equator (x : ℝ) : Option ℂ := some (x : ℂ)
 
 theorem p061_l01 (x y : ℝ) : chord (equator x) (equator y) = 2 * realChord x y := by
   rw [equator, equator, (p041_l12 _ _).1, ← Complex.ofReal_sub]
-  simp [scale, realChord, mul_div_assoc]
+  simp only [scale, realChord, Complex.norm_real, Real.norm_eq_abs, sq_abs, mul_div_assoc]
 abbrev RealChordRestriction := p061_l01
 
 theorem p061_l12 : definition_1_2_1 realChord := by
@@ -217,7 +219,7 @@ theorem example_1_4_14_iv :
       refine ⟨N, fun n large => ?_⟩
       change chord (equator (countingReal n)) (equator x) < ε
       rw [p061_l01]; linarith [tail n large]
-    exact Option.noConfusion (p041_l01.1.injective (tendsto_nhds_unique finite p061_l15))
+    exact Option.some_ne_none (x : ℂ) (p041_l01.1.injective (tendsto_nhds_unique finite p061_l15))
   exact ⟨cauchy, divergent, fun complete => divergent (complete countingReal cauchy)⟩
 abbrev IncompleteRealChord := example_1_4_14_iv
 

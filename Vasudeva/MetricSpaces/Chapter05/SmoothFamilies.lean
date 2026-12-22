@@ -46,7 +46,7 @@ theorem exercise_5_6_19 {K : Set UnitCurve} {M : ℝ} (positive : 0 < M)
   obtain ⟨g, controls⟩ := regular f inside
   have estimate := p205_l47 (f := extendCurve f) (g := g) (M := M)
     (fun t member => (controls t member).1) (fun t member => (controls t member).2) x y
-  simpa [extendCurve, projIcc_of_mem x.property, projIcc_of_mem y.property] using
+  simpa [extendCurve] using
     estimate.trans_lt ((lt_div_iff₀' positive).mp near)
 abbrev EquicontinuityByDerivativeBound := @exercise_5_6_19
 

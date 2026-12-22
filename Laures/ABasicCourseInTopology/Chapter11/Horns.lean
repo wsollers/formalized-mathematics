@@ -81,7 +81,7 @@ private def minimumWeight (point : GeometricSimplex (n + 1)) :=
 
 private theorem minimumNonneg (point : GeometricSimplex (n + 1)) :
     0 ≤ minimumWeight index point :=
-  Finset.le_inf' _ (fun vertex _ => point.zero_le vertex)
+  Finset.le_inf' _ (fun vertex _ => stdSimplex.zero_le point vertex)
 
 private def redistributed (point : GeometricSimplex (n + 1)) (vertex : Fin (n + 2)) :=
   point vertex - minimumWeight index point +
@@ -92,7 +92,7 @@ def hornRetraction : C(GeometricSimplex (n + 1), Walls ({index}ᶜ : Set (Fin (n
     intro vertex
     by_cases distinguished : vertex = index
     · simp only [redistributed, distinguished, if_true]
-      nlinarith [point.zero_le index, minimumNonneg index point,
+      nlinarith [stdSimplex.zero_le point index, minimumNonneg index point,
         mul_nonneg (Nat.cast_nonneg (α := ℝ) n) (minimumNonneg index point)]
     · simp only [redistributed, if_neg distinguished, add_zero]
       exact sub_nonneg.mpr (Finset.inf'_le _ (by simp [otherVertices, distinguished])), by

@@ -93,7 +93,7 @@ theorem p166_l13 {A B : Set X} (parts : Separation A B) :
   have complement : Bᶜ = A := by
     ext x
     have covered : x ∈ A ∪ B := by rw [parts.2.2.1]; trivial
-    exact ⟨covered.resolve_right, disjoint_left.mp parts.disjoint⟩
+    exact ⟨covered.resolve_right, fun member => disjoint_left.mp parts.disjoint member⟩
   refine ⟨(continuous_boolIndicator_iff_isClopen B).mpr parts.symm.clopen, ?_,
     (preimage_boolIndicator_false B).trans complement, preimage_boolIndicator_true B⟩
   intro bit

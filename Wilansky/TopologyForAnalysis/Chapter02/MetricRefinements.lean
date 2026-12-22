@@ -80,10 +80,12 @@ theorem cappedRealLaw : IsMetric cappedReal :=
 theorem problem_2_3_103 :
     IsMetric cappedReal ∧ EquivalentDistances dist cappedReal ∧
     ediam (univ : Set ℝ) = ⊤ ∧
-    (letI := asSpace cappedRealLaw.1; ediam (univ : Set ℝ) ≠ ⊤) := by
+    @ediam ℝ (@PseudoMetricSpace.toPseudoEMetricSpace ℝ (asSpace cappedRealLaw.1)) univ ≠ ⊤ := by
   refine ⟨cappedRealLaw,(problem_2_3_102_b distSemimetric).2,ediam_univ_of_noncompact,?_⟩
-  letI := asSpace cappedRealLaw.1
-  exact (problem_2_2_9 _ 0).2 ⟨2,fun x _ => (min_le_right _ (1 : ℝ)).trans_lt (by norm_num)⟩
+  refine (@ArbitraryCenterBound ℝ (asSpace cappedRealLaw.1) univ 0).2 ⟨2, ?_⟩
+  intro x _
+  change cappedReal x 0 < 2
+  exact (min_le_right (dist x 0) (1 : ℝ)).trans_lt (by norm_num)
 abbrev BoundednessNotTopological := problem_2_3_103
 
 theorem problem_2_3_104 (U : Set ℝ) (opened : IsOpen U) :

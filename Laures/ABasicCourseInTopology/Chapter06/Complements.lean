@@ -35,7 +35,7 @@ theorem shrink_ne {m k : ℕ} (z : I × OffEquator m k) : shrink z ≠ 0 :=
 def exercise_6_3_105 (m k : ℕ) : OffEquator m k ≃ₕ ↥(Rim k) where
   toFun := ⟨fun x => ⟨normalize x.val.snd,rim_norm.mpr (norm_normalize x.property.2)⟩,
     by
-      unfold normalize
+      unfold NormedSpace.normalize
       have h : ∀ x : OffEquator m k, ‖x.val.snd‖ ≠ 0 := fun x => norm_ne_zero_iff.mpr x.property.2
       fun_prop (disch := exact h _)⟩
   invFun := ⟨fun y => ⟨toLp 2 (0,y.val),by simpa using rim_norm.mp y.property,
@@ -48,7 +48,7 @@ def exercise_6_3_105 (m k : ℕ) : OffEquator m k ≃ₕ ↥(Rim k) where
       exact ((hc.norm.inv₀ fun z => norm_ne_zero_iff.mpr (shrink_ne z)).smul hc).subtype_mk _
     map_zero_left := fun x => Subtype.ext (by
       change normalize (shrink (0,x)) = toLp 2 (0,normalize x.val.snd)
-      simp [normalize,shrink,← WithLp.toLp_smul])
+      simp [NormedSpace.normalize,shrink,← WithLp.toLp_smul])
     map_one_left := fun x => Subtype.ext (by
       change normalize (shrink (1,x)) = x.val
       rw [show shrink (1,x) = x.val by simp [shrink] <;> rfl,

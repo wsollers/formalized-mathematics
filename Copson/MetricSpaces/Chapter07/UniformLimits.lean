@@ -48,8 +48,9 @@ theorem p107_l18 (pointwise : p107_l06 terms limit) : TendstoUniformly terms lim
   constructor
   · intro uniform ε positive
     obtain ⟨start, tail⟩ := uniform ε positive
-    exact ⟨start, by rintro _ ⟨x, rfl⟩; exact (p107_l17 pointwise positive x).2
-      (fun n late => tail n late x)⟩
+    refine ⟨start, ?_⟩
+    rintro _ ⟨x, rfl⟩
+    exact (p107_l17 pointwise positive x).2 (fun n late => tail n late x)
   · intro bounded ε positive
     obtain ⟨bound, above⟩ := bounded ε positive
     exact ⟨bound, fun n late x => (p107_l17 pointwise positive x).1 n
@@ -88,6 +89,7 @@ abbrev SupremumDistance := @p107_l31
 
 theorem p107_l32 (X Y : Type*) [MetricSpace Y] :
     Chapter02.IsMetric (p107_l31 (X := X) (Y := Y)) := by
+  letI : TopologicalSpace X := ⊥
   have same : (p107_l31 (X := X) (Y := Y)) = dist :=
     funext fun _ => funext fun _ => BoundedContinuousFunction.dist_eq_iSup.symm
   rw [same]
@@ -97,8 +99,9 @@ abbrev SupremumDistanceMetric := p107_l32
 variable {functions : ℕ → BoundedMaps X Y} {target : BoundedMaps X Y}
 
 theorem p108_l18 : TendstoUniformly (fun n x => functions n x) target atTop ↔
-    Tendsto functions atTop (𝓝 target) :=
-  BoundedContinuousFunction.tendsto_iff_tendstoUniformly.symm
+    Tendsto functions atTop (𝓝 target) := by
+  letI : TopologicalSpace X := ⊥
+  exact BoundedContinuousFunction.tendsto_iff_tendstoUniformly.symm
 abbrev UniformAsOrdinaryConvergence := @p108_l18
 
 theorem p108_l02 : TendstoUniformly (fun n x => functions n x) target atTop ↔
@@ -109,15 +112,20 @@ abbrev UniformIffSupErrorsVanish := @p108_l02
 
 theorem p108_l05_counterexample (target : BoundedMaps X Y) :
     Tendsto (fun _ : ℕ => dist target target) atTop (𝓝 0) ∧
-    ¬ ∀ᶠ _ : ℕ in atTop, 0 < dist target target := by simp
+    ¬ ∀ᶠ _ : ℕ in atTop, 0 < dist target target := by
+  rw [dist_self]
+  refine ⟨tendsto_const_nhds, fun eventuallyPositive => ?_⟩
+  obtain ⟨_, positive⟩ := eventuallyPositive.exists
+  exact lt_irrefl _ positive
 abbrev ExactConvergenceAllowsZeroError := @p108_l05_counterexample
 
 theorem p108_l05_corrected (vanishes : Tendsto functions atTop (𝓝 target)) {ε : ℝ}
     (positive : 0 < ε) : ∀ᶠ n in atTop, 0 ≤ dist (functions n) target ∧
       dist (functions n) target < ε ∧ ∀ x, dist (functions n x) (target x) < ε := by
+  letI : TopologicalSpace X := ⊥
   filter_upwards [Metric.tendsto_nhds.mp vanishes ε positive] with n small
   exact ⟨dist_nonneg, small, fun x =>
-    (BoundedContinuousFunction.dist_coe_le_dist x).trans_lt small⟩
+    (BoundedContinuousFunction.dist_coe_le_dist (f := functions n) (g := target) x).trans_lt small⟩
 abbrev NonnegativeErrorControlsAllValues := @p108_l05_corrected
 
 theorem p108_l12 (uniform : TendstoUniformly (fun n x => functions n x) target atTop)
@@ -129,7 +137,7 @@ abbrev HalfToleranceUniformBound := @p108_l12
 variable [MetricSpace X]
 
 theorem p108_l24 (regular : ∀ n, Continuous (terms n)) (uniform : TendstoUniformly terms limit atTop) :
-    Continuous limit := uniform.continuous (Eventually.of_forall regular)
+    Continuous limit := uniform.continuous (Eventually.of_forall regular).frequently
 abbrev UniformLimitIsContinuous := @p108_l24
 
 theorem p108_l27 (regular : ∀ n, Continuous (terms n)) (uniform : TendstoUniformly terms limit atTop)
@@ -194,8 +202,10 @@ theorem p109_l32 (left : Continuous f) (right : Continuous g) {a : X} (above : g
     ∃ b, IsOpen (f ⁻¹' Ioi b ∩ g ⁻¹' Iio b) ∧ a ∈ f ⁻¹' Ioi b ∩ g ⁻¹' Iio b ∧
       f ⁻¹' Ioi b ∩ g ⁻¹' Iio b ⊆ {x | f x > g x} := by
   obtain ⟨b, lower, upper⟩ := exists_between above
-  exact ⟨b, (isOpen_Ioi.preimage left).inter (isOpen_Iio.preimage right), ⟨upper, lower⟩,
-    fun _ inside => lt_trans inside.2 inside.1⟩
+  refine ⟨b, (isOpen_Ioi.preimage left).inter (isOpen_Iio.preimage right), ⟨upper, lower⟩, ?_⟩
+  intro x inside
+  change g x < f x
+  exact lt_trans (show g x < b from inside.2) (show b < f x from inside.1)
 abbrev IntermediateLevelNeighborhood := @p109_l32
 
 theorem p110_l09 (left : Continuous f) (right : Continuous g) :

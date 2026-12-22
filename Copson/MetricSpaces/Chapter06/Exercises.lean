@@ -166,7 +166,7 @@ theorem exercise_6_9 : CompactSpace X ↔ ∀ (I : Type u) [Infinite I] (family 
   constructor
   · intro intersection I infinite family closed empty
     by_contra! never
-    exact (intersection I family closed (fun t => nonempty_iff_ne_empty.mpr (never t))).ne_empty empty
+    exact (intersection I family closed never).ne_empty empty
   · intro finiteWitness I infinite family closed finite
     by_contra none
     obtain ⟨selected, empty⟩ := finiteWitness I family closed (not_nonempty_iff_eq_empty.mp none)

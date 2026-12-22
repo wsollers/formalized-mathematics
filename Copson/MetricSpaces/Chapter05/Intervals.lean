@@ -128,7 +128,10 @@ theorem p074_l19 {x : ℝ} (missing : x ∉ A) (left : (A ∩ Iio x).Nonempty)
   refine (p069_l32 _).mpr ⟨Iio x, Ioi x, isOpen_Iio, isOpen_Ioi,
     disjoint_left.mpr fun _ below above =>
       lt_asymm (mem_Iio.mp below) (mem_Ioi.mp above), ?_, left, right⟩
-  exact fun y member => lt_or_gt_of_ne fun equal => missing (equal ▸ member)
+  intro y member
+  have different : y ≠ x := fun equal => missing (equal ▸ member)
+  rw [mem_union, mem_Iio, mem_Ioi]
+  exact lt_or_gt_of_ne different
 abbrev MissingInteriorPointDisconnects := @p074_l19
 
 theorem p074_l24 (connected : IsPreconnected A) {x : ℝ}

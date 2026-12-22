@@ -71,11 +71,15 @@ theorem exercise_3_36 [CompactSpace X] (s : Setoid X) : CompactSpace (Quotient s
 abbrev CompactIdentification := @exercise_3_36
 
 section Models
+def quotientModel [TopologicalSpace Y] {f : X → Y} (quotientMap : IsQuotientMap f) :
+    Quotient (Setoid.ker f) ≃ₜ Y :=
+  IsQuotientMap.homeomorph (f := (⟨f, quotientMap.continuous⟩ : ContinuousMap X Y)) quotientMap
+
 variable {A Z : Type*} [MetricSpace A] [CompactSpace A] [TopologicalSpace Z] [T2Space Z]
   {f : A → Z}
 
 def compactModel (hf : Continuous f) (hs : Surjective f) : Quotient (Setoid.ker f) ≃ₜ Z :=
-  (IsQuotientMap.of_surjective_continuous hs hf).homeomorph
+  quotientModel (IsQuotientMap.of_surjective_continuous hs hf)
 
 /-- Pull back to all representatives. Closedness of the model map is
 essential in passing from separate local neighborhoods to one neighborhood. -/

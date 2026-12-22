@@ -37,8 +37,8 @@ def p134_l20 (x y : X) :
 abbrev ArrowsAsComponents := @p134_l20
 
 theorem p135_l13 (p : Path x y) (q : Path y z) :
-    (⟦p⟧ : FundamentalGroupoid.mk x ⟶ FundamentalGroupoid.mk y) ≫
-      (⟦q⟧ : FundamentalGroupoid.mk y ⟶ FundamentalGroupoid.mk z) = ⟦p.trans q⟧ := rfl
+    CategoryStruct.comp (X := FundamentalGroupoid.mk x) (Y := FundamentalGroupoid.mk y)
+      (Z := FundamentalGroupoid.mk z) ⟦p⟧ ⟦q⟧ = ⟦p.trans q⟧ := rfl
 abbrev ComposeRepresentatives := @p135_l13
 
 theorem p135_l14 :
@@ -62,7 +62,9 @@ theorem theorem_7_1_2 : ContractibleSpace (Path (0 : I) 1) := by
        continuous_toFun := Path.continuous_uncurry_iff.mp ?_
        map_zero_left := fun p => Path.Homotopy.eval_zero _
        map_one_left := fun p => (Path.Homotopy.eval_one _).trans (Path.ext rfl) }⟩⟩
-  dsimp [H,Path.Homotopy.eval,Path.Homotopy.reparam,Path.id,P]
+  apply Topology.IsInducing.subtypeVal.continuous_iff.mpr
+  change Continuous (fun z : (I × P) × I =>
+    (1 - z.1.1.val) * z.2.val + z.1.1.val * (z.1.2 z.2).val)
   fun_prop
 abbrev IntervalClocksContractible := theorem_7_1_2
 
@@ -103,8 +105,9 @@ instance example_7_1_4_relation {A : Type*} (r : Setoid A) : Groupoid (Related r
 abbrev RelationGroupoid := @example_7_1_4_relation
 
 theorem p136_l22 {A : Type*} {r : Setoid A} (a b : Related r) :
-    Subsingleton (a ⟶ b) ∧ (Nonempty (a ⟶ b) ↔ r.r a.pt b.pt) :=
-  ⟨inferInstance,fun ⟨f⟩ => f.down,fun h => ⟨⟨h⟩⟩⟩
+    Subsingleton (a ⟶ b) ∧ (Nonempty (a ⟶ b) ↔ r.r a.pt b.pt) := by
+  change Subsingleton (PLift (r.r a.pt b.pt)) ∧ (Nonempty (PLift (r.r a.pt b.pt)) ↔ _)
+  exact ⟨inferInstance,fun ⟨f⟩ => f.down,fun h => ⟨⟨h⟩⟩⟩
 abbrev ThinArrowTest := @p136_l22
 
 abbrev example_7_1_4_action (G A : Type*) [Group G] [MulAction G A] := ActionCategory G A
@@ -113,7 +116,7 @@ abbrev TransportGroupoid := example_7_1_4_action
 theorem p136_l26 {G A : Type*} [Group G] [MulAction G A]
     {a b c : ActionCategory G A} (f : a ⟶ b) (g : b ⟶ c) :
     f.val • a.back = b.back ∧ (f ≫ g).val = g.val * f.val ∧
-    (𝟙 a).val = 1 ∧ (Groupoid.inv f).val = f.val⁻¹ :=
+    Subtype.val (𝟙 a) = 1 ∧ Subtype.val (Groupoid.inv f) = f.val⁻¹ :=
   ⟨f.property,rfl,rfl,rfl⟩
 abbrev TransportRules := @p136_l26
 
@@ -168,9 +171,8 @@ abbrev HigherGroup := @definition_7_1_8
 def p137_l28 (n : ℕ) (x : X) : HigherGroup (n+1) x ≃
     Components (↥(GenLoop (Fin (n+1)) X x)) :=
   (homotopyGroupEquivFundamentalGroup (0 : Fin (n+1))).trans
-    ((p137_l21 _).trans (Quotient.congr (GenLoop.loopHomeo (0 : Fin (n+1))).symm.toEquiv
-      fun _ _ => ⟨fun h => Joined.map h (Homeomorph.continuous _),
-        fun h => by simpa using Joined.map h (GenLoop.loopHomeo (0 : Fin (n+1))).continuous⟩))
+    ((p137_l21 _).trans (ComponentsHomotopyInvariant
+      (GenLoop.loopHomeo (x := x) (0 : Fin (n+1))).symm.toHomotopyEquiv))
 abbrev HigherLoopComponents := @p137_l28
 
 def p137_l29 (n : ℕ) (x : X) : Group (HigherGroup (n+1) x) := inferInstance
@@ -183,15 +185,13 @@ theorem p142_l29 (n : ℕ) (x : X) (a b : HigherGroup (n+2) x) : a * b = b * a :
 abbrev HigherGroupsAbelian := @p142_l29
 
 theorem p142_l33 (n : ℕ) (x : X) (a b : ↥(GenLoop (Fin (n+1)) X x)) :
-    (⟦a⟧ : HomotopyGroup (Fin (n+1)) X x) * ⟦b⟧ = ⟦GenLoop.transAt 0 b a⟧ :=
-  HomotopyGroup.mul_spec (i := 0)
+    ((· * ·) : _ → _ → HomotopyGroup (Fin (n+1)) X x) ⟦a⟧ ⟦b⟧ = ⟦GenLoop.transAt 0 b a⟧ :=
+  HomotopyGroup.mul_spec (i := (0 : Fin (n+1))) (p := a) (q := b)
 abbrev FirstCoordinateProduct := @p142_l33
 
 theorem figure_7_5 (x : X) (a b : ↥(GenLoop (Fin 2) X x)) :
     GenLoop.Homotopic (GenLoop.transAt 0 a b) (GenLoop.transAt 0 b a) :=
-  Quotient.exact (show (⟦GenLoop.transAt 0 a b⟧ : HomotopyGroup (Fin 2) X x) =
-    ⟦GenLoop.transAt 0 b a⟧ by
-      rw [← p142_l33 1 x b a, ← p142_l33 1 x a b, mul_comm])
+  Quotient.exact ((p142_l33 1 x b a).symm.trans ((mul_comm _ _).trans (p142_l33 1 x a b)))
 abbrev SwapTwoSquares := @figure_7_5
 
 end Laures.ABasicCourseInTopology.Chapter07

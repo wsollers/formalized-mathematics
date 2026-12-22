@@ -56,7 +56,7 @@ theorem figure_4_16 :
   refine ⟨fun p q h => Prod.ext (inj₁ (congrArg Prod.fst h)) (congrArg Prod.snd h),
     fun p q h => Prod.ext (inj₂ (congrArg Prod.fst h))
       (unitInterval.symm_inj.mp (congrArg Prod.snd h)),fun p q => ?_,
-    ⟨(IsQuotientMap.of_surjective_continuous hs hc).homeomorph⟩⟩
+    ⟨quotientModel (IsQuotientMap.of_surjective_continuous hs hc)⟩⟩
   change (first p.1,p.2) = (second q.1,unitInterval.symm q.2) ↔ _
   rw [Prod.mk.injEq,join_arcs,Subtype.ext_iff,unitInterval.coe_symm_eq,eq_sub_iff_add_eq]
 abbrev PairedReversedStripsGiveCylinder := figure_4_16

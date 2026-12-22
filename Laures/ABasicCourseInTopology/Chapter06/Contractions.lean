@@ -43,7 +43,7 @@ theorem example_6_3_10_star {S : Set E} {a : E} (ha : a ∈ S) (h : StarConvex �
 abbrev StarShapedContractible := @example_6_3_10_star
 
 theorem p123_l12_counterexample : Convex ℝ (∅ : Set ℝ) ∧ ¬ ContractibleSpace ↥(∅ : Set ℝ) := by
-  refine ⟨convex_empty _ _,fun h => ?_⟩
+  refine ⟨convex_empty,fun h => ?_⟩
   obtain ⟨x,_⟩ := id_nullhomotopic ↥(∅ : Set ℝ)
   exact x.property
 abbrev EmptyConvexNotContractible := p123_l12_counterexample
@@ -60,7 +60,7 @@ theorem sameMap {f g : C(X,Y)} (h : ∀ x, f x = g x) : f.Homotopic g :=
 
 theorem radial_nonzero (x : E) (hx : x ≠ 0) (t : I) :
     (1-t.val) • normalize x + t.val • x ≠ 0 := by
-  rw [normalize,smul_smul,← add_smul]
+  rw [NormedSpace.normalize,smul_smul,← add_smul]
   have hn := norm_pos_iff.mpr hx
   refine smul_ne_zero (ne_of_gt ?_) hx
   rcases eq_or_lt_of_le t.property.1 with h|h
@@ -76,7 +76,7 @@ def example_6_3_10_radial (n : ℕ) : {x : Rn n // x ≠ 0} ≃ₕ ↥(Rim n) wh
   left_inv := ⟨{
     toFun := fun z => ⟨_,radial_nonzero z.2.val z.2.property z.1⟩
     continuous_toFun := by
-      dsimp [normalize]
+      dsimp [NormedSpace.normalize]
       have h : ∀ x : I × {v : Rn n // v ≠ 0}, ‖x.2.val‖ ≠ 0 :=
         fun x => norm_ne_zero_iff.mpr x.2.property
       fun_prop (disch := exact h _)
@@ -110,7 +110,9 @@ def ray {n : ℕ} (t : I) (v : Rim n) : Disk n :=
 
 def coneMap (n : ℕ) : C(Unit ⊕ (I × ↥(Rim n)),↥(Disk n)) :=
   ⟨Sum.elim (fun _ => ⟨0,disk_norm.mpr (by simp)⟩) (fun z => ray z.1 z.2),
-    continuous_const.sumElim (by unfold ray; fun_prop)⟩
+    continuous_const.sumElim (show Continuous (fun z : I × ↥(Rim n) => ray z.1 z.2) by
+      unfold ray
+      fun_prop)⟩
 
 theorem coneSurj (n : ℕ) : Function.Surjective (coneMap n) := by
   intro x
@@ -139,11 +141,11 @@ theorem exercise_6_3_104 {n : ℕ} (f : C(↥(Rim n),X)) :
         have hr : ‖(ray t v).val‖ = t.val := by
           simp [ray,norm_smul,Real.norm_eq_abs,abs_of_nonneg t.property.1,rim_norm.mp v.property]
         have hr' : normalize (ray t v).val = v.val := by
-          rw [normalize,hr]
+          rw [NormedSpace.normalize,hr]
           exact inv_smul_smul₀ h _
         change g (ray t v) = H.symm (t,v)
         unfold g
-        rw [dif_neg (smul_ne_zero h hv)]
+        rw [dif_neg (show (ray t v).val ≠ 0 from smul_ne_zero h hv)]
         exact congrArg H.symm (Prod.ext (Subtype.ext hr) (Subtype.ext hr'))
     have hc := (coneMap n).continuous
     have hq := hc.isClosedMap.isQuotientMap hc (coneSurj n)

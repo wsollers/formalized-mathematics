@@ -30,7 +30,7 @@ def bearing (a : ℂ) : C(Avoid a,Circle) :=
 
 private theorem angular (z : ℂ) :
     (Wrap (z.im / (2*π)) : ℂ) = normalize (Complex.exp z) := by
-  rw [wrap_exp,mul_div_cancel₀ _ (show 2*π ≠ 0 by positivity),Circle.coe_exp,normalize,
+  rw [wrap_exp,mul_div_cancel₀ _ (show 2*π ≠ 0 by positivity),Circle.coe_exp,NormedSpace.normalize,
     Complex.norm_exp,Complex.real_smul,Complex.ofReal_inv,Complex.ofReal_exp]
   rw [← Complex.exp_neg,← Complex.exp_add]
   exact congrArg Complex.exp (by rw [neg_add_eq_sub,eq_sub_iff_add_eq',Complex.re_add_im])
@@ -74,7 +74,7 @@ theorem p132_l32 (γ : PlaneLoop a) (h : RegularTrace γ) :
     apply ContinuousMap.ext
     intro t
     apply Circle.ext
-    exact (angular (L t.val)).trans (congrArg normalize (hL _))
+    exact (angular (L t.val)).trans (congrArg NormedSpace.normalize (hL _))
   have hd : Degree ((bearing a).comp γ) = n := by
     apply Int.cast_injective (R := ℝ)
     rw [p127_l24 _ _ hq]

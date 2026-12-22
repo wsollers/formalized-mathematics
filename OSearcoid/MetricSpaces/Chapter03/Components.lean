@@ -123,8 +123,8 @@ abbrev FiniteSetContainsItsBoundary := @theorem_3_3_1
 
 theorem p058_l08_counterexample :
     (∅ : Set ℝ).Finite ∧ (∅ : Set ℝ) ≠ univ ∧
-    ¬∃ w ∈ (∅ : Set ℝ), PointDistance (0:ℝ) ∅ = edist (0:ℝ) w := by
-  simp
+    ¬∃ w ∈ (∅ : Set ℝ), PointDistance (0:ℝ) ∅ = edist (0:ℝ) w :=
+  ⟨finite_empty, Ne.symm univ_nonempty.ne_empty, by simp⟩
 abbrev ProperFiniteSetMayLackMinimizer := p058_l08_counterexample
 
 theorem p058_l09 {F : Set X} (finite : F.Finite) (inhabited : F.Nonempty) (x : X)
@@ -133,8 +133,9 @@ theorem p058_l09 {F : Set X} (finite : F.Finite) (inhabited : F.Nonempty) (x : X
   obtain ⟨w, member, least⟩ := Set.exists_min_image F (dist x) finite inhabited
   have value : PointDistance x F = edist x w :=
     (pointDistance_at_minimum member least).trans (edist_dist _ _).symm
-  exact ⟨w, member, value, by rw [value, edist_dist]; exact ENNReal.ofReal_pos.mpr
-    (dist_pos.mpr fun same => outside (same.symm ▸ member))⟩
+  refine ⟨w, member, value, ?_⟩
+  rw [value, edist_dist]
+  exact ENNReal.ofReal_pos.mpr (dist_pos.mpr fun same => outside (same.symm ▸ member))
 abbrev NonemptyFiniteSetHasPositiveExternalMinimum := @p058_l09
 
 abbrev DetachedPoint := (Icc (1 : ℝ) 2 ∪ {0} : Set ℝ)

@@ -9,7 +9,7 @@ variable {k m n : ℕ}
 
 private lemma cutPositive (weights : GeometricSimplex k) (positive : ∀ index, 0 < weights index)
     (index : Fin (k + 1)) : 0 < cumulative weights index :=
-  (positive index).trans_le (Finset.single_le_sum (fun vertex _ => weights.zero_le vertex)
+  (positive index).trans_le (Finset.single_le_sum (fun vertex _ => stdSimplex.zero_le weights vertex)
     (Finset.mem_filter.mpr ⟨Finset.mem_univ _, le_rfl⟩))
 
 private lemma cutBound (weights : GeometricSimplex k) (index : Fin (k + 1)) :

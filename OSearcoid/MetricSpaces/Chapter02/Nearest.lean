@@ -174,7 +174,8 @@ theorem p050_l41 {line : ℝ → X} (copy : Isometry line) (z : X) :
     obtain ⟨x, limit⟩ := p050_l39 (bounded.subset included) infinite
     rw [accumulation_eq_derivedSet] at limit
     exact ⟨x, closure_minimal included closed (derivedSet_subset_closure subset limit), limit⟩
-  obtain ⟨a, member, least⟩ := compact.isSeqCompact.isCompact.exists_isMinOn ⟨0, le_rfl⟩
+  have containsZero : (0 : ℝ) ∈ candidates := by simp [candidates]
+  obtain ⟨a, member, least⟩ := compact.isSeqCompact.isCompact.exists_isMinOn ⟨0, containsZero⟩
     (continuous_const.dist copy.continuous : Continuous (fun x => dist z (line x))).continuousOn
   refine ⟨line a, (nearest_range_iff line z a).mpr fun b => ?_⟩
   rcases le_total (dist z (line b)) (dist z (line 0)) with inside | outside

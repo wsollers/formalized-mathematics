@@ -27,7 +27,8 @@ lemma weightPositive (i : ℕ) : 0 < weight i := by
   positivity
 
 lemma weightsSummable : Summable weight := by
-  simpa [weight] using (summable_nat_add_iff 1).mpr (Real.summable_pow_div_factorial 1)
+  change Summable (fun i : ℕ => 1 / ((i + 1).factorial : ℝ))
+  simpa only [one_pow] using (summable_nat_add_iff 1).mpr (Real.summable_pow_div_factorial 1)
 
 variable {spaces : ℕ → Type*} [∀ i, MetricSpace (spaces i)]
 
@@ -53,7 +54,8 @@ theorem exercise_4_7_i (spaces : ℕ → Type*) [∀ i, MetricSpace (spaces i)] 
     · intro zero
       funext i
       by_contra different
-      have nonzero := mt (p026_l32 p025_l13 (x i) (y i)).mp different
+      have nonzero : Compressed dist (x i) (y i) ≠ 0 :=
+        mt (p026_l32 p025_l13 (x i) (y i)).mp different
       have positive : 0 < coordinateCharge x y i :=
         mul_pos (weightPositive i) (lt_of_le_of_ne (p027_l07 p025_l13 _ _).1 nonzero.symm)
       exact ((chargesSummable x y).tsum_pos (fun j => (chargeBounds x y j).1) i positive).ne' zero
@@ -100,8 +102,7 @@ lemma productLimit {terms : ℕ → ∀ i, spaces i} {limit : ∀ i, spaces i}
       rw [Real.norm_of_nonneg (chargeBounds _ _ _).1]
       exact (chargeBounds _ _ _).2)
   rw [tsum_zero] at result
-  exact result.congr' (Eventually.of_forall fun n =>
-    tsum_apply (Pi.summable.mpr fun m => chargesSummable (terms m) limit))
+  exact result
 
 theorem exercise_4_7_ii (spaces : ℕ → Type*) [∀ i, MetricSpace (spaces i)]
     [∀ i, CompleteSpace (spaces i)] : CompleteFor (FactorialDistance (spaces := spaces)) := by

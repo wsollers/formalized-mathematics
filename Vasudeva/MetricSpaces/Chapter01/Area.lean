@@ -122,7 +122,7 @@ theorem p050_l40 (n : ℕ) :
     intro t member
     have inside : t ∈ UnitSegment := ⟨member.1, member.2.trans small⟩
     have below : k*t ≤ 1 := by rw [mul_comm]; exact (le_div_iff₀ positive).mp member.2
-    simp only [error, extendCurve, projIcc_of_mem inside, ramp, ContinuousMap.coe_mk,
+    simp only [error, extendCurve, projIcc_of_mem zero_le_one inside, ramp, ContinuousMap.coe_mk,
       ContinuousMap.one_apply, Real.norm_eq_abs]
     change |min 1 (k*t) - 1| = _
     rw [min_eq_right below, abs_of_nonpos (sub_nonpos.mpr below), neg_sub]
@@ -131,7 +131,7 @@ theorem p050_l40 (n : ℕ) :
     intro t member
     have inside : t ∈ UnitSegment := ⟨(by positivity : 0 ≤ 1/k).trans member.1, member.2⟩
     have above : 1 ≤ k*t := by rw [mul_comm]; exact (div_le_iff₀ positive).mp member.1
-    simp only [error, extendCurve, projIcc_of_mem inside, ramp, ContinuousMap.coe_mk,
+    simp only [error, extendCurve, projIcc_of_mem zero_le_one inside, ramp, ContinuousMap.coe_mk,
       ContinuousMap.one_apply, Real.norm_eq_abs]
     change |min 1 (k*t) - 1| = _
     rw [min_eq_left above, sub_self, abs_zero]

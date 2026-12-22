@@ -35,7 +35,7 @@ lemma glueModel (a : I → A) (b : I → B) (f : A → X) (g : B → X)
     · exact (hg h) ▸ s.refl _
   change Nonempty (Quotient s ≃ₜ X)
   rw [le_antisymm sub h]
-  exact ⟨hq.homeomorph⟩
+  exact ⟨Chapter03.quotientModel hq⟩
 
 structure Patch (X : Type*) [TopologicalSpace X] where
   map : Chapter01.Disc → X

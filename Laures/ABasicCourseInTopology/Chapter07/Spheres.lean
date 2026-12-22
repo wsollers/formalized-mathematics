@@ -68,7 +68,7 @@ abbrev HigherSpheresSimplyConnected := theorem_7_2_8
 def planeRetract : {z : ℂ // z ≠ 0} ≃ₕ Circle where
   toFun := ⟨fun z => ⟨normalize z.val,by simp [Metric.mem_sphere,norm_normalize z.property]⟩,by
     apply Continuous.subtype_mk
-    unfold normalize
+    unfold NormedSpace.normalize
     exact (continuous_subtype_val.norm.inv₀ fun z => norm_ne_zero_iff.mpr z.property).smul
       continuous_subtype_val⟩
   invFun := ⟨fun z => ⟨z.val,z.coe_ne_zero⟩,continuous_subtype_val.subtype_mk _⟩
@@ -77,7 +77,7 @@ def planeRetract : {z : ℂ // z ≠ 0} ≃ₕ Circle where
     continuous_toFun := by
       apply Continuous.subtype_mk
       have c : Continuous (fun z : I × {z : ℂ // z ≠ 0} => z.2.val) := by fun_prop
-      unfold normalize
+      unfold NormedSpace.normalize
       exact ((continuous_const.sub continuous_fst.subtype_val).smul
         ((c.norm.inv₀ fun z => norm_ne_zero_iff.mpr z.2.property).smul c)).add
           (continuous_fst.subtype_val.smul c)

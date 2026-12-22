@@ -27,8 +27,10 @@ theorem lemma_3_32 {B : Set (Set X)} (hb : IsTopologicalBasis B)
       ∃ s : Finset ι, univ ⊆ ⋃ i ∈ s, U i) : CompactSpace X := by
   apply compact_of_pointwise hb
   intro V hv hx
-  obtain ⟨s,hs⟩ := h V hv (fun x _ => mem_iUnion.mpr ⟨x,hx x⟩)
-  exact ⟨s,fun y => mem_iUnion₂.mp (hs (mem_univ y))⟩
+  obtain ⟨centers, covers⟩ := h V hv (fun x _ => mem_iUnion.mpr ⟨x,hx x⟩)
+  refine ⟨centers, fun y => ?_⟩
+  obtain ⟨x, selected, containsPoint⟩ := mem_iUnion₂.mp (covers (mem_univ y))
+  exact ⟨x, selected, containsPoint⟩
 abbrev CompactByBasisCovers := @lemma_3_32
 
 theorem exercise_3_30 {B : Set (Set X)} (hb : IsTopologicalBasis B)

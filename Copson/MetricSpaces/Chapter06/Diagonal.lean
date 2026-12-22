@@ -68,7 +68,7 @@ theorem p082_l16 [CompleteSpace X] (total : TotallyBoundedSpace X) (terms : ℕ 
   refine ⟨fun _ => center, fun k n => indices (select (k + n)), ?_, ?_, ?_, ?_⟩
   · exact fun _ _ _ lt => increasing (grows (Nat.add_lt_add_left lt _))
   · intro k n
-    rw [show k + 1 + n = k + (n + 1) by omega]
+    exact congrArg (fun j => indices (select j)) (show k + 1 + n = k + (n + 1) by omega)
   · exact fun k => ball_subset_ball (meshDescending (Nat.le_succ k))
   · exact fun k n => ball_subset_ball (meshDescending (Nat.le_add_right k n)) (near (k+n))
 abbrev NestedReciprocalBallSelections := @p082_l16
@@ -92,7 +92,6 @@ theorem p082_l18 {terms centers : ℕ → X} {rows : ℕ → ℕ → ℕ}
   · apply strictMono_nat_of_lt_succ
     intro k
     obtain ⟨select, grows, step⟩ := refineRows k
-    dsimp
     rw [step]
     exact increasing k ((Nat.lt_succ_self k).trans_le (grows.id_le _))
   · intro k m later

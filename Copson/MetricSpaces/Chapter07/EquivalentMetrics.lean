@@ -24,10 +24,12 @@ theorem p097_l07 (left right : TopologicalSpace X) :
   · rintro ⟨forward, inverse, undo, _, backward⟩
     have same : inverse = id := funext undo
     subst inverse
-    exact fun U => ⟨backward.isOpen_preimage U, forward.isOpen_preimage U⟩
+    exact fun U => ⟨(@continuous_def X X right left id).mp backward U,
+      (@continuous_def X X left right id).mp forward U⟩
   · intro opens
-    exact ⟨⟨fun U => (opens U).mpr⟩, id, fun _ => rfl, fun _ => rfl,
-      ⟨fun U => (opens U).mp⟩⟩
+    exact ⟨(@continuous_def X X left right id).mpr (fun U => (opens U).mpr),
+      id, fun _ => rfl, fun _ => rfl,
+      (@continuous_def X X right left id).mpr (fun U => (opens U).mp)⟩
 abbrev IdentityHomeomorphismIffSameOpens := @p097_l07
 
 abbrev p097_l12 (X : Type*) [MetricSpace X] : Set (Set X) := {U | IsOpen U}

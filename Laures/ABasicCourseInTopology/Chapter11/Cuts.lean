@@ -16,7 +16,7 @@ lemma cumulativeMono (weights : GeometricSimplex n) : Monotone (cumulative weigh
   intro first last ordered
   exact Finset.sum_le_sum_of_subset_of_nonneg
     (Finset.monotone_filter_right _ (fun _ _ before => before.trans ordered))
-    (fun index _ _ => weights.zero_le index)
+    (fun index _ _ => stdSimplex.zero_le weights index)
 
 lemma cumulativeSucc (weights : GeometricSimplex n) (index : Fin n) :
     cumulative weights index.succ = cumulative weights index.castSucc + weights index.succ := by
@@ -75,7 +75,7 @@ lemma cutBounds {weights : GeometricSimplex n} {value : ℝ} (member : value ∈
     0 < value ∧ value ≤ 1 := by
   obtain ⟨nonzero, belongs⟩ := Finset.mem_erase.mp member
   obtain ⟨index, _, rfl⟩ := Finset.mem_image.mp belongs
-  exact ⟨lt_of_le_of_ne (Finset.sum_nonneg (fun vertex _ => weights.zero_le vertex)) nonzero.symm,
+  exact ⟨lt_of_le_of_ne (Finset.sum_nonneg (fun vertex _ => stdSimplex.zero_le weights vertex)) nonzero.symm,
     (cumulativeMono weights (Fin.le_last index)).trans_eq (cumulativeLast weights)⟩
 
 lemma oneCut (weights : GeometricSimplex n) : 1 ∈ cuts weights :=
@@ -192,7 +192,7 @@ lemma selectorImage (projection : Fin (m + 1) →o Fin (n + 1)) (weights : Geome
         intro index member
         exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,
           projection.monotone (Finset.mem_filter.mp member).2⟩)
-        (fun index _ _ => weights.zero_le index))
+        (fun index _ _ => stdSimplex.zero_le weights index))
   · let image := stdSimplex.map projection weights
     have reached := (select_le image bound _).mp le_rfl
     obtain zero | ⟨last, below, same⟩ :=

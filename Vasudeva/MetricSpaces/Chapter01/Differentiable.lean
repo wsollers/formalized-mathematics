@@ -44,7 +44,7 @@ theorem p069_l13 (pair : Jet) :
       (regular.intervalIntegrable 0 t) (regular.stronglyMeasurableAtFilter _ _) regular.continuousAt
     apply (derivative.add_const (pair.fst ⟨0, by norm_num⟩)).hasDerivWithinAt.congr_of_mem _ inside
     intro s member
-    rw [extendCurve, projIcc_of_mem member]
+    rw [extendCurve, projIcc_of_mem zero_le_one member]
     exact sub_eq_iff_eq_add.mp (identity ⟨s, member⟩)
   · intro derivative t
     have result := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le t.property.1
@@ -53,8 +53,7 @@ theorem p069_l13 (pair : Jet) :
         (derivative s ⟨inOpen.1.le, inOpen.2.le.trans t.property.2⟩).hasDerivAt
           (Icc_mem_nhds inOpen.1 (inOpen.2.trans_le t.property.2)))
       ((continuousExtension pair.snd).intervalIntegrable _ _)
-    simpa only [primitiveAt, extendCurve, projIcc_of_mem t.property,
-      projIcc_of_mem (show (0 : ℝ) ∈ UnitSegment from ⟨le_rfl, zero_le_one⟩)] using result.symm
+    simpa only [primitiveAt, extendCurve, projIcc_val, projIcc_left] using result.symm
 abbrev ContinuousDerivativeGraph := p069_l13
 
 theorem p069_l30 {first second : Jet} (a : first ∈ compatible) (b : second ∈ compatible)

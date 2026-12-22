@@ -9,6 +9,13 @@ namespace OSearcoid.MetricSpaces.Chapter02
 open Set Metric Chapter01
 open scoped ENNReal
 
+private theorem pointDistanceAsInfimum {Y : Type*} {d : Y → Y → ℝ} (metric : IsMetric d)
+    (a : Y) (S : Set Y) :
+    @PointDistance Y metric.toSpace a S = ⨅ x ∈ S, ENNReal.ofReal (d a x) := by
+  letI := metric.toSpace
+  change (⨅ x ∈ S, edist a x) = _
+  exact iInf_congr fun x => iInf_congr fun _ => edist_dist a x
+
 section Products
 
 variable {ι : Type*} [Fintype ι] [Nonempty ι] {X : ι → Type*} [∀ i, MetricSpace (X i)]
@@ -45,11 +52,10 @@ theorem p296_l57 (conserves : definition_1_6_2 e)
     exact (infEDist_le_edist_of_mem projected).trans
       ((edist_dist _ _).trans_le (ENNReal.ofReal_le_ofReal
         ((dist_le_pi_dist a x j).trans (conserves.2 a x).1)))
-  letI := conserves.1.toSpace
-  refine ⟨i, ⟨mem_range_self i, ?_⟩, bot_lt_iff_ne_bot.mpr (isolated i).2,
-    le_infEDist.mpr fun x member => ?_⟩
+  refine ⟨i, ⟨mem_range_self i, ?_⟩, bot_lt_iff_ne_bot.mpr (isolated i).2, ?_⟩
   · rintro _ ⟨j, rfl⟩; exact smallest j (Finset.mem_univ j)
-  rw [edist_dist]; exact bound x member.1 member.2
+  rw [pointDistanceAsInfimum conserves.1]
+  exact le_iInf₂ fun x member => bound x member.1 member.2
 abbrev MinimumProjectedGapBoundsProductGap := @p296_l57
 
 theorem exercise_2_10_a (limit : a ∈ productLimits conserves S) :
@@ -133,13 +139,13 @@ theorem p297_l06 :
   rw [image]
   refine ⟨rfl, (theorem_2_6_4_i (by simp : (0 : ℝ) ∉ Ioi 0)).mpr ?_⟩
   apply mem_closure_iff_infEDist_zero.mp
-  rw [closure_Ioi]; exact le_rfl
+  simp [closure_Ioi]
 abbrev UnmarkedCrossProjectedLimits := p297_l06
 
 theorem p296_l67 (i : Fin 2) :
     projection markedCross i = Ici 0 ∧ (0 : ℝ) ∈ AccumulationPoints (projection markedCross i) := by
   have image : projection markedCross i = insert 0 (projection cross i) := by
-    simp only [markedCross, projection, image_insert, Pi.zero_apply]
+    simp only [markedCross, projection, Set.image_insert_eq, Pi.zero_apply]
   refine ⟨?_, theorem_2_6_5 (show projection cross i ⊆ projection markedCross i by
     rw [image]; exact subset_insert _ _) (p297_l06.2 i).2⟩
   rw [image, (p297_l06.2 i).1]
@@ -165,20 +171,17 @@ theorem p297_l08 (conserves : definition_1_6_2 (X := fun _ : Fin 2 => ℝ) e) :
   have upper (r : ℝ) (positive : 0 < r) : e 0 ![r, 1] ≤ r + 1 := by
     apply (conserves.2 _ _).2.trans
     simp [sumDistance, Fin.sum_univ_two, Real.dist_eq, abs_of_pos positive]
-  letI := conserves.1.toSpace
-  have inhabited : cross.Nonempty := ⟨![1, 1], Or.inl ⟨zero_lt_one, rfl⟩⟩
-  have realGap : infDist 0 cross = 1 := by
-    refine le_antisymm ?_ ((le_infDist inhabited).mpr (fun _ member => lower _ member))
-    by_contra! greater
-    let r := (infDist 0 cross - 1) / 2
-    have positive : 0 < r := half_pos (sub_pos.mpr greater)
-    have near : infDist 0 cross ≤ r + 1 :=
-      (infDist_le_dist_of_mem (show ![r, 1] ∈ cross from Or.inl ⟨positive, rfl⟩)).trans
-        (upper r positive)
-    dsimp [r] at near
-    linarith
-  exact (ENNReal.ofReal_toReal (infEDist_ne_top inhabited)).symm.trans
-    ((congrArg ENNReal.ofReal realGap).trans ENNReal.ofReal_one)
+  change @PointDistance CoordinatePlane conserves.1.toSpace 0 cross = 1
+  rw [pointDistanceAsInfimum conserves.1]
+  refine le_antisymm (ENNReal.le_of_forall_pos_le_add ?_) (le_iInf₂ fun x member => ?_)
+  · intro r positive _
+    have positiveReal : 0 < (r : ℝ) := NNReal.coe_pos.mpr positive
+    have onCross : ![(r : ℝ), 1] ∈ cross := Or.inl ⟨positiveReal, rfl⟩
+    refine iInf₂_le_of_le ![(r : ℝ), 1] onCross
+      ((ENNReal.ofReal_le_ofReal (upper r positiveReal)).trans_eq ?_)
+    rw [ENNReal.ofReal_add positiveReal.le zero_le_one, ENNReal.ofReal_coe_nnreal,
+      ENNReal.ofReal_one, add_comm]
+  exact ENNReal.ofReal_one.symm.trans_le (ENNReal.ofReal_le_ofReal (lower x member))
 abbrev UnmarkedCrossDistanceOne := @p297_l08
 
 theorem exercise_2_9_b (conserves : definition_1_6_2 (X := fun _ : Fin 2 => ℝ) e) :

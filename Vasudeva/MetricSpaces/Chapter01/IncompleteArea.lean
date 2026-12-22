@@ -21,7 +21,7 @@ lemma rightArea (n : ℕ) : area (1/2) 1 (extendCurve (transition n)) (fun _ => 
     have inside : t ∈ UnitSegment := ⟨by linarith [member.1], member.2⟩
     have above : 1 ≤ steep n * (t - 1/2) + 1 := by
       linarith [mul_nonneg positive.le (sub_nonneg.mpr member.1)]
-    simp [extendCurve, projIcc_of_mem inside, transition, min_eq_left above]
+    simp [extendCurve, projIcc_of_mem zero_le_one inside, transition, min_eq_left above]
   rw [integral_congr agrees, intervalIntegral.integral_zero]
 
 theorem p053_l69 (n : ℕ) : stepError (transition n) = 1 / (2 * steep n) := by
@@ -43,7 +43,8 @@ theorem p053_l69 (n : ℕ) : stepError (transition n) = 1 / (2 * steep n) := by
     rw [mul_sub, mul_one_div_cancel positive.ne'] at bound
     have small : k * (t-1/2) + 1 ≤ 0 := by linarith
     have clipped := max_eq_left ((min_le_right (1 : ℝ) _).trans small)
-    simp only [error, extendCurve, projIcc_of_mem inside, transition, ContinuousMap.coe_mk, sub_zero]
+    simp only [error, extendCurve, projIcc_of_mem zero_le_one inside, transition,
+      ContinuousMap.coe_mk, sub_zero]
     change ‖max 0 (min 1 (k*(t-1/2)+1))‖ = _
     rw [clipped, norm_zero]
   have last : EqOn error (fun t => k*t + (1-k/2)) (uIcc start (1/2)) := by
@@ -56,7 +57,8 @@ theorem p053_l69 (n : ℕ) : stepError (transition n) = 1 / (2 * steep n) := by
     have low : 0 ≤ k*(t-1/2)+1 := by linarith
     have high : k*(t-1/2)+1 ≤ 1 := by
       linarith [mul_nonpos_of_nonneg_of_nonpos positive.le (sub_nonpos.mpr member.2)]
-    simp only [error, extendCurve, projIcc_of_mem inside, transition, ContinuousMap.coe_mk, sub_zero]
+    simp only [error, extendCurve, projIcc_of_mem zero_le_one inside, transition,
+      ContinuousMap.coe_mk, sub_zero]
     change ‖max 0 (min 1 (k*(t-1/2)+1))‖ = _
     rw [min_eq_right high, max_eq_right low, Real.norm_eq_abs, abs_of_nonneg low]
     ring

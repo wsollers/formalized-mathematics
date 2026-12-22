@@ -1,9 +1,11 @@
 import Vasudeva.MetricSpaces.Chapter01.Cauchy
 import Vasudeva.MetricSpaces.Chapter01.MetricExercises
+import Mathlib.Topology.ContinuousMap.Bounded.Basic
 
 noncomputable section
 namespace Vasudeva.MetricSpaces.Chapter01
 open Set Filter Topology
+open scoped BoundedContinuousFunction
 variable {X : Type*}
 
 -- Here u is read at the printed indices. Its unused value at zero is arbitrary.

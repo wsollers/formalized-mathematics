@@ -56,7 +56,7 @@ theorem p059_l11 : Equivalence (fun t s : ℝ => ∃ n : ℤ, s = t + n) := by
   exact (Setoid.ker Wrap).iseqv
 abbrev IntegerDifferenceEquivalence := p059_l11
 
-def p059_l16 : Quotient (Setoid.ker Wrap) ≃ₜ Circle := figure_3_7.2.homeomorph
+def p059_l16 : Quotient (Setoid.ker Wrap) ≃ₜ Circle := quotientModel figure_3_7.2
 abbrev RealModuloIntegers := p059_l16
 
 theorem p059_l17 (x : ℝ) (n : ℤ) : Wrap (x + n) = Wrap x :=

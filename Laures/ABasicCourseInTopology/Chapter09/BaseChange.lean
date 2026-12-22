@@ -19,8 +19,7 @@ theorem exercise_9_1_152 [MulAction G X] [ContinuousSMul G X] [DiscreteTopology 
   refine ⟨fromProduct.symm,?_⟩
   intro pair
   obtain ⟨coordinates,rfl⟩ := fromProduct.surjective pair
-  rw [fromProduct.symm_apply_apply]
-  rfl
+  exact congrArg Prod.fst (fromProduct.symm_apply_apply coordinates)
 abbrev SelfPullbackOfOrbitProjection := @exercise_9_1_152
 
 variable (projection : C(X,B)) (along : C(T,B))
@@ -58,11 +57,11 @@ def pullChart (chart : Trivialization F projection) (center : T)
     left_inv' := by
       intro point member
       apply Subtype.ext
-      rw [decodeAt _ _ member,point.property,chart.symm_apply_mk_proj (inSource point member)]
+      change point.val.1 ∈ region at member
+      rw [decodeAt point.val.1 _ member,point.property,chart.symm_apply_mk_proj (inSource point member)]
     right_inv' := by
       rintro ⟨parameter,value⟩ ⟨member,_⟩
-      dsimp only
-      rw [decodeAt parameter value member,chart.apply_symm_apply' member]
+      rw [decodeAt parameter value member,chart.apply_symm_apply' (b := along parameter) member]
     open_source := (chart.open_baseSet.preimage along.continuous).preimage (BaseChange projection along).continuous
     open_target := (chart.open_baseSet.preimage along.continuous).prod isOpen_univ
     continuousOn_toFun := continuous_subtype_val.fst.continuousOn.prodMk
@@ -89,7 +88,7 @@ theorem exercise_9_1_153 [MulAction G F] (bundle : StructuredBundle G F projecti
     atlas.2.2.2.2 _ (member left) _ (member right)
   refine ⟨change ∘ along,continuousChange.comp along.continuous.continuousOn
     (fun _ inside => inside),fun parameter inside value => ?_⟩
-  have inRight : parameter ∈ along ⁻¹' (chart right).baseSet := inside.2
+  have inRight : along parameter ∈ (chart right).baseSet := inside.2
   change change (along parameter) • value = _
   rw [represents (along parameter) inside value]
   simp [Trivialization.coordChange,pulled,pullChart,inRight]

@@ -56,7 +56,7 @@ private def expand (n : ℕ) : C(offOrigin n,C(I,offOrigin n)) :=
         (sub_nonneg.mpr z.2.property.2) z.2.property.1 (sub_add_cancel _ _)⟩,
       norm_pos_iff.mpr (radial_nonzero _ (norm_pos_iff.mp z.1.property) _)⟩,by
       have h (z : offOrigin n × I) : ‖z.1.val.val‖ ≠ 0 := z.1.property.ne'
-      dsimp [normalize]
+      dsimp [NormedSpace.normalize]
       fun_prop (disch := exact h _)⟩ : C(offOrigin n × I,offOrigin n))
 
 -- Use the inverse of the overlap chart itself, not an unrelated inclusion of a

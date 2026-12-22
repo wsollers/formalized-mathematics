@@ -50,7 +50,7 @@ private theorem prependGrid {x : ℝ} (grid : ReducedThird x) (d : ℕ) (digit :
   have divisible : 3 ∣ d * 3^n := dvd_mul_of_dvd_right (dvd_pow_self _ positive.ne') _
   refine ⟨n+1, d * 3^n + k, Nat.succ_pos _, by omega, ?_, by omega, ?_⟩
   · rw [pow_succ]; rcases digit with rfl | rfl <;> omega
-  · push_cast; rw [pow_succ]; field_simp; ring
+  · push_cast; rw [pow_succ]; field_simp
 
 private theorem gridFromPair (n : ℕ) {a b : ℝ} (left : a ∈ cantorSet) (right : b ∈ cantorSet)
     (apart : width n < |a-b|) (middle : (a+b)/2 ∈ cantorSet) : ReducedThird ((a+b)/2) := by
@@ -80,7 +80,7 @@ private theorem gridFromPair (n : ℕ) {a b : ℝ} (left : a ∈ cantorSet) (rig
     have side := splitGap middle
     have edge : ((d+u)/3 + (e+v)/3)/2 = 1/3 ∨ ((d+u)/3 + (e+v)/3)/2 = 2/3 := by
       rcases first with rfl | rfl <;> rcases second with rfl | rfl <;>
-        norm_num at same side ⊢ <;> grind [mem_Icc]
+        norm_num at same <;> norm_num at side ⊢ <;> grind [mem_Icc]
     rcases edge with edge | edge
     · exact ⟨1, 1, by decide, by decide, by decide, by decide, by simpa using edge.symm⟩
     · exact ⟨1, 2, by decide, by decide, by decide, by decide, by simpa using edge.symm⟩

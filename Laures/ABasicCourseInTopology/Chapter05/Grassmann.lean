@@ -74,15 +74,20 @@ def frameIso (v : Frame K n k) : Coord K k ≃ₗᵢ[K] (frameSpan v).val :=
   (axes K k).equiv (frameBasis v) (Equiv.refl _)
 
 @[simp] theorem frameIso_apply (v : Frame K n k) (i : Fin k) :
-    (frameIso v (axes K k i) : Coord K n) = v.val i := by simp [frameIso]
+    (frameIso v (axes K k i) : Coord K n) = v.val i := by
+  rw [frameIso, OrthonormalBasis.equiv_apply_basis, Equiv.refl_apply, frameBasis_val]
 
 def reframe (v : Frame K n k) (A : Rigid K k) : Frame K n k :=
-  ⟨_,(((axes K k).orthonormal.comp_linearIsometryEquiv A).comp_linearIsometryEquiv
-    (frameIso v)).comp_linearIsometry (frameSpan v).val.subtypeₗᵢ⟩
+  ⟨fun i => (frameIso v (A (axes K k i)) : Coord K n), by
+    have orthogonal : Orthonormal K (fun i => frameIso v (A (axes K k i))) :=
+      ((axes K k).orthonormal.comp_linearIsometryEquiv A).comp_linearIsometryEquiv
+        (E' := ↥(frameSpan v).val) (frameIso v)
+    exact orthogonal.comp_linearIsometry (frameSpan v).val.subtypeₗᵢ⟩
 
 private theorem frameIso_formula (v : Frame K n k) (x : Coord K k) :
     (frameIso v x : Coord K n) = ∑ i, ⟪axes K k i,x⟫_K • v.val i := by
-  simpa [map_sum] using
+  simpa only [map_sum,map_smul,Submodule.subtype_apply,Submodule.coe_sum,Submodule.coe_smul,
+    frameIso_apply] using
     (congrArg (frameSpan v).val.subtype (congrArg (frameIso v) ((axes K k).sum_repr' x))).symm
 
 theorem p101_l05 :
@@ -109,7 +114,7 @@ theorem p101_l05 :
     have h := congrArg (frameSpan v).val.subtype
       (congrArg (frameIso v) (congrArg A ((axes K k).sum_repr' x)))
     rw [frameIso_formula]
-    simpa only [map_sum,map_smul,Submodule.subtype_apply] using h
+    simpa only [map_sum,map_smul,Submodule.subtype_apply,Submodule.coe_sum,Submodule.coe_smul] using h
   · intro v A B h
     apply (axes K k).toBasis.ext_linearIsometryEquiv
     intro i
@@ -133,7 +138,8 @@ theorem p101_l07 :
     let A := (frameIso v).trans (E.symm.trans (frameIso w).symm)
     refine ⟨MulOpposite.op A, Subtype.ext (funext fun i => ?_)⟩
     change (frameIso w (A (axes K k i)) : Coord K n) = v.val i
-    simp [A,E]
+    simp only [A,E,LinearIsometryEquiv.trans_apply,LinearIsometryEquiv.apply_symm_apply,
+      LinearIsometryEquiv.ofEq_symm,LinearIsometryEquiv.coe_ofEq_apply,frameIso_apply]
   · rintro ⟨A,rfl⟩
     apply Subtype.ext
     refine Submodule.eq_of_le_of_finrank_eq (span_le.mpr ?_)

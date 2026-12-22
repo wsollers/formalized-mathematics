@@ -111,7 +111,7 @@ abbrev AvoidCountablyManyThinSets := @p057_l24
 theorem p057_l02_counterexample :
     CompleteSpace Empty ∧ IsMeagre (univ : Set Empty) := by
   refine ⟨Metric.complete_of_cauchySeq_tendsto fun terms _ => (terms 0).elim, ?_⟩
-  rw [Set.univ_eq_empty]
+  rw [Set.univ_eq_empty_iff.mpr (inferInstance : IsEmpty Empty)]
   exact IsMeagre.empty
 abbrev EmptySpaceIsMeagre := p057_l02_counterexample
 

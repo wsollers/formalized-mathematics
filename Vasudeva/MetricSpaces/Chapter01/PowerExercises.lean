@@ -28,13 +28,15 @@ theorem p065_l08 (positive : 0 < p) (small : p < 1) {x : ℝ} (large : 1 < x) :
       (Or.inl shifted.ne' : 1+x ≠ 0 ∨ 1 ≤ p)
     have denominator := ((hasDerivAt_id' x).rpow_const
       (Or.inl xpos.ne' : x ≠ 0 ∨ 1 ≤ p)).const_add 1
-    convert numerator.div denominator (by positivity : 1 + x^p ≠ 0) using 1
     have expand (t : ℝ) (pos : 0 < t) : t^(p-1) * t = t^p := by
       simpa using (Real.rpow_add pos (p-1) 1).symm
-    dsimp
-    congr 1
-    rw [← expand x xpos, ← expand (1+x) shifted]
-    ring
+    have factor : 1 * p * (1+x)^(p-1) * (1+x^p) - (1+x)^p * (1 * p * x^(p-1)) =
+        p * (1+x)^(p-1) * (1-x^(p-1)) := by
+      rw [← expand x xpos, ← expand (1+x) shifted]
+      ring
+    have quotient := numerator.fun_div denominator (by positivity : 1 + x^p ≠ 0)
+    rw [factor] at quotient
+    exact quotient
   · exact div_pos (mul_pos (mul_pos positive (Real.rpow_pos_of_pos shifted _))
       (sub_pos.mpr less)) (by positivity)
 abbrev RatioDerivative := @p065_l08
@@ -77,7 +79,7 @@ theorem exercise_1_6_2 (positive : 0 < p) (small : p < 1) (n : ℕ) :
     have formula : rooted p (n := 0) = dist := by
       funext x y
       rw [Subsingleton.elim x y, dist_self]
-      simp [rooted, Real.zero_rpow (by positivity : (1 : ℝ)/p ≠ 0)]
+      simp [rooted, Real.zero_rpow (inv_ne_zero positive.ne')]
     rw [formula]
     exact iff_of_true (metricDist _) (by decide)
   | succ n =>
@@ -94,7 +96,7 @@ theorem exercise_1_6_2 (positive : 0 < p) (small : p < 1) (n : ℕ) :
       rw [formula]
       exact iff_of_true (metricDist _) (by decide)
     | succ n =>
-      have larger : 2 < (2 : ℝ)^(1/p) := by
+      have larger : 2 < (2 : ℝ)^(p⁻¹) := by
         simpa using Real.rpow_lt_rpow_of_exponent_lt (by norm_num : (1 : ℝ) < 2)
           ((one_lt_div positive).mpr small)
       let x : Fin (n+2) → ℂ := Fin.cons 1 (Fin.cons 1 (fun _ => 0))

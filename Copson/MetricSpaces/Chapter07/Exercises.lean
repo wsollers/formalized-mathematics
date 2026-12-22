@@ -176,11 +176,11 @@ theorem exercise_7_11_ii (left : A.Nonempty) (right : B.Nonempty)
   · intro x member
     change infDist x A < infDist x B
     rw [infDist_zero_of_mem member]
-    exact (infDist_pos_iff_notMem_closure right).mpr (disjoint_left.mp apart.1 member)
+    exact (infDist_pos_iff_notMem_closure right).mp (disjoint_left.mp apart.1 member)
   · intro x member
     change infDist x B < infDist x A
     rw [infDist_zero_of_mem member]
-    exact (infDist_pos_iff_notMem_closure left).mpr (disjoint_left.mp apart.2.symm member)
+    exact (infDist_pos_iff_notMem_closure left).mp (disjoint_left.mp apart.2.symm member)
 abbrev NearerRegionsSeparate := @exercise_7_11_ii
 
 theorem exercise_7_11_iii (A B : Set X) : IsClosed {x | infDist x A = infDist x B} :=

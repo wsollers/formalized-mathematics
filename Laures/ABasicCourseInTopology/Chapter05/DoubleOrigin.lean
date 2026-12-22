@@ -14,9 +14,13 @@ abbrev HyperbolicScaling := exercise_5_3_96_action
 
 scoped instance scaling : MulAction ℝˣ Punctured where
   smul := HyperbolicScaling
-  one_smul p := Subtype.ext (by simp [HyperbolicScaling,exercise_5_3_96_action])
-  mul_smul u v p := Subtype.ext (by
-    simp [HyperbolicScaling,exercise_5_3_96_action,mul_assoc,mul_left_comm])
+  one_smul p := by
+    change HyperbolicScaling 1 p = p
+    exact Subtype.ext (by simp [HyperbolicScaling,exercise_5_3_96_action])
+  mul_smul u v p := by
+    change HyperbolicScaling (u * v) p = HyperbolicScaling u (HyperbolicScaling v p)
+    exact Subtype.ext (by
+      simp [HyperbolicScaling,exercise_5_3_96_action,mul_assoc,mul_left_comm])
 
 scoped instance scalingContinuous : ContinuousSMul ℝˣ Punctured where
   continuous_smul := (((Units.continuous_val.comp continuous_fst).mul
@@ -107,7 +111,8 @@ theorem exercise_5_3_96_closed (p : Punctured) : IsClosed (orbit ℝˣ p) := by
         ⟨And.right,fun e => ⟨fun hz => ht (e.symm.trans (by rw [he,hz,zero_mul])),e⟩⟩]
       exact isClosed_eq hc continuous_const
   have e : orbit ℝˣ p = {q | πd q = πd p} :=
-    Set.ext fun _ => ⟨Quotient.sound,Quotient.exact⟩
+    Set.ext fun q => show q ∈ orbit ℝˣ p ↔ πd q = πd p from
+      ⟨fun h => Quotient.sound h, fun h => Quotient.exact h⟩
   rw [e]
   rcases charts_cover (πd p) with ⟨t,ht⟩|⟨t,ht⟩
   · change πd (side t) = πd p at ht

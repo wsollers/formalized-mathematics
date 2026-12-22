@@ -271,7 +271,7 @@ lemma chartWitness (p : PuncturedSphere) : ∃ z, stereo (some z) = p.val := by
 def exercise_3_8_10 : PuncturedSphere ≃ₜ ℂ where
   toFun p := ⟨p.val.fst.re/(1-p.val.snd), p.val.fst.im/(1-p.val.snd)⟩
   invFun z := ⟨stereo (some z), p041_l01.2 _, fun eq =>
-    Option.noConfusion (p041_l01.1.injective eq)⟩
+    Option.some_ne_none z (p041_l01.1.injective eq)⟩
   left_inv p := by
     obtain ⟨z, hit⟩ := chartWitness p
     have back := p041_l01.1 (some z)

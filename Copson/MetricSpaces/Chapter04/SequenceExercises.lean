@@ -47,8 +47,10 @@ def harmonicPartial (n : ℕ) : SquareSequences ℝ :=
 
 theorem exercise_4_3_terms (n i : ℕ) :
     harmonicPartial n i = if i ≤ n then 1 / ((i : ℝ) + 1) else 0 := by
-  simp [harmonicPartial, lp.coeFn_sum, Finset.sum_apply, lp.single_apply, Pi.single_apply,
-    harmonicVector, Nat.lt_succ_iff]
+  rw [harmonicPartial, lp.coeFn_sum]
+  refine (Finset.sum_apply (M := fun _ : ℕ => ℝ) i (Finset.range (n + 1))
+    (fun j => Pi.single j (harmonicVector j))).trans ?_
+  rw [Finset.sum_pi_single, Finset.mem_range, Nat.lt_succ_iff] <;> rfl
 abbrev HarmonicTruncationCoordinates := exercise_4_3_terms
 
 def truncatedHarmonic (n : ℕ) : FiniteSequences :=
@@ -122,14 +124,14 @@ theorem exercise_4_5_ii : CompleteSpace convergentMembers := by
 abbrev ConvergentSequencesComplete := exercise_4_5_ii
 
 theorem exercise_4_12_metric (x y : X × Y) :
-    dist x y = max (dist x.1 y.1) (dist x.2 y.2) := Prod.dist_eq _ _
+    dist x y = max (dist x.1 y.1) (dist x.2 y.2) := Prod.dist_eq
 abbrev PairMaximumDistance := @exercise_4_12_metric
 
 theorem exercise_4_12_i (terms : ℕ → X × Y) (x : X) (y : Y) :
     Tendsto terms atTop (𝓝 (x, y)) ↔
       Tendsto (fun n => (terms n).1) atTop (𝓝 x) ∧
       Tendsto (fun n => (terms n).2) atTop (𝓝 y) :=
-  ⟨fun converges => ⟨converges.fst, converges.snd⟩, fun both => both.1.prodMk_nhds both.2⟩
+  ⟨fun converges => ⟨converges.fst_nhds, converges.snd_nhds⟩, fun both => both.1.prodMk_nhds both.2⟩
 abbrev ProductLimitCoordinates := @exercise_4_12_i
 
 theorem exercise_4_12_ii (terms : ℕ → X × Y) :

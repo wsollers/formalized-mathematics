@@ -102,7 +102,7 @@ private lemma rowsRotate {z : ℂ} (unit : z ∈ circleSet) : rows z.re z.im ∈
   change ‖z‖ = 1 at unit
   have first : Real.cos z.arg = z.re := by simpa [unit] using Complex.norm_mul_cos_arg z
   have second : Real.sin z.arg = z.im := by simpa [unit] using Complex.norm_mul_sin_arg z
-  exact ⟨z.arg, by rw [first, second]⟩
+  exact ⟨z.arg, congrArg₂ rows first second⟩
 
 def p176_l22 : rotations ≃ₜ circleSet where
   toFun v := ⟨rowComplex v.val, rowUnit v.property⟩
@@ -110,9 +110,9 @@ def p176_l22 : rotations ≃ₜ circleSet where
   left_inv := by
     rintro ⟨_, ⟨θ, rfl⟩⟩
     apply Subtype.ext
-    change rows (rowComplex (rows (Real.cos θ) (Real.sin θ))).re
-      (rowComplex (rows (Real.cos θ) (Real.sin θ))).im = _
-    simp [rowComplex, rows]
+    have recover (a b : ℝ) : rows (rowComplex (rows a b)).re (rowComplex (rows a b)).im =
+        rows a b := by simp [rowComplex, rows]
+    exact recover (Real.cos θ) (Real.sin θ)
   right_inv := by
     intro z
     apply Subtype.ext

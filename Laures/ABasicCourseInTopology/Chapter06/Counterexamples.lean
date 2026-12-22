@@ -12,7 +12,7 @@ open scoped unitInterval
 attribute [local instance] intervalLocal
 
 private def axis : SineSpace := ⟨(0,0),Or.inl ⟨rfl,trivial⟩⟩
-private def crest : SineSpace := ⟨(1,sin 1⁻¹),Or.inr ⟨1,zero_lt_one,rfl⟩⟩
+private def crest : SineSpace := ⟨(1,sin 1⁻¹),Or.inr ⟨1,mem_Ioi.mpr zero_lt_one,rfl⟩⟩
 
 theorem p113_l22 : ¬ Joined axis crest := by
   rintro ⟨p⟩
@@ -45,9 +45,9 @@ theorem p113_l22 : ¬ Joined axis crest := by
     have eyv : y = v := ((congrArg Prod.fst ey).trans er).trans (congrArg Prod.fst ev).symm
     subst y
     exact (hs hr ((congrArg Prod.snd ey).symm.trans (congrArg Prod.snd ev))).elim
-  have e := ha.eq_univ ⟨0,by simp [A,f,axis]⟩
+  have e := ha.eq_univ ⟨0,congrArg (fun q : SineSpace => q.val.1) p.source⟩
   have h : (1 : I) ∈ A := e.symm ▸ mem_univ _
-  simp [A,f,crest] at h
+  exact one_ne_zero ((congrArg (fun q : SineSpace => q.val.1) p.target).symm.trans h)
 abbrev NoPathAcrossSineOscillation := p113_l22
 
 theorem figure_6_2_sine : IsConnected SineSpace ∧ ¬ PairwiseJoined SineSpace ∧
@@ -65,8 +65,9 @@ theorem figure_6_2_union : IsPathConnected enlargedSine ∧ ¬ LocallyConnectedS
       rw [show {p : ℝ × ℝ | p.2 = 0} = (univ : Set ℝ) ×ˢ ({0} : Set ℝ) by ext; simp]
       exact isPathConnected_univ.prod (isPathConnected_singleton _)
     have hg : IsPathConnected positiveGraph :=
-      ((convex_Ioi (0 : ℝ)).isPathConnected ⟨1,zero_lt_one⟩).image'
-        (continuousOn_id.prodMk (continuousOn_id.inv₀ (fun _ h => ne_of_gt h)).sin)
+      ((convex_Ioi (0 : ℝ)).isPathConnected ⟨1,mem_Ioi.mpr zero_lt_one⟩).image'
+        (continuousOn_id.prodMk (Real.continuous_sin.comp_continuousOn'
+          (continuousOn_id.inv₀ (fun _ h => ne_of_gt (mem_Ioi.mp h)))))
     obtain ⟨x,_,hx⟩ := figure_3_3 0 1 zero_lt_one
     unfold enlargedSine SineSpace p054_l32
     rw [union_assoc]
@@ -75,7 +76,7 @@ theorem figure_6_2_union : IsPathConnected enlargedSine ∧ ¬ LocallyConnectedS
     let o : enlargedSine := ⟨(0,1),Or.inl (Or.inl ⟨rfl,trivial⟩)⟩
     let U : Set enlargedSine := {p | 0 < p.val.2}
     have ho : IsOpen U := isOpen_lt continuous_const continuous_subtype_val.snd
-    obtain ⟨V,hv,hc,hs⟩ := p054_l29.mp hl o U (ho.mem_nhds zero_lt_one)
+    obtain ⟨V,hv,hc,hs⟩ := p054_l29.mp hl o U (ho.mem_nhds (show (0 : ℝ) < 1 from zero_lt_one))
     obtain ⟨ε,hε,he⟩ := Metric.mem_nhds_iff.mp hv
     obtain ⟨x,⟨hx,hx'⟩,hg⟩ := figure_3_3 (π/2) ε hε
     rw [sin_pi_div_two] at hg
@@ -97,12 +98,13 @@ abbrev SineWithHorizontalAxis := figure_6_2_union
 
 theorem exercise_6_2_100_4 : ∃ S : Set SineSpace, IsPathConnected S ∧ ¬ IsPathConnected (closure S) := by
   let q : Ioi (0 : ℝ) → SineSpace := fun x => ⟨(x.val,sin x.val⁻¹),Or.inr ⟨x.val,x.property,rfl⟩⟩
-  have hq : Continuous q := (continuous_subtype_val.prodMk (continuous_subtype_val.inv₀
-    (fun x : Ioi (0 : ℝ) => ne_of_gt x.property)).sin).subtype_mk _
+  have hq : Continuous q := (continuous_subtype_val.prodMk (Real.continuous_sin.comp
+    (continuous_subtype_val.inv₀ (fun x : Ioi (0 : ℝ) => ne_of_gt x.property)))).subtype_mk _
   letI : PathConnectedSpace (Ioi (0 : ℝ)) :=
-    isPathConnected_iff_pathConnectedSpace.mp ((convex_Ioi _).isPathConnected ⟨1,zero_lt_one⟩)
+    isPathConnected_iff_pathConnectedSpace.mp
+      ((convex_Ioi (0 : ℝ)).isPathConnected ⟨1,mem_Ioi.mpr zero_lt_one⟩)
   refine ⟨range q,isPathConnected_range hq,fun h => p113_l22 (h.joinedIn axis ?_ crest
-    (subset_closure ⟨⟨1,zero_lt_one⟩,rfl⟩)).joined⟩
+    (subset_closure ⟨⟨1,mem_Ioi.mpr zero_lt_one⟩,rfl⟩)).joined⟩
   apply Metric.mem_closure_iff.mpr
   intro ε he
   obtain ⟨x,hx,y,hy,e⟩ := figure_3_3 0 ε he
@@ -126,8 +128,8 @@ def p115_l30 : Signs ≃ₜ FiberProduct (pointInclusion (1 : Circle)) circleSqu
       have e : (z : ℂ)^2 = (1 : ℂ)^2 := by
         simpa [circleSquare] using congrArg (fun u : Circle => (u : ℂ)) h
       rcases sq_eq_sq_iff_eq_or_eq_neg.mp e with e|e
-      · exact Or.inr (Circle.ext (by simpa))
-      · exact Or.inl (Circle.ext (by simpa))
+      · exact Or.inr (Circle.ext (by simpa only [Circle.coe_one] using e))
+      · exact Or.inl (Circle.ext (by simpa only [Circle.coe_neg,Circle.coe_one] using e))
   exact (Homeomorph.setCongr he).trans (example_2_2_7_fiber _ circleSquare).symm
 abbrev PullbackOfCircleSquare := p115_l30
 
@@ -151,7 +153,7 @@ abbrev CirclePullbackFailure := p116_l07
 
 theorem exercise_6_2_100_2_pullback : PairwiseJoined ↥({1} : Set Circle) ∧
     PairwiseJoined Circle ∧ ¬ PairwiseJoined (FiberProduct (pointInclusion (1 : Circle)) circleSquare) := by
-  refine ⟨fun a b => by rw [Subsingleton.elim a b]; exact Joined.refl _,
+  refine ⟨fun a b => by rw [Subsingleton.elim a b],
     PathConnectedSpace.joined,fun h => distinctSigns ?_⟩
   let a : Signs := ⟨-1,Or.inl rfl⟩
   let b : Signs := ⟨1,Or.inr rfl⟩
@@ -175,7 +177,7 @@ theorem p116_l12 {T : Type*} [TopologicalSpace T] (f : C(T,upperSlit)) (g : C(T,
     (continuous_subtype_val.comp f.continuous).subtype_mk _⟩,
     ⟨rfl,funext fun t => Subtype.ext (e t)⟩,?_⟩
   exact fun k hk => ContinuousMap.ext fun t => Subtype.ext
-    (congrArg Subtype.val (congrFun hk.1 t))
+    (congrArg (fun p : upperSlit => p.val) (congrFun hk.1 t))
 abbrev SlitPullback := @p116_l12
 
 theorem p116_l14 :
@@ -202,8 +204,7 @@ theorem p116_l14 :
   have hf : Continuous f := (continuous_subtype_val.comp p.continuous).fst
   obtain ⟨t,ht⟩ := intermediate_value_univ (a := (0 : I)) (b := 1) hf
     (show (0 : ℝ) ∈ Icc (f 0) (f 1) by simp [f,p,a,b])
-  have h := (p t).property
-  rw [p116_l09.1] at h
+  have h := p116_l09.1.le (p t).property
   exact h ht
 abbrev SlitPullbackFailure := p116_l14
 

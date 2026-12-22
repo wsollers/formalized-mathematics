@@ -35,7 +35,7 @@ abbrev FundamentalFunctor := p138_l14
 
 theorem p138_l17 (f : C(X,Y)) {x y : X} (p : Path x y) :
     (FundamentalGroupoid.map f).map (⟦p⟧ : FundamentalGroupoid.mk x ⟶ FundamentalGroupoid.mk y) =
-      ⟦p.map f.continuous⟧ := rfl
+      (⟦p.map f.continuous⟧ : FundamentalGroupoid.mk (f x) ⟶ FundamentalGroupoid.mk (f y)) := rfl
 abbrev MapRepresentative := @p138_l17
 
 theorem p138_l21 {f g : C(X,Y)} (h : FundamentalGroupoid.map f = FundamentalGroupoid.map g) :
@@ -98,7 +98,7 @@ instance : Category HoGroupoids.{u} where
   id A := Quotient.mk _ (𝟭 A.bundle)
   comp := Quotient.map₂ (fun F G => F ⋙ G) (by
     rintro _ _ ⟨i⟩ _ _ ⟨j⟩
-    exact ⟨isoWhiskerRight i _ ≪≫ isoWhiskerLeft _ j⟩)
+    exact ⟨Functor.isoWhiskerRight i _ ≪≫ Functor.isoWhiskerLeft _ j⟩)
   id_comp f := Quotient.inductionOn f fun _ => rfl
   comp_id f := Quotient.inductionOn f fun _ => rfl
   assoc f g k := Quotient.inductionOn f fun _ =>

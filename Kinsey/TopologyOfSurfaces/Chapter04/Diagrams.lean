@@ -72,9 +72,9 @@ theorem p078_l02 {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {f : P → X} {g : P → Y} (hf : IsQuotientMap f) (hg : IsQuotientMap g)
     (h : ∀ p q, f p = f q ↔ g p = g q) : Nonempty (X ≃ₜ Y) := by
   have e : Setoid.ker f = Setoid.ker g := Setoid.ext h
-  have k := hf.homeomorph
+  have k := quotientModel hf
   rw [e] at k
-  exact ⟨k.symm.trans hg.homeomorph⟩
+  exact ⟨k.symm.trans (quotientModel hg)⟩
 abbrev ReassemblingTheSameIdentifications := @p078_l02
 
 theorem figure_4_12 :

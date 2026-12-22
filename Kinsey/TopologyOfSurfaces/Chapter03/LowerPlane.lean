@@ -10,6 +10,7 @@ def lowerPlane : TopologicalSpace (ℝ × ℝ) :=
 
 private lemma rightInterval {U : Set ℝ} (ho : IsOpen[lowerLine] U) {x : ℝ} (hx : x ∈ U) :
     ∃ b > x, Ico x b ⊆ U := by
+  letI : TopologicalSpace ℝ := lowerLine
   obtain ⟨_,⟨a,b,_,rfl⟩,h,k⟩ := p046_l22_basis.isOpen_iff.mp ho x hx
   exact ⟨b,h.2,fun _ hy => k ⟨h.1.trans hy.1,hy.2⟩⟩
 
@@ -17,6 +18,7 @@ private def avoid (A B : Set ℝ) := {x | ∃ a ∈ A, ∃ b, x ∈ Ico a b ∧ 
 
 private lemma avoid_spec (A B : Set ℝ) (hb : IsClosed[lowerLine] B) (hd : Disjoint A B) :
     IsOpen[lowerLine] (avoid A B) ∧ A ⊆ avoid A B := by
+  letI : TopologicalSpace ℝ := lowerLine
   constructor
   · apply p046_l22_basis.isOpen_iff.mpr
     rintro x ⟨a,ha,b,hx,hs⟩

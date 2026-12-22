@@ -67,12 +67,10 @@ theorem p240_l36 {first second : C ⥤ D} (transformation : first ⟶ second)
     (NerveHomotopy transformation).app degree
         (diagram, SSet.stdSimplex.objEquiv.symm (SimplexCategory.const _ _ 1)) =
       (nerveMap second).app degree diagram := by
-  constructor <;> apply Functor.ext (fun _ => rfl) <;>
-    intro source target arrow <;>
-    simp [NerveHomotopy, p240_l35, TransformationCylinder, p240_l34, NerveProducts, p240_l30,
-      ordinalIso, OrdinalNerve, p240_l22, SSet.stdSimplex.isoNerve, nerveMap,
-      Functor.curryingFlipEquiv, Functor.curryingEquiv, Functor.uncurry,
-      ComposableArrows.arrowEquiv, Functor.mapComposableArrows]
+  constructor <;> refine CategoryTheory.Functor.hext (fun _ => rfl) ?_ <;>
+    intro source target arrow
+  · exact heq_of_eq (Category.comp_id (first.map (diagram.map arrow)))
+  · exact heq_of_eq (Category.comp_id (second.map (diagram.map arrow)))
 abbrev CylinderEnds := @p240_l36
 
 end Laures.ABasicCourseInTopology.Chapter11

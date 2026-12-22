@@ -37,8 +37,8 @@ private lemma supportExists (weights : GeometricSimplex n) :
     by_contra empty
     have zero : ∀ vertex, weights vertex = 0 := by
       simpa [positions, Finset.Nonempty] using empty
-    have total := weights.sum_eq_one
-    simp [zero] at total
+    have total := stdSimplex.sum_eq_one weights
+    exact zero_ne_one ((Finset.sum_eq_zero (fun vertex _ => zero vertex)).symm.trans total)
   refine ⟨positions.card - 1, positions.orderEmbOfFin (by omega), fun vertex => ?_⟩
   rw [Finset.range_orderEmbOfFin]
   simp [positions]
@@ -71,17 +71,20 @@ def barycentricProjection (n : ℕ) : C(Glued (Δ[n] : SSet.{u}), GeometricSimpl
   continuous_toFun := (p233_l06 _).mpr (fun degree simplex =>
     stdSimplex.continuous_map (SSet.stdSimplex.asOrderHom simplex))
 
+private lemma projectionOnWall (rule : FaceRule complex allowed) (point : Glued (complex : SSet)) :
+    ∃ vertex ∈ allowed, barycentricProjection n (mapGlued complex.ι point) vertex = 0 := by
+  induction point using Quot.ind with
+  | _ piece =>
+    obtain ⟨⟨⟨degree⟩, simplex⟩, weights⟩ := piece
+    obtain ⟨vertex, permission, absent⟩ := (rule simplex.val).mp simplex.property
+    refine ⟨vertex, permission, ?_⟩
+    change stdSimplex.map simplex.val weights vertex = 0
+    rw [weightAt]
+    exact Finset.sum_eq_zero (fun source member =>
+      (absent ⟨source, (Finset.mem_filter.mp member).2⟩).elim)
+
 def projectWalls (rule : FaceRule complex allowed) : C(Glued (complex : SSet), Walls allowed) where
-  toFun point := ⟨barycentricProjection n (mapGlued complex.ι point), by
-    induction point using Quot.ind with
-    | _ piece =>
-      obtain ⟨⟨⟨degree⟩, simplex⟩, weights⟩ := piece
-      obtain ⟨vertex, permission, absent⟩ := (rule simplex.val).mp simplex.property
-      refine ⟨vertex, permission, ?_⟩
-      change stdSimplex.map simplex.val weights vertex = 0
-      rw [weightAt]
-      exact Finset.sum_eq_zero (fun source member =>
-        (absent ⟨source, (Finset.mem_filter.mp member).2⟩).elim)⟩
+  toFun point := ⟨barycentricProjection n (mapGlued complex.ι point), projectionOnWall rule point⟩
   continuous_toFun := ((barycentricProjection n).continuous.comp
     (mapGlued complex.ι).continuous).subtype_mk _
 
@@ -114,10 +117,10 @@ private theorem normalizeFace (rule : FaceRule complex allowed) (point : Walls a
     have contained (index : Fin (size + 1)) : simplex.val (active index) ∈ Set.range support := by
       apply (covers _).mpr
       rw [← coordinates, weightAt]
-      have positive := lt_of_le_of_ne (weights.zero_le (active index))
+      have positive := lt_of_le_of_ne (stdSimplex.zero_le weights (active index))
         ((nonzero _).mp ⟨index, rfl⟩).symm
       exact (lt_of_lt_of_le positive (Finset.single_le_sum (f := weights.val)
-        (fun vertex _ => weights.zero_le vertex)
+        (fun vertex _ => stdSimplex.zero_le weights vertex)
         (Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩))).ne'
     let liftIndex := fun index => Function.invFun support (simplex.val (active index))
     have lifted (index) : support (liftIndex index) = simplex.val (active index) :=
@@ -135,7 +138,7 @@ private theorem normalizeFace (rule : FaceRule complex allowed) (point : Walls a
       exact fun index => (lifted index).symm
     have sameWeights : stdSimplex.map liftArrow.toOrderHom reduced =
         stdSimplex.map (Function.invFun support) point.val := by
-      rw [← coordinates, ← restored, stdSimplex.map_comp_apply, stdSimplex.map_comp_apply]
+      conv_rhs => rw [← coordinates, ← restored, stdSimplex.map_comp_apply, stdSimplex.map_comp_apply]
       rfl
     change chart (X := (complex : SSet)) simplex weights = _
     rw [← restored, ← chart_reindex select simplex, sameCell, chart_reindex, sameWeights]
@@ -170,8 +173,11 @@ abbrev RealizedBoundary := exercise_11_2_174
 
 def p236_l20 {n : ℕ} (excluded : Fin (n + 1)) :
     Glued (Λ[n, excluded] : SSet.{u}) ≃ₜ Walls ({excluded}ᶜ : Set (Fin (n + 1))) :=
-  realizedWalls (complex := Λ[n, excluded]) (fun simplex =>
-    SSet.mem_horn_iff_notMem_range simplex excluded)
+  realizedWalls (complex := Λ[n, excluded]) (by
+    intro degree simplex
+    rw [SSet.mem_horn_iff_notMem_range]
+    exact ⟨fun ⟨vertex, other, absent⟩ => ⟨vertex, other, absent⟩,
+      fun ⟨vertex, other, absent⟩ => ⟨vertex, other, absent⟩⟩)
 abbrev RealizedHorn := @p236_l20
 
 end Laures.ABasicCourseInTopology.Chapter11

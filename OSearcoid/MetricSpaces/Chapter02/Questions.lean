@@ -170,7 +170,7 @@ theorem p296_l50 : ⋃₀ shiftedRays = Ioi 0 ∧ (0 : ℝ) ∈ AccumulationPoin
   refine ⟨union, ?_, ?_⟩
   · rw [union, theorem_2_6_4_i (by simp : (0 : ℝ) ∉ Ioi 0)]
     apply mem_closure_iff_infEDist_zero.mp
-    rw [closure_Ioi]; exact le_rfl
+    simp [closure_Ioi]
   rintro ⟨_, ⟨_, ⟨r, positive, rfl⟩, rfl⟩, limit⟩
   have closed := mem_closure_iff_infEDist_zero.mpr ((theorem_2_6_4_iii _ _).mp limit).2
   rw [closure_Ioi] at closed

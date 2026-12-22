@@ -116,7 +116,7 @@ theorem exercise_4_8 : ∃ F : MobiusBand → ProjectivePlane, IsQuotientMap F �
     obtain ⟨z,rfl⟩ := (show Surjective project from rangeFactorization_surjective) x
     obtain ⟨p,rfl⟩ := polar_surj z
     exact ⟨band p,e p⟩
-  refine ⟨F,hq,fun x y => ?_,⟨hq.homeomorph⟩⟩
+  refine ⟨F,hq,fun x y => ?_,⟨quotientModel hq⟩⟩
   obtain ⟨p,rfl⟩ := band_surj x
   obtain ⟨q,rfl⟩ := band_surj y
   rw [e,e,radial_fibers,on_rim,on_rim]

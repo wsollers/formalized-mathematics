@@ -52,7 +52,8 @@ abbrev UnitIntervalCompletions := p062_l04
 
 theorem p062_l06 (a b : ℝ) :
     definition_1_5_1 (fun f : polynomialFunctions (Icc a b) => (f : C(Icc a b, ℝ))) := by
-  apply completion_of_dense (Isometry.of_dist_eq fun _ _ => rfl)
+  refine completion_of_dense
+    (isometry_subtype_coe (s := (polynomialFunctions (Icc a b) : Set C(Icc a b, ℝ)))) ?_
   intro f
   rw [Subtype.range_coe]
   exact continuousMap_mem_polynomialFunctions_closure a b f
@@ -126,7 +127,7 @@ theorem p062_l18 (X : Type*) [MetricSpace X] :
   have same (u v : Paths X) : asymptotic u v ↔ endpoint u = endpoint v := by
     rw [← dist_eq_zero]
     exact ⟨fun tends => tendsto_nhds_unique (p063_l15 u v).1 tends, fun zero =>
-      by simpa only [zero] using (p063_l15 u v).1⟩
+      by simpa only [asymptotic, zero] using (p063_l15 u v).1⟩
   exact ⟨⟨fun u => (same u u).mpr rfl, fun {u v} h => (same v u).mpr ((same u v).mp h).symm,
     fun {u v w} h k => (same u w).mpr (((same u v).mp h).trans ((same v w).mp k))⟩, same⟩
 abbrev AsymptoticEquivalence := @p062_l18
@@ -154,7 +155,8 @@ theorem p063_l21 (X : Type*) [MetricSpace X] [Nonempty X] :
     induction u, v using Quotient.inductionOn₂ with
     | _ u v => exact fun same => Quotient.sound (((p062_l18 X).2 u v).mpr same)
   let x : X := Classical.arbitrary X
-  letI : Nonempty (Paths X) := ⟨⟨fun _ => x, tendsto_const_nhds.cauchySeq⟩⟩
+  letI : Nonempty (Quotient (pathSetoid X)) :=
+    ⟨Quotient.mk (pathSetoid X) ⟨fun _ => x, tendsto_const_nhds.cauchySeq⟩⟩
   refine ⟨⟨injective, fun y => ?_⟩, pullMetric injective⟩
   obtain ⟨u, tends⟩ := (theorem_1_5_3 X).1.2.2 y
   have cauchy : CauchySeq u := by

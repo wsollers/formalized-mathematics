@@ -244,8 +244,9 @@ theorem p106_l21 {value : A → Y} {terms : ℕ → A} {b : Y}
   obtain ⟨δ, valid, control⟩ := Metric.uniformContinuous_iff.mp uniform _ (half_pos positive)
   have near : ∀ᶠ x : A in comap (Subtype.val : A → X) (𝓝 a), dist x.val a < δ / 2 :=
     Metric.tendsto_nhds.mp tendsto_comap _ (half_pos valid)
-  exact near.mono fun x close => (p106_l15 (fun _ _ => control) approach images x close valid).trans_lt
-    (half_lt_self positive)
+  exact near.mono fun x close =>
+    (p106_l15 (value := value) (ε := ε / 2) (δ := δ) (fun _ _ short => control short)
+      approach images x close valid).trans_lt (half_lt_self positive)
 abbrev UniformApproximationDeterminesLimit := @p106_l21
 
 theorem p106_l23 {value : A → Y} {left right : ℕ → A} {a' : X} {b b' : Y} {ε δ : ℝ}
@@ -282,8 +283,10 @@ abbrev PuncturedSegmentDense := p106_l36_b
 def p106_l37 (x : ℝ) := Real.cos (Real.pi / x)
 abbrev Oscillation := p106_l37
 
-theorem p106_l37_b : ContinuousOn Oscillation PuncturedSegment :=
-  (continuousOn_const.div continuousOn_id (fun _ member => abs_pos.mp member.1)).cos
+theorem p106_l37_b : ContinuousOn Oscillation PuncturedSegment := by
+  have quotient : ContinuousOn ((fun _ : ℝ => Real.pi) / id) PuncturedSegment :=
+    continuousOn_const.div continuousOn_id (fun _ member => abs_pos.mp member.1)
+  exact Real.continuous_cos.comp_continuousOn quotient
 abbrev OscillationContinuousOffZero := p106_l37_b
 
 private def reciprocal (n : ℕ) := 1 / (n : ℝ)

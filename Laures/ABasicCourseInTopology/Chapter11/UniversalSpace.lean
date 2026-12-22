@@ -172,8 +172,8 @@ private theorem firstActiveExists {n : ℕ} (weights : GeometricSimplex n) :
     by_contra empty
     have allZero : ∀ index, weights index = 0 := by
       simpa [support, Finset.Nonempty] using empty
-    have total := weights.sum_eq_one
-    simp [allZero] at total
+    have total := stdSimplex.sum_eq_one weights
+    exact zero_ne_one ((Finset.sum_eq_zero (fun vertex _ => allZero vertex)).symm.trans total)
   exact ⟨support.min' inhabited, (Finset.mem_filter.mp (Finset.min'_mem _ _)).2,
     fun other active => Finset.min'_le _ _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _, active⟩)⟩
 
@@ -188,8 +188,8 @@ private lemma firstActive_map {m n : ℕ} (index : Fin (m + 1) →o Fin (n + 1))
   apply le_antisymm
   · apply target.2
     rw [weightAt]
-    exact (lt_of_lt_of_le (lt_of_le_of_ne (weights.zero_le _) source.1.symm)
-      (Finset.single_le_sum (f := weights.val) (fun vertex _ => weights.zero_le vertex)
+    exact (lt_of_lt_of_le (lt_of_le_of_ne (stdSimplex.zero_le weights _) source.1.symm)
+      (Finset.single_le_sum (f := weights.val) (fun vertex _ => stdSimplex.zero_le weights vertex)
         (Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩))).ne'
   · by_contra! before
     apply target.1
