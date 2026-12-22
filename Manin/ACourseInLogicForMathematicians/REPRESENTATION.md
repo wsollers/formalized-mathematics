@@ -34,3 +34,13 @@ stage. Ordinals as pure sets are distinguished from their `Ordinal`
 indices. Paragraph 17 literally displays an ascending chain; foundation
 excludes descending chains only. The correction uses that direction,
 without claiming that every finite chain must end in the empty set.
+
+## Chapter03 · The continuum problem and forcing
+
+CH and GCH are propositions, not axioms of the development. The cardinal
+least-element statement needs nonemptiness, omitted in 1.2(c). The Boolean
+calculations operate at the level of truth values, without postulating a
+model of forcing or independence. Forcing conditions are ordered stronger
+below weaker; the family of ground-model subsets is an explicit parameter.
+In 5.1(III) the extraction shows equality rather than membership on the
+right. The substitution claim is left open rather than silently repaired.
