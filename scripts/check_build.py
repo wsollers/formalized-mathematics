@@ -4,7 +4,6 @@ import json
 from pathlib import Path
 import re
 import sys
-import tomllib
 
 from check_coverage import lean_code
 
@@ -56,21 +55,22 @@ def check_book(book, code):
 
 
 def check_build(root, counts=None):
-    config = tomllib.loads((root / "lakefile.toml").read_text(encoding="utf-8"))
-    targets = set(config["defaultTargets"])
-    libraries = {lib["name"] for lib in config["lean_lib"]}
-    authors = {p.stem for p in root.glob("*.lean") if (root / p.stem).is_dir()}
-    draft_file = root / "scripts/draft-authors.txt"
-    drafts = set(draft_file.read_text(encoding="utf-8").split()) if draft_file.exists() else set()
-    for author in sorted(drafts & targets):
-        yield f"{author}: draft author in default targets"
-    for author in sorted((authors | libraries | targets) - drafts):
-        if author not in targets or author not in libraries:
-            yield f"{author}: missing library or default target"
-        entry = root / f"{author}.lean"
-        if not entry.is_file():
-            yield f"{author}: missing author module"
+    # Match the root modules discovered by lakefile.lean. Also catch a new
+    # directory whose author forgot to add the aggregate module.
+    authors = {p.stem for p in root.glob("*.lean") if p.name != "lakefile.lean"}
+    for directory in root.iterdir():
+        if directory.name.startswith(".") or directory.name in {"scripts", "build"}:
             continue
+        if directory.name not in authors and directory.is_dir() and any(directory.rglob("*.lean")):
+            yield f"{directory.name}: missing author module {directory.name}.lean"
+    if not authors:
+        yield "no author modules found"
+    for author in sorted(authors):
+        # CI passes these names as space-separated Lake arguments.
+        if not author.isidentifier():
+            yield f"{author}: expected a single author identifier"
+            continue
+        entry = root / f"{author}.lean"
         files = [entry, *(root / author).rglob("*.lean")]
         code = {p: lean_code(p.read_text(encoding="utf-8-sig")) for p in files}
         modules = {".".join(p.relative_to(root).with_suffix("").parts): p for p in files}
@@ -85,8 +85,6 @@ def check_build(root, counts=None):
                 yield f"{name}: missing Lean file"
                 continue
             for imported in IMPORT.findall(code[modules[name]]):
-                if imported.split(".")[0] in drafts:
-                    yield f"{name}: imports draft module {imported}"
                 if imported.startswith(author + "."):
                     pending.append(imported)
         for name in sorted(modules.keys() - seen):

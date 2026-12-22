@@ -1,10 +1,12 @@
 """Regression tests for the pre-build checks."""
 import json
 from pathlib import Path
+import shutil
+import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 
-from check_build import build_groups, check_build
+from check_build import ROOT, build_groups, check_build
 
 
 class BuildTests(unittest.TestCase):
@@ -15,7 +17,7 @@ class BuildTests(unittest.TestCase):
         self.book = self.root / "Hunter/Book"
         self.coverage = self.book / "coverage"
         self.coverage.mkdir(parents=True)
-        self.write("lakefile.toml", 'defaultTargets = ["Hunter"]\n[[lean_lib]]\nname = "Hunter"')
+        self.write("lakefile.lean", "import Lake")
         self.write("Hunter.lean", "import Hunter.Book")
         self.write("Hunter/Book.lean", "import Hunter.Book.Results")
         self.write("Hunter/Book/Results.lean",
@@ -33,21 +35,24 @@ class BuildTests(unittest.TestCase):
     def test_connected_tree_with_documented_open_item(self):
         self.assertEqual(list(check_build(self.root)), [])
 
-    def test_draft_is_opt_in_and_cannot_be_imported_by_default_targets(self):
-        (self.root / "scripts").mkdir()
-        self.write("scripts/draft-authors.txt", "Draft\n")
-        config = self.root / "lakefile.toml"
-        registered = config.read_text() + '\n[[lean_lib]]\nname = "Draft"'
-        config.write_text(registered)
-        self.write("Draft.lean", "import Draft.Unfinished")
+    def test_new_author_is_automatically_included(self):
+        (self.root / "NewAuthor").mkdir()
+        self.write("NewAuthor.lean", "import NewAuthor.Book")
+        self.write("NewAuthor/Book.lean", "theorem result : True := trivial")
+        (self.root / ".lake").mkdir()
+        self.write(".lake/Dependency.lean", "")
         counts = {}
         self.assertEqual(list(check_build(self.root, counts)), [])
-        self.assertEqual(build_groups(counts), ["Hunter"])
-        self.write("Hunter.lean", "import Hunter.Book\nimport Draft.Unfinished")
-        config.write_text(registered.replace('["Hunter"]', '["Hunter", "Draft"]'))
-        errors = list(check_build(self.root))
-        self.assertTrue(any("draft author in default targets" in error for error in errors))
-        self.assertTrue(any("imports draft module" in error for error in errors))
+        self.assertEqual(counts, {"Hunter": 3, "NewAuthor": 2})
+        self.assertEqual(build_groups(counts), ["Hunter", "NewAuthor"])
+
+    def test_missing_author_module(self):
+        (self.root / "Hunter.lean").unlink()
+        self.assertIn("Hunter: missing author module Hunter.lean", list(check_build(self.root)))
+
+    def test_invalid_ci_target(self):
+        self.write("Two Words.lean", "")
+        self.assertTrue(any("single author identifier" in e for e in check_build(self.root)))
 
     def test_ci_builds_each_author_once(self):
         counts = {"Large": 10, "Middle": 6, "Small": 4}
@@ -65,11 +70,9 @@ class BuildTests(unittest.TestCase):
         self.assertTrue(any("missing coverage/manifest.json" in error
                             for error in check_build(self.root)))
 
-    def test_omitted_target_and_commented_import(self):
-        self.write("lakefile.toml", 'defaultTargets = []\n[[lean_lib]]\nname = "Hunter"')
+    def test_commented_import(self):
         self.write("Hunter/Book.lean", "/-\nimport Hunter.Book.Results\n-/")
         errors = list(check_build(self.root))
-        self.assertTrue(any("default target" in error for error in errors))
         self.assertTrue(any("Hunter.Book.Results: unreachable" in error for error in errors))
 
     def test_proof_gap_missing_alias_and_stale_issue(self):
@@ -79,6 +82,25 @@ class BuildTests(unittest.TestCase):
         errors = list(check_build(self.root))
         for message in ("unexpected sorry", "missing alias Alias", "issue IDs disagree"):
             self.assertTrue(any(message in error for error in errors))
+
+
+class LakeDiscoveryTests(unittest.TestCase):
+    def test_cached_build_discovers_new_author(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shutil.copyfile(ROOT / "lean-toolchain", root / "lean-toolchain")
+            # Exercise the real library configuration without fetching Mathlib.
+            config = (ROOT / "lakefile.lean").read_text(encoding="utf-8")
+            (root / "lakefile.lean").write_text(
+                "\n".join(line for line in config.splitlines() if not line.startswith("require ")),
+                encoding="utf-8")
+            for author in ("FirstAuthor", "NextAuthor"):
+                (root / author).mkdir()
+                (root / f"{author}.lean").write_text(f"import {author}.Book\n")
+                (root / author / "Book.lean").write_text("example : True := trivial\n")
+                subprocess.run(["lake", "build"], cwd=root, check=True)
+                self.assertTrue((root / f".lake/build/lib/lean/{author}.olean").is_file())
+            subprocess.run(["lake", "build", "NextAuthor", "FirstAuthor.Book"], cwd=root, check=True)
 
 
 if __name__ == "__main__":

@@ -105,16 +105,13 @@ the argument. Do not restore the old definitions.
 ## 5. Step two: add Mathlib (one commit)
 
 The Halmos agent has the same instruction. **Look first.** If
-`lakefile.toml` already has a `mathlib` requirement, do not change
-`lakefile.toml` or `lake-manifest.json`; go to item 3.
+`lakefile.lean` already has a `mathlib` requirement, do not change
+`lakefile.lean` or `lake-manifest.json`; go to item 3.
 
-1. Add to `lakefile.toml`:
+1. Add to `lakefile.lean`:
 
-   ```toml
-   [[require]]
-   name = "mathlib"
-   git = "https://github.com/leanprover-community/mathlib4.git"
-   rev = "v4.32.1"
+   ```lean
+   require mathlib from git "https://github.com/leanprover-community/mathlib4.git" @ "v4.32.1"
    ```
 
 2. Run `lake update mathlib`. The manifest must record Mathlib at commit

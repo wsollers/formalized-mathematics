@@ -4,19 +4,25 @@ Install the pinned Lean/Lake toolchain with elan and put `lake` on PATH.
 From the repository root, obtain the pinned Mathlib binaries with
 `lake exe cache get` before the first build.
 
-`lake build` builds the default author roots listed in `lakefile.toml`. GitHub
-Actions builds the same roots on pushes and pull requests unless CI is skipped.
-It splits the roots across up to six jobs by module count. Lake resolves imports
-between authors in each job.
+`lake build` discovers every top-level `.lean` file except [lakefile.lean](lakefile.lean)
+as an author module. PowerShell, Bash and GitHub Actions include the same
+authors, including drafts. GitHub Actions splits the authors across up to six
+jobs by module count on pushes and pull requests unless CI is skipped.
 
-All 20 author libraries (23 books) are in the default build. This includes
-Kinsey, Laures, Wilansky, Vasudeva, OSearcoid and Copson. Check the Lean
-workflow for compilation results. The books' progress notes track source coverage.
+## Adding an author
 
-To keep a future draft available only by explicit target, list its author in
-[draft-authors.txt](scripts/draft-authors.txt) and omit it from `defaultTargets`.
-The root PowerShell and Bash scripts skip listed authors. To include the author,
-remove its draft entry and add its library to `defaultTargets` in the same change.
+1. Choose a single identifier such as `NewAuthor`. Put the book modules under
+   `NewAuthor/` and import the chapters from `NewAuthor/Book.lean`.
+2. Create `NewAuthor.lean` at the repository root with `import NewAuthor.Book`.
+   For additional books, add an import for each book to the same file.
+3. Run `python scripts/check_build.py` to check the import tree and
+   `lake build NewAuthor` to compile just that author.
+
+The next default build picks up the new author automatically. No registration,
+per-author build scripts or cache reset is required. Keep scratch files outside
+the repository root. The books' progress notes track source coverage separately.
+
+## Building selected books
 
 Run `lake build Lebl Trench Hunter` to build the following six books together.
 For a single book, pass its target to `lake build`.
@@ -31,14 +37,16 @@ For a single book, pass its target to `lake build`.
 | [Trench, Introduction to Real Analysis](Trench/IntroductionToRealAnalysis/PROGRESS.md) | `Trench.IntroductionToRealAnalysis` |
 
 The [Lean workflow](.github/workflows/lean.yml) first runs
-`python scripts/check_build.py` (Python 3.11 or newer). This checks that
-each non-draft author library is a default target, that its imports reach every
-Lean module in its directory and that none import drafts. For Lebl, Trench, Hunter and Zorich it also checks
+`python scripts/check_build.py` (Python 3.11 or newer). It reports missing
+author modules and checks that each author's imports reach every Lean module
+in that directory. For Lebl, Trench, Hunter and Zorich it also checks
 for proof placeholders, matches manifest declarations and aliases to their
 files, reconciles open IDs with the issue lists and checks the links to
 corrections and counterexamples. An open source record can indicate a
 missing proof, an ambiguous statement or a false claim in the text.
 The subsequent `lake build` checks the Lean proofs.
+
+## Cascading scripts
 
 Where directories provide `build.ps1` and `build.sh`, the repository
 entry point calls the author entry points;
@@ -65,7 +73,6 @@ The shared implementations live in `scripts/build-tree.ps1` and
 `scripts/build-tree.sh`. Child entry points and direct `.lean` modules are
 discovered automatically. For a new directory, copy the entry points from a
 directory at the same depth, or adjust their relative path to `scripts/`.
-Register new author libraries in `lakefile.toml` as usual.
 
 These scripts compile Lean code. Source coverage and axiom audits remain separate;
 see each book's `BUILD.md` and the existing `scripts/check*.ps1` entry points.

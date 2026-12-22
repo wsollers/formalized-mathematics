@@ -9,9 +9,9 @@ compile Lean locally.**
 ## Find the work
 
 1. Check the working tree, preserve unrelated changes and fast-forward
-   from `origin/main`. Read `BUILD.md`, `lakefile.toml` and
-   `scripts/draft-authors.txt`. Work only on fully submitted books in
-   the default build. Leave Kinsey, drafts and incoming material alone.
+   from `origin/main`. Read `BUILD.md` and `lakefile.lean`. All authors enter
+   the default build automatically. Check the book's progress notes and
+   work only on fully submitted books. Leave Kinsey, drafts and incoming material alone.
    Do not edit, import, build or enable them.
 2. For each eligible book, inspect `<Author>/<Book>/coverage/manifest.json`.
    This is the source inventory. Find open entries by ID and read their

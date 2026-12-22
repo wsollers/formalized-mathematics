@@ -2,7 +2,7 @@
 
 Lean is pinned to `leanprover/lean4:v4.32.1`.
 Mathlib is pinned to tag `v4.32.1`, commit
-`520045ab14e26149ee970e2e617ca04b09bde5d6`, in `lakefile.toml` and
+`520045ab14e26149ee970e2e617ca04b09bde5d6`, in `lakefile.lean` and
 `lake-manifest.json`. Fetch precompiled artifacts with `lake exe cache get`;
 do not compile Mathlib from source. Import only the specific Mathlib modules
 needed by a Kaplansky file, never the umbrella `Mathlib` module.

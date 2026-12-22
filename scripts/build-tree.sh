@@ -15,21 +15,8 @@ if [[ $# -ne 0 ]]; then
 fi
 
 # Invoke children first. Quoted arrays preserve paths containing spaces.
-drafts=()
-if [[ "$directory" == "$repo" ]]; then
-    mapfile -t drafts < "$repo/scripts/draft-authors.txt"
-fi
-is_draft() {
-    local author
-    for author in "${drafts[@]}"; do
-        [[ "$1" == "${author%$'\r'}" ]] && return 0
-    done
-    return 1
-}
 shopt -s nullglob
 for entry in "$directory"/*/build.sh; do
-    child=${entry%/build.sh}
-    is_draft "${child##*/}" && continue
     if "$dry_run"; then
         bash "$entry" --dry-run
     else
@@ -40,8 +27,7 @@ done
 targets=()
 files=()
 for file in "$directory"/*.lean; do
-    base=${file##*/}
-    is_draft "${base%.lean}" && continue
+    [[ "$file" == "$repo/lakefile.lean" ]] && continue
     [[ -f "${file%.lean}/build.sh" ]] || files+=("$file")
 done
 if [[ "$directory" != "$repo" && -f "$directory.lean" ]]; then

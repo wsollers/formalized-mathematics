@@ -200,5 +200,5 @@ exclusion notes only when the replacement source resolves the ambiguity.
 [bartle-issues]: Bartle/RealAnalysis/coverage/issues.json
 [components]: Bartle/RealAnalysis/Chapter11/Components.lean
 [metric]: Bartle/RealAnalysis/Chapter11/MetricTopology.lean
-[lake]: lakefile.toml
+[lake]: lakefile.lean
 [ci]: https://github.com/wsollers/formalized-mathematics/actions/workflows/lean.yml
