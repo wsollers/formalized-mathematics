@@ -75,3 +75,10 @@ A global continuous flow is `Flow ℝ M`, in time-first convention. Unlike
 maximal local flows it is defined on all of `ℝ × M`. The homeomorphism
 statement is separate from smooth dependence on time and the initial point.
 
+## 10 Vector Bundles
+
+For a trivial bundle the projection is `Prod.fst` and a section has first
+component the identity. The existence and uniqueness proof uses continuous
+functions and sections as maps with predicates, so it retains the pointwise
+inverse, not just a cardinality equality. Smoothness uses the product model.
+

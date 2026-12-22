@@ -19,6 +19,7 @@ parent does not imply every part is open. No chapter is complete.
 | 7 Lie Groups | 168–191 | 3 | 2 | 190 | 195 |
 | 8 Vector Fields | 192–222 | 4 | 0 | 199 | 203 |
 | 9 Integral Curves and Flows | 223–266 | 3 | 3 | 205 | 211 |
-| Total | 19–266 | 42 | 14 | 1354 | 1410 |
+| 10 Vector Bundles | 267–289 | 3 | 0 | 151 | 154 |
+| Total | 19–289 | 45 | 14 | 1505 | 1564 |
 
-Next: PDF 267.
+Next: PDF 290.

@@ -29,3 +29,4 @@ private renders, not every page. No claim of exhaustive item-level review.
 | 7 Lie Groups | 168–191 | 150–173 |
 | 8 Vector Fields | 192–222 | 174–204 |
 | 9 Integral Curves and Flows | 223–266 | 205–248 |
+| 10 Vector Bundles | 267–289 | 249–271 |

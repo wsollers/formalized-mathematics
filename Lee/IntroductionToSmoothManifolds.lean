@@ -7,3 +7,4 @@ import Lee.IntroductionToSmoothManifolds.Chapter06.ChartNullSets
 import Lee.IntroductionToSmoothManifolds.Chapter07.GroupOperations
 import Lee.IntroductionToSmoothManifolds.Chapter08.LieAlgebras
 import Lee.IntroductionToSmoothManifolds.Chapter09.GlobalFlows
+import Lee.IntroductionToSmoothManifolds.Chapter10.ProductSections
