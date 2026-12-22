@@ -19,5 +19,6 @@ last chapter of each block. Imports are collected in the book root.
 | 4 | [Cyclic groups](Chapter04/PowersAndGenerators.lean) | 87–109 | 17 | 0 | 141 |
 | 5 | [Permutation groups](Chapter05/CyclesAndParity.lean) | 110–133 | 13 | 4 | 96 |
 | 6 | [Isomorphisms](Chapter06/Transport.lean) | 137–151 | 10 | 3 | 60 |
-Total: 114 | 29 | 539 (implemented, referenced, open).
-Next: chapter 7, PDF 153.
+| 7 | [Cosets and Lagrange](Chapter07/IndexAndOrbits.lean) | 153–168 | 10 | 3 | 73 |
+Total: 124 | 32 | 612 (implemented, referenced, open).
+Next: chapter 8, PDF 170.
