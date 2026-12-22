@@ -21,3 +21,4 @@ private renders, not every page. No claim of exhaustive item-level review.
 | Unit | PDF | Printed |
 |---|---:|---:|
 | 1 Smooth Manifolds | 19–49 | 1–31 |
+| 2 Smooth Maps | 50–67 | 32–49 |

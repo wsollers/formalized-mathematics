@@ -22,3 +22,10 @@ for an empty carrier the equivalence of the two vacuous conditions is separate.
 Local finiteness is indexed. Use the index type of the collection itself
 for the book’s family without repetitions.
 
+## 2 Smooth Maps
+
+`ContMDiff I J ∞ F` models smoothness, and `Diffeomorph I J M N ∞`
+bundles both directions. `TopologicalSpace.Opens` supplies an inherited
+atlas. The composition proof keeps all three models independent. The
+pointwise ring and algebra structures are those on bundled smooth functions.
+

@@ -1,1 +1,2 @@
 import Lee.IntroductionToSmoothManifolds.Chapter01.Charts
+import Lee.IntroductionToSmoothManifolds.Chapter02.SmoothMaps
