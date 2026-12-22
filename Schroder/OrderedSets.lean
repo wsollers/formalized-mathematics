@@ -12,3 +12,4 @@ import Schroder.OrderedSets.Chapter11.Intervals
 import Schroder.OrderedSets.Chapter12.Products
 import Schroder.OrderedSets.Chapter13.Enumeration
 import Schroder.OrderedSets.AppendixA.Homology
+import Schroder.OrderedSets.AppendixB.Morse

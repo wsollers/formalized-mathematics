@@ -1,8 +1,8 @@
 # Ordered Sets — first pass
 
-Through Appendix A, PDF 381. **Not verified.** No Lean, Lake or local build was run. Only CI can establish elaboration and compilation. This is a partial formalization; the source inventory is not a claim that every exercise, proof or prose statement has been resolved.
+Through Appendix B, PDF 399. **Not verified.** No Lean, Lake or local build was run. Only CI can establish elaboration and compilation. This is a partial formalization; the source inventory is not a claim that every exercise, proof or prose statement has been resolved.
 
-1,846 indexed rows: 288 implemented (uncompiled definitions and proof scripts), 90 referenced, 1,468 open. There are 347 distinct source declarations, including 150 theorem scripts, each with a direct readable alias. Multiple rows can refer to the same declaration. Of 783 exercise and subpart rows, 739 are open.
+1,933 indexed rows: 307 implemented (uncompiled definitions and proof scripts), 99 referenced, 1,527 open. There are 368 distinct source declarations, including 154 theorem scripts, each with a direct readable alias. Multiple rows can refer to the same declaration. Of 814 exercise and subpart rows, 768 are open.
 
 | Ch. | PDF | Decls. | Implemented | Referenced | Open | Included | Major gaps |
 |---|---|---:|---:|---:|---:|---|---|
@@ -20,7 +20,8 @@ Through Appendix A, PDF 381. **Not verified.** No Lean, Lake or local build was 
 | 12 | 305–340 | 21 | 16 | 10 | 135 | Products, evaluation and refinement | Fixed-point product theorem and refinement proof |
 | 13 | 341–364 | 11 | 11 | 0 | 68 | Normalized gradings and exponential series | Counting identities and asymptotic estimates |
 | A | 365–381 | 17 | 12 | 5 | 38 | Integral cycles, homology and simplex paths | Simplicial chain functor, trace and deletion arguments |
+| B | 382–399 | 21 | 19 | 9 | 59 | Discrete morse matchings, straightenings and hits | Gradient characterization, collapse equivalence and hit counting |
 
 [Manifest](coverage/manifest.json) · [Open items and exclusions](coverage/issues.json) · [Model choices](REPRESENTATION.md) · [Source coordinates](SOURCE.md)
 
-Next source pass: Appendix B, PDF 382.
+Next source audit: PDF 18, line 3, then Example 1.2(1) on PDF 19, line 27. Review grouped prose and introductory spans against rendered pages; some figure transcriptions, exact subpart boundaries, hints and dependencies still need reconciliation. Retain the original gaps alongside corrected readings and counterexamples.
