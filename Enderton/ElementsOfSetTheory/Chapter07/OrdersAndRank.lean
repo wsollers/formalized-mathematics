@@ -73,7 +73,7 @@ abbrev UnionOrdinal := @corollary_7N_d
 
 theorem p204_l22 : ¬ ∃ x : ZFSet.{u}, ∀ y, IsOrdinal y → y ∈ x := by
   rintro ⟨x,h⟩
-  have bad := rank_lt_of_mem (h _ (Ordinal.isOrdinal_toZFSet x.rank))
+  have bad := rank_lt_of_mem (h _ (ZFSet.isOrdinal_toZFSet x.rank))
   rw [Ordinal.rank_toZFSet] at bad
   exact lt_irrefl _ bad
 abbrev BuraliForti := @p204_l22

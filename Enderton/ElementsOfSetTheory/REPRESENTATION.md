@@ -66,3 +66,11 @@ hypothesis. Use `ZFSet.IsOrdinal` on pure sets and `Ordinal` for order
 numbers. The `toZFSet` and `rank` bridge keeps membership distinct from
 comparison of types. Since `ZFSet` is already well founded, this does not
 show that regularity follows from the other axioms.
+
+## Chapter08 · Ordinals and order types
+
+Use `Ordinal` arithmetic, not commutative cardinal arithmetic. The order of
+the factors and of the arguments of a normal function matters. `IsNormal`
+means strictly increasing and continuous at limits. Arbitrary class
+operations are represented by universe-preserving functions, so no
+quantification over all definable classes in the object theory is claimed.
