@@ -14,6 +14,11 @@ def cauchyFor {E : Type*} (space : MetricSpace E) (x : ℕ → E) : Prop :=
   letI := space
   CauchySeq x
 
+private theorem cauchyForTest {E : Type*} (space : MetricSpace E) (u : ℕ → E) :
+    cauchyFor space u ↔ ∀ r > 0, ∃ k, ∀ n ≥ k, space.dist (u n) (u k) < r := by
+  letI := space
+  exact Metric.cauchySeq_iff' (u := u)
+
 theorem definition_6_8_1 : CauchySeq x ↔ ∀ r > 0, ∃ a : X, ∃ m, SequenceTail x m ⊆ ball a r := by
   constructor
   · intro cauchy r positive
@@ -68,8 +73,9 @@ theorem theorem_6_9_1_i {embedding : X → Y} (copy : Isometry embedding)
 abbrev IsometricExtensionPreservesCauchySequences := @theorem_6_9_1_i
 
 theorem theorem_6_9_1_ii {S : Set X} {u : ℕ → S}
-    (cauchy : CauchySeq (fun n => (u n).val)) : CauchySeq u :=
-  Metric.cauchySeq_iff.mpr (Metric.cauchySeq_iff.mp cauchy)
+    (cauchy : CauchySeq (fun n => (u n).val)) : CauchySeq u := by
+  have ambientBounds := Metric.cauchySeq_iff.mp cauchy
+  exact Metric.cauchySeq_iff.mpr ambientBounds
 abbrev RestrictingToASubspacePreservesCauchySequences := @theorem_6_9_1_ii
 
 theorem p114_l19 {S : Set X} {a : X} {w : S} {r : ℝ} (positive : 0 < r)
@@ -94,7 +100,7 @@ theorem p112_l27 (r : Ioc (0 : ℝ) 1) :
   constructor <;> linarith [(reciprocalBounds n).1, r.property.1]
 abbrev EqualCenterAndRadiusCatchAReciprocalTail := p112_l27
 
-def countsOnRay (n : ℕ) : Chapter05.Ray := ⟨(n : ℝ)+1, by positivity⟩
+def countsOnRay (n : ℕ) : Chapter05.Ray := ⟨(n : ℝ)+1, mem_Ioi.mpr (by positivity)⟩
 def inversesOnRay (n : ℕ) : Chapter05.Ray := ⟨reciprocal n, (reciprocalBounds n).1⟩
 
 theorem question_6_8_7_usual : ¬ CauchySeq countsOnRay ∧ CauchySeq inversesOnRay := by
@@ -112,8 +118,7 @@ theorem inverseRayTest (x : ℕ → Chapter05.Ray) :
     cauchyFor example_1_1_12.1.toSpace x ↔ CauchySeq (fun n => (x n).val⁻¹) := by
   have criterion : cauchyFor example_1_1_12.1.toSpace x ↔
       ∀ r > 0, ∃ k, ∀ n ≥ k, |(x n).val⁻¹ - (x k).val⁻¹| < r := by
-    letI := example_1_1_12.1.toSpace
-    exact Metric.cauchySeq_iff'
+    exact cauchyForTest example_1_1_12.1.toSpace x
   simp only [criterion, Metric.cauchySeq_iff', Real.dist_eq]
 
 theorem question_6_8_7 :
@@ -121,7 +126,11 @@ theorem question_6_8_7 :
     cauchyFor example_1_1_12.1.toSpace countsOnRay ∧
     ¬ cauchyFor example_1_1_12.1.toSpace inversesOnRay := by
   refine ⟨Chapter05.example_5_3_2_topology, (inverseRayTest _).mpr ?_, ?_⟩
-  · simpa [countsOnRay, reciprocal, one_div] using example_6_1_7.cauchySeq
+  · have same : (fun n => (countsOnRay n).val⁻¹) = reciprocal := by
+      funext n
+      simp [countsOnRay, reciprocal, one_div]
+    rw [same]
+    exact example_6_1_7.cauchySeq
   intro cauchy
   apply question_6_8_7_usual.1
   apply theorem_6_9_1_ii
@@ -203,8 +212,8 @@ theorem example_6_10_2 :
     ¬ CauchySeq (fun n => countsOnRay n) := by
   have pull (u : ℕ → Unit → Chapter05.Ray) :
       cauchyFor singleMetric.toSpace u ↔ cauchyFor example_1_1_12.1.toSpace (fun n => u n ()) := by
-    unfold cauchyFor
-    simp only [Metric.cauchySeq_iff'] <;> rfl
+    exact (cauchyForTest singleMetric.toSpace u).trans
+      (cauchyForTest example_1_1_12.1.toSpace (fun n => u n ())).symm
   have counts := (pull (fun n _ => countsOnRay n)).mpr question_6_8_7.2.1
   refine ⟨?_, fun conserving => question_6_8_7_usual.1
     ((theorem_6_10_1 conserving (fun n _ => countsOnRay n)).mp counts ()),
@@ -216,20 +225,21 @@ theorem example_6_10_2 :
   have traceOpen (D : MetricSpace Chapter05.Ray) (P : MetricSpace (Unit → Chapter05.Ray))
       (distance : ∀ a b : Unit → Chapter05.Ray, P.dist a b = D.dist (a ()) (b ())) :
       U ∈ MetricTopology P ↔ trace ∈ MetricTopology D := by
-    letI := D
-    letI := P
-    have evaluation : Isometry (fun a : Unit → Chapter05.Ray => a ()) :=
-      Isometry.of_dist_eq fun a b => (distance a b).symm
-    have diagonal : Isometry (fun x : Chapter05.Ray => fun _ : Unit => x) :=
-      Isometry.of_dist_eq fun a b => distance _ _
-    refine ⟨fun opened => IsOpen.preimage diagonal.continuous opened, fun opened => ?_⟩
-    have equality : U = (fun a : Unit → Chapter05.Ray => a ()) ⁻¹' trace := by
-      ext a
-      change a ∈ U ↔ (fun _ : Unit => a ()) ∈ U
-      rw [show (fun _ : Unit => a ()) = a from funext fun i => by cases i; rfl]
-    change IsOpen U
-    rw [equality]
-    exact IsOpen.preimage evaluation.continuous opened
+    have constant (a : Unit → Chapter05.Ray) : (fun _ : Unit => a ()) = a :=
+      funext fun i => by cases i; rfl
+    have onTrace (a : Unit → Chapter05.Ray) : a () ∈ trace ↔ a ∈ U := by
+      change (fun _ : Unit => a ()) ∈ U ↔ a ∈ U
+      rw [constant]
+    rw [metricOpensCriterion P, metricOpensCriterion D]
+    constructor
+    · intro opened x inside
+      obtain ⟨r, positive, within⟩ := opened (fun _ => x) inside
+      refine ⟨r, positive, fun y near => within (fun _ => y) ?_⟩
+      exact (distance (fun _ => y) (fun _ => x)).trans_lt near
+    intro opened a inside
+    obtain ⟨r, positive, within⟩ := opened (a ()) ((onTrace a).mpr inside)
+    refine ⟨r, positive, fun b near => (onTrace b).mp (within (b ()) ?_)⟩
+    exact (distance b a).symm.trans_lt near
   rw [traceOpen example_1_1_12.1.toSpace singleMetric.toSpace (fun _ _ => rfl),
     show MetricTopology example_1_1_12.1.toSpace =
       MetricTopology (inferInstance : MetricSpace Chapter05.Ray) from question_6_8_7.1]

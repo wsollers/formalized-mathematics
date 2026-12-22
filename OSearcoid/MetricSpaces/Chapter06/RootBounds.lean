@@ -1,5 +1,6 @@
 import OSearcoid.MetricSpaces.Chapter06.ExtendedLimits
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
 noncomputable section
 namespace OSearcoid.MetricSpaces.Chapter06
@@ -100,13 +101,15 @@ private theorem comparisonLimit (positive : ∀ n, 0 < x n) (scale : 0 < s) (k :
   obtain ⟨numerator, denominator⟩ := p300_l25 positive scale k
   apply EReal.tendsto_coe.mpr
   apply (tendsto_add_atTop_iff_nat k).mp
-  simpa [comparison] using (numerator.const_mul s).div denominator one_ne_zero
+  have quotient := (numerator.const_mul s).div denominator one_ne_zero
+  rw [mul_one, div_one] at quotient
+  exact quotient
 
 theorem p300_l27 (positive : ∀ n, 0 < x n) (scale : 0 < s)
     (bound : UpperLimit (ratios x) < (s : EReal)) : UpperLimit (roots x) ≤ s := by
   obtain ⟨k, _, geometric⟩ := p300_l19 positive scale bound
   rw [← (comparisonLimit positive scale k).limsup_eq]
-  apply limsup_le_limsup
+  refine limsup_le_limsup ?_
   filter_upwards [eventually_gt_atTop k] with n later
   obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le later.le
   rw [add_comm k j]
@@ -139,7 +142,7 @@ theorem exercise_6_4_lower (positive : ∀ n, 0 < x n) :
       exact (mul_le_mul_of_nonneg_left previous scale.le).trans step.le
   apply above.not_ge
   rw [← (comparisonLimit positive scale k).liminf_eq]
-  apply liminf_le_liminf
+  refine liminf_le_liminf ?_
   filter_upwards [eventually_ge_atTop k] with n later
   obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le later
   rw [add_comm k j]

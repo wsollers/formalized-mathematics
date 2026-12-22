@@ -250,8 +250,12 @@ theorem exercise_6_2_definition : halfRecursion 0 = 0 ∧
       halfRecursion (2*n+2) = halfRecursion (2*n+1) + 1/2 := by
   refine ⟨by norm_num [halfRecursion, weave], fun n => ?_⟩
   rw [show 2*n+2 = 2*(n+1) by omega]
-  simp only [halfRecursion, weaveOdd, weaveEven, pow_succ]
-  constructor <;> ring
+  unfold halfRecursion
+  rw [weaveEven, weaveOdd, weaveOdd]
+  refine ⟨rfl, ?_⟩
+  change 1 - (1/2 : ℝ)^(n+1) = (1 - (1/2 : ℝ)^n)/2 + 1/2
+  rw [pow_succ]
+  ring
 abbrev ClosedFormSatisfiesTheAlternatingHalfRecursion := exercise_6_2_definition
 
 private theorem halfLimits : UpperLimit halfRecursion = 1 ∧
