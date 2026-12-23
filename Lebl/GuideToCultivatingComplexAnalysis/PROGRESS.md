@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 236 modules and the book aggregate is
+The build target for all 237 modules and the book aggregate is
 `lake build Lebl.GuideToCultivatingComplexAnalysis`. The [issue register](coverage/issues.json)
 tracks statements that remain unresolved as printed. The notes below
 describe the original source inventory.
@@ -20,7 +20,7 @@ results of proof checking.
 | Introduction and Chapter 1, The Complex Plane | 6–25 | 33 | 186 | 13 | 0 | 199 |
 | Chapter 2, Holomorphic and Analytic Functions | 26–51 | 61 | 200 | 19 | 4 | 223 |
 | Chapter 3, Line Integrals and Rudimentary Cauchy Theorems | 52–90 | 97 | 266 | 15 | 1 | 282 |
-| Chapter 4, The Logarithm and Cauchy | 91–121 | 52 | 189 | 6 | 7 | 202 |
+| Chapter 4, The Logarithm and Cauchy | 91–121 | 52 | 190 | 6 | 6 | 202 |
 | Chapter 5, Counting Zeros and Singularities | 122–147 | 76 | 205 | 8 | 4 | 217 |
 | Chapter 6, Montel and Riemann | 148–164 | 39 | 118 | 13 | 8 | 139 |
 | Chapter 7, Harmonic Functions | 165–194 | 65 | 197 | 13 | 5 | 215 |
@@ -30,7 +30,7 @@ results of proof checking.
 | Appendix A, Metric Spaces | 231–265 | 79 | 42 | 245 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1760 | 503 | 50 | 2313 |
+| Cumulative | 6–294 | 607 | 1761 | 503 | 49 | 2313 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -85,6 +85,12 @@ and the radial derivative recovers the value at the center. The simple
 pole is locally integrable, with a uniform bound over each compact
 track. Fubini now gives exactly the winding factor. The trace has area
 zero, leaving the integral over the index-one region.
+
+The Cauchy–Pompeiu formula in §4.6 (pages 115–116, `theorem_4_6_3`)
+now applies scalar Green to every excised cycle in the existing
+reduction. The extension to plane tracks preserves the trace, all
+integrals and all winding numbers. The circle and area limits are
+the earlier proofs, now used without a conditional Green assumption.
 
 The new proof of the single transverse crossing in §4.7 (page 119,
 `p119_l04`) supplies Lebl's choice of height by excluding the finitely
@@ -277,7 +283,7 @@ Appendix A. There are no exercises or open records in this appendix.
 **Book coverage:** All 607 source exercise headings match the manifest.
 Their 771 exercise records comprise 576 implemented, 179 referenced
 and 16 open. Those 16 affect distinct headings, leaving 591 headings
-with no open exercise part. The remaining 34 open records concern other items,
+with no open exercise part. The remaining 33 open records concern other items,
 including the boundary and covering results and the global inverse
 questions described above. Corrections do not close the original items.
 
