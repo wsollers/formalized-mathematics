@@ -143,6 +143,81 @@ lemma complexHessianMatrix_eval {u : Space n → ℝ} {p : Space n}
   rw [product,map_mul,symmetry]
   rfl
 
+-- In the graph coordinates of Proposition 2.3.3 the last complex
+-- coordinate is w. The upward side of the graph has negative definer.
+def graphDefiner (φ : Space n × ℝ → ℝ) (p : Space n × ℂ) := φ (p.1,p.2.re) - p.2.im
+
+theorem p069_l11 {U : Set (Space n × ℂ)} {φ : Space n × ℝ → ℝ}
+    (boundary : p054_l25 U) (equation : oriented ∞ U 0 (graphDefiner φ))
+    (smooth : ContDiffAt ℝ 2 φ 0) (flat : fderiv ℝ φ 0 = 0) :
+    let r := graphDefiner φ
+    let h := fun z => φ (z,0)
+    p064_l110 r 0 = {v | v.2 = 0} ∧
+      (∀ v w : Space n, p066_l90 r 0 (v,0) (w,0) = p066_l90 h 0 v w) ∧
+      (∀ v : Space n, p066_l90 r 0 (v,0) (v,0) =
+        star v ⬝ᵥ (complexHessianMatrix h 0 *ᵥ v)) ∧
+      ((complexHessianMatrix h 0).PosSemidef → definition_2_3_5 false U 0) := by
+  let r := graphDefiner φ
+  let h := fun z => φ (z,0)
+  let A := ContinuousLinearMap.inl ℝ (Space n) ℂ
+  let B : Space n × ℂ →L[ℝ] Space n × ℝ :=
+    (ContinuousLinearMap.fst ℝ _ _).prod (reCLM.comp (ContinuousLinearMap.snd ℝ _ _))
+  let height := imCLM.comp (ContinuousLinearMap.snd ℝ (Space n) ℂ)
+  have phi : HasFDerivAt φ (0 : Space n × ℝ →L[ℝ] ℝ) (B 0) := by
+    rw [map_zero]
+    rw [← flat]
+    exact (smooth.differentiableAt (by norm_num)).hasFDerivAt
+  have derivative : HasFDerivAt r (-height) 0 := by
+    have formula := (phi.comp 0 B.hasFDerivAt).sub height.hasFDerivAt
+    rw [ContinuousLinearMap.zero_comp,zero_sub] at formula
+    exact formula
+  have tangent : p064_l110 r 0 = {v | v.2 = 0} := by
+    ext v
+    rw [p064_l110,mem_setOf_eq,mem_setOf_eq,derivative.fderiv]
+    change (-(v.2.im) = 0 ∧ -((I * v.2).im) = 0) ↔ v.2 = 0
+    simp [mul_im,Complex.ext_iff,and_comm]
+  -- Restricting r to (z,0) restricts both Hessian arguments by
+  -- the same linear inclusion, including their quarter turns.
+  obtain ⟨_,V,near,opened,regular,_⟩ := equation.1
+  have rSmooth : ContDiffAt ℝ 2 r 0 :=
+    (regular.contDiffAt near).of_le (WithTop.coe_le_coe.mpr le_top)
+  have restriction : h = r ∘ A := by funext v; simp [r,h,graphDefiner,A]
+  have derivativeOn : fderiv ℝ (r ∘ A) =ᶠ[𝓝 0] fun z => (fderiv ℝ r (A z)).comp A := by
+    filter_upwards [A.continuous.continuousAt.preimage_mem_nhds
+      (show V ∈ 𝓝 (A 0) by rwa [map_zero])] with z hz
+    exact (((regular.contDiffAt (opened.mem_nhds hz)).differentiableAt
+      (by simp)).hasFDerivAt.comp z A.hasFDerivAt).fderiv
+  have gradient : ContDiffAt ℝ 1 (fderiv ℝ r) (A 0) := by
+    rw [map_zero]
+    exact rSmooth.fderiv_right (by norm_num)
+  have along := gradient.differentiableAt_one.hasFDerivAt.comp 0 A.hasFDerivAt
+  have second (v w : Space n) :
+      p058_l58 h 0 v w = p058_l58 r 0 (v,0) (w,0) := by
+    unfold p058_l58
+    rw [restriction]
+    erw [derivativeOn.fderiv_eq,(along.clm_comp (hasFDerivAt_const A 0)).fderiv]
+    simp [A]
+    rfl
+  have block (v w : Space n) :
+      p066_l90 r 0 (v,0) (w,0) = p066_l90 h 0 v w := by
+    have rotate (x : Space n) : -(I • ((x,0) : Space n × ℂ)) = (-(I • x),0) := by simp
+    simp only [p066_l90,p067_l08,p063_l03,Bool.false_eq_true,if_false,rotate,second]
+  have hSmooth : ContDiffAt ℝ 2 h 0 := by
+    rw [restriction]
+    exact (show ContDiffAt ℝ 2 r (A 0) by rwa [map_zero]).comp 0 A.contDiff.contDiffAt
+  have quadratic (v : Space n) : p066_l90 r 0 (v,0) (v,0) =
+      star v ⬝ᵥ (complexHessianMatrix h 0 *ᵥ v) := by
+    rw [block,complexHessianMatrix_eval hSmooth]
+  refine ⟨tangent,block,quadratic,fun positive => ⟨boundary,r,equation,?_⟩⟩
+  rintro ⟨⟨v,w⟩,inside⟩ _
+  rw [tangent] at inside
+  change w = 0 at inside
+  subst w
+  change 0 ≤ (p066_l90 r 0 (v,0) (v,0)).re
+  rw [quadratic]
+  exact positive.re_dotProduct_nonneg v
+abbrev HorizontalGraphLeviBlock := @p069_l11
+
 -- In the coordinate along the affine line, its constant differential
 -- sends 1 to v and i to iv. These supply the two terms of the trace.
 lemma lineLaplacian {U : Set E} {u : E → ℝ} (opened : IsOpen U)
