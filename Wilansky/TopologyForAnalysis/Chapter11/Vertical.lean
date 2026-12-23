@@ -46,7 +46,7 @@ theorem problem_11_1_114_bounds (U : SetRel X X) (member : V ∈ 𝓤 X) :
 abbrev VerticalClosureSandwich := @problem_11_1_114_bounds -- 228:65
 
 theorem problem_11_1_115 :
-    (𝓤 X).HasBasis (fun U => U ∈ 𝓤 X ∧ U.IsSymm ∧ VerticallyClosed U) id :=
+    (𝓤 X).HasBasis (fun U => U ∈ 𝓤 X ∧ SetRel.IsSymm U ∧ VerticallyClosed U) id :=
   theorem_11_1_6.to_hasBasis' (fun U known =>
     ⟨U,⟨known.1,known.2.2,problem_11_1_113_a known.2.1⟩,Subset.rfl⟩) fun _ known => known.1
 abbrev SymmetricVerticallyClosedBasis := @problem_11_1_115 -- 228:66-69
@@ -57,8 +57,10 @@ theorem problem_11_1_118_a (basis : (𝓤 X).HasBasis p E) (U : SetRel X X) :
     simpa only [comap_swap_uniformity] using basis.comap Prod.swap
   rw [problem_11_1_114 reversed]
   ext ⟨x,y⟩
-  change (y,x) ∈ _ ↔ _
+  change (y,x) ∈ (⋂ i, ⋂ (_ : p i), U ○ ConverseRelation (E i)) ↔ _
   simp only [mem_iInter]
+  change (∀ i, p i → ∃ z, (y,z) ∈ U ∧ (x,z) ∈ E i) ↔
+    ∀ i, p i → ∃ z, (x,z) ∈ E i ∧ (y,z) ∈ U
   exact forall_congr' fun i => forall_congr' fun _ => exists_congr fun _ => and_comm
 abbrev ReverseVerticalClosure := @problem_11_1_118_a -- 229:6-7
 theorem problem_11_1_118_b (basis : (𝓤 X).HasBasis p E) (U : SetRel X X) :
@@ -194,7 +196,7 @@ theorem problem_11_1_113_b : ∃ U ∈ 𝓤 I, VerticallyClosed U ∧ ¬ IsClose
   exact closure_mono (show SlitSquare ⊆ slitColumn from fun _ hit => hit.1)
     (example_11_1_3_dense.2 _)
 abbrev OneColumnNotProductClosed := problem_11_1_113_b -- 228:60-61
-theorem problem_11_1_116 : ∃ U ∈ 𝓤 I, U.IsSymm ∧ ¬ (VerticalClosure U).IsSymm := by
+theorem problem_11_1_116 : ∃ U ∈ 𝓤 I, SetRel.IsSymm U ∧ ¬ SetRel.IsSymm (VerticalClosure U) := by
   refine ⟨_,slitMember,⟨fun _ _ hit => ⟨hit.2,hit.1⟩⟩,?_⟩
   rw [problem_11_1_113_hint]
   intro symmetric
