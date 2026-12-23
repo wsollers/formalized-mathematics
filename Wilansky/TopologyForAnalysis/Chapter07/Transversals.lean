@@ -113,7 +113,7 @@ theorem problem_7_3_205_measure_corrected {A : Set ℝ} (represents : Represents
   obtain ⟨radius, strictlyPositive, inside⟩ := Metric.mem_nhds_iff.1 near
   obtain ⟨q, nonzero, small⟩ := exists_rat_btwn strictlyPositive
   have difference : (q : ℝ) ∈ core - core := inside (by
-    simpa [Metric.mem_ball, Real.dist_eq, abs_of_pos nonzero] using small)
+    simpa only [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos nonzero] using small)
   obtain ⟨x, left, y, right, equal⟩ := Set.mem_sub.mp difference
   have apart := problem_7_3_205_b represents (q := q) (by exact_mod_cast nonzero.ne')
   have translated : x ∈ (fun z : ℝ => z + q) '' A :=
