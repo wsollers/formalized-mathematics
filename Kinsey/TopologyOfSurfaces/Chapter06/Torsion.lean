@@ -114,6 +114,7 @@ theorem exercise_6_15 :
       have hs : s = 0 := by change 2*s = 0 at h; omega
       subst s
       simp [Prod.ext_iff]
+      exact and_congr eq_comm eq_comm
   · apply computation_6_15 _ _ (fun _ => rfl) (residue 2)
     · intro t
       obtain ⟨z,hz⟩ := ZMod.intCast_surjective t

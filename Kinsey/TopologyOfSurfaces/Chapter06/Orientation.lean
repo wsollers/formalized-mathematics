@@ -59,7 +59,6 @@ theorem p143_l16 (hc : s.connected) (x : I → ℤ) (hx : s.boundary x = 0)
   apply hc (fun k => x k = x i ∨ x k = -x i) _ i j (Or.inl rfl)
   intro e
   have h := (s.transport x).mp hx e
-  dsimp only
   split at h <;> omega
 abbrev CoefficientsPropagateUpToSign := @p143_l16
 
@@ -92,8 +91,13 @@ theorem theorem_6_20_incoherent (hc : s.connected) (ho : ¬ s.coherent) :
   change x i = 0
   by_contra hi
   apply ho
-  refine ⟨fun j => if x j = x i then 1 else -1,fun j => by split <;> simp,?_⟩
+  let sign (j : I) : ℤ := if x j = x i then 1 else -1
+  refine ⟨sign,?_,?_⟩
+  · intro j
+    dsimp only [sign]
+    split <;> simp
   intro e
+  dsimp only [sign]
   have a := s.p143_l16 hc x hx i (s.left e)
   have b := s.p143_l16 hc x hx i (s.right e)
   have c := (s.transport x).mp hx e
