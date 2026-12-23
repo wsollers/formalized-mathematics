@@ -97,14 +97,26 @@ def p184_l34 (U : Set X) : MetricSpace U :=
   (exercise_1_16 (metricDist U) (p184_l33 U)).toSpace
 abbrev DistancePlusReciprocalClearanceVariation := @p184_l34
 
+-- Keep the clearance metric distinct from the ordinary subspace metric on U.
+private theorem cauchyDistances {T : Type*} {space : MetricSpace T} {sequence : ℕ → T}
+    (cauchy : cauchyFor space sequence) :
+    ∀ ε > 0, ∃ N, ∀ m ≥ N, ∀ n ≥ N, space.dist (sequence m) (sequence n) < ε := by
+  letI := space
+  exact Metric.cauchySeq_iff.mp cauchy
+
+private theorem convergesOfDistances {T : Type*} {space : MetricSpace T} {sequence : ℕ → T}
+    {target : T} (limit : Tendsto (fun n => space.dist (sequence n) target) atTop (𝓝 0)) :
+    convergesFor space sequence target := by
+  letI := space
+  exact tendsto_iff_dist_tendsto_zero.mpr limit
+
 theorem p184_l35 {U : Set X} {sequence : ℕ → U}
     (cauchy : cauchyFor (p184_l34 U) sequence) :
     CauchySeq (fun n => (sequence n).val) ∧ CauchySeq (p184_l33 U ∘ sequence) := by
   have pair : ∀ ε > 0, ∃ N, ∀ m ≥ N, ∀ n ≥ N,
       dist (sequence m).val (sequence n).val +
-        |p184_l33 U (sequence m) - p184_l33 U (sequence n)| < ε := by
-    letI := p184_l34 U
-    exact Metric.cauchySeq_iff.mp cauchy
+        |p184_l33 U (sequence m) - p184_l33 U (sequence n)| < ε :=
+    cauchyDistances cauchy
   constructor <;> apply Metric.cauchySeq_iff.mpr <;> intro ε positive <;>
     obtain ⟨N, near⟩ := pair ε positive <;> refine ⟨N, fun m hm n hn => ?_⟩
   · exact lt_of_le_of_lt (le_add_of_nonneg_right (abs_nonneg _)) (near m hm n hn)
@@ -114,12 +126,9 @@ abbrev BarrierCauchySequencesControlBothCoordinates := @p184_l35
 
 theorem example_10_3_4 [CompleteSpace X] {U : Set X} (opened : IsOpen U)
     (_inhabited : U.Nonempty) (proper : Uᶜ.Nonempty) : completeFor (p184_l34 U) := by
-  suffices ∀ sequence : ℕ → U, cauchyFor (p184_l34 U) sequence →
-      ∃ z, convergesFor (p184_l34 U) sequence z by
-    letI := p184_l34 U
-    exact Metric.complete_of_cauchySeq_tendsto this
+  apply (@theorem_10_2_1_iii U (p184_l34 U)).mpr
   intro sequence cauchy
-  obtain ⟨first, second⟩ := p184_l35 cauchy
+  obtain ⟨first, second⟩ := p184_l35 (U := U) (sequence := sequence) cauchy
   obtain ⟨z, limit⟩ := cauchySeq_tendsto_of_complete first
   obtain ⟨height, heights⟩ := cauchySeq_tendsto_of_complete second
   have clearance := (continuous_infDist_pt (s := Uᶜ)).tendsto z |>.comp limit
@@ -139,10 +148,10 @@ theorem example_10_3_4 [CompleteSpace X] {U : Set X} (opened : IsOpen U)
   have sum := (tendsto_iff_dist_tendsto_zero.mp limit).add
     (tendsto_iff_dist_tendsto_zero.mp heights)
   rw [zero_add, ← equal] at sum
-  refine ⟨target, ?_⟩
-  letI := p184_l34 U
-  apply tendsto_iff_dist_tendsto_zero.mpr
-  simpa only [Real.dist_eq, Function.comp_apply] using sum
+  refine ⟨target, convergesOfDistances (space := p184_l34 U) (sequence := sequence)
+    (target := target) ?_⟩
+  simp only [Real.dist_eq, Function.comp_apply] at sum
+  exact sum
 abbrev ReciprocalClearanceMakesAnOpenPartComplete := @example_10_3_4
 
 theorem theorem_10_4_1_i_counterexample :
@@ -175,7 +184,7 @@ abbrev FiniteUnionsOfCompleteSetsAreComplete := @theorem_10_4_1_ii
 theorem example_10_4_2 :
     (∀ n, IsComplete {reciprocal n}) ∧ ¬ IsComplete (⋃ n, {reciprocal n}) := by
   exact ⟨fun _ => isClosed_singleton.isComplete,
-    by simpa only [← Set.range_eq_iUnion] using example_10_2_3_inverse.2⟩
+    by rw [← Set.range_eq_iUnion]; exact example_10_2_3_inverse.2⟩
 abbrev CountablyManyCompleteSingletonsCanHaveIncompleteUnion := example_10_4_2
 
 theorem exercise_10_1 : ¬ completeFor exercise_1_13_a.toSpace := by
