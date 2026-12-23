@@ -10,3 +10,4 @@ import Tao.Analysis2.Chapter02.Polynomials
 import Tao.Analysis2.Chapter02.ProductMetric
 import Tao.Analysis2.Chapter02.IteratedLimits
 import Tao.Analysis2.Chapter02.SeparateContinuity
+import Tao.Analysis2.Chapter02.UniformArithmetic

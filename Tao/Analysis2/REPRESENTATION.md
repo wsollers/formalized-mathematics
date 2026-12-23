@@ -257,3 +257,23 @@ Exercises 2.2.10–12 test first the coordinate lines, then the diagonal
 and the parabola. The three explicit formulas use total real division.
 The accompanying case identities verify their assigned values on axes
 or at the origin.
+
+## §2.3 Compact images, extrema and uniform continuity
+
+The supplied compact-image proof chooses preimages, uses sequential
+compactness on the original subset and applies the same continuity
+estimate as Theorem 2.1.4 for sequences indexed from zero. A compact
+image gives the bound even for the empty domain. For nonempty domains,
+the proof of Proposition 2.3.2 follows the hint to adapt Analysis I
+Proposition 9.6.7. Choose values within 1/(n+1) of the supremum and
+pass to a convergent subsequence of their arguments. Apply the same
+argument to the negative function for the minimum.
+
+Theorem 2.3.5 uses the printed half-radius cover, the two triangle
+inequalities, and Theorem 1.5.8. On the empty space any positive
+radius suffices, avoiding a minimum over an empty index set. In the
+supplied exercises the square and reciprocal counterexamples use
+[Analysis I Examples 9.9.10–11](../Analysis1/Chapter09/UniformExamples.lean).
+The bridge to uniform continuity on the line uses the metric uniform
+criterion. On the reciprocal’s open domain we halve the radius to
+convert the weak input bound of the first volume to a strict one.
