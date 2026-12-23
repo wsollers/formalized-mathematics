@@ -62,8 +62,10 @@ def p237_l33_maps : ParameterizedMappingSet Y Z _⦋0⦌ ≃ C(Y,Z) where
   toFun family := family.comp ⟨fun point => (default,point), continuous_const.prodMk continuous_id⟩
   invFun map := map.comp ⟨Prod.snd,continuous_snd⟩
   left_inv family := by
-    ext pair
-    exact congrArg family (Prod.ext (Subsingleton.elim _ _) rfl)
+    change C(GeometricSimplex 0 × Y, Z) at family
+    refine ContinuousMap.ext fun pair => ?_
+    exact congrArg (fun weights => family (weights, pair.2))
+      (Subsingleton.elim (default : GeometricSimplex 0) pair.1)
   right_inv _ := rfl
 abbrev MappingVertices := p237_l33_maps
 
@@ -79,12 +81,13 @@ theorem p237_l34 (first last : C(Y,Z)) :
       MappingVertices Y Z ((ParameterizedMappingSet Y Z).δ index edge) point =
       MappingEdges Y Z edge
         (stdSimplexHomeomorphUnitInterval (stdSimplex.vertex (index.succAbove 0)), point) := by
+    change C(GeometricSimplex 1 × Y, Z) at edge
     change edge (stdSimplex.map (SimplexCategory.δ index).toOrderHom
       (default : GeometricSimplex 0), point) =
-        edge (stdSimplexHomeomorphUnitInterval.symm (stdSimplexHomeomorphUnitInterval _), point)
-    rw [Homeomorph.symm_apply_apply, Subsingleton.elim (default : GeometricSimplex 0)
-      (stdSimplex.vertex 0), stdSimplex.map_vertex]
-    rfl
+        edge (stdSimplexHomeomorphUnitInterval.symm
+          (stdSimplexHomeomorphUnitInterval (stdSimplex.vertex (index.succAbove 0))), point)
+    simp only [Homeomorph.symm_apply_apply, Subsingleton.elim (default : GeometricSimplex 0)
+      (stdSimplex.vertex 0), stdSimplex.map_vertex] <;> rfl
   rw [Chapter06.CylinderEndpointTest]
   constructor
   · rintro ⟨cylinder, start, finish⟩

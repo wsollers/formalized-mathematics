@@ -106,10 +106,13 @@ def joinPoints : Glued X → Glued Y → Glued (X ⊗ Y) :=
   Quot.lift (fun first => Quot.lift (joinPieces first) (by
     intro source target related
     cases related with
-    | reindex arrow simplex weights =>
+    | @reindex smaller larger arrow simplex weights =>
       obtain ⟨⟨degree, label⟩, point⟩ := first
       have fixed : X.map (𝟙 degree).op label = label := X.map_id_apply (op degree) label
-      simpa only [fixed, SimplexCategory.id_toOrderHom,
+      refine (congrArg (fun replacement : X.obj (op degree) =>
+        joinPieces (X := X) (Y := Y) ⟨⟨degree, replacement⟩, point⟩
+          ⟨⟨smaller, Y.map arrow.op simplex⟩, weights⟩) fixed.symm).trans ?_
+      simpa only [SimplexCategory.id_toOrderHom,
         OrderHom.id_coe, stdSimplex.map_id_apply] using
         joinPieces_move (X := X) (Y := Y) (𝟙 degree) arrow label simplex point weights)) (by
     intro source target related
@@ -118,9 +121,12 @@ def joinPoints : Glued X → Glued Y → Glued (X ⊗ Y) :=
     | _ piece =>
       obtain ⟨⟨degree, label⟩, point⟩ := piece
       cases related with
-      | reindex arrow simplex weights =>
+      | @reindex smaller larger arrow simplex weights =>
         have fixed : Y.map (𝟙 degree).op label = label := Y.map_id_apply (op degree) label
-        simpa only [fixed, SimplexCategory.id_toOrderHom,
+        refine (congrArg (fun replacement : Y.obj (op degree) =>
+          joinPieces (X := X) (Y := Y) ⟨⟨smaller, X.map arrow.op simplex⟩, weights⟩
+            ⟨⟨degree, replacement⟩, point⟩) fixed.symm).trans ?_
+        simpa only [SimplexCategory.id_toOrderHom,
           OrderHom.id_coe, stdSimplex.map_id_apply] using
           joinPieces_move (X := X) (Y := Y) arrow (𝟙 degree) simplex label weights point)
 
