@@ -142,3 +142,39 @@ which allows the distance to descend to `FormalSpace`. The map
 before (e), then uses density in (c) to approximate each formal point of a
 Cauchy sequence within 1/(n+1). Its approximating sequence in X defines the
 required limit class. These arguments also cover X empty.
+
+## Compactness
+
+In §1.5, `CompactIn d` means sequential compactness of a space and
+`CompactSubset d Y` applies this test to the restricted distance.
+`compactSubsetCriterion` expresses convergence in the ambient space with
+a limit in Y. The bridges `compactBridge`, `boundedBridge` and
+`totalBoundedBridge` identify the standard Mathlib predicates.
+Boundedness keeps the requirement that each center work, with a radius
+depending on that center. Total boundedness uses a finite set of centers.
+
+For Theorem 1.5.7 the proof takes a common subsequence for a finite list
+of coordinates. The extraction uses Analysis I, Theorem 9.1.24 on each
+bounded interval. Proposition 1.1.18 then handles the three metrics.
+For Theorem 1.5.8, `coverRadius` and `commonRadius` live in ℝ≥0∞.
+A zero infimum contradicts the ball about a subsequential limit.
+The positive finite case uses half that infimum and the infinite case
+uses one. Both use the recursive construction `nextOutside` to rule
+out a sequence of uniformly separated points. Exercise 1.5.11 uses a
+cover indexed by the original points. `CompactIffFiniteSubcover` gives
+the equivalence for all families indexed in the space’s universe.
+The forward theorem also permits an independent index universe.
+
+In Corollary 1.5.9, taking ambient complements and covering K₁ amounts
+to covering K₁ by the relative complements, as in the hint. In Exercise
+1.5.10(c), nested infinite sets of indices implement the successive
+subsequences and the diagonal selector is strictly increasing. In Exercise
+1.5.13, ordered pairs are two-coordinate vectors as in Example 1.2.2.
+The supplied proofs in Exercise 1.5.8 establish completeness by passing
+finite error sums through coordinate limits and infinite dimension by
+independence of the unit vectors.
+
+Tao notes the distinction from sequential compactness in general
+topology. The supplied example uses one Boolean coordinate for each
+subset of ℕ. Whatever subsequence is selected, the coordinate indexed
+by the set of labels in its even positions witnesses divergence.
