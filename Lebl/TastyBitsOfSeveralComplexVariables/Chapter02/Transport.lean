@@ -261,4 +261,108 @@ theorem theorem_2_3_8 {A B : Set (Space n)} {p : Space n}
 abbrev BiholomorphicLeviInvariance := @theorem_2_3_8
 
 end Complex
+section ShearedBall
+
+open Metric
+
+-- Apply the boundary pullback argument of Theorem 2.3.8 to a global
+-- coordinate change on a Euclidean space. The radial equation gives
+-- a particularly simple Levi test, even before restricting to tangents.
+private lemma ballPullback {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [FiniteDimensional ℂ E] (h : E ≃ₜ E)
+    (forward : ContDiff ℂ ∞ h) (backward : ContDiff ℂ ∞ h.symm) :
+    Bornology.IsBounded (h ⁻¹' ball 0 1) ∧ p066_l69 false (h ⁻¹' ball 0 1) := by
+  letI : InnerProductSpace ℝ E := InnerProductSpace.complexToReal
+  have bounded : Bornology.IsBounded (h ⁻¹' ball 0 1) := by
+    rw [← h.image_symm]
+    exact ((isCompact_closedBall (0 : E) 1).image h.symm.continuous).isBounded.subset
+      (image_mono ball_subset_closedBall)
+  have equation (p) (hp : p ∈ frontier (h ⁻¹' ball 0 1)) :
+      oriented ∞ (h ⁻¹' ball 0 1) p (radial ∘ h) := by
+    rw [← h.preimage_frontier] at hp
+    have target := p055_l11 (h p) hp
+    have pull := push_equation isOpen_univ isOpen_univ (backward.restrict_scalars ℝ).contDiffOn
+      (forward.restrict_scalars ℝ).contDiffOn (mapsTo_univ _ _) (mapsTo_univ _ _)
+      (fun z _ => h.apply_symm_apply z) (fun z _ => h.symm_apply_apply z)
+      (subset_univ _) target.1
+    rw [h.symm_apply_apply,h.image_symm,h.preimage_frontier] at pull
+    refine ⟨pull,?_⟩
+    rw [← h.preimage_closure]
+    exact h.continuous.continuousAt.eventually target.2
+  have boundary : p054_l25 (h ⁻¹' ball 0 1) :=
+    ⟨isOpen_ball.preimage h.continuous,fun p hp => ⟨_,equation p hp⟩⟩
+  have connected : IsConnected (h ⁻¹' ball 0 1) :=
+    h.isConnected_preimage.mpr ((convex_ball _ _).isConnected ⟨_,mem_ball_self one_pos⟩)
+  refine ⟨bounded,⟨boundary.1,connected⟩,boundary,fun _ => bounded,fun p hp =>
+    ⟨boundary,_,equation p hp,?_⟩⟩
+  intro v _
+  have order : (2 : WithTop ℕ∞) ≤ ∞ := WithTop.coe_le_coe.mpr le_top
+  have radialSmooth : ContDiffAt ℝ 2 radial (h p) :=
+    ((contDiff_norm_sq ℝ).sub contDiff_const).contDiffAt
+  rw [p066_l71,mixedHessianChain (forward.contDiffAt.of_le order) radialSmooth,p067_l03.2]
+  exact sq_nonneg _
+
+-- Write the shear as x ↦ x − 4a(x)²w with a(w) = 0. The first
+-- coordinate is unchanged, so adding the same term is the inverse.
+private def shear {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (a : E →L[ℂ] ℂ) (w : E) (hw : a w = 0) : E ≃ₜ E where
+  toFun x := x - (4 * a x ^ 2) • w
+  invFun x := x + (4 * a x ^ 2) • w
+  left_inv x := by simp [hw]
+  right_inv x := by simp [hw]
+  continuous_toFun := by fun_prop
+  continuous_invFun := by fun_prop
+
+private lemma shearNonconvex {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (a : E →L[ℂ] ℂ) (v w : E) (av : a v = 1) (aw : a w = 0)
+    (nv : ‖v‖ = 1) (nw : ‖w‖ = 1) :
+    ¬ Convex ℝ ((shear a w aw) ⁻¹' ball 0 1) := by
+  let h := shear a w aw
+  let u := (2 : ℂ)⁻¹ • v
+  have coefficient : 4 * a u ^ 2 = 1 := by simp [u,av]; norm_num
+  have small : ‖u‖ < 1 := by simp [u,norm_smul,nv]; norm_num
+  have plus : u + w ∈ h ⁻¹' ball 0 1 := by
+    change u + w - (4 * a (u + w) ^ 2) • w ∈ ball 0 1
+    rw [map_add,aw,add_zero,coefficient,one_smul,add_sub_cancel_right,mem_ball,dist_zero_right]
+    exact small
+  have minus : -u + w ∈ h ⁻¹' ball 0 1 := by
+    change -u + w - (4 * a (-u + w) ^ 2) • w ∈ ball 0 1
+    rw [map_add,aw,add_zero,map_neg,neg_sq,coefficient,one_smul,add_sub_cancel_right,
+      mem_ball,dist_zero_right,norm_neg]
+    exact small
+  intro convex
+  have middle := convex plus minus (show (0 : ℝ) ≤ 1/2 by norm_num)
+    (show (0 : ℝ) ≤ 1/2 by norm_num) (by norm_num)
+  have midpoint : (1/2 : ℝ) • (u + w) + (1/2 : ℝ) • (-u + w) = w := by module
+  rw [midpoint] at middle
+  change w - (4 * a w ^ 2) • w ∈ ball 0 1 at middle
+  simp [aw,nw,mem_ball] at middle
+
+theorem exercise_2_3_13 (n : ℕ) (hn : 2 ≤ n) :
+    ∃ U : Set (EuclideanSpace ℂ (Fin n)),
+      Bornology.IsBounded U ∧ p066_l69 false U ∧ ¬ Convex ℝ U := by
+  let i : Fin n := ⟨0,by omega⟩
+  let j : Fin n := ⟨1,by omega⟩
+  have different : i ≠ j := by simp [i,j]
+  let a : EuclideanSpace ℂ (Fin n) →L[ℂ] ℂ := EuclideanSpace.proj i
+  let v : EuclideanSpace ℂ (Fin n) := PiLp.single 2 i 1
+  let w : EuclideanSpace ℂ (Fin n) := PiLp.single 2 j 1
+  have av : a v = 1 := by change v i = 1; simp [v]
+  have aw : a w = 0 := by change w i = 0; simp [w,different]
+  have nv : ‖v‖ = 1 := by simp [v]
+  have nw : ‖w‖ = 1 := by simp [w]
+  let h := shear a w aw
+  have forward : ContDiff ℂ ∞ h := by
+    change ContDiff ℂ ∞ (fun x => x - (4 * a x ^ 2) • w)
+    fun_prop
+  have backward : ContDiff ℂ ∞ h.symm := by
+    change ContDiff ℂ ∞ (fun x => x + (4 * a x ^ 2) • w)
+    fun_prop
+  obtain ⟨bounded,domain⟩ := ballPullback h forward backward
+  exact ⟨_,bounded,domain,shearNonconvex a v w av aw nv nw⟩
+
+abbrev NonconvexPseudoconvexShear := exercise_2_3_13
+
+end ShearedBall
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
