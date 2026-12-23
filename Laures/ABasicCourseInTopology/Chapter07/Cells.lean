@@ -37,14 +37,14 @@ theorem p152_l16 : exterior f =
   induction z using Quot.ind with
   | _ w =>
     cases w with
-    | inl _ => exact fun _ => zero_lt_one
+    | inl _ => exact fun _ => (zero_lt_one : (0 : ℝ) < 1)
     | inr y => exact fun h => norm_pos_iff.mpr (fun e =>
         h (congrArg (pushRight f (rimIn n)) (Subtype.ext e)))
 abbrev RemoveCellCenter := @p152_l16
 
 def enter (v : ↥(ball (0 : Rn n) 1)) : ↥(interiorCell f) :=
   ⟨pushRight f (rimIn n) ⟨v.val,ball_subset_closedBall v.property⟩,
-    by change ‖v.val‖ < 1; simpa [mem_ball] using v.property⟩
+    by change ‖v.val‖ < 1; simpa only [dist_zero_right] using mem_ball.mp v.property⟩
 
 def p152_l18 : ↥(ball (0 : Rn n) 1) ≃ₜ ↥(interiorCell f) := by
   classical
@@ -55,7 +55,7 @@ def p152_l18 : ↥(ball (0 : Rn n) 1) ≃ₜ ↥(interiorCell f) := by
     cases h with
     | glue a => exact (if_neg (not_lt.mpr (rim_norm.mp a.property).ge)).symm)
   have re (v : ↥(ball (0 : Rn n) 1)) : r (enter f v).val = v.val :=
-    if_pos (by simpa [mem_ball] using v.property)
+    if_pos (by simpa only [dist_zero_right] using mem_ball.mp v.property)
   have onto : Function.Surjective (enter f) := by
     rintro ⟨z,h⟩
     induction z using Quot.ind with
@@ -155,14 +155,17 @@ theorem p153_l15 [Subsingleton V] (a : W →* U) (b : W →* V) :
   let N := normalClosure (a.range : Set U)
   constructor
   · exact MonoidHom.ext fun w =>
-      (QuotientGroup.eq_one_iff N).mpr (subset_normalClosure ⟨w,rfl⟩)
+      (QuotientGroup.eq_one_iff (N := N) (a w)).mpr (subset_normalClosure ⟨w,rfl⟩)
   intro T _ f g e
   have one (v) : g v = 1 := by rw [Subsingleton.elim v 1,map_one]
   have h : N ≤ f.ker := normalClosure_le_normal (by
     rintro _ ⟨w,rfl⟩
     exact (DFunLike.congr_fun e w).trans (one _))
-  exact ⟨QuotientGroup.lift N f h,⟨rfl,MonoidHom.ext fun v => (map_one _).trans (one v).symm⟩,
-    fun _ q => QuotientGroup.monoidHom_ext q.1⟩
+  let inducedMap := QuotientGroup.lift N f h
+  refine ⟨inducedMap,⟨rfl,MonoidHom.ext fun v => inducedMap.map_one.trans (one v).symm⟩,?_⟩
+  intro candidate agrees
+  apply QuotientGroup.monoidHom_ext
+  exact agrees.1
 abbrev KillBoundaryImage := @p153_l15
 
 theorem p153_l09 [Subsingleton V] [Subsingleton W] (a : W →* U) (b : W →* V) :

@@ -49,7 +49,9 @@ private lemma retractLetter {X : Type} [TopologicalSpace X] (x : X)
     exact congrArg Path.Homotopic.Quotient.mk (Path.ext (funext fun t => h (p t)))
   let e := exercise_7_1_111 1
   refine ⟨F (e (Multiplicative.ofAdd 1)),fun eq => ?_⟩
-  have zero : F (e (Multiplicative.ofAdd 0)) = 1 := by simp
+  have zero : F (e (Multiplicative.ofAdd 0)) = 1 := by
+    change F (e 1) = 1
+    rw [map_one,map_one]
   have k := e.injective (left.injective (eq.trans zero.symm))
   exact one_ne_zero (Multiplicative.ofAdd.injective k)
 
@@ -59,7 +61,11 @@ lemma leftLetter : ∃ a : FundamentalGroup ↥L (inc inter_subset_left origin),
       rw [Complex.sub_re,Complex.one_re]
       linarith [Complex.re_le_norm z.val,z.norm_coe]
     exact ⟨⟨z.val-1,by intro e; apply z.coe_ne_zero; linear_combination e,leftBound _ h⟩,h⟩,
-    by fun_prop⟩
+    by
+      apply Topology.IsInducing.subtypeVal.continuous_iff.mpr
+      apply Topology.IsInducing.subtypeVal.continuous_iff.mpr
+      change Continuous (fun z : Circle => z.val - 1)
+      fun_prop⟩
   let r : C(↥L,Circle) := planeRetract.toFun.comp
     ⟨fun y => ⟨y.val.val-(-1),sub_ne_zero.mpr y.val.property.1⟩,by fun_prop⟩
   apply retractLetter _ s r (Subtype.ext (Subtype.ext (sub_self _)))
@@ -74,7 +80,11 @@ lemma rightLetter : ∃ b : FundamentalGroup ↥R (inc inter_subset_right origin
       rw [Complex.sub_re,Complex.one_re]
       linarith [Complex.re_le_norm z.val,z.norm_coe]
     exact ⟨⟨1-z.val,rightBound _ h,by intro e; apply z.coe_ne_zero; linear_combination -e⟩,h⟩,
-    by fun_prop⟩
+    by
+      apply Topology.IsInducing.subtypeVal.continuous_iff.mpr
+      apply Topology.IsInducing.subtypeVal.continuous_iff.mpr
+      change Continuous (fun z : Circle => 1 - z.val)
+      fun_prop⟩
   let r : C(↥R,Circle) := planeRetract.toFun.comp
     ⟨fun y => ⟨1-y.val.val,sub_ne_zero.mpr y.val.property.2.symm⟩,by fun_prop⟩
   apply retractLetter _ s r (Subtype.ext (Subtype.ext (sub_self _)))
@@ -93,7 +103,7 @@ lemma killed {X Y T : Type} [TopologicalSpace X] [TopologicalSpace Y] [Topologic
 lemma releaseLeft (a : FundamentalGroup ↥L (inc inter_subset_left origin)) :
     FundamentalGroup.map fillLeft origin.val
       (FundamentalGroup.map (into L) (inc inter_subset_left origin) a) = 1 := by
-  letI := leftConvex.contractibleSpace ⟨0,by simp⟩
+  letI : ContractibleSpace {z : ℂ // z.re < 1} := leftConvex.contractibleSpace ⟨0,by simp⟩
   let p : C(↥L,{z : ℂ // z.re < 1}) := ⟨fun z => ⟨z.val.val,z.property⟩,by fun_prop⟩
   let q : C({z : ℂ // z.re < 1},{z : ℂ // z ≠ 1}) :=
     ⟨fun z => ⟨z.val,leftBound _ z.property⟩,by fun_prop⟩
@@ -103,7 +113,7 @@ lemma releaseLeft (a : FundamentalGroup ↥L (inc inter_subset_left origin)) :
 lemma releaseRight (a : FundamentalGroup ↥R (inc inter_subset_right origin)) :
     FundamentalGroup.map fillRight origin.val
       (FundamentalGroup.map (into R) (inc inter_subset_right origin) a) = 1 := by
-  letI := rightConvex.contractibleSpace ⟨0,by norm_num⟩
+  letI : ContractibleSpace {z : ℂ // -1 < z.re} := rightConvex.contractibleSpace ⟨0,by norm_num⟩
   let p : C(↥R,{z : ℂ // -1 < z.re}) := ⟨fun z => ⟨z.val.val,z.property⟩,by fun_prop⟩
   let q : C({z : ℂ // -1 < z.re},{z : ℂ // z ≠ -1}) :=
     ⟨fun z => ⟨z.val,rightBound _ z.property⟩,by fun_prop⟩
@@ -124,22 +134,29 @@ theorem exercise_7_3_121_geometry :
         exact or_iff_not_imp_left.mpr fun h => by linarith⟩
   letI := overlap
   let P := corollary_7_2_7 o origin PathConnectedSpace.joined
-  let i := FundamentalGroup.map (into L) (inc inter_subset_left origin)
-  let j := FundamentalGroup.map (into R) (inc inter_subset_right origin)
+  let i : FundamentalGroup ↥L (inc inter_subset_left origin) →* FundamentalGroup Wall origin.val :=
+    FundamentalGroup.map (into L) (inc inter_subset_left origin)
+  let j : FundamentalGroup ↥R (inc inter_subset_right origin) →* FundamentalGroup Wall origin.val :=
+    FundamentalGroup.map (into R) (inc inter_subset_right origin)
   obtain ⟨a,ha⟩ := leftLetter
   obtain ⟨b,hb⟩ := rightLetter
   obtain ⟨d,⟨l,r⟩,_⟩ := P.desc
     (Monoid.Coprod.inl : _ →* Monoid.Coprod (FundamentalGroup ↥L (inc inter_subset_left origin))
       (FundamentalGroup ↥R (inc inter_subset_right origin))) Monoid.Coprod.inr
-    (by apply MonoidHom.ext; intro u; rw [Subsingleton.elim u 1]; simp)
-  have da : d (i a) = Monoid.Coprod.inl a := DFunLike.congr_fun l a
-  have db : d (j b) = Monoid.Coprod.inr b := DFunLike.congr_fun r b
+    (by apply MonoidHom.ext; intro u; rw [Subsingleton.elim u 1,map_one,map_one])
+  let detect : FundamentalGroup Wall origin.val →*
+      Monoid.Coprod (FundamentalGroup ↥L (inc inter_subset_left origin))
+        (FundamentalGroup ↥R (inc inter_subset_right origin)) := d
+  have leftImage : detect (i a) = Monoid.Coprod.inl a := DFunLike.congr_fun l a
+  have rightImage : detect (j b) = Monoid.Coprod.inr b := DFunLike.congr_fun r b
   refine ⟨BoundaryWord (i a) (j b),fun h => ?_,?_,?_⟩
   · have c : i a * j b = j b * i a := mul_inv_eq_iff_eq_mul.mp (mul_inv_eq_one.mp h)
     apply (alternating a b ha hb).1
-    simpa only [map_mul,da,db] using congrArg d c
-  · simp [BoundaryWord,p155_l25,i,releaseLeft]
-  · simp [BoundaryWord,p155_l25,j,releaseRight]
+    simpa only [map_mul,leftImage,rightImage] using congrArg detect c
+  · have released : FundamentalGroup.map fillLeft origin.val (i a) = 1 := releaseLeft a
+    simp only [BoundaryWord,p155_l25,map_mul,map_inv,released,inv_one,one_mul,mul_one,mul_inv_cancel]
+  · have released : FundamentalGroup.map fillRight origin.val (j b) = 1 := releaseRight b
+    simp only [BoundaryWord,p155_l25,map_mul,map_inv,released,inv_one,one_mul,mul_one,mul_inv_cancel]
 abbrev TwoNailLoop := exercise_7_3_121_geometry
 
 end Laures.ABasicCourseInTopology.Chapter07

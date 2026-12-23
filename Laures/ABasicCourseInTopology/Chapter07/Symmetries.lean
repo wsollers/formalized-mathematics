@@ -61,7 +61,9 @@ theorem figure_7_16 :
     intro a b e
     cases a <;> cases b <;> first | rfl | exact (Circle.neg_ne_self (p t)
       (Circle.coe_injective e)).elim | exact (Circle.neg_ne_self (p t) (Circle.coe_injective e.symm)).elim
-  have s (b : Bool) : f 1 b = f 0 (!b) := by cases b <;> simp [f,p,turns_half]
+  have startPoint : p 0 = 1 := by simp [p]
+  have halfTurn : p 1 = -1 := turns_half
+  have s (b : Bool) : f 1 b = f 0 (!b) := by cases b <;> simp [f,startPoint,halfTurn]
   exact ⟨⟨f,c⟩,h,s,fun e => Bool.false_ne_true (h 0 ((s true).symm.trans (congrFun e true)))⟩
 abbrev ExchangingStrands := figure_7_16
 

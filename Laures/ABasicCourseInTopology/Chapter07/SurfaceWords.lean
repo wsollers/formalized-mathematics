@@ -27,9 +27,9 @@ theorem p157_l18 {G : Type*} [CommGroup G] (g : ℕ) (f : FreeGroup (Pairs g) �
   rw [handles,map_list_prod,List.map_ofFn,Fin.prod_ofFn]
   apply Finset.prod_eq_one
   intro i _
-  simp only [Function.comp_apply,BoundaryWord,p155_l25,map_mul,map_inv,mul_inv_eq_one,
-    mul_inv_eq_iff_eq_mul]
-  exact mul_comm _ _
+  change f (BoundaryWord (FreeGroup.of (i,false)) (FreeGroup.of (i,true))) = 1
+  rw [BoundaryWord,p155_l25,map_mul,map_mul,map_mul,map_inv,map_inv]
+  rw [mul_right_comm,mul_inv_cancel_right,mul_inv_cancel]
 abbrev CommutatorRelationVanishes := @p157_l18
 
 private def forgetRelation (g : ℕ) :
@@ -98,8 +98,11 @@ def p157_l32 : CrosscapGroup 1 ≃* Parity := by
     PresentedGroup.generated_by _ _ (fun i => by
       rw [Subsingleton.elim i 0]; exact Subgroup.mem_zpowers _) x
   have sq : t^2 = 1 := by
-    have h := PresentedGroup.one_of_mem (Set.mem_singleton (squares 1))
-    simpa [squares,List.ofFn_succ,t,PresentedGroup.of] using h
+    let quotient := PresentedGroup.mk {squares 1}
+    calc
+      t^2 = quotient (FreeGroup.of 0 ^ 2) := (map_pow quotient _ _).symm
+      _ = quotient (squares 1) := congrArg quotient (by simp [squares,List.ofFn_succ])
+      _ = 1 := PresentedGroup.one_of_mem (Set.mem_singleton _)
   have ne : t ≠ 1 := by
     let v : Fin 1 → Parity := fun _ => Multiplicative.ofAdd 1
     let f := (p158_l23 1).symm v
@@ -137,9 +140,11 @@ theorem p158_l20 {k : ℕ} (hk : 0 < k) :
   have r : (Abelianization.of.comp π) (squares k) = 1 := by
     rw [MonoidHom.comp_apply,show π (squares k) = 1 from
       PresentedGroup.one_of_mem (Set.mem_singleton _),map_one]
-  rw [squares,map_list_prod,List.map_ofFn,Fin.prod_ofFn] at r
+  change (Abelianization.of.comp π) (List.ofFn fun i : Fin k => FreeGroup.of i ^ 2).prod = 1 at r
+  rw [map_list_prod,List.map_ofFn,Fin.prod_ofFn] at r
   rw [allCrosscaps,← Finset.prod_pow]
-  simpa only [Function.comp_apply,map_pow] using r
+  simp only [Function.comp_apply,MonoidHom.comp_apply,map_pow] at r
+  exact r
 abbrev CrosscapTwoTorsion := @p158_l20
 
 theorem p158_l21 {A : Type*} (x : A →₀ ℤ) (h : x + x = 0) : x = 0 := by
@@ -183,7 +188,8 @@ abbrev KleinGroup := PresentedGroup {kleinWord}
 
 theorem figure_7_15 {G : Type*} [Group G] (x y : G) :
     x * (y*x) * x⁻¹ * (y*x) = 1 ↔ x^2 * y^2 = 1 := by
-  rw [show x * (y*x) * x⁻¹ * (y*x) = x⁻¹ * (x^2 * y^2) * x by group,
+  rw [show x * (y*x) * x⁻¹ * (y*x) = x⁻¹ * (x^2 * y^2) * x by
+        simp only [pow_two,mul_assoc,mul_inv_cancel_left,inv_mul_cancel_left],
     mul_eq_one_iff_eq_inv,inv_mul_eq_iff_eq_mul,mul_inv_cancel]
 abbrev KleinChangeOfLetters := @figure_7_15
 
@@ -193,11 +199,18 @@ def p160_l31 : KleinGroup ≃* CrosscapGroup 2 := by
   let a : KleinGroup := PresentedGroup.of false
   let b : KleinGroup := PresentedGroup.of true
   have hc : x^2 * y^2 = 1 := by
-    have h := PresentedGroup.one_of_mem (Set.mem_singleton (squares 2))
-    simpa [squares,List.ofFn_succ,x,y,PresentedGroup.of] using h
+    let quotient := PresentedGroup.mk {squares 2}
+    calc
+      x^2 * y^2 = quotient (FreeGroup.of 0 ^ 2 * FreeGroup.of 1 ^ 2) := by
+        rw [map_mul,map_pow,map_pow] <;> rfl
+      _ = quotient (squares 2) := congrArg quotient (by simp [squares,List.ofFn_succ])
+      _ = 1 := PresentedGroup.one_of_mem (Set.mem_singleton _)
   have hk : a*b*a⁻¹*b = 1 := by
-    have h := PresentedGroup.one_of_mem (Set.mem_singleton kleinWord)
-    simpa [kleinWord,a,b,PresentedGroup.of] using h
+    have relation := PresentedGroup.one_of_mem (Set.mem_singleton kleinWord)
+    change PresentedGroup.mk {kleinWord}
+      (FreeGroup.of false * FreeGroup.of true * (FreeGroup.of false)⁻¹ * FreeGroup.of true) = 1 at relation
+    rw [map_mul,map_mul,map_mul,map_inv] at relation
+    exact relation
   let f : KleinGroup →* CrosscapGroup 2 := PresentedGroup.toGroup
     (f := fun t => if t then y*x else x) (by
       intro w hw
