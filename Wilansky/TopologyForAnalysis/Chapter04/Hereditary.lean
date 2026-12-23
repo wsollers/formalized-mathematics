@@ -129,8 +129,9 @@ abbrev ExcludedPointTopology := @problem_4_1_8_a
 
 theorem problem_4_1_8_b (x : X) : @NormalSpace X (ExcludedPointTopology x) := by
   letI := ExcludedPointTopology x
-  have shrink (A : Set X) (closed : IsClosed A) (outside : x ∉ A) : A = ∅ :=
-    compl_eq_univ_iff.mp (closed.isOpen_compl outside)
+  have shrink (A : Set X) (closed : IsClosed A) (outside : x ∉ A) : A = ∅ := by
+    have full : Aᶜ = univ := closed.isOpen_compl outside
+    rw [← compl_compl A, full, compl_univ]
   constructor
   intro A B left right apart
   by_cases inside : x ∈ A
