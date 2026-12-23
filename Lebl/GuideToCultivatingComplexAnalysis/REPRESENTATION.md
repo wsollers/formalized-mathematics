@@ -375,6 +375,14 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   disc. Its extension is defined on an open neighborhood of the
   closure, with no assertion of global injectivity there.
 
+- Remark 6.3.3 (printed and PDF p. 158, lines 31–34) uses
+  `JordanBoundary.JordanCurve`, the range of a continuous periodic
+  parametrization that never repeats within one period. The period is
+  normalized to one. This formulation requires no derivative or chart
+  on the boundary. The proof of `remark_6_3_3_jordan` applies to every
+  biholomorphism from the domain onto the disc. Its extension agrees
+  with the given map on the domain and is continuous on the closure.
+
 ## Chapter 7
 
 - `Harmonic u U` specializes `InnerProductSpace.HarmonicOnNhd` to
