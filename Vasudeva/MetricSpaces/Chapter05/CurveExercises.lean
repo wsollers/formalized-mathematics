@@ -10,9 +10,8 @@ def risingStep (n : ℕ) : UnitCurve :=
     by fun_prop⟩
 
 private lemma stepBound (n : ℕ) (x : UnitSegment) : |risingStep n x| ≤ 1/2 := by
-  exact abs_le.mpr ⟨by simpa only [neg_div] using
-    (le_max_left (-1/2 : ℝ) (min (1/2) ((((n : ℝ)+1) * ((n : ℝ)+2)) * x.val - ((n : ℝ)+3/2)))),
-    max_le (by norm_num) (min_le_left _ _)⟩
+  simp only [risingStep, ContinuousMap.coe_mk, neg_div]
+  exact abs_le.mpr ⟨le_max_left _ _, max_le (by norm_num) (min_le_left _ _)⟩
 
 private lemma stepEndpoints (n : ℕ) :
     (∀ x : UnitSegment, x.val ≤ stepRadius (n+1) → risingStep n x = -1/2) ∧
@@ -73,7 +72,7 @@ theorem p203_l45 {r : ℝ} (positive : 0 < r) : ¬IsCompact (closedBall (0 : Uni
   intro compact
   apply exercise_5_6_6
   apply (compact.image (f := fun f : UnitCurve => r⁻¹ • f)
-    (continuous_const.smul continuous_id)).of_isClosed_subset isClosed_closedBall
+    (continuous_const_smul r⁻¹)).of_isClosed_subset isClosed_closedBall
   intro f member
   rw [mem_closedBall, dist_zero_right] at member
   exact ⟨r • f, by rw [mem_closedBall, dist_zero_right, norm_smul, Real.norm_eq_abs,
@@ -98,9 +97,9 @@ theorem exercise_5_6_9_counterexample :
     rintro _ ⟨t, rfl⟩
     simpa [f, origin, abs_of_nonneg t.property.1] using t.property.2
   refine ⟨f, ⟨fun x => x.property, fun _ _ => le_rfl⟩, ?_⟩
-  have large := le_csSup upper (mem_range_self (⟨1, by norm_num⟩ : UnitSegment))
-  norm_num [f, origin] at large
-  exact (zero_lt_one.trans_le large).ne'
+  let endpoint : UnitSegment := ⟨1, by norm_num⟩
+  have positive : 0 < |f origin - f endpoint| := by norm_num [f, origin, endpoint]
+  exact (positive.trans_le (le_csSup upper (mem_range_self endpoint))).ne'
 abbrev OneCurveFormulaFailsOnDiagonal := exercise_5_6_9_counterexample
 
 theorem exercise_5_6_9_corrected : IsCompact shortSelfMaps := by
@@ -108,7 +107,7 @@ theorem exercise_5_6_9_corrected : IsCompact shortSelfMaps := by
     rw [show shortSelfMaps =
         (⋂ x : UnitSegment, {f : UnitCurve | f x ∈ Icc (0 : ℝ) 1}) ∩
         (⋂ x : UnitSegment, ⋂ y : UnitSegment, {f : UnitCurve | dist (f x) (f y) ≤ dist x y})
-        by ext; simp [shortSelfMaps]]
+        by ext f; simp only [shortSelfMaps, mem_setOf_eq, mem_inter_iff, mem_iInter]]
     exact (isClosed_iInter fun x => isClosed_Icc.preimage (continuous_eval_const x)).inter
       (isClosed_iInter fun x => isClosed_iInter fun y =>
         isClosed_le ((continuous_eval_const x).dist (continuous_eval_const y)) continuous_const)

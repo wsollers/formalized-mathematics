@@ -43,7 +43,7 @@ theorem exercise_5_6_11_example :
     unfold excursions at same
     split at same <;> omega
   exact ⟨fun compact => fails (exercise_5_6_11_limit unique),
-    ⟨fun n => 2*n, fun _ _ earlier => by omega,
+    ⟨fun n => 2*n, fun _ _ earlier => Nat.mul_lt_mul_of_pos_left earlier (by decide : 0 < 2),
       tendsto_const_nhds.congr' (Eventually.of_forall fun n => by
         simp [excursions, Function.comp_def])⟩, unique, fails⟩
 abbrev UnboundedExcursionsReturnToZero := exercise_5_6_11_example

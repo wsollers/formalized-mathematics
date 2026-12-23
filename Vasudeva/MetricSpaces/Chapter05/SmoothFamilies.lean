@@ -104,7 +104,7 @@ theorem p207_l21 (jet : AnchoredJet f g h) (x : UnitSegment) :
   obtain ⟨t, inside, formula⟩ := p207_l12 jet x
   refine ⟨?_, slope x, fun y => ?_⟩
   · rw [formula, abs_mul, abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 2),
-      abs_of_nonneg (sq_nonneg _)]
+      abs_of_nonneg (sq_nonneg x.val)]
     exact (mul_le_of_le_one_right (by positivity)
       (pow_le_one₀ x.property.1 x.property.2)).trans
         (div_le_div_of_nonneg_right (jet.bounded t (Ioo_subset_Icc_self inside)) (by norm_num))

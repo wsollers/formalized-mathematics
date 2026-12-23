@@ -170,8 +170,12 @@ theorem p201_l01 {X : Type*} [MetricSpace X] (unit : UnitDiscrete X) (Y : Set X)
     IsCompact Y ↔ Y.Finite := by
   refine ⟨fun compact => ?_, Set.Finite.isCompact⟩
   obtain ⟨indices, cover⟩ := compact.elim_finite_subcover (fun x : X => {x})
-    (fun _ => example_2_1_6_iii unit _) (by simp)
-  exact indices.finite_toSet.subset (by simpa using cover)
+    (fun _ => example_2_1_6_iii unit _) (fun x _ => mem_iUnion.mpr ⟨x, mem_singleton x⟩)
+  refine indices.finite_toSet.subset ?_
+  intro x member
+  obtain ⟨y, selected, same⟩ := mem_iUnion₂.mp (cover member)
+  rw [mem_singleton_iff.mp same]
+  exact selected
 abbrev DiscreteCompactSetsFinite := @p201_l01
 
 theorem p201_l11 {n : ℕ} (Y : Set (EuclideanSpace ℝ (Fin n))) :
