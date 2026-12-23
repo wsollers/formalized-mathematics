@@ -126,7 +126,7 @@ private theorem stage (order : LinearOrder Space) (p : Space)
         ∀ old ∈ previous order past, Disjoint (trace ring) (trace old) := by
   by_cases covered : ∃ old ∈ previous order past, p ∈ trace old
   · exact ⟨none,fun _ => covered,by simp⟩
-  haveI := small.to_subtype
+  letI : Countable {q : Space // order.lt q p} := small.to_subtype
   have few : (previous order past).Countable := by
     apply ((countable_range (fun q : {q // order.lt q p} => past q.val q.property)).preimage
       (show Function.Injective (some : RingData → Option RingData) from
