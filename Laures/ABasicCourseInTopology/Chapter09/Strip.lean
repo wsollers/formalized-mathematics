@@ -24,6 +24,7 @@ def unroll : Root × I ≃ₜ FiberProduct squareCover stripProjection := by
       have roots : left.1 = right.1 := congrArg (fun pair => pair.val.1) same
       have orbits : project Parity left = project Parity right := congrArg (fun pair => pair.val.2) same
       obtain ⟨g,translated⟩ := Quotient.exact orbits
+      change g • right = left at translated
       have fixed : g • right.1 = right.1 := (congrArg Prod.fst translated).trans roots
       have identity : g = 1 := squarePrincipal.cancel (fixed.trans (one_smul _ _).symm)
       rw [identity,one_smul] at translated
@@ -64,8 +65,10 @@ theorem p192_l29 (omitted : Circle) :
     invFun coordinates := ⟨(coordinates.1,project Parity (root coordinates.1,coordinates.2)),
       (projects coordinates.1).symm⟩
     left_inv pair := Subtype.ext (Prod.ext rfl (recoverHeight (select pair)))
-    right_inv coordinates := Prod.ext rfl (congrArg Prod.snd
-      (unroll.symm_apply_apply (root coordinates.1,coordinates.2)))
+    right_inv coordinates := by
+      have recoveredHeight := congrArg Prod.snd
+        (unroll.symm_apply_apply (root coordinates.1,coordinates.2))
+      exact Prod.ext rfl recoveredHeight
     continuous_toFun := continuous_subtype_val.fst.prodMk
       (unroll.symm.continuous.comp select.continuous).snd
     continuous_invFun := (continuous_fst.prodMk ((p096_l26 Parity).continuous.comp
