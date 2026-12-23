@@ -128,7 +128,7 @@ theorem example_6_18 (n : ℕ) (hn : 0 < n) :
         unfold ballSlot
         exact if_neg (by omega)
       have inBottom : x.val ∈ (⊥ : Submodule ℤ ℤ) := emptySlot.le x.property
-      have valueZero : x.val = 0 := Submodule.mem_bot.mp inBottom
+      have valueZero : x.val = 0 := (Submodule.mem_bot ℤ).mp inBottom
       exact ⟨0,(map_zero _).trans (Subtype.ext valueZero.symm)⟩
 abbrev BallByFillingSphere := example_6_18
 
