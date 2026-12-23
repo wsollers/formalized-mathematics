@@ -557,16 +557,27 @@ private lemma continuousMinorants {S : Set ℂ} (nonempty : S.Nonempty)
 -- majorant b and its nonnegative deficit b − f. Testing every real
 -- lower bound t for the integral of the deficit also handles an
 -- infinite deficit, when the extended mean is minus infinity.
-def circleSubmean (f : ℂ → EReal) (a : ℂ) (r : ℝ) : Prop :=
+def circleMeanAtLeast (f : ℂ → EReal) (a : ℂ) (r : ℝ) (value : EReal) : Prop :=
   ∀ b : ℂ → ℝ, ContinuousOn b (sphere a r) → (∀ z ∈ sphere a r, f z ≤ ↑(b z)) →
     ∀ t : ℝ, ENNReal.ofReal t ≤ ∫⁻ θ in Ioc 0 (2 * Real.pi),
       (↑(b (circleMap a r θ)) - f (circleMap a r θ)).toENNReal →
-        f a ≤ ↑(Real.circleAverage b a r - t / (2 * Real.pi))
+        value ≤ ↑(Real.circleAverage b a r - t / (2 * Real.pi))
+
+def circleSubmean (f : ℂ → EReal) (a : ℂ) (r : ℝ) : Prop :=
+  circleMeanAtLeast f a r (f a)
 
 lemma circleSubmean.majorant {f : ℂ → EReal} {a : ℂ} {r : ℝ} (h : circleSubmean f a r)
     {b : ℂ → ℝ} (cont : ContinuousOn b (sphere a r)) (edge : ∀ z ∈ sphere a r, f z ≤ ↑(b z)) :
     f a ≤ ↑(Real.circleAverage b a r) := by
   simpa using h b cont edge 0 (by simp)
+
+private lemma discPoissonCenter (a : ℂ) (r : ℝ) (b : ℂ → ℝ) : discPoisson a r b a = Real.circleAverage b a r := by
+  rw [Real.circleAverage_eq_circleAverage_zero_one]
+  simp only [discPoisson,p079_l43,sub_self,zero_div,norm_zero,zero_lt_one,if_true]
+  apply Real.circleAverage_congr_sphere
+  intro z hz
+  have norm : ‖z‖ = 1 := by simpa using hz
+  simp [poissonKernel,norm,add_comm]
 
 private lemma boundaryMean {U : Set ℂ} {f : ℂ → EReal} (h : p078_l30 U f)
     {a : ℂ} {r : ℝ} (radius : 0 < r) (subset : closedBall a r ⊆ U)
@@ -575,25 +586,23 @@ private lemma boundaryMean {U : Set ℂ} {f : ℂ → EReal} (h : p078_l30 U f)
   obtain ⟨harmonic,continuous,trace⟩ := (exercise_2_4_6 radius cont).1
   rw [closure_ball _ radius.ne'] at continuous
   rw [frontier_ball _ radius.ne'] at trace
-  have centre : discPoisson a r b a = Real.circleAverage b a r := by
-    rw [Real.circleAverage_eq_circleAverage_zero_one]
-    simp only [discPoisson,p079_l43,sub_self,zero_div,norm_zero,zero_lt_one,if_true]
-    apply Real.circleAverage_congr_sphere
-    intro z hz
-    have norm : ‖z‖ = 1 := by simpa using hz
-    simp [poissonKernel,norm,add_comm]
-  rw [← centre]
+  rw [← discPoissonCenter]
   exact h.2.2 a r radius subset _ continuous harmonic
     (fun z hz => by rw [trace hz]; exact edge z hz) a (mem_ball_self radius)
 
-lemma subharmonicCircleSubmean {U : Set ℂ} {f : ℂ → EReal} (h : p078_l30 U f)
-    {a : ℂ} {r : ℝ} (radius : 0 < r) (subset : closedBall a r ⊆ U) :
-    circleSubmean f a r := by
+-- The same monotone approximation works for any proposed lower
+-- bound of the mean. It suffices to test continuous majorants.
+lemma circleMeanAtLeast_of_majorants {f : ℂ → EReal} {a : ℂ} {r : ℝ}
+    (radius : 0 < r) (upper : UpperSemicontinuousOn f (sphere a r)) {value : EReal}
+    (test : ∀ b : ℂ → ℝ, ContinuousOn b (sphere a r) →
+      (∀ z ∈ sphere a r, f z ≤ ↑(b z)) → value ≤ ↑(Real.circleAverage b a r)) :
+    circleMeanAtLeast f a r value := by
   intro b continuous edge t ht
-  by_cases infinite : f a = ⊥
+  by_cases infinite : value = ⊥
   · rw [infinite]
     exact bot_le
-  have realCentre := EReal.coe_toReal (h.1 a (subset (mem_closedBall_self radius.le))) infinite
+  have centre := test b continuous edge
+  have realCentre := EReal.coe_toReal (centre.trans_lt (EReal.coe_ne_top _).lt_top).ne infinite
   let D (z : ℂ) := (↑(b z) : EReal) - f z
   have nonnegative (z) (hz : z ∈ sphere a r) : 0 ≤ D z :=
     (EReal.le_sub_iff_add_le (.inr (EReal.coe_ne_bot _)) (.inr (EReal.coe_ne_top _))).mpr
@@ -603,7 +612,6 @@ lemma subharmonicCircleSubmean {U : Set ℂ} {f : ℂ → EReal} (h : p078_l30 U
     rw [EReal.lt_sub_iff_add_lt (.inr (EReal.coe_ne_top _)) (.inr (EReal.coe_ne_bot _)),
       EReal.coe_sub,EReal.lt_sub_iff_add_lt (.inl (EReal.coe_ne_bot _))
         (.inl (EReal.coe_ne_top _)),add_comm]
-  have upper := h.2.1.mono (sphere_subset_closedBall.trans subset)
   have lower (z) (hz : z ∈ sphere a r) (s : ℝ) (hs : ↑s < D z) :
       ∀ᶠ y in 𝓝[sphere a r] z, ↑s < D y := by
     obtain ⟨q,hq,below⟩ := EReal.exists_between_coe_real ((strict z s).mp hs)
@@ -613,7 +621,7 @@ lemma subharmonicCircleSubmean {U : Set ℂ} {f : ℂ → EReal} (h : p078_l30 U
     exact (strict y s).mpr (hy.trans (EReal.coe_lt_coe_iff.mpr gt))
   obtain ⟨d,cont,pos,mono,minor,limit⟩ := continuousMinorants
     ⟨_,circleMap_mem_sphere a radius.le 0⟩ D nonnegative lower
-  -- The Poisson extensions of b − dₙ bound f at the center.
+  -- Each b − dₙ is a continuous majorant on the circle.
   have major (n : ℕ) (z) (hz : z ∈ sphere a r) : f z ≤ ↑((b - d n) z) := by
     have cmp := minor n z hz
     unfold D at cmp
@@ -625,17 +633,17 @@ lemma subharmonicCircleSubmean {U : Set ℂ} {f : ℂ → EReal} (h : p078_l30 U
   let length := 2 * Real.pi
   have tau : 0 < length := by unfold length; positivity
   have estimate (n : ℕ) : (∫ θ in Ioc 0 length, d n (circleMap a r θ)) ≤
-      (Real.circleAverage b a r - (f a).toReal) * length := by
-    have cmp := boundaryMean h radius subset (continuous.sub (cont n).continuousOn) (major n)
+      (Real.circleAverage b a r - value.toReal) * length := by
+    have cmp := test _ (continuous.sub (cont n).continuousOn) (major n)
     rw [Real.circleAverage_sub (continuous.circleIntegrable radius.le)
         ((cont n).continuousOn.circleIntegrable radius.le),← realCentre,EReal.coe_le_coe_iff] at cmp
-    have le : Real.circleAverage (d n) a r ≤ Real.circleAverage b a r - (f a).toReal := by
+    have le : Real.circleAverage (d n) a r ≤ Real.circleAverage b a r - value.toReal := by
       linarith
     rw [Real.circleAverage_def,smul_eq_mul,intervalIntegral.integral_of_le tau.le] at le
     exact (div_le_iff₀ tau).mp (by rwa [div_eq_inv_mul])
   -- Monotone convergence recovers the full Lebesgue integral.
   have bound : ENNReal.ofReal t ≤
-      ENNReal.ofReal ((Real.circleAverage b a r - (f a).toReal) * length) := by
+      ENNReal.ofReal ((Real.circleAverage b a r - value.toReal) * length) := by
     let F (n : ℕ) (θ : ℝ) := ENNReal.ofReal (d n (circleMap a r θ))
     have measurable (n) : Measurable (F n) :=
       (cont n |>.comp (continuous_circleMap a r)).measurable.ennreal_ofReal
@@ -653,11 +661,17 @@ lemma subharmonicCircleSubmean {U : Set ℂ} {f : ℂ → EReal} (h : p078_l30 U
     unfold F
     rw [← ofReal_integral_eq_lintegral_ofReal integral (Eventually.of_forall fun θ => pos n _)]
     exact ENNReal.ofReal_le_ofReal (estimate n)
-  have centre := boundaryMean h radius subset continuous edge
   rw [← realCentre,EReal.coe_le_coe_iff] at centre ⊢
   have result := (ENNReal.ofReal_le_ofReal_iff
     (mul_nonneg (sub_nonneg.mpr centre) tau.le)).mp bound
   exact le_sub_comm.mpr ((div_le_iff₀ tau).mpr result)
+
+lemma subharmonicCircleSubmean {U : Set ℂ} {f : ℂ → EReal} (h : p078_l30 U f)
+    {a : ℂ} {r : ℝ} (radius : 0 < r) (subset : closedBall a r ⊆ U) :
+    circleSubmean f a r := by
+  exact circleMeanAtLeast_of_majorants radius
+    (h.2.1.mono (sphere_subset_closedBall.trans subset))
+    (fun _ => boundaryMean h radius subset)
 
 open scoped ComplexConjugate
 
@@ -842,6 +856,38 @@ abbrev SmallRadiusSubmeanCriterion := @proposition_2_4_5
 -- Exercise 2.4.11 requests the reverse implication proved above.
 abbrev exercise_2_4_11 := @proposition_2_4_5
 abbrev SmallRadiusComparisonExercise := @exercise_2_4_11
+
+-- Exercise 2.4.26(a). Use the harmonic replacement on the larger
+-- disc. The comparison inequality holds on the whole smaller
+-- circle, and the replacement has the same mean on both circles.
+theorem exercise_2_4_26_a {U : Set ℂ} {f : ℂ → EReal} (h : p078_l30 U f)
+    {a : ℂ} {r R : ℝ} (nonneg : 0 ≤ r) (order : r ≤ R) (disc : closedBall a R ⊆ U)
+    {value : EReal} (lower : circleMeanAtLeast f a r value) :
+    circleMeanAtLeast f a R value := by
+  rcases order.eq_or_lt with same | smaller
+  · rwa [← same]
+  have radius := nonneg.trans_lt smaller
+  apply circleMeanAtLeast_of_majorants radius (h.2.1.mono (sphere_subset_closedBall.trans disc))
+  intro b cont edge
+  obtain ⟨harmonic,continuous,trace⟩ := (exercise_2_4_6 radius cont).1
+  rw [closure_ball _ radius.ne'] at continuous
+  rw [frontier_ball _ radius.ne'] at trace
+  let v := discPoisson a R b
+  have inner : closedBall a r ⊆ ball a R := closedBall_subset_ball smaller
+  have bound (z) (hz : z ∈ sphere a r) : f z ≤ ↑(v z) :=
+    h.2.2 a R radius disc v continuous harmonic (fun y hy => by
+      unfold v
+      rw [trace hy]
+      exact edge y hy) z (inner (sphere_subset_closedBall hz))
+  have innerMean : Real.circleAverage v a r = v a := by
+    rcases nonneg.eq_or_lt with zero | positive
+    · rw [← zero,Real.circleAverage_zero]
+    exact (proposition_2_4_3_i_forward harmonic positive inner).symm
+  have outerMean : v a = Real.circleAverage b a R := discPoissonCenter a R b
+  have compare := lower v (harmonic.continuousOn.mono (sphere_subset_closedBall.trans inner))
+    bound 0 (by simp)
+  simpa only [zero_div,sub_zero,innerMean,outerMean] using compare
+abbrev CircleMeansIncreaseWithRadius := @exercise_2_4_26_a
 
 end ExtendedMeans
 

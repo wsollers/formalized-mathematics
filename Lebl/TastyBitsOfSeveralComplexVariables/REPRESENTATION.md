@@ -199,6 +199,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   b − f, subtracting t/(2π) from the average of b. If that integral is
   finite, taking t equal to its value gives the ordinary inequality.
   If it is infinite, the tests force the center value to be minus infinity.
+- Exercise 2.4.26(a) compares the sets of all extended-real lower
+  bounds of two means. The predicate `circleMeanAtLeast` generalizes
+  `circleSubmean` by testing an arbitrary value in place of the center
+  value. Inclusion of the sets of lower bounds is equivalent to the
+  claimed inequality. The common normalizing factor 2π is positive.
 - Exercise 2.4.16 indexes the sequence from zero and sums in `EReal`.
   The proof establishes `HasSum` over finite subsets before using
   `tsum`, so the value at a point of divergence to minus infinity is

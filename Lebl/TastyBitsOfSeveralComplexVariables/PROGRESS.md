@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The pinned toolchain compiled all 235 modules and the book aggregate
 with `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 282 source records
+[issue register](coverage/issues.json) tracks the 281 source records
 that remain open.
 
 ## Source inventory
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 288 | 17 | 69 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 289 | 17 | 68 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1642** | **102** | **282** |
+| **Total** | **371 of 371 exercise headings** | **1643** | **102** | **281** |
 
 ## Chapter00
 
@@ -73,8 +73,8 @@ and versions for Hausdorff spaces and bounded domains, respectively.
 
 The 374 records cover all 122 exercise headings, including 32 lettered
 parts under 13 headings. The 154 exercise records also distinguish separate
-claims, corrections and counterexamples. Of those records 122 have proof
-drafts, three reuse other results and 29 are open.
+claims, corrections and counterexamples. Of those records 123 have proof
+drafts, three reuse other results and 28 are open.
 
 The drafts distinguish continuation on a common patch from extension on
 the entire original set. They include Hartogs figures and the triangle,
@@ -311,6 +311,13 @@ assembles these proofs for one normalized family. Each point lies
 in the inner regions for all sufficiently small radii. On those
 regions the functions are smooth, plurisubharmonic and majorize
 the original function, with pointwise convergence as the radii shrink.
+
+The supplied proof of [Exercise 2.4.26(a)](Chapter02/DiscTests.lean)
+(p. 88, `exercise_2_4_26_a`) compares concentric means by harmonic
+replacement on the outer disc. The hint suggests Green's theorem
+for smooth data. The comparison proof handles upper-semicontinuous
+data directly and uses the same monotone approximation as Proposition
+2.4.3(ii) to include infinite deficits.
 
 The supplied proof of [Exercise 2.4.28](Chapter02/Lines.lean)
 (p. 88, `exercise_2_4_28`) applies the repeated circle estimates
