@@ -359,7 +359,7 @@ private lemma regionFacts {C : Set ℂ} (domain : PiecewiseBoundary U) (region :
   intro p hp
   exact ⟨closure_mono sub hp.1, fun h => avoid hp (interior_subset h)⟩
 
-private lemma sideWithin {C W : Set ℂ} (region : C ∈ openRegions U)
+lemma sideWithin {C W : Set ℂ} (region : C ∈ openRegions U)
     (connected : IsPreconnected (W ∩ U)) (openW : IsOpen W)
     (inside : p ∈ W) (near : p ∈ frontier C) : W ∩ U ⊆ C := by
   obtain ⟨x, hx, rfl⟩ := region
