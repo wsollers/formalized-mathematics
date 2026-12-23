@@ -76,7 +76,8 @@ theorem p113_l47 (g : Curves) (vanishes : ∀ p, errorOn g (cutoff p) = 0) :
     EqOn (traceOf g) singular (Ioc 0 1) := by
   intro t inside
   have tends : Tendsto cutoff atTop (𝓝 0) := by
-    simpa [cutoff, height, reciprocal, div_pow] using example_6_1_7.pow 2
+    change Tendsto (fun n => 1 / height n ^ 2) atTop (𝓝 0)
+    simpa [height, reciprocal, div_pow] using example_6_1_7.pow 2
   obtain ⟨n, small⟩ := (tends.eventually (gt_mem_nhds inside.1)).exists
   exact p113_l40_proper (cutBounds n).1 (small.trans_le inside.2) (vanishes n)
     ⟨small.le, inside.2⟩
@@ -207,8 +208,11 @@ abbrev TruncationsConvergeInEachOneFunctionExtension := example_6_11_2
 theorem question_6_11_2 {a b : ℝ} (different : a ≠ b) :
     ¬ EqOn (AssignedEndpointSingularity a) (AssignedEndpointSingularity b) (Icc 0 1) ∧
     (∫ t in (0 : ℝ)..1, |AssignedEndpointSingularity a t - AssignedEndpointSingularity b t|) = 0 := by
-  refine ⟨fun equal => different (by simpa [AssignedEndpointSingularity, p116_l25] using
-    equal (left_mem_Icc.mpr zero_le_one)), ?_⟩
+  constructor
+  · intro equal
+    have atZero := equal (left_mem_Icc.mpr zero_le_one)
+    apply different
+    simpa [AssignedEndpointSingularity, p116_l25] using atZero
   rw [intervalIntegral.integral_congr_Ioo_of_le zero_le_one (g := fun _ => (0 : ℝ)) ?_,
     intervalIntegral.integral_zero]
   exact fun t inside => by simp [AssignedEndpointSingularity, p116_l25, inside.1.ne']
