@@ -1,4 +1,5 @@
 import Wilansky.TopologyForAnalysis.Chapter03.Chains
+import Mathlib.Data.Set.Finite.Lemmas
 
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Chapter03
@@ -41,7 +42,7 @@ theorem problem_3_3_109 : TotalOrderLaw LastDifferenceOrder := by
     obtain ⟨start,tail⟩ := eventually_atTop.1 (u.property.and v.property)
     have finite : differences.Finite := (finite_Iio start).subset fun n h =>
       lt_of_not_ge fun late => h ((tail n late).1.trans (tail n late).2.symm)
-    obtain ⟨i,different,largest⟩ := finite.exists_max_image id inhabited
+    obtain ⟨i,different,largest⟩ := Set.exists_max_image differences id finite inhabited
     have same (m : ℕ) (later : m > i) : u.val m = v.val m :=
       Classical.byContradiction fun h => later.not_ge (largest _ h)
     rcases lt_or_gt_of_ne (show u.val i ≠ v.val i from different) with lower | higher
@@ -102,7 +103,7 @@ theorem problem_3_3_201_b :
     have belongs : b = 0 ∨ b = 2 := hull.1.1
     have above : a ≤ b := hull.1.2
     rcases member with rfl | rfl <;> rcases belongs with rfl | rfl <;> simp_all
-  · exact ⟨⟨Or.inl rfl,le_rfl⟩,fun _ h => h.2⟩
+  · exact ⟨⟨Or.inl rfl,self_mem_Ici⟩,fun _ h => h.2⟩
   · refine ⟨⟨Or.inl rfl,by decide⟩,?_⟩
     rintro y ⟨(rfl | rfl),_⟩ <;> decide
   · intro hull

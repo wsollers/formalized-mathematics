@@ -8,6 +8,11 @@ open Filter Set Topology MeasureTheory
 open scoped Classical
 
 def counted (U : Set ℕ) (n : ℕ) := (Finset.Ioc 0 n).filter fun k => k ∈ U
+
+private theorem mem_counted {U : Set ℕ} {n k : ℕ} :
+    k ∈ counted U n ↔ k ∈ Finset.Ioc 0 n ∧ k ∈ U := by
+  simp only [counted, Finset.mem_filter]
+
 def proportion (U : Set ℕ) (n : ℕ) : ℝ := (counted U n).card / (n : ℝ)
 def p049_l53 (U : Set ℕ) := Tendsto (proportion U) atTop (𝓝 1)
 abbrev DensityOne := p049_l53
@@ -27,6 +32,7 @@ theorem densityComplement (U : Set ℕ) :
   · intro limit
     simpa using (show Tendsto (proportion U) atTop (𝓝 1) from limit).const_sub (1 : ℝ)
   · intro limit
+    change Tendsto (fun n => proportion U n) atTop (𝓝 1)
     simpa using limit.const_sub (1 : ℝ)
 
 theorem proportionNonnegative (U : Set ℕ) (n : ℕ) : 0 ≤ proportion U n := by
@@ -38,7 +44,7 @@ theorem densityOfFiniteComplement {U : Set ℕ} (small : Uᶜ.Finite) : DensityO
     (tendsto_const_div_atTop_nhds_zero_nat (small.toFinset.card : ℝ)) (proportionNonnegative _)
   intro n
   have included : counted Uᶜ n ⊆ small.toFinset :=
-    fun _ h => small.mem_toFinset.mpr (Finset.mem_filter.mp h).2
+    fun _ h => small.mem_toFinset.mpr (mem_counted.mp h).2
   exact div_le_div_of_nonneg_right (Nat.cast_le.mpr (Finset.card_le_card included)) (by positivity)
 
 def problem_3_1_108_a : TopologicalSpace ℕ :=
@@ -51,8 +57,8 @@ def problem_3_1_108_a : TopologicalSpace ℕ :=
       intro n
       have included : counted Vᶜ n ⊆ counted Uᶜ n := by
         intro k member
-        obtain ⟨inside,outside⟩ := Finset.mem_filter.1 member
-        exact Finset.mem_filter.2 ⟨inside,fun h => outside (larger h)⟩
+        obtain ⟨inside,outside⟩ := mem_counted.mp member
+        exact mem_counted.mpr ⟨inside,fun h => outside (larger h)⟩
       exact div_le_div_of_nonneg_right (Nat.cast_le.mpr (Finset.card_le_card included)) (by positivity))
     (by
       intro U V first second
@@ -63,11 +69,11 @@ def problem_3_1_108_a : TopologicalSpace ℕ :=
       intro n
       have included : counted (U ∩ V)ᶜ n ⊆ counted Uᶜ n ∪ counted Vᶜ n := by
         intro k member
-        obtain ⟨inside,outside⟩ := Finset.mem_filter.1 member
+        obtain ⟨inside,outside⟩ := mem_counted.mp member
         by_cases left : k ∈ U
-        · exact Finset.mem_union_right _ (Finset.mem_filter.2 ⟨inside,fun h => outside ⟨left,h⟩⟩)
-        · exact Finset.mem_union_left _ (Finset.mem_filter.2 ⟨inside,left⟩)
-      unfold proportion
+        · exact Finset.mem_union_right _ (mem_counted.mpr ⟨inside,fun h => outside ⟨left,h⟩⟩)
+        · exact Finset.mem_union_left _ (mem_counted.mpr ⟨inside,left⟩)
+      dsimp only [proportion]
       rw [← add_div,← Nat.cast_add]
       exact div_le_div_of_nonneg_right (Nat.cast_le.mpr
         ((Finset.card_le_card included).trans (Finset.card_union_le _ _))) (by positivity))
@@ -93,9 +99,11 @@ theorem problem_3_1_108_b (k : ℕ) : AccPt k (𝓟 {k}ᶜ) ↔ k = 0 := by
       obtain ⟨bounds,present⟩ := Finset.mem_filter.1 h
       have distinct := (Finset.mem_Ioc.1 bounds).1.ne'
       exact missing ⟨k,⟨inside present,distinct⟩,distinct⟩
+    have zeroProportion : proportion U = fun _ => 0 := by
+      funext n; simp [proportion, empty]
     have impossible : (0 : ℝ) = 1 := tendsto_nhds_unique
-      (show Tendsto (proportion U) atTop (𝓝 0) by simpa [proportion,empty] using
-        (tendsto_const_nhds (x := (0 : ℝ)) (f := (atTop : Filter ℕ)))) (opened member)
+      (show Tendsto (proportion U) atTop (𝓝 0) by rw [zeroProportion]; exact tendsto_const_nhds)
+      (opened member)
     exact zero_ne_one impossible
 abbrev UniqueDensityAccumulationPoint := problem_3_1_108_b
 

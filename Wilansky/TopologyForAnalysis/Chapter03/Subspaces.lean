@@ -98,7 +98,7 @@ theorem problem_3_2_8_b : ∃ S : Set Bool, IsOpen (univ : Set S) ∧ ¬ IsOpen 
 abbrev RelativeOpenNeedNotBeAmbient := problem_3_2_8_b
 
 theorem problem_3_2_13_b : ∃ S : Set Bool, IsClosed (univ : Set S) ∧ ¬ IsClosed S :=
-  ⟨pointᶜ,isClosed_univ,by rwa [isClosed_compl_iff]⟩
+  ⟨pointᶜ,isClosed_univ,fun closed => pointNotOpen (isClosed_compl_iff.mp closed)⟩
 abbrev RelativeClosedNeedNotBeAmbient := problem_3_2_13_b
 
 theorem problem_3_2_15 : ∃ S D : Set Bool, ¬ IsOpen S ∧ Dense D ∧
@@ -116,7 +116,8 @@ abbrev DenseTraceCanBeEmpty := problem_3_2_15
 end
 
 theorem problem_3_2_16_a : ∃ B : Set (Set ℝ), IsTopologicalBasis B ∧ ¬ IsFilterBase B :=
-  ⟨_,isTopologicalBasis_opens,fun base => (base.nonempty ∅ isOpen_empty).ne_empty rfl⟩
+  ⟨_,isTopologicalBasis_opens,fun base =>
+    (base.nonempty ∅ (show IsOpen (∅ : Set ℝ) from isOpen_empty)).ne_empty rfl⟩
 abbrev GlobalBasisNeedNotBeFilterBase := problem_3_2_16_a
 
 abbrev Plane := EuclideanSpace ℝ (Fin 2)

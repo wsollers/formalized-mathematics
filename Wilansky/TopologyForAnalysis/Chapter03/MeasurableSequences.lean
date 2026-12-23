@@ -50,10 +50,12 @@ theorem measureFailure : HereditaryFailure (measureRule μ) := by
   unfold measureRule at failure
   rw [exists_seq_tendstoInMeasure_atTop_iff (fun n => (u n).property.aestronglyMeasurable)] at failure
   obtain ⟨φ, failureAlong⟩ := not_forall.mp failure
-  obtain ⟨increasing, noFurtherLimit⟩ := not_imp_iff_and_not.mp failureAlong
+  have increasing : StrictMono φ := by
+    by_contra notIncreasing
+    exact failureAlong fun strict => (notIncreasing strict).elim
   refine ⟨φ,increasing,fun ψ later limit => ?_⟩
   obtain ⟨ρ,strict,pointwise⟩ := problem_3_1_207_b μ limit
-  exact noFurtherLimit ⟨ψ ∘ ρ, later.comp strict, pointwise⟩
+  exact failureAlong fun _ => ⟨ψ ∘ ρ, later.comp strict, pointwise⟩
 
 theorem measureDiagonal : DiagonalLaw (measureRule μ) := by
   intro rows centers f each outer

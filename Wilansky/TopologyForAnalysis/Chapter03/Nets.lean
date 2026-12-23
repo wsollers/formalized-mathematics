@@ -23,7 +23,8 @@ abbrev CosineFunctionNet := example_3_4_1
 
 theorem p059_l30 : ¬ Countable UnitIndices := by
   intro small
-  exact (zero_lt_one : (0 : ℝ) < 1).not_ge (Real.Ioo_countable_iff.1 (countable_coe_iff.1 small))
+  exact (zero_lt_one : (0 : ℝ) < 1).not_ge
+    (Cardinal.Real.Ioo_countable_iff.1 (countable_coe_iff.1 small))
 abbrev CosineIndexUncountable := p059_l30
 
 theorem p059_l31 (u : Net D X) (S : Set X) :
@@ -62,6 +63,7 @@ theorem example_3_4_2 [TopologicalSpace X] (u : ℝ → X) (x : X) :
   constructor
   · intro limit N near
     obtain ⟨i,tail⟩ := limit N near
+    apply mem_map.mpr
     exact mem_of_superset (Ico_mem_nhdsLT i.property.2) fun t h =>
       tail ⟨t,i.property.1.trans_le h.1,h.2⟩ h.1
   · intro limit N near
