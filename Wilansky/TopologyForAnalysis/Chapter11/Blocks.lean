@@ -135,12 +135,16 @@ theorem problem_11_2_203 :
     · exact .inl (congrArg shift same)
     · refine .inr ⟨equal,large,congrArg (fun k : ℤ => k-1) row,.inl ?_⟩
       change x.2.1 - 1 < 0
-      rcases allowed with before | ⟨_,zero,_⟩ <;> omega
+      have nonpositive : x.2.1 ≤ 0 := by
+        rcases allowed with negative | ⟨_,atZero,_⟩
+        · exact le_of_lt negative
+        · exact le_of_eq atZero
+      exact sub_neg.mpr (lt_of_le_of_lt nonpositive zero_lt_one)
   · change UniformContinuous[blocks False,blocks True] id
     apply blockMap (p := False) (q := True) id
     rintro n ⟨x,y⟩ (same | ⟨equal,large,row,allowed | ⟨impossible,_⟩⟩)
     · exact .inl same
     · exact .inr ⟨equal,large,row,.inl allowed⟩
-    · exact impossible
+    · exact impossible.elim
 abbrev TwoUniformHomeomorphicDirectionsWithoutUniformEquivalence := problem_11_2_203 -- 232:63-233:5
 end Wilansky.TopologyForAnalysis.Chapter11
