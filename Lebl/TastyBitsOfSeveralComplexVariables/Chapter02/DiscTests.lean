@@ -322,6 +322,60 @@ theorem theorem_2_4_2 {b : ℂ → ℝ} (continuous : ContinuousOn b (sphere 0 1
     exact fun _ hp => trace _ hp
 abbrev UnitDiscDirichlet := @theorem_2_4_2
 
+-- Transfer the boundary data to the unit circle and evaluate the
+-- unit-disc extension in the coordinate w = (z-a)/r.
+def discPoisson (a : ℂ) (r : ℝ) (b : ℂ → ℝ) (z : ℂ) :=
+  p079_l43 (fun w => b (a + r * w)) ((z-a)/r)
+
+theorem exercise_2_4_6 {a : ℂ} {r : ℝ} (positive : 0 < r)
+    {b : ℂ → ℝ} (continuous : ContinuousOn b (sphere a r)) :
+    p079_l27 (ball a r) b (discPoisson a r b) ∧
+    ∀ ρ ∈ Ico (0 : ℝ) 1, ∀ p : ℂ, ‖p‖ = 1 →
+      discPoisson a r b (a + r * (ρ • p)) =
+        ∫ t in -Real.pi..Real.pi, p079_l30 ρ t * b (a + r * (circleMap 0 1 t * p)) := by
+  let scale := fun w : ℂ => a + r * w
+  let chart := fun z : ℂ => (z-a)/r
+  have nonzero : (r : ℂ) ≠ 0 := ofReal_ne_zero.mpr positive.ne'
+  have inverse (z : ℂ) : scale (chart z) = z := by
+    unfold scale chart
+    rw [mul_div_cancel₀ _ nonzero,add_sub_cancel]
+  have radius (z : ℂ) : ‖chart z‖ = dist z a / r := by
+    simp [chart,dist_eq_norm,abs_of_pos positive]
+  have maps : MapsTo chart (ball a r) (ball 0 1) := by
+    intro z hz
+    rw [mem_ball,dist_zero_right,radius,div_lt_one positive]
+    exact mem_ball.mp hz
+  have data : ContinuousOn (b ∘ scale) (sphere 0 1) := by
+    refine continuous.comp (by unfold scale; fun_prop) ?_
+    intro w hw
+    have unit : ‖w‖ = 1 := by simpa using hw
+    simp [scale,unit,abs_of_pos positive]
+  obtain ⟨harmonic,closed,trace⟩ := theorem_2_4_2 data
+  have differentiable : Differentiable ℂ chart := by unfold chart; fun_prop
+  refine ⟨⟨?_,?_,?_⟩,?_⟩
+  · -- Compose a holomorphic function with the chart and take its real part.
+    obtain ⟨F,analytic,realPart⟩ := harmonic.exists_analyticOnNhd_ball_re_eq
+    intro z hz
+    have localEq : (fun y => (F (chart y)).re) =ᶠ[𝓝 z] discPoisson a r b := by
+      filter_upwards [isOpen_ball.mem_nhds hz] with y hy
+      exact realPart (maps hy)
+    exact (harmonicAt_congr_nhds localEq).mp
+      ((analytic _ (maps hz)).comp (differentiable.analyticAt z)).harmonicAt_re
+  · exact closed.comp differentiable.continuous.continuousOn
+      (maps.closure differentiable.continuous)
+  · rw [frontier_ball _ positive.ne']
+    rw [frontier_ball _ one_ne_zero] at trace
+    intro z hz
+    have boundary : chart z ∈ sphere (0 : ℂ) 1 := by
+      rw [mem_sphere,dist_zero_right,radius,mem_sphere.mp hz,div_self positive.ne']
+    change p079_l43 (b ∘ scale) (chart z) = b z
+    rw [trace boundary,Function.comp_apply,inverse]
+  · intro ρ radial p unit
+    unfold discPoisson
+    rw [add_sub_cancel_left,mul_div_cancel_left₀ _ nonzero]
+    exact radialPoissonIntegral (b ∘ scale) unit radial
+abbrev DiscDirichlet := @exercise_2_4_6
+
 theorem exercise_2_4_13 {a : ℂ} {r ε : ℝ} {u : ℂ → ℝ}
     (hr : 0 < r) (he : 0 < ε) (hu : HarmonicOnNhd u (ball a r))
     (c : ContinuousOn u (closedBall a r)) :
