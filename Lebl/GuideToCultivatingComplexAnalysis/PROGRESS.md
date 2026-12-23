@@ -20,7 +20,7 @@ results of proof checking.
 | Introduction and Chapter 1, The Complex Plane | 6–25 | 33 | 186 | 13 | 0 | 199 |
 | Chapter 2, Holomorphic and Analytic Functions | 26–51 | 61 | 200 | 19 | 4 | 223 |
 | Chapter 3, Line Integrals and Rudimentary Cauchy Theorems | 52–90 | 97 | 265 | 15 | 2 | 282 |
-| Chapter 4, The Logarithm and Cauchy | 91–121 | 52 | 186 | 6 | 10 | 202 |
+| Chapter 4, The Logarithm and Cauchy | 91–121 | 52 | 187 | 6 | 9 | 202 |
 | Chapter 5, Counting Zeros and Singularities | 122–147 | 76 | 205 | 8 | 4 | 217 |
 | Chapter 6, Montel and Riemann | 148–164 | 39 | 118 | 13 | 8 | 139 |
 | Chapter 7, Harmonic Functions | 165–194 | 65 | 197 | 13 | 5 | 215 |
@@ -30,7 +30,7 @@ results of proof checking.
 | Appendix A, Metric Spaces | 231–265 | 79 | 42 | 245 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1756 | 503 | 54 | 2313 |
+| Cumulative | 6–294 | 607 | 1757 | 503 | 53 | 2313 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -112,9 +112,15 @@ unique boundary loop of each complementary component. Inside the
 outer loop, the one hole containing an exterior point contributes
 minus one. Beyond the outer loop all contributions are zero.
 
+Proposition 4.7.4 (pages 120–121, `proposition_4_7_4`) now assembles
+the oriented boundary for every such open set. Each loop occurs once
+with coefficient one or minus one. Summing by adjacent component gives
+index one in the set and zero outside its closure. The index is only
+used off the trace, in accordance with the definition on page 120.
+
 The other open items include two literal zero cases, the twice-punctured-plane
 commutator, Green's formula for general unit-index cycles and its
-consequences, and the construction of the oriented boundary.
+consequences.
 
 Chapter 5 covers §§5.1–5.6: zeros, isolated singularities, residues,
 counting via contours, open mappings and holomorphic inverses. The sections

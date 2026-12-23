@@ -241,4 +241,137 @@ theorem p121_l03 (domain : PiecewiseBoundary U) (connected : IsConnected U)
 
 abbrev UniqueHoleCancellation := @p121_l03
 
+private lemma frontierSub (domain : PiecewiseBoundary U) (region : C ∈ openRegions U) :
+    frontier C ⊆ frontier U := by
+  obtain ⟨x, hx, rfl⟩ := region
+  have avoid := componentFrontier domain.2.1.isClosed_compl (show x ∉ Uᶜ from not_not.mpr hx)
+  rw [compl_compl] at avoid
+  exact fun _ h => ⟨closure_mono (connectedComponentIn_subset _ _) h.1,
+    fun inside => avoid h (interior_subset inside)⟩
+
+-- Assign each loop to its unique adjacent component before orienting it.
+private lemma componentLoops (domain : PiecewiseBoundary U) (loops : ∀ S ∈ B, JordanTrace S)
+    (boundary : frontier U = ⋃ S ∈ B, S) :
+    ∃ owner : Set ℂ → Set ℂ, (∀ S ∈ B, owner S ∈ openRegions U) ∧
+      ∀ C ∈ openRegions U, frontier C = ⋃ S ∈ B.filter (fun S => owner S = C), S := by
+  have adjacent (S) (hS : S ∈ B) := (p120_l10 domain).1 S (loops S hS)
+    (fun _ hit => boundary.symm.subset (mem_iUnion₂.mpr ⟨S, hS, hit⟩))
+  have select (S : Set ℂ) : ∃ C, S ∈ B → C ∈ openRegions U ∧ S ⊆ frontier C := by
+    by_cases member : S ∈ B
+    · obtain ⟨C, hc, _⟩ := adjacent S member
+      exact ⟨C, fun _ => hc⟩
+    exact ⟨∅, fun h => (member h).elim⟩
+  choose owner assigned using select
+  refine ⟨owner, fun S hS => (assigned S hS).1, ?_⟩
+  intro C region
+  ext p
+  constructor
+  · intro hp
+    have sub := frontierSub domain region
+    obtain ⟨S, member, hit⟩ := mem_iUnion₂.mp (boundary.subset (sub hp))
+    have eq := (adjacentRegion domain (sub hp)).unique
+      ⟨(assigned S member).1, (assigned S member).2 hit⟩ ⟨region, hp⟩
+    exact mem_iUnion₂.mpr ⟨S, Finset.mem_filter.mpr ⟨member, eq⟩, hit⟩
+  · intro hp
+    obtain ⟨S, hS, hit⟩ := mem_iUnion₂.mp hp
+    obtain ⟨member, rfl⟩ := Finset.mem_filter.mp hS
+    exact (assigned S member).2 hit
+
+def SingleLoop (S : Set ℂ) (term : ℤ × Track univ) :=
+  SimpleLoop term.2.curve term.2.start term.2.stop ∧ term.2.trace = S ∧
+    (term.1 = 1 ∨ term.1 = -1)
+
+private lemma orientComponents (domain : PiecewiseBoundary U)
+    (loops : ∀ S ∈ B, JordanTrace S) (owner : Set ℂ → Set ℂ)
+    (boundary : ∀ C ∈ openRegions U, frontier C = ⋃ S ∈ B.filter (fun S => owner S = C), S)
+    (C : Set ℂ) :
+    ∃ terms : Set ℂ → ℤ × Track univ, C ∈ openRegions U →
+      (∀ S ∈ B.filter (fun S => owner S = C), SingleLoop S (terms S)) ∧
+      ∀ z ∉ frontier U, Winding (boundaryChain (B.filter (fun S => owner S = C)) terms) z =
+        if z ∈ C then 1 else 0 := by
+  by_cases region : C ∈ openRegions U
+  · have piecewise := (p120_l10 domain).2.2 C region
+    have connected : IsConnected C := by
+      obtain ⟨x, hx, rfl⟩ := region
+      exact ⟨⟨x, mem_connectedComponentIn hx⟩, isPreconnected_connectedComponentIn⟩
+    obtain ⟨terms, other, outer, member, assigned, holes, inside⟩ :=
+      p120_l17 piecewise connected (fun S hs => loops S (Finset.mem_filter.mp hs).1)
+        (boundary C region)
+    refine ⟨terms, fun _ => ⟨fun S hs => ⟨(assigned S hs).simple, (assigned S hs).traceEq,
+      (assigned S hs).once⟩, ?_⟩⟩
+    intro z away
+    split
+    · exact inside z ‹z ∈ C›
+    · rename_i outside
+      have notOn : z ∉ frontier C := fun hit => away (frontierSub domain region hit)
+      exact (p121_l03 piecewise connected (boundary C region) assigned member holes
+        (z := z) (fun h => notOn ⟨h, fun i => outside (interior_subset i)⟩)).2
+  · exact ⟨fun _ => (1, circleTrack (p := 0) zero_lt_one (subset_univ _)),
+      fun h => (region h).elim⟩
+
+theorem orientGivenLoops (domain : PiecewiseBoundary U) (loops : ∀ S ∈ B, JordanTrace S)
+    (boundary : frontier U = ⋃ S ∈ B, S) :
+    ∃ w : Set ℂ → ℤ × Track univ, (∀ S ∈ B, SingleLoop S (w S)) ∧
+      OrientedBoundary U (boundaryChain B w) := by
+  obtain ⟨owner, assigned, frame⟩ := componentLoops domain loops boundary
+  choose terms oriented using orientComponents domain loops owner frame
+  let w := fun S => terms (owner S) S
+  have once (S) (hs : S ∈ B) : SingleLoop S (w S) :=
+    (oriented (owner S) (assigned S hs)).1 S (Finset.mem_filter.mpr ⟨hs, rfl⟩)
+  have cycle : Cycle (boundaryChain B w) := by
+    refine ⟨_, fun _ _ => rfl, ?_⟩
+    intro term hterm
+    obtain ⟨S, hs, rfl⟩ := List.mem_map.mp hterm
+    exact (once S (Finset.mem_toList.mp hs)).1.1.2
+  have traceEq : trace (boundaryChain B w) = frontier U := by
+    rw [boundary]
+    ext z
+    constructor
+    · intro hit
+      obtain ⟨term, hterm, onTerm⟩ := mem_iUnion₂.mp hit
+      obtain ⟨S, hs, rfl⟩ := List.mem_map.mp hterm
+      have member := Finset.mem_toList.mp hs
+      exact mem_iUnion₂.mpr ⟨S, member, (once S member).2.1.subset onTerm⟩
+    · intro hit
+      obtain ⟨S, hs, onS⟩ := mem_iUnion₂.mp hit
+      exact mem_iUnion₂.mpr ⟨w S, List.mem_map.mpr ⟨S, Finset.mem_toList.mpr hs, rfl⟩,
+        (once S hs).2.1.symm.subset onS⟩
+  let regions := (p120_l10 domain).2.1.toFinset
+  have inRegions {C} : C ∈ regions ↔ C ∈ openRegions U := by simp [regions]
+  have included (S) (hs : S ∈ B) : owner S ∈ regions :=
+    inRegions.mpr (assigned S hs)
+  have total (z) (away : z ∉ frontier U) :
+      Winding (boundaryChain B w) z = ∑ C ∈ regions, if z ∈ C then 1 else 0 := by
+    rw [boundarySum, ← Finset.sum_fiberwise_of_maps_to included]
+    apply Finset.sum_congr rfl
+    intro C hc
+    rw [← (oriented C (inRegions.mp hc)).2 z away, boundarySum]
+    apply Finset.sum_congr rfl
+    intro S hs
+    simp only [w, (Finset.mem_filter.mp hs).2]
+  refine ⟨w, once, cycle, traceEq, ?_, ?_⟩
+  · intro z hz
+    have away : z ∉ frontier U := fun h => h.2 (domain.2.1.interior_eq.symm ▸ hz)
+    rw [total z away, Finset.sum_eq_single (connectedComponentIn U z)]
+    · exact if_pos (mem_connectedComponentIn hz)
+    · intro C hc different
+      exact if_neg fun hit => different (componentAt (inRegions.mp hc) hit)
+    · intro absent
+      exact (absent (inRegions.mpr ⟨z, hz, rfl⟩)).elim
+  · intro z hz
+    rw [total z (fun h => hz h.1)]
+    exact Finset.sum_eq_zero fun C hc =>
+      if_neg fun hit => hz (subset_closure (regionSub (inRegions.mp hc) hit))
+
+theorem proposition_4_7_4 (domain : PiecewiseBoundary U) :
+    ∃ (B : Finset (Set ℂ)) (w : Set ℂ → ℤ × Track univ),
+      (∀ S ∈ B, SingleLoop S (w S)) ∧
+      (∀ S ∈ B, ∀ T ∈ B, S ≠ T → Disjoint S T) ∧
+      frontier U = (⋃ S ∈ B, S) ∧ OrientedBoundary U (boundaryChain B w) := by
+  obtain ⟨B, loops, apart, boundary⟩ := domain.2.2.1
+  obtain ⟨w, once, oriented⟩ := orientGivenLoops domain loops boundary
+  exact ⟨B, w, once, apart, boundary, oriented⟩
+
+abbrev OrientPiecewiseBoundary := @proposition_4_7_4
+
 end Lebl.GuideToCultivatingComplexAnalysis.Chapter04
