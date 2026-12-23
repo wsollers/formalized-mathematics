@@ -75,6 +75,74 @@ theorem exercise_2_4_5_a_kernel {z : ℂ} (hz : z ∈ sphere (0:ℂ) 1) :
   exact (Chapter00.p010_l16 isOpen_ball d).1
 abbrev KernelHarmonicInPole := @exercise_2_4_5_a_kernel
 
+-- Supplied proof of Exercise 2.4.5(a). For the integrated kernel
+-- use (z+w)/(z-w) = 2z/(z-w) - 1. The first term gives a Cauchy
+-- integral with continuous boundary data and the second a constant.
+open scoped NNReal in
+theorem exercise_2_4_5_a {b : ℂ → ℝ} (continuous : ContinuousOn b (sphere 0 1)) :
+    HarmonicOnNhd (p079_l43 b) (ball 0 1) := by
+  let data := fun z => (b z : ℂ)
+  have boundary : ContinuousOn data (sphere 0 1) :=
+    Complex.continuous_ofReal.comp_continuousOn continuous
+  have integrable := boundary.circleIntegrable zero_le_one
+  let cauchy := fun w : ℂ => (2 * Real.pi * I : ℂ)⁻¹ •
+    (∮ z in C(0, 1), (z-w)⁻¹ • data z)
+  have analytic : DifferentiableOn ℂ cauchy (ball 0 1) := by
+    have series := hasFPowerSeriesOn_cauchy_integral (R := (1 : ℝ≥0)) integrable zero_lt_one
+    have diff := series.differentiableOn
+    rw [Metric.eball_coe] at diff
+    exact diff
+  let extension := fun w => (2 : ℂ) • cauchy w - Real.circleAverage data 0 1
+  have harmonic := (Chapter00.p010_l16 isOpen_ball
+    (show DifferentiableOn ℂ extension (ball 0 1) from
+      (analytic.const_smul (2 : ℂ)).sub (differentiableOn_const _))).1
+  have agrees (w : ℂ) (hw : w ∈ ball (0 : ℂ) 1) :
+      p079_l43 b w = (extension w).re := by
+    have inside : ‖w‖ < 1 := by simpa using hw
+    have separated (z : ℂ) (hz : z ∈ sphere (0 : ℂ) 1) : z - w ≠ 0 :=
+      sub_ne_zero.mpr fun eq => (mem_ball.mp hw).ne (eq ▸ mem_sphere.mp hz)
+    let weighted := fun z => z / (z-w) * data z
+    have weightedIntegral : CircleIntegrable weighted 0 1 :=
+      ContinuousOn.circleIntegrable zero_le_one
+        ((continuousOn_id.div (continuousOn_id.sub continuousOn_const) separated).mul boundary)
+    have average : Real.circleAverage weighted 0 1 = cauchy w := by
+      rw [Real.circleAverage_eq_circleIntegral one_ne_zero]
+      apply congrArg ((2 * Real.pi * I : ℂ)⁻¹ • ·)
+      apply circleIntegral.integral_congr zero_le_one
+      intro z hz
+      have nz : z ≠ 0 := by
+        rintro rfl
+        simp at hz
+      simp only [weighted,sub_zero,smul_eq_mul,div_eq_mul_inv]
+      rw [← mul_assoc,← mul_assoc,inv_mul_cancel₀ nz,one_mul]
+    let kernelData := (2 : ℂ) • weighted - data
+    have kernelIntegral : CircleIntegrable kernelData 0 1 :=
+      (weightedIntegral.const_smul (a := (2 : ℂ))).sub integrable
+    have kernelAverage : Real.circleAverage kernelData 0 1 = extension w := by
+      unfold kernelData extension
+      rw [Real.circleAverage_sub (weightedIntegral.const_smul (a := (2 : ℂ))) integrable,
+        Real.circleAverage_smul,average]
+    rw [p079_l43,if_pos inside,← kernelAverage,← reCLM_apply,
+      ← reCLM.circleAverage_comp_comm kernelIntegral]
+    apply Real.circleAverage_congr_sphere
+    intro z hz
+    rw [abs_one] at hz
+    have identity : 2 * (z / (z-w)) - 1 = (z+w)/(z-w) := by
+      field_simp [separated z hz]
+      ring
+    have product : kernelData z = herglotzRieszKernel 0 w z * data z := by
+      simp only [kernelData,weighted,Pi.sub_apply,Pi.smul_apply,smul_eq_mul,
+        herglotzRieszKernel,sub_zero,← identity]
+      ring
+    rw [Function.comp_apply,product]
+    simp [poissonKernel_eq_re_herglotzRieszKernel,data]
+  intro w hw
+  apply (harmonicAt_congr_nhds (f₁ := p079_l43 b)
+    (f₂ := fun z => (extension z).re) ?_).mpr (harmonic w hw)
+  filter_upwards [isOpen_ball.mem_nhds hw] with z hz
+  exact agrees z hz
+abbrev PoissonIntegralHarmonic := @exercise_2_4_5_a
+
 theorem exercise_2_4_13 {a : ℂ} {r ε : ℝ} {u : ℂ → ℝ}
     (hr : 0 < r) (he : 0 < ε) (hu : HarmonicOnNhd u (ball a r))
     (c : ContinuousOn u (closedBall a r)) :
