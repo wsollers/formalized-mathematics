@@ -71,10 +71,17 @@ theorem theorem_6_24 (I : ℕ → Type) [∀ k, Fintype (I k)] (n : ℕ)
   have eq (k) : finrank ℤ (Chain (I k)) =
       Betti (D k) (D (k+1)) + finrank ℤ (LinearMap.range (D (k+1))) +
         finrank ℤ (LinearMap.range (D k)) := by
-    rw [p148_l10 (D k),p148_l13 _ _ (sq k)]
+    exact (p148_l10 (D k)).trans (congrArg (fun r => r + finrank ℤ (LinearMap.range (D k)))
+      (p148_l13 (D k) (D (k+1)) (sq k)))
   have h := telescopeRanks (fun k => finrank ℤ (Chain (I k)))
     (fun k => Betti (D k) (D (k+1))) (fun k => finrank ℤ (LinearMap.range (D k))) n eq
-  simpa [bottom,computation_6_15_4a (D (n+1))] using h
+  have rankZero (k : ℕ) (emptyRange : LinearMap.range (D k) = ⊥) :
+      finrank ℤ (LinearMap.range (D k)) = 0 := by
+    rw [emptyRange]
+    exact finrank_bot _ _
+  have bottomRank := rankZero 0 (LinearMap.range_eq_bot.mpr bottom)
+  have topRank := rankZero (n+1) (computation_6_15_4a (D (n+1)))
+  simpa only [bottomRank,topRank,Nat.cast_zero,mul_zero,add_zero] using h
 abbrev IntegralEulerPoincare := theorem_6_24
 
 theorem p148_l30 {U' C' L' : Type} [AddCommGroup U'] [AddCommGroup C'] [AddCommGroup L']

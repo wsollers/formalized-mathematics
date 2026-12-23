@@ -18,7 +18,7 @@ theorem p136_l08_counterexample :
   intro L
   refine ⟨by simp [IsCycle,definition_6_8,incidence,ends,L],?_⟩
   intro h
-  exact Bool.false_ne_true (Chapter05.respects L h id (by intros; rfl))
+  exact Bool.false_ne_true (Chapter05.respects L h id (fun _ _ => rfl))
 abbrev CycleOnDisconnectedLoops := p136_l08_counterexample
 
 theorem p142_l32_counterexample :
@@ -26,8 +26,8 @@ theorem p142_l32_counterexample :
       rim [(3,true),(4,false),(1,false)]
     z 1 = 2 ∧ z 0 = 1 ∧ z ≠ (2 : ℤ) • atom 1 ∧ z ≠ (-2 : ℤ) • atom 1 := by
   intro z
-  have h : z 0 = 1 := by norm_num [z,rim,signed,atom,Finsupp.single_apply]
-  refine ⟨by norm_num [z,rim,signed,atom,Finsupp.single_apply],h,?_,?_⟩ <;>
+  have h : z 0 = 1 := by norm_num [z,rim,signed,atom,Finsupp.single_apply] <;> decide
+  refine ⟨by norm_num [z,rim,signed,atom,Finsupp.single_apply] <;> decide,h,?_,?_⟩ <;>
     intro e <;> rw [e] at h <;> norm_num [atom,Finsupp.single_apply] at h
 abbrev DoublingIsLocal := p142_l32_counterexample
 
