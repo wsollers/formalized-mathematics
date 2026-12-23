@@ -140,9 +140,12 @@ theorem problem_3_5_108 {X : Type*} [PseudoMetricSpace X] {S : Set X}
     Tendsto u atTop (𝓝 x) := by
   apply Metric.tendsto_nhds.2
   intro ε positive
-  obtain ⟨y,inside,close⟩ := Metric.dense_iff.1 dense x _ (half_pos positive)
-  have upper : dist x y < ε / 2 := by simpa [dist_comm] using close
-  filter_upwards [(limits y inside).eventually (gt_mem_nhds upper)] with i small
+  obtain ⟨y, inBall, inSet⟩ := Metric.dense_iff.1 dense x _ (half_pos positive)
+  have upper : dist x y < ε / 2 := by
+    rw [dist_comm]
+    exact Metric.mem_ball.mp inBall
+  filter_upwards [(limits y inSet).eventually (gt_mem_nhds upper)] with i small
+  change dist (u i) y < ε / 2 at small
   have triangle := dist_triangle (u i) y x
   rw [dist_comm y x] at triangle
   linarith
