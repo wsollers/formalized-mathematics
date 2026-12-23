@@ -31,7 +31,9 @@ def p182_l31 (H : Subgroup G) : Weyl H ≃* Aut (cosets H) := by
     NatTrans.ext (funext fun _ => ConcreteCategory.hom_ext _ _ fun q => (p103_l04 H).1.2.1 q)
   let inverseTranslation (w : Weyl H) : Aut (cosets H) :=
     ⟨translation w⁻¹,translation w,by rw [composeTranslations,inv_mul_cancel,translateIdentity],by rw [composeTranslations,mul_inv_cancel,translateIdentity]⟩
-  apply MulEquiv.ofBijective (⟨⟨inverseTranslation,Iso.ext (by change translation (1 : Weyl H)⁻¹ = _; rw [inv_one,translateIdentity])⟩,
+  apply MulEquiv.ofBijective (⟨⟨inverseTranslation,Iso.ext (by
+    change translation (1 : Weyl H)⁻¹ = 𝟙 (cosets H)
+    rw [inv_one,translateIdentity])⟩,
     fun v w => Iso.ext (show translation (v*w)⁻¹ = translation w⁻¹ ≫ translation v⁻¹ by rw [composeTranslations,mul_inv_rev])⟩ :
       Weyl H →* Aut (cosets H))
   constructor
@@ -46,11 +48,11 @@ def p182_l31 (H : Subgroup G) : Weyl H ≃* Aut (cosets H) := by
       exact cosetEquation
     exact inv_injective (firstRepresentative.symm.trans (sameClass.trans representative))
   intro k
-  let f := k.hom.app (SingleObj.star G)
-  have equivariant (g : G) (q : G ⧸ H) : f (g • q) = g • f q :=
+  let cosetMap (q : G ⧸ H) : G ⧸ H := k.hom.app (SingleObj.star G) q
+  have equivariant (g : G) (q : G ⧸ H) : cosetMap (g • q) = g • cosetMap q :=
     ConcreteCategory.congr_hom (k.hom.naturality (X := SingleObj.star G)
       (Y := SingleObj.star G) g) q
-  obtain ⟨n,cosetEquation,_,representative⟩ := p103_l07 H f equivariant
+  obtain ⟨n,cosetEquation,_,representative⟩ := p103_l07 H cosetMap equivariant
   let m : NormalizingSubgroup H := ⟨n,representative (k.app (SingleObj.star G)).toEquiv.injective⟩
   refine ⟨(wclass H m)⁻¹,Iso.ext ?_⟩
   change translation ((wclass H m)⁻¹)⁻¹ = k.hom
