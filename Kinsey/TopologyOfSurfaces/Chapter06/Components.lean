@@ -44,7 +44,11 @@ theorem p142_l20 (label : V → R) (onto : Function.Surjective label)
   have agree : q.comp (g.comp f) = q := by
     apply cells_ext
     intro x
-    simp only [LinearMap.comp_apply,f,g,onAtom]
+    change q (g (f (atom x))) = q (atom x)
+    have labelAtom : f (atom x) = atom (label x) := onAtom (fun v => atom (label v)) x
+    have representativeAtom : g (atom (label x)) = atom (rep (label x)) :=
+      onAtom (fun r => atom (rep r)) (label x)
+    rw [labelAtom,representativeAtom]
     have reachable : Reach L Finset.univ (rep (label x)) x :=
       (hc (rep (label x)) x).mp (hrep (label x))
     have sameClass := (p135_l22 L (rep (label x)) x).mpr reachable
