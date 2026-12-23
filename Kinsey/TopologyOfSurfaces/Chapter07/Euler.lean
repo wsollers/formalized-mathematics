@@ -29,7 +29,7 @@ theorem p173_l15 (p : X → Y) (hp : IsCoveringMap p) (n : ℕ)
   refine ⟨⟨⟨f,g,?_,?_⟩,?_,?_⟩,fun z => rfl⟩
   · intro z; apply Subtype.ext
     change (H.symm (k (f z).1,(f z).2)).val = z.val
-    rw [comm,H.symm_apply_apply]; rfl
+    rw [comm,H.symm_apply_apply]
   · intro z
     have eq := comm (g z)
     change _ = H (H.symm (k z.1,z.2)) at eq
@@ -89,7 +89,7 @@ theorem theorem_7_19_subordinate {I : Type} [Fintype I] (n : ℕ)
     let g : ↥(C i) → ↥(D (i,j)) := fun y =>
       ⟨((H i).symm (Set.inclusion (hU i) y,j)).val,by
         have h : p ((H i).symm (Set.inclusion (hU i) y,j)).val = y.val := by
-          rw [← hH,Homeomorph.apply_symm_apply]; rfl
+          rw [← hH,Homeomorph.apply_symm_apply]
         refine ⟨h.symm ▸ y.property,?_⟩
         exact congrArg Prod.snd ((H i).apply_symm_apply (Set.inclusion (hU i) y,j))⟩
     refine ⟨⟨⟨f,g,?_,?_⟩,(hp.continuous.comp continuous_subtype_val).subtype_mk _,?_⟩,
@@ -97,14 +97,14 @@ theorem theorem_7_19_subordinate {I : Type} [Fintype I] (n : ℕ)
     · intro x
       obtain ⟨hx,he⟩ := x.property
       have e : (Set.inclusion (hU i) (f x),j) = H i ⟨x.val,hU i hx⟩ :=
-        Prod.ext (Subtype.ext (hH _ _).symm) he.symm
+        Prod.ext (Subtype.ext (hH i ⟨x.val,hU i hx⟩).symm) he.symm
       apply Subtype.ext
       change ((H i).symm (Set.inclusion (hU i) (f x),j)).val = x.val
-      rw [e,Homeomorph.symm_apply_apply]; rfl
+      rw [e,Homeomorph.symm_apply_apply]
     · intro y
       apply Subtype.ext
       change p ((H i).symm (Set.inclusion (hU i) y,j)).val = y.val
-      rw [← hH,Homeomorph.apply_symm_apply]; rfl
+      rw [← hH,Homeomorph.apply_symm_apply]
     · unfold g; fun_prop
 abbrev EulerForSubordinateCellPartitions := @theorem_7_19_subordinate
 
@@ -155,6 +155,7 @@ def cyclicCuts (n : ℕ) [NeZero n] : Bool → Equiv.Perm (Fin n)
   | false => Equiv.addRight 1
   | true => Equiv.refl _
 
+open Fin.NatCast in
 theorem exercise_7_11_3_diagrams (S : Cut X Bool) (h : S.Linked) (n : ℕ) [NeZero n] :
     Drawing S (cyclicCuts n) := by
   apply drawing S h
