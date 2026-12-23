@@ -165,6 +165,15 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
 
 ## Chapter 4
 
+- Figure 4.7 specifies a traversal around two punctures without an
+  analytic parametrization. The representative in `p111_l76` follows
+  a semicircle upstairs, a circle about −2, the reversed semicircle
+  and the reflected circle in reverse. Projection by `w ↦ w²/2 − 1`
+  gives the two turns and their opposites on the printed punctured
+  plane. This choice allows the forward and reverse paths to overlap.
+  The obstruction uses uniqueness of lifts along the two sides of the
+  rectangle and allows the base point to move.
+
 - `Slit` omits the closed nonpositive real ray. The principal logarithm
   is normalized at one. `Logs z` is a set, not a selected branch: it is
   the exponential fiber over `z`, empty at zero. For a nonzero direction

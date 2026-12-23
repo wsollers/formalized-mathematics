@@ -72,6 +72,7 @@ import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.Calculus
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.Examples
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.Arguments
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.Homotopy
+import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.Commutator
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.Polygon
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.Sweep
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.RegularHomotopy

@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 234 modules and the book aggregate is
+The build target for all 235 modules and the book aggregate is
 `lake build Lebl.GuideToCultivatingComplexAnalysis`. The [issue register](coverage/issues.json)
 tracks statements that remain unresolved as printed. The notes below
 describe the original source inventory.
@@ -20,7 +20,7 @@ results of proof checking.
 | Introduction and Chapter 1, The Complex Plane | 6–25 | 33 | 186 | 13 | 0 | 199 |
 | Chapter 2, Holomorphic and Analytic Functions | 26–51 | 61 | 200 | 19 | 4 | 223 |
 | Chapter 3, Line Integrals and Rudimentary Cauchy Theorems | 52–90 | 97 | 266 | 15 | 1 | 282 |
-| Chapter 4, The Logarithm and Cauchy | 91–121 | 52 | 187 | 6 | 9 | 202 |
+| Chapter 4, The Logarithm and Cauchy | 91–121 | 52 | 188 | 6 | 8 | 202 |
 | Chapter 5, Counting Zeros and Singularities | 122–147 | 76 | 205 | 8 | 4 | 217 |
 | Chapter 6, Montel and Riemann | 148–164 | 39 | 118 | 13 | 8 | 139 |
 | Chapter 7, Harmonic Functions | 165–194 | 65 | 197 | 13 | 5 | 215 |
@@ -30,7 +30,7 @@ results of proof checking.
 | Appendix A, Metric Spaces | 231–265 | 79 | 42 | 245 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1758 | 503 | 52 | 2313 |
+| Cumulative | 6–294 | 607 | 1759 | 503 | 51 | 2313 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -127,9 +127,16 @@ with coefficient one or minus one. Summing by adjacent component gives
 index one in the set and zero outside its closure. The index is only
 used off the trace, in accordance with the definition on page 120.
 
-The other open items include two literal zero cases, the twice-punctured-plane
-commutator, Green's formula for general unit-index cycles and its
-consequences.
+The supplied proof for Figure 4.7 in §4.5 (`p111_l76`, pages 111–112)
+uses a piecewise regular commutator around −1 and 1. Opposite traversals
+cancel in the projected integrals. For the obstruction, lift along
+`w ↦ w²/2 − 1`. The two traversals around 1 lift to circles about
+different points, so the lifted loop winds once about −2. A free
+contraction would lift on the homotopy rectangle and preserve that
+index, contradicting the zero index of a constant.
+
+The other open items include two literal zero cases, Green's formula
+for general unit-index cycles and its consequences.
 
 Chapter 5 covers §§5.1–5.6: zeros, isolated singularities, residues,
 counting via contours, open mappings and holomorphic inverses. The sections
@@ -259,9 +266,9 @@ sequence limit draft relates positive indices to the shift used in
 Appendix A. There are no exercises or open records in this appendix.
 
 **Book coverage:** All 607 source exercise headings match the manifest.
-Their 771 exercise records comprise 575 implemented, 179 referenced
-and 17 open. Those 17 affect distinct headings; 590 headings have no
-open exercise part. The remaining 46 open records concern other items,
+Their 771 exercise records comprise 576 implemented, 179 referenced
+and 16 open. Those 16 affect distinct headings, leaving 591 headings
+with no open exercise part. The remaining 35 open records concern other items,
 including the boundary and covering results and the global inverse
 questions described above. Corrections do not close the original items.
 
