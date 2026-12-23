@@ -163,4 +163,46 @@ theorem exercise_6_2_3 (series : Expands 0 c f)
 
 abbrev SymmetricSeriesInElementaryCoordinates := @exercise_6_2_3
 
+/-- Although the root labels may jump, the elementary coordinates
+are signed coefficients. They vanish at the origin and are holomorphic. -/
+theorem exercise_6_2_4 {U : Set (Space n)} {P : Space n → Polynomial ℂ}
+    (poly : definition_6_2_2 U k P) {α : Space n → Space k}
+    (roots : ∀ x ∈ U, Finset.univ.val.map (α x) = (P x).roots)
+    (series : Expands 0 c f)
+    (symm : ∀ᶠ z in 𝓝 (0 : Space k), ∀ e : Equiv.Perm (Fin k), f (z ∘ e) = f z) :
+    ∀ᶠ x in 𝓝 (0 : Space n), DifferentiableAt ℂ (fun y => f (α y)) x := by
+  obtain ⟨g, b, exp, eq⟩ := exercise_6_2_3 series symm
+  have near : Tendsto α (𝓝 0) (𝓝 0) := by
+    apply Metric.tendsto_nhds.mpr
+    intro ε pos
+    filter_upwards [p170_l18 poly pos, poly.1.eventually_mem poly.2.1] with x small hx
+    rw [dist_zero_right, pi_norm_lt_iff pos]
+    intro i
+    have member : α x i ∈ (P x).roots := by
+      rw [← roots x hx]
+      exact Multiset.mem_map.mpr ⟨i, by simp, rfl⟩
+    simpa [mem_ball] using small _ member
+  let E := elementary ∘ α
+  have D : DifferentiableOn ℂ E U := by
+    apply differentiableOn_pi.mpr
+    intro i
+    apply ((poly.2.2.2.2 i.rev.val i.rev.isLt).const_mul ((-1 : ℂ)^(i.val+1))).congr
+    intro x hx
+    exact elementaryVieta (poly.2.2.1 x hx).1 (poly.2.2.1 x hx).2 (roots x hx) i
+  have vanish : E 0 = 0 := by
+    ext i
+    have coeffZero := Polynomial.coeff_X_pow (R := ℂ) k i.rev.val
+    change elementary (α 0) i = 0
+    rw [elementaryVieta (poly.2.2.1 0 poly.2.1).1 (poly.2.2.1 0 poly.2.1).2
+      (roots 0 poly.2.1), poly.2.2.2.1, coeffZero]
+    rw [if_neg i.rev.isLt.ne, mul_zero]
+  have limit : Tendsto E (𝓝 0) (𝓝 0) := by
+    simpa only [vanish] using (D.differentiableAt
+      (poly.1.mem_nhds poly.2.1)).continuousAt.tendsto
+  filter_upwards [limit.eventually (expands_diff exp), poly.1.eventually_mem poly.2.1,
+    eventually_eventually_nhds.mpr (near.eventually eq)] with x hx hu agree
+  exact (hx.comp x (D.differentiableAt (poly.1.mem_nhds hu))).congr_of_eventuallyEq agree
+
+abbrev SymmetricGermOnWeierstrassRoots := @exercise_6_2_4
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter06

@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 240 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 255 source records
+[issue register](coverage/issues.json) tracks the 254 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 207 | 15 | 66 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 208 | 15 | 65 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1671** | **103** | **255** |
+| **Total** | **371 of 371 exercise headings** | **1672** | **103** | **254** |
 
 ## Chapter00
 
@@ -595,7 +595,7 @@ Source pages, drafts and records were reviewed as text and images only.
 
 The 288 records cover 66 exercise headings (9, 11, 4, 7, 9, 8, 11 and 7
 by section). The 87 exercise records include subparts, alternatives,
-counterexamples and intermediate claims: 61 drafts, 26 open. The distinct
+counterexamples and intermediate claims: 62 drafts, 25 open. The distinct
 exercise labels across Chapters 1–6 match the source: 66, 122, 42, 57, 18
 and 66. This is an inventory, not a count of solved exercises.
 
@@ -630,6 +630,12 @@ elementary tuples by small roots. Absolute convergence at one diagonal
 point then gives uniform convergence of the transformed polynomial
 series. Its holomorphic limit has a convergent Taylor expansion.
 Averaging over the permutations recovers the given germ.
+
+The supplied proof of Exercise 6.2.4 (p. 174, `exercise_6_2_4`)
+uses root confinement and the result of Exercise 6.2.3. No continuity
+of the enumeration is assumed. The elementary functions are signed
+coefficients and vanish at the origin. The holomorphic composition
+with those coefficients therefore agrees with the desired germ.
 
 The drafts cover germs and convergent series, preparation by an implicit
 coefficient system, analytic division, root confinement and local sheets.
