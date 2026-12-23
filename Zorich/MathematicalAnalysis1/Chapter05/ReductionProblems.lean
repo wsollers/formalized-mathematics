@@ -163,7 +163,6 @@ theorem p347_l19 {n : ℕ} (P Q : Fin n → Fin n → ℝ) (A B C D : ℝ[X]) :
   rw [← pullback]
   exact p342_l25 R F x y branch onBranch primitive rate
 
--- 347:24-42 open exercise exercise_5_7_3_d | Rationalize the denominator, split off the rational part, and reduce the radical denominator to polynomial, linear pole and irreducible quadratic pole families; the last displayed constant need not equal a.
 -- 347:43-52 exercise BinomialReduction | (5.194) t=x^n with q=(m+1)/n−1, on the positive branch. n=0 already has constant binomial factor.
 theorem exercise_5_7_4_a (m n p : ℚ) (a b : ℝ) (hx : 0 < x) (h : n ≠ 0) :
     let q : ℚ := (m+1)/n-1

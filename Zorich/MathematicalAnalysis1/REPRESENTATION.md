@@ -613,6 +613,29 @@ as in (c) makes A/B a polynomial, forcing q to divide p. This
 contradicts properness. For degree zero, a polynomial vanishing
 on the open set has infinitely many roots and is zero.
 
+For §5.7 Exercise 3(d) (printed p. 326, PDF 347:24–42), let H be
+the radicand. Grouping even and odd powers gives a quotient
+(A + B√H)/(U + V√H). If H is nowhere positive, √H vanishes on
+the real domain. If U² − HV² vanishes identically and the original
+denominator is nonzero, U = V√H there and one obtains the rational
+quotient (AV + BU)/(2UV). Otherwise conjugation separates a rational
+part and a rational coefficient of 1/√H. Formula (5.173) decomposes
+that coefficient.
+
+The same a occurs in both quadratics in the third family. For
+a general irreducible pole g(x) = x² + px + q, choose r with
+H(r) > 0 and set s = √(H(r)g(r)), t = s/(x − r). Then t²H(r + s/t)
+has leading coefficient H(r), and t²g(r + s/t)/g(r) is monic
+with constant H(r). Repeated polynomial division supplies the
+affine numerators for the successive powers of this new pole.
+
+The reduction cuts at r and at roots of H and of the nonzero
+conjugate product when needed. Each remaining interval has a
+fixed sign for t, so the square root introduces |t|. The theorem
+`RadicalIntegral.Reduced.integrate` recovers actual primitives from
+primitives of the three printed families, using Proposition 2 for
+the rational terms and the chain rule for each change of variables.
+
 For §5.7 Exercise 9 take rest as the initial condition, measure descent
 positively and keep density constant. At `g = 9.81` the 1,000 m drop
 takes about 25.060 s with linear drag and 23.532 s with quadratic drag.
