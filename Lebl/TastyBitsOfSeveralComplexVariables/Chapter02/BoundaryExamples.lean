@@ -460,6 +460,148 @@ theorem exercise_2_3_17_a :
     by simpa [sq_pos_iff] using (signs p hp).2.1,nonnegative p hp⟩
 abbrev QuarticGraphLeviClassification := exercise_2_3_17_a
 
+-- When the height depends on Re w, the two real tangent equations
+-- determine the vertical velocity. Keep their mixed terms in the trace.
+private lemma solveVerticalVelocity {A B H h k : ℝ} (first : A + H * h - k = 0)
+    (second : B - H * k - h = 0) :
+    (1 + H ^ 2) * h = B - H * A ∧ (1 + H ^ 2) * k = A + H * B := by
+  constructor
+  · linear_combination H * first - second
+  · linear_combination -first - H * second
+
+private lemma graphHorizontal {r : ℂ × ℂ → ℝ} {p : ℂ × ℂ} (X Y H : ℝ)
+    (derivative : ∀ v, fderiv ℝ r p v =
+      X * v.1.re + Y * v.1.im + H * v.2.re - v.2.im) :
+    (∃ v ∈ p064_l110 r p, v ≠ 0) ∧ ∀ v ∈ p064_l110 r p, v ≠ 0 → v.1 ≠ 0 := by
+  have denominator : 0 < 1 + H ^ 2 := by positivity
+  constructor
+  · let w : ℂ := ⟨(Y - H * X) / (1 + H ^ 2),(X + H * Y) / (1 + H ^ 2)⟩
+    refine ⟨(1,w),?_,by simp⟩
+    simp [p064_l110,derivative,w]
+    constructor <;> field_simp <;> ring
+  · intro v hv ne zero
+    have first := hv.1
+    have second := hv.2
+    rw [derivative] at first second
+    simp [zero] at first second
+    have solution := solveVerticalVelocity (A := 0) (B := 0) (H := H)
+      (h := v.2.re) (k := v.2.im) (by simpa using first) (by simpa [sub_eq_add_neg] using second)
+    simp [denominator.ne'] at solution
+    exact ne (Prod.ext zero (Complex.ext solution.1 solution.2))
+
+private lemma mixedTrace {A B H h k u : ℝ} (first : u * A + H * h - k = 0)
+    (second : u * B - H * k - h = 0) :
+    (1 + H ^ 2) * (A * h - B * k) = -u * H * (A ^ 2 + B ^ 2) := by
+  obtain ⟨left,right⟩ := solveVerticalVelocity first second
+  linear_combination A * left - B * right
+
+def modulusSlopeDefiner (p : ℂ × ℂ) :=
+  (p.1.re ^ 2 + p.1.im ^ 2) * p.2.re - p.2.im
+
+private lemma modulusSlopeSmooth : ContDiff ℝ ∞ modulusSlopeDefiner := by
+  exact ((((reCLM.contDiff.comp contDiff_fst).pow 2).add
+    ((imCLM.contDiff.comp contDiff_fst).pow 2)).mul
+    (reCLM.contDiff.comp contDiff_snd)).sub (imCLM.contDiff.comp contDiff_snd)
+
+private lemma modulusSlopeJet (p v : ℂ × ℂ) :
+    fderiv ℝ modulusSlopeDefiner p v =
+      2 * (p.1.re * v.1.re + p.1.im * v.1.im) * p.2.re +
+      (p.1.re ^ 2 + p.1.im ^ 2) * v.2.re - v.2.im ∧
+    p058_l58 modulusSlopeDefiner p v v =
+      2 * (v.1.re ^ 2 + v.1.im ^ 2) * p.2.re +
+      4 * (p.1.re * v.1.re + p.1.im * v.1.im) * v.2.re := by
+  let X (t : ℝ) := p.1.re + t * v.1.re
+  let Y (t : ℝ) := p.1.im + t * v.1.im
+  let U (t : ℝ) := p.2.re + t * v.2.re
+  let V (t : ℝ) := p.2.im + t * v.2.im
+  have x (t) : HasDerivAt X v.1.re t := by
+    simpa [X] using ((hasDerivAt_id' t).mul_const v.1.re).const_add p.1.re
+  have y (t) : HasDerivAt Y v.1.im t := by
+    simpa [Y] using ((hasDerivAt_id' t).mul_const v.1.im).const_add p.1.im
+  have u (t) : HasDerivAt U v.2.re t := by
+    simpa [U] using ((hasDerivAt_id' t).mul_const v.2.re).const_add p.2.re
+  have height (t) : HasDerivAt V v.2.im t := by
+    simpa [V] using ((hasDerivAt_id' t).mul_const v.2.im).const_add p.2.im
+  let S (t) := X t ^ 2 + Y t ^ 2
+  let D (t) := X t * v.1.re + Y t * v.1.im
+  have s (t) : HasDerivAt S (2 * D t) t := by
+    convert! ((x t).pow 2).add ((y t).pow 2) using 1
+    unfold D
+    norm_num
+    ring
+  have d : HasDerivAt D (v.1.re ^ 2 + v.1.im ^ 2) 0 := by
+    simpa [sq] using! ((x 0).mul_const v.1.re).add ((y 0).mul_const v.1.im)
+  let q (t) := 2 * D t * U t + S t * v.2.re - v.2.im
+  have along (t) : HasDerivAt (fun t : ℝ => modulusSlopeDefiner (p + t • v)) (q t) t := by
+    simpa [modulusSlopeDefiner,S,X,Y,U,V,q] using! ((s t).mul (u t)).sub (height t)
+  have second := ((((d.const_mul 2).mul (u 0)).add ((s 0).mul_const v.2.re))).sub_const v.2.im
+  have jet := lineJets modulusSlopeSmooth p v q along second
+  simp only [q,S,D,X,Y,U,zero_mul,add_zero] at jet
+  exact ⟨jet.1,by rw [jet.2]; ring⟩
+
+private lemma modulusSlopeSign (p v : ℂ × ℂ) (tangent : v ∈ p064_l110 modulusSlopeDefiner p) :
+    (p066_l90 modulusSlopeDefiner p v v).re =
+      (‖v.1‖ ^ 2 / (1 + (‖p.1‖ ^ 2) ^ 2)) * (p.2.re * (1 - ‖p.1‖ ^ 4)) := by
+  let H := p.1.re ^ 2 + p.1.im ^ 2
+  let A := p.1.re * v.1.re + p.1.im * v.1.im
+  let B := -p.1.re * v.1.im + p.1.im * v.1.re
+  have first := tangent.1
+  have second := tangent.2
+  rw [(modulusSlopeJet _ _).1] at first second
+  simp only [Prod.smul_fst,Prod.smul_snd,smul_eq_mul,I_mul_re,I_mul_im] at second
+  have cross := mixedTrace (A := A) (B := B) (H := H) (u := 2 * p.2.re)
+    (h := v.2.re) (k := v.2.im) (by unfold A H; linarith) (by unfold B H; linarith)
+  have length : A ^ 2 + B ^ 2 = H * (v.1.re ^ 2 + v.1.im ^ 2) := by unfold A B H; ring
+  rw [length] at cross
+  have norm (z : ℂ) : ‖z‖ ^ 2 = z.re ^ 2 + z.im ^ 2 := by
+    rw [← normSq_eq_norm_sq,normSq_apply]; ring
+  rw [p068_l03,(modulusSlopeJet _ _).2,(modulusSlopeJet _ _).2,
+    show (4 : ℕ) = 2 * 2 by rfl,pow_mul,norm,norm]
+  simp only [Prod.smul_fst,Prod.smul_snd,smul_eq_mul,I_mul_re,I_mul_im]
+  rw [div_mul_eq_mul_div]
+  apply (eq_div_iff (by positivity : 1 + (p.1.re ^ 2 + p.1.im ^ 2) ^ 2 ≠ 0)).mpr
+  unfold A B H at cross
+  linear_combination cross
+
+theorem exercise_2_3_17_b :
+    let U := {p : ℂ × ℂ | ‖p.1‖ ^ 2 * p.2.re < p.2.im}
+    p054_l25 U ∧ (∀ p, p ∈ frontier U ↔ p.2.im = ‖p.1‖ ^ 2 * p.2.re) ∧
+    (∀ p ∈ frontier U, graphLeviSigns U p (p.2.re * (1 - ‖p.1‖ ^ 4))) ∧
+    ¬ p066_l69 false U := by
+  let r := modulusSlopeDefiner
+  have equation (p : ℂ × ℂ) : r p = ‖p.1‖ ^ 2 * p.2.re - p.2.im := by
+    rw [← normSq_eq_norm_sq,normSq_apply]
+    unfold r modulusSlopeDefiner
+    ring
+  have region : {p : ℂ × ℂ | ‖p.1‖ ^ 2 * p.2.re < p.2.im} = negativeRegion r := by
+    ext p
+    simp [negativeRegion,equation]
+  have reg (p) (_ : r p = 0) : fderiv ℝ r p ≠ 0 := by
+    intro zero
+    have vertical := (modulusSlopeJet p (0,I)).1
+    change fderiv ℝ r p (0,I) = _ at vertical
+    simp [zero] at vertical
+  obtain ⟨sm,graph⟩ := regular (r := r) modulusSlopeSmooth reg
+  have signs (p) (hp : p ∈ frontier (negativeRegion r)) :
+      graphLeviSigns (negativeRegion r) p (p.2.re * (1 - ‖p.1‖ ^ 4)) := by
+    have horizontal := graphHorizontal (r := r) (p := p)
+      (2 * p.1.re * p.2.re) (2 * p.1.im * p.2.re) (p.1.re ^ 2 + p.1.im ^ 2)
+      (by intro v; rw [(modulusSlopeJet _ _).1]; ring)
+    apply graphSignTest modulusSlopeSmooth reg ((graph p).1.mp hp) _ horizontal.1
+    intro v tangent ne
+    have nz := horizontal.2 v tangent ne
+    exact ⟨_,by positivity,modulusSlopeSign p v tangent⟩
+  dsimp only
+  rw [region]
+  refine ⟨sm,?_,signs,?_⟩
+  · intro p
+    rw [(graph p).1,equation,sub_eq_zero,eq_comm]
+  intro global
+  have counter : ((0,-1) : ℂ × ℂ) ∈ frontier (negativeRegion r) :=
+    (graph _).1.mpr (by simp [r,modulusSlopeDefiner])
+  exact ((signs _ counter).2.2.mpr (by norm_num)) (global.2.2.2 _ counter)
+abbrev ModulusSlopeLeviClassification := exercise_2_3_17_b
+
 end ComplexGraphs
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
