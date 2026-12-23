@@ -40,3 +40,6 @@ import Tao.Analysis2.Chapter03.UniformDerivatives
 import Tao.Analysis2.Chapter03.DerivativeComparison
 import Tao.Analysis2.Chapter03.DerivativeMeanValue
 import Tao.Analysis2.Chapter03.DerivativeSeries
+import Tao.Analysis2.Chapter03.WeierstrassWaves
+import Tao.Analysis2.Chapter03.CosineOscillation
+import Tao.Analysis2.Chapter03.NowhereDifferentiable

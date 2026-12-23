@@ -499,3 +499,16 @@ Exercise 3.7.2 uses the chord estimate from the mean value theorem.
 A pointwise bound on derivative differences is meaningful without
 bounded individual derivatives and follows whenever their uniform
 distance is defined and satisfies the bound in the hint.
+
+## Example 3.7.4 and Exercise 4.7.10
+
+The cosine terms are (1/4)ⁿ cos(32ⁿπx), with indices starting at one.
+The proof follows the exercise cited by Example 3.7.4. The M-test
+uses exact sup norms, and the cosine estimate follows from the mean
+value theorem. At consecutive grid points of spacing 32⁻ᵐ, all
+differences above level m vanish by periodicity. The finite geometric
+estimate for levels below m and the jump at m give the lower bound
+for the full series. A hypothetical slope at any point would bound
+both increments to its two grid neighbors, contrary to that estimate.
+The derivative norm series fails absolute convergence on every
+nondegenerate segment, explaining why Corollary 3.7.3 does not apply.
