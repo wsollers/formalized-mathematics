@@ -537,6 +537,15 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   mapping normalizes an existing proper simply connected source.
   Neither constructs a cover of an arbitrary domain.
 
+- In the footnote on p. 229 the topological cover uses
+  `Path.Homotopic.Quotient` with both endpoints fixed. A neighborhood
+  for the semilocal condition only requires its based loops to contract
+  in the ambient space. Openness in the total space means that one may
+  append every path in some small neighborhood of the endpoint.
+  The fundamental group acts by prepending a reversed loop because
+  multiplication uses composition order. The covering projection
+  forgets the path class and retains the endpoint.
+
 ## Appendix A
 
 - Appendix A has its own numbering, source spans and exercise order.

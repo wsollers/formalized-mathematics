@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 240 modules and the book aggregate is
+The build target for all 241 modules and the book aggregate is
 `lake build Lebl.GuideToCultivatingComplexAnalysis`. The [issue register](coverage/issues.json)
 tracks statements that remain unresolved as printed. The notes below
 describe the original source inventory.
@@ -26,11 +26,11 @@ results of proof checking.
 | Chapter 7, Harmonic Functions | 165–194 | 65 | 197 | 13 | 5 | 215 |
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
-| Chapter 10, Analytic Continuation | 220–230 | 23 | 93 | 9 | 5 | 107 |
+| Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
 | Appendix A, Metric Spaces | 231–265 | 79 | 42 | 245 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1766 | 503 | 44 | 2313 |
+| Cumulative | 6–294 | 607 | 1767 | 503 | 43 | 2313 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -272,14 +272,24 @@ function elements along paths, monodromy and holomorphic covers. All
 (9 and 17), separating 10.1.6(a–d). The derivative-bound hints are
 recorded separately.
 
-Five items remain open. A returning endpoint obstructs the suggested
+Four items remain open. A returning endpoint obstructs the suggested
 passage from a regular injective analytic parametrization to a single
 univalent chart; the counterexample has a separate draft. The general
 existence of a universal covering domain, its plane-or-disc form and
 the disc case for targets omitting two values need a construction.
 Normalization given an existing cover, uniqueness, and the explicit
-examples are separate from existence. The general topological aside
-also remains open.
+examples are separate from existence.
+
+The footnote on page 229 (`p229_l51`) now has a supplied topological
+proof. Lebl leaves “reasonably nice” unspecified. We use the standard
+conditions of path connectedness, local path connectedness and
+semilocal simple connectedness. Take endpoint-fixed path classes from
+a base point. A small open set allows paths to be extended inside it,
+and sheets over such a set are separated by the small-loop condition.
+Following the initial subpaths of a path proves path connectedness.
+A lifted path remembers its projected class through its two endpoints,
+giving simple connectedness. The construction supplies no holomorphic
+coordinate or plane realization for the total space.
 
 Appendix A covers §§A.1–A.5: distances, topology, convergence,
 completeness and compactness, and continuous functions. The 79 exercise
@@ -317,9 +327,9 @@ sequence limit draft relates positive indices to the shift used in
 Appendix A. There are no exercises or open records in this appendix.
 
 **Book coverage:** All 607 source exercise headings match the manifest.
-Their 771 exercise records comprise 577 implemented, 179 referenced
-and 15 open. Those 15 affect distinct headings, leaving 592 headings
-with no open exercise part. The remaining 32 open records concern other items,
+Their 771 exercise records comprise 579 implemented, 179 referenced
+and 13 open. Those 13 affect distinct headings, leaving 594 headings
+with no open exercise part. The remaining 30 open records concern other items,
 including the boundary and covering results and the global inverse
 questions described above. Corrections do not close the original items.
 
