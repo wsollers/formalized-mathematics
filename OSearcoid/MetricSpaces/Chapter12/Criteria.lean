@@ -165,7 +165,8 @@ abbrev CompactSpaceByStrictSubsequenceExtraction := @theorem_12_1_3_vi
 theorem p223_l17 (descending : descendingTest X) (sequence : ℕ → X) :
     ∃ z, subsequenceLimit sequence z := by
   obtain ⟨z, common⟩ := descending (fun n => closure (SequenceTail sequence n))
-    (fun n => ⟨sequence n, subset_closure ⟨n, le_rfl, rfl⟩⟩) (fun _ => isClosed_closure)
+    (fun n => ⟨sequence n, subset_closure (mem_image_of_mem sequence (mem_Ici.mpr (le_refl n)))⟩)
+    (fun _ => isClosed_closure)
     (fun n => closure_mono (image_mono (Ici_subset_Ici.mpr (Nat.le_succ n))))
   exact ⟨z, theorem_6_7_2_iii.mpr (mem_iInter.mp common)⟩
 abbrev DescendingIntersectionAppliedToTailClosures := @p223_l17
