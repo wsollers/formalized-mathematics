@@ -112,7 +112,7 @@ and corrected draft in [the inventory](coverage/manifest.json):
 
 Inspected the 17 rendered pages. Locators use text-layer lines, including
 the extracted body rather than detached problem labels on multi-column
-pages. The 19 modules are **uncompiled, unverified Lean drafts**. The
+pages. The 20 modules include a pending four-point count. The
 inventory covers 98 numbered problems (46 ordinary, 39 in the 100 series
 and 13 in the 200 series), with 150 implemented and two open records of
 kind `problem`. Definitions, hints, refutations and repairs are separate.
@@ -128,9 +128,11 @@ kind `problem`. Definitions, hints, refutations and repairs are separate.
 
 Eight items remain open:
 
-- The note to §2.1 Problem 201 gives four further labeled counts for
-  four through seven points. These need certified enumeration beyond
-  the small cases in Problems 201 and 202.
+- The note to §2.1 Problem 201 (printed p. 12, PDF 32:25–26) gives
+  355 labeled topologies on four points (`p032_l25_four`). The new
+  supplied proof splits each family at a fixed point and counts the
+  compatible pairs of halves. It remains open pending the full CI run.
+  The counts on five through seven points still need proofs.
 - §2.4 Example 1 distinguishes the two integer metrics from their common
   topology; the literal identification is false.
 - §2.5 Example 1 needs a nonempty set for real infimum distance. The

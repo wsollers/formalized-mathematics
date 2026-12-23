@@ -67,7 +67,13 @@ aliases do not count as extra source items.
   is bijective, and the finite union/intersection test is equivalent to
   the family axioms. Complement stability expresses equality of the
   open and closed families. Numerical proofs through three points use
-  `decide`; they have not been evaluated.
+  `decide`. For the note to §2.1 Problem 201 (printed p. 12, PDF 32,
+  lines 25–26), `p032_l25_four` splits a family into opens containing a
+  fixed point and opens omitting it. Each half is closed under binary
+  unions and intersections. In a mixed pair the union must belong to the
+  first half and the intersection to the second. `Finset.card_bij'`
+  identifies the resulting count with `TopologyCount 4` before the
+  kernel checks the finite enumeration.
 - Wilansky's **semimetric** is a nonnegative symmetric real function
   satisfying the triangle inequality and vanishing on the diagonal.
   Distinct points may have distance zero. The unbundled predicate
