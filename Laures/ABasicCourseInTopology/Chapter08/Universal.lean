@@ -69,11 +69,14 @@ theorem p184_l34 [ConnectedSpace B] (semilocal : Semilocal B) (b : B) :
   have transportFormula (g : FundamentalGroup B c) : pathCover.covering.monodromy g (identifyFiber u) = identifyFiber (u ≫ g) :=
     (ConcreteCategory.congr_hom ((p180_l16 pathSystem semilocal).hom.naturality
       (X := ⟨c⟩) (Y := ⟨c⟩) g) u).symm
-  refine ⟨FundamentalGroup.fromArrow (inv u ≫ v),?_,fun g transportEquation => ?_⟩
-  · rw [transportFormula]; change identifyFiber (u ≫ inv u ≫ v) = identifyFiber v; simp
-  rw [transportFormula] at transportEquation
+  let connectingLoop := FundamentalGroup.fromArrow (inv u ≫ v)
+  refine ⟨connectingLoop,?_,fun g transportEquation => ?_⟩
+  · refine (transportFormula connectingLoop).trans ?_
+    change identifyFiber (u ≫ inv u ≫ v) = identifyFiber v
+    simp
+  have sameEndpoint := (transportFormula g).symm.trans transportEquation
   apply (cancel_epi u).mp
-  exact (identifyFiber.injective transportEquation).trans (by simp [FundamentalGroup.fromArrow])
+  exact (identifyFiber.injective sameEndpoint).trans (by simp [connectingLoop,FundamentalGroup.fromArrow])
 abbrev UniversalFromPaths := @p184_l34
 
 theorem example_8_5_4_simply [SimplyConnectedSpace B] [ConnectedSpace X]
