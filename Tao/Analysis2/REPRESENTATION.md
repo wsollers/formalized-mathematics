@@ -100,3 +100,17 @@ locally. Proposition 1.2.10 chooses points at distance less than 1/(n+1)
 to give a natural sequence whose required tail starts at one. The closed-set
 criterion retains the arbitrary starting index. The finite and arbitrary
 families in Proposition 1.2.15(f,g) include empty families.
+
+## Relative topology
+
+For §1.3 the sets Y and E are both represented in the ambient space.
+`RelativelyOpen d Y E` and `RelativelyClosed d Y E` include E ⊆ Y and
+test the preimage under the subtype inclusion with the restricted metric.
+The forward part of Proposition 1.3.4(a) selects a radius for each x ∈ E
+and takes the union of the corresponding ambient balls. This also covers
+E = ∅. Part (b) uses relative and ambient complements.
+
+`AxisIsometry` witnesses the claimed isometry by a bijection preserving
+the actual Euclidean distance on the subspace. The point (0,r/2) witnesses
+failure of any positive planar ball to fit inside the segment in Example
+1.3.1. Example 1.3.2 uses the ambient closed ray [0,∞).

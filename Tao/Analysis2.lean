@@ -3,3 +3,4 @@ import Tao.Analysis2.Chapter01.SummableSequences
 import Tao.Analysis2.Chapter01.ShortestPaths
 import Tao.Analysis2.Chapter01.GreatCircle
 import Tao.Analysis2.Chapter01.OpenClosed
+import Tao.Analysis2.Chapter01.RelativeTopology
