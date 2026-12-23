@@ -376,6 +376,99 @@ theorem exercise_2_4_6 {a : ℂ} {r : ℝ} (positive : 0 < r)
     exact radialPoissonIntegral (b ∘ scale) unit radial
 abbrev DiscDirichlet := @exercise_2_4_6
 
+section MeanValue
+
+open scoped ComplexConjugate
+
+-- The continuous comparison argument in the hint to Exercise 2.4.8.
+-- A positive interior excess survives a small quadratic perturbation.
+-- At its maximum, a circle average then gives a strict contradiction.
+private lemma compareContinuousMeans {a : ℂ} {r : ℝ} {f g : ℂ → ℝ}
+    (cf : ContinuousOn f (closedBall a r)) (cg : ContinuousOn g (closedBall a r))
+    (lower : ∀ z ρ, 0 < ρ → closedBall z ρ ⊆ ball a r → f z ≤ Real.circleAverage f z ρ)
+    (upper : ∀ z ρ, 0 < ρ → closedBall z ρ ⊆ ball a r → Real.circleAverage g z ρ ≤ g z)
+    (boundary : ∀ z ∈ sphere a r, f z ≤ g z) : ∀ z ∈ ball a r, f z ≤ g z := by
+  intro p hp
+  by_contra! excess
+  let t := (f p - g p) / (r^2 + 1)
+  have positive : 0 < t := div_pos (sub_pos.mpr excess) (by positivity)
+  let perturbed := fun z => f z - g z + t * ‖z-a‖^2
+  have continuous : ContinuousOn perturbed (closedBall a r) :=
+    (cf.sub cg).add (by fun_prop)
+  obtain ⟨x,hx,maximum⟩ := (isCompact_closedBall a r).exists_isMaxOn
+    ⟨p,ball_subset_closedBall hp⟩ continuous
+  have interior : x ∈ ball a r := by
+    rcases (mem_closedBall.mp hx).eq_or_lt with edge | inside
+    · have small : t * r^2 < f p - g p := calc
+        _ < t * (r^2 + 1) := mul_lt_mul_of_pos_left (by linarith) positive
+        _ = _ := div_mul_cancel₀ _ (by positivity)
+      have atMax : perturbed p ≤ perturbed x := maximum (ball_subset_closedBall hp)
+      unfold perturbed at atMax
+      rw [← dist_eq_norm,← dist_eq_norm,edge] at atMax
+      linarith [boundary x (mem_sphere.mpr edge),mul_nonneg positive.le (sq_nonneg (dist p a))]
+    · exact mem_ball.mpr inside
+  obtain ⟨ρ,radius,subset⟩ := Metric.nhds_basis_closedBall.mem_iff.mp
+    (isOpen_ball.mem_nhds interior)
+  let affine := fun y : ℂ => f x - g x - t * (ρ^2 + 2 * (conj (x-a) * (y-x)).re)
+  have harmonic : HarmonicOnNhd affine univ := by
+    have analytic : Differentiable ℂ (fun y => conj (x-a) * (y-x)) := by fun_prop
+    have realPart : HarmonicOnNhd (fun y => (conj (x-a) * (y-x)).re) univ :=
+      (Chapter00.p010_l16 isOpen_univ analytic.differentiableOn).1
+    exact (harmonicOnNhd_const (f x - g x)).sub (((harmonicOnNhd_const (ρ^2)).add
+      (realPart.const_smul (c := 2))).const_smul (c := t))
+  have circle : sphere x ρ ⊆ closedBall a r :=
+    sphere_subset_closedBall.trans (subset.trans ball_subset_closedBall)
+  have majorant (y : ℂ) (hy : y ∈ sphere x ρ) : f y ≤ g y + affine y := by
+    have bound : perturbed y ≤ perturbed x := maximum (circle hy)
+    have identity : ‖y-a‖^2 = ‖x-a‖^2 + (ρ^2 + 2 * (conj (x-a) * (y-x)).re) := by
+      rw [← mem_sphere.mp hy,dist_eq_norm,← normSq_eq_norm_sq,
+        ← normSq_eq_norm_sq,← normSq_eq_norm_sq]
+      simp only [normSq_apply,sub_re,sub_im,mul_re,conj_re,conj_im]
+      ring
+    unfold perturbed at bound
+    rw [identity] at bound
+    unfold affine
+    linarith
+  have first := (cg.mono circle).circleIntegrable radius.le
+  have second := (harmonic.continuousOn.mono (subset_univ (sphere x ρ))).circleIntegrable radius.le
+  have compare := Real.circleAverage_mono ((cf.mono circle).circleIntegrable radius.le)
+    (first.add second) (by rw [abs_of_pos radius]; exact majorant)
+  rw [Real.circleAverage_add first second,
+    ← proposition_2_4_3_i_forward harmonic radius (subset_univ _)] at compare
+  simp only [affine,sub_self,mul_zero,zero_re,add_zero] at compare
+  linarith [lower x ρ radius subset,upper x ρ radius subset,mul_pos positive (sq_pos_of_pos radius)]
+
+theorem proposition_2_4_3_i {U : Set ℂ} {f : ℂ → ℝ}
+    (opened : IsOpen U) (continuous : ContinuousOn f U) :
+    HarmonicOnNhd f U ↔ ∀ a r, 0 < r → closedBall a r ⊆ U → f a = Real.circleAverage f a r := by
+  refine ⟨fun harmonic _ _ => proposition_2_4_3_i_forward harmonic,?_⟩
+  intro means p hp
+  obtain ⟨r,radius,subset⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (opened.mem_nhds hp)
+  let g := discPoisson p r f
+  have solution : p079_l27 (ball p r) f g :=
+    (exercise_2_4_6 radius (continuous.mono (sphere_subset_closedBall.trans subset))).1
+  obtain ⟨harmonic,closed,trace⟩ := solution
+  rw [closure_ball _ radius.ne'] at closed
+  rw [frontier_ball _ radius.ne'] at trace
+  have same (z : ℂ) (ρ : ℝ) (positive : 0 < ρ) (inside : closedBall z ρ ⊆ ball p r) :
+      f z = Real.circleAverage f z ρ :=
+    means z ρ positive (inside.trans (ball_subset_closedBall.trans subset))
+  have equal : f =ᶠ[𝓝 p] g := by
+    filter_upwards [ball_mem_nhds p radius] with z hz
+    exact le_antisymm
+      (compareContinuousMeans (continuous.mono subset) closed
+        (fun x ρ h s => (same x ρ h s).le)
+        (fun _ _ h s => (proposition_2_4_3_i_forward harmonic h s).ge)
+        (fun _ h => (trace h).ge) z hz)
+      (compareContinuousMeans closed (continuous.mono subset)
+        (fun _ _ h s => (proposition_2_4_3_i_forward harmonic h s).le)
+        (fun x ρ h s => (same x ρ h s).ge)
+        (fun _ h => (trace h).le) z hz)
+  exact (harmonicAt_congr_nhds equal).mpr (harmonic p (mem_ball_self radius))
+abbrev HarmonicIffCircleMean := @proposition_2_4_3_i
+
+end MeanValue
+
 theorem exercise_2_4_13 {a : ℂ} {r ε : ℝ} {u : ℂ → ℝ}
     (hr : 0 < r) (he : 0 < ε) (hu : HarmonicOnNhd u (ball a r))
     (c : ContinuousOn u (closedBall a r)) :

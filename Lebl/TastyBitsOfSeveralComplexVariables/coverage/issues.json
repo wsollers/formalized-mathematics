@@ -52,7 +52,6 @@
     {"id":"exercise_2_3_23","pdf":[78,78],"lines":[12,13],"issue":"Missing local complex leaves or a substitute tangency argument for a smooth, not necessarily analytic, hypersurface."},
     {"id":"exercise_2_3_24","pdf":[78,78],"lines":[14,16],"issue":"False in complex dimension one: the nonempty unit disc has zero complex tangent spaces. Empty opens also require exclusion. A farthest-point proof needs nonemptiness and dimension at least two."},
     {"id":"p080_l52","pdf":[80,80],"lines":[52,53],"issue":"A real spherical Poisson formula and its boundary limit remain outside the planar argument."},
-    {"id":"proposition_2_4_3_i","pdf":[81,81],"lines":[3,13],"issue":"The converse still needs a harmonic replacement on each disc and uniqueness for continuous mean-value functions."},
     {"id":"proposition_2_4_3_ii","pdf":[81,81],"lines":[14,27],"issue":"A Lebesgue extended mean, continuous approximation from above on the boundary, and the converse comparison argument have not been assembled."},
     {"id":"exercise_2_4_8","pdf":[81,81],"lines":[28,33],"issue":"The mean-value converse and the extended submean comparison, including approximation of boundary values, are unresolved."},
     {"id":"proposition_2_4_5","pdf":[82,82],"lines":[6,10],"issue":"The proof with local comparison does not establish that the weaker point-centered integral hypotheses suffice."},
