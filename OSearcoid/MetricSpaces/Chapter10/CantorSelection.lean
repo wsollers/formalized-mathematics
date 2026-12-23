@@ -9,9 +9,11 @@ theorem p196_l26 {y : ℝ} (member : y ∈ cantorSet) (n k : ℕ) (digit : k % 3
   induction n generalizing y k with
   | zero =>
     rintro ⟨lower,upper⟩
+    norm_num at lower upper
     have small : k < 3 := by
-      have : (k : ℝ) < 3 := by linarith [(cantorSet_subset_unitInterval member).2]
-      exact_mod_cast this
+      have unitBound : y ≤ 1 := (cantorSet_subset_unitInterval member).2
+      have gridBound : (k : ℝ) < 3 := by linarith
+      exact_mod_cast gridBound
     have : k = 1 := by omega
     subst k
     rcases splitGap member with low | high <;> norm_num at lower upper <;> linarith
