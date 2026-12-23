@@ -36,7 +36,8 @@ abbrev ClosureInclusionSuffices := @lemma_4_2_1_a
 theorem lemma_4_2_1_b (failure : ¬ ContinuousAt f x) :
     ∃ S, x ∉ S ∧ x ∈ closure S ∧ f x ∉ closure (f '' S) := by
   change ¬ ∀ ⦃U : Set Y⦄, U ∈ 𝓝 (f x) → f ⁻¹' U ∈ 𝓝 x at failure
-  obtain ⟨U,near,missing⟩ := not_forall.mp failure |>.imp fun _ => not_imp_iff_and_not.mp
+  push Not at failure
+  obtain ⟨U,near,missing⟩ := failure
   refine ⟨(f ⁻¹' U)ᶜ,fun outside => outside (mem_of_mem_nhds near),?_,?_⟩
   · apply mem_closure_iff_nhds.2
     intro N around
@@ -90,9 +91,16 @@ abbrev ContinuityAsUnpuncturedLimit := @p073_l38
 
 theorem problem_4_2_6 : ContinuousAt f x ↔ ∀ (B : Set (Set X)) (base : IsFilterBase B),
     BaseLimit base x → BaseLimit (problem_3_2_5_a f base) (f x) := by
-  simp only [BaseLimit,p052_l53,imageBaseFilter]
-  refine ⟨fun continuous _ _ limit => continuous.mono_left limit,fun preserves => ?_⟩
-  simpa only [originalBase] using preserves _ (p052_l50 (𝓝 x)) (originalBase (𝓝 x)).le
+  constructor
+  · intro continuous B base limit
+    change BaseFilter (problem_3_2_5_a f base) ≤ 𝓝 (f x)
+    rw [imageBaseFilter f base]
+    exact continuous.mono_left limit
+  · intro preserves
+    have mapped := preserves _ (p052_l50 (𝓝 x)) (originalBase (𝓝 x)).le
+    change BaseFilter (problem_3_2_5_a f (p052_l50 (𝓝 x))) ≤ 𝓝 (f x) at mapped
+    rw [imageBaseFilter f (p052_l50 (𝓝 x)),originalBase] at mapped
+    exact mapped
 abbrev ContinuityByFilterBases := @problem_4_2_6
 
 theorem problem_4_2_33 : ContinuousAt f x ↔
@@ -129,12 +137,13 @@ abbrev ContinuousComposition := @theorem_4_2_7
 
 theorem problem_4_2_1 {t t' : TopologicalSpace X} {s s' : TopologicalSpace Y}
     (continuous : Continuous[t,s] f) (finer : t' ≤ t) (coarser : s ≤ s') : Continuous[t',s'] f :=
-  ⟨fun U opened => finer _ (continuous.isOpen_preimage U (coarser _ opened))⟩
+  continuous_def.2 fun U opened => finer _ (continuous_def.1 continuous U (coarser _ opened))
 abbrev RefineSourceCoarsenTarget := @problem_4_2_1
-theorem problem_4_2_2_a (f : X → Y) : Continuous[⊥,inferInstance] f := ⟨fun _ _ => trivial⟩
+theorem problem_4_2_2_a (f : X → Y) : Continuous[⊥,inferInstance] f :=
+  continuous_def.2 fun _ _ => trivial
 abbrev DiscreteSourceContinuous := @problem_4_2_2_a
 theorem problem_4_2_2_b (f : X → Y) : Continuous[inferInstance,⊤] f := by
-  constructor
+  apply continuous_def.2
   intro U opened
   rcases (TopologicalSpace.isOpen_top_iff U).1 opened with rfl | rfl <;> simp
 abbrev IndiscreteTargetContinuous := @problem_4_2_2_b
