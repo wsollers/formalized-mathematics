@@ -5,6 +5,7 @@ open Chapter06 Chapter07 Set
 noncomputable section
 
 variable {V W U X Y Z : Type} {K : Supports V X} {L : Supports W Y} {M : Supports U Z}
+  [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 
 abbrev H (K : Supports V X) (j : ℕ) := ((simplices K).window j).H
 
@@ -33,8 +34,7 @@ lemma vertex_action {g : V → W} (h : OnFaces K L g) (j : ℕ) :
     ((simplices K).window j).b).mkQ_surjective z
   rfl
 
-variable [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
-  {f : X → Y} {g h : V → W}
+variable {f : X → Y} {g h : V → W}
 
 def between (p : Approximates K L f g) (q : Approximates K L f h) : Carrier K L where
   holds s t := t ⊆ g '' s ∪ h '' s
@@ -70,13 +70,13 @@ theorem theorem_8_16_chains (p : Approximates K L f g) (q : Approximates K L f h
     change push g (word t) ∈ _
     rw [pushWord]
     refine inBlock (t := t.map g) (n := t.length) (by simp) ?_
-    rw [lettersMap]
+    rw [Frame.lettersMap]
     exact subset_union_left
   · intro t _
     change push h (word t) ∈ _
     rw [pushWord]
     refine inBlock (t := t.map h) (n := t.length) (by simp) ?_
-    rw [lettersMap]
+    rw [Frame.lettersMap]
     exact subset_union_right
 abbrev ApproximantCylinderOnChains := @theorem_8_16_chains
 

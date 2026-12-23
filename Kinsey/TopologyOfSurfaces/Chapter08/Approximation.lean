@@ -31,10 +31,11 @@ abbrev GeometricMeshLimit := p184_l16
 
 lemma standardPoint (K : Frame X) (x : X) :
     point (K := K) (fun i => K.w (K.support.vertex i)) x = K.w x := by
+  classical
   funext j
   have h (i : K.V) : K.w (K.support.vertex i) j = if j = i then 1 else 0 :=
     K.delta (K.singleton i).choose_spec j
-  simp [point,Finset.sum_apply,h]
+  simp [point,Finset.sum_apply,h,mul_ite]
 
 theorem p184_l17 [CompactSpace X] (K : Frame X) {I : Type} (c : I → Set X)
     (hc : ∀ i, IsOpen (c i)) (cover : ∀ x, ∃ i, x ∈ c i) :

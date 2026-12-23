@@ -100,7 +100,7 @@ def triangleRim : Frame Rim where
   nn x := x.property.1
   total x := x.property.2.1
   used i := by
-    refine ⟨⟨fun j => if j = i then 1 else 0,by intro j; split <;> norm_num,
+    refine ⟨⟨fun j => if j = i then 1 else 0,by intro j; by_cases h : j = i <;> simp [h],
       by simp,?_⟩,by simp⟩
     obtain ⟨j,hj⟩ := exists_ne i
     exact ⟨j,if_neg hj⟩
@@ -113,7 +113,10 @@ lemma oldAtNew {X : Type} [TopologicalSpace X] {K : Frame X} (s : K.Tile) :
     K.active (K.sd.support.vertex s) = s.val := by
   let y := K.sd.support.vertex s
   have hy : K.sd.active y = {s} := (K.sd.singleton s).choose_spec
-  refine Finset.Subset.antisymm ?_ (oldFace (K := K) (x := y) (s := s) (by simp [hy]))
+  have activeAtVertex : s ∈ K.sd.active y := by
+    rw [hy]
+    exact Finset.mem_singleton_self s
+  refine Finset.Subset.antisymm ?_ (oldFace (K := K) (x := y) (s := s) activeAtVertex)
   intro j hj
   obtain ⟨r,hr,he,hc⟩ := reaches ((K.mem_active _ _).mp hj)
   have hr' : r ∈ K.sd.active y := (in_sd _ _).mpr ((gap_pos _ _).mpr (by rwa [he]))
@@ -121,33 +124,45 @@ lemma oldAtNew {X : Type} [TopologicalSpace X] {K : Frame X} (s : K.Tile) :
   exact e ▸ (hr j).mpr le_rfl
 
 def midTile (i j : Fin 3) (h : i ≠ j) : triangleRim.Tile := by
-  refine ⟨{i,j},?_⟩
-  let a := fun v => if v ∈ ({i,j} : Finset (Fin 3)) then (1/2 : ℝ) else 0
+  let endpoints : Finset (Fin 3) := {i,j}
+  refine ⟨endpoints,?_⟩
+  let a := fun v => if v ∈ endpoints then (1/2 : ℝ) else 0
   have hn : ∃ v : Fin 3, v ≠ i ∧ v ≠ j := by
     fin_cases i <;> fin_cases j <;> decide
   obtain ⟨v,hv,hw⟩ := hn
   let x : Rim := ⟨a,by intro k; unfold a; split <;> norm_num,
-    by unfold a; rw [mass]; norm_num [h],v,by simp [a,hv,hw]⟩
-  refine ⟨x,?_⟩
-  ext k
-  rw [mem_active]
-  change 0 < a k ↔ _
-  by_cases hk : k ∈ ({i,j} : Finset (Fin 3)) <;> norm_num [a,hk]
+    by unfold a; rw [mass]; norm_num [endpoints,h],v,by simp [a,endpoints,hv,hw]⟩
+  have positiveAt (k : Fin 3) : 0 < a k ↔ k ∈ endpoints := by
+    by_cases hk : k ∈ endpoints <;> norm_num [a,hk]
+  exact ⟨x,Finset.ext fun k => (triangleRim.mem_active x k).trans (positiveAt k)⟩
+
+private lemma weightAtNew {X : Type} [TopologicalSpace X] {K : Frame X}
+    (s : K.Tile) (k : K.V) :
+    K.w (K.sd.support.vertex s) k = if k ∈ s.val then 1 / (s.val.card : ℝ) else 0 := by
+  let x := K.sd.support.vertex s
+  have he : K.sd.active x = {s} := (K.sd.singleton s).choose_spec
+  change K.w x k = _
+  rw [← recover x k,Finset.sum_eq_single_of_mem s (Finset.mem_univ _) _]
+  · have atVertex : K.weights x s = 1 := (K.sd.delta he s).trans (if_pos rfl)
+    rw [share,atVertex]
+  · intro r _ hr
+    have offVertex : K.weights x r = 0 := (K.sd.delta he r).trans (if_neg hr)
+    simp [share,offVertex]
 
 theorem figure_8_6 (i j : Fin 3) (h : i ≠ j) (k : Fin 3) :
     (triangleRim.sd.support.vertex (midTile i j h)).val k =
       if k = i ∨ k = j then 1/2 else 0 := by
   let s := midTile i j h
-  let x := triangleRim.sd.support.vertex s
-  have he : triangleRim.sd.active x = {s} := (triangleRim.sd.singleton s).choose_spec
-  have d (r : triangleRim.Tile) : triangleRim.weights x r = if r = s then 1 else 0 :=
-    triangleRim.sd.delta he r
-  change triangleRim.w x k = _
-  rw [← recover x k,Finset.sum_eq_single_of_mem s (Finset.mem_univ _) _]
-  · have e : s.val = {i,j} := rfl
-    norm_num [share,d,e,h]
-  · intro r _ hr
-    simp [share,d,hr]
+  have size : s.val.card = 2 := by
+    change ({i,j} : Finset (Fin 3)).card = 2
+    simp [h]
+  have member : k ∈ s.val ↔ k = i ∨ k = j := by
+    change k ∈ ({i,j} : Finset (Fin 3)) ↔ _
+    simp
+  refine (weightAtNew (K := triangleRim) s k).trans ?_
+  by_cases hk : k = i ∨ k = j
+  · rw [if_pos (member.mpr hk),if_pos hk,size] <;> norm_num
+  · rw [if_neg (mt member.mp hk),if_neg hk]
 abbrev HexagonBendsAtAllMidpoints := figure_8_6
 
 theorem p183_l03 (i : Fin 3) :
@@ -166,14 +181,16 @@ abbrev OriginalStarReachesBeyondFirstHalf := p183_l03
 theorem p183_l06 :
     ¬ ∃ g, Approximates triangleRim.support triangleRim.sd.support id g := by
   rintro ⟨g,p⟩
-  have forced (s : triangleRim.Tile) (hs : (0 : Fin 3) ∈ s.val) : g 0 = s := by
-    have h : g 0 ∈ triangleRim.sd.support.face (triangleRim.sd.support.vertex s) :=
-      p.2.2 0 ⟨_,show (0 : Fin 3) ∈ triangleRim.active (triangleRim.sd.support.vertex s) by
+  have forced (s : triangleRim.Tile) (hs : (0 : Fin 3) ∈ s.val) : g (0 : Fin 3) = s := by
+    have h : g (0 : Fin 3) ∈ triangleRim.sd.support.face (triangleRim.sd.support.vertex s) :=
+      p.2.2 (0 : Fin 3) ⟨_,show (0 : Fin 3) ∈ triangleRim.active (triangleRim.sd.support.vertex s) by
         rwa [oldAtNew],rfl⟩
     rwa [triangleRim.sd.support.point,mem_singleton_iff] at h
-  have e := (forced (triangleRim.seed 0) (Finset.mem_singleton_self _)).symm.trans
-    (forced (midTile 0 1 (by decide)) (Finset.mem_insert_self _ _))
-  exact (by decide : ({0} : Finset (Fin 3)) ≠ {0,1}) (congrArg Subtype.val e)
+  have edgeMember : (0 : Fin 3) ∈ ({0,1} : Finset (Fin 3)) := by decide
+  have e := (forced (triangleRim.seed (0 : Fin 3)) (Finset.mem_singleton_self (0 : Fin 3))).symm.trans
+    (forced (midTile 0 1 (by decide)) edgeMember)
+  have sameVertices := congrArg Subtype.val e
+  exact (by decide : ({0} : Finset (Fin 3)) ≠ {0,1}) sameVertices
 abbrev NoCoarseHexagonApproximation := p183_l06
 
 theorem p183_l03_not_simplicial :
