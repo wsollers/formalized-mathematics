@@ -2688,4 +2688,21 @@ theorem exercise_2_4_31
   exact p.differentiableAt (u.mem_nhds (by simpa [D] using hx))
 abbrev RadoReduction := @exercise_2_4_31
 
+-- The disc proof applies around every point, including a zero with
+-- a neighborhood on which the function vanishes identically.
+lemma planarRado {D : Set ℂ} {g : ℂ → ℂ} (opened : IsOpen D) (cont : ContinuousOn g D)
+    (hol : DifferentiableOn ℂ g {z ∈ D | g z ≠ 0}) : DifferentiableOn ℂ g D := by
+  intro z hz
+  obtain ⟨r,radius,subset⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (opened.mem_nhds hz)
+  have localHol : DifferentiableOn ℂ g {w ∈ ball z r | g w ≠ 0} :=
+    hol.mono fun _ hw => ⟨subset (ball_subset_closedBall hw.1),hw.2⟩
+  have onDisc := (p089_l70 radius (cont.mono subset) localHol).2.2
+  exact (onDisc.differentiableAt (ball_mem_nhds z radius)).differentiableWithinAt
+
+theorem theorem_2_4_12 {n : ℕ} {W : Set (Space n)} {F : Space n → ℂ} (opened : IsOpen W)
+    (cont : ContinuousOn F W) (hol : definition_1_1_2 {z ∈ W | F z ≠ 0} F) :
+    definition_1_1_2 W F :=
+  exercise_2_4_31 (fun _ _ => planarRado) opened cont hol
+abbrev RadoExtension := @theorem_2_4_12
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
