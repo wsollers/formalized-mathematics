@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers §§9.1–9.3.1 (printed pp. 1–16,
-PDF 18:1–33:36). The next item is §9.3.2 on PDF 33.
+The source pass covers §§9.1–9.3.2 (printed pp. 1–18,
+PDF 18:1–35:34). The next item is §9.3.3 on PDF 35.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -16,7 +16,8 @@ Unreviewed material is outside the current counts.
 | §9.2.3 Direct products | 30 | 6 | 0 | 0 | 6 |
 | §9.2.4 Problems and exercises | 31–32 | 36 | 0 | 0 | 36 |
 | §9.3.1 Compact sets | 32–33 | 7 | 3 | 0 | 10 |
-| Cumulative | 18–33 | 219 | 3 | 7 | 229 |
+| §9.3.2 Metric compact sets | 33–35 | 8 | 0 | 0 | 8 |
+| Cumulative | 18–35 | 227 | 3 | 7 | 237 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -98,6 +99,11 @@ and Lemmas 1–3. Example 1 reuses the segment, block and
 closed bounded criterion from Volume I §7.1.3. Example 2
 distinguishes closedness in the interval from compactness in
 the interval.
+
+Section 9.3.2 establishes the finite grid lemmas and the
+sequence criterion. The two directions use the same nested
+relative balls. They retain infinitely many terms in the first
+direction and failure of a finite subcover in the second.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

@@ -340,3 +340,23 @@ condition. The supremum of a finite set of natural indices handles
 the empty selection as well. In Lemma 3 closedness is relative to
 the compact set. The extra index denotes its open complement
 there and can be deleted from the finite selection.
+
+For §9.3.2 the ambient letter X in the conclusion of Lemma 4
+refers to the metric space K in its hypothesis. The finite grid
+uses centers in K and strict radius ε. In Lemma 5 failure to
+cover by open balls gives separation by at least ε, as in the
+scan at PDF 34:25–27. For Lemmas 4 and 5 the proofs treat an
+arbitrary subset K of the ambient metric space.
+
+In Proposition 2 each smaller ball is closed relative to the
+preceding ball, hence equals the intersection with an ambient
+closed ball. The formal proof records these intersections and
+bounds their diameters by 2/(n+1), starting with n = 0. The
+common argument uses a property preserved by taking subsets
+and finite unions. For the forward direction the property
+is having only finitely many sequence indices. This covers
+repeated values as well as the infinite range case. For the
+reverse direction the property is admitting a finite subcover
+from the given family. The family at PDF 35:20 is written Bα
+there and Gα elsewhere in this proof. The reference to the
+same family fixes the notation.

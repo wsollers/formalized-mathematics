@@ -20,3 +20,4 @@ import Zorich.MathematicalAnalysis2.Chapter09.SeparationProblems
 import Zorich.MathematicalAnalysis2.Chapter09.RationalSteps
 import Zorich.MathematicalAnalysis2.Chapter09.SeparableFunctions
 import Zorich.MathematicalAnalysis2.Chapter09.CompactSets
+import Zorich.MathematicalAnalysis2.Chapter09.MetricCompactness
