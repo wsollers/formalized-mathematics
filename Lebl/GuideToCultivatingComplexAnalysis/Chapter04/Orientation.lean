@@ -211,4 +211,34 @@ theorem p120_l17 (domain : PiecewiseBoundary U) (connected : IsConnected U)
 
 abbrev OuterBoundaryIndex := @p120_l17
 
+theorem p121_l03 (domain : PiecewiseBoundary U) (connected : IsConnected U)
+    (boundary : frontier U = ⋃ S ∈ B, S)
+    (assigned : ∀ S ∈ B, OrientedLoop U S (w S) (other S))
+    {outer : Set ℂ} (member : outer ∈ B)
+    (holes : ∀ S ∈ B, IsBounded (other S) ↔ S ≠ outer)
+    {z : ℂ} (outside : z ∉ closure U) :
+    (z ∉ other outer → ∃! S ∈ B, S ≠ outer ∧ z ∈ other S) ∧
+      Winding (boundaryChain B w) z = 0 := by
+  have region : connectedComponentIn (closure U)ᶜ z ∈ openRegions (closure U)ᶜ :=
+    ⟨z, outside, rfl⟩
+  obtain ⟨T, hT, eq⟩ := exteriorLoop domain connected boundary assigned region
+  have here : z ∈ other T := eq.symm.subset (mem_connectedComponentIn outside)
+  have unique (S) (hs : S ∈ B) (hit : z ∈ other S) : S = T :=
+    uniqueOutside (assigned S hs) (assigned T hT) hit here
+  constructor
+  · intro inside
+    exact ⟨T, ⟨hT, fun same => inside (same ▸ here), here⟩, fun S h => unique S h.1 h.2.2⟩
+  have index (S) (hs : S ∈ B) : Winding [w S] z =
+      (if S = outer then 1 else 0) - (if S = T then 1 else 0) := by
+    have oriented := assigned S hs
+    have avoids : z ∉ S := fun hit => outside (frontier_subset_closure
+      (boundary.symm.subset (mem_iUnion₂.mpr ⟨S, hs, hit⟩)))
+    have iffHit : z ∈ other S ↔ S = T := ⟨unique S hs, fun same => same.symm ▸ here⟩
+    rw [oriented.index z avoids, holes S hs, iffHit]
+    by_cases isOuter : S = outer <;> by_cases same : S = T <;> simp [isOuter, same]
+  rw [boundarySum, Finset.sum_congr rfl index, Finset.sum_sub_distrib]
+  simp [member, hT]
+
+abbrev UniqueHoleCancellation := @p121_l03
+
 end Lebl.GuideToCultivatingComplexAnalysis.Chapter04
