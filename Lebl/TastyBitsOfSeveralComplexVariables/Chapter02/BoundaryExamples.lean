@@ -318,4 +318,148 @@ abbrev RadialEpigraphCurvature := exercise_2_2_7
 
 end Epigraph
 
+section ComplexGraphs
+
+open Complex
+
+-- For a graph in ℂ² the complex tangent is a line. Once its Levi
+-- form is a positive multiple of Q, the sign of Q classifies the
+-- point independently of the chosen oriented defining function.
+def graphLeviSigns (U : Set (ℂ × ℂ)) (p : ℂ × ℂ) (Q : ℝ) :=
+  (p066_l67 U p ↔ Q = 0) ∧ (definition_2_3_5 true U p ↔ 0 < Q) ∧
+  (¬ definition_2_3_5 false U p ↔ Q < 0)
+
+private lemma graphSignTest {r : ℂ × ℂ → ℝ} (smooth : ContDiff ℝ ∞ r)
+    (reg : ∀ x, r x = 0 → fderiv ℝ r x ≠ 0) {p : ℂ × ℂ} (boundary : r p = 0)
+    (Q : ℝ) (nonempty : ∃ v ∈ p064_l110 r p, v ≠ 0)
+    (sign : ∀ v ∈ p064_l110 r p, v ≠ 0 →
+      ∃ c : ℝ, 0 < c ∧ (p066_l90 r p v v).re = c * Q) :
+    graphLeviSigns (negativeRegion r) p Q := by
+  obtain ⟨sm,graph⟩ := regular smooth reg
+  have orientedGraph := (graph p).2 boundary
+  have criterion (strict : Bool) :
+      definition_2_3_5 strict (negativeRegion r) p ↔ test strict Q := by
+    constructor
+    · rintro ⟨_,s,other,positive⟩
+      have here := ((proposition_2_3_6 other orientedGraph).2.2.2 strict).mp positive
+      obtain ⟨v,hv,ne⟩ := nonempty
+      obtain ⟨c,pos,equal⟩ := sign v hv ne
+      have result : test strict (p066_l90 r p v v).re := here ⟨v,hv⟩ ne
+      rwa [equal,scale_test pos] at result
+    · intro positive
+      refine ⟨sm,r,orientedGraph,?_⟩
+      intro v ne
+      obtain ⟨c,pos,equal⟩ := sign v v.property ne
+      rw [p066_l71,equal,scale_test pos]
+      exact positive
+  simp only [graphLeviSigns,p066_l67,criterion,test,Bool.false_eq_true,if_false,
+    if_true,not_lt,not_le]
+  exact ⟨⟨fun h => le_antisymm h.2 h.1,fun e => ⟨e.ge,e.le⟩⟩,by simp,by simp⟩
+
+private lemma quarticGraphConnected :
+    IsConnected {p : ℂ × ℂ | ‖p.1‖ ^ 4 < p.2.im} := by
+  let lift (p : ℂ × ℂ) := (p.1,p.2 + (‖p.1‖ ^ 4 : ℝ) * I)
+  have cont : Continuous lift := by unfold lift; fun_prop
+  have connected : IsConnected (univ ×ˢ {w : ℂ | 0 < w.im} : Set (ℂ × ℂ)) :=
+    isConnected_univ.prod
+      ((convex_halfSpace_gt imCLM.toLinearMap.isLinear 0).isConnected ⟨I,by simp⟩)
+  have image : lift '' (univ ×ˢ {w : ℂ | 0 < w.im}) =
+      {p : ℂ × ℂ | ‖p.1‖ ^ 4 < p.2.im} := by
+    ext p
+    constructor
+    · rintro ⟨y,hy,rfl⟩
+      simpa [lift,← ofReal_pow] using hy.2
+    · intro hp
+      refine ⟨(p.1,p.2 - (‖p.1‖ ^ 4 : ℝ) * I),⟨mem_univ _,?_⟩,?_⟩
+      · simpa [← ofReal_pow] using sub_pos.mpr (show ‖p.1‖ ^ 4 < p.2.im from hp)
+      · simp [lift]
+  rw [← image]
+  exact connected.image lift cont.continuousOn
+
+-- The height ignores Re w, so the derivatives are precisely the
+-- real quartic jets of Exercise 2.2.7 after a linear projection.
+private def quarticProjection : ℂ × ℂ →L[ℝ] RealTriple :=
+  let first := ContinuousLinearMap.fst ℝ ℂ ℂ
+  ((reCLM.comp first).prod (imCLM.comp first)).prod (imCLM.comp (ContinuousLinearMap.snd ℝ ℂ ℂ))
+
+def quarticGraphDefiner := radialQuartic ∘ quarticProjection
+
+private lemma quarticGraphJet (p v : ℂ × ℂ) :
+    fderiv ℝ quarticGraphDefiner p v =
+      4 * (p.1.re ^ 2 + p.1.im ^ 2) * (p.1.re * v.1.re + p.1.im * v.1.im) - v.2.im ∧
+    (p066_l90 quarticGraphDefiner p v v).re = 4 * ‖p.1‖ ^ 2 * ‖v.1‖ ^ 2 := by
+  let A := quarticProjection
+  have first : fderiv ℝ quarticGraphDefiner =
+      fun x => (fderiv ℝ radialQuartic (A x)).comp A := by
+    funext x
+    exact ((radialSmooth.differentiable (by simp) (A x)).hasFDerivAt.comp x A.hasFDerivAt).fderiv
+  have gradient : ContDiff ℝ 1 (fderiv ℝ radialQuartic) :=
+    radialSmooth.fderiv_right (WithTop.coe_le_coe.mpr le_top)
+  have along := (gradient.differentiable (by simp) (A p)).hasFDerivAt.comp p A.hasFDerivAt
+  have second (w : ℂ × ℂ) :
+      p058_l58 quarticGraphDefiner p w w = p058_l58 radialQuartic (A p) (A w) (A w) := by
+    unfold p058_l58
+    rw [first]
+    erw [(along.clm_comp (hasFDerivAt_const A p)).fderiv]
+    simp
+  constructor
+  · rw [first]
+    exact (radialJet (A p) (A v)).1
+  rw [p068_l03,second,second,(radialJet _ _).2,(radialJet _ _).2,
+    ← normSq_eq_norm_sq,← normSq_eq_norm_sq]
+  simp [A,quarticProjection,normSq_apply]
+  ring
+
+theorem exercise_2_3_17_a :
+    let U := {p : ℂ × ℂ | ‖p.1‖ ^ 4 < p.2.im}
+    p066_l69 false U ∧
+    (∀ p, p ∈ frontier U ↔ p.2.im = ‖p.1‖ ^ 4) ∧
+    ∀ p ∈ frontier U, (p066_l67 U p ↔ p.1 = 0) ∧
+      (definition_2_3_5 true U p ↔ p.1 ≠ 0) ∧ definition_2_3_5 false U p := by
+  let r := quarticGraphDefiner
+  have equation (p : ℂ × ℂ) : r p = ‖p.1‖ ^ 4 - p.2.im := by
+    rw [show (4 : ℕ) = 2 * 2 by rfl,pow_mul,← normSq_eq_norm_sq]
+    simp [r,quarticGraphDefiner,radialQuartic,quarticProjection,normSq_apply]
+    ring
+  have region : {p : ℂ × ℂ | ‖p.1‖ ^ 4 < p.2.im} = negativeRegion r := by
+    ext p
+    simp [negativeRegion,equation]
+  have smooth : ContDiff ℝ ∞ r := radialSmooth.comp quarticProjection.contDiff
+  have reg (p) (_ : r p = 0) : fderiv ℝ r p ≠ 0 := by
+    intro zero
+    have vertical := (quarticGraphJet p (0,I)).1
+    change fderiv ℝ r p (0,I) = _ at vertical
+    simp [zero] at vertical
+  obtain ⟨sm,graph⟩ := regular smooth reg
+  have signs (p) (hp : p ∈ frontier (negativeRegion r)) :
+      graphLeviSigns (negativeRegion r) p (‖p.1‖ ^ 2) := by
+    apply graphSignTest smooth reg ((graph p).1.mp hp)
+    · let k := 4 * (p.1.re ^ 2 + p.1.im ^ 2)
+      let w : ℂ := ⟨k * p.1.im,k * p.1.re⟩
+      refine ⟨(1,w),?_,by simp⟩
+      simp [p064_l110,r,(quarticGraphJet _ _).1,w,k]
+    · intro v tangent ne
+      have horizontal : v.1 ≠ 0 := by
+        intro zero
+        have first := tangent.1
+        have second := tangent.2
+        rw [(quarticGraphJet _ _).1] at first second
+        simp [zero] at first second
+        exact ne (Prod.ext zero (Complex.ext second first))
+      exact ⟨4 * ‖v.1‖ ^ 2,by positivity,by rw [(quarticGraphJet _ _).2]; ring⟩
+  have nonnegative (p) (hp : p ∈ frontier (negativeRegion r)) :
+      definition_2_3_5 false (negativeRegion r) p :=
+    of_not_not fun negative => (sq_nonneg ‖p.1‖).not_gt ((signs p hp).2.2.mp negative)
+  dsimp only
+  rw [region]
+  refine ⟨⟨⟨sm.1,region ▸ quarticGraphConnected⟩,sm,by simp,nonnegative⟩,?_,?_⟩
+  · intro p
+    rw [(graph p).1,equation,sub_eq_zero,eq_comm]
+  intro p hp
+  exact ⟨by simpa using (signs p hp).1,
+    by simpa [sq_pos_iff] using (signs p hp).2.1,nonnegative p hp⟩
+abbrev QuarticGraphLeviClassification := exercise_2_3_17_a
+
+end ComplexGraphs
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
