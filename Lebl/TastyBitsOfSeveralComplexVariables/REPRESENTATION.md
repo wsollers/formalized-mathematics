@@ -191,6 +191,10 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   against continuous data harmonic in its interior. `Plurisubharmonic`
   uses the full preimage of the set on each parametrized complex line.
   The log modulus at zero is `⊥`, not the totalized real logarithm.
+- Exercise 2.4.19 uses `EuclideanSpace ℂ (Fin n)` with its real inner
+  product to compute the ambient Laplacian. The real inner product
+  with the kth coordinate vector is the real part of coordinate k.
+  This identifies the quadratic counterexample with the example on p. 10.
 - In Proposition 2.4.9 (p. 85), `complexHessianMatrix` evaluates the
   Hermitian form of §2.3 on the coordinate basis. Its quadratic form
   on `v` is `ComplexHessian u p v v`. The real part is one quarter

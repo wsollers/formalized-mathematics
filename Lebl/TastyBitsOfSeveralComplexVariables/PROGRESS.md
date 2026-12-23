@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The pinned toolchain compiled all 235 modules and the book aggregate
 with `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 302 source records
+[issue register](coverage/issues.json) tracks the 301 source records
 that remain open.
 
 ## Source inventory
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 269 | 16 | 89 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 270 | 16 | 88 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1623** | **101** | **302** |
+| **Total** | **371 of 371 exercise headings** | **1624** | **101** | **301** |
 
 ## Chapter00
 
@@ -73,8 +73,8 @@ and versions for Hausdorff spaces and bounded domains, respectively.
 
 The 374 records cover all 122 exercise headings, including 32 lettered
 parts under 13 headings. The 154 exercise records also distinguish separate
-claims, corrections and counterexamples. Of those records 111 have proof
-drafts, two reuse other results and 41 are open.
+claims, corrections and counterexamples. Of those records 112 have proof
+drafts, two reuse other results and 40 are open.
 
 The drafts distinguish continuation on a common patch from extension on
 the entire original set. They include Hartogs figures and the triangle,
@@ -196,6 +196,12 @@ The supplied proof of [Exercise 2.4.18](Chapter02/Lines.lean) (p. 84,
 values of the complex Hessian. Polarizing twice, once with a rotated
 direction, recovers every mixed entry. The same line calculation gives
 the converse.
+
+The supplied proof of [Exercise 2.4.19](Chapter02/Lines.lean) (p. 84,
+`exercise_2_4_19`) traces the line Laplacian over a real orthonormal
+frame. The two traces agree because multiplication by i is an isometry.
+For the converse, the difference of squares from p. 10 has zero trace
+but fails the harmonic minimum principle on the first coordinate line.
 
 The proof of [Proposition 2.4.9](Chapter02/Lines.lean) (p. 85,
 `proposition_2_4_9`) follows Lebl's diagonalization argument. Testing

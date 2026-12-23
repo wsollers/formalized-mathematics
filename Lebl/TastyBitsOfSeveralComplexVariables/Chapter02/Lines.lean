@@ -132,10 +132,10 @@ lemma complexHessianMatrix_eval {u : Space n → ℝ} {p : Space n}
 
 -- In the coordinate along the affine line, its constant differential
 -- sends 1 to v and i to iv. These supply the two terms of the trace.
-lemma lineLaplacian {U : Set (Space n)} {u : Space n → ℝ} (opened : IsOpen U)
-    (smooth : ContDiffOn ℝ 2 u U) (a v : Space n) {z : ℂ} (inside : line a v z ∈ U) :
+lemma lineLaplacian {U : Set E} {u : E → ℝ} (opened : IsOpen U)
+    (smooth : ContDiffOn ℝ 2 u U) (a v : E) {z : ℂ} (inside : line a v z ∈ U) :
     Laplacian.laplacian (u ∘ line a v) z = 4 * (p066_l90 u (line a v z) v v).re := by
-  let A : ℂ →L[ℝ] Space n := ((ContinuousLinearMap.id ℂ ℂ).smulRight v).restrictScalars ℝ
+  let A : ℂ →L[ℝ] E := ((ContinuousLinearMap.id ℂ ℂ).smulRight v).restrictScalars ℝ
   have derivative (w) : HasFDerivAt (line a v) A w := A.hasFDerivAt.const_add a
   have first : fderiv ℝ (u ∘ line a v) =ᶠ[𝓝 z]
       fun w => (fderiv ℝ u (line a v w)).comp A := by
@@ -239,6 +239,102 @@ theorem proposition_2_4_9 {U : Set (Space n)} {u : Space n → ℝ} (opened : Is
 abbrev PlurisubharmonicIffHessianPosSemidef := @proposition_2_4_9
 
 end ComplexHessianMatrix
+
+section AmbientHarmonicity
+
+private def realQuarterTurn (n : ℕ) :
+    EuclideanSpace ℂ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℂ (Fin n) where
+  toFun x := I • x
+  invFun x := (-I) • x
+  left_inv x := by simp [smul_smul]
+  right_inv x := by simp [smul_smul]
+  map_add' _ _ := smul_add _ _ _
+  map_smul' _ _ := smul_comm _ _ _
+  norm_map' _ := by simp [norm_smul]
+
+-- A complex line pairs v with iv. Summing over a real orthonormal
+-- frame therefore gives the trace plus the trace in the rotated frame.
+lemma harmonicOfPluriharmonic {n : ℕ} {U : Set (EuclideanSpace ℂ (Fin n))}
+    {u : EuclideanSpace ℂ (Fin n) → ℝ} (opened : IsOpen U)
+    (h : definition_2_4_8 U u) : HarmonicOnNhd u U := by
+  intro x hx
+  refine ⟨h.1.contDiffAt (opened.mem_nhds hx),?_⟩
+  filter_upwards [opened.mem_nhds hx] with y hy
+  have neg (v : EuclideanSpace ℂ (Fin n)) :
+      p058_l58 u y (realQuarterTurn n v) (realQuarterTurn n v) = -p058_l58 u y v v := by
+    have origin : line y v 0 = y := by simp [line]
+    have inside : line y v 0 ∈ U := by rwa [origin]
+    have zero := (h.2 y v 0 inside).2.self_of_nhds
+    rw [lineLaplacian opened h.1 y v inside,origin,Pi.zero_apply,p068_l03] at zero
+    change p058_l58 u y (I • v) (I • v) = _
+    linarith
+  let frame := stdOrthonormalBasis ℝ (EuclideanSpace ℂ (Fin n))
+  have trace := (p078_l48 frame u y).symm.trans (p078_l48 (frame.map (realQuarterTurn n)) u y)
+  simp only [OrthonormalBasis.map_apply,neg,Finset.sum_neg_distrib] at trace
+  rw [p078_l48 frame,Pi.zero_apply]
+  linarith
+
+private lemma laplacianRealSquare {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℝ G]
+    [FiniteDimensional ℝ G] (e x : G) :
+    Laplacian.laplacian (fun y => (inner ℝ e y)^2) x = 2 * ‖e‖^2 := by
+  let L := innerSL ℝ e
+  have first : fderiv ℝ (fun y => (inner ℝ e y)^2) = fun y => (2 * L y) • L := by
+    funext y
+    simpa [L] using ((L.hasFDerivAt (x := y)).pow 2).fderiv
+  have quadratic (v : G) : p058_l58 (fun y => (inner ℝ e y)^2) x v v = 2 * (inner ℝ e v)^2 := by
+    rw [p058_l58,first]
+    have second := (((L.hasFDerivAt (x := x)).const_mul 2).smul_const L).fderiv
+    erw [second]
+    simp [L]
+    ring
+  let basis := stdOrthonormalBasis ℝ G
+  rw [p078_l48 basis]
+  simp_rw [quadratic]
+  rw [← Finset.mul_sum,basis.sum_sq_inner_left]
+
+theorem exercise_2_4_19 (n : ℕ) :
+    (∀ {U : Set (EuclideanSpace ℂ (Fin n))} {u : EuclideanSpace ℂ (Fin n) → ℝ},
+      IsOpen U → definition_2_4_8 U u → HarmonicOnNhd u U) ∧
+    (2 ≤ n → ∃ u : EuclideanSpace ℂ (Fin n) → ℝ,
+      HarmonicOnNhd u univ ∧ ¬ definition_2_4_8 univ u) := by
+  refine ⟨fun opened h => harmonicOfPluriharmonic opened h,?_⟩
+  intro dim
+  let i : Fin n := ⟨0,by omega⟩
+  let j : Fin n := ⟨1,by omega⟩
+  have distinct : j ≠ i := by simp [i,j]
+  let basis := EuclideanSpace.basisFun (Fin n) ℂ
+  let square (k : Fin n) (x : EuclideanSpace ℂ (Fin n)) := (inner ℝ (basis k) x)^2
+  have smooth (k) : ContDiff ℝ 2 (square k) := (innerSL ℝ (basis k)).contDiff.pow 2
+  refine ⟨square i - square j,?_,?_⟩
+  · intro x _
+    refine ⟨((smooth i).sub (smooth j)).contDiffAt,?_⟩
+    filter_upwards with y
+    rw [((smooth i).contDiffAt (x := y)).laplacian_sub (smooth j).contDiffAt,Pi.zero_apply]
+    unfold square
+    rw [laplacianRealSquare,laplacianRealSquare,basis.orthonormal.1 i,basis.orthonormal.1 j,sub_self]
+  · intro pluriharmonic
+    have harmonic : HarmonicOnNhd (fun z : ℂ => z.re^2) univ := by
+      have coordinate (k) (x : EuclideanSpace ℂ (Fin n)) : inner ℝ (basis k) x = (x k).re := by
+        rw [PiLp.inner_apply,Finset.sum_eq_single k]
+        · simp [basis,real_inner_eq_re_inner ℂ]
+        · intro l _ ne
+          simp [basis,ne]
+        · simp
+      have restriction : (square i - square j) ∘ line 0 (basis i) = fun z : ℂ => z.re^2 := by
+        funext z
+        simp only [Function.comp_apply,Pi.sub_apply,square,coordinate]
+        simp [line,basis,distinct]
+      simpa only [restriction,preimage_univ] using pluriharmonic.2 0 (basis i)
+    have minimum : IsGLB ((fun z : ℂ => z.re^2) '' univ) ((0 : ℂ).re^2) := by
+      refine ⟨?_,fun _ lower => lower ⟨0,mem_univ _,rfl⟩⟩
+      rintro _ ⟨z,_,rfl⟩
+      simpa using sq_nonneg z.re
+    have equal := Chapter00.theorem_0_1_3 ⟨isOpen_univ,isConnected_univ⟩ harmonic
+      (mem_univ 0) (.inr minimum) 1 (mem_univ 1)
+    norm_num at equal
+abbrev PluriharmonicImpliesHarmonic := @exercise_2_4_19
+
+end AmbientHarmonicity
 
 lemma support_psh {u : E → ℝ} (o : IsOpen U) (c : ContinuousOn u U)
     (h : ∀ p ∈ U, ∃ F : E → ℂ, DifferentiableOn ℂ F U ∧ (F p).re = u p ∧
