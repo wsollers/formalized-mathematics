@@ -17,7 +17,7 @@ abbrev InclusionEmbedding := @example_4_2_3
 theorem example_4_2_4 : Continuous[⊥,inferInstance] (@id ℝ) ∧ Function.Bijective (@id ℝ) ∧
     ¬ Continuous[inferInstance,⊥] (@id ℝ) := by
   refine ⟨problem_4_2_2_a _,Function.bijective_id,fun continuous => ?_⟩
-  have opened : IsOpen ({0} : Set ℝ) := continuous.isOpen_preimage {0} trivial
+  have opened : IsOpen ({0} : Set ℝ) := continuous_def.1 continuous {0} trivial
   obtain ⟨radius,positive,inside⟩ := Metric.isOpen_iff.1 opened 0 rfl
   have member : radius / 2 ∈ Metric.ball (0 : ℝ) radius := by
     rw [Real.ball_eq_Ioo]; constructor <;> linarith
@@ -43,8 +43,11 @@ def example_4_2_5 : ℝ ≃ₜ Ioo (-1 : ℝ) 1 where
     rw [abs_div,abs_of_pos positive,show 1 + |y.val| / (1 - |y.val|) = 1 / (1 - |y.val|) by
       field_simp; ring]
     field_simp
-  continuous_toFun := (continuous_id.div (continuous_const.add continuous_id.abs)
-    (fun x => ne_of_gt (by positivity : 0 < 1 + |x|))).subtype_mk _
+  continuous_toFun := by
+    apply Continuous.subtype_mk
+    have denominator : Continuous (fun x : ℝ => 1 + |x|) :=
+      continuous_const.add continuous_id.abs
+    exact continuous_id.div denominator (fun x => ne_of_gt (by positivity : 0 < 1 + |x|))
   continuous_invFun := continuous_subtype_val.div (continuous_const.sub continuous_subtype_val.abs)
     (fun x => ne_of_gt (sub_pos.2 (abs_lt.2 x.property)))
 abbrev LineToOpenInterval := example_4_2_5
