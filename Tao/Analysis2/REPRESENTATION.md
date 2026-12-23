@@ -114,3 +114,31 @@ E = ∅. Part (b) uses relative and ambient complements.
 the actual Euclidean distance on the subspace. The point (0,r/2) witnesses
 failure of any positive planar ball to fit inside the segment in Example
 1.3.1. Example 1.3.2 uses the ambient closed ray [0,∞).
+
+## Subsequences, Cauchy sequences and completeness
+
+Definition 1.4.1 explicitly allows increasing integer labels above an
+integer m. As in Analysis I §6.6, the sequence u is stored by offsets, so
+u k denotes term m+k and a selector φ k represents label m+φ k in
+subsequence position k+1. `integerSelectorOffsets` proves this accounts
+for every allowed selector, also when m is negative. The full range of u
+therefore contains precisely the terms on the prescribed tail. For a stream
+already stored this way `ConvergesIn d 0` imposes no extra cutoff.
+
+`LimitPoint` uses a weak bound and `CauchyIn` a strict one. The bridges `cauchyBridge` and `completeBridge` identify
+`CauchySeq` and `CompleteSpace` for a registered metric. Proposition 1.4.5
+uses a strictly increasing extraction with errors at most 1/(k+1).
+The terms in Example 1.4.8 are the rational decimal floors of π, using
+the already checked first five terms in Analysis I Example 6.3.9.
+
+## Completion by formal limits
+
+Exercise 1.4.8 uses a quotient of Cauchy streams under `formallyEqual`,
+the stated convergence of pairwise distances to zero. The distance between
+streams is chosen only after proving existence of a real limit. Uniqueness
+and the triangle inequality imply invariance under both substitutions,
+which allows the distance to descend to `FormalSpace`. The map
+`constantPoint` embeds X by constant streams. The proof takes (d) and (f)
+before (e), then uses density in (c) to approximate each formal point of a
+Cauchy sequence within 1/(n+1). Its approximating sequence in X defines the
+required limit class. These arguments also cover X empty.
