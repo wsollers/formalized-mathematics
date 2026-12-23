@@ -93,16 +93,16 @@ abbrev NonclosedTOneRetract := problem_4_2_28_b
 
 theorem problem_4_2_29 : ∃ S : Set ℝ, ∃ r : ℝ → S, Retraction r ∧ ¬ IsOpenMap r := by
   refine ⟨Ici 0,positivePart,positivePartRetraction,fun opened => ?_⟩
-  let zero : Ici (0 : ℝ) := ⟨0,le_rfl⟩
+  let zero : Ici (0 : ℝ) := ⟨0,mem_Ici.mpr le_rfl⟩
   have near := opened (Iio 0) isOpen_Iio
   have member : zero ∈ positivePart '' Iio 0 := ⟨-1,by norm_num,Subtype.ext (by norm_num [positivePart,zero])⟩
   obtain ⟨radius,positive,inside⟩ := Metric.isOpen_iff.1 near zero member
-  let y : Ici (0 : ℝ) := ⟨radius / 2,by linarith⟩
+  let y : Ici (0 : ℝ) := ⟨radius / 2,mem_Ici.mpr (half_pos positive).le⟩
   obtain ⟨x,negative,equal⟩ := inside (show y ∈ Metric.ball zero radius by
     change dist (radius / 2) (0 : ℝ) < radius
     rw [Real.dist_eq,sub_zero,abs_of_pos (by positivity)]; linarith)
   have impossible : max x 0 = radius / 2 := congrArg Subtype.val equal
-  rw [max_eq_right (le_of_lt negative)] at impossible
+  rw [max_eq_right (mem_Iio.mp negative).le] at impossible
   linarith
 abbrev RetractionNotOpen := problem_4_2_29
 
