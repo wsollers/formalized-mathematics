@@ -3,6 +3,8 @@ import Mathlib.Analysis.InnerProductSpace.Spectrum
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Analysis.Calculus.LocalExtr.Rolle
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 
 namespace Zorich.MathematicalAnalysis1.Chapter08
 noncomputable section
@@ -106,6 +108,206 @@ theorem exercise_8_7_5_b (A : Point k →ₗ[ℝ] Point k) (h : A.IsSymmetric) :
   obtain ⟨i,q⟩ := h.exists_eigenvalues_eq d (Module.End.hasEigenvalue_of_hasEigenvector b)
   have e : h.eigenvalues d i = t⁻¹ := by exact_mod_cast q
   exact ⟨i,by dsimp only; rw [e,inv_inv]⟩
+
+-- Keep the distance itself in the critical-point test. Squaring is only
+-- used to compute its first and second derivatives.
+def chartDistance (F : Point k → Point n) (p : Point n) (z : Point k) := ‖p - F z‖
+
+def degenerateDistance (F : Point k → Point n) (p : Point n) (x : Point k) : Prop :=
+  let d := chartDistance F p
+  ContDiffAt ℝ 2 d x ∧ fderiv ℝ d x = 0 ∧ (p515_l51 d x).det = 0
+
+section Distance
+variable {F : Point k → Point n} {p : Point n} {x : Point k}
+
+-- Relate the Cartesian matrix of §8.5 to the bilinear second derivative.
+theorem singularHessian_iff {d : Point k → ℝ} (smooth : ContDiffAt ℝ 2 d x) :
+    (p515_l51 d x).det = 0 ↔
+      ∃ v : Point k, v ≠ 0 ∧ ∀ w, fderiv ℝ (fderiv ℝ d) x v w = 0 := by
+  let H := fderiv ℝ (fderiv ℝ d) x
+  let M := p515_l51 d x
+  have second := (smooth.fderiv_right (m := 1) (by norm_num)).differentiableAt one_ne_zero
+  have entry (i j) : M i j = H (p447_l32 i) (p447_l32 j) := by
+    have partialEq : partialAt d j =ᶠ[𝓝 x] fun y => fderiv ℝ d y (p447_l32 j) := by
+      filter_upwards [smooth.eventually (by simp)] with y hy
+      exact ((hy.differentiableAt (by norm_num)).hasFDerivAt.hasLineDerivAt _).lineDeriv
+    have derivative := second.hasFDerivAt.clm_apply (hasFDerivAt_const (p447_l32 j) x)
+    have value := (partialEq.lineDeriv_eq (𝕜 := ℝ) (v := p447_l32 i)).trans
+      (derivative.hasLineDerivAt _).lineDeriv
+    simpa [M, p515_l51, p477_l45, partialAt, definition_8_2_2, H] using value
+  let read := EuclideanSpace.equiv (Fin k) ℝ
+  have row (v : Point k) (j) : Matrix.vecMul (read v) M j = H v (p447_l32 j) := by
+    calc
+      _ = ∑ i, v i * H (p447_l32 i) (p447_l32 j) := by
+        simp only [Matrix.vecMul, dotProduct, entry]
+        rfl
+      _ = H (∑ i, v i • p447_l32 i) (p447_l32 j) := by simp
+      _ = _ := by rw [p447_l39]
+  rw [← Matrix.exists_vecMul_eq_zero_iff]
+  constructor
+  · rintro ⟨u, nonzero, kernel⟩
+    obtain ⟨v, rfl⟩ := read.surjective u
+    refine ⟨v, fun zero => nonzero (by rw [zero, map_zero]), ?_⟩
+    intro w
+    have basis (j) : H v (p447_l32 j) = 0 := (row v j).symm.trans (congrFun kernel j)
+    change H v w = 0
+    rw [← p447_l39 w, map_sum]
+    simp only [map_smul, basis, smul_zero, Finset.sum_const_zero]
+  · rintro ⟨v, nonzero, kernel⟩
+    refine ⟨read v, fun zero => nonzero (read.injective (zero.trans read.map_zero.symm)), ?_⟩
+    funext j
+    exact (row v j).trans (kernel _)
+
+private theorem distanceFirst (smooth : DifferentiableAt ℝ F x)
+    (regular : DifferentiableAt ℝ (chartDistance F p) x) (v : Point k) :
+    chartDistance F p x * fderiv ℝ (chartDistance F p) x v =
+      ⟪F x - p, fderiv ℝ F x v⟫ := by
+  let d := chartDistance F p
+  have equal : d * d = fun z => ‖F z - p‖ ^ 2 := by
+    funext z
+    simp only [Pi.mul_apply, d, chartDistance, pow_two, norm_sub_rev p]
+  have left := regular.hasFDerivAt.mul regular.hasFDerivAt
+  have right := (smooth.hasFDerivAt.sub_const p).norm_sq
+  have comparison := left.unique (right.congr_of_eventuallyEq
+    (Eventually.of_forall fun z => congrFun equal z))
+  have value := DFunLike.congr_fun comparison v
+  simp [two_smul ℕ] at value
+  rw [inner_sub_left]
+  linarith
+
+private theorem distanceSecond (smooth : ContDiffAt ℝ 2 F x)
+    (regular : ContDiffAt ℝ 2 (chartDistance F p) x)
+    (critical : fderiv ℝ (chartDistance F p) x = 0) (v w : Point k) :
+    chartDistance F p x * fderiv ℝ (fderiv ℝ (chartDistance F p)) x v w =
+      ⟪F x - p, fderiv ℝ (fderiv ℝ F) x v w⟫ + ⟪fderiv ℝ F x v, fderiv ℝ F x w⟫ := by
+  let d := chartDistance F p
+  have near : (d * (fun z => fderiv ℝ d z w)) =ᶠ[𝓝 x]
+      fun z => ⟪F z - p, fderiv ℝ F z w⟫ := by
+    filter_upwards [smooth.eventually (by simp), regular.eventually (by simp)] with z hz hd
+    exact distanceFirst (hz.differentiableAt (by norm_num)) (hd.differentiableAt (by norm_num)) w
+  have fixed := hasFDerivAt_const (𝕜 := ℝ) w x
+  have secondD := (regular.fderiv_right (m := 1) (by norm_num)).differentiableAt one_ne_zero
+  have secondF := (smooth.fderiv_right (m := 1) (by norm_num)).differentiableAt one_ne_zero
+  have left := (regular.differentiableAt (by norm_num)).hasFDerivAt.mul
+    (secondD.hasFDerivAt.clm_apply fixed)
+  have right := ((smooth.differentiableAt (by norm_num)).hasFDerivAt.sub_const p).inner ℝ
+    (secondF.hasFDerivAt.clm_apply fixed)
+  have comparison := left.unique (right.congr_of_eventuallyEq near)
+  have value := DFunLike.congr_fun comparison v
+  simpa [critical, fderivInnerCLM_apply] using value
+
+-- Orthogonalize the tangent frame, keeping the original parameters in the
+-- Hessian. The map L converts orthonormal-frame vectors to parameter vectors.
+private theorem tangentFrame (rank : p523_l10 F x = k) :
+    ∃ L : Point k ≃L[ℝ] Point k, ∀ v w, ⟪fderiv ℝ F x (L v), fderiv ℝ F x (L w)⟫ = ⟪v, w⟫ := by
+  let D := fderiv ℝ F x
+  change finrank ℝ D.range = k at rank
+  have count := D.toLinearMap.finrank_range_add_finrank_ker
+  change finrank ℝ D.range + finrank ℝ D.ker = finrank ℝ (Point k) at count
+  rw [rank, p447_l36] at count
+  have trivial : finrank ℝ D.ker = 0 := by omega
+  have injective := (LinearMap.ker_eq_bot (f := D.toLinearMap)).mp
+    (Submodule.finrank_eq_zero.mp trivial)
+  let coordinates := LinearEquiv.ofInjective D.toLinearMap injective
+  let frame : Point k ≃ₗᵢ[ℝ] D.range :=
+    ((stdOrthonormalBasis ℝ D.range).reindex (finCongr rank)).repr.symm
+  let L := (frame.toLinearEquiv.trans coordinates.symm).toContinuousLinearEquiv
+  have represented (v) : D (L v) = (frame v).val :=
+    congrArg Subtype.val (coordinates.apply_symm_apply (frame v))
+  refine ⟨L, fun v w => ?_⟩
+  change ⟪D (L v), D (L w)⟫ = _
+  rw [represented, represented]
+  exact frame.inner_map_map v w
+
+private theorem normalShape (smooth : ContDiffAt ℝ 2 F x) (normal : Point n)
+    (L : Point k ≃L[ℝ] Point k) :
+    ∃ A : Point k →ₗ[ℝ] Point k, A.IsSymmetric ∧
+      ∀ v w, ⟪A v, w⟫ = ⟪normal, fderiv ℝ (fderiv ℝ F) x (L v) (L w)⟫ := by
+  let B := fderiv ℝ (fderiv ℝ F) x
+  let form := fun v => ((innerSL ℝ normal).comp (B (L v))).comp L.toContinuousLinearMap
+  let dual := InnerProductSpace.toDual ℝ (Point k)
+  let A : Point k →ₗ[ℝ] Point k :=
+    { toFun := fun v => dual.symm (form v)
+      map_add' := by
+        intro v w
+        rw [← map_add]
+        congr 1
+        ext u
+        simp [form]
+      map_smul' := by
+        intro r v
+        simp [form] }
+  have represents (v w) : ⟪A v, w⟫ = ⟪normal, B (L v) (L w)⟫ :=
+    InnerProductSpace.toDual_symm_apply (y := form v) (x := w)
+  refine ⟨A, ?_, represents⟩
+  intro v w
+  rw [real_inner_comm (A w) v, represents, represents]
+  exact congrArg (fun u => ⟪normal, u⟫) (smooth.isSymmSndFDerivAt (by simp) (L v) (L w))
+
+-- §8.7 Exercise 5(b), 561:44–46. Supplied proof in an arbitrary regular
+-- C² parametrization. A single shape operator controls the entire normal line.
+theorem exercise_8_7_5_b_hessian (smooth : ContDiffAt ℝ 2 F x) (rank : p523_l10 F x = k)
+    (normal : Point n) (unit : ‖normal‖ = 1) (perpendicular : ∀ v, ⟪normal, fderiv ℝ F x v⟫ = 0) :
+    ∃ A : Point k →ₗ[ℝ] Point k, A.IsSymmetric ∧
+      (∀ t : ℝ, degenerateDistance F (F x + t • normal) x ↔
+        ∃ v, v ≠ 0 ∧ v - t • A v = 0) ∧
+      ∃ radii : Fin k → ℝ, ∀ t : ℝ, degenerateDistance F (F x + t • normal) x →
+        ∃ i, t = radii i := by
+  obtain ⟨L, frame⟩ := tangentFrame rank
+  obtain ⟨A, symmetric, represents⟩ := normalShape smooth normal L
+  have criterion (t : ℝ) : degenerateDistance F (F x + t • normal) x ↔
+      ∃ v, v ≠ 0 ∧ v - t • A v = 0 := by
+    let p := F x + t • normal
+    let d := chartDistance F p
+    have displacement : F x - p = (-t) • normal := by simp [p]
+    -- Differentiate d · Dd = ⟪F − p, DF⟫. At a critical point the product
+    -- term involving Dd drops out. No division at zero is needed.
+    have formula (regular : ContDiffAt ℝ 2 d x) (critical : fderiv ℝ d x = 0) (v w) :
+        d x * fderiv ℝ (fderiv ℝ d) x (L v) (L w) = ⟪v - t • A v, w⟫ := by
+      have second := distanceSecond smooth regular critical (L v) (L w)
+      rw [displacement, real_inner_smul_left, frame, ← represents] at second
+      rw [inner_sub_left, real_inner_smul_left, second]
+      ring
+    constructor
+    · rintro ⟨regular, critical, singular⟩
+      obtain ⟨u, nonzero, kernel⟩ := (singularHessian_iff regular).mp singular
+      obtain ⟨v, rfl⟩ := L.surjective u
+      refine ⟨v, fun zero => nonzero (by rw [zero, map_zero]), ?_⟩
+      have vanishes (w) : ⟪v - t • A v, w⟫ = 0 := by
+        rw [← formula regular critical, kernel, mul_zero]
+      exact inner_self_eq_zero.mp (vanishes _)
+    · rintro ⟨v, nonzero, kernel⟩
+      have away : t ≠ 0 := by
+        intro zero
+        apply nonzero
+        simpa [zero] using kernel
+      have length : d x = |t| := by simp [d, chartDistance, p, norm_smul, unit]
+      have positive : d x ≠ 0 := by rw [length]; exact abs_ne_zero.mpr away
+      have offset : p - F x ≠ 0 := norm_ne_zero_iff.mp positive
+      have regular : ContDiffAt ℝ 2 d x :=
+        ((contDiffAt_const (c := p)).sub smooth).norm ℝ offset
+      have critical : fderiv ℝ d x = 0 := by
+        apply ContinuousLinearMap.ext
+        intro u
+        have first := distanceFirst (smooth.differentiableAt (by norm_num))
+          (regular.differentiableAt (by norm_num)) u
+        rw [displacement, real_inner_smul_left, perpendicular, mul_zero] at first
+        exact (mul_eq_zero.mp first).resolve_left positive
+      refine ⟨regular, critical, (singularHessian_iff regular).mpr
+        ⟨L v, fun zero => nonzero (L.injective (zero.trans L.map_zero.symm)), ?_⟩⟩
+      intro u
+      obtain ⟨w, rfl⟩ := L.surjective u
+      have second := formula regular critical v w
+      rw [kernel, inner_zero_left] at second
+      exact (mul_eq_zero.mp second).resolve_left positive
+  obtain ⟨radii, bound⟩ := exercise_8_7_5_b A symmetric
+  refine ⟨A, symmetric, criterion, radii, fun t degenerate => ?_⟩
+  obtain ⟨v, nonzero, kernel⟩ := (criterion t).mp degenerate
+  exact bound t v nonzero kernel
+
+abbrev DistanceHessianOnNormal := @exercise_8_7_5_b_hessian
+
+end Distance
 
 -- 561:47-49 For a unit-speed plane curve the second variation vanishes at signed radius 1/κ only; zero curvature gives no finite focal point.
 theorem exercise_8_7_5_c (κ t : ℝ) : 1-t*κ=0 ↔ κ≠0 ∧ t=1/κ := by

@@ -665,6 +665,18 @@ Noncriticality means rank k at every parameter. Definition 1 supplies
 the common surface coordinates, so the proof needs no continuity
 assumption on either set inverse.
 
+For §8.7 Exercise 5(b) (printed p. 541, PDF 561:44–46), a normal line is
+parametrized by signed distance along a unit normal. The smoothness
+needed for a Hessian is C². In any regular chart, `degenerateDistance`
+uses the actual distance, stationarity and the zero determinant of the
+matrix in `p515_l51`. In an orthonormal tangent frame, pairing the
+second derivative of the parametrization with the chosen normal gives
+the symmetric form represented by A. At a critical point the distance
+times the distance Hessian is I − tA. The forward implication uses
+no division and excludes a degenerate critical point at t = 0. A
+nonzero kernel vector for I − tA forces t ≠ 0, so the converse uses
+the smooth norm away from its origin.
+
 **Applications.** Positive masses are required for the geometric-chain
 maximum. The heat kernel uses positive time and nonzero scale. The fluid
 calculations distinguish pressure from head, include density in gravity
