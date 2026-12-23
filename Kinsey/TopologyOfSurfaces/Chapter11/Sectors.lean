@@ -14,9 +14,9 @@ inductive Sector
 open Sector
 
 def excess : Sector → ℝ
-  | radial => 0
-  | returning => π
-  | crossing => -π
+  | .radial => 0
+  | .returning => π
+  | .crossing => -π
 
 theorem exercise_11_12_1 (n : ℕ) (θ : ℕ → ℝ) (h : θ n = θ 0 + 2*π) :
     ∑ i ∈ range n, (θ (i+1)-θ i) = 2*π := by
@@ -106,7 +106,7 @@ def sectorValue (e h : ℕ) : ℚ := 1 + ((e : ℚ) - h)/2
 
 theorem exercise_11_13_1 (a : ℂ) (ha : a ≠ 0) :
     Turns (fun t => a * loop t) 1 := by
-  refine ⟨by rw [figure_11_6.1],⟨fun t => Complex.log a + (t.val : ℂ)*period,
+  refine ⟨congrArg (fun z => a * z) figure_11_6.1,⟨fun t => Complex.log a + (t.val : ℂ)*period,
     by fun_prop⟩,?_,?_⟩
   · intro t; simp [loop,Complex.exp_add,Complex.exp_log ha]
   · simp
@@ -147,10 +147,13 @@ abbrev SpiralRadiusAndAngle := p235_l03
 theorem exercise_11_15_round (f : C(unitInterval,ℝ)) (h : ∀ t, 0 < f t) (hc : f 0 = f 1)
     (a : ℂ) (ha : a ≠ 0) :
     Turns (fun t => (f t : ℂ)*(a*loop t)) 1 := by
-  obtain ⟨he,L,hL,hl⟩ := exercise_11_13_1 a ha
+  obtain ⟨loopEndpoints,L,hL,hl⟩ := exercise_11_13_1 a ha
+  change a * loop 0 = a * loop 1 at loopEndpoints
   have hd : Continuous (fun t => Real.log (f t)) :=
     f.continuous.log (fun t => (h t).ne')
-  refine ⟨by rw [hc,he],⟨fun t => (Real.log (f t) : ℂ)+L t,
+  have endpoints : (f 0 : ℂ) * (a * loop 0) = (f 1 : ℂ) * (a * loop 1) := by
+    rw [hc,loopEndpoints]
+  refine ⟨endpoints,⟨fun t => (Real.log (f t) : ℂ)+L t,
     (Complex.continuous_ofReal.comp hd).add L.continuous⟩,?_,?_⟩
   · intro t
     change Complex.exp ((Real.log (f t) : ℂ)+L t) = _
