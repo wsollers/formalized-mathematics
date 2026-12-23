@@ -1736,6 +1736,31 @@ theorem p087_l82 {n : ℕ} {U : Set (EuclideanSpace ℂ (Fin n))}
       inside a above)
 abbrev PointwiseMollificationLimit := @p087_l82
 
+-- The same normalization works for all positive radii. For any
+-- point of U, the inner regions eventually contain it as the radius shrinks.
+theorem theorem_2_4_10 {n : ℕ} {U : Set (EuclideanSpace ℂ (Fin n))}
+    {f : EuclideanSpace ℂ (Fin n) → EReal} (opened : IsOpen U) (h : p084_l03 U f) :
+    ∃ F : ℝ → EuclideanSpace ℂ (Fin n) → ℝ,
+      (∀ ε : ℝ, 0 < ε →
+        ContDiffOn ℝ ∞ (F ε) (innerRegion U ε) ∧
+        p084_l03 (innerRegion U ε) (fun x => ↑(F ε x)) ∧
+        ∀ x ∈ innerRegion U ε, f x ≤ ↑(F ε x)) ∧
+      ∀ x ∈ U, (∀ᶠ ε in 𝓝[>] (0 : ℝ), x ∈ innerRegion U ε) ∧
+        Tendsto (fun ε => (↑(F ε x) : EReal)) (𝓝[>] (0 : ℝ)) (𝓝 (f x)) := by
+  obtain ⟨C,pos,_,unit⟩ := p086_l16 (G := EuclideanSpace ℂ (Fin n)) volume
+  refine ⟨mollified volume f C,?_,?_⟩
+  · intro ε radius
+    exact ⟨fun _ inside =>
+      (p086_l71 volume h.1 h.2.1 pos radius inside).2.2.2.contDiffWithinAt,
+      p087_l03 volume opened h pos radius,
+      fun _ inside => p087_l37 opened h pos radius (unit ε radius) inside⟩
+  · intro x hx
+    refine ⟨?_,p087_l82 opened h pos unit hx⟩
+    obtain ⟨r,positive,subset⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (opened.mem_nhds hx)
+    filter_upwards [eventually_nhdsWithin_of_eventually_nhds (gt_mem_nhds positive)] with ε small
+    exact ⟨r,small,subset⟩
+abbrev SmoothPlurisubharmonicMajorants := @theorem_2_4_10
+
 -- Local bounds on the data pass to the integral. At a point with
 -- value −∞ only the upper bound is needed, including for the cutoff.
 lemma continuousMollificationLimit (μ : Measure G) [Measure.IsAddHaarMeasure μ]
