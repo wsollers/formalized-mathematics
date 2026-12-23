@@ -51,6 +51,131 @@ theorem exercise_8_7_1_c (f g : E → V) (p q : V → E) (x y : E) (a : ContDiff
     (h : f x=g y) (i : ContDiffAt ℝ 1 p (f x)) (j : ContDiffAt ℝ 1 q (g y)) :
     ContDiffAt ℝ 1 (p ∘ g) y ∧ ContDiffAt ℝ 1 (q ∘ f) x := by rw [h] at i; rw [← h] at j;exact ⟨i.comp _ b,j.comp _ a⟩
 
+-- 559:20–29. In the chart of Definition 1 the last coordinates vanish.
+-- Reading the first k coordinates and putting the zeros back recovers the point.
+private theorem surfaceProjection {S : Set (Point n)} {z : Point n} {p : ℕ}
+    (surface : definition_8_7_1 p k S) (onSurface : z ∈ S) :
+    ∃ (project : Point n → Point k) (restore : Point k → Point n),
+      ContDiffAt ℝ p project z ∧ ContDiffAt ℝ p restore (project z) ∧
+      ∀ᶠ w in 𝓝 z, w ∈ S → restore (project w) = w := by
+  obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le surface.1
+  obtain ⟨U, chart, inverse, inside, diffeo, image⟩ := surface.2 z onSurface
+  have flat := (figure_8_10 diffeo).mp image
+  obtain ⟨openU, openCube, intoCube, _, undo, _, smoothChart, smoothInverse⟩ := diffeo
+  let split : Point (k+m) ≃L[ℝ] (Point k × Point m) := EuclideanSpace.finAddEquivProd
+  let project := fun w => (split (chart w)).1
+  let insertZero := fun u : Point k => split.symm (u, 0)
+  have recover (w) (localPoint : w ∈ U) (inSurface : w ∈ S) :
+      insertZero (project w) = chart w := by
+    have tailZero : (split (chart w)).2 = 0 :=
+      (splitTail (chart w)).mpr ((flat w localPoint).mp inSurface)
+    apply split.injective
+    unfold insertZero
+    rw [split.apply_symm_apply]
+    exact Prod.ext rfl tailZero.symm
+  have insertSmooth : ContDiff ℝ p insertZero :=
+    split.symm.contDiff.comp (contDiff_id.prodMk contDiff_const)
+  have inCube : insertZero (project z) ∈ cube (k+m) := by
+    rw [recover z inside onSurface]
+    exact intoCube inside
+  refine ⟨project, inverse ∘ insertZero, ?_, ?_, ?_⟩
+  · exact (split.contDiff.contDiffAt.comp z
+      (smoothChart.contDiffAt (openU.mem_nhds inside))).fst
+  · exact (smoothInverse.contDiffAt (openCube.mem_nhds inCube)).comp _ insertSmooth.contDiffAt
+  · filter_upwards [openU.mem_nhds inside] with w hw
+    intro inSurface
+    exact (congrArg inverse (recover w hw inSurface)).trans (undo hw)
+
+-- Factoring f through the projected parameters forces their differential to
+-- be injective. It is a square map, so the inverse function theorem applies.
+private theorem regularProjection {p : ℕ} (positive : (p : ℕ∞ω) ≠ 0)
+    {f : Point k → Point n} {x : Point k} {coordinates : Point k → Point k}
+    {restore : Point k → Point n} (smooth : ContDiffAt ℝ p f x)
+    (fullRank : p523_l10 f x = k) (smoothCoordinates : ContDiffAt ℝ p coordinates x)
+    (smoothRestore : ContDiffAt ℝ p restore (coordinates x))
+    (factor : f =ᶠ[𝓝 x] restore ∘ coordinates) :
+    (fderiv ℝ coordinates x).IsInvertible := by
+  have injective : Function.Injective (fderiv ℝ f x) := by
+    let A := fderiv ℝ f x
+    have count := A.toLinearMap.finrank_range_add_finrank_ker
+    change finrank ℝ A.range + finrank ℝ A.ker = finrank ℝ (Point k) at count
+    change finrank ℝ A.range = k at fullRank
+    rw [fullRank, p447_l36] at count
+    have noKernel : finrank ℝ A.ker = 0 := by omega
+    exact (LinearMap.ker_eq_bot (f := A.toLinearMap)).mp (Submodule.finrank_eq_zero.mp noKernel)
+  have chain := (smoothRestore.differentiableAt positive).hasFDerivAt.comp x
+    (smoothCoordinates.differentiableAt positive).hasFDerivAt
+  have derivative := (smooth.differentiableAt positive).hasFDerivAt.unique
+    (chain.congr_of_eventuallyEq factor)
+  let D := fderiv ℝ coordinates x
+  have oneToOne : Function.Injective D := by
+    intro u v same
+    apply injective
+    rw [derivative]
+    exact congrArg (fderiv ℝ restore (coordinates x)) same
+  have bijective : Function.Bijective D :=
+    ⟨oneToOne, (LinearMap.injective_iff_surjective (f := D.toLinearMap)).mp oneToOne⟩
+  exact ⟨(LinearEquiv.ofBijective D.toLinearMap bijective).toContinuousLinearEquiv, rfl⟩
+
+private theorem smoothChangeOfParameters {p : ℕ} (positive : (p : ℕ∞ω) ≠ 0)
+    {S : Set (Point n)} {I J : Set (Point k)} {f g : Point k → Point n}
+    (surface : definition_8_7_1 p k S)
+    (openI : IsOpen I) (param : BijOn f I S) (smooth : ContDiffOn ℝ p f I)
+    (regular : ∀ x ∈ I, p523_l10 f x = k)
+    (openJ : IsOpen J) (into : MapsTo g J S) (otherSmooth : ContDiffOn ℝ p g J) :
+    ContDiffOn ℝ p (Function.invFunOn f I ∘ g) J := by
+  intro y inJ
+  obtain ⟨x, inI, samePoint⟩ := param.surjOn (into inJ)
+  obtain ⟨project, restore, smoothProject, smoothRestore, recover⟩ :=
+    surfaceProjection surface (param.mapsTo inI)
+  let coordinates := project ∘ f
+  have smoothAtX := smooth.contDiffAt (openI.mem_nhds inI)
+  have smoothCoordinates : ContDiffAt ℝ p coordinates x := smoothProject.comp x smoothAtX
+  have nearX : ∀ᶠ u in 𝓝 x, u ∈ I ∧ restore (coordinates u) = f u := by
+    filter_upwards [openI.mem_nhds inI, smoothAtX.continuousAt.eventually recover] with u hu back
+    exact ⟨hu, back (param.mapsTo hu)⟩
+  have invertible := regularProjection positive smoothAtX (regular x inI) smoothCoordinates
+    smoothRestore (nearX.mono fun _ h => h.2.symm)
+  obtain ⟨A, B, localInverse, _, inB, restrict, diffeo, _⟩ :=
+    theorem_8_6_1 (G := {u | u ∈ I ∧ restore (coordinates u) = f u}) nearX
+      smoothCoordinates positive invertible
+  obtain ⟨_, openB, _, localMaps, _, rightInverse, _, smoothInverse⟩ := diffeo
+  have nearTarget : B ∈ 𝓝 (project (g y)) := by
+    rw [← samePoint]
+    exact openB.mem_nhds inB
+  rw [samePoint] at smoothProject recover
+  have smoothAtY := otherSmooth.contDiffAt (openJ.mem_nhds inJ)
+  have projected := smoothProject.comp y smoothAtY
+  have localSmooth := (smoothInverse.contDiffAt nearTarget).comp y projected
+  apply ContDiffAt.contDiffWithinAt
+  apply localSmooth.congr_of_eventuallyEq
+  -- Both parametrizations land in the slice. Equal projected coordinates
+  -- give the same surface point, whose parameter is unique in I.
+  have nearY := smoothAtY.continuousAt.eventually recover
+  filter_upwards [openJ.mem_nhds inJ, projected.continuousAt.preimage_mem_nhds nearTarget, nearY] with t ht target back
+  let u := localInverse (project (g t))
+  have source : u ∈ I ∧ restore (coordinates u) = f u := restrict (localMaps target)
+  have coincide : coordinates u = project (g t) := rightInverse target
+  have sameImage : f u = g t :=
+    source.2.symm.trans ((congrArg restore coincide).trans (back (into ht)))
+  exact (congrArg (Function.invFunOn f I) sameImage.symm).trans
+    (param.injOn.leftInvOn_invFunOn source.1)
+
+-- §8.7 Exercise 1(c), 559:20–29. Supplied proof for every positive finite
+-- order of smoothness. Each inverse is the set inverse on the indicated domain.
+theorem exercise_8_7_1_c_charts {p : ℕ} (positive : (p : ℕ∞ω) ≠ 0)
+    {S : Set (Point n)} {I J : Set (Point k)} {f g : Point k → Point n}
+    (surface : definition_8_7_1 p k S)
+    (openI : IsOpen I) (first : BijOn f I S) (smoothF : ContDiffOn ℝ p f I)
+    (regularF : ∀ x ∈ I, p523_l10 f x = k)
+    (openJ : IsOpen J) (second : BijOn g J S) (smoothG : ContDiffOn ℝ p g J)
+    (regularG : ∀ y ∈ J, p523_l10 g y = k) :
+    ContDiffOn ℝ p (Function.invFunOn f I ∘ g) J ∧
+    ContDiffOn ℝ p (Function.invFunOn g J ∘ f) I :=
+  ⟨smoothChangeOfParameters positive surface openI first smoothF regularF openJ second.mapsTo smoothG,
+   smoothChangeOfParameters positive surface openJ second smoothG regularG openI first.mapsTo smoothF⟩
+abbrev SmoothChangesOfSurfaceParameters := @exercise_8_7_1_c_charts
+
 -- 559:31-33 The branch 0<ψ<π and −π<φ<π is regular. Inclination is uniquely recovered from z; the azimuth is the ordinary slit-plane argument.
 theorem exercise_8_7_2_a (u v : ℝ) (h : u∈Ioo 0 π) (j : v∈Ioo (-π) π) :
     let z := figure_8_6 1 u v

@@ -625,6 +625,15 @@ complement of a nonsingular minor without fixing its position.
 coordinate order, as in Appendix F. `NormalizeSliceChart` restricts
 the resulting global linear chart to the required unit cube.
 
+In §8.7 Exercise 1(c) (printed p. 539, PDF 559:20–29), the two
+displayed inverse maps signify bijections from open parameter domains
+onto the same embedded surface. `SmoothChangesOfSurfaceParameters`
+uses the set inverse on each domain and treats every positive finite
+order of smoothness, including the C¹ case of parts (a) and (b).
+Noncriticality means rank k at every parameter. Definition 1 supplies
+the common surface coordinates, so the proof needs no continuity
+assumption on either set inverse.
+
 **Applications.** Positive masses are required for the geometric-chain
 maximum. The heat kernel uses positive time and nonzero scale. The fluid
 calculations distinguish pressure from head, include density in gravity
