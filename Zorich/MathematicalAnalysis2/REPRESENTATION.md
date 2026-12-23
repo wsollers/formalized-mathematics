@@ -141,3 +141,32 @@ x₁ with x₁′. The supplied proofs establish the three sets of metric
 axioms separately. The square-root formula uses the planar triangle
 inequality from Volume I §7.1. Example 16 gives explicit bijections
 and verifies the Euclidean distance for both products.
+
+### Problems and exercises (§9.1.5)
+
+Problem 1 (PDF 25:27–33) retains continuity on the nonnegative ray.
+The proof uses only the two secant estimates from Example 2. For
+the bounded metric, apply the triangle inequality already proved
+on the line to consecutive lengths d(x,y) and d(y,z).
+
+Problem 2 (PDF 25:34–39) distinguishes the bar over a ball, meaning
+closure, from the tilde, meaning closed ball. The difference is
+visible in the discrete metric at radius one. Problem 3 uses the
+usual real line. Problem 4(b) takes the union of ambient balls of
+half each admissible subspace radius. If two new balls meet, the
+distance between their centers is less than the larger original
+radius, contrary to disjointness of the traces.
+
+Problem 5 (PDF 26:3–16) uses real infima and suprema. The set
+distance is interpreted on nonempty pairs. The singleton case
+gives the point-to-set distance in both directions. On the whole
+family of closed sets the real Hausdorff formula fails for two
+independent reasons. The empty set gives no real infimum, and
+the distances from the entire line to zero are unbounded.
+The corrected proof uses nonempty bounded closed sets. It bounds
+each family of point distances by distances to one fixed point
+of the target. For each intermediate point y, the distance from
+x to the third set is at most d(x,y) plus the distance from y to
+that set. Bound the latter by the directed supremum, take the
+infimum in y and then the supremum in x. Interchanging the two
+outer sets gives the second bound needed for the maximum.
