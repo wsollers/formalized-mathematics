@@ -75,20 +75,23 @@ theorem problem_4_1_117_e [FirstCountableTopology X] (unique : UniqueSequences X
 abbrev FirstCountableUniqueHausdorff := @problem_4_1_117_e
 
 theorem problem_4_1_118_a [T1Space X] (x : X) : @T1Space (Option X) (DuplicatedPointTopology x) := by
-  constructor
-  intro point
+  letI : TopologicalSpace (Option X) := DuplicatedPointTopology x
+  refine ⟨fun point => ?_⟩
   apply isOpen_compl_iff.mp
   rw [p055_l52]
   cases point with
-  | none => exact .inl ⟨by simp,by simp⟩
+  | none =>
+    refine .inl ⟨by simp,?_⟩
+    rw [show some ⁻¹' ({none}ᶜ : Set (Option X)) = univ by ext z; simp]
+    exact isOpen_univ
   | some y =>
     right
+    rw [show some ⁻¹' ({some y}ᶜ : Set (Option X)) = {y}ᶜ by ext z; simp]
     by_cases same : x = y
     · subst y
-      rw [show insert x (some ⁻¹' ({some x}ᶜ : Set (Option X))) = univ by ext z; simp; tauto]
+      rw [show insert x ({x}ᶜ : Set X) = univ by ext z; simp <;> tauto]
       exact isOpen_univ
-    · rw [show insert x (some ⁻¹' ({some y}ᶜ : Set (Option X))) = {y}ᶜ by
-          ext z; simp; grind]
+    · rw [insert_eq_of_mem (show x ∈ ({y}ᶜ : Set X) from same)]
       exact isOpen_compl_singleton
 abbrev DuplicationPreservesClosedPoints := @problem_4_1_118_a
 
@@ -116,24 +119,27 @@ theorem problem_4_1_119 (almost : AlmostDiscrete X) : NormalSpace X := by
   intro A B left right apart
   by_cases inside : x ∈ A
   · exact ⟨Bᶜ,B,right.isOpen_compl,opened (disjoint_left.1 apart inside),
-      fun _ member => disjoint_left.1 apart member,Subset.rfl,by simp⟩
+      fun _ member => disjoint_left.1 apart member,Subset.rfl,disjoint_compl_left⟩
   · exact ⟨A,Aᶜ,opened inside,left.isOpen_compl,Subset.rfl,
-      fun _ member => disjoint_left.1 apart.symm member,by simp⟩
+      fun _ member => disjoint_left.1 apart.symm member,disjoint_compl_right⟩
 abbrev AlmostDiscreteNormal := @problem_4_1_119
 
 theorem problem_4_1_120_a : Hereditary (@FirstCountableTopology.{u}) := by
   intro X topology countable S; infer_instance
 abbrev HereditaryFirstCountability := problem_4_1_120_a
-theorem problem_4_1_120_b : ¬ Hereditary (fun X [TopologicalSpace X] => ¬ FirstCountableTopology X) := by
+theorem problem_4_1_120_b : ¬ Hereditary.{u} (fun X [TopologicalSpace X] => ¬ FirstCountableTopology X) := by
   intro hereditary
-  letI := CocountableTopology ℝ
-  exact hereditary ℝ (problem_3_1_10 ℝ).2.2 {0} (example_3_1_4 (X := ↥({0} : Set ℝ)))
+  let Y := ULift.{u} ℝ
+  letI := CocountableTopology Y
+  let singleton : Set Y := {ULift.up (0 : ℝ)}
+  exact hereditary Y (problem_3_1_10 Y).2.2 singleton (example_3_1_4 (X := ↥singleton))
 abbrev FailureOfFirstCountabilityNotHereditary := problem_4_1_120_b
 
 theorem problem_4_1_121 [T1Space X] (other : TopologicalSpace X)
     (agree : ∀ (D : Type u) [Preorder D] [IsDirectedOrder D] [Nonempty D] (net : D → X),
-      (∃ x, Tendsto net atTop (𝓝 x)) ↔ ∃ x, Tendsto net atTop (@nhds X other x)) :
+      (∃ x, Tendsto net atTop (@nhds X topology x)) ↔ ∃ x, Tendsto net atTop (@nhds X other x)) :
     topology = other := by
+  letI : TopologicalSpace X := topology
   have same (F : Filter X) [F.NeBot] :
       (∃ x, F ≤ 𝓝 x) ↔ ∃ x, F ≤ @nhds X other x := by
     obtain ⟨inhabited,directed⟩ := example_3_4_6_a (p052_l50 F)
@@ -145,13 +151,15 @@ theorem problem_4_1_121 [T1Space X] (other : TopologicalSpace X)
     haveI : F.NeBot := @nhds_neBot X other x
     obtain ⟨y,limit⟩ := (same F).2 ⟨x,le_rfl⟩
     have equal : x = y := pure_le_nhds_iff.1 ((@pure_le_nhds X other x).trans limit)
-    exact equal.symm ▸ limit
+    subst y
+    exact limit
   apply le_antisymm _ finer
   apply (le_iff_nhds _ _).2
   intro x
   obtain ⟨y,limit⟩ := (same (𝓝 x)).1 ⟨x,le_rfl⟩
-  have equal := nhds_le_nhds_iff.1 (limit.trans (nhds_mono finer))
-  exact equal.symm ▸ limit
+  have equal : x = y := nhds_le_nhds_iff.1 (limit.trans (nhds_mono finer))
+  subst y
+  exact limit
 abbrev UnnamedNetConvergenceDeterminesTOne := @problem_4_1_121
 
 theorem problem_4_1_122 [NormalSpace X] {n : ℕ} {cover : Fin n → Set X}
