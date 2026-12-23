@@ -28,9 +28,9 @@ theorem example_11_2_1 [PseudoMetricSpace X] [PseudoMetricSpace Y] {f : X → Y}
   (problem_11_2_1 f).mp uniform ε positive
 abbrev EntourageGivesUniformDelta := @example_11_2_1 -- 229:32-51
 
-theorem problem_11_2_7 (u v : UniformSpace X) [@CompactSpace X u.toTopologicalSpace]
+theorem problem_11_2_7 (u v : UniformSpace X) [compact : @CompactSpace X u.toTopologicalSpace]
     (stronger : TopologicallyStronger u v) : u ≤ v :=
-  (theorem_11_2_1_a u v).mpr (CompactSpace.uniformContinuous_of_continuous
+  (theorem_11_2_1_a u v).mpr (@CompactSpace.uniformContinuous_of_continuous X X u v compact id
     ((theorem_11_2_1_b u v).mp stronger))
 abbrev CompactTopologyComparison := @problem_11_2_7 -- 232:15-18 CompactSpace.uniformContinuous_of_continuous
 theorem corollary_11_2_2 {u v : UniformSpace X} [compact : @CompactSpace X u.toTopologicalSpace]
@@ -39,9 +39,11 @@ theorem corollary_11_2_2 {u v : UniformSpace X} [compact : @CompactSpace X u.toT
   letI : @CompactSpace X v.toTopologicalSpace := equal ▸ compact
   exact le_antisymm (problem_11_2_7 u v equal.le) (problem_11_2_7 v u equal.ge)
 abbrev UniqueCompatibleCompactUniformity := @corollary_11_2_2 -- 231:31-38
-theorem problem_11_2_8 (d e : PseudoMetricSpace X) [@CompactSpace X d.toTopologicalSpace]
-    (same : d.toTopologicalSpace = e.toTopologicalSpace) : d.toUniformSpace = e.toUniformSpace :=
-  corollary_11_2_2 same
+theorem problem_11_2_8 (d e : PseudoMetricSpace X)
+    [@CompactSpace X d.toUniformSpace.toTopologicalSpace]
+    (same : d.toUniformSpace.toTopologicalSpace = e.toUniformSpace.toTopologicalSpace) :
+    d.toUniformSpace = e.toUniformSpace :=
+  corollary_11_2_2 (u := d.toUniformSpace) (v := e.toUniformSpace) same
 abbrev CompactEquivalentSemimetrics := @problem_11_2_8 -- 232:19-20
 theorem problem_11_2_108 :
     ∃ u v : UniformSpace ℕ, TopologicallyStronger u v ∧ ¬ u ≤ v := by
@@ -57,8 +59,10 @@ theorem p230_l18 :
 abbrev UniformContinuityNotTopological := p230_l18 -- 230:18-27
 
 theorem problem_11_2_202_forward {u v : UniformSpace X} (finer : u ≤ v) (A : Set X) :
-    closure[u.toTopologicalSpace] A ⊆ closure[v.toTopologicalSpace] A :=
-  closure.mono ((theorem_11_2_1_b u v).mpr ((theorem_11_2_1_a u v).mp finer).continuous)
+    closure[u.toTopologicalSpace] A ⊆ closure[v.toTopologicalSpace] A := by
+  have uniform := (theorem_11_2_1_a u v).mp finer
+  have continuous := @UniformContinuous.continuous X X u v id uniform
+  exact closure.mono ((theorem_11_2_1_b u v).mpr continuous)
 abbrev UniformRefinementShrinksClosures := @problem_11_2_202_forward -- 232:62
 
 theorem problem_11_2_202 :
@@ -97,7 +101,7 @@ def p230_l39 (C : Set (Set X)) := ∃ U ∈ 𝓤 X, ∀ x : X, ∃ A ∈ C, ball
 abbrev UniformCover := @p230_l39 -- 230:39-41
 
 theorem p230_l42 {C : Set (Set X)} (cover : UniformCover C) :
-    ∃ U ∈ 𝓤 X, U.IsSymm ∧ ∀ x : X, ∃ A ∈ C, ball x U ⊆ A := by
+    ∃ U ∈ 𝓤 X, SetRel.IsSymm U ∧ ∀ x : X, ∃ A ∈ C, ball x U ⊆ A := by
   obtain ⟨V,member,localCover⟩ := cover
   obtain ⟨U,known,symm,small⟩ := symm_of_uniformity member
   refine ⟨U,known,symm,fun x => ?_⟩
