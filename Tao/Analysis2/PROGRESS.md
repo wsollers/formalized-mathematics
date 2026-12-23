@@ -32,7 +32,8 @@
 | 4 | §4.3, PDF 86 line 28 through PDF 89 line 33, Exercise 4.3.1 | 17 | 0 | 0 |
 | 4 | §4.4, PDF 89 line 34 through PDF 92 line 39 | 12 | 0 | 0 |
 | 4 | §4.5, PDF 92 line 40 through PDF 93 line 27, Exercises 4.5.1–3 | 24 | 0 | 1 |
-| **Total** | **725 records** | **717** | **0** | **8** |
+| 4 | §4.5, PDF 93 line 27 through PDF 95 line 36, Exercises 4.5.5–10 | 25 | 0 | 0 |
+| **Total** | **750 records** | **742** | **0** | **8** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
@@ -58,8 +59,10 @@ of §4.1 are complete. All eight exercises of §4.2 are complete.
 Exercise 4.5.4 is proved with Remarks 4.2.9 and 4.2.11. Section 4.3
 including its exercise is complete. Section 4.4 is complete.
 
-Section 4.5 is complete through Proposition 4.5.4 and Exercises 4.5.1–4.
-Euler’s number is rounded to eight places in the text. The exact
-decimal prefix differs in its last digit. Both facts are proved.
-Next is the range of the exponential on PDF 93 line 27. Beyond that
-point only the exercises listed above and the page map are recorded.
+All ten exercises of §4.5 are proved, including the optional second
+proof of Exercise 4.5.10. Euler’s number is rounded to eight places
+in the text. The exact decimal prefix differs in its last digit.
+Both facts are proved.
+
+Next is §4.6 on PDF 95. Beyond §4.5 only Exercise 4.7.10 and the
+page map have been recorded.

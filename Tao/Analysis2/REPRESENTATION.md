@@ -704,3 +704,19 @@ estimate with n = 13 checks the rounded decimal in the text and rules
 out its literal interpretation as a prefix. The real exponent identity
 passes through natural, integer and rational exponents before applying
 the rational approximation construction of Volume I.
+
+## §4.5 Logarithm, growth estimates and joint continuity
+
+The logarithm uses the inverse of the exponential on its positive range. Integer powers and monotonicity control the range of the
+exponential. Volume I gives the intermediate value theorem, inverse
+continuity on bracketing closed segments and inverse differentiation.
+Integrating geometric powers by Theorem 4.1.6(e) gives the logarithm
+series on both sides of zero. The harmonic series precludes a larger
+radius. Abel’s theorem identifies the alternating endpoint sum without
+assuming its known value.
+
+For the growth result a unit-step ratio bound is iterated from an
+entire unit interval. This controls every sufficiently large real
+argument. The last exercise includes both the logarithm argument and
+a separate proof using the two fixed-variable continuity statements
+and squeezing.

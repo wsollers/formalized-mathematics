@@ -86,3 +86,10 @@ import Tao.Analysis2.Chapter04.ExponentialLaws
 import Tao.Analysis2.Chapter04.EulerNumber
 import Tao.Analysis2.Chapter04.EulerDecimal
 import Tao.Analysis2.Chapter04.EulerPower
+import Tao.Analysis2.Chapter04.LogarithmInverse
+import Tao.Analysis2.Chapter04.LogarithmLaws
+import Tao.Analysis2.Chapter04.LogarithmPowerSeries
+import Tao.Analysis2.Chapter04.LogarithmEndpoint
+import Tao.Analysis2.Chapter04.ExponentialGrowth
+import Tao.Analysis2.Chapter04.PolynomialGrowth
+import Tao.Analysis2.Chapter04.JointRealPower
