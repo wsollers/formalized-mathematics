@@ -2,6 +2,8 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter01.Forms
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Curvature
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.LinearAlgebra.Basis.Prod
+import Mathlib.LinearAlgebra.Matrix.Hermitian
+import Mathlib.LinearAlgebra.Matrix.Symmetric
 
 noncomputable section
 namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
@@ -764,5 +766,132 @@ theorem exercise_2_3_24_counterexample :
   subst v
   simp [p066_l71,p068_l03]
 abbrev FlatCircleBoundary := exercise_2_3_24_counterexample
+
+section QuadraticCoefficients
+
+open Matrix
+
+variable {n : ℕ}
+local notation "Coefficients" => Matrix (Fin n) (Fin n) ℂ
+
+-- The order of the factors in (2.2) puts the conjugated variable
+-- first in the mixed block.
+def quadraticExpansion (A B C : Coefficients) (z : Space n) :=
+  z ⬝ᵥ A *ᵥ z + star z ⬝ᵥ B *ᵥ star z + star z ⬝ᵥ C *ᵥ z
+
+private def symmetricPart (A : Coefficients) := (2 : ℂ)⁻¹ • (A + Aᵀ)
+
+private lemma symmetricPart_isSymm (A : Coefficients) : (symmetricPart A).IsSymm := by
+  rw [Matrix.IsSymm,symmetricPart,transpose_smul,transpose_add,transpose_transpose,add_comm]
+
+private lemma symmetricPart_value (A : Coefficients) (z : Space n) :
+    z ⬝ᵥ symmetricPart A *ᵥ z = z ⬝ᵥ A *ᵥ z := by
+  rw [symmetricPart,smul_mulVec,dotProduct_smul,add_mulVec,dotProduct_add,
+    dotProduct_transpose_mulVec,smul_eq_mul]
+  ring
+
+private lemma symmetricCoefficients {A B : Coefficients} (left : A.IsSymm) (right : B.IsSymm)
+    (same : ∀ z, z ⬝ᵥ A *ᵥ z = z ⬝ᵥ B *ᵥ z) : A = B := by
+  have swap {M : Coefficients} (symm : M.IsSymm) (x y : Space n) :
+      y ⬝ᵥ M *ᵥ x = x ⬝ᵥ M *ᵥ y := by
+    rw [← dotProduct_transpose_mulVec,symm.eq]
+  have pair (x y : Space n) : x ⬝ᵥ A *ᵥ y = x ⬝ᵥ B *ᵥ y := by
+    have h := same (x + y)
+    simp only [mulVec_add,add_dotProduct,dotProduct_add,swap left x y,swap right x y] at h
+    linear_combination (h - same x - same y) / 2
+  ext i j
+  simpa using pair (Pi.single i 1) (Pi.single j 1)
+
+private lemma mixedCoefficients {A B : Coefficients}
+    (same : ∀ z, star z ⬝ᵥ A *ᵥ z = star z ⬝ᵥ B *ᵥ z) : A = B := by
+  have pair (x y : Space n) : star x ⬝ᵥ A *ᵥ y = star x ⬝ᵥ B *ᵥ y := by
+    have plus := same (x + y)
+    have rotate := same (x + I • y)
+    simp only [star_add,mulVec_add,add_dotProduct,dotProduct_add] at plus
+    simp only [star_add,star_smul,star_def,conj_I,mulVec_add,mulVec_smul,add_dotProduct,
+      dotProduct_add,smul_dotProduct,dotProduct_smul,smul_eq_mul] at rotate
+    ring_nf at rotate
+    simp only [I_sq] at rotate
+    apply mul_left_cancel₀ I_ne_zero
+    linear_combination (I * (plus - same x - same y) + rotate - same x - same y) / 2
+  ext i j
+  simpa using pair (Pi.single i 1) (Pi.single j 1)
+
+private lemma scaledExpansion (A B C : Coefficients) (z : Space n) (a : ℂ) :
+    quadraticExpansion A B C (a • z) =
+      a ^ 2 * (z ⬝ᵥ A *ᵥ z) + (conj a) ^ 2 * (star z ⬝ᵥ B *ᵥ star z) +
+      (conj a * a) * (star z ⬝ᵥ C *ᵥ z) := by
+  simp only [quadraticExpansion,star_smul,star_def,mulVec_smul,smul_dotProduct,
+    dotProduct_smul,smul_eq_mul]
+  ring
+
+-- Evaluating at z, iz and (1+i)z separates the pure and mixed
+-- quadratic values. Polarization then recovers every entry.
+private lemma expansionUnique {A B C P Q R : Coefficients} (a : A.IsSymm) (b : B.IsSymm)
+    (p : P.IsSymm) (q : Q.IsSymm)
+    (same : quadraticExpansion A B C = quadraticExpansion P Q R) :
+    A = P ∧ B = Q ∧ C = R := by
+  have values (z : Space n) :
+      z ⬝ᵥ A *ᵥ z = z ⬝ᵥ P *ᵥ z ∧ star z ⬝ᵥ B *ᵥ star z = star z ⬝ᵥ Q *ᵥ star z ∧
+      star z ⬝ᵥ C *ᵥ z = star z ⬝ᵥ R *ᵥ z := by
+    have original := congrFun same z
+    unfold quadraticExpansion at original
+    have rotated := congrFun same (I • z)
+    rw [scaledExpansion,scaledExpansion,conj_I,I_sq,neg_sq,I_sq,neg_mul I I,I_mul_I] at rotated
+    have diagonal := congrFun same ((1 + I) • z)
+    have square : (1 + I) ^ 2 = 2 * I := by rw [add_sq,I_sq]; ring
+    have opposite : (1 + -I) ^ 2 = -(2 * I) := by rw [add_sq,neg_sq,I_sq]; ring
+    have product : (1 + -I) * (1 + I) = 2 := by
+      rw [add_mul,neg_mul,mul_add,mul_add,I_mul_I]
+      ring
+    rw [scaledExpansion,scaledExpansion,map_add,map_one,conj_I,square,opposite,product] at diagonal
+    have mixed : star z ⬝ᵥ C *ᵥ z = star z ⬝ᵥ R *ᵥ z := by
+      linear_combination (original + rotated) / 2
+    refine ⟨?_,?_,mixed⟩
+    · apply mul_left_cancel₀ I_ne_zero
+      linear_combination (2 * I * (original - mixed) + diagonal - 2 * mixed) / 4
+    · apply mul_left_cancel₀ I_ne_zero
+      linear_combination (2 * I * (original - mixed) - diagonal + 2 * mixed) / 4
+  exact ⟨symmetricCoefficients a p (fun z => (values z).1),
+    symmetricCoefficients b q (fun z => by simpa using (values (star z)).2.1),
+    mixedCoefficients (fun z => (values z).2.2)⟩
+
+private lemma conjugatePairing (A : Coefficients) (x y : Space n) :
+    star (x ⬝ᵥ A *ᵥ y) = star y ⬝ᵥ Aᴴ *ᵥ star x := by
+  rw [← star_dotProduct_star,star_mulVec,← dotProduct_mulVec]
+
+private lemma conjugateExpansion (A B C : Coefficients) (z : Space n) :
+    star (quadraticExpansion A B C z) = quadraticExpansion Bᴴ Aᴴ Cᴴ z := by
+  simp only [quadraticExpansion,star_add,conjugatePairing,star_star]
+  rw [add_comm (star z ⬝ᵥ Aᴴ *ᵥ star z)]
+
+theorem exercise_2_3_14 (A B C : Coefficients) :
+    ∃ P Q : Coefficients, P.IsSymm ∧ Q.IsSymm ∧
+      quadraticExpansion A B C = quadraticExpansion P Q C ∧
+      (∀ X Y Z : Coefficients, X.IsSymm → Y.IsSymm →
+        quadraticExpansion A B C = quadraticExpansion X Y Z → P = X ∧ Q = Y ∧ C = Z) ∧
+      ((∀ z, (quadraticExpansion A B C z).im = 0) →
+        (∀ k l, Q k l = conj (P k l)) ∧ C.IsHermitian) := by
+  let P := symmetricPart A
+  let Q := symmetricPart B
+  have p : P.IsSymm := symmetricPart_isSymm A
+  have q : Q.IsSymm := symmetricPart_isSymm B
+  have equivalent : quadraticExpansion A B C = quadraticExpansion P Q C := by
+    funext z
+    simp only [P,Q,quadraticExpansion,symmetricPart_value]
+  refine ⟨P,Q,p,q,equivalent,fun _ _ _ x y equal =>
+    expansionUnique p q x y (equivalent.symm.trans equal),?_⟩
+  intro real
+  rw [equivalent] at real
+  have fixed : quadraticExpansion P Q C = quadraticExpansion Qᴴ Pᴴ Cᴴ := by
+    funext z
+    rw [← conjugateExpansion,star_def]
+    exact (Complex.conj_eq_iff_im.mpr (real z)).symm
+  obtain ⟨_,conjugate,hermitian⟩ := expansionUnique p q q.conjTranspose p.conjTranspose fixed
+  refine ⟨fun k l => ?_,hermitian.symm⟩
+  rw [conjugate,conjTranspose_apply,p.apply k l,star_def]
+abbrev UniqueRealQuadraticExpansion := @exercise_2_3_14
+
+end QuadraticCoefficients
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02

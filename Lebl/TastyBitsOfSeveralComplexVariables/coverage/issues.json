@@ -33,7 +33,6 @@
     {"id":"p073_l19","pdf":[73,74],"lines":[19,8],"issue":"No verification of the implicit graph jets after the mixed and square correction."},
     {"id":"p074_l20","pdf":[74,74],"lines":[20,45],"issue":"Need a composition rule for third-order vanishing under the near-identity shear."},
     {"id":"p074_l52","pdf":[74,74],"lines":[46,59],"issue":"No formal congruence basis with inertia counts."},
-    {"id":"exercise_2_3_14","pdf":[75,75],"lines":[3,6],"issue":"Need uniqueness of the quadratic expansion in complex variables and their conjugates after symmetrizing."},
     {"id":"lemma_2_3_10","pdf":[75,75],"lines":[7,11],"issue":"Need a remaining real square in the normalized tangent graph and a proof of strong curvature after the change."},
     {"id":"exercise_2_3_15","pdf":[75,75],"lines":[12,13],"issue":"The normalization leaving a positive last real square is not established."},
     {"id":"exercise_2_3_16","pdf":[75,75],"lines":[14,15],"issue":"Both the normal form and invariance needed for the two implications remain open."},

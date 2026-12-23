@@ -185,6 +185,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   the first-type pairing by four, so its diagonal is the sum of the real
   Hessian on `v` and `J v`, divided by four. The Levi form restricts
   that diagonal to complex tangents.
+- For (2.2) on p. 74, `quadraticExpansion` places the conjugated
+  vector first in the mixed term. Its two pure matrices act on z
+  and its conjugate respectively, with no implicit conjugation in
+  Lean's dot product. The reality condition says the imaginary
+  part is zero at every vector.
 - `false` tests nonnegativity, `true` strict positivity on nonzero
   directions. A weak point passes only the former. `leviIndex` uses the
   maximal complex dimensions of negative and positive definite subspaces
