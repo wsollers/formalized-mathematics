@@ -3,6 +3,7 @@ import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
 
 noncomputable section
 namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
@@ -335,6 +336,177 @@ theorem exercise_2_4_19 (n : ℕ) :
 abbrev PluriharmonicImpliesHarmonic := @exercise_2_4_19
 
 end AmbientHarmonicity
+
+section LocalHolomorphicParts
+
+variable {n : ℕ} {U : Set (Space n)} {u : Space n → ℝ}
+
+-- The (1,0) part of a real differential α takes v to
+-- (α(v) − i α(iv))/2. Keep the real scalar structure for integration.
+def holomorphicPart (n : ℕ) :
+    (Space n →L[ℝ] ℝ) →L[ℝ] (Space n →L[ℝ] ℂ) :=
+  let J := (I • ContinuousLinearMap.id ℂ (Space n)).restrictScalars ℝ
+  let rotate := (ContinuousLinearMap.compL ℝ (Space n) (Space n) ℝ).flip J
+  let includeReal := ContinuousLinearMap.compL ℝ (Space n) ℝ ℂ ofRealCLM
+  (2 : ℂ)⁻¹ • (includeReal - I • includeReal.comp rotate)
+
+lemma holomorphicPart_apply (α : Space n →L[ℝ] ℝ) (v : Space n) :
+    holomorphicPart n α v = ((α v : ℂ) - I * (α (I • v) : ℂ)) / 2 := by
+  simp [holomorphicPart,div_eq_inv_mul]
+
+lemma holomorphicPart_rotate (α : Space n →L[ℝ] ℝ) (v : Space n) :
+    holomorphicPart n α v + I * holomorphicPart n α (I • v) = 0 := by
+  rw [holomorphicPart_apply,holomorphicPart_apply,J_sq,map_neg,ofReal_neg]
+  linear_combination (α v : ℂ) * I_sq / 2
+
+def complexDifferential (u : Space n → ℝ) (y : Space n) :=
+  holomorphicPart n (fderiv ℝ u y)
+
+-- Use the mixed derivatives of Exercise 2.4.18 to show that ∂u is
+-- closed. Its derivative is then complex linear in either variable.
+private lemma complexDifferential_closed (opened : IsOpen U) (h : definition_2_4_8 U u)
+    {y : Space n} (hy : y ∈ U) (v w : Space n) :
+    holomorphicPart n (p058_l58 u y v) w = holomorphicPart n (p058_l58 u y w) v := by
+  have zero : complexHessianMatrix u y = 0 :=
+    Matrix.ext ((exercise_2_4_18 opened h.1).mp h y hy)
+  have smooth := h.1.contDiffAt (opened.mem_nhds hy)
+  have trace (a : Space n) : p058_l58 u y a a + p058_l58 u y (I • a) (I • a) = 0 := by
+    have diag := complexHessianMatrix_eval smooth a
+    rw [zero] at diag
+    have z : p066_l90 u y a a = 0 := by simpa using diag.symm
+    have r := p068_l03 u y a
+    rw [z,zero_re] at r
+    linarith
+  have sym : ∀ a b, p058_l58 u y a b = p058_l58 u y b a :=
+    smooth.isSymmSndFDerivAt (by simp)
+  have cross : p058_l58 u y v (I • w) = p058_l58 u y w (I • v) := by
+    have mixed := trace (v + I • w)
+    rw [smul_add,J_sq] at mixed
+    simp only [map_add,map_neg,add_apply,neg_apply,
+      sym (I • w) v,sym (I • v) w] at mixed
+    linarith [trace v,trace w]
+  rw [holomorphicPart_apply,holomorphicPart_apply,sym v w,cross]
+
+-- Integrating a primitive's differential along a C¹ path depends
+-- only on its endpoints. Apply the interval FTC to the composite.
+lemma integralOfPrimitive {form : Space n → Space n →L[ℝ] ℂ} {F : Space n → ℂ}
+    (continuous : ContinuousOn form U) (primitive : ∀ y ∈ U, HasFDerivAt F (form y) y)
+    {a b : Space n} (γ : Path a b) (regular : ContDiffOn ℝ 1 γ.extend (Icc 0 1))
+    (inside : ∀ t, γ t ∈ U) : curveIntegral form γ = F b - F a := by
+  have maps : MapsTo γ.extend (Icc 0 1) U := fun _ _ => inside _
+  have cont : ContinuousOn (F ∘ γ.extend) (Icc 0 1) :=
+    (show ContinuousOn F U from fun y hy => (primitive y hy).continuousAt.continuousWithinAt).comp
+      regular.continuousOn maps
+  have along (t : ℝ) (ht : t ∈ Ioo (0 : ℝ) 1) :
+      HasDerivAt (F ∘ γ.extend) (curveIntegralFun form γ t) t := by
+    have near := Icc_mem_nhds ht.1 ht.2
+    rw [curveIntegralFun_def,derivWithin_of_mem_nhds near]
+    exact (primitive _ (maps (mem_of_mem_nhds near))).comp_hasDerivAt t
+      ((regular.contDiffAt near).differentiableAt_one.hasDerivAt)
+  rw [curveIntegral_def,intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le zero_le_one cont along
+    (continuous.curveIntegrable_of_contDiffOn regular inside)]
+  simp
+
+-- Integrate ∂u on a ball centred at p. Its coefficients are
+-- holomorphic, and the primitive F satisfies F + conj F = u − u(p).
+lemma pluriharmonicPrimitive (opened : IsOpen U) (h : definition_2_4_8 U u)
+    {p : Space n} {r : ℝ} (positive : 0 < r) (subset : ball p r ⊆ U) :
+    ∃ F : Space n → ℂ, DifferentiableOn ℂ F (ball p r) ∧
+      (∀ v, DifferentiableOn ℂ (fun y => complexDifferential u y v) (ball p r)) ∧
+      (∀ y ∈ ball p r, HasFDerivAt F (complexDifferential u y) y) ∧
+      (∀ y (γ : Path p y), ContDiffOn ℝ 1 γ.extend (Icc 0 1) →
+        (∀ t, γ t ∈ ball p r) → curveIntegral (complexDifferential u) γ = F y) ∧
+      EqOn (fun y => 2 * (F y).re + u p) u (ball p r) := by
+  let form := complexDifferential u
+  let Dform (y : Space n) := (holomorphicPart n).comp (p058_l58 u y)
+  have derivative (y) (hy : y ∈ ball p r) : HasFDerivAt form (Dform y) y :=
+    (holomorphicPart n).hasFDerivAt.comp y
+      (((h.1.contDiffAt (opened.mem_nhds (subset hy))).fderiv_right
+        (m := 1) (by norm_num)).differentiableAt_one.hasFDerivAt)
+  have closed (y) (hy : y ∈ ball p r) (v w : Space n) : Dform y v w = Dform y w v :=
+    complexDifferential_closed opened h (subset hy) v w
+  let F := fun y => curveIntegral form (Path.segment p y)
+  have centre : p ∈ ball p r := mem_ball_self positive
+  have zero : F p = 0 := by simp [F]
+  have primitive (y) (hy : y ∈ ball p r) : HasFDerivAt F (form y) y :=
+    ((convex_ball p r).hasFDerivWithinAt_curveIntegral_segment_of_hasFDerivWithinAt_symmetric
+      (fun a ha => (derivative a ha).hasFDerivWithinAt)
+      (fun a ha v _ w _ => closed a ha v w) centre hy).hasFDerivAt (isOpen_ball.mem_nhds hy)
+  refine ⟨F,?_,?_,primitive,?_,?_⟩
+  · intro y hy
+    apply DifferentiableAt.differentiableWithinAt
+    apply (p063_l57 (primitive y hy).differentiableAt).mpr
+    rw [(primitive y hy).fderiv]
+    exact holomorphicPart_rotate _
+  · intro v y hy
+    have eval := (derivative y hy).clm_apply (hasFDerivAt_const v y)
+    apply DifferentiableAt.differentiableWithinAt
+    apply (p063_l57 eval.differentiableAt).mpr
+    intro w
+    rw [eval.fderiv]
+    simp only [add_apply,ContinuousLinearMap.comp_apply,
+      zero_apply,map_zero,zero_add]
+    change Dform y w v + I * Dform y (I • w) v = 0
+    rw [closed y hy w v,closed y hy (I • w) v]
+    exact holomorphicPart_rotate _ _
+  · intro y γ regular inside
+    have cont : ContinuousOn form (ball p r) :=
+      fun a ha => (derivative a ha).continuousAt.continuousWithinAt
+    rw [integralOfPrimitive cont primitive γ regular inside,zero,sub_zero]
+  · have normalized (y) (hy : y ∈ ball p r) :
+        HasFDerivAt (fun z => 2 * (F z).re + u p) (fderiv ℝ u y) y := by
+      have d := ((reCLM.hasFDerivAt.comp y (primitive y hy)).const_mul 2).add_const (u p)
+      have recover : (2 : ℝ) • (reCLM.comp (form y)) = fderiv ℝ u y := by
+        ext v
+        simp [form,complexDifferential,holomorphicPart_apply]
+        ring
+      rw [← recover]
+      exact d
+    refine isOpen_ball.eqOn_of_fderiv_eq (convex_ball p r).isPreconnected
+      (fun y hy => (normalized y hy).differentiableAt.differentiableWithinAt)
+      (fun y hy => ((h.1.contDiffAt (opened.mem_nhds (subset hy))).differentiableAt
+        (by norm_num)).differentiableWithinAt) (fun y hy => (normalized y hy).fderiv)
+      centre ?_
+    simp [zero]
+
+theorem exercise_2_4_20 (opened : IsOpen U) :
+    definition_2_4_8 U u ↔ ∀ p ∈ U, ∃ V, IsOpen V ∧ p ∈ V ∧ V ⊆ U ∧
+      ∃ F : Space n → ℂ, DifferentiableOn ℂ F V ∧
+        (EqOn (fun y => (F y).re) u V ∨ EqOn (fun y => (F y).im) u V) := by
+  constructor
+  · intro h p hp
+    obtain ⟨r,positive,subset⟩ := Metric.mem_nhds_iff.mp (opened.mem_nhds hp)
+    obtain ⟨F,holo,_,_,_,realPart⟩ := pluriharmonicPrimitive opened h positive subset
+    refine ⟨ball p r,isOpen_ball,mem_ball_self positive,subset,fun y => 2 * F y + ↑(u p),
+      (holo.const_mul 2).add_const _,.inl ?_⟩
+    intro y hy
+    simpa using realPart hy
+  · intro parts
+    have realPart (p) (hp : p ∈ U) : ∃ V, IsOpen V ∧ p ∈ V ∧
+        ∃ F : Space n → ℂ, DifferentiableOn ℂ F V ∧ EqOn (fun y => (F y).re) u V := by
+      obtain ⟨V,openV,inside,_,F,holo,eq | eq⟩ := parts p hp
+      · exact ⟨V,openV,inside,F,holo,eq⟩
+      · refine ⟨V,openV,inside,fun y => -I * F y,holo.const_mul _,?_⟩
+        intro y hy
+        simpa using eq hy
+    constructor
+    · intro p hp
+      obtain ⟨V,openV,inside,F,holo,eq⟩ := realPart p hp
+      have smooth : ContDiffOn ℝ 2 F V :=
+        contDiffOn_infty.mp (proposition_1_1_3 openV (of_joint openV holo)).1 2
+      have localSmooth : ContDiffOn ℝ 2 u V :=
+        (reCLM.contDiff.comp_contDiffOn smooth).congr eq.symm
+      exact (localSmooth.contDiffAt (openV.mem_nhds inside)).contDiffWithinAt
+    · intro a v z hz
+      obtain ⟨V,openV,inside,F,holo,eq⟩ := realPart (line a v z) hz
+      have localEq : (fun w => (F (line a v w)).re) =ᶠ[𝓝 z] u ∘ line a v := by
+        filter_upwards [(openV.preimage (line_diff a v).continuous).mem_nhds
+          (show z ∈ line a v ⁻¹' V from inside)] with w hw
+        exact eq hw
+      exact (harmonicAt_congr_nhds localEq).mp ((p083_l43 openV holo a v).1 z inside)
+abbrev PluriharmonicIffLocalHolomorphicParts := @exercise_2_4_20
+
+end LocalHolomorphicParts
 
 lemma support_psh {u : E → ℝ} (o : IsOpen U) (c : ContinuousOn u U)
     (h : ∀ p ∈ U, ∃ F : E → ℂ, DifferentiableOn ℂ F U ∧ (F p).re = u p ∧

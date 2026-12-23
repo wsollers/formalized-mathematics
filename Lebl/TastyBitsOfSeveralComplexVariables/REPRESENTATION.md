@@ -195,6 +195,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   product to compute the ambient Laplacian. The real inner product
   with the kth coordinate vector is the real part of coordinate k.
   This identifies the quadratic counterexample with the example on p. 10.
+- Exercise 2.4.20 represents ∂u on a vector v by
+  `(Du(v) − i Du(iv))/2`. The real-linear map has complex-linear
+  values in the direction variable by `holomorphicPart_rotate`.
+  Taking v along each coordinate axis gives the coefficients of the
+  one-form in Lebl's hint. On a ball about p its primitive F satisfies
+  `2 Re F + u(p) = u`, including the case of nonzero center value.
 - In Proposition 2.4.9 (p. 85), `complexHessianMatrix` evaluates the
   Hermitian form of §2.3 on the coordinate basis. Its quadratic form
   on `v` is `ComplexHessian u p v v`. The real part is one quarter
