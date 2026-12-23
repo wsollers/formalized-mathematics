@@ -1,4 +1,4 @@
-import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Levi
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Definers
 
 noncomputable section
 namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
@@ -153,6 +153,112 @@ theorem p072_l10 (o : IsOpen U) (w : IsOpen V) (d : definition_1_4_1 U V f g)
   have k := (proposition_2_3_2 o w ⟨df,dg,m,n,l,j⟩ inter_subset_left smooth).2 p hp
   exact ⟨t,k.2 _ _ t (by rwa [image]) false⟩
 abbrev BiholomorphicLevelPullback := @p072_l10
+
+-- A defining equation only uses the germ of its zero set.
+private lemma sameLocalEquation {p : Space n} {M N : Set (Space n)} {r : Space n → ℝ}
+    (h : p054_l20 ∞ M p r) (near : ∀ᶠ x in 𝓝 p, x ∈ M ↔ x ∈ N) :
+    p054_l20 ∞ N p r := by
+  obtain ⟨hp,B,hB,op,d,eq⟩ := h
+  obtain ⟨C,hC,oc,pc⟩ := mem_nhds_iff.mp near
+  refine ⟨near.self_of_nhds.mp hp,B ∩ C,inter_mem hB (oc.mem_nhds pc),op.inter oc,
+    d.mono inter_subset_left,?_⟩
+  rintro x ⟨xb,xc⟩
+  exact ⟨(eq x xb).1,(show x ∈ M ↔ x ∈ N from hC xc).symm.trans (eq x xb).2⟩
+
+private lemma orientedPullback {A B : Set (Space n)} {p : Space n} {s : Space n → ℝ}
+    (a : p054_l25 A) (b : p054_l25 B) (o : IsOpen U) (w : IsOpen V)
+    (d : definition_1_4_1 U V f g) (hp : p ∈ U)
+    (image : f '' (A ∩ U) = B ∩ V) (hs : oriented ∞ B (f p) s) :
+    oriented ∞ A p (s ∘ f) := by
+  have df := (map_iff o).mp d.1
+  have dg := (map_iff w).mp d.2.1
+  have m := d.2.2.1
+  have l := d.2.2.2.2.1
+  have j := d.2.2.2.2.2
+  have inside (x) (hx : x ∈ U) : x ∈ A ↔ f x ∈ B := by
+    constructor
+    · intro h
+      exact (image ▸ mem_image_of_mem f (show x ∈ A ∩ U from ⟨h,hx⟩) : f x ∈ B ∩ V).1
+    · intro h
+      obtain ⟨y,⟨hy,yu⟩,eq⟩ := (show f x ∈ f '' (A ∩ U) by rw [image]; exact ⟨h,m hx⟩)
+      have same : y = x := by rw [← l yu,eq,l hx]
+      rwa [← same]
+  have closed (x) (hx : x ∈ U) : x ∈ closure A ↔ f x ∈ closure B := by
+    rw [mem_closure_iff_nhds, mem_closure_iff_nhds]
+    constructor
+    · intro hxA C hc
+      have pull := (df.continuousOn.continuousAt (o.mem_nhds hx)).preimage_mem_nhds hc
+      obtain ⟨y,⟨hy,yu⟩,ya⟩ := hxA _ (inter_mem pull (o.mem_nhds hx))
+      exact ⟨f y,hy,(inside y yu).mp ya⟩
+    · intro hxB C hc
+      have pre := dg.continuousOn.continuousAt (w.mem_nhds (m hx))
+      have hc' : C ∈ 𝓝 (g (f x)) := by rwa [l hx]
+      obtain ⟨y,⟨hy,yv⟩,yb⟩ := hxB _ (inter_mem (pre.preimage_mem_nhds hc') (w.mem_nhds (m hx)))
+      obtain ⟨z,⟨za,zu⟩,rfl⟩ := (show y ∈ f '' (A ∩ U) by rw [image]; exact ⟨yb,yv⟩)
+      exact ⟨z,by simpa only [mem_preimage,l zu] using hy,za⟩
+  have restrictBoundary (y) (hy : y ∈ V) (r) (hr : oriented ∞ B y r) :
+      p054_l20 ∞ (V ∩ frontier B) y r := by
+    apply sameLocalEquation hr.1
+    filter_upwards [w.mem_nhds hy] with z hz
+    simp [hz]
+  have localSmooth : definition_2_2_1 ∞ (V ∩ frontier B) := by
+    rintro y ⟨hy,yb⟩
+    obtain ⟨r,hr⟩ := b.2 y yb
+    exact ⟨r,restrictBoundary y hy r hr⟩
+  have pull := (p072_l10 o w d inter_subset_left localSmooth).2 p
+    ⟨hp,m hp,hs.1.1⟩ s (restrictBoundary _ (m hp) s hs)
+  constructor
+  · apply sameLocalEquation pull.1
+    filter_upwards [o.mem_nhds hp] with x hx
+    simp [hx,m hx,frontier,a.1.interior_eq,b.1.interior_eq,closed x hx,inside x hx]
+  · filter_upwards [o.mem_nhds hp,
+      (df.continuousOn.continuousAt (o.mem_nhds hp)).eventually hs.2] with x hx h
+    exact ⟨(inside x hx).trans h.1,(not_congr (closed x hx)).trans h.2⟩
+
+-- Theorem 2.3.8. The coordinates need agree only on the indicated
+-- neighborhoods. Both defining equations may be chosen independently.
+theorem theorem_2_3_8 {A B : Set (Space n)} {p : Space n}
+    (a : p054_l25 A) (b : p054_l25 B) (pa : p ∈ frontier A) (pb : f p ∈ frontier B)
+    (o : IsOpen U) (w : IsOpen V) (hp : p ∈ U) (d : definition_1_4_1 U V f g)
+    (image : f '' (A ∩ U) = B ∩ V) :
+    (∀ r s, oriented ∞ A p r → oriented ∞ B (f p) s → leviIndex r p = leviIndex s (f p)) ∧
+    ∀ strict, definition_2_3_5 strict A p ↔ definition_2_3_5 strict B (f p) := by
+  obtain ⟨df,dg,m,k,l,j⟩ := d
+  have fhol := (map_iff o).mp df
+  have ghol := (map_iff w).mp dg
+  have fp := fhol.differentiableAt (o.mem_nhds hp)
+  have gp := ghol.differentiableAt (w.mem_nhds (m hp))
+  have left := inverse_jet o w (real_smooth o fhol) (real_smooth w ghol) m l hp
+  have right := inverse_jet w o (real_smooth w ghol) (real_smooth o fhol) k j (m hp)
+  rw [l hp] at right
+  rw [fp.fderiv_restrictScalars ℝ,gp.fderiv_restrictScalars ℝ] at left right
+  let D : Space n ≃ₗ[ℂ] Space n :=
+    { (fderiv ℂ f p).toLinearMap with
+      invFun := fderiv ℂ g (f p)
+      left_inv := left
+      right_inv := right }
+  have compare (r s) (hr : oriented ∞ A p r) (hs : oriented ∞ B (f p) s) :
+      leviIndex r p = leviIndex s (f p) ∧ ∀ strict, leviTest strict r p ↔ leviTest strict s (f p) := by
+    have pulled := orientedPullback a b o w ⟨df,dg,m,k,l,j⟩ hp image hs
+    have intrinsic := (proposition_2_3_6 hr pulled).2.2
+    obtain ⟨_,W,hw,_,smooth,_⟩ := hs.1
+    have regular : ContDiffOn ℂ ∞ f U :=
+      contDiffOn_pi.mpr fun i => complex_smooth o (of_joint o (differentiableOn_pi.mp fhol i))
+    have order : (2 : WithTop ℕ∞) ≤ ∞ := WithTop.coe_le_coe.mpr le_top
+    have hol : ContDiffAt ℂ 2 f p := (regular.contDiffAt (o.mem_nhds hp)).of_le order
+    have twice : ContDiffAt ℝ 2 s (f p) := (smooth.contDiffAt hw).of_le order
+    have chain := ((p071_l207 hol twice).2 D (fun _ => rfl)).2
+    exact ⟨intrinsic.1.trans chain.1,fun strict => (intrinsic.2 strict).trans (chain.2 strict)⟩
+  refine ⟨fun r s hr hs => (compare r s hr hs).1,fun strict => ?_⟩
+  constructor
+  · rintro ⟨_,r,hr,test⟩
+    obtain ⟨s,hs⟩ := b.2 _ pb
+    exact ⟨b,s,hs,((compare r s hr hs).2 strict).mp test⟩
+  · rintro ⟨_,s,hs,test⟩
+    obtain ⟨r,hr⟩ := a.2 _ pa
+    exact ⟨a,r,hr,((compare r s hr hs).2 strict).mpr test⟩
+
+abbrev BiholomorphicLeviInvariance := @theorem_2_3_8
 
 end Complex
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
