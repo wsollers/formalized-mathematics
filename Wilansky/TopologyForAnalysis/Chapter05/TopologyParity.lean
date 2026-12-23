@@ -101,15 +101,17 @@ abbrev ConnectedTopologyCountOdd := problem_5_2_205_e
 theorem problem_5_2_205_f (n : ℕ) (enough : 2 ≤ n) : Even (ConnectedKolmogorovCount n) := by
   apply pairedCard dual doubleDual
   · intro family inside
-    obtain ⟨_,valid,connected,separate⟩ := Finset.mem_filter.mp inside
+    simp only [Finset.mem_filter,Finset.mem_univ,true_and] at inside ⊢
+    obtain ⟨valid,connected,separate⟩ := inside
     obtain ⟨legal,whole⟩ := connectedDual valid connected
-    refine Finset.mem_filter.mpr ⟨Finset.mem_univ _,legal,whole,?_⟩
+    refine ⟨legal,whole,?_⟩
     intro x y different
     obtain ⟨U,member,distinguishes⟩ := separate x y different
     refine ⟨Uᶜ,dualMember.mpr (by simpa using member),?_⟩
     simpa only [Finset.mem_compl,not_iff_not] using distinguishes
   · intro family inside fixed
-    obtain ⟨_,valid,connected,separate⟩ := Finset.mem_filter.mp inside
+    simp only [Finset.mem_filter,Finset.mem_univ,true_and] at inside
+    obtain ⟨valid,connected,separate⟩ := inside
     let x : Fin n := ⟨0,by omega⟩
     let y : Fin n := ⟨1,by omega⟩
     obtain ⟨U,member,different⟩ := separate x y (by simp [x,y])
