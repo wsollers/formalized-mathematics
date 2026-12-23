@@ -28,7 +28,6 @@
     {"id":"p075_l16","pdf":[75,75],"lines":[16,23],"issue":"No explicit local obstruction to convexifying all nearby points."},
     {"id":"p075_l24","pdf":[75,75],"lines":[24,33],"issue":"The local extension direction and the converse global holomorphic separation are unresolved."},
     {"id":"theorem_2_3_11","pdf":[75,77],"lines":[34,24],"issue":"The normal chart, uniform figure placement and agreement on a local component are missing."},
-    {"id":"p076_l15","pdf":[76,76],"lines":[15,37],"issue":"The shrinking and inward displacement once a contact line is available are drafted. Obtaining that line from the normalized third-order error and a uniform thickening still needs estimates."},
     {"id":"p076_l38","pdf":[76,76],"lines":[38,56],"issue":"Need an explicit affine rescaling of the thickened figure and transfer through the chart."},
     {"id":"p077_l41","pdf":[77,77],"lines":[40,41],"issue":"The singular zero set requires a separate argument instead of an implicit parametrization."},
     {"id":"exercise_2_3_23","pdf":[78,78],"lines":[12,13],"issue":"Missing local complex leaves or a substitute tangency argument for a smooth, not necessarily analytic, hypersurface."},

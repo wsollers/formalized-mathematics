@@ -1,4 +1,5 @@
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.CartanThullen
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Transport
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Topology.Connected.Clopen
@@ -6,7 +7,7 @@ import Mathlib.Topology.Connected.Clopen
 noncomputable section
 namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
 open Chapter01 Complex Metric Set Filter InnerProductSpace
-open scoped Topology ComplexConjugate
+open scoped Topology ComplexConjugate ContDiff
 variable {n : ℕ} {U K : Set (Space n)}
 
 -- Choose the two-coordinate projection before maximizing. No change of
@@ -94,13 +95,13 @@ abbrev CompactHoleObstructsPshHulls := @exercise_2_5_3_higher
 
 -- Shrink the parameter disc about its point of contact first. The same
 -- inward vector then decreases the definer throughout the resulting tube.
-private lemma inward_discs (sm : p054_l25 U) {p a v : Space n} (hp : p ∈ frontier U)
-    (nv : v ≠ 0) (hit : p ∈ line a v '' Chapter00.UnitDisc)
-    (sub : (line a v '' Chapter00.UnitDisc) \ {p} ⊆ U) :
-    ∃ w : Space n, ∃ r > 0, ∀ t ∈ Icc (0:ℝ) r, ∀ u ∈ closedBall (0:ℂ) r,
+private lemma translateContact {p v : Space n} {g : Space n → ℝ}
+    (definer : oriented ∞ U p g)
+    (contact : ∀ᶠ u : ℂ in 𝓝 0, u ≠ 0 → p + u • v ∈ U) :
+    ∃ w : Space n, fderiv ℝ g p w = -1 ∧ ∃ r > 0,
+      ∀ t ∈ Icc (0:ℝ) r, ∀ u ∈ closedBall (0:ℂ) r,
       0 < t ∨ u ≠ 0 → line (p + t • w) v u ∈ U := by
-  obtain ⟨z,hz,eq⟩ := hit
-  obtain ⟨g,level,side⟩ := sm.2 p hp
+  obtain ⟨level,side⟩ := definer
   obtain ⟨dg,ne,gp,_⟩ := local_data level
   have hn : (fderiv ℝ g p).toLinearMap ≠ 0 :=
     fun e => ne (ContinuousLinearMap.ext fun x => DFunLike.congr_fun e x)
@@ -109,18 +110,16 @@ private lemma inward_discs (sm : p054_l25 U) {p a v : Space n} (hp : p ∈ front
   have c : ContinuousAt (fun y => fderiv ℝ g y w) p :=
     (dg.continuousAt_fderiv (by simp)).clm_apply continuousAt_const
   have dec : ∀ᶠ y in 𝓝 p, fderiv ℝ g y w < 0 :=
-    c.eventually (gt_mem_nhds (by simpa [hw] : fderiv ℝ g p w < 0))
+    c.eventually (gt_mem_nhds (by simp [hw] : fderiv ℝ g p w < 0))
   let F (q : ℝ × ℂ) := line (p + q.1 • w) v q.2
   have cf : Continuous F := by unfold F line; fun_prop
   have f0 : F 0 = p := by simp [F,line]
-  have tube : ∀ᶠ q in 𝓝 (0 : ℝ × ℂ), z + q.2 ∈ Chapter00.UnitDisc ∧
+  have tube : ∀ᶠ q in 𝓝 (0 : ℝ × ℂ), (q.2 ≠ 0 → p + q.2 • v ∈ U) ∧
       (F q ∈ U ↔ g (F q) < 0) ∧ DifferentiableAt ℝ g (F q) ∧ fderiv ℝ g (F q) w < 0 := by
     have lim : Tendsto F (𝓝 0) (𝓝 p) := by simpa only [f0] using cf.tendsto 0
-    have zd : Continuous (fun q : ℝ × ℂ => z + q.2) := by fun_prop
     obtain ⟨_,V,hV,o,d,_⟩ := level
     filter_upwards [lim.eventually side,lim.eventually dec,lim.eventually hV,
-      zd.continuousAt.preimage_mem_nhds (isOpen_ball.mem_nhds
-        (show z + (0 : ℝ × ℂ).2 ∈ Chapter00.UnitDisc by simpa using hz))]
+      (continuous_snd.tendsto (0 : ℝ × ℂ)).eventually contact]
       with q s l m t
     exact ⟨t,s.1,(d.contDiffAt (o.mem_nhds m)).differentiableAt (by simp),l⟩
   obtain ⟨r,hr,b⟩ := Metric.nhds_basis_closedBall.mem_iff.mp tube
@@ -132,11 +131,7 @@ private lemma inward_discs (sm : p054_l25 U) {p a v : Space n} (hp : p ∈ front
       (pos : 0 < t ∨ u ≠ 0) : F (t,u) ∈ U := by
     have init := info 0 (left_mem_Icc.mpr hr.le) u hu
     have off (nz : u ≠ 0) : F (0,u) ∈ U := by
-      apply sub
-      refine ⟨⟨z+u,init.1,?_⟩,?_⟩
-      · simp only [F,line,zero_smul,add_zero,add_smul,← add_assoc]
-        rw [show a + z • v = p from eq]
-      · simpa [F,line,nz,nv] using (smul_ne_zero nz nv)
+      simpa [F,line] using init.1 nz
     rcases ht.1.eq_or_lt with e|h
     · subst t; exact off (pos.resolve_left (lt_irrefl _))
     have base : g (F (0,u)) ≤ 0 := by
@@ -156,7 +151,109 @@ private lemma inward_discs (sm : p054_l25 U) {p a v : Space n} (hp : p ∈ front
       exact (info x (interior_subset hx) u hu).2.2.2
     exact (info t ht u hu).2.1.mpr
       ((decr (left_mem_Icc.mpr hr.le) ht h).trans_le base)
-  exact ⟨w,r,hr,inside⟩
+  exact ⟨w,hw,r,hr,inside⟩
+
+private lemma inward_discs (sm : p054_l25 U) {p a v : Space n} (hp : p ∈ frontier U)
+    (nv : v ≠ 0) (hit : p ∈ line a v '' Chapter00.UnitDisc)
+    (sub : (line a v '' Chapter00.UnitDisc) \ {p} ⊆ U) :
+    ∃ w : Space n, ∃ r > 0, ∀ t ∈ Icc (0:ℝ) r, ∀ u ∈ closedBall (0:ℂ) r,
+      0 < t ∨ u ≠ 0 → line (p + t • w) v u ∈ U := by
+  obtain ⟨z,hz,eq⟩ := hit
+  obtain ⟨g,level,side⟩ := sm.2 p hp
+  have contact : ∀ᶠ u : ℂ in 𝓝 0, u ≠ 0 → p + u • v ∈ U := by
+    have around : ∀ᶠ u : ℂ in 𝓝 0, z + u ∈ Chapter00.UnitDisc :=
+      (show Continuous (fun u => z + u) by fun_prop).continuousAt.preimage_mem_nhds
+        (isOpen_ball.mem_nhds (show z + 0 ∈ Chapter00.UnitDisc by simpa using hz))
+    filter_upwards [around] with u inside
+    intro nz
+    apply sub
+    refine ⟨⟨z+u,inside,?_⟩,?_⟩
+    · simp only [line,add_smul,← add_assoc]
+      rw [show a + z • v = p from eq]
+    · simp [nz,nv]
+  obtain ⟨w,_,disc⟩ := translateContact ⟨level,side⟩ contact
+  exact ⟨w,disc⟩
+
+section ThickenedDiscs
+
+-- The final complex coordinate is measured along the inward vector
+-- w. Lebl’s circle centered at i·s is thus centered at s.
+def thickDiscAndRim (D : Set (Space n)) (p v w : Space n) (R s ε : ℝ) :=
+  (∀ z ∈ closedBall (0 : ℂ) R, ∀ a ∈ closedBall (0 : Space n) ε,
+    line (p + s • w) v z + a ∈ D) ∧
+  (∀ z ∈ sphere (0 : ℂ) R, ∀ u ∈ closedBall (s : ℂ) s,
+    ∀ a ∈ closedBall (0 : Space n) ε, line (p + u • w) v z + a ∈ D)
+
+private lemma thickenDiscs {D : Set (Space n)} (op : IsOpen D)
+    (p v w : Space n) {R : ℝ} (pos : 0 < R)
+    (inside : ∀ t ∈ Icc (0 : ℝ) R, ∀ z ∈ closedBall (0 : ℂ) R,
+      0 < t ∨ z ≠ 0 → line (p + t • w) v z ∈ D) :
+    ∀ᶠ s in 𝓝[>] (0 : ℝ), ∃ ε, 0 < ε ∧ ε < s ∧ thickDiscAndRim D p v w R s ε := by
+  have rim : ∀ᶠ q : ℂ × Space n in 𝓝 0, ∀ z ∈ sphere (0 : ℂ) R,
+      line (p + q.1 • w) v z + q.2 ∈ D := by
+    apply (isCompact_sphere _ _).eventually_forall_of_forall_eventually
+    intro z hz
+    have nz : z ≠ 0 := by intro e; simp [e,pos.ne] at hz
+    have hit := inside 0 (left_mem_Icc.mpr pos.le) z (sphere_subset_closedBall hz) (.inr nz)
+    have c : Continuous (fun x : (ℂ × Space n) × ℂ => line (p + x.1.1 • w) v x.2 + x.1.2) :=
+      by unfold line; fun_prop
+    exact (c.continuousAt (x := (0,z))).preimage_mem_nhds
+      (op.mem_nhds (by simpa using hit))
+  obtain ⟨δ,hd,fit⟩ := Metric.nhds_basis_closedBall.mem_iff.mp rim
+  filter_upwards [self_mem_nhdsWithin,
+    (gt_mem_nhds (half_pos hd)).filter_mono nhdsWithin_le_nhds,
+    (gt_mem_nhds pos).filter_mono nhdsWithin_le_nhds] with s hs small short
+  change 0 < s at hs
+  change s < δ/2 at small
+  have disc : ∀ᶠ a : Space n in 𝓝 0, ∀ z ∈ closedBall (0 : ℂ) R,
+      line (p + s • w) v z + a ∈ D := by
+    apply (isCompact_closedBall _ _).eventually_forall_of_forall_eventually
+    intro z hz
+    have hit := inside s ⟨hs.le,le_of_lt short⟩ z hz (.inl hs)
+    have c : Continuous (fun x : Space n × ℂ => line (p + s • w) v x.2 + x.1) :=
+      by unfold line; fun_prop
+    exact (c.continuousAt (x := (0,z))).preimage_mem_nhds
+      (op.mem_nhds (by simpa using hit))
+  obtain ⟨η,he,full⟩ := Metric.nhds_basis_closedBall.mem_iff.mp disc
+  let ε := min η (s/2)
+  have bound : ε < s := (min_le_right _ _).trans_lt (half_lt_self hs)
+  refine ⟨ε,lt_min he (half_pos hs),bound,fun z hz a ha =>
+    full (closedBall_subset_closedBall (min_le_left _ _) ha) z hz,?_⟩
+  intro z hz u hu a ha
+  have size : ‖u‖ ≤ s + s := by
+    rw [← dist_zero_right]
+    exact (dist_triangle _ (s : ℂ) _).trans (add_le_add (mem_closedBall.mp hu)
+      (by simp [Real.norm_of_nonneg hs.le]))
+  have pair : (u,a) ∈ closedBall (0 : ℂ × Space n) δ := by
+    rw [mem_closedBall,dist_zero_right,Prod.norm_def]
+    exact max_le (size.trans (by linarith))
+      ((show ‖a‖ ≤ ε by simpa using ha).trans (by linarith))
+  exact fit pair z hz
+
+-- Translate the negative contact disc in an arbitrarily small chart.
+-- The coefficient of w in dr is -1, so w is transverse to the line.
+theorem p076_l15 {p v : Space n} {r : Space n → ℝ} {W : Set (Space n)}
+    (near : W ∈ 𝓝 p) (smooth : p054_l25 U) (definer : oriented ∞ U p r)
+    (tangent : v ∈ p064_l110 r p) (negative : (p066_l90 r p v v).re < 0) :
+    ∃ V T f g h w, ∃ R > 0, IsOpen V ∧ IsOpen T ∧ p ∈ V ∧
+      definition_1_4_1 V T f g ∧ f p = p ∧ MapsTo f V W ∧
+      oriented ∞ (V ∩ f ⁻¹' U) p h ∧ v ∈ p064_l110 h p ∧ fderiv ℝ h p w = -1 ∧
+      (∀ t ∈ Icc (0 : ℝ) R, ∀ z ∈ closedBall (0 : ℂ) R,
+        0 < t ∨ z ≠ 0 → line (p + t • w) v z ∈ V ∩ f ⁻¹' U) ∧
+      ∀ᶠ s in 𝓝[>] (0 : ℝ), ∃ ε, 0 < ε ∧ ε < s ∧
+        thickDiscAndRim (V ∩ f ⁻¹' U) p v w R s ε := by
+  obtain ⟨V,T,f,g,h,o,b,pv,chart,fixed,small,pull,ht,radius,pos,contact⟩ :=
+    contactCoordinates near smooth definer tangent negative
+  have hits : ∀ᶠ u : ℂ in 𝓝 0, u ≠ 0 → p + u • v ∈ V ∩ f ⁻¹' U := by
+    filter_upwards [closedBall_mem_nhds (0 : ℂ) pos] with u hu using contact u hu
+  obtain ⟨w,transverse,R,hr,inside⟩ := translateContact pull hits
+  have openPatch := ((map_iff o).mp chart.1).continuousOn.isOpen_inter_preimage o smooth.1
+  exact ⟨V,T,f,g,h,w,R,hr,o,b,pv,chart,fixed,small,pull,ht,transverse,inside,
+    thickenDiscs openPatch p v w hr inside⟩
+
+abbrev NegativeLeviContactDiscs := @p076_l15
+
+end ThickenedDiscs
 
 -- This is the continuity-principle finish in contact coordinates. It
 -- does not assert that a negative Levi direction is already such a line.

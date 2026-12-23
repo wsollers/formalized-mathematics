@@ -722,4 +722,148 @@ abbrev SimpleHolomorphicSupport := @exercise_2_3_19
 
 end SimpleSupport
 
+section NegativeDirection
+
+open Complex Metric
+variable {n : ℕ} {A : Set (Space n)} {p v : Space n} {r : Space n → ℝ}
+
+-- Once the pure terms vanish, the quadratic part on this line is
+-- a negative multiple of |z|². Check real and imaginary parts of
+-- the pure block separately.
+private lemma negativeRotations (smooth : ContDiffAt ℝ 2 r p)
+    (tangent : v ∈ p064_l110 r p) (pure : pureHessian r p v v = 0)
+    (negative : (p066_l90 r p v v).re < 0) :
+    ∀ z ∈ sphere (0 : ℂ) 1, fderiv ℝ r p (z • v) = 0 ∧
+      p058_l58 r p (z • v) (z • v) < 0 := by
+  have symm : p058_l58 r p v (I • v) = p058_l58 r p (I • v) v :=
+    smooth.isSymmSndFDerivAt (by simp) v (I • v)
+  have re := congrArg Complex.re pure
+  have im := congrArg Complex.im pure
+  simp [pureHessian,p067_l08,p063_l03,symm] at re im
+  rw [p068_l03] at negative
+  have same : p058_l58 r p (I • v) (I • v) = p058_l58 r p v v := by linarith
+  have off : p058_l58 r p (I • v) v = 0 := by linarith
+  intro z hz
+  have split : z • v = z.re • v + z.im • I • v := by
+    rw [← Complex.coe_smul,← Complex.coe_smul,← mul_smul,← add_smul,re_add_im]
+  have unit : z.re * z.re + z.im * z.im = 1 := by
+    rw [← normSq_apply,normSq_eq_norm_sq,show ‖z‖ = 1 by simpa using hz,one_pow]
+  rw [split]
+  constructor
+  · rw [map_add,map_smul,map_smul,tangent.1,tangent.2,smul_zero,smul_zero,add_zero]
+  · have neg : p058_l58 r p v v < 0 := by linarith
+    simp [smul_eq_mul,symm,off,same]
+    nlinarith [congrArg (fun x => x * p058_l58 r p v v) unit]
+
+-- A uniform second derivative test on all radial segments, including
+-- their endpoints. This gives the closed disc used in the translation.
+private lemma contactRadius (definer : oriented ∞ A p r) (tangent : v ∈ p064_l110 r p)
+    (pure : pureHessian r p v v = 0) (negative : (p066_l90 r p v v).re < 0) :
+    ∃ R > 0, ∀ z ∈ closedBall (0 : ℂ) R, z ≠ 0 → p + z • v ∈ A := by
+  obtain ⟨smooth,_,base,_⟩ := local_data definer.1
+  have order : (2 : WithTop ℕ∞) ≤ ∞ := WithTop.coe_le_coe.mpr le_top
+  have regular := smooth.of_le order
+  have rotations := negativeRotations regular tangent pure negative
+  let L (t : ℝ) (z : ℂ) := p + t • (z • v)
+  have uniform : ∀ᶠ t in 𝓝 (0 : ℝ), ∀ z ∈ sphere (0 : ℂ) 1,
+      ContDiffAt ℝ 2 r (L t z) ∧ (L t z ∈ A ↔ r (L t z) < 0) ∧
+      p058_l58 r (L t z) (z • v) (z • v) < 0 := by
+    apply (isCompact_sphere _ _).eventually_forall_of_forall_eventually
+    intro z hz
+    let point (x : ℝ × ℂ) := L x.1 x.2
+    let direction (x : ℝ × ℂ) := x.2 • v
+    have origin : point (0,z) = p := by simp [point,L]
+    have approach : Tendsto point (𝓝 (0,z)) (𝓝 p) := by
+      rw [← origin]
+      exact (show Continuous point by unfold point L; fun_prop).continuousAt.tendsto
+    have grad : ContDiffAt ℝ 1 (fderiv ℝ r) p := regular.fderiv_right (by norm_num)
+    have dc : ContinuousAt direction (0,z) := by unfold direction; fun_prop
+    have test : ContinuousAt (fun x => p058_l58 r (point x) (direction x) (direction x)) (0,z) := by
+      have H := (grad.continuousAt_fderiv (by simp)).tendsto.comp approach
+      rw [← origin] at H
+      exact (ContinuousAt.clm_apply H dc).clm_apply dc
+    have neg : p058_l58 r (point (0,z)) (direction (0,z)) (direction (0,z)) < 0 := by
+      rw [origin]; exact (rotations z hz).2
+    filter_upwards [approach.eventually (regular.eventually (by simp)),
+      approach.eventually definer.2,test.eventually (gt_mem_nhds neg)] with x a b c
+    exact ⟨a,b.1,c⟩
+  obtain ⟨R,pos,around⟩ := Metric.mem_nhds_iff.mp uniform
+  refine ⟨R/2,by positivity,?_⟩
+  intro x hx ne
+  let t := ‖x‖
+  let z : ℂ := (t : ℂ)⁻¹ * x
+  have ht : 0 < t := norm_pos_iff.mpr ne
+  have hz : z ∈ sphere (0 : ℂ) 1 := by
+    simp [z,t,ne]
+  have info (u : ℝ) (hu : u ∈ Icc 0 t) := around (show u ∈ ball (0 : ℝ) R from by
+    rw [mem_ball,dist_zero_right,Real.norm_eq_abs,abs_of_nonneg hu.1]
+    have h : t ≤ R/2 := by simpa [t] using hx
+    linarith [hu.2]) z hz
+  let ray (u : ℝ) := L u z
+  let slope (u : ℝ) := fderiv ℝ r (ray u) (z • v)
+  have velocity (u) : HasDerivAt ray (z • v) u := by
+    simpa [ray,L] using ((hasDerivAt_id' u).smul_const (z • v)).const_add p
+  have first (u) (hu : u ∈ Icc 0 t) : HasDerivAt (r ∘ ray) (slope u) u :=
+    ((info u hu).1.differentiableAt (by norm_num)).hasFDerivAt.comp_hasDerivAt u (velocity u)
+  have second (u) (hu : u ∈ Icc 0 t) :
+      HasDerivAt slope (p058_l58 r (ray u) (z • v) (z • v)) u := by
+    have grad : ContDiffAt ℝ 1 (fderiv ℝ r) (ray u) := (info u hu).1.fderiv_right (by norm_num)
+    have along := grad.differentiableAt_one.hasFDerivAt.comp_hasDerivAt u (velocity u)
+    simpa [slope,Function.comp_def,p058_l58] using along.clm_apply (hasDerivAt_const u (z • v))
+  have decreasing : StrictAntiOn slope (Icc 0 t) := by
+    apply strictAntiOn_of_deriv_neg (convex_Icc _ _) fun u hu =>
+      (second u hu).continuousAt.continuousWithinAt
+    intro u hu
+    rw [(second u (interior_subset hu)).deriv]
+    exact (info u (interior_subset hu)).2.2
+  have falls : StrictAntiOn (r ∘ ray) (Icc 0 t) := by
+    apply strictAntiOn_of_deriv_neg (convex_Icc _ _) fun u hu =>
+      (first u hu).continuousAt.continuousWithinAt
+    intro u hu
+    rw [(first u (interior_subset hu)).deriv]
+    have start : slope 0 = 0 := by simpa [slope,ray,L] using (rotations z hz).1
+    rw [← start]
+    exact decreasing (left_mem_Icc.mpr ht.le) (interior_subset hu) (by rw [interior_Icc] at hu; exact hu.1)
+  have lower := falls (left_mem_Icc.mpr ht.le) (right_mem_Icc.mpr ht.le) ht
+  have endpoint : L t z = p + x • v := by
+    unfold L
+    rw [← Complex.coe_smul,← mul_smul,show (t : ℂ) * z = x by
+      unfold z; rw [← mul_assoc,mul_inv_cancel₀ (ofReal_ne_zero.mpr ht.ne'),one_mul]]
+  rw [← endpoint]
+  exact (info t (right_mem_Icc.mpr ht.le)).2.1.mpr (by simpa [ray,L,base] using lower)
+
+-- For the selected line, only the pure block must be removed.
+-- We may take the coordinates inside any prescribed neighborhood.
+lemma contactCoordinates {W : Set (Space n)} (near : W ∈ 𝓝 p) (smooth : p054_l25 A)
+    (definer : oriented ∞ A p r) (tangent : v ∈ p064_l110 r p)
+    (negative : (p066_l90 r p v v).re < 0) :
+    ∃ U V f g h, IsOpen U ∧ IsOpen V ∧ p ∈ U ∧ definition_1_4_1 U V f g ∧
+      f p = p ∧ MapsTo f U W ∧ oriented ∞ (U ∩ f ⁻¹' A) p h ∧
+      v ∈ p064_l110 h p ∧
+      ∃ R > 0, ∀ z ∈ closedBall (0 : ℂ) R, z ≠ 0 → p + z • v ∈ U ∩ f ⁻¹' A := by
+  obtain ⟨d,regular,_,_⟩ := local_data definer.1
+  have order : (2 : WithTop ℕ∞) ≤ ∞ := WithTop.coe_le_coe.mpr le_top
+  obtain ⟨f,_,hol,fixed,first,_,_,blocks⟩ := exercise_2_3_12 (d.of_le order) regular
+  obtain ⟨B,sub,op,hp⟩ := _root_.mem_nhds_iff.mp near
+  have domain := op.preimage hol.continuous
+  have base : p ∈ f ⁻¹' B := by rwa [mem_preimage,fixed]
+  have map := (map_iff domain).mpr hol.differentiableOn
+  have determinant : p031_l21 f p ≠ 0 := by
+    rw [p031_l21,matrix_eq domain map base,LinearMap.det_toMatrix',first]
+    change LinearMap.det (LinearMap.id : Space n →ₗ[ℂ] Space n) ≠ 0
+    simp
+  obtain ⟨U,V,g,o,w,pu,_,small,chart⟩ := exercise_1_3_6 domain map base determinant
+  have pull := coordinateDefiner smooth o w pu chart (show oriented ∞ A (f p) r by rwa [fixed])
+  have old : ContDiffAt ℝ 2 r (f p) := by rw [fixed]; exact d.of_le order
+  have unchanged : fderiv ℝ (r ∘ f) p = fderiv ℝ r p := by
+    rw [((old.differentiableAt (by norm_num)).hasFDerivAt.comp p
+      ((hol p).hasFDerivAt.restrictScalars ℝ)).fderiv,fixed,first]
+    rfl
+  have ht : v ∈ p064_l110 (r ∘ f) p := by simpa [p064_l110,unchanged] using tangent
+  obtain ⟨pure,_,mixed⟩ := blocks v v
+  exact ⟨U,V,f,g,r ∘ f,o,w,pu,chart,fixed,fun _ hx => sub (small hx),pull,ht,
+    contactRadius pull ht pure (by rwa [mixed])⟩
+
+end NegativeDirection
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02

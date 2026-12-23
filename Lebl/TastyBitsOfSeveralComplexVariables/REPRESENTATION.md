@@ -203,6 +203,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   `v = u + t w`, where `u` is complex tangent and `dr(iw) = 1`.
   The quadratic correction makes the real Hessian on `v` equal
   to twice the sum of the Levi form on `u` and the real square `t²`.
+- For the discs on p. 76, the line coordinate multiplies the selected
+  complex tangent. The transverse coordinate multiplies a real inward
+  vector `w` with `dr(w) = −1`. This absorbs the factor `i` in the
+  printed displacement. Thus the transverse closed disc has center
+  `s` and radius `s`. Thickening allows perturbations in every ambient
+  coordinate, uniformly over the entire rim and translated disc.
 - `false` tests nonnegativity, `true` strict positivity on nonzero
   directions. A weak point passes only the former. `leviIndex` uses the
   maximal complex dimensions of negative and positive definite subspaces
