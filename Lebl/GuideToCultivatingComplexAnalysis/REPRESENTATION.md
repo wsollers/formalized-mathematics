@@ -425,6 +425,19 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   condition by scaling a logarithmic potential centered outside the
   closure. No simple connectivity assumption enters either result.
 
+- For the Poisson kernel remark in §7.2 (printed and PDF p. 175,
+  lines 15–20), `p175_l15` represents solutions against harmonic
+  measure at a chosen interior point. The frontier is compact, so
+  continuous boundary functions on the subtype have compact support.
+  `HarmonicMeasure.RegularBoundary` requires barriers as in §7.4 and
+  follows from `Perron.logarithmicBarrier` for exterior discs.
+  For each interior point its kernel is a measurable density defined
+  up to a null set. No joint continuity of this version is claimed.
+  In `arclengthPoissonFormula` the boundary is parametrized by the
+  inverse chart on the circle and the arclength element is its speed
+  times the angular element. This second proof requires a nonzero
+  complex derivative of the inverse chart along the circle.
+
 ## Chapter 8
 
 - Source index `n = 1, 2, …` is `i + 1` for `i : ℕ`. `prefixProd`
