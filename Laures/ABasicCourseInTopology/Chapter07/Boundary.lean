@@ -110,37 +110,42 @@ def p153_l17 (f : C(↥(Rim 2),X)) (z : Circle) :
     changeCorner (p153_l06_boundary (m := 1) le_rfl f (planeRim z))
       (corollary_7_1_17 planeRim.toHomotopyEquiv z) (MulEquiv.refl _) (MulEquiv.refl _)
       (fun t => (mapPair f (toContinuousMap planeRim) z t).symm) (fun _ => rfl)
-  let a := FundamentalGroup.map g z ⟦turnAt z⟧
-  have e : normalClosure ((FundamentalGroup.map g z).range : Set _) = normalClosure {a} := by
+  let attachingLoop := FundamentalGroup.map g z ⟦turnAt z⟧
+  have sameRelations : normalClosure ((FundamentalGroup.map g z).range : Set _) =
+      normalClosure {attachingLoop} := by
     rw [p153_l11]
     apply le_antisymm
-    · exact normalClosure_le_normal (zpowers_le.mpr (subset_normalClosure (mem_singleton a)))
-    exact normalClosure_mono (singleton_subset_iff.mpr (mem_zpowers a))
-  exact (P.iso (p153_l15 _ _)).trans (QuotientGroup.quotientMulEquivOfEq e)
+    · exact normalClosure_le_normal (zpowers_le.mpr (subset_normalClosure (mem_singleton attachingLoop)))
+    exact normalClosure_mono (singleton_subset_iff.mpr (mem_zpowers attachingLoop))
+  let quotientIdentification := QuotientGroup.quotientMulEquivOfEq sameRelations
+  exact (P.iso (p153_l15 _ _)).trans quotientIdentification
 abbrev TwoCellRelation := @p153_l17
 
 def degreeAttachment (f : C(↥(Rim 2),X)) (e : X ≃ₜ Circle) (z : Circle) :
     FundamentalGroup (AttachCell f) (pushLeft f (rimIn 2) (f (planeRim z))) ≃*
       Multiplicative (ZMod (Degree ((toContinuousMap e).comp (f.comp (toContinuousMap planeRim)))).natAbs) := by
   let g := (toContinuousMap e).comp (f.comp (toContinuousMap planeRim))
-  let w := (exercise_7_1_111 z).trans (corollary_7_1_17 planeRim.toHomotopyEquiv z)
-  let u := (exercise_7_1_111 (g z)).trans (corollary_7_1_17 e.toHomotopyEquiv (f (planeRim z))).symm
-  let i := FundamentalGroup.map (pushLeft f (rimIn 2)) (f (planeRim z))
-  have P : GroupPushout (multiple (Degree g)) (1 : Z →* PUnit) (i.comp u.toMonoidHom) 1 := by
-    apply changeCorner (p153_l06_boundary (m := 1) le_rfl f (planeRim z)) w u (MulEquiv.refl _)
+  let rimLoops := (exercise_7_1_111 z).trans (corollary_7_1_17 planeRim.toHomotopyEquiv z)
+  let circleEquiv := corollary_7_1_17 e.toHomotopyEquiv (f (planeRim z))
+  let targetLoops := (exercise_7_1_111 (g z)).trans circleEquiv.symm
+  let inclusion := FundamentalGroup.map (pushLeft f (rimIn 2)) (f (planeRim z))
+  have degreePushout : GroupPushout (multiple (Degree g)) (1 : Z →* PUnit)
+      (inclusion.comp targetLoops.toMonoidHom) 1 := by
+    apply changeCorner (p153_l06_boundary (m := 1) le_rfl f (planeRim z))
+      rimLoops targetLoops (MulEquiv.refl _)
     · intro t
-      apply (corollary_7_1_17 e.toHomotopyEquiv (f (planeRim z))).injective
-      dsimp only [u,MulEquiv.trans_apply]
-      rw [MulEquiv.apply_symm_apply]
-      have h := exercise_7_1_111_natural g z t.toAdd
-      refine Eq.trans ?_ h
+      apply circleEquiv.injective
+      have cancelInverse := circleEquiv.apply_symm_apply
+        (exercise_7_1_111 (g z) (multiple (Degree g) t))
+      have degreeAction := exercise_7_1_111_natural g z t.toAdd
+      refine Eq.trans ?_ (degreeAction.trans cancelInverse.symm)
       let loopClass := exercise_7_1_111 z t
       have throughRim := mapPair f (toContinuousMap planeRim) z loopClass
       have throughCircle := mapPair (toContinuousMap e) (f.comp (toContinuousMap planeRim)) z loopClass
       exact (congrArg (FundamentalGroup.map (toContinuousMap e) (f (planeRim z)))
         throughRim.symm).trans throughCircle.symm
     · exact fun _ => rfl
-  exact (P.iso (p153_l15 _ _)).trans (p153_l25 (Degree g))
+  exact (degreePushout.iso (p153_l15 _ _)).trans (p153_l25 (Degree g))
 
 def powerRim (n : ℕ) := (PowerMap (n : ℤ)).comp (toContinuousMap planeRim.symm)
 abbrev Cap (n : ℕ) := AttachCell (powerRim n)
