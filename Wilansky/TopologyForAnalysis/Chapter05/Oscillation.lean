@@ -1,5 +1,6 @@
 import Wilansky.TopologyForAnalysis.Chapter05.SmallSpaces
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Topology.Algebra.Module.LocallyConvex
 
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Chapter05
@@ -39,14 +40,14 @@ private theorem axisConnected {side : Set ℝ} (connected : IsPreconnected side)
     (away : ∀ x ∈ side, x ≠ 0) (limit : (0,0) ∈ closure (arm side)) :
     IsPreconnected (axis ∪ arm side) := by
   have curve : IsPreconnected (arm side) :=
-    connected.image _ (continuousOn_id.prodMk
-      ((continuousOn_id.inv₀ away).sin))
+    connected.image wave (continuousOn_id.prodMk
+      (Real.continuous_sin.comp_continuousOn (continuousOn_id.inv₀ away)))
   have joined := curve.subset_closure (subset_insert (0,0) _)
     (insert_subset limit subset_closure)
   have atOrigin : ((0,0) : ℝ × ℝ) ∈ axis := by norm_num [axis]
-  simpa only [union_insert_of_mem atOrigin] using
-    (show IsPreconnected axis from isPreconnected_singleton.prod isPreconnected_Ioo).union
-      (0,0) atOrigin (mem_insert _ _) joined
+  have vertical : IsPreconnected axis := isPreconnected_singleton.prod isPreconnected_Ioo
+  have whole := vertical.union (0,0) atOrigin (mem_insert _ _) joined
+  rwa [union_insert,insert_eq_of_mem (mem_union_left (arm side) atOrigin)] at whole
 
 theorem problem_5_2_108_a : IsPreconnected TwoSidedSineCurve := by
   have atOrigin : ((0,0) : ℝ × ℝ) ∈ axis := by norm_num [axis]
@@ -98,7 +99,9 @@ private theorem sineBarrier : Barrier TwoSidedSineCurve 1 := by
     have height := short p member
     have peak : Real.sin a = 1 :=
       (Real.sin_add_nat_mul_two_pi (Real.pi/2) n).trans Real.sin_pi_div_two
-    have away : p.1 ≠ 0 := abs_pos.mp (coordinate.symm ▸ inv_pos.mpr positive)
+    change |p.1| = a⁻¹ at coordinate
+    have inversePositive : 0 < a⁻¹ := inv_pos.mpr positive
+    have away : p.1 ≠ 0 := abs_pos.mp (inversePositive.trans_eq coordinate.symm)
     have graph : p.2 = Real.sin p.1⁻¹ := by
       rcases inside member with (onAxis | ⟨x,_,rfl⟩) | (onAxis | ⟨x,_,rfl⟩)
       · exact (away onAxis.1).elim
@@ -106,7 +109,7 @@ private theorem sineBarrier : Barrier TwoSidedSineCurve 1 := by
       · exact (away onAxis.1).elim
       · rfl
     rw [graph] at height
-    rcases (abs_eq (inv_pos.mpr positive).le).mp coordinate with eq | eq <;>
+    rcases (abs_eq inversePositive.le).mp coordinate with eq | eq <;>
       simp [eq,peak] at height
   · apply closure_mono _ (originInArm (side := Ioi 0) 1 (by norm_num)
       (fun r positive => by simpa using positive))
@@ -118,7 +121,7 @@ private theorem combBarrier : Barrier InfiniteComb 0 := by
   · rintro p (rfl | body) zero cap
     · norm_num
     obtain ⟨n,across | up⟩ := mem_iUnion.1 body
-    · simp [show p.2 = 1 from across.2] at cap
+    · norm_num [show p.2 = 1 from across.2] at cap
     · exact ((reciprocalPositive n).ne' ((show p.1 = reciprocal n from up.1).symm.trans zero)).elim
   · rintro p (rfl | body) zero short
     · exact le_rfl
@@ -160,6 +163,8 @@ private theorem zeroFiberOpen {S : Set (ℝ × ℝ)} {cap : ℝ} (barrier : Barr
 private theorem noArc {S : Set (ℝ × ℝ)} {cap : ℝ} (barrier : Barrier S cap)
     (f : unitInterval → ℝ × ℝ) (continuous : Continuous f)
     (inside : ∀ t, f t ∈ S) (start : f 0 = (0,0)) : (f 1).1 = 0 := by
+  letI : LocallyPathConnectedSpace unitInterval :=
+    (convex_Icc (0 : ℝ) 1).locallyPathConnectedSpace
   have closed : IsClopen {t | (f t).1 = 0 ∧ (f t).2 ≤ cap} :=
     ⟨(isClosed_eq continuous.fst continuous_const).inter
       (isClosed_le continuous.snd continuous_const),zeroFiberOpen barrier f continuous inside⟩
@@ -194,7 +199,8 @@ abbrev CombNotLocallyConnected := problem_5_2_109_b
 theorem problem_5_2_115 : (∀ x : InfiniteComb, IsClopen (connectedComponent x)) ∧
     ¬ LocallyConnectedSpace ↥InfiniteComb := by
   letI := isPreconnected_iff_preconnectedSpace.1 problem_5_2_108_b
-  exact ⟨fun x => by rw [connectedComponent_eq_univ]; exact isClopen_univ,problem_5_2_109_b⟩
+  exact ⟨fun x => by rw [PreconnectedSpace.connectedComponent_eq_univ]; exact isClopen_univ,
+    problem_5_2_109_b⟩
 abbrev ClopenComponentsDoNotImplyLocalConnectedness := problem_5_2_115
 
 end Wilansky.TopologyForAnalysis.Chapter05
