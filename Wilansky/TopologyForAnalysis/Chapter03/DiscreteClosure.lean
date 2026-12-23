@@ -31,8 +31,8 @@ theorem samplesDiscrete : IsDiscrete samples := by
     mem_iInter₂.mp inside j bound
   have same : m = n := by
     have marker := agree (2*n+1) le_rfl
-    by_contra different
-    simp [marked,show 2*n+1 ≠ 2*m+1 by omega,show (2*n+1)%2 ≠ 0 by omega] at marker
+    simp [marked, show (2*n+1)%2 ≠ 0 by omega] at marker
+    exact marker.symm
   subst m
   apply mem_singleton_iff.2
   funext j
