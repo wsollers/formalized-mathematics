@@ -137,7 +137,6 @@
     {"id":"theorem_6_3_3","pdf":[178,178],"lines":[3,7],"issue":"The book takes natural numbers to be positive. A zero-free family forces count zero; the corrected theorem and counterexample have separate drafts."},
     {"id":"p180_l17","pdf":[180,180],"lines":[16,18],"issue":"The generic simplicity of irreducible factors is missing."},
     {"id":"theorem_6_4_2","pdf":[182,182],"lines":[3,24],"issue":"Need the polynomial evaluation embedding, passage from monic factors to distinguished factors and comparison of prepared factorizations."},
-    {"id":"exercise_6_4_7","pdf":[182,182],"lines":[26,27],"issue":"Need to transport and compare the prepared polynomial factors of any putative germ factorization."},
     {"id":"p184_l32","pdf":[184,184],"lines":[24,37],"issue":"The reverse power-membership implication is only drafted for principal ideals, not arbitrary finite presentations."},
     {"id":"p184_l37","pdf":[184,184],"lines":[37,38],"issue":"Injectivity is drafted; surjectivity needs recovery of an arbitrary radical ideal from its analytic zero germ."},
     {"id":"p184_l62","pdf":[184,184],"lines":[61,63],"issue":"A sheaf of locally ambient-holomorphic functions and its stalk identification are not constructed."},

@@ -563,6 +563,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   A filter refining the tails of the sequence of perturbations
   realizes pointwise convergence at every time simultaneously.
   `RootPath.limitContinuous` proves continuity separately.
+- Exercise 6.4.7 (p. 182) uses `evaluate` from the Noetherian
+  argument. The coefficients of `DistinguishedGerm` are germs.
+  `Preparation.realize` chooses finitely many representatives on
+  a common neighborhood. `Preparation.reflect` transfers divisibility
+  by a distinguished polynomial back through evaluation.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**
