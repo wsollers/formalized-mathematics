@@ -64,10 +64,12 @@ theorem deckFromEqualImages [PathConnectedSpace X] [LocallyPathConnectedSpace X]
   obtain ⟨G,backwardAtMark,backwardOverBase⟩ := constructLift equalImages.symm
   have leftInverse : Function.LeftInverse G F := congrFun (coveringMap.eq_of_comp_eq
     (G.continuous.comp F.continuous) continuous_id
-    (by rw [← Function.comp_assoc,backwardOverBase,forwardOverBase,Function.comp_id]) x.val (by simp [forwardAtMark,backwardAtMark]))
+    (funext fun point => (congrFun backwardOverBase (F point)).trans (congrFun forwardOverBase point))
+    x.val (by simp [forwardAtMark,backwardAtMark]))
   have rightInverse : Function.RightInverse G F := congrFun (coveringMap.eq_of_comp_eq
     (F.continuous.comp G.continuous) continuous_id
-    (by rw [← Function.comp_assoc,forwardOverBase,backwardOverBase,Function.comp_id]) y.val (by simp [forwardAtMark,backwardAtMark]))
+    (funext fun point => (congrFun forwardOverBase (G point)).trans (congrFun backwardOverBase point))
+    y.val (by simp [forwardAtMark,backwardAtMark]))
   exact ⟨⟨⟨⟨F,G,leftInverse,rightInverse⟩,F.continuous,G.continuous⟩,congrFun forwardOverBase⟩,forwardAtMark⟩
 
 theorem p184_l14 [PathConnectedSpace X] [LocallyPathConnectedSpace X] (coveringMap : Covering p)
