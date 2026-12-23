@@ -109,9 +109,10 @@ private theorem containsMultiples {U : Set ℕ+} (closed : IsClosed U) {a : ℕ+
 theorem example_5_2_8 : PreconnectedSpace ℕ+ := by
   apply preconnectedSpace_iff_clopen.2
   intro U clopen
-  by_contra! split
-  obtain ⟨x,left⟩ := nonempty_iff_ne_empty.2 split.1
-  obtain ⟨y,right⟩ := nonempty_compl.2 split.2
+  by_contra split
+  obtain ⟨notEmpty,notFull⟩ := not_or.mp split
+  obtain ⟨x,left⟩ := nonempty_iff_ne_empty.2 notEmpty
+  obtain ⟨y,right⟩ := nonempty_compl.2 notFull
   obtain ⟨_,⟨a,b,positive,_,rfl⟩,_,first⟩ := p092_l48.exists_subset_of_mem_open left clopen.2
   obtain ⟨_,⟨c,d,other,_,rfl⟩,_,second⟩ := p092_l48.exists_subset_of_mem_open right clopen.compl.2
   let product : ℕ+ := ⟨b*d,mul_pos positive other⟩
@@ -146,10 +147,10 @@ theorem problem_5_2_104_b : interior {n : ℕ+ | n.val.Prime} = ∅ := by
   intro x member
   obtain ⟨_,⟨a,b,positive,_,rfl⟩,_,inside⟩ :=
     p092_l48.exists_subset_of_mem_open member isOpen_interior
-  have prime : a.val.Prime := interior_subset (inside (startsInside _ _))
-  let composite : ℕ+ := ⟨a.val+b*a.val,by have := a.2; omega⟩
-  have impossible : composite.val.Prime :=
-    interior_subset (inside (show composite ∈ Progression a b from ⟨a.val,rfl⟩))
+  have primes : Progression a b ⊆ {n : ℕ+ | n.val.Prime} := inside.trans interior_subset
+  have prime : a.val.Prime := primes (startsInside a b)
+  let composite : ℕ+ := ⟨a.val+b*a.val,a.2.trans_le (Nat.le_add_right _ _)⟩
+  have impossible : composite.val.Prime := primes (show composite ∈ Progression a b from ⟨a.val,rfl⟩)
   have divides : a.val ∣ composite.val := dvd_add dvd_rfl (dvd_mul_left _ _)
   have equal := (Nat.prime_dvd_prime_iff_eq prime impossible).1 divides
   exact (Nat.lt_add_of_pos_right (mul_pos positive a.2)).ne equal
