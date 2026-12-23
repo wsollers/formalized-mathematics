@@ -59,7 +59,7 @@ theorem p178_l32 {S T : Graded} (a : Expansion S T) (j : ℕ) :
       apply a.atZero.injective
       change a.atZero (T.d 0 _) = a.atZero (y - a.inc.m 0 _)
       rw [a.ends,LinearEquiv.apply_symm_apply,map_sub,a.incZero]
-      simp
+      apply Prod.ext <;> simp
     | succ j =>
       change T.d j y = 0 at hy
       have both : S.d j (a.above j y).1 = 0 ∧ (a.above j y).2.2 = 0 := by
