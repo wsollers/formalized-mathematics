@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 238 modules and the book aggregate is
+The build target for all 239 modules and the book aggregate is
 `lake build Lebl.GuideToCultivatingComplexAnalysis`. The [issue register](coverage/issues.json)
 tracks statements that remain unresolved as printed. The notes below
 describe the original source inventory.
@@ -22,7 +22,7 @@ results of proof checking.
 | Chapter 3, Line Integrals and Rudimentary Cauchy Theorems | 52–90 | 97 | 266 | 15 | 1 | 282 |
 | Chapter 4, The Logarithm and Cauchy | 91–121 | 52 | 193 | 6 | 3 | 202 |
 | Chapter 5, Counting Zeros and Singularities | 122–147 | 76 | 205 | 8 | 4 | 217 |
-| Chapter 6, Montel and Riemann | 148–164 | 39 | 118 | 13 | 8 | 139 |
+| Chapter 6, Montel and Riemann | 148–164 | 39 | 119 | 13 | 7 | 139 |
 | Chapter 7, Harmonic Functions | 165–194 | 65 | 197 | 13 | 5 | 215 |
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
@@ -30,7 +30,7 @@ results of proof checking.
 | Appendix A, Metric Spaces | 231–265 | 79 | 42 | 245 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1764 | 503 | 46 | 2313 |
+| Cumulative | 6–294 | 607 | 1765 | 503 | 45 | 2313 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -196,10 +196,19 @@ For 6.1.4 the no-subsequence argument needs positive interval length;
 for 6.2.6(c) the real infimum needs a nonempty interpolation class.
 Both literal readings have separate counterexamples and corrected drafts.
 
-The six other open records are the polygon formula, the Jordan, smooth
-and analytic boundary extensions, the general-space distinction between
-homology and homotopy, and the alternative square-grid construction.
-The surrounding-cycle lemma has its own inverted-chart proof draft.
+The five other open records are the polygon formula, the Jordan, smooth
+and analytic boundary extensions, and the general-space distinction
+between homology and homotopy.
+
+The alternative construction for Lemma 6.3.7 on page 160 (`p160_l44`)
+now has its own proof, independent of the inverted-chart argument.
+Choose the closed squares meeting the compact set and cancel each
+shared side. An exposed edge cannot meet the compact set even at a
+vertex, since then the adjacent closed square would also be selected.
+The endpoint sums cancel, so the remaining sides join into closed paths.
+The two logarithm branches compute the index on open cells. Local
+constancy extends the computation to the grid off the surviving sides.
+
 The converse announced at `p102_l66` is proved in §6.3.3: a disconnected
 spherical complement gives a cycle of index one at an omitted point,
 contradicting simple connectivity. Theorem 6.3.8 reuses this argument.

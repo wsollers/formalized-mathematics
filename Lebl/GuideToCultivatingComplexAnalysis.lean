@@ -134,6 +134,7 @@ import Lebl.GuideToCultivatingComplexAnalysis.Chapter06.InvertedCircles
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter06.Collars
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter06.DiscUnions
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter06.Surrounding
+import Lebl.GuideToCultivatingComplexAnalysis.Chapter06.SquareGrid
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter06.Connectivity
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter07.Lifts
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter07.Characteristics

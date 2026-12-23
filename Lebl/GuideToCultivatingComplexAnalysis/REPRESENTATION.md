@@ -336,6 +336,12 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   indicators, including when the query is the pole of the inversion.
   `surrounds U K W` records the actual trace in `U \ K` and permits a
   containing path domain `W`; take `W = U \ K` for the lemma itself.
+  The alternative construction in `SquareGrid` uses all integer
+  lattice cells of a fixed mesh whose closed squares meet the compact
+  set. It keeps the oriented exposed edges as the actual chain. Pairing
+  tracks at common endpoints proves the cycle condition without adding
+  any connecting paths to that chain. The computation of the index
+  applies to every point off its trace, including deleted edges.
   In 6.3.13, no neighborhood of the limiting singleton excludes the
   other points. The lemma separates components only after the finite
   enlargement, which absorbs a tail into the same piece as the limit.
