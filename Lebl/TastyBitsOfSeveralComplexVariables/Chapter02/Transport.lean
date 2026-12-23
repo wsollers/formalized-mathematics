@@ -578,4 +578,148 @@ abbrev StrongLeviPeak := @exercise_2_3_18
 
 end Peak
 
+section SimpleSupport
+
+open Complex
+variable {n : ℕ} {U W : Set (Space n)} {p : Space n} {r : Space n → ℝ}
+
+-- At a local minimum along a real line, the first variation vanishes
+-- and the second is nonnegative.
+private lemma minimumOnLine (smooth : ContDiffAt ℝ 2 r p) (v : Space n)
+    (minimum : ∀ᶠ t : ℝ in 𝓝 0, r p ≤ r (p + t • v)) :
+    fderiv ℝ r p v = 0 ∧ 0 ≤ p058_l58 r p v v := by
+  let line (t : ℝ) := p + t • v
+  have origin : line 0 = p := by simp [line]
+  have velocity (t : ℝ) : HasDerivAt line v t := by
+    simpa [line] using ((hasDerivAt_id' t).smul_const v).const_add p
+  have approaches : Tendsto line (𝓝 0) (𝓝 p) := origin ▸ (velocity 0).continuousAt
+  have first : ∀ᶠ t in 𝓝 (0 : ℝ),
+      HasDerivAt (r ∘ line) (fderiv ℝ r (line t) v) t := by
+    filter_upwards [approaches.eventually (smooth.eventually (by simp))] with t ht
+    exact (ht.differentiableAt (by norm_num)).hasFDerivAt.comp_hasDerivAt t (velocity t)
+  have localMin : IsLocalMin (r ∘ line) 0 := by simpa [IsLocalMin,IsMinFilter,line] using minimum
+  have stationary := localMin.deriv_eq_zero
+  constructor
+  · simpa only [origin,stationary] using first.self_of_nhds.deriv.symm
+  · have grad : ContDiffAt ℝ 1 (fderiv ℝ r) (line 0) := by
+      rw [origin]
+      exact smooth.fderiv_right (by norm_num)
+    have along := grad.differentiableAt_one.hasFDerivAt.comp_hasDerivAt 0 (velocity 0)
+    have evaluated : HasDerivAt (fun t => fderiv ℝ r (line t) v) (p058_l58 r p v v) 0 := by
+      simpa [Function.comp_def,p058_l58,origin] using along.clm_apply (hasDerivAt_const 0 v)
+    have second : HasDerivAt (deriv (r ∘ line)) (p058_l58 r p v v) 0 :=
+      evaluated.congr_of_eventuallyEq (first.mono fun _ ht => ht.deriv)
+    by_contra! neg
+    have upper := isLocalMax_of_deriv_deriv_neg (second.deriv.trans_lt neg) stationary
+      first.self_of_nhds.continuousAt
+    have constant : r ∘ line =ᶠ[𝓝 0] fun _ => (r ∘ line) 0 :=
+      (upper.and localMin).mono fun _ h => h.1.antisymm h.2
+    have zero := constant.deriv.deriv_eq
+    rw [second.deriv] at zero
+    simp at zero
+    exact neg.ne zero
+
+-- A rank-one change of coordinates straightens the simple zero.
+-- It replaces the linear functional D by f and fixes the other
+-- coordinates. Its inverse parametrizes the level set on ker D.
+private lemma straightenSupport {f : Space n → ℂ} (hol : ContDiffAt ℂ 2 f p)
+    (zero : f p = 0) (regular : fderiv ℂ f p ≠ 0) :
+    ∃ G : Space n → Space n, G p = p ∧ ContDiffAt ℂ 2 G p ∧
+      fderiv ℂ G p = ContinuousLinearMap.id ℂ (Space n) ∧
+      ∀ᶠ x in 𝓝 p, f (G x) = fderiv ℂ f p (x - p) := by
+  let D := fderiv ℂ f p
+  have nonzero : D.toLinearMap ≠ 0 := fun e => regular
+    (ContinuousLinearMap.ext fun x => DFunLike.congr_fun e x)
+  obtain ⟨b,unit⟩ := LinearMap.surjective nonzero 1
+  change D b = 1 at unit
+  let F (x : Space n) := x + (f x - D (x - p)) • b
+  have fixed : F p = p := by simp [F,zero]
+  have projection (x) : D (F x - p) = f x := by simp [F,unit]; ring
+  have smooth : ContDiffAt ℂ 2 F p := by unfold F; fun_prop
+  let identity := ContinuousLinearEquiv.refl ℂ (Space n)
+  have first : HasFDerivAt F (identity : Space n →L[ℂ] Space n) p := by
+    have df : HasFDerivAt f D p := (hol.differentiableAt (by norm_num)).hasFDerivAt
+    have dl : HasFDerivAt (fun x => D (x-p)) D p := by
+      simpa only [map_sub] using (D.hasFDerivAt (x := p)).sub_const (D p)
+    simpa [F,Pi.add_def,identity] using!
+      (hasFDerivAt_id p (𝕜 := ℂ)).add ((df.sub dl).smul_const b)
+  have strict := smooth.hasStrictFDerivAt' first (by norm_num)
+  let G := smooth.localInverse first (by norm_num)
+  have fixedG : G p = p := by simpa [G,fixed] using! strict.localInverse_apply_image
+  have regularG : ContDiffAt ℂ 2 G p := by
+    simpa only [fixed] using smooth.to_localInverse first (by norm_num)
+  have firstG : HasFDerivAt G (ContinuousLinearMap.id ℂ (Space n)) p := by
+    simpa [G,fixed,identity] using! strict.to_localInverse.hasFDerivAt
+  have inverse : ∀ᶠ x in 𝓝 p, F (G x) = x := by
+    simpa only [fixed] using! strict.eventually_right_inverse
+  refine ⟨G,fixedG,regularG,firstG.fderiv,?_⟩
+  filter_upwards [inverse] with x hx
+  rw [← projection,hx]
+
+-- A complex hyperplane in the real tangent is the whole complex
+-- tangent. Otherwise that hyperplane and one complex tangent vector
+-- would already span the ambient space.
+private lemma kernelContainsTangents (D : Space n →L[ℂ] ℂ) (regular : fderiv ℝ r p ≠ 0)
+    (included : ∀ v, D v = 0 → fderiv ℝ r p v = 0)
+    (v) (hv : v ∈ p064_l110 r p) : D v = 0 := by
+  by_contra ne
+  apply regular
+  ext x
+  let c := D x / D v
+  have inKernel : D (x - c • v) = 0 := by
+    rw [map_sub,map_smul,smul_eq_mul,div_mul_cancel₀ _ ne,sub_self]
+  have split : c • v = c.re • v + c.im • I • v := by
+    rw [← Complex.coe_smul,← Complex.coe_smul,← mul_smul,← add_smul,re_add_im]
+  have vanish := included _ inKernel
+  rw [map_sub,split,map_add,map_smul,map_smul,hv.1,hv.2] at vanish
+  simpa using vanish
+
+theorem exercise_2_3_19 (smooth : p054_l25 U) (boundary : p ∈ frontier U)
+    {f : Space n → ℂ} (near : W ∈ 𝓝 p) (hol : DifferentiableOn ℂ f W)
+    (regular : fderiv ℂ f p ≠ 0) (zero : f p = 0)
+    (avoids : ∀ x ∈ W ∩ U, f x ≠ 0) : definition_2_3_5 false U p := by
+  obtain ⟨r,definer⟩ := smooth.2 p boundary
+  obtain ⟨d,nonzero,vanish,_⟩ := local_data definer.1
+  obtain ⟨B,sub,op,pb⟩ := mem_nhds_iff.mp near
+  have order : (2 : WithTop ℕ∞) ≤ ∞ := WithTop.coe_le_coe.mpr le_top
+  have twice : ContDiffAt ℂ 2 f p :=
+    ((complex_smooth op (of_joint op (hol.mono sub))).contDiffAt (op.mem_nhds pb)).of_le order
+  obtain ⟨G,fixed,chart,first,straight⟩ := straightenSupport twice zero regular
+  have atImage : ContDiffAt ℝ 2 r (G p) := by rw [fixed]; exact d.of_le order
+  have pull : ContDiffAt ℝ 2 (r ∘ G) p := atImage.comp p (chart.restrict_scalars ℝ)
+  have variation (v : Space n) (ker : fderiv ℂ f p v = 0) :
+      fderiv ℝ r p v = 0 ∧ 0 ≤ p058_l58 (r ∘ G) p v v := by
+    have line : Tendsto (fun t : ℝ => p + t • v) (𝓝 0) (𝓝 p) := by
+      simpa using (show Continuous (fun t : ℝ => p + t • v) by fun_prop).continuousAt (x := 0)
+        |>.tendsto
+    have image : Tendsto (fun t : ℝ => G (p + t • v)) (𝓝 0) (𝓝 p) :=
+      (show Tendsto G (𝓝 p) (𝓝 p) by simpa only [fixed] using chart.continuousAt.tendsto).comp line
+    have minimum : ∀ᶠ t : ℝ in 𝓝 0, (r ∘ G) p ≤ (r ∘ G) (p + t • v) := by
+      filter_upwards [line.eventually straight,image.eventually definer.2,
+        image.eventually (eventually_mem_set.mpr near)] with t eq side inside
+      rw [comp_apply,comp_apply,fixed,vanish]
+      apply le_of_not_gt
+      intro neg
+      apply avoids _ ⟨inside,side.1.mpr neg⟩
+      rw [eq,add_sub_cancel_left,← Complex.coe_smul,map_smul,ker,smul_zero]
+    obtain ⟨tangent,nonnegative⟩ := minimumOnLine pull v minimum
+    rw [((atImage.differentiableAt (by norm_num)).hasFDerivAt.comp p
+      ((chart.differentiableAt (by norm_num)).hasFDerivAt.restrictScalars ℝ)).fderiv,
+      fixed,first] at tangent
+    exact ⟨tangent,nonnegative⟩
+  refine ⟨smooth,r,definer,?_⟩
+  intro v _
+  have ker := kernelContainsTangents (fderiv ℂ f p) nonzero
+    (fun x hx => (variation x hx).1) v.val v.property
+  have nonnegative : 0 ≤ (p066_l90 (r ∘ G) p v.val v.val).re := by
+    rw [p068_l03]
+    exact div_nonneg (add_nonneg (variation _ ker).2
+      (variation _ (by rw [map_smul,ker,smul_zero])).2) (by norm_num)
+  rw [mixedHessianChain chart atImage,fixed,first] at nonnegative
+  exact nonnegative
+
+abbrev SimpleHolomorphicSupport := @exercise_2_3_19
+
+end SimpleSupport
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02

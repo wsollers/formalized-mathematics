@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 240 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 254 source records
+[issue register](coverage/issues.json) tracks the 253 source records
 that remain open.
 
 ## Source inventory
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 310 | 18 | 46 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 311 | 18 | 45 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1672** | **103** | **254** |
+| **Total** | **371 of 371 exercise headings** | **1673** | **103** | **253** |
 
 ## Chapter00
 
@@ -73,8 +73,8 @@ and versions for Hausdorff spaces and bounded domains, respectively.
 
 The 374 records cover all 122 exercise headings, including 32 lettered
 parts under 13 headings. The 154 exercise records also distinguish separate
-claims, corrections and counterexamples. Of those records 133 have proof
-drafts, four reuse other results and 17 are open.
+claims, corrections and counterexamples. Of those records 134 have proof
+drafts, four reuse other results and 16 are open.
 
 The drafts distinguish continuation on a common patch from extension on
 the entire original set. They include Hartogs figures and the triangle,
@@ -244,6 +244,14 @@ sphere gives a uniform alternative between positive slope and
 positive second derivative for non-inward directions. Two applications
 of the mean value theorem give strict support. Exponentiating the
 complex extension of the supporting covector gives the peak.
+
+The supplied proof of [Exercise 2.3.19](Chapter02/Transport.lean)
+on p. 77 (`exercise_2_3_19`) parametrizes the supporting zero set
+by the inverse function argument behind the implicit function theorem.
+In these coordinates the defining function has a minimum along the
+kernel of the supporting differential. First variation identifies the
+kernel with the complex tangent. Second variation and the quarter trace
+give nonnegative Levi form.
 
 The supplied proof of [Exercise 2.3.20](Chapter02/Levi.lean) (p. 78,
 `exercise_2_3_20`) lifts a smooth planar defining function to the product.
