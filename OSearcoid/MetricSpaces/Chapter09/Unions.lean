@@ -61,7 +61,7 @@ theorem theorem_9_7_1_literal (finite : family.Finite) (inhabited : ∀ A ∈ fa
     (f : (⋃₀ family) → Y)
     (pieces : ∀ A ∈ family, UniformContinuousOn f (Subtype.val ⁻¹' A)) :
     UniformContinuous f :=
-  theorem_9_7_1 finite inhabited (fun first second _ => separated _ first _ second) f pieces
+  theorem_9_7_1 finite inhabited (fun A first B second _ => separated A first B second) f pieces
 abbrev UniformGluingWithTheLiteralAllPairsHypothesis := @theorem_9_7_1_literal
 
 def horizontalAxis : Set Plane := {p | p 1 = 0}
@@ -102,7 +102,7 @@ theorem p176_l15 {δ x : ℝ} (radius : 0 < δ) (large : 1/δ < x) :
   have positive := (one_div_pos.mpr radius).trans large
   have gap : dist (!₂[x, 1/x] : Plane) !₂[x, 0] = 1/x := by
     rw [example_1_1_8.1]
-    simp [Real.sqrt_sq_eq_abs, abs_of_pos (one_div_pos.mpr positive)]
+    simp [Real.sqrt_sq_eq_abs, abs_of_pos positive, positive.le]
   refine ⟨⟨positive.ne', rfl⟩, rfl, gap, gap.trans_lt ?_, ?_⟩
   · exact (div_lt_iff₀ positive).mpr (by linarith [(div_lt_iff₀ radius).mp large])
   simp [heightFlag, Real.dist_eq, positive.ne']
@@ -116,11 +116,11 @@ theorem p176_l18 {x y : ℝ} (above : 0 < x) (later : x < y) :
     apply le_antisymm
     · apply (infDist_le_dist_of_mem axis).trans
       rw [example_1_1_8.1]
-      simp [Real.sqrt_sq_eq_abs, abs_of_pos (one_div_pos.mpr positive)]
+      simp [Real.sqrt_sq_eq_abs, abs_of_pos positive]
     apply (le_infDist ⟨_, axis⟩).mpr
     intro p member
     have lower := (planeGaps p !₂[t, 1/t]).2
-    simpa [show p 1 = 0 from member, abs_of_pos (one_div_pos.mpr positive), dist_comm] using lower
+    simpa [show p 1 = 0 from member, abs_of_pos positive, dist_comm] using lower
   rw [exactGap x above, exactGap y (above.trans later)]
   exact one_div_lt_one_div_of_lt above later
 abbrev LargerPositiveAbscissasGiveSmallerAxisClearance := @p176_l18

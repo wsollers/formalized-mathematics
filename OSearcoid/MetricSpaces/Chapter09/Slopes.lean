@@ -101,7 +101,7 @@ theorem p174_l17_counterexample :
     (∀ x ∈ Ici (0 : ℝ), HasDerivWithinAt (fun t => -(t^2)) (-(2*x)) (Ici 0) x) ∧
     ¬ IsBounded ((fun x : ℝ => -(2*x)) '' Ici 0) ∧
     ∀ a ∈ Ici (0 : ℝ), ∀ b ∈ Ici (0 : ℝ), (-(b^2) - -(a^2)) / (b-a) ≤ 0 := by
-  refine ⟨fun x _ => by simpa using (hasDerivAt_pow 2 x).neg.hasDerivWithinAt, ?_, ?_⟩
+  refine ⟨fun x _ => by simpa using! (hasDerivAt_pow 2 x).neg.hasDerivWithinAt, ?_, ?_⟩
   · intro bounded
     obtain ⟨C, positive, upper⟩ := bounded.exists_pos_norm_le
     have impossible := upper _ (mem_image_of_mem _ (show C ∈ Ici (0:ℝ) from positive.le))
@@ -141,7 +141,8 @@ theorem p174_l23 :
       (by fun_prop) fun x member => mul_ne_zero (by norm_num) (Real.sqrt_pos.mpr
         (radicand x member)).ne'
   intro x member
-  simpa [semicircle] using (regular x member).deriv
+  change deriv (fun t : ℝ => Real.sqrt (1 - t^2)) x = _
+  simpa using! (regular x member).deriv
 abbrev TheQuarterCircleHasContinuousDerivativeShortOfOne := p174_l23
 
 theorem p174_l24 {a : ℝ} (inside : a ∈ Ioo (0 : ℝ) 1) :
@@ -170,11 +171,11 @@ theorem example_9_5_2 : ¬ IsBounded (deriv semicircle '' Ico 0 1) ∧
   have unbounded : ¬ IsBounded (deriv semicircle '' Ico 0 1) := by
     intro bounded
     obtain ⟨C, upper⟩ := bounded.exists_norm_le
-    obtain ⟨x, large, above, below⟩ := ((p145_l19.eventually (eventually_gt_atTop C)).and
-      ((mem_nhdsWithin_of_mem_nhds (lt_mem_nhds (show (0:ℝ) < 1 by norm_num)) :
-        ∀ᶠ x in 𝓝[<] (1:ℝ), 0 < x).and self_mem_nhdsWithin)).exists
-    exact large.not_ge (by simpa using upper _
-      (mem_image_of_mem _ (show x ∈ Ico (0:ℝ) 1 from ⟨above.le, below⟩)))
+    have inside : ∀ᶠ x in 𝓝[<] (1:ℝ), x ∈ Ico (0:ℝ) 1 :=
+      eventually_mem_set.mpr (Ico_mem_nhdsLT zero_lt_one)
+    obtain ⟨x, large, member⟩ := ((p145_l19.eventually (eventually_gt_atTop C)).and inside).exists
+    have estimate := upper _ (mem_image_of_mem (deriv semicircle) member)
+    exact large.not_ge (by simpa only [Real.norm_eq_abs] using estimate)
   have different : (Ico (0:ℝ) 1).Nontrivial :=
     ⟨0, by norm_num, 1/2, by norm_num, by norm_num⟩
   exact ⟨unbounded, mt (theorem_9_5_1 ordConnected_Ico different
@@ -190,14 +191,18 @@ theorem example_9_5_3 :
   have derivative (x : ℝ) : HasDerivAt (fun t => t^2) (2*x) x := by
     simpa using hasDerivAt_pow 2 x
   refine ⟨derivative, ?_, fun I interval bounded => ?_⟩
-  · simpa using (example_9_1_3_polynomial (Polynomial.X ^ 2) (by
+  · have square : (Polynomial.X ^ 2 : Polynomial ℝ).eval = (fun t : ℝ => t^2) := by
+      funext x
+      simp only [Polynomial.eval_pow, Polynomial.eval_X]
+    rw [← square]
+    exact (example_9_1_3_polynomial (Polynomial.X ^ 2) (by
       rw [Polynomial.degree_X_pow]; norm_num)).2
   obtain ⟨C, positive, estimate⟩ := bounded.exists_pos_norm_le
   have bound (x : ℝ) (member : x ∈ I) : |2*x| ≤ 2*C := by
     rw [abs_mul, abs_of_pos (by norm_num : (0:ℝ) < 2)]
     exact mul_le_mul_of_nonneg_left (by simpa using estimate x member) (by norm_num)
-  exact ⟨isBounded_iff_forall_norm_le.mpr ⟨_, forall_mem_image.mpr fun x member =>
-    by simpa using bound x member⟩, ⟨_, p174_l12 interval
+  exact ⟨isBounded_iff_forall_norm_le.mpr ⟨2*C, forall_mem_image.mpr fun x member =>
+    by simpa only [Real.norm_eq_abs] using bound x member⟩, ⟨_, p174_l12 interval
       (fun x _ => (derivative x).hasDerivWithinAt) (by positivity : 0 < 2*C) bound⟩⟩
 abbrev SquaringIsLipschitzOnBoundedIntervalsButNotUniformGlobally := example_9_5_3
 

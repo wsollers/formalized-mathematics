@@ -22,11 +22,14 @@ theorem theorem_9_8_1 (i : ι) :
 abbrev ConservingProjectionsHaveConstantOne := @theorem_9_8_1
 
 theorem theorem_9_8_2_i (f : Z → ∀ i, E i) :
-    (letI := conserving.1.toSpace; UniformContinuous f) ↔
+    (letI := conserving.1.toSpace.toPseudoMetricSpace.toUniformSpace; UniformContinuous f) ↔
       ∀ i, UniformContinuous (fun z => f z i) := by
+  letI productMetric := conserving.1.toSpace
+  letI productDistances := productMetric.toPseudoMetricSpace
+  letI := @PseudoMetricSpace.toPseudoEMetricSpace _ productDistances
+  letI := productDistances.toUniformSpace
   constructor
   · intro uniform i
-    letI := conserving.1.toSpace
     exact (asLipschitz (theorem_9_8_1 conserving i)).uniformContinuous.comp uniform
   intro coordinates
   apply Metric.uniformContinuous_iff.mpr
@@ -70,17 +73,19 @@ end Coordinates
 abbrev PositiveRay := Ioi (0 : ℝ)
 
 def reciprocalCoordinate : (Fin 1 → PositiveRay) ≃ₜ PositiveRay where
-  toFun x := ⟨(x 0).val⁻¹, inv_pos.mpr (x 0).property⟩
-  invFun t _ := ⟨t.val⁻¹, inv_pos.mpr t.property⟩
+  toFun x := ⟨(x 0).val⁻¹, mem_Ioi.mpr (inv_pos.mpr (mem_Ioi.mp (x 0).property))⟩
+  invFun t _ := ⟨t.val⁻¹, mem_Ioi.mpr (inv_pos.mpr (mem_Ioi.mp t.property))⟩
   left_inv x := by
     funext i
     rw [Subsingleton.elim i 0]
     exact Subtype.ext (inv_inv _)
   right_inv t := Subtype.ext (inv_inv _)
-  continuous_toFun := ((continuous_subtype_val.comp (continuous_apply (0 : Fin 1))).inv₀
-    (fun x => (x 0).property.ne')).subtype_mk _
+  continuous_toFun := by
+    have coordinate : Continuous (fun x : Fin 1 → PositiveRay => (x 0).val) :=
+      continuous_subtype_val.comp (continuous_apply (0 : Fin 1))
+    exact (coordinate.inv₀ (fun x => (mem_Ioi.mp (x 0).property).ne')).subtype_mk _
   continuous_invFun := continuous_pi fun _ =>
-    (continuous_subtype_val.inv₀ (fun x : PositiveRay => x.property.ne')).subtype_mk _
+    (continuous_subtype_val.inv₀ (fun x : PositiveRay => (mem_Ioi.mp x.property).ne')).subtype_mk _
 
 def reciprocalProduct : MetricSpace (Fin 1 → PositiveRay) :=
   MetricSpace.induced reciprocalCoordinate reciprocalCoordinate.injective inferInstance
@@ -90,7 +95,7 @@ theorem p303_l64 : definition_4_5_2_metric (X := fun _ : Fin 1 => PositiveRay) r
   have same : underlyingTopology reciprocalProduct =
       (inferInstance : TopologicalSpace (Fin 1 → PositiveRay)) :=
     reciprocalCoordinate.isInducing.eq_induced.symm
-  refine ⟨?_, fun a b => Real.dist_eq _ _⟩
+  refine ⟨?_, fun a b => Real.dist_eq (a 0).val⁻¹ (b 0).val⁻¹⟩
   change {S | @IsOpen _ (underlyingTopology reciprocalProduct) S} = _
   rw [same]
   exact Set.ext fun W => (boxTopology W).symm
@@ -118,13 +123,15 @@ theorem exercise_9_6 :
       definition_4_5_2_metric (X := fun _ : Fin 1 => PositiveRay) space ∧
       ¬ uniformFrom space (fun x => x 0) := by
   refine ⟨reciprocalProduct, p303_l64.1, fun uniform => ?_⟩
-  obtain ⟨δ, radius, bound⟩ := Metric.uniformContinuous_iff.mp uniform 1 zero_lt_one
+  obtain ⟨δ, radius, bound⟩ := (@Metric.uniformContinuous_iff (Fin 1 → PositiveRay)
+    PositiveRay reciprocalProduct.toPseudoMetricSpace inferInstance (fun x => x 0)).mp
+      uniform 1 zero_lt_one
   obtain ⟨positive, near, far⟩ := p303_l67 radius
-  let a : PositiveRay := ⟨1 / Real.sqrt δ, positive⟩
-  let b : PositiveRay := ⟨a.val + 1, add_pos a.property zero_lt_one⟩
+  let a : PositiveRay := ⟨1 / Real.sqrt δ, mem_Ioi.mpr positive⟩
+  let b : PositiveRay := ⟨a.val + 1, mem_Ioi.mpr (add_pos positive zero_lt_one)⟩
   have close : reciprocalProduct.dist (fun _ => a) (fun _ => b) < δ := by
     rw [p303_l64.2]; exact near
-  have conflict : dist a.val b.val < 1 := bound close
+  have conflict : dist a.val b.val < 1 := bound (a := fun _ => a) (b := fun _ => b) close
   rw [Real.dist_eq] at conflict
   exact conflict.ne far
 abbrev AProductProjectionNeedNotBeUniformlyContinuous := exercise_9_6
