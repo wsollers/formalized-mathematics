@@ -201,6 +201,197 @@ def p064_l110 (r : E → ℝ) (p : E) : Set E :=
   {v | fderiv ℝ r p v = 0 ∧ fderiv ℝ r p (I • v) = 0}
 abbrev ComplexTangent := @p064_l110
 
+section HypersurfaceSplitting
+
+variable {n : ℕ}
+
+-- Apply dr to both parts of a formal tangent vector. Grouping the real
+-- coordinate coefficients as on p. 62 makes this a complex linear form.
+def complexDefiningDifferential (r : Space n → ℝ) (p : Space n) :
+    (Space n × Space n) →ₗ[ℂ] ℂ where
+  toFun z := ⟨fderiv ℝ r p ((fibreCoefficients n).symm z).1,
+    fderiv ℝ r p ((fibreCoefficients n).symm z).2⟩
+  map_add' := by
+    intro z w
+    apply Complex.ext <;> simp
+  map_smul' := by
+    intro a z
+    obtain ⟨⟨u,v⟩,rfl⟩ := (fibreCoefficients n).surjective z
+    rw [← (p062_l63 n).1 a u v]
+    apply Complex.ext <;> simp [smul_eq_mul]
+    ring
+
+lemma complexDefiningDifferential_apply (r : Space n → ℝ) (p : Space n)
+    (z : Space n × Space n) :
+    complexDefiningDifferential r p (fibreCoefficients n z) =
+      ⟨fderiv ℝ r p z.1, fderiv ℝ r p z.2⟩ := by
+  simp [complexDefiningDifferential]
+
+def ambientTypeSpace (n : ℕ) (anti : Bool) : Submodule ℂ (Space n × Space n) where
+  carrier := range (fun v : Space n => fibreCoefficients n (p063_l03 anti v))
+  zero_mem' := ⟨0, by cases anti <;> simp [p063_l03,Prod.mk_zero_zero]⟩
+  add_mem' := by
+    rintro _ _ ⟨v,rfl⟩ ⟨w,rfl⟩
+    refine ⟨v+w,?_⟩
+    rw [← map_add]
+    apply congrArg (fibreCoefficients n)
+    apply Prod.ext
+    · rfl
+    · cases anti <;> simp [p063_l03,smul_add]
+      abel
+  smul_mem' := by
+    rintro a _ ⟨v,rfl⟩
+    refine ⟨a.re • v - a.im • (p063_l03 anti v).2,?_⟩
+    unfold p063_l03
+    rw [← (p062_l63 n).1]
+    apply congrArg (fibreCoefficients n)
+    apply Prod.ext
+    · rfl
+    · cases anti <;>
+        simp [smul_add,smul_sub,smul_comm I a.re,smul_comm I a.im,J_sq]
+      abel
+
+lemma ambientTypes_disjoint (n : ℕ) :
+    Disjoint (ambientTypeSpace n false) (ambientTypeSpace n true) := by
+  apply Submodule.disjoint_def.mpr
+  rintro _ ⟨x,rfl⟩ ⟨y,equal⟩
+  have same := (fibreCoefficients n).injective equal
+  have directions : y = x := congrArg Prod.fst same
+  subst y
+  have opposite : I • x = -(I • x) := congrArg Prod.snd same
+  have vanishes : I • x = 0 := by
+    apply smul_right_injective (Space n) (show (2 : ℝ) ≠ 0 by norm_num)
+    dsimp only
+    rw [two_smul,smul_zero]
+    exact eq_neg_iff_add_eq_zero.mp opposite
+  have zero : x = 0 := by simpa [J_sq] using congrArg (fun v => I • v) vanishes
+  simp [zero,p063_l03,Prod.mk_zero_zero]
+
+lemma ambientTypes_span (z : Space n × Space n) :
+    ∃ x ∈ ambientTypeSpace n false, ∃ y ∈ ambientTypeSpace n true, x + y = z := by
+  obtain ⟨⟨u,v⟩,rfl⟩ := (fibreCoefficients n).surjective z
+  obtain ⟨⟨x,y⟩,sum,_⟩ := p063_l51 u v
+  refine ⟨fibreCoefficients n (p063_l03 false x),⟨x,rfl⟩,
+    fibreCoefficients n (p063_l03 true y),⟨y,rfl⟩,?_⟩
+  rw [← map_add]
+  exact congrArg (fibreCoefficients n) sum
+
+-- When dr takes value one on a vector of each type, subtracting
+-- the corresponding multiples leaves two tangent components.
+private lemma splitKernelByTypes {V : Type*} [AddCommGroup V] [Module ℂ V]
+    (D : V →ₗ[ℂ] ℂ) (P Q : Submodule ℂ V)
+    (separate : Disjoint P Q) (split : ∀ z, ∃ x ∈ P, ∃ y ∈ Q, x + y = z)
+    {a b : V} (ha : a ∈ P) (hb : b ∈ Q) (da : D a = 1) (db : D b = 1) :
+    let H := P ⊓ LinearMap.ker D
+    let A := Q ⊓ LinearMap.ker D
+    let B := Submodule.span ℂ {a-b}
+    Disjoint H A ∧ Disjoint (H ⊔ A) B ∧ LinearMap.ker D = (H ⊔ A) ⊔ B ∧
+      Module.finrank ℂ B = 1 := by
+  dsimp only
+  have nonzero : a - b ≠ 0 := by
+    intro zero
+    have inBoth : a ∈ Q := (sub_eq_zero.mp zero).symm ▸ hb
+    have vanishes := Submodule.disjoint_def.mp separate a ha inBoth
+    rw [vanishes,map_zero] at da
+    exact zero_ne_one da
+  refine ⟨separate.mono inf_le_left inf_le_left,?_,?_,finrank_span_singleton nonzero⟩
+  · apply Submodule.disjoint_def.mpr
+    intro z inSum inLine
+    obtain ⟨c,rfl⟩ := Submodule.mem_span_singleton.mp inLine
+    obtain ⟨x,hx,y,hy,equal⟩ := Submodule.mem_sup.mp inSum
+    have both : x - c • a = -(c • b) - y := by
+      rw [smul_sub] at equal
+      calc
+        _ = x + y - c • a - y := by abel
+        _ = _ := by rw [equal]; abel
+    have inQ : x - c • a ∈ Q := by
+      rw [both]
+      exact Q.sub_mem (Q.neg_mem (Q.smul_mem c hb)) hy.1
+    have projected := Submodule.disjoint_def.mp separate _ (P.sub_mem hx.1 (P.smul_mem c ha)) inQ
+    have tangent : D x = 0 := hx.2
+    have coefficient : c = 0 := by
+      simpa [tangent,da] using congrArg D projected
+    rw [coefficient,zero_smul]
+  · apply le_antisymm
+    · intro z tangent
+      obtain ⟨x,hx,y,hy,rfl⟩ := split z
+      have cancel : D y + D x = 0 := by
+        rw [add_comm,← map_add]
+        exact tangent
+      refine Submodule.mem_sup.mpr ⟨(x - D x • a) + (y + D x • b),?_,D x • (a-b),
+        Submodule.mem_span_singleton.mpr ⟨D x,rfl⟩,?_⟩
+      · refine Submodule.mem_sup.mpr ⟨x - D x • a,⟨P.sub_mem hx (P.smul_mem _ ha),?_⟩,
+          y + D x • b,⟨Q.add_mem hy (Q.smul_mem _ hb),?_⟩,rfl⟩
+        · simp [LinearMap.mem_ker,da]
+        · simpa [LinearMap.mem_ker,db] using cancel
+      · rw [smul_sub]
+        abel
+    · refine sup_le (sup_le inf_le_right inf_le_right) ?_
+      rw [Submodule.span_singleton_le_iff_mem,LinearMap.mem_ker,map_sub,da,db,sub_self]
+
+private lemma transverseWithTangentRotation {M : Set E} (regular : p054_l20 ∞ M p r) :
+    ∃ N, fderiv ℝ r p N = 1 ∧ fderiv ℝ r p (I • N) = 0 := by
+  let D := fderiv ℝ r p
+  have nonzero : D.toLinearMap ≠ 0 := fun e => (local_data regular).2.1
+    (ContinuousLinearMap.ext fun y => DFunLike.congr_fun e y)
+  obtain ⟨x,hx⟩ := LinearMap.surjective nonzero 1
+  change D x = 1 at hx
+  -- Adjust x in its complex line to kill dr on the rotated vector.
+  let b := D (I • x)
+  let N := (1+b^2)⁻¹ • (x + b • I • x)
+  change ∃ N, D N = 1 ∧ D (I • N) = 0
+  refine ⟨N,?_,?_⟩
+  · simp only [N,map_smul,map_add,hx,smul_eq_mul]
+    change (1+b^2)⁻¹ * (1 + b*b) = 1
+    rw [← sq,inv_mul_cancel₀ (by positivity)]
+  · unfold N
+    rw [smul_comm I (1+b^2)⁻¹,smul_add,smul_comm I b,J_sq]
+    simp [hx,b]
+
+-- Supplied proof of the decomposition on p. 64. The difference of the
+-- two lifts of N is (0, -2 JN) in formal coordinates, so the leftover
+-- line is the complexification of the real tangent direction JN.
+theorem p064_l103 {M : Set (Space n)} {p : Space n} {r : Space n → ℝ}
+    (regular : p054_l20 ∞ M p r) :
+    let T := LinearMap.ker (complexDefiningDifferential r p)
+    let H := ambientTypeSpace n false ⊓ T
+    let A := ambientTypeSpace n true ⊓ T
+    (∀ z, fibreCoefficients n z ∈ T ↔ z ∈ p064_l56 r p) ∧
+    (∀ anti v, fibreCoefficients n (p063_l03 anti v) ∈ T ↔ v ∈ p064_l110 r p) ∧
+    Module.finrank ℂ T = 2*n - 1 ∧
+    ∃ N, fderiv ℝ r p N = 1 ∧ fderiv ℝ r p (I • N) = 0 ∧
+      let B := Submodule.span ℂ {fibreCoefficients n (p063_l03 false N) -
+        fibreCoefficients n (p063_l03 true N)}
+      Disjoint H A ∧ Disjoint (H ⊔ A) B ∧ T = (H ⊔ A) ⊔ B ∧ Module.finrank ℂ B = 1 := by
+  obtain ⟨N,transverse,rotated⟩ := transverseWithTangentRotation regular
+  let D := complexDefiningDifferential r p
+  let lift := fun anti => fibreCoefficients n (p063_l03 anti N)
+  have normalized (anti : Bool) : D (lift anti) = 1 := by
+    unfold D lift
+    rw [complexDefiningDifferential_apply]
+    cases anti <;> apply Complex.ext <;> simp [p063_l03,transverse,rotated]
+  have nonzero : D ≠ 0 := by
+    intro zero
+    have value := normalized false
+    rw [zero,LinearMap.zero_apply] at value
+    exact zero_ne_one value
+  refine ⟨?_,?_,?_,N,transverse,rotated,?_⟩
+  · intro z
+    rw [LinearMap.mem_ker,complexDefiningDifferential_apply,Complex.ext_iff]
+    simp [p064_l56]
+  · intro anti v
+    rw [LinearMap.mem_ker,complexDefiningDifferential_apply,Complex.ext_iff]
+    cases anti <;> simp [p063_l03,p064_l110]
+  · have dimension := Module.Dual.finrank_ker_add_one_of_ne_zero (f := D) nonzero
+    rw [(p062_l63 n).2.1] at dimension
+    change Module.finrank ℂ (LinearMap.ker D) = 2*n - 1
+    omega
+  · exact splitKernelByTypes D _ _ (ambientTypes_disjoint n) ambientTypes_span
+      (a := lift false) (b := lift true) ⟨N,rfl⟩ ⟨N,rfl⟩ (normalized false) (normalized true)
+abbrev HypersurfaceTypeSplitting := @p064_l103
+
+end HypersurfaceSplitting
+
 theorem p064_l137 (r : E → ℝ) (p : E) :
     p064_l110 r p = (fun v => I • v) '' (definition_2_2_3 r p : Set E) ∩
       (definition_2_2_3 r p : Set E) ∧ MapsTo (fun v => I • v) (p064_l110 r p) (p064_l110 r p) := by
