@@ -540,6 +540,25 @@ the claim that a whole family reduces to rational functions are recorded
 separately. Use `li(exp x)` for the comparison with `Ei(x)` modulo constants.
 Exercise 8(d) on PDF 350 has `cos(2y)`, not `cos² y`.
 
+For §5.7 Exercise 1(c) (printed p. 325, PDF 346:39–42), put
+D = Q₁ = gcd(Q,Q′), q = Q/D and L = qD′/D. Part (b) gives the
+exact division for L. If f² divides q for a nonunit f, the largest
+power of f dividing D could be increased by one, since this higher
+power divides both Q and Q′. Thus q is squarefree.
+
+The supplied proof uses the coefficients of the cleared polynomial
+P = A′q − AL + pD. Take A and p of degrees strictly below those of
+D and q respectively. The zero polynomial is allowed throughout.
+In the homogeneous equation reduce A/D to a/b. Then b² divides
+q(a′b − ab′). For squarefree q this implies b divides a′b − ab′.
+Indeed, if qW = b²h then q divides (bh)², hence divides bh.
+Coprimality forces b to divide b′, so b is constant. Properness
+therefore forces A and then p to vanish. The coefficient spaces
+have dimensions deg D + deg q and deg Q, which are equal. Thus
+the linear equations have a unique solution. Choosing its inverse
+as a linear equivalence specifies all the unknown coefficients
+without choosing roots, over any field of characteristic zero.
+
 For §5.7 Exercise 9 take rest as the initial condition, measure descent
 positively and keep density constant. At `g = 9.81` the 1,000 m drop
 takes about 25.060 s with linear drag and 23.532 s with quadratic drag.

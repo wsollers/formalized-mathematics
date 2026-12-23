@@ -33,7 +33,6 @@ theorem p346_l37 {K : Type*} [Field K] [CharZero K] [DecidableEq K] (Q : K[X]) (
     rw [← e,add_sub_cancel_right]]
   exact dvd_sub a (dvd_mul_right _ _)
 
--- 346:39-42 open exercise exercise_5_7_1_c | The gcd construction gives q and Q₁ without roots. Still need solvability of the cleared linear equations for the two degree-bounded numerators.
 -- 346:43-46 exercise OstrogradskiiExample | Rational part 1/(x+1)−1/(x+1)²+(x−1)/(2(x²+1)); the remaining simple-pole terms use the corrected Example 17.
 theorem exercise_5_7_1_d (h : x ≠ -1) :
     HasDerivAt (fun t => 1/(t+1)-1/(t+1)^2+(t-1)/(2*(t^2+1)))

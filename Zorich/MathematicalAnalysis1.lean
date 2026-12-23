@@ -108,6 +108,7 @@ import Zorich.MathematicalAnalysis1.Chapter05.Primitives
 import Zorich.MathematicalAnalysis1.Chapter05.RationalPrimitives
 import Zorich.MathematicalAnalysis1.Chapter05.AlgebraicPrimitives
 import Zorich.MathematicalAnalysis1.Chapter05.ReductionProblems
+import Zorich.MathematicalAnalysis1.Chapter05.Ostrogradskii
 import Zorich.MathematicalAnalysis1.Chapter05.SpecialPrimitives
 import Zorich.MathematicalAnalysis1.Chapter05.FlowProblems
 import Zorich.MathematicalAnalysis1.Chapter06.Partitions
