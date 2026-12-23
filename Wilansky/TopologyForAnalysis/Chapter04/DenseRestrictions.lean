@@ -81,12 +81,17 @@ abbrev ProperDenseOnePointTest := @problem_4_2_203_corrected
 
 -- Adding D to one point cannot reveal the failure at zero, because D
 -- already lies in the distinguished open set of the target.
-theorem problem_4_2_203_b : ∃ t : TopologicalSpace ℝ, ∃ D : Set ℝ,
-    Dense D ∧ D ≠ univ ∧ ¬ Continuous[inferInstance,t] (@id ℝ) ∧
-      ∀ x ∉ D, Continuous[inferInstance,t] ((insert x D).restrict (@id ℝ)) := by
+theorem problem_4_2_203_b :
+    let usual : TopologicalSpace ℝ := inferInstance
+    ∃ t : TopologicalSpace ℝ,
+      letI := usual
+      ∃ D : Set ℝ, Dense D ∧ D ≠ univ ∧ ¬ Continuous[usual,t] (@id ℝ) ∧
+        ∀ x ∉ D, Continuous[inferInstance,t] ((insert x D).restrict (@id ℝ)) := by
+  intro usual
   let D := rationalsᶜ
   let U := insert (0 : ℝ) D
   obtain ⟨t,opens⟩ := (Chapter02.p029_l20 _).1 (Chapter02.problem_2_1_2 U)
+  letI : TopologicalSpace ℝ := usual
   have dense : Dense D := dense_irrational
   have proper : D ≠ univ := fun full => (show 0 ∈ D by rw [full]; trivial) zeroRational
   refine ⟨t,D,dense,proper,fun continuous => ?_,fun x outside => ?_⟩
