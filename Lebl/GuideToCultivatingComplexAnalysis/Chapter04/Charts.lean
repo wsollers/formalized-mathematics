@@ -264,4 +264,194 @@ theorem theorem_4_7_3 (loop : SimpleLoop γ a b) :
 
 abbrev PiecewiseJordanCurveTheorem := @theorem_4_7_3
 
+open Filter Metric
+open scoped Topology
+
+private lemma traceConnected (jordan : JordanTrace S) : IsConnected S := by
+  obtain ⟨γ, a, b, loop, rfl⟩ := jordan
+  exact (isConnected_Icc (Pieces.lt loop.1.1).le).image _ (p052_l28 loop.1.1)
+
+-- Remove the other finitely many loops. The two local sides cannot both
+-- meet U, since the point is also approached from outside its closure.
+lemma adjacentSide (domain : PiecewiseBoundary U) (point : p ∈ frontier U) :
+    ∃ W : Set ℂ, IsOpen W ∧ p ∈ W ∧ IsPreconnected (W ∩ U) ∧
+      IsPreconnected (W ∩ (closure U)ᶜ) := by
+  classical
+  obtain ⟨_, openU, ⟨B, loops, apart, boundary⟩, access⟩ := domain
+  obtain ⟨S, member, onCurve⟩ := mem_iUnion₂.mp (boundary ▸ point :
+    p ∈ ⋃ T ∈ B, T)
+  let others := ⋃ T ∈ B.erase S, T
+  have closed : IsClosed others := by
+    apply isClosed_biUnion_finset
+    intro T hT
+    obtain ⟨α, c, d, loop, rfl⟩ := loops T (Finset.mem_of_mem_erase hT)
+    exact (isCompact_Icc.image_of_continuousOn (p052_l28 loop.1.1)).isClosed
+  have away : p ∈ othersᶜ := by
+    intro hit
+    obtain ⟨T, hT, there⟩ := mem_iUnion₂.mp hit
+    obtain ⟨different, belongs⟩ := Finset.mem_erase.mp hT
+    exact disjoint_left.mp (apart T belongs S member different) there onCurve
+  obtain ⟨α, c, d, loop, traceEq⟩ := loops S member
+  obtain ⟨W, within, _, openW, here, L, H, low, high, _, cover, _⟩ :=
+    loopSides loop (traceEq.symm ▸ onCurve) othersᶜ closed.isOpen_compl away
+  rw [traceEq] at cover
+  have coincidence {z} (hz : z ∈ W) : z ∈ frontier U ↔ z ∈ S := by
+    rw [boundary]
+    refine ⟨fun hit => ?_, fun h => mem_iUnion₂.mpr ⟨S, member, h⟩⟩
+    obtain ⟨T, hT, onT⟩ := mem_iUnion₂.mp hit
+    by_cases same : T = S
+    · exact same ▸ onT
+    exact (within hz (mem_iUnion₂.mpr ⟨T, Finset.mem_erase.mpr ⟨same, hT⟩, onT⟩)).elim
+  have sides : L ∪ H = (W ∩ U) ∪ (W ∩ (closure U)ᶜ) := by
+    rw [← cover, ← inter_union_distrib_left]
+    ext z
+    apply and_congr_right
+    intro hz
+    rw [← coincidence hz, frontier, openU.interior_eq]
+    exact ⟨fun h => or_iff_not_imp_left.mpr fun out hit => h ⟨hit, out⟩,
+      fun h k => h.elim k.2 (fun out => out k.1)⟩
+  have split {A : Set ℂ} (connected : IsConnected A) (part : A ⊆ L ∪ H) :
+      A ⊆ W ∩ U ∨ A ⊆ W ∩ (closure U)ᶜ := by
+    apply connected.isPreconnected.subset_or_subset (openW.inter openU)
+      (openW.inter isClosed_closure.isOpen_compl) _ (part.trans sides.subset)
+    exact disjoint_left.mpr fun _ left right => right.2 (subset_closure left.2)
+  obtain ⟨x, hx, inside⟩ := mem_closure_iff_nhds.mp point.1 _ (openW.mem_nhds here)
+  obtain ⟨y, hy, outside⟩ := mem_closure_iff_nhds.mp (access point) _ (openW.mem_nhds here)
+  have separate : Disjoint (W ∩ U) (W ∩ (closure U)ᶜ) :=
+    disjoint_left.mpr fun _ left right => right.2 (subset_closure left.2)
+  have recover {A D : Set ℂ} (a : A ⊆ W ∩ U) (d : D ⊆ W ∩ (closure U)ᶜ)
+      (eq : A ∪ D = (W ∩ U) ∪ (W ∩ (closure U)ᶜ)) :
+      W ∩ U = A ∧ W ∩ (closure U)ᶜ = D := by
+    exact ⟨Subset.antisymm (fun _ h =>
+      (eq.symm.subset (.inl h)).resolve_right fun k => disjoint_left.mp separate h (d k)) a,
+      Subset.antisymm (fun _ h =>
+      (eq.symm.subset (.inr h)).resolve_left fun k => disjoint_left.mp separate (a k) h) d⟩
+  refine ⟨W, openW, here, ?_⟩
+  rcases split low subset_union_left with a | a <;> rcases split high subset_union_right with b | b
+  · have both := union_subset a b (sides.symm.subset (.inr ⟨hy, outside⟩))
+    exact (outside (subset_closure both.2)).elim
+  · obtain ⟨one, two⟩ := recover a b sides
+    rw [one, two]
+    exact ⟨low.isPreconnected, high.isPreconnected⟩
+  · obtain ⟨one, two⟩ := recover b a ((union_comm ..).trans sides)
+    rw [one, two]
+    exact ⟨high.isPreconnected, low.isPreconnected⟩
+  · have both := union_subset a b (sides.symm.subset (.inl ⟨hx, inside⟩))
+    exact (both.2 (subset_closure inside)).elim
+
+def openRegions (U : Set ℂ) := (connectedComponentIn U) '' U
+
+private lemma regionFacts {C : Set ℂ} (domain : PiecewiseBoundary U) (region : C ∈ openRegions U) :
+    IsOpen C ∧ C ⊆ U ∧ frontier C ⊆ frontier U ∧ (frontier C).Nonempty := by
+  obtain ⟨x, hx, rfl⟩ := region
+  have openU := domain.2.1
+  have sub := connectedComponentIn_subset U x
+  have smaller : connectedComponentIn U x ≠ univ := by
+    intro eq
+    obtain ⟨R, bound⟩ := domain.1.exists_norm_le
+    have impossible := bound ((R + 1 : ℝ) : ℂ) (sub (by rw [eq]; trivial))
+    rw [Complex.norm_real, Real.norm_eq_abs] at impossible
+    linarith [le_abs_self (R + 1)]
+  refine ⟨openU.connectedComponentIn, sub, ?_, nonempty_frontier_iff.mpr
+    ⟨⟨x, mem_connectedComponentIn hx⟩, smaller⟩⟩
+  have avoid := componentFrontier openU.isClosed_compl (show x ∉ Uᶜ from not_not.mpr hx)
+  rw [compl_compl] at avoid
+  intro p hp
+  exact ⟨closure_mono sub hp.1, fun h => avoid hp (interior_subset h)⟩
+
+private lemma sideWithin {C W : Set ℂ} (region : C ∈ openRegions U)
+    (connected : IsPreconnected (W ∩ U)) (openW : IsOpen W)
+    (inside : p ∈ W) (near : p ∈ frontier C) : W ∩ U ⊆ C := by
+  obtain ⟨x, hx, rfl⟩ := region
+  obtain ⟨z, hz, there⟩ := mem_closure_iff_nhds.mp near.1 _ (openW.mem_nhds inside)
+  rw [connectedComponentIn_eq there]
+  exact connected.subset_connectedComponentIn ⟨hz, connectedComponentIn_subset _ _ there⟩
+    inter_subset_right
+
+lemma adjacentRegion (domain : PiecewiseBoundary U) (point : p ∈ frontier U) :
+    ∃! C ∈ openRegions U, p ∈ frontier C := by
+  obtain ⟨W, openW, here, connected, _⟩ := adjacentSide domain point
+  obtain ⟨z, hz, inside⟩ := mem_closure_iff_nhds.mp point.1 _ (openW.mem_nhds here)
+  have sub := connected.subset_connectedComponentIn (show z ∈ W ∩ U from ⟨hz, inside⟩)
+    inter_subset_right
+  refine ⟨connectedComponentIn U z, ⟨⟨z, inside, rfl⟩, ?_, ?_⟩, ?_⟩
+  · apply mem_closure_iff_nhds.mpr
+    intro V near
+    obtain ⟨w, ⟨inV, inW⟩, inU⟩ :=
+      mem_closure_iff_nhds.mp point.1 _ (inter_mem near (openW.mem_nhds here))
+    exact ⟨w, inV, sub ⟨inW, inU⟩⟩
+  · exact fun h => point.2 (interior_mono (connectedComponentIn_subset _ _) h)
+  · rintro C ⟨belongs, touches⟩
+    have inC := sideWithin belongs connected openW here touches ⟨hz, inside⟩
+    obtain ⟨x, _, rfl⟩ := belongs
+    exact connectedComponentIn_eq inC
+
+private lemma propagateRegion {C : Set ℂ} (domain : PiecewiseBoundary U)
+    (region : C ∈ openRegions U) (curve : JordanTrace S) (boundary : S ⊆ frontier U)
+    (onCurve : p ∈ S) (touches : p ∈ frontier C) : S ⊆ frontier C := by
+  intro z hz
+  suffices p ∈ frontier C → z ∈ frontier C from this touches
+  apply (traceConnected curve).isPreconnected.induction₂'
+    (fun x y => x ∈ frontier C → y ∈ frontier C) _ _ onCurve hz
+  · intro x hx
+    obtain ⟨W, openW, here, connected, _⟩ := adjacentSide domain (boundary hx)
+    have lift {u v} (inW : u ∈ W) (other : v ∈ W) (onS : v ∈ S) (near : u ∈ frontier C) :
+        v ∈ frontier C := by
+      have side := sideWithin region connected openW inW near
+      refine ⟨mem_closure_iff_nhds.mpr ?_, fun h =>
+        (boundary onS).2 (interior_mono (regionFacts domain region).2.1 h)⟩
+      intro V nearV
+      obtain ⟨y, ⟨inV, hereY⟩, inU⟩ := mem_closure_iff_nhds.mp (boundary onS).1 _
+        (inter_mem nearV (openW.mem_nhds other))
+      exact ⟨y, inV, side ⟨hereY, inU⟩⟩
+    filter_upwards [mem_nhdsWithin_of_mem_nhds (openW.mem_nhds here),
+      self_mem_nhdsWithin] with y inW onS
+    exact ⟨lift here inW onS, lift inW here hx⟩
+  · exact fun _ _ _ _ _ _ first second => second ∘ first
+
+theorem p120_l10 (domain : PiecewiseBoundary U) :
+    (∀ S, JordanTrace S → S ⊆ frontier U →
+      ∃! C ∈ openRegions U, S ⊆ frontier C) ∧
+    (openRegions U).Finite ∧ ∀ C ∈ openRegions U, PiecewiseBoundary C := by
+  classical
+  have adjacent (S) (curve : JordanTrace S) (boundary : S ⊆ frontier U) :
+      ∃! C ∈ openRegions U, S ⊆ frontier C := by
+    obtain ⟨p, hp⟩ := (traceConnected curve).nonempty
+    obtain ⟨C, ⟨region, touches⟩, unique⟩ := adjacentRegion domain (boundary hp)
+    exact ⟨C, ⟨region, propagateRegion domain region curve boundary hp touches⟩,
+      fun D hD => unique D ⟨hD.1, hD.2 hp⟩⟩
+  obtain ⟨B, loops, apart, allLoops⟩ := domain.2.2.1
+  have onFrontier (S) (hS : S ∈ B) : S ⊆ frontier U :=
+    fun _ hx => allLoops.symm.subset (mem_iUnion₂.mpr ⟨S, hS, hx⟩)
+  refine ⟨adjacent, ?_, ?_⟩
+  · have chooseRegion (S : Set ℂ) : ∃ C, S ∈ B → C ∈ openRegions U ∧ S ⊆ frontier C := by
+      by_cases hS : S ∈ B
+      · obtain ⟨C, hC, _⟩ := adjacent S (loops S hS) (onFrontier S hS)
+        exact ⟨C, fun _ => hC⟩
+      · exact ⟨∅, fun member => (hS member).elim⟩
+    choose owner assigned using chooseRegion
+    apply (B.finite_toSet.image owner).subset
+    intro C region
+    obtain ⟨_, _, sub, p, hp⟩ := regionFacts domain region
+    obtain ⟨S, hS, onS⟩ := mem_iUnion₂.mp (allLoops.subset (sub hp))
+    obtain ⟨member, contains⟩ := assigned S hS
+    exact ⟨S, hS, (adjacentRegion domain (sub hp)).unique ⟨member, contains onS⟩ ⟨region, hp⟩⟩
+  · intro C region
+    obtain ⟨openC, sub, boundary, _⟩ := regionFacts domain region
+    refine ⟨domain.1.subset sub, openC, ⟨B.filter (fun S => S ⊆ frontier C),
+      fun S hS => loops S (Finset.mem_filter.mp hS).1, fun S hS T hT =>
+        apart S (Finset.mem_filter.mp hS).1 T (Finset.mem_filter.mp hT).1, ?_⟩,
+      boundary.trans (domain.2.2.2.trans (closure_mono (compl_subset_compl.mpr (closure_mono sub))))⟩
+    ext z
+    constructor
+    · intro hz
+      obtain ⟨S, hS, onS⟩ := mem_iUnion₂.mp (allLoops.subset (boundary hz))
+      have whole := propagateRegion domain region (loops S hS) (onFrontier S hS) onS hz
+      exact mem_iUnion₂.mpr ⟨S, Finset.mem_filter.mpr ⟨hS, whole⟩, onS⟩
+    · intro hz
+      obtain ⟨S, hS, onS⟩ := mem_iUnion₂.mp hz
+      exact (Finset.mem_filter.mp hS).2 onS
+
+abbrev BoundaryLoopAdjacency := @p120_l10
+
 end Lebl.GuideToCultivatingComplexAnalysis.Chapter04

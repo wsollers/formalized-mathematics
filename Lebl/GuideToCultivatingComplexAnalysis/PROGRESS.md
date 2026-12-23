@@ -20,7 +20,7 @@ results of proof checking.
 | Introduction and Chapter 1, The Complex Plane | 6–25 | 33 | 186 | 13 | 0 | 199 |
 | Chapter 2, Holomorphic and Analytic Functions | 26–51 | 61 | 200 | 19 | 4 | 223 |
 | Chapter 3, Line Integrals and Rudimentary Cauchy Theorems | 52–90 | 97 | 265 | 15 | 2 | 282 |
-| Chapter 4, The Logarithm and Cauchy | 91–121 | 52 | 183 | 6 | 13 | 202 |
+| Chapter 4, The Logarithm and Cauchy | 91–121 | 52 | 184 | 6 | 12 | 202 |
 | Chapter 5, Counting Zeros and Singularities | 122–147 | 76 | 205 | 8 | 4 | 217 |
 | Chapter 6, Montel and Riemann | 148–164 | 39 | 118 | 13 | 8 | 139 |
 | Chapter 7, Harmonic Functions | 165–194 | 65 | 197 | 13 | 5 | 215 |
@@ -30,7 +30,7 @@ results of proof checking.
 | Appendix A, Metric Spaces | 231–265 | 79 | 42 | 245 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1753 | 503 | 57 | 2313 |
+| Cumulative | 6–294 | 607 | 1754 | 503 | 56 | 2313 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -91,6 +91,12 @@ first arcs and excludes the distant trace. Lebl's frontier propagation
 then bounds the number of complementary components by two. The
 nonzero index of the crossing point separates its component from
 the unique exterior, where the index vanishes.
+
+The new adjacency proof on page 120 (`p120_l10`) uses exterior
+access to put precisely one of the two local sides in the open set.
+The choice of adjacent component is locally constant along the loop.
+Each component inherits the boundary loops touching it, and the
+finite set of loops accounts for all components.
 
 The other open items include two literal zero cases, the twice-punctured-plane
 commutator, Green's formula for general unit-index cycles and its
