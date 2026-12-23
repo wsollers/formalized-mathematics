@@ -1,7 +1,5 @@
 import Zorich.MathematicalAnalysis1.Chapter08.Morse
 import Mathlib.Analysis.Calculus.LagrangeMultipliers
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.Dimension.RankNullity
 
 namespace Zorich.MathematicalAnalysis1.Chapter08
 noncomputable section
@@ -152,42 +150,6 @@ lemma splitTail (u : Point (k+n)) :
     ext j
     rw [tailCoordinate]
     exact onSlice _ (by simp)
-
--- A basis of the restricted coordinate forms selects the free variables.
--- The complementary columns give the nonsingular block of Example 3.
-theorem separatingCoordinates (S : Submodule ℝ (Point m)) (dim : finrank ℝ S = k) :
-    ∃ free : Fin k ↪ Fin m, ∀ z : S, (∀ i, z.val (free i) = 0) → z = 0 := by
-  classical
-  let coord : Fin m → Module.Dual ℝ S := fun i =>
-    (EuclideanSpace.projₗ (𝕜 := ℝ) i).comp S.subtype
-  have spans : Submodule.span ℝ (Set.range coord) = ⊤ := by
-    apply Submodule.span_eq_top_of_ne_zero
-    intro z nonzero
-    by_contra none
-    apply nonzero
-    apply Subtype.ext
-    ext i
-    change coord i z = 0
-    by_contra nz
-    exact none ⟨coord i,⟨i,rfl⟩,nz⟩
-  obtain ⟨ι,pick,injective,complete,independent⟩ := exists_linearIndependent' ℝ coord
-  letI : Fintype ι := Fintype.ofInjective pick injective
-  have count : Fintype.card ι = k := by
-    rw [← finrank_span_eq_card independent, complete, spans, finrank_top,
-      Subspace.dual_finrank_eq, dim]
-  let order : Fin k ≃ ι := (Fintype.equivFinOfCardEq count).symm
-  refine ⟨⟨pick ∘ order,injective.comp order.injective⟩,?_⟩
-  intro z vanishes
-  have allZero : Submodule.span ℝ (Set.range (coord ∘ pick)) ≤
-      (Module.Dual.eval ℝ S z).ker := by
-    apply Submodule.span_le.mpr
-    rintro _ ⟨j,rfl⟩
-    obtain ⟨i,rfl⟩ := order.surjective j
-    exact vanishes i
-  rw [complete] at allZero
-  apply Subtype.ext
-  ext i
-  exact allZero (Submodule.subset_span (show coord i ∈ Set.range coord from ⟨i,rfl⟩))
 
 -- §8.7 Example 3, 539:25–540:14. Keep k original coordinates and use
 -- the n equations as the remaining coordinates of the ambient space.

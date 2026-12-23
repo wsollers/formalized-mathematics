@@ -1,5 +1,7 @@
 import Zorich.MathematicalAnalysis1.Chapter08.Inverse
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.LinearAlgebra.Dual.Lemmas
+import Mathlib.LinearAlgebra.Dimension.RankNullity
 
 namespace Zorich.MathematicalAnalysis1.Chapter08
 noncomputable section
@@ -68,6 +70,331 @@ theorem p526_l81_obstruction (x : E) : Set.range (fun u : E => (u,(0:ℝ))) ∉ 
 
 -- 526:81-527:17 The target shear sends the dependent graph into the canonical slice.
 theorem p526_l81_corrected (g : E → W) (x : E) : (x,g x-g x)=(x,(0:W)) := by simp
+
+-- A basis of the restricted coordinate forms selects the free variables.
+-- The complementary columns give the nonsingular block for the source chart.
+theorem separatingCoordinates (S : Submodule ℝ (Point m)) (dim : finrank ℝ S = k) :
+    ∃ free : Fin k ↪ Fin m, ∀ z : S, (∀ i, z.val (free i) = 0) → z = 0 := by
+  classical
+  let coord : Fin m → Module.Dual ℝ S := fun i =>
+    (EuclideanSpace.projₗ (𝕜 := ℝ) i).comp S.subtype
+  have spans : Submodule.span ℝ (Set.range coord) = ⊤ := by
+    apply Submodule.span_eq_top_of_ne_zero
+    intro z nonzero
+    by_contra none
+    apply nonzero
+    apply Subtype.ext
+    ext i
+    change coord i z = 0
+    by_contra nz
+    exact none ⟨coord i,⟨i,rfl⟩,nz⟩
+  obtain ⟨ι,pick,injective,complete,independent⟩ := exists_linearIndependent' ℝ coord
+  letI : Fintype ι := Fintype.ofInjective pick injective
+  have count : Fintype.card ι = k := by
+    rw [← finrank_span_eq_card independent, complete, spans, finrank_top,
+      Subspace.dual_finrank_eq, dim]
+  let order : Fin k ≃ ι := (Fintype.equivFinOfCardEq count).symm
+  refine ⟨⟨pick ∘ order,injective.comp order.injective⟩,?_⟩
+  intro z vanishes
+  have allZero : Submodule.span ℝ (Set.range (coord ∘ pick)) ≤
+      (Module.Dual.eval ℝ S z).ker := by
+    apply Submodule.span_le.mpr
+    rintro _ ⟨j,rfl⟩
+    obtain ⟨i,rfl⟩ := order.surjective j
+    exact vanishes i
+  rw [complete] at allZero
+  apply Subtype.ext
+  ext i
+  exact allZero (Submodule.subset_span (show coord i ∈ Set.range coord from ⟨i,rfl⟩))
+
+-- Read the nominated coordinates in the order chosen for the minor.
+def readCoordinates (indices : Fin k ↪ Fin n) : Point n →L[ℝ] Point k :=
+  (EuclideanSpace.equiv (Fin k) ℝ).symm.toContinuousLinearMap.comp
+    (ContinuousLinearMap.pi fun i => EuclideanSpace.proj (indices i))
+
+-- The chosen rows separate the image of the differential. Their restrictions
+-- therefore map that image bijectively onto the first k coordinates.
+private theorem independentRows (A : Point m →L[ℝ] Point n) (rank : finrank ℝ A.range = k) :
+    ∃ rows : Fin k ↪ Fin n, Function.Surjective ((readCoordinates rows).comp A) := by
+  obtain ⟨rows, separate⟩ := separatingCoordinates A.range rank
+  let P := readCoordinates rows
+  let restricted := P.toLinearMap.comp A.range.subtype
+  have injective : Function.Injective restricted := by
+    intro u v same
+    have vanishes : restricted (u-v) = 0 := by rw [map_sub, same, sub_self]
+    exact sub_eq_zero.mp (separate (u-v) fun i =>
+      congrArg (fun z : Point k => z i) vanishes)
+  have dims : finrank ℝ A.range = finrank ℝ (Point k) := rank.trans p447_l36.symm
+  have onto := (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
+    dims (f := restricted)).mp injective
+  refine ⟨rows, fun u => ?_⟩
+  obtain ⟨⟨_, ⟨x, rfl⟩⟩, image⟩ := onto u
+  exact ⟨x, image⟩
+
+-- Complete a full set of rows by keeping the original variables whose
+-- restrictions form a basis on the kernel. The omitted columns are the pivots.
+private theorem completeRows (A : Point m →L[ℝ] Point k) (onto : Function.Surjective A) :
+    ∃ tail : Fin (m-k) ↪ Fin m, (A.prod (readCoordinates tail)).IsInvertible := by
+  have count := A.toLinearMap.finrank_range_add_finrank_ker
+  change finrank ℝ A.range + finrank ℝ A.ker = finrank ℝ (Point m) at count
+  have full : A.range = ⊤ := LinearMap.range_eq_top.mpr onto
+  rw [full, finrank_top, p447_l36, p447_l36] at count
+  obtain ⟨tail, separate⟩ := separatingCoordinates A.ker
+    (show finrank ℝ A.ker = m-k by omega)
+  let Q := readCoordinates tail
+  let L := A.prod Q
+  have injective : Function.Injective L := by
+    intro x y same
+    have pair : (A x, Q x) = (A y, Q y) := same
+    have inKernel : x-y ∈ A.ker := by
+      change A (x-y) = 0
+      rw [map_sub, show A x = A y from congrArg Prod.fst pair, sub_self]
+    have vanishes : Q (x-y) = 0 := by
+      rw [map_sub, show Q x = Q y from congrArg Prod.snd pair, sub_self]
+    have zero : (⟨x-y, inKernel⟩ : A.ker) = 0 :=
+      separate _ (fun i => congrArg (fun z : Point (m-k) => z i) vanishes)
+    exact sub_eq_zero.mp (congrArg Subtype.val zero)
+  have dims : finrank ℝ (Point m) = finrank ℝ (Point k × Point (m-k)) := by
+    rw [finrank_prod, p447_l36, p447_l36, p447_l36]
+    omega
+  have bijective : Function.Bijective L := ⟨injective,
+    (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
+      dims (f := L.toLinearMap)).mp injective⟩
+  exact ⟨tail, (LinearEquiv.ofBijective L.toLinearMap bijective).toContinuousLinearEquiv, rfl⟩
+
+-- The input and output spaces of Theorem 1 can have different coordinate
+-- labels. Identify them by the differential before applying that theorem.
+omit [FiniteDimensional ℝ V] in
+private theorem inverseInCoordinates {φ : E → V} {x : E} {G : Set E}
+    (near : G ∈ 𝓝 x) (smooth : ContDiffAt ℝ p φ x) (positive : (p : ℕ∞ω) ≠ 0)
+    (regular : (fderiv ℝ φ x).IsInvertible) :
+    ∃ U B inverse, x ∈ U ∧ U ⊆ G ∧ definition_8_6_1 p U B φ inverse := by
+  obtain ⟨L, derivative⟩ := regular
+  let F := L.symm ∘ φ
+  have smoothF : ContDiffAt ℝ p F x := L.symm.contDiff.contDiffAt.comp x smooth
+  have invertible : (fderiv ℝ F x).IsInvertible := by
+    have chain := L.symm.toContinuousLinearMap.hasFDerivAt.comp x
+      (smooth.differentiableAt positive).hasFDerivAt
+    refine ⟨ContinuousLinearEquiv.refl ℝ E, ?_⟩
+    change _ = fderiv ℝ (L.symm.toContinuousLinearMap ∘ φ) x
+    rw [chain.fderiv, ← derivative]
+    ext v
+    exact (L.symm_apply_apply v).symm
+  obtain ⟨U, V', inverse, inside, _, subset, diffeo, _⟩ :=
+    theorem_8_6_1 near smoothF positive invertible
+  obtain ⟨openU, openV, forward, back, undo, right, smoothOn, smoothBack⟩ := diffeo
+  refine ⟨U, L.symm ⁻¹' V', inverse ∘ L.symm, inside, subset, openU,
+    openV.preimage L.symm.continuous, forward, fun _ h => back h, undo, ?_, ?_,
+    smoothBack.comp L.symm.contDiff.contDiffOn (fun _ h => h)⟩
+  · intro v hv
+    apply L.symm.injective
+    exact right hv
+  · simpa [F, Function.comp_def] using L.contDiff.comp_contDiffOn smoothOn
+
+-- Formula (8.121) after relabelling the rows and the free input variables.
+def rankParameters (f : Point m → Point n) (rows : Fin k ↪ Fin n)
+    (free : Fin (m-k) ↪ Fin m) (z : Point m) : Point k × Point (m-k) :=
+  (readCoordinates rows (f z), readCoordinates free z)
+
+private theorem chooseRankParameters {f : Point m → Point n} {x : Point m}
+    (smooth : DifferentiableAt ℝ f x) (rank : p523_l10 f x = k) :
+    ∃ (rows : Fin k ↪ Fin n) (free : Fin (m-k) ↪ Fin m) (rest : Fin (n-k) ↪ Fin n)
+      (target : Point n ≃L[ℝ] (Point k × Point (n-k))),
+      (∀ y, target y = (readCoordinates rows y, readCoordinates rest y)) ∧
+      (fderiv ℝ (rankParameters f rows free) x).IsInvertible := by
+  obtain ⟨rows, onto⟩ := independentRows (fderiv ℝ f x) rank
+  obtain ⟨free, invertible⟩ := completeRows _ onto
+  have ontoRows : Function.Surjective (readCoordinates rows) := by
+    intro u
+    obtain ⟨v, image⟩ := onto u
+    exact ⟨fderiv ℝ f x v, image⟩
+  obtain ⟨rest, target, targetEq⟩ := completeRows _ ontoRows
+  refine ⟨rows, free, rest, target, fun y => ?_, ?_⟩
+  · exact DFunLike.congr_fun targetEq y
+  · have derivative := ((readCoordinates rows).hasFDerivAt.comp x smooth.hasFDerivAt).prodMk
+      ((readCoordinates free).hasFDerivAt (x := x))
+    exact derivative.fderiv.symm ▸ invertible
+
+-- Under the two coordinate changes the new range is the old one with its
+-- coordinates reordered. The inverse chart has surjective differential.
+omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] in
+private theorem transportedRank {f : Point m → Point n} {φ : Point m → V} {inverse : V → Point m}
+    {U : Set (Point m)} {B : Set V} (target : Point n ≃L[ℝ] W)
+    (positive : (p : ℕ∞ω) ≠ 0) (diffeo : definition_8_6_1 p U B φ inverse)
+    (smooth : ContDiffOn ℝ p f U) (rank : ∀ y ∈ U, p523_l10 f y = k) (u : V) (inside : u ∈ B) :
+    p523_l10 (target ∘ f ∘ inverse) u = k := by
+  obtain ⟨openU, openB, _, back, undo, right, smoothChart, smoothBack⟩ := diffeo
+  have near := openU.mem_nhds (back inside)
+  have forward := (smoothChart.contDiffAt near).differentiableAt positive
+  have backward := (smoothBack.contDiffAt (openB.mem_nhds inside)).differentiableAt positive
+  have atImage : HasFDerivAt inverse (fderiv ℝ inverse u) (φ (inverse u)) := by
+    rw [right inside]
+    exact backward.hasFDerivAt
+  have identity : (fderiv ℝ inverse u).comp (fderiv ℝ φ (inverse u)) =
+      ContinuousLinearMap.id ℝ (Point m) :=
+    (atImage.comp _ forward.hasFDerivAt).unique ((hasFDerivAt_id _).congr_of_eventuallyEq
+      (eventually_of_mem near fun _ h => undo h))
+  have onto : Function.Surjective (fderiv ℝ inverse u) := fun v =>
+    ⟨fderiv ℝ φ (inverse u) v, DFunLike.congr_fun identity v⟩
+  let A := fderiv ℝ f (inverse u)
+  have sameRange : (A.comp (fderiv ℝ inverse u)).range = A.range := by
+    ext v
+    constructor
+    · rintro ⟨w, rfl⟩
+      exact ⟨_, rfl⟩
+    · rintro ⟨w, rfl⟩
+      obtain ⟨z, rfl⟩ := onto w
+      exact ⟨z, rfl⟩
+  have derivative := (smooth.contDiffAt near).differentiableAt positive
+  have chain := target.toContinuousLinearMap.hasFDerivAt.comp u
+    (derivative.hasFDerivAt.comp u backward.hasFDerivAt)
+  change finrank ℝ (fderiv ℝ (target.toContinuousLinearMap ∘ f ∘ inverse) u).range = k
+  rw [chain.fderiv]
+  change finrank ℝ (target.toLinearEquiv.toLinearMap.comp
+    (A.comp (fderiv ℝ inverse u)).toLinearMap).range = k
+  rw [LinearMap.range_comp, LinearEquiv.finrank_map_eq]
+  change finrank ℝ (A.comp (fderiv ℝ inverse u)).range = k
+  rw [sameRange]
+  exact rank _ (back inside)
+
+-- On a product ball the fibres are connected. The zero-column argument of
+-- (8.122) therefore lets us evaluate the dependent functions at one fixed tail.
+private theorem localGraph {F : E × V → E × W} {B : Set (E × V)} {q : E × V}
+    (positive : (p : ℕ∞ω) ≠ 0) (openB : IsOpen B) (inside : q ∈ B)
+    (smooth : ContDiffOn ℝ p F B) (rank : ∀ u ∈ B, p523_l10 F u = finrank ℝ E)
+    (first : ∀ u ∈ B, (F u).1 = u.1) :
+    ∃ (A : Set E) (C : Set V) (g : E → W), IsOpen A ∧ IsOpen C ∧
+      q ∈ A ×ˢ C ∧ A ×ˢ C ⊆ B ∧ ContDiffOn ℝ p g A ∧
+      ∀ u ∈ A ×ˢ C, F u = (u.1, g u.1) := by
+  obtain ⟨r, positiveRadius, within⟩ := Metric.isOpen_iff.mp openB q inside
+  let A := ball q.1 r
+  let C := ball q.2 r
+  have subset : A ×ˢ C ⊆ B := by
+    unfold A C
+    rw [ball_prod_same]
+    exact within
+  have center : q.2 ∈ C := mem_ball_self positiveRadius
+  let g := fun t => (F (t, q.2)).2
+  refine ⟨A, C, g, isOpen_ball, isOpen_ball, ⟨mem_ball_self positiveRadius, center⟩,
+    subset, smooth.snd.comp (contDiffOn_id.prodMk contDiffOn_const)
+      (fun _ h => subset ⟨h, center⟩), ?_⟩
+  rintro ⟨t, v⟩ ⟨ht, hv⟩
+  have onFibre (w) (hw : w ∈ C) : (t,w) ∈ B := subset ⟨ht, hw⟩
+  have derivative (w) (hw : w ∈ C) :=
+    (smooth.contDiffAt (openB.mem_nhds (onFibre w hw))).differentiableAt positive
+  have topBlock (w) (hw : w ∈ C) (z : E × V) : (fderiv ℝ F (t,w) z).1 = z.1 := by
+    have top := (derivative w hw).hasFDerivAt.fst
+    have equal := top.unique (hasFDerivAt_fst.congr_of_eventuallyEq
+      (eventually_of_mem (openB.mem_nhds (onFibre w hw)) first))
+    exact DFunLike.congr_fun equal z
+  have same := p525_l89 F t C isOpen_ball (convex_ball q.2 r).isPreconnected
+    derivative (fun w hw => rank _ (onFibre w hw)) topBlock v q.2 hv center
+  have tailEq := congrArg Prod.snd same
+  exact Prod.ext (first _ (onFibre v hv)) tailEq
+
+-- Restrict the source to the inverse image of the product ball.
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] in
+private theorem restrictCoordinates {φ : E → V} {inverse : V → E} {U : Set E} {B D : Set V}
+    (diffeo : definition_8_6_1 p U B φ inverse) (openD : IsOpen D) (subset : D ⊆ B) :
+    definition_8_6_1 p (U ∩ φ ⁻¹' D) D φ inverse := by
+  obtain ⟨openU, _, _, back, undo, right, forwardSmooth, backSmooth⟩ := diffeo
+  refine ⟨forwardSmooth.continuousOn.isOpen_inter_preimage openU openD, openD,
+    fun _ h => h.2, ?_, fun _ h => undo h.1, fun _ h => right (subset h),
+    forwardSmooth.mono inter_subset_left, backSmooth.mono subset⟩
+  intro u hu
+  exact ⟨back (subset hu), show φ (inverse u) ∈ D by rwa [right (subset hu)]⟩
+
+-- Subtract the dependent coordinates as in (8.124). Addition gives the
+-- inverse on the whole cylinder over the first block.
+def straightenGraph (target : V ≃L[ℝ] (E × W)) (g : E → W) (y : V) : E × W :=
+  ((target y).1, (target y).2 - g (target y).1)
+
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] in
+private theorem targetCoordinates (target : V ≃L[ℝ] (E × W)) {g : E → W} {A : Set E}
+    (openA : IsOpen A) (smooth : ContDiffOn ℝ p g A) :
+    ∃ inverse, definition_8_6_1 p (target ⁻¹' (A ×ˢ univ)) (A ×ˢ univ)
+      (straightenGraph target g) inverse := by
+  let addBack := fun u : E × W => (u.1, u.2 + g u.1)
+  have dependent := smooth.comp (contDiffOn_fst (n := (p : ℕ∞ω)) (s := A ×ˢ (univ : Set W)))
+    (fun _ h => h.1)
+  have forward : ContDiffOn ℝ p (fun u : E × W => (u.1, u.2 - g u.1)) (A ×ˢ univ) :=
+    contDiffOn_fst.prodMk (contDiffOn_snd.sub dependent)
+  have backward : ContDiffOn ℝ p addBack (A ×ˢ univ) :=
+    contDiffOn_fst.prodMk (contDiffOn_snd.add dependent)
+  have cylinder : IsOpen (A ×ˢ (univ : Set W)) := openA.prod isOpen_univ
+  refine ⟨target.symm ∘ addBack, cylinder.preimage target.continuous, cylinder,
+    fun _ h => ⟨h.1, trivial⟩, ?_, ?_, ?_, forward.comp target.contDiff.contDiffOn (fun _ h => h),
+    target.symm.contDiff.comp_contDiffOn backward⟩
+  · intro u hu
+    change target (target.symm (addBack u)) ∈ A ×ˢ univ
+    rw [target.apply_symm_apply]
+    exact ⟨hu.1, trivial⟩
+  · intro y _
+    simp [straightenGraph, addBack]
+  · intro u _
+    simp [straightenGraph, addBack]
+
+-- §8.6.2, Theorem 2 (523:14–524:5). The chart spaces are written in
+-- blocks, with k leading coordinates. The target neighborhood contains
+-- the image, which occupies only the zero slice when the rank is deficient.
+theorem theorem_8_6_2 {G : Set (Point m)} {x : Point m} {f : Point m → Point n}
+    (near : G ∈ 𝓝 x) (positive : (p : ℕ∞ω) ≠ 0)
+    (smooth : ContDiffOn ℝ p f G) (rank : ∀ z ∈ G, p523_l10 f z = k) :
+    ∃ (rows : Fin k ↪ Fin n) (free : Fin (m-k) ↪ Fin m) (rest : Fin (n-k) ↪ Fin n)
+      (target : Point n ≃L[ℝ] (Point k × Point (n-k)))
+      (A : Set (Point k)) (C : Set (Point (m-k))) (g : Point k → Point (n-k))
+      (U : Set (Point m)) (inverse : Point k × Point (m-k) → Point m)
+      (restore : Point k × Point (n-k) → Point n),
+      let φ := rankParameters f rows free
+      let ψ := straightenGraph target g
+      let V := target ⁻¹' (A ×ˢ univ)
+      (∀ y, target y = (readCoordinates rows y, readCoordinates rest y)) ∧
+      x ∈ U ∧ U ⊆ G ∧ f x ∈ V ∧ MapsTo f U V ∧
+      definition_8_6_1 p U (A ×ˢ C) φ inverse ∧
+      definition_8_6_1 p V (A ×ˢ univ) ψ restore ∧
+      ContDiffOn ℝ p g A ∧ ∀ u ∈ A ×ˢ C, ψ (f (inverse u)) = (u.1, 0) := by
+  have smoothAtX := smooth.contDiffAt near
+  obtain ⟨rows, free, rest, target, reorder, invertible⟩ :=
+    chooseRankParameters (smoothAtX.differentiableAt positive) (rank x (mem_of_mem_nhds near))
+  let φ := rankParameters f rows free
+  have smoothChart : ContDiffAt ℝ p φ x :=
+    ((readCoordinates rows).contDiff.contDiffAt.comp x smoothAtX).prodMk
+      (readCoordinates free).contDiff.contDiffAt
+  obtain ⟨D, B, inverse, inside, subset, diffeo⟩ :=
+    inverseInCoordinates near smoothChart positive invertible
+  let F := target ∘ f ∘ inverse
+  have smoothD := smooth.mono subset
+  have transformedRank (u) (hu : u ∈ B) : p523_l10 F u = finrank ℝ (Point k) := by
+    rw [p447_l36]
+    exact transportedRank target positive diffeo smoothD (fun z hz => rank z (subset hz)) u hu
+  have restrict (box : Set (Point k × Point (m-k))) := restrictCoordinates (D := box) diffeo
+  obtain ⟨_, openB, forward, back, _, right, _, smoothBack⟩ := diffeo
+  have smoothF : ContDiffOn ℝ p F B :=
+    target.contDiff.comp_contDiffOn (smoothD.comp smoothBack back)
+  have first (u) (hu : u ∈ B) : (F u).1 = u.1 := by
+    change (target (f (inverse u))).1 = u.1
+    rw [reorder]
+    exact congrArg Prod.fst (right hu)
+  obtain ⟨A, C, g, openA, openC, center, box, smoothG, graph⟩ :=
+    localGraph positive openB (forward inside) smoothF transformedRank first
+  let U := D ∩ φ ⁻¹' (A ×ˢ C)
+  have sourceChart : definition_8_6_1 p U (A ×ˢ C) φ inverse :=
+    restrict _ (openA.prod openC) box
+  obtain ⟨restore, targetChart⟩ := targetCoordinates target openA smoothG
+  have inU : x ∈ U := ⟨inside, center⟩
+  have into : MapsTo f U (target ⁻¹' (A ×ˢ univ)) := by
+    intro y hy
+    change target (f y) ∈ A ×ˢ univ
+    rw [reorder]
+    exact ⟨hy.2.1, trivial⟩
+  refine ⟨rows, free, rest, target, A, C, g, U, inverse, restore, reorder, inU,
+    fun _ h => subset h.1, into inU, into, sourceChart, targetChart, smoothG, ?_⟩
+  intro u hu
+  change ((F u).1, (F u).2 - g (F u).1) = (u.1, 0)
+  rw [graph u hu]
+  simp
+
+abbrev ConstantRankNormalForm := @theorem_8_6_2
 
 -- 527:23-43 Full target rank at the base point already maps neighborhoods to neighborhoods.
 theorem remark_8_6_1 {f : E → V} {x : E} (c : ContDiffAt ℝ 1 f x) (h : p523_l10 f x=finrank ℝ V) :

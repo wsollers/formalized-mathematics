@@ -599,9 +599,17 @@ proof, rows can be sampled at distinct intermediate points; a compact
 subbox bounds the inverse products before continuity of the branch is
 known. Inverse charts state both inverse identities and regularity in
 both directions. Rank means the dimension of the derivative range.
-A selected invertible minor and constant rank nearby are different
-hypotheses. The split chart and fibre lemmas do not by themselves
-select that minor or establish a full normal form.
+For §8.6.2 Theorem 2 (printed pp. 503–507, PDF 523:14–527:17),
+`ConstantRankNormalForm` uses product coordinates with a first block of
+length k. The supplied selection argument chooses original output rows
+on the derivative range and free input coordinates on its kernel.
+These choices make (8.121) invertible at the base point, which suffices
+for the local inverse theorem. Constant rank on the neighborhood is used
+to prove independence of the remaining variables on a product ball.
+The target chart subtracts this graph as in (8.124) and has addition
+as inverse on an open cylinder. Equation (8.119) holds throughout the
+source chart. The ambient cylinder contains the image. At deficient rank
+the image is confined to its zero slice, as recorded at `p526_l81`.
 
 **Charts and constraints.** `definition_8_7_1` uses an ambient chart onto
 the open unit cube cutting out a coordinate slice. Recentering a chart
