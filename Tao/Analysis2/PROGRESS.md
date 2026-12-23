@@ -28,7 +28,8 @@
 | 3 | §3.8, Remarks 3.8.12 and 3.8.20–21 on PDF 74 and 77 | 7 | 0 | 1 |
 | 4 | §4.1, PDF 79 through PDF 81 line 46, both exercises | 40 | 0 | 0 |
 | 4 | §4.2, PDF 81 line 47 through PDF 85 line 26, except Remarks 4.2.9 and 4.2.11, with Exercises 4.2.1–6 | 27 | 0 | 0 |
-| **Total** | **659 records** | **652** | **0** | **7** |
+| 4 | §4.2, PDF 85 lines 27–53 through PDF 86 line 27, plus Remarks 4.2.9 and 4.2.11 and Exercise 4.5.4 on PDF 95 | 12 | 0 | 0 |
+| **Total** | **671 records** | **664** | **0** | **7** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
@@ -50,7 +51,7 @@ a corrected derivative formula for C¹ factors have both been checked.
 All 37 exercises in Chapter 3 are proved. Theorem 3.8.3 includes the
 proof on PDF 77 and both density formulations. Exercise 4.7.10
 is covered with Example 3.7.4, whose proof refers to it. Both exercises
-of §4.1 are complete. In §4.2 the remaining work is Exercises 4.2.7–8 on
-PDF 85–86 and the example cited by Remarks 4.2.9 and 4.2.11 in
-Exercise 4.5.4. Later sections have only been mapped by page,
-apart from Exercise 4.7.10.
+of §4.1 are complete. All eight exercises of §4.2 are complete.
+Exercise 4.5.4 is proved with Remarks 4.2.9 and 4.2.11. Next is §4.3
+on PDF 86. Beyond §4.2 only these two later exercises and the page
+map have been recorded.

@@ -639,3 +639,26 @@ The proof of polynomial analyticity translates by the binomial formula
 first. The independent Taylor computation then checks its coefficients.
 The positive and negative sides of the absolute cube are handled
 separately and the two slopes at zero use the linear error criterion.
+
+## §§4.2 and 4.5 Changing centers and flat functions
+
+For Exercise 4.2.7, index i represents n−m in the differentiated
+geometric series. The factorial quotient is the same as in the
+translated monomial. The calculation handles every m≥0 and the full
+open interval, including negative x.
+
+Exercise 4.2.8 uses a real radius strictly between the center distance
+and the original radius. The majorant in Exercise 4.2.7 gives absolute
+convergence for each new coefficient and a bound uniform in its order
+after rescaling. For the final interchange, insert zero entries for
+m>n. The absolute row totals come from the binomial formula applied
+to |b−a|+|x−b|. They form a convergent series. Theorem 8.2.2 of
+Volume I now applies, and deleting the leading m zero entries of each
+column yields the new coefficient times (x−b)ᵐ.
+
+The flat function cited by Remarks 4.2.9 and 4.2.11 uses the usual
+real exponential. The proof of Exercise 4.5.4 uses the derivative
+rule for a polynomial in 1/x times the flat function, then inducts
+on the order. Every derivative vanishes at zero. The Taylor series
+there is identically zero, so it fails to represent the function on
+any neighborhood.

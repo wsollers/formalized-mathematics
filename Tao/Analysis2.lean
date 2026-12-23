@@ -70,3 +70,7 @@ import Tao.Analysis2.Chapter04.MonomialDerivatives
 import Tao.Analysis2.Chapter04.TaylorCoefficients
 import Tao.Analysis2.Chapter04.PolynomialAnalyticity
 import Tao.Analysis2.Chapter04.AbsolutePowers
+import Tao.Analysis2.Chapter04.GeometricDerivatives
+import Tao.Analysis2.Chapter04.RecenteringBounds
+import Tao.Analysis2.Chapter04.RecenteringSeries
+import Tao.Analysis2.Chapter04.FlatAtZero
