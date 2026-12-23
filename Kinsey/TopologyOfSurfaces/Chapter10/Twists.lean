@@ -17,8 +17,8 @@ private lemma reflectedTile :
     funext u
     apply (tileFiber _ _).mpr
     have h := (tileFiber _ _).mp (hs (tile u))
-    simp only [KleinSeams,p073_l06,flip,unitInterval.symm_inj,unitInterval.symm_eq_one,
-      unitInterval.symm_eq_zero] at h ⊢
+    simp only [Function.comp_apply, KleinSeams, p073_l06, flip, unitInterval.symm_inj,
+      unitInterval.symm_eq_one, unitInterval.symm_eq_zero] at h ⊢
     tauto
   refine ⟨R,(IsQuotientMap.of_surjective_continuous tileSurj ct).continuous_iff.mpr ?_,
     fun x => ?_,fun z y => congrFun eq (z,y)⟩
@@ -47,7 +47,7 @@ private lemma freePair {X : Type} [TopologicalSpace X] [CompactSpace X] [T2Space
           · exact .inl (hi _) } }
   let q : X → Quotient S := Quotient.mk'
   have hq : IsQuotientMap q := isQuotientMap_quotient_mk'
-  have eq (x y) : q x = q y ↔ x = y ∨ x = a y := ⟨Quotient.exact,Quotient.sound⟩
+  have eq (x y) : q x = q y ↔ x = y ∨ x = a y := @Quotient.eq X S x y
   have op : IsOpenQuotientMap q := by
     refine ⟨hq.surjective,hq.continuous,fun U hU => ?_⟩
     have sat : q ⁻¹' (q '' U) = U ∪ a ⁻¹' U := by
@@ -124,7 +124,7 @@ theorem exercise_10_7 : Manifold 3 (Assembly TwoTwists) := by
     · intro p v h
       change f p = f v
       cases h with
-      | x y z => exact (eq _ _).mpr (.inr (Prod.ext (by simp [h0,h1])
+      | x y z => exact (eq _ _).mpr (.inr (Prod.ext (by simp [a,h0,h1])
           (by simp [a,rR])))
       | y x z => exact (eq _ _).mpr (.inl (Prod.ext rfl
           ((tileFiber _ _).mpr (.inr ⟨.inr ⟨rfl,rfl⟩,.inl rfl⟩))))
