@@ -13,8 +13,9 @@ lemma completeFactors {ι : Type*} {Y : ι → Type*} [∀ i, MetricSpace (Y i)]
   let base : ∀ i, Y i := fun i => Classical.arbitrary (Y i)
   let lift := fun n => Function.update base j (u n)
   have lifted : CauchySeq lift := by
+    letI : Nonempty ι := ⟨j⟩
     change Cauchy (map lift atTop)
-    apply cauchy_pi_iff'.mpr
+    rw [cauchy_pi_iff]
     intro i
     rw [map_map]
     change CauchySeq (fun n => lift n i)
@@ -68,10 +69,9 @@ abbrev ClosedCoordinateSlices := @p218_l35
 theorem p218_l41_complete (base : ∀ i, X i) (j : ℕ) :
     letI := productMetric bounded
     CompleteSpace (∀ i, X i) → IsComplete {x : ∀ i, X i | ∀ i, i ≠ j → x i = base i} := by
-  letI := productMetric bounded
   intro complete
   letI := complete
-  exact (p218_l35 bounded base j).2.isComplete
+  exact (p218_l35 base j).2.isComplete
 abbrev ClosedFactorSliceIsComplete := @p218_l41_complete
 
 theorem p218_l41 (base : ∀ i, X i) (j : ℕ) :
@@ -151,6 +151,7 @@ theorem p219_l39 (u : ℕ → ∀ i, X i) (rows : ℕ → ℕ → ℕ)
     exact near firstIndex (by omega) secondIndex (by omega)
 abbrev DiagonalCauchyInEveryCoordinate := @p219_l39
 
+include bounded in
 theorem proposition_6_3_6 :
     letI := productMetric bounded
     TotallyBounded (univ : Set (∀ i, X i)) ↔ ∀ i, TotallyBounded (univ : Set (X i)) := by
@@ -159,14 +160,16 @@ theorem proposition_6_3_6 :
   intro u _
   obtain ⟨rows, increasing, nested, cauchy⟩ := p219_l32 each u
   obtain ⟨strict, _, limits⟩ := p219_l39 u rows increasing nested cauchy
-  exact ⟨_, strict, (proposition_6_3_4_cauchy bounded _).mpr limits⟩
+  exact ⟨_, strict, (proposition_6_3_4_cauchy (u ∘ fun k => rows k k)).mpr limits⟩
 abbrev TotallyBoundedExactlyWhenFactorsAre := @proposition_6_3_6
 
+include bounded in
 theorem theorem_6_3_7 :
     letI := productMetric bounded
     CompactSpace (∀ i, X i) ↔ ∀ i, CompactSpace (X i) := by
   letI := productMetric bounded
-  rw [theorem_5_1_17, proposition_6_3_5 bounded, proposition_6_3_6 bounded]
+  refine (theorem_5_1_17 (∀ i, X i)).trans
+    ((and_congr (proposition_6_3_5 (X := X)) (proposition_6_3_6 bounded)).trans ?_)
   simp only [theorem_5_1_17, forall_and]
 abbrev CountableTychonoffCriterion := @theorem_6_3_7
 
