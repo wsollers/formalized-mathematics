@@ -1,4 +1,5 @@
-import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Local
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.DiscTests
+import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
@@ -66,6 +67,133 @@ theorem exercise_2_4_22 (o : IsOpen U) :
     obtain ⟨W,w,t,s,k⟩ := l (line a b z) hz
     exact ⟨_,w.preimage (line_diff a b).continuous,t,preimage_mono s,k.2.2 a b⟩
 abbrev PlurisubharmonicLocal := @exercise_2_4_22
+
+section ComplexHessianMatrix
+
+open Matrix
+open scoped ComplexOrder
+
+variable {n : ℕ}
+
+-- Fixing the first argument of the Hermitian form leaves a complex
+-- linear functional. Verify real scaling and the quarter turn first.
+private def hessianRow (u : Space n → ℝ) (p v : Space n) : Space n →ₗ[ℂ] ℂ := by
+  let H := p066_l90 u p v
+  have add (x y : Space n) : H (x+y) = H x + H y := by
+    simp [H,p066_l90,p067_l08,p063_l03,smul_add]
+    ring
+  have scale (t : ℝ) (x : Space n) : H (t • x) = t • H x := by
+    simp [H,p066_l90,p067_l08,p063_l03,smul_comm I t,Complex.real_smul]
+    ring
+  have rotate (x : Space n) : H (I • x) = I • H x := by
+    simp [H,p066_l90,p067_l08,p063_l03,J_sq,smul_eq_mul]
+    ring_nf
+    simp [I_sq]
+    ring
+  refine ⟨⟨H,add⟩,?_⟩
+  intro c x
+  change H (c • x) = c • H x
+  conv_lhs => rw [← re_add_im c,add_smul,mul_smul,Complex.coe_smul,Complex.coe_smul]
+  rw [add,scale,scale,rotate,← Complex.coe_smul,← Complex.coe_smul,
+    ← mul_smul,← add_smul,re_add_im]
+
+def complexHessianMatrix (u : Space n → ℝ) (p : Space n) : Matrix (Fin n) (Fin n) ℂ :=
+  Matrix.of fun k l => p066_l90 u p (Pi.single k 1) (Pi.single l 1)
+
+lemma complexHessianMatrix_hermitian {u : Space n → ℝ} {p : Space n}
+    (smooth : ContDiffAt ℝ 2 u p) : (complexHessianMatrix u p).IsHermitian :=
+  Matrix.IsHermitian.ext fun i j =>
+    (exercise_2_3_4 smooth).2 (Pi.single j 1) (Pi.single i 1)
+
+lemma complexHessianMatrix_eval {u : Space n → ℝ} {p : Space n}
+    (smooth : ContDiffAt ℝ 2 u p) (v : Space n) :
+    star v ⬝ᵥ (complexHessianMatrix u p *ᵥ v) = p066_l90 u p v v := by
+  have expand (w : Space n) :
+      p066_l90 u p w v = ∑ i, v i * p066_l90 u p w (Pi.single i 1) := by
+    have coordinates : (∑ i, v i • (Pi.single i 1 : Space n)) = v := by
+      funext j
+      simp [Finset.sum_apply,Pi.single_apply]
+    change hessianRow u p w v = _
+    conv_lhs => rw [← coordinates,map_sum]
+    simp only [map_smul,smul_eq_mul]
+    rfl
+  have product (i : Fin n) :
+      (complexHessianMatrix u p *ᵥ v) i = p066_l90 u p (Pi.single i 1) v := by
+    rw [expand]
+    simp only [Matrix.mulVec,dotProduct,complexHessianMatrix,Matrix.of_apply]
+    exact Finset.sum_congr rfl fun _ _ => mul_comm _ _
+  have symmetry := (exercise_2_3_4 smooth).2
+  conv_rhs => rw [← symmetry v v,expand,map_sum]
+  unfold dotProduct
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [product,map_mul,symmetry]
+  rfl
+
+-- In the coordinate along the affine line, its constant differential
+-- sends 1 to v and i to iv. These supply the two terms of the trace.
+lemma lineLaplacian {U : Set (Space n)} {u : Space n → ℝ} (opened : IsOpen U)
+    (smooth : ContDiffOn ℝ 2 u U) (a v : Space n) {z : ℂ} (inside : line a v z ∈ U) :
+    Laplacian.laplacian (u ∘ line a v) z = 4 * (p066_l90 u (line a v z) v v).re := by
+  let A : ℂ →L[ℝ] Space n := ((ContinuousLinearMap.id ℂ ℂ).smulRight v).restrictScalars ℝ
+  have derivative (w) : HasFDerivAt (line a v) A w := A.hasFDerivAt.const_add a
+  have first : fderiv ℝ (u ∘ line a v) =ᶠ[𝓝 z]
+      fun w => (fderiv ℝ u (line a v w)).comp A := by
+    filter_upwards [(derivative z).continuousAt.preimage_mem_nhds (opened.mem_nhds inside)]
+      with w hw
+    exact (((smooth.contDiffAt (opened.mem_nhds hw)).differentiableAt (by norm_num)).hasFDerivAt.comp
+      w (derivative w)).fderiv
+  have gradient : ContDiffAt ℝ 1 (fderiv ℝ u) (line a v z) :=
+    (smooth.contDiffAt (opened.mem_nhds inside)).fderiv_right (by norm_num)
+  have along := gradient.differentiableAt_one.hasFDerivAt.comp z (derivative z)
+  have second (w : ℂ) :
+      p058_l58 (u ∘ line a v) z w w = p058_l58 u (line a v z) (w • v) (w • v) := by
+    unfold p058_l58
+    erw [first.fderiv_eq,(along.clm_comp (hasFDerivAt_const A z)).fderiv]
+    simp [A]
+  rw [planeLaplacianTrace,second,second,one_smul,p068_l03]
+  ring
+
+theorem proposition_2_4_9 {U : Set (Space n)} {u : Space n → ℝ} (opened : IsOpen U)
+    (smooth : ContDiffOn ℝ 2 u U) :
+    p084_l03 U (fun z => ↑(u z)) ↔ ∀ p ∈ U, (complexHessianMatrix u p).PosSemidef := by
+  have test (a v : Space n) :
+      p078_l30 (line a v ⁻¹' U) (fun z => ↑(u (line a v z))) ↔
+        ∀ z ∈ line a v ⁻¹' U, 0 ≤ Laplacian.laplacian (u ∘ line a v) z := by
+    have affine : ContDiff ℝ 2 (line a v) := by unfold line; fun_prop
+    exact proposition_2_4_6 (opened.preimage affine.continuous)
+      (smooth.comp affine.contDiffOn (fun _ h => h))
+  constructor
+  · intro subharmonic p hp
+    have regular := smooth.contDiffAt (opened.mem_nhds hp)
+    have hermitian := complexHessianMatrix_hermitian regular
+    -- Use the eigenvector basis as the new coordinates. Testing the
+    -- line through p in the ith direction tests the ith diagonal entry.
+    apply hermitian.posSemidef_iff_eigenvalues_nonneg.mpr
+    intro i
+    let v : Space n := ⇑(hermitian.eigenvectorBasis i)
+    have origin : line p v 0 = p := by simp [line]
+    have inside : line p v 0 ∈ U := by rwa [origin]
+    have positive := (test p v).mp (subharmonic.2.2 p v) 0 inside
+    rw [lineLaplacian opened smooth p v inside,origin] at positive
+    change 0 ≤ hermitian.eigenvalues i
+    rw [hermitian.eigenvalues_eq]
+    change 0 ≤ (star v ⬝ᵥ (complexHessianMatrix u p *ᵥ v)).re
+    rw [complexHessianMatrix_eval regular]
+    linarith
+  · intro semidefinite
+    refine ⟨fun _ _ => EReal.coe_ne_top _,
+      (continuous_coe_real_ereal.comp_continuousOn smooth.continuousOn).upperSemicontinuousOn,
+      fun a v => (test a v).mpr ?_⟩
+    intro z hz
+    have regular := smooth.contDiffAt (opened.mem_nhds (show line a v z ∈ U from hz))
+    have positive := (semidefinite _ hz).re_dotProduct_nonneg v
+    rw [complexHessianMatrix_eval regular] at positive
+    rw [lineLaplacian opened smooth a v hz]
+    exact mul_nonneg (by norm_num) positive
+abbrev PlurisubharmonicIffHessianPosSemidef := @proposition_2_4_9
+
+end ComplexHessianMatrix
 
 lemma support_psh {u : E → ℝ} (o : IsOpen U) (c : ContinuousOn u U)
     (h : ∀ p ∈ U, ∃ F : E → ℂ, DifferentiableOn ℂ F U ∧ (F p).re = u p ∧

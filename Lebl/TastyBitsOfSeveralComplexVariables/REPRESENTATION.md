@@ -191,6 +191,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   against continuous data harmonic in its interior. `Plurisubharmonic`
   uses the full preimage of the set on each parametrized complex line.
   The log modulus at zero is `⊥`, not the totalized real logarithm.
+- In Proposition 2.4.9 (p. 85), `complexHessianMatrix` evaluates the
+  Hermitian form of §2.3 on the coordinate basis. Its quadratic form
+  on `v` is `ComplexHessian u p v v`. The real part is one quarter
+  of the Laplacian on the complex line with direction `v` at `p`.
+  Taking the origin of that line at `p` implements the translation
+  in Lebl's proof. The eigenvector basis gives the diagonal coordinates.
 - `CompactlyInside K U` requires the ambient closure of `K` to be
   compact and contained in `U`. `FunctionalHull` uses extended-real
   suprema for an explicit test family. `HolomorphicHull` uses **all**
