@@ -1,4 +1,5 @@
 import Wilansky.TopologyForAnalysis.Chapter03.Chains
+import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.Order.Zorn
 
@@ -65,14 +66,18 @@ abbrev FiniteCharacterOnSingleton := problem_7_3_103_c_counterexample
 theorem problem_7_3_201 {property : Set X → Prop} (character : FiniteCharacter property)
     (possible : ∃ S, property S) : ∃ S, Maximal property S := by
   obtain ⟨initial, holds⟩ := possible
+  have unionHolds (chain : Set (Set X)) (inside : chain ⊆ {A | property A})
+      (ordered : IsChain (· ⊆ ·) chain) (inhabited : chain.Nonempty) : property (⋃₀ chain) := by
+    apply (character _).2
+    intro small included finite
+    obtain ⟨A, member, subset⟩ :=
+      DirectedOn.exists_mem_subset_of_finite_of_subset_sUnion inhabited ordered.directedOn finite included
+    exact (character A).1 (inside member) _ subset finite
   obtain ⟨largest, _, maximal⟩ := zorn_subset_nonempty {A | property A}
-    (fun chain inside ordered inhabited => ?_) initial holds
-  · exact ⟨largest, maximal⟩
-  refine ⟨⋃₀ chain, (character _).2 ?_, fun _ => subset_sUnion_of_mem⟩
-  intro small included finite
-  obtain ⟨A, member, subset⟩ :=
-    DirectedOn.exists_mem_subset_of_finite_of_subset_sUnion inhabited ordered.directedOn finite included
-  exact (character A).1 (inside member) _ subset finite
+    (fun chain inside ordered inhabited =>
+      ⟨⋃₀ chain, unionHolds chain inside ordered inhabited, fun _ member => subset_sUnion_of_mem member⟩)
+    initial holds
+  exact ⟨largest, maximal⟩
 abbrev TukeyMaximalSet := @problem_7_3_201
 
 section Bases
@@ -114,7 +119,8 @@ theorem problem_7_3_203_a : ∃ S : Set V, Nonempty (HamelBasisOn K V S) := by
 abbrev HamelBasisViaMaximalChains := problem_7_3_203_a
 
 theorem problem_7_3_203_b : ∃ S : Set V, Nonempty (HamelBasisOn K V S) := by
-  obtain ⟨S, maximal⟩ := problem_7_3_201 (problem_7_3_202 K V) ⟨∅, linearIndepOn_empty⟩
+  obtain ⟨S, maximal⟩ := problem_7_3_201 (problem_7_3_202 K V)
+    ⟨∅, linearIndepOn_empty K (id : V → V)⟩
   exact ⟨S, maximalGivesBasis K V maximal⟩
 abbrev HamelBasisViaFiniteCharacter := problem_7_3_203_b
 end Bases
