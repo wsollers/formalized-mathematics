@@ -49,7 +49,7 @@ theorem example_11_4_3_ellipse : IsPreconnected ellipse := by
   have continuous : Continuous compress := by
     have formula : compress = fun z : ℂ => (↑(z.re / 2) : ℂ) + z.im * Complex.I := by
       funext z
-      ext <;> simp [compress]
+      apply Complex.ext <;> simp [compress]
     rw [formula]; fun_prop
   have image : compress '' circle = ellipse := by
     ext z
@@ -62,7 +62,7 @@ theorem example_11_4_3_ellipse : IsPreconnected ellipse := by
     · change (2 * z.re) ^ 2 + z.im ^ 2 = 1
       change 4 * z.re ^ 2 + z.im ^ 2 = 1 at member
       linarith
-    ext <;> simp [compress]
+    apply Complex.ext <;> simp [compress] <;> ring
   rw [← image]
   exact example_11_4_3_circle.image _ continuous.continuousOn
 abbrev HorizontalCompressionGivesAConnectedEllipse := example_11_4_3_ellipse
@@ -76,8 +76,8 @@ theorem example_11_4_3_intersection : circle ∩ ellipse = {Complex.I, -Complex.
     have realZero : z.re = 0 := by nlinarith
     have signs : (z.im - 1) * (z.im + 1) = 0 := by nlinarith
     rcases mul_eq_zero.mp signs with pos | neg
-    · left; ext <;> simp [realZero] <;> linarith
-    · right; ext <;> simp [realZero] <;> linarith
+    · left; apply Complex.ext <;> simp [realZero] <;> linarith
+    · right; apply Complex.ext <;> simp [realZero] <;> linarith
   rintro (rfl | rfl) <;> norm_num [ellipse]
 abbrev CircleAndEllipseMeetExactlyAtTheImaginaryPoles := example_11_4_3_intersection
 
@@ -127,6 +127,7 @@ theorem p212_l36_counterexample :
     ∃ metric : MetricSpace (Fin 1 → unitInterval),
       definition_4_5_2_metric (X := fun _ => unitInterval) metric ∧
       (letI := metric
+       letI := @PseudoMetricSpace.toPseudoEMetricSpace _ metric.toPseudoMetricSpace
        ¬∃ f : Slice (0 : Fin 1) (fun _ => (0 : unitInterval)) → unitInterval, Isometry f) := by
   let metric := scaleMetric (metricDist (Fin 1 → unitInterval)) (by norm_num : (0:ℝ) < 2)
   refine ⟨metric.toSpace, Eq.trans (scalePreservesTopology (X := Fin 1 → unitInterval)
@@ -135,8 +136,9 @@ theorem p212_l36_counterexample :
   let right : Slice (0 : Fin 1) (fun _ => (0 : unitInterval)) :=
     ⟨fun _ => 1, fun i different => (different (Subsingleton.elim i 0)).elim⟩
   rintro ⟨f, preserves⟩
-  have equal := preserves.dist_eq left right
-  change dist (f left) (f right) = 2 * dist left.val right.val at equal
+  have equal : dist (f left) (f right) = 2 * dist left.val right.val := by
+    letI := metric.toSpace.toPseudoMetricSpace
+    exact preserves.dist_eq left right
   rw [p034_l07 (example_1_6_3 (fun _ : Fin 1 => unitInterval)).2.2] at equal
   change dist (f left).val (f right).val = 2 * dist (0:ℝ) 1 at equal
   norm_num [Real.dist_eq] at equal
@@ -159,7 +161,7 @@ theorem p212_l36_homeomorphic [∀ i, Nonempty (E i)]
 abbrev AHomeomorphicAxisSufficesForConnectedness := @p212_l36_homeomorphic
 
 def axes (E : ι → Type*) : Set (Set (∀ i, E i)) :=
-  {U | ∃ j (a : ∀ i, E i), U = {x | ∀ i, i ≠ j → x i = a i}}
+  {U | ∃ (j : ι) (a : ∀ i, E i), U = {x | ∀ i, i ≠ j → x i = a i}}
 
 theorem p212_l37 (E : ι → Type*) : Chained (axes E) ∧ ⋃₀ axes E = univ := by
   classical
@@ -179,8 +181,8 @@ theorem p212_l37 (E : ι → Type*) : Chained (axes E) ∧ ⋃₀ axes E = univ 
         have move : mix (insert k J) ∈ (axis k (mix J)).val := by
           intro l different
           simp [mix, different]
-        exact .tail (.tail previous ⟨mix J, through j _, through k _⟩)
-          ⟨_, move, through j _⟩
+        exact .tail (b := axis k (mix J)) (.tail previous ⟨mix J, through j _, through k _⟩)
+          ⟨mix (insert k J), move, through j _⟩
     have complete := route Finset.univ
     rw [show mix Finset.univ = b by funext k; simp [mix]] at complete
     exact complete
