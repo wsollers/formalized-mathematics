@@ -128,7 +128,7 @@ theorem p145_l56 : ContinuousOn Staircase Segment := by
     intro ε pos
     exact ⟨ε, pos, fun y inside close => by
       rw [stairZero, Real.dist_eq, sub_zero, abs_of_nonneg
-        ((half_nonneg inside.1).trans (stairBounds inside).1)]
+        ((div_nonneg inside.1 zero_le_two).trans (stairBounds inside).1)]
       rw [Real.dist_eq, sub_zero, abs_of_nonneg inside.1] at close
       exact (stairBounds inside).2.trans_lt close⟩
   obtain ⟨n, index, inside⟩ := findBand positive member.2
@@ -177,7 +177,9 @@ theorem p145_l57 {x : ℝ} (member : x ∈ Segment) (nonzero : x ≠ 0)
     · omega
     rw [dyadicHalf, show 2 * (dyadic k / 2) = dyadic k by ring] at inside ⊢
     by_cases first : k = 0
-    · exact mem_of_superset self_mem_nhdsWithin fun _ hy => by simpa [first, dyadic] using hy.2
+    · refine mem_of_superset self_mem_nhdsWithin fun y hy => ?_
+      change y ≤ dyadic k
+      simpa [first, dyadic] using hy.2
     exact mem_nhdsWithin_of_mem_nhds (ge_mem_nhds
       (inside.2.lt_of_ne (offDyadics k (by omega))))
   rcases lt_or_gt_of_ne (offHinges n index) with before | after
@@ -186,7 +188,7 @@ theorem p145_l57 {x : ℝ} (member : x ∈ Segment) (nonzero : x ≠ 0)
       exact p145_l51 index ⟨hy.1, bound⟩
     exact p145_l51 index ⟨inside.1, before.le⟩
   have linear : Differentiable ℝ (fun y : ℝ => slope n * y - (2 ^ n - 1) / 2 ^ n) := by fun_prop
-  apply linear.differentiableWithinAt.congr_of_eventuallyEq
+  apply (linear x).differentiableWithinAt.congr_of_eventuallyEq
   · filter_upwards [band, mem_nhdsWithin_of_mem_nhds (le_mem_nhds after)] with y hy bound
     exact p145_l43 index ⟨bound, hy.2⟩
   exact p145_l43 index ⟨after.le, inside.2⟩
@@ -200,7 +202,7 @@ theorem p145_l60 {ε : ℝ} (positive : 0 < ε) (small : ε ≤ 1 / 2) :
   have gap (x : Segment) : dist (stairMap x) (stairMap stairOrigin) = Staircase x := by
     change dist (Staircase x) (Staircase 0) = _
     rw [stairZero, Real.dist_eq, sub_zero, abs_of_nonneg
-      ((half_nonneg x.property.1).trans (stairBounds x.property).1)]
+      ((div_nonneg x.property.1 zero_le_two).trans (stairBounds x.property).1)]
   have good : ε ∈ GoodRadii stairMap stairOrigin ε := by
     refine ⟨positive, fun x near => ?_⟩
     change dist x.val (0:ℝ) < ε at near
@@ -241,7 +243,7 @@ theorem p145_l60_sharp {η : ℝ} (positive : 0 < η) :
   have gap (x : Segment) : dist (stairMap x) (stairMap stairOrigin) = Staircase x := by
     change dist (Staircase x) (Staircase 0) = _
     rw [stairZero, Real.dist_eq, sub_zero, abs_of_nonneg
-      ((half_nonneg x.property.1).trans (stairBounds x.property).1)]
+      ((div_nonneg x.property.1 zero_le_two).trans (stairBounds x.property).1)]
   have horizontal (x : Segment) : dist x stairOrigin = x.val :=
     by change dist x.val 0 = _; simp [Real.dist_eq, abs_of_nonneg x.property.1]
   have greatest : IsGreatest (GoodRadii stairMap stairOrigin (dyadic n)) (dyadic n) := by

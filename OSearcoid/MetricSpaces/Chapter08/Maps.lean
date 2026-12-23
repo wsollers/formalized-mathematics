@@ -52,7 +52,7 @@ theorem exercise_8_5 :
     let sourceTopology : TopologicalSpace ℚ := inferInstance
     ∃ target : MetricSpace ℚ, (¬ @Continuous ℚ ℚ sourceTopology (underlyingTopology target) id) ∧
       ∀ x : ℚ, ∀ r > 0, IsClosed[sourceTopology] (id ⁻¹' (letI := target; closedBall x r)) :=
-  ⟨_, p302_l25 exercise_4_15.2⟩
+  ⟨(example_1_1_7 ℚ).toSpace, p302_l25 exercise_4_15.2⟩
 abbrev ClosedBallPreimagesDoNotTestContinuity := exercise_8_5
 
 theorem p302_l37 (injective : Injective f) (U : Set X) :
@@ -61,7 +61,7 @@ theorem p302_l37 (injective : Injective f) (U : Set X) :
   obtain ⟨x, rfl⟩ := (Equiv.ofInjective f injective).surjective y
   rw [mem_preimage, Equiv.symm_apply_apply]
   change x ∈ U ↔ f x ∈ f '' U
-  exact (mem_image_iff_of_injective injective).symm
+  exact injective.mem_set_image.symm
 abbrev InversePreimageIsTheRelativeDirectImage := @p302_l37
 
 theorem exercise_8_9 (injective : Injective f) (opened : IsOpenMap f) :
@@ -155,8 +155,8 @@ theorem question_8_4_2_real :
 abbrev RealCodomainRationalMarkIsOnlyClosed := question_8_4_2_real
 
 theorem question_8_4_2_discrete :
-    IsOpenMap rationalMark.rangeRestrict ∧ IsClosedMap rationalMark.rangeRestrict ∧
-      ¬ Continuous rationalMark.rangeRestrict := by
+    IsOpenMap (rangeFactorization rationalMark) ∧ IsClosedMap (rangeFactorization rationalMark) ∧
+      ¬ Continuous (rangeFactorization rationalMark) := by
   have finite : (range rationalMark).Finite := by rw [p153_l12]; exact (finite_singleton _).insert _
   letI := finite.fintype
   letI := example_4_3_8_finite (range rationalMark)

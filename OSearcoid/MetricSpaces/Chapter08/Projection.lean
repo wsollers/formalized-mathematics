@@ -52,8 +52,8 @@ theorem unitGap (a : sourceRay) (p : Plane) (member : p ∈ targetRays) :
     rcases member with left | right
     · rw [left.1]; ring
     rw [right.1]; ring
-  have lower : 1 ≤ dist a.val p := by nlinarith [dist_nonneg (x := a.val) (y := p),
-    sq_nonneg (p 1 - a.val 1)]
+  have lower : 1 ≤ dist a.val p := by
+    nlinarith [dist_nonneg (x := a.val) (y := p), sq_nonneg (p 1 - a.val 1)]
   refine ⟨lower, ?_⟩
   have equalHeight : dist a.val p = 1 ↔ p 1 = a.val 1 := by
     constructor

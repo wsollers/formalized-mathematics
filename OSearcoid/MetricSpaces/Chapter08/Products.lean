@@ -105,7 +105,7 @@ variable {ι : Type*} {E : ι → Type*} [∀ i, MetricSpace (E i)]
 
 theorem p158_l45 (topology : TopologicalSpace (∀ i, E i))
     (projections : ∀ i, @Continuous _ _ topology _ (fun x : ∀ j, E j => x i))
-    (U : Set (∀ i, E i)) (opened : IsOpen U) : @IsOpen _ topology U := by
+    (U : Set (∀ i, E i)) (opened : @IsOpen _ Pi.topologicalSpace U) : @IsOpen _ topology U := by
   have comparison : @Continuous (∀ i, E i) (∀ i, E i) topology Pi.topologicalSpace id :=
     continuous_pi_iff.mpr projections
   exact continuous_def.mp comparison U opened
