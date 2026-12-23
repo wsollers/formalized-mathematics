@@ -39,8 +39,9 @@ def p240_l14 {first second : C ⥤ D} (transformation : first ⟶ second) :
   toFun pair := mapGlued (NerveHomotopy transformation)
     (joinPoints pair.2 (intervalPoint pair.1))
   continuous_toFun := by
-    letI : LocalGeneration (Pieces (nerve C)) := LocalSpacesGenerated
-    letI : LocalGeneration (Glued (nerve C)) := GeneratedQuotients isQuotientMap_quot_mk
+    letI : LocalGeneration (SSet.toTop.obj (nerve C)) := RealizationLocallyGenerated _
+    letI : LocalGeneration (Glued (nerve C)) :=
+      theorem_4_5_5_a (gluedHomeomorph (nerve C)).symm.isQuotientMap
     have continuousTime : Continuous (intervalPoint.{u}) :=
       (gluedSimplex 1).symm.continuous.comp stdSimplexHomeomorphUnitInterval.symm.continuous
     let lifted := fun pair : Glued (nerve C) × ULift.{u} I =>
@@ -111,11 +112,13 @@ theorem p241_l05 (object : C) (extreme : Nonempty (IsInitial object) ∨ Nonempt
   apply (contractible_iff_id_nullhomotopic _).mpr
   refine ⟨center, ?_⟩
   rw [← collapse, ← nerveIdentity]
-  rcases extreme with ⟨initial⟩ | ⟨terminal⟩
-  · let maps : constant ⟶ 𝟭 C :=
+  rcases extreme with initialWitness | terminalWitness
+  · obtain ⟨initial⟩ := initialWitness
+    let maps : constant ⟶ 𝟭 C :=
       { app := initial.to, naturality := fun _ _ _ => initial.hom_ext _ _ }
     exact ⟨(ClassifyingHomotopy maps).symm⟩
-  · let maps : 𝟭 C ⟶ constant :=
+  · obtain ⟨terminal⟩ := terminalWitness
+    let maps : 𝟭 C ⟶ constant :=
       { app := terminal.from, naturality := fun _ _ _ => terminal.hom_ext _ _ }
     exact ⟨ClassifyingHomotopy maps⟩
 abbrev ContractibleFromExtremeObject := @p241_l05
