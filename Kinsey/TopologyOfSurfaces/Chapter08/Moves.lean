@@ -34,6 +34,28 @@ def diagonal (d : A →ₗ[ℤ] B) (c : B) : A × ℤ →ₗ[ℤ] B × ℤ :=
 def lowered (d : A →ₗ[ℤ] B) (c : A) : A × ℤ →ₗ[ℤ] B :=
   integral (fun z => d (z.1 + z.2 • c)) (by intros; simp [add_smul]; abel)
 
+private lemma diagonalInclude (d : A →ₗ[ℤ] B) (c : B) (x : A) :
+    diagonal d c (includeOld A x) = includeOld B (d x) := by
+  change (d x - (0 : ℤ) • c, (0 : ℤ)) = (d x, 0)
+  simp
+
+private lemma loweredInclude (d : A →ₗ[ℤ] B) (c x : A) :
+    lowered d c (includeOld A x) = d x := by
+  change d (x + (0 : ℤ) • c) = d x
+  simp
+
+private lemma diagonalPieces (d : A →ₗ[ℤ] B) (a c : B) (s : A) (h : d s = a - c) :
+    diagonal d c (s,-1) = (a,-1) ∧ diagonal d c (0,1) = (-c,1) ∧
+    (s,(-1 : ℤ)) + (0,1) = includeOld A s := by
+  change (d s - (-1 : ℤ) • c, (-1 : ℤ)) = (a,-1) ∧
+    (d 0 - (1 : ℤ) • c, (1 : ℤ)) = (-c,1) ∧ (s + 0, (-1 : ℤ) + 1) = (s,0)
+  simp [h]
+
+private lemma diagonalCorrection (d : A →ₗ[ℤ] B) (c x : B) (n : ℤ) :
+    diagonal d c (0,n) = (x,n) - includeOld B (x + n • c) := by
+  change (d 0 - n • c,n) = (x - (x + n • c),n - 0)
+  simp <;> abel
+
 variable (P : PlaneChain)
 
 /-- The old face basis vector stands for the sum of the two pieces.
@@ -50,29 +72,30 @@ theorem figure_8_1 (a c : P.E) (s : P.F) (h : P.b s = a-c) :
     (cut P c).b (s,-1) = (a,-1) ∧ (cut P c).b (0,1) = (-c,1) ∧
     (s,(-1 : ℤ)) + (0,1) = includeOld _ s ∧
     (cut P c).b (includeOld _ s) = includeOld _ (P.b s) := by
-  simp [cut,diagonal,includeOld,h]
+  obtain ⟨firstPiece,secondPiece,recombine⟩ := diagonalPieces P.b a c s h
+  exact ⟨firstPiece,secondPiece,recombine,diagonalInclude P.b c s⟩
 abbrev DiagonalCancels := @figure_8_1
 
 def cutTop (c : P.E) : Arrow P.top (cut P c).top where
   up := LinearMap.id
   mid := includeOld _
   low := includeOld _
-  lower := by intro x; simp [PlaneChain.top,cut,diagonal,includeOld]
-  upper := by intro x; simp [PlaneChain.top]
+  lower := fun x => diagonalInclude P.b c x
+  upper := fun _ => (map_zero (includeOld P.F)).symm
 
 def cutMid (c : P.E) : Arrow P.mid (cut P c).mid where
   up := includeOld _
   mid := includeOld _
   low := LinearMap.id
-  lower := by intro x; simp [PlaneChain.mid,cut,lowered,includeOld]
-  upper := by intro x; simp [PlaneChain.mid,cut,diagonal,includeOld]
+  lower := fun x => loweredInclude P.d c x
+  upper := fun x => diagonalInclude P.b c x
 
 def cutBase (c : P.E) : Arrow P.base (cut P c).base where
   up := includeOld _
   mid := LinearMap.id
   low := LinearMap.id
   lower := fun _ => rfl
-  upper := by intro x; simp [PlaneChain.base,cut,lowered,includeOld]
+  upper := fun x => loweredInclude P.d c x
 
 theorem p177_l28 (A : Type) [AddCommGroup A] : ¬ Function.Surjective (includeOld A) := by
   intro h
@@ -83,12 +106,13 @@ abbrev NewGeneratorMissed := p177_l28
 theorem p178_l04 (c : P.E) (u : P.F) (n : ℤ) :
     (cut P c).b (u,n) = 0 ↔ P.b u = 0 ∧ n = 0 := by
   change (P.b u - n • c,n) = (0,0) ↔ _
-  simp [Prod.mk.injEq,and_congr_left_iff]
+  rw [Prod.mk.injEq]
+  by_cases hn : n = 0 <;> simp [hn]
 abbrev EqualTileMultiplicities := @p178_l04
 
 theorem p178_l20 (c : P.E) (x : P.E) (n : ℤ) :
     Homologous (cut P c).b (x,n) (includeOld _ (x + n • c)) := by
-  exact ⟨(0,n),by simp [cut,diagonal,includeOld]⟩
+  exact ⟨(0,n),diagonalCorrection P.b c x n⟩
 abbrev EliminateDiagonal := @p178_l20
 
 theorem p178_l02 (c : P.E) : Function.Bijective (cutTop P c).onH ∧
@@ -101,7 +125,8 @@ theorem p178_l02 (c : P.E) : Function.Bijective (cutTop P c).onH ∧
   · rintro x ⟨u,n⟩ h
     change (P.b u - n • c,n) = (x,0) at h
     obtain ⟨e,rfl⟩ := Prod.mk.inj h
-    exact ⟨u,by simpa using e⟩
+    rw [zero_smul,sub_zero] at e
+    exact ⟨u,e⟩
   · rintro ⟨x,n⟩ hx
     exact ⟨x + n • c,hx,p178_l20 P c x n⟩
   · rintro x ⟨u,n⟩ h
@@ -135,14 +160,14 @@ def rayMid (p : P.V) : Arrow P.mid (ray P p).mid where
   up := LinearMap.id
   mid := includeOld _
   low := includeOld _
-  lower := by intro x; simp [PlaneChain.mid,ray,diagonal,includeOld]
+  lower := fun x => diagonalInclude P.d p x
   upper := fun _ => rfl
 def rayBase (p : P.V) : Arrow P.base (ray P p).base where
   up := includeOld _
   mid := includeOld _
   low := LinearMap.id
   lower := fun _ => rfl
-  upper := by intro x; simp [PlaneChain.base,ray,diagonal,includeOld]
+  upper := fun x => diagonalInclude P.d p x
 
 theorem exercise_8_2_2 (p : P.V) : Same P (ray P p) := by
   have a : Function.Bijective (rayTop P p).onH := by
@@ -155,15 +180,17 @@ theorem exercise_8_2_2 (p : P.V) : Same P (ray P p) := by
     · rintro ⟨x,n⟩ hx
       change (P.d x - n • p,n) = (0,0) at hx
       obtain ⟨e,rfl⟩ := Prod.mk.inj hx
-      exact ⟨x,by simpa [PlaneChain.mid] using e,0,(map_zero _).trans (sub_self _).symm⟩
+      rw [zero_smul,sub_zero] at e
+      exact ⟨x,e,0,(map_zero _).trans (sub_self _).symm⟩
   have c : Function.Bijective (rayBase P p).onH := by
     apply detects
     · rintro x ⟨u,n⟩ h
       change (P.d u - n • p,n) = (x,0) at h
       obtain ⟨e,rfl⟩ := Prod.mk.inj h
-      exact ⟨u,by simpa using e⟩
+      rw [zero_smul,sub_zero] at e
+      exact ⟨u,e⟩
     · rintro ⟨x,n⟩ _
-      exact ⟨x + n • p,rfl,(0,n),by simp [PlaneChain.base,rayBase,ray,diagonal,includeOld]⟩
+      exact ⟨x + n • p,rfl,(0,n),diagonalCorrection P.d p x n⟩
   exact ⟨⟨LinearEquiv.ofBijective _ a⟩,⟨LinearEquiv.ofBijective _ b⟩,
     ⟨LinearEquiv.ofBijective _ c⟩⟩
 abbrev AddInteriorPointAndRay := @exercise_8_2_2
@@ -172,7 +199,8 @@ theorem exercise_8_2_3 (p q : P.V) (e : P.E) (h : P.d e = q-p) :
     (ray P p).d (0,1) = (-p,1) ∧ (ray P p).d (e,-1) = (q,-1) ∧
     (0,(1 : ℤ)) + (e,-1) = includeOld _ e ∧
     (∀ z, (ray P p).b z = includeOld _ (P.b z)) ∧ Same P (ray P p) := by
-  refine ⟨?_,?_,?_,fun _ => rfl,exercise_8_2_2 P p⟩ <;> simp [ray,diagonal,includeOld,h]
+  obtain ⟨secondPiece,firstPiece,recombine⟩ := diagonalPieces P.d q p e h
+  exact ⟨firstPiece,secondPiece,(add_comm _ _).trans recombine,fun _ => rfl,exercise_8_2_2 P p⟩
 abbrev SplitEveryOccurrenceOfEdge := @exercise_8_2_3
 
 inductive Move : PlaneChain → PlaneChain → Prop
@@ -183,9 +211,9 @@ inductive Move : PlaneChain → PlaneChain → Prop
 theorem lemma_8_1 (Q : PlaneChain) (h : Move P Q ∨ Move Q P) : Same P Q := by
   have step {A B} (h : Move A B) : Same A B := by
     cases h with
-    | tile R c => exact lemma_8_1_1 R c
-    | point R p => exact exercise_8_2_2 R p
-    | split R p q e he => exact (exercise_8_2_3 R p q e he).2.2.2.2
+    | tile c => exact lemma_8_1_1 A c
+    | point p => exact exercise_8_2_2 A p
+    | split p q e he => exact (exercise_8_2_3 A p q e he).2.2.2.2
   exact h.elim step (fun a => (step a).symm)
 abbrev ElementaryMoveEitherWay := @lemma_8_1
 
