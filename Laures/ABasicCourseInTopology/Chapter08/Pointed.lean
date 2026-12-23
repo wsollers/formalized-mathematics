@@ -54,11 +54,11 @@ theorem p188_l38 (H K : Subgroup G) :
     (Nonempty (pointedCoset H ⟶ pointedCoset K) ↔ H ≤ K) := by
   have mapOnCosets (f : pointedCoset H ⟶ pointedCoset K) (g : G) :
       f.val.app (SingleObj.star G) (QuotientGroup.mk g) = QuotientGroup.mk g := by
+    let cosetMap (q : G ⧸ H) : G ⧸ K := f.val.app (SingleObj.star G) q
     have cosetIdentity := ConcreteCategory.congr_hom (f.val.naturality (X := SingleObj.star G)
       (Y := SingleObj.star G) g) (QuotientGroup.mk 1)
-    change f.val.app _ (QuotientGroup.mk (g*1)) =
-      g • f.val.app _ (QuotientGroup.mk 1) at cosetIdentity
-    have preservesBasepoint : f.val.app _ (QuotientGroup.mk (1 : G)) = QuotientGroup.mk (1 : G) := f.property
+    change cosetMap (QuotientGroup.mk (g*1)) = g • cosetMap (QuotientGroup.mk 1) at cosetIdentity
+    have preservesBasepoint : cosetMap (QuotientGroup.mk 1) = QuotientGroup.mk 1 := f.property
     rw [mul_one,preservesBasepoint] at cosetIdentity
     exact cosetIdentity.trans (congrArg (fun a : G => (QuotientGroup.mk a : G ⧸ K)) (mul_one g))
   refine ⟨⟨fun f g => Subtype.ext ?_⟩,?_⟩
@@ -75,7 +75,7 @@ theorem p188_l38 (H K : Subgroup G) :
   intro inclusion
   let inducedMap : G ⧸ H → G ⧸ K := Quotient.lift QuotientGroup.mk fun _ _ eq =>
     QuotientGroup.eq.mpr (inclusion (QuotientGroup.leftRel_apply.mp eq))
-  refine ⟨⟨SingleObj.natTrans ↾inducedMap ?_,rfl⟩⟩
+  refine ⟨⟨SingleObj.natTrans (F := cosets H) (G := cosets K) (↾inducedMap) ?_,rfl⟩⟩
   intro a
   refine ConcreteCategory.hom_ext _ _ fun q => ?_
   obtain ⟨g,rfl⟩ := QuotientGroup.mk_surjective q
@@ -109,9 +109,8 @@ theorem p188_l35 (semilocal : Semilocal B) (b : B) : (p188_l32 b).IsEquivalence 
     rw [mapsToGiven]; exact f.property
   · let comparison := fiberFunctor.objObjPreimageIso P.1
     exact ⟨⟨fiberFunctor.objPreimage P.1,(underlying _).map comparison.inv P.2⟩,
-      ⟨CategoryOfElements.isoMk _ _ comparison (by
-        change (underlying _).map comparison.hom ((underlying _).map comparison.inv P.2) = _
-        simp)⟩⟩
+      ⟨CategoryOfElements.isoMk _ _ comparison
+        (((underlying (FundamentalGroup B b)).mapIso comparison).toEquiv.apply_symm_apply P.2)⟩⟩
 abbrev PointedClassification := @p188_l35
 
 abbrev underlyingCover (P : PointedConnectedCovers b) : Cover.{u,u} B := (forgetConnected B).obj P.1
@@ -128,7 +127,7 @@ theorem pointedMapsIffInclusion (P Q : PointedConnectedCovers b) :
   letI : PathConnectedSpace X.total := .of_locallyPathConnectedSpace
   have preservesMark (f : P ⟶ Q) : f.val.hom.val x.val = y.val := congrArg Subtype.val f.property
   refine ⟨⟨fun f g => Subtype.ext (InducedCategory.hom_ext (Subtype.ext
-    (theorem_8_2_1 Y.covering _ _ (funext fun z =>
+    (theorem_8_2_1 (Z := X.total) Y.covering f.val.hom.val g.val.hom.val (funext fun z =>
       (f.val.hom.property z).trans (g.val.hom.property z).symm) x.val
       ((preservesMark f).trans (preservesMark g).symm))))⟩,?_⟩
   have liftingCriterion : (∃ f : C(X.total,Y.total), f x.val = y.val ∧ Y.p ∘ f = X.p) ↔
@@ -143,8 +142,16 @@ theorem pointedMapsIffInclusion (P Q : PointedConnectedCovers b) :
     rintro c ⟨z,projectsToBase⟩ v
     change X.p z = c at projectsToBase
     subst c
-    simpa [imageAt,FundamentalGroup.mapOfEq] using
-      p171_l35 Y.covering ⟨X.p,X.covering.continuous⟩ z v.val v.property
+    let projection : C(X.total,B) := ⟨X.p,X.covering.continuous⟩
+    have sameMap : FundamentalGroup.mapOfEq projection (rfl : projection z = projection z) =
+        FundamentalGroup.map projection z := by
+      refine MonoidHom.ext fun loop => ?_
+      rw [FundamentalGroup.mapOfEq_apply]
+      exact Path.Homotopic.Quotient.cast_rfl_rfl _
+    change _ ↔ (FundamentalGroup.mapOfEq projection (rfl : projection z = projection z)).range ≤
+      imageAt Y.covering v
+    rw [sameMap]
+    exact p171_l35 Y.covering projection z v.val v.property
   constructor
   · rintro ⟨f⟩
     exact liftingCriterion.mp ⟨f.val.hom.val,preservesMark f,funext f.val.hom.property⟩
@@ -164,7 +171,8 @@ theorem imageEquivalence (b : B) [(fiberAt b).IsEquivalence] : (p188_l41 b).IsEq
     ⟨((pointedMapsIffInclusion X Y).2.mpr (leOfHom f)).some,Subsingleton.elim _ _⟩⟩,⟨fun H => ?_⟩⟩
   let P := fromCosets b H
   let cosetIso := ((fiberAt b).objObjPreimageIso (cosets H)).symm
-  let identifyFiber := (cosetIso.app (SingleObj.star _)).toEquiv
+  let identifyFiber : (FundamentalGroup B b ⧸ H) ≃ Fiber P.val.p b :=
+    (cosetIso.app (SingleObj.star _)).toEquiv
   let x : Fiber P.val.p b := identifyFiber (QuotientGroup.mk 1)
   let Q : PointedConnectedCovers b := ⟨P,x⟩
   refine ⟨Q,⟨eqToIso ?_⟩⟩
