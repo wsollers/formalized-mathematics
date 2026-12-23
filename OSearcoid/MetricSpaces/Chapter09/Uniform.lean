@@ -58,18 +58,26 @@ theorem p166_l07 (nearest : definition_7_11_2 X) (continuous : Continuous f)
     (subset_closure inside)
 abbrev AReciprocalRadiusControlsEvenExternalNeighbors := @p166_l07
 
-theorem example_9_1_7 {n : ℕ} [NeZero n] {d : (Fin n → ℝ) → (Fin n → ℝ) → ℝ}
-    (conserving : definition_1_6_2 (X := fun _ : Fin n => ℝ) d) :
-    letI := conserving.1.toSpace
-    ∀ S : Set (Fin n → ℝ), IsClosed S → IsBounded S → definition_7_11_2 S ∧
-      ∀ g : S → Y, Continuous g → UniformContinuous g := by
-  letI := conserving.1.toSpace
+-- Specialize only after fixing the metric, so the default Pi topology cannot take precedence.
+def closedBoundedConclusions {T : Type*} (space : MetricSpace T) (Y : Type*) [MetricSpace Y] : Prop :=
+  letI := space
+  ∀ S : Set T, IsClosed S → IsBounded S → definition_7_11_2 S ∧
+    ∀ g : S → Y, Continuous g → UniformContinuous g
+
+private theorem uniformOnClosedBounded {T : Type*} {space : MetricSpace T}
+    (productProperties : productConclusions space) : closedBoundedConclusions space Y := by
+  letI := space
+  dsimp only [closedBoundedConclusions]
   intro S closed bounded
-  have nearest := ((example_7_13_2_real conserving).2.2 S closed).1
-  letI := theorem_7_11_1_i.mp (show definition_7_11_2 (Fin n → ℝ) from
-    (example_7_13_2_real conserving).1)
+  have nearest := (productProperties.2.2 S closed).1
+  letI : ProperSpace T := theorem_7_11_1_i.mp productProperties.1
   letI := isCompact_iff_compactSpace.mp (isCompact_of_isClosed_isBounded closed bounded)
   exact ⟨nearest, fun _ => CompactSpace.uniformContinuous_of_continuous⟩
+
+theorem example_9_1_7 {n : ℕ} [NeZero n] {d : (Fin n → ℝ) → (Fin n → ℝ) → ℝ}
+    (conserving : definition_1_6_2 (X := fun _ : Fin n => ℝ) d) :
+    closedBoundedConclusions conserving.1.toSpace Y :=
+  uniformOnClosedBounded (example_7_13_2_real conserving)
 abbrev ClosedBoundedConservingRealTuplesSupportUniformContinuity := @example_9_1_7
 
 theorem example_9_1_10 (T : Type*) (g : T → Y) :
