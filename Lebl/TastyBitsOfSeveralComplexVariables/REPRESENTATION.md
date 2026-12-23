@@ -156,8 +156,15 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   outward unit normal with the second tangent vector. Reversing
   the normal reverses that sign. The radial quartic graph uses
   `(ℝ × ℝ) × ℝ` with the last entry as height.
-- In `ComplexifiedFibre` a pair of real tangent vectors represents real
-  and formal imaginary parts. With `J v = I • v`, the two types are
+- In `ComplexifiedFibre` a pair `(u,v)` represents the real and formal
+  imaginary parts of a tangent vector. In §2.3 (p. 62, lines 62–106),
+  `fibreCoefficients` groups these parts separately for each x and y
+  coordinate. `ComplexifiedTangentBasis` proves that complex scaling
+  of those coefficients gives the formal scalar action on the pair.
+  In particular, multiplication by the formal imaginary unit sends
+  `(u,v)` to `(-v,u)`. The two copies of the coordinate basis give
+  dimension 2n, and `wirtingerCoordinates` evaluates the forms of p. 16.
+  With `J v = I • v`, the two types are
   `(v, -J v)` and `(v, J v)`; `anti = false` denotes the first. A complex
   tangent requires both `v` and `J v` in the real kernel. The Hermitian
   extension conjugates its first argument. The complex Hessian divides

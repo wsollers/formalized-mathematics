@@ -1,5 +1,7 @@
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter01.Forms
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Curvature
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import Mathlib.LinearAlgebra.Basis.Prod
 
 noncomputable section
 namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
@@ -12,6 +14,70 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 -- ambient complex structure J. Multiplication by ι sends (u,v) to (-v,u).
 abbrev p062_l28 (E : Type*) := E × E
 abbrev ComplexifiedFibre := p062_l28
+
+-- Group the real and formal imaginary coefficients of each ∂/∂x and ∂/∂y.
+-- Only after this regrouping does ordinary complex scaling act on the coefficients.
+def fibreCoefficients (n : ℕ) :
+    ComplexifiedFibre (Space n) ≃ₗ[ℝ] (Space n × Space n) where
+  toFun z := (fun j => ⟨(z.1 j).re,(z.2 j).re⟩, fun j => ⟨(z.1 j).im,(z.2 j).im⟩)
+  invFun z := (fun j => ⟨(z.1 j).re,(z.2 j).re⟩, fun j => ⟨(z.1 j).im,(z.2 j).im⟩)
+  left_inv _ := rfl
+  right_inv _ := rfl
+  map_add' _ _ := rfl
+  map_smul' := by
+    intro a z
+    apply Prod.ext <;> funext j <;> apply Complex.ext <;> simp [Complex.real_smul]
+
+-- The two coefficient lists in the Wirtinger basis are the evaluations
+-- of dz and dz̄ from p. 16 on the given vector.
+def wirtingerCoordinates (n : ℕ) : (Space n × Space n) ≃ₗ[ℂ] (Space n × Space n) where
+  toFun z := (fun j => (p016_l27 j z).1, fun j => (p016_l27 j z).2)
+  invFun w := (fun j => (w.1 j + w.2 j) / 2, fun j => I * (w.2 j - w.1 j) / 2)
+  left_inv := by
+    intro z
+    apply Prod.ext <;> funext j <;>
+      simp only [p016_l27,mul_sub,mul_add,← mul_assoc,I_mul_I] <;> ring
+  right_inv := by
+    intro w
+    apply Prod.ext <;> funext j <;>
+      simp only [p016_l27,← mul_div_assoc,← mul_assoc,I_mul_I] <;> ring
+  map_add' := by
+    intro u v
+    apply Prod.ext <;> funext j <;> simp [p016_l27] <;> ring
+  map_smul' := by
+    intro a v
+    apply Prod.ext <;> funext j <;> simp [p016_l27,smul_eq_mul] <;> ring
+
+theorem p062_l63 (n : ℕ) :
+    (∀ (a : ℂ) (u v : Space n),
+      fibreCoefficients n (a.re • u - a.im • v, a.im • u + a.re • v) =
+        a • fibreCoefficients n (u,v)) ∧
+    Module.finrank ℂ (Space n × Space n) = 2*n ∧
+    ∃ basis : Module.Basis (Fin n ⊕ Fin n) ℂ (Space n × Space n), ∀ j : Fin n,
+      let x := fun k => p016_l29 k j / 2
+      let y := fun k => I * p016_l29 k j / 2
+      basis (.inl j) = (x,-y) ∧ basis (.inr j) = (x,y) := by
+  let axes := (Pi.basisFun ℂ (Fin n)).prod (Pi.basisFun ℂ (Fin n))
+  refine ⟨?_,?_,axes.map (wirtingerCoordinates n).symm,?_⟩
+  · intro a u v
+    apply Prod.ext <;> funext j <;> apply Complex.ext <;>
+      simp [fibreCoefficients,smul_eq_mul,Complex.real_smul] <;> ring
+  · simpa [two_mul] using Module.finrank_eq_card_basis axes
+  intro j
+  constructor
+  · rw [Module.Basis.map_apply,LinearEquiv.symm_apply_eq]
+    apply Prod.ext <;> funext i
+    · simpa [axes,wirtingerCoordinates,Pi.single_apply,p016_l29] using
+        (congrArg Prod.fst (p016_l33 i j).1).symm
+    · simpa [axes,wirtingerCoordinates,Pi.single_apply,p016_l29] using
+        (congrArg Prod.snd (p016_l33 i j).1).symm
+  · rw [Module.Basis.map_apply,LinearEquiv.symm_apply_eq]
+    apply Prod.ext <;> funext i
+    · simpa [axes,wirtingerCoordinates,Pi.single_apply,p016_l29] using
+        (congrArg Prod.fst (p016_l33 i j).2).symm
+    · simpa [axes,wirtingerCoordinates,Pi.single_apply,p016_l29] using
+        (congrArg Prod.snd (p016_l33 i j).2).symm
+abbrev ComplexifiedTangentBasis := p062_l63
 
 def p063_l03 (anti : Bool) (v : E) : E × E := (v,if anti then I • v else -(I • v))
 abbrev TypeVector := @p063_l03
