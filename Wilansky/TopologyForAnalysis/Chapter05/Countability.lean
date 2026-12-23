@@ -32,7 +32,7 @@ theorem p095_l47 : SecondCountableTopology ℝ := inferInstance
 abbrev SecondCountableRealLine := p095_l47
 theorem p095_l48 [Uncountable X] [DiscreteTopology X] :
     FirstCountableTopology X ∧ ¬ SecondCountableTopology X :=
-  ⟨inferInstance,fun _ => p095_l44 inferInstance⟩
+  ⟨inferInstance,fun _ => p095_l44 (X := X) inferInstance⟩
 abbrev UncountableDiscreteFirstNotSecond := @p095_l48
 theorem p095_l50 [SecondCountableTopology X] : FirstCountableTopology X := inferInstance
 abbrev CountableBasisGivesCountableLocalBases := @p095_l50
@@ -123,12 +123,13 @@ theorem problem_5_3_7 {Y : Type*} [TopologicalSpace Y] [SeparableSpace X]
   onto.denseRange.separableSpace regular
 abbrev SurjectiveContinuousImageSeparable := @problem_5_3_7
 theorem problem_5_3_8_a {coarse : TopologicalSpace X} (weaker : topology ≤ coarse)
-    [SeparableSpace X] : @SeparableSpace X coarse :=
-  @problem_5_3_7 X topology X coarse _ id (continuous_id_of_le weaker) Function.surjective_id
+    [separable : @SeparableSpace X topology] : @SeparableSpace X coarse :=
+  @problem_5_3_7 X topology X coarse separable id (continuous_id_of_le weaker) Function.surjective_id
 abbrev WeakenPreservesSeparability := @problem_5_3_8_a
 theorem problem_5_3_8_b {coarse : TopologicalSpace X} (weaker : topology ≤ coarse)
-    [LindelofSpace X] : @LindelofSpace X coarse :=
-  LindelofSpace.of_continuous_surjective (continuous_id_of_le weaker) Function.surjective_id
+    [lindelof : @LindelofSpace X topology] : @LindelofSpace X coarse :=
+  @LindelofSpace.of_continuous_surjective X X topology coarse id lindelof
+    (continuous_id_of_le weaker) Function.surjective_id
 abbrev WeakenPreservesLindelof := @problem_5_3_8_b
 theorem problem_5_3_8_c : (⊥ : TopologicalSpace ℕ) ≤ DensityTopology ∧
     @SecondCountableTopology ℕ ⊥ ∧ ¬ @SecondCountableTopology ℕ DensityTopology :=
@@ -146,8 +147,8 @@ theorem problem_5_3_9 : LindelofSpace X ↔ ∀ {ι : Type u} (C : ι → Set X)
     obtain ⟨J,small,free⟩ := reduce C closed empty
     exact fixed J small free
   · intro criterion ι C closed empty
-    by_contra! failure
-    exact criterion C closed failure empty
+    by_contra failure
+    exact criterion C closed (fun J small free => failure ⟨J,small,free⟩) empty
 abbrev LindelofClosedIntersectionTest := @problem_5_3_9
 
 theorem problem_5_3_102 [Countable X] [RegularSpace X] : ZeroDimensional X :=
@@ -179,10 +180,10 @@ theorem problem_5_3_203 [SeparableSpace X] : #(C(X,ℝ)) ≤ 𝔠 := by
   let restrict (f : C(X,ℝ)) := fun x : D => f x
   have injective : Function.Injective restrict := by
     intro f g equal
-    exact DFunLike.ext' (dense.equalizer f.continuous g.continuous fun x member =>
+    exact DFunLike.ext' (Continuous.ext_on dense f.continuous g.continuous fun x member =>
       congrFun equal ⟨x,member⟩)
   apply (mk_le_of_injective injective).trans
-  simp only [mk_arrow,mk_real,lift_continuum,lift_id]
+  simp only [mk_arrow,mk_real,lift_continuum,lift_uzero]
   exact (power_le_power_left continuum_ne_zero
     (le_aleph0_iff_set_countable.mpr small)).trans_eq continuum_power_aleph0
 abbrev ContinuousRealFunctionsAtMostContinuum := @problem_5_3_203
