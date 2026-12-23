@@ -12,7 +12,6 @@ theorem p334_l19_obstruction : ¬ HasDerivAt (fun _ : ℝ => (1:ℝ)) (exp 0) 0 
   · intro h; simpa using h.unique (hasDerivAt_const 0 1)
   simp
 
--- 335:35-81 open claim p335_l35 | (5.173) Group complex partial fractions over ℝ into distinct linear and irreducible quadratic powers with unique real coefficients, allowing a leading scalar.
 -- 336:4-14 claim LinearPowerPrimitive | (5.174) Separate the simple pole from orders k+2.
 theorem p336_l04 (h : x-a ≠ 0) (k : ℕ) :
     HasDerivAt (fun t => log |t-a|) (1/(x-a)) x ∧

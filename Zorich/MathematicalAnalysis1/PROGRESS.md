@@ -30,8 +30,8 @@ and links from the two semester review lists.
 | §5.4 Study of functions | 255–284 | 116 | 20 | 14 | 150 |
 | §5.5 Complex numbers and elementary functions | 284–308 | 115 | 19 | 6 | 140 |
 | §5.6 Natural science applications | 308–326 | 74 | 0 | 5 | 79 |
-| §5.7 Primitives | 327–350 | 130 | 10 | 18 | 158 |
-| Chapter 5 | 192–350 | 680 | 74 | 53 | 807 |
+| §5.7 Primitives | 327–350 | 131 | 10 | 17 | 158 |
+| Chapter 5 | 192–350 | 681 | 74 | 52 | 807 |
 | §6.1 Tagged sums and integrability | 351–369 | 85 | 1 | 2 | 88 |
 | §6.2 Linearity, additivity and monotonicity | 369–380 | 41 | 0 | 4 | 45 |
 | §6.3 The integral and the derivative | 380–395 | 70 | 1 | 6 | 77 |
@@ -96,7 +96,7 @@ and links from the two semester review lists.
 | §§F.3.5–6 Continuous and higher derivatives | 613–614 | 6 | 0 | 0 | 6 |
 | Problems 4–6 | 614 | 13 | 0 | 0 | 13 |
 | Appendix F | 606–614 | 72 | 1 | 6 | 79 |
-| Cumulative | 22–614 | 3,349 | 216 | 247 | 3,812 |
+| Cumulative | 22–614 | 3,350 | 216 | 246 | 3,812 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -163,8 +163,8 @@ with a separate obstruction and correction:
 **Chapter 5.** Reviewed rendered pages and numbered text through PDF 350:33.
 The inventory includes Figs. 5.1–34, Tables 5.1–4 and all parts of the
 5, 7, 15, 9, 8, 7 and 12 exercises in the seven sections, respectively.
-Of 53 open items, 44 have linked obstructions, 41 of those also have
-separate corrections. The other 9 record proof, interpretation or model
+Of 52 open items, 44 have linked obstructions, 41 of those also have
+separate corrections. The other 8 record proof, interpretation or model
 gaps. A linked obstruction need not settle every clause of the problem.
 
 - §§5.1–2: mirror normalization, exponential base-point notation and two
@@ -334,7 +334,11 @@ gaps. A linked obstruction need not settle every clause of the problem.
   the same force law, so the unrestricted reading remains open.
   The numerical observations
   in the representation notes are not proofs of long-time motion.
-- §5.7 Exercise 1(a) (`exercise_5_7_1_a`, printed pp. 324–325)
+- §5.7 Formula (5.173) (`p335_l35`, printed p. 314) follows from
+  the real factor degrees and (5.135). The supplied proof includes
+  the leading scalar, recovers the polynomial quotient and proves
+  uniqueness from equality away from the poles.
+  Exercise 1(a) (`exercise_5_7_1_a`, printed pp. 324–325)
   has a supplied proof of the proper split and of transcendence
   for every nonzero residual numerator. The zero case refutes the
   unconditional last clause. Exercise 1(c) (`exercise_5_7_1_c`, printed p. 325) now has
@@ -625,14 +629,14 @@ exposition and review links within PDF 22–614, including 27 in F. The
 other four identify the front matter (1–21), references (615–618),
 subject index (619–628) and name index (629–630).
 
-Of the 247 open originals, 220 have both a linked obstruction and a
+Of the 246 open originals, 220 have both a linked obstruction and a
 correction. Four have an obstruction only (`p267_l04`,
 `exercise_5_7_4_b`, `exercise_5_7_5_j`, `exercise_8_6_4_e`); one has a
 correction only (`example_8_7_8`). These links do not establish every
 clause of the originals, especially the remaining integration constructions.
 
-The other 22 records concern proofs, missing model assumptions or
-interpretations. Chapters 1, 2, 3, 5, 6 and 8 contribute 1, 6, 2, 9, 2
+The other 21 records concern proofs, missing model assumptions or
+interpretations. Chapters 1, 2, 3, 5, 6 and 8 contribute 1, 6, 2, 8, 2
 and 2 respectively. The rank theorem now covers deficient
 constant rank, including zero, and gives the functional dependence
 corollary for every positive finite order of smoothness.

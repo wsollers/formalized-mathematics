@@ -540,6 +540,24 @@ the claim that a whole family reduces to rational functions are recorded
 separately. Use `li(exp x)` for the comparison with `Ei(x)` modulo constants.
 Exercise 8(d) on PDF 350 has `cos(2y)`, not `cos² y`.
 
+For (5.173) (printed p. 314, PDF 335:35–81), `p335_l35` works
+over the reals as in the reference to (5.135). The printed product
+of monic factors is the normalized denominator. Keep the leading
+coefficient of Q in the factorization and multiply P by its inverse
+before applying (5.135). The monic irreducibles are indexed by the
+polynomials themselves, so repeated factors occur once with their
+full multiplicity m. In the cleared numerator, the index j from 0
+to m−1 means the power m−j in the displayed denominator.
+
+The supplied proof uses the real factor degrees from §5.5 to
+identify the two cases in the common sum. The numerator coefficients
+are exactly the constant term and, in the quadratic case, the
+coefficient of x. The remainder degree bound recovers P divided by
+Q as polynomial part. The cleared identity implies equality wherever
+Q is nonzero. Conversely the complement of its finite root set is
+infinite, so any such identity gives the same cleared polynomial
+and the uniqueness result at PDF 305:38–51 applies.
+
 For §5.7 Exercise 1(c) (printed p. 325, PDF 346:39–42), put
 D = Q₁ = gcd(Q,Q′), q = Q/D and L = qD′/D. Part (b) gives the
 exact division for L. If f² divides q for a nonunit f, the largest
