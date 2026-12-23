@@ -17,7 +17,7 @@ abbrev Disconnected := p088_l59
 
 theorem p088_l60 (both : IsClopen A) (inhabited : A ≠ ∅) (proper : A ≠ univ) :
     IsClopen Aᶜ ∧ Aᶜ ≠ ∅ ∧ Aᶜ ≠ univ :=
-  ⟨both.compl,mt compl_eq_empty_iff.mp proper,mt compl_eq_univ_iff.mp inhabited⟩
+  ⟨both.compl,mt compl_empty_iff.mp proper,mt compl_univ_iff.mp inhabited⟩
 abbrev ComplementOfClopenPiece := @p088_l60
 
 theorem p088_l62 : ¬ Disconnected X ↔ PreconnectedSpace X := by
@@ -125,7 +125,7 @@ abbrev SubspaceMapNeedsNoExtension := @p090_l19
 theorem corollary_5_2_1 {Z : Type*} {fine coarse : TopologicalSpace Z} (weaker : fine ≤ coarse)
     (connected : @PreconnectedSpace Z fine) : @PreconnectedSpace Z coarse :=
   @theorem_5_2_2 Z Z fine coarse connected
-    ⟨id,continuous_iff_le_induced.2 (by rwa [TopologicalSpace.induced_id]),Function.surjective_id⟩
+    ⟨id,(Chapter04.theorem_4_2_5 fine coarse).mp weaker,Function.surjective_id⟩
 abbrev WeakenTopologyPreservesConnectedness := @corollary_5_2_1
 
 theorem example_5_2_5 {a b : ℝ} (ordered : a ≤ b) {map : ℝ → ℝ}
