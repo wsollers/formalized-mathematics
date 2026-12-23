@@ -10,6 +10,7 @@ import Mathlib.Data.Finset.Interval
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.MeasureTheory.Constructions.HaarToSphere
 import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+import Mathlib.Analysis.Calculus.ContDiff.Convolution
 
 noncomputable section
 namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
@@ -1209,6 +1210,101 @@ theorem p086_l16 [FiniteDimensional ℂ G] [MeasurableSpace G] [BorelSpace G]
     ← Module.finrank_mul_finrank ℝ ℂ,finrank_real_complex,smul_eq_mul,mul_one]
   exact inv_mul_cancel₀ (pow_ne_zero _ positive.ne')
 abbrev UnitMassRadialBump := @p086_l16
+
+section Mollification
+
+open MeasureTheory
+
+variable [FiniteDimensional ℂ G] [MeasurableSpace G] [BorelSpace G]
+
+def truncatedData (f : G → EReal) (ε : ℝ) (z : G) :=
+  (f z ⊔ ↑(-1 / ε)).toReal
+
+-- Strict distance greater than ε means that a slightly larger closed
+-- ball is still contained in U. This formulation also works for U = univ.
+def innerRegion (U : Set G) (ε : ℝ) := {z | ∃ r : ℝ, ε < r ∧ closedBall z r ⊆ U}
+
+def mollified (μ : Measure G) (f : G → EReal) (C ε : ℝ) (z : G) :=
+  ∫ w, truncatedData f ε w * p086_l11 C ε (z - w) ∂μ
+
+omit [InnerProductSpace ℂ G] [FiniteDimensional ℂ G] in
+lemma truncatedData_integrable (μ : Measure G) [Measure.IsAddHaarMeasure μ]
+    {U : Set G} {f : G → EReal} (finite : ∀ z ∈ U, f z ≠ ⊤)
+    (upper : UpperSemicontinuousOn f U) (ε : ℝ)
+    {K : Set G} (compact : IsCompact K) (nonempty : K.Nonempty) (subset : K ⊆ U) :
+    IntegrableOn (truncatedData f ε) K μ := by
+  let data (z) := f z ⊔ (↑(-1 / ε) : EReal)
+  have upperK : UpperSemicontinuousOn data K :=
+    (upper.mono subset).sup continuousOn_const.upperSemicontinuousOn
+  have measurable : Measurable (fun z : K => truncatedData f ε z) := by
+    have restricted : UpperSemicontinuous (fun z : K => data z) :=
+      upperSemicontinuousOn_univ_iff.mp
+        (upperK.comp continuous_subtype_val.continuousOn (fun z _ => z.property))
+    exact measurable_ereal_toReal.comp restricted.measurable
+  obtain ⟨a,ha,maximal⟩ := exercise_2_4_1 compact nonempty upperK
+  have above (z) (hz : z ∈ K) : data z ≠ ⊤ :=
+    (sup_lt_iff.mpr ⟨(finite z (subset hz)).lt_top,(EReal.coe_ne_top _).lt_top⟩).ne
+  have below (z) : data z ≠ ⊥ :=
+    ((EReal.coe_ne_bot (-1 / ε)).bot_lt.trans_le le_sup_right).ne'
+  refine IntegrableOn.of_bound compact.measure_lt_top
+    (aemeasurable_restrict_of_measurable_subtype compact.measurableSet
+      measurable).aestronglyMeasurable (|(-1 / ε)| + |(data a).toReal|) ?_
+  filter_upwards [ae_restrict_mem compact.measurableSet] with z hz
+  have left : -1 / ε ≤ (data z).toReal := by
+    simpa using EReal.toReal_le_toReal le_sup_right (EReal.coe_ne_bot (-1 / ε)) (above z hz)
+  have right := EReal.toReal_le_toReal (maximal hz) (below z) (above a ha)
+  change ‖(data z).toReal‖ ≤ _
+  rw [Real.norm_eq_abs,abs_le]
+  constructor
+  · linarith [neg_abs_le (-1 / ε),abs_nonneg (data a).toReal]
+  · linarith [le_abs_self (data a).toReal,abs_nonneg (-1 / ε)]
+
+theorem p086_l71 (μ : Measure G) [Measure.IsAddHaarMeasure μ]
+    {U : Set G} {f : G → EReal} (finite : ∀ z ∈ U, f z ≠ ⊤)
+    (upper : UpperSemicontinuousOn f U) {C ε : ℝ} (pos : 0 < C) (radius : 0 < ε)
+    {z : G} (inside : z ∈ innerRegion U ε) :
+    Integrable (fun w => truncatedData f ε w * p086_l11 C ε (z - w)) μ ∧
+    Integrable (fun w => truncatedData f ε (z - w) * p086_l11 C ε w) μ ∧
+    mollified μ f C ε z = (∫ w, truncatedData f ε (z - w) * p086_l11 C ε w ∂μ) ∧
+    ContDiffAt ℝ ∞ (mollified μ f C ε) z := by
+  classical
+  obtain ⟨r,larger,subset⟩ := inside
+  let K := closedBall z r
+  let data := K.indicator (truncatedData f ε)
+  let kernel := p086_l11 (G := G) C ε
+  let multiply := ContinuousLinearMap.mul ℝ ℝ
+  have integrable : Integrable data μ :=
+    (integrable_indicator_iff measurableSet_closedBall).mpr
+      (truncatedData_integrable μ finite upper ε (isCompact_closedBall z r)
+        ⟨z,mem_closedBall_self (radius.trans larger).le⟩ subset)
+  obtain ⟨smooth,_,support,compact⟩ := p086_l14 (G := G) pos radius
+  -- On this neighborhood the integrand only samples data in K,
+  -- so extending the restriction by zero does not change the integral.
+  have agree (x) (hx : x ∈ ball z (r - ε)) :
+      (fun w => truncatedData f ε w * kernel (x - w)) =
+      (fun w => data w * kernel (x - w)) := by
+    funext w
+    by_cases h : kernel (x - w) = 0
+    · simp [h]
+    have near : x - w ∈ Function.support kernel := h
+    rw [show Function.support kernel = _ from support,mem_ball_zero_iff,← dist_eq_norm] at near
+    have hw : w ∈ K := by
+      rw [show K = closedBall z r from rfl,mem_closedBall]
+      linarith [dist_triangle w x z,dist_comm w x,mem_ball.mp hx]
+    rw [show data w = _ from indicator_of_mem hw (truncatedData f ε)]
+  have existsAt : ConvolutionExistsAt (truncatedData f ε) kernel z multiply μ := by
+    change Integrable (fun w => truncatedData f ε w * kernel (z - w)) μ
+    rw [agree z (mem_ball_self (sub_pos.mpr larger))]
+    exact compact.convolutionExists_right multiply integrable.locallyIntegrable smooth.continuous z
+  refine ⟨existsAt,existsAt.integrable_swap,convolution_mul_swap,?_⟩
+  have regular : ContDiff ℝ ∞ (convolution data kernel multiply μ) :=
+    compact.contDiff_convolution_right multiply integrable.locallyIntegrable smooth
+  apply regular.contDiffAt.congr_of_eventuallyEq
+  filter_upwards [ball_mem_nhds z (sub_pos.mpr larger)] with x hx
+  exact congrArg (fun g : G → ℝ => ∫ w, g w ∂μ) (agree x hx)
+abbrev SmoothInteriorConvolution := @p086_l71
+
+end Mollification
 
 end Smoothing
 

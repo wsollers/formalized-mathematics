@@ -218,6 +218,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   of the Laplacian on the complex line with direction `v` at `p`.
   Taking the origin of that line at `p` implements the translation
   in Lebl's proof. The eigenvector basis gives the diagonal coordinates.
+- In the smoothing argument on p. 86, `innerRegion U ε` consists of
+  centers admitting a closed ball of radius strictly greater than ε
+  inside U. This also handles the case of the whole space. The function
+  `truncatedData` takes the maximum with −1/ε before conversion to a
+  real value. Where the kernel is nonzero that maximum is finite.
+  `mollified` uses the first translated integral in Lebl's proof.
 - `CompactlyInside K U` requires the ambient closure of `K` to be
   compact and contained in `U`. `FunctionalHull` uses extended-real
   suprema for an explicit test family. `HolomorphicHull` uses **all**

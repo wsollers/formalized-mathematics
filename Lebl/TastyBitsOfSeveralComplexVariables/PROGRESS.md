@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The pinned toolchain compiled all 235 modules and the book aggregate
 with `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 294 source records
+[issue register](coverage/issues.json) tracks the 293 source records
 that remain open.
 
 ## Source inventory
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 277 | 16 | 81 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 278 | 16 | 80 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1631** | **101** | **294** |
+| **Total** | **371 of 371 exercise headings** | **1632** | **101** | **293** |
 
 ## Chapter00
 
@@ -256,6 +256,13 @@ The normalization in [the smoothing proof](Chapter02/Lines.lean)
 unscaled bump with coefficient one. Compact support and positivity
 at zero justify the choice. Changing variables in real dimension
 2n then gives integral one at every positive scale.
+
+The convolution in [the smoothing proof](Chapter02/Lines.lean)
+(p. 86, `p086_l71`) has both integral representations. A slightly
+larger closed ball bounds the truncated data. Extending by zero
+outside that ball leaves the integrand unchanged near the chosen
+center. Differentiation under the integral now gives smoothness
+throughout the inner region.
 
 **Open:** The affine quadratic normal form, Levi invariance under nonlinear coordinate changes,
 the submean criteria, smoothing, Radó's planar theorem and the
