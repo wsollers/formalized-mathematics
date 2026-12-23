@@ -34,7 +34,7 @@ theorem example_11_1_2_scaled :
 abbrev DoublingChangesDistanceOnly := example_11_1_2_scaled -- 223:26-28
 
 theorem example_11_1_2_topology :
-    CompressedDistance.toTopologicalSpace = (inferInstance : TopologicalSpace ℝ) :=
+    CompressedDistance.toUniformSpace.toTopologicalSpace = (inferInstance : TopologicalSpace ℝ) :=
   Chapter04.LineToOpenInterval.isEmbedding.eq_induced.symm
 abbrev CompressionPreservesTopology := example_11_1_2_topology -- 223:24-26
 
@@ -46,8 +46,8 @@ theorem example_11_1_2_bound (x y : ℝ) :
     div_le_iff₀ (mul_pos above below)]
   have product := mul_nonneg (abs_nonneg (x-y)) (mul_nonneg (abs_nonneg x) (abs_nonneg y))
   have extra := mul_nonneg (abs_nonneg (x-y)) (add_nonneg (abs_nonneg x) (abs_nonneg y))
-  have remainder : |x * |y| - y * |x|| ≤ |x-y| * |x| + |x-y| * |y| := by
-    rw [show x * |y| - y * |x| = (x-y)*|y| + y*(|y|-|x|) by ring]
+  have remainder : abs (x * |y| - y * |x|) ≤ |x-y| * |x| + |x-y| * |y| := by
+    rw [show x * |y| - y * |x| = (x-y) * |y| + y * (|y| - |x|) by ring]
     by_cases ordered : |y| ≤ |x|
     · refine (abs_add_le _ _).trans ?_
       rw [abs_mul,abs_mul,abs_abs]
@@ -55,14 +55,14 @@ theorem example_11_1_2_bound (x y : ℝ) :
       rw [abs_sub_comm y x] at small
       nlinarith [mul_le_mul_of_nonneg_left small (abs_nonneg y),
         mul_le_mul_of_nonneg_left ordered (abs_nonneg (x-y))]
-    · rw [show (x-y)*|y| + y*(|y|-|x|) = (x-y)*|x| + x*(|y|-|x|) by ring]
+    · rw [show (x-y) * |y| + y * (|y| - |x|) = (x-y) * |x| + x * (|y| - |x|) by ring]
       refine (abs_add_le _ _).trans ?_
       rw [abs_mul,abs_mul,abs_abs]
       have small := abs_abs_sub_abs_le_abs_sub y x
       rw [abs_sub_comm y x] at small
       nlinarith [mul_le_mul_of_nonneg_left small (abs_nonneg x),
         mul_le_mul_of_nonneg_left (le_of_not_ge ordered) (abs_nonneg (x-y))]
-  rw [show x*(1+|y|)-(1+|x|)*y = (x-y)+(x*|y|-y*|x|) by ring]
+  rw [show x * (1 + |y|) - (1 + |x|) * y = (x-y) + (x * |y| - y * |x|) by ring]
   exact (abs_add_le _ _).trans (by linarith)
 abbrev CompressionDoesNotExpand := example_11_1_2_bound -- 223:29-30
 
@@ -96,21 +96,27 @@ theorem problem_11_2_101 [d : PseudoMetricSpace X] :
   let capped := Chapter02.asSpace (Chapter02.problem_2_3_102_b (Chapter02.distSemimetric (X := X))).1
   refine le_antisymm ?_ (problem_11_1_9 d capped fun _ _ => min_le_left _ _)
   apply UniformSpace.le_def.mpr
-  apply Metric.uniformity_basis_dist.ge_iff.mpr
+  apply (@Metric.uniformity_basis_dist X d).ge_iff.mpr
   intro r positive
   apply mem_of_superset ((@Metric.uniformity_basis_dist X capped).mem_of_mem (lt_min positive one_pos))
-  rintro ⟨x,y⟩ (close : min (dist x y) 1 < min r 1)
-  exact (lt_min_iff.mp ((min_lt_iff.mp close).resolve_right
-    (not_lt_of_ge (min_le_right _ _)))).1
+  rintro ⟨x,y⟩ close
+  change min (@dist X d.toDist x y) 1 < min r 1 at close
+  change @dist X d.toDist x y < r
+  exact lt_of_not_ge fun large => close.not_ge (min_le_min_right 1 large)
 abbrev CappingPreservesUniformity := @problem_11_2_101 -- 232:25-26
 
-theorem problem_11_2_4_a : ∃ u : UniformSpace ℝ, u.toTopologicalSpace = inferInstance ∧
-    UniformContinuous[u,inferInstance] (fun x : ℝ => x^2) := by
+theorem problem_11_2_4_a : ∃ u : UniformSpace ℝ,
+    u.toTopologicalSpace = (inferInstance : TopologicalSpace ℝ) ∧
+    UniformContinuous[u,(inferInstance : UniformSpace ℝ)] (fun x : ℝ => x^2) := by
   let square := fun x : ℝ => x^2
   let usual := (inferInstance : UniformSpace ℝ)
-  refine ⟨usual ⊓ usual.comap square,?_,uniformContinuous_iff_le_comap.mpr inf_le_right⟩
-  rw [UniformSpace.toTopologicalSpace_inf,UniformSpace.toTopologicalSpace_comap]
-  exact inf_eq_left.mpr (continuous_iff_le_induced.mp (continuous_id.pow 2))
+  have squareContinuous : Continuous square := continuous_id.pow 2
+  refine ⟨usual ⊓ usual.comap square,?_,?_⟩
+  · rw [UniformSpace.toTopologicalSpace_inf,UniformSpace.toTopologicalSpace_comap]
+    exact inf_eq_left.mpr (continuous_iff_le_induced.mp squareContinuous)
+  · change UniformContinuous[usual ⊓ usual.comap square,usual] square
+    rw [uniformContinuous_iff_le_comap]
+    exact inf_le_right
 abbrev GraphUniformityForSquaring := problem_11_2_4_a -- 231:50-52
 theorem problem_11_2_4_b : ¬ UniformContinuous (fun x : ℝ => x^2) := by
   intro uniform
@@ -188,7 +194,12 @@ theorem problem_11_2_106_c (first : UniformContinuous f) (second : UniformContin
 abbrev UniformMaximum := @problem_11_2_106_c -- 232:36-40
 theorem problem_11_2_106_d (first : UniformContinuous f) (second : UniformContinuous g) :
     UniformContinuous fun x => min (f x) (g x) := by
-  simpa [neg_max] using (problem_11_2_106_c first.neg second.neg).neg
+  convert (problem_11_2_106_c first.neg second.neg).neg using 1
+  ext x
+  change min (f x) (g x) = -max (-f x) (-g x)
+  rcases le_total (f x) (g x) with le | ge
+  · rw [min_eq_left le,max_eq_left (neg_le_neg le),neg_neg]
+  · rw [min_eq_right ge,max_eq_right (neg_le_neg ge),neg_neg]
 abbrev UniformMinimum := @problem_11_2_106_d -- 232:36-40
 
 end Wilansky.TopologyForAnalysis.Chapter11
