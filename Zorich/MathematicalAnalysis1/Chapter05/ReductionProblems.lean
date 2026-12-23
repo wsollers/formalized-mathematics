@@ -178,7 +178,7 @@ theorem exercise_5_7_4_a (m n p : ℚ) (a b : ℝ) (hx : 0 < x) (h : n ≠ 0) :
   generalize x^((n:ℝ)-1) = v
   field_simp <;> ring
 
--- 347:53-56 open exercise exercise_5_7_4_b | Chebyshev sufficiency: clear rational exponents by roots of t, a+bt or (a+bt)/t respectively when p, q or p+q is integral; necessity requires nondegenerate data.
+-- 347:53-56 open exercise exercise_5_7_4_b | BinomialDifferentials proves sufficiency. Necessity fails for degenerate coefficients.
 -- 347:53-56 counterexample DegenerateBinomial | For a=1,b=0,p=q=1/3 none of the three numbers is integral but the primitive is a power.
 theorem exercise_5_7_4_b_obstruction (hx : 0 < x) :
     (∀ n : ℤ, (n:ℝ) ≠ 1/3 ∧ (n:ℝ) ≠ 2/3) ∧

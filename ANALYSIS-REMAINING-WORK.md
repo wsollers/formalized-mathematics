@@ -22,10 +22,10 @@ pages 328 and 344.
 | Author and progress notes | Written | Reused | Open | Main issue |
 |---|---:|---:|---:|---|
 | [Tao][tao] | 2,701 | 83 | 55 | One converse still lacks a proof from the stated assumption. |
-| [Zorich][zorich] | 3,353 | 216 | 244 | Most missing arguments are in differential calculus. Some applications lack model assumptions. |
+| [Zorich][zorich] | 3,354 | 216 | 244 | Most missing arguments are in differential calculus. Some applications lack model assumptions. |
 | [Bridger][bridger] | 2,684 | 216 | 202 | Fourier convergence and the distinction between classical existence and constructive data. |
 | [Bartle and Sherbert][bartle] | 3,593 | 116 | 102 | Disputed readings and two scan defects; no separate missing proof identified. |
-| **Total** | **12,331** | **631** | **603** | **13,565 source records** |
+| **Total** | **12,332** | **631** | **603** | **13,566 source records** |
 
 An open record means the **original reading** has not been established.
 It may be false, ambiguous, missing a hypothesis, or genuinely unproved.
@@ -58,7 +58,7 @@ cannot be justified in that base, leave the converse open.
 
 [Chapter and appendix notes][zorich] · [Issue records][zorich-issues] · [Source IDs and files][zorich-manifest]
 
-Of 244 open records, 221 have both an obstruction and a correction, three
+Of 244 open records, 222 have both an obstruction and a correction, two
 have only an obstruction, and one has only a correction. The remaining
 19 records include proofs, missing assumptions and interpretation questions.
 
@@ -153,6 +153,9 @@ denominator’s domain under reflection and include both Jacobians.
 For [unicursal curves](Zorich/MathematicalAnalysis1/Chapter05/ReductionProblems.lean),
 `p347_l19` now combines the rational Jacobian with a common denominator
 for every monomial of the two-variable numerator and denominator.
+For [Exercise 5.7.4(b)](Zorich/MathematicalAnalysis1/Chapter05/BinomialDifferentials.lean),
+all three sufficient conditions now yield elementary primitives
+on the positive real branch. The necessity remark fails for b = 0.
 The radical decomposition (`p348_l23`) constructs three reduced rational
 coefficients by grouping powers of the radical and then of x.
 For [Exercise 5.7.5(j)](Zorich/MathematicalAnalysis1/Chapter05/EllipticCharts.lean),
@@ -180,8 +183,6 @@ of e use the [same proof](Bruckner/ElementaryRealAnalysis/Chapter02/HermiteExpon
 
 To reproduce these counts, select Zorich issue records with neither a
 `counterexample` nor a `correction`.
-Also review the **linked** partial answer for `exercise_5_7_4_b`.
-The sufficiency construction remains to be proved.
 
 ## Bridger — distinguish convergence, computation and decisions
 

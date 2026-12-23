@@ -636,6 +636,31 @@ fixed sign for t, so the square root introduces |t|. The theorem
 primitives of the three printed families, using Proposition 2 for
 the rational terms and the chain rule for each change of variables.
 
+For §5.7 Exercise 4(b) (printed p. 326, PDF 347:53–56) the
+exercise gives three sufficient conditions and mentions Chebyshev’s
+converse in parentheses. The supplied proof of sufficiency uses the
+positive real branch t > 0, a+bt > 0 of the powers in (5.194).
+The following substitutions use n equal to the denominator of the
+indicated exponent.
+
+| Integer | Denominator of | xⁿ | Inverse t |
+|---|---|---|---|
+| p | q | t | xⁿ |
+| q | p | a+bt | (xⁿ−a)/b |
+| p+q | p | (a+bt)/t | a/(xⁿ−b) |
+
+In the last row write the integrand as ((a+bt)/t)^p t^(p+q).
+For b = 0 and a = 0 the proof treats the resulting single powers
+separately before using the table. In every case the derivative
+of x is nonzero and rational in x. Dividing by it gives a rational
+differential whose denominator is nonzero on the image. Proposition
+2 supplies the polynomial quotient, logarithms and arctangents.
+The chain rule verifies their composition with x.
+
+The linked obstruction uses a = 1, b = 0, p = q = 1/3. The original
+remains open because the unrestricted necessity remark fails.
+The deep converse for nondegenerate data is outside the supplied proof.
+
 For §5.7 Exercise 5(j) (printed p. 327, PDF 348:47–65), the scan
 shows √m₁ in all four substitutions. The hypothesis |m₁| > |m₂| > 0
 allows m₁ = −2 and m₂ = −1. The supplied proof in
