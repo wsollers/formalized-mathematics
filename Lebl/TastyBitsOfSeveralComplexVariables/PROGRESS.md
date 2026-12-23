@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 238 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 259 source records
+[issue register](coverage/issues.json) tracks the 258 source records
 that remain open.
 
 ## Source inventory
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 308 | 18 | 48 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 309 | 18 | 47 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1667** | **103** | **259** |
+| **Total** | **371 of 371 exercise headings** | **1668** | **103** | **258** |
 
 ## Chapter00
 
@@ -73,8 +73,8 @@ and versions for Hausdorff spaces and bounded domains, respectively.
 
 The 374 records cover all 122 exercise headings, including 32 lettered
 parts under 13 headings. The 154 exercise records also distinguish separate
-claims, corrections and counterexamples. Of those records 131 have proof
-drafts, four reuse other results and 19 are open.
+claims, corrections and counterexamples. Of those records 132 have proof
+drafts, four reuse other results and 18 are open.
 
 The drafts distinguish continuation on a common patch from extension on
 the entire original set. They include Hartogs figures and the triangle,
@@ -211,6 +211,13 @@ nearby on the same patch.
 [Exercise 2.3.15](Chapter02/Transport.lean) on p. 75
 (`exercise_2_3_15`) asks for exactly this proof and now refers
 to the supplied construction of the coordinates.
+
+The supplied proof of [Exercise 2.3.16](Chapter02/Transport.lean)
+on p. 75 (`exercise_2_3_16`) uses the same tangent square for the
+weak inequality. Conversely, the sum of the real second derivatives
+on a complex tangent and its rotation is nonnegative in any convexifying
+coordinates. Transport of the Levi test brings the inequality back to
+the original boundary. The assertion concerns the given point.
 
 The supplied proof of [Exercise 2.3.17(a)](Chapter02/BoundaryExamples.lean)
 (p. 77, `exercise_2_3_17_a`) projects onto the real quartic graph

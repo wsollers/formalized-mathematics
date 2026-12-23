@@ -215,14 +215,13 @@ private lemma orientedPullback {A B : Set (Space n)} {p : Space n} {s : Space n 
       (df.continuousOn.continuousAt (o.mem_nhds hp)).eventually hs.2] with x hx h
     exact ⟨(inside x hx).trans h.1,(not_congr (closed x hx)).trans h.2⟩
 
--- Theorem 2.3.8. The coordinates need agree only on the indicated
--- neighborhoods. Both defining equations may be chosen independently.
-theorem theorem_2_3_8 {A B : Set (Space n)} {p : Space n}
-    (a : p054_l25 A) (b : p054_l25 B) (pa : p ∈ frontier A) (pb : f p ∈ frontier B)
+-- This part of the invariance argument needs only the target
+-- equation. It also works on a local coordinate patch.
+private lemma chartLevi {B : Set (Space n)} {p : Space n} {s : Space n → ℝ}
     (o : IsOpen U) (w : IsOpen V) (hp : p ∈ U) (d : definition_1_4_1 U V f g)
-    (image : f '' (A ∩ U) = B ∩ V) :
-    (∀ r s, oriented ∞ A p r → oriented ∞ B (f p) s → leviIndex r p = leviIndex s (f p)) ∧
-    ∀ strict, definition_2_3_5 strict A p ↔ definition_2_3_5 strict B (f p) := by
+    (hs : oriented ∞ B (f p) s) :
+    leviIndex (s ∘ f) p = leviIndex s (f p) ∧
+    ∀ strict, leviTest strict (s ∘ f) p ↔ leviTest strict s (f p) := by
   obtain ⟨df,dg,m,k,l,j⟩ := d
   have fhol := (map_iff o).mp df
   have ghol := (map_iff w).mp dg
@@ -237,17 +236,27 @@ theorem theorem_2_3_8 {A B : Set (Space n)} {p : Space n}
       invFun := fderiv ℂ g (f p)
       left_inv := left
       right_inv := right }
+  obtain ⟨_,W,hw,_,smooth,_⟩ := hs.1
+  have regular : ContDiffOn ℂ ∞ f U :=
+    contDiffOn_pi.mpr fun i => complex_smooth o (of_joint o (differentiableOn_pi.mp fhol i))
+  have order : (2 : WithTop ℕ∞) ≤ ∞ := WithTop.coe_le_coe.mpr le_top
+  have hol : ContDiffAt ℂ 2 f p := (regular.contDiffAt (o.mem_nhds hp)).of_le order
+  have twice : ContDiffAt ℝ 2 s (f p) := (smooth.contDiffAt hw).of_le order
+  exact ((p071_l207 hol twice).2 D (fun _ => rfl)).2
+
+-- Theorem 2.3.8. The coordinates need agree only on the indicated
+-- neighborhoods. Both defining equations may be chosen independently.
+theorem theorem_2_3_8 {A B : Set (Space n)} {p : Space n}
+    (a : p054_l25 A) (b : p054_l25 B) (pa : p ∈ frontier A) (pb : f p ∈ frontier B)
+    (o : IsOpen U) (w : IsOpen V) (hp : p ∈ U) (d : definition_1_4_1 U V f g)
+    (image : f '' (A ∩ U) = B ∩ V) :
+    (∀ r s, oriented ∞ A p r → oriented ∞ B (f p) s → leviIndex r p = leviIndex s (f p)) ∧
+    ∀ strict, definition_2_3_5 strict A p ↔ definition_2_3_5 strict B (f p) := by
   have compare (r s) (hr : oriented ∞ A p r) (hs : oriented ∞ B (f p) s) :
       leviIndex r p = leviIndex s (f p) ∧ ∀ strict, leviTest strict r p ↔ leviTest strict s (f p) := by
-    have pulled := orientedPullback a.1 b o w ⟨df,dg,m,k,l,j⟩ hp image hs
+    have pulled := orientedPullback a.1 b o w d hp image hs
     have intrinsic := (proposition_2_3_6 hr pulled).2.2
-    obtain ⟨_,W,hw,_,smooth,_⟩ := hs.1
-    have regular : ContDiffOn ℂ ∞ f U :=
-      contDiffOn_pi.mpr fun i => complex_smooth o (of_joint o (differentiableOn_pi.mp fhol i))
-    have order : (2 : WithTop ℕ∞) ≤ ∞ := WithTop.coe_le_coe.mpr le_top
-    have hol : ContDiffAt ℂ 2 f p := (regular.contDiffAt (o.mem_nhds hp)).of_le order
-    have twice : ContDiffAt ℝ 2 s (f p) := (smooth.contDiffAt hw).of_le order
-    have chain := ((p071_l207 hol twice).2 D (fun _ => rfl)).2
+    have chain := chartLevi o w hp d hs
     exact ⟨intrinsic.1.trans chain.1,fun strict => (intrinsic.2 strict).trans (chain.2 strict)⟩
   refine ⟨fun r s hr hs => (compare r s hr hs).1,fun strict => ?_⟩
   constructor
@@ -418,6 +427,27 @@ abbrev NarasimhanConvexification := @lemma_2_3_10
 -- positive last square in the local second-order normal form.
 abbrev exercise_2_3_15 := @lemma_2_3_10
 abbrev StrongConvexifyingCoordinates := @exercise_2_3_15
+
+-- The coordinate center q can be arbitrary. In the forward direction
+-- we can even take q = p. Only the curvature at q is requested here.
+theorem exercise_2_3_16 (a : p054_l25 A) (pa : p ∈ frontier A) :
+    definition_2_3_5 false A p ↔
+      ∃ U V f g r q, IsOpen U ∧ IsOpen V ∧ q ∈ U ∧ definition_1_4_1 U V f g ∧
+        f q = p ∧ oriented ∞ (U ∩ f ⁻¹' A) q r ∧ curvature false r q := by
+  constructor
+  · intro positive
+    obtain ⟨U,V,f,g,r,o,w,hp,d,fixed,hr,bend⟩ := convexCoordinates positive
+    exact ⟨U,V,f,g,r,p,o,w,hp,d,fixed,hr,bend⟩
+  · rintro ⟨U,V,f,g,r,q,o,w,hq,d,rfl,hr,bend⟩
+    obtain ⟨s,hs⟩ := a.2 _ pa
+    have pulled := coordinateDefiner a o w hq d hs
+    have nonnegative := (exercise_2_2_4 hr pulled false).mp bend
+    refine ⟨a,s,hs,((chartLevi o w hq d hs).2 false).mp ?_⟩
+    intro v ne
+    rw [p066_l71,p068_l03]
+    exact mean_test (nonnegative _ v.property.1 ne) (nonnegative _ v.property.2 (J_ne ne))
+
+abbrev PointwiseConvexCoordinates := @exercise_2_3_16
 
 end ConvexCoordinates
 
