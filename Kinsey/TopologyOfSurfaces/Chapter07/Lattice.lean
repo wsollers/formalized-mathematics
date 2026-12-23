@@ -17,7 +17,8 @@ lemma step_inj (x : Row) (h : step x = 0) : x = 0 := by
     intro j
     rw [LinearMap.comp_apply,step,onAtom,map_sub]
     change cut (atom (j+1)) - cut (atom j) = atom j i
-    simp only [cut,onAtom,atom,Finsupp.single_apply]
+    simp only [cut,onAtom]
+    rw [atom,Finsupp.single_apply]
     split_ifs <;> omega
   have ht := LinearMap.congr_fun eq x
   rw [LinearMap.comp_apply,h,map_zero] at ht
@@ -41,11 +42,17 @@ lemma rowRead : Reads (0 : Row →ₗ[ℤ] Null) step mass := by
   have eq' : q = (LinearMap.id.smulRight (q (atom 0))).comp mass := by
     apply cells_ext
     intro i
-    simpa [mass] using eq i
+    change q (atom i) = mass (atom i) • q (atom 0)
+    rw [mass,onAtom]
+    exact (eq i).trans (one_smul ℤ _).symm
   refine ⟨fun _ => rfl,fun z => ⟨z • atom 0,rfl,by simp [mass]⟩,fun x _ => ⟨?_,?_⟩⟩
-  · intro h
-    have he : q x = 0 := by rw [eq',LinearMap.comp_apply,h,map_zero]
-    exact (Submodule.Quotient.mk_eq_zero _).mp he
+  · intro zeroMass
+    have zeroClass : q x = 0 := by
+      rw [eq']
+      change mass x • q (atom 0) = 0
+      rw [zeroMass]
+      exact zero_smul ℤ _
+    exact (Submodule.Quotient.mk_eq_zero _).mp zeroClass
   · rintro ⟨y,rfl⟩
     exact mass_step _
 
@@ -65,9 +72,9 @@ theorem exercise_7_6_cells (n : ℤ) :
       obtain ⟨t,ht⟩ := loop_surj z
       change Wrap t.val = z at ht
       have a : 0 < t.val := t.property.1.lt_of_ne (by
-        intro h; apply hz; rw [← ht,← h,p057_l18.1])
+        intro h; apply hz; rw [← ht,← h,p057_l18.1]; exact mem_singleton _)
       have b : t.val < 1 := t.property.2.lt_of_ne (by
-        intro h; apply hz; rw [← ht,h,p057_l18.2.2.2.1])
+        intro h; apply hz; rw [← ht,h,p057_l18.2.2.2.1]; exact mem_singleton _)
       exact ⟨t.val+n,⟨by linarith,by linarith⟩,(p059_l17 _ n).trans ht⟩
   · rintro x ⟨hx,hx'⟩ y ⟨hy,hy'⟩ h
     obtain ⟨k,hk⟩ := (p059_l08 x y).mp h

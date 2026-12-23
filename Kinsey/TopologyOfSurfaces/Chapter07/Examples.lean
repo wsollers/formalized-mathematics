@@ -92,7 +92,7 @@ theorem example_7_13_0 :
     exact ⟨((-a,-a-b),(d,0)),by rw [(figure_7_12 _ _ _ _).1]; simp; omega⟩
   · rintro ⟨⟨⟨p,q⟩,r,s⟩,h⟩
     rw [← h,(figure_7_12 _ _ _ _).1]
-    simp [sumFour]; ring
+    simp [sumFour]
 abbrev FourTurnsOnComponents := example_7_13_0
 
 def pinch : Pair →ₗ[ℤ] ℤ := LinearMap.snd ℤ ℤ ℤ
