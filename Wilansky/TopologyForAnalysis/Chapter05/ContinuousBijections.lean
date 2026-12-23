@@ -121,7 +121,7 @@ private theorem squeezeRows : carries rows (rows \ Ico (-5) (-4)) := by
     rw [split]
     ext x
     have := @lower x
-    simp only [mem_sdiff,mem_union,mem_Ioo,mem_Ico]
+    simp only [Set.mem_sdiff,mem_union,mem_Ioo,mem_Ico]
     grind
   rw [targetSplit,split]
   apply join (-6) (fun _ hit => by linarith [lower hit]) (fun _ hit => hit.1)
@@ -144,12 +144,7 @@ theorem backward : carries target source := by
     · intro y hit; exact ⟨2*y+7,by constructor <;> linarith [hit.1,hit.2],by ring⟩
   have negative := join (-4) (fun _ hit => below hit) (fun _ hit => by linarith [hit.1])
     (disjoint_left.mpr fun _ hit inside => hit.2 inside) squeezeRows shrink
-  have reassembled : (rows \ Ico (-5) (-4)) ∪ Ico (-5) (-4) = rows := by
-    ext x
-    simp only [mem_sdiff,mem_union]
-    have contains : x ∈ Ico (-5) (-4) → x ∈ rows := block
-    tauto
-  rw [reassembled] at negative
+  rw [Set.sdiff_union_of_subset block] at negative
   refine join (-1) ?_ (fun _ hit => by linarith [nonnegative hit])
     (disjoint_left.mpr fun _ row mark => by linarith [below row,nonnegative mark])
     negative ⟨id,fun _ _ => continuousAt_id,bijOn_id _⟩
@@ -173,7 +168,9 @@ theorem noChange : ¬ Homeomorphic source target := by
         · rintro ⟨member,positive⟩
           exact Subtype.ext (isolates.le ⟨member,y.property.resolve_left
             (fun row => by linarith [below row,show -1 < y.val from positive])⟩)
-        · rintro rfl
+        · intro atMark
+          rw [mem_singleton_iff] at atMark
+          subst y
           exact ⟨(isolates.ge rfl).1,show -1 < x.val by linarith [nonnegative mark]⟩
       rw [← identity]
       exact (opened.inter isOpen_Ioi).preimage continuous_subtype_val
@@ -197,7 +194,8 @@ theorem noChange : ¬ Homeomorphic source target := by
   have distinct : Function.Injective f := by
     intro s t same
     have pair : pt s = pt t := change.injective (Subtype.ext same)
-    exact chart.injective (Subtype.ext (congrArg Subtype.val pair))
+    have sameValue := congrArg Subtype.val pair
+    exact chart.injective (Subtype.ext sameValue)
   have lower (t : ℝ) : -3 ≤ f t := by
     have bound : -4 < f t := equal.le (show (pt t).val ∈ V from (small (chart t).property).1)
     change -4 < (change (pt t)).val at bound
@@ -207,8 +205,9 @@ theorem noChange : ¬ Homeomorphic source target := by
     · exact le_trans (by norm_num) (nonnegative mark)
   obtain ⟨t,atPoint⟩ := chart.surjective ⟨x.val,inside⟩
   have atEnd : f t = -3 := by
-    have same : pt t = x := Subtype.ext (congrArg Subtype.val atPoint)
-    unfold f; rw [same,hit]; rfl
+    have sameValue := congrArg Subtype.val atPoint
+    have same : pt t = x := Subtype.ext sameValue
+    unfold f; rw [same,hit]
   rcases p087_l47 regular distinct with increasing | decreasing
   · exact (lower (t-1)).not_gt ((increasing (show t-1 < t by linarith)).trans_eq atEnd)
   · exact (lower (t+1)).not_gt ((decreasing (show t < t+1 by linarith)).trans_eq atEnd)
