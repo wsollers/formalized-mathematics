@@ -206,12 +206,13 @@ lemma simplexFixed (V : Type) [Fintype V] [Nonempty V]
   rw [pushWord c u]
   apply p160_l02
   intro nd
-  have all : (u.map c).toFinset = Finset.univ :=
+  have allColors : (u.map c).toFinset = Finset.univ :=
     (Finset.card_eq_iff_eq_univ _).mp (by
-      rw [List.toFinset_card_of_nodup nd,List.length_map,hu,len])
+      rw [List.toFinset_card_of_nodup nd,List.length_map]
+      exact hu.trans len)
   have lt (i : V) (_ : i ∈ Finset.univ) : (f x).val i < x.val i := by
     obtain ⟨v,hv,rfl⟩ := List.mem_map.mp (List.mem_toFinset.mp
-      (show i ∈ (u.map c).toFinset by rw [all]; simp))
+      (show i ∈ (u.map c).toFinset by rw [allColors]; simp))
     exact hc v (hx hv)
   have h := Finset.sum_lt_sum_of_nonempty Finset.univ_nonempty lt
   rw [(f x).property.2,x.property.2] at h
