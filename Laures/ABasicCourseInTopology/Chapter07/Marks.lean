@@ -81,6 +81,7 @@ lemma retract_square (F : C ⥤ E) (L : ∀ x, Leg (Q ∘ F.obj) x) (K : ∀ y, 
     (F.map ((L x).arrow ≫ f ≫ inv (L y).arrow))
   rw [h x,h y]
   simp [forward]
+  rfl
 end
 
 variable {X : Type u} [TopologicalSpace X] (A : Set X) {U V : Set X}
@@ -148,6 +149,7 @@ theorem corollary_7_2_5 (o : TwoOpen U V) (hu : Hits A U) (hv : Hits A V)
     · rename_i h
       unfold W
       erw [connectors_fixed A hw ⟨⟨x.as.val,x.as.property,h⟩⟩ a,forward_stay]
+      rfl
     exact connectors_fixed A hu x a
   have fr (x : PathGroupoid ↥V) (a : over A V x) : R x = stay x a := by
     unfold R
@@ -155,14 +157,17 @@ theorem corollary_7_2_5 (o : TwoOpen U V) (hu : Hits A U) (hv : Hits A V)
     · rename_i h
       unfold W
       erw [connectors_fixed A hw ⟨⟨x.as.val,h,x.as.property⟩⟩ a,forward_stay]
+      rfl
     exact connectors_fixed A hv x a
   have fb (x : PathGroupoid X) (a : mark A x) : B x = stay x a := by
     unfold B
     split
     · rename_i inside
       erw [fl ⟨⟨x.as,inside⟩⟩ a,forward_stay]
+      rfl
     · rename_i outside
       erw [fr ⟨⟨x.as,(o.mem x.as).resolve_left outside⟩⟩ a,forward_stay]
+      rfl
   exact p150_l06 (p146_l24 o) (marks_commute A (U := U) (V := V))
     (retractTo W) (retractTo L) (retractTo R) (retractTo B)
     (forget _) (forget _) (forget _)

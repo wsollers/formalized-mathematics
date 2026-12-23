@@ -13,16 +13,18 @@ def incl : C(Band,Bundle) :=
 
 lemma incl_inj : Function.Injective incl := by
   intro x y e
-  have h := congrArg Subtype.val e
-  exact Subtype.ext (Prod.ext (congrArg Prod.fst h)
-    (Subtype.ext (euclid.injective (congrArg Prod.snd h))))
+  have sameLine : x.val.1 = y.val.1 := congrArg (fun point : Bundle => point.val.1) e
+  have sameVector : euclid x.val.2.val = euclid y.val.2.val :=
+    congrArg (fun point : Bundle => point.val.2) e
+  exact Subtype.ext (Prod.ext sameLine (Subtype.ext (euclid.injective sameVector)))
 
 abbrev J := ↥(Metric.closedBall (0 : ℝ) 1)
 
 def toBand (z : S × J) : Band :=
   ⟨(sphereLine 1 z.1,⟨euclid.symm (z.2.val • z.1.val),by
-    simpa [Metric.mem_closedBall,norm_smul,show ‖z.1.val‖ = 1 from z.1.property]
-      using z.2.property⟩),by
+    rw [mem_closedBall_zero_iff,euclid.symm.norm_map,norm_smul,
+      show ‖z.1.val‖ = 1 from z.1.property,mul_one]
+    exact mem_closedBall_zero_iff.mp z.2.property⟩),by
     change euclid (euclid.symm (z.2.val • z.1.val)) ∈ (sphereLine 1 z.1).submodule
     rw [euclid.apply_symm_apply]
     exact (B (z.1,z.2.val)).property⟩
@@ -35,9 +37,11 @@ lemma band_onto : Function.Surjective toBand := by
   obtain ⟨⟨u,t⟩,h⟩ := quotientB.surjective (incl x)
   have k : t • u.val = euclid x.val.2.val := congrArg (fun z : Bundle => z.val.2) h
   have ht : t ∈ Metric.closedBall (0 : ℝ) 1 := by
-    have m : ‖euclid x.val.2.val‖ ≤ 1 := by simpa using x.val.2.property
+    have m : ‖euclid x.val.2.val‖ ≤ 1 := by
+      rw [euclid.norm_map]
+      exact mem_closedBall_zero_iff.mp x.val.2.property
     rw [← k,norm_smul,show ‖u.val‖ = 1 from u.property,mul_one] at m
-    simpa using m
+    exact mem_closedBall_zero_iff.mpr m
   exact ⟨(u,⟨t,ht⟩),incl_inj ((incl_toBand _).trans h)⟩
 
 def band : C(Band,Lines) :=
@@ -61,6 +65,7 @@ lemma seam : band ∘ stripBoundary = fill ∘ boundaryIn := by
 
 lemma fill_inj : Function.Injective fill := by
   intro x y h
+  change encode (euclid x.val) 1 (by simp) = encode (euclid y.val) 1 (by simp) at h
   obtain ⟨a,l,r⟩ := equal.mp h
   rw [mul_one] at r
   rw [r,one_smul] at l
@@ -70,13 +75,18 @@ lemma common {x : Band} {y : PlaneDisk} (h : band x = fill y) :
     pushLeft stripBoundary boundaryIn x = pushRight stripBoundary boundaryIn y := by
   obtain ⟨z,rfl⟩ := band_onto x
   rw [band_apply] at h
+  change encode z.1.val z.2.val (fun equality => nz z.1 (congrArg Prod.fst equality)) =
+    encode (euclid y.val) 1 (by simp) at h
   obtain ⟨a,l,r⟩ := equal.mp h
-  have m : ‖a‖ ≤ 1 := by rw [mul_one] at r; simpa [r] using z.2.property
-  have n : ‖y.val‖ ≤ 1 := by simpa using y.property
+  have m : ‖a‖ ≤ 1 := by
+    rw [mul_one] at r
+    rw [r]
+    exact mem_closedBall_zero_iff.mp z.2.property
+  have n : ‖y.val‖ ≤ 1 := mem_closedBall_zero_iff.mp y.property
   have k := congrArg norm l
   rw [norm_smul,euclid.norm_map,show ‖z.1.val‖ = 1 from z.1.property] at k
   have b : ‖y.val‖ = 1 := le_antisymm n (by nlinarith [norm_nonneg y.val])
-  let p : Circle := ⟨y.val,by simpa [Metric.mem_sphere] using b⟩
+  let p : Circle := ⟨y.val,mem_sphere_zero_iff_norm.mpr b⟩
   have e : toBand z = stripBoundary p :=
     incl_inj (chart.injective (Subtype.ext
       ((band_apply z).trans (h.trans (congrFun seam p).symm))))
@@ -102,18 +112,22 @@ lemma surjective : Function.Surjective glued := by
   intro l
   by_cases h : l = hole
   · exact ⟨pushRight stripBoundary boundaryIn ⟨0,by simp⟩,by
-      change encode (euclid 0) 1 _ = l
-      rw [map_zero,h]; rfl⟩
+      rw [h]
+      change encode (euclid 0) 1 (by simp) = encode 0 1 (by simp)
+      exact equal.mpr ⟨1,by rw [one_smul,map_zero],one_mul _⟩⟩
   obtain ⟨⟨u,t⟩,e⟩ := quotientP.surjective ⟨l,h⟩
   have k : (P (u,t)).val = l := congrArg Subtype.val e
   by_cases ht : ‖t‖ ≤ 1
-  · exact ⟨pushLeft stripBoundary boundaryIn (toBand (u,⟨t,by simpa using ht⟩)),
+  · exact ⟨pushLeft stripBoundary boundaryIn (toBand (u,⟨t,mem_closedBall_zero_iff.mpr ht⟩)),
       (band_apply _).trans k⟩
   have hp : 1 < ‖t‖ := not_le.mp ht
   let y : PlaneDisk := ⟨euclid.symm (t⁻¹ • u.val),by
-    simpa [Metric.mem_closedBall,norm_smul,show ‖u.val‖ = 1 from u.property] using
-      inv_le_one_of_one_le₀ hp.le⟩
+    rw [mem_closedBall_zero_iff,euclid.symm.norm_map,norm_smul,
+      show ‖u.val‖ = 1 from u.property,mul_one,norm_inv]
+    exact inv_le_one_of_one_le₀ hp.le⟩
   refine ⟨pushRight stripBoundary boundaryIn y,Eq.trans ?_ k⟩
+  change encode (euclid y.val) 1 (by simp) =
+    encode u.val t (fun equality => nz u (congrArg Prod.fst equality))
   exact equal.mpr ⟨t⁻¹,(euclid.apply_symm_apply _).symm,
     inv_mul_cancel₀ (norm_pos_iff.mp (zero_lt_one.trans hp))⟩
 
