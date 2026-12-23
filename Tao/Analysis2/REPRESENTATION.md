@@ -277,3 +277,33 @@ supplied exercises the square and reciprocal counterexamples use
 The bridge to uniform continuity on the line uses the metric uniform
 criterion. On the reciprocal’s open domain we halve the radius to
 convert the weak input bound of the first volume to a strict one.
+
+## §2.4 Connectedness
+
+The printed definition uses two nonempty relatively open parts. The
+ambient test `connectedTest` follows by passing through the induced
+topology. A cover by two open sets meeting the subset cannot separate
+it, so their intersection must meet it as well. This permits direct use
+of open preimages for Theorem 2.4.6. Empty spaces satisfy neither
+connectedness nor disconnectedness under the author’s convention.
+
+The proof of Theorem 2.4.5 separates at a missing real point in one
+direction. Conversely it takes the supremum of the part of [x,y] in
+the first open set. Membership of the supremum in that side allows a
+larger point unless we have reached y. On the other side, an open
+neighborhood contains a point of the first part by the supremum
+property. The interval classification uses exactly the four extended
+real intervals of [Analysis I Definition 9.1.1](../Analysis1/Chapter09/Closure.lean)
+and handles unbounded sets by taking infimum and supremum in EReal.
+
+The supplied proofs of Exercises 2.4.1–10 include the converse
+questions. For 2.4.7 the text states the converse fails without giving
+a construction. Take the graph of sin(1/x) for x positive and add only
+the origin. This preserves connectedness since the origin is in the
+closure. A path from the origin to the graph at x = 1 would have a
+compact and hence closed image. Its first coordinate takes every
+intermediate value, forcing the missing limit point (0,1) into that
+image. For 2.4.8 the punctured line has connected closure. For 2.4.9
+each component is the union of connected sets containing a fixed
+point. Its closure is connected and thus lies in that same component.
+Exercise 2.4.10 includes the exact endpoint formula of Corollary 9.7.4.
