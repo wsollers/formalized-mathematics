@@ -49,9 +49,8 @@ private lemma retractLetter {X : Type} [TopologicalSpace X] (x : X)
     exact congrArg Path.Homotopic.Quotient.mk (Path.ext (funext fun t => h (p t)))
   let e := exercise_7_1_111 1
   refine ⟨F (e (Multiplicative.ofAdd 1)),fun eq => ?_⟩
-  have zero : F (e (Multiplicative.ofAdd 0)) = 1 := by
-    change F (e 1) = 1
-    rw [map_one,map_one]
+  have zero : F (e (Multiplicative.ofAdd 0)) = 1 :=
+    (congrArg F (map_one e)).trans F.map_one
   have k := e.injective (left.injective (eq.trans zero.symm))
   exact one_ne_zero (Multiplicative.ofAdd.injective k)
 

@@ -15,7 +15,8 @@ abbrev offOrigin (n : ℕ) := {y : ↥(Disk n) // 0 < ‖y.val‖}
 def onRim (a : Rim n) : offOrigin n :=
   ⟨rimIn n a,show 0 < ‖a.val‖ by rw [rim_norm.mp a.property]; norm_num⟩
 def old : C(X,↥(exterior f)) :=
-  ⟨fun x => ⟨pushLeft f (rimIn n) x,zero_lt_one⟩,(pushLeft _ _).continuous.subtype_mk _⟩
+  ⟨fun x => ⟨pushLeft f (rimIn n) x,(zero_lt_one : (0 : ℝ) < 1)⟩,
+    (pushLeft f (rimIn n)).continuous.subtype_mk _⟩
 def along : C(offOrigin n,↥(exterior f)) :=
   ⟨fun y => ⟨pushRight f (rimIn n) y.val,y.property⟩,
     ((pushRight _ _).continuous.comp continuous_subtype_val).subtype_mk _⟩
@@ -25,20 +26,29 @@ private theorem exteriorDesc (u : Rim n) (p : C(X,T)) (q : C(offOrigin n,T))
     ∃ r : C(↥(exterior f),T), (∀ x, r (old f x) = p x) ∧ (∀ y, r (along f y) = q y) := by
   classical
   let d : ↥(Disk n) → T := fun y => if h : 0 < ‖y.val‖ then q ⟨y,h⟩ else p (f u)
+  have onPunctured (v : offOrigin n) : d v.val = q v := by
+    unfold d
+    rw [dif_pos v.property]
   let R : AttachCell f → T := Quot.lift (Sum.elim p d) (by
     intro _ _ h
     cases h with
-    | glue a => exact (seam a).trans (dif_pos (onRim a).property).symm)
+    | glue a => exact (seam a).trans (onPunctured (onRim a)).symm)
   have c : ContinuousOn R (exterior f) := by
     apply (isQuotientMap_quot_mk.continuousOn_isOpen_iff (p152_l15 f).left).mpr
     rintro (x|y) h
-    · exact (IsOpenEmbedding.inl.continuousAt_iff.mp (p.continuous.continuousAt)).continuousWithinAt
+    · apply ContinuousAt.continuousWithinAt
+      change ContinuousAt (Sum.elim p d) (Sum.inl x)
+      apply IsOpenEmbedding.inl.continuousAt_iff.mp
+      exact p.continuous.continuousAt
     have e : IsOpen {y : ↥(Disk n) | 0 < ‖y.val‖} := isOpen_lt continuous_const continuous_subtype_val.norm
     have k : ContinuousOn d {y : ↥(Disk n) | 0 < ‖y.val‖} := by
       rw [continuousOn_iff_continuous_restrict]
-      exact q.continuous.congr fun v => (dif_pos v.property).symm
-    exact (IsOpenEmbedding.inr.continuousAt_iff.mp (k.continuousAt (e.mem_nhds h))).continuousWithinAt
-  exact ⟨⟨_,c.restrict⟩,fun _ => rfl,fun y => dif_pos y.property⟩
+      exact q.continuous.congr fun v => (onPunctured v).symm
+    apply ContinuousAt.continuousWithinAt
+    change ContinuousAt (Sum.elim p d) (Sum.inr y)
+    apply IsOpenEmbedding.inr.continuousAt_iff.mp
+    exact k.continuousAt (e.mem_nhds h)
+  exact ⟨⟨_,c.restrict⟩,fun _ => rfl,onPunctured⟩
 
 private def project (n : ℕ) : C(offOrigin n,↥(Rim n)) :=
   ⟨fun y => ⟨normalize y.val.val,rim_norm.mpr (norm_normalize (norm_pos_iff.mp y.property))⟩,
@@ -137,7 +147,7 @@ theorem figure_7_10 (u : Rim n) :
           Subtype.ext (Subtype.ext (by change (1-(1:I).val) • normalize y.val.val +
             (1:I).val • y.val.val = y.val.val; simp))
         simp only [q,ContinuousMap.coe_mk,ContinuousMap.comp_apply,z0,z1,and_true]
-        exact Subtype.ext (figure_2_9 f _).symm
+        exact Subtype.ext (figure_2_9 f (project n y)).symm
   exact ⟨{ toFun := old f, invFun := r, left_inv := sameMap l,
            right_inv := ⟨⟨⟨fun z => H z.2 z.1,H.uncurry.continuous.comp continuous_swap⟩,
              fun z => (ends z).1,fun z => (ends z).2⟩⟩ },rfl⟩
@@ -197,17 +207,16 @@ theorem p153_l10 {X : Type} [TopologicalSpace X] (c : PairwiseJoined X) {m : ℕ
   let i := FundamentalGroup.map (into (exterior f)) u
   let j := FundamentalGroup.map (into (interiorCell f)) v
   have h : Function.Bijective i := by
-    obtain ⟨d,⟨l,_⟩,_⟩ := P.desc (MonoidHom.id _) 1 (by
-      ext w; rw [Subsingleton.elim w 1]; simp)
+    obtain ⟨d,⟨l,_⟩,_⟩ := P.desc (MonoidHom.id _) 1 (Subsingleton.elim _ _)
     have r : i.comp d = MonoidHom.id _ := P.ext
       (by rw [MonoidHom.comp_assoc,l]; rfl)
-      (MonoidHom.ext fun y => by rw [Subsingleton.elim y 1]; simp)
+      (Subsingleton.elim _ _)
     exact ⟨Function.LeftInverse.injective (DFunLike.congr_fun l),
       Function.RightInverse.surjective (DFunLike.congr_fun r)⟩
   obtain ⟨e,he⟩ := figure_7_10 f (Classical.arbitrary _)
   obtain ⟨H⟩ := e.right_inv
   have a : Joined u (e x) := (show Joined (e (e.invFun u)) u from ⟨H.evalAt u⟩).symm.trans
-    ((c (e.invFun u) x).map e.toFun.continuous)
+    ⟨(c (e.invFun u) x).somePath.map e.toFun.continuous⟩
   have b := moveIso (into (exterior f)) a h
   have t : Function.Bijective (FundamentalGroup.map ((into (exterior f)).comp e.toFun) x) := by
     have E : ⇑(FundamentalGroup.map ((into (exterior f)).comp e.toFun) x) =
@@ -231,7 +240,7 @@ theorem exercise_7_3_123_finite (m : ℕ) (hm : 2 ≤ m) (x : RealProjective m) 
     intro a b
     obtain ⟨u,rfl⟩ := (example_2_4_12 m).2.surjective a
     obtain ⟨v,rfl⟩ := (example_2_4_12 m).2.surjective b
-    exact (PathConnectedSpace.joined u v).map (example_2_4_12 m).2.continuous
+    exact ⟨(PathConnectedSpace.somePath u v).map (example_2_4_12 m).2.continuous⟩
   let i := pushLeft (rimLines m) (rimIn (m+1))
   refine ⟨e,h,?_⟩
   have E : ⇑(FundamentalGroup.map ((toContinuousMap e).comp i) x) =
