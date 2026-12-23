@@ -73,8 +73,10 @@ theorem problem_7_3_205_modulo {A : Set ℝ} (represents : RepresentsRationalCos
     ⟨left.1, (integer : ℚ) - r + q, by push_cast; linarith⟩
   have sameShift : Int.fract (r : ℝ) = Int.fract (q : ℝ) :=
     Int.fract_eq_fract.2 ⟨integer, by linarith⟩
-  rw [Int.fract_eq_self.2 (show (r : ℝ) ∈ Ico (0 : ℝ) 1 by exact_mod_cast inR),
-    Int.fract_eq_self.2 (show (q : ℝ) ∈ Ico (0 : ℝ) 1 by exact_mod_cast inQ)] at sameShift
+  have unchanged (shift : ℚ) (bounds : shift ∈ Ico (0 : ℚ) 1) :
+      Int.fract (shift : ℝ) = shift :=
+    Int.fract_eq_self.2 ⟨by exact_mod_cast bounds.1, by exact_mod_cast bounds.2⟩
+  rw [unchanged r inR, unchanged q inQ] at sameShift
   exact different (by exact_mod_cast sameShift.symm)
 abbrev DisjointModuloOneRationalTranslations := @problem_7_3_205_modulo
 
@@ -84,8 +86,8 @@ theorem problem_7_3_205_measure_counterexample :
     intro x
     obtain ⟨q, _, upper⟩ := exists_rat_btwn (show x - 2 < x - 1 by linarith)
     exact ⟨x - q, show 1 < x - q by linarith, q, by ring⟩)
-  exact ⟨A, represents, eq_empty_iff_forall_notMem.2 fun _ pair =>
-    (show 1 < _ from high pair.1).not_ge pair.2.2⟩
+  exact ⟨A, represents, eq_empty_iff_forall_notMem.2 fun x pair =>
+    (show 1 < x from high pair.1).not_ge pair.2.2⟩
 abbrev TransversalAvoidingUnitInterval := problem_7_3_205_measure_counterexample
 
 theorem problem_7_3_205_measure_corrected {A : Set ℝ} (represents : RepresentsRationalCosets A) :
@@ -106,14 +108,17 @@ theorem problem_7_3_205_measure_corrected {A : Set ℝ} (represents : Represents
     exact (NeZero.ne (volume (univ : Set ℝ))) zero
   obtain ⟨core, subset, borel, agrees⟩ := measurable.exists_measurable_subset_ae_eq
   have corePositive : 0 < volume core := by rwa [measure_congr agrees]
-  have near := Measure.sub_mem_nhds_zero_of_haar_pos volume core borel corePositive
+  have near : core - core ∈ 𝓝 (0 : ℝ) :=
+    Measure.sub_mem_nhds_zero_of_addHaar_pos volume core borel corePositive
   obtain ⟨radius, strictlyPositive, inside⟩ := Metric.mem_nhds_iff.1 near
   obtain ⟨q, nonzero, small⟩ := exists_rat_btwn strictlyPositive
   have difference : (q : ℝ) ∈ core - core := inside (by
     simpa [Metric.mem_ball, Real.dist_eq, abs_of_pos nonzero] using small)
-  obtain ⟨x, left, y, right, equal⟩ := difference
+  obtain ⟨x, left, y, right, equal⟩ := Set.mem_sub.mp difference
   have apart := problem_7_3_205_b represents (q := q) (by exact_mod_cast nonzero.ne')
-  exact disjoint_left.1 apart ⟨y, subset right, by linarith⟩ (subset left)
+  have translated : x ∈ (fun z : ℝ => z + q) '' A :=
+    ⟨y, subset right, (sub_eq_iff_eq_add'.mp equal).symm⟩
+  exact disjoint_left.1 apart translated (subset left)
 abbrev TransversalNotMeasurable := @problem_7_3_205_measure_corrected
 
 end Wilansky.TopologyForAnalysis.Chapter07
