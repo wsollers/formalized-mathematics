@@ -66,6 +66,7 @@ abbrev OddPlaneFieldHasZero := corollary_10_9
 theorem p212_l06 (f : Globe → ℂ) (h : Continuous f) :
     definition_10_7 opposite Neg.neg (fun x => f x - f (opposite x)) := by
   refine ⟨h.sub (h.comp anti_cont),fun x => ?_⟩
+  change f (opposite x) - f (opposite (opposite x)) = -(f x - f (opposite x))
   rw [show opposite (opposite x) = x from anti_twice x,neg_sub]
 abbrev OddAntipodalDifference := p212_l06
 
