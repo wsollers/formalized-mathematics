@@ -3,3 +3,4 @@ import Zorich.MathematicalAnalysis2.Chapter09.Coordinates
 import Zorich.MathematicalAnalysis2.Chapter09.FunctionMetrics
 import Zorich.MathematicalAnalysis2.Chapter09.Balls
 import Zorich.MathematicalAnalysis2.Chapter09.Subspaces
+import Zorich.MathematicalAnalysis2.Chapter09.Products

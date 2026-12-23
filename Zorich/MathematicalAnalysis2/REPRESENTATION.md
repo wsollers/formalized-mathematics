@@ -129,3 +129,15 @@ the constant one with the function (t−a)/(b−a). Both have uniform
 distance one from zero. The difference of their p-th powers is
 nonnegative and strictly positive at a. Volume I §6.2 Exercise 1(a)
 makes the difference of their integrals strictly positive.
+
+### Direct products (§9.1.4)
+
+The displayed formulas at PDF 25:5–15 use ordered pairs. The sum
+has an unmatched parenthesis on the left. In the maximum formula
+the scan gives d₁(x₁,x₂′), which cannot be formed for arbitrary
+factor types. With both factors real the printed expression gives
+the point (0,1) distance one from itself. The correction compares
+x₁ with x₁′. The supplied proofs establish the three sets of metric
+axioms separately. The square-root formula uses the planar triangle
+inequality from Volume I §7.1. Example 16 gives explicit bijections
+and verifies the Euclidean distance for both products.
