@@ -39,7 +39,8 @@ lemma mesh_le {r : ℝ} (hr : 0 ≤ r)
   apply csSup_le (insert_nonempty _ _)
   rintro _ (rfl|⟨⟨s,x,rfl⟩,rfl⟩)
   · exact hr
-  rw [SimplexDiameter,definition_8_9_a,convexHull_diam]
+  change Metric.diam (convexHull ℝ (p '' (K.active x : Set K.V))) ≤ r
+  rw [convexHull_diam]
   apply Metric.diam_le_of_forall_dist_le hr
   rintro _ ⟨i,hi,rfl⟩ _ ⟨j,hj,rfl⟩
   exact h x i hi j hj
@@ -100,7 +101,9 @@ lemma nextDim {n : ℕ} (h : K.dimLE n) : K.sd.dimLE n := by
   apply Finset.card_le_card_of_injOn (fun s : K.Tile => s.val.card - 1)
   · intro s hs
     have a := (Finset.card_le_card (oldFace (K := K) (x := x) (s := s) hs)).trans (h x)
-    exact Finset.mem_range.mpr (by omega)
+    apply Finset.mem_range.mpr
+    change s.val.card - 1 < n+1
+    omega
   · intro s hs t ht he
     have a := Finset.card_pos.mpr (tile_live (K := K) s)
     have b := Finset.card_pos.mpr (tile_live (K := K) t)
@@ -124,7 +127,10 @@ lemma nestedBound {n : ℕ} (h : K.dimLE n) {x : X} {s t : K.Tile}
     let y := K.sd.support.vertex s
     have eq : K.active y = s.val := by
       have hy : K.sd.active y = {s} := (K.sd.singleton s).choose_spec
-      refine Finset.Subset.antisymm ?_ (oldFace (K := K) (x := y) (s := s) (by simp [hy]))
+      have activeAtVertex : s ∈ K.sd.active y := by
+        rw [hy]
+        exact Finset.mem_singleton_self s
+      refine Finset.Subset.antisymm ?_ (oldFace (K := K) (x := y) (s := s) activeAtVertex)
       intro j hj
       obtain ⟨r,hr,he,hc⟩ := reaches ((K.mem_active _ _).mp hj)
       have hr' : r ∈ K.sd.active y := (in_sd _ _).mpr ((gap_pos _ _).mpr (by rwa [he]))
@@ -148,7 +154,7 @@ lemma nestedBound {n : ℕ} (h : K.dimLE n) {x : X} {s t : K.Tile}
   have sum (r : K.Tile) : ∑ i ∈ r.val, f i =
       (r.val.card : ℝ) • (center p r - center p s) := by
     rw [smul_sub,center_sum]
-    simp [f,Finset.sum_sub_distrib]
+    simp only [f,Finset.sum_sub_distrib,Finset.sum_const,Nat.cast_smul_eq_nsmul]
   have eq : ∑ i ∈ t.val \ s.val, f i = (t.val.card : ℝ) • (center p t - center p s) := by
     rw [Finset.sum_sdiff_eq_sub sub,sum t,sum s,sub_self,smul_zero,sub_zero]
   have q : ((t.val \ s.val).card : ℝ) ≤ (t.val.card : ℝ) * ratio n := by

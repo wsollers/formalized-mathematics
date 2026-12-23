@@ -82,13 +82,23 @@ lemma flagFits {s : Set K.V} {t : Set K.Tile} (hs : Fits K.support s)
   obtain ⟨y,hy⟩ := K.realizeFlag x t.toFinset (by simpa using hn)
     (fun r hr _ hv => hx (h.1 ⟨r,by simpa using hr,hv⟩))
     (fun r hr u hu => h.2 r (by simpa using hr) u (by simpa using hu))
-  exact ⟨y,by change t ⊆ ↑(K.sd.active y); simp [hy]⟩
+  refine ⟨y,?_⟩
+  intro r hr
+  change r ∈ K.sd.active y
+  rw [hy]
+  exact Set.mem_toFinset.mpr hr
 
 def flags (K : Frame X) : Carrier K.support K.sd.support where
   holds := K.FlagUnder
   mono h a := ⟨a.1.trans h,a.2⟩
   valid := flagFits
-  base := by intro s _; simp [FlagUnder,underlying]
+  base := by
+    intro s _
+    constructor
+    · rintro v ⟨r,hr,_⟩
+      exact False.elim hr
+    · intro r hr
+      exact False.elim hr
   apex := by
     rintro s ⟨x,hx⟩ hn
     obtain ⟨y,hy⟩ := K.support.lower x s hx hn
