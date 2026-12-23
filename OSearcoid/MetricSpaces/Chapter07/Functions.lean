@@ -61,7 +61,7 @@ omit [Nonempty X] in
 theorem boundedIffInfinity {E : Type*} [NormedAddCommGroup E] (f : X → E) :
     BoundedFunction f ↔ Memℓp f ∞ := by
   rw [BoundedFunction, definition_7_4_1, isBounded_iff_forall_norm_le, memℓp_infty_iff]
-  simp only [BddAbove, mem_upperBounds, forall_mem_range]
+  simp only [bddAbove_def, forall_mem_range]
 
 def example_7_4_3_algebra (X 𝕜 : Type*) [NormedField 𝕜] : Subalgebra 𝕜 (X → 𝕜) where
   carrier := {f | BoundedFunction f}

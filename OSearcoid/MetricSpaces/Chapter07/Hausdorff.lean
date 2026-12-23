@@ -35,8 +35,9 @@ theorem gapBounds (A B : definition_7_3_1 X) :
   letI : Nonempty A.val := A.property.1.to_subtype
   have upper (x : A.val) : infDist x.val B.val ≤ gap A B :=
     infDist_le_hausdorffDist_of_mem x.property (finiteGap A B)
-  refine ⟨fun x hx => le_ciSup ?_ (⟨x, hx⟩ : A.val), ciSup_le upper⟩
-  exact ⟨gap A B, by rintro _ ⟨x, rfl⟩; exact upper x⟩
+  have bounded : BddAbove (range fun x : A.val => infDist x.val B.val) :=
+    ⟨gap A B, by rintro _ ⟨x, rfl⟩; exact upper x⟩
+  exact ⟨fun x hx => le_ciSup bounded ⟨x, hx⟩, ciSup_le upper⟩
 
 theorem p123_l09 (A B : definition_7_3_1 X) :
     dist A B = max (directedGap B A) (directedGap A B) := by
@@ -78,7 +79,7 @@ theorem example_7_3_2_distance (z : ℂ) :
     have unit : ‖w‖ = 1 := by
       simp [w, norm_smul, abs_of_pos positive, positive.ne']
     apply (infDist_le_dist_of_mem (show w ∈ disk 1 by simp [disk, unit])).trans
-    rw [dist_eq_norm, show z - w = (1 - ‖z‖⁻¹) • z by rw [sub_smul, one_smul]; rfl,
+    rw [dist_eq_norm, show z - w = (1 - ‖z‖⁻¹) • z by rw [sub_smul, one_smul],
       norm_smul, Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr
         (inv_le_one_of_one_le₀ large.le)), sub_mul, one_mul, inv_mul_cancel₀ positive.ne']
   intro y member

@@ -25,7 +25,7 @@ theorem p300_l73 (n : ℕ) :
 abbrev InverseDistanceFromOneToReciprocal := p300_l73
 
 theorem exercise_7_4_counts : boundedFor inversion (range countsOnRay) := by
-  letI := inversion
+  letI := inversion.toPseudoMetricSpace
   exact isBounded_ball.subset (show range countsOnRay ⊆ ball (countsOnRay 0) 1 by
     rintro _ ⟨n, rfl⟩
     rw [mem_ball, dist_comm]
@@ -51,7 +51,7 @@ theorem example_7_1_4 :
     rintro _ ⟨m, rfl⟩
     apply iSup₂_le
     rintro _ ⟨n, rfl⟩
-    have bound : dist (countsOnRay m) (countsOnRay n) ≤ 1 := by
+    have bound : inversion.dist (countsOnRay m) (countsOnRay n) ≤ 1 := by
       change |((m : ℝ)+1)⁻¹ - ((n : ℝ)+1)⁻¹| ≤ 1
       rw [← one_div, ← one_div, abs_le]
       change -1 ≤ reciprocal m - reciprocal n ∧ reciprocal m - reciprocal n ≤ 1
@@ -74,10 +74,10 @@ theorem p300_l67 : IsBounded shortRay ∧ ¬ boundedFor inversion shortRay := by
     rw [Real.dist_eq, abs_le]
     change x.val < 1 at hx
     change y.val < 1 at hy
-    constructor <;> linarith [x.property, y.property]
+    constructor <;> linarith [mem_Ioi.mp x.property, mem_Ioi.mp y.property]
   intro bound
   apply exercise_7_4_inverses
-  letI := inversion
+  letI := inversion.toPseudoMetricSpace.toBornology
   have enlarged : IsBounded (insert (inversesOnRay 0) shortRay) :=
     (show IsBounded shortRay from bound).insert _
   apply enlarged.subset
