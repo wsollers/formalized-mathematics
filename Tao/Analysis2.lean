@@ -14,3 +14,6 @@ import Tao.Analysis2.Chapter02.UniformArithmetic
 import Tao.Analysis2.Chapter02.Paths
 import Tao.Analysis2.Chapter02.CompatibleMetrics
 import Tao.Analysis2.Chapter02.Hausdorff
+import Tao.Analysis2.Chapter02.OrderTopology
+import Tao.Analysis2.Chapter02.SequentialTests
+import Tao.Analysis2.Chapter02.TopologicalConnectedness

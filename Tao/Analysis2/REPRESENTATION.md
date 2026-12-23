@@ -341,3 +341,37 @@ fails Hausdorff separation precisely when it has two distinct points.
 Both literal exceptions and exact corrected criteria are recorded.
 The direct two-ball and common-tail arguments prove Hausdorff
 separation for metric spaces and uniqueness of limits.
+
+## §2.5 Supplied exercise proofs
+
+The order topology uses exactly the interval, one-sided ray and
+whole-space alternatives. At a least or greatest element the proof
+uses a ray, and when an ordered pair has no point strictly between
+its members the separating rays are cut at the two members themselves.
+The infinite-limit tests use the lower and upper limits in EReal.
+
+For Exercises 2.5.6 and 2.5.7 the topologies are constructed directly
+from the ideal of finite or countable subsets. In the cofinite case
+one open set leaves finitely many points to cover. A countable family
+of neighborhoods cannot isolate a point, whereas metric balls of
+reciprocal radius would. In the cocountable case, take an infinite
+sequence of distinct points and use a cover whose members each cover
+only one of these points.
+
+Exercise 2.5.8 adapts the finite subcover contradiction from Exercise
+1.5.11 and extracts a subsequence in successive finite intersections
+of base neighborhoods. In the cocountable topology a convergent
+sequence must be eventually constant. Remove its countable range
+except for the proposed limit to see this. It supplies both requested
+failures in Exercises 2.5.9 and 2.5.15, including the pointwise failure
+of the converse at every point for the identity into a discrete target.
+
+Exercise 2.5.10 uses neighborhoods and complements. For 2.5.12–13
+separate an exterior point from a compact set by finitely many pairs
+of neighborhoods. The remaining claims follow from covers by
+complements, extending covers by a complement, or combining finite
+subcovers. In 2.5.16 the real image has a finite subcover by bounded
+intervals and is closed by Hausdorff separation. Its supremum lies
+in its closure, so it is attained. Apply this to the negative function
+for the minimum. The connected image and intermediate value arguments
+also extend to topological domains.
