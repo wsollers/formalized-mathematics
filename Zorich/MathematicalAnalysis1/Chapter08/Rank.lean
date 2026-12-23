@@ -498,7 +498,7 @@ theorem proposition_8_6_1_b {G : Set (Point m)} {x : Point m} {f : Point m → P
 abbrev FunctionalDependenceByRank := @proposition_8_6_1_b
 
 -- 529:46-55 An elementary diffeomorphism leaves all but a nominated coordinate unchanged.
-def definition_8_6_3 (p : ℕ) (A B : Set (Point m)) (g h : Point m → Point m) (j : Fin m) :=
+def definition_8_6_3 (p : ℕ∞ω) (A B : Set (Point m)) (g h : Point m → Point m) (j : Fin m) :=
   definition_8_6_1 p A B g h ∧ ∀ x ∈ A, ∀ i, i≠j → g x i = x i
 
 -- 530:7-101 A fixed tail contributes the identity block and leaves the active determinant unchanged.
@@ -512,6 +512,298 @@ theorem p530_l102 (x y : ℝ) : (Matrix.det !![(0:ℝ),1;1,0] ≠ 0) ∧
 theorem p531_l04 (f g i : Point m → Point m) (A B : Set (Point m)) (j : Fin m) (s : LeftInvOn i g A) (t : LeftInvOn g i B)
     (h : ∀ x ∈ B, ∀ k, k ≠ j → f (i x) k=g (i x) k) : EqOn ((f ∘ i) ∘ g) f A ∧ ∀ y ∈ B, ∀ k, k≠j → (f ∘ i) y k=y k :=
   ⟨fun x hx => congrArg f (s hx),fun y hy k hk => (h y hy k hk).trans (congrArg (fun v => v k) (t hy))⟩
+
+-- A finite composition, including the empty composition. Each step is
+-- defined on the entire image left by the preceding steps.
+inductive ElementaryProduct (order : ℕ∞ω) : Set (Point m) → (Point m → Point m) → Prop where
+  | identity (U) : ElementaryProduct order U id
+  | single {U V f inverse j} (elementary : definition_8_6_3 order U V f inverse j) :
+      ElementaryProduct order U f
+  | restrict {U V f} (product : ElementaryProduct order U f) (subset : V ⊆ U) :
+      ElementaryProduct order V f
+  | compose {U V f g} (first : ElementaryProduct order U f) (second : ElementaryProduct order V g)
+      (into : MapsTo f U V) : ElementaryProduct order U (g ∘ f)
+
+private def factorsAt (order : ℕ∞ω) (x : Point m) (f : Point m → Point m) :=
+  ∃ U ∈ 𝓝 x, ∃ product, ElementaryProduct order U product ∧ EqOn product f U
+
+section Elementary
+variable {order : ℕ∞ω} {x : Point m} {f g : Point m → Point m}
+
+private theorem factorsAt.congr (product : factorsAt order x f) (same : f =ᶠ[𝓝 x] g) :
+    factorsAt order x g := by
+  obtain ⟨U, near, h, chain, agrees⟩ := product
+  exact ⟨U ∩ {z | f z = g z}, inter_mem near same, h, chain.restrict inter_subset_left,
+    fun _ hz => (agrees hz.1).trans hz.2⟩
+
+private theorem factorsAt.comp (first : factorsAt order x f) (second : factorsAt order (f x) g)
+    (continuous : ContinuousAt f x) : factorsAt order x (g ∘ f) := by
+  obtain ⟨U, nearU, h, start, agrees⟩ := first
+  obtain ⟨V, nearV, k, finish, coincides⟩ := second
+  have into : MapsTo h (U ∩ f ⁻¹' V) V := fun z hz => (agrees hz.1).symm ▸ (show f z ∈ V from hz.2)
+  refine ⟨U ∩ f ⁻¹' V, inter_mem nearU (continuous.preimage_mem_nhds nearV), k ∘ h,
+    (start.restrict inter_subset_left).compose finish into, ?_⟩
+  intro z hz
+  exact (coincides (into hz)).trans (congrArg g (agrees hz.1))
+
+-- The local inverse construction of Theorem 1, with smoothness on a
+-- neighborhood retained explicitly so the same proof includes order ∞.
+private theorem inverseForFactorization {G : Set (Point m)} (nearG : G ∈ 𝓝 x) (positive : order ≠ 0)
+    (smooth : ∀ᶠ z in 𝓝 x, ContDiffAt ℝ order f z)
+    (regular : (fderiv ℝ f x).IsInvertible) :
+    ∃ U V inverse, x ∈ U ∧ U ⊆ G ∧ definition_8_6_1 order U V f inverse ∧
+      HasFDerivAt inverse (fderiv ℝ f x).inverse (f x) := by
+  have smoothAtX := smooth.self_of_nhds
+  have units := nearbyUnits (smoothAtX.continuousAt_fderiv positive) regular
+  obtain ⟨L, derivative⟩ := regular
+  have atX : HasFDerivAt f (L : Point m →L[ℝ] Point m) x := by
+    rw [derivative]
+    exact (smoothAtX.differentiableAt positive).hasFDerivAt
+  let chart := smoothAtX.toOpenPartialHomeomorph f atX positive
+  have near := chart.open_source.mem_nhds (smoothAtX.mem_toOpenPartialHomeomorph_source atX positive)
+  obtain ⟨U, subset, openU, inside⟩ :=
+    _root_.mem_nhds_iff.mp (inter_mem (inter_mem near nearG) (inter_mem smooth units))
+  have inChart : U ⊆ chart.source := fun _ hz => (subset hz).1.1
+  have undo (z) (hz : z ∈ U) : chart.symm (f z) = z := chart.left_inv (inChart hz)
+  have inverseAt (z) (hz : z ∈ U) :
+      ContDiffAt ℝ order chart.symm (f z) ∧
+        HasFDerivAt chart.symm (fderiv ℝ f z).inverse (f z) := by
+    have smoothZ : ContDiffAt ℝ order f z := (subset hz).2.1
+    obtain ⟨D, value⟩ := (show (fderiv ℝ f z).IsInvertible from (subset hz).2.2)
+    have der : HasFDerivAt chart (D : Point m →L[ℝ] Point m) (chart.symm (f z)) := by
+      rw [undo z hz, value]
+      exact (smoothZ.differentiableAt positive).hasFDerivAt
+    have inTarget : f z ∈ chart.target := chart.map_source (inChart hz)
+    rw [← value, ContinuousLinearMap.inverse_equiv]
+    exact ⟨chart.contDiffAt_symm inTarget der (by rw [undo z hz]; exact smoothZ),
+      chart.hasFDerivAt_symm inTarget der⟩
+  refine ⟨U, f '' U, chart.symm, inside, fun _ hz => (subset hz).1.2, ?_, (inverseAt x inside).2⟩
+  refine ⟨openU, chart.isOpen_image_of_subset_source openU inChart, mapsTo_image _ _,
+    ?_, undo, ?_, ?_, ?_⟩
+  · rintro _ ⟨z, hz, rfl⟩
+    rwa [undo z hz]
+  · rintro _ ⟨z, hz, rfl⟩
+    rw [undo z hz]
+  · exact fun z hz => (show ContDiffAt ℝ order f z from (subset hz).2.1).contDiffWithinAt
+  · rintro _ ⟨z, hz, rfl⟩
+    exact (inverseAt z hz).1.contDiffWithinAt
+
+-- A nonzero minor need not be principal. If v has zero jth coordinate,
+-- add one of its nonzero coordinates there. This linear change is elementary.
+private theorem pivotChange (j : Fin m) (v : Point m) (nonzero : v ≠ 0) :
+    ∃ L : Point m ≃L[ℝ] Point m, L v j ≠ 0 ∧ ∀ z i, i ≠ j → L z i = z i := by
+  by_cases pivot : v j = 0
+  · obtain ⟨i, hi⟩ : ∃ i, v i ≠ 0 := by
+      by_contra! none
+      apply nonzero
+      ext i
+      exact none i
+    have distinct : i ≠ j := fun same => hi (same.symm ▸ pivot)
+    let e := EuclideanSpace.single j (1 : ℝ)
+    let shear : Point m →L[ℝ] Point m :=
+      ContinuousLinearMap.id ℝ _ + (EuclideanSpace.proj i).smulRight e
+    have value (z) : shear z = z + z i • e := rfl
+    have fixed (z) (k) (other : k ≠ j) : shear z k = z k := by
+      simp [value, e, other]
+    have injective : Function.Injective shear := by
+      intro z w same
+      have equal : z i = w i := (fixed z i distinct).symm.trans
+        ((congrArg (fun u : Point m => u i) same).trans (fixed w i distinct))
+      rw [value, value, equal] at same
+      exact add_right_cancel same
+    have bijective : Function.Bijective shear := ⟨injective,
+      (LinearMap.injective_iff_surjective (f := shear.toLinearMap)).mp injective⟩
+    refine ⟨(LinearEquiv.ofBijective shear.toLinearMap bijective).toContinuousLinearEquiv, ?_, fixed⟩
+    change shear v j ≠ 0
+    simpa [value, pivot, e] using hi
+  · exact ⟨ContinuousLinearEquiv.refl ℝ _, pivot, fun _ _ _ => rfl⟩
+
+-- Formula (8.129) replaces the jth output by its input coordinate.
+private def keepCoordinate (j : Fin m) (f : Point m → Point m) (z : Point m) :=
+  f z + (z j - f z j) • EuclideanSpace.single j (1 : ℝ)
+
+private theorem keepCoordinate_fixed (j : Fin m) (f : Point m → Point m) (z : Point m) :
+    keepCoordinate j f z j = z j ∧ ∀ i, i ≠ j → keepCoordinate j f z i = f z i := by
+  constructor
+  · simp [keepCoordinate]
+  · intro i other
+    simp [keepCoordinate, other]
+
+private theorem keepCoordinate_smooth (j : Fin m) (smooth : ContDiffAt ℝ order f x) :
+    ContDiffAt ℝ order (keepCoordinate j f) x := by
+  have coordinate : ContDiff ℝ order (fun z : Point m => z j) :=
+    (EuclideanSpace.proj (𝕜 := ℝ) j).contDiff
+  exact smooth.add ((coordinate.contDiffAt.sub (coordinate.contDiffAt.comp x smooth)).smul
+    contDiffAt_const)
+
+-- The unaltered rows of D annihilate a vector only when it is a multiple
+-- of v = D⁻¹eⱼ. Keeping coordinate j kills this last possibility if vⱼ ≠ 0.
+private theorem keepCoordinate_regular {D : Point m ≃L[ℝ] Point m} (j : Fin m)
+    (derivative : HasFDerivAt f (D : Point m →L[ℝ] Point m) x)
+    (pivot : D.symm (EuclideanSpace.single j 1) j ≠ 0) :
+    (fderiv ℝ (keepCoordinate j f) x).IsInvertible := by
+  let e := EuclideanSpace.single j (1 : ℝ)
+  let P : Point m →L[ℝ] ℝ := EuclideanSpace.proj j
+  let A := D.toContinuousLinearMap + (P - P.comp D.toContinuousLinearMap).smulRight e
+  have der : HasFDerivAt (keepCoordinate j f) A x :=
+    derivative.add ((P.hasFDerivAt.sub (P.hasFDerivAt.comp x derivative)).smul_const e)
+  have trivialKernel (z : Point m) (zero : A z = 0) : z = 0 := by
+    have first : z j = 0 := (keepCoordinate_fixed j D z).1.symm.trans
+      (congrArg (fun u : Point m => u j) zero)
+    change D z + (z j - D z j) • e = 0 at zero
+    rw [first, zero_sub, neg_smul, ← sub_eq_add_neg, sub_eq_zero] at zero
+    have multiple : z = D z j • D.symm e := by
+      apply D.injective
+      rw [map_smul, D.apply_symm_apply]
+      exact zero
+    have component := congrArg (fun u : Point m => u j) multiple
+    change z j = D z j * D.symm e j at component
+    have coefficient := (mul_eq_zero.mp (component.symm.trans first)).resolve_right pivot
+    exact multiple.trans (by rw [coefficient, zero_smul])
+  have injective : Function.Injective A := by
+    intro z w same
+    exact sub_eq_zero.mp (trivialKernel (z-w) (by rw [map_sub, same, sub_self]))
+  have bijective : Function.Bijective A :=
+    ⟨injective, (LinearMap.injective_iff_surjective (f := A.toLinearMap)).mp injective⟩
+  rw [der.fderiv]
+  exact ⟨(LinearEquiv.ofBijective A.toLinearMap bijective).toContinuousLinearEquiv, rfl⟩
+
+-- In the new coordinates h = f ∘ g⁻¹ changes only the remaining slot j.
+private theorem attachLastCoordinate (positive : order ≠ 0) (j : Fin m)
+    (smooth : ∀ᶠ z in 𝓝 x, ContDiffAt ℝ order f z)
+    (regular : (fderiv ℝ f x).IsInvertible)
+    (pivot : (fderiv ℝ (keepCoordinate j f) x).IsInvertible)
+    (previous : factorsAt order x (keepCoordinate j f)) : factorsAt order x f := by
+  let g := keepCoordinate j f
+  have smoothG : ∀ᶠ z in 𝓝 x, ContDiffAt ℝ order g z :=
+    smooth.mono fun _ hz => keepCoordinate_smooth j hz
+  obtain ⟨U, V, inverse, inside, _, diffeo, derivative⟩ :=
+    inverseForFactorization (G := univ) univ_mem positive smoothG pivot
+  obtain ⟨openU, openV, forward, _, undo, right, _, smoothBack⟩ := diffeo
+  have nearV := openV.mem_nhds (forward inside)
+  let h := f ∘ inverse
+  have continuousBack := smoothBack.continuousOn.continuousAt nearV
+  have tends : Tendsto inverse (𝓝 (g x)) (𝓝 x) := by
+    change Tendsto inverse (𝓝 (g x)) (𝓝 (inverse (g x))) at continuousBack
+    rwa [undo inside] at continuousBack
+  have smoothH : ∀ᶠ u in 𝓝 (g x), ContDiffAt ℝ order h u := by
+    filter_upwards [nearV, tends.eventually smooth] with u hu smoothAtU
+    exact smoothAtU.comp u (smoothBack.contDiffAt (openV.mem_nhds hu))
+  have atImage : HasFDerivAt f (fderiv ℝ f x) (inverse (g x)) := by
+    rw [undo inside]
+    exact (smooth.self_of_nhds.differentiableAt positive).hasFDerivAt
+  have invertible : (fderiv ℝ h (g x)).IsInvertible := by
+    unfold h
+    rw [(atImage.comp _ derivative).fderiv]
+    exact regular.comp pivot.inverse
+  obtain ⟨A, B, back, base, within, last, _⟩ :=
+    inverseForFactorization nearV positive smoothH invertible
+  have same (u) (_ : u ∈ V) (i) (other : i ≠ j) :
+      f (inverse u) i = g (inverse u) i := ((keepCoordinate_fixed j f _).2 i other).symm
+  obtain ⟨product, fixed⟩ := p531_l04 f g inverse U V j undo right same
+  have elementary : definition_8_6_3 order A B h back j :=
+    ⟨last, fun u hu => fixed u (within hu)⟩
+  have oneStep : factorsAt order (g x) h :=
+    ⟨A, last.1.mem_nhds base, h, .single elementary, fun _ _ => rfl⟩
+  exact (previous.comp oneStep smoothG.self_of_nhds.continuousAt).congr
+    (eventually_of_mem (openU.mem_nhds inside) fun _ hz => product hz)
+
+-- Induct on the active coordinates of (8.128). The shear is made in the
+-- input space, so the fixed coordinates of the original map stay fixed.
+private theorem factorActive (positive : order ≠ 0) (active : Finset (Fin m))
+    (smooth : ∀ᶠ z in 𝓝 x, ContDiffAt ℝ order f z)
+    (regular : (fderiv ℝ f x).IsInvertible)
+    (fixed : ∀ᶠ z in 𝓝 x, ∀ i ∉ active, f z i = z i) : factorsAt order x f := by
+  induction active using Finset.induction_on generalizing x f with
+  | empty =>
+    refine ⟨{z | ∀ i ∉ (∅ : Finset (Fin m)), f z i = z i}, fixed, id, .identity _, ?_⟩
+    intro z hz
+    ext i
+    exact (hz i (by simp)).symm
+  | @insert j active fresh inductionHypothesis =>
+    obtain ⟨D, derivative⟩ := regular
+    let e := EuclideanSpace.single j (1 : ℝ)
+    have nonzero : D.symm e ≠ 0 := by
+      intro zero
+      have vanishes : e = 0 := by simpa using congrArg D zero
+      have value := congrArg (fun z : Point m => z j) vanishes
+      simp [e] at value
+    obtain ⟨L, pivot, unchanged⟩ := pivotChange j (D.symm e) nonzero
+    let F := f ∘ L.symm
+    let b := L x
+    let T := L.symm.trans D
+    have undo : L.symm b = x := L.symm_apply_apply x
+    have tends : Tendsto L.symm (𝓝 b) (𝓝 x) := by
+      have limit : Tendsto L.symm (𝓝 b) (𝓝 (L.symm b)) := L.symm.continuous.continuousAt
+      rwa [undo] at limit
+    have smoothF : ∀ᶠ z in 𝓝 b, ContDiffAt ℝ order F z :=
+      (tends.eventually smooth).mono fun z hz => hz.comp z L.symm.contDiff.contDiffAt
+    have atImage : HasFDerivAt f (D : Point m →L[ℝ] Point m) (L.symm b) := by
+      rw [undo, derivative]
+      exact (smooth.self_of_nhds.differentiableAt positive).hasFDerivAt
+    have derivativeF : HasFDerivAt F (T : Point m →L[ℝ] Point m) b :=
+      atImage.comp b L.symm.toContinuousLinearMap.hasFDerivAt
+    have regularF : (fderiv ℝ F b).IsInvertible := ⟨T, derivativeF.fderiv.symm⟩
+    have kept := keepCoordinate_regular j derivativeF pivot
+    have smaller : factorsAt order b (keepCoordinate j F) := by
+      apply inductionHypothesis (smoothF.mono fun _ hz => keepCoordinate_smooth j hz) kept
+      filter_upwards [tends.eventually fixed] with z hz
+      intro i outside
+      by_cases same : i = j
+      · subst i
+        exact (keepCoordinate_fixed j F z).1
+      · have previous := hz i (by simp [same, outside])
+        have unchangedBack : L.symm z i = z i := by
+          have result := unchanged (L.symm z) i same
+          rw [L.apply_symm_apply] at result
+          exact result.symm
+        exact ((keepCoordinate_fixed j F z).2 i same).trans (previous.trans unchangedBack)
+    have factored := attachLastCoordinate positive j smoothF regularF kept smaller
+    have elementary : definition_8_6_3 order univ univ L L.symm j :=
+      ⟨⟨isOpen_univ, isOpen_univ, fun _ _ => trivial, fun _ _ => trivial,
+        fun _ _ => L.symm_apply_apply _, fun _ _ => L.apply_symm_apply _,
+        L.contDiff.contDiffOn, L.symm.contDiff.contDiffOn⟩, fun z _ => unchanged z⟩
+    have start : factorsAt order x L :=
+      ⟨univ, univ_mem, L, .single elementary, fun _ _ => rfl⟩
+    exact (start.comp factored L.continuous.continuousAt).congr
+      (Eventually.of_forall fun z => congrArg f (L.symm_apply_apply z))
+
+-- §8.6.4 Proposition 2, 530:4–532:8. The factors all have the original
+-- order of smoothness. The final neighborhood lies in the given domain.
+theorem proposition_8_6_2 {G H : Set (Point m)} {inverse : Point m → Point m}
+    (positive : order ≠ 0) (diffeo : definition_8_6_1 order G H f inverse) (inside : x ∈ G) :
+    ∃ U, IsOpen U ∧ x ∈ U ∧ U ⊆ G ∧
+      ∃ product, ElementaryProduct order U product ∧ EqOn product f U := by
+  obtain ⟨openG, openH, into, _, undo, _, smooth, smoothBack⟩ := diffeo
+  have near := openG.mem_nhds inside
+  have derivative := (smooth.contDiffAt near).differentiableAt positive
+  have inverseDerivative :=
+    (smoothBack.contDiffAt (openH.mem_nhds (into inside))).differentiableAt positive
+  have identity := (inverseDerivative.hasFDerivAt.comp x derivative.hasFDerivAt).unique
+    ((hasFDerivAt_id _).congr_of_eventuallyEq (eventually_of_mem near fun _ h => undo h))
+  let A := fderiv ℝ f x
+  have injective : Function.Injective A := by
+    intro v w same
+    calc
+      v = fderiv ℝ inverse (f x) (A v) := (DFunLike.congr_fun identity v).symm
+      _ = fderiv ℝ inverse (f x) (A w) := by rw [same]
+      _ = w := DFunLike.congr_fun identity w
+  have bijective : Function.Bijective A :=
+    ⟨injective, (LinearMap.injective_iff_surjective (f := A.toLinearMap)).mp injective⟩
+  have regular : A.IsInvertible :=
+    ⟨(LinearEquiv.ofBijective A.toLinearMap bijective).toContinuousLinearEquiv, rfl⟩
+  have smoothNear : ∀ᶠ z in 𝓝 x, ContDiffAt ℝ order f z :=
+    eventually_of_mem near fun _ hz => smooth.contDiffAt (openG.mem_nhds hz)
+  obtain ⟨V, nearV, product, factors, agrees⟩ :=
+    factorActive positive Finset.univ smoothNear regular (by simp)
+  obtain ⟨U, subset, openU, base⟩ := _root_.mem_nhds_iff.mp (inter_mem near nearV)
+  have smaller : U ⊆ V := fun _ hz => (subset hz).2
+  exact ⟨U, openU, base, fun _ hz => (subset hz).1, product,
+    factors.restrict smaller, agrees.mono smaller⟩
+
+abbrev LocalElementaryFactorization := @proposition_8_6_2
+
+end Elementary
 
 abbrev ChartSquare := @figure_8_8
 abbrev DifferentialRank := @p523_l10

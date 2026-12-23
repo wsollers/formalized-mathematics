@@ -619,6 +619,21 @@ their projection gives the functions on the ambient cylinder in
 (8.126). A line in a discarded coordinate varies a scalar relation by
 its parameter while the selected coordinates stay fixed.
 
+For §8.6.4 Proposition 2 (printed pp. 510–512, PDF 530:4–532:8),
+`ElementaryProduct` records a finite composition of the maps in
+Definition 3, including the empty composition for the identity. Each
+step carries the current domain into the next, and restrictions allow
+a common open neighborhood. For the induction step let D be the
+differential and v = D⁻¹eⱼ. If vⱼ vanishes, add a nonzero coordinate of
+v to slot j by an elementary input shear. This realizes the linear
+change of variables allowed in (8.128) without assuming a principal
+minor is nonzero. The modified vⱼ is nonzero, so restoring input
+coordinate j in (8.129) gives an invertible differential. The inverse
+theorem then gives the smaller diffeomorphism used in the induction.
+Its inverse composed on the right of the original map leaves just
+slot j to change. The order parameter of `definition_8_6_3` includes
+∞ as in §8.6.1.
+
 **Charts and constraints.** `definition_8_7_1` uses an ambient chart onto
 the open unit cube cutting out a coordinate slice. Recentering a chart
 is affine. Graphs on closed parameter blocks need a boundary convention.
