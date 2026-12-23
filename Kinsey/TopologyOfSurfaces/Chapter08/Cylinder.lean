@@ -21,9 +21,12 @@ instance (S : Graded) (k : ℕ) : AddCommGroup (cylinderGroup S k) := by
   cases k <;> unfold cylinderGroup <;> infer_instance
 
 def cylD (S : Graded) : ∀ k, cylinderGroup S (k+1) →ₗ[ℤ] cylinderGroup S k
-  | 0 => integral (fun z => (S.d 0 z.1 - z.2.2,S.d 0 z.2.1 + z.2.2))
+  | 0 => integral (C := S.C 1 × S.C 1 × S.C 0) (A := S.C 0 × S.C 0)
+      (fun z => (S.d 0 z.1 - z.2.2,S.d 0 z.2.1 + z.2.2))
       (by intros; apply Prod.ext <;> simp <;> abel)
-  | k+1 => integral (fun z => (S.d (k+1) z.1 - z.2.2,S.d (k+1) z.2.1 + z.2.2,-S.d k z.2.2))
+  | k+1 => integral (C := S.C (k+2) × S.C (k+2) × S.C (k+1))
+      (A := S.C (k+1) × S.C (k+1) × S.C k)
+      (fun z => (S.d (k+1) z.1 - z.2.2,S.d (k+1) z.2.1 + z.2.2,-S.d k z.2.2))
       (by
         intros
         apply Prod.ext
@@ -61,7 +64,7 @@ def prism (S : Graded) (k : ℕ) : S.C k →ₗ[ℤ] (ProductCellChains S).C (k+
 
 theorem p185_l09 (S : Graded) (x : S.C 0) :
     (ProductCellChains S).d 0 (prism S 0 x) = upper S 0 x - lower S 0 x := by
-  change (S.d 0 0 - x,S.d 0 0 + x) = ((0,x) - (x,0) : S.C 0 × S.C 0)
+  change (S.d 0 0 - x,S.d 0 0 + x) = (0 - x,x - 0)
   simp
 abbrev OrientedVerticalEdge := p185_l09
 
@@ -69,7 +72,7 @@ theorem p185_l17 (S : Graded) (k : ℕ) (x : S.C (k+1)) :
     (ProductCellChains S).d (k+1) (prism S (k+1) x) =
       upper S (k+1) x - lower S (k+1) x - prism S k (S.d k x) := by
   change (S.d (k+1) 0 - x,S.d (k+1) 0 + x,-S.d k x) =
-    ((0,x,0) - (x,0,0) - (0,0,S.d k x) : S.C (k+1) × S.C (k+1) × S.C k)
+    (0 - x - 0,x - 0 - 0,(0 : S.C k) - 0 - S.d k x)
   simp
 abbrev OrientedPrismBoundary := p185_l17
 
@@ -95,9 +98,11 @@ abbrev DegreeRaisingPrismMaps := @lemma_8_17_corrected
 
 def interpolate (a b : Action S T) (G : ∀ k, S.C k →ₗ[ℤ] T.C (k+1)) :
     ∀ k, (ProductCellChains S).C k →ₗ[ℤ] T.C k
-  | 0 => integral (fun z => a.m 0 z.1 + b.m 0 z.2) (by intros; simp; abel)
-  | k+1 => integral (fun z => a.m (k+1) z.1 + b.m (k+1) z.2.1 + G k z.2.2)
-      (by intros; simp; abel)
+  | 0 => integral (C := S.C 0 × S.C 0) (fun z => a.m 0 z.1 + b.m 0 z.2)
+      (by intros; simp <;> abel)
+  | k+1 => integral (C := S.C (k+1) × S.C (k+1) × S.C k)
+      (fun z => a.m (k+1) z.1 + b.m (k+1) z.2.1 + G k z.2.2)
+      (by intros; simp <;> abel)
 
 lemma cylinderOf {a b : Action S T} {G} (h : Equations a b G) : ChainHomotopic a b := by
   have comm : ∀ k z, T.d k (interpolate a b G (k+1) z) =
@@ -117,7 +122,14 @@ lemma cylinderOf {a b : Action S T} {G} (h : Equations a b G) : ChainHomotopic a
       abel
   refine ⟨⟨interpolate a b G,comm⟩,?_⟩
   intro k x
-  cases k <;> simp [interpolate,lower,upper]
+  cases k with
+  | zero =>
+    change a.m 0 x + b.m 0 0 = a.m 0 x ∧ a.m 0 0 + b.m 0 x = b.m 0 x
+    simp
+  | succ k =>
+    change a.m (k+1) x + b.m (k+1) 0 + G k 0 = a.m (k+1) x ∧
+      a.m (k+1) 0 + b.m (k+1) x + G k 0 = b.m (k+1) x
+    simp
 
 theorem theorem_8_18 (a b : Action S T) (h : ChainHomotopic a b) (k : ℕ) :
     (a.arrow k).onH = (b.arrow k).onH := by
@@ -137,6 +149,7 @@ theorem theorem_8_18 (a b : Action S T) (h : ChainHomotopic a b) (k : ℕ) :
 abbrev HomotopicActionsAgreeOnClasses := @theorem_8_18
 
 variable {V W X Y : Type} {K : Supports V X} {L : Supports W Y}
+  [TopologicalSpace X] [TopologicalSpace Y]
 
 def Morph.action (a : Morph K L) : Action (simplices K) (simplices L) where
   m := a.restriction
@@ -147,26 +160,23 @@ lemma Carrier.homotopy (A : Carrier K L) {a b : Morph K L} (ha : A.carries a)
   have closed (k : ℕ) (z : supported K k) :
       A.bridge a b (k+1) z.val ∈ supported L (k+1) := by
     rw [supported_eq]
-    have hz := z.property
-    rw [supported_eq] at hz
-    apply viaWords hz
+    have supportedChain := (supported_eq K k).le z.property
+    apply viaWords supportedChain
     exact fun t ht hs => A.inside hs _ ((A.bridgeStep a b ha hb _).1 t ht hs)
   let G := fun k => ((A.bridge a b (k+1)).comp (supported K k).subtype).codRestrict
     (supported L (k+1)) (closed k)
   apply cylinderOf (G := G)
   constructor
   · intro z
-    have hz := (z : supported K 0).property
-    rw [supported_eq] at hz
+    have supportedChain := (supported_eq K 0).le (z : supported K 0).property
     apply Subtype.ext
-    have e := (A.bridgeStep a b ha hb 1).2 _ hz
+    have e := (A.bridgeStep a b ha hb 1).2 _ supportedChain
     rw [show 1-1 = (0 : ℕ) by decide,show A.bridge a b 0 = 0 from rfl,
       LinearMap.zero_apply,add_zero] at e
     exact e
   · intro k z
-    have hz := (z : supported K (k+1)).property
-    rw [supported_eq] at hz
-    exact Subtype.ext ((A.bridgeStep a b ha hb (k+2)).2 _ hz)
+    have supportedChain := (supported_eq K (k+1)).le (z : supported K (k+1)).property
+    exact Subtype.ext ((A.bridgeStep a b ha hb (k+2)).2 _ supportedChain)
 
 end
 end Kinsey.TopologyOfSurfaces.Chapter08

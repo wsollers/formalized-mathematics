@@ -76,7 +76,8 @@ lemma build {x : X} (b : K.Tile → ℝ) (hb : ∀ s, 0 ≤ b s) (hu : ∑ s, b 
       change b s / _ ≤ (∑ t, share b t i) - ∑ t, share b t j
       rw [← Finset.sum_sub_distrib,← show share b s i - share b s j = b s / s.val.card by
         simp [share,hi,hjs]]
-      apply Finset.single_le_sum _ (Finset.mem_univ _)
+      refine Finset.single_le_sum (f := fun t => share b t i - share b t j) ?_
+        (Finset.mem_univ s)
       intro t _
       by_cases ht : 0 < b t
       · rcases chain s t hs ht with h|h
@@ -139,12 +140,20 @@ lemma realizeFlag (x : X) (t : Finset K.Tile) (hn : t.Nonempty)
     ∃ y, K.sd.active y = t := by
   have hp : 0 < (t.card : ℝ) := by exact_mod_cast Finset.card_pos.mpr hn
   let b : K.Tile → ℝ := fun s => if s ∈ t then (t.card : ℝ)⁻¹ else 0
-  have h (s) : 0 < b s ↔ s ∈ t := by simp [b,inv_pos.mpr hp]
-  obtain ⟨y,hy⟩ := build (x := x) b (by intro s; unfold b; split <;> positivity)
+  have positiveWeight (s) : 0 < b s ↔ s ∈ t := by
+    by_cases inChain : s ∈ t
+    · simp only [b,if_pos inChain]
+      exact iff_of_true (inv_pos.mpr hp) inChain
+    · simp [b,inChain]
+  obtain ⟨y,weightsAtPoint⟩ := build (x := x) b (by intro s; unfold b; split <;> positivity)
     (by unfold b; rw [mass,mul_inv_cancel₀ hp.ne'])
-    (fun s hs => sub s ((h s).mp hs))
-    (fun s u hs hu => chain s ((h s).mp hs) u ((h u).mp hu))
-  exact ⟨y,by ext s; rw [mem_active]; change 0 < K.weights y s ↔ _; rw [hy,h]⟩
+    (fun s hs => sub s ((positiveWeight s).mp hs))
+    (fun s u hs hu => chain s ((positiveWeight s).mp hs) u ((positiveWeight u).mp hu))
+  refine ⟨y,Finset.ext fun s => ?_⟩
+  rw [mem_active]
+  change 0 < K.weights y s ↔ s ∈ t
+  rw [weightsAtPoint]
+  exact positiveWeight s
 
 def select (K : Frame X) (s : K.Tile) := (tile_live s).choose
 
