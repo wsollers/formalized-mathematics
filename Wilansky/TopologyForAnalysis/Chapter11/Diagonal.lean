@@ -145,7 +145,8 @@ theorem problem_11_1_201 : UniformityLaws (DiagonalNeighborhoods ℝ) := by
   intro U near
   obtain ⟨G,opened,contains,inside⟩ := mem_nhdsSet_iff_exists.mp near
   rcases Gᶜ.eq_empty_or_nonempty with empty | nonempty
-  · rw [compl_eq_empty_iff.mp empty] at inside
+  · have full : G = univ := by rw [← compl_compl G,empty,compl_empty]
+    rw [full] at inside
     exact ⟨_,univ_mem,(subset_univ _).trans inside⟩
   let radius (x : ℝ) := Metric.infDist (x,x) Gᶜ
   have positive (x : ℝ) : 0 < radius x :=
@@ -153,7 +154,7 @@ theorem problem_11_1_201 : UniformityLaws (DiagonalNeighborhoods ℝ) := by
   let W : SetRel ℝ ℝ := {p | dist p.1 p.2 < radius p.2}
   have nearW : W ∈ DiagonalNeighborhoods ℝ := by
     have continuousRadius : Continuous radius :=
-      Metric.continuous_infDist_pt.comp (continuous_id.prodMk continuous_id)
+      (Metric.continuous_infDist_pt Gᶜ).comp (continuous_id.prodMk continuous_id)
     apply (isOpen_lt continuous_dist (continuousRadius.comp continuous_snd)).mem_nhdsSet.mpr
     rintro ⟨x,y⟩ (same : x = y)
     subst y
