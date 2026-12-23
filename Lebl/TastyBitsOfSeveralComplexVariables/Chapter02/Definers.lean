@@ -465,6 +465,26 @@ theorem p071_l03 [FiniteDimensional ℂ E] (smooth : ContDiffAt ℝ 2 r p)
 
 abbrev PrescribedPureHessian := @p071_l03
 
+-- Exercise 2.3.12 uses the smooth function of the preceding discussion
+-- on p. 70. The two derivatives used here suffice.
+theorem exercise_2_3_12 [FiniteDimensional ℂ E] (smooth : ContDiffAt ℝ 2 r p)
+    (regular : fderiv ℝ r p ≠ 0) :
+    ∃ f g : E → E, Differentiable ℂ f ∧ f p = p ∧
+      fderiv ℂ f p = ContinuousLinearMap.id ℂ E ∧
+      (∀ᶠ x in 𝓝 p, g (f x) = x) ∧
+      (∀ᶠ y in 𝓝 p, f (g y) = y ∧ DifferentiableAt ℂ g y) ∧
+      ∀ v w, pureHessian (r ∘ f) p v w = 0 ∧ conjugateHessian (r ∘ f) p v w = 0 ∧
+        p066_l90 (r ∘ f) p v w = p066_l90 r p v w := by
+  obtain ⟨f,hol,fixed,first,⟨g,left,right⟩,blocks⟩ :=
+    p071_l03 smooth regular 0 (fun _ _ => rfl)
+  refine ⟨f,g,hol.differentiable (by norm_num),fixed,first,left,right,fun v w => ?_⟩
+  obtain ⟨pure,conjugate⟩ := blocks v w
+  refine ⟨pure,by simpa using conjugate,?_⟩
+  rw [mixedHessianChain hol.contDiffAt (by rwa [fixed]), fixed, first]
+  rfl
+
+abbrev EliminatePureHessians := @exercise_2_3_12
+
 end PurePullback
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
