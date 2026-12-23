@@ -321,3 +321,22 @@ In Problem 7(c), each singleton indicator belongs to the full space
 of bounded functions, regardless of discontinuity. The disjoint
 open balls of radius 1/2 around them force any dense set to have at
 least the cardinality of the interval.
+
+## Compact sets
+
+In §9.3.1 the finite subcover test uses an arbitrary family of open
+sets indexed in the universe of the space. The two directions of
+Proposition 1 lift the cover or restrict it by preimages. A common
+carrier with maps into two ambient spaces represents the shared
+subset of PDF 32:36–40. The proof works for arbitrary maps because
+each image has exactly the same covering problem as its carrier
+with the induced topology.
+
+The sentence at PDF 29:19 restricts the subsequent discussion to
+Hausdorff spaces. This supplies Lemma 2 with the separation
+hypothesis used by Lemma 1. The first set is indexed by 0 and
+the ambient complements are restricted to that set by the cover
+condition. The supremum of a finite set of natural indices handles
+the empty selection as well. In Lemma 3 closedness is relative to
+the compact set. The extra index denotes its open complement
+there and can be deleted from the finite selection.

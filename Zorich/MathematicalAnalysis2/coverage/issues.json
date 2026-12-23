@@ -36,6 +36,9 @@
     {"id":"p029_l38","pdf":[29,29],"printed":["12","12"],"lines":[38,38],"reason":"Scope of the subsequent discussion."},
     {"id":"p030_l01","pdf":[30,30],"printed":["13","13"],"lines":[1,2],"reason":"Running head."},
     {"id":"p031_l01","pdf":[31,31],"printed":["14","14"],"lines":[1,3],"reason":"Running head and exercise heading."},
-    {"id":"p032_l01","pdf":[32,32],"printed":["15","15"],"lines":[1,2],"reason":"Running head."}
+    {"id":"p032_l01","pdf":[32,32],"printed":["15","15"],"lines":[1,2],"reason":"Running head."},
+    {"id":"p032_l10","pdf":[32,32],"printed":["15","15"],"lines":[10,11],"reason":"Section and subsection headings."},
+    {"id":"p032_l45","pdf":[32,32],"printed":["15","15"],"lines":[45,46],"reason":"Footnote 3 gives the synonym bicompactness for Definition 1."},
+    {"id":"p033_l01","pdf":[33,33],"printed":["16","16"],"lines":[1,3],"reason":"Running head and introduction to the lemmas."}
   ]
 }
