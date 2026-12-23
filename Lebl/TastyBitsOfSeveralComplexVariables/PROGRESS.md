@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The pinned toolchain compiled all 235 modules and the book aggregate
 with `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 281 source records
+[issue register](coverage/issues.json) tracks the 280 source records
 that remain open.
 
 ## Source inventory
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 289 | 17 | 68 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 290 | 17 | 67 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1643** | **102** | **281** |
+| **Total** | **371 of 371 exercise headings** | **1644** | **102** | **280** |
 
 ## Chapter00
 
@@ -73,8 +73,8 @@ and versions for Hausdorff spaces and bounded domains, respectively.
 
 The 374 records cover all 122 exercise headings, including 32 lettered
 parts under 13 headings. The 154 exercise records also distinguish separate
-claims, corrections and counterexamples. Of those records 123 have proof
-drafts, three reuse other results and 28 are open.
+claims, corrections and counterexamples. Of those records 124 have proof
+drafts, three reuse other results and 27 are open.
 
 The drafts distinguish continuation on a common patch from extension on
 the entire original set. They include Hartogs figures and the triangle,
@@ -319,6 +319,12 @@ for smooth data. The comparison proof handles upper-semicontinuous
 data directly and uses the same monotone approximation as Proposition
 2.4.3(ii) to include infinite deficits.
 
+The supplied proof of [Exercise 2.4.26(b)](Chapter02/Lines.lean)
+(p. 88, `exercise_2_4_26_b`) dilates both integrals to the unit
+ball. Averaging over the common phase of all coordinates gives
+circle means on complex lines. Both the cutoff and the means
+increase with the radius, and the remaining weight is nonnegative.
+
 The supplied proof of [Exercise 2.4.28](Chapter02/Lines.lean)
 (p. 88, `exercise_2_4_28`) applies the repeated circle estimates
 to the function and its negative. A constant shift on the support
@@ -342,7 +348,7 @@ of Exercise 2.4.29 applies to each successive derivative. This gives
 uniform convergence in the multilinear operator norm through order k.
 
 **Open:** The affine quadratic normal form, Levi invariance under nonlinear coordinate changes,
-monotonicity of the smoothing, Radó's planar theorem and the
+the smooth pullback argument, Radó's planar theorem and the
 rotated-box proof steps remain incomplete. The smooth-boundary Levi–Hartogs
 equivalence and the implication from a Hartogs exhaustion to holomorphic
 convexity remain open. The ledger also retains problematic assertions, including missing
