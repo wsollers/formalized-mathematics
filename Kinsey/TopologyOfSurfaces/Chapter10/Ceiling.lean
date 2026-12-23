@@ -29,7 +29,7 @@ private lemma ceiling (p : Room) (hp : p.2.2 = 1) : ¬ RoundAt 3 p := by
     (isCompact_singleton (x := (0:I))) (isCompact_univ (X := Solid 3)) (hU.preimage hc)
     (by
       rintro ⟨t,x⟩ ⟨ht,_⟩
-      rw [mem_singleton_iff] at ht
+      change t = 0 at ht
       subst t
       simpa [H,slide,j] using (e.symm (c+x.val)).property)
   obtain ⟨δ,hδ,hball⟩ := Metric.isOpen_iff.mp hV 0 (hv (mem_singleton _))
@@ -83,6 +83,7 @@ abbrev Assembly (r : Room → Room → Prop) := Quotient (Relation.EqvGen.setoid
 private lemma uncovered (r : Room → Room → Prop)
     (h : ∀ x y, r x y → ¬ exposed x ∧ ¬ exposed y) : ¬ Manifold 3 (Assembly r) := by
   intro hm
+  letI : Setoid Room := Relation.EqvGen.setoid r
   let q : Room → Assembly r := Quotient.mk'
   let W := {p | exposed p}
   have hw : IsOpen W := (isOpen_ne_fun continuous_fst continuous_const).inter

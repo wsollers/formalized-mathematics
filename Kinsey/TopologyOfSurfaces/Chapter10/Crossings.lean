@@ -52,7 +52,7 @@ theorem p214_l22 {J : Type} [Finite J] (a b : J → XY) (m h : ℝ)
     rw [es] at hx
     simp [test] at hx ⊢
     <;> linarith
-  exact ⟨i,by rw [es,e]; rfl⟩
+  exact ⟨i,by rw [es,e]⟩
 abbrev FiniteLineIntersections := @p214_l22
 
 def crosses (P : Finset ℝ) (s : ℝ) := (P.filter (s < ·)).card

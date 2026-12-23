@@ -69,14 +69,14 @@ theorem p206_l21 (f : Solid n → Solid n) (hf : Continuous f) (hn : ∀ x, f x 
     · fun_prop
     · exact fun x => pow_ne_zero _ (norm_ne_zero_iff.mpr
         (sub_ne_zero.mpr fun h => hn x (Subtype.ext h.symm)))
-  refine ⟨fun x => ⟨_,Metric.mem_sphere_zero_iff_norm.mpr
+  refine ⟨fun x => ⟨_,mem_sphere_zero_iff_norm.mpr
     (((hit x).2 _ (hit x).1).mpr rfl)⟩,
     (continuous_subtype_val.add (ht.smul (continuous_subtype_val.sub hc))).subtype_mk _,
     fun _ => rfl,fun x => Subtype.ext ?_⟩
-  have e := ((hit (includeSkin x)).2 0 le_rfl).mp (by simp [includeSkin,unit x])
-  dsimp only
-  rw [← e,zero_smul,add_zero]
-  rfl
+  have boundaryExit := ((hit (includeSkin x)).2 0 le_rfl).mp (by simp [includeSkin,unit x])
+  change x.val + travel (includeSkin x).val (f (includeSkin x)).val •
+    (x.val - (f (includeSkin x)).val) = x.val
+  rw [← boundaryExit,zero_smul,add_zero]
 abbrev ExitMapFixesTheBoundary := @p206_l21
 
 theorem p206_l21_counterexample :
@@ -119,13 +119,12 @@ abbrev ContinuousUnitField := @p208_l14
 theorem p209_l02 (v : Solid n → Point n) (hv : Continuous v) (hn : ∀ x, v x ≠ 0) :
     ∃ z : Skin n, v (includeSkin z) = ‖v (includeSkin z)‖ • z.val := by
   obtain ⟨hc,hu⟩ := p208_l14 v hv hn
-  let f (x : Solid n) : Solid n := includeSkin ⟨‖v x‖⁻¹ • v x,
-    Metric.mem_sphere_zero_iff_norm.mpr (hu x)⟩
-  obtain ⟨x,hx⟩ := theorem_10_2 n f (hc.subtype_mk _)
-  let z : Skin n := ⟨‖v x‖⁻¹ • v x,Metric.mem_sphere_zero_iff_norm.mpr (hu x)⟩
-  have e : includeSkin z = x := hx
-  refine ⟨z,?_⟩
-  rw [e]
+  let direction (x : Solid n) : Skin n :=
+    ⟨‖v x‖⁻¹ • v x,mem_sphere_zero_iff_norm.mpr (hu x)⟩
+  obtain ⟨x,fixed⟩ := theorem_10_2 n (fun x => includeSkin (direction x)) (hc.subtype_mk _)
+  refine ⟨direction x,?_⟩
+  change includeSkin (direction x) = x at fixed
+  rw [fixed]
   exact (smul_inv_smul₀ (norm_ne_zero_iff.mpr (hn x)) (v x)).symm
 abbrev NormalizedFieldFixedPointIsOutward := @p209_l02
 

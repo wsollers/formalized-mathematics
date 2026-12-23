@@ -27,7 +27,10 @@ private lemma capModel : ∃ e : E ≃ₜ E, e '' capBody = closedBall 0 1 ∧
   have hi : (interior capBody).Nonempty := by
     let U := ball (0:E) 1 ∩ {x | 0 < height x}
     have openU : IsOpen U := isOpen_ball.inter (isOpen_lt continuous_const height.continuous)
-    have sub : U ⊆ capBody := fun _ h => ⟨ball_subset_closedBall h.1,h.2.le⟩
+    have sub : U ⊆ capBody := by
+      intro x inside
+      have abovePlane : 0 < height x := inside.2
+      exact ⟨ball_subset_closedBall inside.1,abovePlane.le⟩
     refine ⟨axis (1/2),interior_maximal sub openU ?_⟩
     change axis (1/2) ∈ ball (0:E) 1 ∧ 0 < height (axis (1/2))
     norm_num [mem_ball,axis_norm,axis_height]
