@@ -751,6 +751,75 @@ theorem proposition_2_4_3_ii {U : Set ℂ} {f : ℂ → EReal} (opened : IsOpen 
     means a r hr ((closedBall_subset_closedBall smaller.le).trans subset)⟩
 abbrev SubharmonicIffCircleSubmean := @proposition_2_4_3_ii
 
+-- For finite integrable data, bounding the deficit integral is
+-- precisely the ordinary real submean inequality.
+lemma realCircleSubmean {u : ℂ → ℝ} {a : ℂ} {r : ℝ} (radius : 0 < r)
+    (integrable : CircleIntegrable u a r) (mean : u a ≤ Real.circleAverage u a r) :
+    circleSubmean (fun z => ↑(u z)) a r := by
+  intro b continuous edge t ht
+  have bound (θ : ℝ) : 0 ≤ (b - u) (circleMap a r θ) :=
+    sub_nonneg.mpr (EReal.coe_le_coe_iff.mp (edge _ (circleMap_mem_sphere a radius.le θ)))
+  have first := continuous.circleIntegrable radius.le
+  have integral : IntegrableOn (fun θ => (b - u) (circleMap a r θ)) (Ioc 0 (2 * Real.pi)) :=
+    (first.sub integrable).1
+  have nonneg : 0 ≤ᵐ[volume.restrict (Ioc 0 (2 * Real.pi))]
+      (fun θ => (b - u) (circleMap a r θ)) := Eventually.of_forall bound
+  change ENNReal.ofReal t ≤ ∫⁻ θ in Ioc 0 (2 * Real.pi),
+    ENNReal.ofReal ((b - u) (circleMap a r θ)) at ht
+  rw [← ofReal_integral_eq_lintegral_ofReal integral nonneg] at ht
+  have le := (ENNReal.ofReal_le_ofReal_iff (integral_nonneg_of_ae nonneg)).mp ht
+  have length : 0 < 2 * Real.pi := by positivity
+  have deficit : t / (2 * Real.pi) ≤ Real.circleAverage (b - u) a r := by
+    rw [Real.circleAverage_def,smul_eq_mul,intervalIntegral.integral_of_le length.le,
+      div_eq_inv_mul]
+    exact mul_le_mul_of_nonneg_left le (inv_nonneg.mpr length.le)
+  rw [Real.circleAverage_sub first integrable] at deficit
+  exact EReal.coe_le_coe (by linarith)
+
+lemma realSubharmonicOfSubmeans {U : Set ℂ} (opened : IsOpen U)
+    {u : ℂ → ℝ} (continuous : ContinuousOn u U)
+    (means : ∀ a r, 0 < r → closedBall a r ⊆ U → u a ≤ Real.circleAverage u a r) :
+    p078_l30 U (fun z => ↑(u z)) :=
+  (proposition_2_4_3_ii opened (fun _ _ => EReal.coe_ne_top _)
+    (continuous_coe_real_ereal.comp_continuousOn continuous).upperSemicontinuousOn).mpr
+      fun a r radius subset => realCircleSubmean radius
+        ((continuous.mono (sphere_subset_closedBall.trans subset)).circleIntegrable radius.le)
+        (means a r radius subset)
+
+-- Deduce (i) from (ii) as in the first hint. The two comparisons
+-- against a Dirichlet replacement force equality throughout a disc.
+theorem exercise_2_4_8 {U : Set ℂ} (opened : IsOpen U) :
+    (∀ u : ℂ → ℝ, ContinuousOn u U → (HarmonicOnNhd u U ↔
+      ∀ a r, 0 < r → closedBall a r ⊆ U → u a = Real.circleAverage u a r)) ∧
+    (∀ f : ℂ → EReal, (∀ z ∈ U, f z ≠ ⊤) → UpperSemicontinuousOn f U →
+      (p078_l30 U f ↔ ∀ a r, 0 < r → closedBall a r ⊆ U → circleSubmean f a r)) := by
+  refine ⟨?_,fun _ => proposition_2_4_3_ii opened⟩
+  intro u continuous
+  refine ⟨fun harmonic => (proposition_2_4_3_i opened continuous).mp harmonic,?_⟩
+  intro means
+  have sub := realSubharmonicOfSubmeans opened continuous
+    (fun a r hr s => (means a r hr s).le)
+  have negSub : p078_l30 U (fun z => ↑((-u) z)) := by
+    apply realSubharmonicOfSubmeans opened continuous.neg
+    intro a r hr s
+    rw [show -u = (-1 : ℝ) • u by simp,Real.circleAverage_smul,Pi.smul_apply,means a r hr s]
+  intro a ha
+  obtain ⟨r,hr,s⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (opened.mem_nhds ha)
+  obtain ⟨harmonic,closed,trace⟩ := (exercise_2_4_6 hr
+    (continuous.mono (sphere_subset_closedBall.trans s))).1
+  rw [closure_ball _ hr.ne'] at closed
+  rw [frontier_ball _ hr.ne'] at trace
+  have same : u =ᶠ[𝓝 a] discPoisson a r u := by
+    filter_upwards [ball_mem_nhds a hr] with z hz
+    apply le_antisymm
+    · exact EReal.coe_le_coe_iff.mp (sub.2.2 a r hr s _ closed harmonic
+        (fun _ h => EReal.coe_le_coe (trace h).ge) z hz)
+    · exact neg_le_neg_iff.mp (EReal.coe_le_coe_iff.mp
+        (negSub.2.2 a r hr s _ closed.neg harmonic.neg
+          (fun _ h => EReal.coe_le_coe (neg_le_neg (trace h).le)) z hz))
+  exact (harmonicAt_congr_nhds same).mpr (harmonic a (mem_ball_self hr))
+abbrev MeanCriteriaByHarmonicReplacement := @exercise_2_4_8
+
 end ExtendedMeans
 
 theorem exercise_2_4_13 {a : ℂ} {r ε : ℝ} {u : ℂ → ℝ}
