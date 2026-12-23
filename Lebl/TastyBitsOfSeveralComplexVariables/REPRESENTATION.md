@@ -515,6 +515,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   nonintegrability independently of Lean's default value for an
   undefined integral. `p171_l52_powers` uses the original radius
   when the fiber is holomorphic on a neighborhood of the closed disc.
+- On p. 172, `ListsZeros` assigns an index to each copy of a zero.
+  The equality for arbitrary weights counts its analytic multiplicity.
+  These lists need no regularity in the parameter. `p172_l17` constructs
+  them from the initial count and proves holomorphy of the power sums
+  and the coefficients of `rootProduct`.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**

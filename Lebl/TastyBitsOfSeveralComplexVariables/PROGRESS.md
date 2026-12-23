@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 237 modules and the book aggregate is
+The build target for all 238 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 262 source records
+[issue register](coverage/issues.json) tracks the 261 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 204 | 15 | 69 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 205 | 15 | 68 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1665** | **102** | **262** |
+| **Total** | **371 of 371 exercise headings** | **1666** | **102** | **261** |
 
 ## Chapter00
 
@@ -575,6 +575,16 @@ The new proof differentiates the logarithmic derivative integral on the
 base. Its integer values and connectedness give the constant count as
 in the text. The central fiber with an isolated zero of order k gives
 the starting count by `centralOrder`.
+
+The contour construction of the Weierstrass polynomial on page 172
+(`p172_l17`) now follows Lebl's argument. Assign a label to each copy
+of each zero independently on every fiber. The power sums equal the
+integrals with monomial weights. Differentiating on the base gives
+holomorphy, and Exercise 6.2.1 expresses each elementary symmetric
+function as a polynomial in those sums. The coefficient formula then
+gives the Weierstrass polynomial, including its central specialization.
+The earlier implicit construction of the preparation theorem remains
+available independently.
 
 The drafts cover germs and convergent series, preparation by an implicit
 coefficient system, analytic division, root confinement and local sheets.

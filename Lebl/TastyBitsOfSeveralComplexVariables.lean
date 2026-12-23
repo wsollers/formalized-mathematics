@@ -171,6 +171,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Confinement
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Contour
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.FiberCount
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.WeightedBoundary
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.PowerSums
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.AnalyticDivision
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Preparation
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.LocalZeros
