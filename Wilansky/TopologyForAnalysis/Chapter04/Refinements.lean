@@ -17,10 +17,12 @@ theorem problem_4_1_124_hint (A : Set X) (notOpen : ¬ IsOpen A) :
   have finer : splitTopology A ≤ topology := fun _ opened =>
     ⟨opened.preimage continuous_subtype_val,opened.preimage continuous_subtype_val⟩
   have opened : IsOpen[splitTopology A] A := by
-    constructor
-    · rw [show (Subtype.val : A → X) ⁻¹' A = univ from eq_univ_of_forall fun p => p.property]
+    refine ⟨?_,?_⟩
+    · change IsOpen ((Subtype.val : A → X) ⁻¹' A)
+      rw [show (Subtype.val : A → X) ⁻¹' A = univ from eq_univ_of_forall fun p => p.property]
       exact isOpen_univ
-    · rw [show (Subtype.val : ↥(Aᶜ) → X) ⁻¹' A = ∅ from
+    · change IsOpen ((Subtype.val : ↥(Aᶜ) → X) ⁻¹' A)
+      rw [show (Subtype.val : ↥(Aᶜ) → X) ⁻¹' A = ∅ from
         eq_empty_iff_forall_notMem.2 fun p => p.property]
       exact isOpen_empty
   have same (S : Set X) (pullback : ∀ U, IsOpen[splitTopology A] U →
@@ -134,12 +136,13 @@ theorem problem_4_1_205_a : rationalRefinement < (inferInstance : TopologicalSpa
     inferInstance,failure⟩
 abbrev HausdorffRefinementLosesTThree := problem_4_1_205_a
 theorem problem_4_1_205_b : T4Space ℝ ∧ ¬ @T4Space ℝ rationalRefinement :=
-  ⟨inferInstance,fun normal => problem_4_1_205_a.2.2 (@T4Space.t3Space _ _ normal)⟩
+  ⟨inferInstance,fun normal =>
+    problem_4_1_205_a.2.2 (@T4Space.t3Space ℝ rationalRefinement normal)⟩
 abbrev SameRefinementLosesTFour := problem_4_1_205_b
 
 open Cardinal in
 theorem problem_4_1_204 [T2Space X] {D : Set X} (dense : Dense D) :
-    #X ≤ 2 ^ (2 ^ #D) := by
+    #X ≤ 2 ^ ((2 : Cardinal) ^ #D) := by
   let code (x : X) : Set (Set D) := {A | x ∈ closure (Subtype.val '' A)}
   have injective : Function.Injective code := by
     intro x y equal
