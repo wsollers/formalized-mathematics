@@ -135,7 +135,8 @@ theorem problem_4_1_203 [T25Space X] : ∃ t : TopologicalSpace X, topology ≤ 
     have dual : RegularOpen (closure A)ᶜ := by
       unfold RegularOpen p070_l51
       rw [closure_compl,show interior (closure A) = A from regular,interior_compl]
-    have closed : IsClosed[t] (closure A) := ⟨basic dual⟩
+    have closed : IsClosed[t] (closure A) :=
+      (@isOpen_compl_iff X (closure A) t).mp (basic dual)
     have smaller : closure[t] A ⊆ closure A :=
       @closure_minimal _ t _ _ subset_closure closed
     exact Subset.antisymm ((interior_maximal
