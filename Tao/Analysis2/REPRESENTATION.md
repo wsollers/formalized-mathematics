@@ -404,3 +404,21 @@ the outer limit. Exercise 3.1.6 follows the hint to apply Corollary
 2.2.3 to the two extensions and then restrict. Both the denominator’s
 nonvanishing on E and its nonzero limiting value are retained as in
 [Analysis I Proposition 9.3.14](../Analysis1/Chapter09/Limits.lean).
+
+## §3.2 Pointwise and uniform convergence
+
+`PointwiseIn` uses Chapter 1 sequence convergence at each argument.
+`UniformLimitIn` uses one strictly positive threshold with strict tail
+indices. Both take the target distance as a parameter and apply to any
+domain type. In Exercise 3.2.1 the shifts are indexed from zero, and
+passing to their positive tail leaves convergence unchanged.
+
+The power examples use the whole closed segment for differentiability
+within a set and the half-open segment for the left limit at one.
+In Example 3.2.6 the rectangular pulse has support [1/(2n),1/n].
+All integrals use Analysis I Chapter 11. The suggested continuous variant
+is supplied here by differentiating x^(n+1)(2−x^(n+1)) on [0,1].
+The moving bump uses convergence of symmetric Riemann truncations with
+real radii increasing to infinity. The geometric sums in Exercise 3.2.2
+are prefixes of the powers starting at exponent one. Restoring the
+constant term aligns them with Analysis I Lemma 7.3.3.

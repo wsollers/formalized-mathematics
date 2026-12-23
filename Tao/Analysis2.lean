@@ -18,3 +18,8 @@ import Tao.Analysis2.Chapter02.OrderTopology
 import Tao.Analysis2.Chapter02.SequentialTests
 import Tao.Analysis2.Chapter02.TopologicalConnectedness
 import Tao.Analysis2.Chapter03.LimitLaws
+import Tao.Analysis2.Chapter03.Pointwise
+import Tao.Analysis2.Chapter03.Powers
+import Tao.Analysis2.Chapter03.DisappearingArea
+import Tao.Analysis2.Chapter03.Shifts
+import Tao.Analysis2.Chapter03.GeometricSums
