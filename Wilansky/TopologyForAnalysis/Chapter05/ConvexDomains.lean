@@ -15,19 +15,20 @@ private def radialMap {S : Set E} (convex : Convex ℝ S) (opened : IsOpen S)
   have inside (y : S) : 0 < 1 - gauge S y.val :=
     sub_pos.2 (gauge_lt_one_of_mem_of_isOpen opened y.property)
   have regular := continuous_gauge convex (opened.mem_nhds center)
+  have landsInside (x : E) : (1 + gauge S x)⁻¹ • x ∈ S := by
+    apply setOf_gauge_lt_one_subset_self convex center (absorbent_nhds_zero (opened.mem_nhds center))
+    rw [mem_setOf_eq, gauge_smul_of_nonneg (inv_nonneg.2 (positive x).le), smul_eq_mul,
+      inv_mul_lt_iff₀ (positive x)]
+    linarith
   refine
-    { toFun := fun x => ⟨(1 + gauge S x)⁻¹ • x, ?_⟩
+    { toFun := fun x => ⟨(1 + gauge S x)⁻¹ • x, landsInside x⟩
       invFun := fun y => (1 - gauge S y.val)⁻¹ • y.val
       left_inv := ?_
       right_inv := ?_
       continuous_toFun := Continuous.subtype_mk
-        (((continuous_const.add regular).inv₀ fun x => (positive x).ne').smul continuous_id) _
+        (((continuous_const.add regular).inv₀ fun x => (positive x).ne').smul continuous_id) landsInside
       continuous_invFun := ((continuous_const.sub (regular.comp continuous_subtype_val)).inv₀
         fun y => (inside y).ne').smul continuous_subtype_val }
-  · apply setOf_gauge_lt_one_subset_self convex center (absorbent_nhds_zero (opened.mem_nhds center))
-    rw [mem_setOf_eq, gauge_smul_of_nonneg (inv_nonneg.2 (positive x).le), smul_eq_mul,
-      inv_mul_lt_iff₀ (positive x)]
-    linarith
   · intro x
     dsimp
     rw [gauge_smul_of_nonneg (inv_nonneg.2 (positive x).le), smul_eq_mul, smul_smul]
