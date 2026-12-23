@@ -7,7 +7,7 @@ namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter04
 open Set Bornology Chapter03
 variable {U S : Set ℂ} {p : ℂ} {a b : ℝ} {γ : ℝ → ℂ}
 
-private lemma shiftPath (h : Pieces true γ a b) (d : ℝ) :
+lemma shiftPath (h : Pieces true γ a b) (d : ℝ) :
     Pieces true (fun t => γ (t-d)) (a+d) (b+d) := by
   induction h with
   | @arc a b l v c k D n =>
@@ -22,7 +22,7 @@ private lemma shiftPath (h : Pieces true γ a b) (d : ℝ) :
       ((hasDerivAt_id' t).sub_const d)
   | join _ _ i j => exact i.join j
 
-private lemma loopArc (h : SimpleLoop γ a b) (m : p ∈ γ '' Icc a b) :
+lemma loopArc (h : SimpleLoop γ a b) (m : p ∈ γ '' Icc a b) :
     ∃ K : Set ℂ, IsClosed K ∧ p ∉ K ∧ ∃ η : ℝ → ℂ, ∃ c d,
       RegularPath η c d ∧ InjOn η (Icc c d) ∧
       Kᶜ ∩ (γ '' Icc a b) = η '' Ioo c d := by

@@ -89,6 +89,7 @@ import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.GraphPieces
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.Circles
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.Accumulation
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.Charts
+import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.AssembleLoops
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.Orientation
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter05.Zeros
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter05.Singularities

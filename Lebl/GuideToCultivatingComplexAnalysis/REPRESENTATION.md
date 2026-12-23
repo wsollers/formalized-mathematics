@@ -239,6 +239,12 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   rescaled bump has derivative of order `1/r` supported on a disc of
   area `4πr²`, so its contribution is bounded by a constant times `r`.
   Bisection keeps the sum of the radii bounded on each regular arc.
+- In Exercise 4.7.7 the inverse parameter on a closed regular arc
+  comes from §3.1. A real continuous extension of that coordinate
+  is used only to describe open neighborhoods. Reversing or shifting
+  an arc and joining at first return preserves piecewise regularity.
+  The endpoint count concerns a fixed finite subcover. The maximal
+  arc need not maximize length.
 - `PiecewiseBoundary` requires a bounded open set with a finite disjoint
   family of simple regular loops as frontier, and approach to each
   frontier point from outside the closure. This excludes a disc with
