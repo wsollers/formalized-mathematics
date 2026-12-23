@@ -1,7 +1,9 @@
 {
   "open": [
     {"id":"p041_l21","pdf":[41,41],"lines":[20,21],"issue":"Global quotient continuity does not follow from continuity at one point, even with an everywhere nonzero denominator. The spike at 1 divided by the constant 1 is continuous at 0 and discontinuous at 1. The pointwise quotient assertion follows by restricting the target of the pair and composing with division.","counterexample":"p041_l21_counterexample","correction":"corollary_2_2_3_a_div_corrected"},
-    {"id":"p041_l30","pdf":[41,41],"lines":[28,30],"issue":"The addition step gives continuity at the chosen point. Its global reading fails for the spike at 1 plus the constant 1, which is continuous at 0 and discontinuous at 1. Applying the pointwise result everywhere proves part (b).","counterexample":"p041_l21_counterexample","correction":"corollary_2_2_3_a"}
+    {"id":"p041_l30","pdf":[41,41],"lines":[28,30],"issue":"The addition step gives continuity at the chosen point. Its global reading fails for the spike at 1 plus the constant 1, which is continuous at 0 and discontinuous at 1. Applying the pointwise result everywhere proves part (b).","counterexample":"p041_l21_counterexample","correction":"corollary_2_2_3_a"},
+    {"id":"exercise_2_5_1_connected","pdf":[50,50],"lines":[33,36],"issue":"The exercise starts with arbitrary X. The empty space has no separation but fails the required nonemptiness for connectedness in Definition 2.4.1. The trivial topology is compact for all X and is connected exactly for nonempty X.","counterexample":"exercise_2_5_1_empty","correction":"exercise_2_5_1_connected_corrected"},
+    {"id":"exercise_2_5_4_trivial","pdf":[51,51],"lines":[6,7],"issue":"The unqualified failure of Hausdorff separation for the trivial topology needs two distinct points. On a singleton the separation condition is vacuous. The proof identifies precisely the Hausdorff trivial spaces.","counterexample":"exercise_2_5_4_singleton","correction":"exercise_2_5_4_trivial_corrected"}
   ],
   "exclusions": [
     {"pdf":[16,16],"lines":[10,13],"reason":"Intuition for the ε condition immediately preceding the definition of real distance."},

@@ -12,3 +12,5 @@ import Tao.Analysis2.Chapter02.IteratedLimits
 import Tao.Analysis2.Chapter02.SeparateContinuity
 import Tao.Analysis2.Chapter02.UniformArithmetic
 import Tao.Analysis2.Chapter02.Paths
+import Tao.Analysis2.Chapter02.CompatibleMetrics
+import Tao.Analysis2.Chapter02.Hausdorff

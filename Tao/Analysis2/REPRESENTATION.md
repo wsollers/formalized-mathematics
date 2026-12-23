@@ -307,3 +307,37 @@ image. For 2.4.8 the punctured line has connected closure. For 2.4.9
 each component is the union of connected sets containing a fixed
 point. Its closure is connected and thus lies in that same component.
 Exercise 2.4.10 includes the exact endpoint formula of Corollary 9.7.4.
+
+## §2.5 Topological spaces
+
+The family of open sets satisfies the empty-set, whole-space, finite
+intersection and arbitrary union laws. `topologyOfLaws` builds the
+registered topology from these laws. `topologyLaws` recovers all
+four laws from any registered topology. Neighborhoods in this book
+are open. The bridges to Lean’s neighborhood filter use an open
+neighborhood inside an arbitrary member of the filter. The induced
+family on E uses preimages under inclusion. Its image back in X gives
+the printed intersections with E. The open cover definition quantifies
+over index types in the space’s universe. The bridge to compactness
+also yields finite subcovers for covers indexed in other universes.
+
+The statements about the absence of metric structure on PDF 50 mean
+that the open sets alone do not determine the metric notions discussed.
+The supplied example compares real distance with its pullback by
+x ↦ x/(1+|x|). The inverse y ↦ y/(1−|y|) on the image gives the
+same opens. Only the compressed metric is bounded, only ordinary
+distance is complete, and the positive integers form a Cauchy sequence
+only in the compressed metric. The identity from the compressed line
+to the ordinary line cannot be uniformly continuous, since it fails
+to preserve that Cauchy sequence. These examples concern general
+spaces. They do not assert failure of Theorem 2.3.5 on compact domains.
+
+In Exercise 2.5.1 the original arbitrary set can be empty, in which
+case it cannot be connected by Definition 2.4.1. If the preceding
+more-than-one-point hypothesis also governs the last sentence, the
+connectedness criterion here implies that reading. In Exercise 2.5.4
+the trivial topology on a singleton is Hausdorff. A trivial space
+fails Hausdorff separation precisely when it has two distinct points.
+Both literal exceptions and exact corrected criteria are recorded.
+The direct two-ball and common-tail arguments prove Hausdorff
+separation for metric spaces and uniqueness of limits.

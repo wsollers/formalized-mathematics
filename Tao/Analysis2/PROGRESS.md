@@ -13,13 +13,16 @@
 | 2 | §2.2, PDF 42 line 47 through PDF 43 line 43, Exercises 2.2.9–12 | 9 | 0 | 0 |
 | 2 | §2.3, PDF 43 line 44 through PDF 45 line 29, all six exercises | 20 | 0 | 0 |
 | 2 | §2.4, PDF 45 line 30 through PDF 48 line 14, all ten exercises | 28 | 0 | 0 |
-| **Total** | **298 records** | **296** | **0** | **2** |
+| 2 | §2.5, definitions on PDF 48–50, Exercises 2.5.1–4, 11, 14 and parts of 10, 15 | 48 | 0 | 2 |
+| **Total** | **348 records** | **344** | **0** | **4** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
 The [issue ledger](coverage/issues.json) describes source defects and exclusions in the
-reviewed material. All 44 exercises of Chapter 1 are included. The two open
-records concern the scope of Corollary 2.2.3(a) on PDF 41. Both literal
-global readings are refuted and the corresponding pointwise results
-are proved. The next item is §2.5 on PDF 48. Chapters 3–8
-have only been mapped by page.
+reviewed material. All 44 exercises of Chapter 1 are included. Four literal
+readings remain open. The two global claims in Corollary 2.2.3(a)
+have checked counterexamples and pointwise corrections. In §2.5 the
+empty and singleton spaces show where nonemptiness and nontriviality
+are needed. Both corrected criteria are proved.
+The next item is Exercise 2.5.5 on PDF 51. Later exercises have been
+checked only as recorded above. Chapters 3–8 have only been mapped by page.
