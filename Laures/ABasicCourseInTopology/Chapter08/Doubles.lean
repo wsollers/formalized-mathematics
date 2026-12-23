@@ -202,6 +202,7 @@ theorem exercise_8_2_135_edges :
     apply Circle.coe_injective
     simp [Circle.coe_exp,Complex.exp_pi_mul_I]
   have fullTurn : Wrap 1 = 1 := by rw [wrap_exp,mul_one,Circle.exp_two_pi]
+  rw [one_div] at halfTurn
   simp [falling,rising,glide,halfTurn,fullTurn]
 abbrev CrosswiseEndpoints := exercise_8_2_135_edges
 
