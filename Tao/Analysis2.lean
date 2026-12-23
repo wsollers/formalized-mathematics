@@ -64,3 +64,9 @@ import Tao.Analysis2.Chapter04.PowerSeriesDerivative
 import Tao.Analysis2.Chapter04.PowerSeriesIntegral
 import Tao.Analysis2.Chapter04.RadiusByConvergence
 import Tao.Analysis2.Chapter04.PowerSeriesBoundary
+import Tao.Analysis2.Chapter04.RealAnalytic
+import Tao.Analysis2.Chapter04.HigherDerivatives
+import Tao.Analysis2.Chapter04.MonomialDerivatives
+import Tao.Analysis2.Chapter04.TaylorCoefficients
+import Tao.Analysis2.Chapter04.PolynomialAnalyticity
+import Tao.Analysis2.Chapter04.AbsolutePowers

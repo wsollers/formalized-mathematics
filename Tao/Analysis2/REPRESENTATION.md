@@ -615,3 +615,27 @@ At the center all positive-degree terms vanish. For the endpoint
 examples changing the constant coefficient leaves both convergence
 tests unchanged. The four patterns use geometric, harmonic, reflected
 harmonic and reciprocal-square coefficients.
+
+## §4.2 Real analyticity and Taylor coefficients
+
+An `Expansion` retains the domain, center, positive radius and
+coefficient sequence. It records the radius inequality and convergence
+to the stated function at every point of the open interval. Convergence
+on that entire interval already forces the inequality by Theorem
+4.1.6(a). The geometric example at a≠1 has coefficients (1−a)⁻ⁿ⁻¹.
+Remark 4.2.3 mentions complex analyticity without a specific claim.
+
+The derivative operator iterates `derivWithin` on the fixed domain.
+Differentiability to order k requires Volume I slopes at every point
+through order k−1, including the limit-point condition. For k=0 the
+function is unchanged. The recursive clauses in Definition 4.2.4 are
+proved equivalent to this representation.
+
+Differentiating a local expansion uses Theorem 4.1.6(d). At interior
+points restriction to the original domain preserves slopes. Iterating
+gives the rising product and factorial formulas. Evaluating at the
+center leaves the kth monomial contribution, as in Exercise 4.2.1.
+The proof of polynomial analyticity translates by the binomial formula
+first. The independent Taylor computation then checks its coefficients.
+The positive and negative sides of the absolute cube are handled
+separately and the two slopes at zero use the linear error criterion.
