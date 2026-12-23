@@ -93,8 +93,11 @@ theorem example_5_2_10_b :
   obtain ⟨a,b,inside,subset⟩ := mem_nhds_iff_exists_Ioo_subset.1 (openSource.mem_nhds x.property)
   let map : Ioo a b → ℝ := fun z => (change ⟨z,subset z.property⟩).val
   have regular : Continuous map := by unfold map; fun_prop
-  have distinct : Function.Injective map := fun _ _ h =>
-    Subtype.ext (congrArg Subtype.val (change.injective (Subtype.ext h)))
+  have distinct : Function.Injective map := by
+    intro u v same
+    apply Set.inclusion_injective subset
+    apply change.injective
+    exact Subtype.ext same
   let coordinate := convexChart (convex_Ioo a b) isOpen_Ioo ⟨x.val,inside⟩
   let curve := map ∘ coordinate
   obtain ⟨t,hit⟩ := coordinate.surjective ⟨x.val,inside⟩
