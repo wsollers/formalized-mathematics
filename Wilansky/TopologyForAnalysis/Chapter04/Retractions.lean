@@ -31,10 +31,20 @@ theorem problem_4_2_25 (outer : Retract S) {T : Set S} (inner : Retract T) :
   rw [fixes y,fixesS ⟨y,inside⟩]
 abbrev RetractsCompose := @problem_4_2_25
 
-def positivePart (x : ℝ) : Ici (0 : ℝ) := ⟨max x 0,le_max_right ..⟩
+def positivePart (x : ℝ) : Ici (0 : ℝ) := ⟨max x 0,mem_Ici.mpr (le_max_right x 0)⟩
+
+private theorem positivePartRetraction : Retraction positivePart := by
+  constructor
+  · unfold positivePart
+    apply Continuous.subtype_mk
+    exact continuous_id.max continuous_const
+  · intro x
+    apply Subtype.ext
+    change max x.val 0 = x.val
+    exact max_eq_left (mem_Ici.mp x.property)
+
 theorem problem_4_2_26 : Retract (Ici (0 : ℝ)) :=
-  ⟨positivePart,(continuous_id.max continuous_const).subtype_mk _,
-    fun x => Subtype.ext (max_eq_left x.property)⟩
+  ⟨positivePart,positivePartRetraction⟩
 abbrev ClosedHalfLineRetract := problem_4_2_26
 theorem problem_4_2_27_hint {r : X → S} (retracts : Retraction r) :
     S = {x : X | (r x : X) = x} := by
@@ -78,12 +88,11 @@ theorem problem_4_2_28_b : @T1Space ℕ .cofinite ∧ @Retract ℕ .cofinite {0}
   intro closed
   rcases (Chapter02.example_2_1_9 _).1 closed with full | finite
   · simp at full
-  · exact Set.infinite_univ (α := ℕ) (by simpa using finite.union (finite_singleton 0))
+  · exact (finite_singleton (0 : ℕ)).infinite_compl finite
 abbrev NonclosedTOneRetract := problem_4_2_28_b
 
 theorem problem_4_2_29 : ∃ S : Set ℝ, ∃ r : ℝ → S, Retraction r ∧ ¬ IsOpenMap r := by
-  refine ⟨Ici 0,positivePart,⟨(continuous_id.max continuous_const).subtype_mk _,
-    fun x => Subtype.ext (max_eq_left x.property)⟩,fun opened => ?_⟩
+  refine ⟨Ici 0,positivePart,positivePartRetraction,fun opened => ?_⟩
   let zero : Ici (0 : ℝ) := ⟨0,le_rfl⟩
   have near := opened (Iio 0) isOpen_Iio
   have member : zero ∈ positivePart '' Iio 0 := ⟨-1,by norm_num,Subtype.ext (by norm_num [positivePart,zero])⟩
