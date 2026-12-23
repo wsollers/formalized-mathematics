@@ -54,15 +54,23 @@ private theorem atLevel (pairs : Prop) (n : ℕ) : block pairs n ∈ 𝓤[blocks
 
 private theorem discreteBlocks (pairs : Prop) :
     @DiscreteTopology BlockPoint (blocks pairs).toTopologicalSpace := by
-  letI := blocks pairs
-  apply discreteTopology_iff_isOpen_singleton.mpr
-  intro x
-  apply isOpen_iff_ball_subset.mpr
-  rintro _ rfl
+  apply (@discreteTopology_iff_forall_isOpen BlockPoint (blocks pairs).toTopologicalSpace).mpr
+  intro S
+  apply (@p222_l58 BlockPoint (blocks pairs) S).mpr
+  intro x member
   refine ⟨_,atLevel pairs (x.1+1),?_⟩
   rintro y (same | ⟨_,large,_⟩)
-  · exact same.symm
+  · change x = y at same
+    exact same ▸ member
   · exact (Nat.not_succ_le_self _ large).elim
+
+private def blockHomeomorph (p q : Prop) (e : BlockPoint ≃ BlockPoint) :
+    @Homeomorph BlockPoint BlockPoint (blocks p).toTopologicalSpace (blocks q).toTopologicalSpace :=
+  have opened (pairs : Prop) :=
+    (@discreteTopology_iff_forall_isOpen BlockPoint (blocks pairs).toTopologicalSpace).mp
+      (discreteBlocks pairs)
+  ⟨e,continuous_def.2 fun U _ => opened p (e ⁻¹' U),
+    continuous_def.2 fun U _ => opened q (e.symm ⁻¹' U)⟩
 
 private theorem blockMap {p q : Prop} (f : BlockPoint → BlockPoint)
     (preserve : ∀ n, block p n ⊆ Prod.map f f ⁻¹' block q n) :
@@ -78,9 +86,9 @@ private def shift : BlockPoint ≃ BlockPoint where
 
 private theorem notEquivalent : ¬ Nonempty (@UniformEquiv BlockPoint BlockPoint
     (blocks True) (blocks False)) := by
-  rintro ⟨e⟩
-  obtain ⟨_,⟨n,rfl⟩,back⟩ := e.uniformContinuous_symm (atLevel True 0)
-  obtain ⟨_,⟨m,rfl⟩,forth⟩ := e.uniformContinuous (atLevel False n)
+  rintro ⟨⟨e,forward,backward⟩⟩
+  obtain ⟨_,⟨n,rfl⟩,back⟩ := backward (atLevel True 0)
+  obtain ⟨_,⟨m,rfl⟩,forth⟩ := forward (atLevel False n)
   let a : BlockPoint := (m,0,0)
   let b : BlockPoint := (m,0,1)
   have together : (e a,e b) ∈ block False n :=
@@ -116,11 +124,9 @@ theorem problem_11_2_203 :
     ∃ u v : UniformSpace (ℕ × ℤ × Fin 3), ¬ Nonempty (@UniformEquiv _ _ u v) ∧
       (∃ f : @Homeomorph _ _ u.toTopologicalSpace v.toTopologicalSpace, UniformContinuous[u,v] f) ∧
       (∃ g : @Homeomorph _ _ v.toTopologicalSpace u.toTopologicalSpace, UniformContinuous[v,u] g) := by
-  haveI := discreteBlocks True
-  haveI := discreteBlocks False
   refine ⟨blocks True,blocks False,notEquivalent,
-    ⟨⟨shift,continuous_of_discreteTopology,continuous_of_discreteTopology⟩,blockMap shift ?_⟩,
-    ⟨⟨Equiv.refl _,continuous_of_discreteTopology,continuous_of_discreteTopology⟩,blockMap id ?_⟩⟩
+    ⟨blockHomeomorph True False shift,blockMap (p := True) (q := False) shift ?_⟩,
+    ⟨blockHomeomorph False True (Equiv.refl _),blockMap (p := False) (q := True) id ?_⟩⟩
   · rintro n ⟨x,y⟩ (same | ⟨equal,large,row,allowed⟩)
     · exact .inl (congrArg shift same)
     · refine .inr ⟨equal,large,congrArg (fun k : ℤ => k-1) row,.inl ?_⟩
