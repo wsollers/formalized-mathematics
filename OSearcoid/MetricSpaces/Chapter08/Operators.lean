@@ -23,11 +23,11 @@ theorem derivativeValue (f : p163_l24) {g : C(Segment, ℝ)}
     (derivative : hasContinuousDerivative f.val g) : differentiate f = g := by
   obtain ⟨F, agrees, first⟩ := show hasContinuousDerivative f.val (differentiate f) from
     Classical.choose_spec f.property
-  obtain ⟨G, matches, second⟩ := derivative
+  obtain ⟨G, secondAgrees, second⟩ := derivative
   ext x
   have same : HasDerivWithinAt G (differentiate f x) Segment x.val :=
     (first x).congr_of_mem (fun y inside =>
-      (matches ⟨y, inside⟩).trans (agrees ⟨y, inside⟩).symm) x.property
+      (secondAgrees ⟨y, inside⟩).trans (agrees ⟨y, inside⟩).symm) x.property
   have unique := uniqueDiffOn_Icc_zero_one x.val x.property
   exact (same.derivWithin unique).symm.trans ((second x).derivWithin unique)
 
