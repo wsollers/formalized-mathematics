@@ -431,6 +431,26 @@ a line or polynomial with vanishing additive error from a ratio tending
 to one. For curves speed is the norm of velocity, not its square; curvature
 and a finite osculating circle have different nondegeneracy requirements.
 
+For §5.4 Exercise 9(g) (printed p. 263, PDF 284:17–20),
+`exercise_5_4_9_g` uses the usual frictionless model with constant
+downward acceleration g > 0, no air resistance and no impulse at
+separation. The normal reaction per unit mass is λ(1,2y). The velocity
+is tangent while on the ice, so the normal force does no work.
+Combining the speed squared 2g(1−y) with x′ = −2y y′ gives
+(1+4y²)y′² = 2g(1−y). With u = √(1−y), time has positive derivative
+2√(1+4y²)/√(2g), including at the initial state. An integral of this
+rate supplies the time parameter. Its derivative is the only use
+of the fundamental theorem of calculus. `Iceberg.ContactMotion`
+checks the parametrized position, velocity, acceleration and energy
+identities directly. The contact equations extend beyond the physical
+arc only to check the sign of the reaction.
+
+In `Iceberg.Departure`, λ has the sign of 4y³ + 3y − 2.
+Call the unique zero h and set w = √(gh). With t measured from
+detachment the second arc is x = 1−h²+2hwt, y = h−wt−gt²/2.
+Its signed clearance x+y²−1 equals gwt³+g²t⁴/4. This prevents
+recontact before the first ground time (√3−1)w/g.
+
 **Complex analysis.** `ℂ` carries its Euclidean norm. Use `arg` in
 `(−π,π]` for the principal angle and all integral lifts for the argument
 set of a nonzero point. Root branches use `0 ≤ k < n`; the zero fiber is
