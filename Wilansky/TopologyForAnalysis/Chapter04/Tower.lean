@@ -63,7 +63,7 @@ theorem avoidBounded {S : Set Point} (bound : ℕ)
 theorem closedPoint (x : Point) : IsClosed {x} := by
   cases x with
   | none =>
-    exact ⟨⟨fun _ _ => Eventually.of_forall fun _ _ impossible => by cases impossible,
+    exact ⟨⟨fun _ _ => Eventually.of_forall fun _ _ impossible => (by cases impossible),
       fun impossible => (impossible rfl).elim⟩⟩
   | some q =>
     apply avoidBounded (height q)
@@ -131,7 +131,7 @@ theorem regular : RegularSpace Point := by
       · exact inside (high _ large)
   | some (inr p) =>
     have isolated : IsOpen ({cell p} : Set Point) :=
-      ⟨fun _ impossible => by cases impossible,fun impossible => by cases impossible⟩
+      ⟨fun _ impossible => (by cases impossible),fun impossible => by cases impossible⟩
     exact ⟨_,isolated.mem_nhds rfl,closedPoint _,singleton_subset_iff.2 (inside member)⟩
   | some (inl a) =>
     have basic : IsOpen (star a U) := by
@@ -153,8 +153,12 @@ theorem forced (f : C(Point,ℝ)) : ∃ r : ℝ, ∀ row : Row, ∀ j : ℕ,
   have small (a : Row) (k : ℕ) : (bad a k).Finite := by
     have opened := (Metric.isOpen_ball (x := f (vertex (inl a))) (ε := reciprocal k)).preimage f.continuous
     exact opened.1 (inl a) (Metric.mem_ball_self (reciprocalPositive k))
-  obtain ⟨r,outside⟩ := ((countable_iUnion fun a => countable_iUnion fun k =>
-    (small a k).countable).image fun p => p.2.2).exists_notMem
+  let missedColumns := (fun p : Cell => p.2.2) '' ⋃ a, ⋃ k, bad a k
+  have countable : missedColumns.Countable :=
+    (countable_iUnion fun a => countable_iUnion fun k => (small a k).countable).image
+      (fun p => p.2.2)
+  obtain ⟨r,outside⟩ := (ne_univ_iff_exists_notMem missedColumns).mp
+    (fun full => not_countable_univ (α := ℝ) (full ▸ countable))
   refine ⟨r,fun row j => ?_⟩
   by_contra different
   obtain ⟨k,smallGap⟩ := smallReciprocal (dist_pos.2 different)
@@ -182,6 +186,7 @@ theorem p081_l31_t3 : T3Space Point ∧ ¬ T35Space Point := by
     have few : {p | ¬ (adjacent (inr column) p → f (cell p) ∈ U)}.Finite :=
       (opened.preimage f.continuous).1 (inr column) member
     obtain ⟨N,bound⟩ := (few.image (fun p => p.1.2)).bddAbove
+    change ∀ᶠ k : ℕ in atTop, f (vertex (inl (i,k))) ∈ V
     filter_upwards [eventually_gt_atTop N] with k late
     apply smaller
     rw [← fixed (i,k) n]
