@@ -118,8 +118,11 @@ abbrev PositiveHyperbolaIsClosedAndProjectsToTheOpenRay := p303_l04
 
 theorem rayNotClosed : ¬ IsClosed (Ioi (0:ℝ)) := by
   intro closed
-  have member : (0:ℝ) ∈ closure (Ioi 0) := by simp [closure_Ioi]
-  exact lt_irrefl _ (closed.closure_eq ▸ member : (0:ℝ) ∈ Ioi 0)
+  have member : (0:ℝ) ∈ closure (Ioi 0) := by
+    rw [closure_Ioi]
+    exact mem_Ici.mpr (le_refl (0 : ℝ))
+  rw [closed.closure_eq] at member
+  exact lt_irrefl (0 : ℝ) (mem_Ioi.mp member)
 
 theorem exercise_8_18_a :
     ∃ f : Plane → ℝ, Surjective f ∧ IsOpenMap f ∧ ¬ IsClosedMap f := by
@@ -144,10 +147,12 @@ theorem p153_l10 : IsClosed {x : PuncturedLine | 0 < x.val} ∧
       Set.ext fun x => lt_iff_le_and_ne.trans
         (and_iff_left (show 0 ≠ x.val from Ne.symm x.property))]
     exact isClosed_le continuous_const continuous_subtype_val
-  refine Subset.antisymm ?_ (fun y positive => ⟨⟨y⁻¹, (inv_pos.mpr positive).ne'⟩,
-    inv_pos.mpr positive, inv_inv _⟩)
-  rintro _ ⟨x, positive, rfl⟩
-  exact inv_pos.mpr positive
+  apply Subset.antisymm
+  · rintro _ ⟨x, positive, rfl⟩
+    exact mem_Ioi.mpr (inv_pos.mpr (show 0 < x.val from positive))
+  intro y member
+  have positive : 0 < y⁻¹ := inv_pos.mpr (mem_Ioi.mp member)
+  exact ⟨⟨y⁻¹, positive.ne'⟩, positive, inv_inv y⟩
 abbrev PositiveRayIsRelativelyClosedAndInvariantUnderReciprocation := p153_l10
 
 theorem question_8_4_2_reciprocal :
