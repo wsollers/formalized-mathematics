@@ -84,7 +84,8 @@ abbrev PairedCoordinateField := theorem_11_15_odd
 
 theorem figure_11_21 {x v : Point n} (hx : ‖x‖ = 1) (hv : v ≠ 0) (ht : ⟪x,v⟫ = 0) :
     ‖normalize v‖ = 1 ∧ ⟪x,normalize v⟫ = 0 ∧ ∀ a : ℝ, normalize v ≠ a • x := by
-  have h : ⟪x,normalize v⟫ = 0 := by simp [normalize,real_inner_smul_right,ht]
+  have h : ⟪x,NormedSpace.normalize v⟫ = 0 := by
+    simp [NormedSpace.normalize, real_inner_smul_right, ht]
   refine ⟨norm_normalize hv,h,fun a he => ?_⟩
   rw [he,real_inner_smul_self_right,hx] at h
   have ha : a = 0 := by simpa using h
@@ -149,9 +150,12 @@ theorem exercise_11_20 (v : C(Skin 2, Point 2)) (hv : ∀ p, v p ≠ 0) :
       rw [ContinuousAt,show w x = 0 by simp [w,h],tendsto_zero_iff_norm_tendsto_zero]
       refine squeeze_zero (g := fun y : Solid 2 => ‖y.val‖ * B) (fun _ => norm_nonneg _)
         (fun y => ?_) ?_
-      · rw [w,norm_smul,Real.norm_of_nonneg (norm_nonneg _)]
+      · change ‖‖y.val‖ • u (clip (NormedSpace.normalize y.val))‖ ≤ ‖y.val‖ * B
+        rw [norm_smul, Real.norm_of_nonneg (norm_nonneg _)]
         exact mul_le_mul_of_nonneg_left (hB _ trivial) (norm_nonneg _)
-      · simpa [h] using (continuous_subtype_val.norm.mul (continuous_const (y := B))).tendsto x
+      · have continuousBound : Continuous (fun y : Solid 2 => ‖y.val‖ * B) :=
+          continuous_subtype_val.norm.mul_const B
+        simpa only [h, norm_zero, zero_mul] using continuousBound.tendsto x
     · have hn : ContinuousAt (fun y : Solid 2 => normalize y.val) x :=
         (continuous_subtype_val.norm.continuousAt.inv₀ (norm_ne_zero_iff.mpr h)).smul
           continuous_subtype_val.continuousAt
@@ -159,8 +163,8 @@ theorem exercise_11_20 (v : C(Skin 2, Point 2)) (hv : ∀ p, v p ≠ 0) :
         (u.continuous.continuousAt.comp (clip_cont.continuousAt.comp hn))
   refine ⟨⟨w,hw⟩,fun x => ?_,fun x => ?_⟩
   · change ‖x.val‖ • u (clip (normalize x.val)) = v x
-    rw [normalize_eq_self_of_norm_eq_one (Chapter10.unit x),Chapter10.unit x,one_smul,
-      clip_fixed (includeSkin x),hu]
+    rw [normalize_eq_self_of_norm_eq_one (Chapter10.unit x), Chapter10.unit x, one_smul]
+    exact (congrArg u (clip_fixed (includeSkin x))).trans (hu x)
   · change w x = 0 ↔ _
     by_cases h : x.val = 0
     · simp [w,h]
