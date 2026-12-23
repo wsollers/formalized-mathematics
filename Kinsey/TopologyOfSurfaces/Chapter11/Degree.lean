@@ -34,9 +34,9 @@ theorem p231_l05 (e d : Coordinate n) (f : C(Sphere n,Sphere n)) :
   have hz (z : singular (Sphere n) n) :
       ((homology n).map (TopCat.ofHom f)).hom z = Degree e f • z := by
     apply e.injective
-    rw [p231_l04,map_smul,smul_eq_mul]
+    rw [p231_l04, e.map_smul, smul_eq_mul]
   have h := p231_l04 d f (d.symm 1)
-  rw [hz,map_smul,d.apply_symm_apply,smul_eq_mul,mul_one,mul_one] at h
+  rw [hz, d.map_smul, d.apply_symm_apply, smul_eq_mul, mul_one, mul_one] at h
   exact h
 abbrev IndependentOfHomologyGenerator := @p231_l05
 
@@ -89,10 +89,12 @@ theorem p232_l08 {V : Type} (a b : V) (tail : List V) (f : V → V)
 abbrev ReflectionNegatesOrientedBoundary := @p232_l08
 
 def p232_l23 {X : Type} [TopologicalSpace X] (v : C(X, Point (n+1))) (h : ∀ p, v p ≠ 0) :
-    C(X, Sphere n) :=
-  ⟨fun x => ⟨normalize (v x), by simp [Metric.mem_sphere,h]⟩,
-    ((v.continuous.norm.inv₀ (fun x => norm_ne_zero_iff.mpr (h x))).smul
-      v.continuous).subtype_mk _⟩
+    C(X, Sphere n) := by
+  refine ⟨fun x => ⟨NormedSpace.normalize (v x),
+    mem_sphere_zero_iff_norm.mpr (norm_normalize (h x))⟩, ?_⟩
+  apply Continuous.subtype_mk
+  have inverseNorm := v.continuous.norm.inv₀ (fun x => norm_ne_zero_iff.mpr (h x))
+  exact inverseNorm.smul v.continuous
 abbrev Direction := @p232_l23
 
 def Winding {D : Type} [TopologicalSpace D] (e : Coordinate n)
@@ -136,8 +138,17 @@ theorem exercise_11_10 (e : Coordinate n) (v : C(Point (n+1), Point (n+1)))
 abbrev WindingWithTransportedOrientation := @exercise_11_10
 
 theorem figure_11_9 (hn : 0 < n) (e : Coordinate n) (a : Point (n+1)) (ha : a ≠ 0)
-    (c : C(Sphere n, D)) : Winding e (ContinuousMap.const D a) c (fun _ => ha) = 0 :=
-  exercise_11_8 hn e ⟨normalize a,by simp [Metric.mem_sphere,ha]⟩
+    (c : C(Sphere n, D)) : Winding e (ContinuousMap.const D a) c (fun _ => ha) = 0 := by
+  let direction : Sphere n :=
+    ⟨NormedSpace.normalize a, mem_sphere_zero_iff_norm.mpr (norm_normalize ha)⟩
+  have constantDirection : Direction ((ContinuousMap.const D a).comp c) (fun _ => ha) =
+      ContinuousMap.const (Sphere n) direction := by
+    apply ContinuousMap.ext
+    intro x
+    rfl
+  unfold Winding
+  rw [constantDirection]
+  exact exercise_11_8 hn e direction
 abbrev ConstantFieldWinding := @figure_11_9
 
 theorem theorem_11_6 (hn : 0 < n) (e : Coordinate n) (d : D ≃ₜ Solid (n+1))
