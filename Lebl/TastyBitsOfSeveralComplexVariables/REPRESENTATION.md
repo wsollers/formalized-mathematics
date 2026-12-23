@@ -209,6 +209,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   printed displacement. Thus the transverse closed disc has center
   `s` and radius `s`. Thickening allows perturbations in every ambient
   coordinate, uniformly over the entire rim and translated disc.
+  In `figureMap` the radii on the contact and transverse axes are
+  `R + ε` and `s + ε`. Each remaining axis has radius `ε`. The two
+  arms on p. 76 use just the contact and transverse inequalities.
+  They contain the standard figure from p. 49 with thresholds
+  `(R − ε)/(R + ε)` and `ε/(s + ε)`, with the same filled polydisc.
 - `false` tests nonnegativity, `true` strict positivity on nonzero
   directions. A weak point passes only the former. `leviIndex` uses the
   maximal complex dimensions of negative and positive definite subspaces

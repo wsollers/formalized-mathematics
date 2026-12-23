@@ -1,5 +1,6 @@
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.CartanThullen
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Transport
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Hartogs
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Topology.Connected.Clopen
@@ -254,6 +255,232 @@ theorem p076_l15 {p v : Space n} {r : Space n → ℝ} {W : Set (Space n)}
 abbrev NegativeLeviContactDiscs := @p076_l15
 
 end ThickenedDiscs
+
+section HartogsPlacement
+
+-- Complete v and w to a basis by keeping all but two of the old
+-- coordinate vectors. A nonzero two-row minor identifies the two
+-- coordinates to be replaced.
+private lemma chooseRows {p v w : Space n} {h : Space n → ℝ} (nv : v ≠ 0)
+    (tangent : v ∈ p064_l110 h p) (transverse : fderiv ℝ h p w = -1) :
+    ∃ i j, i ≠ j ∧ v i ≠ 0 ∧ v i * w j - v j * w i ≠ 0 := by
+  obtain ⟨i,hi⟩ : ∃ i, v i ≠ 0 := by
+    by_contra! zero
+    exact nv (funext zero)
+  have minor : ∃ j, v i * w j - v j * w i ≠ 0 := by
+    by_contra! vanishes
+    let c := w i / v i
+    have parallel : w = c • v := by
+      funext j
+      change w j = w i / v i * v j
+      field_simp
+      linear_combination vanishes j
+    have split : c • v = c.re • v + c.im • I • v := by
+      rw [← Complex.coe_smul,← Complex.coe_smul,← mul_smul,← add_smul,re_add_im]
+    rw [parallel,split,map_add,map_smul,map_smul,tangent.1,tangent.2] at transverse
+    norm_num at transverse
+  obtain ⟨j,hj⟩ := minor
+  exact ⟨i,j,fun eq => hj (by rw [eq,sub_self]),hi,hj⟩
+
+private def otherAxes (i j : Fin n) : Space n →ₗ[ℂ] Space n where
+  toFun x k := if k = i ∨ k = j then 0 else x k
+  map_add' x y := by ext k; by_cases e : k = i ∨ k = j <;> simp [e]
+  map_smul' c x := by ext k; by_cases e : k = i ∨ k = j <;> simp [e]
+
+private def figureMap (p v w : Space n) (i j : Fin n) (R s ε : ℝ) (x : Space n) :=
+  p + ((s : ℂ) + ((s + ε : ℝ) : ℂ) * x j) • w +
+    (((R + ε : ℝ) : ℂ) * x i) • v + (ε : ℂ) • otherAxes i j x
+
+private lemma figureLinearPart {p v w : Space n} {i j : Fin n} (vi : v i ≠ 0)
+    (minor : v i * w j - v j * w i ≠ 0)
+    {R s ε : ℝ} (hr : 0 < R) (hs : 0 < s) (he : 0 < ε) :
+    ∃ L : Space n ≃L[ℂ] Space n,
+      ∀ x, figureMap p v w i j R s ε x = (p + (s : ℂ) • w) + L x := by
+  let L : Space n →ₗ[ℂ] Space n :=
+    (((s+ε : ℝ) : ℂ) • LinearMap.proj j).smulRight w +
+      (((R+ε : ℝ) : ℂ) • LinearMap.proj i).smulRight v + (ε : ℂ) • otherAxes i j
+  have formula (x) : L x = (((s+ε : ℝ) : ℂ) * x j) • w +
+      (((R+ε : ℝ) : ℂ) * x i) • v + (ε : ℂ) • otherAxes i j x := rfl
+  have kernel (x) (zero : L x = 0) : x = 0 := by
+    have first := congrFun zero i
+    have second := congrFun zero j
+    simp [formula,otherAxes,smul_eq_mul] at first second
+    rw [← Complex.ofReal_add,← Complex.ofReal_add] at first second
+    have cross : (((s+ε : ℝ) : ℂ) * x j) * (v i * w j - v j * w i) = 0 := by
+      linear_combination (v i) * second - (v j) * first
+    have xj := (mul_eq_zero.mp ((mul_eq_zero.mp cross).resolve_right minor)).resolve_left
+      (Complex.ofReal_ne_zero.mpr (add_pos hs he).ne')
+    have xi : x i = 0 := by
+      rw [xj,mul_zero,zero_mul,zero_add] at first
+      have nonzero := Complex.ofReal_ne_zero.mpr (add_pos hr he).ne'
+      exact (mul_eq_zero.mp ((mul_eq_zero.mp first).resolve_right vi)).resolve_left nonzero
+    rw [formula,xi,xj,mul_zero,mul_zero,zero_smul,zero_smul,zero_add,zero_add] at zero
+    have axes := (smul_eq_zero.mp zero).resolve_left (Complex.ofReal_ne_zero.mpr he.ne')
+    ext k
+    by_cases e : k = i ∨ k = j
+    · rcases e with rfl | rfl <;> assumption
+    · simpa [otherAxes,e] using congrFun axes k
+  have injective := LinearMap.ker_eq_bot.mp (LinearMap.ker_eq_bot'.mpr kernel)
+  refine ⟨(LinearEquiv.ofInjectiveEndo L injective).toContinuousLinearEquiv,fun x => ?_⟩
+  change figureMap p v w i j R s ε x = (p + (s : ℂ) • w) + L x
+  rw [formula]
+  simp [figureMap,add_smul,add_assoc]
+
+private lemma figureCenter {p v w : Space n} {i j : Fin n} (diff : i ≠ j)
+    (R : ℝ) {s ε : ℝ} (hs : 0 < s) (he : 0 < ε) :
+    p ∈ p050_l12 (figureMap p v w i j R s ε) := by
+  let c := -(s : ℂ) / ((s + ε : ℝ) : ℂ)
+  let x : Space n := Pi.single j c
+  have norm : ‖c‖ < 1 := by
+    rw [show c = -(s : ℂ) / ((s + ε : ℝ) : ℂ) from rfl,norm_div,norm_neg,
+      Complex.norm_real,Complex.norm_real,Real.norm_of_nonneg hs.le,
+      Real.norm_of_nonneg (add_pos hs he).le]
+    exact (div_lt_one (add_pos hs he)).mpr (lt_add_of_pos_right _ he)
+  have extras : otherAxes i j x = 0 := by
+    ext k
+    by_cases e : k = j <;> simp [otherAxes,x,e]
+  refine ⟨x,p013_l32.mpr (fun k => ?_),?_⟩
+  · by_cases e : k = j <;> simp [x,e,norm]
+  · have center : (s : ℂ) + ((s + ε : ℝ) : ℂ) * c = 0 := by
+      rw [show c = -(s : ℂ) / ((s + ε : ℝ) : ℂ) from rfl,mul_div_cancel₀ _
+        (Complex.ofReal_ne_zero.mpr (add_pos hs he).ne'),add_neg_cancel]
+    have xi : x i = 0 := by simp [x,diff]
+    have xj : x j = c := by simp [x]
+    unfold figureMap
+    rw [extras,xi,xj,center,mul_zero,zero_smul,zero_smul,smul_zero,add_zero,add_zero,add_zero]
+
+-- As the transverse displacement and widths tend to zero, the
+-- whole filled polydisc collapses onto the original contact disc.
+private lemma filledFits {p v w : Space n} {R : ℝ} (hr : 0 < R) (i j : Fin n)
+    (op : IsOpen U) (base : ∀ z ∈ closedBall (0 : ℂ) R, p + z • v ∈ U) :
+    ∀ᶠ q : ℝ × ℝ in 𝓝 (0,0), ∀ x ∈ closedBall (0 : Space n) 1,
+      figureMap p v w i j R q.1 q.2 x ∈ U := by
+  apply (isCompact_closedBall _ _).eventually_forall_of_forall_eventually
+  intro x hx
+  have size : ‖x i‖ ≤ 1 := (norm_le_pi_norm x i).trans (by simpa using hx)
+  have hit := base ((R : ℂ) * x i) (by
+    rw [mem_closedBall,dist_zero_right,norm_mul,Complex.norm_real,Real.norm_of_nonneg hr.le]
+    exact mul_le_of_le_one_right hr.le size)
+  have cont : Continuous (fun y : (ℝ × ℝ) × Space n =>
+      figureMap p v w i j R y.1.1 y.1.2 y.2) := by
+    unfold figureMap
+    have axes := (otherAxes i j).continuous_of_finiteDimensional
+    fun_prop
+  exact (cont.continuousAt (x := ((0,0),x))).preimage_mem_nhds
+    (op.mem_nhds (by simpa [figureMap] using hit))
+
+-- In the zero-width limit the two arms lie respectively on the
+-- thickened rim and on the translated disc. Compactness gives one
+-- positive width for all points, including the unused coordinates.
+private lemma armsFit {p v w : Space n} {R s δ : ℝ} (hr : 0 < R) (hs : 0 < s)
+    (hd : 0 < δ) (i j : Fin n) (op : IsOpen U) (fit : thickDiscAndRim U p v w R s δ) :
+    ∀ᶠ ε in 𝓝 (0 : ℝ), ∀ x ∈ closedBall (0 : Space n) 1,
+      R - ε < (R + ε) * ‖x i‖ ∨ (s + ε) * ‖x j‖ < ε →
+        figureMap p v w i j R s ε x ∈ U := by
+  apply (isCompact_closedBall _ _).eventually_forall_of_forall_eventually
+  intro x hx
+  have size (k) : ‖x k‖ ≤ 1 := (norm_le_pi_norm x k).trans (by simpa using hx)
+  by_cases edge : ‖x i‖ = 1 ∨ x j = 0
+  · have hit : figureMap p v w i j R s 0 x ∈ U := by
+      rcases edge with rim | disc
+      · have radial : (R : ℂ) * x i ∈ sphere (0 : ℂ) R := by
+          simp [rim,Real.norm_of_nonneg hr.le]
+        have transverse : (s : ℂ) + (s : ℂ) * x j ∈ closedBall (s : ℂ) s := by
+          rw [mem_closedBall,dist_eq_norm,add_sub_cancel_left,norm_mul,Complex.norm_real,
+            Real.norm_of_nonneg hs.le]
+          exact mul_le_of_le_one_right hs.le (size j)
+        simpa [figureMap,line] using fit.2 _ radial _ transverse 0 (mem_closedBall_self hd.le)
+      · have radial : (R : ℂ) * x i ∈ closedBall (0 : ℂ) R := by
+          rw [mem_closedBall,dist_zero_right,norm_mul,Complex.norm_real,Real.norm_of_nonneg hr.le]
+          exact mul_le_of_le_one_right hr.le (size i)
+        simpa [figureMap,line,disc] using fit.1 _ radial 0 (mem_closedBall_self hd.le)
+    have cont : Continuous (fun y : ℝ × Space n => figureMap p v w i j R s y.1 y.2) := by
+      unfold figureMap
+      have axes := (otherAxes i j).continuous_of_finiteDimensional
+      fun_prop
+    filter_upwards [(cont.continuousAt (x := (0,x))).preimage_mem_nhds (op.mem_nhds hit)]
+      with y hy using fun _ => hy
+  · push Not at edge
+    have small : R * ‖x i‖ < R := mul_lt_of_lt_one_right hr ((size i).lt_of_ne edge.1)
+    have away := mul_pos hs (norm_pos_iff.mpr edge.2)
+    have outer : ∀ᶠ y : ℝ × Space n in 𝓝 (0,x), (R + y.1) * ‖y.2 i‖ < R - y.1 :=
+      (isOpen_lt (show Continuous (fun y : ℝ × Space n => (R + y.1) * ‖y.2 i‖) by fun_prop)
+        (show Continuous (fun y : ℝ × Space n => R - y.1) by fun_prop)).eventually_mem
+        (by simp [small])
+    have inner : ∀ᶠ y : ℝ × Space n in 𝓝 (0,x), y.1 < (s + y.1) * ‖y.2 j‖ :=
+      (isOpen_lt continuous_fst
+        (show Continuous (fun y : ℝ × Space n => (s + y.1) * ‖y.2 j‖) by fun_prop)).eventually_mem
+        (by simp [away])
+    filter_upwards [outer,inner] with y ho hi
+    exact fun arm => False.elim (arm.elim ho.not_gt hi.not_gt)
+
+-- Page 76. The full printed arms only constrain i or j. They
+-- contain the standard Hartogs figure, whose inner arm also shrinks
+-- all the unused coordinates. Either way the filled polydisc is the same.
+theorem p076_l38 {p v : Space n} {r : Space n → ℝ}
+    (smooth : p054_l25 U) (definer : oriented ∞ U p r)
+    (tangent : v ∈ p064_l110 r p) (negative : (p066_l90 r p v v).re < 0) :
+    ∃ V T f g B i j a b, IsOpen V ∧ IsOpen T ∧ definition_1_4_1 V T f g ∧ f p = p ∧
+      (∃ (c : Space n) (L : Space n ≃L[ℂ] Space n), ∀ x, B x = c + L x) ∧
+      i ≠ j ∧ a ∈ Ioo (0 : ℝ) 1 ∧ b ∈ Ioo (0 : ℝ) 1 ∧
+      MapsTo B (UnitPolydisc n) V ∧ p ∈ p050_l12 B ∧
+      (∀ x ∈ UnitPolydisc n, a < ‖x i‖ ∨ ‖x j‖ < b → f (B x) ∈ U) ∧
+      ∀ F : Space n → ℂ, DifferentiableOn ℂ F U →
+        p048_l32 (p049_l09 {i} a b) (UnitPolydisc n) (F ∘ f ∘ B) := by
+  obtain ⟨V,T,f,g,h,w,R,hr,o,t,pv,chart,fixed,_,_,ht,transverse,inside,thick⟩ :=
+    p076_l15 (W := univ) univ_mem smooth definer tangent negative
+  have nv : v ≠ 0 := by intro e; simp [e,p068_l03] at negative
+  obtain ⟨i,j,diff,vi,minor⟩ := chooseRows nv ht transverse
+  have base (z) (hz : z ∈ closedBall (0 : ℂ) R) : p + z • v ∈ V := by
+    by_cases ne : z = 0
+    · simpa [ne] using pv
+    · simpa [line] using (inside 0 (left_mem_Icc.mpr hr.le) z hz (.inr ne)).1
+  obtain ⟨S,ns,E,ne,full⟩ := mem_nhds_prod_iff.mp (filledFits (w := w) hr i j o base)
+  have positive : ∀ᶠ t : ℝ in 𝓝[>] 0, 0 < t := self_mem_nhdsWithin
+  obtain ⟨s,hs,small,δ,hd,_,fit⟩ :=
+    (positive.and ((eventually_mem_set.mpr ns).filter_mono nhdsWithin_le_nhds
+      |>.and thick)).exists
+  have hol := (map_iff o).mp chart.1
+  have patchOpen := hol.continuousOn.isOpen_inter_preimage o smooth.1
+  have arms := armsFit hr hs hd i j patchOpen fit
+  have narrow : ∀ᶠ ε : ℝ in 𝓝 0, ε ∈ E ∧ ε < R ∧ ε < s := by
+    filter_upwards [ne,gt_mem_nhds hr,gt_mem_nhds hs] with ε h a b using ⟨h,a,b⟩
+  obtain ⟨ε,hε,⟨ein,leR,_⟩,both⟩ := (positive.and
+    ((narrow.and arms).filter_mono nhdsWithin_le_nhds)).exists
+  let a := (R - ε) / (R + ε)
+  let b := ε / (s + ε)
+  have ha : a ∈ Ioo (0 : ℝ) 1 :=
+    ⟨div_pos (sub_pos.mpr leR) (by positivity),(div_lt_one (by positivity)).mpr (by linarith)⟩
+  have hb : b ∈ Ioo (0 : ℝ) 1 :=
+    ⟨div_pos hε (by positivity),(div_lt_one (by positivity)).mpr (by linarith)⟩
+  let B := figureMap p v w i j R s ε
+  obtain ⟨L,affine⟩ := figureLinearPart (p := p) vi minor hr hs hε
+  have filled : MapsTo B (UnitPolydisc n) V :=
+    fun x hx => full (show (s,ε) ∈ S ×ˢ E from ⟨small,ein⟩) x (ball_subset_closedBall hx)
+  have included (x : Space n) (hx : x ∈ UnitPolydisc n)
+      (arm : a < ‖x i‖ ∨ ‖x j‖ < b) : f (B x) ∈ U := by
+    have place : B x ∈ V ∩ f ⁻¹' U := by
+      apply both x (ball_subset_closedBall hx)
+      rcases arm with outer | inner
+      · exact Or.inl (by rw [mul_comm]; exact (div_lt_iff₀ (add_pos hr hε)).mp outer)
+      · exact Or.inr (by rw [mul_comm]; exact (lt_div_iff₀ (add_pos hs hε)).mp inner)
+    exact place.2
+  refine ⟨V,T,f,g,B,i,j,a,b,o,t,chart,fixed,⟨_,L,affine⟩,diff,ha,hb,filled,
+    figureCenter diff R hs hε,included,?_⟩
+  intro F dF
+  have maps : MapsTo (f ∘ B) (p049_l09 {i} a b) U := by
+    rintro x ⟨hx,outer|inner⟩
+    · exact included x hx (.inl (outer i rfl))
+    · exact included x hx (.inr (inner j diff.symm))
+  have db : Differentiable ℂ B := by
+    have eq : B = fun x => (p + (s : ℂ) • w) + L x := funext affine
+    rw [eq]; fun_prop
+  exact theorem_2_1_4 {i} a b ha hb (dF.comp
+    (hol.comp db.differentiableOn (filled.mono_left (fun _ hx => hx.1))) maps)
+
+abbrev HartogsFigureAtNegativeLeviPoint := @p076_l38
+
+end HartogsPlacement
 
 -- Page 77 gives the continuity principle as a second finish. Compose
 -- the translated discs with the chart before passing to the limit.
