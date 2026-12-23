@@ -49,12 +49,12 @@ abbrev InvariantsCannotDistinguish := @p085_l10
 theorem p085_l21_hausdorff : TopologicalInvariant (fun A [_] => T2Space A) := by
   intro A B topologyA topologyB change separated
   exact change.t2Space
-abbrev HausdorffInvariant := p085_l21_hausdorff
+abbrev HausdorffInvariant := @p085_l21_hausdorff
 
 theorem p085_l21_discrete : TopologicalInvariant (fun A [_] => DiscreteTopology A) := by
   intro A B topologyA topologyB change discrete
   exact change.discreteTopology
-abbrev DiscretenessInvariant := p085_l21_discrete
+abbrev DiscretenessInvariant := @p085_l21_discrete
 
 theorem p085_l22 : DiscreteTopology X ↔ ∀ U : Set X, IsOpen U :=
   ⟨fun _ => isOpen_discrete, fun opened =>
@@ -64,7 +64,7 @@ abbrev AllSubsetsOpenCriterion := @p085_l22
 theorem p086_l03 : TopologicalInvariant (fun A [_] => Nat.card A = 5) := by
   intro A B topologyA topologyB change size
   exact (Nat.card_congr change.toEquiv).symm.trans size
-abbrev FivePointsInvariant := p086_l03
+abbrev FivePointsInvariant := @p086_l03
 
 def p086_l19 {P : Type*} [TopologicalSpace P] (first : P ≃ₜ X) (second : P ≃ₜ Y) :
     X ≃ₜ Y := first.symm.trans second
@@ -94,8 +94,9 @@ theorem p087_l14 : IsOpen (Ioo (0 : ℝ) 1) ∧
   refine ⟨isOpen_Ioo,⟨horizontal⟩,fun opened => ?_⟩
   have vertical := opened.preimage (show Continuous (fun y : ℝ => ((1:ℝ)/2,y)) by fun_prop)
   have single : IsOpen ({0} : Set ℝ) := by
-    simpa [Set.preimage, Set.mem_Ioo, show (0:ℝ) < 1/2 by norm_num,
-      show (1:ℝ)/2 < 1 by norm_num] using vertical
+    have midpoint : (1:ℝ)/2 ∈ Ioo (0:ℝ) 1 := by constructor <;> norm_num
+    change IsOpen {y : ℝ | (1:ℝ)/2 ∈ Ioo (0:ℝ) 1 ∧ y ∈ ({0} : Set ℝ)} at vertical
+    simpa only [midpoint, true_and] using vertical
   exact (dense_compl_singleton (0 : ℝ)).inter_open_nonempty _ single
     (singleton_nonempty _) |>.elim fun _ member => member.2 member.1
 abbrev OpennessDependsOnAmbientSpace := p087_l14
@@ -130,7 +131,7 @@ theorem problem_5_1_102 :
     TopologicalInvariant (fun A [_] => PseudoMetrizableSpace A) := by
   intro A B topologyA topologyB change metrizable
   exact change.symm.isInducing.pseudoMetrizableSpace
-abbrev SemimetrizabilityInvariant := problem_5_1_102
+abbrev SemimetrizabilityInvariant := @problem_5_1_102
 
 def p087_l51 (A : Type*) [topology : TopologicalSpace A] :=
   ∃ distance : PseudoMetricSpace A, distance.toUniformSpace.toTopologicalSpace = topology ∧
@@ -142,6 +143,6 @@ theorem problem_5_1_103 : TopologicalInvariant (fun A [_] => BoundedSemimetrizab
   letI := distance
   exact ⟨change.symm.isInducing.comapPseudoMetricSpace,rfl,bound,
     fun x y => bounded (change.symm x) (change.symm y)⟩
-abbrev BoundedSemimetrizabilityInvariant := problem_5_1_103
+abbrev BoundedSemimetrizabilityInvariant := @problem_5_1_103
 
 end Wilansky.TopologyForAnalysis.Chapter05
