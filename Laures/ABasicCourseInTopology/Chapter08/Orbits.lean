@@ -22,7 +22,7 @@ def p182_l31 (H : Subgroup G) : Weyl H ≃* Aut (cosets H) := by
   letI : TopologicalSpace G := ⊥
   letI : DiscreteTopology G := ⟨rfl⟩
   let translation (w : Weyl H) : cosets H ⟶ cosets H :=
-    SingleObj.natTrans ↾(fun q => translate H q w)
+    SingleObj.natTrans (F := cosets H) (G := cosets H) (↾fun q => translate H q w)
       (fun g => ConcreteCategory.hom_ext _ _ fun q => (p103_l06 H w).2 g q)
   have composeTranslations (v w : Weyl H) : translation v ≫ translation w = translation (v*w) := by
     refine NatTrans.ext (funext fun i => ConcreteCategory.hom_ext _ _ fun q => ?_)
@@ -121,8 +121,9 @@ def corollary_8_5_3 (semilocal : Semilocal B) (b : B) :
     map_id := fun X => InducedCategory.hom_ext (fiberFunctor.inv.map_id _)
     map_comp := fun f g => InducedCategory.hom_ext (fiberFunctor.inv.map_comp _ _) }
   letI : realization.IsEquivalence := by
-    refine ⟨⟨fun {X Y f g} eq => InducedCategory.hom_ext
-      (fiberFunctor.inv.map_injective (congrArg InducedCategory.Hom.hom eq))⟩,
+    refine ⟨⟨fun {X Y f g} eq => by
+      have underlying := congrArg (fun arrow : realization.obj X ⟶ realization.obj Y => arrow.hom) eq
+      exact InducedCategory.hom_ext (fiberFunctor.inv.map_injective underlying)⟩,
       ⟨fun {X Y} f => ⟨InducedCategory.homMk (fiberFunctor.inv.preimage f.hom),
         InducedCategory.hom_ext (fiberFunctor.inv.map_preimage _)⟩⟩,⟨fun P => ?_⟩⟩
     let Q : ConnectedCoverObject B := P
