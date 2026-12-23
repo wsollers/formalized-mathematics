@@ -36,7 +36,8 @@ abbrev ModifiedLineConstants := problem_3_5_103_b
 def halfShift (n : ℕ) := 1/2 + reciprocal n
 theorem problem_3_5_103_c : Tendsto halfShift atTop (@nhds ℝ ExteriorSingletonTopology (1/2)) := by
   apply (p064_l37 (by norm_num)).2
-  simpa only [halfShift,add_zero] using reciprocalLimit.const_add (1/2)
+  change Tendsto (fun n => 1/2 + reciprocal n) atTop (𝓝 (1/2 : ℝ))
+  simpa only [add_zero] using reciprocalLimit.const_add (1/2)
 abbrev ModifiedLineHalfShift := problem_3_5_103_c
 
 theorem problem_3_5_103_d_counterexample :
