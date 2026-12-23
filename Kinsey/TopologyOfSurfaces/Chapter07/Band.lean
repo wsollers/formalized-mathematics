@@ -39,7 +39,7 @@ lemma stripOne : Reads stripEdge stripFace coreCount := by
     · intro hz
       change c+d+e = 0 at hz
       exact ⟨(c,-e),by simp [stripFace] <;> omega⟩
-    · rintro ⟨y,hy⟩; rw [← hy]; simp [coreCount,stripFace]; omega
+    · rintro ⟨y,hy⟩; rw [← hy]; simp [coreCount,stripFace]
 
 lemma stripTwo : Reads stripFace (0 : Null →ₗ[ℤ] Pair) (0 : Pair →ₗ[ℤ] Null) := by
   apply vanishRead
@@ -58,7 +58,7 @@ theorem figure_7_14 :
       obtain ⟨s,hs⟩ := loop_surj z
       refine ⟨(s,⟨1/2,by constructor <;> norm_num⟩),?_⟩
       simp [sweep,height,hs] <;> norm_num⟩)
-  exact ⟨band (s,t),by rw [h]; rfl,by rw [h]; rfl⟩
+  exact ⟨band (s,t),by rw [h]; rfl,by rw [h]⟩
 abbrev MeridianProjection := figure_7_14
 
 theorem exercise_7_4 :

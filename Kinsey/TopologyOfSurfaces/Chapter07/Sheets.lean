@@ -31,6 +31,7 @@ theorem figure_7_16 :
       norm_cast at hk'
       refine ⟨⟨(k-1).toNat,by omega⟩,?_⟩
       rw [hk]
+      change (k : ℝ) = ((k-1).toNat : ℝ) + 1
       norm_cast
       omega
     choose idx hi using small
@@ -106,8 +107,8 @@ theorem figure_7_17 :
   let f : Bool × Bool → ↥((fun z : Circle => z^4) ⁻¹' {y}) := fun b =>
     let u := twoRoots y b.1
     let v := twoRoots u.val b.2
-    ⟨v.val,(sq _).trans ((congrArg doubleAngle (show doubleAngle v.val = u.val from v.property))
-      .trans u.property)⟩
+    let root : doubleAngle v.val = u.val := v.property
+    ⟨v.val,(sq _).trans ((congrArg doubleAngle root).trans u.property)⟩
   have bij : Bijective f := by
     constructor
     · rintro ⟨a,b⟩ ⟨c,d⟩ h
@@ -123,7 +124,8 @@ theorem figure_7_17 :
       obtain ⟨a,ha⟩ := (twoRoots y).surjective ⟨doubleAngle z,(sq z).symm.trans hz⟩
       obtain ⟨b,hb⟩ := (twoRoots (twoRoots y a).val).surjective
         ⟨z,(congrArg Subtype.val ha).symm⟩
-      exact ⟨(a,b),Subtype.ext (congrArg Subtype.val hb)⟩
+      have rootValue := congrArg Subtype.val hb
+      exact ⟨(a,b),Subtype.ext rootValue⟩
   rw [← Nat.card_congr (Equiv.ofBijective f bij)]
   simp [Nat.card_eq_fintype_card]
 abbrev ConnectedFourSheetCircle := figure_7_17
