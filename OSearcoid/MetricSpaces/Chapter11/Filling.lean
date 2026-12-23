@@ -86,7 +86,11 @@ theorem p217_l37_interval (joined : PathwiseConnected X) (f : cantorSet → X) (
       apply Prod.ext
       · simpa only [csInf_Ioo chosen.2.2.1, csInf_Ioo ends.2.2.1] using congrArg sInf equal
       simpa only [csSup_Ioo chosen.2.2.1, csSup_Ioo ends.2.2.1] using congrArg sSup equal
-    simp only [p217_l37, dif_neg outside, unique, track]
+    unfold p217_l37
+    rw [dif_neg outside]
+    exact congrArg (fun interval : Deletion =>
+      (p217_l34 joined f interval).extend
+        ((t.val - interval.val.1) / (interval.val.2 - interval.val.1))) unique
   have regular : Continuous track := (p217_l34 joined f gap).continuous_extend.comp
     ((continuous_subtype_val.sub continuous_const).div_const _)
   exact ⟨agrees, regular.continuousOn.congr agrees⟩
@@ -112,6 +116,8 @@ private theorem combOrigin : ((0,0) : ℝ × ℝ) ∈ comb := Or.inr ⟨⟨le_rf
 theorem combJoined : IsPathConnected comb := by
   have base : Convex ℝ (Icc (0 : ℝ) 1 ×ˢ ({0} : Set ℝ)) :=
     (convex_Icc _ _).prod (convex_singleton _)
+  have originOnBase : ((0,0) : ℝ × ℝ) ∈ Icc (0 : ℝ) 1 ×ˢ ({0} : Set ℝ) :=
+    ⟨⟨le_rfl, zero_le_one⟩, rfl⟩
   refine ⟨(0,0), combOrigin, ?_⟩
   rintro ⟨x,y⟩ (tooth | ground)
   · have column : x ∈ teeth := tooth.1
@@ -122,14 +128,13 @@ theorem combJoined : IsPathConnected comb := by
     have vertical : Convex ℝ ({x} ×ˢ Icc (0 : ℝ) 1) :=
       (convex_singleton _).prod (convex_Icc _ _)
     have toFoot : JoinedIn comb (0,0) (x,0) :=
-      .of_segment_subset ((base.segment_subset ⟨⟨le_rfl, zero_le_one⟩, rfl⟩ ⟨bounded, rfl⟩).trans
+      .of_segment_subset ((base.segment_subset (y := (x,0)) originOnBase ⟨bounded, rfl⟩).trans
         subset_union_right)
-    refine toFoot.trans (.of_segment_subset ((vertical.segment_subset ⟨rfl, le_rfl, zero_le_one⟩
-      ⟨rfl, tooth.2⟩).trans ?_))
+    refine toFoot.trans (.of_segment_subset ((vertical.segment_subset (x := (x,0)) (y := (x,y))
+      ⟨rfl, le_rfl, zero_le_one⟩ ⟨rfl, tooth.2⟩).trans ?_))
     rintro ⟨u,v⟩ member
     exact .inl ⟨(show u = x from member.1).symm ▸ column, member.2⟩
-  exact .of_segment_subset ((base.segment_subset ⟨⟨le_rfl, zero_le_one⟩, rfl⟩ ground).trans
-    subset_union_right)
+  exact .of_segment_subset ((base.segment_subset originOnBase ground).trans subset_union_right)
 
 private theorem noCombPath {f : unitInterval → comb} (continuous : Continuous f)
     (onto : Surjective f) : False := by
