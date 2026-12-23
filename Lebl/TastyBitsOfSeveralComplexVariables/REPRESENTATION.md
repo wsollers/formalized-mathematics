@@ -503,6 +503,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   degree strictly below `k`, including the zero polynomial for `k = 0`.
   A finite vertical order is a hypothesis on the line restriction, not an
   assertion about the order of the full Taylor expansion.
+- On pp. 170–171, `fiber f x` is the vertical restriction at x and
+  `moment f r 0` its normalized logarithmic derivative integral.
+  `CountIn` counts the zeros on the open disc by analytic order.
+  The surrounding product neighborhood gives joint analyticity at
+  every point over the closed vertical disc. `p170_l34` allows any
+  connected base and any initial fiber with the prescribed count.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**

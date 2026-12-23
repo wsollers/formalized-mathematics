@@ -169,6 +169,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Division
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Parameters
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Confinement
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Contour
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.FiberCount
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.AnalyticDivision
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Preparation
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.LocalZeros

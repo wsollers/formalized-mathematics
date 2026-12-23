@@ -143,7 +143,6 @@
     {"id":"p165_l18_area","pdf":[165,165],"lines":[17,19],"issue":"The ball carries polar surface measure explicitly; no atlas-to-surface-measure construction or full-support proof is supplied for all smooth domains."},
     {"id":"p165_l35","pdf":[165,165],"lines":[35,36],"issue":"Constructing the Dirichlet kernel, proving reproduction for harmonic boundary data and continuity of the density in L² remain inputs, not consequences of the Riesz construction."},
     {"id":"equation_5_2_general","pdf":[166,166],"lines":[17,24],"issue":"The analytic hypotheses on the geometric Poisson densities are not yet derived from boundary smoothness."},
-    {"id":"p170_l34","pdf":[170,171],"lines":[34,18],"issue":"The contour proof needs an argument principle for holomorphic functions, not only the polynomial multiplicity comparison used here."},
     {"id":"p171_l52","pdf":[171,172],"lines":[52,16],"issue":"Missing a residue argument with multiplicities; continuous boundary data alone do not give boundary values of the derivative without an interior limiting convention."},
     {"id":"p172_l17","pdf":[172,172],"lines":[17,22],"issue":"The independent implicit-system proof does not identify the logarithmic-derivative moments with the power sums."},
     {"id":"exercise_6_2_2","pdf":[173,173],"lines":[44,55],"issue":"The symmetric-polynomial theorem used above does not implement specialization at zero, subtraction of the lift and division by the product of variables."},

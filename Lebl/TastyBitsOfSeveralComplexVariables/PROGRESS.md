@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The pinned toolchain compiled all 235 modules and the book aggregate
-with `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 263 source records
+The build target for all 236 modules and the book aggregate is
+`lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
+[issue register](coverage/issues.json) tracks the 262 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 200 | 15 | 70 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 201 | 15 | 69 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1661** | **102** | **263** |
+| **Total** | **371 of 371 exercise headings** | **1662** | **102** | **262** |
 
 ## Chapter00
 
@@ -570,6 +570,12 @@ counterexamples and intermediate claims: 59 drafts, 28 open. The distinct
 exercise labels across Chapters 1–6 match the source: 66, 122, 42, 57, 18
 and 66. This is an inventory, not a count of solved exercises.
 
+On pp. 170–171, `p170_l34` uses Theorem B.25 on the vertical discs.
+The new proof differentiates the logarithmic derivative integral on the
+base. Its integer values and connectedness give the constant count as
+in the text. The central fiber with an isolated zero of order k gives
+the starting count by `centralOrder`.
+
 The drafts cover germs and convergent series, preparation by an implicit
 coefficient system, analytic division, root confinement and local sheets.
 For the discriminant, translated monic factors record all multiplicities.
@@ -588,7 +594,7 @@ regular germs. The ledger separates the empty-set exception in 6.5.10,
 the bounded-set obstruction to fixed-parameter interpolation in 6.7.8
 and the counterexample to the converse in 6.7.9.
 
-Open work includes the logarithmic-derivative contour argument, lifting
+Open work includes the weighted boundary integral, lifting
 through collisions, factoriality, the general analytic Nullstellensatz,
 singular-locus analyticity and dimension bounds, component factors,
 local parametrization, Puiseux branches and extension of singular germs.
@@ -611,13 +617,10 @@ maximum principles, normalized Riemann maps and disc automorphisms,
 normal families, poles and residues, the weighted argument principle,
 Rouché and Hurwitz, holomorphic reflection, and infinite product criteria.
 
-`circle_count_near` supplies the local count and logarithmic-derivative
-integral needed in `p170_l34` when the fibers are holomorphic around the
-closed disc. `circle_moment` gives the weighted integral in that setting,
-including the power weights of `p171_l52`. These are not a reconstruction
-of the full preparation argument or a definition of the derivative on
-the circle for merely continuous boundary data. Chapter06 counts are
-unchanged.
+`circle_count_near` gives an alternative local count by Rouché.
+Chapter 6 now uses `circle_moment` for the constant weight in
+`p170_l34`. The boundary regularity in the weighted statement on
+page 171 needs separate treatment.
 
 **Open:** Jordan separation and the interior index, boundary decomposition
 and approximation, the general boundary forms of Cauchy and Green, the
