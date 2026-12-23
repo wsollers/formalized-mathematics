@@ -872,6 +872,55 @@ theorem exercise_2_4_23_a {n : ℕ} {U : Set (Space n)} {F : Space n → ℂ} (o
       (d.comp (line_diff a b).differentiableOn (fun _ hz => hz))
 abbrev LogModulusPotential := @exercise_2_4_23_a
 
+section LogarithmicSeries
+
+-- Index n in Lean corresponds to n+1 in the book.
+def dyadicWeight (n : ℕ) := ((2 : ℝ)⁻¹)^(n+1)
+
+def logarithmicPotential (p : ℕ → ℂ) (z : ℂ) : EReal :=
+  ∑' n, ↑(dyadicWeight n) * logValue (z - p n)
+
+lemma dyadicWeight_pos (n : ℕ) : 0 < dyadicWeight n := by
+  unfold dyadicWeight
+  positivity
+
+lemma dyadicWeight_summable : Summable dyadicWeight := by
+  have geometric := summable_geometric_of_lt_one
+    (by norm_num : (0 : ℝ) ≤ 2⁻¹) (by norm_num)
+  unfold dyadicWeight
+  simp_rw [pow_succ]
+  exact geometric.mul_right 2⁻¹
+
+-- The local bound only needs boundedness of the poles. In particular
+-- a pole may lie on the boundary, as in part (b).
+lemma boundedPolesPotential {p : ℕ → ℂ} (bounded : Bornology.IsBounded (range p)) :
+    (∀ z : ℂ, Summable (fun n => ↑(dyadicWeight n) * logValue (z - p n))) ∧
+    p078_l30 univ (logarithmicPotential p) := by
+  let u (i : ℕ) (z : ℂ) := logValue (z - p i)
+  have sub (i) : p078_l30 univ (u i) := by
+    have translate : DifferentiableOn ℂ (fun z => z - p i) univ := by fun_prop
+    simpa [line,Function.comp_def,u] using (log_modulus_psh isOpen_univ translate).2.2 0 1
+  have upper (K : Set ℂ) (compact : IsCompact K) (_ : K ⊆ univ) :
+      ∃ M : ℝ, ∀ i, ∀ z ∈ K, u i z ≤ ↑M := by
+    obtain ⟨A,ha⟩ := compact.isBounded.exists_norm_le
+    obtain ⟨B,hb⟩ := bounded.exists_norm_le
+    refine ⟨A + B + 1,?_⟩
+    intro i z hz
+    apply le_of_lt
+    unfold u
+    rw [logValue_lt]
+    have norm := (norm_sub_le z (p i)).trans (add_le_add (ha z hz) (hb _ (mem_range_self i)))
+    linarith [Real.add_one_le_exp (A + B + 1)]
+  obtain ⟨series,harm⟩ := exercise_2_4_16 isOpen_univ sub upper dyadicWeight_pos dyadicWeight_summable
+  exact ⟨fun z => series z (mem_univ _),harm⟩
+
+theorem exercise_2_4_17_a {D : Set ℂ} (bounded : Bornology.IsBounded D)
+    {p : ℕ → ℂ} (inside : ∀ i, p i ∈ D) : p078_l30 D (logarithmicPotential p) :=
+  (boundedPolesPotential (bounded.subset (range_subset_iff.mpr inside))).2.mono (subset_univ D)
+abbrev DyadicLogarithmicPotential := @exercise_2_4_17_a
+
+end LogarithmicSeries
+
 theorem exercise_2_4_23_b {F : E → ℂ} (o : IsOpen U) (d : DifferentiableOn ℂ F U)
     {η : ℝ} (e : 0 < η) : p084_l03 U (fun z => ↑(‖F z‖ ^ η)) := by
   have c := (continuous_coe_real_ereal.comp_continuousOn
