@@ -166,6 +166,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Rotation
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Series
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Polynomials
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.SymmetricInduction
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.SymmetricSeries
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Division
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Parameters
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Confinement

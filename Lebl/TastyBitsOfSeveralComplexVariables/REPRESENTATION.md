@@ -532,6 +532,10 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   of the last one. `build m` substitutes elementary functions of
   degrees 1 through k in m variables into a k-variable polynomial.
   The induction controls total degree after every such substitution.
+- Exercise 6.2.3 (p. 174) uses `elementary` for the k coordinates
+  of degrees 1 through k. The inverse construction `smallRoots`
+  supplies a representative for each tuple separately. The uniform
+  bound uses only its radius and is independent of the root order.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**
