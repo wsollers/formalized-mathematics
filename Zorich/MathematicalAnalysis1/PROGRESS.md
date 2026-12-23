@@ -30,8 +30,8 @@ and links from the two semester review lists.
 | §5.4 Study of functions | 255–284 | 116 | 20 | 14 | 150 |
 | §5.5 Complex numbers and elementary functions | 284–308 | 115 | 19 | 6 | 140 |
 | §5.6 Natural science applications | 308–326 | 74 | 0 | 5 | 79 |
-| §5.7 Primitives | 327–350 | 133 | 10 | 15 | 158 |
-| Chapter 5 | 192–350 | 683 | 74 | 50 | 807 |
+| §5.7 Primitives | 327–350 | 134 | 10 | 15 | 159 |
+| Chapter 5 | 192–350 | 684 | 74 | 50 | 808 |
 | §6.1 Tagged sums and integrability | 351–369 | 85 | 1 | 2 | 88 |
 | §6.2 Linearity, additivity and monotonicity | 369–380 | 41 | 0 | 4 | 45 |
 | §6.3 The integral and the derivative | 380–395 | 70 | 1 | 6 | 77 |
@@ -96,7 +96,7 @@ and links from the two semester review lists.
 | §§F.3.5–6 Continuous and higher derivatives | 613–614 | 6 | 0 | 0 | 6 |
 | Problems 4–6 | 614 | 13 | 0 | 0 | 13 |
 | Appendix F | 606–614 | 72 | 1 | 6 | 79 |
-| Cumulative | 22–614 | 3,352 | 216 | 244 | 3,812 |
+| Cumulative | 22–614 | 3,353 | 216 | 244 | 3,813 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -163,7 +163,7 @@ with a separate obstruction and correction:
 **Chapter 5.** Reviewed rendered pages and numbered text through PDF 350:33.
 The inventory includes Figs. 5.1–34, Tables 5.1–4 and all parts of the
 5, 7, 15, 9, 8, 7 and 12 exercises in the seven sections, respectively.
-Of 50 open items, 44 have linked obstructions, 41 of those also have
+Of 50 open items, 44 have linked obstructions, 42 of those also have
 separate corrections. The other 6 record proof, interpretation or model
 gaps. A linked obstruction need not settle every clause of the problem.
 
@@ -366,7 +366,12 @@ gaps. A linked obstruction need not settle every clause of the problem.
   and poles. In Exercise 5(e–h) (`p348_l23`, printed
   p. 327), the supplied proof groups the polynomial powers first in
   the radical and then in x. It reduces each fraction separately and
-  cancels the intermediate denominator before evaluation. In Exercise 5(k)
+  cancels the intermediate denominator before evaluation.
+  Exercise 5(j) (`exercise_5_7_5_j`, printed p. 327) remains open as
+  printed because all four formulas require a real square root of m₁.
+  The supplied correction sorts 0, m₁, m₂ and gives a real change of
+  variable for each sign of A. It verifies the modulus, derivative,
+  transformed rational numerator and pole conditions. In Exercise 5(k)
   (`p348_l66`, printed p. 327), the supplied proof treats the exceptional
   poles 0, 1 and 1/k². Cancelling a factor in the existing derivative
   identity gives a nonzero coefficient even for a simple pole, leaving
@@ -636,9 +641,9 @@ exposition and review links within PDF 22–614, including 27 in F. The
 other four identify the front matter (1–21), references (615–618),
 subject index (619–628) and name index (629–630).
 
-Of the 244 open originals, 220 have both a linked obstruction and a
-correction. Four have an obstruction only (`p267_l04`,
-`exercise_5_7_4_b`, `exercise_5_7_5_j`, `exercise_8_6_4_e`); one has a
+Of the 244 open originals, 221 have both a linked obstruction and a
+correction. Three have an obstruction only (`p267_l04`,
+`exercise_5_7_4_b`, `exercise_8_6_4_e`); one has a
 correction only (`example_8_7_8`). These links do not establish every
 clause of the originals, especially the remaining integration constructions.
 

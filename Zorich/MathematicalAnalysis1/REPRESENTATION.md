@@ -636,6 +636,36 @@ fixed sign for t, so the square root introduces |t|. The theorem
 primitives of the three printed families, using Proposition 2 for
 the rational terms and the chain rule for each change of variables.
 
+For §5.7 Exercise 5(j) (printed p. 327, PDF 348:47–65), the scan
+shows √m₁ in all four substitutions. The hypothesis |m₁| > |m₂| > 0
+allows m₁ = −2 and m₂ = −1. The supplied proof in
+`exercise_5_7_5_j_corrected` uses the same linear, square-root and
+reciprocal changes with the signs and scales determined by the
+three factors.
+
+Let p > q > r be the decreasing arrangement of 0, m₁, m₂. Put
+M = p−r and L = q−r. Write H = A(1+pt²)(1+qt²)(1+rt²).
+One factor is 1. On H > 0 the two formulas are
+
+| A | x | k² | t² |
+|---:|---|---|---|
+| 1 | √M t / √(1+pt²) | (p−q)/M | x²/(M−px²) |
+| −1 | √(−(1+rt²)/L) / t | L/M | −1/(Lx²+r) |
+
+In the first row 1+pt² is positive. In the second row 1+rt²
+is negative and t cannot vanish. The denominator t retains its
+sign on each component. In both rows 0 < k < 1 and, writing
+K = (1−x²)(1−k²x²), one gets K > 0 and dx/dt = √M √K / √H.
+This identity also covers outer real branches with |x| > 1/k.
+The problem asks for the Legendre radical, so no inverse sine is
+taken on those branches.
+
+Each rational function of t² is composed with the appropriate
+inverse from the last column and divided by √M. Clearing polynomial
+denominators inductively preserves the original domain on this
+chart. The transformed primitive pulls back by the chain rule.
+No identity is asserted at zeros of H or at original poles.
+
 For §5.7 Exercise 9 take rest as the initial condition, measure descent
 positively and keep density constant. At `g = 9.81` the 1,000 m drop
 takes about 25.060 s with linear drag and 23.532 s with quadratic drag.
