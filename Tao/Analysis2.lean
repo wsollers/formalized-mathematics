@@ -56,3 +56,11 @@ import Tao.Analysis2.Chapter03.PolynomialLocality
 import Tao.Analysis2.Chapter03.ConvolutionAssociativity
 import Tao.Analysis2.Chapter03.ConvolutionDerivative
 import Tao.Analysis2.Chapter03.ApproximationScope
+import Tao.Analysis2.Chapter04.FormalPowerSeries
+import Tao.Analysis2.Chapter04.RadiusExamples
+import Tao.Analysis2.Chapter04.RadiusTests
+import Tao.Analysis2.Chapter04.UniformPowerSeries
+import Tao.Analysis2.Chapter04.PowerSeriesDerivative
+import Tao.Analysis2.Chapter04.PowerSeriesIntegral
+import Tao.Analysis2.Chapter04.RadiusByConvergence
+import Tao.Analysis2.Chapter04.PowerSeriesBoundary

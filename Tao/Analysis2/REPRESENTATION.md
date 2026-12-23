@@ -582,3 +582,36 @@ large positive arguments. Remark 3.8.21 names Stone–Weierstrass and
 omits a proof. Its Euclidean specialization uses the algebra of
 multivariate polynomial restrictions and the coordinate projections.
 The L² product with real factors has the metric of Remark 1.1.10.
+
+## §4.1 Formal power series
+
+The center and coefficient sequence determine a series of functions.
+The radius depends only on the coefficients. Volume I's `LabelledRoots`
+at starting label zero skips precisely the constant term, retaining
+the root at each positive index. `UpperLimit` takes values in the
+extended reals. Its nonnegativity allows lossless conversion to
+extended nonnegative reals before taking the reciprocal. The open
+interval of convergence is represented by the strict distance bound,
+including the zero and infinite radius cases.
+
+`terms` has index zero for the constant term. `indexedPowers` uses
+Chapter 3's series notation with term one corresponding to index zero.
+`PowerSeriesSum` uses the ordered sum when it exists, with the fallback
+value off this domain immaterial to every assertion. An actual sum is
+proved on the open interval. The M-test compares with the absolute
+series at the right endpoint of each smaller closed interval. For
+0 ≤ r < s the bound
+
+    (s−r)(n+1)rⁿ ≤ sⁿ⁺¹−rⁿ⁺¹
+
+controls the differentiated series. The proof applies Theorem 3.7.1
+to original prefixes of length n+1 and derivative prefixes of length
+n, then Corollary 3.6.2 to the integral over any closed subinterval.
+The integral formula uses y ≤ z as required by the interval notation,
+with the singleton case proved separately.
+
+Example 4.1.7 drops the zero coefficient before using the ratio test.
+At the center all positive-degree terms vanish. For the endpoint
+examples changing the constant coefficient leaves both convergence
+tests unchanged. The four patterns use geometric, harmonic, reflected
+harmonic and reciprocal-square coefficients.
