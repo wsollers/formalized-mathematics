@@ -62,7 +62,6 @@ theorem p336_l82 (ha : a ≠ 0) (x : ℝ) :
   convert! ((example_5_2_11 (x/a)).comp x ((hasDerivAt_id' x).div_const a)).div_const a using 1
   field_simp <;> ring
 
--- 337:6-11 open proposition proposition_5_7_2 | Assemble the rational, logarithmic and arctangent parts for arbitrary Q and track the common denominator before cancellation, lowering every positive multiplicity by one.
 -- 337:12-52 claim ThreeSimplePoles | (5.179) Residue calculation and uniqueness of the linear system.
 theorem p337_l12 (A B C : ℝ) :
     (A+B+C = 2 ∧ 3*A+B = 5 ∧ 2*A-2*B-C = 5) ↔ A = 2 ∧ B = -1 ∧ C = 1 := by

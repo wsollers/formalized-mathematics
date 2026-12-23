@@ -22,15 +22,15 @@ pages 328 and 344.
 | Author and progress notes | Written | Reused | Open | Main issue |
 |---|---:|---:|---:|---|
 | [Tao][tao] | 2,701 | 83 | 55 | One converse still lacks a proof from the stated assumption. |
-| [Zorich][zorich] | 3,350 | 216 | 246 | Most missing arguments are in differential calculus. Some applications lack model assumptions. |
+| [Zorich][zorich] | 3,351 | 216 | 245 | Most missing arguments are in differential calculus. Some applications lack model assumptions. |
 | [Bridger][bridger] | 2,684 | 216 | 202 | Fourier convergence and the distinction between classical existence and constructive data. |
 | [Bartle and Sherbert][bartle] | 3,593 | 116 | 102 | Disputed readings and two scan defects; no separate missing proof identified. |
-| **Total** | **12,328** | **631** | **605** | **13,564 source records** |
+| **Total** | **12,329** | **631** | **604** | **13,564 source records** |
 
 An open record means the **original reading** has not been established.
 It may be false, ambiguous, missing a hypothesis, or genuinely unproved.
 A counterexample to one proof step need not refute the theorem. A correction
-can solve a different problem. Do not count the 605 records as missing proofs
+can solve a different problem. Do not count the 604 records as missing proofs
 or as errors by the authors.
 
 ## Tao — isolate the assumption in Exercise 8.4.3
@@ -58,9 +58,9 @@ cannot be justified in that base, leave the converse open.
 
 [Chapter and appendix notes][zorich] · [Issue records][zorich-issues] · [Source IDs and files][zorich-manifest]
 
-Of 246 open records, 220 have both an obstruction and a correction, four
+Of 245 open records, 220 have both an obstruction and a correction, four
 have only an obstruction, and one has only a correction. The remaining
-21 records include proofs, missing assumptions and interpretation questions.
+20 records include proofs, missing assumptions and interpretation questions.
 
 The [Taylor proofs][taylor] recover coefficients on a punctured domain
 and establish the one-sided vanishing estimate and Peano theorem.
@@ -73,7 +73,10 @@ in Exercise 5.4.9(g) follows the parabola until the normal reaction
 vanishes. The free-flight arc clears the ice and reaches the ground.
 The [real partial fractions](Zorich/MathematicalAnalysis1/Chapter05/RealFractions.lean)
 in (5.173) now include the leading scalar, the polynomial part and
-uniqueness of all real numerator coefficients.
+uniqueness of all real numerator coefficients. The
+[primitive formula](Zorich/MathematicalAnalysis1/Chapter05/RationalIntegral.lean)
+uses the lowered denominator from Proposition 2 and checks all
+logarithm arguments and arctangent scales.
 The [coefficient system](Zorich/MathematicalAnalysis1/Chapter05/Ostrogradskii.lean)
 of Exercise 5.7.1(c) is invertible on the required degree-bounded
 spaces without finding the roots of the denominator. Part (a) has
@@ -160,7 +163,7 @@ components, the limiting logarithm and the empty-domain case.
 
 | Scope | Records | What to do |
 |---|---:|---|
-| Chapter 5, §5.7 and Chapter 6 | 10 | Integrate the general partial fractions and finish the substitutions on intervals excluding poles. For `p390_l48` and `p403_l43`, define the class of elementary primitives and prove a differential-algebraic obstruction. A series expansion or a special elliptic parameter does not prove non-elementarity. |
+| Chapter 5, §5.7 and Chapter 6 | 9 | Finish the substitutions on intervals excluding poles. For `p390_l48` and `p403_l43`, define the class of elementary primitives and prove a differential-algebraic obstruction. A series expansion or a special elliptic parameter does not prove non-elementarity. |
 | Chapter 8 | 2 | Two models on PDF 470 lack data. Overflow needs rim height and settling needs particle and boundary-flow assumptions. |
 | Chapters 1–3 | 9 | Specify the base axioms and models for independence and the construction of the reals. Handle the generic polynomial and Gelfond–Schneider claims separately. One prime-counting asymptotic proof can serve `p157_l45` and `example_3_2_36`; divergence alone cannot. |
 

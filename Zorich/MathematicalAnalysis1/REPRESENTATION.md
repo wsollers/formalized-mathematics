@@ -558,6 +558,24 @@ Q is nonzero. Conversely the complement of its finite root set is
 infinite, so any such identity gives the same cleared polynomial
 and the uniqueness result at PDF 305:38–51 applies.
 
+For Proposition 2 (printed p. 316, PDF 337:6–11), the common
+denominator is specified before canceling any factors. In
+`proposition_5_7_2`, D is the product of the distinct monic
+irreducibles of Q with every exponent lowered by one. It divides
+Q. Thus D cannot vanish anywhere the original quotient is defined.
+
+The proof integrates the polynomial part as in Example 3. For
+linear powers, (5.174) gives either a logarithm or a denominator
+power one lower. For quadratic powers the translation in (5.175)
+produces a positive squared radius and separates the odd numerator.
+Induction using (5.177) and (5.178) leaves rational terms of at most
+the lowered power and an arctangent. The proof places each rational
+term over D before adding. `RealFractions.LogArctan` records only
+finite real linear combinations of the two indicated functions,
+with nonzero logarithm arguments on the domain and positive scale
+in each arctangent. Proposition 1 gives the separate constant on
+any interval in the domain, including at included endpoints.
+
 For §5.7 Exercise 1(c) (printed p. 325, PDF 346:39–42), put
 D = Q₁ = gcd(Q,Q′), q = Q/D and L = qD′/D. Part (b) gives the
 exact division for L. If f² divides q for a nonunit f, the largest
