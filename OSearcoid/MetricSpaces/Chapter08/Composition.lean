@@ -31,9 +31,9 @@ theorem p153_l34_counterexample :
   rwa [range_id, continuousOn_univ] at relative
 abbrev ADiscreteSourceHidesDiscontinuityOnTheEntireImage := p153_l34_counterexample
 
-theorem p153_l34_quotient (quotient : Topology.IsQuotientMap f.rangeRestrict)
+theorem p153_l34_quotient (quotient : Topology.IsQuotientMap (Set.rangeFactorization f))
     (composite : Continuous (g ∘ f)) : Continuous ((range f).restrict g) :=
-  quotient.continuous_iff.mpr composite
+  (quotient.continuous_iff (g := (range f).restrict g)).mpr composite
 abbrev AQuotientOntoTheImageSufficesForTheConverse := @p153_l34_quotient
 
 def raiseZero (x : ℝ) := if x = 0 then 1 else x
@@ -63,7 +63,7 @@ abbrev RestrictingAContinuousMapPreservesContinuity := @theorem_8_6_1
 
 theorem p154_l26 : ContinuousOn Real.log (Ioi 0) ∧ closure (Ioi (0 : ℝ)) = Ici 0 ∧
     Tendsto Real.log (𝓝[>] 0) atBot :=
-  ⟨fun x pos => (Real.continuousAt_log (ne_of_gt pos)).continuousWithinAt, closure_Ioi,
+  ⟨fun x pos => (Real.continuousAt_log (ne_of_gt pos)).continuousWithinAt, closure_Ioi 0,
     Real.tendsto_log_nhdsNE_zero.mono_left (nhdsWithin_mono _ fun _ pos => ne_of_gt pos)⟩
 abbrev LogarithmIsContinuousButEscapesAtTheMissingEndpoint := p154_l26
 

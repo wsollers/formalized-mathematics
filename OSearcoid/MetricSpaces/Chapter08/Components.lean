@@ -30,10 +30,10 @@ theorem p149_l27 (n : ℤ) :
       constructor <;> linarith [member.1, member.2]
     change cos x ≠ 0
     rw [← sub_add_cancel x (n * π), cos_add_int_mul_pi]
-    exact mul_ne_zero (by simp) (cos_pos_of_mem_Ioo shifted).ne'
+    exact mul_ne_zero (zpow_ne_zero n (neg_ne_zero.mpr one_ne_zero)) (cos_pos_of_mem_Ioo shifted).ne'
   rintro A interval inside ⟨x, point, between⟩
-  exact intervalBarrier (fun nonzero => nonzero left) (fun nonzero => nonzero right)
-    interval inside point between
+  exact intervalBarrier (S := {x : ℝ | cos x ≠ 0})
+    (fun nonzero => nonzero left) (fun nonzero => nonzero right) interval inside point between
 abbrev TangentBranchesAreMaximalIntervalsOfTheDomain := p149_l27
 
 theorem p149_l29 : {x : ℝ | cos x ≠ 0} = ⋃ n : ℤ, tangentBranch n := by
