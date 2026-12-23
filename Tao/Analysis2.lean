@@ -26,3 +26,6 @@ import Tao.Analysis2.Chapter03.GeometricSums
 import Tao.Analysis2.Chapter03.UniformContinuityLimits
 import Tao.Analysis2.Chapter03.MovingArguments
 import Tao.Analysis2.Chapter03.UniformBounds
+import Tao.Analysis2.Chapter03.UniformMetric
+import Tao.Analysis2.Chapter03.CompleteFunctions
+import Tao.Analysis2.Chapter03.PointwiseTopology

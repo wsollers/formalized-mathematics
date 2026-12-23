@@ -436,3 +436,19 @@ coincide for nonempty targets. Proposition 3.3.6 proves the range
 version directly, and Exercise 3.3.6 also proves the covering ball
 version and the resulting common bound. Exercise 3.3.5 uses the
 powers from Example 3.2.4 and points n/(n+1) approaching one.
+
+## §3.4 The metric of uniform convergence
+
+`BoundedFunctions` is a set of maps defined by range boundedness.
+`UniformDistance` takes the supremum of the actual range of distances
+when the domain is nonempty. The empty case has distance zero by
+definition. The proof of completeness passes from pointwise Cauchy
+sequences to a uniform limit using a common tail estimate, then takes
+the closed subspace of continuous maps.
+
+The footnote on PDF 63 and the reference in Exercise 3.4.4 name the
+power set and specification axioms. The available Analysis I volume
+numbers the function-space and specification results 3.10 and 3.5.
+The proof uses those results by content. A finite set of pairs of
+arguments and open target sets specifies the finite intersection of
+cylinders, allowing more than one constraint at the same argument.
