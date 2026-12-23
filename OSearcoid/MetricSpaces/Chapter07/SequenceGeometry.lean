@@ -57,8 +57,8 @@ theorem unitFamily : (range (unitVector p)).Infinite ∧ IsBounded (range (unitV
     have positive : 0 < p := zero_lt_one.trans_le Fact.out
     rw [unitVector, lp.norm_single positive]
     norm_num
-  obtain ⟨selection, increasing, limit⟩ := theorem_6_7_2_v.mpr
-    (x := unitVector p) (z := z) (.inr near)
+  obtain ⟨selection, increasing, limit⟩ :=
+    (theorem_6_7_2_v (x := unitVector p) (z := z)).mpr (.inr near)
   exact noCauchySelection (x := unitVector p) zero_lt_one
     (fun i j less => unitSeparation j i less.ne') increasing limit.cauchySeq
 
@@ -113,8 +113,13 @@ theorem example_7_13_3_vectors :
       apply ciSup_le
       intro k
       rw [lp.coeFn_sub, Pi.sub_apply]
-      by_cases first : k = i <;> by_cases second : k = j <;>
-        simp [unitVector, lp.single_apply, Pi.single, Function.update, first, second]
+      have coordinate (index : ℕ) : unitVector ∞ index k = if k = index then 1 else 0 := by
+        split
+        · subst index
+          exact lp.single_apply_self _ _ _
+        exact lp.single_apply_ne _ _ _ ‹k ≠ index›
+      rw [coordinate i, coordinate j]
+      split_ifs <;> norm_num
     exact_mod_cast upper
   have lower : 1 ≤ dist (unitVector ∞ 0) (unitVector ∞ 1) := unitSeparation _ _ zero_ne_one
   exact (show (1 : EReal) ≤ (dist (unitVector ∞ 0) (unitVector ∞ 1) : EReal) by

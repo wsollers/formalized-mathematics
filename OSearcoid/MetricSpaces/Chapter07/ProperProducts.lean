@@ -107,7 +107,8 @@ theorem example_7_13_4 :
     rw [absent, union_empty] at closureFormula
     exact (p071_l24 example_7_13_4_topology.1
       (fun topology => @IsClosed ℝ topology (range negativeIntegers))).mp
-      (closure_eq_iff_isClosed.mp closureFormula)
+      ((@closure_eq_iff_isClosed ℝ (underlyingTopology exponentialMetric)
+        (range negativeIntegers)).mp closureFormula)
   change range negativeIntegers \ AccumulationPoints (range negativeIntegers) = range negativeIntegers
   rw [absent, sdiff_empty]
 abbrev ClosedIsolatedBoundedNegativeIntegersDisproveUniversalNearestPoints :=
