@@ -25,11 +25,16 @@ def signs (V : Type) : Submodule ℤ (Chain (List V)) where
 abbrev Alternating (V : Type) := Chain (List V) ⧸ signs V
 def word (s : List V) : Alternating V := (signs V).mkQ (atom s)
 
+private lemma prependAtom (v : V) (t : List V) :
+    prepend v (atom t) = atom (v :: t) :=
+  onAtom (fun s => atom (v :: s)) t
+
 lemma doublePrefix (v : V) (x : Chain (List V)) :
     Rel V (prepend v (prepend v x)) := by
   have h := onGenerators (((signs V).mkQ.comp (prepend v)).comp (prepend v)) (by
     intro t
-    simp only [LinearMap.comp_apply,prepend,onAtom]
+    change (signs V).mkQ (prepend v (prepend v (atom t))) = 0
+    rw [prependAtom,prependAtom]
     exact (Submodule.Quotient.mk_eq_zero _).mpr (Rel.repeated v t)) x
   exact (Submodule.Quotient.mk_eq_zero _).mp h
 
@@ -38,7 +43,9 @@ lemma flipPrefix (v w : V) (x : Chain (List V)) :
   have h := onGenerators ((signs V).mkQ.comp
     ((prepend v).comp (prepend w) + (prepend w).comp (prepend v))) (by
       intro t
-      simp only [LinearMap.comp_apply,LinearMap.add_apply,prepend,onAtom]
+      change (signs V).mkQ (prepend v (prepend w (atom t)) +
+        prepend w (prepend v (atom t))) = 0
+      simp only [prependAtom]
       exact (Submodule.Quotient.mk_eq_zero _).mpr (Rel.flip v w t)) x
   exact (Submodule.Quotient.mk_eq_zero _).mp h
 
@@ -101,7 +108,8 @@ lemma prefixRepeat (v : V) (s : List V) (h : v ∈ s) : Rel V (atom (v::s)) := b
     · exact .repeated _ _
     have r := Rel.head w (ih h)
     simp only [prepend,onAtom] at r
-    simpa using (signs V).sub_mem (Rel.flip v w t) r
+    change atom (v :: w :: t) ∈ signs V
+    simpa only [add_sub_cancel_right] using (signs V).sub_mem (Rel.flip v w t) r
 
 theorem p160_l02 (s : List V) (h : ¬ s.Nodup) : word s = 0 := by
   apply (Submodule.Quotient.mk_eq_zero _).mpr
