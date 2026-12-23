@@ -41,7 +41,7 @@ theorem p191_l40 (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :
     intro a member
     change ‖f a-g a‖ ≤ _
     rw [← dist_eq_norm]
-    exact evalGap _ _ ⟨a,member⟩
+    exact evalGap (p191_l33 f) (p191_l33 g) ⟨a,member⟩
   exact closure_minimal estimate (isClosed_le (f-g).continuous.norm continuous_const) inside
 abbrev SupremumOnTheOpenUnitBallIsExactlyTheOperatorDistance := p191_l40
 

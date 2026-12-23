@@ -38,7 +38,11 @@ end Branches
 
 def thirdBranch (right : Bool) (x : ℝ) := if right then (2+x)/3 else x/3
 theorem thirdContinuous (right : Bool) : Continuous (thirdBranch right) := by
-  cases right <;> simp only [thirdBranch,Bool.false_eq_true,if_false,if_true] <;> fun_prop
+  cases right
+  · change Continuous (fun x : ℝ => x / 3)
+    fun_prop
+  · change Continuous (fun x : ℝ => (2+x) / 3)
+    fun_prop
 
 def p197_l31 := branchUnion thirdBranch thirdContinuous
 abbrev UnionOfTwoThirdScaleCopies := p197_l31
@@ -85,20 +89,20 @@ abbrev ArbitraryNonemptyCompactSeedsConvergeToTheUniqueCantorAttractor := exampl
 
 theorem p198_l10 (n : ℕ) :
     let interval : ClosedBoundedSets ℝ :=
-      ⟨Icc 0 1,nonempty_Icc.mpr zero_le_one,isClosed_Icc,isBounded_Icc⟩
+      ⟨Icc 0 1,nonempty_Icc.mpr zero_le_one,isClosed_Icc,isBounded_Icc 0 1⟩
     (p197_l31^[n] interval).val = preCantorSet n := by
   induction n with
   | zero => rfl
   | succ n previous =>
     dsimp only at previous ⊢
-    rw [iterate_succ',branchFormula,previous,preCantorSet_succ]
+    rw [iterate_succ_apply',branchFormula,previous,preCantorSet_succ]
 abbrev IntervalSeedRecoversEveryMiddleThirdStage := p198_l10
 
 def dust (n : ℕ) := (p197_l31^[n] (singletonSet 1)).val
 theorem dustStep (n : ℕ) :
     dust (n+1) = (· / 3) '' dust n ∪ (fun x => (2+x)/3) '' dust n := by
   unfold dust
-  rw [iterate_succ',branchFormula]
+  rw [iterate_succ_apply',branchFormula]
 
 theorem p198_l15 (n : ℕ) : (dust n).Finite ∧ dust n ⊆ cantorSet ∧
     dust n ⊆ dust (n+1) ∧ (dust n).ncard = 2^n := by
@@ -161,7 +165,8 @@ abbrev FamilyOfFourAffineFernImages := p199_l08
 def p199_l08_union (A : Set (ℝ × ℝ)) := ⋃₀ p199_l08 A
 abbrev UnionOfFernImagesHasTheRightTypeForIteration := p199_l08_union
 
-def fernStep := branchUnion fernBranch (fun i => by fin_cases i <;> simp [fernBranch] <;> fun_prop)
+def fernStep := branchUnion fernBranch (fun i => by
+  fin_cases i <;> simp [fernBranch] <;> constructor <;> fun_prop)
 
 theorem p199_l07_union :
     (∀ A, (fernStep A).val = p199_l08_union A.val) ∧

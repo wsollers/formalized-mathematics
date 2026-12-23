@@ -60,19 +60,25 @@ theorem p198_l36 {z : ℝ} (fixed : cos z = z) :
   have near : |cosinePolynomial center - center| < 0.000000000000002 := by
     norm_num [center,cosinePolynomial,Finset.sum_range_succ,Nat.factorial]
   have residual : |cos center - center| < 0.000000000000005 := by
-    linarith [abs_sub_le (cos center) (cosinePolynomial center) center,
-      truncationError (x := center) (by norm_num [center])]
+    have truncation := truncationError (x := center) (by norm_num [center])
+    exact (abs_sub_le (cos center) (cosinePolynomial center) center).trans_lt
+      ((add_lt_add_of_le_of_lt truncation near).trans (by norm_num))
   obtain ⟨root,inside,_,unique,_⟩ := example_10_10_6.2
   have bounds : z ∈ Ioo 0 (π/2) := (unique z fixed).symm ▸ inside
   change |z - center| < _
-  rw [abs_lt] at residual ⊢
+  refine lt_of_le_of_lt ?_ residual
   rcases le_total z center with left | right
   · have comparison := cos_le_cos_of_nonneg_of_le_pi bounds.1.le
       (show center ≤ π by unfold center; linarith [two_le_pi]) left
-    constructor <;> linarith
+    rw [fixed] at comparison
+    rw [abs_sub_comm z center, abs_sub_comm (cos center) center,
+      abs_of_nonneg (sub_nonneg.mpr left)]
+    exact (sub_le_sub_left comparison center).trans (le_abs_self _)
   have comparison := cos_le_cos_of_nonneg_of_le_pi (show 0 ≤ center by norm_num [center])
     (show z ≤ π by linarith [bounds.2,pi_pos]) right
-  constructor <;> linarith
+  rw [fixed] at comparison
+  rw [abs_of_nonneg (sub_nonneg.mpr right)]
+  exact (sub_le_sub_right comparison center).trans (le_abs_self _)
 abbrev TheCosineFixedPointRoundsToFourteenDecimalPlaces := @p198_l36
 
 end OSearcoid.MetricSpaces.Chapter10

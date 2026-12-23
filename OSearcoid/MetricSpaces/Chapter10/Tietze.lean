@@ -177,7 +177,8 @@ theorem p194_l52 (closed : IsClosed S) (continuous : Continuous f)
 abbrev TietzeDifferencesTelescopeUniformly := @p194_l52
 
 theorem p194_l65 (a b : ℝ) : Tendsto (errorScale a b) atTop (𝓝 0) := by
-  simpa [errorScale] using
+  change Tendsto (fun n : ℕ => (2/3 : ℝ)^n * ((b-a)/3)) atTop (𝓝 0)
+  simpa only [zero_mul] using
     (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0 : ℝ) ≤ 2/3)
       (by norm_num : (2 : ℝ)/3 < 1)).mul_const ((b-a)/3)
 abbrev TheSymmetricResidualRadiusTendsToZero := p194_l65
@@ -217,6 +218,7 @@ theorem p194_l62 (closed : IsClosed S) (continuous : Continuous f)
   apply dist_le_zero.mp
   refine le_of_tendsto_of_tendsto ((pointwise t.val).dist tendsto_const_nhds)
     (p194_l65 a b) (Eventually.of_forall fun n => ?_)
+  change dist (p194_l27 f a b n t.val) (f t) ≤ errorScale a b n
   rw [dist_comm,Real.dist_eq,abs_le]
   exact ⟨(stage n).2.2.2.1.1 (mem_range_self t),(stage n).2.2.2.2.1 (mem_range_self t)⟩
 abbrev TietzeApproximantsConvergeUniformlyToAContinuousExtension := @p194_l62

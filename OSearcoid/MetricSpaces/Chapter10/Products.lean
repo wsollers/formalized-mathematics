@@ -58,7 +58,7 @@ abbrev RealSquareArraysAndClosedPartsAreCompleteAndProper := @example_10_5_2_mat
 
 theorem p186_l34 : Continuous exp ∧ range exp = Ioi 0 ∧ 0 ∉ range exp ∧ ¬ IsComplete (range exp) := by
   rw [Real.range_exp]
-  refine ⟨Real.continuous_exp, rfl, lt_irrefl _, fun complete => ?_⟩
+  refine ⟨Real.continuous_exp, rfl, by simp, fun complete => ?_⟩
   exact lt_irrefl (0 : ℝ) (complete.isClosed.mem_of_tendsto example_6_1_7
     (Eventually.of_forall fun n => (reciprocalBounds n).1))
 abbrev ExponentialHasIncompletePositiveRange := p186_l34
@@ -88,7 +88,9 @@ theorem p187_l23 (a b : NonnegativeRay) : dist a b ≤ p187_l19.dist a b := by
   rcases lt_trichotomy a.val b.val with less | equal | greater
   · rw [abs_sub_comm, abs_of_pos (sub_pos.mpr less), abs_sub_comm (exp a.val)]
     exact (ordered a b less).trans (le_abs_self _)
-  · simp [equal]
+  · have same : a = b := Subtype.ext equal
+    subst b
+    simp
   rw [abs_of_pos (sub_pos.mpr greater)]
   exact (ordered b a greater).trans (le_abs_self _)
 abbrev InverseIdentityOnTheExponentialRayIsNonexpansive := p187_l23
@@ -108,15 +110,25 @@ theorem example_10_6_2 : CompleteSpace NonnegativeRay ∧ completeFor p187_l19 :
     (image.symm ▸ isClosed_Ici.isComplete)
 abbrev BothUsualAndExponentialNonnegativeRaysAreComplete := example_10_6_2
 
+private theorem inducedSequenceCriteria {X Y : Type*} [MetricSpace Y] (f : X → Y)
+    (injective : Function.Injective f) (sequence : ℕ → X) :
+    (cauchyFor (MetricSpace.induced f injective inferInstance) sequence ↔
+      CauchySeq (f ∘ sequence)) ∧
+    ∀ z, convergesFor (MetricSpace.induced f injective inferInstance) sequence z ↔
+      Tendsto (f ∘ sequence) atTop (𝓝 (f z)) := by
+  letI := MetricSpace.induced f injective (inferInstance : MetricSpace Y)
+  have copy : Isometry f := MetricSpace.isometry_induced f injective
+  refine ⟨?_, fun z => copy.tendsto_nhds_iff (g := sequence) (a := atTop) (b := z)⟩
+  change CauchySeq sequence ↔ CauchySeq (f ∘ sequence)
+  simp only [Metric.cauchySeq_iff, Function.comp_apply, copy.dist_eq]
+
 theorem exercise_10_4 :
     (∀ sequence : ℕ → NonnegativeRay, CauchySeq sequence ↔ cauchyFor p187_l19 sequence) ∧
     (∀ x : NonnegativeRay, ∀ ε > 0, ∃ δ > 0, ∀ y, dist y x < δ → p187_l19.dist y x < ε) ∧
     ¬ (∀ ε > 0, ∃ δ > 0, ∀ x y : NonnegativeRay, dist x y < δ → p187_l19.dist x y < ε) := by
   refine ⟨fun sequence => ?_, p187_l21, ?_⟩
-  · have criterion : cauchyFor p187_l19 sequence ↔ CauchySeq (expHeight ∘ sequence) := by
-      letI := p187_l19
-      rw [cauchyFor, Metric.cauchySeq_iff, Metric.cauchySeq_iff]
-      rfl
+  · have criterion : cauchyFor p187_l19 sequence ↔ CauchySeq (expHeight ∘ sequence) :=
+      (inducedSequenceCriteria expHeight heightInjective sequence).1
     rw [criterion]
     constructor
     · intro cauchy
@@ -132,7 +144,8 @@ theorem exercise_10_4 :
   have below := small.trans_le (min_le_right _ _)
   have negative := Real.log_neg above below
   obtain ⟨distance, jump⟩ := p165_l18 ⟨above,below⟩
-  have near := controls ⟨gap - log gap, by linarith⟩ ⟨-log gap, by linarith⟩
+  have near := controls ⟨gap - log gap, mem_Ici.mpr (sub_nonneg.mpr (negative.trans above).le)⟩
+    ⟨-log gap, mem_Ici.mpr (neg_nonneg.mpr negative.le)⟩
     (distance.trans_lt (small.trans_le (min_le_left _ _)))
   exact (jump.trans_le (le_abs_self _)).not_ge near.le
 abbrev IdenticalCauchySequencesDoNotForceUniformContinuityOfIdentity := exercise_10_4
@@ -159,16 +172,12 @@ theorem p187_l31 : cauchyFor p187_l30 countingRay ∧
     funext n; apply Subtype.ext
     change ((n : ℝ) + 1)⁻¹ = 1 / _
     rw [one_div]
-  letI := p187_l30
-  have copy := MetricSpace.isometry_induced inversion inversion.injective
+  have criteria := inducedSequenceCriteria inversion inversion.injective countingRay
+  rw [reciprocalImage] at criteria
   constructor
-  · have cauchy := example_6_8_5.1
-    rw [← reciprocalImage] at cauchy
-    exact Metric.cauchySeq_iff.mpr fun ε positive => by
-      obtain ⟨N, near⟩ := Metric.cauchySeq_iff.mp cauchy ε positive
-      exact ⟨N, near⟩
+  · exact criteria.1.mpr example_6_8_5.1
   rintro ⟨z,limit⟩
-  exact example_6_8_5.2 ⟨inversion z, reciprocalImage ▸ copy.tendsto_nhds_iff.mp limit⟩
+  exact example_6_8_5.2 ⟨inversion z, (criteria.2 z).mp limit⟩
 abbrev CountingSequenceIsCauchyButDivergesInInverseDistance := p187_l31
 
 theorem example_10_6_3 : CompleteSpace UpperRay ∧ ¬ completeFor p187_l30 ∧
@@ -188,21 +197,27 @@ def oneRay : (Fin 1 → UpperRay) ≃ₜ UpperRay where
 
 def oneRayMetric := MetricSpace.induced oneRay oneRay.injective p187_l30
 
+private theorem completeForInducedEquiv {X Y : Type*} (map : X ≃ Y) (space : MetricSpace Y) :
+    completeFor (MetricSpace.induced map map.injective space) ↔ completeFor space := by
+  letI := space
+  letI := MetricSpace.induced map map.injective space
+  have copy : Isometry map := MetricSpace.isometry_induced map map.injective
+  exact copy.isUniformInducing.completeSpace_congr map.surjective
+
 theorem exercise_10_3 : CompleteSpace UpperRay ∧
     definition_4_5_2_metric (X := fun _ : Fin 1 => UpperRay) oneRayMetric ∧
     ¬ completeFor oneRayMetric := by
   refine ⟨example_10_6_3.1, ?_, ?_⟩
   · have same : underlyingTopology oneRayMetric =
-        (inferInstance : TopologicalSpace (Fin 1 → UpperRay)) :=
-      (oneRay.trans inversion).isInducing.eq_induced.symm
+        (inferInstance : TopologicalSpace (Fin 1 → UpperRay)) := by
+      change TopologicalSpace.induced oneRay (underlyingTopology p187_l30) = _
+      rw [example_10_6_3.2.2]
+      exact oneRay.induced_eq
     change {S | @IsOpen _ (underlyingTopology oneRayMetric) S} = _
     rw [same]
     exact Set.ext fun W => (boxTopology W).symm
-  letI := p187_l30
-  letI := oneRayMetric
-  have copy : Isometry (fun x : Fin 1 → UpperRay => x 0) := fun _ _ => rfl
   exact fun complete => example_10_6_3.2.1
-    ((copy.isUniformInducing.completeSpace_congr (fun x => ⟨fun _ => x,rfl⟩)).mp complete)
+    ((completeForInducedEquiv oneRay.toEquiv p187_l30).mp complete)
 abbrev OneCompleteFactorCanHaveAnIncompleteProductMetric := exercise_10_3
 
 theorem exercise_10_6 : ∃ f : ℝ → ℝ, LipschitzWith 1 f ∧ ¬ IsComplete (range f) := by
