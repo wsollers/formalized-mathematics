@@ -39,7 +39,7 @@ theorem p091_l31 (n : ℕ) : IsClopen ({term n} : Set ↥ReciprocalSpace) := by
   have limit : Tendsto others atTop (𝓝 tip) := by
     apply p091_l28.congr'
     filter_upwards [eventually_gt_atTop n] with k greater
-    simp [others,Function.update_of_ne greater.ne]
+    simp [others,Function.update_of_ne greater.ne']
   have rest : insert tip (range others) = ({term n} : Set ↥ReciprocalSpace)ᶜ := by
     ext x
     constructor
@@ -74,7 +74,8 @@ abbrev LocalConnectednessNotHereditary := problem_5_2_101_c
 theorem p091_l49 : @LocallyConnectedSpace ↥ReciprocalSpace ⊥ ∧
     Continuous[⊥,inferInstance] (@id ↥ReciprocalSpace) ∧ Function.Bijective (@id ↥ReciprocalSpace) ∧
     ¬ LocallyConnectedSpace ↥ReciprocalSpace :=
-  ⟨@p091_l45 _ ⊥ ⟨rfl⟩,problem_4_2_2_a _,Function.bijective_id,problem_5_2_101_c.2⟩
+  ⟨@p091_l45 _ ⊥ (discreteTopology_bot _),problem_4_2_2_a _,Function.bijective_id,
+    problem_5_2_101_c.2⟩
 abbrev ContinuousBijectionMayLoseLocalConnectedness := p091_l49
 
 theorem problem_5_2_110_c : Infinite (ConnectedComponents ↥ReciprocalSpace) := by
@@ -122,7 +123,7 @@ theorem p092_l26 [Countable X] [PreconnectedSpace X] [Nontrivial X] : ¬ T3Space
   intro separated
   letI : LindelofSpace X := ⟨(countable_univ : (univ : Set X).Countable).isLindelof⟩
   letI : T4Space X := inferInstance
-  exact example_5_2_7 inferInstance
+  exact example_5_2_7 (X := X) inferInstance
 abbrev CountableConnectedNotRegularHausdorff := @p092_l26
 theorem p092_l29 [Finite X] [PreconnectedSpace X] [Nontrivial X] : ¬ T1Space X := by
   intro separated
@@ -171,9 +172,10 @@ theorem problem_5_2_111_d : @T1Space ℕ .cofinite ∧ @ExtremallyDisconnected �
   letI : PreconnectedSpace ℕ := by
     apply preconnectedSpace_iff_clopen.2
     intro U both
-    by_contra! split
+    by_contra split
+    obtain ⟨nonempty,proper⟩ := not_or.mp split
     obtain ⟨x,inside,outside⟩ := p067_l26_meet both.2 both.compl.2
-      (nonempty_iff_ne_empty.2 split.1) (nonempty_compl.2 split.2)
+      (nonempty_iff_ne_empty.2 nonempty) (nonempty_compl.2 proper)
     exact outside inside
   exact ⟨p067_l08 _,problem_2_5_106_b _,connectedObstruction⟩
 abbrev CofiniteExtremalCounterexample := problem_5_2_111_d
