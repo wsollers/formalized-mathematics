@@ -253,6 +253,16 @@ exercise parts have separate records. Helpers are not separate book items.
   notation puts the compact kernel first, while the auxiliary `conv`
   takes the unrestricted function first.
 
+## Chapter 5
+
+- The page 203 obstruction uses Lebl's normalized error function and its
+  derivative. In `GaussianObstruction`, `errorFunction_not_rational_gaussian`
+  allows an arbitrary additive constant and any ratio of real polynomials
+  defined throughout the chosen open interval. The algebraic step
+  `noRationalLinearSolution` works over any characteristic-zero field and
+  cancels common factors before comparing degrees. These are supporting
+  lemmas for an open source claim.
+
 ## Chapter 6
 
 - **Domains and limits.** `PW F f S` means convergence of the scalar

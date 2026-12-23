@@ -83,6 +83,7 @@ import Lebl.BasicAnalysis1.Chapter05.Steps
 import Lebl.BasicAnalysis1.Chapter05.Averages
 import Lebl.BasicAnalysis1.Chapter05.Fundamental
 import Lebl.BasicAnalysis1.Chapter05.Primitives
+import Lebl.BasicAnalysis1.Chapter05.GaussianObstruction
 import Lebl.BasicAnalysis1.Chapter05.Symmetry
 import Lebl.BasicAnalysis1.Chapter05.Oscillation
 import Lebl.BasicAnalysis1.Chapter05.Logarithm

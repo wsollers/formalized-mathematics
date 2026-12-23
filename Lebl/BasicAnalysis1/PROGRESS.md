@@ -3,8 +3,8 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The pinned toolchain compiled all 140 modules and the book aggregate
-with `lake build Lebl.BasicAnalysis1 Hunter`. The 32 open records
+The book aggregate imports 141 modules. Its local build target is
+`lake build Lebl.BasicAnalysis1`. The 32 open records
 track statements that remain unresolved as printed. See the
 [issue register](coverage/issues.json).
 
@@ -104,7 +104,13 @@ Four [issues](coverage/issues.json) remain open. The width formula on
 page 183 needs a starting index of one, the exponential secant in
 Exercise 5.4.8 needs distinct endpoints, and Exercise 5.5.12 needs local
 integrability. Each has a separate refutation and correction. The
-non-elementarity of the Gaussian primitive on page 203 remains unproved.
+non-elementarity of the Gaussian primitive on page 203 (`p203_l43`)
+remains open. A new partial proof rules out a constant plus a rational
+multiple of the Gaussian on every nonempty open interval. After clearing
+denominators, coprimality forces the denominator to divide its derivative.
+It must be constant, and the linear coefficient then raises the numerator's
+degree. Extending this obstruction to all elementary expressions still
+requires a differential-algebraic reduction.
 
 Chapter 6 covers 35 numbered items and all 45 exercise headings
 (14, 22, 9 by section), with 28 lettered parts in 62 exercise records.
