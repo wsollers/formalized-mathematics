@@ -299,6 +299,29 @@ theorem exercise_2_4_5_c {b : ℂ → ℝ} (continuous : ContinuousOn b (sphere 
     ((add_lt_add along endpoint).trans_eq (add_halves ε))
 abbrev PoissonBoundaryLimit := @exercise_2_4_5_c
 
+-- The proof of Theorem 2.4.2 is distributed across Exercise 2.4.5.
+-- At a boundary point, combine the limit from the open disc with
+-- continuity of the given values along the circle.
+theorem theorem_2_4_2 {b : ℂ → ℝ} (continuous : ContinuousOn b (sphere 0 1)) :
+    p079_l27 (ball 0 1) b (p079_l43 b) := by
+  have harmonic := exercise_2_4_5_a continuous
+  have trace (p : ℂ) (hp : p ∈ sphere (0 : ℂ) 1) : p079_l43 b p = b p := by
+    have unit : ‖p‖ = 1 := by simpa using hp
+    simp [p079_l43,unit]
+  refine ⟨harmonic,?_,?_⟩
+  · rw [closure_ball _ one_ne_zero,← ball_union_sphere]
+    intro p hp
+    rcases hp with interior | boundary
+    · exact (harmonic p interior).1.continuousAt.continuousWithinAt
+    · apply ContinuousWithinAt.union
+      · change Tendsto (p079_l43 b) (𝓝[ball 0 1] p) (𝓝 (p079_l43 b p))
+        rw [trace p boundary]
+        exact exercise_2_4_5_c continuous boundary
+      · exact (continuous p boundary).congr_of_mem trace boundary
+  · rw [frontier_ball _ one_ne_zero]
+    exact fun _ hp => trace _ hp
+abbrev UnitDiscDirichlet := @theorem_2_4_2
+
 theorem exercise_2_4_13 {a : ℂ} {r ε : ℝ} {u : ℂ → ℝ}
     (hr : 0 < r) (he : 0 < ε) (hu : HarmonicOnNhd u (ball a r))
     (c : ContinuousOn u (closedBall a r)) :
