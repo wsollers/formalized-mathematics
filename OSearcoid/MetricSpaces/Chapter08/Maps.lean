@@ -51,7 +51,8 @@ abbrev NondiscreteToDiscreteIdentityPassesOnlyTheClosedBallTest := @p302_l25
 theorem exercise_8_5 :
     let sourceTopology : TopologicalSpace ℚ := inferInstance
     ∃ target : MetricSpace ℚ, (¬ @Continuous ℚ ℚ sourceTopology (underlyingTopology target) id) ∧
-      ∀ x : ℚ, ∀ r > 0, IsClosed[sourceTopology] (id ⁻¹' (letI := target; closedBall x r)) :=
+      ∀ x : ℚ, ∀ r > 0, IsClosed[sourceTopology]
+        (id ⁻¹' (@Metric.closedBall ℚ target.toPseudoMetricSpace x r)) :=
   ⟨(example_1_1_7 ℚ).toSpace, p302_l25 exercise_4_15.2⟩
 abbrev ClosedBallPreimagesDoNotTestContinuity := exercise_8_5
 
