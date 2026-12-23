@@ -69,8 +69,9 @@ private def blockHomeomorph (p q : Prop) (e : BlockPoint ≃ BlockPoint) :
   have opened (pairs : Prop) :=
     (@discreteTopology_iff_forall_isOpen BlockPoint (blocks pairs).toTopologicalSpace).mp
       (discreteBlocks pairs)
-  ⟨e,continuous_def.2 fun U _ => opened p (e ⁻¹' U),
-    continuous_def.2 fun U _ => opened q (e.symm ⁻¹' U)⟩
+  @Homeomorph.mk BlockPoint BlockPoint (blocks p).toTopologicalSpace (blocks q).toTopologicalSpace e
+    (continuous_def.2 fun U _ => opened p (e ⁻¹' U))
+    (continuous_def.2 fun U _ => opened q (e.symm ⁻¹' U))
 
 private theorem blockMap {p q : Prop} (f : BlockPoint → BlockPoint)
     (preserve : ∀ n, block p n ⊆ Prod.map f f ⁻¹' block q n) :
@@ -92,7 +93,8 @@ private theorem notEquivalent : ¬ Nonempty (@UniformEquiv BlockPoint BlockPoint
   let a : BlockPoint := (m,0,0)
   let b : BlockPoint := (m,0,1)
   have together : (e a,e b) ∈ block False n :=
-    forth (show (a,b) ∈ block True m from .inr ⟨rfl,le_rfl,rfl,.inr ⟨trivial,rfl,by decide,by decide⟩⟩)
+    forth (show (a,b) ∈ block True m from .inr ⟨rfl,le_rfl,rfl,
+      .inr ⟨trivial,rfl,show (0:ℕ) < 2 by decide,show (1:ℕ) < 2 by decide⟩⟩)
   rcases together with same | ⟨_,late,_,row | ⟨impossible,_⟩⟩
   · exact (show a ≠ b by simp [a,b]) (e.injective same)
   · let triple := fun i : Fin 3 => ((e a).1,(e a).2.1,i)
@@ -125,14 +127,18 @@ theorem problem_11_2_203 :
       (∃ f : @Homeomorph _ _ u.toTopologicalSpace v.toTopologicalSpace, UniformContinuous[u,v] f) ∧
       (∃ g : @Homeomorph _ _ v.toTopologicalSpace u.toTopologicalSpace, UniformContinuous[v,u] g) := by
   refine ⟨blocks True,blocks False,notEquivalent,
-    ⟨blockHomeomorph True False shift,blockMap (p := True) (q := False) shift ?_⟩,
-    ⟨blockHomeomorph False True (Equiv.refl _),blockMap (p := False) (q := True) id ?_⟩⟩
-  · rintro n ⟨x,y⟩ (same | ⟨equal,large,row,allowed⟩)
+    ⟨blockHomeomorph True False shift,?_⟩,
+    ⟨blockHomeomorph False True (Equiv.refl _),?_⟩⟩
+  · change UniformContinuous[blocks True,blocks False] shift
+    apply blockMap (p := True) (q := False) shift
+    rintro n ⟨x,y⟩ (same | ⟨equal,large,row,allowed⟩)
     · exact .inl (congrArg shift same)
     · refine .inr ⟨equal,large,congrArg (fun k : ℤ => k-1) row,.inl ?_⟩
       change x.2.1 - 1 < 0
       rcases allowed with before | ⟨_,zero,_⟩ <;> omega
-  · rintro n ⟨x,y⟩ (same | ⟨equal,large,row,allowed | ⟨impossible,_⟩⟩)
+  · change UniformContinuous[blocks False,blocks True] id
+    apply blockMap (p := False) (q := True) id
+    rintro n ⟨x,y⟩ (same | ⟨equal,large,row,allowed | ⟨impossible,_⟩⟩)
     · exact .inl same
     · exact .inr ⟨equal,large,row,.inl allowed⟩
     · exact impossible
