@@ -1,6 +1,8 @@
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Local
 import Mathlib.Analysis.Convex.Continuous
 import Mathlib.Analysis.Convex.Deriv
+import Mathlib.Analysis.Calculus.DerivativeTest
+import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
 noncomputable section
 namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
@@ -526,6 +528,106 @@ theorem p082_l21 {U : Set ℂ} {f : ℂ → EReal}
   exact lt.not_ge (m.trans (EReal.coe_le_coe (by
     linarith [(e z (ball_subset_closedBall hz)).2])))
 abbrev ClosedDiscTests := @p082_l21
+
+-- A local maximum restricts to a local maximum on every real line.
+-- In particular, both diagonal entries in the trace are nonpositive.
+private lemma hessianAtMaximum {f : ℂ → ℝ} {x : ℂ} (smooth : ContDiffAt ℝ 2 f x)
+    (maximum : IsLocalMax f x) (v : ℂ) : p058_l58 f x v v ≤ 0 := by
+  let line := fun t : ℝ => x + t • v
+  have origin : line 0 = x := by simp [line]
+  have velocity (t : ℝ) : HasDerivAt line v t := by
+    simpa [line] using ((hasDerivAt_id' t).smul_const v).const_add x
+  have along : IsLocalMax (f ∘ line) 0 :=
+    IsLocalMax.comp_continuous (by rwa [origin]) (velocity 0).continuousAt
+  have approaches : Tendsto line (𝓝 0) (𝓝 x) := origin ▸ (velocity 0).continuousAt
+  have first : ∀ᶠ t in 𝓝 (0 : ℝ),
+      HasDerivAt (f ∘ line) (fderiv ℝ f (line t) v) t := by
+    filter_upwards [approaches.eventually (smooth.eventually (by simp))] with t ht
+    exact (ht.differentiableAt (by norm_num)).hasFDerivAt.comp_hasDerivAt t (velocity t)
+  have gradient : ContDiffAt ℝ 1 (fderiv ℝ f) (line 0) := by
+    rw [origin]
+    exact smooth.fderiv_right (by norm_num)
+  have derivative := gradient.differentiableAt_one.hasFDerivAt.comp_hasDerivAt 0 (velocity 0)
+  have second : HasDerivAt (fun t => fderiv ℝ f (line t) v) (p058_l58 f x v v) 0 := by
+    simpa [Function.comp_def,p058_l58,origin] using derivative.clm_apply (hasDerivAt_const 0 v)
+  have value : deriv (deriv (f ∘ line)) 0 = p058_l58 f x v v :=
+    (second.congr_of_eventuallyEq (first.mono fun _ ht => ht.deriv)).deriv
+  by_contra! positive
+  have minimum := isLocalMin_of_deriv_deriv_pos (value.trans_gt positive)
+    along.deriv_eq_zero first.self_of_nhds.continuousAt
+  have constant : f ∘ line =ᶠ[𝓝 0] fun _ => (f ∘ line) 0 := by
+    filter_upwards [along,minimum] with t upper lower
+    exact le_antisymm upper lower
+  have zero := constant.deriv.deriv_eq
+  rw [value] at zero
+  exact positive.ne' (by simpa using zero)
+
+lemma planeLaplacianTrace (f : ℂ → ℝ) (p : ℂ) :
+    Laplacian.laplacian f p = p058_l58 f p 1 1 + p058_l58 f p I I := by
+  rw [laplacian_eq_iteratedFDeriv_complexPlane]
+  simp [iteratedFDeriv_two_apply,p058_l58]
+
+private lemma strictTraceBoundaryMaximum {f : ℂ → ℝ} {a : ℂ} {r : ℝ}
+    (continuous : ContinuousOn f (closedBall a r))
+    (smooth : ∀ z ∈ ball a r, ContDiffAt ℝ 2 f z)
+    (positive : ∀ z ∈ ball a r, 0 < Laplacian.laplacian f z)
+    (boundary : ∀ z ∈ sphere a r, f z ≤ 0) : ∀ z ∈ ball a r, f z ≤ 0 := by
+  intro z hz
+  obtain ⟨x,hx,maximum⟩ := (isCompact_closedBall a r).exists_isMaxOn
+    ⟨z,ball_subset_closedBall hz⟩ continuous
+  rcases (mem_closedBall.mp hx).eq_or_lt with edge | inside
+  · exact (maximum (ball_subset_closedBall hz)).trans (boundary x (mem_sphere.mpr edge))
+  have interior := mem_ball.mpr inside
+  have localMax := maximum.isLocalMax (closedBall_mem_nhds_of_mem interior)
+  have diagonal := hessianAtMaximum (smooth x interior) localMax
+  have trace := positive x interior
+  rw [planeLaplacianTrace] at trace
+  exact False.elim (trace.not_ge (add_nonpos (diagonal 1) (diagonal I)))
+
+-- Supplied converse. If the Laplacian were negative on a small disc,
+-- the harmonic replacement minus f would have positive Laplacian and
+-- zero boundary values. Comparison from both sides forces equality.
+theorem exercise_2_4_14 {U : Set ℂ} {f : ℂ → ℝ} (opened : IsOpen U)
+    (smooth : ContDiffOn ℝ 2 f U) (subharmonic : p078_l30 U (fun z => ↑(f z))) :
+    ∀ p ∈ U, 0 ≤ Laplacian.laplacian f p := by
+  intro p hp
+  by_contra! negative
+  have gradient : ContDiffAt ℝ 1 (fderiv ℝ f) p :=
+    (smooth.contDiffAt (opened.mem_nhds hp)).fderiv_right (by norm_num)
+  have directional (v : ℂ) : ContinuousAt (fun z => p058_l58 f z v v) p :=
+    ((gradient.continuousAt_fderiv (by simp)).clm_apply continuousAt_const).clm_apply
+      continuousAt_const
+  have trace : ContinuousAt (Laplacian.laplacian f) p := by
+    rw [show Laplacian.laplacian f = _ from funext (planeLaplacianTrace f)]
+    exact (directional 1).add (directional I)
+  obtain ⟨r,radius,near⟩ := Metric.nhds_basis_closedBall.mem_iff.mp
+    (inter_mem (opened.mem_nhds hp) (trace.eventually (gt_mem_nhds negative)))
+  have subset : closedBall p r ⊆ U := fun _ hz => (near hz).1
+  let g := discPoisson p r f
+  have solution : p079_l27 (ball p r) f g :=
+    (exercise_2_4_6 radius (smooth.continuousOn.mono
+      (sphere_subset_closedBall.trans subset))).1
+  obtain ⟨harmonic,closed,boundary⟩ := solution
+  rw [closure_ball _ radius.ne'] at closed
+  rw [frontier_ball _ radius.ne'] at boundary
+  have regular (z) (hz : z ∈ ball p r) : ContDiffAt ℝ 2 f z :=
+    smooth.contDiffAt (opened.mem_nhds (subset (ball_subset_closedBall hz)))
+  have reverse : ∀ z ∈ ball p r, (g-f) z ≤ 0 := by
+    apply strictTraceBoundaryMaximum (closed.sub (smooth.continuousOn.mono subset))
+      (fun z hz => (harmonic z hz).1.sub (regular z hz))
+    · intro z hz
+      rw [(harmonic z hz).1.laplacian_sub (regular z hz),
+        (harmonic z hz).2.self_of_nhds,Pi.zero_apply,zero_sub]
+      exact neg_pos.mpr (near (ball_subset_closedBall hz)).2
+    · exact fun _ hz => sub_nonpos.mpr (boundary hz).le
+  have forward := subharmonic.2.2 p r radius subset g closed harmonic
+    (fun _ hz => EReal.coe_le_coe (boundary hz).ge)
+  have equal : f =ᶠ[𝓝 p] g := by
+    filter_upwards [ball_mem_nhds p radius] with z hz
+    exact le_antisymm (EReal.coe_le_coe_iff.mp (forward z hz)) (sub_nonpos.mp (reverse z hz))
+  have harmonicAtPoint := (harmonicAt_congr_nhds equal).mpr (harmonic p (mem_ball_self radius))
+  exact negative.ne harmonicAtPoint.2.self_of_nhds
+abbrev SubharmonicLaplacianNonnegative := @exercise_2_4_14
 
 private lemma supporting_slope {φ : ℝ → ℝ} (m : Monotone φ) (c : ConvexOn ℝ univ φ)
     (x : ℝ) : ∃ k ≥ 0, ∀ y, φ x + k * (y - x) ≤ φ y := by
