@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 240 modules and the book aggregate is
+The build target for all 241 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 252 source records
+[issue register](coverage/issues.json) tracks the 251 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 208 | 15 | 65 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 209 | 15 | 64 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1674** | **103** | **252** |
+| **Total** | **371 of 371 exercise headings** | **1675** | **103** | **251** |
 
 ## Chapter00
 
@@ -653,6 +653,13 @@ uses root confinement and the result of Exercise 6.2.3. No continuity
 of the enumeration is assumed. The elementary functions are signed
 coefficients and vanish at the origin. The holomorphic composition
 with those coefficients therefore agrees with the desired germ.
+
+The global ordering after Proposition 6.3.2 (p. 177, `p177_l33`)
+now has a supplied proof of the analytic continuation step. Disjoint
+tubes identify the graph locally with a product with a discrete set.
+Lift the inclusion from each initial zero. If two lifts ever coincide,
+uniqueness from that point forces agreement back at the initial point.
+Every branch agrees locally with the holomorphic root in its tube.
 
 The drafts cover germs and convergent series, preparation by an implicit
 coefficient system, analytic division, root confinement and local sheets.

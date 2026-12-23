@@ -542,6 +542,10 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   of degrees 1 through k. The inverse construction `smallRoots`
   supplies a representative for each tuple separately. The uniform
   bound uses only its radius and is independent of the root order.
+- For the global ordering after Proposition 6.3.2 (p. 177),
+  `RootSheets.Graph` records a zero together with its base point.
+  Covering charts are required only over the open base. The lifts
+  extend by zero off the base for the `DifferentiableOn` statement.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**
