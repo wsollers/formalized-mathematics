@@ -22,3 +22,38 @@ same distance and `distLaws` recovers the printed laws for an existing
 `MetricSpace`. Like Bartle and Sherbert §11.4 we keep d explicit so the
 same set can carry several metrics. Subsets use `Subtype.val`, with no
 nonemptiness assumption. Integer points use their injective real cast.
+
+## Metric limits
+
+`ConvergesIn d m u x` is Tao’s weak ε bound with an explicit distance.
+On PDF 20 lines 6–9 the distance tends to zero, as shown by
+`DistanceLimitCriterion`. For a registered pseudometric, `convergenceBridge`
+gives the same `Tendsto` expression as in Analysis I. The swapped interval
+distance on PDF 22 uses `Equiv.swap` on the two endpoints of `Set.Icc 0 1`.
+Its reciprocal sequence has natural indices starting at 1, so the value of
+Lean’s totalized division at 0 never enters the argument.
+
+## Finite coordinates
+
+On PDF 17–19, position j of a real n-tuple corresponds to index j − 1 in
+`Fin n → ℝ`. The book assumes n ≥ 1. The sum and square root formulas
+and their proofs also work on empty tuples. The supremum and comparisons
+involving division by √n retain `[NeZero n]`. The three distance formulas
+agree with `PiLp` by `LpSpecializations`. For the ordinary Pi type the
+registered distance is the sup distance by `supDistance_eq_dist`. Tao’s
+default Euclidean distance is therefore named explicitly.
+
+Exercise 1.1.5 expands the determinant squares to give `LagrangeIdentity`,
+then discards their nonnegative contribution to give `CauchySchwarz`.
+The vector triangle inequality is obtained by expanding the squared sum
+and bounding its cross term. The supplied argument for Proposition 1.1.18
+chains the metric comparisons and the finite product limit criterion.
+
+## Absolutely summable sequences
+
+Exercise 1.1.15 uses `Summable (fun i => |a i|)` on ℕ, with the inner
+sequence beginning at zero. The outer sequence starts at one. Its nth
+term has value 1/n at coordinates 0 through n − 1 and zero thereafter.
+The sup distance to zero tends to zero while the sum distance stays one.
+If any sum limit existed it would be a second uniform limit, contradicting
+uniqueness together with the mass calculation.

@@ -2,6 +2,9 @@
   "open": [],
   "exclusions": [
     {"pdf":[16,16],"lines":[10,13],"reason":"Intuition for the ε condition immediately preceding the definition of real distance."},
-    {"pdf":[16,17],"lines":[22,8],"reason":"Motivation for the abstraction to metric and topological spaces, with a preview of §2.5. The metric axioms follow in Definition 1.1.2."}
+    {"pdf":[16,17],"lines":[22,8],"reason":"Motivation for the abstraction to metric and topological spaces, with a preview of §2.5. The metric axioms follow in Definition 1.1.2."},
+    {"pdf":[18,18],"lines":[39,45],"reason":"The coding design discussion specifies no noise distribution, alphabet size, code length or decoder. The exact distance claim and example are recorded separately."},
+    {"pdf":[20,20],"lines":[68,70],"reason":"The footnote on travel modes continues at PDF 21 lines 62–63. It specifies no travel network or speeds. The surrounding claims about dependence on the metric are covered by Examples 1.1.17 and Remark 1.1.21."},
+    {"pdf":[21,21],"lines":[62,63],"reason":"Continuation of the footnote at PDF 20 lines 68–70."}
   ]
 }
