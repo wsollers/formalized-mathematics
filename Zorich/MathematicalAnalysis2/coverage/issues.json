@@ -24,6 +24,8 @@
     {"id":"p024_l01","pdf":[24,24],"printed":["7","7"],"lines":[1,3],"reason":"Running head and subspace heading."},
     {"id":"p025_l01","pdf":[25,25],"printed":["8","8"],"lines":[1,4],"reason":"Running head and the two occurrences of “or” separated from the displayed formulas by text extraction."},
     {"id":"p025_l26","pdf":[25,25],"printed":["8","8"],"lines":[26,26],"reason":"Exercises heading."},
-    {"id":"p026_l01","pdf":[26,26],"printed":["9","9"],"lines":[1,2],"reason":"Running head."}
+    {"id":"p026_l01","pdf":[26,26],"printed":["9","9"],"lines":[1,2],"reason":"Running head."},
+    {"id":"p026_l17","pdf":[26,26],"printed":["9","9"],"lines":[17,26],"reason":"Section headings and motivation for limits and continuity via neighborhoods."},
+    {"id":"p027_l31","pdf":[27,27],"printed":["10","10"],"lines":[31,34],"reason":"Introduction to bases and the later discussion of subbases."}
   ]
 }

@@ -170,3 +170,18 @@ x to the third set is at most d(x,y) plus the distance from y to
 that set. Bound the latter by the directed supremum, take the
 infimum in y and then the supremum in x. Interchanging the two
 outer sets gives the second bound needed for the maximum.
+
+In §9.2.1 (PDF 26:27–27:44), `definition_9_2_1` retains the
+author’s entire family of open sets. A subfamily may be empty.
+Taking its union or finite intersection includes both empty-index
+conventions. The ball criterion `metricOpens` lets the two metrics
+in Example 1 act on the same carrier. Example 1 uses n > 1 as in the
+scan. The maximum and Euclidean distances are 1 and √n at opposite
+corners of the unit cube.
+
+Definition 3 uses the union of a subfamily. The equivalence with
+Mathlib’s basis predicate selects a containing basis member at each
+point of an open set. Example 2 keeps arbitrary centers when the
+radii are restricted to the rationals. An open ray is unbounded,
+so adjoining one to the real ball base identifies its endpoint
+uniquely. This supplies the multiplicity of bases at PDF 27:43–44.

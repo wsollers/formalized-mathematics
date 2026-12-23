@@ -16,6 +16,7 @@ The scan and its extracts stay outside Git.
 |---|---:|---:|
 | Front matter | 1–17 | through xv |
 | §9.1 Metric spaces | 18–26 | 1–9 |
+| §9.2 Topological spaces | 26–32 | 9–15 |
 
 Chapter 9 starts at printed page 1. The book continues the numbering
 of the first volume. The scan for this volume belongs to the earlier
