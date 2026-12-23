@@ -62,7 +62,7 @@ theorem p062_l63 (n : ℕ) :
   · intro a u v
     apply Prod.ext <;> funext j <;> apply Complex.ext <;>
       simp [fibreCoefficients,smul_eq_mul,Complex.real_smul] <;> ring
-  · simpa [two_mul] using Module.finrank_eq_card_basis axes
+  · rw [Module.finrank_eq_card_basis axes, Fintype.card_sum, Fintype.card_fin, two_mul]
   intro j
   constructor
   · rw [Module.Basis.map_apply,LinearEquiv.symm_apply_eq]
