@@ -60,7 +60,8 @@ abbrev CompleteRegularityImpliesRegularity := @p081_l34
 theorem separatedOutside (separated : CompletelySeparated A B) : SeparatedNhds A B := by
   obtain ⟨f,zero,one,_⟩ := separated
   refine ⟨{x | f x < 1/2},{x | 1/2 < f x},problem_4_2_5_a f.continuous _,
-    problem_4_2_5_b f.continuous _,?_,?_,disjoint_left.2 fun _ below above => not_lt_of_ge below.le above⟩
+    problem_4_2_5_b f.continuous _,?_,?_,disjoint_left.2 fun x below above =>
+      lt_asymm (show f x < 1/2 from below) (show 1/2 < f x from above)⟩
   · intro x member; change f x < 1/2; rw [zero member]; norm_num
   · intro x member; change 1/2 < f x; rw [one member]; norm_num
 
@@ -133,7 +134,7 @@ theorem p082_l20_corrected {M : Type*} [PseudoMetricSpace M] {A B : Set M}
     change Metric.infDist x A / _ = 0
     rw [Metric.infDist_zero_of_mem member,zero_div]
   · intro x member
-    change Metric.infDist x A / _ = 1
+    change Metric.infDist x A / (Metric.infDist x A + Metric.infDist x B) = 1
     rw [div_eq_iff (positive x).ne',Metric.infDist_zero_of_mem member,add_zero,one_mul]
 abbrev DistanceRatioSeparator := @p082_l20_corrected
 
