@@ -48,7 +48,7 @@ theorem p217_l05 {C : Set ℂ} (e : ℂ ≃ₜ ℂ) (he : e '' sphere 0 1 = C) :
     intro h
     have all : (e '' E) ∪ (e '' closedBall 0 1) = univ := by
       rw [← image_union,show E ∪ closedBall 0 1 = univ by
-        ext z; simp [E,mem_closedBall]; grind,e.surjective.image_univ]
+        ext z; simp [E,mem_closedBall]; grind, Set.image_univ_of_surjective e.surjective]
     obtain ⟨R,hR,hr⟩ := (h.union hb.isBounded).subset_ball_lt 0 0
     rw [all] at hr
     have h' := hr (mem_univ (R:ℂ))
