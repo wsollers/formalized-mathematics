@@ -16,7 +16,9 @@ def houseMatrix : Seven →ₗ[ℤ] Seven :=
     let (d,e) := x.2.1
     let (f,g) := x.2.2
     ((a+e,-a+b+f,-b+g),(c-e,-c-f),(d-f,-d-g)))
-    (by intros; ext <;> simp <;> omega)
+    (by
+      rintro ⟨⟨a,b,c⟩,⟨d,e⟩,f,g⟩ ⟨⟨a',b',c'⟩,⟨d',e'⟩,f',g'⟩
+      ext <;> simp <;> omega)
 
 def houseFill (x : Seven) : Seven :=
   let (t,m,b) := x.1
@@ -30,7 +32,8 @@ def houseFill (x : Seven) : Seven :=
 
 theorem figure_9_7 :
     Function.LeftInverse houseFill houseMatrix ∧ Function.RightInverse houseFill houseMatrix := by
-  constructor <;> intro x <;> ext <;> simp [houseMatrix,houseFill] <;> omega
+  constructor <;> rintro ⟨⟨a,b,c⟩,⟨d,e⟩,f,g⟩ <;>
+    ext <;> simp [houseMatrix,houseFill] <;> omega
 abbrev IntegralFillingOfRoomCircuits := figure_9_7
 
 def houseFace : Seven →ₗ[ℤ] Seven × Triple := houseMatrix.prod 0

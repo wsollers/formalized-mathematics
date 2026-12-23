@@ -71,9 +71,10 @@ lemma punctured [T2Space X] (q : Disc E → X) (hq : IsQuotientMap q)
     apply hq.continuous.comp
     apply Continuous.subtype_mk
     unfold factor
-    exact (((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).div
-      (by fun_prop) (fun p => (pos p.2).ne')).add
-        (continuous_subtype_val.comp continuous_fst)).smul (by fun_prop)
+    have time : Continuous (fun p : I × P => p.1.val) := continuous_subtype_val.comp continuous_fst
+    have point : Continuous (fun p : I × P => p.2.val.val) :=
+      continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd)
+    exact (((continuous_const.sub time).div point.norm (fun p => (pos p.2).ne')).add time).smul point
   have fixed (t : I) (x : P) (h : ‖x.val.val‖ = 1) : G t x = π x := by
     have e : D t x = x.val := Subtype.ext (by simp [D,factor,h])
     exact Subtype.ext (congrArg q e)
@@ -122,7 +123,7 @@ private lemma chart_surj : Surjective chart := by
   · change (2*s.val-1+1)/2 = s.val; ring
   · change (2*t.val-1+1)/2 = t.val; ring
 
-private lemma chart_inj : Injective chart := by
+private lemma chart_inj : Function.Injective chart := by
   intro x y e
   have a := congrArg (fun p : Square => p.1.val) e
   have b := congrArg (fun p : Square => p.2.val) e
@@ -141,7 +142,7 @@ private lemma seam (s : ℝ) (h : |s| ≤ 1) :
     rw [Subtype.ext_iff]
     change (s+1)/2 = 1 ↔ _
     constructor <;> intro e <;> linarith
-  simp only [Chapter03.ends,a,b,zero_ne_one,eq_self,and_false,or_false,and_true]
+  simp only [Chapter03.ends,a,b,zero_ne_one,eq_self,and_false,or_false,false_or,and_true]
   rcases le_total 0 s with ha | ha
   · rw [abs_of_nonneg ha]
     exact ⟨fun e => e.resolve_left (by linarith),Or.inr⟩
