@@ -232,3 +232,28 @@ from k factors to k+1. The coefficients have domain the finite set of
 exponent vectors, and the two sample polynomials have explicit witnesses.
 Exercise 2.2.8 proves the metric laws and both continuity equivalences
 with the sum distance, independently of the registered product metric.
+
+## §2.2 Iterated limits and separate continuity
+
+The definitions on PDF 43 include the center in every interval. Upper
+and lower limits therefore use full neighborhoods and the extended
+real line, since a large interval can have unbounded image. A basis
+calculation verifies the printed formulas. For the supplied proof of
+Exercise 2.2.9, bound the image on a product neighborhood by a smaller
+interval around the joint value. These bounds squeeze both envelopes
+in either order. The outer limits even hold on full neighborhoods.
+Ordinary iterated limits use punctured neighborhoods in both variables,
+as in [Analysis I Example 1.2.7](../Analysis1/Chapter01/IteratedLimits.lean).
+The inner limits must exist on some punctured neighborhood of the outer
+point. The same argument passes the bounds directly to these limits
+and avoids equating a punctured limit with a full-neighborhood envelope.
+
+The cross-reference to Example 1.2.7 concerns the unequal limits in
+Analysis I. The example with that number in this volume concerns a
+half-open interval. The proof imports the actual inner limits from the
+first volume. The oscillating example uses reciprocal phases 2πn and
+π/2 + 2πn on each horizontal slice. The vertical slices have limit zero.
+Exercises 2.2.10–12 test first the coordinate lines, then the diagonal
+and the parabola. The three explicit formulas use total real division.
+The accompanying case identities verify their assigned values on axes
+or at the origin.

@@ -8,3 +8,5 @@ import Tao.Analysis2.Chapter02.Restrictions
 import Tao.Analysis2.Chapter02.Arithmetic
 import Tao.Analysis2.Chapter02.Polynomials
 import Tao.Analysis2.Chapter02.ProductMetric
+import Tao.Analysis2.Chapter02.IteratedLimits
+import Tao.Analysis2.Chapter02.SeparateContinuity
