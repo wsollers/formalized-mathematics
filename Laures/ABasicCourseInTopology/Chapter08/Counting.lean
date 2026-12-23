@@ -219,13 +219,13 @@ theorem fiveSubgroups : Nat.card (Subgroup KleinFour) = 5 := by
   have surjective : Function.Surjective encode := by
     rintro ⟨⟨a,b,c⟩,closed⟩
     cases a <;> cases b <;> cases c <;> simp at closed
-    · exact ⟨⊥,Subtype.ext (by simp [subgroupCode]; decide)⟩
+    · exact ⟨⊥,Subtype.ext (by simp [encode,subgroupCode,Prod.ext_iff] <;> decide)⟩
     · exact ⟨(MonoidHom.fst Parity Parity / MonoidHom.snd Parity Parity).ker,
-        Subtype.ext (by simp [subgroupCode,MonoidHom.mem_ker]; decide)⟩
+        Subtype.ext (by simp [encode,subgroupCode,Prod.ext_iff,MonoidHom.mem_ker] <;> decide)⟩
     · exact ⟨(MonoidHom.fst Parity Parity).ker,
-        Subtype.ext (by simp [subgroupCode,MonoidHom.mem_ker]; decide)⟩
+        Subtype.ext (by simp [encode,subgroupCode,Prod.ext_iff,MonoidHom.mem_ker] <;> decide)⟩
     · exact ⟨(MonoidHom.snd Parity Parity).ker,
-        Subtype.ext (by simp [subgroupCode,MonoidHom.mem_ker]; decide)⟩
+        Subtype.ext (by simp [encode,subgroupCode,Prod.ext_iff,MonoidHom.mem_ker] <;> decide)⟩
     · exact ⟨⊤,Subtype.ext (by simp [encode,subgroupCode])⟩
   rw [Nat.card_congr (Equiv.ofBijective encode ⟨injective,surjective⟩),Nat.card_eq_fintype_card]
   decide
