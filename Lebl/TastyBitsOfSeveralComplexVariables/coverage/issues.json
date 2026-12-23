@@ -24,7 +24,6 @@
     {"id":"p070_l10","pdf":[70,70],"lines":[10,16],"issue":"Need the transformed definer calculation, transport under a unitary and coordinate invariance."},
     {"id":"p071_l03","pdf":[70,71],"lines":[28,183],"issue":"Need the twice differentiated chain rule and a local realization of the prescribed symmetric jet."},
     {"id":"exercise_2_3_12","pdf":[71,71],"lines":[184,206],"issue":"The quadratic holomorphic correction must have invertible first derivative and conjugate second blocks."},
-    {"id":"p071_l207","pdf":[71,72],"lines":[207,9],"issue":"No mixed chain calculation cancelling the pure second jet or inertia lemma on the tangent subspaces yet."},
     {"id":"theorem_2_3_8","pdf":[72,72],"lines":[21,38],"issue":"Must transport frontier and interior sign locally and apply restricted congruence for arbitrary equations."},
     {"id":"exercise_2_3_13","pdf":[72,72],"lines":[39,40],"issue":"A sheared ball needs a negative real tangent curvature calculation and positive Levi test at all points."},
     {"id":"p072_l44","pdf":[72,72],"lines":[44,46],"issue":"No local biholomorphic invariant obstructing that elimination is constructed."},

@@ -215,4 +215,111 @@ abbrev exercise_2_3_8 := @proposition_2_3_6
 abbrev DefinerIndependentLeviTests := @exercise_2_3_8
 end Complex
 
+section MixedPullback
+
+open Complex
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [NormedAddCommGroup F] [NormedSpace ℂ F] {p : E} {q : F}
+  {f : E → F} {r : F → ℝ} {u : E → ℝ}
+
+-- Differentiate the product of the two first derivatives. Keeping the
+-- complex derivative of f visible makes its second derivative bilinear
+-- over ℂ, even though the defining function takes real values.
+lemma holomorphicHessianChain (hol : ContDiffAt ℂ 2 f p)
+    (smooth : ContDiffAt ℝ 2 r (f p)) (v w : E) :
+    p058_l58 (r ∘ f) p v w =
+      fderiv ℝ r (f p) (fderiv ℂ (fderiv ℂ f) p v w) +
+      p058_l58 r (f p) (fderiv ℂ f p v) (fderiv ℂ f p w) := by
+  let restrict := ContinuousLinearMap.restrictScalarsL ℂ E F ℝ ℝ
+  have d := hol.differentiableAt (by norm_num)
+  have first : fderiv ℝ (r ∘ f) =ᶠ[𝓝 p] fun z =>
+      (fderiv ℝ r (f z)).comp (restrict (fderiv ℂ f z)) := by
+    filter_upwards [hol.eventually (by simp),
+      d.continuousAt.eventually (smooth.eventually (by simp))] with z hz hr
+    exact ((hr.differentiableAt (by norm_num)).hasFDerivAt.comp z
+      ((hz.differentiableAt (by norm_num)).hasFDerivAt.restrictScalars ℝ)).fderiv
+  have gradient : ContDiffAt ℝ 1 (fderiv ℝ r) (f p) := smooth.fderiv_right (by norm_num)
+  have tangent : ContDiffAt ℂ 1 (fderiv ℂ f) p := hol.fderiv_right (by norm_num)
+  have left := gradient.differentiableAt_one.hasFDerivAt.comp p (d.hasFDerivAt.restrictScalars ℝ)
+  have right := restrict.hasFDerivAt.comp p
+    (tangent.differentiableAt_one.hasFDerivAt.restrictScalars ℝ)
+  unfold p058_l58
+  erw [first.fderiv_eq,(left.clm_comp right).fderiv]
+  rfl
+
+lemma mixedHessianChain (hol : ContDiffAt ℂ 2 f p)
+    (smooth : ContDiffAt ℝ 2 r (f p)) (v w : E) :
+    p066_l90 (r ∘ f) p v w = p066_l90 r (f p) (fderiv ℂ f p v) (fderiv ℂ f p w) := by
+  simp [p066_l90, p067_l08, p063_l03, holomorphicHessianChain hol smooth, J_sq]
+  ring
+
+-- A subspace on which the form is definite travels with its image.
+-- For the radical we must also pull every test vector back.
+private lemma transportIndexSpace (D : E ≃ₗ[ℂ] F)
+    (tangents : ∀ v, v ∈ p064_l110 u p ↔ D v ∈ p064_l110 r q)
+    (pullback : ∀ v w, p066_l90 u p v w = p066_l90 r q (D v) (D w))
+    (sign : Ordering) (k : ℕ)
+    (witness : ∃ W : Submodule ℂ E, indexSpace u p sign W ∧ Module.finrank ℂ W = k) :
+    ∃ W : Submodule ℂ F, indexSpace r q sign W ∧ Module.finrank ℂ W = k := by
+  obtain ⟨W,⟨sub,form⟩,dim⟩ := witness
+  refine ⟨W.map D.toLinearMap,⟨?_,?_⟩,(D.finrank_map_eq W).trans dim⟩
+  · rintro _ ⟨v,hv,rfl⟩
+    exact (tangents v).mp (sub hv)
+  · rintro _ ⟨v,hv,rfl⟩ ne
+    have value := form v hv (fun e => ne (e ▸ map_zero D.toLinearMap))
+    cases sign with
+    | lt | gt => simpa only [pullback, LinearEquiv.coe_coe] using value
+    | eq =>
+      intro y hy
+      obtain ⟨w,rfl⟩ := D.surjective y
+      have zero := value w ((tangents w).mpr hy)
+      rw [pullback] at zero
+      exact zero
+
+lemma transportLeviForm [FiniteDimensional ℂ E] [FiniteDimensional ℂ F] (D : E ≃ₗ[ℂ] F)
+    (tangents : ∀ v, v ∈ p064_l110 u p ↔ D v ∈ p064_l110 r q)
+    (pullback : ∀ v w, p066_l90 u p v w = p066_l90 r q (D v) (D w)) :
+    leviIndex u p = leviIndex r q ∧ ∀ strict, leviTest strict u p ↔ leviTest strict r q := by
+  constructor
+  · funext sign
+    unfold leviIndex
+    congr 1
+    ext k
+    exact ⟨transportIndexSpace D tangents pullback sign k,
+      transportIndexSpace D.symm
+        (fun y => by simpa using (tangents (D.symm y)).symm)
+        (fun y z => by simpa using (pullback (D.symm y) (D.symm z)).symm) sign k⟩
+  · intro strict
+    constructor
+    · intro good y ne
+      have back : D.symm y.val ∈ p064_l110 u p :=
+        (tangents _).mpr (by rw [D.apply_symm_apply]; exact y.property)
+      have value := good ⟨_,back⟩ ((map_ne_zero_iff D.symm D.symm.injective).mpr ne)
+      simpa only [p066_l71,pullback,LinearEquiv.apply_symm_apply] using value
+    · intro good x ne
+      have value := good ⟨D x.val,(tangents x.val).mp x.property⟩
+        ((map_ne_zero_iff D D.injective).mpr ne)
+      rw [p066_l71,pullback]
+      exact value
+
+theorem p071_l207 [FiniteDimensional ℂ E] [FiniteDimensional ℂ F]
+    (hol : ContDiffAt ℂ 2 f p) (smooth : ContDiffAt ℝ 2 r (f p)) :
+    (∀ v w, p066_l90 (r ∘ f) p v w =
+      p066_l90 r (f p) (fderiv ℂ f p v) (fderiv ℂ f p w)) ∧
+    ∀ D : E ≃ₗ[ℂ] F, (∀ v, D v = fderiv ℂ f p v) →
+      (∀ v, v ∈ p064_l110 (r ∘ f) p ↔ D v ∈ p064_l110 r (f p)) ∧
+      leviIndex (r ∘ f) p = leviIndex r (f p) ∧
+      ∀ strict, leviTest strict (r ∘ f) p ↔ leviTest strict r (f p) := by
+  refine ⟨mixedHessianChain hol smooth,fun D jet => ?_⟩
+  have tangents (v : E) : v ∈ p064_l110 (r ∘ f) p ↔ D v ∈ p064_l110 r (f p) := by
+    have first := ((smooth.differentiableAt (by norm_num)).hasFDerivAt.comp p
+      ((hol.differentiableAt (by norm_num)).hasFDerivAt.restrictScalars ℝ)).fderiv
+    simp [p064_l110, first, jet]
+  refine ⟨tangents,transportLeviForm D tangents (fun v w => ?_)⟩
+  rw [jet,jet,mixedHessianChain hol smooth]
+
+abbrev HolomorphicMixedHessian := @p071_l207
+
+end MixedPullback
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
