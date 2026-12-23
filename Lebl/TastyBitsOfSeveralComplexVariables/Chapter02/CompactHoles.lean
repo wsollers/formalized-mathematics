@@ -255,6 +255,75 @@ abbrev NegativeLeviContactDiscs := @p076_l15
 
 end ThickenedDiscs
 
+-- Page 77 gives the continuity principle as a second finish. Compose
+-- the translated discs with the chart before passing to the limit.
+private lemma contactPatch {V A : Set (Space n)} {p v w : Space n} {r : ℝ}
+    {f : Space n → Space n} (o : IsOpen V) (op : IsOpen A) (hp : p ∈ V)
+    (hol : DifferentiableOn ℂ f V) (inj : InjOn f V) (nv : v ≠ 0) (hr : 0 < r)
+    (inside : ∀ t ∈ Icc (0 : ℝ) r, ∀ z ∈ closedBall (0 : ℂ) r,
+      0 < t ∨ z ≠ 0 → line (p + t • w) v z ∈ V ∩ f ⁻¹' A) :
+    ∃ s > 0, ∃ C, patch A (ball (f p) s) C := by
+  let D := Chapter00.UnitDisc
+  let Φ (t : ℝ) (z : ℂ) := line (p + t • w) v ((r:ℂ)*z)
+  have fit (z) (hz : z ∈ closure D) : (r:ℂ)*z ∈ closedBall (0:ℂ) r := by
+    rw [mem_closedBall,dist_zero_right,norm_mul,Complex.norm_real,Real.norm_of_nonneg hr.le]
+    exact mul_le_of_le_one_right hr.le (by
+      simpa using (show z ∈ closedBall (0:ℂ) 1 from closure_ball_subset_closedBall hz))
+  have fits (t) (ht : t ∈ Icc 0 r) : MapsTo (Φ t) (closure D) V := by
+    intro z hz
+    by_cases e : 0 < t ∨ (r : ℂ) * z ≠ 0
+    · exact (inside _ ht _ (fit z hz) e).1
+    push Not at e
+    have zero := le_antisymm e.1 ht.1
+    simpa [Φ,line,zero,e.2] using hp
+  have disc (t) (ht : t ∈ Icc 0 r) : p034_l04 (f ∘ Φ t) := by
+    have d : Differentiable ℂ (Φ t) := by unfold Φ line; fun_prop
+    have maps := fits t ht
+    have half : (1/2 : ℂ) ∈ D := by norm_num [D,Chapter00.p009_l21.1]
+    have center : (0 : ℂ) ∈ D := mem_ball_self one_pos
+    refine ⟨⟨hol.comp d.differentiableOn (maps.mono_left subset_closure),
+      1/2,half,0,center,?_⟩,hol.continuousOn.comp d.continuous.continuousOn maps⟩
+    intro e
+    have same := inj (maps (subset_closure half)) (maps (subset_closure center)) e
+    have nz : (r:ℂ) * (1/2) ≠ 0 := mul_ne_zero (by exact_mod_cast hr.ne') (by norm_num)
+    exact (smul_ne_zero nz nv) (by simpa [Φ,line] using same)
+  let t (i : ℕ) := r * (1 / (i + 1 : ℝ))
+  have range (i) : t i ∈ Ioc 0 r := by
+    refine ⟨by unfold t; positivity,?_⟩
+    exact mul_le_of_le_one_right hr.le (div_le_self zero_le_one (by simp))
+  have all (i) : MapsTo (f ∘ Φ (t i)) (closure D) A := fun z hz =>
+    (inside _ (Ioc_subset_Icc_self (range i)) _ (fit z hz) (.inl (range i).1)).2
+  have rim : MapsTo (f ∘ Φ 0) (frontier D) A := by
+    intro z hz
+    have e : ‖z‖ = 1 := by rw [Chapter00.p009_l21.2] at hz; exact hz
+    have nz := mul_ne_zero (show (r:ℂ) ≠ 0 by exact_mod_cast hr.ne')
+      (norm_pos_iff.mp (by rw [e]; norm_num : 0 < ‖z‖))
+    exact (inside 0 (left_mem_Icc.mpr hr.le) _
+      (fit _ (frontier_subset_closure hz)) (.inr nz)).2
+  have lim : Tendsto t atTop (𝓝 0) := by
+    simpa only [t,mul_zero] using (tendsto_const_nhds (x := r) |>.mul
+      (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)))
+  have uniform : TendstoUniformlyOn (fun i => f ∘ Φ (t i)) (f ∘ Φ 0) atTop (closure D) := by
+    rw [Metric.tendstoUniformlyOn_iff]
+    intro ε he
+    suffices near : ∀ᶠ u in 𝓝 (0 : ℝ), ∀ z ∈ closure D,
+        dist (f (Φ 0 z)) (f (Φ u z)) < ε from lim.eventually near
+    have compact : IsCompact (closure D) := isBounded_ball.isCompact_closure
+    apply compact.eventually_forall_of_forall_eventually
+    intro z hz
+    have cf := hol.continuousOn.continuousAt
+      (o.mem_nhds (fits 0 (left_mem_Icc.mpr hr.le) hz))
+    have left : ContinuousAt (fun q : ℝ × ℂ => f (Φ 0 q.2)) (0,z) := by
+      exact cf.comp_of_eq
+        (show ContinuousAt (fun q : ℝ × ℂ => Φ 0 q.2) (0,z) by unfold Φ line; fun_prop) rfl
+    have right : ContinuousAt (fun q : ℝ × ℂ => f (Φ q.1 q.2)) (0,z) := by
+      exact cf.comp_of_eq
+        (show ContinuousAt (fun q : ℝ × ℂ => Φ q.1 q.2) (0,z) by unfold Φ line; fun_prop) rfl
+    exact (left.dist right).eventually (gt_mem_nhds (by simpa using he))
+  obtain ⟨s,hs,m⟩ := theorem_2_1_7 op (disc 0 (left_mem_Icc.mpr hr.le))
+    (fun i => disc (t i) (Ioc_subset_Icc_self (range i))) all rim uniform
+  exact ⟨s,hs,m (f p) ⟨0,subset_closure (mem_ball_self one_pos),by simp [Φ,line]⟩⟩
+
 -- This is the continuity-principle finish in contact coordinates. It
 -- does not assert that a negative Levi direction is already such a line.
 theorem p077_l22 (sm : p054_l25 U) {p a v : Space n} (hp : p ∈ frontier U)
@@ -262,47 +331,46 @@ theorem p077_l22 (sm : p054_l25 U) {p a v : Space n} (hp : p ∈ frontier U)
     (sub : (line a v '' Chapter00.UnitDisc) \ {p} ⊆ U) :
     (∃ s > 0, ∃ V, patch U (ball p s) V) ∧ ¬ definition_2_1_1 U := by
   obtain ⟨w,r,hr,inside⟩ := inward_discs sm hp nv hit sub
-  let D := Chapter00.UnitDisc
-  let Φ (t : ℝ) (z : ℂ) := line (p + t • w) v ((r:ℂ)*z)
-  have disc (t) : p034_l04 (Φ t) := by
-    have d : Differentiable ℂ (Φ t) := by unfold Φ line; fun_prop
-    refine ⟨⟨d.differentiableOn,1/2,by norm_num [Chapter00.p009_l21.1],
-      0,mem_ball_self one_pos,?_⟩,d.continuous.continuousOn⟩
-    have nz : (r:ℂ) * (1/2) ≠ 0 := mul_ne_zero (by exact_mod_cast hr.ne') (by norm_num)
-    simpa only [Φ,line,mul_zero,zero_smul,ne_eq,add_right_inj] using smul_ne_zero nz nv
-  have fit (z) (hz : z ∈ closure D) : (r:ℂ)*z ∈ closedBall (0:ℂ) r := by
-    rw [mem_closedBall,dist_zero_right,norm_mul,Complex.norm_real,Real.norm_of_nonneg hr.le]
-    exact mul_le_of_le_one_right hr.le (by
-      simpa using (show z ∈ closedBall (0:ℂ) 1 from closure_ball_subset_closedBall hz))
-  let t (i : ℕ) := r * (1 / (i + 1 : ℝ))
-  have all (i) : MapsTo (Φ (t i)) (closure D) U := by
-    have b : 0 < t i := by unfold t; positivity
-    have u : t i ≤ r := mul_le_of_le_one_right hr.le
-      (div_le_self zero_le_one (by simp))
-    exact fun z hz => inside _ ⟨b.le,u⟩ _ (fit z hz) (.inl b)
-  have rim : MapsTo (Φ 0) (frontier D) U := by
-    intro z hz
-    apply inside 0 (left_mem_Icc.mpr hr.le) _ (fit _ (frontier_subset_closure hz))
-    have e : ‖z‖ = 1 := by rw [Chapter00.p009_l21.2] at hz; exact hz
-    exact .inr (mul_ne_zero (by exact_mod_cast hr.ne') (norm_pos_iff.mp (by rw [e]; norm_num)))
-  have lim : Tendsto (fun i => t i • w) atTop (𝓝 0) := by
-    simpa only [t,mul_zero,zero_smul] using
-      (tendsto_const_nhds (x := r) |>.mul
-        (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))).smul (tendsto_const_nhds (x := w))
-  have uni : TendstoUniformlyOn (fun i => Φ (t i)) (Φ 0) atTop (closure D) := by
-    rw [Metric.tendstoUniformlyOn_iff]
-    intro ε he
-    filter_upwards [lim.eventually (ball_mem_nhds _ he)] with i hi
-    intro z _
-    have e : Φ (t i) z - Φ 0 z = t i • w := by simp only [Φ,line,zero_smul]; abel
-    rw [dist_comm,dist_eq_norm,e]
-    exact mem_ball_zero_iff.mp hi
-  obtain ⟨s,hs,m⟩ := theorem_2_1_7 sm.1 (disc 0) (fun i => disc (t i)) all rim uni
-  obtain ⟨V,k⟩ := m p ⟨0,subset_closure (mem_ball_self one_pos),by simp [Φ,line]⟩
+  obtain ⟨s,hs,V,k⟩ := contactPatch isOpen_univ sm.1 (mem_univ p)
+    (differentiableOn_id (𝕜 := ℂ)) Function.injective_id.injOn nv hr
+    (w := w) (fun t ht z hz e => ⟨mem_univ _,inside t ht z hz e⟩)
   refine ⟨⟨s,hs,V,k⟩,fun h => hp.2 ?_⟩
   rw [sm.1.interior_eq]
   exact h.2 _ _ k (mem_ball_self hs)
 abbrev TranslatedDiscContinuation := @p077_l22
+
+-- Apply the argument inside any prescribed ball. Convexity makes
+-- that ball a domain of holomorphy, so the resulting extension
+-- neighborhood stays inside it as well.
+lemma negativeLeviPatch {p v : Space n} {r : Space n → ℝ} {δ : ℝ}
+    (pos : 0 < δ) (smooth : p054_l25 U) (definer : oriented ∞ U p r)
+    (tangent : v ∈ p064_l110 r p) (negative : (p066_l90 r p v v).re < 0) :
+    ∃ s > 0, ∃ C, patch (U ∩ ball p δ) (ball p s) C ∧ ball p s ⊆ ball p δ := by
+  obtain ⟨V,T,f,g,_,w,R,hr,o,_,pv,chart,fixed,small,_,_,_,inside,_⟩ :=
+    p076_l15 (ball_mem_nhds p pos) smooth definer tangent negative
+  have nv : v ≠ 0 := by intro e; simp [e,p068_l03] at negative
+  have hol := (map_iff o).mp chart.1
+  have inj := chart.2.2.2.2.1.injOn
+  obtain ⟨s,hs,C,k⟩ := contactPatch o (smooth.1.inter isOpen_ball) pv hol inj nv hr
+    (w := w) (fun t ht z hz e => by
+      have hit := inside t ht z hz e
+      exact ⟨hit.1,hit.2,small hit.1⟩)
+  rw [fixed] at k
+  have ballDomain := exercise_2_1_7
+    (show Chapter00.p006_l08 (ball p δ) from ⟨isOpen_ball,isConnected_ball pos⟩) (convex_ball _ _)
+  exact ⟨s,hs,C,k,ballDomain.2 _ _ (k.enlarge inter_subset_right)⟩
+
+theorem theorem_2_3_11 {p v : Space n} {r : Space n → ℝ}
+    (smooth : p054_l25 U) (definer : oriented ∞ U p r)
+    (tangent : v ∈ p064_l110 r p) (negative : (p066_l90 r p v v).re < 0) :
+    (∃ s > 0, ∃ C, patch U (ball p s) C) ∧ ¬ definition_2_1_1 U := by
+  obtain ⟨s,hs,C,k,_⟩ := negativeLeviPatch one_pos smooth definer tangent negative
+  have extension := k.enlarge inter_subset_left
+  refine ⟨⟨s,hs,C,extension⟩,fun h => definer.1.1.2 ?_⟩
+  rw [smooth.1.interior_eq]
+  exact h.2 _ _ extension (mem_ball_self hs)
+
+abbrev TomatoCanPrinciple := @theorem_2_3_11
 
 theorem exercise_2_5_4 (sm : p054_l25 U) {p a v : Space n} (hp : p ∈ frontier U)
     (nv : v ≠ 0) (hit : p ∈ line a v '' Chapter00.UnitDisc)
