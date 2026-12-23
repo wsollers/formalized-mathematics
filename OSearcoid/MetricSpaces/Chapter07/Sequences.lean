@@ -86,8 +86,13 @@ theorem p127_l12 (x y : lp (fun _ : ℕ => 𝕜) ∞) (a : 𝕜)
       a • x ∈ definition_7_6_2_zero 𝕜 := by
   change Tendsto (fun n => x n) atTop (𝓝 0) at first
   change Tendsto (fun n => y n) atTop (𝓝 0) at second
-  exact ⟨by simpa using first.add second, by simpa using first.mul second,
-    by simpa using (tendsto_const_nhds (x := a)).mul first⟩
+  have sumLimit := first.add second
+  have productLimit := first.mul second
+  have scaledLimit := (tendsto_const_nhds (x := a)).mul first
+  rw [zero_add] at sumLimit
+  rw [zero_mul] at productLimit
+  rw [mul_zero] at scaledLimit
+  exact ⟨sumLimit, productLimit, scaledLimit⟩
 abbrev NullSequencesClosedUnderPointwiseOperations := @p127_l12
 
 theorem p301_l07 : (1 : BoundedSequences) ∈ definition_7_6_2_c ℝ ∧
@@ -103,8 +108,7 @@ abbrev NullSequencesFormAProperSubsetOfConvergentSequences := exercise_7_11_zero
 def binaryAlternation : BoundedSequences :=
   ⟨weave (fun _ => 0) (fun _ => 1), memℓp_infty ⟨1, by
     rintro _ ⟨n, rfl⟩
-    unfold weave
-    split <;> norm_num⟩⟩
+    by_cases even : n % 2 = 0 <;> norm_num [weave, even]⟩⟩
 
 theorem p301_l08 : binaryAlternation ∉ definition_7_6_2_c ℝ := by
   rintro ⟨z, limit⟩

@@ -81,7 +81,7 @@ theorem example_7_7_9_unbounded (n : ℕ) : ¬ BoundedFunction (inverseScale 0 n
   obtain ⟨C, upper⟩ := bound.bddAbove
   let target := max C 0 + 1
   have positive : 0 < target := by unfold target; positivity
-  let x : Ioi (0 : ℝ) := ⟨1 / (((n : ℝ)+1)*target), by show 0 < _; positivity⟩
+  let x : Ioi (0 : ℝ) := ⟨1 / (((n : ℝ)+1)*target), mem_Ioi.mpr (by positivity)⟩
   have value : inverseScale 0 n x = target := by
     dsimp [inverseScale, x]
     field_simp
@@ -125,7 +125,8 @@ theorem exercise_7_14_zero :
   obtain ⟨n, small⟩ := (uniform.2.eventually (gt_mem_nhds (show (0 : ℝ) < 1/2 by norm_num))).exists
   let x : Ici (0 : ℝ) := ⟨reciprocal n, (reciprocalBounds n).1.le⟩
   have one : g x = 1 := tendsto_nhds_unique (theorem_7_7_8 uniform x)
-    (theorem_7_7_8 (exercise_7_14_positive (reciprocalBounds n).1) ⟨reciprocal n, le_rfl⟩)
+    (theorem_7_7_8 (exercise_7_14_positive (reciprocalBounds n).1)
+      ⟨reciprocal n, mem_Ici.mpr (le_refl (reciprocal n))⟩)
   have value : saturation n x.val = 1/2 := by
     dsimp [x, saturation, reciprocal]
     rw [mul_one_div, div_self (by positivity)]

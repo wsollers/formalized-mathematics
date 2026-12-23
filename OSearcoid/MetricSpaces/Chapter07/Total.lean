@@ -65,7 +65,7 @@ theorem p132_l09 (failure : ¬ TotallyBounded S) :
     ∃ r > 0, ∃ x : ℕ → X, (∀ n, x n ∈ S) ∧ ∀ i j, i < j → r < dist (x j) (x i) := by
   rw [p132_l25] at failure
   obtain ⟨r, failure⟩ := not_forall.mp failure
-  obtain ⟨positive, misses⟩ := not_imp.mp failure
+  obtain ⟨positive, misses⟩ := _root_.not_imp.mp failure
   have extension (A : Set X) (finite : A.Finite) : ∃ x ∈ S, ∀ y ∈ A, r < dist x y := by
     obtain ⟨x, member, outside⟩ := not_subset.mp (show ¬ S ⊆ ⋃ c ∈ A, closedBall c r
       from fun cover => misses ⟨A, finite, cover⟩)
@@ -74,7 +74,7 @@ theorem p132_l09 (failure : ¬ TotallyBounded S) :
   obtain ⟨x, construction⟩ := seq_of_forall_finite_exists
     (P := fun x A => x ∈ S ∧ ∀ y ∈ A, r < dist x y) extension
   exact ⟨r, positive, x, fun n => (construction n).1, fun i j less =>
-    (construction j).2 _ (mem_image_of_mem _ less)⟩
+    (construction j).2 _ (mem_image_of_mem x (mem_Iio.mpr less))⟩
 abbrev FailureOfTotalBoundednessGivesASeparatedSequence := @p132_l09
 
 theorem noCauchySelection {x : ℕ → X} {r : ℝ} (positive : 0 < r)
@@ -137,7 +137,7 @@ theorem p131_l42 {x : ℕ → X} (total : TotallyBounded (range x))
 abbrev EveryInfiniteIndexSetHasAnInfiniteHalfDiameterRefinement := @p131_l42
 
 theorem p132_l37 [IsEmpty X] : TotallyBounded (univ : Set X) := by
-  rw [Set.univ_eq_empty]
+  rw [Set.eq_empty_of_isEmpty (univ : Set X)]
   exact totallyBounded_empty
 abbrev EmptyCarrierIsTotallyBounded := @p132_l37
 
@@ -210,12 +210,12 @@ theorem exercise_7_17 (total : TotallyBounded S) : TotallyBounded (closure S) :=
 abbrev ClosurePreservesTotalBoundedness := @exercise_7_17
 
 theorem p134_l06 : TotallyBounded shortRay ∧
-    ¬ (letI := singleMetric.toSpace
+    ¬ (letI := singleMetric.toSpace.toPseudoMetricSpace.toUniformSpace
        TotallyBounded (univ.pi fun _ : Unit => shortRay)) := by
   refine ⟨?_, fun total => exercise_7_2.2.2 ?_⟩
   · rw [← totallyBounded_image_iff isometry_subtype_coe.isUniformInducing]
     exact theorem_7_8_5 (isBounded_image_subtype_val.mpr p300_l67.1)
-  letI := singleMetric.toSpace
+  letI := singleMetric.toSpace.toPseudoMetricSpace
   exact total.isBounded
 abbrev MereProductMetricsCanDestroyTotalBoundedness := p134_l06
 

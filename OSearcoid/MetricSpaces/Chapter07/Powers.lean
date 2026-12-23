@@ -50,7 +50,7 @@ theorem example_7_7_3_pointwise :
     PointwiseLimit (fun n => (powers n).val) rightMark ∧ BoundedFunction rightMark := by
   have pointwise : PointwiseLimit (fun n => (powers n).val) rightMark :=
     fun x => theorem_6_7_1 (powersPointwise x) (selection := fun n => n+1)
-      (by intro i j less; omega)
+      (fun _ _ less => Nat.succ_lt_succ less)
   exact ⟨pointwise, theorem_7_7_4 example_7_7_3_bounded pointwise⟩
 abbrev PositivePowersConvergePointwiseToEndpointIndicator := example_7_7_3_pointwise
 
@@ -70,7 +70,7 @@ theorem p128_l19 (n : ℕ) : discrepancy (powerMap n) rightMark = 1 := by
   refine le_antisymm (ciSup_le upper) (le_of_tendsto limit (Eventually.of_forall fun k => ?_))
   have below : (approach k).val < 1 := sub_lt_self _ (reciprocalBounds k).1
   have lower := le_ciSup finite (approach k)
-  simpa [rightMark, below.ne, Real.dist_eq, abs_of_nonneg (powerBounds n (approach k)).1]
+  simpa [discrepancy, rightMark, below.ne, Real.dist_eq, abs_of_nonneg (powerBounds n (approach k)).1]
     using lower
 abbrev EveryPowerHasUnitUniformError := p128_l19
 
@@ -95,9 +95,10 @@ theorem exercise_7_12_functions :
   apply uniformByBound example_6_1_7
   intro n x
   change dist (scaledPower n x.val) 0 ≤ reciprocal n
-  rw [Real.dist_eq, sub_zero, scaledPower, abs_of_nonneg
-    (div_nonneg (powerBounds (n+1) x).1 (by positivity))]
-  exact div_le_div_of_nonneg_right (powerBounds (n+1) x).2 (by positivity)
+  have denominator : 0 ≤ (n : ℝ) + 1 := by positivity
+  have nonnegative : 0 ≤ scaledPower n x.val := div_nonneg (powerBounds (n+1) x).1 denominator
+  rw [Real.dist_eq, sub_zero, abs_of_nonneg nonnegative, scaledPower]
+  exact div_le_div_of_nonneg_right (powerBounds (n+1) x).2 denominator
 abbrev DividingPositivePowersByTheirExponentGivesUniformDecay := exercise_7_12_functions
 
 theorem exercise_7_12_formula (n : ℕ) (x : Segment) :

@@ -35,13 +35,15 @@ def ramp (n : ℕ) : C(Segment, ℝ) :=
 theorem example_7_7_5_formula (n : ℕ) (x : Segment) :
     ramp n x = if x.val < reciprocal n then 1 - height n * x.val else 0 := by
   have positive := heightPositive n
-  change max _ _ = _
   change max (1 - height n * x.val) 0 =
     if x.val < 1 / height n then 1 - height n * x.val else 0
-  rw [lt_div_iff₀ positive, mul_comm x.val]
   split
-  · exact max_eq_left (by linarith)
-  exact max_eq_right (by linarith)
+  · rename_i before
+    rw [lt_div_iff₀ positive, mul_comm x.val] at before
+    exact max_eq_left (sub_nonneg.mpr before.le)
+  rename_i after
+  rw [lt_div_iff₀ positive, mul_comm x.val] at after
+  exact max_eq_right (sub_nonpos.mpr (le_of_not_gt after))
 abbrev ContinuousRampsHaveSpecifiedCutoffs := example_7_7_5_formula
 
 theorem p129_l22 : ramp 6 ⟨0, le_rfl, zero_le_one⟩ = 1 ∧
@@ -66,21 +68,21 @@ theorem example_7_7_5_area (n : ℕ) : areaGap (ramp n) 0 = reciprocal n / 2 := 
     have point : clamp t = ⟨t, left.le.trans inside.1.le, inside.2.le⟩ :=
       projIcc_of_mem zero_le_one ⟨left.le.trans inside.1.le, inside.2.le⟩
     simp [pointGap, point, example_7_7_5_formula, inside.1.not_gt]
+  have linear : Continuous (fun t : ℝ => height n * t) := by fun_prop
   rw [areaGap, ← intervalIntegral.integral_add_adjacent_intervals
     (continuous.intervalIntegrable 0 (reciprocal n)) (continuous.intervalIntegrable (reciprocal n) 1),
     intervalIntegral.integral_congr_Ioo_of_le left.le before,
     intervalIntegral.integral_congr_Ioo_of_le right after,
-    intervalIntegral.integral_sub (continuous_const.intervalIntegrable _ _)
-      ((continuous_const.mul continuous_id).intervalIntegrable _ _),
-    intervalIntegral.integral_const_mul, integral_id]
+    intervalIntegral.integral_sub (f := fun _ : ℝ => (1 : ℝ))
+      (continuous_const.intervalIntegrable _ _) (linear.intervalIntegrable _ _),
+    intervalIntegral.integral_const_mul (height n) (fun t => t), integral_id]
   simp [reciprocal, height]
   <;> field_simp
   <;> ring
 abbrev RampIntegralErrorEqualsHalfTheBase := example_7_7_5_area
 
 theorem example_7_7_5_area_limit : convergesFor exercise_1_13_a.toSpace ramp 0 := by
-  letI := exercise_1_13_a.toSpace
-  apply tendsto_iff_dist_tendsto_zero.mpr
+  apply (@theorem_6_1_4 _ exercise_1_13_a.toSpace ramp 0).mpr
   change Tendsto (fun n => areaGap (ramp n) 0) atTop (𝓝 0)
   simpa only [example_7_7_5_area, zero_div] using example_6_1_7.div_const 2
 abbrev RampsConvergeToZeroInIntegralDistance := example_7_7_5_area_limit
