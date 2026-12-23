@@ -14,7 +14,7 @@ theorem clopenSelection [SecondCountableTopology X] (basis : ZeroDimensional X)
   obtain ⟨z,outside⟩ := (ne_univ_iff_exists_notMem S).1 whole
   have choice (x : ↥(Sᶜ)) : ∃ a : S, ∃ U : Set X, IsClopen U ∧ x.val ∈ U ∧
       ∀ y ∈ U, dist y a.val < 2 * Metric.infDist y S := by
-    have positive : 0 < Metric.infDist x.val S := (Metric.infDist_pos_iff_notMem_closure inhabited).2
+    have positive : 0 < Metric.infDist x.val S := (Metric.infDist_pos_iff_notMem_closure inhabited).mp
       (by rw [closed.closure_eq]; exact x.property)
     obtain ⟨a,inside,small⟩ := (Metric.infDist_lt_iff inhabited).1
       (by linarith : Metric.infDist x.val S < 2 * Metric.infDist x.val S)
@@ -29,7 +29,9 @@ theorem clopenSelection [SecondCountableTopology X] (basis : ZeroDimensional X)
     have member : x ∈ ⋃ i ∈ T, U i := by
       rw [covers]
       exact mem_iUnion.2 ⟨⟨x,absent⟩,contains _⟩
-    simpa only [mem_iUnion] using member
+    obtain ⟨i,atIndex⟩ := mem_iUnion.mp member
+    obtain ⟨belongs,inside⟩ := mem_iUnion.mp atIndex
+    exact ⟨i,belongs,inside⟩
   obtain ⟨i,belongs,_⟩ := cover z outside
   obtain ⟨enumerate,allIndices⟩ := countable.exists_eq_range (show T.Nonempty from ⟨i,belongs⟩)
   have hit (x : X) (absent : x ∉ S) : ∃ n, x ∈ U (enumerate n) := by
@@ -64,8 +66,9 @@ theorem clopenSelection [SecondCountableTopology X] (basis : ZeroDimensional X)
     have locally : ∀ᶠ y in 𝓝 x, r y = r x := by
       filter_upwards [before,closed.isOpen_compl.mem_nhds inside,
         (both (enumerate n)).2.mem_nhds (Nat.find_spec (hit x inside))] with y avoids absent member
-      have same : Nat.find (hit y absent) = n := le_antisymm (Nat.find_min' _ member)
-        (le_of_not_gt fun earlier => avoids _ (Finset.mem_range.2 earlier) (Nat.find_spec _))
+      have same : Nat.find (hit y absent) = n := le_antisymm (Nat.find_min' (hit y absent) member)
+        (le_of_not_gt fun earlier =>
+          avoids _ (Finset.mem_range.2 earlier) (Nat.find_spec (hit y absent)))
       simp only [r,dif_neg inside,dif_neg (show y ∉ S from absent),same,n]
     exact tendsto_const_nhds.congr' (locally.mono fun _ equal => congrArg Subtype.val equal.symm)
 
