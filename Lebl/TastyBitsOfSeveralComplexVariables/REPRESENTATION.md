@@ -224,6 +224,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   `truncatedData` takes the maximum with −1/ε before conversion to a
   real value. Where the kernel is nonzero that maximum is finite.
   `mollified` uses the first translated integral in Lebl's proof.
+- Exercise 2.4.29 refers back to a function with extended-real values.
+  `exercise_2_4_29` uses the unique uniformity of the compact order
+  topology of `EReal`. A bound from below is needed only at finite
+  values. At minus infinity the moving cutoff also tends to minus
+  infinity. For continuous real-valued functions,
+  `realMollificationsConverge` gives the ordinary real uniform estimate.
 - `CompactlyInside K U` requires the ambient closure of `K` to be
   compact and contained in `U`. `FunctionalHull` uses extended-real
   suprema for an explicit test family. `HolomorphicHull` uses **all**
