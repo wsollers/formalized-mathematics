@@ -44,7 +44,12 @@ abbrev MetricSectionIsCell := @p221_l05 -- 221:4-5 dist_comm
 theorem p222_l52 :
     (𝓤 ℝ).HasBasis (fun radius : ℝ => 0 < radius)
       (fun radius => {p : ℝ × ℝ | |p.1 - p.2| < radius}) := by
-  simpa [DistanceStrip,p221_l04,Real.dist_eq] using (example_11_1_1 (X := ℝ))
+  have strips : DistanceStrip (X := ℝ) =
+      (fun radius => {p : ℝ × ℝ | |p.1 - p.2| < radius}) := by
+    funext radius
+    simp only [DistanceStrip, p221_l04, Real.dist_eq]
+  rw [← strips]
+  exact example_11_1_1
 abbrev EuclideanUniformity := p222_l52 -- 222:52-57 Real.dist_eq
 
 theorem problem_11_1_6 (r s : ℝ) :
@@ -63,6 +68,7 @@ abbrev ClosureByMetricTubes := @problem_11_1_13 -- 227:28
 theorem problem_11_1_101 (r s : ℝ) :
     (DistanceStrip r : SetRel X X) ∩ DistanceStrip s = DistanceStrip (min r s) := by
   ext pair
+  change dist pair.1 pair.2 < r ∧ dist pair.1 pair.2 < s ↔ dist pair.1 pair.2 < min r s
   exact lt_min_iff.symm
 abbrev StripIntersection := @problem_11_1_101 -- 227:47-48 lt_min_iff
 end Distance
@@ -104,21 +110,20 @@ theorem problem_11_1_15 : ∃ u : UniformSpace ℕ, u.toTopologicalSpace = ⊥ �
   letI d := PseudoMetricSpace.induced Chapter02.reciprocal (inferInstance : PseudoMetricSpace ℝ)
   refine ⟨d.toUniformSpace,Chapter02.p035_l32.symm.trans Chapter02.reciprocalDiscrete,?_⟩
   intro discrete
-  have member : diagonal ℕ ∈ 𝓤 ℕ := by
-    change diagonal ℕ ∈ 𝓤[d.toUniformSpace]
+  have member : diagonal ℕ ∈ 𝓤[d.toUniformSpace] := by
     rw [discrete]
     exact Subset.rfl
-  obtain ⟨radius,positive,inside⟩ := Metric.uniformity_basis_dist.mem_iff.mp member
+  obtain ⟨radius,positive,inside⟩ := (@Metric.uniformity_basis_dist ℕ d).mem_iff.mp member
   obtain ⟨m,n,different,close⟩ := Chapter02.problem_2_3_107.2.2 radius positive
-  exact different (inside (show (m,n) ∈ DistanceStrip radius from close))
+  exact different (inside (show (m,n) ∈ @DistanceStrip ℕ d radius from close))
 abbrev ReciprocalTopologyWithoutUniformDiscreteness := problem_11_1_15 -- 227:36-37 PseudoMetricSpace.induced
 
 theorem problem_11_1_102 :
     let linePair := ({0,1} : Set ℝ)
     (DistanceStrip 1 : SetRel linePair linePair) ○ DistanceStrip 1 ≠ DistanceStrip (1+1) := by
-  let a : ({0,1} : Set ℝ) := ⟨0,by simp⟩
-  let b : ({0,1} : Set ℝ) := ⟨1,by simp⟩
-  intro equal
+  intro linePair equal
+  let a : linePair := ⟨0,by simp [linePair]⟩
+  let b : linePair := ⟨1,by simp [linePair]⟩
   have hit : (a,b) ∈ DistanceStrip (1+1) := by
     change dist (0:ℝ) 1 < 1 + 1
     norm_num [Real.dist_eq]
@@ -132,7 +137,8 @@ abbrev TwoPointStripStrictness := problem_11_1_102 -- 227:49-50
 
 theorem problem_11_1_103 :
     letI : UniformSpace (Fin 3) := ⊥
-    ∃ U ∈ 𝓤 (Fin 3), ∃ V ∈ 𝓤 (Fin 3), U.IsSymm ∧ V.IsSymm ∧ ¬ (V ○ U).IsSymm := by
+    ∃ U ∈ 𝓤 (Fin 3), ∃ V ∈ 𝓤 (Fin 3),
+      SetRel.IsSymm U ∧ SetRel.IsSymm V ∧ ¬ SetRel.IsSymm (V ○ U) := by
   letI : UniformSpace (Fin 3) := ⊥
   let V : SetRel (Fin 3) (Fin 3) := {p | (p.1 = 2 ↔ p.2 = 2)}
   let U : SetRel (Fin 3) (Fin 3) := {p | (p.1 = 0 ↔ p.2 = 0)}
@@ -141,9 +147,16 @@ theorem problem_11_1_103 :
     V,mem_of_superset diag (fun ⦃p⦄ same => by change p.1 = p.2 at same; simp [V,same]),
     ⟨fun _ _ hit => Iff.symm hit⟩,⟨fun _ _ hit => Iff.symm hit⟩,?_⟩
   intro symmetric
-  have path : (0,2) ∈ V ○ U := ⟨1,by decide,by decide⟩
+  have path : (0,2) ∈ V ○ U := by
+    refine ⟨1, ?_, ?_⟩
+    · change (0 : Fin 3) = 2 ↔ (1 : Fin 3) = 2
+      decide
+    · change (1 : Fin 3) = 0 ↔ (2 : Fin 3) = 0
+      decide
   letI := symmetric
   obtain ⟨i,first,last⟩ := SetRel.symm (V ○ U) path
+  change (2 : Fin 3) = 2 ↔ i = 2 at first
+  change i = 0 ↔ (0 : Fin 3) = 0 at last
   have : i = 2 := first.mp rfl
   subst i
   exact (by decide : (2:Fin 3) ≠ 0) (last.mpr rfl)
@@ -157,7 +170,7 @@ theorem problem_11_1_7 (member : V ∈ 𝓤 X) : U ⊆ V ○ U ∧ U ⊆ U ○ V
 abbrev InsertionOnEitherSide := @problem_11_1_7 -- 226:50-51
 
 theorem problem_11_1_10 (member : U ∈ 𝓤 X) :
-    ∃ V ∈ 𝓤 X, IsClosed V ∧ V.IsSymm ∧ V ○ (V ○ V) ⊆ U := by
+    ∃ V ∈ 𝓤 X, IsClosed V ∧ SetRel.IsSymm V ∧ V ○ (V ○ V) ⊆ U := by
   obtain ⟨W,known,small⟩ := comp3_mem_uniformity member
   obtain ⟨V,⟨entourage,closed,symmetric⟩,inside⟩ := theorem_11_1_6.mem_iff.mp known
   exact ⟨V,entourage,closed,symmetric,
