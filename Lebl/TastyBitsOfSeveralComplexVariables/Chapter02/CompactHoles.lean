@@ -1,6 +1,7 @@
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.CartanThullen
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Transport
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Hartogs
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.DiscPullback
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Topology.Connected.Clopen
@@ -484,12 +485,16 @@ end HartogsPlacement
 
 -- Page 77 gives the continuity principle as a second finish. Compose
 -- the translated discs with the chart before passing to the limit.
-private lemma contactPatch {V A : Set (Space n)} {p v w : Space n} {r : ℝ}
-    {f : Space n → Space n} (o : IsOpen V) (op : IsOpen A) (hp : p ∈ V)
+private lemma contactSequence {V A : Set (Space n)} {p v w : Space n} {r : ℝ}
+    {f : Space n → Space n} (o : IsOpen V) (hp : p ∈ V)
     (hol : DifferentiableOn ℂ f V) (inj : InjOn f V) (nv : v ≠ 0) (hr : 0 < r)
     (inside : ∀ t ∈ Icc (0 : ℝ) r, ∀ z ∈ closedBall (0 : ℂ) r,
       0 < t ∨ z ≠ 0 → line (p + t • w) v z ∈ V ∩ f ⁻¹' A) :
-    ∃ s > 0, ∃ C, patch A (ball (f p) s) C := by
+    ∃ (ψ : ℂ → Space n) (φ : ℕ → ℂ → Space n), p034_l04 ψ ∧
+      (∀ i, p034_l04 (φ i)) ∧ (∀ i, MapsTo (φ i) (closure Chapter00.UnitDisc) A) ∧
+      MapsTo ψ (frontier Chapter00.UnitDisc) A ∧
+      TendstoUniformlyOn φ ψ atTop (closure Chapter00.UnitDisc) ∧ ψ 0 = f p ∧
+      p090_l48 (⋃ i, φ i '' frontier Chapter00.UnitDisc) A := by
   let D := Chapter00.UnitDisc
   let Φ (t : ℝ) (z : ℂ) := line (p + t • w) v ((r:ℂ)*z)
   have fit (z) (hz : z ∈ closure D) : (r:ℂ)*z ∈ closedBall (0:ℂ) r := by
@@ -547,9 +552,41 @@ private lemma contactPatch {V A : Set (Space n)} {p v w : Space n} {r : ℝ}
       exact cf.comp_of_eq
         (show ContinuousAt (fun q : ℝ × ℂ => Φ q.1 q.2) (0,z) by unfold Φ line; fun_prop) rfl
     exact (left.dist right).eventually (gt_mem_nhds (by simpa using he))
-  obtain ⟨s,hs,m⟩ := theorem_2_1_7 op (disc 0 (left_mem_Icc.mpr hr.le))
-    (fun i => disc (t i) (Ioc_subset_Icc_self (range i))) all rim uniform
-  exact ⟨s,hs,m (f p) ⟨0,subset_closure (mem_ball_self one_pos),by simp [Φ,line]⟩⟩
+  refine ⟨f ∘ Φ 0,fun i => f ∘ Φ (t i),disc 0 (left_mem_Icc.mpr hr.le),
+    fun i => disc (t i) (Ioc_subset_Icc_self (range i)),all,rim,uniform,by simp [Φ,line],?_⟩
+  -- Include the limiting rim in the compact set. This is the extra
+  -- uniformity needed for the second continuity principle on p. 96.
+  let K := Icc (0 : ℝ) r ×ˢ frontier D
+  let F (q : ℝ × ℂ) := Φ q.1 q.2
+  have compact : IsCompact K :=
+    isCompact_Icc.prod (isBounded_ball.isCompact_closure.of_isClosed_subset
+      isClosed_frontier frontier_subset_closure)
+  have image : MapsTo F K V := fun _ h => fits _ h.1 (frontier_subset_closure h.2)
+  have continuous : Continuous F := by unfold F Φ line; fun_prop
+  have closed := compact.image_of_continuousOn (hol.continuousOn.comp continuous.continuousOn image)
+  have bound : p090_l48 ((f ∘ F) '' K) A := by
+    rw [p090_l48,closed.isClosed.closure_eq]
+    refine ⟨closed,?_⟩
+    rintro _ ⟨⟨u,z⟩,⟨hu,hz⟩,rfl⟩
+    have unit : ‖z‖ = 1 := by rw [Chapter00.p009_l21.2] at hz; exact hz
+    have nz := mul_ne_zero (show (r:ℂ) ≠ 0 by exact_mod_cast hr.ne')
+      (norm_pos_iff.mp (by rw [unit]; norm_num : 0 < ‖z‖))
+    exact (inside _ hu _ (fit _ (frontier_subset_closure hz)) (.inr nz)).2
+  apply bound.mono
+  apply iUnion_subset
+  rintro i _ ⟨z,hz,rfl⟩
+  exact ⟨(t i,z),⟨Ioc_subset_Icc_self (range i),hz⟩,rfl⟩
+
+private lemma contactPatch {V A : Set (Space n)} {p v w : Space n} {r : ℝ}
+    {f : Space n → Space n} (o : IsOpen V) (op : IsOpen A) (hp : p ∈ V)
+    (hol : DifferentiableOn ℂ f V) (inj : InjOn f V) (nv : v ≠ 0) (hr : 0 < r)
+    (inside : ∀ t ∈ Icc (0 : ℝ) r, ∀ z ∈ closedBall (0 : ℂ) r,
+      0 < t ∨ z ≠ 0 → line (p + t • w) v z ∈ V ∩ f ⁻¹' A) :
+    ∃ s > 0, ∃ C, patch A (ball (f p) s) C := by
+  obtain ⟨ψ,φ,limit,discs,all,rim,uniform,center,_⟩ :=
+    contactSequence o hp hol inj nv hr inside
+  obtain ⟨s,hs,m⟩ := theorem_2_1_7 op limit discs all rim uniform
+  exact ⟨s,hs,m (f p) ⟨0,subset_closure (mem_ball_self one_pos),center⟩⟩
 
 -- This is the continuity-principle finish in contact coordinates. It
 -- does not assert that a negative Levi direction is already such a line.
@@ -650,6 +687,44 @@ theorem exercise_2_5_4 (sm : p054_l25 U) {p a v : Space n} (hp : p ∈ frontier 
   exact affine_hull (v := v) hr (fun u hu => inside t ti u hu (.inl ht))
     (fun u hu => ⟨(t,u),⟨ti,hu⟩,rfl⟩)
 abbrev SmoothDiscContact := @exercise_2_5_4
+
+-- Page 96. In the original domain the centers tend to p, whereas
+-- the rims stay in one compact subset of the interior.
+theorem p096_l14 {p v : Space n} {r : Space n → ℝ}
+    (smooth : p054_l25 U) (definer : oriented ∞ U p r)
+    (tangent : v ∈ p064_l110 r p) (negative : (p066_l90 r p v v).re < 0) :
+    (∃ φ : ℕ → ℂ → Space n, (∀ i, p034_l04 (φ i)) ∧
+      (∀ i, MapsTo (φ i) (closure Chapter00.UnitDisc) U) ∧
+      p090_l48 (⋃ i, φ i '' frontier Chapter00.UnitDisc) U ∧
+      Tendsto (fun i => φ i 0) atTop (𝓝 p)) ∧
+    ¬ discProperty U ∧ ¬ p090_l22 U {f | p084_l03 U f} ∧ ¬ p092_l09 U := by
+  obtain ⟨V,T,f,g,_,w,R,hr,o,_,pv,chart,fixed,_,_,_,_,inside,_⟩ :=
+    p076_l15 (W := univ) univ_mem smooth definer tangent negative
+  have nv : v ≠ 0 := by intro e; simp [e,p068_l03] at negative
+  obtain ⟨ψ,φ,_,discs,all,_,uniform,center,rims⟩ :=
+    contactSequence o pv ((map_iff o).mp chart.1) chart.2.2.2.2.1.injOn nv hr inside
+  have zero : (0 : ℂ) ∈ closure Chapter00.UnitDisc := subset_closure (mem_ball_self one_pos)
+  have limit : Tendsto (fun i => φ i 0) atTop (𝓝 p) := by
+    simpa only [center,fixed] using uniform.tendsto_at zero
+  have escape : p ∈ closure (⋃ i, φ i '' closure Chapter00.UnitDisc) := by
+    apply mem_closure_of_tendsto limit
+    exact Eventually.of_forall fun i => mem_iUnion.mpr ⟨i,0,zero,rfl⟩
+  have outside : p ∉ U := by simpa only [smooth.1.interior_eq] using definer.1.1.2
+  have fails : ¬ p090_l22 U {f | p084_l03 U f} := p091_l16 discs all rims escape outside
+  exact ⟨⟨φ,discs,all,rims,limit⟩,fun h => outside ((h φ discs all rims).2 escape),
+    fails,fun h => fails (theorem_2_5_6_ii_iii h)⟩
+
+abbrev EscapingLeviDiscs := @p096_l14
+
+lemma hartogsImpliesLevi (smooth : p054_l25 U) (hartogs : p092_l09 U) : p066_l69 false U := by
+  refine ⟨hartogs.1,smooth,by simp,?_⟩
+  intro p hp
+  obtain ⟨r,definer⟩ := smooth.2 p hp
+  refine ⟨smooth,r,definer,?_⟩
+  intro v _
+  change 0 ≤ (p066_l90 r p v.val v.val).re
+  by_contra! neg
+  exact (p096_l14 smooth definer v.property neg).2.2.2 hartogs
 
 private lemma compact_hole (hn : 2 ≤ n) (o : IsOpen U)
     (k : IsCompact K) (e : K.Nonempty) (s : K ⊆ U) : ¬ p098_l96 (U \ K) := by

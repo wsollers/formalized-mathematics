@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 243 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 246 source records
+[issue register](coverage/issues.json) tracks the 245 source records
 that remain open.
 
 ## Source inventory
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 315 | 18 | 41 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 316 | 18 | 40 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1680** | **103** | **246** |
+| **Total** | **371 of 371 exercise headings** | **1681** | **103** | **245** |
 
 ## Chapter00
 
@@ -535,10 +535,17 @@ now applies the disc argument around each point of a planar open
 set. Exercise 2.4.31 then gives holomorphicity in every coordinate
 slice, and continuity supplies local boundedness.
 
-**Open:** The affine quadratic normal form, Levi invariance under nonlinear
-coordinate changes and the rotated-box proof steps remain incomplete.
-The smooth-boundary Levi–Hartogs
-equivalence and the implication from a Hartogs exhaustion to holomorphic
+The [escaping discs](Chapter02/CompactHoles.lean) on p. 96
+(`p096_l14`) give the forward direction of Theorem 2.5.8.
+The translated family in the proof of Theorem 2.3.11 now records a
+compact set containing all rims, including the limiting rim. The
+centers converge to the original boundary point. This contradicts
+the second continuity principle, so a Hartogs pseudoconvex domain
+with smooth boundary must be Levi pseudoconvex.
+
+**Open:** The affine quadratic normal form and the rotated-box proof
+steps remain incomplete. The Levi-to-Hartogs implication for smooth
+boundaries and the implication from a Hartogs exhaustion to holomorphic
 convexity remain open. The ledger also retains problematic assertions, including missing
 nontriviality and dimension hypotheses in Exercises 2.1.5, 2.3.24, 2.5.3
 and 2.5.11, separately from their counterexamples.
