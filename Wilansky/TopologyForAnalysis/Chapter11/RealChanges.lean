@@ -105,11 +105,12 @@ theorem problem_11_2_101 [d : PseudoMetricSpace X] :
   exact lt_of_not_ge fun large => close.not_ge (min_le_min_right 1 large)
 abbrev CappingPreservesUniformity := @problem_11_2_101 -- 232:25-26
 
-theorem problem_11_2_4_a : ∃ u : UniformSpace ℝ,
-    u.toTopologicalSpace = (inferInstance : TopologicalSpace ℝ) ∧
-    UniformContinuous[u,(inferInstance : UniformSpace ℝ)] (fun x : ℝ => x^2) := by
+theorem problem_11_2_4_a :
+    let usual : UniformSpace ℝ := inferInstance
+    ∃ u : UniformSpace ℝ, u.toTopologicalSpace = usual.toTopologicalSpace ∧
+      UniformContinuous[u,usual] (fun x : ℝ => x^2) := by
+  intro usual
   let square := fun x : ℝ => x^2
-  let usual := (inferInstance : UniformSpace ℝ)
   have squareContinuous : Continuous square := continuous_id.pow 2
   refine ⟨usual ⊓ usual.comap square,?_,?_⟩
   · rw [UniformSpace.toTopologicalSpace_inf,UniformSpace.toTopologicalSpace_comap]
