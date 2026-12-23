@@ -38,7 +38,8 @@ theorem lemma_4_2_1_b (failure : ¬ ContinuousAt f x) :
   change ¬ ∀ ⦃U : Set Y⦄, U ∈ 𝓝 (f x) → f ⁻¹' U ∈ 𝓝 x at failure
   push Not at failure
   obtain ⟨U,near,missing⟩ := failure
-  refine ⟨(f ⁻¹' U)ᶜ,fun outside => outside (mem_of_mem_nhds near),?_,?_⟩
+  have valueInside : f x ∈ U := mem_of_mem_nhds near
+  refine ⟨(f ⁻¹' U)ᶜ,fun outside => outside valueInside,?_,?_⟩
   · apply mem_closure_iff_nhds.2
     intro N around
     by_contra empty
