@@ -1,0 +1,22 @@
+# Mathematical Analysis II
+
+Vladimir A. Zorich, *Mathematical Analysis II*, Universitext, Springer,
+2004, ISBN 3-540-40633-6. Roger Cooke translated the fourth corrected
+Russian edition of 2002. The title page and imprint are PDF 4–5.
+The 704-page scan has SHA-256
+`5683dbad810d39bae514d1bb7b8628901863674b1727a6de1610c809878c3573`.
+
+Coordinates use inclusive, one-based PDF pages and local line numbers
+from PyMuPDF 1.27.2.3 `page.get_text("text").splitlines()`, including
+running heads. On a span across pages the line numbers refer to its
+first and last pages. The rendered scan governs formulas and subscripts.
+The scan and its extracts stay outside Git.
+
+| Unit | PDF | Printed |
+|---|---:|---:|
+| Front matter | 1–17 | through xv |
+| §9.1 Metric spaces | 18–26 | 1–9 |
+
+Chapter 9 starts at printed page 1. The book continues the numbering
+of the first volume. The scan for this volume belongs to the earlier
+English edition. [Progress](PROGRESS.md) tracks the reviewed part.

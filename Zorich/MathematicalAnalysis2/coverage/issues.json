@@ -1,0 +1,10 @@
+{
+  "open": [
+    {"id":"p018_l17","pdf":[18,18],"lines":[17,17],"issue":"Condition (b) repeats the second point on the right. Together with (a) this makes every two points equal, contradicting the real-line example. Exchanging the two arguments restores symmetry and yields the stated theory.","counterexample":"p018_l17_obstruction","correction":"definition_9_1_1"}
+  ],
+  "exclusions": [
+    {"id":"front_matter","pdf":[1,17],"reason":"Cover, publication details, prefaces, contents and blank page."},
+    {"id":"chapter_9_intro","pdf":[18,18],"printed":["1","1"],"lines":[1,8],"reason":"The chapter states its aim and introduces the first section."},
+    {"id":"examples_intro","pdf":[19,19],"printed":["2","2"],"lines":[1,3],"reason":"Running header and introduction to the examples."}
+  ]
+}
