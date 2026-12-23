@@ -546,6 +546,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   `RootSheets.Graph` records a zero together with its base point.
   Covering charts are required only over the open base. The lifts
   extend by zero off the base for the `DifferentiableOn` statement.
+- The two contours on p. 178 use Appendix B's `Cycle` and
+  `CycleIndex`. For λ the proof uses the sum of the outer circles
+  in place of the single enclosing curve in Figure 6.4. Only its
+  index at the zeros, avoidance of zeros and zero index off the
+  domain enter the argument principle. The inner radii are half
+  the outer radii, and all the closed outer discs lie in D.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**

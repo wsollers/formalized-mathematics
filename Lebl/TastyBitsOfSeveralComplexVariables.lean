@@ -179,6 +179,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Preparation
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.LocalZeros
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Sheets
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.GlobalSheets
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.FiberContours
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Fibers
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Discriminant
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Directions
