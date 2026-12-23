@@ -57,7 +57,8 @@ theorem problem_11_1_104_b :
   obtain ⟨q,above,below⟩ := exists_rat_btwn (lt_min one_pos positive)
   have hit : ((q:ℝ),0) ∈ U := small (by
     change dist (q:ℝ) 0 < r
-    simpa [Real.dist_eq,abs_of_pos above] using (lt_min_iff.mp below).2)
+    rw [Real.dist_eq,sub_zero,abs_of_pos above]
+    exact (lt_min_iff.mp below).2)
   exact lt_irrefl _ (inside (expanded.mpr ⟨q,⟨⟨above,(lt_min_iff.mp below).1⟩,q,rfl⟩,hit⟩)).1
 abbrev RationalInteriorNoUniformMargin := problem_11_1_104_b -- 227:56-57 exists_rat_btwn
 
@@ -144,7 +145,7 @@ theorem problem_11_1_204 [t : TopologicalSpace X] :
     sets := {U | partitionBasis U}
     nonempty := ⟨univ,fun _ => trivial,fun _ _ _ => trivial,subset_univ _,fun _ => isOpen_univ⟩
     inter_sets := by
-      rintro U ⟨centerU,symU,transU,openU⟩ V ⟨centerV,symV,transV,openV⟩
+      rintro U V ⟨centerU,symU,transU,openU⟩ ⟨centerV,symV,transV,openV⟩
       refine ⟨U ∩ V,⟨fun x => ⟨centerU x,centerV x⟩,
         fun x y hit => ⟨symU x y hit.1,symV x y hit.2⟩,?_,
         fun x => (openU x).inter (openV x)⟩,Subset.rfl⟩
@@ -155,33 +156,37 @@ theorem problem_11_1_204 [t : TopologicalSpace X] :
     (fun U member => ⟨U,member,fun _ hit => member.2.1 _ _ hit⟩)
     (fun U member => ⟨U,member,member.2.2.1⟩))
   have basis : (𝓤[u]).HasBasis partitionBasis id := base.hasBasis
+  have sectionBasis (x : X) :
+      (@nhds X u.toTopologicalSpace x).HasBasis partitionBasis (fun U => ball x U) :=
+    @theorem_11_1_2 X u _ _ _ basis x
   refine ⟨u,TopologicalSpace.ext_iff.mpr fun G => ?_,?_⟩
   · rw [@isOpen_iff_mem_nhds X u.toTopologicalSpace, @isOpen_iff_mem_nhds X t]
     constructor
-    · intro local x hit
-      obtain ⟨U,basic,small⟩ := (@theorem_11_1_2 X u _ _ _ basis x).mem_iff.mp (local x hit)
+    · intro uniformNear x hit
+      obtain ⟨U,basic,small⟩ := (sectionBasis x).mem_iff.mp (uniformNear x hit)
       exact mem_of_superset ((basic.2.2.2 x).mem_nhds (basic.1 x)) small
     · intro near x hit
       obtain ⟨C,clopen,contains,inside⟩ := Chapter02.clopenLocalTest.mp zero x (interior G)
         (mem_interior_iff_mem_nhds.mpr (near x hit)) isOpen_interior
       let R : SetRel X X := {p | (p.1 ∈ C ↔ p.2 ∈ C)}
-      apply (@theorem_11_1_2 X u _ _ _ basis x).mem_iff.mpr
+      apply (sectionBasis x).mem_iff.mpr
       refine ⟨R,⟨fun _ => Iff.rfl,fun _ _ pair => Iff.symm pair,?_,?_⟩,
         fun ⦃y⦄ pair => interior_subset (inside ((show x ∈ C ↔ y ∈ C from pair).mp contains))⟩
       · rintro ⟨a,b⟩ ⟨z,left,right⟩
         exact Iff.trans left right
       · intro a
         by_cases member : a ∈ C
-        · simpa [R,ball,member] using clopen.isOpen
-        · convert clopen.isClosed.isOpen_compl using 1
-          ext b
-          simp [R,ball,member]
+        · rw [show ball a R = C by ext b; simp [R,ball,member]]
+          exact clopen.isOpen
+        · rw [show ball a R = Cᶜ by ext b; simp [R,ball,member]]
+          exact clopen.isClosed.isOpen_compl
   · exact basis.to_hasBasis' (fun U basic => ⟨U,⟨basis.mem_of_mem basic,basic.2.2.1⟩,Subset.rfl⟩)
       fun _ member => member.1
 abbrev ClopenPartitionsUniformize := @problem_11_1_204 -- 229:22-24 UniformSpace.Core.mkOfBasis
 
 theorem problem_11_1_202 :
-    ∃ u : UniformSpace ℚ, u.toTopologicalSpace = inferInstance ∧ @TransitiveUniformity ℚ u :=
+    let usualTopology : TopologicalSpace ℚ := inferInstance
+    ∃ u : UniformSpace ℚ, u.toTopologicalSpace = usualTopology ∧ @TransitiveUniformity ℚ u :=
   problem_11_1_204.mpr Chapter02.problem_2_6_105
 abbrev TransitiveRationalUniformity := problem_11_1_202 -- 229:18-19
 
