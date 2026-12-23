@@ -42,7 +42,11 @@ theorem problem_4_3_202 : T35Space Grid ∧ ∃ A B : Set Grid, IsClosed A ∧ I
     isOpen_lt (f.continuous.dist continuous_const) continuous_const
   let misses (n : ℕ) := {q : ℕ × ℝ | ¬ (q ∈ incident (inl n) → inr q ∈ U n)}
   have small (n : ℕ) : (misses n).Finite := opened n (inl n) (by simp [U])
-  obtain ⟨r,outside⟩ := ((countable_iUnion fun n => (small n).countable).image Prod.snd).exists_notMem
+  let missedColumns := Prod.snd '' ⋃ n, misses n
+  have countable : missedColumns.Countable :=
+    (countable_iUnion fun n => (small n).countable).image Prod.snd
+  obtain ⟨r,outside⟩ := (ne_univ_iff_exists_notMem missedColumns).mp
+    (fun full => not_countable_univ (α := ℝ) (full ▸ countable))
   have rowBound (n : ℕ) : dist (f (inr (n,r))) (f (inl (inl n))) < 1/4 := by
     by_contra absent
     exact outside ⟨(n,r),mem_iUnion.2 ⟨n,fun present => absent (present rfl)⟩,rfl⟩
