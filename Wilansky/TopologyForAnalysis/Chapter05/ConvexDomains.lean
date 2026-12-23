@@ -24,8 +24,8 @@ private def radialMap {S : Set E} (convex : Convex ℝ S) (opened : IsOpen S)
         (((continuous_const.add regular).inv₀ fun x => (positive x).ne').smul continuous_id) _
       continuous_invFun := ((continuous_const.sub (regular.comp continuous_subtype_val)).inv₀
         fun y => (inside y).ne').smul continuous_subtype_val }
-  · rw [← setOf_gauge_lt_one_eq_self_of_isOpen convex center opened, mem_setOf_eq,
-      gauge_smul_of_nonneg (inv_nonneg.2 (positive x).le), smul_eq_mul,
+  · apply setOf_gauge_lt_one_subset_self convex center (absorbent_nhds_zero (opened.mem_nhds center))
+    rw [mem_setOf_eq, gauge_smul_of_nonneg (inv_nonneg.2 (positive x).le), smul_eq_mul,
       inv_mul_lt_iff₀ (positive x)]
     linarith
   · intro x
@@ -73,7 +73,7 @@ theorem p086_l11 : Homeomorphic ℝ (Ioo (0 : ℝ) 1) ∧
     (Metric.isBounded_Ioo _ _).ediam_ne_top⟩
 abbrev FiniteDiameterNotInvariant := p086_l11
 
-theorem p086_l31 : Homeomorphic (Icc (0 : ℝ) 1 \ {0,1}) ℝ := by
+theorem p086_l31 : Homeomorphic (Icc (0 : ℝ) 1 \ {0,1} : Set ℝ) ℝ := by
   have ends : Icc (0 : ℝ) 1 \ {0,1} = Ioo 0 1 := by
     ext x
     simp only [mem_sdiff,mem_Icc,mem_insert_iff,mem_singleton_iff,mem_Ioo]
@@ -89,10 +89,12 @@ abbrev IntervalMinusEndpoints := p086_l31
 
 theorem p086_l33 (a : ℝ) : ({a}ᶜ : Set ℝ) = Iio a ∪ Ioi a ∧
     Disjoint (Iio a) (Ioi a) ∧ Homeomorphic ℝ (Iio a) ∧ Homeomorphic ℝ (Ioi a) := by
-  refine ⟨?_,disjoint_left.2 fun _ below above => (lt_asymm below above),
-    ⟨convexChart (convex_Iio _) isOpen_Iio nonempty_Iio⟩,
-    ⟨convexChart (convex_Ioi _) isOpen_Ioi nonempty_Ioi⟩⟩⟩
+  refine ⟨?_,disjoint_left.2 fun x below above =>
+    lt_asymm (show x < a from below) (show a < x from above),
+    ⟨convexChart (convex_Iio a) isOpen_Iio nonempty_Iio⟩,
+    ⟨convexChart (convex_Ioi a) isOpen_Ioi nonempty_Ioi⟩⟩
   ext x
+  change x ≠ a ↔ x < a ∨ a < x
   exact ne_iff_lt_or_gt
 abbrev PunctureGivesTwoLines := p086_l33
 
@@ -120,6 +122,7 @@ abbrev OpenIntervalHomogeneous := problem_5_1_205_a
 
 theorem problem_5_1_205_b : ¬ Homogeneous (Ioc (0 : ℝ) 1) := by
   let last : Ioc (0 : ℝ) 1 := ⟨1,zero_lt_one,le_rfl⟩
+  letI : Inhabited (Ioc (0 : ℝ) 1) := ⟨last⟩
   let middle : Ioc (0 : ℝ) 1 := ⟨1/2,by norm_num,by norm_num⟩
   let lower : Ioc (0 : ℝ) 1 := ⟨1/4,by norm_num,by norm_num⟩
   intro transitive
