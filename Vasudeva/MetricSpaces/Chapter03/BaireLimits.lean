@@ -27,8 +27,9 @@ theorem equation_3_25 (regular : ∀ n, Continuous (u n)) (pointwise : definitio
   obtain ⟨n, small⟩ := (tendsto_one_div_add_atTop_nhds_zero_nat.eventually
     (gt_mem_nhds positive)).exists
   obtain ⟨m, inside⟩ := mem_iUnion.mp (all n)
-  exact ⟨u m, (regular m).continuousAt, (mem_interior_iff_mem_nhds.mp inside :
-    ∀ᶠ y in 𝓝 x, dist (u m y) (f y) ≤ 1/(n+1:ℝ)).mono fun _ bound => bound.trans small.le⟩
+  have nearby : ∀ᶠ y in 𝓝 x, dist (u m y) (f y) ≤ 1/(n+1:ℝ) :=
+    mem_interior_iff_mem_nhds.mp inside
+  exact ⟨u m, (regular m).continuousAt, nearby.mono fun _ bound => bound.trans small.le⟩
 abbrev ReciprocalApproximationCriterion := @equation_3_25
 
 -- 161:3-40 Closed tail-control sets cover the domain and have negligible boundaries.
@@ -157,7 +158,6 @@ theorem p158_l27 :
     have positive := q.den_pos
     push_cast
     field_simp
-    ring
   simp [rationalIndicator, integerTest, zero]
 abbrev DirichletDoubleLimit := p158_l27
 
