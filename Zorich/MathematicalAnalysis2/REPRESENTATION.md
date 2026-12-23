@@ -185,3 +185,17 @@ point of an open set. Example 2 keeps arbitrary centers when the
 radii are restricted to the rationals. An open ray is unbounded,
 so adjoining one to the real ball base identifies its endpoint
 uniquely. This supplies the multiplicity of bases at PDF 27:43–44.
+
+For Definition 4 (PDF 28:3–4), `p028_l03` proves that the infimum
+of base cardinalities is attained. Example 3 treats positive dimension
+k, as required for the assertion about finite systems. The empty
+tuple is the only point when k = 0, so one open set then suffices.
+The centers are genuine rational points in the Euclidean metric of
+Volume I. Formula (7.2), proved in `Chapter07.p430_l49`, converts
+a coordinate error below r/√k to a distance below r. The finite
+system argument allows even a subbase. Points with the same
+membership in the generators agree on every generated open set.
+
+In Definition 5 a neighborhood is itself open. The construction
+`p028_l17` takes all neighborhoods of all points. It omits the
+empty set, which the empty union recovers.

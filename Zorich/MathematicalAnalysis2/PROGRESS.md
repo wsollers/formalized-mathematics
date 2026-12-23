@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
-The source pass covers §9.1 and §9.2.1 through Example 2 and the
-remarks on bases (printed pp. 1–10, PDF 18:1–27:44). The next item is
-Definition 4 on PDF 28.
+The source pass covers §9.1 and §9.2.1 through Definition 5 and the
+remarks on neighborhoods (printed pp. 1–11, PDF 18:1–28:23). The next
+item is Example 4 on PDF 28.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -12,8 +12,8 @@ Unreviewed material is outside the current counts.
 | §9.1.3 Subspaces | 24 | 11 | 0 | 0 | 11 |
 | §9.1.4 Direct products | 24–25 | 11 | 0 | 1 | 12 |
 | §9.1.5 Problems and exercises | 25–26 | 16 | 0 | 1 | 17 |
-| §9.2.1 Basic definitions (through Example 2) | 26–27 | 13 | 0 | 0 | 13 |
-| Cumulative | 18–27 | 119 | 0 | 7 | 126 |
+| §9.2.1 Basic definitions (through Definition 5) | 26–28 | 23 | 0 | 0 | 23 |
+| Cumulative | 18–28 | 129 | 0 | 7 | 136 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -54,7 +54,9 @@ Section 9.2.1 compares the maximum and Euclidean distances by
 concentric balls. A two-point space supplies the nonmetrizable
 example. Both positive radii and positive rational radii give bases.
 The proof on the real line constructs distinct bases by adjoining
-open rays.
+open rays. Example 3 constructs the countable rational ball base
+and rules out any finite generating family. Definition 5 recovers
+the topology from all the open neighborhoods.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

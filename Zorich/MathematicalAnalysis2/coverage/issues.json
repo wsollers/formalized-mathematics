@@ -26,6 +26,9 @@
     {"id":"p025_l26","pdf":[25,25],"printed":["8","8"],"lines":[26,26],"reason":"Exercises heading."},
     {"id":"p026_l01","pdf":[26,26],"printed":["9","9"],"lines":[1,2],"reason":"Running head."},
     {"id":"p026_l17","pdf":[26,26],"printed":["9","9"],"lines":[17,26],"reason":"Section headings and motivation for limits and continuity via neighborhoods."},
-    {"id":"p027_l31","pdf":[27,27],"printed":["10","10"],"lines":[31,34],"reason":"Introduction to bases and the later discussion of subbases."}
+    {"id":"p027_l31","pdf":[27,27],"printed":["10","10"],"lines":[31,34],"reason":"Introduction to bases and the later discussion of subbases."},
+    {"id":"p028_l01","pdf":[28,28],"printed":["11","11"],"lines":[1,2],"reason":"Running head."},
+    {"id":"p028_l05","pdf":[28,28],"printed":["11","11"],"lines":[5,6],"reason":"Description of the usual spaces in the course and cross-reference to Problems 4 and 6."},
+    {"id":"p028_l20","pdf":[28,28],"printed":["11","11"],"lines":[20,23],"reason":"Historical context and transition to Example 4."}
   ]
 }
