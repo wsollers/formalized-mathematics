@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 244 modules and the book aggregate is
+The build target for all 245 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 244 source records
+[issue register](coverage/issues.json) tracks the 243 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 212 | 15 | 61 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 213 | 15 | 60 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1682** | **103** | **244** |
+| **Total** | **371 of 371 exercise headings** | **1683** | **103** | **243** |
 
 ## Chapter00
 
@@ -744,7 +744,18 @@ of Weierstrass division. The polynomial remainder has analytic quotient
 and remainder zero as its other description, so every coefficient
 vanishes. Irreducibility in the smaller polynomial ring finishes.
 
-Open work includes factoriality, the general analytic Nullstellensatz,
+Theorem 6.4.2 (p. 182, `theorem_6_4_2`) follows Lebl's induction
+on dimension. Translate to zero and choose a regular vertical direction.
+A monic factor specializes to a monic divisor of a power of X, hence
+to the power of its own degree. Split until irreducible and apply
+Exercise 6.4.7. For uniqueness choose one direction for the entire
+product and prepare each germ in both decompositions. Uniqueness of
+division gives mutual divisibility of the two polynomial products.
+Unique factorization over the smaller local ring then matches the
+factors up to order and units. The induction starts in dimension zero
+with the constant germs, which also proves the one-variable case.
+
+Open work includes the general analytic Nullstellensatz,
 singular-locus analyticity and dimension bounds, component factors,
 local parametrization, Puiseux branches and extension of singular germs.
 The relative topology and principal-ideal cases do not supply these results.

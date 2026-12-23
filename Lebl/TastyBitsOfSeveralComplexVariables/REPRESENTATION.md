@@ -568,6 +568,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   `Preparation.realize` chooses finitely many representatives on
   a common neighborhood. `Preparation.reflect` transfers divisibility
   by a distinguished polynomial back through evaluation.
+- Theorem 6.4.2 (p. 182) uses `Multiset.Rel Associated` for
+  agreement of the two products up to units and permutation.
+  `Factoriality.compare` records a monic polynomial for each factor
+  and its association with that factor in the original coordinates.
+  `Factoriality.unique` compares the two products after making the
+  same coordinate change on both sides.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**
