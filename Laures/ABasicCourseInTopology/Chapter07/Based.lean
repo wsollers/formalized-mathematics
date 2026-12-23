@@ -42,7 +42,9 @@ def isolate (x : C) (h : Isolated x) (f : End x →* G) : C ⥤ Vertex G where
   map {a b} p := if e : x = a then f (eqToHom e ≫ p ≫ eqToHom (h b (eqToHom e ≫ p)).symm) else 1
   map_id a := by
     split
-    · subst a; exact (congrArg f (show (𝟙 x ≫ 𝟙 x ≫ 𝟙 x : End x) = 1 by simp [End.one_def])).trans f.map_one
+    · subst a
+      have identity : 𝟙 x ≫ 𝟙 x ≫ 𝟙 x = (1 : End x) := by simp [End.one_def]
+      exact (congrArg f identity).trans f.map_one
     · rfl
   map_comp {a b c} p q := by
     by_cases e : x = a
