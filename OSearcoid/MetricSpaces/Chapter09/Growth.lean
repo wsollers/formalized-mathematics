@@ -2,6 +2,7 @@ import OSearcoid.MetricSpaces.Chapter09.Uniform
 import Mathlib.Analysis.Polynomial.Basic
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.SpecialFunctions.Exponential
+import Mathlib.Topology.Algebra.Polynomial
 
 noncomputable section
 namespace OSearcoid.MetricSpaces.Chapter09
@@ -18,10 +19,9 @@ theorem p303_l58 {x : ℝ} (positive : 0 < x) :
   constructor
   · have tail := ((hasSum_nat_add_iff' 1).mpr series).div_const x
     simp only [Finset.sum_range_one, pow_zero, Nat.factorial_zero, Nat.cast_one, div_one] at tail
-    convert tail using 1
-    funext n
-    rw [pow_succ]
-    field_simp
+    refine tail.congr_fun fun n => ?_
+    change x^n / (Nat.factorial (n+1) : ℝ) = x^(n+1) / (Nat.factorial (n+1) : ℝ) / x
+    rw [pow_succ, div_right_comm, mul_div_cancel_right₀ _ positive.ne']
   exact (lt_div_iff₀ positive).mpr (by linarith [add_one_lt_exp positive.ne'])
 abbrev ExponentialIncrementSeriesExceedsOne := @p303_l58
 
@@ -42,6 +42,7 @@ theorem p165_l18 {gap : ℝ} (small : gap ∈ Ioo (0 : ℝ) 1) :
   have slope := (lt_div_iff₀ (show 0 < gap - log gap - -log gap by linarith)).mp
     (exercise_9_1 (show -log gap < gap - log gap by linarith))
   rw [exp_neg, exp_log positive, sub_neg_eq_add, sub_add_cancel, inv_mul_cancel₀ positive.ne'] at slope
+  rw [exp_neg, exp_log positive]
   exact slope
 abbrev LogarithmicBasePointMagnifiesAnArbitrarilySmallGap := @p165_l18
 
@@ -72,7 +73,7 @@ abbrev ExponentialIsContinuousButNotUniform := example_9_1_3_exp
 
 theorem example_9_1_3_log :
     ContinuousOn log (Ioi 0) ∧ ¬ UniformContinuousOn log (Ioi 0) := by
-  refine ⟨continuousOn_log.mono (fun _ positive => (show 0 < _ from positive).ne'), ?_⟩
+  refine ⟨fun x positive => (continuousAt_log (ne_of_gt positive)).continuousWithinAt, ?_⟩
   intro uniform
   obtain ⟨δ, positive, controls⟩ := definition_9_1_1.mp uniform (log 2)
     (log_pos (by norm_num))
@@ -110,9 +111,11 @@ theorem example_9_1_3_polynomial (polynomial : Polynomial ℝ) (high : 1 < polyn
   obtain ⟨n, large⟩ := exists_nat_gt (max (threshold / step) |polynomial.eval 0|)
   have index := (max_lt_iff.mp large).2
   have nonzero : 0 < (n : ℝ) := (abs_nonneg _).trans_lt index
-  have big := above ((div_lt_iff₀ positive).mp (max_lt_iff.mp large).1).le
-  rw [Polynomial.eval_X, abs_div, abs_of_pos (mul_pos nonzero positive)] at big
-  have lower := (lt_div_iff₀ (mul_pos nonzero positive)).mp big
+  have largeRatio : 2 / step < |polynomial.eval (n * step) / (n * step)| := by
+    simpa only [Polynomial.eval_X] using
+      above (n * step) ((div_lt_iff₀ positive).mp (max_lt_iff.mp large).1).le
+  rw [abs_div, abs_of_pos (mul_pos nonzero positive)] at largeRatio
+  have lower := (lt_div_iff₀ (mul_pos nonzero positive)).mp largeRatio
   rw [← mul_assoc, mul_comm (2 / step), mul_assoc, div_mul_cancel₀ _ positive.ne'] at lower
   linarith [growth n]
 abbrev HigherDegreePolynomialsCannotBeUniformOnTheWholeLine := example_9_1_3_polynomial

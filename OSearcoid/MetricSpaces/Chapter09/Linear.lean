@@ -17,8 +17,7 @@ theorem p172_l29 (f : V →ₗ[K] W) (z : V) {r : ℝ} (positive : 0 < r)
     let scaled := ((r / ‖x‖ : ℝ) : K) • x
     dist (z + scaled) z = r ∧ dist (f (z + scaled)) (f z) = (r / ‖x‖) * ‖f x‖ := by
   have size := norm_pos_iff.mpr nonzero
-  simp [dist_eq_norm, norm_smul, RCLike.norm_ofReal, abs_of_pos (div_pos positive size),
-    div_mul_cancel₀ _ size.ne']
+  simp [dist_eq_norm, norm_smul, abs_of_pos positive, positive.le, div_mul_cancel₀ _ size.ne']
 abbrev ScalingADifferenceToAPrescribedRadius := @p172_l29
 
 theorem linearControl (f : V →ₗ[K] W) (z : V) {r C : ℝ} (radius : 0 < r)

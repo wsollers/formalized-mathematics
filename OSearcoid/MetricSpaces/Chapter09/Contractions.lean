@@ -161,7 +161,8 @@ theorem theorem_9_9_4_ii (strong : StrongContraction f) (x : X) :
   exact p178_l36 limits.1 bound x (f x) n
 abbrev EveryStrongContractionOrbitIsCauchy := @theorem_9_9_4_ii
 
-def halvePositive (x : Ioi (0:ℝ)) : Ioi (0:ℝ) := ⟨x.val/2, half_pos x.property⟩
+def halvePositive (x : Ioi (0:ℝ)) : Ioi (0:ℝ) :=
+  ⟨x.val/2, mem_Ioi.mpr (half_pos (mem_Ioi.mp x.property))⟩
 
 theorem p177_l36 : StrongContraction halvePositive ∧ ¬ ∃ x, halvePositive x = x := by
   refine ⟨⟨1/2, by norm_num, fun x y => ?_⟩, ?_⟩
@@ -175,8 +176,8 @@ abbrev AStrongContractionOnAnIncompleteRayCanLackAFixedPoint := p177_l36
 
 abbrev UpperRay := Ici (1:ℝ)
 def addReciprocal (x : UpperRay) : UpperRay :=
-  ⟨x.val + x.val⁻¹, le_add_of_le_of_nonneg x.property
-    (inv_nonneg.mpr (zero_le_one.trans x.property))⟩
+  ⟨x.val + x.val⁻¹, mem_Ici.mpr (le_add_of_le_of_nonneg (mem_Ici.mp x.property)
+    (inv_nonneg.mpr (zero_le_one.trans (mem_Ici.mp x.property))))⟩
 
 theorem reciprocalRatio (a b : UpperRay) :
     dist (addReciprocal a) (addReciprocal b) = (1 - (a.val*b.val)⁻¹) * dist a b := by
@@ -197,7 +198,7 @@ theorem exercise_9_14 : p177_l32 addReciprocal ∧ ¬ StrongContraction addRecip
   have gap := sub_pos.mpr limits.2
   let t := 1/(1-k)+1
   have above : 1 < t := lt_add_of_pos_left _ (one_div_pos.mpr gap)
-  let a : UpperRay := ⟨1, le_rfl⟩
+  let a : UpperRay := ⟨1, mem_Ici.mpr le_rfl⟩
   let b : UpperRay := ⟨t, above.le⟩
   have different : a ≠ b := fun equal => above.ne (congrArg Subtype.val equal)
   have estimate := bound a b

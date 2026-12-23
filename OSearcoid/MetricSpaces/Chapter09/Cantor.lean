@@ -42,7 +42,9 @@ structure Nets (X : Type*) [MetricSpace X] where
 theorem p170_l15 (total : TotallyBounded (univ : Set X)) : Nonempty (Nets X) := by
   choose centers finite covers using fun n =>
     Metric.totallyBounded_iff.mp total (reciprocal n) (reciprocalBounds n).1
-  exact ⟨⟨centers, finite, fun n x => mem_iUnion₂.mp (covers n (mem_univ x))⟩⟩
+  refine ⟨⟨centers, finite, fun n x => ?_⟩⟩
+  obtain ⟨center, inNet, near⟩ := mem_iUnion₂.mp (covers n (mem_univ x))
+  exact ⟨center, inNet, mem_ball.mp near⟩
 abbrev AFiniteReciprocalNetAtEveryLevel := @p170_l15
 
 theorem p170_l17 (nets : Nets X) :
@@ -197,8 +199,8 @@ theorem p170_l31 {a b : ℕ → Fin 3} (first : ∀ i, a i ≠ 1) (second : ∀ 
       have rightBound : b 0 = 0 ∨ b 0 = 2 := by have := second 0; omega
       change -1 < (a 0).val + Real.ofDigits left - ((b 0).val + Real.ofDigits right) ∧
         (a 0).val + Real.ofDigits left - ((b 0).val + Real.ofDigits right) < 1 at estimate
-      rcases leftBound with low | high <;> rcases rightBound with start | last <;>
-        norm_num [*] at estimate ⊢ <;>
+      rcases leftBound with leftDigit | leftDigit <;> rcases rightBound with rightDigit | rightDigit <;>
+        norm_num [leftDigit, rightDigit] at estimate ⊢ <;>
         linarith [Real.ofDigits_nonneg left, Real.ofDigits_le_one left,
           Real.ofDigits_nonneg right, Real.ofDigits_le_one right]
     rw [equal, add_sub_add_left_eq_sub] at near
