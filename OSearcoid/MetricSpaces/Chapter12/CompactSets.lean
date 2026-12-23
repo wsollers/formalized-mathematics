@@ -24,11 +24,11 @@ theorem example_12_1_4_rays (a b : ℝ) : ¬ IsCompact (Ici a) ∧ ¬ IsCompact 
   · intro compact
     obtain ⟨M, bound⟩ := compact.bddAbove
     exact not_le.mpr (lt_max_of_lt_right (lt_add_one M))
-      (bound (show max a (M + 1) ∈ Ici a from le_max_left _ _))
+      (bound (mem_Ici.mpr (le_max_left a (M + 1))))
   intro compact
   obtain ⟨m, bound⟩ := compact.bddBelow
   exact not_le.mpr (min_lt_of_right_lt (sub_one_lt m))
-    (bound (show min b (m - 1) ∈ Iic b from min_le_left _ _))
+    (bound (mem_Iic.mpr (min_le_left b (m - 1))))
 abbrev NeitherClosedRealHalfLineIsCompact := example_12_1_4_rays
 
 theorem example_12_1_4_disc (z : ℂ) (r : ℝ) : IsCompact (closedBall z r) :=
@@ -162,29 +162,37 @@ theorem theorem_12_4_3_nest (nest : Nest family) (compact : ∀ S ∈ family, Is
   theorem_12_4_3 nest.existsMember compact (p223_l08 nest)
 abbrev ACompactNestHasACommonPoint := @theorem_12_4_3_nest
 
+private theorem compatibleTopology {T : Type*} [topology : TopologicalSpace T]
+    (metric : MetricSpace T) (sameOpens : MetricTopology metric = {U | IsOpen U}) :
+    underlyingTopology metric = topology :=
+  TopologicalSpace.ext (by ext U; exact Set.ext_iff.mp sameOpens U)
+
 theorem lemma_12_5_1 [CompactSpace X] [CompactSpace Y] (metric : MetricSpace (X × Y))
     (product : MetricTopology metric = {U | IsOpen U}) :
-    @CompactSpace (X × Y) (underlyingTopology metric) :=
-  (p224_l05 (second := inferInstance) product).mpr inferInstance
+    @CompactSpace (X × Y) (underlyingTopology metric) := by
+  rw [compatibleTopology metric product]
+  infer_instance
 abbrev BinaryCompactProductForAnyCompatibleMetric := @lemma_12_5_1
 
 variable {ι : Type*} [Fintype ι] [Nonempty ι] {spaces : ι → Type*} [∀ i, MetricSpace (spaces i)]
 
 theorem p228_l05 [∀ i, CompactSpace (spaces i)] {d : (∀ i, spaces i) → (∀ i, spaces i) → ℝ}
     (conserving : Chapter01.definition_1_6_2 d) :
-    @CompactSpace (∀ i, spaces i) (underlyingTopology conserving.1.toSpace) :=
-  (p224_l05 (second := inferInstance)
-    (Chapter08.canonicalProduct (theorem_4_5_1 conserving))).mpr inferInstance
+    @CompactSpace (∀ i, spaces i) (underlyingTopology conserving.1.toSpace) := by
+  rw [compatibleTopology conserving.1.toSpace (Chapter08.canonicalProduct (theorem_4_5_1 conserving))]
+  infer_instance
 abbrev ConservingFiniteProductsOfCompactSpacesAreCompact := @p228_l05
 
 theorem theorem_12_5_2 [∀ i, Nonempty (spaces i)] {metric : MetricSpace (∀ i, spaces i)}
     (product : definition_4_5_2_metric metric) :
     @CompactSpace (∀ i, spaces i) (underlyingTopology metric) ↔ ∀ i, CompactSpace (spaces i) := by
-  rw [p224_l05 (second := inferInstance) (Chapter08.canonicalProduct product)]
+  rw [compatibleTopology metric (Chapter08.canonicalProduct product)]
   constructor
   · intro compact i
-    have image := isCompact_range (continuous_apply (π := spaces) i)
-    rw [(surjective_eval i).range_eq] at image
+    have projection : Continuous (fun point : ∀ j, spaces j => point i) := continuous_apply i
+    have onto : Surjective (fun point : ∀ j, spaces j => point i) := surjective_eval i
+    have image := isCompact_range projection
+    rw [onto.range_eq] at image
     exact isCompact_univ_iff.mp image
   intro compact
   exact inferInstance
