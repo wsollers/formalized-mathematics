@@ -116,7 +116,8 @@ lemma noOpenSky (p : Sky → Circle) (hp : Continuous p) (ho : IsOpenMap p) : Fa
     unfold s; linarith [min_le_left r 1])
   obtain ⟨k,hk⟩ := (p059_l08 (a y) (a x+s)).mp e
   change a x - 1/2 < a y at hy
-  have pos : (0:ℝ) < k := by linarith [hm (mem_univ y)]
+  have maximum : a y ≤ a x := isMaxOn_univ_iff.mp hm y
+  have pos : (0:ℝ) < k := by linarith only [maximum,h,hk]
   have small : (k:ℝ) < 1 := by linarith
   norm_cast at pos small
   omega
