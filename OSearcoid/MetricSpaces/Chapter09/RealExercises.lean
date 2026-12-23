@@ -8,8 +8,10 @@ namespace OSearcoid.MetricSpaces.Chapter09
 open Set Metric Filter Bornology Chapter02 Chapter07
 open scoped ENNReal Topology
 
-theorem exercise_9_3_i : UniformContinuousOn (fun x : ℝ => (1+x^2)⁻¹) (Icc (-1) 1) :=
-  p165_l29 isCompact_Icc ((continuous_const.add (continuous_id.pow 2)).inv₀
+theorem exercise_9_3_i : UniformContinuousOn (fun x : ℝ => (1+x^2)⁻¹) (Icc (-1) 1) := by
+  have denominator : Continuous (fun x : ℝ => 1+x^2) :=
+    continuous_const.add (continuous_id.pow 2)
+  exact p165_l29 isCompact_Icc (denominator.inv₀
     (fun x => (show 0 < 1+x^2 by positivity).ne')).continuousOn
 abbrev InverseOnePlusSquareIsUniformOnTheClosedSymmetricInterval := exercise_9_3_i
 
@@ -81,7 +83,7 @@ theorem exercise_9_4 : (range spacedInterval).Infinite ∧
   let x := 2*((n:ℝ)+1)
   have first : x ∈ spacedUnion := mem_iUnion.mpr ⟨n, le_rfl, (lt_add_one x).le⟩
   have second : x+t ∈ spacedUnion := mem_iUnion.mpr ⟨n, le_add_of_nonneg_right positive.le,
-    add_le_add_left below.le _⟩
+    add_le_add le_rfl below.le⟩
   have close := bound (x+t) second x first (by simpa [Real.dist_eq, abs_of_pos positive] using near)
   rw [Real.dist_eq, abs_lt] at close
   unfold x at close
@@ -142,13 +144,13 @@ theorem exercise_9_5 : UniformContinuousOn (fun x => x^2) (⋃ n, shortInterval 
       rcases lt_trichotomy n m with earlier | same | later
       · have next : a+1 ≤ (m:ℝ)+1 := by
           have offset : (n:ℝ)+1 ≤ m := by exact_mod_cast Nat.succ_le_of_lt earlier
-          exact add_le_add_right offset 1
+          exact add_le_add offset le_rfl
         have narrow : 1/a^2 ≤ 1/2 := (div_le_iff₀ (by positivity)).mpr (by nlinarith)
         linarith
       · exact same
       have previous : (m:ℝ)+1+1 ≤ a := by
         have offset : (m:ℝ)+1 ≤ n := by exact_mod_cast Nat.succ_le_of_lt later
-        exact add_le_add_right offset 1
+        exact add_le_add offset le_rfl
       have narrow : 1/((m:ℝ)+1)^2 ≤ 1 :=
         (div_le_iff₀ (by positivity)).mpr (by nlinarith [Nat.cast_nonneg (α := ℝ) m])
       exact (equal (by linarith)).elim
