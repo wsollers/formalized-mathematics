@@ -49,7 +49,8 @@ theorem problem_5_1_107 :
     exact (opened ⟨∞,contains⟩).preimage OnePoint.coe_injective.injOn
   · rintro ⟨change⟩
     letI : Infinite (OnePoint ℕ) := Infinite.of_injective _ OnePoint.coe_injective
-    exact p067_l26 _ change.t2Space
+    exact p067_l26 (OnePoint ℕ) (@p085_l21_hausdorff (OnePoint ℕ) (OnePoint ℕ)
+      inferInstance .cofinite change inferInstance)
 abbrev ClosedPointsInsufficientForSequenceMatching := problem_5_1_107
 
 theorem p087_l47 {map : ℝ → ℝ} (regular : Continuous map) (distinct : Function.Injective map) :
@@ -83,7 +84,7 @@ theorem problem_5_1_105_b : ¬ Homeomorphic ℚ IrrationalNumbers := by
   rintro ⟨change⟩
   have small : IrrationalNumbers.Countable := by
     rw [← Set.countable_coe_iff]
-    exact Countable.of_surjective _ change.surjective
+    exact change.surjective.countable
   apply Set.not_countable_univ (α := ℝ)
   exact (small.union (countable_range ((↑) : ℚ → ℝ))).mono fun x _ => em (Irrational x)
     |>.imp_right not_not.mp
@@ -102,7 +103,7 @@ theorem problem_5_1_204 {S : Set ℝ} (closed : IsClosed S) : ¬ Homeomorphic S 
   letI : CompleteSpace S := closed.completeSpace_coe
   letI : BaireSpace ℚ := change.isOpenQuotientMap.baireSpace
   have dense := dense_iInter_of_isOpen (f := fun q : ℚ => ({q} : Set ℚ)ᶜ)
-    (fun _ => isOpen_compl_singleton) dense_compl_singleton
+    (fun _ => isOpen_compl_singleton) (fun q => dense_compl_singleton q)
   obtain ⟨point,all⟩ := dense.nonempty
   exact mem_iInter.1 all point rfl
 abbrev NoClosedRationalCopy := @problem_5_1_204
