@@ -154,7 +154,8 @@ theorem p231_l17 {f : X → Y} (copy : Isometry f) (dense : DenseRange f)
     rintro _ ⟨near, y, rfl⟩
     rw [mem_ball, copy.dist_eq] at near
     exact ⟨y, near.le, rfl⟩
-  exact ((dense.dense.open_subset_closure_inter isOpen_ball).trans
+  have denseImage : Dense (range f) := dense
+  exact ((denseImage.open_subset_closure_inter isOpen_ball).trans
     (closure_minimal inside (compact.image copy.continuous).isClosed)).trans (image_subset_range _ _)
 abbrev ACompactClosedBallPreventsNewCompletionPointsInside := @p231_l17
 
@@ -193,7 +194,10 @@ theorem p231_l31 [CompleteSpace X] {U : Set X} (opened : IsOpen U) : BaireSpace 
 abbrev OpenSubspacesOfCompleteMetricSpacesAreBaire := @p231_l31
 
 theorem exercise_12_5 :
-    letI := (example_1_1_7 ℕ).toSpace
+    letI discreteSpace := (example_1_1_7 ℕ).toSpace
+    letI := discreteSpace.toPseudoMetricSpace
+    letI := discreteSpace.toUniformSpace
+    letI := discreteSpace.toUniformSpace.toTopologicalSpace
     CompleteSpace ℕ ∧ ∀ x : ℕ, ∀ r > 0, IsCompact (closedBall x r) ↔ r < 1 :=
   ⟨(example_7_11_4_discrete ℕ).1, fun x r positive => (example_12_7_3_balls ℕ x r positive).2.2⟩
 abbrev ACompleteSpaceWithOnlySmallCompactClosedBalls := exercise_12_5
@@ -260,7 +264,7 @@ abbrev DenseOpenRefinementWithSmallCompactBallClosure := @p306_l25
 
 theorem p306_l26 {U : Set X} (opened : IsOpen U) (inhabited : U.Nonempty)
     (V : ℕ → Set X) (dense : ∀ n, Dense (V n)) (openV : ∀ n, IsOpen (V n)) :
-    ∃ centers : ℕ → X, ∃ radii : ℕ → ℝ, ∀ n,
+    ∃ centers : ℕ → X, ∃ radii : ℕ → ℝ, ∀ n : ℕ,
       radii n ∈ Ioo 0 (1 / ((n : ℝ)+1)) ∧
       IsCompact (closure (ball (centers n) (radii n))) ∧
       closure (ball (centers n) (radii n)) ⊆
@@ -269,14 +273,14 @@ theorem p306_l26 {U : Set X} (opened : IsOpen U) (inhabited : U.Nonempty)
   choose center radius size compact inside using fun (n : ℕ) (W : Region) =>
     p306_l25 W.property.1 W.property.2 (dense n) (openV n)
       (show 0 < 1 / ((n : ℝ)+1) by positivity)
-  let regions : ℕ → Region := Nat.rec ⟨U, opened, inhabited⟩ fun n W =>
-    ⟨ball (center n W) (radius n W), isOpen_ball, _, mem_ball_self (size n W).1⟩
+  let regions : ℕ → Region := Nat.rec (motive := fun _ => Region) ⟨U, opened, inhabited⟩ fun n W =>
+    ⟨ball (center n W) (radius n W), isOpen_ball, center n W, mem_ball_self (size n W).1⟩
   refine ⟨fun n => center n (regions n), fun n => radius n (regions n), fun n =>
-    ⟨size n _, compact n _, ?_⟩⟩
+    ⟨size n (regions n), compact n (regions n), ?_⟩⟩
   cases n with
   | zero => exact inside 0 (regions 0)
-  | succ n => simpa only [Nat.succ_ne_zero, if_false, Nat.succ_sub_one] using
-      inside (n+1) (regions (n+1))
+  | succ n =>
+    simpa only [Nat.succ_ne_zero, if_false, Nat.succ_sub_one] using inside (n+1) (regions (n+1))
 abbrev CountableDenseOpensAdmitNestedCompactBallRefinements := @p306_l26
 
 theorem p306_l32 (initial : Set X) (opens balls : ℕ → Set X)
@@ -293,7 +297,9 @@ theorem exercise_12_12 : BaireSpace X := example_12_7_7
 abbrev BairePropertyFromLocalCompactness := @exercise_12_12
 
 theorem exercise_12_14_general :
-    letI := (example_1_1_7 ℕ).toSpace
+    letI discreteSpace := (example_1_1_7 ℕ).toSpace
+    letI := discreteSpace.toPseudoMetricSpace
+    letI := discreteSpace.toUniformSpace.toTopologicalSpace
     LocallyCompactSpace ℕ ∧ ¬ IsCompact (closedBall (0 : ℕ) 1) :=
   ⟨(example_12_7_4_discrete ℕ).2.1, fun compact =>
     lt_irrefl _ ((exercise_12_5.2 0 1 zero_lt_one).mp compact)⟩
