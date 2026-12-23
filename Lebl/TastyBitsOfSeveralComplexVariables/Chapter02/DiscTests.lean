@@ -471,6 +471,288 @@ abbrev HarmonicIffCircleMean := @proposition_2_4_3_i
 
 end MeanValue
 
+section ExtendedMeans
+
+open MeasureTheory
+
+-- For each nonnegative height D, cap it at n and take the largest
+-- n-Lipschitz minorant. At a boundary point lower semicontinuity
+-- controls nearby heights, and the distance term controls the rest.
+private lemma continuousMinorants {S : Set ℂ} (nonempty : S.Nonempty)
+    (D : ℂ → EReal) (positive : ∀ x ∈ S, 0 ≤ D x)
+    (lower : ∀ x ∈ S, ∀ b : ℝ, ↑b < D x → ∀ᶠ y in 𝓝[S] x, ↑b < D y) :
+    ∃ d : ℕ → ℂ → ℝ, (∀ n, Continuous (d n)) ∧ (∀ n x, 0 ≤ d n x) ∧
+      Monotone d ∧ (∀ n x, x ∈ S → ↑(d n x) ≤ D x) ∧
+      ∀ x ∈ S, (⨆ n, ENNReal.ofReal (d n x)) = (D x).toENNReal := by
+  letI : Nonempty S := nonempty.to_subtype
+  let cap (n : ℕ) (y : S) := min (D y) (↑(n : ℝ) : EReal)
+  have nonneg (n) (y) : 0 ≤ cap n y := le_min (positive _ y.property) (by positivity)
+  have finite (n) (y) : cap n y ≠ ⊤ :=
+    ((min_le_right _ _).trans_lt (EReal.coe_ne_top _).lt_top).ne
+  have cast (n) (y) : (↑(cap n y).toReal : EReal) = cap n y :=
+    EReal.coe_toReal (finite n y) (ne_bot_of_le_ne_bot (by simp) (nonneg n y))
+  have realNonneg (n) (y) : 0 ≤ (cap n y).toReal := by
+    apply EReal.coe_le_coe_iff.mp
+    rw [cast,EReal.coe_zero]
+    exact nonneg n y
+  let cone (n : ℕ) (x : ℂ) (y : S) := (cap n y).toReal + n * dist x y
+  let d (n : ℕ) (x : ℂ) := ⨅ y : S, cone n x y
+  have lowerBound (n) (x) (y) : 0 ≤ cone n x y :=
+    add_nonneg (realNonneg _ _) (by positivity)
+  have minor (n) (x) (y : S) : d n x ≤ cone n x y :=
+    ciInf_le ⟨0,forall_mem_range.mpr (lowerBound n x)⟩ y
+  have below (n) (x) (hx : x ∈ S) : ↑(d n x) ≤ D x := by
+    have bound := minor n x ⟨x,hx⟩
+    simp only [cone,dist_self,mul_zero,add_zero] at bound
+    exact (EReal.coe_le_coe bound).trans ((cast n _).le.trans (min_le_left _ _))
+  refine ⟨d,?_,fun n x => le_ciInf (lowerBound n x),?_,below,?_⟩
+  · intro n
+    have slope (x y : ℂ) : d n x - n * dist x y ≤ d n y := by
+      apply le_ciInf
+      intro z
+      have hx := minor n x z
+      unfold cone at hx ⊢
+      linarith [mul_le_mul_of_nonneg_left (dist_triangle x y (z : ℂ))
+        (by positivity : (0 : ℝ) ≤ n)]
+    apply LipschitzWith.continuous (K := ⟨n,by positivity⟩)
+    apply LipschitzWith.of_dist_le_mul
+    intro x y
+    rw [Real.dist_eq,abs_le]
+    have reverse := slope y x
+    rw [dist_comm y x] at reverse
+    change -(n * dist x y) ≤ d n x - d n y ∧ d n x - d n y ≤ n * dist x y
+    constructor <;> linarith [slope x y]
+  · intro n m nm x
+    apply le_ciInf
+    intro y
+    apply (minor n x y).trans
+    apply add_le_add
+    · rw [← EReal.coe_le_coe_iff,cast,cast]
+      exact min_le_min le_rfl (EReal.coe_le_coe (by exact_mod_cast nm))
+    · exact mul_le_mul_of_nonneg_right (by exact_mod_cast nm) dist_nonneg
+  · intro x hx
+    refine le_antisymm (iSup_le fun n => EReal.toENNReal_le_toENNReal (below n x hx)) ?_
+    by_contra! less
+    obtain ⟨b,_,high,low⟩ := ENNReal.lt_iff_exists_real_btwn.mp less
+    have strict : ↑b < D x := lt_of_not_ge fun h =>
+      low.not_ge (EReal.toENNReal_le_toENNReal h)
+    obtain ⟨r,hr,around⟩ := Metric.mem_nhdsWithin_iff.mp (lower x hx b strict)
+    obtain ⟨n,large⟩ := exists_nat_gt (max b (b / r))
+    have bound : b ≤ d n x := by
+      apply le_ciInf
+      intro y
+      unfold cone
+      rcases lt_or_ge (dist x y) r with close | far
+      · apply le_add_of_le_of_nonneg _ (by positivity)
+        rw [← EReal.coe_le_coe_iff,cast]
+        exact le_min (around ⟨mem_ball.mpr (by rwa [dist_comm]),y.property⟩).le
+          (EReal.coe_le_coe ((le_max_left _ _).trans large.le))
+      · apply le_add_of_nonneg_of_le (realNonneg n y)
+        have enough := (div_le_iff₀ hr).mp ((le_max_right _ _).trans large.le)
+        exact enough.trans (mul_le_mul_of_nonneg_left far (by positivity))
+    exact high.not_ge ((ENNReal.ofReal_le_ofReal bound).trans
+      (le_iSup (fun j => ENNReal.ofReal (d j x)) n))
+
+-- Express the upper bounded Lebesgue mean using a continuous
+-- majorant b and its nonnegative deficit b − f. Testing every real
+-- lower bound t for the integral of the deficit also handles an
+-- infinite deficit, when the extended mean is minus infinity.
+def circleSubmean (f : ℂ → EReal) (a : ℂ) (r : ℝ) : Prop :=
+  ∀ b : ℂ → ℝ, ContinuousOn b (sphere a r) → (∀ z ∈ sphere a r, f z ≤ ↑(b z)) →
+    ∀ t : ℝ, ENNReal.ofReal t ≤ ∫⁻ θ in Ioc 0 (2 * Real.pi),
+      (↑(b (circleMap a r θ)) - f (circleMap a r θ)).toENNReal →
+        f a ≤ ↑(Real.circleAverage b a r - t / (2 * Real.pi))
+
+lemma circleSubmean.majorant {f : ℂ → EReal} {a : ℂ} {r : ℝ} (h : circleSubmean f a r)
+    {b : ℂ → ℝ} (cont : ContinuousOn b (sphere a r)) (edge : ∀ z ∈ sphere a r, f z ≤ ↑(b z)) :
+    f a ≤ ↑(Real.circleAverage b a r) := by
+  simpa using h b cont edge 0 (by simp)
+
+private lemma boundaryMean {U : Set ℂ} {f : ℂ → EReal} (h : p078_l30 U f)
+    {a : ℂ} {r : ℝ} (radius : 0 < r) (subset : closedBall a r ⊆ U)
+    {b : ℂ → ℝ} (cont : ContinuousOn b (sphere a r)) (edge : ∀ z ∈ sphere a r, f z ≤ ↑(b z)) :
+    f a ≤ ↑(Real.circleAverage b a r) := by
+  obtain ⟨harmonic,continuous,trace⟩ := (exercise_2_4_6 radius cont).1
+  rw [closure_ball _ radius.ne'] at continuous
+  rw [frontier_ball _ radius.ne'] at trace
+  have centre : discPoisson a r b a = Real.circleAverage b a r := by
+    rw [Real.circleAverage_eq_circleAverage_zero_one]
+    simp only [discPoisson,p079_l43,sub_self,zero_div,norm_zero,zero_lt_one,if_true]
+    apply Real.circleAverage_congr_sphere
+    intro z hz
+    have norm : ‖z‖ = 1 := by simpa using hz
+    simp [poissonKernel,norm,add_comm]
+  rw [← centre]
+  exact h.2.2 a r radius subset _ continuous harmonic
+    (fun z hz => by rw [trace hz]; exact edge z hz) a (mem_ball_self radius)
+
+lemma subharmonicCircleSubmean {U : Set ℂ} {f : ℂ → EReal} (h : p078_l30 U f)
+    {a : ℂ} {r : ℝ} (radius : 0 < r) (subset : closedBall a r ⊆ U) :
+    circleSubmean f a r := by
+  intro b continuous edge t ht
+  by_cases infinite : f a = ⊥
+  · rw [infinite]
+    exact bot_le
+  have realCentre := EReal.coe_toReal (h.1 a (subset (mem_closedBall_self radius.le))) infinite
+  let D (z : ℂ) := (↑(b z) : EReal) - f z
+  have nonnegative (z) (hz : z ∈ sphere a r) : 0 ≤ D z :=
+    (EReal.le_sub_iff_add_le (.inr (EReal.coe_ne_bot _)) (.inr (EReal.coe_ne_top _))).mpr
+      (by rw [zero_add]; exact edge z hz)
+  have strict (z) (s : ℝ) : ↑s < D z ↔ f z < ↑(b z - s) := by
+    unfold D
+    rw [EReal.lt_sub_iff_add_lt (.inr (EReal.coe_ne_top _)) (.inr (EReal.coe_ne_bot _)),
+      EReal.coe_sub,EReal.lt_sub_iff_add_lt (.inl (EReal.coe_ne_bot _))
+        (.inl (EReal.coe_ne_top _)),add_comm]
+  have upper := h.2.1.mono (sphere_subset_closedBall.trans subset)
+  have lower (z) (hz : z ∈ sphere a r) (s : ℝ) (hs : ↑s < D z) :
+      ∀ᶠ y in 𝓝[sphere a r] z, ↑s < D y := by
+    obtain ⟨q,hq,below⟩ := EReal.exists_between_coe_real ((strict z s).mp hs)
+    have cont := (continuous.sub continuousOn_const : ContinuousOn (fun y => b y - s) _)
+    filter_upwards [upper z hz _ hq,(cont z hz).eventually
+      (lt_mem_nhds (EReal.coe_lt_coe_iff.mp below))] with y hy gt
+    exact (strict y s).mpr (hy.trans (EReal.coe_lt_coe_iff.mpr gt))
+  obtain ⟨d,cont,pos,mono,minor,limit⟩ := continuousMinorants
+    ⟨_,circleMap_mem_sphere a radius.le 0⟩ D nonnegative lower
+  -- The Poisson extensions of b − dₙ bound f at the center.
+  have major (n : ℕ) (z) (hz : z ∈ sphere a r) : f z ≤ ↑((b - d n) z) := by
+    have cmp := minor n z hz
+    unfold D at cmp
+    rw [EReal.le_sub_iff_add_le (.inr (EReal.coe_ne_bot _))
+      (.inr (EReal.coe_ne_top _))] at cmp
+    rw [Pi.sub_apply,EReal.coe_sub,EReal.le_sub_iff_add_le (.inl (EReal.coe_ne_bot _))
+      (.inl (EReal.coe_ne_top _)),add_comm]
+    exact cmp
+  let length := 2 * Real.pi
+  have tau : 0 < length := by unfold length; positivity
+  have estimate (n : ℕ) : (∫ θ in Ioc 0 length, d n (circleMap a r θ)) ≤
+      (Real.circleAverage b a r - (f a).toReal) * length := by
+    have cmp := boundaryMean h radius subset (continuous.sub (cont n).continuousOn) (major n)
+    rw [Real.circleAverage_sub (continuous.circleIntegrable radius.le)
+        ((cont n).continuousOn.circleIntegrable radius.le),← realCentre,EReal.coe_le_coe_iff] at cmp
+    have le : Real.circleAverage (d n) a r ≤ Real.circleAverage b a r - (f a).toReal := by
+      linarith
+    rw [Real.circleAverage_def,smul_eq_mul,intervalIntegral.integral_of_le tau.le] at le
+    exact (div_le_iff₀ tau).mp (by rwa [div_eq_inv_mul])
+  -- Monotone convergence recovers the full Lebesgue integral.
+  have bound : ENNReal.ofReal t ≤
+      ENNReal.ofReal ((Real.circleAverage b a r - (f a).toReal) * length) := by
+    let F (n : ℕ) (θ : ℝ) := ENNReal.ofReal (d n (circleMap a r θ))
+    have measurable (n) : Measurable (F n) :=
+      (cont n |>.comp (continuous_circleMap a r)).measurable.ennreal_ofReal
+    have increasing : Monotone F :=
+      fun _ _ le θ => ENNReal.ofReal_le_ofReal (mono le _)
+    have compare : ENNReal.ofReal t ≤ ∫⁻ θ in Ioc 0 length, ⨆ n, F n θ := by
+      simp_rw [F,limit _ (circleMap_mem_sphere a radius.le _)]
+      exact ht
+    rw [lintegral_iSup measurable increasing] at compare
+    apply compare.trans
+    apply iSup_le
+    intro n
+    have integral : IntegrableOn (fun θ => d n (circleMap a r θ)) (Ioc 0 length) :=
+      ((cont n).comp (continuous_circleMap a r)).integrableOn_Ioc
+    unfold F
+    rw [← ofReal_integral_eq_lintegral_ofReal integral (Eventually.of_forall fun θ => pos n _)]
+    exact ENNReal.ofReal_le_ofReal (estimate n)
+  have centre := boundaryMean h radius subset continuous edge
+  rw [← realCentre,EReal.coe_le_coe_iff] at centre ⊢
+  have result := (ENNReal.ofReal_le_ofReal_iff
+    (mul_nonneg (sub_nonneg.mpr centre) tau.le)).mp bound
+  exact le_sub_comm.mpr ((div_le_iff₀ tau).mpr result)
+
+open scoped ComplexConjugate
+
+-- A strict interior excess persists after a small quadratic
+-- perturbation. The comparison at its maximum uses just one small
+-- circle, which will also give the point-centered criterion on p. 82.
+lemma comparisonOfSmallSubmeans {U : Set ℂ} {f : ℂ → EReal}
+    (finite : ∀ z ∈ U, f z ≠ ⊤) (upper : UpperSemicontinuousOn f U)
+    (means : ∀ x ∈ U, ∃ R : ℝ, 0 < R ∧ ∀ ρ : ℝ, 0 < ρ → ρ < R → circleSubmean f x ρ) :
+    p078_l30 U f := by
+  refine ⟨finite,upper,?_⟩
+  intro a r _ subset H cont harmonic edge p hp
+  by_contra! excess
+  obtain ⟨b,hb,below⟩ := EReal.exists_between_coe_real excess
+  have gap := EReal.coe_lt_coe_iff.mp hb
+  let t := (b - H p) / (r^2 + 1)
+  have positive : 0 < t := div_pos (sub_pos.mpr gap) (by positivity)
+  let Q := fun z => t * ‖z-a‖^2 - H z
+  have continuous : ContinuousOn Q (closedBall a r) :=
+    (show ContinuousOn (fun z => t * ‖z-a‖^2) (closedBall a r) by fun_prop).sub cont
+  obtain ⟨x,hx,maximum⟩ := exercise_2_4_1 (isCompact_closedBall a r)
+    ⟨p,ball_subset_closedBall hp⟩ (usc_translate (upper.mono subset) continuous)
+  have large : ↑(t*r^2) < f x + ↑(Q x) := by
+    have strict : t * r^2 < b - H p := calc
+      _ < t * (r^2 + 1) := mul_lt_mul_of_pos_left (by linarith) positive
+      _ = b - H p := div_mul_cancel₀ _ (by positivity)
+    have bound : t * r^2 < b + Q p := by
+      unfold Q
+      linarith [mul_nonneg positive.le (sq_nonneg ‖p-a‖)]
+    exact (EReal.coe_lt_coe_iff.mpr bound).trans_le (by
+      rw [EReal.coe_add]
+      exact (add_le_add below.le le_rfl).trans (maximum (ball_subset_closedBall hp)))
+  have interior : x ∈ ball a r := by
+    rcases (mem_closedBall.mp hx).eq_or_lt with boundary | inside
+    · apply False.elim
+      apply large.not_ge
+      have bound := add_le_add (edge x (mem_sphere.mpr boundary)) (le_refl (↑(Q x) : EReal))
+      rw [← EReal.coe_add] at bound
+      apply bound.trans
+      apply EReal.coe_le_coe
+      unfold Q
+      rw [← dist_eq_norm,boundary]
+      exact le_of_eq (by ring)
+    · exact mem_ball.mpr inside
+  let value := (f x).toReal
+  have cast : (value : EReal) = f x :=
+    EReal.coe_toReal (finite x (subset hx))
+      (fun e => by rw [e,EReal.bot_add] at large; exact not_lt_bot large)
+  obtain ⟨R,posR,small⟩ := means x (subset hx)
+  obtain ⟨s,posS,around⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (isOpen_ball.mem_nhds interior)
+  let ρ := min (R / 2) s
+  have radius : 0 < ρ := lt_min (half_pos posR) posS
+  have disc : closedBall x ρ ⊆ ball a r := (closedBall_subset_closedBall (min_le_right _ _)).trans around
+  let affine := fun y : ℂ => value - H x - t * (ρ^2 + 2 * (conj (x-a) * (y-x)).re)
+  have realPart : HarmonicOnNhd (fun y => (conj (x-a) * (y-x)).re) univ :=
+    (Chapter00.p010_l16 isOpen_univ (show DifferentiableOn ℂ (fun y => conj (x-a) * (y-x))
+      univ by fun_prop)).1
+  have plane : HarmonicOnNhd affine univ :=
+    (harmonicOnNhd_const (value - H x)).sub (((harmonicOnNhd_const (ρ^2)).add
+      (realPart.const_smul (c := 2))).const_smul (c := t))
+  have major (y : ℂ) (hy : y ∈ sphere x ρ) : f y ≤ ↑((H + affine) y) := by
+    have bound : f y + ↑(Q y) ≤ f x + ↑(Q x) :=
+      maximum (ball_subset_closedBall (disc (sphere_subset_closedBall hy)))
+    rw [← cast,← EReal.coe_add,← EReal.le_sub_iff_add_le (.inl (EReal.coe_ne_bot _))
+      (.inl (EReal.coe_ne_top _)),← EReal.coe_sub] at bound
+    have identity : value + Q x - Q y = (H + affine) y := by
+      rw [Pi.add_apply]
+      unfold Q affine
+      rw [← mem_sphere.mp hy,dist_eq_norm,← normSq_eq_norm_sq,
+        ← normSq_eq_norm_sq,← normSq_eq_norm_sq]
+      simp only [normSq_apply,sub_re,sub_im,mul_re,conj_re,conj_im]
+      ring
+    rwa [identity] at bound
+  have test := small ρ radius ((min_le_left _ _).trans_lt (half_lt_self posR))
+  have comparison := harmonic.add (plane.mono (subset_univ _))
+  have result := test.majorant
+    (comparison.continuousOn.mono (sphere_subset_closedBall.trans disc)) major
+  rw [← proposition_2_4_3_i_forward comparison radius disc,← cast,EReal.coe_le_coe_iff] at result
+  simp only [Pi.add_apply,affine,sub_self,mul_zero,zero_re,add_zero] at result
+  linarith [mul_pos positive (sq_pos_of_pos radius)]
+
+theorem proposition_2_4_3_ii {U : Set ℂ} {f : ℂ → EReal} (opened : IsOpen U)
+    (finite : ∀ z ∈ U, f z ≠ ⊤) (upper : UpperSemicontinuousOn f U) :
+    p078_l30 U f ↔ ∀ a r, 0 < r → closedBall a r ⊆ U → circleSubmean f a r := by
+  refine ⟨fun h _ _ => subharmonicCircleSubmean h,?_⟩
+  intro means
+  apply comparisonOfSmallSubmeans finite upper
+  intro a ha
+  obtain ⟨R,positive,subset⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (opened.mem_nhds ha)
+  exact ⟨R,positive,fun r hr smaller =>
+    means a r hr ((closedBall_subset_closedBall smaller.le).trans subset)⟩
+abbrev SubharmonicIffCircleSubmean := @proposition_2_4_3_ii
+
+end ExtendedMeans
+
 theorem exercise_2_4_13 {a : ℂ} {r ε : ℝ} {u : ℂ → ℝ}
     (hr : 0 < r) (he : 0 < ε) (hu : HarmonicOnNhd u (ball a r))
     (c : ContinuousOn u (closedBall a r)) :

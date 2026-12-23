@@ -191,6 +191,14 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   against continuous data harmonic in its interior. `Plurisubharmonic`
   uses the full preimage of the set on each parametrized complex line.
   The log modulus at zero is `⊥`, not the totalized real logarithm.
+- In Proposition 2.4.3(ii), `circleSubmean` uses any continuous boundary
+  majorant b. Such a majorant exists by upper semicontinuity and
+  compactness. Subtracting the integral of the nonnegative deficit b − f
+  from the integral of b gives the extended Lebesgue integral of f.
+  The inequality tests every real lower bound t for the integral of
+  b − f, subtracting t/(2π) from the average of b. If that integral is
+  finite, taking t equal to its value gives the ordinary inequality.
+  If it is infinite, the tests force the center value to be minus infinity.
 - Exercise 2.4.16 indexes the sequence from zero and sums in `EReal`.
   The proof establishes `HasSum` over finite subsets before using
   `tsum`, so the value at a point of divergence to minus infinity is
