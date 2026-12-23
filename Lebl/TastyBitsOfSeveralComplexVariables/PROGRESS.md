@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The pinned toolchain compiled all 235 modules and the book aggregate
 with `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 313 source records
+[issue register](coverage/issues.json) tracks the 312 source records
 that remain open.
 
 ## Source inventory
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 258 | 16 | 100 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 259 | 16 | 99 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1612** | **101** | **313** |
+| **Total** | **371 of 371 exercise headings** | **1613** | **101** | **312** |
 
 ## Chapter00
 
@@ -137,6 +137,12 @@ The supplied proof of [Exercise 2.3.22](Chapter02/Levi.lean) (p. 78,
 a local defining function. Its differential stays nonzero near the regular
 point. The complex second derivative changes sign when both arguments
 are multiplied by i, so the Levi form vanishes there.
+
+The supplied proof of the [interval comparison criterion](Chapter02/Comparison.lean)
+in §2.4 (p. 78, `p078_l36`) derives the affine form of a harmonic function
+from its zero second derivative. Comparison with affine upper bounds at the
+endpoints still allows the value −∞. For finite functions, testing the chord
+through the two endpoints gives the equivalence with ordinary convexity.
 
 **Open:** The affine quadratic normal form, Levi invariance under nonlinear coordinate changes, the disc
 Dirichlet and submean criteria, smoothing, Radó's planar theorem and the

@@ -51,7 +51,6 @@
     {"id":"p077_l41","pdf":[77,77],"lines":[40,41],"issue":"The singular zero set requires a separate argument instead of an implicit parametrization."},
     {"id":"exercise_2_3_23","pdf":[78,78],"lines":[12,13],"issue":"Missing local complex leaves or a substitute tangency argument for a smooth, not necessarily analytic, hypersurface."},
     {"id":"exercise_2_3_24","pdf":[78,78],"lines":[14,16],"issue":"False in complex dimension one: the nonempty unit disc has zero complex tangent spaces. Empty opens also require exclusion. A farthest-point proof needs nonemptiness and dimension at least two."},
-    {"id":"p078_l36","pdf":[78,78],"lines":[36,47],"issue":"The affine representation of a zero second derivative and translation between interval and ball comparison are missing."},
     {"id":"theorem_2_4_2","pdf":[79,79],"lines":[42,51],"issue":"Missing harmonicity after integration and the uniform boundary estimates for arbitrary continuous data; the reproducing formula presupposes an interior solution."},
     {"id":"exercise_2_4_5_a","pdf":[80,80],"lines":[39,41],"issue":"Need a uniform interior differentiation argument or a holomorphic parameter integral for the complex kernel."},
     {"id":"exercise_2_4_5_b","pdf":[80,80],"lines":[42,43],"issue":"The normalized estimates have not been integrated against the translated modulus of continuity, uniformly over the base angle."},

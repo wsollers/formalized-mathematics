@@ -2,6 +2,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Levi
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter01.RiemannMapping
 import Mathlib.Analysis.Complex.Harmonic.MeanValue
 import Mathlib.Analysis.Complex.Harmonic.Poisson
+import Mathlib.Analysis.Convex.Continuous
 import Mathlib.Topology.Semicontinuity.Basic
 import Mathlib.Topology.Instances.EReal.Lemmas
 import Mathlib.Order.CompleteLattice.Finset
@@ -79,6 +80,129 @@ theorem proposition_2_4_7_finite {ι : Type*} [Finite ι] (u : ι → X → ERea
 abbrev FiniteUpperEnvelope := @proposition_2_4_7_finite
 
 end Comparison
+
+section RealIntervals
+
+variable {U : Set ℝ}
+
+-- In one dimension the Laplacian is the second derivative. Applying
+-- the mean value theorem twice determines the slope and then the intercept.
+lemma intervalHarmonicIffAffine (opened : IsOpen U) (interval : Convex ℝ U)
+    (g : ℝ → ℝ) :
+    definition_2_4_1 U g ↔ ∃ m c : ℝ, EqOn g (fun x => m*x + c) U := by
+  constructor
+  · intro harmonic
+    have smooth (x : ℝ) (hx : x ∈ U) : ContDiffAt ℝ 1 (deriv g) x :=
+      (harmonic x hx).1.derivWithin (by norm_num)
+    have zero : EqOn (deriv (deriv g)) 0 U := by
+      intro x hx
+      simpa [iteratedDeriv_succ] using (harmonic x hx).2.self_of_nhds
+    obtain ⟨m,slope⟩ := opened.exists_is_const_of_deriv_eq_zero interval.isPreconnected
+      (fun x hx => (smooth x hx).differentiableAt_one.differentiableWithinAt) zero
+    refine ⟨m,opened.exists_eq_add_of_deriv_eq (g := fun x => m*x) interval.isPreconnected
+      (fun x hx => ((harmonic x hx).1.differentiableAt (by norm_num)).differentiableWithinAt)
+      (by fun_prop) ?_⟩
+    intro x hx
+    simp [slope x hx]
+  · rintro ⟨m,c,equal⟩ x hx
+    have localEq : g =ᶠ[𝓝 x] fun t => m*t + c :=
+      (show ∀ᶠ t in 𝓝 x, t ∈ U from opened.mem_nhds hx).mono fun _ ht => equal ht
+    apply (harmonicAt_congr_nhds localEq).mpr
+    refine ⟨by fun_prop,?_⟩
+    exact Eventually.of_forall fun t => by simp [iteratedDeriv_succ]
+
+-- The affine comparison test still makes sense at an endpoint
+-- where the given upper semicontinuous function is minus infinity.
+def intervalComparison (U : Set ℝ) (f : ℝ → EReal) : Prop :=
+  ∀ a b : ℝ, a < b → Icc a b ⊆ U → ∀ m c : ℝ,
+    f a ≤ ↑(m*a+c) → f b ≤ ↑(m*b+c) → ∀ x ∈ Ioo a b, f x ≤ ↑(m*x+c)
+
+lemma subharmonicIffIntervalComparison (f : ℝ → EReal) :
+    p078_l30 U f ↔ (∀ x ∈ U, f x ≠ ⊤) ∧ UpperSemicontinuousOn f U ∧
+      intervalComparison U f := by
+  constructor
+  · rintro ⟨finite,upper,compare⟩
+    refine ⟨finite,upper,?_⟩
+    intro a b ordered subset m c left right x hx
+    let center := (a+b)/2
+    let radius := (b-a)/2
+    have positive : 0 < radius := by unfold radius; linarith
+    have lo : center - radius = a := by unfold center radius; ring
+    have hi : center + radius = b := by unfold center radius; ring
+    have harmonic : HarmonicOnNhd (fun t => m*t+c) (ball center radius) :=
+      (intervalHarmonicIffAffine isOpen_ball (convex_ball _ _) _).mpr ⟨m,c,fun _ _ => rfl⟩
+    refine compare center radius positive ?_ (fun t => m*t+c) (by fun_prop) harmonic ?_ x ?_
+    · rwa [Real.closedBall_eq_Icc,lo,hi]
+    · rw [Real.sphere_eq_pair center positive.le,lo,hi]
+      simpa using And.intro left right
+    · rwa [Real.ball_eq_Ioo,lo,hi]
+  · rintro ⟨finite,upper,compare⟩
+    refine ⟨finite,upper,?_⟩
+    intro a r positive subset g continuous harmonic boundary x hx
+    obtain ⟨m,c,affine⟩ :=
+      (intervalHarmonicIffAffine isOpen_ball (convex_ball a r) g).mp harmonic
+    have endpoints : EqOn g (fun t => m*t+c) (closedBall a r) :=
+      affine.of_subset_closure continuous (by fun_prop) ball_subset_closedBall
+        (by rw [closure_ball a positive.ne'])
+    have bounds (t : ℝ) (ht : t ∈ sphere a r) : f t ≤ ↑(m*t+c) := by
+      have atEndpoint : g t = m*t+c := endpoints (sphere_subset_closedBall ht)
+      rw [← atEndpoint]
+      exact boundary t ht
+    rw [Real.sphere_eq_pair a positive.le] at bounds
+    rw [Real.closedBall_eq_Icc] at subset
+    rw [affine hx]
+    rw [Real.ball_eq_Ioo] at hx
+    exact compare (a-r) (a+r) (by linarith) subset m c (bounds _ (by simp))
+      (bounds _ (by simp)) x hx
+
+private lemma affineCombination {a b : ℝ} (weights : a+b = 1) (m c x y : ℝ) :
+    m*(a • x + b • y)+c = a • (m*x+c) + b • (m*y+c) := by
+  simp only [smul_eq_mul]
+  linear_combination -c * weights
+
+-- Supplied proof of the interval criterion on p. 78. For finite
+-- endpoint values we can choose the unique chord through both points.
+theorem p078_l36 (opened : IsOpen U) (interval : Convex ℝ U) (f : ℝ → ℝ) :
+    (definition_2_4_1 U f ↔ ∃ m c : ℝ, EqOn f (fun x => m*x+c) U) ∧
+    (p078_l30 U (fun x => ↑(f x)) ↔ ConvexOn ℝ U f) := by
+  refine ⟨intervalHarmonicIffAffine opened interval f,?_⟩
+  rw [subharmonicIffIntervalComparison]
+  constructor
+  · rintro ⟨_,_,compare⟩
+    refine convexOn_iff_pairwise_pos.mpr ⟨interval,?_⟩
+    intro x hx y hy distinct a b ha hb weights
+    let m := (f y - f x)/(y-x)
+    let c := f x - m*x
+    have slope : m*(y-x) = f y - f x := div_mul_cancel₀ _ (sub_ne_zero.mpr distinct.symm)
+    have left : f x = m*x+c := by unfold c; ring
+    have right : f y = m*y+c := by unfold c; linarith
+    have between : a • x + b • y ∈ openSegment ℝ x y := ⟨a,b,ha,hb,weights,rfl⟩
+    have bound : (f (a • x + b • y) : EReal) ≤ ↑(m*(a • x + b • y)+c) := by
+      rcases distinct.lt_or_gt with ordered | ordered
+      · rw [openSegment_eq_Ioo ordered] at between
+        exact compare x y ordered (interval.ordConnected.out hx hy) m c
+          (EReal.coe_le_coe left.le) (EReal.coe_le_coe right.le) _ between
+      · rw [openSegment_symm,openSegment_eq_Ioo ordered] at between
+        exact compare y x ordered (interval.ordConnected.out hy hx) m c
+          (EReal.coe_le_coe right.le) (EReal.coe_le_coe left.le) _ between
+    rw [affineCombination weights,← left,← right] at bound
+    exact EReal.coe_le_coe_iff.mp bound
+  · intro convex
+    refine ⟨fun _ _ => EReal.coe_ne_top _,
+      (continuous_coe_real_ereal.comp_continuousOn (convex.continuousOn opened)).upperSemicontinuousOn,
+      ?_⟩
+    intro x y ordered subset m c left right z hz
+    have between : z ∈ openSegment ℝ x y := by rwa [openSegment_eq_Ioo ordered]
+    obtain ⟨a,b,ha,hb,weights,rfl⟩ := between
+    rw [affineCombination weights]
+    apply EReal.coe_le_coe
+    refine (convex.2 (subset (left_mem_Icc.mpr ordered.le)) (subset (right_mem_Icc.mpr ordered.le))
+      ha.le hb.le weights).trans ?_
+    exact add_le_add (smul_le_smul_of_nonneg_left (EReal.coe_le_coe_iff.mp left) ha.le)
+      (smul_le_smul_of_nonneg_left (EReal.coe_le_coe_iff.mp right) hb.le)
+abbrev IntervalHarmonicAndSubharmonic := @p078_l36
+
+end RealIntervals
 
 section Plane
 variable {U : Set ℂ} {u v : ℂ → ℝ} {a : ℂ} {r : ℝ}
