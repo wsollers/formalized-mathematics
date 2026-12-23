@@ -126,15 +126,7 @@ theorem singularHessian_iff {d : Point k → ℝ} (smooth : ContDiffAt ℝ 2 d x
       ∃ v : Point k, v ≠ 0 ∧ ∀ w, fderiv ℝ (fderiv ℝ d) x v w = 0 := by
   let H := fderiv ℝ (fderiv ℝ d) x
   let M := p515_l51 d x
-  have second := (smooth.fderiv_right (m := 1) (by norm_num)).differentiableAt one_ne_zero
-  have entry (i j) : M i j = H (p447_l32 i) (p447_l32 j) := by
-    have partialEq : partialAt d j =ᶠ[𝓝 x] fun y => fderiv ℝ d y (p447_l32 j) := by
-      filter_upwards [smooth.eventually (by simp)] with y hy
-      exact ((hy.differentiableAt (by norm_num)).hasFDerivAt.hasLineDerivAt _).lineDeriv
-    have derivative := second.hasFDerivAt.clm_apply (hasFDerivAt_const (p447_l32 j) x)
-    have value := (partialEq.lineDeriv_eq (𝕜 := ℝ) (v := p447_l32 i)).trans
-      (derivative.hasLineDerivAt _).lineDeriv
-    simpa [M, p515_l51, p477_l45, partialAt, definition_8_2_2, H] using value
+  have entry (i j) : M i j = H (p447_l32 i) (p447_l32 j) := cartesianHessianEntry smooth i j
   let read := EuclideanSpace.equiv (Fin k) ℝ
   have row (v : Point k) (j) : Matrix.vecMul (read v) M j = H v (p447_l32 j) := by
     calc

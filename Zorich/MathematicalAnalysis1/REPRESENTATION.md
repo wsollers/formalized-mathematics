@@ -599,6 +599,19 @@ proof, rows can be sampled at distinct intermediate points; a compact
 subbox bounds the inverse products before continuity of the branch is
 known. Inverse charts state both inverse identities and regularity in
 both directions. Rank means the dimension of the derivative range.
+
+For §8.5 Exercise 2(g) (printed p. 495, PDF 515:104–122), the graph
+is C² on its open coordinate domain. `minimizesGraphArea` uses the
+consequence of area minimality needed locally. Every smooth vertical
+variation of compact support has an area minimum at parameter zero.
+Only the integral over its support changes. The area density is
+√(1 + fₓ² + fᵧ²), and compactness bounds the derivative in the
+parameter uniformly on a closed interval. The supplied proof applies
+integration by parts to each flux component and the fundamental lemma
+to their divergence. Continuity turns almost everywhere vanishing into
+pointwise vanishing. `cartesianHessianEntry` identifies the mixed
+partials both here and for the distance calculation in §8.7.
+
 For §8.6.2 Theorem 2 (printed pp. 503–507, PDF 523:14–527:17),
 `ConstantRankNormalForm` uses product coordinates with a first block of
 length k. The supplied selection argument chooses original output rows

@@ -22,15 +22,15 @@ pages 328 and 344.
 | Author and progress notes | Written | Reused | Open | Main issue |
 |---|---:|---:|---:|---|
 | [Tao][tao] | 2,701 | 83 | 55 | One converse still lacks a proof from the stated assumption. |
-| [Zorich][zorich] | 3,337 | 216 | 253 | Most missing arguments are in differential calculus. Some applications lack model assumptions. |
+| [Zorich][zorich] | 3,338 | 216 | 252 | Most missing arguments are in differential calculus. Some applications lack model assumptions. |
 | [Bridger][bridger] | 2,684 | 216 | 202 | Fourier convergence and the distinction between classical existence and constructive data. |
 | [Bartle and Sherbert][bartle] | 3,593 | 116 | 102 | Disputed readings and two scan defects; no separate missing proof identified. |
-| **Total** | **12,315** | **631** | **612** | **13,558 source records** |
+| **Total** | **12,316** | **631** | **611** | **13,558 source records** |
 
 An open record means the **original reading** has not been established.
 It may be false, ambiguous, missing a hypothesis, or genuinely unproved.
 A counterexample to one proof step need not refute the theorem. A correction
-can solve a different problem. Do not count the 612 records as missing proofs
+can solve a different problem. Do not count the 611 records as missing proofs
 or as errors by the authors.
 
 ## Tao — isolate the assumption in Exercise 8.4.3
@@ -58,9 +58,9 @@ cannot be justified in that base, leave the converse open.
 
 [Chapter and appendix notes][zorich] · [Issue records][zorich-issues] · [Source IDs and files][zorich-manifest]
 
-Of 253 open records, 217 have both an obstruction and a correction, five
+Of 252 open records, 217 have both an obstruction and a correction, five
 have only an obstruction, and one has only a correction. The remaining
-30 records include proofs, missing assumptions and interpretation questions.
+29 records include proofs, missing assumptions and interpretation questions.
 
 The [Taylor proofs][taylor] recover coefficients on a punctured domain
 and establish the one-sided vanishing estimate and Peano theorem.
@@ -70,6 +70,9 @@ and establish the one-sided vanishing estimate and Peano theorem.
 For [linear systems](Zorich/MathematicalAnalysis1/Chapter08/Surfaces.lean)
 in §8.7 Example 3 (`p539_l43`), the new proof selects free coordinates
 on the kernel and appends the equations to form an invertible chart.
+For [minimal graphs](Zorich/MathematicalAnalysis1/Chapter08/Legendre.lean)
+(`p515_l104`), the first variation and integration by parts give the
+equation used in the Legendre transform problem.
 For the [rank theorem][rank] (`theorem_8_6_2`), the same coordinate
 selection on the derivative range and kernel gives the source chart.
 On a product ball the remaining outputs depend only on the first k
@@ -133,7 +136,7 @@ components, the limiting logarithm and the empty-domain case.
 |---|---:|---|
 | Chapter 5, §§5.4–5.6 | 5 | Complete the sign and curvature charts and examine endpoint hypotheses for biconjugacy. For motion problems distinguish bounded elliptic trajectories from unrestricted inverse-square motion. |
 | Chapter 5, §5.7 and Chapter 6 | 12 | Complete the partial fractions, coefficient system and substitutions on intervals excluding poles. For `p390_l48` and `p403_l43`, define the class of elementary primitives and prove a differential-algebraic obstruction. A series expansion or a special elliptic parameter does not prove non-elementarity. |
-| Chapter 8 | 4 | Address the remaining Morse pivots and the minimal-surface variation. Separate the two modeling questions on PDF 470: overflow needs rim height; settling needs a particle and boundary-flow model. |
+| Chapter 8 | 3 | Complete the successive pivots in Morse’s lemma. Separate the two modeling questions on PDF 470: overflow needs rim height; settling needs a particle and boundary-flow model. |
 | Chapters 1–3 | 9 | Specify the base axioms and models for independence and the construction of the reals. Handle the generic polynomial and Gelfond–Schneider claims separately. One prime-counting asymptotic proof can serve `p157_l45` and `example_3_2_36`; divergence alone cannot. |
 
 The [circle construction proof](Zorich/MathematicalAnalysis1/Chapter02/Constructions.lean)
