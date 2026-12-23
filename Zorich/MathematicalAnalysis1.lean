@@ -94,6 +94,7 @@ import Zorich.MathematicalAnalysis1.Chapter05.Extrema
 import Zorich.MathematicalAnalysis1.Chapter05.Convexity
 import Zorich.MathematicalAnalysis1.Chapter05.Sketches
 import Zorich.MathematicalAnalysis1.Chapter05.StudyProblems
+import Zorich.MathematicalAnalysis1.Chapter05.GraphCharts
 import Zorich.MathematicalAnalysis1.Chapter05.Curvature
 import Zorich.MathematicalAnalysis1.Chapter05.ComplexPlane
 import Zorich.MathematicalAnalysis1.Chapter05.ComplexSeries

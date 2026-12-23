@@ -412,7 +412,7 @@ theorem exercise_5_4_4_c (x : ℝ) :
   convert! (hasDerivAt_id' x).mul (((hasDerivAt_id' x).add_const 3).pow 2) using 1
   norm_num; ring
 
--- 281:29-36 open claim p281_l29 | Complete the periodic sign and curvature charts in 4(a,b), and classify both vertical tangencies, turning points and additive asymptote of the real cubic root in 4(c).
+-- The full studies in 4(a–c) continue in Chapter05.GraphCharts.
 -- 281:37-40 exercise PolarAngleMaximum | Nonnegative radius gives an angle in [0,1/2], with equality at radius one.
 theorem exercise_5_4_4_d (h : 0 ≤ x) :
     x/(x^2+1) ∈ Icc (0:ℝ) (1/2) ∧ (x/(x^2+1) = 1/2 ↔ x = 1) := by

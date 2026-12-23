@@ -388,6 +388,30 @@ The tests after Definition 3 (`p267_l07`, printed p. 246, PDF 267:7–15)
 use weak signs for that same weak definition. Necessity needs the second
 derivative only at the join. Sufficiency assumes twice differentiability
 on a neighborhood, but imposes no sign at the join.
+For §5.4 Exercise 4(a–c) (printed p. 260, PDF 281:29–36),
+`p281_l29` constructs the periodic graphs as unions of parametrized
+arcs. The parameter u is the angle from the center of a period.
+The first graph uses x = 2k + u/π − 1/4 with |u| < π/2. The plotted
+height tends to −π/2 at the omitted endpoints. Put t = −log(cos u).
+The second derivative has the sign opposite to
+F(t) = t² + log² 2 − 2t + 2t exp(−2t). Its derivative has the sign
+of G(t) = (t − 1) exp(2t) + 1 − 2t. Strict convexity shows that G
+has just one positive zero. The signs of F at 0, 1 and 2 then locate
+its two roots. The inverse parameter u = arccos(exp(−t)) gives their
+positions on the right half. Reflection gives the left half.
+The second graph uses x = π/2 + u + 2πk with |u| ≤ π/3. Its height
+is zero at the endpoints and π/3 at the center. Its slope decreases
+from positive infinity to negative infinity.
+
+In part (c), `realCubeRoot` subtracts the cube roots of the positive
+and negative parts. Cubing is strictly increasing, so the sign changes
+of the derivative of the radicand determine the turning points.
+The secants at −3 have cubes x/(x+3), while those at 0 have cubes
+(x+3)²/x². The first point is a cusp and the second a crossing.
+For the additive asymptote, the quotient R of the height by x tends
+to 1 at either end. The difference from x equals
+(6 + 9/x)/(R² + R + 1), which tends to 2.
+
 For §5.4 Exercise 8(b) (printed p. 261, PDF 282:42–51), the finite
 domain accompanies each transform. On [0,1], raising the value of the
 zero function at zero to one leaves its transform equal to max(0,t)
