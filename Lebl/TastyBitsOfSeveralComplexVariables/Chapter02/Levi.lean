@@ -1,6 +1,9 @@
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter01.Forms
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Curvature
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import Mathlib.Analysis.Matrix.Spectrum
+import Mathlib.Data.Real.Sign
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Basis.Prod
 import Mathlib.LinearAlgebra.Matrix.Hermitian
 import Mathlib.LinearAlgebra.Matrix.Symmetric
@@ -1003,5 +1006,76 @@ theorem p074_l20 {A B C : Coefficients}
 abbrev HolomorphicQuadraticShear := @p074_l20
 
 end QuadraticCoefficients
+
+section HermitianNormalization
+
+open Matrix
+variable {n : ℕ}
+local notation "Coefficients" => Matrix (Fin n) (Fin n) ℂ
+
+-- Keep the null directions. Every other eigenvector gets a positive scale
+-- whose square divides its eigenvalue by its absolute value.
+private def eigenScale (x : ℝ) := if x = 0 then 1 else (Real.sqrt |x|)⁻¹
+
+private lemma eigenScale_ne_zero (x : ℝ) : eigenScale x ≠ 0 := by
+  unfold eigenScale
+  split
+  · exact one_ne_zero
+  · exact inv_ne_zero (Real.sqrt_pos.2 (abs_pos.mpr ‹x ≠ 0›)).ne'
+
+private lemma scaledSign (x : ℝ) : eigenScale x * x * eigenScale x = Real.sign x := by
+  by_cases zero : x = 0
+  · simp [zero]
+  have root := (Real.sqrt_pos.2 (abs_pos.mpr zero)).ne'
+  rw [eigenScale, if_neg zero]
+  field_simp
+  rw [Real.sq_sqrt (abs_nonneg x)]
+  rcases lt_or_gt_of_ne zero with neg | pos
+  · simp [Real.sign_of_neg neg, abs_of_neg neg]
+  · simp [Real.sign_of_pos pos, abs_of_pos pos]
+
+-- Label the diagonal entries with the same indices as the eigenvalues,
+-- so repeated eigenvalues are counted with their multiplicities.
+theorem p074_l52 {A : Coefficients} (h : A.IsHermitian) :
+    ∃ (T : Coefficients) (s : Fin n → ℝ), IsUnit T ∧
+      (∀ i, s i = -1 ∨ s i = 0 ∨ s i = 1) ∧
+      (∀ i, (s i = -1 ↔ h.eigenvalues i < 0) ∧ (s i = 0 ↔ h.eigenvalues i = 0) ∧
+        (s i = 1 ↔ 0 < h.eigenvalues i)) ∧
+      Tᴴ * A * T = diagonal (fun i => (s i : ℂ)) ∧
+      Tᴴ * (-A) * T = diagonal (fun i => -(s i : ℂ)) ∧
+      ∀ z : Space n, star (T *ᵥ z) ⬝ᵥ A *ᵥ (T *ᵥ z) =
+        star z ⬝ᵥ (diagonal (fun i => (s i : ℂ))) *ᵥ z := by
+  let U : Coefficients := h.eigenvectorUnitary
+  let D : Coefficients := diagonal (fun i => (eigenScale (h.eigenvalues i) : ℂ))
+  let s := fun i => Real.sign (h.eigenvalues i)
+  have eigenbasis : Uᴴ * A * U = diagonal (fun i => (h.eigenvalues i : ℂ)) := by
+    have e := h.conjStarAlgAut_star_eigenvectorUnitary
+    rw [Unitary.conjStarAlgAut_star_apply] at e
+    exact e
+  have invertibleU : IsUnit U := Unitary.isUnit_coe
+  have invertibleD : IsUnit D := by
+    rw [isUnit_iff_isUnit_det, isUnit_iff_ne_zero, det_diagonal]
+    exact Finset.prod_ne_zero_iff.mpr fun i _ => Complex.ofReal_ne_zero.mpr (eigenScale_ne_zero _)
+  have normalized : (U * D)ᴴ * A * (U * D) = diagonal (fun i => (s i : ℂ)) := by
+    have self : Dᴴ = D := by simp [D]
+    rw [conjTranspose_mul, self, ← Matrix.mul_assoc, Matrix.mul_assoc D,
+      Matrix.mul_assoc D, eigenbasis]
+    unfold D
+    rw [diagonal_mul_diagonal, diagonal_mul_diagonal]
+    simp only [← Complex.ofReal_mul, scaledSign, s]
+  refine ⟨U * D,s,invertibleU.mul invertibleD,fun i => Real.sign_apply_eq _,?_,
+    normalized,?_,?_⟩
+  · intro i
+    rcases lt_trichotomy (h.eigenvalues i) 0 with neg | zero | pos
+    · norm_num [s,Real.sign_of_neg neg,neg,neg.ne,neg.not_gt]
+    · simp [s,zero]
+    · norm_num [s,Real.sign_of_pos pos,pos,pos.ne',pos.not_gt]
+  · rw [Matrix.mul_neg, Matrix.neg_mul, normalized, ← diagonal_neg]
+  · intro z
+    rw [star_mulVec, ← dotProduct_mulVec, mulVec_mulVec, mulVec_mulVec, normalized]
+
+abbrev SignedHermitianCongruence := @p074_l52
+
+end HermitianNormalization
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02

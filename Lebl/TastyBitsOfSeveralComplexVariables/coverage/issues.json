@@ -31,7 +31,6 @@
     {"id":"p072_l44","pdf":[72,72],"lines":[44,46],"issue":"No local biholomorphic invariant obstructing that elimination is constructed."},
     {"id":"lemma_2_3_9","pdf":[73,73],"lines":[3,16],"issue":"Missing the jet substitutions, implicit graph step and Hermitian signature normalization."},
     {"id":"p073_l19","pdf":[73,74],"lines":[19,8],"issue":"No verification of the implicit graph jets after the mixed and square correction."},
-    {"id":"p074_l52","pdf":[74,74],"lines":[46,59],"issue":"No formal congruence basis with inertia counts."},
     {"id":"lemma_2_3_10","pdf":[75,75],"lines":[7,11],"issue":"Need a remaining real square in the normalized tangent graph and a proof of strong curvature after the change."},
     {"id":"exercise_2_3_15","pdf":[75,75],"lines":[12,13],"issue":"The normalization leaving a positive last real square is not established."},
     {"id":"exercise_2_3_16","pdf":[75,75],"lines":[14,15],"issue":"Both the normal form and invariance needed for the two implications remain open."},

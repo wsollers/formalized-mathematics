@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The pinned toolchain compiled all 235 modules and the book aggregate
 with `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 270 source records
+[issue register](coverage/issues.json) tracks the 269 source records
 that remain open.
 
 ## Source inventory
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 300 | 17 | 57 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 301 | 17 | 56 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1654** | **102** | **270** |
+| **Total** | **371 of 371 exercise headings** | **1655** | **102** | **269** |
 
 ## Chapter00
 
@@ -146,6 +146,14 @@ Its imaginary displacement cancels the two pure blocks. The real
 displacement changes the argument of the remainder. Differentiating
 the composition twice proves that the remainder still vanishes
 through order two.
+
+The [Hermitian normalization](Chapter02/Levi.lean) on p. 74
+(`p074_l52`) realizes the sign form in Sylvester’s law explicitly.
+Rescale each nonzero eigendirection by the inverse square root of
+the absolute eigenvalue and keep the kernel fixed. Indexing by the
+original eigenvalues retains multiplicities, and reversing the normal
+negates the diagonal. This calculation is independent of the specific
+Hessian change of basis on p. 67.
 
 The supplied proof of [Exercise 2.3.17(a)](Chapter02/BoundaryExamples.lean)
 (p. 77, `exercise_2_3_17_a`) projects onto the real quartic graph
