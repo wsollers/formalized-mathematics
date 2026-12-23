@@ -46,9 +46,10 @@ private lemma wordNonzero (t : List V) (ht : t.Nodup) : word t ≠ 0 := by
 
 private lemma oversized {t : List V} {z : Alternating V}
     (hz : z ∈ block (fun s => s ⊆ letters t) (t.length+1)) : z = 0 := by
-  change LinearMap.id z ∈ (⊥ : Submodule ℤ (Alternating V))
-  apply viaWords hz LinearMap.id
+  change z ∈ (⊥ : Submodule ℤ (Alternating V))
+  refine viaWords hz (LinearMap.id : Op V V) ?_
   intro u hu hs
+  change word u = 0
   apply p160_l02
   intro nd
   have sub : u.toFinset ⊆ t.toFinset := by
@@ -176,10 +177,11 @@ lemma simplexFixed (V : Type) [Fintype V] [Nonempty V]
     · subst t
       rw [List.length_nil,b.empty]
       exact inBlock rfl (show letters ([] : List V) ⊆ letters [] from Subset.rfl)
-    change push c (a.m t.length (word t)) ∈ _
-    apply viaWords (ha t e ht)
+    let coloring : (K.iter n).V → K.V := c
+    change push coloring (a.m t.length (word t)) ∈ _
+    refine viaWords (ha t e ht) (push coloring) ?_
     rintro u hu ⟨x,hx,hs⟩
-    rw [pushWord]
+    rw [pushWord coloring u]
     apply inBlock (by simpa using hu)
     rw [Frame.lettersMap]
     exact image_subset_iff.mpr fun v hv => hs (good x v (hx hv))
@@ -196,12 +198,12 @@ lemma simplexFixed (V : Type) [Fintype V] [Nonempty V]
       ⟨fun _ => (Fintype.card V : ℝ)⁻¹,fun _ => (inv_pos.mpr hp).le,
         by simp [nsmul_eq_mul,mul_inv_cancel₀ hp.ne']⟩
     exact ⟨x,fun v _ => (K.mem_active x v).mpr (inv_pos.mpr hp)⟩
-  apply wordNonzero t (by simp [t])
-  rw [← rigid b carried t fit]
+  apply wordNonzero t (Finset.nodup_toList (Finset.univ : Finset V))
+  refine (rigid b carried t fit).symm.trans ?_
   change push c (a.m t.length (word t)) ∈ (⊥ : Submodule ℤ (Alternating V))
-  apply viaWords (ha t ne fit)
+  refine viaWords (ha t ne fit) (push c) ?_
   rintro u hu ⟨x,hx,_⟩
-  rw [pushWord]
+  rw [pushWord c u]
   apply p160_l02
   intro nd
   have all : (u.map c).toFinset = Finset.univ :=
