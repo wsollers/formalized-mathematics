@@ -17,9 +17,9 @@ def selected : Set (Ultrafilter Index) :=
   range fun sequence : ℕ → Index => tailFilter.map sequence
 
 theorem principalSelected (a : Index) : (pure a : Ultrafilter Index) ∈ selected := by
-  refine ⟨fun _ => a,Ultrafilter.eq_of_le ?_⟩
-  intro U member
-  exact Eventually.of_forall fun _ => (show a ∈ U from member)
+  refine ⟨fun _ => a,Ultrafilter.coe_injective ?_⟩
+  change Filter.map (fun _ : ℕ => a) (tailFilter : Filter ℕ) = pure a
+  exact Filter.map_const
 
 def principalPoint (a : Index) : selected := ⟨pure a,principalSelected a⟩
 
