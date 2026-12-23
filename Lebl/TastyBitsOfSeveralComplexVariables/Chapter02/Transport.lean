@@ -451,4 +451,131 @@ abbrev PointwiseConvexCoordinates := @exercise_2_3_16
 
 end ConvexCoordinates
 
+section Peak
+
+open Metric
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {A : Set E} {p : E} {r : E → ℝ}
+
+-- On the unit sphere, an outward direction keeps positive slope and
+-- a tangent direction keeps positive second derivative. The two tests
+-- are uniform even if evaluated at different nearby points.
+private lemma uniformSupport (h : oriented ∞ A p r) (hc : curvature true r p) :
+    ∀ᶠ yz : E × E in 𝓝 (p,p), ∀ v ∈ sphere (0 : E) 1,
+      fderiv ℝ r p v < 0 ∨ 0 < fderiv ℝ r yz.1 v ∨ 0 < p058_l58 r yz.2 v v := by
+  obtain ⟨_,W,hw,_,d,_⟩ := h.1
+  have dc : ContDiffAt ℝ 1 (fderiv ℝ r) p :=
+    (d.contDiffAt hw).fderiv_right (WithTop.coe_le_coe.mpr le_top)
+  apply (isCompact_sphere _ _).eventually_forall_of_forall_eventually
+  intro v hv
+  rcases lt_trichotomy (fderiv ℝ r p v) 0 with neg | zero | pos
+  · have c : ContinuousAt (fun z : (E × E) × E => fderiv ℝ r p z.2) ((p,p),v) := by fun_prop
+    exact (c.eventually (gt_mem_nhds neg)).mono fun _ hz => Or.inl hz
+  · have positive : 0 < p058_l58 r p v v := hc v zero (by intro e; simp [e] at hv)
+    have c : ContinuousAt (fun z : (E × E) × E => p058_l58 r z.1.2 z.2 z.2) ((p,p),v) :=
+      (((dc.continuousAt_fderiv (by simp)).comp
+        (continuousAt_snd.comp continuousAt_fst)).clm_apply continuousAt_snd).clm_apply continuousAt_snd
+    exact (c.eventually (lt_mem_nhds positive)).mono fun _ hz => Or.inr (Or.inr hz)
+  · have c : ContinuousAt (fun z : (E × E) × E => fderiv ℝ r z.1.1 z.2) ((p,p),v) :=
+      (dc.continuousAt.comp (continuousAt_fst.comp continuousAt_fst)).clm_apply continuousAt_snd
+    exact (c.eventually (lt_mem_nhds pos)).mono fun _ hz => Or.inr (Or.inl hz)
+
+-- If the segment ends in the closure, the mean value theorem first
+-- finds a nonpositive slope. A second application rules out an
+-- initially nonnegative slope, by the preceding uniform alternative.
+private lemma strictSupport (h : oriented ∞ A p r) (hc : curvature true r p) :
+    ∀ᶠ x in 𝓝 p, x ∈ closure A → x ≠ p → fderiv ℝ r p (x - p) < 0 := by
+  obtain ⟨Y,hy,Z,hz,both⟩ := mem_nhds_prod_iff.mp (uniformSupport h hc)
+  obtain ⟨⟨front,W,hw,op,d,eq⟩,side⟩ := h
+  have base := (eq p (mem_of_mem_nhds hw)).2.mp front
+  obtain ⟨ε,positive,inside⟩ := Metric.mem_nhds_iff.mp (inter_mem hw (inter_mem hy hz))
+  filter_upwards [ball_mem_nhds p positive,side] with x hx sign
+  intro closed ne
+  let s := ‖x - p‖
+  have hs : 0 < s := norm_pos_iff.mpr (sub_ne_zero.mpr ne)
+  let v := s⁻¹ • (x - p)
+  have unit : ‖v‖ = 1 := by rw [norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr hs)]; exact inv_mul_cancel₀ hs.ne'
+  let L (t : ℝ) := p + t • v
+  have origin : L 0 = p := by simp [L]
+  have endpoint : L s = x := by simp [L,v,smul_smul,hs.ne']
+  have small (t) (ht : t ∈ Icc 0 s) : L t ∈ W ∩ (Y ∩ Z) := by
+    apply inside
+    rw [mem_ball,dist_eq_norm,show L t - p = t • v by simp [L],norm_smul,unit,mul_one,
+      Real.norm_eq_abs,abs_of_nonneg ht.1]
+    exact ht.2.trans_lt (by simpa only [mem_ball,dist_eq_norm,s] using hx)
+  have velocity (t : ℝ) : HasDerivAt L v t := by
+    simpa [L] using ((hasDerivAt_id' t).smul_const v).const_add p
+  let slope (t : ℝ) := fderiv ℝ r (L t) v
+  have first (t) (ht : t ∈ Icc 0 s) : HasDerivAt (r ∘ L) (slope t) t :=
+    ((d.contDiffAt (op.mem_nhds (small t ht).1)).differentiableAt
+      (by simp)).hasFDerivAt.comp_hasDerivAt t (velocity t)
+  have second (t) (ht : t ∈ Icc 0 s) : HasDerivAt slope (p058_l58 r (L t) v v) t := by
+    have grad : ContDiffAt ℝ 1 (fderiv ℝ r) (L t) :=
+      (d.contDiffAt (op.mem_nhds (small t ht).1)).fderiv_right (WithTop.coe_le_coe.mpr le_top)
+    have along := grad.differentiableAt_one.hasFDerivAt.comp_hasDerivAt t (velocity t)
+    simpa [slope,Function.comp_def,p058_l58] using along.clm_apply (hasDerivAt_const t v)
+  obtain ⟨t,ht,step⟩ := exists_hasDerivAt_eq_slope (r ∘ L) slope hs
+    (fun y hy => (first y hy).continuousAt.continuousWithinAt)
+    (fun y hy => first y (Ioo_subset_Icc_self hy))
+  have nonpos : slope t ≤ 0 := by
+    rw [step,comp_apply,comp_apply,origin,endpoint,base,sub_zero,sub_zero]
+    exact div_nonpos_of_nonpos_of_nonneg (le_of_not_gt fun e => sign.2.mpr e closed) hs.le
+  have sub := Icc_subset_Icc (le_refl (0 : ℝ)) ht.2.le
+  obtain ⟨u,hu,next⟩ := exists_hasDerivAt_eq_slope slope (fun y => p058_l58 r (L y) v v) ht.1
+    (fun y hy => (second y (sub hy)).continuousAt.continuousWithinAt)
+    (fun y hy => second y (sub (Ioo_subset_Icc_self hy)))
+  have pair : (L t,L u) ∈ Y ×ˢ Z :=
+    ⟨(small _ (Ioo_subset_Icc_self ht)).2.1,(small _ (sub (Ioo_subset_Icc_self hu))).2.2⟩
+  have outward : fderiv ℝ r p v < 0 := by
+    rcases both pair v (by simpa using unit) with inward | pos | bend
+    · exact inward
+    · exact False.elim (nonpos.not_gt pos)
+    · have increase : 0 < (slope t - slope 0) / (t - 0) := next ▸ bend
+      rw [lt_div_iff₀ (by linarith [ht.1]),zero_mul] at increase
+      have less := sub_pos.mp increase
+      have start := less.trans_le nonpos
+      simpa only [slope,origin] using start
+  rw [show x - p = s • v by simp [v,smul_smul,hs.ne'],map_smul,smul_eq_mul]
+  exact mul_neg_of_pos_of_neg hs outward
+
+-- Exercise 2.3.18. Exponentiate the complex extension of the supporting
+-- covector and compose with the inverse of the convexifying chart.
+theorem exercise_2_3_18 {n : ℕ} {U : Set (Space n)} {p : Space n}
+    (positive : definition_2_3_5 true U p) : p077_l33 U p := by
+  obtain ⟨V,W,f,g,r,o,w,hp,chart,fixed,definer,bend,_⟩ := lemma_2_3_10 positive
+  obtain ⟨_,dg,m,k,left,right⟩ := chart
+  have pw : p ∈ W := fixed ▸ m hp
+  have gp : g p = p := by simpa only [fixed] using left hp
+  have hol := (map_iff w).mp dg
+  have near := strictSupport definer bend
+  have hg := hol.continuousOn.continuousAt (w.mem_nhds pw)
+  have support := hg.eventually (show ∀ᶠ x in 𝓝 (g p), _ from by rw [gp]; exact near)
+  obtain ⟨B,sub,op,pb⟩ := _root_.mem_nhds_iff.mp (inter_mem (w.mem_nhds pw) support)
+  have localHol : DifferentiableOn ℂ g B := hol.mono (fun _ hy => (sub hy).1)
+  let D : Space n →L[ℂ] ℂ := StrongDual.extendRCLike (fderiv ℝ r p)
+  refine ⟨B,op.mem_nhds pb,op,fun z => Complex.exp (D (g z - p)),by fun_prop,by simp [gp],?_⟩
+  rintro z ⟨⟨zb,closed⟩,ne⟩
+  obtain ⟨zw,s⟩ := sub zb
+  have image : g z ∈ closure (V ∩ f ⁻¹' U) := by
+    rw [mem_closure_iff_nhds]
+    intro C hc
+    have pre := (hol.continuousOn.continuousAt (w.mem_nhds zw)).preimage_mem_nhds hc
+    obtain ⟨y,⟨yc,yw⟩,yu⟩ := mem_closure_iff_nhds.mp closed _ (inter_mem pre (w.mem_nhds zw))
+    exact ⟨g y,yc,k yw,by rwa [mem_preimage,right yw]⟩
+  have different : g z ≠ p := by
+    intro e
+    apply ne
+    rw [← right zw,e,fixed]
+    rfl
+  rw [Complex.norm_exp,Real.exp_lt_one_iff]
+  have real (v) : (D v).re = fderiv ℝ r p v := by
+    change ((fderiv ℝ r p v : ℂ) - Complex.I * (fderiv ℝ r p (Complex.I • v) : ℂ)).re = _
+    simp
+  rw [real]
+  exact s image different
+
+abbrev StrongLeviPeak := @exercise_2_3_18
+
+end Peak
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
