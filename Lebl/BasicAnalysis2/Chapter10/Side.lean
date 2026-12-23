@@ -507,4 +507,116 @@ theorem p128_l19 {s : Set Plane} (domain : PiecewiseDomain s)
 
 abbrev ConsistentBoundarySide := @p128_l19
 
+/-- Inside is the bounded component of a simple loop's complement. -/
+def Encloses (loop : Loop) (x : Plane) := x ∉ loop.trace ∧
+  IsBounded (connectedComponentIn (planeChart '' loop.trace)ᶜ (planeChart x))
+
+private lemma indexInside (loop : Loop) (x : Plane) (off : x ∉ loop.trace) :
+    (Encloses loop x ↔ TurnIndex loop x ≠ 0) ∧
+      (TurnIndex loop x = 0 ∨ TurnIndex loop x = 1 ∨ TurnIndex loop x = -1) := by
+  obtain ⟨inner, outer, ⟨_, bounded⟩, ⟨_, unbounded⟩, _, split, unit, zero⟩ :=
+    theorem_4_7_3 loop.complexSimple
+  have misses : planeChart x ∉ loop.complexPath '' Icc loop.a loop.b := by
+    rwa [loopImage, planeChart.injective.mem_set_image]
+  have here := mem_connectedComponentIn (show planeChart x ∈
+    (loop.complexPath '' Icc loop.a loop.b)ᶜ from misses)
+  unfold Encloses TurnIndex
+  rw [← loopImage]
+  rcases split _ misses with inside | outside
+  · have index := unit.imp (fun h => h _ (inside.subset here)) (fun h => h _ (inside.subset here))
+    exact ⟨⟨fun _ => index.elim (fun h => h.symm ▸ one_ne_zero) (fun h => h.symm ▸ neg_ne_zero.mpr one_ne_zero),
+      fun _ => ⟨off, inside.symm ▸ bounded⟩⟩, .inr index⟩
+  · rw [zero _ (outside.subset here), outside]
+    simp [unbounded]
+
+private lemma oneBoundary {s : Set Plane} (domain : PiecewiseDomain s)
+    {n : ℕ} (paths : Fin n → Loop) (apart : Pairwise (Function.onFun Disjoint fun j => (paths j).trace))
+    (boundary : frontier s = ⋃ j, (paths j).trace) (i : Fin n)
+    (connected : IsConnected (frontier s)) {x : Plane} (inside : x ∈ s) :
+    Encloses (paths i) x := by
+  let others := ⋃ j ∈ Finset.univ.erase i, (paths j).trace
+  have closed : IsClosed others := isClosed_biUnion_finset
+    fun j _ => (loopCompact (paths j)).isClosed
+  have full : frontier s ⊆ (paths i).trace := by
+    have covers {z} (hz : z ∈ frontier s) : z ∈ (paths i).trace ∨ z ∈ others := by
+      obtain ⟨j, onJ⟩ := mem_iUnion.mp (boundary.subset hz)
+      by_cases same : j = i
+      · exact .inl (same ▸ onJ)
+      exact .inr (mem_iUnion₂.mpr ⟨j, Finset.mem_erase.mpr ⟨same, Finset.mem_univ _⟩, onJ⟩)
+    have disjoint : Disjoint (paths i).trace others := by
+      apply disjoint_left.mpr
+      intro z here hit
+      obtain ⟨j, hj, onJ⟩ := mem_iUnion₂.mp hit
+      exact disjoint_left.mp (apart (Finset.mem_erase.mp hj).1) onJ here
+    let y := xy ((paths i).path (paths i).a)
+    have member : y ∈ (paths i).trace :=
+      ⟨_, left_mem_Icc.mpr (paths i).pieces.1.le, rfl⟩
+    intro z hz
+    by_contra off
+    obtain ⟨w, edge, outside, away⟩ := connected.isPreconnected _ _
+      closed.isOpen_compl (loopCompact (paths i)).isClosed.isOpen_compl
+      (fun _ h => (covers h).imp (fun h => disjoint_left.mp disjoint h)
+        (fun h => disjoint_left.mp disjoint.symm h))
+      ⟨y, boundary.symm.subset (mem_iUnion.mpr ⟨i, member⟩), disjoint_left.mp disjoint member⟩
+      ⟨z, hz, off⟩
+    exact (covers edge).elim away outside
+  have off : x ∉ (paths i).trace := fun hit =>
+    (boundary.symm.subset (mem_iUnion.mpr ⟨i, hit⟩)).2 (domain.2.2.1.interior_eq.symm ▸ inside)
+  have miss : planeChart x ∉ planeChart '' (paths i).trace := by
+    rwa [planeChart.injective.mem_set_image]
+  have contained : connectedComponentIn (planeChart '' (paths i).trace)ᶜ (planeChart x) ⊆
+      planeChart '' s := by
+    apply isPreconnected_connectedComponentIn.subset_of_closure_inter_subset
+      (planeChart.isOpenMap _ domain.2.2.1)
+      ⟨planeChart x, mem_connectedComponentIn miss, mem_image_of_mem _ inside⟩
+    rintro y ⟨near, inComponent⟩
+    by_contra outside
+    have edge : y ∈ frontier (planeChart '' s) :=
+      ⟨near, fun h => outside (interior_subset h)⟩
+    rw [← planeChart.image_frontier] at edge
+    exact connectedComponentIn_subset _ _ inComponent (image_mono full edge)
+  exact ⟨off, (domain.1.isCompact_closure.image planeChart.continuous).isBounded.subset
+    (contained.trans (image_mono subset_closure))⟩
+
+private lemma movingPoint (loop : Loop) :
+    ∃ t ∈ Ioo loop.a loop.b, ∃ w, HasDerivAt loop.path w t := by
+  apply loop.pieces.induct (P := fun a b => ∃ t ∈ Ioo a b, ∃ w, HasDerivAt loop.path w t)
+  · rintro a b c _ _ bc _ ⟨t, ht, w, velocity⟩ _
+    exact ⟨t, ⟨ht.1, ht.2.trans bc⟩, w, velocity⟩
+  rintro a b _ _ ⟨span, velocity, ⟨derivative, _⟩, _⟩
+  obtain ⟨t, before, after⟩ := exists_between span
+  exact ⟨t, ⟨before, after⟩, _, (derivative t ⟨before.le, after.le⟩).hasDerivAt
+    (Icc_mem_nhds before after)⟩
+
+theorem p129_l03 {s : Set Plane} (domain : PiecewiseDomain s)
+    {n : ℕ} (paths : Fin n → Loop) (apart : Pairwise (Function.onFun Disjoint fun j => (paths j).trace))
+    (boundary : frontier s = ⋃ j, (paths j).trace) (i : Fin n)
+    (positive : PositiveLoop s (paths i)) {x : Plane} (inside : x ∈ s) :
+    (IsConnected (frontier s) → Encloses (paths i) x) ∧
+    (∀ y ∈ s, Encloses (paths i) y ↔ Encloses (paths i) x) ∧
+    ∀ z, Encloses (paths i) z → TurnIndex (paths i) z =
+      if Encloses (paths i) x then 1 else -1 := by
+  obtain ⟨high, unit, side, levels, constant⟩ := sideIndices domain paths apart boundary i inside
+  have misses (y) (hy : y ∈ s) : y ∉ (paths i).trace := fun hit =>
+    (boundary.symm.subset (mem_iUnion.mpr ⟨i, hit⟩)).2 (domain.2.2.1.interior_eq.symm ▸ hy)
+  refine ⟨fun connected => oneBoundary domain paths apart boundary i connected inside, ?_, ?_⟩
+  · intro y hy
+    rw [(indexInside _ _ (misses y hy)).1, (indexInside _ _ (misses x inside)).1, constant y hy]
+  have index : TurnIndex (paths i) x = high := by
+    rcases side with left | right
+    · exact left.1
+    obtain ⟨t, ht, w, speed⟩ := movingPoint (paths i)
+    obtain ⟨ε, leftIn, _, leftOut⟩ := ((positive t ht w speed).and (right.2 t ht w speed)).exists
+    exact (leftOut (subset_closure leftIn)).elim
+  intro z enclosed
+  have nonzero := (indexInside _ _ enclosed.1).1.mp enclosed
+  rw [(indexInside _ _ (misses x inside)).1, index]
+  rcases unit with rfl | rfl
+  · rw [if_pos one_ne_zero]
+    exact (levels z enclosed.1).resolve_right fun eq => nonzero (eq.trans (sub_self _))
+  · rw [if_neg (not_not.mpr rfl)]
+    exact ((levels z enclosed.1).resolve_left nonzero).trans (zero_sub _)
+
+abbrev PositiveOuterAndHoleDirections := @p129_l03
+
 end Lebl.BasicAnalysis2.Chapter10
