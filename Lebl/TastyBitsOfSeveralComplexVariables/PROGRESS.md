@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The pinned toolchain compiled all 235 modules and the book aggregate
 with `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 316 source records
+[issue register](coverage/issues.json) tracks the 315 source records
 that remain open.
 
 ## Source inventory
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 255 | 16 | 103 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 256 | 16 | 102 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1609** | **101** | **316** |
+| **Total** | **371 of 371 exercise headings** | **1610** | **101** | **315** |
 
 ## Chapter00
 
@@ -73,8 +73,8 @@ and versions for Hausdorff spaces and bounded domains, respectively.
 
 The 374 records cover all 122 exercise headings, including 32 lettered
 parts under 13 headings. The 154 exercise records also distinguish separate
-claims, corrections and counterexamples. Of those records 100 have proof
-drafts, two reuse other results and 52 are open.
+claims, corrections and counterexamples. Of those records 103 have proof
+drafts, two reuse other results and 49 are open.
 
 The drafts distinguish continuation on a common patch from extension on
 the entire original set. They include Hartogs figures and the triangle,
@@ -108,6 +108,12 @@ In Exercise 2.2.10 both signs force the graph Hessian to vanish throughout
 a small ball. Its first derivative is constant there, so the graph coincides
 locally with the tangent plane. The proof allows each side to use its own
 defining function.
+
+The supplied proof of [Exercise 2.2.12](Chapter02/Curvature.lean) (p. 62,
+`exercise_2_2_12`) deduces boundary convexity from geometric convexity.
+A negative second derivative along a tangent line would put both ends of a
+short chord inside the domain while leaving its midpoint on the boundary.
+The converse in `p062_l16` remains open.
 
 The [complexified tangent basis](Chapter02/Levi.lean) in §2.3 (p. 62,
 `p062_l63`) now has a supplied proof. It gives each real coordinate field

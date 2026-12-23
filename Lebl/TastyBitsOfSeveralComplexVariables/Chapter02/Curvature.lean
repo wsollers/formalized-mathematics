@@ -1,4 +1,7 @@
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Tangent
+import Mathlib.Analysis.Calculus.DerivativeTest
+import Mathlib.Analysis.Calculus.Deriv.Inverse
+import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
 noncomputable section
 namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
@@ -245,5 +248,72 @@ theorem exercise_2_2_8 (L : E ≃L[ℝ] E) (b p : E) (U : Set E) (strict : Bool)
     (strict := strict) (by simpa using h)
   rwa [show A.symm ⁻¹' (A ⁻¹' U) = U by ext; simp] at back
 abbrev AffineCurvature := @exercise_2_2_8
+
+-- A negative second derivative at a critical point gives a strict
+-- local maximum. Equality at another nearby point would force another
+-- zero of the derivative, whose zero here is isolated.
+private lemma strictMaximumOnLine {g : ℝ → ℝ} (continuous : ContinuousAt g 0)
+    (first : deriv g 0 = 0) (second : deriv (deriv g) 0 < 0) :
+    ∀ᶠ t in 𝓝[≠] (0 : ℝ), g t < g 0 := by
+  have maximum : ∀ᶠ t in 𝓝 (0 : ℝ), g t ≤ g 0 :=
+    isLocalMax_of_deriv_deriv_neg second first continuous
+  have isolated : ∀ᶠ t in 𝓝[≠] (0 : ℝ), deriv g t ≠ 0 :=
+    (differentiableAt_of_deriv_ne_zero second.ne).hasDerivAt.eventually_ne second.ne
+  filter_upwards [maximum.filter_mono nhdsWithin_le_nhds,
+    (eventually_eventually_nhds.mpr maximum).filter_mono nhdsWithin_le_nhds,
+    isolated] with t upper nearby nonzero
+  refine upper.lt_of_ne fun equal => nonzero ?_
+  have otherMaximum : IsLocalMax g t := nearby.mono fun _ h => h.trans_eq equal.symm
+  exact otherMaximum.deriv_eq_zero
+
+-- Supplied proof of Exercise 2.2.12. A negative tangent Hessian would
+-- put both ends of a short chord inside U and its midpoint on ∂U.
+theorem exercise_2_2_12 {U : Set E} (domain : Chapter00.p006_l08 U)
+    (smooth : p054_l25 U) (convex : p048_l25 U) : p058_l55 false U := by
+  refine ⟨domain,smooth,by simp,?_⟩
+  intro p boundary
+  obtain ⟨r,definer⟩ := smooth.2 p boundary
+  refine ⟨smooth,r,definer,?_⟩
+  intro v tangent _
+  change fderiv ℝ r p v = 0 at tangent
+  change 0 ≤ p058_l58 r p v v
+  by_contra! negative
+  let line (t : ℝ) := p + t • v
+  have origin : line 0 = p := by simp [line]
+  have velocity (t : ℝ) : HasDerivAt line v t := by
+    simpa [line] using ((hasDerivAt_id' t).smul_const v).const_add p
+  have approaches : Tendsto line (𝓝 0) (𝓝 p) := origin ▸ (velocity 0).continuousAt
+  obtain ⟨regular,_,zero,_⟩ := local_data definer.1
+  have once : ContDiffAt ℝ 1 r p := regular.of_le (by simp)
+  have first : ∀ᶠ t in 𝓝 (0 : ℝ),
+      HasDerivAt (r ∘ line) (fderiv ℝ r (line t) v) t := by
+    filter_upwards [approaches.eventually (once.eventually (by simp))] with t ht
+    exact ht.differentiableAt_one.hasFDerivAt.comp_hasDerivAt t (velocity t)
+  have second : HasDerivAt (deriv (r ∘ line)) (p058_l58 r p v v) 0 := by
+    have gradientSmooth : ContDiffAt ℝ 1 (fderiv ℝ r) (line 0) := by
+      rw [origin]
+      exact regular.fderiv_right (WithTop.coe_le_coe.mpr le_top)
+    have along := gradientSmooth.differentiableAt_one.hasFDerivAt.comp_hasDerivAt 0 (velocity 0)
+    have evaluated : HasDerivAt (fun t => fderiv ℝ r (line t) v) (p058_l58 r p v v) 0 := by
+      simpa [Function.comp_def,p058_l58,origin] using along.clm_apply (hasDerivAt_const 0 v)
+    exact evaluated.congr_of_eventuallyEq (first.mono fun _ ht => ht.deriv)
+  have stationary : deriv (r ∘ line) 0 = 0 := by
+    rw [first.self_of_nhds.deriv,origin,tangent]
+  have strict := strictMaximumOnLine first.self_of_nhds.continuousAt stationary
+    (second.deriv.trans_lt negative)
+  have inside : ∀ᶠ t in 𝓝[≠] (0 : ℝ), line t ∈ U := by
+    filter_upwards [strict,(approaches.eventually definer.2).filter_mono nhdsWithin_le_nhds]
+      with t lower signs
+    exact signs.1.mpr (by simpa [origin,zero] using lower)
+  have reverse : Tendsto (fun t : ℝ => -t) (𝓝[≠] 0) (𝓝[≠] 0) := by
+    simpa [Pi.neg_def] using (hasDerivAt_id' (0 : ℝ)).neg.tendsto_nhdsNE (by norm_num)
+  obtain ⟨t,plus,minus⟩ := (inside.and (reverse.eventually inside)).exists
+  have midpointInside := Convex.midpoint_mem convex plus minus
+  rw [midpoint_eq_smul_add,show line t + line (-t) = (2 : ℝ) • p by
+    unfold line
+    rw [neg_smul,two_smul]
+    abel,invOf_smul_smul] at midpointInside
+  exact boundary.2 (mem_interior_iff_mem_nhds.mpr (smooth.1.mem_nhds midpointInside))
+abbrev GeometricConvexityImpliesBoundaryConvexity := @exercise_2_2_12
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
