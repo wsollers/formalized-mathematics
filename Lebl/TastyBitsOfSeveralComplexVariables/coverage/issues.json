@@ -49,7 +49,6 @@
     {"id":"exercise_2_3_18","pdf":[77,77],"lines":[31,35],"issue":"Need a strict local support after convexification and the corresponding holomorphic exponential."},
     {"id":"exercise_2_3_19","pdf":[77,77],"lines":[36,40],"issue":"Need an implicit parametrization of the zero set and second variation of the real equation there."},
     {"id":"p077_l41","pdf":[77,77],"lines":[40,41],"issue":"The singular zero set requires a separate argument instead of an implicit parametrization."},
-    {"id":"exercise_2_3_22","pdf":[78,78],"lines":[6,11],"issue":"Need regularity of the imaginary differential nearby and vanishing mixed block for the imaginary part."},
     {"id":"exercise_2_3_23","pdf":[78,78],"lines":[12,13],"issue":"Missing local complex leaves or a substitute tangency argument for a smooth, not necessarily analytic, hypersurface."},
     {"id":"exercise_2_3_24","pdf":[78,78],"lines":[14,16],"issue":"False in complex dimension one: the nonempty unit disc has zero complex tangent spaces. Empty opens also require exclusion. A farthest-point proof needs nonemptiness and dimension at least two."},
     {"id":"p078_l36","pdf":[78,78],"lines":[36,47],"issue":"The affine representation of a zero second derivative and translation between interval and ball comparison are missing."},

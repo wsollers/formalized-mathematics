@@ -673,6 +673,76 @@ theorem exercise_2_3_21 (L : E →L[ℝ] ℝ) (h : L ≠ 0) (a : ℝ) :
   simp [p066_l71,p068_l03,p058_l58,d]
 abbrev RealHyperplaneFlat := @exercise_2_3_21
 
+private lemma imaginaryDifferential {f : E → ℂ} (holomorphic : DifferentiableAt ℂ f p)
+    (v : E) : fderiv ℝ (fun z => (f z).im) p v = (fderiv ℂ f p v).im := by
+  change fderiv ℝ (imCLM ∘ f) p v = _
+  rw [fderiv_comp _ imCLM.differentiableAt (holomorphic.restrictScalars ℝ),
+    imCLM.fderiv,holomorphic.fderiv_restrictScalars ℝ]
+  rfl
+
+-- Differentiate the imaginary part a second time in a fixed direction.
+-- Rotating both slots multiplies the complex second derivative by i².
+private lemma imaginaryLeviZero {n : ℕ} {U : Set (Space n)} {f : Space n → ℂ}
+    (opened : IsOpen U) (holomorphic : definition_1_1_2 U f)
+    {q : Space n} (hq : q ∈ U) (v : Space n) :
+    (p066_l90 (fun z => (f z).im) q v v).re = 0 := by
+  let r := fun z => (f z).im
+  have regular := (complex_smooth opened holomorphic).contDiffAt (opened.mem_nhds hq)
+  have realSmooth : ContDiffAt ℝ ∞ r q :=
+    imCLM.contDiff.contDiffAt.comp q (regular.restrict_scalars ℝ)
+  have complexDiff : ContDiffAt ℂ 1 (fderiv ℂ f) q :=
+    regular.fderiv_right (WithTop.coe_le_coe.mpr le_top)
+  have realDiff : ContDiffAt ℝ 1 (fderiv ℝ r) q :=
+    realSmooth.fderiv_right (WithTop.coe_le_coe.mpr le_top)
+  have hessian (w : Space n) :
+      p058_l58 r q w w = (fderiv ℂ (fderiv ℂ f) q w w).im := by
+    have first : (fun z => fderiv ℝ r z w) =ᶠ[𝓝 q] fun z => (fderiv ℂ f z w).im := by
+      filter_upwards [opened.mem_nhds hq] with z hz
+      exact imaginaryDifferential ((joint opened holomorphic).differentiableAt
+        (opened.mem_nhds hz)) w
+    have evaluate : DifferentiableAt ℂ (fun z => fderiv ℂ f z w) q :=
+      complexDiff.differentiableAt_one.clm_apply (differentiableAt_const w)
+    have second := DFunLike.congr_fun (first.fderiv_eq (𝕜 := ℝ)) w
+    rw [imaginaryDifferential evaluate,
+      fderiv_clm_apply realDiff.differentiableAt_one (differentiableAt_const w),
+      fderiv_clm_apply complexDiff.differentiableAt_one (differentiableAt_const w)] at second
+    simpa [p058_l58] using second
+  change (p066_l90 r q v v).re = 0
+  rw [p068_l03,hessian,hessian]
+  simp [smul_eq_mul,← mul_assoc]
+
+theorem exercise_2_3_22 {n : ℕ} {U : Set (Space n)} {f : Space n → ℂ}
+    (opened : IsOpen U) (holomorphic : definition_1_1_2 U f)
+    {p : Space n} (point : p ∈ {z ∈ U | (f z).im = 0}) (regular : fderiv ℂ f p ≠ 0) :
+    ∃ W ∈ 𝓝 p, IsOpen W ∧ W ⊆ U ∧ p ∈ {z ∈ W | (f z).im = 0} ∧
+      p077_l44 {z ∈ W | (f z).im = 0} := by
+  let r := fun z => (f z).im
+  have near := opened.mem_nhds point.1
+  have smooth : ContDiffOn ℝ ∞ r U :=
+    imCLM.contDiff.comp_contDiffOn (proposition_1_1_3 opened holomorphic).1
+  have nonzero : fderiv ℝ r p ≠ 0 := by
+    intro vanishes
+    have imaginary (v : Space n) : (fderiv ℂ f p v).im = 0 := by
+      rw [← imaginaryDifferential ((joint opened holomorphic).differentiableAt near)]
+      exact DFunLike.congr_fun vanishes v
+    apply regular
+    ext1 v
+    apply Complex.ext
+    · simpa [smul_eq_mul] using imaginary (I • v)
+    · exact imaginary v
+  have continuous := (smooth.contDiffAt near).continuousAt_fderiv (by simp)
+  obtain ⟨W,inside,openW,contains⟩ := mem_nhds_iff.mp
+    (inter_mem near (continuous.eventually_ne nonzero))
+  have subset : W ⊆ U := fun _ hz => (inside hz).1
+  refine ⟨W,openW.mem_nhds contains,openW,subset,⟨contains,point.2⟩,?_⟩
+  intro q member
+  refine ⟨r,⟨member,W,openW.mem_nhds member.1,openW,smooth.mono subset,?_⟩,?_⟩
+  · intro z hz
+    exact ⟨(inside hz).2,fun h => h.2,fun h => ⟨hz,h⟩⟩
+  · intro v
+    exact imaginaryLeviZero opened holomorphic (subset member.1) v.val
+abbrev RegularImaginaryLevelLeviFlat := @exercise_2_3_22
+
 theorem exercise_2_3_24_counterexample :
     let D := Metric.ball (0 : ℂ) 1
     Chapter00.p006_l08 D ∧ p054_l25 D ∧ p077_l44 (frontier D) ∧ Bornology.IsBounded D := by
