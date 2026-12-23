@@ -415,6 +415,16 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   upper semicontinuous on the closure and subharmonic inside, with
   the prescribed boundary inequality.
 
+- In §7.4 (printed and PDF p. 194, lines 14–24),
+  `Perron.Minorant` uses real functions continuous on the closure
+  for the construction. `Perron.harmonic` needs no boundary barriers.
+  `p194_l14` uses `Perron.Barriers` for the two signs of the datum
+  to attain the required boundary values. The larger supremum ranges
+  over the original `WithBot ℝ` class from Exercise 7.4.15.
+  `perronUnderExteriorDiscCondition` gives a geometric sufficient
+  condition by scaling a logarithmic potential centered outside the
+  closure. No simple connectivity assumption enters either result.
+
 ## Chapter 8
 
 - Source index `n = 1, 2, …` is `i + 1` for `i : ℕ`. `prefixProd`
