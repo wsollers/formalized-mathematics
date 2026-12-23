@@ -95,8 +95,10 @@ theorem p087_l14 : IsOpen (Ioo (0 : ℝ) 1) ∧
   have vertical := opened.preimage (show Continuous (fun y : ℝ => ((1:ℝ)/2,y)) by fun_prop)
   have single : IsOpen ({0} : Set ℝ) := by
     have midpoint : (1:ℝ)/2 ∈ Ioo (0:ℝ) 1 := by constructor <;> norm_num
-    change IsOpen {y : ℝ | (1:ℝ)/2 ∈ Ioo (0:ℝ) 1 ∧ y ∈ ({0} : Set ℝ)} at vertical
-    simpa only [midpoint, true_and] using vertical
+    have slice : (fun y : ℝ => ((1:ℝ)/2,y)) ⁻¹' (Ioo (0:ℝ) 1 ×ˢ ({0} : Set ℝ)) = {0} := by
+      ext y
+      exact ⟨fun onSlice => onSlice.2,fun atZero => ⟨midpoint,atZero⟩⟩
+    rwa [slice] at vertical
   exact (dense_compl_singleton (0 : ℝ)).inter_open_nonempty _ single
     (singleton_nonempty _) |>.elim fun _ member => member.2 member.1
 abbrev OpennessDependsOnAmbientSpace := p087_l14
