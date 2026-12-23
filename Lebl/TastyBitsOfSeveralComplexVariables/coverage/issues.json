@@ -60,7 +60,6 @@
     {"id":"exercise_2_4_17_a","pdf":[83,83],"lines":[32,35],"issue":"The infinite-sum theorem including the minus-infinity case is missing."},
     {"id":"exercise_2_4_17_b","pdf":[83,83],"lines":[36,37],"issue":"Need summability at zero versus divergence at the poles. The first pole lies on the boundary rather than in the disc as initially stipulated."},
     {"id":"exercise_2_4_17_c","pdf":[83,83],"lines":[38,40],"issue":"No uniform polar-coordinate integral estimate and limiting argument to get almost everywhere finiteness."},
-    {"id":"exercise_2_4_18","pdf":[84,84],"lines":[20,25],"issue":"The real second derivative chain rule along affine lines and polarization into all mixed entries remain to be connected."},
     {"id":"exercise_2_4_19","pdf":[84,84],"lines":[26,27],"issue":"Missing the ambient trace comparison and direct failure on a coordinate line. The previous no-local-real-part example alone does not establish this without the next exercise."},
     {"id":"exercise_2_4_20","pdf":[84,84],"lines":[28,43],"issue":"Missing the closed holomorphic one-form, path independence, derivative recovery and normalization of the real part."},
     {"id":"exercise_2_4_24","pdf":[85,85],"lines":[56,58],"issue":"Addition of two extended subharmonic line restrictions still needs a submean or harmonic replacement proof."},

@@ -154,6 +154,51 @@ lemma lineLaplacian {U : Set (Space n)} {u : Space n → ℝ} (opened : IsOpen U
   rw [planeLaplacianTrace,second,second,one_smul,p068_l03]
   ring
 
+-- The vanishing trace in every direction gives the real part of a
+-- mixed entry by polarization. Rotating the second vector gives the
+-- imaginary part by the same calculation.
+theorem exercise_2_4_18 {U : Set (Space n)} {u : Space n → ℝ} (opened : IsOpen U)
+    (smooth : ContDiffOn ℝ 2 u U) :
+    definition_2_4_8 U u ↔ ∀ p ∈ U, ∀ k l, complexHessianMatrix u p k l = 0 := by
+  constructor
+  · intro pluriharmonic p hp
+    let H := hessianRow u p
+    have symmetry (x y : Space n) : conj (H x y) = H y x :=
+      (exercise_2_3_4 (smooth.contDiffAt (opened.mem_nhds hp))).2 x y
+    have add (x y z : Space n) : H (x+y) z = H x z + H y z := by
+      rw [← symmetry z (x+y),map_add,map_add,symmetry,symmetry]
+    have diagonal (v : Space n) : (H v v).re = 0 := by
+      have origin : line p v 0 = p := by simp [line]
+      have inside : line p v 0 ∈ U := by rwa [origin]
+      have zero := (pluriharmonic.2 p v 0 inside).2.self_of_nhds
+      rw [lineLaplacian opened smooth p v inside,origin,Pi.zero_apply] at zero
+      exact (mul_eq_zero.mp zero).resolve_left (by norm_num)
+    have realPart (x y : Space n) : (H x y).re = 0 := by
+      have zero := diagonal (x+y)
+      rw [add,map_add,map_add,← symmetry x y] at zero
+      simp only [add_re,conj_re,diagonal] at zero
+      linarith
+    have mixed (x y : Space n) : H x y = 0 := by
+      apply Complex.ext
+      · exact realPart x y
+      · simpa [smul_eq_mul] using realPart x (I • y)
+    exact fun k l => mixed (Pi.single k 1) (Pi.single l 1)
+  · intro zero
+    refine ⟨smooth,?_⟩
+    intro a v z hz
+    have domain := opened.preimage (line_diff a v).continuous
+    have affine : ContDiff ℝ 2 (line a v) := by unfold line; fun_prop
+    have regular : ContDiffOn ℝ 2 (u ∘ line a v) (line a v ⁻¹' U) :=
+      smooth.comp affine.contDiffOn (fun _ h => h)
+    refine ⟨regular.contDiffAt (domain.mem_nhds hz),?_⟩
+    filter_upwards [domain.mem_nhds hz] with w hw
+    have inside : line a v w ∈ U := hw
+    have vanish : complexHessianMatrix u (line a v w) = 0 := Matrix.ext (zero _ inside)
+    rw [lineLaplacian opened smooth a v inside,
+      ← complexHessianMatrix_eval (smooth.contDiffAt (opened.mem_nhds inside)),vanish]
+    simp
+abbrev PluriharmonicIffMixedEntriesZero := @exercise_2_4_18
+
 theorem proposition_2_4_9 {U : Set (Space n)} {u : Space n → ℝ} (opened : IsOpen U)
     (smooth : ContDiffOn ℝ 2 u U) :
     p084_l03 U (fun z => ↑(u z)) ↔ ∀ p ∈ U, (complexHessianMatrix u p).PosSemidef := by
