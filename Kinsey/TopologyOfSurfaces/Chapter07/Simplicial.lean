@@ -176,7 +176,7 @@ lemma OnFaces.comp {f : V → W} {g : W → T} (hg : OnFaces L M g) (hf : OnFace
   intro x
   obtain ⟨y,hy⟩ := hf x
   obtain ⟨z,hz⟩ := hg y
-  exact ⟨z,by rw [hz,hy,image_image]⟩
+  exact ⟨z,by rw [hz,hy,Set.image_comp]⟩
 
 theorem corollary_7_9 {f : V → W} {g : W → T} (hf : OnFaces K L f)
     (hg : OnFaces L M g) (k : ℕ) :
@@ -215,7 +215,9 @@ lemma inverseFaces (p : X ≃ₜ Y) (f : V → W) (h : p157_l14 K L p f) :
     exact ⟨v,hvw⟩
   let e := Equiv.ofBijective f ⟨inj,surj⟩
   refine ⟨e,rfl,fun y => ⟨p.symm y,?_⟩⟩
-  have eq : L.face y = e '' K.face (p.symm y) := by simpa using he (p.symm y)
+  have eq : L.face y = e '' K.face (p.symm y) := by
+    change L.face y = f '' K.face (p.symm y)
+    simpa using he (p.symm y)
   rw [eq,image_image]
   simp
 
