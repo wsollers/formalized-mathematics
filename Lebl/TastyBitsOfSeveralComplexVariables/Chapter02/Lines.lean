@@ -7,6 +7,9 @@ import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
 import Mathlib.Analysis.Convex.PartitionOfUnity
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.Data.Finset.Interval
+import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+import Mathlib.MeasureTheory.Constructions.HaarToSphere
+import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
 
 noncomputable section
 namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
@@ -988,6 +991,68 @@ theorem exercise_2_4_17_b :
     tendsto_const_nhds.congr (fun i => (logarithmicPotential_at_pole _ i).symm)
   exact finite (tendsto_nhds_unique along poles)
 abbrev ReciprocalPoleDiscontinuity := exercise_2_4_17_b
+
+open MeasureTheory in
+-- In polar coordinates the factor r from area measure cancels the
+-- singularity in log r. One fixed disc contains every translated point.
+lemma logarithmicPotential_finite_ae {D : Set ℂ} (bounded : Bornology.IsBounded D)
+    {p : ℕ → ℂ} (inside : ∀ i, p i ∈ D) :
+    ∀ᵐ z ∂volume, z ∈ D → logarithmicPotential p z ≠ ⊥ := by
+  obtain ⟨A,bound⟩ := bounded.exists_norm_le
+  let R := A + A + 1
+  let kernel := (ball (0 : ℂ) R).indicator (fun w => Real.log ‖w‖)
+  have integral : Integrable kernel volume := by
+    unfold kernel
+    apply (integrable_indicator_iff measurableSet_ball).mpr
+    rw [integrableOn_fun_norm_addHaar volume (f := Real.log)]
+    simpa [finrank_real_complex,smul_eq_mul] using
+      (Real.continuous_mul_log.integrableOn_Icc (a := 0) (b := R) (μ := volume)).mono_set Ioo_subset_Icc_self
+  let terms (i : ℕ) := dyadicWeight i • (kernel ∘ (· - p i))
+  have measurable (i) : AEStronglyMeasurable (terms i) volume :=
+    (integral.aestronglyMeasurable.comp_measurePreserving
+      (measurePreserving_sub_right volume (p i))).const_smul _
+  have mass (i) : eLpNorm (terms i) 1 volume =
+      ‖dyadicWeight i‖ₑ * eLpNorm kernel 1 volume := by
+    unfold terms
+    rw [eLpNorm_const_smul,eLpNorm_comp_measurePreserving integral.aestronglyMeasurable
+      (measurePreserving_sub_right volume (p i))]
+  have total : ∑' i, eLpNorm (terms i) 1 volume ≠ ⊤ := by
+    simp_rw [mass]
+    rw [ENNReal.tsum_mul_right]
+    exact ENNReal.mul_ne_top
+      (tsum_enorm_ne_top_iff_summable_norm.mpr dyadicWeight_summable.norm)
+      (memLp_one_iff_integrable.mpr integral).2.ne
+  have outside : ∀ᵐ z ∂volume, z ∉ range p := by
+    rw [ae_iff]
+    simp only [not_not,setOf_mem_eq]
+    exact (countable_range p).measure_zero volume
+  filter_upwards [outside,summable_norm_of_tsum_eLpNorm_ne_top le_rfl measurable total]
+    with z away series
+  intro hz
+  apply logarithmicPotential_finite (fun i eq => away ⟨i,eq.symm⟩)
+  refine series.of_norm.congr (fun i => ?_)
+  have within : z - p i ∈ ball (0 : ℂ) R := by
+    rw [mem_ball_zero_iff]
+    exact lt_of_le_of_lt ((norm_sub_le _ _).trans (add_le_add (bound z hz) (bound _ (inside i))))
+      (lt_add_of_pos_right _ one_pos)
+  simp only [terms,Pi.smul_apply,Function.comp_apply,kernel,indicator_of_mem within,smul_eq_mul]
+
+theorem exercise_2_4_17_c {D : Set ℂ} (opened : IsOpen D) (bounded : Bornology.IsBounded D)
+    {p : ℕ → ℂ} (inside : ∀ i, p i ∈ D) (dense : D ⊆ closure (range p)) :
+    D ⊆ closure {z ∈ D | ¬ ContinuousWithinAt (logarithmicPotential p) D z} := by
+  have finite := MeasureTheory.Measure.dense_of_ae (logarithmicPotential_finite_ae bounded inside)
+  intro x hx
+  apply mem_closure_iff_nhds.mpr
+  intro V near
+  obtain ⟨z,⟨hz,hD⟩,good⟩ := mem_closure_iff_nhds.mp (finite x) _
+    (inter_mem near (opened.mem_nhds hx))
+  refine ⟨z,hz,hD,?_⟩
+  intro cont
+  have value : logarithmicPotential p z ≠ ⊥ := good hD
+  have above := (cont.continuousAt (opened.mem_nhds hD)).eventually (lt_mem_nhds value.bot_lt)
+  obtain ⟨_,strict,i,rfl⟩ := mem_closure_iff_nhds.mp (dense hD) _ above
+  exact strict.ne (logarithmicPotential_at_pole p i).symm
+abbrev DensePoleDiscontinuities := @exercise_2_4_17_c
 
 end LogarithmicSeries
 
