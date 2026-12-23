@@ -17,7 +17,9 @@ abbrev flipLabel : Parity := Multiplicative.ofAdd 1
 lemma twoCases (g : Parity) : g = 1 ∨ g = flipLabel := by
   have alternatives : g.toAdd = 0 ∨ g.toAdd = 1 := by
     generalize g.toAdd = residue
-    fin_cases residue <;> decide
+    fin_cases residue
+    · exact Or.inl rfl
+    · exact Or.inr rfl
   exact alternatives.imp (fun equality => Multiplicative.toAdd.injective equality)
     (fun equality => Multiplicative.toAdd.injective equality)
 
@@ -26,25 +28,54 @@ def byInvolution {F : Type*} (reflect : F → F) (twice : Function.Involutive re
   smul g value := if g = 1 then value else reflect value
   one_smul _ := if_pos rfl
   mul_smul g h value := by
+    let act (label : Parity) (x : F) := if label = 1 then x else reflect x
+    change act (g * h) value = act g (act h value)
     have distinct : flipLabel ≠ 1 := by decide
     have square : flipLabel * flipLabel = 1 := by decide
     rcases twoCases g with rfl|rfl <;> rcases twoCases h with rfl|rfl <;>
-      simp [square,distinct,twice value]
+      simp [act,square,distinct,twice value]
+
+private lemma parityOrbit {F : Type*} [MulAction Parity F] (left right : F) :
+    left ∈ MulAction.orbit Parity right ↔ left = right ∨ left = flipLabel • right := by
+  constructor
+  · rintro ⟨g,rfl⟩
+    rcases twoCases g with rfl|rfl
+    · exact Or.inl (one_smul Parity right)
+    · exact Or.inr rfl
+  · rintro (rfl|flipped)
+    · exact ⟨1,one_smul Parity _⟩
+    · exact ⟨flipLabel,flipped.symm⟩
 
 -- The base cover and the associated fiber can both be circles, but their actions differ.
 def Root := Circle
 instance : TopologicalSpace Root := (inferInstance : TopologicalSpace Circle)
-def opposite (z : Root) : Root := -(z : Circle)
-instance : MulAction Parity Root := byInvolution opposite (fun z => neg_neg (z : Circle))
+def opposite (z : Root) : Root := @Neg.neg Circle _ z
+instance : MulAction Parity Root := byInvolution opposite (fun z => @neg_neg Circle _ z)
 instance : ContinuousSMul Parity Root := by
   constructor
   apply continuous_prod_of_discrete_left.mpr
   intro g
   rcases twoCases g with rfl|rfl
-  · simpa only [one_smul] using (continuous_id : Continuous (id : Root → Root))
-  · exact (continuous_id.neg : Continuous (fun z : Circle => -z))
+  · exact continuous_id
+  · change Continuous (fun z : Circle => -z)
+    exact continuous_neg
 
 def square (z : Root) := PowerMap 2 (z : Circle)
+
+private lemma sameSquare (z w : Circle) :
+    z ^ (2 : ℤ) = w ^ (2 : ℤ) ↔ z = w ∨ z = -w := by
+  rw [show (2 : ℤ) = ↑(2 : ℕ) from rfl,zpow_natCast,zpow_natCast]
+  constructor
+  · intro equal
+    have complexEqual : (z : ℂ)^2 = (w : ℂ)^2 := by
+      simpa using congrArg (fun a : Circle => (a : ℂ)) equal
+    exact (sq_eq_sq_iff_eq_or_eq_neg.mp complexEqual).imp Subtype.ext Subtype.ext
+  · rintro (rfl|equality)
+    · rfl
+    · rw [equality]
+      apply Subtype.ext
+      change (-(w : ℂ))^2 = (w : ℂ)^2
+      exact neg_sq _
 
 theorem squarePrincipal : Principal Parity square := by
   apply principalOfQuotientCover
@@ -56,26 +87,7 @@ theorem squarePrincipal : Principal Parity square := by
     · rfl
     exact (Circle.neg_ne_self (point : Circle) fixed).elim
   · intro z w
-    have criterion : square z = square w ↔ (z : Circle) = w ∨ (z : Circle) = -(w : Circle) := by
-      change (z : Circle) ^ (2 : ℤ) = (w : Circle) ^ (2 : ℤ) ↔ _
-      rw [show (2 : ℤ) = ↑(2 : ℕ) from rfl,zpow_natCast,zpow_natCast]
-      constructor
-      · intro equal
-        have complexEqual : (↑(z : Circle) : ℂ)^2 = (↑(w : Circle) : ℂ)^2 := by
-          simpa using congrArg (fun a : Circle => (a : ℂ)) equal
-        exact (sq_eq_sq_iff_eq_or_eq_neg.mp complexEqual).imp Subtype.ext Subtype.ext
-      · rintro (rfl|equality)
-        · rfl
-        · rw [equality]; apply Subtype.ext; simp
-    rw [criterion]
-    constructor
-    · rintro (rfl|equality)
-      · exact ⟨1,one_smul _ _⟩
-      · exact ⟨flipLabel,equality.symm⟩
-    · rintro ⟨g,rfl⟩
-      rcases twoCases g with rfl|rfl
-      · exact Or.inl (one_smul _ _)
-      · exact Or.inr rfl
+    exact (sameSquare z w).trans (parityOrbit z w).symm
 
 local instance circleAction : MulAction Parity Circle := byInvolution Inv.inv inv_inv
 local instance intervalAction : MulAction Parity I :=
@@ -118,14 +130,7 @@ theorem exercise_9_2_154 :
   have sameOrbits (left right : Root × Circle) :
       project Parity left = project Parity right ↔ fold left = fold right := by
     rw [Quotient.eq,glide.same]
-    constructor
-    · rintro ⟨g,rfl⟩
-      rcases twoCases g with rfl|rfl
-      · exact Or.inl (one_smul _ _)
-      · exact Or.inr rfl
-    · rintro (rfl|flipped)
-      · exact ⟨1,one_smul _ _⟩
-      · exact ⟨flipLabel,flipped.symm⟩
+    exact parityOrbit left right
   obtain ⟨identify,formula⟩ := equalFiberHomeomorph (p096_l26 Parity)
     (show IsQuotientMap (fun pair : Root × Circle => fold pair) from isQuotientMap_quotient_mk') sameOrbits
   exact ⟨identify,fun z value => formula (z,value)⟩
@@ -137,14 +142,7 @@ theorem figure_9_2 :
   have sameOrbits (left right : Root × I) :
       project Parity left = project Parity right ↔ stripFlip.π left = stripFlip.π right := by
     rw [Quotient.eq,stripFlip.same]
-    constructor
-    · rintro ⟨g,rfl⟩
-      rcases twoCases g with rfl|rfl
-      · exact Or.inl (one_smul _ _)
-      · exact Or.inr rfl
-    · rintro (rfl|flipped)
-      · exact ⟨1,one_smul _ _⟩
-      · exact ⟨flipLabel,flipped.symm⟩
+    exact parityOrbit left right
   obtain ⟨identify,formula⟩ := equalFiberHomeomorph (p096_l26 Parity)
     (show IsQuotientMap (fun pair : Root × I => stripFlip.π pair) from isQuotientMap_quotient_mk') sameOrbits
   exact ⟨identify,fun z value => formula (z,value)⟩
