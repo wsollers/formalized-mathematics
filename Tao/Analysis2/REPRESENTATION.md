@@ -197,3 +197,25 @@ theorem. Restriction of a spike to its support also refutes the converse
 in Exercise 2.1.6. Domain restriction uses the inclusion map. Codomain
 restriction uses the original distance on subtype values, so the two
 conditions agree by definition.
+
+## §2.2 Pairing and arithmetic
+
+The pair on the plane uses indices 0 and 1 and Euclidean distance. The
+coordinate test uses Proposition 1.1.18 and Theorem 2.1.4, including a
+separate empty-coordinate case for the extension to dimension zero.
+Lemma 2.2.2 applies the actual [Analysis I limit laws](../Analysis1/Chapter06/Laws.lean)
+to both coordinates and retains the nonzero denominator in the source
+subtype throughout. The supplied proofs of Exercises 2.2.1 and 2.2.2
+follow the hints. The next two exercises use the maximum formula for
+absolute value and composition with a coordinate projection.
+
+Corollary 2.2.3(a) on PDF 41 line 21 says the quotient is continuous.
+The same global wording occurs for the sum in the proof on line 30.
+The hypotheses at x₀ yield only continuity at x₀, by the printed pairing
+and composition argument. Restricting the target of the entire pair to
+the subspace where coordinate 1 is nonzero implements the restriction
+of the second coordinate without changing the Euclidean metric.
+`GlobalArithmeticCounterexample` disproves both global readings by
+taking x₀ = 0, f the indicator of {1}, and g identically 1. The pointwise
+statements, including the corrected quotient, are proved separately.
+In (b), x₀ is free. Applying (a) to each x₀ proves the global claims.

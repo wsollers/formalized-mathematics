@@ -1,5 +1,8 @@
 {
-  "open": [],
+  "open": [
+    {"id":"p041_l21","pdf":[41,41],"lines":[20,21],"issue":"Global quotient continuity does not follow from continuity at one point, even with an everywhere nonzero denominator. The spike at 1 divided by the constant 1 is continuous at 0 and discontinuous at 1. The pointwise quotient assertion follows by restricting the target of the pair and composing with division.","counterexample":"p041_l21_counterexample","correction":"corollary_2_2_3_a_div_corrected"},
+    {"id":"p041_l30","pdf":[41,41],"lines":[28,30],"issue":"The addition step gives continuity at the chosen point. Its global reading fails for the spike at 1 plus the constant 1, which is continuous at 0 and discontinuous at 1. Applying the pointwise result everywhere proves part (b).","counterexample":"p041_l21_counterexample","correction":"corollary_2_2_3_a"}
+  ],
   "exclusions": [
     {"pdf":[16,16],"lines":[10,13],"reason":"Intuition for the ε condition immediately preceding the definition of real distance."},
     {"pdf":[16,17],"lines":[22,8],"reason":"Motivation for the abstraction to metric and topological spaces, with a preview of §2.5. The metric axioms follow in Definition 1.1.2."},
