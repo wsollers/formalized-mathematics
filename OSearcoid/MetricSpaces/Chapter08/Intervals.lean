@@ -42,8 +42,8 @@ theorem p149_l17 (n : ℤ) : tan (n * π) = 0 ∧
   have localLimit := continuousAt_tan.mpr
     (cos_pos_of_mem_Ioo (shift hx)).ne'
   simpa only [Function.comp_def, tan_sub_int_mul_pi] using
-    (localLimit.comp (continuousAt_id.sub continuousAt_const :
-      ContinuousAt (fun t => t - n * π) x)).continuousWithinAt (s := tangentBranch n)
+    (localLimit.comp (f := fun t : ℝ => t - n * π) (x := x)
+      (continuousAt_id.sub continuousAt_const)).continuousWithinAt (s := tangentBranch n)
 abbrev ShiftedTangentBranchesIncreaseContinuouslyThroughTheirZeros := p149_l17
 
 def RealTrace (S : Set ℝ) := ∃ f : ℝ → ℝ, Continuous f ∧ range f = S
@@ -80,7 +80,9 @@ theorem exercise_8_7 {S : Set ℝ} (nonempty : S.Nonempty) (interval : OrdConnec
     rw [closed]
     refine ⟨fun x => max a (min x b), by fun_prop, Subset.antisymm ?_ ?_⟩
     · exact range_subset_iff.mpr fun x => ⟨le_max_left _ _, max_le order (min_le_right _ _)⟩
-    exact fun x member => ⟨x, by rw [min_eq_left member.2, max_eq_right member.1]⟩
+    exact fun x member => ⟨x, by
+      change max a (min x b) = x
+      rw [min_eq_left member.2, max_eq_right member.1]⟩
   · change S = Ico a b at halfLeft
     have order : a < b := nonempty_Ico.mp (halfLeft ▸ nonempty)
     rw [halfLeft]
@@ -88,7 +90,9 @@ theorem exercise_8_7 {S : Set ℝ} (nonempty : S.Nonempty) (interval : OrdConnec
       (range_subset_iff.mpr fun x => ⟨le_max_left _ _, max_lt order
         (sub_lt_self _ (exp_pos x))⟩) ?_⟩
     intro x member
-    exact ⟨log (b-x), by rw [exp_log (sub_pos.mpr member.2), sub_sub_cancel, max_eq_right member.1]⟩
+    exact ⟨log (b-x), by
+      change max a (b - exp (log (b-x))) = x
+      rw [exp_log (sub_pos.mpr member.2), sub_sub_cancel, max_eq_right member.1]⟩
   · change S = Ioc a b at halfRight
     have order : a < b := nonempty_Ioc.mp (halfRight ▸ nonempty)
     rw [halfRight]
@@ -96,23 +100,33 @@ theorem exercise_8_7 {S : Set ℝ} (nonempty : S.Nonempty) (interval : OrdConnec
       (range_subset_iff.mpr fun x => ⟨lt_min order (lt_add_of_pos_right _ (exp_pos x)),
         min_le_left _ _⟩) ?_⟩
     intro x member
-    exact ⟨log (x-a), by rw [exp_log (sub_pos.mpr member.1), add_sub_cancel, min_eq_right member.2]⟩
+    exact ⟨log (x-a), by
+      change min b (a + exp (log (x-a))) = x
+      rw [exp_log (sub_pos.mpr member.1), add_comm a (x-a), sub_add_cancel, min_eq_right member.2]⟩
   · rw [openBoth] at nonempty ⊢
     exact intervalTrace (nonempty_Ioo.mp nonempty)
-  · rw [left]
+  · change S = Ici a at left
+    rw [left]
     exact ⟨fun x => max a x, by fun_prop, Subset.antisymm
-      (range_subset_iff.mpr fun _ => le_max_left _ _) (fun x h => ⟨x, max_eq_right h⟩)⟩
-  · rw [above]
+      (range_subset_iff.mpr fun x => mem_Ici.mpr (le_max_left a x)) (fun x h => ⟨x, max_eq_right h⟩)⟩
+  · change S = Ioi a at above
+    rw [above]
     exact ⟨fun x => a + exp x, by fun_prop, Subset.antisymm
       (range_subset_iff.mpr fun x => lt_add_of_pos_right _ (exp_pos x))
-      (fun x h => ⟨log (x-a), by rw [exp_log (sub_pos.mpr h), add_sub_cancel]⟩)⟩
-  · rw [right]
+      (fun x h => ⟨log (x-a), by
+        change a + exp (log (x-a)) = x
+        rw [exp_log (sub_pos.mpr h), add_comm a (x-a), sub_add_cancel]⟩)⟩
+  · change S = Iic b at right
+    rw [right]
     exact ⟨fun x => min b x, by fun_prop, Subset.antisymm
-      (range_subset_iff.mpr fun _ => min_le_left _ _) (fun x h => ⟨x, min_eq_right h⟩)⟩
-  · rw [below]
+      (range_subset_iff.mpr fun x => mem_Iic.mpr (min_le_left b x)) (fun x h => ⟨x, min_eq_right h⟩)⟩
+  · change S = Iio b at below
+    rw [below]
     exact ⟨fun x => b - exp x, by fun_prop, Subset.antisymm
       (range_subset_iff.mpr fun x => sub_lt_self _ (exp_pos x))
-      (fun x h => ⟨log (b-x), by rw [exp_log (sub_pos.mpr h), sub_sub_cancel]⟩)⟩
+      (fun x h => ⟨log (b-x), by
+        change b - exp (log (b-x)) = x
+        rw [exp_log (sub_pos.mpr h), sub_sub_cancel]⟩)⟩
   · exact ⟨id, continuous_id, range_id.trans full.symm⟩
   exact (nonempty.ne_empty empty).elim
 abbrev AllNonemptyRealIntervalsAreContinuousImagesOfTheLine := @exercise_8_7
