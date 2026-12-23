@@ -48,7 +48,7 @@ theorem reachIff (start : x ∈ S) :
   rintro ⟨n, c, first, last, _, links⟩
   have partialRoute (i : ℕ) (hi : i ≤ n) : Reach S x (c i) := by
     induction i with
-    | zero => rw [first]; exact .refl
+    | zero => rw [first]
     | succ i previous =>
       exact .tail (previous (by omega)) (links i (by omega))
   rw [← last]
@@ -58,6 +58,7 @@ theorem convexRoute (convex : Convex ℝ S) (first : x ∈ S) (last : y ∈ S) :
     ∃ vertices, PolygonalConnection S x y 1 vertices := by
   refine ⟨fun i => if i = 0 then x else y, rfl, rfl, ?_, ?_⟩
   · intro i _
+    change (if i = 0 then x else y) ∈ S
     split <;> assumption
   intro i less
   have zero : i = 0 := by omega
@@ -125,6 +126,7 @@ private theorem interpolateEdges (vertices : ℕ → E) (start : vertices 0 ∈ 
         (fun t equal => by change t = (n : ℝ) at equal; subst t; exact smoothJoin.symm),
       ?_, by simp [first], ?_, ?_⟩
     · intro t
+      change (if t ≤ (n : ℝ) then f t else next t) ∈ S
       split
       · exact inside t
       apply links n (Nat.lt_succ_self _)
@@ -132,10 +134,12 @@ private theorem interpolateEdges (vertices : ℕ → E) (start : vertices 0 ∈ 
       exact mem_range_self (t - n)
     · simp [next, edge, Path.extend_one]
     intro i less u
-    rcases lt_or_eq_of_le (Nat.le_of_lt_succ less) with before | rfl
+    change (if (i : ℝ) + u.val ≤ n then f (i + u.val) else next (i + u.val)) = _
+    rcases lt_or_eq_of_le (Nat.le_of_lt_succ less) with before | atEnd
     · have bound : (i : ℝ) + 1 ≤ n := by exact_mod_cast (Nat.succ_le_of_lt before)
       rw [if_pos (show (i : ℝ) + u.val ≤ n by linarith [u.property.2])]
       exact pieces i before u
+    subst i
     have value : next ((n : ℝ) + u.val) = edge u := by
       unfold next
       rw [add_sub_cancel_left, edge.extend_extends']
