@@ -102,6 +102,7 @@ import Lebl.BasicAnalysis1.Chapter06.Convergence
 import Lebl.BasicAnalysis1.Chapter06.UniformNorm
 import Lebl.BasicAnalysis1.Chapter06.UniformExercises
 import Lebl.BasicAnalysis1.Chapter06.Interchange
+import Lebl.BasicAnalysis1.Chapter06.FresnelObstruction
 import Lebl.BasicAnalysis1.Chapter06.Concentration
 import Lebl.BasicAnalysis1.Chapter06.BoundedConvergence
 import Lebl.BasicAnalysis1.Chapter06.Joint

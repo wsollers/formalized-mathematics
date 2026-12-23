@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The book aggregate imports 141 modules. Its local build target is
+The book aggregate imports 142 modules. Its local build target is
 `lake build Lebl.BasicAnalysis1`. The 32 open records
 track statements that remain unresolved as printed. See the
 [issue register](coverage/issues.json).
@@ -123,7 +123,16 @@ existence, finite-time blowup and an integral but not classical solution.
 Four [issues](coverage/issues.json) remain open as printed. Page 237
 asserts both non-elementarity of a primitive and impossibility of a
 fixed-index definite integral evaluation. The limit calculation needs
-neither assertion. On page 239, dropping derivative continuity preserves
+neither assertion. For Example 6.2.5 (`p237_l186`) a supplied partial
+proof excludes a constant plus rational multiples of the sine and
+cosine with the same quadratic phase. Differentiate the proposed
+identity and sample at alternating zeros of sine and cosine. The two
+resulting polynomial identities together contradict the rational
+differential equation obstruction from page 203. The general reduction
+from elementary antiderivatives remains open. This also leaves the
+separate question about a definite integral (`p237_l185`) untouched.
+
+On page 239, dropping derivative continuity preserves
 differentiability but not the full continuous-derivative conclusion.
 On page 246, dependence on time alone does not guarantee a primitive.
 The latter two claims have separate counterexamples and corrections.

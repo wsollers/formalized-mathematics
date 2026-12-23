@@ -265,6 +265,13 @@ exercise parts have separate records. Helpers are not separate book items.
 
 ## Chapter 6
 
+- `noRationalFresnelPrimitive` treats positive integer frequencies from
+  Example 6.2.5. The identity is stated after clearing a common nonzero
+  polynomial denominator. The proof pairs the two real polynomial
+  coefficients into a complex numerator and applies the characteristic-zero
+  obstruction from Chapter 5. The proof leaves arbitrary elementary
+  expressions outside its scope.
+
 - **Domains and limits.** `PW F f S` means convergence of the scalar
   sequence at each point of `S`; `UC F f S` uses `TendstoUniformlyOn`
   with one common tail. Values outside `S` are irrelevant. Uniqueness is
