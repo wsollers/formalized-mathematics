@@ -196,6 +196,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   `tsum`, so the value at a point of divergence to minus infinity is
   genuinely `⊥`. The local comparison argument uses the finite-sum
   bounds proved in the course of Exercise 2.4.24.
+- Exercise 2.4.17(b) on p. 83 sets the first pole at 1, which violates
+  the introductory requirement that every pole lie in the open unit disc.
+  `reciprocalPole i` retains the printed sequence, starting at 1 when
+  i = 0. Part (a) applies to bounded poles even when one lies on the
+  boundary. Part (b) tests continuity within the open disc at zero,
+  where the poles with positive index form an interior sequence.
 - Exercise 2.4.19 uses `EuclideanSpace ℂ (Fin n)` with its real inner
   product to compute the ambient Laplacian. The real inner product
   with the kth coordinate vector is the real part of coordinate k.

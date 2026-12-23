@@ -919,6 +919,76 @@ theorem exercise_2_4_17_a {D : Set ℂ} (bounded : Bornology.IsBounded D)
   (boundedPolesPotential (bounded.subset (range_subset_iff.mpr inside))).2.mono (subset_univ D)
 abbrev DyadicLogarithmicPotential := @exercise_2_4_17_a
 
+-- A pole forces every later partial sum to be minus infinity. This
+-- argument also works for repeated poles.
+lemma logarithmicPotential_at_pole (p : ℕ → ℂ) (n : ℕ) :
+    logarithmicPotential p (p n) = ⊥ := by
+  let term (i : ℕ) := ↑(dyadicWeight i) * logValue (p n - p i)
+  have pole : term n = ⊥ := by
+    simp [term,logValue,EReal.coe_mul_bot_of_pos (dyadicWeight_pos n)]
+  have series : HasSum term ⊥ := by
+    apply tendsto_const_nhds.congr'
+    filter_upwards [eventually_ge_atTop ({n} : Finset ℕ)] with s hs
+    have inside : n ∈ s := hs (Finset.mem_singleton_self n)
+    change (⊥ : EReal) = ∑ i ∈ s, term i
+    rw [← Finset.add_sum_erase s term inside,pole,EReal.bot_add]
+  exact series.tsum_eq
+
+-- Off the poles an absolutely summable real series gives the same
+-- value in the extended reals. Use finite sums before passing to the limit.
+lemma logarithmicPotential_finite {p : ℕ → ℂ} {z : ℂ} (away : ∀ i, z ≠ p i)
+    (series : Summable (fun i => dyadicWeight i * Real.log ‖z - p i‖)) :
+    logarithmicPotential p z ≠ ⊥ := by
+  let term (i) := dyadicWeight i * Real.log ‖z - p i‖
+  have cast (s : Finset ℕ) :
+      (↑(∑ i ∈ s, term i) : EReal) = ∑ i ∈ s, ↑(dyadicWeight i) * logValue (z - p i) := by
+    induction s using Finset.induction_on with
+    | empty => simp
+    | @insert i s hi ih =>
+      rw [Finset.sum_insert hi,Finset.sum_insert hi,EReal.coe_add,ih]
+      simp [term,logValue,sub_ne_zero.mpr (away i)]
+  have finite : HasSum (fun i => ↑(dyadicWeight i) * logValue (z - p i))
+      (↑(∑' i, term i) : EReal) := by
+    have realSum : HasSum term (∑' i, term i) := series.hasSum
+    exact (EReal.tendsto_coe.mpr realSum).congr cast
+  exact finite.tsum_eq.trans_ne (EReal.coe_ne_bot _)
+
+def reciprocalPole (i : ℕ) : ℂ := ↑((1 : ℝ) / (i + 1 : ℝ))
+
+theorem exercise_2_4_17_b :
+    ¬ ContinuousWithinAt (logarithmicPotential reciprocalPole) (ball (0 : ℂ) 1) 0 := by
+  have geometric : Summable (fun i : ℕ => (i : ℝ) * dyadicWeight i) := by
+    have s := summable_pow_mul_geometric_of_norm_lt_one 1
+      (by norm_num : ‖(2 : ℝ)⁻¹‖ < 1)
+    simpa [dyadicWeight,pow_succ,mul_assoc] using s.mul_right (2 : ℝ)⁻¹
+  have away (i) : (0 : ℂ) ≠ reciprocalPole i := by
+    unfold reciprocalPole
+    exact Ne.symm (ofReal_ne_zero.mpr (by positivity))
+  have finite : logarithmicPotential reciprocalPole 0 ≠ ⊥ := by
+    apply logarithmicPotential_finite away
+    apply Summable.of_norm_bounded geometric
+    intro i
+    have positive : 0 < (i : ℝ) + 1 := by positivity
+    have lower : 0 ≤ Real.log (i + 1 : ℝ) := Real.log_nonneg (by simp)
+    have upper : Real.log (i + 1 : ℝ) ≤ i := by
+      simpa using Real.log_le_sub_one_of_pos positive
+    simp only [zero_sub,norm_neg,reciprocalPole,Complex.norm_real,Real.norm_eq_abs,
+      one_div,abs_of_pos (inv_pos.mpr positive),Real.log_inv,abs_mul,abs_neg,
+      abs_of_pos (dyadicWeight_pos i),abs_of_nonneg lower]
+    rw [mul_comm]
+    exact mul_le_mul_of_nonneg_right upper (dyadicWeight_pos i).le
+  have limit : Tendsto reciprocalPole atTop (𝓝 (0 : ℂ)) := by
+    unfold reciprocalPole
+    simpa only [Function.comp_def,ofReal_zero] using
+      (continuous_ofReal.continuousAt.tendsto.comp
+        (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)))
+  intro continuous
+  have along := (continuous.continuousAt (ball_mem_nhds _ one_pos)).tendsto.comp limit
+  have poles : Tendsto (logarithmicPotential reciprocalPole ∘ reciprocalPole) atTop (𝓝 ⊥) :=
+    tendsto_const_nhds.congr (fun i => (logarithmicPotential_at_pole _ i).symm)
+  exact finite (tendsto_nhds_unique along poles)
+abbrev ReciprocalPoleDiscontinuity := exercise_2_4_17_b
+
 end LogarithmicSeries
 
 theorem exercise_2_4_23_b {F : E → ℂ} (o : IsOpen U) (d : DifferentiableOn ℂ F U)
