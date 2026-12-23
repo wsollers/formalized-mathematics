@@ -14,7 +14,9 @@ theorem p199_l63 : (∃! x, A *ᵥ x = c) ↔ IsUnit A := by
   · rintro ⟨z,solution,unique⟩
     apply mulVec_injective_iff_isUnit.mp
     intro x y same
-    have equal := unique (z+(x-y)) (by rw [mulVec_add,mulVec_sub,same,sub_self,add_zero,solution])
+    have shifted : A *ᵥ (z + (x-y)) = c := by
+      rw [mulVec_add,mulVec_sub,same,sub_self,add_zero,solution]
+    have equal := unique (z + (x-y)) shifted
     exact sub_eq_zero.mp (add_left_cancel (equal.trans (add_zero z).symm))
   intro invertible
   obtain ⟨x,solution⟩ := mulVec_surjective_iff_isUnit.mpr invertible c
@@ -42,11 +44,16 @@ abbrev MatrixResidualIterationFixesExactlyTheSolutions := @p199_l70
 
 theorem example_10_10_8 (metric : MetricSpace (Fin n → ℝ)) :
     letI := metric
+    letI := metric.toPseudoMetricSpace.toUniformSpace
+    letI := metric.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
     CompleteSpace (Fin n → ℝ) → StrongContraction (correction A c) →
       (∃! z, A *ᵥ z = c) ∧
       ∀ x, Tendsto (fun m => (correction A c)^[m] x) atTop (𝓝 (A⁻¹ *ᵥ c)) := by
   letI := metric
+  letI := metric.toPseudoMetricSpace.toUniformSpace
+  letI := metric.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
   intro complete strong
+  letI : CompleteSpace (Fin n → ℝ) := complete
   obtain ⟨z,fixed,unique,limit⟩ := theorem_10_10_3 strong
   have only : ∃! z, A *ᵥ z = c :=
     ⟨z,(p199_l70 A c z).mp fixed,fun y solves => unique y ((p199_l70 A c y).mpr solves)⟩
@@ -79,7 +86,8 @@ theorem p199_l78 (x y : Fin n → ℝ) :
   apply Finset.sum_le_sum
   intro j _
   rw [← Finset.sum_mul]
-  exact mul_le_mul_of_nonneg_right (le_ciSup (Set.finite_range _).bddAbove j) dist_nonneg
+  exact mul_le_mul_of_nonneg_right
+    (le_ciSup (Set.finite_range (fun j => ∑ i, |(1-A) i j|)).bddAbove j) dist_nonneg
 abbrev MaximumAbsoluteColumnSumControlsTheTaxicabMetric := @p199_l78
 
 theorem p199_l86 (x y : Fin n → ℝ) :
@@ -104,12 +112,14 @@ theorem p199_l95 [NeZero n] (x y : Fin n → ℝ) :
       mul_le_mul_of_nonneg_left (dist_le_pi_dist _ _ j) (abs_nonneg _)
     _ ≤ _ := by
       rw [← Finset.sum_mul]
-      exact mul_le_mul_of_nonneg_right (le_ciSup (Set.finite_range _).bddAbove i) dist_nonneg
+      exact mul_le_mul_of_nonneg_right
+        (le_ciSup (Set.finite_range (fun i => ∑ j, |(1-A) i j|)).bddAbove i) dist_nonneg
 abbrev MaximumAbsoluteRowSumControlsTheSupremumMetric := @p199_l95
 
 theorem p199_l104 [NeZero n] (small : columnFactor A < 1 ∨ squareFactor A < 1 ∨ rowFactor A < 1) :
     ∃ d : (Fin n → ℝ) → (Fin n → ℝ) → ℝ, ∃ h : definition_1_6_2 (X := fun _ : Fin n => ℝ) d,
       letI := h.1.toSpace
+      letI := h.1.toSpace.toPseudoMetricSpace.toUniformSpace
       CompleteSpace (Fin n → ℝ) ∧ StrongContraction (correction A c) := by
   obtain ⟨taxicab,euclidean,supremum⟩ := example_1_6_3 (fun _ : Fin n => ℝ)
   have complete {d} (conserving : definition_1_6_2 (X := fun _ : Fin n => ℝ) d) :=
@@ -117,11 +127,11 @@ theorem p199_l104 [NeZero n] (small : columnFactor A < 1 ∨ squareFactor A < 1 
   have nonnegative (values : Fin n → ℝ) (positive : ∀ i, 0 ≤ values i) : 0 ≤ ⨆ i, values i :=
     (positive 0).trans (le_ciSup (Set.finite_range _).bddAbove _)
   rcases small with first|second|third
-  · exact ⟨_,taxicab,complete taxicab,columnFactor A,⟨nonnegative _ (fun _ => by positivity),first⟩,
-      p199_l78 A c⟩
+  · exact ⟨_,taxicab,complete taxicab,columnFactor A,
+      ⟨nonnegative (fun j => ∑ i, |(1-A) i j|) (fun _ => by positivity),first⟩,p199_l78 A c⟩
   · exact ⟨_,euclidean,complete euclidean,squareFactor A,⟨Real.sqrt_nonneg _,second⟩,p199_l86 A c⟩
-  exact ⟨_,supremum,complete supremum,rowFactor A,⟨nonnegative _ (fun _ => by positivity),third⟩,
-    p199_l95 A c⟩
+  exact ⟨_,supremum,complete supremum,rowFactor A,
+    ⟨nonnegative (fun i => ∑ j, |(1-A) i j|) (fun _ => by positivity),third⟩,p199_l95 A c⟩
 abbrev OneSmallFactorSuppliesACompleteConservingContractionMetric := @p199_l104
 
 theorem p199_l105 : ∃ A : Matrix (Fin 2) (Fin 2) ℝ, columnFactor A < 1 ∧
@@ -135,7 +145,7 @@ theorem p199_l105 : ∃ A : Matrix (Fin 2) (Fin 2) ℝ, columnFactor A < 1 ∧
   refine ⟨by rw [column,ciSup_const]; norm_num,Real.le_sqrt_of_sq_le ?_,?_⟩
   · norm_num [Fin.sum_univ_two,W]
   exact le_trans (show 1 ≤ ∑ j, |W 0 j| by norm_num [Fin.sum_univ_two,W])
-    (le_ciSup (Set.finite_range _).bddAbove 0)
+    (le_ciSup (Set.finite_range (fun i : Fin 2 => ∑ j, |W i j|)).bddAbove 0)
 abbrev AColumnTestCanSucceedWhileBothOtherTestsFail := p199_l105
 
 end OSearcoid.MetricSpaces.Chapter10

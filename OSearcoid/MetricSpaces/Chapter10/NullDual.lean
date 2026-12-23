@@ -17,7 +17,7 @@ private def axis (n : ℕ) : nullSequenceSpace := by
   refine ⟨unitVector ∞ n,?_⟩
   change Tendsto (fun k => unitVector ∞ n k) atTop (𝓝 0)
   exact tendsto_const_nhds.congr' ((eventually_gt_atTop n).mono fun _ later =>
-    (lp.single_apply_ne ∞ n 1 later.ne').symm)
+    (lp.single_apply_ne (E := fun _ : ℕ => ℝ) ∞ n 1 later.ne').symm)
 
 private def truncate (values : ℕ → ℝ) (indices : Finset ℕ) : nullSequenceSpace :=
   ∑ n ∈ indices, values n • axis n
@@ -49,11 +49,12 @@ private theorem truncatedLimit (x : nullSequenceSpace) :
   change ‖(truncate x.val (Finset.range n)).val - x.val‖ ≤ ε/2
   apply lp.norm_le_of_forall_le (half_pos positive).le
   intro j
-  rw [lp.coeFn_sub,Pi.sub_apply,truncatedEntry,Finset.mem_range]
+  rw [lp.coeFn_sub,Pi.sub_apply,truncatedEntry]
   split
   · simpa using (half_pos positive).le
   next beyond =>
-    simpa [dist_zero_right] using (tail j (late.trans (le_of_not_gt beyond))).le
+    have pastCutoff : n ≤ j := le_of_not_gt fun before => beyond (Finset.mem_range.mpr before)
+    simpa [dist_zero_right] using (tail j (late.trans pastCutoff)).le
 
 private theorem coefficientBound (functional : nullSequenceSpace →L[ℝ] ℝ) (indices : Finset ℕ) :
     ∑ n ∈ indices, |functional (axis n)| ≤ ‖functional‖ := by
@@ -138,7 +139,6 @@ private theorem pairingOnto : Function.Surjective restrictPairing := by
     apply Finset.sum_congr rfl
     intro n _
     rw [map_smul,map_smul,pairingAxis]
-    rfl
   have left := ((restrictPairing a).continuous.tendsto x).comp (truncatedLimit x)
   have right := (functional.continuous.tendsto x).comp (truncatedLimit x)
   exact tendsto_nhds_unique (left.congr' (Eventually.of_forall fun n => agrees (Finset.range n))) right

@@ -117,8 +117,9 @@ theorem p201_l30 {opens : ℕ → Set X} (opened : ∀ n, IsOpen (opens n))
   rw [equality] at both
   obtain ⟨openPrefix,densePrefix⟩ := both
   obtain ⟨x,first,second⟩ := densePrefix.exists_mem_open openA present
-  obtain ⟨r,bounds,subset⟩ := exercise_5_2 ⟨x,second,first⟩ (openA.inter openPrefix)
-    ⟨second,first⟩ (show 0 < diam A/4 by positivity)
+  have inside : x ∈ A ∩ prefixOpen opens n := ⟨second,first⟩
+  obtain ⟨r,bounds,subset⟩ := exercise_5_2 (U := A ∩ prefixOpen opens n) (a := x)
+    ⟨x,inside⟩ (openA.inter openPrefix) inside (show 0 < diam A/4 by positivity)
   exact ⟨x,r,bounds.1,(closure_ball_subset_closedBall.trans subset).trans inter_subset_left,
     ⟨n,(ball_subset_closedBall.trans subset).trans inter_subset_right,missing⟩,
     (diam_ball bounds.1.le).trans (by linarith [bounds.2])⟩
@@ -266,6 +267,7 @@ theorem p304_l56_counterexample :
     Dense (⋃₀ (closure '' (∅ : Set (Set ℝ))))ᶜ ∧
       ¬ Dense (⋂₀ (closure '' (∅ : Set (Set ℝ))))ᶜ := by
   simp
+  exact fun dense => dense.nonempty.ne_empty rfl
 abbrev EmptyFamilyDistinguishesUnionAndIntersectionComplementTests := p304_l56_counterexample
 
 theorem exercise_10_8_ii (test : denseComplementTest X) : emptyInteriorTest X := by

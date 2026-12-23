@@ -90,8 +90,8 @@ theorem p192_l46 {f : S → Y} (dense : Dense S) (uniform : UniformContinuous f)
   by_contra distinct
   have positive := dist_pos.mpr distinct
   obtain ⟨r,pos,control⟩ := Metric.uniformContinuous_iff.mp uniform _ (half_pos positive)
-  exact (half_lt_self positive).not_ge (p192_l30 (fun _ _ => control) z y (all r pos)
-    (g z) (p192_l45 dense regular agrees _ pos))
+  exact (half_lt_self positive).not_ge (p192_l30 (f := f) (r := r)
+    (fun _ _ near => control near) z y (all r pos) (g z) (p192_l45 dense regular agrees _ pos))
 abbrev ClosedImagesOfShrinkingBallsDetermineTheExtensionUniquely := @p192_l46
 
 theorem p305_l06 {g : X → Y} (uniform : UniformContinuous g) (dense : Dense S)
@@ -155,24 +155,29 @@ def oscillationBand (condition : ℝ → Prop) : Set NonnegativeRay :=
 
 theorem recurringBand {condition : ℝ → Prop} {value : ℝ} (bounds : value ∈ Icc (-1 : ℝ) 1)
     (accepted : condition value) :
-    (⟨0,le_rfl⟩ : NonnegativeRay) ∈ closure (oscillationBand condition) := by
+    (⟨0,mem_Ici.mpr le_rfl⟩ : NonnegativeRay) ∈ closure (oscillationBand condition) := by
   apply Metric.mem_closure_iff.mpr
   intro ε positive
   obtain ⟨n,_,_,above,below,equal⟩ := p297_l21 bounds positive
-  refine ⟨⟨_,above.le⟩,⟨above,equal.symm ▸ accepted⟩,?_⟩
+  refine ⟨⟨_,mem_Ici.mpr above.le⟩,⟨above,(congrArg condition equal).mpr accepted⟩,?_⟩
   change |(0:ℝ) - _| < ε
   simpa only [zero_sub,abs_neg,abs_of_pos above] using below
 
 theorem example_10_9_5 : Continuous oscillation ∧ IsBounded (range oscillation) ∧
     ¬ ∃ g : NonnegativeRay → ℝ, Continuous g ∧
-      ∀ x : Ioi (0 : ℝ), g ⟨x.val,x.property.le⟩ = oscillation x := by
-  refine ⟨Real.continuous_sin.comp (continuous_const.div continuous_subtype_val
-    (fun x => x.property.ne')), (isBounded_Icc (-1) 1).subset
-      (range_subset_iff.mpr fun _ => ⟨Real.neg_one_le_sin _, Real.sin_le_one _⟩), ?_⟩
+      ∀ x : Ioi (0 : ℝ), g ⟨x.val,mem_Ici.mpr (mem_Ioi.mp x.property).le⟩ = oscillation x := by
+  have reciprocalContinuous : Continuous (fun x : Ioi (0 : ℝ) => 1 / x.val) :=
+    continuous_const.div continuous_subtype_val (fun x => (mem_Ioi.mp x.property).ne')
+  have bounded : range oscillation ⊆ Icc (-1 : ℝ) 1 :=
+    range_subset_iff.mpr fun x => ⟨Real.neg_one_le_sin (1 / x.val), Real.sin_le_one (1 / x.val)⟩
+  refine ⟨Real.continuous_sin.comp reciprocalContinuous, (isBounded_Icc (-1) 1).subset bounded, ?_⟩
   rintro ⟨g,regular,agrees⟩
-  have forces (v : ℝ) (bounds : v ∈ Icc (-1 : ℝ) 1) : g ⟨0,le_rfl⟩ = v := by
-    exact closure_minimal (fun x hx => (agrees ⟨x.val,hx.1⟩).trans hx.2)
-      (isClosed_eq regular continuous_const) (recurringBand (condition := (· = v)) bounds rfl)
+  have forces (v : ℝ) (bounds : v ∈ Icc (-1 : ℝ) 1) : g ⟨0,mem_Ici.mpr le_rfl⟩ = v := by
+    have constant : oscillationBand (· = v) ⊆ {x | g x = v} := by
+      intro x member
+      exact (agrees ⟨x.val,mem_Ioi.mpr member.1⟩).trans member.2
+    exact closure_minimal constant (isClosed_eq regular continuous_const)
+      (recurringBand (condition := (· = v)) bounds rfl)
   linarith [forces 1 (by norm_num),forces (-1) (by norm_num)]
 abbrev BoundedContinuousReciprocalSineCannotExtendToTheClosedRay := example_10_9_5
 
@@ -180,7 +185,8 @@ theorem p195_l10 :
     let A := oscillationBand (· ≤ -(1/3))
     let B := oscillationBand (1/3 ≤ ·)
     Disjoint A B ∧ ¬ IsClosed A ∧ ¬ IsClosed B ∧
-      infDist (⟨0,le_rfl⟩ : NonnegativeRay) A + infDist ⟨0,le_rfl⟩ B = 0 := by
+      infDist (⟨0,mem_Ici.mpr le_rfl⟩ : NonnegativeRay) A +
+        infDist ⟨0,mem_Ici.mpr le_rfl⟩ B = 0 := by
   have left := recurringBand (condition := (· ≤ -(1/3))) (value := -1) (by norm_num) (by norm_num)
   have right := recurringBand (condition := (1/3 ≤ ·)) (value := 1) (by norm_num) (by norm_num)
   refine ⟨disjoint_left.mpr fun x hx hy => ?_, fun closed => ?_, fun closed => ?_, ?_⟩
@@ -224,7 +230,9 @@ theorem p195_l28 [CompactSpace X] [Nonempty X] :
     isClosed_of_closure_subset fun x hx => ?_⟩
   obtain ⟨s,equal⟩ := bijection.2 (g ⟨x,hx⟩)
   have same := injective ((agrees s).trans equal)
-  exact (congrArg Subtype.val same : s.val = x) ▸ s.property
+  have sameValue : s.val = x := congrArg Subtype.val same
+  rw [← sameValue]
+  exact s.property
 abbrev ExtendingTheCantorSubsetBijectionLosesInjectivityUnlessClosed := @p195_l28
 
 theorem p195_l35 {A : Set ℝ} (closed : IsClosed A) (present : A.Nonempty) (x : ℝ) :
