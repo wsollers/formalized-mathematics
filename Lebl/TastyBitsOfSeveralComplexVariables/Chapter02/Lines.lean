@@ -1678,6 +1678,64 @@ private lemma controlSamples {x : G} {U : Set G} (near : U ∈ 𝓝 x)
   refine (contained (around (show u.2 - w ∈ closedBall u.2 (r / 3) from ?_))).2
   simpa [mem_closedBall,dist_eq_norm] using (mem_ball_zero_iff.mp hw).le.trans hu.2.le
 
+-- Upper semicontinuity controls the entire support. The moving
+-- truncation also falls below any fixed real upper bound eventually.
+private lemma mollificationEventuallyBelow (μ : Measure G) [Measure.IsAddHaarMeasure μ]
+    {U : Set G} {f : G → EReal} (opened : IsOpen U) (finite : ∀ z ∈ U, f z ≠ ⊤)
+    (usc : UpperSemicontinuousOn f U) {C : ℝ} (pos : 0 < C)
+    (unit : ∀ ε : ℝ, 0 < ε → (∫ w, p086_l11 C ε w ∂μ) = 1)
+    {x : G} (inside : x ∈ U) (a : EReal) (above : f x < a) :
+    ∀ᶠ u in 𝓝[>] (0 : ℝ) ×ˢ 𝓝 x, (↑(mollified μ f C u.1 u.2) : EReal) < a := by
+  have near := opened.mem_nhds inside
+  obtain ⟨b,xb,ba⟩ := EReal.exists_between_coe_real above
+  have below : ∀ᶠ z in 𝓝 x, f z < ↑b := by
+    rw [← nhdsWithin_eq_nhds.mpr near]
+    exact usc x inside _ xb
+  have samples := controlSamples near below
+  have cutoff : ∀ᶠ ε in 𝓝[>] (0 : ℝ), -1 / ε ≤ b := by
+    filter_upwards [tendsto_inv_nhdsGT_zero.eventually (eventually_ge_atTop (-b))] with ε hε
+    rw [neg_div,one_div]
+    exact neg_le.mpr hε
+  filter_upwards [samples,tendsto_fst.eventually cutoff] with u hu cut
+  obtain ⟨radius,inner,upper⟩ := hu
+  have support := p086_l14 (G := G) pos radius
+  obtain ⟨_,integrable,swap,_⟩ := p086_l71 μ finite usc pos radius inner
+  refine lt_of_le_of_lt (EReal.coe_le_coe ?_) ba
+  rw [swap]
+  calc
+    _ ≤ ∫ w, b * p086_l11 C u.1 w ∂μ := by
+      apply integral_mono integrable ((support.1.continuous.integrable_of_hasCompactSupport
+        support.2.2.2).const_mul b)
+      intro w
+      by_cases zero : p086_l11 C u.1 w = 0
+      · simp [zero]
+      have hw : w ∈ ball (0 : G) u.1 := by rw [← support.2.2.1]; exact zero
+      apply mul_le_mul_of_nonneg_right _ (support.2.1 w)
+      apply EReal.coe_le_coe_iff.mp
+      exact (EReal.coe_toReal_le ((EReal.coe_ne_bot (-1 / u.1)).bot_lt.trans_le
+        le_sup_right).ne').trans (sup_le (upper w hw).le (EReal.coe_le_coe cut))
+    _ = b := by rw [integral_const_mul,unit _ radius,mul_one]
+
+theorem p087_l82 {n : ℕ} {U : Set (EuclideanSpace ℂ (Fin n))}
+    {f : EuclideanSpace ℂ (Fin n) → EReal} (opened : IsOpen U) (h : p084_l03 U f)
+    {C : ℝ} (pos : 0 < C)
+    (unit : ∀ ε : ℝ, 0 < ε → (∫ w : EuclideanSpace ℂ (Fin n), p086_l11 C ε w) = 1)
+    {x : EuclideanSpace ℂ (Fin n)} (inside : x ∈ U) :
+    Tendsto (fun ε => (↑(mollified volume f C ε x) : EReal)) (𝓝[>] (0 : ℝ)) (𝓝 (f x)) := by
+  rw [tendsto_order]
+  constructor
+  · intro a below
+    obtain ⟨r,positive,subset⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (opened.mem_nhds inside)
+    filter_upwards [self_mem_nhdsWithin,
+      eventually_nhdsWithin_of_eventually_nhds (gt_mem_nhds positive)] with ε radius small
+    exact below.trans_le (p087_l37 opened h pos radius (unit ε radius) ⟨r,small,subset⟩)
+  · intro a above
+    have fixed : Tendsto (fun ε => (ε,x)) (𝓝[>] (0 : ℝ)) (𝓝[>] (0 : ℝ) ×ˢ 𝓝 x) :=
+      tendsto_id.prodMk tendsto_const_nhds
+    exact fixed.eventually (mollificationEventuallyBelow volume opened h.1 h.2.1 pos unit
+      inside a above)
+abbrev PointwiseMollificationLimit := @p087_l82
+
 -- Local bounds on the data pass to the integral. At a point with
 -- value −∞ only the upper bound is needed, including for the cutoff.
 lemma continuousMollificationLimit (μ : Measure G) [Measure.IsAddHaarMeasure μ]
@@ -1717,32 +1775,7 @@ lemma continuousMollificationLimit (μ : Measure G) [Measure.IsAddHaarMeasure μ
           exact (sup_lt_iff.mpr ⟨(finite _ (subset member)).lt_top,(EReal.coe_ne_top _).lt_top⟩).ne
         exact EReal.coe_le_coe_iff.mp (((lower w hw).le.trans le_sup_left).trans
           (EReal.le_coe_toReal top))
-  · intro a above
-    obtain ⟨b,xb,ba⟩ := EReal.exists_between_coe_real above
-    have samples := controlSamples near (continuous.eventually (gt_mem_nhds xb))
-    have cutoff : ∀ᶠ ε in 𝓝[>] (0 : ℝ), -1 / ε ≤ b := by
-      filter_upwards [tendsto_inv_nhdsGT_zero.eventually (eventually_ge_atTop (-b))] with ε hε
-      rw [neg_div,one_div]
-      exact neg_le.mpr hε
-    filter_upwards [samples,tendsto_fst.eventually cutoff] with u hu cut
-    obtain ⟨radius,inner,upper⟩ := hu
-    have support := p086_l14 (G := G) pos radius
-    obtain ⟨_,integrable,swap,_⟩ := p086_l71 μ finite cont.upperSemicontinuousOn pos radius inner
-    refine lt_of_le_of_lt (EReal.coe_le_coe ?_) ba
-    rw [swap]
-    calc
-      _ ≤ ∫ w, b * p086_l11 C u.1 w ∂μ := by
-        apply integral_mono integrable ((support.1.continuous.integrable_of_hasCompactSupport
-          support.2.2.2).const_mul b)
-        intro w
-        by_cases zero : p086_l11 C u.1 w = 0
-        · simp [zero]
-        have hw : w ∈ ball (0 : G) u.1 := by rw [← support.2.2.1]; exact zero
-        apply mul_le_mul_of_nonneg_right _ (support.2.1 w)
-        apply EReal.coe_le_coe_iff.mp
-        exact (EReal.coe_toReal_le ((EReal.coe_ne_bot (-1 / u.1)).bot_lt.trans_le
-          le_sup_right).ne').trans (sup_le (upper w hw).le (EReal.coe_le_coe cut))
-      _ = b := by rw [integral_const_mul,unit _ radius,mul_one]
+  · exact mollificationEventuallyBelow μ opened finite cont.upperSemicontinuousOn pos unit inside
 
 local instance : UniformSpace EReal := uniformSpaceOfCompactR1
 
