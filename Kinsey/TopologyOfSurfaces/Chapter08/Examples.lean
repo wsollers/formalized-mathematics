@@ -160,9 +160,9 @@ theorem figure_8_6 (i j : Fin 3) (h : i ≠ j) (k : Fin 3) :
     change k ∈ ({i,j} : Finset (Fin 3)) ↔ _
     simp
   refine (weightAtNew (K := triangleRim) s k).trans ?_
-  by_cases hk : k = i ∨ k = j
-  · rw [if_pos (member.mpr hk),if_pos hk,size] <;> norm_num
-  · rw [if_neg (mt member.mp hk),if_neg hk]
+  split
+  next onEdge => rw [if_pos (member.mp onEdge),size] <;> norm_num
+  next offEdge => rw [if_neg (mt member.mpr offEdge)]
 abbrev HexagonBendsAtAllMidpoints := figure_8_6
 
 theorem p183_l03 (i : Fin 3) :

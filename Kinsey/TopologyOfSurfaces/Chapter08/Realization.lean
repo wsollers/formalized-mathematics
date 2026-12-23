@@ -59,7 +59,7 @@ lemma distribute (g : K.V → L.V) (x : X) (y : Y)
         unfold a
         rw [if_pos h]
         exact div_pos ((live _).mp e) (by exact_mod_cast Finset.card_pos.mpr e)) h
-    · simp [a,h]
+    · exact iff_of_false (by rw [show a i = 0 from if_neg h]; exact lt_irrefl _) h
   obtain ⟨z,hz⟩ := K.fill x a
     (by
       intro i
@@ -96,7 +96,10 @@ theorem p181_l21 [CompactSpace Y] {g : K.V → L.V} (h : OnFaces K.support L.sup
     simp only [Function.comp_apply,hu,collect]
     apply continuous_finsetSum
     intro v _
-    by_cases e : g v = w <;> simp [e,K.cont v]
+    by_cases sameVertex : g v = w
+    · simpa only [if_pos sameVertex] using K.cont v
+    · simp only [if_neg sameVertex]
+      exact continuous_const
   · intro x
     ext y
     constructor

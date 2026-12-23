@@ -37,7 +37,8 @@ lemma deeper {k n : ℕ} {g : (K.iter k).V → L.V} (p : Approx K L f k g)
     change theorem_7_8 (q.2.1.comp r.2.1) j
       (((K.iter m).subdivide.action.arrow j).onH (p184_l34 K j m z)) =
         theorem_7_8 q.2.1 j (p184_l34 K j m z)
-    rw [corollary_7_9,LinearMap.comp_apply,(theorem_8_2_simplicial (K.iter m) j).1 _]
+    rw [corollary_7_9 r.2.1 q.2.1 j,LinearMap.comp_apply,
+      (theorem_8_2_simplicial (K.iter m) j).1 _]
 
 theorem exercise_8_10 {k n : ℕ} {g : (K.iter k).V → L.V} {h : (K.iter n).V → L.V}
     (p : Approx K L f k g) (q : Approx K L f n h) (j : ℕ) :
@@ -93,7 +94,7 @@ theorem exercise_8_12 (K : Frame X) (L : Frame Y) (M : Frame Z)
   obtain ⟨k,g,a⟩ := theorem_8_11 K (L.iter n) hf
   obtain ⟨v,q,undo⟩ := back L j n
   have left : Approx K M (u ∘ f) k (h ∘ g) := exercise_8_11 a b
-  have right : Approx K L f k (v ∘ g) := exercise_8_11 a q
+  have right : Approx K L f k (v ∘ g) := exercise_8_11 (f := f) (u := id) a q
   have last : Approx L M u n h := b
   rw [via left,via right,via last]
   apply LinearMap.ext
@@ -101,7 +102,8 @@ theorem exercise_8_12 (K : Frame X) (L : Frame Y) (M : Frame Z)
   change theorem_7_8 (b.2.1.comp a.2.1) j (p184_l34 K j k z) =
     theorem_7_8 b.2.1 j (p184_l34 L j n
       (theorem_7_8 (q.2.1.comp a.2.1) j (p184_l34 K j k z)))
-  rw [corollary_7_9,corollary_7_9,LinearMap.comp_apply,LinearMap.comp_apply,undo]
+  rw [corollary_7_9 a.2.1 b.2.1 j,corollary_7_9 a.2.1 q.2.1 j,
+    LinearMap.comp_apply,LinearMap.comp_apply,undo]
 abbrev MatchMiddleSubdivision := @exercise_8_12
 
 theorem corollary_8_20 (K : Frame X) (L : Frame Y) (M : Frame Z)
