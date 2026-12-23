@@ -60,17 +60,17 @@ theorem aside_8_9_4 (D : Type*) [Nonempty D] (space : MetricSpace D) :
     @example_8_3_3 D Y space _ discrete f.val⟩
 abbrev ChangingDomainMetricsAlwaysGivesClosedSubspaces := @aside_8_9_4
 
-theorem p160_l15 : ∃ space : MetricSpace ℝ,
-    ContinuousPart ℝ ℝ ≠ @ContinuousPart ℝ ℝ space inferInstance := by
+theorem p160_l15 :
+    let usual : MetricSpace ℝ := inferInstance
+    ∃ space : MetricSpace ℝ, @ContinuousPart ℝ ℝ usual usual ≠ @ContinuousPart ℝ ℝ space usual := by
   have bounded : BoundedFunction rationalMark := by
     rw [BoundedFunction, definition_7_4_1, p153_l12]
     exact ((finite_singleton _).insert _).isBounded
   let marked : BMap ℝ ℝ := ⟨rationalMark, bounded⟩
-  let unit := (example_1_1_7 ℝ).toSpace
-  refine ⟨unit, fun same => ?_⟩
-  have belongs : marked ∈ @ContinuousPart ℝ ℝ unit inferInstance :=
-    continuous_def.mpr fun _ _ => ((example_4_3_6 ℝ).2.2 _).2
-  rw [← same] at belongs
+  refine ⟨(example_1_1_7 ℝ).toSpace, fun same => ?_⟩
+  have belongs : marked ∈ ContinuousPart ℝ ℝ := by
+    rw [same]
+    exact continuous_def.mpr fun _ _ => ((example_4_3_6 ℝ).2.2 _).2
   exact question_8_4_2_real.2.2 belongs
 abbrev ContinuousPartChangesWhenTheLineIsMadeDiscrete := p160_l15
 
