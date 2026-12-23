@@ -70,7 +70,8 @@ lemma restore {u : ℂ → ℝ} (pos : 0 < r) (d : Holomorphic f (upper r))
     (nz : ∀ z ∈ upper r, f z ≠ 0)
     (harm : Harmonic u (ball 0 r))
     (matchLog : ∀ z ∈ upper r, u z = Real.log ‖f z‖) :
-    ∃ F : ℂ → ℂ, AnalyticAt ℂ F 0 ∧ ∀ᶠ z in 𝓝 (0 : ℂ), 0 < z.im → F z = f z := by
+    ∃ F : ℂ → ℂ, AnalyticAt ℂ F 0 ∧ ∀ᶠ z in 𝓝 (0 : ℂ),
+      ‖F z‖ = Real.exp (u z) ∧ (0 < z.im → F z = f z) := by
   obtain ⟨g, analyticG, liftG⟩ := localLift (harm 0 (mem_ball_self pos))
   obtain ⟨s, hs, sub⟩ := Metric.mem_nhds_iff.mp
     ((isOpen_ball.eventually_mem (mem_ball_self (x := (0 : ℂ)) pos)).and
@@ -94,8 +95,74 @@ lemma restore {u : ℂ → ℝ} (pos : 0 < r) (d : Holomorphic f (upper r))
       (normOne z hz).le.trans (normOne q inner).ge
   have same := theorem_3_3_6 (openUpper s) (connectedUpper s) diff inner maxHere
   refine ⟨fun z => quotient q * exp (g z), analyticAt_const.mul analyticG.cexp, ?_⟩
-  filter_upwards [ball_mem_nhds (0 : ℂ) hs] with z hz sign
+  filter_upwards [ball_mem_nhds (0 : ℂ) hs] with z hz
+  refine ⟨?_, fun sign => ?_⟩
+  · rw [norm_mul, normOne q inner, one_mul, norm_exp, show (g z).re = u z from (sub hz).2.2]
   exact ((div_eq_iff (exp_ne_zero _)).mp (same z ⟨hz, sign⟩)).symm
+
+
+/-- Reflect through the target circle after straightening the source.
+Only the open upper half of the chart needs to be holomorphic. -/
+lemma mirrorChart (o : IsOpen U) (h : Biholomorphism f U disc) {φ : ℂ → ℂ}
+    (side : ∀ᶠ z in 𝓝 (0 : ℂ), (0 ≤ z.im → (φ z ∈ U ↔ 0 < z.im)) ∧
+      (0 ≤ z.im → ContinuousAt φ z) ∧ (0 < z.im → DifferentiableAt ℂ φ z)) :
+    ∃ F : ℂ → ℂ, AnalyticAt ℂ F 0 ∧ ∀ᶠ z in 𝓝 (0 : ℂ),
+      (‖F z‖ < 1 ↔ 0 < z.im) ∧ (‖F z‖ = 1 ↔ z.im = 0) ∧
+      (0 < z.im → F z = f (φ z)) := by
+  let m := modulus U f ∘ φ
+  have one : m 0 = 1 := outside (by simp [side.self_of_nhds.1 le_rfl])
+  have large : ∀ᶠ z in 𝓝 (0 : ℂ), 0 < m z :=
+    ((continuousModulus o h).continuousAt.comp (side.self_of_nhds.2.1 le_rfl)).eventually
+      (lt_mem_nhds (show 0 < m 0 from one.symm ▸ one_pos))
+  obtain ⟨r, pos, good⟩ := Metric.mem_nhds_iff.mp
+    (side.and large)
+  have toDomain (z) (hz : z ∈ upper r) := ((good hz.1).1.1 (show 0 < z.im from hz.2).le).mpr hz.2
+  have diff : Holomorphic (f ∘ φ) (upper r) :=
+    fun z hz => (h.2.1 _ (toDomain z hz)).comp z ((good hz.1).1.2.2 hz.2)
+  have nz : ∀ z ∈ upper r, (f ∘ φ) z ≠ 0 := by
+    intro z hz
+    have size : 0 < modulus U f (φ z) := (good hz.1).2
+    rw [inside (toDomain z hz)] at size
+    exact norm_pos_iff.mp size
+  let u := Real.log ∘ m
+  have cont : ContinuousOn u (ball 0 r ∩ {z | 0 ≤ z.im}) := by
+    intro z hz
+    exact (((continuousModulus o h).continuousAt.comp
+      ((good hz.1).1.2.1 hz.2)).log (good hz.1).2.ne').continuousWithinAt
+  have agrees (z) (hz : z ∈ upper r) : u z = Real.log ‖(f ∘ φ) z‖ :=
+    congrArg Real.log (inside (toDomain z hz))
+  have harm : Harmonic u (upper r) :=
+    harmCongr (openUpper r) (proposition_7_1_7 (openUpper r) diff nz)
+      (fun z hz => (agrees z hz).symm)
+  have vanish (z : ℂ) (hz : z ∈ ball 0 r) (axis : z.im = 0) : u z = 0 := by
+    have away : φ z ∉ U := by rw [(good hz).1.1 axis.ge, axis]; exact lt_irrefl _
+    simp [u, m, outside away]
+  obtain ⟨mirror, equal⟩ := theorem_7_3_3 isOpen_ball
+    (fun z hz => by simpa [mem_ball] using hz) cont harm vanish
+  obtain ⟨F, hol, trace⟩ := restore pos diff nz mirror (fun z hz =>
+    (equal (show z ∈ ball 0 r ∩ {w | 0 ≤ w.im} from ⟨hz.1, (show 0 < z.im from hz.2).le⟩)).trans (agrees z hz))
+  have negative (z) (hz : z ∈ upper r) : u z < 0 := by
+    rw [agrees z hz]
+    exact Real.log_neg (norm_pos_iff.mpr (nz z hz)) (h.1.mapsTo (toDomain z hz))
+  refine ⟨F, hol, ?_⟩
+  filter_upwards [ball_mem_nhds (0 : ℂ) pos, trace] with z hz info
+  refine ⟨?_, ?_, info.2⟩ <;> rw [info.1, OddMirror, p186_l18]
+  · rw [Real.exp_lt_one_iff]
+    rcases lt_trichotomy z.im 0 with lt | eq | gt
+    · rw [if_neg lt.not_ge]
+      have below := negative (conj z) ⟨by simpa [mem_ball] using hz, by simp [lt]⟩
+      exact iff_of_false (by linarith) lt.not_gt
+    · simp [eq, vanish z hz eq]
+    rw [if_pos gt.le]
+    exact iff_of_true (negative z ⟨hz, gt⟩) gt
+  · rw [Real.exp_eq_one_iff]
+    rcases lt_trichotomy z.im 0 with lt | eq | gt
+    · rw [if_neg lt.not_ge]
+      have below := negative (conj z) ⟨by simpa [mem_ball] using hz, by simp [lt]⟩
+      exact iff_of_false (neg_ne_zero.mpr below.ne) lt.ne
+    · simp [eq, vanish z hz eq]
+    rw [if_pos gt.le]
+    exact iff_of_false (negative z ⟨hz, gt⟩).ne gt.ne'
 
 def ChartAt (U : Set ℂ) (p : ℂ) : Prop :=
   ∃ φ : ℂ → ℂ, φ 0 = p ∧ AnalyticAt ℂ φ 0 ∧ deriv φ 0 ≠ 0 ∧
@@ -105,40 +172,13 @@ lemma localExtension (o : IsOpen U) (h : Biholomorphism f U disc)
     (chart : ChartAt U p) :
     ∃ F : ℂ → ℂ, AnalyticAt ℂ F p ∧ ∀ᶠ z in 𝓝 p, z ∈ U → F z = f z := by
   obtain ⟨φ, rfl, analyticφ, regular, side⟩ := chart
-  let m := modulus U f ∘ φ
-  have one : m 0 = 1 := outside (by simp [side.self_of_nhds])
-  have large : ∀ᶠ z in 𝓝 (0 : ℂ), 0 < m z :=
-    ((continuousModulus o h).continuousAt.comp analyticφ.continuousAt).eventually
-      (lt_mem_nhds (show 0 < m 0 from one.symm ▸ one_pos))
-  obtain ⟨r, pos, good⟩ := Metric.mem_nhds_iff.mp
-    (side.and (analyticφ.eventually_analyticAt.and large))
-  have toDomain (z) (hz : z ∈ upper r) := (good hz.1).1.mpr hz.2
-  have diff : Holomorphic (f ∘ φ) (upper r) :=
-    fun z hz => (h.2.1 _ (toDomain z hz)).comp z (good hz.1).2.1.differentiableAt
-  have nz : ∀ z ∈ upper r, (f ∘ φ) z ≠ 0 := by
-    intro z hz
-    have size : 0 < modulus U f (φ z) := (good hz.1).2.2
-    rw [inside (toDomain z hz)] at size
-    exact norm_pos_iff.mp size
-  let u := Real.log ∘ m
-  have cont : ContinuousOn u (ball 0 r ∩ {z | 0 ≤ z.im}) := by
-    intro z hz
-    exact (((continuousModulus o h).continuousAt.comp
-      (good hz.1).2.1.continuousAt).log (good hz.1).2.2.ne').continuousWithinAt
-  have agrees (z) (hz : z ∈ upper r) : u z = Real.log ‖(f ∘ φ) z‖ :=
-    congrArg Real.log (inside (toDomain z hz))
-  have harm : Harmonic u (upper r) :=
-    harmCongr (openUpper r) (proposition_7_1_7 (openUpper r) diff nz)
-      (fun z hz => (agrees z hz).symm)
-  have vanish (z : ℂ) (hz : z ∈ ball 0 r) (axis : z.im = 0) : u z = 0 := by
-    have away : φ z ∉ U := by rw [(good hz).1, axis]; exact lt_irrefl _
-    simp [u, m, outside away]
-  obtain ⟨mirror, equal⟩ := theorem_7_3_3 isOpen_ball
-    (fun z hz => by simpa [mem_ball] using hz) cont harm vanish
-  obtain ⟨F, hol, trace⟩ := restore pos diff nz mirror (fun z hz =>
-    (equal (show z ∈ ball 0 r ∩ {w | 0 ≤ w.im} from ⟨hz.1, (show 0 < z.im from hz.2).le⟩)).trans (agrees z hz))
+  obtain ⟨F, hol, info⟩ := mirrorChart (φ := φ) o h ((side.and
+    analyticφ.eventually_analyticAt).mono fun _ hz => ⟨fun _ => hz.1,
+      fun _ => hz.2.continuousAt, fun _ => hz.2.differentiableAt⟩)
+  have trace := info.mono fun _ hz => hz.2.2
+  obtain ⟨r, pos, good⟩ := Metric.mem_nhds_iff.mp analyticφ.eventually_analyticAt
   obtain ⟨A, B, _, openB, zero, _, _, bij, ψ, inverse, derivative⟩ :=
-    theorem_2_2_8 isOpen_ball (fun _ hz => (good hz).2.1.differentiableAt)
+    theorem_2_2_8 isOpen_ball (fun _ hz => (good hz).differentiableAt)
       (mem_ball_self pos) regular
   have image := bij.mapsTo zero
   have inv : ∀ᶠ z in 𝓝 (φ 0), φ (ψ z) = z :=

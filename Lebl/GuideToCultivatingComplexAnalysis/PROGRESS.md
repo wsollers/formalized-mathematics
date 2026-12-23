@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 246 modules and the book aggregate is
+The build target for all 249 modules and the book aggregate is
 `lake build Lebl.GuideToCultivatingComplexAnalysis`. The [issue register](coverage/issues.json)
 tracks statements that remain unresolved as printed. The notes below
 describe the original source inventory.
@@ -22,7 +22,7 @@ results of proof checking.
 | Chapter 3, Line Integrals and Rudimentary Cauchy Theorems | 52–90 | 97 | 266 | 15 | 1 | 282 |
 | Chapter 4, The Logarithm and Cauchy | 91–121 | 52 | 194 | 6 | 2 | 202 |
 | Chapter 5, Counting Zeros and Singularities | 122–147 | 76 | 205 | 8 | 4 | 217 |
-| Chapter 6, Montel and Riemann | 148–164 | 39 | 122 | 13 | 4 | 139 |
+| Chapter 6, Montel and Riemann | 148–164 | 39 | 123 | 13 | 3 | 139 |
 | Chapter 7, Harmonic Functions | 165–194 | 65 | 199 | 13 | 3 | 215 |
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
@@ -30,7 +30,7 @@ results of proof checking.
 | Appendix A, Metric Spaces | 231–265 | 79 | 42 | 245 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1772 | 503 | 38 | 2313 |
+| Cumulative | 6–294 | 607 | 1773 | 503 | 37 | 2313 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -204,8 +204,30 @@ For 6.1.4 the no-subsequence argument needs positive interval length;
 for 6.2.6(c) the real infimum needs a nonempty interpolation class.
 Both literal readings have separate counterexamples and corrected drafts.
 
-The two other open records are the polygon formula and the smooth
-boundary extension.
+The other open record concerns the smooth boundary extension.
+
+Remark 6.3.2 (`remark_6_3_2`) mentions the Schwarz–Christoffel formula
+without a proof. The supplied argument starts with the normalized
+Riemann map. Connectedness of the polygonal boundary gives simple
+connectivity by Proposition 4.3.7. Extend the map continuously by the
+Jordan case of Remark 6.3.3. At a corner of angle aπ, straighten the
+sector by a power and reflect the logarithm of the modulus. The same
+reflection lemma now serves the real analytic boundary argument below.
+Schwarz's lemma on an internally tangent disc gives a nonzero derivative
+in the straightened coordinate. Its local inverse gives the power
+description of the inverse Riemann map g, so each prevertex has its
+own vertex as inverse limit. Compactness gives all the prevertices.
+
+On an edge the straightened coordinate takes real values on the circle.
+Two tangential differentiations show that 1 + z g″/g′ is imaginary
+there. Subtract the terms (a − 1)z/(z − ξ) for the prevertices ξ.
+The simple zeros of the local coordinates give a continuous remainder
+even at the prevertices. Its real part on the circle has only finitely
+many possible values, hence is constant. Apply the maximum principle
+to the exponential of the remainder and of its negative. The value
+at zero fixes the remainder at one. Taking logarithmic derivatives of
+the finite product and integrating along a radius now gives the
+Schwarz–Christoffel integral and its global inverse property.
 
 The supplied proof of the Jordan case of Remark 6.3.3
 (`remark_6_3_3_jordan`) works for an arbitrary continuous simple
@@ -403,7 +425,7 @@ Appendix A. There are no exercises or open records in this appendix.
 **Book coverage:** All 607 source exercise headings match the manifest.
 Their 771 exercise records comprise 579 implemented, 179 referenced
 and 13 open. Those 13 affect distinct headings, leaving 594 headings
-with no open exercise part. The remaining 25 open records concern other items,
+with no open exercise part. The remaining 24 open records concern other items,
 including the boundary and covering results and the global inverse
 questions described above. Corrections do not close the original items.
 

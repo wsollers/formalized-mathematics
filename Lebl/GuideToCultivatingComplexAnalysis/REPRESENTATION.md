@@ -383,6 +383,21 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   biholomorphism from the domain onto the disc. Its extension agrees
   with the given map on the domain and is continuous on the closure.
 
+- Remark 6.3.2 (printed and PDF p. 158, lines 26–30) uses a bounded
+  polygonal domain with a simple closed boundary and a finite set V
+  of marked vertices. At each boundary point p the interior sector
+  has angle aπ, where 0 < a < 2 and a = 1 off V. In `Polygon.Corner`
+  the upper half-disc maps to the sector by t ↦ p + u(−it)ᵃ. On the
+  real diameter the two rays are outside the open domain. The
+  coordinate u controls orientation and scale.
+  For the normalized Riemann map f taking p₀ to zero, let F be its
+  continuous extension. The prevertices are ξ = F(p) for p in V.
+  `Polygon.formula` integrates the product of (1 − z/ξ)^(a − 1)
+  from zero to the argument along a segment, multiplies by a nonzero
+  constant and adds p₀. All bases lie in the right half-plane.
+  `remark_6_3_2` proves existence of these parameters and the two
+  inverse identities. Lebl gives no numerical parameter algorithm.
+
 ## Chapter 7
 
 - `Harmonic u U` specializes `InnerProductSpace.HarmonicOnNhd` to
