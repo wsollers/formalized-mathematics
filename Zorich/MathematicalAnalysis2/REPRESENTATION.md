@@ -111,3 +111,21 @@ an open singleton neighborhood missing the ball yet belongs to the
 closed ball. The exact exterior uses the closure of the open ball.
 For Euclidean space at positive radius, Volume I §7.1 Example 7
 gives the asserted sphere and the two exterior descriptions agree.
+
+### Subspaces (§9.1.3)
+
+Definition 9 (printed p. 7, PDF 24:9–11) identifies the smaller
+space with its image by an injective inclusion preserving distances.
+For a subset this map forgets the membership proof. Intersections
+with ambient sets are preimages under this inclusion. For Example 14
+one horizontal step toward the interior disproves ambient closedness
+and one vertical step from the origin disproves ambient openness.
+
+For Example 15 (PDF 24:33–36), inclusion sends a continuous function
+to its Riemann class from Example 9. Under (9.7) both distances use
+the same representatives. Equality of classes implies equality of
+continuous functions on a nondegenerate interval. For (9.6), compare
+the constant one with the function (t−a)/(b−a). Both have uniform
+distance one from zero. The difference of their p-th powers is
+nonnegative and strictly positive at a. Volume I §6.2 Exercise 1(a)
+makes the difference of their integrals strictly positive.

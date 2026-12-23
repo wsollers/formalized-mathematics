@@ -1,14 +1,15 @@
 # Mathematical Analysis II
 
-The source pass covers §9.1.1–2 through Proposition 2 (printed pp. 1–6,
-PDF 18:1–23:44). The next item is §9.1.3 on PDF 24.
+The source pass covers §9.1.1–3 through Example 15 (printed pp. 1–7,
+PDF 18:1–24:36). The next item is §9.1.4 on PDF 24.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
 |---|---:|---:|---:|---:|---:|
 | §9.1.1 Definition and examples | 18–21 | 37 | 0 | 1 | 38 |
 | §9.1.2 Open and closed sets | 22–23 | 31 | 0 | 4 | 35 |
-| Cumulative | 18–23 | 68 | 0 | 5 | 73 |
+| §9.1.3 Subspaces | 24 | 11 | 0 | 0 | 11 |
+| Cumulative | 18–24 | 79 | 0 | 5 | 84 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -29,6 +30,11 @@ readings remain open with separate proofs of the obstructions and
 corrections. These concern the corner of the square, the inequality
 for the exterior, the ambient set in Definition 6 and the possible
 gap between a closed ball and the closure of an open ball.
+
+Section 9.1.3 derives the open and closed traces from relative balls.
+Example 14 checks both relative properties of the axis segment.
+Example 15 verifies the inclusion for (9.7) and proves the mismatch
+for (9.6) on every nondegenerate closed interval.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
