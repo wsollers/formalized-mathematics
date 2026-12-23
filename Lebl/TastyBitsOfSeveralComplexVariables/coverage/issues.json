@@ -60,7 +60,6 @@
     {"id":"exercise_2_4_17_a","pdf":[83,83],"lines":[32,35],"issue":"The infinite-sum theorem including the minus-infinity case is missing."},
     {"id":"exercise_2_4_17_b","pdf":[83,83],"lines":[36,37],"issue":"Need summability at zero versus divergence at the poles. The first pole lies on the boundary rather than in the disc as initially stipulated."},
     {"id":"exercise_2_4_17_c","pdf":[83,83],"lines":[38,40],"issue":"No uniform polar-coordinate integral estimate and limiting argument to get almost everywhere finiteness."},
-    {"id":"exercise_2_4_24","pdf":[85,85],"lines":[56,58],"issue":"Addition of two extended subharmonic line restrictions still needs a submean or harmonic replacement proof."},
     {"id":"theorem_2_4_10","pdf":[85,87],"lines":[59,104],"issue":"The cutoff and smooth radial kernels are drafted; normalization, convolution regularity, submeans, domination and convergence remain."},
     {"id":"p086_l16","pdf":[86,86],"lines":[16,22],"issue":"Missing strict positivity of the integral and the real-dimension change of variables."},
     {"id":"p086_l71","pdf":[86,86],"lines":[69,79],"issue":"Missing local extension and integrability bookkeeping for differentiation under the integral."},

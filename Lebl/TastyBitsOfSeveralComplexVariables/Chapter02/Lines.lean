@@ -4,6 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
+import Mathlib.Analysis.Convex.PartitionOfUnity
 
 noncomputable section
 namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
@@ -507,6 +508,150 @@ theorem exercise_2_4_20 (opened : IsOpen U) :
 abbrev PluriharmonicIffLocalHolomorphicParts := @exercise_2_4_20
 
 end LocalHolomorphicParts
+
+section PositiveCombinations
+
+private lemma positiveScale_lt {c : ℝ} (pos : 0 < c) (t : EReal) (b : ℝ) :
+    ↑c * t < ↑b ↔ t < ↑(b / c) := by
+  induction t with
+  | bot => simp [EReal.coe_mul_bot_of_pos pos]
+  | top => simp [EReal.coe_mul_top_of_pos pos]
+  | coe t => rw [← EReal.coe_mul,EReal.coe_lt_coe_iff,EReal.coe_lt_coe_iff,
+      lt_div_iff₀ pos,mul_comm]
+
+private lemma positiveScale_le {c : ℝ} (pos : 0 < c) (t : EReal) (b : ℝ) :
+    ↑c * t ≤ ↑b ↔ t ≤ ↑(b / c) := by
+  induction t with
+  | bot => simp [EReal.coe_mul_bot_of_pos pos]
+  | top => simp [EReal.coe_mul_top_of_pos pos]
+  | coe t => rw [← EReal.coe_mul,EReal.coe_le_coe_iff,EReal.coe_le_coe_iff,
+      le_div_iff₀ pos,mul_comm]
+
+private lemma positiveScale_upper {X : Type*} [TopologicalSpace X] {s : Set X} {u : X → EReal}
+    {c : ℝ} (pos : 0 < c) (finite : ∀ x ∈ s, u x ≠ ⊤) (upper : UpperSemicontinuousOn u s) :
+    (∀ x ∈ s, ↑c * u x ≠ ⊤) ∧ UpperSemicontinuousOn (fun x => ↑c * u x) s := by
+  constructor
+  · intro x hx
+    obtain ⟨b,hb,_⟩ := EReal.exists_between_coe_real (finite x hx).lt_top
+    have bound : ↑c * u x < ↑(b * c) :=
+      (positiveScale_lt pos _ _).mpr (by rwa [mul_div_cancel_right₀ _ pos.ne'])
+    exact bound.ne_top
+  · intro x hx y hy
+    obtain ⟨b,hb,by'⟩ := EReal.exists_between_coe_real hy
+    exact (upper x hx _ ((positiveScale_lt pos _ _).mp hb)).mono
+      fun z hz => ((positiveScale_lt pos _ _).mpr hz).trans by'
+
+lemma p078_l30.positiveScale {s : Set ℂ} {u : ℂ → EReal} (h : p078_l30 s u)
+    {c : ℝ} (pos : 0 < c) : p078_l30 s (fun x => ↑c * u x) := by
+  obtain ⟨finite,upper⟩ := positiveScale_upper pos h.1 h.2.1
+  refine ⟨finite,upper,?_⟩
+  intro a r hr subset H continuous harmonic edge x hx
+  have compare : HarmonicOnNhd (fun y => H y / c) (ball a r) := by
+    simpa only [Pi.smul_def,smul_eq_mul,div_eq_inv_mul] using harmonic.const_smul (c := c⁻¹)
+  exact (positiveScale_le pos _ _).mpr (h.2.2 a r hr subset _ (continuous.div_const c) compare
+    (fun y hy => (positiveScale_le pos _ _).mp (edge y hy)) x hx)
+
+-- A strict upper bound for u + v on a circle can be split into two
+-- continuous upper bounds. Local constant choices form intervals.
+private lemma splitBoundaryBound {s : Set ℂ} {u v : ℂ → EReal} {H : ℂ → ℝ}
+    (compact : IsCompact s) (hu : UpperSemicontinuousOn u s) (hv : UpperSemicontinuousOn v s)
+    (finite : ∀ x ∈ s, u x ≠ ⊤) (finiteV : ∀ x ∈ s, v x ≠ ⊤)
+    (continuous : ContinuousOn H s)
+    (strict : ∀ x ∈ s, u x + v x < ↑(H x)) :
+    ∃ b : ℂ → ℝ, ContinuousOn b s ∧ ∀ x ∈ s, u x ≤ ↑(b x) ∧ v x ≤ ↑(H x - b x) := by
+  classical
+  letI : CompactSpace s := isCompact_iff_compactSpace.mp compact
+  let choices (x : s) := {m : ℝ | u x ≤ ↑m ∧ v x ≤ ↑(H x - m)}
+  have intervals (x : s) : Convex ℝ (choices x) := by
+    rw [convex_iff_ordConnected]
+    constructor
+    intro a ha b hb m hm
+    exact ⟨ha.1.trans (EReal.coe_le_coe hm.1),
+      hb.2.trans (EReal.coe_le_coe (sub_le_sub_left hm.2 _))⟩
+  have restrictUpper {w : ℂ → EReal} (hw : UpperSemicontinuousOn w s) :
+      UpperSemicontinuous (fun x : s => w x) :=
+    upperSemicontinuousOn_univ_iff.mp
+      (hw.comp continuous_subtype_val.continuousOn (fun x _ => x.property))
+  have nearby (x : s) : ∃ m, ∀ᶠ y in 𝓝 x, m ∈ choices y := by
+    have bound : u x < ↑(H x) - v x :=
+      (EReal.lt_sub_iff_add_lt (.inr (finite _ x.property))
+        (.inl (finiteV _ x.property))).mpr (strict _ x.property)
+    obtain ⟨m,left,right⟩ := EReal.exists_between_coe_real bound
+    have below : v x < ↑(H x - m) := by
+      rw [EReal.coe_sub,EReal.lt_sub_iff_add_lt (.inl (EReal.coe_ne_bot _))
+        (.inl (EReal.coe_ne_top _)),add_comm]
+      exact EReal.add_lt_of_lt_sub right
+    obtain ⟨n,low,high⟩ := EReal.exists_between_coe_real below
+    have cont : Continuous (fun y : s => H y - m) :=
+      (continuousOn_iff_continuous_restrict.mp continuous).sub continuous_const
+    refine ⟨m,?_⟩
+    filter_upwards [restrictUpper hu x _ left,restrictUpper hv x _ low,
+      cont.continuousAt (lt_mem_nhds (EReal.coe_lt_coe_iff.mp high))] with y hy hvy hy'
+    exact ⟨hy.le,hvy.le.trans (EReal.coe_le_coe (le_of_lt hy'))⟩
+  obtain ⟨b,hb⟩ := exists_continuous_forall_mem_convex_of_local_const intervals nearby
+  let B (x : ℂ) := if h : x ∈ s then b ⟨x,h⟩ else 0
+  refine ⟨B,continuousOn_iff_continuous_restrict.mpr ?_,?_⟩
+  · have same : s.restrict B = b := by ext y; simp [B]
+    rw [same]
+    exact b.continuous
+  · intro x hx
+    simpa [choices,B,hx] using hb ⟨x,hx⟩
+
+-- Replace the first boundary bound by its Poisson extension. The
+-- difference from the harmonic majorant bounds the second summand.
+lemma p078_l30.add {s : Set ℂ} {u v : ℂ → EReal} (hu : p078_l30 s u) (hv : p078_l30 s v) :
+    p078_l30 s (fun x => u x + v x) := by
+  refine ⟨fun x hx => EReal.add_ne_top (hu.1 _ hx) (hv.1 _ hx),
+    hu.2.1.add' hv.2.1 (fun x hx =>
+      EReal.continuousAt_add (.inl (hu.1 _ hx)) (.inr (hv.1 _ hx))),?_⟩
+  intro a r hr subset H continuous harmonic edge x hx
+  by_contra! above
+  obtain ⟨k,larger,smaller⟩ := EReal.exists_between_coe_real above
+  let δ := k - H x
+  have positive : 0 < δ := sub_pos.mpr (EReal.coe_lt_coe_iff.mp larger)
+  let K := fun y => H y + δ
+  have contK : ContinuousOn K (closedBall a r) := continuous.add continuousOn_const
+  have harmK : HarmonicOnNhd K (ball a r) := harmonic.add (harmonicOnNhd_const δ)
+  have circle : sphere a r ⊆ s := sphere_subset_closedBall.trans subset
+  obtain ⟨b,contB,split⟩ := splitBoundaryBound (isCompact_sphere a r)
+    (hu.2.1.mono circle) (hv.2.1.mono circle)
+    (fun y hy => hu.1 y (circle hy)) (fun y hy => hv.1 y (circle hy))
+    (contK.mono sphere_subset_closedBall)
+    (fun y hy => (edge y hy).trans_lt (EReal.coe_lt_coe_iff.mpr (lt_add_of_pos_right _ positive)))
+  obtain ⟨harmP,contP,trace⟩ := (exercise_2_4_6 hr contB).1
+  rw [closure_ball _ hr.ne'] at contP
+  rw [frontier_ball _ hr.ne'] at trace
+  let P := discPoisson a r b
+  have left : u x ≤ ↑(P x) := hu.2.2 a r hr subset P contP harmP
+    (fun y hy => by rw [show P y = b y from trace hy]; exact (split y hy).1) x hx
+  have right : v x ≤ ↑(K x - P x) := hv.2.2 a r hr subset (K - P) (contK.sub contP)
+    (harmK.sub harmP) (fun y hy => by
+      rw [Pi.sub_apply,show P y = b y from trace hy]
+      exact (split y hy).2) x hx
+  have bound := add_le_add left right
+  have sum : P x + (K x - P x) = k := by unfold K δ; ring
+  rw [← EReal.coe_add,sum] at bound
+  exact smaller.not_ge bound
+
+lemma p084_l03.positiveScale (h : p084_l03 U f) {c : ℝ} (pos : 0 < c) :
+    p084_l03 U (fun x => ↑c * f x) := by
+  obtain ⟨finite,upper⟩ := positiveScale_upper pos h.1 h.2.1
+  exact ⟨finite,upper,fun a v => (h.2.2 a v).positiveScale pos⟩
+
+lemma p084_l03.add (hf : p084_l03 U f) (hg : p084_l03 U g) :
+    p084_l03 U (fun x => f x + g x) :=
+  ⟨fun x hx => EReal.add_ne_top (hf.1 x hx) (hg.1 x hx),
+    hf.2.1.add' hg.2.1 (fun x hx =>
+      EReal.continuousAt_add (.inl (hf.1 x hx)) (.inr (hg.1 x hx))),
+    fun a v => (hf.2.2 a v).add (hg.2.2 a v)⟩
+
+theorem exercise_2_4_24 {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
+    (hf : p084_l03 U f) (hg : p084_l03 U g) :
+    p084_l03 U (fun x => ↑a * f x + ↑b * g x) :=
+  (hf.positiveScale ha).add (hg.positiveScale hb)
+abbrev PlurisubharmonicPositiveCombination := @exercise_2_4_24
+
+end PositiveCombinations
 
 lemma support_psh {u : E → ℝ} (o : IsOpen U) (c : ContinuousOn u U)
     (h : ∀ p ∈ U, ∃ F : E → ℂ, DifferentiableOn ℂ F U ∧ (F p).re = u p ∧
