@@ -37,7 +37,11 @@ theorem smallProductsLimit {G : Type*} [TopologicalSpace G] {operation : G → G
     (second : Tendsto g atTop (𝓝 e)) : Tendsto (fun i => operation (f i) (g i)) atTop (𝓝 e) := by
   intro U near
   obtain ⟨V,inner,inside⟩ := small U near
-  exact mem_of_superset (inter_mem (first inner) (second inner)) fun i h => inside _ h.1 _ h.2
+  have firstIn : f ⁻¹' V ∈ (atTop : Filter D) := first inner
+  have secondIn : g ⁻¹' V ∈ (atTop : Filter D) := second inner
+  change {i | operation (f i) (g i) ∈ U} ∈ (atTop : Filter D)
+  exact mem_of_superset (inter_mem firstIn secondIn) fun i both =>
+    inside (f i) both.1 (g i) both.2
 
 theorem problem_3_5_105 {G : Type*} [Group G] [TopologicalSpace G]
     (small : SmallProducts (· * ·) (1 : G)) {f g : Net D G}
