@@ -54,8 +54,10 @@ lemma capOpen : IsOpen (positiveCap pivot) :=
   isOpen_lt continuous_const (by fun_prop : Continuous (fun base : UnitSphere n => base.val pivot))
 
 lemma capSeparated (base) (member : base ∈ positiveCap pivot) :
-    (antipode n).f base ∉ positiveCap pivot :=
-  not_lt.mpr (neg_nonpos.mpr (le_of_lt member))
+    (antipode n).f base ∉ positiveCap pivot := by
+  change 0 < base.val pivot at member
+  change ¬ 0 < -(base.val pivot)
+  exact not_lt.mpr (neg_nonpos.mpr member.le)
 
 lemma tangentSaturation :
     (tangentAntipode n).π '' (foot ⁻¹' positiveCap pivot) =
@@ -68,7 +70,10 @@ lemma tangentSaturation :
   · rintro ⟨base,inside,same⟩
     rcases (lineRel n base (foot point)).mp same with rfl|opposite
     · exact ⟨point,inside,rfl⟩
-    · exact ⟨(tangentAntipode n).f point,opposite ▸ inside,
+    · have oppositeInside : (antipode n).f (foot point) ∈ positiveCap pivot := by
+        rw [← opposite]
+        exact inside
+      exact ⟨(tangentAntipode n).f point,oppositeInside,
         ((tangentAntipode n).same _ _).mpr (.inr rfl)⟩
 
 def projectiveChart : ↥(projectiveFoot ⁻¹' projectivePatch pivot) ≃ₜ

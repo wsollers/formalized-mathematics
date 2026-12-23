@@ -26,23 +26,24 @@ abbrev ProjectionBetweenTransversePlanes := @p198_l04
 theorem p198_l04_open (reference : Planes ℝ n k) :
     IsOpen {plane : Planes ℝ n k | Disjoint plane.val reference.valᗮ} := by
   let sphere := Metric.sphere (0 : Coord ℝ n) 1
-  letI : CompactSpace ↥sphere := (isCompact_sphere _ _).compactSpace
+  letI : CompactSpace ↥sphere := isCompact_iff_compactSpace.mp (isCompact_sphere (0 : Coord ℝ n) 1)
   letI := compactFrames (K := ℝ) (n := n) (k := k)
   letI := exercise_5_2_91_grassmann (K := ℝ) (n := n) (k := k)
   let read (pair : Frame ℝ n k × ↥sphere) := frameSpan pair.1
   let vector (pair : Frame ℝ n k × ↥sphere) := pair.2.val
   have continuousVector : Continuous vector := continuous_snd.subtype_val
-  have continuousProjection : Continuous (fun pair => projection (read pair) (vector pair)) := by
+  have continuousProjection : Continuous (fun pair => Chapter05.projection (read pair) (vector pair)) := by
     have formula (frame : Frame ℝ n k) (x : Coord ℝ n) :
-        projection (frameSpan frame) x = ∑ i, ⟪frame.val i,x⟫_ℝ • frame.val i := by
-      simpa [projection,map_sum] using congrArg (frameSpan frame).val.subtype
+        Chapter05.projection (frameSpan frame) x = ∑ i, ⟪frame.val i,x⟫_ℝ • frame.val i := by
+      have frameExpansion := congrArg (frameSpan frame).val.subtype
         ((frameBasis frame).orthogonalProjectionOnto_apply_eq_sum x)
+      simpa [Chapter05.projection,map_sum] using frameExpansion
     simp only [read,formula]
     refine continuous_finsetSum _ fun index _ => ?_
     have column : Continuous (fun pair : Frame ℝ n k × ↥sphere => pair.1.val index) :=
       (continuous_apply index).comp continuous_fst.subtype_val
-    exact (column.inner continuousVector).smul column
-  let witnesses := {pair | projection (read pair) (vector pair) = vector pair ∧
+    exact (column.inner (𝕜 := ℝ) continuousVector).smul column
+  let witnesses := {pair | Chapter05.projection (read pair) (vector pair) = vector pair ∧
     vector pair ∈ reference.valᗮ}
   have closed : IsClosed witnesses := (isClosed_eq continuousProjection continuousVector).inter
     (reference.val.isClosed_orthogonal.preimage continuousVector)
@@ -63,7 +64,8 @@ theorem p198_l04_open (reference : Planes ℝ n k) :
       have zero := Submodule.disjoint_def.mp transverse (vector pair)
         ((read pair).val.starProjection_eq_self_iff.mp fixed) normal
       have unit : ‖vector pair‖ = 1 := mem_sphere_zero_iff_norm.mp pair.2.property
-      exact zero_ne_one ((norm_zero _).symm.trans ((congrArg norm zero).symm.trans unit))
+      have nonzero : vector pair ≠ 0 := norm_ne_zero_iff.mp (unit.trans_ne one_ne_zero)
+      exact nonzero zero
   rw [← isClosed_compl_iff,complement]
   exact (p101_l04.continuous.comp continuous_fst).isClosedMap _ closed
 abbrev TransversePlanePatchOpen := @p198_l04_open
