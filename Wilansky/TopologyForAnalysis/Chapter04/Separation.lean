@@ -59,8 +59,9 @@ theorem p067_l07 : ¬ @T1Space ℝ rayTopology := by
   exact (by norm_num : (2 : ℝ) ≠ 1) follows.eq
 abbrev UpperRaysNotTOne := p067_l07
 
-theorem p067_l08 (X : Type*) : @T1Space X .cofinite :=
-  ⟨fun x => (example_2_1_9 _).2 (.inr (finite_singleton x))⟩
+theorem p067_l08 (X : Type*) : @T1Space X .cofinite := by
+  letI : TopologicalSpace X := .cofinite
+  exact ⟨fun x => (example_2_1_9 {x}).2 (.inr (finite_singleton x))⟩
 abbrev CofiniteClosedPoints := p067_l08
 
 theorem theorem_4_1_1 : T1Space X ↔ ∀ S : Set X, S.Finite → IsClosed S :=
@@ -187,8 +188,8 @@ theorem p069_l05 (X : Type*) : @NormalSpace X ⊤ := by
   letI : TopologicalSpace X := ⊤
   have opened (S : Set X) (closed : IsClosed S) : IsOpen S := by
     rcases (TopologicalSpace.isOpen_top_iff _).1 closed.isOpen_compl with empty | full
-    · rw [compl_eq_empty_iff.mp empty]; exact isOpen_univ
-    · rw [compl_eq_univ_iff.mp full]; exact isOpen_empty
+    · rw [← compl_compl S, empty, compl_empty]; exact isOpen_univ
+    · rw [← compl_compl S, full, compl_univ]; exact isOpen_empty
   exact ⟨fun A B left right apart =>
     ⟨A,B,opened A left,opened B right,Subset.rfl,Subset.rfl,apart⟩⟩
 abbrev IndiscreteNormal := p069_l05
