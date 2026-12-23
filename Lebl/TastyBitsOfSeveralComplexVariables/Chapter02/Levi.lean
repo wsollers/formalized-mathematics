@@ -595,6 +595,74 @@ theorem p077_l45 (r : E → ℝ) (p : E) :
     exact le_antisymm (neg_nonneg.mp ne) (a v hv)
 abbrev TwoSidedLevi := @p077_l45
 
+-- In Exercise 2.3.20 we count the free coordinates by n, so the
+-- ambient space has complex dimension n+1, including the case n = 0.
+theorem exercise_2_3_20 {V : Set ℂ} (smooth : p054_l25 V) (n : ℕ) :
+    let U := V ×ˢ (univ : Set (Space n))
+    p054_l25 U ∧ p077_l44 (frontier U) := by
+  let U := V ×ˢ (univ : Set (Space n))
+  let projection := ContinuousLinearMap.fst ℝ ℂ (Space n)
+  have lift (p : ℂ × Space n) (hp : p ∈ frontier U) :
+      ∃ s, oriented ∞ U p s ∧ ∀ v : p064_l110 s p, p066_l71 s p v = 0 := by
+    have base : p.1 ∈ frontier V := by simpa [U] using hp
+    obtain ⟨r,regular,sides⟩ := smooth.2 p.1 base
+    obtain ⟨_,W,near,opened,diff,level⟩ := regular
+    let s := r ∘ projection
+    have derivative (q : ℂ × Space n) (hq : q.1 ∈ W) :
+        fderiv ℝ s q = (fderiv ℝ r q.1).comp projection :=
+      (((diff.contDiffAt (opened.mem_nhds hq)).differentiableAt (by simp)).hasFDerivAt.comp
+        q projection.hasFDerivAt).fderiv
+    have plane : oriented ∞ U p s := by
+      refine ⟨⟨hp,projection ⁻¹' W,projection.continuous.continuousAt.preimage_mem_nhds near,
+        opened.preimage projection.continuous,
+        diff.comp projection.contDiff.contDiffOn (fun _ hx => hx),?_⟩,?_⟩
+      · intro q hq
+        refine ⟨?_,?_⟩
+        · rw [derivative q hq]
+          intro vanishes
+          apply (level q.1 hq).1
+          ext1 w
+          exact DFunLike.congr_fun vanishes (w,0)
+        · simpa [U,s,projection] using (level q.1 hq).2
+      · filter_upwards [projection.continuous.continuousAt.eventually sides] with q signs
+        simpa [U,s,projection,closure_prod_eq] using signs
+    refine ⟨s,plane,?_⟩
+    rintro ⟨v,tangent,rotated⟩
+    have first : fderiv ℝ s p = (fderiv ℝ r p.1).comp projection :=
+      derivative p (mem_of_mem_nhds near)
+    rw [first] at tangent rotated
+    change fderiv ℝ r p.1 v.1 = 0 at tangent
+    change fderiv ℝ r p.1 (I • v.1) = 0 at rotated
+    -- A nonzero planar component together with its rotation would
+    -- span the plane and force dr to vanish.
+    have vertical : v.1 = 0 := by
+      by_contra nonzero
+      apply (level p.1 (mem_of_mem_nhds near)).1
+      ext1 w
+      have expand : w = (w/v.1).re • v.1 + (w/v.1).im • (I • v.1) := by
+        rw [← Complex.coe_smul,← Complex.coe_smul,← mul_smul,← add_smul,re_add_im,
+          smul_eq_mul,div_mul_cancel₀ _ nonzero]
+      conv_lhs => rw [expand]
+      rw [map_add,map_smul,map_smul,tangent,rotated]
+      simp
+    have nearby : fderiv ℝ s =ᶠ[𝓝 p] fun q => (fderiv ℝ r q.1).comp projection := by
+      filter_upwards [projection.continuous.continuousAt.preimage_mem_nhds near] with q hq
+      exact derivative q hq
+    have twice : ContDiffAt ℝ 1 (fderiv ℝ r) p.1 :=
+      (diff.contDiffAt near).fderiv_right (WithTop.coe_le_coe.mpr le_top)
+    have along := twice.differentiableAt_one.hasFDerivAt.comp p projection.hasFDerivAt
+    have hessian (w : ℂ × Space n) : p058_l58 s p w w = p058_l58 r p.1 w.1 w.1 := by
+      unfold p058_l58
+      erw [nearby.fderiv_eq,(along.clm_comp (hasFDerivAt_const projection p)).fderiv]
+      simp [projection]
+    simp [p066_l71,p068_l03,hessian,vertical]
+  exact ⟨⟨smooth.1.prod isOpen_univ,fun p hp =>
+    let ⟨s,plane,_⟩ := lift p hp
+    ⟨s,plane⟩⟩,fun p hp =>
+    let ⟨s,plane,flat⟩ := lift p hp
+    ⟨s,plane.1,flat⟩⟩
+abbrev PlanarProductLeviFlat := @exercise_2_3_20
+
 theorem exercise_2_3_21 (L : E →L[ℝ] ℝ) (h : L ≠ 0) (a : ℝ) :
     p077_l44 {x | L x = a} := by
   let r (x) := L x - a
