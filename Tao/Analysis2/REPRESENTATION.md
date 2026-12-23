@@ -531,3 +531,30 @@ quadratic minorant. The zero exponent has no real reciprocal square
 root and is unnecessary for the normalization. The discussion of
 the Dirac delta in Remark 3.8.7 gives motivation for the approximation
 and specifies no topology or mode of convergence to a distribution.
+
+## §3.8 Convolution and uniform polynomial approximation
+
+Convolution uses the Riemann integral just defined for continuous
+compactly supported functions. The fallback value for a missing
+integral is irrelevant on this domain by `p073_l43`. Some properties
+need compact support of only one factor. Commutativity reflects the
+interval by y ↦ x−y with the decreasing substitution from Volume I.
+Remark 3.8.10 lists applications without a mathematical assertion.
+
+For Lemma 3.8.13 the finite binomial expansion comes from Volume I,
+Exercise 7.1.4. A square sum with zero entries for k>j accounts for
+the triangular limits after reversal. Each resulting coefficient
+has its own real Riemann integral. A separate example shows why the
+polynomial identity need only hold on [0,1].
+
+For Lemma 3.8.14 the estimates hold on the entire line. Continuity
+extends the strict bound for |y|<δ to a weak bound at the endpoints.
+The proof splits the integral at both endpoints, as in Exercise
+3.8.6. The three corollaries successively handle supported functions,
+functions vanishing at the endpoints and arbitrary functions on the
+unit interval. Theorem 3.8.3 composes with the inverse affine map on
+proper intervals. The constant value f(a) handles the empty interval
+and singleton separately. The density statement uses §3.4's uniform
+metric on bounded maps. Exercise 3.8.8 uses uniform convergence of
+products and Volume I's zero-integral criterion for nonnegative
+continuous functions.

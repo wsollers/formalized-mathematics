@@ -47,3 +47,9 @@ import Tao.Analysis2.Chapter03.IntervalPolynomials
 import Tao.Analysis2.Chapter03.CompactSupport
 import Tao.Analysis2.Chapter03.PolynomialKernels
 import Tao.Analysis2.Chapter03.NormalizedKernel
+import Tao.Analysis2.Chapter03.Convolution
+import Tao.Analysis2.Chapter03.ConvolutionPolynomial
+import Tao.Analysis2.Chapter03.ApproximationBound
+import Tao.Analysis2.Chapter03.WeierstrassApproximation
+import Tao.Analysis2.Chapter03.PolynomialDensity
+import Tao.Analysis2.Chapter03.PolynomialLocality
