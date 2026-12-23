@@ -14,7 +14,7 @@ theorem p282_l25_counterexample :
   refine ⟨⟨singleton_nonempty _, fun A B => ?_⟩, mem_singleton _⟩
   have equal : A = B := Subtype.ext ((mem_singleton_iff.mp A.property).trans
     (mem_singleton_iff.mp B.property).symm)
-  rw [equal]; exact .refl
+  rw [equal]
 abbrev EmptyMemberCanFormAOneVertexChain := @p282_l25_counterexample
 
 theorem p282_l25_corrected {family : Set (Set X)} (chain : NonemptyOverlapChain family)
