@@ -5,6 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
 import Mathlib.Analysis.Convex.PartitionOfUnity
+import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 
 noncomputable section
 namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
@@ -842,6 +843,46 @@ theorem p086_l14 [FiniteDimensional ℂ G] {C ε : ℝ} (c : 0 < C) (e : 0 < ε)
   exact isCompact_closedBall _ _
 
 abbrev BumpSupport := @p086_l14
+
+open MeasureTheory in
+theorem p086_l16 [FiniteDimensional ℂ G] [MeasurableSpace G] [BorelSpace G]
+    (μ : Measure G) [Measure.IsAddHaarMeasure μ] :
+    ∃ C : ℝ, 0 < C ∧ (∫ x, p086_l04 C x ∂μ) = 1 ∧
+      ∀ ε : ℝ, 0 < ε → (∫ x, p086_l11 C ε x ∂μ) = 1 := by
+  -- The unnormalized bump is positive at the origin. Compact support
+  -- makes its integral finite, so its reciprocal is the desired C.
+  let g := p086_l04 (G := G) 1
+  have cont : Continuous g := (exercise_2_4_25 1).continuous
+  have support : Function.support g = ball 0 1 ∧ HasCompactSupport g := by
+    have unscaled : p086_l11 (G := G) 1 1 = g := by
+      funext x
+      simp [p086_l11,g]
+    rw [← unscaled]
+    exact (p086_l14 one_pos one_pos).2.2
+  have nonneg : 0 ≤ g := fun x => mul_nonneg zero_le_one (expNegInvGlue.nonneg _)
+  have origin : g 0 ≠ 0 := by
+    change (0 : G) ∈ Function.support g
+    rw [support.1]
+    exact mem_ball_self one_pos
+  have mass : 0 < ∫ x, g x ∂μ :=
+    integral_pos_of_integrable_nonneg_nonzero cont (cont.integrable_of_hasCompactSupport
+      support.2) nonneg origin
+  let C := (∫ x, g x ∂μ)⁻¹
+  have unit : (∫ x, p086_l04 C x ∂μ) = 1 := by
+    have scale : p086_l04 (G := G) C = fun x => C * g x := by
+      funext x
+      simp [g,p086_l04]
+    rw [scale,integral_const_mul]
+    exact inv_mul_cancel₀ mass.ne'
+  refine ⟨C,inv_pos.mpr mass,unit,?_⟩
+  intro ε positive
+  -- The dilation acts in real dimension 2n.
+  unfold p086_l11
+  rw [integral_const_mul,Measure.integral_comp_inv_smul_of_nonneg μ _ positive.le,unit,
+    ← Module.finrank_mul_finrank ℝ ℂ,finrank_real_complex,smul_eq_mul,mul_one]
+  exact inv_mul_cancel₀ (pow_ne_zero _ positive.ne')
+abbrev UnitMassRadialBump := @p086_l16
+
 end Smoothing
 
 -- The exercise requests the dimension reduction; the planar assertion is
