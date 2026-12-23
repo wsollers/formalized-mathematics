@@ -38,9 +38,11 @@ theorem wedgeJoined (north : TwoSphere) : PathConnectedSpace (BalloonWedge north
   let base := sphereInWedge north north
   have joinBase (point : BalloonWedge north) : Joined base point := by
     rcases point with ⟨⟨z,x⟩,onAxis⟩
-    rcases (show z = 1 ∨ x = north from onAxis) with rfl|rfl
-    · exact (PathConnectedSpace.joined north x).map (sphereInWedge north).continuous
-    exact (PathConnectedSpace.joined (1 : Circle) z).map (circleInWedge north).continuous
+    rcases (show z = 1 ∨ x = north from onAxis) with onSphere | onCircle
+    · subst z
+      exact ⟨(PathConnectedSpace.joined north x).somePath.map (sphereInWedge north).continuous⟩
+    subst x
+    exact ⟨(PathConnectedSpace.joined (1 : Circle) z).somePath.map (circleInWedge north).continuous⟩
   exact ⟨⟨base⟩,fun x y => (joinBase x).symm.trans (joinBase y)⟩
 
 def cutWedge (north : TwoSphere) (angle : ℝ) : Set (BalloonWedge north) :=
