@@ -37,7 +37,7 @@ private theorem changeCorner {A B C D A' B' D' : Type}
     change d (x (i' t)) = f t
     rw [← k]
     exact (DFunLike.congr_fun l (u t)).trans (congrArg f (u.symm_apply_apply t))
-  · exact MonoidHom.ext fun t => by rw [Subsingleton.elim t 1]; simp
+  · exact Subsingleton.elim _ _
   rintro q ⟨ql,_⟩
   have e : q.comp x.symm.toMonoidHom = d := by
     apply uniq
@@ -48,7 +48,7 @@ private theorem changeCorner {A B C D A' B' D' : Type}
       change q (x.symm (i (u t))) = f (u.symm (u t))
       rw [k,x.symm_apply_apply,u.symm_apply_apply]
       exact DFunLike.congr_fun ql t
-    · exact MonoidHom.ext fun t => by rw [Subsingleton.elim t 1]; simp
+    · exact Subsingleton.elim _ _
   apply MonoidHom.ext
   intro t
   exact (congrArg q (x.symm_apply_apply t)).symm.trans (DFunLike.congr_fun e (x t))
@@ -85,9 +85,9 @@ theorem p153_l06_boundary {m : ℕ} (hm : 1 ≤ m)
     change FundamentalGroup.map L (s p) (FundamentalGroup.map s p t) =
       γ.conj (FundamentalGroup.map (old f) (f p) (FundamentalGroup.map f p t))
     rw [← mapPair,← mapPair,Iso.conj_apply]
-    have e : FundamentalGroup.map ((old f).comp f) p t ≫ γ.hom =
+    have naturality : FundamentalGroup.map ((old f).comp f) p t ≫ γ.hom =
         γ.hom ≫ FundamentalGroup.map (L.comp s) p t := E.hom.naturality t
-    rw [e,Iso.inv_hom_id_assoc]
+    exact γ.eq_inv_comp.mpr naturality.symm
   · intro t
     change FundamentalGroup.map J _ (γ.conj (FundamentalGroup.map (old f) (f p) t)) =
       ((FundamentalGroupoid.map J).mapIso γ).conj (FundamentalGroup.map (J.comp (old f)) (f p) t)
@@ -102,14 +102,14 @@ def planeRim : Circle ≃ₜ ↥(Rim 2) :=
 def p153_l17 (f : C(↥(Rim 2),X)) (z : Circle) :
     FundamentalGroup (AttachCell f) (pushLeft f (rimIn 2) (f (planeRim z))) ≃*
       (FundamentalGroup X (f (planeRim z)) ⧸ normalClosure
-        ({FundamentalGroup.map (f.comp planeRim) z ⟦turnAt z⟧} :
+        ({FundamentalGroup.map (f.comp (toContinuousMap planeRim)) z ⟦turnAt z⟧} :
           Set (FundamentalGroup X (f (planeRim z))))) := by
-  let g := f.comp planeRim
+  let g := f.comp (toContinuousMap planeRim)
   let i := FundamentalGroup.map (pushLeft f (rimIn 2)) (f (planeRim z))
   have P : GroupPushout (FundamentalGroup.map g z) (1 : _ →* PUnit) i 1 :=
     changeCorner (p153_l06_boundary (m := 1) le_rfl f (planeRim z))
       (corollary_7_1_17 planeRim.toHomotopyEquiv z) (MulEquiv.refl _) (MulEquiv.refl _)
-      (fun t => (mapPair f planeRim z t).symm) (fun _ => rfl)
+      (fun t => (mapPair f (toContinuousMap planeRim) z t).symm) (fun _ => rfl)
   let a := FundamentalGroup.map g z ⟦turnAt z⟧
   have e : normalClosure ((FundamentalGroup.map g z).range : Set _) = normalClosure {a} := by
     rw [p153_l11]
@@ -121,8 +121,8 @@ abbrev TwoCellRelation := @p153_l17
 
 def degreeAttachment (f : C(↥(Rim 2),X)) (e : X ≃ₜ Circle) (z : Circle) :
     FundamentalGroup (AttachCell f) (pushLeft f (rimIn 2) (f (planeRim z))) ≃*
-      Multiplicative (ZMod (Degree ((toContinuousMap e).comp (f.comp planeRim))).natAbs) := by
-  let g := (toContinuousMap e).comp (f.comp planeRim)
+      Multiplicative (ZMod (Degree ((toContinuousMap e).comp (f.comp (toContinuousMap planeRim)))).natAbs) := by
+  let g := (toContinuousMap e).comp (f.comp (toContinuousMap planeRim))
   let w := (exercise_7_1_111 z).trans (corollary_7_1_17 planeRim.toHomotopyEquiv z)
   let u := (exercise_7_1_111 (g z)).trans (corollary_7_1_17 e.toHomotopyEquiv (f (planeRim z))).symm
   let i := FundamentalGroup.map (pushLeft f (rimIn 2)) (f (planeRim z))
@@ -134,20 +134,21 @@ def degreeAttachment (f : C(↥(Rim 2),X)) (e : X ≃ₜ Circle) (z : Circle) :
       rw [MulEquiv.apply_symm_apply]
       have h := exercise_7_1_111_natural g z t.toAdd
       refine Eq.trans ?_ h
-      change FundamentalGroup.map (toContinuousMap e) _
-        (FundamentalGroup.map f _ (FundamentalGroup.map (toContinuousMap planeRim) z
-          (exercise_7_1_111 z t))) = FundamentalGroup.map g z (exercise_7_1_111 z t)
-      rw [← mapPair f,← mapPair (toContinuousMap e)]
+      let loopClass := exercise_7_1_111 z t
+      have throughRim := mapPair f (toContinuousMap planeRim) z loopClass
+      have throughCircle := mapPair (toContinuousMap e) (f.comp (toContinuousMap planeRim)) z loopClass
+      exact (congrArg (FundamentalGroup.map (toContinuousMap e) (f (planeRim z)))
+        throughRim.symm).trans throughCircle.symm
     · exact fun _ => rfl
   exact (P.iso (p153_l15 _ _)).trans (p153_l25 (Degree g))
 
-def powerRim (n : ℕ) := (PowerMap (n : ℤ)).comp planeRim.symm
+def powerRim (n : ℕ) := (PowerMap (n : ℤ)).comp (toContinuousMap planeRim.symm)
 abbrev Cap (n : ℕ) := AttachCell (powerRim n)
 def capPoint (n : ℕ) : Cap n := pushLeft (powerRim n) (rimIn 2) (powerRim n (planeRim 1))
 
 def p153_l24 (n : ℕ) : FundamentalGroup (Cap n) (capPoint n) ≃* Multiplicative (ZMod n) := by
   have e : (toContinuousMap (Homeomorph.refl Circle)).comp
-      ((powerRim n).comp planeRim) = PowerMap n := by
+      ((powerRim n).comp (toContinuousMap planeRim)) = PowerMap n := by
     apply ContinuousMap.ext
     intro z
     change PowerMap n (planeRim.symm (planeRim z)) = PowerMap n z
@@ -164,7 +165,8 @@ private def vertexFamily {ι : Type} (Y : ι → Type) [∀ i, TopologicalSpace 
   left_inv p := Path.Homotopic.pi_proj p
   right_inv a := funext fun i => Path.Homotopic.proj_pi i a
   map_mul' p q := funext fun i =>
-    (FundamentalGroup.map ⟨fun x => x i,continuous_apply i⟩ y).map_mul p q
+    let evaluate : C((∀ j, Y j),Y i) := ⟨fun x => x i,continuous_apply i⟩
+    (FundamentalGroup.map evaluate y).map_mul p q
 
 theorem p153_l27 (G : Type*) [CommGroup G] [Group.FG G] :
     ∃ (Y : TopCat.{0}) (y : Y), Nonempty (FundamentalGroup Y y ≃* G) := by
@@ -185,11 +187,11 @@ theorem p157_l31 (x : RealProjective 2) :
   obtain ⟨e,h⟩ := exercise_7_3_123_cell 1
   let f := rimLines 1
   let g := projectivePhase.choose
-  have deg : Degree ((toContinuousMap g).comp (f.comp planeRim)) = 2 := by
-    rw [show (toContinuousMap g).comp (f.comp planeRim) = PowerMap 2 from
+  have deg : Degree ((toContinuousMap g).comp (f.comp (toContinuousMap planeRim))) = 2 := by
+    rw [show (toContinuousMap g).comp (f.comp (toContinuousMap planeRim)) = PowerMap 2 from
       ContinuousMap.ext fun z => by
         change g (direction z) = z ^ (2 : ℤ)
-        rw [projectivePhase.choose_spec]; simp]
+        exact (projectivePhase.choose_spec z).trans (zpow_natCast z 2).symm]
     exact example_6_4_3_degree _
   let p := pushLeft f (rimIn 2) (f (planeRim 1))
   letI := theorem_7_2_8 2 (by decide)
@@ -197,7 +199,7 @@ theorem p157_l31 (x : RealProjective 2) :
   obtain ⟨b,hb⟩ := (example_2_4_12 2).2.surjective (e p)
   have c : Joined x (e p) := by
     rw [← ha,← hb]
-    exact (PathConnectedSpace.joined a b).map (example_2_4_12 2).2.continuous
+    exact ⟨(PathConnectedSpace.somePath a b).map (example_2_4_12 2).2.continuous⟩
   have E := degreeAttachment f g 1
   rw [deg] at E
   exact ⟨((p138_l07 c.somePath).trans (corollary_7_1_17 e.toHomotopyEquiv p).symm).trans E⟩
