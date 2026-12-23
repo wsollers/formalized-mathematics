@@ -53,3 +53,6 @@ import Tao.Analysis2.Chapter03.ApproximationBound
 import Tao.Analysis2.Chapter03.WeierstrassApproximation
 import Tao.Analysis2.Chapter03.PolynomialDensity
 import Tao.Analysis2.Chapter03.PolynomialLocality
+import Tao.Analysis2.Chapter03.ConvolutionAssociativity
+import Tao.Analysis2.Chapter03.ConvolutionDerivative
+import Tao.Analysis2.Chapter03.ApproximationScope

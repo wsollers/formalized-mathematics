@@ -25,13 +25,14 @@
 | 3 | Example 3.7.4 and its proof in Exercise 4.7.10, PDF 71 and 105–106 | 9 | 0 | 0 |
 | 3 | §3.8, polynomials, support and Lemma 3.8.8 on PDF 72–73, Exercises 3.8.1–3 and 9 | 22 | 0 | 0 |
 | 3 | §3.8, Theorem 3.8.3 and its density formulations plus the convolution argument on PDF 73–77, Exercises 3.8.4–8 | 26 | 0 | 0 |
-| **Total** | **584 records** | **578** | **0** | **6** |
+| 3 | §3.8, Remarks 3.8.12 and 3.8.20–21 on PDF 74 and 77 | 7 | 0 | 1 |
+| **Total** | **592 records** | **585** | **0** | **7** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
 The [issue ledger](coverage/issues.json) describes source defects and exclusions in the
 reviewed material. All 44 exercises of Chapter 1 are included. Chapter 2
-includes all 51 exercises, including the optional section. Six literal
+includes all 51 exercises, including the optional section. Seven literal
 readings remain open. The two global claims in Corollary 2.2.3(a)
 have checked counterexamples and pointwise corrections. In §2.5 the
 empty and singleton spaces show where nonemptiness and nontriviality
@@ -41,8 +42,11 @@ indiscrete pair. The corrected criterion is proved for any domain.
 In §3.3 the empty target exposes an exception to the covering ball
 criterion. Both formulations of boundedness preservation are proved.
 
+Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
+a corrected derivative formula for C¹ factors have both been checked.
+
 All 37 exercises in Chapter 3 are proved. Theorem 3.8.3 includes the
-proof on PDF 77 and both density formulations. The ancillary assertions
-in Remarks 3.8.12, 3.8.20 and 3.8.21 remain to be examined. Exercise 4.7.10 is covered with
-Example 3.7.4, whose proof refers to it. The rest of Chapters 4–8
-has only been mapped by page.
+proof on PDF 77 and both density formulations. Exercise 4.7.10
+is covered with Example 3.7.4, whose proof refers to it. Next is
+§4.1 on PDF 79. Beyond this point, only that later exercise and
+the chapter-level page map have been recorded.

@@ -558,3 +558,27 @@ and singleton separately. The density statement uses §3.4's uniform
 metric on bounded maps. Exercise 3.8.8 uses uniform convergence of
 products and Volume I's zero-integral criterion for nonnegative
 continuous functions.
+
+## §3.8 Further remarks
+
+Remark 3.8.12 gives no proofs. To prove associativity, the compact
+Riemann integral agrees with the real-line measure integral by the
+fundamental theorems for the two integrals. The double integrand has
+compact support, so Fubini and translation give the formula. A point
+mass at zero acts by integration of translations or by pushing the
+mass forward along t ↦ x−t. Applying either operation to the Dirac
+mass leaves the original function unchanged.
+
+For the derivative identity, even the integrand after differentiation
+can be unbounded on a compact interval. A smooth cutoff preserves
+the rapid oscillations of the Volume I counterexample. For C¹ factors
+the proof uses uniform first-order estimates, the Riemann integral
+and commutativity. No measure integral is needed for that identity.
+
+Remark 3.8.20 gives the exponential as a counterexample to extending
+the approximation theorem to all continuous functions on the line.
+The argument bounds each polynomial divided by the exponential at
+large positive arguments. Remark 3.8.21 names Stone–Weierstrass and
+omits a proof. Its Euclidean specialization uses the algebra of
+multivariate polynomial restrictions and the coordinate projections.
+The L² product with real factors has the metric of Remark 1.1.10.
