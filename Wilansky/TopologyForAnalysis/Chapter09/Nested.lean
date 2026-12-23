@@ -67,7 +67,8 @@ theorem problem_9_3_101_closed :
       rw [Real.dist_eq, abs_le]
       constructor <;> linarith
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
-      (by simpa using (ENNReal.continuous_ofReal.tendsto _).comp vanishes)
+      (by simpa only [Function.comp_def, ENNReal.ofReal_zero] using
+        (ENNReal.continuous_ofReal.tendsto _).comp vanishes)
       (fun _ => bot_le) bound
   · intro x member
     have positive := (mem_iInter.mp member 0).1
@@ -82,7 +83,7 @@ theorem problem_9_3_102 (intersection : ∀ F : ℕ → Set X, (∀ n, IsClosed 
   apply Metric.complete_of_cauchySeq_tendsto
   intro terms small
   let tail (n : ℕ) := closure (terms '' Ici n)
-  have member (n : ℕ) : terms n ∈ tail n := subset_closure ⟨n, le_rfl, rfl⟩
+  have member (n : ℕ) : terms n ∈ tail n := subset_closure ⟨n, self_mem_Ici, rfl⟩
   have nested : Antitone tail := fun _ _ order => closure_mono (image_mono (Ici_subset_Ici.mpr order))
   have shrink : Tendsto (fun n => ediam (tail n)) atTop (𝓝 0) := by
     apply tendsto_order.mpr
