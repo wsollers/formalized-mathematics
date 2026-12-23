@@ -13,6 +13,7 @@ import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
 import Mathlib.Analysis.Calculus.ContDiff.Convolution
 import Mathlib.Topology.UniformSpace.OfCompactT2
 import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
+import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
 noncomputable section
 namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
@@ -1434,6 +1435,169 @@ lemma realMollificationsConverge (μ : Measure G) [Measure.IsAddHaarMeasure μ]
     (EReal.tendsto_coe.mp limit)).mono_right (nhds_le_uniformity _)
 
 end Mollification
+
+section DerivativeConvergence
+
+open MeasureTheory
+
+variable {X : Type} {Y : Type*} [NormedAddCommGroup X] [InnerProductSpace ℂ X]
+  [FiniteDimensional ℂ X] [MeasurableSpace X] [BorelSpace X]
+  [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]
+
+-- On an interior patch the cutoff is inactive. Use the ordinary
+-- convolution for the function and its successive derivatives.
+private def average (μ : Measure X) (C ε : ℝ) (F : X → Y) : X → Y :=
+  convolution (p086_l11 C ε) F (ContinuousLinearMap.lsmul ℝ ℝ) μ
+
+private lemma averageLimit (μ : Measure X) [Measure.IsAddHaarMeasure μ]
+    {C : ℝ} (pos : 0 < C) (unit : ∀ ε : ℝ, 0 < ε → (∫ w, p086_l11 C ε w ∂μ) = 1)
+    {F : X → Y} (cont : Continuous F) (compact : HasCompactSupport F) (x : X) :
+    Tendsto (fun p : ℝ × X => average μ C p.1 F p.2)
+      (𝓝[>] (0 : ℝ) ×ˢ 𝓝 x) (𝓝 (F x)) := by
+  rw [Metric.tendsto_nhds]
+  intro δ positive
+  have samples := controlSamples (U := univ) (x := x) univ_mem
+    (cont.continuousAt.eventually (ball_mem_nhds (F x) (half_pos positive)))
+  filter_upwards [samples] with p hp
+  obtain ⟨radius,_,close⟩ := hp
+  let kernel := p086_l11 (G := X) C p.1
+  obtain ⟨smooth,nonnegative,support,finite⟩ := p086_l14 (G := X) pos radius
+  have mass : (∫ w, kernel w ∂μ) = 1 := unit _ radius
+  have integrable : Integrable kernel μ := smooth.continuous.integrable_of_hasCompactSupport finite
+  have product : Integrable (fun w => kernel w • F (p.2 - w)) μ :=
+    compact.convolutionExists_right (ContinuousLinearMap.lsmul ℝ ℝ)
+      integrable.locallyIntegrable cont p.2
+  have error : average μ C p.1 F p.2 - F x =
+      ∫ w, kernel w • (F (p.2 - w) - F x) ∂μ := by
+    simp_rw [smul_sub]
+    rw [integral_sub product (integrable.smul_const (F x)),integral_smul_const,mass,one_smul]
+    rfl
+  rw [dist_eq_norm,error]
+  refine lt_of_le_of_lt ?_ (half_lt_self positive)
+  calc
+    _ ≤ ∫ w, kernel w * (δ / 2) ∂μ := by
+      apply norm_integral_le_of_norm_le (integrable.mul_const _)
+      filter_upwards with w
+      rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg (nonnegative w)]
+      by_cases zero : p086_l11 C p.1 w = 0
+      · simp [kernel,zero]
+      have within : w ∈ ball (0 : X) p.1 := by rw [← support]; exact zero
+      apply mul_le_mul_of_nonneg_left _ (nonnegative w)
+      simpa [dist_eq_norm] using (mem_ball.mp (close w within)).le
+    _ = δ / 2 := by rw [integral_mul_const,mass,one_mul]
+
+-- Differentiating the translated data gives the convolution of the
+-- derivative. Currying identifies its next derivative isometrically.
+private lemma averageDerivativeLimit (μ : Measure X) [Measure.IsAddHaarMeasure μ]
+    {C : ℝ} (pos : 0 < C) (unit : ∀ ε : ℝ, 0 < ε → (∫ w, p086_l11 C ε w ∂μ) = 1)
+    (x : X) (j : ℕ) {F : X → Y} (smooth : ContDiff ℝ j F) (compact : HasCompactSupport F) :
+    Tendsto (fun p : ℝ × X => iteratedFDeriv ℝ j (average μ C p.1 F) p.2)
+      (𝓝[>] (0 : ℝ) ×ˢ 𝓝 x) (𝓝 (iteratedFDeriv ℝ j F x)) := by
+  induction j generalizing Y with
+  | zero =>
+    simp only [iteratedFDeriv_zero_eq_comp,Function.comp_apply]
+    exact (continuousMultilinearCurryFin0 ℝ X Y).symm.continuous.continuousAt.tendsto.comp
+      (averageLimit μ pos unit smooth.continuous compact x)
+  | succ j ih =>
+    have derivative (ε : ℝ) (radius : 0 < ε) :
+        fderiv ℝ (average μ C ε F) = average μ C ε (fderiv ℝ F) := by
+      obtain ⟨regular,_,_,finite⟩ := p086_l14 (G := X) pos radius
+      have first : ContDiff ℝ 1 F := smooth.of_le (by simp)
+      funext y
+      exact (compact.hasFDerivAt_convolution_right (ContinuousLinearMap.lsmul ℝ ℝ)
+        (μ := μ) ((regular.continuous.integrable_of_hasCompactSupport finite).locallyIntegrable)
+        first y).fderiv
+    have next : ContDiff ℝ j (fderiv ℝ F) := smooth.fderiv_right (by simp)
+    have limit := ih next (compact.fderiv ℝ)
+    rw [iteratedFDeriv_succ_eq_comp_right,Function.comp_apply]
+    apply ((continuousMultilinearCurryRightEquiv' ℝ j X Y).symm.continuous.continuousAt.tendsto.comp
+      limit).congr'
+    filter_upwards [tendsto_fst.eventually (show ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < ε from
+      self_mem_nhdsWithin)] with p hp
+    simp only [Function.comp_apply,iteratedFDeriv_succ_eq_comp_right,derivative p.1 hp]
+
+-- Work near x with a compactly supported C^k extension. Both the
+-- spatial cutoff and Lebl's lower truncation disappear in this patch.
+private lemma localAverageAgreement (μ : Measure X) [Measure.IsAddHaarMeasure μ]
+    {f F : X → ℝ} {x : X} (cont : ContinuousAt f x) (same : F =ᶠ[𝓝 x] f)
+    {C : ℝ} (pos : 0 < C) :
+    ∀ᶠ p in 𝓝[>] (0 : ℝ) ×ˢ 𝓝 x,
+      mollified μ (fun z => ↑(f z)) C p.1 =ᶠ[𝓝 p.2] average μ C p.1 F := by
+  let W := {z | F z = f z ∧ f x - 1 < f z}
+  have near : W ∈ 𝓝 x :=
+    inter_mem same (cont.preimage_mem_nhds (lt_mem_nhds (sub_one_lt (f x))))
+  have samples := controlSamples near (P := fun _ => True) (Eventually.of_forall fun _ => trivial)
+  have cutoff : ∀ᶠ ε in 𝓝[>] (0 : ℝ), -1 / ε ≤ f x - 1 := by
+    filter_upwards [tendsto_inv_nhdsGT_zero.eventually (eventually_ge_atTop (-(f x - 1)))]
+      with ε hε
+    rw [neg_div,one_div]
+    exact neg_le.mpr hε
+  filter_upwards [samples,tendsto_fst.eventually cutoff] with p hp cut
+  obtain ⟨radius,⟨r,larger,subset⟩,_⟩ := hp
+  have support := (p086_l14 (G := X) pos radius).2.2.1
+  filter_upwards [ball_mem_nhds p.2 (sub_pos.mpr larger)] with y hy
+  have swap : mollified μ (fun z => ↑(f z)) C p.1 y =
+      ∫ w, truncatedData (fun z => ↑(f z)) p.1 (y - w) * p086_l11 C p.1 w ∂μ :=
+    convolution_mul_swap
+  rw [swap]
+  unfold average convolution
+  apply integral_congr_ae
+  filter_upwards with w
+  change truncatedData _ _ _ * _ = p086_l11 C p.1 w * F (y - w)
+  by_cases zero : p086_l11 C p.1 w = 0
+  · simp [zero]
+  have hw : w ∈ ball (0 : X) p.1 := by rw [← support]; exact zero
+  have small : dist (y - w) y < p.1 := by
+    simpa [dist_eq_norm] using mem_ball_zero_iff.mp hw
+  have inside : y - w ∈ closedBall p.2 r := by
+    apply mem_closedBall.mpr
+    linarith [mem_ball.mp hy,dist_triangle (y - w) y p.2]
+  obtain ⟨agree,lower⟩ := subset inside
+  unfold truncatedData
+  rw [agree,sup_eq_left.mpr (EReal.coe_le_coe (cut.trans lower.le)),EReal.toReal_coe,mul_comm]
+
+theorem exercise_2_4_30 (μ : Measure X) [Measure.IsAddHaarMeasure μ]
+    {U K : Set X} {f : X → ℝ} (opened : IsOpen U) {k : ℕ} (smooth : ContDiffOn ℝ k f U)
+    (compact : IsCompact (closure K)) (subset : closure K ⊆ U)
+    {C : ℝ} (pos : 0 < C) (unit : ∀ ε : ℝ, 0 < ε → (∫ w, p086_l11 C ε w ∂μ) = 1)
+    (j : ℕ) (order : j ≤ k) :
+    TendstoUniformlyOn (fun ε => iteratedFDeriv ℝ j (mollified μ (fun z => ↑(f z)) C ε))
+      (iteratedFDeriv ℝ j f) (𝓝[>] (0 : ℝ)) K := by
+  apply TendstoUniformlyOn.mono _ (subset_closure (s := K))
+  apply (tendstoLocallyUniformlyOn_iff_tendstoUniformlyOn_of_compact compact).mp
+  apply TendstoLocallyUniformlyOn.mono _ subset
+  rw [opened.tendstoLocallyUniformlyOn_iff_forall_tendsto]
+  intro x hx
+  have near := opened.mem_nhds hx
+  obtain ⟨r,positive,contains⟩ := Metric.nhds_basis_closedBall.mem_iff.mp near
+  let bump : ContDiffBump x := ⟨r / 2,r,half_pos positive,half_lt_self positive⟩
+  let F := (bump : X → ℝ) * f
+  have finite : HasCompactSupport F := bump.hasCompactSupport.mul_right
+  have regular : ContDiff ℝ k F := by
+    rw [contDiff_iff_contDiffAt]
+    intro y
+    by_cases hy : y ∈ U
+    · exact bump.contDiff.contDiffAt.mul (smooth.contDiffAt (opened.mem_nhds hy))
+    have outside : r < dist y x := lt_of_not_ge fun le => hy (contains (mem_closedBall.mpr le))
+    apply (contDiffAt_const (c := (0 : ℝ))).congr_of_eventuallyEq
+    filter_upwards [(continuous_id.dist continuous_const).continuousAt.eventually
+      (lt_mem_nhds outside)] with z hz
+    have vanish : bump z = 0 := bump.zero_of_le_dist (le_of_lt hz)
+    simp [F,vanish]
+  have same : F =ᶠ[𝓝 x] f := by
+    filter_upwards [ball_mem_nhds x bump.rIn_pos] with z hz
+    simp [F,bump.one_of_mem_closedBall (ball_subset_closedBall hz)]
+  have bound : (j : WithTop ℕ∞) ≤ k := by exact_mod_cast order
+  have continuity := (smooth.contDiffAt near).continuousAt_iteratedFDeriv bound
+  have limit := averageDerivativeLimit μ pos unit x j (regular.of_le bound) finite
+  rw [(same.iteratedFDeriv ℝ j).self_of_nhds] at limit
+  refine ((continuity.tendsto.comp tendsto_snd).prodMk_nhds ?_).mono_right (nhds_le_uniformity _)
+  apply limit.congr'
+  filter_upwards [localAverageAgreement μ (smooth.contDiffAt near).continuousAt same pos] with p hp
+  exact (hp.iteratedFDeriv ℝ j).self_of_nhds.symm
+abbrev UniformConvergenceOfMollifiedDerivatives := @exercise_2_4_30
+
+end DerivativeConvergence
 
 end Smoothing
 
