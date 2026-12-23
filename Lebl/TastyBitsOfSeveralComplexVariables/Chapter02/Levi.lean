@@ -892,6 +892,116 @@ theorem exercise_2_3_14 (A B C : Coefficients) :
   rw [conjugate,conjTranspose_apply,p.apply k l,star_def]
 abbrev UniqueRealQuadraticExpansion := @exercise_2_3_14
 
+-- A smooth substitution fixing the origin preserves the vanishing
+-- of the constant, linear and quadratic terms. Both terms in the
+-- second derivative chain rule contain a vanishing derivative of R.
+lemma vanishingThirdOrder_comp {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    {R : X → ℝ} {T : X → X} (remainder : p060_l26 3 R 0)
+    (smooth : ContDiff ℝ ∞ T) (fixes : T 0 = 0) : p060_l26 3 (R ∘ T) 0 := by
+  have value : R 0 = 0 := by
+    simpa [iteratedFDeriv_zero_apply] using
+      congrArg (fun L => L (0 : Fin 0 → X)) (remainder.2 0 (by decide))
+  have linear : fderiv ℝ R 0 = 0 := by
+    ext x
+    simpa [iteratedFDeriv_one_apply] using
+      congrArg (fun L => L ![x]) (remainder.2 1 (by decide))
+  have quadratic : fderiv ℝ (fderiv ℝ R) 0 = 0 := by
+    ext x y
+    simpa [iteratedFDeriv_two_apply] using
+      congrArg (fun L => L ![x,y]) (remainder.2 2 (by decide))
+  have outer : ContDiffAt ℝ ∞ R (T 0) := by rw [fixes]; exact remainder.1
+  have once : ContDiffAt ℝ 1 R (T 0) := outer.of_le (WithTop.coe_le_coe.mpr le_top)
+  have first : fderiv ℝ (R ∘ T) =ᶠ[𝓝 0] fun x => (fderiv ℝ R (T x)).comp (fderiv ℝ T x) := by
+    filter_upwards [smooth.continuous.continuousAt.eventually (once.eventually (by simp))]
+      with x hx
+    exact (hx.differentiableAt_one.hasFDerivAt.comp x
+      (smooth.differentiable (by simp) x).hasFDerivAt).fderiv
+  have dR : ContDiffAt ℝ 1 (fderiv ℝ R) (T 0) :=
+    outer.fderiv_right (WithTop.coe_le_coe.mpr le_top)
+  have dT : ContDiff ℝ 1 (fderiv ℝ T) := smooth.fderiv_right (WithTop.coe_le_coe.mpr le_top)
+  have along := dR.differentiableAt_one.hasFDerivAt.comp 0
+    (smooth.differentiable (by simp) 0).hasFDerivAt
+  have d : fderiv ℝ (R ∘ T) 0 = 0 := by simp [first.self_of_nhds,fixes,linear]
+  have dd : fderiv ℝ (fderiv ℝ (R ∘ T)) 0 = 0 := by
+    erw [first.fderiv_eq,(along.clm_comp (dT.differentiable (by simp) 0).hasFDerivAt).fderiv]
+    simp [fixes,linear,quadratic]
+  refine ⟨outer.comp 0 smooth.contDiffAt,?_⟩
+  intro j hj
+  ext m
+  interval_cases j
+  · simp [iteratedFDeriv_zero_apply,fixes,value]
+  · simp [iteratedFDeriv_one_apply,d]
+  · simp [iteratedFDeriv_two_apply,dd]
+
+def quadraticShift (A : Coefficients) (z : Space n) := 2 * I * (z ⬝ᵥ A *ᵥ z)
+
+def quadraticShear (A : Coefficients) (p : Space n × ℂ) :=
+  (p.1,p.2 + quadraticShift A p.1)
+
+private lemma quadraticShiftSmooth (A : Coefficients) :
+    ContDiff ℂ ∞ (quadraticShift A) := by
+  unfold quadraticShift Matrix.mulVec dotProduct
+  fun_prop
+
+-- The imaginary part of the shift equals the sum of the two
+-- pure quadratic terms. Symmetrization leaves each value unchanged.
+private lemma shiftCancellation {A B C : Coefficients}
+    (real : ∀ z, (quadraticExpansion A B C z).im = 0) :
+    C.IsHermitian ∧ ∀ z : Space n, quadraticExpansion A B C z = ↑(quadraticShift A z).im + star z ⬝ᵥ C *ᵥ z := by
+  have equivalent : quadraticExpansion A B C =
+      quadraticExpansion (symmetricPart A) (symmetricPart B) C := by
+    funext w
+    simp only [quadraticExpansion,symmetricPart_value]
+  have fixed : quadraticExpansion (symmetricPart A) (symmetricPart B) C =
+      quadraticExpansion (symmetricPart B)ᴴ (symmetricPart A)ᴴ Cᴴ := by
+    funext w
+    rw [← conjugateExpansion,← equivalent,star_def]
+    exact (Complex.conj_eq_iff_im.mpr (real w)).symm
+  obtain ⟨_,conjugate,hermitian⟩ := expansionUnique (symmetricPart_isSymm A) (symmetricPart_isSymm B)
+    (symmetricPart_isSymm B).conjTranspose (symmetricPart_isSymm A).conjTranspose fixed
+  refine ⟨hermitian.symm,?_⟩
+  intro z
+  rw [equivalent,quadraticExpansion,conjugate,← conjugatePairing,symmetricPart_value,
+    quadraticShift,star_def]
+  congr 1
+  apply Complex.ext <;> simp
+  ring
+
+def inverseQuadraticShear (A : Coefficients) (p : Space n × ℂ) :=
+  (p.1,p.2 - quadraticShift A p.1)
+
+theorem p074_l20 {A B C : Coefficients}
+    (real : ∀ z, (quadraticExpansion A B C z).im = 0)
+    {R : Space n × ℝ → ℝ} (remainder : p060_l26 3 R 0) :
+    Differentiable ℂ (quadraticShear A) ∧ Differentiable ℂ (inverseQuadraticShear A) ∧
+    Function.LeftInverse (inverseQuadraticShear A) (quadraticShear A) ∧
+    Function.RightInverse (inverseQuadraticShear A) (quadraticShear A) ∧
+    quadraticShear A 0 = 0 ∧ C.IsHermitian ∧
+    ∃ E : Space n × ℝ → ℝ, p060_l26 3 E 0 ∧ ∀ z : Space n, ∀ w : ℂ,
+      let w' := (quadraticShear A (z,w)).2
+      (quadraticExpansion A B C z).re + R (z,w'.re) - w'.im =
+        (star z ⬝ᵥ C *ᵥ z).re + E (z,w.re) - w.im := by
+  have shift := quadraticShiftSmooth A
+  have differentiable := shift.differentiable (by simp)
+  have forward : Differentiable ℂ (quadraticShear A) :=
+    differentiable_fst.prodMk (differentiable_snd.add (differentiable.comp differentiable_fst))
+  have backward : Differentiable ℂ (inverseQuadraticShear A) :=
+    differentiable_fst.prodMk (differentiable_snd.sub (differentiable.comp differentiable_fst))
+  have zero : quadraticShift A 0 = 0 := by simp [quadraticShift]
+  let T (p : Space n × ℝ) := (p.1,p.2 + (quadraticShift A p.1).re)
+  have smooth : ContDiff ℝ ∞ T := contDiff_fst.prodMk
+    (contDiff_snd.add (reCLM.contDiff.comp ((shift.restrict_scalars ℝ).comp contDiff_fst)))
+  obtain ⟨hermitian,cancel⟩ := shiftCancellation real
+  refine ⟨forward,backward,fun p => ?_,fun p => ?_,?_,hermitian,
+    R ∘ T,vanishingThirdOrder_comp remainder smooth (by simp [T,zero]),?_⟩
+  · simp [quadraticShear,inverseQuadraticShear]
+  · simp [quadraticShear,inverseQuadraticShear]
+  · simp [quadraticShear,zero]
+  intro z w
+  simp only [quadraticShear,cancel z,add_re,add_im,ofReal_re,Function.comp_apply,T]
+  ring
+abbrev HolomorphicQuadraticShear := @p074_l20
+
 end QuadraticCoefficients
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
