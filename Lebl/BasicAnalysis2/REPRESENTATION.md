@@ -199,6 +199,11 @@ proposition to be decided, not asserted as a theorem.
   two coordinate directions to the real and imaginary units. The
   integral of curl is proper by continuity and compactness, so
   `regionBridge` applies after the cycle calculation.
+  The subdivision counterexample uses the strip between
+  `−2x³(1−x)` and `x³(1−x)sin(1/x)` on `0 < x < 1`. Both graphs
+  close up at the endpoints with continuous nonvanishing vector
+  velocities. The disproof even allows overlapping pieces contained
+  in the closure of the domain and coverage by their closures.
   Discs use real pairs or complex coordinates; `HarmonicPlane` uses
   `HarmonicOnNhd`. `ProperCircularMean` records the angular Darboux
   integral, separate from the normalized circle average.

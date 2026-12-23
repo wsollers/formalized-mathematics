@@ -66,6 +66,7 @@ import Lebl.BasicAnalysis2.Chapter10.StripIntegral
 import Lebl.BasicAnalysis2.Chapter10.Vortex
 import Lebl.BasicAnalysis2.Chapter10.Consequences
 import Lebl.BasicAnalysis2.Chapter10.Cuts
+import Lebl.BasicAnalysis2.Chapter10.OscillatingEdge
 import Lebl.BasicAnalysis2.Chapter10.Exceptional
 import Lebl.BasicAnalysis2.Chapter10.GraphBoundary
 import Lebl.BasicAnalysis2.Chapter10.BoundaryIntegral
