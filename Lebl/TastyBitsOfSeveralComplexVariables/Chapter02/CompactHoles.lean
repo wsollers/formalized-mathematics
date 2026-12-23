@@ -372,6 +372,28 @@ theorem theorem_2_3_11 {p v : Space n} {r : Space n → ℝ}
 
 abbrev TomatoCanPrinciple := @theorem_2_3_11
 
+-- Page 77, after Exercise 2.3.19. A singular zero need not admit an
+-- implicit parametrization. Instead, on the inside the reciprocal is
+-- holomorphic. Continuation would make its product with f equal to
+-- one even at the zero.
+theorem p077_l41 {p : Space n} (smooth : p054_l25 U) (boundary : p ∈ frontier U)
+    {W : Set (Space n)} {f : Space n → ℂ} (near : W ∈ 𝓝 p)
+    (hol : DifferentiableOn ℂ f W) (zero : f p = 0)
+    (avoids : ∀ x ∈ W ∩ U, f x ≠ 0) : definition_2_3_5 false U p := by
+  obtain ⟨r,definer⟩ := smooth.2 p boundary
+  obtain ⟨δ,positive,small⟩ := Metric.mem_nhds_iff.mp near
+  refine ⟨smooth,r,definer,?_⟩
+  intro v _
+  change 0 ≤ (p066_l90 r p v.val v.val).re
+  by_contra! negative
+  obtain ⟨s,hs,C,continuation,inside⟩ :=
+    negativeLeviPatch positive smooth definer v.property negative
+  have nonzero : ∀ x ∈ U ∩ ball p δ, f x ≠ 0 := fun x hx => avoids x ⟨small hx.2,hx.1⟩
+  exact barrier continuation (hol.mono (inside.trans small))
+    (hol.mono (inter_subset_right.trans small)) nonzero p (mem_ball_self hs) zero
+
+abbrev HolomorphicSupportImpliesPseudoconvexity := @p077_l41
+
 theorem exercise_2_5_4 (sm : p054_l25 U) {p a v : Space n} (hp : p ∈ frontier U)
     (nv : v ≠ 0) (hit : p ∈ line a v '' Chapter00.UnitDisc)
     (sub : (line a v '' Chapter00.UnitDisc) \ {p} ⊆ U) :

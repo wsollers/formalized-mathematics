@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 242 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 249 source records
+[issue register](coverage/issues.json) tracks the 248 source records
 that remain open.
 
 ## Source inventory
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 313 | 18 | 43 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 314 | 18 | 42 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1677** | **103** | **249** |
+| **Total** | **371 of 371 exercise headings** | **1678** | **103** | **248** |
 
 ## Chapter00
 
@@ -270,6 +270,13 @@ In these coordinates the defining function has a minimum along the
 kernel of the supporting differential. First variation identifies the
 kernel with the complex tangent. Second variation and the quarter trace
 give nonnegative Levi form.
+
+The supplied proof of the [support claim](Chapter02/CompactHoles.lean)
+following Exercise 2.3.19 (p. 77, `p077_l41`) also covers singular
+zeros. A negative Levi direction would continue the reciprocal across
+the zero inside a ball of holomorphy of the supporting function. The
+identity theorem makes their product one throughout the continuation
+ball, contradicting its value at the zero.
 
 The supplied proof of [Exercise 2.3.20](Chapter02/Levi.lean) (p. 78,
 `exercise_2_3_20`) lifts a smooth planar defining function to the product.
