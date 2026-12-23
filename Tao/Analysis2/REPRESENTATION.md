@@ -464,3 +464,19 @@ establishes the Cauchy property in the bounded continuous subspace,
 then uses its completeness. The geometric example uses the root test
 at initial label one, with the degree of each root matching its
 exponent.
+
+## §3.6 Uniform convergence and integration
+
+Analysis I Chapter 11 uses functions represented on the line and
+tests their values only on the integrating set. `UniformOnSet`
+takes the uniform limit of their restrictions. A map on an interval
+can be extended arbitrarily off it, as `Has.congr` preserves the
+integral. The estimates use the width of the box, equal to b−a on a
+closed interval with a≤b. This also handles singleton and empty boxes.
+A single approximant controls the limit's bound before the proof
+compares the upper and lower Darboux integrals.
+
+Example 3.6.3 explicitly anticipates logarithmic differentiation.
+The proof uses the logarithmic derivative at positive arguments,
+the fundamental theorem from Analysis I, and Corollary 3.6.2.
+It obtains the series from these steps.

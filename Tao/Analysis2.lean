@@ -33,3 +33,5 @@ import Tao.Analysis2.Chapter03.FunctionSeries
 import Tao.Analysis2.Chapter03.SupNorm
 import Tao.Analysis2.Chapter03.UniformSeriesTest
 import Tao.Analysis2.Chapter03.ClosedGeometricSeries
+import Tao.Analysis2.Chapter03.UniformIntegration
+import Tao.Analysis2.Chapter03.LogarithmSeries
