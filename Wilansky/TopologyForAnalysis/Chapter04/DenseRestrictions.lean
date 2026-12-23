@@ -95,13 +95,14 @@ theorem problem_4_2_203_b :
   have dense : Dense D := dense_irrational
   have proper : D ≠ univ := fun full => (show 0 ∈ D by rw [full]; trivial) zeroRational
   refine ⟨t,D,dense,proper,fun continuous => ?_,fun x outside => ?_⟩
-  · have opened : IsOpen U := continuous.isOpen_preimage U ((opens _).1 (.inr (.inl rfl)))
+  · have opened : IsOpen[usual] U :=
+      (@continuous_def ℝ ℝ usual t id).mp continuous U ((opens U).1 (.inr (.inl rfl)))
     obtain ⟨r,positive,inside⟩ := Metric.isOpen_iff.1 opened 0 (mem_insert _ _)
     obtain ⟨q,above,below⟩ := exists_rat_btwn positive
     have belongs := inside (show (q : ℝ) ∈ Metric.ball (0 : ℝ) r by
       rw [Real.ball_eq_Ioo]; constructor <;> linarith)
     exact (belongs.resolve_left above.ne') ⟨q,rfl⟩
-  · constructor
+  · apply (@continuous_def ↥(insert x D) ℝ inferInstance t ((insert x D).restrict id)).mpr
     intro V opened
     rcases (opens V).2 opened with rfl | rfl | rfl
     · simp
