@@ -22,11 +22,11 @@ def puncturedSphereChart {n : ℕ} (pole : UnitSphere n) :
   let chart := stereographic' n pole
   exact (Homeomorph.setCongr (stereographic'_source (n := n) pole).symm).trans
     (chart.toHomeomorphSourceTarget.trans
-      ((Homeomorph.setCongr (stereographic'_target (n := n) pole)).trans (.Set.univ _)))
+      ((Homeomorph.setCongr (stereographic'_target (n := n) pole)).trans (Homeomorph.Set.univ _)))
 
 theorem problem_5_2_105 (point : UnitSphere 2) :
     ∃ U : Set ↥(UnitSphere 2), IsOpen U ∧ point ∈ U ∧ Homeomorphic U Plane :=
-  ⟨{-point}ᶜ,isOpen_compl_singleton,ne_neg_of_mem_unit_sphere point,⟨puncturedSphereChart _⟩⟩
+  ⟨{-point}ᶜ,isOpen_compl_singleton,ne_neg_of_mem_unit_sphere ℝ point,⟨puncturedSphereChart (-point)⟩⟩
 abbrev SphereHasPlaneNeighborhoods := problem_5_2_105
 
 theorem problem_5_2_4_a : ¬ Homeomorphic (Ico (0 : ℝ) 1) (Icc (0 : ℝ) 1) := by
@@ -54,13 +54,13 @@ private theorem middleCuts {S : Set ℝ} {a b c : S} (left : a < b) (right : b <
 private theorem transferPuncture {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (change : X ≃ₜ Y) (x : X) (connected : IsPreconnected ({change x}ᶜ : Set Y)) :
     IsPreconnected ({x}ᶜ : Set X) := by
-  rw [← change.isPreconnected_image,change.image_eq_preimage_symm]
-  simpa [preimage_compl,Homeomorph.symm_apply_eq] using connected
+  rw [← change.isPreconnected_image,change.image_compl,image_singleton]
+  exact connected
 
 theorem problem_5_2_4_c : ¬ Homeomorphic (Icc (0 : ℝ) 1) (UnitSphere 1) := by
   rintro ⟨change⟩
   let midpoint : Icc (0 : ℝ) 1 := ⟨1/2,by norm_num,by norm_num⟩
-  have cuts := middleCuts (b := midpoint) (a := ⟨0,le_rfl,zero_le_one⟩)
+  have cuts := middleCuts (S := Icc (0 : ℝ) 1) (b := midpoint) (a := ⟨0,le_rfl,zero_le_one⟩)
     (c := ⟨1,zero_le_one,le_rfl⟩) (by change (0:ℝ) < 1/2; norm_num)
     (by change (1:ℝ)/2 < 1; norm_num)
   apply cuts
@@ -71,10 +71,10 @@ theorem problem_5_2_4_c : ¬ Homeomorphic (Icc (0 : ℝ) 1) (UnitSphere 1) := by
 abbrev ClosedSegmentNotCircle := problem_5_2_4_c
 
 theorem example_5_2_10_a :
-    ¬ Homeomorphic (Icc (0 : ℝ) 1) (Icc (0 : ℝ) 1 ∪ Icc 2 3) := by
+    ¬ Homeomorphic (Icc (0 : ℝ) 1) ↥(Icc (0 : ℝ) 1 ∪ Icc 2 3) := by
   rintro ⟨change⟩
   letI := isPreconnected_iff_preconnectedSpace.1 (isPreconnected_Icc (a := (0:ℝ)) (b := 1))
-  have connected := isPreconnected_iff_preconnectedSpace.2
+  have connected : IsPreconnected (Icc (0 : ℝ) 1 ∪ Icc 2 3) := isPreconnected_iff_preconnectedSpace.2
     (change.surjective.denseRange.preconnectedSpace change.continuous)
   have middle := connected.ordConnected.out
     (show (0:ℝ) ∈ Icc (0:ℝ) 1 ∪ Icc 2 3 by norm_num)
@@ -84,7 +84,7 @@ theorem example_5_2_10_a :
 abbrev SegmentNotPairOfSegments := example_5_2_10_a
 
 theorem example_5_2_10_b :
-    ¬ Homeomorphic (Ioo (0 : ℝ) 1 ∪ Ioo 2 3) (Ioo (0 : ℝ) 1 ∪ Ico 2 3) := by
+    ¬ Homeomorphic ↥(Ioo (0 : ℝ) 1 ∪ Ioo 2 3) ↥(Ioo (0 : ℝ) 1 ∪ Ico 2 3) := by
   rintro ⟨change⟩
   let target := Ioo (0 : ℝ) 1 ∪ Ico 2 3
   obtain ⟨x,equal⟩ := change.surjective ⟨2,by norm_num⟩
@@ -127,10 +127,13 @@ abbrev IntersectionsOnLineStayConnected := @problem_5_2_7_b
 private def wall (x : ℝ) : Set (ℝ × ℝ) := {x} ×ˢ univ
 private def bridge (height : Set ℝ) : Set (ℝ × ℝ) := (univ ×ˢ height) ∪ wall 0 ∪ wall 1
 private theorem bridgeConnected {height : Set ℝ} (connected : IsPreconnected height)
-    {y : ℝ} (inside : y ∈ height) : IsPreconnected (bridge height) :=
-  ((isPreconnected_univ.prod connected).union (0,y) ⟨trivial,inside⟩ ⟨rfl,trivial⟩
-    (isPreconnected_singleton.prod isPreconnected_univ)).union (1,y) (.inl ⟨trivial,inside⟩)
-    ⟨rfl,trivial⟩ (isPreconnected_singleton.prod isPreconnected_univ)
+    {y : ℝ} (inside : y ∈ height) : IsPreconnected (bridge height) := by
+  have strip : IsPreconnected ((univ : Set ℝ) ×ˢ height) := isPreconnected_univ.prod connected
+  have vertical (x : ℝ) : IsPreconnected (wall x) := isPreconnected_singleton.prod isPreconnected_univ
+  have onStrip (x : ℝ) : (x,y) ∈ (univ : Set ℝ) ×ˢ height := ⟨trivial,inside⟩
+  have onWall (x : ℝ) : (x,y) ∈ wall x := ⟨rfl,trivial⟩
+  exact (strip.union (0,y) (onStrip 0) (onWall 0) (vertical 0)).union
+    (1,y) (Or.inl (onStrip 1)) (onWall 1) (vertical 1)
 
 private theorem splitWalls {S : Set (ℝ × ℝ)} (left : (0,0) ∈ S) (right : (1,0) ∈ S)
     (gap : ∀ z ∈ S, z.1 ≠ 1/2) : ¬ IsPreconnected S := by
@@ -153,7 +156,7 @@ abbrev IntersectTwoBridgedWalls := problem_5_2_7_a
 theorem problem_5_2_203 : ∃ sets : ℕ → Set (ℝ × ℝ), Antitone sets ∧
     (∀ n, IsPreconnected (sets n)) ∧ ¬ IsPreconnected (⋂ n, sets n) := by
   refine ⟨fun n => bridge (Ici n),?_,fun n => bridgeConnected isPreconnected_Ici
-    (y := n) le_rfl,splitWalls (by simp [bridge,wall]) (by simp [bridge,wall]) ?_⟩
+    (y := n) (mem_Ici.mpr le_rfl),splitWalls (by simp [bridge,wall]) (by simp [bridge,wall]) ?_⟩
   · intro n m ordered
     exact union_subset_union (union_subset_union
       (prod_mono Subset.rfl (Ici_subset_Ici.2 (Nat.cast_le.2 ordered))) Subset.rfl) Subset.rfl
