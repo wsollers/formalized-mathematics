@@ -82,6 +82,10 @@ theorem theorem_10_2 (n : ℕ) : FixedPointProperty (Solid n) := by
   have hd : Continuous (decode (n := n)) := by
     unfold decode
     apply clip_cont.comp
+    apply (PiLp.continuous_toLp 2 (fun _ : Fin n => ℝ)).comp
+    apply continuous_pi
+    intro i
+    change Continuous (fun y : stdSimplex ℝ (Option (Fin n)) => y.val (some i) * factor n - 1)
     fun_prop
   obtain ⟨y,hy⟩ := simplexFixed (Option (Fin n)) (encode ∘ f ∘ decode)
     (he.comp (hf.comp hd))
@@ -127,8 +131,8 @@ def insertRim (x : Skin n) : Punctured n :=
 theorem exercise_10_1 (n : ℕ) :
     ∃ r : Punctured (n+1) → Skin (n+1), Continuous r ∧
       (∀ p, (r p).val = ‖p.val.val‖⁻¹ • p.val.val) ∧ ∀ x, r (insertRim x) = x := by
-  refine ⟨fun p => ⟨‖p.val.val‖⁻¹ • p.val.val,by
-    rw [mem_sphere,dist_zero_right,norm_smul_inv_norm (𝕜 := ℝ) p.property]⟩,?_,fun _ => rfl,?_⟩
+  refine ⟨fun p => ⟨‖p.val.val‖⁻¹ • p.val.val,
+    mem_sphere_zero_iff_norm.mpr (norm_smul_inv_norm (𝕜 := ℝ) p.property)⟩,?_,fun _ => rfl,?_⟩
   · have hc : Continuous fun p : Punctured (n+1) => p.val.val :=
       continuous_subtype_val.comp continuous_subtype_val
     exact ((hc.norm.inv₀ fun p => norm_ne_zero_iff.mpr p.property).smul hc).subtype_mk _
