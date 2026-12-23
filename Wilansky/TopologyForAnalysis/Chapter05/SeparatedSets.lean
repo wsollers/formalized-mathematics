@@ -25,7 +25,7 @@ theorem problem_5_2_5_a (inside : A ∪ B ⊆ S) :
     exact ⟨fun {x} first => @left ⟨x,inside (.inl first)⟩ first,
       fun {x} first second => @right ⟨x,inside (.inr second)⟩ first second⟩
   · rintro ⟨left,right⟩
-    exact ⟨fun {_} => left,fun {_} => right⟩
+    exact ⟨fun {x} => @left x.val,fun {x} => @right x.val⟩
 abbrev SeparationIndependentOfAmbientSpace := @problem_5_2_5_a
 
 private theorem separationOfCover (cover : A ∪ B = univ) :
@@ -55,9 +55,9 @@ theorem problem_5_2_5_b : Separated A B ↔ Disjoint A B ∧
   rw [← problem_5_2_5_a (S := A ∪ B) Subset.rfl,separationOfCover]
   · apply and_congr_left
     intro _
-    exact ⟨fun apart => disjoint_left.2 fun x left right =>
-      disjoint_left.1 apart (a := ⟨x,.inl left⟩) left right,
-      fun apart => disjoint_left.2 fun _ left right => disjoint_left.1 apart left right⟩
+    simp only [disjoint_left,mem_preimage]
+    exact ⟨fun apart {x} left right => @apart ⟨x,.inl left⟩ left right,
+      fun apart {x} => @apart x.val⟩
   · rw [← preimage_union]
     exact eq_univ_of_forall fun x => x.property
 abbrev SeparationByRelativeClopenPiece := @problem_5_2_5_b
@@ -82,8 +82,10 @@ abbrev DisjointClosuresDisconnect := @problem_5_2_1_a
 
 theorem problem_5_2_1_b : ∃ A B : Set ℝ, A.Nonempty ∧ B.Nonempty ∧ A ∪ B = univ ∧
     Disjoint (closure A) B ∧ ¬ Disconnected ℝ :=
-  ⟨Iic 0,Ioi 0,⟨0,le_rfl⟩,⟨1,zero_lt_one⟩,Iic_union_Ioi,
-    by rw [isClosed_Iic.closure_eq]; exact disjoint_left.2 fun _ below above => above.not_ge below,
+  ⟨Iic 0,Ioi 0,⟨0,mem_Iic.mpr le_rfl⟩,⟨1,mem_Ioi.mpr zero_lt_one⟩,Iic_union_Ioi,
+    by
+      rw [isClosed_Iic.closure_eq]
+      exact disjoint_left.2 fun _ below above => (mem_Ioi.mp above).not_ge (mem_Iic.mp below),
     p088_l62.2 example_5_2_2⟩
 abbrev OneSidedClosureAvoidanceInsufficient := problem_5_2_1_b
 
@@ -115,7 +117,7 @@ theorem problem_5_2_9_b : @PreconnectedSpace Bool (ExcludedPointTopology true) �
     intro U both
     by_cases inside : true ∈ U
     · exact .inr (both.2 inside)
-    · exact .inl (compl_eq_univ_iff.1 (both.1.isOpen_compl inside))
+    · exact .inl (compl_univ_iff.1 (both.1.isOpen_compl inside))
   · intro dense
     have opened : IsOpen ({false} : Set Bool) := fun impossible => by contradiction
     exact dense_compl_singleton_iff_not_open.1 dense opened
@@ -143,21 +145,18 @@ private theorem otherComponents (x : X) :
 theorem problem_5_2_103_a (finite : (range (@connectedComponent X _)).Finite) (x : X) :
     IsOpen (connectedComponent x) := by
   rw [← isClosed_compl_iff,otherComponents,sUnion_eq_biUnion]
-  apply (finite.diff _).isClosed_biUnion
+  apply finite.sdiff.isClosed_biUnion
   rintro _ ⟨⟨z,rfl⟩,_⟩; exact isClosed_connectedComponent
 abbrev FiniteComponentsOpen := @problem_5_2_103_a
 
 theorem problem_5_2_103_b (countable : (range (@connectedComponent X _)).Countable)
     (x : X) : IsGδ (connectedComponent x) := by
   let others := range (@connectedComponent X _) \ {connectedComponent x}
-  letI : Countable others := countable.mono diff_subset
+  letI : Countable others := countable.mono sdiff_subset
+  have union : (connectedComponent x)ᶜ = ⋃ U : others, U.val :=
+    (otherComponents x).trans sUnion_eq_iUnion
   have representation : connectedComponent x = ⋂ U : others, U.valᶜ := by
-    ext y
-    change y ∈ connectedComponent x ↔ _
-    conv_lhs => rw [← not_not]
-    change y ∉ (connectedComponent x)ᶜ ↔ _
-    rw [otherComponents]
-    simp [mem_sUnion,others]
+    rw [← compl_iUnion,← union,compl_compl]
   rw [representation]
   apply IsGδ.iInter
   rintro ⟨_,⟨⟨z,rfl⟩,_⟩⟩
@@ -178,7 +177,7 @@ theorem problem_5_2_106 {family : Set (Set X)} (each : ∀ U ∈ family, IsPreco
     obtain ⟨z,member,limit⟩ := not_disjoint_iff.1 touch
     have enlarged := second.subset_closure (subset_insert z Q) (insert_subset limit subset_closure)
     have whole := first.union z member (mem_insert _ _) enlarged
-    rwa [union_insert_of_mem member] at whole
+    rwa [union_insert,insert_eq_of_mem (mem_union_left Q member)] at whole
   by_cases disjoint : Disjoint U (closure V)
   · rw [union_comm]
     exact merge (each _ right) (each _ left) fun other =>
