@@ -81,3 +81,8 @@ import Tao.Analysis2.Chapter04.AbelTheorem
 import Tao.Analysis2.Chapter04.ProductArray
 import Tao.Analysis2.Chapter04.DiagonalSeries
 import Tao.Analysis2.Chapter04.ProductPowerSeries
+import Tao.Analysis2.Chapter04.ExponentialSeries
+import Tao.Analysis2.Chapter04.ExponentialLaws
+import Tao.Analysis2.Chapter04.EulerNumber
+import Tao.Analysis2.Chapter04.EulerDecimal
+import Tao.Analysis2.Chapter04.EulerPower

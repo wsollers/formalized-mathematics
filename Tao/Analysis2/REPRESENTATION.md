@@ -688,3 +688,19 @@ on the indices implements extension by zero. A fresh summability proof
 justifies a second exchange. The finite diagonals yield the convolution
 coefficients and the recentering theorem gives analyticity throughout
 the interval.
+
+## §4.5 Exponential series and Euler’s number
+
+The exponential is defined by the ordered series. The ratio test,
+differentiation of power series, Volume I fundamental theorem and the
+convolution of the scaled expansions at xt and yt establish its laws.
+The bridge to `Real.exp` follows afterward by uniqueness of the sum.
+This identifies the function in the earlier flat example.
+
+For irrationality the reciprocal factorial tail lies strictly between
+zero and the reciprocal of the last included factorial. Multiplication
+by that factorial clears all denominators of the prefix. The same tail
+estimate with n = 13 checks the rounded decimal in the text and rules
+out its literal interpretation as a prefix. The real exponent identity
+passes through natural, integer and rational exponents before applying
+the rational approximation construction of Volume I.

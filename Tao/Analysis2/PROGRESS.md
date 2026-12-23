@@ -31,13 +31,14 @@
 | 4 | §4.2, PDF 85 lines 27–53 through PDF 86 line 27, plus Remarks 4.2.9 and 4.2.11 and Exercise 4.5.4 on PDF 95 | 12 | 0 | 0 |
 | 4 | §4.3, PDF 86 line 28 through PDF 89 line 33, Exercise 4.3.1 | 17 | 0 | 0 |
 | 4 | §4.4, PDF 89 line 34 through PDF 92 line 39 | 12 | 0 | 0 |
-| **Total** | **700 records** | **693** | **0** | **7** |
+| 4 | §4.5, PDF 92 line 40 through PDF 93 line 27, Exercises 4.5.1–3 | 24 | 0 | 1 |
+| **Total** | **725 records** | **717** | **0** | **8** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
 The [issue ledger](coverage/issues.json) describes source defects and exclusions in the
 reviewed material. All 44 exercises of Chapter 1 are included. Chapter 2
-includes all 51 exercises, including the optional section. Seven literal
+includes all 51 exercises, including the optional section. Eight literal
 readings remain open. The two global claims in Corollary 2.2.3(a)
 have checked counterexamples and pointwise corrections. In §2.5 the
 empty and singleton spaces show where nonemptiness and nontriviality
@@ -56,5 +57,9 @@ is covered with Example 3.7.4, whose proof refers to it. Both exercises
 of §4.1 are complete. All eight exercises of §4.2 are complete.
 Exercise 4.5.4 is proved with Remarks 4.2.9 and 4.2.11. Section 4.3
 including its exercise is complete. Section 4.4 is complete.
-Next is §4.5 on PDF 92. Beyond §4.4 only the two later exercises
-and the page map have been recorded.
+
+Section 4.5 is complete through Proposition 4.5.4 and Exercises 4.5.1–4.
+Euler’s number is rounded to eight places in the text. The exact
+decimal prefix differs in its last digit. Both facts are proved.
+Next is the range of the exponential on PDF 93 line 27. Beyond that
+point only the exercises listed above and the page map are recorded.
