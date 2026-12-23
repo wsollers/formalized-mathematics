@@ -1230,11 +1230,13 @@ def innerRegion (U : Set G) (ε : ℝ) := {z | ∃ r : ℝ, ε < r ∧ closedBal
 def mollified (μ : Measure G) (f : G → EReal) (C ε : ℝ) (z : G) :=
   ∫ w, truncatedData f ε w * p086_l11 C ε (z - w) ∂μ
 
-omit [InnerProductSpace ℂ G] [FiniteDimensional ℂ G] in
-lemma truncatedData_integrable (μ : Measure G) [Measure.IsAddHaarMeasure μ]
-    {U : Set G} {f : G → EReal} (finite : ∀ z ∈ U, f z ≠ ⊤)
+-- The same bound applies after pullback to a circle or a product
+-- of an interval with a ball, with the corresponding measure.
+lemma truncatedData_integrable {X : Type*} [TopologicalSpace X] [T2Space X]
+    [MeasurableSpace X] [BorelSpace X] (μ : Measure X) [IsLocallyFiniteMeasure μ]
+    {U : Set X} {f : X → EReal} (finite : ∀ z ∈ U, f z ≠ ⊤)
     (upper : UpperSemicontinuousOn f U) (ε : ℝ)
-    {K : Set G} (compact : IsCompact K) (nonempty : K.Nonempty) (subset : K ⊆ U) :
+    {K : Set X} (compact : IsCompact K) (nonempty : K.Nonempty) (subset : K ⊆ U) :
     IntegrableOn (truncatedData f ε) K μ := by
   let data (z) := f z ⊔ (↑(-1 / ε) : EReal)
   have upperK : UpperSemicontinuousOn data K :=
@@ -1306,6 +1308,198 @@ theorem p086_l71 (μ : Measure G) [Measure.IsAddHaarMeasure μ]
   filter_upwards [ball_mem_nhds z (sub_pos.mpr larger)] with x hx
   exact congrArg (fun g : G → ℝ => ∫ w, g w ∂μ) (agree x hx)
 abbrev SmoothInteriorConvolution := @p086_l71
+
+omit [InnerProductSpace ℂ G] [FiniteDimensional ℂ G] [MeasurableSpace G] [BorelSpace G] in
+lemma innerRegion_open (U : Set G) (ε : ℝ) : IsOpen (innerRegion U ε) := by
+  apply Metric.isOpen_iff.mpr
+  rintro x ⟨r,larger,subset⟩
+  obtain ⟨s,left,right⟩ := exists_between larger
+  refine ⟨r - s,sub_pos.mpr right,?_⟩
+  intro y hy
+  exact ⟨s,left,(closedBall_subset_closedBall'
+    (show s + dist y x ≤ r by linarith [mem_ball.mp hy])).trans subset⟩
+
+omit [InnerProductSpace ℂ G] [FiniteDimensional ℂ G] [MeasurableSpace G] [BorelSpace G] in
+lemma innerRegion_sub {U : Set G} {ε : ℝ} {z w : G} (inside : z ∈ innerRegion U ε)
+    (small : w ∈ closedBall (0 : G) ε) : z - w ∈ U := by
+  obtain ⟨r,larger,subset⟩ := inside
+  apply subset
+  simpa [mem_closedBall,dist_eq_norm] using (mem_closedBall_zero_iff.mp small).trans larger.le
+
+-- Fubini applies on this cylinder. The pullback of the truncated
+-- data is integrable on its closure and the smooth kernel is bounded.
+lemma kernelProductIntegrable (μ : Measure G) [Measure.IsAddHaarMeasure μ]
+    {U : Set G} {f : G → EReal} (h : p084_l03 U f)
+    {C ε : ℝ} (pos : 0 < C) (radius : 0 < ε) {q : ℝ × G → G} (cont : Continuous q)
+    (maps : ∀ θ w, w ∈ closedBall (0 : G) ε → q (θ,w) ∈ U) :
+    Integrable (fun p => truncatedData f ε (q p) * p086_l11 C ε p.2)
+      ((volume.restrict (Ioc 0 (2 * Real.pi))).prod (μ.restrict (closedBall 0 ε))) := by
+  let K := Icc 0 (2 * Real.pi) ×ˢ closedBall (0 : G) ε
+  have compact : IsCompact K := isCompact_Icc.prod (isCompact_closedBall _ _)
+  have nonempty : K.Nonempty :=
+    ⟨(0,0),left_mem_Icc.mpr (by positivity),mem_closedBall_self radius.le⟩
+  have inside : MapsTo q K U := fun p hp => maps p.1 p.2 hp.2
+  have integrable := truncatedData_integrable (volume.prod μ) (f := f ∘ q)
+    (fun p hp => h.1 _ (inside hp)) (h.2.1.comp cont.continuousOn inside)
+    ε compact nonempty (Subset.refl _)
+  have kernel : Continuous (fun p : ℝ × G => p086_l11 C ε p.2) :=
+    (p086_l14 pos radius).1.continuous.comp continuous_snd
+  obtain ⟨M,bound⟩ := compact.exists_bound_of_continuousOn kernel.continuousOn
+  have product : IntegrableOn (fun p => truncatedData f ε (q p) * p086_l11 C ε p.2)
+      K (volume.prod μ) := by
+    apply Integrable.mul_bdd (c := M) integrable kernel.aestronglyMeasurable
+    exact (ae_restrict_mem compact.measurableSet).mono fun p hp => bound p hp
+  rw [Measure.prod_restrict]
+  exact product.mono_set (prod_mono Ioc_subset_Icc_self (Subset.refl _))
+
+-- The truncation is finite, so taking its actual deficit from a
+-- constant majorant recovers the ordinary real circle inequality.
+omit [FiniteDimensional ℂ G] [MeasurableSpace G] [BorelSpace G] in
+lemma truncatedLineSubmean {U : Set G} {f : G → EReal} (opened : IsOpen U)
+    (h : p084_l03 U f) (ε : ℝ) {a b : G} {c : ℂ} {r : ℝ} (radius : 0 < r)
+    (disc : MapsTo (line a b) (closedBall c r) U) :
+    truncatedData f ε (line a b c) ≤ Real.circleAverage (truncatedData f ε ∘ line a b) c r := by
+  let u := truncatedData f ε ∘ line a b
+  let v := (fun z => f z ⊔ (↑(-1 / ε) : EReal)) ∘ line a b
+  have sub : p078_l30 (line a b ⁻¹' U) v := (p086_l63 opened h (-1 / ε)).2.2 a b
+  have cast (z) (hz : z ∈ closedBall c r) : (↑(u z) : EReal) = v z :=
+    EReal.coe_toReal (sub.1 z (disc hz))
+      ((EReal.coe_ne_bot (-1 / ε)).bot_lt.trans_le le_sup_right).ne'
+  obtain ⟨y,hy,maximum⟩ := exercise_2_4_1 (isCompact_closedBall c r)
+    ⟨c,mem_closedBall_self radius.le⟩ (sub.2.1.mono disc)
+  let majorant : ℂ → ℝ := fun _ => u y
+  have edge (z) (hz : z ∈ sphere c r) : v z ≤ ↑(majorant z) := by
+    change v z ≤ ↑(u y)
+    rw [cast y hy]
+    exact maximum (sphere_subset_closedBall hz)
+  have length : 0 < 2 * Real.pi := by positivity
+  have integrable : CircleIntegrable u c r := by
+    rw [circleIntegrable_def,intervalIntegrable_iff_integrableOn_Ioc_of_le length.le]
+    let q := line a b ∘ circleMap c r
+    have cont := (line_diff a b).continuous.comp (continuous_circleMap c r)
+    have maps : MapsTo q (Icc 0 (2 * Real.pi)) U := fun θ _ =>
+      disc (sphere_subset_closedBall (circleMap_mem_sphere c radius.le θ))
+    exact (truncatedData_integrable volume (f := f ∘ q)
+      (fun θ hθ => h.1 _ (maps hθ)) (h.2.1.comp cont.continuousOn maps)
+      ε isCompact_Icc ⟨0,left_mem_Icc.mpr length.le⟩ (Subset.refl _)).mono_set Ioc_subset_Icc_self
+  have constant : ContinuousOn majorant (sphere c r) := continuousOn_const
+  have first := constant.circleIntegrable radius.le
+  let deficit (θ : ℝ) := (majorant - u) (circleMap c r θ)
+  have integral : IntegrableOn deficit (Ioc 0 (2 * Real.pi)) := (first.sub integrable).1
+  have nonneg : 0 ≤ᵐ[volume.restrict (Ioc 0 (2 * Real.pi))] deficit := by
+    refine Eventually.of_forall fun θ => sub_nonneg.mpr (EReal.coe_le_coe_iff.mp ?_)
+    have hz := circleMap_mem_sphere c radius.le θ
+    rw [cast _ (sphere_subset_closedBall hz)]
+    exact edge _ hz
+  have means := subharmonicCircleSubmean sub radius disc majorant constant edge
+    (∫ θ in Ioc 0 (2 * Real.pi), deficit θ) (by
+      rw [ofReal_integral_eq_lintegral_ofReal integral nonneg]
+      apply le_of_eq
+      refine lintegral_congr fun θ => ?_
+      rw [← cast _ (sphere_subset_closedBall (circleMap_mem_sphere c radius.le θ))]
+      rfl)
+  have average : (∫ θ in Ioc 0 (2 * Real.pi), deficit θ) / (2 * Real.pi) =
+      Real.circleAverage majorant c r - Real.circleAverage u c r := by
+    rw [← Real.circleAverage_sub first integrable,Real.circleAverage_def,smul_eq_mul,
+      intervalIntegral.integral_of_le length.le,div_eq_inv_mul]
+  rw [average,sub_sub_cancel,← cast c (mem_closedBall_self radius.le)] at means
+  exact EReal.coe_le_coe_iff.mp means
+
+-- Integrate the submean inequalities for a continuously varying
+-- family of lines. In Lebl's convolution the translation is a − w.
+def kernelMean (μ : Measure G) (f : G → EReal) (C ε : ℝ) (q : G → G) :=
+  ∫ w in closedBall (0 : G) ε, truncatedData f ε (q w) * p086_l11 C ε w ∂μ
+
+lemma kernelMeanSubmean (μ : Measure G) [Measure.IsAddHaarMeasure μ]
+    {U : Set G} {f : G → EReal} (opened : IsOpen U) (h : p084_l03 U f)
+    {C ε : ℝ} (pos : 0 < C) (radius : 0 < ε) {a b : G → G}
+    (ca : Continuous a) (cb : Continuous b) {c : ℂ} {r : ℝ} (hr : 0 < r)
+    (discs : ∀ w ∈ closedBall (0 : G) ε, MapsTo (line (a w) (b w)) (closedBall c r) U) :
+    kernelMean μ f C ε (fun w => line (a w) (b w) c) ≤
+      Real.circleAverage (fun z => kernelMean μ f C ε (fun w => line (a w) (b w) z)) c r := by
+  let B := closedBall (0 : G) ε
+  let I := Ioc 0 (2 * Real.pi)
+  let q (z : ℂ) (w : G) := line (a w) (b w) z
+  let weighted (z : ℂ) (w : G) := truncatedData f ε (q z w) * p086_l11 C ε w
+  have centre : IntegrableOn (weighted c) B μ := by
+    have cont : Continuous (q c) := ca.add (continuous_const.smul cb)
+    have maps : MapsTo (q c) B U := fun w hw => discs w hw (mem_closedBall_self hr.le)
+    have compact : IsCompact B := isCompact_closedBall _ _
+    have integrable := truncatedData_integrable μ (f := f ∘ q c)
+      (fun w hw => h.1 _ (maps hw)) (h.2.1.comp cont.continuousOn maps)
+      ε compact ⟨0,mem_closedBall_self radius.le⟩ (Subset.refl _)
+    have kernel := (p086_l14 (G := G) pos radius).1.continuous
+    obtain ⟨M,bound⟩ := compact.exists_bound_of_continuousOn kernel.continuousOn
+    apply Integrable.mul_bdd (c := M) integrable kernel.aestronglyMeasurable
+    exact (ae_restrict_mem compact.measurableSet).mono fun p hp => bound p hp
+  let edge (θ : ℝ) := weighted (circleMap c r θ)
+  have joint : Integrable (Function.uncurry edge) ((volume.restrict I).prod (μ.restrict B)) := by
+    apply kernelProductIntegrable μ h pos radius (q := fun p => q (circleMap c r p.1) p.2)
+    · exact (ca.comp continuous_snd).add
+        (((continuous_circleMap c r).comp continuous_fst).smul (cb.comp continuous_snd))
+    · exact fun θ w hw => discs w hw (sphere_subset_closedBall (circleMap_mem_sphere c hr.le θ))
+  have length : 0 < 2 * Real.pi := by positivity
+  rw [Real.circleAverage_def,smul_eq_mul,intervalIntegral.integral_of_le length.le]
+  change (∫ w in B, weighted c w ∂μ) ≤
+    (2 * Real.pi)⁻¹ * ∫ θ in I, ∫ w in B, edge θ w ∂μ
+  rw [integral_integral_swap joint,← integral_const_mul]
+  apply setIntegral_mono_on centre (joint.integral_prod_right.const_mul _) measurableSet_closedBall
+  intro w hw
+  have estimate := truncatedLineSubmean opened h ε hr (discs w hw)
+  rw [Real.circleAverage_def,smul_eq_mul,intervalIntegral.integral_of_le length.le] at estimate
+  change weighted c w ≤ (2 * Real.pi)⁻¹ *
+    ∫ θ in I, truncatedData f ε (q (circleMap c r θ) w) * p086_l11 C ε w
+  rw [integral_mul_const,← mul_assoc]
+  exact mul_le_mul_of_nonneg_right estimate ((p086_l14 pos radius).2.1 w)
+
+lemma kernelMeanTranslation (μ : Measure G) [Measure.IsAddHaarMeasure μ]
+    {U : Set G} {f : G → EReal} (h : p084_l03 U f)
+    {C ε : ℝ} (pos : 0 < C) (radius : 0 < ε) {z : G} (inside : z ∈ innerRegion U ε) :
+    kernelMean μ f C ε (fun w => z - w) = mollified μ f C ε z := by
+  rw [(p086_l71 μ h.1 h.2.1 pos radius inside).2.2.1]
+  apply setIntegral_eq_integral_of_forall_compl_eq_zero
+  intro w outside
+  have zero : p086_l11 C ε w = 0 := by
+    by_contra nonzero
+    apply outside
+    apply ball_subset_closedBall
+    rw [← (p086_l14 (G := G) pos radius).2.2.1]
+    exact nonzero
+  rw [zero,mul_zero]
+
+theorem p087_l03 (μ : Measure G) [Measure.IsAddHaarMeasure μ]
+    {U : Set G} {f : G → EReal} (opened : IsOpen U) (h : p084_l03 U f)
+    {C ε : ℝ} (pos : 0 < C) (radius : 0 < ε) :
+    p084_l03 (innerRegion U ε) (fun z => ↑(mollified μ f C ε z)) := by
+  have cont : ContinuousOn (mollified μ f C ε) (innerRegion U ε) := fun z hz =>
+    (p086_l71 μ h.1 h.2.1 pos radius hz).2.2.2.continuousAt.continuousWithinAt
+  refine ⟨fun _ _ => EReal.coe_ne_top _,
+    (continuous_coe_real_ereal.comp_continuousOn cont).upperSemicontinuousOn,?_⟩
+  intro a b
+  have cl := (line_diff a b).continuous
+  apply realSubharmonicOfSubmeans ((innerRegion_open U ε).preimage cl)
+    (cont.comp cl.continuousOn (mapsTo_preimage _ _))
+  intro c r hr disc
+  have translate (z : ℂ) (w : G) : line (a - w) b z = line a b z - w := by
+    unfold line
+    abel
+  have inside (w) (hw : w ∈ closedBall (0 : G) ε) :
+      MapsTo (line (a - w) b) (closedBall c r) U := by
+    intro z hz
+    rw [translate]
+    exact innerRegion_sub (disc hz) hw
+  have identity (z) (hz : z ∈ closedBall c r) :
+      kernelMean μ f C ε (fun w => line (a - w) b z) = mollified μ f C ε (line a b z) := by
+    simp only [translate]
+    exact kernelMeanTranslation μ h pos radius (disc hz)
+  have estimate := kernelMeanSubmean μ opened h pos radius
+    (a := fun w => a - w) (b := fun _ => b)
+    (continuous_const.sub continuous_id) continuous_const hr inside
+  rw [identity c (mem_closedBall_self hr.le)] at estimate
+  refine estimate.trans_eq (Real.circleAverage_congr_sphere ?_)
+  rw [abs_of_pos hr]
+  exact fun z hz => identity z (sphere_subset_closedBall hz)
+abbrev PlurisubharmonicMollification := @p087_l03
 
 -- Shrinking support controls every sample even as the center moves.
 omit [InnerProductSpace ℂ G] [FiniteDimensional ℂ G] [MeasurableSpace G] [BorelSpace G] in

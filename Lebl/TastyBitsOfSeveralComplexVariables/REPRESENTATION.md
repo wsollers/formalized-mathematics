@@ -232,6 +232,10 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   `truncatedData` takes the maximum with −1/ε before conversion to a
   real value. Where the kernel is nonzero that maximum is finite.
   `mollified` uses the first translated integral in Lebl's proof.
+- On p. 87 the second translated integral is `kernelMean` with
+  the map sending `w` to `z - w`. The kernel vanishes off the closed
+  ball of radius ε. Restricting to this ball keeps all the translated
+  discs inside the original open set when applying Fubini.
 - Exercise 2.4.29 refers back to a function with extended-real values.
   `exercise_2_4_29` uses the unique uniformity of the compact order
   topology of `EReal`. A bound from below is needed only at finite
