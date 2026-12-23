@@ -52,6 +52,7 @@ theorem p178_l32 {S T : Graded} (a : Expansion S T) (j : ℕ) :
       rw [a.next,a.incAbove] at e
       exact congrArg Prod.fst e
   · intro y hy
+    change T.C j at y
     cases j with
     | zero =>
       refine ⟨(a.atZero y).1,rfl,(a.above 0).symm (0,0,(a.atZero y).2),?_⟩

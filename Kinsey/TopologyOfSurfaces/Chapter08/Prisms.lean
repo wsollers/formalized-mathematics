@@ -147,10 +147,13 @@ theorem p188_l33_counterexample :
     constructor
     · rintro ⟨x,y⟩
       change (-y,y) = ((x,y) - (x+y,0) : ℤ × ℤ)
-      apply Prod.ext <;> simp <;> abel
+      exact Prod.ext (show -y = x - (x+y) by abel) (show y = y - 0 by simp)
     · intro k x
       cases k with
-      | zero => change (0 : ℤ) + x = x - 0; simp
+      | zero =>
+        change ℤ at x
+        change (0 : ℤ) + x = x - 0
+        simp
       | succ k =>
         have z : x = 0 := Subsingleton.elim (α := Null) _ _
         rw [z]
