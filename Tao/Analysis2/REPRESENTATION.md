@@ -80,3 +80,23 @@ requires distinct vertices, since a vertex has distance zero to itself.
 Acquaintance links use the same metric. The six-link question asks for
 the model and gives no universal upper bound. The driving-time example
 reuses the two-point directed costs in Exercise 1.1.3(c).
+
+## Balls and point-set topology
+
+In §1.2, `OpenBall d x r` retains the argument order d(y,x) < r.
+The formula also describes the empty ball when r ≤ 0, as in Remark 1.2.4.
+`InteriorOf`, `ExteriorOf`, `BoundaryOf` and `ClosureOf` use the printed
+ball tests. For a registered metric, `ballBridge`, `interiorBridge`,
+`boundaryBridge` and `closureBridge` identify the corresponding Mathlib
+sets. The exterior is the complement of the closure. `RealAdherenceAgreement`
+checks both Analysis I definitions on the real line, including its weak
+inequality convention. The interval in Example 1.2.7 is `Set.Ico 1 2`,
+with 1 included and 2 omitted.
+
+`OpenIn` and `ClosedIn` use Tao’s boundary tests. Their equivalences to
+`IsOpen` and `IsClosed` appear in `openBridge` and `closedBridge`. These
+allow ordinary topological operations after installing `asMetricSpace hd`
+locally. Proposition 1.2.10 chooses points at distance less than 1/(n+1)
+to give a natural sequence whose required tail starts at one. The closed-set
+criterion retains the arbitrary starting index. The finite and arbitrary
+families in Proposition 1.2.15(f,g) include empty families.
