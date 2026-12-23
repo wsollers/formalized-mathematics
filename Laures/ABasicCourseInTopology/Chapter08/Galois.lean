@@ -17,8 +17,11 @@ def p186_l26 : Actions (Deck P.p) where
       congrArg f.val (congrArg (fun g : Deck P.p => g.val x) inv_one))
   map_comp g k := by
     refine ConcreteCategory.hom_ext _ _ fun f => ?_
+    let firstDeck : Deck P.p := g
+    let secondDeck : Deck P.p := k
+    have inverseProduct := mul_inv_rev secondDeck firstDeck
     exact Subtype.ext (ContinuousMap.ext fun x => congrArg f.val
-      (congrArg (fun d : Deck P.p => d.val x) (mul_inv_rev (k : Deck P.p) g)))
+      (congrArg (fun d : Deck P.p => d.val x) inverseProduct))
 abbrev InversePrecomposition := @p186_l26
 
 def homAction : Cover.{u,u} B ⥤ Actions (Deck P.p) where
