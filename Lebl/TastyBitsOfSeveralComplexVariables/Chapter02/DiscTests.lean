@@ -262,6 +262,43 @@ theorem exercise_2_4_5_b {b : ℂ → ℝ} (continuous : ContinuousOn b (sphere 
   linarith
 abbrev UniformRadialPoissonLimit := @exercise_2_4_5_b
 
+theorem exercise_2_4_5_c {b : ℂ → ℝ} (continuous : ContinuousOn b (sphere 0 1))
+    {p : ℂ} (hp : p ∈ sphere (0 : ℂ) 1) :
+    Tendsto (p079_l43 b) (𝓝[ball 0 1] p) (𝓝 (b p)) := by
+  have unit : ‖p‖ = 1 := by simpa using hp
+  have nonzero : ‖p‖ ≠ 0 := by rw [unit]; norm_num
+  let project := fun z : ℂ => ‖z‖⁻¹ • z
+  have radial : Tendsto (fun z : ℂ => ‖z‖) (𝓝[ball 0 1] p) (𝓝[<] 1) := by
+    refine tendsto_nhdsWithin_iff.mpr ⟨?_,?_⟩
+    · simpa only [unit] using (continuous_norm.continuousAt (x := p)).tendsto.mono_left
+        (nhdsWithin_le_nhds (s := ball 0 1))
+    · filter_upwards [self_mem_nhdsWithin] with z hz
+      change ‖z‖ < 1
+      simpa using hz
+  have away : ∀ᶠ z : ℂ in 𝓝[ball 0 1] p, ‖z‖ ≠ 0 :=
+    (continuous_norm.continuousAt.eventually_ne nonzero).filter_mono nhdsWithin_le_nhds
+  have onCircle (z : ℂ) (hz : ‖z‖ ≠ 0) : project z ∈ sphere (0 : ℂ) 1 := by
+    simp [project,hz]
+  -- Project to the moving endpoint of the radius through z. The
+  -- uniform estimate from part (b) allows this endpoint to vary.
+  have projection : Tendsto project (𝓝[ball 0 1] p) (𝓝[sphere 0 1] p) := by
+    have atPoint : ContinuousAt project p :=
+      (continuous_norm.continuousAt.inv₀ nonzero).smul continuousAt_id
+    refine tendsto_nhdsWithin_iff.mpr ⟨?_,away.mono onCircle⟩
+    have fixed : project p = p := by simp [project,unit]
+    simpa only [fixed] using atPoint.tendsto.mono_left (nhdsWithin_le_nhds (s := ball 0 1))
+  have trace : Tendsto (fun z => b (project z)) (𝓝[ball 0 1] p) (𝓝 (b p)) :=
+    (continuous p hp).tendsto.comp projection
+  refine Metric.tendsto_nhds.mpr fun ε positive => ?_
+  have half := half_pos positive
+  filter_upwards [radial.eventually (exercise_2_4_5_b continuous (ε/2) half),
+    Metric.tendsto_nhds.mp trace (ε/2) half,away] with z estimate endpoint hz
+  have along := estimate (project z) (onCircle z hz)
+  rw [show ‖z‖ • project z = z from smul_inv_smul₀ hz z,← Real.dist_eq] at along
+  exact (dist_triangle _ (b (project z)) _).trans_lt
+    ((add_lt_add along endpoint).trans_eq (add_halves ε))
+abbrev PoissonBoundaryLimit := @exercise_2_4_5_c
+
 theorem exercise_2_4_13 {a : ℂ} {r ε : ℝ} {u : ℂ → ℝ}
     (hr : 0 < r) (he : 0 < ε) (hu : HarmonicOnNhd u (ball a r))
     (c : ContinuousOn u (closedBall a r)) :

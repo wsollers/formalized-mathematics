@@ -52,7 +52,6 @@
     {"id":"exercise_2_3_23","pdf":[78,78],"lines":[12,13],"issue":"Missing local complex leaves or a substitute tangency argument for a smooth, not necessarily analytic, hypersurface."},
     {"id":"exercise_2_3_24","pdf":[78,78],"lines":[14,16],"issue":"False in complex dimension one: the nonempty unit disc has zero complex tangent spaces. Empty opens also require exclusion. A farthest-point proof needs nonemptiness and dimension at least two."},
     {"id":"theorem_2_4_2","pdf":[79,79],"lines":[42,51],"issue":"Missing harmonicity after integration and the uniform boundary estimates for arbitrary continuous data; the reproducing formula presupposes an interior solution."},
-    {"id":"exercise_2_4_5_c","pdf":[80,80],"lines":[44,44],"issue":"Missing the passage from uniform radial control to the boundary limit using continuous radial projection."},
     {"id":"exercise_2_4_6","pdf":[80,80],"lines":[45,46],"issue":"No complete unit-disc Dirichlet theorem yet to pull back by the affine coordinate change."},
     {"id":"p080_l52","pdf":[80,80],"lines":[52,53],"issue":"A real spherical Poisson formula and its boundary limit remain outside the planar argument."},
     {"id":"proposition_2_4_3_i","pdf":[81,81],"lines":[3,13],"issue":"The converse still needs a harmonic replacement on each disc and uniqueness for continuous mean-value functions."},
