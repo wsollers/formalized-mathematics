@@ -2443,6 +2443,112 @@ end DerivativeConvergence
 
 end Smoothing
 
+section Rado
+
+variable {a : ℂ} {r : ℝ} {f : ℂ → ℂ} {u : ℂ → ℝ}
+
+private lemma nonzeroDiscOpen (cont : ContinuousOn f (closedBall a r)) :
+    IsOpen {z ∈ ball a r | f z ≠ 0} := by
+  simpa only [mem_compl_iff,mem_singleton_iff] using!
+    (cont.mono ball_subset_closedBall).isOpen_inter_preimage isOpen_ball
+      (isClosed_singleton (x := (0 : ℂ))).isOpen_compl
+
+-- The comparison error is harmonic off the zeros. At a zero the
+-- logarithm is minus infinity, so local comparison there is automatic.
+private lemma radoLogComparison (radius : 0 < r) (cont : ContinuousOn f (closedBall a r))
+    (hol : DifferentiableOn ℂ f {z ∈ ball a r | f z ≠ 0})
+    (small : ∀ z ∈ closedBall a r, ‖f z‖ < 1) (regular : ContinuousOn u (closedBall a r))
+    (harmonic : HarmonicOnNhd u {z ∈ ball a r | f z ≠ 0})
+    (edge : ∀ z ∈ sphere a r, u z = 0) {t : ℝ} (pos : 0 < t) :
+    ∀ z ∈ closedBall a r, ↑t * logValue (f z) ≤ (↑(u z) : EReal) := by
+  let D := {z ∈ ball a r | f z ≠ 0}
+  have opened : IsOpen D := nonzeroDiscOpen cont
+  let L := logValue ∘ f
+  have negative (z) (hz : z ∈ closedBall a r) : L z < (↑(0 : ℝ) : EReal) :=
+    (logValue_lt _ _).mpr (by simpa using small z hz)
+  have logSub : p078_l30 D L := by
+    have restriction := (log_modulus_psh opened hol).2.2 0 1
+    have identity : line (0 : ℂ) 1 = id := by funext z; simp [line]
+    simpa [identity,L] using restriction
+  let v (z) := ↑t * L z + (↑(-u z) : EReal)
+  obtain ⟨finite,upper⟩ := positiveScale_upper pos (fun z hz => (negative z hz).ne_top)
+    (log_usc cont)
+  have usc : UpperSemicontinuousOn v (closedBall a r) := usc_translate upper regular.neg
+  have sub : p078_l30 (ball a r) v := by
+    apply local_subharmonic _ (usc.mono ball_subset_closedBall)
+    · intro z hz finiteValue
+      have nz : f z ≠ 0 := by
+        intro zero
+        simp [v,L,logValue,zero,EReal.coe_mul_bot_of_pos pos] at finiteValue
+      exact ⟨D,opened,⟨hz,nz⟩,sep_subset _ _,translate (logSub.positiveScale pos) harmonic.neg⟩
+    · intro z hz
+      exact (EReal.add_lt_add_right_coe (finite z (ball_subset_closedBall hz)).lt_top
+        (-u z)).ne_top
+  have test (z) : v z ≤ (↑(0 : ℝ) : EReal) ↔ ↑t * L z ≤ (↑(u z) : EReal) := by
+    unfold v
+    rw [← EReal.le_sub_iff_add_le (.inl (EReal.coe_ne_bot (-u z)))
+      (.inl (EReal.coe_ne_top (-u z)))]
+    simp
+  have boundary (z) (hz : z ∈ sphere a r) : v z ≤ (↑(0 : ℝ) : EReal) := by
+    rw [test,edge z hz,positiveScale_le pos,zero_div]
+    exact (negative z (sphere_subset_closedBall hz)).le
+  intro z hz
+  apply (test z).mp
+  rcases (mem_closedBall.mp hz).lt_or_eq with inside | rim
+  · apply exercise_2_4_12 isOpen_ball isBounded_ball _ sub continuousOn_const
+      (harmonicOnNhd_const (0 : ℝ)) _ z (mem_ball.mpr inside)
+    · rwa [closure_ball _ radius.ne']
+    · rwa [frontier_ball _ radius.ne']
+  exact boundary z (mem_sphere.mpr rim)
+
+theorem p089_l44 (radius : 0 < r) (cont : ContinuousOn f (closedBall a r))
+    (hol : DifferentiableOn ℂ f {z ∈ ball a r | f z ≠ 0})
+    (regular : ContinuousOn u (closedBall a r))
+    (harmonic : HarmonicOnNhd u {z ∈ ball a r | f z ≠ 0}) :
+    p079_l27 (ball a r) u (discPoisson a r u) ∧
+    ∃ M : ℝ, 0 < M ∧ (∀ z ∈ closedBall a r, ‖f z / M‖ < 1) ∧
+      ∀ t : ℝ, 0 < t → ∀ z ∈ closedBall a r,
+        ↑t * logValue (f z / M) ≤ (↑(discPoisson a r u z - u z) : EReal) ∧
+        (↑(discPoisson a r u z - u z) : EReal) ≤ -(↑t * logValue (f z / M)) := by
+  have replacement := (exercise_2_4_6 radius (regular.mono sphere_subset_closedBall)).1
+  refine ⟨replacement,?_⟩
+  obtain ⟨harm,continuous,trace⟩ := replacement
+  rw [closure_ball _ radius.ne'] at continuous
+  rw [frontier_ball _ radius.ne'] at trace
+  obtain ⟨B,bound⟩ := (isCompact_closedBall a r).exists_bound_of_continuousOn cont
+  let M := |B| + 1
+  have pos : 0 < M := by unfold M; positivity
+  let g (z) := f z / (M : ℂ)
+  have small (z) (hz : z ∈ closedBall a r) : ‖g z‖ < 1 := by
+    unfold g
+    rw [norm_div,Complex.norm_real,Real.norm_eq_abs,abs_of_pos pos,
+      div_lt_one pos]
+    unfold M
+    linarith [bound z hz,le_abs_self B]
+  have nonzero := ofReal_ne_zero.mpr pos.ne'
+  have same : {z ∈ ball a r | g z ≠ 0} = {z ∈ ball a r | f z ≠ 0} := by
+    ext z
+    simp [g,div_eq_zero_iff,nonzero]
+  have smooth : DifferentiableOn ℂ g {z ∈ ball a r | g z ≠ 0} := by
+    rw [same]
+    exact hol.div_const _
+  let error := discPoisson a r u - u
+  have off : HarmonicOnNhd error {z ∈ ball a r | g z ≠ 0} := by
+    rw [same]
+    exact (harm.mono (sep_subset _ _)).sub harmonic
+  have vanish (z) (hz : z ∈ sphere a r) : error z = 0 := sub_eq_zero.mpr (trace hz)
+  have cg : ContinuousOn g (closedBall a r) := cont.div_const _
+  refine ⟨M,pos,small,?_⟩
+  intro t ht z hz
+  refine ⟨radoLogComparison radius cg smooth small (continuous.sub regular) off vanish ht z hz,?_⟩
+  have opposite := radoLogComparison radius cg smooth small (continuous.sub regular).neg
+    off.neg (fun y hy => neg_eq_zero.mpr (vanish y hy)) ht z hz
+  rw [Pi.neg_apply,EReal.coe_neg] at opposite
+  exact EReal.le_neg.mp opposite
+abbrev RadoPoissonComparison := @p089_l44
+
+end Rado
+
 -- The exercise requests the dimension reduction; the planar assertion is
 -- deliberately separate from this implication.
 theorem exercise_2_4_31
