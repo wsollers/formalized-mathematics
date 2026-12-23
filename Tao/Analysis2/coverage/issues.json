@@ -1,0 +1,7 @@
+{
+  "open": [],
+  "exclusions": [
+    {"pdf":[16,16],"lines":[10,13],"reason":"Intuition for the ε condition immediately preceding the definition of real distance."},
+    {"pdf":[16,17],"lines":[22,8],"reason":"Motivation for the abstraction to metric and topological spaces, with a preview of §2.5. The metric axioms follow in Definition 1.1.2."}
+  ]
+}
