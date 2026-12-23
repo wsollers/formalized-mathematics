@@ -21,7 +21,8 @@
 | 3 | §3.4, PDF 62 line 32 through PDF 64, all four exercises | 17 | 0 | 0 |
 | 3 | §3.5, PDF 65–66, both exercises | 22 | 0 | 0 |
 | 3 | §3.6, PDF 67 through PDF 69 line 10, including Exercise 3.6.1 | 13 | 0 | 0 |
-| **Total** | **509 records** | **503** | **0** | **6** |
+| 3 | §3.7, PDF 69 line 11 through PDF 71 line 33 and all three exercises | 18 | 0 | 0 |
+| **Total** | **527 records** | **521** | **0** | **6** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
@@ -37,5 +38,5 @@ indiscrete pair. The corrected criterion is proved for any domain.
 In §3.3 the empty target exposes an exception to the covering ball
 criterion. Both formulations of boundedness preservation are proved.
 
-The next item is §3.7 on PDF 69. Chapters 4–8 have only been mapped
+The next item is Example 3.7.4 on PDF 71. Chapters 4–8 have only been mapped
 by page.

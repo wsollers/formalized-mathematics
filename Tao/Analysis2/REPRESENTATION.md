@@ -480,3 +480,22 @@ Example 3.6.3 explicitly anticipates logarithmic differentiation.
 The proof uses the logarithmic derivative at positive arguments,
 the fundamental theorem from Analysis I, and Corollary 3.6.2.
 It obtains the series from these steps.
+
+## §3.7 Uniform convergence and derivatives
+
+The trigonometric counterexample uses the positive square root and
+its reciprocal for the two half powers of the positive index.
+The rounded corner uses the relative derivative of Analysis I, with
+zero interior to the segment. The derivatives throughout the limit
+theorems are expressed by `Antiderivative`, the pointwise relative
+slope predicate in Analysis I. A slope supplies the needed cluster
+condition even at an endpoint.
+
+Theorem 3.7.1 follows the two oriented integral identities and defines
+the proposed limit with the exact anchored integral formula. The
+comparison in Exercise 3.7.1 tests every positive sequence of parameters
+tending to zero and every closed segment with zero in its interior.
+Exercise 3.7.2 uses the chord estimate from the mean value theorem.
+A pointwise bound on derivative differences is meaningful without
+bounded individual derivatives and follows whenever their uniform
+distance is defined and satisfies the bound in the hint.

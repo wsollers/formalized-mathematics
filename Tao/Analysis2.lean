@@ -35,3 +35,8 @@ import Tao.Analysis2.Chapter03.UniformSeriesTest
 import Tao.Analysis2.Chapter03.ClosedGeometricSeries
 import Tao.Analysis2.Chapter03.UniformIntegration
 import Tao.Analysis2.Chapter03.LogarithmSeries
+import Tao.Analysis2.Chapter03.DerivativeCounterexamples
+import Tao.Analysis2.Chapter03.UniformDerivatives
+import Tao.Analysis2.Chapter03.DerivativeComparison
+import Tao.Analysis2.Chapter03.DerivativeMeanValue
+import Tao.Analysis2.Chapter03.DerivativeSeries
