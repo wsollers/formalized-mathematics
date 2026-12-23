@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 243 modules and the book aggregate is
+The build target for all 244 modules and the book aggregate is
 `lake build Lebl.GuideToCultivatingComplexAnalysis`. The [issue register](coverage/issues.json)
 tracks statements that remain unresolved as printed. The notes below
 describe the original source inventory.
@@ -22,7 +22,7 @@ results of proof checking.
 | Chapter 3, Line Integrals and Rudimentary Cauchy Theorems | 52–90 | 97 | 266 | 15 | 1 | 282 |
 | Chapter 4, The Logarithm and Cauchy | 91–121 | 52 | 194 | 6 | 2 | 202 |
 | Chapter 5, Counting Zeros and Singularities | 122–147 | 76 | 205 | 8 | 4 | 217 |
-| Chapter 6, Montel and Riemann | 148–164 | 39 | 119 | 13 | 7 | 139 |
+| Chapter 6, Montel and Riemann | 148–164 | 39 | 120 | 13 | 6 | 139 |
 | Chapter 7, Harmonic Functions | 165–194 | 65 | 199 | 13 | 3 | 215 |
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
@@ -30,7 +30,7 @@ results of proof checking.
 | Appendix A, Metric Spaces | 231–265 | 79 | 42 | 245 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1769 | 503 | 41 | 2313 |
+| Cumulative | 6–294 | 607 | 1770 | 503 | 40 | 2313 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -204,9 +204,21 @@ For 6.1.4 the no-subsequence argument needs positive interval length;
 for 6.2.6(c) the real infimum needs a nonempty interpolation class.
 Both literal readings have separate counterexamples and corrected drafts.
 
-The five other open records are the polygon formula, the Jordan, smooth
-and analytic boundary extensions, and the general-space distinction
-between homology and homotopy.
+The four other open records are the polygon formula and the Jordan,
+smooth and analytic boundary extensions.
+
+The supplied example for Remark 6.3.6 (`remark_6_3_6`) uses covering
+spaces and group theory beyond the planar development. Label distinct
+real sequences by the elements of the alternating group on five
+letters. Slide the coordinates to the right, then put fixed distinct
+labels in the vacant coordinate while shrinking the rest. This contracts
+the configuration space. The free relabeling action gives a quotient
+whose fundamental group is isomorphic to the nontrivial perfect group
+of labels. To see directly why integral one-cycles bound, assign each
+edge its class modulo boundaries of filled triangles. On based loops
+the assignment factors through the trivial abelianization. Closing any
+edge by chosen routes to its endpoints now expresses its class as the
+difference of the endpoint classes, which cancel on a cycle.
 
 The alternative construction for Lemma 6.3.7 on page 160 (`p160_l44`)
 now has its own proof, independent of the inverted-chart argument.
@@ -354,7 +366,7 @@ Appendix A. There are no exercises or open records in this appendix.
 **Book coverage:** All 607 source exercise headings match the manifest.
 Their 771 exercise records comprise 579 implemented, 179 referenced
 and 13 open. Those 13 affect distinct headings, leaving 594 headings
-with no open exercise part. The remaining 28 open records concern other items,
+with no open exercise part. The remaining 27 open records concern other items,
 including the boundary and covering results and the global inverse
 questions described above. Corrections do not close the original items.
 

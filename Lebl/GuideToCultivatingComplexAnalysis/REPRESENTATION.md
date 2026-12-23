@@ -354,6 +354,18 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   `UnitCycle`, `NullIn`, `Filled` and the multiplicity count are the
   earlier chapter notions, not new topological or area conventions.
 
+- In §6.3, Remark 6.3.6 (printed and PDF p. 160, lines 15–19),
+  `PerfectQuotient.Frames` has the subspace topology of the product
+  of real lines. The relabeling action is free and finite. Covering
+  monodromy identifies the fundamental group with the opposite group,
+  which inversion identifies with the original group. Integer chains
+  are free abelian combinations of paths with the terminal vertex
+  minus the initial vertex as boundary. A triangle filling is recorded
+  as an endpoint-fixed homotopy of two consecutive edges to the third,
+  using a square with the left and right sides collapsed to vertices.
+  `PerfectQuotient.fill` shows every cycle is a sum of these boundaries.
+  No planar winding number is assigned outside the plane.
+
 ## Chapter 7
 
 - `Harmonic u U` specializes `InnerProductSpace.HarmonicOnNhd` to

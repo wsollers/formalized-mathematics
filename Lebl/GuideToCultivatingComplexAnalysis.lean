@@ -129,6 +129,7 @@ import Lebl.GuideToCultivatingComplexAnalysis.Chapter06.Bounds
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter06.Extremal
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter06.Riemann
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter06.Coordinates
+import Lebl.GuideToCultivatingComplexAnalysis.Chapter06.PerfectQuotient
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter06.Omissions
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter06.Components
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter06.InvertedCircles
