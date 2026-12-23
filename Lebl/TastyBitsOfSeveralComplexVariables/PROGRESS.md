@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The pinned toolchain compiled all 235 modules and the book aggregate
 with `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 269 source records
+[issue register](coverage/issues.json) tracks the 268 source records
 that remain open.
 
 ## Source inventory
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 301 | 17 | 56 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 302 | 17 | 55 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1655** | **102** | **269** |
+| **Total** | **371 of 371 exercise headings** | **1656** | **102** | **268** |
 
 ## Chapter00
 
@@ -126,6 +126,14 @@ differential has a kernel of dimension 2n−1. Choose a transverse direction
 whose rotation is tangent. Its two lifts have the same differential, so
 their difference spans the line left over after splitting off both tangent
 types. The proof checks that all three summands form a direct sum.
+
+The [full Hessian calculation](Chapter02/Levi.lean) on p. 67
+(`p067_l111`) checks all four blocks of the Wirtinger change of
+basis. In this case the inertia law follows directly from the
+orthogonality of the rows, each with squared norm one half.
+Cycling the factors in the characteristic polynomial reduces
+the calculation to halving the real Hessian. The sign multiset
+therefore retains all three multiplicities.
 
 The [horizontal Levi block](Chapter02/Lines.lean) on p. 69
 (`p069_l11`) is computed in the given normalized graph coordinates.

@@ -1078,4 +1078,108 @@ abbrev SignedHermitianCongruence := @p074_l52
 
 end HermitianNormalization
 
+section HessianInertia
+
+open Matrix
+variable {n : ℕ}
+local notation "FullMatrix" => Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ
+
+-- Use the real axes v₁,…,vₙ and their rotations by i. The standard
+-- coordinate vectors give the x and y derivatives on ℂⁿ.
+private def realBlock (r : E → ℝ) (p : E) (v w : Fin n → E) :=
+  Matrix.of fun i j => (p058_l58 r p (v i) (w j) : ℂ)
+
+def fullRealHessian (r : E → ℝ) (p : E) (v : Fin n → E) : FullMatrix :=
+  let w := fun i => I • v i
+  fromBlocks (realBlock r p v v) (realBlock r p v w) (realBlock r p w v) (realBlock r p w w)
+
+private def complexBlock (r : E → ℝ) (p : E) (v : Fin n → E) (s t : Bool) :=
+  Matrix.of fun i j => p067_l08 r p ((2 : ℝ)⁻¹ • p063_l03 s (v i))
+    ((2 : ℝ)⁻¹ • p063_l03 t (v j))
+
+def fullComplexHessian (r : E → ℝ) (p : E) (v : Fin n → E) : FullMatrix :=
+  fromBlocks (complexBlock r p v false false) (complexBlock r p v false true)
+    (complexBlock r p v true false) (complexBlock r p v true true)
+
+private def wirtingerMatrix (k : ℕ) : Matrix (Fin k ⊕ Fin k) (Fin k ⊕ Fin k) ℂ :=
+  fromBlocks ((2 : ℂ)⁻¹ • 1) ((2 : ℂ)⁻¹ • 1) ((-I / 2) • 1) ((I / 2) • 1)
+
+private lemma wirtingerCongruence (r : E → ℝ) (p : E) (v : Fin n → E) :
+    (wirtingerMatrix n)ᴴ * fullRealHessian r p v * wirtingerMatrix n =
+      fullComplexHessian r p v := by
+  simp only [wirtingerMatrix, fullRealHessian, fullComplexHessian, fromBlocks_conjTranspose,
+    conjTranspose_smul, conjTranspose_one, fromBlocks_multiply, Matrix.mul_smul,
+    Matrix.smul_mul, Matrix.one_mul, Matrix.mul_one]
+  congr 1
+  all_goals
+    ext i j
+    simp only [complexBlock, realBlock, Matrix.of_apply, ← exercise_2_3_6]
+    simp [p067_l08, p063_l03, smul_eq_mul]
+    ring_nf
+    rw [I_sq]
+    ring
+
+private lemma wirtingerOrthogonality :
+    wirtingerMatrix n * (wirtingerMatrix n)ᴴ = (2 : ℂ)⁻¹ • (1 : FullMatrix) := by
+  conv_rhs => rw [← fromBlocks_one, fromBlocks_smul]
+  simp only [wirtingerMatrix, fromBlocks_conjTranspose, conjTranspose_smul,
+    conjTranspose_one, fromBlocks_multiply, Matrix.mul_smul, Matrix.mul_one]
+  congr 1
+  all_goals
+    ext i j
+    by_cases h : i = j <;> simp [h, smul_eq_mul]
+  all_goals ring_nf
+  rw [I_sq]
+  ring
+
+-- The three multiplicities are the counts of 1, -1 and 0 in this multiset.
+def hessianInertia {ι : Type*} [Fintype ι] [DecidableEq ι] (H : Matrix ι ι ℂ) :=
+  H.charpoly.roots.map fun z => Real.sign z.re
+
+private lemma diagonalInertia {ι : Type*} [Fintype ι] [DecidableEq ι] (d : ι → ℂ) :
+    hessianInertia (diagonal d) = Finset.univ.val.map (fun i => Real.sign (d i).re) := by
+  rw [hessianInertia, charpoly_diagonal, Polynomial.roots_prod]
+  · simp [Multiset.map_map]
+  · simp [Finset.prod_ne_zero_iff, Polynomial.X_sub_C_ne_zero]
+
+private lemma halfInertia {ι : Type*} [Fintype ι] [DecidableEq ι] {H : Matrix ι ι ℂ}
+    (h : H.IsHermitian) : hessianInertia ((2 : ℂ)⁻¹ • H) = hessianInertia H := by
+  have diagonalize (d : ι → ℂ) :
+      hessianInertia ((h.eigenvectorUnitary : Matrix ι ι ℂ) * diagonal d *
+        star (h.eigenvectorUnitary : Matrix ι ι ℂ)) = hessianInertia (diagonal d) := by
+    unfold hessianInertia
+    rw [charpoly_mul_comm, ← Matrix.mul_assoc, Unitary.coe_star_mul_self, Matrix.one_mul]
+  rw [h.spectral_theorem, Unitary.conjStarAlgAut_apply,
+    ← Matrix.smul_mul, ← Matrix.mul_smul, ← diagonal_smul, diagonalize, diagonalize,
+    diagonalInertia, diagonalInertia]
+  congr 1
+  funext i
+  change Real.sign (((2 : ℂ)⁻¹ * (h.eigenvalues i : ℂ))).re = Real.sign (h.eigenvalues i : ℂ).re
+  simp only [← Complex.ofReal_ofNat, ← Complex.ofReal_inv, ← Complex.ofReal_mul, ofReal_re]
+  rcases lt_trichotomy (h.eigenvalues i) 0 with neg | zero | pos
+  · rw [Real.sign_of_neg (mul_neg_of_pos_of_neg (by norm_num) neg), Real.sign_of_neg neg]
+  · simp [zero]
+  · rw [Real.sign_of_pos (mul_pos (by norm_num) pos), Real.sign_of_pos pos]
+
+-- Here Sylvester's law can be seen directly: cycling T past the other
+-- factors in the characteristic polynomial leaves half the real Hessian.
+theorem p067_l111 (v : Fin n → E) (h : ContDiffAt ℝ 2 r p) :
+    (fullRealHessian r p v).IsHermitian ∧ (fullComplexHessian r p v).IsHermitian ∧
+      hessianInertia (fullComplexHessian r p v) = hessianInertia (fullRealHessian r p v) := by
+  have symm : ∀ x y, p058_l58 r p x y = p058_l58 r p y x := h.isSymmSndFDerivAt (by simp)
+  have realHermitian : (fullRealHessian r p v).IsHermitian := by
+    unfold Matrix.IsHermitian
+    ext i j
+    cases i <;> cases j <;> simp [fullRealHessian, realBlock, symm]
+  rw [← wirtingerCongruence]
+  refine ⟨realHermitian,isHermitian_conjTranspose_mul_mul _ realHermitian,?_⟩
+  refine Eq.trans ?_ (halfInertia realHermitian)
+  unfold hessianInertia
+  rw [charpoly_mul_comm, ← Matrix.mul_assoc, wirtingerOrthogonality,
+    Matrix.smul_mul, Matrix.one_mul]
+
+abbrev FullHessianInertia := @p067_l111
+
+end HessianInertia
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02

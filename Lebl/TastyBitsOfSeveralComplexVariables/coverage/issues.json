@@ -20,7 +20,6 @@
     {"id":"p062_l16","pdf":[62,62],"lines":[16,26],"issue":"A local-to-global convexity argument on the connected domain is missing."},
     {"id":"proposition_2_3_3","pdf":[65,66],"lines":[75,23],"issue":"No construction yet puts the gradient along the last imaginary axis and tracks the graph and residual direction."},
     {"id":"remark_2_3_4","pdf":[66,66],"lines":[24,32],"issue":"Conjugation and a smooth graph with a complex tangency of variable rank still need a general submanifold model."},
-    {"id":"p067_l111","pdf":[67,67],"lines":[79,116],"issue":"No proof bridges the block change of basis to multiplicities of positive, negative and zero eigenvalues."},
     {"id":"p068_l14","pdf":[68,68],"lines":[14,56],"issue":"A blockwise second-derivative pullback proof and invariance of inertia for invertible maps remain missing."},
     {"id":"p070_l10","pdf":[70,70],"lines":[10,16],"issue":"Need the transformed definer calculation, transport under a unitary and coordinate invariance."},
     {"id":"p071_l03","pdf":[70,71],"lines":[28,183],"issue":"Need the twice differentiated chain rule and a local realization of the prescribed symmetric jet."},

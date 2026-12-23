@@ -185,6 +185,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   the first-type pairing by four, so its diagonal is the sum of the real
   Hessian on `v` and `J v`, divided by four. The Levi form restricts
   that diagonal to complex tangents.
+- For the full Hessians on p. 67, the columns of the change of basis
+  are the scaled type vectors. The real matrix uses complex entries
+  with zero imaginary part so that the same scalar field works for
+  both bases. For Hermitian matrices `hessianInertia` takes the sign
+  of the real part of every characteristic root with multiplicity.
+  The counts of 1, −1 and 0 are the three inertia indices.
 - For (2.2) on p. 74, `quadraticExpansion` places the conjugated
   vector first in the mixed term. Its two pure matrices act on z
   and its conjugate respectively, with no implicit conjugation in
