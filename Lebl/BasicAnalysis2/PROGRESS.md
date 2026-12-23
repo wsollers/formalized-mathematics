@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 110 modules and the book aggregate is
+The build target for all 111 modules and the book aggregate is
 `lake build Lebl.BasicAnalysis2`. The [issue register](coverage/issues.json)
 tracks statements that remain unresolved as printed. The notes below
 describe the original source inventory.
@@ -20,9 +20,9 @@ and [issues and exclusions](coverage/issues.json).
 |---|---|---:|---:|---:|
 | 8 | Introduction and §§8.1–8.6, PDF/printed 5–64 | 327 | 35 | 9 |
 | 9 | §§9.1–9.3, PDF/printed 65–90 | 154 | 6 | 4 |
-| 10 | §§10.1–10.7, PDF/printed 91–138 | 324 | 19 | 8 |
+| 10 | §§10.1–10.7, PDF/printed 91–138 | 325 | 19 | 7 |
 | 11 | §§11.1–11.8, PDF/printed 139–208 | 423 | 32 | 14 |
-| **Total** | **276 of 276 exercise headings** | **1228** | **92** | **35** |
+| **Total** | **276 of 276 exercise headings** | **1229** | **92** | **34** |
 
 ## Chapter 8 — Several variables and partial derivatives
 
@@ -96,7 +96,7 @@ counterexamples are separate records, not extra exercise parts.
 | 10.3 Outer volume and nullity | 108–116 | 16 | 23 | 60 | 6 | 1 |
 | 10.4 Oscillation and integrability | 117–122 | 13 | 15 | 38 | 1 | 1 |
 | 10.5 Jordan regions | 123–127 | 9 | 15 | 39 | 5 | 2 |
-| 10.6 Green's theorem | 128–133 | 7 | 12 | 59 | 1 | 3 |
+| 10.6 Green's theorem | 128–133 | 7 | 12 | 60 | 1 | 2 |
 | 10.7 Substitution | 134–138 | 6 | 6 | 34 | 2 | 1 |
 
 The new proof of consistent sides in §10.6 (page 128, `p128_l19`)
@@ -114,7 +114,16 @@ loop has index one on the bounded side, and a positive hole has
 index minus one there. If the boundary is connected, it is the
 only loop and its bounded side contains the domain.
 
-Eight records remain open.
+Theorem 10.6.4 on page 129 (`theorem_10_6_4`) now has a supplied
+proof for the full domain class. Lebl gives the graph computation
+and suggests cutting the general domain into pieces. The new proof
+uses the cycle identity in §4.6 of his *Guide to Cultivating Complex
+Analysis* to avoid assuming that geometric step. The orientation
+argument matches each given loop with its signed boundary component.
+The coordinate change preserves area and turns the sum of Chapter 9
+work integrals into the real form of the cycle integral.
+
+Seven records remain open.
 
 - Lemma 10.3.9 needs a positive derivative bound for an open target
   ball. A constant map refutes the zero-bound case.
@@ -123,11 +132,8 @@ Eight records remain open.
 - Proposition 10.5.8 and 10.5.3(b) omit boundedness of the continuous
   strip integrand. The drafts give the reciprocal counterexample, the
   bounded case, and a separate formula with inner Darboux envelopes.
-- Three records concern Green's theorem, namely Theorem 10.6.4,
-  the proposed geometric subdivision, and identification of arbitrary
-  type III boundary work with the signed graph expression. Rectangle
-  and graph formulas and the four-piece vortex calculation are not a
-  proof of the unrestricted theorem.
+- The subdivision argument and the identification of the two directed
+  graph integrals with work along the given boundary remain separate.
 - In 10.7.6 the square-root map has unbounded derivative on the open
   unit interval. The unweighted composition remains proper. The drafts
   separate a bounded weighted integrand from an improper exhaustion
@@ -175,7 +181,7 @@ counterexample and, where applicable, a separate correction:
 
 Chapters 8–11 account for 83 + 34 + 73 + 86 = 276 exercise headings,
 or 398 exercise records with subparts. The volume has 1,355 source
-records in all, including the 35 open originals. Page 208 has only a
+records in all, including the 34 open originals. Page 208 has only a
 running header; pp. 209–217 contain further reading, index and notation,
 not additional exercises or solutions.
 

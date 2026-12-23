@@ -68,6 +68,7 @@ import Lebl.BasicAnalysis2.Chapter10.Consequences
 import Lebl.BasicAnalysis2.Chapter10.Cuts
 import Lebl.BasicAnalysis2.Chapter10.Exceptional
 import Lebl.BasicAnalysis2.Chapter10.GraphBoundary
+import Lebl.BasicAnalysis2.Chapter10.BoundaryIntegral
 import Lebl.BasicAnalysis2.Chapter10.ProductGrid
 import Lebl.BasicAnalysis2.Chapter10.BlockBounds
 import Lebl.BasicAnalysis2.Chapter10.GridExercises

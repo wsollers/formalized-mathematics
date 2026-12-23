@@ -188,6 +188,14 @@ proposition to be decided, not asserted as a theorem.
   `PiecewiseDomain` carries the topological and path hypotheses.
   `GraphCirculation` uses oppositely directed traces, not an assertion
   that a supplied family of loops is equivalent to these traces.
+  For Theorem 10.6.4, `Contours.oriented` identifies the indices of the
+  supplied paths with the positive cycle of the domain. Each path
+  retains its own interval and multiplicity. `RealCoordinates.work`
+  compares the Riemann pullback with the interval integral using
+  the bridge in Volume I. The chart preserves area and carries the
+  two coordinate directions to the real and imaginary units. The
+  integral of curl is proper by continuity and compactness, so
+  `regionBridge` applies after the cycle calculation.
   Discs use real pairs or complex coordinates; `HarmonicPlane` uses
   `HarmonicOnNhd`. `ProperCircularMean` records the angular Darboux
   integral, separate from the normalized circle average.
