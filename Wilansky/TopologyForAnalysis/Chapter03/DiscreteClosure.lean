@@ -22,7 +22,8 @@ theorem samplesDiscrete : IsDiscrete samples := by
   rintro _ ⟨bits,n,rfl⟩
   let cylinder := ⋂ j ∈ Iic (2*n+1), {s : ℕ → Bool | s j = marked bits n j}
   have opened : IsOpen cylinder := (finite_Iic _).isOpen_biInter
-    fun j _ => (isOpen_discrete {marked bits n j}).preimage (continuous_apply j)
+    fun j _ => (isOpen_discrete {marked bits n j}).preimage
+      (continuous_apply (A := fun _ : ℕ => Bool) j)
   refine ⟨cylinder,opened,Subset.antisymm ?_
     (singleton_subset_iff.mpr ⟨mem_iInter₂.mpr fun _ _ => rfl,bits,n,rfl⟩)⟩
   rintro _ ⟨inside,other,m,rfl⟩
@@ -59,8 +60,10 @@ theorem problem_3_2_202 : ∃ S : Set ℝ, DiscreteTopology S ∧ ¬ (closure S)
   let encode := fun bits => (⟨_,adherent bits⟩ : closure (embedding '' samples))
   have injective : Function.Injective encode := by
     intro a b equal
+    have samePoint : embedding (stream a) = embedding (stream b) :=
+      congrArg (fun z : closure (embedding '' samples) => z.val) equal
     have same : stream a = stream b := cantorSetHomeomorphNatToBool.symm.injective
-      (Subtype.ext (congrArg Subtype.val equal))
+      (Subtype.ext samePoint)
     funext j
     simpa [stream] using congrFun same (2 * Equiv.pnatEquivNat j)
   letI := problem_1_2_201_sequences

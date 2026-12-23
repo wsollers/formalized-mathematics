@@ -106,9 +106,11 @@ theorem problem_3_4_104_b :
   letI : IsDirectedOrder (TrivialIndex Bool) := example_3_3_5 (p052_l50 ⊤)
   letI : Nonempty (TrivialIndex Bool) := ⟨⟨univ,univ_mem⟩⟩
   refine ⟨fun _ => true,trivialSelection _,?_⟩
-  rw [map_const]
+  rw [Filter.map_const]
   intro equal
-  have member : ({true} : Set Bool) ∈ (⊤ : Filter Bool) := equal ▸ singleton_mem_pure
+  have member : ({true} : Set Bool) ∈ (⊤ : Filter Bool) := by
+    rw [← equal]
+    exact singleton_mem_pure
   exact Bool.noConfusion (show false = true from mem_top_iff_forall.1 member false)
 abbrev SelectedNetStrictRefinement := problem_3_4_104_b
 
@@ -218,7 +220,7 @@ theorem problem_3_4_201 [TopologicalSpace X] (u : Net D X) (x : X) :
   · intro adheres N near
     change ∀ᶠ i in atTop, u i ∈ N
     by_contra misses
-    have often : ∃ᶠ i in atTop, u i ∉ N := by simpa [Frequently] using misses
+    have often : ∃ᶠ i in atTop, u i ∉ N := not_eventually.mp misses
     choose f later outside using frequently_atTop.1 often
     obtain ⟨_,inside,j,rfl⟩ := mem_closure_iff_nhds.1
       (adheres f fun i => ⟨_,mem_range_self i,later i⟩) N near

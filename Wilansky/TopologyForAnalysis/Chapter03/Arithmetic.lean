@@ -25,7 +25,8 @@ theorem theorem_3_5_1_iii (first : Tendsto u atTop (𝓝 x)) (second : Tendsto v
     (nonzero : y ≠ 0) : ∀ ε > 0, ∃ start, ∀ i ≥ start,
       v i ≠ 0 ∧ ‖u i / v i - x / y‖ < ε := by
   intro ε positive
-  have close := Metric.tendsto_nhds.1 (first.div second nonzero) ε positive
+  have quotient : Tendsto (fun i => u i / v i) atTop (𝓝 (x / y)) := first.div second nonzero
+  have close := Metric.tendsto_nhds.1 quotient ε positive
   simpa only [dist_eq_norm] using eventually_atTop.1
     ((second.eventually (eventually_ne_nhds nonzero)).and close)
 abbrev ComplexNetQuotient := @theorem_3_5_1_iii
@@ -34,7 +35,8 @@ end
 def weight (n : ℕ) : ℝ := (1/2 : ℝ) ^ (n+1)
 theorem weightPositive (n : ℕ) : 0 < weight n := by unfold weight; positivity
 theorem weightSum : Summable weight := by
-  simpa only [weight,pow_succ] using
+  change Summable (fun n : ℕ => (1/2 : ℝ) ^ (n+1))
+  simpa only [pow_succ] using
     (summable_geometric_of_lt_one (by norm_num : (0 : ℝ) ≤ 1/2) (by norm_num)).mul_right (1/2)
 
 def weighted (n : ℕ) (value : ℝ) := weight n * Compress value

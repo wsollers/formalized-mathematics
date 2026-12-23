@@ -44,7 +44,7 @@ theorem problem_3_4_202 {f : Segment → ℝ} (_bounded : ∃ M, ∀ x, |f x| �
   intro ε positive
   obtain ⟨δ,scale,control⟩ := integrable ε positive
   obtain ⟨centers,_,finite,cover⟩ :=
-    Metric.finite_cover_balls_of_compact (isCompact_univ (X := Segment)) (half_pos scale)
+    (isCompact_univ (X := Segment)).finite_cover_balls (half_pos scale)
   let P : IntervalPartition := ⟨insert leftEnd (insert rightEnd finite.toFinset),by simp⟩
   filter_upwards [eventually_ge_atTop P] with Q refines
   rw [Real.dist_eq]
