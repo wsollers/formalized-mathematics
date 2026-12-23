@@ -84,13 +84,16 @@ variable {A : Set Space} {R : ℝ}
 theorem p213_l05 (ha : IsBounded A) (p : Plane) :
     piece A p + piece A (reversePlane p) = volume.real A := by
   letI : IsFiniteMeasure (volume.restrict A) := isFiniteMeasure_restrict.mpr ha.measure_lt_top.ne
-  have e : low (reversePlane p) =ᵐ[volume.restrict A] (low p)ᶜ := by
+  have oppositeRegion : low (reversePlane p) =ᵐ[volume.restrict A]
+      ((low p)ᶜ : Set Space) := by
+    apply Filter.eventuallyEq_set.mpr
     filter_upwards [offPlane A p] with z hz
-    apply propext
-    simp only [low,mem_setOf_eq,mem_compl_iff,(p213_l06 A p).1 z]
-    grind
-  rw [piece,piece,measureReal_congr e,measureReal_add_measureReal_compl (measurable p),
-    measureReal_restrict_apply_univ]
+    change level (reversePlane p) z < 0 ↔ ¬ level p z < 0
+    rw [(p213_l06 A p).1 z, neg_lt_zero, not_lt]
+    exact ⟨le_of_lt, fun nonnegative => lt_of_le_of_ne nonnegative hz.symm⟩
+  rw [piece, piece, measureReal_congr oppositeRegion]
+  exact (measureReal_add_measureReal_compl (μ := volume.restrict A) (measurable p)).trans
+    (measureReal_restrict_apply_univ (μ := volume) A)
 abbrev VolumeSplitsAcrossPlane := @p213_l05
 
 theorem p213_l11 (ha : IsBounded A) (p : Plane) : delta A p = 0 ↔ halves A p := by
