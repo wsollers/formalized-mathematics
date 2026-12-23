@@ -7,7 +7,7 @@ noncomputable section
 namespace OSearcoid.MetricSpaces.Chapter10
 
 open Set Filter Metric Chapter01 Chapter07 Chapter08
-open scoped Topology ENNReal
+open scoped Topology ENNReal BoundedContinuousFunction
 variable {D Y : Type*} [Nonempty D] [MetricSpace Y]
 
 theorem p190_l08 {sequence : ℕ → BMap D Y} (cauchy : CauchySeq sequence) (x : D) :
@@ -35,7 +35,7 @@ theorem p190_l12 {sequence : ℕ → BMap D Y} (cauchy : CauchySeq sequence)
 abbrev PointwiseLimitOfUniformlyCauchyBoundedMapsIsTheMetricLimit := @p190_l12
 
 def constantMap (D : Type*) (y : Y) : BMap D Y :=
-  ⟨fun _ => y, isBounded_singleton.subset (by rintro _ ⟨_,rfl⟩; rfl)⟩
+  ⟨fun _ => y, (Bornology.isBounded_singleton (x := y)).subset (by rintro _ ⟨_,rfl⟩; rfl)⟩
 
 theorem p190_l24 (f : BMap D Y) (x y : D) (distinct : f.val x ≠ f.val y) :
     Disjoint (ball f (dist (f.val x) (f.val y) / 3)) (range (constantMap D)) := by
@@ -127,7 +127,7 @@ abbrev ConvergentRealSequencesAreClosedInBoundedSequencesAndComplete := question
 theorem p304_l17 {x a : BoundedSequences} {z : ℝ} (limit : Tendsto (fun n => x n) atTop (𝓝 z))
     (null : a ∈ definition_7_6_2_zero ℝ) : |z| ≤ dist x a := by
   have zero : Tendsto (fun n => a n) atTop (𝓝 0) := null
-  rw [← Real.dist_zero_right, ← asSequenceIsometry.dist_eq]
+  rw [← Real.norm_eq_abs, ← dist_zero_right, ← asSequenceIsometry.dist_eq]
   exact le_of_tendsto (limit.dist zero) (Eventually.of_forall (evalGap (asSequence x) (asSequence a)))
 abbrev DistanceFromANullSequenceDominatesTheAbsoluteLimit := @p304_l17
 
@@ -159,7 +159,8 @@ theorem exercise_10_5_closed : IsClosed nullPart := by
     by_contra nonzero
     obtain ⟨a, null, near⟩ := Metric.mem_closure_iff.mp member _ (abs_pos.mpr nonzero)
     exact near.not_ge (p304_l17 converges null)
-  exact zero ▸ converges
+  rw [zero] at converges
+  exact converges
 abbrev NullSequencesAreClosedAmongConvergentSequences := exercise_10_5_closed
 
 theorem exercise_10_5_complete : CompleteSpace nullPart := by

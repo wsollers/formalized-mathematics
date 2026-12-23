@@ -73,14 +73,15 @@ def inSmallBall (sets : ℕ → ClosedBoundedSets X) (n m : ℕ) :=
 theorem p188_l32 {sets : ℕ → ClosedBoundedSets X} (cauchy : CauchySeq sets) :
     ∃ indices : ℕ → ℕ, indices 0 = 0 ∧ StrictMono indices ∧
       ∀ n, IsLeast {m | indices n < m ∧ inSmallBall sets n m} (indices (n+1)) := by
-  classical
-  have existsTail (n previous : ℕ) : ∃ m, previous < m ∧ inSmallBall sets n m := by
+  let candidates (n previous : ℕ) : Set ℕ := {m | previous < m ∧ inSmallBall sets n m}
+  have existsTail (n previous : ℕ) : (candidates n previous).Nonempty := by
     obtain ⟨N,control⟩ := Metric.cauchySeq_iff.mp cauchy _ (show 0 < (1/2:ℝ)^(n+2) by positivity)
     exact ⟨max (previous+1) N,lt_of_lt_of_le (Nat.lt_succ_self _) (le_max_left _ _),sets N,
       fun j late => control j ((le_max_right _ _).trans late) N le_rfl⟩
-  let indices : ℕ → ℕ := Nat.rec 0 (fun n previous => Nat.find (existsTail n previous))
-  exact ⟨indices,rfl,strictMono_nat_of_lt_succ fun n => (Nat.find_spec (existsTail n (indices n))).1,
-    fun n => ⟨Nat.find_spec (existsTail n (indices n)),fun _ h => Nat.find_min' _ h⟩⟩
+  let indices : ℕ → ℕ := Nat.rec 0 (fun n previous => sInf (candidates n previous))
+  have least (n : ℕ) : IsLeast (candidates n (indices n)) (indices (n+1)) :=
+    isLeast_csInf (existsTail n (indices n))
+  exact ⟨indices, rfl, strictMono_nat_of_lt_succ (fun n => (least n).1.1), least⟩
 abbrev LeastSuccessiveTailIndicesForDyadicHausdorffBalls := @p188_l32
 
 theorem p188_l35_gap {sets : ℕ → ClosedBoundedSets X} {n m j : ℕ}

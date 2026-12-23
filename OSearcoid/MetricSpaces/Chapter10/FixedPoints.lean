@@ -86,7 +86,8 @@ theorem p198_l26 : ¬ ∃ k ∈ Ico (0 : ℝ) 1,
     LipschitzOnWith.of_dist_le_mul estimate
   have small : Ioo 0 (π/2) ⊆ {x : ℝ | |sin x| ≤ k} := by
     intro x inside
-    have bound := norm_deriv_le_of_lipschitzOn (Icc_mem_nhds inside.1 inside.2) controls
+    have bound : ‖deriv cos x‖ ≤ k :=
+      norm_deriv_le_of_lipschitzOn (Icc_mem_nhds inside.1 inside.2) controls
     simpa [Real.deriv_cos,Real.norm_eq_abs] using bound
   have endpoint : π/2 ∈ closure (Ioo 0 (π/2)) := by
     rw [closure_Ioo (by positivity : (0:ℝ) < π/2).ne]
@@ -180,7 +181,7 @@ abbrev SquarePlusReciprocalHasNoFixedPointOnTheCompleteUpperRay := exercise_10_1
 theorem p205_l52 (x : Chapter09.UpperRay) : addReciprocal x ≠ x := by
   intro equal
   have value : x.val+x.val⁻¹ = x.val := congrArg Subtype.val equal
-  linarith [inv_pos.mpr (zero_lt_one.trans_le x.property)]
+  linarith [inv_pos.mpr (zero_lt_one.trans_le (mem_Ici.mp x.property))]
 abbrev EarlierUnsquaredReciprocalPerturbationAlsoHasNoFixedPoint := p205_l52
 
 end OSearcoid.MetricSpaces.Chapter10
