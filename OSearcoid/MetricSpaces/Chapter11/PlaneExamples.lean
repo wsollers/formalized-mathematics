@@ -34,13 +34,15 @@ theorem example_11_9_2_disks : PolygonallyConnected disks ∧ ¬ Convex ℝ disk
     exact (reachIff first).mp (.tail (.single left) right)
   intro convex
   have up (x : ℝ) : dist (⟨x, 1⟩ : ℂ) (x : ℂ) = 1 := by
-    rw [dist_eq_norm, show (⟨x, 1⟩ : ℂ) - (x : ℂ) = Complex.I by ext <;> simp, Complex.norm_I]
+    have vertical : (⟨x, 1⟩ : ℂ) - (x : ℂ) = Complex.I := by
+      apply Complex.ext <;> simp
+    rw [dist_eq_norm, vertical, Complex.norm_I]
   have first : (⟨1, 1⟩ : ℂ) ∈ disks := .inl (by rw [mem_closedBall]; simpa using (up 1).le)
   have last : (⟨-1, 1⟩ : ℂ) ∈ disks := .inr (by rw [mem_closedBall]; simpa using (up (-1)).le)
   have middle := convex first last (a := 1/2) (b := 1/2) (by norm_num) (by norm_num) (by norm_num)
   apply verticalOutside (t := 1) one_ne_zero
   convert middle using 1
-  ext <;> norm_num
+  apply Complex.ext <;> norm_num
 abbrev TangentClosedUnitDisksArePolygonallyConnectedButNotConvex := example_11_9_2_disks
 
 theorem exercise_11_3 : IsPreconnected disks ∧ ¬ IsPreconnected (interior disks) := by
@@ -58,8 +60,8 @@ theorem exercise_11_3 : IsPreconnected disks ∧ ¬ IsPreconnected (interior dis
       by_contra nonzero
       apply verticalOutside nonzero
       convert interior_subset member using 1
-      ext <;> simp [vertical]
-    ext <;> simp [vertical, height]
+      apply Complex.ext <;> simp [vertical]
+    exact Complex.ext vertical height
   rw [zero] at member
   obtain ⟨r, positive, inside⟩ := Metric.mem_nhds_iff.mp (mem_interior_iff_mem_nhds.mp member)
   apply verticalOutside (half_pos positive).ne'
@@ -79,7 +81,7 @@ theorem example_11_9_2_circle : Pathwise circle ∧ ¬ PolygonallyConnected circ
     norm_num at middle
     have real : z.re = 1 := by nlinarith
     have imaginary : z.im = 0 := by nlinarith
-    ext <;> simp [real, imaginary]
+    exact Complex.ext real imaginary
   intro polygonal
   have atOne : (1 : ℂ) ∈ circle := by simp [circle]
   have equal := trappedVertex trapped ((reachIff atOne).mpr
