@@ -114,8 +114,10 @@ abbrev RightHalfOpenNegativeReciprocals := problem_3_5_104_b
 
 -- The scalar field must keep its usual topology, independently of the topology on vectors.
 theorem problem_3_5_203_b_counterexample :
-    ∃ t : TopologicalSpace ℂ, @BinaryNetLaw ℂ ℂ ℂ inferInstance t t (· • ·) 0 0 0 ∧
-      ¬ @UnitScalars ℂ _ _ t := by
+    ∃ vectorTopology : TopologicalSpace ℂ,
+      @BinaryNetLaw ℂ ℂ ℂ (inferInstance : PseudoMetricSpace ℂ).toUniformSpace.toTopologicalSpace
+        vectorTopology vectorTopology (· • ·) 0 0 0 ∧
+      ¬ @UnitScalars ℂ _ _ vectorTopology := by
   let U := {z : ℂ | ‖z‖ < 1 ∨ z = 4}
   let t := generateFrom ({U} : Set (Set ℂ))
   have zero : (0 : ℂ) ∈ U := Or.inl (by simp)
