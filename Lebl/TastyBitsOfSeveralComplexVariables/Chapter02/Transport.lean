@@ -414,6 +414,11 @@ theorem lemma_2_3_10 (h : definition_2_3_5 true A p) :
 
 abbrev NarasimhanConvexification := @lemma_2_3_10
 
+-- The exercise asks for the proof supplied above, including the
+-- positive last square in the local second-order normal form.
+abbrev exercise_2_3_15 := @lemma_2_3_10
+abbrev StrongConvexifyingCoordinates := @exercise_2_3_15
+
 end ConvexCoordinates
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
