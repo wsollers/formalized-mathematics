@@ -153,10 +153,12 @@ theorem p059_l63 {f : (Fin n → ℝ) → ℝ} {M : Set (Fin n → ℝ)} {p : Fi
 abbrev PairedTangentFrame := @p059_l63
 end Frame
 
-theorem exercise_2_2_5_openness [FiniteDimensional ℝ E] {U : Set E} {p : E}
-    (h : definition_2_2_7 true U p) :
-    ∀ᶠ x in 𝓝 p, x ∈ frontier U → definition_2_2_7 true U x := by
-  obtain ⟨sm,r,⟨⟨hp,V,hV,o,d,t⟩,sg⟩,hc⟩ := h
+-- The compact-sphere argument uses just the local defining equation,
+-- so it applies unchanged on a coordinate patch.
+lemma orientedCurvatureOpen [FiniteDimensional ℝ E] {U : Set E} {p : E} {r : E → ℝ}
+    (h : oriented ∞ U p r) (hc : curvature true r p) :
+    ∀ᶠ x in 𝓝 p, x ∈ frontier U → oriented ∞ U x r ∧ curvature true r x := by
+  obtain ⟨⟨_,V,hV,o,d,t⟩,sg⟩ := h
   have c := d.contDiffAt hV
   have dc : ContDiffAt ℝ 1 (fderiv ℝ r) p := c.fderiv_right (WithTop.coe_le_coe.mpr le_top)
   have near : ∀ᶠ x in 𝓝 p, ∀ v ∈ sphere (0 : E) 1,
@@ -165,7 +167,7 @@ theorem exercise_2_2_5_openness [FiniteDimensional ℝ E] {U : Set E} {p : E}
     intro v hv
     by_cases he : fderiv ℝ r p v = 0
     · have h0 : 0 < p058_l58 r p v v :=
-        hc v he (by intro e; simp [e,mem_sphere] at hv)
+        hc v he (by intro e; simp [e] at hv)
       have cc : ContinuousAt (fun z : E × E => p058_l58 r z.1 z.2 z.2) (p,v) :=
         (((dc.continuousAt_fderiv (by simp)).comp continuousAt_fst).clm_apply
           continuousAt_snd).clm_apply continuousAt_snd
@@ -175,14 +177,21 @@ theorem exercise_2_2_5_openness [FiniteDimensional ℝ E] {U : Set E} {p : E}
       exact (cc.eventually_ne he).mono fun _ h => Or.inl h
   filter_upwards [near,hV,eventually_eventually_nhds.mpr sg] with x hx xv xs
   intro xf
-  refine ⟨sm,r,⟨⟨xf,V,o.mem_nhds xv,o,d,t⟩,xs⟩,fun v hv ne => ?_⟩
+  refine ⟨⟨⟨xf,V,o.mem_nhds xv,o,d,t⟩,xs⟩,fun v hv ne => ?_⟩
   change fderiv ℝ r x v = 0 at hv
   have hn := norm_pos_iff.mpr ne
   have m : ‖v‖⁻¹ • v ∈ sphere (0 : E) 1 := by
-    simp [mem_sphere,norm_smul,abs_of_pos hn,hn.ne']
+    simp [norm_smul,hn.ne']
   have e := (hx _ m).resolve_left (by simp [hv])
-  simp only [map_smul,ContinuousLinearMap.smul_apply,smul_eq_mul] at e
+  simp only [map_smul,smul_apply,smul_eq_mul] at e
   exact pos_of_mul_pos_right (pos_of_mul_pos_right e (by positivity)) (by positivity)
+
+theorem exercise_2_2_5_openness [FiniteDimensional ℝ E] {U : Set E} {p : E}
+    (h : definition_2_2_7 true U p) :
+    ∀ᶠ x in 𝓝 p, x ∈ frontier U → definition_2_2_7 true U x := by
+  obtain ⟨sm,r,hr,hc⟩ := h
+  filter_upwards [orientedCurvatureOpen hr hc] with x hx using fun xf =>
+    ⟨sm,r,hx xf⟩
 abbrev StrongCurvatureOpen := @exercise_2_2_5_openness
 
 theorem p060_l14 (A : E ≃ᵃ[ℝ] E) (U : Set E) :

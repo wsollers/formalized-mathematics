@@ -196,6 +196,13 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   and its conjugate respectively, with no implicit conjugation in
   Lean's dot product. The reality condition says the imaginary
   part is zero at every vector.
+- Narasimhan’s lemma (p. 75) uses coordinates from the new patch
+  to the original one. Convexity concerns the pulled-back defining
+  equation on this patch. The artificial edges of the patch carry
+  no boundary regularity assumptions. Write a real tangent as
+  `v = u + t w`, where `u` is complex tangent and `dr(iw) = 1`.
+  The quadratic correction makes the real Hessian on `v` equal
+  to twice the sum of the Levi form on `u` and the real square `t²`.
 - `false` tests nonnegativity, `true` strict positivity on nonzero
   directions. A weak point passes only the former. `leviIndex` uses the
   maximal complex dimensions of negative and positive definite subspaces

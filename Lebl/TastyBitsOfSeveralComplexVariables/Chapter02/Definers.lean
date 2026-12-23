@@ -487,4 +487,111 @@ abbrev EliminatePureHessians := @exercise_2_3_12
 
 end PurePullback
 
+section TangentSquare
+
+open Complex
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  {p : E} {r : E → ℝ}
+
+-- Reconstruct the real second derivative from the two blocks.
+private lemma splitHessian (u : E → ℝ) (p v : E) :
+    p058_l58 u p v v = 2 * ((pureHessian u p v v).re + (p066_l90 u p v v).re) := by
+  rw [p068_l03]
+  simp [pureHessian,p067_l08,p063_l03]
+  ring
+
+-- The real part of the mixed form, with the first variable fixed.
+private def mixedRow (r : E → ℝ) (p w : E) : E →L[ℝ] ℝ :=
+  let J := (I • ContinuousLinearMap.id ℂ E).restrictScalars ℝ
+  (4 : ℝ)⁻¹ • (p058_l58 r p w + (p058_l58 r p (I • w)).comp J)
+
+private lemma mixedRow_apply (r : E → ℝ) (p w v : E) :
+    mixedRow r p w v = (p058_l58 r p w v + p058_l58 r p (I • w) (I • v)) / 4 := by
+  rw [div_eq_inv_mul]
+  rfl
+
+private lemma subtractDirection (smooth : ContDiffAt ℝ 2 r p) (v w : E) (t : ℝ) :
+    (p066_l90 r p (v - t • w) (v - t • w)).re =
+      (p066_l90 r p v v).re - 2 * t * mixedRow r p w v + t^2 * mixedRow r p w w := by
+  have symm : ∀ x y, p058_l58 r p x y = p058_l58 r p y x :=
+    smooth.isSymmSndFDerivAt (by simp)
+  rw [p068_l03,p068_l03,mixedRow_apply,mixedRow_apply]
+  simp [smul_sub,smul_comm I t,smul_eq_mul,symm]
+  ring
+
+-- The missing real tangent direction w is normalized by dr(iw) = 1.
+-- On real tangents i times the complex gradient is the real coordinate t.
+-- Remove the mixed terms containing t and leave the positive square t².
+private def squareTarget (r : E → ℝ) (p w : E) : E →L[ℂ] E →L[ℂ] ℂ :=
+  let a := I • complexGradient r p
+  let m : E →L[ℂ] ℂ := StrongDual.extendRCLike (mixedRow r p w)
+  (1 + (mixedRow r p w w : ℂ)) • a.smulRight a - (a.smulRight m + m.smulRight a)
+
+private lemma squareTarget_symm (r : E → ℝ) (p w x y : E) :
+    squareTarget r p w x y = squareTarget r p w y x := by
+  simp only [squareTarget,sub_apply,add_apply,
+    smul_apply,ContinuousLinearMap.smulRight_apply,smul_eq_mul]
+  ring
+
+private lemma squareTarget_re (v w : E) (t : ℝ) (hv : fderiv ℝ r p v = 0)
+    (ht : fderiv ℝ r p (I • v) = t) :
+    (squareTarget r p w v v).re =
+      (1 + mixedRow r p w w) * t^2 - 2 * t * mixedRow r p w v := by
+  have coord : I * complexGradient r p v = (t : ℂ) := by
+    rw [gradientValue,hv,ht,ofReal_zero,zero_sub,mul_neg,← mul_assoc,I_mul_I]
+    ring
+  let m : E →L[ℂ] ℂ := StrongDual.extendRCLike (mixedRow r p w)
+  have re (x : E) : (m x).re = mixedRow r p w x := by
+    change ((mixedRow r p w x : ℂ) - I * (mixedRow r p w (I • x) : ℂ)).re = _
+    simp
+  change ((1 + (mixedRow r p w w : ℂ)) * (I * complexGradient r p v * (I * complexGradient r p v))
+    - (I * complexGradient r p v * m v + m v * (I * complexGradient r p v))).re = _
+  simp [coord,re]
+  ring
+
+lemma convexifyingCorrection [FiniteDimensional ℂ E] {strict : Bool}
+    (smooth : ContDiffAt ℝ 2 r p) (regular : fderiv ℝ r p ≠ 0)
+    (positive : leviTest strict r p) :
+    ∃ f : E → E, ContDiff ℂ 2 f ∧ f p = p ∧ fderiv ℂ f p = ContinuousLinearMap.id ℂ E ∧
+      curvature strict (r ∘ f) p := by
+  obtain ⟨b,unit⟩ := unitGradientVector regular
+  have normal : fderiv ℝ r p b = 1 := by simpa [gradientValue] using congrArg Complex.re unit
+  have cross : fderiv ℝ r p (I • b) = 0 := by simpa [gradientValue] using congrArg Complex.im unit
+  let w := -(I • b)
+  have tangent : fderiv ℝ r p w = 0 := by simp [w,cross]
+  have transverse : fderiv ℝ r p (I • w) = 1 := by simp [w,J_sq,normal]
+  obtain ⟨f,hol,fixed,first,_,blocks⟩ :=
+    p071_l03 smooth regular (squareTarget r p w) (squareTarget_symm r p w)
+  refine ⟨f,hol,fixed,first,?_⟩
+  intro v hv ne
+  change fderiv ℝ (r ∘ f) p v = 0 at hv
+  have atImage : ContDiffAt ℝ 2 r (f p) := by rwa [fixed]
+  rw [((atImage.differentiableAt (by norm_num)).hasFDerivAt.comp p
+    ((hol.differentiable (by norm_num) p).hasFDerivAt.restrictScalars ℝ)).fderiv,fixed,first] at hv
+  change fderiv ℝ r p v = 0 at hv
+  let t := fderiv ℝ r p (I • v)
+  let u := v - t • w
+  have complexTangent : u ∈ p064_l110 r p := by
+    simp [p064_l110,u,hv,tangent,smul_sub,smul_comm I t,transverse,t]
+  have value : p058_l58 (r ∘ f) p v v = 2 * ((p066_l90 r p u u).re + t^2) := by
+    rw [splitHessian,(blocks v v).1,squareTarget_re v w t hv rfl,
+      mixedHessianChain hol.contDiffAt atImage,fixed,first]
+    unfold u
+    rw [subtractDirection smooth]
+    simp only [ContinuousLinearMap.id_apply]
+    ring
+  rw [value]
+  by_cases zero : u = 0
+  · have nz : t ≠ 0 := by
+      intro e
+      apply ne
+      simpa [u,e] using zero
+    have origin : (p066_l90 r p u u).re = 0 := by simp [zero,p068_l03]
+    rw [origin,zero_add]
+    cases strict <;> simp [test] <;> positivity
+  · have sign : test strict (p066_l90 r p u u).re := positive ⟨u,complexTangent⟩ zero
+    cases strict <;> simp [test] at sign ⊢ <;> positivity
+
+end TangentSquare
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02

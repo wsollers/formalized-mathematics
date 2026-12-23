@@ -166,7 +166,7 @@ private lemma sameLocalEquation {p : Space n} {M N : Set (Space n)} {r : Space n
   exact ⟨(eq x xb).1,(show x ∈ M ↔ x ∈ N from hC xc).symm.trans (eq x xb).2⟩
 
 private lemma orientedPullback {A B : Set (Space n)} {p : Space n} {s : Space n → ℝ}
-    (a : p054_l25 A) (b : p054_l25 B) (o : IsOpen U) (w : IsOpen V)
+    (a : IsOpen A) (b : p054_l25 B) (o : IsOpen U) (w : IsOpen V)
     (d : definition_1_4_1 U V f g) (hp : p ∈ U)
     (image : f '' (A ∩ U) = B ∩ V) (hs : oriented ∞ B (f p) s) :
     oriented ∞ A p (s ∘ f) := by
@@ -210,7 +210,7 @@ private lemma orientedPullback {A B : Set (Space n)} {p : Space n} {s : Space n 
   constructor
   · apply sameLocalEquation pull.1
     filter_upwards [o.mem_nhds hp] with x hx
-    simp [hx,m hx,frontier,a.1.interior_eq,b.1.interior_eq,closed x hx,inside x hx]
+    simp [hx,m hx,frontier,a.interior_eq,b.1.interior_eq,closed x hx,inside x hx]
   · filter_upwards [o.mem_nhds hp,
       (df.continuousOn.continuousAt (o.mem_nhds hp)).eventually hs.2] with x hx h
     exact ⟨(inside x hx).trans h.1,(not_congr (closed x hx)).trans h.2⟩
@@ -239,7 +239,7 @@ theorem theorem_2_3_8 {A B : Set (Space n)} {p : Space n}
       right_inv := right }
   have compare (r s) (hr : oriented ∞ A p r) (hs : oriented ∞ B (f p) s) :
       leviIndex r p = leviIndex s (f p) ∧ ∀ strict, leviTest strict r p ↔ leviTest strict s (f p) := by
-    have pulled := orientedPullback a b o w ⟨df,dg,m,k,l,j⟩ hp image hs
+    have pulled := orientedPullback a.1 b o w ⟨df,dg,m,k,l,j⟩ hp image hs
     have intrinsic := (proposition_2_3_6 hr pulled).2.2
     obtain ⟨_,W,hw,_,smooth,_⟩ := hs.1
     have regular : ContDiffOn ℂ ∞ f U :=
@@ -364,5 +364,56 @@ theorem exercise_2_3_13 (n : ℕ) (hn : 2 ≤ n) :
 abbrev NonconvexPseudoconvexShear := exercise_2_3_13
 
 end ShearedBall
+
+section ConvexCoordinates
+
+variable {n : ℕ} {A U V : Set (Space n)} {p : Space n} {f g : Space n → Space n}
+
+-- The domain in the new coordinates is a patch. The edges of the
+-- coordinate neighborhood are irrelevant to its boundary germ at p.
+private lemma coordinateDefiner {r : Space n → ℝ} (a : p054_l25 A)
+    (o : IsOpen U) (w : IsOpen V) (hp : p ∈ U) (d : definition_1_4_1 U V f g)
+    (hr : oriented ∞ A (f p) r) :
+    oriented ∞ (U ∩ f ⁻¹' A) p (r ∘ f) := by
+  have patch := ((map_iff o).mp d.1).continuousOn.isOpen_inter_preimage o a.1
+  apply orientedPullback patch a o w d hp _ hr
+  obtain ⟨_,_,m,k,_,right⟩ := d
+  ext y
+  constructor
+  · rintro ⟨x,⟨⟨xu,xa⟩,_⟩,rfl⟩
+    exact ⟨xa,m xu⟩
+  · rintro ⟨ya,yv⟩
+    exact ⟨g y,⟨⟨k yv,by rwa [mem_preimage,right yv]⟩,k yv⟩,right yv⟩
+
+private lemma convexCoordinates {strict : Bool} (h : definition_2_3_5 strict A p) :
+    ∃ U V f g r, IsOpen U ∧ IsOpen V ∧ p ∈ U ∧ definition_1_4_1 U V f g ∧
+      f p = p ∧ oriented ∞ (U ∩ f ⁻¹' A) p r ∧ curvature strict r p := by
+  obtain ⟨a,r,hr,positive⟩ := h
+  obtain ⟨_,W,hw,_,smooth,regular⟩ := hr.1
+  have order : (2 : WithTop ℕ∞) ≤ ∞ := WithTop.coe_le_coe.mpr le_top
+  obtain ⟨f,hol,fixed,first,bend⟩ := convexifyingCorrection ((smooth.contDiffAt hw).of_le order)
+    (regular p (mem_of_mem_nhds hw)).1 positive
+  have map : definition_1_3_4 univ f :=
+    (map_iff isOpen_univ).mpr (hol.differentiable (by norm_num)).differentiableOn
+  have jacobian : p031_l21 f p ≠ 0 := by
+    rw [p031_l21,matrix_eq isOpen_univ map (mem_univ p),LinearMap.det_toMatrix', first]
+    change LinearMap.det (LinearMap.id : Space n →ₗ[ℂ] Space n) ≠ 0
+    simp
+  obtain ⟨U,V,g,o,w,hp,_,_,chart⟩ := exercise_1_3_6 isOpen_univ map (mem_univ p) jacobian
+  exact ⟨U,V,f,g,r ∘ f,o,w,hp,chart,fixed,coordinateDefiner a o w hp chart (by rwa [fixed]),bend⟩
+
+-- Narasimhan's lemma. Retaining the last real square gives strict
+-- curvature, and the unit-sphere argument keeps it strict nearby.
+theorem lemma_2_3_10 (h : definition_2_3_5 true A p) :
+    ∃ U V f g r, IsOpen U ∧ IsOpen V ∧ p ∈ U ∧ definition_1_4_1 U V f g ∧ f p = p ∧
+      oriented ∞ (U ∩ f ⁻¹' A) p r ∧ curvature true r p ∧
+      ∀ᶠ x in 𝓝 p, x ∈ frontier (U ∩ f ⁻¹' A) →
+        oriented ∞ (U ∩ f ⁻¹' A) x r ∧ curvature true r x := by
+  obtain ⟨U,V,f,g,r,o,w,hp,chart,fixed,definer,bend⟩ := convexCoordinates h
+  exact ⟨U,V,f,g,r,o,w,hp,chart,fixed,definer,bend,orientedCurvatureOpen definer bend⟩
+
+abbrev NarasimhanConvexification := @lemma_2_3_10
+
+end ConvexCoordinates
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
