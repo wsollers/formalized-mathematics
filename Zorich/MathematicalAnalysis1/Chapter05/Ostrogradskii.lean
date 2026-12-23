@@ -53,10 +53,10 @@ private lemma removeSimple {q b W : K[X]} (nonzero : q ≠ 0) (simple : Squarefr
 
 -- The derivative of a reduced nonconstant proper fraction cannot have
 -- a squarefree denominator. After cancellation b would divide b′.
-private theorem impossiblePole {A D p q : K[X]} (denominator : D ≠ 0)
-    (nonzero : q ≠ 0) (simple : Squarefree q) (proper : A.degree < D.degree)
+private theorem noPole {A D p q : K[X]} (denominator : D ≠ 0)
+    (nonzero : q ≠ 0) (simple : Squarefree q)
     (identity : q * (A.derivative * D - A * D.derivative) + p * D^2 = 0) :
-    A = 0 := by
+    D ∣ A := by
   let G := EuclideanDomain.gcd A D
   obtain ⟨a, first⟩ : G ∣ A := EuclideanDomain.gcd_dvd_left _ _
   obtain ⟨b, second⟩ : G ∣ D := EuclideanDomain.gcd_dvd_right _ _
@@ -81,7 +81,6 @@ private theorem impossiblePole {A D p q : K[X]} (denominator : D ≠ 0)
   have degreeZero := derivative_eq_zero.mp fixed
   have unit : IsUnit b := isUnit_iff_degree_eq_zero.mpr
     ((degree_eq_natDegree (right_ne_zero_of_mul product)).trans (by rw [degreeZero]; rfl))
-  refine eq_zero_of_dvd_of_degree_lt ?_ proper
   rw [first, second]
   exact mul_dvd_mul_left _ unit.dvd
 
@@ -143,7 +142,8 @@ private lemma trivialKernel {D q L : K[X]} (denominator : D ≠ 0) (nonzero : q 
   rintro ⟨A, p⟩ zero
   have equation : A.val.derivative*q - A.val*L + p.val*D = 0 := congrArg Subtype.val zero
   have first : A.val = 0 := by
-    apply impossiblePole (p := p.val) denominator nonzero simple (proper denominator A)
+    refine eq_zero_of_dvd_of_degree_lt (noPole (p := p.val) denominator nonzero simple ?_)
+      (proper denominator A)
     linear_combination D * equation + A.val * cleared
   have second : p.val = 0 := by
     rw [first, derivative_zero, zero_mul, zero_mul, sub_zero, zero_add] at equation
@@ -200,6 +200,160 @@ theorem exercise_5_7_1_c {K : Type*} [Field K] [CharZero K] [DecidableEq K]
   exact bijection
 
 abbrev OstrogradskiiSystem := @exercise_5_7_1_c
+
+namespace Ostrogradskii
+open Set Filter Topology
+
+/-- A function is transcendental on S if no polynomial relation in x and
+the function with nonzero leading polynomial holds throughout S. -/
+def TranscendentalOn (S : Set ℝ) (F : ℝ → ℝ) : Prop :=
+  ∀ (n : ℕ) (A : ℕ → ℝ[X]), (∀ x ∈ S, ∑ i ∈ Finset.range (n+1), (A i).eval x * F x ^ i = 0) →
+    A n = 0
+
+private lemma differentiateRelation {F : ℝ → ℝ} {x v : ℝ} (rate : HasDerivAt F v x)
+    (A : ℕ → ℝ[X]) (n : ℕ) :
+    HasDerivAt (fun y => ∑ i ∈ Finset.range (n+1), (A i).eval y * F y ^ i)
+      ((∑ i ∈ Finset.range (n+1), (A i).derivative.eval x * F x ^ i) +
+        ∑ i ∈ Finset.range n, (A (i+1)).eval x * (i+1 : ℝ) * F x ^ i * v) x := by
+  induction n with
+  | zero => simpa using (A 0).hasDerivAt x
+  | succ n previous =>
+    simp_rw [Finset.sum_range_succ _ (n+1), Finset.sum_range_succ _ n] at *
+    convert! previous.add (((A (n+1)).hasDerivAt x).mul (rate.pow (n+1))) using 1
+    simp only [Nat.cast_add, Nat.cast_one, Nat.add_sub_cancel, Pi.pow_apply]
+    ring
+
+-- Multiplying the differentiated relation by the leading coefficient
+-- and subtracting its derivative times the original removes the top term.
+private def lowerCoefficient (p q : ℝ[X]) (A : ℕ → ℝ[X]) (n i : ℕ) :=
+  q * ((A i).derivative * A (n+1) - A i * (A (n+1)).derivative) +
+    C (i+1 : ℝ) * p * A (i+1) * A (n+1)
+
+private theorem lowerRelation {S : Set ℝ} {F : ℝ → ℝ} {p q : ℝ[X]}
+    (opened : IsOpen S) (away : ∀ x ∈ S, q.eval x ≠ 0)
+    (primitive : definition_5_7_1 S F (fun x => p.eval x / q.eval x))
+    (n : ℕ) (A : ℕ → ℝ[X])
+    (relation : ∀ x ∈ S, ∑ i ∈ Finset.range (n+1+1), (A i).eval x * F x ^ i = 0) :
+    ∀ x ∈ S, ∑ i ∈ Finset.range (n+1), (lowerCoefficient p q A n i).eval x * F x ^ i = 0 := by
+  intro x member
+  have rate := (primitive x member).hasDerivAt (opened.mem_nhds member)
+  have differential := differentiateRelation rate A (n+1)
+  have vanishes := differential.unique ((hasDerivAt_const x (0:ℝ)).congr_of_eventuallyEq
+    ((opened.eventually_mem member).mono fun y hy => relation y hy))
+  have original := relation x member
+  simp only [Finset.sum_range_succ _ (n+1)] at vanishes original
+  let B := A (n+1)
+  have combine :
+      (∑ i ∈ Finset.range (n+1), (lowerCoefficient p q A n i).eval x * F x ^ i) =
+      q.eval x * B.eval x *
+        ((∑ i ∈ Finset.range (n+1), (A i).derivative.eval x * F x ^ i) +
+          ∑ i ∈ Finset.range (n+1), (A (i+1)).eval x * (i+1 : ℝ) * F x ^ i * (p.eval x / q.eval x)) -
+      q.eval x * B.derivative.eval x *
+        (∑ i ∈ Finset.range (n+1), (A i).eval x * F x ^ i) := by
+    rw [mul_add, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum,
+      ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro i _
+    simp only [B, lowerCoefficient, eval_add, eval_mul, eval_sub, eval_C]
+    field_simp [away x member]
+    ring
+  rw [combine]
+  unfold B
+  linear_combination q.eval x * (A (n+1)).eval x * vanishes -
+    q.eval x * (A (n+1)).derivative.eval x * original
+
+-- If the residual primitive were algebraic, the top coefficient of
+-- the lowered relation would exhibit a rational primitive of p/q.
+private theorem residualTranscendence {S : Set ℝ} {F : ℝ → ℝ} {p q : ℝ[X]}
+    (opened : IsOpen S) (inhabited : S.Nonempty) (away : ∀ x ∈ S, q.eval x ≠ 0)
+    (simple : Squarefree q) (small : p.degree < q.degree) (nonzero : p ≠ 0)
+    (primitive : definition_5_7_1 S F (fun x => p.eval x / q.eval x)) :
+    TranscendentalOn S F := by
+  intro n
+  induction n with
+  | zero =>
+    intro A relation
+    obtain ⟨x, member⟩ := inhabited
+    apply eq_zero_of_infinite_isRoot
+    apply (infinite_of_mem_nhds x (opened.mem_nhds member)).mono
+    intro y inside
+    simpa [IsRoot] using relation y inside
+  | succ n previous =>
+    intro A relation
+    have zero := previous _ (lowerRelation opened away primitive n A relation)
+    have identity : q * ((A n).derivative * A (n+1) - A n * (A (n+1)).derivative) +
+        C (n+1 : ℝ) * p * A (n+1)^2 = 0 := by
+      unfold lowerCoefficient at zero
+      linear_combination zero
+    by_contra leading
+    obtain ⟨B, quotient⟩ := noPole leading simple.ne_zero simple identity
+    have rational : q * B.derivative + C (n+1 : ℝ) * p = 0 := by
+      apply mul_left_cancel₀ (pow_ne_zero 2 leading)
+      rw [quotient, derivative_mul] at identity
+      linear_combination identity
+    have factor : q ∣ p := by
+      refine ⟨-(B.derivative * C (n+1 : ℝ)⁻¹), ?_⟩
+      have unit : C (n+1 : ℝ) * C (n+1 : ℝ)⁻¹ = (1 : ℝ[X]) := by
+        rw [← map_mul, mul_inv_cancel₀ (by positivity), map_one]
+      linear_combination C (n+1 : ℝ)⁻¹ * rational - p * unit
+    exact nonzero (eq_zero_of_dvd_of_degree_lt factor small)
+
+end Ostrogradskii
+
+-- 345:60-346:26 correction ProperOstrogradskiiSplit | Formula (5.191), with the nonzero residual hypothesis only for transcendence.
+theorem exercise_5_7_1_a_corrected (P Q : ℝ[X]) (nonzero : Q ≠ 0)
+    (proper : P.degree < Q.degree) :
+    let D := EuclideanDomain.gcd Q Q.derivative
+    let q := Q / D
+    D * q = Q ∧ Squarefree q ∧ ∃ A p : ℝ[X], A.degree < D.degree ∧ p.degree < q.degree ∧
+      (∀ S : Set ℝ, S.OrdConnected → S.Nonempty → (∀ x ∈ S, Q.eval x ≠ 0) →
+        ∃ F : ℝ → ℝ, definition_5_7_1 S F (fun x => p.eval x / q.eval x) ∧
+          definition_5_7_1 S (fun x => A.eval x / D.eval x + F x)
+            (fun x => P.eval x / Q.eval x)) ∧
+      (p ≠ 0 → ∀ U : Set ℝ, IsOpen U → U.Nonempty → (∀ x ∈ U, q.eval x ≠ 0) →
+        ∀ F : ℝ → ℝ, definition_5_7_1 U F (fun x => p.eval x / q.eval x) →
+          TranscendentalOn U F) := by
+  intro D q
+  obtain ⟨product, simple, cleared, system, solve⟩ := exercise_5_7_1_c Q nonzero
+  let L := q * D.derivative / D
+  change D * q = Q at product
+  change D * L = q * D.derivative at cleared
+  have regular : D * q ≠ 0 := by rwa [product]
+  let input : Numerators Q := ⟨P, mem_degreeLT.mpr (by rwa [← degree_eq_natDegree nonzero])⟩
+  let A := (system input).1.val
+  let p := (system input).2.val
+  have first : A.degree < D.degree :=
+    Ostrogradskii.proper (left_ne_zero_of_mul regular) (system input).1
+  have second : p.degree < q.degree :=
+    Ostrogradskii.proper (right_ne_zero_of_mul regular) (system input).2
+  have equation : A.derivative*q - A*L + p*D = P := solve input
+  refine ⟨product, simple, A, p, first, second, ?_, ?_⟩
+  · intro S interval inhabited away
+    have denominators (x) (member : x ∈ S) : D.eval x ≠ 0 ∧ q.eval x ≠ 0 := by
+      have excludes := away x member
+      rw [← product, eval_mul] at excludes
+      exact ⟨left_ne_zero_of_mul excludes, right_ne_zero_of_mul excludes⟩
+    obtain ⟨a, start⟩ := inhabited
+    have continuous : ContinuousOn (fun x => p.eval x / q.eval x) S :=
+      p.continuous.continuousOn.div q.continuous.continuousOn
+        (fun x member => (denominators x member).2)
+    have remainder := p327_l36 interval start continuous
+    refine ⟨_, remainder, ?_⟩
+    intro x member
+    obtain ⟨repeated, distinct⟩ := denominators x member
+    have atPoint := congrArg (eval x) cleared
+    have atInput := congrArg (eval x) equation
+    simp only [eval_mul, eval_add, eval_sub] at atPoint atInput
+    have rational := ((A.hasDerivAt x).div (D.hasDerivAt x) repeated).hasDerivWithinAt
+      (s := S)
+    convert! rational.add (remainder x member) using 1
+    rw [exercise_5_7_1_b repeated distinct atPoint, atInput, mul_comm (q.eval x),
+      ← eval_mul, product]
+  · intro residual U opened inhabited away F primitive
+    exact Ostrogradskii.residualTranscendence opened inhabited away simple second
+      residual primitive
+
+abbrev ProperOstrogradskiiSplit := @exercise_5_7_1_a_corrected
 
 end
 end Zorich.MathematicalAnalysis1.Chapter05

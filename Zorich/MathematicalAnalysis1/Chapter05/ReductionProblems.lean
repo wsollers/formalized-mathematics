@@ -7,7 +7,7 @@ noncomputable section
 open Real Set Polynomial
 variable {x y t a b c d k u v A B C D : ℝ}
 
--- 345:60-346:26 open exercise exercise_5_7_1_a | (5.191) Existence of the proper Ostrogradskii split needs a general polynomial construction. The remainder need not be transcendental if p=0.
+-- 345:60-346:26 open exercise exercise_5_7_1_a | In (5.191) the residual primitive may be constant when p = 0.
 -- 346:9-26 counterexample NoResidualLogarithm | The proper fraction 1/x² is already a rational derivative with zero residual numerator.
 theorem exercise_5_7_1_a_obstruction (hx : x ≠ 0) :
     HasDerivAt (fun t => -1/t) (1/x^2) x ∧ HasDerivAt (fun _ : ℝ => (0:ℝ)) (0/x) x := by

@@ -22,10 +22,10 @@ pages 328 and 344.
 | Author and progress notes | Written | Reused | Open | Main issue |
 |---|---:|---:|---:|---|
 | [Tao][tao] | 2,701 | 83 | 55 | One converse still lacks a proof from the stated assumption. |
-| [Zorich][zorich] | 3,348 | 216 | 247 | Most missing arguments are in differential calculus. Some applications lack model assumptions. |
+| [Zorich][zorich] | 3,349 | 216 | 247 | Most missing arguments are in differential calculus. Some applications lack model assumptions. |
 | [Bridger][bridger] | 2,684 | 216 | 202 | Fourier convergence and the distinction between classical existence and constructive data. |
 | [Bartle and Sherbert][bartle] | 3,593 | 116 | 102 | Disputed readings and two scan defects; no separate missing proof identified. |
-| **Total** | **12,326** | **631** | **606** | **13,563 source records** |
+| **Total** | **12,327** | **631** | **606** | **13,564 source records** |
 
 An open record means the **original reading** has not been established.
 It may be false, ambiguous, missing a hypothesis, or genuinely unproved.
@@ -58,7 +58,7 @@ cannot be justified in that base, leave the converse open.
 
 [Chapter and appendix notes][zorich] · [Issue records][zorich-issues] · [Source IDs and files][zorich-manifest]
 
-Of 247 open records, 219 have both an obstruction and a correction, five
+Of 247 open records, 220 have both an obstruction and a correction, four
 have only an obstruction, and one has only a correction. The remaining
 22 records include proofs, missing assumptions and interpretation questions.
 
@@ -73,7 +73,9 @@ in Exercise 5.4.9(g) follows the parabola until the normal reaction
 vanishes. The free-flight arc clears the ice and reaches the ground.
 The [coefficient system](Zorich/MathematicalAnalysis1/Chapter05/Ostrogradskii.lean)
 of Exercise 5.7.1(c) is invertible on the required degree-bounded
-spaces without finding the roots of the denominator.
+spaces without finding the roots of the denominator. Part (a) has
+the proper primitive split and the transcendence proof for every
+nonzero residual numerator. The original omits this condition.
 The [orbit proofs](Zorich/MathematicalAnalysis1/Chapter05/Planetary.lean)
 in Exercise 5.6.7(c) characterize bounded complete noncollision motions
 by the focal ellipse and exhibit an unbounded parabolic solution.
@@ -165,9 +167,8 @@ of e use the [same proof](Bruckner/ElementaryRealAnalysis/Chapter02/HermiteExpon
 
 To reproduce these counts, select Zorich issue records with neither a
 `counterexample` nor a `correction`.
-Also review the **linked** partial answers, especially `exercise_5_7_1_a`,
-`exercise_5_7_4_b` and `exercise_5_7_5_j`: an invalid printed case does not
-settle the remaining integration constructions.
+Also review the **linked** partial answers for `exercise_5_7_4_b` and
+`exercise_5_7_5_j`. Both have remaining integration constructions.
 
 ## Bridger — distinguish convergence, computation and decisions
 

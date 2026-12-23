@@ -559,6 +559,24 @@ the linear equations have a unique solution. Choosing its inverse
 as a linear equivalence specifies all the unknown coefficients
 without choosing roots, over any field of characteristic zero.
 
+For §5.7 Exercise 1(a) (printed pp. 324–325, PDF 345:60–346:26),
+`exercise_5_7_1_a_corrected` substitutes the coefficients from (c)
+into (b) and uses the continuous primitive from PDF 327:36–46 for
+the residual fraction. This proves (5.191) on each interval without
+poles, including one-sided derivatives at included endpoints.
+The printed final clause fails for p = 0 as the example 1/x² shows.
+
+Here transcendence means that the primitive F satisfies no nontrivial
+polynomial equation in x and F(x) on a nonempty open set without poles.
+For p ≠ 0 the supplied proof supposes a relation of degree n + 1
+with leading polynomial B and next coefficient A. Differentiate,
+multiply by B, subtract B′ times the relation and clear q. This
+reduces the degree. By induction the new leading coefficient
+q(A′B − AB′) + (n + 1)pB² vanishes. The same divisibility argument
+as in (c) makes A/B a polynomial, forcing q to divide p. This
+contradicts properness. For degree zero, a polynomial vanishing
+on the open set has infinitely many roots and is zero.
+
 For §5.7 Exercise 9 take rest as the initial condition, measure descent
 positively and keep density constant. At `g = 9.81` the 1,000 m drop
 takes about 25.060 s with linear drag and 23.532 s with quadratic drag.
