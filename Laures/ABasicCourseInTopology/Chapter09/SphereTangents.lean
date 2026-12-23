@@ -18,8 +18,7 @@ def p204_l23 (base : UnitSphere n) :
     {point : SphereTangent n // foot point = base} ≃ₜ ↥((ℝ ∙ base.val)ᗮ) where
   toFun point := ⟨point.val.val.2,mem_orthogonal_singleton_iff_inner_right.mpr
     (by
-      rcases point with ⟨tangent,atBase⟩
-      rw [← atBase]
+      rcases point with ⟨tangent,rfl⟩
       exact tangent.property)⟩
   invFun vector := ⟨⟨(base,vector.val),mem_orthogonal_singleton_iff_inner_right.mp vector.property⟩,rfl⟩
   left_inv point := Subtype.ext (Subtype.ext (Prod.ext point.property.symm rfl))
@@ -181,8 +180,7 @@ abbrev TautologicalTotal := example_9_4_2_tautological_corrected
 def p204_l31 {k : ℕ} (plane : Planes ℝ n k) :
     {point : TautologicalTotal n k // point.val.1 = plane} ≃ₜ ↥plane.val where
   toFun point := ⟨point.val.val.2,by
-    rcases point with ⟨vector,inPlane⟩
-    rw [← inPlane]
+    rcases point with ⟨vector,rfl⟩
     exact vector.property⟩
   invFun vector := ⟨⟨(plane,vector.val),vector.property⟩,rfl⟩
   left_inv point := Subtype.ext (Subtype.ext (Prod.ext point.property.symm rfl))
