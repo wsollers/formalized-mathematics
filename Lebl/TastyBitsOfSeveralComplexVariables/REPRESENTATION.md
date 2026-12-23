@@ -557,6 +557,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   index at the zeros, avoidance of zeros and zero index off the
   domain enter the argument principle. The inner radii are half
   the outer radii, and all the closed outer discs lie in D.
+- Exercise 6.3.4 (p. 180) uses continuous maps on the closed unit
+  interval. `RootPath.interpolate` follows a finite subdivision and
+  `RootPath.liftRegular` lifts over the nonzero discriminant locus.
+  A filter refining the tails of the sequence of perturbations
+  realizes pointwise convergence at every time simultaneously.
+  `RootPath.limitContinuous` proves continuity separately.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**

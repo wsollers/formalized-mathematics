@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 242 modules and the book aggregate is
+The build target for all 243 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 247 source records
+[issue register](coverage/issues.json) tracks the 246 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 210 | 15 | 63 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 211 | 15 | 62 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1679** | **103** | **247** |
+| **Total** | **371 of 371 exercise headings** | **1680** | **103** | **246** |
 
 ## Chapter00
 
@@ -635,7 +635,7 @@ Source pages, drafts and records were reviewed as text and images only.
 
 The 288 records cover 66 exercise headings (9, 11, 4, 7, 9, 8, 11 and 7
 by section). The 87 exercise records include subparts, alternatives,
-counterexamples and intermediate claims: 62 drafts, 25 open. The distinct
+counterexamples and intermediate claims: 63 drafts, 24 open. The distinct
 exercise labels across Chapters 1–6 match the source: 66, 122, 42, 57, 18
 and 66. This is an inventory, not a count of solved exercises.
 
@@ -691,6 +691,16 @@ discs. Both cycles miss every nearby zero, wind once at each such zero
 and have zero index outside the domain. This supplies the winding
 argument using Appendix B cycles for the outer contour in Figure 6.4.
 It also covers the empty central fiber by the empty cycle.
+
+Exercise 6.3.4 (p. 180, `exercise_6_3_4`) follows the perturbation
+hint. Join nearby regular values in small balls with the discriminant
+removed, choose a root near the prescribed initial zero and lift along
+the regular covering. The supplied limit argument takes a cluster
+point in the product of copies of the compact closed fiber domain.
+The boundary hypothesis keeps the limiting zeros in the domain.
+Separate the finitely many zeros over any fixed time. Connectedness
+traps each sufficiently close lift on a short interval in the chosen
+root neighborhood, so the limit is continuous even at collisions.
 
 The drafts cover germs and convergent series, preparation by an implicit
 coefficient system, analytic division, root confinement and local sheets.

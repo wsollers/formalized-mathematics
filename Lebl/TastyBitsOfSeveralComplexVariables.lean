@@ -182,6 +182,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.GlobalSheets
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.FiberContours
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Fibers
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Discriminant
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.RootPath
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Directions
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Ideals
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.FiniteGeneration
