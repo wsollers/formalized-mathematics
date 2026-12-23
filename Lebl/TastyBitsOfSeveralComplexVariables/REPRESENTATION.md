@@ -177,6 +177,10 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   graph function takes the horizontal vector and the real part of
   the last coordinate. Its zero differential at the origin expresses
   the absence of a linear term in the normalized graph.
+  Exercise 2.3.17 uses a pair `(z,w) : ℂ × ℂ`. In parts (b) and (c)
+  `graphLeviSigns` records the classification by one real quantity.
+  Its sign is positive at strong points, zero at weak points and
+  negative where the boundary fails the pseudoconvexity test.
   The Hermitian extension conjugates its first argument. The complex Hessian divides
   the first-type pairing by four, so its diagonal is the sum of the real
   Hessian on `v` and `J v`, divided by four. The Levi form restricts

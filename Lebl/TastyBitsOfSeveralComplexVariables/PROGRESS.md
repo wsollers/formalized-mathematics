@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The pinned toolchain compiled all 235 modules and the book aggregate
 with `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 273 source records
+[issue register](coverage/issues.json) tracks the 272 source records
 that remain open.
 
 ## Source inventory
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 297 | 17 | 60 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 298 | 17 | 59 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1651** | **102** | **273** |
+| **Total** | **371 of 371 exercise headings** | **1652** | **102** | **272** |
 
 ## Chapter00
 
@@ -73,8 +73,8 @@ and versions for Hausdorff spaces and bounded domains, respectively.
 
 The 374 records cover all 122 exercise headings, including 32 lettered
 parts under 13 headings. The 154 exercise records also distinguish separate
-claims, corrections and counterexamples. Of those records 127 have proof
-drafts, three reuse other results and 24 are open.
+claims, corrections and counterexamples. Of those records 128 have proof
+drafts, three reuse other results and 23 are open.
 
 The drafts distinguish continuation on a common patch from extension on
 the entire original set. They include Hartogs figures and the triangle,
@@ -146,6 +146,11 @@ The supplied proof of [Exercise 2.3.17(b)](Chapter02/BoundaryExamples.lean)
 The mixed terms give the sign of Re w times (1 − |z|⁴). The
 boundary is weak where the product vanishes and strong where it is
 positive. A negative value at (0, −1) rules out pseudoconvexity.
+
+The supplied proof of [Exercise 2.3.17(c)](Chapter02/BoundaryExamples.lean)
+(p. 77, `exercise_2_3_17_c`) evaluates the mixed trace on the tangent
+line. Its sign is opposite to the sign of Re z times Re w. The
+boundary point (1, 1 + i) has a negative Levi value.
 
 The supplied proof of [Exercise 2.3.20](Chapter02/Levi.lean) (p. 78,
 `exercise_2_3_20`) lifts a smooth planar defining function to the product.

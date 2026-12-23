@@ -602,6 +602,85 @@ theorem exercise_2_3_17_b :
   exact ((signs _ counter).2.2.mpr (by norm_num)) (global.2.2.2 _ counter)
 abbrev ModulusSlopeLeviClassification := exercise_2_3_17_b
 
+def productGraphDefiner (p : ℂ × ℂ) := p.1.re * p.2.re - p.2.im
+
+private lemma productGraphSmooth : ContDiff ℝ ∞ productGraphDefiner :=
+  ((reCLM.contDiff.comp contDiff_fst).mul
+    (reCLM.contDiff.comp contDiff_snd)).sub (imCLM.contDiff.comp contDiff_snd)
+
+private lemma productGraphJet (p v : ℂ × ℂ) :
+    fderiv ℝ productGraphDefiner p v =
+      v.1.re * p.2.re + p.1.re * v.2.re - v.2.im ∧
+    p058_l58 productGraphDefiner p v v = 2 * v.1.re * v.2.re := by
+  let X (t : ℝ) := p.1.re + t * v.1.re
+  let U (t : ℝ) := p.2.re + t * v.2.re
+  let V (t : ℝ) := p.2.im + t * v.2.im
+  have x (t) : HasDerivAt X v.1.re t := by
+    simpa [X] using ((hasDerivAt_id' t).mul_const v.1.re).const_add p.1.re
+  have u (t) : HasDerivAt U v.2.re t := by
+    simpa [U] using ((hasDerivAt_id' t).mul_const v.2.re).const_add p.2.re
+  have height (t) : HasDerivAt V v.2.im t := by
+    simpa [V] using ((hasDerivAt_id' t).mul_const v.2.im).const_add p.2.im
+  let q (t) := v.1.re * U t + X t * v.2.re - v.2.im
+  have along (t) : HasDerivAt (fun t : ℝ => productGraphDefiner (p + t • v)) (q t) t := by
+    simpa [productGraphDefiner,X,U,V,q] using! ((x t).mul (u t)).sub (height t)
+  have second := (((u 0).const_mul v.1.re).add ((x 0).mul_const v.2.re)).sub_const v.2.im
+  have jet := lineJets productGraphSmooth p v q along second
+  simp only [q,X,U,zero_mul,add_zero] at jet
+  exact ⟨jet.1,by rw [jet.2]; ring⟩
+
+private lemma productGraphSign (p v : ℂ × ℂ) (tangent : v ∈ p064_l110 productGraphDefiner p) :
+    (p066_l90 productGraphDefiner p v v).re =
+      (‖v.1‖ ^ 2 / (2 * (1 + p.1.re ^ 2))) * (-(p.1.re * p.2.re)) := by
+  have first := tangent.1
+  have second := tangent.2
+  rw [(productGraphJet _ _).1] at first second
+  simp only [Prod.smul_fst,Prod.smul_snd,smul_eq_mul,I_mul_re,I_mul_im] at second
+  have cross := mixedTrace (A := v.1.re) (B := -v.1.im) (H := p.1.re) (u := p.2.re)
+    (h := v.2.re) (k := v.2.im) (by linarith) (by linarith)
+  rw [p068_l03,(productGraphJet _ _).2,(productGraphJet _ _).2,
+    ← normSq_eq_norm_sq,normSq_apply]
+  simp only [Prod.smul_fst,Prod.smul_snd,smul_eq_mul,I_mul_re]
+  rw [div_mul_eq_mul_div]
+  apply (eq_div_iff (by positivity : 2 * (1 + p.1.re ^ 2) ≠ 0)).mpr
+  linear_combination cross
+
+theorem exercise_2_3_17_c :
+    let U := {p : ℂ × ℂ | p.1.re * p.2.re < p.2.im}
+    p054_l25 U ∧ (∀ p, p ∈ frontier U ↔ p.2.im = p.1.re * p.2.re) ∧
+    (∀ p ∈ frontier U, graphLeviSigns U p (-(p.1.re * p.2.re))) ∧
+    ¬ p066_l69 false U := by
+  let r := productGraphDefiner
+  have region : {p : ℂ × ℂ | p.1.re * p.2.re < p.2.im} = negativeRegion r := by
+    ext p
+    simp [negativeRegion,r,productGraphDefiner]
+  have reg (p) (_ : r p = 0) : fderiv ℝ r p ≠ 0 := by
+    intro zero
+    have vertical := (productGraphJet p (0,I)).1
+    change fderiv ℝ r p (0,I) = _ at vertical
+    simp [zero] at vertical
+  obtain ⟨sm,graph⟩ := regular (r := r) productGraphSmooth reg
+  have signs (p) (hp : p ∈ frontier (negativeRegion r)) :
+      graphLeviSigns (negativeRegion r) p (-(p.1.re * p.2.re)) := by
+    have horizontal := graphHorizontal (r := r) (p := p) p.2.re 0 p.1.re
+      (by intro v; rw [(productGraphJet _ _).1]; ring)
+    apply graphSignTest productGraphSmooth reg ((graph p).1.mp hp) _ horizontal.1
+    intro v tangent ne
+    have nz := horizontal.2 v tangent ne
+    exact ⟨_,by positivity,productGraphSign p v tangent⟩
+  dsimp only
+  rw [region]
+  refine ⟨sm,?_,signs,?_⟩
+  · intro p
+    rw [(graph p).1]
+    unfold r productGraphDefiner
+    rw [sub_eq_zero,eq_comm]
+  intro global
+  have counter : ((1,1 + I) : ℂ × ℂ) ∈ frontier (negativeRegion r) :=
+    (graph _).1.mpr (by simp [r,productGraphDefiner])
+  exact ((signs _ counter).2.2.mpr (by norm_num)) (global.2.2.2 _ counter)
+abbrev ProductGraphLeviClassification := exercise_2_3_17_c
+
 end ComplexGraphs
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
