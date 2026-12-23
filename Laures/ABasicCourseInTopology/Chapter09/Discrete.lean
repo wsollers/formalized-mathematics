@@ -155,16 +155,14 @@ theorem theorem_9_3_1 (freeAction : Free G X) : List.TFAE [
     intro bundle
     let first : range (Transport G X) → X := fun pair => pair.val.1
     let second : range (Transport G X) → X := fun pair => pair.val.2
-    have same (pair : range (Transport G X)) : project G (first pair) = project G (second pair) := by
-      have member := pair.property
-      rw [(p104_l26 G X).2] at member
-      exact member
+    have sameOrbit (pair : range (Transport G X)) : project G (first pair) = project G (second pair) :=
+      (Set.ext_iff.mp (p104_l26 G X).2 pair.val).mp pair.property
     have continuousDivision : Continuous (fun pair => bundle.division (first pair) (second pair)) :=
       continuous_iff_continuousAt.mpr fun _ =>
         bundle.divisionContinuousAt continuous_subtype_val.fst.continuousAt
-          continuous_subtype_val.snd.continuousAt (Filter.Eventually.of_forall same)
+          continuous_subtype_val.snd.continuousAt (Filter.Eventually.of_forall sameOrbit)
     exact continuousDivision.congr fun pair =>
-      ((p106_l11 G X freeAction pair).2.2 _).mp (bundle.divide (same pair))
+      ((p106_l11 G X freeAction pair).2.2 _).mp (bundle.divide (sameOrbit pair))
   tfae_finish
 abbrev DiscretePrincipalCriteria := @theorem_9_3_1
 
