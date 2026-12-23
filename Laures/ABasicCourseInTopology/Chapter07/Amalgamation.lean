@@ -109,7 +109,7 @@ theorem alternating (a : U) (b : V) (aNotOne : a ≠ 1) (bNotOne : b ≠ 1) :
   let factors : Bool → Type u := fun i => if i then U else V
   letI : ∀ i, Group (factors i) := by intro i; cases i <;> first | exact ‹Group U› | exact ‹Group V›
   let toIndexed : Monoid.Coprod U V →* Monoid.CoprodI factors :=
-    Monoid.Coprod.lift (of (i := true)) (of (i := false))
+    Monoid.Coprod.lift (of (M := factors) (i := true)) (of (M := factors) (i := false))
   let leftLetter : factors true := a
   let rightLetter : factors false := b
   have leftNotOne : leftLetter ≠ 1 := aNotOne

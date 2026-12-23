@@ -35,7 +35,7 @@ def doubleChart {p q : Round n} (h : p ≠ q) :
   invFun y := ⟨((sphereChart p).symm y.val).val,((sphereChart p).symm y.val).property,
     fun e => y.property (by
       have z : (sphereChart p).symm y.val = ⟨q,h.symm⟩ := Subtype.ext e
-      rw [← z,Homeomorph.apply_symm_apply])⟩
+      exact ((sphereChart p).apply_symm_apply y.val).symm.trans (congrArg (sphereChart p) z))⟩
   left_inv x := Subtype.ext (congrArg Subtype.val ((sphereChart p).symm_apply_apply _))
   right_inv y := Subtype.ext ((sphereChart p).apply_symm_apply _)
   continuous_toFun := by fun_prop
@@ -51,7 +51,7 @@ lemma poles (n : ℕ) : ∃ p q : Round n, p ≠ q := by
 lemma punctured_overlap {p q : Round n} (h : p ≠ q) (hn : 2 ≤ n) :
     PathConnectedSpace ↥(omitted p ∩ omitted q) := by
   have rank : 1 < Module.rank ℝ (Rn n) :=
-    Module.one_lt_rank_of_one_lt_finrank (by simpa [Rn] using hn)
+    Module.one_lt_rank_of_one_lt_finrank (by simpa [Rn] using (show 1 < n by omega))
   letI := isPathConnected_iff_pathConnectedSpace.mp
     (isPathConnected_compl_singleton_of_one_lt_rank rank (sphereChart p ⟨q,h.symm⟩))
   exact (doubleChart h).symm.surjective.pathConnectedSpace (doubleChart h).symm.continuous
@@ -66,7 +66,8 @@ theorem theorem_7_2_8 (n : ℕ) (hn : 2 ≤ n) : SimplyConnectedSpace ↥(UnitSp
 abbrev HigherSpheresSimplyConnected := theorem_7_2_8
 
 def planeRetract : {z : ℂ // z ≠ 0} ≃ₕ Circle where
-  toFun := ⟨fun z => ⟨normalize z.val,by simp [Metric.mem_sphere,norm_normalize z.property]⟩,by
+  toFun := ⟨fun z => ⟨NormedSpace.normalize z.val,
+    mem_sphere_zero_iff_norm.mpr (norm_normalize z.property)⟩,by
     apply Continuous.subtype_mk
     unfold NormedSpace.normalize
     exact (continuous_subtype_val.norm.inv₀ fun z => norm_ne_zero_iff.mpr z.property).smul
@@ -83,13 +84,14 @@ def planeRetract : {z : ℂ // z ≠ 0} ≃ₕ Circle where
           (continuous_fst.subtype_val.smul c)
     map_zero_left := fun _ => Subtype.ext (by simp)
     map_one_left := fun _ => Subtype.ext (by simp) }⟩
-  right_inv := sameMap fun z => Subtype.ext (normalize_eq_self_of_norm_eq_one (by simp))
+  right_inv := sameMap fun z => Circle.ext (normalize_eq_self_of_norm_eq_one z.norm_coe)
 
 def puncturedTwo (a : Rn 2) : ↥(omitted a) ≃ₕ Circle :=
   let e := (Homeomorph.addRight (-a)).trans Complex.orthonormalBasisOneI.repr.symm.toHomeomorph
   let k : ↥(omitted a) ≃ₜ {z : ℂ // z ≠ 0} := e.subtype (fun x => by
     change x ≠ a ↔ e x ≠ 0
-    rw [← show e a = 0 by simp [e],e.injective.eq_iff])
+    rw [← show e a = 0 by simp [e]]
+    exact (not_congr e.injective.eq_iff).symm)
   k.toHomotopyEquiv.trans planeRetract
 
 theorem exercise_7_2_120_example :
