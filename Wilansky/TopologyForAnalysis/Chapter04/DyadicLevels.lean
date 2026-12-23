@@ -48,8 +48,11 @@ theorem p075_l54 [NormalSpace X] {A G : Set X} (closed : IsClosed A)
     have strict := less.trans_le second.1.2
     have bound : closure (levels a) ⊆ {x | f x ≤ (a+1)/3} := by
       apply closure_minimal _ (problem_4_2_5_d f.continuous _)
-      rw [show levels a = _ from if_neg strict.ne]
-      exact fun _ small => le_of_lt small
+      unfold levels
+      rw [if_neg strict.ne]
+      intro x belowCut
+      change f x < (a+1)/3 at belowCut
+      exact belowCut.le
     intro x member
     have small : f x ≤ (a+1)/3 := bound member
     unfold levels
