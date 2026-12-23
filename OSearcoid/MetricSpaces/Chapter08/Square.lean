@@ -58,14 +58,15 @@ theorem p155_l06 : IsOpen (Subtype.val ⁻¹' Iio (0:ℝ) : Set splitRoots) ∧
   refine ⟨isOpen_Iio.preimage continuous_subtype_val, fun opened => ?_⟩
   have source := opened.preimage (show Continuous squareOnto from
     (continuous_id.pow 2).subtype_mk _)
-  obtain ⟨x, neg, irrational⟩ := dense_iff_inter_open.mp (example_4_2_3 ℝ).2.2
-    (Iio 0) isOpen_Iio (nonempty_Iio _)
+  obtain ⟨x, belowZero, irrational⟩ := dense_iff_inter_open.mp (example_4_2_3 ℝ).2.2
+    (Iio 0) isOpen_Iio nonempty_Iio
   obtain ⟨y, ⟨v, negative, value⟩, rational⟩ :=
     dense_iff_inter_open.mp (example_4_2_3 ℝ).2.1 _ source
-      ⟨x, ⟨x, Or.inr ⟨neg, irrational⟩⟩, neg, rfl⟩
+      ⟨x, ⟨x, Or.inr ⟨belowZero, irrational⟩⟩, belowZero, rfl⟩
+  change v.val < 0 at negative
   have notRational : v.val ∉ rationalLine := by
-    rcases v.property with pos | negIrrational
-    · exact (not_lt.mpr pos.1 negative).elim
+    rcases v.property with nonnegativeRational | negIrrational
+    · exact (not_lt.mpr (mem_Ici.mp nonnegativeRational.1) negative).elim
     exact negIrrational.2
   have squares : v.val ^ 2 = y ^ 2 := congrArg Subtype.val value
   rcases sq_eq_sq_iff_eq_or_eq_neg.mp squares with equal | opposite
