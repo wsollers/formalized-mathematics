@@ -276,3 +276,22 @@ dₚ(f,g) ≤ (b−a)^(1/p) d∞(f,g). A spike of height one on the
 left and width h has dₚ distance at most h^(1/p) to zero. Choose
 h = min(b−a, r^p/2) to violate containment of any integral ball of
 radius r in the open uniform unit ball.
+
+For §9.2.4 Problem 4 (PDF 31:22–25), Example 4 already supplies the
+proof using Figure 9.1. Any candidate metric would contradict it by
+Example 5. For the lower bound on the weight take the constant
+functions at zero. Each constant must have its own basic neighborhood
+inside the corresponding section. For the upper bound, use global
+representatives on balls. Real centers, real radii and the countably
+many values of a continuous function on the rationals specify these
+sections. This gives weight exactly the continuum.
+
+Problem 5(b) applies to the actual union of the set and its limit
+points from PDF 30. If an open set meets the set in finitely many
+points, then the same open set witnesses that none of its points
+is a limit point. Thus a second union adds nothing, even without
+the Hausdorff condition. In Problem 6(b) a section omits any
+specified different germ above the same base point. For germs
+over different points restrict the domain of the section to
+exclude the second point. The proof in Problem 6(d) isolates the
+precise use of T₁ in the earlier closed-set criterion.

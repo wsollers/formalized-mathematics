@@ -35,7 +35,7 @@ def p030_l06_closure (E : Set X) := E ∪ {x | p030_l06_limit E x}
 -- PDF 30:9–11. Follow the proof of Volume I §7.1 Proposition 2.
 -- The separation assumption allows removal of a finite set while
 -- keeping an open neighborhood of any point outside the set.
-private theorem clearNeighborhood [T2Space X] {x : X} {E : Set X} (outside : x ∉ E)
+theorem clearNeighborhood [T1Space X] {x : X} {E : Set X} (outside : x ∉ E)
     (isolated : ¬ p030_l06_limit E x) :
     ∃ U ⊆ Eᶜ, definition_9_2_5 x U := by
   unfold p030_l06_limit at isolated

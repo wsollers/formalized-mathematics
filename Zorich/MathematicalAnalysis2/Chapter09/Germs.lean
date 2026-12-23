@@ -51,7 +51,7 @@ theorem p028_l31 (a b : ℝ) (f g : C(ℝ, ℝ)) :
   · rintro ⟨rfl, agree⟩
     exact congrArg (fun c => (⟨a,c⟩ : p028_l30)) (Quotient.sound agree)
 
-private theorem representsGerm (z : p028_l30) : ∃ a f, z = p028_l33 a f := by
+theorem representsGerm (z : p028_l30) : ∃ a f, z = p028_l33 a f := by
   obtain ⟨a, c⟩ := z
   obtain ⟨f, rfl⟩ := Quotient.exists_rep c
   exact ⟨a, f, rfl⟩
@@ -87,7 +87,7 @@ theorem p028_l34 {U : Set ℝ} {x : ℝ} (around : definition_9_2_5 x U)
 def p028_l36 (U : Set ℝ) (f : ℝ → ℝ) : Set p028_l30 :=
   {z | ∃ x ∈ U, ∃ g : C(ℝ, ℝ), z = p028_l33 x g ∧ p028_l26 x g f}
 
-private lemma inSection {x : ℝ} {g : C(ℝ, ℝ)} {U : Set ℝ} {f : ℝ → ℝ} :
+lemma inSection {x : ℝ} {g : C(ℝ, ℝ)} {U : Set ℝ} {f : ℝ → ℝ} :
     p028_l33 x g ∈ p028_l36 U f ↔ x ∈ U ∧ p028_l26 x g f := by
   constructor
   · rintro ⟨y, member, h, equality, same⟩
@@ -125,7 +125,7 @@ private lemma shrinkSection {S : Set p028_l30} (basic : S ∈ p028_l37)
   rintro _ ⟨x, pair, h, rfl, same⟩
   exact inSection.mpr ⟨pair.1, same.trans ⟨W, ⟨openW, pair.2⟩, agree⟩⟩
 
-private lemma globalSection {U : Set ℝ} {a : ℝ} (around : definition_9_2_5 a U)
+lemma globalSection {U : Set ℝ} {a : ℝ} (around : definition_9_2_5 a U)
     (f : C(ℝ, ℝ)) : p028_l36 U f ∈ p028_l37 ∧ p028_l33 a f ∈ p028_l36 U f :=
   ⟨⟨U, around.1, ⟨a,around.2⟩, f, f.continuous.continuousOn, rfl⟩,
     inSection.mpr ⟨around.2, p028_l26.refl _ _⟩⟩
@@ -148,7 +148,7 @@ theorem p028_l38 : IsTopologicalBasis p028_l37 := by
       (show definition_9_2_5 a univ from ⟨isOpen_univ, mem_univ _⟩) g
     exact mem_sUnion.mpr ⟨_, basic, contains⟩
 
-private lemma representativeNeighborhood {a : ℝ} {f : C(ℝ, ℝ)} {S : Set p028_l30}
+lemma representativeNeighborhood {a : ℝ} {f : C(ℝ, ℝ)} {S : Set p028_l30}
     (around : definition_9_2_5 (p028_l33 a f) S) :
     ∃ U : Set ℝ, definition_9_2_5 a U ∧ ∀ x ∈ U, p028_l33 x f ∈ S := by
   obtain ⟨T, basic, contains, sub⟩ := p028_l38.isOpen_iff.mp around.1 _ around.2

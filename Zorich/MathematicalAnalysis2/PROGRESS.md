@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers §9.1 through §9.2.4 Problem 3 (printed
-pp. 1–14, PDF 18:1–31:21). The next item is Problem 4 on PDF 31.
+The source pass covers §9.1 through §9.2.4 Problem 7(a) (printed
+pp. 1–15, PDF 18:1–32:4). The next item is Problem 7(b) on PDF 32.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -14,8 +14,8 @@ Unreviewed material is outside the current counts.
 | §9.2.1 Basic definitions | 26–30 | 58 | 0 | 0 | 58 |
 | §9.2.2 Subspaces | 30 | 6 | 0 | 0 | 6 |
 | §9.2.3 Direct products | 30 | 6 | 0 | 0 | 6 |
-| §9.2.4 Problems and exercises (through Problem 3) | 31 | 12 | 0 | 0 | 12 |
-| Cumulative | 18–31 | 188 | 0 | 7 | 195 |
+| §9.2.4 Problems and exercises (through Problem 7(a)) | 31–32 | 28 | 0 | 0 | 28 |
+| Cumulative | 18–32 | 204 | 0 | 7 | 211 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -79,6 +79,11 @@ Section 9.2.4 Problems 1–3 compare the bounded and original
 metrics, the two topologies on the positive integers, and the
 uniform and integral topologies on continuous functions. The real
 open sets are described by their disjoint component intervals.
+
+Problems 4–7(a) compute the weight of the germ space, prove
+the closed-set and separation statements, and use the earlier
+dense-set bound. The germ space gives the required example of a
+T₁ space that fails the Hausdorff axiom.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
