@@ -380,3 +380,18 @@ This is the ordinary completeness condition for metric spaces.
 For (c) the discrete example works on any infinite carrier.
 The open radius-one balls are singletons, even though distances
 never exceed one.
+
+In §9.3.3 Problems 2–3 the supplied examples use the
+Euclidean closed bounded criterion and open unit balls.
+Problem 4 uses the Hausdorff convention from PDF 29:19.
+Represent X inside the option type by the map x ↦ some x.
+The new point is none. Require the trace of each open set to
+be open in X. If the set contains none, also require its trace
+to have compact complement.
+
+The trace topology is the given topology. One member of every
+open cover contains none. Its complement is compact, so a finite
+selection of traces covers that remainder. Relative compactness
+of a neighborhood separates an old point from none by taking the
+complement of its closure. If some neighborhood of none missed
+the old points, all of X would be compact. This proves density.

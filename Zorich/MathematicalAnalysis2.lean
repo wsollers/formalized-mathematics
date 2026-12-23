@@ -22,3 +22,4 @@ import Zorich.MathematicalAnalysis2.Chapter09.SeparableFunctions
 import Zorich.MathematicalAnalysis2.Chapter09.CompactSets
 import Zorich.MathematicalAnalysis2.Chapter09.MetricCompactness
 import Zorich.MathematicalAnalysis2.Chapter09.TotalBoundedness
+import Zorich.MathematicalAnalysis2.Chapter09.OnePointExtension

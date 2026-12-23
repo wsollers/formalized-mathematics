@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers §§9.1–9.3.3 Problem 1 (printed pp. 1–18,
-PDF 18:1–35:43). The next item is §9.3.3 Problem 2 on PDF 35.
+The source pass covers §§9.1–9.3 (printed pp. 1–18,
+PDF 18:1–35:56). The next item is §9.4 on PDF 36.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -17,8 +17,8 @@ Unreviewed material is outside the current counts.
 | §9.2.4 Problems and exercises | 31–32 | 36 | 0 | 0 | 36 |
 | §9.3.1 Compact sets | 32–33 | 7 | 3 | 0 | 10 |
 | §9.3.2 Metric compact sets | 33–35 | 8 | 0 | 0 | 8 |
-| §9.3.3 Problem 1 | 35 | 5 | 0 | 1 | 6 |
-| Cumulative | 18–35 | 232 | 3 | 8 | 243 |
+| §9.3.3 Problems and exercises | 35 | 11 | 0 | 1 | 12 |
+| Cumulative | 18–35 | 238 | 3 | 8 | 249 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -110,6 +110,11 @@ In §9.3.3 Problem 1 the supplied proofs move the centers
 of finite grids, give a counterexample to (b) and establish
 the criterion in complete spaces. The infinite discrete space
 answers (c) using the metric of §9.1 Example 2.
+
+Problems 2 and 3 use Euclidean balls, bounded sets and
+positive-dimensional Euclidean spaces. Problem 4 constructs the
+one-point compactification and verifies compactness,
+separation, density and the induced topology.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
