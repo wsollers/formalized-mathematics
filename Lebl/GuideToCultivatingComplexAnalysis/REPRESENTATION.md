@@ -225,7 +225,13 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   formula uses `-2i` times `Dz G - Dbar F`. Area is planar volume.
   `areaKernel f z w` divides by `w-z`; the pole is negligible, and
   excision removes a closed disc and subtracts its positive circle.
-  Reductions taking `ShortGreen` as a hypothesis do not establish it.
+  The proof of `scalarGreen` uses a smooth cutoff near the compact
+  trace and filling and proves a whole-plane kernel formula by polar
+  integration. Its Fubini bound truncates the simple pole to the compact
+  set of all differences of support and track points. This handles all
+  integer chains satisfying the index condition, including overlapping
+  arcs. The singularities on the trace are negligible by the area formula
+  for maps with zero determinant.
 - `PiecewiseBoundary` requires a bounded open set with a finite disjoint
   family of simple regular loops as frontier, and approach to each
   frontier point from outside the closure. This excludes a disc with
