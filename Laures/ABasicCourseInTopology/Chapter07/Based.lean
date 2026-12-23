@@ -41,7 +41,6 @@ def isolate (x : C) (h : Isolated x) (f : End x →* G) : C ⥤ Vertex G where
   obj _ := ⟨⟩
   map {a b} p := if e : x = a then f (eqToHom e ≫ p ≫ eqToHom (h b (eqToHom e ≫ p)).symm) else 1
   map_id a := by
-    dsimp
     split
     · subst a; exact (congrArg f (show (𝟙 x ≫ 𝟙 x ≫ 𝟙 x : End x) = 1 by simp [End.one_def])).trans f.map_one
     · rfl
@@ -83,6 +82,11 @@ def vertexMap (F : C ⥤ Vertex G) (x : C) : End x →* G where
   map_one' := F.map_id x
   map_mul' a b := F.map_comp b a
 
+private lemma identityConjugation (point : C) :
+    (eqToIso (rfl : point = point)).conj.toMonoidHom = MonoidHom.id (End point) := by
+  ext arrow
+  simp [Iso.conj_apply]
+
 theorem end_pushout {W U V X : Type u} [Groupoid.{u} W] [Groupoid.{u} U]
     [Groupoid.{u} V] [Groupoid.{u} X] (a : W ⥤ U) (b : W ⥤ V) (i : U ⥤ X) (j : V ⥤ X)
     (p : IsPushout (C := Grpd.{u,u}) (Z := Grpd.of W) (X := Grpd.of U) (Y := Grpd.of V)
@@ -100,8 +104,9 @@ theorem end_pushout {W U V X : Type u} [Groupoid.{u} W] [Groupoid.{u} U]
       (hy : Isolated y) {T : Type u} [Group T] (g : End y →* T) :
       F ⋙ isolate y hy g =
         isolate a k (g.comp ((eqToIso e).conj.toMonoidHom.comp (F.mapEnd a))) := by
-    subst y
-    simpa [Iso.conj_apply] using isolate_comp F a k hy inj g
+    cases e
+    rw [identityConjugation]
+    exact isolate_comp F a k hy inj g
   have hy : Isolated y := l ▸ z
   constructor
   · have c : a ⋙ i = b ⋙ j := p.w
@@ -118,15 +123,16 @@ theorem end_pushout {W U V X : Type u} [Groupoid.{u} W] [Groupoid.{u} U]
         (e : K.obj d = y) (k : Isolated d) (m : End d →* T)
         (hm : K ⋙ F = isolate d k m) :
         (vertexMap F y).comp ((eqToIso e).conj.toMonoidHom.comp (K.mapEnd d)) = m := by
-      subst y
+      cases e
+      rw [identityConjugation]
       ext t
-      have t' := congrArg (fun A : D ⥤ Vertex T => vertexMap A d t) hm
-      simpa [vertexMap,Iso.conj_apply,isolate] using t'
+      have mapped := congrArg (fun A : D ⥤ Vertex T => vertexMap A d t) hm
+      exact mapped.trans (isolate_end d k m t)
     refine ⟨vertexMap F y,⟨restrict i _ l u f hf,restrict j _ r v g hg⟩,?_⟩
     rintro d ⟨hd,kd⟩
     have eq : isolate y hy d = F := p.hom_ext (W := Grpd.of (Vertex T))
-      (by change i ⋙ _ = i ⋙ F; rw [changePoint i _ l u hi hy d,hd,hf])
-      (by change j ⋙ _ = j ⋙ F; rw [changePoint j _ r v hj hy d,kd,hg])
+      ((changePoint i _ l u hi hy d).trans ((congrArg (isolate _ u) hd).trans hf.symm))
+      ((changePoint j _ r v hj hy d).trans ((congrArg (isolate _ v) kd).trans hg.symm))
     rw [← eq]
     exact MonoidHom.ext fun t => (isolate_end y hy d t).symm
 end Isolated
@@ -138,7 +144,7 @@ theorem figure_7_9 (o : TwoOpen U V) (x : ↥(U ∩ V)) (c : PairwiseJoined ↥(
   let a : Components U → Prop := fun t => ZerothHomotopy.mk (inc inter_subset_left x) = t
   obtain ⟨d,⟨l,_⟩,_⟩ := theorem_6_2_12 o.left o.right o.cover a (fun _ => True) (by
     rintro ⟨z⟩
-    exact eq_true (Quotient.sound ((c x z).map (inc inter_subset_left).continuous)))
+    exact eq_true (ZerothHomotopy.sound ((c x z).somePath.map (inc inter_subset_left).continuous)))
   have e : a (ZerothHomotopy.mk (inc inter_subset_left x)) = a (ZerothHomotopy.mk y) := by
     rw [← l]
     exact congrArg d (Quotient.sound h)
@@ -193,10 +199,8 @@ theorem corollary_7_2_7 (o : TwoOpen U V) (x : ↥(U ∩ V)) (c : PairwiseJoined
       (congrArg FundamentalGroupoid.as h))))
     (inj _ _ (by rintro ⟨a⟩ ⟨b⟩ h; exact FundamentalGroupoid.ext (Subtype.ext
       (congrArg FundamentalGroupoid.as h)))) _ rfl rfl
-  have idConj {C : Type u} [Groupoid.{u} C] (a : C) :
-      (eqToIso (rfl : a = a)).conj.toMonoidHom = MonoidHom.id _ := by
-    ext f; simp [Iso.conj_apply]
-  rw [idConj,idConj] at q
+  rw [identityConjugation] at q
+  erw [identityConjugation] at q
   exact q
 abbrev VanKampenBased := @corollary_7_2_7
 
@@ -204,13 +208,15 @@ theorem p152_l04 (o : TwoOpen U V) [SimplyConnectedSpace ↥U] [SimplyConnectedS
     [PathConnectedSpace ↥(U ∩ V)] : SimplyConnectedSpace X := by
   let x := Classical.arbitrary ↥(U ∩ V)
   have t := corollary_7_2_7 o x PathConnectedSpace.joined
-  have k : MonoidHom.id (FundamentalGroup X x.val) = 1 := t.ext
-    (MonoidHom.ext fun a => by rw [Subsingleton.elim a 1]; simp)
-    (MonoidHom.ext fun a => by rw [Subsingleton.elim a 1]; simp)
+  have agree {G : Type u} [Group G] [Subsingleton G]
+      (left right : G →* FundamentalGroup X x.val) : left = right := by
+    refine MonoidHom.ext fun element => ?_
+    rw [Subsingleton.elim element 1,left.map_one,right.map_one]
+  have k : MonoidHom.id (FundamentalGroup X x.val) = 1 := t.ext (agree _ _) (agree _ _)
   have join (y : X) : Joined x.val y := by
     rcases o.mem y with h|h
-    · exact (PathConnectedSpace.joined (inc inter_subset_left x) (⟨y,h⟩ : U)).map (into U).continuous
-    exact (PathConnectedSpace.joined (inc inter_subset_right x) (⟨y,h⟩ : V)).map (into V).continuous
+    · exact ⟨(PathConnectedSpace.somePath (inc inter_subset_left x) (⟨y,h⟩ : U)).map (into U).continuous⟩
+    exact ⟨(PathConnectedSpace.somePath (inc inter_subset_right x) (⟨y,h⟩ : V)).map (into V).continuous⟩
   exact p142_l20.mpr ⟨fun y z => (join y).symm.trans (join z),x.val,
     ⟨fun a b => (DFunLike.congr_fun k a).trans (DFunLike.congr_fun k b).symm⟩⟩
 abbrev SimplyConnectedOpenUnion := @p152_l04

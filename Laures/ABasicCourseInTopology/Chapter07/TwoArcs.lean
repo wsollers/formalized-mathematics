@@ -58,7 +58,7 @@ private lemma reaches {l r a t : ℝ} (ha : a ∈ Ioo l r) (ht : t ∈ Ioo l r)
   refine ⟨f ⟨a,ha⟩,h,?_⟩
   have E : f ⟨t,ht⟩ = x := Subtype.ext e
   rw [← E]
-  exact (PathConnectedSpace.joined (⟨a,ha⟩ : Ioo l r) ⟨t,ht⟩).map hf
+  exact ⟨(PathConnectedSpace.somePath (⟨a,ha⟩ : Ioo l r) ⟨t,ht⟩).map hf⟩
 
 theorem example_7_2_6_hits : Hits signs upper ∧ Hits signs lower ∧ Hits signs (upper ∩ lower) := by
   letI := example_7_2_6_cover.2.1
@@ -82,7 +82,7 @@ theorem example_7_2_6_hits : Hits signs upper ∧ Hits signs lower ∧ Hits sign
     exact ⟨nonperiod a (by linarith),(nonperiod b (by linarith)).symm⟩
   · exact (x.property.2 (e.symm.trans (congrArg Wrap h))).elim
   refine reaches (l := 1/4) (r := -1/4+1) (a := 1/2) (by norm_num) ⟨h,t.property.2⟩
-    (by simp [signs,turns_half]) ?_ x e
+    (by rw [turns_half]; exact Set.mem_insert _ _) ?_ x e
   rintro u ⟨a,b⟩
   exact ⟨nonperiod (by linarith) b,nonperiod a (by linarith)⟩
 abbrev SignsHitAllArcs := example_7_2_6_hits
@@ -134,7 +134,7 @@ private lemma side {x y : Both} (p : Path x y) :
 private lemma collapseLoop {x : Both} (p : Path x x) (a b : ℝ)
     (h : ∀ t, angle (p t) ∈ Ioo a b)
     (k : ∀ t ∈ Ioo a b, Wrap t ∈ upper ∩ lower) :
-    (⟦p⟧ : FundamentalGroup Both x) = 1 := by
+    (⟦p⟧ : FundamentalGroup Both x) = (1 : FundamentalGroup Both x) := by
   let t : Ioo a b := ⟨angle x,by simpa using h 0⟩
   let q : Path t t := ⟨⟨fun u => ⟨angle (p u),h u⟩,
     (angle.continuous.comp p.continuous).subtype_mk _⟩,
@@ -148,7 +148,8 @@ private lemma collapseLoop {x : Both} (p : Path x x) (a b : ℝ)
     rw [FundamentalGroup.mapOfEq_apply]
     exact congrArg Path.Homotopic.Quotient.mk (Path.ext
       (funext fun u => Subtype.ext (angle_spec (p u)).1))
-  rw [← e,Subsingleton.elim (⟦q⟧ : FundamentalGroup ↥(Ioo a b) t) 1,map_one]
+  have trivialLoop := @Subsingleton.elim (FundamentalGroup ↥(Ioo a b) t) inferInstance ⟦q⟧ 1
+  exact e.symm.trans ((congrArg d trivialLoop).trans d.map_one)
 
 theorem p150_l21 (x y : ↥(upper ∩ lower)) (hx : x.val ∈ signs) (hy : y.val ∈ signs)
     (p : Path.Homotopic.Quotient x y) :
@@ -167,7 +168,7 @@ theorem p150_l21 (x y : ↥(upper ∩ lower)) (hx : x.val ∈ signs) (hy : y.val
       rcases angle_sign x hx with l|l <;> rcases angle_sign y hy with r|r <;> linarith
   subst y
   refine ⟨rfl,?_⟩
-  change (⟦p⟧ : FundamentalGroup Both x) = 1
+  rw [Path.Homotopic.Quotient.cast_rfl_rfl]
   rcases side p with h|h
   · exact collapseLoop p (-1/4) (1/4) (fun t => ⟨(angle_spec (p t)).2.1.1,h t⟩)
       (fun u hu => ⟨nonperiod hu.1 (by linarith [hu.2]),(nonperiod hu.2 (by linarith [hu.1])).symm⟩)
