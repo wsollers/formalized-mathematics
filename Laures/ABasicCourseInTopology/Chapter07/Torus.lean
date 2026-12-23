@@ -14,7 +14,7 @@ abbrev Z := Multiplicative ℤ
 
 theorem p153_l11 {X : Type*} [TopologicalSpace X] (f : C(Circle,X)) (z : Circle) :
     (FundamentalGroup.map f z).range =
-      Subgroup.zpowers (⟦(turnAt z).map f.continuous⟧ : FundamentalGroup X (f z)) := by
+      Subgroup.zpowers (G := FundamentalGroup X (f z)) ⟦(turnAt z).map f.continuous⟧ := by
   let F := FundamentalGroup.map f z
   have h (n : ℤ) : F (exercise_7_1_111 z (Multiplicative.ofAdd n)) =
       (F ⟦turnAt z⟧) ^ n := by
@@ -118,7 +118,7 @@ def p155_l31 : SquareGroup ≃* Z × Z := by
     map_one' := by simp
     map_mul' := by
       rintro ⟨m,n⟩ ⟨i,j⟩
-      simp only [Prod.fst_mul,Prod.snd_mul,Multiplicative.toAdd_mul,zpow_add]
+      simp only [Prod.fst_mul,Prod.snd_mul,toAdd_mul,zpow_add]
       rw [mul_assoc,← mul_assoc (x^i.toAdd),(c.zpow_zpow i.toAdd n.toAdd).eq]
       simp only [mul_assoc] }
   let g : Bool → Z × Z := fun b => if b then (1,Multiplicative.ofAdd 1) else (Multiplicative.ofAdd 1,1)
@@ -135,7 +135,7 @@ def p155_l31 : SquareGroup ≃* Z × Z := by
     change f (x ^ m.toAdd * y ^ n.toAdd) = _
     rw [map_mul,map_zpow,map_zpow]
     apply Prod.ext <;> apply Multiplicative.toAdd.injective <;>
-      simp [x,y,f,g,Multiplicative.toAdd_zpow]
+      simp [x,y,f,g,Int.toAdd_zpow]
   exact { toFun := f, invFun := r, map_mul' := f.map_mul, left_inv := DFunLike.congr_fun l, right_inv := h }
 abbrev SingleCommutatorQuotient := p155_l31
 

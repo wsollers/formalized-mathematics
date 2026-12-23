@@ -41,10 +41,15 @@ def position : C(Link x y,I) := desc x y (.const X 0) (.const Y 1) (.id I) rfl r
 abbrev L : Set (Link x y) := {z | position x y z < 1}
 abbrev R : Set (Link x y) := {z | 0 < position x y z}
 
+private lemma left_mem (a : X) : left x y a ∈ L x y := by
+  change (0 : I) < 1
+  exact zero_lt_one
+
 lemma cover : TwoOpen (L x y) (R x y) := by
   refine ⟨isOpen_lt (position x y).continuous continuous_const,
     isOpen_lt continuous_const (position x y).continuous,eq_univ_of_forall fun z => ?_⟩
-  exact or_iff_not_imp_left.mpr fun h => zero_lt_one.trans_le (not_lt.mp h)
+  change position x y z < 1 ∨ 0 < position x y z
+  exact or_iff_not_imp_left.mpr fun h => (zero_lt_one : (0 : I) < 1).trans_le (not_lt.mp h)
 
 def overlap : ↥(L x y ∩ R x y) ≃ₜ ↥(Ioo (0:ℝ) 1) where
   toFun z := ⟨(position x y z.val).val,z.property.2,z.property.1⟩
@@ -63,7 +68,7 @@ def flipMap := desc x y (right y x) (left y x)
   ((edge y x).comp ⟨σ,unitInterval.continuous_symm⟩)
   (by simpa using finish y x) (by simpa using start y x)
 lemma flip_twice (z : Link x y) : flipMap y x (flipMap x y z) = z :=
-  casesLink x y _ (fun _ => rfl) (fun _ => rfl)
+  casesLink x y (fun w => flipMap y x (flipMap x y w) = w) (fun _ => rfl) (fun _ => rfl)
     (fun t => congrArg (edge x y) (unitInterval.symm_symm t)) z
 
 def swap : ↥(R x y) ≃ₜ ↥(L y x) :=
@@ -72,7 +77,8 @@ def swap : ↥(R x y) ≃ₜ ↥(L y x) :=
       (flipMap x y).continuous,(flipMap y x).continuous⟩
   e.subtype fun z => by
     have k : position y x (e z) = σ (position x y z) :=
-      casesLink x y _ (fun _ => unitInterval.symm_zero.symm)
+      casesLink x y (fun w => position y x (e w) = σ (position x y w))
+        (fun _ => unitInterval.symm_zero.symm)
         (fun _ => unitInterval.symm_one.symm) (fun _ => rfl) z
     change 0 < position x y z ↔ position y x (e z) < 1
     rw [k,unitInterval.lt_one_iff_ne_one,ne_eq,unitInterval.symm_eq_one,
@@ -89,10 +95,17 @@ lemma motion (z : Link x y) (h : z ∈ L x y) :
     (∀ t, paths x y z t ∈ L x y) ∧ paths x y z 0 = left x y (fold x y z) ∧
     paths x y z 1 = z := by
   revert h
-  refine casesLink x y _ (fun a _ => ⟨fun _ => zero_lt_one,rfl,rfl⟩)
+  refine casesLink x y (fun w => w ∈ L x y →
+      (∀ t, paths x y w t ∈ L x y) ∧ paths x y w 0 = left x y (fold x y w) ∧
+      paths x y w 1 = w)
+    (fun a _ => ⟨fun _ => left_mem x y a,rfl,rfl⟩)
     (fun b hb => (lt_irrefl (1 : I) hb).elim) ?_ z
   intro t ht
-  refine ⟨fun u => (unitInterval.mul_le_left (x := t) (y := u)).trans_lt ht,?_,?_⟩
+  change t < 1 at ht
+  refine ⟨?_,?_,?_⟩
+  · intro u
+    change t * u < 1
+    exact unitInterval.mul_le_left.trans_lt ht
   · change edge x y (t*0) = left x y x
     rw [mul_zero,start]
   change edge x y (t*1) = edge x y t
@@ -100,7 +113,7 @@ lemma motion (z : Link x y) (h : z ∈ L x y) :
 
 def retract : ↥(L x y) ≃ₕ X where
   toFun := ⟨fun z => fold x y z.val,by fun_prop⟩
-  invFun := ⟨fun a => ⟨left x y a,zero_lt_one⟩,by fun_prop⟩
+  invFun := ⟨fun a => ⟨left x y a,left_mem x y a⟩,(left x y).continuous.subtype_mk _⟩
   right_inv := sameMap fun _ => rfl
   left_inv := ⟨{
     toFun := fun z => ⟨paths x y z.2.val z.1,(motion x y _ z.2.property).1 _⟩
@@ -115,16 +128,18 @@ def mid : ↥(L x y ∩ R x y) := (overlap x y).symm ⟨1/2,by norm_num⟩
 lemma joinAux {T Z : Type*} [TopologicalSpace T] [TopologicalSpace Z] [PathConnectedSpace Z]
     (e : T ≃ₕ Z) (a b : T) : Joined a b := by
   obtain ⟨H⟩ := e.left_inv
-  exact (show Joined (e.invFun (e a)) a from ⟨H.evalAt a⟩).symm.trans
-    (((PathConnectedSpace.joined (e a) (e b)).map e.invFun.continuous).trans ⟨H.evalAt b⟩)
+  have endpoint (t : T) : Joined (e.invFun (e t)) t := ⟨H.evalAt t⟩
+  have between : Joined (e.invFun (e a)) (e.invFun (e b)) :=
+    ⟨(PathConnectedSpace.somePath (e a) (e b)).map e.invFun.continuous⟩
+  exact (endpoint a).symm.trans (between.trans (endpoint b))
 
 lemma joined [PathConnectedSpace X] [PathConnectedSpace Y] (z : Link x y) :
     Joined z (mid x y).val := by
   rcases (cover x y).mem z with h|h
-  · exact (joinAux (retract x y) ⟨z,h⟩ (inc inter_subset_left (mid x y))).map
-      (into (L x y)).continuous
-  exact (joinAux (other x y) ⟨z,h⟩ (inc inter_subset_right (mid x y))).map
-    (into (R x y)).continuous
+  · exact ⟨(joinAux (retract x y) ⟨z,h⟩ (inc inter_subset_left (mid x y))).somePath.map
+      (into (L x y)).continuous⟩
+  exact ⟨(joinAux (other x y) ⟨z,h⟩ (inc inter_subset_right (mid x y))).somePath.map
+    (into (R x y)).continuous⟩
 end Bridge
 
 open Bridge
@@ -141,10 +156,14 @@ def p154_l22 [PathConnectedSpace X] [PathConnectedSpace Y] (z : Link x y) :
   letI := (p154_l18 x y).2.2.2.2
   let w := mid x y
   let P := corollary_7_2_7 (cover x y) w PathConnectedSpace.joined
-  let a := corollary_7_1_17 (retract x y) (inc inter_subset_left w)
-  let b := corollary_7_1_17 (other x y) (inc inter_subset_right w)
+  have leftBase : retract x y (inc inter_subset_left w) = x := rfl
+  have rightBase : other x y (inc inter_subset_right w) = y := rfl
+  have leftEquiv := corollary_7_1_17 (retract x y) (inc inter_subset_left w)
+  have rightEquiv := corollary_7_1_17 (other x y) (inc inter_subset_right w)
+  rw [leftBase] at leftEquiv
+  rw [rightBase] at rightEquiv
   exact ((p138_l07 (joined x y z).somePath).trans (P.iso (example_7_2_3_trivial _ _))).trans
-    (a.coprodCongr b)
+    (leftEquiv.coprodCongr rightEquiv)
 abbrev LinkedFreeProduct := @p154_l22
 
 def p154_l25 (u v : Circle) (z : Link u v) : FundamentalGroup (Link u v) z ≃* TwoLetters :=
@@ -184,7 +203,7 @@ theorem p154_l32 (n : ℕ) : ∃ T : TopCat.{0}, Chain n T ∧ PathConnectedSpac
     induction n with
     | zero =>
       exact ⟨TopCat.of Circle,.circle,inferInstance,fun z =>
-        ⟨(exercise_7_1_111 z).symm.trans FreeGroup.mulEquivIntOfUnique.symm⟩⟩
+        ⟨(exercise_7_1_111 z).symm.trans (FreeGroup.mulEquivIntOfUnique (α := Fin 1)).symm⟩⟩
     | succ n ih =>
       obtain ⟨T,c,h,e⟩ := ih
       letI := h
