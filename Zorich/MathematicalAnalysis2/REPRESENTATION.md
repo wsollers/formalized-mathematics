@@ -70,3 +70,44 @@ of both representatives. For Example 10, `p021_l31` uses derivatives
 within the interval, including the one-sided derivatives at its
 endpoints. Formula (9.8) is the product distance of this list. The
 motion interpretation `p021_l36` specializes the bound to order two.
+
+### Open and closed subsets (§9.1.2)
+
+Definition 2 uses positive radii. The center is the first argument
+in print, so symmetry identifies the set with `Metric.ball`.
+The metric in this section is fixed. Definition 1 supplies the
+`MetricSpace` structure. Example 11 uses the maximum attained in
+(9.6) to deduce the strict uniform bound from the pointwise one.
+
+On printed p. 5 the scan shows ≥ both in Example 12 (PDF 22:22)
+and in the exterior assertion (PDF 22:30). The text extraction loses
+both lower bars. For Example 12 the choice of square matters. Give
+both squares the Euclidean distance restricted from the plane. At
+radius √2/2 each corner of the closed unit square has distance exactly
+the radius from the center, so the ball misses it. A larger radius
+works. For the open square, each squared coordinate difference is
+strictly below 1/4 and equality in the radius bound works too.
+
+For `p022_l30`, the printed region includes 1 when the center is zero
+and the radius one on the real line. No ball about 1 stays in this
+region. The strict exterior is open by the triangle inequality and
+is the complement needed for the closed ball in lines 34–36.
+This reading agrees with Volume I §7.1 Example 4.
+
+For Proposition 1 (PDF 23:3–17) and Proposition 2 (PDF 23:37–43)
+the author refers to §7.1. The supplied proofs choose a smallest
+radius for a nonempty finite family and remove a finite intersection
+from an open neighborhood of a point outside the set, respectively.
+A neighborhood in Definition 5 must itself be open. Definition 7
+retains the infinite-intersection test.
+
+The scan at PDF 23:21 requires containment in X, so the whole space
+would work for every point even for the empty set. Definition 6
+uses containment in E in its corrected form, as in §7.1. In
+Example 13, `p023_l29_corrected` proves the inclusion for all metrics.
+Reading the printed description as an equality fails in the natural
+numbers with their usual distance. At radius one about zero, 1 has
+an open singleton neighborhood missing the ball yet belongs to the
+closed ball. The exact exterior uses the closure of the open ball.
+For Euclidean space at positive radius, Volume I §7.1 Example 7
+gives the asserted sphere and the two exterior descriptions agree.
