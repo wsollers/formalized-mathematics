@@ -236,6 +236,14 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   the map sending `w` to `z - w`. The kernel vanishes off the closed
   ball of radius ε. Restricting to this ball keeps all the translated
   discs inside the original open set when applying Fubini.
+- For the pointwise bound on p. 87, `EuclideanSpace ℂ (Fin n)`
+  carries the Euclidean norm and volume of ℂⁿ. Lebl's successive
+  angular integrals are implemented by rotating each coordinate
+  through a full circle and applying Fubini. Starting the angle
+  at the given coordinate's phase has no effect on the average.
+  The radial variables stay in the volume measure throughout, so
+  their polar Jacobian requires no separate change of variables.
+  A zero coordinate gives a constant circle and needs no chosen phase.
 - Exercise 2.4.29 refers back to a function with extended-real values.
   `exercise_2_4_29` uses the unique uniformity of the compact order
   topology of `EReal`. A bound from below is needed only at finite

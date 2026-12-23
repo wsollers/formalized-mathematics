@@ -6,6 +6,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
 import Mathlib.Analysis.Convex.PartitionOfUnity
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.Data.Finset.Interval
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.MeasureTheory.Constructions.HaarToSphere
@@ -1500,6 +1501,160 @@ theorem p087_l03 (μ : Measure G) [Measure.IsAddHaarMeasure μ]
   rw [abs_of_pos hr]
   exact fun z hz => identity z (sphere_subset_closedBall hz)
 abbrev PlurisubharmonicMollification := @p087_l03
+
+section CoordinateMeans
+
+variable {n : ℕ}
+
+-- Weighting the separate coordinates lets us remove one angle at
+-- a time in the polar integral. Unit weights preserve Euclidean volume.
+private def coordinateWeights (u : Fin n → ℂ) :
+    EuclideanSpace ℂ (Fin n) →ₗ[ℂ] EuclideanSpace ℂ (Fin n) where
+  toFun w := WithLp.toLp 2 (fun j => u j * w j)
+  map_add' x y := by ext j; exact mul_add _ _ _
+  map_smul' z w := by ext j; exact mul_left_comm _ _ _
+
+private lemma coordinateWeights_apply (u : Fin n → ℂ) (w : EuclideanSpace ℂ (Fin n)) (j) :
+    coordinateWeights u w j = u j * w j := rfl
+
+private lemma coordinateWeights_bound {u : Fin n → ℂ} (bounded : ∀ j, ‖u j‖ ≤ 1)
+    (w : EuclideanSpace ℂ (Fin n)) : ‖coordinateWeights u w‖ ≤ ‖w‖ := by
+  rw [EuclideanSpace.norm_eq,EuclideanSpace.norm_eq]
+  apply Real.sqrt_le_sqrt
+  apply Finset.sum_le_sum
+  intro j _
+  rw [coordinateWeights_apply,norm_mul]
+  exact pow_le_pow_left₀ (by positivity) (mul_le_of_le_one_left (norm_nonneg _) (bounded j)) _
+
+private def coordinateRotation {u : Fin n → ℂ} (unit : ∀ j, ‖u j‖ = 1) :
+    EuclideanSpace ℂ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℂ (Fin n) :=
+  let rotation : EuclideanSpace ℂ (Fin n) →ₗᵢ[ℝ] EuclideanSpace ℂ (Fin n) :=
+    { toLinearMap := (coordinateWeights u).restrictScalars ℝ
+      norm_map' := fun w => by
+        change ‖coordinateWeights u w‖ = ‖w‖
+        rw [EuclideanSpace.norm_eq,EuclideanSpace.norm_eq]
+        simp only [coordinateWeights_apply,norm_mul,unit,one_mul] }
+  rotation.toLinearIsometryEquiv rfl
+
+-- Changing an angular variable leaves the radial integral unchanged.
+-- Its Jacobian is one, the support ball maps to itself and the
+-- mollifier depends only on the Euclidean norm.
+private lemma kernelMeanRotation {u : Fin n → ℂ} (unit : ∀ j, ‖u j‖ = 1)
+    (f : EuclideanSpace ℂ (Fin n) → EReal) (C ε : ℝ)
+    (q : EuclideanSpace ℂ (Fin n) → EuclideanSpace ℂ (Fin n)) :
+    kernelMean volume f C ε (q ∘ coordinateWeights u) = kernelMean volume f C ε q := by
+  let T := coordinateRotation unit
+  have preserve := T.measurePreserving
+  have embedding : MeasurableEmbedding T := T.toHomeomorph.toMeasurableEquiv.measurableEmbedding
+  let B := closedBall (0 : EuclideanSpace ℂ (Fin n)) ε
+  have invariant : T ⁻¹' B = B := by ext w; simp [B]
+  have change := preserve.setIntegral_preimage_emb embedding
+    (fun w => truncatedData f ε (q w) * p086_l11 C ε w) B
+  rw [invariant] at change
+  refine Eq.trans ?_ change
+  apply setIntegral_congr_fun measurableSet_closedBall
+  intro w _
+  have kernel : p086_l11 C ε (T w) = p086_l11 C ε w := by
+    simp only [p086_l11,p086_l04,norm_smul,T.norm_map]
+  exact congrArg (fun t => truncatedData f ε (q (T w)) * t) kernel.symm
+
+private def keepCoordinates (s : Finset (Fin n)) :=
+  coordinateWeights (fun j => if j ∈ s then 1 else 0)
+
+private def rotateCoordinate (i : Fin n) (z : ℂ) :=
+  coordinateWeights (fun j => if j = i then z else 1)
+
+private lemma rotatedCoordinateLine {s : Finset (Fin n)} {i : Fin n} (outside : i ∉ s)
+    (x w : EuclideanSpace ℂ (Fin n)) (z : ℂ) :
+    line (x - keepCoordinates s w) (-keepCoordinates {i} w) z =
+      x - keepCoordinates (insert i s) (rotateCoordinate i z w) := by
+  ext j
+  by_cases same : j = i
+  · subst j
+    simp [line,keepCoordinates,rotateCoordinate,coordinateWeights_apply,outside,sub_eq_add_neg]
+  · simp [line,keepCoordinates,rotateCoordinate,coordinateWeights_apply,same]
+
+private lemma partialKernelMean_le {U : Set (EuclideanSpace ℂ (Fin n))}
+    {f : EuclideanSpace ℂ (Fin n) → EReal} (opened : IsOpen U) (h : p084_l03 U f)
+    {C ε : ℝ} (pos : 0 < C) (radius : 0 < ε)
+    {x : EuclideanSpace ℂ (Fin n)} (inside : x ∈ innerRegion U ε)
+    {s : Finset (Fin n)} {i : Fin n} (outside : i ∉ s) :
+    kernelMean volume f C ε (fun w => x - keepCoordinates s w) ≤
+      kernelMean volume f C ε (fun w => x - keepCoordinates (insert i s) w) := by
+  let a (w) := x - keepCoordinates s w
+  let b (w) := -keepCoordinates {i} w
+  have ca : Continuous a := continuous_const.sub (keepCoordinates s).continuous_of_finiteDimensional
+  have cb : Continuous b := (keepCoordinates {i}).continuous_of_finiteDimensional.neg
+  have discs (w) (hw : w ∈ closedBall 0 ε) : MapsTo (line (a w) (b w)) (closedBall 0 1) U := by
+    intro z hz
+    change line (x - keepCoordinates s w) (-keepCoordinates {i} w) z ∈ U
+    rw [rotatedCoordinateLine outside]
+    apply innerRegion_sub inside
+    rw [mem_closedBall_zero_iff]
+    unfold keepCoordinates rotateCoordinate
+    refine (coordinateWeights_bound (fun j => ?_) _).trans
+      ((coordinateWeights_bound (fun j => ?_) w).trans (mem_closedBall_zero_iff.mp hw))
+    · split <;> simp
+    · split
+      · exact mem_closedBall_zero_iff.mp hz
+      · simp
+  have estimate := kernelMeanSubmean volume opened h pos radius ca cb zero_lt_one discs
+  have centre : (fun w => line (a w) (b w) 0) = a := by funext w; simp [line]
+  rw [centre] at estimate
+  refine estimate.trans_eq (Real.circleAverage_const_on_circle ?_)
+  intro z hz
+  have norm : ‖z‖ = 1 := by simpa using hz
+  have unit (j : Fin n) : ‖if j = i then z else (1 : ℂ)‖ = 1 := by split <;> simp [norm]
+  refine Eq.trans ?_ (kernelMeanRotation unit _ _ _ _)
+  congr 1
+  funext w
+  exact rotatedCoordinateLine outside x w z
+
+theorem p087_l37 {U : Set (EuclideanSpace ℂ (Fin n))}
+    {f : EuclideanSpace ℂ (Fin n) → EReal} (opened : IsOpen U) (h : p084_l03 U f)
+    {C ε : ℝ} (pos : 0 < C) (radius : 0 < ε)
+    (mass : (∫ w : EuclideanSpace ℂ (Fin n), p086_l11 C ε w) = 1)
+    {x : EuclideanSpace ℂ (Fin n)} (inside : x ∈ innerRegion U ε) :
+    f x ≤ ↑(mollified volume f C ε x) := by
+  have finite := h.1 x (by
+    obtain ⟨r,larger,subset⟩ := inside
+    exact subset (mem_closedBall_self (radius.trans larger).le))
+  have cutoff : f x ≤ ↑(truncatedData f ε x) := by
+    unfold truncatedData
+    rw [EReal.coe_toReal
+      (sup_lt_iff.mpr ⟨finite.lt_top,(EReal.coe_ne_top _).lt_top⟩).ne
+      ((EReal.coe_ne_bot (-1 / ε)).bot_lt.trans_le le_sup_right).ne']
+    exact le_sup_left
+  refine cutoff.trans (EReal.coe_le_coe ?_)
+  have successive (s : Finset (Fin n)) : truncatedData f ε x ≤
+      kernelMean volume f C ε (fun w => x - keepCoordinates s w) := by
+    induction s using Finset.induction_on with
+    | empty =>
+      have empty (w : EuclideanSpace ℂ (Fin n)) : keepCoordinates ∅ w = 0 := by
+        ext j
+        simp [keepCoordinates,coordinateWeights_apply]
+      have supported : (∫ w in closedBall (0 : EuclideanSpace ℂ (Fin n)) ε, p086_l11 C ε w) =
+          ∫ w : EuclideanSpace ℂ (Fin n), p086_l11 C ε w := by
+        apply setIntegral_eq_integral_of_forall_compl_eq_zero
+        intro w outside
+        by_contra nonzero
+        apply outside
+        apply ball_subset_closedBall
+        rw [← (p086_l14 (G := EuclideanSpace ℂ (Fin n)) pos radius).2.2.1]
+        exact nonzero
+      unfold kernelMean
+      simp only [empty,sub_zero,integral_const_mul,supported,mass,mul_one,le_refl]
+    | @insert i s outside lower =>
+      exact lower.trans (partialKernelMean_le opened h pos radius inside outside)
+  have all (w : EuclideanSpace ℂ (Fin n)) : keepCoordinates Finset.univ w = w := by
+    ext j
+    simp [keepCoordinates,coordinateWeights_apply]
+  have result := successive Finset.univ
+  simp only [all] at result
+  exact result.trans_eq (kernelMeanTranslation volume h pos radius inside)
+abbrev MollificationMajorizes := @p087_l37
+
+end CoordinateMeans
 
 -- Shrinking support controls every sample even as the center moves.
 omit [InnerProductSpace ℂ G] [FiniteDimensional ℂ G] [MeasurableSpace G] [BorelSpace G] in
