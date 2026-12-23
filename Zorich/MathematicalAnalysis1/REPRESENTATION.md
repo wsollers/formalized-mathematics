@@ -647,6 +647,26 @@ Its inverse composed on the right of the original map leaves just
 slot j to change. The order parameter of `definition_8_6_3` includes
 ∞ as in §8.6.1.
 
+**Morse’s lemma.** For §8.6.5 (printed pp. 513–515, PDF 533:62–535:56),
+apply the radial identity first to the translated function and then
+to its differential. The resulting symmetric bilinear form B varies
+C¹ with the displacement. At the origin it is half the Hessian, since
+the second radial average carries the weight t. The printed equality
+without this factor remains open as `p534_l19`.
+
+Use the initial linear change of variables to diagonalize B(0), ordering
+the negative entries first. For the current form and pivot vector e, the
+row B(e, ·) divided by √|B(e, e)| gives (8.134) up to a sign. Subtract
+its signed square as in (8.135). The residual kills e and all previous
+pivot vectors. At zero all other rows are unchanged, hence the induction
+retains nonzero diagonal entries of the required signs. Throughout,
+write the coefficient functions in the original displacement variable.
+This keeps the successive substitutions composed in the forward
+direction. At zero each coordinate has differential equal to its
+normalized row. The rows have trivial common kernel, so one application
+of Theorem 1 in §8.6 inverts the composite. Translation back gives the
+stated neighborhoods and restores the critical value.
+
 **Charts and constraints.** `definition_8_7_1` uses an ambient chart onto
 the open unit cube cutting out a coordinate slice. Recentering a chart
 is affine. Graphs on closed parameter blocks need a boundary convention.

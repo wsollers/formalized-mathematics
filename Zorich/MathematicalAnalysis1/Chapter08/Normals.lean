@@ -4,7 +4,6 @@ import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Analysis.Calculus.LocalExtr.Rolle
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 
 namespace Zorich.MathematicalAnalysis1.Chapter08
 noncomputable section
@@ -119,36 +118,6 @@ def degenerateDistance (F : Point k → Point n) (p : Point n) (x : Point k) : P
 
 section Distance
 variable {F : Point k → Point n} {p : Point n} {x : Point k}
-
--- Relate the Cartesian matrix of §8.5 to the bilinear second derivative.
-theorem singularHessian_iff {d : Point k → ℝ} (smooth : ContDiffAt ℝ 2 d x) :
-    (p515_l51 d x).det = 0 ↔
-      ∃ v : Point k, v ≠ 0 ∧ ∀ w, fderiv ℝ (fderiv ℝ d) x v w = 0 := by
-  let H := fderiv ℝ (fderiv ℝ d) x
-  let M := p515_l51 d x
-  have entry (i j) : M i j = H (p447_l32 i) (p447_l32 j) := cartesianHessianEntry smooth i j
-  let read := EuclideanSpace.equiv (Fin k) ℝ
-  have row (v : Point k) (j) : Matrix.vecMul (read v) M j = H v (p447_l32 j) := by
-    calc
-      _ = ∑ i, v i * H (p447_l32 i) (p447_l32 j) := by
-        simp only [Matrix.vecMul, dotProduct, entry]
-        rfl
-      _ = H (∑ i, v i • p447_l32 i) (p447_l32 j) := by simp
-      _ = _ := by rw [p447_l39]
-  rw [← Matrix.exists_vecMul_eq_zero_iff]
-  constructor
-  · rintro ⟨u, nonzero, kernel⟩
-    obtain ⟨v, rfl⟩ := read.surjective u
-    refine ⟨v, fun zero => nonzero (by rw [zero, map_zero]), ?_⟩
-    intro w
-    have basis (j) : H v (p447_l32 j) = 0 := (row v j).symm.trans (congrFun kernel j)
-    change H v w = 0
-    rw [← p447_l39 w, map_sum]
-    simp only [map_smul, basis, smul_zero, Finset.sum_const_zero]
-  · rintro ⟨v, nonzero, kernel⟩
-    refine ⟨read v, fun zero => nonzero (read.injective (zero.trans read.map_zero.symm)), ?_⟩
-    funext j
-    exact (row v j).trans (kernel _)
 
 private theorem distanceFirst (smooth : DifferentiableAt ℝ F x)
     (regular : DifferentiableAt ℝ (chartDistance F p) x) (v : Point k) :

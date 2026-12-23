@@ -3,6 +3,9 @@ import Mathlib.LinearAlgebra.QuadraticForm.Signature
 import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 import Mathlib.Analysis.Calculus.DSlope
 import Mathlib.Analysis.Calculus.LHopital
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import Mathlib.Data.Fin.Tuple.Sort
+import Mathlib.Analysis.InnerProductSpace.Calculus
 
 namespace Zorich.MathematicalAnalysis1.Chapter08
 noncomputable section
@@ -209,6 +212,418 @@ theorem p535_l06 (a b t : ℝ) (h : a≠0) : a*t^2+2*t*b = (if 0<a then 1 else -
   rcases lt_or_gt_of_ne h with l|l
   · rw [if_neg (not_lt_of_ge l.le),abs_of_neg l]; field_simp; ring
   · rw [if_pos l,abs_of_pos l]; field_simp; ring
+
+section MorseCoordinates
+open MeasureTheory
+
+private abbrev MorseForm (m : ℕ) := Point m →L[ℝ] Point m →L[ℝ] ℝ
+
+private theorem alongRadii {P : Point m → Prop} (near : ∀ᶠ z in 𝓝 0, P z) :
+    ∀ᶠ z in 𝓝 (0 : Point m), ∀ t ∈ Icc (0 : ℝ) 1, P (t • z) := by
+  apply isCompact_Icc.eventually_forall_of_forall_eventually
+  intro t _
+  have continuous : ContinuousAt (fun q : Point m × ℝ => q.2 • q.1) (0, t) :=
+    continuousAt_snd.smul continuousAt_fst
+  exact continuous.eventually (by simpa using near)
+
+-- The radial identity of Hadamard's lemma also holds with values in the
+-- dual space. We use it a second time, now on the differential itself.
+private theorem radialIntegral {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [CompleteSpace E] {f : Point m → E} {a : Point m} (smooth : ContDiffAt ℝ 1 f a) :
+    ∀ᶠ z in 𝓝 (0 : Point m), f (a + z) - f a =
+      ∫ t in (0 : ℝ)..1, fderiv ℝ f (a + t • z) z := by
+  have near : ∀ᶠ z in 𝓝 (0 : Point m), ContDiffAt ℝ 1 f (a + z) :=
+    (show ContinuousAt (fun z => a + z) 0 from continuousAt_const.add continuousAt_id).eventually
+      (by simpa using smooth.eventually (by simp))
+  filter_upwards [alongRadii near] with z hz
+  have continuous : ContinuousOn (fun t : ℝ => fderiv ℝ f (a + t • z) z) (Icc 0 1) := by
+    intro t ht
+    have path : ContinuousAt (fun s : ℝ => a + s • z) t :=
+      continuousAt_const.add (continuousAt_id.smul continuousAt_const)
+    exact (((hz t ht).continuousAt_fderiv one_ne_zero).comp_of_eq path rfl |>.clm_apply
+      continuousAt_const).continuousWithinAt
+  have derivative (t) (ht : t ∈ uIcc (0 : ℝ) 1) :
+      HasDerivAt (fun s : ℝ => f (a + s • z)) (fderiv ℝ f (a + t • z) z) t := by
+    rw [uIcc_of_le zero_le_one] at ht
+    simpa using! ((hz t ht).differentiableAt one_ne_zero).hasFDerivAt.comp_hasDerivAt t
+      (((hasDerivAt_id' t).smul_const z).const_add a)
+  simpa using (integral_eq_sub_of_hasDerivAt derivative
+    (continuous.intervalIntegrable_of_Icc zero_le_one)).symm
+
+private theorem morseSmul {E V : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] {x : E} {f : E → ℝ} {g : E → V}
+    (scalar : ContDiffAt ℝ 1 f x) (vector : ContDiffAt ℝ 1 g x) :
+    ContDiffAt ℝ 1 (fun z => f z • g z) x := scalar.smul vector
+
+private theorem linearPostcomposition {E V : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] {x : E} {f : E → V}
+    (smooth : ContDiffAt ℝ 1 f x) (L : V → V) (bounded : IsBoundedLinearMap ℝ L) :
+    ContDiffAt ℝ 1 (fun z => L (f z)) x :=
+  bounded.contDiff.contDiffAt.comp x smooth
+
+private theorem averageLinear {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [CompleteSpace E] (v : E) : (∫ t in (0 : ℝ)..1, t • v) = (2 : ℝ)⁻¹ • v := by
+  rw [intervalIntegral.integral_smul_const (fun t : ℝ => t)]
+  norm_num [integral_id]
+
+set_option maxHeartbeats 600000 in
+private theorem morseCoefficients {f : Point m → ℝ} {a : Point m}
+    (smooth : ContDiffAt ℝ 3 f a) (critical : definition_8_6_4 f a) :
+    ∃ B : Point m → MorseForm m, ContDiffAt ℝ 1 B 0 ∧
+      (∀ z u v, B z u v = B z v u) ∧
+      (∀ v, (∀ w, B 0 v w = 0) → v = 0) ∧
+      ∀ᶠ z in 𝓝 0, f (a + z) - f a = B z z z := by
+  obtain ⟨twice, stationary, nonsingular⟩ := critical
+  let D := fderiv ℝ (fderiv ℝ f)
+  let innerAverage := fun z : Point m => ∫ s in (0 : ℝ)..1, D (a + s • z)
+  let H := fun z : Point m => ∫ t in (0 : ℝ)..1, t • innerAverage (t • z)
+  let B := fun z => (2 : ℝ)⁻¹ • (H z + (H z).flip)
+  have differential : ContDiffAt ℝ 2 (fderiv ℝ f) a := smooth.fderiv_right (by norm_num)
+  have twiceSmooth : ContDiffAt ℝ 1 D a := differential.fderiv_right (by norm_num)
+  have innerSmooth : ContDiffAt ℝ 1 innerAverage 0 := by
+    apply segmentAverageRegularity 1 (fun q : Point m × ℝ => D (a + q.2 • q.1))
+    intro t _
+    have atPoint : ContDiffAt ℝ 1 D (a + t • (0 : Point m)) := by simpa using twiceSmooth
+    exact atPoint.comp (0, t) (contDiffAt_const.add (contDiffAt_snd.smul contDiffAt_fst))
+  have outerSmooth : ContDiffAt ℝ 1 H 0 := by
+    apply segmentAverageRegularity 1 (fun q : Point m × ℝ => q.2 • innerAverage (q.2 • q.1))
+    intro t _
+    have atPoint : ContDiffAt ℝ 1 innerAverage (t • (0 : Point m)) := by simpa using innerSmooth
+    exact morseSmul contDiffAt_snd (atPoint.comp (0, t) (contDiffAt_snd.smul contDiffAt_fst))
+  have atZero (v w) : B 0 v w = (2 : ℝ)⁻¹ * D a v w := by
+    have half : H 0 = (2 : ℝ)⁻¹ • D a := by
+      have value : innerAverage 0 = D a := by simp [innerAverage]
+      simp only [H, smul_zero, value]
+      exact averageLinear (D a)
+    have symmetry : D a w v = D a v w := twice.isSymmSndFDerivAt (by simp) w v
+    simp [B, half, symmetry]
+    ring
+  refine ⟨B, ?_, ?_, ?_, ?_⟩
+  · have flipped : ContDiffAt ℝ 1 (fun z => (H z).flip) 0 := by
+      apply linearPostcomposition outerSmooth (fun L => L.flip)
+      refine ⟨⟨fun _ _ => rfl, fun _ _ => rfl⟩, 1, zero_lt_one, fun L => ?_⟩
+      simp
+    exact morseSmul (contDiffAt_const (c := (2 : ℝ)⁻¹)) (outerSmooth.add flipped)
+  · intro z u v
+    simp [B, add_comm]
+  · intro v zero
+    by_contra nonzero
+    apply nonsingular
+    apply (singularHessian_iff twice).mpr
+    refine ⟨v, nonzero, fun w => ?_⟩
+    have value := zero w
+    rw [atZero] at value
+    exact (mul_eq_zero.mp value).resolve_left (by norm_num)
+  · have innerIdentity : ∀ᶠ z in 𝓝 (0 : Point m), fderiv ℝ f (a + z) = innerAverage z z := by
+      have near : ∀ᶠ z in 𝓝 (0 : Point m), ContDiffAt ℝ 1 D (a + z) :=
+        (show ContinuousAt (fun z => a + z) 0 from continuousAt_const.add continuousAt_id).eventually
+          (by simpa using twiceSmooth.eventually (by simp))
+      filter_upwards [radialIntegral (f := fderiv ℝ f) (differential.of_le (by norm_num)), alongRadii near]
+        with z identity hz
+      have integrable := segmentIntegrable (F := fun y : Point m × ℝ => D (a + y.2 • y.1))
+          (point := z) (by
+        intro s hs
+        exact (hz s hs).continuousAt.comp_of_eq
+          (continuousAt_const.add (continuousAt_snd.smul continuousAt_fst)) rfl)
+      rw [stationary, sub_zero] at identity
+      unfold innerAverage
+      rw [ContinuousLinearMap.intervalIntegral_apply integrable]
+      exact identity
+    filter_upwards [radialIntegral (twice.of_le (by norm_num)), alongRadii innerIdentity,
+      alongRadii (innerSmooth.eventually (by simp))] with z identity along regular
+    have continuous : ContinuousOn (fun t : ℝ => t • innerAverage (t • z)) (Icc 0 1) := by
+      intro t ht
+      have path : ContinuousAt (fun s : ℝ => s • z) t := continuousAt_id.smul continuousAt_const
+      exact (continuousAt_id.smul ((regular t ht).continuousAt.comp_of_eq path rfl)).continuousWithinAt
+    have applied : ContinuousOn (fun t : ℝ => (t • innerAverage (t • z)) z) (Icc 0 1) :=
+      continuous.clm_apply continuousOn_const
+    have same : B z z z = H z z z := by simp [B]; ring
+    rw [identity, same]
+    unfold H
+    rw [ContinuousLinearMap.intervalIntegral_apply (continuous.intervalIntegrable_of_Icc zero_le_one),
+      ContinuousLinearMap.intervalIntegral_apply (applied.intervalIntegrable_of_Icc zero_le_one)]
+    apply intervalIntegral.integral_congr
+    intro t ht
+    rw [uIcc_of_le zero_le_one] at ht
+    dsimp only
+    rw [along t ht, map_smul]
+    rfl
+
+-- Choose the initial linear coordinates so the constant form is diagonal.
+-- Ordering these entries puts the negative squares first.
+private theorem morseBasis (B : MorseForm m) (symmetric : ∀ u v, B u v = B v u)
+    (regular : ∀ v, (∀ w, B v w = 0) → v = 0) :
+    ∃ (basis : Module.Basis (Fin m) ℝ (Point m)) (k : ℕ), k ≤ m ∧
+      (∀ i j, i ≠ j → B (basis i) (basis j) = 0) ∧
+      (∀ i, B (basis i) (basis i) ≠ 0) ∧
+      ∀ i, B (basis i) (basis i) < 0 ↔ i.val < k := by
+  letI : Invertible (2 : ℝ) := invertibleOfNonzero (by norm_num)
+  obtain ⟨original, orthogonal⟩ := LinearMap.BilinForm.exists_orthogonal_basis
+    (B := B.toBilinForm) ⟨fun u v => symmetric u v⟩
+  let index := finCongr (p447_l36 (m := m))
+  let diagonal := fun i : Fin m => B (original (index.symm i)) (original (index.symm i))
+  let order := Tuple.sort diagonal
+  let change := index.trans order.symm
+  let basis := original.reindex change
+  have value (i) : basis i = original (change.symm i) := by simp [basis]
+  have offDiagonal (i j) (different : i ≠ j) : B (basis i) (basis j) = 0 := by
+    rw [value, value]
+    exact orthogonal (change.symm.injective.ne different)
+  have nonzero (i) : B (basis i) (basis i) ≠ 0 := by
+    intro zero
+    apply basis.ne_zero i
+    apply regular
+    have annihilates : (B (basis i)).toLinearMap = 0 := by
+      apply basis.ext
+      intro j
+      by_cases same : i = j
+      · subst j
+        exact zero
+      exact offDiagonal i j same
+    exact fun w => DFunLike.congr_fun annihilates w
+  let d := fun i => B (basis i) (basis i)
+  have sorted : Monotone d := by
+    intro i j le
+    change B (basis i) (basis i) ≤ B (basis j) (basis j)
+    rw [value, value]
+    exact Tuple.monotone_sort diagonal le
+  let positive := Finset.univ.filter fun i => 0 ≤ d i
+  by_cases some : positive.Nonempty
+  · let first := positive.min' some
+    have nonnegative : 0 ≤ d first := (Finset.mem_filter.mp (positive.min'_mem some)).2
+    refine ⟨basis, first.val, first.isLt.le, offDiagonal, nonzero, fun i => ?_⟩
+    constructor
+    · intro negative
+      exact show i < first from lt_of_not_ge fun le =>
+        (not_lt_of_ge (nonnegative.trans (sorted le))) negative
+    · intro before
+      apply lt_of_not_ge
+      intro nonnegativeAtI
+      have le : first ≤ i := positive.min'_le i (Finset.mem_filter.mpr
+        ⟨Finset.mem_univ _, nonnegativeAtI⟩)
+      exact (not_lt_of_ge le) before
+  · refine ⟨basis, m, le_rfl, offDiagonal, nonzero, fun i => iff_of_true ?_ i.isLt⟩
+    exact lt_of_not_ge fun hi => some ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hi⟩⟩
+
+private def morseRemainder (B : Point m → MorseForm m) (e z : Point m) : MorseForm m :=
+  B z - (B z e e)⁻¹ • (B z e).smulRight (B z e)
+
+private def morseRow (B : Point m → MorseForm m) (e z : Point m) : Point m →L[ℝ] ℝ :=
+  (√|B z e e|)⁻¹ • B z e
+
+private theorem remainderValue (B : Point m → MorseForm m) (e z u v : Point m) :
+    morseRemainder B e z u v = B z u v - (B z e e)⁻¹ * (B z e u * B z e v) := rfl
+
+private theorem pivotSmooth {B : Point m → MorseForm m} {e : Point m}
+    (smooth : ContDiffAt ℝ 1 B 0) (pivot : B 0 e e ≠ 0) :
+    ContDiffAt ℝ 1 (morseRemainder B e) 0 ∧ ContDiffAt ℝ 1 (morseRow B e) 0 := by
+  have row := smooth.clm_apply (contDiffAt_const (c := e))
+  have diagonal := row.clm_apply (contDiffAt_const (c := e))
+  have root := (diagonal.abs pivot).sqrt (abs_ne_zero.mpr pivot)
+  have positive : √|B 0 e e| ≠ 0 := (Real.sqrt_pos.mpr (abs_pos.mpr pivot)).ne'
+  exact ⟨smooth.sub (morseSmul (diagonal.inv pivot) (row.smulRight row)),
+    morseSmul (root.inv positive) row⟩
+
+-- In (8.134) the numerator of the completed square is the whole pivot
+-- row applied to the displacement. Divide it by the square root of the
+-- absolute diagonal entry. Formula (8.135) leaves a symmetric residual.
+private theorem pivotIdentity (B : Point m → MorseForm m) (e z v : Point m)
+    (pivot : B z e e ≠ 0) :
+    B z v v = (if B z e e < 0 then -(morseRow B e z v)^2 else (morseRow B e z v)^2) +
+      morseRemainder B e z v v := by
+  have row : morseRow B e z v = (√|B z e e|)⁻¹ * B z e v := rfl
+  rw [remainderValue, row, mul_pow, inv_pow, Real.sq_sqrt (abs_nonneg _)]
+  rcases lt_or_gt_of_ne pivot with negative | positive
+  · rw [if_pos negative, abs_of_neg negative, inv_neg]
+    ring
+  · rw [if_neg positive.not_gt, abs_of_pos positive]
+    ring
+
+-- Keep the original displacement as the parameter of every coefficient.
+-- Each step removes one basis vector from the residual form. At the
+-- center the other rows are unchanged, so every later pivot is nonzero.
+set_option maxHeartbeats 600000 in
+private theorem completeMorseSquares (basis : Module.Basis (Fin m) ℝ (Point m)) (k : ℕ)
+    (active : Finset (Fin m)) (B : Point m → MorseForm m)
+    (smooth : ContDiffAt ℝ 1 B 0)
+    (symmetric : ∀ z u v, B z u v = B z v u)
+    (gone : ∀ᶠ z in 𝓝 0, ∀ i ∉ active, ∀ v, B z (basis i) v = 0)
+    (diagonal : ∀ i ∈ active, ∀ j, i ≠ j → B 0 (basis i) (basis j) = 0)
+    (nonzero : ∀ i ∈ active, B 0 (basis i) (basis i) ≠ 0)
+    (sign : ∀ i ∈ active, B 0 (basis i) (basis i) < 0 ↔ i.val < k) :
+    ∃ rows : Fin m → Point m → Point m →L[ℝ] ℝ,
+      (∀ i ∈ active, ContDiffAt ℝ 1 (rows i) 0 ∧
+        ∀ v, rows i 0 v = 0 ↔ B 0 (basis i) v = 0) ∧
+      ∀ᶠ z in 𝓝 0, ∀ v, B z v v =
+        ∑ i ∈ active, if i.val < k then -(rows i z v)^2 else (rows i z v)^2 := by
+  induction active using Finset.induction_on generalizing B with
+  | empty =>
+    refine ⟨0, by simp, ?_⟩
+    filter_upwards [gone] with z hz
+    intro v
+    rw [Finset.sum_empty]
+    have zero : (B z v).toLinearMap = 0 := by
+      apply basis.ext
+      intro i
+      exact (symmetric z v (basis i)).trans (hz i (Finset.notMem_empty _) v)
+    exact DFunLike.congr_fun zero v
+  | @insert j active fresh ih =>
+    let e := basis j
+    let R := morseRemainder B e
+    have pivot : B 0 e e ≠ 0 := nonzero j (Finset.mem_insert_self _ _)
+    have pivotSign : B 0 e e < 0 ↔ j.val < k := sign j (Finset.mem_insert_self _ _)
+    have nearby : ∀ᶠ z in 𝓝 0, B z e e ≠ 0 ∧ (B z e e < 0 ↔ j.val < k) := by
+      have continuous : ContinuousAt (fun z => B z e e) 0 :=
+        (smooth.continuousAt.clm_apply continuousAt_const).clm_apply continuousAt_const
+      rcases lt_or_gt_of_ne pivot with negative | positive
+      · filter_upwards [continuous.eventually (gt_mem_nhds negative)] with z hz
+        exact ⟨ne_of_lt hz, iff_of_true hz (pivotSign.mp negative)⟩
+      · filter_upwards [continuous.eventually (lt_mem_nhds positive)] with z hz
+        exact ⟨ne_of_gt hz, iff_of_false (not_lt_of_ge (le_of_lt hz))
+          (mt pivotSign.mpr positive.not_gt)⟩
+    have residualSymmetry (z u v) : R z u v = R z v u := by
+      rw [remainderValue, remainderValue, symmetric z u v, mul_comm (B z e u)]
+    have residualGone : ∀ᶠ z in 𝓝 0, ∀ i ∉ active, ∀ v, R z (basis i) v = 0 := by
+      filter_upwards [gone, nearby] with z vanished hz
+      intro i hi v
+      rw [remainderValue]
+      by_cases equal : i = j
+      · subst i
+        change B z e v - (B z e e)⁻¹ * (B z e e * B z e v) = 0
+        rw [← mul_assoc, inv_mul_cancel₀ hz.1, one_mul, sub_self]
+      have missing := vanished i (by simp [equal, hi])
+      rw [missing, symmetric z e (basis i), missing, zero_mul, mul_zero, sub_zero]
+    have distinct (i) (hi : i ∈ active) : i ≠ j := fun equal => fresh (equal ▸ hi)
+    have unchanged (i) (hi : i ∈ active) (v) : R 0 (basis i) v = B 0 (basis i) v := by
+      have zero : B 0 e (basis i) = 0 :=
+        diagonal j (Finset.mem_insert_self _ _) i (distinct i hi).symm
+      rw [remainderValue, zero, zero_mul, mul_zero, sub_zero]
+    obtain ⟨residualSmooth, rowSmooth⟩ := pivotSmooth smooth pivot
+    obtain ⟨rows, regular, sum⟩ := ih R residualSmooth residualSymmetry residualGone
+      (fun i hi l h => (unchanged i hi _).trans (diagonal i (Finset.mem_insert_of_mem hi) l h))
+      (fun i hi => by rw [unchanged i hi]; exact nonzero i (Finset.mem_insert_of_mem hi))
+      (fun i hi => by rw [unchanged i hi]; exact sign i (Finset.mem_insert_of_mem hi))
+    let allRows := fun i => if i = j then morseRow B e else rows i
+    have oldRow (i) (hi : i ∈ active) : allRows i = rows i := if_neg (distinct i hi)
+    have newRow : allRows j = morseRow B e := if_pos rfl
+    refine ⟨allRows, ?_, ?_⟩
+    · intro i hi
+      rcases Finset.mem_insert.mp hi with rfl | old
+      · rw [newRow]
+        refine ⟨rowSmooth, fun v => ?_⟩
+        change (√|B 0 e e|)⁻¹ * B 0 e v = 0 ↔ B 0 e v = 0
+        exact mul_eq_zero_iff_left (inv_ne_zero (Real.sqrt_pos.mpr (abs_pos.mpr pivot)).ne')
+      · rw [oldRow i old]
+        exact ⟨(regular i old).1, fun v => (regular i old).2 v |>.trans
+          (by rw [unchanged i old])⟩
+    · filter_upwards [nearby, sum] with z hz representation
+      intro v
+      rw [Finset.sum_insert fresh, newRow, pivotIdentity B e z v hz.1, if_congr hz.2 rfl rfl,
+        show morseRemainder B e z v v = _ from representation v]
+      congr 1
+      apply Finset.sum_congr rfl
+      intro i hi
+      rw [oldRow i hi]
+
+-- The differential of each new coordinate at the origin is just its
+-- row there. Terms from differentiating the coefficients multiply zero.
+private theorem morseChart {B : Point m → MorseForm m}
+    (smooth : ContDiffAt ℝ 1 B 0)
+    (symmetric : ∀ z u v, B z u v = B z v u)
+    (regular : ∀ v, (∀ w, B 0 v w = 0) → v = 0) :
+    ∃ (k : ℕ) (chart : Point m → Point m), k ≤ m ∧ chart 0 = 0 ∧
+      ContDiffAt ℝ 1 chart 0 ∧ (fderiv ℝ chart 0).IsInvertible ∧
+      ∀ᶠ z in 𝓝 0, B z z z = p532_l40 k (chart z) := by
+  obtain ⟨basis, k, bound, diagonal, nonzero, sign⟩ := morseBasis (B 0) (symmetric 0) regular
+  obtain ⟨rows, rowData, sum⟩ := completeMorseSquares basis k Finset.univ B smooth symmetric
+    (by simp) (fun i _ => diagonal i) (fun i _ => nonzero i) (fun i _ => sign i)
+  have data (i) := rowData i (Finset.mem_univ _)
+  let chart := fun z => (EuclideanSpace.equiv (Fin m) ℝ).symm (fun i => rows i z z)
+  have centered : chart 0 = 0 := by
+    ext i
+    exact map_zero (rows i 0)
+  have chartSmooth : ContDiffAt ℝ 1 chart 0 :=
+    contDiffAt_euclidean.mpr fun i => (data i).1.clm_apply contDiffAt_id
+  refine ⟨k, chart, bound, centered, chartSmooth, ?_, ?_⟩
+  · let A := fderiv ℝ chart 0
+    have component (i : Fin m) (v : Point m) : A v i = rows i 0 v := by
+      let P : Point m →L[ℝ] ℝ := EuclideanSpace.proj i
+      have projected := P.hasFDerivAt.comp 0 (chartSmooth.differentiableAt one_ne_zero).hasFDerivAt
+      have applied := ((data i).1.differentiableAt one_ne_zero).hasFDerivAt.clm_apply
+        (hasFDerivAt_id (𝕜 := ℝ) (0 : Point m))
+      simpa [P, A] using DFunLike.congr_fun (projected.unique applied) v
+    have kernel (v) (zero : A v = 0) : v = 0 := by
+      apply regular
+      have vanishes : (B 0 v).toLinearMap = 0 := by
+        apply basis.ext
+        intro i
+        change B 0 v (basis i) = 0
+        rw [symmetric, ← (data i).2 v, ← component, zero]
+        rfl
+      exact fun w => DFunLike.congr_fun vanishes w
+    have injective : Function.Injective A := by
+      intro u v same
+      exact sub_eq_zero.mp (kernel (u - v) (by rw [map_sub, same, sub_self]))
+    have bijective : Function.Bijective A :=
+      ⟨injective, (LinearMap.injective_iff_surjective (f := A.toLinearMap)).mp injective⟩
+    exact ⟨(LinearEquiv.ofBijective A.toLinearMap bijective).toContinuousLinearEquiv, rfl⟩
+  · filter_upwards [sum] with z representation
+    exact representation z
+
+end MorseCoordinates
+
+-- 533:62–535:56 Morse's lemma. Use the signed coordinates on the
+-- translated neighborhood, invert them, then restore the base point.
+theorem p533_l62 {G : Set (Point m)} {f : Point m → ℝ} {a : Point m}
+    (openG : IsOpen G) (member : a ∈ G) (smooth : ContDiffOn ℝ 3 f G)
+    (critical : definition_8_6_4 f a) :
+    ∃ (k : ℕ) (V U : Set (Point m)) (g back : Point m → Point m),
+      k ≤ m ∧ 0 ∈ V ∧ a ∈ U ∧ U ⊆ G ∧ definition_8_6_1 1 V U g back ∧
+      g 0 = a ∧ ∀ y ∈ V, f (g y) = f a + p532_l40 k y := by
+  obtain ⟨B, coefficientSmooth, symmetric, regular, expansion⟩ :=
+    morseCoefficients (smooth.contDiffAt (openG.mem_nhds member)) critical
+  obtain ⟨k, chart, bound, centered, chartSmooth, invertible, squares⟩ :=
+    morseChart coefficientSmooth symmetric regular
+  let region := {z | a + z ∈ G ∧ f (a + z) = f a + p532_l40 k (chart z)}
+  have nearby : region ∈ 𝓝 (0 : Point m) := by
+    have translate : ContinuousAt (fun z => a + z) 0 := continuousAt_const.add continuousAt_id
+    have inside : ∀ᶠ z in 𝓝 (0 : Point m), a + z ∈ G :=
+      translate.eventually (openG.mem_nhds (by simpa using member))
+    filter_upwards [inside, expansion, squares] with z hz expand square
+    exact ⟨hz, by rw [← square, ← expand, add_sub_cancel]⟩
+  obtain ⟨W, V, inverse, zero, image, subset, equivalence, _⟩ :=
+    theorem_8_6_1 nearby chartSmooth one_ne_zero invertible
+  obtain ⟨openW, openV, intoV, intoW, left, right, forwardSmooth, inverseSmooth⟩ := equivalence
+  let U := {x | x - a ∈ W}
+  let g := fun y => a + inverse y
+  let back := fun x => chart (x - a)
+  have openU : IsOpen U := openW.preimage (continuous_id.sub continuous_const)
+  have base : a ∈ U := by simpa [U] using zero
+  have within : U ⊆ G := by
+    intro x hx
+    simpa using (subset (show x - a ∈ W from hx)).1
+  have translateBack (y) : g y - a = inverse y := add_sub_cancel_left _ _
+  refine ⟨k, V, U, g, back, bound, centered ▸ image, base, within, ?_, ?_, ?_⟩
+  · refine ⟨openV, openU, ?_, ?_, ?_, ?_, contDiffOn_const.add inverseSmooth, ?_⟩
+    · intro y hy
+      change g y - a ∈ W
+      rw [translateBack]
+      exact intoW hy
+    · exact fun _ hx => intoV hx
+    · intro y hy
+      change chart (g y - a) = y
+      rw [translateBack, right hy]
+    · intro x hx
+      change a + inverse (chart (x - a)) = x
+      rw [left hx, add_sub_cancel]
+    · exact forwardSmooth.comp (contDiffOn_id.sub contDiffOn_const) (fun _ hx => hx)
+  · have inverseZero := left zero
+    rw [centered] at inverseZero
+    exact congrArg (a + ·) inverseZero |>.trans (add_zero a)
+  · intro y hy
+    have value := (subset (intoW hy)).2
+    rw [right hy] at value
+    exact value
 
 -- 535:59-60 The change of variables is (8.117); the cited (8.118) is its determinant.
 theorem exercise_8_6_1 (radius : ℝ) (angles : Fin m → ℝ) :
@@ -619,6 +1034,7 @@ abbrev SquareHessianMismatch := @p534_l19_obstruction
 abbrev HalfHessian := @p534_l19_corrected
 abbrev HessianCongruence := @p534_l24
 abbrev MorsePivot := @p534_l60
+abbrev MorseLemma := @p533_l62
 abbrev CompletePivotSquare := @p535_l06
 abbrev PolarDeterminantExercise := @exercise_8_6_1
 abbrev LevelCoordinate := @exercise_8_6_2_a
