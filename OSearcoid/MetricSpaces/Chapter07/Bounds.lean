@@ -13,7 +13,7 @@ variable {X : Type*} [MetricSpace X] {S T : Set X}
 theorem theorem_7_1_1_i : IsBounded S ↔ Diameter S < ⊤ := by
   rcases S.eq_empty_or_nonempty with rfl | inhabited
   · simp [example_2_1_2_empty]
-  rw [diameter_nonempty inhabited, lt_top_iff_ne_top, isBounded_iff_ediam_ne_top,
+  simp only [diameter_nonempty inhabited, lt_top_iff_ne_top, isBounded_iff_ediam_ne_top,
     Ne, EReal.coe_ennreal_eq_top_iff]
 abbrev BoundedExactlyWhenExtendedDiameterIsBelowInfinity := @theorem_7_1_1_i
 
@@ -34,8 +34,10 @@ theorem definition_7_1_2 :
     IsBounded S ↔ IsEmpty X ∨ ∃ center : X, ∃ radius > 0, S ⊆ ball center radius := by
   cases isEmpty_or_nonempty X with
   | inl empty => exact iff_of_true (by simp [Set.eq_empty_of_isEmpty S]) (.inl empty)
-  | inr present => exact theorem_7_1_1_iii.trans
-      ⟨Or.inr, fun alternative => alternative.resolve_left not_isEmpty_of_nonempty⟩
+  | inr present =>
+    letI := present
+    exact (theorem_7_1_1_iii (S := S)).trans
+      ⟨Or.inr, fun alternative => alternative.resolve_left (not_isEmpty_iff.mpr present)⟩
 abbrev BoundedSubsetIncludingEmptyCarrier := @definition_7_1_2
 
 abbrev definition_7_1_2_space (X : Type*) [MetricSpace X] := IsBounded (univ : Set X)
