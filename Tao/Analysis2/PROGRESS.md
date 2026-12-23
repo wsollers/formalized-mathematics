@@ -9,7 +9,8 @@
 | 1 | §1.5, PDF 33–37, including all 15 exercises | 46 | 0 | 0 |
 | 2 | §2.1, PDF 38 through PDF 40 line 27, including all seven exercises | 23 | 0 | 0 |
 | 2 | §2.2, PDF 40 line 28 through PDF 42 line 7, Exercises 2.2.1–4 | 14 | 0 | 2 |
-| **Total** | **231 records** | **229** | **0** | **2** |
+| 2 | §2.2, PDF 42 lines 8–46, Exercises 2.2.5–8 | 10 | 0 | 0 |
+| **Total** | **241 records** | **239** | **0** | **2** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
@@ -17,5 +18,5 @@ The [issue ledger](coverage/issues.json) describes source defects and exclusions
 reviewed material. All 44 exercises of Chapter 1 are included. The two open
 records concern the scope of Corollary 2.2.3(a) on PDF 41. Both literal
 global readings are refuted and the corresponding pointwise results
-are proved. The next item is Exercise 2.2.5 on PDF 42. Chapters 3–8
+are proved. The next item is Exercise 2.2.9 on PDF 42. Chapters 3–8
 have only been mapped by page.

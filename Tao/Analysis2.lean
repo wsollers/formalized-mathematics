@@ -6,3 +6,5 @@ import Tao.Analysis2.Chapter01.ShortestPaths
 import Tao.Analysis2.Chapter01.CompactProduct
 import Tao.Analysis2.Chapter02.Restrictions
 import Tao.Analysis2.Chapter02.Arithmetic
+import Tao.Analysis2.Chapter02.Polynomials
+import Tao.Analysis2.Chapter02.ProductMetric

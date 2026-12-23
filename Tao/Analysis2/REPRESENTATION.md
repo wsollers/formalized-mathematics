@@ -219,3 +219,16 @@ of the second coordinate without changing the Euclidean metric.
 taking x₀ = 0, f the indicator of {1}, and g identically 1. The pointwise
 statements, including the corrected quotient, are proved separately.
 In (b), x₀ is free. Applying (a) to each x₀ proves the global claims.
+
+## §2.2 Polynomials and products
+
+In Exercise 2.2.5 the coefficient array uses Fin (n+1) and Fin (m+1)
+to include both endpoints of each index range. The proof derives finite
+sum and monomial continuity from the coordinate and arithmetic results.
+In Exercise 2.2.6, `Fin.append` gives the two consecutive coordinate
+blocks. The reverse implication holds by recovering each block of
+coordinates. Exercise 2.2.7 uses this observation in the induction step
+from k factors to k+1. The coefficients have domain the finite set of
+exponent vectors, and the two sample polynomials have explicit witnesses.
+Exercise 2.2.8 proves the metric laws and both continuity equivalences
+with the sum distance, independently of the registered product metric.
