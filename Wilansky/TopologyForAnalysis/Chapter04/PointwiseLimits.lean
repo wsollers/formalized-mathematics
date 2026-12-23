@@ -79,10 +79,11 @@ theorem problem_4_2_205 {f : X → ℝ} (pointwise : BaireOne f) {F : Set ℝ} (
       have small := distance.eventually (eventually_lt_nhds
         (show Metric.infDist (f x) F < 1 / ((k : ℝ)+1) by
           rw [Metric.infDist_zero_of_mem member]; positivity))
-      exact ((eventually_ge_atTop start).and small).exists
+      obtain ⟨n,late,near⟩ := ((eventually_ge_atTop start).and small).exists
+      exact ⟨n,late,near⟩
     · intro often
       by_contra outside
-      have positive := (Metric.infDist_pos_iff_notMem_closure inhabited).2
+      have positive := (Metric.infDist_pos_iff_notMem_closure inhabited).mp
         (show f x ∉ closure F by rwa [closed.closure_eq])
       obtain ⟨k,small⟩ := exists_nat_one_div_lt positive
       obtain ⟨start,tail⟩ := eventually_atTop.1 (distance.eventually (eventually_gt_nhds small))
@@ -111,7 +112,7 @@ theorem problem_4_2_208_b :
   haveI : T1Space ℕ := p067_l08 ℕ
   refine ⟨fun n => n,fun F _ => ?_,fun pointwise => ?_⟩
   · let S := ((↑) : ℕ → ℝ) ⁻¹' F
-    have equal : S = ⋂ n : Sᶜ, ({n.val}ᶜ : Set ℕ) := by
+    have equal : S = ⋂ n : ↥(Sᶜ), ({n.val}ᶜ : Set ℕ) := by
       ext x
       rw [mem_iInter]
       exact ⟨fun member n same => n.property ((mem_singleton_iff.1 same) ▸ member),
