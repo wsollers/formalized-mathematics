@@ -388,6 +388,17 @@ The tests after Definition 3 (`p267_l07`, printed p. 246, PDF 267:7–15)
 use weak signs for that same weak definition. Necessity needs the second
 derivative only at the join. Sufficiency assumes twice differentiability
 on a neighborhood, but imposes no sign at the join.
+For §5.4 Exercise 8(b) (printed p. 261, PDF 282:42–51), the finite
+domain accompanies each transform. On [0,1], raising the value of the
+zero function at zero to one leaves its transform equal to max(0,t)
+for all real t by approach from the right. The second transform is
+zero at zero. The supplied correction recovers the original function
+on its own interval under lower semicontinuity there. At an interior
+point, the right derivative lies above every left secant slope and
+below every right secant slope. Its line of support attains the second
+supremum. At an included endpoint, a strict gap would persist along
+a segment towards an interior point by convexity of the second
+transform and lower semicontinuity of the first function.
 In Exercise 5.4.1 weights sum to one, order zero is geometric, and a zero
 entry gives the limiting zero extension for negative orders. The two
 same-sign order comparisons meet at the geometric limit. Equality of all

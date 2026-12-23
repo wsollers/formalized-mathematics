@@ -27,11 +27,11 @@ and links from the two semester review lists.
 | §5.1 Differentiability | 192–211 | 63 | 2 | 2 | 67 |
 | §5.2 Differentiation rules | 211–232 | 85 | 18 | 3 | 106 |
 | §5.3 Main theorems | 232–255 | 97 | 5 | 5 | 107 |
-| §5.4 Study of functions | 255–284 | 111 | 20 | 16 | 147 |
+| §5.4 Study of functions | 255–284 | 114 | 20 | 16 | 150 |
 | §5.5 Complex numbers and elementary functions | 284–308 | 115 | 19 | 6 | 140 |
 | §5.6 Natural science applications | 308–326 | 71 | 0 | 6 | 77 |
 | §5.7 Primitives | 327–350 | 128 | 10 | 19 | 157 |
-| Chapter 5 | 192–350 | 670 | 74 | 57 | 801 |
+| Chapter 5 | 192–350 | 673 | 74 | 57 | 804 |
 | §6.1 Tagged sums and integrability | 351–369 | 85 | 1 | 2 | 88 |
 | §6.2 Linearity, additivity and monotonicity | 369–380 | 41 | 0 | 4 | 45 |
 | §6.3 The integral and the derivative | 380–395 | 70 | 1 | 6 | 77 |
@@ -96,7 +96,7 @@ and links from the two semester review lists.
 | §§F.3.5–6 Continuous and higher derivatives | 613–614 | 6 | 0 | 0 | 6 |
 | Problems 4–6 | 614 | 13 | 0 | 0 | 13 |
 | Appendix F | 606–614 | 72 | 1 | 6 | 79 |
-| Cumulative | 22–614 | 3,339 | 216 | 251 | 3,806 |
+| Cumulative | 22–614 | 3,342 | 216 | 251 | 3,809 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -163,8 +163,8 @@ with a separate obstruction and correction:
 **Chapter 5.** Reviewed rendered pages and numbered text through PDF 350:33.
 The inventory includes Figs. 5.1–34, Tables 5.1–4 and all parts of the
 5, 7, 15, 9, 8, 7 and 12 exercises in the seven sections, respectively.
-Of 57 open items, 42 have linked obstructions, 38 of those also have
-separate corrections. The other 15 record proof, interpretation or model
+Of 57 open items, 43 have linked obstructions, 39 of those also have
+separate corrections. The other 14 record proof, interpretation or model
 gaps. A linked obstruction need not settle every clause of the problem.
 
 - §§5.1–2: mirror normalization, exponential base-point notation and two
@@ -264,6 +264,11 @@ gaps. A linked obstruction need not settle every clause of the problem.
   Full sign and curvature charts and loss of contact remain incomplete.
   The constant-vector obstruction to strict
   increase of power means is separate from the nonconstant result.
+  For the Legendre transform in Exercise 8(b) (`exercise_5_4_8_b`,
+  printed p. 261) the supplied proof finds a supporting slope on any
+  nonempty interval. A raised endpoint leaves the dual continuous
+  while changing the original function. The corrected theorem assumes
+  lower semicontinuity of the original and recovers it at every point.
 - §5.5: Theorem 1 (`p299_l08`, printed pp. 278–279) now includes the
   termwise formula at every order. The proof follows the finite geometric
   sum argument: on each smaller closed disk a single summable majorant
@@ -594,14 +599,14 @@ exposition and review links within PDF 22–614, including 27 in F. The
 other four identify the front matter (1–21), references (615–618),
 subject index (619–628) and name index (629–630).
 
-Of the 251 open originals, 217 have both a linked obstruction and a
+Of the 251 open originals, 218 have both a linked obstruction and a
 correction. Five have an obstruction only (`p267_l04`, `exercise_5_7_1_a`,
 `exercise_5_7_4_b`, `exercise_5_7_5_j`, `exercise_8_6_4_e`); one has a
 correction only (`example_8_7_8`). These links do not establish every
 clause of the originals, especially the remaining integration constructions.
 
-The other 28 records concern proofs, missing model assumptions or
-interpretations. Chapters 1, 2, 3, 5, 6 and 8 contribute 1, 6, 2, 15, 2
+The other 27 records concern proofs, missing model assumptions or
+interpretations. Chapters 1, 2, 3, 5, 6 and 8 contribute 1, 6, 2, 14, 2
 and 2 respectively. The rank theorem now covers deficient
 constant rank, including zero, and gives the functional dependence
 corollary for every positive finite order of smoothness.

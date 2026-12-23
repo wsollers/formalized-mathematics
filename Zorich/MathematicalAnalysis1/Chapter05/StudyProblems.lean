@@ -1,5 +1,6 @@
 import Zorich.MathematicalAnalysis1.Chapter05.Sketches
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import Mathlib.Topology.Semicontinuity.Basic
 
 namespace Zorich.MathematicalAnalysis1.Chapter05
 noncomputable section
@@ -648,7 +649,6 @@ theorem exercise_5_4_8_a {I : Set ℝ} (hI : I.Nonempty) (f : ℝ → ℝ) :
   exact ⟨fun _ hx _ hy _ _ hr hs e => ⟨_,aux hx hy hr hs e⟩,
     fun _ hx _ hy _ _ hr hs e => csSup_le (hI.image _) (aux hx hy hr hs e)⟩
 
--- 282:42-51 open exercise exercise_5_4_8_b | Biconjugacy needs endpoint lower semicontinuity. Dual continuity alone does not rule out a raised endpoint; prove the supported-point version instead.
 -- 282:55-58 open exercise exercise_5_4_8_d | Not every finite dual argument is an attained slope: exp at t=0. Use the supporting line formula only for attained slopes.
 -- 282:55-58 counterexample UnattainedDualSlope | At zero the exponential conjugate is finite but no derivative is zero.
 theorem exercise_5_4_8_d_obstruction :
@@ -664,6 +664,149 @@ theorem exercise_5_4_8_d_corrected {I : Set ℝ} (hx : x ∈ I)
     refine ⟨mem_image_of_mem _ hx,?_⟩
     rintro _ ⟨y,hy,rfl⟩; linarith [h y hy]
   exact ⟨u.bddAbove,u.csSup_eq⟩
+
+-- 282:42-51 The printed involution fails at a raised endpoint.
+-- On [0,1] the values away from zero already give the entire transform.
+theorem exercise_5_4_8_b_obstruction :
+    let I := Icc (0 : ℝ) 1
+    let F := fun x : ℝ => if x = 0 then (1 : ℝ) else 0
+    let D := exercise_5_4_8 I F
+    let B := exercise_5_4_8 D.1 D.2
+    ConvexOn ℝ I F ∧ D.1 = univ ∧ ContinuousOn D.2 D.1 ∧
+      0 ∈ I ∧ 0 ∈ B.1 ∧ B.2 0 = 0 ∧ B.2 0 ≠ F 0 := by
+  intro I F D B
+  have nonneg (x) : 0 ≤ F x := by unfold F; split <;> norm_num
+  have convex : ConvexOn ℝ I F := by
+    refine ⟨convex_Icc _ _, ?_⟩
+    intro x hx y hy a b ha hb sum
+    simp only [smul_eq_mul]
+    by_cases zero : a * x + b * y = 0
+    · have left : a * F x = a := by
+        rcases mul_eq_zero.mp (show a * x = 0 by
+          linarith [mul_nonneg ha hx.1, mul_nonneg hb hy.1]) with rfl | rfl <;> simp [F]
+      have right : b * F y = b := by
+        rcases mul_eq_zero.mp (show b * y = 0 by
+          linarith [mul_nonneg ha hx.1, mul_nonneg hb hy.1]) with rfl | rfl <;> simp [F]
+      simp [left, right, zero, sum, show F 0 = 1 by simp [F]]
+    · rw [show F (a * x + b * y) = 0 by simp [F, zero]]
+      exact add_nonneg (mul_nonneg ha (nonneg x)) (mul_nonneg hb (nonneg y))
+  have upper (t) : max 0 t ∈ upperBounds ((fun x => t * x - F x) '' I) := by
+    rintro _ ⟨x, hx, rfl⟩
+    exact (sub_le_self _ (nonneg x)).trans
+      ((mul_le_mul_of_nonneg_right (le_max_right _ _) hx.1).trans
+        (mul_le_of_le_one_right (le_max_left _ _) hx.2))
+  have finite (t) : t ∈ D.1 := ⟨_, upper t⟩
+  have value (t) : D.2 t = max 0 t := by
+    have one : (1 : ℝ) ∈ I := ⟨zero_le_one, le_rfl⟩
+    refine le_antisymm (csSup_le ((Set.nonempty_of_mem one).image _) (upper t)) (max_le ?_ ?_)
+    · have limit : Tendsto (fun x => t * x) (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+        have continuous : Continuous (fun x => t * x) := continuous_const.mul continuous_id
+        simpa using (continuous.tendsto 0).mono_left
+          (nhdsWithin_le_nhds : 𝓝[>] (0 : ℝ) ≤ 𝓝 0)
+      apply le_of_tendsto limit
+      filter_upwards [self_mem_nhdsWithin, eventually_nhdsWithin_of_eventually_nhds
+        (gt_mem_nhds (zero_lt_one : (0 : ℝ) < 1))] with x hx below
+      have positive : 0 < x := hx
+      have member : x ∈ I := ⟨positive.le, le_of_lt below⟩
+      have bound : t * x - F x ≤ D.2 t := le_csSup (finite t) (mem_image_of_mem _ member)
+      simpa [F, positive.ne'] using bound
+    · have bound : t * 1 - F 1 ≤ D.2 t := le_csSup (finite t) (mem_image_of_mem _ one)
+      simpa [F] using bound
+  have greatest : IsGreatest ((fun t => 0 * t - D.2 t) '' D.1) 0 := by
+    refine ⟨⟨0, finite 0, by simp [value]⟩, ?_⟩
+    rintro _ ⟨t, _, rfl⟩
+    simp [value]
+  have zero : B.2 0 = 0 := greatest.csSup_eq
+  exact ⟨convex, Set.eq_univ_of_forall finite,
+    (continuous_const.max continuous_id).continuousOn.congr (fun t _ => value t),
+    ⟨le_rfl, zero_le_one⟩, greatest.bddAbove, zero, by simp [F, zero]⟩
+
+-- The first assertion of (b) holds on every nonempty interval.
+-- A slope between the one-sided derivatives supports the graph.
+private theorem interiorSupport {I : Set ℝ} (convex : ConvexOn ℝ I f)
+    (inside : x ∈ interior I) : ∃ p : ℝ, ∀ y ∈ I, f x + p * (y - x) ≤ f y := by
+  refine ⟨derivWithin f (Ioi x) x, fun y member => ?_⟩
+  rcases lt_trichotomy x y with right | equal | left
+  · have bound := convex.rightDeriv_le_slope_of_mem_interior inside member right
+    rw [slope_def_field, le_div_iff₀ (sub_pos.mpr right)] at bound
+    linarith
+  · simp [equal]
+  · have bound := (convex.slope_le_leftDeriv_of_mem_interior member inside left).trans
+      (convex.leftDeriv_le_rightDeriv_of_mem_interior inside)
+    rw [slope_def_field, div_le_iff₀ (sub_pos.mpr left)] at bound
+    linarith
+
+theorem exercise_5_4_8_b_domain {I : Set ℝ} (inhabited : I.Nonempty)
+    (convex : ConvexOn ℝ I f) : (exercise_5_4_8 I f).1.Nonempty := by
+  by_cases multiple : I.Nontrivial
+  · obtain ⟨x, inside⟩ := convex.1.nontrivial_iff_nonempty_interior.mp multiple
+    obtain ⟨p, support⟩ := interiorSupport convex inside
+    exact ⟨p, (exercise_5_4_8_d_corrected (interior_subset inside) support).1⟩
+  obtain ⟨x, member⟩ := inhabited
+  refine ⟨0, (exercise_5_4_8_d_corrected (f := f) (p := 0) member ?_).1⟩
+  intro y hy
+  have equal : x = y := Classical.byContradiction fun h => multiple (Set.nontrivial_of_mem_mem_ne member hy h)
+  simp [equal]
+
+-- 282:42-51 At an interior point the supporting slope attains the
+-- second supremum. At an endpoint approach along a segment and use
+-- lower semicontinuity of the original function.
+theorem exercise_5_4_8_b_corrected {I : Set ℝ} (convex : ConvexOn ℝ I f)
+    (closed : LowerSemicontinuousOn f I) :
+    let D := exercise_5_4_8 I f
+    let B := exercise_5_4_8 D.1 D.2
+    I ⊆ B.1 ∧ EqOn B.2 f I := by
+  intro D B
+  have upper (x) (hx : x ∈ I) : f x ∈ upperBounds ((fun t => x * t - D.2 t) '' D.1) := by
+    rintro _ ⟨t, ht, rfl⟩
+    exact sub_le_iff_le_add.mpr (exercise_5_4_8_c hx ht)
+  have finite : I ⊆ B.1 := fun x hx => ⟨_, upper x hx⟩
+  have contact (x) (hx : x ∈ I) (p) (support : ∀ y ∈ I, f x + p * (y - x) ≤ f y) :
+      B.2 x = f x := by
+    obtain ⟨hp, value⟩ := exercise_5_4_8_d_corrected hx support
+    have greatest : IsGreatest ((fun t => x * t - D.2 t) '' D.1) (f x) :=
+      ⟨⟨p, hp, by dsimp [D]; rw [value]; ring⟩, upper x hx⟩
+    exact greatest.csSup_eq
+  refine ⟨finite, fun x hx => ?_⟩
+  by_cases multiple : I.Nontrivial
+  · obtain ⟨y, inside⟩ := convex.1.nontrivial_iff_nonempty_interior.mp multiple
+    have hy := interior_subset inside
+    have dual : D.1.Nonempty := exercise_5_4_8_b_domain ⟨x, hx⟩ convex
+    have convexB : ConvexOn ℝ B.1 B.2 := exercise_5_4_8_a dual D.2
+    refine le_antisymm (csSup_le (dual.image _) (upper x hx)) ?_
+    by_contra! gap
+    obtain ⟨r, above, below⟩ := exists_between gap
+    let z := fun t : ℝ => t • y + (1 - t) • x
+    have points : ∀ᶠ t in 𝓝[>] (0 : ℝ), t < 1 ∧ z t ∈ interior I := by
+      filter_upwards [self_mem_nhdsWithin, eventually_nhdsWithin_of_eventually_nhds
+        (gt_mem_nhds (zero_lt_one : (0 : ℝ) < 1))] with t ht small
+      have lt : t < 1 := small
+      exact ⟨lt, convex.1.combo_interior_self_mem_interior inside hx
+        (show 0 < t from ht) (sub_nonneg.mpr lt.le) (by ring)⟩
+    have limit : Tendsto z (𝓝[>] (0 : ℝ)) (𝓝[I] x) := by
+      refine tendsto_nhdsWithin_iff.mpr ⟨?_, points.mono fun _ h => interior_subset h.2⟩
+      have continuous : Continuous z := by unfold z; fun_prop
+      simpa [z] using (continuous.tendsto 0).mono_left
+        (nhdsWithin_le_nhds : 𝓝[>] (0 : ℝ) ≤ 𝓝 0)
+    have small : ∀ᶠ t in 𝓝[>] (0 : ℝ), t • B.2 y + (1 - t) • B.2 x < r := by
+      have continuous : Continuous (fun t : ℝ => t • B.2 y + (1 - t) • B.2 x) := by fun_prop
+      exact ((continuous.continuousAt.eventually (gt_mem_nhds
+        (show (0 : ℝ) • B.2 y + (1 - 0) • B.2 x < r by simpa using above)))).filter_mono
+          nhdsWithin_le_nhds
+    have right : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < t := self_mem_nhdsWithin
+    have highValues : ∀ᶠ t in 𝓝[>] (0 : ℝ), r < f (z t) :=
+      limit.eventually (closed x hx r below)
+    obtain ⟨t, positive, ⟨lt, hz⟩, low, high⟩ :=
+      (right.and (points.and (small.and highValues))).exists
+    obtain ⟨p, support⟩ := interiorSupport convex hz
+    have bound : B.2 (z t) ≤ t • B.2 y + (1 - t) • B.2 x :=
+      convexB.2 (finite hy) (finite hx) (le_of_lt positive) (sub_nonneg.mpr lt.le) (by ring)
+    rw [contact _ (interior_subset hz) p support] at bound
+    exact (not_lt_of_ge bound) (low.trans high)
+  · apply contact x hx 0
+    intro y hy
+    have equal : x = y := Classical.byContradiction fun h => multiple (Set.nontrivial_of_mem_mem_ne hx hy h)
+    simp [equal]
 
 -- 282:59-68 exercise YoungFromPowers | The resulting nonnegative power inequality including both axes.
 abbrev exercise_5_4_8_e := @Real.young_inequality_of_nonneg
@@ -710,6 +853,9 @@ abbrev CountablyManyBends := @exercise_5_4_7_c
 abbrev LegendrePair := @exercise_5_4_8
 abbrev FenchelBound := @exercise_5_4_8_c
 abbrev ConvexDual := @exercise_5_4_8_a
+abbrev RaisedEndpoint := @exercise_5_4_8_b_obstruction
+abbrev NonemptyDualDomain := @exercise_5_4_8_b_domain
+abbrev LowerSemicontinuousBiconjugacy := @exercise_5_4_8_b_corrected
 abbrev UnattainedDualSlope := @exercise_5_4_8_d_obstruction
 abbrev AttainedDualSlope := @exercise_5_4_8_d_corrected
 abbrev YoungFromPowers := @exercise_5_4_8_e
