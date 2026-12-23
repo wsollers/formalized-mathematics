@@ -79,6 +79,7 @@ import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.Green
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.Pompeiu
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.Boundary
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.Separation
+import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.DiscSeparation
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.GraphPieces
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.Circles
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.Accumulation
