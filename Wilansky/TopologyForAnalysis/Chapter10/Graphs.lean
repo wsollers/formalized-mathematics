@@ -66,22 +66,26 @@ private theorem transversal :
     ∃ f : ℝ → ℝ, ∀ F ∈ barriers, ∃ x, (x,f x) ∈ F := by
   classical
   obtain ⟨order,founded,smaller⟩ := problem_10_2_202 ↥barriers
-  have pick (F : barriers) (past : ∀ G, G < F → ℝ) :
-      ∃ x ∈ Prod.fst '' F.val, ∀ G (lt : G < F), past G lt ≠ x := by
-    let assigned := fun G : Iio F => past G.val G.property
+  -- Recurse in the chosen well-order, not the inclusion order on closed sets.
+  have pick (F : barriers) (past : ∀ G, order.lt G F → ℝ) :
+      ∃ x ∈ Prod.fst '' F.val, ∀ G (lt : order.lt G F), past G lt ≠ x := by
+    let assigned := fun G : {G // order.lt G F} => past G.val G.property
     have few : #(range assigned) < 𝔠 := mk_range_le.trans_lt ((smaller F).trans_le fewBarriers)
     have missing : ¬ Prod.fst '' F.val ⊆ range assigned :=
       fun subset => few.not_ge (F.property.2.trans (mk_le_mk_of_subset subset))
     obtain ⟨x,hit,fresh⟩ := not_subset.mp missing
     exact ⟨x,hit,fun G lt same => fresh ⟨⟨G,lt⟩,same⟩⟩
   let step := fun F past => (pick F past).choose
-  let label := wellFounded_lt.fix (C := fun _ : barriers => ℝ) step
-  have rule (F : barriers) : label F = step F (fun G _ => label G) := WellFounded.fix_eq _ _ _
-  have fresh {F G : barriers} (earlier : G < F) : label G ≠ label F :=
+  let label := founded.wf.fix (C := fun _ : barriers => ℝ) step
+  have rule (F : barriers) : label F = step F (fun G _ => label G) := founded.wf.fix_eq step F
+  have fresh {F G : barriers} (earlier : order.lt G F) : label G ≠ label F :=
     fun same => (pick F (fun H _ => label H)).choose_spec.2 G earlier (same.trans (rule F))
   have distinct : Function.Injective label := by
     intro F G same
-    exact le_antisymm (le_of_not_gt fun lt => fresh lt same.symm) (le_of_not_gt fun lt => fresh lt same)
+    rcases @lt_trichotomy ↥barriers order F G with before | equal | after
+    · exact (fresh before same).elim
+    · exact equal
+    · exact (fresh after same.symm).elim
   have witness (F : barriers) : ∃ y, (label F,y) ∈ F.val := by
     have hit : label F ∈ Prod.fst '' F.val := (rule F).symm ▸
       (pick F (fun G _ => label G)).choose_spec.1
@@ -114,7 +118,7 @@ theorem problem_10_1_114_connected :
   have disjoint : Disjoint U V := disjoint_left.mpr fun z u v =>
     let ⟨w,both,member⟩ := dense_iff_inter_open.mp dense _ (left.inter right) ⟨z,u,v⟩
     apart ⟨w,member,both⟩
-  have projects : (univ : Set ℝ) ⊆ Prod.fst '' U ∪ Prod.fst '' V := by
+  have projects : (Set.univ : Set ℝ) ⊆ Prod.fst '' U ∪ Prod.fst '' V := by
     intro x _
     exact (cover (mem_range_self (f := graph) x)).imp
       (fun hit => ⟨graph x,hit,rfl⟩) (fun hit => ⟨graph x,hit,rfl⟩)
@@ -129,7 +133,7 @@ theorem problem_10_1_114_connected :
     let line := fun t : ℝ => (x,t)
     have continuous : Continuous line := continuous_const.prodMk continuous_id
     by_contra missing
-    have covered : univ ⊆ line ⁻¹' U ∪ line ⁻¹' V :=
+    have covered : Set.univ ⊆ line ⁻¹' U ∪ line ⁻¹' V :=
       fun t _ => Classical.byContradiction fun outside => missing ⟨line t,outside,rfl⟩
     obtain ⟨t,_,first,second⟩ := isPreconnected_univ _ _ (left.preimage continuous)
       (right.preimage continuous) covered ⟨y,trivial,u⟩ ⟨w,trivial,v⟩
