@@ -670,11 +670,12 @@ variable {D : Set ℂ}
 -- For a decreasing family it suffices to compare one member with
 -- each strict harmonic majorant. Compactness makes the choice uniform
 -- over the boundary circle.
-lemma p078_l30.decreasingInf {w : Finset ℕ → ℂ → EReal} (opened : IsOpen D)
+lemma p078_l30.decreasingInf {ι : Type*} [SemilatticeSup ι] [OrderBot ι]
+    {w : ι → ℂ → EReal} (opened : IsOpen D)
     (sub : ∀ s, p078_l30 D (w s)) (decreases : ∀ z ∈ D, Antitone (fun s => w s z)) :
     p078_l30 D (fun z => ⨅ s, w s z) := by
   refine p082_l21 (fun z hz =>
-      ((iInf_le (fun s => w s z) ∅).trans_lt ((sub ∅).1 _ hz).lt_top).ne)
+      ((iInf_le (fun s => w s z) ⊥).trans_lt ((sub ⊥).1 _ hz).lt_top).ne)
     (upperSemicontinuousOn_iInf fun s => (sub s).2.1) ?_
   intro a r radius subset V openV across H harmonic edge x hx
   by_contra! above
@@ -684,7 +685,7 @@ lemma p078_l30.decreasingInf {w : Finset ℕ → ℂ → EReal} (opened : IsOpen
   let K := fun y => H y + δ
   have cont : ContinuousOn K V := harmonic.continuousOn.add continuousOn_const
   have harm : HarmonicOnNhd K V := harmonic.add (harmonicOnNhd_const δ)
-  let patches (s : Finset ℕ) := {z | z ∈ D ∧ z ∈ V ∧ w s z < ↑(K z)}
+  let patches (s : ι) := {z | z ∈ D ∧ z ∈ V ∧ w s z < ↑(K z)}
   have openPatch (s) : IsOpen (patches s) := by
     rw [isOpen_iff_mem_nhds]
     rintro z ⟨hz,inside,strict⟩
@@ -1947,6 +1948,137 @@ theorem exercise_2_4_26_b (opened : IsOpen D) (h : p084_l03 D u)
 abbrev MollificationsIncreaseWithRadius := @exercise_2_4_26_b
 
 end RadialMeans
+
+section HolomorphicPullback
+
+-- In the second derivative of a composition the two acceleration
+-- terms sum to zero, since a holomorphic curve is harmonic. The
+-- remaining trace is precisely the trace on its complex tangent line.
+lemma smoothCurveSubharmonic [CompleteSpace F] {D : Set ℂ} {W : Set F}
+    {g : ℂ → F} {u : F → ℝ} (source : IsOpen D) (target : IsOpen W)
+    (hol : DifferentiableOn ℂ g D) (maps : MapsTo g D W) (smooth : ContDiffOn ℝ 2 u W)
+    (sub : p084_l03 W (fun y => ↑(u y))) :
+    p078_l30 D (fun z => ↑(u (g z))) := by
+  have harmonic : HarmonicOnNhd g D := fun z hz => (hol.analyticAt (source.mem_nhds hz)).harmonicAt
+  have regular : ContDiffOn ℝ 2 g D := fun z hz => (harmonic z hz).1.contDiffWithinAt
+  apply (proposition_2_4_6 source (smooth.comp regular maps)).mpr
+  intro z hz
+  have inside := maps hz
+  let v := fderiv ℝ g z 1
+  have differential := hol.differentiableAt (source.mem_nhds hz)
+  have complexLinear : fderiv ℝ g z I = I • v := by
+    unfold v
+    rw [differential.fderiv_restrictScalars ℝ]
+    change fderiv ℂ g z I = I • fderiv ℂ g z 1
+    rw [← map_smul,smul_eq_mul,mul_one]
+  have first : fderiv ℝ (u ∘ g) =ᶠ[𝓝 z] fun w => (fderiv ℝ u (g w)).comp (fderiv ℝ g w) := by
+    filter_upwards [source.mem_nhds hz] with w hw
+    have data := (smooth.contDiffAt (target.mem_nhds (maps hw))).differentiableAt (by norm_num)
+    exact (data.hasFDerivAt.comp w
+      ((hol.differentiableAt (source.mem_nhds hw)).restrictScalars ℝ).hasFDerivAt).fderiv
+  have gradient : ContDiffAt ℝ 1 (fderiv ℝ u) (g z) :=
+    (smooth.contDiffAt (target.mem_nhds inside)).fderiv_right (by norm_num)
+  have tangent : ContDiffAt ℝ 1 (fderiv ℝ g) z :=
+    (harmonic z hz).1.fderiv_right (by norm_num)
+  have along := gradient.differentiableAt_one.hasFDerivAt.comp z
+    (differential.restrictScalars ℝ).hasFDerivAt
+  have second (w : ℂ) : p058_l58 (u ∘ g) z w w =
+      fderiv ℝ u (g z) (fderiv ℝ (fderiv ℝ g) z w w) +
+      p058_l58 u (g z) (fderiv ℝ g z w) (fderiv ℝ g z w) := by
+    unfold p058_l58
+    erw [first.fderiv_eq,(along.clm_comp tangent.differentiableAt_one.hasFDerivAt).fderiv]
+    rfl
+  have trace : fderiv ℝ (fderiv ℝ g) z 1 1 + fderiv ℝ (fderiv ℝ g) z I I = 0 := by
+    have zero := (harmonic z hz).2.self_of_nhds
+    simpa [laplacian_eq_iteratedFDeriv_complexPlane,iteratedFDeriv_two_apply] using zero
+  have affine : ContDiff ℝ 2 (line (g z) v) := by unfold line; fun_prop
+  have origin : line (g z) v 0 = g z := by simp [line]
+  have fits : line (g z) v 0 ∈ W := by rwa [origin]
+  have positive := (proposition_2_4_6 (target.preimage affine.continuous)
+    (smooth.comp affine.contDiffOn (mapsTo_preimage _ _))).mp (sub.2.2 (g z) v) 0 fits
+  rw [lineLaplacian target smooth (g z) v fits,origin,p068_l03] at positive
+  rw [planeLaplacianTrace,second,second,complexLinear]
+  have cancel := congrArg (fderiv ℝ u (g z)) trace
+  rw [map_add,map_zero] at cancel
+  unfold v at *
+  linarith
+
+-- Around any point of the curve, fix an inner region containing its
+-- image. All smaller radii work there. The smooth pullbacks decrease
+-- to the desired function, so comparison passes to the limit.
+lemma subharmonicOnHolomorphicCurve {n : ℕ} {D : Set ℂ} {W : Set (EuclideanSpace ℂ (Fin n))}
+    {g : ℂ → EuclideanSpace ℂ (Fin n)} {u : EuclideanSpace ℂ (Fin n) → EReal}
+    (source : IsOpen D) (target : IsOpen W) (hol : DifferentiableOn ℂ g D)
+    (maps : MapsTo g D W) (sub : p084_l03 W u) : p078_l30 D (u ∘ g) := by
+  apply (p082_l11 source).mpr
+  intro p hp
+  obtain ⟨R,positive,subset⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (target.mem_nhds (maps hp))
+  let r := R / 2
+  have posR : 0 < r := by unfold r; positivity
+  let A := D ∩ g ⁻¹' innerRegion W r
+  have opened : IsOpen A := hol.continuousOn.isOpen_inter_preimage source (innerRegion_open W r)
+  have localMap : MapsTo g A W := fun _ hz => maps hz.1
+  refine ⟨A,opened,⟨hp,R,half_lt_self positive,subset⟩,inter_subset_left,?_⟩
+  let ε (k : ℕ) := r * (1 / ((k : ℝ) + 1))
+  have radius (k) : 0 < ε k := by unfold ε; positivity
+  have decreases : Antitone ε := by
+    intro j k le
+    exact mul_le_mul_of_nonneg_left
+      (one_div_le_one_div_of_le (by positivity) (by gcongr)) posR.le
+  have inner (k) : MapsTo g A (innerRegion W (ε k)) := by
+    intro z hz
+    obtain ⟨s,larger,fit⟩ := hz.2
+    have small : ε k ≤ r := by simpa [ε] using decreases (Nat.zero_le k)
+    exact ⟨s,small.trans_lt larger,fit⟩
+  obtain ⟨C,pos,_,unit⟩ := p086_l16 (G := EuclideanSpace ℂ (Fin n)) volume
+  let v (k : ℕ) (z : ℂ) := (↑(mollified volume u C (ε k) (g z)) : EReal)
+  have approximations (k) : p078_l30 A (v k) := by
+    apply smoothCurveSubharmonic opened (innerRegion_open W (ε k)) (hol.mono inter_subset_left)
+      (inner k) _ (p087_l03 volume target sub pos (radius k))
+    intro x hx
+    exact ((p086_l71 volume sub.1 sub.2.1 pos (radius k) hx).2.2.2.of_le
+      (WithTop.coe_le_coe.mpr le_top)).contDiffWithinAt
+  have decreasing (z) (hz : z ∈ A) : Antitone (fun k => v k z) :=
+    fun j k le => EReal.coe_le_coe
+      (exercise_2_4_26_b target sub pos (radius k) (decreases le) (inner j hz))
+  have limit : Tendsto ε atTop (𝓝[>] (0 : ℝ)) := by
+    apply tendsto_nhdsWithin_iff.mpr
+    refine ⟨?_,Eventually.of_forall radius⟩
+    simpa [ε] using (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul r
+  have equal (z) (hz : z ∈ A) : (⨅ k, v k z) = u (g z) :=
+    tendsto_nhds_unique (tendsto_atTop_iInf (decreasing z hz))
+      ((p087_l82 target sub pos unit (localMap hz)).comp limit)
+  have comparison := p078_l30.decreasingInf opened approximations decreasing
+  refine ⟨fun _ hz => sub.1 _ (localMap hz),
+    sub.2.1.comp (hol.continuousOn.mono inter_subset_left) localMap,?_⟩
+  intro a ρ hr disc H cont harmonic edge z hz
+  rw [Function.comp_apply,← equal z (disc (ball_subset_closedBall hz))]
+  exact comparison.2.2 a ρ hr disc H cont harmonic (fun w hw => by
+    exact (equal w (disc (sphere_subset_closedBall hw))).le.trans (edge w hw)) z hz
+
+theorem exercise_2_4_27 {m n : ℕ} {D : Set (Space m)} {W : Set (Space n)}
+    {g : Space m → Space n} {u : Space n → EReal} (source : IsOpen D) (target : IsOpen W)
+    (hol : DifferentiableOn ℂ g D) (maps : MapsTo g D W) (sub : p084_l03 W u) :
+    p084_l03 D (u ∘ g) := by
+  refine ⟨fun _ hz => sub.1 _ (maps hz),sub.2.1.comp hol.continuousOn maps,?_⟩
+  intro a b
+  -- Equip the target coordinates with the Euclidean norm for smoothing.
+  let T : EuclideanSpace ℂ (Fin n) ≃L[ℂ] Space n :=
+    PiLp.continuousLinearEquiv 2 ℂ (fun _ => ℂ)
+  have pulled : p084_l03 (T ⁻¹' W) (u ∘ T) :=
+    sub.linear T.toContinuousLinearMap (fun _ hy => hy)
+  have curve := hol.comp (line_diff a b).differentiableOn (mapsTo_preimage _ D)
+  have fit : MapsTo (T.symm ∘ g ∘ line a b) (line a b ⁻¹' D) (T ⁻¹' W) := by
+    intro z hz
+    change T (T.symm (g (line a b z))) ∈ W
+    rw [T.apply_symm_apply]
+    exact maps hz
+  have result := subharmonicOnHolomorphicCurve (source.preimage (line_diff a b).continuous)
+    (target.preimage T.continuous) (T.symm.differentiable.comp_differentiableOn curve) fit pulled
+  simpa only [Function.comp_def,T.apply_symm_apply] using result
+abbrev PlurisubharmonicPullbackBySmoothing := @exercise_2_4_27
+
+end HolomorphicPullback
 
 section PluriharmonicSmoothing
 
