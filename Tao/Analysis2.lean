@@ -74,3 +74,7 @@ import Tao.Analysis2.Chapter04.GeometricDerivatives
 import Tao.Analysis2.Chapter04.RecenteringBounds
 import Tao.Analysis2.Chapter04.RecenteringSeries
 import Tao.Analysis2.Chapter04.FlatAtZero
+import Tao.Analysis2.Chapter04.SummationByParts
+import Tao.Analysis2.Chapter04.AbelEstimate
+import Tao.Analysis2.Chapter04.AbelLimit
+import Tao.Analysis2.Chapter04.AbelTheorem

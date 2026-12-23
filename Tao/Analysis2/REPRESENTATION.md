@@ -662,3 +662,17 @@ rule for a polynomial in 1/x times the flat function, then inducts
 on the order. Every derivative vanishes at zero. The Taylor series
 there is identically zero, so it fails to represent the function on
 any neighborhood.
+
+## §4.3 Abel’s theorem
+
+The summation by parts proof uses prefixes of length N starting at zero.
+The comparison with integration by parts takes limits of the Volume I
+finite-interval identity with explicit integrability and convergence
+hypotheses. The endpoint proof keeps the original order of the series,
+so it also applies to conditionally convergent boundary values. Signed
+rescaling by R or −R implements the two endpoint substitutions.
+For the normalized series the partial-sum discrepancies tend to zero.
+The geometric differences telescope, bounding the absolute error by a
+finite sum and a tail controlled by an arbitrary positive tolerance.
+Taking half of a prescribed tolerance proves convergence directly and
+gives the displayed upper limit.
