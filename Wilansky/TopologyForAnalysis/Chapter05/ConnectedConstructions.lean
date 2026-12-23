@@ -74,7 +74,7 @@ theorem problem_5_2_112_a :
       Continuous.piecewise (by rw [isClopen_iff_frontier_eq_empty.mp both]; simp)
         continuous_const continuous_const⟩
     obtain ⟨x,inside⟩ := nonempty_iff_ne_empty.mpr nonempty
-    obtain ⟨y,outside⟩ := nonempty_iff_ne_empty.mpr (mt compl_eq_empty_iff.mp proper)
+    obtain ⟨y,outside⟩ := nonempty_compl.mpr proper
     refine ⟨f,?_,fun equal => ?_,fun equal => ?_⟩
     · ext z; by_cases member : z ∈ U <;> simp [f,Set.piecewise,member]
     · simpa [f,Set.piecewise,inside] using DFunLike.congr_fun equal x
@@ -102,7 +102,8 @@ theorem problem_5_2_112_b [T35Space X] : IsDomain C(X,ℝ) ↔ Nonempty X ∧ Su
       · rw [max_eq_right (sub_nonpos.mpr right),zero_mul]
     rcases mul_eq_zero.mp vanish with equal | equal
     · simpa [low,zero] using DFunLike.congr_fun equal x
-    · simpa [high,one] using DFunLike.congr_fun equal y
+    · have vanishesAtY := DFunLike.congr_fun equal y
+      norm_num [high,one] at vanishesAtY
   · rintro ⟨⟨x⟩,single⟩
     apply Function.Injective.isDomain (ContinuousMap.evalAlgHom ℝ ℝ x)
     intro f g equal
@@ -148,6 +149,10 @@ def problem_5_2_205_def (n : ℕ) :=
     passesTopologyTest family ∧ noProperClopen family).card
 abbrev ConnectedTopologyCount := problem_5_2_205_def
 def problem_5_2_205_tzero (n : ℕ) :=
+  letI topologyTest : ∀ family : FamilyCode n, Decidable (passesTopologyTest family) :=
+    fun _ => inferInstance
+  letI connectednessTest : ∀ family : FamilyCode n, Decidable (noProperClopen family) :=
+    fun _ => inferInstance
   (Finset.univ.filter fun family : FamilyCode n => passesTopologyTest family ∧
     noProperClopen family ∧ ∀ x y : Fin n, x ≠ y → ∃ U ∈ family, ¬ (x ∈ U ↔ y ∈ U)).card
 abbrev ConnectedKolmogorovCount := problem_5_2_205_tzero
@@ -159,6 +164,7 @@ theorem problem_5_2_205_c : ConnectedKolmogorovCount 2 = 2 := by decide
 abbrev TwoPointConnectedKolmogorovCount := problem_5_2_205_c
 theorem problem_5_2_205_d : ConnectedTopologyCount 2 = 3 := by decide
 abbrev TwoPointConnectedCount := problem_5_2_205_d
+set_option maxRecDepth 16384 in
 set_option maxHeartbeats 6000000 in
 theorem p095_l28_tzero : ConnectedKolmogorovCount 3 = 12 := by decide
 abbrev ThreePointConnectedKolmogorovCount := p095_l28_tzero
