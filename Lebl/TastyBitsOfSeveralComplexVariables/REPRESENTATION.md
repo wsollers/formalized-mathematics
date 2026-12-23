@@ -527,6 +527,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   These lists need no regularity in the parameter. `p172_l17` constructs
   them from the initial count and proves holomorphy of the power sums
   and the coefficients of `rootProduct`.
+- Exercise 6.2.2 (p. 173) uses `SymmetricInduction.drop` to set
+  coordinate zero to zero. Symmetry allows this coordinate in place
+  of the last one. `build m` substitutes elementary functions of
+  degrees 1 through k in m variables into a k-variable polynomial.
+  The induction controls total degree after every such substitution.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**

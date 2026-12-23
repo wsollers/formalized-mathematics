@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 238 modules and the book aggregate is
+The build target for all 239 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 257 source records
+[issue register](coverage/issues.json) tracks the 256 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 205 | 15 | 68 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 206 | 15 | 67 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1669** | **103** | **257** |
+| **Total** | **371 of 371 exercise headings** | **1670** | **103** | **256** |
 
 ## Chapter00
 
@@ -595,7 +595,7 @@ Source pages, drafts and records were reviewed as text and images only.
 
 The 288 records cover 66 exercise headings (9, 11, 4, 7, 9, 8, 11 and 7
 by section). The 87 exercise records include subparts, alternatives,
-counterexamples and intermediate claims: 59 drafts, 28 open. The distinct
+counterexamples and intermediate claims: 60 drafts, 27 open. The distinct
 exercise labels across Chapters 1–6 match the source: 66, 122, 42, 57, 18
 and 66. This is an inventory, not a count of solved exercises.
 
@@ -614,6 +614,14 @@ function as a polynomial in those sums. The coefficient formula then
 gives the Weierstrass polynomial, including its central specialization.
 The earlier implicit construction of the preparation theorem remains
 available independently.
+
+Exercise 6.2.2 (p. 173, `exercise_6_2_2`) now has the requested
+double induction. Carry a degree bound for every larger number of
+variables so that lifting the same polynomial expression preserves
+the bound. After specializing one variable to zero, lift and subtract.
+Symmetry gives divisibility by each variable. Dividing by their
+product leaves a symmetric polynomial of strictly smaller degree.
+The earlier leading-term argument remains a separate alternative.
 
 The drafts cover germs and convergent series, preparation by an implicit
 coefficient system, analytic division, root confinement and local sheets.
