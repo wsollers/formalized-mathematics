@@ -1,4 +1,6 @@
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter01.Inverse
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Levi
+import Mathlib.Analysis.Normed.Module.RCLike.Extend
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 
@@ -321,5 +323,148 @@ theorem p071_l207 [FiniteDimensional ℂ E] [FiniteDimensional ℂ F]
 abbrev HolomorphicMixedHessian := @p071_l207
 
 end MixedPullback
+
+section PurePullback
+
+open Complex Chapter01
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  {p : E} {f : E → E} {r : E → ℝ}
+
+-- With conjugation on the first argument, the (z,z) block uses the
+-- second type for the row and the first type for the column.
+def pureHessian (r : E → ℝ) (p v w : E) :=
+  p067_l08 r p (p063_l03 true v) (p063_l03 false w) / 4
+
+def conjugateHessian (r : E → ℝ) (p v w : E) :=
+  p067_l08 r p (p063_l03 false v) (p063_l03 true w) / 4
+
+lemma oppositePureBlock (r : E → ℝ) (p v w : E) :
+    conjugateHessian r p v w = star (pureHessian r p v w) := by
+  simp [conjugateHessian,pureHessian,p067_l08,p063_l03]
+  ring
+
+private def complexGradient (r : E → ℝ) (p : E) : E →L[ℂ] ℂ :=
+  StrongDual.extendRCLike (fderiv ℝ r p)
+
+private lemma gradientValue (r : E → ℝ) (p v : E) :
+    complexGradient r p v = (fderiv ℝ r p v : ℂ) - I * (fderiv ℝ r p (I • v) : ℂ) := rfl
+
+lemma pureHessianChain (hol : ContDiffAt ℂ 2 f p) (smooth : ContDiffAt ℝ 2 r (f p))
+    (v w : E) :
+    pureHessian (r ∘ f) p v w =
+      pureHessian r (f p) (fderiv ℂ f p v) (fderiv ℂ f p w) +
+        complexGradient r (f p) (fderiv ℂ (fderiv ℂ f) p v w) / 2 := by
+  simp [pureHessian,p067_l08,p063_l03,holomorphicHessianChain hol smooth,gradientValue,J_sq]
+  ring
+
+-- Extending the real second derivative in each variable gives the
+-- complex bilinear form represented by the pure block.
+private lemma splitComplexScalar {G : Type*} [NormedAddCommGroup G] [NormedSpace ℂ G]
+    (c : ℂ) (y : G) : c • y = c.re • y + c.im • I • y := by
+  rw [← Complex.coe_smul, ← Complex.coe_smul, ← mul_smul, ← add_smul, re_add_im]
+
+private def complexPart {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
+    (L : E →L[ℝ] F) : E →L[ℂ] F where
+  toFun x := L x - I • L (I • x)
+  map_add' x y := by simp [smul_add]; abel
+  map_smul' c x := by
+    rw [splitComplexScalar c x, RingHom.id_apply, splitComplexScalar c]
+    simp only [smul_add, smul_sub, smul_comm I c.re, smul_comm I c.im, J_sq, map_add,
+      map_smul, map_neg, smul_neg]
+    abel
+  cont := by fun_prop
+
+private def pureForm (r : E → ℝ) (p : E) : E →L[ℂ] E →L[ℂ] ℂ :=
+  (4 : ℂ)⁻¹ • complexPart
+    ((StrongDual.extendRCLikeL (𝕜 := ℂ) (F := E)).toContinuousLinearMap.comp (p058_l58 r p))
+
+private lemma pureForm_apply (r : E → ℝ) (p v w : E) :
+    pureForm r p v w = pureHessian r p v w := by
+  let H := p058_l58 r p
+  change (4 : ℂ)⁻¹ * (((H v w : ℂ) - I * (H v (I • w) : ℂ)) -
+    I * ((H (I • v) w : ℂ) - I * (H (I • v) (I • w) : ℂ))) = _
+  simp [pureHessian,p067_l08,p063_l03,H]
+  ring_nf
+  rw [I_sq]
+  ring
+
+private lemma pureForm_symm (smooth : ContDiffAt ℝ 2 r p) (v w : E) :
+    pureForm r p v w = pureForm r p w v := by
+  have symm : ∀ x y, p058_l58 r p x y = p058_l58 r p y x :=
+    smooth.isSymmSndFDerivAt (by simp)
+  simp [pureForm_apply,pureHessian,p067_l08,p063_l03,symm]
+  ring
+
+private def quadraticCorrection (p b : E) (B : E →L[ℂ] E →L[ℂ] ℂ) (x : E) :=
+  x + B (x - p) (x - p) • b
+
+private lemma correctionDerivatives (p b : E) (B : E →L[ℂ] E →L[ℂ] ℂ)
+    (symm : ∀ v w, B v w = B w v) :
+    fderiv ℂ (quadraticCorrection p b B) p = ContinuousLinearMap.id ℂ E ∧
+    ∀ v w, fderiv ℂ (fderiv ℂ (quadraticCorrection p b B)) p v w = (2 * B v w) • b := by
+  let T := ((ContinuousLinearMap.smulRightL ℂ E E).flip b).comp ((2 : ℂ) • B)
+  have first : fderiv ℂ (quadraticCorrection p b B) =
+      fun x => ContinuousLinearMap.id ℂ E + T (x - p) := by
+    funext x
+    have shift : HasFDerivAt (fun y => y - p) (ContinuousLinearMap.id ℂ E) x :=
+      hasFDerivAt_sub_const p
+    have quad := ((B.hasFDerivAt.comp x shift).clm_apply shift).smul_const b
+    have sum := (hasFDerivAt_id (𝕜 := ℂ) x).add quad
+    change fderiv ℂ (fun y => y + B (y - p) (y - p) • b) x = _
+    erw [sum.fderiv]
+    ext v
+    simp [T, symm, two_smul, add_smul, sub_smul]
+  constructor
+  · simp [first]
+  · intro v w
+    have shift : HasFDerivAt (fun y => y - p) (ContinuousLinearMap.id ℂ E) p :=
+      hasFDerivAt_sub_const p
+    erw [first,((T.hasFDerivAt.comp p shift).const_add (ContinuousLinearMap.id ℂ E)).fderiv]
+    rfl
+
+private lemma unitGradientVector (regular : fderiv ℝ r p ≠ 0) :
+    ∃ b, complexGradient r p b = 1 := by
+  obtain ⟨x,hx⟩ : ∃ x, fderiv ℝ r p x ≠ 0 := by
+    by_contra! h
+    exact regular (ContinuousLinearMap.ext h)
+  have ne : complexGradient r p x ≠ 0 := by
+    intro zero
+    apply hx
+    simpa [gradientValue] using congrArg Complex.re zero
+  exact ⟨(complexGradient r p x)⁻¹ • x,by rw [map_smul,smul_eq_mul,inv_mul_cancel₀ ne]⟩
+
+-- An identity first derivative keeps the first summand of the chain
+-- rule fixed. The quadratic correction adds the desired difference.
+theorem p071_l03 [FiniteDimensional ℂ E] (smooth : ContDiffAt ℝ 2 r p)
+    (regular : fderiv ℝ r p ≠ 0) (target : E →L[ℂ] E →L[ℂ] ℂ)
+    (symm : ∀ v w, target v w = target w v) :
+    ∃ f : E → E, ContDiff ℂ 2 f ∧ f p = p ∧ fderiv ℂ f p = ContinuousLinearMap.id ℂ E ∧
+      (∃ g : E → E, (∀ᶠ x in 𝓝 p, g (f x) = x) ∧
+        ∀ᶠ y in 𝓝 p, f (g y) = y ∧ DifferentiableAt ℂ g y) ∧
+      ∀ v w, pureHessian (r ∘ f) p v w = target v w ∧
+        conjugateHessian (r ∘ f) p v w = star (target v w) := by
+  obtain ⟨b,unit⟩ := unitGradientVector regular
+  let B := target - pureForm r p
+  have symmetric (v w) : B v w = B w v := by simp [B,symm,pureForm_symm smooth]
+  let f := quadraticCorrection p b B
+  have hol : ContDiff ℂ 2 f := by unfold f quadraticCorrection; fun_prop
+  have fixed : f p = p := by simp [f,quadraticCorrection]
+  obtain ⟨first,second⟩ := correctionDerivatives p b B symmetric
+  refine ⟨f,hol,fixed,first,?_,?_⟩
+  · have derivative : HasFDerivAt f (ContinuousLinearMap.id ℂ E) p := by
+      rw [← first]
+      exact (hol.differentiable (by norm_num) p).hasFDerivAt
+    have inv := local_inverse isOpen_univ (hol.differentiable (by norm_num)).differentiableOn
+      (mem_univ p) derivative (fun _ _ h => h)
+    rwa [fixed] at inv
+  · intro v w
+    have eq : pureHessian (r ∘ f) p v w = target v w := by
+      rw [pureHessianChain hol.contDiffAt (by rwa [fixed]),fixed,first,second,map_smul,unit]
+      simp [B,pureForm_apply]
+    exact ⟨eq,by rw [oppositePureBlock,eq]⟩
+
+abbrev PrescribedPureHessian := @p071_l03
+
+end PurePullback
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
