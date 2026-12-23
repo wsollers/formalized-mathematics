@@ -206,7 +206,7 @@ theorem exercise_5_7_5_a (P : ℝ[X]) (hp : P.natDegree = 3) :
 theorem exercise_5_7_5_b (R : ℝ → ℝ → ℝ) (r t q : ℝ) (h : 0 ≤ t) :
     R (r+t^2) (√(t^2*q)) = R (r+t^2) (t*√q) := by rw [sqrt_mul (sq_nonneg t),sqrt_sq h]
 
--- 348:4-9 open exercise exercise_5_7_5_c | A generic quartic after fractional-linear substitution has denominator of fourth, not second, degree. Simultaneous removal of odd terms still needs separate degeneracy analysis.
+-- 348:4-9 open exercise exercise_5_7_5_c | QuarticReduction proves the obstruction for every chart on x⁴+x and gives the corrected even reduction.
 -- 348:4-9 counterexample QuarticPole | After x=t/(t+1), clearing the denominator of x⁴+1 leaves a numerator nonzero at −1, ruling out a denominator square.
 theorem exercise_5_7_5_c_obstruction (P : ℝ → ℝ) :
     ¬ ∀ t : ℝ, t^4+(t+1)^4 = P t*(t+1)^2 := by intro h; simpa using h (-1)

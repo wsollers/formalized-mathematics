@@ -30,8 +30,8 @@ and links from the two semester review lists.
 | §5.4 Study of functions | 255–284 | 116 | 20 | 14 | 150 |
 | §5.5 Complex numbers and elementary functions | 284–308 | 115 | 19 | 6 | 140 |
 | §5.6 Natural science applications | 308–326 | 74 | 0 | 5 | 79 |
-| §5.7 Primitives | 327–350 | 135 | 10 | 15 | 160 |
-| Chapter 5 | 192–350 | 685 | 74 | 50 | 809 |
+| §5.7 Primitives | 327–350 | 137 | 10 | 15 | 162 |
+| Chapter 5 | 192–350 | 687 | 74 | 50 | 811 |
 | §6.1 Tagged sums and integrability | 351–369 | 85 | 1 | 2 | 88 |
 | §6.2 Linearity, additivity and monotonicity | 369–380 | 41 | 0 | 4 | 45 |
 | §6.3 The integral and the derivative | 380–395 | 70 | 1 | 6 | 77 |
@@ -96,7 +96,7 @@ and links from the two semester review lists.
 | §§F.3.5–6 Continuous and higher derivatives | 613–614 | 6 | 0 | 0 | 6 |
 | Problems 4–6 | 614 | 13 | 0 | 0 | 13 |
 | Appendix F | 606–614 | 72 | 1 | 6 | 79 |
-| Cumulative | 22–614 | 3,354 | 216 | 244 | 3,814 |
+| Cumulative | 22–614 | 3,356 | 216 | 244 | 3,816 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -367,6 +367,12 @@ gaps. A linked obstruction need not settle every clause of the problem.
   all three sufficient cases to Proposition 2 and composes the
   resulting primitive with the root substitution. The necessity
   remark fails when the binomial is constant.
+  For [Exercise 5(c)](Chapter05/QuarticReduction.lean)
+  (`exercise_5_7_5_c`, printed p. 327), x⁴+x rules out every
+  invertible substitution with the printed denominator square.
+  The supplied correction factors every real quartic, then
+  either separates a repeated real factor or constructs two
+  simultaneous even factors over a fourth power.
   Gaps include non-elementarity and the remaining elliptic charts
   and poles. In Exercise 5(e–h) (`p348_l23`, printed
   p. 327), the supplied proof groups the polynomial powers first in

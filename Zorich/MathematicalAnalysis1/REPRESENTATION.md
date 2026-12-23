@@ -661,6 +661,39 @@ The linked obstruction uses a = 1, b = 0, p = q = 1/3. The original
 remains open because the unrestricted necessity remark fails.
 The deep converse for nondegenerate data is outside the supplied proof.
 
+For §5.7 Exercise 5(c) (printed p. 327, PDF 348:4–9) the scan
+shows (γt+1)² as the denominator. The example x⁴+1 with
+x=t/(t+1) already detects the wrong pole order for one chart.
+The stronger `p348_l04_obstruction` uses x⁴+x. On a nonaffine
+chart, clearing denominators gives a polynomial identity extending
+to t=−1/γ. Its left side is the fourth power of a nonzero
+numerator there and its right side is zero. On an affine chart
+evenness eliminates the cubic term, forcing the translation to
+vanish. The linear term then forces the scale to vanish.
+
+The supplied corrected reduction uses a real irreducible factor
+of degree one or two. In the first case the remaining cubic has
+a real root. Thus two real quadratic factors are available. Write
+their monic parts as (x−a)²+c and (x−b)²+d. A zero c or d gives
+a repeated real linear factor. Otherwise equal centers require
+only translation. For h=b−a ≠ 0 put s=(h²−c+d)/(2h). When
+s²+c > 0 take α,β = a+s ± √(s²+c). The two equations
+
+(α−a)(β−a)+c = 0,  (α−b)(β−b)+d = 0
+
+cancel the mixed terms in x=(αt+β)/(t+1). Neither constant term
+can vanish because α ≠ β and c,d are nonzero. The common
+denominator is (t+1)⁴.
+
+If this construction fails, both c and d are negative. For
+the real roots paired as (p,q),(r,s) the discriminant
+4h²(s₀²+c), with s₀ the shift above, is the product
+(p−r)(q−s)(p−s)(q−r). If all three pairings failed, the
+middle pairing (p,r),(q,s) would give p ≠ r and q ≠ s.
+The other two nonpositive cross products then sum to the strictly
+positive square ((p−r)(q−s))². This contradiction accounts
+for changes of pairing and for shared roots.
+
 For §5.7 Exercise 5(j) (printed p. 327, PDF 348:47–65), the scan
 shows √m₁ in all four substitutions. The hypothesis |m₁| > |m₂| > 0
 allows m₁ = −2 and m₂ = −1. The supplied proof in
