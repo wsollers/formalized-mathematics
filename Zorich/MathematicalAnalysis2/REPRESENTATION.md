@@ -256,3 +256,23 @@ the general insufficiency of single rectangles. In the product
 of two lines a rectangle covering (1,1) and (−1,−1) must also
 cover (1,−1). This proves that the union of the two same-sign
 quadrants cannot be a single rectangle.
+
+For §9.2.4 Problem 2 (PDF 31:8–13), the natural numbers start at
+one as in Volume I §2.2 Definition 2. The progressions are a base of
+open neighborhoods, following the terminology used for germ
+sections in Example 4. The positive difference excludes constant
+progressions. Products of permitted differences refine intersections,
+and each progression is open by taking tails. For m ≠ n the common
+difference mn + 1 exceeds both numbers and is coprime to each.
+Their residues differ, which proves Hausdorff separation. The
+real-subspace topology allows all subsets. The singleton {1}
+proves the inclusion is strict. In part (c) an open order-connected
+set includes the possibilities of an open ray or the entire line.
+
+Problem 3(b) (PDF 31:18–21) starts with [0,1] and ends with [a,b].
+Both conclusions hold on every interval with a < b, the condition
+needed for (9.7) to be a metric. The estimate is
+dₚ(f,g) ≤ (b−a)^(1/p) d∞(f,g). A spike of height one on the
+left and width h has dₚ distance at most h^(1/p) to zero. Choose
+h = min(b−a, r^p/2) to violate containment of any integral ball of
+radius r in the open uniform unit ball.

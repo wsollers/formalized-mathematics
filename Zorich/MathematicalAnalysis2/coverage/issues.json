@@ -34,6 +34,7 @@
     {"id":"p029_l01","pdf":[29,29],"printed":["12","12"],"lines":[1,2],"reason":"Running head."},
     {"id":"p029_l19","pdf":[29,29],"printed":["12","12"],"lines":[19,19],"reason":"Scope of the subsequent discussion."},
     {"id":"p029_l38","pdf":[29,29],"printed":["12","12"],"lines":[38,38],"reason":"Scope of the subsequent discussion."},
-    {"id":"p030_l01","pdf":[30,30],"printed":["13","13"],"lines":[1,2],"reason":"Running head."}
+    {"id":"p030_l01","pdf":[30,30],"printed":["13","13"],"lines":[1,2],"reason":"Running head."},
+    {"id":"p031_l01","pdf":[31,31],"printed":["14","14"],"lines":[1,3],"reason":"Running head and exercise heading."}
   ]
 }

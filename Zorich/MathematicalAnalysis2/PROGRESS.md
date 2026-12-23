@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers §9.1 through §9.2.3 (printed pp. 1–13,
-PDF 18:1–30:44). The next item is §9.2.4 on PDF 31.
+The source pass covers §9.1 through §9.2.4 Problem 3 (printed
+pp. 1–14, PDF 18:1–31:21). The next item is Problem 4 on PDF 31.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -14,7 +14,8 @@ Unreviewed material is outside the current counts.
 | §9.2.1 Basic definitions | 26–30 | 58 | 0 | 0 | 58 |
 | §9.2.2 Subspaces | 30 | 6 | 0 | 0 | 6 |
 | §9.2.3 Direct products | 30 | 6 | 0 | 0 | 6 |
-| Cumulative | 18–30 | 176 | 0 | 7 | 183 |
+| §9.2.4 Problems and exercises (through Problem 3) | 31 | 12 | 0 | 0 | 12 |
+| Cumulative | 18–31 | 188 | 0 | 7 | 195 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -73,6 +74,11 @@ criterion from Volume I §7.1.
 Sections 9.2.2 and 9.2.3 verify the trace axioms and rectangle
 base. Example 9 identifies the Euclidean plane with the product
 of the two lines by the square neighborhoods of the text.
+
+Section 9.2.4 Problems 1–3 compare the bounded and original
+metrics, the two topologies on the positive integers, and the
+uniform and integral topologies on continuous functions. The real
+open sets are described by their disjoint component intervals.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
