@@ -57,3 +57,26 @@ term has value 1/n at coordinates 0 through n − 1 and zero thereafter.
 The sup distance to zero tends to zero while the sum distance stays one.
 If any sum limit existed it would be a second uniform limit, contradicting
 uniqueness together with the mass calculation.
+
+## Shortest paths
+
+For Example 1.1.12, the sphere is the norm-one subtype of
+`EuclideanSpace ℝ (Fin 3)`. A continuous curve on [0,T] has length
+`eVariationOn`, the supremum of the sums of Euclidean chord lengths.
+Allowing infinite length admits nonrectifiable curves. `ShortestSphericalArc`
+gives a minimum, including coincident and antipodal endpoints.
+
+Tao omits the great-circle minimization proof. The supplied proof uses
+the triangle inequality for angles and the intermediate value theorem.
+A curve turning through a total endpoint angle θ has to cross successive
+angle levels kθ/n from its starting point. Every step costs at least
+2 sin(θ/(2n)) in Euclidean length. The cubic lower estimate for the sine
+lets the lower bound approach θ. An orthogonal unit direction gives an arc
+with Lipschitz constant at most one on [0,θ], attaining this bound.
+
+Example 1.1.13 uses an undirected `SimpleGraph` with unit edge lengths.
+A connected graph ensures finite shortest walks. The two-hop example
+requires distinct vertices, since a vertex has distance zero to itself.
+Acquaintance links use the same metric. The six-link question asks for
+the model and gives no universal upper bound. The driving-time example
+reuses the two-point directed costs in Exercise 1.1.3(c).

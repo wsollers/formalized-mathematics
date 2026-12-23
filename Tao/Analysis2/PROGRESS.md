@@ -1,9 +1,11 @@
 # Analysis II progress
 
-Section 1.1 is in progress. The [manifest](coverage/manifest.json) has
-55 implemented records covering PDF 16–24 through Exercise 1.1.16,
-including all 16 exercises. The two informal path examples (1.1.12–13)
-on PDF 19 are pending. The [issue ledger](coverage/issues.json) covers
-the recorded material only.
+| Chapter | Reviewed material | Implemented | Referenced | Open |
+|---|---|---:|---:|---:|
+| 1 | §1.1, PDF 16–24 through line 15, including all 16 exercises | 61 | 0 | 0 |
 
-Sections 1.2–8.5 have only been mapped by page.
+The [manifest](coverage/manifest.json) counts source records, including
+individual subparts and requests to prove results already stated nearby.
+The [issue ledger](coverage/issues.json) accounts for exclusions in the
+reviewed material. The next item is §1.2 on PDF 24 line 16. Sections
+1.2–8.5 have only been mapped by page.
