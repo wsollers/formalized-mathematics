@@ -17,9 +17,9 @@ lemma coneWord (v : V) (t : List V) : cone v (word t) = word (v::t) := by
 lemma coneDiff (v : V) (z : Alternating V) :
     diff V (cone v z) = z - cone v (diff V z) := by
   obtain ⟨a,rfl⟩ := (signs V).mkQ_surjective z
-  change (signs V).mkQ (deletion V (prepend v a)) =
+  change (signs V).mkQ (((deletion V).comp (prepend v)) a) =
     (signs V).mkQ a - (signs V).mkQ (prepend v (deletion V a))
-  rw [← LinearMap.comp_apply,coneIdentity,LinearMap.sub_apply,LinearMap.id_apply,
+  rw [coneIdentity,LinearMap.sub_apply,LinearMap.id_apply,
     LinearMap.comp_apply,map_sub]
 
 def letters (t : List V) : Set V := {v | v ∈ t}
@@ -38,7 +38,9 @@ lemma varyingRel (A : Set V → Op V W) {c : Chain (List V)} (h : Rel V c) :
   induction h generalizing A with
   | zero => exact map_zero _
   | plus _ _ a b => rw [map_add,a,b,add_zero]
-  | scale _ _ ih => rw [map_smul,ih,smul_zero]
+  | scale scalar _ ih =>
+    rw [map_smul,ih]
+    exact smul_zero scalar
   | head v _ ih =>
     have e : (varyingRaw A).comp (prepend v) =
         varyingRaw (fun s => (A (insert v s)).comp (cone v)) := by
@@ -87,7 +89,7 @@ lemma eqWords {B : Set V → Prop} {n} {z : Alternating V} (hz : z ∈ block B n
     (h : ∀ t : List V, t.length = n → B (letters t) → f (word t) = g (word t)) : f z = g z := by
   have e : (f-g) z ∈ (⊥ : Submodule ℤ (Alternating W)) :=
     viaWords hz (f-g) (fun t ht hs => by simp [h t ht hs])
-  simpa using e
+  simpa [sub_eq_zero] using e
 
 lemma onOmissions (t : List V) (f : Op V W) {N : Submodule ℤ (Alternating W)}
     (h : ∀ u : List V, u.length+1 = t.length → letters u ⊆ letters t → f (word u) ∈ N) :
@@ -147,18 +149,17 @@ def thenMap (a : Morph K L) (b : Morph L M) : Morph K M where
   closed n z h := b.closed n _ (a.closed n z h)
   comm n z h := by rw [LinearMap.comp_apply,b.comm _ _ (a.closed _ _ h),a.comm n z h]; rfl
 
+variable [TopologicalSpace X] [TopologicalSpace Y]
+
 def restriction (a : Morph K L) (k : ℕ) : (simplices K).C k →ₗ[ℤ] (simplices L).C k :=
-  ((a.m (k+1)).comp (supported K k).subtype).codRestrict (supported L k) fun z => by
-    have h := z.property
-    rw [supported_eq] at h ⊢
-    exact a.closed _ _ h
+  ((a.m (k+1)).comp (supported K k).subtype).codRestrict (supported L k) fun z =>
+    (supported_eq L k).ge (a.closed (k+1) z.val ((supported_eq K k).le z.property))
 
 def arrow (a : Morph K L) (k : ℕ) : Arrow ((simplices K).window k) ((simplices L).window k) :=
   Chapter07.System.arrow (S := simplices K) (T := simplices L) a.restriction (by
     intro j z
-    have h := (z : supported K (j+1)).property
-    rw [supported_eq] at h
-    exact Subtype.ext (a.comm _ _ h)) k
+    have supportedChain := (supported_eq K (j+1)).le (z : supported K (j+1)).property
+    exact Subtype.ext (a.comm (j+1) _ supportedChain)) k
 
 end Morph
 

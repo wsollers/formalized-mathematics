@@ -49,7 +49,13 @@ lemma realize (x : X) (s : Finset K.V) (hs : s ⊆ K.active x) (hn : s.Nonempty)
   obtain ⟨y,hy⟩ := K.fill x (fun v => if v ∈ s then (s.card : ℝ)⁻¹ else 0)
     (fun v => by split <;> positivity) (by rw [mass,mul_inv_cancel₀ h.ne'])
     (fun v hv => (K.mem_active _ _).mp (hs (by by_contra he; simp [he] at hv)))
-  exact ⟨y,by ext; simp [hy,inv_pos.mpr h]⟩
+  refine ⟨y,?_⟩
+  ext v
+  simp only [mem_active,hy]
+  by_cases inFace : v ∈ s
+  · rw [if_pos inFace]
+    exact iff_of_true (inv_pos.mpr h) inFace
+  · simp [inFace]
 
 lemma singleton (v : K.V) : ∃ x, K.active x = {v} := by
   obtain ⟨x,hx⟩ := K.used v
@@ -109,7 +115,12 @@ lemma gap_cont (s : K.Tile) : Continuous (gap s) := by
     Continuous.finset_inf'_apply (f := fun i x => K.w x i) _ (fun i _ => K.cont i)
   have b : Continuous (ceilOut s) :=
     Continuous.finset_sup'_apply (f := fun i x => if i ∈ s.val then 0 else K.w x i) _
-      (fun i _ => by by_cases h : i ∈ s.val <;> simp [h,K.cont i])
+      (fun i _ => by
+        by_cases inFace : i ∈ s.val
+        · simp only [if_pos inFace]
+          exact continuous_const
+        · simp only [if_neg inFace]
+          exact K.cont i)
   exact (a.sub b).max continuous_const
 
 lemma gap_nn (s : K.Tile) (x : X) : 0 ≤ gap s x := le_max_right _ _
@@ -119,7 +130,7 @@ lemma inside {s : K.Tile} {v : K.V} (hv : v ∈ s.val) (x : X) :
     floorIn s x ≤ K.w x v := Finset.inf'_le _ hv
 lemma outside (s : K.Tile) (v : K.V) (x : X) :
     (if v ∈ s.val then 0 else K.w x v) ≤ ceilOut s x :=
-  Finset.le_sup' _ (Finset.mem_univ v)
+  Finset.le_sup' (fun i => if i ∈ s.val then 0 else K.w x i) (Finset.mem_univ v)
 lemma outer_nn (s : K.Tile) (x : X) : 0 ≤ ceilOut s x := by
   obtain ⟨v,hv⟩ := tile_live s
   simpa [hv] using outside s v x
