@@ -165,7 +165,7 @@ theorem exercise_6_5_10 (u : ℕ → ∀ i, Z i) :
     Chapter01.CauchyIn (equation_6_1 (X := Z)) u ↔
       ∀ i, CauchySeq (p208_l27 i ∘ u) := by
   letI := productMetric bounded
-  exact Metric.cauchySeq_iff.symm.trans (proposition_6_3_4_cauchy bounded u)
+  exact Metric.cauchySeq_iff.symm.trans (proposition_6_3_4_cauchy u)
 abbrev SeriesCauchyCriterion := @exercise_6_5_10
 
 end Vasudeva.MetricSpaces.Chapter06

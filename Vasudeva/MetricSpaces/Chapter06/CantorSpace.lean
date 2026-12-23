@@ -10,9 +10,9 @@ open scoped Uniformity
 
 def bitMetric : MetricSpace Bool :=
   (example_1_2_2_v Bool).space.replaceUniformity (by
-    letI := (example_1_2_2_v Bool).space
-    have discreteStructure : (inferInstance : UniformSpace Bool) = ⊥ := by
-      apply Metric.uniformSpace_eq_bot.mpr
+    let digitMetric := (example_1_2_2_v Bool).space
+    have discreteStructure : digitMetric.toUniformSpace = ⊥ := by
+      apply (@Metric.uniformSpace_eq_bot Bool digitMetric.toPseudoMetricSpace).mpr
       refine ⟨1, one_pos, fun a b distinct => ?_⟩
       change (1:ℝ) ≤ discrete a b
       simp [discrete, distinct]
@@ -82,14 +82,16 @@ theorem p221_l12 (bits : ℕ → Bool) (m : ℕ) :
   exact ⟨fun _ _ => rfl, same.symm ▸ prefixOpen bits m 1, same⟩
 abbrev FixedPrefixOpenCylinder := p221_l12
 
-theorem p221_l19 {bits other : ℕ → Bool} {n : ℕ} (matches : other ∈ matching bits n) :
+theorem p221_l19 {bits other : ℕ → Bool} {n : ℕ} (samePrefix : other ∈ matching bits n) :
     |ternary other - ternary bits| ≤ (3 ^ n : ℝ)⁻¹ ∧
       (3 ^ n : ℝ)⁻¹ ≤ tailMajorant n := by
   constructor
-  · rw [ternary_eq, ternary_eq]
+  · have digitFormula (sequence : ℕ → Bool) : ternary sequence = Real.ofDigits (digit ∘ sequence) :=
+      ternary_eq sequence
+    rw [digitFormula, digitFormula]
     simpa only [Nat.cast_ofNat] using Real.abs_ofDigits_sub_ofDigits_le
       (x := digit ∘ other) (y := digit ∘ bits) (n := n)
-      (fun i used => congrArg digit (matches i used))
+      (fun i used => congrArg digit (samePrefix i used))
   rw [majorantFormula, ← inv_pow]
   have compare := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 3⁻¹)
     (by norm_num : (3:ℝ)⁻¹ ≤ 2/3) n
