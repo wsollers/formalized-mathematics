@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The pinned toolchain compiled all 235 modules and the book aggregate
 with `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 288 source records
+[issue register](coverage/issues.json) tracks the 287 source records
 that remain open.
 
 ## Source inventory
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 283 | 16 | 75 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 283 | 17 | 74 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1637** | **101** | **288** |
+| **Total** | **371 of 371 exercise headings** | **1637** | **102** | **287** |
 
 ## Chapter00
 
@@ -74,7 +74,7 @@ and versions for Hausdorff spaces and bounded domains, respectively.
 The 374 records cover all 122 exercise headings, including 32 lettered
 parts under 13 headings. The 154 exercise records also distinguish separate
 claims, corrections and counterexamples. Of those records 121 have proof
-drafts, two reuse other results and 31 are open.
+drafts, three reuse other results and 30 are open.
 
 The drafts distinguish continuation on a common patch from extension on
 the entire original set. They include Hartogs figures and the triangle,
@@ -195,6 +195,10 @@ The supplied proof of [Proposition 2.4.5](Chapter02/DiscTests.lean)
 (p. 82, `proposition_2_4_5`) applies the proof of part (ii) at the
 maximum of the perturbed comparison difference. A radius can always
 be chosen below the bound at that individual point.
+
+[Exercise 2.4.11](Chapter02/DiscTests.lean) (p. 82, `exercise_2_4_11`)
+asks for the proof of Proposition 2.4.5. It links to the preceding
+proof, which uses the hint to revisit Proposition 2.4.3.
 Part (ii) uses the preceding contradiction argument.
 
 The supplied proof of [Exercise 2.4.14](Chapter02/DiscTests.lean) (p. 82,

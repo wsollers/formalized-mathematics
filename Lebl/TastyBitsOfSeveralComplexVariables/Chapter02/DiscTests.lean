@@ -839,6 +839,10 @@ theorem proposition_2_4_5 {U : Set ℂ} {f : ℂ → EReal} (opened : IsOpen U)
     exact ⟨R,hR,bounds⟩
 abbrev SmallRadiusSubmeanCriterion := @proposition_2_4_5
 
+-- Exercise 2.4.11 requests the reverse implication proved above.
+abbrev exercise_2_4_11 := @proposition_2_4_5
+abbrev SmallRadiusComparisonExercise := @exercise_2_4_11
+
 end ExtendedMeans
 
 theorem exercise_2_4_13 {a : ℂ} {r ε : ℝ} {u : ℂ → ℝ}
