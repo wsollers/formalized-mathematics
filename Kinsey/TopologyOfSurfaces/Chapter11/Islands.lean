@@ -29,7 +29,8 @@ theorem exercise_11_16_2 :
         (abs_lt.mp hx).1,sq_lt_sq.mpr (show |y| < |(1/4:ℝ)| by simpa using hy)]
     rw [← sub_pos,e]
     rcases hn with hn|hn
-    · exact add_pos_of_pos_of_nonneg (mul_pos (sq_pos_of_ne_zero (by linarith)) h₁)
+    · have shiftedNe : x+1 ≠ 0 := by simpa [sub_eq_add_neg] using sub_ne_zero.mpr hn
+      exact add_pos_of_pos_of_nonneg (mul_pos (sq_pos_of_ne_zero shiftedNe) h₁)
         (mul_nonneg (sq_nonneg _) h₂.le)
     · exact add_pos_of_nonneg_of_pos (mul_nonneg (sq_nonneg _) h₁.le)
         (mul_pos (sq_pos_of_ne_zero hn) h₂)
@@ -81,11 +82,12 @@ lemma hollowStationary (u y : ℝ) (hr : u^2+y^2 < 1) :
     have h := hasDerivAt_id' u
     exact (((((h.const_add 1).pow 2).const_sub 5).sub_const (y^2)).sub
       (((((h.pow 2).const_sub 1).sub_const (y^2)).pow 2).const_mul (50/9))).congr_deriv
-      (by ring)
+      (by simp only [Pi.pow_apply]; ring)
   have hy : HasDerivAt (hollow u) (y*(-2+200/9*(1-u^2-y^2))) y := by
     have h := (hasDerivAt_id' y).pow 2
     exact ((h.const_sub (5-(1+u)^2)).sub
-      (((h.const_sub (1-u^2)).pow 2).const_mul (50/9))).congr_deriv (by ring)
+      (((h.const_sub (1-u^2)).pow 2).const_mul (50/9))).congr_deriv
+      (by simp only [Pi.pow_apply]; ring)
   rw [hx.deriv,hy.deriv]
   constructor
   · rintro ⟨h₁,h₂⟩

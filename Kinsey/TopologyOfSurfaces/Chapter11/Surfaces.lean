@@ -66,7 +66,8 @@ theorem exercise_11_24_1 : Continuous puncture ∧ Tangent puncture ∧
       have ht : x.val.2 = 1 := by
         rcases mul_eq_zero.mp h₂ with ht|hr
         · exact (sub_eq_zero.mp ht).symm
-        · simpa [hr,sub_eq_zero,eq_comm] using h₁
+        · rw [hr,ofReal_zero,zero_mul,sub_zero] at h₁
+          simpa using congrArg Complex.re (sub_eq_zero.mp h₁).symm
       have e : normSq x.val.1 + x.val.2^2 = 1 := x.property
       have hz : x.val.1 = 0 := by simpa [ht] using e
       exact Subtype.ext (Prod.ext hz ht)
@@ -98,7 +99,14 @@ theorem exercise_11_24_3 : Continuous stalled ∧ Tangent stalled ∧
         have e : normSq x.val.1 + x.val.2^2 = 1 := x.property
         exact Subtype.ext (Prod.ext h (by simpa [h] using e : x.val.2 = 0))
       · rintro rfl; rfl
-    simp [stalled,Prod.ext_iff,I_ne_zero,sub_eq_zero,he,poles,or_assoc,or_comm,or_left_comm]
+    have conjugateOne : conj x.val.1 = 1 ↔ x.val.1 = 1 := by
+      constructor
+      · intro h
+        simpa using congrArg (starRingEnd ℂ) h
+      · intro h
+        simp [h]
+    simp [stalled,Prod.ext_iff,I_ne_zero,sub_eq_zero,conjugateOne,he,poles,
+      or_assoc,or_comm,or_left_comm]
 abbrev ThreeStagnationPoints := exercise_11_24_3
 
 def torusField (f : Torus → ℂ) (p : Torus) : ℂ × ℂ :=
