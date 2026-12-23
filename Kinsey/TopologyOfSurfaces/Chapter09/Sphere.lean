@@ -66,6 +66,7 @@ theorem p195_l05 {f g : C(Globe,Globe)} (H : f.Homotopy g) :
       h (show (s,x) ∈ u ×ˢ v from ⟨hs,hv (mem_univ _)⟩)
     exact propext ⟨transport _ _ (fun x => by rw [dot_comm]; exact close x),
       transport _ _ close⟩
+  change field f ↔ field g
   simpa only [H.curry_zero,H.curry_one] using
     (Iff.of_eq (loc.apply_eq_of_preconnectedSpace 0 1))
 abbrev TransportTangentFieldAlongDeformation := @p195_l05
