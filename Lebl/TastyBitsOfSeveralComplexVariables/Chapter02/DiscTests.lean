@@ -629,6 +629,61 @@ theorem exercise_2_4_14 {U : Set ℂ} {f : ℂ → ℝ} (opened : IsOpen U)
   exact negative.ne harmonicAtPoint.2.self_of_nhds
 abbrev SubharmonicLaplacianNonnegative := @exercise_2_4_14
 
+-- Lebl's quadratic perturbation. Subtract its maximum on the closed
+-- disc, so that adding it never increases the boundary values.
+theorem proposition_2_4_6 {U : Set ℂ} {f : ℂ → ℝ} (opened : IsOpen U)
+    (smooth : ContDiffOn ℝ 2 f U) :
+    p078_l30 U (fun z => ↑(f z)) ↔ ∀ p ∈ U, 0 ≤ Laplacian.laplacian f p := by
+  refine ⟨exercise_2_4_14 opened smooth,?_⟩
+  intro nonnegative
+  refine ⟨fun _ _ => EReal.coe_ne_top _,
+    (continuous_coe_real_ereal.comp_continuousOn smooth.continuousOn).upperSemicontinuousOn,?_⟩
+  intro a r radius subset g closed harmonic boundary z hz
+  obtain ⟨w,_,maximum⟩ := (isCompact_closedBall a r).exists_isMaxOn
+    ⟨a,mem_closedBall_self radius.le⟩
+    (show ContinuousOn (fun x : ℂ => ‖x‖^2) (closedBall a r) by fun_prop)
+  let M := ‖w‖^2
+  -- radial x = ‖x‖² - 1, hence this is exactly ‖x‖² - M.
+  let Q := (radial : ℂ → ℝ) - (fun _ => M - 1)
+  have radialSmooth : ContDiff ℝ 2 (radial : ℂ → ℝ) :=
+    (contDiff_norm_sq ℝ).sub contDiff_const
+  have quadratic : ContDiff ℝ 2 Q := radialSmooth.sub contDiff_const
+  have trace (x : ℂ) : Laplacian.laplacian Q x = 4 := by
+    unfold Q
+    rw [radialSmooth.contDiffAt.laplacian_sub contDiffAt_const,laplacian_const,
+      Pi.zero_apply,sub_zero,planeLaplacianTrace,radial_hess,radial_hess,
+      real_inner_self_eq_norm_sq,real_inner_self_eq_norm_sq,norm_one,norm_I]
+    norm_num
+  have regular (x) (hx : x ∈ ball a r) : ContDiffAt ℝ 2 f x :=
+    smooth.contDiffAt (opened.mem_nhds (subset (ball_subset_closedBall hx)))
+  have perturbed (t : ℝ) (positive : 0 < t) : (f - g + t • Q) z ≤ 0 := by
+    have scaled : ContDiff ℝ 2 (t • Q) := contDiff_const.smul quadratic
+    apply strictTraceBoundaryMaximum
+      (((smooth.continuousOn.mono subset).sub closed).add scaled.continuous.continuousOn)
+      (fun x hx => ((regular x hx).sub (harmonic x hx).1).add scaled.contDiffAt) _ _ z hz
+    · intro x hx
+      have hg := harmonic x hx
+      have difference : ContDiffAt ℝ 2 (f - g) x := (regular x hx).sub hg.1
+      rw [difference.laplacian_add scaled.contDiffAt,
+        (regular x hx).laplacian_sub hg.1,hg.2.self_of_nhds,Pi.zero_apply,sub_zero,
+        laplacian_smul t quadratic.contDiffAt,trace,smul_eq_mul]
+      exact add_pos_of_nonneg_of_pos (nonnegative x (subset (ball_subset_closedBall hx)))
+        (by positivity)
+    · intro x hx
+      have bound : ‖x‖^2 ≤ M := maximum (sphere_subset_closedBall hx)
+      have shift : Q x ≤ 0 := by
+        change ‖x‖^2 - 1 - (M - 1) ≤ 0
+        linarith
+      exact add_nonpos (sub_nonpos.mpr (EReal.coe_le_coe_iff.mp (boundary x hx)))
+        (mul_nonpos_of_nonneg_of_nonpos positive.le shift)
+  have limit : Tendsto (fun n : ℕ => f z - g z + (1 / ((n : ℝ)+1)) * Q z)
+      atTop (𝓝 (f z - g z)) := by
+    simpa using (tendsto_const_nhds (x := f z - g z)).add
+      ((tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).mul_const (Q z))
+  exact EReal.coe_le_coe (sub_nonpos.mp (le_of_tendsto limit
+    (Eventually.of_forall fun n => perturbed (1 / ((n : ℝ)+1)) (by positivity))))
+abbrev SubharmonicIffLaplacianNonnegative := @proposition_2_4_6
+
 private lemma supporting_slope {φ : ℝ → ℝ} (m : Monotone φ) (c : ConvexOn ℝ univ φ)
     (x : ℝ) : ∃ k ≥ 0, ∀ y, φ x + k * (y - x) ≤ φ y := by
   have hx : x ∈ interior (univ : Set ℝ) := by simp
