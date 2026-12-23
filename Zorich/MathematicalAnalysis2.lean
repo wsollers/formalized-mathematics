@@ -17,3 +17,5 @@ import Zorich.MathematicalAnalysis2.Chapter09.ProgressionTopology
 import Zorich.MathematicalAnalysis2.Chapter09.FunctionTopologies
 import Zorich.MathematicalAnalysis2.Chapter09.GermWeight
 import Zorich.MathematicalAnalysis2.Chapter09.SeparationProblems
+import Zorich.MathematicalAnalysis2.Chapter09.RationalSteps
+import Zorich.MathematicalAnalysis2.Chapter09.SeparableFunctions

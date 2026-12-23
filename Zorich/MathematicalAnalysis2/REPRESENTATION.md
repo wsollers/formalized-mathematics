@@ -295,3 +295,29 @@ specified different germ above the same base point. For germs
 over different points restrict the domain of the section to
 exclude the second point. The proof in Problem 6(d) isolates the
 precise use of T₁ in the earlier closed-set criterion.
+
+Problem 7(b)–(c) (PDF 32:5–9) uses the nondegenerate intervals
+a < b of the function metrics in §9.1. In particular the singleton
+spike argument requires an uncountable interval. The supplied
+proof for continuous functions transports Example 8 along the
+affine map from [0,1] onto [a,b]. The smooth functions embed
+isometrically by the actual derivative tuples in §9.1 Example 10.
+Separability passes to the subspace by a countable base of traces.
+
+For the Riemann classes, choose a partition of mesh below 1/(n+1)
+for each n by Volume I `Chapter06.p353_l24`. These choices are
+fixed for the entire space. Every finite vector of rational heights
+on a partition defines a stair function. It is bounded and continuous
+away from the cuts, hence proper by `Chapter06.theorem_6_1`.
+Round the value at each tag within 1/(n+1). By relative continuity
+the rounded stair functions converge pointwise at all continuity
+points of the original function. The proof of `Chapter06.stair_limit`
+applies to the error raised to power p with the constant majorant
+(2C+1)^p, where C bounds the function. Taking the p-th root gives
+convergence in (9.7) for every real p ≥ 1. All distances use the
+almost-everywhere quotient of §9.1 Example 9.
+
+In Problem 7(c), each singleton indicator belongs to the full space
+of bounded functions, regardless of discontinuity. The disjoint
+open balls of radius 1/2 around them force any dense set to have at
+least the cardinality of the interval.

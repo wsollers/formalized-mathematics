@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers §9.1 through §9.2.4 Problem 7(a) (printed
-pp. 1–15, PDF 18:1–32:4). The next item is Problem 7(b) on PDF 32.
+The source pass covers §§9.1–9.2 (printed pp. 1–15,
+PDF 18:1–32:9). The next item is §9.3 on PDF 32.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -14,8 +14,8 @@ Unreviewed material is outside the current counts.
 | §9.2.1 Basic definitions | 26–30 | 58 | 0 | 0 | 58 |
 | §9.2.2 Subspaces | 30 | 6 | 0 | 0 | 6 |
 | §9.2.3 Direct products | 30 | 6 | 0 | 0 | 6 |
-| §9.2.4 Problems and exercises (through Problem 7(a)) | 31–32 | 28 | 0 | 0 | 28 |
-| Cumulative | 18–32 | 204 | 0 | 7 | 211 |
+| §9.2.4 Problems and exercises | 31–32 | 36 | 0 | 0 | 36 |
+| Cumulative | 18–32 | 212 | 0 | 7 | 219 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -84,6 +84,13 @@ Problems 4–7(a) compute the weight of the germ space, prove
 the closed-set and separation statements, and use the earlier
 dense-set bound. The germ space gives the required example of a
 T₁ space that fails the Hausdorff axiom.
+
+In Problem 7(b) the supplied proof uses affine reparametrization
+and derivative coordinates for the continuous and smooth spaces.
+Rational stair functions on a fixed sequence of partitions give a
+countable dense family in each Riemann space. The singleton spikes
+of Problem 7(c) rule out separability for all bounded functions
+with the supremum distance.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
