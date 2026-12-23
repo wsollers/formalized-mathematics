@@ -22,10 +22,10 @@ pages 328 and 344.
 | Author and progress notes | Written | Reused | Open | Main issue |
 |---|---:|---:|---:|---|
 | [Tao][tao] | 2,701 | 83 | 55 | One converse still lacks a proof from the stated assumption. |
-| [Zorich][zorich] | 3,345 | 216 | 248 | Most missing arguments are in differential calculus. Some applications lack model assumptions. |
+| [Zorich][zorich] | 3,347 | 216 | 248 | Most missing arguments are in differential calculus. Some applications lack model assumptions. |
 | [Bridger][bridger] | 2,684 | 216 | 202 | Fourier convergence and the distinction between classical existence and constructive data. |
 | [Bartle and Sherbert][bartle] | 3,593 | 116 | 102 | Disputed readings and two scan defects; no separate missing proof identified. |
-| **Total** | **12,323** | **631** | **607** | **13,561 source records** |
+| **Total** | **12,325** | **631** | **607** | **13,563 source records** |
 
 An open record means the **original reading** has not been established.
 It may be false, ambiguous, missing a hypothesis, or genuinely unproved.
@@ -58,9 +58,9 @@ cannot be justified in that base, leave the converse open.
 
 [Chapter and appendix notes][zorich] · [Issue records][zorich-issues] · [Source IDs and files][zorich-manifest]
 
-Of 248 open records, 218 have both an obstruction and a correction, five
+Of 248 open records, 219 have both an obstruction and a correction, five
 have only an obstruction, and one has only a correction. The remaining
-24 records include proofs, missing assumptions and interpretation questions.
+23 records include proofs, missing assumptions and interpretation questions.
 
 The [Taylor proofs][taylor] recover coefficients on a punctured domain
 and establish the one-sided vanishing estimate and Peano theorem.
@@ -71,6 +71,9 @@ the real cube root.
 The [iceberg trajectory](Zorich/MathematicalAnalysis1/Chapter05/Curvature.lean)
 in Exercise 5.4.9(g) follows the parabola until the normal reaction
 vanishes. The free-flight arc clears the ice and reaches the ground.
+The [orbit proofs](Zorich/MathematicalAnalysis1/Chapter05/Planetary.lean)
+in Exercise 5.6.7(c) characterize bounded complete noncollision motions
+by the focal ellipse and exhibit an unbounded parabolic solution.
 The [satellite calculation](Zorich/MathematicalAnalysis1/Chapter05/NaturalProblems.lean)
 in Exercise 5.6.1(d) uses the low-orbit speed from §5.1 to bound
 the ideal rocket efficiency between 22.844% and 22.845%.
@@ -149,7 +152,6 @@ components, the limiting logarithm and the empty-domain case.
 
 | Scope | Records | What to do |
 |---|---:|---|
-| Chapter 5, §5.6 | 1 | Distinguish bounded elliptic trajectories from unrestricted inverse-square motion. |
 | Chapter 5, §5.7 and Chapter 6 | 12 | Complete the partial fractions, coefficient system and substitutions on intervals excluding poles. For `p390_l48` and `p403_l43`, define the class of elementary primitives and prove a differential-algebraic obstruction. A series expansion or a special elliptic parameter does not prove non-elementarity. |
 | Chapter 8 | 2 | Two models on PDF 470 lack data. Overflow needs rim height and settling needs particle and boundary-flow assumptions. |
 | Chapters 1–3 | 9 | Specify the base axioms and models for independence and the construction of the reals. Handle the generic polynomial and Gelfond–Schneider claims separately. One prime-counting asymptotic proof can serve `p157_l45` and `example_3_2_36`; divergence alone cannot. |

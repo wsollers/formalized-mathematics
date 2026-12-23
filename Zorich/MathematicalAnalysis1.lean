@@ -103,6 +103,7 @@ import Zorich.MathematicalAnalysis1.Chapter05.ComplexProblems
 import Zorich.MathematicalAnalysis1.Chapter05.Laws
 import Zorich.MathematicalAnalysis1.Chapter05.Oscillation
 import Zorich.MathematicalAnalysis1.Chapter05.NaturalProblems
+import Zorich.MathematicalAnalysis1.Chapter05.Planetary
 import Zorich.MathematicalAnalysis1.Chapter05.Primitives
 import Zorich.MathematicalAnalysis1.Chapter05.RationalPrimitives
 import Zorich.MathematicalAnalysis1.Chapter05.AlgebraicPrimitives

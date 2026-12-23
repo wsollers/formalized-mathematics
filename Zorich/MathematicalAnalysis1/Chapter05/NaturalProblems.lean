@@ -667,7 +667,6 @@ theorem exercise_5_6_7_b (z v : ℝ → ℂ) (clock : ℝ → ℝ)
   rw [current]
   exact second.congr_of_eventuallyEq nearbyRate
 
--- 326:36-37 open exercise exercise_5_6_7_c | The focal identity applies to bounded noncollision orbits arising by squaring. Unrestricted inverse-square motion can be unbound; justify the converse only in the elliptic regime.
 -- 326:38-48 exercise EulerOrbit | Explicit simultaneous Euler step: initial unit circle data drift outward already at the first step.
 theorem exercise_5_6_7_d (h : ℝ) (p : 0 < h) :
     let step := fun z v : ℂ => (z+v*h,v-z*h/↑(‖z‖^3))

@@ -482,6 +482,29 @@ the fuel conversion fraction is 225/523. Substituting the required
 fuel ratio gives 1600/(523(exp(8/3)−1)). Since the cube of exp(8/3)
 is e⁸, rational bounds on e give the stated percentage interval.
 
+For §5.6 Exercise 7(c) (printed p. 305, PDF 326:36–37), the
+instruction to compare with §5.5 Problem 8 suggests reversing the
+construction in part (b). The following converse proof is supplied
+here. The planar motion w is defined for all real times, avoids
+collisions and satisfies the attractive force law with constant μ > 0.
+If r = |w| stays bounded, twice the specific energy E = |v|² − 2μ/r
+is negative. Otherwise the radial scalar product has derivative
+E + μ/r bounded away from zero, yet its square is at most Er² + 2μr.
+
+For κ = √(−E), integrate v/(2w) and exponentiate to continue one
+square root z of w. With phase rate κ/(2r), the pair z and
+q = v·conj(z)/κ rotates harmonically. The phase covers the whole line.
+Writing a and b for its initial position and velocity in this phase,
+the second focus of the squared orbit is a² + b². Problem 8(c) of
+§5.5 converts the sum of distances for the centered ellipse to the
+sum for the squared orbit. To prove coverage, recover cosine and
+sine from the two planar determinants with a and b. Parallel a and
+b would force a collision. Coincident foci allow the circular case.
+
+The unrestricted reading remains open. The solution w = (1 + iu)²
+at physical time u + u³/3 has μ = 2 and radius 1 + u². This parabola
+avoids collisions but escapes every bounded region.
+
 For §5.6 Exercise 7(d), 1,000 simultaneous equal steps of the scalar
 Euler recurrence from one give the following approximate values:
 
