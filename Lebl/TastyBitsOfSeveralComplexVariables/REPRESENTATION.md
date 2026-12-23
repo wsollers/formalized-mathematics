@@ -191,6 +191,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   against continuous data harmonic in its interior. `Plurisubharmonic`
   uses the full preimage of the set on each parametrized complex line.
   The log modulus at zero is `⊥`, not the totalized real logarithm.
+- Exercise 2.4.16 indexes the sequence from zero and sums in `EReal`.
+  The proof establishes `HasSum` over finite subsets before using
+  `tsum`, so the value at a point of divergence to minus infinity is
+  genuinely `⊥`. The local comparison argument uses the finite-sum
+  bounds proved in the course of Exercise 2.4.24.
 - Exercise 2.4.19 uses `EuclideanSpace ℂ (Fin n)` with its real inner
   product to compute the ambient Laplacian. The real inner product
   with the kth coordinate vector is the real part of coordinate k.

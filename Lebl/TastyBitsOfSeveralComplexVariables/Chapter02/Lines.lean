@@ -6,6 +6,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
 import Mathlib.Analysis.Convex.PartitionOfUnity
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+import Mathlib.Data.Finset.Interval
 
 noncomputable section
 namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
@@ -653,6 +654,148 @@ theorem exercise_2_4_24 {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
 abbrev PlurisubharmonicPositiveCombination := @exercise_2_4_24
 
 end PositiveCombinations
+
+section WeightedSeries
+
+variable {D : Set ℂ}
+
+-- For a decreasing family it suffices to compare one member with
+-- each strict harmonic majorant. Compactness makes the choice uniform
+-- over the boundary circle.
+lemma p078_l30.decreasingInf {w : Finset ℕ → ℂ → EReal} (opened : IsOpen D)
+    (sub : ∀ s, p078_l30 D (w s)) (decreases : ∀ z ∈ D, Antitone (fun s => w s z)) :
+    p078_l30 D (fun z => ⨅ s, w s z) := by
+  refine p082_l21 (fun z hz =>
+      ((iInf_le (fun s => w s z) ∅).trans_lt ((sub ∅).1 _ hz).lt_top).ne)
+    (upperSemicontinuousOn_iInf fun s => (sub s).2.1) ?_
+  intro a r radius subset V openV across H harmonic edge x hx
+  by_contra! above
+  obtain ⟨k,larger,smaller⟩ := EReal.exists_between_coe_real above
+  let δ := k - H x
+  have positive : 0 < δ := sub_pos.mpr (EReal.coe_lt_coe_iff.mp larger)
+  let K := fun y => H y + δ
+  have cont : ContinuousOn K V := harmonic.continuousOn.add continuousOn_const
+  have harm : HarmonicOnNhd K V := harmonic.add (harmonicOnNhd_const δ)
+  let patches (s : Finset ℕ) := {z | z ∈ D ∧ z ∈ V ∧ w s z < ↑(K z)}
+  have openPatch (s) : IsOpen (patches s) := by
+    rw [isOpen_iff_mem_nhds]
+    rintro z ⟨hz,inside,strict⟩
+    obtain ⟨b,left,right⟩ := EReal.exists_between_coe_real strict
+    have upper := (sub s).2.1 z hz _ left
+    rw [opened.nhdsWithin_eq hz] at upper
+    have lower := (cont.continuousAt (openV.mem_nhds inside)).eventually
+      (lt_mem_nhds (EReal.coe_lt_coe_iff.mp right))
+    filter_upwards [opened.mem_nhds hz,openV.mem_nhds inside,upper,lower]
+      with y hy hv below greater
+    exact ⟨hy,hv,below.trans (EReal.coe_lt_coe_iff.mpr greater)⟩
+  have covers : sphere a r ⊆ ⋃ s, patches s := by
+    intro z hz
+    have gap := (edge z hz).trans_lt
+      (EReal.coe_lt_coe_iff.mpr (lt_add_of_pos_right (H z) positive))
+    obtain ⟨s,hs⟩ := iInf_lt_iff.mp gap
+    exact mem_iUnion.mpr ⟨s,subset (sphere_subset_closedBall hz),
+      across (sphere_subset_closedBall hz),hs⟩
+  have increasing : Monotone patches := by
+    intro s t st z hz
+    exact ⟨hz.1,hz.2.1,(decreases z hz.1 st).trans_lt hz.2.2⟩
+  obtain ⟨s,hs⟩ := (isCompact_sphere a r).elim_directed_cover patches openPatch covers
+    increasing.directed_le
+  have bound := (sub s).2.2 a r radius subset K (cont.mono across)
+    (harm.mono (ball_subset_closedBall.trans across)) (fun _ hz => (hs hz).2.2.le) x hx
+  have equal : K x = k := by unfold K δ; ring
+  rw [equal] at bound
+  exact smaller.not_ge ((iInf_le (fun s => w s x) s).trans bound)
+
+-- Add the upper bound for the omitted terms to each partial sum.
+-- The corrected sums decrease, and the added real tail tends to zero.
+private lemma weightedSeriesOnDisc {u : ℕ → ℂ → EReal} (opened : IsOpen D)
+    (sub : ∀ i, p078_l30 D (u i)) {M : ℝ} (bound : ∀ i, ∀ z ∈ D, u i z ≤ ↑M)
+    {c : ℕ → ℝ} (pos : ∀ i, 0 < c i) (finite : Summable c) :
+    ∃ F : ℂ → EReal, p078_l30 D F ∧ ∀ z ∈ D, HasSum (fun i => ↑(c i) * u i z) (F z) := by
+  let partialSum (s : Finset ℕ) (z : ℂ) := ∑ i ∈ s, ↑(c i) * u i z
+  let tail (s : Finset ℕ) := ((∑' i, c i) - ∑ i ∈ s, c i) * M
+  let w (s : Finset ℕ) (z : ℂ) := partialSum s z + ↑(tail s)
+  have subsum (s : Finset ℕ) : p078_l30 D (partialSum s) := by
+    induction s using Finset.induction_on with
+    | empty =>
+      simpa [partialSum] using (subharmonic_of_harmonic (U := D) (harmonicOnNhd_const 0))
+    | @insert i s hi ih =>
+      have add := ((sub i).positiveScale (pos i)).add ih
+      simpa only [partialSum,Finset.sum_insert hi] using add
+  have corrected (s) : p078_l30 D (w s) :=
+    (subsum s).add (subharmonic_of_harmonic (harmonicOnNhd_const (tail s)))
+  have decreasing (z) (hz : z ∈ D) : Antitone (fun s => w s z) := by
+    rw [Finset.antitone_iff_forall_insert_le]
+    intro s i hi
+    have term : ↑(c i) * u i z ≤ ↑(c i * M) := by
+      rw [positiveScale_le (pos i),mul_div_cancel_left₀ _ (pos i).ne']
+      exact bound i z hz
+    have adjust : c i * M + tail (insert i s) = tail s := by
+      unfold tail
+      rw [Finset.sum_insert hi]
+      ring
+    unfold w partialSum
+    rw [Finset.sum_insert hi,add_comm (↑(c i) * u i z),add_assoc]
+    exact add_le_add le_rfl ((add_le_add term le_rfl).trans (by
+      rw [← EReal.coe_add,adjust]))
+  let F (z) := ⨅ s, w s z
+  refine ⟨F,p078_l30.decreasingInf opened corrected decreasing,?_⟩
+  intro z hz
+  have converge : Tendsto (fun s => w s z) atTop (𝓝 (F z)) :=
+    tendsto_atTop_iInf (decreasing z hz)
+  have vanish : Tendsto tail atTop (𝓝 0) := by
+    have series : Tendsto (fun s : Finset ℕ => ∑ i ∈ s, c i) atTop (𝓝 (∑' i, c i)) :=
+      finite.hasSum
+    have total : Tendsto (fun _ : Finset ℕ => ∑' i, c i) atTop (𝓝 (∑' i, c i)) :=
+      tendsto_const_nhds
+    simpa [tail] using (total.sub series).mul_const M
+  have small : Tendsto (fun s => (↑(tail s) : EReal)) atTop (𝓝 0) := by
+    simpa using EReal.tendsto_coe.mpr vanish
+  have cont := EReal.continuousAt_add (p := (F z,0)) (.inr (by simp)) (.inr (by simp))
+  have negSmall := small.neg
+  rw [neg_zero] at negSmall
+  have limit : Tendsto (fun s => w s z + -↑(tail s)) atTop (𝓝 (F z + 0)) :=
+    cont.tendsto.comp (converge.prodMk_nhds negSmall)
+  rw [add_zero] at limit
+  refine limit.congr fun s => ?_
+  unfold w partialSum
+  rw [add_assoc,← EReal.coe_neg,← EReal.coe_add,add_neg_cancel,EReal.coe_zero,add_zero]
+
+theorem exercise_2_4_16 {u : ℕ → ℂ → EReal} (opened : IsOpen D)
+    (sub : ∀ i, p078_l30 D (u i))
+    (bounded : ∀ K, IsCompact K → K ⊆ D → ∃ M : ℝ, ∀ i, ∀ z ∈ K, u i z ≤ ↑M)
+    {c : ℕ → ℝ} (pos : ∀ i, 0 < c i) (finite : Summable c) :
+    (∀ z ∈ D, Summable (fun i => ↑(c i) * u i z)) ∧
+    p078_l30 D (fun z => ∑' i, ↑(c i) * u i z) := by
+  have around (z) (hz : z ∈ D) : ∃ r : ℝ, 0 < r ∧ ball z r ⊆ D ∧
+      ∃ F : ℂ → EReal, p078_l30 (ball z r) F ∧
+        ∀ y ∈ ball z r, HasSum (fun i => ↑(c i) * u i y) (F y) := by
+    obtain ⟨r,hr,subset⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (opened.mem_nhds hz)
+    obtain ⟨M,bound⟩ := bounded _ (isCompact_closedBall z r) subset
+    have inside := ball_subset_closedBall.trans subset
+    exact ⟨r,hr,inside,weightedSeriesOnDisc isOpen_ball (fun i => (sub i).mono inside)
+      (fun i _ hy => bound i _ (ball_subset_closedBall hy)) pos finite⟩
+  constructor
+  · intro z hz
+    obtain ⟨_,hr,_,_,_,series⟩ := around z hz
+    exact (series z (mem_ball_self hr)).summable
+  · apply (p082_l11 opened).mpr
+    intro z hz
+    obtain ⟨r,hr,subset,F,localSub,series⟩ := around z hz
+    refine ⟨ball z r,isOpen_ball,mem_ball_self hr,subset,?_⟩
+    refine ⟨fun y hy => (series y hy).tsum_eq.trans_ne (localSub.1 _ hy),?_,?_⟩
+    · intro y hy b hb
+      simp only [(series y hy).tsum_eq] at hb
+      filter_upwards [self_mem_nhdsWithin,localSub.2.1 y hy b hb] with w hw below
+      simpa only [(series w hw).tsum_eq] using below
+    · intro a ρ hρ inside H cont harm edge y hy
+      simp only [(series y (inside (ball_subset_closedBall hy))).tsum_eq]
+      refine localSub.2.2 a ρ hρ inside H cont harm (fun w hw => ?_) y hy
+      rw [← (series w (inside (sphere_subset_closedBall hw))).tsum_eq]
+      exact edge w hw
+abbrev SummablePositiveSubharmonicSeries := @exercise_2_4_16
+
+end WeightedSeries
 
 lemma support_psh {u : E → ℝ} (o : IsOpen U) (c : ContinuousOn u U)
     (h : ∀ p ∈ U, ∃ F : E → ℂ, DifferentiableOn ℂ F U ∧ (F p).re = u p ∧
