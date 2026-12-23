@@ -32,7 +32,7 @@ theorem gridClosedSingleton (z : Grid) : IsClosed {z} := by
   cases z with
   | inl b => exact Eventually.of_forall fun _ _ different => by cases different
   | inr p =>
-    exact (show ∀ᶠ q in Filter.cofinite, q ≠ p from finite_singleton p).mono
+    exact (show ∀ᶠ q in Filter.cofinite, q ≠ p from (finite_singleton p).compl_mem_cofinite).mono
       fun q different _ same => different (Sum.inr.inj same)
 
 theorem gridPointOpen (p : ℕ × ℝ) : IsOpen ({inr p} : Set Grid) := by
@@ -52,17 +52,18 @@ theorem armOpenClosed (a : ℕ ⊕ ℝ) : IsClopen (arm a) := by
         | inl other =>
           exact (finite_empty).subset fun p member =>
             (different (congrArg inl ((show p.1 = row from member.1).symm.trans member.2))).elim
-        | inr column => exact (finite_singleton (row,column)).subset fun p member =>
-            Prod.ext member.1 member.2
+        | inr column =>
+          exact (finite_singleton (row,column)).subset fun p member =>
+            mem_singleton_iff.mpr (Prod.ext member.1 member.2)
       | inr column =>
         cases a with
         | inr other =>
           exact (finite_empty).subset fun p member =>
             (different (congrArg inr ((show p.2 = column from member.1).symm.trans member.2))).elim
-        | inl row => exact (finite_singleton (row,column)).subset fun p member =>
-            Prod.ext member.2 member.1
-    filter_upwards [show (incident b ∩ incident a)ᶜ ∈ Filter.cofinite by
-      simpa [Filter.mem_cofinite] using finite] with p avoids belongs
+        | inl row =>
+          exact (finite_singleton (row,column)).subset fun p member =>
+            mem_singleton_iff.mpr (Prod.ext member.2 member.1)
+    filter_upwards [finite.compl_mem_cofinite] with p avoids belongs
     rintro (impossible | ⟨q,inside,same⟩)
     · cases impossible
     · exact avoids ⟨belongs,Sum.inr.inj same ▸ inside⟩
@@ -84,9 +85,9 @@ theorem armNormal (a : ℕ ⊕ ℝ) : NormalSpace (arm a) := by
   intro A B left right apart
   by_cases inside : (⟨inl a,.inl rfl⟩ : arm a) ∈ A
   · exact ⟨Bᶜ,B,right.isOpen_compl,opened B (disjoint_left.1 apart inside),
-      fun _ member => disjoint_left.1 apart member,Subset.rfl,by simp⟩
+      fun _ member => disjoint_left.1 apart member,Subset.rfl,disjoint_compl_left⟩
   · exact ⟨A,Aᶜ,opened A inside,left.isOpen_compl,Subset.rfl,
-      fun _ member => disjoint_left.1 apart.symm member,by simp⟩
+      fun _ member => disjoint_left.1 apart.symm member,disjoint_compl_right⟩
 
 theorem gridNotNormal : ¬ NormalSpace Grid := by
   intro normal
@@ -101,8 +102,14 @@ theorem gridNotNormal : ¬ NormalSpace Grid := by
   obtain ⟨U,V,left,right,first,second,separated⟩ := normal_separation rowClosed columnClosed apart
   let misses (n : ℕ) := {p : ℕ × ℝ | ¬ (p ∈ incident (inl n) → inr p ∈ U)}
   have small (n : ℕ) : (misses n).Finite := left (inl n) (first ⟨n,rfl⟩)
-  have countable := (countable_iUnion fun n => (small n).countable).image Prod.snd
-  obtain ⟨r,outside⟩ := countable.exists_notMem
+  let missedColumns := Prod.snd '' ⋃ n, misses n
+  have countable : missedColumns.Countable :=
+    (countable_iUnion fun n => (small n).countable).image Prod.snd
+  have proper : missedColumns ≠ univ := by
+    intro full
+    rw [full] at countable
+    exact not_countable_univ countable
+  obtain ⟨r,outside⟩ := (ne_univ_iff_exists_notMem missedColumns).mp proper
   have allRows (n : ℕ) : (inr (n,r) : Grid) ∈ U := by
     by_contra absent
     exact outside ⟨(n,r),mem_iUnion.2 ⟨n,fun present => absent (present rfl)⟩,rfl⟩
@@ -136,7 +143,7 @@ theorem p081_l31_t35 : T35Space Grid ∧ ¬ T4Space Grid := by
         · exact inside
         · exact Classical.byContradiction fun absent => outside ⟨p,fun included => absent (included belongs),rfl⟩
     · exact ⟨{inr p},⟨gridClosedSingleton _,gridPointOpen p⟩,rfl,singleton_subset_iff.2 inside⟩
-  exact ⟨⟨inferInstance,inferInstance⟩,fun normal => gridNotNormal normal.toNormalSpace⟩
+  exact ⟨⟨⟩,fun normal => gridNotNormal normal.toNormalSpace⟩
 abbrev TychonoffGridNotNormal := p081_l31_t35
 end
 
