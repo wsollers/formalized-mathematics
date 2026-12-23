@@ -86,7 +86,11 @@ theorem theorem_10_2 (n : ℕ) : FixedPointProperty (Solid n) := by
     apply continuous_pi
     intro i
     change Continuous (fun y : stdSimplex ℝ (Option (Fin n)) => y.val (some i) * factor n - 1)
-    fun_prop
+    have coordinate : Continuous (fun weights : Option (Fin n) → ℝ => weights (some i)) :=
+      continuous_apply (some i)
+    have simplexCoordinate : Continuous (fun y : stdSimplex ℝ (Option (Fin n)) => y.val (some i)) :=
+      coordinate.comp continuous_subtype_val
+    exact (simplexCoordinate.mul continuous_const).sub continuous_const
   obtain ⟨y,hy⟩ := simplexFixed (Option (Fin n)) (encode ∘ f ∘ decode)
     (he.comp (hf.comp hd))
   exact ⟨decode y,(recovers (f (decode y))).symm.trans (congrArg decode hy)⟩
