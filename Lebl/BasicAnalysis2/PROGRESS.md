@@ -20,9 +20,9 @@ and [issues and exclusions](coverage/issues.json).
 |---|---|---:|---:|---:|
 | 8 | Introduction and §§8.1–8.6, PDF/printed 5–64 | 327 | 35 | 9 |
 | 9 | §§9.1–9.3, PDF/printed 65–90 | 154 | 6 | 4 |
-| 10 | §§10.1–10.7, PDF/printed 91–138 | 325 | 19 | 7 |
+| 10 | §§10.1–10.7, PDF/printed 91–138 | 326 | 19 | 6 |
 | 11 | §§11.1–11.8, PDF/printed 139–208 | 423 | 32 | 14 |
-| **Total** | **276 of 276 exercise headings** | **1229** | **92** | **34** |
+| **Total** | **276 of 276 exercise headings** | **1230** | **92** | **33** |
 
 ## Chapter 8 — Several variables and partial derivatives
 
@@ -96,7 +96,7 @@ counterexamples are separate records, not extra exercise parts.
 | 10.3 Outer volume and nullity | 108–116 | 16 | 23 | 60 | 6 | 1 |
 | 10.4 Oscillation and integrability | 117–122 | 13 | 15 | 38 | 1 | 1 |
 | 10.5 Jordan regions | 123–127 | 9 | 15 | 39 | 5 | 2 |
-| 10.6 Green's theorem | 128–133 | 7 | 12 | 60 | 1 | 2 |
+| 10.6 Green's theorem | 128–133 | 7 | 12 | 61 | 1 | 1 |
 | 10.7 Substitution | 134–138 | 6 | 6 | 34 | 2 | 1 |
 
 The new proof of consistent sides in §10.6 (page 128, `p128_l19`)
@@ -123,7 +123,15 @@ argument matches each given loop with its signed boundary component.
 The coordinate change preserves area and turns the sum of Chapter 9
 work integrals into the real form of the cycle integral.
 
-Seven records remain open.
+For the type III case on pages 129–130 (`p129_l60`), the new proof
+first restricts both graphs to the actual coordinate projections.
+Lebl's two fundamental theorem computations give the signed graph
+formula. Comparison through the common integral of curl identifies it
+with work along arbitrary positive loops, including vertical tangencies
+and corners. This last step uses the independently supplied proof
+above and does not assume that a graph parameter is regular.
+
+Six records remain open.
 
 - Lemma 10.3.9 needs a positive derivative bound for an open target
   ball. A constant map refutes the zero-bound case.
@@ -132,8 +140,8 @@ Seven records remain open.
 - Proposition 10.5.8 and 10.5.3(b) omit boundedness of the continuous
   strip integrand. The drafts give the reciprocal counterexample, the
   bounded case, and a separate formula with inner Darboux envelopes.
-- The subdivision argument and the identification of the two directed
-  graph integrals with work along the given boundary remain separate.
+- The suggested subdivision into type III pieces (`p129_l38`) remains
+  a separate geometric assertion.
 - In 10.7.6 the square-root map has unbounded derivative on the open
   unit interval. The unweighted composition remains proper. The drafts
   separate a bounded weighted integrand from an improper exhaustion
@@ -181,7 +189,7 @@ counterexample and, where applicable, a separate correction:
 
 Chapters 8–11 account for 83 + 34 + 73 + 86 = 276 exercise headings,
 or 398 exercise records with subparts. The volume has 1,355 source
-records in all, including the 34 open originals. Page 208 has only a
+records in all, including the 33 open originals. Page 208 has only a
 running header; pp. 209–217 contain further reading, index and notation,
 not additional exercises or solutions.
 

@@ -186,8 +186,11 @@ proposition to be decided, not asserted as a theorem.
   loop has inward left offsets wherever the interior derivative exists.
   `TypeI`, `TypeII` and `TypeIII` express the graph descriptions alone;
   `PiecewiseDomain` carries the topological and path hypotheses.
-  `GraphCirculation` uses oppositely directed traces, not an assertion
-  that a supplied family of loops is equivalent to these traces.
+  `profilesOfTypeIII` restricts the interval in each strip description
+  to the actual open projection. On a longer interval the two functions
+  could cross outside the projection, giving empty sections and spurious
+  signed integrals. `p129_l60` identifies `GraphCirculation` for any such
+  profiles with work on every supplied positive boundary.
   For Theorem 10.6.4, `Contours.oriented` identifies the indices of the
   supplied paths with the positive cycle of the domain. Each path
   retains its own interval and multiplicity. `RealCoordinates.work`

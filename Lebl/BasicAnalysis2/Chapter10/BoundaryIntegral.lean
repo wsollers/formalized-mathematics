@@ -343,4 +343,75 @@ theorem theorem_10_6_4 (domain : PiecewiseDomain s) (paths : Fin n → Loop)
 
 abbrev GreenTheorem := @theorem_10_6_4
 
+
+/-- The graphs need only bound nonempty sections over the actual projection.
+Restrict any longer witness interval to that projection before integrating. -/
+lemma profileOfTypeI (connected : IsConnected s) (opened : IsOpen s) (vertical : TypeI s) :
+    ∃ A : Profile, s = A.region := by
+  obtain ⟨a,b,f,g,_,lower,upper,description⟩ := vertical
+  let coords : Set ℝ := (fun p : Plane => p 0) '' s
+  have interval : IsConnected coords := connected.image _ (continuous_apply _).continuousOn
+  have openCoords : IsOpen coords := isOpenMap_eval (X := fun _ : Fin 2 => ℝ) 0 _ opened
+  have within : coords ⊆ Ioo a b := by
+    rintro _ ⟨p,hp,rfl⟩
+    rw [description] at hp
+    exact hp.1
+  have left : BddBelow coords := ⟨a,fun _ h => (within h).1.le⟩
+  have right : BddAbove coords := ⟨b,fun _ h => (within h).2.le⟩
+  have interior : coords ⊆ Ioo (sInf coords) (sSup coords) := by
+    intro x hx
+    obtain ⟨l,u,⟨hl,hu⟩,included⟩ := mem_nhds_iff_exists_Ioo_subset.mp (openCoords.mem_nhds hx)
+    obtain ⟨y,ly,yx⟩ := exists_between hl
+    obtain ⟨z,xz,zu⟩ := exists_between hu
+    exact ⟨lt_of_le_of_lt (csInf_le left (included ⟨ly,yx.trans hu⟩)) yx,
+      lt_of_lt_of_le xz (le_csSup right (included ⟨hl.trans xz,zu⟩))⟩
+  obtain ⟨x,hx⟩ := interval.nonempty
+  have smaller : Icc (sInf coords) (sSup coords) ⊆ Icc a b :=
+    Icc_subset_Icc (le_csInf interval.nonempty (fun _ h => (within h).1.le)) (csSup_le interval.nonempty (fun _ h => (within h).2.le))
+  have gap (y : ℝ) (hy : y ∈ Ioo (sInf coords) (sSup coords)) : f y < g y := by
+    obtain ⟨p,hp,rfl⟩ := interval.Ioo_csInf_csSup_subset left right hy
+    rw [description] at hp
+    exact hp.2.1.trans hp.2.2
+  refine ⟨⟨_,_,f,g,(interior hx).1.trans (interior hx).2,lower.mono smaller,upper.mono smaller,gap⟩,?_⟩
+  ext p
+  constructor
+  · intro hp
+    exact ⟨interior ⟨p,hp,rfl⟩,(description.subset hp).2⟩
+  intro hp
+  exact description.symm.subset ⟨within (interval.Ioo_csInf_csSup_subset left right hp.1),hp.2⟩
+
+lemma profilesOfTypeIII (domain : PiecewiseDomain s) (both : TypeIII s) :
+    ∃ A B : Profile, s = A.region ∧ turnAxes ⁻¹' s = B.region := by
+  have swap : Continuous turnAxes := by
+    apply continuous_pi
+    intro i; fin_cases i <;> exact continuous_apply _
+  have same : turnAxes ⁻¹' s = turnAxes '' s := by
+    have twice (z : Plane) : turnAxes (turnAxes z) = z := by ext i; fin_cases i <;> rfl
+    ext z
+    constructor
+    · exact fun hz => ⟨_,hz,twice z⟩
+    rintro ⟨x,hx,rfl⟩
+    rwa [mem_preimage,twice]
+  have connected : IsConnected (turnAxes ⁻¹' s) := by
+    rw [same]; exact domain.2.1.image _ swap.continuousOn
+  obtain ⟨A,vertical⟩ := profileOfTypeI domain.2.1 domain.2.2.1 both.1
+  obtain ⟨B,horizontal⟩ := profileOfTypeI connected (domain.2.2.1.preimage swap) both.2
+  exact ⟨A,B,vertical,horizontal⟩
+
+/-- 129:58–130:124. The two signed trace integrals give the work of the actual
+boundary loops, with no assumptions on the speed of their projections. -/
+theorem p129_l60 (domain : PiecewiseDomain s) (paths : Fin n → Loop)
+    (apart : Pairwise (Function.onFun Disjoint fun j => (paths j).trace))
+    (boundary : frontier s = ⋃ j, (paths j).trace) (positive : ∀ i, PositiveLoop s (paths i))
+    {V : Set Plane} (opened : IsOpen V) (inside : closure s ⊆ V)
+    {P Q : Plane → ℝ} (p : ContDiffOn ℝ 1 P V) (q : ContDiffOn ℝ 1 Q V)
+    {A B : Profile} (vertical : s = A.region) (horizontal : turnAxes ⁻¹' s = B.region) :
+    (∑ i, Chapter09.Work (form P Q) (paths i).path (paths i).a (paths i).b) =
+      GraphCirculation A B P Q := by
+  subst s
+  exact (theorem_10_6_4 domain paths apart boundary positive opened inside p q).2.trans
+    (p130_l105 horizontal opened inside p q).2.symm
+
+abbrev PositiveBoundaryGraphWork := @p129_l60
+
 end Lebl.BasicAnalysis2.Chapter10
