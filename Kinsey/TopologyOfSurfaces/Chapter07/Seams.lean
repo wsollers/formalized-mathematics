@@ -65,7 +65,8 @@ theorem p174_l15 [NeZero n] :
   let Z := example_7_20 S p
   have ev (x) : IsEvenlyCovered Z.proj x (Fin n) :=
     .of_trivialization (Z.mem_localTrivAt_baseSet x)
-  refine ⟨fun b => (ev b).to_isEvenlyCovered_preimage,fun b => ⟨⟨b,0⟩,rfl⟩,fun b => ?_⟩
+  refine ⟨fun b => (ev b).to_isEvenlyCovered_preimage,
+    fun b => ⟨⟨b,(0 : Fin n)⟩,rfl⟩,fun b => ?_⟩
   rw [← Nat.card_congr (ev b).fiberHomeomorph.toEquiv,Nat.card_fin]
 abbrev GluedSheetNumber := @p174_l15
 
@@ -85,7 +86,7 @@ lemma bodyConnection (h : S.Linked) (ht : TransitiveLabels p) [NeZero n] :
     ConnectedSpace (example_7_20 S p).TotalSpace := by
   let Z := example_7_20 S p
   obtain ⟨o,ho⟩ := h.body.1
-  haveI : Nonempty Z.TotalSpace := ⟨⟨o,0⟩⟩
+  haveI : Nonempty Z.TotalSpace := ⟨⟨o,(0 : Fin n)⟩⟩
   refine { toPreconnectedSpace := preconnectedSpace_of_forall_constant ?_, toNonempty := inferInstance }
   intro f hf
   let a (i : Bool) (j : Fin n) (x : B) := (Z.localTriv i).toOpenPartialHomeomorph.symm (x,j)

@@ -151,7 +151,7 @@ theorem example_7_13 (i : Fin 4) :
   have law (t) : (q t)^4 = Wrap t := by
     rw [← p059_l17 t (i.val:ℤ)]
     unfold q Wrap p057_l14
-    rw [show 4 = 2*2 by decide,pow_mul,pow_two,pow_two,← Circle.exp_add,← Circle.exp_add]
+    rw [← Circle.exp_natCast_mul]
     congr 1; push_cast; ring
   have cell : Wrap '' Ioo 0 1 = {1}ᶜ ∧ InjOn Wrap (Ioo 0 1) := by
     simpa using (exercise_7_6_cells 0).2
@@ -173,7 +173,7 @@ theorem exercise_7_4_cells (s t : Set unitInterval) (ht : t.Nonempty) :
     ext z
     exact ⟨fun ⟨x,⟨p,hp,e⟩,h⟩ => ⟨x,e ▸ hp.1,h⟩,fun ⟨x,hx,h⟩ =>
       ⟨x,⟨(x,ht.some),⟨hx,ht.some_mem⟩,rfl⟩,h⟩⟩
-  · intro x; simp [coreCount,stripFace]; omega
+  · intro x; simp [coreCount,stripFace]
   · intro x; simp [sumThree,stripEdge]; omega
 abbrev HorizontalBandCellsAndBoundarySquares := exercise_7_4_cells
 
@@ -184,7 +184,7 @@ theorem exercise_7_5_cells (s : Set unitInterval) :
       mobiusMap (t,1) = freeEdge (spinHalf t) ∧ mobiusMap (t,0) = freeEdge (-spinHalf t) := by
     constructor <;> apply Subtype.ext <;> apply Prod.ext
     · exact (spin_square t).symm
-    · simp [mobiusMap,sweep,freeEdge,band,foldBand,spinHalf,height]
+    · simp [mobiusMap,sweep,freeEdge,band,foldBand,spinHalf,height] <;> norm_num
     · change loopMap t = (-spinHalf t)^2
       simp [spin_square]
     · simp [mobiusMap,sweep,freeEdge,band,foldBand,spinHalf,height]
