@@ -132,7 +132,8 @@ theorem exercise_7_14_zero :
     rw [mul_one_div, div_self (by positivity)]
     norm_num
   have near : dist (saturation n x.val) (g x) < 1/2 := (errorAt uniform n x).trans_lt small
-  norm_num [one, value, Real.dist_eq] at near
+  rw [value, one, Real.dist_eq] at near
+  norm_num at near
 abbrev SaturationHasNoUniformLimitOnTheNonnegativeRay := exercise_7_14_zero
 
 def constantScale (n : ℕ) (_ : ℝ) := reciprocal n

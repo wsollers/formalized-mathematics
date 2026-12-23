@@ -21,6 +21,7 @@ theorem p134_l14 {i j : ℕ} (different : i ≠ j) :
     unfold coordinate spike floorPoint
     split_ifs <;> norm_num
   have lower := p300_l62 (spike i) (spike j) i
+  change dist (coordinate (spike i) i) (coordinate (spike j) i) ≤ _ at lower
   simpa [spike, coordinate, floorPoint, different, Real.dist_eq] using lower
 abbrev DistinctCubeSpikesAreOneUnitApart := @p134_l14
 
@@ -53,16 +54,16 @@ theorem p134_l38 (conserving : definition_1_6_2 d) (center u v : ∀ i, E i)
       intro i _
       have half : r / (2 * Fintype.card ι) = r / Fintype.card ι / 2 := by field_simp
       linarith [left i, right i, dist_triangle_right (u i) (v i) (center i)]
-    _ = r := by simp [nsmul_eq_mul, size.ne']
+    _ = r := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_div_cancel₀ _ size.ne']
 abbrev CoordinateHalfScaleBoxesHaveControlledDiameter := @p134_l38
 
 theorem theorem_7_10_2 (conserving : definition_1_6_2 d) (S : Set (∀ i, E i)) :
     totalFor conserving.1.toSpace S ↔ ∀ i, TotallyBounded ((fun x => x i) '' S) := by
   have cover : totalFor conserving.1.toSpace S ↔ ∀ r > 0,
       ∃ C : Set (∀ i, E i), C.Finite ∧ ∀ x ∈ S, ∃ c ∈ C, d x c < r := by
-    letI := conserving.1.toSpace
-    simp only [totalFor, Metric.totallyBounded_iff, subset_def, mem_iUnion₂, mem_ball]
-    <;> rfl
+    have criterion := @Metric.totallyBounded_iff _ conserving.1.toSpace.toPseudoMetricSpace S
+    simp only [Set.subset_def, mem_iUnion₂, exists_prop, mem_ball] at criterion
+    exact criterion
   rw [cover]
   constructor
   · intro total i

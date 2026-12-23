@@ -14,8 +14,7 @@ theorem p301_l14 (rows : ℕ → BoundedSequences) :
     ∃ x : BoundedSequences, (∀ i, x i = oppositeSigns rows i) ∧ ∀ n, 1 ≤ dist x (rows n) := by
   let x : BoundedSequences := ⟨oppositeSigns rows, memℓp_infty ⟨1, by
     rintro _ ⟨i, rfl⟩
-    unfold oppositeSigns
-    split <;> norm_num⟩⟩
+    by_cases negative : rows i i < 0 <;> norm_num [oppositeSigns, negative]⟩⟩
   refine ⟨x, fun _ => rfl, fun n => ?_⟩
   rw [dist_eq_norm]
   apply le_trans _ (lp.norm_apply_le_norm (by simp) (x - rows n) n)
@@ -50,8 +49,9 @@ theorem p301_l20 (total : TotallyBounded (univ : Set X)) :
       (∀ n x, ∃ y ∈ centers n, dist x y ≤ reciprocal n) ∧
       (⋃ n, centers n).Countable ∧ Dense (⋃ n, centers n) := by
   choose centers finite covers using fun n => p132_l25.mp total _ (reciprocalBounds n).1
-  have near (n : ℕ) (x : X) : ∃ y ∈ centers n, dist x y ≤ reciprocal n :=
-    mem_iUnion₂.mp (covers n (mem_univ x))
+  have near (n : ℕ) (x : X) : ∃ y ∈ centers n, dist x y ≤ reciprocal n := by
+    obtain ⟨y, member, close⟩ := mem_iUnion₂.mp (covers n (mem_univ x))
+    exact ⟨y, member, mem_closedBall.mp close⟩
   refine ⟨centers, finite, near, countable_iUnion fun n => (finite n).countable,
     fun x => Metric.mem_closure_iff.mpr fun r positive => ?_⟩
   obtain ⟨n, small⟩ := (example_6_1_7.eventually (gt_mem_nhds positive)).exists
@@ -75,7 +75,7 @@ theorem exercise_7_20 {family : Set (Set X)} (countable : family.Countable)
 abbrev CountableTotallyBoundedCoversGiveSeparability := @exercise_7_20
 
 theorem p301_l29 (unbounded : ¬ IsBounded (univ : Set X)) :
-    (univ : Set X).Infinite ∧ ∀ w : X, ∃ x : ℕ → X, ∀ n, (n : ℝ)+1 < dist (x n) w := by
+    (univ : Set X).Infinite ∧ ∀ w : X, ∃ x : ℕ → X, ∀ n : ℕ, (n : ℝ)+1 < dist (x n) w := by
   refine ⟨fun finite => unbounded finite.isBounded, fun w => ?_⟩
   have escape (n : ℕ) : ∃ a : X, (n : ℝ)+1 < dist a w := by
     by_contra! bounded
@@ -84,7 +84,7 @@ theorem p301_l29 (unbounded : ¬ IsBounded (univ : Set X)) :
   exact Classical.axiomOfChoice escape
 abbrev UnboundedSpacesAdmitRadiallyEscapingSequences := @p301_l29
 
-theorem p301_l33 {x : ℕ → X} {w : X} (escape : ∀ n, (n : ℝ)+1 < dist (x n) w)
+theorem p301_l33 {x : ℕ → X} {w : X} (escape : ∀ n : ℕ, (n : ℝ)+1 < dist (x n) w)
     (z : X) {k : ℕ} (large : 1 + dist w z ≤ k) :
     ∀ y ∈ SequenceTail x k, 1 ≤ dist y z := by
   rintro _ ⟨n, later, rfl⟩
