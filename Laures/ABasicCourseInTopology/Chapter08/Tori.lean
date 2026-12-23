@@ -56,8 +56,9 @@ abbrev UniversalTorus := example_8_5_16_cover
 
 def example_8_5_16_loops (b : TorusOfDimension n) :
     FundamentalGroup (TorusOfDimension n) b ≃* PeriodLattice n := by
-  obtain ⟨point,projects⟩ := (latticeProjection n).surjective b
-  exact ((latticeProjection n).fundamentalGroupEquiv ⟨point,projects⟩).trans (MulEquiv.inv' _).symm
+  have liftExists := (latticeProjection n).surjective b
+  let baseLift : Fiber (wrapCoordinates n) b := ⟨liftExists.choose, liftExists.choose_spec⟩
+  exact ((latticeProjection n).fundamentalGroupEquiv baseLift).trans (MulEquiv.inv' _).symm
 abbrev TorusLoopLattice := example_8_5_16_loops
 
 def example_8_5_16 (n : ℕ) : Cover.{0,0} (TorusOfDimension n) ≌ Actions (PeriodLattice n) := by
