@@ -509,6 +509,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   The surrounding product neighborhood gives joint analyticity at
   every point over the closed vertical disc. `p170_l34` allows any
   connected base and any initial fiber with the prescribed count.
+- For the weighted argument principle on pp. 171–172,
+  `p171_l52_inner` uses radii tending to r from below. The exact
+  value is attained eventually. `p171_l52_counterexample` proves
+  nonintegrability independently of Lean's default value for an
+  undefined integral. `p171_l52_powers` uses the original radius
+  when the fiber is holomorphic on a neighborhood of the closed disc.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**

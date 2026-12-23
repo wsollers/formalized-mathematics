@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 236 modules and the book aggregate is
+The build target for all 237 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 262 source records
 that remain open.
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 201 | 15 | 69 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 204 | 15 | 69 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1662** | **102** | **262** |
+| **Total** | **371 of 371 exercise headings** | **1665** | **102** | **262** |
 
 ## Chapter00
 
@@ -564,7 +564,7 @@ Source pages, drafts and records were reviewed as text and images only.
 
 ## Chapter06
 
-The 285 records cover 66 exercise headings (9, 11, 4, 7, 9, 8, 11 and 7
+The 288 records cover 66 exercise headings (9, 11, 4, 7, 9, 8, 11 and 7
 by section). The 87 exercise records include subparts, alternatives,
 counterexamples and intermediate claims: 59 drafts, 28 open. The distinct
 exercise labels across Chapters 1–6 match the source: 66, 122, 42, 57, 18
@@ -594,8 +594,16 @@ regular germs. The ledger separates the empty-set exception in 6.5.10,
 the bounded-set obstruction to fixed-parameter interpolation in 6.7.8
 and the counterexample to the converse in 6.7.9.
 
-Open work includes the weighted boundary integral, lifting
-through collisions, factoriality, the general analytic Nullstellensatz,
+On pp. 171–172, the literal boundary assertion `p171_l52` stays open.
+The function z(4 + (z − 1) exp(1/(z − 1))) has just one simple zero
+in the unit disc and extends continuously to its closure. Its logarithmic
+derivative on the circle cannot be integrable, since that would make
+1/(z − 1) integrable too (`p171_l52_counterexample`). The supplied
+inner-circle interpretation `p171_l52_inner` works for the printed
+hypotheses. The preparation setting already gives holomorphy around
+the closed disc, and `p171_l52_powers` gives the stated formula there.
+
+Open work includes lifting through collisions, factoriality, the general analytic Nullstellensatz,
 singular-locus analyticity and dimension bounds, component factors,
 local parametrization, Puiseux branches and extension of singular germs.
 The relative topology and principal-ideal cases do not supply these results.
@@ -618,9 +626,9 @@ normal families, poles and residues, the weighted argument principle,
 Rouché and Hurwitz, holomorphic reflection, and infinite product criteria.
 
 `circle_count_near` gives an alternative local count by Rouché.
-Chapter 6 now uses `circle_moment` for the constant weight in
-`p170_l34`. The boundary regularity in the weighted statement on
-page 171 needs separate treatment.
+Chapter 6 uses `circle_moment` for the constant weight on page 170,
+for the inner-circle correction on page 171 and for the power weights
+in the preparation argument.
 
 **Open:** Jordan separation and the interior index, boundary decomposition
 and approximation, the general boundary forms of Cauchy and Green, the
