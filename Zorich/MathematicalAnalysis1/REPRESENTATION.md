@@ -694,6 +694,28 @@ The other two nonpositive cross products then sum to the strictly
 positive square ((p−r)(q−s))². This contradiction accounts
 for changes of pairing and for shared roots.
 
+For §5.7 Exercise 5(d) (printed p. 327, PDF 348:10–22) put
+w = γt+1 and x = (αt+β)/w. The chart gives
+
+P(x) = L(t)² H(t) / w⁴,   H(t) = A(1+m t²)(1+n t²),   A = ±1.
+
+In the even case of part (c) absorb the positive square root
+of the absolute leading scalar in L. If the quartic is
+k(x−r)²((x−b)²+d), use x=t+b. For d ≠ 0 the two factors
+under the square root are 1+t²/d and 1, with sign determined
+by kd. The multiplier L is √|kd| (t+b−r). For d = 0 the two
+factors are 1 and L = √|k| (t+b−r)t, with sign determined by k.
+
+Since √(L²) = |L|, choose σ = ±1 on each branch with σL = |L|.
+Both choices work at a zero of L. The second variable of R becomes
+σL(t)√H(t)/w². Polynomial induction clears powers of w in
+each of the two polynomials separately. Combining the results
+introduces only the excluded chart denominator w. Thus on w ≠ 0
+the new denominator is nonzero exactly at the original regular
+points. The inverse of the chart requires α−γx ≠ 0. The proof
+also records dx/dt = (α−βγ)/w² for the subsequent integration.
+The radical identities apply on the real domain P(x) ≥ 0.
+
 For §5.7 Exercise 5(j) (printed p. 327, PDF 348:47–65), the scan
 shows √m₁ in all four substitutions. The hypothesis |m₁| > |m₂| > 0
 allows m₁ = −2 and m₂ = −1. The supplied proof in

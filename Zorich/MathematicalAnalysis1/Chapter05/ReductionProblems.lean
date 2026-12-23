@@ -216,7 +216,7 @@ theorem exercise_5_7_5_c_corrected (p q r s z w : ℝ) (h : w ≠ 0) :
     ((z/w)^2+p*(z/w)+q)*((z/w)^2+r*(z/w)+s) =
     ((z^2+p*z*w+q*w^2)*(z^2+r*z*w+s*w^2))/w^4 := by field_simp <;> ring
 
--- 348:10-22 open exercise exercise_5_7_5_d | Produce a nondegenerate real Möbius chart with even factored quartic under the radical, separating repeated roots and zero constant terms.
+-- 348:10-22 exercise QuarticRadicalSubstitution | QuarticRadical treats both signs of each removed square factor and preserves the poles.
 -- 348:23-26 exercise RadicalConjugation | After grouping even and odd powers of √y, multiply by the conjugate, off the conjugate poles.
 theorem exercise_5_7_5_e (p : 0 < y) (q : C^2-y*D^2 ≠ 0) :
     (A+√y*B)/(C+√y*D) = (A*C-y*B*D)/(C^2-y*D^2)+

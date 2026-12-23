@@ -30,8 +30,8 @@ and links from the two semester review lists.
 | §5.4 Study of functions | 255–284 | 116 | 20 | 14 | 150 |
 | §5.5 Complex numbers and elementary functions | 284–308 | 115 | 19 | 6 | 140 |
 | §5.6 Natural science applications | 308–326 | 74 | 0 | 5 | 79 |
-| §5.7 Primitives | 327–350 | 137 | 10 | 15 | 162 |
-| Chapter 5 | 192–350 | 687 | 74 | 50 | 811 |
+| §5.7 Primitives | 327–350 | 138 | 10 | 14 | 162 |
+| Chapter 5 | 192–350 | 688 | 74 | 49 | 811 |
 | §6.1 Tagged sums and integrability | 351–369 | 85 | 1 | 2 | 88 |
 | §6.2 Linearity, additivity and monotonicity | 369–380 | 41 | 0 | 4 | 45 |
 | §6.3 The integral and the derivative | 380–395 | 70 | 1 | 6 | 77 |
@@ -96,7 +96,7 @@ and links from the two semester review lists.
 | §§F.3.5–6 Continuous and higher derivatives | 613–614 | 6 | 0 | 0 | 6 |
 | Problems 4–6 | 614 | 13 | 0 | 0 | 13 |
 | Appendix F | 606–614 | 72 | 1 | 6 | 79 |
-| Cumulative | 22–614 | 3,356 | 216 | 244 | 3,816 |
+| Cumulative | 22–614 | 3,357 | 216 | 243 | 3,816 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -163,8 +163,8 @@ with a separate obstruction and correction:
 **Chapter 5.** Reviewed rendered pages and numbered text through PDF 350:33.
 The inventory includes Figs. 5.1–34, Tables 5.1–4 and all parts of the
 5, 7, 15, 9, 8, 7 and 12 exercises in the seven sections, respectively.
-Of 50 open items, 44 have linked obstructions, 43 of those also have
-separate corrections. The other 6 record proof, interpretation or model
+Of 49 open items, 44 have linked obstructions, 43 of those also have
+separate corrections. The other 5 record proof, interpretation or model
 gaps. A linked obstruction need not settle every clause of the problem.
 
 - §§5.1–2: mirror normalization, exponential base-point notation and two
@@ -373,8 +373,13 @@ gaps. A linked obstruction need not settle every clause of the problem.
   The supplied correction factors every real quartic, then
   either separates a repeated real factor or constructs two
   simultaneous even factors over a fourth power.
-  Gaps include non-elementarity and the remaining elliptic charts
-  and poles. In Exercise 5(e–h) (`p348_l23`, printed
+  [Exercise 5(d)](Chapter05/QuarticRadical.lean)
+  (`exercise_5_7_5_d`, printed p. 327) removes the real square
+  factors on their respective sign branches. The supplied proof
+  constructs the transformed polynomial quotient and verifies
+  its pole conditions, the inverse and the derivative.
+  Gaps include non-elementarity and reduction of elliptic integrals
+  modulo elementary terms. In Exercise 5(e–h) (`p348_l23`, printed
   p. 327), the supplied proof groups the polynomial powers first in
   the radical and then in x. It reduces each fraction separately and
   cancels the intermediate denominator before evaluation.
@@ -646,20 +651,20 @@ for this appendix.
 ## End of the source pass
 
 The totals above reconcile the eight chapters, both examination units and
-six appendices in [SOURCE.md](SOURCE.md). The book imports all 261 modules,
+six appendices in [SOURCE.md](SOURCE.md). The book imports all 270 modules,
 including the nine in Appendix F. Of 333 exclusion records, 329 cover
 exposition and review links within PDF 22–614, including 27 in F. The
 other four identify the front matter (1–21), references (615–618),
 subject index (619–628) and name index (629–630).
 
-Of the 244 open originals, 222 have both a linked obstruction and a
+Of the 243 open originals, 222 have both a linked obstruction and a
 correction. Two have an obstruction only (`p267_l04`,
 `exercise_8_6_4_e`). One has a
 correction only (`example_8_7_8`). These links do not establish every
 clause of the originals, especially the remaining integration constructions.
 
-The other 19 records concern proofs, missing model assumptions or
-interpretations. Chapters 1, 2, 3, 5, 6 and 8 contribute 1, 6, 2, 6, 2
+The other 18 records concern proofs, missing model assumptions or
+interpretations. Chapters 1, 2, 3, 5, 6 and 8 contribute 1, 6, 2, 5, 2
 and 2 respectively. The rank theorem now covers deficient
 constant rank, including zero, and gives the functional dependence
 corollary for every positive finite order of smoothness.
