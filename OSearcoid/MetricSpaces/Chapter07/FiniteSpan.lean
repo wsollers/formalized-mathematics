@@ -96,7 +96,7 @@ theorem closedFromExtraction {S : Set E} (extract : extractsIn S) : IsClosed S :
 
 theorem p301_l45 : extractsIn ((⊥ : Submodule K E) : Set E) := by
   intro x inside _
-  have zero : x = fun _ => 0 := funext fun n => Submodule.mem_bot.mp (inside n)
+  have zero : x = fun _ => 0 := funext fun n => (Submodule.mem_bot K).mp (inside n)
   subst x
   exact ⟨0, Submodule.zero_mem _, id, strictMono_id, tendsto_const_nhds⟩
 abbrev ZeroSubspaceAlreadyAdmitsBoundedExtraction := @p301_l45

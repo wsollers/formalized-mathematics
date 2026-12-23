@@ -103,10 +103,13 @@ theorem example_7_13_4 :
       ⟨z, theorem_6_7_2_v.mpr (.inr near)⟩
   refine ⟨fun property => example_7_13_4_selection
     (theorem_7_11_1_iv.mp property _ example_7_13_4_bounded), ?_, ?_⟩
-  · apply closure_eq_iff_isClosed.mp
-    rw [Chapter03.theorem_3_6_8_i, absent, union_empty]
-  exact Subset.antisymm (fun _ isolated => isolated.1)
-    (fun x member => ⟨member, by rw [absent]; simp⟩)
+  · have closureFormula := @Chapter03.theorem_3_6_8_i ℝ exponentialMetric (range negativeIntegers)
+    rw [absent, union_empty] at closureFormula
+    exact (p071_l24 example_7_13_4_topology.1
+      (fun topology => @IsClosed ℝ topology (range negativeIntegers))).mp
+      (closure_eq_iff_isClosed.mp closureFormula)
+  change range negativeIntegers \ AccumulationPoints (range negativeIntegers) = range negativeIntegers
+  rw [absent, sdiff_empty]
 abbrev ClosedIsolatedBoundedNegativeIntegersDisproveUniversalNearestPoints :=
   example_7_13_4
 
