@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The pinned toolchain compiled all 108 modules and the book aggregate
+The pinned toolchain compiled all 109 modules and the book aggregate
 with `lake build Lebl.BasicAnalysis2`. The [issue register](coverage/issues.json)
 tracks statements that remain unresolved as printed. The notes below
 describe the original source inventory.
@@ -19,10 +19,10 @@ and [issues and exclusions](coverage/issues.json).
 | Chapter | Reviewed scope | Implemented | Referenced | Open |
 |---|---|---:|---:|---:|
 | 8 | Introduction and §§8.1–8.6, PDF/printed 5–64 | 327 | 35 | 9 |
-| 9 | §§9.1–9.3, PDF/printed 65–90 | 153 | 6 | 5 |
+| 9 | §§9.1–9.3, PDF/printed 65–90 | 154 | 6 | 4 |
 | 10 | §§10.1–10.7, PDF/printed 91–138 | 322 | 19 | 10 |
 | 11 | §§11.1–11.8, PDF/printed 139–208 | 423 | 32 | 14 |
-| **Total** | **276 of 276 exercise headings** | **1225** | **92** | **38** |
+| **Total** | **276 of 276 exercise headings** | **1226** | **92** | **37** |
 
 ## Chapter 8 — Several variables and partial derivatives
 
@@ -63,9 +63,14 @@ and the accumulation of corners, not a rendered plot.
 |---|---:|---:|---:|---:|---:|---:|
 | 9.1 Differentiation under the integral | 65–70 | 9 | 14 | 29 | 0 | 0 |
 | 9.2 Path integrals | 71–82 | 15 | 25 | 75 | 3 | 3 |
-| 9.3 Path independence | 83–90 | 10 | 11 | 49 | 3 | 2 |
+| 9.3 Path independence | 83–90 | 10 | 11 | 50 | 3 | 1 |
 
-Five records remain open:
+Exercise 9.3.7, Hint 2 (p. 89, `p089_l28`) now has a supplied proof.
+On each short smooth piece, the velocity estimate keeps nonconsecutive
+balls disjoint. At a corner the two chains share one ball. The existing
+proof of the exercise still normalizes potentials by accumulated work.
+
+Four records remain open:
 
 - On p. 74, two simple loops with the same image need not start at the
   same point. The draft moves the seam before constructing an interval
@@ -73,8 +78,6 @@ Five records remain open:
 - The extension on p. 77 and its exercise 9.2.14 are separate records.
   Two squares meeting at one vertex allow reversal of just one lobe,
   changing the integral of `y dx` from `−2` to `0`.
-- The ordered ball-chain hint for 9.3.7 is not established. The proof of
-  the exercise uses normalized potentials on overlapping charts instead.
 - In 9.3.10 the distinct intersection count does not bound winding.
   A circle traversed twice meets the cut in only one point. The drafts
   give the integer period and a bound using parameter visits.
@@ -158,7 +161,7 @@ counterexample and, where applicable, a separate correction:
 
 Chapters 8–11 account for 83 + 34 + 73 + 86 = 276 exercise headings,
 or 398 exercise records with subparts. The volume has 1,355 source
-records in all, including the 38 open originals. Page 208 has only a
+records in all, including the 37 open originals. Page 208 has only a
 running header; pp. 209–217 contain further reading, index and notation,
 not additional exercises or solutions.
 

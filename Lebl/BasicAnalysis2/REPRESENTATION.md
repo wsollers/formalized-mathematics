@@ -122,6 +122,13 @@ proposition to be decided, not asserted as a theorem.
   determined by angular work divided by `2π`. A parameter visit is a
   member of the preimage of the cut in the closed parameter interval,
   not just an image point.
+- **Ordered cover.** For Exercise 9.3.7, Hint 2 (p. 89, lines 28–29),
+  `BallChain V A D B` builds a finite sequence recursively. Its two ends
+  are `A` and `B`, and `D` is the union of its interior balls. A link
+  records an intersection. A splice identifies one common ball and
+  separates all sets strictly before it from all sets strictly after it.
+  `OrderedBallCover` gives the end balls explicitly. Every ball lies in
+  `V`, so the star-shaped potential theorem applies on each one.
 - **Primitives.** `Trip` records endpoints and work. `Joined` permits the
   empty trip at equal endpoints. `EndpointWork` selects a cost; its value
   has meaning under path independence and reachability. `ClosedForm`
