@@ -422,3 +422,17 @@ The moving bump uses convergence of symmetric Riemann truncations with
 real radii increasing to infinity. The geometric sums in Exercise 3.2.2
 are prefixes of the powers starting at exponent one. Restoring the
 constant term aligns them with Analysis I Lemma 7.3.3.
+
+## §3.3 Uniform limits and continuity
+
+The proof of Proposition 3.3.3 constructs the sequence of limiting
+values on the positive indices. Its zeroth entry repeats the first,
+so Chapter 1 completeness applies. The theorem returns that sequence
+and its shared limit with the limit function on the original domain.
+
+`BoundedRangeIn` follows Definition 1.5.3 at every possible center.
+`BoundedMapIn` requires one covering ball as in Exercise 3.2.4. They
+coincide for nonempty targets. Proposition 3.3.6 proves the range
+version directly, and Exercise 3.3.6 also proves the covering ball
+version and the resulting common bound. Exercise 3.3.5 uses the
+powers from Example 3.2.4 and points n/(n+1) approaching one.

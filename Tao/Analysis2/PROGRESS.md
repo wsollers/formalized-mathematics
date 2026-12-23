@@ -17,19 +17,22 @@
 | 2 | §2.5, remaining exercises and results through PDF 52 | 39 | 0 | 0 |
 | 3 | Chapter introduction and §3.1, PDF 53 through PDF 56 line 17, all six exercises | 22 | 0 | 0 |
 | 3 | §3.2, PDF 56 line 18 through PDF 60 line 15, all four exercises | 28 | 0 | 1 |
-| **Total** | **438 records** | **433** | **0** | **5** |
+| 3 | §3.3, PDF 60 line 16 through PDF 62 line 31, all eight exercises | 18 | 0 | 1 |
+| **Total** | **457 records** | **451** | **0** | **6** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
 The [issue ledger](coverage/issues.json) describes source defects and exclusions in the
 reviewed material. All 44 exercises of Chapter 1 are included. Chapter 2
-includes all 51 exercises, including the optional section. Five literal
+includes all 51 exercises, including the optional section. Six literal
 readings remain open. The two global claims in Corollary 2.2.3(a)
 have checked counterexamples and pointwise corrections. In §2.5 the
 empty and singleton spaces show where nonemptiness and nontriviality
 are needed. Both corrected criteria are proved. In §3.2 the
 claim that uniform convergence requires a domain metric fails on an
 indiscrete pair. The corrected criterion is proved for any domain.
+In §3.3 the empty target exposes an exception to the covering ball
+criterion. Both formulations of boundedness preservation are proved.
 
-The next item is §3.3 on PDF 60. Chapters 4–8 have only been mapped
+The next item is §3.4 on PDF 62. Chapters 4–8 have only been mapped
 by page.

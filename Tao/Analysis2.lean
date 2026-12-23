@@ -23,3 +23,6 @@ import Tao.Analysis2.Chapter03.Powers
 import Tao.Analysis2.Chapter03.DisappearingArea
 import Tao.Analysis2.Chapter03.Shifts
 import Tao.Analysis2.Chapter03.GeometricSums
+import Tao.Analysis2.Chapter03.UniformContinuityLimits
+import Tao.Analysis2.Chapter03.MovingArguments
+import Tao.Analysis2.Chapter03.UniformBounds
