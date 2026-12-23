@@ -1761,6 +1761,122 @@ theorem theorem_2_4_10 {n : ℕ} {U : Set (EuclideanSpace ℂ (Fin n))}
     exact ⟨r,small,subset⟩
 abbrev SmoothPlurisubharmonicMajorants := @theorem_2_4_10
 
+section PluriharmonicSmoothing
+
+variable {n : ℕ} {D : Set (EuclideanSpace ℂ (Fin n))}
+  {u : EuclideanSpace ℂ (Fin n) → ℝ}
+
+private lemma shiftedPluriharmonic (h : definition_2_4_8 D u) (M : ℝ) :
+    p084_l03 D (fun z => ↑(u z + M)) := by
+  have cont : ContinuousOn (fun z => u z + M) D := h.1.continuousOn.add continuousOn_const
+  exact ⟨fun _ _ => EReal.coe_ne_top _,
+    (continuous_coe_real_ereal.comp_continuousOn cont).upperSemicontinuousOn,
+    fun a b => subharmonic_of_harmonic ((h.2 a b).add (harmonicOnNhd_const M))⟩
+
+-- A pluriharmonic function needs no lower cutoff. A constant shift
+-- on the whole support makes the cutoff inactive. The shift passes
+-- through convolution unchanged since the kernel has mass one.
+private lemma shiftedMollification (h : definition_2_4_8 D u)
+    {C ε : ℝ} (pos : 0 < C) (radius : 0 < ε)
+    (mass : (∫ w : EuclideanSpace ℂ (Fin n), p086_l11 C ε w) = 1)
+    {x : EuclideanSpace ℂ (Fin n)} (inside : x ∈ innerRegion D ε)
+    {M : ℝ} (lower : ∀ y ∈ closedBall x ε, -1 / ε ≤ u y + M) :
+    mollified volume (fun z => ↑(u z + M)) C ε x =
+      (∫ w, u (x - w) * p086_l11 C ε w) + M := by
+  let v (z) := (↑(u z + M) : EReal)
+  let kernel := p086_l11 (G := EuclideanSpace ℂ (Fin n)) C ε
+  have sub := shiftedPluriharmonic h M
+  obtain ⟨_,integrable,swap,_⟩ := p086_l71 volume sub.1 sub.2.1 pos radius inside
+  obtain ⟨smooth,_,support,compact⟩ := p086_l14 (G := EuclideanSpace ℂ (Fin n)) pos radius
+  have separate : (fun w => truncatedData v ε (x - w) * kernel w) =
+      (fun w => u (x - w) * kernel w + M * kernel w) := by
+    funext w
+    by_cases zero : kernel w = 0
+    · simp [zero]
+    have hw : w ∈ ball (0 : EuclideanSpace ℂ (Fin n)) ε := by rw [← support]; exact zero
+    have sample : x - w ∈ closedBall x ε := by
+      simpa [mem_closedBall,dist_eq_norm] using (mem_ball_zero_iff.mp hw).le
+    have value : truncatedData v ε (x - w) = u (x - w) + M := by
+      unfold truncatedData v
+      rw [sup_eq_left.mpr (EReal.coe_le_coe (lower _ sample)),EReal.toReal_coe]
+    rw [value,add_mul]
+  have constant : Integrable (fun w => M * kernel w) :=
+    (smooth.continuous.integrable_of_hasCompactSupport compact).const_mul M
+  change Integrable (fun w => truncatedData v ε (x - w) * kernel w) at integrable
+  rw [separate] at integrable
+  have data : Integrable (fun w => u (x - w) * kernel w) := by
+    exact (integrable.sub constant).congr (Eventually.of_forall fun w => add_sub_cancel_right _ _)
+  rw [swap]
+  change (∫ w, truncatedData v ε (x - w) * kernel w) = _
+  rw [separate,integral_add data constant,integral_const_mul,show (∫ w, kernel w) = 1 from mass,
+    mul_one]
+
+private lemma pluriharmonicRadialLower (opened : IsOpen D) (h : definition_2_4_8 D u)
+    {C ε : ℝ} (pos : 0 < C) (radius : 0 < ε)
+    (mass : (∫ w : EuclideanSpace ℂ (Fin n), p086_l11 C ε w) = 1)
+    {x : EuclideanSpace ℂ (Fin n)} (inside : x ∈ innerRegion D ε) :
+    u x ≤ ∫ w, u (x - w) * p086_l11 C ε w := by
+  have subset : closedBall x ε ⊆ D := by
+    obtain ⟨r,larger,subset⟩ := inside
+    exact (closedBall_subset_closedBall larger.le).trans subset
+  obtain ⟨M,bound⟩ := (isCompact_closedBall x ε).exists_bound_of_continuousOn
+    (h.1.continuousOn.mono subset)
+  have lower (y) (hy : y ∈ closedBall x ε) : -1 / ε ≤ u y + M := by
+    have left := (abs_le.mp (show |u y| ≤ M from bound y hy)).1
+    rw [neg_div]
+    linarith [one_div_pos.mpr radius]
+  have estimate := EReal.coe_le_coe_iff.mp (p087_l37 opened (shiftedPluriharmonic h M)
+    pos radius mass inside)
+  rw [shiftedMollification h pos radius mass inside lower] at estimate
+  exact le_of_add_le_add_right estimate
+
+private lemma pluriharmonicRadialIdentity (opened : IsOpen D) (h : definition_2_4_8 D u)
+    {C ε : ℝ} (pos : 0 < C) (radius : 0 < ε)
+    (mass : (∫ w : EuclideanSpace ℂ (Fin n), p086_l11 C ε w) = 1)
+    {x : EuclideanSpace ℂ (Fin n)} (inside : x ∈ innerRegion D ε) :
+    (∫ w, u (x - w) * p086_l11 C ε w) = u x := by
+  have negative : definition_2_4_8 D (-u) := ⟨h.1.neg,fun a b => (h.2 a b).neg⟩
+  have other := pluriharmonicRadialLower opened negative pos radius mass inside
+  simp only [Pi.neg_apply,neg_mul,integral_neg,neg_le_neg_iff] at other
+  exact le_antisymm other (pluriharmonicRadialLower opened h pos radius mass inside)
+
+theorem exercise_2_4_28 (opened : IsOpen D) (h : definition_2_4_8 D u) :
+    (∀ C ε : ℝ, 0 < C → 0 < ε →
+      (∫ w : EuclideanSpace ℂ (Fin n), p086_l11 C ε w) = 1 →
+      ∀ x ∈ innerRegion D ε, (∫ w, u (x - w) * p086_l11 C ε w) = u x) ∧
+    ContDiffOn ℝ ∞ u D := by
+  refine ⟨fun _ _ pos radius mass _ inside =>
+    pluriharmonicRadialIdentity opened h pos radius mass inside,?_⟩
+  intro x hx
+  obtain ⟨C,pos,_,unit⟩ := p086_l16 (G := EuclideanSpace ℂ (Fin n)) volume
+  obtain ⟨r,positive,subset⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (opened.mem_nhds hx)
+  -- Use a single shift for all centers near x.
+  obtain ⟨M,bound⟩ := (isCompact_closedBall x r).exists_bound_of_continuousOn
+    (h.1.continuousOn.mono subset)
+  let ε := r / 3
+  have radius : 0 < ε := by unfold ε; positivity
+  have inside : x ∈ innerRegion D ε := ⟨r,by unfold ε; linarith,subset⟩
+  have sub := shiftedPluriharmonic h M
+  have smooth := (p086_l71 volume sub.1 sub.2.1 pos radius inside).2.2.2
+  apply ContDiffAt.contDiffWithinAt
+  apply (smooth.sub (contDiffAt_const (c := M))).congr_of_eventuallyEq
+  filter_upwards [(innerRegion_open D ε).mem_nhds inside,ball_mem_nhds x radius] with y hy near
+  have lower (z) (hz : z ∈ closedBall y ε) : -1 / ε ≤ u z + M := by
+    have small : z ∈ closedBall x r := by
+      apply mem_closedBall.mpr
+      have close := mem_ball.mp near
+      have sample := mem_closedBall.mp hz
+      unfold ε at close sample
+      linarith [dist_triangle z y x]
+    have left := (abs_le.mp (show |u z| ≤ M from bound z small)).1
+    rw [neg_div]
+    linarith [one_div_pos.mpr radius]
+  rw [shiftedMollification h pos radius (unit ε radius) hy lower,
+    pluriharmonicRadialIdentity opened h pos radius (unit ε radius) hy,add_sub_cancel_right]
+abbrev PluriharmonicRadialSmoothing := @exercise_2_4_28
+
+end PluriharmonicSmoothing
+
 -- Local bounds on the data pass to the integral. At a point with
 -- value −∞ only the upper bound is needed, including for the cutoff.
 lemma continuousMollificationLimit (μ : Measure G) [Measure.IsAddHaarMeasure μ]

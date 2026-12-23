@@ -244,6 +244,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   The radial variables stay in the volume measure throughout, so
   their polar Jacobian requires no separate change of variables.
   A zero coordinate gives a constant circle and needs no chosen phase.
+- Exercise 2.4.28 uses the untruncated radial convolution of the
+  pluriharmonic function, which is already bounded below on each
+  compact support ball. The optional cutoff on p. 86 can change
+  even a constant below −1/ε. A local shift places the data above
+  the cutoff, then normalization removes the shift exactly.
 - Exercise 2.4.29 refers back to a function with extended-real values.
   `exercise_2_4_29` uses the unique uniformity of the compact order
   topology of `EReal`. A bound from below is needed only at finite
