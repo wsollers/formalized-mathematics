@@ -20,7 +20,7 @@ results of proof checking.
 | Introduction and Chapter 1, The Complex Plane | 6–25 | 33 | 186 | 13 | 0 | 199 |
 | Chapter 2, Holomorphic and Analytic Functions | 26–51 | 61 | 200 | 19 | 4 | 223 |
 | Chapter 3, Line Integrals and Rudimentary Cauchy Theorems | 52–90 | 97 | 266 | 15 | 1 | 282 |
-| Chapter 4, The Logarithm and Cauchy | 91–121 | 52 | 191 | 6 | 5 | 202 |
+| Chapter 4, The Logarithm and Cauchy | 91–121 | 52 | 192 | 6 | 4 | 202 |
 | Chapter 5, Counting Zeros and Singularities | 122–147 | 76 | 205 | 8 | 4 | 217 |
 | Chapter 6, Montel and Riemann | 148–164 | 39 | 118 | 13 | 8 | 139 |
 | Chapter 7, Harmonic Functions | 165–194 | 65 | 197 | 13 | 5 | 215 |
@@ -30,7 +30,7 @@ results of proof checking.
 | Appendix A, Metric Spaces | 231–265 | 79 | 42 | 245 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1762 | 503 | 48 | 2313 |
+| Cumulative | 6–294 | 607 | 1763 | 503 | 47 | 2313 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -96,6 +96,11 @@ Exercise 4.6.5 (page 116, `exercise_4_6_5`) follows by applying
 scalar Green in the existing exterior-pole reduction. The deleted
 point is already outside the trace and filling, so the quotient has
 no singularity on a neighborhood of the integration set.
+
+Theorem 4.7.5 (page 121, `theorem_4_7_5`) now follows from scalar
+Green and the existing identification of the index-one filling with
+the open set. It retains the neighborhood hypothesis, leaving the
+weaker boundary regularity in Exercise 4.7.5 separate.
 
 The new proof of the single transverse crossing in §4.7 (page 119,
 `p119_l04`) supplies Lebl's choice of height by excluding the finitely
@@ -288,7 +293,7 @@ Appendix A. There are no exercises or open records in this appendix.
 **Book coverage:** All 607 source exercise headings match the manifest.
 Their 771 exercise records comprise 577 implemented, 179 referenced
 and 15 open. Those 15 affect distinct headings, leaving 592 headings
-with no open exercise part. The remaining 33 open records concern other items,
+with no open exercise part. The remaining 32 open records concern other items,
 including the boundary and covering results and the global inverse
 questions described above. Corrections do not close the original items.
 

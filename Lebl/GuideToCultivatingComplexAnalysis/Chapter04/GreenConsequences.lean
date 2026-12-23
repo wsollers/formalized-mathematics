@@ -64,4 +64,13 @@ theorem exercise_4_6_5 (cycle : UnitCycle A) (opened : IsOpen V)
 
 abbrev ExteriorCauchyPompeiu := @exercise_4_6_5
 
+/-- The boundary orientation identifies the index-one filling with U. -/
+theorem theorem_4_7_5 {B : List (ℤ × Track univ)} (opened : IsOpen U)
+    (boundary : OrientedBoundary U B) (neighborhood : IsOpen V) (inside : closure U ⊆ V)
+    (smooth : ContDiffOn ℝ 1 f V) : Along B f = 2 * I * ∫ z in U, Dbar f z :=
+  theorem_4_7_5_reduction opened boundary (scalarGreen (filledOfBoundary opened boundary).1)
+    neighborhood inside smooth
+
+abbrev OrientedBoundaryGreen := @theorem_4_7_5
+
 end Lebl.GuideToCultivatingComplexAnalysis.Chapter04
