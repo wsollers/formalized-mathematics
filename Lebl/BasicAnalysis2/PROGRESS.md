@@ -3,8 +3,8 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The pinned toolchain compiled all 109 modules and the book aggregate
-with `lake build Lebl.BasicAnalysis2`. The [issue register](coverage/issues.json)
+The build target for all 110 modules and the book aggregate is
+`lake build Lebl.BasicAnalysis2`. The [issue register](coverage/issues.json)
 tracks statements that remain unresolved as printed. The notes below
 describe the original source inventory.
 
@@ -20,9 +20,9 @@ and [issues and exclusions](coverage/issues.json).
 |---|---|---:|---:|---:|
 | 8 | Introduction and §§8.1–8.6, PDF/printed 5–64 | 327 | 35 | 9 |
 | 9 | §§9.1–9.3, PDF/printed 65–90 | 154 | 6 | 4 |
-| 10 | §§10.1–10.7, PDF/printed 91–138 | 322 | 19 | 10 |
+| 10 | §§10.1–10.7, PDF/printed 91–138 | 323 | 19 | 9 |
 | 11 | §§11.1–11.8, PDF/printed 139–208 | 423 | 32 | 14 |
-| **Total** | **276 of 276 exercise headings** | **1226** | **92** | **37** |
+| **Total** | **276 of 276 exercise headings** | **1227** | **92** | **36** |
 
 ## Chapter 8 — Several variables and partial derivatives
 
@@ -96,10 +96,19 @@ counterexamples are separate records, not extra exercise parts.
 | 10.3 Outer volume and nullity | 108–116 | 16 | 23 | 60 | 6 | 1 |
 | 10.4 Oscillation and integrability | 117–122 | 13 | 15 | 38 | 1 | 1 |
 | 10.5 Jordan regions | 123–127 | 9 | 15 | 39 | 5 | 2 |
-| 10.6 Green's theorem | 128–133 | 7 | 12 | 57 | 1 | 5 |
+| 10.6 Green's theorem | 128–133 | 7 | 12 | 58 | 1 | 4 |
 | 10.7 Substitution | 134–138 | 6 | 6 | 34 | 2 | 1 |
 
-Ten records remain open:
+The new proof of consistent sides in §10.6 (page 128, `p128_l19`)
+supplies the omitted argument using Lebl's local separation and
+piecewise regular Jordan curve theorem from §4.7 of his complex
+analysis guide. In coordinates along the tangent, the ratio of the
+two displacements crosses the logarithm cut once. Its jump makes
+the left index one greater than the right. The exterior side is
+locally connected and the domain is connected, so the interior
+side cannot change as the loop is traversed.
+
+Nine records remain open.
 
 - Lemma 10.3.9 needs a positive derivative bound for an open target
   ball. A constant map refutes the zero-bound case.
@@ -108,8 +117,8 @@ Ten records remain open:
 - Proposition 10.5.8 and 10.5.3(b) omit boundedness of the continuous
   strip integrand. The drafts give the reciprocal counterexample, the
   bounded case, and a separate formula with inner Darboux envelopes.
-- Five records concern Green's theorem: consistency of the side along
-  a component, the general outer/hole direction rule, Theorem 10.6.4,
+- Four records concern Green's theorem, including the general
+  outer/hole direction rule, Theorem 10.6.4,
   the proposed geometric subdivision, and identification of arbitrary
   type III boundary work with the signed graph expression. Rectangle
   and graph formulas and the four-piece vortex calculation are not a
@@ -161,7 +170,7 @@ counterexample and, where applicable, a separate correction:
 
 Chapters 8–11 account for 83 + 34 + 73 + 86 = 276 exercise headings,
 or 398 exercise records with subparts. The volume has 1,355 source
-records in all, including the 37 open originals. Page 208 has only a
+records in all, including the 36 open originals. Page 208 has only a
 running header; pp. 209–217 contain further reading, index and notation,
 not additional exercises or solutions.
 

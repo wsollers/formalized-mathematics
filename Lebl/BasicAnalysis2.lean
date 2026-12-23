@@ -51,6 +51,7 @@ import Lebl.BasicAnalysis2.Chapter10.Cantor
 import Lebl.BasicAnalysis2.Chapter10.Jordan
 import Lebl.BasicAnalysis2.Chapter10.Change
 import Lebl.BasicAnalysis2.Chapter10.Green
+import Lebl.BasicAnalysis2.Chapter10.Side
 import Lebl.BasicAnalysis2.Chapter10.Staircase
 import Lebl.BasicAnalysis2.Chapter10.Coverings
 import Lebl.BasicAnalysis2.Chapter10.Discs

@@ -255,19 +255,17 @@ private lemma firstCrossing (loop : SimpleLoop γ a b) :
 
 -- As in Exercise 4.1.9, compare a continuous logarithm with the principal
 -- branch. Splitting at the cut keeps the original parameter and basepoint.
-private lemma crossingJump (loop : ClosedPath γ a b) {q : ℂ} {t : ℝ}
-    (inside : t ∈ Ioo a b) (away : q ∉ γ '' Icc a b)
+theorem logarithmJump {F : ℝ → ℂ} (pathCont : ContinuousOn γ (Icc a b))
+    (closed : γ a = γ b) {q : ℂ} {t : ℝ} (inside : t ∈ Ioo a b)
+    (liftLog : follows γ q a b F)
     (offCut : ∀ s ∈ Icc a b, s ≠ t → γ s - q ∈ Slit)
     {before after : ℂ}
     (leftLimit : Tendsto (fun s => log (γ s - q)) (𝓝[<] t) (𝓝 before))
     (rightLimit : Tendsto (fun s => log (γ s - q)) (𝓝[>] t) (𝓝 after)) :
-    Line γ a b (poleAt q) = before - after := by
-  have pathCont := p052_l28 loop.1
-  have span := (Pieces.lt loop.1).le
+    F b - F a = before - after := by
+  have span := (inside.1.trans inside.2).le
   have start := left_mem_Icc.mpr span
   have finish := right_mem_Icc.mpr span
-  obtain ⟨F, liftLog, _⟩ := p093_l32 span pathCont away
-    (exp_log (sub_ne_zero.mpr (fun eq => away ⟨a, start, eq⟩)))
   have constantOn {S : Set ℝ} (connected : IsPreconnected S)
       (part : S ⊆ Icc a b) (miss : t ∉ S) {u v : ℝ} (hu : u ∈ S) (hv : v ∈ S) :
       F u - log (γ u - q) = F v - log (γ v - q) := by
@@ -292,9 +290,23 @@ private lemma crossingJump (loop : ClosedPath γ a b) {q : ℂ} {t : ℝ}
     exact constantOn isPreconnected_Ioc
       (Ioc_subset_Icc_self.trans (Icc_subset_Icc_left inside.1.le))
       (fun h => lt_irrefl t h.1) ⟨inside.2, le_rfl⟩ ⟨hs.1, hs.2.le⟩
-  rw [loop.2] at left
-  rw [p095_l03 loop.1 away liftLog]
+  rw [closed] at left
   linear_combination left - right
+
+private lemma crossingJump (loop : ClosedPath γ a b) {q : ℂ} {t : ℝ}
+    (inside : t ∈ Ioo a b) (away : q ∉ γ '' Icc a b)
+    (offCut : ∀ s ∈ Icc a b, s ≠ t → γ s - q ∈ Slit)
+    {before after : ℂ}
+    (leftLimit : Tendsto (fun s => log (γ s - q)) (𝓝[<] t) (𝓝 before))
+    (rightLimit : Tendsto (fun s => log (γ s - q)) (𝓝[>] t) (𝓝 after)) :
+    Line γ a b (poleAt q) = before - after := by
+  have pathCont := p052_l28 loop.1
+  have span := (Pieces.lt loop.1).le
+  have start := left_mem_Icc.mpr span
+  obtain ⟨F, liftLog, _⟩ := p093_l32 span pathCont away
+    (exp_log (sub_ne_zero.mpr (fun eq => away ⟨a, start, eq⟩)))
+  rw [p095_l03 loop.1 away liftLog]
+  exact logarithmJump pathCont loop.2 inside liftLog offCut leftLimit rightLimit
 
 theorem p119_l04 (loop : SimpleLoop γ a b) :
     ∃ q : ℂ, q ∉ γ '' Icc a b ∧
