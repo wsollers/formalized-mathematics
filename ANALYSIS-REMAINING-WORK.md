@@ -22,15 +22,15 @@ pages 328 and 344.
 | Author and progress notes | Written | Reused | Open | Main issue |
 |---|---:|---:|---:|---|
 | [Tao][tao] | 2,701 | 83 | 55 | One converse still lacks a proof from the stated assumption. |
-| [Zorich][zorich] | 3,331 | 216 | 259 | Most missing arguments are in differential calculus. Some applications lack model assumptions. |
+| [Zorich][zorich] | 3,332 | 216 | 258 | Most missing arguments are in differential calculus. Some applications lack model assumptions. |
 | [Bridger][bridger] | 2,684 | 216 | 202 | Fourier convergence and the distinction between classical existence and constructive data. |
 | [Bartle and Sherbert][bartle] | 3,593 | 116 | 102 | Disputed readings and two scan defects; no separate missing proof identified. |
-| **Total** | **12,309** | **631** | **618** | **13,558 source records** |
+| **Total** | **12,310** | **631** | **617** | **13,558 source records** |
 
 An open record means the **original reading** has not been established.
 It may be false, ambiguous, missing a hypothesis, or genuinely unproved.
 A counterexample to one proof step need not refute the theorem. A correction
-can solve a different problem. Do not count the 618 records as missing proofs
+can solve a different problem. Do not count the 617 records as missing proofs
 or as errors by the authors.
 
 ## Tao — isolate the assumption in Exercise 8.4.3
@@ -58,15 +58,18 @@ cannot be justified in that base, leave the converse open.
 
 [Chapter and appendix notes][zorich] · [Issue records][zorich-issues] · [Source IDs and files][zorich-manifest]
 
-Of 259 open records, 217 have both an obstruction and a correction, five
+Of 258 open records, 217 have both an obstruction and a correction, five
 have only an obstruction, and one has only a correction. The remaining
-36 records include proofs, missing assumptions and interpretation questions.
+35 records include proofs, missing assumptions and interpretation questions.
 
 The [Taylor proofs][taylor] recover coefficients on a punctured domain
 and establish the one-sided vanishing estimate and Peano theorem.
 [Appendix C][dual] gives an explicit maximizer for `p282_l59`.
 [Appendix F][coordinates] puts the given coordinates first in
 `exercise_8_6_4_c` and constructs the regular-level charts of `p540_l33`.
+For [linear systems](Zorich/MathematicalAnalysis1/Chapter08/Surfaces.lean)
+in §8.7 Example 3 (`p539_l43`), the new proof selects free coordinates
+on the kernel and appends the equations to form an invertible chart.
 The deficient-rank case remains open.
 The [polar Jacobian](Zorich/MathematicalAnalysis1/Chapter08/Inverse.lean)
 now follows by induction in `p522_l11`; `exercise_8_6_1` reuses that proof.
@@ -116,7 +119,7 @@ components, the limiting logarithm and the empty-domain case.
 |---|---:|---|
 | Chapter 5, §§5.4–5.6 | 5 | Complete the sign and curvature charts and examine endpoint hypotheses for biconjugacy. For motion problems distinguish bounded elliptic trajectories from unrestricted inverse-square motion. |
 | Chapter 5, §5.7 and Chapter 6 | 12 | Complete the partial fractions, coefficient system and substitutions on intervals excluding poles. For `p390_l48` and `p403_l43`, define the class of elementary primitives and prove a differential-algebraic obstruction. A series expansion or a special elliptic parameter does not prove non-elementarity. |
-| Chapter 8 | 10 | For [`theorem_8_6_2`][rank], select an invertible minor, permute input and output coordinates independently and assemble the two local charts. Separate the two modeling questions on PDF 470: overflow needs rim height; settling needs a particle and boundary-flow model. |
+| Chapter 8 | 9 | For [`theorem_8_6_2`][rank], select an invertible minor, permute input and output coordinates independently and assemble the two local charts. Separate the two modeling questions on PDF 470: overflow needs rim height; settling needs a particle and boundary-flow model. |
 | Chapters 1–3 | 9 | Specify the base axioms and models for independence and the construction of the reals. Handle the generic polynomial and Gelfond–Schneider claims separately. One prime-counting asymptotic proof can serve `p157_l45` and `example_3_2_36`; divergence alone cannot. |
 
 The [circle construction proof](Zorich/MathematicalAnalysis1/Chapter02/Constructions.lean)

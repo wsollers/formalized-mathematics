@@ -616,6 +616,15 @@ opposite signs, actual feasible curves realize the two tangent vectors.
 Normal translation distinguishes a signed leaf from a distance locus;
 global noncriticality is stronger than regularity on the level alone.
 
+In §8.7 Example 3 (printed pp. 519–520, PDF 539:25–540:14),
+`FullRankLinearSurface` writes the ambient dimension as `k+n` for
+`n` independent equations. The `k` free coordinates come from a basis
+of the restricted coordinate forms on the kernel. This selects the
+complement of a nonsingular minor without fixing its position.
+`splitTail` expresses the vanishing of the last block in the ambient
+coordinate order, as in Appendix F. `NormalizeSliceChart` restricts
+the resulting global linear chart to the required unit cube.
+
 **Applications.** Positive masses are required for the geometric-chain
 maximum. The heat kernel uses positive time and nonzero scale. The fluid
 calculations distinguish pressure from head, include density in gravity

@@ -128,22 +128,6 @@ theorem problem_f_6_b_linear (A : Point m →L[ℝ] Point n) (mn : n < m)
   exact ⟨rfl, dim, by omega⟩
 abbrev KernelDimensionAndQuotientCodimension := @problem_f_6_b_linear
 
-private lemma splitTail (u : Point (k+n)) :
-    (EuclideanSpace.finAddEquivProd (n := k) (m := n) u).2 = 0 ↔ slice k u := by
-  have coord (j : Fin n) :
-      (EuclideanSpace.finAddEquivProd (n := k) (m := n) u).2 j = u (Fin.natAdd k j) := by
-    change u (finSumFinEquiv (Sum.inr j)) = _
-    rw [finSumFinEquiv_apply_right]
-  constructor
-  · intro h i hi
-    let j : Fin n := ⟨i.val-k,by omega⟩
-    have e : i = Fin.natAdd k j := by ext; simp [j]; omega
-    rw [e, ← coord, h] <;> rfl
-  · intro h
-    ext j
-    rw [coord]
-    exact h _ (by simp)
-
 -- Complete a surjective row block with coordinates of the projection to its kernel.
 -- No rank normal form or prior choice of a nonvanishing coordinate minor is needed.
 theorem p614_l35 {F : Point (k+n) → Point n} {x : Point (k+n)}

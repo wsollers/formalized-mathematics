@@ -1,5 +1,7 @@
 import Zorich.MathematicalAnalysis1.Chapter08.Morse
 import Mathlib.Analysis.Calculus.LagrangeMultipliers
+import Mathlib.LinearAlgebra.Dual.Lemmas
+import Mathlib.LinearAlgebra.Dimension.RankNullity
 
 namespace Zorich.MathematicalAnalysis1.Chapter08
 noncomputable section
@@ -129,6 +131,99 @@ theorem example_8_7_3 (A : E →L[ℝ] V) (B : V ≃L[ℝ] V) : let φ := fun z 
     let i := fun z : E × V => (z.1,B.symm (z.2-A z.1))
     Function.LeftInverse i φ ∧ Function.RightInverse i φ ∧ ContDiff ℝ ∞ φ ∧ ContDiff ℝ ∞ i := by
   intro φ i; exact ⟨fun z => by simp [φ,i],fun z => by simp [φ,i],by unfold φ;fun_prop,by unfold i;fun_prop⟩
+
+lemma splitTail (u : Point (k+n)) :
+    (EuclideanSpace.finAddEquivProd (n := k) (m := n) u).2 = 0 ↔ slice k u := by
+  have coord (j : Fin n) :
+      (EuclideanSpace.finAddEquivProd (n := k) (m := n) u).2 j = u (Fin.natAdd k j) := by
+    change u (finSumFinEquiv (Sum.inr j)) = _
+    rw [finSumFinEquiv_apply_right]
+  constructor
+  · intro h i hi
+    let j : Fin n := ⟨i.val-k,by omega⟩
+    have e : i = Fin.natAdd k j := by ext; simp [j]; omega
+    rw [e, ← coord, h] <;> rfl
+  · intro h
+    ext j
+    rw [coord]
+    exact h _ (by simp)
+
+-- A basis of the restricted coordinate forms selects the free variables.
+-- The complementary columns give the nonsingular block of Example 3.
+theorem separatingCoordinates (S : Submodule ℝ (Point m)) (dim : finrank ℝ S = k) :
+    ∃ free : Fin k ↪ Fin m, ∀ z : S, (∀ i, z.val (free i) = 0) → z = 0 := by
+  classical
+  let coord : Fin m → Module.Dual ℝ S := fun i =>
+    (EuclideanSpace.projₗ (𝕜 := ℝ) i).comp S.subtype
+  have spans : Submodule.span ℝ (Set.range coord) = ⊤ := by
+    apply Submodule.span_eq_top_of_ne_zero
+    intro z nonzero
+    by_contra none
+    apply nonzero
+    apply Subtype.ext
+    ext i
+    change coord i z = 0
+    by_contra nz
+    exact none ⟨coord i,⟨i,rfl⟩,nz⟩
+  obtain ⟨ι,pick,injective,complete,independent⟩ := exists_linearIndependent' ℝ coord
+  letI : Fintype ι := Fintype.ofInjective pick injective
+  have count : Fintype.card ι = k := by
+    rw [← finrank_span_eq_card independent, complete, spans, finrank_top,
+      Subspace.dual_finrank_eq, dim]
+  let order : Fin k ≃ ι := (Fintype.equivFinOfCardEq count).symm
+  refine ⟨⟨pick ∘ order,injective.comp order.injective⟩,?_⟩
+  intro z vanishes
+  have allZero : Submodule.span ℝ (Set.range (coord ∘ pick)) ≤
+      (Module.Dual.eval ℝ S z).ker := by
+    apply Submodule.span_le.mpr
+    rintro _ ⟨j,rfl⟩
+    obtain ⟨i,rfl⟩ := order.surjective j
+    exact vanishes i
+  rw [complete] at allZero
+  apply Subtype.ext
+  ext i
+  exact allZero (Submodule.subset_span (show coord i ∈ Set.range coord from ⟨i,rfl⟩))
+
+-- §8.7 Example 3, 539:25–540:14. Keep k original coordinates and use
+-- the n equations as the remaining coordinates of the ambient space.
+theorem p539_l43 (A : Point (k+n) →L[ℝ] Point n) (rank : finrank ℝ A.range = n) :
+    definition_8_7_1 ∞ k {x | A x = 0} := by
+  have dim : finrank ℝ A.ker = k := by
+    have sum := A.toLinearMap.finrank_range_add_finrank_ker
+    change finrank ℝ A.range + finrank ℝ A.ker = finrank ℝ (Point (k+n)) at sum
+    rw [rank,p447_l36] at sum
+    omega
+  obtain ⟨free,separates⟩ := separatingCoordinates A.ker dim
+  let read : Point (k+n) →L[ℝ] (Fin k → ℝ) :=
+    ContinuousLinearMap.pi fun i => EuclideanSpace.proj (free i)
+  let P := (EuclideanSpace.equiv (Fin k) ℝ).symm.toContinuousLinearMap.comp read
+  let join : (Point k × Point n) ≃L[ℝ] Point (k+n) := EuclideanSpace.finAddEquivProd.symm
+  let L := join.toContinuousLinearMap.comp (P.prod A)
+  have injective : Function.Injective L := by
+    intro x y same
+    have both : (P x,A x) = (P y,A y) := join.injective same
+    have inKernel : x-y ∈ A.ker := by
+      change A (x-y) = 0
+      rw [map_sub,show A x = A y from congrArg Prod.snd both,sub_self]
+    have freeZero : P (x-y) = 0 := by
+      rw [map_sub,show P x = P y from congrArg Prod.fst both,sub_self]
+    have zero : (⟨x-y,inKernel⟩ : A.ker) = 0 :=
+      separates _ (fun i => congrArg (fun z : Point k => z i) freeZero)
+    exact sub_eq_zero.mp (congrArg Subtype.val zero)
+  have bijective : Function.Bijective L :=
+    ⟨injective,(LinearMap.injective_iff_surjective (f := L.toLinearMap)).mp injective⟩
+  let chart := (LinearEquiv.ofBijective L.toLinearMap bijective).toContinuousLinearEquiv
+  apply p539_l14 (by omega)
+  intro x _
+  refine ⟨univ,univ,chart,chart.symm,mem_univ x,
+    ⟨isOpen_univ,isOpen_univ,fun _ _ => trivial,fun _ _ => trivial,
+      fun y _ => chart.symm_apply_apply y,fun y _ => chart.apply_symm_apply y,
+      chart.contDiff.contDiffOn,chart.symm.contDiff.contDiffOn⟩,?_⟩
+  intro y _
+  change A y = 0 ↔ slice k (join (P y,A y))
+  rw [← splitTail]
+  simp [join]
+abbrev FullRankLinearSurface := @p539_l43
 
 -- 540:15-26 An ambient shear with inverse addition flattens the graph to the zero-height slice.
 theorem example_8_7_4 (f : E → ℝ) (x : E) (y : ℝ) (h : ContDiffAt ℝ p f x) : (y=f x ↔ y-f x=0) ∧
