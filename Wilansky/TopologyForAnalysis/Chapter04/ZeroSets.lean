@@ -50,7 +50,8 @@ theorem problem_4_3_5 [T35Space X] (x : X) : IsContinuousZeroSet {x} ↔ IsGδ (
   ext y
   change y ∈ ({x} : Set X) ↔ ∑' n, term n y = 0
   constructor
-  · rintro rfl
+  · intro member
+    rw [mem_singleton_iff.mp member]
     have vanishes (n : ℕ) : term n x = 0 := by
       have atCenter : f n x = 0 := zero n rfl
       simp [term,atCenter,min_eq_left (by positivity : (0 : ℝ) ≤ (1/2)^n)]
