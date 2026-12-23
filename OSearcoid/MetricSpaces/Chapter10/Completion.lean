@@ -42,8 +42,9 @@ instance : MetricSpace (Profile X) := (profileMetric X).toSpace
 
 theorem p203_l12 [Nonempty X] :
     letI := (theorem_1_5_1 (X := X)).1.toSpace
-    Isometry (fun u : Profile X => (⟨u.value,(profileProperties u).1⟩ : Extension X)) :=
-  Isometry.of_dist_eq fun _ _ => rfl
+    Isometry (fun u : Profile X => (⟨u.value,(profileProperties u).1⟩ : Extension X)) := by
+  letI := (theorem_1_5_1 (X := X)).1.toSpace
+  exact Isometry.of_dist_eq fun _ _ => rfl
 abbrev CompletionProfilesEmbedInTheWholePointlikeSpace := @p203_l12
 
 theorem p203_l27 (u : Profile X) (x : X) : dist u (represent x) = u.value x := by
@@ -122,17 +123,21 @@ theorem tagBijection : Bijective (tagProfile (X := X)) := by
     exact ⟨.inl x,rfl⟩
   exact ⟨.inr ⟨u,missing⟩,rfl⟩
 
-def taggedMetric (X : Type*) [MetricSpace X] : MetricSpace (X ⊕ (p182_l03 X)) :=
+abbrev taggedMetric (X : Type*) [MetricSpace X] : MetricSpace (X ⊕ (p182_l03 X)) :=
   MetricSpace.induced tagProfile tagBijection.1 inferInstance
 
 theorem note_10_12_3 (X : Type*) [MetricSpace X] :
     letI := taggedMetric X
+    letI := (taggedMetric X).toUniformSpace
+    letI := (taggedMetric X).toUniformSpace.toTopologicalSpace
     CompleteSpace (X ⊕ (p182_l03 X)) ∧
       Isometry (Sum.inl : X → X ⊕ (p182_l03 X)) ∧ DenseRange (Sum.inl : X → X ⊕ (p182_l03 X)) := by
   letI := taggedMetric X
+  letI := (taggedMetric X).toUniformSpace
+  letI := (taggedMetric X).toUniformSpace.toTopologicalSpace
   let identify : (X ⊕ (p182_l03 X)) ≃ᵢ Profile X :=
     { toEquiv := Equiv.ofBijective tagProfile tagBijection
-      isometry_toFun := MetricSpace.isometry_induced _ _ }
+      isometry_toFun := MetricSpace.isometry_induced tagProfile tagBijection.1 }
   refine ⟨identify.completeSpace_iff.mpr (theorem_10_12_2 X).1,
     fun x y => (p203_l25 X).1 x y,fun u => Metric.mem_closure_iff.mpr fun ε positive => ?_⟩
   obtain ⟨_,⟨x,rfl⟩,near⟩ := Metric.mem_closure_iff.mp ((p203_l25 X).2 (identify u)) ε positive
@@ -141,8 +146,10 @@ abbrev AdjoiningOnlyTheMissingProfilesByADisjointSum := note_10_12_3
 
 theorem example_10_12_4 {S : Set X} (dense : Dense S) {f : S → Y} (uniform : UniformContinuous f) :
     letI := taggedMetric Y
+    letI := (taggedMetric Y).toUniformSpace
     ∃ g : X → Y ⊕ (p182_l03 Y), UniformContinuous g ∧ ∀ s : S, g s.val = Sum.inl (f s) := by
   letI := taggedMetric Y
+  letI := (taggedMetric Y).toUniformSpace
   letI := (note_10_12_3 Y).1
   exact extendAlong isometry_subtype_coe dense.denseRange_val
     ((note_10_12_3 Y).2.1.uniformContinuous.comp uniform)
@@ -177,9 +184,12 @@ theorem exercise_10_15 (K : Type*) [NormedField K] {E : Type*} [NormedAddCommGro
   · exact ⟨fun x => norm_nonneg _,fun x => by simp,fun c x => by rw [map_smul,norm_smul],
       fun x y => by rw [map_add]; exact norm_add_le _ _⟩
   · intro x y
+    change dist x y = ‖linear (x - y)‖
     rw [map_sub,← dist_eq_norm]
     exact (e.isometry.dist_eq x y).symm
-  · intro x; rw [send,Completion.norm_coe]
+  · intro x
+    change ‖linear (i x)‖ = ‖x‖
+    rw [send,Completion.norm_coe]
   · intro x y; apply linear.injective; rw [map_add,send,send,send,Completion.coe_add]
   intro c x
   apply linear.injective
