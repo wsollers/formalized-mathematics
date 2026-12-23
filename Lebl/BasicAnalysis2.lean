@@ -37,6 +37,7 @@ import Lebl.BasicAnalysis2.Chapter09.Origin
 import Lebl.BasicAnalysis2.Chapter09.Potential
 import Lebl.BasicAnalysis2.Chapter09.Star
 import Lebl.BasicAnalysis2.Chapter09.Gluing
+import Lebl.BasicAnalysis2.Chapter09.BallChain
 import Lebl.BasicAnalysis2.Chapter09.Homotopy
 import Lebl.BasicAnalysis2.Chapter09.Examples
 import Lebl.BasicAnalysis2.Chapter09.TwoLoops
