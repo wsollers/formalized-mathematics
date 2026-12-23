@@ -9,14 +9,15 @@ theorem p213_l22 (a b c : Globe → ℝ) (ha : Continuous a) (hb : Continuous b)
     (eb : ∀ x, b (opposite x) = 1-b x) (ec : ∀ x, c (opposite x) = 1-c x) :
     definition_10_7 opposite Neg.neg (fun x => (a x-b x,a x-c x)) ∧
       ∃ x, a x = b x ∧ a x = c x := by
-  obtain ⟨x,h,k⟩ := exercise_10_5 _ _ (ha.sub hb) (ha.sub hc)
+  obtain ⟨x, firstDifference, secondDifference⟩ := exercise_10_5 _ _ (ha.sub hb) (ha.sub hc)
+  simp only [Pi.sub_apply] at firstDifference secondDifference
   refine ⟨⟨(ha.sub hb).prodMk (ha.sub hc),fun z => Prod.ext ?_ ?_⟩,x,?_,?_⟩
   · change a (opposite z) - b (opposite z) = -(a z-b z)
     rw [ea,eb]; ring
   · change a (opposite z) - c (opposite z) = -(a z-c z)
     rw [ea,ec]; ring
-  · linarith [ea x,eb x]
-  · linarith [ea x,ec x]
+  · linarith only [firstDifference, ea x, eb x]
+  · linarith only [secondDifference, ea x, ec x]
 abbrev CoincidenceOfSymmetricSweepSelections := p213_l22
 
 theorem p213_l18_counterexample :
