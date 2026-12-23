@@ -20,7 +20,7 @@ results of proof checking.
 | Introduction and Chapter 1, The Complex Plane | 6–25 | 33 | 186 | 13 | 0 | 199 |
 | Chapter 2, Holomorphic and Analytic Functions | 26–51 | 61 | 200 | 19 | 4 | 223 |
 | Chapter 3, Line Integrals and Rudimentary Cauchy Theorems | 52–90 | 97 | 265 | 15 | 2 | 282 |
-| Chapter 4, The Logarithm and Cauchy | 91–121 | 52 | 182 | 6 | 14 | 202 |
+| Chapter 4, The Logarithm and Cauchy | 91–121 | 52 | 183 | 6 | 13 | 202 |
 | Chapter 5, Counting Zeros and Singularities | 122–147 | 76 | 205 | 8 | 4 | 217 |
 | Chapter 6, Montel and Riemann | 148–164 | 39 | 118 | 13 | 8 | 139 |
 | Chapter 7, Harmonic Functions | 165–194 | 65 | 197 | 13 | 5 | 215 |
@@ -30,7 +30,7 @@ results of proof checking.
 | Appendix A, Metric Spaces | 231–265 | 79 | 42 | 245 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1752 | 503 | 58 | 2313 |
+| Cumulative | 6–294 | 607 | 1753 | 503 | 57 | 2313 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -84,11 +84,17 @@ intervals proves connectedness and gives both boundary limits.
 Exercise 4.7.1 (page 118, `exercise_4_7_1`) extracts the stronger disc
 conclusion from this same construction.
 
+The Jordan curve theorem for piecewise regular paths (Theorem 4.7.3,
+pages 118–119, `theorem_4_7_3`) now follows from the single crossing
+and local separation. The chart through the seam joins the last and
+first arcs and excludes the distant trace. Lebl's frontier propagation
+then bounds the number of complementary components by two. The
+nonzero index of the crossing point separates its component from
+the unique exterior, where the index vanishes.
+
 The other open items include two literal zero cases, the twice-punctured-plane
 commutator, Green's formula for general unit-index cycles and its
-consequences, the Jordan theorem and constructing
-the oriented boundary. Reductions from Green's formula and from local
-separation are separate from those missing proofs.
+consequences, and the construction of the oriented boundary.
 
 Chapter 5 covers §§5.1–5.6: zeros, isolated singularities, residues,
 counting via contours, open mappings and holomorphic inverses. The sections

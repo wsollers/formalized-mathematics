@@ -1,4 +1,6 @@
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.Boundary
+import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.Separation
+import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.DiscSeparation
 
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter04
@@ -157,5 +159,109 @@ theorem exercise_4_7_7_finite (k : IsBounded U) (h : LocalBoundaryCharts U) :
   exact ⟨p,hp,connectedComponentIn_eq ((d p).subset_connectedComponentIn
     ⟨m p,p.property⟩ inter_subset_right ⟨i,hx⟩)⟩
 abbrev FiniteBoundaryComponents := @exercise_4_7_7_finite
+
+-- At the seam, loopArc joins the last and first pieces into one injective
+-- arc. Shrink away from its endpoints before transferring the two sides.
+lemma loopSides (loop : SimpleLoop γ a b) (point : p ∈ γ '' Icc a b)
+    (V : Set ℂ) (openV : IsOpen V) (inside : p ∈ V) :
+    ∃ W ⊆ V, IsConnected W ∧ IsOpen W ∧ p ∈ W ∧
+      SeparatesLocally (γ '' Icc a b) W := by
+  obtain ⟨K, closed, away, η, c, d, path, injective, chart⟩ := loopArc loop point
+  have localPoint : p ∈ η '' Ioo c d := chart ▸ (show p ∈ Kᶜ ∩ γ '' Icc a b from ⟨away, point⟩)
+  have endpoints : p ∉ ({η c, η d} : Set ℂ) := by
+    obtain ⟨t, ht, rfl⟩ := localPoint
+    have mid := Ioo_subset_Icc_self ht
+    rintro (first | last)
+    · exact ht.1.ne' (injective mid (left_mem_Icc.mpr path.lt.le) first)
+    · exact ht.2.ne (injective mid (right_mem_Icc.mpr path.lt.le) last)
+  obtain ⟨W, part, connected, openW, here, separated⟩ := lemma_4_7_2 path injective localPoint
+    (openV.inter (closed.isOpen_compl.inter ((Set.finite_singleton (η d)).insert (η c)).isClosed.isOpen_compl))
+    ⟨inside, away, endpoints⟩
+  have coincides (z) (hz : z ∈ W) : z ∈ γ '' Icc a b ↔ z ∈ η '' Icc c d := by
+    constructor
+    · intro onLoop
+      exact image_mono Ioo_subset_Icc_self
+        (chart ▸ (show z ∈ Kᶜ ∩ γ '' Icc a b from ⟨(part hz).2.1, onLoop⟩))
+    · rintro ⟨t, ht, rfl⟩
+      have interior : t ∈ Ioo c d := by
+        refine ⟨ht.1.lt_of_ne ?_, ht.2.lt_of_ne ?_⟩
+        · rintro rfl
+          exact (part hz).2.2 (by simp)
+        · rintro rfl
+          exact (part hz).2.2 (by simp)
+      exact (show η t ∈ Kᶜ ∩ γ '' Icc a b by rw [chart]; exact ⟨t, interior, rfl⟩).2
+  refine ⟨W, part.trans inter_subset_left, connected, openW, here, ?_⟩
+  have same : W ∩ γ '' Icc a b = W ∩ η '' Icc c d := by
+    ext z
+    exact and_congr_right (coincides z)
+  have complement : W \ γ '' Icc a b = W \ η '' Icc c d := by
+    ext z
+    exact and_congr_right fun hz => not_congr (coincides z hz)
+  unfold SeparatesLocally
+  rw [same, complement]
+  exact separated
+
+lemma loopTwoSided (loop : SimpleLoop γ a b) : TwoSided (γ '' Icc a b) := by
+  intro z hz
+  obtain ⟨W, _, _, openW, here, L, H, low, high, _, cover, lower, upper, _⟩ :=
+    loopSides loop hz univ isOpen_univ trivial
+  exact ⟨W, L, H, openW, here, low.isPreconnected, high.isPreconnected, cover, lower, upper⟩
+
+def loopChain (loop : SimpleLoop γ a b) : List (ℤ × Track univ) :=
+  [(1, ⟨a, b, γ, loop.1.1, fun _ _ => trivial⟩)]
+
+lemma loopCycle (loop : SimpleLoop γ a b) : Cycle (loopChain loop) := by
+  refine ⟨_, fun _ _ => rfl, ?_⟩
+  intro w hw
+  rw [loopChain, List.mem_singleton] at hw
+  subst w
+  exact loop.1.2
+
+lemma loopTrace (loop : SimpleLoop γ a b) : trace (loopChain loop) = γ '' Icc a b := by
+  simp [trace, loopChain, Track.trace]
+
+theorem theorem_4_7_3 (loop : SimpleLoop γ a b) :
+    ∃ inner outer : Set ℂ, JordanInterior (γ '' Icc a b) inner ∧
+      JordanExterior (γ '' Icc a b) outer ∧ inner ≠ outer ∧
+      (∀ z ∉ γ '' Icc a b, connectedComponentIn (γ '' Icc a b)ᶜ z = inner ∨
+        connectedComponentIn (γ '' Icc a b)ᶜ z = outer) ∧
+      ((∀ z ∈ inner, Winding (loopChain loop) z = 1) ∨
+        (∀ z ∈ inner, Winding (loopChain loop) z = -1)) ∧
+      ∀ z ∈ outer, Winding (loopChain loop) z = 0 := by
+  let K := γ '' Icc a b
+  have compact : IsCompact K := isCompact_Icc.image_of_continuousOn (p052_l28 loop.1.1)
+  have connected : IsConnected K :=
+    (isConnected_Icc (Pieces.lt loop.1.1).le).image _ (p052_l28 loop.1.1)
+  have onComponent (z) (hz : z ∉ K) :
+      (∀ w ∈ connectedComponentIn Kᶜ z, Winding (loopChain loop) w = Winding (loopChain loop) z) ∧
+      (¬ IsBounded (connectedComponentIn Kᶜ z) → Winding (loopChain loop) z = 0) := by
+    have facts := proposition_4_1_3 (loopCycle loop) (p := z) (by rw [loopTrace]; exact hz)
+    rw [loopTrace] at facts
+    exact facts
+  obtain ⟨q, away, _, crossing⟩ := p119_l04 loop
+  have unit : Winding (loopChain loop) q = 1 ∨ Winding (loopChain loop) q = -1 := by
+    simpa [Winding, definition_4_1_1, Along, p058_l90, loopChain, Track.run] using crossing
+  have bounded : IsBounded (connectedComponentIn Kᶜ q) := by
+    by_contra unbounded
+    rw [(onComponent q away).2 unbounded] at unit
+    norm_num at unit
+  obtain ⟨_, ⟨⟨w, hw, rfl⟩, unbounded⟩, _⟩ := p095_l68 compact
+  have distinct : connectedComponentIn Kᶜ q ≠ connectedComponentIn Kᶜ w :=
+    fun eq => unbounded (eq ▸ bounded)
+  refine ⟨_, _, ⟨⟨q, away, rfl⟩, bounded⟩, ⟨⟨w, hw, rfl⟩, unbounded⟩, distinct, ?_,
+    unit.imp (fun eq z hz => ((onComponent q away).1 z hz).trans eq)
+      (fun eq z hz => ((onComponent q away).1 z hz).trans eq),
+    fun z hz => ((onComponent w hw).1 z hz).trans ((onComponent w hw).2 unbounded)⟩
+  obtain ⟨L, H, atMostTwo⟩ := p119_l39 compact.isClosed connected (loopTwoSided loop)
+  intro z hz
+  rcases atMostTwo q away with first | first <;> rcases atMostTwo w hw with last | last
+  · exact (distinct (first.trans last.symm)).elim
+  · rw [first, last]
+    exact atMostTwo z hz
+  · rw [first, last]
+    exact (atMostTwo z hz).symm
+  · exact (distinct (first.trans last.symm)).elim
+
+abbrev PiecewiseJordanCurveTheorem := @theorem_4_7_3
 
 end Lebl.GuideToCultivatingComplexAnalysis.Chapter04
