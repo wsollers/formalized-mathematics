@@ -88,10 +88,11 @@ theorem p070_l45_bridge {n : ℕ} (family : FamilyCode n) (t : TopologicalSpace 
   · intro separates x y different
     obtain ⟨S,opened,split⟩ := separates different
     obtain ⟨U,member,rfl⟩ := (represents _).2 opened
-    exact ⟨U,member,xor_iff_not_iff.1 split⟩
+    exact ⟨U, member, (xor_iff_not_iff (x ∈ U) (y ∈ U)).mp split⟩
   · intro separates x y different
     obtain ⟨U,member,split⟩ := separates x y different
-    exact ⟨↑U,(represents _).1 ⟨U,member,rfl⟩,xor_iff_not_iff.2 split⟩
+    exact ⟨↑U, (represents _).1 ⟨U, member, rfl⟩,
+      (xor_iff_not_iff (x ∈ U) (y ∈ U)).mpr split⟩
 abbrev LabeledKolmogorovTest := @p070_l45_bridge
 
 theorem problem_4_1_106_a : LabeledKolmogorovCount 1 = 1 := by decide
