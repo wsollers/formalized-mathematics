@@ -13,8 +13,7 @@ def circuits : Glyph → ℕ
   | _ => 0
 
 private lemma spans (a : Outline) : Spans (ports a.graph) Finset.univ := by
-  have pos : 0 < a.graph.vertices := by cases a <;> decide
-  let r : Fin a.graph.vertices := ⟨0,pos⟩
+  let r : Fin a.graph.vertices := ⟨0,by cases a <;> decide⟩
   let L := ports a.graph
   have short : ∀ v, v = r ∨ ∃ i, L i true = v ∧
       (L i false = r ∨ ∃ j, L j false = r ∧ L j true = L i false) := by
@@ -48,10 +47,19 @@ theorem exercise_9_2_ranks (g : Glyph) :
     simp
   have v := p148_l13 d (incidence L) (fun _ => rfl)
   rw [base] at v
-  simp only [d,LinearMap.ker_zero,finrank_top,p147_l11,Fintype.card_fin] at v
-  have e := p148_l10 (incidence L)
-  rw [p147_l11,Fintype.card_fin,p148_l13 _ b (fun _ => map_zero _)] at e
-  have k : finrank ℤ (LinearMap.range b) = 0 := by simp [b]
+  have fullKernel : LinearMap.ker d = ⊤ := LinearMap.ker_eq_top.mpr rfl
+  have vertexRank : finrank ℤ (LinearMap.ker d) = G.vertices := by
+    rw [fullKernel]
+    exact (finrank_top ℤ (Chain (Fin G.vertices))).trans
+      ((p147_l11 (Fin G.vertices)).trans (Fintype.card_fin _))
+  have vertexCount : G.vertices = 1 + finrank ℤ (LinearMap.range (incidence L)) :=
+    vertexRank.symm.trans v
+  have strokeCount : G.strokes = Betti (incidence L) b + finrank ℤ (LinearMap.range b) +
+      finrank ℤ (LinearMap.range (incidence L)) := by
+    have e := p148_l10 (incidence L)
+    rw [p147_l11,Fintype.card_fin,p148_l13 _ b (fun _ => map_zero _)] at e
+    exact e
+  have boundaryRank : finrank ℤ (LinearMap.range b) = 0 := by simp [b]
   have census : G.strokes + 1 = G.vertices + circuits g := by
     unfold G
     cases g <;> decide
