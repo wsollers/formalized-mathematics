@@ -720,3 +720,19 @@ entire unit interval. This controls every sufficiently large real
 argument. The last exercise includes both the logarithm argument and
 a separate proof using the two fixed-variable continuity statements
 and squeezing.
+
+## §4.6 Complex pairs and limits
+
+The two fields of Lean’s complex number structure give Tao’s pair
+model. Addition and multiplication match the defining formulas by
+reduction. The arithmetic and conjugation proofs compare the two
+coordinates. The squared modulus, conjugate product and bounds on
+the mixed term give the triangle inequality. The source reciprocal and
+quotient require explicit nonzero hypotheses and are identified with
+the corresponding field operations on that domain.
+
+The coordinate bijection preserves the Euclidean metric of Chapter 1.
+The real component limits use this identification and the arithmetic
+limits of Volume I. The sign argument keeps all four proposed axioms.
+Trichotomy, negation and multiplicativity already force the
+contradiction.

@@ -33,7 +33,8 @@
 | 4 | §4.4, PDF 89 line 34 through PDF 92 line 39 | 12 | 0 | 0 |
 | 4 | §4.5, PDF 92 line 40 through PDF 93 line 27, Exercises 4.5.1–3 | 24 | 0 | 1 |
 | 4 | §4.5, PDF 93 line 27 through PDF 95 line 36, Exercises 4.5.5–10 | 25 | 0 | 0 |
-| **Total** | **750 records** | **742** | **0** | **8** |
+| 4 | §4.6, PDF 95 line 37 through PDF 100 line 43, Exercises 4.6.1–11 | 58 | 0 | 0 |
+| **Total** | **808 records** | **800** | **0** | **8** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
@@ -64,5 +65,6 @@ proof of Exercise 4.5.10. Euler’s number is rounded to eight places
 in the text. The exact decimal prefix differs in its last digit.
 Both facts are proved.
 
-Next is §4.6 on PDF 95. Beyond §4.5 only Exercise 4.7.10 and the
-page map have been recorded.
+Section 4.6 is complete through Lemma 4.6.14 and Exercises 4.6.1–11.
+Next are the function and power series extensions on PDF 100 line 44.
+Beyond that point only the listed exercises and page map are recorded.

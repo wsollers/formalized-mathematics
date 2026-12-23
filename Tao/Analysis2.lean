@@ -93,3 +93,10 @@ import Tao.Analysis2.Chapter04.LogarithmEndpoint
 import Tao.Analysis2.Chapter04.ExponentialGrowth
 import Tao.Analysis2.Chapter04.PolynomialGrowth
 import Tao.Analysis2.Chapter04.JointRealPower
+import Tao.Analysis2.Chapter04.ComplexPairs
+import Tao.Analysis2.Chapter04.ComplexConjugation
+import Tao.Analysis2.Chapter04.ComplexAbsoluteValue
+import Tao.Analysis2.Chapter04.ComplexReciprocal
+import Tao.Analysis2.Chapter04.ComplexMetric
+import Tao.Analysis2.Chapter04.ComplexLimits
+import Tao.Analysis2.Chapter04.ComplexSigns
