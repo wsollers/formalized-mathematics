@@ -12,3 +12,4 @@ import Zorich.MathematicalAnalysis2.Chapter09.Germs
 import Zorich.MathematicalAnalysis2.Chapter09.Density
 import Zorich.MathematicalAnalysis2.Chapter09.BrokenLines
 import Zorich.MathematicalAnalysis2.Chapter09.TopologicalLimits
+import Zorich.MathematicalAnalysis2.Chapter09.RelativeAndProduct

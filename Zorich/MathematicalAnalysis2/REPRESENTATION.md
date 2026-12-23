@@ -245,3 +245,14 @@ topology. The identification with Mathlib closure uses the stated
 Hausdorff hypothesis. In a finite indiscrete space no neighborhood
 can meet a set infinitely often, although the topological closure
 of any nonempty subset is the whole space.
+
+Section 9.2.2 (PDF 30:12–28) describes subsets of the subtype Y.
+The image under inclusion gives the intersection formula in the
+ambient space. In §9.2.3 (PDF 30:29–44), Example 9 uses the
+Euclidean distance of Volume I on the target plane. Squares of
+half-side r/2 fit inside balls of radius r by (7.1). Their preimages
+are products of open intervals. The final observation concerns
+the general insufficiency of single rectangles. In the product
+of two lines a rectangle covering (1,1) and (−1,−1) must also
+cover (1,−1). This proves that the union of the two same-sign
+quadrants cannot be a single rectangle.
