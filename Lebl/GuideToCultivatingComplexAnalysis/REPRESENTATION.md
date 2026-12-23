@@ -110,8 +110,13 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   nowhere zero there, agreeing with the derivative on the interior.
   `p052_l25` recovers the one-sided derivatives. Adjacent arcs share a
   position, not necessarily a velocity. `Pieces false` permits stationary
-  points, in particular after holomorphic composition. It does not supply
-  the regular reparametrization left open on page 57.
+  points, in particular after holomorphic composition.
+- On page 57, `p057_l112` gives a regular path and a strictly increasing
+  `Change` from the old traversal to the new one. The change may have
+  zero derivative at a critical point. The reparametrized path has a
+  continuous nonzero velocity on each closed piece, including one-sided
+  limits at its endpoints. The identity theorem is applied on the connected
+  trace, so the ambient open set need not be connected.
 - `SimpleLoop` tests injectivity on `(a,b]` and identifies the endpoints.
   `Change` allows a continuous strictly increasing or decreasing surjection
   between closed parameter intervals. It need not have a derivative. For

@@ -28,6 +28,7 @@ import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.Paths
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.Circuits
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.Changes
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.Smoothing
+import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.RegularImage
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.TangentLoops
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.Chains
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.Reversal

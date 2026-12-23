@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 233 modules and the book aggregate is
+The build target for all 234 modules and the book aggregate is
 `lake build Lebl.GuideToCultivatingComplexAnalysis`. The [issue register](coverage/issues.json)
 tracks statements that remain unresolved as printed. The notes below
 describe the original source inventory.
@@ -19,7 +19,7 @@ results of proof checking.
 |---|---:|---:|---:|---:|---:|---:|
 | Introduction and Chapter 1, The Complex Plane | 6–25 | 33 | 186 | 13 | 0 | 199 |
 | Chapter 2, Holomorphic and Analytic Functions | 26–51 | 61 | 200 | 19 | 4 | 223 |
-| Chapter 3, Line Integrals and Rudimentary Cauchy Theorems | 52–90 | 97 | 265 | 15 | 2 | 282 |
+| Chapter 3, Line Integrals and Rudimentary Cauchy Theorems | 52–90 | 97 | 266 | 15 | 1 | 282 |
 | Chapter 4, The Logarithm and Cauchy | 91–121 | 52 | 187 | 6 | 9 | 202 |
 | Chapter 5, Counting Zeros and Singularities | 122–147 | 76 | 205 | 8 | 4 | 217 |
 | Chapter 6, Montel and Riemann | 148–164 | 39 | 118 | 13 | 8 | 139 |
@@ -30,7 +30,7 @@ results of proof checking.
 | Appendix A, Metric Spaces | 231–265 | 79 | 42 | 245 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1757 | 503 | 53 | 2313 |
+| Cumulative | 6–294 | 607 | 1758 | 503 | 52 | 2313 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -55,10 +55,19 @@ formula, consequences for analytic functions, limits and parameter
 integrals, and Schwarz's lemma and automorphisms. The sections have
 14, 27, 36, 10 and 10 exercise headings, respectively, represented by
 19, 32, 41, 12 and 17 exercise records. All 97 headings have drafts or
-direct references. The two open records concern regularizing a holomorphic
-image at critical points (page 57) and interpreting a derivative bound
-using only the domain (page 72). The latter has a counterexample for a
-fixed order and a corrected asymptotic estimate for large orders.
+direct references. Only the derivative bound using the domain alone
+(page 72) remains open. It has a counterexample for a fixed order and
+a corrected asymptotic estimate for large orders.
+
+The footnote to Proposition 3.1.7 on page 57 (`p057_l112`) now has
+a supplied proof. Factor the holomorphic derivative at each critical
+point on the trace and use the divided difference of the path to
+separate a power of elapsed time from a continuous nonzero velocity.
+Integrate that power separately on the two sides, with sign and scale
+chosen to preserve order and fix the endpoints. A finite subdivision
+then gives a regular parametrization of the same traversal. This uses
+analyticity of holomorphic functions and isolation of zeros, developed
+later in the book.
 
 Chapter 4 covers §§4.1–4.7, including homotopy, Green's theorem and
 piecewise regular boundaries. The sections have 9, 6, 10, 9, 6, 5 and 7
