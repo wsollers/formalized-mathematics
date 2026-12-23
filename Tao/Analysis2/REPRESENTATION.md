@@ -452,3 +452,15 @@ numbers the function-space and specification results 3.10 and 3.5.
 The proof uses those results by content. A finite set of pairs of
 arguments and open target sets specifies the finite intersection of
 cylinders, allowing more than one constraint at the same argument.
+
+## §3.5 Series and the Weierstrass M-test
+
+At count N, `FunctionSum` is the Analysis I prefix of the terms with
+indices 1 through N. The empty prefix supports induction. `SupNorm`
+is used with a boundedness proof, and empty domains have norm zero.
+The comparison of differences of prefixes is proved by induction in
+the ordered case and by symmetry otherwise. Exercise 3.5.2 first
+establishes the Cauchy property in the bounded continuous subspace,
+then uses its completeness. The geometric example uses the root test
+at initial label one, with the degree of each root matching its
+exponent.

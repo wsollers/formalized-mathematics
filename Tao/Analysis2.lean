@@ -29,3 +29,7 @@ import Tao.Analysis2.Chapter03.UniformBounds
 import Tao.Analysis2.Chapter03.UniformMetric
 import Tao.Analysis2.Chapter03.CompleteFunctions
 import Tao.Analysis2.Chapter03.PointwiseTopology
+import Tao.Analysis2.Chapter03.FunctionSeries
+import Tao.Analysis2.Chapter03.SupNorm
+import Tao.Analysis2.Chapter03.UniformSeriesTest
+import Tao.Analysis2.Chapter03.ClosedGeometricSeries
