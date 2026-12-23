@@ -178,3 +178,22 @@ Tao notes the distinction from sequential compactness in general
 topology. The supplied example uses one Boolean coordinate for each
 subset of ℕ. Whatever subsequence is selected, the coordinate indexed
 by the set of labels in its even positions witnesses divergence.
+
+## §2.1 Continuity
+
+The strict epsilon-delta conditions use both specified metrics. The
+bridges to registered metrics unfold Mathlib’s pointwise and global
+epsilon-delta tests. Supplied exercise proofs use the original distance
+conditions directly. In Theorem 2.1.4 failure at one tolerance yields a
+sequence with distances below 1/(n+1) and images uniformly separated
+from the putative limit. The neighborhood criterion uses open balls in
+each direction. Theorem 2.1.5 transfers this criterion to open
+preimages, then takes complements. Corollary 2.1.7 uses the sequence
+and preimage criteria in turn.
+
+Single-point spikes and constant functions supply all three composition
+examples. Each example omits at least one premise of the composition
+theorem. Restriction of a spike to its support also refutes the converse
+in Exercise 2.1.6. Domain restriction uses the inclusion map. Codomain
+restriction uses the original distance on subtype values, so the two
+conditions agree by definition.
