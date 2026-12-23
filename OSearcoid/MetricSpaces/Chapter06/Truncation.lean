@@ -184,8 +184,8 @@ theorem p113_l13 {r : ℝ} (positive : 0 < r) :
 abbrev ExplicitAreaTailRadiusEstimate := @p113_l13
 
 theorem example_6_8_6_cauchy : cauchyFor exercise_1_13_a.toSpace approximation := by
-  letI := exercise_1_13_a.toSpace
-  apply Metric.cauchySeq_iff'.mpr
+  apply (@Metric.cauchySeq_iff' _ ℕ exercise_1_13_a.toSpace.toPseudoMetricSpace
+    _ _ approximation).mpr
   intro r positive
   obtain ⟨k, _, near⟩ := p113_l13 positive
   exact ⟨k, near⟩

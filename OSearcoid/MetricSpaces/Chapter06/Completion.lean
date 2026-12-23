@@ -12,7 +12,7 @@ variable {X : Type u} [MetricSpace X] {x : ℕ → X}
 theorem p116_l14 (x : ℕ → X) : Nest (range (SequenceTail x)) := by
   refine ⟨range_nonempty _, ?_, ?_⟩
   · rintro _ ⟨n, rfl⟩
-    exact ⟨x n, n, le_rfl, rfl⟩
+    exact ⟨x n, mem_image_of_mem x (mem_Ici.mpr (le_refl n))⟩
   rintro _ ⟨m, rfl⟩ _ ⟨n, rfl⟩
   exact (le_total n m).imp (laterTail x) (laterTail x)
 abbrev SequenceTailsFormANonemptyNest := @p116_l14
@@ -63,8 +63,9 @@ theorem theorem_6_11_1 (cauchy : CauchySeq x) (divergent : ¬ ∃ z, Tendsto x a
   letI := space
   refine ⟨space, copy, p111_l34 (theorem_6_9_1_i copy cauchy) (theorem_6_7_2_iii.mpr ?_)⟩
   intro m
-  rw [SequenceTail, definition_6_1_1, ← image_image]
-  rw [traces (SequenceTail x m) (mem_range_self m)]
+  have tail : SequenceTail (some ∘ x) m = some '' SequenceTail x m :=
+    (Set.image_image some x (Ici m)).symm
+  rw [tail, traces (SequenceTail x m) (mem_range_self m)]
   exact mem_insert _ _
 abbrev OneNewPointSuppliesTheMissingCauchyLimit := @theorem_6_11_1
 

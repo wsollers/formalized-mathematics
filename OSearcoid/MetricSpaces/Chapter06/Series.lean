@@ -23,7 +23,12 @@ private theorem fixedNumerator (c : ℝ) (positive : 0 < c) :
       (((n : ℝ)+1)^reciprocal n)^2 := by
     rw [← Real.rpow_natCast_mul (by positivity), mul_comm,
       Real.rpow_mul_natCast (by positivity)]
-  simpa [roots, Real.div_rpow positive.le (sq_nonneg _), power] using estimate
+  rw [one_pow, div_one] at estimate
+  apply estimate.congr'
+  refine Eventually.of_forall fun n => ?_
+  change c ^ reciprocal n / (((n : ℝ)+1)^reciprocal n)^2 =
+    (c / ((n : ℝ)+1)^2) ^ reciprocal n
+  rw [Real.div_rpow positive.le (sq_nonneg _), power]
 
 theorem p118_l28 : Tendsto (roots AlternatingInverseSquares) atTop (𝓝 1) := by
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le (fixedNumerator 1 zero_lt_one)
