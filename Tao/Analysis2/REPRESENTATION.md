@@ -375,3 +375,32 @@ intervals and is closed by Hausdorff separation. Its supremum lies
 in its closure, so it is attained. Apply this to the negative function
 for the minimum. The connected image and intermediate value arguments
 also extend to topological domains.
+
+## §3.1 Limiting values
+
+The limit relation on E takes a function with domain the subtype E.
+It includes the adherence hypothesis. Its separate distance test is
+vacuously true outside the closure as explained in Remark 3.1.7.
+On the whole space this test recovers continuity at a point when the
+limit is the actual value there. The chapter introduction’s comparisons
+and interchange questions on PDF 53 lines 9–35 preview the later
+pointwise and uniform convergence arguments.
+
+The supplied proof of Proposition 3.1.5 follows the hint to use the
+method of Theorem 2.1.4. The values of a bad sequence stay separated
+from the proposed limit. For the fourth condition the extension at the
+added point always has the prescribed limiting value. If the point is
+already in E, agreement with the original function is separately
+required. Remark 3.1.6 applies the sequence test and uniqueness of
+limits to a sequence obtained from adherence.
+
+The topological exercise separates the part using Hausdorff separation
+from the implications valid without it. The two-point trivial space
+gives both the failure of uniqueness and failure of agreement at the
+center. The natural-number embedding uses a subtype of EReal, and every
+open neighborhood of positive infinity contains a tail of its values.
+The composition proof uses the actual image of the first function for
+the outer limit. Exercise 3.1.6 follows the hint to apply Corollary
+2.2.3 to the two extensions and then restrict. Both the denominator’s
+nonvanishing on E and its nonzero limiting value are retained as in
+[Analysis I Proposition 9.3.14](../Analysis1/Chapter09/Limits.lean).
