@@ -41,3 +41,32 @@ inductively and compares it with every other walk. For (9.5) we
 require positive dimension so the maximum is attained. The supplied
 proof of `example_9_1_6` bounds the power distance between the maximum
 coordinate distance and its product with n raised to the power 1/p.
+
+Examples 7–10 (printed pp. 3–4, PDF 20:21–21:46) use
+`SegmentFunction a b`, the continuous real functions on the subtype
+[a,b]. Compactness gives attainment in (9.6) (`p020_l24`).
+`onSegment` extends values to the line solely for integration and
+differentiation within the interval. The operations depend only on
+the original values. The uniform distance allows a = b. For the
+integral distance and derivatives we take a < b as in the Riemann
+integral of Volume I. On a singleton every integral distance vanishes.
+
+For (9.7), `p021_l03` uses Volume I §6.2 Exercise 4(c)
+(`exercise_6_2_4_c`, in `Chapter06/Bonnet.lean`). Its proof applies
+finite Minkowski to the terms scaled by the appropriate power of
+the cell widths and passes to the Riemann sum limits. For the
+infinite exponent in Example 8, `p021_l10` takes a level c strictly
+below the greatest error M and uses the positive part of the error
+above c divided by M − c. This weight lies between zero and one
+and has positive integral by §6.2 Exercise 1(a). The weighted lower
+estimate and the constant upper estimate give the stated limit.
+
+In Example 9, `Proper` from Volume I is defined by tagged Riemann
+sums. The almost-everywhere relation in `p021_l19` uses volume
+restricted to the interval. Exercise 1(b) of §6.2 proves the
+nonnegative zero-integral criterion used in `p021_l16`.
+`p021_l21` lifts the distance to the quotient by proving independence
+of both representatives. For Example 10, `p021_l31` uses derivatives
+within the interval, including the one-sided derivatives at its
+endpoints. Formula (9.8) is the product distance of this list. The
+motion interpretation `p021_l36` specializes the bound to order two.
