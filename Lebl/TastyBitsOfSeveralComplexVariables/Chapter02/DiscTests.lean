@@ -820,6 +820,25 @@ theorem exercise_2_4_8 {U : Set ℂ} (opened : IsOpen U) :
   exact (harmonicAt_congr_nhds same).mpr (harmonic a (mem_ball_self hr))
 abbrev MeanCriteriaByHarmonicReplacement := @exercise_2_4_8
 
+-- Lebl, Proposition 2.4.5. Only the radius at the point where the
+-- perturbed difference reaches its maximum matters in the reverse direction.
+theorem proposition_2_4_5 {U : Set ℂ} {f : ℂ → EReal} (opened : IsOpen U)
+    (finite : ∀ z ∈ U, f z ≠ ⊤) (upper : UpperSemicontinuousOn f U) :
+    p078_l30 U f ↔ ∀ x ∈ U, ∃ R : ℝ, 0 < R ∧ ball x R ⊆ U ∧
+        ∀ ρ : ℝ, 0 < ρ → ρ < R → circleSubmean f x ρ := by
+  constructor
+  · intro comparison x hx
+    obtain ⟨R,positive,subset⟩ := Metric.mem_nhds_iff.mp (opened.mem_nhds hx)
+    exact ⟨R,positive,subset,fun r hr smaller =>
+      (proposition_2_4_3_ii opened finite upper).mp comparison x r hr
+        ((closedBall_subset_ball smaller).trans subset)⟩
+  · intro small
+    apply comparisonOfSmallSubmeans finite upper
+    intro x hx
+    obtain ⟨R,hR,_,bounds⟩ := small x hx
+    exact ⟨R,hR,bounds⟩
+abbrev SmallRadiusSubmeanCriterion := @proposition_2_4_5
+
 end ExtendedMeans
 
 theorem exercise_2_4_13 {a : ℂ} {r ε : ℝ} {u : ℂ → ℝ}
