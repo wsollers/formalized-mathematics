@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The pinned toolchain compiled all 235 modules and the book aggregate
 with `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 278 source records
+[issue register](coverage/issues.json) tracks the 277 source records
 that remain open.
 
 ## Source inventory
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 292 | 17 | 65 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 293 | 17 | 64 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1646** | **102** | **278** |
+| **Total** | **371 of 371 exercise headings** | **1647** | **102** | **277** |
 
 ## Chapter00
 
@@ -362,6 +362,15 @@ Poisson replacement are harmonic off the zero set. Adding a
 positive multiple of the normalized log modulus gives functions
 equal to minus infinity at the zeros. Local comparison and the
 maximum principle give both inequalities on the entire disc.
+
+The [harmonic reconstruction in Radó's proof](Chapter02/Lines.lean)
+(p. 89, `p089_l70`) sends the logarithmic coefficient to zero.
+The open set of disagreement with a replacement lies inside the
+zero set, so the error is harmonic there and zero on its boundary.
+The maximum principle gives equality everywhere. After choosing a
+conjugate on the disc, the proof matches its imaginary constant on
+a nonzero patch and applies harmonic uniqueness. If the patch does
+not exist the function vanishes throughout the disc.
 
 **Open:** The affine quadratic normal form, Levi invariance under nonlinear coordinate changes,
 Radó's planar theorem and the

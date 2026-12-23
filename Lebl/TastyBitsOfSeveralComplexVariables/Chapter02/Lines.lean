@@ -1,5 +1,6 @@
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.DiscTests
 import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.Analysis.Complex.OpenMapping
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
@@ -2546,6 +2547,127 @@ theorem p089_l44 (radius : 0 < r) (cont : ContinuousOn f (closedBall a r))
   rw [Pi.neg_apply,EReal.coe_neg] at opposite
   exact EReal.le_neg.mp opposite
 abbrev RadoPoissonComparison := @p089_l44
+
+-- Let the coefficient of the logarithm tend to zero. Any remaining
+-- disagreement is open and contained in the interior of the zero set.
+private lemma radoHarmonicComponent (radius : 0 < r) (cont : ContinuousOn f (closedBall a r))
+    (hol : DifferentiableOn ℂ f {z ∈ ball a r | f z ≠ 0})
+    (regular : ContinuousOn u (closedBall a r))
+    (harmonic : HarmonicOnNhd u {z ∈ ball a r | f z ≠ 0})
+    (vanish : ∀ z, f z = 0 → u z = 0) : HarmonicOnNhd u (ball a r) := by
+  let P := discPoisson a r u
+  obtain ⟨⟨harm,continuous,trace⟩,M,pos,_,compare⟩ := p089_l44 radius cont hol regular harmonic
+  rw [closure_ball _ radius.ne'] at continuous
+  rw [frontier_ball _ radius.ne'] at trace
+  have agree (z) (hz : z ∈ closedBall a r) (nz : f z ≠ 0) : P z = u z := by
+    have nonzero := div_ne_zero nz (ofReal_ne_zero.mpr pos.ne')
+    let L := Real.log ‖f z / M‖
+    have bound (t : ℝ) (ht : 0 < t) : t * L ≤ P z - u z ∧ P z - u z ≤ -(t * L) := by
+      have estimate := compare t ht z hz
+      rw [logValue,if_neg nonzero,← EReal.coe_mul,← EReal.coe_neg,
+        EReal.coe_le_coe_iff,EReal.coe_le_coe_iff] at estimate
+      exact estimate
+    have limit : Tendsto (fun t => t * L) (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+      have near : Tendsto (fun t : ℝ => t) (𝓝[>] 0) (𝓝 0) :=
+        tendsto_id.mono_left nhdsWithin_le_nhds
+      simpa using near.mul_const L
+    have first : 0 ≤ P z - u z :=
+      le_of_tendsto limit (eventually_mem_nhdsWithin.mono fun t ht => (bound t ht).1)
+    have second : P z - u z ≤ -0 :=
+      ge_of_tendsto limit.neg (eventually_mem_nhdsWithin.mono fun t ht => (bound t ht).2)
+    rw [neg_zero] at second
+    exact sub_eq_zero.mp (le_antisymm second first)
+  let V := {z ∈ ball a r | P z - u z ≠ 0}
+  have diff : ContinuousOn (P - u) (closedBall a r) := continuous.sub regular
+  have opened : IsOpen V := by
+    simpa only [V,mem_compl_iff,mem_singleton_iff,Pi.sub_apply] using!
+      (diff.mono ball_subset_closedBall).isOpen_inter_preimage isOpen_ball
+        (isClosed_singleton (x := (0 : ℝ))).isOpen_compl
+  have subset : V ⊆ ball a r := sep_subset _ _
+  have across : closure V ⊆ closedBall a r :=
+    closure_minimal (subset.trans ball_subset_closedBall) isClosed_closedBall
+  have zero (z) (hz : z ∈ V) : u z = 0 := by
+    apply vanish
+    by_contra nonzero
+    exact hz.2 (sub_eq_zero.mpr (agree z (across (subset_closure hz)) nonzero))
+  have onV : HarmonicOnNhd u V := by
+    intro z hz
+    have localEq : u =ᶠ[𝓝 z] (fun _ => 0) := by
+      filter_upwards [opened.mem_nhds hz] with y hy
+      exact zero y hy
+    exact (harmonicAt_congr_nhds localEq).mpr (harmonicAt_const _)
+  have boundary (z) (hz : z ∈ frontier V) : (P - u) z = 0 := by
+    rcases (mem_closedBall.mp (across hz.1)).lt_or_eq with inner | rim
+    · by_contra different
+      exact hz.2 (opened.interior_eq.symm ▸ (show z ∈ V from ⟨mem_ball.mpr inner,different⟩))
+    exact sub_eq_zero.mpr (trace (mem_sphere.mpr rim))
+  have bounded := isBounded_ball.subset subset
+  have error : HarmonicOnNhd (P - u) V := (harm.mono subset).sub onV
+  have upper := exercise_2_4_12 opened bounded
+    (continuous_coe_real_ereal.comp_continuousOn (diff.mono across)).upperSemicontinuousOn
+    (subharmonic_of_harmonic error) continuousOn_const (harmonicOnNhd_const 0)
+    (fun z hz => EReal.coe_le_coe (boundary z hz).le)
+  have lower := exercise_2_4_12 opened bounded continuousOn_const.upperSemicontinuousOn
+    (subharmonic_of_harmonic (harmonicOnNhd_const 0)) (diff.mono across) error
+    (fun z hz => EReal.coe_le_coe (boundary z hz).ge)
+  have same (z) (hz : z ∈ ball a r) : P z = u z := by
+    by_contra ne
+    have member : z ∈ V := ⟨hz,sub_ne_zero.mpr ne⟩
+    exact member.2 (le_antisymm (EReal.coe_le_coe_iff.mp (upper z member))
+      (EReal.coe_le_coe_iff.mp (lower z member)))
+  intro z hz
+  have localEq : P =ᶠ[𝓝 z] u := by
+    filter_upwards [isOpen_ball.mem_nhds hz] with y hy
+    exact same y hy
+  exact (harmonicAt_congr_nhds localEq).mp (harm z hz)
+
+theorem p089_l70 (radius : 0 < r) (cont : ContinuousOn f (closedBall a r))
+    (hol : DifferentiableOn ℂ f {z ∈ ball a r | f z ≠ 0}) :
+    HarmonicOnNhd (fun z => (f z).re) (ball a r) ∧
+    HarmonicOnNhd (fun z => (f z).im) (ball a r) ∧ DifferentiableOn ℂ f (ball a r) := by
+  have opened := nonzeroDiscOpen cont
+  obtain ⟨rePart,imPart⟩ := Chapter00.p010_l16 opened hol
+  have realPart := radoHarmonicComponent radius cont hol
+    (continuous_re.comp_continuousOn cont) rePart (fun _ zero => by simp [zero])
+  have imaginaryPart := radoHarmonicComponent radius cont hol
+    (continuous_im.comp_continuousOn cont) imPart (fun _ zero => by simp [zero])
+  refine ⟨realPart,imaginaryPart,?_⟩
+  by_cases patch : {z ∈ ball a r | f z ≠ 0}.Nonempty
+  · obtain ⟨p,hp⟩ := patch
+    obtain ⟨ρ,positive,contained⟩ := Metric.mem_nhds_iff.mp (opened.mem_nhds hp)
+    have fit : ball p ρ ⊆ ball a r := contained.trans (sep_subset _ _)
+    obtain ⟨g,analytic,realEq⟩ := realPart.exists_analyticOnNhd_ball_re_eq
+    -- Match the additive constant of the conjugate on a nonzero patch.
+    have difference : AnalyticOnNhd ℂ (g - f) (ball p ρ) := fun z hz =>
+      (analytic z (fit hz)).sub (hol.analyticAt (opened.mem_nhds (contained hz)))
+    obtain ⟨c,constant⟩ := difference.eq_const_of_re_eq_const (c₀ := 0)
+      (fun z hz => by
+        rw [Pi.sub_apply,sub_re]
+        exact sub_eq_zero.mpr (realEq (fit hz)))
+      isOpen_ball (isConnected_ball positive)
+    let F := fun z => g z - c
+    have localEq (z) (hz : z ∈ ball p ρ) : F z = f z := by
+      unfold F
+      exact sub_eq_iff_eq_add.mpr (by rw [← constant z hz,Pi.sub_apply]; abel)
+    have full : AnalyticOnNhd ℂ F (ball a r) := fun z hz => (analytic z hz).sub analyticAt_const
+    have purelyImaginary : c.re = 0 := by
+      rw [← constant p (mem_ball_self positive),Pi.sub_apply,sub_re]
+      exact sub_eq_zero.mpr (realEq hp.1)
+    have reEq (z) (hz : z ∈ ball a r) : (F z).re = (f z).re := by
+      unfold F
+      rw [sub_re,purelyImaginary,sub_zero]
+      exact realEq hz
+    have imH : HarmonicOnNhd (fun z => (F z).im) (ball a r) :=
+      fun z hz => (full z hz).harmonicAt_im
+    have imEq := exercise_2_4_3 ⟨isOpen_ball,isConnected_ball radius⟩ (imH.sub imaginaryPart)
+      isOpen_ball fit ⟨p,mem_ball_self positive⟩ (fun z hz => sub_eq_zero.mpr
+        (congrArg Complex.im (localEq z hz)))
+    exact full.differentiableOn.congr fun _ hz =>
+      (Complex.ext (reEq _ hz) (sub_eq_zero.mp (imEq hz))).symm
+  · exact (differentiableOn_const (0 : ℂ)).congr fun z hz => by
+      by_contra ne
+      exact patch ⟨z,hz,ne⟩
+abbrev RadoHarmonicReconstruction := @p089_l70
 
 end Rado
 
