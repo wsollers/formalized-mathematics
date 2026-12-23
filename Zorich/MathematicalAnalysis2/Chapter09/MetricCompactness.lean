@@ -183,7 +183,11 @@ theorem extract (compact : IsCompact (univ : Set X)) :
 -- PDF 35:12–34. Failure of a finite subcover persists in the next
 -- relative closed ball. Its diameter tends to zero, so the common
 -- point is unique and one open set eventually covers a whole ball.
-theorem cover (sequential : ConvergentSubsequences (univ : Set X)) :
+theorem coverFromGrids (grids : ∀ K : Set X, IsClosed K → FiniteGrids K)
+    (intersection : ∀ K : ℕ → Set X, Antitone K → (∀ n, (K n).Nonempty) →
+      (∀ n, IsClosed (K n)) →
+      (∀ n, ∀ x ∈ K n, ∀ y ∈ K n, dist x y ≤ radius n + radius n) →
+      (⋂ n, K n).Nonempty) :
     IsCompact (univ : Set X) := by
   classical
   apply (definition_9_3_1 _).mpr
@@ -198,15 +202,10 @@ theorem cover (sequential : ConvergentSubsequences (univ : Set X)) :
     · exact first.trans (biUnion_subset_biUnion_left (Finset.subset_union_left))
     · exact second.trans (biUnion_subset_biUnion_left (Finset.subset_union_right))
   by_contra start
-  have sequentialPart (K : Set X) (closed : IsClosed K) : ConvergentSubsequences K := by
-    intro x member
-    obtain ⟨a, φ, _, increasing, tends⟩ := sequential x (fun _ => mem_univ _)
-    exact ⟨a, φ, closed.mem_of_tendsto tends (Eventually.of_forall fun i => member (φ i)),
-      increasing, tends⟩
   obtain ⟨K, nested, inhabited, closed, retained, diameter⟩ :=
-    nestedBalls rules start (fun K h => lemma_9_3_5 (sequentialPart K h))
+    nestedBalls rules start grids
   have unique : ∃! a, a ∈ ⋂ n, K n := by
-    obtain ⟨a, member⟩ := lemma_9_3_6 sequential K nested inhabited closed
+    obtain ⟨a, member⟩ := intersection K nested inhabited closed diameter
     refine ⟨a, member, ?_⟩
     intro b inside
     by_contra different
@@ -221,6 +220,16 @@ theorem cover (sequential : ConvergentSubsequences (univ : Set X)) :
   intro y inside
   exact mem_iUnion₂.mpr ⟨i,by simp,contains (mem_ball.mpr
     ((diameter n y inside a (mem_iInter.mp member n)).trans_lt small))⟩
+
+theorem cover (sequential : ConvergentSubsequences (univ : Set X)) :
+    IsCompact (univ : Set X) := by
+  have sequentialPart (K : Set X) (closed : IsClosed K) : ConvergentSubsequences K := by
+    intro x member
+    obtain ⟨a, φ, _, increasing, tends⟩ := sequential x (fun _ => mem_univ _)
+    exact ⟨a, φ, closed.mem_of_tendsto tends (Eventually.of_forall fun i => member (φ i)),
+      increasing, tends⟩
+  exact coverFromGrids (fun K h => lemma_9_3_5 (sequentialPart K h))
+    (fun K nested inhabited closed _ => lemma_9_3_6 sequential K nested inhabited closed)
 
 end ShrinkingBalls
 

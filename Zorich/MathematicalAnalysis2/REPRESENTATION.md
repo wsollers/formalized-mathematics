@@ -360,3 +360,23 @@ reverse direction the property is admitting a finite subcover
 from the given family. The family at PDF 35:20 is written Bα
 there and Gα elsewhere in this proof. The reference to the
 same family fixes the notation.
+
+In §9.3.3 Problem 1(a) Mathlib's metric total boundedness test
+permits centers anywhere in the ambient space. The supplied
+argument replaces each meeting ball of radius ε/2 by a ball
+of radius ε centered in the set.
+
+The scan at PDF 35:40–41 in (b) assumes only a metric space.
+Take the whole space of §9.3 Example 2. It is closed in itself
+and inherits finite grids from the compact segment by (a).
+It still lacks a compact closure in itself. The corrected result
+adds ambient completeness. In the proof of Proposition 2 the
+intersection step is isolated from the finite grid construction.
+Choosing one point from each nested ball gives a Cauchy sequence
+by the shrinking diameter bound. Its limit belongs to every
+closed ball, so the same finite subcover argument applies.
+This is the ordinary completeness condition for metric spaces.
+
+For (c) the discrete example works on any infinite carrier.
+The open radius-one balls are singletons, even though distances
+never exceed one.
