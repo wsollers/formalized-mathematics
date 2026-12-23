@@ -122,12 +122,14 @@ theorem pointedMapsIffInclusion (P Q : PointedConnectedCovers b) :
   let Y := underlyingCover Q
   let x : Fiber X.p b := P.2
   let y : Fiber Y.p b := Q.2
-  letI : ConnectedSpace X.total := (show ConnectedCoverObject B from P.1).property
+  letI sourceConnected : ConnectedSpace X.total := (show ConnectedCoverObject B from P.1).property
   letI := p177_l30 X.covering
   letI : PathConnectedSpace X.total := .of_locallyPathConnectedSpace
   have preservesMark (f : P ⟶ Q) : f.val.hom.val x.val = y.val := congrArg Subtype.val f.property
+  have uniqueLift := @theorem_8_2_1 Y.total B X.total Y.top inferInstance X.top Y.p
+    sourceConnected Y.covering
   refine ⟨⟨fun f g => Subtype.ext (InducedCategory.hom_ext (Subtype.ext
-    (theorem_8_2_1 (Z := X.total) Y.covering f.val.hom.val g.val.hom.val (funext fun z =>
+    (uniqueLift f.val.hom.val g.val.hom.val (funext fun z =>
       (f.val.hom.property z).trans (g.val.hom.property z).symm) x.val
       ((preservesMark f).trans (preservesMark g).symm))))⟩,?_⟩
   have liftingCriterion : (∃ f : C(X.total,Y.total), f x.val = y.val ∧ Y.p ∘ f = X.p) ↔
