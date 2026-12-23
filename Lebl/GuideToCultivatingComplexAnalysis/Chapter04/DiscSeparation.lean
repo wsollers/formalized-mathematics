@@ -424,4 +424,11 @@ theorem lemma_4_7_2 (path : RegularPath γ a b) (injective : InjOn γ (Icc a b))
 
 abbrev LocalSeparation := @lemma_4_7_2
 
+theorem exercise_4_7_1 (path : RegularPath γ a b) (injective : InjOn γ (Icc a b))
+    (point : p ∈ γ '' Ioo a b) {V : Set ℂ} (near : V ∈ 𝓝 p) :
+    ∃ R > 0, ball p R ⊆ V ∧ SeparatesLocally (γ '' Icc a b) (ball p R) :=
+  separationInBall path injective point near
+
+abbrev DiscSeparation := @exercise_4_7_1
+
 end Lebl.GuideToCultivatingComplexAnalysis.Chapter04
