@@ -611,6 +611,14 @@ as inverse on an open cylinder. Equation (8.119) holds throughout the
 source chart. The ambient cylinder contains the image. At deficient rank
 the image is confined to its zero slice, as recorded at `p526_l81`.
 
+For §8.6.3 Proposition 1(b) (printed pp. 508–509, PDF 528:54–529:40),
+`FunctionalDependenceByRank` records two lists of original output
+components. Their combined projection is bijective. The graph function
+is Cᵖ on an open set of the k selected coordinates. Composing with
+their projection gives the functions on the ambient cylinder in
+(8.126). A line in a discarded coordinate varies a scalar relation by
+its parameter while the selected coordinates stay fixed.
+
 **Charts and constraints.** `definition_8_7_1` uses an ambient chart onto
 the open unit cube cutting out a coordinate slice. Recentering a chart
 is affine. Graphs on closed parameter blocks need a boundary convention.

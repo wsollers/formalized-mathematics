@@ -426,6 +426,77 @@ theorem proposition_8_6_1_a (f : E → V) (x : E) (c : ContDiffAt ℝ 1 f x) (h 
 -- 529:32-40 Subtract the graph function to get each nontrivial relation; translating the discarded output shows nontriviality.
 theorem p529_l32 (g : E → W) (x : E) (v : W) : (g x-g x=0) ∧ ((g x+v)-g x=v) := by simp
 
+-- §8.6.3 Proposition 1(b), 528:54–65. Each discarded component is a Cᵖ
+-- function of k original components. The combined coordinate map witnesses
+-- that the two lists include each original output exactly once.
+theorem proposition_8_6_1_b {G : Set (Point m)} {x : Point m} {f : Point m → Point n}
+    (near : G ∈ 𝓝 x) (positive : (p : ℕ∞ω) ≠ 0)
+    (smooth : ContDiffOn ℝ p f G) (rank : ∀ z ∈ G, p523_l10 f z = k) (deficient : k < n) :
+    p528_l28 f x ∧
+    ∃ (rows : Fin k ↪ Fin n) (rest : Fin (n-k) ↪ Fin n) (g : Point k → Point (n-k))
+      (U : Set (Point m)) (A : Set (Point k)),
+      Function.Bijective ((readCoordinates rows).prod (readCoordinates rest)) ∧
+      IsOpen U ∧ x ∈ U ∧ U ⊆ G ∧ IsOpen A ∧ readCoordinates rows (f x) ∈ A ∧
+      ContDiffOn ℝ p g A ∧ ∀ z ∈ U, readCoordinates rows (f z) ∈ A ∧
+        readCoordinates rest (f z) = g (readCoordinates rows (f z)) := by
+  obtain ⟨rows, free, rest, target, A, C, g, U, inverse, restore, reorder, inside, subset,
+    atImage, into, sourceChart, targetChart, smoothG, normal⟩ :=
+    theorem_8_6_2 near positive smooth rank
+  let φ := rankParameters f rows free
+  let ψ := straightenGraph target g
+  obtain ⟨openU, _, forward, _, undo, _⟩ := sourceChart
+  obtain ⟨openV, openCylinder, _, _, _, _, smoothTarget, _⟩ := targetChart
+  have openA : IsOpen A := by
+    simpa only [fst_image_prod _ univ_nonempty] using isOpenMap_fst _ openCylinder
+  have graph (z) (hz : z ∈ U) : (target (f z)).2 = g (target (f z)).1 := by
+    have zero := normal (φ z) (forward hz)
+    rw [show inverse (φ z) = z from undo hz] at zero
+    exact sub_eq_zero.mp (congrArg Prod.snd zero)
+  have first (z) (hz : z ∈ U) : readCoordinates rows (f z) ∈ A := (forward hz).1
+  have pair : (readCoordinates rows).prod (readCoordinates rest) =
+      target.toContinuousLinearMap := by
+    apply ContinuousLinearMap.ext
+    intro y
+    exact (reorder y).symm
+  refine ⟨?_, rows, rest, g, U, A, by rw [pair]; exact target.bijective,
+    openU, inside, subset, openA, first x inside, smoothG, fun z hz => ⟨first z hz, ?_⟩⟩
+  · -- Vary one discarded coordinate while keeping the selected ones fixed.
+    intro independent
+    let index : Fin (n-k) := ⟨0, by omega⟩
+    let L : Point (n-k) →L[ℝ] ℝ := EuclideanSpace.proj index
+    let relation := fun y => L (ψ y).2
+    have continuousNear : ∀ᶠ y in 𝓝 (f x), ContinuousAt relation y := by
+      filter_upwards [openV.mem_nhds atImage] with y hy
+      exact L.continuous.continuousAt.comp
+        (smoothTarget.continuousOn.continuousAt (openV.mem_nhds hy)).snd
+    have vanishes : ∀ᶠ z in 𝓝 x, relation (f z) = 0 := by
+      filter_upwards [openU.mem_nhds inside] with z hz
+      change L ((target (f z)).2 - g (target (f z)).1) = 0
+      rw [graph z hz, sub_self, map_zero]
+    let e := (EuclideanSpace.equiv (Fin (n-k)) ℝ).symm (fun _ => 1)
+    have unit : L e = 1 := rfl
+    let y := target (f x)
+    let curve := fun t : ℝ => target.symm (y.1, y.2 + t • e)
+    have start : curve 0 = f x := by simp [curve, y]
+    have tends : Tendsto curve (𝓝 0) (𝓝 (f x)) := by
+      rw [← start]
+      exact (show Continuous curve by unfold curve; fun_prop).continuousAt
+    have impossible : ∀ᶠ t : ℝ in 𝓝 0, t = 0 := by
+      filter_upwards [tends.eventually (independent.2 relation continuousNear vanishes)] with t zero
+      have base : y.2 = g y.1 := graph x inside
+      change L ((target (curve t)).2 - g (target (curve t)).1) = 0 at zero
+      simpa [curve, base, unit] using zero
+    obtain ⟨r, hr, small⟩ := Metric.mem_nhds_iff.mp impossible
+    have zero : r / 2 = 0 := small (show r / 2 ∈ ball (0 : ℝ) r by
+      rw [mem_ball, Real.dist_eq, sub_zero, abs_of_pos (by positivity : 0 < r / 2)]
+      linarith)
+    linarith
+  · have values := graph z hz
+    rw [reorder] at values
+    exact values
+
+abbrev FunctionalDependenceByRank := @proposition_8_6_1_b
+
 -- 529:46-55 An elementary diffeomorphism leaves all but a nominated coordinate unchanged.
 def definition_8_6_3 (p : ℕ) (A B : Set (Point m)) (g h : Point m → Point m) (j : Fin m) :=
   definition_8_6_1 p A B g h ∧ ∀ x ∈ A, ∀ i, i≠j → g x i = x i
