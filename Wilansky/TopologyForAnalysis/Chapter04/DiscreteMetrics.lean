@@ -80,7 +80,9 @@ theorem problem_4_2_113_b (X : Type*) [Infinite X] :
   letI : PseudoMetricSpace X := asSpace metric.1
   have closed (U : Set X) : IsClosed U := by
     apply isOpen_compl_iff.1
-    have topology : (inferInstance : TopologicalSpace X) = ⊥ := p035_l32.symm.trans discrete
+    have topology : (asSpace metric.1).toUniformSpace.toTopologicalSpace = ⊥ :=
+      p035_l32.symm.trans discrete
+    change IsOpen[(asSpace metric.1).toUniformSpace.toTopologicalSpace] Uᶜ
     rw [topology]; trivial
   let A := range (fun n : ℕ => points (2*n))
   let B := range (fun n : ℕ => points (2*n+1))
