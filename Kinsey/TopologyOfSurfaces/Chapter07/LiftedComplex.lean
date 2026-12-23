@@ -29,10 +29,10 @@ lemma sameSheet {p : X → Y} (hp : Continuous p) {A B : Set X}
   have hg : Continuous g := by unfold g; fun_prop
   have fix (x) (hx : x ∈ V) : g ⟨p x,sub hx⟩ = x := by
     have e : (⟨p x,sub hx⟩,i) = H (Set.inclusion sub ⟨x,hx⟩) :=
-      Prod.ext (Subtype.ext (hH _).symm)
+      Prod.ext (Subtype.ext (hH (Set.inclusion sub ⟨x,hx⟩)).symm)
         (lc.apply_eq_of_preconnectedSpace ⟨a,.inl (subset_closure ha')⟩ ⟨x,hx⟩)
     unfold g
-    rw [e,H.symm_apply_apply]; rfl
+    rw [e,H.symm_apply_apply]
   constructor
   · intro x hx y hy e
     exact (fix x hx).symm.trans ((congrArg g (Subtype.ext e)).trans (fix y hy))
