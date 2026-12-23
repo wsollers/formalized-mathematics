@@ -17,7 +17,10 @@ abbrev foot (point : SphereTangent n) := point.val.1
 def p204_l23 (base : UnitSphere n) :
     {point : SphereTangent n // foot point = base} ≃ₜ ↥((ℝ ∙ base.val)ᗮ) where
   toFun point := ⟨point.val.val.2,mem_orthogonal_singleton_iff_inner_right.mpr
-    (by rw [← point.property]; exact point.val.property)⟩
+    (by
+      rcases point with ⟨tangent,atBase⟩
+      rw [← atBase]
+      exact tangent.property)⟩
   invFun vector := ⟨⟨(base,vector.val),mem_orthogonal_singleton_iff_inner_right.mp vector.property⟩,rfl⟩
   left_inv point := Subtype.ext (Subtype.ext (Prod.ext point.property.symm rfl))
   right_inv _ := rfl
@@ -43,15 +46,19 @@ variable (pivot : Fin (n+1))
 def insertZero (coordinates : Fin n → ℝ) : Rn (n+1) :=
   WithLp.toLp 2 (pivot.insertNth (α := fun _ => ℝ) 0 coordinates)
 
-@[simp] lemma zeroAtPivot (coordinates : Fin n → ℝ) : insertZero pivot coordinates pivot = 0 :=
-  Fin.insertNth_apply_same _ _ _
+@[simp] lemma zeroAtPivot (coordinates : Fin n → ℝ) : insertZero pivot coordinates pivot = 0 := by
+  simp [insertZero]
+
+lemma coordinateAwayFromPivot (coordinates : Fin n → ℝ) (index : Fin n) :
+    insertZero pivot coordinates (pivot.succAbove index) = coordinates index := by
+  simp [insertZero]
 
 lemma deleteInsert (vector : Rn (n+1)) (zero : vector pivot = 0) :
     insertZero pivot (fun index => vector (pivot.succAbove index)) = vector := by
   ext index : 1
   cases index using Fin.succAboveCases pivot with
   | x => exact (zeroAtPivot pivot _).trans zero.symm
-  | p index => exact Fin.insertNth_apply_succAbove _ _ _ _
+  | p index => exact coordinateAwayFromPivot pivot (fun i => vector (pivot.succAbove i)) index
 
 def flatten (base : UnitSphere n) (vector : Rn (n+1)) :=
   vector - (vector pivot / base.val pivot) • base.val
@@ -100,7 +107,7 @@ def spherePatchChart (region : Set ↥(UnitSphere n))
     change flatten pivot pair.1.val (TangentProjection pair.1.val (insertZero pivot pair.2))
       (pivot.succAbove index) = pair.2 index
     rw [flattenProjection pivot _ (nonzero _ pair.1.property)]
-    exact Fin.insertNth_apply_succAbove _ _ _ _
+    exact coordinateAwayFromPivot pivot pair.2 index
   continuous_toFun := by
     have avoidsZero : ∀ point : ↥(foot ⁻¹' region), (foot point.val).val pivot ≠ 0 :=
       fun point => nonzero _ point.property
@@ -108,7 +115,8 @@ def spherePatchChart (region : Set ↥(UnitSphere n))
     fun_prop (disch := exact avoidsZero _)
   continuous_invFun := by
     have insertion : Continuous (insertZero pivot) := by
-      apply PiLp.continuous_toLp.comp
+      refine (PiLp.continuous_toLp 2 (fun _ : Fin (n+1) => ℝ)).comp
+        (f := fun coordinates : Fin n → ℝ => pivot.insertNth (α := fun _ => ℝ) 0 coordinates) ?_
       apply continuous_pi
       intro index
       cases index using Fin.succAboveCases pivot with
@@ -131,7 +139,7 @@ def tangentCoordinates (base : UnitSphere n) (nonzero : base.val pivot ≠ 0) :
     change flatten pivot base (TangentProjection base (insertZero pivot coordinates))
       (pivot.succAbove index) = coordinates index
     rw [flattenProjection pivot base nonzero]
-    exact Fin.insertNth_apply_succAbove _ _ _ _
+    exact coordinateAwayFromPivot pivot coordinates index
   right_inv vector := Subtype.ext (unflatten pivot base nonzero vector.val
     (mem_orthogonal_singleton_iff_inner_right.mp vector.property))
   map_add' left right := by
@@ -172,7 +180,10 @@ abbrev TautologicalTotal := example_9_4_2_tautological_corrected
 
 def p204_l31 {k : ℕ} (plane : Planes ℝ n k) :
     {point : TautologicalTotal n k // point.val.1 = plane} ≃ₜ ↥plane.val where
-  toFun point := ⟨point.val.val.2,by rw [← point.property]; exact point.val.property⟩
+  toFun point := ⟨point.val.val.2,by
+    rcases point with ⟨vector,inPlane⟩
+    rw [← inPlane]
+    exact vector.property⟩
   invFun vector := ⟨⟨(plane,vector.val),vector.property⟩,rfl⟩
   left_inv point := Subtype.ext (Subtype.ext (Prod.ext point.property.symm rfl))
   right_inv _ := rfl
