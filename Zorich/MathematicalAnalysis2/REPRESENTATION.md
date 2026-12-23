@@ -26,3 +26,18 @@ strict chord inequality separately at a and b gives `p019_l18`
 for any positive lengths, including the printed range a ≤ b. These
 two properties prove the triangle inequality in (9.2) (`p019_l09`).
 For the bounded example `p019_l21` computes the secant slopes directly.
+
+Examples 3–6 (printed pp. 2–3, PDF 19:26–20:20) use real coordinates
+indexed by `Fin n`. For (9.4) the scan reads p ≥ 1. The proof of
+`example_9_1_3` uses `Real.Lp_add_le` for the finite Minkowski
+inequality cited from §5.4.2. Formula (9.3) is the case p = 2.
+Example 5 uses that same formula without a normalization by the
+number of measurements. The OCR text moves fragments of the
+formulas to PDF 19:45–46.
+
+For Example 4 a vertex is a Boolean word and an edge changes exactly
+one position. The supplied proof of `example_9_1_4` builds a walk
+inductively and compares it with every other walk. For (9.5) we
+require positive dimension so the maximum is attained. The supplied
+proof of `example_9_1_6` bounds the power distance between the maximum
+coordinate distance and its product with n raised to the power 1/p.
