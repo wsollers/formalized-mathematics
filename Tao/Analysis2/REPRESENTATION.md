@@ -512,3 +512,22 @@ for the full series. A hypothetical slope at any point would bound
 both increments to its two grid neighbors, contrary to that estimate.
 The derivative norm series fails absolute convergence on every
 nondegenerate segment, explaining why Corollary 3.7.3 does not apply.
+
+## §3.8 Interval polynomials and compact support
+
+`PolynomialOn` requires a finite coefficient expansion agreeing on the
+interval, without conditions off it. `HasDegreeOn` records a witness
+with nonzero highest coefficient. This degree is unique when a<b.
+On a singleton, 1 and 1+x agree at zero, so the restricted function
+alone cannot determine its degree. A proof relates finite expansions
+to algebraic polynomial evaluation.
+
+`CompactIntegral` records continuity and a Riemann integral on a
+supporting interval. Independence uses zero extension to a common
+larger box. The approximation to the identity is the normalized
+power of 1−x² on [−1,1], extended by zero. For positive n the lower
+integral estimate uses the radius 1/√n and integrates the explicit
+quadratic minorant. The zero exponent has no real reciprocal square
+root and is unnecessary for the normalization. The discussion of
+the Dirac delta in Remark 3.8.7 gives motivation for the approximation
+and specifies no topology or mode of convergence to a distribution.

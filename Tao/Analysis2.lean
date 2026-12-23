@@ -43,3 +43,7 @@ import Tao.Analysis2.Chapter03.DerivativeSeries
 import Tao.Analysis2.Chapter03.WeierstrassWaves
 import Tao.Analysis2.Chapter03.CosineOscillation
 import Tao.Analysis2.Chapter03.NowhereDifferentiable
+import Tao.Analysis2.Chapter03.IntervalPolynomials
+import Tao.Analysis2.Chapter03.CompactSupport
+import Tao.Analysis2.Chapter03.PolynomialKernels
+import Tao.Analysis2.Chapter03.NormalizedKernel
