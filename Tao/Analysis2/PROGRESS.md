@@ -30,7 +30,8 @@
 | 4 | §4.2, PDF 81 line 47 through PDF 85 line 26, except Remarks 4.2.9 and 4.2.11, with Exercises 4.2.1–6 | 27 | 0 | 0 |
 | 4 | §4.2, PDF 85 lines 27–53 through PDF 86 line 27, plus Remarks 4.2.9 and 4.2.11 and Exercise 4.5.4 on PDF 95 | 12 | 0 | 0 |
 | 4 | §4.3, PDF 86 line 28 through PDF 89 line 33, Exercise 4.3.1 | 17 | 0 | 0 |
-| **Total** | **688 records** | **681** | **0** | **7** |
+| 4 | §4.4, PDF 89 line 34 through PDF 92 line 39 | 12 | 0 | 0 |
+| **Total** | **700 records** | **693** | **0** | **7** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
@@ -54,5 +55,6 @@ proof on PDF 77 and both density formulations. Exercise 4.7.10
 is covered with Example 3.7.4, whose proof refers to it. Both exercises
 of §4.1 are complete. All eight exercises of §4.2 are complete.
 Exercise 4.5.4 is proved with Remarks 4.2.9 and 4.2.11. Section 4.3
-including its exercise is complete. Next is §4.4 on PDF 89. Beyond §4.3
-only the two later exercises and the page map have been recorded.
+including its exercise is complete. Section 4.4 is complete.
+Next is §4.5 on PDF 92. Beyond §4.4 only the two later exercises
+and the page map have been recorded.

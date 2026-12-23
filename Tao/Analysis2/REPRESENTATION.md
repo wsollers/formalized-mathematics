@@ -676,3 +676,15 @@ The geometric differences telescope, bounding the absolute error by a
 finite sum and a tail controlled by an arbitrary positive tolerance.
 Taking half of a prescribed tolerance proves convergence directly and
 gives the displayed upper limit.
+
+## §4.4 Multiplication of power series
+
+The first array has rows indexed by the second sequence. The row
+estimate is valid even when the first absolute sum is interpreted as a
+totalized infinite sum. The subsequent summability argument uses both
+absolute convergence hypotheses. Volume I Theorem 8.2.2 first exchanges
+rows and columns. After the change of index to total degree, a condition
+on the indices implements extension by zero. A fresh summability proof
+justifies a second exchange. The finite diagonals yield the convolution
+coefficients and the recentering theorem gives analyticity throughout
+the interval.

@@ -78,3 +78,6 @@ import Tao.Analysis2.Chapter04.SummationByParts
 import Tao.Analysis2.Chapter04.AbelEstimate
 import Tao.Analysis2.Chapter04.AbelLimit
 import Tao.Analysis2.Chapter04.AbelTheorem
+import Tao.Analysis2.Chapter04.ProductArray
+import Tao.Analysis2.Chapter04.DiagonalSeries
+import Tao.Analysis2.Chapter04.ProductPowerSeries
