@@ -9,3 +9,6 @@ import Zorich.MathematicalAnalysis2.Chapter09.Hausdorff
 import Zorich.MathematicalAnalysis2.Chapter09.Topologies
 import Zorich.MathematicalAnalysis2.Chapter09.Weight
 import Zorich.MathematicalAnalysis2.Chapter09.Germs
+import Zorich.MathematicalAnalysis2.Chapter09.Density
+import Zorich.MathematicalAnalysis2.Chapter09.BrokenLines
+import Zorich.MathematicalAnalysis2.Chapter09.TopologicalLimits

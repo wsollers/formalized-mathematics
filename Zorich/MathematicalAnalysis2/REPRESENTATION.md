@@ -218,3 +218,30 @@ point where the two functions differ. Every pair of neighborhoods
 of their germs contains sections over a common interval about zero.
 A negative point there supplies the same germ to both sections.
 Definition 6 and Example 5 use the same open-neighborhood convention.
+
+For Examples 6 and 7 (PDF 29:23–31), `distanceTopology` specifies
+the topology of each power distance explicitly. Coordinatewise
+approximation controls the maximum distance. Bounding each summand
+in (9.4) by its maximum then controls the power distance. The
+cardinality estimate at lines 26–27 drops the empty member of
+a minimum base before choosing one point from each remaining set.
+
+For Example 8 (PDF 29:32–37), `p029_l36` allows arbitrary rational
+knots. Each finite family of rational edges describes at most one
+graph, as the interpolated value at any argument is determined by
+one of its covering edges. For approximation, choose equally spaced
+knots and rational heights. The function starts at the first height
+and adds the successive differences, each multiplied by a continuous
+ramp over the corresponding interval. The sum telescopes to the
+left height plus the active fraction of the next difference.
+Uniform continuity and the rounding error at both ends bound the
+error on the entire interval. Formula (9.6) gives the uniform bound.
+
+On PDF 30:3–11 the first interior-point clause uses the correction
+already recorded at PDF 23:21. Definitions 7 and 8 of §9.1 require
+an infinite intersection in every neighborhood and then take a
+union with all such limit points. Both definitions apply to every
+topology. The identification with Mathlib closure uses the stated
+Hausdorff hypothesis. In a finite indiscrete space no neighborhood
+can meet a set infinitely often, although the topological closure
+of any nonempty subset is the whole space.

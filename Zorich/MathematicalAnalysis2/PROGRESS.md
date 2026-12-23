@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
-The source pass covers §9.1 and §9.2.1 through Example 5 and the
-remarks on separation (printed pp. 1–12, PDF 18:1–29:19). The next
-item is Definition 7 on PDF 29.
+The source pass covers §9.1 and §9.2.1 through the closed-set
+criterion (printed pp. 1–13, PDF 18:1–30:11). The next item is
+§9.2.2 on PDF 30.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -12,8 +12,8 @@ Unreviewed material is outside the current counts.
 | §9.1.3 Subspaces | 24 | 11 | 0 | 0 | 11 |
 | §9.1.4 Direct products | 24–25 | 11 | 0 | 1 | 12 |
 | §9.1.5 Problems and exercises | 25–26 | 16 | 0 | 1 | 17 |
-| §9.2.1 Basic definitions (through Example 5) | 26–29 | 40 | 0 | 0 | 40 |
-| Cumulative | 18–29 | 146 | 0 | 7 | 153 |
+| §9.2.1 Basic definitions | 26–30 | 58 | 0 | 0 | 58 |
+| Cumulative | 18–30 | 164 | 0 | 7 | 171 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -60,6 +60,14 @@ the topology from all the open neighborhoods. Example 4 constructs
 the topology of germs and proves that the branches in Figure 9.1
 cannot be separated. Example 5 treats metric spaces by balls of
 half the distance and checks both claims on the trivial topology.
+
+Examples 6–8 use rational approximation in Euclidean and power
+metrics and the uniform metric on continuous functions. The proof
+of Example 8 constructs an actual rational broken line. A point
+chosen from each nonempty member of a smallest base proves the
+cardinality bound for a dense set. The last paragraph carries over
+the neighborhood definitions and the proof of the closed-set
+criterion from Volume I §7.1.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
