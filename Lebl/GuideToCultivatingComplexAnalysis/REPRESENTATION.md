@@ -232,6 +232,13 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   integer chains satisfying the index condition, including overlapping
   arcs. The singularities on the trace are negligible by the area formula
   for maps with zero determinant.
+- Exercise 4.7.5 uses an extension of the continuous boundary data
+  from the closure to the plane. Its derivatives outside the open set
+  play no role. In `Collar.Cut`, the cutoff is zero near the specified
+  trace and one at points at least the specified distance away. A
+  rescaled bump has derivative of order `1/r` supported on a disc of
+  area `4πr²`, so its contribution is bounded by a constant times `r`.
+  Bisection keeps the sum of the radii bounded on each regular arc.
 - `PiecewiseBoundary` requires a bounded open set with a finite disjoint
   family of simple regular loops as frontier, and approach to each
   frontier point from outside the closure. This excludes a disc with

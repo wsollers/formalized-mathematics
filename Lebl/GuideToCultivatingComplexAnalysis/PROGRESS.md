@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 237 modules and the book aggregate is
+The build target for all 238 modules and the book aggregate is
 `lake build Lebl.GuideToCultivatingComplexAnalysis`. The [issue register](coverage/issues.json)
 tracks statements that remain unresolved as printed. The notes below
 describe the original source inventory.
@@ -20,7 +20,7 @@ results of proof checking.
 | Introduction and Chapter 1, The Complex Plane | 6–25 | 33 | 186 | 13 | 0 | 199 |
 | Chapter 2, Holomorphic and Analytic Functions | 26–51 | 61 | 200 | 19 | 4 | 223 |
 | Chapter 3, Line Integrals and Rudimentary Cauchy Theorems | 52–90 | 97 | 266 | 15 | 1 | 282 |
-| Chapter 4, The Logarithm and Cauchy | 91–121 | 52 | 192 | 6 | 4 | 202 |
+| Chapter 4, The Logarithm and Cauchy | 91–121 | 52 | 193 | 6 | 3 | 202 |
 | Chapter 5, Counting Zeros and Singularities | 122–147 | 76 | 205 | 8 | 4 | 217 |
 | Chapter 6, Montel and Riemann | 148–164 | 39 | 118 | 13 | 8 | 139 |
 | Chapter 7, Harmonic Functions | 165–194 | 65 | 197 | 13 | 5 | 215 |
@@ -30,7 +30,7 @@ results of proof checking.
 | Appendix A, Metric Spaces | 231–265 | 79 | 42 | 245 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1763 | 503 | 47 | 2313 |
+| Cumulative | 6–294 | 607 | 1764 | 503 | 46 | 2313 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -72,8 +72,8 @@ later in the book.
 Chapter 4 covers §§4.1–4.7, including homotopy, Green's theorem and
 piecewise regular boundaries. The sections have 9, 6, 10, 9, 6, 5 and 7
 exercise headings, represented by 10, 8, 12, 12, 7, 5 and 7 exercise
-records. Of the 52 headings, 50 have drafts or direct references.
-Exercises 4.7.5 and 4.7.7 remain open. The last has a
+records. Of the 52 headings, 51 have drafts or direct references.
+Exercise 4.7.7 remains open with a
 draft of the global-to-local implication and a finiteness argument.
 
 A supplied proof of Green’s theorem in §4.6 (page 114, `theorem_4_6_1`)
@@ -101,6 +101,15 @@ Theorem 4.7.5 (page 121, `theorem_4_7_5`) now follows from scalar
 Green and the existing identification of the index-one filling with
 the open set. It retains the neighborhood hypothesis, leaving the
 weaker boundary regularity in Exercise 4.7.5 separate.
+
+Exercise 4.7.5 (page 121, `exercise_4_7_5`) now has a supplied proof
+using the Lebesgue integral and the neighborhood theorem as requested.
+Bisect each boundary arc and multiply smooth cutoffs that vanish near
+the small pieces. The integral of the norm of the barred derivative
+is bounded independently of the subdivision. Apply Green to a cutoff
+times the difference from a smooth approximation and pass to the limit
+by dominated convergence. The resulting area error and the Chapter 3
+line integral error both tend to zero with the uniform error.
 
 The new proof of the single transverse crossing in §4.7 (page 119,
 `p119_l04`) supplies Lebl's choice of height by excluding the finitely
