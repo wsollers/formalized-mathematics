@@ -199,3 +199,22 @@ membership in the generators agree on every generated open set.
 In Definition 5 a neighborhood is itself open. The construction
 `p028_l17` takes all neighborhoods of all points. It omits the
 empty set, which the empty union recovers.
+
+Example 4 (PDF 28:24–29:7) starts with continuous functions on
+the whole line. The space `p028_l30` keeps the base point with
+the equivalence class of such functions. For the later use of a
+representative defined on an open set U, a function ℝ → ℝ need
+only be continuous on U. The germ at each point of U is defined by
+agreement near that point. To obtain a global representative, choose
+a closed interval inside U with that point in its interior. Extend
+constantly on either side. The uniqueness proof `p028_l35` makes
+the resulting germ independent of the interval and of all values
+outside U. Intersecting neighborhoods of agreement proves that
+the sections in the book actually form a basis.
+
+Figure 9.1 uses two branches meeting at a. Set a = 0, f(x) = max(x,0)
+and g(x) = −max(x,0). Every neighborhood of zero includes a positive
+point where the two functions differ. Every pair of neighborhoods
+of their germs contains sections over a common interval about zero.
+A negative point there supplies the same germ to both sections.
+Definition 6 and Example 5 use the same open-neighborhood convention.

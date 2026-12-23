@@ -29,6 +29,9 @@
     {"id":"p027_l31","pdf":[27,27],"printed":["10","10"],"lines":[31,34],"reason":"Introduction to bases and the later discussion of subbases."},
     {"id":"p028_l01","pdf":[28,28],"printed":["11","11"],"lines":[1,2],"reason":"Running head."},
     {"id":"p028_l05","pdf":[28,28],"printed":["11","11"],"lines":[5,6],"reason":"Description of the usual spaces in the course and cross-reference to Problems 4 and 6."},
-    {"id":"p028_l20","pdf":[28,28],"printed":["11","11"],"lines":[20,23],"reason":"Historical context and transition to Example 4."}
+    {"id":"p028_l20","pdf":[28,28],"printed":["11","11"],"lines":[20,23],"reason":"Historical context and transition to Example 4."},
+    {"id":"p028_l40","pdf":[28,28],"printed":["11","11"],"lines":[40,43],"reason":"Historical footnote on Fréchet and Hausdorff."},
+    {"id":"p029_l01","pdf":[29,29],"printed":["12","12"],"lines":[1,2],"reason":"Running head."},
+    {"id":"p029_l19","pdf":[29,29],"printed":["12","12"],"lines":[19,19],"reason":"Scope of the subsequent discussion."}
   ]
 }
