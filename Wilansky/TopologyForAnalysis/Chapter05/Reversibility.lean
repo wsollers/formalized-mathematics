@@ -3,7 +3,7 @@ import Mathlib.SetTheory.Cardinal.Arithmetic
 
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Chapter05
-open Set Filter Topology TopologicalSpace Chapter02 Chapter04 Cardinal
+open Set Filter Topology TopologicalSpace Chapter02 Chapter04
 universe u
 
 def upwardIntegers : TopologicalSpace ℤ where
@@ -47,26 +47,27 @@ theorem problem_5_1_207_a (X : Type*) (original : TopologicalSpace X) :
     @Reversible X original ↔
     ¬ ∃ finer : TopologicalSpace X, finer < original ∧ @Homeomorphic X X original finer := by
   constructor
-  · rintro reversible ⟨finer,strict,⟨change⟩⟩
-    have forward : Continuous[original,original] change :=
-      continuous_iff_le_induced.2 (change.induced_eq.symm.le.trans (induced_mono strict.le))
-    have backward := reversible change.toEquiv forward
-    have comparison := (continuous_iff_le_induced.1 backward)
-    change original ≤ induced change.symm original at comparison
-    rw [change.symm.induced_eq] at comparison
-    exact strict.not_ge comparison
+  · rintro reversible ⟨finer,strict,⟨⟨permutation,toFiner,_⟩⟩⟩
+    have forward : Continuous[original,original] permutation := continuous_le_rng strict.le toFiner
+    have backward := reversible permutation forward
+    have comparison := @Continuous.comp X X X original original finer
+      permutation.symm permutation toFiner backward
+    rw [permutation.self_comp_symm] at comparison
+    exact strict.not_ge (continuous_id_iff_le.mp comparison)
   · intro maximal permutation regular
     let pulled := induced permutation.symm original
     have below : pulled ≤ original := by
       calc
         pulled ≤ induced permutation.symm (induced permutation original) :=
           induced_mono (continuous_iff_le_induced.1 regular)
-        _ = original := by rw [induced_compose,permutation.self_comp_symm,induced_id]
+        _ = original := by rw [induced_compose,permutation.self_comp_symm,@induced_id X original]
     let chart : @Homeomorph X X pulled original :=
-      @Equiv.toHomeomorphOfIsInducing X X pulled original permutation.symm ⟨rfl⟩
+      @Equiv.toHomeomorphOfIsInducing X X pulled original permutation.symm
+        (@IsInducing.induced X X original permutation.symm)
     by_cases equal : pulled = original
     · exact continuous_iff_le_induced.2 equal.ge
-    · exact (maximal ⟨pulled,lt_of_le_of_ne below equal,⟨chart.symm⟩⟩).elim
+    · exact (maximal ⟨pulled,lt_of_le_of_ne below equal,
+        ⟨@Homeomorph.symm X X pulled original chart⟩⟩).elim
 abbrev ReversibilityByTopologyComparison := problem_5_1_207_a
 
 def mixedLine : TopologicalSpace ℝ where
@@ -88,7 +89,8 @@ theorem problem_5_1_207_b : ¬ @Reversible ℝ mixedLine := by
   intro reversible
   have isolated : IsOpen[mixedLine] ({0} : Set ℝ) := by
     rintro _ rfl positive; exact (lt_irrefl _ positive).elim
-  have shifted := (reversible shift forward).isOpen_preimage _ isolated
+  have shifted := (@continuous_def ℝ ℝ mixedLine mixedLine shift.symm).mp
+    (reversible shift forward) {0} isolated
   have single : shift.symm ⁻¹' {0} = ({1} : Set ℝ) := by
     ext x
     change x - 1 = 0 ↔ x = 1
@@ -149,6 +151,7 @@ variable {X Y : Type u} [TopologicalSpace Y] [T1Space Y] [Infinite X]
 theorem p088_l49 {map : X → Y} (regular : Continuous[.cofinite,inferInstance] map)
     (onto : Function.Surjective map) {F : Set Y} (closed : IsClosed F) (large : F.Infinite) :
     F = univ := by
+  letI : TopologicalSpace X := .cofinite
   rcases (example_2_1_9 _).1 (closed.preimage regular) with full | small
   · exact eq_univ_of_forall (by
       intro y; obtain ⟨x,rfl⟩ := onto y
@@ -159,6 +162,7 @@ abbrev InfiniteClosedTargetIsWhole := @p088_l49
 theorem p088_l53 {map : X → Y} (regular : Continuous[.cofinite,inferInstance] map)
     (different : ∃ x y, map x ≠ map y) (target : Y) :
     (map ⁻¹' {target}).Finite := by
+  letI : TopologicalSpace X := .cofinite
   rcases (example_2_1_9 _).1 (isClosed_singleton.preimage regular) with full | small
   · obtain ⟨x,y,ne⟩ := different
     have same (z : X) : map z = target := show z ∈ map ⁻¹' {target} by rw [full]; trivial
@@ -166,6 +170,7 @@ theorem p088_l53 {map : X → Y} (regular : Continuous[.cofinite,inferInstance] 
   · exact small
 abbrev NonconstantCofiniteMapFiniteFibers := @p088_l53
 
+open Cardinal in
 theorem problem_5_1_208_corrected {map : X → Y} (regular : Continuous[.cofinite,inferInstance] map)
     (onto : Function.Surjective map) :
     (∀ x y, map x = map y) ∨ @Homeomorphic X Y .cofinite inferInstance := by
@@ -208,20 +213,21 @@ theorem problem_5_1_208_corrected {map : X → Y} (regular : Continuous[.cofinit
       · exact finite.isClosed
   right
   rw [topology]
-  exact ⟨⟨permutation,cofiniteMap permutation.injective,cofiniteMap permutation.symm.injective⟩⟩
+  exact ⟨@Homeomorph.mk X Y .cofinite .cofinite permutation
+    (cofiniteMap permutation.injective) (cofiniteMap permutation.symm.injective)⟩
 abbrev CofiniteSurjectionDichotomy := @problem_5_1_208_corrected
 
 theorem problem_5_1_208_counterexample :
     @T1Space ℝ .cofinite ∧ Continuous[.cofinite,.cofinite] ((↑) : ℕ → ℝ) ∧
     ((0 : ℕ) : ℝ) ≠ ((1 : ℕ) : ℝ) ∧ ¬ @Homeomorphic ℕ ℝ .cofinite .cofinite := by
   refine ⟨p067_l08 _, cofiniteMap Nat.cast_injective,by norm_num, ?_⟩
-  rintro ⟨change⟩
-  exact not_countable_univ (α := ℝ)
-    (by rw [← change.range_coe]; exact countable_range _)
+  rintro ⟨⟨permutation,_,_⟩⟩
+  exact not_countable permutation.surjective.countable
 abbrev NonsurjectiveCofiniteCounterexample := problem_5_1_208_counterexample
 
 theorem problem_5_1_209 {map : X → ℝ} (regular : Continuous[.cofinite,inferInstance] map)
     (x y : X) : map x = map y := by
+  letI : TopologicalSpace X := .cofinite
   by_contra different
   obtain ⟨U,V,openU,openV,left,right,apart⟩ := t2_separation different
   obtain ⟨z,first,second⟩ := p067_l26_meet (openU.preimage regular) (openV.preimage regular)
