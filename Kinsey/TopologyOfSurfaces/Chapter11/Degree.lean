@@ -31,13 +31,15 @@ abbrev TopClassMultiplier := @p231_l04
 
 theorem p231_l05 (e d : Coordinate n) (f : C(Sphere n,Sphere n)) :
     Degree e f = Degree d f := by
-  have hz (z : singular (Sphere n) n) :
-      ((homology n).map (TopCat.ofHom f)).hom z = Degree e f • z := by
-    apply e.injective
-    rw [p231_l04, e.map_smul, smul_eq_mul]
-  have h := p231_l04 d f (d.symm 1)
-  rw [hz, d.map_smul, d.apply_symm_apply, smul_eq_mul, mul_one, mul_one] at h
-  exact h
+  have coordinateChange (z : singular (Sphere n) n) :
+      d z = d (e.symm 1) * e z := by
+    have multiplier := p230_l38 (d.toLinearMap.comp e.symm.toLinearMap) (e z)
+    change d (e.symm (e z)) = d (e.symm 1) * e z at multiplier
+    rwa [e.symm_apply_apply] at multiplier
+  have comparison := p231_l04 d f (d.symm 1)
+  rw [d.apply_symm_apply, mul_one, coordinateChange, p231_l04 e f,
+    mul_left_comm, ← coordinateChange, d.apply_symm_apply, mul_one] at comparison
+  exact comparison
 abbrev IndependentOfHomologyGenerator := @p231_l05
 
 theorem exercise_11_4 (e : Coordinate n) {f g : C(Sphere n, Sphere n)} (h : f.Homotopic g) :
