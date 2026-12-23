@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The pinned toolchain compiled all 235 modules and the book aggregate
 with `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 311 source records
+[issue register](coverage/issues.json) tracks the 310 source records
 that remain open.
 
 ## Source inventory
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 260 | 16 | 98 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 261 | 16 | 97 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1614** | **101** | **311** |
+| **Total** | **371 of 371 exercise headings** | **1615** | **101** | **310** |
 
 ## Chapter00
 
@@ -73,8 +73,8 @@ and versions for Hausdorff spaces and bounded domains, respectively.
 
 The 374 records cover all 122 exercise headings, including 32 lettered
 parts under 13 headings. The 154 exercise records also distinguish separate
-claims, corrections and counterexamples. Of those records 106 have proof
-drafts, two reuse other results and 46 are open.
+claims, corrections and counterexamples. Of those records 107 have proof
+drafts, two reuse other results and 45 are open.
 
 The drafts distinguish continuation on a common patch from extension on
 the entire original set. They include Hartogs figures and the triangle,
@@ -149,6 +149,12 @@ The supplied proof of [Exercise 2.4.5(a)](Chapter02/DiscTests.lean) (p. 80,
 complex kernel gives twice a Cauchy integral minus a constant. This function
 is holomorphic by the Cauchy power series, and taking its real part gives
 the desired harmonic extension. Boundary convergence is a separate step.
+
+The supplied proof of [Exercise 2.4.5(b)](Chapter02/DiscTests.lean) (p. 80,
+`exercise_2_4_5_b`) measures angles from each boundary point and uses
+all three estimates in Exercise 2.4.4. Uniform continuity controls the
+error on a short arc, and the kernel tends uniformly to zero off that arc.
+The resulting radial limit is uniform in the boundary point.
 
 **Open:** The affine quadratic normal form, Levi invariance under nonlinear coordinate changes, the disc
 Dirichlet and submean criteria, smoothing, Radó's planar theorem and the

@@ -143,6 +143,125 @@ theorem exercise_2_4_5_a {b : ℂ → ℝ} (continuous : ContinuousOn b (sphere 
   exact agrees z hz
 abbrev PoissonIntegralHarmonic := @exercise_2_4_5_a
 
+-- Measure the angle t from the chosen boundary point p. This leaves
+-- the same angular kernel for every p on the unit circle.
+private lemma radialPoissonIntegral (b : ℂ → ℝ) {p : ℂ} (hp : ‖p‖ = 1)
+    {r : ℝ} (hr : r ∈ Ico (0 : ℝ) 1) :
+    p079_l43 b (r • p) =
+      ∫ t in -Real.pi..Real.pi, p079_l30 r t * b (circleMap 0 1 t * p) := by
+  have inside : ‖r • p‖ < 1 := by simpa [norm_smul,hp,abs_of_nonneg hr.1] using hr.2
+  have angle (t : ℝ) :
+      circleMap 0 1 (t + p.arg) = circleMap 0 1 t * p := by
+    have polar := norm_mul_exp_arg_mul_I p
+    rw [hp,ofReal_one,one_mul] at polar
+    simp [circleMap,add_mul,exp_add,polar]
+  have rotation (z : ℂ) : poissonKernel 0 (r • p) (z*p) = poissonKernel 0 (r : ℂ) z := by
+    rw [← Complex.coe_smul,smul_eq_mul]
+    simp [poissonKernel,← sub_mul,hp]
+  let integrand := fun t => (poissonKernel 0 (r • p) • b) (circleMap 0 1 (t + p.arg))
+  rw [p079_l43,if_pos inside,Real.circleAverage_eq_integral_add (-Real.pi + p.arg)]
+  have shift : (fun t => (poissonKernel 0 (r • p) • b)
+      (circleMap 0 1 (t + (-Real.pi + p.arg)))) = fun t => integrand (t + -Real.pi) := by
+    funext t
+    simp only [integrand,add_assoc]
+  rw [shift,intervalIntegral.integral_comp_add_right integrand,zero_add,
+    show 2 * Real.pi + -Real.pi = Real.pi by ring,smul_eq_mul,← div_eq_inv_mul,
+    ← intervalIntegral.integral_div]
+  apply intervalIntegral.integral_congr
+  intro t _
+  simp only [integrand,angle,Pi.mul_apply,smul_eq_mul,rotation,(p079_l34 hr.1 t).1]
+  ring
+
+private lemma angularKernelContinuous {r : ℝ} (hr : r ∈ Ico (0 : ℝ) 1) :
+    Continuous (p079_l30 r) := by
+  have positive (t : ℝ) : 0 < 1 + r^2 - 2*r*Real.cos t := by
+    nlinarith [mul_nonneg hr.1 (sub_nonneg.mpr (Real.cos_le_one t)),
+      sq_pos_of_ne_zero (sub_ne_zero.mpr hr.2.ne)]
+  unfold p079_l30
+  fun_prop (disch := intro t; exact (positive t).ne')
+
+theorem exercise_2_4_5_b {b : ℂ → ℝ} (continuous : ContinuousOn b (sphere 0 1)) :
+    ∀ ε > 0, ∀ᶠ r in 𝓝[<] (1 : ℝ), ∀ p ∈ sphere (0 : ℂ) 1,
+      |p079_l43 b (r • p) - b p| < ε := by
+  intro ε positive
+  have compact := isCompact_sphere (0 : ℂ) 1
+  obtain ⟨M,bounded⟩ := compact.exists_bound_of_continuousOn continuous
+  obtain ⟨δ,delta,small⟩ := Metric.uniformContinuousOn_iff.mp
+    (compact.uniformContinuousOn_of_continuous continuous) (ε/3) (by positivity)
+  have near : ContinuousAt (circleMap (0 : ℂ) 1) 0 := by fun_prop
+  obtain ⟨η,eta,arc⟩ := Metric.continuousAt_iff.mp near δ delta
+  let margin := ε / (6 * Real.pi)
+  have allowance : 0 < margin := by unfold margin; positivity
+  let bound := 2 * |M| + 1
+  have boundPos : 0 < bound := by unfold bound; positivity
+  have far := exercise_2_4_4_c eta (margin / bound) (div_pos allowance boundPos)
+  filter_upwards [far,Ioo_mem_nhdsLT (show (0 : ℝ) < 1 by norm_num)] with r away radial
+  intro p hp
+  have unit : ‖p‖ = 1 := by simpa using hp
+  have hr : r ∈ Ico (0 : ℝ) 1 := ⟨radial.1.le,radial.2⟩
+  let z := fun t => circleMap 0 1 t * p
+  have onCircle (t : ℝ) : z t ∈ sphere (0 : ℂ) 1 := by
+    simp [z,unit,norm_circleMap_zero]
+  have values : Continuous (fun t => b (z t)) :=
+    continuous.comp_continuous (by unfold z; fun_prop) onCircle
+  have kernel := angularKernelContinuous hr
+  let difference := fun t => p079_l30 r t * b (z t) - p079_l30 r t * b p
+  let majorant := fun t => p079_l30 r t * (ε/3) + margin
+  have estimate (t : ℝ) (ht : t ∈ Icc (-Real.pi) Real.pi) :
+      |difference t| ≤ majorant t := by
+    have weight := exercise_2_4_4_a hr t
+    unfold difference majorant
+    rw [← mul_sub,abs_mul,abs_of_pos weight]
+    by_cases close : |t| < η
+    · -- On the short arc the boundary data are uniformly close.
+      have chord : dist (z t) p < δ := by
+        have distance := arc (x := t) (by simpa [Real.dist_eq] using close)
+        rw [dist_eq_norm,show z t - p = (circleMap 0 1 t - 1) * p by
+          unfold z; rw [sub_mul,one_mul],norm_mul,unit,mul_one]
+        simpa [dist_eq_norm,circleMap] using distance
+      have variation := small _ (onCircle t) _ hp chord
+      rw [Real.dist_eq] at variation
+      exact (mul_le_mul_of_nonneg_left variation.le weight.le).trans
+        (le_add_of_nonneg_right allowance.le)
+    · -- On the complementary arc the kernel itself is uniformly small.
+      have tail := away t (le_of_not_gt close) (abs_le.mpr ht)
+      rw [abs_of_pos weight,lt_div_iff₀ boundPos] at tail
+      have size : |b (z t) - b p| ≤ bound := by
+        have first := bounded _ (onCircle t)
+        have second := bounded _ hp
+        rw [Real.norm_eq_abs] at first second
+        unfold bound
+        linarith [abs_sub (b (z t)) (b p),le_abs_self M]
+      exact (mul_le_mul_of_nonneg_left size weight.le).trans
+        (tail.le.trans (le_add_of_nonneg_left (by positivity)))
+  have ordered : -Real.pi ≤ Real.pi := by linarith [Real.pi_pos]
+  have differenceContinuous : Continuous difference :=
+    (kernel.mul values).sub (kernel.mul continuous_const)
+  have majorantContinuous : Continuous majorant :=
+    (kernel.mul continuous_const).add continuous_const
+  have integrated : |∫ t in -Real.pi..Real.pi, difference t| ≤
+      ∫ t in -Real.pi..Real.pi, majorant t :=
+    (intervalIntegral.abs_integral_le_integral_abs ordered).trans
+      (intervalIntegral.integral_mono_on ordered
+        (differenceContinuous.abs.intervalIntegrable _ _)
+        (majorantContinuous.intervalIntegrable _ _) estimate)
+  have error : (∫ t in -Real.pi..Real.pi, difference t) = p079_l43 b (r • p) - b p := by
+    unfold difference
+    rw [intervalIntegral.integral_sub (f := fun t => p079_l30 r t * b (z t))
+      (g := fun t => p079_l30 r t * b p) ((kernel.mul values).intervalIntegrable _ _)
+      ((kernel.mul continuous_const).intervalIntegrable _ _),
+      intervalIntegral.integral_mul_const,exercise_2_4_4_b hr,one_mul,radialPoissonIntegral b unit hr]
+  rw [error] at integrated
+  refine integrated.trans_lt ?_
+  unfold majorant margin
+  rw [intervalIntegral.integral_add (f := fun t => p079_l30 r t * (ε/3))
+    (g := fun _ => ε / (6 * Real.pi)) ((kernel.mul continuous_const).intervalIntegrable _ _)
+    intervalIntegrable_const,intervalIntegral.integral_mul_const,exercise_2_4_4_b hr,
+    intervalIntegral.integral_const,smul_eq_mul]
+  field_simp
+  linarith
+abbrev UniformRadialPoissonLimit := @exercise_2_4_5_b
+
 theorem exercise_2_4_13 {a : ℂ} {r ε : ℝ} {u : ℂ → ℝ}
     (hr : 0 < r) (he : 0 < ε) (hu : HarmonicOnNhd u (ball a r))
     (c : ContinuousOn u (closedBall a r)) :
