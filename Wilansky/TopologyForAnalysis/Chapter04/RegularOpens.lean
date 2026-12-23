@@ -119,8 +119,10 @@ def regularization (X : Type*) [TopologicalSpace X] : TopologicalSpace X where
     exact ⟨U,regular,contains,smaller.trans (subset_sUnion_of_mem belongs)⟩
 
 theorem problem_4_1_203 [T25Space X] : ∃ t : TopologicalSpace X, topology ≤ t ∧
-    @Semiregular X t ∧ ∀ x : X, IsolatedPoint x ↔ @IsolatedPoint X t x := by
+    @Semiregular X t ∧ ∀ x : X, @IsolatedPoint X topology x ↔ @IsolatedPoint X t x := by
   let t := regularization X
+  -- Unqualified closures and regular opens below refer to the original topology.
+  letI : TopologicalSpace X := topology
   have weaker : topology ≤ t := by
     intro A opened
     apply isOpen_iff_forall_mem_open.2
@@ -133,7 +135,7 @@ theorem problem_4_1_203 [T25Space X] : ∃ t : TopologicalSpace X, topology ≤ 
     have dual : RegularOpen (closure A)ᶜ := by
       unfold RegularOpen p070_l51
       rw [closure_compl,show interior (closure A) = A from regular,interior_compl]
-    have closed : IsClosed[t] (closure A) := @isOpen_compl_iff _ t _ |>.mp (basic dual)
+    have closed : IsClosed[t] (closure A) := ⟨basic dual⟩
     have smaller : closure[t] A ⊆ closure A :=
       @closure_minimal _ t _ _ subset_closure closed
     exact Subset.antisymm ((interior_maximal
