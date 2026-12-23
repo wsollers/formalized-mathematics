@@ -54,4 +54,14 @@ theorem theorem_4_6_3 (cycle : UnitCycle A) (opened : IsOpen V)
 
 abbrev CauchyPompeiu := @theorem_4_6_3
 
+/-- With an exterior pole the quotient is regular near the whole filling
+and trace, so there is no shrinking-circle term. -/
+theorem exercise_4_6_5 (cycle : UnitCycle A) (opened : IsOpen V)
+    (inside : Filled A ∪ trace A ⊆ V) (smooth : ContDiffOn ℝ 1 f V)
+    (outside : z ∉ Filled A ∪ trace A) :
+    τ⁻¹ * CauchySum A f z - (π:ℂ)⁻¹ * (∫ w in Filled A, areaKernel f z w) = 0 :=
+  exercise_4_6_5_reduction cycle.1 (scalarGreen cycle) opened inside smooth outside
+
+abbrev ExteriorCauchyPompeiu := @exercise_4_6_5
+
 end Lebl.GuideToCultivatingComplexAnalysis.Chapter04
