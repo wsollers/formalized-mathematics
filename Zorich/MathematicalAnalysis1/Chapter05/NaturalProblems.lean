@@ -1,6 +1,7 @@
 import Zorich.MathematicalAnalysis1.Chapter05.Oscillation
 import Mathlib.Analysis.Calculus.Deriv.Star
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+import Mathlib.Analysis.Complex.ExponentialBounds
 
 namespace Zorich.MathematicalAnalysis1.Chapter05
 noncomputable section
@@ -25,7 +26,54 @@ theorem exercise_5_6_1_c :
     (225:ℝ)/523*((60/3600)/3)^2/(exp ((60/3600)/3)-1) =
     225/523*(1/180)^2/(exp (1/180)-1) := by norm_num
 
--- 323:26-27 open exercise exercise_5_6_1_d | Orbit speed and loss assumptions are absent; evaluating the ideal formula requires specifying the chosen circular orbit and neglecting losses.
+-- PDF 323:26–27. The earlier circular-orbit estimate on printed
+-- p. 185 fixes the target speed. Evaluate (5.139) from rest as in
+-- part (b), using the liquid-fuel data and no extra velocity losses.
+private theorem orbitalExponential :
+    14.39191 < exp (8/3) ∧ exp (8/3) < 14.39192 := by
+  have cube : exp (8/3) ^ 3 = exp 1 ^ 8 := by
+    rw [← exp_nat_mul, ← exp_nat_mul]
+    norm_num
+  have odd : Odd (3 : ℕ) := ⟨1, rfl⟩
+  constructor
+  · rw [← odd.pow_lt_pow, cube]
+    exact lt_trans (by norm_num : (14.39191 : ℝ)^3 < 2.7182818283^8)
+      (pow_lt_pow_left₀ exp_one_gt_d9 (by norm_num) (by decide))
+  · rw [← odd.pow_lt_pow, cube]
+    exact lt_trans (pow_lt_pow_left₀ exp_one_lt_d9 (exp_pos _).le (by decide : (8 : ℕ) ≠ 0))
+      (by norm_num)
+
+theorem exercise_5_6_1_d {v m : ℝ} (speed : 0 ≤ v)
+    (orbit : v^2 = 10*(6400*1000)) (mass : 0 < m) :
+    let fuel := m * (exp (v/3000) - 1)
+    let efficiency := m * v^2 / (2 * fuel * (2500 * 4184))
+    0 < fuel ∧ 3000 * log (1 + fuel/m) = v ∧
+      efficiency = 1600 / (523 * (exp (8/3) - 1)) ∧
+      0.22844 < efficiency ∧ efficiency < 0.22845 := by
+  rw [p206_l21 v speed orbit]
+  intro fuel efficiency
+  have ratio : fuel / m = exp (8/3) - 1 := by
+    rw [show fuel = m * (exp (8000/3000) - 1) from rfl, mul_div_cancel_left₀ _ mass.ne']
+    norm_num
+  obtain ⟨low, high⟩ := orbitalExponential
+  have fuelPositive := (div_pos_iff_of_pos_right mass).mp (by rw [ratio]; linarith)
+  have terminal : 3000 * log (1 + fuel/m) = 8000 := by
+    rw [ratio, add_sub_cancel, log_exp]
+    norm_num
+  have conversion : (3000 : ℝ)^2 / 2 = 225/523 * (2500 * 4184) := by
+    have fraction := exercise_5_6_1_a.2
+    rw [div_eq_iff (by norm_num : (2 : ℝ)*2500*4184 ≠ 0)] at fraction
+    linarith
+  have value : efficiency = 1600 / (523 * (exp (8/3) - 1)) := by
+    have formula := exercise_5_6_1_b m fuel _ _ _ mass fuelPositive (by norm_num) conversion
+    rw [terminal, ratio, add_sub_cancel, log_exp] at formula
+    have nonzero : 0 < exp (8/3) - 1 := by linarith
+    exact formula.trans (by field_simp; norm_num)
+  have positive : 0 < 523 * (exp (8/3) - 1) := by linarith
+  refine ⟨fuelPositive, terminal, value, ?_⟩
+  rw [value, lt_div_iff₀ positive, div_lt_iff₀ positive]
+  constructor <;> linarith
+
 -- 323:28-29 exercise SpeedStationarity | Necessary scalar equation for an interior optimal positive speed ratio.
 theorem exercise_5_6_1_e (h : 0 < t) (p : IsLocalMax (fun x : ℝ => x^2/(exp x-1)) t) :
     2*(1-exp (-t)) = t := by
@@ -633,6 +681,7 @@ theorem exercise_5_6_7_d (h : ℝ) (p : 0 < h) :
 abbrev ConversionFractions := @exercise_5_6_1_a
 abbrev EnergyFraction := @exercise_5_6_1_b
 abbrev CitySpeed := @exercise_5_6_1_c
+abbrev SatelliteEfficiency := @exercise_5_6_1_d
 abbrev SpeedStationarity := @exercise_5_6_1_e
 abbrev RatioStationarity := @exercise_5_6_1_f
 abbrev OptimalEfficiency := @p323_l28

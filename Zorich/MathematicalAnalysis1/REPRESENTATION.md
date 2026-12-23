@@ -472,6 +472,16 @@ principal arcsine alone can lose the sign of the velocity. In the spring
 energy the potential coefficient is stiffness, not mass. A growing mode
 does not force every trajectory to escape.
 
+For §5.6 Exercise 1(d) (printed p. 302, PDF 323:26–27),
+`exercise_5_6_1_d` takes the low-altitude circular orbit from §5.1,
+printed p. 185, PDF 206:21–26. The rounded radius of 6400 km and
+acceleration of 10 m/s² give 8000 m/s. As in part (b), use the
+ideal equation (5.139) from rest with no allowance for losses.
+The liquid exhaust speed is 3000 m/s. With 4184 J per kilocalorie,
+the fuel conversion fraction is 225/523. Substituting the required
+fuel ratio gives 1600/(523(exp(8/3)−1)). Since the cube of exp(8/3)
+is e⁸, rational bounds on e give the stated percentage interval.
+
 For §5.6 Exercise 7(d), 1,000 simultaneous equal steps of the scalar
 Euler recurrence from one give the following approximate values:
 
