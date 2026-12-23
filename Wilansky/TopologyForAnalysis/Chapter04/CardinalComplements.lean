@@ -3,7 +3,8 @@ import Mathlib.SetTheory.Cardinal.Aleph
 
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Chapter04
-open Set Topology Cardinal Chapter02
+open Set Topology Chapter02
+open Cardinal hiding univ
 open scoped Cardinal
 universe u
 variable {X : Type u}
@@ -14,7 +15,8 @@ abbrev CoCardinal := @p080_l55
 theorem problem_4_2_206_a (X : Type u) :
     ∃ α : Cardinal.{u}, @CoCardinal α X ⊥ := by
   refine ⟨Order.succ (max ℵ₀ (#X)),(le_max_left ..).trans (Order.le_succ _),fun S _ => ?_⟩
-  exact ⟨fun _ => Order.lt_succ_of_le ((mk_subtype_le _).trans (le_max_right ..)),fun _ => ⟨trivial⟩⟩
+  exact ⟨fun _ => Order.lt_succ_of_le ((mk_subtype_le _).trans (le_max_right ..)),
+    fun _ => (@isOpen_compl_iff X S ⊥).mp trivial⟩
 abbrev DiscreteCoCardinal := problem_4_2_206_a
 theorem problem_4_2_206_b (X : Type u) : @CoCardinal ℵ₀ X .cofinite := by
   refine ⟨le_rfl,fun S proper => ?_⟩
@@ -25,6 +27,7 @@ theorem problem_4_2_206_c (X : Type u) : @CoCardinal ℵ₁ X (CocountableTopolo
   refine ⟨aleph0_lt_aleph_one.le,fun S proper => ?_⟩
   rw [lt_aleph_one_iff,le_aleph0_iff_set_countable]
   obtain ⟨x,outside⟩ := (ne_univ_iff_exists_notMem _).1 proper
+  rw [← @isOpen_compl_iff X S (CocountableTopology X)]
   change (Sᶜ.Nonempty → Sᶜᶜ.Countable) ↔ S.Countable
   rw [compl_compl]
   exact ⟨fun small => small ⟨x,outside⟩,fun small _ => small⟩
@@ -50,13 +53,14 @@ theorem problem_4_2_206_e_counterexample :
   letI : TopologicalSpace Bool := ⊤
   refine ⟨fun e => problem_4_2_2_b _,?_⟩
   rintro ⟨α,large,small⟩
-  have proper : ({true} : Set Bool) ≠ univ :=
-    fun full => (by have : false ∈ ({true} : Set Bool) := by rw [full]; trivial
-                    cases this)
+  have proper : ({true} : Set Bool) ≠ univ := by
+    intro full
+    have impossible : false ∈ ({true} : Set Bool) := by rw [full]; trivial
+    cases impossible
   have closed := (small _ proper).2 (Cardinal.mk_lt_aleph0.trans_le large)
   rcases (TopologicalSpace.isOpen_top_iff _).1 closed.isOpen_compl with empty | full
-  · exact proper (compl_eq_empty_iff.1 empty)
-  · simp at full
+  · exact proper (compl_empty_iff.1 empty)
+  · exact (show true ∈ ({true}ᶜ : Set Bool) by rw [full]; trivial) rfl
 abbrev IndiscretePermutationInvariantNotCoCardinal := problem_4_2_206_e_counterexample
 
 end Wilansky.TopologyForAnalysis.Chapter04
