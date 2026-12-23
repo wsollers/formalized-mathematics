@@ -36,7 +36,8 @@ def doubleChart {p q : Round n} (h : p ≠ q) :
     fun e => y.property (by
       have z : (sphereChart p).symm y.val = ⟨q,h.symm⟩ := Subtype.ext e
       exact ((sphereChart p).apply_symm_apply y.val).symm.trans (congrArg (sphereChart p) z))⟩
-  left_inv x := Subtype.ext (congrArg Subtype.val ((sphereChart p).symm_apply_apply _))
+  left_inv x := Subtype.ext (congrArg (fun point : omitted p => point.val)
+    ((sphereChart p).symm_apply_apply ⟨x.val,x.property.1⟩))
   right_inv y := Subtype.ext ((sphereChart p).apply_symm_apply _)
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop

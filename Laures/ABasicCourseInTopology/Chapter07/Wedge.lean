@@ -76,7 +76,8 @@ def Uaxis (x y : Circle) : Set (Axes x y) := {z | z.val.2 ≠ -y}
 def Vaxis (x y : Circle) : Set (Axes x y) := {z | z.val.1 ≠ -x}
 
 def axisChart (x y : Circle) : ↥(Uaxis x y) ≃ₕ Circle := by
-  obtain ⟨H,h⟩ := arcContract y
+  let H := (arcContract y).choose
+  have fixesBase : ∀ t, H (t,baseArc y) = baseArc y := (arcContract y).choose_spec
   let s : C(Circle,↥(Uaxis x y)) :=
     ⟨fun z => ⟨⟨(z,y),Or.inr rfl⟩,(baseArc y).property⟩,by fun_prop⟩
   let p : C(↥(Uaxis x y),Circle) := ⟨fun z => z.val.val.1,by fun_prop⟩
@@ -85,15 +86,15 @@ def axisChart (x y : Circle) : ↥(Uaxis x y) ≃ₕ Circle := by
     rcases z.val.property with k|k
     · exact Or.inl k
     exact Or.inr (congrArg Subtype.val ((congrArg (fun b => H (t,b))
-      (show q z = baseArc y from Subtype.ext k)).trans (h t)))
+      (show q z = baseArc y from Subtype.ext k)).trans (fixesBase t)))
   exact { toFun := p, invFun := s, right_inv := sameMap fun _ => rfl
           left_inv := ⟨{
             toFun := fun z => ⟨⟨(p z.2,(H (z.1,q z.2)).val),mem _ _⟩,(H (z.1,q z.2)).property⟩
             continuous_toFun := by fun_prop
             map_zero_left := fun z => Subtype.ext (Subtype.ext (Prod.ext rfl
-              (congrArg Subtype.val (H.apply_zero _))))
+              (congrArg (fun point : arc y => point.val) (H.apply_zero (q z)))))
             map_one_left := fun z => Subtype.ext (Subtype.ext (Prod.ext rfl
-              (congrArg Subtype.val (H.apply_one _)))) }⟩ }
+              (congrArg (fun point : arc y => point.val) (H.apply_one (q z))))) }⟩ }
 
 def swapAxis (x y : Circle) : ↥(Vaxis x y) ≃ₜ ↥(Uaxis y x) where
   toFun z := ⟨⟨z.val.val.swap,z.val.property.symm⟩,z.property⟩
@@ -129,8 +130,9 @@ abbrev TwoLetters := Monoid.Coprod (Multiplicative ℤ) (Multiplicative ℤ)
 lemma joinsCircle {X : Type*} [TopologicalSpace X] (e : X ≃ₕ Circle) (x y : X) : Joined x y := by
   obtain ⟨H⟩ := e.left_inv
   have j (x : X) : Joined (e.invFun (e x)) x := ⟨H.evalAt x⟩
-  exact (j x).symm.trans (((PathConnectedSpace.joined (e x) (e y)).map
-    e.invFun.continuous).trans (j y))
+  have between : Joined (e.invFun (e x)) (e.invFun (e y)) :=
+    ⟨(PathConnectedSpace.somePath (e x) (e y)).map e.invFun.continuous⟩
+  exact (j x).symm.trans (between.trans (j y))
 
 def p155_l15 (x y : Circle) (z : Axes x y) : FundamentalGroup (Axes x y) z ≃* TwoLetters := by
   let u := Uaxis x y
@@ -150,8 +152,8 @@ def p155_l15 (x y : Circle) (z : Axes x y) : FundamentalGroup (Axes x y) z ≃* 
   let R := (corollary_7_1_17 r (inc inter_subset_right w)).trans (exercise_7_1_111 _).symm
   have j : Joined z w.val := by
     rcases o.mem z with h|h
-    · exact (joinsCircle l (⟨z,h⟩ : u) (inc inter_subset_left w)).map (into u).continuous
-    exact (joinsCircle r (⟨z,h⟩ : v) (inc inter_subset_right w)).map (into v).continuous
+    · exact ⟨(joinsCircle l (⟨z,h⟩ : u) (inc inter_subset_left w)).somePath.map (into u).continuous⟩
+    exact ⟨(joinsCircle r (⟨z,h⟩ : v) (inc inter_subset_right w)).somePath.map (into v).continuous⟩
   let P := corollary_7_2_7 o w PathConnectedSpace.joined
   let e := P.iso (example_7_2_3_trivial _ _)
   exact ((p138_l07 j.somePath).trans e).trans (L.coprodCongr R)

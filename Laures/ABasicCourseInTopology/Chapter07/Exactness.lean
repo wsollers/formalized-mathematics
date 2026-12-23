@@ -56,14 +56,17 @@ theorem exercise_7_2_120_exact {Y : Type u} [TopologicalSpace Y] {A B : Set Y}
         →* FundamentalGroup Y x.val),
       (∀ t, d t = (FundamentalGroup.map (inc inter_subset_left) x t,
         (FundamentalGroup.map (inc inter_subset_right) x t)⁻¹)) ∧
-      (∀ a b, e (a,b) = FundamentalGroup.map (into A) (inc inter_subset_left x) a *
-        FundamentalGroup.map (into B) (inc inter_subset_right x) b) ∧
+      (∀ a b,
+        let leftImage : FundamentalGroup Y x.val := FundamentalGroup.map (into A) (inc inter_subset_left x) a
+        let rightImage : FundamentalGroup Y x.val := FundamentalGroup.map (into B) (inc inter_subset_right x) b
+        e (a,b) = leftImage * rightImage) ∧
       d.range = e.ker ∧ Function.Surjective e := by
   letI : CommGroup (FundamentalGroup ↥(A ∩ B) x) := { mul_comm := hw }
   letI : CommGroup (FundamentalGroup ↥A (inc inter_subset_left x)) := { mul_comm := hu }
   letI : CommGroup (FundamentalGroup ↥B (inc inter_subset_right x)) := { mul_comm := hv }
   letI : CommGroup (FundamentalGroup Y x.val) := { mul_comm := hx }
-  exact ⟨_,_,fun _ => rfl,fun _ _ => rfl,abelianPushoutExact (corollary_7_2_7 o x c)⟩
+  exact ⟨_,_,fun _ => rfl,fun _ _ => rfl,
+    abelianPushoutExact (X := FundamentalGroup Y x.val) (corollary_7_2_7 o x c)⟩
 abbrev AbelianCoverSequence := @exercise_7_2_120_exact
 
 end Laures.ABasicCourseInTopology.Chapter07
