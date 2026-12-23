@@ -366,6 +366,15 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   `PerfectQuotient.fill` shows every cycle is a sum of these boundaries.
   No planar winding number is assigned outside the plane.
 
+- Remark 6.3.3 (printed and PDF p. 158, lines 35–37) uses
+  `AnalyticBoundary.GraphAt`. After translation and a nonzero complex
+  scaling the domain is locally the strict epigraph of a real analytic
+  function vanishing at zero. The graph can be oriented either way.
+  `AnalyticBoundary.straighten` proves the upper half-disc description.
+  `remark_6_3_3_analytic` applies to any biholomorphism onto the unit
+  disc. Its extension is defined on an open neighborhood of the
+  closure, with no assertion of global injectivity there.
+
 ## Chapter 7
 
 - `Harmonic u U` specializes `InnerProductSpace.HarmonicOnNhd` to
