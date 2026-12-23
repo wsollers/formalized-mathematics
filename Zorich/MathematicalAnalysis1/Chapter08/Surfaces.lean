@@ -134,19 +134,24 @@ theorem example_8_7_3 (A : E →L[ℝ] V) (B : V ≃L[ℝ] V) : let φ := fun z 
 
 lemma splitTail (u : Point (k+n)) :
     (EuclideanSpace.finAddEquivProd (n := k) (m := n) u).2 = 0 ↔ slice k u := by
-  have coord (j : Fin n) :
+  -- The last block starts at ambient index k, so its index j reads coordinate k + j.
+  have tailCoordinate (j : Fin n) :
       (EuclideanSpace.finAddEquivProd (n := k) (m := n) u).2 j = u (Fin.natAdd k j) := by
     change u (finSumFinEquiv (Sum.inr j)) = _
     rw [finSumFinEquiv_apply_right]
   constructor
-  · intro h i hi
-    let j : Fin n := ⟨i.val-k,by omega⟩
-    have e : i = Fin.natAdd k j := by ext; simp [j]; omega
-    rw [e, ← coord, h] <;> rfl
-  · intro h
+  · intro tailZero i inTail
+    let j : Fin n := ⟨i.val - k, by omega⟩
+    have ambientIndex : i = Fin.natAdd k j := by
+      ext
+      simp [j]
+      omega
+    rw [ambientIndex, ← tailCoordinate, tailZero]
+    rfl
+  · intro onSlice
     ext j
-    rw [coord]
-    exact h _ (by simp)
+    rw [tailCoordinate]
+    exact onSlice _ (by simp)
 
 -- A basis of the restricted coordinate forms selects the free variables.
 -- The complementary columns give the nonsingular block of Example 3.
