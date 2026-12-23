@@ -41,11 +41,14 @@ def lensAction : MulAction (Cyclic m) ThreeSphere where
   one_smul point := by
     apply Subtype.ext
     ext index : 1
-    simp [rotatePair,phase]
+    change (phase (weights index) (1 : Cyclic m) : ℂ) * point.val index = point.val index
+    simp [phase]
   mul_smul g h point := by
     apply Subtype.ext
     ext index : 1
-    simp [rotatePair,phase,mul_add,AddChar.map_add_eq_mul,mul_assoc]
+    change (phase (weights index) (g * h) : ℂ) * point.val index =
+      (phase (weights index) g : ℂ) * ((phase (weights index) h : ℂ) * point.val index)
+    simp [phase,mul_add,AddChar.map_add_eq_mul,mul_assoc]
 
 local instance cyclicTopology : TopologicalSpace (Cyclic m) := ⊥
 local instance cyclicDiscrete : DiscreteTopology (Cyclic m) := ⟨rfl⟩
@@ -59,8 +62,15 @@ theorem example_9_3_4_free :
     apply continuous_prod_of_discrete_left.mpr
     intro g
     change Continuous (rotatePair weights g)
-    exact (PiLp.continuous_toLp.comp (continuous_pi fun index =>
-      continuous_const.mul (by fun_prop : Continuous fun point : ThreeSphere => point.val index))).subtype_mk _
+    unfold rotatePair
+    apply Continuous.subtype_mk
+    have coordinatesContinuous : Continuous (fun point : ThreeSphere =>
+        fun index : Fin 2 => (phase (weights index) g : ℂ) * point.val index) := by
+      apply continuous_pi
+      intro index
+      exact continuous_const.mul
+        ((PiLp.continuous_apply 2 (fun _ : Fin 2 => ℂ) index).comp continuous_subtype_val)
+    exact (PiLp.continuous_toLp 2 (fun _ : Fin 2 => ℂ)).comp coordinatesContinuous
   intro point
   apply eq_bot_iff.mpr
   intro g fixes
