@@ -131,8 +131,10 @@ theorem problem_11_1_102 :
   obtain ⟨⟨x,member⟩,left,right⟩ := hit
   change dist (0:ℝ) x < 1 at left
   change dist x (1:ℝ) < 1 at right
-  simp only [mem_insert_iff,mem_singleton_iff] at member
-  rcases member with rfl | rfl <;> norm_num [Real.dist_eq] at *
+  change x = 0 ∨ x = 1 at member
+  rcases member with atZero | atOne
+  · norm_num [atZero, Real.dist_eq] at right
+  · norm_num [atOne, Real.dist_eq] at left
 abbrev TwoPointStripStrictness := problem_11_1_102 -- 227:49-50
 
 theorem problem_11_1_103 :
