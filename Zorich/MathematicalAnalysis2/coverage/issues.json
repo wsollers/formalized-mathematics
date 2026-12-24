@@ -50,6 +50,8 @@
     {"id":"p036_l01","pdf":[36,36],"printed":["19","19"],"lines":[1,3],"reason":"Running head and section heading."},
     {"id":"p036_l44","pdf":[36,36],"printed":["19","19"],"lines":[44,44],"reason":"Footnote 4 explains the conjunction of openness and closedness in Definition 1."},
     {"id":"p037_l01","pdf":[37,37],"printed":["20","20"],"lines":[1,2],"reason":"Running head."},
-    {"id":"p037_l12","pdf":[37,37],"printed":["20","20"],"lines":[12,12],"reason":"Problems and exercises heading."}
+    {"id":"p037_l12","pdf":[37,37],"printed":["20","20"],"lines":[12,12],"reason":"Problems and exercises heading."},
+    {"id":"p038_l01","pdf":[38,38],"printed":["21","21"],"lines":[1,9],"reason":"Headings and transition from Euclidean to arbitrary metric spaces."},
+    {"id":"p038_l18","pdf":[38,38],"printed":["21","21"],"lines":[18,18],"reason":"Introduction to Definition 3."}
   ]
 }

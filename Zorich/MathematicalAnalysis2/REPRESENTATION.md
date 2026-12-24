@@ -478,3 +478,21 @@ coordinate. Embedding and projecting in the first two coordinates
 transfers the obstruction to every dimension n > 1. In (c),
 line segments in small balls (Volume I Example 7.2.10) keep
 the set reachable from a fixed point and its complement open.
+
+## Section 9.5
+
+In Definition 1 the tail indices are strictly larger than the
+threshold. As in Volume I, slot zero holds the first term.
+Definition 2 uses the distance with the proposed limit first.
+The sequential completeness criterion in Volume I (p437_l51)
+gives Definition 3. Example 1 invokes the numerical criterion
+from Volume I Theorem 3.1.4. The triangle inequality with half
+the tolerance gives the converse in any metric space.
+
+Example 2 uses the same reciprocal sequence as Volume I
+Example 3.1.1. Distances within the subtype are unchanged.
+Convergence in the subtype would give a second real limit.
+Example 3 applies the coordinate argument from Volume I §7.2.1
+to the maximum distance. The product uniform equivalence for
+the power distances transfers completeness, including p = 1
+and the Euclidean case p = 2.

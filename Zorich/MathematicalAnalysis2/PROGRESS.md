@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers §§9.1–9.4 (printed pp. 1–20,
-PDF 18:1–37:42). The next item is §9.5 on PDF 38.
+The source pass covers §§9.1–9.5.1 Example 3 (printed pp. 1–21,
+PDF 18:1–38:33). The next item is Example 4 on PDF 38.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -20,7 +20,8 @@ Unreviewed material is outside the current counts.
 | §9.3.3 Problems and exercises | 35 | 11 | 0 | 1 | 12 |
 | §9.4 Connected topological spaces | 36–37 | 9 | 0 | 0 | 9 |
 | §9.4.1 Problems and exercises | 37 | 20 | 0 | 2 | 22 |
-| Cumulative | 18–37 | 267 | 3 | 10 | 280 |
+| §9.5.1 Definitions and Examples 1–3 | 38 | 9 | 2 | 0 | 11 |
+| Cumulative | 18–38 | 276 | 5 | 10 | 291 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -139,6 +140,11 @@ neighborhood basis at the origin.
 Problem 5 relates Volume I path connectedness to §9.4
 connectedness and uses the full graph of Problem 4 in all
 dimensions greater than one.
+
+Section 9.5.1 uses the numerical Cauchy criterion and sequential
+completeness from Volume I. The reciprocal sequence witnesses
+incompleteness after zero is removed. The coordinatewise proof
+covers the maximum and every finite power metric.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
