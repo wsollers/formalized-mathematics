@@ -184,4 +184,56 @@ theorem exercise_6_8_1 (definer : p054_l20 ∞ M p r) (graph : GraphAt X p k)
 abbrev LargeComplexGermForcesDegeneracy := @exercise_6_8_1
 
 
+-- In a nonnegative form every isotropic vector belongs to the radical.
+private lemma positiveRadical (smooth : ContDiffAt ℝ 2 r p) (positive : leviTest false r p)
+    {v : Space n} (hv : v ∈ p064_l110 r p) (zero : p066_l90 r p v v = 0)
+    (w : Space n) (hw : w ∈ p064_l110 r p) : p066_l90 r p v w = 0 := by
+  have flip := (exercise_2_3_4 smooth).2
+  rw [← flip w v]
+  suffices p066_l90 r p w v = 0 by simp [this]
+  by_contra nonzero
+  -- Prescribe the mixed term to make the new diagonal exactly -1.
+  let b : ℝ := -((p066_l90 r p w w).re + 1) / 2
+  let c : ℂ := b / p066_l90 r p w v
+  have mixed : c * p066_l90 r p w v = b := div_mul_cancel₀ _ nonzero
+  have tangent : w + c • v ∈ p064_l110 r p := by
+    rw [← inTangent] at hv hw ⊢
+    exact Submodule.add_mem _ hw (Submodule.smul_mem _ c hv)
+  have add (u a d : Space n) : p066_l90 r p u (a + c • d) =
+      p066_l90 r p u a + c * p066_l90 r p u d := by
+    simp only [← rowValue, map_add, map_smul, smul_eq_mul]
+  have negative : (p066_l90 r p (w + c • v) (w + c • v)).re = -1 := by
+    rw [add, ← flip w, ← flip v, add, add, zero, mixed, ← flip w v,
+      mul_zero, add_zero, starRingEnd_self_apply, mixed]
+    simp only [add_re, conj_re, ofReal_re]
+    unfold b
+    ring
+  have ne : w + c • v ≠ 0 := by
+    intro h
+    rw [h, ← rowValue, map_zero] at negative
+    norm_num at negative
+  have bound : 0 ≤ (p066_l90 r p (w + c • v) (w + c • v)).re :=
+    positive ⟨_,tangent⟩ ne
+  linarith
+
+/-- Exercise 6.8.2. On the pseudoconvex side the full tangent
+space of a contained complex submanifold is in the Levi radical. -/
+theorem exercise_6_8_2 (definer : p054_l20 ∞ M p r) (positive : leviTest false r p)
+    (graph : GraphAt X p k) (inside : ∀ᶠ z in 𝓝 p, z ∈ X → z ∈ M) :
+    k ≤ leviIndex r p .eq := by
+  obtain ⟨A,inj,tangent,isotropic⟩ := graphIsotropic definer graph inside
+  obtain ⟨_,V,near,_,reg,_⟩ := definer
+  have smooth : ContDiffAt ℝ 2 r p :=
+    (reg.contDiffAt near).of_le (WithTop.coe_le_coe.mpr le_top)
+  have dim : finrank ℂ (LinearMap.range A) = k := by
+    simpa [Space,p013_l04,finrank_pi] using LinearMap.finrank_range_of_inj inj
+  rw [← dim]
+  apply zeroIndexBound
+  · rintro _ ⟨v,rfl⟩
+    exact tangent v
+  · rintro _ ⟨v,rfl⟩
+    exact positiveRadical smooth positive (tangent v) (isotropic v v)
+abbrev PseudoconvexGermNullity := @exercise_6_8_2
+
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter06

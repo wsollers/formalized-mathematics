@@ -617,6 +617,10 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   the graph parameters turns the first argument of the Levi form
   into a linear map to the dual of the complex tangent. The
   Chapter 2 zero index counts radical dimensions.
+- Exercise 6.8.2 (p. 198) chooses the defining function with the
+  sign of the pseudoconvex side. Only its nonnegative Levi test at
+  the given point is needed. The conclusion is an inequality for
+  the zero index of the restricted Hermitian form.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**
