@@ -14,6 +14,9 @@ import Zorich.MathematicalAnalysis1.Chapter01.NaturalSets
 import Zorich.MathematicalAnalysis1.Chapter01.Quantifiers
 import Zorich.MathematicalAnalysis1.Chapter01.ComparisonExercises
 import Zorich.MathematicalAnalysis1.Chapter02.FieldLaws
+import Zorich.MathematicalAnalysis1.Chapter02.SetCodes
+import Zorich.MathematicalAnalysis1.Chapter02.InternalNumbers
+import Zorich.MathematicalAnalysis1.Chapter02.InternalFields
 import Zorich.MathematicalAnalysis1.Chapter02.Bounds
 import Zorich.MathematicalAnalysis1.Chapter02.Numbers
 import Zorich.MathematicalAnalysis1.Chapter02.Archimedes

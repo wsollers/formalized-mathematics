@@ -13,11 +13,11 @@ and links from the two semester review lists.
 | §1.3 Mappings | 33–46 | 115 | 18 | 6 | 139 |
 | §1.4 Supplementary material | 46–55 | 82 | 1 | 7 | 90 |
 | Chapter 1 | 22–55 | 272 | 25 | 16 | 313 |
-| §2.1 Axioms and properties | 56–67 | 42 | 10 | 4 | 56 |
+| §2.1 Axioms and properties | 56–67 | 43 | 10 | 3 | 56 |
 | §2.2 Number classes and computations | 67–91 | 189 | 6 | 21 | 216 |
 | §2.3 Completeness lemmas | 91–95 | 26 | 2 | 4 | 32 |
 | §2.4 Countable and uncountable sets | 95–99 | 46 | 1 | 6 | 53 |
-| Chapter 2 | 56–99 | 304 | 19 | 34 | 357 |
+| Chapter 2 | 56–99 | 305 | 19 | 33 | 357 |
 | §3.1 Limit of a sequence | 100–127 | 152 | 9 | 12 | 173 |
 | §3.2 Limit of a function | 127–169 | 218 | 4 | 14 | 236 |
 | Chapter 3 | 100–169 | 370 | 13 | 26 | 409 |
@@ -96,7 +96,7 @@ and links from the two semester review lists.
 | §§F.3.5–6 Continuous and higher derivatives | 613–614 | 6 | 0 | 0 | 6 |
 | Problems 4–6 | 614 | 13 | 0 | 0 | 13 |
 | Appendix F | 606–614 | 72 | 1 | 6 | 79 |
-| Cumulative | 22–614 | 3,372 | 216 | 239 | 3,827 |
+| Cumulative | 22–614 | 3,373 | 216 | 238 | 3,827 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -118,13 +118,18 @@ by radicals. Bruckner’s proof of the transcendence of π then excludes
 rectification and squaring. The supplied [proof of Abel’s theorem](Chapter02/GeneralEquation.lean)
 for `p057_l32` (printed p. 36, footnote 1) constructs the general equation
 and identifies its full symmetric Galois group.
+The supplied [number construction](Chapter02/InternalFields.lean)
+for §2.1, printed p. 39 (`p060_l14`), gives a real model inside any
+model of the first six set principles with the property form of
+separation in Chapter 1. Use the least inductive set for natural
+numbers, canonical fractions for rationals and equivalence classes
+of graphs of rational Cauchy sequences for reals.
 The supplied [parallel postulate proof](Chapter02/ParallelPostulate.lean)
 for §2.4, printed p. 77 (`p098_l09`), verifies the remaining plane
 axioms of Tarski in the Euclidean plane and Klein disk. A dilation
 proves the parallel axiom in the plane. Two diagonal rays refute it
-in the disk. Four further entries remain open.
+in the disk. Three further entries remain open.
 
-- `p060_l14`: an internal real-number construction from the stated set axioms.
 - `p073_l16` and `p073_l19` concern Gelfond–Schneider and its example.
 - `p098_l04` concerns independence of the continuum hypothesis.
 
@@ -699,18 +704,18 @@ for this appendix.
 ## End of the source pass
 
 The totals above reconcile the eight chapters, both examination units and
-six appendices in [SOURCE.md](SOURCE.md). The book imports all 284 modules,
+six appendices in [SOURCE.md](SOURCE.md). The book imports all 287 modules,
 including the nine in Appendix F. Of 333 exclusion records, 329 cover
 exposition and review links within PDF 22–614, including 27 in F. The
 other four identify the front matter (1–21), references (615–618),
 subject index (619–628) and name index (629–630).
 
-Of the 239 open originals, 227 have both a linked obstruction and a
+Of the 238 open originals, 227 have both a linked obstruction and a
 correction. One has a correction only (`exercise_5_7_5_l`).
 These links do not establish every clause of the originals.
 
-The other 11 records concern proofs or interpretations.
-Chapters 1, 2, 3, 5 and 6 contribute 1, 4, 2, 2 and 2 respectively. The rank theorem now covers deficient
+The other 10 records concern proofs or interpretations.
+Chapters 1, 2, 3, 5 and 6 contribute 1, 3, 2, 2 and 2 respectively. The rank theorem now covers deficient
 constant rank, including zero, and gives the functional dependence
 corollary for every positive finite order of smoothness.
 

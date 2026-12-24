@@ -131,6 +131,43 @@ The two displayed extremum tests require independent approximation
 clauses: nesting them under membership would admit every candidate for
 the empty set. For `[0,1)` clip a midpoint witness at zero when necessary.
 
+**Construction inside the set universe.** The supplied proof of
+`p060_l14`, printed p. 39, PDF 60:14–18, is a semantic implication
+from the set principles to the real axioms. [SetCodes](Chapter02/SetCodes.lean)
+abstracts the first six principles of §1.4.2 in their Chapter 1
+representation and verifies them for the Chapter 1 interpretation.
+In particular, PDF 48 gives separation for any property, represented
+in `axiom_1_4_2` by a predicate on the universe. This full property
+interpretation matters. The theorem does not assert a derivation in
+a formal first-order proof calculus with a syntactic separation schema.
+No replacement or internal choice principle is needed. Kuratowski
+pairs are bounded by the double power set of the union. All products
+and graphs used below can therefore be formed by separation.
+
+[InternalNumbers](Chapter02/InternalNumbers.lean) separates the
+intersection of all inductive sets within a witness to infinity.
+Transitivity of each numeral and exclusion of self-membership
+prove injectivity without foundation. Code a reduced rational by
+a nested pair containing the positive and negative parts of its
+numerator and its denominator. The rational Cauchy construction
+then uses subsets of N × Q for graphs and subsets of the set of
+Cauchy graphs for equivalence classes. The indexing types ℕ, ℚ,
+`CauSeq ℚ abs` and ℝ describe these codes in Lean. Mathlib’s ℝ is
+the quotient construction on rational Cauchy sequences. The proof
+checks graph entries, class membership by sequence equivalence,
+and exhaustion by classes. It selects no representative of a class.
+
+[InternalFields](Chapter02/InternalFields.lean) transfers arithmetic
+and comparison to the members of each field carrier, with internal
+sets for the two operation graphs and the order graph. For reals,
+the sequence laws identify addition, multiplication and order on
+representatives. For axiom IV map the two inhabited ordered families
+into the rational Cauchy completion, apply `completeness_2_1` there,
+and return the class of the separator. This works for all families
+of members and hence in particular for internal subsets.
+`real_model_of_set_model` records the resulting relative model
+existence implication in the same universe.
+
 **Numbers and coordinates.** `Numbers` takes the intersection of all
 successor-closed subsets containing one and identifies it with the image
 of `n ↦ n + 1` from `ℕ`. Closure alone allows the empty set. Integer and
