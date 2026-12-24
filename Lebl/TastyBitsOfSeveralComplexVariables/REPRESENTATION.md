@@ -824,6 +824,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   generic simplicity of the new prepared factors. The bound
   from the argument principle holds on the original domain,
   including when several of the other roots are multiple.
+- For Exercise 6.8.3 the derivative in the real w direction
+  is one. The two complex lines are incomparable as germs.
+  Projection along the x axis is finite on any contained
+  germ through zero. Lifting plane branches converts the
+  maximum modulus argument on discs into germ containment.
 - The structure sheaf is given directly by rings of sections,
   restrictions, identity and composition laws, and unique gluing
   on relative open covers. Its stalk uses the germ subring from
