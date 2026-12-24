@@ -446,3 +446,22 @@ containing the connected set. In Problem 3 the real matrices are
 indexed by two copies of Fin n and carry the product topology.
 The determinant sign separates GL(n) in every positive dimension.
 The extra zero-dimensional case is a singleton.
+
+The printed definition in §9.4.1 Problem 4 (PDF 37:27–28)
+requires a single connected neighborhood at each point. The
+whole space suffices in any connected space. This obstructs
+the request in part (b). The corrected definition requires a
+basis of connected neighborhoods. The discrete two-point space
+answers (a) for both definitions.
+
+The graph in (b) is specified for x ≠ 0, so both branches are
+included. For any height y between −1 and 1, take positive
+reciprocals of arcsin y + 2πn for large n. These approach zero
+and give exactly that height. Attach the vertical segment to
+the positive branch using the closure argument of Problem 2.
+The negative graph also accumulates at the origin, giving a
+common point for the two connected sets. A connected relative
+neighborhood of the origin contains a graph point with positive
+first coordinate. Its first projection is an interval. The
+same oscillation formula then forces every height, including
+1, even if the prescribed neighborhood excludes that height.
