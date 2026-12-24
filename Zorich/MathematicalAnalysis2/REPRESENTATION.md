@@ -721,3 +721,34 @@ For 1(b) use a different map, the surjection of the discrete
 pair onto a singleton. A map is a homeomorphism in these
 exercises if it is the forward function of a homeomorphism,
 as required by Definition 5.
+
+Problem 3 of §9.6.3 asks about homeomorphism as topological
+spaces. Use real coordinates on the line, arbitrary endpoints
+a < b of the open interval and c ≤ d of the closed segment,
+the standard unit sphere in real Euclidean space of dimension
+n+1, and the product of two unit circles for the torus. This
+last model is the standard product subset of two complex planes.
+The sphere dimension can be any natural number, including zero.
+
+The source gives no proof. The supplied one separates the two
+noncompact examples from the three compact examples. A sphere
+with one point removed is parametrized by a Euclidean space via
+stereographic projection. Removing the midpoint of a nondegenerate
+segment would contradict the intermediate value property on that
+space. A singleton segment is excluded directly.
+
+For the torus use the section z ↦ (z,1) of first projection.
+A circle cannot be a retract of Euclidean space. Otherwise
+the retraction lifts along the exponential covering to a
+continuous real argument, normalized to be zero at the image
+of 1 under the section. Following the exponential by the section
+and then this argument would yield a periodic lift of the
+exponential fixing zero. Uniqueness forces that lift to be
+the identity on the real line, a contradiction at 2π.
+
+For a segment homeomorphic to the torus, extend the retraction
+using the projection of the line onto the segment. For a sphere
+remove the point corresponding to (1,−1), which is outside the
+section, and transfer both maps by stereographic projection.
+The covering-space lifting theorem is additional infrastructure
+for this supplied solution.
