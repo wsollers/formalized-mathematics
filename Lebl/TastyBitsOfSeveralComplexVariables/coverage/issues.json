@@ -133,7 +133,6 @@
     {"id":"p184_l32","pdf":[184,184],"lines":[24,37],"issue":"The reverse power-membership implication is only drafted for principal ideals, not arbitrary finite presentations."},
     {"id":"p184_l37","pdf":[184,184],"lines":[37,38],"issue":"Injectivity is drafted; surjectivity needs recovery of an arbitrary radical ideal from its analytic zero germ."},
     {"id":"p184_l62","pdf":[184,184],"lines":[61,63],"issue":"A sheaf of locally ambient-holomorphic functions and its stalk identification are not constructed."},
-    {"id":"exercise_6_5_8","pdf":[186,186],"lines":[20,24],"issue":"The reverse implication needs an invertible coordinate minor of the parametrization derivative and a local inverse on that minor."},
     {"id":"lemma_6_5_10","pdf":[187,187],"lines":[6,35],"issue":"The empty subvariety refutes the literal nonemptiness clause. The result for nonempty sets and the counterexample are separate records."},
     {"id":"theorem_6_5_11","pdf":[187,187],"lines":[36,40],"issue":"The relative topology is handled separately. Analyticity and strict dimension descent remain missing, with an empty-stratum convention needed for dimension."},
     {"id":"theorem_6_6_1","pdf":[188,189],"lines":[8,12],"issue":"The component-product construction and principality at singular points remain missing."},

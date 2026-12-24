@@ -194,6 +194,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.UniformEquations
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.PrincipalZeros
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Cones
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Dimension
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.FlatCharts
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Hypervarieties
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.VerticalFaces
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.RegularLocus

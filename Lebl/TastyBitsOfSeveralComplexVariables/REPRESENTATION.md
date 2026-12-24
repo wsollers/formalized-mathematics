@@ -621,6 +621,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   sign of the pseudoconvex side. Only its nonnegative Levi test at
   the given point is needed. The conclusion is an inequality for
   the zero index of the restricted Hermitian form.
+- The chart in Exercise 6.5.8 (p. 186) uses mutually inverse
+  holomorphic germs between the original space and the product
+  of the free and dependent coordinate spaces. The point goes
+  to zero. The local graph equivalence holds for any subset,
+  since the two implications only use the chart data.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**
