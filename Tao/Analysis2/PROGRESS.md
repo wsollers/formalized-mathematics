@@ -194,6 +194,9 @@ gives derivative zero at the origin for the family in the cited
 example. Applying Theorem 3.7.1 to a hypothetical uniform derivative
 limit gives derivative one there. The two subsequent series
 applications still use the former derivative representation.
+The hint to Exercise 3.7.2 (`exercise_3_7_2_hint`) uses a local
+mean value argument for the difference, with a separate deduction
+from the uniform distance for bounded derivatives.
 
 Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
 a corrected derivative formula for C¹ factors have both been checked.

@@ -1,3 +1,4 @@
+import Tao.Analysis2.Chapter03.MeanValueComparison
 import Tao.Analysis2.Chapter03.UniformDerivatives
 
 /-! Exercise 3.7.2. The mean value argument uses no continuity of the derivatives (PDF 71). -/
@@ -10,7 +11,7 @@ open Chapter01 Chapter02 Set Filter Topology Tao.Analysis1.Chapter10 Tao.Analysi
 
 variable {a b x₀ x L δ : ℝ} {F D : ℕ → ℝ → ℝ} {g : ℝ → ℝ}
 
-theorem exercise_3_7_2_hint {f u d v : ℝ → ℝ}
+private theorem chordBoundOnSet {f u d v : ℝ → ℝ}
     (hd : Antiderivative (Icc a b) d f) (hv : Antiderivative (Icc a b) v u)
     (hx₀ : x₀ ∈ Icc a b) (hx : x ∈ Icc a b) (hb : ∀ z ∈ Icc a b, |d z - v z| ≤ δ) :
     |(f x - u x) - (f x₀ - u x₀)| ≤ δ * |x-x₀| := by
@@ -27,8 +28,6 @@ theorem exercise_3_7_2_hint {f u d v : ℝ → ℝ}
   · simp
   · rw [abs_sub_comm,abs_sub_comm x]
     exact ordered _ _ hx hx₀ h₀
-
-abbrev MeanValueDifferenceBound := @exercise_3_7_2_hint
 
 theorem uniformCauchyFromDerivatives
     (hd : ∀ n, 0 < n → Antiderivative (Icc a b) (D n) (F n))
@@ -47,7 +46,7 @@ theorem uniformCauchyFromDerivatives
     have h₂ : |D k z - g z| < δ/2 := hN k (by omega) ⟨z,hz⟩
     rw [show D j z - D k z = (D j z - g z) - (D k z - g z) by ring]
     exact (abs_sub ..).trans (by linarith)
-  have hh := (exercise_3_7_2_hint (hd j (by omega)) (hd k (by omega)) hx₀ hy hb).trans
+  have hh := (chordBoundOnSet (hd j (by omega)) (hd k (by omega)) hx₀ hy hb).trans
     (mul_le_mul_of_nonneg_left (distanceOnInterval hy hx₀) hδ.le)
   have hb' : |F j x₀ - F k x₀| < ε/2 := hM j (by omega) k (by omega)
   exact abs_lt.mpr ⟨by linarith [(abs_le.mp hh).1,(abs_lt.mp hb').1],
@@ -94,7 +93,7 @@ theorem limitingIncrementError {f : ℝ → ℝ}
     have h' : |D k z - g z| < η := hN k hk ⟨z,hz⟩
     rw [show D n z - D k z = (D n z - g z) - (D k z - g z) by ring]
     exact (abs_sub ..).trans (add_le_add (hb z hz) h'.le)
-  exact (exercise_3_7_2_hint (hd n hn) (hd k (by omega)) hx₀ hx he).trans (by linarith)
+  exact (chordBoundOnSet (hd n hn) (hd k (by omega)) hx₀ hx he).trans (by linarith)
 
 theorem exercise_3_7_2 (hd : ∀ n, 0 < n → Antiderivative (Icc a b) (D n) (F n))
     (ht : UniformOnSet (Icc a b) D g)

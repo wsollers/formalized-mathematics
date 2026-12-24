@@ -721,9 +721,12 @@ direct evaluation at zero. The quotient rule gives derivative zero
 at the origin for each ε > 0, whereas Theorem 3.7.1 would force
 any uniform derivative limit to equal one there.
 Exercise 3.7.2 uses the chord estimate from the mean value theorem.
-A pointwise bound on derivative differences is meaningful without
-bounded individual derivatives and follows whenever their uniform
-distance is defined and satisfies the bound in the hint.
+Subtract the two relative derivatives, restrict to the interval
+between x and x₀, and evaluate the slope at an interior point.
+This argument only needs a pointwise bound on derivative differences.
+For bounded derivatives `meanValueFromUniformDistance` supplies it
+from the printed uniform distance. This proof uses no integral
+identity.
 
 ## Example 3.7.4 and Exercise 4.7.10
 

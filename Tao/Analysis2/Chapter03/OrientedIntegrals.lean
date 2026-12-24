@@ -1,3 +1,4 @@
+import Tao.Analysis2.Chapter03.IntervalDerivatives
 import Tao.Analysis2.Chapter03.UniformRiemannLimit
 
 /-! Theorem 3.7.1 (PDF 70). Express the increment from the base point by
@@ -8,11 +9,6 @@ namespace Tao.Analysis2.Chapter03
 open Set
 
 variable {a b x₀ : ℝ} {F D : ℕ → ℝ → ℝ}
-
-/-- The derivative is relative to the interval. Each point, including
-an endpoint, must be a limit of other points in the interval. -/
-def IntervalPrimitive (a b : ℝ) (d f : ℝ → ℝ) : Prop :=
-  ∀ x ∈ Icc a b, x ∈ closure (Icc a b \ {x}) ∧ HasDerivWithinAt f (d x) (Icc a b) x
 
 lemma RiemannArea.singleton (g : ℝ → ℝ) (x : ℝ) : RiemannArea g x x 0 := by
   have area : StepArea g x x (0 * (x-x)) :=
