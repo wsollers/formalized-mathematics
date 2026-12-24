@@ -34,8 +34,13 @@ abbrev UniformlyWeaker {X : Type*} := @definition_13_2_1_weaker X
 def definition_13_2_1 (d e : MetricSpace X) := UniformlyStronger d e ∧ UniformlyStronger e d
 abbrev UniformlyEquivalent {X : Type*} := @definition_13_2_1 X
 
+-- Keep the two metric instances separate until we specialize the map to the identity.
+private theorem continuousOfUniform {source : MetricSpace X} {target : MetricSpace Y} {f : X → Y}
+    (uniform : uniformBetween source target f) : continuousBetween source target f :=
+  UniformContinuous.continuous uniform
+
 theorem theorem_13_2_2_i (stronger : UniformlyStronger d e) : TopologicallyStronger d e :=
-  theorem_13_1_1_iv.mpr (UniformContinuous.continuous stronger)
+  theorem_13_1_1_iv.mpr (continuousOfUniform (f := id) stronger)
 abbrev UniformComparisonImpliesTopologicalComparison := @theorem_13_2_2_i
 
 theorem theorem_13_2_2_ii (same : UniformlyEquivalent d e) : TopologicallyEquivalent d e :=
@@ -44,19 +49,28 @@ abbrev UniformEquivalenceImpliesTopologicalEquivalence := @theorem_13_2_2_ii
 
 theorem theorem_13_2_3 (X : Type*) : Equivalence (@UniformlyEquivalent X) :=
   ⟨fun _ => ⟨uniformContinuous_id, uniformContinuous_id⟩, fun same => same.symm,
-    fun first second => ⟨UniformContinuous.comp second.1 first.1,
-      UniformContinuous.comp first.2 second.2⟩⟩
+    fun first second => ⟨uniformCompose (f := id) (g := id) second.1 first.1,
+      uniformCompose (f := id) (g := id) first.2 second.2⟩⟩
 abbrev UniformEquivalenceIsAnEquivalenceRelation := theorem_13_2_3
+
+private theorem mapCauchy {source : MetricSpace X} {target : MetricSpace Y} {f : X → Y}
+    (uniform : uniformBetween source target f) {sequence : ℕ → X}
+    (cauchy : cauchyFor source sequence) : cauchyFor target (f ∘ sequence) :=
+  UniformContinuous.comp_cauchySeq uniform cauchy
 
 theorem question_13_2_7_cauchy (same : UniformlyEquivalent d e) (x : ℕ → X) :
     cauchyFor d x ↔ cauchyFor e x :=
-  ⟨fun cauchy => UniformContinuous.comp_cauchySeq same.1 cauchy,
-    fun cauchy => UniformContinuous.comp_cauchySeq same.2 cauchy⟩
+  ⟨mapCauchy (f := id) (sequence := x) same.1, mapCauchy (f := id) (sequence := x) same.2⟩
 abbrev UniformEquivalencePreservesCauchySequences := @question_13_2_7_cauchy
+
+private theorem mapTotallyBounded {source : MetricSpace X} {target : MetricSpace Y} {f : X → Y}
+    (uniform : uniformBetween source target f) {S : Set X}
+    (total : totalFor source S) : totalFor target (f '' S) :=
+  TotallyBounded.image total uniform
 
 private theorem transferTotal (stronger : UniformlyStronger d e) (S : Set X)
     (total : totalFor d S) : totalFor e S := by
-  have image : totalFor e (id '' S) := TotallyBounded.image total stronger
+  have image : totalFor e (id '' S) := mapTotallyBounded (f := id) stronger total
   rwa [image_id] at image
 
 theorem question_13_2_7_total (same : UniformlyEquivalent d e) (S : Set X) :
@@ -96,14 +110,14 @@ abbrev UniformEquivalencePreservesCompleteSubsets := @question_13_2_7_complete
 
 theorem question_13_2_7_domain (same : UniformlyEquivalent d e) (target : MetricSpace Y)
     (f : X → Y) : uniformBetween d target f ↔ uniformBetween e target f :=
-  ⟨fun regular => UniformContinuous.comp regular same.2,
-    fun regular => UniformContinuous.comp regular same.1⟩
+  ⟨fun regular => uniformCompose (f := id) (g := f) regular same.2,
+    fun regular => uniformCompose (f := id) (g := f) regular same.1⟩
 abbrev UniformEquivalencePreservesUniformContinuityOutOfTheSpace := @question_13_2_7_domain
 
 theorem question_13_2_7_codomain (same : UniformlyEquivalent d e) (source : MetricSpace Y)
     (f : Y → X) : uniformBetween source d f ↔ uniformBetween source e f :=
-  ⟨fun regular => UniformContinuous.comp same.1 regular,
-    fun regular => UniformContinuous.comp same.2 regular⟩
+  ⟨fun regular => uniformCompose (f := f) (g := id) same.1 regular,
+    fun regular => uniformCompose (f := f) (g := id) same.2 regular⟩
 abbrev UniformEquivalencePreservesUniformContinuityIntoTheSpace := @question_13_2_7_codomain
 
 def lipschitzBetween (source : MetricSpace X) (target : MetricSpace Y) (f : X → Y) :=
