@@ -66,167 +66,352 @@ abbrev HartogsFigure := @p049_l09
 def p050_l12 {m : ℕ} (T : Space n → Space m) := T '' UnitPolydisc n
 abbrev FigureHull := @p050_l12
 
-private def fits (x : Space n) (d : ℂ → Space n) :=
-  d 0 = 0 ∧ (∀ i ∉ I, ∀ t, d t i = 0) ∧
-  (∀ t ∈ closedBall (0 : ℂ) 1, ∀ᶠ s in 𝓝 t, DifferentiableAt ℂ d s) ∧
-  (∀ t ∈ closedBall (0 : ℂ) 1, x + d t ∈ UnitPolydisc n) ∧
-  (∀ t ∈ sphere (0 : ℂ) 1, ∀ i ∈ I, a < ‖(x + d t) i‖)
+-- At one step of the product Cauchy integral, the moving pole and all
+-- the free parameters are packed into the last n coordinates. The first
+-- coordinate runs round the integration circle.
+private def circleStep (g : Space n → ℂ) (i : Fin n) (c : ℝ) (x : Space n) :=
+  (2 * π * Complex.I : ℂ)⁻¹ * ∮ w in C(0, c), g (update x i w) / (w - x i)
 
-private lemma find_contour (ha : a < 1) (hx : x ∈ UnitPolydisc n) : ∃ d, fits I a x d := by
+private lemma circleStep_diff {g : Space n → ℂ} {i : Fin n} {c : ℝ}
+    (op : IsOpen D) (dg : DifferentiableOn ℂ g D) (inner : ‖x i‖ < c)
+    (rim : ∀ w ∈ sphere (0 : ℂ) c, update x i w ∈ D) :
+    DifferentiableAt ℂ (circleStep g i c) x := by
+  have pos := (norm_nonneg _).trans_lt inner
+  let tail (z : Space (n+1)) : Space n := fun j => z j.succ
+  let A (z : Space (n+1)) := update (tail z) i (z 0)
+  let G (z : Space (n+1)) := z 0 * (g (A z) / (z 0 - tail z i))
+  let W := A ⁻¹' D ∩ {z | z 0 ≠ tail z i}
+  let base (y : Space n) : Space (n+1) := Fin.cons 0 y
+  let v : Space (n+1) := Pi.single 0 1
+  have db : Differentiable ℂ base := by
+    apply differentiable_pi.mpr
+    intro j; cases j using Fin.cases <;> simp [base]
+    fun_prop
+  have da : Differentiable ℂ A := by
+    apply differentiable_pi.mpr
+    intro j; by_cases h : j = i
+    · simp [A,h]; fun_prop
+    · simp [A,update_of_ne h,tail]; fun_prop
+  have ow : IsOpen W :=
+    (op.preimage da.continuous).inter (isOpen_ne_fun (by fun_prop) (by unfold tail; fun_prop))
+  have dG : DifferentiableOn ℂ G W := by
+    intro z hz
+    have reg := (dg.differentiableAt (op.mem_nhds hz.1)).comp z (da z)
+    apply DifferentiableAt.differentiableWithinAt
+    unfold G
+    apply DifferentiableAt.mul (by fun_prop)
+    simp only [div_eq_mul_inv]
+    apply DifferentiableAt.mul
+    · exact reg
+    · apply DifferentiableAt.inv
+      · unfold tail; fun_prop
+      · exact sub_ne_zero.mpr hz.2
+  have eq (y : Space n) (w : ℂ) :
+      line (base y) v w 0 = w ∧ tail (line (base y) v w) = y := by
+    constructor
+    · simp [line,base,v]
+    · funext j; simp [line,tail,base,v]
+  have formula : circleStep g i c = p041_l22 G v c ∘ base := by
+    funext y
+    rw [circleStep,Function.comp_apply,p041_l22,circleAverage_eq_circleIntegral pos.ne',
+      smul_eq_mul]
+    congr 1
+    apply circleIntegral.integral_congr pos.le
+    intro w hw
+    have ne : w ≠ 0 := by
+      intro h
+      exact pos.ne (by simpa [mem_sphere,h] using hw)
+    simp only [Function.comp_apply,sub_zero,smul_eq_mul,G,A,(eq y w).1,(eq y w).2]
+    rw [inv_mul_cancel_left₀ ne]
+  rw [formula]
+  apply DifferentiableAt.comp x _ (db x)
+  apply p041_l34 ow (of_joint ow dG) pos
+  intro w hw
+  refine ⟨?_,?_⟩
+  · change update _ _ _ ∈ D
+    rw [(eq x w).1,(eq x w).2]
+    exact rim w hw
+  · change line (base x) v w 0 ≠ tail (line (base x) v w) i
+    rw [(eq x w).1,(eq x w).2]
+    intro h
+    exact inner.ne (by simpa [mem_sphere,h] using hw)
+
+-- With no repeated indices, substituting an integration variable never
+-- changes any of the remaining poles.
+private lemma polesAgree {l : List (Fin n)} {r : Radius n} {x y : Space n}
+    (h : ∀ j ∈ l, x j = y j) :
+    p015_l76 0 r x f l = p015_l76 0 r y f l := by
+  induction l with
+  | nil => rfl
+  | cons i l ih =>
+    have tail := ih fun j hj => h j (List.mem_cons_of_mem i hj)
+    funext z
+    rw [p015_l76,p015_l76,tail,h i (by simp)]
+
+private def torusValue (r : Radius n) (f : Space n → ℂ) (l : List (Fin n)) (x : Space n) :=
+  p015_l76 0 r x f l x
+
+private lemma torusStep {l : List (Fin n)} {r : Radius n} {i : Fin n} (hi : i ∉ l) :
+    torusValue r f (i :: l) = circleStep (torusValue r f l) i (r.val i) := by
+  have eq (y : Space n) (w : ℂ) :
+      p015_l76 0 r y f l = p015_l76 0 r (update y i w) f l :=
+    polesAgree fun j hj => (update_of_ne (show j ≠ i from fun h => hi (h ▸ hj)) _ _).symm
+  funext y
+  simp only [torusValue,p015_l76,circleStep,Pi.zero_apply]
+  congr 1
+  apply circleIntegral.integral_congr (r.property i).le
+  intro w _
+  rw [eq y w]
+
+-- After the integrations indexed by l, only the remaining axial
+-- variables must still lie in the annulus.
+private def partialRegion (c : ℝ) (l : List (Fin n)) : Set (Space n) :=
+  {x ∈ UnitPolydisc n | (∀ i ∈ l, ‖x i‖ < c) ∧
+    ∀ i ∈ I \ {j | j ∈ l}, a < ‖x i‖}
+
+private lemma partialRegion_open (c : ℝ) (l : List (Fin n)) :
+    IsOpen (partialRegion I a c l) := by
+  refine isOpen_ball.inter (IsOpen.inter ?_ ?_)
+  · change IsOpen {x : Space n | ∀ i ∈ {j | j ∈ l}, ‖x i‖ < c}
+    simp only [setOf_forall]
+    exact (Set.toFinite _).isOpen_biInter fun i _ => isOpen_lt (by fun_prop) continuous_const
+  · change IsOpen {x : Space n | ∀ i ∈ I \ {j | j ∈ l}, a < ‖x i‖}
+    simp only [setOf_forall]
+    exact (Set.toFinite _).isOpen_biInter fun i _ => isOpen_lt continuous_const (by fun_prop)
+
+private lemma torusDiff {r : Radius n} {c : ℝ} (bounds : c ∈ Ioo a 1)
+    (same : ∀ j, r.val j = c) (hf : DifferentiableOn ℂ f (p049_l09 I a b))
+    (l : List (Fin n)) (distinct : l.Nodup) :
+    DifferentiableOn ℂ (torusValue r f l) (partialRegion I a c l) := by
+  induction l with
+  | nil =>
+    change DifferentiableOn ℂ f _
+    apply hf.mono
+    intro x hx
+    exact ⟨hx.1,Or.inl fun i hi => hx.2.2 i ⟨hi,by simp⟩⟩
+  | cons i l ih =>
+    obtain ⟨fresh,rest⟩ := List.nodup_cons.mp distinct
+    rw [torusStep fresh,same]
+    intro x hx
+    apply DifferentiableAt.differentiableWithinAt
+    apply circleStep_diff (partialRegion_open I a c l) (ih rest) (hx.2.1 i (by simp))
+    intro w hw
+    have modulus : ‖w‖ = c := by simpa [mem_sphere] using hw
+    refine ⟨p013_l32.mpr ?_,?_,?_⟩
+    · intro j
+      by_cases h : j = i
+      · simp [h,modulus,bounds.2]
+      rw [update_of_ne h]
+      exact p013_l32.mp hx.1 j
+    · intro j hj
+      rw [update_of_ne (show j ≠ i from fun h => fresh (h ▸ hj))]
+      exact hx.2.1 j (List.mem_cons_of_mem i hj)
+    · rintro j ⟨hj,notin⟩
+      by_cases h : j = i
+      · simp [h,modulus,bounds.1]
+      rw [update_of_ne h]
+      exact hx.2.2 j ⟨hj,fun hj' => (List.mem_cons.mp hj').elim h notin⟩
+
+private lemma figure_open : IsOpen (p049_l09 I a b) := by
+  have ho : IsOpen {x : Space n | ∀ i ∈ I, a < ‖x i‖} := by
+    simp only [setOf_forall]; exact (Set.toFinite I).isOpen_biInter
+      fun i _ => isOpen_lt continuous_const (by fun_prop)
+  have ho' : IsOpen {x : Space n | ∀ i ∉ I, ‖x i‖ < b} := by
+    simp only [setOf_forall]; exact (Set.toFinite Iᶜ).isOpen_biInter
+      fun i _ => isOpen_lt (by fun_prop) continuous_const
+  exact isOpen_ball.inter (ho.union ho')
+
+-- On the thin arm all closed axial discs stay in the figure, so the
+-- ordinary one-variable Cauchy formula undoes each integration.
+private lemma torusCore {r : Radius n} (small : ∀ j, r.val j < 1)
+    (hf : DifferentiableOn ℂ f (p049_l09 I a b))
+    (l : List (Fin n)) (distinct : l.Nodup) (axes : ∀ j ∈ l, j ∈ I)
+    (x : Space n) (unit : x ∈ UnitPolydisc n)
+    (inner : ∀ j ∈ l, ‖x j‖ < r.val j) (thin : ∀ j ∉ I, ‖x j‖ < b) :
+    torusValue r f l x = f x := by
+  induction l generalizing x with
+  | nil => rfl
+  | cons i l ih =>
+    obtain ⟨fresh,rest⟩ := List.nodup_cons.mp distinct
+    have axis := axes i (by simp)
+    have inside (w) (hw : w ∈ closedBall (0 : ℂ) (r.val i)) :
+        update x i w ∈ UnitPolydisc n ∧ ∀ j ∉ I, ‖update x i w j‖ < b := by
+      constructor
+      · apply p013_l32.mpr
+        intro j
+        by_cases h : j = i
+        · rw [h,update_self]
+          exact (mem_closedBall_zero_iff.mp hw).trans_lt (small i)
+        rw [update_of_ne h]
+        exact p013_l32.mp unit j
+      · intro j hj
+        rw [update_of_ne (show j ≠ i from fun h => hj (h.symm ▸ axis))]
+        exact thin j hj
+    have reg (w) (hw : w ∈ closedBall (0 : ℂ) (r.val i)) :
+        DifferentiableAt ℂ (slice f x i) w :=
+      (hf.differentiableAt ((figure_open I a b).mem_nhds
+        ⟨(inside w hw).1,Or.inr (inside w hw).2⟩)).comp w (update_diff x i w)
+    have smooth : DiffContOnCl ℂ (slice f x i) (ball 0 (r.val i)) := by
+      refine ⟨fun w hw => (reg w (ball_subset_closedBall hw)).differentiableWithinAt,?_⟩
+      rw [closure_ball _ (r.property i).ne']
+      exact fun w hw => (reg w hw).continuousAt.continuousWithinAt
+    have formula := Chapter00.p011_l04 smooth
+      (mem_ball_zero_iff.mpr (inner i (by simp)))
+    rw [show slice f x i (x i) = f x by simp [slice]] at formula
+    rw [torusStep fresh,circleStep,formula]
+    congr 1
+    apply circleIntegral.integral_congr (r.property i).le
+    intro w hw
+    obtain ⟨u,t⟩ := inside w (sphere_subset_closedBall hw)
+    have tail := ih rest (fun j hj => axes j (List.mem_cons_of_mem i hj)) _ u
+      (fun j hj => by
+        rw [update_of_ne (show j ≠ i from fun h => fresh (h ▸ hj))]
+        exact inner j (List.mem_cons_of_mem i hj)) t
+    dsimp only
+    rw [tail]
+    rfl
+
+def innerProductBox (c : ℝ) : Set (Space n) :=
+  {x ∈ UnitPolydisc n | ∀ j ∈ I, ‖x j‖ < c}
+
+private lemma innerProductBox_open (c : ℝ) : IsOpen (innerProductBox I c) := by
+  have o : IsOpen {x : Space n | ∀ i ∈ I, ‖x i‖ < c} := by
+    simp only [setOf_forall]
+    exact (Set.toFinite I).isOpen_biInter fun i _ => isOpen_lt (by fun_prop) continuous_const
+  exact isOpen_ball.inter o
+
+-- Keep the axial coordinates fixed. The transverse slice is connected
+-- and meets the thin arm, even when the axial point lies in every annulus.
+private lemma fiberAgreement {g : Space n → ℂ} (positive : 0 < b)
+    (hx : x ∈ UnitPolydisc n)
+    (regular : ∀ y ∈ UnitPolydisc n, (∀ i ∈ I, y i = x i) →
+      DifferentiableAt ℂ f y ∧ DifferentiableAt ℂ g y)
+    (agree : ∀ y ∈ UnitPolydisc n, (∀ i ∈ I, y i = x i) →
+      (∀ i ∉ I, ‖y i‖ < b) → f y = g y) :
+    f x = g x := by
   classical
-  let g (r : ℝ) (t : ℂ) (i : Fin n) :=
-    if i ∈ I then p039_l44 (x i) (r * t) else x i
-  have dn {w : ℂ} (hw : ‖w‖ ≤ 1) (i) : 1 - conj (x i) * w ≠ 0 := by
-    apply sub_ne_zero.mpr
-    intro e
-    have h : ‖conj (x i) * w‖ < 1 := by
-      rw [norm_mul,norm_conj]
-      exact (mul_le_of_le_one_right (norm_nonneg _) hw).trans_lt (p013_l32.mp hx i)
-    simp [← e] at h
-  have near : ∀ᶠ r in 𝓝 (1 : ℝ), ∀ t ∈ sphere (0 : ℂ) 1, ∀ i ∈ I, a < ‖g r t i‖ := by
-    apply (isCompact_sphere (0 : ℂ) 1).eventually_forall_of_forall_eventually
-    intro t ht
-    have h : ‖t‖ = 1 := by simpa [mem_sphere] using ht
-    refine (eventually_all).mpr fun i => ?_
-    by_cases hi : i ∈ I
-    · have ne := dn h.le i
-      have eq : ‖1 - conj (x i) * t‖ = ‖x i - t‖ := by
-        have e : ‖1 - conj (x i)*t‖^2 - ‖x i-t‖^2 = (1-‖x i‖^2)*(1-‖t‖^2) := by
-          apply Complex.ofReal_injective
-          simp only [ofReal_sub,ofReal_one,ofReal_mul,← (Chapter00.p006_l28 _).1,
-            map_sub,map_one,map_mul,starRingEnd_self_apply]
-          ring
-        rw [h] at e
-        nlinarith [norm_nonneg (1-conj (x i)*t),norm_nonneg (x i-t)]
-      have h1 : a < ‖g 1 t i‖ := by
-        simp [g,hi,p039_l44,norm_div,← eq,div_self (norm_ne_zero_iff.mpr ne),ha]
-      have hc : ContinuousAt (fun p : ℝ × ℂ => ‖g p.1 p.2 i‖) (1,t) := by
-        simp only [g,if_pos hi,p039_l44]
-        refine ContinuousAt.norm (ContinuousAt.div (by fun_prop) (by fun_prop) ?_)
-        simpa
-      exact (hc.eventually (lt_mem_nhds h1)).mono fun _ e _ => e
-    · exact Eventually.of_forall fun _ h' => (hi h').elim
-  obtain ⟨r,⟨hr,hr'⟩,h⟩ := ((eventually_gt_nhds (show (0 : ℝ) < 1 by norm_num)).filter_mono
-    (nhdsWithin_le_nhds (s := Iio 1)) |>.and self_mem_nhdsWithin |>.and
-      (near.filter_mono nhdsWithin_le_nhds)).exists
-  have small (t : ℂ) (ht : t ∈ closedBall (0 : ℂ) 1) : ‖(r : ℂ)*t‖ < 1 := by
-    rw [norm_mul,norm_real,Real.norm_eq_abs,abs_of_pos hr]
-    exact (mul_le_of_le_one_right hr.le (by simpa [mem_closedBall] using ht)).trans_lt hr'
-  refine ⟨fun t => g r t - x,?_,?_,?_,?_,?_⟩
-  · ext i; by_cases hi : i ∈ I <;> simp [g,hi,p039_l44]
-  · intro i hi t; simp [g,hi]
-  · intro t ht
-    filter_upwards [((show Continuous (fun s : ℂ => ‖(r : ℂ)*s‖) by fun_prop).continuousAt.eventually (gt_mem_nhds (small t ht)))] with s hs
-    apply DifferentiableAt.sub _ (differentiableAt_const _)
-    apply differentiableAt_pi.mpr
+  let y (s : ℂ) (i : Fin n) := if i ∈ I then x i else s * x i
+  have dy : Differentiable ℂ y := by
+    apply differentiable_pi.mpr
     intro i
-    by_cases hi : i ∈ I
-    · simp only [g,if_pos hi,p039_l44]
-      exact DifferentiableAt.div (by fun_prop) (by fun_prop) (dn (le_of_lt hs) i)
-    · simp [g,hi] <;> fun_prop
-  · intro t ht; rw [add_sub_cancel]
-    apply p013_l32.mpr
-    intro i; by_cases hi : i ∈ I
-    · simpa [g,hi] using (disc_shift (p013_l32.mp hx i) (small t ht)).2.1
-    · simpa [g,hi] using p013_l32.mp hx i
-  · intro t ht; rw [add_sub_cancel]; exact h t ht
+    by_cases h : i ∈ I
+    · simp [y,h]
+    · simp [y,h]
+  let T := y ⁻¹' UnitPolydisc n
+  have ot : IsOpen T := isOpen_ball.preimage dy.continuous
+  have ct : Convex ℝ T := by
+    intro p hp q hq u v hu hv huv
+    have eq : y (u • p + v • q) = u • y p + v • y q := by
+      funext i; by_cases hi : i ∈ I
+      · simp only [y,hi,if_pos,Pi.add_apply,Pi.smul_apply,← add_smul,huv,one_smul]
+      · simp [y,hi,add_mul,mul_assoc]
+    change y _ ∈ UnitPolydisc n; rw [eq]; exact convex_ball _ _ hp hq hu hv huv
+  have e1 : y 1 = x := by ext i; simp [y]
+  have e0 : (0 : ℂ) ∈ T := by
+    apply p013_l32.mpr; intro i; by_cases hi : i ∈ I <;>
+      simp [y,hi,p013_l32.mp hx i]
+  have fixed (s : ℂ) (i) (hi : i ∈ I) : y s i = x i := by simp [y,hi]
+  have df : DifferentiableOn ℂ (f ∘ y) T :=
+    fun s hs => ((regular _ hs (fixed s)).1.comp s (dy s)).differentiableWithinAt
+  have dg : DifferentiableOn ℂ (g ∘ y) T :=
+    fun s hs => ((regular _ hs (fixed s)).2.comp s (dy s)).differentiableWithinAt
+  have near : (f ∘ y) =ᶠ[𝓝 0] (g ∘ y) := by
+    filter_upwards [ot.mem_nhds e0,ball_mem_nhds (0 : ℂ) positive] with s hs small
+    apply agree _ hs (fixed s)
+    intro i hi
+    simp only [y,if_neg hi,norm_mul]
+    exact (mul_le_of_le_one_right (norm_nonneg _) (p013_l32.mp hx i).le).trans_lt
+      (mem_ball_zero_iff.mp small)
+  have eq := (df.analyticOnNhd ot).eqOn_of_preconnected_of_eventuallyEq
+    (dg.analyticOnNhd ot) ct.isPreconnected e0 near
+  simpa [e1] using eq (x := 1) (show (1 : ℂ) ∈ T by change y 1 ∈ UnitPolydisc n; rwa [e1])
 
--- Uniqueness on each w-fibre, not on a putative connected intersection of charts.
+-- Pages 49–50. Any enumeration of the axial indices gives the
+-- displayed integral. Each coordinate radius in r is the same c.
+theorem p049_l35 (ha : a ∈ Ioo 0 1) (hb : b ∈ Ioo 0 1)
+    (hf : DifferentiableOn ℂ f (p049_l09 I a b))
+    {c : ℝ} (bounds : c ∈ Ioo a 1) (l : List (Fin n)) (distinct : l.Nodup)
+    (axes : ∀ i, i ∈ l ↔ i ∈ I) :
+    let r : Radius n := ⟨fun _ => c,fun _ => ha.1.trans bounds.1⟩
+    let F := fun x => p015_l76 0 r x f l x
+    DifferentiableOn ℂ F (innerProductBox I c) ∧
+      EqOn F f (innerProductBox I c ∩ p049_l09 I a b) := by
+  intro r F
+  have df : DifferentiableOn ℂ F (innerProductBox I c) := by
+    apply (torusDiff I a b (r := r) bounds (fun _ => rfl) hf l distinct).mono
+    intro x hx
+    exact ⟨hx.1,fun i hi => hx.2 i ((axes i).mp hi),
+      fun i hi => (hi.2 ((axes i).mpr hi.1)).elim⟩
+  have core (y) (hy : y ∈ innerProductBox I c) (thin : ∀ i ∉ I, ‖y i‖ < b) :
+      F y = f y :=
+    torusCore I a b (r := r) (fun _ => bounds.2) hf l distinct
+      (fun i => (axes i).mp) y hy.1 (fun i hi => hy.2 i ((axes i).mp hi)) thin
+  refine ⟨df,?_⟩
+  rintro x ⟨hx,_,outer|thin⟩
+  · have inside (y) (hy : y ∈ UnitPolydisc n) (fixed : ∀ i ∈ I, y i = x i) :
+        y ∈ innerProductBox I c ∧ y ∈ p049_l09 I a b := by
+      refine ⟨⟨hy,fun i hi => ?_⟩,hy,Or.inl fun i hi => ?_⟩
+      · rw [fixed i hi]; exact hx.2 i hi
+      · rw [fixed i hi]; exact outer i hi
+    apply fiberAgreement I b hb.1 hx.1
+    · intro y hy fixed
+      obtain ⟨u,v⟩ := inside y hy fixed
+      exact ⟨df.differentiableAt ((innerProductBox_open I c).mem_nhds u),
+        hf.differentiableAt ((figure_open I a b).mem_nhds v)⟩
+    · exact fun y hy fixed => core y (inside y hy fixed).1
+  · exact core x hx thin
+
+abbrev HartogsProductIntegral := @p049_l35
+
+-- In several axial dimensions one fixed inner product and the original
+-- figure need not cover the polydisc. Take every a < c < 1. Uniqueness
+-- on the transverse fibres makes the integral independent of c.
 theorem theorem_2_1_4 (ha : a ∈ Ioo 0 1) (hb : b ∈ Ioo 0 1)
     (hf : DifferentiableOn ℂ f (p049_l09 I a b)) :
     p048_l32 (p049_l09 I a b) (UnitPolydisc n) f := by
   classical
-  let H := p049_l09 I a b
-  have o : IsOpen H := by
-    have ho : IsOpen {x : Space n | ∀ i ∈ I, a < ‖x i‖} := by
-      simp only [setOf_forall]; exact (Set.toFinite I).isOpen_biInter
-        fun i _ => isOpen_lt continuous_const (by fun_prop)
-    have ho' : IsOpen {x : Space n | ∀ i ∉ I, ‖x i‖ < b} := by
-      simp only [setOf_forall]; exact (Set.toFinite Iᶜ).isOpen_biInter
-        fun i _ => isOpen_lt (by fun_prop) continuous_const
-    exact isOpen_ball.inter (ho.union ho')
-  choose d hd using (fun x (hx : x ∈ UnitPolydisc n) => find_contour I a ha.2 hx)
-  let F (x : Space n) := if h : x ∈ UnitPolydisc n then average f (d x h) x else 0
-  have inH {y : Space n} {c} (hc : fits I a y c) (t) (ht : t ∈ sphere (0 : ℂ) 1) :
-      y + c t ∈ H := ⟨hc.2.2.2.1 t (sphere_subset_closedBall ht),Or.inl (hc.2.2.2.2 t ht)⟩
-  have unique (x : Space n) (hx : x ∈ UnitPolydisc n) (c e)
-      (hc : fits I a x c) (he : fits I a x e) : average f c x = average f e x := by
-    let y (s : ℂ) (i : Fin n) := if i ∈ I then x i else s * x i
-    have dy : Differentiable ℂ y := by
-      apply differentiable_pi.mpr
-      intro i; by_cases h : i ∈ I <;> simp [y,h] <;> fun_prop
-    let T := y ⁻¹' UnitPolydisc n
-    have ot : IsOpen T := isOpen_ball.preimage dy.continuous
-    have ct : Convex ℝ T := by
-      intro p hp q hq u v hu hv huv
-      have eq : y (u • p + v • q) = u • y p + v • y q := by
-        funext i; by_cases hi : i ∈ I
-        · simp only [y,hi,if_pos,Pi.add_apply,Pi.smul_apply,← add_smul,huv,one_smul]
-        · simp [y,hi,add_mul,mul_assoc]
-      change y _ ∈ UnitPolydisc n; rw [eq]; exact convex_ball _ _ hp hq hu hv huv
-    have e1 : y 1 = x := by ext i; simp [y]
-    have e0 : (0 : ℂ) ∈ T := by
-      apply p013_l32.mpr; intro i; by_cases hi : i ∈ I <;>
-        simp [y,hi,p013_l32.mp hx i]
-    have result {g} (hg : fits I a x g) :
-        DifferentiableOn ℂ (average f g ∘ y) T ∧
-        (average f g ∘ y) =ᶠ[𝓝 0] (f ∘ y) := by
-      have ok {s} (hs : s ∈ T) : fits I a (y s) g := by
-        refine ⟨hg.1,hg.2.1,hg.2.2.1,?_,?_⟩
-        · intro t ht; apply p013_l32.mpr; intro i; by_cases hi : i ∈ I
-          · simpa [y,hi] using p013_l32.mp (hg.2.2.2.1 t ht) i
-          · simpa [hg.2.1 i hi t] using p013_l32.mp hs i
-        · intro t ht i hi; simpa [y,hi] using hg.2.2.2.2 t ht i hi
-      constructor
-      · exact fun s hs => ((average_diff o hf (fun t ht =>
-          hg.2.2.1 t (sphere_subset_closedBall ht))
-          (inH (ok hs))).comp s (dy s)).differentiableWithinAt
-      · filter_upwards [ot.mem_nhds e0,ball_mem_nhds (0 : ℂ) hb.1] with s hs hb'
-        refine average_eq o hf (fun t ht => (hg.2.2.1 t ht).self_of_nhds) hg.1 ?_
-        intro t ht
-        refine ⟨(ok hs).2.2.2.1 t ht,Or.inr fun i hi => ?_⟩
-        simp only [Pi.add_apply,hg.2.1 i hi t,add_zero,y,if_neg hi,norm_mul]
-        exact (mul_le_of_le_one_right (norm_nonneg _) (p013_l32.mp hx i).le).trans_lt
-          (by simpa [mem_ball] using hb')
-    have eq := ((result hc).1.analyticOnNhd ot).eqOn_of_preconnected_of_eventuallyEq
-      ((result he).1.analyticOnNhd ot) ct.isPreconnected e0
-      ((result hc).2.trans (result he).2.symm)
-    simpa [e1] using eq (x := 1) (show (1 : ℂ) ∈ T by change y 1 ∈ UnitPolydisc n; rwa [e1])
+  let l := I.toFinset.toList
+  have axes (i) : i ∈ l ↔ i ∈ I := by simp [l]
+  have distinct : l.Nodup := Finset.nodup_toList _
+  have fill (c) (hc : c ∈ Ioo a 1) :
+      ∃ G : Space n → ℂ, DifferentiableOn ℂ G (innerProductBox I c) ∧
+        EqOn G f (innerProductBox I c ∩ p049_l09 I a b) :=
+    ⟨_,p049_l35 I a b ha hb hf hc l distinct axes⟩
+  choose G hG using fill
+  have unique (x : Space n) {c d} (hc : c ∈ Ioo a 1) (hd : d ∈ Ioo a 1)
+      (xc : x ∈ innerProductBox I c) (xd : x ∈ innerProductBox I d) :
+      G c hc x = G d hd x := by
+    have inside {y} (hy : y ∈ UnitPolydisc n) (fixed : ∀ i ∈ I, y i = x i)
+        {e} (xe : x ∈ innerProductBox I e) : y ∈ innerProductBox I e :=
+      ⟨hy,fun i hi => by rw [fixed i hi]; exact xe.2 i hi⟩
+    apply fiberAgreement I b hb.1 xc.1
+    · intro y hy fixed
+      exact ⟨(hG c hc).1.differentiableAt
+        ((innerProductBox_open I c).mem_nhds (inside hy fixed xc)),
+        (hG d hd).1.differentiableAt
+        ((innerProductBox_open I d).mem_nhds (inside hy fixed xd))⟩
+    · intro y hy fixed thin
+      have hit : y ∈ p049_l09 I a b := ⟨hy,Or.inr thin⟩
+      exact ((hG c hc).2 ⟨inside hy fixed xc,hit⟩).trans
+        ((hG d hd).2 ⟨inside hy fixed xd,hit⟩).symm
+  have cover (x : Space n) (hx : x ∈ UnitPolydisc n) :
+      ∃ c ∈ Ioo a 1, x ∈ innerProductBox I c := by
+    obtain ⟨c,low,high⟩ := exists_between (max_lt ha.2 (mem_ball_zero_iff.mp hx))
+    obtain ⟨ac,xc⟩ := max_lt_iff.mp low
+    exact ⟨c,⟨ac,high⟩,hx,fun i _ => (norm_le_pi_norm x i).trans_lt xc⟩
+  choose c bounds inside using cover
+  let F (x : Space n) := if h : x ∈ UnitPolydisc n then G (c x h) (bounds x h) x else 0
   refine ⟨fun _ hx => hx.1,F,?_,?_⟩
   · intro x hx
-    let c := d x hx
-    have hc := hd x hx
-    have cont (t) (ht : t ∈ closedBall (0 : ℂ) 1) :
-        ContinuousAt (fun p : Space n × ℂ => p.1 + c p.2) (x,t) :=
-      continuousAt_fst.add ((hc.2.2.1 t ht).self_of_nhds.continuousAt.comp continuousAt_snd)
-    have core : ∀ᶠ z in 𝓝 x, ∀ t ∈ closedBall (0 : ℂ) 1, z + c t ∈ UnitPolydisc n :=
-      (isCompact_closedBall _ _).eventually_forall_of_forall_eventually fun t ht =>
-        (cont t ht).preimage_mem_nhds (isOpen_ball.mem_nhds (hc.2.2.2.1 t ht))
-    have rim : ∀ᶠ z in 𝓝 x, ∀ t ∈ sphere (0 : ℂ) 1, ∀ i ∈ I, a < ‖(z + c t) i‖ := by
-      apply (isCompact_sphere _ _).eventually_forall_of_forall_eventually
-      intro t ht; apply eventually_all.mpr; intro i; by_cases hi : i ∈ I
-      · have cc := ((continuous_apply i).continuousAt.comp
-          (cont t (sphere_subset_closedBall ht))).norm
-        exact (cc.eventually (lt_mem_nhds (hc.2.2.2.2 t ht i hi))).mono fun _ h _ => h
-      · exact .of_forall fun _ h => (hi h).elim
+    have near := (innerProductBox_open I _).mem_nhds (inside x hx)
     apply DifferentiableAt.differentiableWithinAt
-    refine (average_diff o hf (fun t ht => hc.2.2.1 t (sphere_subset_closedBall ht))
-      (inH hc)).congr_of_eventuallyEq ?_
-    filter_upwards [core,rim,isOpen_ball.mem_nhds hx] with z hz hz' h
-    simp only [F,dif_pos h]
-    exact unique z h _ _ (hd z h) ⟨hc.1,hc.2.1,hc.2.2.1,hz,hz'⟩
+    refine ((hG _ (bounds x hx)).1.differentiableAt near).congr_of_eventuallyEq ?_
+    filter_upwards [near] with y hy
+    simp only [F,dif_pos hy.1]
+    exact unique y _ _ (inside y hy.1) hy
   · intro x hx
     simp only [F,dif_pos hx.1]
-    rcases hx.2 with r | r
-    · have h0 : fits I a x (fun _ => 0) := by
-        refine ⟨rfl,fun _ _ _ => rfl,fun t _ => .of_forall fun _ => differentiableAt_const _,
-          fun _ _ => by simpa using hx.1,fun _ _ => by simpa using r⟩
-      exact (unique x hx.1 _ _ (hd x hx.1) h0).trans
-        (average_eq o hf (fun _ _ => differentiableAt_const _) rfl (fun _ _ => by simpa using hx))
-    · have hc := hd x hx.1
-      apply average_eq o hf (fun t ht => (hc.2.2.1 t ht).self_of_nhds) hc.1
-      exact fun t ht => ⟨hc.2.2.2.1 t ht,Or.inr fun i hi => by
-        simpa [hc.2.1 i hi t] using r i hi⟩
+    exact (hG _ (bounds x hx.1)).2 ⟨inside x hx.1,hx⟩
 abbrev HartogsExtension := @theorem_2_1_4
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02

@@ -138,8 +138,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
 - `HartogsFigure` splits the coordinates by a set of indices. The outer
   arm imposes a lower bound on every selected modulus, the inner arm
   an upper bound on every remaining one. Both arms lie in the unit
-  polydisc. Contour averages require the rim to be in the open set;
-  they do not by themselves imply agreement with the integrand.
+  polydisc. `HartogsProductIntegral` takes any repetition-free list of
+  the selected indices in the iterated kernel of Chapter 1. The radius
+  bound in `innerProductBox` applies to those indices alone. Agreement
+  with the data follows first on the thin arm and then on each
+  transverse fibre by uniqueness. Taking all admissible radii covers
+  the entire unit polydisc.
 - `GeometricConvexity` uses ordinary real segments. Boundary curvature
   is a separate test on the kernel of the real differential. `DefiningFunction`
   is a regular local equation, not just a function vanishing on the set.

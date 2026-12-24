@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 268 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 201 source records
+[issue register](coverage/issues.json) tracks the 200 source records
 that remain open.
 
 ## Source inventory
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 336 | 18 | 23 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 337 | 18 | 22 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1730** | **103** | **201** |
+| **Total** | **371 of 371 exercise headings** | **1731** | **103** | **200** |
 
 ## Chapter00
 
@@ -101,6 +101,16 @@ ratios gives absolute convergence in the rotated box. Chapter 1 gives
 normal convergence on compact sets and agreement on a smaller box
 common to all functions. Theorem 2.6.3 (i) ⇒ (ii) now applies this
 continuation at the boundary point selected in Figure 2.17.
+
+The [Hartogs figure integral](Chapter02/Hartogs.lean) on pp. 49–50
+(`p049_l35`) runs once around each axial circle. The proof differentiates
+under each integral using Chapter 1, recovers the data on the thin arm
+by Cauchy's formula and uses uniqueness along transverse lines. For
+Theorem 2.1.4 the proof takes every radius a < c < 1. With two axial
+variables a point can have one modulus below a and another above c
+while lying outside the thin arm. One fixed box then leaves a gap.
+The integrals for different radii agree on their overlaps by the same
+uniqueness argument.
 
 The [counterexample to Exercise 2.1.16](Chapter02/CartanThullen.lean)
 (p. 53, `exercise_2_1_16_counterexample`) uses the open parameter
