@@ -221,6 +221,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.StructureSheaf
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.PuiseuxTheorem
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.SheetMultiplicity
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.TiltedLines
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Pivot
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.PatchAgreement
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.FlattenedLevi
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Curves

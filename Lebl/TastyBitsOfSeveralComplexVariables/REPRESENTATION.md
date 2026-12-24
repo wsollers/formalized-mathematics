@@ -806,6 +806,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   change of coordinates is inverted only near the origin. A
   separate compactness argument on the closed remainder of
   the bounded disc handles points far from the origin.
+- In part (b), the prepared cylinder contains all roots over
+  the fixed base point. Orders under the affine change prove
+  generic simplicity of the new prepared factors. The bound
+  from the argument principle holds on the original domain,
+  including when several of the other roots are multiple.
 - The structure sheaf is given directly by rings of sections,
   restrictions, identity and composition laws, and unique gluing
   on relative open covers. Its stalk uses the germ subring from
