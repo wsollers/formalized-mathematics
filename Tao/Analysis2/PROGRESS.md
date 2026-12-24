@@ -169,7 +169,11 @@ of a power gives the printed coefficient, including n = 0.
 The geometric integration step (`p068_l62`) now uses the local
 termwise integration result on [0,r]. The logarithmic primitive
 (`p068_l75`) and its endpoint calculation now use the local
-fundamental theorem on this interval.
+fundamental theorem on this interval. Example 3.6.3
+(`example_3_6_3`) equates the two evaluations by uniqueness.
+The 84 modules linked to source records through §3.6 are now
+independent of Analysis I. The helper module `UniformIntegration` still serves
+later applications written with the earlier integral representation.
 
 Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
 a corrected derivative formula for C¹ factors have both been checked.

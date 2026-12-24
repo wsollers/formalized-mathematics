@@ -1,58 +1,28 @@
-import Tao.Analysis2.Chapter03.UniformIntegration
 import Tao.Analysis2.Chapter03.IntegratedPowers
-import Tao.Analysis1.Chapter11.Fundamental
 import Tao.Analysis2.Chapter03.LogarithmPrimitive
-import Mathlib.Analysis.Calculus.Deriv.Pow
 
-/-! Example 3.6.3 (PDF 68–69). As in the example, the logarithmic derivative
-is used here before the development of the logarithm in §4.5. -/
+/-! Example 3.6.3 (PDF 68–69). Compare two evaluations of the integral
+of 1/(1−x) on [0,r], one from the uniform series and one from its primitive. -/
 
 namespace Tao.Analysis2.Chapter03
 
-noncomputable section
+open Filter Topology
 
-open Chapter01 Set Tao.Analysis1.Chapter07 Tao.Analysis1.Chapter10 Tao.Analysis1.Chapter11
+theorem ClosedIntervalArea.unique {a b L M : ℝ} {f : ℝ → ℝ}
+    (left : ClosedIntervalArea f a b L) (right : ClosedIntervalArea f a b M) : L = M := by
+  by_cases ordered : a ≤ b
+  · simp only [ClosedIntervalArea, if_pos ordered] at left right
+    exact left.lower.unique right.lower
+  · simp only [ClosedIntervalArea, if_neg ordered] at left right
+    exact left.trans right.symm
 
-variable {r : ℝ}
-
-private theorem powerIntegralOnSet (hr : 0 < r) (n : ℕ) :
-    RI (Icc 0 r) (fun x => x^n) (r^(n+1)/((n : ℝ)+1)) := by
-  let F (x : ℝ) := x^(n+1)/((n : ℝ)+1)
-  have h : Continuous (fun x : ℝ => x^n) := continuous_id.pow n
-  obtain ⟨A,hA⟩ := corollary_11_5_2 (h.continuousOn (s := Icc 0 r))
-  have hd : Antiderivative (Icc 0 r) (fun x => x^n) F := by
-    intro x hx
-    refine definition_10_1_1_iff.mpr ⟨hx,closedCluster hr hx,?_⟩
-    apply HasDerivAt.hasDerivWithinAt
-    apply ((hasDerivAt_pow (n+1) x).div_const ((n : ℝ)+1)).congr_deriv
-    simp
-    field_simp
-  have he := theorem_11_9_4 hr hA hd
-  simp [F] at he
-  rwa [← he]
-
-private theorem integratedPowersOnSet (hr : 0 < r) (hr' : r < 1) :
-    ∃ A, RI (Icc 0 r) (fun x => 1/(1-x)) A ∧
-      SumsTo (fun n => r^(n+1)/((n : ℝ)+1)) A := by
-  let t (n : ℕ) := r^((n-1)+1) / (((n-1 : ℕ) : ℝ)+1)
-  have h : ∀ n, 0 < n → RI (Icc 0 r) (powersFromZero n) (t n) := fun n _ => powerIntegralOnSet hr (n-1)
-  exact integrateSeriesOnSet (f := fun x => 1/(1-x)) h (geometricOnPositiveSegment hr hr')
-
-private theorem negativeLogOnSet (hr : 0 < r) (hr' : r < 1) :
-    Antiderivative (Icc 0 r) (fun x => 1/(1-x)) (fun x => -Real.log (1-x)) := by
-  intro x hx
-  refine definition_10_1_1_iff.mpr ⟨hx,closedCluster hr hx,?_⟩
-  exact ((p068_l75 hr hr').1 x hx).hasDerivWithinAt
-
-theorem example_3_6_3 (hr : 0 < r) (hr' : r < 1) :
-    SumsTo (fun n => r^(n+1)/((n : ℝ)+1)) (-Real.log (1-r)) := by
-  obtain ⟨A,hA,hs⟩ := integratedPowersOnSet hr hr'
-  have he := theorem_11_9_4 hr hA (negativeLogOnSet hr hr')
-  simp at he
-  rwa [← he]
+theorem example_3_6_3 {r : ℝ} (hr : 0 < r) (hr' : r < 1) :
+    Tendsto (fun N => ∑ n ∈ Finset.range N, r^(n+1) / ((n : ℝ)+1))
+      atTop (𝓝 (-Real.log (1-r))) := by
+  obtain ⟨A, area, series⟩ := p068_l62 hr hr'
+  have value : A = -Real.log (1-r) := area.unique (p068_l75 hr hr').2
+  rwa [← value]
 
 abbrev LogarithmByIntegratingPowers := @example_3_6_3
-
-end
 
 end Tao.Analysis2.Chapter03

@@ -669,6 +669,10 @@ derivative of −log(1−x) is therefore 1/(1−x), which is continuous
 throughout [0,r]. As in the source, this anticipates logarithmic
 differentiation in §4.5. The local fundamental theorem then gives
 the integral by subtracting −log 1 from −log(1−r).
+In Example 3.6.3, uniqueness of the least upper bound of areas
+of minorants identifies this value with the result of termwise
+integration. The numerical series is expressed as convergence of
+its partial sums starting with the degree-zero contribution r.
 
 ## §3.7 Uniform convergence and derivatives
 
