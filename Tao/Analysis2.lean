@@ -363,3 +363,9 @@ import Tao.Analysis2.Chapter08.ClippedRectangles
 import Tao.Analysis2.Chapter08.CoverSeries
 import Tao.Analysis2.Chapter08.OverhangingRectangle
 import Tao.Analysis2.Chapter08.SectionBound
+import Tao.Analysis2.Chapter08.AlmostEveryOperations
+import Tao.Analysis2.Chapter08.MatchingSections
+import Tao.Analysis2.Chapter08.IndicatorSections
+import Tao.Analysis2.Chapter08.IteratedOperations
+import Tao.Analysis2.Chapter08.SimpleSections
+import Tao.Analysis2.Chapter08.IncreasingSquares

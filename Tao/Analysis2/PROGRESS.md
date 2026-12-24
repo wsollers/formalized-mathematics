@@ -76,7 +76,8 @@
 | 8 | §8.4 and the previews on PDFs 158–159 and 197–198 | 13 | 0 | 0 |
 | 8 | §8.5 zero extension and complementary envelopes on PDFs 198–201 | 8 | 0 | 0 |
 | 8 | §8.5 inequality (8.2) and the covering argument on PDFs 200 and 202–203 | 13 | 0 | 2 |
-| **Total** | **1727 records** | **1706** | **0** | **21** |
+| 8 | §8.5 nonnegative Fubini and the reductions on PDFs 200–202 | 10 | 0 | 0 |
+| **Total** | **1737 records** | **1716** | **0** | **21** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
@@ -192,4 +193,6 @@ The complement argument and zero extension in §8.5 are checked.
 Equation (8.2) is proved by the covering argument. The full-area
 equalities on PDF 202 overcount overhanging boxes. Both the single
 box and the countable series have checked counterexamples and
-corrected formulas. The section and function reductions remain.
+corrected formulas. Fubini is checked for all nonnegative measurable
+functions with both coordinate orders. The signed case and
+Remark 8.5.2 remain.

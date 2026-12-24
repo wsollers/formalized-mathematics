@@ -1514,3 +1514,22 @@ outer integral. Each covered point contributes at least one to
 the summed indicator. This majorant yields (8.2) by using a cover
 within an arbitrary positive error allowance. Both coordinate
 orders are included.
+
+## Section 8.5. Nonnegative reductions
+
+For a measurable set in a square, the two estimates from (8.2)
+give matching upper and lower section integrals. Their nonnegative
+gap has integral zero. The inner criterion yields an integrable
+section for almost every outer variable. Extension by zero to the
+full line gives an integrable representative for the outer integral.
+
+The predicate `Iterates` retains measurability of the integrand,
+almost every section, and the inner integral as a function of the
+outer variable. Values on exceptional sections use the total
+nonnegative integral formula. Completeness and the null-change
+theorem ensure those values cannot affect the result.
+
+The reductions use finite sums over nonzero levels, increasing
+dyadic approximants with bounded support, and then the increasing
+restrictions to squares of radius k+1. Countable unions of null
+sets suffice to pass to both increasing limits.
