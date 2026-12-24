@@ -204,7 +204,10 @@ the derivative series and applies Theorem 3.7.1 to the partial
 sums. The cosine bound in the hint to Exercise 4.7.10(b)
 (`p106_l24`) follows by the mean value theorem and |sin z| ≤ 1.
 The adjacent grid points in `p106_l28` come from taking the
-integer part of 32ᵐx directly.
+integer part of 32ᵐx directly. Exercise 4.7.10(c)
+(`exercise_4_7_10_c`) now bounds the two increments using
+the difference quotient limit. The estimate from part (b)
+rules out differentiability at every real point.
 Exercise 4.7.10(d) still uses the earlier derivative representation.
 
 Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and

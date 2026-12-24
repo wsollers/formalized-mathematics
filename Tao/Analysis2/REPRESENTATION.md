@@ -753,8 +753,13 @@ differences above level m vanish by periodicity. The finite geometric
 estimate for levels below m and the jump at m give the lower bound
 for the full series. Taking j = ⌊32ᵐx⌋ brackets x between grid points
 j and j + 1. The grid may extend to negative indices, so j is an
-integer. A hypothetical slope at any point would bound
-both increments to its two grid neighbors, contrary to that estimate.
+integer. In part (c), if the derivative at x were L, all sufficiently
+nearby difference quotients would be within 1 of L. Each increment
+from x is then at most (1 + |L|) times the distance in absolute
+value, including the zero increment when x is a grid point.
+Adding these bounds across the two neighbors gives at most
+(1 + |L|)32⁻ᵐ. Part (b) gives at least 4⁻ᵐ, which is impossible
+as soon as 8ᵐ exceeds 1 + |L|.
 The derivative norm series fails absolute convergence on every
 nondegenerate segment, explaining why Corollary 3.7.3 does not apply.
 
