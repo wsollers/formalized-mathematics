@@ -738,6 +738,13 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   The theorem supplies local holomorphic orderings in addition
   to the topological covering map. The exceptional set is the
   zero set of a holomorphic function that is not identically zero.
+- For the continuation on pp. 195–196, a point of the left
+  half-plane is the logarithm of a punctured-disc coordinate
+  together with its choice of argument. Consecutive sectors in
+  Figure 6.9 correspond to a translation by a full imaginary
+  period. The finite fiber may be labeled at any logarithm.
+  Local holomorphic graphs, bounded height and uniqueness of the
+  limiting height at zero are the geometric inputs.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**

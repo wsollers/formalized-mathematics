@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 268 modules and the book aggregate is
+The build target for all 269 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 199 source records
+[issue register](coverage/issues.json) tracks the 198 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 240 | 15 | 35 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 241 | 15 | 34 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1732** | **103** | **199** |
+| **Total** | **371 of 371 exercise headings** | **1733** | **103** | **198** |
 
 ## Chapter00
 
@@ -1154,10 +1154,17 @@ given by primality therefore accounts for every sheet. The
 projection is a covering off the discriminant and is proper on
 the entire restricted variety.
 
+The continuation argument of Theorem 6.7.6 (pp. 195–196,
+`p195_l31`) now constructs the permutation of a finite covering
+and the common power substitution. A translated logarithm on each
+successive sector tracks the sheet. The resulting branches are
+bounded and extend at zero, where the central fiber determines
+the value.
+
 Open work includes the general analytic Nullstellensatz,
-singular-locus analyticity and dimension bounds,
-local parametrization, Puiseux branches and extension of singular germs.
-The relative topology and principal-ideal cases do not supply these results.
+singular-locus analyticity and dimension bounds, parametrization
+in higher codimension, the construction of the finite covering
+for a general curve germ, and extension of singular germs.
 
 ## AppendixA
 
