@@ -782,3 +782,23 @@ negative square on a compact subinterval. Apply the normalized Abel
 limit at the squared variable, then use finite alternating bounds for
 the two strict estimates. Only the separate check of the printed decimal
 uses numerical bounds on Lean’s π.
+
+## Chapter 5 opening and §5.1 Periodic functions
+
+The introductory square root obstruction concerns expansion at zero.
+On the right the square of any extension equals the identity. A
+derivative of the extension would make the derivative of its square
+zero there. For the historical remark, the unrestricted pointwise
+reading fails by the Baire argument for the indicator of the irrationals.
+
+Periods are strictly positive as in Definition 5.1.1. Translate by
+natural multiples by induction, then translate backward by substitution.
+For the nonintegral frequency question recover the angle from its sine
+and cosine. A quarter turn deals with the sine wave.
+
+The floor is the supremum in Exercise 5.1.1. The fractional part
+provides the periodic extension from any half-open unit interval.
+On PDF 109 both endpoint values of the closed interval coincide
+for a periodic function. Gluing two restrictions proves continuity
+there. A periodic fractional part has the one-sided jump described
+in the text when the initial interval is half-open.

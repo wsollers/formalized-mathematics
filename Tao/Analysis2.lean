@@ -118,3 +118,8 @@ import Tao.Analysis2.Chapter04.Tangent
 import Tao.Analysis2.Chapter04.Arctangent
 import Tao.Analysis2.Chapter04.ArctangentSeries
 import Tao.Analysis2.Chapter04.PiSeries
+import Tao.Analysis2.Chapter05.FourierIntroduction
+import Tao.Analysis2.Chapter05.PeriodicFunctions
+import Tao.Analysis2.Chapter05.IntegralFrequencies
+import Tao.Analysis2.Chapter05.PeriodicExtension
+import Tao.Analysis2.Chapter05.PeriodicContinuity

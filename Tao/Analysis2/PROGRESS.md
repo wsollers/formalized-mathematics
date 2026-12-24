@@ -37,13 +37,14 @@
 | 4 | §4.6, complex-valued functions, series and Exercise 4.6.12, PDF 100–101 | 17 | 0 | 0 |
 | 4 | §4.7 through Theorem 4.7.5 and Exercises 4.7.1–3, PDF 102–104, plus PDF 101 line 3 | 41 | 0 | 0 |
 | 4 | §4.7 Exercises 4.7.4–9 on PDF 104–105, completing Chapter 4 | 18 | 0 | 0 |
-| **Total** | **884 records** | **876** | **0** | **8** |
+| 5 | Chapter 5 opening and §5.1 through the continuity examples, Exercise 5.1.1 on PDF 107–109 | 26 | 0 | 1 |
+| **Total** | **911 records** | **902** | **0** | **9** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
 The [issue ledger](coverage/issues.json) describes source defects and exclusions in the
 reviewed material. All 44 exercises of Chapter 1 are included. Chapter 2
-includes all 51 exercises, including the optional section. Eight literal
+includes all 51 exercises, including the optional section. Nine literal
 readings remain open. The two global claims in Corollary 2.2.3(a)
 have checked counterexamples and pointwise corrections. In §2.5 the
 empty and singleton spaces show where nonemptiness and nontriviality
@@ -71,5 +72,11 @@ Both facts are proved.
 All twelve exercises of §4.6 are proved. All ten exercises of §4.7 are proved.
 Euler’s formula resolves the noninjectivity remark on PDF 101.
 
-All 43 exercises of Chapter 4 are covered. Next is Chapter 5 on PDF 107.
-Only the page map has been recorded for Chapters 5–8.
+All 43 exercises of Chapter 4 are covered.
+
+Chapter 5 begins with periodic functions and Exercise 5.1.1.
+The historical pointwise claim is tested on a periodic indicator.
+On PDF 109 the closed-interval warning is refuted by gluing two
+periods. The corrected half-open warning has a checked counterexample.
+Next is Lemma 5.1.5 on PDF 109. Only the page map
+has been recorded for Chapters 6–8.
