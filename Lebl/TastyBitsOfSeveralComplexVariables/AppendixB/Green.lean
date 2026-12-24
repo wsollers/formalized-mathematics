@@ -110,4 +110,22 @@ theorem theorem_B_2 (opened : IsOpen U) (bounded : Bornology.IsBounded U)
 
 abbrev PlaneGreenFormula := @theorem_B_2
 
+-- Holomorphy makes the barred derivative zero in U. This supplies
+-- the bound used by the cutoff argument even if f' grows at the boundary.
+theorem theorem_B_3 (opened : IsOpen U) (bounded : Bornology.IsBounded U)
+    (boundary : PositiveBoundary U Γ) (holomorphic : DiffContOnCl ℂ f U) :
+    (Contour.ofCycle Γ).J f = 0 := by
+  have regular : ContDiffOn ℝ 1 f U :=
+    (holomorphic.differentiableOn.contDiffOn (n := 1) opened).restrict_scalars ℝ
+  have vanishing : EqOn (Dbar f) 0 U := fun w hw =>
+    bar_zero (holomorphic.differentiableOn.differentiableAt (opened.mem_nhds hw))
+  have bound (w) (hw : w ∈ U) : ‖Dbar f w‖ ≤ 0 := by simp [vanishing hw]
+  have finite : IntegrableOn (Dbar f) U :=
+    (integrableOn_zero (s := U)).congr_fun vanishing.symm opened.measurableSet
+  rw [Pompeiu.boundaryGreen opened bounded boundary holomorphic.continuousOn regular bound finite,
+    setIntegral_congr_fun opened.measurableSet vanishing]
+  simp
+
+abbrev CauchyOnPositiveBoundary := @theorem_B_3
+
 end Lebl.TastyBitsOfSeveralComplexVariables.AppendixB

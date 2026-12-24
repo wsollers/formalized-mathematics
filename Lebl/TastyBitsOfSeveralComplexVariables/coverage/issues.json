@@ -94,7 +94,6 @@
     {"id":"p205_l53_interior","pdf":[205,205],"lines":[52,54],"issue":"Integrality and constancy do not determine the magnitude on the bounded side. A local crossing argument for a regular Jordan path is missing."},
     {"id":"p205_l55","pdf":[205,205],"lines":[55,58],"issue":"The local arc and inward normal conditions have not been converted into a finite oriented cycle with index one in the open set and zero outside its closure."},
     {"id":"p205_l59","pdf":[205,206],"lines":[59,4],"issue":"No inside approximation with the boundary integrals converging for continuous trace data has been constructed."},
-    {"id":"theorem_B_3","pdf":[206,206],"lines":[44,48],"issue":"The disc case and the equivalence for a supplied boundary cycle do not give the vanishing integral on every positive boundary with just interior holomorphy and continuity on the closure."},
     {"id":"p207_l33","pdf":[207,207],"lines":[32,34],"issue":"The available contraction characterization quantifies over all continuous loops. Reduction from testing only simple closed curves in a plane domain is not proved."},
     {"id":"proposition_B_18","pdf":[209,209],"lines":[22,27],"issue":"Nonzero constants meet the printed assumption but cannot have an invertible power coordinate. The corrected result requires nonconstancy."},
     {"id":"p210_l26_literal","pdf":[210,210],"lines":[23,26],"issue":"Boundedness after clearing a power does not uniquely specify the order. At the reciprocal germ both exponents one and two work. The corrected order requires a nonzero extended value."},
