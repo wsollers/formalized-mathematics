@@ -801,6 +801,15 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   where the line and the isolated origin have different local
   dimensions. In higher codimension the proof supplies the missing
   reduction to the plane instead of assuming local parametrization.
+- For Theorem 6.6.5 there are two shrinkings. Each preparation
+  uses its own cylinder, repairing the simultaneous face claim
+  on p. 191. The joint discriminant in the intercept and tilt
+  then gives a common neighborhood for all sufficiently small
+  tilts. The finite spanning family permits a final intersection
+  across directions. A regular chart supplies a transverse
+  direction, and division proves the corresponding root simple.
+  Exercise 6.6.7(b) separates the other intersections. The empty
+  singular locus is covered separately.
 - In Example 6.6.4 the prepared cylinder contains every
   root of each fiber polynomial. The discriminant inverse
   image can be empty. Only the nonempty case is assigned a

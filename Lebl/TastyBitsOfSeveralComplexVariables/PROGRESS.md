@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 281 modules and the book aggregate is
+The build target for all 284 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 175 source records
+[issue register](coverage/issues.json) tracks the 174 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 154 | 5 | 22 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 173 | 3 | 47 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 252 | 15 | 25 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 253 | 15 | 24 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 133 | 3 | 17 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1758** | **103** | **175** |
+| **Total** | **371 of 371 exercise headings** | **1759** | **103** | **174** |
 
 ## Chapter00
 
@@ -1340,7 +1340,15 @@ codimension two. A sheet over a regular base patch of maximal
 geometric count gives the lower dimension bound. Exercise 6.6.4
 rules out a patch of full hypersurface dimension.
 
-Open work includes singular-locus analyticity and dimension bounds, parametrization
+Theorem 6.6.5 (`theorem_6_6_5`, pp. 191–192) uses discriminants
+in a finite spanning family of preparation directions. Each direction
+has a separate cylinder as required by the four-line example.
+The discriminant is holomorphic jointly in intercept and tilt.
+On a common smaller neighborhood, every regular point admits a
+nonvanishing discriminant and all singular points annihilate all
+of them. Exercise 6.6.4 bounds the dimension of the singular locus.
+
+Open work includes the general singular-locus theorem, parametrization
 in higher codimension, and extension of singular germs.
 
 ## AppendixA

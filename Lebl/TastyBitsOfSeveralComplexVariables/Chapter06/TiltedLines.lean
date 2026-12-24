@@ -67,19 +67,14 @@ lemma reduced_tilt {B : Set (Space n)} (poly : WeierstrassPolynomial U k P)
   simpa [Function.comp,straighten,untilt,inv_smul_smul₀ nz] using h
 
 
-/-- A reduced germ has as many distinct roots on generic fibers
-as its vertical order. Compare the reduced sheet product with the
-original equation in both directions. -/
-lemma generic (hol : ∀ᶠ z in 𝓝 0, DifferentiableAt ℂ F z)
-    (vertical : ∀ w, F (0,w) = w ^ k) (red : Reduced F) :
-    ∃ s r : ℝ, ∃ B : Set (Space n), ∃ Q : Space n → ℂ[X],
+/-- Reduce a prepared equation by taking each connected sheet
+factor once. The new degree may be smaller. -/
+lemma sheetModel (hol : ∀ᶠ z in 𝓝 0, DifferentiableAt ℂ F z)
+    (order : analyticOrderAt (fun w => F (0,w)) 0 = k) :
+    ∃ l : ℕ, ∃ s r : ℝ, ∃ B : Set (Space n), ∃ Q : Space n → ℂ[X],
       0 < s ∧ 0 < r ∧ IsOpen B ∧ ball 0 s ⊆ closure B ∧
-      WeierstrassPolynomial (ball 0 s) k Q ∧ (∀ x ∈ B, (Q x).roots.Nodup) ∧
+      WeierstrassPolynomial (ball 0 s) l Q ∧ (∀ x ∈ B, (Q x).roots.Nodup) ∧
       ∀ z ∈ ball (0:Space n) s ×ˢ ball (0:ℂ) r, (Q z.1).eval z.2 = 0 ↔ F z = 0 := by
-  have order : analyticOrderAt (fun w => F (0,w)) 0 = k := by
-    rw [funext vertical]
-    change analyticOrderAt ((id : ℂ → ℂ) ^ k) 0 = _
-    rw [analyticOrderAt_pow analyticAt_id,analyticOrderAt_id,nsmul_eq_mul,mul_one]
   obtain ⟨s,r,P,v,sp,rp,poly,confined,_,e⟩ := theorem_6_2_3 hol order
   let U := ball (0:Space n) s
   let D := ball (0:ℂ) r
@@ -109,6 +104,27 @@ lemma generic (hol : ∀ᶠ z in 𝓝 0, DifferentiableAt ℂ F z)
       (P (base y)).eval (y 0) = 0 from and_iff_right h)
     rw [(e z hz).2,mul_eq_zero,or_iff_right (e z hz).1]
     simpa [g,y] using c
+  exact ⟨l,s,r,_,Q,sp,rp,op,dense,dist,simple,eq⟩
+
+/-- A reduced germ has as many distinct roots on generic fibers
+as its vertical order. Compare the reduced sheet product with the
+original equation in both directions. -/
+lemma generic (hol : ∀ᶠ z in 𝓝 0, DifferentiableAt ℂ F z)
+    (vertical : ∀ w, F (0,w) = w ^ k) (red : Reduced F) :
+    ∃ s r : ℝ, ∃ B : Set (Space n), ∃ Q : Space n → ℂ[X],
+      0 < s ∧ 0 < r ∧ IsOpen B ∧ ball 0 s ⊆ closure B ∧
+      WeierstrassPolynomial (ball 0 s) k Q ∧ (∀ x ∈ B, (Q x).roots.Nodup) ∧
+      ∀ z ∈ ball (0:Space n) s ×ˢ ball (0:ℂ) r, (Q z.1).eval z.2 = 0 ↔ F z = 0 := by
+  have order : analyticOrderAt (fun w => F (0,w)) 0 = k := by
+    rw [funext vertical]
+    change analyticOrderAt ((id : ℂ → ℂ) ^ k) 0 = _
+    rw [analyticOrderAt_pow analyticAt_id,analyticOrderAt_id,nsmul_eq_mul,mul_one]
+  obtain ⟨l,s,r,B,Q,sp,rp,op,dense,dist,simple,eq⟩ := sheetModel hol order
+  let U := ball (0:Space n) s
+  let D := ball (0:ℂ) r
+  have u : Chapter00.Domain U := ⟨isOpen_ball,isConnected_ball sp⟩
+  have d : Chapter00.Domain D := ⟨isOpen_ball,isConnected_ball rp⟩
+  let g := fun z : Space n × ℂ => (Q z.1).eval z.2
   have near := (u.1.prod d.1).eventually_mem
     (show (0:Space n × ℂ) ∈ U ×ˢ D from ⟨mem_ball_self sp,mem_ball_self rp⟩)
   have dg : ∀ᶠ z in 𝓝 0, DifferentiableAt ℂ g z :=
