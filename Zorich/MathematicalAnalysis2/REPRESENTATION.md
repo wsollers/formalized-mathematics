@@ -625,3 +625,32 @@ choose a disjoint open ball and shrink its radius by at least half,
 also bounding it by 1/(n+1). The closed ball then avoids the nth
 piece of the proposed cover. The common point from Problem 1(a)
 belongs to none of the pieces.
+
+In §9.5.3 Problem 2(b) smoothness on [a,b] uses derivatives
+within the interval, including one-sided derivatives at its
+endpoints. The supplied proof writes Jₖ for the kth derivative.
+Call a point regular if some neighborhood has a common index
+from which all derivatives vanish. These points form a relatively
+open set.
+
+On a convex neighborhood with a common cutoff, if all orders
+above k vanish at its center, repeated use of the mean value
+theorem gives constancy of Jₖ and vanishing of all higher orders
+throughout the neighborhood. Now take a connected interval on
+which all exceptional points have cutoff n, and where the tail
+from n vanishes at some point. A last nonzero derivative Jₖ with
+k ≥ n would give a nonempty relatively closed set where it takes
+that same nonzero value and all higher derivatives vanish. This
+set consists of regular points, so the preceding argument makes
+it relatively open as well. It misses the given point, contrary
+to connectedness. Descending from each individual cutoff gives
+the common cutoff n throughout the interval.
+
+The exceptional set is closed. If nonempty, part (a) applied
+there to the closed sets defined by successive cutoffs supplies
+a relative ball with a common cutoff. The propagation argument
+extends it to the surrounding interval, a contradiction. With
+every point regular, repeat the argument using the cutoff at a
+single point of [a,b]. The Taylor remainder estimate with zero
+bound gives an explicit polynomial centered at a. Empty and
+singleton intervals admit a constant polynomial directly.
