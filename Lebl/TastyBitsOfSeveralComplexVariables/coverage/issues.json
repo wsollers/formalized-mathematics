@@ -45,7 +45,6 @@
     {"id":"exercise_4_5_11","pdf":[150,150],"lines":[36,38],"issue":"When k exceeds n the two hypotheses are vacuous. The counterexample uses punctured two-space and k = 3. See exercise_4_5_11_corrected for every k ≤ n."},
     {"id":"remark_4_5_8_ii","pdf":[151,151],"lines":[10,11],"issue":"The smooth Levi–Hartogs equivalence and the general Levi problem remain open in Chapter 2."},
     {"id":"remark_4_5_8_iii_v","pdf":[151,151],"lines":[12,15],"issue":"The three Hartogs tests are related in Chapter 2, but their general implication to holomorphic convexity is missing."},
-    {"id":"remark_4_5_8_ix","pdf":[151,151],"lines":[18,18],"issue":"This needs vanishing or an independent analytic extension argument. The reverse implication is Theorem 4.5.7."},
     {"id":"p152_l34","pdf":[152,152],"lines":[32,34],"issue":"An arbitrary additive transition has not been represented by differences of local meromorphic functions."},
     {"id":"p153_l03","pdf":[153,153],"lines":[3,4],"issue":"Needs first vanishing on arbitrary plane domains or independent Mittag-Leffler gluing."},
     {"id":"p153_l04","pdf":[153,153],"lines":[4,5],"issue":"Missing the general analytic first-vanishing theorem; the conditional implication is proved."},

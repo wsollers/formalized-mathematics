@@ -128,4 +128,31 @@ abbrev AffineExtensionOnDomainsOfHolomorphy := @p146_l16
 abbrev remark_4_5_8_viii := @theorem_4_4_2
 abbrev IntermediateDolbeaultCriterion := @remark_4_5_8_viii
 
+/-- Remark 4.5.8(ix), p. 151. The nonzero direction identifies a
+one-coordinate chart with the parametrized line. For the converse
+use Lebl's pole at a point of contact from Theorem 4.5.7. -/
+theorem remark_4_5_8_ix (domain : Chapter00.p006_l08 U) :
+    definition_2_1_1 U ↔ p150_l24 U := by
+  refine ⟨?_,theorem_4_5_7 domain⟩
+  intro holomorphy a v nonzero f hol
+  let axis : Space 1 →ₗ[ℂ] Space n := (LinearMap.proj 0).smulRight v
+  have injective : Function.Injective axis := by
+    intro x y same
+    have difference : (x 0 - y 0) • v = 0 := by
+      rw [sub_smul]
+      exact sub_eq_zero.mpr same
+    have equal := sub_eq_zero.mp ((smul_eq_zero.mp difference).resolve_right nonzero)
+    funext i
+    fin_cases i
+    exact equal
+  obtain ⟨projection,left⟩ := axis.exists_leftInverse_of_injective
+    (LinearMap.ker_eq_bot.mpr injective)
+  let chart : AffineChart 1 n := ⟨a,axis.toContinuousLinearMap,projection.toContinuousLinearMap,
+    fun z => DFunLike.congr_fun left z⟩
+  have intrinsic : p146_l07 chart U (fun z => f (z 0)) :=
+    hol.comp (f := fun z : Space 1 => z 0) (by fun_prop) (fun _ hz => hz)
+  obtain ⟨F,dF,agree⟩ := p146_l16 holomorphy chart _ intrinsic
+  exact ⟨F,dF,fun t ht => agree (show (fun _ => t) ∈ place chart ⁻¹' U from ht)⟩
+abbrev DomainOfHolomorphyIffLineExtension := @remark_4_5_8_ix
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter04
