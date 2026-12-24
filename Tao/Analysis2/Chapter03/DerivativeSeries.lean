@@ -60,7 +60,7 @@ theorem corollary_3_7_3 (hd : ∀ n, 0 < n → Antiderivative (Icc a b) (D n) (F
       (exercise_3_5_1_continuous (distLaws _) N fun n hn _ => hc' n hn))
   obtain ⟨L,hL⟩ := hl
   have hl' : ConvergesIn RealDistance 1 (fun n => FunctionSum F n x₀) L := convergenceBridge.mpr hL
-  obtain ⟨hφ,hφ'⟩ := theorem_3_7_1 (fun N _ => finiteDerivativeSums hd N) hD ht hx₀ hl'
+  obtain ⟨hφ,hφ'⟩ := uniformDerivativesOnSet (fun N _ => finiteDerivativeSums hd N) hD ht hx₀ hl'
   exact ⟨_,G,hφ,ht,hφ'⟩
 
 abbrev DifferentiateUniformSeries := @corollary_3_7_3

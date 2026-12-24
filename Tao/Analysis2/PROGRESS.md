@@ -185,6 +185,12 @@ orders of the base point and the argument, including equality.
 The candidate limit (`p070_l42`) uses two local lower integrals.
 Theorem 3.6.1 proves these are Riemann integrals, and substituting
 the base point recovers the prescribed value.
+Theorem 3.7.1 (`theorem_3_7_1`) now identifies every increment of
+that candidate by uniqueness of limits. Comparing the integral
+with constant integrands gives the derivative, and comparing it
+with the approximants gives uniform convergence. The three
+subsequent uses of the former derivative representation remain
+in the general-set development.
 
 Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
 a corrected derivative formula for C¹ factors have both been checked.

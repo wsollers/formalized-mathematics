@@ -79,7 +79,7 @@ theorem closedPowerSeriesDerivative (hr : 0 < r) (hR : ENNReal.ofReal r < Radius
     fun_prop
   have hl : ConvergesIn RealDistance 1 (fun n => powerPartial a c (n+1) a) (c 0) :=
     convergenceBridge.mpr ((p079_l25 a c).1.comp (tendsto_add_atTop_nat 1))
-  obtain ⟨hu,hu'⟩ := theorem_3_7_1 hd hc (g := PowerSeriesSum a (derivativeCoefficients c))
+  obtain ⟨hu,hu'⟩ := uniformDerivativesOnSet hd hc (g := PowerSeriesSum a (derivativeCoefficients c))
     ht (show a ∈ Icc (a-r) (a+r) by constructor <;> linarith) hl
   intro x hx
   apply remark_10_1_4 (hu' x hx)

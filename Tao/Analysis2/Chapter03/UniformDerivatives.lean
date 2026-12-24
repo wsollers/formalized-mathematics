@@ -1,5 +1,5 @@
 import Tao.Analysis2.Chapter03.UniformIntegration
-import Tao.Analysis2.Chapter03.AnchoredPrimitive
+import Tao.Analysis2.Chapter03.UniformDerivativeLimit
 import Tao.Analysis1.Chapter11.Fundamental
 import Tao.Analysis1.Chapter10.Rules
 
@@ -59,7 +59,7 @@ theorem incrementDifference {f u d v : ℝ → ℝ} {δ x : ℝ}
     p314_l17 hi hx₀ hx (c := 0) (ε := δ)
       (fun z hz => by simpa using hb z (ordConnected_Icc.uIcc_subset hx₀ hx hz))
 
-theorem theorem_3_7_1 (hd : ∀ n, 0 < n → Antiderivative (Icc a b) (D n) (F n))
+theorem uniformDerivativesOnSet (hd : ∀ n, 0 < n → Antiderivative (Icc a b) (D n) (F n))
     (hc : ∀ n, 0 < n → ContinuousOn (D n) (Icc a b)) (ht : UniformOnSet (Icc a b) D g)
     (hx₀ : x₀ ∈ Icc a b) (hl : ConvergesIn RealDistance 1 (fun n => F n x₀) L) :
     UniformOnSet (Icc a b) F (baseAdjustedOnSet a x₀ L g) ∧
@@ -80,10 +80,6 @@ theorem theorem_3_7_1 (hd : ∀ n, 0 < n → Antiderivative (Icc a b) (D n) (F n
   change |F n x - baseAdjustedOnSet a x₀ L g x| < ε
   exact abs_lt.mpr ⟨by linarith [(abs_le.mp h₂).1,(abs_le.mp h₃).1],
     by linarith [(abs_le.mp h₂).2,(abs_le.mp h₃).2]⟩
-
-abbrev UniformDerivativeLimit := @theorem_3_7_1
-abbrev exercise_3_7_1 := @theorem_3_7_1
-abbrev VerifyUniformDerivativeLimit := @exercise_3_7_1
 
 end
 
