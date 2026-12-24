@@ -40,16 +40,13 @@ abbrev UniformEquivalenceOfSpacesImpliesHomeomorphism := @p256_l37
 
 theorem p257_l04_topological {T : Type*} {d e : MetricSpace T}
     (same : TopologicallyEquivalent d e) : @HomeomorphicSpaces T T d e :=
-  ⟨{ toEquiv := Equiv.refl T
-     continuous_toFun := (corollary_13_1_3_iv.mp same).1
-     continuous_invFun := (corollary_13_1_3_iv.mp same).2 }⟩
+  ⟨@Homeomorph.mk T T (underlyingTopology d) (underlyingTopology e) (Equiv.refl T)
+    (corollary_13_1_3_iv.mp same).1 (corollary_13_1_3_iv.mp same).2⟩
 abbrev CompatibleMetricsGiveHomeomorphicSpacesViaIdentity := @p257_l04_topological
 
 theorem p257_l04_uniform {T : Type*} {d e : MetricSpace T}
     (same : UniformlyEquivalent d e) : @UniformlyEquivalentSpaces T T d e :=
-  ⟨{ toEquiv := Equiv.refl T
-     uniformContinuous_toFun := same.1
-     uniformContinuous_invFun := same.2 }⟩
+  ⟨@UniformEquiv.mk T T d.toUniformSpace e.toUniformSpace (Equiv.refl T) same.1 same.2⟩
 abbrev UniformMetricEquivalenceGivesAUniformIdentityPairing := @p257_l04_uniform
 
 theorem p257_l04_lipschitz {T : Type*} {d e : MetricSpace T}
@@ -69,8 +66,10 @@ theorem theorem_13_6_2_i_dense (h : X ≃ₜ Y) (S : Set X) : Dense (h '' S) ↔
   rw [dense_iff_closure_eq, dense_iff_closure_eq, ← h.image_closure]
   constructor
   · intro full
-    exact eq_univ_of_forall fun x => (mem_image_iff_of_injective h.injective).mp
-      (show h x ∈ h '' closure S by rw [full]; trivial)
+    apply eq_univ_of_forall
+    intro x
+    obtain ⟨y, inClosure, sameImage⟩ : h x ∈ h '' closure S := by rw [full]; trivial
+    exact h.injective sameImage ▸ inClosure
   intro full
   rw [full, image_univ, h.surjective.range_eq]
 abbrev HomeomorphismsIdentifyDenseSubsets := @theorem_13_6_2_i_dense
