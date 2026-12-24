@@ -131,3 +131,7 @@ import Tao.Analysis2.Chapter05.ComplexIntegralExamples
 import Tao.Analysis2.Chapter05.PeriodicInnerProduct
 import Tao.Analysis2.Chapter05.PeriodicNorm
 import Tao.Analysis2.Chapter05.PeriodicNormLaws
+import Tao.Analysis2.Chapter05.PeriodicTents
+import Tao.Analysis2.Chapter05.TentProfiles
+import Tao.Analysis2.Chapter05.NormComparison
+import Tao.Analysis2.Chapter05.MeanSquareMetric

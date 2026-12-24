@@ -842,3 +842,18 @@ orthogonal to the second function. Simplifying its self inner product
 gives the required bound once the zero case has been separated.
 Expanding the square of a sum now gives the triangle inequality and,
 when the inner product vanishes, the Pythagorean identity.
+
+## §5.2 Prescribing norms and comparing metrics
+
+For the converse in Exercise 5.2.3 a triangular function of radius
+r has integral r and peak one. Integrate the four affine pieces and
+use the matching endpoints to extend periodically. Apply the square
+root after an affine change of scale. For requested norms A and B use
+r = A²/(2B²), giving positive offset and, when A < B, positive
+slope. For A = B the constant profile works.
+
+The two metrics have exactly the same carrier. For the second
+metric use the root mean square of the difference. The integral of
+the squared modulus plays the role of the sum of coordinate squares
+in Euclidean distance. The norm comparison immediately gives
+Exercise 5.2.6(a).
