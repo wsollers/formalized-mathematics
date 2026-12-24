@@ -729,6 +729,38 @@ theorem exercise_2_3_23 [FiniteDimensional ℂ X] (flat : p077_l44 M)
 
 abbrev NonisolatedFlatLines := @exercise_2_3_23
 
+-- Exercise 2.3.24, with the nonemptiness and dimension hypotheses
+-- needed by the farthest-point argument. Flatness itself supplies
+-- smooth local defining functions on the frontier.
+theorem exercise_2_3_24_higher [FiniteDimensional ℂ X] {U : Set X}
+    (dimension : 2 ≤ Module.finrank ℂ X) (nonempty : U.Nonempty)
+    (flat : p077_l44 (frontier U)) : ¬ Bornology.IsBounded U := by
+  intro bounded
+  haveI : Nontrivial X := Module.nontrivial_of_finrank_pos (zero_lt_two.trans_le dimension)
+  have proper : U ≠ univ := fun h => NormedSpace.unbounded_univ ℂ X (h ▸ bounded)
+  have compact : IsCompact (frontier U) :=
+    bounded.isCompact_closure.of_isClosed_subset isClosed_frontier frontier_subset_closure
+  obtain ⟨p,hp,farthest⟩ := compact.exists_isMaxOn
+    (nonempty_frontier_iff.mpr ⟨nonempty,proper⟩) continuous_norm.continuousOn
+  -- The kernel of the radial functional contains a complex line.
+  let radial := (innerSL ℂ p).toLinearMap
+  have kernel : LinearMap.ker radial ≠ ⊥ :=
+    LinearMap.ker_ne_bot_of_finrank_lt (by rw [Module.finrank_self]; exact dimension)
+  obtain ⟨v,orthogonal,hv⟩ := Submodule.exists_mem_ne_zero_of_ne_bot kernel
+  change inner ℂ p v = 0 at orthogonal
+  apply exercise_2_3_23 flat hp hv
+  filter_upwards [self_mem_nhdsWithin] with x hx
+  rintro ⟨⟨z,rfl⟩,boundary⟩
+  have ne : z • v ≠ 0 := fun h => hx (by simp [line,h])
+  have distance : ‖p + z • v‖^2 = ‖p‖^2 + ‖z • v‖^2 := by
+    simpa only [sq] using norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero p (z • v)
+      (𝕜 := ℂ) (by rw [inner_smul_right,orthogonal,mul_zero])
+  have bound : ‖p + z • v‖ ≤ ‖p‖ := farthest boundary
+  exact (lt_add_of_pos_right (‖p‖^2) (sq_pos_of_pos (norm_pos_iff.mpr ne))).not_ge
+    (distance ▸ pow_le_pow_left₀ (norm_nonneg _) bound 2)
+
+abbrev UnboundedFlatBoundary := @exercise_2_3_24_higher
+
 end FlatLines
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
