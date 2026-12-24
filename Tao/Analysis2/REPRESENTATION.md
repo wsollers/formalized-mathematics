@@ -1289,3 +1289,23 @@ sum of active second-box costs. On the first set this sum is at least
 the second set’s outer measure. The measurable superlevel set therefore
 contains the first set. Integrating the sum and using the box volumes
 proves the reverse inequality without assuming either set measurable.
+
+## Section 7.5. Measurable functions
+
+Ambient functions are tested only on Ω. Definition 7.5.1 forces Ω
+to be measurable by the preimage of the whole space. For extended
+real functions Definition 7.5.9 only tests rays, so Ω's measurability
+is supplied separately when used. The ray and limit lemmas work
+even without it. The one-dimensional box test is transported along
+the single-coordinate map. Lemma 7.5.10 uses a rational strictly
+between the threshold and the infimum. This avoids treating a mere
+pointwise strict inequality as a uniform strict bound. Tail limits
+use the reindexing of positive integers by the naturals.
+
+The counterexample on PDF 177 puts the indicator of the selector
+from §7.3 on a horizontal null line. Its pullback by the continuous
+embedding recovers the nonmeasurable indicator. This supplies an
+instance of the choice construction mentioned on PDF 179. The
+informal terms “artificial” and “most” there give no quantifiers.
+The absolute integrability qualification of PDF 176 is addressed
+with the signed integral in Chapter 8.

@@ -64,7 +64,8 @@
 | 7 | §7.2, Exercises 7.2.3–5 and Remark 7.2.2, PDFs 162 and 168 | 11 | 0 | 0 |
 | 7 | §7.3 and the introductory all-subsets obstruction, PDFs 159 and 169–171 | 27 | 0 | 2 |
 | 7 | §7.4, PDFs 171–176, Theorem 7.1.1, agreement and product equality | 48 | 0 | 0 |
-| **Total** | **1526 records** | **1510** | **0** | **16** |
+| 7 | §7.5 on PDFs 176–179, all five exercises | 25 | 0 | 0 |
+| **Total** | **1551 records** | **1535** | **0** | **16** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
@@ -158,4 +159,6 @@ and the all-subsets obstruction of PDF 159 in positive dimension.
 The choiceless model assertion in Remark 7.3.2 and the finite-piece
 decomposition of Remark 7.3.4 remain open. The selector obstruction
 and necessity of a nonmeasurable piece are proved. Section 7.4 and all ten
-exercises are checked. Section 7.5 is next. Only the page map has been recorded for Chapter 8.
+exercises are checked. Section 7.5 includes the composition counterexample and all five
+exercises. All 21 exercises of Chapter 7 are proved. Chapter 8
+begins on PDF 180 with simple functions.

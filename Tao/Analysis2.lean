@@ -290,3 +290,8 @@ import Tao.Analysis2.Chapter07.UniquenessOnSharedSets
 import Tao.Analysis2.Chapter07.PuncturedSquare
 import Tao.Analysis2.Chapter07.ConstructedSpace
 import Tao.Analysis2.Chapter07.ProductEquality
+import Tao.Analysis2.Chapter07.MeasurableMaps
+import Tao.Analysis2.Chapter07.MeasurableArithmetic
+import Tao.Analysis2.Chapter07.CompositionFailure
+import Tao.Analysis2.Chapter07.RayCriteria
+import Tao.Analysis2.Chapter07.MeasurableLimits
