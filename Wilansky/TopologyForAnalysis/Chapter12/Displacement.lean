@@ -28,6 +28,7 @@ abbrev MaximumDisplacementAttained := p259_l46_max -- 259:46-50 ContinuousMap.di
 theorem p259_l49 (f : IntervalGroup) : Displacement f⁻¹ = Displacement f := by
   have bound (g : IntervalGroup) : Displacement g⁻¹ ≤ Displacement g := by
     obtain ⟨x,maximum⟩ := (p259_l46_max g⁻¹).1
+    change dist (g⁻¹ x) x = Displacement g⁻¹ at maximum
     rw [← maximum,dist_comm]
     simpa using (p259_l46_max g).2 (Set.mem_range_self (g⁻¹ x))
   exact le_antisymm (bound f) (by simpa using bound f⁻¹)
