@@ -132,7 +132,7 @@ theorem problem_13_1_101 {family : D → F} {l : Filter D} {f : F}
   intro K compact G opened maps
   by_contra notEventually
   let bad := {i | ¬ MapsTo (read (family i)) K G}
-  have often : ∃ᶠ i in l, i ∈ bad := by simpa [Filter.Frequently,bad] using notEventually
+  have often : ∃ᶠ i in l, i ∈ bad := not_eventually.mp notEventually
   let failures := l ⊓ 𝓟 bad
   haveI : failures.NeBot := frequently_iff_neBot.mp often
   have choice (i : D) (fails : i ∈ bad) : ∃ x : K, read (family i) x ∉ G := by
