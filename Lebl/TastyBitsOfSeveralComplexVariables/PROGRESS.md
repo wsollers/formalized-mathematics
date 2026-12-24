@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 311 modules and the book aggregate is
+The build target for all 312 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 130 source records
+[issue register](coverage/issues.json) tracks the 129 source records
 that remain open.
 
 ## Source inventory
@@ -20,7 +20,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 254 | 8 | 3 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
-| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 183 | 4 | 37 |
+| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 184 | 4 | 36 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1810** | **104** | **130** |
+| **Total** | **371 of 371 exercise headings** | **1811** | **104** | **129** |
 
 ## Chapter00
 
@@ -1083,6 +1083,18 @@ The 77 exercise records include 63 drafts, one direct reference and 13
 open records. They distinguish individual conclusions, restricted versions
 and counterexamples from the unqualified claims.
 
+[Theorem 4.1.1](Chapter04/Pompeiu.lean) on pp. 130–131
+(`theorem_4_1_1`) now has a proof of Cauchy–Pompeiu for the positive
+boundary cycle described on p. 205. The cutoff argument from
+[Chapter 0](Chapter00/Jordan.lean) now estimates the integrated error
+in the barred derivative for bounded continuous interior partials.
+Green’s formula on the region outside a small disc therefore applies
+to the quotient even when the boundary values are only continuous.
+Subtract the inner circle, let its mean tend to the center value and
+pass to the limit in the integrable area term. Constructing the oriented
+cycle from local arcs remains a separate question in Appendix B
+(`p205_l55`).
+
 The drafts derive compact plane reproduction by polar integration and
 use a fixed singularity for parameter differentiation. They cover compact
 support and uniqueness in higher dimension, Hartogs filling, analytic
@@ -1176,7 +1188,7 @@ The [note after Exercise 4.3.4](Chapter04/InwardCollar.lean) on p. 137
 Connectedness and smoothness of the boundary remain in force. The
 compact support argument works without a sign condition on the Levi form.
 
-**Open:** Arbitrary piecewise smooth boundary integration,
+**Open:** The separate excision comparison record,
 extension with varying two-dimensional fibers,
 invariance under general coordinate changes, Cartan and Malgrange
 vanishing, the ball and punctured-product cases, and the

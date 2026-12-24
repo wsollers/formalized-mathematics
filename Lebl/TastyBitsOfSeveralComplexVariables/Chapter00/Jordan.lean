@@ -95,8 +95,9 @@ private lemma reproduce (smooth : ContDiff ℝ 1 f) (compact : HasCompactSupport
 
 -- The singular kernel is integrable in the two variables together.
 -- Thus exchanging the two integrals gives the winding number as weight.
-lemma smoothGreen (smooth : ContDiff ℝ 1 f) (compact : HasCompactSupport f) :
-    LineIntegral P f = (2 * I) * ∫ z, Dbar f z * Winding P z := by
+lemma smoothGreenIntegrable (smooth : ContDiff ℝ 1 f) (compact : HasCompactSupport f) :
+    Integrable (fun z => Dbar f z * Winding P z) ∧
+      LineIntegral P f = (2 * I) * ∫ z, Dbar f z * Winding P z := by
   have continuousBar : Continuous (Dbar f) := by
     have cont := smooth.continuous_fderiv (by simp)
     exact ((cont.clm_apply continuous_const).add
@@ -118,6 +119,13 @@ lemma smoothGreen (smooth : ContDiff ℝ 1 f) (compact : HasCompactSupport f) :
     simp only [kernel,integral_const_mul,Winding,p205_l28,LineIntegral,p204_l26,
       intervalIntegral.integral_of_le P.ab.le]
     field_simp [period_ne]
+  constructor
+  · have finite := (integrableKernel P continuousBar compactBar).integral_prod_right
+    have scaled := finite.const_mul period⁻¹
+    apply scaled.congr
+    filter_upwards with z
+    change period⁻¹ * (∫ t in Ioc P.a P.b, kernel P (Dbar f) t z) = _
+    rw [outer,inv_mul_cancel_left₀ period_ne]
   simp only [inner,outer,integral_const_mul] at swap
   unfold LineIntegral p204_l26
   rw [intervalIntegral.integral_of_le P.ab.le]
@@ -125,6 +133,10 @@ lemma smoothGreen (smooth : ContDiff ℝ 1 f) (compact : HasCompactSupport f) :
   rw [swap]
   unfold period
   ring
+
+lemma smoothGreen (smooth : ContDiff ℝ 1 f) (compact : HasCompactSupport f) :
+    LineIntegral P f = (2 * I) * ∫ z, Dbar f z * Winding P z :=
+  (smoothGreenIntegrable P smooth compact).2
 
 open scoped NNReal
 
@@ -203,7 +215,7 @@ private lemma area (z : ℂ) {r : ℝ} (positive : 0 < r) :
     volume.real (closedBall z r) = r^2 * π := by
   simp [Measure.real,Complex.volume_closedBall,ENNReal.toReal_ofReal positive.le]
 
-private lemma nullTrace : volume (Trace P) = 0 := by
+lemma nullTrace : volume (Trace P) = 0 := by
   have compact : IsCompact (Trace P) := isCompact_Icc.image_of_continuousOn P.cont
   rw [← measureReal_eq_zero_iff compact.measure_lt_top.ne]
   refine le_antisymm (le_of_forall_pos_le_add fun ε pos => ?_) measureReal_nonneg
@@ -373,8 +385,11 @@ private lemma blendBar (smooth : ContDiffAt ℝ 1 g z)
 variable {U : Set ℂ}
 -- Work one disc at a time. On the inner disc the coefficient of the
 -- old function vanishes, so no boundary derivative of f is needed.
+-- Choose r small enough that the bounded derivative of f also fits
+-- under εK/r. The L¹ cost of each replacement is then at most 16πKεr.
 private lemma approximate (opened : IsOpen U) (bounded : Bornology.IsBounded U)
-    (holomorphic : DiffContOnCl ℂ f U) (positive : 0 < r) (tolerance : 0 < ε)
+    (regular : ContDiffOn ℝ 1 f U)
+    (small : ∀ z ∈ U, ‖Dbar f z‖ ≤ ε*(K/r)) (positive : 0 < r) (tolerance : 0 < ε)
     (variation : ∀ a ∈ frontier U, ∀ z ∈ closure U,
       z ∈ closedBall a (2*r) → ‖f a - f z‖ ≤ ε)
     (Kpos : 0 < K) (estimate : ∀ a z : ℂ, ‖Dbar (fun w => (cutoff a r w : ℂ)) z‖ ≤ K / r)
@@ -382,8 +397,8 @@ private lemma approximate (opened : IsOpen U) (bounded : Bornology.IsBounded U)
     ∃ (g : ℂ → ℂ) (M : ℂ → ℝ), HasCompactSupport g ∧
       (∀ z, z ∉ frontier U ∨ (∃ a ∈ A, z ∈ ball a r) → ContDiffAt ℝ 1 g z) ∧
       (∀ z ∈ closure U, ‖g z - f z‖ ≤ ε) ∧
-      (∀ z ∈ U, ‖Dbar g z‖ ≤ M z) ∧ (∀ z, 0 ≤ M z) ∧ Integrable M ∧
-      (∫ z, M z) = A.length * r * (8 * π * K) * ε := by
+      (∀ z ∈ U, ‖Dbar g z - Dbar f z‖ ≤ M z) ∧ (∀ z, 0 ≤ M z) ∧ Integrable M ∧
+      (∫ z, M z) = A.length * r * (16 * π * K) * ε := by
   induction A with
   | nil =>
     let g := (closure U).indicator f
@@ -397,8 +412,7 @@ private lemma approximate (opened : IsOpen U) (bounded : Bornology.IsBounded U)
     · intro z h
       simp only [List.not_mem_nil,false_and,exists_false,or_false] at h
       by_cases inside : z ∈ U
-      · exact (((holomorphic.differentiableOn.contDiffOn (n := 1) opened).contDiffAt
-          (opened.mem_nhds inside)).restrict_scalars ℝ).congr_of_eventuallyEq (same z inside)
+      · exact (regular.contDiffAt (opened.mem_nhds inside)).congr_of_eventuallyEq (same z inside)
       have outside : z ∉ closure U := fun hz => h ⟨hz,fun hi => inside (interior_subset hi)⟩
       apply (contDiffAt_const (c := (0:ℂ))).congr_of_eventuallyEq
       filter_upwards [isClosed_closure.isOpen_compl.mem_nhds outside] with w hw
@@ -406,14 +420,12 @@ private lemma approximate (opened : IsOpen U) (bounded : Bornology.IsBounded U)
     · intro z hz
       simpa [g,indicator_of_mem hz] using tolerance.le
     intro z hz
-    have h := (holomorphic.differentiableOn.differentiableAt
-      (opened.mem_nhds hz)).congr_of_eventuallyEq (same z hz)
-    simp [bar_zero h]
+    simp [Dbar,p007_l61,(same z hz).fderiv_eq]
   | cons a A ih =>
     obtain ⟨g,M,compact,smooth,close,bar,nonneg,finite,total⟩ :=
       ih fun z hz => centers z (List.mem_cons_of_mem _ hz)
     let B := closedBall a (2*r)
-    let H := B.indicator (fun _ => 2*ε*(K/r))
+    let H := B.indicator (fun _ => 4*ε*(K/r))
     have finiteH : Integrable H := (integrable_indicator_iff measurableSet_closedBall).mpr
       (integrableOn_const (isCompact_closedBall _ _).measure_lt_top.ne)
     have near := variation a (centers a List.mem_cons_self)
@@ -441,9 +453,12 @@ private lemma approximate (opened : IsOpen U) (bounded : Bornology.IsBounded U)
       change _ ≤ M z + H z
       have regular := smooth z (Or.inl (fun h => h.2 (opened.interior_eq.symm ▸ hz)))
       by_cases inside : z ∈ B
-      · rw [show H z = 2*ε*(K/r) from indicator_of_mem inside _]
-        exact (blendBar regular (close z (subset_closure hz))
-          (near z (subset_closure hz) inside) (estimate a z)).trans (add_le_add_left (bar z hz) _)
+      · rw [show H z = 4*ε*(K/r) from indicator_of_mem inside _]
+        have capEstimate := blendBar regular (close z (subset_closure hz))
+          (near z (subset_closure hz) inside) (estimate a z)
+        apply (norm_sub_le _ _).trans
+        have old := norm_le_norm_sub_add (Dbar g z) (Dbar f z)
+        linarith [bar z hz,small z hz]
       have eq : blend a r (f a) g =ᶠ[𝓝 z] g := blendAway positive inside
       simpa only [Dbar,p007_l61,eq.fderiv_eq,H,indicator_of_notMem inside,add_zero] using bar z hz
     · intro z
@@ -453,6 +468,123 @@ private lemma approximate (opened : IsOpen U) (bounded : Bornology.IsBounded U)
       List.length_cons,Nat.cast_add,Nat.cast_one]
     field_simp
     ring
+
+/-- The total radius of covers by equal small discs stays bounded. -/
+def SmallCover (S : Set ℂ) :=
+  ∃ C : ℝ, 0 < C ∧ ∀ r : ℝ, 0 < r → r ≤ 1 → ∃ centers : List ℂ,
+    centers.length * r ≤ C ∧ (∀ z ∈ centers, z ∈ S) ∧
+      ∀ w ∈ S, ∃ z ∈ centers, w ∈ ball z r
+
+lemma traceCover : SmallCover (Trace P) := by
+  obtain ⟨C,pos,discs⟩ := cover P.pieces P.cont
+  refine ⟨C,pos,fun r hr small => ?_⟩
+  obtain ⟨centers,cost,inside,covers⟩ := discs r hr small
+  refine ⟨centers,cost,inside,?_⟩
+  rintro _ ⟨t,ht,rfl⟩
+  exact covers t ht
+
+lemma SmallCover.union {S T : Set ℂ} (left : SmallCover S) (right : SmallCover T) :
+    SmallCover (S ∪ T) := by
+  obtain ⟨C,hC,first⟩ := left
+  obtain ⟨D,hD,second⟩ := right
+  refine ⟨C+D,add_pos hC hD,fun r pos small => ?_⟩
+  obtain ⟨A,aLength,aCenter,aCovers⟩ := first r pos small
+  obtain ⟨B,bLength,bCenter,bCovers⟩ := second r pos small
+  refine ⟨A++B,?_,?_,?_⟩
+  · simpa only [List.length_append,Nat.cast_add,add_mul] using add_le_add aLength bLength
+  · intro z hz
+    rcases List.mem_append.mp hz with h|h
+    · exact Or.inl (aCenter z h)
+    exact Or.inr (bCenter z h)
+  intro w hw
+  rcases hw with h|h
+  · obtain ⟨z,m,near⟩ := aCovers w h
+    exact ⟨z,List.mem_append_left _ m,near⟩
+  obtain ⟨z,m,near⟩ := bCovers w h
+  exact ⟨z,List.mem_append_right _ m,near⟩
+
+/-- Green's formula for a bounded region using the index of its oriented
+boundary. Smooth tests need no regularity of the boundary beyond the
+path integrals. The cover controls the error of replacing the trace. -/
+lemma green (A : Contour) (opened : IsOpen U) (bounded : Bornology.IsBounded U)
+    (boundary : A.K = frontier U) (discs : SmallCover A.K) (null : volume A.K = 0)
+    (windingOne : ∀ z ∈ U, A.index z = 1)
+    (windingZero : ∀ z ∉ A.K, z ∉ U → A.index z = 0)
+    (tests : ∀ g : ℂ → ℂ, ContDiff ℝ 1 g → HasCompactSupport g →
+      A.J g = (2*I) * ∫ z, Dbar g z * A.index z)
+    (continuous : ContinuousOn f (closure U)) (regular : ContDiffOn ℝ 1 f U)
+    {B : ℝ} (bound : ∀ z ∈ U, ‖Dbar f z‖ ≤ B) (integrable : IntegrableOn (Dbar f) U) :
+    A.J f = (2*I) * ∫ z in U, Dbar f z := by
+  obtain ⟨L,_,length⟩ := A.estimate
+  obtain ⟨C,hC,discs⟩ := discs
+  obtain ⟨K,hK,uniform⟩ := cutoffBound
+  apply eq_of_sub_eq_zero
+  apply norm_le_zero_iff.mp
+  refine le_of_forall_pos_le_add fun δ hδ => ?_
+  obtain ⟨ε,pos,small⟩ := exists_pos_mul_lt hδ (L + ‖2*I‖ * (C * (16*π*K)))
+  obtain ⟨d,hd,oscillation⟩ := Metric.uniformContinuousOn_iff.mp
+    (bounded.isCompact_closure.uniformContinuousOn_of_continuous continuous) ε pos
+  let r := min (min (d/3) (ε*K/(|B|+1))) 1
+  have hr : 0 < r := by unfold r; positivity
+  have smallRadius (z : ℂ) (hz : z ∈ U) : ‖Dbar f z‖ ≤ ε*(K/r) := by
+    rw [← mul_div_assoc,le_div_iff₀ hr]
+    have le : r ≤ ε*K/(|B|+1) := (min_le_left _ _).trans (min_le_right _ _)
+    rw [mul_comm]
+    exact (mul_le_mul_of_nonneg_left ((bound z hz).trans (by linarith [le_abs_self B]))
+      hr.le).trans ((le_div_iff₀ (by positivity : 0 < |B|+1)).mp le)
+  obtain ⟨centers,cost,onPath,covers⟩ := discs r hr (min_le_right _ _)
+  have variation (a) (ha : a ∈ frontier U) (z) (hz : z ∈ closure U)
+      (near : z ∈ closedBall a (2*r)) : ‖f a - f z‖ ≤ ε := by
+    rw [← dist_eq_norm_sub]
+    apply (oscillation a (frontier_subset_closure ha) z hz ?_).le
+    rw [dist_comm]
+    linarith [mem_closedBall.mp near,
+      show r ≤ d/3 from (min_le_left _ _).trans (min_le_left _ _)]
+  obtain ⟨g,M,compact,regular,close,bar,nonneg,finite,total⟩ :=
+    approximate opened bounded regular smallRadius hr pos variation hK
+      (fun a z => uniform a z r hr) centers (by rw [← boundary];exact onPath)
+  have smooth : ContDiff ℝ 1 g := by
+    rw [contDiff_iff_contDiffAt]
+    intro z
+    apply regular
+    by_cases hz : z ∈ A.K
+    · exact Or.inr (covers z hz)
+    exact Or.inl (by rwa [← boundary])
+  have along : A.K ⊆ closure U := boundary.subset.trans frontier_subset_closure
+  have error := length (fun w => g w - f w) ε pos.le (fun w hw => close _ (along hw))
+  rw [A.sub smooth.continuous.continuousOn (continuous.mono along),norm_sub_rev] at error
+  have smoothBar : Continuous (Dbar g) := by
+    have cont := smooth.continuous_fderiv (by simp)
+    exact ((cont.clm_apply continuous_const).add
+      (continuous_const.mul (cont.clm_apply continuous_const))).div_const 2
+  have inside : IntegrableOn (Dbar g) U :=
+    (smoothBar.continuousOn.integrableOn_compact bounded.isCompact_closure).mono_set subset_closure
+  have smoothFormula : A.J g = (2*I) * ∫ z in U, Dbar g z := by
+    rw [tests g smooth compact,← integral_indicator opened.measurableSet]
+    congr 1
+    apply integral_congr_ae
+    filter_upwards [measure_eq_zero_iff_ae_notMem.mp null] with z hz
+    by_cases member : z ∈ U
+    · rw [windingOne z member,mul_one,indicator_of_mem member]
+    rw [windingZero z hz member,mul_zero,indicator_of_notMem member]
+  have areaError : ‖(∫ z in U, Dbar g z) - ∫ z in U, Dbar f z‖ ≤ ∫ z, M z := by
+    rw [← integral_sub inside integrable,← integral_indicator opened.measurableSet]
+    apply norm_integral_le_of_norm_le finite
+    filter_upwards with z
+    by_cases member : z ∈ U
+    · rw [indicator_of_mem member]; exact bar z member
+    rw [indicator_of_notMem member,norm_zero]; exact nonneg z
+  refine (norm_sub_le_norm_sub_add_norm_sub _ (A.J g) _).trans ?_
+  calc
+    _ ≤ L*ε + ‖2*I‖ * (C * (16*π*K) * ε) := by
+      apply add_le_add error
+      rw [smoothFormula,← mul_sub,norm_mul]
+      apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
+      apply areaError.trans
+      rw [total]
+      gcongr
+    _ = (L + ‖2*I‖ * (C * (16*π*K))) * ε := by ring
+    _ ≤ _ := by simpa using small.le
 
 -- Equal winding numbers give a single-valued logarithm of the quotient
 -- on the trace. Simplicity is needed for descent from the parameter.
@@ -633,67 +765,22 @@ private lemma interiorIndex (positive : PositiveJordanPath P)
     side).resolve_right fun h =>
       h (mem_connectedComponentIn (show z ∈ (Trace P)ᶜ from off)) (subset_closure hz)
 
--- The boundary error and the integral of the barred derivative both
--- tend to zero with the oscillation of f on the doubled discs.
 private lemma vanish (positive : PositiveJordanPath P)
     (opened : IsOpen U) (bounded : Bornology.IsBounded U)
     (boundary : Trace P = frontier U) (windingOne : ∀ z ∈ U, Winding P z = 1)
     (windingZero : ∀ z ∉ Trace P, z ∉ U → Winding P z = 0)
     (holomorphic : DiffContOnCl ℂ f U) : LineIntegral P f = 0 := by
-  let A := loop P positive.1
-  obtain ⟨L,_,length⟩ := A.estimate
-  obtain ⟨C,hC,discs⟩ := cover P.pieces P.cont
-  obtain ⟨K,hK,uniform⟩ := cutoffBound
-  apply norm_le_zero_iff.mp
-  refine le_of_forall_pos_le_add fun δ hδ => ?_
-  obtain ⟨ε,pos,small⟩ := exists_pos_mul_lt hδ (L + ‖2*I‖ * (C * (8*π*K)))
-  obtain ⟨d,hd,oscillation⟩ := Metric.uniformContinuousOn_iff.mp
-    (bounded.isCompact_closure.uniformContinuousOn_of_continuous holomorphic.continuousOn)
-    ε pos
-  let r := min (d/3) 1
-  have hr : 0 < r := lt_min (by positivity) one_pos
-  obtain ⟨centers,cost,onPath,covers⟩ := discs r hr (min_le_right _ _)
-  have variation (a) (ha : a ∈ frontier U) (z) (hz : z ∈ closure U)
-      (near : z ∈ closedBall a (2*r)) : ‖f a - f z‖ ≤ ε := by
-    rw [← dist_eq_norm_sub]
-    apply (oscillation a (frontier_subset_closure ha) z hz ?_).le
-    rw [dist_comm]
-    linarith [mem_closedBall.mp near,show r ≤ d/3 from min_le_left _ _]
-  obtain ⟨g,M,compact,regular,close,bar,nonneg,finite,total⟩ :=
-    approximate opened bounded holomorphic hr pos variation hK
-      (fun a z => uniform a z r hr) centers (by rw [← boundary];exact onPath)
-  have smooth : ContDiff ℝ 1 g := by
-    rw [contDiff_iff_contDiffAt]
-    intro z
-    apply regular
-    by_cases hz : z ∈ Trace P
-    · obtain ⟨t,ht,rfl⟩ := hz
-      exact Or.inr (covers t ht)
-    exact Or.inl (by rwa [← boundary])
-  have along : A.K ⊆ closure U := boundary.subset.trans frontier_subset_closure
-  have error := length (fun w => g w - f w) ε pos.le (fun w hw => close _ (along hw))
-  rw [A.sub smooth.continuous.continuousOn (holomorphic.continuousOn.mono along)] at error
-  have bound : ‖∫ z, Dbar g z * Winding P z‖ ≤ ∫ z, M z := by
-    apply norm_integral_le_of_norm_le finite
-    filter_upwards [measure_eq_zero_iff_ae_notMem.mp (nullTrace P)] with z hz
-    by_cases inside : z ∈ U
-    · rw [windingOne z inside,mul_one]; exact bar z inside
-    rw [windingZero z hz inside,mul_zero,norm_zero]; exact nonneg z
-  change ‖A.J f‖ ≤ _
-  calc
-    _ ≤ ‖A.J g - A.J f‖ + ‖A.J g‖ := by
-      rw [norm_sub_rev]
-      simpa using norm_sub_le_norm_sub_add_norm_sub (A.J f) (A.J g) 0
-    _ ≤ L*ε + ‖2*I‖ * (C * (8*π*K) * ε) := by
-      apply add_le_add error
-      change ‖LineIntegral P g‖ ≤ _
-      rw [smoothGreen P smooth compact,norm_mul]
-      apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
-      apply bound.trans
-      rw [total]
-      gcongr
-    _ = (L + ‖2*I‖ * (C * (8*π*K))) * ε := by ring
-    _ ≤ _ := by simpa using small.le
+  have zero : EqOn (Dbar f) 0 U := fun z hz =>
+    bar_zero (holomorphic.differentiableOn.differentiableAt (opened.mem_nhds hz))
+  have finite : IntegrableOn (Dbar f) U :=
+    (integrableOn_zero (s := U)).congr_fun zero.symm opened.measurableSet
+  have formula := green (loop P positive.1) opened bounded boundary (traceCover P) (nullTrace P)
+    windingOne windingZero (fun _ h k => smoothGreen P h k) holomorphic.continuousOn
+    ((holomorphic.differentiableOn.contDiffOn (n := 1) opened).restrict_scalars ℝ)
+    (B := 0) (fun z hz => by simp [zero hz]) finite
+  rw [setIntegral_congr_fun opened.measurableSet zero] at formula
+  change (loop P positive.1).J f = 0
+  simpa only [Pi.zero_apply,integral_zero,mul_zero] using formula
 
 end JordanGreen
 

@@ -1,0 +1,231 @@
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter00.Jordan
+
+/-!
+# The Cauchy–Pompeiu formula
+
+We represent the positively oriented boundary by Lebl's finite cycle
+description on p. 205. On deleting a small closed disc, its circle is
+subtracted, both in the integral and in the winding number.
+-/
+
+noncomputable section
+namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter04
+open Chapter00 JordanGreen AppendixB Filter Set Function Complex Metric MeasureTheory
+open scoped Topology Real
+
+/-- The oriented boundary as a cycle, in the convention of Appendix B.
+Only the trace and total index matter, so a parametrization can be
+subdivided or changed without changing the formula. -/
+structure PositiveBoundary (U : Set ℂ) (Γ : Cycle) : Prop where
+  trace : (Contour.ofCycle Γ).K = frontier U
+  inside : ∀ z ∈ U, CycleIndex Γ z = 1
+  outside : ∀ z ∉ closure U, CycleIndex Γ z = 0
+
+namespace Pompeiu
+
+variable {U : Set ℂ} {Γ : Cycle} {z : ℂ} {r : ℝ} {f : ℂ → ℂ}
+
+lemma cycleCover (Γ : Cycle) : SmallCover (Contour.ofCycle Γ).K := by
+  suffices ∀ S : Finset (Fin Γ.n), SmallCover (⋃ j ∈ S, Trace (Γ.path j)) by
+    simpa only [Contour.ofCycle,Finset.mem_univ,iUnion_true] using this Finset.univ
+  intro S
+  induction S using Finset.induction_on with
+  | empty =>
+    simp only [Finset.notMem_empty,iUnion_false,iUnion_empty]
+    exact ⟨1,one_pos,fun _ _ _ => ⟨[],by simp,by simp,by simp⟩⟩
+  | @insert j S _ ih =>
+    rw [Finset.set_biUnion_insert]
+    exact (traceCover (Γ.path j)).union ih
+
+lemma cycleGreen (Γ : Cycle) (smooth : ContDiff ℝ 1 f) (compact : HasCompactSupport f) :
+    Integrable (fun w => Dbar f w * (Contour.ofCycle Γ).index w) ∧
+      (Contour.ofCycle Γ).J f = (2 * I) * ∫ w, Dbar f w * (Contour.ofCycle Γ).index w := by
+  let kernel (j : Fin Γ.n) (w : ℂ) := Dbar f w * Winding (Γ.path j) w
+  have finite (j) (_ : j ∈ Finset.univ) : Integrable (kernel j) :=
+    (smoothGreenIntegrable (Γ.path j) smooth compact).1
+  have split : (fun w => Dbar f w * (Contour.ofCycle Γ).index w) =
+      fun w => ∑ j, kernel j w := by
+    simp only [Contour.index_cycle,CycleIndex,p205_l39,Finset.mul_sum,kernel]
+  rw [split]
+  refine ⟨integrable_finsetSum _ finite,?_⟩
+  rw [integral_finsetSum _ finite,Finset.mul_sum]
+  change (∑ j, LineIntegral (Γ.path j) f) = _
+  apply Finset.sum_congr rfl
+  exact fun j _ => smoothGreen (Γ.path j) smooth compact
+
+lemma differenceGreen (Γ : Cycle) (z : ℂ) (hr : 0 < r)
+    (g : ℂ → ℂ) (smooth : ContDiff ℝ 1 g) (compact : HasCompactSupport g) :
+    ((Contour.ofCycle Γ).difference (ringPath z hr) 1).J g =
+      (2 * I) * ∫ w, Dbar g w * ((Contour.ofCycle Γ).difference (ringPath z hr) 1).index w := by
+  obtain ⟨outerFinite,outer⟩ := cycleGreen Γ smooth compact
+  obtain ⟨innerFinite,inner⟩ := smoothGreenIntegrable (circle z hr) smooth compact
+  have index (w) : ((Contour.ofCycle Γ).difference (ringPath z hr) 1).index w =
+      (Contour.ofCycle Γ).index w - Winding (circle z hr) w := by
+    rw [Contour.index_difference,one_mul]; rfl
+  change (Contour.ofCycle Γ).J g - 1 * LineIntegral (circle z hr) g = _
+  simp only [index,mul_sub,one_mul]
+  rw [integral_sub outerFinite innerFinite,outer,inner,mul_sub]
+
+lemma excisedBoundary (opened : IsOpen U) (fit : closedBall z r ⊆ U) (hr : 0 < r) :
+    frontier U ∪ sphere z r = frontier (U \ closedBall z r) := by
+  rw [sdiff_eq,← frontier_closedBall z hr.ne',← frontier_compl (closedBall z r)]
+  refine Subset.antisymm ?_ ((frontier_inter_subset _ _).trans
+    (union_subset_union inter_subset_left inter_subset_right))
+  rintro w (outer|inner)
+  · have outside : w ∉ closedBall z r := fun member =>
+      outer.2 (opened.interior_eq.symm ▸ fit member)
+    refine ⟨?_,fun h => outer.2 (interior_mono inter_subset_left h)⟩
+    rw [inter_comm]
+    exact isClosed_closedBall.isOpen_compl.inter_closure ⟨outside,outer.1⟩
+  have onBall : w ∈ closedBall z r := by
+    rw [frontier_compl] at inner
+    exact closure_minimal Subset.rfl isClosed_closedBall inner.1
+  exact ⟨opened.inter_closure ⟨fit onBall,inner.1⟩,
+    fun h => inner.2 (interior_mono inter_subset_right h)⟩
+
+lemma excisedGreen (opened : IsOpen U) (bounded : Bornology.IsBounded U)
+    (boundary : PositiveBoundary U Γ) (fit : closedBall z r ⊆ U) (hr : 0 < r)
+    (continuous : ContinuousOn f (closure (U \ closedBall z r)))
+    (regular : ContDiffOn ℝ 1 f (U \ closedBall z r))
+    {B : ℝ} (bound : ∀ w ∈ U \ closedBall z r, ‖Dbar f w‖ ≤ B)
+    (finite : IntegrableOn (Dbar f) (U \ closedBall z r)) :
+    (Contour.ofCycle Γ).J f - (∮ w in C(z,r), f w) =
+      (2*I) * ∫ w in U \ closedBall z r, Dbar f w := by
+  let A := (Contour.ofCycle Γ).difference (ringPath z hr) 1
+  have trace : A.K = frontier (U \ closedBall z r) := by
+    change (Contour.ofCycle Γ).K ∪ (ringPath z hr).K = _
+    rw [boundary.trace,ring_trace,excisedBoundary opened fit hr]
+  have null : volume A.K = 0 := by
+    have outer : volume (Contour.ofCycle Γ).K = 0 := measure_iUnion_null fun j =>
+      nullTrace (Γ.path j)
+    exact measure_union_null outer (nullTrace (circle z hr))
+  have inside (w) (hw : w ∈ U \ closedBall z r) : A.index w = 1 := by
+    rw [Contour.index_difference,Contour.index_cycle,boundary.inside w hw.1,
+      ring_index_out z hr hw.2,mul_zero,sub_zero]
+  have outside (w) (off : w ∉ A.K) (hw : w ∉ U \ closedBall z r) : A.index w = 0 := by
+    rw [Contour.index_difference,Contour.index_cycle,one_mul]
+    by_cases h : w ∈ U
+    · have inBall : w ∈ ball z r := by
+        have closed : w ∈ closedBall z r := Classical.byContradiction fun no => hw ⟨h,no⟩
+        apply mem_ball.mpr
+        apply lt_of_le_of_ne (mem_closedBall.mp closed)
+        intro eq
+        apply off
+        right
+        rw [ring_trace]
+        exact mem_sphere.mpr eq
+      rw [boundary.inside w h,ring_index_in z hr inBall,sub_self]
+    have out : w ∉ closure U := by
+      intro member
+      apply off
+      left
+      rw [boundary.trace]
+      exact ⟨member,fun hi => h (interior_subset hi)⟩
+    rw [boundary.outside w out,ring_index_out z hr (fun hb => h (fit hb)),sub_self]
+  have formula := green A (opened.sdiff isClosed_closedBall) (bounded.subset sdiff_subset)
+    trace ((cycleCover Γ).union (traceCover (circle z hr))) null inside outside
+    (differenceGreen Γ z hr) continuous regular bound finite
+  change (Contour.ofCycle Γ).J f - 1 * (ringPath z hr).J f = _ at formula
+  rwa [one_mul,ring_integral] at formula
+
+lemma continuousBar (opened : IsOpen U) (regular : ContDiffOn ℝ 1 f U) :
+    ContinuousOn (Dbar f) U := by
+  have cont := regular.continuousOn_fderiv_of_isOpen opened (by simp)
+  exact ((cont.clm_apply continuousOn_const).add
+    (continuousOn_const.mul (cont.clm_apply continuousOn_const))).div_const 2
+
+-- Use the quotient only on the excised region, where its denominator
+-- stays uniformly away from zero, even on the closure.
+lemma quotientGreen (opened : IsOpen U) (bounded : Bornology.IsBounded U)
+    (boundary : PositiveBoundary U Γ) (fit : closedBall z r ⊆ U) (hr : 0 < r)
+    (continuous : ContinuousOn f (closure U)) (regular : ContDiffOn ℝ 1 f U)
+    {B : ℝ} (bound : ∀ w ∈ U, ‖Dbar f w‖ ≤ B) :
+    (Contour.ofCycle Γ).J (fun w => f w / (w-z)) - (∮ w in C(z,r), f w / (w-z)) =
+      (2*I) * ∫ w in U \ closedBall z r, Dbar f w / (w-z) := by
+  let V := U \ closedBall z r
+  let q := fun w => f w / (w-z)
+  have sub : V ⊆ U := sdiff_subset
+  have openV : IsOpen V := opened.sdiff isClosed_closedBall
+  have avoid : closure V ⊆ (ball z r)ᶜ :=
+    closure_minimal (fun _ hw h => hw.2 (ball_subset_closedBall h)) isOpen_ball.isClosed_compl
+  have distinct (w) (hw : w ∈ closure V) : w ≠ z :=
+    ne_of_mem_of_not_mem (mem_ball_self hr) (avoid hw) |>.symm
+  have cont : ContinuousOn q (closure V) :=
+    (continuous.mono (closure_mono sub)).div (continuousOn_id.sub continuousOn_const)
+      (fun w hw => sub_ne_zero.mpr (distinct w hw))
+  have smooth : ContDiffOn ℝ 1 q V := by
+    intro w hw
+    simp only [q,div_eq_mul_inv]
+    exact (regular.mono sub w hw).mul
+      (((contDiffAt_id.sub contDiffAt_const).inv
+        (sub_ne_zero.mpr (distinct w (subset_closure hw)))).contDiffWithinAt)
+  have density : EqOn (Dbar q) (fun w => Dbar f w / (w-z)) V := fun w hw =>
+    p131_l32 ((regular.differentiableOn one_ne_zero).differentiableAt
+      (opened.mem_nhds (sub hw))) (distinct w (subset_closure hw))
+  have estimate (w) (hw : w ∈ V) : ‖Dbar q w‖ ≤ B/r := by
+    rw [density hw,norm_div]
+    have far : r ≤ ‖w-z‖ := (not_lt.mp (mt mem_ball_iff_norm.mpr (avoid (subset_closure hw))))
+    exact (div_le_div_of_nonneg_left (norm_nonneg _) hr far).trans
+      (div_le_div_of_nonneg_right (bound w (sub hw)) hr.le)
+  have finite := (exercise_4_1_1 opened bounded (continuousBar opened regular) bound z).mono_set sub
+  have formula := excisedGreen opened bounded boundary fit hr cont smooth estimate
+    (finite.congr_fun density.symm openV.measurableSet)
+  rw [setIntegral_congr_fun openV.measurableSet density] at formula
+  exact formula
+
+-- Parametrize the inner circle and cancel the pole against the velocity.
+-- Periodicity puts the integral on the interval used in the circle limit.
+lemma normalizedCircle (f : ℂ → ℂ) (z : ℂ) (hr : 0 < r) :
+    period⁻¹ * (∮ w in C(z,r), f w / (w-z)) =
+      (2*π : ℂ)⁻¹ * ∫ t in (-π)..π, f (z + (r:ℂ) * ray t) := by
+  have cancel : (∮ w in C(z,r), f w / (w-z)) =
+      I * ∫ t in (0:ℝ)..2*π, f (circleMap z r t) := by
+    rw [circleIntegral,← intervalIntegral.integral_const_mul]
+    apply intervalIntegral.integral_congr
+    intro t _
+    have nz := sub_ne_zero.mpr (circleMap_ne_center (c := z) (θ := t) hr.ne')
+    simp only [smul_eq_mul,deriv_circleMap,← circleMap_sub_center z]
+    field_simp
+  have shift := ((periodic_circleMap z r).comp f).intervalIntegral_add_eq 0 (-π)
+  rw [zero_add,show -π + 2*π = π by ring] at shift
+  rw [cancel]
+  simp only [comp_apply] at shift
+  rw [shift]
+  simp only [circleMap,ray,zero_add,ofReal_one,one_mul,period]
+  field_simp
+
+end Pompeiu
+
+theorem theorem_4_1_1 {U : Set ℂ} (opened : IsOpen U) (bounded : Bornology.IsBounded U)
+    {Γ : Cycle} (boundary : PositiveBoundary U Γ)
+    {f : ℂ → ℂ} (continuous : ContinuousOn f (closure U)) (regular : ContDiffOn ℝ 1 f U)
+    {B : ℝ} (partials : ∀ w ∈ U, ‖fderiv ℝ f w 1‖ ≤ B ∧ ‖fderiv ℝ f w I‖ ≤ B)
+    {z : ℂ} (inside : z ∈ U) :
+    f z = period⁻¹ * (Contour.ofCycle Γ).J (fun w => f w / (w-z)) +
+      areaTerm U (Dbar f) z := by
+  have bound (w) (hw : w ∈ U) : ‖Dbar f w‖ ≤ B := by
+    obtain ⟨horizontal,vertical⟩ := partials w hw
+    rw [Dbar,p007_l61,norm_div,Complex.norm_ofNat]
+    apply (div_le_iff₀ (by norm_num : (0:ℝ) < 2)).mpr
+    apply (norm_add_le _ _).trans
+    rw [norm_mul,norm_I,one_mul]
+    linarith
+  have finite := exercise_4_1_1 opened bounded (Pompeiu.continuousBar opened regular) bound z
+  -- The normalized inner integral tends to f z. Integrability of the
+  -- simple pole gives the full area term as the deleted disc shrinks.
+  have circleLimit := p131_l57 opened (continuous.mono subset_closure) inside
+  have areaLimit := p131_l38 opened finite z
+  obtain ⟨R,positive,fit⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (opened.mem_nhds inside)
+  unfold areaTerm
+  refine tendsto_nhds_unique_of_eventuallyEq circleLimit
+    (tendsto_const_nhds.add (areaLimit.const_mul (-(π:ℂ)⁻¹))) ?_
+  filter_upwards [Ioo_mem_nhdsGT positive] with r hr
+  have compare := Pompeiu.quotientGreen opened bounded boundary
+    ((closedBall_subset_closedBall hr.2.le).trans fit) hr.1 continuous regular bound
+  rw [← Pompeiu.normalizedCircle f z hr.1]
+  rw [← show period⁻¹ * (2*I) = (π:ℂ)⁻¹ by unfold period; field_simp]
+  linear_combination -period⁻¹ * compare
+
+abbrev CauchyPompeiu := @theorem_4_1_1
+
+end Lebl.TastyBitsOfSeveralComplexVariables.Chapter04

@@ -118,6 +118,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.Removal
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Plane
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Polar
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Transform
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Pompeiu
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Area
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.System
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Support

@@ -30,7 +30,6 @@
     {"id":"remark_3_4_3","pdf":[129,129],"lines":[14,19],"issue":"No explicit forcing term, solution class or local nonsolvability proof is supplied in the draft."},
     {"id":"p129_l19","pdf":[129,129],"lines":[19,21],"issue":"Analytic coefficients alone are insufficient as a blanket assertion. An appropriate normal form, analytic forcing and noncharacteristic Cauchy data must be specified."},
     {"id":"p129_l21","pdf":[129,129],"lines":[21,23],"issue":"The statement can fail at a stationary point even if the forcing vanishes there. The radial field in p129_l19_counterexample has nonzero forcing at its zero. The separate proof p129_l21_counterexample uses a quadratic field to show why pointwise compatibility alone is insufficient. A flow box requires a nonvanishing field at the point."},
-    {"id":"theorem_4_1_1","pdf":[130,130],"lines":[9,26],"issue":"No Green formula for arbitrary piecewise C¹ boundaries with just this trace regularity. The centered disc proof has stronger differentiability hypotheses."},
     {"id":"p131_l11","pdf":[131,131],"lines":[3,31],"issue":"The quotient derivative and limiting integrals do not provide Stokes on a general region."},
     {"id":"exercise_4_1_4","pdf":[132,132],"lines":[3,16],"issue":"Missing Stokes on the unpunctured piecewise smooth region under interior-only derivative bounds."},
     {"id":"exercise_4_3_2_unrestricted","pdf":[136,136],"lines":[21,23],"issue":"Read literally this fails for dimension one; the positive statement uses the dimension assumption of Theorem 4.3.1."},

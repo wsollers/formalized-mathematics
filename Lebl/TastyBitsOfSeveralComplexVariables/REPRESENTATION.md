@@ -530,8 +530,17 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   `g w / (w-z)` against area and multiplies by −1/π. A value assigned to
   the integrand at the pole does not remove the need for integrability.
   The centered circle average uses the angular interval [−π,π] and
-  normalization 1/(2π). The centered formula uses globally C¹ data,
-  not the weaker boundary regularity of the general open theorem.
+  normalization 1/(2π). The centered formula uses globally C¹ data.
+- For Theorem 4.1.1, `PositiveBoundary U Γ` represents the positive
+  boundary by the finite cycle of closed piecewise C¹ paths described
+  on p. 205. Its trace is the frontier, and its total winding number
+  is one in U and zero outside the closure, including in holes.
+  The argument only needs the total index, so it also allows subdivisions
+  of the parametrization. The construction from local arcs with inward
+  left normals is recorded separately in Appendix B. Interior C¹
+  regularity and bounds on the real differential at 1 and i encode
+  the bounded continuous coordinate partials. Continuity on the
+  closure supplies the trace.
 - `potential L` integrates the translated density against a fixed inverse
   variable. Compact support supplies a local common bound for the
   parameter derivatives. Smooth means `ContDiff ℝ ∞`; the bounded-domain
