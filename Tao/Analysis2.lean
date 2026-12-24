@@ -112,3 +112,9 @@ import Tao.Analysis2.Chapter04.TrigonometricLaws
 import Tao.Analysis2.Chapter04.PositiveSineZero
 import Tao.Analysis2.Chapter04.FirstPositiveSineZero
 import Tao.Analysis2.Chapter04.TrigonometricPeriod
+import Tao.Analysis2.Chapter04.UnitCircleAngles
+import Tao.Analysis2.Chapter04.PolarRepresentation
+import Tao.Analysis2.Chapter04.Tangent
+import Tao.Analysis2.Chapter04.Arctangent
+import Tao.Analysis2.Chapter04.ArctangentSeries
+import Tao.Analysis2.Chapter04.PiSeries

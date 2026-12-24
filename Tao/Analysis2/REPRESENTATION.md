@@ -766,3 +766,19 @@ bound. The infimum construction of π, Euler’s identity, periodicity and
 the zero sets are proved before identifying this infimum with Lean’s
 real π. The identity also distinguishes the two arguments needed for
 the noninjectivity remark in §4.6.
+
+## §4.7 Polar angles, tangent and the Leibniz series
+
+On the unit circle use the intermediate value theorem for cosine on
+the upper semicircle and reflect according to the sign of the requested
+sine. The half-angle zero criterion gives uniqueness. The polar form
+then follows by normalization, and integer powers of the imaginary
+exponential give de Moivre’s identities.
+
+On the open principal interval cosine is positive. The tangent endpoint
+limits and intermediate value theorem give a bijection, whose inverse
+derivative follows from Volume I. Integrate the geometric series at the
+negative square on a compact subinterval. Apply the normalized Abel
+limit at the squared variable, then use finite alternating bounds for
+the two strict estimates. Only the separate check of the printed decimal
+uses numerical bounds on Lean’s π.

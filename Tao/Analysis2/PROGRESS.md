@@ -36,7 +36,8 @@
 | 4 | §4.6, PDF 95 line 37 through PDF 100 line 43, Exercises 4.6.1–11 | 58 | 0 | 0 |
 | 4 | §4.6, complex-valued functions, series and Exercise 4.6.12, PDF 100–101 | 17 | 0 | 0 |
 | 4 | §4.7 through Theorem 4.7.5 and Exercises 4.7.1–3, PDF 102–104, plus PDF 101 line 3 | 41 | 0 | 0 |
-| **Total** | **866 records** | **858** | **0** | **8** |
+| 4 | §4.7 Exercises 4.7.4–9 on PDF 104–105, completing Chapter 4 | 18 | 0 | 0 |
+| **Total** | **884 records** | **876** | **0** | **8** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
@@ -67,7 +68,8 @@ proof of Exercise 4.5.10. Euler’s number is rounded to eight places
 in the text. The exact decimal prefix differs in its last digit.
 Both facts are proved.
 
-All twelve exercises of §4.6 are proved. Section 4.7 is complete through Theorem 4.7.5
-and Exercises 4.7.1–3. Euler’s formula resolves the noninjectivity
-remark on PDF 101. Next is Exercise 4.7.4 on PDF 104. Beyond that point
-only Exercise 4.7.10 and the page map are recorded.
+All twelve exercises of §4.6 are proved. All ten exercises of §4.7 are proved.
+Euler’s formula resolves the noninjectivity remark on PDF 101.
+
+All 43 exercises of Chapter 4 are covered. Next is Chapter 5 on PDF 107.
+Only the page map has been recorded for Chapters 5–8.
