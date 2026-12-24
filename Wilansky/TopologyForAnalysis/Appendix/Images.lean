@@ -76,8 +76,10 @@ theorem p370_l12 [NormalSpace X] (regular : Continuous f) (closed : IsClosedMap 
 abbrev NormalityDescendsAlongClosedSurjections := @p370_l12
 
 theorem p383_l07 [T4Space X] (regular : Continuous f) (closed : IsClosedMap f)
-    (onto : Function.Surjective f) : T4Space Y :=
-  ⟨closedImagePoints closed onto,p370_l12 regular closed onto⟩
+    (onto : Function.Surjective f) : T4Space Y := by
+  letI := closedImagePoints closed onto
+  letI := p370_l12 regular closed onto
+  infer_instance
 abbrev ClosedSurjectiveImagesTFour := @p383_l07
 
 theorem p381_l35 [T2Space X] (proper : IsProperMap f) (onto : Function.Surjective f) :
