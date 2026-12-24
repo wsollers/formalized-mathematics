@@ -1299,3 +1299,9 @@ corresponding ratio is bounded by the supremum in (10.24).
 Multiply by the positive product of input norms. If an entry is
 zero then multilinearity gives zero output and the product of
 the input norms also vanishes.
+
+In (10.28), PDF 69:51–53, the preceding finite-norm hypothesis
+remains in force. As in (10.26), take the map on one-tuples
+corresponding to the original linear transformation. Evaluating
+(10.27) on the tuple with entry x gives the printed non-strict
+inequality because the product of the input norms is just ‖x‖.

@@ -1,4 +1,5 @@
 import Zorich.MathematicalAnalysis2.Chapter10.TransformationNorm
+import Zorich.MathematicalAnalysis2.Chapter10.LinearTransformationNorm
 
 namespace Zorich.MathematicalAnalysis2.Chapter10
 open scoped ENNReal
@@ -27,5 +28,18 @@ theorem formula_10_27 (finite : definition_10_2_3 A < ∞) (x : ∀ i, X i) :
   exact (div_le_iff₀ positive).mp ratioBound
 
 abbrev MultilinearTransformationBound := @formula_10_27
+
+-- PDF 69:51–53. Apply (10.27) to the single argument x.
+-- Its norm is the only factor of the product on the right.
+theorem formula_10_28 {K : Type*} [RCLike K] {V W : Type*}
+    [NormedAddCommGroup V] [NormedSpace K V]
+    [NormedAddCommGroup W] [NormedSpace K W]
+    (L : V →ₗ[K] W) (finite : linearTransformationNorm L < ∞) (x : V) :
+    ‖L x‖ ≤ (linearTransformationNorm L).toReal * ‖x‖ := by
+  have bound := formula_10_27 ((p066_l23 K V W).symm L) finite (fun _ => x)
+  rw [Fin.prod_univ_one] at bound
+  exact bound
+
+abbrev LinearTransformationBound := @formula_10_28
 
 end Zorich.MathematicalAnalysis2.Chapter10

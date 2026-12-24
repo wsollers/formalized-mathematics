@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2.1 and §10.2.2 through (10.27)
-(printed pp. 1–52, PDF 18:1–69:50). The next passage begins at PDF 69:51.
+The source pass covers Chapter 9, §10.1, §10.2.1 and §10.2.2 through (10.28)
+(printed pp. 1–52, PDF 18:1–69:53). The next passage begins at PDF 69:54.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -34,8 +34,8 @@ Unreviewed material is outside the current counts.
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
 | §10.2.1 Definitions and examples | 66–68 | 22 | 1 | 0 | 23 |
-| §10.2.2 The norm of a transformation through (10.27) | 68–69 | 5 | 0 | 0 | 5 |
-| Cumulative | 18–69 | 621 | 14 | 27 | 662 |
+| §10.2.2 The norm of a transformation through (10.28) | 68–69 | 6 | 0 | 0 | 6 |
+| Cumulative | 18–69 | 622 | 14 | 27 | 663 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -425,6 +425,10 @@ specializes (10.24) and (10.25) to a single input, as in (10.26)
 derives (10.27) (`formula_10_27`) from Definition 3, treating
 zero arguments separately so that the estimate holds for all
 tuples.
+
+[TransformationBound](Chapter10/TransformationBound.lean)
+specializes the preceding estimate to a linear transformation
+in (10.28) (`formula_10_28`).
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
