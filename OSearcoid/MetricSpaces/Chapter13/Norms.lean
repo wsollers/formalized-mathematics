@@ -120,17 +120,13 @@ theorem p256_l05 {ι : Type*} [Fintype ι] (basis : Module.Basis ι K V) {m : �
           (norm_nonneg _)).trans_eq (mul_comm _ _))
 abbrev ACommonBasisLengthBoundControlsEveryExpansion := @p256_l05
 
-private theorem compactUnitSphere [FiniteDimensional K V] :
-    letI := normMetric source
-    IsCompact {x : V | first x = 1} := by
-  letI := asNormedGroup source
-  letI := asNormedSpace source
-  letI := FiniteDimensional.proper K V
-  change IsCompact {x : V | ‖x‖ = 1}
-  simpa only [Metric.sphere, dist_zero_right] using (isCompact_sphere (0 : V) 1)
+private theorem compactUnitSphere {E : Type*} [NormedAddCommGroup E] [NormedSpace K E]
+    [FiniteDimensional K E] : IsCompact {x : E | ‖x‖ = 1} := by
+  letI := FiniteDimensional.proper K E
+  simpa only [Metric.sphere, dist_zero_right] using (isCompact_sphere (0 : E) 1)
 
 include target in
-theorem p256_l19 [FiniteDimensional K V] :
+theorem p256_l19 [finite : FiniteDimensional K V] :
     (letI := normMetric source; hasConstant second) ∧
     IsCompact (second '' {x : V | first x = 1}) ∧ 0 ∉ second '' {x : V | first x = 1} := by
   letI := asNormedGroup source
@@ -144,7 +140,8 @@ theorem p256_l19 [FiniteDimensional K V] :
     rw [reflect, sub_zero, sub_zero] at estimate
     rw [Real.dist_eq]
     exact estimate.trans (control x y)
-  have compact : IsCompact {x : V | first x = 1} := compactUnitSphere source
+  have compact : IsCompact {x : V | first x = 1} :=
+    @compactUnitSphere K _ V (asNormedGroup source) (asNormedSpace source) finite
   refine ⟨⟨_, bounded⟩, compact.image (asLipschitz bounded).continuous, ?_⟩
   rintro ⟨x, unit, zero⟩
   have equal := (target.zero x).mp zero
@@ -152,12 +149,13 @@ theorem p256_l19 [FiniteDimensional K V] :
 abbrev EachOtherNormIsLipschitzAndTakesTheUnitSphereToACompactSetAvoidingZero := @p256_l19
 
 include target in
-theorem p256_l21 [FiniteDimensional K V] :
+theorem p256_l21 [finite : FiniteDimensional K V] :
     (letI := normMetric source; IsCompact {x : V | first x = 1}) ∧
     ∃ k > 0, (∀ x, first x = 1 → k ≤ second x) ∧ ∀ x, first x ≤ k⁻¹ * second x := by
   letI := asNormedGroup source
   letI := asNormedSpace source
-  have compact : IsCompact {x : V | first x = 1} := compactUnitSphere source
+  have compact : IsCompact {x : V | first x = 1} :=
+    @compactUnitSphere K _ V (asNormedGroup source) (asNormedSpace source) finite
   obtain ⟨C, positive, control⟩ := (theorem_13_5_4 source target).2
   have estimate (x : V) : first x ≤ C * second x := by
     have pair : first (x-0) ≤ C * second (x-0) := control x 0
