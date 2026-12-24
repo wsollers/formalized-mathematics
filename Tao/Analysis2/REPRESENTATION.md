@@ -715,6 +715,11 @@ gives uniform convergence after adding the error at x₀.
 
 The comparison in Exercise 3.7.1 tests every positive sequence of parameters
 tending to zero and every closed segment with zero in its interior.
+The family x³/(ε²+x²) comes from Example 1.2.10 of Analysis I
+(PDF 25–26). Its pointwise limit is x by division for x ≠ 0 and
+direct evaluation at zero. The quotient rule gives derivative zero
+at the origin for each ε > 0, whereas Theorem 3.7.1 would force
+any uniform derivative limit to equal one there.
 Exercise 3.7.2 uses the chord estimate from the mean value theorem.
 A pointwise bound on derivative differences is meaningful without
 bounded individual derivatives and follows whenever their uniform

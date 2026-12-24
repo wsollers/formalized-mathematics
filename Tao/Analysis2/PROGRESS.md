@@ -188,9 +188,12 @@ the base point recovers the prescribed value.
 Theorem 3.7.1 (`theorem_3_7_1`) now identifies every increment of
 that candidate by uniqueness of limits. Comparing the integral
 with constant integrands gives the derivative, and comparing it
-with the approximants gives uniform convergence. The three
-subsequent uses of the former derivative representation remain
-in the general-set development.
+with the approximants gives uniform convergence.
+For `exercise_3_7_1_comparison`, a local quotient calculation
+gives derivative zero at the origin for the family in the cited
+example. Applying Theorem 3.7.1 to a hypothetical uniform derivative
+limit gives derivative one there. The two subsequent series
+applications still use the former derivative representation.
 
 Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
 a corrected derivative formula for C¹ factors have both been checked.
