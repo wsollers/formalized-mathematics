@@ -111,6 +111,8 @@
     {"id":"p056_l42","pdf":[56,56],"printed":["39","39"],"lines":[42,45],"reason":"Historical footnote on Newton–Kantorovich terminology and biography."},
     {"id":"p057_l01","pdf":[57,57],"printed":["40","40"],"lines":[1,3],"reason":"Running head and exercise section heading."},
     {"id":"p058_l01","pdf":[58,58],"printed":["41","41"],"lines":[1,13],"reason":"Chapter title, section headings, motivation and reminder of the linear algebra background."},
-    {"id":"p059_l01","pdf":[59,59],"printed":["42","42"],"lines":[1,2],"reason":"Running head."}
+    {"id":"p059_l01","pdf":[59,59],"printed":["42","42"],"lines":[1,2],"reason":"Running head."},
+    {"id":"p059_l19","pdf":[59,59],"printed":["42","42"],"lines":[19,20],"reason":"Section heading and introduction."},
+    {"id":"p060_l01","pdf":[60,60],"printed":["43","43"],"lines":[1,2],"reason":"Running head."}
   ]
 }

@@ -927,3 +927,11 @@ These are eigenvectors of the left shift for distinct eigenvalues.
 This supplied argument gives the continuum lower bound for both
 real and complex sequences. The upper bound follows because the
 entire space has cardinality continuum.
+
+In §10.1.2 the norm is an explicit real-valued function on a
+vector space. The three printed axioms suffice to prove
+nonnegativity by adding x and −x. The scalar field norm stands
+for absolute value over ℝ or modulus over ℂ. The induced metric
+uses the metric axioms proved in §9.1.1. The Banach criterion
+rewrites the Cauchy and convergence conditions from §9.5.1 in
+terms of this norm, allowing different choices on one space.
