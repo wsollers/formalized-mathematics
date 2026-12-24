@@ -751,3 +751,18 @@ Conjugation acts on the partial sums. The bridge to `Complex.exp`
 comes after these arguments. At any nonzero center the usual logarithm
 coefficients give a finite radius independent of the constant term.
 The book leaves the global theory of complex logarithms aside.
+
+## §4.7 Trigonometric functions and the construction of π
+
+The two complex functions are defined by imaginary exponentials.
+Splitting each series into even and odd terms gives the trigonometric
+series. Their real restrictions are identified with the usual real
+functions. The addition formula and conjugation supply the real
+identities. All-degree coefficients with zeros at the opposite parity
+permit termwise differentiation and recentering.
+
+The proof of a positive sine zero integrates the cotangent derivative
+bound. The infimum construction of π, Euler’s identity, periodicity and
+the zero sets are proved before identifying this infimum with Lean’s
+real π. The identity also distinguishes the two arguments needed for
+the noninjectivity remark in §4.6.

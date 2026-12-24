@@ -105,3 +105,10 @@ import Tao.Analysis2.Chapter04.ComplexPowerSeries
 import Tao.Analysis2.Chapter04.ComplexRatioTest
 import Tao.Analysis2.Chapter04.ComplexExponential
 import Tao.Analysis2.Chapter04.ComplexLogRadius
+import Tao.Analysis2.Chapter04.TrigonometricSeries
+import Tao.Analysis2.Chapter04.TrigonometricRealParts
+import Tao.Analysis2.Chapter04.TrigonometricExpansion
+import Tao.Analysis2.Chapter04.TrigonometricLaws
+import Tao.Analysis2.Chapter04.PositiveSineZero
+import Tao.Analysis2.Chapter04.FirstPositiveSineZero
+import Tao.Analysis2.Chapter04.TrigonometricPeriod
