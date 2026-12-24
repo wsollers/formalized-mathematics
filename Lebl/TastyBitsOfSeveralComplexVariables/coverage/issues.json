@@ -14,7 +14,6 @@
     {"id":"exercise_2_1_15","pdf":[52,52],"lines":[5,9],"issue":"A domain allowing a common patch but no common strict-superset extension needs a slit construction with a bump and a global obstruction at every possible crossing."},
     {"id":"example_2_1_6","pdf":[52,52],"lines":[10,24],"issue":"Missing the totally real removal theorem and a real orthogonal identification of the two complements."},
     {"id":"exercise_2_1_16","pdf":[53,53],"lines":[37,39],"issue":"Pullback zeros may accumulate at the parameter boundary. The compactness step for excluding remote branches is unjustified for an open disc."},
-    {"id":"exercise_2_1_17","pdf":[53,53],"lines":[40,42],"issue":"No gluing proof on a finite cover controlling overlaps by injectivity."},
     {"id":"exercise_2_1_18","pdf":[53,53],"lines":[43,48],"issue":"Normal families only control compact interior sets, not uniform convergence on the closed parameter disc; a boundary argument is missing."},
     {"id":"p072_l44","pdf":[72,72],"lines":[44,46],"issue":"No local biholomorphic invariant obstructing that elimination is constructed."},
     {"id":"p075_l16","pdf":[75,75],"lines":[16,23],"issue":"No explicit local obstruction to convexifying all nearby points."},

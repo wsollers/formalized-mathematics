@@ -189,17 +189,22 @@ private lemma disc_hull {g : ℂ → Space n} (d : p034_l04 g)
 
 -- Compactness is needed only on the limiting rim. At an approximating
 -- centre the maximum principle puts the whole analytic disc in its rim hull.
-theorem theorem_2_1_7 {g : ℂ → Space n} {G : ℕ → ℂ → Space n}
+private lemma patchesAtApproximatingDisc {g : ℂ → Space n} {G : ℕ → ℂ → Space n}
     (o : IsOpen U) (d : p034_l04 g) (discs : ∀ i, p034_l04 (G i))
     (inside : ∀ i, MapsTo (G i) (closure Chapter00.UnitDisc) U)
     (rim : MapsTo g (frontier Chapter00.UnitDisc) U)
     (lim : TendstoUniformlyOn G g atTop (closure Chapter00.UnitDisc)) :
-    ∃ s > 0, ∀ p ∈ g '' closure Chapter00.UnitDisc, ∃ V, patch U (ball p s) V := by
+    ∃ s > 0, ∀ᶠ i in atTop, ∀ z ∈ closure Chapter00.UnitDisc,
+      ∃ V, G i z ∈ V ∧ patch U (ball (g z) s) V := by
   by_cases full : U = univ
   · subst U
-    exact ⟨1,one_pos,fun p _ => ⟨ball p 1,isOpen_ball,⟨p,mem_ball_self one_pos⟩,
+    refine ⟨1,one_pos,?_⟩
+    filter_upwards [Metric.tendstoUniformlyOn_iff.mp lim 1 one_pos] with i hi
+    intro z hz
+    have mem : G i z ∈ ball (g z) 1 := mem_ball'.mpr (hi z hz)
+    exact ⟨ball (g z) 1,mem,isOpen_ball,⟨_,mem⟩,
       subset_inter (subset_univ _) Subset.rfl,⟨isOpen_ball,isConnected_ball one_pos⟩,
-      fun f df => ⟨f,df.mono (subset_univ _),fun _ _ => rfl⟩⟩⟩
+      fun f df => ⟨f,df.mono (subset_univ _),fun _ _ => rfl⟩⟩
   let R := frontier Chapter00.UnitDisc
   have one : (1:ℂ) ∈ R := by simp [R,Chapter00.p009_l21.2]
   have c : IsCompact R := isBounded_ball.isCompact_closure.of_isClosed_subset
@@ -227,7 +232,8 @@ theorem theorem_2_1_7 {g : ℂ → Space n} {G : ℕ → ℂ → Space n}
       (isOpen_ball.mem_nhds (show euclid n 0 ∈ ball 0 (r/2) by simpa using half_pos hr)))
   let s := min δ (b/2)
   have hs : 0 < s := lt_min hδ (half_pos hb)
-  obtain ⟨i,hi⟩ := (Metric.tendstoUniformlyOn_iff.mp lim s hs).exists
+  refine ⟨s,hs,?_⟩
+  filter_upwards [Metric.tendstoUniformlyOn_iff.mp lim s hs] with i hi
   have ci := c.image_of_continuousOn ((discs i).2.mono frontier_subset_closure)
   have ki : p090_l48 (G i '' R) U := by
     rw [p090_l48,ci.isClosed.closure_eq]
@@ -237,8 +243,7 @@ theorem theorem_2_1_7 {g : ℂ → Space n} {G : ℕ → ℂ → Space n}
     exact (show r < distToBoundary U (G i t) from sub
       (closedBall_subset_cthickening (mem_image_of_mem _ ht) δ
         (mem_closedBall'.mpr ((hi _ (frontier_subset_closure ht)).le.trans (min_le_left _ _))))).le
-  refine ⟨s,hs,?_⟩
-  rintro _ ⟨z,hz,rfl⟩
+  intro z hz
   obtain ⟨V,mem,ov,_,sv,_,ext⟩ := directional_extension o ki
     (disc_hull (discs i) (inside i) hz) hr bound (half_pos hr) (half_lt_self hr)
   have fit : ball (g z) s ⊆ euclid n ⁻¹' ball (euclid n (G i z)) (r/2) := by
@@ -249,11 +254,183 @@ theorem theorem_2_1_7 {g : ℂ → Space n} {G : ℕ → ℂ → Space n}
     have u := small (show y - G i z ∈ ball 0 b from mem_ball_zero_iff.mpr
       (by rw [← dist_eq_norm]; linarith))
     simpa only [mem_preimage,mem_ball,map_sub,dist_zero_right,dist_eq_norm,sub_zero] using u
-  refine ⟨V ∩ ball (g z) s,ov.inter isOpen_ball,⟨G i z,mem,mem_ball'.mpr (hi z hz)⟩,
+  refine ⟨V ∩ ball (g z) s,⟨mem,mem_ball'.mpr (hi z hz)⟩,
+    ov.inter isOpen_ball,⟨G i z,mem,mem_ball'.mpr (hi z hz)⟩,
     fun y hy => ⟨(sv hy.1).1,hy.2⟩,⟨isOpen_ball,isConnected_ball hs⟩,fun f df => ?_⟩
   obtain ⟨F,dF,e⟩ := ext f df
   exact ⟨F,dF.mono fit,e.mono inter_subset_left⟩
+
+theorem theorem_2_1_7 {g : ℂ → Space n} {G : ℕ → ℂ → Space n}
+    (o : IsOpen U) (d : p034_l04 g) (discs : ∀ i, p034_l04 (G i))
+    (inside : ∀ i, MapsTo (G i) (closure Chapter00.UnitDisc) U)
+    (rim : MapsTo g (frontier Chapter00.UnitDisc) U)
+    (lim : TendstoUniformlyOn G g atTop (closure Chapter00.UnitDisc)) :
+    ∃ s > 0, ∀ p ∈ g '' closure Chapter00.UnitDisc, ∃ V, patch U (ball p s) V := by
+  obtain ⟨s,hs,patches⟩ := patchesAtApproximatingDisc o d discs inside rim lim
+  obtain ⟨i,branches⟩ := patches.exists
+  refine ⟨s,hs,?_⟩
+  rintro _ ⟨z,hz,rfl⟩
+  obtain ⟨V,_,h⟩ := branches z hz
+  exact ⟨V,h⟩
 abbrev UniformDiscContinuation := @theorem_2_1_7
+
+section EmbeddedDisc
+local notation "D" => (closure Chapter00.UnitDisc)
+local notation "Rim" => frontier Chapter00.UnitDisc
+variable {g h : ℂ → Space n}
+
+-- If two image points are close, so are their parameters. Compactness
+-- and injectivity separate the pairs a fixed distance apart.
+private lemma closeParameters (d : p034_l04 g) (one : InjOn g D) {δ : ℝ} (hd : 0 < δ) :
+    ∃ ε > 0, ∀ z ∈ D, ∀ w ∈ D, dist (g z) (g w) < ε → dist z w < δ := by
+  let S := (D ×ˢ D) ∩ {p : ℂ × ℂ | δ ≤ dist p.1 p.2}
+  have compact : IsCompact D := isBounded_ball.isCompact_closure
+  have pairs : IsCompact S := (compact.prod compact).inter_right
+    (isClosed_le continuous_const (continuous_fst.dist continuous_snd))
+  let separation (p : ℂ × ℂ) := dist (g p.1) (g p.2)
+  by_cases ne : S.Nonempty
+  · have fst : ContinuousOn (g ∘ Prod.fst) S :=
+      d.2.comp continuous_fst.continuousOn fun _ h => h.1.1
+    have snd : ContinuousOn (g ∘ Prod.snd) S :=
+      d.2.comp continuous_snd.continuousOn fun _ h => h.1.2
+    have cont : ContinuousOn separation S := continuous_dist.comp_continuousOn (fst.prodMk snd)
+    obtain ⟨p,hp,least⟩ := pairs.exists_isMinOn ne cont
+    have pos : 0 < separation p := by
+      apply dist_pos.mpr
+      intro eq
+      have far : δ ≤ dist p.1 p.2 := hp.2
+      rw [one hp.1.1 hp.1.2 eq,dist_self] at far
+      exact hd.not_ge far
+    exact ⟨_,pos,fun z hz w hw close =>
+      lt_of_not_ge fun far => close.not_ge (least (show (z,w) ∈ S from ⟨⟨hz,hw⟩,far⟩))⟩
+  exact ⟨1,one_pos,fun z hz w hw _ => lt_of_not_ge fun far => ne ⟨(z,w),⟨hz,hw⟩,far⟩⟩
+
+-- Continue agreement with f along the image of a short parameter
+-- segment in the same approximating disc.
+private lemma moveAgreement {F : Space n → ℂ} (o : IsOpen U) (df : DifferentiableOn ℂ f U)
+    (oh : ContinuousOn h D) (inside : MapsTo h D U) (openV : IsOpen V)
+    (branch : DifferentiableOn ℂ F V) {z w : ℂ} (hz : z ∈ D) (hw : w ∈ D)
+    (path : MapsTo h (segment ℝ z w) V) (start : F =ᶠ[𝓝 (h z)] f) :
+    F =ᶠ[𝓝 (h w)] f := by
+  let C := connectedComponentIn (U ∩ V) (h z)
+  have fit : C ⊆ U ∩ V := connectedComponentIn_subset _ _
+  have op : IsOpen C := (o.inter openV).connectedComponentIn
+  have seg : segment ℝ z w ⊆ D := (convex_ball (0 : ℂ) 1).closure.segment_subset hz hw
+  have connected := (convex_segment z w).isPreconnected.image h (oh.mono seg)
+  have incl : h '' segment ℝ z w ⊆ U ∩ V :=
+    image_subset_iff.mpr fun t ht => ⟨inside (seg ht),path ht⟩
+  have both : h '' segment ℝ z w ⊆ C :=
+    connected.subset_connectedComponentIn (mem_image_of_mem h (left_mem_segment ℝ z w)) incl
+  have beginAt : h z ∈ C := both (mem_image_of_mem h (left_mem_segment ℝ z w))
+  have endAt : h w ∈ C := both (mem_image_of_mem h (right_mem_segment ℝ z w))
+  have agreement := p025_l23 ⟨op,⟨⟨_,beginAt⟩,isPreconnected_connectedComponentIn⟩⟩
+    (of_joint op (branch.mono (fit.trans inter_subset_right)))
+    (of_joint op (df.mono (fit.trans inter_subset_left))) beginAt start
+  exact agreement.eventuallyEq_of_mem (op.mem_nhds endAt)
+
+-- Pairwise agreement suffices to select a single holomorphic
+-- representative on the union. The neighborhoods are fixed in advance.
+private lemma glueDiscBalls {ι : Type} {B : ι → Set (Space n)}
+    (op : ∀ i, IsOpen (B i)) (F : ι → Space n → ℂ)
+    (df : ∀ i, DifferentiableOn ℂ (F i) (B i))
+    (agree : ∀ i j, EqOn (F i) (F j) (B i ∩ B j)) :
+    ∃ H, DifferentiableOn ℂ H (⋃ i, B i) ∧ ∀ i, EqOn H (F i) (B i) := by
+  classical
+  let H (x : Space n) := if h : ∃ i, x ∈ B i then F h.choose x else 0
+  have restrict (i) : EqOn H (F i) (B i) := by
+    intro x hx
+    have use : ∃ j, x ∈ B j := ⟨i,hx⟩
+    rw [show H x = F use.choose x from dif_pos use]
+    exact agree _ _ ⟨use.choose_spec,hx⟩
+  refine ⟨H,fun x hx => ?_,restrict⟩
+  obtain ⟨i,hi⟩ := mem_iUnion.mp hx
+  have near := (op i).mem_nhds hi
+  exact ((df i |>.differentiableAt near).congr_of_eventuallyEq
+    ((restrict i).eventuallyEq_of_mem near)).differentiableWithinAt
+
+-- Exercise 2.1.17. Use balls of radius s for the local extensions,
+-- then shrink to a common radius r before comparing overlaps.
+theorem exercise_2_1_17 {G : ℕ → ℂ → Space n}
+    (o : IsOpen U) (d : p034_l04 g) (discs : ∀ i, p034_l04 (G i))
+    (inside : ∀ i, MapsTo (G i) D U) (rim : MapsTo g Rim U)
+    (lim : TendstoUniformlyOn G g atTop D) (one : InjOn g D) :
+    ∃ W V, IsOpen W ∧ g '' D ⊆ W ∧ IsOpen V ∧ g '' Rim ⊆ V ∧ V ⊆ U ∩ W ∧
+      ∀ f : Space n → ℂ, DifferentiableOn ℂ f U →
+        ∃ H, DifferentiableOn ℂ H W ∧ EqOn H f V := by
+  obtain ⟨s,hs,patches⟩ := patchesAtApproximatingDisc o d discs inside rim lim
+  have compact : IsCompact D := isBounded_ball.isCompact_closure
+  have compactRim : IsCompact Rim :=
+    compact.of_isClosed_subset isClosed_frontier frontier_subset_closure
+  have imageRim := compactRim.image_of_continuousOn (d.2.mono frontier_subset_closure)
+  obtain ⟨b,hb,thick⟩ := imageRim.exists_cthickening_subset_open o (image_subset_iff.mpr rim)
+  obtain ⟨δ,hd,small⟩ := Metric.uniformContinuousOn_iff.mp
+    (compact.uniformContinuousOn_of_continuous d.2) (s/2) (half_pos hs)
+  obtain ⟨ε,he,close⟩ := closeParameters d one hd
+  let r := min b (min (s/2) (ε/2))
+  have hr : 0 < r := lt_min hb (lt_min (half_pos hs) (half_pos he))
+  have rb : r ≤ b := min_le_left _ _
+  have rs : r ≤ s/2 := (min_le_right _ _).trans (min_le_left _ _)
+  have re : r ≤ ε/2 := (min_le_right _ _).trans (min_le_right _ _)
+  obtain ⟨i,branches,approx⟩ := (patches.and (Metric.tendstoUniformlyOn_iff.mp lim r hr)).exists
+  let B (z : ℂ) := ball (g z) r
+  have fit (z) : B z ⊆ ball (g z) s := ball_subset_ball (rs.trans (half_lt_self hs).le)
+  have covers (z) (hz : z ∈ D) : G i z ∈ B z := mem_ball'.mpr (approx z hz)
+  have safe (z) (hz : z ∈ Rim) : B z ⊆ U :=
+    (ball_subset_closedBall.trans (closedBall_subset_closedBall rb)).trans
+      ((closedBall_subset_cthickening (mem_image_of_mem g hz) b).trans thick)
+  let W := ⋃ z : D, B z
+  let V := ⋃ z : Rim, B z
+  refine ⟨W,V,isOpen_iUnion (fun _ => isOpen_ball),?_,
+    isOpen_iUnion (fun _ => isOpen_ball),?_,?_,fun f df => ?_⟩
+  · rintro _ ⟨z,hz,rfl⟩
+    exact mem_iUnion.mpr ⟨⟨z,hz⟩,mem_ball_self hr⟩
+  · rintro _ ⟨z,hz,rfl⟩
+    exact mem_iUnion.mpr ⟨⟨z,hz⟩,mem_ball_self hr⟩
+  · intro x hx
+    obtain ⟨z,hz⟩ := mem_iUnion.mp hx
+    exact ⟨safe z z.property hz,mem_iUnion.mpr ⟨⟨z,frontier_subset_closure z.property⟩,hz⟩⟩
+  have localBranch (z : D) : ∃ F, DifferentiableOn ℂ F (ball (g z) s) ∧ F =ᶠ[𝓝 (G i z)] f := by
+    obtain ⟨A,point,op,_,_,_,ext⟩ := branches z z.property
+    obtain ⟨F,dF,eq⟩ := ext f df
+    exact ⟨F,dF,eq.eventuallyEq_of_mem (op.mem_nhds point)⟩
+  choose F dF agree using localBranch
+  have overlap (z w : D) : EqOn (F z) (F w) (B z ∩ B w) := by
+    intro x hx
+    have near : dist (w : ℂ) z < δ := by
+      apply close w w.property z z.property
+      have left := mem_ball'.mp hx.2
+      have right := mem_ball.mp hx.1
+      linarith [dist_triangle (g w) x (g z)]
+    have path : MapsTo (G i) (segment ℝ (z : ℂ) w) (ball (g z) s) := by
+      intro t ht
+      have td := (convex_ball (0 : ℂ) 1).closure.segment_subset z.property w.property ht
+      have tz := (convex_ball (z : ℂ) δ).segment_subset (mem_ball_self hd) (mem_ball.mpr near) ht
+      have diff := small z z.property t td (mem_ball'.mp tz)
+      apply mem_ball'.mpr
+      linarith [dist_triangle (g z) (g t) (G i t),approx t td]
+    have move := moveAgreement o df (discs i).2 (inside i) isOpen_ball (dF z)
+      z.property w.property path (agree z)
+    let I := ball (g z) s ∩ ball (g w) s
+    have op : IsOpen I := isOpen_ball.inter isOpen_ball
+    have hit : G i w ∈ I := ⟨path (right_mem_segment ℝ _ _),fit w (covers w w.property)⟩
+    have domain : Chapter00.p006_l08 I :=
+      ⟨op,((convex_ball _ _).inter (convex_ball _ _)).isConnected ⟨_,hit⟩⟩
+    exact p025_l23 domain (of_joint op ((dF z).mono inter_subset_left))
+      (of_joint op ((dF w).mono inter_subset_right)) hit (move.trans (agree w).symm)
+      ⟨fit z hx.1,fit w hx.2⟩
+  obtain ⟨H,hol,restrict⟩ := glueDiscBalls (B := fun z : D => B z)
+    (fun _ => isOpen_ball) F (fun z => (dF z).mono (fit z)) overlap
+  refine ⟨H,hol,fun x hx => ?_⟩
+  obtain ⟨w,hw⟩ := mem_iUnion.mp hx
+  let z : D := ⟨w,frontier_subset_closure w.property⟩
+  have region : Chapter00.p006_l08 (B z) := ⟨isOpen_ball,isConnected_ball hr⟩
+  exact (restrict z hw).trans (p025_l23 region
+    (of_joint region.1 ((dF z).mono (fit z))) (of_joint region.1 (df.mono (safe w w.property)))
+    (covers z z.property) (agree z) hw)
+
+abbrev ContinuationAroundEmbeddedDisc := @exercise_2_1_17
+
+end EmbeddedDisc
 
 theorem p052_l36 {g : ℂ → Space n} {G : ℕ → ℂ → Space n}
     (o : IsOpen U) (d : p034_l04 g) (discs : ∀ i, p034_l04 (G i))
