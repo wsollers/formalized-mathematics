@@ -59,14 +59,15 @@ theorem p259_l04 (length : AbsoluteValueFunction p) :
   refine { continuous_inv := p258_l56 length, continuous_mul := ?_ }
   apply SeqContinuous.continuous
   rintro u ⟨x,y⟩ limit
-  have first : Tendsto (fun n => p ((u n).1⁻¹*x)) atTop (𝓝 0) :=
-    tendsto_iff_dist_tendsto_zero.mp limit.fst
-  have second : Tendsto (fun n => p ((u n).2⁻¹*y)) atTop (𝓝 0) :=
-    tendsto_iff_dist_tendsto_zero.mp limit.snd
+  have first := tendsto_iff_dist_tendsto_zero.mp limit.fst_nhds
+  have second := tendsto_iff_dist_tendsto_zero.mp limit.snd_nhds
+  change Tendsto (fun n => p ((u n).1⁻¹*x)) atTop (𝓝 0) at first
+  change Tendsto (fun n => p ((u n).2⁻¹*y)) atTop (𝓝 0) at second
   have changeFrame := length.conjugate y⁻¹ (fun n => (u n).1⁻¹*x) first
+  have upper := second.add changeFrame
+  rw [zero_add] at upper
   apply tendsto_iff_dist_tendsto_zero.mpr
-  refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
-    (by simpa only [zero_add] using second.add changeFrame)
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds upper
     (fun _ => dist_nonneg) (fun n => ?_)
   change p (((u n).1 * (u n).2)⁻¹ * (x*y)) ≤ _
   simpa [mul_assoc] using length.triangle ((u n).2⁻¹*y) (y⁻¹*((u n).1⁻¹*x)*y⁻¹⁻¹)
@@ -112,12 +113,12 @@ theorem problem_12_1_1 (length : AbsoluteValueFunction p) :
   refine ⟨fun metric x nonunit => ?_,fun positive =>
     ⟨example_12_1_1 length.toLengthLaws, fun x y different => positive _ ?_⟩⟩
   · simpa [LeftDistance,p258_l45] using metric.2 1 x (Ne.symm nonunit)
-  simpa using different
+  exact fun unit => different (inv_mul_eq_one.mp unit)
 abbrev PositiveLengthCharacterizesMetrics := @problem_12_1_1 -- 267:38-39
 
 theorem problem_12_1_2 [PseudoMetricSpace G] :
     LeftInvariant (dist : G → G → ℝ) ↔ ∀ a : G, Function.Injective (a * ·) ∧ Isometry (a * ·) :=
-  ⟨fun left a => ⟨mul_left_cancel,Isometry.of_dist_eq (left a)⟩,
+  ⟨fun left a => ⟨mul_right_injective a,Isometry.of_dist_eq (left a)⟩,
     fun translations a x y => (translations a).2.dist_eq x y⟩
 abbrev LeftTranslationsAreIsometries := @problem_12_1_2 -- 267:40 Isometry.of_dist_eq
 
@@ -137,11 +138,12 @@ theorem problem_12_1_7_b (length : AbsoluteValueFunction p) :
     IsTopologicalGroup G := by
   let leftMetric := asSpace (example_12_1_1 length.toLengthLaws)
   let rightMetric := asSpace (problem_12_1_7_a length.toLengthLaws).1
-  have same : leftMetric.toTopologicalSpace = rightMetric.toTopologicalSpace := by
+  let leftTopology := leftMetric.toUniformSpace.toTopologicalSpace
+  let rightTopology := rightMetric.toUniformSpace.toTopologicalSpace
+  have same : leftTopology = rightTopology := by
     letI := leftMetric
     haveI : IsTopologicalGroup G := p259_l04 length
-    have pull : rightMetric.toTopologicalSpace =
-        TopologicalSpace.induced (Inv.inv : G → G) leftMetric.toTopologicalSpace := by
+    have pull : rightTopology = TopologicalSpace.induced (Inv.inv : G → G) leftTopology := by
       apply TopologicalSpace.ext_nhds
       intro x
       rw [nhds_induced]
@@ -154,7 +156,7 @@ theorem problem_12_1_7_b (length : AbsoluteValueFunction p) :
       exact basis.ext ((Metric.nhds_basis_ball (x := x⁻¹)).comap Inv.inv)
         (fun r pos => ⟨r,pos,(balls r).ge⟩) (fun r pos => ⟨r,pos,(balls r).le⟩)
     exact (Homeomorph.inv G).isInducing.eq_induced.trans pull.symm
-  change @IsTopologicalGroup G rightMetric.toTopologicalSpace _
+  change @IsTopologicalGroup G rightTopology _
   rw [← same]
   exact p259_l04 length
 abbrev RightLengthTopologyGroupLaw := @problem_12_1_7_b -- 267:60-62
@@ -205,8 +207,8 @@ theorem problem_12_1_9_note (metric : IsSemimetric d) (both : BiInvariant d) :
   have length := (problem_12_1_9_a laws central).1
   have same : LeftDistance (fun x => d x 1) = d := funext fun x => funext (p259_l26 both.1 metric x)
   have transfer : ∀ {other : G → G → ℝ} (valid : IsSemimetric other), d = other →
-      @IsTopologicalGroup G (asSpace valid).toTopologicalSpace _ →
-      @IsTopologicalGroup G (asSpace metric).toTopologicalSpace _ := by
+      @IsTopologicalGroup G (asSpace valid).toUniformSpace.toTopologicalSpace _ →
+      @IsTopologicalGroup G (asSpace metric).toUniformSpace.toTopologicalSpace _ := by
     rintro _ valid rfl law
     exact law
   exact transfer (example_12_1_1 laws) same.symm (p259_l04 length)
