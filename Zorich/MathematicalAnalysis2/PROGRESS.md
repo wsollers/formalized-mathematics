@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1 and §10.2.1 through Example 11 and (10.23)
-(printed pp. 1–51, PDF 18:1–68:44). The next passage begins at PDF 68:45.
+The source pass covers Chapter 9, §10.1 and §10.2.1
+(printed pp. 1–51, PDF 18:1–68:48). The next passage begins at PDF 68:49.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -33,8 +33,8 @@ Unreviewed material is outside the current counts.
 | §10.1.2 Norms in vector spaces | 59–61 | 41 | 0 | 0 | 41 |
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
-| §10.2.1 Definitions and examples through Example 11 and (10.23) | 66–68 | 21 | 1 | 0 | 22 |
-| Cumulative | 18–68 | 615 | 14 | 27 | 656 |
+| §10.2.1 Definitions and examples | 66–68 | 22 | 1 | 0 | 23 |
+| Cumulative | 18–68 | 616 | 14 | 27 | 657 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -401,6 +401,11 @@ The supplied converse combines the component identities.
 derives the matrix formula (10.23) for §10.2.1 Example 11
 (`example_10_2_11`) by combining Examples 9 and 10.
 The supplied converse reverses the same two steps.
+
+[RealMatrixAction](Chapter10/RealMatrixAction.lean) specializes
+(10.23) to real coordinates for `p068_l45`. The scalar of
+each entry is its value at one. The supplied uniqueness check
+uses the images of the coordinate unit vectors.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

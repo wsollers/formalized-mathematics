@@ -94,3 +94,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.DeterminantFunctional
 import Zorich.MathematicalAnalysis2.Chapter10.MapsFromProducts
 import Zorich.MathematicalAnalysis2.Chapter10.MapsIntoProducts
 import Zorich.MathematicalAnalysis2.Chapter10.MapsBetweenProducts
+import Zorich.MathematicalAnalysis2.Chapter10.RealMatrixAction

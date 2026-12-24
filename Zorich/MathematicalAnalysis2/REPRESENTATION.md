@@ -1256,3 +1256,10 @@ output space. Example 10 produces a linear map for each row.
 Restricting that map to the input axes as in Example 9 gives
 its entries. The converse first uses Example 9 to show each row
 sum is linear and then assembles them using Example 10.
+
+At PDF 68:45–48 the component spaces are real lines. For an
+entry map L, homogeneity applied to t times one gives L(t) = L(1)t.
+Substitution in (10.23) gives the ordinary numerical matrix action
+with n rows and m columns. Evaluating at each unit vector recovers
+the corresponding column. Conversely, real scalar multiplication
+defines linear entry maps, so Example 11 applies.
