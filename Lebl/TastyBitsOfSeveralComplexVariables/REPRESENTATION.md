@@ -786,6 +786,14 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   where the line and the isolated origin have different local
   dimensions. In higher codimension the proof supplies the missing
   reduction to the plane instead of assuming local parametrization.
+- For the general Nullstellensatz on p. 184, Lebl states the
+  theorem without a full proof. The proof supplied here uses
+  Weierstrass division on finitely many generators. Each scalar
+  combination gives a resultant vanishing as a germ. Along a
+  hypothetical sequence of bad fibers only countably many
+  scalars are exceptional, so a single choice detects a common
+  root on the sequence. This avoids intersecting infinitely many
+  neighborhoods. Integrality modulo the prime finishes the induction.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**
