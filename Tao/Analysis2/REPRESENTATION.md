@@ -803,9 +803,20 @@ the area 4u/3 under 1 − nx² on [−u,u]. Each lower step function
 for this quadratic extends by zero to a minorant of the kernel on
 [−1,1], by part (a) on [−u,u] and nonnegativity elsewhere.
 The lower Darboux integral is therefore at least 4u/3 ≥ u.
-The zero exponent has no real reciprocal square
-root and is unnecessary for the normalization. The discussion of
-the Dirac delta in Remark 3.8.7 gives motivation for the approximation
+The zero exponent has no real reciprocal square root and is
+unnecessary for the normalization.
+
+For Lemma 3.8.8 choose n positive with n(1−δ²)ⁿ < ε. If the
+kernel has integral A, then 1/A ≤ √n ≤ n. Scaling the lower
+and upper steps by 1/A multiplies their areas by this positive
+factor, so the extended polynomial has unit integral. Its values
+at both endpoints vanish, ensuring continuity after extension by
+zero. The upper bound on 1/A gives the stated tail estimate.
+`ApproximationToIdentity` records these conditions as in
+Definition 3.8.6. The earlier convolution estimates use the
+same polynomial construction with their own integral relation.
+
+The discussion of the Dirac delta in Remark 3.8.7 gives motivation for the approximation
 and specifies no topology or mode of convergence to a distribution.
 
 ## §3.8 Convolution and uniform polynomial approximation

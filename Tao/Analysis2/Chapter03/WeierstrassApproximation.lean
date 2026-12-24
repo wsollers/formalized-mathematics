@@ -18,7 +18,7 @@ theorem corollary_3_8_15 (hf : Continuous f) (hs : SupportedOn 0 1 f) (hε : 0 <
   let η := ε/(1+4*M)
   have hη : 0 < η := by unfold η; positivity
   obtain ⟨δ,hδ,h⟩ := hu _ hη
-  obtain ⟨g,hg,hp⟩ := lemma_3_8_8 hη (lt_min hδ (by norm_num : (0:ℝ) < 1/2))
+  obtain ⟨g,hg,hp⟩ := kernelForConvolution hη (lt_min hδ (by norm_num : (0:ℝ) < 1/2))
     (lt_of_le_of_lt (min_le_right _ _) (by norm_num))
   refine ⟨Convolution f g,lemma_3_8_13 hf hg.2.2.2.2.2.1 hs hp,fun x _ => ?_⟩
   exact (lemma_3_8_14 hf hs hM hb (fun y z hy => h y z (lt_min_iff.mp hy).1) hg x).trans

@@ -74,12 +74,12 @@ theorem exercise_3_8_3 (hf : Continuous f) (hs : CompactlySupported f) :
 
 abbrev CompactSupportBoundAndUniformContinuity := @exercise_3_8_3
 
-def definition_3_8_6 (ε δ : ℝ) (g : ℝ → ℝ) : Prop :=
+/-- Integral convention used by the existing convolution estimates.
+The Darboux formulation of Definition 3.8.6 is `ApproximationToIdentity`. -/
+def ApproximateIdentity (ε δ : ℝ) (g : ℝ → ℝ) : Prop :=
   0 < ε ∧ 0 < δ ∧ δ < 1 ∧ SupportedOn (-1) 1 g ∧
   (∀ x ∈ Icc (-1) 1, 0 ≤ g x) ∧ Continuous g ∧ CompactIntegral g 1 ∧
   ∀ x, δ ≤ |x| → |x| ≤ 1 → |g x| ≤ ε
-
-abbrev ApproximateIdentity := definition_3_8_6
 
 end
 

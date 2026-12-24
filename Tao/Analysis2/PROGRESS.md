@@ -221,9 +221,11 @@ support interval is immaterial by comparing lower and upper step
 functions on a common interval. Definition 3.8.4 uses the local
 Darboux integral. Exercise 3.8.2(b) (`exercise_3_8_2_b`)
 now bounds the kernel integral by extending each lower step
-function of the quadratic minorant by zero. The existing
-convolution and normalization arguments still use their
-earlier Riemann relation.
+function of the quadratic minorant by zero.
+Lemma 3.8.8 (`lemma_3_8_8`, also Exercise 3.8.2(c))
+normalizes the polynomial by scaling upper and lower sums
+and bounds its tail by n(1−δ²)ⁿ. The existing convolution
+estimates still use the earlier Riemann relation.
 
 Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
 a corrected derivative formula for C¹ factors have both been checked.
