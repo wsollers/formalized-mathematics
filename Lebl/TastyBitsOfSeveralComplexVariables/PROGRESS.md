@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 263 modules and the book aggregate is
+The build target for all 264 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 209 source records
+[issue register](coverage/issues.json) tracks the 208 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 234 | 15 | 41 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 235 | 15 | 40 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1721** | **103** | **209** |
+| **Total** | **371 of 371 exercise headings** | **1722** | **103** | **208** |
 
 ## Chapter00
 
@@ -1059,6 +1059,13 @@ Theorem 6.6.1 (p. 188, `theorem_6_6_1`) now combines the
 principal ideal from Exercise 6.6.3 with the local zero germ
 recovery of Exercise 6.5.2. The same equation defines the original
 analytic germ and generates its full vanishing ideal.
+
+Corollary 6.6.3 (p. 189, `corollary_6_6_3`) uses the same
+finite component factors. Near a point off the discriminant, a
+connected graph patch stays in its component. Each component is
+therefore contained in the regular locus of its own factor and
+is dense there. This gives both the dimension and the connected
+regular locus after returning to the original coordinates.
 
 Open work includes the general analytic Nullstellensatz,
 singular-locus analyticity and dimension bounds, factor multiplicities,

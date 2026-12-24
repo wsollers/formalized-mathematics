@@ -703,6 +703,9 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   restricts to the prepared cylinder. `ReducedProduct` proves the
   simple-root assertion and vanishing of the division remainder.
   The quotient defines a holomorphic germ even at a singular point.
+- Corollary 6.6.3 uses a finite family in one open neighborhood
+  of the base point. Each member is a pure hypersurface with
+  connected regular locus. The empty germ uses an empty family.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**
