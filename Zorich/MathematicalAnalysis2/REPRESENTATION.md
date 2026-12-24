@@ -1284,3 +1284,10 @@ normalized output is exactly the ratio from (10.24). Each tuple
 so obtained consists of unit vectors, and every unit tuple maps
 to itself. Both suprema are taken in the same extended order as
 Definition 3. No boundedness assumption is needed.
+
+For PDF 69:38–44, regard the linear transformation as a map on
+one-tuples via the identification of §10.2.1. The denominator in
+(10.24) then has a single factor. Sending a vector to its one-tuple
+and a tuple to its only coordinate preserves the nonzero condition.
+The same correspondence preserves the unit condition in (10.25),
+so both suprema give the stated linear transformation norm.
