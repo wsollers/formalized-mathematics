@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 272 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 193 source records
+[issue register](coverage/issues.json) tracks the 192 source records
 that remain open.
 
 ## Source inventory
@@ -19,7 +19,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 338 | 18 | 21 |
-| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 148 | 5 | 28 |
+| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 149 | 5 | 27 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 243 | 15 | 32 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1738** | **103** | **193** |
+| **Total** | **371 of 371 exercise headings** | **1739** | **103** | **192** |
 
 ## Chapter00
 
@@ -781,6 +781,13 @@ uniformly on nearby slices. On each segment the derivative is strictly
 increasing. The central slice therefore has strict minimum zero and
 a positive rim. The coordinate chart also identifies the negative
 side of the original defining equation.
+
+The [slice observation on p. 127](Chapter03/Contact.lean)
+(`p127_l42`) shrinks the parameter disc and the transverse neighborhood
+together until the signed graph equation holds on their product.
+Every resulting negative-side slice is a strict sublevel of a convex
+function on a disc. It is open and convex, so every nonempty slice
+is contractible and simply connected.
 
 **Open:** The general unitary graph normalization and explicit tangent
 frame are incomplete. Baouendi–Trèves still needs the chart and Stokes

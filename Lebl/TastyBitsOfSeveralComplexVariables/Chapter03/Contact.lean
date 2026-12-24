@@ -456,6 +456,70 @@ theorem p126_l26 {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℂ X]
 
 abbrev PositiveLeviNormalSlice := @p126_l26
 
+-- Page 127. The parameter t moves only the selected axial coordinate.
+-- The centre x may move as well, so this includes every nearby
+-- transverse slice, by setting its axial coordinate to zero.
+def slicePoint (i : Fin n) (x : Space n × ℂ) (t : ℂ) : Space n × ℂ :=
+  (x.1 + (lewyAxis i t).1,x.2)
+
+theorem p127_l42 {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℂ X]
+    [FiniteDimensional ℂ X] {M : Set X} {p : X} {r : X → ℝ}
+    (dim : Module.finrank ℂ X = n + 1) (reg : p054_l20 ∞ M p r)
+    (pos : ∃ v ∈ ComplexTangent r p, 0 < (ComplexHessian r p v v).re) :
+    ∃ (P : Space n × ℂ → X) (G : X → Space n × ℂ) (i : Fin n) (d : ℝ),
+      Differentiable ℂ P ∧ P 0 = p ∧ G p = 0 ∧ (∀ᶠ x in 𝓝 0, G (P x) = x) ∧
+      (∀ᶠ y in 𝓝 p, P (G y) = y ∧ DifferentiableAt ℂ G y) ∧ 0 < d ∧
+      ∀ x ∈ ball (0 : Space n × ℂ) d, ∀ c ∈ Ioc (0 : ℝ) d,
+        let Δ := {t ∈ ball (0 : ℂ) c | r (P (slicePoint i x t)) < 0}
+        IsOpen Δ ∧ Convex ℝ Δ ∧ (Δ.Nonempty → IsSimplyConnected Δ) := by
+  obtain ⟨P,G,signs,i,R,dp,zp,zg,gp,pg,_,_,chart,δ,hδ,uniform,_⟩ := p126_l26 dim reg pos
+  let L (w : (Space n × ℂ) × ℂ) := slicePoint i w.1 w.2
+  have cont : Continuous L := by unfold L slicePoint; fun_prop
+  have tend : Tendsto L (𝓝 0) (𝓝 0) := by
+    have h : L 0 = 0 := by
+      change ((0 : Space n) + (lewyAxis i 0).1,(0:ℂ)) = 0
+      rw [map_zero,zero_add]
+      rfl
+    simpa only [h] using cont.continuousAt (x := 0) |>.tendsto
+  obtain ⟨ε,hε,small⟩ := Metric.mem_nhds_iff.mp (tend.eventually chart)
+  let d := min ε δ
+  refine ⟨P,G,i,d,dp,zp,zg,gp,pg,lt_min hε hδ,?_⟩
+  intro x hx c hc Δ
+  let φ := lewySlice signs R i x
+  obtain ⟨strict,smooth⟩ := uniform x (ball_subset_ball (min_le_right _ _) hx)
+  have sub : ball (0 : ℂ) c ⊆ closedBall 0 δ :=
+    (ball_subset_ball (hc.2.trans (min_le_right _ _))).trans ball_subset_closedBall
+  have eq : Δ = {t ∈ ball (0 : ℂ) c | φ t < 0} := by
+    ext t
+    refine and_congr_right fun ht => ?_
+    have pair : (x,t) ∈ ball (0 : (Space n × ℂ) × ℂ) ε := by
+      rw [mem_ball,Prod.dist_eq]
+      exact max_lt ((mem_ball.mp hx).trans_le (min_le_left _ _))
+        ((mem_ball.mp ht).trans_le (hc.2.trans (min_le_left _ _)))
+    have eq : ((x.1,x.2.re) + lewyAxis i t) =
+        ((L (x,t)).1,(L (x,t)).2.re) := by
+      apply Prod.ext
+      · rfl
+      · change x.2.re + 0 = x.2.re
+        rw [add_zero]
+    unfold φ lewySlice
+    rw [eq,sub_neg]
+    exact (small pair).2
+  have slope := strict.subset sub (convex_ball _ _)
+  have convex : Convex ℝ Δ := by
+    rw [eq]
+    exact slope.convex_lt _
+  refine ⟨?_,convex,fun hit => ?_⟩
+  · rw [eq]
+    apply isOpen_iff_mem_nhds.mpr
+    intro t ht
+    exact inter_mem (isOpen_ball.mem_nhds ht.1)
+      ((smooth _ (sub ht.1)).1.continuousAt.eventually (gt_mem_nhds ht.2))
+  · letI := convex.contractibleSpace hit
+    exact (inferInstance : SimplyConnectedSpace Δ)
+
+abbrev SimplyConnectedLeviSlices := @p127_l42
+
 end NormalSlices
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter03
