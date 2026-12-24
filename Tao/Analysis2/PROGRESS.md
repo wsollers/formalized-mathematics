@@ -122,6 +122,8 @@ claim that uniform convergence requires a domain metric fails on an
 indiscrete pair. The corrected criterion is proved for any domain.
 In Example 3.2.4 (`example_3_2_4`), the proof of pointwise decay below
 one now uses the limit of the decreasing powers and its shift.
+The unequal iterated limits at `p057_l27` are proved directly from
+Example 3.2.5.
 In §3.3 the empty target exposes an exception to the covering ball
 criterion. Both formulations of boundedness preservation are proved.
 

@@ -1,6 +1,5 @@
 import Tao.Analysis2.Chapter03.PowerLimit
 import Tao.Analysis2.Chapter03.LimitTests
-import Tao.Analysis1.Chapter01.IteratedLimits
 
 /-! §3.2. Powers on the closed unit segment and limits from the left (PDF 57–59). -/
 
@@ -31,12 +30,42 @@ theorem example_3_2_5 :
 
 abbrev PowerLimitOrdersDiffer := example_3_2_5
 
-abbrev p057_l27 := Tao.Analysis1.Chapter01.example_1_2_8
+/-- Approaching one from [0,1) gives the ordinary left neighborhood. -/
+private lemma segmentLimitFromLeft {f : ℝ → ℝ} {L : ℝ}
+    (limit : LimitIn RealDistance RealDistance (Ico 0 1) (fun x => f x) 1 L) :
+    Tendsto f (𝓝[<] 1) (𝓝 L) := by
+  rw [← nhdsWithin_Ico_eq_nhdsLT (show (0 : ℝ) < 1 by norm_num)]
+  apply Metric.tendsto_nhdsWithin_nhds.mpr
+  intro ε positive
+  obtain ⟨δ, radius, bound⟩ := limit.2 ε positive
+  exact ⟨δ, radius, fun x member near => bound ⟨x, member⟩ near⟩
+
+lemma fixedPowerFromLeft (n : ℕ) :
+    Tendsto (fun x : ℝ => x ^ n) (𝓝[<] 1) (𝓝 1) :=
+  segmentLimitFromLeft (PowerLimitOrdersDiffer.1 n)
+
+theorem p057_l27 :
+    Tendsto (fun x : ℝ => limUnder atTop (fun n : ℕ => x ^ n)) (𝓝[<] 1) (𝓝 0) ∧
+    Tendsto (fun n : ℕ => limUnder (𝓝[<] 1) (fun x : ℝ => x ^ n)) atTop (𝓝 1) ∧
+    (0 : ℝ) ≠ 1 := by
+  obtain ⟨_, pointwise, endpointLimit, _⟩ := PowerLimitOrdersDiffer
+  have fromLeft : Tendsto endpointValue (𝓝[<] 1) (𝓝 0) :=
+    segmentLimitFromLeft endpointLimit
+  refine ⟨fromLeft.congr' ?_, ?_, zero_ne_one⟩
+  · filter_upwards [Ioo_mem_nhdsLT (show (0 : ℝ) < 1 by norm_num)] with x inside
+    have inner : Tendsto (fun n : ℕ => x ^ n) atTop (𝓝 (endpointValue x)) :=
+      convergenceBridge.mp (pointwise ⟨x, inside.1.le, inside.2⟩)
+    exact inner.limUnder_eq.symm
+  · have innerOne (n : ℕ) : limUnder (𝓝[<] 1) (fun x : ℝ => x ^ n) = 1 :=
+      (fixedPowerFromLeft n).limUnder_eq
+    simp only [innerOne]
+    exact tendsto_const_nhds
+
 abbrev IteratedPowerLimits := p057_l27
 
 theorem largePowerNearOne (n : ℕ) :
     ∃ x ∈ Ioo (0 : ℝ) 1, 1 / 2 < x ^ n := by
-  have h := (Tao.Analysis1.Chapter01.example_1_2_8_inner.2 n).eventually
+  have h := (fixedPowerFromLeft n).eventually
     (lt_mem_nhds (show (1 : ℝ) / 2 < 1 by norm_num))
   exact (Eventually.and (Ioo_mem_nhdsLT (show (0 : ℝ) < 1 by norm_num)) h).exists
 
