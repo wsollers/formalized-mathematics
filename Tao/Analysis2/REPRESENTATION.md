@@ -624,6 +624,8 @@ Shifting any minorant of the approximant down by ε gives a minorant
 of the limit, with its area reduced by ε(b−a). Shifting majorants
 up gives the other inequality. Taking the two bounds uses the
 approximant's integrability and also works when a = b.
+For `p067_l62` both bounds use index N + 1. The integral of that
+approximant cancels in their difference, leaving 2ε(b−a).
 
 The later estimates on general sets still use the integral from
 Analysis I Chapter 11. A map on an interval

@@ -68,6 +68,20 @@ theorem p067_l25 (h : ∀ n, 0 < n → RiemannArea (F n) a b (s n))
 
 abbrev EncloseDarbouxIntegrals := @p067_l25
 
+theorem p067_l62 (h : ∀ n, 0 < n → RiemannArea (F n) a b (s n))
+    (ht : UniformOnSet (Icc a b) F f) {ε : ℝ} (hε : 0 < ε) :
+    0 ≤ upperDarboux f a b - lowerDarboux f a b ∧
+      upperDarboux f a b - lowerDarboux f a b ≤ 2 * ε * (b-a) := by
+  obtain ⟨N, _, enclosure⟩ := p067_l25 h ht hε
+  obtain ⟨lower, order, upper⟩ := enclosure (N+1) (Nat.lt_succ_self N)
+  refine ⟨sub_nonneg.mpr order, ?_⟩
+  calc
+    upperDarboux f a b - lowerDarboux f a b ≤
+        (s (N+1) + ε * (b-a)) - (s (N+1) - ε * (b-a)) := sub_le_sub upper lower
+    _ = 2 * ε * (b-a) := by ring
+
+abbrev DarbouxGapEstimate := @p067_l62
+
 end
 
 end Tao.Analysis2.Chapter03

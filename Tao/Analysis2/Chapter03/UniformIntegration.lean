@@ -37,15 +37,6 @@ private theorem encloseIntegralsOnSet (h : ∀ n, 0 < n → RI I (F n) (s n)) (h
     change f x ≤ F n x + ε
     linarith [(abs_lt.mp (he x hx)).1]
 
-theorem p067_l62 (h : ∀ n, 0 < n → RI I (F n) (s n)) (ht : UniformOnSet I F f)
-    {ε : ℝ} (hε : 0 < ε) :
-    0 ≤ upper id I f - lower id I f ∧ upper id I f - lower id I f ≤ 2 * ε * width I := by
-  obtain ⟨N,_,hN⟩ := encloseIntegralsOnSet h ht hε
-  obtain ⟨hl,hm,hu⟩ := hN (N+1) (by omega)
-  exact ⟨sub_nonneg.mpr hm,by linarith⟩
-
-abbrev DarbouxGapEstimate := @p067_l62
-
 theorem p067_l75 (h : ∀ n, 0 < n → RI I (F n) (s n)) (ht : UniformOnSet I F f)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ N : ℕ, 0 < N ∧ ∀ n ≥ N, |s n - lower id I f| ≤ ε * width I := by
@@ -65,7 +56,9 @@ theorem uniformIntegralLimit (h : ∀ n, 0 < n → RI I (F n) (s n)) (ht : Unifo
     apply closeOrder
     intro ε hε
     obtain ⟨δ,hδ,hm⟩ := exists_pos_mul_lt hε (2 * width I)
-    linarith [(p067_l62 h ht hδ).2]
+    obtain ⟨N, _, enclose⟩ := encloseIntegralsOnSet h ht hδ
+    obtain ⟨lowerBound, _, upperBound⟩ := enclose (N+1) (Nat.lt_succ_self N)
+    linarith
   · intro ε hε
     obtain ⟨δ,hδ,hm⟩ := exists_pos_mul_lt hε (width I)
     obtain ⟨N,hN,hb⟩ := p067_l75 h ht hδ

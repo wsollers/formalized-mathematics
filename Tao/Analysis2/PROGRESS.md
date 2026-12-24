@@ -153,8 +153,9 @@ The boundedness step in Theorem 3.6.1 (`p067_l19`) uses the local
 Riemann definition and a single approximant within one of the limit.
 The enclosure (`p067_l25`) now shifts step minorants and majorants
 of each late approximant and takes their least upper and greatest
-lower bounds. The subsequent gap and error estimates still use the
-earlier library for general integrating sets.
+lower bounds. Subtracting the bounds for one late approximant
+gives the local Darboux gap estimate (`p067_l62`). The integral
+error estimate still uses the earlier library for general sets.
 
 Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
 a corrected derivative formula for C¹ factors have both been checked.
