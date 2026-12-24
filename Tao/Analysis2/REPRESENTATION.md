@@ -946,3 +946,25 @@ Plancherel for the continuous quotient forces both boundary terms to
 vanish. For the uniform result, Exercise 5.5.4 gives the derivative
 coefficients by integration by parts. Plancherel for the derivative
 and the reciprocal square series give the hypothesis of Theorem 5.5.3.
+
+## §5.5 Applications
+
+The trigonometric coefficients use the factor two on both integrals.
+Pairing the two signs of each frequency leaves half the constant
+coefficient. All positive-frequency series start at index k+1.
+For the periodic quadratic, integration by parts twice recovers the
+coefficients. Uniform inversion at zero and then Plancherel give
+the two reciprocal power sums without using their library evaluations.
+
+For convolution, coefficients outside the band are extended by zero.
+Uniform polynomial approximation and an integral bound pass the
+finite formula to general inputs. Parseval follows by polarization
+of the sum and difference and a second application to i times the
+first input. Arbitrary periods use the substitution x ↦ Lx.
+
+The square wave extension on PDF 115 is supplied here. Its Riemann
+inner products reduce to half-period integrals by discarding singleton
+endpoints. The projection minimizes the squared error by the same
+inner product calculation as in the continuous case. The ramps of
+Exercise 5.2.5 and their trigonometric approximations make this
+minimum tend to zero. Finite Plancherel then gives the full identity.

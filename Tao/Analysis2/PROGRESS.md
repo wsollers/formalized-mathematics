@@ -47,7 +47,8 @@
 | 5 | §5.4 including Exercises 5.4.1–3 on PDF 116–120 | 33 | 0 | 0 |
 | 5 | §5.5 Theorems 5.5.1, 5.5.3 and 5.5.4 on PDF 120–122 | 18 | 0 | 1 |
 | 5 | §5.5 Remark 5.5.2 and Exercise 5.5.4 on PDF 121, 123–124 | 5 | 0 | 0 |
-| **Total** | **1053 records** | **1043** | **0** | **10** |
+| 5 | §5.5 Exercises 5.5.1–3, 5–6 on PDF 123–125 and the extension on PDF 115 | 15 | 0 | 0 |
+| **Total** | **1068 records** | **1058** | **0** | **10** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
@@ -97,5 +98,8 @@ all three exercises of §5.4 are proved. Theorems 5.5.1, 5.5.3 and 5.5.4
 are proved. The lower energy estimate on PDF 122 needs a maximum
 with zero before squaring. The counterexample and corrected argument
 are verified. Remark 5.5.2 and Exercise 5.5.4 have supplied proofs.
-Exercises 5.5.1–3 and 5.5.5–6 remain in §5.5.
+Exercises 5.5.1 and 5.5.2 are checked, including both reciprocal power sums.
+All 21 exercises of Chapter 5 are proved. The extension to the square
+wave mentioned in the aside on PDF 115 has supplied inversion in
+mean square and a Plancherel identity.
 Only the page map has been recorded for Chapters 6–8.

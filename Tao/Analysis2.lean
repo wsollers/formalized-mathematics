@@ -163,3 +163,14 @@ import Tao.Analysis2.Chapter05.FourierDivergence
 import Tao.Analysis2.Chapter05.CharacterDividedDifference
 import Tao.Analysis2.Chapter05.DifferentiableFourierSeries
 import Tao.Analysis2.Chapter05.FourierDerivative
+import Tao.Analysis2.Chapter05.TrigFourierCoefficients
+import Tao.Analysis2.Chapter05.PeriodicParabola
+import Tao.Analysis2.Chapter05.ParabolaCoefficients
+import Tao.Analysis2.Chapter05.ParabolaFourierSeries
+import Tao.Analysis2.Chapter05.FourthPowerSeries
+import Tao.Analysis2.Chapter05.ConvolutionTransform
+import Tao.Analysis2.Chapter05.ParsevalIdentity
+import Tao.Analysis2.Chapter05.GeneralPeriod
+import Tao.Analysis2.Chapter05.SquareWaveInnerProduct
+import Tao.Analysis2.Chapter05.SquareWaveProjection
+import Tao.Analysis2.Chapter05.SquareWaveFourier
