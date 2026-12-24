@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 317 modules and the book aggregate is
+The build target for all 318 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 121 source records
+[issue register](coverage/issues.json) tracks the 120 source records
 that remain open.
 
 ## Source inventory
@@ -20,7 +20,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 254 | 8 | 3 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
-| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 187 | 4 | 34 |
+| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 188 | 4 | 33 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1820** | **104** | **121** |
+| **Total** | **371 of 371 exercise headings** | **1821** | **104** | **120** |
 
 ## Chapter00
 
@@ -1079,7 +1079,7 @@ line only and leaves Lewy’s nowhere-solvable equation unresolved.
 
 The 225 records account for 57 exercise headings (4, 4, 8, 23, 12 and 6
 by section), including both parts of 4.1.3, 4.2.3, 4.3.7 and 4.6.1.
-The 78 exercise records include 65 drafts, one direct reference and 12
+The 78 exercise records include 66 drafts, one direct reference and 11
 open records. They distinguish individual conclusions, restricted versions
 and counterexamples from the unqualified claims.
 
@@ -1130,6 +1130,22 @@ negative eigendirection at zero in Theorem 2.3.11. The ball and
 common patch it supplies pass directly to the two-coordinate Cousin
 obstruction. The argument works for any two chosen coordinates
 without a simultaneous zero in the open set.
+
+The supplied proof of [Exercise 4.4.16](Chapter04/BallCuts.lean)
+on p. 144 (`exercise_4_4_16`) transfers the Dolbeault–Grothendieck
+lemma to two nested Euclidean balls. Start with a polydisc containing
+the smaller ball. At each point outside the larger ball, a norm-one
+functional gives an inequality |f| < 1 that keeps the smaller ball
+and excludes a neighborhood of that point. Compactness of the part of
+the closed polydisc to be excluded gives finitely many inequalities.
+
+The exercise gives no method. To keep the product argument of
+Theorem 4.4.5, add one disc variable for each cut. Exercise 4.4.5
+transports vanishing to the region |t + f(z)| < 1. We use the
+coordinate case of the later Corollary 4.5.4 to descend vanishing
+to t = 0. Restrict the resulting primitive to the smaller ball in
+each unbarred slot. The independent proof of Theorem 4.4.5 on
+pp. 144–145 starts with the polydisc case of Lemma 4.4.7.
 
 The [Cousin II counterexample](Chapter04/Logarithms.lean) on p. 155
 (`p155_l22`) uses opposite slits in the first punctured line. A full turn
@@ -1218,7 +1234,7 @@ Remark 2.1.3 rules out even a continuous extension to U. The printed
 assertion (`exercise_4_3_6`) remains open as false.
 
 **Open:** Invariance under general coordinate changes, Cartan and Malgrange
-vanishing, the ball and punctured-product cases, and the
+vanishing, the global ball and punctured-product cases, and the
 topological classification of multiplicative
 obstructions remain incomplete. No proof uses these as axioms.
 

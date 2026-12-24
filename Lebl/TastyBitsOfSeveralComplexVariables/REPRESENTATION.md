@@ -595,6 +595,10 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   open sets, and a column restricting to zero is the boundary of zero.
   The isomorphism fixes the unbarred slot labels and transports each
   barred column. It asserts the complex vector space equivalence.
+- Exercise 4.4.16 uses `EuclideanBall` at both radii. The auxiliary
+  polydisc is in the coordinate sup norm. A smooth closed form of
+  bidegree (p,q+1) is a family of closed columns indexed by `Slot n p`.
+  The result packages the primitives in a `Biform` of bidegree (p,q).
 - An `AffineChart k n` has a split injection and a chosen left inverse.
   Its intrinsic dimension is k, not n−k. The adapted face has coordinate
   zero fixed to a complex constant; `Fin.succEmb` inserts the remaining
