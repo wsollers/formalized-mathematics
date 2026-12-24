@@ -80,7 +80,7 @@ theorem problem_7_2_4 : Nonempty (ℝ ≃ₜ Ioo (0 : ℝ) 1) ∧
     TotallyBounded (univ : Set (Ioo (0 : ℝ) 1)) ∧ ¬ TotallyBounded (univ : Set ℝ) := by
   refine ⟨⟨unitChart⟩, ?_, problem_7_2_2⟩
   apply (totallyBounded_image_iff isUniformEmbedding_subtype_val.isUniformInducing).1
-  simpa using problem_7_2_3
+  exact problem_7_2_3.subset (by rintro _ ⟨x, _, rfl⟩; exact x.property)
 abbrev TotalBoundednessNotTopological := problem_7_2_4
 
 theorem problem_7_2_5 : TotallyBounded (Ioo (0 : ℝ) 1) ∧
