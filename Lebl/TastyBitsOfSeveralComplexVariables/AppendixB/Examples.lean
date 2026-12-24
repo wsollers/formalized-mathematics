@@ -491,6 +491,27 @@ private lemma discBound (d : DifferentiableOn ℂ f (ball 0 8))
   rw [norm_mul]
   exact mul_le_mul_of_nonneg_right size (norm_nonneg _)
 
+/-- Schottky's estimate bounds all half-parameter values of
+normalized discs in the twice-punctured plane. -/
+lemma halfBound :
+    ∃ M : ℝ, ∀ g : ℂ → ℂ, DifferentiableOn ℂ g (ball 0 1) →
+      (∀ z ∈ ball (0:ℂ) 1, g z ≠ 0) → (∀ z ∈ ball (0:ℂ) 1, g z ≠ 1) →
+      g 0 = -1 → ‖g (1/2)‖ ≤ M := by
+  refine ⟨uniformBound,?_⟩
+  intro g h nz one center
+  let s := fun z : ℂ => z/8
+  have sub : MapsTo s (ball 0 8) (ball 0 1) := by
+    intro z hz
+    simp only [mem_ball,dist_zero_right] at hz
+    simp only [s,mem_ball,dist_zero_right,norm_div]
+    norm_num
+    linarith
+  have small : ‖log (g (s 0))‖ ≤ ‖period‖ := by
+    simp [s,center,log_neg_one,period]
+  have val := discBound (f := g ∘ s) (h.comp (by unfold s; fun_prop) sub)
+    (fun _ i => nz _ (sub i)) (fun _ i => one _ (sub i)) small 4 (by norm_num)
+  simpa only [Function.comp_apply,show s 4 = 1/2 by unfold s; norm_num] using val
+
 -- Exponential coordinates around the puncture place the entire circle
 -- in the image of the inner disc, uniformly as the radius tends to zero.
 private lemma circleBound {R : ℝ} (d : DifferentiableOn ℂ f (ball a R \ {a}))

@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 292 modules and the book aggregate is
+The build target for all 293 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 158 source records
 that remain open.
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 154 | 5 | 22 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 175 | 3 | 45 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 259 | 15 | 18 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 260 | 15 | 18 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 132 | 13 | 19 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1775** | **103** | **158** |
+| **Total** | **371 of 371 exercise headings** | **1776** | **103** | **158** |
 
 ## Chapter00
 
@@ -955,9 +955,9 @@ Source pages, drafts and records were reviewed as text and images only.
 
 ## Chapter06
 
-The 292 records cover 66 exercise headings (9, 11, 4, 7, 9, 8, 11 and 7
-by section). The 87 exercise records include subparts, alternatives,
-counterexamples and intermediate claims: 83 drafts, 4 open. The distinct
+The 293 records cover 66 exercise headings (9, 11, 4, 7, 9, 8, 11 and 7
+by section). The 88 exercise records include subparts, alternatives,
+counterexamples and intermediate claims: 84 drafts, 4 open. The distinct
 exercise labels across Chapters 1–6 match the source: 66, 122, 42, 57, 18
 and 66. This is an inventory, not a count of solved exercises.
 
@@ -1039,7 +1039,7 @@ crossings, quadrics and a globally irreducible nodal curve with reducible
 germ. Segre results include independence of regular connected
 complexifications, local fiber regularity, reciprocity and extension of
 regular germs. The ledger separates the empty-set exception in 6.5.10,
-the bounded-set obstruction to fixed-parameter interpolation in 6.7.8
+the obstruction to fixed-parameter interpolation in 6.7.8
 and the counterexample to the converse in 6.7.9.
 
 On pp. 171–172, the literal boundary assertion `p171_l52` stays open.
@@ -1406,6 +1406,14 @@ on the whole restricted subvariety in arbitrary dimension.
 The analytic disc on p. 195 (`p195_l07`) is now constructed
 for locally irreducible curves in every ambient dimension.
 The map is a topological embedding even at a singular point.
+
+Exercise 6.7.8 (`exercise_6_7_8_counterexample`) fails even
+when the representative can be unbounded. On the surface
+xy(x−1) = 1, with a free third variable, every eligible disc
+omits x = 0 and x = 1. The Schottky estimate of Appendix B
+bounds the x projection of all values at parameter one half.
+The bounded-set obstruction then forces x to be constant.
+The exercise remains open as printed.
 
 Open work includes the general singular-locus theorem and local
 parametrization in higher codimension.

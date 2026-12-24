@@ -850,6 +850,14 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   so prime contraction forces the full curve germ to lie in
   the image. Compactness on a smaller closed disc proves
   continuity of the inverse on its open interior.
+- The same representative must contain each disc in Exercise
+  6.7.8. The smooth graph y = 1/(x(x−1)) with a free variable
+  is locally irreducible. Analytic continuation forces every
+  disc in any representative through the marked point to obey
+  the polynomial equation on the entire unit disc. A uniform
+  bound on the values of x at one half therefore bounds the
+  entire projection if every point is reached. This handles
+  the unrestricted existential quantifier on representatives.
 - On p. 201 density of regular points by itself does not allow
   replacing a singular center by a regular one. In the supplied
   justification a test patch in an irreducible germ detects
