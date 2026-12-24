@@ -113,3 +113,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.InnerProductNorm
 import Zorich.MathematicalAnalysis2.Chapter10.CrossProductNorm
 import Zorich.MathematicalAnalysis2.Chapter10.DeterminantNorm
 import Zorich.MathematicalAnalysis2.Chapter10.FromProductNorm
+import Zorich.MathematicalAnalysis2.Chapter10.IntoProductNorm

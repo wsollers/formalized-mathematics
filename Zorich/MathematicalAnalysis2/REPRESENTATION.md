@@ -1459,3 +1459,10 @@ Embedding a single input on its axis preserves its norm, giving
 the other inequality. To include infinite transformation norms,
 derive the estimate of (10.28) directly from the ratios in (10.26)
 in the extended nonnegative reals. At zero the output vanishes.
+
+PDF 72:31–33 applies the product norm estimates to the output
+tuple from Example 10. Each coordinate is bounded in norm by
+that of the tuple. Decomposing the tuple as a sum in (10.20)
+bounds its norm by the sum of the lengths of its coordinates.
+Taking the transformation norms gives the two inequalities,
+including for the maximum norm and for unbounded maps.
