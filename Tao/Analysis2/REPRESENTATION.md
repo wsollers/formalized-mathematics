@@ -239,10 +239,12 @@ conditions agree by definition.
 The pair on the plane uses indices 0 and 1 and Euclidean distance. The
 coordinate test uses Proposition 1.1.18 and Theorem 2.1.4, including a
 separate empty-coordinate case for the extension to dimension zero.
-Lemma 2.2.2 applies the actual [Analysis I limit laws](../Analysis1/Chapter06/Laws.lean)
-to both coordinates and retains the nonzero denominator in the source
-subtype throughout. The supplied proofs of Exercises 2.2.1 and 2.2.2
-follow the hints. The next two exercises use the maximum formula for
+The supplied proof of Lemma 2.2.2 follows the hint in Exercise 2.2.2.
+Theorem 2.1.5 reduces continuity to a test on convergent sequences.
+`euclideanLimit` separates the two coordinate limits. The real
+sequence limit laws for `Filter.Tendsto` then give all seven cases.
+Division uses the subtype of pairs with nonzero second coordinate,
+so the limit point also has nonzero denominator. The next two exercises use the maximum formula for
 absolute value and composition with a coordinate projection.
 
 Corollary 2.2.3(a) on PDF 41 line 21 says the quotient is continuous.

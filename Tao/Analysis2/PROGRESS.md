@@ -101,6 +101,8 @@ subsequence one coordinate at a time using the real compactness
 criterion of §1.5.
 
 Chapter 2 includes all 51 exercises, including the optional section.
+Lemma 2.2.2 (`lemma_2_2_2`) now applies the seven real sequence
+limit laws directly after the coordinate test.
 The square example `exercise_2_3_3` now uses the local continuity
 of products and the difference of squares at x and x + 1/x.
 In Exercise 2.3.6, `exercise_2_3_6_mul` now gives a direct estimate

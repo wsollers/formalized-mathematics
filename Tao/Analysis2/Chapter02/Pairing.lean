@@ -1,6 +1,5 @@
 import Tao.Analysis2.Chapter02.Restrictions
 import Tao.Analysis2.Chapter01.FiniteConvergence
-import Tao.Analysis1.Chapter06.Laws
 
 /-! §2.2. Euclidean coordinate tests and real operations (PDF 40–42). -/
 
@@ -68,20 +67,21 @@ abbrev PairContinuous := @lemma_2_2_1_b
 abbrev exercise_2_2_1_b := @lemma_2_2_1_b
 abbrev VerifyPairContinuous := @exercise_2_2_1_b
 
-open Tao.Analysis1.Chapter06 in
 theorem binaryOperation (op : ℝ → ℝ → ℝ)
-    (h : ∀ {a b : ℕ → ℝ} {x y : ℝ}, Approaches a x → Approaches b y →
-      Approaches (fun k => op (a k) (b k)) (op x y)) :
+    (preservesLimits : ∀ {a b : ℕ → ℝ} {x y : ℝ},
+      Tendsto a atTop (𝓝 x) → Tendsto b atTop (𝓝 y) →
+      Tendsto (fun k => op (a k) (b k)) atTop (𝓝 (op x y))) :
     ContinuousIn euclideanDistance RealDistance (fun z : Coordinates 2 => op (z 0) (z 1)) := by
   apply (theorem_2_1_5 (example_1_1_6 _) example_1_1_4 _).1.mpr
-  intro z u hu
-  have hc := (euclideanLimit _ _).mp hu
-  exact convergenceBridge.mpr (h (convergenceBridge.mp (hc 0)) (convergenceBridge.mp (hc 1)))
+  intro z u converges
+  have coordinates := (euclideanLimit _ _).mp converges
+  have first := convergenceBridge.mp (coordinates 0)
+  have second := convergenceBridge.mp (coordinates 1)
+  exact convergenceBridge.mpr (preservesLimits first second)
 
 abbrev DivisionDomain := {z : Coordinates 2 | z 1 ≠ 0}
 abbrev divisionMetric (z w : DivisionDomain) := euclideanDistance z.val w.val
 
-open Tao.Analysis1.Chapter06 in
 theorem lemma_2_2_2 (c : ℝ) :
     ContinuousIn euclideanDistance RealDistance (fun z : Coordinates 2 => z 0 + z 1) ∧
     ContinuousIn euclideanDistance RealDistance (fun z : Coordinates 2 => z 0 - z 1) ∧
@@ -90,17 +90,20 @@ theorem lemma_2_2_2 (c : ℝ) :
     ContinuousIn euclideanDistance RealDistance (fun z : Coordinates 2 => min (z 0) (z 1)) ∧
     ContinuousIn divisionMetric RealDistance (fun z => z.val 0 / z.val 1) ∧
     ContinuousIn RealDistance RealDistance (fun x => c * x) := by
-  refine ⟨binaryOperation (· + ·) theorem_6_1_19_a, binaryOperation (· - ·) theorem_6_1_19_d,
-    binaryOperation (· * ·) theorem_6_1_19_b, binaryOperation max theorem_6_1_19_g,
-    binaryOperation min theorem_6_1_19_h, ?_, ?_⟩
+  refine ⟨binaryOperation (· + ·) (fun left right => left.add right),
+    binaryOperation (· - ·) (fun left right => left.sub right),
+    binaryOperation (· * ·) (fun left right => left.mul right),
+    binaryOperation max (fun left right => left.max right),
+    binaryOperation min (fun left right => left.min right), ?_, ?_⟩
   · apply (theorem_2_1_5 (example_1_1_5 (example_1_1_6 _) DivisionDomain) example_1_1_4 _).1.mpr
-    intro z u hu
-    have hc := (euclideanLimit (fun k => (u k).val) z.val).mp hu
-    exact convergenceBridge.mpr (theorem_6_1_19_f (convergenceBridge.mp (hc 0))
-      (convergenceBridge.mp (hc 1)) z.property (fun k => (u k).property))
+    intro z u converges
+    have coordinates := (euclideanLimit (fun k => (u k).val) z.val).mp converges
+    have numerator := convergenceBridge.mp (coordinates 0)
+    have denominator := convergenceBridge.mp (coordinates 1)
+    exact convergenceBridge.mpr (numerator.div denominator z.property)
   · apply (theorem_2_1_5 example_1_1_4 example_1_1_4 _).1.mpr
-    intro x u hu
-    exact convergenceBridge.mpr (theorem_6_1_19_c (convergenceBridge.mp hu) c)
+    intro x u converges
+    exact convergenceBridge.mpr ((convergenceBridge.mp converges).const_mul c)
 
 abbrev RealOperationsContinuous := lemma_2_2_2
 abbrev exercise_2_2_2 := lemma_2_2_2
