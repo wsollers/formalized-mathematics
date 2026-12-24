@@ -46,7 +46,8 @@
 | 5 | §5.3 including Exercises 5.3.1–3 on PDF 113–116 | 28 | 0 | 0 |
 | 5 | §5.4 including Exercises 5.4.1–3 on PDF 116–120 | 33 | 0 | 0 |
 | 5 | §5.5 Theorems 5.5.1, 5.5.3 and 5.5.4 on PDF 120–122 | 18 | 0 | 1 |
-| **Total** | **1048 records** | **1038** | **0** | **10** |
+| 5 | §5.5 Remark 5.5.2 and Exercise 5.5.4 on PDF 121, 123–124 | 5 | 0 | 0 |
+| **Total** | **1053 records** | **1043** | **0** | **10** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
@@ -95,5 +96,6 @@ of §5.3 are proved. The periodic Weierstrass theorem and
 all three exercises of §5.4 are proved. Theorems 5.5.1, 5.5.3 and 5.5.4
 are proved. The lower energy estimate on PDF 122 needs a maximum
 with zero before squaring. The counterexample and corrected argument
-are verified. Remark 5.5.2 and the exercises remain in §5.5.
+are verified. Remark 5.5.2 and Exercise 5.5.4 have supplied proofs.
+Exercises 5.5.1–3 and 5.5.5–6 remain in §5.5.
 Only the page map has been recorded for Chapters 6–8.

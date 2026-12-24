@@ -157,3 +157,9 @@ import Tao.Analysis2.Chapter05.PeriodicApproximation
 import Tao.Analysis2.Chapter05.FourierTheorem
 import Tao.Analysis2.Chapter05.AbsoluteFourierSeries
 import Tao.Analysis2.Chapter05.PlancherelTheorem
+import Tao.Analysis2.Chapter05.OddHalfWaves
+import Tao.Analysis2.Chapter05.HalfWaveGrowth
+import Tao.Analysis2.Chapter05.FourierDivergence
+import Tao.Analysis2.Chapter05.CharacterDividedDifference
+import Tao.Analysis2.Chapter05.DifferentiableFourierSeries
+import Tao.Analysis2.Chapter05.FourierDerivative

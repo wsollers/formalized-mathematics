@@ -929,3 +929,20 @@ boundedness give convergence to the limit superior, and the
 corrected bounds squeeze it to the square of the norm. Absolute
 summability follows by nonnegativity and exhaustion by the finite
 frequency bands.
+
+## §5.5 Pointwise and uniform inversion
+
+Remark 5.5.2 leaves its three assertions without proof. For the first,
+the periodic extensions of odd half-waves have a common supremum
+bound. Integrating against the characters gives partial sums at zero
+with harmonic growth. Baire category on the complete space from
+Exercise 5.1.3 and a perturbation of the common ball's center give one
+continuous periodic function with unbounded sums at zero.
+
+At a point of differentiability divide the change in the input by the
+change in the first character, filling each removable singularity by a
+derivative ratio. The Fourier sums of the resulting identity telescope.
+Plancherel for the continuous quotient forces both boundary terms to
+vanish. For the uniform result, Exercise 5.5.4 gives the derivative
+coefficients by integration by parts. Plancherel for the derivative
+and the reciprocal square series give the hypothesis of Theorem 5.5.3.
