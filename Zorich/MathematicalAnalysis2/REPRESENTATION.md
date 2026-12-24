@@ -1167,3 +1167,11 @@ The target of a transformation may be an arbitrary vector space
 over that field. A linear operator acts on its own domain. The
 supplied check uses the uniqueness results for Definitions 1 and 2
 and introduces no continuity or boundedness requirement.
+
+At PDF 66:38–43, the finite numerical sequences are precisely
+the elements of the span of the coordinate vectors from §10.1.1.
+The first coordinate has Lean index 0 and weight 1. In general
+the coordinate with index i has weight i + 1, cast into the same
+scalar field. A tail that is zero from index N remains zero from
+that index. Distributivity and commutation of the two scalars
+give additivity and homogeneity entry by entry.

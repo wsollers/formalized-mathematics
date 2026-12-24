@@ -82,3 +82,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.MultilinearTransformations
 import Zorich.MathematicalAnalysis2.Chapter10.BilinearAndTrilinear
 import Zorich.MathematicalAnalysis2.Chapter10.ProductLinearity
 import Zorich.MathematicalAnalysis2.Chapter10.FunctionalsAndOperators
+import Zorich.MathematicalAnalysis2.Chapter10.SequenceOperator

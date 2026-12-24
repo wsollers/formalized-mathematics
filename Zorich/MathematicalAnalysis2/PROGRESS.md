@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1 and §10.2.1 through functionals and operators
-(printed pp. 1–49, PDF 18:1–66:37). The next passage begins at PDF 66:38.
+The source pass covers Chapter 9, §10.1 and §10.2.1 through Example 1
+(printed pp. 1–49, PDF 18:1–66:43). The next passage begins at PDF 66:44.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -33,8 +33,8 @@ Unreviewed material is outside the current counts.
 | §10.1.2 Norms in vector spaces | 59–61 | 41 | 0 | 0 | 41 |
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
-| §10.2.1 Definitions and examples through functionals and operators | 66 | 6 | 0 | 0 | 6 |
-| Cumulative | 18–66 | 600 | 13 | 27 | 640 |
+| §10.2.1 Definitions and examples through Example 1 | 66 | 7 | 0 | 0 | 7 |
+| Cumulative | 18–66 | 601 | 13 | 27 | 641 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -343,6 +343,11 @@ of the distinction.
 [FunctionalsAndOperators](Chapter10/FunctionalsAndOperators.lean)
 checks the terminology at `p066_l33` by specializing the
 representation proofs from Definitions 1 and 2 to each target.
+
+§10.2.1 Example 1 (`example_10_2_1`) uses the finite-sequence
+space of §10.1.1. [SequenceOperator](Chapter10/SequenceOperator.lean)
+supplies the proof that the position weights preserve a zero tail
+and verifies both linearity conditions.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
