@@ -30,8 +30,11 @@ manifest counts source items rather than aliases or internal lemmas.
 - `DiffContOnCl` separates interior differentiability from continuity on the
   closure. `circleMap` traverses a positive circle; `(0,2π]` lists the points
   once, and `circleIntegral` uses the interval integral from 0 to 2π with
-  the velocity factor. The disc specialization is not a substitute for the
-  arbitrary Jordan boundary in Theorem 0.1.1.
+  the velocity factor. For the general boundary in Theorem 0.1.1,
+  Appendix B’s piecewise regular path has trace equal to the frontier.
+  Positive orientation means index one on the bounded side as on p. 205.
+  The proof derives the exterior index and uses no extension of
+  holomorphy beyond the domain.
 - Attained extrema are `IsLUB` or `IsGLB` of images, without a totalized real
   supremum of an unbounded set. `HarmonicOnNhd` on an open plane set is real
   C² regularity plus the vanishing Hessian trace in directions `1` and `I`.

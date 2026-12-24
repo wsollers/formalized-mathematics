@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 300 modules and the book aggregate is
+The build target for all 301 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 144 source records
+[issue register](coverage/issues.json) tracks the 143 source records
 that remain open.
 
 ## Source inventory
@@ -16,7 +16,7 @@ counts each source item once, excluding helpers and aliases.
 
 | Unit | Reviewed scope | Implemented | Referenced | Open |
 |---|---|---:|---:|---:|
-| Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
+| Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 66 | 5 | 0 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 254 | 8 | 3 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 344 | 18 | 16 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 155 | 5 | 22 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1794** | **103** | **144** |
+| **Total** | **371 of 371 exercise headings** | **1795** | **103** | **143** |
 
 ## Chapter00
 
@@ -48,10 +48,24 @@ coordinate increment. Summing gives the real differential. Induction
 on the order and separation into real and imaginary components give
 the criterion for complex-valued functions.
 
-**Open:** Theorem 0.1.1 for arbitrary positively oriented piecewise smooth
-Jordan boundaries. The disc result, angular parametrization and estimates
-are independent of this gap and do not require holomorphic extension across
-the unit circle.
+[Theorem 0.1.1](Chapter00/Jordan.lean) on pp. 8–9
+(`theorem_0_1_1`) has a supplied proof of the Cauchy integral formula
+for a positively oriented piecewise smooth Jordan boundary. Following
+Lebl’s reference to Green’s theorem, integrate the compactly supported
+plane formula of Chapter 4 along the path and exchange the integrals.
+The resulting area integral is weighted by the winding number. To see
+why an exterior point cannot have the interior index, equal indices
+would give a logarithm of the ratio of the two linear factors on the
+trace. Extending that logarithm would produce a nonvanishing plane map
+of index one on a large circle, which is impossible.
+
+For data continuous on the closure, cover the boundary by discs whose
+total radii stay bounded. Smooth cutoffs replace the function near each
+center by its boundary value. The area integral of the barred derivative
+is bounded by a constant times the oscillation on the doubled discs.
+The oscillation tends to zero, so the original boundary integral
+vanishes. Apply this result to the divided difference. The separate disc
+argument and estimates remain independent of this proof.
 
 ## Chapter01
 

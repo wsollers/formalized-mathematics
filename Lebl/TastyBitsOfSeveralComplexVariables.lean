@@ -3,6 +3,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter00.Wirtinger
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter00.Principles
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter00.Series
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter00.Estimates
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter00.Jordan
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter01.Coordinates
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter01.Forms
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter01.Regularity
