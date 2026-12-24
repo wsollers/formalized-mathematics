@@ -1182,4 +1182,144 @@ abbrev FullHessianInertia := @p067_l111
 
 end HessianInertia
 
+section VariableRank
+
+variable {n : ℕ}
+
+/-- Complexify both real tangent directions, also when the codimension
+exceeds one. The coefficients are grouped as in the basis on p. 62. -/
+def complexifiedPlane (V : Submodule ℝ (Space n)) : Submodule ℂ (Space n × Space n) where
+  carrier := {z | ((fibreCoefficients n).symm z).1 ∈ V ∧
+    ((fibreCoefficients n).symm z).2 ∈ V}
+  zero_mem' := by simp
+  add_mem' := by
+    intro z w hz hw
+    simp only [mem_setOf_eq,map_add,Prod.fst_add,Prod.snd_add]
+    exact ⟨V.add_mem hz.1 hw.1,V.add_mem hz.2 hw.2⟩
+  smul_mem' := by
+    intro t z hz
+    obtain ⟨⟨u,v⟩,rfl⟩ := (fibreCoefficients n).surjective z
+    simp only [mem_setOf_eq,← (p062_l63 n).1,LinearEquiv.symm_apply_apply] at hz ⊢
+    exact ⟨V.sub_mem (V.smul_mem _ hz.1) (V.smul_mem _ hz.2),
+      V.add_mem (V.smul_mem _ hz.1) (V.smul_mem _ hz.2)⟩
+
+def tangentTypePlane (V : Submodule ℝ (Space n)) (anti : Bool) :=
+  ambientTypeSpace n anti ⊓ complexifiedPlane V
+
+private lemma typeMembership (V : Submodule ℝ (Space n)) (anti : Bool) (v : Space n) :
+    fibreCoefficients n (p063_l03 anti v) ∈ tangentTypePlane V anti ↔
+      v ∈ V ∧ I • v ∈ V := by
+  have ambient : fibreCoefficients n (p063_l03 anti v) ∈ ambientTypeSpace n anti := ⟨v,rfl⟩
+  rw [tangentTypePlane,Submodule.mem_inf,and_iff_right ambient]
+  cases anti <;> simp [complexifiedPlane,p063_l03]
+
+private lemma conjugateType (V : Submodule ℝ (Space n)) {z : Space n × Space n}
+    {anti : Bool} (hz : z ∈ tangentTypePlane V anti) :
+    star z ∈ tangentTypePlane V (!anti) := by
+  obtain ⟨v,rfl⟩ := hz.1
+  have eq : star (fibreCoefficients n (p063_l03 anti v)) =
+      fibreCoefficients n (p063_l03 (!anti) v) := by
+    cases anti <;> apply Prod.ext <;> funext i <;> apply Complex.ext <;>
+      simp [fibreCoefficients,p063_l03]
+  rw [eq,typeMembership]
+  exact (typeMembership V anti v).mp hz
+
+-- Conjugation is real linear and involutive. Taking real dimensions
+-- counts each complex dimension twice on both sides.
+lemma tangentTypeRanks (V : Submodule ℝ (Space n)) :
+    Module.finrank ℂ (tangentTypePlane V false) = Module.finrank ℂ (tangentTypePlane V true) := by
+  let exchange : tangentTypePlane V false ≃ₗ[ℝ] tangentTypePlane V true :=
+    { toFun := fun z => ⟨star z.val,conjugateType V (anti := false) (z := z.val) z.property⟩
+      invFun := fun z => ⟨star z.val,conjugateType V (anti := true) (z := z.val) z.property⟩
+      left_inv := fun _ => Subtype.ext (star_star _)
+      right_inv := fun _ => Subtype.ext (star_star _)
+      map_add' := fun _ _ => Subtype.ext (star_add _ _)
+      map_smul' := fun a z => Subtype.ext (by
+        change star (a • z.val) = a • star z.val
+        simp) }
+  have same := exchange.finrank_eq
+  have twice (anti : Bool) : Module.finrank ℝ (tangentTypePlane V anti) =
+      2 * Module.finrank ℂ (tangentTypePlane V anti) := by
+    rw [← Module.finrank_mul_finrank ℝ ℂ,Complex.finrank_real_complex]
+  rw [twice,twice] at same
+  omega
+
+-- A smooth graph in ℂ² with equation w = (Re z)². Its complex-valued
+-- defining equation is a submersion in the real sense everywhere.
+def rankJumpEquation (z : Space 2) : ℂ := z 1 - ((z 0).re : ℂ)^2
+
+def rankJumpPlane (z : Space 2) :=
+  LinearMap.ker (fderiv ℝ rankJumpEquation z).toLinearMap
+
+private lemma rankJumpDerivative (z v : Space 2) :
+    fderiv ℝ rankJumpEquation z v = v 1 - 2 * ((z 0).re : ℂ) * (v 0).re := by
+  let coord (i : Fin 2) := (ContinuousLinearMap.proj i : Space 2 →L[ℝ] ℂ)
+  let horizontal := ofRealCLM.comp (reCLM.comp (coord 0))
+  have d := ((coord 1).hasFDerivAt (x := z)).sub
+    ((horizontal.hasFDerivAt (x := z)).mul horizontal.hasFDerivAt)
+  have eq : rankJumpEquation = fun x => coord 1 x - horizontal x * horizontal x := by
+    funext x; unfold rankJumpEquation; rw [sq]; rfl
+  rw [eq]
+  erw [d.fderiv]
+  simp [coord,horizontal]
+  ring
+
+theorem remark_2_3_4 :
+    (∀ m (V : Submodule ℝ (Space m)), Module.finrank ℂ (tangentTypePlane V false) =
+      Module.finrank ℂ (tangentTypePlane V true)) ∧
+    ContDiff ℝ ∞ rankJumpEquation ∧
+    (∀ z, Function.Surjective (fderiv ℝ rankJumpEquation z) ∧
+      Module.finrank ℝ (rankJumpPlane z) = 2) ∧
+    rankJumpEquation 0 = 0 ∧ rankJumpEquation ![1,1] = 0 ∧
+    0 < Module.finrank ℂ (tangentTypePlane (rankJumpPlane 0) false) ∧
+    Module.finrank ℂ (tangentTypePlane (rankJumpPlane ![1,1]) false) = 0 := by
+  refine ⟨fun _ V => tangentTypeRanks V,?_,?_,?_,?_,?_,?_⟩
+  · unfold rankJumpEquation
+    let coord (i : Fin 2) := (ContinuousLinearMap.proj i : Space 2 →L[ℝ] ℂ)
+    let horizontal := ofRealCLM.comp (reCLM.comp (coord 0))
+    exact (coord 1).contDiff.sub (horizontal.contDiff.pow 2)
+  · intro z
+    have onto : Function.Surjective (fderiv ℝ rankJumpEquation z).toLinearMap := by
+      intro w
+      refine ⟨![0,w],?_⟩
+      change fderiv ℝ rankJumpEquation z ![0,w] = w
+      simp [rankJumpDerivative]
+    refine ⟨onto,?_⟩
+    have ranks := (fderiv ℝ rankJumpEquation z).toLinearMap.finrank_range_add_finrank_ker
+    rw [LinearMap.range_eq_top.mpr onto,finrank_top,Complex.finrank_real_complex] at ranks
+    have dim : Module.finrank ℝ (Space 2) = 4 := by
+      simp [Space,p013_l04,Module.finrank_pi_fintype,Complex.finrank_real_complex]
+    unfold rankJumpPlane
+    rw [dim] at ranks
+    omega
+  · simp [rankJumpEquation]
+  · simp [rankJumpEquation]
+  · let v : Space 2 := ![1,0]
+    have tangent : fibreCoefficients 2 (p063_l03 false v) ∈
+        tangentTypePlane (rankJumpPlane 0) false := by
+      rw [typeMembership]
+      simp [rankJumpPlane,rankJumpDerivative,v]
+    apply Module.finrank_pos_iff_exists_ne_zero.mpr
+    refine ⟨⟨_,tangent⟩,?_⟩
+    intro zero
+    have vanishes : p063_l03 false v = 0 := (fibreCoefficients 2).map_eq_zero_iff.mp
+      (congrArg Subtype.val zero)
+    simpa [p063_l03,v] using congrArg (fun z => z.1 0) vanishes
+  · have trivialPlane : tangentTypePlane (rankJumpPlane ![1,1]) false = ⊥ := by
+      apply eq_bot_iff.mpr
+      intro z hz
+      obtain ⟨v,rfl⟩ := hz.1
+      have tangent := (typeMembership _ _ _).mp hz
+      have first : fderiv ℝ rankJumpEquation ![1,1] v = 0 := tangent.1
+      have second : fderiv ℝ rankJumpEquation ![1,1] (I • v) = 0 := tangent.2
+      simp [rankJumpDerivative,Complex.ext_iff] at first second
+      have zero : v = 0 := by
+        funext j
+        fin_cases j <;> apply Complex.ext <;> simp <;> linarith
+      simp [zero,p063_l03,Prod.mk_zero_zero]
+    rw [trivialPlane,finrank_bot]
+abbrev VariableComplexTangency := remark_2_3_4
+
+end VariableRank
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02

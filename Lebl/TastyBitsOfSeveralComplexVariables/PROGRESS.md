@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 255 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 224 source records
+[issue register](coverage/issues.json) tracks the 223 source records
 that remain open.
 
 ## Source inventory
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 325 | 18 | 32 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 326 | 18 | 31 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1705** | **103** | **224** |
+| **Total** | **371 of 371 exercise headings** | **1706** | **103** | **223** |
 
 ## Chapter00
 
@@ -135,6 +135,14 @@ a smooth graph with zero value and differential at the origin.
 In both types the last complex coordinate must vanish. In the
 remaining complexified direction both real vectors are multiples
 of the last real axis.
+
+For [Remark 2.3.4](Chapter02/Levi.lean) on p. 66, the supplied proof
+complexifies an arbitrary real tangent plane. Conjugation exchanges
+the two types. The real dimension calculation therefore gives equal
+complex dimensions. For the graph w = (Re z)² in complex two-space
+the defining map is a submersion and the real tangent plane always
+has dimension two. A nonzero complex tangent exists at the origin.
+At (1,1) the two tangent equations force both components to vanish.
 
 The [full Hessian calculation](Chapter02/Levi.lean) on p. 67
 (`p067_l111`) checks all four blocks of the Wirtinger change of
