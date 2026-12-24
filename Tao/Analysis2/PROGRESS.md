@@ -141,6 +141,8 @@ The footnote to Definition 3.4.2 (`p063_l44`) now constructs the
 bounded function set locally from single-valued graphs.
 For Exercise 3.5.2 (`exercise_3_5_2_hint`) Lemma 1.4.7 now gives
 the Cauchy estimate on the real partial sums of sup norms locally.
+Theorem 3.5.7 (`theorem_3_5_7`) uses that estimate and completeness
+of the bounded continuous function space within this volume.
 
 Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
 a corrected derivative formula for C¹ factors have both been checked.

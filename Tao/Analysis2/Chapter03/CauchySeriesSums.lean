@@ -61,6 +61,24 @@ theorem exercise_3_5_2_hint (hd : MetricLaws d) (hb : ∀ n, 0 < n → BoundedRa
 
 abbrev CauchyContinuousPartialSums := @exercise_3_5_2_hint
 
+theorem theorem_3_5_7 (hd : MetricLaws d) (hb : ∀ n, 0 < n → BoundedRangeIn RealDistance (F n))
+    (hc : ∀ n, 0 < n → ContinuousIn d RealDistance (F n)) (hs : NumericalSeriesConverges (normTerms F)) :
+    ∃ f, UniformSeries F f ∧ ContinuousIn d RealDistance f := by
+  let partialSums := continuousPartial hd hb hc
+  have cauchy := exercise_3_5_2_hint hd hb hc hs
+  obtain ⟨limit, converges⟩ := theorem_3_4_5 d example_1_1_4 example_1_4_11.1 partialSums cauchy
+  -- Completeness includes the empty sum. The series starts at index one.
+  have fromOne : ConvergesIn (UniformDistance RealDistance) 1
+      (fun n => (partialSums n).val) limit.val := by
+    intro ε hε
+    obtain ⟨N, _, hN⟩ := converges ε hε
+    exact ⟨N + 1, by omega, fun n hn => hN n (by omega)⟩
+  exact ⟨limit.val.val, (proposition_3_4_4 example_1_1_4 _ _).mp fromOne, limit.property⟩
+
+abbrev WeierstrassMTest := @theorem_3_5_7
+abbrev exercise_3_5_2 := @theorem_3_5_7
+abbrev VerifyWeierstrassMTest := @exercise_3_5_2
+
 end
 
 end Tao.Analysis2.Chapter03

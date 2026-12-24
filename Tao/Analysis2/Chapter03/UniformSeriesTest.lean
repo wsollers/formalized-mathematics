@@ -1,8 +1,8 @@
 import Tao.Analysis2.Chapter03.CauchySeriesSums
 import Tao.Analysis1.Chapter07.RootTest
 
-/-! The Weierstrass M-test. Complete the Cauchy sequence from Exercise 3.5.2
-in the space of bounded continuous functions (PDF 66). -/
+/-! Absolute convergence of sup norms for bounded functions (PDF 66).
+The continuous case is proved in CauchySeriesSums. -/
 
 namespace Tao.Analysis2.Chapter03
 
@@ -10,22 +10,7 @@ noncomputable section
 
 open Chapter01 Chapter02 Set Tao.Analysis1.Chapter07
 
-variable {X : Type*} {d : X → X → ℝ} {F : ℕ → X → ℝ}
-
-theorem theorem_3_5_7 (hd : MetricLaws d) (hb : ∀ n, 0 < n → BoundedRangeIn RealDistance (F n))
-    (hc : ∀ n, 0 < n → ContinuousIn d RealDistance (F n)) (hs : SeriesConverges (normTerms F)) :
-    ∃ f, UniformSeries F f ∧ ContinuousIn d RealDistance f := by
-  obtain ⟨f,hf⟩ := theorem_3_4_5 d example_1_1_4 example_1_4_11.1 _
-    (exercise_3_5_2_hint hd hb hc hs)
-  refine ⟨f.val.val,?_,f.property⟩
-  apply (proposition_3_4_4 example_1_1_4 (fun n => (continuousPartial hd hb hc n).val) f.val).mp
-  intro ε hε
-  obtain ⟨N,_,hN⟩ := hf ε hε
-  exact ⟨N+1,by omega,fun n hn => hN n (by omega)⟩
-
-abbrev WeierstrassMTest := @theorem_3_5_7
-abbrev exercise_3_5_2 := @theorem_3_5_7
-abbrev VerifyWeierstrassMTest := @exercise_3_5_2
+variable {X : Type*} {F : ℕ → X → ℝ}
 
 theorem p066_l23 (hb : ∀ n, 0 < n → BoundedRangeIn RealDistance (F n))
     (hs : Absolute (normTerms F)) : ∃ f, UniformSeries F f := by

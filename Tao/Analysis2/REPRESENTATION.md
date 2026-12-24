@@ -589,7 +589,12 @@ the ordered case and by symmetry otherwise. In the hint to Exercise
 same index shift as `FunctionSum`. Lemma 1.4.7 gives the Cauchy
 condition for these real sums. The termwise comparison bounds the
 distance of the continuous partial sums uniformly in the argument.
-The rest of the exercise then uses completeness of the subspace. The geometric example uses the root test
+For Theorem 3.5.7 the convergence hypothesis uses the same
+`NumericalSeriesConverges` as the example following Remark 3.5.3. Theorem 3.4.5 gives
+a continuous limit of the partial sums, including the empty sum.
+Raising the cutoff from N to N + 1 allows Proposition 3.4.4 to
+convert convergence in the uniform metric to uniform convergence
+of the series indexed from one. The geometric example uses the root test
 at initial label one, with the degree of each root matching its
 exponent.
 
