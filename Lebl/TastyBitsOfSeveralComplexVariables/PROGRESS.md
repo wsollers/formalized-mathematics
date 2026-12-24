@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 312 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 128 source records
+[issue register](coverage/issues.json) tracks the 127 source records
 that remain open.
 
 ## Source inventory
@@ -20,7 +20,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 254 | 8 | 3 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
-| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 185 | 4 | 35 |
+| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 186 | 4 | 34 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1812** | **104** | **128** |
+| **Total** | **371 of 371 exercise headings** | **1813** | **104** | **127** |
 
 ## Chapter00
 
@@ -1079,7 +1079,7 @@ line only and leaves Lewy’s nowhere-solvable equation unresolved.
 
 The 224 records account for 57 exercise headings (4, 4, 8, 23, 12 and 6
 by section), including both parts of 4.1.3, 4.2.3, 4.3.7 and 4.6.1.
-The 77 exercise records include 63 drafts, one direct reference and 13
+The 77 exercise records include 64 drafts, one direct reference and 12
 open records. They distinguish individual conclusions, restricted versions
 and counterexamples from the unqualified claims.
 
@@ -1102,6 +1102,13 @@ the differential of the quotient form on the real basis 1 and i
 cancels the unbarred terms. The remaining density is 2i times the
 barred derivative of the quotient, with a positive sign because the
 barred differential comes first.
+
+[Exercise 4.1.4](Chapter04/Pompeiu.lean) on p. 132
+(`exercise_4_1_4`) has a supplied proof for a pole outside the
+closure. A disc around the pole misses the entire closure, so
+the same quotient estimates now hold throughout the domain.
+Green’s formula gives the boundary integral without subtracting
+an inner circle. After normalization, the area term cancels it.
 
 The drafts derive compact plane reproduction by polar integration and
 use a fixed singularity for parameter differentiation. They cover compact

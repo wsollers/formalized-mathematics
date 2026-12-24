@@ -144,6 +144,62 @@ lemma barBound {B : ℝ} (partials : ∀ w ∈ U, ‖fderiv ℝ f w 1‖ ≤ B �
   rw [norm_mul,norm_I,one_mul]
   linarith
 
+-- The same bounds apply outside a deleted disc and on the entire
+-- domain when the pole is exterior. They require no boundary derivative.
+lemma quotientAway (opened : IsOpen U) (bounded : Bornology.IsBounded U)
+    (continuous : ContinuousOn f (closure U)) (regular : ContDiffOn ℝ 1 f U)
+    {B : ℝ} (partials : ∀ w ∈ U, ‖fderiv ℝ f w 1‖ ≤ B ∧ ‖fderiv ℝ f w I‖ ≤ B)
+    {V : Set ℂ} (sub : V ⊆ U) (openV : IsOpen V) (hr : 0 < r)
+    (avoid : closure V ⊆ (ball z r)ᶜ) :
+    let q := fun w => f w / (w-z)
+    ContinuousOn q (closure V) ∧ ContDiffOn ℝ 1 q V ∧
+      (∀ w ∈ V, ‖Dbar q w‖ ≤ B/r) ∧ IntegrableOn (Dbar q) V ∧
+      EqOn (Dbar q) (fun w => Dbar f w / (w-z)) V := by
+  let q := fun w => f w / (w-z)
+  have bound := barBound partials
+  have distinct (w) (hw : w ∈ closure V) : w ≠ z :=
+    ne_of_mem_of_not_mem (mem_ball_self hr) (avoid hw) |>.symm
+  have cont : ContinuousOn q (closure V) :=
+    (continuous.mono (closure_mono sub)).div (continuousOn_id.sub continuousOn_const)
+      (fun w hw => sub_ne_zero.mpr (distinct w hw))
+  have smooth : ContDiffOn ℝ 1 q V := by
+    intro w hw
+    simp only [q,div_eq_mul_inv]
+    exact (regular.mono sub w hw).mul
+      (((contDiffAt_id.sub contDiffAt_const).inv
+        (sub_ne_zero.mpr (distinct w (subset_closure hw)))).contDiffWithinAt)
+  have density : EqOn (Dbar q) (fun w => Dbar f w / (w-z)) V := fun w hw =>
+    p131_l32 ((regular.differentiableOn one_ne_zero).differentiableAt
+      (opened.mem_nhds (sub hw))) (distinct w (subset_closure hw))
+  have estimate (w) (hw : w ∈ V) : ‖Dbar q w‖ ≤ B/r := by
+    rw [density hw,norm_div]
+    have far : r ≤ ‖w-z‖ := (not_lt.mp (mt mem_ball_iff_norm.mpr (avoid (subset_closure hw))))
+    exact (div_le_div_of_nonneg_left (norm_nonneg _) hr far).trans
+      (div_le_div_of_nonneg_right (bound w (sub hw)) hr.le)
+  have finite := (exercise_4_1_1 opened bounded (continuousBar opened regular) bound z).mono_set sub
+  exact ⟨cont,smooth,estimate,finite.congr_fun density.symm openV.measurableSet,density⟩
+
+-- Green's identity on the original positive boundary, with no excision.
+lemma boundaryGreen (opened : IsOpen U) (bounded : Bornology.IsBounded U)
+    (boundary : PositiveBoundary U Γ) (continuous : ContinuousOn f (closure U))
+    (regular : ContDiffOn ℝ 1 f U) {B : ℝ} (bound : ∀ w ∈ U, ‖Dbar f w‖ ≤ B)
+    (finite : IntegrableOn (Dbar f) U) :
+    (Contour.ofCycle Γ).J f = (2*I) * ∫ w in U, Dbar f w := by
+  have null : volume (Contour.ofCycle Γ).K = 0 := measure_iUnion_null fun j =>
+    nullTrace (Γ.path j)
+  refine green (Contour.ofCycle Γ) opened bounded boundary.trace (cycleCover Γ) null
+    ?_ ?_ (fun _ smooth compact => (cycleGreen Γ smooth compact).2)
+    continuous regular bound finite
+  · intro w hw
+    rw [Contour.index_cycle,boundary.inside w hw]
+  intro w off outside
+  rw [Contour.index_cycle]
+  apply boundary.outside
+  intro member
+  apply off
+  rw [boundary.trace]
+  exact ⟨member,fun h => outside (interior_subset h)⟩
+
 -- On the oriented basis (1,i), d(q dw) evaluates to
 -- dq(1) i - dq(i). The two terms containing Dz cancel.
 def exteriorDensity (q : ℂ → ℂ) (w : ℂ) :=
@@ -171,38 +227,18 @@ theorem p131_l11 (opened : IsOpen U) (bounded : Bornology.IsBounded U)
       (∫ w in U \ closedBall z r, exteriorDensity q w) =
         (2*I) * ∫ w in U \ closedBall z r, Dbar f w / (w-z) := by
   dsimp only
-  have bound := Pompeiu.barBound partials
   let V := U \ closedBall z r
   let q := fun w => f w / (w-z)
   have sub : V ⊆ U := sdiff_subset
   have openV : IsOpen V := opened.sdiff isClosed_closedBall
   have avoid : closure V ⊆ (ball z r)ᶜ :=
     closure_minimal (fun _ hw h => hw.2 (ball_subset_closedBall h)) isOpen_ball.isClosed_compl
-  have distinct (w) (hw : w ∈ closure V) : w ≠ z :=
-    ne_of_mem_of_not_mem (mem_ball_self hr) (avoid hw) |>.symm
-  have cont : ContinuousOn q (closure V) :=
-    (continuous.mono (closure_mono sub)).div (continuousOn_id.sub continuousOn_const)
-      (fun w hw => sub_ne_zero.mpr (distinct w hw))
-  have smooth : ContDiffOn ℝ 1 q V := by
-    intro w hw
-    simp only [q,div_eq_mul_inv]
-    exact (regular.mono sub w hw).mul
-      (((contDiffAt_id.sub contDiffAt_const).inv
-        (sub_ne_zero.mpr (distinct w (subset_closure hw)))).contDiffWithinAt)
-  have density : EqOn (Dbar q) (fun w => Dbar f w / (w-z)) V := fun w hw =>
-    p131_l32 ((regular.differentiableOn one_ne_zero).differentiableAt
-      (opened.mem_nhds (sub hw))) (distinct w (subset_closure hw))
-  have estimate (w) (hw : w ∈ V) : ‖Dbar q w‖ ≤ B/r := by
-    rw [density hw,norm_div]
-    have far : r ≤ ‖w-z‖ := (not_lt.mp (mt mem_ball_iff_norm.mpr (avoid (subset_closure hw))))
-    exact (div_le_div_of_nonneg_left (norm_nonneg _) hr far).trans
-      (div_le_div_of_nonneg_right (bound w (sub hw)) hr.le)
-  have finite := (exercise_4_1_1 opened bounded (continuousBar opened regular) bound z).mono_set sub
+  obtain ⟨cont,smooth,estimate,finite,density⟩ :=
+    quotientAway opened bounded continuous regular partials sub openV hr avoid
   have exterior : (∫ w in V, exteriorDensity q w) = (2*I) * ∫ w in V, Dbar q w := by
     simp only [exteriorDensity_eq,integral_const_mul]
   refine ⟨?_,exterior.trans ?_⟩
-  · exact (excisedGreen opened bounded boundary fit hr cont smooth estimate
-      (finite.congr_fun density.symm openV.measurableSet)).trans exterior.symm
+  · exact (excisedGreen opened bounded boundary fit hr cont smooth estimate finite).trans exterior.symm
   rw [setIntegral_congr_fun openV.measurableSet density]
 abbrev StokesOnExcisedDomain := @p131_l11
 
@@ -257,5 +293,26 @@ theorem theorem_4_1_1 {U : Set ℂ} (opened : IsOpen U) (bounded : Bornology.IsB
   linear_combination -period⁻¹ * compare
 
 abbrev CauchyPompeiu := @theorem_4_1_1
+
+-- A pole outside the closure leaves a whole disc disjoint from the
+-- domain. Green's identity therefore has no inner circle contribution.
+theorem exercise_4_1_4 (opened : IsOpen U) (bounded : Bornology.IsBounded U)
+    (boundary : PositiveBoundary U Γ)
+    (continuous : ContinuousOn f (closure U)) (regular : ContDiffOn ℝ 1 f U)
+    {B : ℝ} (partials : ∀ w ∈ U, ‖fderiv ℝ f w 1‖ ≤ B ∧ ‖fderiv ℝ f w I‖ ≤ B)
+    (outside : z ∉ closure U) :
+    period⁻¹ * (Contour.ofCycle Γ).J (fun w => f w / (w-z)) +
+      areaTerm U (Dbar f) z = 0 := by
+  obtain ⟨r,positive,disjoint⟩ := Metric.mem_nhds_iff.mp
+    (isClosed_closure.isOpen_compl.mem_nhds outside)
+  have avoid : closure U ⊆ (ball z r)ᶜ := fun _ member near => disjoint near member
+  obtain ⟨cont,smooth,estimate,finite,density⟩ :=
+    quotientAway opened bounded continuous regular partials Subset.rfl opened positive avoid
+  have formula := boundaryGreen opened bounded boundary cont smooth estimate finite
+  rw [setIntegral_congr_fun opened.measurableSet density] at formula
+  rw [formula,areaTerm,← mul_assoc,show period⁻¹ * (2*I) = (π:ℂ)⁻¹ by unfold period; field_simp]
+  ring
+
+abbrev ExteriorCauchyPompeiu := @exercise_4_1_4
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter04
