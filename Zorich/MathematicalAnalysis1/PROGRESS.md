@@ -46,9 +46,9 @@ and links from the two semester review lists.
 | §8.3 Differentiation rules | 458–474 | 83 | 0 | 10 | 93 |
 | §8.4 Mean values, Taylor expansion and extrema | 474–500 | 101 | 2 | 6 | 109 |
 | §8.5 Implicit functions | 500–518 | 65 | 0 | 1 | 66 |
-| §8.6 Inverses, rank and Morse reduction | 518–537 | 72 | 2 | 3 | 77 |
+| §8.6 Inverses, rank and Morse reduction | 518–537 | 73 | 2 | 3 | 78 |
 | §8.7 Surfaces and constrained extrema | 537–563 | 143 | 4 | 12 | 159 |
-| Chapter 8 | 447–563 | 512 | 16 | 32 | 560 |
+| Chapter 8 | 447–563 | 513 | 16 | 32 | 561 |
 | Midterms 1: Introduction | 564–565 | 23 | 1 | 0 | 24 |
 | Midterms 2: One-variable differential calculus | 565–568 | 22 | 3 | 3 | 28 |
 | Midterms 3: Integration and several variables | 568–569 | 25 | 6 | 1 | 32 |
@@ -96,7 +96,7 @@ and links from the two semester review lists.
 | §§F.3.5–6 Continuous and higher derivatives | 613–614 | 6 | 0 | 0 | 6 |
 | Problems 4–6 | 614 | 13 | 0 | 0 | 13 |
 | Appendix F | 606–614 | 72 | 1 | 6 | 79 |
-| Cumulative | 22–614 | 3,360 | 216 | 241 | 3,817 |
+| Cumulative | 22–614 | 3,361 | 216 | 241 | 3,818 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -517,6 +517,10 @@ For great-circle distance in §8.7 Exercise 2(e) (`p559_l45`, printed p. 539),
 the supplied proof cuts an arbitrary continuous path at equal increments
 of angular distance from its start. Chord sums give the lower bound in
 the limit. A reflected meridian attains it, including at antipodes.
+In §8.6 Exercise 4(e) (`exercise_8_6_4_e`, printed p. 516), the
+supplied correction applies the coordinate and fibre argument
+with constant augmented rank near the point. The printed pointwise
+condition remains open with the counterexample (x,y²).
 The direct Morse reduction in §8.6 Exercise 6(a) (`exercise_8_6_6_a`,
 printed p. 516) keeps the signed square and the local inverse. In place of
 double radial integration, the supplied one-variable proof extends the
@@ -667,9 +671,8 @@ exposition and review links within PDF 22–614, including 27 in F. The
 other four identify the front matter (1–21), references (615–618),
 subject index (619–628) and name index (629–630).
 
-Of the 241 open originals, 223 have both a linked obstruction and a
-correction. One has an obstruction only (`exercise_8_6_4_e`). One has a
-correction only (`example_8_7_8`). These links do not establish every
+Of the 241 open originals, 224 have both a linked obstruction and a
+correction. One has a correction only (`example_8_7_8`). These links do not establish every
 clause of the originals, especially the remaining integration constructions.
 
 The other 16 records concern proofs, missing model assumptions or

@@ -811,6 +811,17 @@ theorem exercise_8_6_4_e_obstruction : HasFDerivAt (fun p : ℝ × ℝ => (p.1,p
 -- 536:35-42 After completion, independence of the extra variables follows only with the neighborhood rank condition.
 abbrev hint_8_6_4_e := @remark_8_6_2
 
+-- 536:30–42. The k independent functions need full rank only at x.
+-- For the augmented list the corrected rank condition holds nearby.
+theorem exercise_8_6_4_e_corrected (f : Point m → Point k) (q : Point m → ℝ)
+    (x : Point m) (smooth : ContDiffAt ℝ 1 f x) (extra : ContDiffAt ℝ 1 q x)
+    (full : p523_l10 f x = k) (rank : ∀ᶠ y in 𝓝 x, p523_l10 (fun z => (f z,q z)) y = k) :
+    ∃ g : Point k → ℝ, ContDiffAt ℝ 1 g (f x) ∧ ∀ᶠ y in 𝓝 x, q y = g (f y) := by
+  have nearby := ((smooth.prodMk extra).eventually (by simp)).and rank
+  refine localFactorThroughCoordinates (p := 1) nearby (by simp) ?_ full ?_
+  · exact fun _ h => h.1.contDiffWithinAt
+  exact fun _ h => h.2
+
 -- 536:43-44 Choose preimages of a basis of the initial range. Their differential images remain independent nearby.
 theorem exercise_8_6_5 (f : Point m → Point n) (x : Point m) (h : ContDiffAt ℝ 1 f x) :
     ∀ᶠ y in 𝓝 x, p523_l10 f x ≤ p523_l10 f y := by
@@ -1045,6 +1056,7 @@ abbrev CoordinateIndependence := @exercise_8_6_4_a
 abbrev AppendedDependence := @exercise_8_6_4_b
 abbrev CoordinateExpression := @exercise_8_6_4_d
 abbrev PointRankFailure := @exercise_8_6_4_e_obstruction
+abbrev FactorThroughIndependentFunctions := @exercise_8_6_4_e_corrected
 abbrev FibreHint := @hint_8_6_4_e
 abbrev RankLowerSemicontinuity := @exercise_8_6_5
 abbrev OneDimensionalMorse := @exercise_8_6_6_a

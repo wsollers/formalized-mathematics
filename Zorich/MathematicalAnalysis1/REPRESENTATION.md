@@ -1018,6 +1018,20 @@ normalized row. The rows have trivial common kernel, so one application
 of Theorem 1 in §8.6 inverts the composite. Translation back gives the
 stated neighborhoods and restores the critical value.
 
+**Completing independent functions.** In §8.6 Exercise 4(e)
+(printed p. 516, PDF 536:30–42) read the augmented system as the
+first k functions followed by φ. Even then equality of the two
+ranks at one point allows the counterexample (x,y²). In the
+correction, the first k functions have rank k at that point
+and the augmented system has rank k on a neighborhood. Following
+the hint, the rank theorem’s coordinate completion retains the
+given functions and appends m−k free input coordinates. Inverting
+that chart gives an identity first block. The last output is
+constant along the free coordinates on a product of balls by
+(8.122), so fixing those coordinates gives the required C¹
+function. The chart argument works in any positive finite
+differentiability class.
+
 **Charts and constraints.** `definition_8_7_1` uses an ambient chart onto
 the open unit cube cutting out a coordinate slice. Recentering a chart
 is affine. Graphs on closed parameter blocks need a boundary convention.

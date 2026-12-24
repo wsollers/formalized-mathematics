@@ -217,9 +217,9 @@ private theorem chooseRankParameters {f : Point m → Point n} {x : Point m}
 
 -- Under the two coordinate changes the new range is the old one with its
 -- coordinates reordered. The inverse chart has surjective differential.
-omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] in
-private theorem transportedRank {f : Point m → Point n} {φ : Point m → V} {inverse : V → Point m}
-    {U : Set (Point m)} {B : Set V} (target : Point n ≃L[ℝ] W)
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] in
+private theorem transportedRank {f : Point m → E} {φ : Point m → V} {inverse : V → Point m}
+    {U : Set (Point m)} {B : Set V} (target : E ≃L[ℝ] W)
     (positive : (p : ℕ∞ω) ≠ 0) (diffeo : definition_8_6_1 p U B φ inverse)
     (smooth : ContDiffOn ℝ p f U) (rank : ∀ y ∈ U, p523_l10 f y = k) (u : V) (inside : u ∈ B) :
     p523_l10 (target ∘ f ∘ inverse) u = k := by
@@ -406,6 +406,44 @@ theorem remark_8_6_2 (F : E × V → E × W) (A : Set E) (B : Set V) (u : V) (hu
     (h : ∀ x ∈ A, ∀ y ∈ B, ∀ z, (fderiv ℝ F (x,y) z).1=z.1) :
     ∃ g : E → W, ∀ x ∈ A, ∀ y ∈ B, (F (x,y)).2=g x :=
   ⟨fun x => (F (x,u)).2,fun x a y b => congrArg Prod.snd (p525_l89 F x B o c (d x a) (k x a) (h x a) y u b hu)⟩
+
+-- Exercise 4(e) keeps the first k functions in their original order.
+-- Complete their rows with free coordinates as in the rank theorem.
+theorem localFactorThroughCoordinates {f : Point m → Point k} {q : Point m → ℝ}
+    {x : Point m} {G : Set (Point m)} (near : G ∈ 𝓝 x) (positive : (p : ℕ∞ω) ≠ 0)
+    (smooth : ContDiffOn ℝ p (fun y => (f y,q y)) G) (full : p523_l10 f x = k)
+    (rank : ∀ y ∈ G, p523_l10 (fun z => (f z,q z)) y = k) :
+    ∃ g : Point k → ℝ, ContDiffAt ℝ p g (f x) ∧ ∀ᶠ y in 𝓝 x, q y = g (f y) := by
+  have onto : Function.Surjective (fderiv ℝ f x) := LinearMap.range_eq_top.mp
+    (Submodule.eq_top_of_finrank_eq (full.trans p447_l36.symm))
+  obtain ⟨free,regular⟩ := completeRows _ onto
+  let chart := fun z => (f z,readCoordinates free z)
+  have smoothAt : ContDiffAt ℝ p f x := (smooth.contDiffAt near).fst
+  have smoothChart : ContDiffAt ℝ p chart x :=
+    smoothAt.prodMk (readCoordinates free).contDiff.contDiffAt
+  have derivative := (smoothAt.differentiableAt positive).hasFDerivAt.prodMk
+    ((readCoordinates free).hasFDerivAt (x := x))
+  have invertible : (fderiv ℝ chart x).IsInvertible := derivative.fderiv.symm ▸ regular
+  obtain ⟨U,B,inverse,inside,subset,diffeo⟩ :=
+    inverseInCoordinates near smoothChart positive invertible
+  -- In these coordinates the augmented map has the identity first
+  -- block. Its rank forces the last component to be constant along
+  -- the remaining coordinates on a product of open balls.
+  let F := (fun z => (f z,q z)) ∘ inverse
+  have transformedRank (u) (hu : u ∈ B) : p523_l10 F u = finrank ℝ (Point k) := by
+    rw [p447_l36]
+    exact transportedRank (ContinuousLinearEquiv.refl ℝ (Point k × ℝ)) positive diffeo
+      (smooth.mono subset) (fun y hy => rank y (subset hy)) u hu
+  obtain ⟨openU,openB,forward,back,undo,right,_,smoothBack⟩ := diffeo
+  have smoothF : ContDiffOn ℝ p F B := (smooth.mono subset).comp smoothBack back
+  have first (u) (hu : u ∈ B) : (F u).1 = u.1 := congrArg Prod.fst (right hu)
+  obtain ⟨A,C,g,openA,openC,center,_,smoothG,graph⟩ :=
+    localGraph positive openB (forward inside) smoothF transformedRank first
+  refine ⟨g,smoothG.contDiffAt (openA.mem_nhds center.1),?_⟩
+  have inBox := smoothChart.continuousAt.eventually ((openA.prod openC).eventually_mem center)
+  filter_upwards [openU.eventually_mem inside,inBox] with y inU inProduct
+  have dependent : q (inverse (chart y)) = g (f y) := congrArg Prod.snd (graph _ inProduct)
+  rwa [undo inU] at dependent
 
 -- 528:5-21 A continuous relation germ vanishing on the image must vanish on a neighborhood of the target base point.
 def definition_8_6_2 (f : E → V) (x : E) := (∀ᶠ z in 𝓝 x, ContinuousAt f z) ∧ ∀ F : V → ℝ,
