@@ -436,6 +436,103 @@ theorem p098_l77 (domain : p066_l69 false U) :
       fun x hx => ⟨e x,⟨maps hx.1,hx.2⟩,e.symm_apply_apply x⟩⟩
 abbrev LeviImpliesHartogs := @p098_l77
 
+-- A smooth correction to the logarithmic potential has bounded
+-- complex Hessian near p. We can pay for it by increasing A.
+private lemma traceSum {f g : X → ℝ} {x : X} (hf : ContDiffAt ℝ 2 f x)
+    (hg : ContDiffAt ℝ 2 g x) (v : X) :
+    (p066_l90 (fun y => f y + g y) x v v).re =
+      (p066_l90 f x v v).re + (p066_l90 g x v v).re := by
+  have sum : fderiv ℝ (fun y => f y + g y) =ᶠ[𝓝 x]
+      fun y => fderiv ℝ f y + fderiv ℝ g y := by
+    filter_upwards [hf.eventually (by simp),hg.eventually (by simp)] with y h k
+    exact fderiv_fun_add (h.differentiableAt (by norm_num)) (k.differentiableAt (by norm_num))
+  have df : ContDiffAt ℝ 1 (fderiv ℝ f) x := hf.fderiv_right (by norm_num)
+  have dg : ContDiffAt ℝ 1 (fderiv ℝ g) x := hg.fderiv_right (by norm_num)
+  rw [p068_l03,p068_l03,p068_l03]
+  unfold p058_l58
+  rw [sum.fderiv_eq,fderiv_fun_add df.differentiableAt_one dg.differentiableAt_one]
+  simp only [add_apply]
+  ring
+
+private lemma traceBound {g : X → ℝ} (smooth : ContDiffAt ℝ ∞ g p) :
+    ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ x in 𝓝 p, ∀ c : X, -(B * ‖c‖^2) ≤ (p066_l90 g x c c).re := by
+  have diff : ContDiffAt ℝ 1 (fderiv ℝ g) p :=
+    smooth.fderiv_right (WithTop.coe_le_coe.mpr le_top)
+  have continuous : ContinuousAt (p058_l58 g) p := diff.continuousAt_fderiv (by simp)
+  let B := ‖p058_l58 g p‖ + 1
+  have large : 0 ≤ B := by unfold B; positivity
+  have normBound {Y : Type} [NormedAddCommGroup Y] {f : X → Y} (h : ContinuousAt f p) :
+      ∀ᶠ x in 𝓝 p, ‖f x‖ < ‖f p‖ + 1 :=
+    h.norm.eventually (gt_mem_nhds (lt_add_one _))
+  refine ⟨B,large,?_⟩
+  filter_upwards [normBound (f := p058_l58 g) continuous] with x hx
+  have lower (v : X) : -(B * ‖v‖ * ‖v‖) ≤ p058_l58 g x v v := by
+    apply (abs_le.mp ?_).1
+    rw [← Real.norm_eq_abs]
+    exact ((p058_l58 g x v).le_opNorm v).trans
+      (mul_le_mul_of_nonneg_right (((p058_l58 g x).le_opNorm v).trans
+        (mul_le_mul_of_nonneg_right hx.le (norm_nonneg v))) (norm_nonneg v))
+  intro c
+  have rotated := lower (Complex.I • c)
+  rw [norm_smul,Complex.norm_I,one_mul] at rotated
+  rw [p068_l03]
+  linarith [lower c,mul_nonneg large (sq_nonneg ‖c‖)]
+
+-- Exercise 2.5.16. A positive multiplier preserves the negative side.
+-- Nonvanishing alone would allow the reversed sign (exercise_2_5_16_sign).
+lemma positiveBarrier [FiniteDimensional ℂ X] {n : X} {φ : X → ℝ}
+    (openD : IsOpen D) (equation : oriented ∞ D p s) (unit : ‖n‖ = 1)
+    (testNear : ∀ᶠ x in 𝓝 p, fderiv ℝ s x n = -1 ∧ leviTest false s x)
+    (regular : ContDiffAt ℝ ∞ φ p) (positive : 0 < φ p) :
+    ∃ V ∈ 𝓝 p, ∃ A₀ : ℝ, ∀ A ≥ A₀, (∀ x ∈ D ∩ V, φ x * s x < 0) ∧
+      p084_l03 (D ∩ V) (fun x => ↑(definerBarrier (fun y => φ y * s y) A x)) := by
+  let g := fun y => -Real.log (φ y)
+  have smooth := (local_data equation.1).1
+  obtain ⟨M,_,estimate⟩ := p096_l88 smooth unit testNear
+  let a := 3^4 * M^2 / 4
+  have dg : ContDiffAt ℝ ∞ g p := (regular.log positive.ne').neg
+  obtain ⟨B,nonnegative,lower⟩ := traceBound dg
+  have both : ∀ᶠ x in 𝓝 p, ContDiffAt ℝ 2 s x ∧ ContDiffAt ℝ 2 g x := by
+    have order : (2 : WithTop ℕ∞) ≤ ∞ := WithTop.coe_le_coe.mpr le_top
+    exact ((smooth.of_le order).eventually (by simp)).and ((dg.of_le order).eventually (by simp))
+  have good := both.and ((regular.continuousAt.eventually (lt_mem_nhds positive)).and
+    (equation.2.and (estimate.and lower)))
+  obtain ⟨V,sub,opened,pv⟩ := _root_.mem_nhds_iff.mp good
+  refine ⟨V,opened.mem_nhds pv,a+B,fun A hA => ?_⟩
+  have signs (x) (hx : x ∈ D ∩ V) : 0 < φ x ∧ s x < 0 :=
+    ⟨(sub hx.2).2.1,(sub hx.2).2.2.1.1.mp hx.1⟩
+  refine ⟨fun x hx => mul_neg_of_pos_of_neg (signs x hx).1 (signs x hx).2,?_⟩
+  have twice (x) (hx : x ∈ D ∩ V) : ContDiffAt ℝ 2 (definerBarrier s A) x := by
+    have logTerm := ((sub hx.2).1.1.neg.log (neg_pos.mpr (signs x hx).2).ne').neg
+    exact logTerm.add (contDiffAt_const.mul (contDiffAt_id.norm_sq ℂ))
+  have sum : ContDiffOn ℝ 2 (fun x => definerBarrier s A x + g x) (D ∩ V) :=
+    fun x hx => ((twice x hx).add (sub hx.2).1.2).contDiffWithinAt
+  apply psh_agree (nonnegativeTrace (openD.inter opened) sum ?_)
+  · intro x hx
+    obtain ⟨pos,neg⟩ := signs x hx
+    apply congrArg (fun t : ℝ => (t : EReal))
+    dsimp only [definerBarrier,g]
+    rw [← mul_neg,Real.log_mul pos.ne' (neg_ne_zero.mpr neg.ne)]
+    ring
+  intro x hx c
+  obtain ⟨⟨regularS,regularG⟩,_,_,⟨_,bound⟩,error⟩ := sub hx.2
+  have neg := (signs x hx).2
+  have base := p097_l112 regularS neg bound (le_refl a) c
+  have enlarged := p097_l112 regularS neg bound
+    (show a ≤ A from (le_add_of_nonneg_right nonnegative).trans hA) c
+  rw [traceSum (twice x hx) regularG, enlarged.1]
+  linarith [base.1,base.2,error c,mul_le_mul_of_nonneg_right hA (sq_nonneg ‖c‖)]
+
+theorem exercise_2_5_16_positive [FiniteDimensional ℂ X] (domain : p066_l69 false D)
+    (hp : p ∈ frontier D) :
+    ∃ s, oriented ∞ D p s ∧ ∀ φ : X → ℝ, ContDiffAt ℝ ∞ φ p → 0 < φ p →
+      ∃ V ∈ 𝓝 p, ∃ A₀ : ℝ, ∀ A ≥ A₀, (∀ x ∈ D ∩ V, φ x * s x < 0) ∧
+        p084_l03 (D ∩ V) (fun x => ↑(definerBarrier (fun y => φ y * s y) A x)) := by
+  obtain ⟨n,s,unit,equation,_,_,testNear⟩ := p096_l48 domain hp
+  exact ⟨s,equation,fun _ => positiveBarrier domain.1.1 equation unit testNear⟩
+
+abbrev PositiveDefinerChange := @exercise_2_5_16_positive
+
 end LocalBarrier
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
