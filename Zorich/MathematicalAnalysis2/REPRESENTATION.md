@@ -1513,3 +1513,11 @@ agree in one variable. Composing a continuous linear map with
 the projection gives the continuous map on one-tuples. Conversely
 the map sending a vector to its one-tuple is continuous, so this
 identification also preserves continuity in the reverse direction.
+
+PDF 74:14–30 defines both operations by evaluation on an
+arbitrary tuple. They coincide with the operations already on
+multilinear maps. The continuous maps form a submodule with
+exactly the set of PDF 74:7–11 as carrier. The zero map is
+constant, and continuity of addition and scalar multiplication
+proves closure. The vector space laws are inherited from the
+ambient multilinear maps.

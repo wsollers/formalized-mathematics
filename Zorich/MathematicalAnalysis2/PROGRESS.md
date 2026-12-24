@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2.1, §10.2.2 and §10.2.3 through the notation for continuous maps
-(printed pp. 1–57, PDF 18:1–74:13). The next passage begins at PDF 74:14.
+The source pass covers Chapter 9, §10.1, §10.2.1, §10.2.2 and §10.2.3 through the vector space of continuous maps
+(printed pp. 1–57, PDF 18:1–74:30). The next passage begins at PDF 74:31.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -35,8 +35,8 @@ Unreviewed material is outside the current counts.
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
 | §10.2.1 Definitions and examples | 66–68 | 22 | 1 | 0 | 23 |
 | §10.2.2 The norm of a transformation | 68–72 | 29 | 1 | 4 | 34 |
-| §10.2.3 The space of continuous transformations through the notation for continuous maps | 73–74 | 4 | 0 | 0 | 4 |
-| Cumulative | 18–74 | 649 | 15 | 31 | 695 |
+| §10.2.3 The space of continuous transformations through the vector space of continuous maps | 73–74 | 6 | 0 | 0 | 6 |
+| Cumulative | 18–74 | 651 | 15 | 31 | 697 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -529,6 +529,10 @@ discontinuous linear map requires an infinite-dimensional domain.
 [ContinuousTransformations](Chapter10/ContinuousTransformations.lean)
 introduces the two sets in `p074_l07` and `p074_l12`. The one-variable
 identification of §10.2.1 restricts to an equivalence between them.
+
+The pointwise formulas (`p074_l14`) and closure under both
+operations (`p074_l22`) give the vector space of continuous
+multilinear maps in [ContinuousTransformations](Chapter10/ContinuousTransformations.lean).
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
