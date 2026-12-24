@@ -692,3 +692,24 @@ ball basis and monotonicity, including the case of infinite
 oscillation. In Proposition 5 necessity uses the small-oscillation
 estimate from §9.6.1 and sufficiency uses the point itself as one
 of the two points in the ball.
+
+In §9.6.2(c), Theorem 2 applies to a restriction to any compact
+subset. The open cover is pulled back along the restriction. For
+the corollary a nonempty domain is necessary. The empty set is
+compact by Definition 1 in §9.3, yet no point witnesses attainment.
+With nonemptiness, use closedness and boundedness of the image
+as in the printed proof. Ordered endpoints suffice for a segment.
+
+Definition 7 uses extended diameters and strictly positive real
+tolerances. In Theorem 3 follow Volume I, §4.2.2, Theorem 4.
+Choose a ball of small oscillation at each point and cover by the
+concentric balls of half the radii. On a nonempty domain the
+minimum of the finitely many retained half-radii works. Any set
+of smaller diameter meeting a retained half-ball lies in the
+corresponding full ball. The empty domain and empty test set are
+handled directly.
+
+Theorem 4 first treats the surjection used in the text. Applying
+that argument to the map onto its range gives the general statement.
+The corollary uses the characterization of connected real sets in
+§9.4 with both endpoint orders and both endpoints included.
