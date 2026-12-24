@@ -157,8 +157,8 @@ theorem problem_6_4_107 : ¬ @Chapter05.Homeomorphic Bool Bool ⊥ ⊤ := by
   rw [image_singleton] at opened
   rcases (TopologicalSpace.isOpen_top_iff _).mp opened with empty | full
   · exact (singleton_nonempty _).ne_empty empty
-  · have hit : bijection false ∈ {bijection true} := by rw [full]; trivial
-    exact Bool.false_ne_true (bijection.injective hit)
+  · have hit : bijection false ∈ ({bijection true} : Set Bool) := by rw [full]; trivial
+    exact Bool.false_ne_true (bijection.injective (mem_singleton_iff.mp hit))
 abbrev TwoSingletonPiecesDoNotDetermineTopology := problem_6_4_107
 theorem problem_6_4_108 (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y] :
     FreeUnion X Y (X ⊕ Y) := ⟨Equiv.refl _,IsOpenEmbedding.inl,IsOpenEmbedding.inr⟩
