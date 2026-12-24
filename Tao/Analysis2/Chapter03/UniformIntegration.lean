@@ -37,16 +37,6 @@ private theorem encloseIntegralsOnSet (h : ∀ n, 0 < n → RI I (F n) (s n)) (h
     change f x ≤ F n x + ε
     linarith [(abs_lt.mp (he x hx)).1]
 
-theorem p067_l75 (h : ∀ n, 0 < n → RI I (F n) (s n)) (ht : UniformOnSet I F f)
-    {ε : ℝ} (hε : 0 < ε) :
-    ∃ N : ℕ, 0 < N ∧ ∀ n ≥ N, |s n - lower id I f| ≤ ε * width I := by
-  obtain ⟨N,_,hN⟩ := encloseIntegralsOnSet h ht hε
-  refine ⟨N+1,by omega,fun n hn => ?_⟩
-  obtain ⟨hl,hm,hu⟩ := hN n (by omega)
-  exact abs_le.mpr ⟨by linarith,by linarith⟩
-
-abbrev IntegralErrorByWidth := @p067_l75
-
 theorem uniformIntegralLimit (h : ∀ n, 0 < n → RI I (F n) (s n)) (ht : UniformOnSet I F f) :
     ∃ A, RI I f A ∧ ConvergesIn RealDistance 1 s A := by
   have hi := h 1 zero_lt_one
@@ -61,10 +51,11 @@ theorem uniformIntegralLimit (h : ∀ n, 0 < n → RI I (F n) (s n)) (ht : Unifo
     linarith
   · intro ε hε
     obtain ⟨δ,hδ,hm⟩ := exists_pos_mul_lt hε (width I)
-    obtain ⟨N,hN,hb⟩ := p067_l75 h ht hδ
-    refine ⟨N,by omega,fun n hn => ?_⟩
+    obtain ⟨N, _, enclose⟩ := encloseIntegralsOnSet h ht hδ
+    refine ⟨N+1, by omega, fun n hn => ?_⟩
+    obtain ⟨lowerBound, order, upperBound⟩ := enclose n hn
     change |s n - lower id I f| ≤ ε
-    linarith [hb n hn]
+    exact abs_le.mpr ⟨by linarith, by linarith⟩
 
 theorem theorem_3_6_1 {a b : ℝ} (h : ∀ n, 0 < n → RI (Icc a b) (F n) (s n))
     (ht : UniformOnSet (Icc a b) F f) :

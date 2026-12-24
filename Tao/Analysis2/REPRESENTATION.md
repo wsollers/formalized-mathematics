@@ -626,6 +626,10 @@ up gives the other inequality. Taking the two bounds uses the
 approximant's integrability and also works when a = b.
 For `p067_l62` both bounds use index N + 1. The integral of that
 approximant cancels in their difference, leaving 2ε(b−a).
+For `p067_l75` the error is measured from the lower integral.
+The gap estimate for all ε > 0 identifies this with the integral
+of the limit. The strict cutoff n > N in Definition 3.2.7 becomes
+the inclusive cutoff n ≥ N + 1 in the error estimate.
 
 The later estimates on general sets still use the integral from
 Analysis I Chapter 11. A map on an interval

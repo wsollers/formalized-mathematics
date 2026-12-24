@@ -154,8 +154,10 @@ Riemann definition and a single approximant within one of the limit.
 The enclosure (`p067_l25`) now shifts step minorants and majorants
 of each late approximant and takes their least upper and greatest
 lower bounds. Subtracting the bounds for one late approximant
-gives the local Darboux gap estimate (`p067_l62`). The integral
-error estimate still uses the earlier library for general sets.
+gives the local Darboux gap estimate (`p067_l62`). Applying the
+enclosure at every later index gives the integral error estimate
+(`p067_l75`). The uniform limit theorem on general integrating
+sets still uses the earlier library.
 
 Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
 a corrected derivative formula for C¹ factors have both been checked.
