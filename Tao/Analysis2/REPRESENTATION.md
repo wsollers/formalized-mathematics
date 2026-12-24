@@ -889,11 +889,16 @@ continuous functions.
 
 ## §3.8 Further remarks
 
-Remark 3.8.12 gives no proofs. To prove associativity, the compact
-Riemann integral agrees with the real-line measure integral by the
-fundamental theorems for the two integrals. The double integrand has
-compact support, so Fubini and translation give the formula. A point
-mass at zero acts by integration of translations or by pushing the
+Remark 3.8.12 gives no proofs. For associativity, evaluate the
+compact Darboux integral using a primitive provided by the real-line
+integral. Proposition 3.8.11(a) permits repeating the comparison
+for nested convolutions. For fixed z the double integrand
+f(y)g(x−y)h(z−x) is continuous. If [a,b] supports f and [c,d]
+supports h, its support lies in [z−d,z−c] × [a,b] in the (x,y)
+coordinates. Fubini therefore applies and the translation x ↦ x−y
+gives the inner convolution of g with h.
+
+A point mass at zero acts by integration of translations or by pushing the
 mass forward along t ↦ x−t. Applying either operation to the Dirac
 mass leaves the original function unchanged.
 

@@ -241,8 +241,12 @@ of the scalar, including zero. Exercise 3.8.5 (`exercise_3_8_5`)
 uses this scaling rule to identify the constant value of the
 convolution on [1,2].
 
-Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
-a corrected derivative formula for C¹ factors have both been checked.
+The supplied proof of convolution associativity in Remark 3.8.12
+(`remark_3_8_12_assoc`) uses the local Riemann integral, with the
+order of integration justified on a compact rectangle.
+The derivative assertion in that remark needs extra regularity.
+The counterexample and a corrected derivative formula for C¹
+factors have both been checked.
 
 All 37 exercises in Chapter 3 are proved. Theorem 3.8.3 includes the
 proof on PDF 77 and both density formulations. Exercise 4.7.10

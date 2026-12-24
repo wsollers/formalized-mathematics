@@ -41,20 +41,6 @@ theorem convolutionSupport (hf : Continuous f) (hg : Continuous g)
   have hn : x-y ∉ Icc c d := fun h => hx ⟨by linarith [hy.1,h.1],by linarith [hy.2,h.2]⟩
   rw [integrand,ht (x-y) hn,mul_zero]
 
-theorem convolutionRegularity (hf : Continuous f) (hg : Continuous g)
-    (hs : CompactlySupported f) (ht : CompactlySupported g) :
-    Continuous (Convolution f g) ∧ CompactlySupported (Convolution f g) := by
-  constructor
-  · apply continuousFromIntegralBound hf hg hs ht
-    intro a b hab supported x y K bound
-    have hi := (convolutionOn hf hg supported y).sub (convolutionOn hf hg supported x)
-    have hl := (RIcc hab.le (-K)).mono hi (fun z _ => (abs_le.mp (bound z)).1)
-    have hr := hi.mono (RIcc hab.le K) (fun z _ => (abs_le.mp (bound z)).2)
-    exact abs_le.mpr ⟨by linarith,hr⟩
-  · obtain ⟨a,b,first⟩ := hs
-    obtain ⟨c,d,second⟩ := ht
-    exact ⟨a+c,b+d,convolutionSupport hf hg first second⟩
-
 end
 
 end Tao.Analysis2.Chapter03
