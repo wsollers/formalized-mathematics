@@ -803,6 +803,44 @@ denominators inductively preserves the original domain on this
 chart. The transformed primitive pulls back by the chain rule.
 No identity is asserted at zeros of H or at original poles.
 
+For §5.7 Exercise 5(l) (printed p. 327, PDF 348:78–88),
+the supplied reduction uses finite linear combinations of
+(5.185)–(5.187), with real modulus 0 < k < 1. A multiplier R(z)
+denotes R(x²) dx/√P(x), where P(x) = (1−x²)(1−k²x²).
+The elementary generators have explicit primitives of the form
+x√P(x) times a rational function of x². Each generator carries
+a derivative proof and a denominator check. The three other
+generators are 1, z and 1/(1+hz). Addition, scalar multiplication
+and pointwise equality off the poles are the only combining rules.
+
+The power recurrence in part (k) lowers degree by solving for its
+highest power. For poles use T(z) = z(1−z)(1−k²z). Differentiating
+x√P(x)/(x²−a)ᵐ gives numerator T′(z)(z−a)−2mT(z) over
+(z−a)ᵐ⁺¹√P(x). Expand in z−a. If T(a) ≠ 0 the constant
+−2mT(a) lowers orders greater than one. A simple pole then gives
+the third kind with h = −1/a. If T(a) = 0, cancel one factor
+as in part (k) and use (1−2m)T′(a) ≠ 0. This step also removes
+a simple pole. The calculation works over the complex numbers,
+so the complex partial fractions of §5.5 handle all irreducible
+real quadratics. The resulting multiplier agrees with the real
+input at every admissible real squared argument. Real parts of
+complex primitives are taken after summation.
+
+Use the sign branches and finite exclusions of part (i).
+For distinct nonzero coefficients, sorting with zero as in
+part (j) also covers opposite coefficients of equal magnitude.
+The chart proof supplies the equality of differentials. For
+equal coefficients the sign branch already makes the radical
+rational. When a coefficient vanishes write H = A + Bt² and
+exclude t = 0. Then u = √H/t gives t² = A/(u²−B) and
+du = −A dt/(t²√H), leaving a rational integral. Proposition 2
+supplies the rational, logarithmic and arctangent terms.
+
+The printed phrase “one of the canonical forms” is stronger than
+the finite combination proved here. No general assertion that a
+single form suffices, or that every third-kind parameter can be
+taken real, is used or established.
+
 For §5.7 Exercise 9 take rest as the initial condition, measure descent
 positively and keep density constant. At `g = 9.81` the 1,000 m drop
 takes about 25.060 s with linear drag and 23.532 s with quadratic drag.

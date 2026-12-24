@@ -117,6 +117,10 @@ import Zorich.MathematicalAnalysis1.Chapter05.QuarticRadical
 import Zorich.MathematicalAnalysis1.Chapter05.EllipticReduction
 import Zorich.MathematicalAnalysis1.Chapter05.RadicalIntegral
 import Zorich.MathematicalAnalysis1.Chapter05.EllipticCharts
+import Zorich.MathematicalAnalysis1.Chapter05.LegendreKernels
+import Zorich.MathematicalAnalysis1.Chapter05.LegendrePoles
+import Zorich.MathematicalAnalysis1.Chapter05.LegendreFractions
+import Zorich.MathematicalAnalysis1.Chapter05.EllipticIntegrals
 import Zorich.MathematicalAnalysis1.Chapter05.Ostrogradskii
 import Zorich.MathematicalAnalysis1.Chapter05.SpecialPrimitives
 import Zorich.MathematicalAnalysis1.Chapter05.FlowProblems

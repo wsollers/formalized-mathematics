@@ -142,7 +142,7 @@ def Primitive (z : ℝ → ℝ) (S : Set ℝ) (f : ℝ → ℝ) : Prop :=
     ∀ t ∈ S, z t ∈ U ∧ D.eval (z t) ≠ 0 ∧
       HasDerivAt (fun v => A.eval (z v) / D.eval (z v) + L (z v)) (f t) t
 
-private lemma integrate {z f g rate : ℝ → ℝ} (rational : RationalIn z S g)
+lemma integrate {z f g rate : ℝ → ℝ} (rational : RationalIn z S g)
     (variableRate : ∀ t ∈ S, HasDerivAt z (rate t) t)
     (identity : ∀ t ∈ S, g t * rate t = f t) : Primitive z S f := by
   obtain ⟨P,Q,value⟩ := rational
@@ -161,7 +161,7 @@ private lemma integrate {z f g rate : ℝ → ℝ} (rational : RationalIn z S g)
   rw [eqn,identity t member] at composed
   exact ⟨inside,regular (z t) inside,composed⟩
 
-private lemma evaluate {z u : ℝ → ℝ} (rational : RationalIn z S u) (P : ℝ[X]) :
+lemma evaluate {z u : ℝ → ℝ} (rational : RationalIn z S u) (P : ℝ[X]) :
     RationalIn z S (fun t => P.eval (u t)) := by
   induction P using Polynomial.induction_on' with
   | monomial n a =>

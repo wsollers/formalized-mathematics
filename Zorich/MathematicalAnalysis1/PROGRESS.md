@@ -30,8 +30,8 @@ and links from the two semester review lists.
 | §5.4 Study of functions | 255–284 | 117 | 20 | 14 | 151 |
 | §5.5 Complex numbers and elementary functions | 284–308 | 115 | 19 | 6 | 140 |
 | §5.6 Natural science applications | 308–326 | 74 | 0 | 5 | 79 |
-| §5.7 Primitives | 327–350 | 139 | 10 | 13 | 162 |
-| Chapter 5 | 192–350 | 690 | 74 | 48 | 812 |
+| §5.7 Primitives | 327–350 | 141 | 10 | 13 | 164 |
+| Chapter 5 | 192–350 | 692 | 74 | 48 | 814 |
 | §6.1 Tagged sums and integrability | 351–369 | 85 | 1 | 2 | 88 |
 | §6.2 Linearity, additivity and monotonicity | 369–380 | 41 | 0 | 4 | 45 |
 | §6.3 The integral and the derivative | 380–395 | 70 | 1 | 6 | 77 |
@@ -96,7 +96,7 @@ and links from the two semester review lists.
 | §§F.3.5–6 Continuous and higher derivatives | 613–614 | 6 | 0 | 0 | 6 |
 | Problems 4–6 | 614 | 13 | 0 | 0 | 13 |
 | Appendix F | 606–614 | 72 | 1 | 6 | 79 |
-| Cumulative | 22–614 | 3,367 | 216 | 241 | 3,824 |
+| Cumulative | 22–614 | 3,369 | 216 | 241 | 3,826 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -165,8 +165,9 @@ with a separate obstruction and correction:
 The inventory includes Figs. 5.1–34, Tables 5.1–4 and all parts of the
 5, 7, 15, 9, 8, 7 and 12 exercises in the seven sections, respectively.
 Of 48 open items, 44 have both linked obstructions and
-separate corrections. The other 4 record proof, interpretation or model
-gaps. A linked obstruction need not settle every clause of the problem.
+separate corrections. Exercise 5.7.5(l) has a corrected reading only.
+The remaining three involve non-elementarity or analytic continuation.
+A linked obstruction need not settle every clause of the problem.
 
 - §§5.1–2: mirror normalization, exponential base-point notation and two
   inverse hyperbolic rows have separate readings. [Examples 24 and 27](Chapter05/Higher.lean)
@@ -382,8 +383,7 @@ gaps. A linked obstruction need not settle every clause of the problem.
   factors on their respective sign branches. The supplied proof
   constructs the transformed polynomial quotient and verifies
   its pole conditions, the inverse and the derivative.
-  Gaps include non-elementarity and the full canonical reduction
-  of elliptic integrals. In Exercise 5(e–h) (`p348_l23`, printed
+  In Exercise 5(e–h) (`p348_l23`, printed
   p. 327), the supplied proof groups the polynomial powers first in
   the radical and then in x. It reduces each fraction separately and
   cancels the intermediate denominator before evaluation.
@@ -402,6 +402,13 @@ gaps. A linked obstruction need not settle every clause of the problem.
   poles 0, 1 and 1/k². Cancelling a factor in the existing derivative
   identity gives a nonzero coefficient even for a simple pole, leaving
   only the two basic power integrands at the last step.
+  In [Exercise 5(l)](Chapter05/EllipticIntegrals.lean)
+  (`exercise_5_7_5_l`, printed p. 327), the supplied proof extends
+  the pole recurrence to conjugate pairs and assembles the complex
+  partial fractions in `p348_l78`. All quartic charts are covered,
+  including a conic substitution for a vanishing coefficient.
+  The corrected reading permits finite combinations and complex
+  third-kind parameters. The printed single-form reading stays open.
   In Exercise 5(m) (`p348_l89`, printed p. 327), the supplied proof
   constructs the normalized Legendre integrals and differentiates
   3^(−1/4) F(k,2φ) on the entire branch x > −1. The positive tangent
@@ -678,18 +685,18 @@ for this appendix.
 ## End of the source pass
 
 The totals above reconcile the eight chapters, both examination units and
-six appendices in [SOURCE.md](SOURCE.md). The book imports all 274 modules,
+six appendices in [SOURCE.md](SOURCE.md). The book imports all 278 modules,
 including the nine in Appendix F. Of 333 exclusion records, 329 cover
 exposition and review links within PDF 22–614, including 27 in F. The
 other four identify the front matter (1–21), references (615–618),
 subject index (619–628) and name index (629–630).
 
 Of the 241 open originals, 227 have both a linked obstruction and a
-correction. These links do not establish every clause of the originals,
-especially the remaining integration constructions.
+correction. One has a correction only (`exercise_5_7_5_l`).
+These links do not establish every clause of the originals.
 
-The other 14 records concern proofs or interpretations.
-Chapters 1, 2, 3, 5 and 6 contribute 1, 5, 2, 4 and 2 respectively. The rank theorem now covers deficient
+The other 13 records concern proofs or interpretations.
+Chapters 1, 2, 3, 5 and 6 contribute 1, 5, 2, 3 and 2 respectively. The rank theorem now covers deficient
 constant rank, including zero, and gives the functional dependence
 corollary for every positive finite order of smoothness.
 

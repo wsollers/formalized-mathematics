@@ -22,10 +22,10 @@ pages 328 and 344.
 | Author and progress notes | Written | Reused | Open | Main issue |
 |---|---:|---:|---:|---|
 | [Tao][tao] | 2,701 | 83 | 55 | One converse still lacks a proof from the stated assumption. |
-| [Zorich][zorich] | 3,367 | 216 | 241 | Most missing arguments are in differential calculus. Some applications lack model assumptions. |
+| [Zorich][zorich] | 3,369 | 216 | 241 | Most missing arguments are in differential calculus. Some applications lack model assumptions. |
 | [Bridger][bridger] | 2,684 | 216 | 202 | Fourier convergence and the distinction between classical existence and constructive data. |
 | [Bartle and Sherbert][bartle] | 3,593 | 116 | 102 | Disputed readings and two scan defects; no separate missing proof identified. |
-| **Total** | **12,345** | **631** | **600** | **13,576 source records** |
+| **Total** | **12,347** | **631** | **600** | **13,578 source records** |
 
 An open record means the **original reading** has not been established.
 It may be false, ambiguous, missing a hypothesis, or genuinely unproved.
@@ -59,7 +59,7 @@ cannot be justified in that base, leave the converse open.
 [Chapter and appendix notes][zorich] · [Issue records][zorich-issues] · [Source IDs and files][zorich-manifest]
 
 Of 241 open records, 227 have both an obstruction and a correction.
-The other 14 records include proofs, missing assumptions and
+Exercise 5.7.5(l) has a corrected reading only. The other 13 records include proofs and
 interpretation questions.
 
 The [Taylor proofs][taylor] recover coefficients on a punctured domain
@@ -187,6 +187,10 @@ preserve the pole restrictions. The printed √m₁ still fails for
 negative m₁.
 The exceptional elliptic recurrence (`p348_l66`) cancels one factor
 before lowering the pole order at 0, 1 and 1/k².
+[Exercise 5.7.5(l)](Zorich/MathematicalAnalysis1/Chapter05/EllipticIntegrals.lean)
+assembles the full quartic reduction for finite combinations of the
+three Legendre kinds. It permits complex third-kind parameters to
+handle conjugate poles. The single-form reading remains open.
 The cubic primitive (`p348_l89`) uses the increasing tangent chart to
 give a single first-kind formula on x > −1.
 The two trigonometric primitives (`p348_l94`) include the reflected
@@ -196,7 +200,7 @@ components, the limiting logarithm and the empty-domain case.
 
 | Scope | Records | What to do |
 |---|---:|---|
-| Chapter 5, §5.7 and Chapter 6 | 6 | Finish the reduction to canonical elliptic integrals, including conjugate poles. For `p390_l48` and `p403_l43`, define the class of elementary primitives and prove a differential-algebraic obstruction. A series expansion or a special elliptic parameter does not prove non-elementarity. |
+| Chapter 5, §5.7 and Chapter 6 | 5 | Resolve the claims on non-elementarity and analytic continuation. For `p390_l48` and `p403_l43`, define the class of elementary primitives and prove a differential-algebraic obstruction. A series expansion or a special elliptic parameter does not prove non-elementarity. |
 | Chapters 1–3 | 8 | Specify the base axioms and models for independence and the construction of the reals. Prove the Gelfond–Schneider theorem and apply it to the example. One prime-counting asymptotic proof can serve `p157_l45` and `example_3_2_36`; divergence alone cannot. |
 
 The supplied [proof of Abel’s theorem](Zorich/MathematicalAnalysis1/Chapter02/GeneralEquation.lean)

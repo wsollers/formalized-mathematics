@@ -698,7 +698,9 @@ theorem p348_l66 (m : ℕ) (modulus : k ∈ Ioo 0 1)
     pow_succ (x^2 - a) (m+1), pow_succ (x^2 - a) m]
   field_simp
 
--- 348:78-88 open exercise exercise_5_7_5_l | The exceptional real poles now lower; conjugate poles and assembly of the full Legendre reduction remain.
+-- 348:78–88. EllipticIntegrals proves the finite combination
+-- reading, including conjugate poles. The literal single-form
+-- reading of exercise_5_7_5_l remains open.
 -- 348:89-93 exercise CubicLegendreChart | For x=√3 tan² φ−1, k²=(2+√3)/4, the transformed radical after clearing cos⁴ φ is the first-kind kernel at 2φ.
 theorem exercise_5_7_5_m (h : cos x ≠ 0) :
     (1+(√3*tan x^2-1)^3)*cos x^4 =
