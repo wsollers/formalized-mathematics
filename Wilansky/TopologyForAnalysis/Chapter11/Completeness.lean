@@ -70,7 +70,7 @@ theorem problem_11_3_7_a (base : IsFilterBase B) (other : IsFilterBase D)
 abbrev CommonFilterSameCauchyStatus := @problem_11_3_7_a -- 236:50
 theorem problem_11_3_7_b {F G : Filter X} [G.NeBot] (small : Cauchy F) (finer : G ≤ F)
     {x : X} (limit : G ≤ 𝓝 x) : F ≤ 𝓝 x :=
-  le_nhds_of_cauchy_adhp small (NeBot.of_le (le_inf limit finer))
+  le_nhds_of_cauchy_adhp small (neBot_of_le (le_inf limit finer))
 abbrev UniformCauchyConvergesWithRefinement := @problem_11_3_7_b -- 236:50
 theorem problem_11_3_8_a [CompleteSpace X] {S : Set X} (closed : IsClosed S) :
     CompleteSpace S := closed.isComplete.completeSpace_coe
@@ -152,23 +152,29 @@ theorem problem_11_3_2_a (X : Type*) : @CompleteSpace X ⊥ := by
   refine ⟨fun {F} small => ?_⟩
   obtain ⟨A,member,inside⟩ := (cauchy_iff.mp small).2 (diagonal X) Subset.rfl
   obtain ⟨x,hit⟩ := small.1.nonempty_of_mem member
-  exact ⟨x,le_trans (show F ≤ pure x from fun _ near => mem_of_superset member fun y hy =>
-    (show x = y from inside ⟨hit,hy⟩) ▸ (mem_pure.mp near)) (pure_le_nhds x)⟩
+  refine ⟨x,le_trans (show F ≤ pure x from ?_) (pure_le_nhds x)⟩
+  intro U near
+  refine mem_of_superset member fun y hy => ?_
+  have same : x = y := show (x,y) ∈ diagonal X from inside ⟨hit,hy⟩
+  exact same ▸ (mem_pure.mp near)
 abbrev DiscreteComplete := problem_11_3_2_a -- 236:37
 theorem problem_11_3_2_b (X : Type*) : @CompleteSpace X ⊤ :=
   @problem_11_3_8_c X ⊤ fun _ member => mem_top.mp member
 abbrev IndiscreteComplete := problem_11_3_2_b -- 236:37
 private theorem incompleteReciprocals :
     ∃ u : UniformSpace ℕ, u.toTopologicalSpace = ⊥ ∧ ¬ @CompleteSpace ℕ u := by
-  letI := Chapter02.asSpace Chapter02.reciprocalMetric.1
+  let metric := Chapter02.asSpace Chapter02.reciprocalMetric.1
   obtain ⟨discrete,small,diverges⟩ := Chapter09.example_9_1_2_reciprocals
-  exact ⟨inferInstance,discrete.eq_bot,fun complete => diverges (cauchySeq_tendsto_of_complete small)⟩
+  refine ⟨metric.toUniformSpace,discrete.eq_bot,fun complete => ?_⟩
+  exact diverges (@CompleteSpace.complete ℕ metric.toUniformSpace complete (map id atTop) small)
 
 theorem problem_11_3_3 : ∃ u : UniformSpace ℤ, u.toTopologicalSpace = ⊥ ∧ ¬ @CompleteSpace ℤ u := by
   obtain ⟨u,same,incomplete⟩ := incompleteReciprocals
   let e := Denumerable.eqv ℤ
   letI := u
   letI := u.comap e
+  letI : TopologicalSpace ℕ := u.toTopologicalSpace
+  letI : TopologicalSpace ℤ := (u.comap e).toTopologicalSpace
   haveI : DiscreteTopology ℕ := ⟨same⟩
   have inducing : IsUniformInducing e := ⟨rfl⟩
   have embedding : IsEmbedding e := ⟨inducing.isInducing,e.injective⟩
@@ -199,22 +205,26 @@ theorem problem_11_3_17_a (u v : UniformSpace X) : CauchyEquivalent u v ↔
       @p237_l35 X u ι _ x ↔ @p237_l35 X v ι _ x := by
   constructor
   · intro same ι order inhabited directed x
-    rw [@problem_11_3_14 X u,@problem_11_3_14 X v,same]
+    exact (@problem_11_3_14 X u ι order inhabited directed x).trans
+      ((same _).trans (@problem_11_3_14 X v ι order inhabited directed x).symm)
   · intro same F
     by_cases proper : F.NeBot
     · obtain ⟨inhabited,directed⟩ := example_3_4_6_a (p052_l50 F)
-      have result := same _ (CanonicalNet (B := F.sets))
-      rwa [@problem_11_3_14 X u,@problem_11_3_14 X v,problem_3_4_103] at result
+      let net := CanonicalNet (B := F.sets)
+      rw [← problem_3_4_103 F]
+      exact (@problem_11_3_14 X u _ _ inhabited directed net).symm.trans
+        ((same _ net).trans (@problem_11_3_14 X v _ _ inhabited directed net))
     · exact ⟨fun small => (proper small.1).elim,fun small => (proper small.1).elim⟩
 abbrev CauchyEquivalenceByNets := @problem_11_3_17_a -- 237:45-48
 
 private theorem topologyOrder {u v : UniformSpace X}
     (transfer : ∀ F : Filter X, @Cauchy X u F → @Cauchy X v F) :
     u.toTopologicalSpace ≤ v.toTopologicalSpace := by
-  apply TopologicalSpace.le_of_nhds_le_nhds
+  apply le_of_nhds_le_nhds
   intro x
-  apply le_nhds_of_cauchy_adhp (transfer _ (@cauchy_nhds X u x))
-  exact NeBot.of_le (le_inf (pure_le_nhds x) (pure_le_nhds x))
+  apply @le_nhds_of_cauchy_adhp X v _ x (transfer _ (@cauchy_nhds X u x))
+  exact neBot_of_le (le_inf (@pure_le_nhds X v.toTopologicalSpace x)
+    (@pure_le_nhds X u.toTopologicalSpace x))
 theorem problem_11_3_110 {u v : UniformSpace X} (same : CauchyEquivalent u v) :
     EquivalentUniformities u v :=
   le_antisymm (topologyOrder fun F => (same F).mp) (topologyOrder fun F => (same F).mpr)
