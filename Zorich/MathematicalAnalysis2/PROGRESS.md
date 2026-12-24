@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9 and §10.1 through Problem 5(a)
-(printed pp. 1–48, PDF 18:1–65:30). Problem 5(b) begins at PDF 65:31.
+The source pass covers Chapter 9 and §10.1 through Problem 5(b)
+(printed pp. 1–48, PDF 18:1–65:32). Problem 5(c) begins at PDF 65:33.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -32,8 +32,8 @@ Unreviewed material is outside the current counts.
 | §10.1.1 Some examples of vector spaces in analysis | 58–59 | 14 | 1 | 1 | 16 |
 | §10.1.2 Norms in vector spaces | 59–61 | 41 | 0 | 0 | 41 |
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
-| §10.1.4 Problems and exercises through Problem 5(a) | 65 | 8 | 6 | 1 | 15 |
-| Cumulative | 18–65 | 591 | 13 | 27 | 631 |
+| §10.1.4 Problems and exercises through Problem 5(b) | 65 | 9 | 6 | 1 | 16 |
+| Cumulative | 18–65 | 592 | 13 | 27 | 632 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -298,6 +298,11 @@ Problem 5(a) (`exercise_10_1_5_a`) collects Examples 10 and 12.
 The new proof of nondegeneracy for the integral product uses
 continuity of the squared magnitude directly. The coordinate
 proofs are unchanged.
+
+The supplied proof for Problem 5(b) (`exercise_10_1_5_b`)
+first checks integrability of the product in (10.15). The
+nonzero endpoint function of Problem 4(b) pairs to zero
+with every Riemann-integrable function.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

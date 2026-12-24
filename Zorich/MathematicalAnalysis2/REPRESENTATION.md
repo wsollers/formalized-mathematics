@@ -1092,3 +1092,12 @@ closed segment it vanishes at every point, including both endpoints.
 The common space C[a,b] is defined in ScalarCurves. The Hermitian
 axioms and coordinate checks in HermitianForms and the integral
 proof in ContinuousProducts require no completeness assertion.
+
+Problem 5(b), PDF 65:31–32, uses the same pointwise function space
+as Problem 4(b). The pointwise product of f with the conjugate of g
+is bounded and continuous outside the union of two null sets. Its
+integral is therefore defined. Taking g = f gives the square of
+(10.12) for p = 2. The function supported at the left endpoint
+pairs to zero with every g since the integrand vanishes almost
+everywhere, yet its value at a is one. This violates nondegeneracy
+in Definition 6 over either scalar field.
