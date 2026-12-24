@@ -786,6 +786,10 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   where the line and the isolated origin have different local
   dimensions. In higher codimension the proof supplies the missing
   reduction to the plane instead of assuming local parametrization.
+- An analytic set germ is a membership predicate germ admitting
+  local holomorphic equations. The germ of the empty set maps to
+  the unit ideal. The vanishing ideal is independent of the
+  representative by `p183_l40`.
 - For the general Nullstellensatz on p. 184, Lebl states the
   theorem without a full proof. The proof supplied here uses
   Weierstrass division on finitely many generators. Each scalar

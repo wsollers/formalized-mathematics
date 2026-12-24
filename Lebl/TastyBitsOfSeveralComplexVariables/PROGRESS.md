@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 276 modules and the book aggregate is
+The build target for all 277 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 187 source records
+[issue register](coverage/issues.json) tracks the 186 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 152 | 5 | 24 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 247 | 15 | 30 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 248 | 15 | 29 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1746** | **103** | **187** |
+| **Total** | **371 of 371 exercise headings** | **1747** | **103** | **186** |
 
 ## Chapter00
 
@@ -1273,6 +1273,10 @@ a prepared coordinate. Resultants detect simultaneous roots of
 the divided equations. The projected vanishing ideal is the
 contraction of the prime by induction. A monic relation then
 recovers the prime upstairs.
+
+The correspondence on p. 184 (`p184_l37`) is an equivalence
+on membership germs. A finite presentation of each radical ideal
+provides its inverse image by the Nullstellensatz.
 
 Open work includes singular-locus analyticity and dimension bounds, parametrization
 in higher codimension, and extension of singular germs.
