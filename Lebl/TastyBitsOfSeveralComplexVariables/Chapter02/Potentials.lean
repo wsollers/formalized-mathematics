@@ -446,4 +446,138 @@ abbrev VerticalGraphLevi := @p096_l48
 
 end VerticalGraph
 
+section NormalEstimate
+
+open Complex
+open scoped ContDiff
+variable {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℂ X]
+  {s : X → ℝ} {x n : X}
+
+/-- The holomorphic part of the real differential, as a row acting on c. -/
+def holomorphicRow (s : X → ℝ) (x : X) : X →L[ℂ] ℂ :=
+  (2 : ℂ)⁻¹ • StrongDual.extendRCLike (fderiv ℝ s x)
+
+lemma holomorphicRow_apply (s : X → ℝ) (x c : X) :
+    holomorphicRow s x c = ((fderiv ℝ s x c : ℂ) - I * (fderiv ℝ s x (I • c) : ℂ)) / 2 := by
+  rw [div_eq_inv_mul]
+  rfl
+
+-- The normal is the Riesz vector of the row, so its coordinates are
+-- conjugated. Projecting c onto this line gives the b of (2.6).
+lemma splitAlongNormal [FiniteDimensional ℂ X] (unit : ‖n‖ = 1)
+    (slope : fderiv ℝ s x n = -1) (c : X) :
+    ∃ g a b : X, (∀ v, inner ℂ g v = holomorphicRow s x v) ∧ 1/3 ≤ ‖g‖ ∧
+      c = a + b ∧ a ∈ p064_l110 s x ∧ inner ℂ b a = 0 ∧
+      (∃ t : ℂ, b = t • g) ∧ ‖b‖ ≤ ‖c‖ ∧
+      ‖holomorphicRow s x c‖ = ‖b‖ * ‖g‖ ∧ ‖b‖ ≤ 3 * ‖holomorphicRow s x c‖ := by
+  let g := (toDual ℂ X).symm (holomorphicRow s x)
+  have pair (v : X) : inner ℂ g v = holomorphicRow s x v := toDual_symm_apply
+  have lower : 1/3 ≤ ‖g‖ := by
+    have bound := (abs_re_le_norm (inner ℂ g n)).trans (norm_inner_le_norm g n)
+    rw [unit,mul_one,pair,holomorphicRow_apply,slope] at bound
+    norm_num [Complex.div_re] at bound
+    linarith
+  have nz : ‖g‖ ≠ 0 := by linarith
+  let t := holomorphicRow s x c / (‖g‖ : ℂ)^2
+  let b := t • g
+  let a := c - b
+  have normal : inner ℂ g b = holomorphicRow s x c := by
+    unfold b t
+    rw [inner_smul_right,inner_self_eq_norm_sq_to_K]
+    exact div_mul_cancel₀ _ (pow_ne_zero 2 (show (‖g‖ : ℂ) ≠ 0 by exact_mod_cast nz))
+  have horizontal : inner ℂ g a = 0 := by
+    unfold a
+    rw [inner_sub_right,normal,pair,sub_self]
+  have tangent : a ∈ p064_l110 s x := by
+    rw [pair,holomorphicRow_apply,div_eq_zero_iff] at horizontal
+    have eq := horizontal.resolve_right (by norm_num)
+    exact ⟨by simpa using congrArg Complex.re eq,by simpa using congrArg Complex.im eq⟩
+  have orth : inner ℂ b a = 0 := by
+    unfold b
+    rw [inner_smul_left,horizontal,mul_zero]
+  have small : ‖b‖ ≤ ‖c‖ := by
+    have squares := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero b a orth
+    rw [show b + a = c by unfold a; abel] at squares
+    nlinarith [sq_nonneg ‖a‖,norm_nonneg c]
+  have length : ‖holomorphicRow s x c‖ = ‖b‖ * ‖g‖ := by
+    rw [← normal]
+    unfold b
+    rw [inner_smul_right,inner_self_eq_norm_sq_to_K,norm_mul,norm_pow,norm_smul]
+    simp [sq,mul_assoc]
+  refine ⟨g,a,b,pair,lower,by unfold a; abel,tangent,orth,⟨t,rfl⟩,small,length,?_⟩
+  rw [length]
+  nlinarith [mul_le_mul_of_nonneg_left lower (norm_nonneg b)]
+
+-- Bound both real terms of the polarized quarter trace by the
+-- operator norm of the real second derivative.
+private def mixedTrace (s : X → ℝ) (x u v : X) : ℝ :=
+  (p058_l58 s x u v + p058_l58 s x (I • u) (I • v)) / 4
+
+private lemma mixedTrace_bound {M : ℝ} (bound : ‖p058_l58 s x‖ ≤ M) (u v : X) :
+    |mixedTrace s x u v| ≤ M * ‖u‖ * ‖v‖ := by
+  have term (a b : X) : |p058_l58 s x a b| ≤ M * ‖a‖ * ‖b‖ := by
+    rw [← Real.norm_eq_abs]
+    exact ((p058_l58 s x a).le_opNorm b).trans
+      (mul_le_mul_of_nonneg_right (((p058_l58 s x).le_opNorm a).trans
+        (mul_le_mul_of_nonneg_right bound (norm_nonneg a))) (norm_nonneg b))
+  have first := term u v
+  have second := term (I • u) (I • v)
+  rw [norm_smul,norm_smul,norm_I,one_mul,one_mul] at second
+  unfold mixedTrace
+  rw [abs_div,abs_of_pos (by norm_num : (0:ℝ) < 4)]
+  linarith [abs_add_le (p058_l58 s x u v) (p058_l58 s x (I • u) (I • v)),
+    abs_nonneg (p058_l58 s x u v)]
+
+-- After removing the nonnegative tangential term, the expansion
+-- in (2.7) has precisely three terms with a factor b.
+private lemma mixedTrace_lower {M : ℝ} (bound : ‖p058_l58 s x‖ ≤ M)
+    (positive : leviTest false s x) {a b c : X} (split : c = a + b)
+    (tangent : a ∈ p064_l110 s x) (small : ‖b‖ ≤ ‖c‖) :
+    -3 * M * ‖c‖ * ‖b‖ ≤ (p066_l90 s x c c).re := by
+  have tangential : 0 ≤ mixedTrace s x a a := by
+    by_cases zero : a = 0
+    · simp [mixedTrace,zero]
+    change 0 ≤ (p058_l58 s x a a + p058_l58 s x (I • a) (I • a)) / 4
+    rw [← p068_l03]
+    exact positive ⟨a,tangent⟩ zero
+  have expansion : (p066_l90 s x c c).re = mixedTrace s x a a +
+      mixedTrace s x b c + mixedTrace s x c b - mixedTrace s x b b := by
+    rw [p068_l03,split]
+    simp only [mixedTrace,smul_add,map_add,add_apply]
+    ring
+  have Mnonneg := (norm_nonneg (p058_l58 s x)).trans bound
+  have bb := (abs_le.mp (mixedTrace_bound bound b b)).2.trans
+    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left small Mnonneg) (norm_nonneg b))
+  rw [expansion]
+  linarith [(abs_le.mp (mixedTrace_bound bound b c)).1,
+    (abs_le.mp (mixedTrace_bound bound c b)).1]
+
+omit [InnerProductSpace ℂ X] in
+private lemma localNormBound {Y : Type} [NormedAddCommGroup Y]
+    {f : X → Y} {p : X} (h : ContinuousAt f p) :
+    ∀ᶠ x in 𝓝 p, ‖f x‖ < ‖f p‖ + 1 :=
+  h.norm.eventually (gt_mem_nhds (lt_add_one _))
+
+theorem p096_l88 [FiniteDimensional ℂ X] {p : X}
+    (smooth : ContDiffAt ℝ ∞ s p) (unit : ‖n‖ = 1)
+    (testNear : ∀ᶠ x in 𝓝 p, fderiv ℝ s x n = -1 ∧ leviTest false s x) :
+    ∃ M : ℝ, 0 ≤ M ∧ ∀ᶠ x in 𝓝 p, ‖p058_l58 s x‖ ≤ M ∧
+      ∀ c : X, -9 * M * ‖c‖ * ‖holomorphicRow s x c‖ ≤ (p066_l90 s x c c).re := by
+  let M := ‖p058_l58 s p‖ + 1
+  have nonneg : 0 ≤ M := by unfold M; positivity
+  have diff : ContDiffAt ℝ 1 (fderiv ℝ s) p :=
+    smooth.fderiv_right (WithTop.coe_le_coe.mpr le_top)
+  have continuity : ContinuousAt (p058_l58 s) p := diff.continuousAt_fderiv (by simp)
+  have near := localNormBound (f := p058_l58 s) continuity
+  refine ⟨M,nonneg,?_⟩
+  filter_upwards [near,testNear] with x bound testAt
+  refine ⟨bound.le,fun c => ?_⟩
+  obtain ⟨_,a,b,_,_,split,tangent,_,_,small,_,normal⟩ := splitAlongNormal unit testAt.1 c
+  have lower := mixedTrace_lower bound.le testAt.2 split tangent small
+  linarith [mul_le_mul_of_nonneg_left normal (show 0 ≤ M * ‖c‖ by positivity)]
+
+abbrev NormalLeviEstimate := @p096_l88
+
+end NormalEstimate
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02

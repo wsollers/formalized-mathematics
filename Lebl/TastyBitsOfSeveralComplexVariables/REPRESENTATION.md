@@ -315,6 +315,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   This keeps the unitary geometry without choosing a basis in the
   remaining complex directions. Translation by `t • n` subtracts `t`
   from the definer, so its differential and Hessian are unchanged.
+- In (2.6) the row of holomorphic derivatives acts complex linearly
+  on the test vector. For the inner product linear in its second
+  argument, the vector representing this row has conjugate entries.
+  The orthogonal projection is onto the line spanned by that vector.
+  A bound for the real Hessian in operator norm controls both terms
+  of the real part of the mixed block in (2.7).
 - On a proper domain the boundary-distance test uses Euclidean coordinates
   via `euclid`, not product-norm balls. A directional radius is in `ℝ≥0∞`
   and controls an open parameter disc, not its rim. Its negative logarithm
