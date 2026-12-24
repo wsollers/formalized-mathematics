@@ -1,10 +1,11 @@
 import Tao.Analysis2.Chapter03.ShrinkingPulse
+import Tao.Analysis2.Chapter03.TranslatingPulse
 import Tao.Analysis1.Chapter11.Fundamental
 import Tao.Analysis1.Chapter11.Monotone
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecificLimits.Normed
 
-/-! Example 3.2.6. The continuous variant and the moving bump (PDF 57–58).
+/-! Example 3.2.6. The continuous variant (PDF 57).
 All integrals here use Analysis I's Riemann sums. -/
 
 namespace Tao.Analysis2.Chapter03
@@ -53,29 +54,6 @@ theorem p057_l60 :
   exact hc.congr fun n => by simp only [smoothPulse,pow_succ,add_mul,one_mul]
 
 abbrev ContinuousPulseLosesArea := p057_l60
-
-def movingBump (n : ℕ) : ℝ → ℝ := (Icc (n : ℝ) (n + 1)).indicator (fun _ => 1)
-
-def SymmetricIntegral (f : ℝ → ℝ) (L : ℝ) :=
-  ∀ ε > 0, ∃ M : ℝ, 0 < M ∧ ∀ N ≥ M, ∃ A, RI (Icc (-N) N) f A ∧ |A - L| < ε
-
-theorem p058_l04 :
-    (∀ n, SymmetricIntegral (movingBump n) 1) ∧
-    PointwiseIn RealDistance movingBump (fun _ => 0) ∧
-    SymmetricIntegral (fun _ => 0) 0 ∧ (1 : ℝ) ≠ 0 := by
-  refine ⟨fun n ε hε => ⟨(n : ℝ)+1,by positivity,fun N hN =>
-    ⟨1,?_,by simpa using hε⟩⟩,fun x => convergenceBridge.mpr ?_,
-    fun ε hε => ⟨1,zero_lt_one,fun N hN =>
-    ⟨0,zeroIntegral (by linarith),by simpa using hε⟩⟩,one_ne_zero⟩
-  · have h := RIcc (show (n : ℝ) ≤ n+1 by linarith) 1
-    rw [show (1 : ℝ)*((n+1)-n) = 1 by ring] at h
-    exact theorem_11_4_1_g h boxCC (Icc_subset_Icc (by linarith [(Nat.cast_nonneg (α := ℝ) n)]) hN)
-  · apply tendsto_const_nhds.congr'
-    filter_upwards [(tendsto_natCast_atTop_atTop (R := ℝ)).eventually (eventually_gt_atTop x)]
-      with n hn
-    exact (indicator_of_notMem (fun h => hn.not_ge h.1) _).symm
-
-abbrev MovingBumpLosesArea := p058_l04
 
 end
 

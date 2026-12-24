@@ -512,10 +512,17 @@ eventually lies to the right of the support, and zero always lies to
 its left for n ≥ 1. The zero limit therefore has integral zero.
 
 The suggested continuous variant is supplied here by differentiating
-x^(n+1)(2−x^(n+1)) on [0,1]. It and the moving bump still use the
-first volume’s Riemann integral.
-The moving bump uses convergence of symmetric Riemann truncations with
-real radii increasing to infinity. The geometric sums in Exercise 3.2.2
+x^(n+1)(2−x^(n+1)) on [0,1]. It still uses the first volume’s
+Riemann integral.
+
+For the moving bump on PDF 58, `SymmetricIntegral` uses the local
+Darboux integral on [−N,N] with real radii N tending to infinity.
+For fixed n, every N ≥ n + 1 includes the whole rectangle [n,n+1].
+Its integral is exactly one. For fixed x, every integer n larger than x
+moves that rectangle past x. Thus the pointwise limit is zero, whose
+integral on every symmetric interval is zero.
+
+The geometric sums in Exercise 3.2.2
 start at exponent one. In the open-interval case, restoring the
 constant term gives the finite geometric sum. Multiplying by 1 − x
 and subtracting the constant contribution leaves x − x^(N+1).

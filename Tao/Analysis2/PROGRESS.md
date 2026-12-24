@@ -125,7 +125,9 @@ one now uses the limit of the decreasing powers and its shift.
 The unequal iterated limits at `p057_l27` are proved directly from
 Example 3.2.5. Example 3.2.6 (`example_3_2_6`) now proves the
 rectangular pulse calculation with local step-function comparison
-and Darboux bounds. Exercise 3.2.2(c) on the open interval
+and Darboux bounds. The moving bump at `p058_l04` uses the same
+rectangle calculation on each sufficiently large symmetric interval.
+Exercise 3.2.2(c) on the open interval
 (`exercise_3_2_2_c`) now uses finite geometric sums and the
 pointwise decay from part (b). On the closed segment,
 `exercise_3_2_2_c_closed` proves endpoint divergence by the exact
