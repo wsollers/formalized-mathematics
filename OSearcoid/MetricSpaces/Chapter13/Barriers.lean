@@ -63,7 +63,8 @@ theorem termBounds (f : ℕ → X → ℝ) (x y : X) (n : ℕ) :
       (le_add_of_nonneg_left zero_le_one))
 
 theorem weightSummable : Summable weight := by
-  simpa only [weight, pow_succ] using
+  unfold weight
+  simpa only [pow_succ] using
     (summable_geometric_of_lt_one (by norm_num : (0:ℝ) ≤ 1/2) (by norm_num)).mul_right (1/2)
 
 theorem termSummable (f : ℕ → X → ℝ) (x y : X) : Summable (term f x y) :=
@@ -140,7 +141,9 @@ variable {opens : ℕ → Set X}
 theorem p307_l05 (opened : ∀ n, IsOpen (opens n)) (n : ℕ) :
     Continuous (clearanceHeight opens n) := by
   rcases (opens n)ᶜ.eq_empty_or_nonempty with empty | present
-  · simp [clearanceHeight, empty, continuous_const]
+  · unfold clearanceHeight
+    simp only [empty, infDist_empty, inv_zero]
+    exact continuous_const
   exact ((continuous_infDist_pt (opens n)ᶜ).comp continuous_subtype_val).inv₀ fun x =>
     (((opened n).isClosed_compl.notMem_iff_infDist_pos present).mp
       (not_not.mpr (mem_iInter.mp x.property n))).ne'
@@ -176,8 +179,8 @@ theorem p307_l21 (opened : ∀ n, IsOpen (opens n)) {x : ℕ → ↥(⋂ n, open
   intro n
   by_contra outside
   have test : ∃ k, ∀ l ≥ k, p307_l07 (clearanceHeight opens) (x l) (x k) < weight n / 2 := by
-    letI := (p307_l15 (clearanceHeight opens)).toSpace
-    exact Metric.cauchySeq_iff'.mp cauchy _ (half_pos (weight_pos n))
+    exact (@Metric.cauchySeq_iff' _ ℕ (p307_l15 (clearanceHeight opens)).toSpace.toPseudoMetricSpace
+      _ _ x).mp cauchy _ (half_pos (weight_pos n))
   obtain ⟨k, bound⟩ := test
   obtain ⟨l, later, high⟩ := ((eventually_ge_atTop k).and
     ((p307_l22 opened limit outside).eventually
@@ -190,20 +193,20 @@ abbrev AnAmbientLimitOfABarrierCauchySequenceStaysInside := @p307_l21
 
 theorem p307_l25 [CompleteSpace X] (opened : ∀ n, IsOpen (opens n)) :
     completeFor (p307_l15 (clearanceHeight opens)).toSpace := by
-  let enhanced := (p307_l15 (clearanceHeight opens)).toSpace
-  refine (@theorem_10_2_1_iii _ enhanced).mpr ?_
+  refine (@theorem_10_2_1_iii _ (p307_l15 (clearanceHeight opens)).toSpace).mpr ?_
   intro x cauchy
-  have originalCauchy := p307_l19 (clearanceHeight opens) cauchy
-  obtain ⟨z, limit⟩ := cauchySeq_tendsto_of_complete
-    (isometry_subtype_coe.uniformContinuous.comp_cauchySeq originalCauchy)
-  let inside : ↥(⋂ n, opens n) := ⟨z, p307_l21 opened cauchy limit⟩
+  have originalCauchy := p307_l19 (clearanceHeight opens) (x := x) cauchy
+  have ambientCauchy : CauchySeq (fun j => (x j).val) :=
+    isometry_subtype_coe.uniformContinuous.comp_cauchySeq originalCauchy
+  obtain ⟨z, limit⟩ := cauchySeq_tendsto_of_complete ambientCauchy
+  let inside : ↥(⋂ n, opens n) := ⟨z, p307_l21 opened (x := x) cauchy limit⟩
   exact ⟨inside, (corollary_13_1_3_v.mp (p307_l16 (p307_l05 opened)) x inside).mpr
     (tendsto_subtype_rng.mpr limit)⟩
 abbrev TheCompressedClearanceMetricIsComplete := @p307_l25
 
 theorem exercise_13_2 [CompleteSpace X] {family : Set (Set X)} (small : family.Countable)
     (opened : ∀ U ∈ family, IsOpen U) :
-    ∃ enhanced : MetricSpace (↥(⋂₀ family)), TopologicallyEquivalent enhanced inferInstance ∧
+    ∃ enhanced : MetricSpace (↥(⋂₀ family)), TopologicallyEquivalent enhanced Subtype.metricSpace ∧
       completeFor enhanced := by
   rcases family.eq_empty_or_nonempty with rfl | present
   · rw [sInter_empty]
@@ -216,7 +219,7 @@ abbrev CountableIntersectionsOfOpenSetsAdmitCompatibleCompleteMetrics := @exerci
 
 theorem example_13_1_13_irrational :
     ∃ enhanced : MetricSpace (↥(Chapter03.rationalLineᶜ)),
-      TopologicallyEquivalent enhanced inferInstance ∧ completeFor enhanced := by
+      TopologicallyEquivalent enhanced Subtype.metricSpace ∧ completeFor enhanced := by
   have equality : Chapter03.rationalLineᶜ = ⋂ q : ℚ, ({(q : ℝ)}ᶜ : Set ℝ) := by
     ext x; simp [Chapter03.rationalLine, eq_comm]
   rw [equality, ← sInter_range]
