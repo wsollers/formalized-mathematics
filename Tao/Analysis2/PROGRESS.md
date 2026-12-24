@@ -38,7 +38,8 @@
 | 4 | §4.7 through Theorem 4.7.5 and Exercises 4.7.1–3, PDF 102–104, plus PDF 101 line 3 | 41 | 0 | 0 |
 | 4 | §4.7 Exercises 4.7.4–9 on PDF 104–105, completing Chapter 4 | 18 | 0 | 0 |
 | 5 | Chapter 5 opening and §5.1 through the continuity examples, Exercise 5.1.1 on PDF 107–109 | 26 | 0 | 1 |
-| **Total** | **911 records** | **902** | **0** | **9** |
+| 5 | §5.1 from Lemma 5.1.5 and Exercises 5.1.2–3 on PDF 109–110 | 9 | 0 | 0 |
+| **Total** | **920 records** | **911** | **0** | **9** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
@@ -78,5 +79,5 @@ Chapter 5 begins with periodic functions and Exercise 5.1.1.
 The historical pointwise claim is tested on a periodic indicator.
 On PDF 109 the closed-interval warning is refuted by gluing two
 periods. The corrected half-open warning has a checked counterexample.
-Next is Lemma 5.1.5 on PDF 109. Only the page map
-has been recorded for Chapters 6–8.
+All three exercises of §5.1 are proved. Next is §5.2 on PDF 110.
+Only the page map has been recorded for Chapters 6–8.

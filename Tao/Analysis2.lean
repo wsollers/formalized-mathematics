@@ -123,3 +123,5 @@ import Tao.Analysis2.Chapter05.PeriodicFunctions
 import Tao.Analysis2.Chapter05.IntegralFrequencies
 import Tao.Analysis2.Chapter05.PeriodicExtension
 import Tao.Analysis2.Chapter05.PeriodicContinuity
+import Tao.Analysis2.Chapter05.PeriodicAlgebra
+import Tao.Analysis2.Chapter05.PeriodicMetric

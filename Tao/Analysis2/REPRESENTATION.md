@@ -802,3 +802,13 @@ On PDF 109 both endpoint values of the closed interval coincide
 for a periodic function. Gluing two restrictions proves continuity
 there. A periodic fractional part has the one-sided jump described
 in the text when the initial interval is half-open.
+
+## §5.1 Continuous periodic function space
+
+Bound the norm on the compact closed unit interval, then translate
+the bound to every argument. Uniform limit closure combines the
+continuous limit theorem and uniqueness of pointwise limits after
+translation. This gives closedness in the bounded function space.
+The induced metric is complete by the closed subspace criterion.
+The norm of a periodic difference has the same range on a half-open
+unit interval as on the whole line, hence the suprema agree.
