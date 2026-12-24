@@ -180,3 +180,7 @@ import Tao.Analysis2.Chapter06.MatrixAction
 import Tao.Analysis2.Chapter06.MatrixCorrespondence
 import Tao.Analysis2.Chapter06.ScaledBasis
 import Tao.Analysis2.Chapter06.BoundedTransformations
+import Tao.Analysis2.Chapter06.TotalDerivative
+import Tao.Analysis2.Chapter06.CoordinateSquares
+import Tao.Analysis2.Chapter06.DerivativeUniqueness
+import Tao.Analysis2.Chapter06.BoundaryDerivatives

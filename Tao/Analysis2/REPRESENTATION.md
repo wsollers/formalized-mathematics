@@ -988,3 +988,20 @@ The estimate in Exercise 6.1.4 follows from the triangle inequality
 and Chapter 1 coordinate bounds. The sum in the hint is zero for the
 zero matrix. Increasing it by one gives the requested strict positivity.
 The resulting distance estimate gives continuity directly.
+
+## §6.2 Differentiability
+
+Ambient functions represent maps with restricted domains. Both
+membership and accumulation are explicit as in Volume I. The
+relative error uses the actual Euclidean length of the increment.
+A bridge to HasFDerivWithinAt adjoins the base point with zero
+error. The square example uses the printed remainder and triangle
+inequality. The uniqueness argument uses a ray witnessing the
+difference between maps, as in Exercise 6.2.2.
+
+The singleton example on PDF 135 concerns two ambient maps
+agreeing on the specified set. Their derivatives can differ.
+For functions defined only on the singleton, Definition 6.2.2
+rules out an intrinsic derivative because the point is isolated.
+For the boundary issue within the definition, the zero map on
+the vertical axis has both zero and plane projection as derivatives.

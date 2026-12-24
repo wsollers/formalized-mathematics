@@ -49,7 +49,8 @@
 | 5 | §5.5 Remark 5.5.2 and Exercise 5.5.4 on PDF 121, 123–124 | 5 | 0 | 0 |
 | 5 | §5.5 Exercises 5.5.1–3, 5–6 on PDF 123–125 and the extension on PDF 115 | 15 | 0 | 0 |
 | 6 | §6.1 Linear transformations on PDF 126–132 | 42 | 0 | 1 |
-| **Total** | **1111 records** | **1100** | **0** | **11** |
+| 6 | §6.2 Differentiability on PDF 132–135 | 17 | 0 | 0 |
+| **Total** | **1128 records** | **1117** | **0** | **11** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
@@ -106,5 +107,9 @@ mean square and a Plancherel identity.
 
 Section 6.1 is checked with all four exercises. The hint to 6.1.4
 needs a positive bound when the matrix is zero. Both the exact
-estimate and the adjustment by one are proved. Section 6.2 is next.
+estimate and the adjustment by one are proved. Section 6.2 and both
+exercises are checked. The singleton discussion is separated into
+ambient and intrinsic derivative statements. The introductory map
+from three to four variables on PDF 132 is reserved for the partial
+derivative method of §6.3.
 Only the page map has been recorded for Chapters 7–8.
