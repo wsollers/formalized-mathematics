@@ -1,4 +1,6 @@
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.Contact
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.Calculus.Deriv.Prod
 
 noncomputable section
 namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter03
@@ -147,5 +149,63 @@ theorem p129_l19_counterexample :
   rintro ⟨f,h⟩
   simpa using h.self_of_nhds.2
 abbrev SingularRadialFieldObstruction := p129_l19_counterexample
+
+-- Remark 3.4.3. At every stationary point both sides vanish.
+-- Along each horizontal characteristic approaching the stationary
+-- line, however, the equation would force the derivative to be 1/x.
+theorem p129_l21_counterexample :
+    ∃ (X : ℝ × ℝ → ℝ × ℝ) (ψ : ℝ × ℝ → ℝ),
+      ContDiff ℝ ∞ X ∧ ContDiff ℝ ∞ ψ ∧
+      (∀ p, X p = 0 ↔ p.1 = 0) ∧ (∀ p, ψ p = 0 ↔ X p = 0) ∧
+      ∀ y : ℝ, ¬ ∃ f : ℝ × ℝ → ℂ, ∀ᶠ p in 𝓝 ((0:ℝ),y),
+        DifferentiableAt ℝ f p ∧ fderiv ℝ f p (X p) = (ψ p : ℂ) := by
+  refine ⟨fun p => (p.1^2,0), Prod.fst, by fun_prop, by fun_prop,
+    fun p => by simp, fun p => by simp, ?_⟩
+  rintro y ⟨f,solution⟩
+  let line (x : ℝ) := (x,y)
+  let u (x : ℝ) := (f (line x)).re
+  have velocity (x : ℝ) : HasDerivAt line (1,0) x :=
+    (hasDerivAt_id x).prodMk (hasDerivAt_const x y)
+  have trace : ∀ᶠ x in 𝓝 (0:ℝ), ContinuousAt u x ∧
+      (0 < x → HasDerivAt u x⁻¹ x) := by
+    filter_upwards [(velocity 0).continuousAt.tendsto.eventually solution] with x hx
+    have along : HasDerivAt u ((fderiv ℝ f (line x) (1,0)).re) x :=
+      reCLM.hasFDerivAt.comp_hasDerivAt x (hx.1.hasFDerivAt.comp_hasDerivAt x (velocity x))
+    refine ⟨along.continuousAt, fun pos => ?_⟩
+    have force : fderiv ℝ f (line x) (x^2,0) = (x : ℂ) := hx.2
+    have scaled : x^2 * (fderiv ℝ f (line x) (1,0)).re = x := by
+      rw [show ((x^2,0) : ℝ × ℝ) = x^2 • ((1,0) : ℝ × ℝ) by simp, map_smul] at force
+      simpa only [Complex.smul_re, smul_eq_mul, Complex.ofReal_re] using congrArg Complex.re force
+    have reciprocal : (fderiv ℝ f (line x) (1,0)).re = x⁻¹ := by
+      apply mul_left_cancel₀ (pow_ne_zero 2 pos.ne')
+      rw [scaled]
+      field_simp
+    rwa [← reciprocal]
+  -- The mean value theorem on [x/2,x] gives an oscillation exceeding
+  -- one half no matter how close the interval is to zero.
+  have small : ∀ᶠ x in 𝓝 (0:ℝ), |u x - u 0| < 1/4 := by
+    simpa only [Real.dist_eq] using (Metric.tendsto_nhds.mp trace.self_of_nhds.1.tendsto
+      (1/4) (by norm_num))
+  obtain ⟨r,pos,inside⟩ := Metric.mem_nhds_iff.mp (trace.and small)
+  let x := r/2
+  have xpos : 0 < x := half_pos pos
+  have segment (t : ℝ) (ht : t ∈ Icc (x/2) x) : t ∈ ball (0:ℝ) r := by
+    rw [mem_ball,Real.dist_eq,sub_zero,abs_of_pos ((half_pos xpos).trans_le ht.1)]
+    exact ht.2.trans_lt (half_lt_self pos)
+  have regular : ContinuousOn u (Icc (x/2) x) :=
+    fun t ht => (inside (segment t ht)).1.1.continuousWithinAt
+  have derivative (t) (ht : t ∈ Ioo (x/2) x) : HasDerivAt u t⁻¹ t :=
+    (inside (segment t (Ioo_subset_Icc_self ht))).1.2 ((half_pos xpos).trans ht.1)
+  obtain ⟨t,ht,slope⟩ := exists_hasDerivAt_eq_slope u (fun t => t⁻¹)
+    (half_lt_self xpos) regular derivative
+  have tpos := (half_pos xpos).trans ht.1
+  have jump : 1/2 < u x - u (x/2) := by
+    rw [inv_eq_one_div,div_eq_div_iff tpos.ne' (sub_pos.mpr (half_lt_self xpos)).ne'] at slope
+    apply lt_of_mul_lt_mul_left _ tpos.le
+    linarith [ht.2]
+  have upper := (abs_lt.mp (inside (segment x (right_mem_Icc.mpr (half_lt_self xpos).le))).2).2
+  have lower := (abs_lt.mp (inside (segment (x/2) (left_mem_Icc.mpr (half_lt_self xpos).le))).2).1
+  linarith
+abbrev StationaryLineObstruction := p129_l21_counterexample
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter03

@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 297 modules and the book aggregate is
+The build target for all 298 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 146 source records
 that remain open.
@@ -19,7 +19,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 343 | 18 | 17 |
-| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 154 | 5 | 22 |
+| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 155 | 5 | 22 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 182 | 3 | 39 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1791** | **103** | **146** |
+| **Total** | **371 of 371 exercise headings** | **1792** | **103** | **146** |
 
 ## Chapter00
 
@@ -786,7 +786,7 @@ and 2.5.11, separately from their counterexamples.
 
 ## Chapter03
 
-The 181 records cover 42 exercise headings (10, 13, 10 and 9 by section),
+The 182 records cover 42 exercise headings (10, 13, 10 and 9 by section),
 including both parts of 3.2.9, 3.2.11 and 3.4.6. The 65 exercise records
 include separate implications, constructions and counterexamples. There are
 53 proof drafts, two direct references and 10 open records.
@@ -892,6 +892,17 @@ The ledger distinguishes local from arbitrary fixed neighborhoods in
 condition in 3.2.9(a), and global versus germ nonconstancy in 3.4.4.
 For 3.4.8 the proposed converse fails: the circle tests miss non-CR
 functions that are constant on each Hopf orbit.
+
+The assertion about characteristics in [Remark 3.4.3](Chapter03/Lewy.lean)
+on p. 129 (`p129_l21`) fails at stationary points. The earlier radial
+example (`p129_l19_counterexample`) has nonzero forcing at the origin.
+The new counterexample (`p129_l21_counterexample`) takes the real field
+x²∂/∂x and forcing x. Both vanish along the same line. On each
+horizontal characteristic with x positive the real part of a solution
+would have derivative 1/x. By the mean value theorem its change on
+[x/2,x] exceeds one half, contradicting continuity at x = 0.
+The printed claim stays open. This example concerns the singular
+line only and leaves Lewy’s nowhere-solvable equation unresolved.
 
 ## Chapter04
 
