@@ -162,7 +162,7 @@ theorem regular : @RegularSpace Half boundaryTopology := by
       ordinaryClosed (isClosed_le (curveContinuous _ _) continuous_const),?_⟩
     · rintro q (rfl | hit)
       · simp [F,curve,liftPoint]
-      · exact le_of_lt hit
+      · exact (show curve a (r/2) q < 0 from hit).le
     · intro q hit
       apply small
       apply inside
