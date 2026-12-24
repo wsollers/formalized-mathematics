@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 284 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 174 source records
+[issue register](coverage/issues.json) tracks the 173 source records
 that remain open.
 
 ## Source inventory
@@ -25,10 +25,10 @@ counts each source item once, excluding helpers and aliases.
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 253 | 15 | 24 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
-| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 133 | 3 | 17 |
+| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 134 | 3 | 16 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1759** | **103** | **174** |
+| **Total** | **371 of 371 exercise headings** | **1760** | **103** | **173** |
 
 ## Chapter00
 
@@ -1387,7 +1387,7 @@ the corrections and counterexamples have their own drafts.
 Pages 216–224 cover C.1–C.6 and their surrounding claims. There are no
 exercise headings or subparts. Drafts include full-rank charts, boundary
 restriction, orientation signs, exterior algebra and coordinate calculus,
-compact-support partitions and integrability, and the circle, domain and
+subordinate partitions and compact-support integrability, and the circle, domain and
 hemisphere computations. The Stokes work includes a full-space cancellation,
 an outward-first upper-half-space formula, a lower-regularity box reference,
 and the compact coordinate-band calculation via Fubini and the fundamental
@@ -1400,6 +1400,13 @@ nonpositive immediately to the right of zero. Its right derivative
 is the positive transition determinant, which forces positive values
 on that same interval. Thus every incident chart gives the same sign.
 
+The [general partition of unity](AppendixC/Integration.lean) for
+`p221_l42_general` uses the union of all ambient chart windows.
+This union is open and the windows cover it. Restricting its smooth
+partition to the embedded set gives relative support in each chart
+and only finitely many active weights on each compact subset. The
+construction works even when the support is not ambiently closed.
+
 [Omitting null sets](AppendixC/Integration.lean) on p. 221
 (`p221_l69`) uses local smooth extensions of the inverse charts.
 Each is Lipschitz on a smaller neighborhood. A countable subcover
@@ -1411,7 +1418,7 @@ is not proved. The missing steps include compatible boundary orientations,
 pullback and localization on overlaps, and the identification of graph
 integrals with actual boundary integrals. Other gaps include the abstract
 manifold construction, general curve and Möbius orientability arguments,
-ambient extension, arbitrary-support partitions,
+ambient extension,
 the intrinsic de Rham complex and the singular cohomology comparison.
 Separate records distinguish the printed domain, orientation, dimension
 and integration-variable conventions from the corrections or obstructions.

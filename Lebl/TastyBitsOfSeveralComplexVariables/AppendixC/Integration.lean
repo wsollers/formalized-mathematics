@@ -111,6 +111,75 @@ theorem p221_l42 (a : Orientation M k) {K : Set (R n)} (hc : IsCompact K)
     (fun p hp => hr i hp)
 abbrev CompactSupportDivision := @p221_l42
 
+-- The union of the ambient windows is open, even when the embedded
+-- set is not closed. Use a partition on this whole open manifold.
+-- No closure of the support in the ambient space is required.
+theorem p221_l42_general (a : Orientation M k) (g : Index n k → R n → ℂ) :
+    Nonempty (Division a g a.atlas) := by
+  let Ω : TopologicalSpace.Opens (R n) :=
+    ⟨⋃ i : a.atlas, i.val.W, isOpen_iUnion fun i => i.val.openW⟩
+  letI : LocallyCompactSpace Ω := Ω.isOpen.locallyCompactSpace
+  have sub : M ⊆ (Ω : Set (R n)) := by
+    intro p hp
+    obtain ⟨c,hc,w⟩ := a.covers p hp
+    exact mem_iUnion.mpr ⟨⟨c,hc⟩,w⟩
+  let W (i : a.atlas) : Set Ω := Subtype.val ⁻¹' i.val.W
+  have cover : (univ : Set Ω) ⊆ ⋃ i, W i := by
+    intro p _
+    obtain ⟨i,hi⟩ := mem_iUnion.mp p.property
+    exact mem_iUnion.mpr ⟨i,hi⟩
+  obtain ⟨ρ,hr⟩ := SmoothPartitionOfUnity.exists_isSubordinate
+    𝓘(ℝ,R n) isClosed_univ W (fun i => i.val.openW.preimage continuous_subtype_val) cover
+  let w (i : a.atlas) := Function.extend (Subtype.val : Ω → R n) (ρ i) 0
+  have agree (i : a.atlas) (p : Ω) : w i p = ρ i p :=
+    Subtype.val_injective.extend_apply _ _ _
+  have smooth (i : a.atlas) (p : Ω) : ContDiffAt ℝ ∞ (w i) p := by
+    apply contMDiffAt_iff_contDiffAt.mp
+    apply (contMDiffAt_subtype_iff (U := Ω) (x := p) (f := w i)).mp
+    rw [show (fun q : Ω => w i q) = ρ i from funext (agree i)]
+    exact (ρ i).contMDiff p
+  let incl : M → Ω := fun p => ⟨p.val,sub p.property⟩
+  have cont : Continuous incl := continuous_subtype_val.subtype_mk _
+  refine ⟨{ chart := Subtype.val
+            oriented := fun i => i.2
+            w := w
+            nonneg := ?_
+            smooth := ?_
+            subordinate := ?_
+            finiteOn := ?_
+            total := ?_ }⟩
+  · intro i p hp
+    rw [agree i ⟨p,sub hp⟩]
+    exact ρ.nonneg _ _
+  · intro i c x hx
+    exact ((smooth i ⟨c.φ x,sub (c.into hx).1⟩).comp x (c.smooth x hx)).contDiffWithinAt
+  · intro i
+    refine (closure_minimal (t := incl ⁻¹' tsupport (ρ i)) ?_
+      ((isClosed_tsupport (ρ i)).preimage cont)).trans (fun p hp => hr i hp)
+    intro p hp
+    apply subset_tsupport
+    change ρ i (incl p) ≠ 0
+    rw [← agree]
+    exact hp
+  · intro L hL compact
+    let lift : L → Ω := fun x => ⟨x.val,sub (hL x.property)⟩
+    have continuous : Continuous lift := continuous_subtype_val.subtype_mk _
+    letI : CompactSpace L := isCompact_iff_compactSpace.mp compact
+    refine (ρ.locallyFinite.finite_nonempty_inter_compact
+      (isCompact_range continuous)).subset ?_
+    rintro i ⟨p,hp,mem⟩
+    refine ⟨lift ⟨p,mem⟩,?_,mem_range_self _⟩
+    change ρ i (lift ⟨p,mem⟩) ≠ 0
+    rw [← agree]
+    exact hp
+  · intro S p hp _
+    have same : (fun i => w i p) = fun i => ρ i ⟨p,sub hp⟩ :=
+      funext fun i => agree i ⟨p,sub hp⟩
+    rw [same]
+    exact ρ.sum_eq_one (mem_univ _)
+
+abbrev SubordinateDivision := @p221_l42_general
+
 lemma source_measurable (c : Patch M k) : MeasurableSet (source c) := by
   apply c.openV.measurableSet.inter
   generalize c.model = m
