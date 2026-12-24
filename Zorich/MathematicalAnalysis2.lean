@@ -30,3 +30,4 @@ import Zorich.MathematicalAnalysis2.Chapter09.SineCurve
 import Zorich.MathematicalAnalysis2.Chapter09.Paths
 import Zorich.MathematicalAnalysis2.Chapter09.Completeness
 import Zorich.MathematicalAnalysis2.Chapter09.UniformCompleteness
+import Zorich.MathematicalAnalysis2.Chapter09.IntegralIncompleteness

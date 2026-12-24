@@ -54,6 +54,7 @@
     {"id":"p038_l01","pdf":[38,38],"printed":["21","21"],"lines":[1,9],"reason":"Headings and transition from Euclidean to arbitrary metric spaces."},
     {"id":"p038_l18","pdf":[38,38],"printed":["21","21"],"lines":[18,18],"reason":"Introduction to Definition 3."},
     {"id":"p039_l01","pdf":[39,39],"printed":["22","22"],"lines":[1,2],"reason":"Running head."},
-    {"id":"p039_l47","pdf":[39,39],"printed":["22","22"],"lines":[47,47],"reason":"Remark on the importance of the result."}
+    {"id":"p039_l47","pdf":[39,39],"printed":["22","22"],"lines":[47,47],"reason":"Remark on the importance of the result."},
+    {"id":"p040_l01","pdf":[40,40],"printed":["23","23"],"lines":[1,2],"reason":"Running head."}
   ]
 }

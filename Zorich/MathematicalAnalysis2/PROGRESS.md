@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers §§9.1–9.5.1 Example 4 (printed pp. 1–22,
-PDF 18:1–39:47). The next item is Example 5 on PDF 39.
+The source pass covers §§9.1–9.5.1 Example 5 (printed pp. 1–23,
+PDF 18:1–40:22). The next item is Example 6 on PDF 40.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -20,8 +20,8 @@ Unreviewed material is outside the current counts.
 | §9.3.3 Problems and exercises | 35 | 11 | 0 | 1 | 12 |
 | §9.4 Connected topological spaces | 36–37 | 9 | 0 | 0 | 9 |
 | §9.4.1 Problems and exercises | 37 | 20 | 0 | 2 | 22 |
-| §9.5.1 Definitions and Examples 1–4 | 38–39 | 17 | 3 | 0 | 20 |
-| Cumulative | 18–39 | 284 | 6 | 10 | 300 |
+| §9.5.1 Definitions and Examples 1–5 | 38–40 | 23 | 3 | 0 | 26 |
+| Cumulative | 18–40 | 290 | 6 | 10 | 306 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -148,6 +148,9 @@ covers the maximum and every finite power metric.
 
 Example 4 constructs the limit in the uniform metric from
 the pointwise limits, proving continuity by (9.12) and (9.13).
+
+Example 5 proves incompleteness for (9.14) on every nondegenerate
+closed interval using the ramps of Figure 9.2.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

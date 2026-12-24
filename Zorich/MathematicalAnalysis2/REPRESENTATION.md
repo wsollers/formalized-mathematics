@@ -505,3 +505,18 @@ scalar limit gives the printed weak inequality in (9.12)
 with exactly the same threshold. Applying (9.13) with
 one third of the requested tolerance proves continuity
 before the limit is treated as a member of C[a,b].
+
+Example 5 keeps the integral metric explicit on the same type
+of continuous functions used in Example 4. The hypothesis a < b
+is that of §9.1 Example 8. A singleton interval would give zero
+integral distance between distinct constant functions. Center
+the ramp at any interior point c. Setting c = 0 on [−1,1]
+gives exactly Figure 9.2, with slope n + 1 at slot n.
+
+The supplied integral estimate splits the interval at c ± r.
+Outside this strip sufficiently late ramps agree. The middle
+integral is at most 4r. A putative limit must have the indicated
+value on each closed subinterval to one side of c, since a
+discrepancy would give a positive lower bound on the integral
+distance by Volume I Exercise 6.2.1(a). The two closed level
+sets would then both contain c.
