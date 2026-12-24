@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 279 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 182 source records
+[issue register](coverage/issues.json) tracks the 181 source records
 that remain open.
 
 ## Source inventory
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 338 | 18 | 21 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 339 | 18 | 20 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 154 | 5 | 22 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1751** | **103** | **182** |
+| **Total** | **371 of 371 exercise headings** | **1752** | **103** | **181** |
 
 ## Chapter00
 
@@ -73,8 +73,8 @@ and versions for Hausdorff spaces and bounded domains, respectively.
 
 The 377 records cover all 122 exercise headings, including 32 lettered
 parts under 13 headings. The 157 exercise records also distinguish separate
-claims, corrections and counterexamples. Of those records 141 have proof
-drafts, four reuse other results and 12 are open.
+claims, corrections and counterexamples. Of those records 142 have proof
+drafts, four reuse other results and 11 are open.
 
 The drafts distinguish continuation on a common patch from extension on
 the entire original set. They include Hartogs figures and the triangle,
@@ -111,6 +111,13 @@ variables a point can have one modulus below a and another above c
 while lying outside the thin arm. One fixed box then leaves a gap.
 The integrals for different radii agree on their overlaps by the same
 uniqueness argument.
+
+[Exercise 2.1.10](Chapter02/Hartogs.lean) on p. 51 uses a quadratic
+change of coordinates centered at an arbitrary point of the real
+plane. Both arms of the figure avoid the plane. The filled bidisc
+contains the chosen point and agrees with the data on every fibre
+with nonreal first coordinate. Limits from these fibres give a single
+extension, holomorphic near every point of the plane.
 
 [Exercise 2.6.2](Chapter02/HullExamples.lean) on p. 99 now identifies
 the entire planar hull. The proof carries out the approximation step

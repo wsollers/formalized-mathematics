@@ -414,4 +414,123 @@ theorem theorem_2_1_4 (ha : a ∈ Ioo 0 1) (hb : b ∈ Ioo 0 1)
     exact (hG _ (bounds x hx.1)).2 ⟨inside x hx.1,hx⟩
 abbrev HartogsExtension := @theorem_2_1_4
 
+section RealPlane
+
+def realPlaneComplement : Set (Space 2) :=
+  {x | (x 0).im ≠ 0 ∨ (x 1).im ≠ 0}
+
+lemma realPlaneComplement_open : IsOpen realPlaneComplement :=
+  (isOpen_ne_fun (continuous_im.comp (continuous_apply 0)) continuous_const).union
+    (isOpen_ne_fun (continuous_im.comp (continuous_apply 1)) continuous_const)
+
+-- The new transverse coordinate is twice the difference between
+-- −i(w − p₂) and (z − p₁)² + 1/4. Above real z the missing plane
+-- can meet neither the axial annulus nor the thin transverse disc.
+private def bentFigure (p z : Space 2) : Space 2 :=
+  ![p 0 + z 0, p 1 + Complex.I * ((z 0)^2 + 1/4 + (z 1)/2)]
+
+private def straighten (p w : Space 2) : Space 2 :=
+  ![w 0 - p 0, 2 * (-Complex.I * (w 1 - p 1) - (w 0 - p 0)^2 - 1/4)]
+
+private lemma bentFigure_maps {p : Space 2} (hp : p ∉ realPlaneComplement) :
+    MapsTo (bentFigure p) (p049_l09 {0} (3/4) (1/4)) realPlaneComplement := by
+  simp only [realPlaneComplement,mem_setOf_eq,not_or,not_not] at hp
+  intro z hz
+  by_cases e : (z 0).im = 0
+  · right
+    have positive : 0 < (z 0).re ^ 2 + 1/4 + (z 1).re/2 := by
+      have low := neg_le_abs (z 1).re |>.trans (abs_re_le_norm _)
+      rcases hz.2 with annulus | thin
+      · have big := annulus 0 (mem_singleton _)
+        have small := (norm_le_pi_norm z 1).trans_lt (mem_ball_zero_iff.mp hz.1)
+        have re : ((z 0).re : ℂ) = z 0 := by apply Complex.ext <;> simp [e]
+        have bound : 3/4 < |(z 0).re| := by
+          rwa [← Real.norm_eq_abs,← Complex.norm_real,re]
+        nlinarith [sq_abs (z 0).re]
+      · have small := thin 1 (by simp)
+        nlinarith [sq_nonneg (z 0).re]
+    have value : (bentFigure p z 1).im = (z 0).re ^ 2 + 1/4 + (z 1).re/2 := by
+      simp [bentFigure,hp.2,pow_two,e]
+    exact value.trans_ne positive.ne'
+  · left
+    simpa [bentFigure,hp.1] using e
+
+-- For a nonreal first coordinate the entire transverse fibre lies in
+-- the original open set. Thus the filled figure agrees with f there.
+private lemma realPlane_local {p : Space 2} (hp : p ∉ realPlaneComplement)
+    {f : Space 2 → ℂ} (df : DifferentiableOn ℂ f realPlaneComplement) :
+    ∃ G : Space 2 → ℂ, ∀ᶠ w in 𝓝 p,
+      DifferentiableAt ℂ G w ∧ ((w 0).im ≠ 0 → G w = f w) := by
+  have dt : Differentiable ℂ (bentFigure p) := by
+    apply differentiable_pi.mpr
+    intro i; fin_cases i <;> simp [bentFigure] <;> fun_prop
+  have ds : Differentiable ℂ (straighten p) := by
+    apply differentiable_pi.mpr
+    intro i; fin_cases i <;> simp [straighten] <;> fun_prop
+  have rightInverse (w) : bentFigure p (straighten p w) = w := by
+    funext i; fin_cases i <;> simp [bentFigure,straighten]
+    ring_nf
+    simp [I_sq]
+  have center : straighten p p ∈ UnitPolydisc 2 := by
+    apply mem_ball_zero_iff.mpr
+    apply (pi_norm_lt_iff one_pos).mpr
+    intro i; fin_cases i <;> norm_num [straighten]
+  obtain ⟨_,F,dF,eq⟩ := theorem_2_1_4 {0} (3/4) (1/4) (by constructor <;> norm_num)
+    (by constructor <;> norm_num) (df.comp dt.differentiableOn (bentFigure_maps hp))
+  refine ⟨F ∘ straighten p,?_⟩
+  filter_upwards [(ds p).continuousAt.preimage_mem_nhds (isOpen_ball.mem_nhds center)]
+    with w hw
+  refine ⟨(dF.differentiableAt (isOpen_ball.mem_nhds hw)).comp w (ds w),?_⟩
+  intro nonreal
+  have agree : F (straighten p w) = (f ∘ bentFigure p) (straighten p w) := by
+    refine fiberAgreement {0} (1/4) (by norm_num) hw ?_ ?_
+    · intro y hy fixed
+      have good : bentFigure p y ∈ realPlaneComplement := by
+        left
+        have first : bentFigure p y 0 = w 0 := by
+          simp [bentFigure,fixed 0 (mem_singleton _),straighten]
+        rwa [first]
+      exact ⟨dF.differentiableAt (isOpen_ball.mem_nhds hy),
+        (df.differentiableAt (realPlaneComplement_open.mem_nhds good)).comp y (dt y)⟩
+    · exact fun y hy _ thin => eq (show y ∈ p049_l09 {0} (3/4) (1/4) from ⟨hy,.inr thin⟩)
+  simpa only [Function.comp_apply,rightInverse] using agree
+
+-- Recover the value on the plane by approaching through points with
+-- nonreal first coordinate. Each local extension has this same limit,
+-- so agreement on overlaps needs no further choice of coordinates.
+theorem exercise_2_1_10 {f : Space 2 → ℂ} (df : DifferentiableOn ℂ f realPlaneComplement) :
+    p048_l32 realPlaneComplement univ f := by
+  let shift (w : Space 2) (t : ℝ) := w + t • (![Complex.I,0] : Space 2)
+  have tend (w) : Tendsto (shift w) (𝓝[≠] 0) (𝓝 w) := by
+    have c : Continuous (shift w) := by unfold shift; fun_prop
+    exact (show Tendsto (shift w) (𝓝 0) (𝓝 w) by simpa only [shift,zero_smul,add_zero] using c.tendsto 0).mono_left
+      nhdsWithin_le_nhds
+  let F (w) := limUnder (𝓝[≠] 0) (f ∘ shift w)
+  have eq : EqOn F f realPlaneComplement := fun w hw =>
+    ((df.differentiableAt (realPlaneComplement_open.mem_nhds hw)).continuousAt.tendsto.comp
+      (tend w)).limUnder_eq
+  refine ⟨subset_univ _,F,fun p _ => ?_,eq⟩
+  apply DifferentiableAt.differentiableWithinAt
+  by_cases hp : p ∈ realPlaneComplement
+  · refine (df.differentiableAt (realPlaneComplement_open.mem_nhds hp)).congr_of_eventuallyEq ?_
+    filter_upwards [realPlaneComplement_open.mem_nhds hp] with w hw using eq hw
+  obtain ⟨G,agree⟩ := realPlane_local hp df
+  -- The extension is holomorphic throughout its patch.
+  refine agree.self_of_nhds.1.congr_of_eventuallyEq ?_
+  filter_upwards [eventually_eventually_nhds.mpr agree] with w hw
+  apply Tendsto.limUnder_eq
+  have nonreal : ∀ᶠ t in 𝓝[≠] (0 : ℝ), (shift w t 0).im ≠ 0 := by
+    by_cases h : (w 0).im = 0
+    · filter_upwards [self_mem_nhdsWithin] with t ht
+      change (w 0 + t • Complex.I).im ≠ 0
+      simpa [Complex.real_smul,h] using (show t ≠ 0 from ht)
+    · exact (tend w).eventually
+        ((show Continuous (fun x : Space 2 => (x 0).im) by fun_prop).continuousAt.eventually_ne h)
+  refine (hw.self_of_nhds.1.continuousAt.tendsto.comp (tend w)).congr' ?_
+  filter_upwards [nonreal,(tend w).eventually hw] with t ht h using h.2 ht
+
+abbrev ExtendAcrossRealPlane := @exercise_2_1_10
+
+end RealPlane
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02

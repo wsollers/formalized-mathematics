@@ -144,6 +144,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   with the data follows first on the thin arm and then on each
   transverse fibre by uniqueness. Taking all admissible radii covers
   the entire unit polydisc.
+- In `ExtendAcrossRealPlane`, translate to the point of the real plane
+  and use the polynomial map (z, w) ↦ (z, i(z² + 1/4 + w/2)).
+  Its inverse takes the origin to (0, −1/2). For real z the second
+  image coordinate has positive imaginary part when |z| > 3/4
+  in the bidisc or when |w| < 1/4.
 - `GeometricConvexity` uses ordinary real segments. Boundary curvature
   is a separate test on the kernel of the real differential. `DefiningFunction`
   is a regular local equation, not just a function vanishing on the set.
