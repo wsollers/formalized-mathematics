@@ -1,5 +1,5 @@
 import Tao.Analysis2.Chapter03.ClosedGeometricSeries
-import Tao.Analysis1.Chapter10.MeanValue
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-! Example 3.7.4, Exercise 4.7.10(a) and the estimate in the hint (PDF 71, 105–106). -/
@@ -8,7 +8,7 @@ namespace Tao.Analysis2.Chapter03
 
 noncomputable section
 
-open Chapter01 Chapter02 Set Tao.Analysis1.Chapter10
+open Chapter01 Chapter02 Set
 
 def cosineTerm (n : ℕ) (x : ℝ) := (1/4 : ℝ)^n * Real.cos (32^n * Real.pi * x)
 
@@ -45,15 +45,17 @@ theorem exercise_4_7_10_a :
 abbrev ContinuousCosineSeries := exercise_4_7_10_a
 
 theorem p106_l24 (x y : ℝ) : |Real.cos x - Real.cos y| ≤ |x-y| := by
-  have hc : DomainDifferentiable univ Real.cos :=
-    fun t _ _ => ⟨_,wholeD.mpr (Real.hasDerivAt_cos t)⟩
-  have hb : ∀ z L, HasSlope univ Real.cos z L → |L| ≤ 1 := by
-    intro z L hz
-    rw [(wholeD.mp hz).unique (Real.hasDerivAt_cos z),abs_neg]
-    exact Real.abs_sin_le_one _
-  have h := exercise_10_2_7_hint hc zero_lt_one hb
-  have ht : |Real.cos x - Real.cos y| ≤ 1 * |x-y| := h.dist_le_mul x y
-  rwa [one_mul] at ht
+  have ordered (a b : ℝ) (before : a < b) :
+      |Real.cos b - Real.cos a| ≤ |b-a| := by
+    obtain ⟨z, _, slope⟩ := exists_hasDerivAt_eq_slope Real.cos (fun t => -Real.sin t) before
+      Real.continuous_cos.continuousOn (fun t _ => Real.hasDerivAt_cos t)
+    rw [← (eq_div_iff (sub_pos.mpr before).ne').mp slope, abs_mul, abs_neg]
+    exact mul_le_of_le_one_left (abs_nonneg _) (Real.abs_sin_le_one z)
+  rcases lt_trichotomy y x with before | rfl | after
+  · exact ordered y x before
+  · simp
+  · rw [abs_sub_comm, abs_sub_comm x]
+    exact ordered x y after
 
 abbrev CosineBoundByMeanValue := p106_l24
 

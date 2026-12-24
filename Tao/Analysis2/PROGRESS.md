@@ -201,8 +201,9 @@ estimate, completeness and three bounds on difference quotients
 to identify the limiting derivative without assuming continuity.
 Corollary 3.7.3 (`corollary_3_7_3`) uses the local M-test for
 the derivative series and applies Theorem 3.7.1 to the partial
-sums. Exercise 4.7.10(d) still uses the earlier derivative
-representation.
+sums. The cosine bound in the hint to Exercise 4.7.10(b)
+(`p106_l24`) follows by the mean value theorem and |sin z| ≤ 1.
+Exercise 4.7.10(d) still uses the earlier derivative representation.
 
 Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
 a corrected derivative formula for C¹ factors have both been checked.

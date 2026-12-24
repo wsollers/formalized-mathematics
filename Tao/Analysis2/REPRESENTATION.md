@@ -744,8 +744,11 @@ of Theorem 3.7.1.
 
 The cosine terms are (1/4)ⁿ cos(32ⁿπx), with indices starting at one.
 The proof follows the exercise cited by Example 3.7.4. The M-test
-uses exact sup norms, and the cosine estimate follows from the mean
-value theorem. At consecutive grid points of spacing 32⁻ᵐ, all
+uses exact sup norms. For distinct arguments the mean value theorem
+expresses the cosine difference as −sin z times the argument
+difference at an intermediate point z. The bound |sin z| ≤ 1
+then gives the desired estimate in either order. At consecutive
+grid points of spacing 32⁻ᵐ, all
 differences above level m vanish by periodicity. The finite geometric
 estimate for levels below m and the jump at m give the lower bound
 for the full series. A hypothetical slope at any point would bound
