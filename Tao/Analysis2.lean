@@ -254,3 +254,7 @@ import Tao.Analysis2.Chapter07.DisjointPieces
 import Tao.Analysis2.Chapter07.OpenBoxes
 import Tao.Analysis2.Chapter07.BoxCovers
 import Tao.Analysis2.Chapter07.OuterProperties
+import Tao.Analysis2.Chapter07.SliceIntegrals
+import Tao.Analysis2.Chapter07.FiniteBoxCover
+import Tao.Analysis2.Chapter07.ClosedBoxMeasure
+import Tao.Analysis2.Chapter07.OpenBoxMeasure

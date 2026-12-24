@@ -1195,3 +1195,18 @@ uses the original cover and the cover shifted back. For subadditivity
 use a numbering starting at zero and charge the error at index j
 at most ε times 2 to the power −(j+1). A dependent sum combines all
 chosen covers.
+
+## Section 7.2. Closed and open boxes
+
+For (7.1) use the Riemann integral of Analysis I. Every indicator in
+the finite sum vanishes outside one common closed interval. Extend by
+zero on that interval, commute the finite sum with the integral and
+use monotonicity. In dimension one each interval carries weight one.
+The induction step assigns the volume of the first n coordinates as
+weight and selects the boxes meeting the chosen last coordinate.
+
+The lower bound for a countable covering uses Theorems 1.5.7 and
+1.5.8 for the sup distance, which agrees with the metric on the
+coordinate product. For the upper bound enlarge all sides by a common
+margin. For an open box with positive widths a single sufficiently
+small margin also shrinks each side strictly inside the box.

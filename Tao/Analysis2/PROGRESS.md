@@ -59,7 +59,8 @@
 | 7 | Chapter 7 introduction on PDFs 158–159 | 13 | 0 | 2 |
 | 7 | §7.1, PDF 159 line 47 through PDF 160, all thirteen properties and dependencies | 20 | 0 | 0 |
 | 7 | §7.2 through Lemma 7.2.5, PDFs 161–163, and Exercise 7.2.1 | 23 | 0 | 0 |
-| **Total** | **1405 records** | **1391** | **0** | **14** |
+| 7 | §7.2, Proposition 7.2.6 through Corollary 7.2.7, PDFs 163–167 | 17 | 0 | 0 |
+| **Total** | **1422 records** | **1408** | **0** | **14** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
@@ -143,4 +144,5 @@ the thirteen properties and proves their stated dependencies. The
 existence goal in Theorem 7.1.1 and its uniqueness discussion are
 reserved for the construction. Section 7.2 through Lemma
 7.2.5 and Exercise 7.2.1 are complete, with Remark 7.2.2 reserved
-for Exercise 7.2.5. Proposition 7.2.6 is next. Only the page map has been recorded for Chapter 8.
+for Exercise 7.2.5. Proposition 7.2.6 and Corollary 7.2.7 are checked.
+The examples of §7.2 are next. Only the page map has been recorded for Chapter 8.
