@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 263 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 211 source records
+[issue register](coverage/issues.json) tracks the 210 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 233 | 15 | 42 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 234 | 15 | 41 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1719** | **103** | **211** |
+| **Total** | **371 of 371 exercise headings** | **1720** | **103** | **210** |
 
 ## Chapter00
 
@@ -1044,6 +1044,11 @@ an arbitrary vanishing germ. The low-degree remainder vanishes on
 each nearby simple fiber and its coefficients vanish by continuity.
 Transport the generator back to the original coordinates. The empty
 germ has unit ideal.
+
+Theorem 6.6.1 (p. 188, `theorem_6_6_1`) now combines the
+principal ideal from Exercise 6.6.3 with the local zero germ
+recovery of Exercise 6.5.2. The same equation defines the original
+analytic germ and generates its full vanishing ideal.
 
 Open work includes the general analytic Nullstellensatz,
 singular-locus analyticity and dimension bounds, factor multiplicities,

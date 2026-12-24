@@ -89,4 +89,21 @@ theorem exercise_6_6_3 (h : PureGerm p X n) : (VanishingIdeal p X).IsPrincipal :
 abbrev PureHypersurfacePrincipal := @exercise_6_6_3
 
 
+/-- Theorem 6.6.1. A single local holomorphic equation cuts out the
+given germ and generates its full vanishing ideal. -/
+theorem theorem_6_6_1 (h : PureGerm p X n) :
+    ∃ (f : Space (n+1) → ℂ) (d : ∀ᶠ z in 𝓝 p, DifferentiableAt ℂ f z),
+      X =ᶠ[𝓝 p] {z | f z = 0} ∧ VanishingIdeal p X = Ideal.span {germ p f d} := by
+  obtain ⟨g,span⟩ := (exercise_6_6_3 h).principal
+  obtain ⟨f,d,rfl⟩ := represent g
+  refine ⟨f,d,?_,span⟩
+  obtain ⟨V,Y,hp,analytic,same,_⟩ := h
+  let A : Presentation p (VanishingIdeal p Y) Unit :=
+    ⟨fun _ => f,fun _ => d,by simp [p183_l40 same,span]⟩
+  refine same.symm.trans ((exercise_6_5_2 (analytic.2.2 _ hp) A).trans ?_)
+  exact Eventually.of_forall fun z => propext
+    ⟨fun hz => hz (),fun hz _ => hz⟩
+abbrev PureCodimensionOneEquation := @theorem_6_6_1
+
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter06
