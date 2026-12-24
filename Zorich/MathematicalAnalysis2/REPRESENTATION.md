@@ -1588,3 +1588,8 @@ PDF 77:4–6. Exercise 1(a) starts with the two laws of Definition 1. Bundling t
 same function as a linear map allows the finite-basis estimate of PDF 70:19–21 to
 be used with a single input. The equivalence from Proposition 1 then gives continuity.
 No dimension or completeness assumption is added to the target.
+
+PDF 77:7–8. The multilinear analogue of Exercise 1(a) assumes finite dimension in
+each input. The spaces may differ and the target is arbitrary. The separate linearity
+conditions in Definition 2 put the given function under the estimate of PDF 70:19–21.
+Proposition 1 then gives continuity for the product topology on the entire domain.
