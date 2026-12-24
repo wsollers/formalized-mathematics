@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2.1, §10.2.2, §10.2.3 and §10.2.4 through Exercise 3
-(printed pp. 1–60, PDF 18:1–77:20). The next passage begins at PDF 77:21.
+The source pass covers Chapter 9, §10.1, §10.2.1, §10.2.2, §10.2.3 and §10.2.4 through Exercise 4(a)
+(printed pp. 1–60, PDF 18:1–77:24). The next passage begins at PDF 77:25.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -36,8 +36,8 @@ Unreviewed material is outside the current counts.
 | §10.2.1 Definitions and examples | 66–68 | 22 | 1 | 0 | 23 |
 | §10.2.2 The norm of a transformation | 68–72 | 29 | 1 | 4 | 34 |
 | §10.2.3 The space of continuous transformations | 73–76 | 14 | 0 | 0 | 14 |
-| §10.2.4 Problems and exercises through Exercise 3 | 77 | 6 | 1 | 0 | 7 |
-| Cumulative | 18–77 | 665 | 16 | 31 | 712 |
+| §10.2.4 Problems and exercises through Exercise 4(a) | 77 | 7 | 1 | 0 | 8 |
+| Cumulative | 18–77 | 666 | 16 | 31 | 713 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -580,6 +580,9 @@ follows from the endpoint evaluation in Example 2′.
 
 [EuclideanOperators](Chapter10/EuclideanOperators.lean) applies Exercise 1(b)
 to Euclidean inputs for Exercise 3, preserving the hypothesis at one point.
+
+[EuclideanOperators](Chapter10/EuclideanOperators.lean) proves Exercise 4(a) by taking
+the scalar product of the eigenvector equation with the same vector.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

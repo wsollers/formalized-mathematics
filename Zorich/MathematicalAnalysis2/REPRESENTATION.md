@@ -1627,3 +1627,9 @@ dimension of the Euclidean space is independent of the number of input slots.
 The printed hypothesis of continuity at some point is retained, although finite
 dimension already gives joint continuity. Taking continuity at an arbitrary tuple
 yields the conclusion. The target may be any real normed space.
+
+PDF 77:21–24. Use the real Euclidean adjoint and the printed product order
+`A ∘ₗ LinearMap.adjoint A`. Moving the first factor to the other side of the
+scalar product gives `μ ‖x‖² = ‖A* x‖²` on an eigenvector. Since the eigenvector
+is nonzero the squared length on the left is positive. The proof includes the
+possible eigenvalue zero.
