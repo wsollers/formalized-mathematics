@@ -486,6 +486,13 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   connected ball suffices for the choice of orientation. The transfer
   arguments use the polynomials supplied by Theorem 3.3.1 on its fixed
   compact patch.
+- `lewyCommonNeighborhood` keeps all three conclusions of Theorem 3.4.1
+  on one neighborhood. Part (iii) uses the local translated-disc proof
+  of Theorem 2.3.11 from p. 77. The open negative side of a patch may
+  have corners at the edge, so smoothness of its entire boundary is
+  unavailable. A strictly inward translation and Theorem 2.1.7 suffice
+  near the point. Star-shapedness of the overlap in small balls fixes
+  the branch of continuation by the identity theorem.
 - Sphere examples use the Euclidean norm. The Hopf test takes `k+1`
   for `k : ℕ`, never the constant coefficient. The radial Cauchy formula
   recovers an existing extension; joint holomorphy for arbitrary smooth

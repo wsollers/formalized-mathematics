@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 305 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 139 source records
+[issue register](coverage/issues.json) tracks the 138 source records
 that remain open.
 
 ## Source inventory
@@ -19,7 +19,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 66 | 5 | 0 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 254 | 8 | 3 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
-| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 160 | 5 | 18 |
+| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 161 | 5 | 17 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 182 | 3 | 39 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1802** | **103** | **139** |
+| **Total** | **371 of 371 exercise headings** | **1803** | **103** | **138** |
 
 ## Chapter00
 
@@ -991,9 +991,20 @@ the defining function. The Levi direction changes sign, and the open
 and closed negative sides become the corresponding positive sides.
 The neighborhood and the values of the trace are unchanged.
 
+The new proof of [Lewy’s theorem, part (iii)](Chapter03/LewyExtension.lean)
+on pp. 126–127 (`theorem_3_4_1_iii`) keeps the reference equation from
+part (i) to extend first to the negative side. A negative Levi direction
+then gives a contact disc on that side. The tomato can argument on p. 77
+translates the disc inward and applies the continuity principle to get
+a common continuation ball. This local proof avoids imposing smoothness
+on the outer edge of the patch. Inside sufficiently small balls the
+negative side is star-shaped, so the identity theorem propagates agreement
+from the initial open overlap. Continuity along inward normals recovers
+the trace. The combined result `lewyCommonNeighborhood` gives a single
+neighborhood for all three parts before the equation and trace are chosen.
+
 **Open:** The real-analytic graph normalization and explicit tangent
-frame are incomplete. Part (iii) of Lewy’s theorem still needs its
-two-sided conclusion for arbitrary smooth CR functions.
+frame are incomplete.
 The strongly convex filling, arbitrary compact saddle
 approximation and related existence questions remain open. No unresolved
 Chapter02 extension or normal-form claim is used as a theorem.
