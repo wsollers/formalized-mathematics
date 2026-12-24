@@ -62,6 +62,7 @@ theorem problem_13_1_1_formula (family : Set (Set X)) (G : Set Y) :
 abbrev UnionWindowFormula := @problem_13_1_1_formula -- 301:49-50 | Union tests give intersections of windows.
 theorem problem_13_1_1 (read : F → X → Y) (tests : Set (Set X)) :
     SetOpen read {S | ∃ family ⊆ tests, family.Finite ∧ S = ⋃₀ family} = SetOpen read tests := by
+  letI := SetOpen read tests
   refine le_antisymm (setOpenMono _ fun S member =>
     ⟨{S},singleton_subset_iff.mpr member,finite_singleton S,by simp⟩) ?_
   apply le_generateFrom_iff_subset_isOpen.mpr
@@ -74,6 +75,7 @@ def PointTopology (read : F → X → Y) := induced read inferInstance
 
 theorem problem_13_1_4 (read : F → X → Y) (singletons : ∀ x, {x} ∈ tests) :
     SetOpen read tests ≤ PointTopology read := by
+  letI := SetOpen read tests
   apply Continuous.le_induced
   apply continuous_pi
   intro x
@@ -83,13 +85,15 @@ theorem problem_13_1_4 (read : F → X → Y) (singletons : ∀ x, {x} ∈ tests
     (openWindow (read := read) (singletons x) opened)
 abbrev SingletonTestsDominatePointwise := @problem_13_1_4 -- 301:57-58 | Singleton tests make every evaluation continuous.
 theorem problem_13_1_4_t1 [T1Space Y] (faithful : Function.Injective read)
-    (singletons : ∀ x, {x} ∈ tests) : @T1Space F (SetOpen read tests) :=
-  t1Space_of_injective_of_continuous faithful
+    (singletons : ∀ x, {x} ∈ tests) : @T1Space F (SetOpen read tests) := by
+  letI := SetOpen read tests
+  exact t1Space_of_injective_of_continuous faithful
     (continuous_iff_le_induced.mpr (problem_13_1_4 read singletons))
 abbrev SingletonTestsPreserveClosedPoints := @problem_13_1_4_t1 -- 301:57-58 | The closed-point condition passes to families. | t1Space_of_injective_of_continuous
 theorem problem_13_1_4_t2 [T2Space Y] (faithful : Function.Injective read)
-    (singletons : ∀ x, {x} ∈ tests) : @T2Space F (SetOpen read tests) :=
-  T2Space.of_injective_continuous faithful
+    (singletons : ∀ x, {x} ∈ tests) : @T2Space F (SetOpen read tests) := by
+  letI := SetOpen read tests
+  exact T2Space.of_injective_continuous faithful
     (continuous_iff_le_induced.mpr (problem_13_1_4 read singletons))
 abbrev SingletonTestsPreserveHausdorff := @problem_13_1_4_t2 -- 301:57-58 | Hausdorff separation passes to families. | T2Space.of_injective_continuous
 theorem problem_13_1_5 (singletons : ∀ x, {x} ∈ tests) (S : Set X)
