@@ -39,19 +39,23 @@ theorem p306_l42 (g : C(unitInterval, X)) {r s : unitInterval}
   have ordered : Monotone clock := by
     intro x y order
     apply monotone_projIcc
+    have elapsedOrder : x.val - r.val ≤ y.val - r.val :=
+      sub_le_sub_right (show x.val ≤ y.val from order) r.val
     exact add_le_add le_rfl (div_le_div_of_nonneg_right
-      (mul_le_mul_of_nonneg_right (sub_le_sub_right order _) (sub_nonneg.mpr s.property.2)) positive.le)
+      (mul_le_mul_of_nonneg_right elapsedOrder (sub_nonneg.mpr s.property.2)) positive.le)
   have start : clock r = s := by simp [clock]
   have finish : clock 1 = 1 := by
     dsimp [clock]
-    rw [Set.Icc.coe_one, mul_comm, mul_div_cancel_right₀ _ positive.ne', add_sub_cancel]
+    rw [mul_comm (1 - r.val), mul_div_cancel_right₀ _ positive.ne',
+      add_comm s.val, sub_add_cancel]
     simp
   have trace : clock '' Icc r 1 = Icc s 1 := by
     rw [← start]
-    exact Subset.antisymm (image_subset_iff.mpr fun t member =>
-      ⟨ordered member.1, unitInterval.le_one'⟩)
-      (by simpa only [finish] using intermediate_value_Icc
-        (show r ≤ (1 : unitInterval) from unitInterval.le_one') regular.continuousOn)
+    refine Subset.antisymm (image_subset_iff.mpr fun t member =>
+      ⟨ordered member.1, unitInterval.le_one'⟩) ?_
+    have coversTail := intermediate_value_Icc (show r ≤ (1 : unitInterval) from unitInterval.le_one')
+      regular.continuousOn
+    simpa only [finish] using coversTail
   let h : C(unitInterval, X) := ⟨fun t => if t ≤ r then g t else g (clock t),
     g.continuous.if_le (g.continuous.comp regular) continuous_id continuous_const
       (by intro t equal; change t = r at equal; subst t; simpa [start] using loop)⟩
@@ -64,10 +68,11 @@ theorem p306_l42 (g : C(unitInterval, X)) {r s : unitInterval}
     left, fun t later => right t later.le, ?_⟩
   change PrefixLength h 1 = _
   rw [← joinLengths h (show r ≤ (1 : unitInterval) from unitInterval.le_one')]
-  congr 1
-  · exact eVariationOn.congr fun t member => left t member.2
-  rw [eVariationOn.congr (g := g ∘ clock) (fun t member => right t member.1),
-      eVariationOn.comp_eq_of_monotoneOn _ _ (ordered.monotoneOn _), trace]
+  have samePrefix : EqOn h g (Icc 0 r) := fun t member => left t member.2
+  have rescaledTail : EqOn h (g ∘ clock) (Icc r 1) := fun t member => right t member.1
+  change eVariationOn h (Icc 0 r) + _ = eVariationOn g (Icc 0 r) + _
+  rw [eVariationOn.congr samePrefix, eVariationOn.congr rescaledTail,
+    eVariationOn.comp_eq_of_monotoneOn _ _ (ordered.monotoneOn _), trace]
 abbrev SpliceOutAClosedSubpathByRescalingTheRemainingTail := @p306_l42
 
 theorem p306_l44 {g : C(unitInterval, X)} {m : ℝ} (positive : 0 < m)
@@ -134,7 +139,8 @@ abbrev FixedEndpointsAndUniformSpeedBoundGiveAClosedFamily := @p236_l25
 theorem p236_l26 (a b : X) (k : ℝ≥0) :
     pathCap a b k ⊆ closedBall (ContinuousMap.const unitInterval a) (k : ℝ) := by
   intro f member
-  rw [mem_closedBall, ContinuousMap.dist_le k.property]
+  apply mem_closedBall.mpr
+  apply (ContinuousMap.dist_le (f := f) (g := ContinuousMap.const unitInterval a) k.property).mpr
   intro t
   change dist (f t) a ≤ _
   rw [← member.1]
@@ -181,7 +187,10 @@ theorem p236_l35 (nearest : definition_7_11_2 X) (distinct : a ≠ b)
     (pathLowerBound start finish)⟩
   intro ε positive _
   have estimate := exercise_12_15 (member ⟨ε, positive⟩).2.2 1
-  simpa [PathLength, definition_12_9_1_total, m, ENNReal.coe_toNNReal finite] using estimate
+  change PrefixLength f 1 ≤ ENNReal.ofReal (((m + ε : ℝ≥0) : ℝ) * (1 : unitInterval).val) at estimate
+  rw [Set.Icc.coe_one, mul_one, ENNReal.ofReal_coe_nnreal, ENNReal.coe_add,
+    show (m : ℝ≥0∞) = pathInfimum a b from ENNReal.coe_toNNReal finite] at estimate
+  exact estimate
 abbrev IntersectingAllPositiveSlackFamiliesAttainsTheInfimum := @p236_l35
 
 theorem theorem_12_9_8 (nearest : definition_7_11_2 X) (distinct : a ≠ b)
