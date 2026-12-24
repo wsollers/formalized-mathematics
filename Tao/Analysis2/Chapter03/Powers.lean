@@ -1,4 +1,4 @@
-import Tao.Analysis2.Chapter03.Pointwise
+import Tao.Analysis2.Chapter03.PowerLimit
 import Tao.Analysis2.Chapter03.LimitTests
 import Tao.Analysis1.Chapter01.IteratedLimits
 
@@ -9,33 +9,6 @@ namespace Tao.Analysis2.Chapter03
 noncomputable section
 
 open Chapter01 Chapter02 Filter Set Topology
-
-def endpointValue (x : ℝ) : ℝ := if x = 1 then 1 else 0
-
-def segmentPower (n : ℕ) (x : Chapter01.UnitSegment) := (x : ℝ) ^ n
-
-theorem endpointJump : ¬ ContinuousOn endpointValue Chapter01.UnitSegment := by
-  intro h
-  have hc := (continuousOn_iff_continuous_restrict.mp h).continuousAt (x := rightEnd)
-  obtain ⟨δ,hδ,hb⟩ := continuousAtBridge.mpr hc 1 zero_lt_one
-  obtain ⟨x,hx,hx'⟩ := example_1_3_2.1 δ hδ
-  have hh := hb ⟨x,hx'.1,hx'.2.le⟩ hx
-  norm_num [Set.restrict,Real.dist_eq,rightEnd,endpointValue,hx'.2.ne] at hh
-
-theorem example_3_2_4 :
-    (∀ n, ContinuousIn dist RealDistance (segmentPower n)) ∧
-    (∀ n : ℕ, DifferentiableOn ℝ (fun x : ℝ => x ^ n) Chapter01.UnitSegment) ∧
-    PointwiseIn RealDistance segmentPower (fun x => endpointValue x) ∧
-    ¬ ContinuousOn endpointValue Chapter01.UnitSegment ∧ ¬ DifferentiableOn ℝ endpointValue Chapter01.UnitSegment := by
-  refine ⟨fun n => continuousBridge.mpr (continuous_subtype_val.pow n),
-    fun n => (differentiable_id.pow n).differentiableOn, fun x => convergenceBridge.mpr ?_,
-    endpointJump,fun h => endpointJump h.continuousOn⟩
-  rcases x.property.2.eq_or_lt with h|h
-  · simp [segmentPower,h,endpointValue]
-  · simp only [endpointValue,if_neg h.ne]
-    exact tendsto_pow_atTop_nhds_zero_of_lt_one x.property.1 h
-
-abbrev PowersHaveDiscontinuousLimit := example_3_2_4
 
 theorem example_3_2_5 :
     (∀ n : ℕ, LimitIn RealDistance RealDistance (Ico 0 1) (fun x => (x : ℝ)^n) 1 1) ∧

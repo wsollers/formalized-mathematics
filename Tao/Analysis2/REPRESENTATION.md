@@ -480,6 +480,12 @@ passing to their positive tail leaves convergence unchanged.
 
 The power examples use the whole closed segment for differentiability
 within a set and the half-open segment for the left limit at one.
+Example 3.2.4 treats x = 1 separately. For 0 ≤ x < 1, the supplied
+proof takes the limit L of the decreasing, nonnegative powers.
+The sequence shifted by one place converges both to L and to Lx,
+so L = 0. Every neighborhood of the right endpoint contains
+a point where the limiting value differs from its endpoint value by
+one. This excludes continuity and hence differentiability there.
 In Example 3.2.6 the rectangular pulse has support [1/(2n),1/n].
 All integrals use Analysis I Chapter 11. The suggested continuous variant
 is supplied here by differentiating x^(n+1)(2−x^(n+1)) on [0,1].

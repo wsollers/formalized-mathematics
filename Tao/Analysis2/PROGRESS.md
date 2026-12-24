@@ -120,6 +120,8 @@ empty and singleton spaces show where nonemptiness and nontriviality
 are needed. Both corrected criteria are proved. In §3.2 the
 claim that uniform convergence requires a domain metric fails on an
 indiscrete pair. The corrected criterion is proved for any domain.
+In Example 3.2.4 (`example_3_2_4`), the proof of pointwise decay below
+one now uses the limit of the decreasing powers and its shift.
 In §3.3 the empty target exposes an exception to the covering ball
 criterion. Both formulations of boundedness preservation are proved.
 
