@@ -221,6 +221,21 @@ theorem exercise_4_4_11_patch (o : IsOpen U) (p : patch U W V) (h : (0 : Space n
   exact fun v => obstruction o di dj a p h rfl rfl (theorem_4_6_5 o v (good_edges o di dj a))
 abbrev ExtensionPatchObstructsFirstVanishing := @exercise_4_4_11_patch
 
+-- Any pair of coordinate axes works. Take the first two for the
+-- statement on p. 140. A negative eigenvalue supplies a tangent
+-- eigenvector with strictly negative Levi quadratic form.
+theorem exercise_4_4_11 (smooth : SmoothBoundary U)
+    {r : Space n → ℝ} (definer : oriented ∞ U 0 r)
+    (negative : ∃ v ∈ ComplexTangent r 0, (ComplexHessian r 0 v v).re < 0)
+    (i j : Fin n) (avoid : ∀ x ∈ U, x i ≠ 0 ∨ x j ≠ 0) :
+    ¬ Subsingleton (Dolbeault smooth.1 0 1) := by
+  obtain ⟨v,tangent,sign⟩ := negative
+  obtain ⟨s,positive,V,continuation⟩ :=
+    (theorem_2_3_11 smooth definer tangent sign).1
+  exact exercise_4_4_11_patch smooth.1 continuation (mem_ball_self positive) i j avoid
+
+abbrev NegativeLeviObstructsFirstVanishing := @exercise_4_4_11
+
 theorem exercise_4_4_8_nonempty {D K : Set (Space 2)} (u : Chapter00.p006_l08 D)
     (k : IsCompact K) (s : K ⊆ D) (m : K.Nonempty) :
     ¬ Subsingleton (Dolbeault (u.1.sdiff k.isClosed) 0 1) := by

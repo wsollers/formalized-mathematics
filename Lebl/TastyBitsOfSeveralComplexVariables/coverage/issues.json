@@ -59,7 +59,6 @@
     {"id":"p139_l44_top","pdf":[139,139],"lines":[44,45],"issue":"No global solution on arbitrary domains for the top-degree equation; the local product argument is insufficient."},
     {"id":"p140_l47","pdf":[140,140],"lines":[46,49],"issue":"The radial primitive on the first patch does not give arbitrary primitives on a punctured product."},
     {"id":"exercise_4_4_8","pdf":[140,140],"lines":[50,50],"issue":"The empty compact set disproves the unrestricted assertion."},
-    {"id":"exercise_4_4_11","pdf":[140,140],"lines":[61,63],"issue":"The missing step is construction of a common continuation patch through zero from the negative Levi direction; Chapter 2 Theorem 2.3.11 is open."},
     {"id":"p141_l26","pdf":[141,141],"lines":[26,30],"issue":"The whole-plane compact-support parameter lemma and the localized product solver do not yet establish this for the actual bounded-region integral and general parameter families."},
     {"id":"p141_l45","pdf":[141,142],"lines":[45,54],"issue":"The independent cutoff proof bypasses the logarithmic weight integrability, boundary estimate and Stokes identity."},
     {"id":"p142_l59","pdf":[142,142],"lines":[59,100],"issue":"A moving singularity requires uniform control of the difference quotients, not just pointwise integrability of derivatives. The alternate proof does not assert these integral identities."},
