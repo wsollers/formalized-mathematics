@@ -580,6 +580,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   and its association with that factor in the original coordinates.
   `Factoriality.unique` compares the two products after making the
   same coordinate change on both sides.
+- For the discriminant comparison on p. 180, irreducibility is
+  taken over the base germ ring, as in Exercise 6.4.7. The coefficient
+  vector lists the terms below the leading monomial. The map
+  `GenericRoots.family` specializes a polynomial of germs to a germ
+  of polynomials. It commutes with vertical differentiation and
+  transfers the cleared Bézout identity to a common neighborhood.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**

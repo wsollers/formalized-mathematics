@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 245 modules and the book aggregate is
+The build target for all 246 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 242 source records
+[issue register](coverage/issues.json) tracks the 241 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 213 | 15 | 60 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 214 | 15 | 59 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1684** | **103** | **242** |
+| **Total** | **371 of 371 exercise headings** | **1685** | **103** | **241** |
 
 ## Chapter00
 
@@ -760,6 +760,17 @@ division gives mutual divisibility of the two polynomial products.
 Unique factorization over the smaller local ring then matches the
 factors up to order and units. The induction starts in dimension zero
 with the constant germs, which also proves the one-variable case.
+
+The two discriminants for an irreducible Weierstrass polynomial
+(p. 180, `p180_l17`) agree. Lebl points ahead to the component
+exercises. This supplied proof extracts only the needed generic
+simplicity using the local ring theorem on p. 182. Over its field of
+fractions the polynomial and derivative are coprime. Clearing the two
+denominators gives a nonzero germ. Where it does not vanish the
+specialized roots are simple, so the maximum geometric count equals
+the degree. The label products agree there by permutation invariance
+and vanish together at every collision. This proof does not assume
+the connectedness assertion still open in Exercise 6.6.2.
 
 Open work includes the general analytic Nullstellensatz,
 singular-locus analyticity and dimension bounds, component factors,

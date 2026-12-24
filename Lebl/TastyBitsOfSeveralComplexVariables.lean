@@ -188,6 +188,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Ideals
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.FiniteGeneration
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.PreparedFactors
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Factorial
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.GenericRoots
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Varieties
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.UniformEquations
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.PrincipalZeros
