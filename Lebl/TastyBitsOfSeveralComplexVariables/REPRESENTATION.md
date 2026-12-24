@@ -16,9 +16,12 @@ manifest counts source items rather than aliases or internal lemmas.
   that the product sup norm is Euclidean. `Domain` means open and connected
   (hence nonempty). Functions on open sets have ambient representatives;
   equations and differentiability are restricted to the indicated sets.
-- Real coordinate smoothness uses both components and the recursive partials
-  of `Lebl.BasicAnalysis2.Chapter08.Higher`. Its open-set criterion applied
-  twice gives `ContDiffOn ℝ k`. Infinite order means all positive finite orders.
+- For real coordinate smoothness, `RealPartials.regular` starts with
+  continuity. Each further order requires an actual derivative along
+  each coordinate line, with that derivative satisfying the previous
+  order. Applying the criterion on open sets to the real and imaginary
+  components gives `ContDiffOn ℝ k`. Infinite order means all positive
+  finite orders.
 - `HolomorphicOn` is `DifferentiableOn ℂ` on an open set. In the difference
   quotient the nonzero complex increment tends to zero. `Dz` and `Dbar` combine
   the real differential on `1` and `I`. Criteria retain real differentiability;

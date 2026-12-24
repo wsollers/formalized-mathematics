@@ -2,6 +2,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Factorial
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Discriminant
 import Mathlib.FieldTheory.Separable
 import Mathlib.RingTheory.Polynomial.GaussLemma
+import Mathlib.RingTheory.Polynomial.RationalRoot
 
 noncomputable section
 namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter06

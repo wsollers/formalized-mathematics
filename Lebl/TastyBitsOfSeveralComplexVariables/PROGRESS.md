@@ -40,6 +40,14 @@ principles, harmonic conjugates and the higher-dimensional contrast, the
 disc formulas, uniform series bounds, coefficients, derivatives and compact
 convergence.
 
+[Continuous partial derivatives](Chapter00/Foundations.lean) on p. 6
+(`p006_l46`) now have a proof within this book. Change one coordinate
+at a time. The mean value theorem bounds each linearization error by
+the variation of the corresponding partial derivative times the
+coordinate increment. Summing gives the real differential. Induction
+on the order and separation into real and imaginary components give
+the criterion for complex-valued functions.
+
 **Open:** Theorem 0.1.1 for arbitrary positively oriented piecewise smooth
 Jordan boundaries. The disc result, angular parametrization and estimates
 are independent of this gap and do not require holomorphic extension across
