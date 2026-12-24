@@ -91,3 +91,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.ProductFunctional
 import Zorich.MathematicalAnalysis2.Chapter10.BilinearInnerProduct
 import Zorich.MathematicalAnalysis2.Chapter10.BilinearCrossProduct
 import Zorich.MathematicalAnalysis2.Chapter10.DeterminantFunctional
+import Zorich.MathematicalAnalysis2.Chapter10.MapsFromProducts

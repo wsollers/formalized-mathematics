@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1 and §10.2.1 through Example 8
-(printed pp. 1–50, PDF 18:1–67:31). The next passage begins at PDF 67:32.
+The source pass covers Chapter 9, §10.1 and §10.2.1 through Example 9
+(printed pp. 1–51, PDF 18:1–68:17). The next passage begins at PDF 68:18.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -33,8 +33,8 @@ Unreviewed material is outside the current counts.
 | §10.1.2 Norms in vector spaces | 59–61 | 41 | 0 | 0 | 41 |
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
-| §10.2.1 Definitions and examples through Example 8 | 66–67 | 14 | 1 | 0 | 15 |
-| Cumulative | 18–67 | 608 | 14 | 27 | 649 |
+| §10.2.1 Definitions and examples through Example 9 | 66–68 | 18 | 1 | 0 | 19 |
+| Cumulative | 18–68 | 612 | 14 | 27 | 653 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -386,6 +386,11 @@ linearity in each argument.
 supplies the proof for §10.2.1 Example 8 (`example_10_2_8`).
 The determinant expansion reduces each summand to the product
 law of Example 5 and linearity of a basis coordinate.
+
+[MapsFromProducts](Chapter10/MapsFromProducts.lean) follows the
+proof of §10.2.1 Example 9 (`example_10_2_9`) through the axis
+decomposition (10.20), the restrictions (10.21) and the resulting
+sum (10.22). It supplies the verification of the converse.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

@@ -1232,3 +1232,12 @@ the permutation choose a column in each row. Replacing one input
 changes one factor per term. The separate linearity of the product
 established in Example 5 therefore applies. The permutation signs
 are fixed, so the two linearity laws pass to the finite sum.
+
+PDF 67:32–68:17 uses a finite family of possibly different spaces
+over a common field. A dependent function represents a product
+vector. Its summand in (10.20) has one designated coordinate and
+zeros elsewhere. The restriction in (10.21) is a linear map from
+the corresponding factor into the target. Applying the given map
+to (10.20) gives (10.22). Conversely, coordinatewise addition and
+scalar multiplication commute with the indicated finite sum, so
+Definition 1 holds for any family of linear component maps.

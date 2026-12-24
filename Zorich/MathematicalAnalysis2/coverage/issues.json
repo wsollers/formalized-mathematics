@@ -124,6 +124,7 @@
     {"id":"p066_l37","pdf":[66,66],"printed":["49","49"],"lines":[37,37],"reason":"Transition to the examples of linear mappings."},
     {"id":"p067_l01","pdf":[67,67],"printed":["50","50"],"lines":[1,2],"reason":"Running head."},
     {"id":"p067_l12","pdf":[67,67],"printed":["50","50"],"lines":[12,12],"reason":"Transition to the examples of multilinear mappings."},
-    {"id":"p067_l29","pdf":[67,67],"printed":["50","50"],"lines":[29,31],"reason":"Transition to linear mappings of products of vector spaces."}
+    {"id":"p067_l29","pdf":[67,67],"printed":["50","50"],"lines":[29,31],"reason":"Transition to linear mappings of products of vector spaces."},
+    {"id":"p068_l01","pdf":[68,68],"printed":["51","51"],"lines":[1,2],"reason":"Running head."}
   ]
 }
