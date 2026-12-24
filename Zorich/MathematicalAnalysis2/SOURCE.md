@@ -30,7 +30,7 @@ The scan and its extracts stay outside Git.
 | §10.1.3 Inner products in vector spaces | 62–64 | 45–47 |
 | §10.1.4 Problems and exercises | 65 | 48 |
 | §10.2.1 Definitions and examples | 66–68 | 49–51 |
-| §10.2.2 The norm of a transformation through Example 7′ | 68–71 | 51–54 |
+| §10.2.2 The norm of a transformation through Example 8′ | 68–71 | 51–54 |
 
 Chapter 9 starts at printed page 1. The book continues the numbering
 of the first volume. The scan for this volume belongs to the earlier

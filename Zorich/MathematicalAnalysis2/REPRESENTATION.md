@@ -1430,3 +1430,19 @@ coordinate expression of Example 7 by the linear equivalence
 between Euclidean vectors and their coordinates. By (10.25)
 it suffices to consider unit vectors. The sine of their angle
 is at most one and equals one for the first two basis vectors.
+
+PDF 71:41–50 interprets the determinant from Example 8 as
+volume. Transpose the row matrix of coordinates to use the
+basis determinant. In orthonormal coordinates this is the
+oriented volume, whose absolute value is the measure of the
+parallelepiped. The product of the lengths bounds this measure,
+with equality for pairwise orthogonal vectors. The orthonormal
+basis attains one in (10.25).
+
+The basis on PDF 67:23–28 was arbitrary. For that basis the
+alternating determinant is the orthonormal determinant times
+the determinant of the orthonormal basis written in the given
+coordinates. The absolute value of this factor is the exact
+norm. Replacing the unit basis vector by twice itself on the
+Euclidean line makes the norm one half. Thus Euclidean space
+alone does not guarantee the asserted normalization.
