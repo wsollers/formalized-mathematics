@@ -21,8 +21,9 @@ theorem p122_l44 (onto : Surjective f) :
 abbrev FinestTargetForContinuity := @p122_l44
 abbrev p123_l10 (f : X → Y) := IsQuotientMap f
 abbrev QuotientMap := @p123_l10
-theorem p123_l14 (onto : Surjective f) : @IsQuotientMap X Y source (QuotientTopology f onto) f :=
-  ⟨⟨rfl⟩,onto⟩
+theorem p123_l14 (onto : Surjective f) : @IsQuotientMap X Y source (QuotientTopology f onto) f := by
+  letI := QuotientTopology f onto
+  exact ⟨⟨rfl⟩,onto⟩
 abbrev RetopologizeTarget := @p123_l14
 
 theorem theorem_6_5_1 (continuous : Continuous f) (opened : IsOpenMap f)
@@ -81,10 +82,13 @@ theorem example_6_5_5 (blocks : Set (Set X)) (partition : ∀ x, ∃! S ∈ bloc
   have classes (x : X) : EquivalenceClass (partitionRelation blocks partition) x =
       (partition x).choose := by
     ext y
-    change (partition y).choose = _ ↔ _
-    exact ⟨fun same => same ▸ (partition y).choose_spec.1.2,
-      fun member => (partition y).unique (partition y).choose_spec.1
-        ⟨(partition x).choose_spec.1.1,member⟩⟩
+    change (partition y).choose = (partition x).choose ↔ y ∈ (partition x).choose
+    constructor
+    · intro same
+      rw [← same]
+      exact (partition y).choose_spec.1.2
+    intro member
+    exact (partition y).unique (partition y).choose_spec.1 ⟨(partition x).choose_spec.1.1,member⟩
   ext S
   constructor
   · rintro ⟨x,rfl⟩; rw [classes]; exact (partition x).choose_spec.1.1
@@ -96,8 +100,10 @@ theorem p125_l13 (relation : Setoid X) : IsQuotientMap (ClassProjection relation
   isQuotientMap_quotient_mk'
 abbrev CanonicalIdentification := @p125_l13
 def theorem_6_5_5 (onto : Surjective f) :
-    @Homeomorph (ClassSpace (FiberRelation f)) Y inferInstance (QuotientTopology f onto) :=
-  (p123_l14 onto).homeomorph
+    @Homeomorph (ClassSpace (FiberRelation f)) Y inferInstance (QuotientTopology f onto) := by
+  letI := QuotientTopology f onto
+  have quotient : IsQuotientMap f := p123_l14 onto
+  exact IsQuotientMap.homeomorph (f := (⟨f,quotient.continuous⟩ : ContinuousMap X Y)) quotient
 abbrev QuotientByFibers := @theorem_6_5_5
 theorem p126_l29 (relation : Setoid X) {net : D → X} {L : Filter D} {x : X}
     (limit : Tendsto net L (𝓝 x)) :
@@ -130,15 +136,12 @@ theorem problem_6_5_106 (onto : Surjective f)
       Continuous[source,t] f) : IsQuotientMap f := by
   have one := (universal target).mp continuous_id
   have two := (universal (coinduced f source)).mpr continuous_coinduced_rng
-  exact ⟨⟨le_antisymm (by simpa using continuous_iff_le_induced.mp two)
+  exact ⟨⟨le_antisymm (continuous_id_iff_le.mp two)
     (continuous_iff_coinduced_le.mp one)⟩,onto⟩
 abbrev QuotientDeterminedByContinuityTests := @problem_6_5_106
 theorem problem_6_5_108 (t u : TopologicalSpace X) :
-    coinduced (Sum.elim id id : X ⊕ X → X) (@instTopologicalSpaceSum X X t u) = t ⊔ u := by
-  apply TopologicalSpace.ext
-  intro S
-  rw [isOpen_sup]
-  exact Iff.rfl
+    coinduced (Sum.elim id id : X ⊕ X → X) (@instTopologicalSpaceSum X X t u) = t ⊔ u :=
+  TopologicalSpace.ext_iff.mpr fun _ => Iff.rfl
 abbrev FoldSumGivesCommonOpens := @problem_6_5_108
 theorem problem_6_5_109_b [LocallyConnectedSpace X] (quotient : IsQuotientMap f) :
     LocallyConnectedSpace Y := by
@@ -205,8 +208,15 @@ theorem problem_6_5_111 (quotient : IsQuotientMap f)
     connected.image f quotient.continuous.continuousOn
 abbrev OpenConnectedSetsLift := @problem_6_5_111
 theorem problem_6_5_112 (onto : Surjective f) : @IsQuotientMap X Y (WeakBy f) target f :=
-  (IsInducing.induced f).isQuotientMap_of_surjective onto
+  @IsInducing.isQuotientMap_of_surjective X Y (WeakBy f) target f (IsInducing.induced f) onto
 abbrev SingleWeakSurjectionQuotient := @problem_6_5_112
+
+private theorem boolTopologiesDiffer : (⊥ : TopologicalSpace Bool) ≠ ⊤ := by
+  intro same
+  apply problem_6_4_107
+  rw [← same]
+  exact ⟨@Homeomorph.refl Bool ⊥⟩
+
 theorem problem_6_5_113 : ∃ t u : TopologicalSpace Bool, t ≠ u ∧
     @IsQuotientMap Bool Unit t inferInstance (fun _ => ()) ∧
     @IsQuotientMap Bool Unit u inferInstance (fun _ => ()) := by
@@ -215,14 +225,15 @@ theorem problem_6_5_113 : ∃ t u : TopologicalSpace Bool, t ≠ u ∧
     letI := t
     exact problem_6_5_10 continuous_const (g := fun _ => true) continuous_const
       (fun _ => Subsingleton.elim _ _)
-  exact ⟨⊥,⊤,bot_ne_top,each _,each _⟩
+  exact ⟨⊥,⊤,boolTopologiesDiffer,each _,each _⟩
 abbrev DifferentSourcesSameQuotient := problem_6_5_113
 theorem problem_6_5_114 :
     ∃ t u : TopologicalSpace Bool, ¬ @IsQuotientMap Bool Bool
       (induced id t ⊓ induced id u) u id := by
   refine ⟨⊥,⊤,fun quotient => ?_⟩
-  have same := quotient.eq_coinduced
-  simp at same
+  obtain ⟨⟨same⟩,_⟩ := quotient
+  rw [@induced_id Bool ⊥,@induced_id Bool ⊤,inf_top,@coinduced_id Bool ⊥] at same
+  exact boolTopologiesDiffer same.symm
 abbrev SecondWeakTestNeedNotBeQuotient := problem_6_5_114
 
 end Wilansky.TopologyForAnalysis.Chapter06
