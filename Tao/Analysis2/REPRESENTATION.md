@@ -1170,3 +1170,14 @@ real linear isometry with determinant one. The five-piece predicate
 requires both families to be pairwise disjoint and all five original
 pieces nonempty. Finite additivity and invariance under these motions
 would identify the volume of a unit ball with twice itself.
+
+## Section 7.1. The measure axioms
+
+Represent Euclidean coordinates by `Fin n → ℝ`, with the usual finite
+product topology. The closed unit cube is the pointwise order interval
+from zero to one. An assignment `m` has a value on every set for ease of
+application in Lean. The thirteen properties inspect only measurable
+sets, including those whose membership follows from the other axioms.
+The predicate `H` is kept separate to prove the dependencies between
+the axioms. Nonnegative extended sums use `ENNReal`. All countable
+families can be indexed in the lowest universe by an injection into ℕ.

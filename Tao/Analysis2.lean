@@ -249,3 +249,5 @@ import Tao.Analysis2.Chapter06.NoFreeVariables
 import Tao.Analysis2.Chapter07.ComponentIntegrals
 import Tao.Analysis2.Chapter07.RiemannLimits
 import Tao.Analysis2.Chapter07.FivePieces
+import Tao.Analysis2.Chapter07.MeasureGoal
+import Tao.Analysis2.Chapter07.DisjointPieces

@@ -57,7 +57,8 @@
 | 6 | §6.7 inverse function theorem and Exercises 6.7.1–4 on PDF 149–153 | 51 | 0 | 0 |
 | 6 | §6.8 implicit function theorem and Exercise 6.8.1 on PDF 154–157 | 42 | 0 | 0 |
 | 7 | Chapter 7 introduction on PDFs 158–159 | 13 | 0 | 2 |
-| **Total** | **1362 records** | **1348** | **0** | **14** |
+| 7 | §7.1, PDF 159 line 47 through PDF 160, all thirteen properties and dependencies | 20 | 0 | 0 |
+| **Total** | **1382 records** | **1368** | **0** | **14** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
@@ -136,5 +137,7 @@ counterexample and the bounded version are proved. The separate
 open Banach–Tarski item on PDF 159 has a precise statement and a
 proof of the conditional volume contradiction. The previews on
 PDF 158 lines 31–35 and PDF 159 lines 4–5, 19–35 and 40–46 will
-be covered with the results on measure and integration. Section 7.1
-is next. Only the page map has been recorded for Chapter 8.
+be covered with the results on measure and integration. Section 7.1 specifies
+the thirteen properties and proves their stated dependencies. The
+existence goal in Theorem 7.1.1 and its uniqueness discussion are
+reserved for the construction. Section 7.2 is next. Only the page map has been recorded for Chapter 8.
