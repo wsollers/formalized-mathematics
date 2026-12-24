@@ -84,11 +84,16 @@ theorem exercise_13_10 (X : Type u) [space : MetricSpace X] [LocallyCompactSpace
   have copy : Isometry embed := Completion.coe_isometry
   have opened := Chapter12.theorem_12_7_6 copy Completion.denseRange_coe
   have available := exercise_13_2 (countable_singleton (range embed))
-    (by simpa only [forall_mem_singleton] using opened)
+    (by
+      intro neighborhood member
+      rw [mem_singleton_iff.mp member]
+      exact opened)
   rw [sInter_singleton] at available
   obtain ⟨enhanced, same, complete⟩ := available
   obtain ⟨identity⟩ := p257_l04_topological same
-  exact ⟨range embed, enhanced, complete, ⟨copy.isEmbedding.toHomeomorph.trans identity.symm⟩⟩
+  exact ⟨range embed, enhanced, complete,
+    ⟨@Homeomorph.trans _ _ _ _ _ (underlyingTopology enhanced) copy.isEmbedding.toHomeomorph
+      (@Homeomorph.symm _ _ (underlyingTopology enhanced) _ identity)⟩⟩
 abbrev EveryLocallyCompactMetricSpaceHasACompleteHomeomorphicCopy := @exercise_13_10
 
 end OSearcoid.MetricSpaces.Chapter13
