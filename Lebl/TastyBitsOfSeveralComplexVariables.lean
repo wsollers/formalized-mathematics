@@ -126,6 +126,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.RegularizedSolutions
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.HartogsBochner
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Hartogs
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Consequences
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.InwardCollar
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Forms
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Leibniz
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.OneForms

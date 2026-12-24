@@ -546,6 +546,13 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   correction vanishes on unbounded components. Uniqueness is `EqOn`
   on the domain, not global equality of arbitrary representatives.
 
+- In Exercise 4.3.4 the strong Levi domain condition includes
+  boundedness, smoothness and strong pseudoconvexity. Connectedness of
+  the frontier is separate. The collar is one-sided. A finite cover
+  by balls with closures in the original patches suffices for agreement
+  of the local functions near each boundary point. No convexity of
+  their interior intersections is assumed.
+
 ### Forms and extension (§§4.4–4.5)
 
 - `Block n` is a finite set of `Fin n` indices, read in increasing order.
