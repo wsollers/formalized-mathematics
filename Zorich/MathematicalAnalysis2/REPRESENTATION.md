@@ -1611,3 +1611,13 @@ is not closed. Any isomorphism in the sense of the exercise would transfer
 completeness because its two continuous linear maps are uniformly continuous.
 This would make the range closed, a contradiction. Part (a) excludes finite
 dimension on either side.
+
+PDF 77:14–18. Take a nondegenerate interval `a < b`, as required for the exercise.
+On a singleton or an empty interval the function space is finite-dimensional and
+Exercise 1(a) makes every such identity continuous. For the first norm we integrate
+the absolute value after the change of parameter `t ↦ a + (b − a)t` on the unit
+interval. The map into L¹ is injective on the original continuous functions. The
+second norm is the ordinary maximum norm. Their two induced topologies are explicit
+in the statement. Composing the proposed continuous identity with evaluation and
+undoing the change of parameter would contradict the infinite transformation norm
+of endpoint evaluation on PDF 70:34–41.

@@ -129,3 +129,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.IteratedTransformations
 import Zorich.MathematicalAnalysis2.Chapter10.FiniteDomainContinuity
 import Zorich.MathematicalAnalysis2.Chapter10.NormedIsomorphisms
 import Zorich.MathematicalAnalysis2.Chapter10.InfiniteIsomorphismObstruction
+import Zorich.MathematicalAnalysis2.Chapter10.DiscontinuousIdentity
