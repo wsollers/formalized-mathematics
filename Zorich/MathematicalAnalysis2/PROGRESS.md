@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers §§9.1–9.6 (printed pp. 1–34,
-PDF 18:1–51:16). The next item is §9.7 on PDF 51.
+The source pass covers §§9.1–9.7 through the stability proposition
+(printed pp. 1–36, PDF 18:1–53:21). The next item is Example 1 on PDF 53.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -26,7 +26,8 @@ Unreviewed material is outside the current counts.
 | §9.6.1 The limit of a mapping | 45–47 | 14 | 0 | 0 | 14 |
 | §9.6.2 Continuous mappings | 47–50 | 26 | 0 | 1 | 27 |
 | §9.6.3 Problems and exercises | 50–51 | 18 | 0 | 1 | 19 |
-| Cumulative | 18–51 | 421 | 6 | 15 | 442 |
+| §9.7 The contraction mapping principle, through stability | 51–53 | 18 | 0 | 1 | 19 |
+| Cumulative | 18–53 | 439 | 6 | 16 | 461 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -216,6 +217,11 @@ Problem 4 proves the path results, including the boundary
 crossing statement. Part (d) needs a dimension bound. The
 one-dimensional obstruction and radial construction for
 dimension at least two are separate proofs.
+
+Section 9.7 derives convergence, uniqueness, the geometric
+error estimate and parameter stability directly from (9.20).
+The fixed-point existence statement requires nonemptiness.
+The empty complete space supplies the counterexample.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

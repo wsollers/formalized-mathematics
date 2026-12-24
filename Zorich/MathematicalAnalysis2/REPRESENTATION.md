@@ -768,3 +768,23 @@ takes the natural numbers with the usual distance and discrete
 topology. The sphere of radius one centered at one has two points
 separated by a clopen singleton. Part (e) uses interior of the
 complement for exterior, as in §9.1.
+
+In §9.7 the scans of (9.20), (9.21) and the estimates on
+PDF 52–53 use non-strict bounds. The coefficient is strictly
+between zero and one. The iteration is the natural-number
+iterate of the map, starting with the identity at index zero.
+
+The fixed-point theorem uses an initial point that need not
+exist under the printed assumptions. The identity on the empty
+complete subspace of the line satisfies (9.20) vacuously. With
+a point supplied, sum the successive jumps and use geometric
+decay to obtain a Cauchy sequence. Its limit is fixed by the
+shift argument. Uniqueness identifies the limits for different
+starts, and passing to the limit in the later index gives (9.21).
+
+The stability proposition concerns the given solutions a(t).
+For a nonempty space their existence is supplied separately by
+the preceding theorem. The estimate takes n = 0 and starts
+from the fixed point at the original parameter. The limit is
+taken in the topology of the parameter space, with no metric
+assumption on that space.
