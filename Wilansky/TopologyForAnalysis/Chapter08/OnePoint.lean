@@ -59,7 +59,9 @@ theorem p157_l06 (X : Type u) [TopologicalSpace X] :
 abbrev UniversalCompactAmbientSpace := p157_l06
 
 theorem p157_l11 [LocallyCompactSpace X] [T2Space X] :
-    T2Space (OnePoint X) ∧ CompletelyRegularSpace X := ⟨inferInstance,inferInstance⟩
+    T2Space (OnePoint X) ∧ CompletelyRegularSpace X := by
+  haveI : CompletelyRegularSpace (OnePoint X) := theorem_5_4_7_b.2.2
+  exact ⟨inferInstance, isOpenEmbedding_coe.isEmbedding.isInducing.completelyRegularSpace⟩
 abbrev LocallyCompactHausdorffCompletelyRegular := @p157_l11
 
 abbrev p157_l17 := Chapter05.p097_l07
