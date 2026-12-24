@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 305 modules and the book aggregate is
+The build target for all 308 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 137 source records
+[issue register](coverage/issues.json) tracks the 136 source records
 that remain open.
 
 ## Source inventory
@@ -19,7 +19,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 66 | 5 | 0 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 254 | 8 | 3 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
-| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 162 | 5 | 16 |
+| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 163 | 5 | 15 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 182 | 3 | 39 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1804** | **103** | **137** |
+| **Total** | **371 of 371 exercise headings** | **1805** | **103** | **136** |
 
 ## Chapter00
 
@@ -1010,9 +1010,21 @@ smooth CR function there. Restricting scalars gives the real-analytic
 representative required by Definition 3.2.1 at every point of the patch.
 The earlier conditional result for approximable traces remains separate.
 
+The [Hartogs–Bochner theorem](Chapter03/HartogsBochner.lean) on p. 128
+(`p128_l03`) now has a supplied proof including the C¹ footnote. Lebl
+states the general result without proof and points out that it needs
+a different argument from the strongly convex corollary. We use the
+compact support theorem of §4.2. The CR equations give
+[weak compatibility](Chapter03/WeakClosure.lean) after extending the
+coefficients of ∂̄ by zero. Smooth the coefficients and solve. The plane
+formula in each coordinate gives [compact convergence of a subsequence](Chapter03/RegularizedSolutions.lean).
+The limit vanishes on the connected exterior and hence on the boundary.
+Subtracting the limit from the original C¹ representative gives the
+desired extension. The smooth case follows by restricting regularity.
+
 **Open:** The real-analytic graph normalization and explicit tangent
 frame are incomplete.
-The strongly convex filling, arbitrary compact saddle
+The printed local-to-global argument for the strongly convex corollary, arbitrary compact saddle
 approximation and related existence questions remain open. No unresolved
 Chapter02 extension or normal-form claim is used as a theorem.
 

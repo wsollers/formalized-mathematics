@@ -248,7 +248,7 @@ abbrev LewyPositiveSide := @theorem_3_4_1_ii
 -- overlap. To identify the branch near p, we show that every sufficiently
 -- small ball cuts out a star-shaped negative side. The center is halfway
 -- out along a fixed inward normal.
-private lemma negativeSideConnected (hr : DefiningFunction ∞ M p r) :
+lemma negativeSideConnected (hr : DefiningFunction ∞ M p r) :
     ∃ δ > (0:ℝ), ∀ s, 0 < s → ball p s ⊆ ball p δ → IsConnected {x ∈ ball p s | r x < 0} := by
   obtain ⟨dr,regular,zero,_⟩ := local_data hr
   let D := fderiv ℝ r p

@@ -493,6 +493,16 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   unavailable. A strictly inward translation and Theorem 2.1.7 suffice
   near the point. Star-shapedness of the overlap in small balls fixes
   the branch of continuation by the identity theorem.
+- The Hartogs–Bochner assertion on p. 128 is a statement without
+  proof. `HartogsBochnerExtension` takes the C¹ traces of Remark 3.2.4
+  and `smoothTraceExtension` specializes to smooth traces. The domain
+  has connected smooth boundary throughout. The supplied argument
+  uses Theorem 4.2.1 from the next chapter, which is proved independently
+  by the plane formula. Weak compatibility means equality after testing
+  the two mixed derivatives against every compactly supported smooth
+  scalar function. The compact support theorem is applied only after
+  convolution has produced smooth coefficients. The extension is
+  continuous on the closure and holomorphic in the domain.
 - Sphere examples use the Euclidean norm. The Hopf test takes `k+1`
   for `k : ℕ`, never the constant coefficient. The radial Cauchy formula
   recovers an existing extension; joint holomorphy for arbitrary smooth

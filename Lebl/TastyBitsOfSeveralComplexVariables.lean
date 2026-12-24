@@ -119,6 +119,9 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Transform
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Area
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.System
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Support
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.WeakClosure
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.RegularizedSolutions
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.HartogsBochner
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Hartogs
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Consequences
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Forms
