@@ -752,6 +752,13 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   the modulus of the kth power is less than the base radius.
   The image equality includes all polynomial roots over this
   base disc. The linear case uses its unique graph directly.
+- Exercise 6.7.6 starts with local dimension one and local
+  equations. It neither assumes purity nor prescribes one equation
+  for the variety. The indexing type is finite and nonempty.
+  Repeated factors of the containing equation may repeat a
+  parametrization. Only the zero set is prescribed. The principal
+  complex power chooses one root and the translates run through
+  every choice.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**

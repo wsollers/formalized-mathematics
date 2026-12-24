@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 271 modules and the book aggregate is
+The build target for all 272 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 195 source records
+[issue register](coverage/issues.json) tracks the 194 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 147 | 5 | 29 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 242 | 15 | 33 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 243 | 15 | 32 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1736** | **103** | **195** |
+| **Total** | **371 of 371 exercise headings** | **1737** | **103** | **194** |
 
 ## Chapter00
 
@@ -849,7 +849,7 @@ Source pages, drafts and records were reviewed as text and images only.
 
 The 290 records cover 66 exercise headings (9, 11, 4, 7, 9, 8, 11 and 7
 by section). The 87 exercise records include subparts, alternatives,
-counterexamples and intermediate claims: 78 drafts, 9 open. The distinct
+counterexamples and intermediate claims: 79 drafts, 8 open. The distinct
 exercise labels across Chapters 1–6 match the source: 66, 122, 42, 57, 18
 and 66. This is an inventory, not a count of solved exercises.
 
@@ -1190,6 +1190,16 @@ whole punctured curve. Evaluation identifies the cyclic group
 with a fiber. Its order is the degree, and two logarithms
 lifting to the same point differ by complete cycles. This gives
 injectivity. Every point over the disc occurs, including zero.
+
+Exercise 6.7.6 (p. 196, `exercise_6_7_6`) now supplies the
+product for a general one-dimensional plane germ. Prepare
+one containing equation after a single linear change. Factor
+the distinguished polynomial and apply Exercise 6.7.5 to each
+irreducible factor. Restrict the remaining equations to each
+disc. Each disc lies in the variety near the origin or meets
+it only at the origin. Local dimension one excludes an isolated
+point. All determinations of each fractional power occur in the
+product over roots of unity.
 
 Open work includes the general analytic Nullstellensatz,
 singular-locus analyticity and dimension bounds, parametrization

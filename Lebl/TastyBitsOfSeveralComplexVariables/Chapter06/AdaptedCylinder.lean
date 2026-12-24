@@ -10,7 +10,7 @@ variable {n k m : ℕ} {U : Set (Space n)} {D : Set ℂ} {Y : Set (Space (n+1))}
 
 namespace AdaptedCylinder
 
-lemma equation (analytic : EquationsAt p Y) (pure : p186_l44 Y n) :
+lemma equationAtBoundary (analytic : EquationsAt p Y) (boundary : Y ∉ 𝓝 p) :
     ∃ f : Space (n+1) → ℂ, (∀ᶠ z in 𝓝 p, DifferentiableAt ℂ f z ∧ (z ∈ Y → f z = 0)) ∧
       ¬ f =ᶠ[𝓝 p] 0 := by
   obtain ⟨W,F,o,a,d,e⟩ := analytic
@@ -28,6 +28,13 @@ lemma equation (analytic : EquationsAt p Y) (pure : p186_l44 Y n) :
     exact p025_l23 ⟨isOpen_ball,isConnected_ball rp⟩
       (of_joint isOpen_ball ((d f hf).mono sub)) (of_joint isOpen_ball (differentiableOn_const 0))
       (mem_ball_self rp) (all f hf) hz
+  exact boundary inside
+
+lemma equation (analytic : EquationsAt p Y) (pure : p186_l44 Y n) :
+    ∃ f : Space (n+1) → ℂ, (∀ᶠ z in 𝓝 p, DifferentiableAt ℂ f z ∧ (z ∈ Y → f z = 0)) ∧
+      ¬ f =ᶠ[𝓝 p] 0 := by
+  apply equationAtBoundary analytic
+  intro inside
   have chart := interior_chart inside
   have bad := exercise_6_5_6 chart (pure p ⟨_,chart⟩)
   omega
