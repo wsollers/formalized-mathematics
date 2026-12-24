@@ -614,3 +614,14 @@ weight 1 + 1/(n + 1). Distinct points have distance greater
 than one, forcing any Cauchy sequence to be eventually constant.
 The ball centered at n of radius its weight contains precisely
 the points indexed from n onward.
+
+Problem 2(a) keeps the definitions of first and second category
+relative to the ambient metric space. Countable unions are indexed
+by the natural numbers, allowing repetitions and empty pieces.
+On every positive-radius ball, failing density means that some
+point is outside the closure. A smaller ball about this point
+avoids the set. Starting from a ball about any point, at step n
+choose a disjoint open ball and shrink its radius by at least half,
+also bounding it by 1/(n+1). The closed ball then avoids the nth
+piece of the proposed cover. The common point from Problem 1(a)
+belongs to none of the pieces.

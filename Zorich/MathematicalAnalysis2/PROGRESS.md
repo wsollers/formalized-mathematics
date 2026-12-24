@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
-The source pass covers §§9.1–9.5.3 through Problem 1
-(printed pp. 1–28, PDF 18:1–45:5). The next item is
-Problem 2 on PDF 45.
+The source pass covers §§9.1–9.5.3 through Problem 2(a)
+(printed pp. 1–28, PDF 18:1–45:13). The next item is
+Problem 2(b) on PDF 45.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -23,8 +23,8 @@ Unreviewed material is outside the current counts.
 | §9.4.1 Problems and exercises | 37 | 20 | 0 | 2 | 22 |
 | §9.5.1 Basic definitions and examples | 38–41 | 34 | 3 | 0 | 37 |
 | §9.5.2 The completion of a metric space | 41–44 | 49 | 0 | 2 | 51 |
-| §9.5.3 Problems and exercises through Problem 1 | 44–45 | 4 | 0 | 0 | 4 |
-| Cumulative | 18–45 | 354 | 6 | 12 | 372 |
+| §9.5.3 Problems and exercises through Problem 2(a) | 44–45 | 11 | 0 | 1 | 12 |
+| Cumulative | 18–45 | 361 | 6 | 13 | 380 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -180,6 +180,10 @@ The supplied proof of the nested-ball lemma uses geometric
 radii in the converse direction. Weighted points give a complete
 space with nested closed balls whose intersection is empty when
 the radii stay above one.
+
+Problem 2(a) uses the nested-ball lemma to prove the second
+category assertion for nonempty complete spaces. The empty
+metric space gives the exception to the printed statement.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
