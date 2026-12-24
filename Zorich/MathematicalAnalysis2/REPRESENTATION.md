@@ -1583,3 +1583,8 @@ transformation uses a one-tuple as its argument, with the identification of PDF 
 innermost one-input space first and proceed from right to left, applying Proposition 4
 at every split. For one input the identification is the identity, so no further
 split is needed. Composition of the resulting linear isometries preserves the norm.
+
+PDF 77:4–6. Exercise 1(a) starts with the two laws of Definition 1. Bundling the
+same function as a linear map allows the finite-basis estimate of PDF 70:19–21 to
+be used with a single input. The equivalence from Proposition 1 then gives continuity.
+No dimension or completeness assumption is added to the target.

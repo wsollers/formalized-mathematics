@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2.1, §10.2.2 and §10.2.3
-(printed pp. 1–59, PDF 18:1–76:66). The next passage begins at PDF 77:1.
+The source pass covers Chapter 9, §10.1, §10.2.1, §10.2.2, §10.2.3 and §10.2.4 through Exercise 1(a)
+(printed pp. 1–60, PDF 18:1–77:6). The next passage begins at PDF 77:7.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -36,7 +36,8 @@ Unreviewed material is outside the current counts.
 | §10.2.1 Definitions and examples | 66–68 | 22 | 1 | 0 | 23 |
 | §10.2.2 The norm of a transformation | 68–72 | 29 | 1 | 4 | 34 |
 | §10.2.3 The space of continuous transformations | 73–76 | 14 | 0 | 0 | 14 |
-| Cumulative | 18–76 | 659 | 15 | 31 | 705 |
+| §10.2.4 Problems and exercises through Exercise 1(a) | 77 | 1 | 0 | 0 | 1 |
+| Cumulative | 18–77 | 660 | 15 | 31 | 706 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -559,6 +560,9 @@ implements (10.30) and the inverse by fixing the initial arguments.
 
 [IteratedTransformations](Chapter10/IteratedTransformations.lean) concludes §10.2.3 by
 applying Proposition 4 recursively to the nested spaces of continuous linear maps.
+
+[FiniteDomainContinuity](Chapter10/FiniteDomainContinuity.lean) proves Exercise 1(a)
+from the finite-dimensional norm bound and the one-input continuity criterion.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
