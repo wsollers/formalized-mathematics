@@ -681,8 +681,12 @@ its reciprocal for the two half powers of the positive index.
 The chain rule supplies a factor of n. Cancelling against the
 positive square root gives √n. Restricting the derivative on the
 line to [0,2π] justifies the endpoint calculation at zero.
-The rounded corner uses the relative derivative of Analysis I, with
-zero interior to the segment. The derivatives throughout the limit
+In the rounded corner example, `DifferentiableWithinAt` at zero
+would imply differentiability on the line because zero is interior
+to the segment. On the left half-line the absolute value agrees with
+negation and on the right with the identity. The two one-sided
+derivatives would have to agree, contradicting −1 ≠ 1.
+The derivatives throughout the limit
 theorems are expressed by `Antiderivative`, the pointwise relative
 slope predicate in Analysis I. A slope supplies the needed cluster
 condition even at an endpoint.
