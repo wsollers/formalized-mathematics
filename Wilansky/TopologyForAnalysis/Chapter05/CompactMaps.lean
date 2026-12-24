@@ -61,8 +61,9 @@ abbrev CompactInjectionIntoKCEmbeds := @problem_5_4_105_c
 variable {Z : Type*} {fine coarse : TopologicalSpace Z}
 theorem p104_l25_order (weaker : fine ≤ coarse) (compact : @CompactSpace Z fine)
     (target : @CompactSetsClosed Z coarse) : fine = coarse := by
-  have embedding := problem_5_4_105_c target (continuous_id_of_le weaker) Function.injective_id
-  exact embedding.eq_induced.trans induced_id
+  obtain ⟨⟨inducedEq⟩,_⟩ := @problem_5_4_105_c Z Z fine coarse id compact target
+    (continuous_id_of_le weaker) Function.injective_id
+  exact inducedEq.trans (@induced_id Z coarse)
 abbrev ComparableCompactAndKCAgree := @p104_l25_order
 theorem p104_l14 (weaker : fine ≤ coarse) (compact : @CompactSpace Z fine)
     (separated : @T2Space Z coarse) : fine = coarse :=
@@ -100,7 +101,7 @@ abbrev UniformPositiveLowerBound := @problem_5_4_6
 theorem problem_5_4_7 [CompactSpace X] [PreconnectedSpace X] (g : C(X,ℝ)) :
     ∃ a b : ℝ, range g = Icc a b := by
   cases isEmpty_or_nonempty X with
-  | inl empty => exact ⟨1,0,by simp⟩
+  | inl empty => exact ⟨1,0,by rw [Set.range_eq_empty_iff.mpr empty]; simp⟩
   | inr points => exact ⟨_,_,eq_Icc_of_connected_compact
       ⟨range_nonempty _,isPreconnected_range g.continuous⟩ (isCompact_range g.continuous)⟩
 abbrev CompactConnectedRealImageInterval := @problem_5_4_7
@@ -168,8 +169,10 @@ theorem problem_5_4_110_b [CountablyCompactSpace X] [T2Space Y] [FirstCountableT
 abbrev CountablyCompactInjectionEmbeds := @problem_5_4_110_b
 theorem problem_5_4_110_c (weaker : fine ≤ coarse) (compact : @CountablyCompactSpace Z fine)
     (separated : @T2Space Z coarse) (localBases : @FirstCountableTopology Z coarse) :
-    fine = coarse :=
-  (problem_5_4_110_b (continuous_id_of_le weaker) Function.injective_id).eq_induced.trans induced_id
+    fine = coarse := by
+  obtain ⟨⟨inducedEq⟩,_⟩ := @problem_5_4_110_b Z Z fine coarse id compact separated localBases
+    (continuous_id_of_le weaker) Function.injective_id
+  exact inducedEq.trans (@induced_id Z coarse)
 abbrev CountablyCompactComparableTopologies := @problem_5_4_110_c
 theorem problem_5_4_111 : (∀ x ∈ Ico (0:ℝ) 1, IsCompact (Icc 0 x)) ∧
     (1:ℝ) ∉ Ico (0:ℝ) 1 ∧ ¬ IsCompact (Ico (0:ℝ) 1) :=
