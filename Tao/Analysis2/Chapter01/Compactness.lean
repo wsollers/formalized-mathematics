@@ -1,6 +1,6 @@
 import Tao.Analysis2.Chapter01.CompleteSpaces
+import Tao.Analysis2.Chapter01.RealBoundedness
 import Tao.Analysis1.Chapter09.Compactness
-import Mathlib.Topology.MetricSpace.Bounded
 
 /-! §1.5. Sequential compactness, completeness and boundedness (PDF 33–34). -/
 
@@ -50,30 +50,6 @@ theorem compactBridge [MetricSpace X] (Y : Set X) : CompactSubset dist Y ↔ IsC
   rw [compactSubsetCriterion, isCompact_iff_isSeqCompact]
   simp_rw [convergenceBridge]
   exact ⟨fun h _ => h _, fun h _ hu => h hu⟩
-
-def definition_1_5_3 (d : X → X → ℝ) (Y : Set X) :=
-  ∀ x : X, ∃ r : ℝ, 0 < r ∧ Y ⊆ OpenBall d x r
-
-abbrev BoundedIn := @definition_1_5_3
-
-theorem boundedBridge [MetricSpace X] (Y : Set X) : BoundedIn dist Y ↔ Bornology.IsBounded Y := by
-  constructor
-  · intro h
-    rcases isEmpty_or_nonempty X with hX | hX
-    · rw [Set.eq_empty_of_isEmpty Y]
-      exact Bornology.isBounded_empty
-    obtain ⟨x⟩ := hX
-    obtain ⟨r, _, hr⟩ := h x
-    exact (Metric.isBounded_iff_subset_ball x).mpr ⟨r, hr⟩
-  · exact fun h x => h.subset_ball_lt 0 x
-
-theorem remark_1_5_4 (Y : Set ℝ) :
-    BoundedIn RealDistance Y ↔ Tao.Analysis1.Chapter09.Confined Y :=
-  (boundedBridge Y).trans (Tao.Analysis1.Chapter09.ConfinedBridge Y).symm
-
-abbrev RealBoundedAgreement := remark_1_5_4
-abbrev exercise_1_5_1 := remark_1_5_4
-abbrev VerifyRealBoundedAgreement := exercise_1_5_1
 
 theorem proposition_1_5_5 (hd : MetricLaws d) (h : CompactIn d) :
     CompleteIn d ∧ BoundedIn d univ := by
@@ -128,8 +104,9 @@ abbrev CompactSubsetClosedBounded := @corollary_1_5_6
 theorem p033_l19 (Y : Set ℝ) :
     CompactSubset RealDistance Y ↔ ClosedIn RealDistance Y ∧ BoundedIn RealDistance Y := by
   change CompactSubset dist Y ↔ ClosedIn dist Y ∧ BoundedIn RealDistance Y
-  rw [compactSubsetCriterion, closedBridge, remark_1_5_4, Tao.Analysis1.Chapter09.theorem_9_1_24]
+  rw [compactSubsetCriterion, closedBridge, remark_1_5_4]
   simp_rw [convergenceBridge]
+  exact (Tao.Analysis1.Chapter09.theorem_9_1_24 Y).symm
 
 abbrev RealHeineBorel := p033_l19
 

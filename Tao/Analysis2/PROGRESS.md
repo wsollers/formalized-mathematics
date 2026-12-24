@@ -88,7 +88,9 @@ reviewed material. All 44 exercises of Chapter 1 are included.
 The supplied integer-tail proof for real convergence at `p016_l05`
 verifies the sequence representation directly in §1.1. In §1.2,
 `p025_l40` compares real adherence and closure with the ball definitions
-by halving the radius locally. Chapter 2 includes all 51 exercises, including the optional section. Eighteen literal
+by halving the radius. Remark 1.5.4 and Exercise 1.5.1 now share a
+direct proof that a symmetric interval bound gives ball bounds at
+arbitrary centers and conversely. Chapter 2 includes all 51 exercises, including the optional section. Eighteen literal
 readings remain open. The two global claims in Corollary 2.2.3(a)
 have checked counterexamples and pointwise corrections. In §2.5 the
 empty and singleton spaces show where nonemptiness and nontriviality

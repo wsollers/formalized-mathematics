@@ -161,6 +161,12 @@ a limit in Y. The bridges `compactBridge`, `boundedBridge` and
 Boundedness keeps the requirement that each center work, with a radius
 depending on that center. Total boundedness uses a finite set of centers.
 
+For Remark 1.5.4 and Exercise 1.5.1, `HasSymmetricBound Y` means that
+Y lies in [−M, M] for some positive M. Choosing the center 0 gives
+such an interval from a bounding ball. Conversely, given an interval
+bound M and a center x, `RealBoundedAgreement` uses the radius
+M + |x| + 1. The extra unit puts even the endpoints inside the open ball.
+
 For Theorem 1.5.7 the proof takes a common subsequence for a finite list
 of coordinates. The extraction uses Analysis I, Theorem 9.1.24 on each
 bounded interval. Proposition 1.1.18 then handles the three metrics.
