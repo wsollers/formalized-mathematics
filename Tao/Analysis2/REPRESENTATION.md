@@ -1262,3 +1262,30 @@ volume means membership in its Lebesgue completion. If all initial
 pieces were measurable in this sense, rotation and translation
 would preserve their measures. Subadditivity on the new pieces
 already suffices for the contradiction.
+
+## Section 7.4. Carathéodory splitting
+
+A set is measurable when every test set splits additively across it.
+The dependent measure requires this proof. Identities involving several
+sets use the outer assignment and retain the needed hypotheses. In the
+half-space test clip zero to the selected interval and bound both parts
+by their closed boxes. The four-piece identity gives binary unions and
+intersections. For countable additivity take the supremum of finite
+partial sums. All finite subsets lie in some initial segment of a
+numbering, so this also handles a finite or empty family. General unions
+use successive differences as in Exercise 7.4.8.
+
+Rational boxes are represented by endpoint data. The Euclidean ball
+argument uses the bound by taxicab distance from Chapter 1. Combining
+these facts establishes all thirteen properties for Theorem 7.1.1.
+For uniqueness, on a box the upper bounds on a measurable subset and
+its complement force equality of their measures. Increasing boxes
+exhaust the space. This gives agreement on all shared measurable sets.
+
+For the stronger product assertion on PDF 168, bundle the splitting
+predicate and the resulting countably additive assignment locally.
+A countable cover by product boxes gives each first coordinate the
+sum of active second-box costs. On the first set this sum is at least
+the second set’s outer measure. The measurable superlevel set therefore
+contains the first set. Integrating the sum and using the box volumes
+proves the reverse inequality without assuming either set measurable.
