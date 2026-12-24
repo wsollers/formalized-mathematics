@@ -764,6 +764,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   parametrization. Only the zero set is prescribed. The principal
   complex power chooses one root and the translates run through
   every choice.
+- The proof supplied for Exercise 6.7.11 uses preparation,
+  division and the determinant of the Sylvester matrix. It
+  chooses the parameter neighborhood by intersecting a small
+  disc with the preimage of the target ball. The image equals
+  the zero locus inside that ball and has local dimension one
+  at the specified value.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**

@@ -137,7 +137,6 @@
     {"id":"exercise_6_7_8","pdf":[196,196],"lines":[39,40],"issue":"A nontrivial bounded representative cannot reach every point at parameter one half. This does not decide the unbounded existential statement. A smaller target patch is handled for regular germs only."},
     {"id":"exercise_6_7_9","pdf":[196,196],"lines":[41,44],"issue":"The converse is false even for two coordinate lines. The forward chain construction is still missing."},
     {"id":"exercise_6_7_10","pdf":[196,196],"lines":[45,48],"issue":"One needs propagation across each disc and the forward chain implication; the false converse is not required."},
-    {"id":"exercise_6_7_11","pdf":[197,197],"lines":[3,5],"issue":"Need a local proper restriction of the map and analytic equations for its image, including critical parameters."},
     {"id":"p197_l09","pdf":[197,197],"lines":[9,12],"issue":"Missing both an obstruction to injective uniformization and a precise resolution theorem; a resolution is not in general one open coordinate patch."},
     {"id":"exercise_6_8_3","pdf":[198,198],"lines":[13,16],"issue":"A sum-of-squares cusp model requires a constancy argument on arbitrary singular germs, not just discs."},
     {"id":"theorem_6_8_5","pdf":[201,201],"lines":[3,35],"issue":"Regularity at the marked point cannot be assumed for a general germ. Need extension across all its singular branches and the uniform real-analytic defining patch."},

@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 272 modules and the book aggregate is
+The build target for all 273 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 192 source records
+[issue register](coverage/issues.json) tracks the 191 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 149 | 5 | 27 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 243 | 15 | 32 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 244 | 15 | 31 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1739** | **103** | **192** |
+| **Total** | **371 of 371 exercise headings** | **1740** | **103** | **191** |
 
 ## Chapter00
 
@@ -866,7 +866,7 @@ Source pages, drafts and records were reviewed as text and images only.
 
 The 290 records cover 66 exercise headings (9, 11, 4, 7, 9, 8, 11 and 7
 by section). The 87 exercise records include subparts, alternatives,
-counterexamples and intermediate claims: 79 drafts, 8 open. The distinct
+counterexamples and intermediate claims: 80 drafts, 7 open. The distinct
 exercise labels across Chapters 1–6 match the source: 66, 122, 42, 57, 18
 and 66. This is an inventory, not a count of solved exercises.
 
@@ -1217,6 +1217,15 @@ disc. Each disc lies in the variety near the origin or meets
 it only at the origin. Local dimension one excludes an isolated
 point. All determinations of each fractional power occur in the
 product over roots of unity.
+
+Exercise 6.7.11 (p. 197, `exercise_6_7_11`) now treats the
+image at every parameter of a nonconstant analytic disc. Apply
+preparation to one nonconstant coordinate and divide the other
+coordinate equation by the prepared polynomial. Their resultant
+vanishes exactly at simultaneous solutions. Shrinking the target
+keeps the roots inside the parameter disc. A transverse slice
+meets the image only at the central value, so the hypersurface
+trichotomy gives dimension one.
 
 Open work includes the general analytic Nullstellensatz,
 singular-locus analyticity and dimension bounds, parametrization
