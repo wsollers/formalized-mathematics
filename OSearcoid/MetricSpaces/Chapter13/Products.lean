@@ -135,22 +135,24 @@ abbrev LipschitzTupleAndMatrixSpacesAndClosedPartsAreCompleteAndProper := @quest
 
 end Product
 
+private theorem doublingPreservesLipschitzClass (X : Type*) [space : MetricSpace X] :
+    LipschitzEquivalent (scaleMetric (metricDist X) (show (0:ℝ) < 2 by norm_num)).toSpace space := by
+  refine ⟨unitComparison (fun x y => ?_), ⟨2, by norm_num, fun x y => ?_⟩⟩
+  · change dist x y ≤ 2 * dist x y
+    linarith [dist_nonneg (x := x) (y := y)]
+  · exact le_refl (2 * dist x y)
+
 theorem p254_l25 :
     ∃ e : MetricSpace (Unit → ℝ),
       LipschitzEquivalent e (inferInstance : MetricSpace (Unit → ℝ)) ∧
       ∃ x y : Unit → ℝ, e.dist x y ≠ dist (x ()) (y ()) := by
-  let base := metricDist (Unit → ℝ)
-  let doubled := scaleMetric base (show (0:ℝ) < 2 by norm_num)
-  refine ⟨doubled.toSpace, ⟨unitComparison (fun x y => ?_), ⟨2, by norm_num, fun x y => ?_⟩⟩,
+  let doubled := scaleMetric (metricDist (Unit → ℝ)) (show (0:ℝ) < 2 by norm_num)
+  refine ⟨doubled.toSpace, doublingPreservesLipschitzClass (Unit → ℝ),
     fun _ => 0, fun _ => 1, ?_⟩
-  · change dist x y ≤ 2 * dist x y
-    linarith [dist_nonneg (x := x) (y := y)]
-  · change 2 * dist x y ≤ 2 * dist x y
-    exact le_rfl
   change 2 * dist (fun _ : Unit => (0:ℝ)) (fun _ => 1) ≠ dist (0:ℝ) 1
-  have lower := dist_le_pi_dist (fun _ : Unit => (0:ℝ)) (fun _ => 1) ()
-  norm_num [Real.dist_eq] at lower ⊢
-  linarith
+  have lower : dist (0:ℝ) 1 ≤ dist (fun _ : Unit => (0:ℝ)) (fun _ => 1) :=
+    dist_le_pi_dist (fun _ : Unit => (0:ℝ)) (fun _ => 1) ()
+  exact ne_of_gt (by linarith [dist_pos.mpr (zero_ne_one : (0:ℝ) ≠ 1)])
 abbrev RescalingPreservesLipschitzClassButNotExactSliceDistances := p254_l25
 
 theorem example_13_1_5 :
