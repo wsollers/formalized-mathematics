@@ -40,9 +40,10 @@ private theorem diskObstruction (g : ℂ → ℂ) (regular : Continuous g)
     · simp
     rw [Complex.sub_im, Complex.ofReal_im, sub_eq_zero]
     exact same.symm
+  have branchEquation (point : ℂ) : Complex.exp (branch point) = g point :=
+    logarithm (mem_univ point)
   have impossible : Complex.exp (branch (-z) - branch z) = -1 := by
-    rw [Complex.exp_sub, show Complex.exp (branch (-z)) = g (-z) from logarithm _ trivial,
-      show Complex.exp (branch z) = g z from logarithm _ trivial, oddBoundary z unit,
+    rw [Complex.exp_sub, branchEquation (-z), branchEquation z, oddBoundary z unit,
       neg_div, div_self (avoids z)]
   rw [realDiff] at impossible
   have negative := congrArg Complex.re impossible
