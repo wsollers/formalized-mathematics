@@ -152,6 +152,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Hyperplanes
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.BallCuts
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.BallExhaustion
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.PuncturedProducts
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.PlaneExhaustion
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Vanishing
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Flags
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Components

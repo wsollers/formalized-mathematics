@@ -609,6 +609,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   The extra coordinate records the reciprocal of a product. We change
   coordinates only where the denominator is nonzero. The graph itself
   is the zero locus of the entire function (t,z) ↦ t f(z) − 1.
+- In Exercise 4.4.19 the column complex uses `Space 1`. Evaluation
+  at the unique coordinate and the constant one-coordinate vector
+  identify this space with ℂ for the area integral and Runge's theorem.
+  The exhaustion stages need only be open and bounded. Their closures
+  lie in the next stage, even when the stages are disconnected.
 - An `AffineChart k n` has a split injection and a chosen left inverse.
   Its intrinsic dimension is k, not n−k. The adapted face has coordinate
   zero fixed to a complex constant; `Fin.succEmb` inserts the remaining

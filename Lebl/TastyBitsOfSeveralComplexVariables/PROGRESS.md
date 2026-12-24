@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 320 modules and the book aggregate is
+The build target for all 321 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 117 source records
+[issue register](coverage/issues.json) tracks the 116 source records
 that remain open.
 
 ## Source inventory
@@ -20,7 +20,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 254 | 8 | 3 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
-| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 191 | 4 | 30 |
+| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 192 | 4 | 29 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1824** | **104** | **117** |
+| **Total** | **371 of 371 exercise headings** | **1825** | **104** | **116** |
 
 ## Chapter00
 
@@ -1079,7 +1079,7 @@ line only and leaves Lewy’s nowhere-solvable equation unresolved.
 
 The 225 records account for 57 exercise headings (4, 4, 8, 23, 12 and 6
 by section), including both parts of 4.1.3, 4.2.3, 4.3.7 and 4.6.1.
-The 78 exercise records include 69 drafts, one direct reference and 8
+The 78 exercise records include 70 drafts, one direct reference and 7
 open records. They distinguish individual conclusions, restricted versions
 and counterexamples from the unqualified claims.
 
@@ -1170,6 +1170,20 @@ Theorem 4.4.5 on the full product times ℂ. Extend a closed column
 from a neighborhood of the graph using vanishing in degree q+1, then
 solve in degree q. In the coordinates t − 1/f, the tangential trace
 commutes with barred differentiation and gives the desired primitive.
+
+The supplied proof of [Exercise 4.4.19](Chapter04/PlaneExhaustion.lean)
+on p. 145 (`exercise_4_4_19`) gives first Dolbeault vanishing on
+every plane domain. The whole plane is covered by Theorem 4.4.5.
+For a proper domain intersect the disc of radius k+1 with the set
+of points at distance greater than 1/(k+1) from the complement.
+Lemma 4.4.6 solves on each such open set using data from the next.
+An outward ray joins any point beyond the disc to infinity.
+A point removed by the distance condition lies in a closed disc
+centered in the complement that misses the entire stage. Thus each
+component of the spherical complement meets the allowed poles.
+Runge's theorem (B.30) supplies rational corrections holomorphic
+on the whole domain. The geometric estimate on p. 145 then gives
+the global primitive.
 
 The supplied proof of [Exercise 4.4.20](Chapter04/PuncturedProducts.lean)
 on p. 145 (`exercise_4_4_20`) uses the Hartogs triangle coordinates
