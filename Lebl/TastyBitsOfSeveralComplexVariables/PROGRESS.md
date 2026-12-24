@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 297 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 149 source records
+[issue register](coverage/issues.json) tracks the 148 source records
 that remain open.
 
 ## Source inventory
@@ -24,11 +24,11 @@ counts each source item once, excluding helpers and aliases.
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
-| AppendixB | Results from one complex variable, PDF/printed 204–215 | 133 | 13 | 18 |
+| AppendixB | Results from one complex variable, PDF/printed 204–215 | 134 | 13 | 17 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1788** | **103** | **149** |
+| **Total** | **371 of 371 exercise headings** | **1789** | **103** | **148** |
 
 ## Chapter00
 
@@ -1548,6 +1548,18 @@ If this were possible for two distinct values, intersecting the
 resulting neighborhoods would contradict Theorem B.27. The single
 possible exception is independent of the neighborhood.
 
+[Theorem B.36](AppendixB/Products.lean) on p. 214
+(`theorem_B_36`) has a supplied proof of the Weierstrass product
+theorem. Near the boundary, replace z/a by (a−b)/(z−b), where b is
+a nearest exterior point to a. On any compact subset, all but
+finitely many of these arguments and the ordinary linear arguments
+lie in the half-disc. For the primary factors defined on p. 215,
+choose each genus to keep the errors summable after taking the
+prescribed powers. Splitting
+off a chosen factor leaves a product nonzero there. Dividing the
+products for the two disjoint sets gives the exact zero and pole
+orders, including when either set is finite or empty.
+
 [Theorem B.37](AppendixB/Products.lean) on p. 215
 (`theorem_B_37`) has a supplied proof of Weierstrass factorization.
 On any fixed compact set the ratios z/aₖ eventually lie in the
@@ -1563,8 +1575,7 @@ and apply Theorem B.16 to the resulting entire quotient.
 **Open:** Jordan separation and the interior index, boundary decomposition
 and approximation, the general boundary forms of Cauchy and Green, the
 simple-loop characterization, Runge, Mergelyan, the universal Koebe
-bound, prescribed divisors and Mittag-Leffler. The Koebe sharpness
-example is separate.
+bound and Mittag-Leffler. The Koebe sharpness example is separate.
 Five other records flag the constant-function case in B.18, ambiguous
 pole order, empty principal part, and two vanishing-weight exceptions;
 the corrections and counterexamples have their own drafts.

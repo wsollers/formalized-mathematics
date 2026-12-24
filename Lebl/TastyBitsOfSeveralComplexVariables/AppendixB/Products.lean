@@ -357,6 +357,287 @@ theorem theorem_B_37 {a : ℕ → ℂ} {m : ℕ} {f : ℂ → ℂ}
     (absoluteUniform nz escape compact).tendstoUniformlyOn_finsetRange⟩
 abbrev WeierstrassFactorization := @theorem_B_37
 
+namespace Prescribed
+open Metric
+
+variable {U S : Set ℂ} {a : ℂ}
+
+-- A point with an exterior point within unit distance is treated
+-- by inversion about its nearest exterior point. Far from the
+-- boundary the ordinary linear argument is enough.
+private structure Argument (U : Set ℂ) (a : ℂ) where
+  value : ℂ → ℂ
+  hol : AnalyticOnNhd ℂ value U
+  unit : ℂ → ℂ
+  reg : AnalyticOnNhd ℂ unit U
+  nz : ∀ z ∈ U, unit z ≠ 0
+  identity : ∀ z ∈ U, 1 - value z = (z-a) * unit z
+  control : ∀ z ∈ U, ∀ r : ℝ, 0 < r → r ≤ 1 → (∀ b ∉ U, r ≤ dist z b) →
+    1/2 < ‖value z‖ → ‖a‖ ≤ 2*‖z‖+3 ∧ ∀ b ∉ U, r/2 ≤ dist a b
+
+private lemma argument (op : IsOpen U) (mem : a ∈ U) : Nonempty (Argument U a) := by
+  by_cases near : ∃ c ∉ U, dist a c ≤ 1
+  · obtain ⟨c,out,distC⟩ := near
+    obtain ⟨b,hb,eq⟩ := op.isClosed_compl.exists_infDist_eq_dist ⟨c,out⟩ a
+    have minDist (d) (hd : d ∉ U) : dist a b ≤ dist a d :=
+      by rw [← eq]; exact infDist_le_dist_of_mem hd
+    have short := (minDist c out).trans distC
+    have nonzero (x) (hx : x ∈ U) : x-b ≠ 0 :=
+      sub_ne_zero.mpr (fun h => hb (h ▸ hx))
+    refine ⟨⟨fun z => (a-b)/(z-b),fun z hz =>
+      analyticAt_const.div (analyticAt_id.sub analyticAt_const) (nonzero z hz),
+      fun z => (z-b)⁻¹,fun z hz => (analyticAt_id.sub analyticAt_const).inv (nonzero z hz),
+      fun z hz => inv_ne_zero (nonzero z hz),?_,?_⟩⟩
+    · intro z hz
+      have := nonzero z hz
+      field_simp
+      ring
+    intro z hz r pos small away large
+    rw [norm_div,lt_div_iff₀ (norm_pos_iff.mpr (nonzero z hz)),
+      ← dist_eq_norm,← dist_eq_norm] at large
+    refine ⟨?_,fun d hd => le_trans ?_ (minDist d hd)⟩
+    · have along := dist_triangle a z 0
+      rw [dist_zero_right,dist_zero_right] at along
+      linarith [dist_triangle_right a z b,norm_nonneg z]
+    · linarith [away b hb]
+  push Not at near
+  by_cases zero : a = 0
+  · subst a
+    refine ⟨⟨fun z => 1-z,fun z _ => analyticAt_const.sub analyticAt_id,
+      fun _ => 1,fun _ _ => analyticAt_const,fun _ _ => one_ne_zero,
+      fun z _ => by ring,?_⟩⟩
+    intro z _ r _ small _ _
+    exact ⟨by rw [norm_zero]; positivity,fun b hb => by linarith [near b hb]⟩
+  refine ⟨⟨fun z => z/a,fun z _ => analyticAt_id.div analyticAt_const zero,
+    fun _ => -(a⁻¹),fun _ _ => analyticAt_const,fun _ _ => neg_ne_zero.mpr (inv_ne_zero zero),
+    fun z _ => by field_simp; ring,?_⟩⟩
+  intro z _ r _ small _ large
+  rw [norm_div,lt_div_iff₀ (norm_pos_iff.mpr zero)] at large
+  exact ⟨by linarith,fun b hb => by linarith [near b hb]⟩
+
+private lemma smallOnCompact (op : IsOpen U)
+    (isolated : ∀ z ∈ U, ∀ᶠ w in 𝓝[≠] z, w ∉ S)
+    (arg : ∀ a : S, Argument U a) {K : Set ℂ} (sub : K ⊆ U) (compact : IsCompact K) :
+    ∀ᶠ a in cofinite, ∀ z ∈ K, ‖(arg a).value z‖ ≤ 1/2 := by
+  obtain ⟨R,bound⟩ := compact.exists_bound_of_continuousOn continuous_id.continuousOn
+  obtain ⟨δ,pos,thick⟩ := compact.exists_cthickening_subset_open op sub
+  let r := min δ 1
+  have rp : 0 < r := lt_min pos one_pos
+  have away (z) (hz : z ∈ K) (b) (hb : b ∉ U) : r ≤ dist z b := by
+    by_contra! near
+    exact hb (thick (closedBall_subset_cthickening hz δ
+      (mem_closedBall.mpr (by rw [dist_comm]; exact near.le.trans (min_le_left _ _)))))
+  let C := closedBall (0 : ℂ) (2*R+3) ∩ {x | ∀ b ∉ U, r/2 ≤ dist x b}
+  have closed : IsClosed {x : ℂ | ∀ b ∉ U, r/2 ≤ dist x b} := by
+    simp only [setOf_forall]
+    exact isClosed_iInter fun b => isClosed_iInter fun _ =>
+      isClosed_le continuous_const (continuous_id.dist continuous_const)
+  have k : IsCompact C := (isCompact_closedBall _ _).inter_right closed
+  have inside : C ⊆ U := by
+    intro x hx
+    by_contra bad
+    have := hx.2 x bad
+    rw [dist_self] at this
+    linarith
+  have sparse : Sᶜ ∈ codiscreteWithin C := by
+    rw [mem_codiscreteWithin_iff_forall_mem_nhdsNE]
+    intro x hx
+    exact mem_of_superset (isolated x (inside hx)) subset_union_left
+  have finite := k.finite_sdiff_of_mem_codiscreteWithin sparse
+  have avoid : ∀ᶠ a : S in cofinite, (a : ℂ) ∉ C := by
+    apply (finite.preimage (show Set.InjOn (Subtype.val : S → ℂ) _ from
+      Subtype.val_injective.injOn)).eventually_cofinite_notMem.mono
+    exact fun a h t => h ⟨t,fun outside => outside a.property⟩
+  filter_upwards [avoid] with a free
+  intro z hz
+  by_contra! large
+  obtain ⟨size,gap⟩ := (arg a).control z (sub hz) r rp (min_le_right _ _) (away z hz) large
+  have : ‖z‖ ≤ R := bound z hz
+  exact free ⟨mem_closedBall_zero_iff.mpr (by linarith),gap⟩
+
+-- For a prescribed multiplicity, continuity of the power at 1
+-- lets us pick the genus high enough to meet any error budget.
+private lemma genus (d i : ℕ) : ∃ n : ℕ, ∀ w : ℂ, ‖w‖ ≤ 1/2 →
+    ‖PrimaryFactor n w ^ d - 1‖ ≤ (1/2 : ℝ)^i := by
+  have close : ∀ᶠ z : ℂ in 𝓝 1, ‖z^d - 1‖ ≤ (1/2 : ℝ)^i :=
+    (show Continuous (fun z : ℂ => ‖z^d - 1‖) by fun_prop).continuousAt.eventually
+      (ge_mem_nhds (by simp))
+  obtain ⟨r,pos,small⟩ := Metric.mem_nhds_iff.mp close
+  have lim : Tendsto (fun n : ℕ => 2 * (1/2 : ℝ)^n) atTop (𝓝 0) := by
+    simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0:ℝ) ≤ 1/2)
+      (by norm_num)).const_mul 2
+  obtain ⟨n,hn⟩ := (lim.eventually (gt_mem_nhds pos)).exists
+  exact ⟨n,fun w hw => small (mem_ball_iff_norm.mpr ((Factorization.estimate n hw).trans_lt hn))⟩
+
+private lemma product (op : IsOpen U) {h : S → ℂ → ℂ}
+    (reg : ∀ a, AnalyticOnNhd ℂ (h a) U) {budget : S → ℝ} (sum : Summable budget)
+    (bounds : ∀ K ⊆ U, IsCompact K → ∀ᶠ a in cofinite,
+      ∀ z ∈ K, ‖h a z - 1‖ ≤ budget a) :
+    AnalyticOnNhd ℂ (fun z => ∏' a, h a z) U ∧
+    ∀ z ∈ U, Multipliable (fun a => h a z) ∧
+      ((∀ a, h a z ≠ 0) → ∏' a, h a z ≠ 0) := by
+  have uniform (K) (sub : K ⊆ U) (c : IsCompact K) :
+      HasProdUniformlyOn h (fun z => ∏' a, h a z) K := by
+    have test := Summable.hasProdUniformlyOn_one_add
+      (f := fun i z => h i z - 1) c sum (bounds K sub c)
+      (fun i => ((reg i).continuousOn.mono sub).sub continuousOn_const)
+    simpa using! test
+  constructor
+  · have conv := hasProdLocallyUniformlyOn_of_forall_compact op uniform
+    rw [hasProdLocallyUniformlyOn_iff_tendstoLocallyUniformlyOn] at conv
+    apply DifferentiableOn.analyticOnNhd _ op
+    apply conv.differentiableOn _ op
+    filter_upwards with s
+    exact DifferentiableOn.fun_finsetProd (f := h) fun i _ => (reg i).differentiableOn
+  intro z hz
+  refine ⟨((uniform {z} (singleton_subset_iff.mpr hz) isCompact_singleton).hasProd
+    (mem_singleton z)).multipliable,fun nz => ?_⟩
+  have small : Summable (fun a => ‖h a z - 1‖) := by
+    apply sum.of_norm_bounded_eventually
+    filter_upwards [bounds {z} (singleton_subset_iff.mpr hz) isCompact_singleton] with a bound
+    rw [norm_norm]
+    exact bound z rfl
+  have good (a) : 1 + (h a z - 1) ≠ 0 := by simpa using nz a
+  simpa using! tprod_one_add_ne_zero_of_summable good small
+
+private lemma primary (op : IsOpen U) (mem : a ∈ U) (arg : Argument U a) (n d : ℕ) :
+    let F (z : ℂ) := PrimaryFactor n (arg.value z) ^ d
+    AnalyticOnNhd ℂ F U ∧ analyticOrderAt F a = d ∧ ∀ z ∈ U, z ≠ a → F z ≠ 0 := by
+  let E (w : ℂ) := exp (∑ j ∈ Finset.range n, w^(j+1) / ((j+1:ℕ):ℂ))
+  have dE : Differentiable ℂ E := by unfold E; fun_prop
+  let G (z : ℂ) := PrimaryFactor n (arg.value z)
+  have reg : AnalyticOnNhd ℂ G U := fun z hz =>
+    (analyticAt_const.sub (arg.hol z hz)).mul ((dE.analyticAt _).comp (arg.hol z hz))
+  have order : analyticOrderAt G a = (1:ℕ) := by
+    apply (reg a mem).analyticOrderAt_eq_natCast.mpr
+    refine ⟨fun z => arg.unit z * E (arg.value z),
+      (arg.reg a mem).mul ((dE.analyticAt _).comp (arg.hol a mem)),
+      mul_ne_zero (arg.nz _ mem) (exp_ne_zero _),?_⟩
+    filter_upwards [op.mem_nhds mem] with z hz
+    change (1 - arg.value z) * E (arg.value z) = _
+    rw [arg.identity z hz,mul_assoc,smul_eq_mul,pow_one]
+  refine ⟨fun z hz => (reg z hz).pow d,?_,fun z hz ne => ?_⟩
+  · change analyticOrderAt (G ^ d) a = _
+    rw [analyticOrderAt_pow (reg a mem),order]
+    simp
+  · apply pow_ne_zero
+    apply mul_ne_zero _ (exp_ne_zero _)
+    rw [arg.identity z hz]
+    exact mul_ne_zero (sub_ne_zero.mpr ne) (arg.nz z hz)
+
+-- Separate the factor at any prescribed point. Replacing it by 1
+-- leaves an analytic product which is nonzero at that point.
+private lemma build (op : IsOpen U) (sub : S ⊆ U) (count : S.Countable)
+    (isolated : ∀ z ∈ U, ∀ᶠ w in 𝓝[≠] z, w ∉ S) (d : ℂ → ℕ) :
+    ∃ f : ℂ → ℂ, AnalyticOnNhd ℂ f U ∧
+      (∀ a ∈ S, analyticOrderAt f a = d a) ∧ ∀ z ∈ U, z ∉ S → f z ≠ 0 := by
+  classical
+  haveI : Countable S := count.to_subtype
+  obtain ⟨number,injective⟩ := exists_injective_nat S
+  let budget (a : S) := (1/2 : ℝ)^(number a)
+  have sum : Summable budget := (summable_geometric_of_lt_one
+    (by norm_num : (0:ℝ) ≤ 1/2) (by norm_num)).comp_injective injective
+  let arg (a : S) := Classical.choice (argument op (sub a.property))
+  choose n close using fun a : S => genus (d a) (number a)
+  let h (a : S) (z : ℂ) := PrimaryFactor (n a) ((arg a).value z) ^ d a
+  have facts (a : S) := primary op (sub a.property) (arg a) (n a) (d a)
+  have reg (a) : AnalyticOnNhd ℂ (h a) U := (facts a).1
+  have bounds (K) (ku : K ⊆ U) (k : IsCompact K) :
+      ∀ᶠ a in cofinite, ∀ z ∈ K, ‖h a z - 1‖ ≤ budget a := by
+    filter_upwards [smallOnCompact op isolated arg ku k] with a near
+    exact fun z hz => close a _ (near z hz)
+  obtain ⟨hol,good⟩ := product op reg sum bounds
+  refine ⟨_,hol,?_,fun z hz outside => (good z hz).2 (fun a =>
+    (facts a).2.2 z hz (fun eq => outside (eq.symm ▸ a.property)))⟩
+  intro x hx
+  let b : S := ⟨x,hx⟩
+  let skip (a : S) : ℂ → ℂ := if a = b then 1 else h a
+  have skipReg (a) : AnalyticOnNhd ℂ (skip a) U := by
+    unfold skip
+    split
+    · exact analyticOnNhd_const
+    · exact reg a
+  have skipBound (K) (ku : K ⊆ U) (k : IsCompact K) :
+      ∀ᶠ a in cofinite, ∀ z ∈ K, ‖skip a z - 1‖ ≤ budget a := by
+    filter_upwards [bounds K ku k,eventually_cofinite_ne b] with a bound ne
+    rwa [show skip a = h a from if_neg ne]
+  obtain ⟨analytic,remainder⟩ := product op skipReg sum skipBound
+  let R (z : ℂ) := ∏' a, skip a z
+  have nonzero : R x ≠ 0 := by
+    apply (remainder x (sub hx)).2
+    intro a
+    by_cases ab : a = b
+    · simp [skip,ab]
+    rw [show skip a = h a from if_neg ab]
+    exact (facts a).2.2 x (sub hx) (fun eq => ab (Subtype.ext eq.symm))
+  have split : (fun z => ∏' a, h a z) =ᶠ[𝓝 x] h b * R := by
+    filter_upwards [op.mem_nhds (sub hx)] with z hz
+    have same : Function.update (fun a => h a z) b 1 = fun a => skip a z := by
+      funext a
+      by_cases ab : a = b <;> simp [skip,ab]
+    have mult : Multipliable (Function.update (fun a => h a z) b 1) := by
+      rw [same]
+      exact (remainder z hz).1
+    rw [Multipliable.tprod_eq_mul_tprod_ite' (f := fun a => h a z) b mult,Pi.mul_apply]
+    congr 1
+    apply tprod_congr
+    intro a
+    by_cases ab : a = b <;> simp [skip,ab]
+  rw [analyticOrderAt_congr split,analyticOrderAt_mul (reg b x (sub hx)) (analytic x (sub hx)),
+    (analytic x (sub hx)).analyticOrderAt_eq_zero.mpr nonzero,add_zero]
+  exact (facts b).2.1
+
+private lemma divideUnit {g h : ℂ → ℂ} (dg : AnalyticAt ℂ g a)
+    (dh : AnalyticAt ℂ h a) (nz : h a ≠ 0) :
+    analyticOrderAt (g / h) a = analyticOrderAt g a := by
+  have unit := dh.inv nz
+  rw [div_eq_mul_inv,analyticOrderAt_mul dg unit,
+    unit.analyticOrderAt_eq_zero.mpr (inv_ne_zero nz),add_zero]
+
+end Prescribed
+
+open Prescribed in
+theorem theorem_B_36 {U Z P : Set ℂ} (domain : Chapter00.p006_l08 U)
+    (zeros : Z ⊆ U) (poles : P ⊆ U) (apart : Disjoint Z P)
+    (countZ : Z.Countable) (countP : P.Countable)
+    (discZ : ∀ z ∈ U, ∀ᶠ w in 𝓝[≠] z, w ∉ Z)
+    (discP : ∀ z ∈ U, ∀ᶠ w in 𝓝[≠] z, w ∉ P)
+    (n m : ℂ → ℕ) (positiveZ : ∀ a ∈ Z, 0 < n a) (positiveP : ∀ b ∈ P, 0 < m b) :
+    ∃ f : ℂ → ℂ, SphereMeromorphic U P f ∧ (∀ z ∈ U \ P, f z = 0 ↔ z ∈ Z) ∧
+      (∀ a ∈ Z, analyticOrderAt f a = n a) ∧ (∀ b ∈ P, PoleOrder f b (m b)) := by
+  obtain ⟨g,dg,orderG,nonzeroG⟩ := build domain.1 zeros countZ discZ n
+  obtain ⟨h,dh,orderH,nonzeroH⟩ := build domain.1 poles countP discP m
+  let f := g / h
+  have regular (z) (hz : z ∈ U \ P) : AnalyticAt ℂ f z :=
+    (dg z hz.1).div (dh z hz.1) (nonzeroH z hz.1 hz.2)
+  have order (a) (ha : a ∈ Z) : analyticOrderAt f a = n a := by
+    have nz := nonzeroH a (zeros ha) (Disjoint.notMem_of_mem_left apart ha)
+    exact (divideUnit (dg a (zeros ha)) (dh a (zeros ha)) nz).trans (orderG a ha)
+  have pole (b) (hb : b ∈ P) : Pole f b ∧ PoleOrder f b (m b) := by
+    have nz := nonzeroG b (poles hb) (Disjoint.notMem_of_mem_right apart hb)
+    have ratio : AnalyticAt ℂ (h / g) b := (dh b (poles hb)).div (dg b (poles hb)) nz
+    have count := (divideUnit (dh b (poles hb)) (dg b (poles hb)) nz).trans (orderH b hb)
+    have reciprocal := p210_l27 ratio (positiveP b hb) count
+    have eq : (fun z => ((h / g) z)⁻¹) = f := by funext z; simp [f]
+    rwa [eq] at reciprocal
+  have finiteLocus : (U \ P).Nonempty := by
+    obtain ⟨z,hz⟩ := domain.2.nonempty
+    have stays : ∀ᶠ w in 𝓝[≠] z, w ∈ U := mem_nhdsWithin_of_mem_nhds (domain.1.mem_nhds hz)
+    obtain ⟨w,hw,out⟩ := (stays.and (discP z hz)).exists
+    exact ⟨w,hw,out⟩
+  have meromorphic := (p210_l39 domain.1 poles finiteLocus discP
+    (fun z hz => (regular z hz).differentiableAt.differentiableWithinAt)
+    (fun b hb => (pole b hb).1)).1
+  refine ⟨f,meromorphic,fun z hz => ⟨?_,?_⟩,order,fun b hb => (pole b hb).2⟩
+  · intro zero
+    by_contra outside
+    exact div_ne_zero (nonzeroG z hz.1 outside) (nonzeroH z hz.1 hz.2) zero
+  · intro inside
+    apply (regular z hz).analyticOrderAt_ne_zero.mp
+    rw [order z inside]
+    exact Nat.cast_ne_zero.mpr (positiveZ z inside).ne'
+abbrev WeierstrassProduct := @theorem_B_36
+
 structure PoleData where
   order : ℕ
   positive : 0 < order

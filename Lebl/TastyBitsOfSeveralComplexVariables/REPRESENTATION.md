@@ -1030,6 +1030,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   product of `1 + ‖a k‖`. Primary factors use exponents `1,…,m`,
   with an empty sum at `m = 0`; prescribed principal parts start at
   inverse power one and have a nonzero coefficient at the specified order.
+- For Theorem B.36, the zero and pole sets index two products. A
+  multiplicity function is required to be positive only on its own
+  set. Each set misses a punctured neighborhood of every point of
+  the domain. The quotient represents finite values off the pole
+  set, where the zero condition is tested. At a pole the exact
+  `PoleOrder` refers to the punctured germ.
 - In Theorem B.37, `Factorization.listsZeros` says every term of the
   given sequence is a nonzero root and the count at each nonzero
   point stabilizes at its exact analytic order. The origin has a
