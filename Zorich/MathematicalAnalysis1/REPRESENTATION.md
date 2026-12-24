@@ -404,6 +404,12 @@ both `v` and `-v`, so no deleted one-sided neighborhood has constant sign.
 **Inequalities and graphs.** The downward chord convention uses `ConvexOn`;
 the strict version needs positive weights and distinct abscissae. Weak
 opposite convexities alone do not imply that a graph crosses its tangent.
+In `p267_l04_corrected` (printed p. 246, PDF 267:4–6) continuity
+restores the center on each side while the derivative comparison
+still uses only the open interval. The endpoint secant bounds
+give opposite closed half-planes. Under strict convexity and
+concavity the secant inequalities are strict, so crossing follows
+without assuming continuity of the derivative at the center.
 The tests after Definition 3 (`p267_l07`, printed p. 246, PDF 267:7–15)
 use weak signs for that same weak definition. Necessity needs the second
 derivative only at the join. Sufficiency assumes twice differentiability

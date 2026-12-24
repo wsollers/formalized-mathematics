@@ -153,12 +153,99 @@ def definition_5_4_3 (f : ℝ → ℝ) (x : ℝ) :=
     ((ConvexOn ℝ (Ioo a x) f ∧ ConcaveOn ℝ (Ioo x b) f) ∨
      (ConcaveOn ℝ (Ioo a x) f ∧ ConvexOn ℝ (Ioo x b) f))
 
--- 267:4-6 open claim p267_l04 | Weak convexity in Definition 3 includes lines, which cannot cross their own tangents. Strictness is needed for literal crossing.
+-- 267:4-6 open claim p267_l04 | Definition 3 includes lines, which stay on their own tangents.
 -- 267:4-6 counterexample LinearInflection | Every constant function satisfies the weak test but stays on its tangent.
 theorem p267_l04_obstruction : definition_5_4_3 (fun _ => 0) 0 ∧
     ∀ x : ℝ, (0:ℝ) = 0 + deriv (fun _ : ℝ => (0:ℝ)) 0 * (x-0) :=
   ⟨⟨-1,1,by norm_num,by fun_prop,.inl ⟨convexOn_const _ (convex_Ioo _ _),
     concaveOn_const _ (convex_Ioo _ _)⟩⟩,by simp⟩
+
+-- The tangent comparison of Proposition 6 is needed at an endpoint.
+-- Put that point back in the interval. Continuity there suffices since
+-- the derivative test for convexity only uses the interior.
+private lemma endpointSupport {S : Set ℝ} (interval : Convex ℝ S)
+    (smooth : ∀ t ∈ S, DifferentiableAt ℝ f t) (atEnd : x ∈ S) :
+    (ConvexOn ℝ (interior S) f →
+      ∀ t ∈ S, x ≠ t → f x + deriv f x * (t-x) ≤ f t) ∧
+    (StrictConvexOn ℝ (interior S) f →
+      ∀ t ∈ S, x ≠ t → f x + deriv f x * (t-x) < f t) := by
+  have continuous : ContinuousOn f S :=
+    fun t ht => (smooth t ht).continuousAt.continuousWithinAt
+  have inside (t) (ht : t ∈ interior S) := smooth t (interior_subset ht)
+  constructor
+  · intro curvature t ht different
+    have support := MonotoneOn.convexOn_of_deriv interval continuous
+      (fun y hy => (inside y hy).differentiableWithinAt) (curvature.monotoneOn_deriv inside)
+    rcases different.lt_or_gt with before | after
+    · have slopeBound := support.deriv_le_slope atEnd ht before (smooth x atEnd)
+      rw [slope_def_field,le_div_iff₀ (sub_pos.mpr before)] at slopeBound
+      linarith
+    have slopeBound := support.slope_le_deriv ht atEnd after (smooth x atEnd)
+    rw [slope_def_field,div_le_iff₀ (sub_pos.mpr after)] at slopeBound
+    linarith
+  intro curvature t ht different
+  have support := StrictMonoOn.strictConvexOn_of_deriv interval continuous
+    (curvature.strictMonoOn_deriv inside)
+  rcases different.lt_or_gt with before | after
+  · have slopeBound := support.deriv_lt_slope atEnd ht before (smooth x atEnd)
+    rw [slope_def_field,lt_div_iff₀ (sub_pos.mpr before)] at slopeBound
+    linarith
+  have slopeBound := support.slope_lt_deriv ht atEnd after (smooth x atEnd)
+  rw [slope_def_field,div_lt_iff₀ (sub_pos.mpr after)] at slopeBound
+  linarith
+
+-- 267:4-6 correction InflectionTangentSides | Weak convexity puts
+-- the two branches in opposite closed half-planes. Strict convexity
+-- and strict concavity place them in opposite open half-planes.
+theorem p267_l04_corrected (center : x ∈ Ioo a b)
+    (smooth : DifferentiableOn ℝ f (Ioo a b)) :
+    let tangent := fun t => f x + deriv f x * (t-x)
+    (ConvexOn ℝ (Ioo a x) f → ConcaveOn ℝ (Ioo x b) f →
+      (∀ t ∈ Ioo a x, tangent t ≤ f t) ∧ (∀ t ∈ Ioo x b, f t ≤ tangent t)) ∧
+    (ConcaveOn ℝ (Ioo a x) f → ConvexOn ℝ (Ioo x b) f →
+      (∀ t ∈ Ioo a x, f t ≤ tangent t) ∧ (∀ t ∈ Ioo x b, tangent t ≤ f t)) ∧
+    (StrictConvexOn ℝ (Ioo a x) f → StrictConcaveOn ℝ (Ioo x b) f →
+      (∀ t ∈ Ioo a x, tangent t < f t) ∧ (∀ t ∈ Ioo x b, f t < tangent t)) ∧
+    (StrictConcaveOn ℝ (Ioo a x) f → StrictConvexOn ℝ (Ioo x b) f →
+      (∀ t ∈ Ioo a x, f t < tangent t) ∧ (∀ t ∈ Ioo x b, tangent t < f t)) := by
+  have left (t) (ht : t ∈ Ioc a x) := smooth.differentiableAt
+    (isOpen_Ioo.mem_nhds ⟨ht.1,ht.2.trans_lt center.2⟩)
+  have right (t) (ht : t ∈ Ico x b) := smooth.differentiableAt
+    (isOpen_Ioo.mem_nhds ⟨center.1.trans_le ht.1,ht.2⟩)
+  have lowerLeft := endpointSupport (convex_Ioc a x) left (right_mem_Ioc.mpr center.1)
+  have lowerRight := endpointSupport (convex_Ico x b) right (left_mem_Ico.mpr center.2)
+  have upperLeft := endpointSupport (convex_Ioc a x) (fun t ht => (left t ht).neg)
+    (right_mem_Ioc.mpr center.1)
+  have upperRight := endpointSupport (convex_Ico x b) (fun t ht => (right t ht).neg)
+    (left_mem_Ico.mpr center.2)
+  rw [interior_Ioc] at lowerLeft upperLeft
+  rw [interior_Ico] at lowerRight upperRight
+  dsimp only
+  refine ⟨?_,?_,?_,?_⟩
+  · intro up down
+    refine ⟨fun t ht => lowerLeft.1 up t (Ioo_subset_Ioc_self ht) ht.2.ne',?_⟩
+    intro t ht
+    have bound := upperRight.1 down.neg t (Ioo_subset_Ico_self ht) ht.1.ne
+    simp only [Pi.neg_apply,deriv.neg] at bound
+    linarith
+  · intro down up
+    refine ⟨?_,fun t ht => lowerRight.1 up t (Ioo_subset_Ico_self ht) ht.1.ne⟩
+    intro t ht
+    have bound := upperLeft.1 down.neg t (Ioo_subset_Ioc_self ht) ht.2.ne'
+    simp only [Pi.neg_apply,deriv.neg] at bound
+    linarith
+  · intro up down
+    refine ⟨fun t ht => lowerLeft.2 up t (Ioo_subset_Ioc_self ht) ht.2.ne',?_⟩
+    intro t ht
+    have bound := upperRight.2 down.neg t (Ioo_subset_Ico_self ht) ht.1.ne
+    simp only [Pi.neg_apply,deriv.neg] at bound
+    linarith
+  intro down up
+  refine ⟨?_,fun t ht => lowerRight.2 up t (Ioo_subset_Ico_self ht) ht.1.ne⟩
+  intro t ht
+  have bound := upperLeft.2 down.neg t (Ioo_subset_Ioc_self ht) ht.2.ne'
+  simp only [Pi.neg_apply,deriv.neg] at bound
+  linarith
 
 -- 267:7-15 claim InflectionDerivativeTests | Necessary and sufficient tests, not a biconditional.
 theorem p267_l07 (f : ℝ → ℝ) (c : ℝ) :
@@ -552,6 +639,7 @@ abbrev StrictExpSupport := @example_5_4_13
 abbrev StrictLogSupport := @example_5_4_14
 abbrev InflectionAt := @definition_5_4_3
 abbrev LinearInflection := @p267_l04_obstruction
+abbrev InflectionTangentSides := @p267_l04_corrected
 abbrev InflectionDerivativeTests := @p267_l07
 abbrev SineInflectionJets := @example_5_4_15
 abbrev SineInflections := @p267_l18
