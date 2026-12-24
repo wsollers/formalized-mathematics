@@ -13,7 +13,6 @@
     {"id":"p075_l16","pdf":[75,75],"lines":[16,23],"issue":"No explicit local obstruction to convexifying all nearby points."},
     {"id":"p075_l24","pdf":[75,75],"lines":[24,33],"issue":"The local extension direction and the converse global holomorphic separation are unresolved."},
     {"id":"exercise_2_3_24","pdf":[78,78],"lines":[14,16],"issue":"The bounded planar unit disc has zero complex tangent spaces (exercise_2_3_24_counterexample). The empty set is bounded with vacuously Levi-flat frontier in every dimension. The corrected nonempty higher-dimensional result follows from the indicated farthest-point argument in exercise_2_3_24_higher."},
-    {"id":"p080_l52","pdf":[80,80],"lines":[52,53],"issue":"A real spherical Poisson formula and its boundary limit remain outside the planar argument."},
     {"id":"exercise_2_5_3","pdf":[91,91],"lines":[24,25],"issue":"The dimension restriction is missing: the punctured complex plane satisfies the hull condition. Separate records give the counterexample and the result in dimension at least two."},
     {"id":"exercise_2_5_11","pdf":[94,94],"lines":[13,19],"issue":"The zero function leaves no domain; the constant one would assert the result for every original domain. Nontriviality and a Hartogs hypothesis on the original domain are needed."},
     {"id":"p094_l39","pdf":[94,94],"lines":[37,43],"issue":"Increasing unions preserve Hartogs pseudoconvexity in the draft, but recovering holomorphic convexity on the union still requires the reverse Levi problem."},

@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 299 modules and the book aggregate is
+The build target for all 300 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 145 source records
+[issue register](coverage/issues.json) tracks the 144 source records
 that remain open.
 
 ## Source inventory
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 254 | 8 | 3 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 343 | 18 | 17 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 344 | 18 | 16 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 155 | 5 | 22 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 182 | 3 | 39 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1793** | **103** | **145** |
+| **Total** | **371 of 371 exercise headings** | **1794** | **103** | **144** |
 
 ## Chapter00
 
@@ -530,6 +530,17 @@ The supplied proof of [Exercise 2.4.6](Chapter02/DiscTests.lean) (p. 80,
 The angular integral uses the normalized radius. Composing a holomorphic
 representative with the affine coordinate change preserves harmonicity
 of its real part.
+
+The [higher-dimensional Poisson kernel](Chapter02/SphericalPoisson.lean)
+on p. 80 (`p080_l52`) has a supplied proof following the plan of
+Exercises 2.4.4–6. Two differentiations under the integral reduce
+harmonicity to the vanishing Hessian trace of the kernel. The
+integral against constant data is radial by orthogonal invariance.
+The maximum principle on smaller balls then gives total mass one.
+Near a boundary point, continuity controls the variation of the
+data. Away from that point the denominator stays bounded below
+and the numerator tends to zero. Translation and dilation give the
+formula on any ball of positive radius.
 
 The supplied converse for [Proposition 2.4.3(i)](Chapter02/DiscTests.lean)
 (p. 81, `proposition_2_4_3_i`) uses the harmonic replacement suggested

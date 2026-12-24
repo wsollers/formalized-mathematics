@@ -57,6 +57,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Cayley
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Comparison
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Local
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.DiscTests
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.SphericalPoisson
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Lines
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Maximum
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Hulls

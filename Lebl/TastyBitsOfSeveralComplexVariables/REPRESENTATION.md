@@ -269,6 +269,13 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   against continuous data harmonic in its interior. `Plurisubharmonic`
   uses the full preimage of the set on each parametrized complex line.
   The log modulus at zero is `⊥`, not the totalized real logarithm.
+- In the spherical Poisson formula on p. 80, `Spherical.surface` is
+  the surface measure of the unit sphere divided by its total area.
+  In real dimension d the density at u and boundary point y is
+  (1−‖u‖²)/‖u−y‖ᵈ. For the ball of center a and radius r, use
+  u = (x−a)/r and evaluate the boundary data at a + ry. The formula
+  gives the interior values and the continuous extension agrees with
+  the given data on the entire boundary.
 - In Proposition 2.4.3(ii), `circleSubmean` uses any continuous boundary
   majorant b. Such a majorant exists by upper semicontinuity and
   compactness. Subtracting the integral of the nonnegative deficit b − f
