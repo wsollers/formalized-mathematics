@@ -8,12 +8,13 @@ namespace Wilansky.TopologyForAnalysis.Chapter07
 open Set Filter Topology Function
 
 theorem problem_7_1_111_a : ∃ f : Ici (0 : ℝ) → Ici (0 : ℝ), Isometry f ∧ ¬ Surjective f := by
-  let shift := fun x : Ici (0 : ℝ) => (⟨x.val + 1, by linarith [x.property]⟩ : Ici (0 : ℝ))
+  let shift := fun x : Ici (0 : ℝ) =>
+    (⟨x.val + 1, mem_Ici.mpr (add_nonneg (mem_Ici.mp x.property) zero_le_one)⟩ : Ici (0 : ℝ))
   refine ⟨shift, isometry_iff_dist_eq.2 (fun x y => ?_), fun onto => ?_⟩
   · simp [shift, Subtype.dist_eq, Real.dist_eq]
-  obtain ⟨x, same⟩ := onto ⟨0, le_rfl⟩
+  obtain ⟨x, same⟩ := onto ⟨0, mem_Ici.mpr le_rfl⟩
   have impossible : x.val + 1 = 0 := congrArg Subtype.val same
-  linarith [x.property]
+  linarith [mem_Ici.mp x.property]
 abbrev RayIsometricToProperPart := problem_7_1_111_a
 
 theorem problem_7_1_111_b {M : Type*} [MetricSpace M] [CompactSpace M]
@@ -70,6 +71,7 @@ theorem problem_7_1_113 : ∃ S : Set ℂ, Bornology.IsBounded S ∧
     rw [dist_eq_norm, ← mul_sub, norm_mul, unit, one_mul, dist_eq_norm]
   obtain ⟨point, same⟩ := onto ⟨1, 0, pow_zero _⟩
   obtain ⟨n, power⟩ := point.property
+  change rotation ^ n = point.val at power
   have returns : rotation ^ (n+1) = 1 := by
     rw [pow_succ', power]; exact congrArg Subtype.val same
   unfold rotation at returns
@@ -90,15 +92,14 @@ theorem problem_7_1_120 {M : Type*} [MetricSpace M] [CompactSpace M]
     (onto : ∀ n, Surjective (maps n)) (uniform : TendstoUniformly maps limit atTop) :
     Surjective limit := by
   intro target
-  choose source matches using fun n => onto n target
+  choose source hitsTarget using fun n => onto n target
   obtain ⟨point, indices, increasing, converges⟩ := CompactSpace.tendsto_subseq source
-  have continuous := uniform.continuous (.of_forall regular)
+  have continuous := uniform.continuous (Eventually.of_forall regular).frequently
   have selected : TendstoUniformly (maps ∘ indices) limit atTop :=
     fun _ near => increasing.tendsto_atTop.eventually (uniform _ near)
   have imageLimit := selected.tendsto_comp continuous.continuousAt converges
   refine ⟨point, tendsto_nhds_unique imageLimit ?_⟩
-  simpa [Function.comp_def, matches] using
-    (tendsto_const_nhds (x := target) (f := (atTop : Filter ℕ)))
+  exact tendsto_const_nhds.congr' (.of_forall fun n => (hitsTarget (indices n)).symm)
 abbrev ContinuousSurjectionLimitOnto := @problem_7_1_120
 
 theorem problem_7_1_118 {M : Type*} [MetricSpace M] [CompactSpace M]
@@ -126,7 +127,7 @@ theorem problem_7_1_119 : ∃ (maps : ℕ → layers ≃ₜ layers) (limit : lay
       ¬ CompactSpace layers := by
   obtain ⟨terms, rational, converges⟩ := mem_closure_iff_seq_limit.1
     (show Real.sqrt 2 ∈ closure (range ((↑) : ℚ → ℝ)) from Rat.denseRange_cast _)
-  choose q matches using rational
+  choose q rationalTerm using rational
   let limit : layers → layers := fun x => ⟨x.val + Real.sqrt 2, by
     obtain ⟨r, n, same⟩ := x.property
     exact ⟨r, n+1, by rw [same]; push_cast; ring⟩⟩
@@ -136,7 +137,7 @@ theorem problem_7_1_119 : ∃ (maps : ℕ → layers ≃ₜ layers) (limit : lay
     intro ε positive
     filter_upwards [Metric.tendsto_nhds.1 converges ε positive] with n close x
     change dist (x.val + Real.sqrt 2) (x.val + (q n : ℝ)) < ε
-    rw [dist_add_left, matches, dist_comm]
+    rw [dist_add_left, rationalTerm, dist_comm]
     exact close
   have misses : ¬ Surjective limit := by
     intro onto
