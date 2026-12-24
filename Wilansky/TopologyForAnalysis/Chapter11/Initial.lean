@@ -14,7 +14,7 @@ abbrev SupUniformity := @p240_l14 -- 240:3-15
 theorem p240_l15 (family : ι → UniformSpace X) (U : SetRel X X) :
     U ∈ 𝓤[SupUniformity family] ↔
       ∃ I : Set ι, I.Finite ∧ ∃ V : I → SetRel X X,
-        (∀ i, V i ∈ 𝓤[family i]) ∧ U = ⋂ i, V i := by
+        (∀ i : I, V i ∈ 𝓤[family i.val]) ∧ U = ⋂ i, V i := by
   rw [SupUniformity,p240_l14,iInf_uniformity,Filter.mem_iInf]
 abbrev ExactFiniteIntersectionDescription := @p240_l15 -- 240:5-15 Filter.mem_iInf
 
@@ -30,11 +30,14 @@ abbrev CauchyBaseInSup := @theorem_11_4_2_a -- 240:31-47 cauchy_iInf_uniformSpac
 theorem theorem_11_4_2_b (family : ι → UniformSpace X)
     {A : Type*} [Preorder A] [Nonempty A] [IsDirectedOrder A] (net : A → X) :
     @p237_l35 X (SupUniformity family) A _ net ↔ ∀ i, @p237_l35 X (family i) A _ net := by
-  simp only [problem_11_3_14,SupUniformity,p240_l14,cauchy_iInf_uniformSpace']
+  simp only [problem_11_3_14]
+  exact cauchy_iInf_uniformSpace' (u := family) (l := map net atTop)
 abbrev CauchyNetInSup := @theorem_11_4_2_b -- 240:37-39 cauchy_iInf_uniformSpace'
 
 abbrev p240_l51 [u : UniformSpace Y] (f : X → Y) := u.comap f
 abbrev WeakUniformity := @p240_l51 -- 240:48-59 =UniformSpace.comap
+private theorem weakUniformity_id [u : UniformSpace X] : WeakUniformity (id : X → X) = u :=
+  congrFun uniformSpace_comap_id u
 theorem p240_l54 [UniformSpace Y] (f : X → Y) :
     𝓤[WeakUniformity f].HasBasis (fun V : SetRel Y Y => V ∈ 𝓤 Y ∧ V.IsSymm)
       (fun V => Prod.map f f ⁻¹' V) :=
@@ -88,8 +91,9 @@ abbrev UniformIntoSup := @theorem_11_4_7_i -- 243:27-30 =uniformContinuous_iInf_
 theorem theorem_11_4_7_ii (tests : ∀ i, Y → Z i) (f : X → Y) :
     UniformContinuous[u,WeakUniformFamily tests] f ↔ ∀ i, UniformContinuous (tests i ∘ f) := by
   rw [WeakUniformFamily,p241_l14,uniformContinuous_iInf_rng]
-  exact forall_congr' fun i => ⟨fun uniform => (p240_l60 (tests i)).comp uniform,
-    uniformContinuous_comap'⟩
+  refine forall_congr' fun i => ?_
+  letI : UniformSpace Y := WeakUniformity (tests i)
+  exact ⟨fun uniform => (p240_l60 (tests i)).comp uniform,uniformContinuous_comap'⟩
 abbrev UniformIntoWeakFamily := @theorem_11_4_7_ii -- 243:31-33 uniformContinuous_comap'
 theorem theorem_11_4_7_iii (f : X → ∀ i, Z i) :
     UniformContinuous f ↔ ∀ i, UniformContinuous (fun x => f x i) := uniformContinuous_pi
@@ -139,7 +143,8 @@ private theorem completeViaGraph [CompleteSpace X] [CompleteSpace Y] {A : Type*}
 theorem problem_11_4_12_a [CompleteSpace X] [CompleteSpace Y] (f : X → Y)
     (closed : IsClosed (range fun x => (x,f x))) : @CompleteSpace X (u ⊓ WeakUniformity f) := by
   have graph := completeViaGraph id f closed
-  simpa only [WeakUniformity,p240_l51,uniformSpace_comap_id,id_eq] using graph
+  rw [weakUniformity_id] at graph
+  exact graph
 abbrev ClosedGraphUniformCompleteness := @problem_11_4_12_a -- 245:35-36 completeSpace_iff_isComplete_range
 theorem problem_11_4_101 [CompleteSpace X] [CompleteSpace Y] {S : Set X} (f : S → Y)
     (closed : IsClosed (range fun s : S => (s.val,f s))) :
@@ -152,7 +157,7 @@ theorem problem_11_4_13 :
     ∃ u : UniformSpace ℝ, EquivalentUniformities (WeakUniformity (id : ℝ → ℝ)) u ∧
       WeakUniformity (id : ℝ → ℝ) < u := by
   refine ⟨CompressedDistance.toUniformSpace,?_⟩
-  simp only [WeakUniformity,p240_l51,uniformSpace_comap_id,id_eq]
+  rw [weakUniformity_id]
   exact ⟨example_11_1_2_topology.symm,example_11_1_2_strict⟩
 abbrev InitialNeedNotBeCoarsestCompatible := problem_11_4_13 -- 245:37-38
 theorem problem_11_4_112 (S : Set ℝ) : RealUniformity S ≤ (inferInstance : UniformSpace S) :=
