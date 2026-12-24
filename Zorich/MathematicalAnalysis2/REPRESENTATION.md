@@ -581,3 +581,23 @@ indices as in Volume I. For a Cauchy sequence the approximants
 are Cauchy too. Their preimages give a single Cauchy sequence
 whose class is the limit. The construction also covers the empty
 space and stays in the universe of the original space.
+
+In Remark 1 the printed Definition 5′ has the same omission
+as Definition 5. With completeness explicit, the closure of
+the source inside any complete space gives a second completion.
+Proposition 1 supplies an isometry from the given completion
+onto that closure and fixes the embedded points. In Remark 2
+the same comparison identifies rational Cauchy classes with
+the already constructed real line. The historical attribution
+to Cantor supplies context.
+
+In Remark 3 both spaces are classes modulo equality almost
+everywhere on [a,b] with a < b as in Example 6. Use the
+Riemann integral comparison from Volume I to send each
+representative to its Lebesgue class. Equality almost everywhere
+ensures that the map descends to the quotient. Integrating
+the pointwise distance gives the isometry. Its image contains
+every bounded continuous function on the line restricted to
+the interval. The standard density of these functions in L¹
+for the restricted finite measure and completeness of L¹
+are the supporting Lebesgue theory for this forward reference.
