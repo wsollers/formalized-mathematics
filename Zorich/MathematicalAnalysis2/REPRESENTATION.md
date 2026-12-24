@@ -1395,3 +1395,10 @@ integral 1/(n+1) and value one at the right endpoint, so the
 ratios in (10.26) grow without bound. The induced norm is used
 locally in this computation. PDF 70:42–44 specifies the maximum
 norm on C([a,b],ℝ) by default in subsequent passages.
+
+PDF 71:3–13 uses the maximum norm and the same interval
+integrand as Example 3. The absolute value of the integral is
+bounded first by the integral of the absolute value, then by
+that of one. The proof gives this estimate on every initial
+segment. At b the bound is b − a and the constant function
+one realizes equality. This includes the case a = b.

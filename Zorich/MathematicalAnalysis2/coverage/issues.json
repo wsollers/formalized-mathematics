@@ -132,6 +132,7 @@
     {"id":"p069_l15","pdf":[69,69],"printed":["52","52"],"lines":[15,24],"reason":"Notation for vector norms and transformation norms, recorded in the representation notes."},
     {"id":"p070_l01","pdf":[70,70],"printed":["53","53"],"lines":[1,2],"reason":"Running head."},
     {"id":"p070_l24","pdf":[70,70],"printed":["53","53"],"lines":[24,25],"reason":"Transition to the norm computations for Examples 1–8."},
-    {"id":"p070_l42","pdf":[70,70],"printed":["53","53"],"lines":[42,44],"reason":"Convention on the default norm of continuous functions on a closed interval, recorded in the representation notes."}
+    {"id":"p070_l42","pdf":[70,70],"printed":["53","53"],"lines":[42,44],"reason":"Convention on the default norm of continuous functions on a closed interval, recorded in the representation notes."},
+    {"id":"p071_l01","pdf":[71,71],"printed":["54","54"],"lines":[1,2],"reason":"Running head."}
   ]
 }
