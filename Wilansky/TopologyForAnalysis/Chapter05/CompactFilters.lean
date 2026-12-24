@@ -146,8 +146,8 @@ theorem problem_5_4_204 : @Pseudofinite ℕ DensityTopology := by
   intro n
   refine div_le_div_of_nonneg_right (Nat.cast_le.mpr (Finset.card_le_card ?_)) (by positivity)
   intro k member
-  obtain ⟨bounds,hit,_⟩ := Finset.mem_filter.mp member
-  exact Finset.mem_filter.mpr ⟨bounds,hit⟩
+  simp only [counted, Finset.mem_filter] at member ⊢
+  exact ⟨member.1, member.2.1⟩
 abbrev DensityTopologyPseudofinite := problem_5_4_204
 
 end Wilansky.TopologyForAnalysis.Chapter05
