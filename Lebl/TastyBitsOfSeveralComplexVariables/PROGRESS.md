@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 284 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 172 source records
+[issue register](coverage/issues.json) tracks the 171 source records
 that remain open.
 
 ## Source inventory
@@ -24,11 +24,11 @@ counts each source item once, excluding helpers and aliases.
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 253 | 15 | 24 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
-| AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
+| AppendixB | Results from one complex variable, PDF/printed 204–215 | 129 | 13 | 22 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1761** | **103** | **172** |
+| **Total** | **371 of 371 exercise headings** | **1762** | **103** | **171** |
 
 ## Chapter00
 
@@ -1373,10 +1373,16 @@ Chapter 6 uses `circle_moment` for the constant weight on page 170,
 for the inner-circle correction on page 171 and for the power weights
 in the preparation argument.
 
+[Theorem B.33](AppendixB/Reflection.lean) on p. 214 solves the
+disc Dirichlet problem centered at a real point. Boundary uniqueness
+gives odd symmetry and hence zero values on the diameter. Comparing
+on the upper half-disc gives the original function there. Reflection
+then identifies the solution on the lower half-disc as well.
+
 **Open:** Jordan separation and the interior index, boundary decomposition
 and approximation, the general boundary forms of Cauchy and Green, the
-simple-loop characterization, Picard, Runge, Mergelyan, odd harmonic
-reflection, the universal Koebe bound, prescribed divisors, Weierstrass
+simple-loop characterization, Picard, Runge, Mergelyan, the universal
+Koebe bound, prescribed divisors, Weierstrass
 factorization and Mittag-Leffler. The Koebe sharpness example is separate.
 Five other records flag the constant-function case in B.18, ambiguous
 pole order, empty principal part, and two vanishing-weight exceptions;
