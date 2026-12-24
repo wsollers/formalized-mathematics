@@ -12,7 +12,9 @@ theorem problem_12_1_5_discrete (G : Type*) [Group G] :
     @IsTopologicalGroup G ⊥ _ ∧ BiInvariant (discreteDistance (X := G)) ∧
       DistanceTopology (discreteDistance (X := G)) = ⊥ := by
   classical
-  refine ⟨by letI : TopologicalSpace G := ⊥; infer_instance,⟨?_,?_⟩,discreteTopologyFormula G⟩
+  letI : TopologicalSpace G := ⊥
+  haveI : DiscreteTopology G := ⟨rfl⟩
+  refine ⟨inferInstance,⟨?_,?_⟩,discreteTopologyFormula G⟩
   all_goals intro a x y; simp [discreteDistance]
 abbrev DiscreteGroupByUnitDistance := problem_12_1_5_discrete -- 267:51-55
 theorem problem_12_1_5_indiscrete (G : Type*) [Group G] :
@@ -50,7 +52,7 @@ theorem problem_12_1_22 : ∃ A B : Set ℝ, IsClosed A ∧ IsClosed B ∧
   have closedB : IsClosed B := by
     have closed : IsClosed (range fun n : ℕ => (n : ℝ)) :=
       Nat.isClosedEmbedding_coe_real.isClosed_range
-    simpa [B,← range_comp,Function.comp_def] using isClosedMap_neg _ closed
+    simpa only [B,← range_comp,Function.comp_def] using isClosedMap_neg ℝ _ closed
   have limit : Tendsto offset atTop (𝓝 0) := by
     simpa [offset] using
       (tendsto_const_nhds (x := (1 : ℝ))).div_atTop
