@@ -1,5 +1,6 @@
 import Tao.Analysis2.Chapter03.CosineNondifferentiability
-import Tao.Analysis2.Chapter03.DerivativeSeries
+import Tao.Analysis2.Chapter03.DerivativeComparison
+import Tao.Analysis2.Chapter03.TermwiseDifferentiation
 
 /-! Exercise 4.7.10(d). Failure of the derivative series hypothesis (PDF 106). -/
 
@@ -7,8 +8,7 @@ namespace Tao.Analysis2.Chapter03
 
 noncomputable section
 
-open Chapter01 Chapter02 Filter Set Topology Tao.Analysis1.Chapter10 Tao.Analysis1.Chapter11
-  Tao.Analysis1.Chapter07
+open Chapter01 Set
 
 def cosineSlope (n : ℕ) (x : ℝ) :=
   (1/4 : ℝ)^n * (-Real.sin (32^n * Real.pi * x) * (32^n * Real.pi))
@@ -19,22 +19,22 @@ theorem cosineTermSlope (n : ℕ) (x : ℝ) : HasDerivAt (cosineTerm n) (cosineS
   exact h.cos.const_mul _
 
 theorem exercise_4_7_10_d {a b : ℝ} (hab : a < b) :
-    ¬ Absolute (normTerms (fun n (x : ↥(Icc a b)) => cosineSlope n x)) := by
+    ¬ AbsolutelyConvergentNumericalSeries
+      (normTerms (fun n (x : ↥(Icc a b)) => cosineSlope n x)) := by
   intro hs
   obtain ⟨x,hx,hy⟩ := exists_between hab
   have hm : x ∈ Icc a b := ⟨hx.le,hy.le⟩
-  have hd (n : ℕ) (_ : 0 < n) : Antiderivative (Icc a b) (cosineSlope n) (cosineTerm n) :=
-    fun y h => definition_10_1_1_iff.mpr
-      ⟨h,closedCluster hab h,(cosineTermSlope n y).hasDerivWithinAt⟩
+  have hd (n : ℕ) (_ : 0 < n) : IntervalPrimitive a b (cosineSlope n) (cosineTerm n) :=
+    fun y h => ⟨segmentAccumulation hab h, (cosineTermSlope n y).hasDerivWithinAt⟩
   have hc (n : ℕ) (_ : 0 < n) : ContinuousOn (cosineSlope n) (Icc a b) := by
     unfold cosineSlope
     fun_prop
   have hp := p065_l59 exercise_4_7_10_a.1
-  obtain ⟨f,g,hf,_,hg⟩ := derivativeSeriesOnSet hd hc hs hm ⟨_,remark_3_5_3.mp hp x⟩
+  obtain ⟨f,g,hf,_,hg⟩ := corollary_3_7_3 hd hc hs hm ⟨_,remark_3_5_3.mp hp x⟩
   have he : EqOn f WeierstrassFunction (Icc a b) := fun y h =>
     proposition_1_1_20 example_1_1_4 (p065_l59 hf ⟨y,h⟩) (hp y)
   apply exercise_4_7_10_c x
-  exact (((withinD (hg x hm)).congr_of_mem (fun _ h => (he h).symm) hm).hasDerivAt
+  exact (((hg x hm).2.congr_of_mem (fun _ h => (he h).symm) hm).hasDerivAt
     (Icc_mem_nhds hx hy)).differentiableAt
 
 abbrev DerivativeNormSeriesDivergesOnEverySegment := @exercise_4_7_10_d

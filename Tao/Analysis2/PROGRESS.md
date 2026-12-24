@@ -208,7 +208,9 @@ integer part of 32ᵐx directly. Exercise 4.7.10(c)
 (`exercise_4_7_10_c`) now bounds the two increments using
 the difference quotient limit. The estimate from part (b)
 rules out differentiability at every real point.
-Exercise 4.7.10(d) still uses the earlier derivative representation.
+Exercise 4.7.10(d) (`exercise_4_7_10_d`) uses Corollary 3.7.3
+and part (c) to rule out absolute convergence of the derivative
+norms on every nondegenerate closed interval.
 
 Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
 a corrected derivative formula for C¹ factors have both been checked.

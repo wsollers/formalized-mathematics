@@ -760,8 +760,13 @@ value, including the zero increment when x is a grid point.
 Adding these bounds across the two neighbors gives at most
 (1 + |L|)32⁻ᵐ. Part (b) gives at least 4⁻ᵐ, which is impossible
 as soon as 8ᵐ exceeds 1 + |L|.
-The derivative norm series fails absolute convergence on every
-nondegenerate segment, explaining why Corollary 3.7.3 does not apply.
+For part (d), on any nondegenerate closed segment each cosine
+term has a continuous derivative. The series converges at every
+interior point by part (a). If the derivative norm series converged
+absolutely, Corollary 3.7.3 would yield a differentiable sum.
+Uniqueness of the pointwise limit identifies that sum on the
+segment with the function in part (c). At an interior point the
+relative derivative gives an ordinary derivative, contradicting (c).
 
 ## §3.8 Interval polynomials and compact support
 
