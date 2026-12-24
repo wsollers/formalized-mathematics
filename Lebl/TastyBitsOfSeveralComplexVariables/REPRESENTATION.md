@@ -386,6 +386,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   until restriction to the diagonal. Reflection conjugates inputs and
   output; the inverse law also swaps the blocks. All identities near the
   base point are germ statements, with centering made explicit.
+- `AntiholomorphicGraphFrame` uses coordinates in the conjugate
+  variables. A real vector v in the complex tangent gives the pair
+  (v, iv) in the complexification. Half of this pair acts on the
+  conjugate coordinates by the componentwise conjugate of v. These
+  are the coefficients used in the span of `graphField`.
 - `RegularOnSubset` requires local ambient representatives, not just
   within-set differentiability. With `J v = I • v`, the pair `(v, J v)`
   represents an antiholomorphic tangent up to normalization. Its action

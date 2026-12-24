@@ -251,4 +251,116 @@ theorem exercise_3_2_9_a_counterexample :
     fun q => by simp [p113_l42],by simp [Ne.symm I_ne_zero]⟩
 abbrev ReflectionWithoutBasePoint := @exercise_3_2_9_a_counterexample
 
+section GraphFrame
+
+def graphField (Φ : Base n → ℂ) (q : Point n) (k : Fin n) : Point n :=
+  (Pi.single k 1, fderiv ℂ Φ (embed n q) ((0,Pi.single k 1),0))
+
+private lemma graphKernel {M : Set (Point n)} {r : Point n → ℝ}
+    {p : Point n} {Φ : Base n → ℂ} (reg : DefiningFunction ∞ M p r)
+    (d : DifferentiableAt ℂ Φ (embed n p))
+    (graph : ∀ᶠ q in 𝓝 p, q ∈ M → conj q.2 = Φ (embed n q)) (v : Point n) :
+    v ∈ ComplexTangent r p ↔
+      conj v.2 = fderiv ℂ Φ (embed n p) ((0,bar v.1),0) := by
+  let H := conjCLE.toContinuousLinearMap.comp (ContinuousLinearMap.snd ℝ (Space n) ℂ)
+  let G := Φ ∘ embed n
+  let A := H - fderiv ℝ G p
+  let D := fderiv ℝ r p
+  let L := fderiv ℂ Φ (embed n p)
+  -- The differential of the graph equation vanishes on the real
+  -- tangent space. Hence it is a complex multiple of the real conormal.
+  have vanish (u : Point n) (hu : D u = 0) : A u = 0 := by
+    have eq := exercise_3_2_3 reg (v := u) hu H.differentiableAt
+      ((d.restrictScalars ℝ).comp p (embed n).differentiableAt) graph
+    rw [H.fderiv] at eq
+    exact sub_eq_zero.mpr eq
+  obtain ⟨V,hV,_,_,level⟩ := reg.2
+  have nz : D.toLinearMap ≠ 0 :=
+    fun e => (level p (mem_of_mem_nhds hV)).1 (ContinuousLinearMap.ext fun x => DFunLike.congr_fun e x)
+  obtain ⟨u,hu⟩ := LinearMap.surjective nz 1
+  change D u = 1 at hu
+  have factor (x : Point n) : A x = (D x : ℂ) * A u := by
+    have eq := vanish (x - D x • u) (by simp [hu])
+    simpa [sub_eq_zero, Complex.real_smul] using eq
+  have deriv (x : Point n) : A x = conj x.2 - L (embed n x) := by
+    unfold A G
+    rw [fderiv_comp _ (d.restrictScalars ℝ) (embed n).differentiableAt,
+      d.fderiv_restrictScalars ℝ, (embed n).fderiv]
+    rfl
+  -- Combining the real directions x and i x cancels the holomorphic
+  -- inputs. Only the ζ and conjugate height components remain.
+  have anti (x : Point n) :
+      ((D x : ℂ) + I * D (I • x)) * A u =
+        2 * (conj x.2 - L ((0,bar x.1),0)) := by
+    have diag : embed n x + I • embed n (I • x) =
+        (2 : ℂ) • (((0,bar x.1),0) : Base n) := by
+      change ((x.1,bar x.1),x.2) + I • ((I • x.1,bar (I • x.1)),I * x.2) = _
+      ext <;> simp [bar,← mul_assoc]
+      ring
+    have sum := congrArg L diag
+    rw [map_add,map_smul L,map_smul L,smul_eq_mul,smul_eq_mul] at sum
+    rw [add_mul, mul_assoc, ← factor, ← factor, deriv, deriv]
+    simp only [Prod.smul_snd, smul_eq_mul, map_mul, conj_I]
+    linear_combination -sum - conj x.2 * I_sq
+  have nonzero : A u ≠ 0 := by
+    intro h
+    have e := anti (0,1)
+    have zero : bar (0 : Space n) = 0 := by ext; simp [bar]
+    have az : (((0,bar (0 : Space n)),0) : Base n) = 0 := by rw [zero]; rfl
+    simp [h,az] at e
+  have test : ((D v : ℂ) + I * D (I • v) = 0) ↔ v ∈ ComplexTangent r p := by
+    rw [Complex.ext_iff]
+    simp [ComplexTangent,p064_l110,D]
+  rw [← test, ← mul_eq_zero_iff_right nonzero, anti, mul_eq_zero, or_iff_right (by norm_num),
+    sub_eq_zero]
+
+private lemma graphCombination (Φ : Base n → ℂ) (p : Point n) (c : Space n) :
+    ∑ k, c k • graphField Φ p k =
+      (c, fderiv ℂ Φ (embed n p) ((0,c),0)) := by
+  have axis : ∑ k, c k • (Pi.single k (1:ℂ) : Space n) = c := by
+    ext i
+    simp [Finset.sum_apply,Pi.single_apply]
+  let lift : Space n →ₗ[ℂ] (Point n) :=
+    LinearMap.id.prod ((fderiv ℂ Φ (embed n p)).toLinearMap.comp
+      ((LinearMap.inr ℂ (Space n) (Space n)).prod 0))
+  change ∑ k, c k • lift (Pi.single k 1) = lift c
+  simp_rw [← map_smul, ← map_sum, axis]
+
+theorem p113_l03 {M : Set (Point n)} {r : Point n → ℝ}
+    {p : Point n} {Φ : Base n → ℂ} (reg : DefiningFunction ∞ M p r)
+    (a : AnalyticAt ℂ Φ (embed n p))
+    (graph : ∀ᶠ q in 𝓝 p, q ∈ M → conj q.2 = Φ (embed n q)) :
+    (∀ k, AnalyticAt ℝ (fun q => graphField Φ q k) p) ∧
+    ∀ᶠ q in 𝓝 p, q ∈ M →
+      LinearIndependent ℂ (graphField Φ q) ∧
+      ∀ v, v ∈ ComplexTangent r q ↔
+        (bar v.1,conj v.2) ∈ Submodule.span ℂ (range (graphField Φ q)) := by
+  constructor
+  · intro k
+    let ev := ContinuousLinearMap.apply ℂ ℂ (((0,Pi.single k 1),0) : Base n)
+    have da := (ev.analyticAt _).comp a.fderiv
+    exact analyticAt_const.prod ((da.restrictScalars (𝕜 := ℝ)).comp ((embed n).analyticAt p))
+  obtain ⟨V,hV,o,h,level⟩ := reg.2
+  filter_upwards [hV,eventually_eventually_nhds.mpr graph,
+    (embed n).continuous.continuousAt.eventually a.eventually_analyticAt] with q hq eq aq mem
+  have localReg : DefiningFunction ∞ M q r := ⟨mem,V,o.mem_nhds hq,o,h,level⟩
+  constructor
+  · apply Fintype.linearIndependent_iff.mpr
+    intro c hzero k
+    rw [graphCombination] at hzero
+    exact congrFun (congrArg Prod.fst hzero) k
+  · intro v
+    rw [graphKernel localReg aq.differentiableAt eq, Submodule.mem_span_range_iff_exists_fun]
+    simp_rw [graphCombination]
+    constructor
+    · exact fun e => ⟨bar v.1,Prod.ext rfl e.symm⟩
+    · rintro ⟨c,e⟩
+      have ec : c = bar v.1 := congrArg Prod.fst e
+      subst c
+      exact (congrArg Prod.snd e).symm
+
+abbrev AntiholomorphicGraphFrame := @p113_l03
+
+end GraphFrame
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter03

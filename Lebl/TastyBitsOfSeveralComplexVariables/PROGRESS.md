@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 277 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 186 source records
+[issue register](coverage/issues.json) tracks the 185 source records
 that remain open.
 
 ## Source inventory
@@ -19,7 +19,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 338 | 18 | 21 |
-| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 152 | 5 | 24 |
+| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 153 | 5 | 23 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 248 | 15 | 29 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1747** | **103** | **186** |
+| **Total** | **371 of 371 exercise headings** | **1748** | **103** | **185** |
 
 ## Chapter00
 
@@ -752,6 +752,14 @@ traces, a smooth nonextendible sphere trace, matrix Gaussian integrals,
 uniform limits on moving slices, uniform decay on parameter cylinders,
 extension by filling discs and continuous removability across a smooth
 hypersurface.
+
+The [antiholomorphic frame on p. 113](Chapter03/Reflection.lean)
+(`p113_l03`) comes from the derivative of the reflected graph equation.
+It vanishes on every real tangent vector and hence is a multiple of
+the real conormal. Combining the directions v and iv isolates the
+conjugate derivatives. The conjugate height direction shows that the
+multiple is nonzero. Projection onto the independent coordinates
+then proves independence and gives the coefficients of each tangent.
 
 [Exercise 3.4.1](Chapter03/Extensions.lean) on p. 128 now gives a
 strongly convex core. Chapter 2 derives segment convexity from the
