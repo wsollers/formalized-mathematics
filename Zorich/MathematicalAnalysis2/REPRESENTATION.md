@@ -1320,3 +1320,10 @@ zero under the empty supremum convention in Definition 3. Every
 real number works in (10.29), and subtracting one from any proposed
 lower bound contradicts that bound. Thus the printed statement
 needs a qualification even though the inequality itself does not.
+
+Definition 4 on PDF 70:3–8 quantifies over one real number M
+before the input vectors. The product of their norms is nonnegative,
+so replacing M by its absolute value preserves the estimate. This
+retains the original existence condition even when there is no
+tuple of nonzero inputs. It does not identify the two sets of
+admissible constants.

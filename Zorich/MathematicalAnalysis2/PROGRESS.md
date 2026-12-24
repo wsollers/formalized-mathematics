@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2.1 and §10.2.2 through (10.29)
-(printed pp. 1–52, PDF 18:1–69:59). The next passage begins on PDF 70.
+The source pass covers Chapter 9, §10.1, §10.2.1 and §10.2.2 through Definition 4
+(printed pp. 1–53, PDF 18:1–70:8). The next passage begins at PDF 70:9.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -34,8 +34,8 @@ Unreviewed material is outside the current counts.
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
 | §10.2.1 Definitions and examples | 66–68 | 22 | 1 | 0 | 23 |
-| §10.2.2 The norm of a transformation through (10.29) | 68–69 | 9 | 0 | 1 | 10 |
-| Cumulative | 18–69 | 625 | 14 | 28 | 667 |
+| §10.2.2 The norm of a transformation through Definition 4 | 68–70 | 10 | 0 | 1 | 11 |
+| Cumulative | 18–70 | 626 | 14 | 28 | 668 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -436,6 +436,11 @@ The printed greatest lower bound claim (`p069_l54`) remains open.
 A zero input space admits every real constant (`p069_l54_obstruction`).
 The corrected criterion (`p069_l54_corrected`) is proved along with
 the unrestricted result for nonnegative constants.
+
+[BoundedTransformations](Chapter10/BoundedTransformations.lean)
+retains the real constant in §10.2.2 Definition 4 (`definition_10_2_4`).
+The supplied check shows that a nonnegative witness can always
+be chosen.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

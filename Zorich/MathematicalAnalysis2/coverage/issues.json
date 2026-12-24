@@ -129,6 +129,7 @@
     {"id":"p068_l01","pdf":[68,68],"printed":["51","51"],"lines":[1,2],"reason":"Running head."},
     {"id":"p068_l49","pdf":[68,68],"printed":["51","51"],"lines":[49,49],"reason":"Section heading."},
     {"id":"p069_l01","pdf":[69,69],"printed":["52","52"],"lines":[1,2],"reason":"Running head."},
-    {"id":"p069_l15","pdf":[69,69],"printed":["52","52"],"lines":[15,24],"reason":"Notation for vector norms and transformation norms, recorded in the representation notes."}
+    {"id":"p069_l15","pdf":[69,69],"printed":["52","52"],"lines":[15,24],"reason":"Notation for vector norms and transformation norms, recorded in the representation notes."},
+    {"id":"p070_l01","pdf":[70,70],"printed":["53","53"],"lines":[1,2],"reason":"Running head."}
   ]
 }
