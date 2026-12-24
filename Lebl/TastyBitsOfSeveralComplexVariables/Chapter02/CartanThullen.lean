@@ -274,6 +274,179 @@ theorem theorem_2_1_7 {g : ℂ → Space n} {G : ℕ → ℂ → Space n}
   exact ⟨V,h⟩
 abbrev UniformDiscContinuation := @theorem_2_1_7
 
+section RemoteBranches
+
+-- Exercise 2.1.16 uses the open parameter disc. The first coordinate
+-- tends to zero also at 1. Off the origin, the ratio of the second
+-- to the first recovers 1 − z. The last coordinate separates successive
+-- turns of the logarithm as z approaches that boundary point.
+def windingDisc (z : ℂ) : Space 3 :=
+  ![z * (1-z), z * (1-z) * (1-z), z * (exp (-I * log (1-z)) - 1)]
+
+private lemma windingZero : windingDisc 0 = 0 := by
+  funext i
+  fin_cases i <;> simp [windingDisc]
+
+private lemma windingRegular : definition_1_4_5 windingDisc := by
+  have half : (1/2 : ℂ) ∈ Chapter00.UnitDisc := by
+    rw [Chapter00.p009_l21.1]
+    norm_num
+  refine ⟨differentiableOn_pi.mpr ?_,0,mem_ball_self one_pos,_,half,?_⟩
+  · have inSlit (z : ℂ) (hz : z ∈ Chapter00.UnitDisc) : 1-z ∈ slitPlane := by
+      have norm : ‖z‖ < 1 := mem_ball_zero_iff.mp hz
+      exact Or.inl (by rw [sub_re,one_re]; exact sub_pos.mpr ((re_le_norm z).trans_lt norm))
+    have hol : DifferentiableOn ℂ (fun z => log (1-z)) Chapter00.UnitDisc :=
+      (differentiableOn_const (1:ℂ) |>.sub differentiableOn_id).clog inSlit
+    intro i
+    fin_cases i
+    · change DifferentiableOn ℂ (fun z : ℂ => z * (1-z)) _
+      fun_prop
+    · change DifferentiableOn ℂ (fun z : ℂ => z * (1-z) * (1-z)) _
+      fun_prop
+    · exact differentiableOn_id.mul (((differentiableOn_const (-I)).mul hol).cexp.sub
+        (differentiableOn_const 1))
+  · intro eq
+    have h := congrFun eq 0
+    norm_num [windingDisc] at h
+
+-- The two circles between consecutive positive real exponentials
+-- cannot meet a sufficiently small polydisc.
+private lemma windingBarrier {z : ℂ} (near : ‖1-z‖ < 1/2)
+    (phase : Real.cos (-Real.log ‖1-z‖) = -1) :
+    1/2 < ‖windingDisc z 2‖ := by
+  have large : 1/2 < ‖z‖ := by
+    have triangle := norm_sub_norm_le (1 : ℂ) z
+    rw [norm_one] at triangle
+    linarith
+  have far : 1 ≤ ‖exp (-I * log (1-z)) - 1‖ := by
+    refine le_trans ?_ (abs_re_le_norm _)
+    rw [sub_re,one_re,exp_re,neg_mul,neg_im,I_mul_im,log_re,phase,mul_neg_one]
+    exact (le_abs.mpr (.inr (by linarith [Real.exp_pos (-(I * log (1-z))).re])))
+  change 1/2 < ‖z * (exp (-I * log (1-z)) - 1)‖
+  rw [norm_mul]
+  exact large.trans_le (le_mul_of_one_le_right (norm_nonneg _) far)
+
+private lemma windingRadii {ε : ℝ} (he : 0 < ε) :
+    ∃ a b c : ℝ, 0 < a ∧ a < b ∧ b < c ∧ c < 1/2 ∧ b < ε ∧
+      Real.cos (-Real.log a) = -1 ∧ Real.cos (-Real.log c) = -1 ∧
+      exp (-I * log (b : ℂ)) = 1 := by
+  obtain ⟨n,hn⟩ := exists_nat_gt ((Real.pi - Real.log (min ε (1/2))) / (2 * Real.pi))
+  let t := n * (2 * Real.pi)
+  have small : Real.exp (-(t - Real.pi)) < min ε (1/2) := by
+    rw [← Real.lt_log_iff_exp_lt (lt_min he (by norm_num))]
+    have h := (div_lt_iff₀ (by positivity : 0 < 2 * Real.pi)).mp hn
+    unfold t
+    linarith
+  have lt : Real.exp (-t) < Real.exp (-(t - Real.pi)) := by
+    rw [Real.exp_lt_exp]
+    linarith [Real.pi_pos]
+  refine ⟨Real.exp (-(t + Real.pi)),Real.exp (-t),Real.exp (-(t - Real.pi)),Real.exp_pos _,
+    Real.exp_lt_exp.mpr (by linarith [Real.pi_pos]),lt,(lt_min_iff.mp small).2,
+    lt.trans (lt_min_iff.mp small).1,?_,?_,?_⟩
+  · rw [Real.log_exp,neg_neg]
+    exact Real.cos_nat_mul_two_pi_add_pi n
+  · rw [Real.log_exp,neg_neg]
+    exact Real.cos_nat_mul_two_pi_sub_pi n
+  · rw [← Complex.ofReal_log (Real.exp_pos _).le,Real.log_exp]
+    have angle : -I * ((-t : ℝ) : ℂ) = n * (2 * (Real.pi : ℂ) * I) := by
+      unfold t
+      push_cast
+      ring
+    rw [angle,Complex.exp_nat_mul_two_pi_mul_I]
+
+-- Separate the part with a < ‖1 − z‖ < c by a continuous function
+-- on the image. The first entry of the maximum keeps the origin on
+-- the other side, without dividing by a vanishing coordinate.
+private def branchTest (a c : ℝ) (q : Space 3) :=
+  max (a/4 - ‖q 0‖) (max (a * ‖q 0‖ - ‖q 1‖) (‖q 1‖ - c * ‖q 0‖))
+
+private lemma noTestZero {a c ε : ℝ} (ha : 0 < a) (hc : c < 1/2)
+    (lower : Real.cos (-Real.log a) = -1) (upper : Real.cos (-Real.log c) = -1)
+    (he : ε < 1/2) (q : Space 3) (hq : q ∈ ball 0 ε ∩ windingDisc '' Chapter00.UnitDisc) :
+    branchTest a c q ≠ 0 := by
+  rintro value
+  obtain ⟨near,z,_,rfl⟩ := hq
+  let x := ‖windingDisc z 0‖
+  let t := ‖1-z‖
+  have second : ‖windingDisc z 1‖ = x * t := norm_mul _ _
+  change max (a/4 - x) (max (a*x - ‖windingDisc z 1‖) (‖windingDisc z 1‖ - c*x)) = 0 at value
+  rw [second] at value
+  obtain ⟨bound,lo,hi⟩ := (max_le_iff.mp value.le).imp_right max_le_iff.mp
+  have pos : 0 < x := by linarith
+  have left : a ≤ t := le_of_mul_le_mul_right (by linarith : a*x ≤ t*x) pos
+  have right : t ≤ c := le_of_mul_le_mul_right (by linarith : t*x ≤ c*x) pos
+  have nearOne : ‖1-z‖ < 1/2 := right.trans_lt hc
+  have phase : Real.cos (-Real.log t) ≠ -1 := by
+    intro angle
+    exact (windingBarrier nearOne angle).not_ge
+      ((norm_le_pi_norm (windingDisc z) 2).trans ((mem_ball_zero_iff.mp near).trans he).le)
+  have strictLeft := left.lt_of_ne (fun h => phase (h ▸ lower))
+  have strictRight := right.lt_of_ne (fun h => phase (h.symm ▸ upper))
+  have first : a/4 < x := by
+    have large : 1/2 < ‖z‖ := by
+      have triangle := norm_sub_norm_le (1 : ℂ) z
+      rw [norm_one] at triangle
+      linarith
+    change a/4 < ‖z * (1-z)‖
+    rw [norm_mul]
+    exact lt_trans (by linarith : a/4 < 1/2*a)
+      (mul_lt_mul_of_pos_right large ha |>.trans_le (mul_le_mul_of_nonneg_left left (norm_nonneg _)))
+  apply value.not_lt
+  rw [max_lt_iff,max_lt_iff]
+  exact ⟨sub_neg.mpr first,sub_neg.mpr (by rw [mul_comm x t]; exact mul_lt_mul_of_pos_right strictLeft pos),
+    sub_neg.mpr (by rw [mul_comm x t]; exact mul_lt_mul_of_pos_right strictRight pos)⟩
+
+theorem exercise_2_1_16_counterexample :
+    definition_1_4_5 windingDisc ∧ 0 ∈ windingDisc '' Chapter00.UnitDisc ∧
+    ∀ ε : ℝ, 0 < ε → ε < 1/2 →
+      ¬ IsConnected (ball (0 : Space 3) ε ∩ windingDisc '' Chapter00.UnitDisc) := by
+  have origin : (0 : Space 3) ∈ windingDisc '' Chapter00.UnitDisc :=
+    ⟨0,mem_ball_self one_pos,windingZero⟩
+  refine ⟨windingRegular,origin,fun ε he small connected => ?_⟩
+  obtain ⟨a,b,c,ha,ab,bc,hc,be,lower,upper,phase⟩ := windingRadii he
+  let z := 1 - (b : ℂ)
+  have hb := ha.trans ab
+  have b1 : b < 1/2 := bc.trans hc
+  have norm : ‖z‖ = 1-b := by
+    rw [show z = ((1-b : ℝ) : ℂ) by simp [z],Complex.norm_real,Real.norm_eq_abs,
+      abs_of_pos (by linarith)]
+  have inDisc : z ∈ Chapter00.UnitDisc := mem_ball_zero_iff.mpr (by linarith)
+  have offset : 1 - z = (b : ℂ) := by simp [z]
+  have length : ‖1-z‖ = b := by rw [offset,Complex.norm_real,Real.norm_eq_abs,abs_of_pos hb]
+  have first : ‖windingDisc z 0‖ = (1-b)*b := by
+    change ‖z * (1-z)‖ = _
+    rw [norm_mul,norm,length]
+  have second : ‖windingDisc z 1‖ = (1-b)*b*b := by
+    change ‖z * (1-z) * (1-z)‖ = _
+    rw [norm_mul,norm_mul,norm,length]
+  have inside : windingDisc z ∈ ball (0 : Space 3) ε := by
+    rw [mem_ball_zero_iff,pi_norm_lt_iff he]
+    have x : (1-b)*b < b := by nlinarith
+    intro i
+    fin_cases i
+    · exact first.trans_lt (x.trans be)
+    · exact second.trans_lt ((mul_lt_mul_of_pos_right x hb).trans (by nlinarith))
+    · change ‖z * (exp (-I * log (1-z)) - 1)‖ < ε
+      simpa only [offset,phase,sub_self,mul_zero,norm_zero] using he
+  have test : Continuous (branchTest a c) := by unfold branchTest; fun_prop
+  have positive : 0 < branchTest a c 0 := by
+    unfold branchTest
+    exact lt_max_of_lt_left (by simp; positivity)
+  have negative : branchTest a c (windingDisc z) < 0 := by
+    unfold branchTest
+    rw [first,second,max_lt_iff,max_lt_iff]
+    have pos : 0 < (1-b)*b := mul_pos (by linarith) hb
+    exact ⟨by nlinarith,sub_neg.mpr (by rw [mul_comm a]; exact mul_lt_mul_of_pos_left ab pos),
+      sub_neg.mpr (by rw [mul_comm c]; exact mul_lt_mul_of_pos_left bc pos)⟩
+  obtain ⟨q,hq,eq⟩ := connected.isPreconnected.intermediate_value
+    ⟨inside,⟨z,inDisc,rfl⟩⟩ ⟨mem_ball_self he,origin⟩ test.continuousOn
+    (show (0 : ℝ) ∈ Icc _ _ from ⟨negative.le,positive.le⟩)
+  exact noTestZero ha hc lower upper small q hq eq
+
+abbrev DisconnectedOpenDiscImage := exercise_2_1_16_counterexample
+
+end RemoteBranches
+
 section EmbeddedDisc
 local notation "D" => (closure Chapter00.UnitDisc)
 local notation "Rim" => frontier Chapter00.UnitDisc

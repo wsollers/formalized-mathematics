@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 333 | 18 | 25 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 334 | 18 | 25 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1722** | **103** | **208** |
+| **Total** | **371 of 371 exercise headings** | **1723** | **103** | **208** |
 
 ## Chapter00
 
@@ -71,9 +71,9 @@ and versions for Hausdorff spaces and bounded domains, respectively.
 
 ## Chapter02
 
-The 376 records cover all 122 exercise headings, including 32 lettered
-parts under 13 headings. The 156 exercise records also distinguish separate
-claims, corrections and counterexamples. Of those records 139 have proof
+The 377 records cover all 122 exercise headings, including 32 lettered
+parts under 13 headings. The 157 exercise records also distinguish separate
+claims, corrections and counterexamples. Of those records 140 have proof
 drafts, four reuse other results and 13 are open.
 
 The drafts distinguish continuation on a common patch from extension on
@@ -84,6 +84,15 @@ criteria. The Cartan–Thullen argument uses directional Taylor estimates
 on a Euclidean ball instead of the rotated-box construction. For complete
 Reinhardt domains the drafts relate logarithmic convexity, a single power
 series, domains of holomorphy and Hartogs pseudoconvexity.
+
+The [counterexample to Exercise 2.1.16](Chapter02/CartanThullen.lean)
+(p. 53, `exercise_2_1_16_counterexample`) uses the open parameter
+disc as printed. The first coordinates z(1−z) and z(1−z)² tend to
+zero at 1. The third coordinate z(exp(−i log(1−z))−1) vanishes
+on a sequence approaching 1 and excludes circles on either side
+of each return. A continuous test on the image separates a return
+from the origin for every polydisc of radius below one half. The
+printed connectedness claim remains open as false.
 
 The supplied proof of [Exercise 2.1.17](Chapter02/CartanThullen.lean)
 (p. 53, `exercise_2_1_17`) keeps the points of one approximating
