@@ -154,8 +154,9 @@ abbrev CompletePartialClosedGraph := @problem_11_4_101 -- 245:39-45
 end
 
 theorem problem_11_4_13 :
-    ∃ u : UniformSpace ℝ, EquivalentUniformities (WeakUniformity (id : ℝ → ℝ)) u ∧
-      WeakUniformity (id : ℝ → ℝ) < u := by
+    let initial := WeakUniformity (id : ℝ → ℝ)
+    ∃ u : UniformSpace ℝ, EquivalentUniformities initial u ∧ initial < u := by
+  dsimp only
   refine ⟨CompressedDistance.toUniformSpace,?_⟩
   rw [weakUniformity_id]
   exact ⟨example_11_1_2_topology.symm,example_11_1_2_strict⟩
