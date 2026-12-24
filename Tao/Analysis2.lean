@@ -332,3 +332,10 @@ import Tao.Analysis2.Chapter08.AlmostEveryDiophantine
 import Tao.Analysis2.Chapter08.GeometricExceptionalSets
 import Tao.Analysis2.Chapter08.AlmostUniform
 import Tao.Analysis2.Chapter08.MovingExamples
+import Tao.Analysis2.Chapter08.PositiveNegativeParts
+import Tao.Analysis2.Chapter08.SignedIntegral
+import Tao.Analysis2.Chapter08.RealIntegrals
+import Tao.Analysis2.Chapter08.RealScaling
+import Tao.Analysis2.Chapter08.RealAddition
+import Tao.Analysis2.Chapter08.SignedProperties
+import Tao.Analysis2.Chapter08.SignedMovingSeries

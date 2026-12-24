@@ -1425,3 +1425,26 @@ n ≥ N gives decreasing tail events with empty intersection.
 Continuity from above and the geometric series bound prove the
 uniform claim. Intervals moving off to infinity refute it on the
 whole line. A moving unit entry gives the discrete example.
+
+## Section 8.3. Signed integration
+
+The magnitude of an extended real is valued in ℝ≥0∞, with both
+infinities sent to positive infinity. The positive and negative
+parts use the same codomain. Their integral values are finite
+under Definition 8.3.1. The signed integral takes their difference
+in ℝ. The agreement theorem converts the signed value back to
+the nonnegative extended line when the earlier integral is finite.
+The nonmeasurable selector indicator settles the choice warning
+on PDFs 158–159. The restriction to absolute integrability on
+PDF 176 refers to the signed theory in Definitions 8.3.1 and 8.3.2.
+
+The real-valued specialization of Proposition 8.3.3 uses
+f⁺ and f⁻ as clamps of f and −f. For addition, the pointwise
+identity (f + g)⁺ + f⁻ + g⁻ = (f + g)⁻ + f⁺ + g⁺ is integrated
+with Lemma 8.2.10 before cancellation. The equality case for
+ordered integrands follows by applying the vanishing test to
+the nonnegative difference. For Exercise 8.3.4 the terms at
+each point have finite support. Telescoping leaves the first
+indicator although every term integrates to zero. A checked
+negative value accounts for the failure of Corollary 8.2.11
+without the sign hypothesis.

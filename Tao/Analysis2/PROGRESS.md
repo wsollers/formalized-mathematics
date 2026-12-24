@@ -71,7 +71,8 @@
 | 8 | §8.2 from Theorem 8.2.9 through Remark 8.2.12 on PDFs 186–189 and Exercise 8.2.3 | 18 | 0 | 0 |
 | 8 | §8.2 through Lemma 8.2.15 on PDFs 189–191 and Exercises 8.2.4–5 | 13 | 0 | 2 |
 | 8 | §8.2 Exercises 8.2.6–10 on PDFs 191–192 | 14 | 0 | 0 |
-| **Total** | **1651 records** | **1632** | **0** | **19** |
+| 8 | §8.3 through Proposition 8.3.3 and all four exercises on PDFs 192–196 | 20 | 0 | 0 |
+| **Total** | **1671 records** | **1652** | **0** | **19** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
@@ -179,4 +180,6 @@ Fatou’s lemma, finiteness almost everywhere, Borel–Cantelli and Exercises
 8.2.4–5 are checked. Omitting measurability from Fatou and using a real
 codomain for an infinite value on PDF 190 have counterexamples and
 corrected statements. Exercises 8.2.6–10 complete §8.2, including
-the whole-line counterexample. Section 8.3 is next.
+the whole-line counterexample. Section 8.3 is checked through
+Proposition 8.3.3, with all four exercises. Dominated convergence
+and upper and lower Lebesgue integrals remain in §8.3.
