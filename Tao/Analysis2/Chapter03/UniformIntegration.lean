@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter03.FunctionSeries
+import Tao.Analysis2.Chapter03.UniformIntegralBounds
 import Tao.Analysis1.Chapter11.Monotone
 
 /-! §3.6. Passing uniform limits through Riemann integration (PDF 67–69).
@@ -12,26 +13,16 @@ open Chapter01 Set Tao.Analysis1.Chapter07 Tao.Analysis1.Chapter11
 
 variable {I : Set ℝ} {F : ℕ → ℝ → ℝ} {f : ℝ → ℝ} {s : ℕ → ℝ}
 
-abbrev UniformOnSet (I : Set ℝ) (F : ℕ → ℝ → ℝ) (f : ℝ → ℝ) :=
-  UniformLimitIn RealDistance (fun n (x : I) => F n x) (fun x => f x)
-
-theorem p067_l19 (h : ∀ n, 0 < n → RI I (F n) (s n)) (ht : UniformOnSet I F f) :
-    Bound I f := by
-  obtain ⟨N,_,hN⟩ := ht 1 zero_lt_one
-  obtain ⟨M,hM⟩ := (h (N+1) (by omega)).bound
-  refine ⟨M+1,fun x hx => ?_⟩
-  have hb : |F (N+1) x - f x| < 1 := hN (N+1) (by omega) ⟨x,hx⟩
-  exact abs_le.mpr ⟨by linarith [(abs_le.mp (hM x hx)).1,(abs_lt.mp hb).2],
-    by linarith [(abs_le.mp (hM x hx)).2,(abs_lt.mp hb).1]⟩
-
-abbrev UniformRiemannLimitBounded := @p067_l19
+private theorem uniformBoundFromIntegrals (h : ∀ n, 0 < n → RI I (F n) (s n))
+    (ht : UniformOnSet I F f) : Bound I f :=
+  uniformLimitBoundedOn (fun n hn => (h n hn).bound) ht
 
 theorem p067_l25 (h : ∀ n, 0 < n → RI I (F n) (s n)) (ht : UniformOnSet I F f)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ N : ℕ, 0 < N ∧ ∀ n > N,
       s n - ε * width I ≤ lower id I f ∧ lower id I f ≤ upper id I f ∧
       upper id I f ≤ s n + ε * width I := by
-  have hf := p067_l19 h ht
+  have hf := uniformBoundFromIntegrals h ht
   obtain ⟨N,hN,hb⟩ := ht ε hε
   refine ⟨N,hN,fun n hn => ?_⟩
   have hi := h n (by omega)
@@ -70,7 +61,7 @@ abbrev IntegralErrorByWidth := @p067_l75
 theorem uniformIntegralLimit (h : ∀ n, 0 < n → RI I (F n) (s n)) (ht : UniformOnSet I F f) :
     ∃ A, RI I f A ∧ ConvergesIn RealDistance 1 s A := by
   have hi := h 1 zero_lt_one
-  have hf := p067_l19 h ht
+  have hf := uniformBoundFromIntegrals h ht
   refine ⟨lower id I f,⟨hi.box,hi.pos,hf,rfl,?_⟩,?_⟩
   · apply le_antisymm _ (envelopes hi.box hi.pos hf).2.2
     apply closeOrder

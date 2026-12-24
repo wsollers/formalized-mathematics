@@ -149,6 +149,9 @@ function space. For `p066_l27` the root test is now proved locally
 for roots uniformly bounded by a real number below one. The
 geometric example applies it with all roots equal to r. Chapters
 1–2 and §§3.1–3.5 no longer import any other textbook.
+The boundedness step in Theorem 3.6.1 (`p067_l19`) uses the local
+Riemann definition and a single approximant within one of the limit.
+The remaining Darboux estimates in §3.6 still use the earlier library.
 
 Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
 a corrected derivative formula for C¹ factors have both been checked.

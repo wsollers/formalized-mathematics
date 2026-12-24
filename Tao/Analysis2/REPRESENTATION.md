@@ -608,14 +608,19 @@ i + 1, so the root is exactly r.
 
 ## §3.6 Uniform convergence and integration
 
-Analysis I Chapter 11 uses functions represented on the line and
-tests their values only on the integrating set. `UniformOnSet`
-takes the uniform limit of their restrictions. A map on an interval
+The functions are represented on the line. `UniformOnSet`
+takes the uniform limit of their restrictions to the integrating set.
+Before the comparison on PDF 67, lines 19–24, the Darboux
+integrals require boundedness of the limit. The auxiliary
+`p067_l19` obtains the bound from a single `RiemannArea`
+approximant with error below one. Its helper `uniformLimitBoundedOn`
+works on any set, including an empty interval. No common bound
+on the approximants is required.
+
+The remaining comparison uses the integral from Analysis I Chapter 11. A map on an interval
 can be extended arbitrarily off it, as `Has.congr` preserves the
 integral. The estimates use the width of the box, equal to b−a on a
 closed interval with a≤b. This also handles singleton and empty boxes.
-A single approximant controls the limit's bound before the proof
-compares the upper and lower Darboux integrals.
 
 Example 3.6.3 explicitly anticipates logarithmic differentiation.
 The proof uses the logarithmic derivative at positive arguments,
