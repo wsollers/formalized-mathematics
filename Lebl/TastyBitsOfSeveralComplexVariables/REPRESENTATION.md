@@ -949,7 +949,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   not necessarily maximal. For an inward last coordinate on an `m`-patch
   the outward-first convention gives the restricted coordinates sign
   `(-1)^m`. For curves the initial endpoint has weight `-1`, the final
-  endpoint `+1`. A signed boundary comparison is not an existence theorem.
+  endpoint `+1`. For positive-dimensional boundaries,
+  `InducedBoundaryOrientation` first constructs the atlas of raw
+  restrictions, then applies the comparison sign to one coordinate
+  to obtain an outward-first atlas. For curves,
+  `ConsistentEndpointSigns` compares the incident rays locally.
 - Tangent arguments are real; the coefficient algebra is the exterior
   algebra of the dual of their complexification. `Smooth U k` uses finite
   sums of homogeneous constants multiplied by smooth scalar functions.

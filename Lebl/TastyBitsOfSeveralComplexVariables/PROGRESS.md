@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 284 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 173 source records
+[issue register](coverage/issues.json) tracks the 172 source records
 that remain open.
 
 ## Source inventory
@@ -25,10 +25,10 @@ counts each source item once, excluding helpers and aliases.
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 253 | 15 | 24 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
-| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 134 | 3 | 16 |
+| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1760** | **103** | **173** |
+| **Total** | **371 of 371 exercise headings** | **1761** | **103** | **172** |
 
 ## Chapter00
 
@@ -1393,6 +1393,14 @@ an outward-first upper-half-space formula, a lower-regularity box reference,
 and the compact coordinate-band calculation via Fubini and the fundamental
 theorem. The last calculation gives a signed sum of graph integrals.
 
+The [induced orientation](AppendixC/Orientation.lean) on p. 218
+(`p218_l20_induced`) comes from restricting the given atlas to the
+wall. The transition carries wall tangents to wall tangents and has
+nonnegative derivative in the inward coordinate. Expansion along
+the last row shows that the tangential determinant is positive.
+For the outward-first convention, multiply one boundary coordinate
+by (−1) raised to the dimension of the original manifold.
+
 The [endpoint signs](AppendixC/Orientation.lean) on p. 218
 (`p218_l25_exists`) are consistent on overlaps. If a chart on the
 initial ray met a terminal chart at zero, its transition would be
@@ -1414,8 +1422,8 @@ then transfers Hausdorff nullity to Lebesgue nullity in the parameter
 space. Each term of the atlas sum is unchanged.
 
 **Open:** Theorem C.6 for general compact oriented manifolds with boundary
-is not proved. The missing steps include compatible boundary orientations,
-pullback and localization on overlaps, and the identification of graph
+is not proved. The missing steps include pullback and localization
+on overlaps and the identification of graph
 integrals with actual boundary integrals. Other gaps include the abstract
 manifold construction, general curve and Möbius orientability arguments,
 ambient extension,

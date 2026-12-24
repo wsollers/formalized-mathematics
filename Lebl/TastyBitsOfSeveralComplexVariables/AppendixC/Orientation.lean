@@ -303,4 +303,285 @@ theorem p219_l15 (h : EmbeddedWithBoundary M 0) (ε : PointOrientation M) (f : M
   exact hf.subset fun p hp he => hp (by simp [he])
 abbrev CompactlySupportedPointSum := @p219_l15
 
+section BoundaryOrientation
+
+-- The last row at the wall has only its normal entry. The remaining
+-- minor is the transition differential in the restricted coordinates.
+private lemma determinantAtWall (D : R (k+1) →L[ℝ] R (k+1)) (L : R k →L[ℝ] R k)
+    (tangent : ∀ v, D (plane k v) = plane k (L v)) :
+    LinearMap.det D.toLinearMap = D (Pi.single (Fin.last k) 1) (Fin.last k) *
+      LinearMap.det L.toLinearMap := by
+  have basis (i : Fin k) :
+      plane k (Pi.single i 1) = Pi.single ((Fin.last k).succAbove i) 1 := by
+    funext j
+    refine (Fin.last k).succAboveCases ?_ (fun u => ?_) j
+    · change Fin.insertNth (α := fun _ => ℝ) (Fin.last k) 0 (Pi.single i (1:ℝ) : R k) (Fin.last k) = _
+      simp
+    · change Fin.insertNth (α := fun _ => ℝ) (Fin.last k) 0 (Pi.single i (1:ℝ) : R k) ((Fin.last k).succAbove u) = _
+      simp [Pi.single_apply]
+  let A := LinearMap.toMatrix' D.toLinearMap
+  have minor : A.submatrix (Fin.last k).succAbove (Fin.last k).succAbove =
+      LinearMap.toMatrix' L.toLinearMap := by
+    ext i j
+    rw [Matrix.submatrix_apply]
+    unfold A
+    rw [LinearMap.toMatrix'_apply, LinearMap.toMatrix'_apply, ← basis]
+    change D (plane k _) _ = _
+    rw [tangent]
+    exact Fin.insertNth_apply_succAbove (α := fun _ => ℝ) (Fin.last k) 0 (L (Pi.single j 1)) i
+  rw [← LinearMap.det_toMatrix',← LinearMap.det_toMatrix' L.toLinearMap,
+    Matrix.det_succ_row _ (Fin.last k),Finset.sum_eq_single (Fin.last k)]
+  · rw [show (-1:ℝ) ^ ((Fin.last k).val + (Fin.last k).val) = 1 by
+        rw [← two_mul,pow_mul]; simp, one_mul, minor]
+    rfl
+  · intro j _ ne
+    obtain ⟨i,rfl⟩ := Fin.exists_succAbove_eq ne
+    rw [LinearMap.toMatrix'_apply,← basis]
+    change _ * D (plane k _) (Fin.last k) * _ = _
+    rw [tangent]
+    simp [plane]
+  · simp
+
+private lemma initialWall (c : Patch M (k+1)) (hk : 0 < k)
+    {y} (hy : y ∈ source c) (edge : source c ∉ 𝓝 y) : c.model = .upper k := by
+  cases model : c.model with
+  | full =>
+    apply (edge _).elim
+    unfold source
+    rw [model]
+    exact inter_mem (c.openV.mem_nhds hy.1) univ_mem
+  | upper => rfl
+  | terminal => exact (lt_irrefl _ hk).elim
+
+-- The inward ray lies in the overlap for small positive times.
+-- Its image has nonnegative last coordinate and starts on the wall.
+private lemma inwardDerivative {c d : Patch M (k+1)}
+    (cu : c.model = .upper k) (du : d.model = .upper k)
+    {x} (hx : x ∈ Overlap c d) (start : x ∈ Wall k)
+    (finish : Transition c d x ∈ Wall k) :
+    0 ≤ fderivWithin ℝ (Transition c d) (Overlap c d) x
+      (Pi.single (Fin.last k) 1) (Fin.last k) := by
+  let v : R (k+1) := Pi.single (Fin.last k) 1
+  let ray (t : ℝ) := x + t • v
+  have along : HasDerivAt ray v 0 := by
+    simpa [ray] using ((hasDerivAt_id' (0:ℝ)).smul_const v).const_add x
+  have r0 : ray 0 = x := by simp [ray]
+  have near : ∀ᶠ t in 𝓝[>] 0, ray t ∈ Overlap c d := by
+    have t : Tendsto ray (𝓝[>] 0) (𝓝 x) := by
+      simpa only [r0] using (along.continuousAt.tendsto.mono_left
+        (nhdsWithin_le_nhds (s := Ioi (0:ℝ))))
+    have edge := (c.smooth x hx.1).continuousAt.preimage_mem_nhds (d.openW.mem_nhds hx.2.2)
+    filter_upwards [self_mem_nhdsWithin,t (c.openV.mem_nhds hx.1.1),t edge] with u hu hv he
+    have sourcePoint : ray u ∈ source c := by
+      refine ⟨hv,?_⟩
+      rw [cu]
+      change 0 ≤ x (Fin.last k) + u * v (Fin.last k)
+      simpa [v,show x (Fin.last k) = 0 from start] using (show 0 < u from hu).le
+    exact ⟨sourcePoint,(c.into sourcePoint).1,he⟩
+  let f (t) := Transition c d (ray t) (Fin.last k)
+  let D := fderivWithin ℝ (Transition c d) (Overlap c d) x
+  have der : HasDerivWithinAt f (D v (Fin.last k)) (Ioi 0) 0 := by
+    have diff := ((p218_l35 c d) x hx).differentiableWithinAt (by simp)
+    have comp := diff.hasFDerivWithinAt.comp_hasDerivWithinAt_of_eq 0
+      (along.hasDerivWithinAt (s := ray ⁻¹' Overlap c d)) (mapsTo_preimage _ _) r0.symm
+    let last : R (k+1) →L[ℝ] ℝ := ContinuousLinearMap.proj (Fin.last k)
+    exact (last.hasFDerivAt.comp_hasDerivWithinAt 0 comp).mono_of_mem_nhdsWithin near
+  apply ge_of_tendsto ((hasDerivWithinAt_iff_tendsto_slope' self_notMem_Ioi).mp der)
+  filter_upwards [self_mem_nhdsWithin,near] with t ht mem
+  have target := (d.onto mem.2).2
+  rw [du] at target
+  have f0 : f 0 = 0 := by unfold f; rw [r0]; exact finish
+  rw [slope_def_field,f0,sub_zero,sub_zero]
+  exact div_nonneg target (show 0 < t from ht).le
+
+private lemma overlap_open {c d : Patch M k} (full : c.model = .full k)
+    {x} (hx : x ∈ Overlap c d) : Overlap c d ∈ 𝓝 x := by
+  have inside : source c ∈ 𝓝 x := by
+    unfold source; rw [full]
+    exact inter_mem (c.openV.mem_nhds hx.1.1) univ_mem
+  filter_upwards [inside,(c.smooth x hx.1).continuousAt.preimage_mem_nhds
+    (d.openW.mem_nhds hx.2.2)] with u hu hw using ⟨hu,(c.into hu).1,hw⟩
+
+private lemma restrictedPositive (hk : 0 < k) {c d : Patch M (k+1)}
+    (agree : positive c d) {y z} (hy : y ∈ source c) (ey : source c ∉ 𝓝 y)
+    (hz : z ∈ source d) (ez : source d ∉ 𝓝 z) :
+    positive (p218_l04 c hy ey) (p218_l04 d hz ez) := by
+  let C := p218_l04 c hy ey
+  let B := p218_l04 d hz ez
+  have wall (x : R k) : plane k x ∈ Wall k :=
+    Fin.insertNth_apply_same (α := fun _ => ℝ) (Fin.last k) (0 : ℝ) x
+  have maps : MapsTo (plane k) (Overlap C B) (Overlap c d) := by
+    intro x hx
+    exact ⟨((edge_chart c hy ey).mpr ⟨hx.1.1,wall x⟩).1,hx.2.1.1,hx.2.2⟩
+  have target (x) (hx : x ∈ Overlap C B) : Transition c d (plane k x) ∈ Wall k := by
+    have h := (maps hx).2
+    exact ((edge_chart d hz ez).mp ⟨d.onto h,(boundary_in_chart d (d.onto h)).mp
+      (by rw [d.right h]; exact hx.2.1)⟩).2
+  intro x hx
+  change x ∈ Overlap C B at hx
+  have interior := overlap_open (c := C) (d := B) rfl hx
+  let D := fderivWithin ℝ (Transition c d) (Overlap c d) (plane k x)
+  let L := fderivWithin ℝ (Transition C B) (Overlap C B) x
+  have tangent : ∀ v, D (plane k v) = plane k (L v) := by
+    have diff := ((p218_l35 c d) _ (maps hx)).differentiableWithinAt (by simp)
+    have dt := ((p218_l35 C B) x hx).differentiableWithinAt (by simp)
+    have one := (diff.hasFDerivWithinAt.comp x (plane k).hasFDerivAt.hasFDerivWithinAt
+      maps).hasFDerivAt interior
+    have two := ((plane k).hasFDerivAt.comp_hasFDerivWithinAt x
+      dt.hasFDerivWithinAt).hasFDerivAt interior
+    have eq : Transition c d ∘ plane k =ᶠ[𝓝 x] plane k ∘ Transition C B := by
+      filter_upwards [interior] with u hu using (plane_drop (target u hu)).symm
+    exact DFunLike.congr_fun ((one.congr_of_eventuallyEq eq.symm).unique two)
+  have pos : 0 < LinearMap.det D.toLinearMap := agree _ (maps hx)
+  rw [determinantAtWall D L tangent] at pos
+  exact pos_of_mul_pos_right pos (inwardDerivative (initialWall c hk hy ey)
+    (initialWall d hk hz ez) (maps hx) (wall x) (target x hx))
+
+def restrictedCharts (a : Orientation M (k+1)) : Set (Patch (Boundary M (k+1)) k) :=
+  {b | ∃ c ∈ a.atlas, ∃ y, ∃ hy : y ∈ source c, ∃ e : source c ∉ 𝓝 y, b = p218_l04 c hy e}
+
+private def restrictedOrientation (a : Orientation M (k+1)) (hk : 0 < k) :
+    Orientation (Boundary M (k+1)) k where
+  pos := hk
+  atlas := restrictedCharts a
+  covers := by
+    intro p hp
+    obtain ⟨c,hc,pc⟩ := a.covers p hp.1
+    have hy := c.onto (show p ∈ M ∩ c.W from ⟨hp.1,pc⟩)
+    have edge := (boundary_in_chart c hy).mp (by rw [c.right ⟨hp.1,pc⟩]; exact hp)
+    exact ⟨p218_l04 c hy edge,⟨c,hc,c.back p,hy,edge,rfl⟩,pc⟩
+  compatible := by
+    rintro _ ⟨c,hc,y,hy,ey,rfl⟩ _ ⟨d,hd,z,hz,ez,rfl⟩
+    exact restrictedPositive hk (a.compatible c hc d hd) hy ey hz ez
+
+-- The raw restriction atlas is oriented. To use the outward-first
+-- convention, change just one boundary coordinate by the sign
+-- (-1)^(k+1), where k+1 is the dimension before restriction.
+private lemma boundaryAxes (hk : 0 < k) :
+    ∃ A : R k →L[ℝ] R k, Involutive A ∧
+      LinearMap.det A.toLinearMap = (-1:ℝ)^(k+1) := by
+  let first : Fin k := ⟨0,hk⟩
+  let sign (i : Fin k) := if i = first then (-1:ℝ)^(k+1) else 1
+  let A : R k →L[ℝ] R k := LinearMap.toContinuousLinearMap
+    { toFun := fun v i => sign i * v i
+      map_add' := by intro x y; funext i; exact mul_add _ _ _
+      map_smul' := by intro t x; funext i; exact mul_left_comm _ _ _ }
+  refine ⟨A,?_,?_⟩
+  · intro v
+    funext i
+    change sign i * (sign i * v i) = v i
+    by_cases h : i = first
+    · rw [← mul_assoc,← sq]
+      simp only [sign,if_pos h]
+      rw [← pow_mul,mul_comm (k+1),pow_mul]
+      simp
+    · simp [sign,h]
+  · have matrix : LinearMap.toMatrix' A.toLinearMap = Matrix.diagonal sign := by
+      ext i j
+      rw [LinearMap.toMatrix'_apply,Matrix.diagonal_apply]
+      change sign i * (Pi.single j (1:ℝ) : R k) i = _
+      by_cases h : i = j <;> simp [h]
+    rw [← LinearMap.det_toMatrix',matrix,Matrix.det_diagonal]
+    simp [sign]
+
+private def reframe (A : R k →L[ℝ] R k) (inv : Involutive A)
+    (c : Patch M k) (full : c.model = .full k) : Patch M k := by
+  have inSource {x} (hx : A x ∈ c.V) : A x ∈ source c := by
+    unfold source; rw [full]; exact ⟨hx,mem_univ _⟩
+  refine
+    { model := .full k
+      V := A ⁻¹' c.V
+      W := c.W
+      openV := c.openV.preimage A.continuous
+      openW := c.openW
+      φ := c.φ ∘ A
+      back := A ∘ c.back
+      into := fun _ hx => c.into (inSource hx.1)
+      onto := ?_
+      left := ?_
+      right := ?_
+      smooth := fun x hx => (c.smooth _ (inSource hx.1)).comp x A.contDiff.contDiffAt
+      rank := ?_
+      backCont := A.continuous.comp_continuousOn c.backCont }
+  · intro p hp
+    refine ⟨?_,mem_univ _⟩
+    change A (A (c.back p)) ∈ c.V
+    rw [inv]; exact (c.onto hp).1
+  · intro x hx
+    simp only [comp_apply,c.left (inSource hx.1),inv x]
+  · intro p hp
+    simp only [comp_apply,inv _,c.right hp]
+  · intro x hx
+    rw [((c.smooth _ (inSource hx.1)).differentiableAt (by simp)).hasFDerivAt.comp x
+      A.hasFDerivAt |>.fderiv]
+    exact (c.rank _ (inSource hx.1)).comp inv.injective
+
+private lemma reframeTarget {A : R k →L[ℝ] R k} (inv : Involutive A)
+    {c d : Patch M k} (hc : c.model = .full k) (hd : d.model = .full k)
+    (pos : positive c d) {x} (hx : x ∈ Overlap c (reframe A inv d hd)) :
+    0 < LinearMap.det A.toLinearMap *
+      LinearMap.det (fderivWithin ℝ (Transition c (reframe A inv d hd))
+        (Overlap c (reframe A inv d hd)) x).toLinearMap := by
+  have both : x ∈ Overlap c d := hx
+  have diff := (((p218_l35 c d) x both).differentiableWithinAt (by simp)).hasFDerivWithinAt
+  have deriv := A.hasFDerivAt.comp_hasFDerivWithinAt x diff
+  have derivative := deriv.fderivWithin (uniqueDiffWithinAt_of_mem_nhds (overlap_open hc both))
+  change 0 < LinearMap.det A.toLinearMap *
+    LinearMap.det (fderivWithin ℝ (A ∘ Transition c d) (Overlap c d) x).toLinearMap
+  have square : A.toLinearMap.comp A.toLinearMap = LinearMap.id :=
+    LinearMap.ext fun y => inv y
+  rw [derivative,ContinuousLinearMap.toLinearMap_comp,LinearMap.det_comp,← mul_assoc,
+    ← LinearMap.det_comp,square,LinearMap.det_id,one_mul]
+  exact pos x both
+
+private lemma reframePositive {A : R k →L[ℝ] R k} (inv : Involutive A)
+    {c d : Patch M k} (hc : c.model = .full k) (hd : d.model = .full k)
+    (pos : positive c d) : positive (reframe A inv c hc) (reframe A inv d hd) := by
+  let C := reframe A inv c hc
+  let B := reframe A inv d hd
+  intro x hx
+  have both : A x ∈ Overlap c B := by
+    refine ⟨⟨hx.1.1,?_⟩,hx.2⟩
+    rw [hc]; exact mem_univ _
+  have diff := (((p218_l35 c B) _ both).differentiableWithinAt (by simp)).hasFDerivWithinAt
+  have deriv := (diff.hasFDerivAt (overlap_open hc both)).comp x A.hasFDerivAt
+  change 0 < LinearMap.det (fderivWithin ℝ (Transition c B ∘ A) (Overlap C B) x).toLinearMap
+  rw [deriv.hasFDerivWithinAt.fderivWithin
+    (uniqueDiffWithinAt_of_mem_nhds (overlap_open (c := C) (d := B) rfl hx)),
+    ContinuousLinearMap.toLinearMap_comp,LinearMap.det_comp,mul_comm]
+  exact reframeTarget inv hc hd pos both
+
+theorem p218_l20_induced (a : Orientation M (k+1)) (hk : 0 < k) :
+    (∃ b : Orientation (Boundary M (k+1)) k, b.atlas = restrictedCharts a) ∧
+    ∃ b : Orientation (Boundary M (k+1)) k, OutwardFirstBoundary a b := by
+  let r := restrictedOrientation a hk
+  have full (c) (hc : c ∈ r.atlas) : c.model = .full k := by
+    obtain ⟨d,_,y,hy,e,rfl⟩ := hc
+    rfl
+  obtain ⟨A,inv,sign⟩ := boundaryAxes hk
+  let B (c : r.atlas) := reframe A inv c.val (full _ c.property)
+  let b : Orientation (Boundary M (k+1)) k :=
+    { pos := hk
+      atlas := range B
+      covers := by
+        intro p hp
+        obtain ⟨c,hc,mem⟩ := r.covers p hp
+        exact ⟨B ⟨c,hc⟩,mem_range_self _,mem⟩
+      compatible := by
+        rintro _ ⟨c,rfl⟩ _ ⟨d,rfl⟩
+        exact reframePositive inv (full _ c.property) (full _ d.property)
+          (r.compatible _ c.property _ d.property) }
+  refine ⟨⟨r,rfl⟩,b,?_⟩
+  rintro c hc y hy e _ ⟨d,rfl⟩
+  dsimp only
+  intro x hx
+  have mem : p218_l04 c hy e ∈ r.atlas := ⟨c,hc,y,hy,e,rfl⟩
+  rw [← sign]
+  exact reframeTarget inv (full _ mem) (full _ d.property)
+    (r.compatible _ mem _ d.property) hx
+
+abbrev InducedBoundaryOrientation := @p218_l20_induced
+
+end BoundaryOrientation
+
 end Lebl.TastyBitsOfSeveralComplexVariables.AppendixC

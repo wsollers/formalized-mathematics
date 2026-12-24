@@ -152,7 +152,6 @@
     {"id":"p217_l08_strict","pdf":[217,217],"lines":[8,8],"issue":"Inclusion always holds, but strictness fails for the full-space patch. The diagram illustrates a lower-dimensional case."},
     {"id":"p217_l34","pdf":[217,217],"lines":[32,37],"issue":"The local homeomorphisms and transition regularity are available; no abstract manifold instance has been constructed with the corresponding boundary model."},
     {"id":"p217_l49_original","pdf":[217,217],"lines":[47,49],"issue":"The frontier need not belong to the open domain. Using the closure instead needs local smooth flattening and half-space charts, not merely the identity on the domain."},
-    {"id":"p218_l20_induced","pdf":[218,218],"lines":[20,21],"issue":"A proof that the restricted transitions have positive tangential determinant at every face is missing. Raw restriction also needs the outward-first comparison sign in odd chart dimension for Stokes."},
     {"id":"p218_l37","pdf":[218,218],"lines":[37,38],"issue":"Still need the signed minor change-of-variables law across overlaps and a justified common refinement of the sums, including the noncompact case."},
     {"id":"p218_l38","pdf":[218,218],"lines":[37,40],"issue":"No construction of compatible directions on every connected component of a general one-manifold with possible endpoints."},
     {"id":"p218_l40","pdf":[218,218],"lines":[39,40],"issue":"The sign obstruction is proved, but not an embedded strip atlas and derivation of a nowhere-zero sign-reversing density from a supposed orientation."},
