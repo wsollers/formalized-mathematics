@@ -1,4 +1,5 @@
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Deformation
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Transport
 
 noncomputable section
 namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
@@ -204,5 +205,237 @@ theorem lemma_2_5_7 (d : Chapter00.p006_l08 U) :
     p092_l09 U ↔ ∀ p ∈ frontier U, ∃ W, IsOpen W ∧ p ∈ W ∧ p092_l09 (U ∩ W) :=
   ⟨fun h p _ => ⟨univ,isOpen_univ,mem_univ p,by rwa [inter_univ]⟩,exercise_2_5_15 d⟩
 abbrev HartogsBoundaryLocal := @lemma_2_5_7
+
+section LocalBarrier
+
+open scoped ContDiff
+variable {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℂ X]
+  {p : X} {D : Set X} {s : X → ℝ}
+
+-- Apply Example 2.5.4 after translating and scaling the ball.
+private lemma ballBarrier [FiniteDimensional ℂ X] (p : X) {r : ℝ} (hr : 0 < r) :
+    ∃ g : X → ℝ, ContinuousOn g (ball p r) ∧
+      p084_l03 (ball p r) (fun x => g x) ∧ definition_2_5_3 (ball p r) g := by
+  let T (x : X) := r⁻¹ • (x-p)
+  let S (y : X) := r • y + p
+  have forward : MapsTo T (ball p r) (ball 0 1) := by
+    intro x hx
+    rw [mem_ball,dist_eq_norm] at hx
+    rw [mem_ball,dist_zero_right]
+    unfold T
+    rw [norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr hr),inv_mul_lt_iff₀ hr,mul_one]
+    exact hx
+  have back : MapsTo S (ball 0 1) (ball p r) := by
+    intro y hy
+    rw [mem_ball,dist_zero_right] at hy
+    rw [mem_ball,dist_eq_norm]
+    unfold S
+    rw [add_sub_cancel_right,norm_smul,Real.norm_eq_abs,abs_of_pos hr]
+    simpa using mul_lt_mul_of_pos_left hy hr
+  obtain ⟨cont,psh,exhaust,_⟩ := example_2_5_4 (E := X)
+  have continuous : ContinuousOn (logBarrier ∘ T) (ball p r) :=
+    cont.comp (by unfold T; fun_prop) forward
+  refine ⟨_,continuous,⟨fun _ _ => EReal.coe_ne_top _,
+    (continuous_coe_real_ereal.comp_continuousOn continuous).upperSemicontinuousOn,?_⟩,?_⟩
+  · intro a v
+    have eq : T ∘ line a v = line (T a) (r⁻¹ • v) := by
+      ext z
+      simp only [Function.comp_apply,T,line,show a + z • v - p = a - p + z • v by abel,
+        smul_add,smul_comm r⁻¹ z]
+    change p078_l30 _ (((fun y => (logBarrier y : EReal)) ∘ T) ∘ line a v)
+    rw [Function.comp_assoc,eq]
+    apply (psh.2.2 _ _).mono
+    rw [← eq]
+    exact fun _ hz => forward hz
+  · intro c
+    apply ((exhaust c).image (by unfold S; fun_prop) back).mono
+    intro x hx
+    exact ⟨T x,⟨forward hx.1,hx.2⟩,by simp [T,S,smul_inv_smul₀ hr.ne']⟩
+
+private lemma nonnegativeTrace (opened : IsOpen D) (smooth : ContDiffOn ℝ 2 s D)
+    (positive : ∀ x ∈ D, ∀ c, 0 ≤ (p066_l90 s x c c).re) :
+    p084_l03 D (fun x => s x) := by
+  refine ⟨fun _ _ => EReal.coe_ne_top _,
+    (continuous_coe_real_ereal.comp_continuousOn smooth.continuousOn).upperSemicontinuousOn,?_⟩
+  intro a v
+  have affine : ContDiff ℝ 2 (line a v) := by unfold line; fun_prop
+  apply (proposition_2_4_6 (opened.preimage affine.continuous)
+    (smooth.comp affine.contDiffOn (fun _ h => h))).mpr
+  intro z hz
+  rw [lineLaplacian opened smooth a v hz]
+  exact mul_nonneg (by norm_num) (positive _ hz v)
+
+-- The text takes an actual ball cut. On a sufficiently small ball
+-- the nonlinear remainder of s is 1/4-Lipschitz. This makes the
+-- portion above the graph star-shaped about p + (r/2) n.
+private lemma connectedGraphCut {n : X} (unit : ‖n‖ = 1)
+    (equation : oriented ∞ D p s) (shift : ∀ y t, s (y + t • n) = s y - t) :
+    ∃ V ∈ 𝓝 p, ∀ r : ℝ, 0 < r → ball p r ⊆ V → IsConnected (D ∩ ball p r) := by
+  obtain ⟨smooth,_,zero,_⟩ := local_data equation.1
+  let L := fderiv ℝ s p
+  let g (x : X) := s x - L x
+  have regular : ContDiffAt ℝ 1 g p := (smooth.of_le (by simp)).sub L.contDiff.contDiffAt
+  have flat : fderiv ℝ g p = 0 := by
+    unfold g
+    rw [fderiv_fun_sub (smooth.differentiableAt (by simp)) L.differentiableAt,
+      L.fderiv,show fderiv ℝ s p = L by rfl,sub_self]
+  obtain ⟨V,hV,lip⟩ := regular.exists_lipschitzOnWith_of_nnnorm_lt (1/4) (by rw [flat]; norm_num)
+  refine ⟨_,inter_mem hV equation.2,?_⟩
+  intro r hr sub
+  have sign (x) (hx : x ∈ ball p r) : x ∈ D ↔ s x < 0 := (sub hx).2.1
+  have estimate (x y) (hx : x ∈ ball p r) (hy : y ∈ ball p r) :
+      g x - g y ≤ (1/4:ℝ) * ‖x-y‖ := by
+    have bound := lip.dist_le_mul x (sub hx).1 y (sub hy).1
+    rw [Real.dist_eq,dist_eq_norm] at bound
+    exact (le_abs_self _).trans (by simpa using bound)
+  let q := p + (r/2) • n
+  have inside : q ∈ ball p r := by
+    rw [mem_ball,dist_eq_norm]
+    unfold q
+    rw [add_sub_cancel_left,norm_smul,Real.norm_eq_abs,abs_of_pos (half_pos hr),unit,mul_one]
+    exact half_lt_self hr
+  have hq : q ∈ D ∩ ball p r :=
+    ⟨(sign _ inside).mpr (by unfold q; rw [shift,zero]; linarith),inside⟩
+  suffices star : StarConvex ℝ q (D ∩ ball p r) from (star.isPathConnected hq).isConnected
+  intro x hx a b ha hb sum
+  have hp := mem_ball_self (x := p) hr
+  have yBall := (convex_ball p r) inside hx.2 ha hb sum
+  refine ⟨(sign _ yBall).mpr ?_,yBall⟩
+  let w := a • p + b • x
+  have hw : w ∈ ball p r := (convex_ball p r) hp hx.2 ha hb sum
+  have dx : ‖x - p‖ < r := by rw [← dist_eq_norm]; exact hx.2
+  have same : w - x = a • (p - x) := by
+    unfold w
+    rw [show b = 1 - a by linarith,sub_smul,one_smul,smul_sub]
+    abel
+  have err := estimate w x hw hx.2
+  rw [same,norm_smul,Real.norm_eq_abs,abs_of_nonneg ha,norm_sub_rev] at err
+  have err' := mul_le_mul_of_nonneg_left (estimate x p hx.2 hp) ha
+  have linear : L w = a * L p + b * L x := by simp [w]
+  rw [show a • q + b • x = w + (a * (r/2)) • n by
+    unfold q w; rw [smul_add,mul_smul]; abel,shift]
+  unfold g at err err'
+  rw [linear] at err
+  rw [zero] at err'
+  have nonpositive := mul_nonpos_of_nonneg_of_nonpos hb ((sign x hx.2).mp hx.1).le
+  have strict : a * ‖x-p‖ + b * s x < a * r := by
+    rcases ha.eq_or_lt with equal|pos
+    · have one : b = 1 := by linarith
+      simpa [← equal,one] using (sign x hx.2).mp hx.1
+    · linarith [mul_lt_mul_of_pos_left dx pos]
+  linarith [congrArg (· * s x) sum,congrArg (· * L x) sum]
+
+private lemma graphExhaustion [FiniteDimensional ℂ X]
+    (domain : p066_l69 false D) (hp : p ∈ frontier D) :
+    ∃ W, IsOpen W ∧ p ∈ W ∧ p092_l09 (D ∩ W) := by
+  obtain ⟨n,s,unit,equation,shift,_,testNear⟩ := p096_l48 domain hp
+  have smooth := (local_data equation.1).1
+  obtain ⟨M,_,estimate⟩ := p096_l88 smooth unit testNear
+  let A : ℝ := 3^4 * M^2 / 4 + 1
+  have large : 3^4 * M^2 / 4 ≤ A := (lt_add_one _).le
+  have regular : ∀ᶠ x in 𝓝 p, ContDiffAt ℝ 2 s x :=
+    (smooth.of_le (WithTop.coe_le_coe.mpr le_top : 2 ≤ (∞ : WithTop ℕ∞))).eventually (by simp)
+  obtain ⟨V,hV,connected⟩ := connectedGraphCut unit equation shift
+  obtain ⟨r,hr,sub⟩ := Metric.mem_nhds_iff.mp (inter_mem hV ((regular.and equation.2).and estimate))
+  have all {x} (hx : x ∈ ball p r) := (sub hx).2
+  let B := ball p r
+  have sign (x) (hx : x ∈ B) : x ∈ D ↔ s x < 0 := (all hx).1.2.1
+  have openCut : IsOpen (D ∩ B) := domain.1.1.inter isOpen_ball
+  let C := D ∩ B
+  refine ⟨B,isOpen_ball,mem_ball_self hr,?_⟩
+  have inBall : C ⊆ B := inter_subset_right
+  have negative (x) (hx : x ∈ C) : s x < 0 := (sign x (inBall hx)).mp hx.1
+  have twice : ContDiffOn ℝ 2 (definerBarrier s A) C := by
+    intro x hx
+    have logTerm := ((all (inBall hx)).1.1.neg.log (neg_pos.mpr (negative x hx)).ne').neg
+    exact (logTerm.add (contDiffAt_const.mul (contDiffAt_id.norm_sq ℂ))).contDiffWithinAt
+  have positive := nonnegativeTrace openCut twice fun x hx c =>
+    (p097_l112 (all (inBall hx)).1.1 (negative x hx) (all (inBall hx)).2.2 large c).2
+  obtain ⟨g,cont,psh,exhaust⟩ := ballBarrier p hr
+  refine ⟨⟨openCut,connected r hr (fun _ h => (sub h).1)⟩,
+    fun x => max (definerBarrier s A x) (g x),twice.continuousOn.sup (cont.mono inBall),
+    psh_max positive (psh.mono inBall),fun t => ?_⟩
+  -- The ball exhaustion excludes the sphere. The other term then
+  -- keeps the closure of the sublevel on the negative side of s.
+  let K := {x ∈ C | max (definerBarrier s A x) (g x) < t}
+  have compact := (exhaust t).mono (L := K)
+    (fun _ h => ⟨inBall h.1,(max_lt_iff.mp h.2).2⟩)
+  refine ⟨compact.1,fun x hx => ⟨(sign x (compact.2 hx)).mpr ?_,compact.2 hx⟩⟩
+  haveI : (𝓝[K] x).NeBot := mem_closure_iff_nhdsWithin_neBot.mp hx
+  have lower : Real.exp (-t) ≤ -s x := by
+    apply ge_of_tendsto ((all (compact.2 hx)).1.1.continuousAt.continuousWithinAt
+      (s := K)).neg
+    filter_upwards [self_mem_nhdsWithin] with y hy
+    have term : -Real.log (-s y) + A * ‖y‖^2 < t := (max_lt_iff.mp hy.2).1
+    apply (Real.le_log_iff_exp_le (neg_pos.mpr (negative y hy.1))).mp
+    linarith [show 0 ≤ A * ‖y‖^2 by unfold A; positivity]
+  linarith [Real.exp_pos (-t)]
+
+-- The coordinate space used for domains has the product norm.
+-- Pass to the Euclidean norm for the orthogonal split on pp. 96–97.
+private lemma leviInEuclideanSpace (domain : p066_l69 false U) :
+    p066_l69 false (euclideanDomain U) := by
+  let e := (euclid n).symm
+  have hypersurface : definition_2_2_1 ∞ (frontier U) := by
+    intro p hp
+    obtain ⟨r,hr⟩ := domain.2.1.2 p hp
+    exact ⟨r,hr.1⟩
+  have transport := proposition_2_2_6 isOpen_univ isOpen_univ
+    (e.symm.contDiff.restrict_scalars ℝ).contDiffOn (e.contDiff.restrict_scalars ℝ).contDiffOn
+    (mapsTo_univ _ _) (mapsTo_univ _ _) (fun z _ => e.apply_symm_apply z)
+    (fun z _ => e.symm_apply_apply z) (subset_univ _) hypersurface
+  have boundary (x) (hx : x ∈ frontier (euclideanDomain U)) :
+      ∃ r, oriented ∞ (euclideanDomain U) x r ∧ leviTest false r x := by
+    have side : e x ∈ frontier U := by
+      change x ∈ e.toHomeomorph ⁻¹' frontier U
+      rw [Homeomorph.preimage_frontier]
+      exact hx
+    obtain ⟨_,r,hr,positive⟩ := domain.2.2.2 _ side
+    have pull := ((transport.2 _ side).2 r hr.1).1
+    have edge : e.symm '' frontier U = frontier (euclideanDomain U) :=
+      (congrFun e.toHomeomorph.image_symm (frontier U)).trans (e.toHomeomorph.preimage_frontier U)
+    rw [e.symm_apply_apply,edge] at pull
+    refine ⟨r ∘ e,⟨pull,?_⟩,?_⟩
+    · change ∀ᶠ y in 𝓝 x, (y ∈ e ⁻¹' U ↔ _ ) ∧
+        (y ∉ closure (e.toHomeomorph ⁻¹' U) ↔ 0 < (r ∘ e) y)
+      rw [← e.toHomeomorph.preimage_closure]
+      exact e.continuous.continuousAt.eventually hr.2
+    · have twice : ContDiffAt ℝ 2 r (e x) :=
+        (local_data hr.1).1.of_le (WithTop.coe_le_coe.mpr le_top)
+      have chain := p071_l207 (e.contDiff.contDiffAt (x := x)) twice
+      exact (((chain.2 e.toLinearEquiv (fun v => by rw [e.fderiv]; rfl)).2.2 false).mpr positive)
+  have smooth : p054_l25 (euclideanDomain U) :=
+    ⟨domain.1.1.preimage e.continuous,fun x hx => (boundary x hx).imp fun _ h => h.1⟩
+  exact ⟨⟨smooth.1,e.toHomeomorph.isConnected_preimage.mpr domain.1.2⟩,
+    smooth,by simp,fun x hx => ⟨smooth,boundary x hx⟩⟩
+
+theorem p098_l77 (domain : p066_l69 false U) :
+    (∀ p ∈ frontier U, ∃ W, IsOpen W ∧ p ∈ W ∧ p092_l09 (U ∩ W)) ∧ p092_l09 U := by
+  suffices near : ∀ p ∈ frontier U, ∃ W, IsOpen W ∧ p ∈ W ∧ p092_l09 (U ∩ W) from
+    ⟨near,(lemma_2_5_7 domain.1).mpr near⟩
+  intro p hp
+  let e := euclid n
+  have edge : e p ∈ frontier (euclideanDomain U) := by
+    change e p ∈ frontier (e.symm.toHomeomorph ⁻¹' U)
+    rw [← Homeomorph.preimage_frontier]
+    simpa using hp
+  obtain ⟨W,op,pw,d,f,cont,psh,exhaust⟩ :=
+    graphExhaustion (leviInEuclideanSpace domain) edge
+  have eq : U ∩ e ⁻¹' W = e ⁻¹' (euclideanDomain U ∩ W) := by
+    ext x
+    simp [euclideanDomain,e]
+  refine ⟨e ⁻¹' W,op.preimage e.continuous,pw,?_⟩
+  rw [eq]
+  have maps : MapsTo e (e ⁻¹' (euclideanDomain U ∩ W)) (euclideanDomain U ∩ W) :=
+    fun _ hx => hx
+  have back : MapsTo e.symm (euclideanDomain U ∩ W) (e ⁻¹' (euclideanDomain U ∩ W)) :=
+    fun _ hx => by simpa using hx
+  exact ⟨⟨d.1.preimage e.continuous,e.toHomeomorph.isConnected_preimage.mpr d.2⟩,
+    f ∘ e,cont.comp e.continuous.continuousOn maps,psh.linear e.toContinuousLinearMap maps,
+    fun t => ((exhaust t).image e.symm.continuous.continuousOn back).mono
+      fun x hx => ⟨e x,⟨maps hx.1,hx.2⟩,e.symm_apply_apply x⟩⟩
+abbrev LeviImpliesHartogs := @p098_l77
+
+end LocalBarrier
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
