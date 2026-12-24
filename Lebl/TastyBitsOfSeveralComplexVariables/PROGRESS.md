@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 66 | 5 | 0 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 254 | 8 | 3 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 344 | 18 | 16 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 345 | 18 | 16 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 155 | 5 | 22 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 182 | 3 | 39 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1795** | **103** | **143** |
+| **Total** | **371 of 371 exercise headings** | **1796** | **103** | **143** |
 
 ## Chapter00
 
@@ -104,7 +104,7 @@ and versions for Hausdorff spaces and bounded domains, respectively.
 
 ## Chapter02
 
-The 378 records cover all 122 exercise headings, including 32 lettered
+The 379 records cover all 122 exercise headings, including 32 lettered
 parts under 13 headings. The 158 exercise records also distinguish separate
 claims, corrections and counterexamples. Of those records 145 have proof
 drafts, four reuse other results and 9 are open.
@@ -117,6 +117,15 @@ criteria. The Cartan–Thullen argument uses the rotated polydisc and
 multi-index Cauchy estimates from the text. For complete
 Reinhardt domains the drafts relate logarithmic convexity, a single power
 series, domains of holomorphy and Hartogs pseudoconvexity.
+
+The [scaling hint for Exercise 2.6.19](Chapter02/Reinhardt.lean) on
+p. 102 (`p102_l56`) remains open as false. The existing counterexample
+uses a zero product. The new proof (`p102_l56_corrected`) identifies
+exactly when the hint works. If every coordinate with positive weight
+is nonzero, divide the threshold by the product to get a factor above
+one. Otherwise a zero coordinate has a positive rounded exponent for
+every positive index, leaving just the constant term. A coordinate
+of weight zero does not affect either case.
 
 [Exercise 2.1.6(a)](Chapter02/Domains.lean) on p. 48 uses the
 suggested principal root. On the closed right half-plane the real

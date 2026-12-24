@@ -117,4 +117,38 @@ theorem p102_l56_counterexample : (0 : ℝ) < Real.exp 0 ∧
     ¬ ∃ ε : ℝ, 0 < ε ∧ (1+ε)*0 = Real.exp 0 := by simp
 abbrev ZeroProductHintFailure := p102_l56_counterexample
 
+-- Only coordinates carrying positive weight obstruct the scaling in
+-- Lebl's hint. At a zero of such a coordinate the series stops at k = 0.
+theorem p102_l56_corrected {a : Fin n → ℝ} (weights : ∀ i, 0 ≤ a i)
+    {β : ℝ} {z : Space n} (inside : z ∈ p102_l25 a β) :
+    ((∃ ε : ℝ, 0 < ε ∧ (1 + ε) * (∏ i, ‖z i‖ ^ a i) = Real.exp β) ↔
+      ∀ i, 0 < a i → z i ≠ 0) ∧
+    ((∃ i, 0 < a i ∧ z i = 0) → ∀ k : ℕ, 0 < k → p102_l38 a β z k = 0) := by
+  constructor
+  · constructor
+    · rintro ⟨ε, _, scale⟩ i positive zero
+      have vanishes : (∏ j, ‖z j‖ ^ a j) = 0 :=
+        Finset.prod_eq_zero (Finset.mem_univ i) (by
+          rw [zero, norm_zero, Real.zero_rpow positive.ne'])
+      rw [vanishes, mul_zero] at scale
+      exact (Real.exp_pos β).ne scale
+    intro nonzero
+    let P := ∏ i, ‖z i‖ ^ a i
+    have positive : 0 < P := by
+      apply Finset.prod_pos
+      intro i _
+      rcases (weights i).eq_or_lt with inactive | active
+      · rw [← inactive, Real.rpow_zero]
+        exact one_pos
+      exact Real.rpow_pos_of_pos (norm_pos_iff.mpr (nonzero i active)) _
+    refine ⟨Real.exp β / P - 1, sub_pos.mpr ((one_lt_div positive).mpr inside), ?_⟩
+    rw [add_sub_cancel, div_mul_cancel₀ _ positive.ne']
+  rintro ⟨i, positive, zero⟩ k hk
+  have exponent : 0 < ⌈(k : ℝ) * a i⌉₊ :=
+    Nat.ceil_pos.mpr (mul_pos (by exact_mod_cast hk) positive)
+  have vanishes : (∏ j, z j ^ ⌈(k : ℝ) * a j⌉₊) = 0 :=
+    Finset.prod_eq_zero (Finset.mem_univ i) (by rw [zero, zero_pow exponent.ne'])
+  rw [p102_l38, vanishes, mul_zero]
+abbrev RoundedSeriesScalingCriterion := @p102_l56_corrected
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
