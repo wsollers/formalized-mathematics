@@ -1210,3 +1210,19 @@ The lower bound for a countable covering uses Theorems 1.5.7 and
 coordinate product. For the upper bound enlarge all sides by a common
 margin. For an open box with positive widths a single sufficiently
 small margin also shrinks each side strictly inside the box.
+
+## Section 7.2. Examples and products
+
+Use the inverse image under the unique coordinate projection to
+represent a subset of the real line. For the explicit rational cover,
+center the jth interval at the jth enumerated rational and allot it
+width ε divided by 2 raised to j+2. The sum is ε/2. In the plane
+the x-axis is covered by horizontal segments of zero outer area.
+
+Products in Exercise 7.2.2 use concatenated coordinate vectors.
+For a fixed box in one factor its cost is finite, so take the
+infimum in the other factor. For the second infimum the multiplier
+can be infinite. Choose the order to leave a finite multiplier in
+that step whenever possible. When both factors have infinite outer
+measure the upper bound is immediate. A zero multiplier is handled
+separately using the existence of a countable cover.

@@ -258,3 +258,7 @@ import Tao.Analysis2.Chapter07.SliceIntegrals
 import Tao.Analysis2.Chapter07.FiniteBoxCover
 import Tao.Analysis2.Chapter07.ClosedBoxMeasure
 import Tao.Analysis2.Chapter07.OpenBoxMeasure
+import Tao.Analysis2.Chapter07.OuterOnLine
+import Tao.Analysis2.Chapter07.ShortIntervals
+import Tao.Analysis2.Chapter07.PlanarLength
+import Tao.Analysis2.Chapter07.ProductCovers
