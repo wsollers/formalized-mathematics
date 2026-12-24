@@ -1181,3 +1181,17 @@ sets, including those whose membership follows from the other axioms.
 The predicate `H` is kept separate to prove the dependencies between
 the axioms. Nonnegative extended sums use `ENNReal`. All countable
 families can be indexed in the lowest universe by an injection into ℕ.
+
+## Section 7.2. Countable covers
+
+A box stores ordered endpoints. Its open set is defined by strict
+coordinatewise inequalities. A strict inequality in the product
+partial order alone would allow a point on a face. Keep the real
+product of widths and pass to nonnegative extended reals for costs.
+The infimum ranges over a set of possible prices. Each price is
+witnessed by an arbitrary countable index type and a family of boxes,
+including the empty family for the empty set. Translation invariance
+uses the original cover and the cover shifted back. For subadditivity
+use a numbering starting at zero and charge the error at index j
+at most ε times 2 to the power −(j+1). A dependent sum combines all
+chosen covers.

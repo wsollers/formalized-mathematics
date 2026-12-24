@@ -251,3 +251,6 @@ import Tao.Analysis2.Chapter07.RiemannLimits
 import Tao.Analysis2.Chapter07.FivePieces
 import Tao.Analysis2.Chapter07.MeasureGoal
 import Tao.Analysis2.Chapter07.DisjointPieces
+import Tao.Analysis2.Chapter07.OpenBoxes
+import Tao.Analysis2.Chapter07.BoxCovers
+import Tao.Analysis2.Chapter07.OuterProperties
