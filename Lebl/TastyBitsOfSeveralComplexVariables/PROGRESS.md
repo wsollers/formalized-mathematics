@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 246 modules and the book aggregate is
+The build target for all 247 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 241 source records
+[issue register](coverage/issues.json) tracks the 240 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 214 | 15 | 59 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 215 | 15 | 58 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1685** | **103** | **241** |
+| **Total** | **371 of 371 exercise headings** | **1686** | **103** | **240** |
 
 ## Chapter00
 
@@ -648,7 +648,7 @@ Source pages, drafts and records were reviewed as text and images only.
 
 The 288 records cover 66 exercise headings (9, 11, 4, 7, 9, 8, 11 and 7
 by section). The 87 exercise records include subparts, alternatives,
-counterexamples and intermediate claims: 64 drafts, 23 open. The distinct
+counterexamples and intermediate claims: 65 drafts, 22 open. The distinct
 exercise labels across Chapters 1–6 match the source: 66, 122, 42, 57, 18
 and 66. This is an inventory, not a count of solved exercises.
 
@@ -771,6 +771,13 @@ specialized roots are simple, so the maximum geometric count equals
 the degree. The label products agree there by permutation invariance
 and vanish together at every collision. This proof does not assume
 the connectedness assertion still open in Exercise 6.6.2.
+
+Exercise 6.6.1 (p. 189, `exercise_6_6_1`) uses the connected
+regular locus criterion of Exercise 6.7.3. The supplied proof of
+nonredundancy confines both factors' roots near zero and takes a
+simple fiber there. Positive degrees give a root on each side and
+simplicity prevents either from belonging to the other factor.
+The two proper zero sets would decompose the hypersurface.
 
 Open work includes the general analytic Nullstellensatz,
 singular-locus analyticity and dimension bounds, component factors,

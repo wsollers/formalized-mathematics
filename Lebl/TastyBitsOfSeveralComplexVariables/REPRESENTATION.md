@@ -586,6 +586,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   `GenericRoots.family` specializes a polynomial of germs to a germ
   of polynomials. It commutes with vertical differentiation and
   transfers the cleared Bézout identity to a common neighborhood.
+- For Exercise 6.6.1 (p. 189) a complex linear coordinate
+  identification expresses the product cylinder inside the space
+  used by `Reg`. It suffices to assume that simple fibers accumulate
+  at zero. This follows immediately from the printed open dense set.
+  Either factor of degree zero is identically one on the entire base.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**

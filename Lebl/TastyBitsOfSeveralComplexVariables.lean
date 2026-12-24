@@ -198,6 +198,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Hypervarieties
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.RegularLocus
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Curves
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Components
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.IrreducibleSheets
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Decomposition
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Segre
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Smooth
