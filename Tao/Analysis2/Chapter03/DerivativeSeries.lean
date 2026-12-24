@@ -1,8 +1,8 @@
 import Tao.Analysis2.Chapter03.UniformDerivatives
-import Tao.Analysis2.Chapter03.UniformSeriesTest
+import Tao.Analysis2.Chapter03.TermwiseDifferentiation
 
-/-! Corollary 3.7.3. Apply the M-test to the derivatives, then Theorem 3.7.1
-to the finite sums (PDF 71). -/
+/-! Application of the derivative series test for the relative slope representation
+used in Exercise 4.7.10(d). The closed interval proof is in TermwiseDifferentiation. -/
 
 namespace Tao.Analysis2.Chapter03
 
@@ -12,16 +12,6 @@ open Chapter01 Chapter02 Set Tao.Analysis1.Chapter07 Tao.Analysis1.Chapter10 Tao
 open scoped Classical
 
 variable {a b x₀ : ℝ} {F D : ℕ → ℝ → ℝ}
-
-abbrev SeriesOnInterval (a b : ℝ) (D : ℕ → ℝ → ℝ) (g : ℝ → ℝ) :=
-  UniformSeries (fun n (x : ↥(Icc a b)) => D n x) (fun x => g x)
-
-theorem compactSegmentBounded {f : ℝ → ℝ} (h : ContinuousOn f (Icc a b)) :
-    BoundedRangeIn RealDistance (fun x : ↥(Icc a b) => f x) := by
-  have hi : CompactIn (dist : ↥(Icc a b) → ↥(Icc a b) → ℝ) :=
-    (compactBridge _).mpr isCompact_Icc
-  obtain ⟨M,hM,hb⟩ := compactBound hi (continuousBridge.mpr (continuousOn_iff_continuous_restrict.mp h))
-  exact boundedByConstant hM.le hb
 
 theorem finiteDerivativeSums (hd : ∀ n, 0 < n → Antiderivative (Icc a b) (D n) (F n))
     (N : ℕ) : Antiderivative (Icc a b) (FunctionSum D N) (FunctionSum F N) := by
@@ -37,7 +27,7 @@ theorem finiteDerivativeSums (hd : ∀ n, 0 < n → Antiderivative (Icc a b) (D 
     rw [functionSumSucc,functionSumSucc]
     exact fun x hx => theorem_10_1_13_c (ih x hx) (hd (N+1) (by omega) x hx)
 
-theorem corollary_3_7_3 (hd : ∀ n, 0 < n → Antiderivative (Icc a b) (D n) (F n))
+theorem derivativeSeriesOnSet (hd : ∀ n, 0 < n → Antiderivative (Icc a b) (D n) (F n))
     (hc : ∀ n, 0 < n → ContinuousOn (D n) (Icc a b))
     (hs : Absolute (normTerms (fun n (x : ↥(Icc a b)) => D n x)))
     (hx₀ : x₀ ∈ Icc a b) (hl : SeriesConverges (fun i => F (i+1) x₀)) :
@@ -62,10 +52,6 @@ theorem corollary_3_7_3 (hd : ∀ n, 0 < n → Antiderivative (Icc a b) (D n) (F
   have hl' : ConvergesIn RealDistance 1 (fun n => FunctionSum F n x₀) L := convergenceBridge.mpr hL
   obtain ⟨hφ,hφ'⟩ := uniformDerivativesOnSet (fun N _ => finiteDerivativeSums hd N) hD ht hx₀ hl'
   exact ⟨_,G,hφ,ht,hφ'⟩
-
-abbrev DifferentiateUniformSeries := @corollary_3_7_3
-abbrev exercise_3_7_3 := @corollary_3_7_3
-abbrev VerifyTermwiseDifferentiation := @exercise_3_7_3
 
 end
 

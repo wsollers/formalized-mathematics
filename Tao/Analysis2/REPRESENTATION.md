@@ -732,6 +732,14 @@ approximating slope, then with the corresponding derivative and
 finally with g. Each error is at most ε/3, with the middle one
 strictly smaller. This proof uses no integral identity.
 
+Corollary 3.7.3 uses the sup norms of the derivatives restricted
+to the closed interval. Their nonnegativity removes the absolute
+values from the numerical convergence hypothesis. Theorem 3.5.7
+gives a uniform derivative sum. Induction gives the relative
+derivative of each partial sum, including the empty sum. The
+convergence assumption at x₀ now supplies the remaining hypothesis
+of Theorem 3.7.1.
+
 ## Example 3.7.4 and Exercise 4.7.10
 
 The cosine terms are (1/4)ⁿ cos(32ⁿπx), with indices starting at one.

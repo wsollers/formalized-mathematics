@@ -192,14 +192,17 @@ with the approximants gives uniform convergence.
 For `exercise_3_7_1_comparison`, a local quotient calculation
 gives derivative zero at the origin for the family in the cited
 example. Applying Theorem 3.7.1 to a hypothetical uniform derivative
-limit gives derivative one there. The two subsequent series
-applications still use the former derivative representation.
+limit gives derivative one there.
 The hint to Exercise 3.7.2 (`exercise_3_7_2_hint`) uses a local
 mean value argument for the difference, with a separate deduction
 from the uniform distance for bounded derivatives.
 The proof of Exercise 3.7.2 (`exercise_3_7_2`) now uses that
 estimate, completeness and three bounds on difference quotients
 to identify the limiting derivative without assuming continuity.
+Corollary 3.7.3 (`corollary_3_7_3`) uses the local M-test for
+the derivative series and applies Theorem 3.7.1 to the partial
+sums. Exercise 4.7.10(d) still uses the earlier derivative
+representation.
 
 Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
 a corrected derivative formula for C¹ factors have both been checked.

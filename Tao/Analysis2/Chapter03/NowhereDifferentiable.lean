@@ -95,7 +95,7 @@ theorem exercise_4_7_10_d {a b : ℝ} (hab : a < b) :
     unfold cosineSlope
     fun_prop
   have hp := p065_l59 exercise_4_7_10_a.1
-  obtain ⟨f,g,hf,_,hg⟩ := corollary_3_7_3 hd hc hs hm ⟨_,remark_3_5_3.mp hp x⟩
+  obtain ⟨f,g,hf,_,hg⟩ := derivativeSeriesOnSet hd hc hs hm ⟨_,remark_3_5_3.mp hp x⟩
   have he : EqOn f WeierstrassFunction (Icc a b) := fun y h =>
     proposition_1_1_20 example_1_1_4 (p065_l59 hf ⟨y,h⟩) (hp y)
   apply exercise_4_7_10_c x
