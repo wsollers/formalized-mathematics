@@ -31,7 +31,7 @@ The scan and its extracts stay outside Git.
 | §10.1.4 Problems and exercises | 65 | 48 |
 | §10.2.1 Definitions and examples | 66–68 | 49–51 |
 | §10.2.2 The norm of a transformation | 68–72 | 51–55 |
-| §10.2.3 The space of continuous transformations through Proposition 3 | 73–76 | 56–59 |
+| §10.2.3 The space of continuous transformations through Proposition 4 | 73–76 | 56–59 |
 
 Chapter 9 starts at printed page 1. The book continues the numbering
 of the first volume. The scan for this volume belongs to the earlier

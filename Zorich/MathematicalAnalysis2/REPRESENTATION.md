@@ -1564,3 +1564,15 @@ a bound on the limit by the norm of the fixed map plus ε, and
 Proposition 1 gives continuity. The same difference estimate
 with ε/2 gives convergence in the metric of Proposition 2. No
 input space is assumed complete.
+
+PDF 76:13–62. Proposition 4 writes the input length as `m + k` with `k` the number of
+remaining arguments. This includes `m = n` via the unique empty tuple and its empty
+product of norms. The calculation also works for an empty initial group.
+[TransformationArguments](Chapter10/TransformationArguments.lean) splits and rejoins
+dependent tuples, tracking changes in a single slot. In (10.30) each fixed initial
+tuple gives a continuous map on the remaining entries. The inner norm is therefore
+finite. Expanding it and dividing by the positive initial product yields the joint
+ratio. The two inequalities for the suprema use joining and splitting respectively.
+Proposition 1 transfers continuity in both directions. The inverse identities and
+preservation of addition and scalar multiplication supply the verification left to the
+reader on lines 60–62. The norm on both spaces is the one proved in Proposition 2.

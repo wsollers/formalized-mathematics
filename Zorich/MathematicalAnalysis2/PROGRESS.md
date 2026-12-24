@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2.1, §10.2.2 and §10.2.3 through Proposition 3
-(printed pp. 1–59, PDF 18:1–76:9). The next passage begins at PDF 76:10.
+The source pass covers Chapter 9, §10.1, §10.2.1, §10.2.2 and §10.2.3 through Proposition 4
+(printed pp. 1–59, PDF 18:1–76:62). The next passage begins at PDF 76:63.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -35,8 +35,8 @@ Unreviewed material is outside the current counts.
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
 | §10.2.1 Definitions and examples | 66–68 | 22 | 1 | 0 | 23 |
 | §10.2.2 The norm of a transformation | 68–72 | 29 | 1 | 4 | 34 |
-| §10.2.3 The space of continuous transformations through Proposition 3 | 73–76 | 11 | 0 | 0 | 11 |
-| Cumulative | 18–76 | 656 | 15 | 31 | 702 |
+| §10.2.3 The space of continuous transformations through Proposition 4 | 73–76 | 13 | 0 | 0 | 13 |
+| Cumulative | 18–76 | 658 | 15 | 31 | 704 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -552,6 +552,10 @@ the defining ratios for a composition with those of the first map.
 proves Proposition 3 (`proposition_10_2_3`) in the transformation norm.
 The pointwise limit is multilinear and the uniform Cauchy estimate
 gives its continuity and convergence in norm.
+
+[GroupingNorm](Chapter10/GroupingNorm.lean) proves Proposition 4 by expanding the inner
+norm and combining the two ratio suprema. [TransformationCurrying](Chapter10/TransformationCurrying.lean)
+implements (10.30) and the inverse by fixing the initial arguments.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

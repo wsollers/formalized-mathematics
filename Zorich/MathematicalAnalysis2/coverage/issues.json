@@ -143,6 +143,7 @@
     {"id":"p073_l03","pdf":[73,73],"printed":["56","56"],"lines":[3,6],"reason":"Section heading and transition to continuous transformations."},
     {"id":"p074_l01","pdf":[74,74],"printed":["57","57"],"lines":[1,2],"reason":"Running head."},
     {"id":"p075_l01","pdf":[75,75],"printed":["58","58"],"lines":[1,2],"reason":"Running head."},
-    {"id":"p076_l01","pdf":[76,76],"printed":["59","59"],"lines":[1,2],"reason":"Running head."}
+    {"id":"p076_l01","pdf":[76,76],"printed":["59","59"],"lines":[1,2],"reason":"Running head."},
+    {"id":"p076_l10","pdf":[76,76],"printed":["59","59"],"lines":[10,12],"reason":"Transition to a result for use in higher differentials."}
   ]
 }
