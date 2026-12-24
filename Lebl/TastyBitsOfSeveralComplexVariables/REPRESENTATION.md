@@ -626,6 +626,14 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   has a negative eigenvalue and the remaining n indices have positive
   eigenvalues. The oriented defining function includes boundary
   membership. The polyradii vary independently below a common bound.
+- The extension claim on p. 146 uses `Cartan.Full U K` for a compact
+  subset K of U equal to its holomorphic hull in U. Only the finite
+  graph in the ambient polydisc is required to be saturated for entire
+  functions. Its defining equations need only be holomorphic over U.
+  The score uses the supremum norm of the graph defect and the sum of
+  squared coordinate moduli for the ambient weight. The local maximum
+  principle uses a strict minimum of the real part after subtracting
+  a holomorphic peak function from one.
 - An `AffineChart k n` has a split injection and a chosen left inverse.
   Its intrinsic dimension is k, not n−k. The adapted face has coordinate
   zero fixed to a complex constant; `Fin.succEmb` inserts the remaining

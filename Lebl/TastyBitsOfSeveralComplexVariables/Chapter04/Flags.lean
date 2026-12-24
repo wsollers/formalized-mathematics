@@ -171,7 +171,7 @@ private lemma flagExtension {D : Set (Space (k+m))} (o : IsOpen D)
     obtain ⟨F,s,l⟩ := p148_l03 o 0 (van 1 le_rfl (by omega)) h
     exact ⟨F,s,fun z hz => (l (show embedTail k m 0 z ∈ face 0 ⁻¹' D from hz)).trans (e hz)⟩
 
-private lemma extensionThroughCodimension (A : AffineChart k n) (small : k ≤ n) (o : IsOpen U)
+lemma extensionThroughCodimension (A : AffineChart k n) (small : k ≤ n) (o : IsOpen U)
     (van : ∀ j, 1 ≤ j → j ≤ n-k → Subsingleton (Dolbeault o 0 j)) : p146_l12 A U := by
   obtain ⟨m,rfl⟩ := Nat.exists_eq_add_of_le small
   obtain ⟨L,axes⟩ := adaptedFrame A (flagAxes k m) (flagAxes_injective k m)

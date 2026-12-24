@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 323 modules and the book aggregate is
+The build target for all 328 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 116 source records
+[issue register](coverage/issues.json) tracks the 115 source records
 that remain open.
 
 ## Source inventory
@@ -20,7 +20,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 254 | 8 | 3 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
-| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 194 | 4 | 29 |
+| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 195 | 4 | 28 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1827** | **104** | **116** |
+| **Total** | **371 of 371 exercise headings** | **1828** | **104** | **115** |
 
 ## Chapter00
 
@@ -1230,6 +1230,36 @@ last step applies the implication disproved by
 It remains to prove a global obstruction using the smooth boundary
 and the specified signature.
 
+The [affine extension claim on p. 146](Chapter04/AffineExtension.lean)
+(`p146_l16`) now has a supplied proof for every domain of holomorphy.
+The author states the result here without proof. The argument uses the
+holomorphic convexity criterion in §2.6 and the exhaustion on pp. 144–145.
+It also uses the coordinate extension and descent results of §4.5 and
+the additive Cousin construction of §4.6.
+
+For a compact holomorphic hull choose a compact neighborhood. Adjoin
+finitely many holomorphic functions separating its boundary from the
+hull to the ordinary coordinates. In the ambient polydisc the resulting
+[compact graph](Chapter04/GraphHull.lean) equals its hull for entire
+functions. Indeed, if the hull grew, a capped measure of the graph
+defect times a strictly convex exponential weight would attain a
+positive maximum off the graph. Multiply a component of the defect,
+or the constant one where the cap is active, by a holomorphic
+exponential to obtain a strict local peak. This contradicts
+the [local maximum principle](Chapter04/HullMaximum.lean), proved by
+splitting a family of poles depending on one disc variable.
+
+On the graph use [approximation by entire functions](Chapter04/GraphApproximation.lean)
+and solve the two-patch Cousin problem on a surrounding region cut
+out by finitely many entire inequalities. Pull both results back to
+the original domain. A [minimal compact obstruction](Chapter04/CompactPrimitives.lean)
+to a primitive splits into two smaller pieces. The Cousin construction
+handles their holomorphic discrepancy in degree one, and induction
+handles higher degrees. Exhaustion gives scalar vanishing in every
+positive barred degree. The existing flag argument from Exercise 4.5.11
+then extends the intrinsic function one coordinate at a time. The
+left inverse of the chart gives the required dimension bound.
+
 The [Cousin II counterexample](Chapter04/Logarithms.lean) on p. 155
 (`p155_l22`) uses opposite slits in the first punctured line. A full turn
 in the second line changes a logarithm of the transition by zero below
@@ -1316,9 +1346,10 @@ hence holomorphic. At z = 0 it is the principal logarithm of t.
 Remark 2.1.3 rules out even a continuous extension to U. The printed
 assertion (`exercise_4_3_6`) remains open as false.
 
-**Open:** Invariance under general coordinate changes, Cartan and Malgrange
-vanishing, and the topological classification of multiplicative
-obstructions remain incomplete. No proof uses these as axioms.
+**Open:** Theorem 4.4.2 still needs a separate check against the scalar
+vanishing proved for the affine extension claim. Malgrange vanishing,
+invariance under general coordinate changes and the topological
+classification of multiplicative obstructions remain incomplete.
 
 The ledger flags the omitted dimension bound in 4.3.2, the empty compact
 set in 4.4.8, the overlarge section dimension in 4.5.11 and the need to
