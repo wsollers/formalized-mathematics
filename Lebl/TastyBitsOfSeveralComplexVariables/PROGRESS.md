@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 250 modules and the book aggregate is
+The build target for all 251 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 234 source records
+[issue register](coverage/issues.json) tracks the 233 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 219 | 15 | 56 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 220 | 15 | 55 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1694** | **103** | **234** |
+| **Total** | **371 of 371 exercise headings** | **1695** | **103** | **233** |
 
 ## Chapter00
 
@@ -679,7 +679,7 @@ Source pages, drafts and records were reviewed as text and images only.
 
 The 290 records cover 66 exercise headings (9, 11, 4, 7, 9, 8, 11 and 7
 by section). The 87 exercise records include subparts, alternatives,
-counterexamples and intermediate claims: 65 drafts, 22 open. The distinct
+counterexamples and intermediate claims: 66 drafts, 21 open. The distinct
 exercise labels across Chapters 1–6 match the source: 66, 122, 42, 57, 18
 and 66. This is an inventory, not a count of solved exercises.
 
@@ -838,6 +838,13 @@ gives the complex tangent equation. The two free coordinate vectors
 lift to tangent directions of opposite sign. Pairing a radical vector
 with both lifts forces its first two coordinates to vanish, and
 tangency then forces the third to vanish.
+
+Exercise 6.8.1 (p. 198, `exercise_6_8_1`) has a supplied proof of
+Levi degeneracy. The derivative of the graph embeds the free
+directions into the complex tangent. The mixed Hessian chain rule
+makes that image totally isotropic. Above half dimension its
+annihilator is too small to receive an injective pairing, so the
+radical contains a complex line.
 
 Open work includes the general analytic Nullstellensatz,
 singular-locus analyticity and dimension bounds, component factors,

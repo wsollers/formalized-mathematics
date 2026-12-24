@@ -611,6 +611,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   The Chapter 2 Hermitian form conjugates its first argument.
   The formula for the form holds on the whole ambient space.
   Nondegeneracy is asserted only on the complex tangent space.
+- Exercise 6.8.1 (p. 198) uses `GraphAt` and local containment
+  for the submanifold germ. The integral inequality twice the
+  dimension greater than n minus one avoids rounding. Conjugating
+  the graph parameters turns the first argument of the Levi form
+  into a linear map to the dual of the complex tangent. The
+  Chapter 2 zero index counts radical dimensions.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**
