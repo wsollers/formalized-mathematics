@@ -1548,3 +1548,19 @@ each nonzero x. In (10.26) the fixed factor ‖B‖ passes outside
 the supremum. Both transformation norms are finite by the
 one-variable continuity criterion, so their product has the
 stated real value.
+
+PDF 75:26–76:9 prints the one-input proof and specifies the
+same argument for multilinear maps. Apply it for all arities
+using (10.27) with the product P of the input norms. At a fixed
+tuple choose the Cauchy tolerance ε/(P+1), which also works
+when an input vanishes. The images converge by completeness
+of the target. At each slot pass both linearity identities to
+these limits.
+
+Keep one index fixed in the Cauchy tail and pass to the pointwise
+limit in the other. This preserves the non-strict bound εP on
+the difference at every input. Adding back the fixed map gives
+a bound on the limit by the norm of the fixed map plus ε, and
+Proposition 1 gives continuity. The same difference estimate
+with ε/2 gives convergence in the metric of Proposition 2. No
+input space is assumed complete.
