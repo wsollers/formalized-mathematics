@@ -8,7 +8,7 @@ import Mathlib.Topology.Baire.LocallyCompactRegular
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Appendix
 open Set Filter Topology TopologicalSpace Chapter05 Chapter08
-variable {X Y ι : Type*} [TopologicalSpace X] [TopologicalSpace Y] {S : Set X}
+variable {X Y ι : Type*} [original : TopologicalSpace X] [TopologicalSpace Y] {S : Set X}
 
 theorem p353_l26 (spaces : ι → Type*) [∀ i, TopologicalSpace (spaces i)]
     [Nonempty (∀ i, spaces i)] [BaireSpace (∀ i, spaces i)] (i : ι) :
@@ -121,9 +121,9 @@ theorem p376_l47 [Finite ι] (spaces : ι → Type*) [∀ i, TopologicalSpace (s
   inferInstance
 abbrev FiniteProductsSigmaCompact := @p376_l47
 
-theorem p376_l52 [SigmaCompactSpace X] {coarse : TopologicalSpace X}
-    (weaker : (inferInstance : TopologicalSpace X) ≤ coarse) : @SigmaCompactSpace X coarse :=
-  p376_l10 (continuous_id_of_le weaker) Function.surjective_id
+theorem p376_l52 [compactCover : SigmaCompactSpace X] {coarse : TopologicalSpace X}
+    (weaker : original ≤ coarse) : @SigmaCompactSpace X coarse :=
+  @p376_l10 X X original coarse compactCover id (continuous_id_of_le weaker) Function.surjective_id
 abbrev CoarseningPreservesSigmaCompactness := @p376_l52
 
 theorem p376_l56 [Finite ι] (pieces : ι → Set X) (_opened : ∀ i, IsOpen (pieces i))
@@ -180,11 +180,13 @@ theorem p379_l59 {first second : TopologicalSpace X}
     exact UniformSpace.secondCountable_of_separable X
   let family : Bool → TopologicalSpace X := fun side => if side then first else second
   have bases : ∀ side, @SecondCountableTopology X (family side) := by
-    rintro (_ | _) <;> simp [family,left,right]
-  have joint : @SecondCountableTopology X (first ⊓ second) := by
-    simpa [family,iInf_bool_eq,inf_comm] using secondCountableTopology_iInf bases
-  letI := first ⊓ second
-  infer_instance
+    intro side
+    cases side
+    · exact right
+    · exact left
+  have joint := secondCountableTopology_iInf (t := family) bases
+  rw [iInf_bool_eq] at joint
+  exact @SecondCountableTopology.to_separableSpace X (first ⊓ second) joint
 abbrev SeparableJoinOfTwoMetrizableTopologies := @p379_l59
 
 theorem p380_l10 [CountablyCompactSpace X] [FrechetUrysohnSpace X] : SeqCompactSpace X :=
