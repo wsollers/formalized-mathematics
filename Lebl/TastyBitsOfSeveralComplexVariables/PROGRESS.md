@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 309 modules and the book aggregate is
+The build target for all 310 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 135 source records
+[issue register](coverage/issues.json) tracks the 134 source records
 that remain open.
 
 ## Source inventory
@@ -19,7 +19,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 66 | 5 | 0 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 254 | 8 | 3 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
-| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 164 | 5 | 14 |
+| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 165 | 5 | 13 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 182 | 3 | 39 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1806** | **103** | **135** |
+| **Total** | **371 of 371 exercise headings** | **1807** | **103** | **134** |
 
 ## Chapter00
 
@@ -847,7 +847,7 @@ and 2.5.11, separately from their counterexamples.
 The 183 records cover 42 exercise headings (10, 13, 10 and 9 by section),
 including both parts of 3.2.9, 3.2.11 and 3.4.6. The 66 exercise records
 include separate implications, constructions and counterexamples. There are
-55 proof drafts, two direct references and nine open records.
+56 proof drafts, two direct references and eight open records.
 
 The drafts develop complexification on real and conjugate slices, analytic
 regular levels, intrinsic CR derivatives, local and global Severi extension
@@ -925,6 +925,13 @@ Theorem 3.4.1(i) supplies the extensions for the gluing step. Enlarge
 the obstruction using Exercise 3.4.1 and fill the convex hole by
 Exercise 2.1.8. Agreement near the boundary preserves continuity
 and the prescribed trace.
+
+The supplied proof of [Exercise 3.4.3](Chapter03/BallFormula.lean)
+on p. 128 (`exercise_3_4_3`) applies the corollary to the Euclidean
+two-ball. The [radial Cauchy integral](Chapter03/Spheres.lean) then
+recovers the extension on every complex radius. The formula uses the
+first coordinate disc at the origin. Every unit direction gives the
+same value there, since each integral recovers the same filling.
 
 The [normal slices on p. 126](Chapter03/Contact.lean) (`p126_l26`)
 use Lemma 2.3.9 and the signed Hermitian congruence to select a

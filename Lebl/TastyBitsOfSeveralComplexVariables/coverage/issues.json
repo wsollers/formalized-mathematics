@@ -25,7 +25,6 @@
     {"id":"exercise_3_2_9_a","pdf":[114,114],"lines":[65,71],"issue":"A germ through zero must have zero constant term; the inverse law alone does not force it. The centered version and an affine counterexample are separate."},
     {"id":"exercise_3_2_11_a","pdf":[116,116],"lines":[44,47],"issue":"Only componentwise constancy follows. Two separated discs admit distinct real constants."},
     {"id":"p117_l19","pdf":[117,117],"lines":[17,20],"issue":"The distributional trace formulation is available in p111_l22. A regularization or weak Stokes argument is still needed to pass from smooth data to continuous traces."},
-    {"id":"exercise_3_4_3","pdf":[128,128],"lines":[23,24],"issue":"The radial formula recovers every existing extension. Without existence it remains to prove it gives a jointly holomorphic function with the prescribed continuous boundary values."},
     {"id":"exercise_3_4_4","pdf":[128,128],"lines":[25,27],"issue":"Global nonconstancy need not give a nonconstant germ. A disjoint component can carry a different value; a local version needs nonconstancy near zero."},
     {"id":"exercise_3_4_6_a","pdf":[128,128],"lines":[31,33],"issue":"A fixed small patch theorem would not suffice by itself. A uniform large-patch deformation or another global approximation construction for the quadric is missing."},
     {"id":"exercise_3_4_6_b","pdf":[128,128],"lines":[34,35],"issue":"The exhaustion and filling implication is drafted, but part (a) has not supplied its approximation input."},

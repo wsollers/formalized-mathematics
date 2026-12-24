@@ -511,9 +511,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   convolution has produced smooth coefficients. The extension is
   continuous on the closure and holomorphic in the domain.
 - Sphere examples use the Euclidean norm. The Hopf test takes `k+1`
-  for `k : ℕ`, never the constant coefficient. The radial Cauchy formula
-  recovers an existing extension; joint holomorphy for arbitrary smooth
-  CR data is a separate question. For removability we use ambient complex
+  for `k : ℕ`, never the constant coefficient. In Exercise 3.4.3 the
+  coordinate map pulls back the Euclidean ball together with its CR
+  data, preserving strong convexity by Exercise 2.2.8. Corollary 3.4.2
+  gives the jointly holomorphic filling recovered by the radial Cauchy
+  formula. For removability we use ambient complex
   differentiability at every point off the hypersurface. A transverse
   slice has a local slope bound, so horizontal bisection and Cauchy's
   theorem leave only thin rectangles with small oscillation. Two such
