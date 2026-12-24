@@ -92,9 +92,11 @@ abbrev TheSumOfAbsoluteBasisCoordinatesIsANorm := @p255_l33
 
 theorem p256_l03_nonempty {ι : Type*} [Fintype ι] [Nonempty ι] (basis : Module.Basis ι K V) :
     ∃ m, IsGreatest (range (fun i => first (basis i))) m := by
-  obtain ⟨m, greatest⟩ := (finite_range (fun i => first (basis i))).exists_isGreatest
-    (range_nonempty _)
-  exact ⟨m, greatest⟩
+  obtain ⟨index, _, longest⟩ := Finset.exists_max_image Finset.univ
+    (fun i => first (basis i)) Finset.univ_nonempty
+  refine ⟨first (basis index), mem_range_self index, ?_⟩
+  rintro _ ⟨i, rfl⟩
+  exact longest i (Finset.mem_univ i)
 abbrev TheNonemptyFiniteFamilyOfBasisLengthsHasAMaximum := @p256_l03_nonempty
 
 theorem p256_l03_empty {ι : Type*} [IsEmpty ι] (basis : Module.Basis ι K V) :
@@ -118,6 +120,15 @@ theorem p256_l05 {ι : Type*} [Fintype ι] (basis : Module.Basis ι K V) {m : �
           (norm_nonneg _)).trans_eq (mul_comm _ _))
 abbrev ACommonBasisLengthBoundControlsEveryExpansion := @p256_l05
 
+private theorem compactUnitSphere [FiniteDimensional K V] :
+    letI := normMetric source
+    IsCompact {x : V | first x = 1} := by
+  letI := asNormedGroup source
+  letI := asNormedSpace source
+  letI := FiniteDimensional.proper K V
+  change IsCompact {x : V | ‖x‖ = 1}
+  simpa only [Metric.sphere, dist_zero_right] using (isCompact_sphere (0 : V) 1)
+
 include target in
 theorem p256_l19 [FiniteDimensional K V] :
     (letI := normMetric source; hasConstant second) ∧
@@ -133,8 +144,7 @@ theorem p256_l19 [FiniteDimensional K V] :
     rw [reflect, sub_zero, sub_zero] at estimate
     rw [Real.dist_eq]
     exact estimate.trans (control x y)
-  have compact : IsCompact {x : V | first x = 1} := by
-    simpa [Metric.sphere, dist_zero_right] using (isCompact_sphere (0 : V) 1)
+  have compact : IsCompact {x : V | first x = 1} := compactUnitSphere source
   refine ⟨⟨_, bounded⟩, compact.image (asLipschitz bounded).continuous, ?_⟩
   rintro ⟨x, unit, zero⟩
   have equal := (target.zero x).mp zero
@@ -147,8 +157,7 @@ theorem p256_l21 [FiniteDimensional K V] :
     ∃ k > 0, (∀ x, first x = 1 → k ≤ second x) ∧ ∀ x, first x ≤ k⁻¹ * second x := by
   letI := asNormedGroup source
   letI := asNormedSpace source
-  have compact : IsCompact {x : V | first x = 1} := by
-    simpa [Metric.sphere, dist_zero_right] using (isCompact_sphere (0 : V) 1)
+  have compact : IsCompact {x : V | first x = 1} := compactUnitSphere source
   obtain ⟨C, positive, control⟩ := (theorem_13_5_4 source target).2
   have estimate (x : V) : first x ≤ C * second x := by
     have pair : first (x-0) ≤ C * second (x-0) := control x 0
