@@ -17,6 +17,7 @@ structure Branch where
   height : ℂ → ℂ
   zero : height 0 = 0
   hol : ∀ᶠ x in 𝓝 (0:ℂ), DifferentiableAt ℂ height x
+  simple : ∃ D ∈ 𝓝 (0:ℂ), InjOn (fun z => (z ^ degree,height z)) D
 
 def Branch.chart (b : Branch) (t : ℂ) : Plane :=
   (scalar.symm (t ^ b.degree),b.height t)
@@ -62,12 +63,12 @@ lemma single {k : ℕ} (c : Space 1 → Space k)
     have e : k = 0 := by omega
     subst k
     exact irr.not_isUnit (by simp [lowPoly])
-  obtain ⟨r,pos,g,dg,zero,_,onto⟩ := exercise_6_7_5 c d z irr (irreducible c d z irr)
+  obtain ⟨r,pos,g,dg,zero,inj,onto⟩ := exercise_6_7_5 c d z irr (irreducible c d z irr)
   let D := {t : ℂ | t ^ k ∈ ball (0:ℂ) r}
   have op : IsOpen D := isOpen_ball.preimage (continuous_id.pow k)
   have m : 0 ∈ D := by simp [D,zero_pow kp.ne',pos]
   let b : Branch := ⟨k,kp,g,zero,(op.eventually_mem m).mono
-    fun _ ht => dg.differentiableAt (op.mem_nhds ht)⟩
+    (fun _ ht => dg.differentiableAt (op.mem_nhds ht)),D,op.mem_nhds m,inj⟩
   refine ⟨Unit,inferInstance,fun _ => b,?_⟩
   have small : ∀ᶠ y in 𝓝 (0:Plane), scalar y.1 ∈ ball 0 r :=
     (scalar.continuous.comp continuous_fst).continuousAt.preimage_mem_nhds (ball_mem_nhds _ pos)

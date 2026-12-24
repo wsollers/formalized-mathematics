@@ -842,6 +842,14 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   and compactness of the sphere preserve this exclusion over
   a small base ball. This treats every fiber, including the
   fibers above the exceptional set.
+- For the curve statement on p. 195, retain injectivity of
+  each plane branch from Exercise 6.7.5. Lift a normalized
+  lower curve by a branch over its parameter. Projection of
+  the graph gives an analytic image germ. All sufficiently
+  small base points lift through this image via power roots,
+  so prime contraction forces the full curve germ to lie in
+  the image. Compactness on a smaller closed disc proves
+  continuity of the inverse on its open interior.
 - On p. 201 density of regular points by itself does not allow
   replacing a singular center by a regular one. In the supplied
   justification a test patch in an irreducible germ detects
