@@ -1,4 +1,6 @@
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Divisors
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Domains
+import Mathlib.Analysis.Complex.CoveringMap
 import Mathlib.Analysis.Complex.BranchLogRoot
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
@@ -184,5 +186,151 @@ theorem exercise_4_6_5_corrected (o : IsOpen U) (b : Subsingleton (Dolbeault o 0
     field_simp [ne i x hi,ne j x hj,ne k x hk]
   exact global_from_units A a p (p155_l25 o b data c ne t)
 abbrev ContinuousGlobalDefinerCriterion := @exercise_4_6_5_corrected
+
+-- On the product of two punctured lines use opposite cuts in the first variable.
+-- Above the real axis glue by the second coordinate, below it by one.
+private def puncturedProduct : Set (Space 2) := {z | z 0 ≠ 0 ∧ z 1 ≠ 0}
+
+private lemma puncturedProduct_holomorphy : Chapter02.DomainOfHolomorphy puncturedProduct := by
+  have whole : Chapter02.DomainOfHolomorphy (univ : Set (Space 2)) :=
+    ⟨⟨isOpen_univ,isConnected_univ⟩,fun _ _ _ => subset_univ _⟩
+  have cut := Chapter02.exercise_2_1_5_nonzero whole (f := fun z => z 0 * z 1)
+    (by fun_prop) (fun zero => by simpa using zero (mem_univ 1))
+  simpa [regularSet,preimage,puncturedProduct,mul_eq_zero] using cut
+
+private def slitCover : Cover puncturedProduct Bool where
+  W i := {z | ((z 0).im ≠ 0 ∨ (if i then (z 0).re < 0 else 0 < (z 0).re)) ∧ z 1 ≠ 0}
+  op i := by
+    have r : Continuous (fun z : Space 2 => (z 0).re) := by fun_prop
+    have u : Continuous (fun z : Space 2 => (z 0).im) := by fun_prop
+    refine IsOpen.inter ((isOpen_ne_fun u continuous_const).union ?_)
+      (isOpen_ne_fun (continuous_apply _) continuous_const)
+    cases i
+    · exact isOpen_lt continuous_const r
+    exact isOpen_lt r continuous_const
+  sub i z hz := by
+    refine ⟨fun zero => ?_,hz.2⟩
+    have := hz.1
+    cases i <;> simp [zero] at this
+  hit z hz := by
+    by_cases im : (z 0).im = 0
+    · have re : (z 0).re ≠ 0 := fun e => hz.1 (Complex.ext e im)
+      rcases lt_or_gt_of_ne re with neg|pos
+      · exact ⟨true,Or.inr neg,hz.2⟩
+      exact ⟨false,Or.inr pos,hz.2⟩
+    exact ⟨false,Or.inl im,hz.2⟩
+
+private def jump (z : Space 2) : ℂ := if 0 < (z 0).im then z 1 else 1
+
+private def transition (i j : Bool) (z : Space 2) : ℂ :=
+  if i = j then 1 else if i then (jump z)⁻¹ else jump z
+
+private lemma slitData : CousinIIData slitCover transition := by
+  have unit (i z) (hi : z ∈ slitCover.W i) : jump z ≠ 0 := by
+    unfold jump
+    split
+    · exact hi.2
+    exact one_ne_zero
+  have regular (z) (l : z ∈ slitCover.W false) (r : z ∈ slitCover.W true) :
+      DifferentiableAt ℂ jump z := by
+    have im : (z 0).im ≠ 0 := by
+      by_contra! zero
+      exact lt_asymm (l.1.resolve_left (not_not.mpr zero)) (r.1.resolve_left (not_not.mpr zero))
+    have c : Continuous (fun w : Space 2 => (w 0).im) := by fun_prop
+    rcases lt_or_gt_of_ne im with neg|pos
+    · apply (differentiableAt_const (1 : ℂ)).congr_of_eventuallyEq
+      filter_upwards [(isOpen_lt c continuous_const).mem_nhds neg] with y hy
+      exact if_neg (not_lt.mpr hy.le)
+    apply (show DifferentiableAt ℂ (fun w : Space 2 => w 1) z by fun_prop).congr_of_eventuallyEq
+    filter_upwards [(isOpen_lt continuous_const c).mem_nhds pos] with y hy
+    exact if_pos hy
+  refine ⟨fun i j z hz => ?_,fun i j z hi _ => ?_,fun i j k z hi _ _ => ?_⟩
+  · cases i <;> cases j
+    · exact differentiableWithinAt_const _
+    · exact (regular z hz.1 hz.2).differentiableWithinAt
+    · exact ((regular z hz.2 hz.1).inv (unit _ z hz.1)).differentiableWithinAt
+    exact differentiableWithinAt_const _
+  · have nz := unit i z hi
+    cases i <;> cases j <;> simp [transition,nz]
+  have nz := unit i z hi
+  cases i <;> cases j <;> cases k <;> simp [transition,nz]
+
+private lemma constantPeriod {f : ℝ → ℂ} (c : Continuous f) (e : ∀ t, exp (f t) = 1)
+    (s t : ℝ) : f s = f t :=
+  isCoveringMap_exp.const_of_comp c (fun a b => Subtype.ext ((e a).trans (e b).symm)) s t
+
+-- The two paths in the first variable run from -i to i, one on each
+-- side of zero. The second coordinate makes one turn as s runs from 0 to 1.
+private def sweep (i : Bool) (p : ℝ × ℝ) : Space 2 :=
+  ![ofReal (if i then p.1 ^ 2 - 1 else 1 - p.1 ^ 2) + p.1 * I,
+    exp (p.2 * (2 * π * I))]
+
+private lemma sweep_mem (i : Bool) (p) : sweep i p ∈ slitCover.W i := by
+  refine ⟨?_,exp_ne_zero _⟩
+  by_cases e : p.1 = 0
+  · right
+    cases i <;> simp [sweep,e]
+  left
+  simpa [sweep] using e
+
+private lemma sweep_log (i : Bool) (v : Space 2 → ℂ) (c : ContinuousOn v (slitCover.W i))
+    (nz : ∀ z ∈ slitCover.W i, v z ≠ 0) :
+    ∃ L : ℝ × ℝ → ℂ, Continuous L ∧ ∀ p, exp (L p) = v (sweep i p) := by
+  have path : Continuous (sweep i) := by
+    apply continuous_pi
+    intro k
+    fin_cases k <;> cases i <;> simp [sweep] <;> fun_prop
+  have sc : IsSimplyConnected (univ : Set (ℝ × ℝ)) := by
+    haveI := (convex_univ (𝕜 := ℝ) (E := ℝ × ℝ)).contractibleSpace univ_nonempty
+    unfold IsSimplyConnected
+    infer_instance
+  obtain ⟨L,d,e⟩ := exists_continuousOn_eqOn_exp_comp sc isOpen_univ
+    (c.comp path.continuousOn (fun p _ => sweep_mem i p)) (by
+      rintro ⟨p,_,eq⟩
+      exact nz _ (sweep_mem i p) eq)
+  exact ⟨L,continuousOn_univ.mp d,fun p => e (mem_univ p)⟩
+
+private lemma noContinuousSlitSplitting (v : Bool → Space 2 → ℂ)
+    (c : ∀ i, ContinuousOn (v i) (slitCover.W i))
+    (nz : ∀ i z, z ∈ slitCover.W i → v i z ≠ 0)
+    (split : ∀ i j, EqOn (fun z => v i z / v j z) (transition i j)
+      (slitCover.W i ∩ slitCover.W j)) : False := by
+  choose L continuousL logL using fun i => sweep_log i (v i) (c i) (nz i)
+  let D (t s : ℝ) := L false (t,s) - L true (t,s)
+  have quotient (t s : ℝ) :
+      exp (D t s) = v false (sweep false (t,s)) / v true (sweep true (t,s)) := by
+    unfold D
+    rw [exp_sub,logL,logL]
+  -- The period of D is constant in t because each factor returns to its
+  -- initial value after one turn, and the possible periods are discrete.
+  have same (i : Bool) (t : ℝ) : sweep i (t,1) = sweep i (t,0) := by
+    simp [sweep,exp_two_pi_mul_I]
+  have period := constantPeriod (f := fun t => D t 1 - D t 0) (by unfold D; fun_prop) (by
+    intro t
+    rw [exp_sub,quotient,quotient,same,same]
+    rw [← quotient,div_self (exp_ne_zero _)]) 1 (-1)
+  have atEnd (t s : ℝ) (e : sweep false (t,s) = sweep true (t,s)) :
+      exp (D t s) = jump (sweep false (t,s)) := by
+    rw [quotient,← e]
+    exact split false true ⟨sweep_mem _ _,by rw [e]; exact sweep_mem _ _⟩
+  have lower := constantPeriod (f := D (-1)) (by unfold D; fun_prop) (by
+    intro s
+    rw [atEnd _ _ (by simp [sweep])]
+    simp [jump,sweep]) 1 0
+  have upper := constantPeriod (f := fun s => D 1 s - s * (2 * π * I)) (by unfold D; fun_prop) (by
+    intro s
+    rw [exp_sub,atEnd _ _ (by simp [sweep])]
+    simp [jump,sweep,exp_ne_zero]) 1 0
+  simp only [ofReal_one,one_mul,ofReal_zero,zero_mul,sub_zero] at upper
+  have absurd : (2 : ℂ) * π * I = 0 := by linear_combination period - upper + lower
+  exact (mul_ne_zero (mul_ne_zero two_ne_zero (ofReal_ne_zero.mpr Real.pi_ne_zero)) I_ne_zero) absurd
+
+theorem p155_l22 :
+    ∃ (U : Set (Space 2)) (A : Cover U Bool), ∃ h,
+      Chapter02.DomainOfHolomorphy U ∧ CousinIIData A h ∧ ¬ CousinIISolution A h := by
+  refine ⟨puncturedProduct,slitCover,transition,puncturedProduct_holomorphy,slitData,?_⟩
+  rintro ⟨v,d,nz,e⟩
+  exact noContinuousSlitSplitting v (fun i => (d i).continuousOn) nz e
+abbrev ObstructedMultiplicativeCousin := p155_l22
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter04

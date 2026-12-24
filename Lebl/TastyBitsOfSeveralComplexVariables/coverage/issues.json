@@ -86,7 +86,6 @@
     {"id":"p152_l34","pdf":[152,152],"lines":[32,34],"issue":"An arbitrary additive transition has not been represented by differences of local meromorphic functions."},
     {"id":"p153_l03","pdf":[153,153],"lines":[3,4],"issue":"Needs first vanishing on arbitrary plane domains or independent Mittag-Leffler gluing."},
     {"id":"p153_l04","pdf":[153,153],"lines":[4,5],"issue":"Missing the general analytic first-vanishing theorem; the conditional implication is proved."},
-    {"id":"p155_l22","pdf":[155,155],"lines":[22,24],"issue":"No explicit domain and nontrivial holomorphic line bundle or obstructed unit cocycle constructed."},
     {"id":"p155_l24","pdf":[155,155],"lines":[24,26],"issue":"The proof below uses first vanishing; its derivation from the domain hypothesis is open."},
     {"id":"p155_l31","pdf":[155,155],"lines":[31,34],"issue":"No nonzero integral obstruction class or example surviving all branch changes is supplied."},
     {"id":"exercise_4_6_5","pdf":[155,155],"lines":[36,43],"issue":"The stated hypothesis only controls the function near the hypersurface; it may vanish elsewhere, so the ratios do not supply a continuous unit splitting over the complement."},
