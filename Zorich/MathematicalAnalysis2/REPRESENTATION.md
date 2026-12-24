@@ -847,3 +847,22 @@ and has root 1. The first tangent from 1/4 meets the axis at
 17/8, beyond the interval. The second tangent takes it back to
 1/4. The derivatives at the two points are positive and the
 distinct even and odd limits rule out convergence.
+
+In (9.26)–(9.27) the derivative remains fixed at the initial
+point. Subtracting two modified steps retains the increment
+of the identity map. Thus the multiplier on PDF 56:26 and
+56:32 is |1 − f′(ξ)/f′(x₀)|, by Volume I, theorem_5_3_1.
+The identity function refutes the printed increment. At the
+starting point the printed ratio is exactly one, so (9.29)
+excludes every start in the interval with nonzero derivative.
+Elsewhere the two printed conditions permit an identity map,
+as witnessed by f equal to x below 2 and zero thereafter,
+x₀ = 0 and I = [3,4].
+
+For the corrected result the initial derivative is nonzero
+and the starting point belongs to I. We apply the contraction
+principle on the actual closed interval, using (9.28) to
+define the self-map. Replacing q by (1+q)/2 covers q = 0
+under Zorich’s positive-factor convention. The fixed point
+equation then gives the unique root and the iterates in
+the interval are exactly the real recurrence (9.26).

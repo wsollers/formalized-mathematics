@@ -18,7 +18,9 @@
     {"id":"theorem_9_7","pdf":[51,52],"lines":[30,41],"issue":"No nonempty hypothesis is printed. The empty metric space is complete and admits a contraction but contains no fixed point. The iteration proof begins by choosing a point.","counterexample":"theorem_9_7_obstruction","correction":"theorem_9_7_corrected"},
     {"id":"p054_l24","pdf":[54,54],"lines":[10,28],"issue":"After maximizing over x the printed right side still contains x. At the initial point this would force the operator to be constant. The pointwise bound holds before maximizing and the uniform bound uses the radius.","counterexample":"p054_l24_obstruction","correction":"p054_l24_corrected"},
     {"id":"p055_l06","pdf":[55,55],"lines":[6,15],"issue":"The scan uses t on the left but x in the polynomials on the right. The second iterate at zero for initial value one differs from the expression evaluated at one. Use the same argument throughout.","counterexample":"p055_l06_obstruction","correction":"p055_l06_corrected"},
-    {"id":"example_9_7_3","pdf":[55,55],"lines":[23,44],"issue":"Positive derivative and convexity on the stated interval leave the behavior beyond it unspecified. A starting point to the left of the root can jump beyond the right endpoint. The supplied two-cycle refutes convergence itself. The figure starts on the right of the root.","counterexample":"example_9_7_3_obstruction","correction":"example_9_7_3_corrected"}
+    {"id":"example_9_7_3","pdf":[55,55],"lines":[23,44],"issue":"Positive derivative and convexity on the stated interval leave the behavior beyond it unspecified. A starting point to the left of the root can jump beyond the right endpoint. The supplied two-cycle refutes convergence itself. The figure starts on the right of the root.","counterexample":"example_9_7_3_obstruction","correction":"example_9_7_3_corrected"},
+    {"id":"p056_l24","pdf":[56,56],"lines":[24,27],"issue":"In the mean-value formula the multiplier omits the derivative of the identity term in (9.27). For f(x) = x the printed right side is the input distance but both images coincide.","counterexample":"p056_l24_obstruction","correction":"p056_l24_corrected"},
+    {"id":"p056_l32","pdf":[56,56],"lines":[28,41],"issue":"The derivative bound (9.29) omits the same identity term. It fails at a start inside I with nonzero derivative. On [3,4] with x₀ = 0 and f equal to the identity below 2 and zero thereafter, both printed conditions hold but A fixes every point.","counterexample":"p056_l32_obstruction","correction":"p056_l38"}
   ],
   "exclusions": [
     {"id":"front_matter","pdf":[1,17],"reason":"Cover, publication details, prefaces, contents and blank page."},
@@ -100,6 +102,7 @@
     {"id":"p054_l01","pdf":[54,54],"printed":["37","37"],"lines":[1,2],"reason":"Running head."},
     {"id":"p055_l01","pdf":[55,55],"printed":["38","38"],"lines":[1,2],"reason":"Running head."},
     {"id":"p055_l18","pdf":[55,55],"printed":["38","38"],"lines":[18,22],"reason":"Historical naming and attribution of the contraction mapping principle."},
-    {"id":"p056_l01","pdf":[56,56],"printed":["39","39"],"lines":[1,2],"reason":"Running head."}
+    {"id":"p056_l01","pdf":[56,56],"printed":["39","39"],"lines":[1,2],"reason":"Running head."},
+    {"id":"p056_l42","pdf":[56,56],"printed":["39","39"],"lines":[42,45],"reason":"Historical footnote on Newton–Kantorovich terminology and biography."}
   ]
 }

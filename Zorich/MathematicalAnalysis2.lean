@@ -51,3 +51,4 @@ import Zorich.MathematicalAnalysis2.Chapter09.Contractions
 import Zorich.MathematicalAnalysis2.Chapter09.Picard
 import Zorich.MathematicalAnalysis2.Chapter09.ExponentialIteration
 import Zorich.MathematicalAnalysis2.Chapter09.Newton
+import Zorich.MathematicalAnalysis2.Chapter09.ModifiedNewton
