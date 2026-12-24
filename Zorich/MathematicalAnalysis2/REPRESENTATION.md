@@ -1000,3 +1000,21 @@ function is the pointwise product on the nondegenerate closed
 segment, extended by zero elsewhere. Its continuity on that
 segment justifies addition under the integral sign. The prior
 norm axioms at p = 2 establish nondegeneracy of both forms.
+
+For (10.16)–(10.17), substitute −b/c in the expansion on
+PDF 63:30 and multiply by the positive c. Exchange the arguments
+when only the other diagonal is positive. On PDF 63:46 the
+reference to (10.17) for the substitution λ = −b must refer
+to the expansion on line 30, since (10.17) has no λ. This
+substitution proves b = 0 when both diagonal values vanish,
+even for a degenerate nonnegative form. With nondegeneracy
+the inequality is strict for noncollinear vectors. Collinearity
+means either vector is a scalar multiple of the other, including
+the case where one of them is zero.
+
+For (10.18), first prove homogeneity by multiplying the scalar
+by its conjugate. Squaring the triangle inequality reduces the
+proof to the mixed-term bound from (10.16). The terminology
+on PDF 64:31–35 distinguishes Euclidean, unitary, Hilbert and
+pre-Hilbert spaces according to the dimension, scalar field
+and completeness specified in this edition.

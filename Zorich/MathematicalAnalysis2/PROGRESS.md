@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9 and §10.1 through Example 12
-(printed pp. 1–46, PDF 18:1–63:21). The Cauchy–Bunyakovskii inequality
-begins at PDF 63:22.
+The source pass covers Chapter 9 and §§10.1.1–10.1.3
+(printed pp. 1–47, PDF 18:1–64:35). The problems in §10.1.4
+begin on PDF 65.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -32,8 +32,8 @@ Unreviewed material is outside the current counts.
 | Chapter 9 | 18–57 | 491 | 6 | 25 | 522 |
 | §10.1.1 Some examples of vector spaces in analysis | 58–59 | 14 | 1 | 1 | 16 |
 | §10.1.2 Norms in vector spaces | 59–61 | 41 | 0 | 0 | 41 |
-| §10.1.3 Inner products in vector spaces through Example 12 | 62–63 | 17 | 0 | 0 | 17 |
-| Cumulative | 18–63 | 563 | 7 | 26 | 596 |
+| §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
+| Cumulative | 18–64 | 583 | 7 | 26 | 616 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -268,6 +268,10 @@ integral p-norm with p ≥ 1.
 The coordinate, series and integral inner products are checked
 directly against Definition 6. The series estimate also proves
 absolute convergence.
+
+The quadratic expansion proves the Cauchy–Bunyakovskii
+inequality and its equality criterion. The natural norm
+and metric follow from the inner product axioms.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

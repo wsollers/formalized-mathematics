@@ -63,3 +63,5 @@ import Zorich.MathematicalAnalysis2.Chapter10.FunctionNorms
 import Zorich.MathematicalAnalysis2.Chapter10.IntegralNormIncompleteness
 import Zorich.MathematicalAnalysis2.Chapter10.HermitianForms
 import Zorich.MathematicalAnalysis2.Chapter10.InnerProductExamples
+import Zorich.MathematicalAnalysis2.Chapter10.CauchyBunyakovskii
+import Zorich.MathematicalAnalysis2.Chapter10.NaturalNorm
