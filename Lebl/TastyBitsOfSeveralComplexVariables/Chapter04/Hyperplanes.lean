@@ -284,4 +284,12 @@ theorem corollary_4_5_4 (o : IsOpen U) (A : AffineChart n (n+1))
     (Adapted.transfer o A.origin L low) (Adapted.transfer o A.origin L high))
 abbrev AffineConsecutiveVanishingDescends := @corollary_4_5_4
 
+theorem corollary_4_5_5 (o : IsOpen U) (A : AffineChart n (n+1))
+    (h : ∀ q, 1 ≤ q → q ≤ n → Subsingleton (Dolbeault o 0 q)) :
+    ∀ j, 1 ≤ j → j < n → Subsingleton (Dolbeault (p149_l03 A o) 0 j) := by
+  rintro (_|j) lower upper
+  · omega
+  exact corollary_4_5_4 o A (h _ lower (by omega)) (h _ (by omega) (by omega))
+abbrev AffineIntermediateVanishingDescends := @corollary_4_5_5
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter04
