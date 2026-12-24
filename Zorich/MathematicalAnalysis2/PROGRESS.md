@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1 and §10.2.1 through Example 2
-(printed pp. 1–49, PDF 18:1–66:46). The next passage begins at PDF 66:47.
+The source pass covers Chapter 9, §10.1 and §10.2.1 through Example 3
+(printed pp. 1–50, PDF 18:1–67:6). The next passage begins at PDF 67:7.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -33,8 +33,8 @@ Unreviewed material is outside the current counts.
 | §10.1.2 Norms in vector spaces | 59–61 | 41 | 0 | 0 | 41 |
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
-| §10.2.1 Definitions and examples through Example 2 | 66 | 8 | 0 | 0 | 8 |
-| Cumulative | 18–66 | 602 | 13 | 27 | 642 |
+| §10.2.1 Definitions and examples through Example 3 | 66–67 | 9 | 0 | 0 | 9 |
+| Cumulative | 18–67 | 603 | 13 | 27 | 643 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -353,6 +353,11 @@ and verifies both linearity conditions.
 functional. [EvaluationFunctional](Chapter10/EvaluationFunctional.lean)
 supplies the proof of linearity by evaluating the two pointwise
 operations at the fixed point.
+
+§10.2.1 Example 3 (`example_10_2_3`) defines the integral
+functional. [IntegralFunctional](Chapter10/IntegralFunctional.lean)
+supplies a proof of its linearity by checking integrability,
+additivity and homogeneity on the closed interval.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

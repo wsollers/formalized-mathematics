@@ -84,3 +84,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.ProductLinearity
 import Zorich.MathematicalAnalysis2.Chapter10.FunctionalsAndOperators
 import Zorich.MathematicalAnalysis2.Chapter10.SequenceOperator
 import Zorich.MathematicalAnalysis2.Chapter10.EvaluationFunctional
+import Zorich.MathematicalAnalysis2.Chapter10.IntegralFunctional

@@ -1181,3 +1181,11 @@ interval. The point x₀ belongs to the interval and may be either
 endpoint. It stays fixed in both linearity checks. The resulting
 function of f determines a unique real linear functional by the
 representation of Definition 1.
+
+In Example 3, PDF 67:3–6, extend a real continuous function on
+[a,b] by zero for the interval integral. Only the restriction
+to [a,b] is used for continuity. Each subinterval [a,x] with
+a ≤ x ≤ b inherits this continuity, hence integrability. Additivity
+and homogeneity of integration give the two laws of Definition 1.
+Taking x = b yields the functional on the full interval, including
+the case a = b.
