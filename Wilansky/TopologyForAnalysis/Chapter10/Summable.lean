@@ -93,7 +93,7 @@ theorem lemma_10_3_1 : Continuous (CoordinateVector finite coordinate vanishes) 
   apply tends.congr'
   filter_upwards [near] with y inside
   rw [p218_l15]
-  symmetry
+  symm
   apply tsum_eq_sum
   intro i inactive
   have avoided : ¬(family i ∩ N).Nonempty := by simpa using inactive
