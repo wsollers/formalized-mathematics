@@ -11,7 +11,7 @@ theorem p119_l34 : Prod.fst '' diagonal ℝ = univ ∧ Prod.snd '' diagonal ℝ 
   refine ⟨eq_univ_of_forall fun x => ⟨(x,x),rfl,rfl⟩,
     eq_univ_of_forall fun x => ⟨(x,x),rfl,rfl⟩,eq_empty_iff_forall_notMem.mpr ?_⟩
   rintro ⟨x,y⟩ inside
-  have same : x = y := interior_subset inside
+  have same : x = y := show (x,y) ∈ diagonal ℝ from interior_subset inside
   subst y
   have isolated : IsOpen ({x} : Set ℝ) := by
     have opened := (isOpen_interior (s := diagonal ℝ)).preimage
@@ -20,7 +20,7 @@ theorem p119_l34 : Prod.fst '' diagonal ℝ = univ ∧ Prod.snd '' diagonal ℝ 
     ext t
     constructor
     · rintro (rfl : t = x); exact inside
-    · exact fun h => interior_subset h
+    · exact fun h => show (t,x) ∈ diagonal ℝ from interior_subset h
   exact not_isOpen_singleton x isolated
 abbrev DiagonalProjectsButHasEmptyInterior := p119_l34
 
@@ -79,8 +79,9 @@ theorem example_6_4_5_b : IsOpenMap (fun z : ℂ =>
     continuous.continuousAt (by change _ ∈ 𝓝 ((‖z‖ : ℂ) * u); rwa [ray])
   apply mem_of_superset lift
   intro r member
+  have nonnegative : 0 ≤ r.val := r.property
   have same : (⟨‖sectionMap r‖,norm_nonneg _⟩ : Ici (0:ℝ)) = r :=
-    Subtype.ext (by simp [sectionMap,norm_mul,unit,abs_of_nonneg r.property])
+    Subtype.ext (by simp [sectionMap,norm_mul,unit,abs_of_nonneg nonnegative])
   exact same ▸ (show (⟨‖sectionMap r‖,norm_nonneg _⟩ : Ici (0:ℝ)) ∈ V from member)
 abbrev RayValuedModulusOpen := example_6_4_5_b
 
@@ -150,11 +151,14 @@ theorem problem_6_4_106 (first : FreeUnion X Y Z) (second : FreeUnion X Y W) :
 abbrev FreeUnionUnique := @problem_6_4_106
 theorem problem_6_4_107 : ¬ @Chapter05.Homeomorphic Bool Bool ⊥ ⊤ := by
   rintro ⟨e⟩
-  have opened := e.isOpenMap {true} (by trivial)
+  let bijection := @Homeomorph.toEquiv Bool Bool ⊥ ⊤ e
+  have opened : IsOpen[⊤] (bijection '' {true}) :=
+    @Homeomorph.isOpenMap Bool Bool ⊥ ⊤ e {true} (by trivial)
   rw [image_singleton] at opened
   rcases (TopologicalSpace.isOpen_top_iff _).mp opened with empty | full
   · exact (singleton_nonempty _).ne_empty empty
-  · exact Bool.false_ne_true (e.injective (show e false ∈ {e true} by rw [full]; trivial))
+  · have hit : bijection false ∈ {bijection true} := by rw [full]; trivial
+    exact Bool.false_ne_true (bijection.injective hit)
 abbrev TwoSingletonPiecesDoNotDetermineTopology := problem_6_4_107
 theorem problem_6_4_108 (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y] :
     FreeUnion X Y (X ⊕ Y) := ⟨Equiv.refl _,IsOpenEmbedding.inl,IsOpenEmbedding.inr⟩
