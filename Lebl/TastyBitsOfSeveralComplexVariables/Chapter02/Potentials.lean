@@ -580,4 +580,74 @@ abbrev NormalLeviEstimate := @p096_l88
 
 end NormalEstimate
 
+section LogBarrier
+
+open Complex
+variable {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℂ X]
+  {s : X → ℝ} {x : X}
+
+def definerBarrier (s : X → ℝ) (A : ℝ) (x : X) := -Real.log (-s x) + A * ‖x‖^2
+
+private lemma logSecondDerivative (smooth : ContDiffAt ℝ 2 s x) (negative : s x < 0)
+    (A : ℝ) (v : X) :
+    p058_l58 (definerBarrier s A) x v v =
+      (fderiv ℝ s x v)^2 / (s x)^2 - p058_l58 s x v v / s x + 2 * A * ‖v‖^2 := by
+  letI : InnerProductSpace ℝ X := InnerProductSpace.complexToReal
+  have first : fderiv ℝ (definerBarrier s A) =ᶠ[𝓝 x] fun y =>
+      -((s y)⁻¹ • fderiv ℝ s y) + A • ((2 : ℕ) • innerSL ℝ y) := by
+    filter_upwards [smooth.eventually (by simp),smooth.continuousAt.eventually
+      (gt_mem_nhds negative)] with y regular below
+    have ds := (regular.differentiableAt (by norm_num)).hasFDerivAt
+    have dQ : DifferentiableAt ℝ (fun z : X => ‖z‖^2) y := differentiableAt_id.norm_sq ℝ
+    unfold definerBarrier
+    simp only [Real.log_neg_eq_log]
+    erw [fderiv_fun_add (ds.log below.ne).neg.differentiableAt (dQ.const_mul A),
+      (ds.log below.ne).neg.fderiv]
+    change _ + fderiv ℝ (fun z : X => A • ‖z‖^2) y = _
+    rw [fderiv_fun_const_smul dQ,fderiv_norm_sq_apply]
+  have derivative : ContDiffAt ℝ 1 (fderiv ℝ s) x := smooth.fderiv_right (by norm_num)
+  have factor := (hasDerivAt_inv negative.ne).comp_hasFDerivAt x
+    (smooth.differentiableAt (by norm_num)).hasFDerivAt
+  have logTerm := (factor.smul derivative.differentiableAt_one.hasFDerivAt).neg
+  unfold p058_l58
+  rw [first.fderiv_eq]
+  let Q : X →L[ℝ] X →L[ℝ] ℝ := A • ((2 : ℕ) • innerSL ℝ)
+  erw [fderiv_fun_add logTerm.differentiableAt Q.differentiableAt,logTerm.fderiv,Q.fderiv]
+  have self : innerSL ℝ v v = ‖v‖^2 := real_inner_self_eq_norm_sq v
+  simp [Q,self,two_smul]
+  ring
+
+lemma holomorphicRow_norm_sq (s : X → ℝ) (x v : X) :
+    ‖holomorphicRow s x v‖^2 =
+      ((fderiv ℝ s x v)^2 + (fderiv ℝ s x (I • v))^2) / 4 := by
+  rw [holomorphicRow_apply,← Complex.normSq_eq_norm_sq,Complex.normSq_apply]
+  simp
+  ring
+
+theorem p097_l112 (smooth : ContDiffAt ℝ 2 s x) (negative : s x < 0)
+    {M A : ℝ} (estimate : ∀ c : X, -9 * M * ‖c‖ * ‖holomorphicRow s x c‖ ≤
+      (p066_l90 s x c c).re) (large : 3^4 * M^2 / 4 ≤ A) (c : X) :
+    (p066_l90 (definerBarrier s A) x c c).re =
+      ‖holomorphicRow s x c‖^2 / s x ^ 2 + (p066_l90 s x c c).re / |s x| +
+        A * ‖c‖^2 ∧
+    0 ≤ (p066_l90 (definerBarrier s A) x c c).re := by
+  have identity : (p066_l90 (definerBarrier s A) x c c).re =
+      ‖holomorphicRow s x c‖^2 / s x ^ 2 + (p066_l90 s x c c).re / |s x| +
+        A * ‖c‖^2 := by
+    rw [p068_l03,p068_l03,logSecondDerivative smooth negative,
+      logSecondDerivative smooth negative,holomorphicRow_norm_sq,
+      norm_smul,norm_I,one_mul,abs_of_neg negative]
+    ring
+  refine ⟨identity,?_⟩
+  rw [identity]
+  have error := div_le_div_of_nonneg_right (estimate c) (abs_nonneg (s x))
+  have polynomial := p098_l03 M A (‖holomorphicRow s x c‖ / |s x|) ‖c‖ large
+  rw [div_pow,sq_abs] at polynomial
+  simp only [div_eq_mul_inv] at error polynomial ⊢
+  linarith
+
+abbrev LogBarrierHessian := @p097_l112
+
+end LogBarrier
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
