@@ -253,6 +253,10 @@ formula for C¹ factors (`remark_3_8_12_derivative_corrected`)
 uses the local Darboux integral. The mean value theorem yields a
 uniform bound for the difference quotient error.
 
+In Lemma 3.8.13, `p075_l03` expands the powers of x−y by
+the binomial formula and sums the same triangular array by
+columns. The sum rearrangement is now independent of Volume I.
+
 All 37 exercises in Chapter 3 are proved. Theorem 3.8.3 includes the
 proof on PDF 77 and both density formulations. Exercise 4.7.10
 is covered with Example 3.7.4, whose proof refers to it. Both exercises

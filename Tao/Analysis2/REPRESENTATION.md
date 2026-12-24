@@ -869,9 +869,11 @@ primitive increment. The direct reflection proof uses only the
 Darboux definition and the support argument.
 Remark 3.8.10 lists applications without a mathematical assertion.
 
-For Lemma 3.8.13 the finite binomial expansion comes from Volume I,
-Exercise 7.1.4. A square sum with zero entries for k>j accounts for
-the triangular limits after reversal. Each resulting coefficient
+For Lemma 3.8.13, the binomial formula gives the powers xᵏ(−y)ʲ⁻ᵏ.
+The coefficient `j.choose k` represents j!/(k!(j−k)!) for k ≤ j
+and is zero for k > j. Extend each row to 0 ≤ k ≤ n, reverse the
+two finite sums, and drop the zero entries j < k in column k.
+This gives exactly the inner range k ≤ j ≤ n. Each resulting coefficient
 has its own real Riemann integral. A separate example shows why the
 polynomial identity need only hold on [0,1].
 
