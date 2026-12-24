@@ -1248,3 +1248,11 @@ two equalities in Definition 1 onto the i-th coordinate proves
 linearity of the corresponding map from the domain to the i-th
 factor. The full tuple consists of these values. Conversely,
 equality in each coordinate implies equality in the product.
+
+The matrix in PDF 68:28–44 has entries of different types.
+Entry (i,j) is linear from the j-th input space to the i-th
+output space. The sum in row i thus belongs to the correct
+output space. Example 10 produces a linear map for each row.
+Restricting that map to the input axes as in Example 9 gives
+its entries. The converse first uses Example 9 to show each row
+sum is linear and then assembles them using Example 10.
