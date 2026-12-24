@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 253 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 229 source records
+[issue register](coverage/issues.json) tracks the 228 source records
 that remain open.
 
 ## Source inventory
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 323 | 18 | 34 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 324 | 18 | 33 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1700** | **103** | **229** |
+| **Total** | **371 of 371 exercise headings** | **1701** | **103** | **228** |
 
 ## Chapter00
 
@@ -127,6 +127,15 @@ whose rotation is tangent. Its two lifts have the same differential, so
 their difference spans the line left over after splitting off both tangent
 types. The proof checks that all three summands form a direct sum.
 
+[Proposition 2.3.3](Chapter02/NormalGraph.lean) on pp. 65–66
+takes the inward normal as the last imaginary axis. Rotate it by
+−i to obtain the last real axis and choose an orthonormal basis
+in the complex orthogonal complement. The real graph theorem gives
+a smooth graph with zero value and differential at the origin.
+In both types the last complex coordinate must vanish. In the
+remaining complexified direction both real vectors are multiples
+of the last real axis.
+
 The [full Hessian calculation](Chapter02/Levi.lean) on p. 67
 (`p067_l111`) checks all four blocks of the Wirtinger change of
 basis. In this case the inertia law follows directly from the
@@ -148,8 +157,7 @@ The [horizontal Levi block](Chapter02/Lines.lean) on p. 69
 (`p069_l11`) is computed in the given normalized graph coordinates.
 The tangent equations force both parts of the last coordinate to
 vanish. Restricting the Hessian to the horizontal inclusion gives
-the matrix acting on the remaining coordinates. Constructing these
-coordinates in Proposition 2.3.3 remains separate.
+the matrix acting on the remaining coordinates of Proposition 2.3.3.
 
 The [pure chain rule](Chapter02/Definers.lean) on pp. 70–71
 (`p071_l03`) retains the term involving the second derivative of the

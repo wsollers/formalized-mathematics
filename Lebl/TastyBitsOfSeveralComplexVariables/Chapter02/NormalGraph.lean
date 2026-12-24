@@ -443,5 +443,203 @@ theorem flatFromConvexSides
   obtain ⟨s,U,V,h,u,v,⟨_,_,a,c⟩,_,_,b,d⟩ := both q hq
   exact ⟨s,h,(exercise_2_2_4 a u false).mp c,(exercise_2_2_4 b v false).mp d⟩
 
+section UnitaryGraph
+
+open Complex Chapter01
+variable {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℂ X] [FiniteDimensional ℂ X]
+  {n : ℕ}
+
+-- The product coordinates carry the sup norm in Lean. Specify that
+-- the complex linear frame preserves the Euclidean squared norm.
+lemma inwardUnitaryFrame (dim : Module.finrank ℂ X = n + 1) (N : X) (unit : ‖N‖ = 1) :
+    ∃ F : (Space n × ℂ) ≃L[ℂ] X,
+      (∀ z, ‖F z‖^2 = ‖euclid n z.1‖^2 + ‖z.2‖^2) ∧
+      F (0,I) = N ∧ ∀ z, (inner ℂ N (F z)).re = z.2.im := by
+  letI : Fact (Module.finrank ℂ X = n + 1) := ⟨dim⟩
+  have nz : N ≠ 0 := by intro h; simp [h] at unit
+  let H := (Submodule.span ℂ {N})ᗮ
+  let basis : OrthonormalBasis (Fin n) ℂ H := OrthonormalBasis.fromOrthogonalSpanSingleton n nz
+  let V : Space n ≃L[ℂ] H := (euclid n).trans basis.repr.symm.toContinuousLinearEquiv
+  let horizontal := H.subtype.comp V.toLinearEquiv.toLinearMap
+  let F : Space n × ℂ →ₗ[ℂ] X := horizontal.comp (LinearMap.fst ℂ (Space n) ℂ) +
+    (LinearMap.snd ℂ (Space n) ℂ).smulRight ((-I) • N)
+  have sum (z) : F z = (V z.1 : X) + z.2 • (-I) • N := rfl
+  have orth (x : Space n) : inner ℂ N (V x : X) = 0 :=
+    Submodule.mem_orthogonal_singleton_iff_inner_right.mp (V x).property
+  have lengths (z) : ‖F z‖^2 = ‖euclid n z.1‖^2 + ‖z.2‖^2 := by
+    have zero : inner ℂ (V z.1 : X) (z.2 • (-I) • N) = 0 := by
+      rw [inner_smul_right,inner_smul_right,inner_eq_zero_symm.mp (orth z.1),mul_zero,mul_zero]
+    have length : ‖(V z.1 : X)‖ = ‖euclid n z.1‖ := basis.repr.symm.norm_map _
+    rw [sum,sq,norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _ zero,length]
+    simp [norm_smul,unit,sq]
+  have inj : Function.Injective F := by
+    rw [injective_iff_map_eq_zero]
+    intro z eq
+    have h := lengths z
+    rw [eq,norm_zero] at h
+    have x : ‖euclid n z.1‖ = 0 := by nlinarith [sq_nonneg ‖z.2‖]
+    have y : ‖z.2‖ = 0 := by nlinarith [sq_nonneg ‖euclid n z.1‖]
+    exact Prod.ext ((euclid n).map_eq_zero_iff.mp (norm_eq_zero.mp x)) (norm_eq_zero.mp y)
+  have dimension : Module.finrank ℂ (Space n × ℂ) = Module.finrank ℂ X := by
+    rw [dim,Module.finrank_prod,Module.finrank_self,Module.finrank_fintype_fun_eq_card,
+      Fintype.card_fin]
+  have surj := (LinearMap.injective_iff_surjective_of_finrank_eq_finrank dimension).mp inj
+  refine ⟨(LinearEquiv.ofBijective F ⟨inj,surj⟩).toContinuousLinearEquiv,lengths,?_,?_⟩
+  · change F (0,I) = N
+    simp [sum,smul_smul]
+  · intro z
+    change (inner ℂ N (F z)).re = _
+    simp [sum,inner_add_right,orth,inner_smul_right,inner_self_eq_norm_sq_to_K,unit]
+
+-- Apply the real graph theorem, then rotate only inside the
+-- horizontal hyperplane. The last imaginary direction is N.
+lemma hypersurfaceUnitaryGraph {M : Set X} {p : X} {r : X → ℝ}
+    (dim : Module.finrank ℂ X = n + 1) (regular : p054_l20 ∞ M p r) :
+    ∃ (F : (Space n × ℂ) ≃L[ℂ] X) (φ : Space n × ℝ → ℝ) (k : ℝ),
+      (∀ z, ‖F z‖^2 = ‖euclid n z.1‖^2 + ‖z.2‖^2) ∧ k < 0 ∧
+      (∀ z, fderiv ℝ r p (F z) = z.2.im * k) ∧
+      (∀ᶠ z in 𝓝 0, ContDiffAt ℝ ∞ φ z) ∧ φ 0 = 0 ∧ fderiv ℝ φ 0 = 0 ∧
+      ∀ᶠ z in 𝓝 0, (p + F z ∈ M ↔ z.2.im = φ (z.1,z.2.re)) ∧
+        (r (p + F z) < 0 ↔ φ (z.1,z.2.re) < z.2.im) := by
+  letI : InnerProductSpace ℝ X := InnerProductSpace.complexToReal
+  let H := definition_2_2_3 r p
+  obtain ⟨N,g,unit,orth,bij,neg,near,zero,flat,graph⟩ := proposition_2_2_9 regular
+  obtain ⟨F,lengths,vertical,height⟩ := inwardUnitaryFrame dim N unit
+  have slope (z) : fderiv ℝ r p (F z) = z.2.im * fderiv ℝ r p N := by
+    obtain ⟨w,eq⟩ := bij.2 (p + F z)
+    have split : (w.1 : X) + w.2 • N = F z := by
+      unfold normalCoordinates at eq
+      rw [add_assoc] at eq
+      exact add_left_cancel eq
+    have h : inner ℝ N (F z) = z.2.im := height z
+    rw [← split,inner_add_right,orth _ w.1.property,inner_smul_right,
+      real_inner_self_eq_norm_sq,unit] at h
+    have k : w.2 = z.2.im := by simpa using h
+    have tangent : fderiv ℝ r p w.1 = 0 := w.1.property
+    rw [← split,map_add,tangent,zero_add,map_smul,k,smul_eq_mul]
+  let axes : (Space n × ℝ) →L[ℝ] (Space n × ℂ) :=
+    (ContinuousLinearMap.fst ℝ _ _).prod (ofRealCLM.comp (ContinuousLinearMap.snd ℝ _ _))
+  let L := (F.toContinuousLinearMap.restrictScalars ℝ).comp axes
+  have horizontal (z) : L z ∈ H := by
+    change fderiv ℝ r p (F (z.1,z.2)) = 0
+    simp [slope]
+  let A := L.codRestrict H horizontal
+  let φ := g ∘ A
+  have regularAt : Tendsto A (𝓝 0) (𝓝 0) := by simpa using A.continuous.tendsto 0
+  refine ⟨F,φ,_,lengths,neg,slope,?_,?_,?_,?_⟩
+  · filter_upwards [regularAt.eventually near] with z hz
+    exact hz.comp z A.contDiff.contDiffAt
+  · simp [φ,zero]
+  · have smooth := near.self_of_nhds
+    have dg : HasFDerivAt g (0 : H →L[ℝ] ℝ) (A 0) := by
+      rw [map_zero,← flat]
+      exact (smooth.differentiableAt (by simp)).hasFDerivAt
+    exact (dg.comp 0 A.hasFDerivAt).fderiv.trans (by simp)
+  · let split (z : Space n × ℂ) := (A (z.1,z.2.re),z.2.im)
+    have tend : Tendsto split (𝓝 0) (𝓝 (0,0)) := by
+      have cont : Continuous split := by unfold split; fun_prop
+      simpa [split,Prod.mk_zero_zero] using cont.tendsto 0
+    filter_upwards [tend.eventually graph] with z hz
+    have frame : normalCoordinates p N H (split z) = p + F z := by
+      change p + F (z.1,z.2.re) + z.2.im • N = _
+      rw [add_assoc,← vertical,← Complex.coe_smul,← map_smul,← map_add]
+      congr 2
+      apply Prod.ext <;> simp [Complex.re_add_im]
+    rw [frame] at hz
+    exact hz
+
+-- In each type record the subspace of direction parameters. For the
+-- conjugate type this is a conjugate-linear parametrization. The real
+-- residual direction and its formal imaginary multiple give one line.
+omit [FiniteDimensional ℂ X] in
+private lemma unitaryTangentSpaces {p : X} {r : X → ℝ}
+    (F : (Space n × ℂ) ≃L[ℂ] X) {k : ℝ} (neg : k < 0)
+    (slope : ∀ z, fderiv ℝ r p (F z) = z.2.im * k) :
+    let L := F.toLinearEquiv.toLinearMap
+    let H := LinearMap.range (L.comp (LinearMap.inl ℂ (Space n) ℂ))
+    let B := LinearMap.range (L.comp (LinearMap.inr ℂ (Space n) ℂ))
+    (∀ anti v, p063_l03 anti v ∈ p064_l56 r p ↔ v ∈ H) ∧
+    Module.finrank ℂ H = n ∧ Module.finrank ℂ B = 1 ∧
+    ∀ z : X × X, z ∈ p064_l56 r p ∧ z.1 ∈ B ∧ z.2 ∈ B ↔
+      ∃ t : ℂ, z = (t.re • F (0,1), t.im • F (0,1)) := by
+  intro L H B
+  have tangent (z : Space n × ℂ) : fderiv ℝ r p (F z) = 0 ↔ z.2.im = 0 := by
+    rw [slope,mul_eq_zero]
+    simp [neg.ne]
+  have horizontal (z : Space n × ℂ) : F z ∈ H ↔ z.2 = 0 := by
+    constructor
+    · rintro ⟨w,hw⟩
+      have eq : (w,(0:ℂ)) = z := F.injective hw
+      exact (congrArg Prod.snd eq).symm
+    · intro hz
+      exact ⟨z.1,congrArg F (Prod.ext rfl hz.symm)⟩
+  have vertical (x : X) : fderiv ℝ r p x = 0 ∧ x ∈ B ↔ ∃ a : ℝ, x = a • F (0,1) := by
+    constructor
+    · rintro ⟨hx,w,rfl⟩
+      change fderiv ℝ r p (F (0,w)) = 0 at hx
+      have real : w.im = 0 := (tangent _).mp hx
+      refine ⟨w.re,?_⟩
+      change F (0,w) = _
+      rw [← Complex.coe_smul,← map_smul]
+      apply congrArg F
+      exact Prod.ext (by simp) (by simp [Complex.ext_iff,real])
+    · rintro ⟨a,rfl⟩
+      rw [← Complex.coe_smul,← map_smul]
+      exact ⟨(tangent _).mpr (by simp),⟨a,congrArg F (Prod.ext (by simp) (by simp))⟩⟩
+  refine ⟨?_,?_,?_,?_⟩
+  · intro anti v
+    obtain ⟨z,rfl⟩ := F.surjective v
+    rw [horizontal]
+    have rotated : fderiv ℝ r p (I • F z) = 0 ↔ z.2.re = 0 := by
+      rw [← map_smul,tangent]
+      simp
+    cases anti <;> simp [p063_l03,p064_l56,tangent,rotated,Complex.ext_iff,and_comm]
+  · have inj : Function.Injective (L.comp (LinearMap.inl ℂ (Space n) ℂ)) :=
+      fun _ _ h => congrArg Prod.fst (F.injective h)
+    unfold H
+    rw [LinearMap.finrank_range_of_inj inj,
+      Module.finrank_fintype_fun_eq_card,Fintype.card_fin]
+  · have inj : Function.Injective (L.comp (LinearMap.inr ℂ (Space n) ℂ)) :=
+      fun _ _ h => congrArg Prod.snd (F.injective h)
+    exact (LinearMap.finrank_range_of_inj inj).trans (Module.finrank_self ℂ)
+  · intro z
+    constructor
+    · rintro ⟨⟨dz,dw⟩,hz,hw⟩
+      obtain ⟨a,ha⟩ := (vertical _).mp ⟨dz,hz⟩
+      obtain ⟨b,hb⟩ := (vertical _).mp ⟨dw,hw⟩
+      exact ⟨⟨a,b⟩,Prod.ext ha hb⟩
+    · rintro ⟨t,rfl⟩
+      have left := (vertical _).mpr ⟨t.re,rfl⟩
+      have right := (vertical _).mpr ⟨t.im,rfl⟩
+      exact ⟨⟨left.1,right.1⟩,left.2,right.2⟩
+
+theorem proposition_2_3_3 {M : Set X} {p : X} {r : X → ℝ}
+    (dim : Module.finrank ℂ X = n + 1) (regular : p054_l20 ∞ M p r) :
+    ∃ (F : (Space n × ℂ) ≃L[ℂ] X) (φ : Space n × ℝ → ℝ),
+      let L := F.toLinearEquiv.toLinearMap
+      let H := LinearMap.range (L.comp (LinearMap.inl ℂ (Space n) ℂ))
+      let B := LinearMap.range (L.comp (LinearMap.inr ℂ (Space n) ℂ))
+      (∀ z, ‖F z‖^2 = ‖euclid n z.1‖^2 + ‖z.2‖^2) ∧
+      (∀ᶠ z in 𝓝 0, ContDiffAt ℝ ∞ φ z) ∧ φ 0 = 0 ∧ fderiv ℝ φ 0 = 0 ∧
+      (∀ᶠ z in 𝓝 0, p + F z ∈ M ↔ z.2.im = φ (z.1,z.2.re)) ∧
+      (∀ D, oriented ∞ D p r → ∀ᶠ z in 𝓝 0, p + F z ∈ D ↔ φ (z.1,z.2.re) < z.2.im) ∧
+      (∀ anti v, p063_l03 anti v ∈ p064_l56 r p ↔ v ∈ H) ∧
+      Module.finrank ℂ H = n ∧ Module.finrank ℂ B = 1 ∧
+      ∀ z : X × X, z ∈ p064_l56 r p ∧ z.1 ∈ B ∧ z.2 ∈ B ↔
+        ∃ t : ℂ, z = (t.re • F (0,1), t.im • F (0,1)) := by
+  obtain ⟨F,φ,k,isometry,neg,slope,smooth,zero,flat,graph⟩ := hypersurfaceUnitaryGraph dim regular
+  refine ⟨F,φ,isometry,smooth,zero,flat,graph.mono (fun _ h => h.1),?_,
+    unitaryTangentSpaces F neg slope⟩
+  intro D sign
+  have translate : Tendsto (fun z => p + F z) (𝓝 0) (𝓝 p) := by
+    have cont : Continuous (fun z => p + F z) := continuous_const.add F.continuous
+    simpa only [map_zero,add_zero] using cont.tendsto 0
+  filter_upwards [translate.eventually sign.2,graph] with z side hz
+  exact side.1.trans hz.2
+
+abbrev UnitaryHypersurfaceGraph := @proposition_2_3_3
+
+end UnitaryGraph
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
 end

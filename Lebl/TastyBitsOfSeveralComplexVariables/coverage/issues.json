@@ -18,7 +18,6 @@
     {"id":"exercise_2_1_18","pdf":[53,53],"lines":[43,48],"issue":"Normal families only control compact interior sets, not uniform convergence on the closed parameter disc; a boundary argument is missing."},
     {"id":"exercise_2_2_11","pdf":[62,62],"lines":[12,15],"issue":"Need a positive definite square root and transformed third-order jet estimate after the graph construction."},
     {"id":"p062_l16","pdf":[62,62],"lines":[16,26],"issue":"A local-to-global convexity argument on the connected domain is missing."},
-    {"id":"proposition_2_3_3","pdf":[65,66],"lines":[75,23],"issue":"No construction yet puts the gradient along the last imaginary axis and tracks the graph and residual direction."},
     {"id":"remark_2_3_4","pdf":[66,66],"lines":[24,32],"issue":"Conjugation and a smooth graph with a complex tangency of variable rank still need a general submanifold model."},
     {"id":"p070_l10","pdf":[70,70],"lines":[10,16],"issue":"Need the transformed definer calculation, transport under a unitary and coordinate invariance."},
     {"id":"p072_l44","pdf":[72,72],"lines":[44,46],"issue":"No local biholomorphic invariant obstructing that elimination is constructed."},
