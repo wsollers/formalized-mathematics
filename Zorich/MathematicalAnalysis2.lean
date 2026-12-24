@@ -58,3 +58,4 @@ import Zorich.MathematicalAnalysis2.Chapter09.NewtonRates
 import Zorich.MathematicalAnalysis2.Chapter10.VectorSpaces
 import Zorich.MathematicalAnalysis2.Chapter10.Norms
 import Zorich.MathematicalAnalysis2.Chapter10.FinitePowerNorms
+import Zorich.MathematicalAnalysis2.Chapter10.SequenceNorms

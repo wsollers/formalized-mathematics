@@ -949,3 +949,20 @@ dimension (10.6) follows from Example 6 of §9.1 by taking
 the second vector to be zero. Completeness in Example 5
 uses both directions of (10.8) and completeness in the
 maximum metric from §9.5.
+
+For Example 7 take the subspace of sequences with summable
+p-th powers of the magnitudes. A bound on all initial segment
+norms is equivalent to summability with the same bound on
+the norm. Apply the finite Minkowski inequality and comparison
+of exponents on these segments. The upper comparison with
+the sum norm in (10.8) uses the common domain ℓ¹. For a
+nonzero sequence, the tail falls below any one fixed nonzero
+coordinate magnitude, so the largest magnitude is attained.
+The zero sequence is separate.
+
+The finite coordinate inclusion extends vectors by zeros over
+the given scalar field. For completeness, use a coordinatewise
+limit and pass to the limit separately on every finite initial
+segment of the difference from a fixed late term. The common
+bound shows that this difference belongs to ℓᵖ and gives the
+required norm convergence.
