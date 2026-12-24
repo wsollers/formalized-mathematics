@@ -98,3 +98,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.RealMatrixAction
 import Zorich.MathematicalAnalysis2.Chapter10.TransformationNorm
 import Zorich.MathematicalAnalysis2.Chapter10.UnitVectorNorm
 import Zorich.MathematicalAnalysis2.Chapter10.LinearTransformationNorm
+import Zorich.MathematicalAnalysis2.Chapter10.TransformationBound

@@ -1291,3 +1291,11 @@ one-tuples via the identification of §10.2.1. The denominator in
 and a tuple to its only coordinate preserves the nonzero condition.
 The same correspondence preserves the unit condition in (10.25),
 so both suprema give the stated linear transformation norm.
+
+For PDF 69:45–50, the finiteness hypothesis allows conversion
+of the transformation norm to a real number. The rendered scan
+gives a non-strict inequality. If every entry is nonzero, the
+corresponding ratio is bounded by the supremum in (10.24).
+Multiply by the positive product of input norms. If an entry is
+zero then multilinearity gives zero output and the product of
+the input norms also vanishes.
