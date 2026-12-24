@@ -1404,3 +1404,24 @@ real codomain fails on a singleton. The extended version follows
 by the almost-everywhere zero test after establishing measurability.
 For Borel–Cantelli, integrate the full series of indicators and
 use Lemma 8.2.14 to rule out infinite visits outside a null set.
+
+## Section 8.2. Exercises 8.2.6–10
+
+The denominator q is k + 1. A window outside the numerator
+range 0 to q contributes no additional points of the unit interval
+once both endpoints are included. For a fixed q only finitely
+many integer numerators qualify. This connects the infinite-pair
+condition to infinitely many denominator events. Analysis I
+Corollary 11.6.5 supplies the power tests at p and p − 1.
+The factor two in the interval lengths is retained. For the
+Diophantine conclusion use exponent three, discard the rationals,
+and shrink a positive rational constant over the finitely many
+exceptional pairs. Countably many integer translates cover the line.
+
+For Exercise 8.2.8 the exceptional thresholds are 1/(ε 2ⁿ).
+In Exercise 8.2.9 the literal hint with every n ≥ N is automatic
+from pointwise convergence. The stronger condition with some
+n ≥ N gives decreasing tail events with empty intersection.
+Continuity from above and the geometric series bound prove the
+uniform claim. Intervals moving off to infinity refute it on the
+whole line. A moving unit entry gives the discrete example.

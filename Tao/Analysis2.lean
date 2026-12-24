@@ -325,3 +325,10 @@ import Tao.Analysis2.Chapter08.FiniteTranslates
 import Tao.Analysis2.Chapter08.FatouHypothesis
 import Tao.Analysis2.Chapter08.InfiniteValues
 import Tao.Analysis2.Chapter08.BorelCantelli
+import Tao.Analysis2.Chapter08.ApproximationEvents
+import Tao.Analysis2.Chapter08.RationalApproximations
+import Tao.Analysis2.Chapter08.DiophantineBound
+import Tao.Analysis2.Chapter08.AlmostEveryDiophantine
+import Tao.Analysis2.Chapter08.GeometricExceptionalSets
+import Tao.Analysis2.Chapter08.AlmostUniform
+import Tao.Analysis2.Chapter08.MovingExamples
