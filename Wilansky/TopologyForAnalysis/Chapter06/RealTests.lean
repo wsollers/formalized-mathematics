@@ -91,8 +91,10 @@ theorem problem_6_7_101_a : complexTests X = boundedComplexTests X ∧
     change Continuous[realTests X,inferInstance] (fun x => (f x).re) at re
     change Continuous[realTests X,inferInstance] (fun x => (f x).im) at im
     letI := realTests X
-    simpa only [Function.comp_def,Complex.re_add_im] using (Complex.continuous_ofReal.comp re).add
-      ((Complex.continuous_ofReal.comp im).mul (continuous_const (y := Complex.I)))
+    have recombined : Continuous (fun x => ((f x).re : ℂ) + ((f x).im : ℂ) * Complex.I) :=
+      (Complex.continuous_ofReal.comp re).add
+        ((Complex.continuous_ofReal.comp im).mul (continuous_const (y := Complex.I)))
+    simpa only [Complex.re_add_im] using recombined
   have complexToBounded : complexTests X ≤ boundedComplexTests X :=
     le_iInf fun f => iInf_le (fun g : C(X,ℂ) => WeakBy (g : X → ℂ)) f.val
   have boundedToReal : boundedComplexTests X ≤ realTests X := by
