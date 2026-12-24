@@ -58,7 +58,9 @@ lemma liftSheet {V : Set (Space l)} {g : Space l → Space n} {D : Set ℂ}
     (hit : ∀ z ∈ V, ∃ t ∈ D, (P (g z)).eval t = 0 ∧ join (g z,t) ∈ Y)
     (analytic : ∀ z ∈ V, ∀ t ∈ D, EquationsAt (join (g z,t)) Y) :
     ∃ (S : Set (Space l)) (h : Space l → ℂ), Chapter00.Domain S ∧ S ⊆ V ∧
-      DifferentiableOn ℂ h S ∧ MapsTo h S D ∧ ∀ z ∈ S, join (g z,h z) ∈ Y := by
+      DifferentiableOn ℂ h S ∧ MapsTo h S D ∧ (∀ z ∈ S, join (g z,h z) ∈ Y) ∧
+      ∃ T, IsOpen T ∧ MapsTo h S T ∧
+        ∀ z ∈ S, ∀ t ∈ T, (P (g z)).eval t = 0 → t = h z := by
   classical
   obtain ⟨p,a⟩ := v.2.nonempty
   have o := v.1
@@ -101,8 +103,14 @@ lemma liftSheet {V : Set (Space l)} {g : Space l → Space n} {D : Set ℂ}
   obtain ⟨j,S,u,⟨x,i⟩,b,grows⟩ := sheet w.1 w.2.nonempty L cont
     (fun j z h => analytic z (into h) _ (ht j _ h)) cover
   obtain ⟨r,rp,small⟩ := Metric.mem_nhds_iff.mp (u.mem_nhds i)
-  exact ⟨_,α j,⟨isOpen_ball,isConnected_ball rp⟩,small.trans (b.trans into),
-    (data j).2.2.2.1.mono (small.trans b),fun _ h => ht j _ (b (small h)),fun _ h => grows (small h)⟩
+  refine ⟨_,α j,⟨isOpen_ball,isConnected_ball rp⟩,small.trans (b.trans into),
+    (data j).2.2.2.1.mono (small.trans b),fun _ h => ht j _ (b (small h)),fun _ h => grows (small h),
+    T j,(data j).1,fun _ h => (data j).2.2.1 (b (small h)),?_⟩
+  intro z hz t ht root
+  obtain ⟨_,nz,eq⟩ := (data j).2.2.2.2.2 _ (b (small hz)) t ht
+  change F (z,t) = 0 at root
+  rw [eq] at root
+  exact sub_eq_zero.mp (eq_zero_of_pow_eq_zero (mul_eq_zero.mp root |>.resolve_left nz))
 
 
 def TestsAt (n : ℕ) := ∀ (X U : Set (Space n)), EquationsAt 0 X → 0 ∈ X →
@@ -136,7 +144,7 @@ lemma adapted (ih : TestsAt n) {B : Set (Space (n+1))}
     rw [downstairs A]; exact prime.comap _
   obtain ⟨l,V,g,v,d,into,test⟩ := ih _ U A.baseAnalytic (A.origin m) pr op origin
   have maps : MapsTo g V U := fun _ i => (into i).1
-  obtain ⟨S,f,w,inc,df,fD,inside⟩ := liftSheet (D := D) (Y := Y) A.distinguished isOpen_ball
+  obtain ⟨S,f,w,inc,df,fD,inside,_⟩ := liftSheet (D := D) (Y := Y) A.distinguished isOpen_ball
     v d (fun _ i => (sub (maps i)).1.2)
     (fun z i => by
       obtain ⟨t,mem,root,j⟩ := (sub (maps i)).2.2 (into i).2

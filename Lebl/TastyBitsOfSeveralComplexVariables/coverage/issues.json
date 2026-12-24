@@ -111,7 +111,6 @@
     {"id":"theorem_6_7_4_i","pdf":[194,194],"lines":[30,31],"issue":"The unramified locus has not been proved dense or connected."},
     {"id":"theorem_6_7_4_ii","pdf":[194,194],"lines":[32,35],"issue":"Need simultaneous local inverse sheets over each base neighborhood, not just a fiber count."},
     {"id":"theorem_6_7_4_iii","pdf":[194,194],"lines":[33,33],"issue":"Properness follows in a bounded adapted product. The construction of such a product for the specified k-dimensional germ is still missing."},
-    {"id":"p194_l39","pdf":[194,195],"lines":[39,4],"issue":"Need a generic linear projection with isolated central fiber in higher codimension."},
     {"id":"p195_l07","pdf":[195,195],"lines":[5,9],"issue":"Need an injective normalization and continuity of the inverse at the singularity in arbitrary ambient dimension."},
     {"id":"theorem_6_7_6","pdf":[195,195],"lines":[19,51],"issue":"The global dimension of the zero set can be one while the origin is isolated. The union of the origin and a line over base coordinate one satisfies the vertical hypothesis but admits no such parametrization at zero. The theorem holds with local dimension one at the origin."},
     {"id":"exercise_6_7_7","pdf":[196,196],"lines":[35,38],"issue":"Need an appropriate base curve and an irreducible component of its lift through both prescribed points."},

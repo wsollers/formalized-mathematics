@@ -829,6 +829,13 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   Projection along the x axis is finite on any contained
   germ through zero. Lifting plane branches converts the
   maximum modulus argument on discs into germ containment.
+- A linear isomorphism from the product of the base and fiber
+  coordinate spaces specifies the change of variables on p. 194.
+  At each projection a graph on the base lifts over a smaller
+  open set where the chosen root is separated from every other
+  root. The resulting graph upstairs proves the dimension bound.
+  The final line case identifies vertical isolation with finite
+  analytic order by the identity theorem in one variable.
 - On p. 201 density of regular points by itself does not allow
   replacing a singular center by a regular one. In the supplied
   justification a test patch in an irreducible germ detects
