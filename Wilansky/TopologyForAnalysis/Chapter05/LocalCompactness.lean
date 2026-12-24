@@ -146,7 +146,9 @@ abbrev CountableLocallyCompactRegularHausdorffSecondCountable := @problem_5_4_20
 theorem problem_5_4_205_hint {a b : ℝ} (above : a < b) :
     @IsClosed ℝ RightHalfOpenTopology (Ico a b) ∧ ¬ @IsCompact ℝ RightHalfOpenTopology (Ico a b) := by
   refine ⟨(p044_l09 a b).1,fun compact => above.not_ge (isCompact_Ico_iff.mp ?_)⟩
-  simpa using compact.image (continuous_id_of_le p044_l13.le)
+  simpa only [Set.image_id] using
+    @IsCompact.image ℝ ℝ RightHalfOpenTopology inferInstance (Ico a b) id compact
+      (continuous_id_of_le p044_l13.le)
 abbrev HalfOpenIntervalsClosedButNotCompact := @problem_5_4_205_hint
 theorem problem_5_4_205_b {K : Set ℝ} (compact : @IsCompact ℝ RightHalfOpenTopology K) :
     @interior ℝ RightHalfOpenTopology K = ∅ := by
