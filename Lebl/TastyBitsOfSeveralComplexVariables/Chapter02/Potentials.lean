@@ -1,4 +1,6 @@
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Hulls
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.NormalGraph
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Definers
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 
 noncomputable section
@@ -291,5 +293,157 @@ abbrev HartogsDeleteProperZeros := @exercise_2_5_11_nonzero
 theorem exercise_2_5_16_sign {x y : ℝ} (hx : x < 0) (hy : y < 0) : -(y*x) < 0 :=
   neg_neg_of_pos (mul_pos_of_neg_of_neg hy hx)
 abbrev ReversedLogArgument := @exercise_2_5_16_sign
+
+section VerticalGraph
+
+open scoped ContDiff
+variable {X : Type} [NormedAddCommGroup X]
+
+-- The real tangent hyperplane together with the unit inward normal
+-- gives the horizontal and vertical coordinates. All translations
+-- along the normal subtract the corresponding height from s.
+lemma normalGraphEquation [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]
+    {D : Set X} {p : X} {r : X → ℝ} (original : oriented ∞ D p r) :
+    ∃ (n : X) (s : X → ℝ), ‖n‖ = 1 ∧ oriented ∞ D p s ∧
+      (∀ x t, s (x + t • n) = s x - t) ∧
+      (∀ᶠ x in 𝓝 p, fderiv ℝ s x n = -1) ∧ ∀ v, fderiv ℝ s p v = -⟪n,v⟫ := by
+  let H := definition_2_2_3 r p
+  obtain ⟨n,φ,unit,orthogonal,bijective,regular,zero,flat,graph⟩ := orientedGraph original
+  let frame : H × ℝ →ₗ[ℝ] X :=
+    H.subtype.comp (LinearMap.fst ℝ H ℝ) + (LinearMap.snd ℝ H ℝ).smulRight n
+  have formula (z : H × ℝ) : frame z = (z.1 : X) + z.2 • n := rfl
+  have bij : Function.Bijective frame := by
+    constructor
+    · intro x y eq
+      apply bijective.1
+      simpa only [normalCoordinates,add_assoc,formula] using congrArg (p + ·) eq
+    · intro y
+      obtain ⟨z,hz⟩ := bijective.2 (p + y)
+      exact ⟨z,add_left_cancel (a := p) (by simpa only [normalCoordinates,add_assoc,formula] using hz)⟩
+  let coords := (LinearEquiv.ofBijective frame bij).toContinuousLinearEquiv.symm
+  have reconstruct (x : X) : (↑(coords x).1 : X) + (coords x).2 • n = x :=
+    coords.symm_apply_apply x
+  have vertical (x : X) : (coords x).2 = ⟪n,x⟫ := by
+    have eq := congrArg (fun y => ⟪n,y⟫) (reconstruct x)
+    simpa [inner_add_right,inner_smul_right,orthogonal _ (coords x).1.property,
+      real_inner_self_eq_norm_sq,unit] using eq
+  have normal : coords n = (0,1) := by
+    apply coords.symm.injective
+    rw [coords.symm_apply_apply]
+    change n = frame (0,1)
+    simp [formula]
+  let C (x : X) := coords (x-p)
+  let s (x : X) := φ (C x).1 - (C x).2
+  have atBase : C p = (0,0) := by simp [C]; rfl
+  have smooth : ContDiff ℝ ∞ C := by unfold C; fun_prop
+  have translate (x : X) (t : ℝ) : s (x + t • n) = s x - t := by
+    have eq : C (x + t • n) = C x + t • ((0,1) : H × ℝ) := by
+      unfold C
+      rw [show x + t • n - p = x - p + t • n by abel,map_add,map_smul,normal]
+    unfold s
+    rw [eq]
+    simp; ring
+  have point (x) : normalCoordinates p n H (C x) = x := by
+    unfold normalCoordinates C
+    rw [add_assoc,reconstruct]
+    abel
+  have towards : Tendsto C (𝓝 p) (𝓝 (0,0)) := by
+    rw [← atBase]; exact smooth.continuous.continuousAt.tendsto
+  have horizontal : Tendsto (fun x => (C x).1) (𝓝 p) (𝓝 0) := by
+    simpa only [atBase] using (smooth.fst.continuous.tendsto p)
+  have localData : ∀ᶠ x in 𝓝 p, ContDiffAt ℝ ∞ s x ∧ fderiv ℝ s x n = -1 ∧
+      (x ∈ frontier D ↔ s x = 0) ∧ (x ∈ D ↔ s x < 0) := by
+    filter_upwards [towards.eventually graph,
+      horizontal.eventually regular] with x whereAt smoothAt
+    rw [point] at whereAt
+    have ds : ContDiffAt ℝ ∞ s x :=
+      (smoothAt.comp x smooth.fst.contDiffAt).sub smooth.snd.contDiffAt
+    have slope : fderiv ℝ s x n = -1 := by
+      have path : HasDerivAt (fun t : ℝ => x + t • n) n 0 := by
+        simpa using ((hasDerivAt_id' (0 : ℝ)).smul_const n).const_add x
+      have along := (ds.differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt_of_eq
+        0 path (by simp)
+      have height : HasDerivAt (fun t : ℝ => s (x + t • n)) (-1) 0 := by
+        simpa [translate] using (hasDerivAt_id' (0 : ℝ)).const_sub (s x)
+      exact along.unique height
+    exact ⟨ds,slope,whereAt.1.trans (by unfold s; rw [sub_eq_zero,eq_comm]),
+      whereAt.2.trans (by simp [s,sub_neg])⟩
+  have equation : oriented ∞ D p s := by
+    obtain ⟨V,sub,op,pv⟩ := _root_.mem_nhds_iff.mp localData
+    refine ⟨⟨original.1.1,V,op.mem_nhds pv,op,fun x hx => (sub hx).1.contDiffWithinAt,
+      fun x hx => ⟨?_,(sub hx).2.2.1⟩⟩,?_⟩
+    · intro bad
+      have slope := (sub hx).2.1
+      rw [bad] at slope
+      simp at slope
+    · filter_upwards [localData] with x hx
+      refine ⟨hx.2.2.2,?_⟩
+      rw [closure_eq_self_union_frontier]
+      rw [mem_union,hx.2.2.1,hx.2.2.2]
+      grind
+  refine ⟨n,s,unit,equation,translate,localData.mono fun _ hx => hx.2.1,?_⟩
+  intro v
+  have origin : (C p).1 = 0 := by simp [atBase]
+  have dφ : HasFDerivAt φ (0 : H →L[ℝ] ℝ) (C p).1 := by
+    rw [origin,← flat]
+    exact (regular.self_of_nhds.differentiableAt (by simp)).hasFDerivAt
+  have dC : HasFDerivAt C coords.toContinuousLinearMap p := by
+    simpa [C,Function.comp_def] using coords.toContinuousLinearMap.hasFDerivAt.comp p
+      (hasFDerivAt_sub_const p)
+  have grad := ((dφ.comp p dC.fst).sub dC.snd).fderiv
+  change fderiv ℝ (fun x => φ (C x).1 - (C x).2) p v = _
+  erw [grad]
+  simp [vertical]
+
+lemma verticalDerivatives [NormedSpace ℝ X] {n : X} {s : X → ℝ}
+    (translate : ∀ x t, s (x + t • n) = s x - t) (x : X) (t : ℝ) :
+    fderiv ℝ s (x + t • n) = fderiv ℝ s x ∧
+    p058_l58 s (x + t • n) = p058_l58 s x := by
+  have d (y : X) : fderiv ℝ s (y + t • n) = fderiv ℝ s y := by
+    rw [← fderiv_comp_add_right]
+    simp only [translate,fderiv_sub_const]
+  refine ⟨d x,?_⟩
+  unfold p058_l58
+  rw [← fderiv_comp_add_right]
+  simp only [d]
+
+-- The imaginary axis of the last complex coordinate points along n.
+-- For each x move vertically to x + s(x)n, where the boundary Levi
+-- condition applies. This move leaves the two derivatives unchanged.
+theorem p096_l48 [InnerProductSpace ℂ X] [FiniteDimensional ℂ X]
+    {D : Set X} {p : X} (domain : p066_l69 false D) (hp : p ∈ frontier D) :
+    ∃ (n : X) (s : X → ℝ), ‖n‖ = 1 ∧ oriented ∞ D p s ∧
+      (∀ x t, s (x + t • n) = s x - t) ∧
+      (∀ v, fderiv ℝ s p v = -(inner ℂ n v).re) ∧
+      ∀ᶠ x in 𝓝 p, fderiv ℝ s x n = -1 ∧ leviTest false s x := by
+  letI : InnerProductSpace ℝ X := InnerProductSpace.complexToReal
+  obtain ⟨r,hr⟩ := domain.2.1.2 p hp
+  obtain ⟨n,s,unit,equation,translate,slope,gradient⟩ := normalGraphEquation hr
+  refine ⟨n,s,unit,equation,translate,gradient,?_⟩
+  obtain ⟨smooth,_,zero,_⟩ := local_data equation.1
+  have valid : ∀ᶠ y in 𝓝 p, s y = 0 → oriented ∞ D y s := by
+    obtain ⟨_,V,hV,op,d,eq⟩ := equation.1
+    filter_upwards [hV,eventually_eventually_nhds.mpr equation.2] with y hy sign
+    intro sy
+    exact ⟨⟨(eq y hy).2.mpr sy,V,op.mem_nhds hy,op,d,eq⟩,sign⟩
+  have project : Tendsto (fun x => x + s x • n) (𝓝 p) (𝓝 p) := by
+    have c : ContinuousAt (fun x => x + s x • n) p :=
+      continuousAt_id.add (smooth.continuousAt.smul continuousAt_const)
+    simpa only [zero,zero_smul,add_zero] using c.tendsto
+  filter_upwards [slope,project.eventually valid] with x hx normalAt
+  have graph := normalAt (by rw [translate,sub_self])
+  obtain ⟨_,u,hu,positive⟩ := domain.2.2.2 _ graph.1.1
+  have here := ((proposition_2_3_6 hu graph).2.2.2 false).mp positive
+  obtain ⟨first,second⟩ := verticalDerivatives translate x (s x)
+  refine ⟨hx,fun v nonzero => ?_⟩
+  have tangent : v.val ∈ p064_l110 s (x + s x • n) := by
+    change fderiv ℝ s (x + s x • n) v = 0 ∧ fderiv ℝ s (x + s x • n) (Complex.I • v.val) = 0
+    rw [first]
+    exact v.property
+  simpa only [p066_l71,p068_l03,second] using here ⟨v.val,tangent⟩ nonzero
+
+abbrev VerticalGraphLevi := @p096_l48
+
+end VerticalGraph
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
