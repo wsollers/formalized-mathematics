@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2.1, §10.2.2 and §10.2.3 through the vector space of continuous maps
-(printed pp. 1–57, PDF 18:1–74:30). The next passage begins at PDF 74:31.
+The source pass covers Chapter 9, §10.1, §10.2.1, §10.2.2 and §10.2.3 through Proposition 2
+(printed pp. 1–57, PDF 18:1–74:78). The next passage begins at PDF 75:1.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -35,8 +35,8 @@ Unreviewed material is outside the current counts.
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
 | §10.2.1 Definitions and examples | 66–68 | 22 | 1 | 0 | 23 |
 | §10.2.2 The norm of a transformation | 68–72 | 29 | 1 | 4 | 34 |
-| §10.2.3 The space of continuous transformations through the vector space of continuous maps | 73–74 | 6 | 0 | 0 | 6 |
-| Cumulative | 18–74 | 651 | 15 | 31 | 697 |
+| §10.2.3 The space of continuous transformations through Proposition 2 | 73–74 | 7 | 0 | 0 | 7 |
+| Cumulative | 18–74 | 652 | 15 | 31 | 698 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -533,6 +533,11 @@ identification of §10.2.1 restricts to an equivalence between them.
 The pointwise formulas (`p074_l14`) and closure under both
 operations (`p074_l22`) give the vector space of continuous
 multilinear maps in [ContinuousTransformations](Chapter10/ContinuousTransformations.lean).
+
+[ContinuousTransformationNorm](Chapter10/ContinuousTransformationNorm.lean)
+proves Proposition 2 (`proposition_10_2_2`). The real value of the
+transformation norm satisfies all three norm axioms on the space
+of continuous multilinear maps.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

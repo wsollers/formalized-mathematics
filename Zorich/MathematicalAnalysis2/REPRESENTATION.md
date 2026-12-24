@@ -1521,3 +1521,13 @@ exactly the set of PDF 74:7–11 as carrier. The zero map is
 constant, and continuity of addition and scalar multiplication
 proves closure. The vector space laws are inherited from the
 ambient multilinear maps.
+
+PDF 74:31–78 first uses Proposition 1 to justify passing from
+the extended transformation norm to a finite real number. If
+that number is zero, (10.27) forces every image to be zero.
+Conversely the zero transformation has all its ratios zero.
+For a scalar multiple, the absolute value of the scalar factors
+out of the supremum. For a sum, the triangle inequality bounds
+each ratio by the sum of the corresponding two ratios, hence
+by the sum of their suprema. This verifies the three axioms of
+Definition 1 in §10.1.2 for the submodule on PDF 74:14–30.
