@@ -698,6 +698,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   connected components without repetition. The upper bound counts
   distinct heights on one regular fiber. The closure argument and
   product equation apply in the given cylinder.
+- Exercise 6.6.3 (p. 190) uses the original pure germ predicate.
+  `AdaptedCylinder` transports graph dimensions by flat charts and
+  restricts to the prepared cylinder. `ReducedProduct` proves the
+  simple-root assertion and vanishing of the division remainder.
+  The quotient defines a holomorphic germ even at a singular point.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**

@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 260 modules and the book aggregate is
+The build target for all 263 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 212 source records
+[issue register](coverage/issues.json) tracks the 211 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 232 | 15 | 43 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 233 | 15 | 42 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1718** | **103** | **212** |
+| **Total** | **371 of 371 exercise headings** | **1719** | **103** | **211** |
 
 ## Chapter00
 
@@ -775,7 +775,7 @@ Source pages, drafts and records were reviewed as text and images only.
 
 The 290 records cover 66 exercise headings (9, 11, 4, 7, 9, 8, 11 and 7
 by section). The 87 exercise records include subparts, alternatives,
-counterexamples and intermediate claims: 71 drafts, 16 open. The distinct
+counterexamples and intermediate claims: 72 drafts, 15 open. The distinct
 exercise labels across Chapters 1–6 match the source: 66, 122, 42, 57, 18
 and 66. This is an inventory, not a count of solved exercises.
 
@@ -1033,6 +1033,17 @@ Exercise 6.6.4 rules out an open regular patch over the discriminant,
 since it would contain part of a vertical line. Regular points are
 dense, so taking the finite union of component closures recovers
 the full hypersurface. The product of their equations is holomorphic.
+
+Exercise 6.6.3 (p. 190, `exercise_6_6_3`) now has a supplied
+proof for every pure hypersurface germ. The identity theorem
+produces a nonzero equation from the local equations. Tilt its
+vertical direction, prepare it on a small product, and form the
+component product. Distinct components have disjoint roots off the
+discriminant, so this product has only simple roots there. Divide
+an arbitrary vanishing germ. The low-degree remainder vanishes on
+each nearby simple fiber and its coefficients vanish by continuity.
+Transport the generator back to the original coordinates. The empty
+germ has unit ideal.
 
 Open work includes the general analytic Nullstellensatz,
 singular-locus analyticity and dimension bounds, factor multiplicities,
