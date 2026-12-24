@@ -1479,3 +1479,21 @@ arrays, treated by the explicit square specialization. For one
 input and two outputs the index j in the printed sum ranges over
 two values, although the only valid column is the first. The
 rectangular proof uses i from 1 to n and j from 1 to m.
+
+PDF 73:7–48 gives the continuity criterion for multilinear
+transformations. The topology on the finite product is represented
+by its maximum norm, as used in the proof. First (10.27) gives
+boundedness. Expand the difference at x with increment h over
+nonempty subsets of slots filled by h. Each term is bounded by
+(10.29). The resulting sum is continuous in h and vanishes at
+zero because every product has an increment factor. This proves
+continuity everywhere and in particular at the origin.
+
+In the last implication the scan assumes max ‖xᵢ‖ < δ and then
+substitutes vectors of norm δ. Use δ/2 instead, fixing ε = 1
+since only a finite upper bound is needed. Multilinearity pulls
+out the factor (δ/2)ⁿ. Keep the term ‖A 0‖ in the bound so the
+proof also applies to the empty product. For positive arity that
+term is zero. Passing to the supremum in (10.25) yields a
+non-strict inequality, which suffices to prove the printed
+conclusion without changing the statement.

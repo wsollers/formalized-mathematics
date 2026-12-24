@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2.1 and §10.2.2 through Example 11′
-(printed pp. 1–55, PDF 18:1–72:39). The next passage begins at PDF 73:1.
+The source pass covers Chapter 9, §10.1, §10.2.1, §10.2.2 and §10.2.3 through Proposition 1
+(printed pp. 1–56, PDF 18:1–73:48). The next passage begins at PDF 74:1.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -34,8 +34,9 @@ Unreviewed material is outside the current counts.
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
 | §10.2.1 Definitions and examples | 66–68 | 22 | 1 | 0 | 23 |
-| §10.2.2 The norm of a transformation through Example 11′ | 68–72 | 29 | 1 | 4 | 34 |
-| Cumulative | 18–72 | 645 | 15 | 31 | 691 |
+| §10.2.2 The norm of a transformation | 68–72 | 29 | 1 | 4 | 34 |
+| §10.2.3 The space of continuous transformations through Proposition 1 | 73 | 1 | 0 | 0 | 1 |
+| Cumulative | 18–73 | 646 | 15 | 31 | 692 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -514,6 +515,11 @@ the block norm estimates with the row and column ranges of
 case. The printed rectangular claim `example_10_2_11_prime`
 remains open because its index bounds are interchanged
 (`example_10_2_11_prime_obstruction`).
+
+[ContinuousTransformationCriterion](Chapter10/ContinuousTransformationCriterion.lean)
+proves Proposition 1 (`proposition_10_2_1`) in the printed cyclic order.
+The scaling step uses half the available radius and takes a
+non-strict bound on the supremum.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

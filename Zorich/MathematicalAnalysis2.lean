@@ -115,3 +115,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.DeterminantNorm
 import Zorich.MathematicalAnalysis2.Chapter10.FromProductNorm
 import Zorich.MathematicalAnalysis2.Chapter10.IntoProductNorm
 import Zorich.MathematicalAnalysis2.Chapter10.BetweenProductsNorm
+import Zorich.MathematicalAnalysis2.Chapter10.ContinuousTransformationCriterion
