@@ -696,8 +696,13 @@ zero step area and reversing the endpoints negates the increment.
 The later limit arguments still use the corresponding relative
 slope predicate `Antiderivative` from Analysis I.
 
-Theorem 3.7.1 follows the two oriented integral identities and defines
-the proposed limit with the exact anchored integral formula. The
+Theorem 3.7.1 follows the two oriented integral identities. In
+`p070_l42`, subtracting the integral from a to x₀ from L and adding
+the integral from a to x gives the proposed limit. Each integral is
+represented by the lower Darboux integral. Restriction preserves the
+uniform cutoff for the derivatives on every subinterval. Applying
+Theorem 3.6.1 to the increments proves that the two lower integrals
+are the corresponding Riemann integrals. The
 comparison in Exercise 3.7.1 tests every positive sequence of parameters
 tending to zero and every closed segment with zero in its interior.
 Exercise 3.7.2 uses the chord estimate from the mean value theorem.

@@ -182,6 +182,9 @@ bound. Its limit has one-sided derivatives −1 and 1 at zero.
 For Theorem 3.7.1, `p070_l21` integrates continuous relative
 derivatives by the local fundamental theorem. It covers both
 orders of the base point and the argument, including equality.
+The candidate limit (`p070_l42`) uses two local lower integrals.
+Theorem 3.6.1 proves these are Riemann integrals, and substituting
+the base point recovers the prescribed value.
 
 Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
 a corrected derivative formula for C¹ factors have both been checked.

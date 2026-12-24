@@ -32,7 +32,7 @@ theorem exercise_3_7_1_comparison {a b : ℝ} (ha : a < 0) (hb : 0 < b)
     unfold regularizedDerivative
     fun_prop (disch := intros; positivity)
   obtain ⟨hf,hd'⟩ := theorem_3_7_1 hd hc hg hm (hv 0)
-  have he (x : ℝ) (hx : x ∈ Icc a b) : AnchoredPrimitive a 0 0 g x = x :=
+  have he (x : ℝ) (hx : x ∈ Icc a b) : baseAdjustedOnSet a 0 0 g x = x :=
     proposition_1_1_20 example_1_1_4
       (exercise_3_2_2_a example_1_1_4 hf ⟨x,hx⟩) (hv x)
   have hi := theorem_10_1_13_b hm (closedCluster (ha.trans hb) hm) he

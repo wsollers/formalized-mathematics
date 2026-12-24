@@ -1,5 +1,5 @@
 import Tao.Analysis2.Chapter03.UniformIntegration
-import Tao.Analysis2.Chapter03.OrientedIntegrals
+import Tao.Analysis2.Chapter03.AnchoredPrimitive
 import Tao.Analysis1.Chapter11.Fundamental
 import Tao.Analysis1.Chapter10.Rules
 
@@ -23,26 +23,15 @@ theorem integralOfSlope {f d : ℝ → ℝ} (hd : Antiderivative (Icc a b) d f)
   obtain ⟨t,ht⟩ := corollary_11_5_2 (hc.mono hsub)
   rwa [← theorem_11_9_4 hlt ht (hd.segment hlt hsub)]
 
-theorem p070_l39 (hc : ∀ n, 0 < n → ContinuousOn (D n) (Icc a b))
-    (ht : UniformOnSet (Icc a b) D g) : ContinuousOn g (Icc a b) := by
-  apply continuousOn_iff_continuous_restrict.mpr
-  apply continuousBridge.mp
-  exact corollary_3_3_2 example_1_1_4 ht (fun n hn =>
-    continuousBridge.mpr (continuousOn_iff_continuous_restrict.mp (hc n hn)))
-
-abbrev LimitingDerivativeContinuous := @p070_l39
-
-def p070_l42 (a x₀ L : ℝ) (g : ℝ → ℝ) (x : ℝ) :=
+def baseAdjustedOnSet (a x₀ L : ℝ) (g : ℝ → ℝ) (x : ℝ) :=
   L - primitive a g x₀ + primitive a g x
 
-abbrev AnchoredPrimitive := p070_l42
-
-theorem anchoredValue (a x₀ L : ℝ) (g : ℝ → ℝ) : AnchoredPrimitive a x₀ L g x₀ = L := by
-  rw [AnchoredPrimitive,p070_l42,sub_add_cancel]
+theorem baseAdjustedValue (a x₀ L : ℝ) (g : ℝ → ℝ) : baseAdjustedOnSet a x₀ L g x₀ = L := by
+  rw [baseAdjustedOnSet,sub_add_cancel]
 
 theorem anchoredSlope (hd : ∀ n, 0 < n → Antiderivative (Icc a b) (D n) (F n))
     (h : ContinuousOn g (Icc a b)) (x₀ L : ℝ) :
-    Antiderivative (Icc a b) g (AnchoredPrimitive a x₀ L g) := by
+    Antiderivative (Icc a b) g (baseAdjustedOnSet a x₀ L g) := by
   obtain ⟨t,ht⟩ := corollary_11_5_2 h
   have hi : Increments (Icc a b) g (primitive a g) := fun _ u _ v => p313_l18 ht u v
   intro x hx
@@ -73,8 +62,8 @@ theorem incrementDifference {f u d v : ℝ → ℝ} {δ x : ℝ}
 theorem theorem_3_7_1 (hd : ∀ n, 0 < n → Antiderivative (Icc a b) (D n) (F n))
     (hc : ∀ n, 0 < n → ContinuousOn (D n) (Icc a b)) (ht : UniformOnSet (Icc a b) D g)
     (hx₀ : x₀ ∈ Icc a b) (hl : ConvergesIn RealDistance 1 (fun n => F n x₀) L) :
-    UniformOnSet (Icc a b) F (AnchoredPrimitive a x₀ L g) ∧
-    Antiderivative (Icc a b) g (AnchoredPrimitive a x₀ L g) := by
+    UniformOnSet (Icc a b) F (baseAdjustedOnSet a x₀ L g) ∧
+    Antiderivative (Icc a b) g (baseAdjustedOnSet a x₀ L g) := by
   have hg := p070_l39 hc ht
   have hφ := anchoredSlope hd hg x₀ L
   refine ⟨fun ε hε => ?_,hφ⟩
@@ -85,10 +74,10 @@ theorem theorem_3_7_1 (hd : ∀ n, 0 < n → Antiderivative (Icc a b) (D n) (F n
   have hd' := integralOfSlope (hd n (by omega)) (hc n (by omega))
   have h₁ := incrementDifference hd' (integralOfSlope hφ hg) hx₀ x.property
     (δ := δ) fun z hz => (hN n (by omega) ⟨z,hz⟩).le
-  rw [anchoredValue] at h₁
+  rw [baseAdjustedValue] at h₁
   have h₂ := h₁.trans (mul_le_mul_of_nonneg_left (distanceOnInterval x.property hx₀) hδ.le)
   have h₃ : |F n x₀ - L| ≤ ε/2 := hM n (by omega)
-  change |F n x - AnchoredPrimitive a x₀ L g x| < ε
+  change |F n x - baseAdjustedOnSet a x₀ L g x| < ε
   exact abs_lt.mpr ⟨by linarith [(abs_le.mp h₂).1,(abs_le.mp h₃).1],
     by linarith [(abs_le.mp h₂).2,(abs_le.mp h₃).2]⟩
 
