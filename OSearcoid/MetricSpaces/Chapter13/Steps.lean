@@ -16,10 +16,10 @@ def p259_l17 : MetricSpace NonnegativeRay :=
 abbrev HalfStepStaircaseMetric := p259_l17
 
 private def halve : NonnegativeRay ≃ NonnegativeRay where
-  toFun x := ⟨x.val/2, half_nonneg x.property⟩
-  invFun x := ⟨2*x.val, mul_nonneg (by norm_num) x.property⟩
-  left_inv x := Subtype.ext (by dsimp; ring)
-  right_inv x := Subtype.ext (by dsimp; ring)
+  toFun x := ⟨x.val/2, div_nonneg x.property (by norm_num : (0 : ℝ) ≤ 2)⟩
+  invFun x := ⟨2*x.val, mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) x.property⟩
+  left_inv x := Subtype.ext (by change 2 * (x.val/2) = x.val; ring)
+  right_inv x := Subtype.ext (by change 2 * x.val / 2 = x.val; ring)
 
 theorem p259_l20 (x y : NonnegativeRay) :
     p259_l17.dist x y = p259_l16.dist (halve.symm x) (halve.symm y) / 2 := by
@@ -44,10 +44,9 @@ abbrev HalvingAndDoublingGiveReciprocalLipschitzConstants := example_13_6_6_pair
 private def middleStep : Set NonnegativeRay := {x | x.val ∈ Set.Ico (1/2) 1}
 
 private theorem stepCriterion (x : NonnegativeRay) : x ∈ middleStep ↔ ⌊2*x.val⌋ = 1 := by
-  rw [Int.floor_eq_iff]
+  rw [Int.floor_eq_iff, Int.cast_one]
   change (1/2 ≤ x.val ∧ x.val < 1) ↔ _
-  norm_num
-  constructor <;> rintro ⟨_, _⟩ <;> constructor <;> linarith
+  constructor <;> rintro ⟨lower, upper⟩ <;> constructor <;> linarith
 
 theorem p259_l19_open : middleStep ∈ MetricTopology p259_l17 := by
   apply (metricOpensCriterion _ _).mpr
@@ -68,7 +67,7 @@ theorem p259_l19_failure : middleStep ∉ MetricTopology p259_l16 := by
   let x : NonnegativeRay := ⟨1/2, by norm_num⟩
   intro opened
   obtain ⟨r, positive, contained⟩ := (metricOpensCriterion _ _).mp opened x
-    (by norm_num [middleStep, x])
+    (by change (1:ℝ)/2 ≤ 1/2 ∧ (1:ℝ)/2 < 1; norm_num)
   let step := min (r/2) (1/4)
   have above : 0 < step := lt_min (half_pos positive) (by norm_num)
   have upper : step ≤ 1/4 := min_le_right _ _
