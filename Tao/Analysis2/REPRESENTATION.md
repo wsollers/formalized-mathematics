@@ -594,7 +594,12 @@ For Theorem 3.5.7 the convergence hypothesis uses the same
 a continuous limit of the partial sums, including the empty sum.
 Raising the cutoff from N to N + 1 allows Proposition 3.4.4 to
 convert convergence in the uniform metric to uniform convergence
-of the series indexed from one. The geometric example uses the root test
+of the series indexed from one. In the formulation immediately
+following the theorem, `AbsolutelyConvergentNumericalSeries` asks
+for convergence of the series of absolute values. Each sup norm
+is nonnegative by `p066_l11`, so the same Cauchy bound applies.
+Only boundedness is needed to obtain a uniform limit here.
+The geometric example uses the root test
 at initial label one, with the degree of each root matching its
 exponent.
 
