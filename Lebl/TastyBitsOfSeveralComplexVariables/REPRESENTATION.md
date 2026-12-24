@@ -595,6 +595,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   maximal irreducible subgerm. The defining germ may have repeated
   factors. Equality of sets in a neighborhood is expressed by
   `EventuallyEq` and association records multiplication by a unit.
+- On p. 191, `VerticalFaces.onFace` uses equality in one radius
+  and strict inequality in the other, as in the printed product.
+  `fourLines` is in the original frame and L sends it to the new
+  frame. The corrected statement treats each vertical coordinate
+  as the last factor of its own product.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**
