@@ -26,8 +26,9 @@ theorem p104_l27 [CompactSpace X] {K : Set X} (compact : IsCompact K) :
   classical
   refine ⟨fun U opened x member =>
     ⟨fun _ => opened.mem_nhds member,mem_of_superset (opened.mem_nhds member) subset_union_left⟩,
-    isOpen_compl_iff.mp (fun x outside => ⟨fun hit => (outside hit).elim,by simp⟩),?_⟩
-  apply p100_l50.mpr
+    (@isOpen_compl_iff X K (AdjoinCompactComplement K)).mp
+      (fun x outside => ⟨fun hit => (outside hit).elim,by simp⟩),?_⟩
+  apply (@p100_l50 X (AdjoinCompactComplement K)).mpr
   intro ι U opened cover
   have first : K ⊆ ⋃ i, interior (U i) := by
     intro x inside
@@ -77,10 +78,10 @@ def p108_l27 (X : Type*) [TopologicalSpace X] [T2Space X] : TopologicalSpace X w
 abbrev CocompactTopology := p108_l27
 theorem p108_l28 {F : Set X} (proper : F ≠ univ) :
     IsClosed[CocompactTopology X] F ↔ IsCompact F := by
-  rw [← isOpen_compl_iff]
+  rw [← @isOpen_compl_iff X F (CocompactTopology X)]
   change (Fᶜ.Nonempty → IsCompact (Fᶜ)ᶜ) ↔ _
   rw [compl_compl]
-  exact ⟨fun h => h (nonempty_iff_ne_empty.mpr (mt compl_eq_empty_iff.mp proper)),fun h _ => h⟩
+  exact ⟨fun h => h (nonempty_iff_ne_empty.mpr (mt compl_empty_iff.mp proper)),fun h _ => h⟩
 abbrev CocompactProperClosedSets := @p108_l28
 theorem problem_5_4_206_a : t ≤ CocompactTopology X := by
   intro U opened
@@ -90,7 +91,7 @@ theorem problem_5_4_206_a : t ≤ CocompactTopology X := by
 abbrev CocompactTopologyIsCoarser := @problem_5_4_206_a
 theorem problem_5_4_206_b : @CompactSpace X (CocompactTopology X) := by
   classical
-  apply p100_l50.mpr
+  apply (@p100_l50 X (CocompactTopology X)).mpr
   intro ι U opened cover
   cases isEmpty_or_nonempty X with
   | inl empty => exact ⟨∅,fun x _ => isEmptyElim x⟩
@@ -172,7 +173,9 @@ theorem problem_5_4_115_b [CompactSpace X] (x : X) (nonisolated : ¬ IsOpen ({x}
   · intro point
     apply isOpen_compl_iff.mp
     cases point with
-    | none => exact (p055_l52 x _).mpr (.inl ⟨by simp,by simp⟩)
+    | none =>
+      have fullTrace : (some : X → Option X) ⁻¹' {none}ᶜ = univ := by ext; simp
+      exact (p055_l52 x _).mpr (.inl ⟨by simp,by rw [fullTrace]; exact isOpen_univ⟩)
     | some y =>
       by_cases same : y = x
       · subst y
