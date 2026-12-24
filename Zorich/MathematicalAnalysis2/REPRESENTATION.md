@@ -983,3 +983,20 @@ from p = 1. If the ramps converged, their real parts would
 converge for p = 1 by the pointwise real-part bound and, for
 p > 1, Volume I, Exercise 6.2.4(b) with the constant function
 one. The argument in §9.5 already rules out this conclusion.
+
+### §10.1.3 Inner products in vector spaces
+
+Zorich's first variable is linear and the second is conjugate
+linear. Definition 5 keeps these conventions for both real and
+complex scalars. The first three axioms imply that the diagonal
+is real, so its real part expresses the order in condition (d).
+Condition (e) uses exactly the diagonal test in the book.
+The three-dimensional illustration on PDF 62:42–44 is the
+real case of Example 10 with three coordinates.
+
+For ℓ² compare each product magnitude to half the sum of the
+two squares before adding the series. For C[a,b] the integrated
+function is the pointwise product on the nondegenerate closed
+segment, extended by zero elsewhere. Its continuity on that
+segment justifies addition under the integral sign. The prior
+norm axioms at p = 2 establish nondegeneracy of both forms.
