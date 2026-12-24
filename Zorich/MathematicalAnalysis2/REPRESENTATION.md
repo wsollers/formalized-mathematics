@@ -1209,3 +1209,10 @@ Distributivity and associativity give Definition 1 in this entry,
 so Definition 2 applies. This argument also works when some fixed
 factor vanishes. The isolated A on extracted line 15 labels the
 arrow in the next example.
+
+At PDF 67:15–17 the space and inner product are arbitrary over
+the reals. Use the axioms of §10.1.3 directly. The first argument
+is linear by definition. The second is additive and a scalar
+emerges conjugated. Since real conjugation is the identity, this
+is exactly the second linearity condition in the bilinear test.
+The proof needs no choice of basis or finite-dimensionality.

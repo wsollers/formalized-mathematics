@@ -88,3 +88,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.IntegralFunctional
 import Zorich.MathematicalAnalysis2.Chapter10.IntegralOperator
 import Zorich.MathematicalAnalysis2.Chapter10.LinearExamples
 import Zorich.MathematicalAnalysis2.Chapter10.ProductFunctional
+import Zorich.MathematicalAnalysis2.Chapter10.BilinearInnerProduct
