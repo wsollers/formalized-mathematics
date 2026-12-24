@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 254 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 226 source records
+[issue register](coverage/issues.json) tracks the 225 source records
 that remain open.
 
 ## Source inventory
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 324 | 18 | 33 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 325 | 18 | 32 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1703** | **103** | **226** |
+| **Total** | **371 of 371 exercise headings** | **1704** | **103** | **225** |
 
 ## Chapter00
 
@@ -158,6 +158,14 @@ The [horizontal Levi block](Chapter02/Lines.lean) on p. 69
 The tangent equations force both parts of the last coordinate to
 vanish. Restricting the Hessian to the horizontal inclusion gives
 the matrix acting on the remaining coordinates of Proposition 2.3.3.
+
+The [sphere chart](Chapter02/Cayley.lean) on p. 70
+(`p070_l10`) puts an arbitrary chosen boundary point at the origin
+by a unitary rotation followed by the Cayley map. The transformed
+height is the squared Euclidean norm. Its mixed form restricts to
+the standard inner product on horizontal tangents, so the Levi matrix
+is the identity. Differentiating the local inverse gives an invertible
+complex differential and carries strict positivity back to the sphere.
 
 The [pure chain rule](Chapter02/Definers.lean) on pp. 70–71
 (`p071_l03`) retains the term involving the second derivative of the

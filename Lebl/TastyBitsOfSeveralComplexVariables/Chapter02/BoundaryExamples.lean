@@ -45,7 +45,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 def negativeRegion (r : E → ℝ) := {p | r p < 0}
 
-private theorem regular [CompleteSpace E] (d : ContDiff ℝ ∞ r) (ne : ∀ x, r x = 0 → fderiv ℝ r x ≠ 0) :
+theorem regularNegativeRegion [CompleteSpace E] (d : ContDiff ℝ ∞ r) (ne : ∀ x, r x = 0 → fderiv ℝ r x ≠ 0) :
     p054_l25 (negativeRegion r) ∧ ∀ p, (p ∈ frontier (negativeRegion r) ↔ r p = 0) ∧
       (r p = 0 → oriented ∞ (negativeRegion r) p r) := by
   let V := {x | fderiv ℝ r x ≠ 0}
@@ -74,7 +74,7 @@ private theorem regular [CompleteSpace E] (d : ContDiff ℝ ∞ r) (ne : ∀ x, 
 private theorem test_iff [CompleteSpace E] (d : ContDiff ℝ ∞ r)
     (ne : ∀ x, r x = 0 → fderiv ℝ r x ≠ 0) (h : r p = 0) (b : Bool) :
     definition_2_2_7 b (negativeRegion r) p ↔ curvature b r p := by
-  obtain ⟨sm,B⟩ := regular d ne
+  obtain ⟨sm,B⟩ := regularNegativeRegion d ne
   have H := (B p).2 h
   exact ⟨fun ⟨_,_,K,C⟩ => (exercise_2_2_4 K H b).mp C,fun C => ⟨sm,r,H,C⟩⟩
 
@@ -130,7 +130,7 @@ theorem exercise_2_2_5 :
     let U := negativeRegion cubicGraph
     p054_l25 U ∧ definition_2_2_7 false U 0 ∧
     ∃ᶠ p in 𝓝 (0 : ℝ × ℝ), p ∈ frontier U ∧ ¬ definition_2_2_7 false U p := by
-  obtain ⟨sm,B⟩ := regular cubicSmooth cubicRegular
+  obtain ⟨sm,B⟩ := regularNegativeRegion cubicSmooth cubicRegular
   refine ⟨sm,(test_iff cubicSmooth cubicRegular (by simp [cubicGraph]) false).mpr ?_,?_⟩
   · intro v _ _
     simp [test,(cubicJet _ _).2]
@@ -202,7 +202,7 @@ theorem exercise_2_2_6 :
     Convex ℝ U ∧ p058_l55 false U ∧ ¬ p058_l55 true U ∧
     ∀ p ∈ frontier U, p.1^4 + p.2^4 = 1 ∧
       (definition_2_2_7 true U p ↔ p.1 ≠ 0 ∧ p.2 ≠ 0) := by
-  obtain ⟨sm,B⟩ := regular planarSmooth planarRegular
+  obtain ⟨sm,B⟩ := regularNegativeRegion planarSmooth planarRegular
   have strict (p) (h : planarQuartic p = 0) :
       definition_2_2_7 true (negativeRegion planarQuartic) p ↔ p.1 ≠ 0 ∧ p.2 ≠ 0 := by
     rw [test_iff planarSmooth planarRegular h]
@@ -293,7 +293,7 @@ theorem exercise_2_2_7 :
     p054_l25 U ∧ (0 : RealTriple) ∈ frontier U ∧
     ∀ p ∈ frontier U, definition_2_2_7 false U p ∧
       (definition_2_2_7 true U p ↔ p ≠ 0) := by
-  obtain ⟨sm,B⟩ := regular radialSmooth radialRegular
+  obtain ⟨sm,B⟩ := regularNegativeRegion radialSmooth radialRegular
   refine ⟨sm,(B _).1.mpr (by simp [radialQuartic]),fun p hp => ?_⟩
   have h := (B p).1.mp hp
   rw [test_iff radialSmooth radialRegular h,test_iff radialSmooth radialRegular h]
@@ -335,7 +335,7 @@ private lemma graphSignTest {r : ℂ × ℂ → ℝ} (smooth : ContDiff ℝ ∞ 
     (sign : ∀ v ∈ p064_l110 r p, v ≠ 0 →
       ∃ c : ℝ, 0 < c ∧ (p066_l90 r p v v).re = c * Q) :
     graphLeviSigns (negativeRegion r) p Q := by
-  obtain ⟨sm,graph⟩ := regular smooth reg
+  obtain ⟨sm,graph⟩ := regularNegativeRegion smooth reg
   have orientedGraph := (graph p).2 boundary
   have criterion (strict : Bool) :
       definition_2_3_5 strict (negativeRegion r) p ↔ test strict Q := by
@@ -430,7 +430,7 @@ theorem exercise_2_3_17_a :
     have vertical := (quarticGraphJet p (0,I)).1
     change fderiv ℝ r p (0,I) = _ at vertical
     simp [zero] at vertical
-  obtain ⟨sm,graph⟩ := regular smooth reg
+  obtain ⟨sm,graph⟩ := regularNegativeRegion smooth reg
   have signs (p) (hp : p ∈ frontier (negativeRegion r)) :
       graphLeviSigns (negativeRegion r) p (‖p.1‖ ^ 2) := by
     apply graphSignTest smooth reg ((graph p).1.mp hp)
@@ -581,7 +581,7 @@ theorem exercise_2_3_17_b :
     have vertical := (modulusSlopeJet p (0,I)).1
     change fderiv ℝ r p (0,I) = _ at vertical
     simp [zero] at vertical
-  obtain ⟨sm,graph⟩ := regular (r := r) modulusSlopeSmooth reg
+  obtain ⟨sm,graph⟩ := regularNegativeRegion (r := r) modulusSlopeSmooth reg
   have signs (p) (hp : p ∈ frontier (negativeRegion r)) :
       graphLeviSigns (negativeRegion r) p (p.2.re * (1 - ‖p.1‖ ^ 4)) := by
     have horizontal := graphHorizontal (r := r) (p := p)
@@ -659,7 +659,7 @@ theorem exercise_2_3_17_c :
     have vertical := (productGraphJet p (0,I)).1
     change fderiv ℝ r p (0,I) = _ at vertical
     simp [zero] at vertical
-  obtain ⟨sm,graph⟩ := regular (r := r) productGraphSmooth reg
+  obtain ⟨sm,graph⟩ := regularNegativeRegion (r := r) productGraphSmooth reg
   have signs (p) (hp : p ∈ frontier (negativeRegion r)) :
       graphLeviSigns (negativeRegion r) p (-(p.1.re * p.2.re)) := by
     have horizontal := graphHorizontal (r := r) (p := p) p.2.re 0 p.1.re
