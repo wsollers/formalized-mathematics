@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 328 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 115 source records
+[issue register](coverage/issues.json) tracks the 114 source records
 that remain open.
 
 ## Source inventory
@@ -20,7 +20,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 254 | 8 | 3 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
-| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 195 | 4 | 28 |
+| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 196 | 4 | 27 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1828** | **104** | **115** |
+| **Total** | **371 of 371 exercise headings** | **1829** | **104** | **114** |
 
 ## Chapter00
 
@@ -1125,6 +1125,15 @@ commute with ∂̄, so it preserves cycles and boundaries. For the requested
 vector space isomorphism the same operation applies in every unbarred
 slot.
 
+[Theorem 4.4.2](Chapter04/AffineExtension.lean) on p. 139
+(`theorem_4_4_2`) now states the full equivalence for domains. In
+the forward direction, specialize the supplied scalar vanishing proof
+from the work on p. 146 to 1 ≤ q ≤ n−1. This uses the compact hull
+argument preceding the affine extension result. In the reverse direction,
+use [Theorem 4.5.6](Chapter04/Vanishing.lean) as the author indicates.
+The coordinate Bézout identity at a missing point cannot persist through
+a common holomorphic continuation to that point.
+
 [Exercise 4.4.11](Chapter04/Obstruction.lean) on p. 140 uses the
 negative eigendirection at zero in Theorem 2.3.11. The ball and
 common patch it supplies pass directly to the two-coordinate Cousin
@@ -1346,10 +1355,9 @@ hence holomorphic. At z = 0 it is the principal logarithm of t.
 Remark 2.1.3 rules out even a continuous extension to U. The printed
 assertion (`exercise_4_3_6`) remains open as false.
 
-**Open:** Theorem 4.4.2 still needs a separate check against the scalar
-vanishing proved for the affine extension claim. Malgrange vanishing,
-invariance under general coordinate changes and the topological
-classification of multiplicative obstructions remain incomplete.
+**Open:** Malgrange vanishing, invariance under general coordinate
+changes and the topological classification of multiplicative
+obstructions remain incomplete.
 
 The ledger flags the omitted dimension bound in 4.3.2, the empty compact
 set in 4.4.8, the overlarge section dimension in 4.5.11 and the need to

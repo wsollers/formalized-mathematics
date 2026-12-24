@@ -92,6 +92,20 @@ namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter04
 open Chapter01 Chapter02 Set
 variable {n k : ℕ} {U : Set (Space n)}
 
+/-- Theorem 4.4.2, p. 139. The forward implication uses the supplied
+vanishing proof above. For the reverse implication Lebl refers to the
+coordinate Bézout argument of Theorem 4.5.6. -/
+theorem theorem_4_4_2 (domain : Chapter00.p006_l08 U) :
+    definition_2_1_1 U ↔
+      ∀ q, 1 ≤ q → q ≤ n - 1 → Subsingleton (Dolbeault domain.1 0 q) := by
+  constructor
+  · intro holomorphy q positive _
+    exact Cartan.scalarVanishing holomorphy q positive
+  intro vanishing
+  exact theorem_4_4_2_reverse domain (fun q positive below =>
+    vanishing q positive (by omega))
+abbrev DomainOfHolomorphyIffIntermediateVanishing := @theorem_4_4_2
+
 /-- Page 146, lines 16–17. Every function holomorphic on an affine
 section of a domain of holomorphy extends holomorphically to the domain. -/
 theorem p146_l16 (domain : definition_2_1_1 U) (A : AffineChart k n) : p146_l12 A U := by
