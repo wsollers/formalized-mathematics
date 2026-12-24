@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
-The source pass covers §§9.1–9.5.2 through Definition 5′
-(printed pp. 1–26, PDF 18:1–43:28). The next item is
-Proposition 2 on PDF 43.
+The source pass covers §§9.1–9.5.2 through Proposition 2
+(printed pp. 1–27, PDF 18:1–44:35). The next item is
+Remark 1 on PDF 44.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -22,8 +22,8 @@ Unreviewed material is outside the current counts.
 | §9.4 Connected topological spaces | 36–37 | 9 | 0 | 0 | 9 |
 | §9.4.1 Problems and exercises | 37 | 20 | 0 | 2 | 22 |
 | §9.5.1 Basic definitions and examples | 38–41 | 34 | 3 | 0 | 37 |
-| §9.5.2 Completion through Definition 5′ | 41–43 | 26 | 0 | 1 | 27 |
-| Cumulative | 18–43 | 327 | 6 | 11 | 344 |
+| §9.5.2 Completion through Proposition 2 | 41–44 | 44 | 0 | 1 | 45 |
+| Cumulative | 18–44 | 345 | 6 | 11 | 362 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -164,6 +164,11 @@ Definitions 5 and 5′ omit target completeness. Example 7
 furnishes a counterexample to Proposition 1 with those definitions.
 The corrected theorem uses the author's sequence construction
 and (9.15)–(9.18) to give an isometry fixing the source.
+
+Proposition 2 constructs the confinality quotient. The proof
+checks (9.19), the constant classes and their density, then
+uses approximations within the reciprocal of the index to
+prove completeness.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

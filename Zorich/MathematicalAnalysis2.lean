@@ -35,3 +35,5 @@ import Zorich.MathematicalAnalysis2.Chapter09.CantorIntervals
 import Zorich.MathematicalAnalysis2.Chapter09.RiemannIncompleteness
 import Zorich.MathematicalAnalysis2.Chapter09.CompletionDefinitions
 import Zorich.MathematicalAnalysis2.Chapter09.CompletionUniqueness
+import Zorich.MathematicalAnalysis2.Chapter09.Confinality
+import Zorich.MathematicalAnalysis2.Chapter09.CompletionExistence

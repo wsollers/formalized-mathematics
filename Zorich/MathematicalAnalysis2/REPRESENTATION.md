@@ -568,3 +568,16 @@ target completeness relates points by common approximating sequences.
 The four-point estimate gives (9.17) and (9.18), hence (9.16).
 The zero-distance case supplies the independence check mentioned
 on PDF 42:40–41. Reversing the approximation gives surjectivity.
+
+The completion in Proposition 2 is a quotient of Cauchy
+sequences indexed as in Volume I. The metric comes from (9.19)
+and determines the topology on the quotient. Both convergence
+of the numerical distances and independence of representatives
+use (9.15). For a fixed tail index the limit over the other index
+proves that the constant classes of successive terms approach
+the represented class. Every class sequence has approximants
+in this dense subspace with error below 1/(n + 1), using positive
+indices as in Volume I. For a Cauchy sequence the approximants
+are Cauchy too. Their preimages give a single Cauchy sequence
+whose class is the limit. The construction also covers the empty
+space and stays in the universe of the original space.
