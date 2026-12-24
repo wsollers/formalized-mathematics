@@ -648,4 +648,238 @@ def p215_l52 (a : ℂ) (p : PoleData) (z : ℂ) :=
   ∑ n ∈ Finset.Icc 1 p.order, p.coeff n / (z-a)^n
 abbrev PrescribedPrincipalPart := p215_l52
 
+namespace MittagLeffler
+open Metric Prescribed
+
+variable {U S : Set ℂ} {a : ℂ}
+
+-- Clearing the prescribed order leaves the leading coefficient
+-- at the center. The remaining terms are an ordinary polynomial.
+private def cleared (a : ℂ) (p : PoleData) (z : ℂ) :=
+  ∑ j ∈ Finset.Icc 1 p.order, p.coeff j * (z-a)^(p.order-j)
+
+private lemma clears (p : PoleData) {z : ℂ} (ne : z ≠ a) :
+    (z-a)^p.order * PrescribedPrincipalPart a p z = cleared a p z := by
+  unfold PrescribedPrincipalPart p215_l52 cleared
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun j hj => ?_
+  rw [pow_sub₀ _ (sub_ne_zero.mpr ne) (Finset.mem_Icc.mp hj).2]
+  ring
+
+private lemma leading (a : ℂ) (p : PoleData) : cleared a p a = p.coeff p.order := by
+  unfold cleared
+  rw [Finset.sum_eq_single_of_mem p.order (Finset.mem_Icc.mpr ⟨p.positive,le_rfl⟩)]
+  · simp
+  intro j hj ne
+  have lt := lt_of_le_of_ne (Finset.mem_Icc.mp hj).2 ne
+  simp [zero_pow (Nat.sub_pos_of_lt lt).ne']
+
+private lemma isPole {f h : ℂ → ℂ} (p : PoleData) (hol : AnalyticAt ℂ h a)
+    (principal : ∀ᶠ z in 𝓝[≠] a, f z = PrescribedPrincipalPart a p z + h z) :
+    Pole f a ∧ PoleOrder f a p.order := by
+  let g (z : ℂ) := cleared a p z + (z-a)^p.order * h z
+  have polynomial : Differentiable ℂ (cleared a p) := by unfold cleared; fun_prop
+  have dg : AnalyticAt ℂ g a := (polynomial.analyticAt a).add
+    (((analyticAt_id.sub analyticAt_const).pow p.order).mul hol)
+  have nz : g a ≠ 0 := by simpa [g,leading,zero_pow p.positive.ne'] using p.leading
+  have order : PoleOrder f a p.order := by
+    refine ⟨p.positive,g,dg,nz,?_⟩
+    filter_upwards [principal,self_mem_nhdsWithin] with z eq ne
+    rw [eq,mul_add,clears p ne]
+  obtain ⟨u,du,_,depth,agree⟩ := order.reciprocal
+  have pole := (p210_l27 du p.positive depth).1
+  refine ⟨Tendsto.congr' ?_ pole,order⟩
+  filter_upwards [agree] with z eq
+  rw [eq,inv_inv]
+
+-- With q(a) = 1, the factor 1 - q^N contains one copy of z-a.
+-- Its kth power therefore clears every term of the principal part
+-- when k is the order of the pole.
+private def correction (p : PoleData) (q : Argument U a) (N : ℕ) (z : ℂ) :=
+  cleared a p z * (q.unit z * ∑ j ∈ Finset.range N, q.value z ^ j)^p.order
+
+private lemma analyticCorrection (op : IsOpen U) (p : PoleData)
+    (q : Argument U a) (N : ℕ) : AnalyticOnNhd ℂ (correction p q N) U := by
+  have polynomial : Differentiable ℂ (cleared a p) := by unfold cleared; fun_prop
+  apply DifferentiableOn.analyticOnNhd _ op
+  exact polynomial.differentiableOn.mul ((q.reg.differentiableOn.mul
+    (DifferentiableOn.fun_sum (fun j _ => q.hol.differentiableOn.pow j))).pow p.order)
+
+private lemma remainder (p : PoleData) (q : Argument U a) (N : ℕ)
+    {z : ℂ} (hz : z ∈ U) (ne : z ≠ a) :
+    PrescribedPrincipalPart a p z - correction p q N z =
+    PrescribedPrincipalPart a p z * (1 - (1 - q.value z ^ N)^p.order) := by
+  have cancel : 1 - q.value z ^ N =
+      (z-a) * (q.unit z * ∑ j ∈ Finset.range N, q.value z ^ j) := by
+    rw [← geom_sum_mul_neg,q.identity z hz]
+    ring
+  rw [cancel,mul_pow,correction,← clears p ne]
+  ring
+
+private def bound (p : PoleData) (i : ℕ) :=
+  ∑ j ∈ Finset.Icc 1 p.order, ‖p.coeff j‖ * ((i:ℝ)+1)^j
+
+private lemma smallPrincipal (p : PoleData) (i : ℕ) {z : ℂ}
+    (gap : ‖(z-a)⁻¹‖ ≤ (i:ℝ)+1) :
+    ‖PrescribedPrincipalPart a p z‖ ≤ bound p i := by
+  unfold PrescribedPrincipalPart p215_l52 bound
+  refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun j _ => ?_)
+  rw [div_eq_mul_inv,← inv_pow,norm_mul,norm_pow]
+  exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) gap j) (norm_nonneg _)
+
+private lemma chooseDegree (p : PoleData) (i : ℕ) :
+    ∃ N : ℕ, ∀ w : ℂ, ‖w‖ ≤ 1/2 →
+      bound p i * ‖1 - (1 - w^N)^p.order‖ ≤ (1/2 : ℝ)^i := by
+  let error (v : ℂ) := bound p i * ‖1 - (1-v)^p.order‖
+  have near : ∀ᶠ v in 𝓝 (0 : ℂ), error v ≤ (1/2 : ℝ)^i :=
+    (show Continuous error by unfold error; fun_prop).continuousAt.eventually
+      (ge_mem_nhds (by simp [error]))
+  obtain ⟨r,pos,good⟩ := Metric.mem_nhds_iff.mp near
+  obtain ⟨N,small⟩ := ((tendsto_pow_atTop_nhds_zero_of_lt_one
+    (by norm_num : (0:ℝ) ≤ 1/2) (by norm_num)).eventually (gt_mem_nhds pos)).exists
+  refine ⟨N,fun w hw => good (mem_ball_zero_iff.mpr ?_)⟩
+  rw [norm_pow]
+  exact (pow_le_pow_left₀ (norm_nonneg _) hw N).trans_lt small
+
+private lemma separated (op : IsOpen U)
+    (isolated : ∀ z ∈ U, ∀ᶠ w in 𝓝[≠] z, w ∉ S)
+    {number : S → ℕ} (injective : Function.Injective number)
+    {K : Set ℂ} (sub : K ⊆ U) (compact : IsCompact K) :
+    ∀ᶠ a : S in cofinite, ∀ z ∈ K, z ≠ (a : ℂ) ∧ ‖(z-a)⁻¹‖ ≤ (number a : ℝ)+1 := by
+  obtain ⟨r,pos,inside⟩ := compact.exists_cthickening_subset_open op sub
+  have sparse : Sᶜ ∈ codiscreteWithin (cthickening r K) := by
+    rw [mem_codiscreteWithin_iff_forall_mem_nhdsNE]
+    exact fun z hz => mem_of_superset (isolated z (inside hz)) subset_union_left
+  have finite := compact.cthickening.finite_sdiff_of_mem_codiscreteWithin sparse
+  have avoid : ∀ᶠ a : S in cofinite, (a : ℂ) ∉ cthickening r K := by
+    apply (finite.preimage (show Set.InjOn (Subtype.val : S → ℂ) _ from
+      Subtype.val_injective.injOn)).eventually_cofinite_notMem.mono
+    exact fun a h t => h ⟨t,fun outside => outside a.property⟩
+  have large : Tendsto (fun a => (number a : ℝ)) cofinite atTop :=
+    tendsto_natCast_atTop_atTop.comp (show Tendsto number cofinite atTop by
+      rw [← Nat.cofinite_eq_atTop]; exact injective.tendsto_cofinite)
+  filter_upwards [avoid,large.eventually (eventually_ge_atTop r⁻¹)] with a outside size
+  intro z hz
+  have far : r < dist z (a : ℂ) := by
+    by_contra! near
+    exact outside (closedBall_subset_cthickening hz r (mem_closedBall.mpr (by rwa [dist_comm])))
+  refine ⟨dist_pos.mp (pos.trans far),?_⟩
+  rw [norm_inv,← dist_eq_norm]
+  exact (inv_anti₀ pos far.le).trans (size.trans (le_add_of_nonneg_right zero_le_one))
+
+private lemma regularSum {V : Set ℂ} (op : IsOpen V) {h : S → ℂ → ℂ}
+    (reg : ∀ a, DifferentiableOn ℂ (h a) V) {budget : S → ℝ} (sum : Summable budget)
+    (bounds : ∀ K ⊆ V, IsCompact K → ∀ᶠ a in cofinite,
+      ∀ z ∈ K, ‖h a z‖ ≤ budget a) :
+    AnalyticOnNhd ℂ (fun z => ∑' a, h a z) V := by
+  have convergence : TendstoLocallyUniformlyOn (fun s : Finset S =>
+      fun z => ∑ a ∈ s, h a z) (fun z => ∑' a, h a z) atTop V :=
+    (tendstoLocallyUniformlyOn_iff_forall_isCompact op).mpr fun K sub c =>
+      tendstoUniformlyOn_tsum_of_cofinite_eventually sum (bounds K sub c)
+  exact (convergence.differentiableOn (Eventually.of_forall fun _ =>
+    DifferentiableOn.fun_sum (fun i _ => reg i)) op).analyticOnNhd op
+
+-- Assign a summable error to each prescribed point. The correction
+-- removes the singularity of the subtracted expression while making
+-- the difference small on every fixed compact set, eventually.
+private lemma terms (op : IsOpen U) (sub : S ⊆ U) (count : S.Countable)
+    (isolated : ∀ z ∈ U, ∀ᶠ w in 𝓝[≠] z, w ∉ S) (data : S → PoleData) :
+    ∃ (H : S → ℂ → ℂ) (budget : S → ℝ), Summable budget ∧
+      (∀ a, AnalyticOnNhd ℂ (H a) U) ∧
+      ∀ K ⊆ U, IsCompact K → ∀ᶠ a : S in cofinite,
+        ∀ z ∈ K, ‖PrescribedPrincipalPart a (data a) z - H a z‖ ≤ budget a := by
+  classical
+  haveI : Countable S := count.to_subtype
+  obtain ⟨number,injective⟩ := exists_injective_nat S
+  let budget (a : S) := (1/2 : ℝ)^(number a)
+  have sum : Summable budget := (summable_geometric_of_lt_one
+    (by norm_num : (0:ℝ) ≤ 1/2) (by norm_num)).comp_injective injective
+  let q (a : S) := Classical.choice (argument op (sub a.property))
+  choose N small using fun a : S => chooseDegree (data a) (number a)
+  refine ⟨fun a => correction (data a) (q a) (N a),budget,sum,
+    fun a => analyticCorrection op _ _ _,?_⟩
+  intro K ku k
+  filter_upwards [smallOnCompact op isolated q ku k,separated op isolated injective ku k]
+    with a half gap
+  intro z hz
+  obtain ⟨ne,dist⟩ := gap z hz
+  rw [remainder _ _ _ (ku hz) ne,norm_mul]
+  exact (mul_le_mul_of_nonneg_right (smallPrincipal (data a) (number a) dist) (norm_nonneg _)).trans
+    (small a _ (half z hz))
+
+private lemma differentiablePart (p : PoleData) {z : ℂ} (ne : z ≠ a) :
+    DifferentiableAt ℂ (PrescribedPrincipalPart a p) z := by
+  unfold PrescribedPrincipalPart p215_l52
+  apply DifferentiableAt.fun_sum
+  exact fun i _ => (differentiableAt_const _).div
+    ((differentiableAt_id.sub_const a).pow i) (pow_ne_zero i (sub_ne_zero.mpr ne))
+
+end MittagLeffler
+
+open MittagLeffler in
+theorem theorem_B_38 {U S : Set ℂ} (op : IsOpen U) (sub : S ⊆ U) (count : S.Countable)
+    (isolated : ∀ z ∈ U, ∀ᶠ w in 𝓝[≠] z, w ∉ S) (data : S → PoleData) :
+    ∃ f : ℂ → ℂ, DifferentiableOn ℂ f (U \ S) ∧
+      (∀ a : S, Pole f a ∧ PoleOrder f a (data a).order ∧
+        ∃ h : ℂ → ℂ, AnalyticAt ℂ h a ∧
+          ∀ᶠ z in 𝓝[≠] (a : ℂ), f z = PrescribedPrincipalPart a (data a) z + h z) ∧
+      (U.Nonempty → SphereMeromorphic U S f) := by
+  classical
+  obtain ⟨H,budget,sum,reg,bound⟩ := terms op sub count isolated data
+  let term (a : S) (z : ℂ) := PrescribedPrincipalPart a (data a) z - H a z
+  let f (z : ℂ) := ∑' a, term a z
+  have existsSum (z) (hz : z ∈ U) : Summable (fun a => term a z) := by
+    apply sum.of_norm_bounded_eventually
+    filter_upwards [bound {z} (singleton_subset_iff.mpr hz) isCompact_singleton] with a le
+    exact le z rfl
+  have hol (a : S) (z) (hz : z ∈ U) (ne : z ≠ (a : ℂ)) : DifferentiableAt ℂ (term a) z :=
+    (differentiablePart _ ne).sub (reg a z hz).differentiableAt
+  have openSet : IsOpen (U \ S) := by
+    apply isOpen_iff_mem_nhds.mpr
+    rintro x ⟨hx,out⟩
+    filter_upwards [op.mem_nhds hx,eventually_nhdsWithin_iff.mp (isolated x hx)] with y hy away
+    exact ⟨hy,if eq : y = x then eq.symm ▸ out else away eq⟩
+  have regular : DifferentiableOn ℂ f (U \ S) :=
+    (regularSum openSet (h := term)
+      (fun a z hz => (hol a z hz.1 (fun eq => hz.2 (eq.symm ▸ a.property))).differentiableWithinAt)
+      sum (fun K ku => bound K (ku.trans sdiff_subset))).differentiableOn
+  have poleData (a : S) : Pole f a ∧ PoleOrder f a (data a).order ∧
+      ∃ h : ℂ → ℂ, AnalyticAt ℂ h a ∧
+        ∀ᶠ z in 𝓝[≠] (a : ℂ), f z = PrescribedPrincipalPart a (data a) z + h z := by
+    -- The remaining series is holomorphic even at a.
+    let V := interior {z ∈ U | z ≠ (a : ℂ) → z ∉ S}
+    have mem : (a : ℂ) ∈ V := mem_interior_iff_mem_nhds.mpr
+      (inter_mem (op.mem_nhds (sub a.property)) (eventually_nhdsWithin_iff.mp
+        (isolated a (sub a.property))))
+    have vu : V ⊆ U := fun _ hz => (interior_subset hz).1
+    let remaining (b : S) (z : ℂ) := if b = a then 0 else term b z
+    have other (b : S) : DifferentiableOn ℂ (remaining b) V := by
+      by_cases ba : b = a
+      · simp [remaining,ba,differentiableOn_const]
+      have ne (z) (hz : z ∈ V) : z ≠ (b : ℂ) := by
+        rintro rfl
+        exact (interior_subset hz).2 (fun eq => ba (Subtype.ext eq)) b.property
+      exact (show DifferentiableOn ℂ (term b) V from fun z hz =>
+        (hol b z (vu hz) (ne z hz)).differentiableWithinAt).congr fun z _ => if_neg ba
+    have convergence (K) (ku : K ⊆ V) (k : IsCompact K) :
+        ∀ᶠ b in cofinite, ∀ z ∈ K, ‖remaining b z‖ ≤ budget b := by
+      filter_upwards [bound K (ku.trans vu) k,eventually_cofinite_ne a] with b le ne
+      exact fun z hz => by rw [show remaining b z = term b z from if_neg ne]; exact le z hz
+    let h (z) := (∑' b, remaining b z) - H a z
+    have analytic : AnalyticAt ℂ h a :=
+      (regularSum isOpen_interior other sum convergence a mem).sub (reg a a (sub a.property))
+    have prescribed : ∀ᶠ z in 𝓝[≠] (a : ℂ), f z = PrescribedPrincipalPart a (data a) z + h z := by
+      filter_upwards [mem_nhdsWithin_of_mem_nhds (op.mem_nhds (sub a.property))] with z hz
+      rw [show f z = term a z + ∑' b, remaining b z from (existsSum z hz).tsum_eq_add_tsum_ite a]
+      unfold h term
+      ring
+    have actual := isPole (data a) analytic prescribed
+    exact ⟨actual.1,actual.2,h,analytic,prescribed⟩
+  refine ⟨f,regular,poleData,?_⟩
+  rintro ⟨z,hz⟩
+  have stays : ∀ᶠ w in 𝓝[≠] z, w ∈ U := mem_nhdsWithin_of_mem_nhds (op.mem_nhds hz)
+  obtain ⟨w,hw,out⟩ := (stays.and (isolated z hz)).exists
+  exact (p210_l39 op sub ⟨w,hw,out⟩ isolated regular (fun a ha => (poleData ⟨a,ha⟩).1)).1
+abbrev MittagLefflerTheorem := @theorem_B_38
+
 end Lebl.TastyBitsOfSeveralComplexVariables.AppendixB

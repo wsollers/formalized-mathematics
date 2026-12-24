@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 297 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 148 source records
+[issue register](coverage/issues.json) tracks the 147 source records
 that remain open.
 
 ## Source inventory
@@ -24,11 +24,11 @@ counts each source item once, excluding helpers and aliases.
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
-| AppendixB | Results from one complex variable, PDF/printed 204–215 | 134 | 13 | 17 |
+| AppendixB | Results from one complex variable, PDF/printed 204–215 | 135 | 13 | 16 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1789** | **103** | **148** |
+| **Total** | **371 of 371 exercise headings** | **1790** | **103** | **147** |
 
 ## Chapter00
 
@@ -1572,10 +1572,20 @@ zero. The tail is nonzero there, so the multiplicities agree after
 including the power at the origin. Remove the common powers locally
 and apply Theorem B.16 to the resulting entire quotient.
 
+[Theorem B.38](AppendixB/Products.lean) on p. 215
+(`theorem_B_38`) has a supplied proof of the Mittag-Leffler theorem.
+For a principal part P of order k, subtract P(1 − qᴺ)ᵏ using the
+arguments q from the proof of Theorem B.36. This correction extends
+holomorphically across the center since q is one there. Choose N
+separately at each pole so the differences have summable bounds on
+each compact set apart from finitely many terms. At each center,
+remove its term to see that the remaining sum is holomorphic there.
+The prescribed leading coefficient gives the exact pole order.
+
 **Open:** Jordan separation and the interior index, boundary decomposition
 and approximation, the general boundary forms of Cauchy and Green, the
 simple-loop characterization, Runge, Mergelyan, the universal Koebe
-bound and Mittag-Leffler. The Koebe sharpness example is separate.
+bound. The Koebe sharpness example is separate.
 Five other records flag the constant-function case in B.18, ambiguous
 pole order, empty principal part, and two vanishing-weight exceptions;
 the corrections and counterexamples have their own drafts.

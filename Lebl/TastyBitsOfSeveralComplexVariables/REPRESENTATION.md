@@ -1042,6 +1042,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   separate finite order, possibly zero. Escape from bounded sets is
   derived from isolated zeros. Both uniform limits use the ordered
   initial segments on each compact set, including sets meeting zeros.
+- In Theorem B.38, prescribing P at a means f − P agrees on a
+  punctured neighborhood of a with a function analytic at a. The
+  theorem gives holomorphicity off the pole set and the exact order
+  at each pole for every open U, including the empty set. For
+  nonempty U it also gives `SphereMeromorphic`, whose definition
+  requires a point of U where the function is finite.
 
 ## Appendix C
 
