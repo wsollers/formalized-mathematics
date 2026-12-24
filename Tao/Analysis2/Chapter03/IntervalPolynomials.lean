@@ -1,5 +1,5 @@
 import Tao.Analysis2.Chapter03.UniformMetric
-import Tao.Analysis1.Chapter09.Continuity
+import Tao.Analysis2.Chapter02.Polynomials
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Order.Interval.Set.Infinite
@@ -84,13 +84,16 @@ theorem p072_l08 (h : PolynomialOn I f) : DifferentiableOn ℝ f I := by
 
 abbrev DifferentiableIntervalPolynomial := @p072_l08
 
+open Chapter01 Chapter02 in
 theorem p072_l24 (h : PolynomialOn I f) : ContinuousOn f I := by
   obtain ⟨n,c,hc⟩ := h
-  have he : expansion n c = Tao.Analysis1.Chapter09.RealPolynomial n (fun i => c i) := by
-    funext x
-    exact (Fin.sum_univ_eq_sum_range (fun i => c i * x^i) (n+1)).symm
-  rw [he] at hc
-  exact (Tao.Analysis1.Chapter09.exercise_9_4_7 _ _).continuousOn.congr hc
+  have monomial (j : ℕ) : ContinuousIn RealDistance RealDistance (fun x => c j * x^j) := by
+    have power : ContinuousIn RealDistance RealDistance (fun x => x^j) :=
+      continuousBridge.mpr (continuous_id.pow j)
+    exact (corollary_2_2_3_b example_1_1_4 power power (c j)).2.2.2.2.2.1
+  have polynomial : Continuous (expansion n c) := continuousBridge.mp
+    (sumContinuous example_1_1_4 (Finset.range (n+1)) (fun j x => c j * x^j) monomial)
+  exact polynomial.continuousOn.congr hc
 
 abbrev ContinuousIntervalPolynomial := @p072_l24
 

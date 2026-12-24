@@ -775,7 +775,11 @@ interval, without conditions off it. `HasDegreeOn` records a witness
 with nonzero highest coefficient. This degree is unique when a<b.
 On a singleton, 1 and 1+x agree at zero, so the restricted function
 alone cannot determine its degree. A proof relates finite expansions
-to algebraic polynomial evaluation.
+to algebraic polynomial evaluation. For continuity on the interval
+we prove the fact recalled on PDF 72 directly. Each power of the
+identity map is continuous. Corollary 2.2.3 gives continuity after
+multiplication by the coefficient. The finite sum is continuous by
+induction, and restriction transfers continuity to the given function.
 
 `CompactIntegral` records continuity and a Riemann integral on a
 supporting interval. Independence uses zero extension to a common

@@ -212,6 +212,10 @@ Exercise 4.7.10(d) (`exercise_4_7_10_d`) uses Corollary 3.7.3
 and part (c) to rule out absolute convergence of the derivative
 norms on every nondegenerate closed interval.
 
+The inclusion of the interval polynomials in the continuous
+functions (`p072_l24`) now follows from the finite sum argument
+of Chapter 2 and continuity of scalar multiples of powers.
+
 Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
 a corrected derivative formula for C¹ factors have both been checked.
 
