@@ -45,8 +45,8 @@ theorem convolutionBridge (hf : Continuous f) (hg : Continuous g) (hs : Compactl
 theorem remark_3_8_12_assoc (hf : Continuous f) (hg : Continuous g) (hh : Continuous h)
     (hs : CompactlySupported f) (ht : CompactlySupported g) (hu : CompactlySupported h) :
     Convolution (Convolution f g) h = Convolution f (Convolution g h) := by
-  obtain ⟨hfg,hfg'⟩ := proposition_3_8_11_a hf hg hs ht
-  have hgh := (proposition_3_8_11_a hg hh ht hu).1
+  obtain ⟨hfg,hfg'⟩ := convolutionRegularity hf hg hs ht
+  have hgh := (convolutionRegularity hg hh ht hu).1
   funext z
   have hi : Integrable (Function.uncurry fun x y => f y * g (x-y) * h (z-x))
       ((volume : Measure ℝ).prod volume) := by

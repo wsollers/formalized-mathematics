@@ -827,8 +827,19 @@ Every supporting interval for f also supports this product.
 Thus `p073_l43` needs compact support only for f. Its proof uses
 continuous integrability on that interval and Lemma 3.8.5, so the
 fallback value for a missing integral never arises on this domain.
-The earlier convolution estimates retain `Convolution` with their
-previous Riemann relation. Commutativity reflects the
+For Proposition 3.8.11(a), Exercise 3.8.3 gives a bound M for f
+and uniform continuity of g. To prove the exercise, extend a support
+interval by one on each side and use the compact domain results there.
+Two points less than one apart are either both in the enlarged
+interval or both outside the original support interval.
+
+If translating g changes its values by at most η, the product changes
+by at most Mη. Comparing the lower sums in both directions shows
+that the integral over [a,b] changes by at most Mη(b−a). Outside
+[a+c,b+d] the product vanishes, where [c,d] supports g. This proves
+continuity and compact support for `DarbouxConvolution`.
+The remaining estimates retain `Convolution` with their previous
+Riemann relation. Commutativity reflects the
 interval by y ↦ x−y with the decreasing substitution from Volume I.
 Remark 3.8.10 lists applications without a mathematical assertion.
 

@@ -229,6 +229,9 @@ estimates still use the earlier Riemann relation.
 Definition 3.8.9 and the verification in `p073_l43` now
 use the local Darboux integral. The integrand is continuous and
 vanishes outside every supporting interval for the first factor.
+Proposition 3.8.11(a) (`proposition_3_8_11_a`, Exercise 3.8.4(a))
+uses Exercise 3.8.3 to control translated products uniformly
+and the Darboux comparison to control their integrals.
 
 Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
 a corrected derivative formula for C¹ factors have both been checked.

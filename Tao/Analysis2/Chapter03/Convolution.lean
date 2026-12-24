@@ -1,5 +1,5 @@
 import Tao.Analysis2.Chapter03.CompactSupport
-import Tao.Analysis2.Chapter03.ConvolutionArea
+import Tao.Analysis2.Chapter03.ConvolutionContinuity
 import Tao.Analysis1.Chapter11.Substitution
 
 /-! Proposition 3.8.11 (PDF 73–74). The following estimates still use the
@@ -31,12 +31,6 @@ theorem convolutionOn (hf : Continuous f) (hg : Continuous g) (hs : SupportedOn 
   obtain ⟨hc,hsup,_⟩ := p073_l43 hf hg hs x
   exact (compactIntegralOn hc hsup).mp (convolutionIntegral hf hg hs x)
 
-theorem enlargeToProperInterval (hs : CompactlySupported f) :
-    ∃ a b, a < b ∧ SupportedOn a b f := by
-  obtain ⟨a,b,h⟩ := hs
-  exact ⟨a,max a b + 1,by linarith [le_max_left a b],
-    supportEnlargement h (Icc_subset_Icc le_rfl (by linarith [le_max_right a b]))⟩
-
 theorem convolutionSupport (hf : Continuous f) (hg : Continuous g)
     (hs : SupportedOn a b f) (ht : SupportedOn c d g) :
     SupportedOn (a+c) (b+d) (Convolution f g) := by
@@ -48,32 +42,19 @@ theorem convolutionSupport (hf : Continuous f) (hg : Continuous g)
   have hn : x-y ∉ Icc c d := fun h => hx ⟨by linarith [hy.1,h.1],by linarith [hy.2,h.2]⟩
   rw [integrand,ht (x-y) hn,mul_zero]
 
-theorem proposition_3_8_11_a (hf : Continuous f) (hg : Continuous g)
+theorem convolutionRegularity (hf : Continuous f) (hg : Continuous g)
     (hs : CompactlySupported f) (ht : CompactlySupported g) :
     Continuous (Convolution f g) ∧ CompactlySupported (Convolution f g) := by
-  obtain ⟨M,hM,hm⟩ := (exercise_3_8_3 hf hs).1
-  have hu := (exercise_3_8_3 hg ht).2
-  obtain ⟨a,b,hab,hs⟩ := enlargeToProperInterval hs
-  obtain ⟨c,d,ht⟩ := ht
-  refine ⟨continuousBridge.mp ?_,a+c,b+d,convolutionSupport hf hg hs ht⟩
-  intro x ε hε
-  obtain ⟨η,hη,hsmall⟩ := exists_pos_mul_lt hε (M * (b-a))
-  obtain ⟨δ,hδ,hb⟩ := hu _ hη
-  refine ⟨δ,hδ,fun y hy => ?_⟩
-  have hv (z) : |integrand f g y z - integrand f g x z| ≤ M*η := by
-    rw [integrand,integrand,← mul_sub,abs_mul]
-    have h₁ : RealDistance (y-z) (x-z) < δ := by
-      simpa [RealDistance,p016_l14,Real.dist_eq] using hy
-    exact mul_le_mul (hm z) (hb _ _ h₁).le (abs_nonneg _) hM.le
-  have hi := (convolutionOn hf hg hs y).sub (convolutionOn hf hg hs x)
-  have hl := (RIcc hab.le (-(M*η))).mono hi (fun z _ => (abs_le.mp (hv z)).1)
-  have hr := hi.mono (RIcc hab.le (M*η)) (fun z _ => (abs_le.mp (hv z)).2)
-  change |Convolution f g y - Convolution f g x| < ε
-  exact abs_lt.mpr ⟨by linarith,by linarith⟩
-
-abbrev ContinuousCompactConvolution := @proposition_3_8_11_a
-abbrev exercise_3_8_4_a := @proposition_3_8_11_a
-abbrev VerifyConvolutionContinuity := @exercise_3_8_4_a
+  constructor
+  · apply continuousFromIntegralBound hf hg hs ht
+    intro a b hab supported x y K bound
+    have hi := (convolutionOn hf hg supported y).sub (convolutionOn hf hg supported x)
+    have hl := (RIcc hab.le (-K)).mono hi (fun z _ => (abs_le.mp (bound z)).1)
+    have hr := hi.mono (RIcc hab.le K) (fun z _ => (abs_le.mp (bound z)).2)
+    exact abs_le.mpr ⟨by linarith,hr⟩
+  · obtain ⟨a,b,first⟩ := hs
+    obtain ⟨c,d,second⟩ := ht
+    exact ⟨a+c,b+d,convolutionSupport hf hg first second⟩
 
 theorem proposition_3_8_11_b (hf : Continuous f) (hg : Continuous g)
     (hs : CompactlySupported f) (ht : CompactlySupported g) :

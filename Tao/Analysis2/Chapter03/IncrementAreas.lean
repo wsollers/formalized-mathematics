@@ -11,7 +11,7 @@ open Set
 
 variable {a b A B δ x y : ℝ} {d g f u : ℝ → ℝ}
 
-private lemma compareAreas (first : RiemannArea d a b A) (second : RiemannArea g a b B)
+lemma compareAreas (first : RiemannArea d a b A) (second : RiemannArea g a b B)
     (close : ∀ z ∈ Icc a b, d z - g z ≤ δ) : A - B ≤ δ * (b-a) := by
   have bound : A - δ * (b-a) ≤ B := by
     apply sub_le_iff_le_add.mpr
