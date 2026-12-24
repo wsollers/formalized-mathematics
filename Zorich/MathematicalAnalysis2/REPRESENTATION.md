@@ -1160,3 +1160,10 @@ it sends the sum to zero as well. On two copies of the scalar
 field, multiplication is separately linear and projection is
 linear on the product. Both take the value one at (1,1), so
 neither can satisfy the other condition.
+
+The terminology at PDF 66:33–36 is algebraic. Functionals have
+the scalar field as target, including the real and complex cases.
+The target of a transformation may be an arbitrary vector space
+over that field. A linear operator acts on its own domain. The
+supplied check uses the uniqueness results for Definitions 1 and 2
+and introduces no continuity or boundedness requirement.

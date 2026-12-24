@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1 and §10.2.1 through linearity on products
-(printed pp. 1–49, PDF 18:1–66:32). The next passage begins at PDF 66:33.
+The source pass covers Chapter 9, §10.1 and §10.2.1 through functionals and operators
+(printed pp. 1–49, PDF 18:1–66:37). The next passage begins at PDF 66:38.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -33,8 +33,8 @@ Unreviewed material is outside the current counts.
 | §10.1.2 Norms in vector spaces | 59–61 | 41 | 0 | 0 | 41 |
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
-| §10.2.1 Definitions and examples through linearity on products | 66 | 5 | 0 | 0 | 5 |
-| Cumulative | 18–66 | 599 | 13 | 27 | 639 |
+| §10.2.1 Definitions and examples through functionals and operators | 66 | 6 | 0 | 0 | 6 |
+| Cumulative | 18–66 | 600 | 13 | 27 | 640 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -339,6 +339,10 @@ proof of the distinction in `p066_l29`. Following the author's
 reference to Example 9, it splits a vector into its coordinate
 summands. Multiplication and projection exhibit both directions
 of the distinction.
+
+[FunctionalsAndOperators](Chapter10/FunctionalsAndOperators.lean)
+checks the terminology at `p066_l33` by specializing the
+representation proofs from Definitions 1 and 2 to each target.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
