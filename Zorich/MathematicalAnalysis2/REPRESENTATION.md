@@ -1540,3 +1540,11 @@ with one-input transformations preserves these operations
 and the transformation norm by its definition in (10.26).
 The two normed structures are explicit so the chosen norm can
 be used locally without altering any other function space.
+
+PDF 75:8–25 concerns two continuous linear maps A and B.
+Their composition belongs to the same class by continuity of
+composition. Apply (10.28) for B to A x and divide by ‖x‖ for
+each nonzero x. In (10.26) the fixed factor ‖B‖ passes outside
+the supremum. Both transformation norms are finite by the
+one-variable continuity criterion, so their product has the
+stated real value.

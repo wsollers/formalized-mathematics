@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2.1, §10.2.2 and §10.2.3 through the normed transformation spaces
-(printed pp. 1–58, PDF 18:1–75:7). The next passage begins at PDF 75:8.
+The source pass covers Chapter 9, §10.1, §10.2.1, §10.2.2 and §10.2.3 through the supplement to Proposition 2
+(printed pp. 1–58, PDF 18:1–75:25). The next passage begins at PDF 75:26.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -35,8 +35,8 @@ Unreviewed material is outside the current counts.
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
 | §10.2.1 Definitions and examples | 66–68 | 22 | 1 | 0 | 23 |
 | §10.2.2 The norm of a transformation | 68–72 | 29 | 1 | 4 | 34 |
-| §10.2.3 The space of continuous transformations through the normed transformation spaces | 73–75 | 9 | 0 | 0 | 9 |
-| Cumulative | 18–75 | 654 | 15 | 31 | 700 |
+| §10.2.3 The space of continuous transformations through the supplement to Proposition 2 | 73–75 | 10 | 0 | 0 | 10 |
+| Cumulative | 18–75 | 655 | 15 | 31 | 701 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -543,6 +543,10 @@ of continuous multilinear maps.
 gives the normed structure on continuous multilinear maps
 (`p075_l03`). The identification for one input is linear
 and gives the normed space of continuous linear maps (`p075_l06`).
+
+[CompositionNorm](Chapter10/CompositionNorm.lean) proves the
+supplement to Proposition 2 (`supplement_10_2_2`) by comparing
+the defining ratios for a composition with those of the first map.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
