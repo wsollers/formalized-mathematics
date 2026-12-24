@@ -328,9 +328,15 @@ direction. Conversely it takes the supremum of the part of [x,y] in
 the first open set. Membership of the supremum in that side allows a
 larger point unless we have reached y. On the other side, an open
 neighborhood contains a point of the first part by the supremum
-property. The interval classification uses exactly the four extended
-real intervals of [Analysis I Definition 9.1.1](../Analysis1/Chapter09/Closure.lean)
-and handles unbounded sets by taking infimum and supremum in EReal.
+property.
+
+In Exercise 2.4.3, `RealInterval` compares the real set embedded in
+`EReal` with the four intervals [a,b], [a,b), (a,b] and (a,b). Its
+infimum and supremum can be infinite. Every point strictly between them
+lies between two points of the set, so the segment condition puts it
+in the set. Membership of each endpoint determines its bracket. In
+the converse direction the left and right inequalities pass from the
+two given points to any point between them in all four cases.
 
 The supplied proofs of Exercises 2.4.1–10 include the converse
 questions. For 2.4.7 the text states the converse fails without giving

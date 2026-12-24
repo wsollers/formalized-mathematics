@@ -1,5 +1,5 @@
 import Tao.Analysis2.Chapter02.Connectedness
-import Tao.Analysis1.Chapter09.Closure
+import Mathlib.Data.EReal.Basic
 
 /-! §2.4. Connected subsets of the line (PDF 46–47). -/
 
@@ -13,71 +13,78 @@ open scoped Classical
 def ContainsSegments (E : Set ℝ) : Prop :=
   ∀ x ∈ E, ∀ y ∈ E, x < y → Icc x y ⊆ E
 
-open Tao.Analysis1.Chapter09 in
+/-- Embed the set in the extended line to allow either endpoint to be infinite. -/
 def RealInterval (E : Set ℝ) : Prop :=
-  ∃ a b : EReal, Real.toEReal '' E = ExtendedClosedInterval a b ∨
-    Real.toEReal '' E = ExtendedRightOpen a b ∨ Real.toEReal '' E = ExtendedLeftOpen a b ∨
-    Real.toEReal '' E = ExtendedOpenInterval a b
+  ∃ a b : EReal, Real.toEReal '' E = Icc a b ∨ Real.toEReal '' E = Ico a b ∨
+    Real.toEReal '' E = Ioc a b ∨ Real.toEReal '' E = Ioo a b
 
 variable {E : Set ℝ}
 
 theorem exercise_2_4_3 (E : Set ℝ) : ContainsSegments E ↔ RealInterval E := by
   let S := Real.toEReal '' E
   constructor
-  · intro h
+  · intro segments
     let a := sInf S
     let b := sSup S
-    have hs : S ⊆ Icc a b := fun _ ht => ⟨sInf_le ht, le_sSup ht⟩
-    have hi : Ioo a b ⊆ S := by
-      rintro z ⟨haz, hzb⟩
-      obtain ⟨_, ⟨x, hx, rfl⟩, hxz⟩ := sInf_lt_iff.mp haz
-      obtain ⟨_, ⟨y, hy, rfl⟩, hzy⟩ := lt_sSup_iff.mp hzb
+    have bounds : S ⊆ Icc a b := fun _ member => ⟨sInf_le member, le_sSup member⟩
+    have between : Ioo a b ⊆ S := by
+      rintro z ⟨aboveInf, belowSup⟩
+      obtain ⟨_, ⟨x, inLeft, rfl⟩, leftOf⟩ := sInf_lt_iff.mp aboveInf
+      obtain ⟨_, ⟨y, inRight, rfl⟩, rightOf⟩ := lt_sSup_iff.mp belowSup
       cases z with
-      | bot => exact (not_lt_bot hxz).elim
-      | top => exact (not_top_lt hzy).elim
+      | bot => exact (not_lt_bot leftOf).elim
+      | top => exact (not_top_lt rightOf).elim
       | coe z =>
-        have xl := EReal.coe_lt_coe_iff.mp hxz
-        have yl := EReal.coe_lt_coe_iff.mp hzy
-        exact ⟨z, h x hx y hy (xl.trans yl) ⟨xl.le, yl.le⟩, rfl⟩
+        have lower := EReal.coe_lt_coe_iff.mp leftOf
+        have upper := EReal.coe_lt_coe_iff.mp rightOf
+        exact ⟨z, segments x inLeft y inRight (lower.trans upper) ⟨lower.le, upper.le⟩, rfl⟩
     refine ⟨a, b, ?_⟩
-    by_cases ha : a ∈ S
-    · by_cases hb : b ∈ S
+    by_cases includeLeft : a ∈ S
+    · by_cases includeRight : b ∈ S
       · left
-        apply Subset.antisymm hs
-        rintro z ⟨hx, hy⟩
-        rcases hx.eq_or_lt with rfl | hx
-        · exact ha
-        rcases hy.eq_or_lt with rfl | hy
-        · exact hb
-        exact hi ⟨hx, hy⟩
+        apply Subset.antisymm bounds
+        rintro z ⟨lower, upper⟩
+        rcases lower.eq_or_lt with rfl | lower
+        · exact includeLeft
+        rcases upper.eq_or_lt with rfl | upper
+        · exact includeRight
+        exact between ⟨lower, upper⟩
       · right; left
         apply Subset.antisymm
-        · exact fun z hz => ⟨(hs hz).1, (hs hz).2.lt_of_ne (fun e => hb (e ▸ hz))⟩
-        rintro z ⟨hx, hy⟩
-        rcases hx.eq_or_lt with rfl | hx
-        · exact ha
-        exact hi ⟨hx, hy⟩
-    · by_cases hb : b ∈ S
+        · exact fun z member => ⟨(bounds member).1,
+            (bounds member).2.lt_of_ne (fun eq => includeRight (eq ▸ member))⟩
+        rintro z ⟨lower, upper⟩
+        rcases lower.eq_or_lt with rfl | lower
+        · exact includeLeft
+        exact between ⟨lower, upper⟩
+    · by_cases includeRight : b ∈ S
       · right; right; left
         apply Subset.antisymm
-        · exact fun z hz => ⟨(hs hz).1.lt_of_ne (fun e => ha (e.symm ▸ hz)), (hs hz).2⟩
-        rintro z ⟨hx, hy⟩
-        rcases hy.eq_or_lt with rfl | hy
-        · exact hb
-        exact hi ⟨hx, hy⟩
+        · exact fun z member =>
+            ⟨(bounds member).1.lt_of_ne (fun eq => includeLeft (eq.symm ▸ member)),
+              (bounds member).2⟩
+        rintro z ⟨lower, upper⟩
+        rcases upper.eq_or_lt with rfl | upper
+        · exact includeRight
+        exact between ⟨lower, upper⟩
       · right; right; right
-        exact Subset.antisymm (fun z hz => ⟨(hs hz).1.lt_of_ne (fun e => ha (e.symm ▸ hz)),
-          (hs hz).2.lt_of_ne (fun e => hb (e ▸ hz))⟩) hi
-  · rintro ⟨a, b, ht⟩ x hx y hy _ z hz
-    have hc : OrdConnected S := by
-      unfold S
-      rcases ht with h | h | h | h <;> rw [h] <;>
-        first | exact ordConnected_Icc | exact ordConnected_Ico |
-          exact ordConnected_Ioc | exact ordConnected_Ioo
-    have hm : (z : EReal) ∈ S := hc.out (mem_image_of_mem _ hx) (mem_image_of_mem _ hy)
-      ⟨EReal.coe_le_coe hz.1, EReal.coe_le_coe hz.2⟩
-    obtain ⟨t, ht, he⟩ := hm
-    exact (EReal.coe_injective he) ▸ ht
+        exact Subset.antisymm (fun z member =>
+          ⟨(bounds member).1.lt_of_ne (fun eq => includeLeft (eq.symm ▸ member)),
+           (bounds member).2.lt_of_ne (fun eq => includeRight (eq ▸ member))⟩) between
+  · rintro ⟨a, b, shape⟩ x inLeft y inRight _ z ⟨lower, upper⟩
+    have leftMember : (x : EReal) ∈ Real.toEReal '' E := mem_image_of_mem _ inLeft
+    have rightMember : (y : EReal) ∈ Real.toEReal '' E := mem_image_of_mem _ inRight
+    have leftBound := EReal.coe_le_coe lower
+    have rightBound := EReal.coe_le_coe upper
+    have member : (z : EReal) ∈ Real.toEReal '' E := by
+      rcases shape with shape | shape | shape | shape <;>
+        rw [shape] at leftMember rightMember ⊢
+      · exact ⟨leftMember.1.trans leftBound, rightBound.trans rightMember.2⟩
+      · exact ⟨leftMember.1.trans leftBound, rightBound.trans_lt rightMember.2⟩
+      · exact ⟨leftMember.1.trans_le leftBound, rightBound.trans rightMember.2⟩
+      · exact ⟨leftMember.1.trans_le leftBound, rightBound.trans_lt rightMember.2⟩
+    obtain ⟨t, inSet, sameValue⟩ := member
+    exact (EReal.coe_injective sameValue) ▸ inSet
 
 abbrev SegmentIntervalEquivalence := exercise_2_4_3
 

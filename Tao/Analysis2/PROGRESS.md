@@ -98,8 +98,11 @@ arbitrary centers and conversely. The proof of `p033_l19` establishes
 real compactness by subsequence selection, uniqueness of limits and
 a sequence escaping every interval. Theorem 1.5.7 extracts a convergent
 subsequence one coordinate at a time using the real compactness
-criterion of §1.5. Chapter 2 includes all 51 exercises, including the optional section. Eighteen literal
-readings remain open. The two global claims in Corollary 2.2.3(a)
+criterion of §1.5.
+
+Chapter 2 includes all 51 exercises, including the optional section.
+Exercise 2.4.3 classifies the four interval types locally by the two
+endpoint tests. Eighteen literal readings remain open. The two global claims in Corollary 2.2.3(a)
 have checked counterexamples and pointwise corrections. In §2.5 the
 empty and singleton spaces show where nonemptiness and nontriviality
 are needed. Both corrected criteria are proved. In §3.2 the
