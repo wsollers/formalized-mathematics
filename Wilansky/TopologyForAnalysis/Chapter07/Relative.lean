@@ -27,7 +27,7 @@ theorem problem_7_1_202 [RegularSpace X] (clusters : AmbientClusters S) :
   have base : IsFilterBase family := by
     refine ⟨⟨S, whole⟩, ?_, ?_⟩
     · rintro _ ⟨U, member, opened, rfl⟩
-      obtain ⟨point, inside, adherent⟩ := nonempty_of_mem
+      obtain ⟨point, inside, adherent⟩ := Filter.nonempty_of_mem
         (inter_mem member (le_principal_iff.1 supported))
       exact mem_closure_iff_nhds.1 adherent U (opened.mem_nhds inside)
     · rintro _ ⟨U, first, left, rfl⟩ _ ⟨V, second, right, rfl⟩
@@ -52,7 +52,7 @@ theorem extension_counterexample [CompactSpace X] [T2Space X] (dense : Dense S)
     ¬ @RelativelyCompact X (SimpleExtension original S) S := by
   have retained (A : Set X) (inside : A ⊆ S) (point : X) (limit : point ∈ closure A) :
       point ∈ @closure X (SimpleExtension original S) A := by
-    apply mem_closure_iff_nhds.2
+    apply (@mem_closure_iff_nhds X (SimpleExtension original S) point A).2
     intro U near
     by_cases member : point ∈ S
     · rw [p111_l31 member, mem_inf_principal] at near
@@ -68,13 +68,13 @@ theorem extension_counterexample [CompactSpace X] [T2Space X] (dense : Dense S)
   have all : @closure X (SimpleExtension original S) S = univ :=
     eq_univ_of_forall fun point => retained S Subset.rfl point (dense point)
   unfold RelativelyCompact p107_l64 at compact
-  rw [all, isCompact_univ_iff] at compact
+  rw [all, @isCompact_univ_iff X (SimpleExtension original S)] at compact
   exact notOpen (p111_l23.1 (p104_l14 inf_le_left compact inferInstance))
 
 def intervalRationals : Set unitInterval := {x | (x : ℝ) ∈ range ((↑) : ℚ → ℝ)}
 
-theorem problem_7_1_203 : letI := SimpleExtension
-    (inferInstance : TopologicalSpace unitInterval) intervalRationals
+theorem problem_7_1_203 :
+    letI := SimpleExtension (inferInstance : TopologicalSpace unitInterval) intervalRationals
     T2Space unitInterval ∧ AmbientClusters intervalRationals ∧
       ¬ RelativelyCompact intervalRationals := by
   apply extension_counterexample
