@@ -129,7 +129,6 @@
     {"id":"lemma_6_5_10","pdf":[187,187],"lines":[6,35],"issue":"The empty subvariety refutes the literal nonemptiness clause. The result for nonempty sets and the counterexample are separate records."},
     {"id":"theorem_6_5_11","pdf":[187,187],"lines":[36,40],"issue":"The relative topology is handled separately. Analyticity and strict dimension descent remain missing, with an empty-stratum convention needed for dimension."},
     {"id":"theorem_6_6_1","pdf":[188,189],"lines":[8,12],"issue":"The component-product construction and principality at singular points remain missing."},
-    {"id":"p188_l32","pdf":[188,188],"lines":[32,53],"issue":"Need bounded coefficient gluing, root persistence in the closure and specialization to a pure power at zero."},
     {"id":"p188_l54","pdf":[188,189],"lines":[54,11],"issue":"Component surjectivity and exclusion of a regular open patch over the exceptional set have not been proved."},
     {"id":"example_6_6_2_generators","pdf":[189,189],"lines":[27,29],"issue":"A lower bound on generators by degree-two jets would not itself settle the stronger set-theoretic assertion."},
     {"id":"p189_l31","pdf":[189,189],"lines":[30,31],"issue":"The germ decomposition does not yet give representatives whose regular loci are connected."},

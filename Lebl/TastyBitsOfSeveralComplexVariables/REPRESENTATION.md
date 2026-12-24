@@ -678,6 +678,14 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   may contain the entire product. The discriminant data are the
   output of §6.3. A point of the component witnesses nonemptiness.
   Local orderings need only agree as sets on overlaps.
+- The product on p. 188 uses the local orderings of `p188_l23`.
+  Its hypotheses apply to any selection with those orderings.
+  Simplicity means that the polynomial root multiset has no
+  repetitions. The closure equality is restricted to the open
+  cylinder. The argument principle on p. 170 applies in coefficient
+  space to the monic polynomial with the proposed height shifted
+  to zero. Continuity of the extended coefficients then gives
+  persistence over the original base.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**
