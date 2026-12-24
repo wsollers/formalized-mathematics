@@ -520,7 +520,7 @@ private lemma mixedIntrinsic (hr : DefiningFunction ∞ M p r) (hs : DefiningFun
 -- Use a single neighborhood for all three clauses. When both signs
 -- occur, the continuation itself restricts to each of the two sides.
 theorem lewyCommonNeighborhood (smooth : Hypersurface ∞ M) (point : p ∈ M) :
-    ∃ U, IsOpen U ∧ p ∈ U ∧ ∀ r, DefinesOn M U r → ∀ f, SmoothCR M f →
+    ∃ U, IsOpen U ∧ p ∈ U ∧ (∃ r, DefinesOn M U r) ∧ ∀ r, DefinesOn M U r → ∀ f, SmoothCR M f →
       ((∃ v ∈ ComplexTangent r p, 0 < (ComplexHessian r p v v).re) →
         ∃ F, ContinuousOn F {x ∈ U | r x ≤ 0} ∧ DifferentiableOn ℂ F {x ∈ U | r x < 0} ∧
           EqOn F f (M ∩ U)) ∧
@@ -534,7 +534,9 @@ theorem lewyCommonNeighborhood (smooth : Hypersurface ∞ M) (point : p ∈ M) :
   have hr := equation.atPoint op center point
   by_cases mixed : bothSigns r p
   · obtain ⟨W,near,opW,sub,across⟩ := acrossBoundary hr mixed.2 op center equation
-    refine ⟨W,opW,mem_of_mem_nhds near,fun _ _ f cr => ?_⟩
+    have reference : DefinesOn M W r :=
+      ⟨equation.1.mono sub,fun x hx => equation.2 x (sub hx)⟩
+    refine ⟨W,opW,mem_of_mem_nhds near,⟨r,reference⟩,fun _ _ f cr => ?_⟩
     obtain ⟨F,continuous,holo,trace⟩ := extend r equation f cr mixed.1
     obtain ⟨G,holomorphic,agree⟩ := across F continuous holo
     have values : EqOn G f (M ∩ W) := agree.trans (trace.mono (inter_subset_inter_right _ sub))
@@ -542,7 +544,7 @@ theorem lewyCommonNeighborhood (smooth : Hypersurface ∞ M) (point : p ∈ M) :
         holomorphic.mono (fun _ h => h.1),values⟩,
       fun _ => ⟨G,holomorphic.continuousOn.mono (fun _ h => h.1),
         holomorphic.mono (fun _ h => h.1),values⟩,fun _ _ => ⟨G,holomorphic,values⟩⟩
-  refine ⟨U,op,center,fun s hs f cr => ⟨extend s hs f cr,
+  refine ⟨U,op,center,⟨r,equation⟩,fun s hs f cr => ⟨extend s hs f cr,
     lewyReverseOn op center point extend hs cr,fun pos neg => ?_⟩⟩
   exact (mixed (mixedIntrinsic hr (hs.atPoint op center point) ⟨pos,neg⟩)).elim
 
@@ -553,8 +555,33 @@ theorem theorem_3_4_1_iii (smooth : Hypersurface ∞ M) (point : p ∈ M) :
       (∃ v ∈ ComplexTangent r p, 0 < (ComplexHessian r p v v).re) →
       (∃ v ∈ ComplexTangent r p, (ComplexHessian r p v v).re < 0) →
       ∃ F, DifferentiableOn ℂ F U ∧ EqOn F f (M ∩ U) := by
-  obtain ⟨U,op,center,all⟩ := lewyCommonNeighborhood smooth point
+  obtain ⟨U,op,center,_,all⟩ := lewyCommonNeighborhood smooth point
   exact ⟨U,op,center,fun r eq f cr => (all r eq f cr).2.2⟩
 abbrev LewyTwoSidedExtension := @theorem_3_4_1_iii
+
+/-- Exercise 3.4.5, p. 128. On a real-analytic hypersurface with both
+Levi signs, every smooth CR function is real-analytic near the point. -/
+theorem exercise_3_4_5 (_dimension : 3 ≤ n) (analytic : Hypersurface ω M)
+    (hr : DefiningFunction ∞ M p r)
+    (positive : ∃ v ∈ ComplexTangent r p, 0 < (ComplexHessian r p v v).re)
+    (negative : ∃ v ∈ ComplexTangent r p, (ComplexHessian r p v v).re < 0) :
+    ∃ U, IsOpen U ∧ p ∈ U ∧ ∀ f, SmoothCR M f → RegularOnSubset ω (M ∩ U) f := by
+  have smooth : Hypersurface ∞ M := by
+    intro x hx
+    obtain ⟨s,m,V,near,op,regular,level⟩ := analytic x hx
+    exact ⟨s,m,V,near,op,regular.of_le (by simp),level⟩
+  -- The equation witnessing the signs need only be defined near p.
+  -- Transfer them to the equation on the neighborhood from Lewy's theorem.
+  obtain ⟨U,op,center,⟨s,equation⟩,lewy⟩ := lewyCommonNeighborhood smooth hr.1
+  have signs := mixedIntrinsic (equation.atPoint op center hr.1) hr ⟨positive,negative⟩
+  refine ⟨U,op,center,fun f cr => ?_⟩
+  obtain ⟨F,holomorphic,agrees⟩ := (lewy s equation f cr).2.2 signs.1 signs.2
+  -- Restriction of scalars makes this single holomorphic extension
+  -- an ambient real-analytic representative at every point of M ∩ U.
+  have realAnalytic := p106_l38_real op holomorphic
+  intro x hx
+  exact ⟨F,⟨U,op.mem_nhds hx.2,op,fun y hy =>
+    (realAnalytic y hy).contDiffAt.contDiffWithinAt⟩,Eventually.of_forall fun _ h => agrees h⟩
+abbrev RealAnalyticMixedLeviTraces := @exercise_3_4_5
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter03

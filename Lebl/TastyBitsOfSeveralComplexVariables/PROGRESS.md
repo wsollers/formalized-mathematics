@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 305 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 138 source records
+[issue register](coverage/issues.json) tracks the 137 source records
 that remain open.
 
 ## Source inventory
@@ -19,7 +19,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 66 | 5 | 0 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 254 | 8 | 3 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
-| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 161 | 5 | 17 |
+| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 162 | 5 | 16 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 182 | 3 | 39 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1803** | **103** | **138** |
+| **Total** | **371 of 371 exercise headings** | **1804** | **103** | **137** |
 
 ## Chapter00
 
@@ -847,7 +847,7 @@ and 2.5.11, separately from their counterexamples.
 The 183 records cover 42 exercise headings (10, 13, 10 and 9 by section),
 including both parts of 3.2.9, 3.2.11 and 3.4.6. The 66 exercise records
 include separate implications, constructions and counterexamples. There are
-54 proof drafts, two direct references and 10 open records.
+55 proof drafts, two direct references and nine open records.
 
 The drafts develop complexification on real and conjugate slices, analytic
 regular levels, intrinsic CR derivatives, local and global Severi extension
@@ -1002,6 +1002,13 @@ negative side is star-shaped, so the identity theorem propagates agreement
 from the initial open overlap. Continuity along inward normals recovers
 the trace. The combined result `lewyCommonNeighborhood` gives a single
 neighborhood for all three parts before the equation and trace are chosen.
+
+The supplied proof of [Exercise 3.4.5](Chapter03/LewyExtension.lean)
+on p. 128 (`exercise_3_4_5`) transfers the two Levi signs to the equation
+on Lewy’s patch. Part (iii) provides a holomorphic extension for each
+smooth CR function there. Restricting scalars gives the real-analytic
+representative required by Definition 3.2.1 at every point of the patch.
+The earlier conditional result for approximable traces remains separate.
 
 **Open:** The real-analytic graph normalization and explicit tangent
 frame are incomplete.
