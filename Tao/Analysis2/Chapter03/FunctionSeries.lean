@@ -8,22 +8,22 @@ namespace Tao.Analysis2.Chapter03
 
 noncomputable section
 
-open Chapter01 Chapter02 Set Filter Topology Tao.Analysis1.Chapter07
+open Chapter01 Chapter02 Set Filter Topology
 
 variable {X : Type*} {d : X → X → ℝ} {F : ℕ → X → ℝ} {f : X → ℝ}
 
-def p065_l12 (F : ℕ → X → ℝ) (N : ℕ) (x : X) := Prefix (fun i => F (i+1) x) N
+def p065_l12 (F : ℕ → X → ℝ) (N : ℕ) (x : X) := ∑ i ∈ Finset.range N, F (i+1) x
 
 abbrev FunctionSum := @p065_l12
 
 theorem functionSumSucc (F : ℕ → X → ℝ) (N : ℕ) :
     FunctionSum F (N+1) = fun x => FunctionSum F N x + F (N+1) x :=
-  funext fun _ => prefix_succ _ _
+  funext fun x => Finset.sum_range_succ (fun i => F (i+1) x) N
 
 theorem example_3_5_1 :
     FunctionSum (fun n (x : ℝ) => x^n) 3 = fun x => x + x^2 + x^3 := by
   funext x
-  norm_num [FunctionSum,p065_l12,prefix_succ]
+  norm_num [FunctionSum,p065_l12,Finset.sum_range_succ]
 
 abbrev SumFirstThreePowers := example_3_5_1
 
@@ -87,16 +87,20 @@ def definition_3_5_2_uniform (F : ℕ → X → ℝ) (f : X → ℝ) :=
   UniformLimitIn RealDistance (FunctionSum F) f
 abbrev UniformSeries := @definition_3_5_2_uniform
 
-theorem remark_3_5_3 : PointwiseSeries F f ↔ ∀ x, SumsTo (fun i => F (i+1) x) (f x) :=
+theorem remark_3_5_3 : PointwiseSeries F f ↔
+    ∀ x, Tendsto (fun n => ∑ i ∈ Finset.range n, F (i+1) x) atTop (𝓝 (f x)) :=
   forall_congr' fun _ => convergenceBridge
 
 abbrev PointwiseSeriesByValues := @remark_3_5_3
 
+def NumericalSeriesConverges (a : ℕ → ℝ) : Prop :=
+  ∃ L, Tendsto (fun n => ∑ i ∈ Finset.range n, a i) atTop (𝓝 L)
+
 theorem p065_l55 :
     ¬ (∃ f, PointwiseSeries (fun n (x : ℝ) => x ^ n) f) ∧
-    SeriesConverges (fun i : ℕ => (0 : ℝ)^(i+1)) ∧
-    SeriesDiverges (fun i : ℕ => (1 : ℝ)^(i+1)) := by
-  have h₁ : SeriesDiverges (fun i : ℕ => (1 : ℝ)^(i+1)) := by
+    NumericalSeriesConverges (fun i : ℕ => (0 : ℝ)^(i+1)) ∧
+    ¬ NumericalSeriesConverges (fun i : ℕ => (1 : ℝ)^(i+1)) := by
+  have h₁ : ¬ NumericalSeriesConverges (fun i : ℕ => (1 : ℝ)^(i+1)) := by
     rintro ⟨L,h⟩
     exact exercise_3_2_2_c_closed.1 1 abs_one ⟨L,convergenceBridge.mpr h⟩
   refine ⟨fun ⟨f,h⟩ => h₁ ⟨f 1,remark_3_5_3.mp h 1⟩,⟨0,?_⟩,h₁⟩

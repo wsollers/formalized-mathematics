@@ -1,5 +1,4 @@
 import Tao.Analysis2.Chapter03.GeometricPartial
-import Tao.Analysis1.Chapter07.Positive
 
 /-! Exercise 3.2.2(b,c). The geometric series begins at exponent one (PDF 59). -/
 
@@ -7,7 +6,7 @@ namespace Tao.Analysis2.Chapter03
 
 noncomputable section
 
-open Chapter01 Set Filter Topology Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
+open Chapter01 Set
 
 theorem exercise_3_2_2_c_closed :
     (∀ x : ℝ, |x| = 1 → ¬ ∃ L, ConvergesIn RealDistance 1 (fun n => geometricPartial n x) L) ∧
@@ -15,17 +14,25 @@ theorem exercise_3_2_2_c_closed :
       PointwiseIn RealDistance (fun n (x : ↥(Icc (-1 : ℝ) 1)) => geometricPartial n x) f) ∧
     ¬ ∃ f : ↥(Icc (-1 : ℝ) 1) → ℝ,
       UniformLimitIn RealDistance (fun n (x : ↥(Icc (-1 : ℝ) 1)) => geometricPartial n x) f := by
-  have bad (x : ℝ) (hx : |x| = 1) :
+  have divergence (x : ℝ) (endpoint : |x| = 1) :
       ¬ ∃ L, ConvergesIn RealDistance 1 (fun n => geometricPartial n x) L := by
-    rintro ⟨L,h⟩
-    apply (lemma_7_3_3 x).1 hx.ge
-    refine ⟨L+1,(ShiftLimit _ _ 1).mpr ?_⟩
-    exact ((convergenceBridge.mp h).add_const 1).congr (restoreConstant x)
-  have hp : ¬ ∃ f : ↥(Icc (-1 : ℝ) 1) → ℝ,
+    rintro ⟨L, converges⟩
+    obtain ⟨N, _, close⟩ := converges (1 / 3) (by norm_num)
+    have first : |geometricPartial N x - L| ≤ 1 / 3 := close N le_rfl
+    have next : |geometricPartial (N + 1) x - L| ≤ 1 / 3 := close (N + 1) (by omega)
+    have gap : |geometricPartial (N + 1) x - geometricPartial N x| = 1 := by
+      unfold geometricPartial
+      rw [Finset.sum_range_succ, add_sub_cancel_left, abs_pow, endpoint, one_pow]
+    have small := abs_sub_le (geometricPartial (N + 1) x) L (geometricPartial N x)
+    rw [abs_sub_comm L (geometricPartial N x), gap] at small
+    linarith
+  have noPointwise : ¬ ∃ f : ↥(Icc (-1 : ℝ) 1) → ℝ,
       PointwiseIn RealDistance (fun n (x : ↥(Icc (-1 : ℝ) 1)) => geometricPartial n x) f := by
-    rintro ⟨f,h⟩
-    exact bad 1 abs_one ⟨_,h ⟨1,by norm_num⟩⟩
-  exact ⟨bad,hp,fun ⟨f,h⟩ => hp ⟨f,exercise_3_2_2_a example_1_1_4 h⟩⟩
+    rintro ⟨f, pointwise⟩
+    exact divergence 1 abs_one ⟨_, pointwise ⟨1, by norm_num⟩⟩
+  refine ⟨divergence, noPointwise, ?_⟩
+  rintro ⟨f, uniform⟩
+  exact noPointwise ⟨f, exercise_3_2_2_a example_1_1_4 uniform⟩
 
 abbrev GeometricEndpointDivergence := exercise_3_2_2_c_closed
 

@@ -504,7 +504,9 @@ and subtracting the constant contribution leaves x − x^(N+1).
 The powers tend to zero for every fixed x in (−1,1). Uniform
 convergence would eventually put successive partial sums within
 1/4 of the same value at each x, whereas arbitrarily near one their
-difference can exceed 1/2.
+difference can exceed 1/2. At either endpoint of the closed segment
+the absolute difference of consecutive sums is exactly one. A putative
+limit would eventually be within 1/3 of both, which is impossible.
 
 ## §3.3 Uniform limits and continuity
 
@@ -538,8 +540,11 @@ cylinders, allowing more than one constraint at the same argument.
 
 ## §3.5 Series and the Weierstrass M-test
 
-At count N, `FunctionSum` is the Analysis I prefix of the terms with
-indices 1 through N. The empty prefix supports induction. `SupNorm`
+At count N, `FunctionSum` sums the terms with indices 1 through N
+using `Finset.range N` and offset one. The empty sum supports induction.
+Remark 3.5.3 tests these same finite sums by convergence at each argument.
+`NumericalSeriesConverges` uses a zero-based sequence of terms,
+so the terms for the geometric example have exponents i + 1. `SupNorm`
 is used with a boundedness proof, and empty domains have norm zero.
 The comparison of differences of prefixes is proved by induction in
 the ordered case and by symmetry otherwise. Exercise 3.5.2 first
