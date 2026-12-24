@@ -144,7 +144,7 @@ private theorem doublingPreservesLipschitzClass (X : Type*) [space : MetricSpace
 
 theorem p254_l25 :
     ∃ e : MetricSpace (Unit → ℝ),
-      LipschitzEquivalent e (inferInstance : MetricSpace (Unit → ℝ)) ∧
+      LipschitzEquivalent e (metricSpacePi (X := fun _ : Unit => ℝ)) ∧
       ∃ x y : Unit → ℝ, e.dist x y ≠ dist (x ()) (y ()) := by
   let doubled := scaleMetric (metricDist (Unit → ℝ)) (show (0:ℝ) < 2 by norm_num)
   refine ⟨doubled.toSpace, doublingPreservesLipschitzClass (Unit → ℝ),
