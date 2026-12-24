@@ -426,4 +426,194 @@ theorem theorem_B_28 (d : p207_l06 f) (nonconstant : ¬ ∃ c, ∀ z, f z = c) :
   exact nonconstant ⟨f 0,fun z => sub_left_inj.mp ((div_left_inj' ne).mp (const z))⟩
 abbrev LittlePicard := @theorem_B_28
 
+namespace Picard
+open scoped Real
+
+private lemma realPart (z : ℂ) (small : ‖cosh z‖ ≤ 1) : |z.re| ≤ 3 := by
+  have right (w : ℂ) (hw : 0 ≤ w.re) (h : ‖cosh w‖ ≤ 1) : w.re ≤ 3 := by
+    have inv : ‖exp (-w)‖ ≤ 1 := by
+      rw [norm_exp,neg_re]
+      exact Real.exp_le_one_iff.mpr (neg_nonpos.mpr hw)
+    have sum := norm_sub_le (2 * cosh w) (exp (-w))
+    rw [show 2 * cosh w - exp (-w) = exp w by rw [cosh]; ring,
+      norm_exp,norm_mul,norm_ofNat] at sum
+    linarith [Real.add_one_le_exp w.re]
+  rcases le_total 0 z.re with h|h
+  · rw [abs_of_nonneg h]
+    exact right z h small
+  rw [abs_of_nonpos h,← neg_re]
+  exact right (-z) (by simpa) (by simpa using small)
+
+private def uniformBound : ℝ := Real.exp (Real.exp 2115 * ‖period‖)
+
+-- Schottky's estimate on a fixed disc. Only the real part of the lift
+-- is needed, since cosh is periodic in the imaginary direction.
+private lemma discBound (d : DifferentiableOn ℂ f (ball 0 8))
+    (nz : ∀ z ∈ ball (0 : ℂ) 8, f z ≠ 0) (one : ∀ z ∈ ball (0 : ℂ) 8, f z ≠ 1)
+    (base : ‖log (f 0)‖ ≤ ‖period‖) (z : ℂ) (hz : ‖z‖ ≤ 4) :
+    ‖f z‖ ≤ uniformBound := by
+  have center : (0 : ℂ) ∈ ball (0 : ℂ) 8 := mem_ball_self (by norm_num)
+  have sc : IsSimplyConnected (ball (0 : ℂ) 8) := by
+    haveI := (convex_ball (0 : ℂ) (8 : ℝ)).contractibleSpace ⟨_,center⟩
+    unfold IsSimplyConnected
+    infer_instance
+  obtain ⟨h,dh,ex,atZero⟩ := lift isOpen_ball sc center d nz one
+  have small : ‖cosh (h 0)‖ ≤ 1 := by
+    rw [atZero,norm_div]
+    exact (div_le_one (norm_pos_iff.mpr period_ne)).mpr base
+  have inside : closedBall (0 : ℂ) 4 ⊆ ball (0 : ℂ) 8 := closedBall_subset_ball (by norm_num)
+  have bound (x) (hx : x ∈ closedBall (0 : ℂ) 4) : ‖deriv h x‖ ≤ 528 := by
+    have sub : ball x (2*1) ⊆ ball (0 : ℂ) 8 := by
+      intro y hy
+      exact mem_ball.mpr (by linarith [dist_triangle y x 0,mem_ball.mp hy,mem_closedBall.mp hx])
+    simpa using boundLift (by norm_num : (0 : ℝ) < 1) (dh.mono sub)
+      (fun y hy => by rw [ex y (sub hy)]; exact one y (sub hy))
+  have member : z ∈ closedBall (0 : ℂ) 4 := mem_closedBall_zero_iff.mpr hz
+  have estimate := (convex_closedBall (0 : ℂ) (4 : ℝ)).norm_image_sub_le_of_norm_deriv_le
+    (fun x hx => dh.differentiableAt (isOpen_ball.mem_nhds (inside hx))) bound
+    (mem_closedBall_self (by norm_num)) member
+  rw [sub_zero] at estimate
+  have difference := abs_re_le_norm (h z - h 0)
+  rw [sub_re] at difference
+  have re : |(h z).re| ≤ 2115 := by
+    apply abs_le.mpr
+    constructor <;> linarith [(abs_le.mp difference).1,(abs_le.mp difference).2,
+      (abs_le.mp (realPart _ small)).1,(abs_le.mp (realPart _ small)).2]
+  have size : ‖cosh (h z)‖ ≤ Real.exp 2115 := by
+    have sum := norm_add_le (exp (h z)) (exp (-h z))
+    rw [norm_exp,norm_exp,neg_re] at sum
+    rw [cosh,norm_div,norm_ofNat]
+    linarith [Real.exp_le_exp.mpr (abs_le.mp re).2,
+      Real.exp_le_exp.mpr (show -(h z).re ≤ 2115 by linarith [(abs_le.mp re).1])]
+  rw [← ex z (inside member),norm_exp,uniformBound]
+  apply Real.exp_le_exp.mpr
+  apply (re_le_norm _).trans
+  rw [norm_mul]
+  exact mul_le_mul_of_nonneg_right size (norm_nonneg _)
+
+-- Exponential coordinates around the puncture place the entire circle
+-- in the image of the inner disc, uniformly as the radius tends to zero.
+private lemma circleBound {R : ℝ} (d : DifferentiableOn ℂ f (ball a R \ {a}))
+    (nz : ∀ z ∈ ball a R \ {a}, f z ≠ 0) (one : ∀ z ∈ ball a R \ {a}, f z ≠ 1)
+    {b : ℂ} (ne : b ≠ a) (near : dist b a * Real.exp 8 < R)
+    (base : ‖log (f b)‖ ≤ ‖period‖) :
+    ∀ y ∈ sphere a (dist b a), ‖f y‖ ≤ uniformBound := by
+  let φ (t : ℂ) := a + (b-a) * exp t
+  have maps : MapsTo φ (ball 0 8) (ball a R \ {a}) := by
+    intro t ht
+    have bound := Real.exp_le_exp.mpr ((re_le_norm t).trans (mem_ball_zero_iff.mp ht).le)
+    constructor
+    · unfold φ
+      rw [mem_ball,dist_eq_norm_sub,add_sub_cancel_left,norm_mul,norm_exp,← dist_eq_norm_sub]
+      exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left bound dist_nonneg) near
+    exact show φ t ≠ a by simp [φ,sub_ne_zero.mpr ne,exp_ne_zero]
+  intro y hy
+  let u := (y-a)/(b-a)
+  have nu : ‖u‖ = 1 := by
+    unfold u
+    rw [norm_div,← dist_eq_norm_sub,← dist_eq_norm_sub,mem_sphere.mp hy,
+      div_self (dist_pos.mpr ne).ne']
+  have z : φ 0 = b := by simp [φ]
+  have e : φ (log u) = y := by
+    have un : u ≠ 0 := norm_pos_iff.mp (by rw [nu]; exact one_pos)
+    unfold φ
+    rw [exp_log un]
+    unfold u
+    field_simp [sub_ne_zero.mpr ne]
+    ring
+  have small : ‖log u‖ ≤ 4 := by
+    apply (norm_le_abs_re_add_abs_im _).trans
+    rw [log_re,nu,Real.log_one,abs_zero,zero_add,log_im]
+    exact (abs_arg_le_pi _).trans Real.pi_lt_four.le
+  have bound := discBound (d.comp (show DifferentiableOn ℂ φ (ball 0 8) by unfold φ; fun_prop) maps)
+    (fun t ht => nz _ (maps ht)) (fun t ht => one _ (maps ht))
+    (by simpa [z] using base) (log u) small
+  simpa [e] using bound
+
+-- Two such circles can bracket any sufficiently small nonzero radius.
+-- The maximum principle fills the intervening closed annulus.
+private lemma annuli {R : ℝ} (d : DifferentiableOn ℂ f (ball a R \ {a}))
+    (circles : ∀ δ : ℝ, 0 < δ → ∃ r, 0 < r ∧ r < R ∧ r < δ ∧
+      ∀ z ∈ sphere a r, ‖f z‖ ≤ uniformBound) :
+    ∀ᶠ z in 𝓝[≠] a, ‖f z‖ ≤ uniformBound := by
+  obtain ⟨s,hs,small,_,outer⟩ := circles 1 one_pos
+  filter_upwards [mem_nhdsWithin_of_mem_nhds (ball_mem_nhds a hs),self_mem_nhdsWithin]
+    with z hz ne
+  obtain ⟨r,hr,_,less,inner⟩ := circles _ (dist_pos.mpr (show z ≠ a from ne))
+  let A := closedBall a s ∩ (ball a r)ᶜ
+  have closed : IsClosed A := isClosed_closedBall.inter isOpen_ball.isClosed_compl
+  have sub : A ⊆ ball a R \ {a} := by
+    intro x hx
+    exact ⟨closedBall_subset_ball small hx.1,fun e => hx.2
+      ((show x = a from e).symm ▸ mem_ball_self hr)⟩
+  have edge (x) (hx : x ∈ frontier A) : ‖f x‖ ≤ uniformBound := by
+    rcases frontier_inter_subset _ _ hx with l|u
+    · exact outer x (by rw [← frontier_closedBall _ hs.ne']; exact l.1)
+    apply inner x
+    rw [← frontier_ball _ hr.ne',← frontier_compl]
+    exact u.2
+  have member : z ∈ A := ⟨ball_subset_closedBall hz,fun e => less.not_ge (mem_ball.mp e).le⟩
+  exact norm_le_of_forall_mem_frontier_norm_le (isBounded_closedBall.subset inter_subset_left)
+    (closed.diffContOnCl_iff.mpr (d.mono sub)) edge (subset_closure member)
+
+private lemma twoMissing (h : Essential U f a) (w : W ∈ 𝓝 a)
+    {b c : ℂ} (ne : c ≠ b) (missing : b ∉ f '' (W \ {a}))
+    (absent : c ∉ f '' (W \ {a})) : False := by
+  obtain ⟨R,hr,fit⟩ := Metric.mem_nhds_iff.mp (inter_mem w (h.1.1.mem_nhds h.1.2.1))
+  let normalize (v : ℂ) := (v-b)/(c-b)
+  let g := normalize ∘ f
+  have nb := sub_ne_zero.mpr ne
+  have sub : ball a R \ {a} ⊆ U \ {a} := fun _ hz => ⟨(fit hz.1).2,hz.2⟩
+  have dg : DifferentiableOn ℂ g (ball a R \ {a}) :=
+    ((h.1.2.2.mono sub).sub_const _).div_const _
+  have nz (z) (hz : z ∈ ball a R \ {a}) : g z ≠ 0 :=
+    div_ne_zero (sub_ne_zero.mpr (fun eq => missing ⟨z,⟨(fit hz.1).1,hz.2⟩,eq⟩)) nb
+  have one (z) (hz : z ∈ ball a R \ {a}) : g z ≠ 1 :=
+    fun eq => absent ⟨z,⟨(fit hz.1).1,hz.2⟩,sub_left_inj.mp ((div_eq_one_iff_eq nb).mp eq)⟩
+  -- Casorati-Weierstrass supplies points arbitrarily close to the
+  -- puncture where the normalized map is close to one.
+  have initial : ∀ᶠ v in 𝓝 c, ‖log (normalize v)‖ < ‖period‖ := by
+    have e : normalize c = 1 := div_self nb
+    have cont : ContinuousAt normalize c := by unfold normalize; fun_prop
+    exact ((continuousAt_clog (by rw [e]; simp : normalize c ∈ slitPlane)).comp cont).norm.eventually
+      (gt_mem_nhds (by simp [e,norm_pos_iff,period_ne]))
+  have bounded : ∀ᶠ z in 𝓝[≠] a, ‖g z‖ ≤ uniformBound := by
+    apply annuli dg
+    intro δ positive
+    let r := min (min δ R) (R / Real.exp 8)
+    have pr : 0 < r := by unfold r; positivity
+    have le : r ≤ R := (min_le_left _ _).trans (min_le_right _ _)
+    have dense := p212_l49 h (ball_mem_nhds a pr) (fun _ hx => (fit (ball_subset_ball le hx)).2)
+    obtain ⟨V,vsub,op,cv⟩ := _root_.mem_nhds_iff.mp initial
+    obtain ⟨_,⟨z,hz,rfl⟩,hv⟩ := dense.exists_mem_open op ⟨c,cv⟩
+    have p : z ≠ a := hz.2
+    have close := mem_ball.mp hz.1
+    have near := (lt_div_iff₀ (Real.exp_pos _)).mp (close.trans_le (min_le_right _ _))
+    exact ⟨dist z a,dist_pos.mpr p,close.trans_le le,
+      close.trans_le ((min_le_left _ _).trans (min_le_left _ _)),
+      circleBound dg nz one p near (le_of_lt (vsub hv))⟩
+  apply h.2.1
+  apply proposition_B_22_i h.1
+  refine ⟨uniformBound * ‖c-b‖ + ‖b‖,?_⟩
+  filter_upwards [bounded] with z hz
+  have eq : g z * (c-b) + b = f z := by
+    unfold g normalize
+    rw [comp_apply,div_mul_cancel₀ _ nb,sub_add_cancel]
+  rw [← eq]
+  exact (norm_add_le _ _).trans (add_le_add_left
+    ((norm_mul _ _).trans_le (mul_le_mul_of_nonneg_right hz (norm_nonneg _))) _)
+
+end Picard
+
+theorem theorem_B_27 (h : Essential U f a) (w : W ∈ 𝓝 a) :
+    f '' (W \ {a}) = univ ∨ ∃ b : ℂ, f '' (W \ {a}) = {b}ᶜ := by
+  by_cases e : f '' (W \ {a}) = univ
+  · exact Or.inl e
+  obtain ⟨b,missing⟩ := Set.nonempty_compl.mpr e
+  right
+  refine ⟨b,Subset.antisymm (fun z hz eq => missing ((show z = b from eq) ▸ hz)) ?_⟩
+  intro c ne
+  exact Classical.byContradiction (Picard.twoMissing h w ne missing)
+abbrev GreatPicard := @theorem_B_27
+
 end Lebl.TastyBitsOfSeveralComplexVariables.AppendixB
