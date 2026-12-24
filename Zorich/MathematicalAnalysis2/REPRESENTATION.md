@@ -1497,3 +1497,12 @@ proof also applies to the empty product. For positive arity that
 term is zero. Passing to the supremum in (10.25) yields a
 non-strict inequality, which suffices to prove the printed
 conclusion without changing the statement.
+
+PDF 74:3–6 refers back to Example 1 and its norm in Example 1′.
+Forming the one-tuple and projecting onto its only coordinate
+are continuous, so Proposition 1 identifies finite linear norm
+with continuity. The topology on the finite sequences in this
+example is induced by the ℓᵖ norm of Example 1′. With this norm
+the operator has infinite norm, hence is discontinuous. On a
+finite-dimensional domain the finite norm result on PDF 70:19–21
+and the same criterion give continuity for every linear map.
