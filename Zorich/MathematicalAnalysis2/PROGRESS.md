@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2.1 and §10.2.2 through (10.28)
-(printed pp. 1–52, PDF 18:1–69:53). The next passage begins at PDF 69:54.
+The source pass covers Chapter 9, §10.1, §10.2.1 and §10.2.2 through (10.29)
+(printed pp. 1–52, PDF 18:1–69:59). The next passage begins on PDF 70.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -34,8 +34,8 @@ Unreviewed material is outside the current counts.
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
 | §10.2.1 Definitions and examples | 66–68 | 22 | 1 | 0 | 23 |
-| §10.2.2 The norm of a transformation through (10.28) | 68–69 | 6 | 0 | 0 | 6 |
-| Cumulative | 18–69 | 622 | 14 | 27 | 663 |
+| §10.2.2 The norm of a transformation through (10.29) | 68–69 | 9 | 0 | 1 | 10 |
+| Cumulative | 18–69 | 625 | 14 | 28 | 667 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -429,6 +429,13 @@ tuples.
 [TransformationBound](Chapter10/TransformationBound.lean)
 specializes the preceding estimate to a linear transformation
 in (10.28) (`formula_10_28`).
+
+[LeastTransformationBound](Chapter10/LeastTransformationBound.lean)
+keeps the inequality (10.29) (`formula_10_29`) for all real constants.
+The printed greatest lower bound claim (`p069_l54`) remains open.
+A zero input space admits every real constant (`p069_l54_obstruction`).
+The corrected criterion (`p069_l54_corrected`) is proved along with
+the unrestricted result for nonnegative constants.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

@@ -1305,3 +1305,18 @@ remains in force. As in (10.26), take the map on one-tuples
 corresponding to the original linear transformation. Evaluating
 (10.27) on the tuple with entry x gives the printed non-strict
 inequality because the product of the input norms is just ‖x‖.
+
+On PDF 69:54–59 the estimate (10.29) is non-strict and the
+text ranges over all real M. Keep this condition unchanged.
+By (10.27) a finite norm is admissible. Every admissible M
+bounds the ratios in (10.24), so the norm is the least admissible
+nonnegative constant. If any tuple has every vector nonzero, its
+positive product of norms forces M ≥ 0, yielding the printed claim.
+
+Without such a tuple the product is always zero and multilinearity
+forces every output to vanish. A single zero-dimensional real
+input space with the zero map is a concrete example. Its norm is
+zero under the empty supremum convention in Definition 3. Every
+real number works in (10.29), and subtracting one from any proposed
+lower bound contradicts that bound. Thus the printed statement
+needs a qualification even though the inequality itself does not.
