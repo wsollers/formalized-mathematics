@@ -114,12 +114,15 @@ theorem p306_l46 (S : Submodule 𝕜 E) [FiniteDimensional 𝕜 S] (v : E) :
     rw [mem_closedBall, dist_zero_right] at inside
     change ¬ ‖w.val‖ ≤ 2*‖v‖ at inside
     linarith [norm_sub_norm_le w.val v, norm_sub_rev v w.val]
-  refine ⟨s, le_antisymm ((le_infDist ⟨0, S.zero_mem⟩).mpr ?_)
-    (by simpa [dist_eq_norm] using infDist_le_dist_of_mem (x := v)
-      (show s.val ∈ (S : Set E) from s.property)), le_antisymm ?_
-    ((le_infDist ⟨0, S.zero_mem⟩).mpr ?_)⟩
-  · intro y inside; rw [dist_eq_norm]; exact best ⟨y, inside⟩
+  refine ⟨s, le_antisymm ?_ ?_, le_antisymm ?_ ?_⟩
+  · apply (le_infDist ⟨0, S.zero_mem⟩).mpr
+    intro y inside
+    rw [dist_eq_norm]
+    exact best ⟨y, inside⟩
+  · have upperBound := infDist_le_dist_of_mem (x := v) (show s.val ∈ (S : Set E) from s.property)
+    simpa only [dist_eq_norm] using upperBound
   · simpa using infDist_le_dist_of_mem (x := v - s.val) (show (0 : E) ∈ (S : Set E) from S.zero_mem)
+  apply (le_infDist ⟨0, S.zero_mem⟩).mpr
   intro y inside
   rw [dist_eq_norm, sub_sub]
   exact best ⟨_, S.add_mem s.property inside⟩
@@ -159,9 +162,11 @@ abbrev ThirdCoordinateUnitVectorHasGapOneFromTheHorizontalPlane := p237_l04
 
 theorem p237_l11 (S : Submodule ℝ (EuclideanSpace ℝ (Fin 3))) (plane : Module.finrank ℝ S = 2) :
     ∃ x, ‖x‖ = 1 ∧ infDist x (S : Set (EuclideanSpace ℝ (Fin 3))) = 1 := by
-  apply exercise_12_18
+  refine exercise_12_18 S ?_
   intro full
-  simp [full] at plane
+  subst S
+  rw [finrank_top, finrank_euclideanSpace_fin] at plane
+  exact (by decide : (3 : ℕ) ≠ 2) plane
 abbrev EveryPlaneThroughTheOriginInThreeSpaceHasAUnitNormalAtGapOne := @p237_l11
 
 end OSearcoid.MetricSpaces.Chapter12
