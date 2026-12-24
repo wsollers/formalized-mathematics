@@ -1498,3 +1498,19 @@ sequences, and real majorants. If a nonnegative majorant has finite
 integral, its infinite locus is null. There the maximum of the real
 representative and the function being bounded supplies a genuine
 everywhere majorant with unchanged integral.
+
+## Section 8.5. The covering estimate
+
+A rectangle can extend beyond the fixed square. The restricted
+iterated integral in the proof of (8.2) equals the product of the
+two clipped lengths. For the one-box cover of the closed square
+of radius one by the open square of radius two, the corresponding
+values are four and sixteen. Even an allowed cover need not give
+the two printed equalities. The inequalities suffice, and integrating
+over the full line twice recovers the full areas exactly.
+
+The proof applies Corollary 8.2.11 to each section and then to the
+outer integral. Each covered point contributes at least one to
+the summed indicator. This majorant yields (8.2) by using a cover
+within an arbitrary positive error allowance. Both coordinate
+orders are included.

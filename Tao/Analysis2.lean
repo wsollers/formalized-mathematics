@@ -358,3 +358,8 @@ import Tao.Analysis2.Chapter08.UpperEstimate
 import Tao.Analysis2.Chapter08.IndicatorEnvelopes
 import Tao.Analysis2.Chapter08.CountableSeries
 import Tao.Analysis2.Chapter08.SquareSections
+import Tao.Analysis2.Chapter08.RectangleSlices
+import Tao.Analysis2.Chapter08.ClippedRectangles
+import Tao.Analysis2.Chapter08.CoverSeries
+import Tao.Analysis2.Chapter08.OverhangingRectangle
+import Tao.Analysis2.Chapter08.SectionBound

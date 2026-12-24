@@ -75,13 +75,14 @@
 | 8 | §8.3 Theorem 8.3.4 through Lemma 8.3.6 on PDFs 193–196 | 20 | 0 | 0 |
 | 8 | §8.4 and the previews on PDFs 158–159 and 197–198 | 13 | 0 | 0 |
 | 8 | §8.5 zero extension and complementary envelopes on PDFs 198–201 | 8 | 0 | 0 |
-| **Total** | **1712 records** | **1693** | **0** | **19** |
+| 8 | §8.5 inequality (8.2) and the covering argument on PDFs 200 and 202–203 | 13 | 0 | 2 |
+| **Total** | **1727 records** | **1706** | **0** | **21** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
 The [issue ledger](coverage/issues.json) describes source defects and exclusions in the
 reviewed material. All 44 exercises of Chapter 1 are included. Chapter 2
-includes all 51 exercises, including the optional section. Sixteen literal
+includes all 51 exercises, including the optional section. Eighteen literal
 readings remain open. The two global claims in Corollary 2.2.3(a)
 have checked counterexamples and pointwise corrections. In §2.5 the
 empty and singleton spaces show where nonemptiness and nontriviality
@@ -188,4 +189,7 @@ exercises, dominated convergence for extended real functions and the
 upper and lower Lebesgue integral criterion. Section 8.4 verifies
 agreement on bounded intervals and the rational indicator example.
 The complement argument and zero extension in §8.5 are checked.
-The covering estimate and subsequent reductions remain.
+Equation (8.2) is proved by the covering argument. The full-area
+equalities on PDF 202 overcount overhanging boxes. Both the single
+box and the countable series have checked counterexamples and
+corrected formulas. The section and function reductions remain.
