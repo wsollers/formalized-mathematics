@@ -29,34 +29,38 @@ abbrev ExtensionUnchangedIffOpen := @p111_l23
 
 theorem p111_l31 (member : x ∈ S) :
     @nhds X (SimpleExtension original S) x = 𝓝 x ⊓ 𝓟 S := by
-  simp [SimpleExtension,example_6_2_2,nhds_inf,nhds_generateFrom,member]
+  rw [SimpleExtension,example_6_2_2,nhds_inf,nhds_generateFrom]
+  simp only [mem_setOf_eq, @and_comm (x ∈ _), iInf_and]
+  simp [member]
 abbrev InsideExtensionNeighborhood := @p111_l31
 
 theorem p111_l37 (outside : x ∉ S) :
     @nhds X (SimpleExtension original S) x = 𝓝 x := by
-  simp [SimpleExtension,example_6_2_2,nhds_inf,nhds_generateFrom,outside]
+  rw [SimpleExtension,example_6_2_2,nhds_inf,nhds_generateFrom]
+  simp only [mem_setOf_eq, @and_comm (x ∈ _), iInf_and]
+  simp [outside]
 abbrev OutsideExtensionNeighborhood := @p111_l37
+
+private theorem insideOriginalInterior (opened : IsOpen[SimpleExtension original S] U) :
+    U ⊆ interior (U ∪ Sᶜ) := by
+  intro point member
+  have near := @IsOpen.mem_nhds X (SimpleExtension original S) _ _ opened member
+  apply mem_interior_iff_mem_nhds.mpr
+  by_cases included : point ∈ S
+  · rw [p111_l31 included,mem_inf_principal',union_comm] at near
+    exact near
+  · rw [p111_l37 included] at near
+    exact mem_of_superset near subset_union_left
 
 theorem denseOpenClosure (dense : Dense S) (opened : IsOpen[SimpleExtension original S] U) :
     @closure X (SimpleExtension original S) U = closure (interior (U ∪ Sᶜ)) := by
-  let V := interior (U ∪ Sᶜ)
-  have inside : U ⊆ V := by
-    intro point member
-    have near := opened.mem_nhds member
-    apply mem_interior_iff_mem_nhds.mpr
-    by_cases included : point ∈ S
-    · rw [p111_l31 included,mem_inf_principal] at near
-      exact mem_of_superset near fun y implication => or_iff_not_imp_right.mpr
-        fun notOutside => implication (not_not.mp notOutside)
-    · rw [p111_l37 included] at near
-      exact mem_of_superset near subset_union_left
-  refine Subset.antisymm (closure_minimal inside ?_) ?_
-  · exact isClosed_closure.preimage (show Continuous[SimpleExtension original S,original] id from
-      continuous_id_of_le inf_le_left)
+  have finer : SimpleExtension original S ≤ original := inf_le_left
+  refine Subset.antisymm ((closure.mono finer).trans
+    (closure_mono (insideOriginalInterior opened))) ?_
   intro point limit
-  apply mem_closure_iff_nhds.mpr
+  apply (@mem_closure_iff_nhds X (SimpleExtension original S) point U).mpr
   intro N near
-  have restricted : ∀ᶠ y in 𝓝 point, y ∈ S → y ∈ N := by
+  have restricted : {y | y ∈ S → y ∈ N} ∈ 𝓝 point := by
     by_cases member : point ∈ S
     · rw [p111_l31 member, mem_inf_principal] at near
       exact near
@@ -76,19 +80,13 @@ theorem p111_l26 (dense : Dense S) (newOpen : ¬ IsOpen S) :
   intro point member
   obtain ⟨F,near,closed,inside⟩ :=
     @exists_mem_nhds_isClosed_subset X (SimpleExtension original S) regular point S
-      ((extraOpen original S).mem_nhds member)
-  obtain ⟨W,subset,opened,atPoint⟩ := mem_nhds_iff.mp near
-  have contained := closure_minimal subset closed
+      (@IsOpen.mem_nhds X (SimpleExtension original S) _ _ (extraOpen original S) member)
+  obtain ⟨W,subset,opened,atPoint⟩ :=
+    (@mem_nhds_iff X (SimpleExtension original S) _ _).mp near
+  have contained := @closure_minimal X (SimpleExtension original S) W F subset closed
   rw [denseOpenClosure dense opened] at contained
-  rw [p111_l31 member,mem_inf_principal] at near
-  refine mem_of_superset (show interior (W ∪ Sᶜ) ∈ 𝓝 point from ?_)
+  exact mem_of_superset (isOpen_interior.mem_nhds (insideOriginalInterior opened atPoint))
     (subset_closure.trans (contained.trans inside))
-  apply isOpen_interior.mem_nhds
-  apply mem_interior_iff_mem_nhds.mpr
-  have nearW := opened.mem_nhds atPoint
-  rw [p111_l31 member,mem_inf_principal] at nearW
-  exact mem_of_superset nearW fun y implication => or_iff_not_imp_right.mpr
-    fun notOutside => implication (not_not.mp notOutside)
 abbrev DenseNewOpenDestroysRegularity := @p111_l26
 
 abbrev rationalExtension := SimpleExtension (inferInstance : TopologicalSpace ℝ)
@@ -114,10 +112,14 @@ def splitAlong (t : TopologicalSpace X) (S : Set X) :=
 theorem splitProperties (t : TopologicalSpace X) (S : Set X) :
     splitAlong t S ≤ t ∧ @IsClopen X (splitAlong t S) S ∧
     induced (Subtype.val : S → X) (splitAlong t S) = induced Subtype.val t := by
-  refine ⟨inf_le_left.trans inf_le_left,⟨isOpen_compl_iff.mp (extraOpen _ _),
+  refine ⟨inf_le_left.trans inf_le_left,⟨(@isOpen_compl_iff X S (splitAlong t S)).mp
+    (extraOpen (SimpleExtension t S) Sᶜ),
     (inf_le_left : splitAlong t S ≤ SimpleExtension t S) _ (extraOpen _ _)⟩,?_⟩
+  have trivialGenerator (A : Set S) (opened : IsOpen[⊤] A) : generateFrom {A} = ⊤ :=
+    top_unique (le_generateFrom fun _ member => (mem_singleton_iff.mp member).symm ▸ opened)
   simp [splitAlong,SimpleExtension,example_6_2_2,induced_inf,induced_generateFrom_eq,
-    show (Subtype.val : S → X) ⁻¹' S = univ from by ext; simp]
+    show (Subtype.val : S → X) ⁻¹' S = univ from by ext; simp,
+    trivialGenerator univ (@isOpen_univ S ⊤),trivialGenerator ∅ (@isOpen_empty S ⊤)]
 
 def LosesOnRefinement (P : SpaceProperty.{u}) :=
   ∃ (Y : Type u) (t finer : TopologicalSpace Y), finer < t ∧ @P Y t ∧ ¬ @P Y finer
@@ -129,44 +131,48 @@ theorem loseOnSplit {P : SpaceProperty.{u}} (fails : ¬ Hereditary P)
   push Not at fails
   obtain ⟨Y,t,initial,A,bad⟩ := fails
   obtain ⟨refines,clopen,unchanged⟩ := splitProperties t A
-  have failsSplit : ¬ @P Y (splitAlong t A) := fun good => bad
-    (show @P A (induced Subtype.val t) from unchanged ▸ @restriction Y _ good A clopen)
+  have failsSplit : ¬ @P Y (splitAlong t A) := by
+    intro good
+    have restricted : @P A (induced Subtype.val (splitAlong t A)) :=
+      @restriction Y (splitAlong t A) good A clopen
+    rw [unchanged] at restricted
+    exact bad restricted
   exact ⟨Y,t,_,lt_of_le_of_ne refines (fun same => failsSplit (same.symm ▸ initial)),
     initial,failsSplit⟩
 
 theorem example_6_2_3 (P : SpaceProperty.{u}) (fails : ¬ Hereditary P)
-    (partial : ClosedHereditary P ∨ OpenHereditary P) : LosesOnRefinement P :=
-  loseOnSplit fails fun Y t good A clopen => partial.elim
+    (hereditaryOnOneSide : ClosedHereditary P ∨ OpenHereditary P) : LosesOnRefinement P :=
+  loseOnSplit fails fun Y t good A clopen => hereditaryOnOneSide.elim
     (fun closed => closed Y good A clopen.1) (fun opened => opened Y good A clopen.2)
 abbrev NonhereditaryRefinementFailure := example_6_2_3
 
 theorem problem_6_2_7 (P : SpaceProperty.{u}) (fails : ¬ Hereditary P)
-    (partial : ∀ (Y : Type u) [TopologicalSpace Y], P Y →
+    (preservedOnOpenClosures : ∀ (Y : Type u) [TopologicalSpace Y], P Y →
       ∀ A : Set Y, IsOpen A → P (closure A)) : LosesOnRefinement P := by
   apply loseOnSplit fails
   intro Y t good A clopen
-  simpa only [clopen.1.closure_eq] using partial Y good A clopen.2
+  simpa only [clopen.1.closure_eq] using preservedOnOpenClosures Y good A clopen.2
 abbrev OpenClosureRefinementFailure := problem_6_2_7
 
 theorem problem_6_2_111 (thin : IsNowhereDense S) (notClosed : ¬ IsClosed S) :
     ¬ @ExtremallyDisconnected X (SimpleExtension original S) := by
   intro disconnected
   have equal : @closure X (SimpleExtension original S) S = closure S := by
-    refine Subset.antisymm (closure_minimal subset_closure
-      (isClosed_closure.preimage (show Continuous[SimpleExtension original S,original] id from
-        continuous_id_of_le inf_le_left))) ?_
+    refine Subset.antisymm (closure.mono (show SimpleExtension original S ≤ original from
+      inf_le_left)) ?_
     intro point limit
     by_cases member : point ∈ S
-    · exact subset_closure member
-    rw [mem_closure_iff_frequently,p111_l37 member]
+    · exact (@subset_closure X (SimpleExtension original S) S) member
+    rw [@mem_closure_iff_frequently X (SimpleExtension original S) point S,p111_l37 member]
     exact mem_closure_iff_frequently.mp limit
-  have opened := disconnected.open_closure _ (extraOpen original S)
+  have opened := @ExtremallyDisconnected.open_closure X (SimpleExtension original S)
+    disconnected S (extraOpen original S)
   rw [equal] at opened
   apply notClosed
   apply isClosed_of_closure_subset
   intro point limit
   by_contra outside
-  have near := opened.mem_nhds limit
+  have near := @IsOpen.mem_nhds X (SimpleExtension original S) _ _ opened limit
   rw [p111_l37 outside] at near
   exact (show point ∉ interior (closure S) by rw [show interior (closure S) = ∅ from thin]; simp)
     (mem_interior_iff_mem_nhds.mpr near)
@@ -174,7 +180,7 @@ abbrev ThinNewOpenObstructsExtremeDisconnection := @problem_6_2_111
 
 theorem problem_6_2_112 [ExtremallyDisconnected X] (dense : Dense S) :
     @ExtremallyDisconnected X (SimpleExtension original S) := by
-  constructor
+  refine @ExtremallyDisconnected.mk X (SimpleExtension original S) ?_
   intro W opened
   rw [denseOpenClosure dense opened]
   exact (inf_le_left : SimpleExtension original S ≤ original) _
