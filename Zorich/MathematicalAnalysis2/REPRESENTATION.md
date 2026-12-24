@@ -1175,3 +1175,9 @@ the coordinate with index i has weight i + 1, cast into the same
 scalar field. A tail that is zero from index N remains zero from
 that index. Distributivity and commutation of the two scalars
 give additivity and homogeneity entry by entry.
+
+PDF 66:44–46 uses real continuous functions on the closed
+interval. The point x₀ belongs to the interval and may be either
+endpoint. It stays fixed in both linearity checks. The resulting
+function of f determines a unique real linear functional by the
+representation of Definition 1.
