@@ -53,13 +53,14 @@
 | 6 | §6.3 Directional and partial derivatives on PDF 135–141 and the example on PDF 132 | 53 | 0 | 0 |
 | 6 | §6.4 Chain rule on PDF 142–144 | 17 | 0 | 0 |
 | 6 | §6.5 Clairaut’s theorem and Exercise 6.5.1 on PDF 144–146 | 22 | 0 | 0 |
-| **Total** | **1220 records** | **1209** | **0** | **11** |
+| 6 | §6.6 contraction mapping and Exercises 6.6.1–8 on PDF 146–149 | 33 | 0 | 1 |
+| **Total** | **1254 records** | **1242** | **0** | **12** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
 The [issue ledger](coverage/issues.json) describes source defects and exclusions in the
 reviewed material. All 44 exercises of Chapter 1 are included. Chapter 2
-includes all 51 exercises, including the optional section. Eleven literal
+includes all 51 exercises, including the optional section. Twelve literal
 readings remain open. The two global claims in Corollary 2.2.3(a)
 have checked counterexamples and pointwise corrections. In §2.5 the
 empty and singleton spaces show where nonemptiness and nontriviality
@@ -117,5 +118,9 @@ from three to four variables on PDF 132 is handled with the partial
 derivative method of §6.3. All four exercises in §6.3 are proved,
 including the optional open connected domain. All five exercises
 of §6.4 are proved. Section 6.5 includes Clairaut’s theorem and
-the unequal mixed partials of Exercise 6.5.1. Section 6.6 is next.
+the unequal mixed partials of Exercise 6.5.1. Section 6.6 includes
+all eight exercises and the fixed or antipodal point theorem of
+Remark 6.6.5. The inference of existence in Exercise 6.6.8 needs
+nonemptiness. The stability bound needs only the fixed points.
+Section 6.7 is next.
 Only the page map has been recorded for Chapters 7–8.

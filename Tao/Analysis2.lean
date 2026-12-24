@@ -208,3 +208,11 @@ import Tao.Analysis2.Chapter06.MixedEstimate
 import Tao.Analysis2.Chapter06.Clairaut
 import Tao.Analysis2.Chapter06.MixedPartialCounterexample
 import Tao.Analysis2.Chapter06.MixedPartialAxes
+import Tao.Analysis2.Chapter06.Contraction
+import Tao.Analysis2.Chapter06.FixedPointStability
+import Tao.Analysis2.Chapter06.ContractionExamples
+import Tao.Analysis2.Chapter06.ContractionSlopes
+import Tao.Analysis2.Chapter06.Perturbation
+import Tao.Analysis2.Chapter06.Equator
+import Tao.Analysis2.Chapter06.HemisphereCharts
+import Tao.Analysis2.Chapter06.HairyBall

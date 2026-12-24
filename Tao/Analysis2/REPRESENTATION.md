@@ -1065,3 +1065,30 @@ For Exercise 6.5.1 the totalized quotient has its prescribed value
 zero at the origin. Axis restrictions give both first derivatives
 there, the bounds by |y| and 3|x| give continuity, and the mixed
 values one and zero rule out continuous second partials.
+
+## §6.6 Contraction mapping
+
+Use the arbitrary metric of Chapter 1 and retain both meanings of
+contraction. Strictness requires a single constant in (0,1). The
+orbit estimate compares successive distances with the geometric
+sequence. The difference of scaled partial sums bounds every
+finite tail, so Analysis I, Lemma 7.3.3 gives the Cauchy criterion.
+Continuity identifies the limit of the shifted sequence.
+
+The stability comparison in Exercise 6.6.8 is proved directly for
+given fixed points. The inference that these exist needs the
+nonemptiness hypothesis from Theorem 6.6.4, as shown by the empty
+complete space. For Lemma 6.6.6 the closed invariant ball has
+radius twice the norm of the target. In Exercise 6.6.1 the bound
+uses Analysis I, Exercise 10.2.6, proved by applying the cited
+mean value theorem to subsegments. Exercise 6.6.2 uses the relative
+derivative, so endpoints are included and isolated points have
+no derivative.
+
+The proof of Remark 6.6.5 is supplied here. A map with neither
+kind of point gives a nonvanishing tangent field by orthogonal
+projection. Stereographic charts yield two continuous complex
+coordinate functions whose ratio, after conjugation and a sign
+change, would extend the square map of the equator to a nonzero
+map on the plane. A continuous logarithm and the intermediate
+value theorem exclude this extension.
