@@ -119,7 +119,6 @@
     {"id":"exercise_6_7_9","pdf":[196,196],"lines":[41,44],"issue":"The converse is false even for two coordinate lines. The forward chain construction is still missing."},
     {"id":"exercise_6_7_10","pdf":[196,196],"lines":[45,48],"issue":"One needs propagation across each disc and the forward chain implication; the false converse is not required."},
     {"id":"p197_l09","pdf":[197,197],"lines":[9,12],"issue":"Missing both an obstruction to injective uniformization and a precise resolution theorem; a resolution is not in general one open coordinate patch."},
-    {"id":"theorem_6_8_5","pdf":[201,201],"lines":[3,35],"issue":"Regularity at the marked point cannot be assumed for a general germ. Need extension across all its singular branches and the uniform real-analytic defining patch."},
     {"id":"theorem_B_1","pdf":[205,205],"lines":[15,24],"issue":"The winding formula requires a trace inside the holomorphy set. A boundary cycle and an interior exhaustion passing to continuous boundary values are still needed for arbitrary bounded open sets, including holes."},
     {"id":"p205_l50","pdf":[205,205],"lines":[50,52],"issue":"Defining the bounded and unbounded components does not show there are exactly two components of a Jordan complement."},
     {"id":"p205_l53_interior","pdf":[205,205],"lines":[52,54],"issue":"Integrality and constancy do not determine the magnitude on the bounded side. A local crossing argument for a regular Jordan path is missing."},

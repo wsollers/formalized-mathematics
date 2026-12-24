@@ -1,5 +1,5 @@
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.PuiseuxTheorem
-import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Segre
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.SegreExtension
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter01.Proper
 import Mathlib.Analysis.Complex.AbsMax
 
@@ -114,30 +114,8 @@ lemma extension {r : Space n × Space n → ℂ} (u : Chapter00.Domain U)
 lemma patch {ρ : Space n → ℝ} (h : p198_l20 U (U ∩ M) ρ) (m : p ∈ U) :
     ∃ W ∈ 𝓝 p, IsOpen W ∧ ∀ q ∈ W, Disc M q →
       ∃ Y, Subvariety W Y ∧ Y ⊆ M ∧ q ∈ limitPoints Y := by
-  obtain ⟨u,a,eq,_⟩ := h
-  obtain ⟨V,r,v,c,d,e,_⟩ := proposition_3_1_5 (f := Complex.ofRealCLM ∘ ρ) u
-    fun x t => (Complex.ofRealCLM.analyticAt _).comp (a x t)
-  have C : Continuous (fun z : Space n × Space n => (z.1,bar z.2)) :=
-    continuous_fst.prodMk ((conjugation _).continuous.comp continuous_snd)
-  obtain ⟨s,pos,t⟩ := Metric.mem_nhds_iff.mp
-    (((u.1.prod u.1).eventually_mem ⟨m,m⟩).and
-      ((C.tendsto (p,p)).eventually (v.1.eventually_mem (c m))))
-  let W := ball p s
-  have b {x y} (i : x ∈ W) (j : y ∈ W) := t (show (x,y) ∈ ball (p,p) s by
-    rw [mem_ball,Prod.dist_eq]; exact max_lt i j)
-  have sub : W ⊆ U := fun _ i => (b i i).1.1
-  have diff : DifferentiableOn ℂ r (W ×ˢ p198_l25 W) := by
-    apply d.differentiableOn.mono
-    rintro ⟨x,y⟩ ⟨i,j⟩
-    have k : (x,bar (bar y)) ∈ V := (b i j).2
-    rwa [show bar (bar y) = y by funext l; simp [bar]] at k
-  have val (x) (i : x ∈ W) : r (x,bar x) = ρ x := e (sub i)
-  refine ⟨W,ball_mem_nhds _ pos,isOpen_ball,fun _ i =>
-    extension ⟨isOpen_ball,isConnected_ball pos⟩ diff (fun x j => by simp [val x j]) ?_ i⟩
-  intro x j
-  rw [val x j,Complex.ofReal_eq_zero]
-  have k := Set.ext_iff.mp eq x
-  simpa [sub j] using k
+  obtain ⟨W,b,r,u,d,real,level⟩ := SegreExtension.polarization h m
+  exact ⟨W,b,u.1,fun _ i => extension u d real level i⟩
 
 lemma along (h : Disc Y p) : Disc (limitPoints Y) p := by
   obtain ⟨γ,c,path⟩ := h

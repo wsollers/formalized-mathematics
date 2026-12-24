@@ -829,6 +829,20 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   Projection along the x axis is finite on any contained
   germ through zero. Lifting plane branches converts the
   maximum modulus argument on discs into germ containment.
+- On p. 201 density of regular points by itself does not allow
+  replacing a singular center by a regular one. In the supplied
+  justification a test patch in an irreducible germ detects
+  containment in any subvariety of a prescribed ambient open
+  set. Induct on dimension of the ambient space. Project along
+  a direction of finite order, then lift a base test patch where
+  the geometric root count is maximal. A sheet over an open
+  subpatch satisfies all the equations. Containment on this
+  sheet forces the projected intersection to cover the lower
+  germ by analytic continuation. Local elimination over the
+  compact fiber proves analyticity of that projection. The
+  Weierstrass polynomial gives integrality, so equality of the
+  contracted ideals and primality force germ containment.
+  Apply the printed double Segre argument to each such patch.
 - On p. 201 compactness of M alone does not imply compactness
   of the subset S. Take a furthest point a on the closure of
   the disc locus and use the shifted Euclidean norm ‖z + a‖,

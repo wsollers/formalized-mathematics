@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 286 modules and the book aggregate is
+The build target for all 289 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 165 source records
+[issue register](coverage/issues.json) tracks the 164 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 154 | 5 | 22 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 175 | 3 | 45 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 255 | 15 | 22 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 256 | 15 | 21 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 129 | 13 | 22 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1768** | **103** | **165** |
+| **Total** | **371 of 371 exercise headings** | **1769** | **103** | **164** |
 
 ## Chapter00
 
@@ -1386,8 +1386,16 @@ successive finite projections and branch lifting. The maximum
 argument uses the closure of the disc locus. This proves the
 corollary independently of the general singular-germ extension.
 
-Open work includes the general singular-locus theorem, parametrization
-in higher codimension, and extension of singular germs.
+Theorem 6.8.5 (`theorem_6_8_5`) extends every contained
+germ in one polarization patch. For each irreducible component,
+a holomorphic parametrization of a smaller patch tests inclusion
+in analytic subsets of the prescribed neighborhood. Finite
+projection and prime contraction prove this even at a singular
+center. Polarize on each patch, take the double Segre set and
+unite the finitely many resulting extensions.
+
+Open work includes the general singular-locus theorem and local
+parametrization in higher codimension.
 
 ## AppendixA
 
