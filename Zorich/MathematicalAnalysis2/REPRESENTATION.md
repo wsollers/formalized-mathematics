@@ -1506,3 +1506,10 @@ example is induced by the ℓᵖ norm of Example 1′. With this norm
 the operator has infinite norm, hence is discontinuous. On a
 finite-dimensional domain the finite norm result on PDF 70:19–21
 and the same criterion give continuity for every linear map.
+
+PDF 74:7–13 selects the continuous transformations from the
+previously defined multilinear and linear maps. The two notations
+agree in one variable. Composing a continuous linear map with
+the projection gives the continuous map on one-tuples. Conversely
+the map sending a vector to its one-tuple is continuous, so this
+identification also preserves continuity in the reverse direction.
