@@ -39,30 +39,33 @@ theorem problem_6_4_6_b [∀ i, PseudoMetrizableSpace (A i)]
     let extend : (∀ j : J, A j.val) → ∀ i, A i :=
       fun x i => if h : ∃ U : Set (A i), IsOpen U ∧ U.Nonempty ∧ U ≠ univ
         then x ⟨i,h⟩ else base i
-    have retract : LeftInverse restrict extend := by intro x; ext j; simp [restrict,extend,j.property]
+    have retract : LeftInverse restrict extend := by
+      intro x
+      funext j
+      obtain ⟨i,active⟩ := j
+      simp [restrict,extend,active]
+    have restrictionContinuous : Continuous restrict := continuous_pi fun j => continuous_apply j.val
     have continuous : Continuous extend := by
       apply continuous_pi
       intro i
       unfold extend
       split <;> first | exact continuous_const | exact continuous_apply _
-    have inducing : IsInducing extend := by
-      refine ⟨le_antisymm (continuous_iff_le_induced.mp continuous) ?_⟩
-      have recover : Continuous[induced extend Pi.topologicalSpace,Pi.topologicalSpace]
-          (restrict ∘ extend) :=
-        (show Continuous restrict from continuous_pi fun j => continuous_apply j.val).comp
-          continuous_induced_dom
-      simpa only [retract.id,induced_id] using continuous_iff_le_induced.mp recover
-    haveI := inducing.firstCountableTopology
+    have embedding := retract.isEmbedding restrictionContinuous continuous
+    haveI := embedding.isInducing.firstCountableTopology
     haveI : Countable J := problem_6_4_6_a (A := fun j : J => A j.val)
       (fun j => j.property)
+    haveI : PseudoMetrizableSpace (∀ j : J, A j.val) :=
+      theorem_6_4_2_a (A := fun j : J => A j.val)
     apply IsInducing.pseudoMetrizableSpace (f := restrict)
-    refine ⟨le_antisymm (continuous_iff_le_induced.mp
-      (continuous_pi fun j => continuous_apply j.val)) ?_⟩
+    refine ⟨le_antisymm restrictionContinuous.le_induced ?_⟩
     apply le_iInf
     intro i
+    letI : TopologicalSpace (∀ i, A i) := induced restrict Pi.topologicalSpace
     apply continuous_iff_le_induced.mp
     by_cases active : ∃ U : Set (A i), IsOpen U ∧ U.Nonempty ∧ U ≠ univ
-    · exact (continuous_apply (⟨i,active⟩ : J)).comp continuous_induced_dom
+    · have coordinate : Continuous (fun x : ∀ j : J, A j.val => x ⟨i,active⟩) :=
+        continuous_apply _
+      exact coordinate.comp (show Continuous restrict from continuous_induced_dom)
     apply continuous_def.mpr
     intro U opened
     rcases U.eq_empty_or_nonempty with rfl | nonempty
@@ -75,10 +78,11 @@ abbrev FirstCountableProductPseudometrizable := @problem_6_4_6_b
 
 theorem p111_l16 : (∀ i : ℝ, @PseudoMetrizableSpace (ℝ → ℝ)
     (WeakBy (eval i : (ℝ → ℝ) → ℝ))) ∧ ¬ PseudoMetrizableSpace (ℝ → ℝ) := by
-  refine ⟨fun i => (IsInducing.induced (eval i : (ℝ → ℝ) → ℝ)).pseudoMetrizableSpace,
-    fun compatible => ?_⟩
+  refine ⟨fun i => ?_, fun compatible => ?_⟩
+  · letI := WeakBy (eval i : (ℝ → ℝ) → ℝ)
+    exact (IsInducing.induced (eval i : (ℝ → ℝ) → ℝ)).pseudoMetrizableSpace
   exact not_countable (problem_6_4_6_a (A := fun _ : ℝ => ℝ)
-    (fun _ => ⟨Ioi 0,isOpen_Ioi,⟨1,zero_lt_one⟩,fun full =>
+    (fun _ => ⟨Ioi 0,isOpen_Ioi,⟨1,mem_Ioi.mpr zero_lt_one⟩,fun full =>
       lt_irrefl (0:ℝ) (show (0:ℝ) ∈ Ioi 0 by rw [full]; trivial)⟩))
 abbrev UncountableSupNeedNotBePseudometrizable := p111_l16
 
@@ -119,7 +123,7 @@ theorem p121_l30_counterexample :
   · simpa [u] using ((tendsto_const_nhds (x := (1:ℝ))).sub
       tendsto_one_div_add_atTop_nhds_zero_nat).div_const 10
   have first : ⌊u n * 10⌋₊ = 0 := Nat.floor_eq_zero.mpr (below n)
-  norm_num [Real.digits,first]
+  norm_num [Real.digits,first] <;> decide
 abbrev DecimalBreakAtOneTenth := p121_l30_counterexample
 
 theorem p121_l30_corrected {u : ℕ → ℝ} {x : ℝ} (limit : Tendsto u atTop (𝓝 x))
@@ -134,6 +138,7 @@ theorem p121_l30_corrected {u : ℕ → ℝ} {x : ℝ} (limit : Tendsto u atTop 
 abbrev StableDecimalAwayFromBreaks := @p121_l30_corrected
 theorem problem_6_4_102 [∀ i, DiscreteTopology (A i)] :
     @DiscreteTopology (∀ i, A i) (BoxTopology A) := by
+  letI := BoxTopology A
   apply discreteTopology_iff_isOpen_singleton.mpr
   intro x
   exact isOpen_generateFrom_of_mem ⟨fun i => {x i},fun i => isOpen_discrete _,
@@ -156,8 +161,8 @@ theorem problem_6_4_201_b : Perfect cantorSet := by
   let code := cantorSetHomeomorphNatToBool ⟨x,member⟩
   let decode := (Subtype.val : cantorSet → ℝ) ∘ problem_6_4_103
   have decoded : decode code = x := by simp [code,decode,problem_6_4_103]
-  have pulled : decode ⁻¹' N ∈ 𝓝 code :=
-    (continuous_subtype_val.comp problem_6_4_103.continuous).continuousAt (decoded.symm ▸ near)
+  have regular : Continuous decode := continuous_subtype_val.comp problem_6_4_103.continuous
+  have pulled : decode ⁻¹' N ∈ 𝓝 code := regular.continuousAt (x := code) (by rwa [decoded])
   obtain ⟨indices,finite,inside⟩ := p119_l36 pulled
   obtain ⟨i,absent⟩ := finite.exists_notMem
   let other := update code i (!(code i))
@@ -165,7 +170,7 @@ theorem problem_6_4_201_b : Perfect cantorSet := by
     have test := congrFun same i
     simp [other] at test
   have inN : decode other ∈ N := inside other fun j hj =>
-    update_of_ne (fun equal => absent (equal ▸ hj)) _ _
+    update_of_ne (show j ≠ i by rintro rfl; exact absent hj) _ _
   have different : decode other ≠ x := fun same =>
     diff (problem_6_4_103.injective (Subtype.ext (same.trans decoded.symm)))
   exact ⟨decode other,⟨inN,(problem_6_4_103 other).property⟩,different⟩
