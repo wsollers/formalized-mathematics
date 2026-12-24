@@ -1,5 +1,6 @@
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.NormalGraph
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.Convolution
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.Forms
 import Mathlib.Topology.Instances.Matrix
 
 noncomputable section
@@ -448,5 +449,122 @@ theorem claim_3_3_6 [ProperSpace X] {φ : Column n × X → Column n}
       (mem_closedBall_zero_iff.mp pv.2) (mem_closedBall_zero_iff.mp qv.2)
       (slope _ pv _ qv)
 abbrev UniformCylinderDecay := @claim_3_3_6
+
+section CylinderFaces
+
+-- On real tangent vectors the form dz is the complex determinant.
+-- Matrix.detRowAlternating takes its inputs in rows. Transposition
+-- puts the vectors in columns, as in the cylinder Jacobian.
+def complexVolume (n : ℕ) : (Space n) [⋀^Fin n]→L[ℝ] ℂ :=
+  let volumeForm : (Space n) [⋀^Fin n]→L[ℂ] ℂ :=
+    { Matrix.detRowAlternating with
+      cont := by
+        change Continuous (fun v : Fin n → Space n => (Matrix.of v).det)
+        apply Continuous.matrix_det
+        apply continuous_matrix
+        intro i j
+        simp only [Matrix.of_apply]
+        fun_prop }
+  volumeForm.restrictScalars ℝ
+
+lemma complexVolume_apply (v : Fin n → Space n) :
+    complexVolume n v = Matrix.det (Matrix.of fun i j => v j i) :=
+  (Matrix.det_transpose (Matrix.of v)).symm
+
+def segmentMap (n : ℕ) (y : X) : CylinderPoint n →L[ℝ] Column n × X :=
+  (ContinuousLinearMap.fst ℝ (Column n) ℝ).prod
+    ((ContinuousLinearMap.snd ℝ (Column n) ℝ).smulRight y)
+
+def weightedCylinder (φ : Column n × X → Column n) (f : Column n × X → ℂ)
+    (g : Column n → ℝ) (y : X) (j : ℕ) (w : Space n) : CylinderForm n :=
+  fun u =>
+    let p := along y u
+    (((Real.sqrt j : ℂ)^n / (π:ℂ)^((n:ℂ)/2)) *
+      exp (-(j:ℂ) * p118_l25 (w - cylinderChart φ p)) * g u.1 * f p) •
+      (complexVolume n).compContinuousLinearMap
+        ((fderiv ℝ (cylinderChart φ) p).comp (segmentMap n y))
+
+-- Restriction to a face takes only x-derivatives, even on the upper
+-- face. Absorb the determinant in the amplitude of the integral.
+def sliceAmplitude (φ : Column n × X → Column n) (f : Column n × X → ℂ)
+    (g : Column n → ℝ) (p : Column n × X) : ℂ :=
+  g p.1 * f p * Matrix.det (Matrix.of fun i (k : Fin n) =>
+    fderiv ℝ (cylinderChart φ) p (EuclideanSpace.single k 1,0) i)
+
+def sliceIntegral (φ : Column n × X → Column n) (f : Column n × X → ℂ)
+    (g : Column n → ℝ) (y : X) (j : ℕ) (w : Space n) :=
+  p122_l33 (fun x => cylinderChart φ (x,y)) (fun x => sliceAmplitude φ f g (x,y)) j w
+
+lemma cylinderFace (φ : Column n × X → Column n) (f : Column n × X → ℂ)
+    (g : Column n → ℝ) (y : X) (j : ℕ) (w : Space n) (t : ℝ) :
+    (∫ x, weightedCylinder φ f g y j w (x,t) horizontalFrame) =
+      sliceIntegral φ f g (t • y) j w := by
+  have axis (k : Fin n) :
+      segmentMap n y (horizontalFrame k) = (EuclideanSpace.single k 1,0) := by
+    change (EuclideanSpace.single k 1, (0 : ℝ) • y) = _
+    rw [zero_smul]
+  rw [sliceIntegral, p122_l33, ← integral_const_mul]
+  apply integral_congr_ae
+  filter_upwards with x
+  simp only [weightedCylinder, ContinuousAlternatingMap.smul_apply, smul_eq_mul,
+    ContinuousAlternatingMap.compContinuousLinearMap_apply, complexVolume_apply,
+    Function.comp_apply, ContinuousLinearMap.comp_apply, axis, along, sliceAmplitude, mul_assoc]
+
+theorem p122_l03 {R : ℝ} (φ : Column n × X → Column n) (f : Column n × X → ℂ)
+    {g : Column n → ℝ} (off : ∀ x, R ≤ ‖x‖ → g x = 0) (y : X) (j : ℕ) (w : Space n) :
+    (∀ u, R ≤ ‖u.1‖ → weightedCylinder φ f g y j w u = 0) ∧
+    (∫ x, weightedCylinder φ f g y j w (x,1) horizontalFrame) -
+      (∫ x, weightedCylinder φ f g y j w (x,0) horizontalFrame) =
+        sliceIntegral φ f g y j w - sliceIntegral φ f g 0 j w := by
+  constructor
+  · intro u hu
+    ext v
+    simp [weightedCylinder, off _ hu]
+  · rw [cylinderFace, cylinderFace, one_smul, zero_smul]
+
+abbrev CylinderBoundaryComparison := @p122_l03
+
+theorem weightedStokes {R : ℝ} (positive : 0 < R) {φ : Column n × X → Column n}
+    {f : Column n × X → ℂ} {g : Column n → ℝ} (off : ∀ x, R ≤ ‖x‖ → g x = 0)
+    {y : X} {j : ℕ} {w : Space n}
+    (sm : ∀ u ∈ closedBall 0 R ×ˢ Icc (0 : ℝ) 1,
+      ContDiffAt ℝ 1 (weightedCylinder φ f g y j w) u) :
+    (∫ u in ball (0 : Column n) R ×ˢ Ioo (0 : ℝ) 1,
+      extDeriv (weightedCylinder φ f g y j w) u (cylinderFrame n)) =
+      sliceIntegral φ f g y j w - sliceIntegral φ f g 0 j w := by
+  obtain ⟨wall, faces⟩ := p122_l03 φ f off y j w
+  exact (p121_l45 positive sm wall).trans faces
+
+-- At a point of the graph, translate by its real part. The sign of
+-- both displacements disappears when squaring the complex coordinates.
+lemma sliceIntegral_top (φ : Column n × X → Column n) (f : Column n × X → ℂ)
+    (g : Column n → ℝ) (j : ℕ) (p : Column n × X) :
+    sliceIntegral φ f g p.2 j (cylinderChart φ p) =
+      p124_l10 φ (sliceAmplitude φ f g) j p := by
+  have square (x : Column n) :
+      (j : ℂ) * p118_l25 (cylinderChart φ p - cylinderChart φ (p + (x,0))) =
+      p118_l25 (fun i => (((Real.sqrt j • x) i : ℝ) : ℂ) +
+        I * (((Real.sqrt j • (φ (p + (x,0)) - φ p)) i : ℝ) : ℂ)) := by
+    rw [p118_l25, p118_l25, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    have sq : (Real.sqrt j : ℂ)^2 = (j : ℂ) := by
+      rw [← ofReal_pow, Real.sq_sqrt (Nat.cast_nonneg j), ofReal_natCast]
+    simp only [cylinderChart, Pi.sub_apply, Prod.fst_add, PiLp.add_apply, PiLp.smul_apply,
+      PiLp.sub_apply, smul_eq_mul, ofReal_mul, ofReal_add, ofReal_sub]
+    rw [← sq]
+    ring
+  unfold sliceIntegral p122_l33 p124_l10
+  dsimp only
+  rw [← integral_add_left_eq_self _ p.1, Complex.real_smul, ofReal_pow, div_eq_mul_inv,
+    mul_assoc, mul_left_comm]
+  congr 2
+  apply integral_congr_ae
+  filter_upwards with x
+  have e : (p.1 + x, p.2) = p + (x,0) := by
+    apply Prod.ext <;> simp
+  rw [e, neg_mul, square]
+  rfl
+
+end CylinderFaces
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter03

@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 275 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 189 source records
+[issue register](coverage/issues.json) tracks the 188 source records
 that remain open.
 
 ## Source inventory
@@ -19,7 +19,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 338 | 18 | 21 |
-| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 151 | 5 | 25 |
+| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 152 | 5 | 24 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 246 | 15 | 31 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1744** | **103** | **189** |
+| **Total** | **371 of 371 exercise headings** | **1745** | **103** | **188** |
 
 ## Chapter00
 
@@ -807,6 +807,13 @@ Expanding the exterior derivative, integration by parts in each real
 coordinate gives zero for every spatial derivative. The fundamental
 theorem of calculus in the segment parameter leaves the top face
 minus the bottom face, with the time column first as in (3.1).
+
+The [weighted cylinder form](Chapter03/Cylinder.lean) in `p122_l03`
+vanishes on the wall. On each face the real coordinate vectors have
+zero transverse component, so the determinant uses only horizontal
+derivatives. The two whole-space integrals give (3.1) with the top
+face first. Translation by the real part of a graph point puts its
+top integral in the displacement coordinates of `p124_l10`.
 
 **Open:** The real-analytic graph normalization and explicit tangent
 frame are incomplete. Baouendi–Trèves still needs the weighted face
