@@ -646,6 +646,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   The discriminant theorem is applied to one local equation of
   the analytic set. Its zero set contains the patch and admits no
   other sheet nearby in the selected tube.
+- Exercise 6.8.5 (p. 200) uses the real-analytic definer oriented
+  toward the strongly pseudoconvex side and a polarization on the
+  local product domain. Equality of germs is eventual equality
+  of sets at the base point. Hermitian symmetry gives equal real
+  parts for the two pure slices. The Hessian calculation keeps
+  their two arguments separate until it takes the real part.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**

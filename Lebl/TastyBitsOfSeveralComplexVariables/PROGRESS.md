@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 253 modules and the book aggregate is
+The build target for all 254 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 228 source records
+[issue register](coverage/issues.json) tracks the 227 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 223 | 15 | 52 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 224 | 15 | 51 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1701** | **103** | **228** |
+| **Total** | **371 of 371 exercise headings** | **1702** | **103** | **227** |
 
 ## Chapter00
 
@@ -704,7 +704,7 @@ Source pages, drafts and records were reviewed as text and images only.
 
 The 290 records cover 66 exercise headings (9, 11, 4, 7, 9, 8, 11 and 7
 by section). The 87 exercise records include subparts, alternatives,
-counterexamples and intermediate claims: 69 drafts, 18 open. The distinct
+counterexamples and intermediate claims: 70 drafts, 17 open. The distinct
 exercise labels across Chapters 1–6 match the source: 66, 122, 42, 57, 18
 and 66. This is an inventory, not a count of solved exercises.
 
@@ -893,6 +893,15 @@ slice has no zeros on its circular face. Off the discriminant the
 tube containing the zero section has just that one sheet. This
 gives local agreement with the whole analytic set there, hence
 with its regular part.
+
+Exercise 6.8.5 (p. 200, `exercise_6_8_5`) has a supplied proof
+of isolation in the Segre fiber. Subtracting the two pure slices
+of the polarization leaves a critical function with Hessian twice
+the Levi form. On a chord to another intersection point, Rolle's
+theorem gives two zero directional derivatives and a zero second
+directional derivative, possibly at three different points.
+Compactness of the sphere and strict positivity on the complex
+tangent rule this out for all sufficiently short chords.
 
 Open work includes the general analytic Nullstellensatz,
 singular-locus analyticity and dimension bounds, component factors,
