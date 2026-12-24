@@ -103,17 +103,23 @@ theorem question_13_4_2_accumulation (same : LipschitzEquivalent other base.1.to
 abbrev ClosedPartsOfLipschitzProductsOfProperSpacesHaveTheAccumulationProperty :=
   @question_13_4_2_accumulation
 
-theorem question_13_4_2_compact {Y : Type*} [MetricSpace Y]
-    (same : LipschitzEquivalent other base.1.toSpace) [∀ i, ProperSpace (E i)] :
-    letI := other
-    ∀ S : Set (∀ i, E i), IsClosed S → IsBounded S → definition_7_11_2 S ∧
-      ∀ f : S → Y, Continuous f → UniformContinuous f := by
-  have conclusions := question_13_4_2_accumulation base same
-  letI := other
+-- Use the chosen metric throughout, rather than the default topology on a product.
+def closedBoundedMapProperty {X : Type*} (space : MetricSpace X) (Y : Type*) [MetricSpace Y] :=
+  letI := space
+  ∀ S : Set X, IsClosed S → IsBounded S → definition_7_11_2 S ∧
+    ∀ f : S → Y, Continuous f → UniformContinuous f
+
+private theorem closedBoundedMaps {X Y : Type*} [space : MetricSpace X] [MetricSpace Y]
+    (conclusions : productConclusions space) : closedBoundedMapProperty space Y := by
   intro S closed bounded
-  letI := theorem_7_11_1_i.mp (show definition_7_11_2 (∀ i, E i) from conclusions.1)
+  letI : ProperSpace X := theorem_7_11_1_i.mp conclusions.1
   letI := isCompact_iff_compactSpace.mp (isCompact_of_isClosed_isBounded closed bounded)
   exact ⟨(conclusions.2.2 S closed).1, fun _ => CompactSpace.uniformContinuous_of_continuous⟩
+
+theorem question_13_4_2_compact {Y : Type*} [MetricSpace Y]
+    (same : LipschitzEquivalent other base.1.toSpace) [∀ i, ProperSpace (E i)] :
+    closedBoundedMapProperty other Y :=
+  closedBoundedMaps (space := other) (question_13_4_2_accumulation base same)
 abbrev ContinuousMapsOnClosedBoundedLipschitzTuplesAreUniform := @question_13_4_2_compact
 
 theorem question_13_4_2_complete (same : UniformlyEquivalent other base.1.toSpace) :
@@ -135,10 +141,12 @@ theorem p254_l25 :
       ∃ x y : Unit → ℝ, e.dist x y ≠ dist (x ()) (y ()) := by
   let base := metricDist (Unit → ℝ)
   let doubled := scaleMetric base (show (0:ℝ) < 2 by norm_num)
-  refine ⟨doubled.toSpace, ⟨unitComparison (fun x y => ?_), ⟨2, by norm_num, fun _ _ => le_rfl⟩⟩,
+  refine ⟨doubled.toSpace, ⟨unitComparison (fun x y => ?_), ⟨2, by norm_num, fun x y => ?_⟩⟩,
     fun _ => 0, fun _ => 1, ?_⟩
   · change dist x y ≤ 2 * dist x y
     linarith [dist_nonneg (x := x) (y := y)]
+  · change 2 * dist x y ≤ 2 * dist x y
+    exact le_rfl
   change 2 * dist (fun _ : Unit => (0:ℝ)) (fun _ => 1) ≠ dist (0:ℝ) 1
   have lower := dist_le_pi_dist (fun _ : Unit => (0:ℝ)) (fun _ => 1) ()
   norm_num [Real.dist_eq] at lower ⊢
