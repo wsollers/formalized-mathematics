@@ -72,7 +72,6 @@
     {"id":"p148_l36","pdf":[148,148],"lines":[36,40],"issue":"No coherent ideal sheaf or singular subvariety extension theorem. Ambient data near a principal zero set are a special case only."},
     {"id":"exercise_4_5_5","pdf":[148,148],"lines":[41,44],"issue":"Need the general pullback from each affine chart before using the two-locus correction for all bidegrees."},
     {"id":"p149_l03_dimension","pdf":[149,149],"lines":[3,5],"issue":"This confuses dimension with codimension. The chart has k free complex coordinates."},
-    {"id":"corollary_4_5_4","pdf":[149,149],"lines":[6,12],"issue":"Missing arbitrary affine pullback and change of coordinates on the quotients."},
     {"id":"corollary_4_5_5","pdf":[149,149],"lines":[16,17],"issue":"General affine coordinate transport remains missing."},
     {"id":"exercise_4_5_7","pdf":[149,149],"lines":[18,21],"issue":"The induction on coordinate flags still needs general affine invariance of the starting cohomology groups."},
     {"id":"exercise_4_5_11","pdf":[150,150],"lines":[36,38],"issue":"Without k ≤ n the hypotheses can be empty. For the intended dimension range the general flag extension argument remains missing."},

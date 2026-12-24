@@ -214,4 +214,74 @@ theorem p148_l03 (o : IsOpen U) (c : ℂ) (van : Subsingleton (Dolbeault o 0 1))
   exact ⟨b ∅,(p139_l13 o g.1).mp g,by simpa [p147_l34,liftSet,a] using e ∅⟩
 abbrev CoordinateFunctionExtension := @p148_l03
 
+-- Extend the specified identification between two embedded copies of
+-- the flat to a linear automorphism of the ambient finite-dimensional space.
+lemma adaptedFrame {k m : ℕ} (A : AffineChart k m)
+    (embed : Space k →ₗ[ℂ] Space m) (inj : Injective embed) :
+    ∃ L : Space m ≃L[ℂ] Space m, ∀ z, L (embed z) = A.axes z := by
+  let e := LinearEquiv.ofInjective embed inj
+  let f := LinearEquiv.ofInjective A.axes.toLinearMap A.left.injective
+  obtain ⟨L,h⟩ := Submodule.exists_linearEquiv_restrict_eq (e.symm.trans f)
+  refine ⟨L.toContinuousLinearEquiv,fun z => ?_⟩
+  have eq := h (e z)
+  rw [LinearEquiv.trans_apply,LinearEquiv.symm_apply_apply] at eq
+  exact eq.symm
+
+def insertZero (n : ℕ) : Space n →ₗ[ℂ] Space (n+1) where
+  toFun := face 0
+  map_add' x y := by funext i; cases i using Fin.cases <;> simp [face]
+  map_smul' c x := by funext i; cases i using Fin.cases <;> simp [face]
+
+lemma insertZero_injective (n : ℕ) : Injective (insertZero n) :=
+  (show LeftInverse drop (insertZero n) from fun x => drop_cons 0 x).injective
+
+namespace Adapted
+variable {m : ℕ} {D : Set (Space m)}
+
+def forward (b : Space m) (L : Space m ≃L[ℂ] Space m) (z : Space m) := b + L z
+def backward (b : Space m) (L : Space m ≃L[ℂ] Space m) (z : Space m) := L.symm (z-b)
+
+lemma left (b : Space m) (L : Space m ≃L[ℂ] Space m) :
+    LeftInverse (backward b L) (forward b L) := fun z => by simp [backward,forward]
+lemma right (b : Space m) (L : Space m ≃L[ℂ] Space m) :
+    LeftInverse (forward b L) (backward b L) := fun z => by simp [backward,forward]
+
+lemma forward_diff (b : Space m) (L : Space m ≃L[ℂ] Space m) :
+    Differentiable ℂ (forward b L) := by unfold forward; fun_prop
+lemma backward_diff (b : Space m) (L : Space m ≃L[ℂ] Space m) :
+    Differentiable ℂ (backward b L) := by unfold backward; fun_prop
+lemma back_mem (b : Space m) (L : Space m ≃L[ℂ] Space m) :
+    MapsTo (backward b L) D (forward b L ⁻¹' D) := fun z hz => by
+  rw [mem_preimage,right b L z]
+  exact hz
+
+lemma opened (o : IsOpen D) (b : Space m) (L : Space m ≃L[ℂ] Space m) :
+    IsOpen (forward b L ⁻¹' D) := o.preimage (forward_diff b L).continuous
+
+lemma transfer (o : IsOpen D) (b : Space m) (L : Space m ≃L[ℂ] Space m)
+    (h : Subsingleton (Dolbeault o p q)) : Subsingleton (Dolbeault (opened o b L) p q) := by
+  let e := Pullback.equivalence (opened o b L) o (forward_diff b L).differentiableOn
+    (backward_diff b L).differentiableOn (mapsTo_preimage _ _) (back_mem b L)
+    (fun _ _ => left b L _) (fun _ _ => right b L _) p q
+  exact ⟨fun x y => e.symm.injective (h.elim _ _)⟩
+
+lemma vanishing_congr {X Y : Set (Space m)} {x : IsOpen X} {y : IsOpen Y}
+    (eq : X = Y) (v : Subsingleton (Dolbeault x p q)) : Subsingleton (Dolbeault y p q) := by
+  subst Y
+  exact v
+
+end Adapted
+
+theorem corollary_4_5_4 (o : IsOpen U) (A : AffineChart n (n+1))
+    (low : Subsingleton (Dolbeault o p (q+1))) (high : Subsingleton (Dolbeault o p (q+2))) :
+    Subsingleton (Dolbeault (p149_l03 A o) p (q+1)) := by
+  obtain ⟨L,axes⟩ := adaptedFrame A (insertZero n) (insertZero_injective n)
+  have flat : face 0 ⁻¹' (Adapted.forward A.origin L ⁻¹' U) = place A ⁻¹' U := by
+    ext z
+    change A.origin + L (insertZero n z) ∈ U ↔ A.origin + A.axes z ∈ U
+    rw [axes]
+  exact Adapted.vanishing_congr flat (corollary_4_5_4_coordinate (Adapted.opened o A.origin L) 0
+    (Adapted.transfer o A.origin L low) (Adapted.transfer o A.origin L high))
+abbrev AffineConsecutiveVanishingDescends := @corollary_4_5_4
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter04
