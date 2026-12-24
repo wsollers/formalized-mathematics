@@ -43,7 +43,8 @@ theorem example_5_3_1_c : ¬ @SecondCountableTopology ℝ RightHalfOpenTopology 
     intro x y equal
     exact le_antisymm (inside x (by rw [equal]; exact member y))
       (inside y (by rw [← equal]; exact member x))
-  exact not_countable (Countable.of_injective U injective)
+  letI : Countable (countableBasis ℝ) := (countable_countableBasis ℝ).to_subtype
+  exact not_countable injective.countable
 abbrev RightHalfOpenNoCountableBasis := example_5_3_1_c
 
 private theorem ordinaryReduction {ι : Type*} (V : ι → Set ℝ) :
@@ -54,11 +55,14 @@ private theorem ordinaryReduction {ι : Type*} (V : ι → Set ℝ) :
   exact ⟨J,small,cover.trans (iUnion₂_mono fun _ _ => interior_subset)⟩
 
 theorem problem_5_3_101 : @HereditarilyLindelofSpace ℝ RightHalfOpenTopology := by
-  refine ⟨fun S _ => isLindelof_of_countable_subcover ?_⟩
+  -- The cover is half-open, but the interiors used to reduce it are ordinary real interiors.
+  refine @HereditarilyLindelofSpace.mk ℝ RightHalfOpenTopology fun S _ =>
+    @isLindelof_of_countable_subcover ℝ RightHalfOpenTopology S ?_
   intro ι U opened covers
   obtain ⟨J,small,reduced⟩ := ordinaryReduction U
   let E := S \ ⋃ i, interior (U i)
   have select (x : E) : ∃ i : ι, ∃ b > x.val, Ico x.val b ⊆ U i := by
+    letI : TopologicalSpace ℝ := RightHalfOpenTopology
     obtain ⟨i,member⟩ := mem_iUnion.1 (covers x.property.1)
     exact ⟨i,(rightNeighborhood _ _).1 ((opened i).mem_nhds member)⟩
   choose index b above inside using select
@@ -68,10 +72,12 @@ theorem problem_5_3_101 : @HereditarilyLindelofSpace ℝ RightHalfOpenTopology :
     apply y.property.2
     apply mem_iUnion.2
     refine ⟨index x,mem_interior_iff_mem_nhds.2 ?_⟩
-    exact mem_of_superset (Ioo_mem_nhds less ((lower y).trans (same ▸ upper x)))
+    have below : (q y : ℝ) < b x := by rw [← same]; exact upper x
+    exact mem_of_superset (Ioo_mem_nhds less ((lower y).trans below))
       (fun _ member => inside x ⟨member.1.le,member.2⟩)
-  letI : Countable E := Countable.of_injective q fun x y same =>
+  have distinct : Function.Injective q := fun x y same =>
     Subtype.ext (le_antisymm (ordered y x same.symm) (ordered x y same))
+  letI : Countable E := distinct.countable
   refine ⟨J ∪ range index,small.union (countable_range _),?_⟩
   intro x member
   by_cases regular : x ∈ ⋃ i, interior (U i)
@@ -92,7 +98,7 @@ theorem example_5_3_2 : @T4Space ℝ RightHalfOpenTopology ∧ @LindelofSpace �
   letI : TopologicalSpace ℝ := RightHalfOpenTopology
   letI := problem_5_3_101
   letI := problem_4_3_103 p044_l11
-  exact ⟨⟨inferInstance,inferInstance⟩,inferInstance⟩
+  exact ⟨inferInstance,inferInstance⟩
 abbrev RightHalfOpenNormalLindelof := example_5_3_2
 
 theorem cofiniteDense {S : Set X} (large : S.Infinite) : @Dense X .cofinite S := by
@@ -102,6 +108,7 @@ theorem cofiniteDense {S : Set X} (large : S.Infinite) : @Dense X .cofinite S :=
     (fun finite => large (finite.subset subset_closure))
 
 theorem problem_5_3_3_a (X : Type*) [Uncountable X] : @SeparableSpace X .cofinite := by
+  letI : TopologicalSpace X := .cofinite
   let embedding := Infinite.natEmbedding X
   exact ⟨_,countable_range embedding,cofiniteDense (infinite_range_of_injective embedding.injective)⟩
 abbrev UncountableCofiniteSeparable := problem_5_3_3_a
@@ -162,10 +169,11 @@ theorem problem_5_3_4_a : @Dense (Option X) (AdjoinDensePoint X) {none} ∧
 abbrev AdjoinedSingletonDense := @problem_5_3_4_a
 theorem problem_5_3_4_b : @IsEmbedding X (Option X) _ (AdjoinDensePoint X) some := by
   letI : TopologicalSpace (Option X) := AdjoinDensePoint X
-  refine ⟨⟨TopologicalSpace.ext fun U => ?_⟩,Option.some.inj⟩
+  refine ⟨⟨TopologicalSpace.ext_iff.2 fun U => ?_⟩,Option.some.inj⟩
   constructor
   · intro opened
-    exact ⟨insert none (some '' U),⟨by simpa using opened,fun _ => .inl rfl⟩,by simp⟩
+    have recover : some ⁻¹' (insert none (some '' U)) = U := by ext x; simp [Set.mem_image]
+    exact ⟨insert none (some '' U),⟨by rw [recover]; exact opened,fun _ => .inl rfl⟩,recover⟩
   · rintro ⟨V,opened,rfl⟩; exact opened.1
 abbrev OriginalSpaceEmbedsAfterAdjunction := @problem_5_3_4_b
 theorem problem_5_3_4_c [Uncountable X] [DiscreteTopology X] :
@@ -201,9 +209,11 @@ abbrev PerfectlyNormal := p100_l22
 theorem problem_5_3_106 (M : Type*) [PseudoMetricSpace M] : PerfectlyNormal M :=
   ⟨inferInstance,fun _ closed => closed.isGδ⟩
 abbrev PerfectNormalityOfSemimetricSpaces := problem_5_3_106
-theorem problem_5_3_107 [RegularSpace X] [HereditarilyLindelofSpace X] : PerfectlyNormal X :=
-  ⟨inferInstance,fun F closed => by simpa using
-    problem_5_3_105 closed.isOpen_compl (HereditarilyLindelofSpace.isLindelof _)⟩
+theorem problem_5_3_107 [RegularSpace X] [HereditarilyLindelofSpace X] : PerfectlyNormal X := by
+  refine ⟨inferInstance,?_⟩
+  intro F closed
+  simpa only [compl_compl] using
+    problem_5_3_105 closed.isOpen_compl (HereditarilyLindelofSpace.isLindelof Fᶜ)
 abbrev PerfectNormalityOfHereditarilyLindelofRegularSpaces := @problem_5_3_107
 end
 
