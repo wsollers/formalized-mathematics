@@ -141,8 +141,9 @@ theorem exercise_12_8_reverse [CompleteSpace Y] {f : X → Y} (copy : Isometry f
     copy.antilipschitz.isBounded_preimage isBounded_ball
   have image := (property _ bounded).image copy.uniformContinuous
   rw [image_preimage_eq_inter_range] at image
+  have denseImage : Dense (range f) := dense
   exact (image.closure.subset ((closedBall_subset_ball (lt_add_one r)).trans
-    (dense.dense.open_subset_closure_inter isOpen_ball))).isCompact_of_isClosed isClosed_closedBall
+    (denseImage.open_subset_closure_inter isOpen_ball))).isCompact_of_isClosed isClosed_closedBall
 abbrev TotalBoundednessOnBoundedPartsMakesEveryCompletionProper := @exercise_12_8_reverse
 
 theorem p306_l15 [CompactSpace X] : TotallyBounded (univ : Set X) := isCompact_univ.totallyBounded
