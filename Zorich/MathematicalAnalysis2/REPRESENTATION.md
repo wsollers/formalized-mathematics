@@ -1018,3 +1018,27 @@ proof to the mixed-term bound from (10.16). The terminology
 on PDF 64:31–35 distinguishes Euclidean, unitary, Hilbert and
 pre-Hilbert spaces according to the dimension, scalar field
 and completeness specified in this edition.
+
+### §10.1.4 Problems and exercises
+
+In Problem 1(c) choose coordinates using a finite basis. The
+sum of coordinate differences in magnitude, weighted by the
+respective basis lengths, controls the variation of either norm.
+This proves continuity in coordinates before any identification
+of topologies. Minimize and maximize their ratio on the compact
+coordinate sphere. A nonzero vector can be scaled onto the
+sphere, and the all-zero space is treated separately.
+
+Problem 1(d) refers to ℓ from Example 2, where both the sum and
+the supremum may be infinite. The common domain for these two
+finite norms is ℓ¹, already infinite-dimensional by Example 7.
+On it the maximum exists, and blocks of ones give unbounded
+ratios of the sum norm to the maximum norm. The printed domain
+remains open with links to the obstruction and correction.
+
+Problems 2(a)–(c) and 3(a) return to the proofs in Examples 5,
+9 and 7. For 3(b), the subspace from Example 2 embeds into ℓᵖ
+for every finite p ≥ 1. The truncations of the geometric sequence
+of ratio one half converge there, with error bounded by the
+tail of the geometric series. A limit in the smaller space
+would have to be this same sequence by the triangle inequality.
