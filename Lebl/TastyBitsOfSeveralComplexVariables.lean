@@ -45,6 +45,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Domains
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Hartogs
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Annulus
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.ThinSets
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.ProjectiveQuotients
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Tangent
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.SmoothDivision
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Curvature

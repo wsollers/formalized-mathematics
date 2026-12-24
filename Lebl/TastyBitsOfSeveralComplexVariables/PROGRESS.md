@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 301 modules and the book aggregate is
+The build target for all 302 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 143 source records
 that remain open.
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 66 | 5 | 0 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 254 | 8 | 3 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 345 | 18 | 16 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 155 | 5 | 22 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 182 | 3 | 39 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1796** | **103** | **143** |
+| **Total** | **371 of 371 exercise headings** | **1797** | **103** | **143** |
 
 ## Chapter00
 
@@ -104,9 +104,9 @@ and versions for Hausdorff spaces and bounded domains, respectively.
 
 ## Chapter02
 
-The 379 records cover all 122 exercise headings, including 32 lettered
-parts under 13 headings. The 158 exercise records also distinguish separate
-claims, corrections and counterexamples. Of those records 145 have proof
+The 380 records cover all 122 exercise headings, including 32 lettered
+parts under 13 headings. The 159 exercise records also distinguish separate
+claims, corrections and counterexamples. Of those records 146 have proof
 drafts, four reuse other results and 9 are open.
 
 The drafts distinguish continuation on a common patch from extension on
@@ -175,8 +175,21 @@ to the assertion about the given factors. Multiply both coordinates
 by exp(z₁z₂) on punctured two-space. The quotient is still z₁/z₂,
 and there are no common zeros. On the lines (1,w) and (w,1) the
 respective factors are exp(w), which cannot be polynomial by the
-differential equation on p. 6. The general existence of polynomial
-representatives remains open.
+differential equation on p. 6.
+
+[Rationality in Exercise 2.1.12(b)](Chapter02/ProjectiveQuotients.lean)
+on p. 51 (`exercise_2_1_12_b_corrected`) has a supplied proof for
+every open set meeting every complex direction. Restrict to lines through
+a regular point. On a generic line the quotient is meromorphic, and a
+regular direction gives a finite limit at infinity. Clear the finitely
+many poles and apply Liouville to successive difference quotients. The
+resulting rational function gives a recurrence for the homogeneous terms
+of the Taylor expansion on p. 37. Baire's theorem lets one choose the
+direction away from the exceptional sets for all possible degrees.
+Elimination then gives polynomial coefficients in the direction. Continuing
+the identity along the lines gives polynomial representatives on the
+original open set, even when that set is disconnected. The assertion
+about the given factors remains open as a source error.
 
 [Example 2.1.6](Chapter02/ThinSets.lean) on p. 52 exchanges Im z₁
 and Re z₂. This real-linear involution preserves the squared Euclidean
