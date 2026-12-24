@@ -52,7 +52,8 @@
 | 6 | §6.2 Differentiability on PDF 132–135 | 17 | 0 | 0 |
 | 6 | §6.3 Directional and partial derivatives on PDF 135–141 and the example on PDF 132 | 53 | 0 | 0 |
 | 6 | §6.4 Chain rule on PDF 142–144 | 17 | 0 | 0 |
-| **Total** | **1198 records** | **1187** | **0** | **11** |
+| 6 | §6.5 Clairaut’s theorem and Exercise 6.5.1 on PDF 144–146 | 22 | 0 | 0 |
+| **Total** | **1220 records** | **1209** | **0** | **11** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
@@ -115,5 +116,6 @@ ambient and intrinsic derivative statements. The introductory map
 from three to four variables on PDF 132 is handled with the partial
 derivative method of §6.3. All four exercises in §6.3 are proved,
 including the optional open connected domain. All five exercises
-of §6.4 are proved. Section 6.5 is next.
+of §6.4 are proved. Section 6.5 includes Clairaut’s theorem and
+the unequal mixed partials of Exercise 6.5.1. Section 6.6 is next.
 Only the page map has been recorded for Chapters 7–8.

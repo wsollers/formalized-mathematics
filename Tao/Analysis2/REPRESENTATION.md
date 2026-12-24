@@ -1048,3 +1048,20 @@ division after that pair all use the proved chain rule. Division is
 differentiated on the open set where its second coordinate is nonzero.
 In Exercise 6.4.5 apply the curve rule to squared distance and then
 take the ordinary derivative of the positive square root.
+
+## §6.5 Second partials
+
+The array H i j stores the derivative in direction j of the first
+partial in direction i. The rectangular difference is taken at the
+given base point, which implements the translation in the proof.
+The fundamental theorem along the two parallel sides gives a
+Riemann integral of a difference. A transverse mean value point
+gives the estimate at each parameter, with no continuity assumption
+on the choice of intermediate point. The reversed estimate uses
+the same rectangle and the same radius. Uniqueness transfers the
+result to arbitrary representatives of the first partials.
+
+For Exercise 6.5.1 the totalized quotient has its prescribed value
+zero at the origin. Axis restrictions give both first derivatives
+there, the bounds by |y| and 3|x| give continuity, and the mixed
+values one and zero rule out continuous second partials.

@@ -202,3 +202,9 @@ import Tao.Analysis2.Chapter06.CurveChainRule
 import Tao.Analysis2.Chapter06.GradientPair
 import Tao.Analysis2.Chapter06.GradientRules
 import Tao.Analysis2.Chapter06.RadiusDerivative
+import Tao.Analysis2.Chapter06.SecondPartials
+import Tao.Analysis2.Chapter06.RectangularDifference
+import Tao.Analysis2.Chapter06.MixedEstimate
+import Tao.Analysis2.Chapter06.Clairaut
+import Tao.Analysis2.Chapter06.MixedPartialCounterexample
+import Tao.Analysis2.Chapter06.MixedPartialAxes
