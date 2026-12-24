@@ -1,5 +1,4 @@
-import Tao.Analysis2.Chapter03.FunctionSeries
-import Tao.Analysis2.Chapter03.UniformRiemannLimit
+import Tao.Analysis2.Chapter03.TermwiseIntegration
 import Tao.Analysis1.Chapter11.Monotone
 
 /-! §3.6. Passing uniform limits through Riemann integration (PDF 67–69).
@@ -68,16 +67,12 @@ theorem integralOfPartialSum (h : ∀ n, 0 < n → RI I (F n) (s n)) (N : ℕ) :
     rw [functionSumSucc,prefix_succ]
     exact ih.add (h (N+1) (by omega))
 
-theorem corollary_3_6_2 {a b : ℝ} (h : ∀ n, 0 < n → RI (Icc a b) (F n) (s n))
+theorem integrateSeriesOnSet {a b : ℝ} (h : ∀ n, 0 < n → RI (Icc a b) (F n) (s n))
     (ht : UniformSeries (fun n (x : ↥(Icc a b)) => F n x) (fun x => f x)) :
     ∃ A, RI (Icc a b) f A ∧ SumsTo (fun i => s (i+1)) A := by
   obtain ⟨A,ha,hA⟩ := uniformIntegralLimit (F := FunctionSum F)
     (s := Prefix (fun i => s (i+1))) (f := f) (fun n _ => integralOfPartialSum h n) ht
   exact ⟨A,ha,convergenceBridge.mp hA⟩
-
-abbrev IntegrateUniformSeries := @corollary_3_6_2
-abbrev exercise_3_6_1 := @corollary_3_6_2
-abbrev VerifyTermwiseIntegration := @exercise_3_6_1
 
 end
 

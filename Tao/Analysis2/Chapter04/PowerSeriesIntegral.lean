@@ -56,7 +56,7 @@ theorem uniformOnClosedSubinterval (hyz : y ≤ z)
 theorem theorem_4_1_6_e (hyz : y ≤ z) (h : Icc y z ⊆ convergenceInterval a c) :
     ∃ A, RI (Icc y z) (PowerSeriesSum a c) A ∧
       SumsTo (fun n => c n * ((z-a)^(n+1) - (y-a)^(n+1)) / ((n+1:ℕ):ℝ)) A := by
-  exact corollary_3_6_2 (F := indexedPowers a c)
+  exact integrateSeriesOnSet (F := indexedPowers a c)
     (s := fun i => c (i-1) * ((z-a)^i - (y-a)^i) / (i:ℝ))
     (fun i hi => by
       cases i with

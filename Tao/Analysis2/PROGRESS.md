@@ -158,8 +158,10 @@ gives the local Darboux gap estimate (`p067_l62`). Applying the
 enclosure at every later index gives the integral error estimate
 (`p067_l75`). Theorem 3.6.1 (`theorem_3_6_1`) now proves the
 interchange on closed intervals within this volume, including
-singleton and empty intervals. Existing applications on general
-integrating sets still use the earlier library.
+singleton and empty intervals. Corollary 3.6.2
+(`corollary_3_6_2`) now integrates finite sums with local Darboux
+additivity and applies Theorem 3.6.1. Applications using the earlier
+integral representation still depend on that library.
 
 Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
 a corrected derivative formula for C¹ factors have both been checked.

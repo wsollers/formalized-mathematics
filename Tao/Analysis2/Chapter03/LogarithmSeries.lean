@@ -66,7 +66,7 @@ theorem p068_l62 (hr : 0 < r) (hr' : r < 1) :
     obtain ⟨N,hN,hb⟩ := p068_l55 hr hr' ε hε
     refine ⟨N,hN,fun n hn x => ?_⟩
     exact hb n hn ⟨x.val,(neg_nonpos.mpr hr.le).trans x.property.1,x.property.2⟩
-  exact corollary_3_6_2 (f := fun x => 1/(1-x)) h ht
+  exact integrateSeriesOnSet (f := fun x => 1/(1-x)) h ht
 
 abbrev IntegratedGeometricSeries := @p068_l62
 

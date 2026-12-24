@@ -639,6 +639,15 @@ small tolerance in the error bound gives convergence. These choices
 avoid division by b−a, allowing a = b. For b < a the interval is
 empty, and every integral in the statement is zero.
 
+For Corollary 3.6.2, `StepArea.add` inserts the cuts from one
+subdivision into the other. Adding pairs of minorants and then
+pairs of majorants bounds the two Darboux integrals of the sum
+on opposite sides by the sum of the integrals. This proves
+additivity, hence the integral formula for finite partial sums
+by induction from the empty sum. Exercise 3.6.1 applies Theorem
+3.6.1 to these partial sums with the same shift by one on each
+side of the equality.
+
 Applications still formulated on general sets use the integral from
 Analysis I Chapter 11. A map on an interval
 can be extended arbitrarily off it, as `Has.congr` preserves the

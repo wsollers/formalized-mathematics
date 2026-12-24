@@ -44,7 +44,7 @@ theorem arcSeriesDifference {a b : ℝ} (ha : -1 < a) (h : a ≤ b) (hb : b < 1)
     refine ⟨N,hN,fun n hn x => ?_⟩
     have he := hb' n hn ⟨_,hm x⟩
     simpa only [powersFromZero,sub_neg_eq_add] using! he
-  obtain ⟨L,hL,hs⟩ := corollary_3_6_2 (F := fun n x => (-x^2)^(n-1))
+  obtain ⟨L,hL,hs⟩ := integrateSeriesOnSet (F := fun n x => (-x^2)^(n-1))
     (s := fun n => oddCoefficient (n-1) * (b^(2*(n-1)+1) - a^(2*(n-1)+1)))
     (f := fun t => 1/(1+t^2)) (fun n _ => arcPowerIntegral (n-1) h) hu
   have hc : ContinuousOn (fun t : ℝ => 1/(1+t^2)) (Icc a b) :=
