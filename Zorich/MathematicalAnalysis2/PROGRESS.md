@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2.1, §10.2.2, §10.2.3 and §10.2.4 through Exercise 2(a)
-(printed pp. 1–60, PDF 18:1–77:11). The next passage begins at PDF 77:12.
+The source pass covers Chapter 9, §10.1, §10.2.1, §10.2.2, §10.2.3 and §10.2.4 through Exercise 2(b)
+(printed pp. 1–60, PDF 18:1–77:13). The next passage begins at PDF 77:14.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -36,8 +36,8 @@ Unreviewed material is outside the current counts.
 | §10.2.1 Definitions and examples | 66–68 | 22 | 1 | 0 | 23 |
 | §10.2.2 The norm of a transformation | 68–72 | 29 | 1 | 4 | 34 |
 | §10.2.3 The space of continuous transformations | 73–76 | 14 | 0 | 0 | 14 |
-| §10.2.4 Problems and exercises through Exercise 2(a) | 77 | 4 | 0 | 0 | 4 |
-| Cumulative | 18–77 | 663 | 15 | 31 | 709 |
+| §10.2.4 Problems and exercises through Exercise 2(b) | 77 | 5 | 0 | 0 | 5 |
+| Cumulative | 18–77 | 664 | 15 | 31 | 710 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -569,6 +569,10 @@ the bound on all basis tuples to establish joint continuity for multiple inputs.
 
 [NormedIsomorphisms](Chapter10/NormedIsomorphisms.lean) records the definition in
 Exercise 2 and proves part (a) by matching bases and applying Exercise 1(a) twice.
+
+[InfiniteIsomorphismObstruction](Chapter10/InfiniteIsomorphismObstruction.lean)
+constructs the two spaces in Exercise 2(b). They are algebraically isomorphic and
+have different completeness properties.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

@@ -1599,3 +1599,15 @@ of the map and its inverse. This definition does not require equality of norms.
 Equal finite dimensions allow both bases to use the same index set. Reading the
 coordinates in one basis and reconstructing the vector in the other gives a linear
 equivalence, including in dimension zero. Exercise 1(a) proves each continuity claim.
+
+PDF 77:12–13. Exercise 2(b) gives no particular counterexample. We take all bounded
+real sequences with their supremum norm and the range of multiplication by
+`1/(n+1)²` with the inherited norm. The index set ℕ is discrete, so bounded continuous
+functions on ℕ model exactly these sequences. The multiplier is injective and hence
+identifies the two vector spaces algebraically. The sequence `1/(n+1)` would require
+the unbounded preimage `n+1`. The truncated preimages give uniform approximation
+with error at most `1/(N+1)` when the first omitted index is `N`. Thus the range
+is not closed. Any isomorphism in the sense of the exercise would transfer
+completeness because its two continuous linear maps are uniformly continuous.
+This would make the range closed, a contradiction. Part (a) excludes finite
+dimension on either side.
