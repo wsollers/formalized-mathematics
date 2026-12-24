@@ -22,7 +22,7 @@ pages 328 and 344.
 | Author and progress notes | Written | Reused | Open | Main issue |
 |---|---:|---:|---:|---|
 | [Tao][tao] | 2,701 | 83 | 55 | One converse still lacks a proof from the stated assumption. |
-| [Zorich][zorich] | 3,370 | 216 | 241 | Most missing arguments are in differential calculus. Some applications lack model assumptions. |
+| [Zorich][zorich] | 3,371 | 216 | 240 | Most missing arguments are in differential calculus. Some applications lack model assumptions. |
 | [Bridger][bridger] | 2,684 | 216 | 202 | Fourier convergence and the distinction between classical existence and constructive data. |
 | [Bartle and Sherbert][bartle] | 3,593 | 116 | 102 | Disputed readings and two scan defects; no separate missing proof identified. |
 | **Total** | **12,348** | **631** | **600** | **13,579 source records** |
@@ -58,8 +58,8 @@ cannot be justified in that base, leave the converse open.
 
 [Chapter and appendix notes][zorich] · [Issue records][zorich-issues] · [Source IDs and files][zorich-manifest]
 
-Of 241 open records, 227 have both an obstruction and a correction.
-Exercise 5.7.5(l) has a corrected reading only. The other 13 records include proofs and
+Of 240 open records, 227 have both an obstruction and a correction.
+Exercise 5.7.5(l) has a corrected reading only. The other 12 records include proofs and
 interpretation questions.
 
 The [Taylor proofs][taylor] recover coefficients on a punctured domain
@@ -204,8 +204,12 @@ components, the limiting logarithm and the empty-domain case.
 | Scope | Records | What to do |
 |---|---:|---|
 | Chapter 5, §5.7 and Chapter 6 | 5 | Resolve the claims on non-elementarity and analytic continuation. For `p390_l48` and `p403_l43`, define the class of elementary primitives and prove a differential-algebraic obstruction. A series expansion or a special elliptic parameter does not prove non-elementarity. |
-| Chapters 1–3 | 8 | Specify the base axioms and models for independence and the construction of the reals. Prove the Gelfond–Schneider theorem and apply it to the example. One prime-counting asymptotic proof can serve `p157_l45` and `example_3_2_36`; divergence alone cannot. |
+| Chapters 1–3 | 7 | Address the independence of choice and the continuum hypothesis, and the construction of the reals from the stated set axioms. Prove the Gelfond–Schneider theorem and apply it to the example. One prime-counting asymptotic proof can serve `p157_l45` and `example_3_2_36`; divergence alone cannot. |
 
+The [parallel postulate proof](Zorich/MathematicalAnalysis1/Chapter02/ParallelPostulate.lean)
+for `p098_l09` supplies two models of Tarski’s other plane axioms.
+The Euclidean model satisfies the parallel axiom and the Klein disk
+refutes it.
 The supplied [proof of Abel’s theorem](Zorich/MathematicalAnalysis1/Chapter02/GeneralEquation.lean)
 for `p057_l32` identifies the full symmetric Galois group of the general
 equation and rules out radical solutions in every degree above four.

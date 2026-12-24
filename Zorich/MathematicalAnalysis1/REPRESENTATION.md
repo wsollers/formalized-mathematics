@@ -210,6 +210,47 @@ one third and one distinguish the two readings. Both infinite subsets
 have continuum size; the binary comparison counts values rather than
 assuming unrestricted binary representations are unique.
 
+**Parallel postulate.** In §2.4, printed p. 77, PDF 98:9–10,
+Zorich compares the preceding independence question with the
+parallel postulate. He specifies no formal language of geometry.
+The supplied proof of `p098_l09` uses the plane axioms in
+[Pierre Boutry, Appendix B, Table B.1](https://publication-theses.unistra.fr/public/theses_doctorat/2018/Boutry_Pierre_2018_ED269.pdf#page=153).
+It proves semantic independence by exhibiting two models satisfying
+A1–A9 and full set continuity A11 that disagree on Euclid’s axiom A10.
+The preceding cardinality definition is context for the analogy.
+No independence result about set theory is used.
+
+[NeutralGeometry](Chapter02/NeutralGeometry.lean) restricts the
+point quantifiers to a domain of real coordinate pairs. Betweenness
+includes both endpoints. Congruence means equality of the two
+segment readings. The geometric axioms use only equality of readings.
+In both convex domains inner Pasch follows by solving the two
+interpolation equations. For continuity take a segment from the
+initial point to one upper point. The parameters that still precede
+every upper point form a closed subset of the unit interval. Its
+largest member gives the cut. If there are no upper points the
+initial point itself works.
+
+[EuclideanModel](Chapter02/EuclideanModel.lean) uses squared distance.
+Dilation about A taking D to T sends the segment BC to a segment
+through T, proving A10. [KleinDisk](Chapter02/KleinDisk.lean) uses
+the normalized product (1 − x·y) / (s(x)s(y)), with
+s(x) = √(1 − x·x). Construct a segment of prescribed reading by
+continuing the ray to the boundary and applying the intermediate
+value theorem after clearing the positive denominator. In both
+models the bisector of two distinct points is an affine line.
+
+[ParallelPostulate](Chapter02/ParallelPostulate.lean) proves the
+disk five-segment axiom. When B lies between A and C and differs
+from A, the normalized vector of B is a nonnegative combination
+of those of A and C with positive coefficient of C. The readings
+AB and BC uniquely determine the coefficients. Pairing with D
+then determines CD from AD and BD. Finally choose the two diagonal
+rays from the origin through (1/2, ±1/2). Both rays in the disk
+have first coordinate below 3/4, as does any segment joining them.
+The point (3/4, 0) satisfies the premises of A10 and cannot lie
+on such a segment.
+
 ## Chapter 3
 
 **Sequences and series.** Slot `n : ℕ` has book rank `n+1`, cast to a

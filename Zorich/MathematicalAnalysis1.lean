@@ -30,6 +30,10 @@ import Zorich.MathematicalAnalysis1.Chapter02.Computation
 import Zorich.MathematicalAnalysis1.Chapter02.Intervals
 import Zorich.MathematicalAnalysis1.Chapter02.Completeness
 import Zorich.MathematicalAnalysis1.Chapter02.Countability
+import Zorich.MathematicalAnalysis1.Chapter02.NeutralGeometry
+import Zorich.MathematicalAnalysis1.Chapter02.EuclideanModel
+import Zorich.MathematicalAnalysis1.Chapter02.KleinDisk
+import Zorich.MathematicalAnalysis1.Chapter02.ParallelPostulate
 import Zorich.MathematicalAnalysis1.Chapter02.CardinalityProblems
 import Zorich.MathematicalAnalysis1.Chapter02.CantorDigits
 import Zorich.MathematicalAnalysis1.Chapter03.Applications
