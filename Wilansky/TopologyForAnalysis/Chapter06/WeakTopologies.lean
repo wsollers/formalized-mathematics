@@ -40,11 +40,13 @@ theorem problem_6_3_5 : IsLeast {t | Continuous[t,target] f} ⊥ :=
 abbrev FinestSourceIsDiscrete := @problem_6_3_5
 theorem problem_6_3_101 (value : Y) : WeakBy (fun _ : X => value) = ⊤ := induced_const
 abbrev ConstantInducesIndiscrete := @problem_6_3_101
-theorem problem_6_3_102_a (onto : Surjective f) : @IsOpenMap X Y (WeakBy f) target f :=
-  (IsInducing.induced f).isOpenMap (by rw [onto.range_eq]; exact isOpen_univ)
+theorem problem_6_3_102_a (onto : Surjective f) : @IsOpenMap X Y (WeakBy f) target f := by
+  letI := WeakBy f
+  exact (IsInducing.induced f).isOpenMap (by rw [onto.range_eq]; exact isOpen_univ)
 abbrev OntoWeakMapIsOpen := @problem_6_3_102_a
-theorem problem_6_3_102_b (onto : Surjective f) : @IsClosedMap X Y (WeakBy f) target f :=
-  (IsInducing.induced f).isClosedMap (by rw [onto.range_eq]; exact isClosed_univ)
+theorem problem_6_3_102_b (onto : Surjective f) : @IsClosedMap X Y (WeakBy f) target f := by
+  letI := WeakBy f
+  exact (IsInducing.induced f).isClosedMap (by rw [onto.range_eq]; exact isClosed_univ)
 abbrev OntoWeakMapIsClosed := @problem_6_3_102_b
 end Single
 
@@ -74,9 +76,11 @@ abbrev SeparatingTests := @p114_l54
 
 theorem p115_l04 (distinguishes : @T0Space X (WeakFamily tests)) : SeparatingTests tests := by
   letI := WeakFamily tests
+  haveI : T0Space X := distinguishes
+  have diagonal : IsInducing (fun x i => tests i x) := inducing_iInf_to_pi tests
   intro x y different
   by_contra! same
-  exact different ((inducing_iInf_to_pi tests).injective (funext same))
+  exact different (diagonal.injective (funext same))
 abbrev WeakKolmogorovForcesSeparation := @p115_l04
 
 theorem theorem_6_3_2 [∀ i, T2Space (Z i)] :
@@ -123,7 +127,7 @@ theorem problem_6_3_102_c :
   refine ⟨spaces,fun _ => id,fun _ => surjective_id,fun opened => ?_⟩
   have first : IsOpen[⨅ i, induced id (spaces i)] {true} :=
     iInf_le (fun i => induced id (spaces i)) true _ (by rw [induced_id]; trivial)
-  have bad : IsOpen[⊤] ({true} : Set Bool) := by simpa using opened _ first
+  have bad : IsOpen[⊤] ({true} : Set Bool) := by simpa [spaces] using opened _ first
   rcases (isOpen_top_iff _).mp bad with empty | full
   · simp at empty
   · have : false ∈ ({true} : Set Bool) := full.symm ▸ mem_univ _
@@ -135,8 +139,10 @@ theorem problem_6_3_201 (f : ℝ → ℝ) : WeakBy f ≠ ⊥ := by
   have countable := secondCountableTopology_induced ℝ ℝ f
   rw [show induced f inferInstance = ⊥ from discrete] at countable
   letI : TopologicalSpace ℝ := ⊥
+  haveI : SecondCountableTopology ℝ := countable
   haveI : DiscreteTopology ℝ := ⟨rfl⟩
-  exact not_countable (separableSpace_iff_countable.mp inferInstance)
+  have impossible : Countable ℝ := separableSpace_iff_countable.mp (inferInstance : SeparableSpace ℝ)
+  exact not_countable impossible
 abbrev RealTestCannotInduceDiscrete := problem_6_3_201
 
 end Wilansky.TopologyForAnalysis.Chapter06
