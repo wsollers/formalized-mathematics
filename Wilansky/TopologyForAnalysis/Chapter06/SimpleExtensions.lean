@@ -151,7 +151,9 @@ theorem problem_6_2_7 (P : SpaceProperty.{u}) (fails : ¬ Hereditary P)
       ∀ A : Set Y, IsOpen A → P (closure A)) : LosesOnRefinement P := by
   apply loseOnSplit fails
   intro Y t good A clopen
-  simpa only [clopen.1.closure_eq] using preservedOnOpenClosures Y good A clopen.2
+  have restricted := preservedOnOpenClosures Y good A clopen.2
+  rw [clopen.1.closure_eq] at restricted
+  exact restricted
 abbrev OpenClosureRefinementFailure := problem_6_2_7
 
 theorem problem_6_2_111 (thin : IsNowhereDense S) (notClosed : ¬ IsClosed S) :
