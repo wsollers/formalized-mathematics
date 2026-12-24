@@ -32,7 +32,6 @@
     {"id":"p129_l21","pdf":[129,129],"lines":[21,23],"issue":"The statement can fail at a stationary point even if the forcing vanishes there. The radial field in p129_l19_counterexample has nonzero forcing at its zero. The separate proof p129_l21_counterexample uses a quadratic field to show why pointwise compatibility alone is insufficient. A flow box requires a nonvanishing field at the point."},
     {"id":"exercise_4_3_2_unrestricted","pdf":[136,136],"lines":[21,23],"issue":"Read literally this fails for dimension one; the positive statement uses the dimension assumption of Theorem 4.3.1."},
     {"id":"exercise_4_3_6","pdf":[137,137],"lines":[14,32],"issue":"False as printed. In exercise_4_3_6_counterexample a moving cut leaves a connected domain with compact omitted fibers. A holomorphic logarithm there restricts to the principal logarithm on the third-coordinate axis, so it has no continuous extension to the larger domain."},
-    {"id":"p139_l42","pdf":[139,139],"lines":[42,43],"issue":"The product exhaustion argument does not solve the general analytic vanishing theorem."},
     {"id":"p139_l44_top","pdf":[139,139],"lines":[44,45],"issue":"No global solution on arbitrary domains for the top-degree equation; the local product argument is insufficient."},
     {"id":"p140_l47","pdf":[140,140],"lines":[46,49],"issue":"The radial primitive on the first patch does not give arbitrary primitives on a punctured product."},
     {"id":"exercise_4_4_8","pdf":[140,140],"lines":[50,50],"issue":"The empty compact set disproves the unrestricted assertion."},

@@ -106,6 +106,14 @@ theorem theorem_4_4_2 (domain : Chapter00.p006_l08 U) :
     vanishing q positive (by omega))
 abbrev DomainOfHolomorphyIffIntermediateVanishing := @theorem_4_4_2
 
+/-- Page 139, lines 42–43. Lebl omits the proof. Use scalar vanishing
+in every positive barred degree, then apply Exercise 4.4.6 to the
+coefficients indexed by the unbarred differentials. -/
+theorem p139_l42 (domain : definition_2_1_1 U) (p q : ℕ) (positive : 1 ≤ q) :
+    Subsingleton (Dolbeault domain.1.1 p q) :=
+  (exercise_4_4_6 domain.1.1).mp (Cartan.scalarVanishing domain q positive) p
+abbrev DolbeaultVanishingOnDomainsOfHolomorphy := @p139_l42
+
 /-- Page 146, lines 16–17. Every function holomorphic on an affine
 section of a domain of holomorphy extends holomorphically to the domain. -/
 theorem p146_l16 (domain : definition_2_1_1 U) (A : AffineChart k n) : p146_l12 A U := by
