@@ -30,8 +30,8 @@ and links from the two semester review lists.
 | §5.4 Study of functions | 255–284 | 117 | 20 | 14 | 151 |
 | §5.5 Complex numbers and elementary functions | 284–308 | 115 | 19 | 6 | 140 |
 | §5.6 Natural science applications | 308–326 | 74 | 0 | 5 | 79 |
-| §5.7 Primitives | 327–350 | 142 | 10 | 13 | 165 |
-| Chapter 5 | 192–350 | 693 | 74 | 48 | 815 |
+| §5.7 Primitives | 327–350 | 143 | 10 | 12 | 165 |
+| Chapter 5 | 192–350 | 694 | 74 | 47 | 815 |
 | §6.1 Tagged sums and integrability | 351–369 | 85 | 1 | 2 | 88 |
 | §6.2 Linearity, additivity and monotonicity | 369–380 | 41 | 0 | 4 | 45 |
 | §6.3 The integral and the derivative | 380–395 | 70 | 1 | 6 | 77 |
@@ -96,7 +96,7 @@ and links from the two semester review lists.
 | §§F.3.5–6 Continuous and higher derivatives | 613–614 | 6 | 0 | 0 | 6 |
 | Problems 4–6 | 614 | 13 | 0 | 0 | 13 |
 | Appendix F | 606–614 | 72 | 1 | 6 | 79 |
-| Cumulative | 22–614 | 3,371 | 216 | 240 | 3,827 |
+| Cumulative | 22–614 | 3,372 | 216 | 239 | 3,827 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -360,6 +360,11 @@ A linked obstruction need not settle every clause of the problem.
   substitutions with Exercise 5(l). It preserves the denominator
   restrictions and includes the derivative of each substitution.
   The general non-elementarity assertion in `p344_l103` stays open.
+  The supplied [elliptic inverse proof](Chapter05/EllipticInverses.lean)
+  (`p345_l51`, printed p. 324) realizes the comparison with sine for
+  every period lattice. A local inverse of the Weierstrass function
+  integrates the reciprocal square root of its cubic. Regular points
+  fill a punctured neighborhood of the pole at zero.
   Exercise 1(a) (`exercise_5_7_1_a`, printed pp. 324–325)
   has a supplied proof of the proper split and of transcendence
   for every nonzero residual numerator. The zero case refutes the
@@ -694,18 +699,18 @@ for this appendix.
 ## End of the source pass
 
 The totals above reconcile the eight chapters, both examination units and
-six appendices in [SOURCE.md](SOURCE.md). The book imports all 283 modules,
+six appendices in [SOURCE.md](SOURCE.md). The book imports all 284 modules,
 including the nine in Appendix F. Of 333 exclusion records, 329 cover
 exposition and review links within PDF 22–614, including 27 in F. The
 other four identify the front matter (1–21), references (615–618),
 subject index (619–628) and name index (629–630).
 
-Of the 240 open originals, 227 have both a linked obstruction and a
+Of the 239 open originals, 227 have both a linked obstruction and a
 correction. One has a correction only (`exercise_5_7_5_l`).
 These links do not establish every clause of the originals.
 
-The other 12 records concern proofs or interpretations.
-Chapters 1, 2, 3, 5 and 6 contribute 1, 4, 2, 3 and 2 respectively. The rank theorem now covers deficient
+The other 11 records concern proofs or interpretations.
+Chapters 1, 2, 3, 5 and 6 contribute 1, 4, 2, 2 and 2 respectively. The rank theorem now covers deficient
 constant rank, including zero, and gives the functional dependence
 corollary for every positive finite order of smoothness.
 

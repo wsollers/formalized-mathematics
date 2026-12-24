@@ -643,6 +643,27 @@ with nonzero logarithm arguments on the domain and positive scale
 in each arctangent. Proposition 1 gives the separate constant on
 any interval in the domain, including at included endpoints.
 
+**Inverting an elliptic integral.** At PDF 345:51–58 (printed p. 324)
+Zorich compares the relation to sine and its arcsine integral.
+He gives no proof and specifies no normal form for the elliptic
+function. The supplied proof of `p345_l51` uses the cubic case
+of (5.184) over ℂ. For each pair of independent periods let y be
+the Weierstrass function. Mathlib provides its meromorphicity,
+periods, and differential equation y′² = 4y³ − g₂y − g₃. To see
+that regular points exist, remove the zero lattice term from y′.
+The remainder is analytic at zero, so z³y′ tends to −2 and the
+derivative is nonzero throughout a punctured neighborhood.
+
+At each regular z invert y locally to get F. Put B(w) = y′(F(w)).
+The differential equation gives B(w)² = 4w³ − g₂w − g₃. Thus B
+selects an analytic square root and F′(w) = 1/B(w). This makes
+F the primitive with F(y(z)) = z. The two inverse identities hold
+on neighborhoods, and the original meromorphic y extends the
+inverse of F to the whole plane. The same construction for sine
+uses y′² = 1 − y² and the primitive on the central real branch
+is arcsine by `p330_l30`. The comparison concerns the first kind.
+It makes no global single-valued choice of the primitive.
+
 For §5.7 Exercise 1(c) (printed p. 325, PDF 346:39–42), put
 D = Q₁ = gcd(Q,Q′), q = Q/D and L = qD′/D. Part (b) gives the
 exact division for L. If f² divides q for a nonunit f, the largest

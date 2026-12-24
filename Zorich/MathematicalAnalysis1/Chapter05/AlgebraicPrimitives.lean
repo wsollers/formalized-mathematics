@@ -218,7 +218,8 @@ def p345_l44 (k : ℝ) (F E : ℝ → ℝ) :=
   definition_5_7_1 univ F (fun t => 1/√(1-k^2*sin t^2)) ∧
   definition_5_7_1 univ E (fun t => √(1-k^2*sin t^2))
 
--- 345:51-58 open claim p345_l51 | The inverse analogy concerns analytic continuation of the local inverse of the first-kind integral, not a global real inverse assertion.
+-- 345:51–58. EllipticInverses proves the comparison with sine in
+-- p345_l51 using local primitives and a meromorphic continuation.
 
 abbrev ParametricPrimitive := @p342_l25
 abbrev RadicalMobius := @p342_l48

@@ -115,6 +115,7 @@ import Zorich.MathematicalAnalysis1.Chapter05.RationalPrimitives
 import Zorich.MathematicalAnalysis1.Chapter05.RationalIntegral
 import Zorich.MathematicalAnalysis1.Chapter05.BinomialDifferentials
 import Zorich.MathematicalAnalysis1.Chapter05.AlgebraicPrimitives
+import Zorich.MathematicalAnalysis1.Chapter05.EllipticInverses
 import Zorich.MathematicalAnalysis1.Chapter05.ReductionProblems
 import Zorich.MathematicalAnalysis1.Chapter05.QuarticReduction
 import Zorich.MathematicalAnalysis1.Chapter05.QuarticRadical
