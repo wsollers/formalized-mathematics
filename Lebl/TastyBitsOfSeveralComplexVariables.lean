@@ -86,6 +86,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.AnalyticData
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.Regularity
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.Polarization
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.Traces
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.DistributionalCR
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.AnalyticLevels
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.Uniqueness
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.Flat

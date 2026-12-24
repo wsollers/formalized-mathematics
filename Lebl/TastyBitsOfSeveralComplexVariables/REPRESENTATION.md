@@ -433,6 +433,15 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   The Severi argument uses a holomorphic retraction of the polarized
   level along a transverse vertical line, not a presumed normal form.
 
+- `ContinuousCR` uses the distributional convention in Remark 3.2.4.
+  A chart has an open domain in ℝ^(2n−1) and a smooth inverse on the
+  hypersurface. In the chart the real vector densities a and b satisfy
+  Dφ(b) = i Dφ(a). Each test includes its volume density. Its transpose
+  is −div(a + ib), paired bilinearly with the trace pulled back by φ.
+  Transport multiplies the target density by the absolute Jacobian
+  of the coordinate map. `CRTest.Density.overlap` proves equality of
+  the two pairings on the common patch.
+
 ### Approximation and extension (§§3.3–3.4)
 
 - `Space n` has the product norm; real Gaussian integration instead uses

@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 302 modules and the book aggregate is
+The build target for all 303 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 143 source records
+[issue register](coverage/issues.json) tracks the 142 source records
 that remain open.
 
 ## Source inventory
@@ -19,7 +19,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 66 | 5 | 0 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 254 | 8 | 3 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
-| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 155 | 5 | 22 |
+| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 156 | 5 | 21 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 182 | 3 | 39 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1797** | **103** | **143** |
+| **Total** | **371 of 371 exercise headings** | **1798** | **103** | **142** |
 
 ## Chapter00
 
@@ -856,6 +856,19 @@ traces, a smooth nonextendible sphere trace, matrix Gaussian integrals,
 uniform limits on moving slices, uniform decay on parameter cylinders,
 extension by filling discs and continuous removability across a smooth
 hypersurface.
+
+The [distributional CR equations in Remark 3.2.4](Chapter03/DistributionalCR.lean)
+on p. 111 (`p111_l22`) have a supplied construction. Pair the continuous
+trace with minus the divergence of each smooth compactly supported
+antiholomorphic vector density. The pairing is complex linear in the test
+and bounded by its first derivatives on a fixed compact patch. For smooth
+traces the absolute Jacobian gives the change of coordinates. Uniform
+approximation on the supports gives the same result for continuous traces.
+For C¹ traces integration by parts gives the classical action. Conversely,
+the implicit graph and the normalized transverse vector from p. 64 give
+local fields through every antiholomorphic tangent. Testing their scalar
+multiples recovers all the pointwise equations. The approximation claim
+on p. 117 still requires a separate argument.
 
 The [antiholomorphic frame on p. 113](Chapter03/Reflection.lean)
 (`p113_l03`) comes from the derivative of the reflected graph equation.
