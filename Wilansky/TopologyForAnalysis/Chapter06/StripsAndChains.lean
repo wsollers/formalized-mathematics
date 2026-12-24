@@ -12,30 +12,33 @@ theorem problem_6_2_101_a :
     @Dense _ vertical (diagonal ℝ) ∧ @Dense _ horizontal (diagonal ℝ) ∧
     ¬ @Dense _ (vertical ⊓ horizontal) (diagonal ℝ) := by
   refine ⟨?_,?_,problem_2_6_7_b.2⟩
-  · apply dense_iff_inter_open.mpr
+  · apply (@dense_iff_inter_open _ vertical _).mpr
     rintro _ ⟨U,_,rfl⟩ ⟨point,member⟩
     exact ⟨(point.1,point.1),member,rfl⟩
-  · apply dense_iff_inter_open.mpr
+  · apply (@dense_iff_inter_open _ horizontal _).mpr
     rintro _ ⟨U,_,rfl⟩ ⟨point,member⟩
     exact ⟨(point.2,point.2),member,rfl⟩
 abbrev DiagonalDenseOnlyInIndividualStripTopologies := problem_6_2_101_a
 
 theorem problem_6_2_101_b {X : Type*} (t u : TopologicalSpace X) {S : Set X}
     (dense : @Dense X t S) : @Dense X (t ⊔ u) S :=
-  dense_iff_inter_open.mpr fun U opened inhabited =>
-    dense.inter_open_nonempty U (isOpen_sup.mp opened).1 inhabited
+  (@dense_iff_inter_open X (t ⊔ u) S).mpr fun U opened inhabited =>
+    (@dense_iff_inter_open X t S).mp dense U (isOpen_sup.mp opened).1 inhabited
 abbrev InfInheritsDensity := @problem_6_2_101_b
 
 theorem problem_6_2_109 : let cross := {p : ℝ × ℝ | |p.1| < 1 ∨ |p.2| < 1}
     cross ∈ @nhds _ vertical (0,0) ∧ cross ∈ @nhds _ horizontal (0,0) ∧
     cross ∉ @nhds _ (vertical ⊔ horizontal) (0,0) := by
   have opened : IsOpen {x : ℝ | |x| < 1} := isOpen_lt continuous_abs continuous_const
-  refine ⟨mem_of_superset ((opened.preimage continuous_induced_dom).mem_nhds
-    (show (0,0) ∈ (Prod.fst : ℝ × ℝ → ℝ) ⁻¹' {x | |x| < 1} by simp)) (fun _ h => .inl h),
-    mem_of_superset ((opened.preimage continuous_induced_dom).mem_nhds
-    (show (0,0) ∈ (Prod.snd : ℝ × ℝ → ℝ) ⁻¹' {x | |x| < 1} by simp)) (fun _ h => .inr h),?_⟩
+  have first : IsOpen[vertical] {p : ℝ × ℝ | |p.1| < 1} := ⟨_,opened,rfl⟩
+  have second : IsOpen[horizontal] {p : ℝ × ℝ | |p.2| < 1} := ⟨_,opened,rfl⟩
+  refine ⟨mem_of_superset (@IsOpen.mem_nhds _ vertical (0,0) _ first (by simp))
+      (fun _ h => .inl h),
+    mem_of_superset (@IsOpen.mem_nhds _ horizontal (0,0) _ second (by simp))
+      (fun _ h => .inr h),?_⟩
   intro near
-  obtain ⟨W,inside,⟨⟨A,_,eqA⟩,⟨B,_,eqB⟩⟩,member⟩ := mem_nhds_iff.mp near
+  obtain ⟨W,inside,⟨⟨A,_,eqA⟩,⟨B,_,eqB⟩⟩,member⟩ :=
+    (@mem_nhds_iff _ (vertical ⊔ horizontal) _ _).mp near
   have next : (0,1) ∈ W := by rw [← eqA] at member ⊢; exact member
   have corner : (1,1) ∈ W := by rw [← eqB] at next ⊢; exact next
   have bad : |(1:ℝ)| < 1 ∨ |(1:ℝ)| < 1 := inside corner
@@ -74,8 +77,9 @@ theorem problem_6_2_103_b :
   intro x member
   obtain ⟨V,opened,rfl⟩ := (isOpen_sup.mp common).2
   obtain ⟨b,above,right⟩ := (rightNeighborhood x _).mp
-    (((isOpen_sup.mp common).1).mem_nhds member)
-  obtain ⟨c,leftBound,left⟩ := (rightNeighborhood (-x) V).mp (opened.mem_nhds member)
+    (@IsOpen.mem_nhds ℝ RightHalfOpenTopology _ _ (isOpen_sup.mp common).1 member)
+  obtain ⟨c,leftBound,left⟩ := (rightNeighborhood (-x) V).mp
+    (@IsOpen.mem_nhds ℝ RightHalfOpenTopology _ _ opened member)
   refine mem_of_superset (Ioo_mem_nhds (show -c < x by linarith) above) ?_
   intro y hy
   rcases le_total x y with lower | upper
@@ -92,7 +96,7 @@ private theorem stageStrict : StrictAnti stage := by
   have seen : IsOpen[stage m] (insert 0 (Ici (m+1))) :=
     fun _ => subset_insert _ _
   have bad : n+1 ∈ insert 0 (Ici (m+1)) :=
-    reverse _ seen (mem_insert _ _) (show n+1 ∈ Ici (n+1) from le_rfl)
+    reverse _ seen (mem_insert _ _) (mem_Ici.mpr le_rfl)
   simp at bad
   omega
 
@@ -100,12 +104,12 @@ theorem problem_6_3_103 : ∃ stages : ℕ → TopologicalSpace ℕ, StrictAnti 
     ¬ IsOpen[stages 0] {0} ∧ ∀ n, SimpleExtension (stages 0) {0} < stages n := by
   have missing (n : ℕ) : ¬ IsOpen[stage n] {0} := by
     intro opened
-    have bad : n+1 ∈ ({0} : Set ℕ) := opened rfl (show n+1 ∈ Ici (n+1) from le_rfl)
+    have bad : n+1 ∈ ({0} : Set ℕ) := opened rfl (mem_Ici.mpr le_rfl)
     simp at bad
   refine ⟨stage,stageStrict,missing 0,fun n => lt_of_le_not_ge ?_
     (fun reverse => missing n (reverse _ (extraOpen _ _)))⟩
   intro U _
-  apply isOpen_iff_forall_mem_open.mpr
+  apply (@isOpen_iff_forall_mem_open ℕ (SimpleExtension (stage 0) {0}) U).mpr
   intro x member
   refine ⟨{x},singleton_subset_iff.mpr member,?_,rfl⟩
   by_cases zero : x = 0
@@ -134,7 +138,7 @@ theorem problem_6_2_104_b : ∃ stages : ℕ → TopologicalSpace ℕ, Antitone 
   refine ⟨initialOpens,?_,Ioi 0,?_,?_⟩
   · intro n m le U opened
     exact Or.imp_right (fun small => small.trans (Iio_subset_Iio le)) opened
-  · apply isOpen_iff_forall_mem_open.mpr
+  · apply (@isOpen_iff_forall_mem_open ℕ (SupTopology initialOpens) _).mpr
     intro x member
     exact ⟨{x},singleton_subset_iff.mpr member,iInf_le initialOpens (x+1) _
       (.inr (singleton_subset_iff.mpr (Nat.lt_succ_self x))),rfl⟩
