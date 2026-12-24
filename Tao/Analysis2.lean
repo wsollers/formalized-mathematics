@@ -339,3 +339,12 @@ import Tao.Analysis2.Chapter08.RealScaling
 import Tao.Analysis2.Chapter08.RealAddition
 import Tao.Analysis2.Chapter08.SignedProperties
 import Tao.Analysis2.Chapter08.SignedMovingSeries
+import Tao.Analysis2.Chapter08.RealFatou
+import Tao.Analysis2.Chapter08.RealDominated
+import Tao.Analysis2.Chapter08.FiniteDominator
+import Tao.Analysis2.Chapter08.RealRepresentatives
+import Tao.Analysis2.Chapter08.DominatedConvergence
+import Tao.Analysis2.Chapter08.LebesgueEnvelopes
+import Tao.Analysis2.Chapter08.IntegrableSandwich
+import Tao.Analysis2.Chapter08.EnvelopeLimits
+import Tao.Analysis2.Chapter08.EnvelopeCriterion

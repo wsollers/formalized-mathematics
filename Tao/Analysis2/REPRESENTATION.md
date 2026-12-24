@@ -1448,3 +1448,19 @@ each point have finite support. Telescoping leaves the first
 indicator although every term integrates to zero. A checked
 negative value accounts for the failure of Corollary 8.2.11
 without the sign hypothesis.
+
+## Section 8.3. Limits and envelopes
+
+The dominator and its integral may use extended nonnegative values.
+Theorem 8.3.4 first bounds the limit by closed inequalities and deletes
+the null locus of infinite domination from the domain. On the remainder,
+real representatives retain the original integrals. Adding and subtracting
+from the dominator gives the two applications of Fatou. Order reversal
+explains the change of the lower limit to an upper limit.
+
+Both Lebesgue envelopes take values in the complete extended real line.
+The approximants in Lemma 8.3.6 use denominators k+1. The first pair
+guarantees finite bounds for the pointwise extremal functions on the
+domain. The difference has integral zero, so Exercise 8.3.3 yields
+agreement almost everywhere. Transfer across a null set supplies the
+previously unknown measurability and absolute integrability.
