@@ -23,8 +23,9 @@ abbrev PointwiseCharacterGroupLaws := @p266_l38 -- 266:37-39
 def p266_l40 (G : Type*) [Group G] [TopologicalSpace G] : Subgroup (Characters G) where
   carrier := {χ | Continuous χ}
   one_mem' := continuous_const
-  mul_mem' := fun _ _ first second => Continuous.mul first second
-  inv_mem' := fun _ regular => Continuous.inv regular
+  mul_mem' := fun {χ ψ} first second =>
+    (show Continuous χ from first).mul (show Continuous ψ from second)
+  inv_mem' := fun {χ} regular => (show Continuous χ from regular).inv
 abbrev CharacterGroup := p266_l40 -- 266:39-41
 
 abbrev p266_l49 := Matrix.SpecialLinearGroup (Fin 2) ℝ
@@ -34,12 +35,16 @@ theorem p266_l51 : IsClosedEmbedding
   Matrix.SpecialLinearGroup.isClosedEmbedding_val
 abbrev DeterminantOneClosedCoordinates := p266_l51 -- 266:51-53 Matrix.SpecialLinearGroup.isClosedEmbedding_val
 theorem p266_l53 : IsTopologicalGroup RealSpecialLinearPlane ∧
-    LocallyCompactSpace RealSpecialLinearPlane :=
-  ⟨inferInstance,p266_l51.locallyCompactSpace⟩
+    LocallyCompactSpace RealSpecialLinearPlane := by
+  letI : LocallyCompactSpace (Matrix (Fin 2) (Fin 2) ℝ) :=
+    inferInstanceAs (LocallyCompactSpace (Fin 2 → Fin 2 → ℝ))
+  exact ⟨inferInstance,p266_l51.locallyCompactSpace⟩
 abbrev LocallyCompactRealSpecialLinearGroup := p266_l53 -- 266:52-53
 
-theorem p266_l53_complete : TopologicalSpace.IsCompletelyMetrizableSpace RealSpecialLinearPlane :=
-  p266_l51.IsCompletelyMetrizableSpace
+theorem p266_l53_complete : TopologicalSpace.IsCompletelyMetrizableSpace RealSpecialLinearPlane := by
+  letI : TopologicalSpace.IsCompletelyMetrizableSpace (Matrix (Fin 2) (Fin 2) ℝ) :=
+    inferInstanceAs (TopologicalSpace.IsCompletelyMetrizableSpace (Fin 2 → Fin 2 → ℝ))
+  exact p266_l51.IsCompletelyMetrizableSpace
 abbrev RealSpecialLinearGroupCompletelyMetrizable := p266_l53_complete -- 266:52-53 Topology.IsClosedEmbedding.IsCompletelyMetrizableSpace
 
 private def squaredSeparation (A B : RealSpecialLinearPlane) : ℝ :=
