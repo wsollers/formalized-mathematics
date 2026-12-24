@@ -29,15 +29,18 @@ theorem p387_l26 {S : Set ℝ} (large : ¬ S.Countable) :
   push Not at fails
   obtain ⟨V,near,small⟩ := fails
   obtain ⟨U,member,contains,bound⟩ := generates.mem_nhds_iff.mp near
-  exact mem_biUnion (show U ∈ patches from
-    ⟨member,small.mono (fun _ both => ⟨bound both.1,both.2⟩)⟩) ⟨contains,inside⟩
+  have smaller : U ∩ S ⊆ V ∩ S := fun _ both => ⟨bound both.1,both.2⟩
+  exact mem_biUnion (show U ∈ patches from ⟨member,small.mono smaller⟩) ⟨contains,inside⟩
 abbrev UncountableRealSetCondensesAtOneOfItsPoints := @p387_l26
 
 theorem p387_l31 {S : Set ℝ} {x : ℝ} (condenses : x ∈ CondensationPoints S)
     {U : Set ℝ} (near : U ∈ @nhds ℝ refinedReal x) : ¬ (U ∩ S).Countable := by
-  rw [refinedReal,nhds_inf,mem_inf_iff] at near
+  have neighborhoods : @nhds ℝ refinedReal x =
+      @nhds ℝ (CocountableTopology ℝ) x ⊓ 𝓝 x :=
+    @nhds_inf ℝ (CocountableTopology ℝ) inferInstance x
+  rw [neighborhoods,mem_inf_iff] at near
   obtain ⟨A,coNear,B,ordinary,rfl⟩ := near
-  obtain ⟨V,small,opened,member⟩ := mem_nhds_iff.mp coNear
+  obtain ⟨V,small,opened,member⟩ := (@mem_nhds_iff ℝ (CocountableTopology ℝ) _ _).mp coNear
   intro thin
   apply condenses B ordinary
   refine (thin.union (opened ⟨x,member⟩)).mono ?_
@@ -48,9 +51,12 @@ abbrev CondensationSurvivesCountableDeletions := @p387_l31
 theorem p387_l33 {S : Set ℝ} (discrete : @IsDiscrete ℝ refinedReal S) : S.Countable := by
   by_contra large
   obtain ⟨x,inside,condenses⟩ := p387_l26 large
-  obtain ⟨U,opened,isolates⟩ := isDiscrete_iff_forall_mem_exists_isOpen.mp discrete x inside
+  obtain ⟨U,opened,isolates⟩ :=
+    (@isDiscrete_iff_forall_mem_exists_isOpen ℝ refinedReal S).mp discrete x inside
   have member : x ∈ U := (show x ∈ U ∩ S by rw [isolates]; rfl).1
-  exact p387_l31 condenses (opened.mem_nhds member) (isolates.symm ▸ countable_singleton x)
+  apply p387_l31 condenses (@IsOpen.mem_nhds ℝ refinedReal x U opened member)
+  rw [isolates]
+  exact countable_singleton x
 abbrev CountableDiscreteSubspacesAfterCountableDeletions := @p387_l33
 
 theorem p379_l99 (X : Type*) [Uncountable X] :
