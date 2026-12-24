@@ -60,10 +60,12 @@ theorem problem_9_1_103_note_corrected {M : Type*} [MetricSpace M] [CompleteSpac
 abbrev ClosedBoundedCompactInCompleteBoundedCoverMetric := @problem_9_1_103_note_corrected
 
 theorem problem_9_1_103_busemann_counterexample :
-    letI := asSpace (example_2_2_2 Bool)
+    letI zeroMetric := asSpace (example_2_2_2 Bool)
+    letI := zeroMetric.toUniformSpace.toTopologicalSpace
     LocallyCompactSpace Bool ∧ TopologicalSpace.SeparableSpace Bool ∧
       ¬ TopologicalSpace.MetrizableSpace Bool := by
-  letI := asSpace (example_2_2_2 Bool)
+  letI zeroMetric := asSpace (example_2_2_2 Bool)
+  letI := zeroMetric.toUniformSpace.toTopologicalSpace
   refine ⟨⟨fun _ U near => ⟨U, near, Subset.rfl, (toFinite U).isCompact⟩⟩,
     ⟨⟨univ, countable_univ, dense_univ⟩⟩, fun metrizable => ?_⟩
   exact problem_9_1_5_semimetric.2 isClosed_singleton
@@ -134,7 +136,9 @@ theorem problem_9_1_109 {I : Type*} [Countable I] {A : I → Type*}
   · apply uniformContinuous_pi.mpr
     intro i
     by_cases equal : i = coordinate
-    · subst i; simpa using (uniformContinuous_id : UniformContinuous (id : A coordinate → _))
+    · subst i
+      simp only [Function.update_self]
+      exact uniformContinuous_id
     · simpa [Function.update_of_ne equal] using
         (uniformContinuous_const : UniformContinuous (fun _ : A coordinate => anchor i))
   · intro value; exact Function.update_self _ _ _
