@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 281 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 177 source records
+[issue register](coverage/issues.json) tracks the 176 source records
 that remain open.
 
 ## Source inventory
@@ -25,10 +25,10 @@ counts each source item once, excluding helpers and aliases.
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 252 | 15 | 25 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
-| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
+| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 132 | 3 | 18 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1756** | **103** | **177** |
+| **Total** | **371 of 371 exercise headings** | **1757** | **103** | **176** |
 
 ## Chapter00
 
@@ -1384,6 +1384,13 @@ hemisphere computations. The Stokes work includes a full-space cancellation,
 an outward-first upper-half-space formula, a lower-regularity box reference,
 and the compact coordinate-band calculation via Fubini and the fundamental
 theorem. The last calculation gives a signed sum of graph integrals.
+
+The [endpoint signs](AppendixC/Orientation.lean) on p. 218
+(`p218_l25_exists`) are consistent on overlaps. If a chart on the
+initial ray met a terminal chart at zero, its transition would be
+nonpositive immediately to the right of zero. Its right derivative
+is the positive transition determinant, which forces positive values
+on that same interval. Thus every incident chart gives the same sign.
 
 **Open:** Theorem C.6 for general compact oriented manifolds with boundary
 is not proved. The missing steps include compatible boundary orientations,
