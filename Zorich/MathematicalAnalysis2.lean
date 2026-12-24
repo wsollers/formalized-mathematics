@@ -49,3 +49,4 @@ import Zorich.MathematicalAnalysis2.Chapter09.HomeomorphismTypes
 import Zorich.MathematicalAnalysis2.Chapter09.PathProblems
 import Zorich.MathematicalAnalysis2.Chapter09.Contractions
 import Zorich.MathematicalAnalysis2.Chapter09.Picard
+import Zorich.MathematicalAnalysis2.Chapter09.ExponentialIteration

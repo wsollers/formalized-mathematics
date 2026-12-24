@@ -16,7 +16,8 @@
     {"id":"corollary_9_6_1","pdf":[49,49],"lines":[39,44],"issue":"The compactness definition on PDF 32 permits the empty set. Its image is empty and neither extremum can be attained. The proof needs a nonempty image for the supremum and infimum to belong to it.","counterexample":"corollary_9_6_1_obstruction","correction":"corollary_9_6_1_corrected"},
     {"id":"exercise_9_6_4_d","pdf":[51,51],"lines":[13,14],"issue":"In dimension one a positive-radius Euclidean sphere has two separated points. The path construction works in dimension at least two. The other metric space requested in the second clause is exhibited separately.","counterexample":"exercise_9_6_4_d_obstruction","correction":"exercise_9_6_4_d_corrected"},
     {"id":"theorem_9_7","pdf":[51,52],"lines":[30,41],"issue":"No nonempty hypothesis is printed. The empty metric space is complete and admits a contraction but contains no fixed point. The iteration proof begins by choosing a point.","counterexample":"theorem_9_7_obstruction","correction":"theorem_9_7_corrected"},
-    {"id":"p054_l24","pdf":[54,54],"lines":[10,28],"issue":"After maximizing over x the printed right side still contains x. At the initial point this would force the operator to be constant. The pointwise bound holds before maximizing and the uniform bound uses the radius.","counterexample":"p054_l24_obstruction","correction":"p054_l24_corrected"}
+    {"id":"p054_l24","pdf":[54,54],"lines":[10,28],"issue":"After maximizing over x the printed right side still contains x. At the initial point this would force the operator to be constant. The pointwise bound holds before maximizing and the uniform bound uses the radius.","counterexample":"p054_l24_obstruction","correction":"p054_l24_corrected"},
+    {"id":"p055_l06","pdf":[55,55],"lines":[6,15],"issue":"The scan uses t on the left but x in the polynomials on the right. The second iterate at zero for initial value one differs from the expression evaluated at one. Use the same argument throughout.","counterexample":"p055_l06_obstruction","correction":"p055_l06_corrected"}
   ],
   "exclusions": [
     {"id":"front_matter","pdf":[1,17],"reason":"Cover, publication details, prefaces, contents and blank page."},
@@ -95,6 +96,8 @@
     {"id":"p052_l01","pdf":[52,52],"printed":["35","35"],"lines":[1,2],"reason":"Running head."},
     {"id":"p052_l42","pdf":[52,52],"printed":["35","35"],"lines":[42,42],"reason":"Introduction to the proposition."},
     {"id":"p053_l01","pdf":[53,53],"printed":["36","36"],"lines":[1,2],"reason":"Running head."},
-    {"id":"p054_l01","pdf":[54,54],"printed":["37","37"],"lines":[1,2],"reason":"Running head."}
+    {"id":"p054_l01","pdf":[54,54],"printed":["37","37"],"lines":[1,2],"reason":"Running head."},
+    {"id":"p055_l01","pdf":[55,55],"printed":["38","38"],"lines":[1,2],"reason":"Running head."},
+    {"id":"p055_l18","pdf":[55,55],"printed":["38","38"],"lines":[18,22],"reason":"Historical naming and attribution of the contraction mapping principle."}
   ]
 }

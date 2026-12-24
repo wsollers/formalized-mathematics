@@ -811,3 +811,21 @@ on that open interval has no prescribed endpoint behavior.
 For each x in it restrict both curves to the closed interval
 between x₀ and x and apply uniqueness there. This gives equality
 on the entire neighborhood.
+
+Section 9.7 Example 2 starts at the zero curve. Translation
+and multiplication by the prescribed initial value identify
+each iterate with the corresponding one in Volume I, Appendix F.
+Use p609_l44 for the first three terms, p610_l04_corrected for
+the finite polynomial and p610_l08 for its limit. The indexing
+in Volume II already gives degree n for step n+1. On PDF 55
+the scan names the argument t on the left and x on the right.
+Taking them independently fails already at the second step.
+The formulas with equal arguments and their general term are
+proved separately.
+
+On every short closed segment containing the initial point,
+the contraction theorem gives uniform convergence to the
+unique fixed point. Restriction commutes with iteration, so
+pointwise convergence of the series identifies that fixed point.
+The translated exponential satisfies the differential equation
+and initial condition on the whole line.
