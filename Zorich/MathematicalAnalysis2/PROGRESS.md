@@ -1,7 +1,8 @@
 # Mathematical Analysis II
 
-The source pass covers §§9.1–9.5.2 (printed pp. 1–27,
-PDF 18:1–44:48). The next item is §9.5.3 on PDF 44.
+The source pass covers §§9.1–9.5.3 through Problem 1
+(printed pp. 1–28, PDF 18:1–45:5). The next item is
+Problem 2 on PDF 45.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -22,7 +23,8 @@ Unreviewed material is outside the current counts.
 | §9.4.1 Problems and exercises | 37 | 20 | 0 | 2 | 22 |
 | §9.5.1 Basic definitions and examples | 38–41 | 34 | 3 | 0 | 37 |
 | §9.5.2 The completion of a metric space | 41–44 | 49 | 0 | 2 | 51 |
-| Cumulative | 18–44 | 350 | 6 | 12 | 368 |
+| §9.5.3 Problems and exercises through Problem 1 | 44–45 | 4 | 0 | 0 | 4 |
+| Cumulative | 18–45 | 354 | 6 | 12 | 372 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -173,6 +175,11 @@ Remark 1 needs completeness for the same reason as Proposition 1.
 The supplied arguments identify the closure in any complete
 extension, the real line from rational Cauchy sequences, and
 Lebesgue classes from Riemann classes in the integral distance.
+
+The supplied proof of the nested-ball lemma uses geometric
+radii in the converse direction. Weighted points give a complete
+space with nested closed balls whose intersection is empty when
+the radii stay above one.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

@@ -601,3 +601,16 @@ every bounded continuous function on the line restricted to
 the interval. The standard density of these functions in L¹
 for the restricted finite measure and completeness of L¹
 are the supporting Lebesgue theory for this forward reference.
+
+In §9.5.3 Problem 1(a), radii are positive as in §9.1.
+The forward direction bounds every tail of centers by the
+diameter of its first ball. For the converse take radii 2⁻ⁿ.
+Choose a threshold Nₙ giving a tail of diameter at most half
+that radius. Taking the larger of consecutive thresholds for
+the center index puts it in both tails, so the balls nest.
+
+Part (b) uses a separate copy of the natural numbers with
+weight 1 + 1/(n + 1). Distinct points have distance greater
+than one, forcing any Cauchy sequence to be eventually constant.
+The ball centered at n of radius its weight contains precisely
+the points indexed from n onward.

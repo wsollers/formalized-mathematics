@@ -38,3 +38,4 @@ import Zorich.MathematicalAnalysis2.Chapter09.CompletionUniqueness
 import Zorich.MathematicalAnalysis2.Chapter09.Confinality
 import Zorich.MathematicalAnalysis2.Chapter09.CompletionExistence
 import Zorich.MathematicalAnalysis2.Chapter09.CompletionRemarks
+import Zorich.MathematicalAnalysis2.Chapter09.NestedBalls
