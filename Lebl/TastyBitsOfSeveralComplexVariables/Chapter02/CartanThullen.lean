@@ -58,6 +58,103 @@ private lemma translate_inside (o : IsOpen U) (hx : x ∈ U) {v : Space n}
   apply s
   simpa [D,mem_ball,dist_eq_norm] using l
 
+section RotatedBoxes
+
+-- Align one coordinate axis with the given displacement. The
+-- unitary condition uses the Euclidean norm on the coordinate tuple.
+private lemma alignAxis {v : Space n} (nonzero : v ≠ 0) :
+    ∃ (T : Space n ≃L[ℂ] Space n) (i : Fin n) (z : Space n),
+      (∀ w, ‖euclid n (T w)‖ = ‖euclid n w‖) ∧ T z = v ∧ ∀ j ≠ i, z j = 0 := by
+  obtain ⟨i,_⟩ := Function.ne_iff.mp nonzero
+  let y := euclid n v
+  have hy : y ≠ 0 := fun h => nonzero ((euclid n).injective (h.trans (map_zero _).symm))
+  let unit := (‖y‖ : ℂ)⁻¹ • y
+  have norm : ‖unit‖ = 1 := norm_smul_inv_norm hy
+  let axes := fun _ : Fin n => unit
+  have single : Orthonormal ℂ (({i} : Set (Fin n)).restrict axes) :=
+    ⟨fun _ => norm,fun _ _ ne => (ne (Subsingleton.elim _ _)).elim⟩
+  obtain ⟨B,eq⟩ := single.exists_orthonormalBasis_extension_of_card_eq (by simp)
+  let T := (euclid n).trans (B.repr.symm.toContinuousLinearEquiv.trans (euclid n).symm)
+  have applyT (w) : euclid n (T w) = B.repr.symm (euclid n w) :=
+    (euclid n).apply_symm_apply _
+  let z : Space n := (‖y‖ : ℂ) • (euclid n).symm (EuclideanSpace.single i 1)
+  refine ⟨T,i,z,fun w => by rw [applyT,LinearIsometryEquiv.norm_map],?_,?_⟩
+  · apply (euclid n).injective
+    rw [applyT]
+    unfold z
+    rw [map_smul,(euclid n).apply_symm_apply,map_smul,B.repr_symm_single,eq i (mem_singleton i)]
+    exact smul_inv_smul₀ (Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr hy)) y
+  · intro j ne
+    change (‖y‖ : ℂ) * EuclideanSpace.single i (1 : ℂ) j = 0
+    simp [ne]
+
+-- Enlarge all coordinate moduli by the same positive amount. Even the
+-- closed box stays within the available Euclidean distance.
+private lemma thickenCoordinates (z : Space n) {d : ℝ} (small : ‖euclid n z‖ < d) :
+    ∃ r : Radius n, z ∈ definition_1_1_1 0 r ∧
+      ∀ w ∈ closure (definition_1_1_1 0 r), ‖euclid n w‖ < d := by
+  let corner (t : ℝ) : Space n := fun i => ((‖z i‖ + t : ℝ) : ℂ)
+  have cont : Continuous (fun t => ‖euclid n (corner t)‖) := by unfold corner; fun_prop
+  have atZero : ‖euclid n (corner 0)‖ < d := by
+    rw [norm_euclid] at small ⊢
+    simpa [p013_l45,corner] using small
+  obtain ⟨t,ht,below⟩ := (eventually_mem_nhdsWithin.and
+    ((cont.continuousAt.eventually (gt_mem_nhds atZero)).filter_mono
+      (nhdsWithin_le_nhds (a := 0) (s := Ioi 0)))).exists
+  have positive : 0 < t := ht
+  let r : Radius n := ⟨fun i => ‖z i‖ + t,fun i => by positivity⟩
+  refine ⟨r,fun i => mem_ball_zero_iff.mpr (lt_add_of_pos_right _ positive),?_⟩
+  intro w hw
+  rw [closed_box] at hw
+  refine lt_of_le_of_lt ?_ (show ‖euclid n (corner t)‖ < d from below)
+  rw [norm_euclid,norm_euclid]
+  apply Real.sqrt_le_sqrt
+  refine Finset.sum_le_sum fun i _ => pow_le_pow_left₀ (norm_nonneg _) ?_ _
+  have upper : ‖w i‖ ≤ ‖z i‖ + t := mem_closedBall_zero_iff.mp (hw i)
+  simpa only [corner,Complex.norm_real,Real.norm_eq_abs,
+    abs_of_pos (show 0 < ‖z i‖ + t by positivity)] using upper
+
+-- Page 100, Figure 2.17. The hypothesis is the failure of the
+-- lower-bound formulation of (ii) at the given hull point.
+theorem p100_l12 (o : IsOpen U) (proper : U ≠ univ) (k : p090_l48 K U)
+    (hx : x ∈ definition_2_6_1 U K) {d : ℝ}
+    (bound : ∀ y ∈ K, d ≤ infDist (euclid n y) (euclid n '' frontier U))
+    (closer : infDist (euclid n x) (euclid n '' frontier U) < d) :
+    ∃ (T : Space n ≃L[ℂ] Space n) (r : Radius n) (i : Fin n) (z : Space n),
+      (∀ w, ‖euclid n (T w)‖ = ‖euclid n w‖) ∧ (∀ j ≠ i, z j = 0) ∧
+      z ∈ definition_1_1_1 0 r ∧ x + T z ∈ frontier U ∧
+      p090_l48 ((fun p : Space n × Space n => p.1 + T p.2) ''
+        (K ×ˢ definition_1_1_1 0 r)) U := by
+  obtain ⟨q,hq,_⟩ := exists_mem_frontier_infDist_compl_eq_dist hx.1 proper
+  have ne : (euclid n '' frontier U).Nonempty := ⟨_,mem_image_of_mem _ hq⟩
+  obtain ⟨_,⟨y,hy,rfl⟩,near⟩ := (infDist_lt_iff ne).mp closer
+  have different : y ≠ x := fun e => hy.2 (by rw [o.interior_eq,e]; exact hx.1)
+  obtain ⟨T,i,z,unitary,align,axis⟩ := alignAxis (sub_ne_zero.mpr different)
+  have close : ‖euclid n z‖ < d := by
+    rw [← unitary,align,map_sub,← dist_eq_norm,dist_comm]
+    exact near
+  obtain ⟨r,hit,within⟩ := thickenCoordinates z close
+  refine ⟨T,r,i,z,unitary,axis,hit,by simpa [align] using hy,?_⟩
+  let translate (p : Space n × Space n) := p.1 + T p.2
+  let C := translate '' (closure K ×ˢ closure (definition_1_1_1 0 r))
+  have compact : IsCompact C := (k.1.prod (compact_box _ _)).image (by unfold translate; fun_prop)
+  have all : closure K ⊆ {y | d ≤ distToBoundary U y} :=
+    closure_minimal bound
+      (isClosed_le continuous_const ((continuous_infDist_pt _).comp (euclid n).continuous))
+  have fit : C ⊆ U := by
+    rintro _ ⟨⟨p,w⟩,⟨hp,hw⟩,rfl⟩
+    apply translate_inside o (k.2 hp)
+    rw [unitary]
+    exact (within w hw).trans_le (all hp)
+  have safe : p090_l48 C U := by
+    rw [p090_l48,compact.isClosed.closure_eq]
+    exact ⟨compact,fit⟩
+  exact safe.mono (image_mono (prod_mono subset_closure subset_closure))
+
+abbrev RotatedBoundaryPolydisc := @p100_l12
+
+end RotatedBoxes
+
 private def directionalTerm (f : Space n → ℂ) (k : ℕ) (y v : Space n) :=
   (k.factorial : ℂ)⁻¹ * iteratedDeriv k (f ∘ line y v) 0
 
