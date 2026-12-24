@@ -151,7 +151,10 @@ geometric example applies it with all roots equal to r. Chapters
 1–2 and §§3.1–3.5 no longer import any other textbook.
 The boundedness step in Theorem 3.6.1 (`p067_l19`) uses the local
 Riemann definition and a single approximant within one of the limit.
-The remaining Darboux estimates in §3.6 still use the earlier library.
+The enclosure (`p067_l25`) now shifts step minorants and majorants
+of each late approximant and takes their least upper and greatest
+lower bounds. The subsequent gap and error estimates still use the
+earlier library for general integrating sets.
 
 Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
 a corrected derivative formula for C¹ factors have both been checked.

@@ -617,7 +617,16 @@ approximant with error below one. Its helper `uniformLimitBoundedOn`
 works on any set, including an empty interval. No common bound
 on the approximants is required.
 
-The remaining comparison uses the integral from Analysis I Chapter 11. A map on an interval
+For `p067_l25` the local Darboux integrals on [a,b] are the
+supremum of areas of step minorants and the infimum of areas of
+step majorants. Constant functions supply both kinds of bounds.
+Shifting any minorant of the approximant down by ε gives a minorant
+of the limit, with its area reduced by ε(b−a). Shifting majorants
+up gives the other inequality. Taking the two bounds uses the
+approximant's integrability and also works when a = b.
+
+The later estimates on general sets still use the integral from
+Analysis I Chapter 11. A map on an interval
 can be extended arbitrarily off it, as `Has.congr` preserves the
 integral. The estimates use the width of the box, equal to b−a on a
 closed interval with a≤b. This also handles singleton and empty boxes.

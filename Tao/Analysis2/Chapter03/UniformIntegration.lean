@@ -1,5 +1,5 @@
 import Tao.Analysis2.Chapter03.FunctionSeries
-import Tao.Analysis2.Chapter03.UniformIntegralBounds
+import Tao.Analysis2.Chapter03.DarbouxComparison
 import Tao.Analysis1.Chapter11.Monotone
 
 /-! §3.6. Passing uniform limits through Riemann integration (PDF 67–69).
@@ -17,7 +17,7 @@ private theorem uniformBoundFromIntegrals (h : ∀ n, 0 < n → RI I (F n) (s n)
     (ht : UniformOnSet I F f) : Bound I f :=
   uniformLimitBoundedOn (fun n hn => (h n hn).bound) ht
 
-theorem p067_l25 (h : ∀ n, 0 < n → RI I (F n) (s n)) (ht : UniformOnSet I F f)
+private theorem encloseIntegralsOnSet (h : ∀ n, 0 < n → RI I (F n) (s n)) (ht : UniformOnSet I F f)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ N : ℕ, 0 < N ∧ ∀ n > N,
       s n - ε * width I ≤ lower id I f ∧ lower id I f ≤ upper id I f ∧
@@ -37,12 +37,10 @@ theorem p067_l25 (h : ∀ n, 0 < n → RI I (F n) (s n)) (ht : UniformOnSet I F 
     change f x ≤ F n x + ε
     linarith [(abs_lt.mp (he x hx)).1]
 
-abbrev EncloseDarbouxIntegrals := @p067_l25
-
 theorem p067_l62 (h : ∀ n, 0 < n → RI I (F n) (s n)) (ht : UniformOnSet I F f)
     {ε : ℝ} (hε : 0 < ε) :
     0 ≤ upper id I f - lower id I f ∧ upper id I f - lower id I f ≤ 2 * ε * width I := by
-  obtain ⟨N,_,hN⟩ := p067_l25 h ht hε
+  obtain ⟨N,_,hN⟩ := encloseIntegralsOnSet h ht hε
   obtain ⟨hl,hm,hu⟩ := hN (N+1) (by omega)
   exact ⟨sub_nonneg.mpr hm,by linarith⟩
 
@@ -51,7 +49,7 @@ abbrev DarbouxGapEstimate := @p067_l62
 theorem p067_l75 (h : ∀ n, 0 < n → RI I (F n) (s n)) (ht : UniformOnSet I F f)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ N : ℕ, 0 < N ∧ ∀ n ≥ N, |s n - lower id I f| ≤ ε * width I := by
-  obtain ⟨N,_,hN⟩ := p067_l25 h ht hε
+  obtain ⟨N,_,hN⟩ := encloseIntegralsOnSet h ht hε
   refine ⟨N+1,by omega,fun n hn => ?_⟩
   obtain ⟨hl,hm,hu⟩ := hN n (by omega)
   exact abs_le.mpr ⟨by linarith,by linarith⟩
