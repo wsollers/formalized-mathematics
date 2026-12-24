@@ -8,16 +8,22 @@ variable {X : Type*} [TopologicalSpace X]
 theorem problem_5_4_105_a [T2Space X] [CompactSpace X] [Infinite X] :
     @T1Space X .cofinite ∧ Continuous[inferInstance,.cofinite] (id : X → X) ∧
     Function.Injective (id : X → X) ∧ ¬ @IsEmbedding X X inferInstance .cofinite id := by
-  refine ⟨p067_l08 _,continuous_id_of_le problem_4_1_5,Function.injective_id,fun embedding => ?_⟩
-  exact p067_l26 X (by rw [← embedding.eq_induced.trans induced_id]; infer_instance)
+  refine ⟨p067_l08 _,continuous_id_of_le problem_4_1_5,Function.injective_id,?_⟩
+  rintro ⟨⟨inducedEq⟩,_⟩
+  have same := inducedEq.trans (@induced_id X .cofinite)
+  apply p067_l26 X
+  rw [← same]
+  infer_instance
 abbrev CompactInjectionIntoTOneNeedNotEmbed := @problem_5_4_105_a
 theorem problem_5_4_105_b [T2Space X] [CompactSpace X] [Nontrivial X] :
     @RegularSpace X ⊤ ∧ Continuous[inferInstance,⊤] (id : X → X) ∧
     Function.Injective (id : X → X) ∧ ¬ @IsEmbedding X X inferInstance ⊤ id := by
-  refine ⟨p068_l33 _,continuous_id_of_le le_top,Function.injective_id,fun embedding => ?_⟩
+  refine ⟨p068_l33 _,continuous_id_of_le le_top,Function.injective_id,?_⟩
+  rintro ⟨⟨inducedEq⟩,_⟩
+  have same := inducedEq.trans (@induced_id X ⊤)
   obtain ⟨x,y,different⟩ := exists_pair_ne X
   have opened : IsOpen[⊤] ({x}ᶜ : Set X) := by
-    rw [← embedding.eq_induced.trans induced_id]; exact isOpen_compl_singleton
+    rw [← same]; exact isOpen_compl_singleton
   rcases (isOpen_top_iff _).mp opened with empty | whole
   · exact eq_empty_iff_forall_notMem.mp empty y different.symm
   · exact (eq_univ_iff_forall.mp whole x) rfl
@@ -38,7 +44,7 @@ theorem problem_5_4_106_a (kc : CompactSetsClosed X) : UniqueSequences X := by
   have hit : y ∈ insert x (range v) := closed.closure_subset
     (mem_closure_of_tendsto (second.comp (tendsto_add_atTop_nat N))
       (Eventually.of_forall fun n => .inr (mem_range_self n)))
-  obtain ⟨n,equal⟩ := hit.resolve_left different.symm
+  obtain ⟨n,equal⟩ := hit.resolve_left (Ne.symm different)
   exact late (n+N) (Nat.le_add_left _ _) equal
 abbrev CompactClosedGivesUniqueSequenceLimits := @problem_5_4_106_a
 theorem problem_5_4_106_b (kc : CompactSetsClosed X) : T1Space X :=
@@ -87,7 +93,7 @@ theorem problem_5_4_106_g (X : Type*) : @CompactSetsClosed X (CocountableTopolog
 abbrev CocountableSpacesKC := problem_5_4_106_g
 theorem problem_5_4_106_h : (@T1Space ℕ .cofinite ∧ ¬ @CompactSetsClosed ℕ .cofinite) ∧
     (@CompactSetsClosed ℝ (CocountableTopology ℝ) ∧ ¬ @T2Space ℝ (CocountableTopology ℝ)) :=
-  ⟨⟨problem_4_1_117_c.1,fun kc => problem_4_1_117_c.2 (problem_5_4_106_a kc)⟩,
+  ⟨⟨problem_4_1_117_c.1,fun kc => problem_4_1_117_c.2 (@problem_5_4_106_a ℕ .cofinite kc)⟩,
     problem_5_4_106_g ℝ,(problem_4_1_117_d ℝ).2⟩
 abbrev StrictCompactClosedSeparationHierarchy := problem_5_4_106_h
 
@@ -118,6 +124,7 @@ theorem problem_5_4_117_c [NoncompactSpace X] (finite : Pseudofinite X) :
 abbrev CompactComplementsAreCofiniteInPseudofinite := @problem_5_4_117_c
 
 theorem problem_5_4_204 : @Pseudofinite ℕ DensityTopology := by
+  classical
   letI : TopologicalSpace ℕ := DensityTopology
   intro K compact
   by_contra infinite
