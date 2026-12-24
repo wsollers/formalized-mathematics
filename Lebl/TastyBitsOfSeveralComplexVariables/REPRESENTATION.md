@@ -479,8 +479,13 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   gives the negative side `r < 0`, with continuity on `r ≤ 0` in the
   chosen neighborhood. Negating the equation reverses the sides. When
   both signs occur the same approximating sequence can fill both sides.
-  The transfer arguments quantify over all sequences **after** choosing
-  the open patch; they do not assert polynomial density there.
+  Theorem 3.4.1(i) chooses one open neighborhood before quantifying over
+  the defining equation and trace. `DefinesOn` records the conditions
+  of Definition 2.2.1 on this prescribed neighborhood. The quotient of
+  two equations has locally constant sign by Exercise 2.2.2(a), so a
+  connected ball suffices for the choice of orientation. The transfer
+  arguments use the polynomials supplied by Theorem 3.3.1 on its fixed
+  compact patch.
 - Sphere examples use the Euclidean norm. The Hopf test takes `k+1`
   for `k : ℕ`, never the constant coefficient. The radial Cauchy formula
   recovers an existing extension; joint holomorphy for arbitrary smooth
