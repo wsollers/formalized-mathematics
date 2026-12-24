@@ -395,3 +395,21 @@ selection of traces covers that remainder. Relative compactness
 of a neighborhood separates an old point from none by taking the
 complement of its closure. If some neighborhood of none missed
 the old points, all of X would be compact. This proves density.
+
+## Connected topological spaces
+
+Definition 1 in §9.4 excludes a proper nonempty clopen subset
+and so allows the empty space. In Mathlib this convention is
+`PreconnectedSpace` and `IsPreconnected`. The nonemptiness
+condition in the printed real line proposition is retained
+explicitly for the endpoint classification.
+
+As in the proof at PDF 36:31–37:11, a missing point in an
+interval separates the set by two open rays. For the converse
+write the relatively closed pieces as traces of ambient closed
+sets A and B. Only disjointness on E is used. The intervals
+[a,b] and [c₁,b] lie in E, so the supremum and infimum in
+the proof belong to their respective pieces. Any point strictly
+between them contradicts one of the extremal bounds. The
+classification records each endpoint separately by membership
+of the infimum and supremum whenever that side is bounded.
