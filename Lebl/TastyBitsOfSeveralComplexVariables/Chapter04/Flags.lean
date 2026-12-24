@@ -98,4 +98,58 @@ theorem exercise_4_5_11_counterexample :
   exact absurd impossible (by decide)
 abbrev OverlargeSectionDimensionIsVacuous := exercise_4_5_11_counterexample
 
+-- Put k free coordinates after m zero coordinates. This is the linear
+-- chart used by the coordinate flag argument with every translation zero.
+private def flagAxes (k : ℕ) : (m : ℕ) → Space k →ₗ[ℂ] Space (k+m)
+  | 0 => LinearMap.id
+  | j+1 => (insertZero (k+j)).comp (flagAxes k j)
+
+private lemma flagAxes_injective (k m : ℕ) : Injective (flagAxes k m) := by
+  induction m with
+  | zero => exact injective_id
+  | succ j ih => exact (insertZero_injective _).comp ih
+
+private lemma flagAxes_eq (k m : ℕ) (z : Space k) :
+    embedTail k m 0 z = flagAxes k m z := by
+  induction m with
+  | zero => rfl
+  | succ j ih =>
+    change face 0 (embedTail k j 0 z) = face 0 (flagAxes k j z)
+    rw [ih]
+
+theorem exercise_4_5_7 (domain : Chapter00.p006_l08 U) (A : AffineChart k n)
+    (pos : 1 ≤ k) (small : k ≤ n-1)
+    (van : ∀ j, 1 ≤ j → j < n → Subsingleton (Dolbeault domain.1 0 j)) :
+    (∀ j, 1 ≤ j → j < k → Subsingleton (Dolbeault (p149_l03 A domain.1) 0 j)) ∧
+      p146_l12 A U := by
+  obtain ⟨m,rfl⟩ := Nat.exists_eq_add_of_le (show k ≤ n by omega)
+  obtain ⟨L,axes⟩ := adaptedFrame A (flagAxes k m) (flagAxes_injective k m)
+  let H := Adapted.forward A.origin L
+  let V := H ⁻¹' U
+  have frame (z : Space k) : H (embedTail k m 0 z) = place A z := by
+    rw [flagAxes_eq]
+    unfold H Adapted.forward place
+    rw [axes]
+  have sectionEq : embedTail k m 0 ⁻¹' V = place A ⁻¹' U := by
+    ext z
+    change H (embedTail k m 0 z) ∈ U ↔ place A z ∈ U
+    rw [frame]
+  obtain ⟨⟨_,descend⟩,extend⟩ := exercise_4_5_7_coordinate pos (0 : Space m)
+    (Adapted.opened domain.1 A.origin L) (fun j lower upper =>
+      Adapted.transfer domain.1 A.origin L (van j lower upper))
+  refine ⟨fun j lower upper => Adapted.vanishing_congr sectionEq (descend j lower upper),?_⟩
+  intro f d
+  have h : DifferentiableOn ℂ f (embedTail k m 0 ⁻¹' V) := by rwa [sectionEq]
+  obtain ⟨g,dg,agree⟩ := extend f h
+  refine ⟨g ∘ Adapted.backward A.origin L,
+    dg.comp (Adapted.backward_diff A.origin L).differentiableOn
+      (Adapted.back_mem A.origin L),fun z hz => ?_⟩
+  have hit : z ∈ embedTail k m 0 ⁻¹' V := by rwa [sectionEq]
+  have inverse : Adapted.backward A.origin L (place A z) = embedTail k m 0 z := by
+    rw [← frame]
+    exact Adapted.left A.origin L _
+  rw [comp_apply,comp_apply,inverse]
+  exact agree hit
+abbrev ExtensionAlongAffineFlag := @exercise_4_5_7
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter04
