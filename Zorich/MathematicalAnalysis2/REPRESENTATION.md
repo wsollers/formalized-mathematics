@@ -1378,3 +1378,10 @@ in (10.10). The coordinate vector with Lean index i has norm one
 and is sent to i + 1 times itself. By (10.26) this bounds the norm
 below by every natural number. The space cannot be finite dimensional
 by the preceding result. The claim and the example share one proof.
+
+PDF 70:31–33 uses the functional of Example 2 and the maximum
+norm of (10.11). The specified point witnesses nonemptiness of the
+interval. Evaluation has absolute value at most one on the unit
+ball and exactly one for functions taking value one at that point.
+The constant function one is on the unit sphere, so (10.26)
+gives the asserted equality, including on a singleton interval.

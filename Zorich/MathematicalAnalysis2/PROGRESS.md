@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2.1 and §10.2.2 through Example 1′
-(printed pp. 1–53, PDF 18:1–70:30). The next passage begins at PDF 70:31.
+The source pass covers Chapter 9, §10.1, §10.2.1 and §10.2.2 through Example 2′
+(printed pp. 1–53, PDF 18:1–70:33). The next passage begins at PDF 70:34.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -34,8 +34,8 @@ Unreviewed material is outside the current counts.
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
 | §10.2.1 Definitions and examples | 66–68 | 22 | 1 | 0 | 23 |
-| §10.2.2 The norm of a transformation through Example 1′ | 68–70 | 15 | 1 | 1 | 17 |
-| Cumulative | 18–70 | 631 | 15 | 28 | 674 |
+| §10.2.2 The norm of a transformation through Example 2′ | 68–70 | 16 | 1 | 1 | 18 |
+| Cumulative | 18–70 | 632 | 15 | 28 | 675 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -462,6 +462,10 @@ bounds the supremum in (10.25).
 [UnboundedSequenceOperator](Chapter10/UnboundedSequenceOperator.lean)
 proves Example 1′ with the finite sequences of Example 1 inside ℓᵖ.
 The preceding claim `p070_l21` refers to this same example.
+
+[EvaluationNorm](Chapter10/EvaluationNorm.lean) proves Example 2′
+for the maximum norm. The constant function one realizes the
+upper bound for evaluation anywhere in the interval.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
