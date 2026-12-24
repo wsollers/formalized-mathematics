@@ -678,6 +678,9 @@ its partial sums starting with the degree-zero contribution r.
 
 The trigonometric counterexample uses the positive square root and
 its reciprocal for the two half powers of the positive index.
+The chain rule supplies a factor of n. Cancelling against the
+positive square root gives √n. Restricting the derivative on the
+line to [0,2π] justifies the endpoint calculation at zero.
 The rounded corner uses the relative derivative of Analysis I, with
 zero interior to the segment. The derivatives throughout the limit
 theorems are expressed by `Antiderivative`, the pointwise relative

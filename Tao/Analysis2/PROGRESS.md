@@ -174,6 +174,9 @@ fundamental theorem on this interval. Example 3.6.3
 The 84 modules linked to source records through §3.6 are now
 independent of Analysis I. The helper module `UniformIntegration` still serves
 later applications written with the earlier integral representation.
+In §3.7 the sine derivative (`p069_l26`) is calculated on the real
+line and restricted to the full period, including zero. The sine
+counterexample is independent of the earlier volume.
 
 Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
 a corrected derivative formula for C¹ factors have both been checked.
