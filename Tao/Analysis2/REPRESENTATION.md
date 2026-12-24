@@ -889,3 +889,23 @@ for the complex input used throughout the surrounding discussion.
 The doubly infinite sums use symmetric truncations as on PDF 120.
 For a polynomial, all larger truncations agree exactly with the
 original function and its squared norm, respectively.
+
+## §5.4 Periodic convolution and uniform approximation
+
+The convolution integral runs over one period. For continuity use
+boundedness and the uniform continuity obtained by translating nearby
+arguments into one compact interval. For commutativity substitute a
+reflected argument and move one piece of the interval by a period.
+Convolution with a character extracts the corresponding coefficient.
+
+Expand the squared character sum against its conjugate. The last
+row and column add one term for each frequency in the preceding band,
+giving the triangular Fejér weights. For nonintegral arguments telescope
+and factor at half angles. At integer arguments sum ones directly.
+The constant coefficient gives mass one. The closed tail estimate
+includes both endpoints, with strict slack in the choice of cutoff.
+
+For the approximation theorem split the weighted error at δ and 1−δ.
+Use uniform continuity at each end, translating the final segment by
+one, and smallness of the kernel in the middle. Rescale by 2M+2 to
+obtain the requested tolerance and the closure formulation.

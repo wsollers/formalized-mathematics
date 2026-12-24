@@ -145,3 +145,12 @@ import Tao.Analysis2.Chapter05.TrigPolynomialExamples
 import Tao.Analysis2.Chapter05.CharacterOrthogonality
 import Tao.Analysis2.Chapter05.FiniteFourierCoefficients
 import Tao.Analysis2.Chapter05.FiniteFourierInversion
+import Tao.Analysis2.Chapter05.PeriodicConvolution
+import Tao.Analysis2.Chapter05.ConvolutionLaws
+import Tao.Analysis2.Chapter05.ConvolutionTrigPolynomial
+import Tao.Analysis2.Chapter05.FejerSquare
+import Tao.Analysis2.Chapter05.FejerKernel
+import Tao.Analysis2.Chapter05.FejerGeometricSum
+import Tao.Analysis2.Chapter05.FejerEstimates
+import Tao.Analysis2.Chapter05.WeightedConvolutionError
+import Tao.Analysis2.Chapter05.PeriodicApproximation

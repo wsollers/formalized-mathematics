@@ -44,7 +44,8 @@
 | 5 | §5.2 norm comparison, metric and Exercises 5.2.3–4 and 5.2.6(a) on PDF 111–113 | 11 | 0 | 0 |
 | 5 | §5.2 Remarks 5.2.9–10 and Exercises 5.2.5 and 5.2.6(b–d) on PDF 112–113 | 6 | 0 | 0 |
 | 5 | §5.3 including Exercises 5.3.1–3 on PDF 113–116 | 28 | 0 | 0 |
-| **Total** | **996 records** | **987** | **0** | **9** |
+| 5 | §5.4 including Exercises 5.4.1–3 on PDF 116–120 | 33 | 0 | 0 |
+| **Total** | **1029 records** | **1020** | **0** | **9** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
@@ -89,5 +90,6 @@ Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)
 are proved. The square wave and two spike constructions complete
 Exercises 5.2.5–6 and Remarks 5.2.9–10. All three exercises
-of §5.3 are proved. Next is §5.4 on PDF 116.
+of §5.3 are proved. The periodic Weierstrass theorem and
+all three exercises of §5.4 are proved. Next is §5.5 on PDF 120.
 Only the page map has been recorded for Chapters 6–8.
