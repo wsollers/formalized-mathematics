@@ -30,11 +30,20 @@ theorem problem_6_5_2 : Isometry (Subtype.val : Ico (0:ℝ) 1 → ℝ) ∧
 abbrev IsometricInclusionNeitherOpenNorClosed := problem_6_5_2
 end Distances
 
+private theorem identityNotQuotient (source : TopologicalSpace Bool)
+    (opened : IsOpen[source] ({true} : Set Bool)) :
+    ¬ @IsQuotientMap Bool Bool source ⊤ id := by
+  rintro ⟨⟨same⟩,_⟩
+  rw [@coinduced_id Bool source] at same
+  rw [← same] at opened
+  rcases (isOpen_top_iff _).mp opened with empty | full
+  · exact (singleton_nonempty _).ne_empty empty
+  exact Bool.false_ne_true (show false ∈ ({true} : Set Bool) by rw [full]; trivial)
+
 theorem problem_6_5_3 : @CompactSpace Bool ⊥ ∧ Continuous[⊥,⊤] (@id Bool) ∧
     Surjective (@id Bool) ∧ ¬ @IsQuotientMap Bool Bool ⊥ ⊤ id := by
-  refine ⟨by letI : TopologicalSpace Bool := ⊥; infer_instance,continuous_bot,surjective_id,
-    fun quotient => ?_⟩
-  exact top_ne_bot (by simpa using quotient.eq_coinduced)
+  exact ⟨by letI : TopologicalSpace Bool := ⊥; infer_instance,continuous_bot,surjective_id,
+    identityNotQuotient ⊥ (by trivial)⟩
 abbrev CompactSurjectionWithoutHausdorffTarget := problem_6_5_3
 
 abbrev isolatedOrigin := SimpleExtension (inferInstance : TopologicalSpace (ℝ × ℝ)) {(0,0)}
@@ -44,18 +53,19 @@ theorem problem_6_5_8 : @IsQuotientMap _ _ isolatedOrigin inferInstance
     (Prod.fst : ℝ × ℝ → ℝ) := by
   have refines : isolatedOrigin ≤ (inferInstance : TopologicalSpace (ℝ × ℝ)) := inf_le_left
   have sectionMap : Continuous[inferInstance,isolatedOrigin] (fun x : ℝ => (x,(1:ℝ))) := by
-    apply continuous_iff_continuousAt.mpr
+    apply (@continuous_iff_continuousAt ℝ (ℝ × ℝ) inferInstance isolatedOrigin
+      (fun x => (x,(1:ℝ)))).mpr
     intro x
     unfold ContinuousAt
     rw [p111_l37 (show (x,(1:ℝ)) ∉ ({(0,0)} : Set (ℝ × ℝ)) by simp)]
     exact (continuous_id.prodMk continuous_const).continuousAt
-  refine ⟨problem_6_5_10 (continuous_le_dom refines continuous_fst) sectionMap (fun _ => rfl),
+  refine ⟨problem_6_5_10 (source := isolatedOrigin) (f := Prod.fst)
+    (continuous_le_dom refines continuous_fst) sectionMap (fun _ => rfl),
     fun opened => ?_,fun closed => ?_⟩
-  · have image := opened _ (extraOpen _ _)
+  · have image := opened _ (extraOpen inferInstance ({(0,0)} : Set (ℝ × ℝ)))
     rw [image_singleton] at image
     exact not_isOpen_singleton (0:ℝ) image
-  have image := closed _ (p121_l13.1.preimage (continuous_id_of_le refines))
-  change IsClosed (Prod.fst '' hyperbola) at image
+  have image := closed hyperbola (p121_l13.1.mono refines)
   rw [p121_l13.2] at image
   exact not_isOpen_singleton (0:ℝ) (isClosed_compl_iff.mp image)
 abbrev IsolatedOriginProjectionQuotientOnly := problem_6_5_8
@@ -89,7 +99,7 @@ theorem problem_6_5_107_a {S : Set X} {a b : X} (limit : a ∈ closure S) (insid
     Quotient.sound (.inr ⟨hx,inside⟩)
   change ClassProjection (collapse S) x ∈ V at member
   rw [same] at member
-  exact eventually_of_forall (fun _ => member)
+  exact mem_of_superset univ_mem (fun _ _ => member)
 abbrev CollapsedClassConstantSequenceConverges := @problem_6_5_107_a
 theorem problem_6_5_107_b {S : Set X} {a b : X} (inside : b ∈ S)
     (noLimit : ¬ ∃ u : ℕ → X, (∀ n, u n ∈ S) ∧ Tendsto u atTop (𝓝 a)) :
@@ -105,20 +115,16 @@ abbrev NoSequenceOfRepresentatives := @problem_6_5_107_b
 theorem problem_6_5_205 : Continuous[inferInstance,⊤] (@id Bool) ∧ Surjective (@id Bool) ∧
     @Chapter04.AlmostOpen Bool Bool inferInstance ⊤ id ∧
     ¬ @IsQuotientMap Bool Bool inferInstance ⊤ id := by
-  refine ⟨continuous_top,surjective_id,fun x U near => ?_,fun quotient => ?_⟩
-  · suffices full : @closure Bool ⊤ (id '' U) = univ by rw [full]; exact univ_mem
-    apply eq_univ_of_forall
-    intro y
-    apply mem_closure_iff.mpr
-    intro V opened member
-    rcases (isOpen_top_iff _).mp opened with empty | full
-    · exact False.elim (by simp [empty] at member)
-    exact ⟨x,by rw [full]; trivial,mem_image_of_mem id (mem_of_mem_nhds near)⟩
-  have opened := quotient.isCoinducing.isOpen_preimage.mp
-    (show IsOpen (id ⁻¹' ({true} : Set Bool)) from isOpen_discrete _)
+  refine ⟨continuous_top,surjective_id,fun x U near => ?_,
+    identityNotQuotient inferInstance (isOpen_discrete _)⟩
+  suffices full : @closure Bool ⊤ (id '' U) = univ by rw [full]; exact univ_mem
+  apply eq_univ_of_forall
+  intro y
+  apply (@_root_.mem_closure_iff Bool ⊤ _ _).mpr
+  intro V opened member
   rcases (isOpen_top_iff _).mp opened with empty | full
-  · exact (singleton_nonempty _).ne_empty empty
-  exact Bool.false_ne_true (show false ∈ ({true} : Set Bool) by rw [full]; trivial)
+  · simp [empty] at member
+  exact ⟨x,by rw [full]; trivial,mem_image_of_mem id (mem_of_mem_nhds near)⟩
 abbrev AlmostOpenSurjectionNotQuotient := problem_6_5_205
 
 def problem_6_5_212_def (f : X → Y) := ∀ y ∈ range f, ∀ U ∈ 𝓝ˢ (f ⁻¹' {y}), f '' U ∈ 𝓝 y
