@@ -27,7 +27,7 @@ theorem p068_l55 (hr : 0 < r) (hr' : r < 1) :
   · omega
   have h := hb n (by omega) x
   change |geometricPartial n x - (x : ℝ)/(1-x)| < ε at h
-  change |Prefix (fun i => (x : ℝ)^i) (n+1) - 1/(1-x)| < ε
+  change |(∑ i ∈ Finset.range (n+1), (x : ℝ)^i) - 1/(1-x)| < ε
   have hx : (x : ℝ) < 1 := x.property.2.trans_lt hr'
   have he : 1 / (1 - (x : ℝ)) = x.val/(1-x) + 1 := by
     field_simp [sub_ne_zero.mpr hx.ne']

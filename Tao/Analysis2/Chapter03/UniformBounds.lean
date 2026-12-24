@@ -8,7 +8,7 @@ namespace Tao.Analysis2.Chapter03
 
 noncomputable section
 
-open Chapter01 Chapter02 Set Filter Topology Tao.Analysis1.Chapter07
+open Chapter01 Chapter02 Set Filter Topology
 
 variable {X Y : Type*} {ρ : Y → Y → ℝ} {F : ℕ → X → Y} {f : X → Y}
 
@@ -73,7 +73,7 @@ theorem exercise_3_3_7 :
       induction k with
       | zero => simp
       | succ k ih =>
-        rw [prefix_succ,Nat.cast_succ]
+        rw [Finset.sum_range_succ, Nat.cast_succ]
         apply (abs_add_le ..).trans (add_le_add ih _)
         rw [abs_pow]
         exact pow_le_one₀ (abs_nonneg _) hx.le

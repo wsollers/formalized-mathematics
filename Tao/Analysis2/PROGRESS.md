@@ -123,7 +123,9 @@ indiscrete pair. The corrected criterion is proved for any domain.
 In Example 3.2.4 (`example_3_2_4`), the proof of pointwise decay below
 one now uses the limit of the decreasing powers and its shift.
 The unequal iterated limits at `p057_l27` are proved directly from
-Example 3.2.5.
+Example 3.2.5. Exercise 3.2.2(c) on the open interval
+(`exercise_3_2_2_c`) now uses finite geometric sums and the
+pointwise decay from part (b).
 In §3.3 the empty target exposes an exception to the covering ball
 criterion. Both formulations of boundedness preservation are proved.
 

@@ -498,8 +498,13 @@ All integrals use Analysis I Chapter 11. The suggested continuous variant
 is supplied here by differentiating x^(n+1)(2−x^(n+1)) on [0,1].
 The moving bump uses convergence of symmetric Riemann truncations with
 real radii increasing to infinity. The geometric sums in Exercise 3.2.2
-are prefixes of the powers starting at exponent one. Restoring the
-constant term aligns them with Analysis I Lemma 7.3.3.
+start at exponent one. In the open-interval case, restoring the
+constant term gives the finite geometric sum. Multiplying by 1 − x
+and subtracting the constant contribution leaves x − x^(N+1).
+The powers tend to zero for every fixed x in (−1,1). Uniform
+convergence would eventually put successive partial sums within
+1/4 of the same value at each x, whereas arbitrarily near one their
+difference can exceed 1/2.
 
 ## §3.3 Uniform limits and continuity
 
