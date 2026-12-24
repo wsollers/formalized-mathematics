@@ -333,4 +333,93 @@ theorem p155_l22 :
   exact noContinuousSlitSplitting v (fun i => (d i).continuousOn) nz e
 abbrev ObstructedMultiplicativeCousin := p155_l22
 
+-- Descend a continuous solution from an arbitrary refinement. The
+-- transition from the chosen finer chart to i corrects its local factor.
+private lemma descendContinuousSolution {κ : Type*} (B : Cover U κ) (p : κ → ι)
+    (sub : ∀ k, B.W k ⊆ A.W (p k)) (d : CousinIIData A h)
+    (f : κ → Space n → ℂ) (c : ∀ k, ContinuousOn (f k) (B.W k))
+    (r : ∀ k l, EqOn (fun z => exp (f k z) / exp (f l z)) (h (p k) (p l))
+      (B.W k ∩ B.W l)) :
+    ∃ v : ι → Space n → ℂ, (∀ i, ContinuousOn (v i) (A.W i)) ∧
+      (∀ i z, z ∈ A.W i → v i z ≠ 0) ∧
+      ∀ i j, EqOn (fun z => v i z / v j z) (h i j) (A.W i ∩ A.W j) := by
+  classical
+  have product (i j k z) (hi : z ∈ A.W i) (hj : z ∈ A.W j) (hk : z ∈ A.W k) :
+      h i j z * h j k z = h i k z := by
+    apply mul_right_cancel₀ (d.2.1 k i z hk hi).1
+    rw [d.2.2 i j k z hi hj hk,(d.2.1 i k z hi hk).2]
+  let v (i : ι) (z : Space n) := if hz : z ∈ U then
+    h i (p (B.hit z hz).choose) z * exp (f (B.hit z hz).choose z) else 0
+  have localEq (i k) :
+      EqOn (v i) (fun z => h i (p k) z * exp (f k z)) (A.W i ∩ B.W k) := by
+    intro z hz
+    have hu := A.sub i hz.1
+    let l := (B.hit z hu).choose
+    have hl : z ∈ B.W l := (B.hit z hu).choose_spec
+    have t : exp (f l z) / exp (f k z) = h (p l) (p k) z := r l k ⟨hl,hz.2⟩
+    simp only [v,dif_pos hu]
+    rw [← product i (p l) (p k) z hz.1 (sub l hl) (sub k hz.2),mul_assoc,← t,
+      div_mul_cancel₀ _ (exp_ne_zero _)]
+  refine ⟨v,fun i z hz => ?_,fun i z hz => ?_,fun i j z hz => ?_⟩
+  · obtain ⟨k,hk⟩ := B.hit z (A.sub i hz)
+    have localFormula := ((d.1 i (p k)).continuousOn.mono
+      (inter_subset_inter (Subset.refl _) (sub k))).mul ((c k).cexp.mono inter_subset_right)
+    exact ((localFormula.congr (localEq i k)).continuousAt
+      (((A.op i).inter (B.op k)).mem_nhds ⟨hz,hk⟩)).continuousWithinAt
+  · obtain ⟨k,hk⟩ := B.hit z (A.sub i hz)
+    rw [localEq i k ⟨hz,hk⟩]
+    exact mul_ne_zero (d.2.1 _ _ z hz (sub k hk)).1 (exp_ne_zero _)
+  obtain ⟨k,hk⟩ := B.hit z (A.sub i hz.1)
+  dsimp only
+  rw [localEq i k ⟨hz.1,hk⟩,localEq j k ⟨hz.2,hk⟩]
+  apply (div_eq_iff (mul_ne_zero (d.2.1 _ _ z hz.2 (sub k hk)).1 (exp_ne_zero _))).mpr
+  rw [← mul_assoc,product i j (p k) z hz.1 hz.2 (sub k hk)]
+
+-- If every integral defect vanished, the logarithms would form a
+-- smooth additive cocycle. A partition of unity would split it, even
+-- without any assumption on Dolbeault cohomology.
+theorem p155_l31 :
+    ∃ (U : Set (Space 2)) (B : Cover U U), ∃ h,
+      Chapter02.DomainOfHolomorphy U ∧ CousinIIData B h ∧
+      (∀ i, Convex ℝ (B.W i)) ∧
+      (∃ g : U → U → Space 2 → ℂ, ∀ i j, g i j = -g j i ∧
+        DifferentiableOn ℂ (g i j) (B.W i ∩ B.W j) ∧
+        EqOn (fun z => exp (g i j z)) (h i j) (B.W i ∩ B.W j)) ∧
+      ∀ g : U → U → Space 2 → ℂ,
+        (∀ i j, ContinuousOn (g i j) (B.W i ∩ B.W j) ∧
+          EqOn (fun z => exp (g i j z)) (h i j) (B.W i ∩ B.W j)) →
+        ∃ i j k z, z ∈ B.W i ∧ z ∈ B.W j ∧ z ∈ B.W k ∧
+          ∃ m : ℤ, m ≠ 0 ∧ g i j z + g j k z + g k i z = m * (2 * π * I) := by
+  obtain ⟨B,p,b,refineCover,branch⟩ := p155_l27 slitData
+  have sub (i) := (refineCover i).2.1
+  let h (i j) := transition (p i) (p j)
+  have d : CousinIIData B h :=
+    ⟨fun i j => (slitData.1 _ _).mono (inter_subset_inter (sub i) (sub j)),
+     fun i j z hi hj => slitData.2.1 _ _ z (sub i hi) (sub j hj),
+     fun i j k z hi hj hk => slitData.2.2 _ _ _ z (sub i hi) (sub j hj) (sub k hk)⟩
+  refine ⟨puncturedProduct,B,h,puncturedProduct_holomorphy,d,
+    fun i => (refineCover i).2.2,⟨b,branch⟩,fun g logs => ?_⟩
+  by_contra noDefect
+  have triple (i j k z) (hi : z ∈ B.W i) (hj : z ∈ B.W j) (hk : z ∈ B.W k) :
+      g i j z + g j k z + g k i z = 0 := by
+    obtain ⟨m,e⟩ := p155_l30 d (g := g) (fun i j => (logs i j).2) hi hj hk
+    have zero : m = 0 := Classical.byContradiction fun ne => noDefect ⟨i,j,k,z,hi,hj,hk,m,ne,e⟩
+    simpa [zero] using e
+  have cocycle : additive B g := by
+    refine ⟨fun i j z hi hj => ?_,triple⟩
+    linear_combination triple i j i z hi hj hi - triple i i i z hi hi hi / 3
+  have regular (i j) := continuous_log_holo ((B.op i).inter (B.op j))
+    (logs i j).1 ((d.1 i j).congr (logs i j).2)
+  obtain ⟨f,s,r⟩ := lemma_4_6_4 B cocycle fun i j => holo_smooth
+    ((B.op i).inter (B.op j)) (regular i j)
+  have ratio (i j) : EqOn (fun z => exp (f i z) / exp (f j z)) (h i j) (B.W i ∩ B.W j) := by
+    intro z hz
+    dsimp only
+    rw [← exp_sub,show f i z - f j z = g i j z from r i j hz]
+    exact (logs i j).2 hz
+  obtain ⟨v,c,nz,e⟩ := descendContinuousSolution B p sub slitData f
+    (fun i => (s i).continuousOn) ratio
+  exact noContinuousSlitSplitting v c nz e
+abbrev UnavoidableIntegralLogarithmicDefect := p155_l31
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter04

@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 285 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 169 source records
+[issue register](coverage/issues.json) tracks the 168 source records
 that remain open.
 
 ## Source inventory
@@ -20,7 +20,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 340 | 18 | 19 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 154 | 5 | 22 |
-| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 174 | 3 | 46 |
+| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 175 | 3 | 45 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 254 | 15 | 23 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1764** | **103** | **169** |
+| **Total** | **371 of 371 exercise headings** | **1765** | **103** | **168** |
 
 ## Chapter00
 
@@ -887,6 +887,12 @@ The [Cousin II counterexample](Chapter04/Logarithms.lean) on p. 155
 in the second line changes a logarithm of the transition by zero below
 the slits and by 2πi above them. Continuous local factors would force
 these changes to agree.
+
+On a convex refinement, [the same data](Chapter04/Logarithms.lean)
+(`p155_l31`) admit skew holomorphic logarithms. If all triple defects
+vanished for any continuous choice, the logarithms would be holomorphic
+and form an additive cocycle. Lemma 4.6.4 would give smooth potentials.
+Their exponentials descend to the impossible continuous splitting.
 
 **Chapter02 cross-references:** `Chapter04/Hartogs.lean` now supplies
 `theorem_4_3_1` for `p050_l45` and `p135_l11_shell` for `p050_l49`.
