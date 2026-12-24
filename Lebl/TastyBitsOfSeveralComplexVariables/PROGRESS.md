@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 285 modules and the book aggregate is
+The build target for all 286 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 168 source records
+[issue register](coverage/issues.json) tracks the 167 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 154 | 5 | 22 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 175 | 3 | 45 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 254 | 15 | 23 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 255 | 15 | 22 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 129 | 13 | 22 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1765** | **103** | **168** |
+| **Total** | **371 of 371 exercise headings** | **1766** | **103** | **167** |
 
 ## Chapter00
 
@@ -1364,6 +1364,12 @@ Exercise 6.8.3 (`exercise_6_8_3`) uses two crossing lines in a
 smooth real hypersurface. The maximum principle on discs and
 finite projection of arbitrary contained germs show that the
 crossing contains every such germ through the origin.
+
+Corollary 6.8.6 (`corollary_6_8_6`) uses the double Segre
+construction on discs selected through nonisolated points by
+successive finite projections and branch lifting. The maximum
+argument uses the closure of the disc locus. This proves the
+corollary independently of the general singular-germ extension.
 
 Open work includes the general singular-locus theorem, parametrization
 in higher codimension, and extension of singular germs.

@@ -829,6 +829,16 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   Projection along the x axis is finite on any contained
   germ through zero. Lifting plane branches converts the
   maximum modulus argument on discs into germ containment.
+- On p. 201 compactness of M alone does not imply compactness
+  of the subset S. Take a furthest point a on the closure of
+  the disc locus and use the shifted Euclidean norm ‖z + a‖,
+  which peaks strictly at a there by the parallelogram law.
+  Extend a nearby disc to the fixed patch by double polarity.
+  Maximize on the closed set of nonisolated points of this
+  extension intersected with the compact closure. The strict
+  peak forces that maximum into the patch. At the maximizing
+  point a nonconstant disc stays among nonisolated points by
+  analytic continuation, contradicting the maximum principle.
 - The structure sheaf is given directly by rings of sections,
   restrictions, identity and composition laws, and unique gluing
   on relative open covers. Its stalk uses the germ subring from
