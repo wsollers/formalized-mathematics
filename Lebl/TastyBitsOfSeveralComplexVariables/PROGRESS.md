@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 310 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 134 source records
+[issue register](coverage/issues.json) tracks the 133 source records
 that remain open.
 
 ## Source inventory
@@ -19,7 +19,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 66 | 5 | 0 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 254 | 8 | 3 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
-| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 165 | 5 | 13 |
+| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 166 | 5 | 12 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 182 | 3 | 39 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1807** | **103** | **134** |
+| **Total** | **371 of 371 exercise headings** | **1808** | **103** | **133** |
 
 ## Chapter00
 
@@ -847,7 +847,7 @@ and 2.5.11, separately from their counterexamples.
 The 183 records cover 42 exercise headings (10, 13, 10 and 9 by section),
 including both parts of 3.2.9, 3.2.11 and 3.4.6. The 66 exercise records
 include separate implications, constructions and counterexamples. There are
-56 proof drafts, two direct references and eight open records.
+57 proof drafts, two direct references and seven open records.
 
 The drafts develop complexification on real and conjugate slices, analytic
 regular levels, intrinsic CR derivatives, local and global Severi extension
@@ -1038,11 +1038,18 @@ The limit vanishes on the connected exterior and hence on the boundary.
 Subtracting the limit from the original C¹ representative gives the
 desired extension. The smooth case follows by restricting regularity.
 
+The supplied proof of [Exercise 3.4.6(a)](Chapter03/Saddle.lean) on
+p. 128 (`exercise_3_4_6_a`) sends (z₁, z₂, w) to (tz₁, tz₂, t²w).
+For small positive t the image of any given compact subset of the
+saddle quadric fits in the approximation patch at the origin. Compose
+the trace with the inverse dilation and apply Baouendi–Trèves there.
+Substitution in the resulting polynomials gives uniform approximation
+on the original compact set. The [CR pullback lemma](Chapter03/Traces.lean)
+is shared with the two-ball formula.
+
 **Open:** The real-analytic graph normalization and explicit tangent
-frame are incomplete.
-Arbitrary compact saddle approximation and related existence questions
-remain open. No unresolved
-Chapter02 extension or normal-form claim is used as a theorem.
+frame are incomplete. No unresolved Chapter02 extension or normal-form
+claim is used as a theorem.
 
 The ledger distinguishes local from arbitrary fixed neighborhoods in
 3.2.2, missing connectedness in 3.2.4 and 3.2.11(a), the centering

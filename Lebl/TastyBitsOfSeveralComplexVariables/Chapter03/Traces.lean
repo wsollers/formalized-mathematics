@@ -187,4 +187,32 @@ theorem proposition_3_2_10 (s : SmoothBoundary U) (d : DifferentiableOn ℂ F U)
 abbrev SmoothClosedDomainTrace := @proposition_3_2_10
 end CR
 
+-- Proposition 2.3.2 carries each complex tangent to a complex tangent.
+-- The chain rule for the local representatives then transports the
+-- tangential CR equations as well.
+lemma pullbackCR {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℂ X]
+    [CompleteSpace X] [NormedAddCommGroup Y] [NormedSpace ℂ Y] {M : Set X} {N : Set Y}
+    {g : Y → ℂ} (L : X →L[ℂ] Y) (smooth : Hypersurface ∞ M) (maps : MapsTo L M N)
+    (cr : SmoothCR N g) : SmoothCR M (g ∘ L) := by
+  refine ⟨smooth,fun x hx => ?_⟩
+  obtain ⟨G,⟨regular,trace⟩,eq⟩ := cr.2 _ (maps hx)
+  let T := L.restrictScalars ℝ
+  have near : regularNear ∞ L x := ⟨univ,univ_mem,isOpen_univ,T.contDiff.contDiffOn⟩
+  refine ⟨G ∘ L,⟨regular.comp near,?_⟩,?_⟩
+  · exact (L.continuous.continuousAt.eventually trace).mono fun _ h m => h (maps m)
+  intro r level v tangent
+  obtain ⟨s,defining⟩ := cr.1 _ (maps hx)
+  have image : L v ∈ ComplexTangent s (L x) := by
+    have tangentMap := proposition_2_3_2_inclusion level defining L.differentiableAt maps
+    rw [ContinuousLinearMap.fderiv] at tangentMap
+    exact tangentMap tangent
+  obtain ⟨_,mem,_,hG⟩ := regular
+  have dG := (hG.contDiffAt mem).differentiableAt (by simp)
+  have result := eq s defining (L v) image
+  have chain : fderiv ℝ (G ∘ L) x = (fderiv ℝ G (L x)).comp T :=
+    (dG.hasFDerivAt.comp x T.hasFDerivAt).fderiv
+  unfold p111_l11
+  rw [chain]
+  simpa [T,p111_l11] using result
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter03

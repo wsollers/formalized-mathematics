@@ -1,4 +1,6 @@
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.Lewy
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.BaouendiTreves
+import Mathlib.Algebra.MvPolynomial.Monad
 
 noncomputable section
 namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter03
@@ -55,6 +57,89 @@ theorem exercise_3_4_4_counterexample :
     simp [f,h.mp my]
   · simp only [f,if_pos z,norm_one]; split <;> simp
 abbrev DisconnectedSaddleMaximum := exercise_3_4_4_counterexample
+
+-- Dilate the first two coordinates with weight one and the last
+-- with weight two. The defining equation scales by t² on both sides.
+private def saddleWeight (t : ℝ) (i : Fin 3) : ℂ :=
+  if i = 2 then (t:ℂ)^2 else (t:ℂ)
+
+private def saddleDilation (t : ℝ) : Space 3 →L[ℂ] Space 3 :=
+  ContinuousLinearMap.pi fun i => saddleWeight t i • ContinuousLinearMap.proj i
+
+private lemma saddleDilation_apply (t : ℝ) (x : Space 3) (i : Fin 3) :
+    saddleDilation t x i = saddleWeight t i * x i := rfl
+
+private lemma saddleInvariant (t : ℝ) : MapsTo (saddleDilation t) SaddleQuadric SaddleQuadric := by
+  intro x hx
+  change saddleDefiner x = 0 at hx
+  change saddleDefiner (saddleDilation t x) = 0
+  have scale : saddleDefiner (saddleDilation t x) = t^2 * saddleDefiner x := by
+    simp [saddleDefiner,saddleDilation_apply,saddleWeight,pow_two]
+    ring_nf
+    rw [sq_abs]
+  rw [scale,hx,mul_zero]
+
+private lemma saddleInverse {t : ℝ} (ht : t ≠ 0) (x : Space 3) :
+    saddleDilation t⁻¹ (saddleDilation t x) = x := by
+  have nz : (t:ℂ) ≠ 0 := by exact_mod_cast ht
+  funext i
+  by_cases eq : i = 2 <;> simp [saddleDilation_apply,saddleWeight,eq,nz]
+
+private lemma shrinkSaddle {K V : Set (Space 3)} (compact : IsCompact K)
+    (sub : K ⊆ SaddleQuadric) (near : V ∈ 𝓝[SaddleQuadric] (0 : Space 3)) :
+    ∃ t : ℝ, 0 < t ∧ MapsTo (saddleDilation t) K V := by
+  obtain ⟨W,mem,inside⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.mp near
+  have continuous : Continuous (fun z : ℝ × Space 3 => saddleDilation z.1 z.2) := by
+    apply continuous_pi
+    intro i
+    by_cases eq : i = 2
+    · simp only [saddleDilation_apply,saddleWeight,if_pos eq]
+      fun_prop
+    simp only [saddleDilation_apply,saddleWeight,if_neg eq]
+    fun_prop
+  have small : ∀ᶠ t in 𝓝 (0:ℝ), ∀ x ∈ K, saddleDilation t x ∈ W := by
+    refine compact.eventually_forall_of_forall_eventually fun x _ => ?_
+    have zero : saddleDilation 0 x = 0 := by
+      funext i
+      simp [saddleDilation_apply,saddleWeight]
+    apply continuous.continuousAt.preimage_mem_nhds
+    simpa only [zero] using mem
+  obtain ⟨t,pos,fit⟩ := (eventually_mem_nhdsWithin.and
+    (small.filter_mono (nhdsWithin_le_nhds (s := Ioi 0)))).exists
+  exact ⟨t,pos,fun x hx => inside ⟨fit x hx,saddleInvariant t (sub hx)⟩⟩
+
+private def rescalePolynomial (t : ℝ) :=
+  MvPolynomial.bind₁ fun i => MvPolynomial.C (saddleWeight t i) * MvPolynomial.X i
+
+private lemma rescalePolynomial_eval (t : ℝ) (P : MvPolynomial (Fin 3) ℂ) (x : Space 3) :
+    MvPolynomial.eval x (rescalePolynomial t P) = MvPolynomial.eval (saddleDilation t x) P := by
+  let substitution := fun i => MvPolynomial.C (saddleWeight t i) * MvPolynomial.X i
+  have coordinates : (fun i => MvPolynomial.aeval x (substitution i)) = saddleDilation t x := by
+    funext i
+    simp [substitution,saddleDilation_apply]
+  have h := MvPolynomial.aeval_bind₁ x substitution P
+  rw [coordinates] at h
+  simpa only [MvPolynomial.aeval_eq_eval,substitution,rescalePolynomial] using h
+
+/-- Exercise 3.4.6(a), p. 128. Apply Baouendi–Trèves at the origin
+to the trace pulled back by the inverse dilation. Substituting the
+forward dilation in each approximant gives the desired polynomials. -/
+theorem exercise_3_4_6_a (K : Set (Space 3)) (sub : K ⊆ SaddleQuadric)
+    (compact : IsCompact K) (f : Space 3 → ℂ) (cr : SmoothCR SaddleQuadric f) :
+    ∃ P : ℕ → MvPolynomial (Fin 3) ℂ,
+      TendstoUniformlyOn (fun j x => MvPolynomial.eval x (P j)) f atTop K := by
+  have origin : (0 : Space 3) ∈ SaddleQuadric := by
+    simp [SaddleQuadric,p128_l31,saddleDefiner]
+  obtain ⟨V,_,_,near,approximate⟩ := theorem_3_3_1 cr.1 origin
+  obtain ⟨t,pos,fit⟩ := shrinkSaddle compact sub near
+  have data := pullbackCR (saddleDilation t⁻¹) cr.1 (saddleInvariant t⁻¹) cr
+  obtain ⟨P,limit⟩ := approximate _ data
+  refine ⟨fun j => rescalePolynomial t (P j),Metric.tendstoUniformlyOn_iff.mpr ?_⟩
+  intro ε positive
+  filter_upwards [Metric.tendstoUniformlyOn_iff.mp limit ε positive] with j close x hx
+  rw [rescalePolynomial_eval]
+  simpa only [Function.comp_apply,saddleInverse pos.ne'] using close _ (fit hx)
+abbrev SaddlePolynomialApproximation := exercise_3_4_6_a
 
 private def patch (R : ℝ) := SaddleQuadric ∩ closedBall (0:Space 3) (2*R)
 
