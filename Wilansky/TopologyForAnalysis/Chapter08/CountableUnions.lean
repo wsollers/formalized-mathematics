@@ -88,7 +88,8 @@ theorem problem_8_1_9_b (S : Set X) : @FSigmaSet X ⊤ S ↔ S = ∅ ∨ S = uni
       apply eq_empty_iff_forall_notMem.mpr
       rintro x ⟨U,member,hit⟩
       rcases (isOpen_top_iff _).mp (closed U member).isOpen_compl with empty | whole
-      · exact full (compl_eq_empty_iff.mp empty ▸ member)
+      · have whole : U = univ := by rw [← compl_compl U,empty,compl_empty]
+        exact full (whole ▸ member)
       · exact (show x ∈ Uᶜ by rw [whole]; trivial) hit
   · rintro (rfl | rfl)
     · exact example_8_1_4_single isClosed_empty
