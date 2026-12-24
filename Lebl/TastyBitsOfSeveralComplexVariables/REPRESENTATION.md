@@ -791,6 +791,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   where the line and the isolated origin have different local
   dimensions. In higher codimension the proof supplies the missing
   reduction to the plane instead of assuming local parametrization.
+- The structure sheaf is given directly by rings of sections,
+  restrictions, identity and composition laws, and unique gluing
+  on relative open covers. Its stalk uses the germ subring from
+  Exercise 6.1.1. Restriction is onto by the local extension
+  condition, and its kernel consists exactly of germs vanishing
+  on the subvariety.
 - An analytic set germ is a membership predicate germ admitting
   local holomorphic equations. The germ of the empty set maps to
   the unit ideal. The vanishing ideal is independent of the

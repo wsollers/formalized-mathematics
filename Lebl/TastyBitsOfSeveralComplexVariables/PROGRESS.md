@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 277 modules and the book aggregate is
+The build target for all 278 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 185 source records
+[issue register](coverage/issues.json) tracks the 184 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 153 | 5 | 23 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 248 | 15 | 29 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 249 | 15 | 28 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1748** | **103** | **185** |
+| **Total** | **371 of 371 exercise headings** | **1749** | **103** | **184** |
 
 ## Chapter00
 
@@ -1285,6 +1285,12 @@ recovers the prime upstairs.
 The correspondence on p. 184 (`p184_l37`) is an equivalence
 on membership germs. A finite presentation of each radical ideal
 provides its inverse image by the Nullstellensatz.
+
+The structure sheaf on p. 184 (`p184_l62`) uses functions
+on relative open sets that are locally restrictions of ambient
+holomorphic functions. Restriction preserves ring operations,
+compatible sections glue uniquely, and restriction of germs
+identifies the quotient local ring with the stalk.
 
 Open work includes singular-locus analyticity and dimension bounds, parametrization
 in higher codimension, and extension of singular germs.
