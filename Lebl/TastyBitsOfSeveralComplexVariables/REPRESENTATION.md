@@ -386,6 +386,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   until restriction to the diagonal. Reflection conjugates inputs and
   output; the inverse law also swaps the blocks. All identities near the
   base point are germ statements, with centering made explicit.
+- `PolarizedUnitaryNormalCoordinates` uses complex dimension n+1 with
+  n horizontal coordinates. The unitary condition is the squared
+  Euclidean norm identity in this splitting. Multiplying the polarized
+  defining equation by 2i gives ω − w + 2i P(z, ζ, (w+ω)/2). Its height
+  solution has derivative dw at zero, so both horizontal blocks vanish.
 - `AntiholomorphicGraphFrame` uses coordinates in the conjugate
   variables. A real vector v in the complex tangent gives the pair
   (v, iv) in the complexification. Half of this pair acts on the

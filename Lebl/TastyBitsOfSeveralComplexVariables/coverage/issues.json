@@ -30,7 +30,6 @@
     {"id":"exercise_3_2_2","pdf":[111,111],"lines":[4,6],"issue":"The unrestricted analytic assertion fails for a locally regular level accumulating at an off-surface interior point. On a defining chart addition of the equation works; smooth perturbations need no such restriction."},
     {"id":"p111_l22","pdf":[111,111],"lines":[22,23],"issue":"A weak tangential derivative, its formal adjoint and chart-independence are not defined here."},
     {"id":"exercise_3_2_4","pdf":[112,112],"lines":[22,25],"issue":"A component disjoint from the hypersurface is unconstrained; the connected-neighborhood and germ versions avoid this."},
-    {"id":"proposition_3_2_8","pdf":[112,113],"lines":[41,20],"issue":"The scalar implicit graph and centered reflection criterion are available. Missing is the explicit unitary alignment of a general normal and tracking its jet through polarization and the implicit solve."},
     {"id":"exercise_3_2_9_a","pdf":[114,114],"lines":[65,71],"issue":"A germ through zero must have zero constant term; the inverse law alone does not force it. The centered version and an affine counterexample are separate."},
     {"id":"exercise_3_2_11_a","pdf":[116,116],"lines":[44,47],"issue":"Only componentwise constancy follows. Two separated discs admit distinct real constants."},
     {"id":"p117_l19","pdf":[117,117],"lines":[17,20],"issue":"The distributional trace formulation and the regularization or weak Stokes argument needed to pass from smooth data are missing."},

@@ -1,3 +1,4 @@
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.NormalGraph
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.Reflection
 
 noncomputable section
@@ -202,5 +203,214 @@ theorem exercise_3_2_8 {Φ : Base n → ℂ} (a : AnalyticAt ℂ Φ 0) (z : Φ 0
     (conjCLE.injective q)).trans ky)
   simpa [P,show embed n x = (p106_l42 x.1,x.2) from rfl] using congrArg (conj : ℂ → ℂ) r
 abbrev NormalizePolarizedAxes := @exercise_3_2_8
+
+section AnalyticNormal
+
+open Chapter02
+open scoped ContDiff
+
+-- The real graph parameters are (z, Re w). Complexification replaces
+-- the first block by (z, ζ) and lets the real height vary in ℂ.
+private def heightForm (n : ℕ) : RealForm (Space n × ℝ) (Base n) where
+  e := (diagonalForm n).e.prodMap ofRealCLM
+  π := (diagonalForm n).π.prodMap reCLM
+  left := by
+    intro x
+    change ((diagonalForm n).π ((diagonalForm n).e x.1),((x.2 : ℂ)).re) = x
+    rw [(diagonalForm n).left]
+    rfl
+  project := by
+    intro z
+    change ‖((diagonalForm n).e ((diagonalForm n).π z.1),(z.2.re : ℂ))‖ ≤ ‖z‖
+    rw [Prod.norm_def,Prod.norm_def,Complex.norm_real,Real.norm_eq_abs]
+    exact max_le_max ((diagonalForm n).project _) (abs_re_le_norm _)
+  split := by
+    intro z
+    obtain ⟨y,e⟩ := (diagonalForm n).split z.1
+    refine ⟨(y,z.2.im),Prod.ext e ?_⟩
+    change z.2 = z.2.re + I * (z.2.im : ℂ)
+    rw [mul_comm I,Complex.re_add_im]
+
+private def heightFrame (n : ℕ) : Frame (heightForm n) ((Fin n ⊕ Fin n) ⊕ Unit) where
+  v := Sum.elim (fun i => ((diagonalFrame n).v i,0)) (fun _ => (0,1))
+  u := Sum.elim (fun i x => (diagonalFrame n).u i x.1) (fun _ x => x.2)
+  c := Sum.elim (fun i => ((diagonalFrame n).c i).comp (ContinuousLinearMap.fst ℂ _ _))
+    (fun _ => ContinuousLinearMap.snd ℂ _ _)
+  expand := by
+    intro x
+    rw [Fintype.sum_sum_type]
+    apply Prod.ext <;> simp [Prod.fst_sum,Prod.snd_sum]
+    simpa using (diagonalFrame n).expand x.1
+  trace := by
+    rintro (i|i) x
+    · exact (diagonalFrame n).trace i x.1
+    · rfl
+
+private lemma polarizeHeight {φ : Space n × ℝ → ℝ}
+    (a : AnalyticAt ℝ φ 0) (z : φ 0 = 0) (flat : fderiv ℝ φ 0 = 0) :
+    ∃ P : Base n → ℂ, AnalyticAt ℂ P 0 ∧ P 0 = 0 ∧ fderiv ℂ P 0 = 0 ∧
+      ∀ᶠ x in 𝓝 (0 : Space n × ℝ), P (p106_l42 x.1,x.2) = φ x := by
+  let A := heightForm n
+  obtain ⟨P,ap,trace⟩ := (heightFrame n).local_extension ((ofRealCLM.analyticAt _).comp a)
+  have origin : A.e 0 = 0 := map_zero _
+  have eq : P ∘ A.e =ᶠ[𝓝 0] ofRealCLM ∘ φ := trace
+  have h := eq.fderiv_eq (𝕜 := ℝ)
+  rw [fderiv_comp _ (ap.differentiableAt.restrictScalars ℝ) A.e.differentiableAt,
+    ap.differentiableAt.fderiv_restrictScalars ℝ, A.e.fderiv, origin,
+    fderiv_comp _ ofRealCLM.differentiableAt a.differentiableAt, flat] at h
+  have van (x) : fderiv ℂ P 0 (A.e x) = 0 := by
+    have hx := DFunLike.congr_fun h x
+    simpa using hx
+  have zero := eq.self_of_nhds
+  change P (A.e 0) = (φ 0 : ℂ) at zero
+  rw [origin,z,ofReal_zero] at zero
+  refine ⟨P,by simpa using ap,zero,?_,trace⟩
+  apply ContinuousLinearMap.ext
+  intro w
+  obtain ⟨y,split⟩ := A.split w
+  rw [split,map_add,map_smul,van,van,smul_zero,zero_add]
+  rfl
+
+-- The unitary frame from Proposition 2.3.3 makes the last imaginary
+-- axis transverse. Retraction along this axis recovers the very same
+-- height function analytically, so its vanishing first jet is preserved.
+private lemma analyticHeight {r : Point n → ℝ} {φ : Space n × ℝ → ℝ}
+    (a : AnalyticAt ℝ r 0) (zero : r 0 = 0)
+    (vertical : fderiv ℝ r 0 (0,I) ≠ 0)
+    (graph : ∀ᶠ z in 𝓝 (0 : Point n), r z = 0 ↔ z.2.im = φ (z.1,z.2.re)) :
+    AnalyticAt ℝ φ 0 := by
+  let k := fderiv ℝ r 0 (0,I)
+  have axis : fderiv ℝ r 0 (k⁻¹ • (0,I)) = 1 := by
+    rw [map_smul,smul_eq_mul]
+    exact inv_mul_cancel₀ vertical
+  obtain ⟨T,t,tp,rt,_⟩ := retract_level a zero axis
+  let P : Space n × ℝ →L[ℝ] Point n :=
+    (ContinuousLinearMap.id ℝ _).prodMap ofRealCLM
+  have d : AnalyticAt ℝ (T ∘ P) 0 :=
+    (show AnalyticAt ℝ T (P 0) by rwa [map_zero]).comp (P.analyticAt 0)
+  have s : Tendsto P (𝓝 0) (𝓝 0) := by simpa using P.continuous.tendsto 0
+  have u : Tendsto (T ∘ P) (𝓝 0) (𝓝 0) := by simpa [tp] using d.continuousAt.tendsto
+  have eq : φ =ᶠ[𝓝 0] fun x => (T (P x)).2.im := by
+    filter_upwards [s.eventually rt,u.eventually graph] with x hx q
+    obtain ⟨b,e⟩ := hx.2
+    have h : (T (P x)).2.im = φ ((T (P x)).1,(T (P x)).2.re) := q.mp hx.1
+    have fix : ((T (P x)).1,(T (P x)).2.re) = x := by
+      rw [e]; simp [P,Complex.real_smul]
+    rw [fix] at h
+    exact h.symm
+  exact ((imCLM.analyticAt _).comp (analyticAt_snd.comp d)).congr eq.symm
+
+-- Multiply the complexified equation by 2i. Its derivative is simply
+-- dω − dw since every first derivative of the height vanishes.
+private lemma conjugateGraph {φ : Space n × ℝ → ℝ}
+    (a : AnalyticAt ℝ φ 0) (z : φ 0 = 0) (flat : fderiv ℝ φ 0 = 0) :
+    ∃ Φ : Base n → ℂ, AnalyticAt ℂ Φ 0 ∧ Φ 0 = 0 ∧
+      (∀ v, fderiv ℂ Φ 0 v = v.2) ∧
+      ∀ᶠ x in 𝓝 (0 : Point n), x.2.im = φ (x.1,x.2.re) ↔
+        conj x.2 = Φ (p106_l42 x.1,x.2) := by
+  obtain ⟨P,ap,p0,dp,trace⟩ := polarizeHeight a z flat
+  let base := ContinuousLinearMap.fst ℂ (Base n) ℂ
+  let w := (ContinuousLinearMap.snd ℂ _ _).comp base
+  let height := ContinuousLinearMap.snd ℂ (Base n) ℂ
+  let D := height - w
+  let mid := ((ContinuousLinearMap.fst ℂ _ _).comp base).prod ((2:ℂ)⁻¹ • (w + height))
+  let Q (x) := D x + 2 * I * P (mid x)
+  have atMid : AnalyticAt ℂ P (mid 0) := by rwa [map_zero]
+  have reg : AnalyticAt ℂ Q 0 :=
+    (D.analyticAt _).add (analyticAt_const.mul (atMid.comp (mid.analyticAt 0)))
+  have dQ : HasFDerivAt Q D 0 := by
+    have d := D.hasFDerivAt.add
+      ((atMid.differentiableAt.hasFDerivAt.comp 0 mid.hasFDerivAt).const_mul (2*I))
+    rw [map_zero,dp,ContinuousLinearMap.zero_comp] at d
+    have law : D + (2*I) • (0 : Base n × ℂ →L[ℂ] ℂ) = D := by
+      apply ContinuousLinearMap.ext
+      intro x
+      change D x + (2*I) * 0 = D x
+      rw [mul_zero,add_zero]
+    erw [law] at d
+    exact d
+  have nz : fderiv ℂ Q 0 (0,1) ≠ 0 := by
+    rw [dQ.fderiv]; simp [D,height,w,base]
+  obtain ⟨Φ,b,h0,eq⟩ := p113_l35 reg (by simp [Q,p0]) nz
+  have t : Tendsto (fun x => (x,Φ x)) (𝓝 0) (𝓝 0) := by
+    simpa [h0] using! tendsto_id.prodMk_nhds b.continuousAt.tendsto
+  have zero : Q ∘ (fun x => (x,Φ x)) =ᶠ[𝓝 0] fun _ => 0 := by
+    filter_upwards [t.eventually eq] with x hx using hx.mpr rfl
+  refine ⟨Φ,b,h0,?_,?_⟩
+  · intro v
+    have origin : HasFDerivAt Q D ((0 : Base n),Φ 0) := by rw [h0]; exact dQ
+    have d := origin.comp 0 ((hasFDerivAt_id (𝕜 := ℂ) (0 : Base n)).prodMk
+      b.differentiableAt.hasFDerivAt)
+    have hv := DFunLike.congr_fun (d.unique (hasFDerivAt_zero_of_eventually_const _ zero)) v
+    exact sub_eq_zero.mp hv
+  · let diag := (embed n).prod (conjCLE.toContinuousLinearMap.comp (ContinuousLinearMap.snd ℝ _ _))
+    let realPart := (ContinuousLinearMap.id ℝ (Space n)).prodMap reCLM
+    have t₁ : Tendsto diag (𝓝 0) (𝓝 0) := by simpa using diag.continuous.tendsto 0
+    have t₂ : Tendsto realPart (𝓝 0) (𝓝 0) := by simpa using realPart.continuous.tendsto 0
+    filter_upwards [t₁.eventually eq,t₂.eventually trace] with x hx ex
+    have mean : mid (diag x) = (p106_l42 x.1,(x.2.re : ℂ)) := by
+      change (_, (2:ℂ)⁻¹ * (x.2 + conj x.2)) = _
+      rw [add_conj,ofReal_mul,ofReal_ofNat,inv_mul_cancel_left₀ (by norm_num)]
+      rfl
+    have fact : Q (diag x) = 2 * I * ((φ (x.1,x.2.re) : ℂ) - x.2.im) := by
+      unfold Q
+      rw [mean,show P (p106_l42 x.1,x.2.re) = φ (x.1,x.2.re) from ex]
+      change conj x.2 - x.2 + _ = _
+      rw [← neg_sub,sub_conj,ofReal_mul,ofReal_ofNat]
+      ring
+    refine Iff.trans ?_ hx
+    rw [fact,mul_eq_zero,or_iff_right (by simp),sub_eq_zero,ofReal_inj]
+    exact eq_comm
+
+theorem proposition_3_2_8 {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [FiniteDimensional ℂ E] {M : Set E} {p : E}
+    (dim : Module.finrank ℂ E = n+1) (analytic : Hypersurface ω M) (hp : p ∈ M) :
+    ∃ (F : Point n ≃L[ℂ] E) (Φ : Base n → ℂ),
+      (∀ x, ‖F x‖^2 = ‖euclid n x.1‖^2 + ‖x.2‖^2) ∧
+      AnalyticAt ℂ Φ 0 ∧ Φ 0 = 0 ∧ (∀ v, fderiv ℂ Φ 0 v = v.2) ∧
+      (∀ᶠ x in 𝓝 0, p + F x ∈ M ↔ conj x.2 = Φ (p106_l42 x.1,x.2)) ∧
+      ∀ᶠ q in 𝓝 (0 : Base n), p113_l42 Φ ((q.1.2,q.1.1),Φ q) = q.2 := by
+  obtain ⟨r,m,V,hV,o,d,level⟩ := analytic p hp
+  have smooth : DefiningFunction ∞ M p r := ⟨m,V,hV,o,d.of_le (by simp),level⟩
+  obtain ⟨F,φ,k,unitary,neg,slope,_,zero,flat,shape⟩ := hypersurfaceUnitaryGraph dim smooth
+  let B := F.toContinuousLinearMap.restrictScalars ℝ
+  let T := fun x => p + B x
+  let R := r ∘ T
+  have t0 : T 0 = p := by simp [T]
+  have t : AnalyticAt ℝ T 0 := analyticAt_const.add (B.analyticAt 0)
+  have dt : HasFDerivAt T B 0 := B.hasFDerivAt.const_add p
+  have ar : AnalyticAt ℝ r (T 0) := by rw [t0]; exact (d.contDiffAt hV).analyticAt
+  have aR : AnalyticAt ℝ R 0 := ar.comp t
+  have r0 : R 0 = 0 := by
+    rw [show R 0 = r (T 0) from rfl,t0]
+    exact (level _ (mem_of_mem_nhds hV)).2.mp hp
+  have vertical : fderiv ℝ R 0 (0,I) ≠ 0 := by
+    rw [(ar.differentiableAt.hasFDerivAt.comp 0 dt).fderiv,t0]
+    change fderiv ℝ r p (F (0,I)) ≠ 0
+    simpa [slope] using neg.ne
+  have nonzero : fderiv ℝ R 0 ≠ 0 := fun h => vertical (by rw [h]; rfl)
+  have boundary : ∀ᶠ x in 𝓝 0, p + F x ∈ M ↔ R x = 0 := by
+    filter_upwards [t.continuousAt.preimage_mem_nhds (show V ∈ 𝓝 (T 0) by rwa [t0])]
+      with x hx using (level _ hx).2
+  have chart : ∀ᶠ x in 𝓝 0, R x = 0 ↔ x.2.im = φ (x.1,x.2.re) := by
+    filter_upwards [boundary,shape] with x hx sx using hx.symm.trans sx.1
+  obtain ⟨Φ,b,h0,jet,matchGraph⟩ := conjugateGraph
+    (analyticHeight aR r0 vertical chart) zero flat
+  have graph : ∀ᶠ x in 𝓝 0, p + F x ∈ M ↔ conj x.2 = Φ (p106_l42 x.1,x.2) := by
+    filter_upwards [shape,matchGraph] with x hx ex using hx.1.trans ex
+  refine ⟨F,Φ,unitary,b,h0,jet,graph,(exercise_3_2_9_a_corrected b h0).mp ?_⟩
+  -- Reality of the analytic defining equation gives the reflected
+  -- inverse identity on a full neighborhood of the polarized origin.
+  obtain ⟨U,sub,op,mem⟩ := _root_.mem_nhds_iff.mp
+    (aR.eventually_analyticAt.and ((aR.fderiv.continuousAt.eventually_ne nonzero).and
+      (graph.and boundary)))
+  refine ⟨R,graph.self_of_nhds.mp (by simpa using hp),U,op.mem_nhds mem,op,
+    fun x hx => (sub hx).1.contDiffAt.contDiffWithinAt,fun x hx => ?_⟩
+  obtain ⟨_,nz,g,l⟩ := sub hx
+  exact ⟨nz,g.symm.trans l⟩
+
+abbrev PolarizedUnitaryNormalCoordinates := @proposition_3_2_8
+
+end AnalyticNormal
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter03
