@@ -40,9 +40,11 @@ private theorem binaryCode {X : Type*} [TopologicalSpace X] [T1Space X]
     simp [code,member,missing] at impossible
   intro V near
   obtain ⟨n,member,inside⟩ := refineAt x V near
-  have around : {v : ℕ → Bool | v n = true} ∈ 𝓝 (code x) :=
-    ((isOpen_discrete ({true} : Set Bool)).preimage (continuous_apply n)).mem_nhds
-      (show code x n = true by simp [code,member])
+  have cylinderOpen : IsOpen {v : ℕ → Bool | v n = true} :=
+    (isOpen_discrete ({true} : Set Bool)).preimage
+      (show Continuous (fun v : ℕ → Bool => v n) from continuous_apply n)
+  have around := cylinderOpen.mem_nhds (show code x ∈ {v : ℕ → Bool | v n = true} by
+    simp [code,member])
   exact mem_comap.mpr ⟨_,around,fun y test => inside (by simpa [code] using
     (show code y n = true from test))⟩
 
