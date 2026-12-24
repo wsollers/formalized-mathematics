@@ -78,7 +78,9 @@ theorem example_7_1_1_b (point : ℝ) :
 abbrev PairNeighborhoodClusters := example_7_1_1_b
 
 theorem p142_l27 {U : Set ℝ} (near : U ∈ 𝓝ˢ ({0, 1} : Set ℝ)) :
-    (0 : ℝ) ∈ U ∧ 1 ∈ U := by simpa using subset_of_mem_nhdsSet near
+    (0 : ℝ) ∈ U ∧ 1 ∈ U := by
+  have contains := subset_of_mem_nhdsSet near
+  exact ⟨contains (by simp),contains (by simp)⟩
 abbrev PairRetainedInEveryMember := @p142_l27
 
 theorem example_7_1_1_c (point : ℝ) :
