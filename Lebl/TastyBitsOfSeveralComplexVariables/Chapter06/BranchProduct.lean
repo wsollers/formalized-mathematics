@@ -164,7 +164,7 @@ lemma Branch.small (b : Branch) {p : ℂ → Prop} (h : ∀ᶠ t in 𝓝 0, p t)
   rw [mem_ball,dist_zero_right]
   exact lt_of_not_ge fun a => hz.not_ge (pow_le_pow_left₀ sp.le a _)
 
-lemma dichotomy {γ : ℂ → Space 2} (a : EquationsAt 0 Y)
+lemma dichotomy {N : ℕ} {Y : Set (Space N)} {γ : ℂ → Space N} (a : EquationsAt 0 Y)
     (center : γ 0 = 0) (d : ∀ᶠ t in 𝓝 0, DifferentiableAt ℂ γ t) :
     (∀ᶠ t in 𝓝 0, γ t ∈ Y) ∨ (∀ᶠ t in 𝓝 0, t ≠ 0 → γ t ∉ Y) := by
   obtain ⟨V,F,op,m,diff,cut⟩ := a
@@ -186,7 +186,7 @@ lemma dichotomy {γ : ℂ → Space 2} (a : EquationsAt 0 Y)
     filter_upwards [ball_mem_nhds 0 sp,eventually_nhdsWithin_iff.mp away] with t ht ne
     exact fun nz mem => ne nz ((cut _ (sub ht).2).mp mem _ hf)
 
-lemma nonisolated (dim : LocalDimension Y 0 1) :
+lemma nonisolated {N : ℕ} {Y : Set (Space N)} (dim : LocalDimension Y 0 1) :
     ¬ ∀ᶠ z in 𝓝 0, z ∈ Y → z = 0 := by
   intro isolated
   have zero := p185_l20 dim.1 isolated

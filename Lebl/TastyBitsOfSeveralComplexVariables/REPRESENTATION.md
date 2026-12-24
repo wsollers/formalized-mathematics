@@ -776,6 +776,13 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   disc with the preimage of the target ball. The image equals
   the zero locus inside that ball and has local dimension one
   at the specified value.
+- Theorem 6.7.6 uses the last coordinate of a finite tuple for
+  the distinguished scalar base. All preceding coordinates are
+  vertical. Its local form takes dimension one at the origin.
+  The printed global reading remains paired with a counterexample
+  where the line and the isolated origin have different local
+  dimensions. In higher codimension the proof supplies the missing
+  reduction to the plane instead of assuming local parametrization.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**

@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 273 modules and the book aggregate is
+The build target for all 275 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 190 source records
 that remain open.
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 150 | 5 | 26 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 244 | 15 | 31 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 246 | 15 | 31 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1741** | **103** | **190** |
+| **Total** | **371 of 371 exercise headings** | **1743** | **103** | **190** |
 
 ## Chapter00
 
@@ -875,7 +875,7 @@ Source pages, drafts and records were reviewed as text and images only.
 
 ## Chapter06
 
-The 290 records cover 66 exercise headings (9, 11, 4, 7, 9, 8, 11 and 7
+The 292 records cover 66 exercise headings (9, 11, 4, 7, 9, 8, 11 and 7
 by section). The 87 exercise records include subparts, alternatives,
 counterexamples and intermediate claims: 80 drafts, 7 open. The distinct
 exercise labels across Chapters 1–6 match the source: 66, 122, 42, 57, 18
@@ -1238,10 +1238,22 @@ keeps the roots inside the parameter disc. A transverse slice
 meets the image only at the central value, so the hypersurface
 trichotomy gives dimension one.
 
+Theorem 6.7.6 (pp. 195–196) now has a proof for local
+dimension one at the origin and a counterexample for global
+dimension one alone. In higher codimension Lebl invokes local
+parametrization without proof. The supplied reduction eliminates
+one vertical coordinate at a time. Prepare one defining equation
+and divide the others by its polynomial. A combination of the
+remainders detects simultaneous roots because the bad scalar
+parameters form a finite union of finite sets. The resultants
+cut out the projection. Root confinement preserves the isolated
+central fiber. Each lift uses the plane branches already obtained
+by continuation and removal. If every branch failed some
+equation away from zero, the downstairs curve would have no lift.
+
 Open work includes the general analytic Nullstellensatz,
 singular-locus analyticity and dimension bounds, parametrization
-in higher codimension, the construction of the finite covering
-for a general curve germ, and extension of singular germs.
+in higher codimension, and extension of singular germs.
 
 ## AppendixA
 
