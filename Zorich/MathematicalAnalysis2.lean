@@ -89,3 +89,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.IntegralOperator
 import Zorich.MathematicalAnalysis2.Chapter10.LinearExamples
 import Zorich.MathematicalAnalysis2.Chapter10.ProductFunctional
 import Zorich.MathematicalAnalysis2.Chapter10.BilinearInnerProduct
+import Zorich.MathematicalAnalysis2.Chapter10.BilinearCrossProduct

@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1 and §10.2.1 through Example 6
-(printed pp. 1–50, PDF 18:1–67:17). The next passage begins at PDF 67:18.
+The source pass covers Chapter 9, §10.1 and §10.2.1 through Example 7
+(printed pp. 1–50, PDF 18:1–67:22). The next passage begins at PDF 67:23.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -33,8 +33,8 @@ Unreviewed material is outside the current counts.
 | §10.1.2 Norms in vector spaces | 59–61 | 41 | 0 | 0 | 41 |
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
-| §10.2.1 Definitions and examples through Example 6 | 66–67 | 12 | 1 | 0 | 13 |
-| Cumulative | 18–67 | 606 | 14 | 27 | 647 |
+| §10.2.1 Definitions and examples through Example 7 | 66–67 | 13 | 1 | 0 | 14 |
+| Cumulative | 18–67 | 607 | 14 | 27 | 648 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -376,6 +376,11 @@ For §10.2.1 Example 6 (`example_10_2_6`), the supplied proof
 in [BilinearInnerProduct](Chapter10/BilinearInnerProduct.lean)
 combines first-variable linearity and the second-variable laws
 from §10.1.3 over the real field.
+
+The supplied proof for §10.2.1 Example 7 (`example_10_2_7`)
+in [BilinearCrossProduct](Chapter10/BilinearCrossProduct.lean)
+expands the three components of the cross product to check
+linearity in each argument.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

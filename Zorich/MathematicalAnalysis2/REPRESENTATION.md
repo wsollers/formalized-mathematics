@@ -1216,3 +1216,10 @@ is linear by definition. The second is additive and a scalar
 emerges conjugated. Since real conjugation is the identity, this
 is exactly the second linearity condition in the bilinear test.
 The proof needs no choice of basis or finite-dimensionality.
+
+For PDF 67:18–22, use positively oriented orthonormal coordinates
+on Euclidean three-space. Mathlib supplies the coordinate formula
+for the cross product. Cyclic addition on Fin 3 lets one expression
+stand for the three components. Distributivity in each component
+proves additivity and homogeneity separately in the two vectors.
+The bilinear test of Example 6 works also for this vector target.
