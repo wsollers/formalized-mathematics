@@ -304,4 +304,131 @@ theorem exercise_3_4_1 {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ 
 
 abbrev StronglyConvexInnerCore := @exercise_3_4_1
 
+section Collar
+
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  {U : Set E} {f g : E → ℂ}
+
+-- Only the original boundary is smooth. Artificial edges of the ball
+-- intersection are avoided by applying the local step of p116_l19.
+private lemma inwardAgreement (smooth : SmoothBoundary U) (convex : Convex ℝ U)
+    {T : Set E} (o : IsOpen T) (cv : Convex ℝ T) (hit : (frontier U ∩ T).Nonempty)
+    (df : DiffContOnCl ℂ f (U ∩ T)) (dg : DiffContOnCl ℂ g (U ∩ T))
+    (eq : EqOn f g (frontier U ∩ T)) : EqOn f g (closure U ∩ T) := by
+  obtain ⟨p,hp,pt⟩ := hit
+  obtain ⟨_,orient⟩ := smooth.2 p hp
+  let V := U ∩ T
+  have op : IsOpen V := smooth.1.inter o
+  have ext : p ∈ closure (closure V)ᶜ :=
+    closure_mono (compl_subset_compl.mpr (closure_mono inter_subset_left)) (exterior_limit orient)
+  have near : ∀ᶠ x in 𝓝 p, x ∈ V → f x - g x = 0 := by
+    apply boundary_zero_near op (f := fun z => f z - g z)
+      ⟨df.differentiableOn.sub dg.differentiableOn,df.continuousOn.sub dg.continuousOn⟩ ext
+    filter_upwards [o.mem_nhds pt] with y yt yf
+    have h : y ∈ frontier U ∩ T :=
+      (frontier_inter_open_inter o : frontier (U ∩ T) ∩ T = frontier U ∩ T) ▸
+        (show y ∈ frontier (U ∩ T) ∩ T from ⟨yf,yt⟩)
+    exact sub_eq_zero.mpr (eq h)
+  obtain ⟨W,sub,w,pw⟩ := _root_.mem_nhds_iff.mp near
+  obtain ⟨x,⟨xw,xt⟩,xu⟩ := mem_closure_iff.mp hp.1 _ (w.inter o) ⟨pw,pt⟩
+  have xv : x ∈ V := ⟨xu,xt⟩
+  have onV : EqOn f g V := by
+    refine extend_germ ⟨op,⟨⟨x,xv⟩,(convex.inter cv).isPreconnected⟩⟩
+      df.differentiableOn dg.differentiableOn xv ?_
+    filter_upwards [w.mem_nhds xw,op.mem_nhds xv] with y yw yv using sub_eq_zero.mp (sub yw yv)
+  rintro y ⟨hy,yt⟩
+  by_cases yu : y ∈ U
+  · exact onV ⟨yu,yt⟩
+  exact eq ⟨⟨hy,fun h => yu (interior_subset h)⟩,yt⟩
+
+end Collar
+
+-- Supplied gluing step on p. 128, after local inward extensions have
+-- been obtained. Halving every radius makes overlap of two smaller
+-- balls imply that an original centre belongs to both larger balls.
+theorem p128_l12 {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℂ X]
+    [FiniteDimensional ℂ X] {U : Set X} (strong : p058_l55 true U) {f : X → ℂ}
+    (inward : ∀ p ∈ frontier U, ∃ (W : Set X) (G : X → ℂ),
+      IsOpen W ∧ p ∈ W ∧ DifferentiableOn ℂ G (U ∩ W) ∧
+      ContinuousOn G (closure U ∩ W) ∧ EqOn G f (frontier U ∩ W)) :
+    ∃ (K : Set X) (F : X → ℂ), IsCompact K ∧ K ⊆ U ∧
+      DifferentiableOn ℂ F (U \ K) ∧ ContinuousOn F (closure U \ K) ∧ EqOn F f (frontier U) := by
+  classical
+  letI : InnerProductSpace ℝ X := InnerProductSpace.complexToReal
+  have weak : p058_l55 false U := by
+    refine ⟨strong.1,strong.2.1,fun h => by contradiction,fun x hx => ?_⟩
+    obtain ⟨smooth,r,orient,pos⟩ := strong.2.2.2 x hx
+    exact ⟨smooth,r,orient,fun v hv ne => le_of_lt (pos v hv ne)⟩
+  have convex := p062_l16 weak
+  let M := frontier U
+  have cover (p : M) : ∃ (r : ℝ) (G : X → ℂ), 0 < r ∧
+      DifferentiableOn ℂ G (U ∩ ball p.val r) ∧
+      ContinuousOn G (closure U ∩ closedBall p.val r) ∧
+      EqOn G f (M ∩ ball p.val r) := by
+    obtain ⟨W,G,o,pt,d,c,e⟩ := inward p p.property
+    obtain ⟨r,pos,fit⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (o.mem_nhds pt)
+    have sub := ball_subset_closedBall.trans fit
+    exact ⟨r,G,pos,d.mono (inter_subset_inter_right _ sub),
+      c.mono (inter_subset_inter_right _ fit),e.mono (inter_subset_inter_right _ sub)⟩
+  choose r G pos d c e using cover
+  let B (p : M) := ball p.val (r p / 2)
+  have sub (p : M) : B p ⊆ ball p.val (r p) := ball_subset_ball (half_lt_self (pos p)).le
+  have agree (p q : M) : EqOn (G p) (G q) (closure U ∩ (B p ∩ B q)) := by
+    rintro y ⟨cl,yp,yq⟩
+    let T := ball p.val (r p) ∩ ball q.val (r q)
+    have hit : (M ∩ T).Nonempty := by
+      have distBound : dist p.val q.val < r p/2 + r q/2 := by
+        linarith [dist_triangle p.val y q.val,dist_comm p.val y,mem_ball.mp yp,mem_ball.mp yq]
+      rcases le_total (r p) (r q) with h|h
+      · exact ⟨p,p.property,mem_ball_self (pos p),mem_ball.mpr (by linarith)⟩
+      exact ⟨q,q.property,mem_ball.mpr (by linarith [dist_comm p.val q.val]),mem_ball_self (pos q)⟩
+    have reg (a : M) (s : T ⊆ ball a.val (r a)) : DiffContOnCl ℂ (G a) (U ∩ T) :=
+      ⟨(d a).mono (inter_subset_inter_right _ s),(c a).mono
+        (closure_inter_subset.trans (inter_subset_inter_right _
+          ((closure_mono s).trans closure_ball_subset_closedBall)))⟩
+    refine inwardAgreement strong.2.1 convex (isOpen_ball.inter isOpen_ball)
+      ((convex_ball _ _).inter (convex_ball _ _)) hit (reg p inter_subset_left)
+      (reg q inter_subset_right) ?_ ⟨cl,sub p yp,sub q yq⟩
+    exact fun z hz => (e p ⟨hz.1,hz.2.1⟩).trans (e q ⟨hz.1,hz.2.2⟩).symm
+  let V := ⋃ p, B p
+  have op : IsOpen V := isOpen_iUnion fun _ => isOpen_ball
+  have covers : M ⊆ V := fun x hx => mem_iUnion.mpr
+    ⟨⟨x,hx⟩,mem_ball_self (half_pos (pos _))⟩
+  have index (x : V) := mem_iUnion.mp x.property
+  choose i hi using index
+  let F (x : X) := if h : x ∈ V then G (i ⟨x,h⟩) x else 0
+  have eq (p : M) : EqOn F (G p) (closure U ∩ B p) := by
+    intro x hx
+    have inside : x ∈ V := mem_iUnion.mpr ⟨p,hx.2⟩
+    simp only [F,dif_pos inside]
+    exact agree _ _ ⟨hx.1,hi ⟨x,inside⟩,hx.2⟩
+  let K := closure U \ V
+  have compact : IsCompact K := (strong.2.2.1 rfl).isCompact_closure.diff op
+  have outside {x} (cl : x ∈ closure U) (miss : x ∉ K) : x ∈ V :=
+    Classical.byContradiction fun h => miss ⟨cl,h⟩
+  refine ⟨K,F,compact,?_,?_,?_,?_⟩
+  · intro x hx
+    by_contra out
+    exact hx.2 (covers ⟨hx.1,fun h => out (interior_subset h)⟩)
+  · rintro x ⟨xu,miss⟩
+    obtain ⟨p,xp⟩ := mem_iUnion.mp (outside (subset_closure xu) miss)
+    have near := (strong.1.1.inter isOpen_ball).mem_nhds ⟨xu,sub p xp⟩
+    apply DifferentiableAt.differentiableWithinAt
+    refine ((d p).differentiableAt near).congr_of_eventuallyEq ?_
+    filter_upwards [strong.1.1.mem_nhds xu,isOpen_ball.mem_nhds xp] with y yu yp
+    exact eq p ⟨subset_closure yu,yp⟩
+  · rintro x ⟨cl,miss⟩
+    obtain ⟨p,xp⟩ := mem_iUnion.mp (outside cl miss)
+    have near : closure U ∩ B p ∈ 𝓝[closure U \ K] x :=
+      inter_mem (mem_of_superset self_mem_nhdsWithin sdiff_subset)
+        (mem_nhdsWithin_of_mem_nhds (isOpen_ball.mem_nhds xp))
+    have small := (c p).mono (inter_subset_inter_right _ ((sub p).trans ball_subset_closedBall))
+    exact ((small x ⟨cl,xp⟩).mono_of_mem_nhdsWithin near).congr_of_eventuallyEq
+      ((eq p).eventuallyEq_of_mem near) (eq p ⟨cl,xp⟩)
+  · intro x hx
+    obtain ⟨p,xp⟩ := mem_iUnion.mp (covers hx)
+    exact (eq p ⟨hx.1,xp⟩).trans (e p ⟨hx,sub p xp⟩)
+
+abbrev GlueInwardExtensions := @p128_l12
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter03

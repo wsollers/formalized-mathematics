@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 271 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 196 source records
+[issue register](coverage/issues.json) tracks the 195 source records
 that remain open.
 
 ## Source inventory
@@ -19,7 +19,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 338 | 18 | 21 |
-| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 146 | 5 | 30 |
+| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 147 | 5 | 29 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 242 | 15 | 33 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1735** | **103** | **196** |
+| **Total** | **371 of 371 exercise headings** | **1736** | **103** | **195** |
 
 ## Chapter00
 
@@ -760,6 +760,17 @@ enough to one puts the closed obstruction inside the new domain.
 Affine invariance transports the strict tangent Hessian inequality
 to its boundary. Its compact convex closure stays inside the original
 domain, as needed for Exercise 2.1.8.
+
+The [gluing step on p. 128](Chapter03/Extensions.lean)
+(`p128_l12`) starts with local inward extensions continuous up to
+the boundary. Halve the radii of the boundary balls. When two smaller
+balls intersect, an original centre lies in both larger balls.
+Boundary uniqueness gives agreement near that centre, and the
+identity principle propagates it across the convex interior overlap.
+The glued function is continuous up to the whole boundary. Removing
+the open collar from the closed domain leaves a compact subset of
+the interior. Existence of the input extensions for all smooth CR
+data still requires Theorem 3.4.1(i).
 
 **Open:** The general unitary graph normalization and explicit tangent
 frame are incomplete. Baouendi–Trèves still needs the chart and Stokes
