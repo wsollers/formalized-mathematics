@@ -115,6 +115,8 @@ theorem problem_9_1_113 : ∃ U : Ultrafilter ℝ, (U : Filter ℝ) ≤ atTop �
   obtain ⟨x, limit⟩ := CompleteSpace.complete small
   obtain ⟨y, above, below⟩ := Filter.nonempty_of_mem (inter_mem (extendsTail (Ici_mem_atTop (x+1)))
     (limit (gt_mem_nhds (lt_add_one x))))
+  change x + 1 ≤ y at above
+  change y < x + 1 at below
   exact (not_lt_of_ge above) below
 abbrev UltrafilterEscapingUpwardNotCauchy := problem_9_1_113
 
