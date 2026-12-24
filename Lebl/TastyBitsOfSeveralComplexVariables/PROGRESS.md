@@ -20,7 +20,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 342 | 18 | 17 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 154 | 5 | 22 |
-| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 181 | 3 | 39 |
+| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 182 | 3 | 39 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 261 | 15 | 18 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1783** | **103** | **152** |
+| **Total** | **371 of 371 exercise headings** | **1784** | **103** | **152** |
 
 ## Chapter00
 
@@ -878,9 +878,9 @@ functions that are constant on each Hopf orbit.
 
 ## Chapter04
 
-The 223 records account for 57 exercise headings (4, 4, 8, 23, 12 and 6
+The 224 records account for 57 exercise headings (4, 4, 8, 23, 12 and 6
 by section), including both parts of 4.1.3, 4.2.3, 4.3.7 and 4.6.1.
-The 76 exercise records include 61 drafts, one direct reference and 14
+The 77 exercise records include 62 drafts, one direct reference and 14
 open records. They distinguish individual conclusions, restricted versions
 and counterexamples from the unqualified claims.
 
@@ -945,6 +945,15 @@ ambient frame to all k coordinates at once. The remaining coordinates
 give a flag of hyperplanes. Vanishing descends through the flag and
 a holomorphic function extends in reverse order. Composing the
 extension with the inverse frame recovers the original coordinates.
+
+[Exercise 4.5.11](Chapter04/Flags.lean) on p. 150 holds for k ≤ n.
+Vanishing through degree n−k suffices to extend functions from a
+k-plane. Take a plane through the center and point of contact of the
+ball in Exercise 4.5.8. Extend a function from its section component
+by zero on the other components, then extend to the domain. A common
+continuation would restrict to a continuation past the contact point
+in that plane. For k = 0, Theorem 4.5.6 applies directly. The original
+record retains the counterexample with k = 3 and n = 2.
 
 **Chapter02 cross-references:** `Chapter04/Hartogs.lean` now supplies
 `theorem_4_3_1` for `p050_l45` and `p135_l11_shell` for `p050_l49`.

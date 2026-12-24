@@ -152,4 +152,174 @@ theorem exercise_4_5_7 (domain : Chapter00.p006_l08 U) (A : AffineChart k n)
   exact agree hit
 abbrev ExtensionAlongAffineFlag := @exercise_4_5_7
 
+-- Extending scalar data along a flag of length m only uses
+-- cohomology in degrees one through m.
+private lemma flagExtension {D : Set (Space (k+m))} (o : IsOpen D)
+    (van : ∀ j, 1 ≤ j → j ≤ m → Subsingleton (Dolbeault o 0 j)) :
+    ∀ f : Space k → ℂ, DifferentiableOn ℂ f (embedTail k m 0 ⁻¹' D) →
+      ∃ F, DifferentiableOn ℂ F D ∧ EqOn (F ∘ embedTail k m 0) f (embedTail k m 0 ⁻¹' D) := by
+  induction m with
+  | zero => exact fun f d => ⟨f,d,fun _ _ => rfl⟩
+  | succ m ih =>
+    intro f d
+    have next (j : ℕ) (lo : 1 ≤ j) (hi : j ≤ m) :
+        Subsingleton (Dolbeault (face_open o 0) 0 j) := by
+      obtain _|j := j
+      · omega
+      exact corollary_4_5_4_coordinate o 0 (van _ lo (by omega)) (van _ (by omega) (by omega))
+    obtain ⟨g,h,e⟩ := ih (face_open o 0) next f d
+    obtain ⟨F,s,l⟩ := p148_l03 o 0 (van 1 le_rfl (by omega)) h
+    exact ⟨F,s,fun z hz => (l (show embedTail k m 0 z ∈ face 0 ⁻¹' D from hz)).trans (e hz)⟩
+
+private lemma extensionThroughCodimension (A : AffineChart k n) (small : k ≤ n) (o : IsOpen U)
+    (van : ∀ j, 1 ≤ j → j ≤ n-k → Subsingleton (Dolbeault o 0 j)) : p146_l12 A U := by
+  obtain ⟨m,rfl⟩ := Nat.exists_eq_add_of_le small
+  obtain ⟨L,axes⟩ := adaptedFrame A (flagAxes k m) (flagAxes_injective k m)
+  let H := Adapted.forward A.origin L
+  let V := H ⁻¹' U
+  have frame (z : Space k) : H (embedTail k m 0 z) = place A z := by
+    rw [flagAxes_eq]
+    unfold H Adapted.forward place
+    rw [axes]
+  have sectionEq : embedTail k m 0 ⁻¹' V = place A ⁻¹' U := by
+    ext z
+    change H (embedTail k m 0 z) ∈ U ↔ place A z ∈ U
+    rw [frame]
+  intro f d
+  have h : DifferentiableOn ℂ f (embedTail k m 0 ⁻¹' V) := by rwa [sectionEq]
+  obtain ⟨g,dg,agree⟩ := flagExtension (k := k) (m := m) (Adapted.opened o A.origin L)
+    (fun j lower upper => Adapted.transfer o A.origin L (van j lower (by omega))) f h
+  refine ⟨g ∘ Adapted.backward A.origin L,
+    dg.comp (Adapted.backward_diff A.origin L).differentiableOn
+      (Adapted.back_mem A.origin L),fun z hz => ?_⟩
+  have hit : z ∈ embedTail k m 0 ⁻¹' V := by rwa [sectionEq]
+  have inverse : Adapted.backward A.origin L (place A z) = embedTail k m 0 z := by
+    rw [← frame]
+    exact Adapted.left A.origin L _
+  rw [comp_apply,comp_apply,inverse]
+  exact agree hit
+
+private lemma chartThrough (pos : 0 < k) (small : k ≤ n) {y q : Space n} (ne : q ≠ y) :
+    ∃ A : AffineChart k n, A.origin = y ∧ q ∈ range (place A) := by
+  obtain ⟨m,rfl⟩ := Nat.exists_eq_add_of_le small
+  let e := flagAxes k m
+  let t : Space k := Pi.single (⟨0,pos⟩ : Fin k) 1
+  have nt : t ≠ 0 := by
+    intro zero
+    have := congrFun zero (⟨0,pos⟩ : Fin k)
+    simp [t] at this
+  have en : e t ≠ 0 := by rw [← map_zero e]; exact (flagAxes_injective k m).ne nt
+  have injective (u : Space (k+m)) (hu : u ≠ 0) :
+      Injective (LinearMap.toSpanSingleton ℂ _ u) := by
+    intro a b eq
+    exact smul_left_injective ℂ hu eq
+  let source := LinearEquiv.ofInjective _ (injective (e t) en)
+  let target := LinearEquiv.ofInjective _ (injective (q-y) (sub_ne_zero.mpr ne))
+  obtain ⟨L,h⟩ := Submodule.exists_linearEquiv_restrict_eq (source.symm.trans target)
+  have mapped : L (e t) = q-y := by
+    have eq := h (source 1)
+    rw [LinearEquiv.trans_apply,LinearEquiv.symm_apply_apply] at eq
+    simpa [source,target] using eq.symm
+  let T := L.toLinearMap.comp e
+  have inj : Injective T := L.injective.comp (flagAxes_injective k m)
+  obtain ⟨P,inv⟩ := T.exists_leftInverse_of_injective (LinearMap.ker_eq_bot.mpr inj)
+  let A : AffineChart k (k+m) :=
+    ⟨y,T.toContinuousLinearMap,P.toContinuousLinearMap,fun z => DFunLike.congr_fun inv z⟩
+  refine ⟨A,rfl,t,?_⟩
+  change y + L (e t) = q
+  rw [mapped,add_sub_cancel]
+
+private lemma extendByZero {D : Set (Space k)} (o : IsOpen D) {f : Space k → ℂ}
+    (d : DifferentiableOn ℂ f (connectedComponentIn D 0)) :
+    DifferentiableOn ℂ ((connectedComponentIn D 0).indicator f) D := by
+  let C := connectedComponentIn D 0
+  intro z hz
+  by_cases p : z ∈ C
+  · have reg := d.differentiableAt (o.connectedComponentIn.mem_nhds p)
+    apply DifferentiableAt.differentiableWithinAt
+    apply reg.congr_of_eventuallyEq
+    filter_upwards [o.connectedComponentIn.mem_nhds p] with w hw
+    exact indicator_of_mem hw f
+  apply DifferentiableAt.differentiableWithinAt
+  apply (differentiableAt_const (0 : ℂ)).congr_of_eventuallyEq
+  filter_upwards [o.connectedComponentIn.mem_nhds (mem_connectedComponentIn hz)] with w hw
+  apply indicator_of_notMem
+  intro inside
+  apply p
+  rw [show C = connectedComponentIn D z from
+    (connectedComponentIn_eq inside).trans (connectedComponentIn_eq hw).symm]
+  exact mem_connectedComponentIn hz
+
+open Metric in
+private lemma noEscapingSection (u : Chapter00.p006_l08 U) (pos : 0 < k) (small : k ≤ n)
+    (ext : ∀ A : AffineChart k n, p146_l12 A U)
+    (sections : ∀ A : AffineChart k n, ∀ z ∈ place A ⁻¹' U,
+      definition_2_1_1 (connectedComponentIn (place A ⁻¹' U) z)) :
+    definition_2_1_1 U := by
+  refine ⟨u,fun W V h => ?_⟩
+  by_contra no
+  obtain ⟨x,hx⟩ := h.2.1
+  obtain ⟨y,q,r,positive,inside,rim,edge,_,outer⟩ := exercise_4_5_8 u.1 h no hx
+  have outside : q ∉ U := by simpa [u.1.interior_eq] using edge.2
+  let C := connectedComponentIn (U ∩ W) x
+  have sub : C ⊆ U ∩ W := connectedComponentIn_subset _ _
+  have center := (sub (inside (mem_ball_self positive))).1
+  have ne : q ≠ y := fun eq => outside (eq.symm ▸ center)
+  obtain ⟨A,origin,t,hit⟩ := chartThrough pos small ne
+  let D := place A ⁻¹' U
+  have zero : place A 0 = y := by simp [place,origin]
+  have member : (0 : Space k) ∈ D := show place A 0 ∈ U by rwa [zero]
+  have domain := sections A 0 member
+  -- Use the two concentric balls in the agreement component and
+  -- continuation domain, now cut by the same affine k-plane.
+  let sectionBall (s : ℝ) := place A ⁻¹' ball y s
+  have openBall (s) : IsOpen (sectionBall s) := isOpen_ball.preimage (place_diff A).continuous
+  have mem (s : ℝ) (hs : 0 < s) : (0 : Space k) ∈ sectionBall s := by
+    change place A 0 ∈ ball y s
+    rw [zero]
+    exact mem_ball_self hs
+  have convex (s) : Convex ℝ (sectionBall s) := by
+    have e : sectionBall s = A.axes ⁻¹' ball 0 s := by
+      ext z
+      simp [sectionBall,place,origin,mem_ball,dist_eq_norm]
+    rw [e]
+    exact (convex_ball _ _).linear_preimage (A.axes.toLinearMap.restrictScalars ℝ)
+  have sectionSub : sectionBall r ⊆ connectedComponentIn D 0 :=
+    (convex r).isPreconnected.subset_connectedComponentIn (mem r positive)
+      (fun _ hz => (sub (inside hz)).1)
+  have wider : sectionBall r ⊆ sectionBall (2*r) :=
+    preimage_mono (ball_subset_ball (by linarith))
+  have p : patch (connectedComponentIn D 0) (sectionBall (2*r)) (sectionBall r) := by
+    refine ⟨openBall _,⟨0,mem _ positive⟩,subset_inter sectionSub wider,
+      ⟨openBall _,⟨0,mem _ (by positivity)⟩,(convex _).isPreconnected⟩,?_⟩
+    intro f d
+    obtain ⟨F,dF,eF⟩ := ext A _ (extendByZero (p149_l03 A u.1) d)
+    obtain ⟨G,dG,eG⟩ := h.2.2.2.2 F dF
+    have op := (u.1.inter h.2.2.2.1.1).connectedComponentIn (x := x)
+    have id := p025_l23 ⟨op,isConnected_connectedComponentIn_iff.mpr (h.2.2.1 hx)⟩
+      (of_joint op (dG.mono (sub.trans inter_subset_right)))
+      (of_joint op (dF.mono (sub.trans inter_subset_left))) (mem_connectedComponentIn (h.2.2.1 hx))
+      (eG.eventuallyEq_of_mem (h.1.mem_nhds hx))
+    refine ⟨G ∘ place A,dG.comp (place_diff A).differentiableOn (fun _ hz => outer hz),?_⟩
+    intro z hz
+    exact (id (inside hz)).trans ((eF (sub (inside hz)).1).trans (indicator_of_mem (sectionSub hz) _))
+  have insideBig : t ∈ sectionBall (2*r) := by
+    rw [frontier_ball _ positive.ne'] at rim
+    change place A t ∈ ball y (2*r)
+    rw [hit,mem_ball,mem_sphere.mp rim]
+    linarith
+  have z : place A t ∈ U := connectedComponentIn_subset D 0 (domain.2 _ _ p insideBig)
+  exact outside (hit ▸ z)
+
+theorem exercise_4_5_11_corrected (u : Chapter00.p006_l08 U) (small : k ≤ n)
+    (van : ∀ j, 1 ≤ j → j ≤ n-k → Subsingleton (Dolbeault u.1 0 j))
+    (sections : ∀ A : AffineChart k n, ∀ z ∈ place A ⁻¹' U,
+      definition_2_1_1 (connectedComponentIn (place A ⁻¹' U) z)) :
+    definition_2_1_1 U := by
+  rcases Nat.eq_zero_or_pos k with rfl|pos
+  · exact theorem_4_5_6 u (fun j lo hi => van j lo (by omega))
+  exact noEscapingSection u pos small
+    (fun A => extensionThroughCodimension A small u.1 van) sections
+abbrev SectionCriterionWithinDimension := @exercise_4_5_11_corrected
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter04
