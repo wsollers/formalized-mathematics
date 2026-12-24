@@ -711,6 +711,10 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   factor has positive degree and exponent. The empty product covers
   a unit of order zero. The connected regular loci are taken in
   the original prepared cylinder.
+- Exercise 6.6.6 takes closure inside the specified open ambient
+  set. A union of regular components selects only finitely many
+  factors in any adapted cylinder, with an empty product when
+  the union misses that cylinder.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**
