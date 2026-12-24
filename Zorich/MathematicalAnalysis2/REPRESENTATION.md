@@ -1423,3 +1423,10 @@ In that dimension (10.24) has no admissible pairs and its
 supremum in the extended nonnegative reals is zero. The Lean
 counterexample uses Euclidean space with no coordinates. The
 corrected criterion applies to any real inner product space.
+
+PDF 71:36–40 computes the norm of the cross product. Use the
+Euclidean norm for both inputs and the result, transporting the
+coordinate expression of Example 7 by the linear equivalence
+between Euclidean vectors and their coordinates. By (10.25)
+it suffices to consider unit vectors. The sine of their angle
+is at most one and equals one for the first two basis vectors.

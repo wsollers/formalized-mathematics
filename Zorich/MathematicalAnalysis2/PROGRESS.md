@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2.1 and §10.2.2 through Example 6′
-(printed pp. 1–54, PDF 18:1–71:35). The next passage begins at PDF 71:36.
+The source pass covers Chapter 9, §10.1, §10.2.1 and §10.2.2 through Example 7′
+(printed pp. 1–54, PDF 18:1–71:40). The next passage begins at PDF 71:41.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -34,8 +34,8 @@ Unreviewed material is outside the current counts.
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
 | §10.2.1 Definitions and examples | 66–68 | 22 | 1 | 0 | 23 |
-| §10.2.2 The norm of a transformation through Example 6′ | 68–71 | 22 | 1 | 2 | 25 |
-| Cumulative | 18–71 | 638 | 15 | 29 | 682 |
+| §10.2.2 The norm of a transformation through Example 7′ | 68–71 | 23 | 1 | 2 | 26 |
+| Cumulative | 18–71 | 639 | 15 | 29 | 683 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -488,6 +488,10 @@ norm of the real inner product in Example 6′. The unrestricted
 `example_10_2_6_prime` stays open. The norm is zero in dimension
 zero (`example_10_2_6_prime_obstruction`), and it is one exactly
 when the space is nontrivial (`example_10_2_6_prime_corrected`).
+
+[CrossProductNorm](Chapter10/CrossProductNorm.lean) proves
+Example 7′ from the sine formula for the length of the cross
+product. A pair of orthogonal unit vectors attains the bound.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
