@@ -106,6 +106,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.MatrixMass
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.MovingSlice
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.Convolution
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.Cylinder
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.BaouendiTreves
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.Contact
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.Lewy
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.Saddle

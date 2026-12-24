@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 303 modules and the book aggregate is
+The build target for all 304 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 142 source records
+[issue register](coverage/issues.json) tracks the 141 source records
 that remain open.
 
 ## Source inventory
@@ -19,7 +19,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 66 | 5 | 0 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 254 | 8 | 3 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
-| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 157 | 5 | 21 |
+| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 158 | 5 | 20 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 182 | 3 | 39 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1799** | **103** | **142** |
+| **Total** | **371 of 371 exercise headings** | **1800** | **103** | **141** |
 
 ## Chapter00
 
@@ -960,10 +960,22 @@ derivatives. The two whole-space integrals give (3.1) with the top
 face first. Translation by the real part of a graph point puts its
 top integral in the displacement coordinates of `p124_l10`.
 
+The new proof of the [Baouendi–Trèves approximation theorem](Chapter03/BaouendiTreves.lean)
+on pp. 117 and 120–125 (`theorem_3_3_1`) fixes a compact relative
+neighborhood before choosing the smooth CR trace. In the normalized
+chart, wedging the differential of a local representative with the
+holomorphic volume form gives zero on tangent tuples by the CR equations.
+The differential of the holomorphic Gaussian also wedges to zero.
+Stokes’ theorem therefore expresses the difference of the two face
+integrals by the cutoff derivative alone. Claim 3.3.6 shows that this
+error tends uniformly to zero. On the same patch the horizontal
+Jacobian gives the normalization in Claim 3.3.7, so the moving integral
+converges uniformly to the trace. Truncating the Taylor series of the
+entire bottom integrals and undoing the affine change of coordinates
+gives holomorphic polynomials in the original variables.
+
 **Open:** The real-analytic graph normalization and explicit tangent
-frame are incomplete. Baouendi–Trèves still needs the weighted face
-integrals and their estimates on a fixed patch independent of the trace.
-The Lewy transfers
+frame are incomplete. The Lewy transfers
 for approximable data do not prove one- or two-sided extension for every
 smooth CR function. The strongly convex filling, arbitrary compact saddle
 approximation and related existence questions remain open. No unresolved
