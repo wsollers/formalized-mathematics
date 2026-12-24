@@ -329,6 +329,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   suprema for an explicit test family. `HolomorphicHull` uses **all**
   real upper bounds on each holomorphic modulus, so it does not rely on
   a finite real supremum for the empty set or an unbounded image.
+- In `PlaneHullByComponents` the complement of a compact K is taken in
+  the domain D. A component contributes to the hull exactly when its
+  ambient closure is compact and stays in D. This excludes bounded
+  components touching a puncture of D. Evaluation at the sole index
+  identifies `Space 1` with the complex plane in the spectrum argument.
 - `HartogsPseudoconvex` asks for a continuous real-valued plurisubharmonic
   exhaustion with relatively compact strict sublevels. This does not
   require smooth boundary or encode the Levi condition. The disc criterion
