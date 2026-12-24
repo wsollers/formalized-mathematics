@@ -894,3 +894,19 @@ segment joining x₀ to x to obtain the integral equation on
 the whole real line. The equivalence in Example 1 yields
 the differential equation and the initial condition, while
 uniqueness on segments yields global uniqueness.
+
+Problem 3 invokes the recurrence with the starting convention
+of PDF 55:31–32. The two-cycle in example_9_7_3_obstruction
+refutes both convergence and any unconditional rate. A first
+intercept at most b suffices, even with the starting point left
+of the root. Convexity puts the first intercept at least at r.
+Part (a) uses the result of Example 3 on the remaining tail.
+
+In part (b) uₙ denotes xₙ₊₁. The tangent at the root gives
+the bound eₙ₊₁ ≤ (1 − f′(r)/f′(uₙ)) eₙ with eₙ = uₙ − r.
+All factors are bounded by the first, which is strictly below
+one. Monotonicity of the derivative and Darboux’s property
+(Volume I, exercise_5_3_7_a) imply f′(uₙ) → f′(r), so the
+factors even tend to zero. The inequality remains meaningful
+if an iterate coincides with the root. No second derivative
+or Lipschitz bound on the first derivative is needed.
