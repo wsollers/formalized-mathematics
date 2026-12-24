@@ -30,7 +30,7 @@ theorem problem_6_3_202_c : realTests X = boundedTests X := by
   apply continuous_iff_le_induced.mp
   apply continuous_def.mpr
   intro U opened
-  apply isOpen_iff_forall_mem_open.mpr
+  apply (@isOpen_iff_forall_mem_open X (boundedTests X) _).mpr
   intro x member
   obtain ⟨a,b,⟨left,right⟩,inside⟩ := mem_nhds_iff_exists_Ioo_subset.mp
     (opened.mem_nhds (show f x ∈ U from member))
@@ -43,7 +43,7 @@ theorem problem_6_3_202_c : realTests X = boundedTests X := by
   have test : Continuous[boundedTests X,inferInstance] (clipped : X → ℝ) :=
     continuous_iff_le_induced.mpr (iInf_le
       (fun g : BoundedContinuousFunctions X => WeakBy (g.val : X → ℝ)) ⟨clipped,bounds⟩)
-  refine ⟨clipped ⁻¹' Ioo a b,?_,isOpen_Ioo.preimage test,?_⟩
+  refine ⟨clipped ⁻¹' Ioo a b,?_,continuous_def.mp test _ isOpen_Ioo,?_⟩
   · intro y hy
     apply inside
     change a < max a (min b (f y)) ∧ max a (min b (f y)) < b at hy
@@ -90,6 +90,7 @@ theorem problem_6_7_101_a : complexTests X = boundedComplexTests X ∧
     apply continuous_iff_le_induced.mp
     change Continuous[realTests X,inferInstance] (fun x => (f x).re) at re
     change Continuous[realTests X,inferInstance] (fun x => (f x).im) at im
+    letI := realTests X
     simpa only [Function.comp_def,Complex.re_add_im] using (Complex.continuous_ofReal.comp re).add
       ((Complex.continuous_ofReal.comp im).mul (continuous_const (y := Complex.I)))
   have complexToBounded : complexTests X ≤ boundedComplexTests X :=
@@ -109,6 +110,7 @@ theorem problem_6_7_101_a : complexTests X = boundedComplexTests X ∧
     have regular : Continuous[boundedComplexTests X,inferInstance] (g : X → ℂ) :=
       continuous_iff_le_induced.mpr (iInf_le
         (fun h : boundedComplex X => WeakBy (h.val : X → ℂ)) ⟨g,bound⟩)
+    letI := boundedComplexTests X
     exact continuous_iff_le_induced.mp (Complex.continuous_re.comp regular)
   exact ⟨le_antisymm complexToBounded (boundedToReal.trans realToComplex),
     le_antisymm (complexToBounded.trans boundedToReal) realToComplex⟩
