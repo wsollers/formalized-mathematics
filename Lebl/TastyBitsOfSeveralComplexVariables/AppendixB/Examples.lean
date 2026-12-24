@@ -2,6 +2,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.AppendixB.Stability
 import Mathlib.Analysis.Calculus.Deriv.Star
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Analysis.SpecialFunctions.Arcosh
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import Mathlib.Topology.ContinuousMap.Weierstrass
 
@@ -183,5 +184,246 @@ theorem theorem_B_35_sharp :
   have l := eq_neg_of_add_eq_zero_left (sq_eq_zero_iff.mp u)
   simpa [l] using mem_ball_zero_iff.mp hx
 abbrev SharpQuarterExample := theorem_B_35_sharp
+
+namespace Picard
+
+-- A small Bloch estimate. Maximize the product of the derivative and
+-- the remaining radius. On a smaller disc Schwarz's lemma then keeps the
+-- derivative close to the maximizing value. A value omitted nearby
+-- bounds that product by the minimum modulus principle.
+private lemma derivativeBound {R : ℝ} (pos : 0 < R)
+    (d : DifferentiableOn ℂ f (ball a (2*R)))
+    (misses : ∀ z ∈ ball a (2*R), ∃ w, dist (f z) w ≤ 10 ∧ ∀ x ∈ ball a (2*R), f x ≠ w) :
+    R * ‖deriv f a‖ ≤ 528 := by
+  have dd := d.deriv isOpen_ball
+  let q (z : ℂ) := (R - dist z a) * ‖deriv f z‖
+  have sub : closedBall a R ⊆ ball a (2*R) := closedBall_subset_ball (by linarith)
+  have cq : ContinuousOn q (closedBall a R) :=
+    (continuousOn_const.sub (continuous_id.dist continuous_const).continuousOn).mul
+      (dd.continuousOn.mono sub).norm
+  obtain ⟨b,hb,maximal⟩ := (isCompact_closedBall a R).exists_isMaxOn
+    (nonempty_closedBall.mpr pos.le) cq
+  have center : R * ‖deriv f a‖ ≤ q b := by
+    simpa [q] using maximal (mem_closedBall_self pos.le)
+  apply center.trans
+  by_contra! big
+  let r := R - dist b a
+  let M := ‖deriv f b‖
+  change 528 < r * M at big
+  have hr : 0 < r := by
+    by_contra! e
+    exact (not_lt_of_ge (mul_nonpos_of_nonpos_of_nonneg e (norm_nonneg _)))
+      (lt_trans (by norm_num) big)
+  have inner (z) (hz : z ∈ ball b (r/2)) : r/2 ≤ R - dist z a := by
+    have h := mem_ball.mp hz
+    dsimp [r] at h ⊢
+    linarith [dist_triangle z b a]
+  have small : ball b (r/2) ⊆ closedBall a R := by
+    intro z hz
+    exact mem_closedBall.mpr (by linarith [inner z hz])
+  have bound : MapsTo (deriv f) (ball b (r/2)) (closedBall (deriv f b) (3*M)) := by
+    intro z hz
+    have max : (R - dist z a) * ‖deriv f z‖ ≤ r * M := maximal (small hz)
+    have less := mul_le_mul_of_nonneg_right (inner z hz) (norm_nonneg (deriv f z))
+    have derivBound : ‖deriv f z‖ ≤ 2*M :=
+      le_of_mul_le_mul_left (by linarith) hr
+    rw [mem_closedBall,dist_eq_norm_sub]
+    exact (norm_sub_le _ _).trans (by unfold M at *; linarith)
+  have inside : ball b (r/2) ⊆ ball a (2*R) := small.trans sub
+  have near : closedBall b (r/12) ⊆ ball b (r/2) := closedBall_subset_ball (by linarith)
+  have close (z) (hz : z ∈ closedBall b (r/12)) : ‖deriv f z - deriv f b‖ ≤ M/2 := by
+    rw [← dist_eq_norm_sub]
+    refine (dist_le_div_mul_dist_of_mapsTo_ball (dd.mono inside) bound (near hz)).trans ?_
+    calc
+      _ ≤ 3*M / (r/2) * (r/12) := mul_le_mul_of_nonneg_left (mem_closedBall.mp hz)
+        (by dsimp [M]; positivity)
+      _ = M/2 := by field_simp; ring
+  obtain ⟨w,distance,missing⟩ := misses b (sub hb)
+  have positive : 0 < r/12 := by positivity
+  have far (z) (hz : z ∈ frontier (ball b (r/12))) : 11 < ‖f z - w‖ := by
+    rw [frontier_ball _ positive.ne'] at hz
+    have rim := mem_sphere.mp hz
+    have dh (x) (hx : x ∈ closedBall b (r/12)) :
+        HasDerivWithinAt (fun t => f t - t * deriv f b) (deriv f x - deriv f b)
+          (closedBall b (r/12)) x := by
+      have dx := d.differentiableAt (isOpen_ball.mem_nhds (inside (near hx)))
+      simpa using! (dx.hasDerivAt.sub ((hasDerivAt_id' x).mul_const (deriv f b))).hasDerivWithinAt
+    have error := (convex_closedBall b (r/12)).norm_image_sub_le_of_norm_hasDerivWithin_le
+      dh close (mem_closedBall_self positive.le) (sphere_subset_closedBall hz)
+    have linear : ‖(z-b) * deriv f b‖ = r/12 * M := by
+      rw [norm_mul,← dist_eq_norm_sub,rim]
+    have identity : (z-b) * deriv f b =
+        (f z - f b) - ((f z - z * deriv f b) - (f b - b * deriv f b)) := by ring
+    rw [identity] at linear
+    rw [← dist_eq_norm_sub z b,rim] at error
+    rw [dist_eq_norm_sub] at distance
+    have tri := norm_sub_le (f z - f b) ((f z - z * deriv f b) - (f b - b * deriv f b))
+    have tri' := norm_sub_le (f z - w) (f b - w)
+    rw [sub_sub_sub_cancel_right] at tri'
+    linarith
+  let g (z : ℂ) := (f z - w)⁻¹
+  have dg : DifferentiableOn ℂ g (ball a (2*R)) :=
+    (d.sub_const w).inv fun x hx => sub_ne_zero.mpr (missing x hx)
+  have upper := norm_le_of_forall_mem_frontier_norm_le isBounded_ball
+    (dg.diffContOnCl_ball (near.trans inside)) (C := (11 : ℝ)⁻¹)
+    (fun z hz => by unfold g; rw [norm_inv]; exact inv_anti₀ (by norm_num) (far z hz).le)
+    (subset_closure (mem_ball_self positive))
+  unfold g at upper
+  rw [norm_inv,inv_le_inv₀ (norm_pos_iff.mpr (sub_ne_zero.mpr (missing b (sub hb))))
+    (by norm_num)] at upper
+  rw [dist_eq_norm_sub] at distance
+  linarith
+
+open scoped Real
+
+-- The preimages of integers under cosh form a uniformly dense array:
+-- successive nonnegative real preimages are at most two apart, and
+-- translation by a multiple of the imaginary period costs at most 2π.
+private lemma realNet (x : ℝ) : ∃ (t : ℝ) (n : ℤ), |x - t| ≤ 2 ∧ Real.cosh t = n := by
+  let n : ℤ := ⌈Real.cosh x⌉
+  have lo : Real.cosh x ≤ n := Int.le_ceil _
+  have ge : 1 ≤ (n : ℝ) := (Real.one_le_cosh x).trans lo
+  let y := Real.arcosh n
+  have value : Real.cosh y = n := Real.cosh_arcosh ge
+  have pos : 0 ≤ y := Real.arcosh_nonneg ge
+  have lower : |x| ≤ y := by
+    simpa [abs_of_nonneg pos] using Real.cosh_le_cosh.mp (lo.trans_eq value.symm)
+  have c : 2 ≤ Real.cosh 2 := by
+    have ex : 4 ≤ Real.exp 2 := by
+      rw [show (2 : ℝ) = 1 + 1 by norm_num,Real.exp_add]
+      nlinarith [Real.add_one_le_exp 1]
+    rw [Real.cosh_eq]
+    linarith [Real.exp_pos (-2)]
+  have upper : y ≤ |x| + 2 := by
+    have bound : Real.cosh y ≤ Real.cosh (|x| + 2) := by
+      rw [value,Real.cosh_add,Real.cosh_abs]
+      have h : (n : ℝ) < Real.cosh x + 1 := Int.ceil_lt_add_one _
+      nlinarith [Real.one_le_cosh x, mul_nonneg (Real.sinh_nonneg_iff.mpr (abs_nonneg x))
+        (Real.sinh_nonneg_iff.mpr (show (0 : ℝ) ≤ 2 by norm_num))]
+    simpa [abs_of_nonneg pos,abs_of_nonneg (show 0 ≤ |x| + 2 by positivity)] using
+      Real.cosh_le_cosh.mp bound
+  rcases le_total 0 x with h|h
+  · rw [abs_of_nonneg h] at upper lower
+    exact ⟨y,n,abs_le.mpr (by constructor <;> linarith),value⟩
+  rw [abs_of_nonpos h] at upper lower
+  exact ⟨-y,n,abs_le.mpr (by constructor <;> linarith),by rw [Real.cosh_neg,value]⟩
+
+private lemma net (z : ℂ) : ∃ (w : ℂ) (n : ℤ), dist z w ≤ 10 ∧ cosh w = n := by
+  obtain ⟨t,n,b,v⟩ := realNet z.re
+  let k : ℤ := ⌊z.im / (2*π)⌋
+  have pos : 0 < 2*π := by positivity
+  have low : (k : ℝ) * (2*π) ≤ z.im := (le_div_iff₀ pos).mp (Int.floor_le _)
+  have high : z.im < (k + 1 : ℝ) * (2*π) := (div_lt_iff₀ pos).mp (Int.lt_floor_add_one _)
+  refine ⟨t + k • (2 * (π : ℂ) * I),n,?_,?_⟩
+  · rw [dist_eq_norm_sub]
+    apply (norm_le_abs_re_add_abs_im _).trans
+    simp only [sub_re,add_re,ofReal_re,sub_im,add_im,ofReal_im,zero_add,zsmul_eq_mul]
+    simp [mul_re,mul_im,abs_of_nonneg (sub_nonneg.mpr low)]
+    linarith [Real.pi_lt_four]
+  rw [cosh_periodic.zsmul k t,← ofReal_cosh,v]
+  simp
+
+private def period : ℂ := 2 * π * I
+
+private lemma period_ne : period ≠ 0 :=
+  mul_ne_zero (mul_ne_zero two_ne_zero (ofReal_ne_zero.mpr Real.pi_ne_zero)) I_ne_zero
+
+-- Lift a map omitting zero and one first through the exponential,
+-- then through cosh. The latter uses the two reciprocal roots of
+-- T² - 2gT + 1. Neither discriminant nor either root vanishes.
+private lemma lift {a : ℂ} (o : IsOpen U) (sc : IsSimplyConnected U) (ha : a ∈ U)
+    (d : DifferentiableOn ℂ f U) (nz : ∀ z ∈ U, f z ≠ 0) (one : ∀ z ∈ U, f z ≠ 1) :
+    ∃ h : ℂ → ℂ, DifferentiableOn ℂ h U ∧
+      (∀ z ∈ U, exp (cosh (h z) * period) = f z) ∧
+      cosh (h a) = log (f a) / period := by
+  obtain ⟨L,dL,eL⟩ := theorem_B_16 o sc d nz
+  let g (z : ℂ) := (L z - L a + log (f a)) / period
+  have dg : DifferentiableOn ℂ g U := ((dL.sub_const _).add_const _).div_const _
+  have expg (z) (hz : z ∈ U) : exp (g z * period) = f z := by
+    unfold g
+    rw [div_mul_cancel₀ _ period_ne,exp_add,exp_sub,exp_log (nz a ha),
+      show exp (L a) = f a from eL ha,div_mul_cancel₀ _ (nz a ha)]
+    exact eL hz
+  have avoids (z) (hz : z ∈ U) (n : ℤ) : g z ≠ n := by
+    intro e
+    apply one z hz
+    rw [← expg z hz,e]
+    exact exp_eq_one_iff.mpr ⟨n,rfl⟩
+  have disc (z) (hz : z ∈ U) : g z ^ 2 - 1 ≠ 0 := by
+    have p := avoids z hz 1
+    have q := avoids z hz (-1)
+    norm_num at p q
+    rw [show g z ^ 2 - 1 = (g z - 1) * (g z + 1) by ring]
+    exact mul_ne_zero (sub_ne_zero.mpr p) (mt eq_neg_of_add_eq_zero_left q)
+  obtain ⟨s,ds,sq⟩ := p209_l08 o sc ((dg.pow 2).sub_const 1) disc (k := 2) (by decide)
+  have product (z) (hz : z ∈ U) : (g z + s z) * (g z - s z) = 1 := by
+    have t : s z ^ 2 = g z ^ 2 - 1 := sq z hz
+    linear_combination -t
+  obtain ⟨h,dh,eh⟩ := theorem_B_16 o sc (dg.add ds) (by
+    intro z hz zero
+    have t := product z hz
+    change g z + s z = 0 at zero
+    simp [zero] at t)
+  have identity (z) (hz : z ∈ U) : cosh (h z) = g z := by
+    have inv : (g z + s z)⁻¹ = g z - s z := inv_eq_of_mul_eq_one_right (product z hz)
+    rw [cosh,exp_neg,show exp (h z) = g z + s z from eh hz,inv]
+    ring
+  refine ⟨h,dh,fun z hz => ?_,?_⟩
+  · rw [identity z hz,expg z hz]
+  rw [identity a ha]
+  simp [g]
+
+private lemma boundLift {h : ℂ → ℂ} {R : ℝ} (pos : 0 < R)
+    (dh : DifferentiableOn ℂ h (ball a (2*R)))
+    (ex : ∀ z ∈ ball a (2*R), exp (cosh (h z) * period) ≠ 1) :
+    R * ‖deriv h a‖ ≤ 528 := by
+  apply derivativeBound pos dh
+  intro z _
+  obtain ⟨w,n,dist,e⟩ := net (h z)
+  refine ⟨w,dist,fun x hx equal => ex x hx ?_⟩
+  rw [equal,e]
+  exact exp_eq_one_iff.mpr ⟨n,rfl⟩
+
+private lemma constant (d : Differentiable ℂ f) (nz : ∀ z, f z ≠ 0) (one : ∀ z, f z ≠ 1) :
+    ∀ z, f z = f 0 := by
+  have sc : IsSimplyConnected (univ : Set ℂ) := by
+    haveI := (convex_univ (𝕜 := ℝ) (E := ℂ)).contractibleSpace univ_nonempty
+    unfold IsSimplyConnected
+    infer_instance
+  obtain ⟨h,dh,e,_⟩ := lift isOpen_univ sc (mem_univ 0) d.differentiableOn
+    (fun z _ => nz z) (fun z _ => one z)
+  have zero (z) : deriv h z = 0 := by
+    by_contra ne
+    have pos := norm_pos_iff.mpr ne
+    let R := 529 / ‖deriv h z‖
+    have bound := boundLift (a := z) (R := R) (by unfold R; positivity)
+      (dh.mono (subset_univ _)) (fun x _ => by rw [e x (mem_univ _)]; exact one x)
+    rw [show R * ‖deriv h z‖ = 529 from div_mul_cancel₀ _ pos.ne'] at bound
+    norm_num at bound
+  intro z
+  rw [← e z (mem_univ _),← e 0 (mem_univ _),
+    is_const_of_deriv_eq_zero (differentiableOn_univ.mp dh) zero z 0]
+
+end Picard
+
+theorem theorem_B_28 (d : p207_l06 f) (nonconstant : ¬ ∃ c, ∀ z, f z = c) :
+    range f = univ ∨ ∃ a : ℂ, range f = {a}ᶜ := by
+  by_cases surj : range f = univ
+  · exact Or.inl surj
+  obtain ⟨a,missing⟩ := Set.nonempty_compl.mpr surj
+  right
+  refine ⟨a,Subset.antisymm (fun z hz eq => missing ((show z = a from eq) ▸ hz)) ?_⟩
+  intro b hb
+  by_contra outside
+  have ne : b - a ≠ 0 := sub_ne_zero.mpr hb
+  let g (z : ℂ) := (f z - a) / (b - a)
+  have off (z) : g z ≠ 0 := div_ne_zero (sub_ne_zero.mpr
+    (fun e => missing ⟨z,e⟩)) ne
+  have one (z) : g z ≠ 1 := by
+    intro eq
+    exact outside ⟨z,sub_left_inj.mp ((div_eq_one_iff_eq ne).mp eq)⟩
+  have const := Picard.constant (f := g) ((d.sub_const _).div_const _) off one
+  exact nonconstant ⟨f 0,fun z => sub_left_inj.mp ((div_left_inj' ne).mp (const z))⟩
+abbrev LittlePicard := @theorem_B_28
 
 end Lebl.TastyBitsOfSeveralComplexVariables.AppendixB

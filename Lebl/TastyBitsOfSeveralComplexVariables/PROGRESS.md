@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 289 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 164 source records
+[issue register](coverage/issues.json) tracks the 163 source records
 that remain open.
 
 ## Source inventory
@@ -24,11 +24,11 @@ counts each source item once, excluding helpers and aliases.
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 256 | 15 | 21 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
-| AppendixB | Results from one complex variable, PDF/printed 204–215 | 129 | 13 | 22 |
+| AppendixB | Results from one complex variable, PDF/printed 204–215 | 130 | 13 | 21 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1769** | **103** | **164** |
+| **Total** | **371 of 371 exercise headings** | **1770** | **103** | **163** |
 
 ## Chapter00
 
@@ -1424,6 +1424,14 @@ disc Dirichlet problem centered at a real point. Boundary uniqueness
 gives odd symmetry and hence zero values on the diameter. Comparing
 on the upper half-disc gives the original function there. Reflection
 then identifies the solution on the lower half-disc as well.
+
+[Theorem B.28](AppendixB/Examples.lean) on p. 213 normalizes two
+omitted values to zero and one. Divide a logarithm by 2πi, then use
+the reciprocal roots of the quadratic for the inverse hyperbolic cosine.
+The resulting entire function omits all preimages of integers under cosh.
+Every disc of radius ten meets that array. Schwarz's lemma and the
+minimum modulus principle bound the derivative of the lift by a
+constant divided by the available radius, so the lift is constant.
 
 **Open:** Jordan separation and the interior index, boundary decomposition
 and approximation, the general boundary forms of Cauchy and Green, the
