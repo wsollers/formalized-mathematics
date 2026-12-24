@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2.1 and §10.2.2 through Example 10′
-(printed pp. 1–55, PDF 18:1–72:33). The next passage begins at PDF 72:34.
+The source pass covers Chapter 9, §10.1, §10.2.1 and §10.2.2 through Example 11′
+(printed pp. 1–55, PDF 18:1–72:39). The next passage begins at PDF 73:1.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -34,8 +34,8 @@ Unreviewed material is outside the current counts.
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
 | §10.2.1 Definitions and examples | 66–68 | 22 | 1 | 0 | 23 |
-| §10.2.2 The norm of a transformation through Example 10′ | 68–72 | 27 | 1 | 3 | 31 |
-| Cumulative | 18–72 | 643 | 15 | 30 | 688 |
+| §10.2.2 The norm of a transformation through Example 11′ | 68–72 | 29 | 1 | 4 | 34 |
+| Cumulative | 18–72 | 645 | 15 | 31 | 691 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -507,6 +507,13 @@ exponent from one to infinity and allows unbounded maps.
 [IntoProductNorm](Chapter10/IntoProductNorm.lean) proves
 Example 10′ by comparing the norm of each output with the
 individual coordinate norms and their sum.
+
+[BetweenProductsNorm](Chapter10/BetweenProductsNorm.lean) proves
+the block norm estimates with the row and column ranges of
+(10.23) (`example_10_2_11_prime_corrected`) and for the square
+case. The printed rectangular claim `example_10_2_11_prime`
+remains open because its index bounds are interchanged
+(`example_10_2_11_prime_obstruction`).
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

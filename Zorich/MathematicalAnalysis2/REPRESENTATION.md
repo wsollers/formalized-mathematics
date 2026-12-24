@@ -1466,3 +1466,16 @@ that of the tuple. Decomposing the tuple as a sum in (10.20)
 bounds its norm by the sum of the lengths of its coordinates.
 Taking the transformation norms gives the two inequalities,
 including for the maximum norm and for unbounded maps.
+
+PDF 72:34–39 estimates the blocks from (10.23). A block in
+row i and column j maps the j-th input space to the i-th output
+space. Example 10′ bounds each row norm by the total norm and
+the latter by the sum of the row norms. Example 9′ applied in
+each row gives the two bounds for the blocks.
+
+There are n rows and m columns. The scan sums i to m and j to
+n with entries Aᵢⱼ. This is meaningful as written for square
+arrays, treated by the explicit square specialization. For one
+input and two outputs the index j in the printed sum ranges over
+two values, although the only valid column is the first. The
+rectangular proof uses i from 1 to n and j from 1 to m.
