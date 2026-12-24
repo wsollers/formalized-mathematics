@@ -1092,3 +1092,37 @@ coordinate functions whose ratio, after conjugation and a sign
 change, would extend the square map of the equator to a nonzero
 map on the plane. A continuous logarithm and the intermediate
 value theorem exclude this extension.
+
+## §6.7 Inverse function theorem
+
+For the one-variable recollection the inverse of a differentiable
+bijection of the line is continuous by strict monotonicity. Apply
+Analysis I, Theorem 10.4.2 with that hypothesis verified. For the
+local claim the sign of the derivative persists on a small closed
+interval. Its interior maps onto an open interval. In Exercise 6.7.1
+the perturbation has slope one at zero and negative slopes at
+points where the reciprocal fourth power is a whole number of turns.
+
+For maps of row vectors the field of total derivatives evaluated on
+each fixed vector is continuous exactly when the partials are, on
+open domains. This follows from §6.3 and finite sums. All local
+inverse statements keep the two open sets, both range conditions,
+both inverse identities and the total derivative on the target.
+The chain rule applied to the identities determines that derivative.
+
+Translate the output and input, then compose with the inverse of
+the initial derivative. Subtracting the identity gives the
+remainder with derivative zero. Retain the estimates 1/(2n²)
+on each partial and ‖v‖/(2n) in direction v. The straight-segment
+fundamental theorem is applied componentwise as a Riemann integral.
+The resulting half bound permits Lemma 6.6.6. The source is the
+intersection of the ball with the preimage of the half ball.
+For a sequence tending to zero, the inverse images tend to zero
+and the ratio of lengths is bounded by two. This proves the inverse
+error limit. Undo each of the three reductions separately.
+
+Exercise 6.7.4 keeps the inverse already given. Restrict the source
+to its nonsingular points and take their open image. Apply the
+local theorem anew at every such point. Matrix inversion is
+continuous at each nonsingular matrix, giving continuous inverse
+partials on the smaller target.
