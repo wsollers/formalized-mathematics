@@ -400,10 +400,10 @@ private lemma pureForm_symm (smooth : ContDiffAt ℝ 2 r p) (v w : E) :
   simp [pureForm_apply,pureHessian,p067_l08,p063_l03,symm]
   ring
 
-private def quadraticCorrection (p b : E) (B : E →L[ℂ] E →L[ℂ] ℂ) (x : E) :=
+def quadraticCorrection (p b : E) (B : E →L[ℂ] E →L[ℂ] ℂ) (x : E) :=
   x + B (x - p) (x - p) • b
 
-private lemma correctionDerivatives (p b : E) (B : E →L[ℂ] E →L[ℂ] ℂ)
+lemma correctionDerivatives (p b : E) (B : E →L[ℂ] E →L[ℂ] ℂ)
     (symm : ∀ v w, B v w = B w v) :
     fderiv ℂ (quadraticCorrection p b B) p = ContinuousLinearMap.id ℂ E ∧
     ∀ v w, fderiv ℂ (fderiv ℂ (quadraticCorrection p b B)) p v w = (2 * B v w) • b := by

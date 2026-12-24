@@ -51,31 +51,118 @@ private lemma inwardFrame (h : p054_l20 ∞ M p r) :
 
 -- Strict differentiability compares two nearby points on the same
 -- vertical line, uniformly in the horizontal coordinate.
-omit [CompleteSpace E] in
-private lemma verticalSign {n : E} (unit : ‖n‖ = 1)
-    (d : ContDiffAt ℝ ∞ r p) (neg : fderiv ℝ r p n < 0) :
-    ∀ᶠ z : E × ℝ in 𝓝 (p,0), r z.1 = 0 →
-      (r (z.1 + z.2 • n) < 0 ↔ 0 < z.2) ∧
-      (r (z.1 + z.2 • n) = 0 ↔ z.2 = 0) := by
-  let L := fderiv ℝ r p
+section HorizontalGraph
+variable {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+  {N : Set Y} {a : Y} {s : Y → ℝ}
+
+private lemma verticalSign {n : Y} (unit : ‖n‖ = 1)
+    (d : ContDiffAt ℝ ∞ s a) (neg : fderiv ℝ s a n < 0) :
+    ∀ᶠ z : Y × ℝ in 𝓝 (a,0), s z.1 = 0 →
+      (s (z.1 + z.2 • n) < 0 ↔ 0 < z.2) ∧
+      (s (z.1 + z.2 • n) = 0 ↔ z.2 = 0) := by
+  let L := fderiv ℝ s a
   have N : L n < 0 := neg
-  have e : Tendsto (fun z : E × ℝ => (z.1 + z.2 • n,z.1)) (𝓝 (p,0)) (𝓝 (p,p)) := by
-    simpa using (show Continuous (fun z : E × ℝ => (z.1 + z.2 • n,z.1)) by fun_prop).tendsto (p,0)
-  have s : HasStrictFDerivAt r L p := d.hasStrictFDerivAt (by simp)
-  filter_upwards [e.eventually (s.isLittleO.def (by linarith : 0 < -L n/2))] with z hz
+  have e : Tendsto (fun z : Y × ℝ => (z.1 + z.2 • n,z.1)) (𝓝 (a,0)) (𝓝 (a,a)) := by
+    simpa using (show Continuous (fun z : Y × ℝ => (z.1 + z.2 • n,z.1)) by fun_prop).tendsto (a,0)
+  have strict : HasStrictFDerivAt s L a := d.hasStrictFDerivAt (by simp)
+  filter_upwards [e.eventually (strict.isLittleO.def (by linarith : 0 < -L n/2))] with z hz
   intro rz
   simp only [rz,sub_zero,add_sub_cancel_left,map_smul,smul_eq_mul,norm_smul,unit,
     mul_one,Real.norm_eq_abs] at hz
   rcases lt_trichotomy z.2 0 with k|k|k
   · rw [abs_of_neg k] at hz
     have b := (abs_le.mp hz).1
-    have u : 0 < r (z.1 + z.2 • n) := by nlinarith [mul_pos_of_neg_of_neg k N]
+    have u : 0 < s (z.1 + z.2 • n) := by nlinarith [mul_pos_of_neg_of_neg k N]
     simp [k.ne,k.not_gt,u.ne',u.not_gt]
   · simp [k,rz]
   rw [abs_of_pos k] at hz
   have b := (abs_le.mp hz).2
-  have u : r (z.1 + z.2 • n) < 0 := by nlinarith [mul_neg_of_pos_of_neg k N]
+  have u : s (z.1 + z.2 • n) < 0 := by nlinarith [mul_neg_of_pos_of_neg k N]
   simp [k,k.ne',u,u.ne]
+
+-- The horizontal coordinates may be any linear parametrization of
+-- tangent directions. This also covers complex product coordinates.
+private lemma graphAlong [CompleteSpace Y] {H : Type} [NormedAddCommGroup H]
+    [NormedSpace ℝ H] (h : p054_l20 ∞ N a s) {n : Y} (unit : ‖n‖ = 1)
+    (neg : fderiv ℝ s a n < 0) (ι : H →L[ℝ] Y) (horizontal : ∀ x, fderiv ℝ s a (ι x) = 0) :
+    ∃ φ : H → ℝ,
+      (∀ᶠ x in 𝓝 (0:H), ContDiffAt ℝ ∞ φ x) ∧ φ 0 = 0 ∧ fderiv ℝ φ 0 = 0 ∧
+      ∀ᶠ z : H × ℝ in 𝓝 (0,0),
+        (a + ι z.1 + z.2 • n ∈ N ↔ z.2 = φ z.1) ∧
+        (s (a + ι z.1 + z.2 • n) < 0 ↔ φ z.1 < z.2) := by
+  obtain ⟨dr,_,_,localEq⟩ := local_data h
+  let L := fderiv ℝ s a
+  have nz : L n ≠ 0 := neg.ne
+  let u := (L n)⁻¹ • n
+  have hu : L u = 1 := by simp [u,nz]
+  obtain ⟨B,bp,sm,imp⟩ := implicitLevelChart h u hu
+  let A (x : H) := a + ι x
+  have ca : ContDiff ℝ ∞ A := contDiff_const.add ι.contDiff
+  have ap : A 0 = a := by simp [A]
+  have lim : Tendsto A (𝓝 0) (𝓝 a) := ap ▸ ca.continuous.tendsto 0
+  let φ (x : H) := L (B (A x)-a) / L n
+  have z : φ 0 = 0 := by simp [φ,ap,bp]
+  have smooth : ∀ᶠ x in 𝓝 0, ContDiffAt ℝ ∞ φ x := by
+    filter_upwards [lim.eventually sm] with x hx
+    have b : ContDiffAt ℝ ∞ (fun y => B (A y)) x := hx.comp x ca.contDiffAt
+    unfold φ
+    simp only [div_eq_mul_inv]
+    exact (L.contDiff.contDiffAt.comp x (b.sub contDiffAt_const)).mul contDiffAt_const
+  let F (x : H) := A x + φ x • n
+  have fp : F 0 = a := by simp [F,z,ap]
+  have zero : ∀ᶠ x in 𝓝 0, s (F x) = 0 := by
+    have b : Tendsto (fun x => B (A x)) (𝓝 0) (𝓝 a) := by
+      simpa only [bp,Function.comp_def] using sm.self_of_nhds.continuousAt.tendsto.comp lim
+    filter_upwards [lim.eventually imp,b.eventually localEq] with x hx he
+    have hor : L (ι x) = 0 := horizontal x
+    have proj : A x - fderiv ℝ s a (A x-a) • u = A x := by
+      change A x - L (A x-a) • u = A x
+      simp [A,hor]
+    rw [proj] at hx
+    obtain ⟨_,m,t,e⟩ := hx
+    have eq : φ x = t * (L n)⁻¹ := by
+      unfold φ
+      rw [e,add_sub_right_comm,show A x-a = ι x by simp [A],map_add,hor,
+        map_smul,hu,smul_eq_mul,mul_one,zero_add,div_eq_mul_inv]
+    have Hx : F x = B (A x) := by rw [e]; simp only [F,eq,u,mul_smul]
+    rw [Hx]
+    exact he.mp m
+  -- Differentiating s(x,φ(x)) = 0 annihilates all horizontal components.
+  have df : HasFDerivAt F (ι + (fderiv ℝ φ 0).smulRight n) 0 :=
+    (ι.hasFDerivAt.const_add a).add
+      ((smooth.self_of_nhds.differentiableAt (by simp)).hasFDerivAt.smul_const n)
+  have flat : fderiv ℝ φ 0 = 0 := by
+    have dd : HasFDerivAt s L (F 0) := by rw [fp]; exact (dr.differentiableAt (by simp)).hasFDerivAt
+    have eq : L.comp (ι + (fderiv ℝ φ 0).smulRight n) = 0 :=
+      (dd.comp 0 df).unique ((hasFDerivAt_const (0:ℝ) (0:H)).congr_of_eventuallyEq
+        (show s ∘ F =ᶠ[𝓝 0] (fun _ => 0) from zero))
+    ext x
+    have hx : L (ι x) = 0 := horizontal x
+    have w := DFunLike.congr_fun eq x
+    simpa [ContinuousLinearMap.smulRight_apply,hx,nz] using w
+  refine ⟨φ,smooth,z,flat,?_⟩
+  have toPoint : Tendsto (fun z : H × ℝ => a + ι z.1 + z.2 • n) (𝓝 (0,0)) (𝓝 a) := by
+    change Tendsto (fun z : H × ℝ => A z.1 + z.2 • n) _ _
+    simpa [ap] using (show Continuous (fun z : H × ℝ => A z.1 + z.2 • n) by
+      exact (ca.continuous.comp continuous_fst).add (continuous_snd.smul continuous_const)).tendsto (0,0)
+  have b : Tendsto (fun z : H × ℝ => (F z.1,z.2 - φ z.1)) (𝓝 (0,0)) (𝓝 (a,0)) := by
+    have l : Tendsto F (𝓝 0) (𝓝 a) := fp ▸ df.continuousAt.tendsto
+    have g : Tendsto φ (𝓝 0) (𝓝 0) := z ▸ smooth.self_of_nhds.continuousAt.tendsto
+    simpa [Function.comp_def] using
+      (l.comp (continuous_fst.tendsto ((0:H),(0:ℝ)))).prodMk_nhds
+        ((continuous_snd.tendsto ((0:H),(0:ℝ))).sub (g.comp (continuous_fst.tendsto (0,0))))
+  filter_upwards [toPoint.eventually localEq,b.eventually (verticalSign unit dr neg),
+    (continuous_fst.tendsto ((0:H),(0:ℝ))).eventually zero] with w hw hs hh
+  have e : F w.1 + (w.2 - φ w.1) • n = a + ι w.1 + w.2 • n := by
+    change A w.1 + φ w.1 • n + _ = A w.1 + w.2 • n
+    rw [sub_smul]
+    abel
+  obtain ⟨s,q⟩ := hs hh
+  rw [e,sub_pos] at s
+  rw [e,sub_eq_zero] at q
+  exact ⟨hw.trans q,s⟩
+
+end HorizontalGraph
 
 -- 60:29–61:60 Translate by p and take the inward normal as the last
 -- axis. The implicit chart leaves horizontal coordinates fixed.
@@ -89,78 +176,8 @@ theorem proposition_2_2_9 (h : p054_l20 ∞ M p r) :
         (r (normalCoordinates p n H z) < 0 ↔ φ z.1 < z.2) := by
   intro H
   obtain ⟨n,unit,neg,perp,bij⟩ := inwardFrame h
-  obtain ⟨dr,_,_,localEq⟩ := local_data h
-  let L := fderiv ℝ r p
-  have nz : L n ≠ 0 := neg.ne
-  let u := (L n)⁻¹ • n
-  have hu : L u = 1 := by simp [u,nz]
-  obtain ⟨B,bp,sm,imp⟩ := implicitLevelChart h u hu
-  let ι := H.subtypeL
-  let A (x : H) := p + ι x
-  have ca : ContDiff ℝ ∞ A := contDiff_const.add ι.contDiff
-  have ap : A 0 = p := by simp [A]
-  have lim : Tendsto A (𝓝 0) (𝓝 p) := ap ▸ ca.continuous.tendsto 0
-  let φ (x : H) := L (B (A x)-p) / L n
-  have z : φ 0 = 0 := by simp [φ,ap,bp]
-  have smooth : ∀ᶠ x in 𝓝 0, ContDiffAt ℝ ∞ φ x := by
-    filter_upwards [lim.eventually sm] with x hx
-    have b : ContDiffAt ℝ ∞ (fun y => B (A y)) x := hx.comp x ca.contDiffAt
-    unfold φ
-    simp only [div_eq_mul_inv]
-    exact (L.contDiff.contDiffAt.comp x (b.sub contDiffAt_const)).mul contDiffAt_const
-  let F (x : H) := A x + φ x • n
-  have fp : F 0 = p := by simp [F,z,ap]
-  have zero : ∀ᶠ x in 𝓝 0, r (F x) = 0 := by
-    have b : Tendsto (fun x => B (A x)) (𝓝 0) (𝓝 p) := by
-      simpa only [bp,Function.comp_def] using sm.self_of_nhds.continuousAt.tendsto.comp lim
-    filter_upwards [lim.eventually imp,b.eventually localEq] with x hx he
-    have hor : L (ι x) = 0 := x.property
-    have proj : A x - fderiv ℝ r p (A x-p) • u = A x := by
-      change A x - L (A x-p) • u = A x
-      simp [A,hor]
-    rw [proj] at hx
-    obtain ⟨_,m,t,e⟩ := hx
-    have eq : φ x = t * (L n)⁻¹ := by
-      unfold φ
-      rw [e,add_sub_right_comm,show A x-p = ι x by simp [A],map_add,hor,
-        map_smul,hu,smul_eq_mul,mul_one,zero_add,div_eq_mul_inv]
-    have Hx : F x = B (A x) := by rw [e]; simp only [F,eq,u,mul_smul]
-    rw [Hx]
-    exact he.mp m
-  -- Differentiating r(x,φ(x)) = 0 annihilates all horizontal components.
-  have df : HasFDerivAt F (ι + (fderiv ℝ φ 0).smulRight n) 0 :=
-    (ι.hasFDerivAt.const_add p).add
-      ((smooth.self_of_nhds.differentiableAt (by simp)).hasFDerivAt.smul_const n)
-  have flat : fderiv ℝ φ 0 = 0 := by
-    have dd : HasFDerivAt r L (F 0) := by rw [fp]; exact (dr.differentiableAt (by simp)).hasFDerivAt
-    have eq : L.comp (ι + (fderiv ℝ φ 0).smulRight n) = 0 :=
-      (dd.comp 0 df).unique ((hasFDerivAt_const (0:ℝ) (0:H)).congr_of_eventuallyEq
-        (show r ∘ F =ᶠ[𝓝 0] (fun _ => 0) from zero))
-    ext x
-    have hx : L (ι x) = 0 := x.property
-    have w := DFunLike.congr_fun eq x
-    simpa [ContinuousLinearMap.smulRight_apply,hx,nz] using w
-  refine ⟨n,φ,unit,perp,bij,neg,smooth,z,flat,?_⟩
-  have a : Tendsto (normalCoordinates p n H) (𝓝 (0,0)) (𝓝 p) := by
-    change Tendsto (fun z : H × ℝ => A z.1 + z.2 • n) _ _
-    simpa [ap] using (show Continuous (fun z : H × ℝ => A z.1 + z.2 • n) by
-      exact (ca.continuous.comp continuous_fst).add (continuous_snd.smul continuous_const)).tendsto (0,0)
-  have b : Tendsto (fun z : H × ℝ => (F z.1,z.2 - φ z.1)) (𝓝 (0,0)) (𝓝 (p,0)) := by
-    have l : Tendsto F (𝓝 0) (𝓝 p) := fp ▸ df.continuousAt.tendsto
-    have g : Tendsto φ (𝓝 0) (𝓝 0) := z ▸ smooth.self_of_nhds.continuousAt.tendsto
-    simpa [Function.comp_def] using
-      (l.comp (continuous_fst.tendsto ((0:H),(0:ℝ)))).prodMk_nhds
-        ((continuous_snd.tendsto ((0:H),(0:ℝ))).sub (g.comp (continuous_fst.tendsto (0,0))))
-  filter_upwards [a.eventually localEq,b.eventually (verticalSign unit dr neg),
-    (continuous_fst.tendsto ((0:H),(0:ℝ))).eventually zero] with w hw hs hh
-  have e : F w.1 + (w.2 - φ w.1) • n = normalCoordinates p n H w := by
-    change A w.1 + φ w.1 • n + _ = A w.1 + w.2 • n
-    rw [sub_smul]
-    abel
-  obtain ⟨s,q⟩ := hs hh
-  rw [e,sub_pos] at s
-  rw [e,sub_eq_zero] at q
-  exact ⟨hw.trans q,s⟩
+  obtain ⟨φ,sm,z,flat,chart⟩ := graphAlong h unit neg H.subtypeL (fun x => x.property)
+  exact ⟨n,φ,unit,perp,bij,neg,sm,z,flat,chart⟩
 
 abbrev OrthogonalGraph := @proposition_2_2_9
 
@@ -232,9 +249,10 @@ end Quadratic
 
 -- Differentiate the level equation again at any point of the graph.
 -- Away from the origin its tangent vectors may have a vertical component.
-omit [CompleteSpace E] in
-private lemma graphHessianAt {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    (p n : E) (ι : X →L[ℝ] E) (φ : X → ℝ) (a : X)
+private lemma graphHessianAt {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    {M : Set Y} {r : Y → ℝ}
+    {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (p n : Y) (ι : X →L[ℝ] Y) (φ : X → ℝ) (a : X)
     (sm : ∀ᶠ x in 𝓝 a, ContDiffAt ℝ ∞ φ x)
     (graph : ∀ᶠ x in 𝓝 a, p + ι x + φ x • n ∈ M)
     (h : p054_l20 ∞ M (p + ι a + φ a • n) r) :
@@ -932,6 +950,168 @@ theorem proposition_2_3_3 {M : Set X} {p : X} {r : X → ℝ}
 abbrev UnitaryHypersurfaceGraph := @proposition_2_3_3
 
 end UnitaryGraph
+
+section LastCoordinate
+open Chapter01 Complex
+variable {X : Type} [NormedAddCommGroup X] [NormedSpace ℂ X]
+
+-- Re-solve the graph after a coordinate change whose linear part
+-- preserves the horizontal hyperplane. Keep the exact interior side.
+private lemma solveHeight [CompleteSpace X] {s : X × ℂ → ℝ}
+    (near : ∀ᶠ x in 𝓝 0, ContDiffAt ℝ ∞ s x) (zero : s 0 = 0)
+    (slope : ∀ x, fderiv ℝ s 0 x = -x.2.im) :
+    ∃ R : X × ℝ → ℝ, p060_l26 3 R 0 ∧ ∀ᶠ z in 𝓝 (0 : X × ℂ),
+      let v := (z.1, (z.2.re : ℂ))
+      let height := p058_l58 s 0 v v / 2 + R (z.1,z.2.re)
+      (s z = 0 ↔ z.2.im = height) ∧ (s z < 0 ↔ height < z.2.im) := by
+  let n : X × ℂ := (0,I)
+  let N := {z | s z = 0}
+  have unit : ‖n‖ = 1 := by simp [n,Prod.norm_def]
+  have dn : fderiv ℝ s 0 n = -1 := by simp [slope,n]
+  have level : p054_l20 ∞ N 0 s := by
+    have d : ContDiffAt ℝ 1 (fderiv ℝ s) 0 :=
+      near.self_of_nhds.fderiv_right (WithTop.coe_le_coe.mpr le_top)
+    have nonzero : fderiv ℝ s 0 ≠ 0 := by intro h; simp [h] at dn
+    obtain ⟨V,sub,op,hV⟩ := _root_.mem_nhds_iff.mp (near.and (d.continuousAt.eventually_ne nonzero))
+    exact ⟨zero,V,op.mem_nhds hV,op,fun x hx => (sub hx).1.contDiffWithinAt,
+      fun x hx => ⟨(sub hx).2,Iff.rfl⟩⟩
+  let A : (X × ℝ) →L[ℝ] (X × ℂ) :=
+    (ContinuousLinearMap.fst ℝ _ _).prod (ofRealCLM.comp (ContinuousLinearMap.snd ℝ _ _))
+  have horizontal (x) : fderiv ℝ s 0 (A x) = 0 := by
+    rw [slope]
+    exact neg_zero
+  obtain ⟨φ,smooth,base,flat,chart⟩ := graphAlong level unit (by rw [dn]; norm_num) A horizontal
+  have graph : ∀ᶠ x in 𝓝 0, 0 + A x + φ x • n ∈ N := by
+    have lim : Tendsto (fun x => (x,φ x)) (𝓝 0) (𝓝 (0,0)) := by
+      simpa only [base,id_eq] using tendsto_id.prodMk_nhds smooth.self_of_nhds.continuousAt.tendsto
+    exact (lim.eventually chart).mono fun _ h => h.1.mpr rfl
+  have hessian (x) : p058_l58 φ 0 x x = p058_l58 s 0 (A x) (A x) := by
+    have h : p054_l20 ∞ N (0 + A 0 + φ 0 • n) s := by simpa [base] using level
+    have eq := (graphHessianAt 0 n A φ 0 smooth graph h).2 x x
+    simpa [flat,base,dn] using eq.symm
+  obtain ⟨R,order,expansion⟩ := p061_l61 φ smooth base flat
+  refine ⟨R,order,?_⟩
+  let split (z : X × ℂ) := ((z.1,z.2.re),z.2.im)
+  have tend : Tendsto split (𝓝 0) (𝓝 (0,0)) := by
+    have cont : Continuous split := by unfold split; fun_prop
+    simpa [split,Prod.mk_zero_zero] using cont.tendsto 0
+  filter_upwards [tend.eventually chart] with z hz
+  have recover : 0 + A (split z).1 + (split z).2 • n = z := by
+    change 0 + (z.1,(z.2.re : ℂ)) + z.2.im • ((0,I) : X × ℂ) = z
+    apply Prod.ext <;> simp [← Complex.coe_smul,Complex.re_add_im]
+  rw [recover,expansion,hessian] at hz
+  exact hz
+
+-- In the book's coordinates the correction is i a w² + 2i w Lz.
+-- Working directly with the row L also covers the case L = 0.
+def lastCoordinateChange (a : ℝ) (L : X →L[ℂ] ℂ) (z : X × ℂ) :=
+  (z.1,z.2 + I * z.2 * (a * z.2 + 2 * L z.1))
+
+private lemma lastCoordinateJets (a : ℝ) (L : X →L[ℂ] ℂ) :
+    let F := lastCoordinateChange a L
+    fderiv ℂ F 0 = ContinuousLinearMap.id ℂ (X × ℂ) ∧
+    ∀ v, (fderiv ℂ (fderiv ℂ F) 0 v v).2 = 2 * (I * v.2 * (a * v.2 + 2 * L v.1)) := by
+  let W := ContinuousLinearMap.snd ℂ X ℂ
+  let Z := ContinuousLinearMap.fst ℂ X ℂ
+  let row := (a : ℂ) • W + (2 : ℂ) • L.comp Z
+  let C := ((ContinuousLinearMap.smulRightL ℂ (X × ℂ) ℂ) (I • W)).comp row
+  let B := (2 : ℂ)⁻¹ • (C + C.flip)
+  have symmetric (v w) : B v w = B w v := by simp [B,add_comm]
+  have value (v) : B v v = I * v.2 * (a * v.2 + 2 * L v.1) := by
+    change (2 : ℂ)⁻¹ * (I * v.2 * (a * v.2 + 2 * L v.1) + I * v.2 * (a * v.2 + 2 * L v.1)) = _
+    ring
+  let b : X × ℂ := (0,1)
+  have eq : lastCoordinateChange a L = quadraticCorrection 0 b B := by
+    funext v
+    apply Prod.ext <;> simp [lastCoordinateChange,quadraticCorrection,b,value]
+  dsimp only
+  rw [eq]
+  obtain ⟨first,second⟩ := correctionDerivatives 0 b B symmetric
+  refine ⟨first,fun v => ?_⟩
+  rw [second,value]
+  simp [b]
+
+-- Pages 73–74. In the graph equation s(z,w) = φ(z,Re w) − Im w
+-- the derivative at zero is −Im dw. The computation works for any
+-- smooth equation with this first derivative.
+theorem p073_l19 [FiniteDimensional ℂ X] {s : X × ℂ → ℝ}
+    (near : ∀ᶠ x in 𝓝 0, ContDiffAt ℝ ∞ s x) (zero : s 0 = 0)
+    (slope : ∀ x, fderiv ℝ s 0 x = -x.2.im) :
+    ∃ (a : ℝ) (L : X →L[ℂ] ℂ) (R : X × ℝ → ℝ),
+      let F := lastCoordinateChange a L
+      ContDiff ℂ ∞ F ∧ F 0 = 0 ∧ fderiv ℂ F 0 = ContinuousLinearMap.id ℂ (X × ℂ) ∧
+      (∃ G, (∀ᶠ x in 𝓝 0, G (F x) = x) ∧ ∀ᶠ y in 𝓝 0, F (G y) = y ∧ DifferentiableAt ℂ G y) ∧
+      p060_l26 3 R 0 ∧ ∀ᶠ z in 𝓝 (0 : X × ℂ),
+        let height := p058_l58 s 0 (z.1,0) (z.1,0) / 2 + R (z.1,z.2.re)
+        (s (F z) = 0 ↔ z.2.im = height) ∧ (s (F z) < 0 ↔ height < z.2.im) := by
+  let H := p058_l58 s 0
+  let e : X × ℂ := (0,1)
+  let a := H e e / 2
+  let row := (H e).comp (ContinuousLinearMap.inl ℝ X ℂ)
+  let L : X →L[ℂ] ℂ := (2 : ℂ)⁻¹ • StrongDual.extendRCLike row
+  have mixed (z) : 2 * (L z).re = H e (z,0) := by
+    have h : (StrongDual.extendRCLike row z : ℂ).re = H e (z,0) :=
+      StrongDual.re_extendRCLike_apply (𝕜 := ℂ) row z
+    have two : 2 * L z = StrongDual.extendRCLike row z := by
+      simp only [L,smul_apply,smul_eq_mul]
+      field_simp
+    rw [← two] at h
+    simpa using h
+  let F := lastCoordinateChange a L
+  have hol : ContDiff ℂ ∞ F := by unfold F lastCoordinateChange; fun_prop
+  have origin : F 0 = 0 := by simp [F,lastCoordinateChange,Prod.mk_zero_zero]
+  obtain ⟨first,second⟩ := lastCoordinateJets a L
+  have derivative : HasFDerivAt F (ContinuousLinearMap.id ℂ (X × ℂ)) 0 := by
+    rw [← first]
+    exact (hol.differentiable (by simp) 0).hasFDerivAt
+  have tend : Tendsto F (𝓝 0) (𝓝 0) := by simpa only [origin] using hol.continuous.tendsto 0
+  have smooth : ∀ᶠ x in 𝓝 0, ContDiffAt ℝ ∞ (s ∘ F) x := by
+    filter_upwards [tend.eventually near] with x hx
+    exact hx.comp x (hol.restrict_scalars ℝ).contDiffAt
+  have linear (v) : fderiv ℝ (s ∘ F) 0 v = -v.2.im := by
+    have outer : DifferentiableAt ℝ s (F 0) := by
+      rw [origin]
+      exact near.self_of_nhds.differentiableAt (by simp)
+    rw [(outer.hasFDerivAt.comp 0 (derivative.restrictScalars ℝ)).fderiv,
+      ContinuousLinearMap.comp_apply,origin]
+    exact slope v
+  have twice : ContDiffAt ℝ 2 s 0 := near.self_of_nhds.of_le (WithTop.coe_le_coe.mpr le_top)
+  have adjust (z : X) (t : ℝ) :
+      p058_l58 (s ∘ F) 0 (z,t) (z,t) = p058_l58 s 0 (z,0) (z,0) := by
+    have h := holomorphicHessianChain
+      (hol.of_le (WithTop.coe_le_coe.mpr le_top : 2 ≤ (∞ : WithTop ℕ∞))).contDiffAt
+      (r := s) (p := 0) (by rwa [origin]) (z,t) (z,t)
+    change fderiv ℂ F 0 = _ at first
+    change ∀ v, (fderiv ℂ (fderiv ℂ F) 0 v v).2 = _ at second
+    rw [h,origin,slope,first,second]
+    have split : (z,(t : ℂ)) = (z,0) + t • e := by
+      apply Prod.ext <;> simp [e,← Complex.coe_smul]
+    have symmetry : H (z,0) e = H e (z,0) := twice.isSymmSndFDerivAt (by simp) _ _
+    have expand : H (z,t) (z,t) = H (z,0) (z,0) + 2*t*H e (z,0) + t^2*H e e := by
+      rw [split]
+      simp only [map_add,map_smul,add_apply,smul_apply,
+        smul_eq_mul,symmetry]
+      ring
+    simp only [ContinuousLinearMap.id_apply,Complex.mul_im,Complex.mul_re,
+      Complex.add_im,Complex.add_re,Complex.ofReal_re,Complex.ofReal_im,Complex.I_re,
+      Complex.I_im,Complex.re_ofNat,Complex.im_ofNat]
+    change _ + H (z,t) (z,t) = H (z,0) (z,0)
+    rw [expand,← mixed]
+    unfold a
+    ring
+  obtain ⟨R,order,graph⟩ := solveHeight smooth (by simp [origin,zero]) linear
+  refine ⟨a,L,R,hol,origin,first,?_,order,?_⟩
+  · have inv := local_inverse isOpen_univ (hol.differentiable (by simp)).differentiableOn
+      (mem_univ 0) derivative (fun _ _ h => h)
+    rwa [origin] at inv
+  · filter_upwards [graph] with z hz
+    dsimp only at hz
+    rw [adjust] at hz
+    exact hz
+
+abbrev RemoveRealCoordinateTerms := @p073_l19
+
+end LastCoordinate
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
 end

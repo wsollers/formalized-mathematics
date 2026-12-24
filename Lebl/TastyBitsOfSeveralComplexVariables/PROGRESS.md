@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 259 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 215 source records
+[issue register](coverage/issues.json) tracks the 214 source records
 that remain open.
 
 ## Source inventory
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 330 | 18 | 28 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 331 | 18 | 27 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1715** | **103** | **215** |
+| **Total** | **371 of 371 exercise headings** | **1716** | **103** | **214** |
 
 ## Chapter00
 
@@ -226,6 +226,16 @@ the mixed chain rule gives a squared norm in the Levi test. The inverse
 maps the closed ball to a compact set. The points with first coordinate
 ±1/2, second coordinate 1 and all other coordinates zero lie inside,
 but their midpoint maps to the unit sphere.
+
+The [last-coordinate change](Chapter02/NormalGraph.lean) on pp. 73–74
+(`p073_l19`) uses the mixed row L directly, including L = 0. The
+real part of 2L is the mixed row of the Hessian. Half the second
+derivative in Re w gives a. The correction iaw² + 2iwLz has zero first
+derivative. On the real tangent plane its imaginary part cancels
+the terms involving Re w to second order. Solving again along the
+imaginary axis recovers the graph and its interior side. Two
+differentiations of the level equation identify the new Hessian,
+so the Taylor remainder has vanishing derivatives through order two.
 
 The supplied proof of [Exercise 2.3.14](Chapter02/Levi.lean)
 (pp. 74–75, `exercise_2_3_14`) symmetrizes the pure matrices
