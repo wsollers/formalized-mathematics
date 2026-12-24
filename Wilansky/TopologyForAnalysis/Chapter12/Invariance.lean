@@ -19,7 +19,7 @@ theorem problem_12_1_10_b (metric : IsSemimetric d) :
   rintro ⟨left,inverse⟩
   refine ⟨left,(problem_12_1_8_a d).mp ?_⟩
   intro a x y
-  simp only [inverse,left]
+  exact (inverse (a*x) (a*y)).trans ((left a x y).trans (inverse x y).symm)
 abbrev BothSidesIffLeftAndInversion := @problem_12_1_10_b -- 268:21-23
 
 theorem problem_12_1_10_c (metric : IsSemimetric d) :
@@ -57,7 +57,8 @@ abbrev TranslationInvarianceIffCyclicLength := @problem_12_1_11_e -- 268:26-28
 theorem problem_12_1_12_g (metric : IsSemimetric d) :
     BiInvariant d ↔ ∀ a b x y, d (a*x) (b*y) ≤ d a b + d x y := by
   refine ⟨fun both a b x y => ?_,fun contract => ?_⟩
-  · simpa only [both.1,both.2] using metric.triangle (a*x) (b*x) (b*y)
+  · rw [← both.2 x a b,← both.1 b x y]
+    exact metric.triangle (a*x) (b*x) (b*y)
   have left (a x y : G) : d (a*x) (a*y) ≤ d x y := by
     simpa [metric.diagonal] using contract a a x y
   have right (a x y : G) : d (x*a) (y*a) ≤ d x y := by
@@ -100,22 +101,21 @@ theorem problem_12_1_101 (left : LeftInvariant d) (notRight : ¬ RightInvariant 
     let D := fun x y => d x y + d x⁻¹ y⁻¹
     ¬ LeftInvariant D ∧ ¬ RightInvariant D := by
   intro D
-  have reflected : RightInvariant (fun x y => d x⁻¹ y⁻¹) := by
-    intro a x y
-    simp [left]
   constructor
   · intro fixed
     apply notRight
     apply (problem_12_1_8_a d).mp
     intro a x y
-    exact add_left_cancel (by simpa only [D,left] using fixed a x y :
-      d x y + d (a*x)⁻¹ (a*y)⁻¹ = d x y + d x⁻¹ y⁻¹)
+    have same := fixed a x y
+    dsimp [D] at same
+    rw [left a x y] at same
+    exact add_left_cancel same
   intro fixed
   apply notRight
   intro a x y
   have same := fixed a x y
   dsimp [D] at same
-  rw [reflected a x y] at same
+  rw [mul_inv_rev,mul_inv_rev,left a⁻¹ x⁻¹ y⁻¹] at same
   exact add_right_cancel same
 abbrev BilateralSumCanLoseBothInvariances := @problem_12_1_101 -- 269:38-42
 
