@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 266 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 203 source records
+[issue register](coverage/issues.json) tracks the 202 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 238 | 15 | 37 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 239 | 15 | 36 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1728** | **103** | **203** |
+| **Total** | **371 of 371 exercise headings** | **1729** | **103** | **202** |
 
 ## Chapter00
 
@@ -810,7 +810,7 @@ Source pages, drafts and records were reviewed as text and images only.
 
 The 290 records cover 66 exercise headings (9, 11, 4, 7, 9, 8, 11 and 7
 by section). The 87 exercise records include subparts, alternatives,
-counterexamples and intermediate claims: 75 drafts, 12 open. The distinct
+counterexamples and intermediate claims: 76 drafts, 11 open. The distinct
 exercise labels across Chapters 1–6 match the source: 66, 122, 42, 57, 18
 and 66. This is an inventory, not a count of solved exercises.
 
@@ -1114,6 +1114,15 @@ reverse implication. Take relative closures of one regular
 component and the union of all the others. Their union is the
 hypersurface by density. Each misses the other’s regular patches,
 so a separation would give a global analytic splitting.
+
+Exercise 6.7.2 (p. 193, `exercise_6_7_2`) now supplies the
+small representatives in the forward implication. Restrict first
+to the requested neighborhood where both representatives agree.
+Apply the local construction of Corollary 6.6.3 there. The prime
+vanishing ideal contains the intersection of the finitely many
+factor ideals, so one piece already has the whole germ. Its regular
+locus is connected. The reverse implication uses the previously
+proved restriction of a hypothetical splitting.
 
 Open work includes the general analytic Nullstellensatz,
 singular-locus analyticity and dimension bounds,

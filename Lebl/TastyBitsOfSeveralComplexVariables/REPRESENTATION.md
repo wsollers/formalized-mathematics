@@ -719,6 +719,10 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   hypersurfaces and the `IsConnected` formulation for nonempty
   hypersurfaces. The empty set admits no splitting and its regular
   locus is empty, so the distinction matters.
+- Exercise 6.7.2 quantifies over every representative of the same
+  germ and every neighborhood. For germs through the point the
+  regular locus is connected and nonempty. For the empty germ the
+  empty representative has no separation.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**
