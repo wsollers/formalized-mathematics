@@ -178,7 +178,6 @@
     {"id":"exercise_6_7_11","pdf":[197,197],"lines":[3,5],"issue":"Need a local proper restriction of the map and analytic equations for its image, including critical parameters."},
     {"id":"p197_l09","pdf":[197,197],"lines":[9,12],"issue":"Missing both an obstruction to injective uniformization and a precise resolution theorem; a resolution is not in general one open coordinate patch."},
     {"id":"example_6_8_1","pdf":[197,197],"lines":[16,32],"issue":"Need coordinate normalization, smooth division by the real transverse coordinate and transformation of the tangential Levi form."},
-    {"id":"example_6_8_2_levi","pdf":[197,197],"lines":[33,36],"issue":"The value calculation on lines does not compute the tangential Hermitian matrix."},
     {"id":"exercise_6_8_1","pdf":[198,198],"lines":[6,9],"issue":"Need the totally isotropic tangent subspace and a dimension argument for its Hermitian orthogonal complement."},
     {"id":"exercise_6_8_2","pdf":[198,198],"lines":[10,12],"issue":"Need to identify the tangent restriction and prove that semidefinite isotropic vectors are radical vectors."},
     {"id":"exercise_6_8_3","pdf":[198,198],"lines":[13,16],"issue":"A sum-of-squares cusp model requires a constancy argument on arbitrary singular germs, not just discs."},

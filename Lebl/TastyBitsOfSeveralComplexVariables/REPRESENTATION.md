@@ -606,6 +606,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   `fourLines` is in the original frame and L sends it to the new
   frame. The corrected statement treats each vertical coordinate
   as the last factor of its own product.
+- Example 6.8.2 (p. 197) uses the difference of squared moduli
+  minus the imaginary part of the last coordinate as definer.
+  The Chapter 2 Hermitian form conjugates its first argument.
+  The formula for the form holds on the whole ambient space.
+  Nondegeneracy is asserted only on the complex tangent space.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**

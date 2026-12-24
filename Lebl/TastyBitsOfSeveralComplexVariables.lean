@@ -203,6 +203,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.IrreducibleSheets
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Decomposition
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.HypersurfaceComponents
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Segre
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.ModelLevi
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Smooth
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixA.Notation
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixB.Paths

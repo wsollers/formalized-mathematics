@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 249 modules and the book aggregate is
+The build target for all 250 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 237 source records
+[issue register](coverage/issues.json) tracks the 236 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 218 | 15 | 57 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 219 | 15 | 56 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1691** | **103** | **237** |
+| **Total** | **371 of 371 exercise headings** | **1692** | **103** | **236** |
 
 ## Chapter00
 
@@ -816,6 +816,13 @@ map (`p191_l10_counterexample`). Once each vertical direction has
 its own isolating circle, compactness gives separate boxes with a
 common smaller neighborhood (`p191_l10_separate`). This repairs
 the boundary step only.
+
+Example 6.8.2 (p. 197, `example_6_8_2_levi`) now has a supplied
+calculation of the Levi form. Differentiating the defining polynomial
+gives the complex tangent equation. The two free coordinate vectors
+lift to tangent directions of opposite sign. Pairing a radical vector
+with both lifts forces its first two coordinates to vanish, and
+tangency then forces the third to vanish.
 
 Open work includes the general analytic Nullstellensatz,
 singular-locus analyticity and dimension bounds, component factors,
