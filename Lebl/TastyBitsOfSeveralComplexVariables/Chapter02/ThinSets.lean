@@ -220,4 +220,129 @@ theorem exercise_2_1_13 {g : Space 3 → ℂ} :
   simpa [L,G] using u (show z 0 ∈ ball (0:ℂ) 1 by simpa using p013_l32.mp hz.1 0)
 abbrev OuterArmsFillTridisc := @exercise_2_1_13
 
+section PlaneComplements
+
+def complexPlaneComplement : Set (Space 2) := {x | x 1 ≠ 0}
+
+-- In real coordinates interchange Im z₁ and Re z₂. The ambient norm
+-- on Space 2 is the sup norm, so check Euclidean orthogonality by
+-- summing the squares of the two complex moduli.
+private def exchangeParts (x : Space 2) : Space 2 :=
+  ![(x 0).re + I * (x 1).re, (x 0).im + I * (x 1).im]
+
+private lemma exchange_involutive : Function.Involutive exchangeParts := by
+  intro x
+  funext i
+  fin_cases i <;> apply Complex.ext <;> simp [exchangeParts]
+
+private def exchangeEquiv : Space 2 ≃L[ℝ] Space 2 :=
+  LinearEquiv.toContinuousLinearEquiv
+    { toFun := exchangeParts
+      invFun := exchangeParts
+      left_inv := exchange_involutive
+      right_inv := exchange_involutive
+      map_add' := by
+        intro x y
+        funext i
+        fin_cases i <;> apply Complex.ext <;> simp [exchangeParts]
+      map_smul' := by
+        intro t x
+        funext i
+        fin_cases i <;> apply Complex.ext <;> simp [exchangeParts,Complex.real_smul] }
+
+private lemma exchange_mem (x : Space 2) :
+    exchangeParts x ∈ complexPlaneComplement ↔ x ∈ realPlaneComplement := by
+  simp [complexPlaneComplement,exchangeParts,realPlaneComplement,Complex.ext_iff,imp_iff_not_or]
+
+-- View the complement of the complex plane as the product of the
+-- complex line and the punctured complex line.
+private lemma puncturedProduct : DomainOfHolomorphy complexPlaneComplement := by
+  let e : Space 2 ≃L[ℂ] (Fin 2 → Space 1) := LinearEquiv.toContinuousLinearEquiv
+    { toFun := fun x i _ => x i
+      invFun := fun z i => z i 0
+      left_inv := fun _ => rfl
+      right_inv := by
+        intro z
+        funext i j
+        rw [Subsingleton.elim j 0]
+      map_add' := fun _ _ => rfl
+      map_smul' := fun _ _ => rfl }
+  let A (i : Fin 2) : Set (Space 1) := if i = 1 then {z | z 0 ≠ 0} else univ
+  have whole : definition_2_1_1 (univ : Set (Space 1)) :=
+    exercise_2_1_1 ⟨isOpen_univ,isConnected_univ⟩
+  have axes (i) : definition_2_1_1 (A i) := by
+    unfold A
+    split
+    · have cut := exercise_2_1_5_nonzero whole (f := fun z => z 0) (by fun_prop)
+        (fun h => one_ne_zero (h (mem_univ 1)))
+      simpa [regularSet,Set.preimage] using cut
+    · exact whole
+  have prodEq : e ⁻¹' Set.pi univ A = complexPlaneComplement := by
+    ext x
+    constructor
+    · intro h
+      have h1 := h 1 (mem_univ _)
+      change e x 1 0 ≠ 0
+      simpa [A] using h1
+    · intro h i _
+      by_cases hi : i = 1
+      · subst i
+        simp only [A,if_true,mem_setOf_eq]
+        exact h
+      · simp [A,hi]
+  rw [← prodEq]
+  exact exercise_2_1_4 (m := fun _ => 1) e A axes
+
+theorem example_2_1_6 :
+    (∃ T : Space 2 ≃L[ℝ] Space 2,
+      (∀ x, ‖T x 0‖^2 + ‖T x 1‖^2 = ‖x 0‖^2 + ‖x 1‖^2) ∧
+      T '' realPlaneComplement = complexPlaneComplement) ∧
+    Chapter00.Domain realPlaneComplement ∧ ¬ DomainOfHolomorphy realPlaneComplement ∧
+    DomainOfHolomorphy complexPlaneComplement ∧
+    ∀ W V : Set (Space 2), Chapter00.Domain W → IsOpen V → V.Nonempty →
+      V ⊆ complexPlaneComplement ∩ W →
+        ∀ F : Space 2 → ℂ, DifferentiableOn ℂ F W →
+          EqOn F (fun z => (z 1)⁻¹) V → W ⊆ complexPlaneComplement := by
+  have image : exchangeEquiv '' realPlaneComplement = complexPlaneComplement := by
+    ext y
+    constructor
+    · rintro ⟨x,hx,rfl⟩
+      exact (exchange_mem x).mpr hx
+    · intro hy
+      exact ⟨exchangeParts y,(exchange_mem (exchangeParts y)).mp
+        (by rwa [exchange_involutive y]),exchange_involutive y⟩
+  have connected : IsConnected realPlaneComplement := by
+    have back : exchangeEquiv.symm '' complexPlaneComplement = realPlaneComplement := by
+      rw [← image, ← image_comp]
+      simp
+    rw [← back]
+    exact puncturedProduct.1.2.image _ exchangeEquiv.symm.continuous.continuousOn
+  refine ⟨⟨exchangeEquiv,?_,image⟩,⟨realPlaneComplement_open,connected⟩,?_,puncturedProduct,?_⟩
+  · intro x
+    change ‖exchangeParts x 0‖^2 + ‖exchangeParts x 1‖^2 = _
+    simp only [← normSq_eq_norm_sq,normSq_apply]
+    simp [exchangeParts]
+    ring
+  · intro h
+    have cover : patch realPlaneComplement univ realPlaneComplement := by
+      refine ⟨realPlaneComplement_open,connected.nonempty,by simp,⟨isOpen_univ,isConnected_univ⟩,?_⟩
+      exact fun f df => (exercise_2_1_10 df).2
+    have bad := h.2 _ _ cover (mem_univ 0)
+    simp [realPlaneComplement] at bad
+  · intro W V domain op nonempty sub F dF eq
+    have product : EqOn (fun z => z 1 * F z) (fun _ => 1) W := by
+      obtain ⟨x,hx⟩ := nonempty
+      apply p025_l23 domain (of_joint domain.1 ((show DifferentiableOn ℂ
+        (fun z : Space 2 => z 1) W by fun_prop).mul dF))
+        (of_joint domain.1 (differentiableOn_const _)) (sub hx).2
+      filter_upwards [op.mem_nhds hx] with y hy
+      rw [Pi.mul_apply,eq hy,mul_inv_cancel₀ (show y 1 ≠ 0 from (sub hy).1)]
+    intro z hz h
+    have one := product hz
+    simp [h] at one
+
+abbrev RealAndComplexPlaneComplements := example_2_1_6
+
+end PlaneComplements
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
