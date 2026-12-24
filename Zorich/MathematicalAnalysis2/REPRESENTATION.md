@@ -1347,3 +1347,11 @@ The parametrization allows zero semiaxes and includes points inside
 the projected disk if the map has a kernel. In dimension zero the
 unit sphere and index family are empty, the supremum is zero, and
 attainment is asserted only in positive dimension.
+
+PDF 70:16–18 calls the real factor t in ‖A x‖ = t ‖x‖ the
+coefficient of dilation of x. Restricting to x ≠ 0 as in (10.26)
+makes t unique and nonnegative. Dividing by ‖x‖ gives exactly
+the ratio in the first supremum in (10.26), and each such ratio
+scales the original length to the image length. The set embeds
+these real factors into the extended nonnegative reals to allow
+an infinite least upper bound.

@@ -39,5 +39,25 @@ theorem formula_10_26 :
 
 abbrev LinearNormOnUnitVectors := @formula_10_26
 
+-- PDF 70:16–18. A coefficient measures how the length of a nonzero
+-- vector changes. Each coefficient is real even for an unbounded map.
+def dilationCoefficients : Set ℝ≥0∞ :=
+  {r | ∃ (x : X) (t : ℝ), x ≠ 0 ∧ ‖A x‖ = t * ‖x‖ ∧ ENNReal.ofReal t = r}
+
+theorem p070_l16 : IsLUB (dilationCoefficients A) (linearTransformationNorm A) := by
+  rw [(formula_10_26 A).1]
+  constructor
+  · rintro _ ⟨x, t, nonzero, dilation, rfl⟩
+    have ratio : ‖A x‖ / ‖x‖ = t := (div_eq_iff (norm_ne_zero_iff.mpr nonzero)).mpr dilation
+    rw [← ratio]
+    exact le_iSup₂_of_le x nonzero le_rfl
+  · intro bound upper
+    apply iSup₂_le
+    intro x nonzero
+    exact upper ⟨x, ‖A x‖ / ‖x‖, nonzero,
+      (div_mul_cancel₀ _ (norm_ne_zero_iff.mpr nonzero)).symm, rfl⟩
+
+abbrev NormAsSupremumOfDilations := @p070_l16
+
 end
 end Zorich.MathematicalAnalysis2.Chapter10

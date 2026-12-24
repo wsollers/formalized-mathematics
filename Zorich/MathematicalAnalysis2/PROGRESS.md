@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2.1 and §10.2.2 through the ellipsoid interpretation
-(printed pp. 1–53, PDF 18:1–70:15). The next passage begins at PDF 70:16.
+The source pass covers Chapter 9, §10.1, §10.2.1 and §10.2.2 through the dilation interpretation
+(printed pp. 1–53, PDF 18:1–70:18). The next passage begins at PDF 70:19.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -34,8 +34,8 @@ Unreviewed material is outside the current counts.
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
 | §10.2.1 Definitions and examples | 66–68 | 22 | 1 | 0 | 23 |
-| §10.2.2 The norm of a transformation through the ellipsoid interpretation | 68–70 | 12 | 0 | 1 | 13 |
-| Cumulative | 18–70 | 628 | 14 | 28 | 670 |
+| §10.2.2 The norm of a transformation through the dilation interpretation | 68–70 | 13 | 0 | 1 | 14 |
+| Cumulative | 18–70 | 629 | 14 | 28 | 671 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -449,6 +449,10 @@ It also covers the case of a zero input space.
 [EllipsoidAxes](Chapter10/EllipsoidAxes.lean) proves the geometric
 interpretation of (10.26) in `p070_l11`. It identifies the image of
 the unit sphere and proves the largest semiaxis gives the norm.
+
+In [LinearTransformationNorm](Chapter10/LinearTransformationNorm.lean),
+`p070_l16` shows that the norm is the least upper bound of dilation
+coefficients, using the first equality in (10.26).
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
