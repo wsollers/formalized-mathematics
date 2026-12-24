@@ -1,5 +1,5 @@
 import Tao.Analysis2.Chapter01.FiniteMetrics
-import Tao.Analysis1.Chapter09.Closure
+import Mathlib.Algebra.BigOperators.Fin
 
 /-! §1.2. Balls, types of points, and closure (PDF 24–25). -/
 
@@ -157,12 +157,29 @@ theorem example_1_2_7 :
 
 abbrev HalfOpenIntervalRegions := example_1_2_7
 
+/-- On the line the approximation permits equality at the edge of the tolerance. -/
+def RealAdherentTo (E : Set ℝ) (x : ℝ) : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ y ∈ E, |x - y| ≤ ε
+
+def realClosureByAdherence (E : Set ℝ) : Set ℝ := {x | RealAdherentTo E x}
+
 theorem p025_l40 (E : Set ℝ) (x : ℝ) :
-    (x ∈ ClosureOf RealDistance E ↔ Tao.Analysis1.Chapter09.AdherentTo E x) ∧
-      ClosureOf RealDistance E = Tao.Analysis1.Chapter09.RealClosure E := by
-  have hc : ClosureOf RealDistance E = closure E := closureBridge E
-  rw [hc, Tao.Analysis1.Chapter09.AdherenceBridge]
-  exact ⟨Iff.rfl, rfl⟩
+    (x ∈ ClosureOf RealDistance E ↔ RealAdherentTo E x) ∧
+      ClosureOf RealDistance E = realClosureByAdherence E := by
+  have agreement (center : ℝ) :
+      center ∈ ClosureOf RealDistance E ↔ RealAdherentTo E center := by
+    constructor
+    · intro meetsBall ε positive
+      obtain ⟨y, inBall, inSet⟩ := meetsBall ε positive
+      change |y - center| < ε at inBall
+      exact ⟨y, inSet, by rw [abs_sub_comm]; exact inBall.le⟩
+    · intro adherent radius positive
+      obtain ⟨y, inSet, close⟩ := adherent (radius / 2) (half_pos positive)
+      refine ⟨y, ?_, inSet⟩
+      change |y - center| < radius
+      rw [abs_sub_comm]
+      exact close.trans_lt (half_lt_self positive)
+  exact ⟨agreement x, Set.ext agreement⟩
 
 abbrev RealAdherenceAgreement := p025_l40
 

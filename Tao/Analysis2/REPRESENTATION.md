@@ -91,10 +91,15 @@ The formula also describes the empty ball when r ≤ 0, as in Remark 1.2.4.
 `InteriorOf`, `ExteriorOf`, `BoundaryOf` and `ClosureOf` use the printed
 ball tests. For a registered metric, `ballBridge`, `interiorBridge`,
 `boundaryBridge` and `closureBridge` identify the corresponding Mathlib
-sets. The exterior is the complement of the closure. `RealAdherenceAgreement`
-checks both Analysis I definitions on the real line, including its weak
-inequality convention. The interval in Example 1.2.7 is `Set.Ico 1 2`,
-with 1 included and 2 omitted.
+sets. The exterior is the complement of the closure. The interval in
+Example 1.2.7 is `Set.Ico 1 2`, with 1 included and 2 omitted.
+
+For the comparison on PDF 25 lines 40–41, `RealAdherentTo E x` asks for
+a point y in E with |x − y| ≤ ε for each positive ε. The set of such x
+is `realClosureByAdherence E`. In `RealAdherenceAgreement`, a point of
+E in the open ε-ball automatically satisfies the weak bound. Conversely,
+choosing a witness at ε/2 puts it strictly inside that ball. Extensionality
+then identifies the two closures.
 
 `OpenIn` and `ClosedIn` use Tao’s boundary tests. Their equivalences to
 `IsOpen` and `IsClosed` appear in `openBridge` and `closedBridge`. These
