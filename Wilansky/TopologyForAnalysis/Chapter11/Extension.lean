@@ -16,7 +16,9 @@ theorem theorem_11_3_4 [CompleteSpace Y] (dense : Dense S) {g : S → Y}
   have tied (x : X) : Inseparable (dense.extend g x) (G x) := by
     unfold G
     split
-    · exact dense.isDenseInducing_val.inseparable_extend uniform.continuous.continuousAt
+    · rename_i hit
+      exact dense.isDenseInducing_val.inseparable_extend (f := g) (a := ⟨x,hit⟩)
+        uniform.continuous.continuousAt
     · exact Inseparable.rfl
   refine ⟨G,?_,fun s => by simp [G,s.property]⟩
   apply (problem_11_2_5 G).mpr
@@ -38,8 +40,8 @@ theorem p234_l40 (dense : Dense S) (x : X) :
 abbrev DenseTraceCauchy := @p234_l40 -- 234:39-48
 theorem p235_l28 [T0Space Y] (dense : Dense S) {g h : X → Y}
     (first : Continuous g) (second : Continuous h) (same : EqOn g h S) : g = h :=
-  dense.equalizer first second same
-abbrev UniqueContinuousExtension := @p235_l28 -- 235:28-32 =Dense.equalizer
+  funext fun x => (same.closure first second) (dense x)
+abbrev UniqueContinuousExtension := @p235_l28 -- 235:28-32 Set.EqOn.closure
 theorem problem_11_3_10 (dense : Dense S) {g : X → Y} (continuous : Continuous g)
     (uniform : UniformContinuous (fun s : S => g s)) : UniformContinuous g := by
   apply (problem_11_2_5 _).mpr
@@ -53,8 +55,9 @@ theorem problem_11_3_10 (dense : Dense S) {g : X → Y} (continuous : Continuous
   apply closedPullback.closure_subset
   apply closure_mono (s := interior U ∩ S ×ˢ S)
   · rintro ⟨x,y⟩ ⟨openHit,left,right⟩
+    have ambientHit : (x,y) ∈ U := interior_subset openHit
     exact inside (show ((⟨x,left⟩ : S),(⟨y,right⟩ : S)) ∈
-      Prod.map ((↑) : S → X) ((↑) : S → X) ⁻¹' U from interior_subset openHit)
+      Prod.map ((↑) : S → X) ((↑) : S → X) ⁻¹' U from ambientHit)
   · exact isOpen_interior.inter_closure ⟨hit,dense.prod dense pair⟩
 abbrev DenseUniformRestrictionSuffices := @problem_11_3_10 -- 237:18-21 uniformity_hasBasis_closed
 
@@ -69,9 +72,11 @@ abbrev DenseUniformEquivalenceExtends := @problem_11_3_11 -- 237:22-28 AbstractC
 theorem example_11_3_1 : CompleteSpace ℝ ∧ ¬ @CompleteSpace ℝ CompressedDistance.toUniformSpace ∧
     (inferInstance : UniformSpace ℝ) < CompressedDistance.toUniformSpace := by
   refine ⟨inferInstance,fun complete => ?_,example_11_1_2_strict⟩
-  have inducing : @IsUniformInducing ℝ (Ioo (-1:ℝ) 1) CompressedDistance.toUniformSpace _
-      Chapter04.LineToOpenInterval := ⟨rfl⟩
-  have intervalComplete := (inducing.completeSpace_congr Chapter04.LineToOpenInterval.surjective).mp complete
+  have inducing := @IsUniformInducing.mk ℝ (Ioo (-1:ℝ) 1) CompressedDistance.toUniformSpace
+    inferInstance Chapter04.LineToOpenInterval rfl
+  have intervalComplete := (@IsUniformInducing.completeSpace_congr ℝ (Ioo (-1:ℝ) 1)
+    CompressedDistance.toUniformSpace inferInstance Chapter04.LineToOpenInterval inducing
+    Chapter04.LineToOpenInterval.surjective).mp complete
   have closed := (completeSpace_coe_iff_isComplete.mp intervalComplete).isClosed
   have boundary : (1:ℝ) ∈ closure (Ioo (-1:ℝ) 1) := by
     rw [closure_Ioo (by norm_num : (-1:ℝ) ≠ 1)]; norm_num
@@ -121,7 +126,7 @@ theorem problem_11_3_102_d [T0Space X] (dense : Dense S) (locality : UniformLoca
   apply mem_of_superset (interior_mem_nhds.mpr ambient)
   intro y hit
   have contained : interior V ∩ S ⊆ Subtype.val '' K :=
-    fun z both => ⟨⟨z,both.2⟩,trace (interior_subset both.1),rfl⟩
+    fun z both => ⟨⟨z,both.2⟩,trace (show z ∈ V from interior_subset both.1),rfl⟩
   obtain ⟨z,_,rfl⟩ := (Subtype.isComplete_iff.mp complete).isClosed.closure_subset
     (closure_mono contained (isOpen_interior.inter_closure ⟨hit,dense y⟩))
   exact z.property
@@ -154,7 +159,9 @@ theorem problem_11_3_202 :
   constructor
   · intro small
     obtain ⟨A,full,inside⟩ := (cauchy_iff.mp small).2 (diagonal Bool) Subset.rfl
-    exact Bool.false_ne_true (inside ⟨mem_top_iff_forall.mp full false,mem_top_iff_forall.mp full true⟩)
+    have same : (false,true) ∈ diagonal Bool :=
+      inside ⟨mem_top_iff_forall.mp full false,mem_top_iff_forall.mp full true⟩
+    exact Bool.false_ne_true same
   · intro x U member
     let i : Chapter03.TrivialIndex Bool := ⟨univ,univ_mem⟩
     have unique (j : Chapter03.TrivialIndex Bool) : j = i := Subtype.ext (mem_top.mp j.property)
