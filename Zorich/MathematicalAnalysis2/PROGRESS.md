@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2.1 and §10.2.2 through Example 5′
-(printed pp. 1–54, PDF 18:1–71:31). The next passage begins at PDF 71:32.
+The source pass covers Chapter 9, §10.1, §10.2.1 and §10.2.2 through Example 6′
+(printed pp. 1–54, PDF 18:1–71:35). The next passage begins at PDF 71:36.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -34,8 +34,8 @@ Unreviewed material is outside the current counts.
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
 | §10.2.1 Definitions and examples | 66–68 | 22 | 1 | 0 | 23 |
-| §10.2.2 The norm of a transformation through Example 5′ | 68–71 | 20 | 1 | 1 | 22 |
-| Cumulative | 18–71 | 636 | 15 | 28 | 679 |
+| §10.2.2 The norm of a transformation through Example 6′ | 68–71 | 22 | 1 | 2 | 25 |
+| Cumulative | 18–71 | 638 | 15 | 29 | 682 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -482,6 +482,12 @@ The image of the constant function one attains the bound at b.
 [ProductFunctionalNorm](Chapter10/ProductFunctionalNorm.lean)
 computes the norm of the product of real numbers directly from
 Definition 3 in Example 5′.
+
+[InnerProductNorm](Chapter10/InnerProductNorm.lean) treats the
+norm of the real inner product in Example 6′. The unrestricted
+`example_10_2_6_prime` stays open. The norm is zero in dimension
+zero (`example_10_2_6_prime_obstruction`), and it is one exactly
+when the space is nontrivial (`example_10_2_6_prime_corrected`).
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

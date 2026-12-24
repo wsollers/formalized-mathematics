@@ -1413,3 +1413,13 @@ PDF 71:30–31 invokes Definition 3. The product of the absolute
 values of nonzero inputs is positive and equals the absolute value
 of their product. Hence every admissible ratio is one. The tuple
 of ones realizes that value for every number of inputs.
+
+PDF 71:32–35 applies (10.16) to the bilinear form of Example 6
+with the natural norm (10.18). Taking square roots bounds every
+admissible ratio by one. Equal arguments realize this ratio
+provided their common value is nonzero. The description of
+Euclidean spaces on PDF 64:31–33 does not exclude dimension zero.
+In that dimension (10.24) has no admissible pairs and its
+supremum in the extended nonnegative reals is zero. The Lean
+counterexample uses Euclidean space with no coordinates. The
+corrected criterion applies to any real inner product space.
