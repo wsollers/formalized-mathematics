@@ -1,8 +1,8 @@
 import Tao.Analysis2.Chapter03.CompactSupport
-import Tao.Analysis2.Chapter03.ConvolutionReflection
+import Tao.Analysis2.Chapter03.ConvolutionLinearity
 
-/-! Proposition 3.8.11 (PDF 73–74). The following estimates still use the
-earlier Riemann integral. Definition 3.8.9 is in ConvolutionArea. -/
+/-! The earlier integral representation used by several convolution estimates
+(PDF 73–78). Definition 3.8.9 is in ConvolutionArea. -/
 
 namespace Tao.Analysis2.Chapter03
 
@@ -11,7 +11,7 @@ noncomputable section
 open Set Tao.Analysis1.Chapter11
 open scoped Classical
 
-variable {a b c d : ℝ} {f g h : ℝ → ℝ}
+variable {a b c d : ℝ} {f g : ℝ → ℝ}
 
 def Convolution (f g : ℝ → ℝ) (x : ℝ) :=
   if h : ∃ t, CompactIntegral (integrand f g x) t then h.choose else 0
@@ -54,27 +54,6 @@ theorem convolutionRegularity (hf : Continuous f) (hg : Continuous g)
   · obtain ⟨a,b,first⟩ := hs
     obtain ⟨c,d,second⟩ := ht
     exact ⟨a+c,b+d,convolutionSupport hf hg first second⟩
-
-theorem proposition_3_8_11_c (hf : Continuous f) (hg : Continuous g) (hh : Continuous h)
-    (hs : CompactlySupported f) (r : ℝ) :
-    Convolution f (g+h) = Convolution f g + Convolution f h ∧
-    Convolution f (fun x => r*g x) = Convolution (fun x => r*f x) g ∧
-    Convolution (fun x => r*f x) g = fun x => r * Convolution f g x := by
-  obtain ⟨a,b,hs⟩ := hs
-  have hsf : SupportedOn a b (fun x => r*f x) := fun x hx => by simp [hs x hx]
-  have hr (x) := convolutionOn (continuous_const.mul hf) hg hsf x
-  refine ⟨?_,?_,?_⟩ <;> funext x
-  · apply (convolutionOn hf (hg.add hh) hs x).unique
-    exact ((convolutionOn hf hg hs x).add (convolutionOn hf hh hs x)).congr
-      (fun y _ => by simp [integrand,mul_add])
-  · apply (convolutionOn hf (continuous_const.mul hg) hs x).unique
-    exact (hr x).congr (fun y _ => by simp only [integrand,Pi.mul_apply]; ring)
-  · apply (hr x).unique
-    exact ((convolutionOn hf hg hs x).scale r).congr (fun y _ => by simp [integrand,mul_assoc])
-
-abbrev ConvolutionLinear := @proposition_3_8_11_c
-abbrev exercise_3_8_4_c := @proposition_3_8_11_c
-abbrev VerifyConvolutionLinearity := @exercise_3_8_4_c
 
 theorem exercise_3_8_5 (hf : Continuous f) (hg : Continuous g) (hs : SupportedOn 0 1 f)
     (hc : ∀ x ∈ Icc 0 2, g x = c) : ∃ t, ∀ x ∈ Icc 1 2, Convolution f g x = t := by

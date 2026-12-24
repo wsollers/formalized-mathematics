@@ -847,6 +847,13 @@ integrand. Applying the reflection twice gives the reverse
 inequality. Lemma 3.8.5 permits using this reflected support
 interval for the reversed product.
 
+For Proposition 3.8.11(c), distribute the product over the
+sum in the second factor and apply addition on the same support
+interval. Moving a scalar from one factor to the other leaves the
+product unchanged. A positive scalar preserves the ordering of
+the steps, a negative scalar interchanges majorants and minorants,
+and a zero scalar gives a zero integral.
+
 Some later estimates retain `Convolution` with the earlier
 Riemann relation. For continuous factors with compactly supported
 first factor, `convolutionAgreement` proves that the two

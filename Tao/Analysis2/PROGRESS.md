@@ -235,6 +235,9 @@ and the Darboux comparison to control their integrals.
 Proposition 3.8.11(b) (`proposition_3_8_11_b`, Exercise 3.8.4(b))
 now reflects step functions and compares the lower integrals in
 both directions. The earlier substitution import is removed.
+Proposition 3.8.11(c) (`proposition_3_8_11_c`, Exercise 3.8.4(c))
+uses addition of the Darboux integrals and treats each sign
+of the scalar, including zero.
 
 Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
 a corrected derivative formula for C¹ factors have both been checked.
