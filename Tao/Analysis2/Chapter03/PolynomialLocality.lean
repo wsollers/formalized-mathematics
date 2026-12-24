@@ -24,7 +24,9 @@ theorem p074_l21 :
     refine polynomialBridge.mpr ⟨1-X^2,fun x hx => ?_⟩
     rw [show g x = kernelPower 1 x from indicator_of_mem hx _]
     simp [kernelPower]
-  refine ⟨f,g,hf,hs,hg,ht,hp,lemma_3_8_13 hf hg hs hp,fun ho => ?_⟩
+  have polynomial := lemma_3_8_13 hf hg hs hp
+  rw [← convolutionAgreement hf hg ⟨0, 1, hs⟩] at polynomial
+  refine ⟨f,g,hf,hs,hg,ht,hp,polynomial,fun ho => ?_⟩
   obtain ⟨p,he⟩ := polynomialBridge.mp ho
   have hz : p = 0 := by
     apply eq_of_infinite_eval_eq

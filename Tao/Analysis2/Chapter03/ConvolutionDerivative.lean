@@ -38,15 +38,6 @@ theorem orientedChord (hg : Differentiable ℝ g) (p q : ℝ) :
     rw [abs_of_neg (sub_neg.mpr hz.2),abs_of_neg (sub_neg.mpr h)]
     linarith [hz.1]
 
-lemma RiemannArea.scaleContinuous {a b A : ℝ} (area : RiemannArea f a b A)
-    (continuous : ContinuousOn f (Icc a b)) (r : ℝ) :
-    RiemannArea (fun t => r * f t) a b (r * A) := by
-  have scaled : ContinuousOn (fun t => r * f t) (Icc a b) := continuousOn_const.mul continuous
-  obtain ⟨B, value⟩ := continuousIntervalArea scaled
-  rw [ClosedIntervalArea, if_pos area.ordered] at value
-  rw [← area.scaleValue value r (fun _ _ => rfl)]
-  exact value
-
 lemma RiemannArea.absDifference {a b A B K : ℝ}
     (first : RiemannArea f a b A) (second : RiemannArea g a b B)
     (bound : ∀ z ∈ Icc a b, |f z - g z| ≤ K) : |A-B| ≤ K * (b-a) := by

@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter03.WeierstrassApproximation
+import Tao.Analysis2.Chapter03.ConvolutionPolynomial
 import Tao.Analysis2.Chapter03.DerivativeSeries
 import Tao.Analysis2.Chapter03.CompleteFunctions
 import Tao.Analysis1.Chapter11.Products

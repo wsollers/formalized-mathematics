@@ -61,6 +61,15 @@ lemma ClosedIntervalArea.scaleValue (original : ClosedIntervalArea f a b A)
   · simp only [ClosedIntervalArea, if_neg ordered] at original scaled
     rw [original, scaled, mul_zero]
 
+lemma RiemannArea.scaleContinuous (area : RiemannArea f a b A)
+    (continuous : ContinuousOn f (Icc a b)) (r : ℝ) :
+    RiemannArea (fun t => r * f t) a b (r * A) := by
+  have scaled : ContinuousOn (fun t => r * f t) (Icc a b) := continuousOn_const.mul continuous
+  obtain ⟨B, value⟩ := continuousIntervalArea scaled
+  rw [ClosedIntervalArea, if_pos area.ordered] at value
+  rw [← area.scaleValue value r (fun _ _ => rfl)]
+  exact value
+
 theorem proposition_3_8_11_c (hf : Continuous f) (hg : Continuous g) (hh : Continuous h)
     (hs : CompactlySupported f) (r : ℝ) :
     DarbouxConvolution f (g+h) = DarbouxConvolution f g + DarbouxConvolution f h ∧

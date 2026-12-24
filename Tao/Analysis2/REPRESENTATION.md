@@ -873,8 +873,14 @@ For Lemma 3.8.13, the binomial formula gives the powers xᵏ(−y)ʲ⁻ᵏ.
 The coefficient `j.choose k` represents j!/(k!(j−k)!) for k ≤ j
 and is zero for k > j. Extend each row to 0 ≤ k ≤ n, reverse the
 two finite sums, and drop the zero entries j < k in column k.
-This gives exactly the inner range k ≤ j ≤ n. Each resulting coefficient
-has its own real Riemann integral. A separate example shows why the
+This gives exactly the inner range k ≤ j ≤ n. Each coefficient of xᵏ
+is a continuous function of y, so it has a Darboux integral Cₖ over
+[0,1]. Choose all Cₖ before fixing x. On the unit interval the
+difference x−y lies in [−1,1], where the second factor agrees with
+its polynomial. Taking the constant xᵏ outside each integral and
+adding the finite family gives the expansion ∑ Cₖxᵏ. The proof
+requires no condition on the values of the second factor outside
+[−1,1] beyond continuity. A separate example shows why the
 polynomial identity need only hold on [0,1].
 
 For Lemma 3.8.14 the estimates hold on the entire line. Continuity
