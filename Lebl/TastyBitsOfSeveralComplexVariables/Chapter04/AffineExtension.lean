@@ -123,4 +123,9 @@ theorem p146_l16 (domain : definition_2_1_1 U) (A : AffineChart k n) : p146_l12 
   exact extensionThroughCodimension A small domain.1.1 (fun j pos _ => Cartan.scalarVanishing domain j pos)
 abbrev AffineExtensionOnDomainsOfHolomorphy := @p146_l16
 
+/-- Remark 4.5.8(viii), p. 151, repeats both implications of Theorem
+4.4.2, with the same range of intermediate barred degrees. -/
+abbrev remark_4_5_8_viii := @theorem_4_4_2
+abbrev IntermediateDolbeaultCriterion := @remark_4_5_8_viii
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter04
