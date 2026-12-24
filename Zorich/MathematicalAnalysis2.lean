@@ -53,3 +53,4 @@ import Zorich.MathematicalAnalysis2.Chapter09.ExponentialIteration
 import Zorich.MathematicalAnalysis2.Chapter09.Newton
 import Zorich.MathematicalAnalysis2.Chapter09.ModifiedNewton
 import Zorich.MathematicalAnalysis2.Chapter09.FixedPointExercises
+import Zorich.MathematicalAnalysis2.Chapter09.PicardIterates

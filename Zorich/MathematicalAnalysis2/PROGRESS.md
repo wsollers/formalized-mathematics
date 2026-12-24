@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
-The source pass covers §§9.1–9.7.1 through Problem 2(a)
-(printed pp. 1–40, PDF 18:1–57:10). Problem 2(b) begins on
-PDF 57:11.
+The source pass covers §§9.1–9.7.1 through Problem 2(c)
+(printed pp. 1–40, PDF 18:1–57:14). Problem 3 begins on
+PDF 57:15.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -28,8 +28,8 @@ Unreviewed material is outside the current counts.
 | §9.6.2 Continuous mappings | 47–50 | 26 | 0 | 1 | 27 |
 | §9.6.3 Problems and exercises | 50–51 | 18 | 0 | 1 | 19 |
 | §9.7 The contraction mapping principle | 51–56 | 59 | 0 | 6 | 65 |
-| §9.7.1 Problems and exercises through 2(a) | 57 | 4 | 0 | 2 | 6 |
-| Cumulative | 18–57 | 484 | 6 | 23 | 513 |
+| §9.7.1 Problems and exercises through 2(c) | 57 | 8 | 0 | 2 | 10 |
+| Cumulative | 18–57 | 488 | 6 | 23 | 517 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.

@@ -876,3 +876,21 @@ Problem 2(a) needs the same nonemptiness condition as the
 principle. The image of a fixed point of the iterate is also
 fixed by that iterate. Its uniqueness suffices without any
 continuity hypothesis on the original map.
+
+In Problem 2(b), the operator of Example 2 acts on intervals
+I containing x₀ as specified on PDF 54:42. The integral from
+x₀ to x uses only values on I. Each integration of the
+pointwise difference estimate adds a power of |x−x₀| and
+divides by the new exponent. Taking the maximum only at
+the end gives (b−a)ⁿ/n! as a uniform bound for the factor.
+Choose n positive so that this bound is less than 1/2.
+
+For 2(c), part (a) identifies the unique fixed point of A.
+The iterates of the contraction from part (b) converge in
+the maximum metric to that same curve. Evaluating at x
+gives the subsequence of approximations of indices n·k
+from Example 2, with limit y₀ exp(x−x₀). Apply this on each
+segment joining x₀ to x to obtain the integral equation on
+the whole real line. The equivalence in Example 1 yields
+the differential equation and the initial condition, while
+uniqueness on segments yields global uniqueness.
