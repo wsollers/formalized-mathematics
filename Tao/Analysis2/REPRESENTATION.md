@@ -797,9 +797,13 @@ The existing convolution and kernel arguments still express the
 same definition using the earlier Riemann relation `CompactIntegral`.
 
 The approximation to the identity is the normalized
-power of 1−x² on [−1,1], extended by zero. For positive n the lower
-integral estimate uses the radius 1/√n and integrates the explicit
-quadratic minorant. The zero exponent has no real reciprocal square
+power of 1−x² on [−1,1], extended by zero. For positive n set
+u = 1/√n. In Exercise 3.8.2(b) the primitive x − nx³/3 gives
+the area 4u/3 under 1 − nx² on [−u,u]. Each lower step function
+for this quadratic extends by zero to a minorant of the kernel on
+[−1,1], by part (a) on [−u,u] and nonnegativity elsewhere.
+The lower Darboux integral is therefore at least 4u/3 ≥ u.
+The zero exponent has no real reciprocal square
 root and is unnecessary for the normalization. The discussion of
 the Dirac delta in Remark 3.8.7 gives motivation for the approximation
 and specifies no topology or mode of convergence to a distribution.

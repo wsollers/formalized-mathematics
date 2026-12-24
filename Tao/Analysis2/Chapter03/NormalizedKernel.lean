@@ -15,7 +15,7 @@ theorem lemma_3_8_8 {ε δ : ℝ} (hε : 0 < ε) (hδ : 0 < δ) (hδ' : δ < 1) 
   have ht := tendsto_self_mul_const_pow_of_lt_one h₀ h₁
   obtain ⟨n,hn,hsmall⟩ := ((eventually_gt_atTop (0 : ℕ)).and (ht.eventually (gt_mem_nhds hε))).exists
   change (n : ℝ) * (1 - δ^2)^n < ε at hsmall
-  obtain ⟨A,hA,hB⟩ := exercise_3_8_2_b n hn
+  obtain ⟨A,hA,hB⟩ := kernelAreaForNormalization n hn
   have hA' : 0 < A := lt_of_lt_of_le (by positivity) hB
   have hN : (1:ℝ) ≤ n := by exact_mod_cast hn
   have hS : Real.sqrt n ≤ n := by
