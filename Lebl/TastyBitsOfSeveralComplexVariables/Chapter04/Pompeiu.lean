@@ -134,14 +134,44 @@ lemma continuousBar (opened : IsOpen U) (regular : ContDiffOn ℝ 1 f U) :
   exact ((cont.clm_apply continuousOn_const).add
     (continuousOn_const.mul (cont.clm_apply continuousOn_const))).div_const 2
 
+lemma barBound {B : ℝ} (partials : ∀ w ∈ U, ‖fderiv ℝ f w 1‖ ≤ B ∧ ‖fderiv ℝ f w I‖ ≤ B) :
+    ∀ w ∈ U, ‖Dbar f w‖ ≤ B := by
+  intro w hw
+  obtain ⟨horizontal,vertical⟩ := partials w hw
+  rw [Dbar,p007_l61,norm_div,Complex.norm_ofNat]
+  apply (div_le_iff₀ (by norm_num : (0:ℝ) < 2)).mpr
+  apply (norm_add_le _ _).trans
+  rw [norm_mul,norm_I,one_mul]
+  linarith
+
+-- On the oriented basis (1,i), d(q dw) evaluates to
+-- dq(1) i - dq(i). The two terms containing Dz cancel.
+def exteriorDensity (q : ℂ → ℂ) (w : ℂ) :=
+  fderiv ℝ q w 1 * I - fderiv ℝ q w I
+
+lemma exteriorDensity_eq (q : ℂ → ℂ) (w : ℂ) :
+    exteriorDensity q w = (2 * I) * Dbar q w := by
+  rw [exteriorDensity,p130_l31,p130_l31,map_one,conj_I]
+  ring
+
+end Pompeiu
+open Pompeiu
+
+variable {U : Set ℂ} {Γ : Cycle} {z : ℂ} {r : ℝ} {f : ℂ → ℂ}
+
 -- Use the quotient only on the excised region, where its denominator
 -- stays uniformly away from zero, even on the closure.
-lemma quotientGreen (opened : IsOpen U) (bounded : Bornology.IsBounded U)
+theorem p131_l11 (opened : IsOpen U) (bounded : Bornology.IsBounded U)
     (boundary : PositiveBoundary U Γ) (fit : closedBall z r ⊆ U) (hr : 0 < r)
     (continuous : ContinuousOn f (closure U)) (regular : ContDiffOn ℝ 1 f U)
-    {B : ℝ} (bound : ∀ w ∈ U, ‖Dbar f w‖ ≤ B) :
-    (Contour.ofCycle Γ).J (fun w => f w / (w-z)) - (∮ w in C(z,r), f w / (w-z)) =
-      (2*I) * ∫ w in U \ closedBall z r, Dbar f w / (w-z) := by
+    {B : ℝ} (partials : ∀ w ∈ U, ‖fderiv ℝ f w 1‖ ≤ B ∧ ‖fderiv ℝ f w I‖ ≤ B) :
+    let q := fun w => f w / (w-z)
+    (Contour.ofCycle Γ).J q - (∮ w in C(z,r), q w) =
+        (∫ w in U \ closedBall z r, exteriorDensity q w) ∧
+      (∫ w in U \ closedBall z r, exteriorDensity q w) =
+        (2*I) * ∫ w in U \ closedBall z r, Dbar f w / (w-z) := by
+  dsimp only
+  have bound := Pompeiu.barBound partials
   let V := U \ closedBall z r
   let q := fun w => f w / (w-z)
   have sub : V ⊆ U := sdiff_subset
@@ -168,10 +198,15 @@ lemma quotientGreen (opened : IsOpen U) (bounded : Bornology.IsBounded U)
     exact (div_le_div_of_nonneg_left (norm_nonneg _) hr far).trans
       (div_le_div_of_nonneg_right (bound w (sub hw)) hr.le)
   have finite := (exercise_4_1_1 opened bounded (continuousBar opened regular) bound z).mono_set sub
-  have formula := excisedGreen opened bounded boundary fit hr cont smooth estimate
-    (finite.congr_fun density.symm openV.measurableSet)
-  rw [setIntegral_congr_fun openV.measurableSet density] at formula
-  exact formula
+  have exterior : (∫ w in V, exteriorDensity q w) = (2*I) * ∫ w in V, Dbar q w := by
+    simp only [exteriorDensity_eq,integral_const_mul]
+  refine ⟨?_,exterior.trans ?_⟩
+  · exact (excisedGreen opened bounded boundary fit hr cont smooth estimate
+      (finite.congr_fun density.symm openV.measurableSet)).trans exterior.symm
+  rw [setIntegral_congr_fun openV.measurableSet density]
+abbrev StokesOnExcisedDomain := @p131_l11
+
+namespace Pompeiu
 
 -- Parametrize the inner circle and cancel the pole against the velocity.
 -- Periodicity puts the integral on the interval used in the circle limit.
@@ -203,13 +238,7 @@ theorem theorem_4_1_1 {U : Set ℂ} (opened : IsOpen U) (bounded : Bornology.IsB
     {z : ℂ} (inside : z ∈ U) :
     f z = period⁻¹ * (Contour.ofCycle Γ).J (fun w => f w / (w-z)) +
       areaTerm U (Dbar f) z := by
-  have bound (w) (hw : w ∈ U) : ‖Dbar f w‖ ≤ B := by
-    obtain ⟨horizontal,vertical⟩ := partials w hw
-    rw [Dbar,p007_l61,norm_div,Complex.norm_ofNat]
-    apply (div_le_iff₀ (by norm_num : (0:ℝ) < 2)).mpr
-    apply (norm_add_le _ _).trans
-    rw [norm_mul,norm_I,one_mul]
-    linarith
+  have bound := Pompeiu.barBound partials
   have finite := exercise_4_1_1 opened bounded (Pompeiu.continuousBar opened regular) bound z
   -- The normalized inner integral tends to f z. Integrability of the
   -- simple pole gives the full area term as the deleted disc shrinks.
@@ -220,8 +249,9 @@ theorem theorem_4_1_1 {U : Set ℂ} (opened : IsOpen U) (bounded : Bornology.IsB
   refine tendsto_nhds_unique_of_eventuallyEq circleLimit
     (tendsto_const_nhds.add (areaLimit.const_mul (-(π:ℂ)⁻¹))) ?_
   filter_upwards [Ioo_mem_nhdsGT positive] with r hr
-  have compare := Pompeiu.quotientGreen opened bounded boundary
-    ((closedBall_subset_closedBall hr.2.le).trans fit) hr.1 continuous regular bound
+  obtain ⟨stokes,area⟩ := p131_l11 opened bounded boundary
+    ((closedBall_subset_closedBall hr.2.le).trans fit) hr.1 continuous regular partials
+  have compare := stokes.trans area
   rw [← Pompeiu.normalizedCircle f z hr.1]
   rw [← show period⁻¹ * (2*I) = (π:ℂ)⁻¹ by unfold period; field_simp]
   linear_combination -period⁻¹ * compare
