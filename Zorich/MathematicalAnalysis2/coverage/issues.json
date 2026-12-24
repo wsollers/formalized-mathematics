@@ -113,6 +113,7 @@
     {"id":"p058_l01","pdf":[58,58],"printed":["41","41"],"lines":[1,13],"reason":"Chapter title, section headings, motivation and reminder of the linear algebra background."},
     {"id":"p059_l01","pdf":[59,59],"printed":["42","42"],"lines":[1,2],"reason":"Running head."},
     {"id":"p059_l19","pdf":[59,59],"printed":["42","42"],"lines":[19,20],"reason":"Section heading and introduction."},
-    {"id":"p060_l01","pdf":[60,60],"printed":["43","43"],"lines":[1,2],"reason":"Running head."}
+    {"id":"p060_l01","pdf":[60,60],"printed":["43","43"],"lines":[1,2],"reason":"Running head."},
+    {"id":"p061_l01","pdf":[61,61],"printed":["44","44"],"lines":[1,2],"reason":"Running head."}
   ]
 }

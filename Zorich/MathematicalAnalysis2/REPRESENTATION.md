@@ -935,3 +935,17 @@ for absolute value over ℝ or modulus over ℂ. The induced metric
 uses the metric axioms proved in §9.1.1. The Banach criterion
 rewrites the Cauchy and convergence conditions from §9.5.1 in
 terms of this norm, allowing different choices on one space.
+
+Examples 5 and 6 have one proof for the finite power norm.
+For p > 1 apply the Minkowski inequality in Volume I,
+p261_l18, to the list of component norms after the triangle
+inequalities in the factors. For p = 1 simply sum them.
+The extra power q−p of each component in the q-th power
+sum is bounded by the same power of the p-norm. This proves
+(10.5) without dividing by a possibly zero norm.
+
+The maximum in (10.7) uses the product norm. In positive
+dimension (10.6) follows from Example 6 of §9.1 by taking
+the second vector to be zero. Completeness in Example 5
+uses both directions of (10.8) and completeness in the
+maximum metric from §9.5.

@@ -119,7 +119,7 @@ def p059_l10 (K : Type) [NormedField K] (a b : ℝ) : Submodule K (Icc a b → K
   carrier := {f | Continuous f}
   zero_mem' := continuous_const
   add_mem' := fun hf hg => Continuous.add hf hg
-  smul_mem' := fun c _ hf => continuous_const.smul hf
+  smul_mem' := fun _ _ hf => continuous_const.smul hf
 
 -- PDF 59:12–18. Operations in binary and finite products.
 theorem example_10_1_4 {V W : Type*} [AddCommGroup V] [AddCommGroup W]

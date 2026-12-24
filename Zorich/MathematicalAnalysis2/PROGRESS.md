@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9 and §10.1 through Definition 4
-(printed pp. 1–43, PDF 18:1–60:27). Example 5 begins on PDF 60:28.
+The source pass covers Chapter 9 and §10.1 through Example 6
+(printed pp. 1–44, PDF 18:1–61:14). Example 7 begins on PDF 61:15.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -30,8 +30,8 @@ Unreviewed material is outside the current counts.
 | §9.7.1 Problems and exercises | 57 | 11 | 0 | 4 | 15 |
 | Chapter 9 | 18–57 | 491 | 6 | 25 | 522 |
 | §10.1.1 Some examples of vector spaces in analysis | 58–59 | 14 | 1 | 1 | 16 |
-| §10.1.2 Norms in vector spaces through Definition 4 | 59–60 | 12 | 0 | 0 | 12 |
-| Cumulative | 18–60 | 517 | 7 | 26 | 550 |
+| §10.1.2 Norms in vector spaces through Example 6 | 59–61 | 24 | 0 | 0 | 24 |
+| Cumulative | 18–61 | 529 | 7 | 26 | 562 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
