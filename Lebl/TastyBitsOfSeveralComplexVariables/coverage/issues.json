@@ -17,7 +17,6 @@
     {"id":"exercise_2_1_17","pdf":[53,53],"lines":[40,42],"issue":"No gluing proof on a finite cover controlling overlaps by injectivity."},
     {"id":"exercise_2_1_18","pdf":[53,53],"lines":[43,48],"issue":"Normal families only control compact interior sets, not uniform convergence on the closed parameter disc; a boundary argument is missing."},
     {"id":"p072_l44","pdf":[72,72],"lines":[44,46],"issue":"No local biholomorphic invariant obstructing that elimination is constructed."},
-    {"id":"lemma_2_3_9","pdf":[73,73],"lines":[3,16],"issue":"Missing the jet substitutions, implicit graph step and Hermitian signature normalization."},
     {"id":"p075_l16","pdf":[75,75],"lines":[16,23],"issue":"No explicit local obstruction to convexifying all nearby points."},
     {"id":"p075_l24","pdf":[75,75],"lines":[24,33],"issue":"The local extension direction and the converse global holomorphic separation are unresolved."},
     {"id":"exercise_2_3_24","pdf":[78,78],"lines":[14,16],"issue":"The bounded planar unit disc has zero complex tangent spaces (exercise_2_3_24_counterexample). The empty set is bounded with vacuously Levi-flat frontier in every dimension. The corrected nonempty higher-dimensional result follows from the indicated farthest-point argument in exercise_2_3_24_higher."},

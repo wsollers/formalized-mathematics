@@ -210,6 +210,14 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   and its conjugate respectively, with no implicit conjugation in
   Lean's dot product. The reality condition says the imaginary
   part is zero at every vector.
+- In Lemma 2.3.9 (p. 73), `G` sends the original point to zero and
+  `P` parametrizes the original neighborhood. Both compositions
+  agree with the identity locally. The complex dimension is n + 1.
+  The matrix of the Levi form uses the horizontal columns of `F`,
+  before the nonlinear changes. In `signedSquares` the positive
+  and negative index sets have sizes α and β. Permuting these
+  sets into consecutive blocks recovers Lebl’s displayed order.
+  Eigenvalues of zero contribute no term to the two sums.
 - Narasimhan’s lemma (p. 75) uses coordinates from the new patch
   to the original one. Convexity concerns the pulled-back defining
   equation on this patch. The artificial edges of the patch carry

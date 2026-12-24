@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 260 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 213 source records
+[issue register](coverage/issues.json) tracks the 212 source records
 that remain open.
 
 ## Source inventory
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 331 | 18 | 27 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 332 | 18 | 26 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1717** | **103** | **213** |
+| **Total** | **371 of 371 exercise headings** | **1718** | **103** | **212** |
 
 ## Chapter00
 
@@ -257,6 +257,17 @@ the absolute eigenvalue and keep the kernel fixed. Indexing by the
 original eigenvalues retains multiplicities, and reversing the normal
 negates the diagonal. This calculation is independent of the specific
 Hessian change of basis on p. 67.
+
+[Lemma 2.3.9](Chapter02/Cayley.lean) on pp. 73–75
+(`lemma_2_3_9`) combines these three steps. After a unitary
+change, a positive rescaling of the last coordinate normalizes
+the first derivative and keeps the horizontal frame orthonormal.
+The shear uses i times the pure Hessian, which equals twice i
+times the holomorphic quadratic in (2.3). The remaining matrix
+represents the original Levi form on that frame. Its positive
+and negative eigenvalues index the two sums of squares, with all
+coordinates retained. The chart has a local holomorphic inverse
+and preserves the side of the boundary.
 
 The supplied proof of [Narasimhan’s lemma](Chapter02/Transport.lean)
 on p. 75 (`lemma_2_3_10`) uses the quadratic change from the hint to
@@ -665,8 +676,8 @@ In the [supplied proof for a positive multiplier](Chapter02/Collars.lean)
 to the barrier. Its Hessian is locally bounded, so increasing the quadratic
 coefficient absorbs this error uniformly in all complex directions.
 
-**Open:** The local biholomorphic normal form and the rotated-box proof
-steps remain incomplete. The implication from a Hartogs exhaustion to
+**Open:** The rotated-box proof steps remain incomplete.
+The implication from a Hartogs exhaustion to
 holomorphic convexity remains open. The ledger also retains problematic
 assertions, including missing
 nontriviality and dimension hypotheses in Exercises 2.1.5, 2.3.24, 2.5.3

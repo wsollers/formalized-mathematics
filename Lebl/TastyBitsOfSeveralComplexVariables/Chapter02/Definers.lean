@@ -379,11 +379,11 @@ private def complexPart {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
     abel
   cont := by fun_prop
 
-private def pureForm (r : E → ℝ) (p : E) : E →L[ℂ] E →L[ℂ] ℂ :=
+def pureForm (r : E → ℝ) (p : E) : E →L[ℂ] E →L[ℂ] ℂ :=
   (4 : ℂ)⁻¹ • complexPart
     ((StrongDual.extendRCLikeL (𝕜 := ℂ) (F := E)).toContinuousLinearMap.comp (p058_l58 r p))
 
-private lemma pureForm_apply (r : E → ℝ) (p v w : E) :
+lemma pureForm_apply (r : E → ℝ) (p v w : E) :
     pureForm r p v w = pureHessian r p v w := by
   let H := p058_l58 r p
   change (4 : ℂ)⁻¹ * (((H v w : ℂ) - I * (H v (I • w) : ℂ)) -
@@ -499,7 +499,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {p : E} {r : E → ℝ}
 
 -- Reconstruct the real second derivative from the two blocks.
-private lemma splitHessian (u : E → ℝ) (p v : E) :
+lemma splitHessian (u : E → ℝ) (p v : E) :
     p058_l58 u p v v = 2 * ((pureHessian u p v v).re + (p066_l90 u p v v).re) := by
   rw [p068_l03]
   simp [pureHessian,p067_l08,p063_l03]
