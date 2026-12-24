@@ -125,7 +125,9 @@ one now uses the limit of the decreasing powers and its shift.
 The unequal iterated limits at `p057_l27` are proved directly from
 Example 3.2.5. Example 3.2.6 (`example_3_2_6`) now proves the
 rectangular pulse calculation with local step-function comparison
-and Darboux bounds. The moving bump at `p058_l04` uses the same
+and Darboux bounds. The continuous variant (`p057_l60`) uses a
+local proof of the integral formula for continuous derivatives on
+[0,1] by approximation with secant slopes. The moving bump at `p058_l04` uses the same
 rectangle calculation on each sufficiently large symmetric interval.
 Exercise 3.2.2(c) on the open interval
 (`exercise_3_2_2_c`) now uses finite geometric sums and the

@@ -511,9 +511,15 @@ height 2n. The cells on either side contribute zero. Every fixed x > 0
 eventually lies to the right of the support, and zero always lies to
 its left for n ≥ 1. The zero limit therefore has integral zero.
 
-The suggested continuous variant is supplied here by differentiating
-x^(n+1)(2−x^(n+1)) on [0,1]. It still uses the first volume’s
-Riemann integral.
+The supplied continuous variant on PDF 57 lines 60–62 differentiates
+F(x) = x^(n+1)(2−x^(n+1)) on [0,1]. Its derivative is continuous.
+To prove `RiemannArea.ofDerivative`, bisect the interval until the
+oscillation of the derivative on each piece is less than ε. By the
+mean value theorem the secant slope equals a derivative value there.
+The step function of slopes has area F(1) − F(0) by cancellation.
+Lowering and raising its values by ε gives Darboux bounds with
+areas F(1) − F(0) ± ε. For this F the difference is one. The derivative
+vanishes at one, and both xⁿ and nxⁿ tend to zero when 0 ≤ x < 1.
 
 For the moving bump on PDF 58, `SymmetricIntegral` uses the local
 Darboux integral on [−N,N] with real radii N tending to infinity.
