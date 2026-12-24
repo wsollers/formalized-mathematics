@@ -1347,3 +1347,22 @@ by splitting the base of each test box. Intersecting the cylinder
 with an open horizontal slab gives a measurable prism. Its volume
 is the product proved on PDF 168. Summing over the level sets
 then identifies the subgraph volume with the simple integral.
+
+## Section 8.2. Supremum of simple minorants
+
+Definition 8.2.2 uses the set of actual integral values of the
+minorants. The formula is total, so results requiring only an
+ordering of minorants hold without a measurability premise. For
+measurable nonnegative functions this is Tao's definition. The
+comparison in Remark 8.2.3 uses the least upper bound from
+Analysis I for bounded functions on an interval.
+
+For Exercise 8.2.1 the vanishing test first bounds each positive
+superlevel by integrating a scaled characteristic function. The
+reciprocal integer thresholds cover the support. The restriction
+identity is proved on simple functions before passing to their
+minorants. A set indicator applied to a function means that it
+is extended by zero, including where the ambient value is infinite.
+Changes on a null set leave the measure of every level unchanged.
+The proof of Exercise 8.2.2 takes the two suprema directly and
+uses only addition of simple minorants.

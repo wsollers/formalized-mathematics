@@ -307,3 +307,9 @@ import Tao.Analysis2.Chapter08.SimpleExamples
 import Tao.Analysis2.Chapter08.GraphVolume
 import Tao.Analysis2.Chapter08.SimpleVanishing
 import Tao.Analysis2.Chapter08.SimpleLinearity
+import Tao.Analysis2.Chapter08.NonnegativeIntegral
+import Tao.Analysis2.Chapter08.MinorantArithmetic
+import Tao.Analysis2.Chapter08.RestrictedIntegral
+import Tao.Analysis2.Chapter08.NullChanges
+import Tao.Analysis2.Chapter08.ThresholdBounds
+import Tao.Analysis2.Chapter08.NonnegativeProperties
