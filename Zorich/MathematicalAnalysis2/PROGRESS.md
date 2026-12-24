@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1 and §10.2.1 through Example 3
-(printed pp. 1–50, PDF 18:1–67:6). The next passage begins at PDF 67:7.
+The source pass covers Chapter 9, §10.1 and §10.2.1 through Example 4
+(printed pp. 1–50, PDF 18:1–67:10). The next passage begins at PDF 67:11.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -33,8 +33,8 @@ Unreviewed material is outside the current counts.
 | §10.1.2 Norms in vector spaces | 59–61 | 41 | 0 | 0 | 41 |
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
-| §10.2.1 Definitions and examples through Example 3 | 66–67 | 9 | 0 | 0 | 9 |
-| Cumulative | 18–67 | 603 | 13 | 27 | 643 |
+| §10.2.1 Definitions and examples through Example 4 | 66–67 | 10 | 0 | 0 | 10 |
+| Cumulative | 18–67 | 604 | 13 | 27 | 644 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -358,6 +358,11 @@ operations at the fixed point.
 functional. [IntegralFunctional](Chapter10/IntegralFunctional.lean)
 supplies a proof of its linearity by checking integrability,
 additivity and homogeneity on the closed interval.
+
+The supplied proof of §10.2.1 Example 4 (`example_10_2_4`)
+in [IntegralOperator](Chapter10/IntegralOperator.lean) bounds
+the difference of two integrals to establish continuity. It
+then checks the two linearity laws at each upper endpoint.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

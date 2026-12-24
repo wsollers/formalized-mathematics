@@ -85,3 +85,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.FunctionalsAndOperators
 import Zorich.MathematicalAnalysis2.Chapter10.SequenceOperator
 import Zorich.MathematicalAnalysis2.Chapter10.EvaluationFunctional
 import Zorich.MathematicalAnalysis2.Chapter10.IntegralFunctional
+import Zorich.MathematicalAnalysis2.Chapter10.IntegralOperator

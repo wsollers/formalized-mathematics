@@ -1189,3 +1189,10 @@ a ≤ x ≤ b inherits this continuity, hence integrability. Additivity
 and homogeneity of integration give the two laws of Definition 1.
 Taking x = b yields the functional on the full interval, including
 the case a = b.
+
+At PDF 67:7–10 the upper endpoint x varies over [a,b], so
+the image of f must itself be a continuous function. For x and
+y in the segment the difference of its values is the integral
+of f from y to x. Its magnitude is at most ‖f‖∞ |x − y|, which
+gives continuity even at the endpoints. The two linearity laws
+from Example 3 hold for each x and hence for the entire curve.
