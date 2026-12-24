@@ -514,8 +514,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   Its intrinsic dimension is k, not n−k. The adapted face has coordinate
   zero fixed to a complex constant; `Fin.succEmb` inserts the remaining
   indices without changing their order. `embedTail` iterates this
-  construction. Results marked `coordinate` do not assume that a general
-  biholomorphism acts on the quotient. The proof of Theorem 4.5.6 needs
+  construction. For Theorem 4.5.3, `adaptedFrame` extends the given flat's
+  axes to an ambient complex frame. The full `Adapted.transform` uses
+  the constant linear minors in the unbarred slots and the conjugate
+  Jacobian in each barred column. `affineTrace` performs this change
+  before discarding both normal differentials. The coordinate results
+  refer to the fixed face directly. The proof of Theorem 4.5.6 needs
   only coordinate faces: lift a Bézout identity on one slice, then
   divide its vanishing discrepancy by the remaining linear coordinate.
 

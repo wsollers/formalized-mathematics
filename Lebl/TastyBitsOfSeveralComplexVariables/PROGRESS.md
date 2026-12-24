@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 293 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 154 source records
+[issue register](coverage/issues.json) tracks the 153 source records
 that remain open.
 
 ## Source inventory
@@ -20,7 +20,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 342 | 18 | 17 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 154 | 5 | 22 |
-| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 179 | 3 | 41 |
+| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 180 | 3 | 40 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 260 | 15 | 18 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1780** | **103** | **154** |
+| **Total** | **371 of 371 exercise headings** | **1781** | **103** | **153** |
 
 ## Chapter00
 
@@ -917,6 +917,12 @@ On a convex refinement, [the same data](Chapter04/Logarithms.lean)
 vanished for any continuous choice, the logarithms would be holomorphic
 and form an additive cocycle. Lemma 4.6.4 would give smooth potentials.
 Their exponentials descend to the impossible continuous splitting.
+
+[Theorem 4.5.3](Chapter04/Hyperplanes.lean) on p. 147 changes
+both blocks of indices. The constant minors of the linear part act
+on the unbarred block and the conjugate Jacobian acts on the barred
+block. Their inverse identities carry a coordinate extension back
+to the ambient domain and give exactly the prescribed trace.
 
 [Corollary 4.5.4](Chapter04/Hyperplanes.lean) on p. 149 extends
 the specified coordinate identification of the hyperplane to a

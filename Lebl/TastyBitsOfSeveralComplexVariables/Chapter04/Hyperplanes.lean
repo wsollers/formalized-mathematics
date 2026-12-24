@@ -292,4 +292,115 @@ theorem corollary_4_5_5 (o : IsOpen U) (A : AffineChart n (n+1))
   exact corollary_4_5_4 o A (h _ lower (by omega)) (h _ (by omega) (by omega))
 abbrev AffineIntermediateVanishingDescends := @corollary_4_5_5
 
+namespace Adapted
+open Pullback
+variable {m : ℕ} {D : Set (Space m)}
+
+-- The unbarred indices transform by the minors of the constant linear
+-- part. The barred columns already carry the conjugate Jacobian.
+def matrix (L : Space m ≃L[ℂ] Space m) (i j : Fin m) :=
+  L (Pi.single j 1) i
+
+private lemma inverseMatrix (L : Space m ≃L[ℂ] Space m) (i : Fin m) :
+    ∑ j, matrix L.symm i j • matrix L j = Pi.single i 1 := by
+  funext k
+  have expansion : ∑ j, matrix L j k • (Pi.single j 1 : Space m) = L (Pi.single k 1) := by
+    funext j
+    simp [Finset.sum_apply,Pi.single_apply,matrix]
+  have e := congrArg (fun v => L.symm v i) expansion
+  simp only [map_sum,map_smul,Finset.sum_apply,Pi.smul_apply,smul_eq_mul,
+    ContinuousLinearEquiv.symm_apply_apply] at e
+  simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul]
+  simpa [matrix,mul_comm,Pi.single_apply,eq_comm] using e
+
+private lemma minors (L : Space m ≃L[ℂ] Space m) (T R : Slot m p) :
+    ∑ S : Slot m p, blade (matrix L.symm) R.val S.val * blade (matrix L) S.val T.val =
+      if T = R then 1 else 0 := by
+  have e := congrFun (Pullback.cancel _ _ (inverseMatrix L)
+    (Pi.single R.val 1 : Coeff m)) T.val
+  rw [action_single,action_apply,Finset.sum_apply] at e
+  let g (S : Block m) := blade (matrix L.symm) R.val S * blade (matrix L) S T.val
+  have zero : ∑ S : {S : Block m // ¬ S.card = p}, g S.val = 0 := by
+    apply Finset.sum_eq_zero
+    intro S _
+    have ne : S.val.card ≠ R.val.card := by rw [R.property]; exact S.property
+    unfold g
+    rw [blade_degree _ _ _ ne,zero_mul]
+  have split := Fintype.sum_subtype_add_sum_subtype (fun S : Block m => S.card = p) g
+  rw [zero,add_zero] at split
+  refine split.trans ?_
+  simp only [Pi.smul_apply,smul_eq_mul,Pi.single_apply] at e
+  simpa only [g,Subtype.val_inj] using e
+
+def transform (F : Space m → Space m) (L : Space m ≃L[ℂ] Space m)
+    (a : Slot m p → Column m) (T : Slot m p) : Column m :=
+  ∑ S : Slot m p, blade (matrix L) S.val T.val • pull F (a S)
+
+lemma transform_closed {E : Set (Space m)} {F : Space m → Space m}
+    (o : IsOpen D) (v : IsOpen E) (d : DifferentiableOn ℂ F D) (maps : MapsTo F D E)
+    (L : Space m ≃L[ℂ] Space m) {a : Slot m p → Column m}
+    (c : ∀ S, Cycle E q (a S)) (T : Slot m p) :
+    Cycle D q (transform F L a T) := by
+  apply (exercise_4_4_4_closed o q).sum_mem
+  exact fun S _ => (exercise_4_4_4_closed o q).smul_mem _ (pull_cycle o v d maps (c S))
+
+lemma transform_inverse (o : IsOpen D) (b : Space m) (L : Space m ≃L[ℂ] Space m)
+    (a : Slot m p → Column m) (T : Slot m p) (K : Block m)
+    {x : Space m} (hx : x ∈ forward b L ⁻¹' D) :
+    transform (forward b L) L (transform (backward b L) L.symm a) T K x = a T K x := by
+  have inv (R : Slot m p) : pull (forward b L) (pull (backward b L) (a R)) K x = a R K x := by
+    change action (rows (forward b L) x) (action (rows (backward b L) (forward b L x))
+      (fun S => a R S (backward b L (forward b L x)))) K = _
+    rw [Pullback.cancel _ _ (leftRows (opened o b L) o (forward_diff b L).differentiableOn
+      (backward_diff b L).differentiableOn (mapsTo_preimage _ _) (fun _ _ => left b L _) hx),
+      left b L x]
+  simp only [transform,map_sum,map_smul,Finset.sum_apply,Pi.smul_apply,smul_eq_mul,
+    inv,Finset.mul_sum]
+  rw [Finset.sum_comm]
+  calc
+    _ = ∑ R : Slot m p, (if T = R then 1 else 0 : ℂ) * a R K x := by
+      apply Finset.sum_congr rfl
+      intro R _
+      rw [← minors L T R,Finset.sum_mul]
+      exact Finset.sum_congr rfl fun _ _ => by ring
+    _ = _ := by simp
+
+end Adapted
+
+-- Apply Lebl's tangential restriction in the specified adapted frame.
+-- Both index blocks are transformed before the normal index is dropped.
+def affineTrace (b : Space (n+1)) (L : Space (n+1) ≃L[ℂ] Space (n+1))
+    (a : Slot (n+1) p → Column (n+1)) (T : Slot n p) : Column n :=
+  p147_l34 0 (Adapted.transform (Adapted.forward b L) L a (liftSlot T))
+
+lemma adaptedExtension (o : IsOpen U) (A : AffineChart n (n+1))
+    (L : Space (n+1) ≃L[ℂ] Space (n+1)) (axes : ∀ z, L (insertZero n z) = A.axes z)
+    (van : Subsingleton (Dolbeault o p (q+1))) (a : Slot n p → Column n)
+    (h : ∀ T, Cycle (place A ⁻¹' U) q (a T)) :
+    ∃ b : Slot (n+1) p → Column (n+1), (∀ T, Cycle U q (b T)) ∧
+      ∀ T S, EqOn (affineTrace A.origin L b T S) (a T S) (place A ⁻¹' U) := by
+  have flat : face 0 ⁻¹' (Adapted.forward A.origin L ⁻¹' U) = place A ⁻¹' U := by
+    ext z
+    change A.origin + L (insertZero n z) ∈ U ↔ A.origin + A.axes z ∈ U
+    rw [axes]
+  obtain ⟨u,closed,trace⟩ := theorem_4_5_3_coordinate (Adapted.opened o A.origin L) 0
+    (Adapted.transfer o A.origin L van) a (by rw [flat]; exact h)
+  refine ⟨Adapted.transform (Adapted.backward A.origin L) L.symm u,
+    Adapted.transform_closed o (Adapted.opened o A.origin L)
+      (Adapted.backward_diff A.origin L).differentiableOn (Adapted.back_mem A.origin L)
+      _ closed,fun T S z hz => ?_⟩
+  have member : z ∈ face 0 ⁻¹' (Adapted.forward A.origin L ⁻¹' U) := by rwa [flat]
+  exact (Adapted.transform_inverse o A.origin L u (liftSlot T) (liftSet S)
+    (x := face 0 z) member).trans (trace T S member)
+
+theorem theorem_4_5_3 (o : IsOpen U) (A : AffineChart n (n+1))
+    (van : Subsingleton (Dolbeault o p (q+1))) (a : Slot n p → Column n)
+    (h : ∀ T, Cycle (place A ⁻¹' U) q (a T)) :
+    ∃ L : Space (n+1) ≃L[ℂ] Space (n+1), (∀ z, L (insertZero n z) = A.axes z) ∧
+      ∃ b : Slot (n+1) p → Column (n+1), (∀ T, Cycle U q (b T)) ∧
+        ∀ T S, EqOn (affineTrace A.origin L b T S) (a T S) (place A ⁻¹' U) := by
+  obtain ⟨L,axes⟩ := adaptedFrame A (insertZero n) (insertZero_injective n)
+  exact ⟨L,axes,adaptedExtension o A L axes van a h⟩
+abbrev ClosedExtensionFromAffineHyperplane := @theorem_4_5_3
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter04
