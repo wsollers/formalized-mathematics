@@ -1196,3 +1196,8 @@ y in the segment the difference of its values is the integral
 of f from y to x. Its magnitude is at most ‖f‖∞ |x − y|, which
 gives continuity even at the endpoints. The two linearity laws
 from Example 3 hold for each x and hence for the entire curve.
+
+The statement at PDF 67:11 concerns all four preceding examples.
+It combines their separate linearity checks with independent
+quantifiers, so the choice of a point for evaluation imposes no
+condition on the sequence operator or either integral.
