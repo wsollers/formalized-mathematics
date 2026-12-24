@@ -1,4 +1,5 @@
 import Zorich.MathematicalAnalysis2.Chapter10.Norms
+import Zorich.MathematicalAnalysis2.Chapter10.ScalarCurves
 import Zorich.MathematicalAnalysis2.Chapter09.UniformCompleteness
 import Mathlib.Analysis.RCLike.Basic
 
@@ -9,8 +10,6 @@ open Zorich.MathematicalAnalysis2.Chapter09
 open Zorich.MathematicalAnalysis1.Chapter06
 
 variable {a b p : ℝ} {K : Type} [RCLike K]
-
-abbrev ScalarCurve (K : Type) [RCLike K] (a b : ℝ) := C(↥(Icc a b), K)
 
 -- PDF 61:32–37. The supremum of the absolute values is attained.
 def formula_10_11 (f : ScalarCurve K a b) := ‖f‖

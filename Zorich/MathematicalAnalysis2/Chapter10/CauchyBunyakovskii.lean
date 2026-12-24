@@ -1,4 +1,7 @@
 import Zorich.MathematicalAnalysis2.Chapter10.HermitianForms
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 namespace Zorich.MathematicalAnalysis2.Chapter10
 noncomputable section

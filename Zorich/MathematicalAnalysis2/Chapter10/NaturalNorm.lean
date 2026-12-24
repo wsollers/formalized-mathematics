@@ -1,4 +1,5 @@
 import Zorich.MathematicalAnalysis2.Chapter10.CauchyBunyakovskii
+import Zorich.MathematicalAnalysis2.Chapter10.Norms
 
 namespace Zorich.MathematicalAnalysis2.Chapter10
 noncomputable section

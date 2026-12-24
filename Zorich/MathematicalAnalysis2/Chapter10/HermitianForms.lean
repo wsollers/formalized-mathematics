@@ -1,4 +1,3 @@
-import Zorich.MathematicalAnalysis2.Chapter10.Norms
 import Mathlib.Analysis.RCLike.Basic
 
 namespace Zorich.MathematicalAnalysis2.Chapter10

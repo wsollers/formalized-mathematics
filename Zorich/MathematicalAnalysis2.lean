@@ -60,9 +60,11 @@ import Zorich.MathematicalAnalysis2.Chapter10.NormAxioms
 import Zorich.MathematicalAnalysis2.Chapter10.Norms
 import Zorich.MathematicalAnalysis2.Chapter10.FinitePowerNorms
 import Zorich.MathematicalAnalysis2.Chapter10.SequenceNorms
+import Zorich.MathematicalAnalysis2.Chapter10.ScalarCurves
 import Zorich.MathematicalAnalysis2.Chapter10.FunctionNorms
 import Zorich.MathematicalAnalysis2.Chapter10.IntegralNormIncompleteness
 import Zorich.MathematicalAnalysis2.Chapter10.HermitianForms
+import Zorich.MathematicalAnalysis2.Chapter10.ContinuousProducts
 import Zorich.MathematicalAnalysis2.Chapter10.InnerProductExamples
 import Zorich.MathematicalAnalysis2.Chapter10.CauchyBunyakovskii
 import Zorich.MathematicalAnalysis2.Chapter10.NaturalNorm

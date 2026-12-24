@@ -998,8 +998,9 @@ For ℓ² compare each product magnitude to half the sum of the
 two squares before adding the series. For C[a,b] the integrated
 function is the pointwise product on the nondegenerate closed
 segment, extended by zero elsewhere. Its continuity on that
-segment justifies addition under the integral sign. The prior
-norm axioms at p = 2 establish nondegeneracy of both forms.
+segment justifies addition under the integral sign. The norm
+axioms at p = 2 establish nondegeneracy for ℓ². For C[a,b]
+the integral argument in Problem 5(a) gives the result directly.
 
 For (10.16)–(10.17), substitute −b/c in the expansion on
 PDF 63:30 and multiply by the positive c. Exchange the arguments
@@ -1080,3 +1081,14 @@ classes, the same zero criterion gives definiteness, and scalar
 homogeneity follows by pulling the scalar out of the integral.
 The proof uses the integral Minkowski inequality on the original
 representatives for the triangle inequality.
+
+Problem 5(a), PDF 65:29–30, uses Example 10 for the real and
+complex coordinate sums. Example 12 now checks (10.15) directly
+from the properties of integration. The diagonal is the integral
+of the squared magnitude. If the integral is zero, the integrand
+vanishes almost everywhere. By continuity on the nondegenerate
+closed segment it vanishes at every point, including both endpoints.
+
+The common space C[a,b] is defined in ScalarCurves. The Hermitian
+axioms and coordinate checks in HermitianForms and the integral
+proof in ContinuousProducts require no completeness assertion.
