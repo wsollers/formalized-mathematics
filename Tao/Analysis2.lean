@@ -139,3 +139,9 @@ import Tao.Analysis2.Chapter05.SquareWaveError
 import Tao.Analysis2.Chapter05.SquareWaveApproximation
 import Tao.Analysis2.Chapter05.MeanSquareIncomplete
 import Tao.Analysis2.Chapter05.MeanSquareExamples
+import Tao.Analysis2.Chapter05.Characters
+import Tao.Analysis2.Chapter05.TrigPolynomialAlgebra
+import Tao.Analysis2.Chapter05.TrigPolynomialExamples
+import Tao.Analysis2.Chapter05.CharacterOrthogonality
+import Tao.Analysis2.Chapter05.FiniteFourierCoefficients
+import Tao.Analysis2.Chapter05.FiniteFourierInversion

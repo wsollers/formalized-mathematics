@@ -872,3 +872,20 @@ The fixed peaks have increasing height and shrinking support. They
 tend to zero in mean square but fail to converge to zero at the
 midpoint. A second family moves toward zero while maintaining norm
 one. Each point eventually misses its support.
+
+## §5.3 Trigonometric polynomials
+
+Use an integer index and a natural cutoff for the finite symmetric
+band. Extend coefficients by zero for addition. For multiplication
+expand the two sums and add character frequencies in each product.
+Conjugation subtracts frequencies in the inner product. The integral
+of each nonconstant character vanishes by the exponential primitive.
+Expanding against a single character recovers the coefficients and
+expanding against the polynomial itself gives the energy identity.
+
+Definition 5.3.7 prints a real input space. Its integral formula is
+proved for real functions embedded in the complex plane as well as
+for the complex input used throughout the surrounding discussion.
+The doubly infinite sums use symmetric truncations as on PDF 120.
+For a polynomial, all larger truncations agree exactly with the
+original function and its squared norm, respectively.

@@ -1,0 +1,110 @@
+import Tao.Analysis2.Chapter05.FiniteFourierCoefficients
+
+/-! Definition 5.3.7 and Remark 5.3.8 (PDF 114–115).
+Embed the real functions in the displayed definition into the complex
+space used in the surrounding formulas. The symmetric partial sums
+of a polynomial stabilize exactly, simultaneously at every point. -/
+
+namespace Tao.Analysis2.Chapter05
+
+noncomputable section
+
+open Chapter01 Chapter03 Filter Topology
+
+variable {f : ℝ → ℂ}
+
+def definition_5_3_7 (f : ℝ → ℂ) (n : ℤ) := PeriodicInner f (character n)
+
+abbrev FourierTransform := definition_5_3_7
+
+theorem p114_l45 (f : ℝ → ℂ) (n : ℤ) :
+    FourierTransform f n = complexIntegral 0 1 (fun t => f t * character (-n) t) := by
+  simp only [characterNeg]
+  rfl
+
+abbrev FourierCoefficientIntegral := p114_l45
+
+theorem p114_l42 (f : ℝ → ℝ) (n : ℤ) :
+    FourierTransform (fun t => (f t:ℂ)) n =
+      complexIntegral 0 1 (fun t => (f t:ℂ) * character (-n) t) :=
+  p114_l45 _ _
+
+abbrev RealInputFourierCoefficient := p114_l42
+
+def fourierSum (N : ℕ) (f : ℝ → ℂ) := trigSum N (FourierTransform f)
+
+def coefficientEnergy (N : ℕ) (f : ℝ → ℂ) :=
+  ∑ n ∈ frequencyBand N, ‖FourierTransform f n‖ ^ 2
+
+theorem p115_l03 {N M : ℕ} {c : ℤ → ℂ} (h : N ≤ M) (he : f = trigSum N c) :
+    fourierSum M f = f := by
+  have ht : FourierTransform f = truncated N c := by
+    subst f
+    exact funext (corollary_5_3_6_coeff N c)
+  rw [fourierSum,ht,padTrigSum h c,← he]
+
+abbrev FiniteFourierInversion := @p115_l03
+
+theorem p115_l27 {N M : ℕ} {c : ℤ → ℂ} (h : N ≤ M) (he : f = trigSum N c) :
+    coefficientEnergy M f = PeriodicNorm f ^ 2 := by
+  have hs := corollary_5_3_6_norm M (FourierTransform f)
+  change PeriodicNorm (fourierSum M f) ^ 2 = coefficientEnergy M f at hs
+  rw [p115_l03 h he] at hs
+  exact hs.symm
+
+abbrev FiniteFourierEnergy := @p115_l27
+
+theorem remark_5_3_8_support (hf : TrigPolynomial f) :
+    ∃ N, ∀ n ∉ frequencyBand N, FourierTransform f n = 0 := by
+  obtain ⟨_,N,c,rfl⟩ := hf
+  exact ⟨N,fun n hn => ((corollary_5_3_6 N c rfl).2.1 n hn).symm⟩
+
+abbrev FiniteFourierSupport := @remark_5_3_8_support
+
+theorem remark_5_3_8 (hf : TrigPolynomial f) :
+    ∃ N, ∀ M ≥ N, fourierSum M f = f ∧ coefficientEnergy M f = PeriodicNorm f ^ 2 := by
+  obtain ⟨_,N,c,he⟩ := hf
+  exact ⟨N,fun _ h => ⟨p115_l03 h he,p115_l27 h he⟩⟩
+
+abbrev ExactFourierStabilization := @remark_5_3_8
+
+theorem p115_l15 (hf : TrigPolynomial f) :
+    UniformLimitIn dist (fun N => fourierSum N f) f ∧
+    PointwiseIn dist (fun N => fourierSum N f) f := by
+  obtain ⟨N,hN⟩ := remark_5_3_8 hf
+  suffices h : UniformLimitIn dist (fun M => fourierSum M f) f from
+    ⟨h,exercise_3_2_2_a (distLaws ℂ) h⟩
+  intro ε hε
+  refine ⟨N+1,by omega,fun m hm x => ?_⟩
+  change dist (fourierSum m f x) (f x) < ε
+  rwa [(hN m (by omega)).1,dist_self]
+
+abbrev PolynomialFourierConvergence := @p115_l15
+
+theorem p115_l22 (hf : TrigPolynomial f) (x : ℝ) :
+    Tendsto (fun N => ∑ n ∈ frequencyBand N, FourierTransform f n * character n x)
+      atTop (𝓝 (f x)) := by
+  simp_rw [← trigSumAt]
+  exact convergenceBridge.mp ((p115_l15 hf).2 x)
+
+abbrev PolynomialPointwiseFourierSeries := @p115_l22
+
+theorem p115_l28 (hf : TrigPolynomial f) :
+    Tendsto (fun M => coefficientEnergy M f) atTop (𝓝 (PeriodicNorm f ^ 2)) := by
+  obtain ⟨N,hN⟩ := remark_5_3_8 hf
+  exact tendsto_const_nhds.congr' (eventually_atTop.mpr ⟨N,fun m hm => (hN m hm).2.symm⟩)
+
+abbrev PolynomialPlancherelFormula := @p115_l28
+
+def partialFourierMap (f : ℝ → ℂ) (N : ℕ) : PeriodicMap :=
+  asPeriodic (periodicTrigSum N (FourierTransform f))
+
+theorem p115_l40 (hf : TrigPolynomial f) :
+    ConvergesIn MeanSquareDistance 1 (partialFourierMap f) (asPeriodic hf.1) :=
+  exercise_5_2_6_a _ _ (p115_l15 hf).1
+
+abbrev PolynomialMeanSquareInversion := @p115_l40
+
+end
+
+end Tao.Analysis2.Chapter05
