@@ -614,6 +614,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   identify this space with ℂ for the area integral and Runge's theorem.
   The exhaustion stages need only be open and bounded. Their closures
   lie in the next stage, even when the stages are disconnected.
+- In the counterexample to Exercise 4.4.21 the coordinates z, w, t
+  have indices 0, 1, 2. The radius vector has three entries equal to
+  one. The first group is nonzero on the intersection with this box
+  and vanishes on the full domain. The two conclusions concern the
+  same barred degree and use the same column complex. The regular
+  Laurent part is the inner Cauchy integral from Exercise 1.2.4.
 - An `AffineChart k n` has a split injection and a chosen left inverse.
   Its intrinsic dimension is k, not n−k. The adapted face has coordinate
   zero fixed to a complex constant; `Fin.succEmb` inserts the remaining

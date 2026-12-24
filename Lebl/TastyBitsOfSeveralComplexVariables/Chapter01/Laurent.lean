@@ -389,6 +389,76 @@ lemma expand (hB : shape B) (hf : definition_1_1_2 (region B S) f) :
       HasSum.add (hg' K hs hk) hs'
     simpa only [add_mul] using ht'.congr_right (he.mono hK)
 
+-- The regular Laurent part in an unrestricted coordinate is also
+-- useful for comparing the local primitives in Exercise 4.4.21.
+def regularPart (i : Fin n) (f : Space n → ℂ) := project false i univ f
+
+lemma regularPart_hol (i : Fin n) (o : IsOpen U) (v : IsOpen T)
+    (hol : DifferentiableOn ℂ f U)
+    (fibres : ∀ x ∈ T, ∀ t : ℂ, t ≠ 0 → update x i t ∈ U) :
+    DifferentiableOn ℂ (regularPart i f) T := by
+  apply joint v
+  exact project_diff o (of_joint o hol) v (fun x hx =>
+    ⟨fun t _ ht => fibres x hx t ht,‖x i‖ + 1,by positivity,subset_univ _,lt_add_one _⟩)
+
+lemma regularPart_formula (i : Fin n) {x : Space n} (o : IsOpen U)
+    (hol : DifferentiableOn ℂ f U) (fibres : ∀ t : ℂ, t ≠ 0 → update x i t ∈ U)
+    {r : ℝ} (large : ‖x i‖ < r) :
+    regularPart i f x =
+      (2*π*I : ℂ)⁻¹ * (∮ t in C(0,r), (t-x i)⁻¹ * f (update x i t)) ∧
+      CircleIntegrable (fun t => (t-x i)⁻¹ * f (update x i t)) 0 r := by
+  have pos := (norm_nonneg _).trans_lt large
+  constructor
+  · unfold regularPart
+    rw [panel_eq (of_joint o hol) (show fits i univ U x from fun t _ ht => fibres t ht)
+      (show good false univ (x i) r from ⟨pos,subset_univ _,large⟩)]
+    simp only [panel,kernel,Bool.false_eq_true,↓reduceIte,mul_comm (f _)]
+  apply ContinuousOn.circleIntegrable pos.le
+  intro t ht
+  have size : ‖t‖ = r := by simpa [mem_sphere] using ht
+  have nz : t ≠ 0 := norm_pos_iff.mp (size.trans_gt pos)
+  have ne : t - x i ≠ 0 := sub_ne_zero.mpr (fun e => by rw [e] at size; exact large.ne size)
+  exact (((differentiableAt_id.sub_const (x i)).inv ne).mul
+    (slice_at (of_joint o hol) (fibres t nz))).continuousAt.continuousWithinAt
+
+-- If two holomorphic functions on a punctured line differ by an
+-- entire function, their regular parts differ by that very function.
+lemma regularPart_sub (i : Fin n) {x : Space n} {g h : Space n → ℂ}
+    (o : IsOpen U) (v : IsOpen T) (left : DifferentiableOn ℂ f U)
+    (right : DifferentiableOn ℂ g T)
+    (fibres : ∀ t : ℂ, t ≠ 0 → update x i t ∈ U ∩ T)
+    (entire : Differentiable ℂ (slice h x i))
+    (agree : ∀ t : ℂ, t ≠ 0 → f (update x i t) - g (update x i t) = h (update x i t)) :
+    regularPart i f x - regularPart i g x = h x := by
+  let r := ‖x i‖+1
+  have pos : 0 < r := by unfold r; positivity
+  have size : ‖x i‖ < r := lt_add_one _
+  obtain ⟨a,ia⟩ := regularPart_formula i o left (fun t ht => (fibres t ht).1) size
+  obtain ⟨b,ib⟩ := regularPart_formula i v right (fun t ht => (fibres t ht).2) size
+  rw [a,b,← mul_sub,← circleIntegral.integral_sub ia ib]
+  have cauchy := entire.diffContOnCl.two_pi_i_inv_smul_circleIntegral_sub_inv_smul
+    (mem_ball_zero_iff.mpr size)
+  simp only [smul_eq_mul] at cauchy
+  have value : slice h x i (x i) = h x := by simp [slice]
+  refine Eq.trans ?_ (cauchy.trans value)
+  congr 1
+  apply circleIntegral.integral_congr pos.le
+  intro t ht
+  have nz : t ≠ 0 := norm_pos_iff.mp (show 0 < ‖t‖ by
+    rw [show ‖t‖ = r by simpa [mem_sphere] using ht]; exact pos)
+  simp only [slice,← mul_sub,agree t nz]
+
+lemma regularPart_eq (i : Fin n) {x : Space n} (o : IsOpen U)
+    (hol : DifferentiableOn ℂ f U) (fibres : ∀ t : ℂ, update x i t ∈ U) :
+    regularPart i f x = f x := by
+  have entire : Differentiable ℂ (slice f x i) :=
+    fun t => slice_at (of_joint o hol) (fibres t)
+  have size := lt_add_one ‖x i‖
+  have cauchy := entire.diffContOnCl.two_pi_i_inv_smul_circleIntegral_sub_inv_smul
+    (mem_ball_zero_iff.mpr size)
+  rw [(regularPart_formula i o hol (fun t _ => fibres t) size).1]
+  simpa [slice,smul_eq_mul] using cauchy
+
 end Laurent
 
 -- An integer index in an unpunctured direction contributes only when
