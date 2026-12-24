@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 264 modules and the book aggregate is
+The build target for all 265 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 208 source records
+[issue register](coverage/issues.json) tracks the 207 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 235 | 15 | 40 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 236 | 15 | 39 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1723** | **103** | **208** |
+| **Total** | **371 of 371 exercise headings** | **1724** | **103** | **207** |
 
 ## Chapter00
 
@@ -794,7 +794,7 @@ Source pages, drafts and records were reviewed as text and images only.
 
 The 290 records cover 66 exercise headings (9, 11, 4, 7, 9, 8, 11 and 7
 by section). The 87 exercise records include subparts, alternatives,
-counterexamples and intermediate claims: 72 drafts, 15 open. The distinct
+counterexamples and intermediate claims: 73 drafts, 14 open. The distinct
 exercise labels across Chapters 1–6 match the source: 66, 122, 42, 57, 18
 and 66. This is an inventory, not a count of solved exercises.
 
@@ -916,7 +916,7 @@ denominators gives a nonzero germ. Where it does not vanish the
 specialized roots are simple, so the maximum geometric count equals
 the degree. The label products agree there by permutation invariance
 and vanish together at every collision. This proof does not assume
-the connectedness assertion still open in Exercise 6.6.2.
+the later connectedness assertion in Exercise 6.6.2.
 
 Exercise 6.6.1 (p. 189, `exercise_6_6_1`) uses the connected
 regular locus criterion of Exercise 6.7.3. The supplied proof of
@@ -932,8 +932,8 @@ the zero germ of one factor. By the principal Nullstellensatz that
 factor generates its entire vanishing ideal. This proves maximality
 and its converse. `sameHypersurfaceComponent` proves that two such
 zero germs coincide precisely for associate factors. The argument
-at the germ level is independent of the remaining representative
-and connectedness questions in Exercise 6.6.2.
+at the germ level is independent of the representative and
+connectedness arguments of Exercise 6.6.2.
 
 The simultaneous face condition in Theorem 6.6.5 (p. 191,
 `p191_l10`) stays open as printed. The reduced equation
@@ -1076,8 +1076,17 @@ therefore contained in the regular locus of its own factor and
 is dense there. This gives both the dimension and the connected
 regular locus after returning to the original coordinates.
 
+Exercise 6.6.2 (p. 189, `exercise_6_6_2`) now has a supplied
+factorization proof. In each disjoint root tube the exponent of
+the linear factor is the vertical multiplicity. It is constant
+on a connected component away from the discriminant. The component
+polynomials raised to these powers reproduce the root multiset of
+the original prepared polynomial. Continuity extends that identity
+across the discriminant. The preparation unit stays nonzero on the
+same product neighborhood.
+
 Open work includes the general analytic Nullstellensatz,
-singular-locus analyticity and dimension bounds, factor multiplicities,
+singular-locus analyticity and dimension bounds,
 local parametrization, Puiseux branches and extension of singular germs.
 The relative topology and principal-ideal cases do not supply these results.
 

@@ -706,6 +706,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
 - Corollary 6.6.3 uses a finite family in one open neighborhood
   of the base point. Each member is a pure hypersurface with
   connected regular locus. The empty germ uses an empty family.
+- Exercise 6.6.2 uses one dense open base set for all factors and
+  records both the root count and the absence of repetitions. Each
+  factor has positive degree and exponent. The empty product covers
+  a unit of order zero. The connected regular loci are taken in
+  the original prepared cylinder.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**
