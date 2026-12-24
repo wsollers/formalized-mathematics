@@ -232,6 +232,9 @@ vanishes outside every supporting interval for the first factor.
 Proposition 3.8.11(a) (`proposition_3_8_11_a`, Exercise 3.8.4(a))
 uses Exercise 3.8.3 to control translated products uniformly
 and the Darboux comparison to control their integrals.
+Proposition 3.8.11(b) (`proposition_3_8_11_b`, Exercise 3.8.4(b))
+now reflects step functions and compares the lower integrals in
+both directions. The earlier substitution import is removed.
 
 Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
 a corrected derivative formula for C¹ factors have both been checked.

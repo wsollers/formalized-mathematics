@@ -42,6 +42,44 @@ theorem convolutionBridge (hf : Continuous f) (hg : Continuous g) (hs : Compactl
   obtain ⟨a,b,hs⟩ := hs
   exact compactIntegralBridge (convolutionIntegral hf hg hs x)
 
+/-- Identify the compact Darboux integral with the real-line integral on continuous
+functions. This comparison transfers the reflection result to the earlier integral
+representation still used in the approximation and derivative estimates. -/
+theorem compactAreaBridge (h : CompactArea f A) : A = ∫ t, f t := by
+  obtain ⟨a,b,proper,support⟩ := enlargeToProperInterval
+    (show CompactlySupported f from ⟨h.2.choose, h.2.choose_spec.choose,
+      h.2.choose_spec.choose_spec.1⟩)
+  have hc := h.1
+  have area := (compactAreaOn hc support).mp h
+  rw [ClosedIntervalArea, if_pos proper.le] at area
+  let primitive := fun x : ℝ => ∫ t in a..x, f t
+  have slope (x : ℝ) (_ : x ∈ Icc a b) : HasDerivAt primitive (f x) x :=
+    intervalIntegral.integral_hasDerivAt_right (hc.intervalIntegrable _ _)
+      hc.aestronglyMeasurable.stronglyMeasurableAtFilter hc.continuousAt
+  have integral := RiemannArea.ofDerivativeOn proper hc.continuousOn slope
+  rw [area.lower.unique integral.lower]
+  have he : (Icc a b).indicator f = f := by
+    funext t
+    by_cases ht : t ∈ Icc a b
+    · exact indicator_of_mem ht f
+    · exact (indicator_of_notMem ht f).trans (support t ht).symm
+  simp only [primitive, intervalIntegral.integral_same, sub_zero,
+    intervalIntegral.integral_of_le proper.le, ← integral_Icc_eq_integral_Ioc,
+    ← integral_indicator measurableSet_Icc, he]
+
+theorem convolutionAgreement (hf : Continuous f) (hg : Continuous g) (hs : CompactlySupported f) :
+    Convolution f g = DarbouxConvolution f g := by
+  funext x
+  rw [convolutionBridge hf hg hs x]
+  obtain ⟨a, b, support⟩ := hs
+  exact (compactAreaBridge (p073_l43 hf hg support x).2.2).symm
+
+theorem convolutionCommutativeForEstimates (hf : Continuous f) (hg : Continuous g)
+    (hs : CompactlySupported f) (ht : CompactlySupported g) :
+    Convolution f g = Convolution g f := by
+  rw [convolutionAgreement hf hg hs, convolutionAgreement hg hf ht]
+  exact proposition_3_8_11_b hf hg hs ht
+
 theorem remark_3_8_12_assoc (hf : Continuous f) (hg : Continuous g) (hh : Continuous h)
     (hs : CompactlySupported f) (ht : CompactlySupported g) (hu : CompactlySupported h) :
     Convolution (Convolution f g) h = Convolution f (Convolution g h) := by

@@ -74,8 +74,8 @@ theorem remark_3_8_12_derivative_corrected (hf : Differentiable ℝ f) (hg : Dif
     deriv (Convolution f g) = Convolution f (deriv g) := by
   have h (x) := wholeD.mp (rightConvolutionSlope hf.continuous hg hdg hs ht x)
   refine ⟨fun x => (h x).differentiableAt,?_,funext fun x => (h x).deriv⟩
-  rw [proposition_3_8_11_b hf.continuous hg.continuous hs ht,
-    proposition_3_8_11_b hdf hg.continuous (derivativeSupport hs) ht]
+  rw [convolutionCommutativeForEstimates hf.continuous hg.continuous hs ht,
+    convolutionCommutativeForEstimates hdf hg.continuous (derivativeSupport hs) ht]
   exact funext fun x => (wholeD.mp (rightConvolutionSlope hg.continuous hf hdf ht hs x)).deriv
 
 abbrev ContinuouslyDifferentiableConvolution := @remark_3_8_12_derivative_corrected

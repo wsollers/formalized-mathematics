@@ -1,4 +1,4 @@
-import Tao.Analysis2.Chapter03.Convolution
+import Tao.Analysis2.Chapter03.ConvolutionAssociativity
 
 /-! Lemma 3.8.14 and Exercise 3.8.6 (PDF 75, 78). -/
 
@@ -49,7 +49,7 @@ theorem lemma_3_8_14 (hf : Continuous f) (hs : SupportedOn 0 1 f)
     |Convolution f g x - f x| ≤ (1 + 4*M)*ε := by
   obtain ⟨m,hm,hm₁,hm₂⟩ := exercise_3_8_6_a hg
   obtain ⟨hε,hδ,hd,hsg,hp,hc,hI,ht⟩ := hg
-  rw [proposition_3_8_11_b hf hc ⟨0,1,hs⟩ ⟨-1,1,hsg⟩]
+  rw [convolutionCommutativeForEstimates hf hc ⟨0,1,hs⟩ ⟨-1,1,hsg⟩]
   have hc' := (p073_l43 hc hf hsg x).1
   obtain ⟨l,u,r,hl,hu',hr,he⟩ := splitAtRadius hc' (convolutionOn hc hf hsg x) hδ hd
   have htail (y : ℝ) (hr : δ ≤ |y|) (hy : |y| ≤ 1) : |integrand g f x y| ≤ M*ε := by

@@ -1,6 +1,5 @@
 import Tao.Analysis2.Chapter03.CompactSupport
-import Tao.Analysis2.Chapter03.ConvolutionContinuity
-import Tao.Analysis1.Chapter11.Substitution
+import Tao.Analysis2.Chapter03.ConvolutionReflection
 
 /-! Proposition 3.8.11 (PDF 73–74). The following estimates still use the
 earlier Riemann integral. Definition 3.8.9 is in ConvolutionArea. -/
@@ -9,7 +8,7 @@ namespace Tao.Analysis2.Chapter03
 
 noncomputable section
 
-open Chapter01 Chapter02 Set Tao.Analysis1.Chapter10 Tao.Analysis1.Chapter11
+open Set Tao.Analysis1.Chapter11
 open scoped Classical
 
 variable {a b c d : ℝ} {f g h : ℝ → ℝ}
@@ -55,40 +54,6 @@ theorem convolutionRegularity (hf : Continuous f) (hg : Continuous g)
   · obtain ⟨a,b,first⟩ := hs
     obtain ⟨c,d,second⟩ := ht
     exact ⟨a+c,b+d,convolutionSupport hf hg first second⟩
-
-theorem proposition_3_8_11_b (hf : Continuous f) (hg : Continuous g)
-    (hs : CompactlySupported f) (ht : CompactlySupported g) :
-    Convolution f g = Convolution g f := by
-  obtain ⟨a,b,hab,hs⟩ := enlargeToProperInterval hs
-  obtain ⟨c,d,ht⟩ := ht
-  funext x
-  have hI := convolutionOn hf hg hs x
-  let φ (y : ℝ) := x-y
-  have hlt : x-b < x-a := by linarith
-  have hm : AntitoneOn φ (Icc (x-b) (x-a)) := fun _ _ _ _ h => sub_le_sub_left h x
-  have hd : Antiderivative (Icc (x-b) (x-a)) (fun _ => -1) φ := by
-    intro y hy
-    exact definition_10_1_1_iff.mpr ⟨hy,closedCluster hlt hy,
-      ((hasDerivAt_id' y).const_sub x).hasDerivWithinAt⟩
-  have hI' : RI (Icc (φ (x-a)) (φ (x-b))) (integrand f g x) (Convolution f g x) := by
-    simpa [φ] using hI
-  have hr := (exercise_11_10_4 hlt.le hm hd (RIcc hlt.le (-1)) hI').neg
-  rw [neg_neg] at hr
-  have hk := (p073_l43 hg hf ht x).1
-  have hu := convolutionIntegral hg hf ht x
-  have hu' : SupportedOn (x-b) (x-a) (integrand g f x) := by
-    intro y hy
-    have hn : x-y ∉ Icc a b := fun h => hy ⟨by linarith [h.2],by linarith [h.1]⟩
-    rw [integrand,hs _ hn,mul_zero]
-  apply compactIntegralUnique _ hu
-  apply (compactIntegralOn hk hu').mpr
-  apply hr.congr
-  intro y _
-  simp [integrand,φ,mul_comm]
-
-abbrev ConvolutionCommutative := @proposition_3_8_11_b
-abbrev exercise_3_8_4_b := @proposition_3_8_11_b
-abbrev VerifyConvolutionCommutativity := @exercise_3_8_4_b
 
 theorem proposition_3_8_11_c (hf : Continuous f) (hg : Continuous g) (hh : Continuous h)
     (hs : CompactlySupported f) (r : ℝ) :

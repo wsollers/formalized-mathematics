@@ -838,9 +838,21 @@ by at most Mη. Comparing the lower sums in both directions shows
 that the integral over [a,b] changes by at most Mη(b−a). Outside
 [a+c,b+d] the product vanishes, where [c,d] supports g. This proves
 continuity and compact support for `DarbouxConvolution`.
-The remaining estimates retain `Convolution` with their previous
-Riemann relation. Commutativity reflects the
-interval by y ↦ x−y with the decreasing substitution from Volume I.
+
+For Proposition 3.8.11(b) reflect [a,b] onto [x−b,x−a] by
+y ↦ x−y. A constant cell keeps its length, and adjoining two
+reflected subdivisions reverses their order. Each lower step
+function therefore gives one of the same area for the reflected
+integrand. Applying the reflection twice gives the reverse
+inequality. Lemma 3.8.5 permits using this reflected support
+interval for the reversed product.
+
+Some later estimates retain `Convolution` with the earlier
+Riemann relation. For continuous factors with compactly supported
+first factor, `convolutionAgreement` proves that the two
+representations coincide by comparing each integral to the same
+primitive increment. The direct reflection proof uses only the
+Darboux definition and the support argument.
 Remark 3.8.10 lists applications without a mathematical assertion.
 
 For Lemma 3.8.13 the finite binomial expansion comes from Volume I,
