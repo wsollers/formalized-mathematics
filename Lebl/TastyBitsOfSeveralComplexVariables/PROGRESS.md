@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 311 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 131 source records
+[issue register](coverage/issues.json) tracks the 130 source records
 that remain open.
 
 ## Source inventory
@@ -20,7 +20,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 254 | 8 | 3 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
-| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 183 | 3 | 38 |
+| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 183 | 4 | 37 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1810** | **103** | **131** |
+| **Total** | **371 of 371 exercise headings** | **1810** | **104** | **130** |
 
 ## Chapter00
 
@@ -1169,6 +1169,12 @@ boundary uniqueness makes their extensions agree locally. This gives
 a continuous trace and a holomorphic inner collar. Connectedness puts
 the whole boundary in the unbounded component outside the compact
 hole, so Exercise 4.3.2 preserves the collar values near the boundary.
+
+The [note after Exercise 4.3.4](Chapter04/InwardCollar.lean) on p. 137
+(`p137_l10`) is a direct reference to the smooth case of the
+[Hartogs–Bochner theorem on p. 128](Chapter03/HartogsBochner.lean).
+Connectedness and smoothness of the boundary remain in force. The
+compact support argument works without a sign condition on the Levi form.
 
 **Open:** Arbitrary piecewise smooth boundary integration,
 extension with varying two-dimensional fibers,

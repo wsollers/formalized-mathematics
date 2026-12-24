@@ -1,5 +1,6 @@
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Hartogs
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.ConvexExtension
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.HartogsBochner
 
 /-!
 # Hartogs–Bochner for strongly pseudoconvex domains (Exercise 4.3.4, p. 137)
@@ -190,5 +191,15 @@ theorem exercise_4_3_4 (hn : 2 ≤ n) (strong : LeviDomain true U)
   · exact (show F y = H y from if_pos yu).trans (agree y ⟨yu,yk⟩ (unbounded y yc))
   exact if_neg yu
 abbrev StronglyPseudoconvexCRExtension := @exercise_4_3_4
+
+/-- The note after Exercise 4.3.4 drops the Levi condition. The smooth
+case of the Hartogs–Bochner theorem on p. 128 applies to the same
+connected boundary through the compact support argument of §4.2. -/
+theorem p137_l10 (hn : 2 ≤ n) (domain : Chapter00.Domain U)
+    (bounded : Bornology.IsBounded U) (smooth : SmoothBoundary U)
+    (connected : IsConnected (frontier U)) (cr : SmoothCR (frontier U) f) :
+    ∃ F, ContinuousOn F (closure U) ∧ DifferentiableOn ℂ F U ∧ EqOn F f (frontier U) :=
+  Chapter03.smoothTraceExtension hn domain bounded smooth connected cr
+abbrev SmoothBoundaryCRExtension := @p137_l10
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter04

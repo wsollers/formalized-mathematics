@@ -34,7 +34,6 @@
     {"id":"p131_l11","pdf":[131,131],"lines":[3,31],"issue":"The quotient derivative and limiting integrals do not provide Stokes on a general region."},
     {"id":"exercise_4_1_4","pdf":[132,132],"lines":[3,16],"issue":"Missing Stokes on the unpunctured piecewise smooth region under interior-only derivative bounds."},
     {"id":"exercise_4_3_2_unrestricted","pdf":[136,136],"lines":[21,23],"issue":"Read literally this fails for dimension one; the positive statement uses the dimension assumption of Theorem 4.3.1."},
-    {"id":"p137_l10","pdf":[137,137],"lines":[10,11],"issue":"No global smooth boundary integral or distributional correction proof for general connected smooth boundaries."},
     {"id":"exercise_4_3_6","pdf":[137,137],"lines":[14,32],"issue":"Fiberwise agreement on exterior components has not been promoted to jointly holomorphic, single-valued extensions under variation of the other coordinates."},
     {"id":"theorem_4_4_2","pdf":[139,139],"lines":[31,41],"issue":"The Cartan B implication for arbitrary domains is missing. The reverse implication is recorded separately."},
     {"id":"p139_l42","pdf":[139,139],"lines":[42,43],"issue":"The product exhaustion argument does not solve the general analytic vanishing theorem."},
