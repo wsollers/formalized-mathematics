@@ -633,6 +633,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   of the free and dependent coordinate spaces. The point goes
   to zero. The local graph equivalence holds for any subset,
   since the two implications only use the chart data.
+- In Exercise 6.6.4 (p. 190) the dense open part is written as
+  the intersection of the patch with an ambient open set. Equality
+  of the two germs means agreement in a neighborhood of the point.
+  The discriminant theorem is applied to one local equation of
+  the analytic set. Its zero set contains the patch and admits no
+  other sheet nearby in the selected tube.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**

@@ -145,7 +145,6 @@
     {"id":"corollary_6_6_3","pdf":[189,189],"lines":[32,39],"issue":"Need analytic component closures and density of their connected sheet loci."},
     {"id":"exercise_6_6_2","pdf":[189,189],"lines":[44,53],"issue":"Missing component factors and the proof that each multiplicity extends across the discriminant."},
     {"id":"exercise_6_6_3","pdf":[190,190],"lines":[3,5],"issue":"Need a reduced equation with generically simple roots so that the low-degree remainder vanishes identically."},
-    {"id":"exercise_6_6_4","pdf":[190,190],"lines":[6,11],"issue":"Need a projection adapted to the patch and a proof of dense avoidance of the exceptional sheets."},
     {"id":"exercise_6_6_6","pdf":[190,190],"lines":[23,25],"issue":"Missing compatibility of the selected local component closures at all singular points."},
     {"id":"p190_l28","pdf":[190,190],"lines":[26,29],"issue":"The disjoint local sheets need conversion to coordinate graph charts and finite-projection dimension control."},
     {"id":"theorem_6_6_5","pdf":[191,192],"lines":[3,24],"issue":"Need separating discriminants on one fixed neighborhood and dimension descent, accounting separately for an empty singular locus."},

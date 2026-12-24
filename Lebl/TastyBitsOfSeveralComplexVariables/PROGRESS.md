@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 252 modules and the book aggregate is
+The build target for all 253 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 230 source records
+[issue register](coverage/issues.json) tracks the 229 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 222 | 15 | 53 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 223 | 15 | 52 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1699** | **103** | **230** |
+| **Total** | **371 of 371 exercise headings** | **1700** | **103** | **229** |
 
 ## Chapter00
 
@@ -696,7 +696,7 @@ Source pages, drafts and records were reviewed as text and images only.
 
 The 290 records cover 66 exercise headings (9, 11, 4, 7, 9, 8, 11 and 7
 by section). The 87 exercise records include subparts, alternatives,
-counterexamples and intermediate claims: 68 drafts, 19 open. The distinct
+counterexamples and intermediate claims: 69 drafts, 18 open. The distinct
 exercise labels across Chapters 1–6 match the source: 66, 122, 42, 57, 18
 and 66. This is an inventory, not a count of solved exercises.
 
@@ -876,6 +876,15 @@ the forward map and its local inverse. In the reverse direction,
 independent coordinate rows of the parametrization differential
 give a square invertible minor. The local inverse theorem on that
 projection recovers a graph in the original coordinates.
+
+Exercise 6.6.4 (p. 190, `exercise_6_6_4`) follows the projection
+hint in every neighborhood of the patch. After flattening, a local
+equation must be nontrivial somewhere in the box, since otherwise
+the analytic set would have interior. A smaller box on that vertical
+slice has no zeros on its circular face. Off the discriminant the
+tube containing the zero section has just that one sheet. This
+gives local agreement with the whole analytic set there, hence
+with its regular part.
 
 Open work includes the general analytic Nullstellensatz,
 singular-locus analyticity and dimension bounds, component factors,
