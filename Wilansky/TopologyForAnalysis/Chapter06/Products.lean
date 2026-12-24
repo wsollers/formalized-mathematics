@@ -51,10 +51,15 @@ theorem p117_l53 (candidate : TopologicalSpace (∀ i, A i)) :
   problem_6_3_2 (Z := A) (fun i => eval i) candidate
 abbrev ProductCoarsestForProjections := @p117_l53
 theorem theorem_6_4_2_a [Countable I] [∀ i, PseudoMetrizableSpace (A i)] :
-    PseudoMetrizableSpace (∀ i, A i) := inferInstance
+    PseudoMetrizableSpace (∀ i, A i) := by
+  letI := fun i => pseudoMetrizableSpaceUniformity (A i)
+  haveI := fun i => pseudoMetrizableSpaceUniformity_countably_generated (A i)
+  infer_instance
 abbrev CountableProductPseudometrization := @theorem_6_4_2_a
 theorem theorem_6_4_2_b [Countable I] [∀ i, MetrizableSpace (A i)] :
-    MetrizableSpace (∀ i, A i) := inferInstance
+    MetrizableSpace (∀ i, A i) := by
+  haveI : PseudoMetrizableSpace (∀ i, A i) := theorem_6_4_2_a
+  infer_instance
 abbrev CountableProductMetrization := @theorem_6_4_2_b
 theorem p118_l03 (A : I → Type*) : SeparatingTests (Z := A) (fun i => eval i) := by
   intro x y different
@@ -151,9 +156,9 @@ theorem p119_l37_counterexample :
     ∃ G : Set (ℕ → Bool), IsClopen G ∧ G.Nonempty ∧
       (∀ i, eval i '' G = univ) ∧ G ≠ univ := by
   let G := {x : ℕ → Bool | x 0 = x 1}
-  have opened : IsOpen G :=
-    (isOpen_discrete (diagonal Bool)).preimage
-      ((continuous_apply 0).prodMk (continuous_apply 1))
+  have coordinates : Continuous (fun x : ℕ → Bool => (x 0, x 1)) :=
+    (continuous_apply 0).prodMk (continuous_apply 1)
+  have opened : IsOpen G := continuous_def.mp coordinates (diagonal Bool) (isOpen_discrete _)
   refine ⟨G,⟨isClosed_eq (continuous_apply 0) (continuous_apply 1),opened⟩,⟨fun _ => false,rfl⟩,
     fun i => eq_univ_of_forall fun b => ⟨fun _ => b,rfl,rfl⟩,fun full => ?_⟩
   have impossible : (fun n : ℕ => decide (n = 0)) ∈ G := by rw [full]; trivial
