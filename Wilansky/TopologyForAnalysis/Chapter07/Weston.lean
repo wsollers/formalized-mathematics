@@ -35,16 +35,14 @@ private theorem maximalAlmostOpenAbove (initial : TopologicalSpace X)
     (valid : @AlmostOpen X Y initial target f) :
     ∃ t, t ≤ initial ∧ @AlmostOpen X Y t target f ∧
       ∀ u, u ≤ t → @AlmostOpen X Y u target f → t ≤ u := by
-  let allowed : Set (TopologicalSpace X)ᵒᵈ := {t | @AlmostOpen X Y t target f}
-  have bound : ∀ C ⊆ allowed, IsChain (· ≤ ·) C → ∀ t ∈ C, ∃ u ∈ allowed, ∀ z ∈ C, z ≤ u := by
+  let allowed : Set (TopologicalSpace X) := {t | @AlmostOpen X Y t target f}
+  have lowerBound : ∀ C ⊆ allowed, IsChain (· ≤ ·) C → ∀ t ∈ C, ∃ u ∈ allowed, ∀ z ∈ C, u ≤ z := by
     intro C inside ordered t member
-    let D : Set (TopologicalSpace X) := C
-    have admissible : ∀ z ∈ D, @AlmostOpen X Y z target f := fun _ selected => inside selected
-    refine ⟨sInf D, problem_7_3_213_corrected (C := D) ⟨t, member⟩ ordered.symm admissible, ?_⟩
-    intro z selected
-    change sInf D ≤ (z : TopologicalSpace X)
-    exact sInf_le (show (z : TopologicalSpace X) ∈ D from selected)
-  obtain ⟨t, finer, maximal⟩ := zorn_le_nonempty₀ allowed bound initial valid
+    have admissible : ∀ z ∈ C, @AlmostOpen X Y z target f := fun _ selected => inside selected
+    exact ⟨sInf C, problem_7_3_213_corrected ⟨t, member⟩ ordered admissible,
+      fun _ selected => sInf_le selected⟩
+  obtain ⟨t, finer, maximal⟩ := @zorn_le_nonempty₀ (TopologicalSpace X)ᵒᵈ _ allowed
+    (fun C inside ordered => lowerBound C inside ordered.symm) initial valid
   exact ⟨t, finer, maximal.1, fun _ below holds => maximal.2 holds below⟩
 
 theorem problem_7_3_214 (onto : Function.Surjective f) :
@@ -130,13 +128,13 @@ theorem problem_7_3_216 (initial : TopologicalSpace X) :
 abbrev EveryTopologyHasWestonMaximalRefinement := @problem_7_3_216
 
 theorem problem_7_3_217 [T1Space X] {fine : TopologicalSpace X}
-    (refines : WestonRefines fine original) (crowded : ∀ x : X, ¬ IsOpen ({x} : Set X)) :
+    (refines : WestonRefines fine original) (crowded : ∀ x : X, ¬ IsOpen[original] ({x} : Set X)) :
     ∀ x : X, ¬ IsOpen[fine] ({x} : Set X) := by
   intro x isolated
   apply crowded x
   have near := refines.2 x {x} (@IsOpen.mem_nhds X fine _ _ isolated rfl)
   letI := original
-  apply isOpen_iff_mem_nhds.2
+  apply (@isOpen_iff_mem_nhds X original _).2
   rintro y (rfl : y = x)
   simpa using near
 abbrev WestonRefinementPreservesAbsenceOfIsolatedPoints := @problem_7_3_217
