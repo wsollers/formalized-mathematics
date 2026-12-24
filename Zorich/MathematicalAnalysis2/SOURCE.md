@@ -19,7 +19,7 @@ The scan and its extracts stay outside Git.
 | §9.2 Topological spaces | 26–32 | 9–15 |
 | §9.3 Compact sets | 32–35 | 15–18 |
 | §9.4 Connected topological spaces | 36–37 | 19–20 |
-| §9.5 Complete metric spaces, through Example 3 | 38 | 21 |
+| §9.5 Complete metric spaces, through Example 4 | 38–39 | 21–22 |
 
 Chapter 9 starts at printed page 1. The book continues the numbering
 of the first volume. The scan for this volume belongs to the earlier

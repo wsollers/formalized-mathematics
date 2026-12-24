@@ -496,3 +496,12 @@ Example 3 applies the coordinate argument from Volume I §7.2.1
 to the maximum distance. The product uniform equivalence for
 the power distances transfers completeness, including p = 1
 and the Euclidean case p = 2.
+
+In Example 4 the domain includes the endpoints. The argument
+y = x + h ranges over the same closed interval, so continuity
+is relative to that interval. The strict bound in (9.10)
+uses attainment of the maximum from §9.1. Passing to the
+scalar limit gives the printed weak inequality in (9.12)
+with exactly the same threshold. Applying (9.13) with
+one third of the requested tolerance proves continuity
+before the limit is treated as a member of C[a,b].

@@ -52,6 +52,8 @@
     {"id":"p037_l01","pdf":[37,37],"printed":["20","20"],"lines":[1,2],"reason":"Running head."},
     {"id":"p037_l12","pdf":[37,37],"printed":["20","20"],"lines":[12,12],"reason":"Problems and exercises heading."},
     {"id":"p038_l01","pdf":[38,38],"printed":["21","21"],"lines":[1,9],"reason":"Headings and transition from Euclidean to arbitrary metric spaces."},
-    {"id":"p038_l18","pdf":[38,38],"printed":["21","21"],"lines":[18,18],"reason":"Introduction to Definition 3."}
+    {"id":"p038_l18","pdf":[38,38],"printed":["21","21"],"lines":[18,18],"reason":"Introduction to Definition 3."},
+    {"id":"p039_l01","pdf":[39,39],"printed":["22","22"],"lines":[1,2],"reason":"Running head."},
+    {"id":"p039_l47","pdf":[39,39],"printed":["22","22"],"lines":[47,47],"reason":"Remark on the importance of the result."}
   ]
 }
