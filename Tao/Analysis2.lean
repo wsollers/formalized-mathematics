@@ -269,3 +269,9 @@ import Tao.Analysis2.Chapter07.FaceCover
 import Tao.Analysis2.Chapter07.ReciprocalCubes
 import Tao.Analysis2.Chapter07.RationalBoxes
 import Tao.Analysis2.Chapter07.RealBoxes
+import Tao.Analysis2.Chapter07.RationalCosets
+import Tao.Analysis2.Chapter07.Transversal
+import Tao.Analysis2.Chapter07.CountableFailure
+import Tao.Analysis2.Chapter07.FiniteFailure
+import Tao.Analysis2.Chapter07.MovingPieces
+import Tao.Analysis2.Chapter07.NoUniversalVolume

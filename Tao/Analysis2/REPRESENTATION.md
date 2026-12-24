@@ -1242,3 +1242,23 @@ A common denominator handles rational widths, and translation allows
 arbitrary origins. For real widths use lower and upper rational grids
 whose widths differ by 1/q. None of these arguments presupposes the
 existence of a measure with the thirteen properties.
+
+## Section 7.3. Cosets and finite reassembly
+
+Use the set of rational cosets to index representatives in the
+closed unit interval. The selector is a parameter in the additivity
+obstructions. The choice step itself is separate. Countable additivity
+is tested on all rational shifts in [−1,1], finite additivity on
+exactly 3n shifts. To rule out the introductory all-subsets assignment
+in higher dimensions, attach the open unit cube in the other
+coordinates. Compactness bounds the measure of the resulting union
+by the cost of finitely many translated open unit cubes.
+
+The remark on models without choice concerns formal set theory.
+The selector argument supplies the obstruction within the present
+analysis but does not construct a different universe of sets.
+For the rigid-motion aside, null measurability for the usual Borel
+volume means membership in its Lebesgue completion. If all initial
+pieces were measurable in this sense, rotation and translation
+would preserve their measures. Subadditivity on the new pieces
+already suffices for the contradiction.
