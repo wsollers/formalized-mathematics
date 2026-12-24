@@ -216,6 +216,12 @@ The inclusion of the interval polynomials in the continuous
 functions (`p072_l24`) now follows from the finite sum argument
 of Chapter 2 and continuity of scalar multiples of powers.
 
+Lemma 3.8.5 (`lemma_3_8_5`, also Exercise 3.8.1) proves the
+support interval is immaterial by comparing lower and upper step
+functions on a common interval. Definition 3.8.4 uses the local
+Darboux integral. The existing convolution and kernel modules
+still use their earlier Riemann relation.
+
 Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
 a corrected derivative formula for C¹ factors have both been checked.
 

@@ -1,7 +1,8 @@
-import Tao.Analysis2.Chapter02.UniformContinuity
+import Tao.Analysis2.Chapter03.SupportIntervals
 import Tao.Analysis1.Chapter11.Monotone
 
-/-! §3.8. Continuous compactly supported functions and their integrals (PDF 72–73, 77–78). -/
+/-! §3.8. Compact support bounds and the integral representation used by the
+existing convolution and kernel proofs (PDF 72–73, 78). -/
 
 namespace Tao.Analysis2.Chapter03
 
@@ -12,24 +13,10 @@ open scoped Classical
 
 variable {a b c d t u ε δ : ℝ} {f : ℝ → ℝ}
 
-def definition_3_8_4_support (a b : ℝ) (f : ℝ → ℝ) := ∀ x, x ∉ Icc a b → f x = 0
-abbrev SupportedOn := definition_3_8_4_support
-
-def definition_3_8_4 (f : ℝ → ℝ) := ∃ a b, SupportedOn a b f
-abbrev CompactlySupported := definition_3_8_4
-
-def definition_3_8_4_integral (f : ℝ → ℝ) (t : ℝ) :=
+/-- The prior Riemann relation is still used by the convolution and kernel modules.
+The local Darboux formulation of Definition 3.8.4 is `CompactArea`. -/
+def CompactIntegral (f : ℝ → ℝ) (t : ℝ) :=
   Continuous f ∧ ∃ a b, SupportedOn a b f ∧ RI (Icc a b) f t
-
-abbrev CompactIntegral := definition_3_8_4_integral
-
-theorem supportEnlargement (h : SupportedOn a b f) (s : Icc a b ⊆ Icc c d) :
-    SupportedOn c d f := fun x hx => h x (fun hm => hx (s hm))
-
-theorem p072_l45 (h : SupportedOn 3 4 f) : SupportedOn 2 5 f :=
-  supportEnlargement h (Icc_subset_Icc (by norm_num) (by norm_num))
-
-abbrev EnlargeSupportInterval := @p072_l45
 
 theorem integralEnlargement (h : SupportedOn a b f) (s : Icc a b ⊆ Icc c d)
     (hI : RI (Icc a b) f t) : RI (Icc c d) f t := by
@@ -45,22 +32,12 @@ theorem supportIndependence (h : SupportedOn a b f) (k : SupportedOn c d f)
   have hr := integralEnlargement k (Icc_subset_Icc (min_le_right a c) (le_max_right b d)) hJ
   exact hl.unique hr
 
-theorem lemma_3_8_5 (hf : Continuous f) (h : SupportedOn a b f) (k : SupportedOn c d f) :
-    ∃ t, RI (Icc a b) f t ∧ RI (Icc c d) f t := by
-  obtain ⟨t,ht⟩ := corollary_11_5_2 (hf.continuousOn (s := Icc a b))
-  obtain ⟨u,hu⟩ := corollary_11_5_2 (hf.continuousOn (s := Icc c d))
-  exact ⟨t,ht,(supportIndependence h k ht hu).symm ▸ hu⟩
-
-abbrev CompactIntegralIndependent := @lemma_3_8_5
-abbrev exercise_3_8_1 := @lemma_3_8_5
-abbrev VerifyCompactIntegralIndependent := @exercise_3_8_1
-
 theorem compactIntegralOn (hf : Continuous f) (h : SupportedOn a b f) :
     CompactIntegral f t ↔ RI (Icc a b) f t := by
   refine ⟨?_,fun ht => ⟨hf,a,b,h,ht⟩⟩
   rintro ⟨_,c,d,hc,ht⟩
-  obtain ⟨u,hu,hu'⟩ := lemma_3_8_5 hf h hc
-  exact hu'.unique ht ▸ hu
+  obtain ⟨u,hu⟩ := corollary_11_5_2 (hf.continuousOn (s := Icc a b))
+  exact supportIndependence h hc hu ht ▸ hu
 
 theorem compactIntegralUnique (ht : CompactIntegral f t) (hu : CompactIntegral f u) : t = u := by
   obtain ⟨_,a,b,h,hI⟩ := ht

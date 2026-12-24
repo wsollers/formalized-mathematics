@@ -781,9 +781,22 @@ identity map is continuous. Corollary 2.2.3 gives continuity after
 multiplication by the coefficient. The finite sum is continuous by
 induction, and restriction transfers continuity to the given function.
 
-`CompactIntegral` records continuity and a Riemann integral on a
-supporting interval. Independence uses zero extension to a common
-larger box. The approximation to the identity is the normalized
+`CompactArea` in Definition 3.8.4 records continuity and the
+Darboux integral on a supporting interval. For existence, bisect
+until uniform continuity allows each subinterval to use its left
+endpoint value within ε. Translating the resulting step function
+by ±ε bounds the Darboux gap by 2ε times the length.
+
+For Lemma 3.8.5 extend an arbitrary minorant on one interval
+and an arbitrary majorant on the other by zero to their common
+hull. Each extra cell has area zero. Since the function vanishes
+off each interval, the two extended steps remain ordered. Taking
+the corresponding bounds in both directions proves equality.
+An empty support interval forces the function to vanish everywhere.
+The existing convolution and kernel arguments still express the
+same definition using the earlier Riemann relation `CompactIntegral`.
+
+The approximation to the identity is the normalized
 power of 1−x² on [−1,1], extended by zero. For positive n the lower
 integral estimate uses the radius 1/√n and integrates the explicit
 quadratic minorant. The zero exponent has no real reciprocal square
