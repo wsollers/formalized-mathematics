@@ -1,7 +1,7 @@
 import Tao.Analysis2.Chapter03.UniformIntegration
 import Tao.Analysis2.Chapter03.IntegratedPowers
 import Tao.Analysis1.Chapter11.Fundamental
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Tao.Analysis2.Chapter03.LogarithmPrimitive
 import Mathlib.Analysis.Calculus.Deriv.Pow
 
 /-! Example 3.6.3 (PDF 68–69). As in the example, the logarithmic derivative
@@ -38,21 +38,16 @@ private theorem integratedPowersOnSet (hr : 0 < r) (hr' : r < 1) :
   have h : ∀ n, 0 < n → RI (Icc 0 r) (powersFromZero n) (t n) := fun n _ => powerIntegralOnSet hr (n-1)
   exact integrateSeriesOnSet (f := fun x => 1/(1-x)) h (geometricOnPositiveSegment hr hr')
 
-theorem p068_l75 (hr : 0 < r) (hr' : r < 1) :
+private theorem negativeLogOnSet (hr : 0 < r) (hr' : r < 1) :
     Antiderivative (Icc 0 r) (fun x => 1/(1-x)) (fun x => -Real.log (1-x)) := by
   intro x hx
   refine definition_10_1_1_iff.mpr ⟨hx,closedCluster hr hx,?_⟩
-  have h : HasDerivAt (fun x : ℝ => 1-x) (-1) x := (hasDerivAt_id' x).const_sub 1
-  have ht := (h.log (sub_ne_zero.mpr (hx.2.trans_lt hr').ne')).neg
-  apply HasDerivAt.hasDerivWithinAt
-  simpa only [Pi.neg_def,neg_div,neg_neg] using ht
-
-abbrev NegativeLogPrimitive := @p068_l75
+  exact ((p068_l75 hr hr').1 x hx).hasDerivWithinAt
 
 theorem example_3_6_3 (hr : 0 < r) (hr' : r < 1) :
     SumsTo (fun n => r^(n+1)/((n : ℝ)+1)) (-Real.log (1-r)) := by
   obtain ⟨A,hA,hs⟩ := integratedPowersOnSet hr hr'
-  have he := theorem_11_9_4 hr hA (p068_l75 hr hr')
+  have he := theorem_11_9_4 hr hA (negativeLogOnSet hr hr')
   simp at he
   rwa [← he]
 

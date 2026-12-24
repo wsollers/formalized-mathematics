@@ -664,9 +664,11 @@ is the power of degree n−1. Corollary 3.6.2 therefore gives the
 numerical series starting at degree zero, with the primitive
 evaluated at r for each term.
 
-The logarithmic part anticipates logarithmic differentiation at
-positive arguments. It still uses the fundamental theorem from
-Analysis I together with the earlier integral representation.
+In `p068_l75`, x ≤ r < 1 gives strict positivity of 1−x. The
+derivative of −log(1−x) is therefore 1/(1−x), which is continuous
+throughout [0,r]. As in the source, this anticipates logarithmic
+differentiation in §4.5. The local fundamental theorem then gives
+the integral by subtracting −log 1 from −log(1−r).
 
 ## §3.7 Uniform convergence and derivatives
 
