@@ -25,6 +25,7 @@ theorem problem_6_2_102_a (first : IsSemimetric d) (second : IsSemimetric e) :
     (problem_2_3_3 valid second 1 ?_)) ?_⟩
   · intro x y; simp [second.nonnegative]
   · intro x y; simp [first.nonnegative]
+  letI := DistanceTopology d ⊓ DistanceTopology e
   intro U opened
   apply isOpen_iff_forall_mem_open.mpr
   intro x member
@@ -70,9 +71,11 @@ theorem problem_6_2_102_b (first : IsSemimetric d) (second : IsSemimetric e) :
   · apply problem_2_3_3 valid sum.1 2
     intro x y
     have left : d x y ≤ combined x y := by
-      rw [combined,pairLengthNorm]; exact Complex.re_le_norm _
+      simp only [combined,pairLengthNorm]
+      exact Complex.re_le_norm (⟨d x y,e x y⟩ : ℂ)
     have right : e x y ≤ combined x y := by
-      rw [combined,pairLengthNorm]; exact Complex.im_le_norm _
+      simp only [combined,pairLengthNorm]
+      exact Complex.im_le_norm (⟨d x y,e x y⟩ : ℂ)
     simp only [Pi.add_apply]
     linarith
   apply problem_2_3_3 sum.1 valid 1
