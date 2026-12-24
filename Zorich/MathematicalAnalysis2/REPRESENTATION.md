@@ -1385,3 +1385,13 @@ interval. Evaluation has absolute value at most one on the unit
 ball and exactly one for functions taking value one at that point.
 The constant function one is on the unit sphere, so (10.26)
 gives the asserted equality, including on a singleton interval.
+
+PDF 70:34–41 changes the norm on the same vector space of
+continuous functions. The inclusion into L¹ is injective because
+continuous functions agreeing almost everywhere on [0,1] agree
+everywhere there. The induced norm is the integral of the absolute
+value, the p = 1 instance of (10.12). As in the text, xⁿ has
+integral 1/(n+1) and value one at the right endpoint, so the
+ratios in (10.26) grow without bound. The induced norm is used
+locally in this computation. PDF 70:42–44 specifies the maximum
+norm on C([a,b],ℝ) by default in subsequent passages.
