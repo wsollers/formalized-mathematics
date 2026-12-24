@@ -43,7 +43,7 @@ theorem problem_6_2_108_a (point : X) :
     @CompactSpace X (CofiniteAt point) ∧ @T2Space X (CofiniteAt point) := by
   letI := CofiniteAt point
   refine ⟨⟨isCompact_of_finite_subcover ?_⟩,pointSeparated _⟩
-  intro cover opened covers
+  intro ι cover opened covers
   obtain ⟨index,contains⟩ := mem_iUnion.mp (covers (mem_univ point))
   have finite : (cover index)ᶜ.Finite := opened index contains
   obtain ⟨rest,coversRest⟩ := finite.isCompact.elim_finite_subcover cover opened
@@ -93,7 +93,9 @@ private theorem forkInterior (target : Bool) (S : Set (Option Bool)) :
   letI := fork target
   constructor
   · rintro ⟨_ | b,inside⟩
-    · exact ⟨target,interior_subset (isOpen_interior inside)⟩
+    · have opened : IsOpen[fork target] (interior S) := isOpen_interior
+      have neighbor : some target ∈ interior S := opened inside
+      exact ⟨target,interior_subset neighbor⟩
     · exact ⟨b,interior_subset inside⟩
   rintro ⟨b,member⟩
   exact ⟨some b,mem_interior_iff_mem_nhds.mpr
@@ -117,8 +119,9 @@ theorem problem_6_2_113_b : ¬ Continuous[fork false,fork true] id ∧
   refine ⟨fun continuous => ?_,fun S => (problem_6_2_113_a.2 S).mp⟩
   have opened : IsOpen[fork true] {none,some true} := fun _ => by
     change some true ∈ ({none,some true} : Set (Option Bool)); simp
-  have impossible : some false ∈ ({none,some true} : Set (Option Bool)) :=
-    (opened.preimage continuous) (by simp)
+  have pulled : IsOpen[fork false] {none,some true} :=
+    (@continuous_def _ _ (fork false) (fork true) id).mp continuous _ opened
+  have impossible : some false ∈ ({none,some true} : Set (Option Bool)) := pulled (by simp)
   simp at impossible
 abbrev InteriorDetectionWithoutContinuity := problem_6_2_113_b
 
@@ -134,13 +137,14 @@ theorem problem_6_2_110_a (t u : TopologicalSpace X) (small : @Pseudofinite X t)
     @Pseudofinite X (t ⊓ u) := by
   intro K compact
   apply small
-  simpa using compact.image (continuous_id_of_le (inf_le_left : t ⊓ u ≤ t))
+  simpa only [image_id] using
+    @IsCompact.image X X (t ⊓ u) t K id compact (continuous_id_of_le inf_le_left)
 abbrev SupInheritsPseudofiniteness := @problem_6_2_110_a
 
 theorem problem_6_2_110_b (t u : TopologicalSpace X) (points : ∀ x : X, @IsGδ X u {x}) :
     ∀ x : X, @IsGδ X (t ⊓ u) {x} := by
   intro x
-  simpa using (points x).preimage (continuous_id_of_le (inf_le_right : t ⊓ u ≤ u))
+  exact @IsGδ.preimage X X (t ⊓ u) u id {x} (continuous_id_of_le inf_le_right) (points x)
 abbrev SupInheritsPointGDelta := @problem_6_2_110_b
 
 abbrev refinedReal := CocountableTopology ℝ ⊓ (inferInstance : TopologicalSpace ℝ)
