@@ -1153,3 +1153,20 @@ partial in x gives a graph over y. The crossing of the two diagonals
 admits neither coordinate graph near zero. Remark 6.8.4 uses its
 stated local description by continuous graphs. The proof actually
 produces C¹ graphs.
+
+## Chapter 7. Integration and limits
+
+On PDF 158 integrability by Riemann sums is read through the Darboux
+definition of Analysis I. A finite initial segment of an enumeration
+of the rationals gives a piecewise constant indicator. These functions
+converge pointwise and differ from the limit on at most a countable set.
+Use the Lebesgue L² seminorm for the second claim. It allows a limit
+representative outside the Riemann integrable functions. Component
+integrals and the integral of one hold for arbitrary measures and do
+not depend on the construction of Euclidean volume.
+
+The aside on PDF 159 uses a closed Euclidean unit ball. A rotation is a
+real linear isometry with determinant one. The five-piece predicate
+requires both families to be pairwise disjoint and all five original
+pieces nonempty. Finite additivity and invariance under these motions
+would identify the volume of a unit ball with twice itself.

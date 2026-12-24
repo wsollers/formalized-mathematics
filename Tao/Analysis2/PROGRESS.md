@@ -56,13 +56,14 @@
 | 6 | §6.6 contraction mapping and Exercises 6.6.1–8 on PDF 146–149 | 33 | 0 | 1 |
 | 6 | §6.7 inverse function theorem and Exercises 6.7.1–4 on PDF 149–153 | 51 | 0 | 0 |
 | 6 | §6.8 implicit function theorem and Exercise 6.8.1 on PDF 154–157 | 42 | 0 | 0 |
-| **Total** | **1347 records** | **1335** | **0** | **12** |
+| 7 | Chapter 7 introduction on PDFs 158–159 | 13 | 0 | 2 |
+| **Total** | **1362 records** | **1348** | **0** | **14** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
 The [issue ledger](coverage/issues.json) describes source defects and exclusions in the
 reviewed material. All 44 exercises of Chapter 1 are included. Chapter 2
-includes all 51 exercises, including the optional section. Twelve literal
+includes all 51 exercises, including the optional section. Thirteen literal
 readings remain open. The two global claims in Corollary 2.2.3(a)
 have checked counterexamples and pointwise corrections. In §2.5 the
 empty and singleton spaces show where nonemptiness and nontriviality
@@ -129,4 +130,11 @@ exercises. Section 6.8 includes the implicit theorem with the
 dependent coordinate chosen freely. Exercise 6.8.1 restricts the
 original graph and proves the formula at every point. All 29
 exercises of Chapter 6 are checked.
-Chapter 7 is next. Only the page map has been recorded for Chapters 7–8.
+Chapter 7 opens with the comparison of integration methods. The
+piecewise continuity remark on PDF 158 omits boundedness. The
+counterexample and the bounded version are proved. The separate
+open Banach–Tarski item on PDF 159 has a precise statement and a
+proof of the conditional volume contradiction. The previews on
+PDF 158 lines 31–35 and PDF 159 lines 4–5, 19–35 and 40–46 will
+be covered with the results on measure and integration. Section 7.1
+is next. Only the page map has been recorded for Chapter 8.

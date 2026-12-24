@@ -246,3 +246,6 @@ import Tao.Analysis2.Chapter06.PlaneGraphs
 import Tao.Analysis2.Chapter06.PlanePartials
 import Tao.Analysis2.Chapter06.IntersectingBranches
 import Tao.Analysis2.Chapter06.NoFreeVariables
+import Tao.Analysis2.Chapter07.ComponentIntegrals
+import Tao.Analysis2.Chapter07.RiemannLimits
+import Tao.Analysis2.Chapter07.FivePieces
