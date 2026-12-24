@@ -288,7 +288,7 @@ variable {n : ℕ}
 def signedSquares (eigenvalues : Fin n → ℝ) (z : Space n) : ℝ :=
   (∑ i with 0 < eigenvalues i, ‖z i‖^2) - ∑ i with eigenvalues i < 0, ‖z i‖^2
 
-private lemma normalizeLeviMatrix {A : Matrix (Fin n) (Fin n) ℂ} (h : A.IsHermitian) :
+lemma normalizeLeviMatrix {A : Matrix (Fin n) (Fin n) ℂ} (h : A.IsHermitian) :
     ∃ T : Space n ≃L[ℂ] Space n, ∀ z,
       (star (T z) ⬝ᵥ A *ᵥ T z).re = signedSquares h.eigenvalues z := by
   obtain ⟨B,s,unit,signs,matchSign,_,_,form⟩ := p074_l52 h

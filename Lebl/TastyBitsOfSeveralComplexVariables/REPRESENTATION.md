@@ -414,6 +414,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   comparison with the two oriented faces is still missing.
   Polynomial approximation uses finite sums of complex monomials;
   adjoining conjugates is a different approximation problem.
+- `PositiveLeviNormalSlice` keeps the eigenvalue indexing from
+  Lemma 2.3.9. A positive index `i` plays the part of the first
+  coordinate on p. 126. `lewySlice` adds the complex parameter to
+  that coordinate, so centres with zero coordinate give the printed
+  slices. The real Hessian test also covers nearby translated centres.
 - A positive value of the Levi quadratic form on a complex tangent
   gives the negative side `r < 0`, with continuity on `r ≤ 0` in the
   chosen neighborhood. Negating the equation reverses the sides. When
