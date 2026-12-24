@@ -74,8 +74,8 @@ theorem theorem_5_4_3_a : CompactSpace X ↔ ∀ {ι : Type u} (C : ι → Set X
     obtain ⟨J,free⟩ := reduce C closed empty
     exact finite J free
   · intro criterion ι C closed empty
-    by_contra! failure
-    exact criterion C closed failure empty
+    by_contra noFiniteWitness
+    exact criterion C closed (fun J free => noFiniteWitness ⟨J,free⟩) empty
 abbrev CompactClosedIntersectionTest := @theorem_5_4_3_a
 
 private theorem notCover {ι : Type*} {U : ι → Set X} :
@@ -147,8 +147,10 @@ theorem problem_5_4_2 [Countable X] [CountablyCompactSpace X] : CompactSpace X :
 abbrev CountableCountablyCompactIsCompact := @problem_5_4_2
 theorem problem_5_4_4 {fine coarse : TopologicalSpace X} (weaker : fine ≤ coarse)
     (compact : @CompactSpace X fine) : @CompactSpace X coarse := by
-  apply isCompact_univ_iff.mp
-  simpa using (isCompact_univ_iff.mpr compact).image (continuous_id_of_le weaker)
+  apply (@isCompact_univ_iff X coarse).mp
+  have full := (@isCompact_univ_iff X fine).mpr compact
+  simpa only [Set.image_id] using
+    @IsCompact.image X X fine coarse univ id full (continuous_id_of_le weaker)
 abbrev WeakenTopologyPreservesCompactness := @problem_5_4_4
 theorem problem_5_4_8 {ι : Type*} [Nonempty ι] {C : ι → Set X}
     (finite : FiniteIntersectionProperty C) :
