@@ -278,8 +278,13 @@ and lower limits therefore use full neighborhoods and the extended
 real line, since a large interval can have unbounded image. A basis
 calculation verifies the printed formulas. For the supplied proof of
 Exercise 2.2.9, bound the image on a product neighborhood by a smaller
-interval around the joint value. These bounds squeeze both envelopes
-in either order. The outer limits even hold on full neighborhoods.
+interval around the joint value. For each nearby first coordinate,
+choose a positive radius in the second variable where the bound holds.
+Taking the infimum over that interval gives a lower bound on the
+printed lower limit. Its supremum gives an upper bound on the printed
+upper limit. The common center shows the lower limit is at most the
+upper one. Exchanging the coordinates gives the other two limits. The
+outer limits even hold on full neighborhoods.
 Ordinary iterated limits use punctured neighborhoods in both variables,
 as in [Analysis I Example 1.2.7](../Analysis1/Chapter01/IteratedLimits.lean).
 The inner limits must exist on some punctured neighborhood of the outer

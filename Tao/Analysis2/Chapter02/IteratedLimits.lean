@@ -1,7 +1,5 @@
-import Tao.Analysis2.Chapter02.Arithmetic
+import Tao.Analysis2.Chapter02.SliceEnvelopes
 import Tao.Analysis1.Chapter01.IteratedLimits
-import Mathlib.Topology.Instances.EReal.Lemmas
-import Mathlib.Topology.Order.LiminfLimsup
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-! Exercise 2.2.9. Iterated limits, upper and lower limits (PDF 42–43).
@@ -15,70 +13,7 @@ noncomputable section
 open Chapter01 Filter Topology
 open scoped Classical
 
-def p043_l14 (f : ℝ → ℝ) (x : ℝ) : EReal :=
-  ⨅ r > (0 : ℝ), ⨆ y : ℝ, ⨆ _ : |y - x| < r, (f y : EReal)
-abbrev UpperAt := p043_l14
-
-def p043_l16 (f : ℝ → ℝ) (x : ℝ) : EReal :=
-  ⨆ r > (0 : ℝ), ⨅ y : ℝ, ⨅ _ : |y - x| < r, (f y : EReal)
-abbrev LowerAt := p043_l16
-
-theorem upperAt_eq (f : ℝ → ℝ) (x : ℝ) :
-    UpperAt f x = limsup (fun y => (f y : EReal)) (𝓝 x) := by
-  rw [Metric.nhds_basis_ball.limsup_eq_iInf_iSup]
-  simp only [UpperAt, p043_l14, Metric.mem_ball, Real.dist_eq]
-
-theorem lowerAt_eq (f : ℝ → ℝ) (x : ℝ) :
-    LowerAt f x = liminf (fun y => (f y : EReal)) (𝓝 x) := by
-  rw [Metric.nhds_basis_ball.liminf_eq_iSup_iInf]
-  simp only [LowerAt, p043_l16, Metric.mem_ball, Real.dist_eq]
-
 variable {a b L : ℝ} {F : Coordinates 2 → ℝ}
-
-theorem planeLimit (h : ContinuousAtIn euclideanDistance RealDistance F ![a,b]) :
-    Tendsto (fun p : ℝ × ℝ => F ![p.1,p.2]) (𝓝 a ×ˢ 𝓝 b) (𝓝 (F ![a,b])) := by
-  rw [← nhds_prod_eq]
-  have hp := (lemma_2_2_1_a (distLaws (ℝ × ℝ)) Prod.fst Prod.snd (a,b)).mp
-    ⟨continuousAtBridge.mpr continuous_fst.continuousAt,
-      continuousAtBridge.mpr continuous_snd.continuousAt⟩
-  exact continuousAtBridge.mp (corollary_2_1_7_a (distLaws (ℝ × ℝ))
-    (example_1_1_6 _) example_1_1_4 hp h)
-
-theorem sliceEnvelopes {f : ℝ → ℝ → ℝ}
-    (h : Tendsto (fun p : ℝ × ℝ => f p.1 p.2) (𝓝 a ×ˢ 𝓝 b) (𝓝 L)) :
-    Tendsto (fun x => UpperAt (f x) b) (𝓝 a) (𝓝 (L : EReal)) ∧
-    Tendsto (fun x => LowerAt (f x) b) (𝓝 a) (𝓝 (L : EReal)) := by
-  have ht : Tendsto (fun p : ℝ × ℝ => (f p.1 p.2 : EReal))
-      (𝓝 a ×ˢ 𝓝 b) (𝓝 (L : EReal)) := (continuous_coe_real_ereal.tendsto _).comp h
-  have hle (x : ℝ) : LowerAt (f x) b ≤ UpperAt (f x) b := by
-    rw [upperAt_eq, lowerAt_eq]
-    exact liminf_le_limsup
-  have hlo : ∀ c : EReal, c < L → ∀ᶠ x in 𝓝 a, c < LowerAt (f x) b := by
-    intro c hc
-    obtain ⟨m, hcm, hm⟩ := exists_between hc
-    filter_upwards [(ht.eventually (lt_mem_nhds hm)).curry] with x hx
-    rw [lowerAt_eq]
-    exact hcm.trans_le (le_liminf_of_le (h := hx.mono (fun _ hk => hk.le)))
-  have hhi : ∀ c : EReal, L < c → ∀ᶠ x in 𝓝 a, UpperAt (f x) b < c := by
-    intro c hc
-    obtain ⟨m, hm, hmc⟩ := exists_between hc
-    filter_upwards [(ht.eventually (gt_mem_nhds hm)).curry] with x hx
-    rw [upperAt_eq]
-    exact (limsup_le_of_le (h := hx.mono (fun _ hk => hk.le))).trans_lt hmc
-  exact ⟨tendsto_order.mpr ⟨fun c hc => (hlo c hc).mono fun x hx => hx.trans_le (hle x), hhi⟩,
-    tendsto_order.mpr ⟨hlo, fun c hc => (hhi c hc).mono fun x hx => (hle x).trans_lt hx⟩⟩
-
-theorem exercise_2_2_9 (h : ContinuousAtIn euclideanDistance RealDistance F ![a,b]) :
-    Tendsto (fun x => UpperAt (fun y => F ![x,y]) b) (𝓝 a) (𝓝 (F ![a,b] : EReal)) ∧
-    Tendsto (fun y => UpperAt (fun x => F ![x,y]) a) (𝓝 b) (𝓝 (F ![a,b] : EReal)) ∧
-    Tendsto (fun x => LowerAt (fun y => F ![x,y]) b) (𝓝 a) (𝓝 (F ![a,b] : EReal)) ∧
-    Tendsto (fun y => LowerAt (fun x => F ![x,y]) a) (𝓝 b) (𝓝 (F ![a,b] : EReal)) := by
-  have hs := sliceEnvelopes (f := fun x y => F ![x,y]) (planeLimit h)
-  have ht := sliceEnvelopes (a := b) (b := a) (L := F ![a,b]) (f := fun y x => F ![x,y])
-    ((planeLimit h).comp tendsto_prod_swap)
-  exact ⟨hs.1, ht.1, hs.2, ht.2⟩
-
-abbrev IteratedUpperLowerLimits := @exercise_2_2_9
 
 def IteratedLimit (f : ℝ → ℝ → ℝ) (a b L : ℝ) : Prop :=
   ∃ g : ℝ → ℝ, (∀ᶠ x in 𝓝[≠] a, Tendsto (f x) (𝓝[≠] b) (𝓝 (g x))) ∧
