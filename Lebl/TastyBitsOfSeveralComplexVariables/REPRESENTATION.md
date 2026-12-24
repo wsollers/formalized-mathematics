@@ -796,6 +796,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   where the line and the isolated origin have different local
   dimensions. In higher codimension the proof supplies the missing
   reduction to the plane instead of assuming local parametrization.
+- For Exercise 6.6.7(a), generic simplicity means that the
+  roots are distinct on a dense family of base points. The
+  change of coordinates is inverted only near the origin. A
+  separate compactness argument on the closed remainder of
+  the bounded disc handles points far from the origin.
 - The structure sheaf is given directly by rings of sections,
   restrictions, identity and composition laws, and unique gluing
   on relative open covers. Its stalk uses the germ subring from

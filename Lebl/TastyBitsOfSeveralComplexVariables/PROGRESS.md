@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 278 modules and the book aggregate is
+The build target for all 279 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 183 source records
+[issue register](coverage/issues.json) tracks the 182 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 154 | 5 | 22 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 249 | 15 | 28 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 250 | 15 | 27 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1750** | **103** | **183** |
+| **Total** | **371 of 371 exercise headings** | **1751** | **103** | **182** |
 
 ## Chapter00
 
@@ -910,7 +910,7 @@ Source pages, drafts and records were reviewed as text and images only.
 
 The 292 records cover 66 exercise headings (9, 11, 4, 7, 9, 8, 11 and 7
 by section). The 87 exercise records include subparts, alternatives,
-counterexamples and intermediate claims: 80 drafts, 7 open. The distinct
+counterexamples and intermediate claims: 81 drafts, 6 open. The distinct
 exercise labels across Chapters 1–6 match the source: 66, 122, 42, 57, 18
 and 66. This is an inventory, not a count of solved exercises.
 
@@ -1300,6 +1300,12 @@ on relative open sets that are locally restrictions of ambient
 holomorphic functions. Restriction preserves ring operations,
 compatible sections glue uniquely, and restriction of germs
 identifies the quotient local ring with the stalk.
+
+In Exercise 6.6.7(a) (`exercise_6_6_7_a`), straightening the
+lines preserves the local division property of a reduced equation.
+Comparing with the reduced sheet product in both directions gives
+the full vertical order as the generic root count. Compactness
+excludes additional zeros in the rest of the prescribed disc.
 
 Open work includes singular-locus analyticity and dimension bounds, parametrization
 in higher codimension, and extension of singular germs.
