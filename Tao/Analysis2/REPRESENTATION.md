@@ -775,6 +775,11 @@ sine. The half-angle zero criterion gives uniqueness. The polar form
 then follows by normalization, and integer powers of the imaginary
 exponential give de Moivre’s identities.
 
+The supplied proof for `p104_l23` on PDF 104 defines secant and
+cosecant as reciprocals and uses the tangent and cotangent quotients.
+Each identity in `ReciprocalTrigonometricIdentities` requires a
+nonzero denominator before dividing the unit circle equality.
+
 On the open principal interval cosine is positive. The tangent endpoint
 limits and intermediate value theorem give a bijection, whose inverse
 derivative follows from Volume I. Integrate the geometric series at the

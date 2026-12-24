@@ -36,6 +36,7 @@
 | 4 | §4.6, PDF 95 line 37 through PDF 100 line 43, Exercises 4.6.1–11 | 58 | 0 | 0 |
 | 4 | §4.6, complex-valued functions, series and Exercise 4.6.12, PDF 100–101 | 17 | 0 | 0 |
 | 4 | §4.7 through Theorem 4.7.5 and Exercises 4.7.1–3, PDF 102–104, plus PDF 101 line 3 | 41 | 0 | 0 |
+| 4 | §4.7 reciprocal trigonometric functions on PDF 104, lines 23–25 | 1 | 0 | 0 |
 | 4 | §4.7 Exercises 4.7.4–9 on PDF 104–105, completing Chapter 4 | 18 | 0 | 0 |
 | 5 | Chapter 5 opening and §5.1 through the continuity examples, Exercise 5.1.1 on PDF 107–109 | 26 | 0 | 1 |
 | 5 | §5.1 from Lemma 5.1.5 and Exercises 5.1.2–3 on PDF 109–110 | 9 | 0 | 0 |
@@ -78,7 +79,7 @@
 | 8 | §8.5 inequality (8.2) and the covering argument on PDFs 200 and 202–203 | 13 | 0 | 2 |
 | 8 | §8.5 nonnegative Fubini and the reductions on PDFs 200–202 | 10 | 0 | 0 |
 | 8 | §8.5 signed Fubini and the exceptional section on PDFs 199–200 | 5 | 0 | 0 |
-| **Total** | **1742 records** | **1721** | **0** | **21** |
+| **Total** | **1743 records** | **1722** | **0** | **21** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
