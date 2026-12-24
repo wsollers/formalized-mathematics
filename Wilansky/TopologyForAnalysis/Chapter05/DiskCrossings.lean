@@ -38,7 +38,8 @@ private theorem limitPoint (offset angle : ℝ) {domain : Set ℝ}
 
 private theorem continuousStrand (offset : ℝ) {domain : Set ℝ} (away : ∀ x ∈ domain, x ≠ 0) :
     ContinuousOn (strand offset) domain := by
-  have wave : ContinuousOn (fun x : ℝ => Real.sin x⁻¹) domain := (continuousOn_id.inv₀ away).sin
+  have wave : ContinuousOn (fun x : ℝ => Real.sin x⁻¹) domain :=
+    Real.continuous_sin.comp_continuousOn (continuousOn_id.inv₀ away)
   unfold strand
   exact continuousOn_id.prodMk (((continuousOn_const.sub continuousOn_id).mul
     (wave.add continuousOn_const)).div_const _)
@@ -72,7 +73,9 @@ private theorem connectedHorizontal : IsPreconnected horizontal := by
     simpa only [Real.sin_pi_div_two,add_zero] using
       limitPoint 0 (Real.pi/2) (domain := Ioc 0 1) Ioo_subset_Ioc_self
   have extended := right.subset_closure (subset_insert _ _) (insert_subset limit subset_closure)
-  simpa only [union_insert_of_mem tip] using left.union (0,1/2) tip (mem_insert _ _) extended
+  have whole := left.union (0,1/2) tip (mem_insert _ _) extended
+  rw [union_insert,insert_eq_of_mem (mem_union_left (strand 0 '' Ioc 0 1) tip)] at whole
+  exact whole
 
 private def disk := {p : ℝ × ℝ | p.1^2 + p.2^2 ≤ 1}
 
