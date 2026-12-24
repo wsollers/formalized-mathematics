@@ -1,10 +1,10 @@
-import Tao.Analysis2.Chapter03.Pointwise
+import Tao.Analysis2.Chapter03.ShrinkingPulse
 import Tao.Analysis1.Chapter11.Fundamental
 import Tao.Analysis1.Chapter11.Monotone
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecificLimits.Normed
 
-/-! Example 3.2.6. Shrinking supports, a continuous variant, and the moving bump (PDF 57–58).
+/-! Example 3.2.6. The continuous variant and the moving bump (PDF 57–58).
 All integrals here use Analysis I's Riemann sums. -/
 
 namespace Tao.Analysis2.Chapter03
@@ -14,36 +14,8 @@ noncomputable section
 open Chapter01 Filter Set Topology Tao.Analysis1.Chapter10 Tao.Analysis1.Chapter11
 open scoped Classical
 
-def shrinkingPulse (n : ℕ) : ℝ → ℝ :=
-  (Icc (1 / (2 * n : ℝ)) (1 / n)).indicator (fun _ => 2 * n)
-
-theorem pulseIntegral (n : ℕ) (hn : 0 < n) : RI UnitSegment (shrinkingPulse n) 1 := by
-  have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
-  have hp : (0 : ℝ) < n := by positivity
-  have hl : (1 : ℝ) / (2*n) ≤ 1 / n := one_div_le_one_div_of_le hp (by linarith)
-  have hu : (1 : ℝ) / n ≤ 1 := by simpa using one_div_le_one_div_of_le zero_lt_one hn'
-  have h := RIcc hl (2*n)
-  rw [show (2*n : ℝ) * (1 / n - 1 / (2*n)) = 1 by field_simp; ring] at h
-  exact theorem_11_4_1_g h boxCC (Icc_subset_Icc (by positivity) hu)
-
 theorem zeroIntegral {a b : ℝ} (h : a ≤ b) : RI (Icc a b) (fun _ => 0) 0 := by
   simpa only [zero_mul] using RIcc h 0
-
-theorem example_3_2_6 :
-    PointwiseIn RealDistance (fun n (x : UnitSegment) => shrinkingPulse n x) (fun _ => 0) ∧
-    (∀ n : ℕ, 0 < n → RI UnitSegment (shrinkingPulse n) 1) ∧
-    RI UnitSegment (fun _ => 0) 0 ∧ (1 : ℝ) ≠ 0 := by
-  refine ⟨fun x => convergenceBridge.mpr ?_,pulseIntegral,zeroIntegral zero_le_one,one_ne_zero⟩
-  apply tendsto_const_nhds.congr'
-  rcases x.property.1.eq_or_lt with hx|hx
-  · filter_upwards [eventually_gt_atTop (0 : ℕ)] with n hn
-    exact (indicator_of_notMem (fun h => (show 0 < (1 : ℝ) / (2*n) by positivity).not_ge
-      (h.1.trans hx.ge)) _).symm
-  · filter_upwards [(tendsto_const_div_atTop_nhds_zero_nat (1 : ℝ)).eventually
-      (gt_mem_nhds hx)] with n hn
-    exact (indicator_of_notMem (fun h => hn.not_ge h.2) _).symm
-
-abbrev ShrinkingPulseLosesArea := example_3_2_6
 
 def smoothPulse (n : ℕ) (x : ℝ) := 2 * (((n : ℝ) + 1) * x^n) * (1 - x^(n+1))
 

@@ -493,9 +493,27 @@ the inner limit equals one, so the resulting sequence is constant.
 With x fixed in [0,1), the inner limit equals the endpoint function,
 whose limit from the left is zero. The argument identifies each
 `limUnder` value using the corresponding convergence proof.
-In Example 3.2.6 the rectangular pulse has support [1/(2n),1/n].
-All integrals use Analysis I Chapter 11. The suggested continuous variant
-is supplied here by differentiating x^(n+1)(2−x^(n+1)) on [0,1].
+
+Example 3.2.6 uses a local Darboux definition of the Riemann integral
+on a closed interval. `StepArea` calculates a finite step function’s
+area from open cells by height times length, joining adjacent pieces.
+Their finitely many endpoints can have arbitrary values. Equivalently
+one can include each endpoint as a singleton cell of length zero.
+`StepArea.cut` inserts a partition point without changing the sum.
+`StepArea.mono` uses these cuts to compare step functions on different
+partitions. `RiemannArea` requires boundedness and the same real number
+as the least upper bound of lower step areas and greatest lower bound
+of upper step areas. Both comparisons include the endpoints. A step
+function bounds itself from both sides, so its area is its integral.
+
+For the rectangular pulse, the middle cell has width 1/(2n) and
+height 2n. The cells on either side contribute zero. Every fixed x > 0
+eventually lies to the right of the support, and zero always lies to
+its left for n ≥ 1. The zero limit therefore has integral zero.
+
+The suggested continuous variant is supplied here by differentiating
+x^(n+1)(2−x^(n+1)) on [0,1]. It and the moving bump still use the
+first volume’s Riemann integral.
 The moving bump uses convergence of symmetric Riemann truncations with
 real radii increasing to infinity. The geometric sums in Exercise 3.2.2
 start at exponent one. In the open-interval case, restoring the
