@@ -620,6 +620,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   and vanishes on the full domain. The two conclusions concern the
   same barred degree and use the same column complex. The regular
   Laurent part is the inner Cauchy integral from Exercise 1.2.4.
+- For the local step of Exercise 4.4.22, `LeviSlice.Signature` uses
+  a complex tangent frame and the associated Hermitian matrix as in
+  Lemma 2.3.9. In ambient dimension n+2 a single distinguished index
+  has a negative eigenvalue and the remaining n indices have positive
+  eigenvalues. The oriented defining function includes boundary
+  membership. The polyradii vary independently below a common bound.
 - An `AffineChart k n` has a split injection and a chosen left inverse.
   Its intrinsic dimension is k, not n−k. The adapted face has coordinate
   zero fixed to a complex constant; `Fin.succEmb` inserts the remaining
