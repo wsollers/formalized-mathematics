@@ -43,9 +43,12 @@ abbrev FinerTopologyPreservesJointContinuity := @problem_13_1_6 -- 302:17-18 | J
 
 lemma compactInduced (bundle : F → C(X,Y)) :
     CompactTests (fun f => ⇑(bundle f)) = induced bundle inferInstance := by
-  refine le_antisymm (Continuous.le_induced ?_) ?_
-  · rw [ContinuousMap.continuous_compactOpen]
-    exact fun _ compact _ opened => openWindow compact opened
+  apply le_antisymm
+  · letI := CompactTests (fun f => ⇑(bundle f))
+    apply Continuous.le_induced
+    rw [ContinuousMap.continuous_compactOpen]
+    exact fun K compact G opened =>
+      openWindow (read := fun f => ⇑(bundle f)) (tests := {K | IsCompact K}) (S := K) compact opened
   · letI := induced bundle inferInstance
     apply le_generateFrom_iff_subset_isOpen.mpr
     rintro _ ⟨K,compact,G,opened,rfl⟩
@@ -74,8 +77,10 @@ theorem p300_l15_corrected {x : X} {f : F} {K : Set X} {G : Set Y}
     (compact : IsCompact K) (near : K ∈ 𝓝 x) (opened : IsOpen G) (maps : MapsTo (read f) K G) :
     letI := CompactTests read
     Window read K G ×ˢ K ∈ 𝓝 (f,x) ∧
-      MapsTo (fun p : F × X => read p.1 p.2) (Window read K G ×ˢ K) G :=
-  ⟨prod_mem_nhds ((openWindow compact opened).mem_nhds maps) near,
+      MapsTo (fun p : F × X => read p.1 p.2) (Window read K G ×ˢ K) G := by
+  letI := CompactTests read
+  have window : IsOpen (Window read K G) := openWindow (tests := {K | IsCompact K}) compact opened
+  exact ⟨prod_mem_nhds (window.mem_nhds maps) near,
     fun _ member => member.1 member.2⟩
 abbrev CompactWindowRectangleIsNeighborhood := @p300_l15_corrected -- 300:9-17 | The compact test produces a neighborhood rectangle on which evaluation stays in the target.
 
@@ -127,7 +132,7 @@ theorem problem_13_1_101 {family : D → F} {l : Filter D} {f : F}
   intro K compact G opened maps
   by_contra notEventually
   let bad := {i | ¬ MapsTo (read (family i)) K G}
-  have often : ∃ᶠ i in l, i ∈ bad := by simpa [Frequently,bad] using notEventually
+  have often : ∃ᶠ i in l, i ∈ bad := by simpa [Filter.Frequently,bad] using notEventually
   let failures := l ⊓ 𝓟 bad
   haveI : failures.NeBot := frequently_iff_neBot.mp often
   have choice (i : D) (fails : i ∈ bad) : ∃ x : K, read (family i) x ∉ G := by
@@ -143,8 +148,8 @@ theorem problem_13_1_101 {family : D → F} {l : Filter D} {f : F}
   have evaluation : Continuous (JointMap read K) := joint K compact
   obtain ⟨A,nearA,B,nearB,inside⟩ := mem_nhds_prod_iff.mp
     ((opened.preimage evaluation).mem_nhds (x := (f,x)) (maps x.property))
-  have fails : ∀ᶠ j in failures, j ∈ bad := inf_le_right (mem_principal_self _)
-  have near : ∀ᶠ j in failures, family j ∈ A := inf_le_left (limit nearA)
+  have fails : ∀ᶠ j in failures, j ∈ bad := mem_inf_of_right (mem_principal_self bad)
+  have near : ∀ᶠ j in failures, family j ∈ A := mem_inf_of_left (mem_map.mp (limit nearA))
   obtain ⟨j,point,failed,good⟩ := ((mapClusterPt_iff_frequently.mp cluster B nearB).and_eventually
     (fails.and near)).exists
   have value : read (family j) (points j) ∈ G :=
@@ -169,6 +174,7 @@ abbrev CoarsestJointTopologyOnBothClasses := @theorem_13_1_1 -- 300:54-301:10 | 
 theorem corollary_13_1_1 [LocallyCompactSpace X] [RegularSpace X]
     (members : ∀ f, Continuous (read f)) :
     IsGreatest {t | Joint read t univ} (CompactTests read) := by
+  letI : LocallyCompactSpace (univ : Set X) := isOpen_univ.locallyCompactSpace
   refine ⟨lemma_13_1_1 members, fun t joint => lemma_13_1_2 fun K _ => ?_⟩
   letI := t
   have includePoints : Continuous (fun x : K => (⟨x.val,mem_univ _⟩ : (univ : Set X))) :=
