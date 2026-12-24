@@ -137,6 +137,8 @@ gap between consecutive sums. The dependent notation in §3.5 now
 writes these same finite sums and their limits explicitly.
 In §3.3 the empty target exposes an exception to the covering ball
 criterion. Both formulations of boundedness preservation are proved.
+The footnote to Definition 3.4.2 (`p063_l44`) now constructs the
+bounded function set locally from single-valued graphs.
 
 Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
 a corrected derivative formula for C¹ factors have both been checked.

@@ -1,6 +1,5 @@
 import Tao.Analysis2.Chapter03.LimitLaws
 import Tao.Analysis2.Chapter03.UniformMetric
-import Tao.Analysis1.Chapter03.Families
 
 /-! Exercise 3.4.4. Finite intersections of evaluation cylinders (PDF 64). -/
 
@@ -15,10 +14,22 @@ variable {X Y : Type*} {ρ : Y → Y → ℝ}
 
 theorem p063_l44 (X : Type*) (ρ : Y → Y → ℝ) :
     ∃ B : Set (X → Y), B = BoundedFunctions X ρ ∧ ∀ f, f ∈ B ↔ BoundedRangeIn ρ f := by
-  obtain ⟨F,hF⟩ := Tao.Analysis1.Chapter03.axiom_3_10 X Y
-  obtain ⟨B,hB⟩ := Tao.Analysis1.Chapter03.axiom_3_5 F (BoundedRangeIn ρ)
-  have h (f) : f ∈ B ↔ BoundedRangeIn ρ f := (hB f).trans (and_iff_right (hF f))
-  exact ⟨B,Set.ext h,h⟩
+  -- Specify the total single-valued relations inside the power set of X × Y.
+  let graphs := {G ∈ 𝒫 (univ : Set (X × Y)) | ∀ x : X, ∃! y : Y, (x, y) ∈ G}
+  let asMap (G : graphs) (x : X) : Y := (G.property.2 x).exists.choose
+  have allMaps (f : X → Y) : f ∈ range asMap := by
+    let graph : Set (X × Y) := {p | p.2 = f p.1}
+    have isGraph : graph ∈ graphs := by
+      refine ⟨mem_powerset (subset_univ _), fun x => ?_⟩
+      exact ⟨f x, rfl, fun _ member => member⟩
+    let G : graphs := ⟨graph, isGraph⟩
+    refine ⟨G, ?_⟩
+    funext x
+    exact (G.property.2 x).exists.choose_spec
+  let B := {f ∈ range asMap | BoundedRangeIn ρ f}
+  have membership (f : X → Y) : f ∈ B ↔ BoundedRangeIn ρ f :=
+    ⟨fun member => member.2, fun bounded => ⟨allMaps f, bounded⟩⟩
+  exact ⟨B, Set.ext membership, membership⟩
 
 abbrev BoundedFunctionSetBySpecification := @p063_l44
 

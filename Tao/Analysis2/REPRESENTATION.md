@@ -565,9 +565,15 @@ the closed subspace of continuous maps.
 The footnote on PDF 63 and the reference in Exercise 3.4.4 name the
 power set and specification axioms. The available Analysis I volume
 numbers the function-space and specification results 3.10 and 3.5.
-The proof uses those results by content. A finite set of pairs of
-arguments and open target sets specifies the finite intersection of
-cylinders, allowing more than one constraint at the same argument.
+For `p063_l44`, specify the total single-valued relations in the
+power set of X × Y. Each relation has a unique output at every input.
+Taking these outputs gives a map, and the graph of any f recovers f
+by function extensionality. Restrict this set of maps to bounded
+ranges. The construction also covers empty domains and codomains.
+
+A finite set of pairs of arguments and open target sets specifies
+the finite intersection of cylinders, allowing more than one
+constraint at the same argument.
 
 ## §3.5 Series and the Weierstrass M-test
 
