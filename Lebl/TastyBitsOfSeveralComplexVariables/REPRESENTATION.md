@@ -562,6 +562,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   of the local functions near each boundary point. No convexity of
   their interior intersections is assumed.
 
+- In Exercise 4.3.6, `MovingCut.point z t` places the two entries
+  of z in the first two coordinates and t in the third. Relative
+  compactness requires the closure of the omitted slice in ℂ² to be
+  compact and contained in the corresponding slice of U. The norm on
+  ℂ² in the moving slit is the sup norm. Both domains are connected.
+
 ### Forms and extension (§§4.4–4.5)
 
 - `Block n` is a finite set of `Fin n` indices, read in increasing order.

@@ -140,6 +140,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Cousin
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Meromorphic
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Divisors
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Logarithms
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.MovingCut
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.PrescribedZeros
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Obstruction
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.PoleClasses

@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 316 modules and the book aggregate is
+The build target for all 317 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 121 source records
 that remain open.
@@ -20,7 +20,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 254 | 8 | 3 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
-| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 186 | 4 | 34 |
+| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 187 | 4 | 34 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1819** | **104** | **121** |
+| **Total** | **371 of 371 exercise headings** | **1820** | **104** | **121** |
 
 ## Chapter00
 
@@ -1077,9 +1077,9 @@ line only and leaves Lewy’s nowhere-solvable equation unresolved.
 
 ## Chapter04
 
-The 224 records account for 57 exercise headings (4, 4, 8, 23, 12 and 6
+The 225 records account for 57 exercise headings (4, 4, 8, 23, 12 and 6
 by section), including both parts of 4.1.3, 4.2.3, 4.3.7 and 4.6.1.
-The 77 exercise records include 64 drafts, one direct reference and 12
+The 78 exercise records include 65 drafts, one direct reference and 12
 open records. They distinguish individual conclusions, restricted versions
 and counterexamples from the unqualified claims.
 
@@ -1202,8 +1202,22 @@ The [note after Exercise 4.3.4](Chapter04/InwardCollar.lean) on p. 137
 Connectedness and smoothness of the boundary remain in force. The
 compact support argument works without a sign condition on the Levi form.
 
-**Open:** Extension with varying two-dimensional fibers,
-invariance under general coordinate changes, Cartan and Malgrange
+The [counterexample to Exercise 4.3.6](Chapter04/MovingCut.lean)
+on p. 137 (`exercise_4_3_6_counterexample`) adapts the moving slit
+of Exercise 2.1.15. In U = ℂ² × ℂ* retain the points (z,t) for which
+t(1 + i‖z‖) lies in the slit plane. Changing the last coordinate to
+this product gives a homeomorphism from the remaining domain W onto
+ℂ² times the slit plane, so W is connected. For fixed nonzero t the
+omitted points must satisfy Re(t)‖z‖ + Im(t) = 0, which confines the
+closed omitted set to a single compact sphere when it is nonempty.
+
+On W the difference of principal logarithms
+log(t(1 + i‖z‖)) − log(1 + i‖z‖) is continuous with exponential t,
+hence holomorphic. At z = 0 it is the principal logarithm of t.
+Remark 2.1.3 rules out even a continuous extension to U. The printed
+assertion (`exercise_4_3_6`) remains open as false.
+
+**Open:** Invariance under general coordinate changes, Cartan and Malgrange
 vanishing, the ball and punctured-product cases, and the
 topological classification of multiplicative
 obstructions remain incomplete. No proof uses these as axioms.
