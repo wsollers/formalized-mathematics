@@ -616,4 +616,37 @@ theorem theorem_B_27 (h : Essential U f a) (w : W ∈ 𝓝 a) :
   exact Classical.byContradiction (Picard.twoMissing h w ne missing)
 abbrev GreatPicard := @theorem_B_27
 
+-- A finite exceptional fibre can be deleted by shrinking the
+-- neighborhood. Two such fibres, even for different neighborhoods,
+-- would contradict Great Picard on their common smaller neighborhood.
+theorem p212_l53 (h : Essential U f a) :
+    ∃ b : ℂ, ∀ c ≠ b, ∀ V ∈ 𝓝 a, {z ∈ V \ {a} | f z = c}.Infinite := by
+  have shrink (c : ℂ) (V : Set ℂ) (v : V ∈ 𝓝 a)
+      (finite : {z ∈ V \ {a} | f z = c}.Finite) :
+      ∃ T ∈ 𝓝 a, c ∉ f '' (T \ {a}) := by
+    let S := {z ∈ V \ {a} | f z = c}
+    have outside : a ∉ S := fun e => e.1.2 rfl
+    refine ⟨V ∩ Sᶜ,inter_mem v (finite.isClosed.compl_mem_nhds outside),?_⟩
+    rintro ⟨z,hz,eq⟩
+    exact hz.1.2 ⟨⟨hz.1.1,hz.2⟩,eq⟩
+  by_cases all : ∀ c : ℂ, ∀ V ∈ 𝓝 a, {z ∈ V \ {a} | f z = c}.Infinite
+  · exact ⟨0,fun c _ => all c⟩
+  simp only [Set.Infinite,not_forall,not_not] at all
+  obtain ⟨b,V,v,finite⟩ := all
+  obtain ⟨T,t,miss⟩ := shrink b V v finite
+  refine ⟨b,fun c ne W w fin => ?_⟩
+  obtain ⟨S,s,avoid⟩ := shrink c W w fin
+  have jointB : b ∉ f '' ((T ∩ S) \ {a}) := by
+    rintro ⟨z,hz,e⟩
+    exact miss ⟨z,⟨hz.1.1,hz.2⟩,e⟩
+  have jointC : c ∉ f '' ((T ∩ S) \ {a}) := by
+    rintro ⟨z,hz,e⟩
+    exact avoid ⟨z,⟨hz.1.2,hz.2⟩,e⟩
+  rcases theorem_B_27 h (inter_mem t s) with full|⟨x,exception⟩
+  · exact jointB (by rw [full]; exact mem_univ b)
+  rw [exception] at jointB jointC
+  simp only [mem_compl_iff,mem_singleton_iff,not_not] at jointB jointC
+  exact ne (jointC.trans jointB.symm)
+abbrev InfiniteFibresNearEssentialSingularity := @p212_l53
+
 end Lebl.TastyBitsOfSeveralComplexVariables.AppendixB

@@ -131,7 +131,6 @@
     {"id":"p211_l27","pdf":[211,211],"lines":[26,28],"issue":"A finite principal part may be empty. The zero function refutes an unqualified implication to a pole; the finite nonzero case is separate."},
     {"id":"p212_l36_zero","pdf":[212,212],"lines":[34,36],"issue":"At a zero, a vanishing holomorphic weight can cancel the logarithmic derivative pole. The residue identity holds without a nonvanishing hypothesis."},
     {"id":"p212_l36_pole","pdf":[212,212],"lines":[36,38],"issue":"At a pole the same unconditional simple-pole assertion fails: the zero weight makes the product identically zero, even for the reciprocal germ."},
-    {"id":"p212_l53","pdf":[212,212],"lines":[53,54],"issue":"Density does not supply infinitely many preimages accumulating at the puncture for all but one value. This needs a Picard argument."},
     {"id":"theorem_B_30","pdf":[213,213],"lines":[10,19],"issue":"No rational approximation and pole-moving construction for a compact subset of an arbitrary open set with allowed poles meeting each spherical complementary component."},
     {"id":"theorem_B_31","pdf":[213,213],"lines":[20,27],"issue":"No polynomial approximation for data only continuous on the compact set and holomorphic on its interior, with connected complement. The interval result is not sufficient."},
     {"id":"theorem_B_35","pdf":[214,214],"lines":[29,32],"issue":"The sharp example rules out any larger constant. A universal inclusion for injective holomorphic maps requires an independent distortion or area estimate."},
