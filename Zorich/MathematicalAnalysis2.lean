@@ -80,3 +80,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.ReciprocalIntegrals
 import Zorich.MathematicalAnalysis2.Chapter10.LinearTransformations
 import Zorich.MathematicalAnalysis2.Chapter10.MultilinearTransformations
 import Zorich.MathematicalAnalysis2.Chapter10.BilinearAndTrilinear
+import Zorich.MathematicalAnalysis2.Chapter10.ProductLinearity

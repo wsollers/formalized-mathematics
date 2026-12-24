@@ -1150,3 +1150,13 @@ three variables, respectively. The supplied check writes out
 Definition 1 separately in every position. Conversely the two or
 three tests imply Definition 2 by considering each possible index
 of Fin 2 or Fin 3. The factors may be different vector spaces.
+
+PDF 66:29–32 points to Examples 9–11. The supplied proof uses
+the coordinate decomposition (10.20) from Example 9, expressed
+as a sum of vectors supported on individual axes. With at least
+two coordinates, each such vector has a zero entry. A separately
+linear map sends it to zero. If the map is linear on the product,
+it sends the sum to zero as well. On two copies of the scalar
+field, multiplication is separately linear and projection is
+linear on the product. Both take the value one at (1,1), so
+neither can satisfy the other condition.
