@@ -599,9 +599,12 @@ following the theorem, `AbsolutelyConvergentNumericalSeries` asks
 for convergence of the series of absolute values. Each sup norm
 is nonnegative by `p066_l11`, so the same Cauchy bound applies.
 Only boundedness is needed to obtain a uniform limit here.
-The geometric example uses the root test
-at initial label one, with the degree of each root matching its
-exponent.
+For Example 3.5.8 the local root test `seriesOfRootBound`
+raises the bound on each root to its positive degree and compares
+both series of partial sums with the geometric series from
+Example 3.5.4. Completeness gives convergence in each case.
+At initial label one the degree of each root of r^(i + 1) is
+i + 1, so the root is exactly r.
 
 ## §3.6 Uniform convergence and integration
 

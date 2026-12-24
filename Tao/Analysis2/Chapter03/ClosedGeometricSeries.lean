@@ -6,7 +6,7 @@ namespace Tao.Analysis2.Chapter03
 
 noncomputable section
 
-open Chapter01 Chapter02 Set Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
+open Chapter01 Chapter02 Set
 
 variable {r : ℝ}
 
@@ -30,17 +30,11 @@ theorem p066_l26 (hr : 0 < r) (n : ℕ) :
 abbrev NormOfPowerOnClosedSegment := @p066_l26
 
 theorem p066_l27 (hr : 0 < r) (hr' : r < 1) :
-    Absolute (fun i : ℕ => r^(i+1)) ∧ SeriesConverges (fun i : ℕ => r^(i+1)) := by
-  apply theorem_7_5_1_a 1
-  have ht : UpperLimit (LabelledRoots 1 (fun i : ℕ => r^(i+1))) ≤ (r : EReal) := by
-    apply (aboveInf _ 0).trans
-    apply upperBound
-    intro i _
-    apply EReal.coe_le_coe_iff.mpr
-    change |r^(0+i+1)| ^ (((i+0+1 : ℕ) : ℝ)⁻¹) ≤ r
-    rw [zero_add,add_zero,abs_of_nonneg (pow_nonneg hr.le _),
-      Real.pow_rpow_inv_natCast hr.le (by omega : i+1 ≠ 0)]
-  exact ht.trans_lt (by exact_mod_cast hr')
+    AbsolutelyConvergentNumericalSeries (fun i : ℕ => r^(i+1)) ∧
+    NumericalSeriesConverges (fun i : ℕ => r^(i+1)) := by
+  apply seriesOfRootBound hr.le hr'
+  intro i
+  rw [abs_of_nonneg (pow_nonneg hr.le _), Real.pow_rpow_inv_natCast hr.le (Nat.succ_ne_zero i)]
 
 abbrev GeometricNormRootTest := @p066_l27
 
@@ -49,7 +43,7 @@ theorem example_3_5_8 (hr : 0 < r) (hr' : r < 1) :
     ContinuousIn dist RealDistance (fun x : ↥(centeredSegment r) => (x : ℝ)/(1-x)) := by
   have he : normTerms (centeredPower r) = fun i => r^(i+1) :=
     funext fun i => (p066_l26 hr (i+1)).2.2
-  have hs : SeriesConverges (normTerms (centeredPower r)) := by
+  have hs : NumericalSeriesConverges (normTerms (centeredPower r)) := by
     rw [he]
     exact (p066_l27 hr hr').2
   obtain ⟨f,hf,hc⟩ := theorem_3_5_7 (distLaws _) (fun n _ => (p066_l26 hr n).2.1)

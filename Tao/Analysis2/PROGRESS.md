@@ -145,8 +145,10 @@ Theorem 3.5.7 (`theorem_3_5_7`) uses that estimate and completeness
 of the bounded continuous function space within this volume.
 The absolute convergence form on PDF 66 (`p066_l23`) uses
 nonnegativity of the sup norms and completeness of the bounded
-function space. The legacy root test import still supplies the
-geometric example that follows.
+function space. For `p066_l27` the root test is now proved locally
+for roots uniformly bounded by a real number below one. The
+geometric example applies it with all roots equal to r. Chapters
+1–2 and §§3.1–3.5 no longer import any other textbook.
 
 Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
 a corrected derivative formula for C¹ factors have both been checked.
