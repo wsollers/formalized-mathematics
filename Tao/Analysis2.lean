@@ -195,3 +195,10 @@ import Tao.Analysis2.Chapter06.DifferentiabilityFromPartials
 import Tao.Analysis2.Chapter06.DerivativeMatrix
 import Tao.Analysis2.Chapter06.DerivativeMatrixExamples
 import Tao.Analysis2.Chapter06.ZeroDerivative
+import Tao.Analysis2.Chapter06.CompositionError
+import Tao.Analysis2.Chapter06.MultivariableChainRule
+import Tao.Analysis2.Chapter06.CurveDerivatives
+import Tao.Analysis2.Chapter06.CurveChainRule
+import Tao.Analysis2.Chapter06.GradientPair
+import Tao.Analysis2.Chapter06.GradientRules
+import Tao.Analysis2.Chapter06.RadiusDerivative

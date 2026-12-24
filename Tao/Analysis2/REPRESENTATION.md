@@ -1029,3 +1029,22 @@ explicitly. Failure of additivity excludes a derivative and therefore
 the joint partial continuity hypothesis. Exercise 6.3.4 uses the
 one-dimensional mean value theorem on segments. Local constancy
 and §2.4 connectedness settle the extra challenge.
+
+## §6.4 Chain rule
+
+The sequence test of Proposition 3.1.5 is applied to the normed
+remainder. The two linear estimates of Exercise 6.1.4 control the
+inner displacement and the second map applied to the first remainder.
+The formula recovering absolute remainder from relative error holds
+even at zero displacement. This handles sequences revisiting the
+intermediate base point and also proves the rule on relative domains.
+
+The one-dimensional specialization converts a real domain to the
+corresponding set of one-component rows. This proves the full relative
+version from Volume I. The same construction handles a curve with
+arbitrary target dimension. For scalar gradients the matrix for a
+pair stacks the two rows. Multiplication, addition, subtraction and
+division after that pair all use the proved chain rule. Division is
+differentiated on the open set where its second coordinate is nonzero.
+In Exercise 6.4.5 apply the curve rule to squared distance and then
+take the ordinary derivative of the positive square root.
