@@ -232,7 +232,7 @@ theorem problem_6_5_114 :
       (induced id t ⊓ induced id u) u id := by
   refine ⟨⊥,⊤,fun quotient => ?_⟩
   obtain ⟨⟨same⟩,_⟩ := quotient
-  rw [@induced_id Bool ⊥,@induced_id Bool ⊤,inf_top,@coinduced_id Bool ⊥] at same
+  rw [@induced_id Bool ⊥,@induced_id Bool ⊤,inf_of_le_left le_top,@coinduced_id Bool ⊥] at same
   exact boolTopologiesDiffer same.symm
 abbrev SecondWeakTestNeedNotBeQuotient := problem_6_5_114
 
