@@ -866,3 +866,13 @@ define the self-map. Replacing q by (1+q)/2 covers q = 0
 under Zorich’s positive-factor convention. The fixed point
 equation then gives the unique root and the iterates in
 the interval are exactly the real recurrence (9.26).
+
+In §9.7.1 Problem 1 the strict inequality has to exclude equal
+inputs. On the complete half-line [1,∞), adding the reciprocal
+multiplies each nonzero distance by 1 − 1/(xy) and moves each
+point to the right. The absence of a fixed point also rules out
+a uniform contraction factor by the contraction principle.
+Problem 2(a) needs the same nonemptiness condition as the
+principle. The image of a fixed point of the iterate is also
+fixed by that iterate. Its uniqueness suffices without any
+continuity hypothesis on the original map.

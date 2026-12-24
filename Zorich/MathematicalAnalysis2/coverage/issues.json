@@ -20,7 +20,9 @@
     {"id":"p055_l06","pdf":[55,55],"lines":[6,15],"issue":"The scan uses t on the left but x in the polynomials on the right. The second iterate at zero for initial value one differs from the expression evaluated at one. Use the same argument throughout.","counterexample":"p055_l06_obstruction","correction":"p055_l06_corrected"},
     {"id":"example_9_7_3","pdf":[55,55],"lines":[23,44],"issue":"Positive derivative and convexity on the stated interval leave the behavior beyond it unspecified. A starting point to the left of the root can jump beyond the right endpoint. The supplied two-cycle refutes convergence itself. The figure starts on the right of the root.","counterexample":"example_9_7_3_obstruction","correction":"example_9_7_3_corrected"},
     {"id":"p056_l24","pdf":[56,56],"lines":[24,27],"issue":"In the mean-value formula the multiplier omits the derivative of the identity term in (9.27). For f(x) = x the printed right side is the input distance but both images coincide.","counterexample":"p056_l24_obstruction","correction":"p056_l24_corrected"},
-    {"id":"p056_l32","pdf":[56,56],"lines":[28,41],"issue":"The derivative bound (9.29) omits the same identity term. It fails at a start inside I with nonzero derivative. On [3,4] with x₀ = 0 and f equal to the identity below 2 and zero thereafter, both printed conditions hold but A fixes every point.","counterexample":"p056_l32_obstruction","correction":"p056_l38"}
+    {"id":"p056_l32","pdf":[56,56],"lines":[28,41],"issue":"The derivative bound (9.29) omits the same identity term. It fails at a start inside I with nonzero derivative. On [3,4] with x₀ = 0 and f equal to the identity below 2 and zero thereafter, both printed conditions hold but A fixes every point.","counterexample":"p056_l32_obstruction","correction":"p056_l38"},
+    {"id":"exercise_9_7_1","pdf":[57,57],"lines":[4,7],"issue":"On a nonempty space the displayed strict inequality is impossible on the diagonal. The intended comparison is for distinct points.","counterexample":"exercise_9_7_1_obstruction","correction":"exercise_9_7_1_corrected"},
+    {"id":"exercise_9_7_2_a","pdf":[57,57],"lines":[8,10],"issue":"The empty complete metric space has a contracting first iterate and no fixed point.","counterexample":"exercise_9_7_2_a_obstruction","correction":"exercise_9_7_2_a_corrected"}
   ],
   "exclusions": [
     {"id":"front_matter","pdf":[1,17],"reason":"Cover, publication details, prefaces, contents and blank page."},
@@ -103,6 +105,7 @@
     {"id":"p055_l01","pdf":[55,55],"printed":["38","38"],"lines":[1,2],"reason":"Running head."},
     {"id":"p055_l18","pdf":[55,55],"printed":["38","38"],"lines":[18,22],"reason":"Historical naming and attribution of the contraction mapping principle."},
     {"id":"p056_l01","pdf":[56,56],"printed":["39","39"],"lines":[1,2],"reason":"Running head."},
-    {"id":"p056_l42","pdf":[56,56],"printed":["39","39"],"lines":[42,45],"reason":"Historical footnote on Newton–Kantorovich terminology and biography."}
+    {"id":"p056_l42","pdf":[56,56],"printed":["39","39"],"lines":[42,45],"reason":"Historical footnote on Newton–Kantorovich terminology and biography."},
+    {"id":"p057_l01","pdf":[57,57],"printed":["40","40"],"lines":[1,3],"reason":"Running head and exercise section heading."}
   ]
 }
