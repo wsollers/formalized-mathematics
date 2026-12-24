@@ -55,15 +55,31 @@ private lemma triangle_domain : Chapter00.p006_l08 triangle := by
   rw [e]
   exact punctured_convex.1.2.image _ blow_diff.continuous.continuousOn
 
-theorem exercise_2_6_10_a : p098_l96 triangle := by
-  refine transport_hull triangle_domain punctured_convex ?_ blow_diff.differentiableOn
-    ratio_maps blow_maps ratio_left
+private lemma ratio_diff : DifferentiableOn ℂ ratio triangle := by
   apply differentiableOn_pi.mpr
   intro i
   fin_cases i
   · simp [ratio]; fun_prop
-  · simp only [ratio,Matrix.cons_val_one,div_eq_mul_inv]
-    exact DifferentiableOn.mul (by fun_prop) ((show DifferentiableOn ℂ (fun z : Space 2 => z 0) triangle by fun_prop).inv fun _ hx => first_ne hx)
+  · simp only [ratio,div_eq_mul_inv]
+    have first : DifferentiableOn ℂ (fun z : Space 2 => z 0) triangle := by fun_prop
+    exact DifferentiableOn.mul (by fun_prop) (first.inv fun _ hx => first_ne hx)
+
+-- The reverse identity also holds. In §4.4 we will need both
+-- identities to transport Dolbeault cohomology.
+lemma triangle_coordinates :
+    let V := regularSet (UnitPolydisc 2) (fun z => z 0)
+    Chapter00.p006_l08 V ∧ ∃ F G, definition_1_4_1 triangle V F G := by
+  refine ⟨punctured_convex.1,ratio,blowDown,(map_iff triangle_domain.1).mpr ratio_diff,
+    (map_iff punctured_convex.1.1).mpr blow_diff.differentiableOn,
+    ratio_maps,blow_maps,ratio_left,?_⟩
+  intro z hz
+  have nonzero : z 0 ≠ 0 := hz.2
+  funext i
+  fin_cases i <;> simp [ratio,blowDown,mul_div_cancel_left₀ _ nonzero]
+
+theorem exercise_2_6_10_a : p098_l96 triangle :=
+  transport_hull triangle_domain punctured_convex ratio_diff blow_diff.differentiableOn
+    ratio_maps blow_maps ratio_left
 abbrev TriangleHolomorphicConvexity := exercise_2_6_10_a
 
 private lemma triangle_hol : definition_2_1_1 triangle := by

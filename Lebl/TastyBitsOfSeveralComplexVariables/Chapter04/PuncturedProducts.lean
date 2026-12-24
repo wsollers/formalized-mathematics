@@ -1,4 +1,5 @@
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter01.Laurent
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Triangle
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.BallCuts
 
 /-!
@@ -158,5 +159,27 @@ theorem exercise_4_4_18 {n q : ℕ} (a : Space n) (B : Fin n → Set ℂ) (S : F
   exact ⟨w,(exercise_4_4_6 w).mp vanish p⟩
 
 abbrev DolbeaultVanishingOnPuncturedProducts := @exercise_4_4_18
+
+-- Exercise 4.4.20, p. 145. The ratio w/z identifies the Hartogs
+-- triangle with a bidisc punctured in its first factor only.
+open Chapter02 Laurent in
+theorem exercise_4_4_20 {q : ℕ} (p : ℕ) (positive : 1 ≤ q) :
+    ∃ o : IsOpen triangle, Subsingleton (Dolbeault o p q) := by
+  let discs : Fin 2 → Set ℂ := fun _ => Metric.ball 0 1
+  have valid : shape discs := fun _ => Or.inr ⟨1,one_pos,rfl⟩
+  have product : regularSet (UnitPolydisc 2) (fun z => z 0) =
+      {z | z - 0 ∈ region discs {0}} := by
+    ext z
+    change z ∈ UnitPolydisc 2 ∧ z 0 ≠ 0 ↔ _
+    rw [p013_l32]
+    simp [region,discs,Metric.mem_ball,forall_and]
+  have vanishing := exercise_4_4_18 0 discs {0} valid p positive
+  rw [← product] at vanishing
+  obtain ⟨_,trivialGroup⟩ := vanishing
+  obtain ⟨domain,F,G,chart⟩ := triangle_coordinates
+  obtain ⟨transfer⟩ := exercise_4_4_5 exercise_2_6_10_a.1 domain chart p q
+  exact ⟨exercise_2_6_10_a.1.1,⟨fun x y => transfer.injective (trivialGroup.elim _ _)⟩⟩
+
+abbrev DolbeaultVanishingOnHartogsTriangle := @exercise_4_4_20
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter04
