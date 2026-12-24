@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1 and §10.2.1 through Definition 2
-(printed pp. 1–49, PDF 18:1–66:22). The one-variable case begins at PDF 66:23.
+The source pass covers Chapter 9, §10.1 and §10.2.1 through the one-variable case
+(printed pp. 1–49, PDF 18:1–66:26). The next passage begins at PDF 66:27.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -33,8 +33,8 @@ Unreviewed material is outside the current counts.
 | §10.1.2 Norms in vector spaces | 59–61 | 41 | 0 | 0 | 41 |
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
-| §10.2.1 Definitions and examples through Definition 2 | 66 | 2 | 0 | 0 | 2 |
-| Cumulative | 18–66 | 596 | 13 | 27 | 636 |
+| §10.2.1 Definitions and examples through the one-variable case | 66 | 3 | 0 | 0 | 3 |
+| Cumulative | 18–66 | 597 | 13 | 27 | 637 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -325,6 +325,10 @@ the given underlying function.
 each coordinate. [MultilinearTransformations](Chapter10/MultilinearTransformations.lean)
 verifies that this condition determines a unique multilinear map
 with the prescribed function on the product.
+
+The supplied proof of the one-variable case (`p066_l23`) identifies
+the two linearity conditions and constructs mutually inverse maps
+between the two collections of transformations.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

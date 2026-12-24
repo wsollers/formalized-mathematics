@@ -1137,3 +1137,10 @@ leaves all other entries fixed. Applying Definition 1 to the resulting
 function of a single variable gives precisely the two coordinate
 laws of a multilinear map. The supplied equivalence with a unique
 such map justifies representing ℒ(X₁,…,Xₙ;Y) by MultilinearMap K X Y.
+
+The identification X₁ = X at PDF 66:23–26 uses the one-tuple with
+entry x to represent x. Updating the only coordinate replaces the
+whole tuple. Definition 2 therefore reduces to Definition 1. The
+supplied proof recovers a linear map by evaluating on one-tuples
+and reverses this operation by taking their only entry. It proves
+that both composites are identities.
