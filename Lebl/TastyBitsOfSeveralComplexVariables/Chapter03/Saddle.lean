@@ -1,5 +1,4 @@
-import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.Lewy
-import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.BaouendiTreves
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.LewyExtension
 import Mathlib.Algebra.MvPolynomial.Monad
 
 noncomputable section
@@ -209,5 +208,17 @@ theorem exercise_3_4_6_b_transfer {f : Space 3 → ℂ}
   exact ⟨F,fun x => (localF (‖x‖+1) (by simp)).1.differentiableAt (isOpen_ball.mem_nhds (inBall x)),
     fun x hx => (localF (‖x‖+1) (by simp)).2 ⟨inBall x,hx⟩⟩
 abbrev SaddleEntireFromApproximation := @exercise_3_4_6_b_transfer
+
+/-- Exercise 3.4.6(b), p. 128. Choose a polynomial from part (a)
+on each compact patch. The coordinate discs above carry these
+approximations to a single limit on the increasing balls in ℂ³. -/
+theorem exercise_3_4_6_b {f : Space 3 → ℂ} (cr : SmoothCR SaddleQuadric f) :
+    ∃ F, Differentiable ℂ F ∧ EqOn F f SaddleQuadric := by
+  apply exercise_3_4_6_b_transfer
+  intro K sub compact ε positive
+  obtain ⟨P,limit⟩ := exercise_3_4_6_a K sub compact f cr
+  obtain ⟨j,approximation⟩ := (Metric.tendstoUniformlyOn_iff.mp limit ε positive).exists
+  exact ⟨_,polynomialEvaluation (P j),approximation⟩
+abbrev SaddleEntireExtension := @exercise_3_4_6_b
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter03

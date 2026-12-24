@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 310 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 133 source records
+[issue register](coverage/issues.json) tracks the 132 source records
 that remain open.
 
 ## Source inventory
@@ -19,7 +19,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 66 | 5 | 0 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 254 | 8 | 3 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
-| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 166 | 5 | 12 |
+| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 182 | 3 | 39 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1808** | **103** | **133** |
+| **Total** | **371 of 371 exercise headings** | **1809** | **103** | **132** |
 
 ## Chapter00
 
@@ -847,7 +847,7 @@ and 2.5.11, separately from their counterexamples.
 The 183 records cover 42 exercise headings (10, 13, 10 and 9 by section),
 including both parts of 3.2.9, 3.2.11 and 3.4.6. The 66 exercise records
 include separate implications, constructions and counterexamples. There are
-57 proof drafts, two direct references and seven open records.
+58 proof drafts, two direct references and six open records.
 
 The drafts develop complexification on real and conjugate slices, analytic
 regular levels, intrinsic CR derivatives, local and global Severi extension
@@ -1046,6 +1046,13 @@ the trace with the inverse dilation and apply Baouendi–Trèves there.
 Substitution in the resulting polynomials gives uniform approximation
 on the original compact set. The [CR pullback lemma](Chapter03/Traces.lean)
 is shared with the two-ball formula.
+
+[Exercise 3.4.6(b)](Chapter03/Saddle.lean) on p. 128
+(`exercise_3_4_6_b`) now supplies the approximation input for the
+existing coordinate-disc argument. Choose one polynomial on each
+successive compact patch using part (a), with errors tending to zero.
+The maximum principle on the discs gives convergence on increasing
+balls to one entire function restricting to the given trace.
 
 **Open:** The real-analytic graph normalization and explicit tangent
 frame are incomplete. No unresolved Chapter02 extension or normal-form
