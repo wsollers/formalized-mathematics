@@ -1402,3 +1402,9 @@ bounded first by the integral of the absolute value, then by
 that of one. The proof gives this estimate on every initial
 segment. At b the bound is b − a and the constant function
 one realizes equality. This includes the case a = b.
+
+PDF 71:14–29 takes the maximum of the absolute values of the
+integrals up to x. The estimate from Example 3′ applied on [a,x]
+bounds each by the integral of the absolute value, hence by x − a.
+The maximum is at most b − a. Evaluating the image of the constant
+function one at b gives the reverse bound and (10.26) gives equality.

@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2.1 and §10.2.2 through Example 3′
-(printed pp. 1–54, PDF 18:1–71:13). The next passage begins at PDF 71:14.
+The source pass covers Chapter 9, §10.1, §10.2.1 and §10.2.2 through Example 4′
+(printed pp. 1–54, PDF 18:1–71:29). The next passage begins at PDF 71:30.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -34,8 +34,8 @@ Unreviewed material is outside the current counts.
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
 | §10.2.1 Definitions and examples | 66–68 | 22 | 1 | 0 | 23 |
-| §10.2.2 The norm of a transformation through Example 3′ | 68–71 | 18 | 1 | 1 | 20 |
-| Cumulative | 18–71 | 634 | 15 | 28 | 677 |
+| §10.2.2 The norm of a transformation through Example 4′ | 68–71 | 19 | 1 | 1 | 21 |
+| Cumulative | 18–71 | 635 | 15 | 28 | 678 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -474,6 +474,10 @@ functional has infinite norm for the integral norm in `p070_l34`.
 [IntegralFunctionalNorm](Chapter10/IntegralFunctionalNorm.lean)
 proves that integration in Example 3′ has norm b − a, with
 the sharp bound attained by the constant function one.
+
+[IntegralOperatorNorm](Chapter10/IntegralOperatorNorm.lean) proves
+Example 4′ by maximizing the estimate for the integral up to x.
+The image of the constant function one attains the bound at b.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

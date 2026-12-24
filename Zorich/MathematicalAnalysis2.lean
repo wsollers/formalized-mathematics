@@ -107,3 +107,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.UnboundedSequenceOperator
 import Zorich.MathematicalAnalysis2.Chapter10.EvaluationNorm
 import Zorich.MathematicalAnalysis2.Chapter10.IntegralEvaluationNorm
 import Zorich.MathematicalAnalysis2.Chapter10.IntegralFunctionalNorm
+import Zorich.MathematicalAnalysis2.Chapter10.IntegralOperatorNorm
