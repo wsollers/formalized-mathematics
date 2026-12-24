@@ -1327,3 +1327,10 @@ so replacing M by its absolute value preserves the estimate. This
 retains the original existence condition even when there is no
 tuple of nonzero inputs. It does not identify the two sets of
 admissible constants.
+
+PDF 70:9–10 equates boundedness and finiteness of the norm.
+Every admissible real M bounds the supremum in (10.24) by its
+finite image in the extended nonnegative reals. Conversely a
+finite norm gives its real value as the constant in (10.27).
+This reasoning uses only the upper bound on the ratios and
+therefore also covers an empty family of ratios.

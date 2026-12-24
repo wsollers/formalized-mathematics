@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2.1 and §10.2.2 through Definition 4
-(printed pp. 1–53, PDF 18:1–70:8). The next passage begins at PDF 70:9.
+The source pass covers Chapter 9, §10.1, §10.2.1 and §10.2.2 through the finite norm criterion
+(printed pp. 1–53, PDF 18:1–70:10). The next passage begins at PDF 70:11.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -34,8 +34,8 @@ Unreviewed material is outside the current counts.
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
 | §10.2.1 Definitions and examples | 66–68 | 22 | 1 | 0 | 23 |
-| §10.2.2 The norm of a transformation through Definition 4 | 68–70 | 10 | 0 | 1 | 11 |
-| Cumulative | 18–70 | 626 | 14 | 28 | 668 |
+| §10.2.2 The norm of a transformation through the finite norm criterion | 68–70 | 11 | 0 | 1 | 12 |
+| Cumulative | 18–70 | 627 | 14 | 28 | 669 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -441,6 +441,10 @@ the unrestricted result for nonnegative constants.
 retains the real constant in §10.2.2 Definition 4 (`definition_10_2_4`).
 The supplied check shows that a nonnegative witness can always
 be chosen.
+
+The proof of the finite norm criterion (`p070_l09`) derives
+both implications directly from the preceding estimates.
+It also covers the case of a zero input space.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
