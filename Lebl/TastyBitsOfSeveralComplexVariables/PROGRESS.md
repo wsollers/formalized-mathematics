@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 256 modules and the book aggregate is
+The build target for all 257 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 221 source records
+[issue register](coverage/issues.json) tracks the 220 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 227 | 15 | 48 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 228 | 15 | 47 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1709** | **103** | **221** |
+| **Total** | **371 of 371 exercise headings** | **1710** | **103** | **220** |
 
 ## Chapter00
 
@@ -958,6 +958,13 @@ division by the remaining real coordinate gives the stated factor.
 Restricting to the horizontal plane gives the zero germ, and the
 mixed Hessian chain rule transports vanishing on all complex
 tangents back to the original coordinates.
+
+Example 6.6.2 (p. 189, `example_6_6_2`) now has a supplied proof
+that the matrices of rank below two form a pure four-dimensional
+subvariety. The three minors give global equations. The row and
+column through any nonzero entry give a local graph. A hypothetical
+regular chart at the origin would meet these graphs along a punctured
+coordinate axis, so would also have dimension four.
 
 Open work includes the general analytic Nullstellensatz,
 singular-locus analyticity and dimension bounds, component factors,

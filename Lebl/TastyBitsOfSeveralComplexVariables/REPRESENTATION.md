@@ -668,6 +668,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   smooth quotient separately. The quotient vanishes at the origin
   by the zero first derivative of the graph. The Levi conclusion
   includes every mixed pairing on the complex tangent space.
+- Example 6.6.2 (p. 189) orders the six entries by rows and uses
+  matrix rank over the complex numbers. The minor equations follow
+  from rank and conversely give a factorization as an outer product.
+  Row and column permutations carry the pivot chart to each of
+  the six possible positions.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**
