@@ -136,7 +136,6 @@
     {"id":"theorem_6_7_4_i","pdf":[194,194],"lines":[30,31],"issue":"The unramified locus has not been proved dense or connected."},
     {"id":"theorem_6_7_4_ii","pdf":[194,194],"lines":[32,35],"issue":"Need simultaneous local inverse sheets over each base neighborhood, not just a fiber count."},
     {"id":"theorem_6_7_4_iii","pdf":[194,194],"lines":[33,33],"issue":"Properness follows in a bounded adapted product. The construction of such a product for the specified k-dimensional germ is still missing."},
-    {"id":"exercise_6_7_4","pdf":[194,194],"lines":[36,38],"issue":"A discriminant for a given bounded family does not produce an adapted representative of the germ or show that its sheet complement upstairs is connected."},
     {"id":"p194_l39","pdf":[194,195],"lines":[39,4],"issue":"Need a generic linear projection with isolated central fiber in higher codimension."},
     {"id":"p195_l07","pdf":[195,195],"lines":[5,9],"issue":"Need an injective normalization and continuity of the inverse at the singularity in arbitrary ambient dimension."},
     {"id":"theorem_6_7_6","pdf":[195,195],"lines":[19,51],"issue":"Need a one-dimensional local branch at the origin, covering monodromy and removal at zero. Global dimension one alone allows a separate isolated point at zero."},

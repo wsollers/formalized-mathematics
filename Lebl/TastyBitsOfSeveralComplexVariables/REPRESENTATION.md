@@ -723,6 +723,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   germ and every neighborhood. For germs through the point the
   regular locus is connected and nonempty. For the empty germ the
   empty representative has no separation.
+- Exercise 6.7.4 uses the base coordinates followed by the
+  vertical variable in the product. The equivalence `split`
+  stores the vertical variable in slot zero of the finite tuple.
+  The theorem supplies local holomorphic orderings in addition
+  to the topological covering map. The exceptional set is the
+  zero set of a holomorphic function that is not identically zero.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**

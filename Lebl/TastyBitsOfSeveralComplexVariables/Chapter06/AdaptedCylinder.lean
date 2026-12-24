@@ -37,6 +37,7 @@ lemma coordinates {f : Space (n+1) → ℂ}
     (zero : f p = 0) (nonzero : ¬ f =ᶠ[𝓝 p] 0) :
     ∃ A : (Space n × ℂ) ≃ Space (n+1), A 0 = p ∧
       Differentiable ℂ A ∧ Differentiable ℂ A.symm ∧
+      (∃ L : (Space n × ℂ) ≃L[ℂ] Space (n+1), ∀ z, A z = p + L z) ∧
       ∃ k : ℕ, 0 < k ∧ analyticOrderAt (fun w => f (A (0,w))) 0 = k := by
   let L : (Space n × ℂ) ≃L[ℂ] Space (n+1) :=
     (LinearEquiv.ofFinrankEq _ _ (by simp [Space,p013_l04,Module.finrank_prod])).toContinuousLinearEquiv
@@ -55,7 +56,7 @@ lemma coordinates {f : Space (n+1) → ℂ}
   let A : (Space n × ℂ) ≃ Space (n+1) :=
     ⟨T ∘ tilt a,fun x => (tilt a).symm (L.symm (x-p)),
       fun x => by simp [T],fun x => by simp [T,add_comm p]⟩
-  refine ⟨A,by simp [A,T],dt.comp (tilt a).differentiable,?_,k,pos,ord⟩
+  refine ⟨A,by simp [A,T],dt.comp (tilt a).differentiable,?_,⟨(tilt a).trans L,fun _ => rfl⟩,k,pos,ord⟩
   change Differentiable ℂ (fun x => (tilt a).symm (L.symm (x-p)))
   fun_prop
 
@@ -119,18 +120,22 @@ lemma restrict (A : Space (n+1) ≃ Space (n+1)) (da : Differentiable ℂ A)
 /-- Shrink the vertical disc to stay in the given neighborhood.
 All roots of the prepared polynomial then lie in the smaller disc
 once the base is restricted. -/
-lemma prepare (analytic : Subvariety V Y) (pure : p186_l44 Y n) (member : p ∈ Y) :
+lemma prepareWithBoundary (analytic : Subvariety V Y) (pure : p186_l44 Y n) (member : p ∈ Y) :
     ∃ (A : (Space n × ℂ) ≃ Space (n+1)) (s r : ℝ) (m : ℕ) (P : Space n → ℂ[X])
       (k : ℕ) (Δ : Space n → ℂ),
       A 0 = p ∧ Differentiable ℂ A ∧ Differentiable ℂ A.symm ∧ 0 < s ∧ 0 < r ∧
       WeierstrassPolynomial (ball 0 s) m P ∧
       p178_l09 (ball 0 s) (ball 0 r) (fun z => (P z.1).eval z.2) k Δ ∧
+      (∃ L : (Space n × ℂ) ≃L[ℂ] Space (n+1), ∀ z, A z = p + L z) ∧
+      (∀ x ∈ ball 0 s, ∀ t ∈ frontier (ball (0:ℂ) r),
+        (x,t) ∉ closure (fiberZeros (ball 0 s) (ball 0 r) (fun z => (P z.1).eval z.2))) ∧
+      MapsTo (fun z => A (split z)) (tube (ball 0 s) (ball 0 r)) V ∧
       (let W := tube (ball (0:Space n) s) (ball 0 r)
        let Z := W ∩ (fun z => A (split z)) ⁻¹' Y
        Hypervariety W Z ∧ ∀ z ∈ Z, (P (base z)).eval (z 0) = 0) := by
   have hp := analytic.2.1 member
   obtain ⟨f,localEq,nonzero⟩ := equation (analytic.2.2 _ hp) pure
-  obtain ⟨A,center,da,db,m,_,ord⟩ :=
+  obtain ⟨A,center,da,db,affine,m,_,ord⟩ :=
     coordinates (localEq.mono fun _ h => h.1) (localEq.self_of_nhds.2 member) nonzero
   have lim : Tendsto A (𝓝 0) (𝓝 p) := by rw [← center]; exact da.continuous.tendsto _
   have h : ∀ᶠ z in 𝓝 0, DifferentiableAt ℂ (f ∘ A) z :=
@@ -165,7 +170,8 @@ lemma prepare (analytic : Subvariety V Y) (pure : p186_l44 Y n) (member : p ∈ 
       split z ∈ ball (0:Space n × ℂ) δ := by
     rw [mem_ball,Prod.dist_eq]
     exact max_lt (small hz.1).1.2 (lt_of_lt_of_le hz.2 (min_le_right _ _))
-  refine ⟨A,s,r,m,P,k,_,center,da,db,sp,rp,dist,discr,?_,?_⟩
+  refine ⟨A,s,r,m,P,k,_,center,da,db,sp,rp,dist,discr,affine,face,
+    fun z hz => (near (bound z hz)).2,?_,?_⟩
   · exact restrict (split.trans A) (da.comp split_diff) (join_diff.comp db) analytic pure
       isOpen_ball isOpen_ball fun z hz => (near (bound z hz)).2
   · intro z hz
@@ -173,6 +179,20 @@ lemma prepare (analytic : Subvariety V Y) (pure : p186_l44 Y n) (member : p ∈ 
     obtain ⟨unit,e⟩ := factor (split z)
       ⟨sub hz.1.1,ball_subset_ball (min_le_left b δ) hz.1.2⟩
     exact (mul_eq_zero.mp (e.symm.trans van)).resolve_left unit
+
+lemma prepare (analytic : Subvariety V Y) (pure : p186_l44 Y n) (member : p ∈ Y) :
+    ∃ (A : (Space n × ℂ) ≃ Space (n+1)) (s r : ℝ) (m : ℕ) (P : Space n → ℂ[X])
+      (k : ℕ) (Δ : Space n → ℂ),
+      A 0 = p ∧ Differentiable ℂ A ∧ Differentiable ℂ A.symm ∧ 0 < s ∧ 0 < r ∧
+      WeierstrassPolynomial (ball 0 s) m P ∧
+      p178_l09 (ball 0 s) (ball 0 r) (fun z => (P z.1).eval z.2) k Δ ∧
+      (let W := tube (ball (0:Space n) s) (ball 0 r)
+       let Z := W ∩ (fun z => A (split z)) ⁻¹' Y
+       Hypervariety W Z ∧ ∀ z ∈ Z, (P (base z)).eval (z 0) = 0) := by
+  obtain ⟨A,s,r,m,P,k,Δ,c,da,db,sp,rp,poly,discr,_,_,_,h⟩ :=
+    prepareWithBoundary analytic pure member
+  exact ⟨A,s,r,m,P,k,Δ,c,da,db,sp,rp,poly,discr,h⟩
+
 end AdaptedCylinder
 
 
