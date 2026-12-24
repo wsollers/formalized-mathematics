@@ -881,6 +881,9 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   from an entirely accessible fiber to one with an inaccessible
   point would give an extra mark at the limit. Descending on j
   and inducting on dimension proves local constancy on X.
+- Exercise 6.7.10 uses the one-variable comparison on the
+  open parameter disc. Only smaller closed discs are needed in
+  harmonic comparison. No boundary extension of the link is assumed.
 - On p. 201 density of regular points by itself does not allow
   replacing a singular center by a regular one. In the supplied
   justification a test patch in an irreducible germ detects

@@ -240,6 +240,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.LocalElimination
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.RootTuples
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.ArcTest
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.DiscChains
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.DiscMaximum
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.GermWitness
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.VerticalPlane
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.CurveNormalization

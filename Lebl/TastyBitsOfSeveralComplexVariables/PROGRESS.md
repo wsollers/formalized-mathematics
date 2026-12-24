@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 296 modules and the book aggregate is
+The build target for all 297 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 152 source records
+[issue register](coverage/issues.json) tracks the 151 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 154 | 5 | 22 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 182 | 3 | 39 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 261 | 15 | 18 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 132 | 13 | 19 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1784** | **103** | **152** |
+| **Total** | **371 of 371 exercise headings** | **1785** | **103** | **151** |
 
 ## Chapter00
 
@@ -1003,7 +1003,7 @@ Source pages, drafts and records were reviewed as text and images only.
 
 The 294 records cover 66 exercise headings (9, 11, 4, 7, 9, 8, 11 and 7
 by section). The 89 exercise records include subparts, alternatives,
-counterexamples and intermediate claims: 85 drafts, 4 open. The distinct
+counterexamples and intermediate claims: 86 drafts, 3 open. The distinct
 exercise labels across Chapters 1–6 match the source: 66, 122, 42, 57, 18
 and 66. This is an inventory, not a count of solved exercises.
 
@@ -1465,6 +1465,8 @@ Exercise 6.7.9 now has both a proof of the forward implication
 and a counterexample to its converse. A class of points reachable
 by finite chains of discs and its complement are both subvarieties.
 Global irreducibility then forces any nonempty class to be all of X.
+Exercise 6.7.10 propagates an attained maximum along the resulting
+chain using harmonic comparison and the disc maximum principle.
 
 Open work includes the general singular-locus theorem and local
 parametrization in higher codimension.
