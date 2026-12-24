@@ -84,7 +84,9 @@
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
 The [issue ledger](coverage/issues.json) describes source defects and exclusions in the
-reviewed material. All 44 exercises of Chapter 1 are included. Chapter 2
+reviewed material. All 44 exercises of Chapter 1 are included.
+The supplied integer-tail proof for real convergence at `p016_l05`
+verifies the sequence representation directly in §1.1. Chapter 2
 includes all 51 exercises, including the optional section. Eighteen literal
 readings remain open. The two global claims in Corollary 2.2.3(a)
 have checked counterexamples and pointwise corrections. In §2.5 the

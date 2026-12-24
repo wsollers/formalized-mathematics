@@ -21,6 +21,32 @@ def p016_l05 (m : ℤ) (u : ℕ → ℝ) (x : ℝ) : Prop :=
 
 abbrev RealConvergence := p016_l05
 
+/-- PDF 16, lines 5–9. The sequence can start at any integer m.
+An arbitrary natural-indexed extension agrees from m onward and
+therefore has exactly the same limits, even when m is negative. -/
+theorem realConvergenceOnIntegerTail (m : ℤ) (u : Set.Ici m → ℝ)
+    (v : ℕ → ℝ) (agrees : ∀ n : ℕ, ∀ hn : m ≤ (n : ℤ), v n = u ⟨n,hn⟩) (x : ℝ) :
+    (∀ ε : ℝ, 0 < ε → ∃ N : ℤ, m ≤ N ∧
+      ∀ n : Set.Ici m, N ≤ n.val → |x - u n| ≤ ε) ↔ RealConvergence m v x := by
+  constructor
+  · intro converges ε positive
+    obtain ⟨N,afterStart,tailBound⟩ := converges ε positive
+    -- Raising a negative threshold to zero loses only finitely many terms.
+    refine ⟨N.toNat,by omega,?_⟩
+    intro n beyond
+    have validIndex : m ≤ (n : ℤ) := by omega
+    rw [agrees n validIndex]
+    exact tailBound ⟨n,validIndex⟩ (by change N ≤ (n : ℤ); omega)
+  · intro converges ε positive
+    obtain ⟨N,afterStart,tailBound⟩ := converges ε positive
+    refine ⟨N,afterStart,?_⟩
+    intro n beyond
+    have validIndex : m ≤ (n.val.toNat : ℤ) := by omega
+    have sameTerm : (⟨(n.val.toNat : ℤ),validIndex⟩ : Set.Ici m) = n :=
+      Subtype.ext (Int.toNat_of_nonneg (by omega))
+    have bound := tailBound n.val.toNat (by omega)
+    rwa [agrees n.val.toNat validIndex,sameTerm] at bound
+
 theorem realConvergence_iff (m : ℤ) (u : ℕ → ℝ) (x : ℝ) :
     RealConvergence m u x ↔ Tendsto u atTop (𝓝 x) := by
   rw [Metric.tendsto_atTop]

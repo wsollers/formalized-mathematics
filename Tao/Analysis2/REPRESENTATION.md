@@ -2,15 +2,18 @@
 
 ## Sequences and real limits
 
-On PDF 16 lines 5–9 and PDF 19–20, the starting index m is an integer
-and the terms used have natural indices n ≥ m. A total map on ℕ extends
-the given tail. Earlier values can always be filled with the first available
-term at `m.toNat`. The bound `m ≤ (N : ℤ)` on the witness means a proof
-uses only the prescribed terms. `RealConvergence` keeps the weak inequality
-and the order of subtraction from the text. `realConvergence_iff` uses
-ε/2 in one direction and raises a threshold to at least `m.toNat` in the
-other to recover `Filter.Tendsto u Filter.atTop (𝓝 x)`, the representation
-of Definition 6.1.5 in [Analysis I](../Analysis1/Chapter06/Convergence.lean).
+On PDF 16 lines 5–9, `p016_l05` retains the weak ε bound and the
+printed order of subtraction. The local proof `realConvergenceOnIntegerTail`
+allows any integer starting index m. It compares a sequence on
+`Set.Ici m` with any total map on ℕ agreeing at the common indices.
+Starting the comparison at the larger of zero and the given integer
+threshold avoids the negative prefix. Conversely, beyond a natural
+threshold each integer converts back to the same natural index.
+This justifies the representatives used on PDF 19–20.
+
+The proof of `realConvergence_iff` uses ε/2 in one direction and
+raises the threshold to at least `m.toNat` in the other. It recovers
+`Filter.Tendsto u Filter.atTop (𝓝 x)` from the local definition.
 
 ## Metrics
 
