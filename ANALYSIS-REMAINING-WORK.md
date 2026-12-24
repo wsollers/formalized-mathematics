@@ -22,10 +22,10 @@ pages 328 and 344.
 | Author and progress notes | Written | Reused | Open | Main issue |
 |---|---:|---:|---:|---|
 | [Tao][tao] | 2,701 | 83 | 55 | One converse still lacks a proof from the stated assumption. |
-| [Zorich][zorich] | 3,361 | 216 | 241 | Most missing arguments are in differential calculus. Some applications lack model assumptions. |
+| [Zorich][zorich] | 3,363 | 216 | 241 | Most missing arguments are in differential calculus. Some applications lack model assumptions. |
 | [Bridger][bridger] | 2,684 | 216 | 202 | Fourier convergence and the distinction between classical existence and constructive data. |
 | [Bartle and Sherbert][bartle] | 3,593 | 116 | 102 | Disputed readings and two scan defects; no separate missing proof identified. |
-| **Total** | **12,339** | **631** | **600** | **13,570 source records** |
+| **Total** | **12,341** | **631** | **600** | **13,572 source records** |
 
 An open record means the **original reading** has not been established.
 It may be false, ambiguous, missing a hypothesis, or genuinely unproved.
@@ -58,9 +58,9 @@ cannot be justified in that base, leave the converse open.
 
 [Chapter and appendix notes][zorich] · [Issue records][zorich-issues] · [Source IDs and files][zorich-manifest]
 
-Of 241 open records, 224 have both an obstruction and a correction,
-and one has only a correction. The remaining
-16 records include proofs, missing assumptions and interpretation questions.
+Of 241 open records, 225 have both an obstruction and a correction.
+The other 16 records include proofs, missing assumptions and
+interpretation questions.
 
 The [Taylor proofs][taylor] recover coefficients on a punctured domain
 and establish the one-sided vanishing estimate and Peano theorem.
@@ -114,6 +114,9 @@ functions and requires rank k for the augmented system nearby.
 For `proposition_8_6_2` a linear shear supplies a principal pivot, so
 restoring one input coordinate at a time yields an elementary
 factorization on a common neighborhood.
+In §8.7 Example 8 the rank-one map (x,y) ↦ (x,y²) at zero rules out
+the printed source dimension. The [corrected surface proof](Zorich/MathematicalAnalysis1/Chapter08/Surfaces.lean)
+uses k parameters and checks both inclusions in the coordinate slice.
 In [§8.7 Exercise 1(c)](Zorich/MathematicalAnalysis1/Chapter08/Charts.lean)
 (`exercise_8_7_1_c_charts`), the surface chart and the local inverse
 theorem give smooth changes of parameters in both directions.

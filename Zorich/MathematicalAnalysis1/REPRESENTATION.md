@@ -1045,6 +1045,24 @@ opposite signs, actual feasible curves realize the two tangent vectors.
 Normal translation distinguishes a signed leaf from a distance locus;
 global noncriticality is stronger than regularity on the level alone.
 
+The printed n-dimensional source of §8.7 Example 8 (printed p. 521,
+PDF 541:18–43) permits (x,y) ↦ (x,y²). Its derivative at zero has
+rank one. On the upper half-plane the positive square root gives
+a right inverse continuous up to zero, so every neighborhood image
+contains an open set. Any surface with a missing coordinate has
+empty interior by perturbing that coordinate in its chart.
+
+Use k parameters as in (8.136). Rank k cannot increase beyond the
+source dimension or decrease near the point by §8.6 Exercise 5.
+The rank theorem supplies the graph (8.139) and an ambient shear
+which subtracts each omitted component, just as in Example 6.
+For the reverse inclusion in the slice, the inverse source chart
+produces a parameter for each retained coordinate tuple. This
+proves Definition 1 on an open neighborhood inside the given
+domain. The repeated superscript k+1 in the printed residuals
+fails already for (t,0,t) at t = 1. The third residual must
+subtract t, as checked in `repeatedResidualFailure`.
+
 In §8.7 Example 3 (printed pp. 519–520, PDF 539:25–540:14),
 `FullRankLinearSurface` writes the ambient dimension as `k+n` for
 `n` independent equations. The `k` free coordinates come from a basis

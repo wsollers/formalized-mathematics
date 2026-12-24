@@ -228,8 +228,186 @@ theorem p541_l09 (x y : ℝ) (h : x^2-y^2=0) (u : (x,y)≠(0,0)) :
   have n : x≠0 := by intro a; subst x; simp at k; exact u (by simp [k])
   exact ⟨lt_or_gt_of_ne n,k,fun e => n (by linarith [e.1])⟩
 
+-- A lower-dimensional surface has no interior point. In the chart
+-- any small change of the first omitted coordinate leaves the slice.
+lemma noInteriorOfLowerDimension {S : Set (Point n)} {l : ℕ∞ω} (lower : k < n)
+    (surface : definition_8_7_1 l k S) (x : Point n) : S ∉ 𝓝 x := by
+  intro neighborhood
+  have member := mem_of_mem_nhds neighborhood
+  obtain ⟨U,φ,inverse,hx,chart,image⟩ := surface.2 x member
+  have criterion := (figure_8_10 chart).mp image
+  obtain ⟨_,openCube,forward,back,undo,right,_,smoothBack⟩ := chart
+  let j : Fin n := ⟨k,lower⟩
+  let curve := fun t : ℝ => φ x + t • EuclideanSpace.single j (1:ℝ)
+  have tends : Tendsto curve (𝓝 0) (𝓝 (φ x)) := by
+    simpa [curve] using (show Continuous curve by unfold curve; fun_prop).tendsto 0
+  have inCube := openCube.mem_nhds (forward hx)
+  have near := (smoothBack.continuousOn.continuousAt inCube).preimage_mem_nhds
+    (show S ∈ 𝓝 (inverse (φ x)) by rwa [undo hx])
+  have stays : ∀ᶠ t in 𝓝 (0:ℝ), curve t ∈ cube n ∧ inverse (curve t) ∈ S :=
+    tends.eventually (inter_mem inCube near)
+  obtain ⟨t,⟨inside,belongs⟩,positive⟩ :=
+    ((stays.filter_mono nhdsWithin_le_nhds).and
+      (self_mem_nhdsWithin : ∀ᶠ t in 𝓝[>] (0:ℝ), t ∈ Ioi 0)).exists
+  have zero := (criterion _ (back inside)).mp belongs j le_rfl
+  rw [right inside] at zero
+  have initial := (criterion _ hx).mp member j le_rfl
+  exact (show 0 < t from positive).ne' (by simpa [curve,initial] using zero)
+
+-- PDF 541:18–43. A smooth map from the printed two-dimensional
+-- parameter domain can have rank one at zero and full rank nearby.
+namespace Fold
+
+def mapping (x : Point 2) : Point 2 :=
+  x 0 • EuclideanSpace.single 0 (1:ℝ) + (x 1)^2 • EuclideanSpace.single 1 (1:ℝ)
+
+lemma smooth : ContDiff ℝ ∞ mapping := by
+  have first : ContDiff ℝ ∞ (fun x : Point 2 => x 0) :=
+    (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)).contDiff
+  have second : ContDiff ℝ ∞ (fun x : Point 2 => x 1) :=
+    (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).contDiff
+  exact (first.smul contDiff_const).add ((second.pow 2).smul contDiff_const)
+
+lemma rank : p523_l10 mapping 0 = 1 := by
+  let L : Point 2 →L[ℝ] ℝ := EuclideanSpace.proj 0
+  let R : Point 2 →L[ℝ] ℝ := EuclideanSpace.proj 1
+  let e : Point 2 := EuclideanSpace.single 0 (1:ℝ)
+  have square : HasFDerivAt (fun x : Point 2 => (x 1)^2) (0 : Point 2 →L[ℝ] ℝ) 0 := by
+    simpa [R] using (R.hasFDerivAt (x := 0)).pow 2
+  have derivative : HasFDerivAt mapping (L.smulRight e) 0 := by
+    simpa [mapping,L,e,Pi.add_def] using! (L.hasFDerivAt (x := 0)).smul_const e |>.add
+      (square.smul_const (EuclideanSpace.single (1 : Fin 2) (1:ℝ)))
+  have range : (L.smulRight e).range = Submodule.span ℝ {e} := by
+    ext y
+    rw [Submodule.mem_span_singleton]
+    constructor
+    · rintro ⟨x,rfl⟩
+      exact ⟨L x,rfl⟩
+    rintro ⟨t,rfl⟩
+    exact ⟨t • e,by simp [L,e]⟩
+  unfold p523_l10
+  rw [derivative.fderiv,range]
+  exact finrank_span_singleton (by simp [e])
+
+-- Taking the positive square root supplies a right inverse throughout
+-- the open upper half-plane. Its continuity at zero gives an open
+-- piece of the image of every neighborhood of the origin.
+lemma imageHasInterior {U : Set (Point 2)} (near : U ∈ 𝓝 0) :
+    ∃ y : Point 2, mapping '' U ∈ 𝓝 y := by
+  let root := fun y : Point 2 => y 0 • EuclideanSpace.single (0 : Fin 2) (1:ℝ) +
+    √(y 1) • EuclideanSpace.single (1 : Fin 2) (1:ℝ)
+  have continuous : Continuous root := by unfold root; fun_prop
+  have atZero : root 0 = 0 := by simp [root]
+  have right (y : Point 2) (above : 0 < y 1) : mapping (root y) = y := by
+    ext i
+    fin_cases i <;> simp [mapping,root,Real.sq_sqrt above.le]
+  let axis := fun t : ℝ => t • EuclideanSpace.single (1 : Fin 2) (1:ℝ)
+  have tends : Tendsto axis (𝓝 0) (𝓝 0) := by
+    simpa [axis] using (show Continuous axis by unfold axis; fun_prop).tendsto 0
+  have around : root ⁻¹' U ∈ 𝓝 0 :=
+    continuous.continuousAt.preimage_mem_nhds (by rwa [atZero])
+  have eventuallyInside := tends.eventually (eventually_mem_nhds_iff.mpr around)
+  obtain ⟨t,small,positive⟩ :=
+    ((eventuallyInside.filter_mono nhdsWithin_le_nhds).and
+      (self_mem_nhdsWithin : ∀ᶠ t in 𝓝[>] (0:ℝ), t ∈ Ioi 0)).exists
+  have above : 0 < axis t 1 := by simpa [axis] using (show 0 < t from positive)
+  refine ⟨axis t,?_⟩
+  have coordinate : Continuous (fun y : Point 2 => y 1) :=
+    (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).continuous
+  filter_upwards [small,coordinate.continuousAt.preimage_mem_nhds (Ioi_mem_nhds above)]
+    with y inU hy
+  exact ⟨root y,inU,right y hy⟩
+
+end Fold
+
+theorem example_8_7_8_obstruction :
+    ContDiff ℝ ∞ Fold.mapping ∧ p523_l10 Fold.mapping 0 = 1 ∧
+    ∀ U ∈ 𝓝 (0 : Point 2), ¬ definition_8_7_1 1 1 (Fold.mapping '' U) := by
+  refine ⟨Fold.smooth,Fold.rank,?_⟩
+  intro U near surface
+  obtain ⟨y,interiorPoint⟩ := Fold.imageHasInterior near
+  exact noInteriorOfLowerDimension (by decide) surface y interiorPoint
+
+-- In codimension two the printed repetition of component k+1
+-- fails already on the graph t ↦ (t,0,t) at t = 1.
+theorem repeatedResidualFailure :
+    let φ := fun t : ℝ => ((0:ℝ),t)
+    let y := ((1:ℝ),φ 1)
+    y.2.1 - (φ y.1).1 = 0 ∧ y.2.2 - (φ y.1).1 ≠ 0 ∧ y.2.2 - (φ y.1).2 = 0 := by
+  norm_num
+
 -- 541:18-43 With the stated k parameters and invertible selected projection, the complementary graph component supplies one residual per omitted coordinate.
 abbrev example_8_7_8_corrected := @p537_l21
+
+-- Return a product chart to the ambient coordinate order required
+-- by Definition 1. The second block consists of all omitted coordinates.
+private lemma surfaceBlocks (dimension : k ≤ n) :
+    ∃ pair : Point n ≃L[ℝ] (Point k × Point (n-k)),
+      ∀ y, (pair y).2 = 0 ↔ slice k y := by
+  obtain ⟨d,rfl⟩ := Nat.exists_eq_add_of_le dimension
+  rw [Nat.add_sub_cancel_left]
+  exact ⟨EuclideanSpace.finAddEquivProd,splitTail⟩
+
+-- With k parameters the rank is automatically bounded above by k.
+-- Apply the rank theorem with its graph subtraction (8.124), whose
+-- residuals now have exactly the separate components in (8.139).
+theorem example_8_7_8_surface {f : Point k → Point n} {x : Point k} {G : Set (Point k)}
+    (near : G ∈ 𝓝 x) (smooth : ContDiffAt ℝ 1 f x) (full : p523_l10 f x = k) :
+    ∃ U : Set (Point k), IsOpen U ∧ x ∈ U ∧ U ⊆ G ∧ definition_8_7_1 1 k (f '' U) := by
+  have dimension : k ≤ n := full.symm.le.trans
+    ((Submodule.finrank_le (fderiv ℝ f x).range).trans_eq p447_l36)
+  obtain ⟨pair,sliceCriterion⟩ := surfaceBlocks dimension
+  have regular : ∀ᶠ y in 𝓝 x, p523_l10 f y = k := by
+    filter_upwards [exercise_8_6_5 f x smooth] with y lower
+    exact le_antisymm ((fderiv ℝ f y).toLinearMap.finrank_range_le.trans_eq p447_l36)
+      (full.symm.le.trans lower)
+  let D := {y ∈ G | ContDiffAt ℝ 1 f y ∧ p523_l10 f y = k}
+  have nearD : D ∈ 𝓝 x := inter_mem near ((smooth.eventually (by simp)).and regular)
+  have smoothD : ContDiffOn ℝ (1 : ℕ) f D := fun _ h => h.2.1.contDiffWithinAt
+  obtain ⟨rows,free,_,target,A,C,g,U,inverse,restore,_,inside,subset,_,into,
+    sourceChart,targetChart,_,graph⟩ := theorem_8_6_2 (p := 1) (k := k) nearD (by simp)
+      smoothD (fun _ h => h.2.2)
+  let φ := rankParameters f rows free
+  let ψ := straightenGraph target g
+  let V := target ⁻¹' (A ×ˢ univ)
+  let W := A ×ˢ (univ : Set (Point (n-k)))
+  obtain ⟨openU,_,forward,back,undo,_,_,_⟩ := sourceChart
+  obtain ⟨openV,openW,mapForward,mapBack,left,right,smoothForward,smoothBack⟩ := targetChart
+  have chart : definition_8_6_1 1 V (pair ⁻¹' W) (pair.symm ∘ ψ) (restore ∘ pair) := by
+    refine ⟨openV,openW.preimage pair.continuous,?_,fun _ h => mapBack h,?_,?_,
+      pair.symm.contDiff.comp_contDiffOn smoothForward,
+      smoothBack.comp pair.contDiff.contDiffOn (fun _ h => h)⟩
+    · intro y hy
+      change pair (pair.symm (ψ y)) ∈ W
+      rw [pair.apply_symm_apply]
+      exact mapForward hy
+    · intro y hy
+      change restore (pair (pair.symm (ψ y))) = y
+      rw [pair.apply_symm_apply]
+      exact left hy
+    · intro y hy
+      change pair.symm (ψ (restore (pair y))) = y
+      exact (congrArg pair.symm (right hy)).trans (pair.symm_apply_apply y)
+  refine ⟨U,openU,inside,fun _ h => (subset h).1,p539_l14 dimension ?_⟩
+  rintro _ ⟨z,hz,rfl⟩
+  refine ⟨V,_,_,_,into hz,chart,?_⟩
+  intro y hy
+  rw [← sliceCriterion,Function.comp_apply,pair.apply_symm_apply]
+  constructor
+  · rintro ⟨w,hw,rfl⟩
+    have identity : ψ (f (inverse (φ w))) = ((φ w).1,0) := graph _ (forward hw)
+    rw [show inverse (φ w) = w from undo hw] at identity
+    exact congrArg Prod.snd identity
+  intro vanishes
+  -- The source and target share the first block. Freeze the other
+  -- input coordinates at the center to obtain the required preimage.
+  let u := ((ψ y).1,(φ x).2)
+  have member : u ∈ A ×ˢ C := ⟨(mapForward hy).1,(forward inside).2⟩
+  have same : ψ (f (inverse u)) = ψ y :=
+    (graph u member).trans (Prod.ext rfl vanishes.symm)
+  exact ⟨inverse u,back member,left.injOn (into (back member)) hy same⟩
+
+abbrev RegularParametrizedImage := @example_8_7_8_surface
 
 abbrev NormalizeSliceChart := @p539_l14
 abbrev SingularCell := @p537_l11
@@ -250,6 +428,7 @@ abbrev RegularEquations := @example_8_7_6
 abbrev CrossingNotRegular := @example_8_7_7
 abbrev PuncturedCross := @p541_l09
 abbrev ImmersionImage := @example_8_7_8_corrected
+abbrev FoldImageIsNotACurve := @example_8_7_8_obstruction
 
 end
 end Zorich.MathematicalAnalysis1.Chapter08
