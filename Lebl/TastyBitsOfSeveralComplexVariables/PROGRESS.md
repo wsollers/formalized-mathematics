@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 313 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 125 source records
+[issue register](coverage/issues.json) tracks the 124 source records
 that remain open.
 
 ## Source inventory
@@ -24,11 +24,11 @@ counts each source item once, excluding helpers and aliases.
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
-| AppendixB | Results from one complex variable, PDF/printed 204–215 | 138 | 13 | 13 |
+| AppendixB | Results from one complex variable, PDF/printed 204–215 | 139 | 13 | 12 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1815** | **104** | **125** |
+| **Total** | **371 of 371 exercise headings** | **1816** | **104** | **124** |
 
 ## Chapter00
 
@@ -1753,6 +1753,12 @@ holomorphy makes the barred derivative zero. This is the only
 derivative bound the cutoff estimate requires, so the integral
 vanishes even when the ordinary derivative grows near the boundary.
 
+[Theorem B.1](AppendixB/Green.lean) on p. 205 (`theorem_B_1`)
+now follows from Theorem B.3 by the equivalence on p. 206.
+The divided difference has zero boundary integral, and the total
+index of the oriented cycle at the interior point is one. This
+recovers the value there, including when the open set has holes.
+
 `circle_count_near` gives an alternative local count by Rouché.
 Chapter 6 uses `circle_moment` for the constant weight on page 170,
 for the inner-circle correction on page 171 and for the power weights
@@ -1835,9 +1841,8 @@ remove its term to see that the remaining sum is holomorphic there.
 The prescribed leading coefficient gives the exact pole order.
 
 **Open:** Jordan separation and the interior index, boundary decomposition
-and approximation, the general Cauchy integral formula, the
-simple-loop characterization, Mergelyan, the universal Koebe
-bound. The Koebe sharpness example is separate.
+and approximation, the simple-loop characterization, Mergelyan,
+and the universal Koebe bound. The Koebe sharpness example is separate.
 Five other records flag the constant-function case in B.18, ambiguous
 pole order, empty principal part, and two vanishing-weight exceptions;
 the corrections and counterexamples have their own drafts.

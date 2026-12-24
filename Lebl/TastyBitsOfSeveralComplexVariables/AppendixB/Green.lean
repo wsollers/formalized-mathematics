@@ -128,4 +128,19 @@ theorem theorem_B_3 (opened : IsOpen U) (bounded : Bornology.IsBounded U)
 
 abbrev CauchyOnPositiveBoundary := @theorem_B_3
 
+-- Apply Cauchy's theorem to the divided difference as in p. 206.
+-- The index of the whole cycle, including any inner boundaries, is one.
+theorem theorem_B_1 (opened : IsOpen U) (bounded : Bornology.IsBounded U)
+    (boundary : PositiveBoundary U Γ) (holomorphic : DiffContOnCl ℂ f U)
+    {z : ℂ} (inside : z ∈ U) :
+    f z = period⁻¹ * (Contour.ofCycle Γ).J (fun w => f w / (w-z)) := by
+  have unitIndex (w) (hw : w ∈ U) : (Contour.ofCycle Γ).index w = 1 :=
+    (Contour.index_cycle Γ w).trans (boundary.inside w hw)
+  have vanishes (g : ℂ → ℂ) (regular : DiffContOnCl ℂ g U) : (Contour.ofCycle Γ).J g = 0 :=
+    theorem_B_3 opened bounded boundary regular
+  exact (p206_l43 (Contour.ofCycle Γ) opened boundary.trace.subset unitIndex).mp
+    vanishes f holomorphic z inside
+
+abbrev CauchyFormulaOnPositiveBoundary := @theorem_B_1
+
 end Lebl.TastyBitsOfSeveralComplexVariables.AppendixB
