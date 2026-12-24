@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 293 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 158 source records
+[issue register](coverage/issues.json) tracks the 157 source records
 that remain open.
 
 ## Source inventory
@@ -20,7 +20,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 342 | 18 | 17 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 154 | 5 | 22 |
-| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 175 | 3 | 45 |
+| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 176 | 3 | 44 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 260 | 15 | 18 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1776** | **103** | **158** |
+| **Total** | **371 of 371 exercise headings** | **1777** | **103** | **157** |
 
 ## Chapter00
 
@@ -880,7 +880,7 @@ functions that are constant on each Hopf orbit.
 
 The 223 records account for 57 exercise headings (4, 4, 8, 23, 12 and 6
 by section), including both parts of 4.1.3, 4.2.3, 4.3.7 and 4.6.1.
-The 76 exercise records include 58 drafts, one direct reference and 17
+The 76 exercise records include 59 drafts, one direct reference and 16
 open records. They distinguish individual conclusions, restricted versions
 and counterexamples from the unqualified claims.
 
@@ -890,6 +890,15 @@ support and uniqueness in higher dimension, Hartogs filling, analytic
 boundary data, the local and global polydisc arguments, first cohomology
 obstructions, coordinate hyperplane extension, a Bézout proof of the
 intermediate-vanishing criterion, and the two Cousin problems.
+
+[Exercise 4.4.5](Chapter04/Columns.lean) on p. 139 uses the
+[exterior algebra of coefficient columns](Chapter04/Forms.lean).
+Pulling back one barred coordinate differential gives one row of the
+conjugate Jacobian. Each pulled coordinate blade is closed by induction,
+using the product rule and ∂̄² = 0. The chain rule then makes pullback
+commute with ∂̄, so it preserves cycles and boundaries. For the requested
+vector space isomorphism the same operation applies in every unbarred
+slot.
 
 [Exercise 4.4.11](Chapter04/Obstruction.lean) on p. 140 uses the
 negative eigendirection at zero in Theorem 2.3.11. The ball and

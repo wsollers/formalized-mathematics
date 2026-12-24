@@ -502,6 +502,14 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   degree one `firstExact` is the scalar system. At higher degrees
   local primitives stabilize after exact cutoff corrections; degree
   one instead uses finite Taylor sums and geometric error bounds.
+- In Exercise 4.4.5, `Pullback.prepend` inserts one covector and
+  `Pullback.blade` expands a product of coordinate differentials by
+  successive insertions. This computes the corresponding minors with
+  the insertion signs used in `db`. The rows depend on the base point.
+  The quotient maps are inverse because their composites agree on the
+  open sets, and a column restricting to zero is the boundary of zero.
+  The isomorphism fixes the unbarred slot labels and transports each
+  barred column. It asserts the complex vector space equivalence.
 - An `AffineChart k n` has a split injection and a chosen left inverse.
   Its intrinsic dimension is k, not n−k. The adapted face has coordinate
   zero fixed to a complex constant; `Fin.succEmb` inserts the remaining

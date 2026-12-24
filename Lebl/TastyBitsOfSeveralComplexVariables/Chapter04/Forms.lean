@@ -224,4 +224,200 @@ theorem exercise_4_4_14 (o : IsOpen U) {a : Column n} (h : Cycle U q a) (j : Fin
   · simp
 abbrev UnusedBarredVariablesHolomorphic := @exercise_4_4_14
 
+namespace Pullback
+
+-- A barred column evaluated at one point is a vector of coefficients,
+-- one for each strictly increasing block of indices. Prepending one
+-- covector uses exactly the insertion sign in the definition of ∂̄.
+abbrev Coeff (n : ℕ) := Block n → ℂ
+
+def prepend (v : Space n) : Coeff n →ₗ[ℂ] Coeff n where
+  toFun w S := ∑ i ∈ S, signAt S i * v i * w (S.erase i)
+  map_add' a b := by
+    funext S
+    simp [mul_add,Finset.sum_add_distrib]
+  map_smul' c a := by
+    funext S
+    simp only [Pi.smul_apply,smul_eq_mul,RingHom.id_apply,Finset.mul_sum]
+    exact Finset.sum_congr rfl fun _ _ => by ring
+
+lemma prepend_apply (v : Space n) (w : Coeff n) (S : Block n) :
+    prepend v w S = ∑ i ∈ S, signAt S i * v i * w (S.erase i) := rfl
+
+lemma twice (v : Space n) (w : Coeff n) : prepend v (prepend v w) = 0 := by
+  funext S
+  let F (i j) := v i * v j * w ((S.erase i).erase j)
+  have zero := cancel_pair S F (fun i _ j _ _ => by
+    unfold F
+    rw [Finset.erase_right_comm,mul_comm (v i)])
+  refine Eq.trans ?_ zero
+  rw [prepend_apply]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [prepend_apply,Finset.mul_sum]
+  exact Finset.sum_congr rfl fun _ _ => by unfold F; ring
+
+lemma interchange (u v : Space n) (w : Coeff n) :
+    prepend u (prepend v w) = -prepend v (prepend u w) := by
+  have add (a : Coeff n) : prepend (u + v) a = prepend u a + prepend v a := by
+    funext S
+    simp [prepend_apply,mul_add,add_mul,Finset.sum_add_distrib]
+  have zero := twice (u+v) w
+  rw [add,add,map_add,map_add,twice,twice,zero_add,add_zero] at zero
+  exact eq_neg_of_add_eq_zero_left zero
+
+lemma sign_squared (S : Block n) (i : Fin n) : signAt S i * signAt S i = 1 := by
+  rw [← sq,signAt,← pow_mul,mul_comm,pow_mul]
+  simp
+
+-- The image of the coordinate blade with index block S under the
+-- linear map whose rows are A. Remove the first index recursively.
+def blade (A : Fin n → Space n) (S : Block n) : Coeff n :=
+  if h : S.Nonempty then
+    signAt S (S.min' h) • prepend (A (S.min' h)) (blade A (S.erase (S.min' h)))
+  else Pi.single ∅ 1
+termination_by S.card
+decreasing_by exact Finset.card_erase_lt_of_mem (S.min'_mem h)
+
+lemma empty (A : Fin n → Space n) : blade A ∅ = Pi.single ∅ 1 := by
+  rw [blade]
+  simp
+
+-- Any index can instead be brought to the front. Two exchanges give
+-- one minus sign from the insertion signs and one from antisymmetry.
+lemma front (A : Fin n → Space n) (S : Block n) (i) (hi : i ∈ S) :
+    blade A S = signAt S i • prepend (A i) (blade A (S.erase i)) := by
+  induction S using Finset.strongInductionOn generalizing i with
+  | _ S ih =>
+    let h : S.Nonempty := ⟨i,hi⟩
+    let k := S.min' h
+    have hk : k ∈ S := S.min'_mem h
+    have first : blade A S = signAt S k • prepend (A k) (blade A (S.erase k)) := by
+      conv_lhs => rw [blade,dif_pos h]
+    by_cases same : k = i
+    · rwa [same] at first
+    have lt := lt_of_le_of_ne (S.min'_le i hi) same
+    rw [first,ih _ (Finset.erase_ssubset hk) i (Finset.mem_erase.mpr ⟨Ne.symm same,hi⟩),
+      ih _ (Finset.erase_ssubset hi) k (Finset.mem_erase.mpr ⟨same,hk⟩),
+      Finset.erase_right_comm,map_smul,map_smul,smul_smul,smul_smul,
+      signs hk hi lt,interchange (A k),neg_smul,smul_neg,neg_neg]
+
+lemma repeated (A : Fin n → Space n) (S : Block n) (i) (hi : i ∈ S) :
+    prepend (A i) (blade A S) = 0 := by
+  rw [front A S i hi,map_smul,twice,smul_zero]
+
+lemma blade_degree (A : Fin n → Space n) (S T : Block n) (h : T.card ≠ S.card) :
+    blade A S T = 0 := by
+  induction S using Finset.strongInductionOn generalizing T with
+  | _ S ih =>
+    rcases S.eq_empty_or_nonempty with rfl|⟨i,hi⟩
+    · rw [empty,Pi.single_eq_of_ne (by rintro rfl; exact h rfl)]
+    rw [front A S i hi,Pi.smul_apply,prepend_apply,Finset.sum_eq_zero,smul_zero]
+    intro j hj
+    have ne : (T.erase j).card ≠ (S.erase i).card := by
+      rw [Finset.card_erase_of_mem hj,Finset.card_erase_of_mem hi]
+      have := Finset.card_pos.mpr (show T.Nonempty from ⟨j,hj⟩)
+      have := Finset.card_pos.mpr (show S.Nonempty from ⟨i,hi⟩)
+      omega
+    rw [ih _ (Finset.erase_ssubset hi) _ ne,mul_zero]
+
+def action (A : Fin n → Space n) : Coeff n →ₗ[ℂ] Coeff n where
+  toFun v := ∑ S, v S • blade A S
+  map_add' u v := by simp [add_smul,Finset.sum_add_distrib]
+  map_smul' c v := by simp [Finset.smul_sum,smul_smul]
+
+lemma action_apply (A : Fin n → Space n) (v : Coeff n) :
+    action A v = ∑ S, v S • blade A S := rfl
+
+private lemma expand {ι : Type} [Fintype ι] [DecidableEq ι] (v : ι → ℂ) :
+    v = ∑ i, v i • (Pi.single i 1 : ι → ℂ) := by
+  funext j
+  simp [Finset.sum_apply,Pi.single_apply]
+
+lemma action_single (A : Fin n → Space n) (S : Block n) :
+    action A (Pi.single S 1) = blade A S := by
+  rw [action_apply]
+  rw [Finset.sum_eq_single S]
+  · simp
+  · intro T _ ne
+    simp [Pi.single_eq_of_ne ne]
+  simp
+
+private lemma coordinate (i : Fin n) (S : Block n) :
+    prepend (Pi.single i 1) (Pi.single S 1 : Coeff n) =
+      if i ∈ S then 0 else signAt (insert i S) i • Pi.single (insert i S) 1 := by
+  funext T
+  rw [prepend_apply]
+  by_cases hi : i ∈ T
+  · rw [Finset.sum_eq_single_of_mem i hi]
+    swap
+    · intro j _ ne
+      simp [Pi.single_eq_of_ne ne]
+    by_cases h : i ∈ S
+    · have ne : T.erase i ≠ S := fun e => Finset.notMem_erase i T (e.symm ▸ h)
+      simp [h,Pi.single_eq_of_ne ne]
+    rw [if_neg h,Pi.smul_apply,Pi.single_eq_same]
+    by_cases e : T = insert i S
+    · subst T
+      simp [h]
+    have eq : T.erase i ≠ S := fun same => e (by rw [← same,Finset.insert_erase hi])
+    simp [Pi.single_eq_of_ne e,Pi.single_eq_of_ne eq]
+  rw [Finset.sum_eq_zero (fun j hj => by
+    have ne : j ≠ i := fun same => hi (same ▸ hj)
+    simp [Pi.single_eq_of_ne ne])]
+  have miss := hi
+  split
+  · rfl
+  have ne : T ≠ insert i S := fun e => miss (e.symm ▸ Finset.mem_insert_self _ _)
+  simp [Pi.single_eq_of_ne ne]
+
+private lemma move_axis (A : Fin n → Space n) (i : Fin n) (S : Block n) :
+    action A (prepend (Pi.single i 1) (Pi.single S 1)) =
+      prepend (A i) (action A (Pi.single S 1)) := by
+  rw [coordinate,action_single]
+  split
+  · rename_i hi
+    rw [map_zero,repeated A S i hi]
+  rename_i hi
+  rw [map_smul,action_single,front A _ i (Finset.mem_insert_self _ _),
+    Finset.erase_insert hi,smul_smul,sign_squared,one_smul]
+
+private lemma move_axis_all (A : Fin n → Space n) (i : Fin n) (v : Coeff n) :
+    action A (prepend (Pi.single i 1) v) = prepend (A i) (action A v) := by
+  rw [expand v]
+  simp only [map_sum,map_smul,move_axis]
+
+private def prependLeft (v : Coeff n) : Space n →ₗ[ℂ] Coeff n where
+  toFun u := prepend u v
+  map_add' a b := by
+    funext S
+    simp [prepend_apply,mul_add,add_mul,Finset.sum_add_distrib]
+  map_smul' c a := by
+    funext S
+    simp only [prepend_apply,Pi.smul_apply,smul_eq_mul,RingHom.id_apply,Finset.mul_sum]
+    exact Finset.sum_congr rfl fun _ _ => by ring
+
+lemma move (A : Fin n → Space n) (u : Space n) (v : Coeff n) :
+    action A (prepend u v) = prepend (∑ i, u i • A i) (action A v) := by
+  change action A (prependLeft v u) = prependLeft (action A v) _
+  conv_lhs => rw [expand u]
+  simp only [map_sum,map_smul]
+  exact Finset.sum_congr rfl fun i _ => congrArg (u i • ·) (move_axis_all A i v)
+
+lemma cancel (A D : Fin n → Space n) (inverse : ∀ i, ∑ j, D i j • A j = Pi.single i 1)
+    (v : Coeff n) : action A (action D v) = v := by
+  have basis (S : Block n) : action A (blade D S) = Pi.single S 1 := by
+    induction S using Finset.strongInductionOn with
+    | _ S ih =>
+      rcases S.eq_empty_or_nonempty with rfl|⟨i,hi⟩
+      · rw [empty,action_single,empty]
+      rw [front D _ i hi,map_smul,move,inverse,ih _ (Finset.erase_ssubset hi),
+        coordinate,if_neg (Finset.notMem_erase _ _),Finset.insert_erase hi,smul_smul,
+        sign_squared,one_smul]
+  rw [action_apply D,map_sum]
+  simp only [map_smul,basis]
+  exact (expand v).symm
+
+end Pullback
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter04
