@@ -1,7 +1,8 @@
 # Mathematical Analysis II
 
-The source pass covers §§9.1–9.7 through Example 2 (printed
-pp. 1–38, PDF 18:1–55:22). The next item is Example 3 on PDF 55.
+The source pass covers §§9.1–9.7 through (9.25) and Figure 9.3
+(printed pp. 1–39, PDF 18:1–56:7). The modified Newton method
+begins on PDF 56:8.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -26,8 +27,8 @@ Unreviewed material is outside the current counts.
 | §9.6.1 The limit of a mapping | 45–47 | 14 | 0 | 0 | 14 |
 | §9.6.2 Continuous mappings | 47–50 | 26 | 0 | 1 | 27 |
 | §9.6.3 Problems and exercises | 50–51 | 18 | 0 | 1 | 19 |
-| §9.7 The contraction mapping principle, through Example 2 | 51–55 | 42 | 0 | 3 | 45 |
-| Cumulative | 18–55 | 463 | 6 | 18 | 487 |
+| §9.7 The contraction mapping principle, through (9.25) | 51–56 | 50 | 0 | 4 | 54 |
+| Cumulative | 18–56 | 471 | 6 | 19 | 496 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -232,6 +233,11 @@ Example 2 translates and scales the zero-start Picard
 polynomials, proves their convergence in the maximum metric on
 short segments and identifies the limit everywhere. The scan
 uses different argument letters in the displayed polynomials.
+
+Example 3 includes the first two tangent intercepts of
+Figure 9.3, the radical recurrences and a two-cycle that
+refutes convergence for arbitrary starts. The right-hand
+start in the figure gives monotone convergence.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

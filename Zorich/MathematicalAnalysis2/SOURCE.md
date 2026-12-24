@@ -23,7 +23,7 @@ The scan and its extracts stay outside Git.
 | §9.6.1 The limit of a mapping | 45–47 | 28–30 |
 | §9.6.2 Continuous mappings | 47–50 | 30–33 |
 | §9.6.3 Problems and exercises | 50–51 | 33–34 |
-| §9.7 The contraction mapping principle, through Example 2 | 51–55 | 34–38 |
+| §9.7 The contraction mapping principle, through (9.25) | 51–56 | 34–39 |
 
 Chapter 9 starts at printed page 1. The book continues the numbering
 of the first volume. The scan for this volume belongs to the earlier

@@ -829,3 +829,21 @@ unique fixed point. Restriction commutes with iteration, so
 pointwise convergence of the series identifies that fixed point.
 The translated exponential satisfies the differential equation
 and initial condition on the whole line.
+
+For §9.7 Example 3, NewtonStep is the tangent intersection
+in Volume I, Appendix B. The bisection estimate comes from
+p588_l34. For starts on or to the right of the root the
+convergence proof uses p588_l37_corrected on the segment
+between root and starting point. This also gives the order of
+the two intercepts in Figure 9.3. For the power recurrence use
+p589_l05, which gives positivity at every step for any positive
+initial guess.
+
+The printed assertion on PDF 55:43–44 allows starts on the
+other side. Take f(x) = x² − 1 below 33/16 and f(x) = x − 1/4
+above or at that threshold. On [1/4,2] the function is convex
+and has positive derivative, takes opposite signs at the ends,
+and has root 1. The first tangent from 1/4 meets the axis at
+17/8, beyond the interval. The second tangent takes it back to
+1/4. The derivatives at the two points are positive and the
+distinct even and odd limits rule out convergence.
