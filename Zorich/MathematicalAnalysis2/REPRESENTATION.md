@@ -1368,3 +1368,13 @@ of the unit inputs. Formula (10.25) now proves finiteness. Only
 the input spaces need to be finite dimensional. The linear case
 uses the one-variable identification in §10.2.1. Line 21 also
 begins the next statement about infinite-dimensional spaces.
+
+PDF 70:21–23 explicitly points forward to Example 1′ (70:26–30).
+The operator is the map already proved linear in Example 1.
+The inclusion of eventually zero sequences into ℓᵖ keeps each
+sequence unchanged and induces its norm. Here p is an extended
+nonnegative exponent with p ≥ 1, including all the finite exponents
+in (10.10). The coordinate vector with Lean index i has norm one
+and is sent to i + 1 times itself. By (10.26) this bounds the norm
+below by every natural number. The space cannot be finite dimensional
+by the preceding result. The claim and the example share one proof.

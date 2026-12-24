@@ -103,3 +103,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.LeastTransformationBound
 import Zorich.MathematicalAnalysis2.Chapter10.BoundedTransformations
 import Zorich.MathematicalAnalysis2.Chapter10.EllipsoidAxes
 import Zorich.MathematicalAnalysis2.Chapter10.FiniteTransformationNorm
+import Zorich.MathematicalAnalysis2.Chapter10.UnboundedSequenceOperator
