@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 293 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 153 source records
+[issue register](coverage/issues.json) tracks the 152 source records
 that remain open.
 
 ## Source inventory
@@ -20,7 +20,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 342 | 18 | 17 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 154 | 5 | 22 |
-| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 180 | 3 | 40 |
+| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 181 | 3 | 39 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 260 | 15 | 18 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1781** | **103** | **153** |
+| **Total** | **371 of 371 exercise headings** | **1782** | **103** | **152** |
 
 ## Chapter00
 
@@ -880,7 +880,7 @@ functions that are constant on each Hopf orbit.
 
 The 223 records account for 57 exercise headings (4, 4, 8, 23, 12 and 6
 by section), including both parts of 4.1.3, 4.2.3, 4.3.7 and 4.6.1.
-The 76 exercise records include 60 drafts, one direct reference and 15
+The 76 exercise records include 61 drafts, one direct reference and 14
 open records. They distinguish individual conclusions, restricted versions
 and counterexamples from the unqualified claims.
 
@@ -923,6 +923,12 @@ both blocks of indices. The constant minors of the linear part act
 on the unbarred block and the conjugate Jacobian acts on the barred
 block. Their inverse identities carry a coordinate extension back
 to the ambient domain and give exactly the prescribed trace.
+
+[Exercise 4.5.5](Chapter04/Hyperplanes.lean) on p. 148 first
+extends each prescribed form in its own frame. The normal coordinates
+are defining functions for the two hyperplanes. The simultaneous
+correction by their product preserves each ambient coefficient on
+the corresponding zero set, and therefore preserves both traces.
 
 [Corollary 4.5.4](Chapter04/Hyperplanes.lean) on p. 149 extends
 the specified coordinate identification of the hyperplane to a

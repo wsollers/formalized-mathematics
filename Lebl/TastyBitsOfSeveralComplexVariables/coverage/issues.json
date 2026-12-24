@@ -69,7 +69,6 @@
     {"id":"p146_l16","pdf":[146,146],"lines":[16,17],"issue":"Missing the general Cartan vanishing implication and transfer from coordinate flags to arbitrary charts. The converse follows from lines."},
     {"id":"p146_l36","pdf":[146,146],"lines":[36,36],"issue":"The explicit retraction below does not establish vanishing for arbitrary forms on a Euclidean ball."},
     {"id":"p148_l36","pdf":[148,148],"lines":[36,40],"issue":"No coherent ideal sheaf or singular subvariety extension theorem. Ambient data near a principal zero set are a special case only."},
-    {"id":"exercise_4_5_5","pdf":[148,148],"lines":[41,44],"issue":"Need the general pullback from each affine chart before using the two-locus correction for all bidegrees."},
     {"id":"p149_l03_dimension","pdf":[149,149],"lines":[3,5],"issue":"This confuses dimension with codimension. The chart has k free complex coordinates."},
     {"id":"exercise_4_5_11","pdf":[150,150],"lines":[36,38],"issue":"Without k ≤ n the hypotheses can be empty. For the intended dimension range the general flag extension argument remains missing."},
     {"id":"remark_4_5_8_ii","pdf":[151,151],"lines":[10,11],"issue":"The smooth Levi–Hartogs equivalence and the general Levi problem remain open in Chapter 2."},

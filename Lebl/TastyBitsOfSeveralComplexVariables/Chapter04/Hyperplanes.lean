@@ -403,4 +403,78 @@ theorem theorem_4_5_3 (o : IsOpen U) (A : AffineChart n (n+1))
   exact ⟨L,axes,adaptedExtension o A L axes van a h⟩
 abbrev ClosedExtensionFromAffineHyperplane := @theorem_4_5_3
 
+namespace Adapted
+
+def equation (b : Space (n+1)) (L : Space (n+1) ≃L[ℂ] Space (n+1)) (z : Space (n+1)) :=
+  backward b L z 0
+
+lemma equation_diff (b : Space (n+1)) (L : Space (n+1) ≃L[ℂ] Space (n+1)) :
+    Differentiable ℂ (equation b L) :=
+  differentiable_pi.mp (backward_diff b L) 0
+
+lemma equation_zero (A : AffineChart n (n+1)) (L : Space (n+1) ≃L[ℂ] Space (n+1))
+    (axes : ∀ z, L (insertZero n z) = A.axes z) (x : Space (n+1)) :
+    equation A.origin L x = 0 ↔ x ∈ range (place A) := by
+  have framed (z : Space n) : place A z = forward A.origin L (face 0 z) := by
+    change A.origin + A.axes z = A.origin + L (insertZero n z)
+    rw [axes]
+  constructor
+  · intro zero
+    let y := backward A.origin L x
+    refine ⟨drop y,?_⟩
+    rw [framed,← show y 0 = 0 from zero,face_drop]
+    exact right A.origin L x
+  rintro ⟨z,rfl⟩
+  rw [framed,equation,left A.origin L]
+  rfl
+
+lemma trace_congr (A : AffineChart n (n+1)) (L : Space (n+1) ≃L[ℂ] Space (n+1))
+    (axes : ∀ z, L (insertZero n z) = A.axes z)
+    {b c : Slot (n+1) p → Column (n+1)}
+    (agree : ∀ T S x, x ∈ U → equation A.origin L x = 0 → b T S x = c T S x)
+    (T : Slot n p) (S : Block n) :
+    EqOn (affineTrace A.origin L b T S) (affineTrace A.origin L c T S) (place A ⁻¹' U) := by
+  intro z hz
+  have framed : forward A.origin L (face 0 z) = place A z := by
+    change A.origin + L (insertZero n z) = A.origin + A.axes z
+    rw [axes]
+  have zero := (equation_zero A L axes (place A z)).mpr (mem_range_self _)
+  simp only [affineTrace,p147_l34,comp_apply,transform,Finset.sum_apply,Pi.smul_apply,
+    Pullback.pull_apply,framed]
+  apply Finset.sum_congr rfl
+  intro R _
+  congr 1
+  exact Finset.sum_congr rfl fun K _ => by rw [agree R K _ hz zero]
+
+end Adapted
+
+-- Extend on each hyperplane first. Separate their defining equations
+-- by the two strict modulus inequalities. The correction for their
+-- product preserves every ambient coefficient on the two zero sets.
+theorem exercise_4_5_5 (o : IsOpen U) (A B : AffineChart n (n+1))
+    (disjoint : Disjoint (range (place A) ∩ U) (range (place B) ∩ U))
+    (van : Subsingleton (Dolbeault o p (q+1))) (a b : Slot n p → Column n)
+    (ha : ∀ T, Cycle (place A ⁻¹' U) q (a T)) (hb : ∀ T, Cycle (place B ⁻¹' U) q (b T)) :
+    ∃ L M : Space (n+1) ≃L[ℂ] Space (n+1),
+      (∀ z, L (insertZero n z) = A.axes z) ∧ (∀ z, M (insertZero n z) = B.axes z) ∧
+      ∃ u : Slot (n+1) p → Column (n+1), (∀ T, Cycle U q (u T)) ∧
+        (∀ T S, EqOn (affineTrace A.origin L u T S) (a T S) (place A ⁻¹' U)) ∧
+        (∀ T S, EqOn (affineTrace B.origin M u T S) (b T S) (place B ⁻¹' U)) := by
+  obtain ⟨L,axes,v,cv,ev⟩ := theorem_4_5_3 o A van a ha
+  obtain ⟨M,axes',w,cw,ew⟩ := theorem_4_5_3 o B van b hb
+  have separate (z) (hz : z ∈ U) (left : Adapted.equation A.origin L z = 0)
+      (right : Adapted.equation B.origin M z = 0) : False :=
+    disjoint_left.mp disjoint ⟨(Adapted.equation_zero A L axes z).mp left,hz⟩
+      ⟨(Adapted.equation_zero B M axes' z).mp right,hz⟩
+  choose u closed l r using fun T : Slot (n+1) p =>
+    exercise_4_5_5_neighborhoods o o o (Subset.refl _) (Subset.refl _)
+      (Adapted.equation_diff A.origin L).differentiableOn
+      (Adapted.equation_diff B.origin M).differentiableOn
+      (fun z hz h => ⟨hz,separate z hz h⟩) (fun z hz h => ⟨hz,fun e => separate z hz e h⟩)
+      ((vanish_at_slot o T).mp van) (cv T) (cw T)
+  exact ⟨L,M,axes,axes',u,closed,
+    fun T S => (Adapted.trace_congr A L axes l T S).trans (ev T S),
+    fun T S => (Adapted.trace_congr B M axes' r T S).trans (ew T S)⟩
+abbrev SimultaneousAffineClosedExtension := @exercise_4_5_5
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter04
