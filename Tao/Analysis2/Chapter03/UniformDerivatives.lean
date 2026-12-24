@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter03.UniformIntegration
+import Tao.Analysis2.Chapter03.OrientedIntegrals
 import Tao.Analysis1.Chapter11.Fundamental
 import Tao.Analysis1.Chapter10.Rules
 
@@ -21,16 +22,6 @@ theorem integralOfSlope {f d : ℝ → ℝ} (hd : Antiderivative (Icc a b) d f)
   have hsub := Icc_subset_Icc hx.1 hy.2
   obtain ⟨t,ht⟩ := corollary_11_5_2 (hc.mono hsub)
   rwa [← theorem_11_9_4 hlt ht (hd.segment hlt hsub)]
-
-theorem p070_l21 (hd : ∀ n, 0 < n → Antiderivative (Icc a b) (D n) (F n))
-    (hc : ∀ n, 0 < n → ContinuousOn (D n) (Icc a b)) (hx₀ : x₀ ∈ Icc a b)
-    (n : ℕ) (hn : 0 < n) (x : ℝ) (hx : x ∈ Icc a b) :
-    (x₀ ≤ x → RI (Icc x₀ x) (D n) (F n x - F n x₀)) ∧
-    (x ≤ x₀ → RI (Icc x x₀) (D n) (-(F n x - F n x₀))) := by
-  have h := integralOfSlope (hd n hn) (hc n hn)
-  exact ⟨h hx₀ hx,fun hl => by rw [neg_sub]; exact h hx hx₀ hl⟩
-
-abbrev OrientedDerivativeIntegrals := @p070_l21
 
 theorem p070_l39 (hc : ∀ n, 0 < n → ContinuousOn (D n) (Icc a b))
     (ht : UniformOnSet (Icc a b) D g) : ContinuousOn g (Icc a b) := by

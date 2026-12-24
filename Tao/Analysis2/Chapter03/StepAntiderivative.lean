@@ -33,7 +33,7 @@ lemma StepArea.addConstant (area : StepArea f a b L) (c : ℝ) :
 
 private lemma approximateBySlopes {l r : ℝ} (proper : l < r)
     (continuous : ContinuousOn f (Icc l r))
-    (derivative : ∀ x ∈ Icc l r, HasDerivAt F (f x) x) (ε : ℝ) (positive : 0 < ε) :
+    (derivative : ∀ x ∈ Icc l r, HasDerivWithinAt F (f x) (Icc l r) x) (ε : ℝ) (positive : 0 < ε) :
     ∃ g, StepArea g l r (F r - F l) ∧ ∀ x ∈ Icc l r, |f x - g x| ≤ ε := by
   have uniform : UniformContinuousOn f (Icc l r) :=
     isCompact_Icc.uniformContinuousOn_of_continuous continuous
@@ -42,8 +42,10 @@ private lemma approximateBySlopes {l r : ℝ} (proper : l < r)
       (short : b - a < δ) :
       ∃ g, StepArea g a b (F b - F a) ∧ ∀ x ∈ Icc a b, |f x - g x| ≤ ε := by
     obtain ⟨c, between, slope⟩ := exists_hasDerivAt_eq_slope F f ordered
-      (fun x hx => (derivative x ⟨left.trans hx.1, hx.2.trans right⟩).continuousAt.continuousWithinAt)
-      (fun x hx => derivative x ⟨left.trans hx.1.le, hx.2.le.trans right⟩)
+      (fun x hx => (derivative x ⟨left.trans hx.1, hx.2.trans right⟩).continuousWithinAt.mono
+        (Icc_subset_Icc left right))
+      (fun x hx => (derivative x ⟨left.trans hx.1.le, hx.2.le.trans right⟩).hasDerivAt
+        (Icc_mem_nhds (left.trans_lt hx.1) (hx.2.trans_le right)))
     refine ⟨fun _ => f c, ?_, ?_⟩
     · rw [← (eq_div_iff (sub_pos.mpr ordered).ne').mp slope]
       exact .constant ordered.le fun _ _ => rfl
@@ -86,9 +88,9 @@ private lemma approximateBySlopes {l r : ℝ} (proper : l < r)
     (by linarith [(div_lt_iff₀ radius).mp large])
 
 /-- The integral of a continuous derivative over a proper closed interval. -/
-lemma RiemannArea.ofDerivativeOn {l r : ℝ} (proper : l < r)
+lemma RiemannArea.ofDerivativeWithin {l r : ℝ} (proper : l < r)
     (continuous : ContinuousOn f (Icc l r))
-    (derivative : ∀ x ∈ Icc l r, HasDerivAt F (f x) x) :
+    (derivative : ∀ x ∈ Icc l r, HasDerivWithinAt F (f x) (Icc l r) x) :
     RiemannArea f l r (F r - F l) := by
   have sandwich (ε : ℝ) (positive : 0 < ε) :
       (∃ u, StepArea u l r (F r - F l - ε) ∧ ∀ x ∈ Icc l r, u x ≤ f x) ∧
@@ -126,6 +128,12 @@ lemma RiemannArea.ofDerivativeOn {l r : ℝ} (proper : l < r)
     linarith
   · intro t lowerBound
     exact le_of_forall_pos_le_add fun ε positive => lowerBound (sandwich ε positive).2
+
+lemma RiemannArea.ofDerivativeOn {l r : ℝ} (proper : l < r)
+    (continuous : ContinuousOn f (Icc l r))
+    (derivative : ∀ x ∈ Icc l r, HasDerivAt F (f x) x) :
+    RiemannArea f l r (F r - F l) :=
+  RiemannArea.ofDerivativeWithin proper continuous fun x hx => (derivative x hx).hasDerivWithinAt
 
 lemma RiemannArea.ofDerivative (continuous : Continuous f)
     (derivative : ∀ x, HasDerivAt F (f x) x) : RiemannArea f 0 1 (F 1 - F 0) :=

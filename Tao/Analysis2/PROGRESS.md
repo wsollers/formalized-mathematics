@@ -179,6 +179,9 @@ line and restricted to the full period, including zero. The sine
 counterexample is independent of the earlier volume. The rounded
 corner (`p069_l46`) converges uniformly by the reciprocal error
 bound. Its limit has one-sided derivatives −1 and 1 at zero.
+For Theorem 3.7.1, `p070_l21` integrates continuous relative
+derivatives by the local fundamental theorem. It covers both
+orders of the base point and the argument, including equality.
 
 Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
 a corrected derivative formula for C¹ factors have both been checked.

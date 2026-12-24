@@ -686,10 +686,15 @@ would imply differentiability on the line because zero is interior
 to the segment. On the left half-line the absolute value agrees with
 negation and on the right with the identity. The two one-sided
 derivatives would have to agree, contradicting −1 ≠ 1.
-The derivatives throughout the limit
-theorems are expressed by `Antiderivative`, the pointwise relative
-slope predicate in Analysis I. A slope supplies the needed cluster
-condition even at an endpoint.
+For the oriented increments in Theorem 3.7.1, `IntervalPrimitive`
+uses a derivative within [a,b] and requires each point to belong to
+the closure of the remaining points. This keeps the accumulation
+condition at the endpoints. The secant-slope proof only requires
+continuity at the ends of each cell. In its interior, differentiating
+within the interval gives an ordinary derivative. A singleton has
+zero step area and reversing the endpoints negates the increment.
+The later limit arguments still use the corresponding relative
+slope predicate `Antiderivative` from Analysis I.
 
 Theorem 3.7.1 follows the two oriented integral identities and defines
 the proposed limit with the exact anchored integral formula. The
