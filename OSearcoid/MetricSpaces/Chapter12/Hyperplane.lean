@@ -46,9 +46,9 @@ private theorem below (x : Space) (nonzero : x ≠ 0) : ‖functional x‖ < ‖
 private theorem valueOnAxis (i : ℕ) : functional (unitVector 1 i) = weight i := by
   change ∑' j, weight j * unitVector 1 i j = weight i
   rw [tsum_eq_single i]
-  · simp [unitVector, lp.single_apply_self]
+  · simp [unitVector]
   intro j different
-  simp [unitVector, lp.single_apply_ne _ _ _ different]
+  rw [unitVector, lp.single_apply_ne _ _ _ different, mul_zero]
 
 theorem p237_l19 :
     ∃ S : Submodule ℝ AbsolutelySummableSequences, IsClosed (S : Set Space) ∧
@@ -69,7 +69,8 @@ theorem p237_l19 :
   have close (x : Space) (unit : ‖x‖ = 1) : infDist x (S : Set Space) < 1 := by
     have small := (below x (norm_ne_zero_iff.mp (unit.trans_ne one_ne_zero))).trans_eq unit
     have limit : Tendsto weight atTop (𝓝 1) := by
-      simpa [weight] using (tendsto_const_nhds (x := (1 : ℝ))).sub
+      unfold weight
+      simpa only [sub_zero] using (tendsto_const_nhds (x := (1 : ℝ))).sub
         (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
     obtain ⟨i, larger⟩ := (limit.eventually (lt_mem_nhds small)).exists
     have positive := (norm_nonneg _).trans_lt larger
