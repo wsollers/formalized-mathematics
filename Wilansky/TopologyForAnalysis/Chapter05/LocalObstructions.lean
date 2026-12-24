@@ -24,7 +24,7 @@ theorem problem_5_1_201 :
   haveI : PreconnectedSpace circle :=
     isPreconnected_iff_preconnectedSpace.mp (isPreconnected_sphere rank _ _)
   let point : circle := ⟨tip,by simp [circle,tip,mem_sphere]⟩
-  haveI : Nontrivial circle := ⟨point,-point,ne_neg_of_mem_unit_sphere point⟩
+  haveI : Nontrivial circle := ⟨point,-point,ne_neg_of_mem_unit_sphere ℝ point⟩
   have rim : circle ⊆ F := by
     have inside : ball 0 1 ⊆ F :=
       (subset_insert tip _).trans (equal.le.trans inter_subset_right)
