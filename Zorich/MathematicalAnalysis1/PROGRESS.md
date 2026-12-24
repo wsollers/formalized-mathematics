@@ -30,8 +30,8 @@ and links from the two semester review lists.
 | §5.4 Study of functions | 255–284 | 117 | 20 | 14 | 151 |
 | §5.5 Complex numbers and elementary functions | 284–308 | 115 | 19 | 6 | 140 |
 | §5.6 Natural science applications | 308–326 | 74 | 0 | 5 | 79 |
-| §5.7 Primitives | 327–350 | 141 | 10 | 13 | 164 |
-| Chapter 5 | 192–350 | 692 | 74 | 48 | 814 |
+| §5.7 Primitives | 327–350 | 142 | 10 | 13 | 165 |
+| Chapter 5 | 192–350 | 693 | 74 | 48 | 815 |
 | §6.1 Tagged sums and integrability | 351–369 | 85 | 1 | 2 | 88 |
 | §6.2 Linearity, additivity and monotonicity | 369–380 | 41 | 0 | 4 | 45 |
 | §6.3 The integral and the derivative | 380–395 | 70 | 1 | 6 | 77 |
@@ -96,7 +96,7 @@ and links from the two semester review lists.
 | §§F.3.5–6 Continuous and higher derivatives | 613–614 | 6 | 0 | 0 | 6 |
 | Problems 4–6 | 614 | 13 | 0 | 0 | 13 |
 | Appendix F | 606–614 | 72 | 1 | 6 | 79 |
-| Cumulative | 22–614 | 3,369 | 216 | 241 | 3,826 |
+| Cumulative | 22–614 | 3,370 | 216 | 241 | 3,827 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -351,6 +351,11 @@ A linked obstruction need not settle every clause of the problem.
   (5.193) to the three printed families. The reciprocal substitution
   retains the repeated coefficient in the third family and the chain
   rule transfers primitives on each interval.
+  For (5.184), the supplied [elliptic reduction](Chapter05/CubicIntegrals.lean)
+  (`p344_l107`, printed pp. 323–324) combines both signed cubic
+  substitutions with Exercise 5(l). It preserves the denominator
+  restrictions and includes the derivative of each substitution.
+  The general non-elementarity assertion in `p344_l103` stays open.
   Exercise 1(a) (`exercise_5_7_1_a`, printed pp. 324–325)
   has a supplied proof of the proper split and of transcendence
   for every nonzero residual numerator. The zero case refutes the
@@ -685,7 +690,7 @@ for this appendix.
 ## End of the source pass
 
 The totals above reconcile the eight chapters, both examination units and
-six appendices in [SOURCE.md](SOURCE.md). The book imports all 278 modules,
+six appendices in [SOURCE.md](SOURCE.md). The book imports all 279 modules,
 including the nine in Appendix F. Of 333 exclusion records, 329 cover
 exposition and review links within PDF 22–614, including 27 in F. The
 other four identify the front matter (1–21), references (615–618),

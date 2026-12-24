@@ -803,6 +803,19 @@ denominators inductively preserves the original domain on this
 chart. The transformed primitive pulls back by the chain rule.
 No identity is asserted at zeros of H or at original poles.
 
+For the reduction after (5.184) (printed pp. 323–324,
+PDF 344:107–345:4), the supplied argument uses Exercise 5(a,b).
+Choose a real root r of a cubic P. With σ = 1 or −1 write
+x = r + σt² and t > 0. The two signs cover all points with
+P(x) > 0, because P(r) = 0. The resulting polynomial is
+P(x) = t²H(t). Its factor H has leading coefficient σ³ times
+the leading coefficient of P and hence degree four. Replacing
+the two polynomial arguments by r + σt² and t√H(t) preserves
+the denominator test. Multiply the numerator by 2σt to absorb
+the derivative. A quartic input takes the identity substitution.
+Both cases then use the quartic result below. The reduction
+does not prove the preceding assertion of non-elementarity.
+
 For §5.7 Exercise 5(l) (printed p. 327, PDF 348:78–88),
 the supplied reduction uses finite linear combinations of
 (5.185)–(5.187), with real modulus 0 < k < 1. A multiplier R(z)

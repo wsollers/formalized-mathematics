@@ -189,7 +189,9 @@ def p344_l92 (P : ℝ[X]) (R : ℝ → ℝ → ℝ) (f : ℝ → ℝ) (hyper : B
   (if hyper then 4 < P.natDegree else P.natDegree = 3 ∨ P.natDegree = 4) ∧
   p339_l49 R ∧ ∀ x, 0 ≤ P.eval x → f x = R x (√(P.eval x))
 
--- 344:103-345:4 open claim p344_l103 | Abel–Liouville non-elementarity in general and full reduction for cubic and quartic radicands require more than the individual charts.
+-- 344:103–345:4. The general Abel–Liouville obstruction remains
+-- open (p344_l103). CubicIntegrals derives the canonical reduction
+-- on cubic and quartic branches, allowing conjugate parameters.
 -- 345:5-25 definition EllipticKernel | Common radical in (5.185–187) for 0<k<1.
 def p345_l05 (k x : ℝ) := √((1-x^2)*(1-k^2*x^2))
 

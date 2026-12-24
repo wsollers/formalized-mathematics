@@ -121,6 +121,7 @@ import Zorich.MathematicalAnalysis1.Chapter05.LegendreKernels
 import Zorich.MathematicalAnalysis1.Chapter05.LegendrePoles
 import Zorich.MathematicalAnalysis1.Chapter05.LegendreFractions
 import Zorich.MathematicalAnalysis1.Chapter05.EllipticIntegrals
+import Zorich.MathematicalAnalysis1.Chapter05.CubicIntegrals
 import Zorich.MathematicalAnalysis1.Chapter05.Ostrogradskii
 import Zorich.MathematicalAnalysis1.Chapter05.SpecialPrimitives
 import Zorich.MathematicalAnalysis1.Chapter05.FlowProblems

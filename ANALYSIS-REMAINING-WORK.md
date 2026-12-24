@@ -22,10 +22,10 @@ pages 328 and 344.
 | Author and progress notes | Written | Reused | Open | Main issue |
 |---|---:|---:|---:|---|
 | [Tao][tao] | 2,701 | 83 | 55 | One converse still lacks a proof from the stated assumption. |
-| [Zorich][zorich] | 3,369 | 216 | 241 | Most missing arguments are in differential calculus. Some applications lack model assumptions. |
+| [Zorich][zorich] | 3,370 | 216 | 241 | Most missing arguments are in differential calculus. Some applications lack model assumptions. |
 | [Bridger][bridger] | 2,684 | 216 | 202 | Fourier convergence and the distinction between classical existence and constructive data. |
 | [Bartle and Sherbert][bartle] | 3,593 | 116 | 102 | Disputed readings and two scan defects; no separate missing proof identified. |
-| **Total** | **12,347** | **631** | **600** | **13,578 source records** |
+| **Total** | **12,348** | **631** | **600** | **13,579 source records** |
 
 An open record means the **original reading** has not been established.
 It may be false, ambiguous, missing a hypothesis, or genuinely unproved.
@@ -191,6 +191,9 @@ before lowering the pole order at 0, 1 and 1/k².
 assembles the full quartic reduction for finite combinations of the
 three Legendre kinds. It permits complex third-kind parameters to
 handle conjugate poles. The single-form reading remains open.
+The [general cubic reduction](Zorich/MathematicalAnalysis1/Chapter05/CubicIntegrals.lean)
+in `p344_l107` uses both sides of a real root to reach the quartic
+result with the Jacobian and denominator restrictions preserved.
 The cubic primitive (`p348_l89`) uses the increasing tangent chart to
 give a single first-kind formula on x > −1.
 The two trigonometric primitives (`p348_l94`) include the reflected
