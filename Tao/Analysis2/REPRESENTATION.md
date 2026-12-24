@@ -584,9 +584,12 @@ Remark 3.5.3 tests these same finite sums by convergence at each argument.
 so the terms for the geometric example have exponents i + 1. `SupNorm`
 is used with a boundedness proof, and empty domains have norm zero.
 The comparison of differences of prefixes is proved by induction in
-the ordered case and by symmetry otherwise. Exercise 3.5.2 first
-establishes the Cauchy property in the bounded continuous subspace,
-then uses its completeness. The geometric example uses the root test
+the ordered case and by symmetry otherwise. In the hint to Exercise
+3.5.2, `normPartialSum F N` sums the first N sup norms, with the
+same index shift as `FunctionSum`. Lemma 1.4.7 gives the Cauchy
+condition for these real sums. The termwise comparison bounds the
+distance of the continuous partial sums uniformly in the argument.
+The rest of the exercise then uses completeness of the subspace. The geometric example uses the root test
 at initial label one, with the degree of each root matching its
 exponent.
 

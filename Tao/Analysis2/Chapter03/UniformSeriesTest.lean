@@ -1,8 +1,8 @@
-import Tao.Analysis2.Chapter03.SupNorm
+import Tao.Analysis2.Chapter03.CauchySeriesSums
 import Tao.Analysis1.Chapter07.RootTest
 
-/-! The Weierstrass M-test. First form a Cauchy sequence in the complete
-space of bounded continuous functions, as directed in Exercise 3.5.2 (PDF 66). -/
+/-! The Weierstrass M-test. Complete the Cauchy sequence from Exercise 3.5.2
+in the space of bounded continuous functions (PDF 66). -/
 
 namespace Tao.Analysis2.Chapter03
 
@@ -11,48 +11,6 @@ noncomputable section
 open Chapter01 Chapter02 Set Tao.Analysis1.Chapter07
 
 variable {X : Type*} {d : X → X → ℝ} {F : ℕ → X → ℝ}
-
-def normTerms (F : ℕ → X → ℝ) (i : ℕ) := SupNorm (F (i+1))
-
-theorem differenceOfPrefixes (hb : ∀ n, 0 < n → BoundedRangeIn RealDistance (F n))
-    (x : X) {p q : ℕ} (h : p ≤ q) :
-    |FunctionSum F q x - FunctionSum F p x| ≤ Prefix (normTerms F) q - Prefix (normTerms F) p := by
-  induction q, h using Nat.le_induction with
-  | base => simp
-  | succ q h ih =>
-    rw [functionSumSucc,prefix_succ]
-    change |FunctionSum F q x + F (q+1) x - FunctionSum F p x| ≤ _
-    rw [add_sub_right_comm,add_sub_right_comm (Prefix _ q)]
-    exact (abs_add_le ..).trans (add_le_add ih (absLeSupNorm (hb (q+1) (by omega)) x))
-
-theorem prefixDistanceBound (hb : ∀ n, 0 < n → BoundedRangeIn RealDistance (F n))
-    (x : X) (p q : ℕ) :
-    RealDistance (FunctionSum F p x) (FunctionSum F q x) ≤
-      RealDistance (Prefix (normTerms F) p) (Prefix (normTerms F) q) := by
-  rcases le_total q p with h|h
-  · exact (differenceOfPrefixes hb x h).trans (le_abs_self _)
-  · rw [example_1_1_4.symm,example_1_1_4.symm (Prefix _ p)]
-    exact (differenceOfPrefixes hb x h).trans (le_abs_self _)
-
-def continuousPartial (hd : MetricLaws d) (hb : ∀ n, 0 < n → BoundedRangeIn RealDistance (F n))
-    (hc : ∀ n, 0 < n → ContinuousIn d RealDistance (F n)) (N : ℕ) :
-    ↥(BoundedContinuousFunctions d RealDistance) :=
-  ⟨⟨FunctionSum F N,exercise_3_5_1_bounded N fun n hn _ => hb n hn⟩,
-    exercise_3_5_1_continuous hd N fun n hn _ => hc n hn⟩
-
-theorem exercise_3_5_2_hint (hd : MetricLaws d) (hb : ∀ n, 0 < n → BoundedRangeIn RealDistance (F n))
-    (hc : ∀ n, 0 < n → ContinuousIn d RealDistance (F n)) (hs : SeriesConverges (normTerms F)) :
-    CauchyIn (fun f g : ↥(BoundedContinuousFunctions d RealDistance) =>
-      UniformDistance RealDistance f.val g.val) (continuousPartial hd hb hc) := by
-  have hp : CauchyIn RealDistance (Prefix (normTerms F)) :=
-    cauchyBridge.mpr ((exercise_7_2_2_hint _).mp hs)
-  intro ε hε
-  obtain ⟨N,hN⟩ := hp ε hε
-  refine ⟨N,fun p hp q hq => ?_⟩
-  exact (uniformDistanceLe (example_1_1_4.nonneg _ _)
-    fun x => prefixDistanceBound hb x p q).trans_lt (hN p hp q hq)
-
-abbrev CauchyContinuousPartialSums := @exercise_3_5_2_hint
 
 theorem theorem_3_5_7 (hd : MetricLaws d) (hb : ∀ n, 0 < n → BoundedRangeIn RealDistance (F n))
     (hc : ∀ n, 0 < n → ContinuousIn d RealDistance (F n)) (hs : SeriesConverges (normTerms F)) :
