@@ -138,8 +138,8 @@ theorem harmonicThreshold {s : ℝ} (positive : 0 < s) (r : ℝ) :
     Memℓp (harmonicRoot r) (ENNReal.ofReal s) ↔ 1 < (1/r)*s := by
   rw [memℓp_gen_iff (by rw [ENNReal.toReal_ofReal positive.le]; exact positive),
     ENNReal.toReal_ofReal positive.le, ← Real.summable_one_div_nat_rpow]
-  congr 1
-  funext i
+  apply summable_congr
+  intro i
   rw [harmonicRoot, Real.norm_eq_abs, abs_of_nonneg (by positivity), ← Real.rpow_mul
     (by positivity : 0 ≤ (i : ℝ)⁻¹), Real.inv_rpow (by positivity), one_div ((i : ℝ)^_)]
 
