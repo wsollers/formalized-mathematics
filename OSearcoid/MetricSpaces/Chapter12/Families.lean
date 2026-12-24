@@ -7,7 +7,7 @@ noncomputable section
 namespace OSearcoid.MetricSpaces.Chapter12
 
 open Set Metric Bornology Chapter07 Chapter09
-open scoped Topology
+open scoped Topology BoundedContinuousFunction
 universe u v
 variable {D : Type u} {Y : Type v} [MetricSpace Y]
 
@@ -40,14 +40,15 @@ theorem finiteEvaluationCode {A : Type (max u v)} [MetricSpace A] {S : Set A}
   intro x
   obtain ⟨test, chosen, close⟩ := mem_iUnion₂.mp (cover (mem_range_self x))
   let index : tests := ⟨test, chosen⟩
-  have first := approximates f index
-  rw [same] at first
-  have middle := (dist_triangle_right (test f) (test g) (code g index).val).trans_lt
-    (add_lt_add first (approximates g index))
-  have left := (BoundedContinuousFunction.dist_coe_le_dist f).trans_lt (mem_ball.mp close)
-  have right := (BoundedContinuousFunction.dist_coe_le_dist g).trans_lt (mem_ball.mp close)
+  have nearSharedCode := approximates f index
+  rw [same] at nearSharedCode
+  have testGap := (dist_triangle_right (test f) (test g) (code g index).val).trans_lt
+    (add_lt_add nearSharedCode (approximates g index))
+  have evaluationError (member : S) : dist (evaluate x member) (test member) < δ :=
+    (BoundedContinuousFunction.dist_coe_le_dist (f := evaluate x) (g := test) member).trans_lt
+      (mem_ball.mp close)
   linarith [dist_triangle (evaluate x f) (test f) (evaluate x g),
-    dist_triangle_right (test f) (evaluate x g) (test g)]
+    dist_triangle_right (test f) (evaluate x g) (test g), evaluationError f, evaluationError g]
 
 theorem theorem_12_8_1 [Nonempty D] {S : Set (BMap D Y)}
     (evaluate : D → (S →ᵇ Y)) (values : ∀ x f, evaluate x f = p172_l15 S x f)
@@ -61,7 +62,8 @@ theorem theorem_12_8_1 [Nonempty D] {S : Set (BMap D Y)}
       rw [show (evaluate x : S → Y) = p172_l15 S x from funext (values x)]
       exact (asLipschitz (example_9_4_6 S x)).uniformContinuous
     simpa using internal.image uniform
-  apply finiteEvaluationCode evaluate _ total
+  intro pointwise
+  refine finiteEvaluationCode evaluate ?_ total pointwise
   intro f g r _ estimate
   apply ciSup_le
   intro x
@@ -87,15 +89,17 @@ variable [MetricSpace D] [CompactSpace D] {S : Set C(D, Y)}
 
 theorem corollary_12_8_2_i (bounded : IsBounded S) (x : D) :
     IsBounded (range (fun f : S => f.val x)) := by
-  obtain ⟨C, estimate⟩ := Metric.isBounded_iff.mp bounded
+  obtain ⟨C, familyBound⟩ := Metric.isBounded_iff.mp bounded
   exact Metric.isBounded_range_iff.mpr ⟨C, fun f g =>
-    (ContinuousMap.dist_apply_le_dist x).trans (estimate _ f.property _ g.property)⟩
+    (ContinuousMap.dist_apply_le_dist (f := f.val) (g := g.val) x).trans
+      (familyBound f.property g.property)⟩
 abbrev PointEvaluationOnABoundedContinuousFamilyHasBoundedRange := @corollary_12_8_2_i
 
 def evaluation (bounded : IsBounded S) (x : D) : S →ᵇ Y :=
   BoundedContinuousFunction.mkOfBound
-    ⟨fun f => f.val x, by fun_prop⟩ (diam S)
-    (fun f g => (ContinuousMap.dist_apply_le_dist x).trans
+    ⟨fun f : S => f.val x, (continuous_subtype_val : Continuous (fun f : S => f.val)).eval_const x⟩
+    (diam S)
+    (fun f g => (ContinuousMap.dist_apply_le_dist (f := f.val) (g := g.val) x).trans
       (dist_le_diam_of_mem bounded f.property g.property))
 
 omit [CompactSpace D] in
@@ -138,9 +142,10 @@ abbrev CompactContinuousFamiliesAreEquicontinuous := @p233_l04
 
 theorem p233_l24 (nearest : definition_7_11_2 Y) (bounded : IsBounded S)
     (continuous : Continuous (evaluation bounded)) : TotallyBounded S := by
-  apply finiteEvaluationCode (evaluation bounded) _ (isCompact_range continuous).totallyBounded
-  · exact fun x => (theorem_7_11_1_v.mp nearest).2 _ (corollary_12_8_2_i bounded x)
-  exact fun _ _ _ nonnegative estimate => (ContinuousMap.dist_le nonnegative).mpr estimate
+  refine finiteEvaluationCode (evaluation bounded) ?_ (isCompact_range continuous).totallyBounded ?_
+  · intro f g r nonnegative pointwiseBound
+    exact (ContinuousMap.dist_le (f := f.val) (g := g.val) nonnegative).mpr pointwiseBound
+  exact fun x => (theorem_7_11_1_v.mp nearest).2 _ (corollary_12_8_2_i bounded x)
 abbrev ProperTargetAndContinuousEvaluationGiveTotalBoundedness := @p233_l24
 
 theorem corollary_12_8_2_ii (nearest : definition_7_11_2 Y) (closed : IsClosed S)
