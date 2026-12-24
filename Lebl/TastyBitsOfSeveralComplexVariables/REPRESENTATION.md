@@ -536,8 +536,8 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   on p. 205. Its trace is the frontier, and its total winding number
   is one in U and zero outside the closure, including in holes.
   The argument only needs the total index, so it also allows subdivisions
-  of the parametrization. The construction from local arcs with inward
-  left normals is recorded separately in Appendix B. Interior C¹
+  of the parametrization. Appendix B constructs this cycle from the
+  local arcs and the exterior approach condition. Interior C¹
   regularity and bounds on the real differential at 1 and i encode
   the bounded continuous coordinate partials. Continuity on the
   closure supplies the trace.
@@ -1076,11 +1076,16 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
 - `ringPath` has positive radius and the usual counterclockwise
   `circleIntegral`. Cauchy on a disc uses `DiffContOnCl` and no extension
   past its circle. The index formulas instead require the entire trace
-  inside the open holomorphy set. Neither identifies an arbitrary
-  piecewise regular boundary with a cycle. The left normal condition is
-  local and distinct from index positivity for a simple closed curve.
+  inside the open holomorphy set.
   Triangle tests use the filled convex hull and correct the sign of the
   edge integral when the vertices were supplied in clockwise order.
+- On p. 205, `PositiveBoundaryDecomposition` starts with a bounded
+  open set and its `PiecewiseRegularBoundary`. It constructs finitely
+  many disjoint simple closed paths covering the frontier and chooses
+  their directions by the prescribed total winding. This existence
+  statement needs no specified directions on the local charts. It
+  leaves separate the comparison with a given parametrization having
+  inward left normals at differentiability points.
 - Theorem B.2 uses the same `PositiveBoundary` cycle as Theorem 4.1.1.
   The integral of the form is the sum of the individual integrals
   `IntegrateComplexForm` along the paths. `Green.density` evaluates

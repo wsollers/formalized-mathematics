@@ -272,6 +272,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.AppendixB.Integration
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixB.Cauchy
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixB.Interior
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixB.Separation
+import Lebl.TastyBitsOfSeveralComplexVariables.AppendixB.BoundaryLoops
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixB.Boundary
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixB.Green
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixB.Principles
