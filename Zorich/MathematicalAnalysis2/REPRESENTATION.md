@@ -1101,3 +1101,14 @@ integral is therefore defined. Taking g = f gives the square of
 pairs to zero with every g since the integrand vanishes almost
 everywhere, yet its value at a is one. This violates nondegeneracy
 in Definition 6 over either scalar field.
+
+For Problem 5(c), PDF 65:33–34, take the same vector quotient as
+in Problem 4(c). In any linear identification preserving (10.15),
+the images of f and g coincide exactly when the image of f − g has
+zero diagonal. By Problem 5(b) this diagonal is the squared p = 2
+quantity from Problem 4, so the images agree precisely when f = g
+almost everywhere. Conversely, replacing both representatives
+preserves the integral because the integrands agree off a null set.
+The proof checks conjugate symmetry, first-variable linearity and
+nonnegativity on representatives, then obtains nondegeneracy from
+the description of the zero class.

@@ -28,7 +28,7 @@ The scan and its extracts stay outside Git.
 | §10.1.1 Some examples of vector spaces in analysis | 58–59 | 41–42 |
 | §10.1.2 Norms in vector spaces | 59–61 | 42–44 |
 | §10.1.3 Inner products in vector spaces | 62–64 | 45–47 |
-| §10.1.4 Problems and exercises through Problem 5(b) | 65 | 48 |
+| §10.1.4 Problems and exercises through Problem 5(c) | 65 | 48 |
 
 Chapter 9 starts at printed page 1. The book continues the numbering
 of the first volume. The scan for this volume belongs to the earlier
