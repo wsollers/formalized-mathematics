@@ -1062,3 +1062,21 @@ which tends to zero with the mesh. The interval integral in (10.12)
 has this same value because the integrand vanishes almost everywhere.
 This contradicts the first norm axiom. The proof uses no completeness
 or quotient construction.
+
+Problem 4(c), PDF 65:27–28, takes the quotient of the Riemann
+space of Problem 4(b) by its subspace of functions vanishing
+almost everywhere on [a,b]. All representatives remain
+Riemann-integrable. Remove a measurable null set containing the
+discontinuities and the left endpoint to get measurability on
+the remaining segment. Boundedness then gives finite integral
+of the p-th power for every finite p ≥ 1.
+
+The zero-integral criterion for nonnegative functions proves
+that the kernel is exactly the null subspace. Applying this
+to differences shows that every linear projection preserving
+(10.12) as a norm identifies precisely these pairs. Equality
+almost everywhere preserves the integral. After passing to
+classes, the same zero criterion gives definiteness, and scalar
+homogeneity follows by pulling the scalar out of the integral.
+The proof uses the integral Minkowski inequality on the original
+representatives for the triangle inequality.

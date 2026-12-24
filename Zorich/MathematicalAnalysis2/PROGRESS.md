@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9 and §10.1 through Problem 4(b)
-(printed pp. 1–48, PDF 18:1–65:26). Problem 4(c) begins at PDF 65:27.
+The source pass covers Chapter 9 and §10.1 through Problem 4
+(printed pp. 1–48, PDF 18:1–65:28). Problem 5 begins at PDF 65:29.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -32,8 +32,8 @@ Unreviewed material is outside the current counts.
 | §10.1.1 Some examples of vector spaces in analysis | 58–59 | 14 | 1 | 1 | 16 |
 | §10.1.2 Norms in vector spaces | 59–61 | 41 | 0 | 0 | 41 |
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
-| §10.1.4 Problems and exercises through Problem 4(b) | 65 | 7 | 5 | 1 | 13 |
-| Cumulative | 18–65 | 590 | 12 | 27 | 629 |
+| §10.1.4 Problems and exercises through Problem 4 | 65 | 8 | 5 | 1 | 14 |
+| Cumulative | 18–65 | 591 | 12 | 27 | 630 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -288,6 +288,11 @@ changes only the left endpoint. Its nonzero value contributes
 at most the first interval's width to any tagged sum. Definition 1
 now lives in [NormAxioms](Chapter10/NormAxioms.lean) so the proof
 can use the norm axioms independently of completeness.
+
+Problem 4(c) (`exercise_10_1_4_c`) has a supplied proof that
+equality almost everywhere gives exactly the identification
+needed for (10.12) to be a norm. The proof constructs the vector
+quotient and verifies the norm axioms.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

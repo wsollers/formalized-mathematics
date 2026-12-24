@@ -71,3 +71,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.SequenceComparison
 import Zorich.MathematicalAnalysis2.Chapter10.FiniteSequences
 import Zorich.MathematicalAnalysis2.Chapter10.FunctionNormExercises
 import Zorich.MathematicalAnalysis2.Chapter10.RiemannScalars
+import Zorich.MathematicalAnalysis2.Chapter10.RiemannQuotient
