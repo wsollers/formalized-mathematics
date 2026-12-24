@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 257 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 219 source records
+[issue register](coverage/issues.json) tracks the 218 source records
 that remain open.
 
 ## Source inventory
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 328 | 18 | 30 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 329 | 18 | 29 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1711** | **103** | **219** |
+| **Total** | **371 of 371 exercise headings** | **1712** | **103** | **218** |
 
 ## Chapter00
 
@@ -73,8 +73,8 @@ and versions for Hausdorff spaces and bounded domains, respectively.
 
 The 376 records cover all 122 exercise headings, including 32 lettered
 parts under 13 headings. The 156 exercise records also distinguish separate
-claims, corrections and counterexamples. Of those records 137 have proof
-drafts, four reuse other results and 15 are open.
+claims, corrections and counterexamples. Of those records 138 have proof
+drafts, four reuse other results and 14 are open.
 
 The drafts distinguish continuation on a common patch from extension on
 the entire original set. They include Hartogs figures and the triangle,
@@ -108,6 +108,13 @@ In Exercise 2.2.10 both signs force the graph Hessian to vanish throughout
 a small ball. Its first derivative is constant there, so the graph coincides
 locally with the tangent plane. The proof allows each side to use its own
 defining function.
+
+The supplied proof of [Exercise 2.2.11](Chapter02/NormalGraph.lean)
+(p. 62, `exercise_2_2_11`) normalizes half the horizontal Hessian.
+Its diagonal signs are all positive by Exercise 2.2.9, so it is
+linearly equivalent to the squared Euclidean norm. Rescaling only
+the horizontal variables preserves the interior side of the graph.
+The chain rule preserves all three vanishing jets of the remainder.
 
 The supplied proof of [Exercise 2.2.12](Chapter02/Curvature.lean) (p. 62,
 `exercise_2_2_12`) deduces boundary convexity from geometric convexity.
@@ -638,7 +645,7 @@ In the [supplied proof for a positive multiplier](Chapter02/Collars.lean)
 to the barrier. Its Hessian is locally bounded, so increasing the quadratic
 coefficient absorbs this error uniformly in all complex directions.
 
-**Open:** The affine quadratic normal form and the rotated-box proof
+**Open:** The local biholomorphic normal form and the rotated-box proof
 steps remain incomplete. The implication from a Hartogs exhaustion to
 holomorphic convexity remains open. The ledger also retains problematic
 assertions, including missing

@@ -16,7 +16,6 @@
     {"id":"exercise_2_1_16","pdf":[53,53],"lines":[37,39],"issue":"Pullback zeros may accumulate at the parameter boundary. The compactness step for excluding remote branches is unjustified for an open disc."},
     {"id":"exercise_2_1_17","pdf":[53,53],"lines":[40,42],"issue":"No gluing proof on a finite cover controlling overlaps by injectivity."},
     {"id":"exercise_2_1_18","pdf":[53,53],"lines":[43,48],"issue":"Normal families only control compact interior sets, not uniform convergence on the closed parameter disc; a boundary argument is missing."},
-    {"id":"exercise_2_2_11","pdf":[62,62],"lines":[12,15],"issue":"Need a positive definite square root and transformed third-order jet estimate after the graph construction."},
     {"id":"p062_l16","pdf":[62,62],"lines":[16,26],"issue":"A local-to-global convexity argument on the connected domain is missing."},
     {"id":"p072_l44","pdf":[72,72],"lines":[44,46],"issue":"No local biholomorphic invariant obstructing that elimination is constructed."},
     {"id":"lemma_2_3_9","pdf":[73,73],"lines":[3,16],"issue":"Missing the jet substitutions, implicit graph step and Hermitian signature normalization."},

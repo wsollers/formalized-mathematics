@@ -1,5 +1,6 @@
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.BoundaryExamples
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.SmoothDivision
+import Mathlib.LinearAlgebra.QuadraticForm.Real
 
 noncomputable section
 namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
@@ -325,6 +326,106 @@ theorem exercise_2_2_9 {U : Set E} (dom : p054_l25 U) (h : oriented ∞ U p r)
     rw [block w w,scale_test (neg_pos.mpr neg)]
     exact t w (fun e => ne (congrArg Subtype.val e))
 abbrev GraphConvexityTest := @exercise_2_2_9
+
+section AffineGraph
+open QuadraticMap
+
+-- In a signed diagonalization of a positive definite quadratic form,
+-- evaluation on the coordinate axes forces every sign to be +1.
+private lemma positiveSquares {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [FiniteDimensional ℝ X] (Q : QuadraticForm ℝ X)
+    (positive : ∀ x ≠ 0, 0 < Q x) :
+    Nonempty (Q.IsometryEquiv
+      (weightedSumSquares ℝ (fun _ : Fin (Module.finrank ℝ X) => (1 : ℝ)))) := by
+  obtain ⟨w,sign,⟨T⟩⟩ := QuadraticForm.equivalent_one_zero_neg_one_weighted_sum_squared Q
+  have one : w = fun _ => 1 := by
+    funext i
+    let e : Fin (Module.finrank ℝ X) → ℝ := Pi.single i 1
+    have ne : e ≠ 0 := fun h => by simpa [e] using congrFun h i
+    have pos := positive (T.symm e) (by
+      change T.toLinearEquiv.symm e ≠ 0
+      exact (map_ne_zero_iff T.toLinearEquiv.symm T.toLinearEquiv.symm.injective).mpr ne)
+    rw [T.symm.map_app] at pos
+    have value : weightedSumSquares ℝ w e = w i := by
+      rw [weightedSumSquares_apply,Finset.sum_eq_single i]
+      · simp [e]
+      · intro j _ h
+        simp [e,Pi.single_eq_of_ne h]
+      · simp
+    rw [value] at pos
+    rcases sign i with a|b|c
+    · linarith
+    · exact (pos.ne' b).elim
+    · exact c
+  rw [one] at T
+  exact ⟨T⟩
+
+private lemma normalizeHessian {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    [FiniteDimensional ℝ X] (B : X →L[ℝ] X →L[ℝ] ℝ)
+    (positive : ∀ x ≠ 0, 0 < B x x) :
+    ∃ T : X ≃L[ℝ] X, ∀ x, B (T x) (T x) / 2 = ‖x‖^2 := by
+  let Q := (2 : ℝ)⁻¹ • B.toBilinForm.toQuadraticMap
+  have formula (x : X) : Q x = B x x / 2 := by
+    change (2 : ℝ)⁻¹ * B x x = _
+    ring
+  obtain ⟨A⟩ := positiveSquares Q (fun x hx => by rw [formula]; exact half_pos (positive x hx))
+  let G : LinearMap.BilinForm ℝ X := innerₗ X
+  let N : QuadraticForm ℝ X := G.toQuadraticMap
+  have norm (x : X) : N x = ‖x‖^2 := real_inner_self_eq_norm_sq x
+  obtain ⟨C⟩ := positiveSquares N (fun x hx => by
+    rw [norm]
+    exact sq_pos_of_pos (norm_pos_iff.mpr hx))
+  let T := C.trans A.symm
+  refine ⟨T.toLinearEquiv.toContinuousLinearEquiv,fun x => ?_⟩
+  rw [← formula,← norm]
+  exact T.map_app x
+
+-- Exercise 2.2.11 (supplied proof). The inverse affine chart is
+-- z ↦ p + L z. Only the horizontal variables need rescaling.
+theorem exercise_2_2_11 [FiniteDimensional ℝ E] {U : Set E}
+    (strong : definition_2_2_7 true U p) :
+    ∃ (H : Submodule ℝ E) (L : (H × ℝ) ≃L[ℝ] E) (R : H → ℝ),
+      p060_l26 3 R 0 ∧ ∀ᶠ z : H × ℝ in 𝓝 (0,0),
+        (p + L z ∈ frontier U ↔ z.2 = ‖z.1‖^2 + R z.1) ∧
+        (p + L z ∈ U ↔ ‖z.1‖^2 + R z.1 < z.2) := by
+  obtain ⟨r,h,_⟩ := strong.2
+  let H := definition_2_2_3 r p
+  obtain ⟨n,φ,_,_,bij,negative,smooth,zero,flat,chart⟩ := proposition_2_2_9 h.1
+  have positive := (exercise_2_2_9 strong.1 h n negative φ smooth zero flat
+    (chart.mono fun _ hx => hx.1) true).mp strong
+  obtain ⟨T,identity⟩ := normalizeHessian (p058_l58 φ 0) positive
+  obtain ⟨R,third,expand⟩ := p061_l61 φ smooth zero flat
+  have order := vanishingThirdOrder_comp third T.contDiff (map_zero T)
+  -- Split off the translation from the orthogonal graph coordinates.
+  let A : H × ℝ →ₗ[ℝ] E := H.subtype.coprod (LinearMap.toSpanSingleton ℝ E n)
+  have changeOrigin : Function.Bijective A := by
+    have eq : (A : H × ℝ → E) = (fun x => -p + x) ∘ normalCoordinates p n H := by
+      ext z
+      change (z.1 : E) + z.2 • n = -p + (p + (z.1 : E) + z.2 • n)
+      abel
+    rw [eq]
+    exact (Equiv.addLeft (-p)).bijective.comp bij
+  let frame := (LinearEquiv.ofBijective A changeOrigin).toContinuousLinearEquiv
+  let rescale := T.prodCongr (ContinuousLinearEquiv.refl ℝ ℝ)
+  let L := rescale.trans frame
+  have coordinates (z : H × ℝ) : p + L z = normalCoordinates p n H (rescale z) := by
+    change p + ((T z.1 : E) + z.2 • n) = p + (T z.1 : E) + z.2 • n
+    exact (add_assoc _ _ _).symm
+  have origin : Tendsto rescale (𝓝 0) (𝓝 0) := by
+    simpa only [map_zero] using rescale.continuous.tendsto 0
+  have translated : Tendsto (fun z => p + L z) (𝓝 0) (𝓝 p) := by
+    have cont : Continuous (fun z => p + L z) := continuous_const.add L.continuous
+    simpa only [map_zero,add_zero] using cont.tendsto 0
+  refine ⟨H,L,R ∘ T,order,?_⟩
+  filter_upwards [origin.eventually chart,translated.eventually h.2] with z hx hu
+  rw [hu.1,coordinates,hx.1,hx.2]
+  change (z.2 = φ (T z.1) ↔ _) ∧ (φ (T z.1) < z.2 ↔ _)
+  rw [expand,identity]
+  exact ⟨Iff.rfl,Iff.rfl⟩
+
+abbrev StronglyConvexGraph := @exercise_2_2_11
+
+end AffineGraph
 
 -- At a two-sided convex point either sign is a convex defining function.
 omit [CompleteSpace E] in
