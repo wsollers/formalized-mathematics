@@ -1,7 +1,8 @@
 # Mathematical Analysis II
 
-The source pass covers §§9.1–9.5.1 (printed pp. 1–24,
-PDF 18:1–41:20). The next item is §9.5.2 on PDF 41.
+The source pass covers §§9.1–9.5.2 through Definition 5′
+(printed pp. 1–26, PDF 18:1–43:28). The next item is
+Proposition 2 on PDF 43.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -21,7 +22,8 @@ Unreviewed material is outside the current counts.
 | §9.4 Connected topological spaces | 36–37 | 9 | 0 | 0 | 9 |
 | §9.4.1 Problems and exercises | 37 | 20 | 0 | 2 | 22 |
 | §9.5.1 Basic definitions and examples | 38–41 | 34 | 3 | 0 | 37 |
-| Cumulative | 18–41 | 301 | 6 | 10 | 317 |
+| §9.5.2 Completion through Definition 5′ | 41–43 | 26 | 0 | 1 | 27 |
+| Cumulative | 18–43 | 327 | 6 | 11 | 344 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -157,6 +159,11 @@ The exact finite lengths and their limit give a Cauchy sequence
 in the quotient by almost-everywhere equality. The supplied
 proof of discontinuity works at every surviving point, including
 all endpoints, and the Lebesgue criterion rules out a limit.
+
+Definitions 5 and 5′ omit target completeness. Example 7
+furnishes a counterexample to Proposition 1 with those definitions.
+The corrected theorem uses the author's sequence construction
+and (9.15)–(9.18) to give an isometry fixing the source.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

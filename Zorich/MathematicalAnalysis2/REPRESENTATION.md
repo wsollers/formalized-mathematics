@@ -546,3 +546,25 @@ representative of a limit to equal the final indicator almost
 everywhere. Both values still occur in each of the neighborhoods
 above, so the representative is discontinuous throughout
 a set of positive measure. This contradicts the same criterion.
+
+Definition 4 compares complete subspaces within the proposed
+extension. Minimality there is equivalent to density in a complete
+space. Definition 5 uses a designated inclusion preserving distances,
+whereas Definition 5′ quantifies over dense copies. The two
+formulations are related by passing to the range. Neither printed
+definition explicitly requires the target to be complete.
+`CompleteExtension` adds this hypothesis as used in Proposition 1.
+
+For Definition 6 an isometry in the book's sense is an
+`IsometryEquiv`. The weaker predicate `Isometry` suffices
+for the inclusions. A congruence of planar figures in Example 8
+is exhibited by an ambient plane motion carrying one onto the other.
+
+The announcement on PDF 42:12–13 and Proposition 1 refer to one
+uniqueness assertion. By Example 7 the rational line and its
+real completion differ on completeness, although both satisfy
+the printed Definition 5 for the rational line. The proof with
+target completeness relates points by common approximating sequences.
+The four-point estimate gives (9.17) and (9.18), hence (9.16).
+The zero-distance case supplies the independence check mentioned
+on PDF 42:40–41. Reversing the approximation gives surjectivity.

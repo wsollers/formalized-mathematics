@@ -9,7 +9,8 @@
     {"id":"exercise_9_1_5_b","pdf":[26,26],"lines":[10,16],"issue":"The whole real line and the singleton zero are closed, but the distances to the singleton have no finite upper bound. With the empty set as target no real infimum exists. Restricting to nonempty closed bounded sets makes both directed suprema real.","counterexample":"exercise_9_1_5_b_obstruction","correction":"exercise_9_1_5_b_corrected"},
     {"id":"exercise_9_3_1_b","pdf":[35,35],"lines":[40,41],"issue":"In its own metric topology (0,1) is closed and totally bounded but fails compactness. Completeness of the ambient metric space suffices for the converse.","counterexample":"exercise_9_3_1_b_obstruction","correction":"exercise_9_3_1_b_corrected"},
     {"id":"exercise_9_4_1_b","pdf":[37,37],"lines":[15,18],"issue":"Disjointness is printed for the ambient sets themselves. The punctured line refutes the closed formulation. In the plane with a finer Hausdorff topology, a positive open ray and its endpoint give a disconnected subspace with no disjoint open separation in the ambient plane. Both formulations hold for disjoint traces.","counterexample":"exercise_9_4_1_b_obstruction","correction":"exercise_9_4_1_b_corrected"},
-    {"id":"exercise_9_4_4_b","pdf":[37,37],"lines":[30,33],"issue":"Every connected space has the whole space as one connected open neighborhood at each point. The assertion holds with the neighborhood basis condition instead.","counterexample":"exercise_9_4_4_b_obstruction","correction":"exercise_9_4_4_b_corrected"}
+    {"id":"exercise_9_4_4_b","pdf":[37,37],"lines":[30,33],"issue":"Every connected space has the whole space as one connected open neighborhood at each point. The assertion holds with the neighborhood basis condition instead.","counterexample":"exercise_9_4_4_b_obstruction","correction":"exercise_9_4_4_b_corrected"},
+    {"id":"proposition_9_5_1","pdf":[42,42],"lines":[24,27],"issue":"Definitions 5 and 5′ omit target completeness, used on PDF 42:40 and again for surjectivity. The rational line is dense both in itself and in the real line. These two spaces disagree on completeness.","counterexample":"proposition_9_5_1_obstruction","correction":"proposition_9_5_1_corrected"}
   ],
   "exclusions": [
     {"id":"front_matter","pdf":[1,17],"reason":"Cover, publication details, prefaces, contents and blank page."},
@@ -57,6 +58,11 @@
     {"id":"p039_l47","pdf":[39,39],"printed":["22","22"],"lines":[47,47],"reason":"Remark on the importance of the result."},
     {"id":"p040_l01","pdf":[40,40],"printed":["23","23"],"lines":[1,2],"reason":"Running head."},
     {"id":"p040_l31","pdf":[40,40],"printed":["23","23"],"lines":[31,31],"reason":"Footnote 5 refers to the quotient in §9.1 Example 9, used in Example 6."},
-    {"id":"p041_l01","pdf":[41,41],"printed":["24","24"],"lines":[1,2],"reason":"Running head."}
+    {"id":"p041_l01","pdf":[41,41],"printed":["24","24"],"lines":[1,2],"reason":"Running head."},
+    {"id":"p041_l21","pdf":[41,41],"printed":["24","24"],"lines":[21,21],"reason":"Subsection heading."},
+    {"id":"p042_l01","pdf":[42,42],"printed":["25","25"],"lines":[1,2],"reason":"Running head."},
+    {"id":"p042_l14","pdf":[42,42],"printed":["25","25"],"lines":[14,14],"reason":"Introduction to the lemma."},
+    {"id":"p042_l23","pdf":[42,42],"printed":["25","25"],"lines":[23,23],"reason":"Introduction to the uniqueness proof."},
+    {"id":"p043_l01","pdf":[43,43],"printed":["26","26"],"lines":[1,2],"reason":"Running head."}
   ]
 }

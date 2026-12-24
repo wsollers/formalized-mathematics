@@ -33,3 +33,5 @@ import Zorich.MathematicalAnalysis2.Chapter09.UniformCompleteness
 import Zorich.MathematicalAnalysis2.Chapter09.IntegralIncompleteness
 import Zorich.MathematicalAnalysis2.Chapter09.CantorIntervals
 import Zorich.MathematicalAnalysis2.Chapter09.RiemannIncompleteness
+import Zorich.MathematicalAnalysis2.Chapter09.CompletionDefinitions
+import Zorich.MathematicalAnalysis2.Chapter09.CompletionUniqueness
