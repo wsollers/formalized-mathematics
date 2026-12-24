@@ -1,5 +1,4 @@
 import Tao.Analysis2.Chapter02.SliceEnvelopes
-import Tao.Analysis1.Chapter01.IteratedLimits
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-! Exercise 2.2.9. Iterated limits, upper and lower limits (PDF 42–43).
@@ -46,17 +45,31 @@ theorem exercise_2_2_9_limits {l r : ℝ}
 
 abbrev EqualIteratedLimits := @exercise_2_2_9_limits
 
-open Tao.Analysis1.Chapter01 in
+/-- The ratio in the example cited on PDF 43, lines 26–27. -/
+def squaredCoordinateRatio (x y : ℝ) : ℝ := x ^ 2 / (x ^ 2 + y ^ 2)
+
 theorem exercise_2_2_9_comparison :
     ¬ ContinuousAtIn euclideanDistance RealDistance
-      (fun z : Coordinates 2 => example_1_2_7_ratio (z 0) (z 1)) ![0,0] := by
-  intro h
-  apply one_ne_zero (α := ℝ)
-  apply exercise_2_2_9_limits h
-  · exact ⟨fun _ => 1, (eventually_mem_nhdsWithin).mono
-      (fun x hx => (example_1_2_7_along_axes x hx).1), tendsto_const_nhds⟩
-  · exact ⟨fun _ => 0, (eventually_mem_nhdsWithin).mono
-      (fun y hy => (example_1_2_7_along_axes y hy).2), tendsto_const_nhds⟩
+      (fun z : Coordinates 2 => squaredCoordinateRatio (z 0) (z 1)) ![0,0] := by
+  have square : ContinuousAt (fun t : ℝ => t ^ 2) 0 := continuousAt_id.pow 2
+  have vertical : IteratedLimit squaredCoordinateRatio 0 0 1 := by
+    refine ⟨fun _ => 1, ?_, tendsto_const_nhds⟩
+    filter_upwards [self_mem_nhdsWithin] with x nonzero
+    have positive : 0 < x ^ 2 := sq_pos_of_ne_zero nonzero
+    have along : ContinuousAt (squaredCoordinateRatio x) 0 :=
+      continuousAt_const.div (continuousAt_const.add square) (by simpa using positive.ne')
+    simpa [squaredCoordinateRatio, positive.ne'] using
+      (along.continuousWithinAt (s := {0}ᶜ)).tendsto
+  have horizontal : IteratedLimit (fun y x => squaredCoordinateRatio x y) 0 0 0 := by
+    refine ⟨fun _ => 0, ?_, tendsto_const_nhds⟩
+    filter_upwards [self_mem_nhdsWithin] with y nonzero
+    have positive : 0 < y ^ 2 := sq_pos_of_ne_zero nonzero
+    have along : ContinuousAt (fun x => squaredCoordinateRatio x y) 0 :=
+      square.div (square.add continuousAt_const) (by simpa using positive.ne')
+    simpa [squaredCoordinateRatio] using
+      (along.continuousWithinAt (s := {0}ᶜ)).tendsto
+  intro continuous
+  exact one_ne_zero (exercise_2_2_9_limits continuous vertical horizontal)
 
 abbrev UnequalLimitsPrecludeContinuity := exercise_2_2_9_comparison
 

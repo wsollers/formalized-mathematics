@@ -285,16 +285,20 @@ printed lower limit. Its supremum gives an upper bound on the printed
 upper limit. The common center shows the lower limit is at most the
 upper one. Exchanging the coordinates gives the other two limits. The
 outer limits even hold on full neighborhoods.
-Ordinary iterated limits use punctured neighborhoods in both variables,
-as in [Analysis I Example 1.2.7](../Analysis1/Chapter01/IteratedLimits.lean).
+Ordinary iterated limits use punctured neighborhoods in both variables.
 The inner limits must exist on some punctured neighborhood of the outer
 point. The same argument passes the bounds directly to these limits
 and avoids equating a punctured limit with a full-neighborhood envelope.
 
 The cross-reference to Example 1.2.7 concerns the unequal limits in
 Analysis I. The example with that number in this volume concerns a
-half-open interval. The proof imports the actual inner limits from the
-first volume. The oscillating example uses reciprocal phases 2πn and
+half-open interval. For `squaredCoordinateRatio`, fixing x ≠ 0 makes
+the denominator positive at y = 0, giving inner limit one. Fixing y ≠ 0
+gives inner limit zero at x = 0. These constant outer limits contradict
+the equality required by joint continuity. The value assigned at the
+origin by total division does not enter either iterated limit.
+
+The oscillating example uses reciprocal phases 2πn and
 π/2 + 2πn on each horizontal slice. The vertical slices have limit zero.
 Exercises 2.2.10–12 test first the coordinate lines, then the diagonal
 and the parabola. The three explicit formulas use total real division.

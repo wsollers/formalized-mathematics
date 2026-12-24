@@ -105,6 +105,9 @@ Lemma 2.2.2 (`lemma_2_2_2`) now applies the seven real sequence
 limit laws directly after the coordinate test. Exercise 2.2.9
 (`exercise_2_2_9`) now proves both orders of the upper and lower limits
 from the centered intervals in the printed definitions.
+The comparison (`exercise_2_2_9_comparison`) computes both inner
+limits of the coordinate ratio locally. Chapter 2 has no imports from
+other books.
 The square example `exercise_2_3_3` now uses the local continuity
 of products and the difference of squares at x and x + 1/x.
 In Exercise 2.3.6, `exercise_2_3_6_mul` now gives a direct estimate
