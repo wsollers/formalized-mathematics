@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 319 modules and the book aggregate is
+The build target for all 320 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 119 source records
+[issue register](coverage/issues.json) tracks the 118 source records
 that remain open.
 
 ## Source inventory
@@ -20,7 +20,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 254 | 8 | 3 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
-| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 189 | 4 | 32 |
+| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 190 | 4 | 31 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1822** | **104** | **119** |
+| **Total** | **371 of 371 exercise headings** | **1823** | **104** | **118** |
 
 ## Chapter00
 
@@ -1079,7 +1079,7 @@ line only and leaves Lewy’s nowhere-solvable equation unresolved.
 
 The 225 records account for 57 exercise headings (4, 4, 8, 23, 12 and 6
 by section), including both parts of 4.1.3, 4.2.3, 4.3.7 and 4.6.1.
-The 78 exercise records include 67 drafts, one direct reference and 10
+The 78 exercise records include 68 drafts, one direct reference and 9
 open records. They distinguish individual conclusions, restricted versions
 and counterexamples from the unqualified claims.
 
@@ -1158,6 +1158,18 @@ the geometric error bounds of Theorem 4.4.5. In higher degrees solve
 for a primitive of the discrepancy, multiply by a cutoff, and add its
 barred exterior derivative. The resulting primitives agree on each
 earlier ball and glue.
+
+The supplied proof of [Exercise 4.4.18](Chapter04/PuncturedProducts.lean)
+on p. 145 (`exercise_4_4_18`) uses the punctured products of
+Exercise 1.2.4. Write f for the product of the selected coordinates
+measured from their centers. On the graph tf = 1, multiplying t by
+the other factors gives each reciprocal needed for Laurent monomials.
+This permits a different route from the hint about local primitives.
+We use Lebl's extension and restriction argument from §4.5 to apply
+Theorem 4.4.5 on the full product times ℂ. Extend a closed column
+from a neighborhood of the graph using vanishing in degree q+1, then
+solve in degree q. In the coordinates t − 1/f, the tangential trace
+commutes with barred differentiation and gives the desired primitive.
 
 The [Cousin II counterexample](Chapter04/Logarithms.lean) on p. 155
 (`p155_l22`) uses opposite slits in the first punctured line. A full turn
@@ -1246,8 +1258,7 @@ Remark 2.1.3 rules out even a continuous extension to U. The printed
 assertion (`exercise_4_3_6`) remains open as false.
 
 **Open:** Invariance under general coordinate changes, Cartan and Malgrange
-vanishing, the punctured-product case, and the
-topological classification of multiplicative
+vanishing, and the topological classification of multiplicative
 obstructions remain incomplete. No proof uses these as axioms.
 
 The ledger flags the omitted dimension bound in 4.3.2, the empty compact

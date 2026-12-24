@@ -603,6 +603,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   sets, solvability on the preceding set, and holomorphic approximation
   there. The Euclidean ball construction verifies all three conditions
   for any center and positive radius. The result includes the unit ball.
+- Exercise 4.4.18 uses the translated `Laurent.region` of Exercise 1.2.4.
+  Any finite set of factors may be punctured, including the empty set.
+  Each factor before puncturing is a disc of positive radius or ℂ.
+  The extra coordinate records the reciprocal of a product. We change
+  coordinates only where the denominator is nonzero. The graph itself
+  is the zero locus of the entire function (t,z) ↦ t f(z) − 1.
 - An `AffineChart k n` has a split injection and a chosen left inverse.
   Its intrinsic dimension is k, not n−k. The adapted face has coordinate
   zero fixed to a complex constant; `Fin.succEmb` inserts the remaining
