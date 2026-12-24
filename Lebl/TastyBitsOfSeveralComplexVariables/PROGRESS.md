@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 297 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 147 source records
+[issue register](coverage/issues.json) tracks the 146 source records
 that remain open.
 
 ## Source inventory
@@ -24,11 +24,11 @@ counts each source item once, excluding helpers and aliases.
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
-| AppendixB | Results from one complex variable, PDF/printed 204–215 | 135 | 13 | 16 |
+| AppendixB | Results from one complex variable, PDF/printed 204–215 | 136 | 13 | 15 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1790** | **103** | **147** |
+| **Total** | **371 of 371 exercise headings** | **1791** | **103** | **146** |
 
 ## Chapter00
 
@@ -1548,6 +1548,20 @@ If this were possible for two distinct values, intersecting the
 resulting neighborhoods would contradict Theorem B.27. The single
 possible exception is independent of the neighborhood.
 
+[Runge’s theorem](AppendixB/Runge.lean) on p. 213
+(`theorem_B_30`) has a supplied proof. Work in the uniform closure
+of rational functions on K with poles in A. A geometric series
+moves a simple pole to any nearby point off K. At infinity, use
+the coordinate function and the expansion of 1/(b−z) for large b.
+Thus each allowed pole gives approximation of the kernels near
+its whole complementary component. Take the class of the divided
+difference (f(z)−f(b))/(z−b) modulo that closed space. On U it is
+holomorphic in b, even through the diagonal. Near the complement
+the term containing f(b) drops out. The class is therefore entire
+and vanishes at infinity. Apply the normed-space form of Liouville’s
+theorem (B.6), then multiply by b and pass to infinity to recover
+the vanishing of the class of f.
+
 [Theorem B.36](AppendixB/Products.lean) on p. 214
 (`theorem_B_36`) has a supplied proof of the Weierstrass product
 theorem. Near the boundary, replace z/a by (a−b)/(z−b), where b is
@@ -1584,7 +1598,7 @@ The prescribed leading coefficient gives the exact pole order.
 
 **Open:** Jordan separation and the interior index, boundary decomposition
 and approximation, the general boundary forms of Cauchy and Green, the
-simple-loop characterization, Runge, Mergelyan, the universal Koebe
+simple-loop characterization, Mergelyan, the universal Koebe
 bound. The Koebe sharpness example is separate.
 Five other records flag the constant-function case in B.18, ambiguous
 pole order, empty principal part, and two vanishing-weight exceptions;

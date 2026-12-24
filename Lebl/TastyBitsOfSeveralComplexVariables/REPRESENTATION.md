@@ -1030,6 +1030,13 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   product of `1 + ‖a k‖`. Primary factors use exponents `1,…,m`,
   with an empty sum at `m = 0`; prescribed principal parts start at
   inverse power one and have a nonzero coefficient at the specified order.
+- For Runge’s theorem (B.30), `Runge.RationalWithPoles A` generates
+  rational expressions by addition and multiplication from constants
+  and 1/(b−z) for finite b in A. The coordinate z is a generator
+  exactly when A contains infinity. Thus every finite denominator
+  vanishes only at an allowed pole, and without infinity all generators
+  have finite limits there. The totalized values at the poles play no
+  role on K. Components are taken in the full spherical complement.
 - For Theorem B.36, the zero and pole sets index two products. A
   multiplicity function is required to be positive only on its own
   set. Each set misses a punctured neighborhood of every point of
