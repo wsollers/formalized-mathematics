@@ -136,7 +136,6 @@
     {"id":"p194_l39","pdf":[194,195],"lines":[39,4],"issue":"Need a generic linear projection with isolated central fiber in higher codimension."},
     {"id":"p195_l07","pdf":[195,195],"lines":[5,9],"issue":"Need an injective normalization and continuity of the inverse at the singularity in arbitrary ambient dimension."},
     {"id":"theorem_6_7_6","pdf":[195,195],"lines":[19,51],"issue":"Need a one-dimensional local branch at the origin, covering monodromy and removal at zero. Global dimension one alone allows a separate isolated point at zero."},
-    {"id":"exercise_6_7_5","pdf":[196,196],"lines":[14,20],"issue":"Need transitivity of the monodromy cycle and injectivity of the resulting lift."},
     {"id":"exercise_6_7_6","pdf":[196,196],"lines":[21,34],"issue":"Missing all-branch normalization and proof of independence from the choices of roots."},
     {"id":"exercise_6_7_7","pdf":[196,196],"lines":[35,38],"issue":"Need an appropriate base curve and an irreducible component of its lift through both prescribed points."},
     {"id":"exercise_6_7_8","pdf":[196,196],"lines":[39,40],"issue":"A nontrivial bounded representative cannot reach every point at parameter one half. This does not decide the unbounded existential statement. A smaller target patch is handled for regular germs only."},

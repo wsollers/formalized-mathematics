@@ -102,11 +102,12 @@ lemma universalFamily (c : Space n → Space k) (d : ∀ᶠ x in 𝓝 0, Differe
 
 /-- Near zero, specialization preserves the cleared identity. At
 points where the right hand side is nonzero, all roots are simple. -/
-lemma simple (c : Space n → Space k)
+lemma simpleOff (c : Space n → Space k)
     (d : ∀ᶠ x in 𝓝 0, DifferentiableAt ℂ c x) (z : c 0 = 0)
     (irr : Irreducible (X^k + lowPoly c d)) :
-    ∃ V S : Set (Space n), IsOpen V ∧ (0 : Space n) ∈ V ∧ IsOpen S ∧
-      S ⊆ V ∧ V ⊆ closure S ∧ ∀ x ∈ S, (universal (c x)).roots.Nodup := by
+    ∃ g : Space n → ℂ, ¬ g =ᶠ[𝓝 0] 0 ∧
+      ∀ᶠ x in 𝓝 0, DifferentiableAt ℂ g x ∧
+        (g x ≠ 0 → (universal (c x)).roots.Nodup) := by
   classical
   letI := (theorem_6_4_2 (0 : Space n)).1
   letI := (theorem_6_4_2 (0 : Space n)).2
@@ -124,20 +125,30 @@ lemma simple (c : Space n → Space k)
   have relation : ∀ᶠ x in 𝓝 0,
       u x * universal (c x) + v x * derivative (universal (c x)) = C (g x) :=
     Germ.coe_eq.mp eq
-  obtain ⟨r,pr,near⟩ := Metric.mem_nhds_iff.mp (dg.and relation)
-  let V := Metric.ball (0 : Space n) r
-  have dom : Chapter00.Domain V := ⟨Metric.isOpen_ball,Metric.isConnected_ball pr⟩
-  have nonzero : ¬ EqOn g 0 V := fun eq => nz (Subtype.ext
-    (show g =ᶠ[𝓝 0] 0 from (eventually_mem_set.mpr (dom.1.mem_nhds (show (0 : Space n) ∈ V from Metric.mem_ball_self pr))).mono
-      (fun _ h => eq h)).germ_eq)
-  obtain ⟨op,dense⟩ := p178_l08 dom (fun x hx => (near hx).1.differentiableWithinAt) nonzero
-  refine ⟨V,regularSet V g,dom.1,Metric.mem_ball_self pr,op.1,inter_subset_left,dense,?_⟩
-  intro x hx
-  have valid := (near hx.1).2
-  have good : g x ≠ 0 := hx.2
+  refine ⟨g,fun eq => nz (Subtype.ext eq.germ_eq),?_⟩
+  filter_upwards [dg,relation] with x dx valid
+  refine ⟨dx,fun good => ?_⟩
   apply Polynomial.nodup_roots
   refine ⟨C ((g x)⁻¹) * u x,C ((g x)⁻¹) * v x,?_⟩
   rw [mul_assoc,mul_assoc,← mul_add,valid,← C_mul,inv_mul_cancel₀ good,map_one]
+
+lemma simple (c : Space n → Space k)
+    (d : ∀ᶠ x in 𝓝 0, DifferentiableAt ℂ c x) (z : c 0 = 0)
+    (irr : Irreducible (X^k + lowPoly c d)) :
+    ∃ V S : Set (Space n), IsOpen V ∧ (0 : Space n) ∈ V ∧ IsOpen S ∧
+      S ⊆ V ∧ V ⊆ closure S ∧ ∀ x ∈ S, (universal (c x)).roots.Nodup := by
+  obtain ⟨g,nz,good⟩ := simpleOff c d z irr
+  obtain ⟨r,pr,near⟩ := Metric.mem_nhds_iff.mp good
+  let V := Metric.ball (0 : Space n) r
+  have dom : Chapter00.Domain V := ⟨Metric.isOpen_ball,Metric.isConnected_ball pr⟩
+  have nonzero : ¬ EqOn g 0 V := by
+    intro eq
+    apply nz
+    filter_upwards [dom.1.mem_nhds (show (0 : Space n) ∈ V from Metric.mem_ball_self pr)]
+      with x hx using eq hx
+  obtain ⟨op,dense⟩ := p178_l08 dom (fun x hx => (near hx).1.differentiableWithinAt) nonzero
+  refine ⟨V,regularSet V g,dom.1,Metric.mem_ball_self pr,op.1,inter_subset_left,dense,?_⟩
+  exact fun _ hx => (near hx.1).2 hx.2
 
 lemma allLabels (a : Fin k → ℂ) :
     geometricProduct k (range a) = p179_l25 a := by

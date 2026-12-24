@@ -745,6 +745,13 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   period. The finite fiber may be labeled at any logarithm.
   Local holomorphic graphs, bounded height and uniqueness of the
   limiting height at zero are the geometric inputs.
+- Exercise 6.7.5 uses the coefficient germs of the monic
+  polynomial and the irreducible plane germ as in the exercise.
+  The projection to the one-dimensional base is evaluation at
+  its sole coordinate. The parameter domain is the disc where
+  the modulus of the kth power is less than the base radius.
+  The image equality includes all polynomial roots over this
+  base disc. The linear case uses its unique graph directly.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**

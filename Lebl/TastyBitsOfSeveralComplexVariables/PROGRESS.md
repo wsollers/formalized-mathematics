@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 269 modules and the book aggregate is
+The build target for all 271 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 197 source records
+[issue register](coverage/issues.json) tracks the 196 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 146 | 5 | 30 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 241 | 15 | 34 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 242 | 15 | 33 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1734** | **103** | **197** |
+| **Total** | **371 of 371 exercise headings** | **1735** | **103** | **196** |
 
 ## Chapter00
 
@@ -838,7 +838,7 @@ Source pages, drafts and records were reviewed as text and images only.
 
 The 290 records cover 66 exercise headings (9, 11, 4, 7, 9, 8, 11 and 7
 by section). The 87 exercise records include subparts, alternatives,
-counterexamples and intermediate claims: 77 drafts, 10 open. The distinct
+counterexamples and intermediate claims: 78 drafts, 9 open. The distinct
 exercise labels across Chapters 1–6 match the source: 66, 122, 42, 57, 18
 and 66. This is an inventory, not a count of solved exercises.
 
@@ -1168,6 +1168,17 @@ and the common power substitution. A translated logarithm on each
 successive sector tracks the sheet. The resulting branches are
 bounded and extend at zero, where the central fiber determines
 the value.
+
+Exercise 6.7.5 (p. 196, `exercise_6_7_5`) now uses exactly
+the degree of the irreducible Weierstrass polynomial. The
+exceptional germ in the Bézout identity has isolated zeros in
+one variable. Thus the punctured disc has all the sheets, and
+primality makes their union connected. The lifted images are
+open and any two meeting images agree, so one lift covers the
+whole punctured curve. Evaluation identifies the cyclic group
+with a fiber. Its order is the degree, and two logarithms
+lifting to the same point differ by complete cycles. This gives
+injectivity. Every point over the disc occurs, including zero.
 
 Open work includes the general analytic Nullstellensatz,
 singular-locus analyticity and dimension bounds, parametrization
