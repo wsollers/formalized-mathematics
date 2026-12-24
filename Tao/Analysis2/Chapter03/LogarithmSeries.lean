@@ -1,5 +1,6 @@
 import Tao.Analysis2.Chapter03.UniformIntegration
 import Tao.Analysis2.Chapter03.ClosedGeometricSeries
+import Tao.Analysis2.Chapter03.PowerIntegral
 import Tao.Analysis1.Chapter11.Fundamental
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Pow
@@ -37,7 +38,7 @@ theorem p068_l55 (hr : 0 < r) (hr' : r < 1) :
 
 abbrev UniformGeometricSeriesFromZero := @p068_l55
 
-theorem p068_l74 (hr : 0 < r) (n : ℕ) :
+private theorem powerIntegralOnSet (hr : 0 < r) (n : ℕ) :
     RI (Icc 0 r) (fun x => x^n) (r^(n+1)/((n : ℝ)+1)) := by
   let F (x : ℝ) := x^(n+1)/((n : ℝ)+1)
   have h : Continuous (fun x : ℝ => x^n) := continuous_id.pow n
@@ -53,13 +54,11 @@ theorem p068_l74 (hr : 0 < r) (n : ℕ) :
   simp [F] at he
   rwa [← he]
 
-abbrev IntegralOfEachPower := @p068_l74
-
 theorem p068_l62 (hr : 0 < r) (hr' : r < 1) :
     ∃ A, RI (Icc 0 r) (fun x => 1/(1-x)) A ∧
       SumsTo (fun n => r^(n+1)/((n : ℝ)+1)) A := by
   let t (n : ℕ) := r^((n-1)+1) / (((n-1 : ℕ) : ℝ)+1)
-  have h : ∀ n, 0 < n → RI (Icc 0 r) (powersFromZero n) (t n) := fun n _ => p068_l74 hr (n-1)
+  have h : ∀ n, 0 < n → RI (Icc 0 r) (powersFromZero n) (t n) := fun n _ => powerIntegralOnSet hr (n-1)
   have ht : UniformSeries (fun n (x : ↥(Icc 0 r)) => powersFromZero n x)
       (fun x => 1/(1-(x : ℝ))) := by
     intro ε hε

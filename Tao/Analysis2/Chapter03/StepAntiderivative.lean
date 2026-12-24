@@ -1,8 +1,8 @@
 import Tao.Analysis2.Chapter03.StepArea
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
-/-! For the continuous variant in Example 3.2.6, compare a continuous
-derivative on [0,1] with the slopes of a sufficiently fine subdivision. -/
+/-! For Examples 3.2.6 and 3.6.3, compare a continuous derivative on
+a closed interval with the slopes of a sufficiently fine subdivision. -/
 
 namespace Tao.Analysis2.Chapter03
 
@@ -31,17 +31,19 @@ lemma StepArea.addConstant (area : StepArea f a b L) (c : ℝ) :
     rw [show u + v + c * (b - a) = u + c * (m - a) + (v + c * (b - m)) by ring]
     exact left.join right
 
-private lemma approximateBySlopes (continuous : Continuous f)
-    (derivative : ∀ x, HasDerivAt F (f x) x) (ε : ℝ) (positive : 0 < ε) :
-    ∃ g, StepArea g 0 1 (F 1 - F 0) ∧ ∀ x ∈ Icc (0 : ℝ) 1, |f x - g x| ≤ ε := by
-  have uniform : UniformContinuousOn f (Icc (0 : ℝ) 1) :=
-    isCompact_Icc.uniformContinuousOn_of_continuous continuous.continuousOn
+private lemma approximateBySlopes {l r : ℝ} (proper : l < r)
+    (continuous : ContinuousOn f (Icc l r))
+    (derivative : ∀ x ∈ Icc l r, HasDerivAt F (f x) x) (ε : ℝ) (positive : 0 < ε) :
+    ∃ g, StepArea g l r (F r - F l) ∧ ∀ x ∈ Icc l r, |f x - g x| ≤ ε := by
+  have uniform : UniformContinuousOn f (Icc l r) :=
+    isCompact_Icc.uniformContinuousOn_of_continuous continuous
   obtain ⟨δ, radius, controls⟩ := Metric.uniformContinuousOn_iff.mp uniform ε positive
-  have onPiece (a b : ℝ) (left : 0 ≤ a) (right : b ≤ 1) (ordered : a < b)
+  have onPiece (a b : ℝ) (left : l ≤ a) (right : b ≤ r) (ordered : a < b)
       (short : b - a < δ) :
       ∃ g, StepArea g a b (F b - F a) ∧ ∀ x ∈ Icc a b, |f x - g x| ≤ ε := by
     obtain ⟨c, between, slope⟩ := exists_hasDerivAt_eq_slope F f ordered
-      (fun x _ => (derivative x).continuousAt.continuousWithinAt) (fun x _ => derivative x)
+      (fun x hx => (derivative x ⟨left.trans hx.1, hx.2.trans right⟩).continuousAt.continuousWithinAt)
+      (fun x hx => derivative x ⟨left.trans hx.1.le, hx.2.le.trans right⟩)
     refine ⟨fun _ => f c, ?_, ?_⟩
     · rw [← (eq_div_iff (sub_pos.mpr ordered).ne').mp slope]
       exact .constant ordered.le fun _ _ => rfl
@@ -52,7 +54,7 @@ private lemma approximateBySlopes (continuous : Continuous f)
       exact (controls x ⟨left.trans inside.1, inside.2.trans right⟩ c
         ⟨left.trans between.1.le, between.2.le.trans right⟩ near).le
   -- Bisect until the length is less than the uniform radius.
-  have subdivision (n : ℕ) (a b : ℝ) (left : 0 ≤ a) (right : b ≤ 1) (ordered : a < b)
+  have subdivision (n : ℕ) (a b : ℝ) (left : l ≤ a) (right : b ≤ r) (ordered : a < b)
       (length : b - a < (n + 1 : ℝ) * δ) :
       ∃ g, StepArea g a b (F b - F a) ∧ ∀ x ∈ Icc a b, |f x - g x| ≤ ε := by
     induction n generalizing a b with
@@ -79,28 +81,32 @@ private lemma approximateBySlopes (continuous : Continuous f)
         by_cases beforeMidpoint : x ≤ m
         · simpa [g, beforeMidpoint] using firstBound x ⟨inside.1, beforeMidpoint⟩
         · simpa [g, beforeMidpoint] using secondBound x ⟨(not_le.mp beforeMidpoint).le, inside.2⟩
-  obtain ⟨n, large⟩ := exists_nat_gt (1 / δ)
-  exact subdivision n 0 1 le_rfl le_rfl zero_lt_one
+  obtain ⟨n, large⟩ := exists_nat_gt ((r-l) / δ)
+  exact subdivision n l r le_rfl le_rfl proper
     (by linarith [(div_lt_iff₀ radius).mp large])
 
-/-- On [0,1], a continuous derivative has Riemann integral F(1) − F(0). -/
-lemma RiemannArea.ofDerivative (continuous : Continuous f)
-    (derivative : ∀ x, HasDerivAt F (f x) x) : RiemannArea f 0 1 (F 1 - F 0) := by
+/-- The integral of a continuous derivative over a proper closed interval. -/
+lemma RiemannArea.ofDerivativeOn {l r : ℝ} (proper : l < r)
+    (continuous : ContinuousOn f (Icc l r))
+    (derivative : ∀ x ∈ Icc l r, HasDerivAt F (f x) x) :
+    RiemannArea f l r (F r - F l) := by
   have sandwich (ε : ℝ) (positive : 0 < ε) :
-      (∃ u, StepArea u 0 1 (F 1 - F 0 - ε) ∧ ∀ x ∈ Icc (0 : ℝ) 1, u x ≤ f x) ∧
-      (∃ v, StepArea v 0 1 (F 1 - F 0 + ε) ∧ ∀ x ∈ Icc (0 : ℝ) 1, f x ≤ v x) := by
-    obtain ⟨g, area, near⟩ := approximateBySlopes continuous derivative ε positive
+      (∃ u, StepArea u l r (F r - F l - ε) ∧ ∀ x ∈ Icc l r, u x ≤ f x) ∧
+      (∃ v, StepArea v l r (F r - F l + ε) ∧ ∀ x ∈ Icc l r, f x ≤ v x) := by
+    let δ := ε / (r-l)
+    have scaled : δ * (r-l) = ε := div_mul_cancel₀ _ (sub_pos.mpr proper).ne'
+    obtain ⟨g, area, near⟩ := approximateBySlopes proper continuous derivative δ
+      (div_pos positive (sub_pos.mpr proper))
     constructor
-    · refine ⟨fun x => g x + -ε, ?_, fun x inside => ?_⟩
-      · rw [sub_eq_add_neg (F 1 - F 0) ε]
-        simpa only [sub_zero, mul_one] using area.addConstant (-ε)
+    · refine ⟨fun x => g x + -δ, ?_, fun x inside => ?_⟩
+      · rw [sub_eq_add_neg (F r - F l) ε]
+        simpa only [neg_mul, scaled] using area.addConstant (-δ)
       · linarith [(abs_le.mp (near x inside)).1]
-    · refine ⟨fun x => g x + ε, ?_, fun x inside => ?_⟩
-      · simpa only [sub_zero, mul_one] using area.addConstant ε
+    · refine ⟨fun x => g x + δ, ?_, fun x inside => ?_⟩
+      · simpa only [scaled] using area.addConstant δ
       · linarith [(abs_le.mp (near x inside)).2]
-  refine ⟨zero_le_one, ?_, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
-  · obtain ⟨M, bound⟩ := isCompact_Icc.bddAbove_image
-      (continuous.abs.continuousOn (s := Icc (0 : ℝ) 1))
+  refine ⟨proper.le, ?_, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
+  · obtain ⟨M, bound⟩ := isCompact_Icc.bddAbove_image continuous.abs
     exact ⟨M, fun x inside => bound (mem_image_of_mem _ inside)⟩
   · rintro s ⟨u, lower, below⟩
     apply le_of_forall_pos_le_add
@@ -110,7 +116,7 @@ lemma RiemannArea.ofDerivative (continuous : Continuous f)
   · intro s upperBound
     apply le_of_forall_pos_le_add
     intro ε positive
-    have estimate : F 1 - F 0 - ε ≤ s := upperBound (sandwich ε positive).1
+    have estimate : F r - F l - ε ≤ s := upperBound (sandwich ε positive).1
     linarith
   · rintro t ⟨v, upper, above⟩
     apply le_of_forall_pos_le_add
@@ -120,6 +126,10 @@ lemma RiemannArea.ofDerivative (continuous : Continuous f)
     linarith
   · intro t lowerBound
     exact le_of_forall_pos_le_add fun ε positive => lowerBound (sandwich ε positive).2
+
+lemma RiemannArea.ofDerivative (continuous : Continuous f)
+    (derivative : ∀ x, HasDerivAt F (f x) x) : RiemannArea f 0 1 (F 1 - F 0) :=
+  RiemannArea.ofDerivativeOn zero_lt_one continuous.continuousOn fun x _ => derivative x
 
 end
 end Tao.Analysis2.Chapter03

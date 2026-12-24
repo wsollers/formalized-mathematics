@@ -654,10 +654,13 @@ can be extended arbitrarily off it, as `Has.congr` preserves the
 integral. The estimates use the width of the box, equal to b−a on a
 closed interval with a≤b. This also handles singleton and empty boxes.
 
-Example 3.6.3 explicitly anticipates logarithmic differentiation.
-The proof uses the logarithmic derivative at positive arguments,
-the fundamental theorem from Analysis I, and Corollary 3.6.2.
-It obtains the series from these steps.
+For the power integrals in Example 3.6.3, the proof by secant
+slopes from Example 3.2.6 now works on [l,r] for l < r.
+The vertical tolerance ε/(r−l) gives area error ε. The primitive
+x^(n+1)/(n+1) vanishes at zero and its derivative is x^n.
+The logarithmic part anticipates logarithmic differentiation at
+positive arguments. It still uses the fundamental theorem from
+Analysis I together with the earlier integral representation.
 
 ## §3.7 Uniform convergence and derivatives
 

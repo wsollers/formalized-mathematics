@@ -162,6 +162,10 @@ singleton and empty intervals. Corollary 3.6.2
 (`corollary_3_6_2`) now integrates finite sums with local Darboux
 additivity and applies Theorem 3.6.1. Applications using the earlier
 integral representation still depend on that library.
+For Example 3.6.3 (`p068_l74`) the local secant-slope argument
+now gives the fundamental theorem for a continuous derivative
+on any proper closed interval. Its application to the primitive
+of a power gives the printed coefficient, including n = 0.
 
 Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
 a corrected derivative formula for C¹ factors have both been checked.
