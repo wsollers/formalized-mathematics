@@ -1334,3 +1334,16 @@ finite image in the extended nonnegative reals. Conversely a
 finite norm gives its real value as the constant in (10.27).
 This reasoning uses only the upper bound on the ratios and
 therefore also covers an empty family of ratios.
+
+PDF 70:11–15 identifies the norm with the greatest semiaxis length
+of the image ellipsoid. To supply the Euclidean geometry implicit in
+the text, use an orthonormal eigenbasis of the symmetric map A* A.
+Its images by A are orthogonal. Unit coordinate vectors in this
+basis parametrize the original sphere, so their images give exactly
+the centered ellipsoid. The sum of squares of the weighted semiaxis
+lengths is bounded by the square of the greatest length. The basis
+directions attain the individual lengths, so (10.26) gives equality.
+The parametrization allows zero semiaxes and includes points inside
+the projected disk if the map has a kernel. In dimension zero the
+unit sphere and index family are empty, the supremum is zero, and
+attainment is asserted only in positive dimension.

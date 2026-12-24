@@ -101,3 +101,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.LinearTransformationNorm
 import Zorich.MathematicalAnalysis2.Chapter10.TransformationBound
 import Zorich.MathematicalAnalysis2.Chapter10.LeastTransformationBound
 import Zorich.MathematicalAnalysis2.Chapter10.BoundedTransformations
+import Zorich.MathematicalAnalysis2.Chapter10.EllipsoidAxes
