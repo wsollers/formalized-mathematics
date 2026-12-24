@@ -295,3 +295,9 @@ import Tao.Analysis2.Chapter07.MeasurableArithmetic
 import Tao.Analysis2.Chapter07.CompositionFailure
 import Tao.Analysis2.Chapter07.RayCriteria
 import Tao.Analysis2.Chapter07.MeasurableLimits
+import Tao.Analysis2.Chapter08.SimpleFunctions
+import Tao.Analysis2.Chapter08.LevelDecomposition
+import Tao.Analysis2.Chapter08.NonnegativeMaps
+import Tao.Analysis2.Chapter08.DyadicGrid
+import Tao.Analysis2.Chapter08.DyadicLimits
+import Tao.Analysis2.Chapter08.DyadicApproximation

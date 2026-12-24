@@ -65,13 +65,14 @@
 | 7 | §7.3 and the introductory all-subsets obstruction, PDFs 159 and 169–171 | 27 | 0 | 2 |
 | 7 | §7.4, PDFs 171–176, Theorem 7.1.1, agreement and product equality | 48 | 0 | 0 |
 | 7 | §7.5 on PDFs 176–179, all five exercises | 25 | 0 | 0 |
-| **Total** | **1551 records** | **1535** | **0** | **16** |
+| 8 | §8.1 through Lemma 8.1.5 and all three exercises on PDFs 180–185 | 14 | 0 | 1 |
+| **Total** | **1566 records** | **1549** | **0** | **17** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
 The [issue ledger](coverage/issues.json) describes source defects and exclusions in the
 reviewed material. All 44 exercises of Chapter 1 are included. Chapter 2
-includes all 51 exercises, including the optional section. Thirteen literal
+includes all 51 exercises, including the optional section. Fourteen literal
 readings remain open. The two global claims in Corollary 2.2.3(a)
 have checked counterexamples and pointwise corrections. In §2.5 the
 empty and singleton spaces show where nonemptiness and nontriviality
@@ -161,4 +162,7 @@ decomposition of Remark 7.3.4 remain open. The selector obstruction
 and necessity of a nonmeasurable piece are proved. Section 7.4 and all ten
 exercises are checked. Section 7.5 includes the composition counterexample and all five
 exercises. All 21 exercises of Chapter 7 are proved. Chapter 8
-begins on PDF 180 with simple functions.
+begins on PDF 180 with simple functions. All three exercises of §8.1
+are proved, including the capped dyadic construction. The empty-domain
+exception to the stated indicator images has a counterexample and
+a corrected statement. Definition 8.1.6 is next.

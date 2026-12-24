@@ -1309,3 +1309,21 @@ instance of the choice construction mentioned on PDF 179. The
 informal terms “artificial” and “most” there give no quantifiers.
 The absolute integrability qualification of PDF 176 is addressed
 with the signed integral in Chapter 8.
+
+## Section 8.1. Simple functions
+
+The finite image in Definition 8.1.1 is taken on the specified
+domain. The level-set decomposition indexes the pieces by the finite
+type of attained real values, allowing it to be empty. The image
+description in Example 8.1.2 needs a nonempty domain, as verified in
+the issue ledger. Simplicity itself holds without this assumption.
+
+Nonnegative extended values use ℝ≥0∞ embedded into the extended
+real line of Definition 7.5.9. Exercise 8.1.3 keeps the printed cap
+and mesh. At stage k the greatest grid value is also greatest among
+all admissible integer multiples, including negative ones. The
+finite search can omit negative candidates because zero is admissible.
+An open ray pulls back to a finite union of closed superlevel sets.
+Between any two finite nonnegative levels one can fit a grid point
+by taking the next integer above the scaled lower level. This proves
+pointwise convergence also when the target is infinite.
