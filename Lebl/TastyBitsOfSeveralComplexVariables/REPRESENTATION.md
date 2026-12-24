@@ -686,6 +686,10 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   space to the monic polynomial with the proposed height shifted
   to zero. Continuity of the extended coefficients then gives
   persistence over the original base.
+- On pp. 188–189, the finite component product indexes the actual
+  connected components without repetition. The upper bound counts
+  distinct heights on one regular fiber. The closure argument and
+  product equation apply in the given cylinder.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**

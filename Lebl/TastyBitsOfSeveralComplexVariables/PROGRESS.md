@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 259 modules and the book aggregate is
+The build target for all 260 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 214 source records
+[issue register](coverage/issues.json) tracks the 213 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 231 | 15 | 44 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 232 | 15 | 43 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1716** | **103** | **214** |
+| **Total** | **371 of 371 exercise headings** | **1717** | **103** | **213** |
 
 ## Chapter00
 
@@ -1015,8 +1015,16 @@ The argument principle preserves its positive count for nearby
 coefficients. Regular fibers therefore approach every zero. This
 proves the closure assertion and forces every central root to vanish.
 
+The last component step of Theorem 6.6.1 (pp. 188–189,
+`p188_l54`) gives the finite product on the adapted cylinder.
+A single fiber bounds the number of components by the degree.
+Exercise 6.6.4 rules out an open regular patch over the discriminant,
+since it would contain part of a vertical line. Regular points are
+dense, so taking the finite union of component closures recovers
+the full hypersurface. The product of their equations is holomorphic.
+
 Open work includes the general analytic Nullstellensatz,
-singular-locus analyticity and dimension bounds, component factors,
+singular-locus analyticity and dimension bounds, factor multiplicities,
 local parametrization, Puiseux branches and extension of singular germs.
 The relative topology and principal-ideal cases do not supply these results.
 
