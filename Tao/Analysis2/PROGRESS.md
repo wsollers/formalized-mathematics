@@ -166,6 +166,8 @@ For Example 3.6.3 (`p068_l74`) the local secant-slope argument
 now gives the fundamental theorem for a continuous derivative
 on any proper closed interval. Its application to the primitive
 of a power gives the printed coefficient, including n = 0.
+The geometric integration step (`p068_l62`) now uses the local
+termwise integration result on [0,r].
 
 Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
 a corrected derivative formula for C¹ factors have both been checked.

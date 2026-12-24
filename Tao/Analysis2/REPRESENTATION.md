@@ -658,6 +658,12 @@ For the power integrals in Example 3.6.3, the proof by secant
 slopes from Example 3.2.6 now works on [l,r] for l < r.
 The vertical tolerance ε/(r−l) gives area error ε. The primitive
 x^(n+1)/(n+1) vanishes at zero and its derivative is x^n.
+The geometric series converges uniformly on [−r,r], so the same
+cutoff applies on [0,r]. In `p068_l62` the function at index n ≥ 1
+is the power of degree n−1. Corollary 3.6.2 therefore gives the
+numerical series starting at degree zero, with the primitive
+evaluated at r for each term.
+
 The logarithmic part anticipates logarithmic differentiation at
 positive arguments. It still uses the fundamental theorem from
 Analysis I together with the earlier integral representation.

@@ -1,6 +1,5 @@
 import Tao.Analysis2.Chapter03.UniformIntegration
-import Tao.Analysis2.Chapter03.ClosedGeometricSeries
-import Tao.Analysis2.Chapter03.PowerIntegral
+import Tao.Analysis2.Chapter03.IntegratedPowers
 import Tao.Analysis1.Chapter11.Fundamental
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Pow
@@ -15,28 +14,6 @@ noncomputable section
 open Chapter01 Set Tao.Analysis1.Chapter07 Tao.Analysis1.Chapter10 Tao.Analysis1.Chapter11
 
 variable {r : ℝ}
-
-def powersFromZero (n : ℕ) (x : ℝ) := x^(n-1)
-
-theorem p068_l55 (hr : 0 < r) (hr' : r < 1) :
-    UniformSeries (fun n (x : ↥(centeredSegment r)) => powersFromZero n x)
-      (fun x => 1 / (1 - (x : ℝ))) := by
-  intro ε hε
-  obtain ⟨N,hN,hb⟩ := (example_3_5_8 hr hr').1 ε hε
-  refine ⟨N+1,by omega,?_⟩
-  rintro (_|n) hn x
-  · omega
-  have h := hb n (by omega) x
-  change |geometricPartial n x - (x : ℝ)/(1-x)| < ε at h
-  change |(∑ i ∈ Finset.range (n+1), (x : ℝ)^i) - 1/(1-x)| < ε
-  have hx : (x : ℝ) < 1 := x.property.2.trans_lt hr'
-  have he : 1 / (1 - (x : ℝ)) = x.val/(1-x) + 1 := by
-    field_simp [sub_ne_zero.mpr hx.ne']
-    ring
-  rw [← restoreConstant,he,add_sub_add_right_eq_sub]
-  exact h
-
-abbrev UniformGeometricSeriesFromZero := @p068_l55
 
 private theorem powerIntegralOnSet (hr : 0 < r) (n : ℕ) :
     RI (Icc 0 r) (fun x => x^n) (r^(n+1)/((n : ℝ)+1)) := by
@@ -54,20 +31,12 @@ private theorem powerIntegralOnSet (hr : 0 < r) (n : ℕ) :
   simp [F] at he
   rwa [← he]
 
-theorem p068_l62 (hr : 0 < r) (hr' : r < 1) :
+private theorem integratedPowersOnSet (hr : 0 < r) (hr' : r < 1) :
     ∃ A, RI (Icc 0 r) (fun x => 1/(1-x)) A ∧
       SumsTo (fun n => r^(n+1)/((n : ℝ)+1)) A := by
   let t (n : ℕ) := r^((n-1)+1) / (((n-1 : ℕ) : ℝ)+1)
   have h : ∀ n, 0 < n → RI (Icc 0 r) (powersFromZero n) (t n) := fun n _ => powerIntegralOnSet hr (n-1)
-  have ht : UniformSeries (fun n (x : ↥(Icc 0 r)) => powersFromZero n x)
-      (fun x => 1/(1-(x : ℝ))) := by
-    intro ε hε
-    obtain ⟨N,hN,hb⟩ := p068_l55 hr hr' ε hε
-    refine ⟨N,hN,fun n hn x => ?_⟩
-    exact hb n hn ⟨x.val,(neg_nonpos.mpr hr.le).trans x.property.1,x.property.2⟩
-  exact integrateSeriesOnSet (f := fun x => 1/(1-x)) h ht
-
-abbrev IntegratedGeometricSeries := @p068_l62
+  exact integrateSeriesOnSet (f := fun x => 1/(1-x)) h (geometricOnPositiveSegment hr hr')
 
 theorem p068_l75 (hr : 0 < r) (hr' : r < 1) :
     Antiderivative (Icc 0 r) (fun x => 1/(1-x)) (fun x => -Real.log (1-x)) := by
@@ -82,7 +51,7 @@ abbrev NegativeLogPrimitive := @p068_l75
 
 theorem example_3_6_3 (hr : 0 < r) (hr' : r < 1) :
     SumsTo (fun n => r^(n+1)/((n : ℝ)+1)) (-Real.log (1-r)) := by
-  obtain ⟨A,hA,hs⟩ := p068_l62 hr hr'
+  obtain ⟨A,hA,hs⟩ := integratedPowersOnSet hr hr'
   have he := theorem_11_9_4 hr hA (p068_l75 hr hr')
   simp at he
   rwa [← he]
