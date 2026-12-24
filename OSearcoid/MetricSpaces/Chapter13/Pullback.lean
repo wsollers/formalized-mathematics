@@ -85,12 +85,17 @@ theorem p307_l45 (k : ℝ) : PositiveLipschitzConstant k (Equiv.ofInjective f in
   constructor
   · rintro ⟨positive, controls⟩
     refine ⟨positive, fun x y => ?_⟩
-    simpa only [pairing, Equiv.symm_apply_apply] using controls (pairing x) (pairing y)
+    have inverseBound := controls (pairing x) (pairing y)
+    change dist (pairing.symm (pairing x)) (pairing.symm (pairing y)) ≤
+      k * dist (f x) (f y) at inverseBound
+    rwa [pairing.symm_apply_apply, pairing.symm_apply_apply] at inverseBound
   rintro ⟨positive, controls⟩
   refine ⟨positive, fun z w => ?_⟩
   obtain ⟨x, rfl⟩ := pairing.surjective z
   obtain ⟨y, rfl⟩ := pairing.surjective w
-  simpa only [pairing, Equiv.symm_apply_apply] using controls x y
+  change dist (pairing.symm (pairing x)) (pairing.symm (pairing y)) ≤ k * dist (f x) (f y)
+  rw [pairing.symm_apply_apply, pairing.symm_apply_apply]
+  exact controls x y
 abbrev TestTheSameInverseLipschitzConstantOnOriginalPairs := @p307_l45
 
 theorem exercise_13_6_inverse : LipschitzStronger (pullbackDistance injective) domain ↔
@@ -150,6 +155,7 @@ theorem example_13_2_4_interval :
   obtain ⟨δ, above, controls⟩ := Metric.uniformContinuousOn_iff.mp p249_l35.2.1 ε positive
   rw [← p249_l35.2.2] at controls
   refine ⟨δ, above, fun x y near => ?_⟩
+  change dist x.val y.val < ε
   simpa only [Real.log_exp] using controls _ (mem_image_of_mem _ x.property)
     _ (mem_image_of_mem _ y.property) near
 abbrev ExponentialPullbackPreservesTheUniformityOnTheUnitInterval := example_13_2_4_interval
