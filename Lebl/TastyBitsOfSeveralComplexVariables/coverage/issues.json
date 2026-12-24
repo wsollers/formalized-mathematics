@@ -6,7 +6,6 @@
     {"id":"p033_l14_general","pdf":[33,33],"lines":[14,16],"issue":"False without separation hypotheses: p033_l14_counterexample uses a compact interval and a nonclosed compact singleton in the Sierpiński space. The Hausdorff version is p033_l14."},
     {"id":"exercise_1_5_10","pdf":[40,40],"lines":[22,25],"issue":"False for disconnected open sets. An automorphism can act nontrivially on a different component; the counterexample and domain version are separate records."},
     {"id":"exercise_2_1_5","pdf":[48,48],"lines":[14,15],"issue":"The zero function leaves the empty set, excluded by the domain convention. See the two companion records."},
-    {"id":"exercise_2_1_6_a","pdf":[48,48],"lines":[16,23],"issue":"The exp of the negative inverse principal square root needs flat estimates for all derivatives at zero and an obstruction to analytic continuation."},
     {"id":"p051_l04","pdf":[51,51],"lines":[4,6],"issue":"The boundary-only limiting construction needs the later CR theory."},
     {"id":"exercise_2_1_12_b","pdf":[51,51],"lines":[52,54],"issue":"Polynomial representatives require projective meromorphic descent. The originally chosen factors need not be polynomials since both can be multiplied by a common exponential."},
     {"id":"exercise_2_1_15","pdf":[52,52],"lines":[5,9],"issue":"A domain allowing a common patch but no common strict-superset extension needs a slit construction with a bump and a global obstruction at every possible crossing."},

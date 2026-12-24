@@ -3,6 +3,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter01.Punctures
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter01.Taylor
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter01.Zeros
 import Mathlib.Analysis.LocallyConvex.Separation
+import Mathlib.Analysis.Complex.SqrtDeriv
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
 noncomputable section
@@ -294,5 +295,177 @@ abbrev NoIsolatedPoles := @p050_l36
 
 abbrev p051_l08 := @exercise_1_6_6
 abbrev ZeroSetsNotCompact := @p051_l08
+
+namespace FlatBoundary
+open Complex
+open scoped ContDiff
+
+private def halfPlane : Set ℂ := {z | 0 ≤ z.re}
+private def u (z : ℂ) := z.sqrt⁻¹
+private def weight (m : ℕ) (z : ℂ) := if z = 0 then 0 else u z ^ m * exp (-u z)
+
+private lemma square (z : ℂ) : u z ^ 2 = z⁻¹ := by
+  rw [u,inv_pow]
+  simp [Complex.sqrt]
+
+-- The reciprocal square root stays in a sector on which its real part
+-- grows at least as fast as half its modulus.
+private lemma sector {z : ℂ} (hz : z ∈ halfPlane) : ‖u z‖ ≤ 2 * (u z).re := by
+  have hr : 0 ≤ (u z).re := by
+    simp only [u,inv_re,Complex.sqrt,cpow_inv_two_re]
+    exact div_nonneg (Real.sqrt_nonneg _) (normSq_nonneg _)
+  have q : 0 ≤ (u z ^ 2).re := by
+    rw [square,inv_re]
+    exact div_nonneg hz (normSq_nonneg _)
+  rw [sq,mul_re] at q
+  rw [norm_eq_sqrt_sq_add_sq]
+  exact (Real.sqrt_le_iff.mpr ⟨by positivity,by nlinarith [sq_nonneg (u z).re]⟩)
+
+private lemma decay (m : ℕ) : Tendsto (weight m) (𝓝[halfPlane \ {0}] 0) (𝓝 0) := by
+  have large : Tendsto (fun z => ‖u z‖) (𝓝[≠] 0) atTop := by
+    apply (Real.tendsto_sqrt_atTop.comp tendsto_norm_inv_nhdsNE_zero_atTop).congr
+    intro z
+    simp only [comp_apply,← square,norm_pow,Real.sqrt_sq (norm_nonneg _)]
+  have grows : Tendsto (fun z => (u z).re) (𝓝[halfPlane \ {0}] 0) atTop := by
+    refine tendsto_atTop.2 fun b => ?_
+    have sub : halfPlane \ {0} ⊆ ({0} : Set ℂ)ᶜ := fun _ hw => hw.2
+    filter_upwards [self_mem_nhdsWithin,
+      (large.mono_left (nhdsWithin_mono _ sub)).eventually (eventually_ge_atTop (2 * b))]
+      with z hz bound
+    exact le_of_mul_le_mul_left (bound.trans (sector hz.1)) two_pos
+  apply squeeze_zero_norm' (a := fun z => (2 : ℝ) ^ m * ((u z).re ^ m * Real.exp (-(u z).re)))
+  · filter_upwards [self_mem_nhdsWithin] with z hz
+    have b := sector hz.1
+    rw [weight,if_neg (show z ≠ 0 from hz.2),norm_mul,norm_pow,norm_exp,neg_re,
+      ← mul_assoc,← mul_pow]
+    exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (norm_nonneg _) b _) (Real.exp_pos _).le
+  simpa only [comp_def,mul_zero] using
+    ((Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero m).comp grows).const_mul (2 ^ m)
+
+private lemma derivative (m : ℕ) (z : ℂ) (hz : z ∈ halfPlane) :
+    HasDerivWithinAt (weight m)
+      ((weight (m+3) z - m * weight (m+2) z) / 2) halfPlane z := by
+  by_cases zero : z = 0
+  · subst z
+    simp only [show ∀ k, weight k 0 = 0 by simp [weight],mul_zero,sub_zero,zero_div]
+    apply hasDerivWithinAt_iff_tendsto_slope.mpr
+    apply (decay (m+2)).congr'
+    filter_upwards [self_mem_nhdsWithin] with w hw
+    have ne : w ≠ 0 := hw.2
+    simp [slope_def_field,weight,ne,pow_add,square]
+    ring
+  have slit : z ∈ slitPlane := by
+    rcases (show 0 ≤ z.re from hz).eq_or_lt with e|h
+    · exact Or.inr (fun im => zero (Complex.ext e.symm im))
+    exact Or.inl h
+  have nz : z.sqrt ≠ 0 := fun h => by
+    have eq := square z
+    simp [u,h] at eq
+    exact zero eq.symm
+  have root : HasDerivAt Complex.sqrt (u z / 2) z := by
+    have d := hasDerivAt_sqrt slit
+    rwa [neg_div,one_div,cpow_neg] at d
+  have du : HasDerivAt u (-(u z ^ 3) / 2) z := by
+    apply (root.inv nz).congr_deriv
+    unfold u
+    ring
+  have dw := ((du.pow m).mul du.neg.cexp).congr_of_eventuallyEq
+    (f₁ := weight m) (by
+      filter_upwards [eventually_ne_nhds zero] with w hw
+      simp [weight,hw])
+  apply dw.hasDerivWithinAt.congr_deriv
+  simp only [weight,if_neg zero]
+  cases m <;> simp [pow_succ] <;> ring
+
+-- Every derivative introduces only finitely many additional factors of
+-- the reciprocal root. Induct on the regularity of all weights at once.
+private lemma smooth (m : ℕ) : ContDiffOn ℂ ∞ (weight m) halfPlane := by
+  apply contDiffOn_infty.mpr
+  intro k
+  induction k generalizing m with
+  | zero =>
+    exact contDiffOn_zero.mpr fun z hz => (derivative m z hz).continuousWithinAt
+  | succ k ih =>
+    rw [Nat.cast_succ]
+    apply (contDiffOn_succ_iff_hasFDerivWithinAt (by simp)).mpr
+    intro z hz
+    let derivativeValue (w : ℂ) := (weight (m+3) w - m * weight (m+2) w) / 2
+    have regular : ContDiffOn ℂ k derivativeValue halfPlane :=
+      ((ih _).sub (contDiffOn_const.mul (ih _))).div_const _
+    refine ⟨halfPlane,by rw [insert_eq_of_mem hz]; exact self_mem_nhdsWithin,by simp,
+      fun w => (ContinuousLinearMap.id ℂ ℂ).smulRight (derivativeValue w),
+      fun w hw => (derivative m w hw).hasFDerivWithinAt,?_⟩
+    exact contDiffOn_const.smulRight regular
+
+-- Along the positive real axis division by any power still gives
+-- limit zero. A nonzero analytic germ has a finite order of vanishing.
+private lemma notAnalytic {g : ℂ → ℂ} (a : AnalyticAt ℂ g 0)
+    (agreement : ∀ᶠ t : ℝ in 𝓝[>] 0, g t = weight 0 t) : False := by
+  have tends : Tendsto (fun t : ℝ => (t : ℂ)) (𝓝[>] 0) (𝓝 0) := by
+    simpa only [ofReal_zero] using (continuous_ofReal.tendsto 0).mono_left
+      (nhdsWithin_le_nhds (s := Ioi 0))
+  have pos : ∀ᶠ t : ℝ in 𝓝[>] 0, 0 < t := self_mem_nhdsWithin
+  have nz : ¬ ∀ᶠ z in 𝓝 0, g z = 0 := by
+    intro h
+    obtain ⟨t,⟨eq,ht⟩,zero⟩ := ((agreement.and pos).and (tends.eventually h)).exists
+    simp [eq,weight,ofReal_ne_zero.mpr ht.ne',exp_ne_zero] at zero
+  obtain ⟨k,G,b,n,e⟩ := a.exists_eventuallyEq_pow_smul_nonzero_iff.mpr nz
+  have inside : Tendsto (fun t : ℝ => (t : ℂ)) (𝓝[>] 0) (𝓝[halfPlane \ {0}] 0) := by
+    apply tendsto_nhdsWithin_iff.mpr
+    exact ⟨tends,pos.mono fun t ht => ⟨ht.le,ofReal_ne_zero.mpr ht.ne'⟩⟩
+  have vanishes : Tendsto (fun t : ℝ => G t) (𝓝[>] 0) (𝓝 0) := by
+    apply ((decay (2*k)).comp inside).congr'
+    filter_upwards [agreement,pos,tends.eventually e] with t eq ht h
+    have ne := ofReal_ne_zero.mpr ht.ne'
+    simp only [comp_apply,weight,if_neg ne,pow_mul,square,inv_pow]
+    simp only [eq,weight,if_neg ne,pow_zero,one_mul,sub_zero,smul_eq_mul] at h
+    rw [h,inv_mul_cancel_left₀ (pow_ne_zero _ ne)]
+  exact n (tendsto_nhds_unique (b.continuousAt.tendsto.comp tends) vanishes)
+
+end FlatBoundary
+
+open FlatBoundary in
+open scoped ContDiff in
+theorem exercise_2_1_6_a {p : Space n} (hp : p ∈ frontier (UnitBall n)) :
+    ∃ f : Space n → ℂ, DifferentiableOn ℂ f (UnitBall n) ∧
+      ContDiffOn ℝ ∞ f (closure (UnitBall n)) ∧
+      ¬ ∃ W, IsOpen W ∧ p ∈ W ∧ ∃ F, DifferentiableOn ℂ F W ∧ EqOn F f (W ∩ UnitBall n) := by
+  have normp : ‖euclid n p‖ = 1 := (norm_euclid p).trans (p034_l16.mp hp)
+  obtain ⟨L,normL,value⟩ := exists_dual_vector ℂ (euclid n p) (by rw [normp]; exact one_ne_zero)
+  let ξ (z : Space n) := 1 - L (euclid n z)
+  have range : MapsTo ξ (closure (UnitBall n)) halfPlane := by
+    intro z hz
+    have bound := L.le_opNorm (euclid n z)
+    rw [normL,one_mul,norm_euclid] at bound
+    change 0 ≤ (1 - L (euclid n z)).re
+    rw [Complex.sub_re,Complex.one_re]
+    exact sub_nonneg.mpr ((Complex.re_le_norm _).trans (bound.trans (ball_closure.mp hz)))
+  have regular : ContDiff ℂ ∞ ξ := by unfold ξ; fun_prop
+  have smoothClosed := (smooth 0).comp regular.contDiffOn range
+  refine ⟨weight 0 ∘ ξ,(smoothClosed.differentiableOn (by simp)).mono subset_closure,
+    smoothClosed.restrict_scalars ℝ,?_⟩
+  rintro ⟨W,o,hw,F,d,eq⟩
+  let radius (t : ℂ) := (1 - t) • p
+  have dr : Differentiable ℂ radius := by unfold radius; fun_prop
+  have near : radius ⁻¹' W ∈ 𝓝 0 :=
+    dr.continuous.continuousAt.preimage_mem_nhds (o.mem_nhds (by simpa [radius] using hw))
+  have a : AnalyticAt ℂ (F ∘ radius) 0 :=
+    (d.comp dr.differentiableOn (mapsTo_preimage _ _)).analyticAt near
+  apply notAnalytic a
+  have tends : Tendsto (fun t : ℝ => (t : ℂ)) (𝓝[>] 0) (𝓝 0) := by
+    simpa only [Complex.ofReal_zero] using (Complex.continuous_ofReal.tendsto 0).mono_left
+      (nhdsWithin_le_nhds (s := Ioi 0))
+  filter_upwards [self_mem_nhdsWithin,tends near,
+      mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds (show (0 : ℝ) < 1 by norm_num))]
+    with t pos hW small
+  have ball : radius t ∈ UnitBall n := by
+    rw [unit_eq,mem_preimage,mem_ball,dist_zero_right]
+    change ‖euclid n ((1 - (t : ℂ)) • p)‖ < 1
+    rw [map_smul,norm_smul,normp,mul_one,← Complex.ofReal_one,← Complex.ofReal_sub,
+      Complex.norm_real,Real.norm_eq_abs,abs_of_pos (sub_pos.mpr small)]
+    exact sub_lt_self _ pos
+  rw [comp_apply,eq ⟨hW,ball⟩,comp_apply]
+  simp [ξ,radius,value,normp]
+abbrev SmoothPrescribedBoundarySingularity := @exercise_2_1_6_a
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02

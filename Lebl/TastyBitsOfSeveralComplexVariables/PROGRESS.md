@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 286 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 167 source records
+[issue register](coverage/issues.json) tracks the 166 source records
 that remain open.
 
 ## Source inventory
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 340 | 18 | 19 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 341 | 18 | 18 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 154 | 5 | 22 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 175 | 3 | 45 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1766** | **103** | **167** |
+| **Total** | **371 of 371 exercise headings** | **1767** | **103** | **166** |
 
 ## Chapter00
 
@@ -73,8 +73,8 @@ and versions for Hausdorff spaces and bounded domains, respectively.
 
 The 377 records cover all 122 exercise headings, including 32 lettered
 parts under 13 headings. The 157 exercise records also distinguish separate
-claims, corrections and counterexamples. Of those records 142 have proof
-drafts, four reuse other results and 11 are open.
+claims, corrections and counterexamples. Of those records 143 have proof
+drafts, four reuse other results and 10 are open.
 
 The drafts distinguish continuation on a common patch from extension on
 the entire original set. They include Hartogs figures and the triangle,
@@ -84,6 +84,14 @@ criteria. The Cartan–Thullen argument uses the rotated polydisc and
 multi-index Cauchy estimates from the text. For complete
 Reinhardt domains the drafts relate logarithmic convexity, a single power
 series, domains of holomorphy and Hartogs pseudoconvexity.
+
+[Exercise 2.1.6(a)](Chapter02/Domains.lean) on p. 48 uses the
+suggested principal root. On the closed right half-plane the real
+part of the reciprocal root is at least half its modulus. The
+exponential therefore decays faster than every power, even after
+repeated differentiation. A norming functional takes the prescribed
+boundary point to one. Along that radius any analytic continuation
+would have to vanish to infinite order without vanishing nearby.
 
 The [rotated polydisc](Chapter02/CartanThullen.lean) in Figure 2.17
 (p. 100, `p100_l12`) uses a unitary frame with one axis along the
