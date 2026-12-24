@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1 and §10.2.1 through the one-variable case
-(printed pp. 1–49, PDF 18:1–66:26). The next passage begins at PDF 66:27.
+The source pass covers Chapter 9, §10.1 and §10.2.1 through bilinear and trilinear maps
+(printed pp. 1–49, PDF 18:1–66:28). The next passage begins at PDF 66:29.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -33,8 +33,8 @@ Unreviewed material is outside the current counts.
 | §10.1.2 Norms in vector spaces | 59–61 | 41 | 0 | 0 | 41 |
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
-| §10.2.1 Definitions and examples through the one-variable case | 66 | 3 | 0 | 0 | 3 |
-| Cumulative | 18–66 | 597 | 13 | 27 | 637 |
+| §10.2.1 Definitions and examples through bilinear and trilinear maps | 66 | 4 | 0 | 0 | 4 |
+| Cumulative | 18–66 | 598 | 13 | 27 | 638 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -329,6 +329,10 @@ with the prescribed function on the product.
 The supplied proof of the one-variable case (`p066_l23`) identifies
 the two linearity conditions and constructs mutually inverse maps
 between the two collections of transformations.
+
+[BilinearAndTrilinear](Chapter10/BilinearAndTrilinear.lean)
+records the terminology for two and three variables (`p066_l27`)
+and checks each separate linearity condition against Definition 2.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

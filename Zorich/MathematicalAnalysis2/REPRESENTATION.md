@@ -1144,3 +1144,9 @@ whole tuple. Definition 2 therefore reduces to Definition 1. The
 supplied proof recovers a linear map by evaluating on one-tuples
 and reverses this operation by taking their only entry. It proves
 that both composites are identities.
+
+At PDF 66:27–28, bilinearity and trilinearity refer to two and
+three variables, respectively. The supplied check writes out
+Definition 1 separately in every position. Conversely the two or
+three tests imply Definition 2 by considering each possible index
+of Fin 2 or Fin 3. The factors may be different vector spaces.
