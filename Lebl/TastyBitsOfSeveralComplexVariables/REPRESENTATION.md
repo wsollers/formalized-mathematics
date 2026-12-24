@@ -657,6 +657,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   any connected open subset of the complex plane, including the
   unit disc. Constancy is expressed as equality at every pair of
   parameter values.
+- Example 6.8.7 (p. 202) uses a nontrivial complex inner product
+  space for the horizontal coordinates. Taking its dimension to
+  be n minus one gives the printed model and the Euclidean ball
+  in the coordinate plane. Distances in a fixed horizontal plane
+  equal those of the horizontal space. Only the values of the
+  smooth function on nonnegative inputs enter the graph.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**

@@ -209,6 +209,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.SegreIsolation
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.ModelLevi
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.IsotropicGerms
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Smooth
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.ShrinkingSlices
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixA.Notation
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixB.Paths
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixB.Integration
