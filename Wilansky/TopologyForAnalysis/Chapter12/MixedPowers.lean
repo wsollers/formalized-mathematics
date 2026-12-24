@@ -62,16 +62,16 @@ private theorem parseInjective : Function.Injective parseBits := by
         | zero => exact xzero.trans yzero.symm
         | succ k => simpa [remainingBits,xzero,yzero] using previous k (by omega) _ _ tailEqual
       · simp [firstBlock,xzero,yone] at first
-        split at first <;> norm_num at first
+        split at first <;> exact absurd first (by decide)
       · simp [firstBlock,xone,yzero] at first
-        split at first <;> norm_num at first
+        split at first <;> exact absurd first (by decide)
       cases n with
       | zero => exact xone.trans yone.symm
       | succ k =>
         cases k with
         | zero =>
           rcases binary (x 1) with hx|hx <;> rcases binary (y 1) with hy|hy <;>
-            simp [firstBlock,xone,yone,hx,hy] at first ⊢
+            simp [firstBlock,xone,yone,hx,hy] at first ⊢ <;> exact absurd first (by decide)
         | succ j => simpa [remainingBits,xone,yone] using previous j (by omega) _ _ tailEqual
   exact fun x y equal => funext fun n => bit n x y equal
 
@@ -91,13 +91,13 @@ private theorem parseSurjective : Function.Surjective parseBits := by
     induction n generalizing t with
     | zero => exact ⟨0,by simp [agrees]⟩
     | succ n previous =>
-      obtain ⟨x,matches⟩ := previous (fun k => t (k+1))
+      obtain ⟨x,tailMatches⟩ := previous (fun k => t (k+1))
       obtain ⟨y,first,tail⟩ := prependBlock (t 0) x
       refine ⟨y,?_⟩
       rintro (_|i) smaller
       · exact first
       rw [parseBits,tail]
-      exact matches i (by omega)
+      exact tailMatches i (Nat.lt_of_succ_lt_succ smaller)
   have closed (n : ℕ) : IsClosed (agrees n target) := by
     simp only [agrees,setOf_forall]
     exact isClosed_iInter fun i => isClosed_iInter fun _ =>
@@ -130,7 +130,8 @@ theorem problem_12_1_202_incompatible :
   have kernel : (fun x => (f (includeBits x)).1) ⁻¹' {(0 : Frozen 2)} = {0} := by
     ext x
     change (f (includeBits x)).1 = 0 ↔ x = 0
-    refine ⟨fun first => ?_,by rintro rfl; simp [includeBits]⟩
+    have atZero : (f (includeBits 0)).1 = 0 := congrArg Prod.fst (map_zero f)
+    refine ⟨fun first => ?_,by rintro rfl; exact atZero⟩
     have doubles : ∀ a : ZMod 2, a + a = 0 := by decide
     have noDouble : ∀ a : ZMod 3, a + a = 0 → a = 0 := by decide
     have twice : includeBits x + includeBits x = 0 := Prod.ext (funext fun i => doubles (x i))
