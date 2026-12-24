@@ -44,7 +44,7 @@ abbrev p261_l37 (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G
 abbrev InversionHomeomorphism := p261_l37 -- 261:37-38 =Homeomorph.inv
 theorem p261_l40 {U : Set G} (near : U ∈ 𝓝 1) :
     U ∩ U⁻¹ ∈ 𝓝 (1 : G) ∧ SymmetricSubset (U ∩ U⁻¹) := by
-  refine ⟨inter_mem near (inv_mem_nhds_one near), ?_⟩
+  refine ⟨inter_mem near (inv_mem_nhds_one G near), ?_⟩
   ext x
   change x⁻¹ ∈ U ∧ x⁻¹⁻¹ ∈ U ↔ x ∈ U ∧ x⁻¹ ∈ U
   simp [and_comm]
@@ -136,13 +136,14 @@ theorem theorem_12_1_5 : IsTopologicalGroup G ↔
     (∀ U ∈ 𝓝 (1 : G), ∃ V ∈ 𝓝 (1 : G), V*V ⊆ U) ∧ ConjugationRefines (𝓝 (1 : G)).sets := by
   constructor
   · intro law
-    refine ⟨isOpenMap_mul_left,fun _ => inv_mem_nhds_one,
+    refine ⟨isOpenMap_mul_left,fun _ => inv_mem_nhds_one G,
       lemma_12_1_1_mul.mp continuous_mul.continuousAt,fun a U near => ?_⟩
     exact ⟨_,equation_12_1_1 (tendsto_id : Tendsto id (𝓝 (1 : G)) (𝓝 1)) a near,
       fun _ hit => hit⟩
   rintro ⟨opened,inverse,square,conjugate⟩
   apply IsTopologicalGroup.of_nhds_one
-  · simpa [ContinuousAt,nhds_prod_eq,Function.uncurry] using lemma_12_1_1_mul.mpr square
+  · change Tendsto (fun pair : G × G => pair.1 * pair.2) (𝓝 1 ×ˢ 𝓝 1) (𝓝 1)
+    simpa only [ContinuousAt,nhds_prod_eq,one_mul] using lemma_12_1_1_mul.mpr square
   · exact fun U near => inverse U near
   · intro a
     let translation : G ≃ₜ G :=
@@ -154,9 +155,11 @@ theorem theorem_12_1_5 : IsTopologicalGroup G ↔
               rintro ⟨y,member,rfl⟩; change a*(a⁻¹*y) ∈ U; simpa⟩]
           exact opened _ _ openU) (opened a)
     simpa [translation] using (translation.map_nhds_eq 1).symm
-  · intro a U near
+  · intro a
+    rw [tendsto_def]
+    intro U near
     obtain ⟨V,member,small⟩ := conjugate a U near
-    exact mem_of_superset member (fun _ hit => small _ hit)
+    exact mem_of_superset member (fun x hit => small x hit)
 abbrev FourUnitNeighborhoodTests := @theorem_12_1_5 -- 264:41-265:48 IsTopologicalGroup.of_nhds_one
 
 theorem problem_12_1_4 (difference : Continuous (fun pair : G × G => pair.1 * pair.2⁻¹)) :
