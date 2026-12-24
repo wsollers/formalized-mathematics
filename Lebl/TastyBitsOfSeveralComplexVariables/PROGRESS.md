@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 255 modules and the book aggregate is
+The build target for all 256 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 223 source records
+[issue register](coverage/issues.json) tracks the 222 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 226 | 15 | 49 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 227 | 15 | 48 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1706** | **103** | **223** |
+| **Total** | **371 of 371 exercise headings** | **1707** | **103** | **222** |
 
 ## Chapter00
 
@@ -932,6 +932,15 @@ a closed ball in its plane, and its diameter is twice its radius.
 The same continuation argument used in dimension two forces a
 point outside the slice if the local germ extends inside the
 hypersurface in one fixed neighborhood.
+
+Example 6.8.1 (p. 197, `example_6_8_1`) follows the printed
+normalization at an arbitrary point. Flatten the regular holomorphic
+level and rotate the last coordinate. In these coordinates the real
+hypersurface has a smooth graph with zero first derivative. Smooth
+division by the remaining real coordinate gives the stated factor.
+Restricting to the horizontal plane gives the zero germ, and the
+mixed Hessian chain rule transports vanishing on all complex
+tangents back to the original coordinates.
 
 Open work includes the general analytic Nullstellensatz,
 singular-locus analyticity and dimension bounds, component factors,

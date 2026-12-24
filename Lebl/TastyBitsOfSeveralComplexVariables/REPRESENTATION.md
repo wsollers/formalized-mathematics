@@ -663,6 +663,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   in the coordinate plane. Distances in a fixed horizontal plane
   equal those of the horizontal space. Only the values of the
   smooth function on nonnegative inputs enter the graph.
+- Example 6.8.1 (p. 197) records the mutually inverse coordinate
+  germs, the unit complex number for the final rotation and the
+  smooth quotient separately. The quotient vanishes at the origin
+  by the zero first derivative of the graph. The Levi conclusion
+  includes every mixed pairing on the complex tangent space.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**

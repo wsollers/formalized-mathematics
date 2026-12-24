@@ -81,7 +81,7 @@ private lemma separateSection (o : IsOpen U) (pos : 0 < R)
 
 variable {M X V : Set (Space (n+1))} {p : Space (n+1)}
 
-private lemma patchCoordinates (chart : GraphAt M p n) :
+lemma patchCoordinates (chart : GraphAt M p n) :
     ∃ (P : Space (n+1) → Space n × ℂ) (G : Space n × ℂ → Space (n+1)),
       P p = 0 ∧ G 0 = p ∧
       (∀ᶠ z in 𝓝 p, DifferentiableAt ℂ P z ∧ G (P z) = z ∧ (z ∈ M ↔ (P z).2 = 0)) ∧
