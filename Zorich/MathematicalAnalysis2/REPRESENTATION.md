@@ -438,3 +438,11 @@ neighborhood of the endpoint meets the ray and hence one of
 these open neighborhoods. Their open intersection contains
 points off the ray, contradicting disjointness even after the
 ray is deleted on the endpoint side.
+
+For §9.4.1 Problem 2 a horizontal line and the graph of
+x²−1 give two connected sets whose intersection is disconnected.
+The closure argument also applies to any intermediate subset
+containing the connected set. In Problem 3 the real matrices are
+indexed by two copies of Fin n and carry the product topology.
+The determinant sign separates GL(n) in every positive dimension.
+The extra zero-dimensional case is a singleton.
