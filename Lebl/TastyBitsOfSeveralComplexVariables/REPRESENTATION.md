@@ -191,6 +191,13 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   both bases. For Hermitian matrices `hessianInertia` takes the sign
   of the real part of every characteristic root with multiplicity.
   The counts of 1, −1 and 0 are the three inertia indices.
+- For the complex linear substitution on p. 68, `typeCoordinates`
+  gives the coefficients in the two Wirtinger types. The matrix
+  `Aᴴᵀ` is the entrywise conjugate of `A`. The pullback of the full
+  form is evaluated on arbitrary pairs of complexified vectors,
+  retaining all four blocks. For the mixed block the three counts
+  use the indices of the real eigenvalues of its Hermitian matrix,
+  including repetitions. Invertibility is used only for the counts.
 - For (2.2) on p. 74, `quadraticExpansion` places the conjugated
   vector first in the mixed term. Its two pure matrices act on z
   and its conjugate respectively, with no implicit conjugation in

@@ -20,7 +20,6 @@
     {"id":"p062_l16","pdf":[62,62],"lines":[16,26],"issue":"A local-to-global convexity argument on the connected domain is missing."},
     {"id":"proposition_2_3_3","pdf":[65,66],"lines":[75,23],"issue":"No construction yet puts the gradient along the last imaginary axis and tracks the graph and residual direction."},
     {"id":"remark_2_3_4","pdf":[66,66],"lines":[24,32],"issue":"Conjugation and a smooth graph with a complex tangency of variable rank still need a general submanifold model."},
-    {"id":"p068_l14","pdf":[68,68],"lines":[14,56],"issue":"A blockwise second-derivative pullback proof and invariance of inertia for invertible maps remain missing."},
     {"id":"p070_l10","pdf":[70,70],"lines":[10,16],"issue":"Need the transformed definer calculation, transport under a unitary and coordinate invariance."},
     {"id":"p072_l44","pdf":[72,72],"lines":[44,46],"issue":"No local biholomorphic invariant obstructing that elimination is constructed."},
     {"id":"lemma_2_3_9","pdf":[73,73],"lines":[3,16],"issue":"Missing the jet substitutions, implicit graph step and Hermitian signature normalization."},

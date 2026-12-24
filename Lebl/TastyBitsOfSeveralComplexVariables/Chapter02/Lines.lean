@@ -1,4 +1,6 @@
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.DiscTests
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Definers
+import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Analysis.Complex.OpenMapping
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
@@ -118,10 +120,10 @@ lemma complexHessianMatrix_hermitian {u : Space n → ℝ} {p : Space n}
   Matrix.IsHermitian.ext fun i j =>
     (exercise_2_3_4 smooth).2 (Pi.single j 1) (Pi.single i 1)
 
-lemma complexHessianMatrix_eval {u : Space n → ℝ} {p : Space n}
-    (smooth : ContDiffAt ℝ 2 u p) (v : Space n) :
-    star v ⬝ᵥ (complexHessianMatrix u p *ᵥ v) = p066_l90 u p v v := by
-  have expand (w : Space n) :
+lemma complexHessianMatrix_pair {u : Space n → ℝ} {p : Space n}
+    (smooth : ContDiffAt ℝ 2 u p) (a v : Space n) :
+    star a ⬝ᵥ (complexHessianMatrix u p *ᵥ v) = p066_l90 u p a v := by
+  have expand (w v : Space n) :
       p066_l90 u p w v = ∑ i, v i * p066_l90 u p w (Pi.single i 1) := by
     have coordinates : (∑ i, v i • (Pi.single i 1 : Space n)) = v := by
       funext j
@@ -136,12 +138,17 @@ lemma complexHessianMatrix_eval {u : Space n → ℝ} {p : Space n}
     simp only [Matrix.mulVec,dotProduct,complexHessianMatrix,Matrix.of_apply]
     exact Finset.sum_congr rfl fun _ _ => mul_comm _ _
   have symmetry := (exercise_2_3_4 smooth).2
-  conv_rhs => rw [← symmetry v v,expand,map_sum]
+  conv_rhs => rw [← symmetry v a,expand,map_sum]
   unfold dotProduct
   apply Finset.sum_congr rfl
   intro i _
   rw [product,map_mul,symmetry]
   rfl
+
+lemma complexHessianMatrix_eval {u : Space n → ℝ} {p : Space n}
+    (smooth : ContDiffAt ℝ 2 u p) (v : Space n) :
+    star v ⬝ᵥ (complexHessianMatrix u p *ᵥ v) = p066_l90 u p v v :=
+  complexHessianMatrix_pair smooth v v
 
 -- In the graph coordinates of Proposition 2.3.3 the last complex
 -- coordinate is w. The upward side of the graph has negative definer.
@@ -327,6 +334,173 @@ theorem proposition_2_4_9 {U : Set (Space n)} {u : Space n → ℝ} (opened : Is
 abbrev PlurisubharmonicIffHessianPosSemidef := @proposition_2_4_9
 
 end ComplexHessianMatrix
+
+section ComplexCongruence
+
+open Matrix
+variable {n : ℕ}
+
+private def diagonalValue (d : Fin n → ℝ) (v : Space n) :=
+  ∑ i, d i * ‖v i‖^2
+
+-- Sylvester's law for the mixed form. A vector supported on positive
+-- coordinates has positive value unless it vanishes. Hence projection
+-- onto the new positive coordinates is injective on this subspace.
+private lemma positiveDimensionLe (d e : Fin n → ℝ) (T : Space n ≃ₗ[ℂ] Space n)
+    (same : ∀ v, diagonalValue d v = diagonalValue e (T v)) :
+    Fintype.card {i // 0 < d i} ≤ Fintype.card {i // 0 < e i} := by
+  let includePos : ({i // 0 < d i} → ℂ) →ₗ[ℂ] Space n :=
+    { toFun := fun v i => if h : 0 < d i then v ⟨i,h⟩ else 0
+      map_add' := by intro v w; ext i; by_cases h : 0 < d i <;> simp [h]
+      map_smul' := by intro t v; ext i; by_cases h : 0 < d i <;> simp [h] }
+  let restrictPos : Space n →ₗ[ℂ] ({i // 0 < e i} → ℂ) :=
+    { toFun := fun v i => v i.val
+      map_add' := by intros; rfl
+      map_smul' := by intros; rfl }
+  let projection := restrictPos.comp (T.toLinearMap.comp includePos)
+  have injective : Function.Injective projection := by
+    rw [injective_iff_map_eq_zero]
+    intro v zero
+    have nonpos : diagonalValue e (T (includePos v)) ≤ 0 := by
+      apply Finset.sum_nonpos
+      intro i _
+      by_cases pos : 0 < e i
+      · have vanishes : T (includePos v) i = 0 := congrFun zero ⟨i,pos⟩
+        simp [vanishes]
+      exact mul_nonpos_of_nonpos_of_nonneg (le_of_not_gt pos) (sq_nonneg _)
+    rw [← same] at nonpos
+    have term (i : Fin n) (_ : i ∈ (Finset.univ : Finset (Fin n))) :
+        0 ≤ d i * ‖includePos v i‖^2 := by
+      by_cases pos : 0 < d i
+      · exact mul_nonneg pos.le (sq_nonneg _)
+      simp [includePos,pos]
+    have allZero := (Finset.sum_eq_zero_iff_of_nonneg term).mp
+      (le_antisymm nonpos (Finset.sum_nonneg term))
+    funext i
+    have h := (mul_eq_zero.mp (allZero i.val (Finset.mem_univ _))).resolve_left i.property.ne'
+    simpa [includePos,i.property] using h
+  simpa only [Module.finrank_fintype_fun_eq_card] using
+    LinearMap.finrank_le_finrank_of_injective injective
+
+private lemma diagonalCounts (d e : Fin n → ℝ) (T : Space n ≃ₗ[ℂ] Space n)
+    (same : ∀ v, diagonalValue d v = diagonalValue e (T v)) :
+    Fintype.card {i // 0 < d i} = Fintype.card {i // 0 < e i} ∧
+    Fintype.card {i // d i < 0} = Fintype.card {i // e i < 0} ∧
+    Fintype.card {i // d i = 0} = Fintype.card {i // e i = 0} := by
+  have equalPos (a b : Fin n → ℝ) (h : ∀ v, diagonalValue a v = diagonalValue b (T v)) :=
+    le_antisymm (positiveDimensionLe a b T h)
+      (positiveDimensionLe b a T.symm (fun v => by simpa using (h (T.symm v)).symm))
+  have pos := equalPos d e same
+  have neg : Fintype.card {i // d i < 0} = Fintype.card {i // e i < 0} := by
+    have opposite (a : Fin n → ℝ) (v : Space n) :
+        diagonalValue (-a) v = -diagonalValue a v := by
+      simp [diagonalValue,Finset.sum_neg_distrib]
+    simpa using equalPos (-d) (-e) (fun v => by rw [opposite,opposite,same])
+  have count (a : Fin n → ℝ) :
+      Fintype.card {i // 0 < a i} + Fintype.card {i // a i < 0} +
+        Fintype.card {i // a i = 0} = n := by
+    simp only [Fintype.card_subtype,Finset.card_filter,← Finset.sum_add_distrib]
+    have ones : ∑ _i : Fin n, (1 : ℕ) = n := by simp
+    refine Eq.trans (Finset.sum_congr rfl ?_) ones
+    intro i _
+    rcases lt_trichotomy (a i) 0 with h|h|h
+    · simp [h,h.not_gt,h.ne]
+    · simp [h]
+    · simp [h,h.not_gt,h.ne']
+  exact ⟨pos,neg,by have hd := count d; have he := count e; omega⟩
+
+private lemma eigenCoordinates {H : Matrix (Fin n) (Fin n) ℂ} (h : H.IsHermitian) :
+    ∃ U : Space n ≃ₗ[ℂ] Space n, ∀ v,
+      (star (U v) ⬝ᵥ H *ᵥ (U v)).re = diagonalValue h.eigenvalues v := by
+  let P : Matrix (Fin n) (Fin n) ℂ := h.eigenvectorUnitary
+  have unit : IsUnit P := Unitary.isUnit_coe
+  have basis : Pᴴ * H * P = diagonal (fun i => (h.eigenvalues i : ℂ)) := by
+    have eq := h.conjStarAlgAut_star_eigenvectorUnitary
+    rw [Unitary.conjStarAlgAut_star_apply] at eq
+    exact eq
+  refine ⟨P.toLinearEquiv' unit.invertible,fun v => ?_⟩
+  change (star (P *ᵥ v) ⬝ᵥ H *ᵥ (P *ᵥ v)).re = _
+  rw [star_mulVec,← dotProduct_mulVec,mulVec_mulVec,mulVec_mulVec,basis]
+  unfold dotProduct diagonalValue
+  rw [Complex.re_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [mulVec_diagonal,mul_left_comm]
+  change ((h.eigenvalues i : ℂ) * (star (v i) * v i)).re = _
+  simp [Complex.conj_mul',← Complex.ofReal_pow]
+
+private lemma hermitianCounts {H K : Matrix (Fin n) (Fin n) ℂ}
+    (h : H.IsHermitian) (k : K.IsHermitian) (A : Space n ≃ₗ[ℂ] Space n)
+    (same : ∀ v, star v ⬝ᵥ H *ᵥ v = star (A v) ⬝ᵥ K *ᵥ (A v)) :
+    Fintype.card {i // 0 < h.eigenvalues i} = Fintype.card {i // 0 < k.eigenvalues i} ∧
+    Fintype.card {i // h.eigenvalues i < 0} = Fintype.card {i // k.eigenvalues i < 0} ∧
+    Fintype.card {i // h.eigenvalues i = 0} = Fintype.card {i // k.eigenvalues i = 0} := by
+  obtain ⟨U,first⟩ := eigenCoordinates h
+  obtain ⟨V,second⟩ := eigenCoordinates k
+  apply diagonalCounts _ _ ((U.trans A).trans V.symm)
+  intro v
+  rw [← first,← second,LinearEquiv.trans_apply,LinearEquiv.trans_apply,
+    V.apply_symm_apply,same]
+
+def typeCoordinates (z : Space n × Space n) :=
+  wirtingerCoordinates n (fibreCoefficients n z)
+
+private lemma typeCoordinates_eq (z : Space n × Space n) :
+    typeCoordinates z = (z.1 + I • z.2,star (z.1 - I • z.2)) := by
+  apply Prod.ext <;> funext j <;> apply Complex.ext <;>
+    simp [typeCoordinates,wirtingerCoordinates,fibreCoefficients,p016_l27] <;> ring
+
+-- In the two types one sees A and the entrywise conjugate of A.
+-- In the full Hermitian form both arguments receive this substitution.
+theorem p068_l14 (A : Matrix (Fin n) (Fin n) ℂ) {r : Space n → ℝ} {p : Space n}
+    (smooth : ContDiffAt ℝ 2 r (A *ᵥ p)) :
+    let F := A.mulVecLin.toContinuousLinearMap
+    let u := r ∘ F
+    (∀ z, typeCoordinates (p063_l60 F p z) =
+      (A *ᵥ (typeCoordinates z).1,Aᴴᵀ *ᵥ (typeCoordinates z).2)) ∧
+    (∀ v w, p067_l08 u p v w = p067_l08 r (F p) (p063_l60 F p v) (p063_l60 F p w)) ∧
+    complexHessianMatrix u p = Aᴴ * complexHessianMatrix r (F p) * A ∧
+    (IsUnit A → ∃ h : (complexHessianMatrix u p).IsHermitian,
+      ∃ k : (complexHessianMatrix r (F p)).IsHermitian,
+      Fintype.card {i // 0 < h.eigenvalues i} = Fintype.card {i // 0 < k.eigenvalues i} ∧
+      Fintype.card {i // h.eigenvalues i < 0} = Fintype.card {i // k.eigenvalues i < 0} ∧
+      Fintype.card {i // h.eigenvalues i = 0} = Fintype.card {i // k.eigenvalues i = 0}) := by
+  intro F u
+  change ContDiffAt ℝ 2 r (F p) at smooth
+  have regular : ContDiffAt ℝ 2 u p :=
+    smooth.comp p (F.contDiff.restrict_scalars ℝ).contDiffAt
+  have derivative (z) : p063_l60 F p z = (F z.1,F z.2) := by
+    simp [p063_l60,F.differentiableAt.fderiv_restrictScalars ℝ,F.fderiv]
+  have matrix (v) : F v = A *ᵥ v := rfl
+  have mixed (v w) : star v ⬝ᵥ (complexHessianMatrix u p *ᵥ w) =
+      star (F v) ⬝ᵥ (complexHessianMatrix r (F p) *ᵥ (F w)) := by
+    rw [complexHessianMatrix_pair regular,complexHessianMatrix_pair smooth]
+    simpa only [F.fderiv] using mixedHessianChain (f := F)
+      (F.contDiff.contDiffAt (x := p)) smooth v w
+  refine ⟨fun z => ?_,fun v w => ?_,?_,fun unit => ?_⟩
+  · rw [typeCoordinates_eq,typeCoordinates_eq,derivative]
+    apply Prod.ext
+    · change F z.1 + I • F z.2 = F (z.1 + I • z.2)
+      rw [map_add,map_smul]
+    · change star (F z.1 - I • F z.2) = Aᴴᵀ *ᵥ star (z.1 - I • z.2)
+      rw [← map_smul,← map_sub,matrix,star_mulVec,mulVec_transpose]
+  · have second (a b) : p058_l58 u p a b = p058_l58 r (F p) (F a) (F b) := by
+      have chain := holomorphicHessianChain (f := F) (F.contDiff.contDiffAt (x := p))
+        smooth a b
+      have constant : fderiv ℂ F = fun _ => F := by funext x; exact F.fderiv
+      simpa [constant] using chain
+    simp only [p067_l08,derivative,second]
+  · ext i j
+    have value := mixed (Pi.single i 1) (Pi.single j 1)
+    rw [matrix (Pi.single i 1),matrix (Pi.single j 1),star_mulVec,← dotProduct_mulVec,
+      mulVec_mulVec,mulVec_mulVec] at value
+    simpa using value
+  · refine ⟨complexHessianMatrix_hermitian regular,complexHessianMatrix_hermitian smooth,?_⟩
+    exact hermitianCounts _ _ (A.toLinearEquiv' unit.invertible) (fun v => mixed v v)
+
+abbrev LinearHessianCongruence := @p068_l14
+
+end ComplexCongruence
 
 section AmbientHarmonicity
 
