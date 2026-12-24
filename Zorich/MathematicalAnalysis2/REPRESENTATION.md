@@ -1048,3 +1048,17 @@ for a < b. Both use the same real or complex function space.
 The proof cites the norm axioms and completeness results from
 Examples 8 and 9 separately, since completeness depends on the
 chosen norm. The integral case covers every finite real p ≥ 1.
+
+For Problem 4(b), PDF 65:25–26, use zero extensions to represent
+real or complex functions on [a,b] without introducing extra choices
+of values outside the interval. The space uses the Riemann criterion
+of boundedness and continuity almost everywhere relative to the
+segment. Pointwise equality still distinguishes endpoint values.
+
+The counterexample is one at a and zero elsewhere. For any tagged
+partition and every real p ≥ 1, the sum for the p-th power of its
+magnitude lies between zero and the first subinterval's width,
+which tends to zero with the mesh. The interval integral in (10.12)
+has this same value because the integrand vanishes almost everywhere.
+This contradicts the first norm axiom. The proof uses no completeness
+or quotient construction.

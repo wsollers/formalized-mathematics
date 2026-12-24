@@ -1,17 +1,11 @@
 import Zorich.MathematicalAnalysis2.Chapter09.Completeness
 import Zorich.MathematicalAnalysis2.Chapter10.VectorSpaces
+import Zorich.MathematicalAnalysis2.Chapter10.NormAxioms
 
 namespace Zorich.MathematicalAnalysis2.Chapter10
 noncomputable section
 open Set Filter Topology
 open Zorich.MathematicalAnalysis2.Chapter09
-
--- PDF 59:21–28. Nonnegativity will follow from the three axioms.
-structure definition_10_1_1 (K : Type*) [NormedField K] {X : Type*} [AddCommGroup X]
-    [Module K X] (N : X → ℝ) : Prop where
-  zero : ∀ x, N x = 0 ↔ x = 0
-  homogeneous : ∀ (c : K) x, N (c • x) = ‖c‖ * N x
-  triangle : ∀ x y, N (x+y) ≤ N x + N y
 
 -- PDF 59:29–32. Keep the norm explicit so that two different norms
 -- can be considered on the very same vector space.
@@ -100,7 +94,6 @@ theorem banachCriterion (laws : definition_10_1_1 K N) :
   intro u
   exact imp_congr (definition_9_5_1 u) (exists_congr fun x => definition_9_5_2 u x)
 
-abbrev NormAxioms := definition_10_1_1
 abbrev NormedVectorSpace := definition_10_1_2
 abbrev NormOfVector := @definition_10_1_3
 abbrev NormOfOpposite := @p059_l35

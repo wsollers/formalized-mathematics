@@ -56,6 +56,7 @@ import Zorich.MathematicalAnalysis2.Chapter09.FixedPointExercises
 import Zorich.MathematicalAnalysis2.Chapter09.PicardIterates
 import Zorich.MathematicalAnalysis2.Chapter09.NewtonRates
 import Zorich.MathematicalAnalysis2.Chapter10.VectorSpaces
+import Zorich.MathematicalAnalysis2.Chapter10.NormAxioms
 import Zorich.MathematicalAnalysis2.Chapter10.Norms
 import Zorich.MathematicalAnalysis2.Chapter10.FinitePowerNorms
 import Zorich.MathematicalAnalysis2.Chapter10.SequenceNorms
@@ -69,3 +70,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.NormComparison
 import Zorich.MathematicalAnalysis2.Chapter10.SequenceComparison
 import Zorich.MathematicalAnalysis2.Chapter10.FiniteSequences
 import Zorich.MathematicalAnalysis2.Chapter10.FunctionNormExercises
+import Zorich.MathematicalAnalysis2.Chapter10.RiemannScalars
