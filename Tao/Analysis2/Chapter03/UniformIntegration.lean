@@ -1,5 +1,5 @@
 import Tao.Analysis2.Chapter03.FunctionSeries
-import Tao.Analysis2.Chapter03.DarbouxComparison
+import Tao.Analysis2.Chapter03.UniformRiemannLimit
 import Tao.Analysis1.Chapter11.Monotone
 
 /-! §3.6. Passing uniform limits through Riemann integration (PDF 67–69).
@@ -57,15 +57,6 @@ theorem uniformIntegralLimit (h : ∀ n, 0 < n → RI I (F n) (s n)) (ht : Unifo
     change |s n - lower id I f| ≤ ε
     exact abs_le.mpr ⟨by linarith, by linarith⟩
 
-theorem theorem_3_6_1 {a b : ℝ} (h : ∀ n, 0 < n → RI (Icc a b) (F n) (s n))
-    (ht : UniformOnSet (Icc a b) F f) :
-    ∃ A, RI (Icc a b) f A ∧ ConvergesIn RealDistance 1 s A :=
-  uniformIntegralLimit h ht
-
-abbrev UniformLimitIntegral := @theorem_3_6_1
-abbrev p068_l11 := @theorem_3_6_1
-abbrev InterchangeUniformLimitAndIntegral := @p068_l11
-
 theorem integralOfPartialSum (h : ∀ n, 0 < n → RI I (F n) (s n)) (N : ℕ) :
     RI I (FunctionSum F N) (Prefix (fun i => s (i+1)) N) := by
   induction N with
@@ -80,7 +71,7 @@ theorem integralOfPartialSum (h : ∀ n, 0 < n → RI I (F n) (s n)) (N : ℕ) :
 theorem corollary_3_6_2 {a b : ℝ} (h : ∀ n, 0 < n → RI (Icc a b) (F n) (s n))
     (ht : UniformSeries (fun n (x : ↥(Icc a b)) => F n x) (fun x => f x)) :
     ∃ A, RI (Icc a b) f A ∧ SumsTo (fun i => s (i+1)) A := by
-  obtain ⟨A,ha,hA⟩ := theorem_3_6_1 (F := FunctionSum F)
+  obtain ⟨A,ha,hA⟩ := uniformIntegralLimit (F := FunctionSum F)
     (s := Prefix (fun i => s (i+1))) (f := f) (fun n _ => integralOfPartialSum h n) ht
   exact ⟨A,ha,convergenceBridge.mp hA⟩
 

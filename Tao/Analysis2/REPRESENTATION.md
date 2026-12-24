@@ -631,7 +631,15 @@ The gap estimate for all ε > 0 identifies this with the integral
 of the limit. The strict cutoff n > N in Definition 3.2.7 becomes
 the inclusive cutoff n ≥ N + 1 in the error estimate.
 
-The later estimates on general sets still use the integral from
+Theorem 3.6.1 uses `ClosedIntervalArea`. For a ≤ b this is
+`RiemannArea`. A positive gap contradicts the estimate at a small
+enough tolerance, so the lower integral also bounds the majorants
+from below and is their infimum. The same choice of a sufficiently
+small tolerance in the error bound gives convergence. These choices
+avoid division by b−a, allowing a = b. For b < a the interval is
+empty, and every integral in the statement is zero.
+
+Applications still formulated on general sets use the integral from
 Analysis I Chapter 11. A map on an interval
 can be extended arbitrarily off it, as `Has.congr` preserves the
 integral. The estimates use the width of the box, equal to b−a on a

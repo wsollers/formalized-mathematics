@@ -102,7 +102,7 @@ theorem exercise_3_8_8 (hf : ContinuousOn f (Icc 0 1))
     change |f x * P n x - f x * f x| < ε
     rw [← mul_sub,abs_mul,mul_comm]
     exact (mul_le_mul (hn n h x).le (hb x) (abs_nonneg _) hη.le).trans_lt (by rwa [mul_comm])
-  obtain ⟨A,hA,hL⟩ := theorem_3_6_1 (s := fun _ => 0)
+  obtain ⟨A,hA,hL⟩ := uniformIntegralLimit (s := fun _ => 0)
     (fun n _ => exercise_3_8_8_hint h (hp n)) hu
   have he : A = 0 := proposition_1_1_20 example_1_1_4 hL
     (fun ε hε => ⟨1,le_rfl,fun _ _ => (example_1_1_4.self _).trans_le hε.le⟩)

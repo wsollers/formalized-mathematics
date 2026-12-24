@@ -156,8 +156,10 @@ of each late approximant and takes their least upper and greatest
 lower bounds. Subtracting the bounds for one late approximant
 gives the local Darboux gap estimate (`p067_l62`). Applying the
 enclosure at every later index gives the integral error estimate
-(`p067_l75`). The uniform limit theorem on general integrating
-sets still uses the earlier library.
+(`p067_l75`). Theorem 3.6.1 (`theorem_3_6_1`) now proves the
+interchange on closed intervals within this volume, including
+singleton and empty intervals. Existing applications on general
+integrating sets still use the earlier library.
 
 Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
 a corrected derivative formula for C¹ factors have both been checked.
