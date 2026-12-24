@@ -125,3 +125,6 @@ import Tao.Analysis2.Chapter05.PeriodicExtension
 import Tao.Analysis2.Chapter05.PeriodicContinuity
 import Tao.Analysis2.Chapter05.PeriodicAlgebra
 import Tao.Analysis2.Chapter05.PeriodicMetric
+import Tao.Analysis2.Chapter05.ComplexIntegration
+import Tao.Analysis2.Chapter05.ComplexCalculus
+import Tao.Analysis2.Chapter05.ComplexIntegralExamples

@@ -812,3 +812,19 @@ translation. This gives closedness in the bounded function space.
 The induced metric is complete by the closed subspace criterion.
 The norm of a periodic difference has the same range on a half-open
 unit interval as on the whole line, hence the suprema agree.
+
+## §5.2 Complex integration and the inner product
+
+Use two Riemann integral relations from Volume I, one for each
+component. Uniqueness determines a complex number when both exist.
+The total function chooses zero off this domain. Theorems giving
+its value require an integral witness or a continuity hypothesis.
+The endpoint and primitive forms of the fundamental theorem,
+integration by parts and both substitution orientations follow
+componentwise from Volume I. For a continuous integrand the interval
+integral agrees with this definition by the real primitive formula.
+
+The conjugation bar in Definition 5.2.1 applies to the second factor.
+This was checked against the rendered page. In Example 5.2.3 compute
+a primitive by dividing the conjugate exponential by its constant
+angular factor and evaluate at the endpoints.
