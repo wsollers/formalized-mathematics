@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 290 modules and the book aggregate is
+The build target for all 291 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 160 source records
+[issue register](coverage/issues.json) tracks the 159 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 154 | 5 | 22 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 175 | 3 | 45 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 257 | 15 | 20 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 258 | 15 | 19 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 132 | 13 | 19 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1773** | **103** | **160** |
+| **Total** | **371 of 371 exercise headings** | **1774** | **103** | **159** |
 
 ## Chapter00
 
@@ -1398,6 +1398,10 @@ The direction choice on pp. 194–195 (`p194_l39`) now holds
 in arbitrary codimension. A base graph lifts locally to one
 of the separated sheets, giving the dimension bound needed
 to choose the remaining coordinates by induction.
+
+Part (iii) of Theorem 6.7.4 (`theorem_6_7_4_iii`) now
+constructs the product neighborhood and proves properness
+on the whole restricted subvariety in arbitrary dimension.
 
 Open work includes the general singular-locus theorem and local
 parametrization in higher codimension.

@@ -836,6 +836,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   root. The resulting graph upstairs proves the dimension bound.
   The final line case identifies vertical isolation with finite
   analytic order by the identity theorem in one variable.
+- For Theorem 6.7.4(iii), take a closed vertical ball inside
+  one patch of defining equations. Its sphere misses the set
+  over the origin by vertical isolation. Relative closedness
+  and compactness of the sphere preserve this exclusion over
+  a small base ball. This treats every fiber, including the
+  fibers above the exceptional set.
 - On p. 201 density of regular points by itself does not allow
   replacing a singular center by a regular one. In the supplied
   justification a test patch in an irreducible germ detects
