@@ -12,6 +12,17 @@ open Chapter01 Filter Topology
 
 def gridPoint (m : ℕ) (j : ℤ) := (j : ℝ) / 32^m
 
+theorem p106_l28 (x : ℝ) (m : ℕ) :
+    ∃ j : ℤ, gridPoint m j ≤ x ∧ x ≤ gridPoint m (j+1) := by
+  let scaled := x * (32 : ℝ)^m
+  have positive : 0 < (32 : ℝ)^m := by positivity
+  refine ⟨⌊scaled⌋, (div_le_iff₀ positive).mpr (Int.floor_le scaled), ?_⟩
+  apply (le_div_iff₀ positive).mpr
+  rw [Int.cast_add, Int.cast_one]
+  exact (Int.lt_floor_add_one scaled).le
+
+abbrev TrapPointBetweenGridNeighbors := p106_l28
+
 theorem gridStep (m : ℕ) (j : ℤ) :
     gridPoint m (j+1) - gridPoint m j = 1/(32:ℝ)^m := by
   simp only [gridPoint,Int.cast_add,Int.cast_one]

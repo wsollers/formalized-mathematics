@@ -751,7 +751,9 @@ then gives the desired estimate in either order. At consecutive
 grid points of spacing 32⁻ᵐ, all
 differences above level m vanish by periodicity. The finite geometric
 estimate for levels below m and the jump at m give the lower bound
-for the full series. A hypothetical slope at any point would bound
+for the full series. Taking j = ⌊32ᵐx⌋ brackets x between grid points
+j and j + 1. The grid may extend to negative indices, so j is an
+integer. A hypothetical slope at any point would bound
 both increments to its two grid neighbors, contrary to that estimate.
 The derivative norm series fails absolute convergence on every
 nondegenerate segment, explaining why Corollary 3.7.3 does not apply.

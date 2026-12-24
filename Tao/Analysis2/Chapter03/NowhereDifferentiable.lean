@@ -1,6 +1,5 @@
 import Tao.Analysis2.Chapter03.CosineOscillation
 import Tao.Analysis2.Chapter03.DerivativeSeries
-import Tao.Analysis1.Chapter05.Bounds
 
 /-! Example 3.7.4, Exercise 4.7.10(c,d). A grid interval trapping a fixed
 point has unbounded chord slopes as the scale increases (PDF 71, 106). -/
@@ -11,15 +10,6 @@ noncomputable section
 
 open Chapter01 Chapter02 Filter Set Topology Tao.Analysis1.Chapter10 Tao.Analysis1.Chapter11
   Tao.Analysis1.Chapter07
-
-theorem p106_l28 (x : ℝ) (m : ℕ) :
-    ∃ j : ℤ, gridPoint m j ≤ x ∧ x ≤ gridPoint m (j+1) := by
-  obtain ⟨j,⟨hl,hu⟩,_⟩ := Tao.Analysis1.Chapter05.exercise_5_4_3 ((32:ℝ)^m*x)
-  rw [mul_comm] at hl hu
-  refine ⟨j,(div_le_iff₀ (by positivity)).mpr hl,(le_div_iff₀ (by positivity)).mpr ?_⟩
-  simpa only [Int.cast_add,Int.cast_one] using hu.le
-
-abbrev TrapPointBetweenGridNeighbors := p106_l28
 
 theorem localSlopeBound {f : ℝ → ℝ} {x L : ℝ} (h : HasSlope univ f x L) :
     ∃ δ > 0, ∀ y, |y-x| ≤ δ → |f y - f x| ≤ (1+|L|)*|y-x| := by
