@@ -591,6 +591,10 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   used by `Reg`. It suffices to assume that simple fibers accumulate
   at zero. This follows immediately from the printed open dense set.
   Either factor of degree zero is identically one on the entire base.
+- The component correspondence on p. 194 uses `p194_l17` for a
+  maximal irreducible subgerm. The defining germ may have repeated
+  factors. Equality of sets in a neighborhood is expressed by
+  `EventuallyEq` and association records multiplication by a unit.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**

@@ -162,7 +162,6 @@
     {"id":"exercise_6_7_2","pdf":[193,193],"lines":[35,37],"issue":"It remains to construct connected regular loci in arbitrarily small representatives of an irreducible hypersurface germ."},
     {"id":"exercise_6_7_3","pdf":[193,193],"lines":[38,39],"issue":"The reverse direction needs analytic closures of the separate regular components, with closure taken relative to the ambient domain."},
     {"id":"p194_l03","pdf":[194,194],"lines":[3,6],"issue":"The implication from global irreducibility to connected regular locus remains missing for nonempty analytic sets. An empty set requires a separate convention."},
-    {"id":"p194_l18","pdf":[194,194],"lines":[18,21],"issue":"Intrinsic uniqueness of the germ decomposition is separate. The link to irreducible factors still needs factoriality and comparison of their zero germs."},
     {"id":"theorem_6_7_4","pdf":[194,194],"lines":[25,35],"issue":"Missing the finite projection theorem. A proper subset may have to allow the empty exceptional set for a zero-dimensional base."},
     {"id":"theorem_6_7_4_i","pdf":[194,194],"lines":[30,31],"issue":"The unramified locus has not been proved dense or connected."},
     {"id":"theorem_6_7_4_ii","pdf":[194,194],"lines":[32,35],"issue":"Need simultaneous local inverse sheets over each base neighborhood, not just a fiber count."},
