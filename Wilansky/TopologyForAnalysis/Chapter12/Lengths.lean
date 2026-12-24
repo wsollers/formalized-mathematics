@@ -142,6 +142,7 @@ theorem problem_12_1_7_b (length : AbsoluteValueFunction p) :
   let rightTopology := rightMetric.toUniformSpace.toTopologicalSpace
   have same : leftTopology = rightTopology := by
     letI := leftMetric
+    letI : TopologicalSpace G := leftTopology
     haveI : IsTopologicalGroup G := p259_l04 length
     have pull : rightTopology = TopologicalSpace.induced (Inv.inv : G → G) leftTopology := by
       apply TopologicalSpace.ext_nhds
