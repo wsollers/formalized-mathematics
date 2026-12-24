@@ -1030,6 +1030,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   product of `1 + ‖a k‖`. Primary factors use exponents `1,…,m`,
   with an empty sum at `m = 0`; prescribed principal parts start at
   inverse power one and have a nonzero coefficient at the specified order.
+- In Theorem B.37, `Factorization.listsZeros` says every term of the
+  given sequence is a nonzero root and the count at each nonzero
+  point stabilizes at its exact analytic order. The origin has a
+  separate finite order, possibly zero. Escape from bounded sets is
+  derived from isolated zeros. Both uniform limits use the ordered
+  initial segments on each compact set, including sets meeting zeros.
 
 ## Appendix C
 

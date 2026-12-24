@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 297 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 150 source records
+[issue register](coverage/issues.json) tracks the 149 source records
 that remain open.
 
 ## Source inventory
@@ -24,11 +24,11 @@ counts each source item once, excluding helpers and aliases.
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
-| AppendixB | Results from one complex variable, PDF/printed 204–215 | 132 | 13 | 19 |
+| AppendixB | Results from one complex variable, PDF/printed 204–215 | 133 | 13 | 18 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1787** | **103** | **150** |
+| **Total** | **371 of 371 exercise headings** | **1788** | **103** | **149** |
 
 ## Chapter00
 
@@ -1548,11 +1548,23 @@ If this were possible for two distinct values, intersecting the
 resulting neighborhoods would contradict Theorem B.27. The single
 possible exception is independent of the neighborhood.
 
+[Theorem B.37](AppendixB/Products.lean) on p. 215
+(`theorem_B_37`) has a supplied proof of Weierstrass factorization.
+On any fixed compact set the ratios z/aₖ eventually lie in the
+half-disc. Taking pₖ = k with indices starting at zero, the first k
+terms of the logarithm cancel and the error in the primary factor
+is at most 2·(1/2)ᵏ. This proves uniform convergence of both the
+ordered product and its absolute convergence test. At each point,
+split off the finite product through the last occurrence of that
+zero. The tail is nonzero there, so the multiplicities agree after
+including the power at the origin. Remove the common powers locally
+and apply Theorem B.16 to the resulting entire quotient.
+
 **Open:** Jordan separation and the interior index, boundary decomposition
 and approximation, the general boundary forms of Cauchy and Green, the
-simple-loop characterization, Picard, Runge, Mergelyan, the universal
-Koebe bound, prescribed divisors, Weierstrass
-factorization and Mittag-Leffler. The Koebe sharpness example is separate.
+simple-loop characterization, Runge, Mergelyan, the universal Koebe
+bound, prescribed divisors and Mittag-Leffler. The Koebe sharpness
+example is separate.
 Five other records flag the constant-function case in B.18, ambiguous
 pole order, empty principal part, and two vanishing-weight exceptions;
 the corrections and counterexamples have their own drafts.
