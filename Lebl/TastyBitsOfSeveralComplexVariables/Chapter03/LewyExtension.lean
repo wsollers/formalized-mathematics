@@ -201,4 +201,33 @@ theorem theorem_3_4_1_i (smooth : Hypersurface ∞ M) (point : p ∈ M) :
   · exact restrictSide reverse hs opposite center (fun _ h => (small h).2.2) positiveSide positive limit
 abbrev LewyNegativeSide := @theorem_3_4_1_i
 
+lemma DefinesOn.neg (hr : DefinesOn M U r) : DefinesOn M U (fun x => -r x) := by
+  refine ⟨hr.1.neg,fun x hx => ?_⟩
+  simpa [fderiv_fun_neg] using hr.2 x hx
+
+-- The reduction works on every patch with property (i). In particular
+-- the two assertions hold on the same neighborhood of the given point.
+lemma lewyReverseOn (op : IsOpen U) (center : p ∈ U) (point : p ∈ M)
+    (extend : ∀ s, DefinesOn M U s → ∀ f, SmoothCR M f →
+      (∃ v ∈ ComplexTangent s p, 0 < (ComplexHessian s p v v).re) →
+        ∃ F, ContinuousOn F {x ∈ U | s x ≤ 0} ∧ DifferentiableOn ℂ F {x ∈ U | s x < 0} ∧
+          EqOn F f (M ∩ U))
+    (equation : DefinesOn M U r) {f : Space n → ℂ} (cr : SmoothCR M f)
+    (negative : ∃ v ∈ ComplexTangent r p, (ComplexHessian r p v v).re < 0) :
+    ∃ F, ContinuousOn F {x ∈ U | 0 ≤ r x} ∧ DifferentiableOn ℂ F {x ∈ U | 0 < r x} ∧
+      EqOn F f (M ∩ U) := by
+  have positive := (p126_l25 (equation.atPoint op center point)).2.mp negative
+  simpa only [neg_nonpos,neg_neg_iff_pos] using extend _ equation.neg f cr positive
+
+/-- Lewy's theorem, part (ii), p. 126. A negative Levi direction
+gives holomorphic extension to the positive side, continuous up to M. -/
+theorem theorem_3_4_1_ii (smooth : Hypersurface ∞ M) (point : p ∈ M) :
+    ∃ U, IsOpen U ∧ p ∈ U ∧ ∀ r, DefinesOn M U r →
+      ∀ f, SmoothCR M f → (∃ v ∈ ComplexTangent r p, (ComplexHessian r p v v).re < 0) →
+        ∃ F, ContinuousOn F {x ∈ U | 0 ≤ r x} ∧ DifferentiableOn ℂ F {x ∈ U | 0 < r x} ∧
+          EqOn F f (M ∩ U) := by
+  obtain ⟨U,op,center,extend⟩ := theorem_3_4_1_i smooth point
+  exact ⟨U,op,center,fun _ equation _ cr => lewyReverseOn op center point extend equation cr⟩
+abbrev LewyPositiveSide := @theorem_3_4_1_ii
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter03
