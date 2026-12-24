@@ -1,4 +1,6 @@
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Hartogs
+import Mathlib.Algebra.MvPolynomial.Eval
+import Mathlib.Analysis.Normed.Module.Connected
 
 noncomputable section
 namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
@@ -150,6 +152,87 @@ theorem exercise_2_1_12_b_example :
   have y := h ![1,1] (by simp)
   simp at x y; exact zero_ne_one (x.trans y.symm)
 abbrev ProjectiveQuotient := exercise_2_1_12_b_example
+
+-- A polynomial on the punctured two-space would restrict to a
+-- polynomial on any affine line missing the origin.
+private lemma exponentialRestriction {h : Space 2 → ℂ} (curve : Fin 2 → Polynomial ℂ)
+    (miss : ∀ w : ℂ, (fun i => (curve i).eval w) ≠ (0 : Space 2))
+    (trace : ∀ w : ℂ, h (fun i => (curve i).eval w) = Complex.exp w) :
+    ¬ ∃ P : MvPolynomial (Fin 2) ℂ, ∀ z : Space 2, z ≠ 0 → h z = MvPolynomial.eval z P := by
+  rintro ⟨P,polynomial⟩
+  have restrict (Q : MvPolynomial (Fin 2) ℂ) :
+      ∃ q : Polynomial ℂ, ∀ w : ℂ, q.eval w = MvPolynomial.eval (fun i => (curve i).eval w) Q := by
+    induction Q using MvPolynomial.induction_on with
+    | C a => exact ⟨Polynomial.C a,by simp⟩
+    | add _ _ hp hq =>
+      obtain ⟨p,ep⟩ := hp
+      obtain ⟨q,eq⟩ := hq
+      exact ⟨p+q,by simp [ep,eq]⟩
+    | mul_X _ i hp =>
+      obtain ⟨p,ep⟩ := hp
+      exact ⟨p * curve i,by simp [ep]⟩
+  obtain ⟨p,ep⟩ := restrict P
+  have exponential : (fun w => p.eval w) = Complex.exp := by
+    funext w
+    rw [ep,← polynomial _ (miss w),trace]
+  have zero := Chapter00.p006_l54 p (by
+    intro z
+    change HasDerivAt (fun w => p.eval w) ((fun w => p.eval w) z) z
+    rw [exponential]
+    exact Chapter00.p006_l55.2.2 z)
+  exact Chapter00.p006_l55.2.1 (by rw [← exponential,zero]; simp)
+
+theorem exercise_2_1_12_b_counterexample :
+    let D := ({0}ᶜ : Set (Space 2))
+    IsOpen D ∧ (∀ z : Space 2, z ≠ 0 → ∃ t : ℂ, t • z ∈ D) ∧
+    ∃ g h : Space 2 → ℂ, DifferentiableOn ℂ g D ∧ DifferentiableOn ℂ h D ∧
+      (∀ z ∈ D, g z ≠ 0 ∨ h z ≠ 0) ∧
+      (∀ z ∈ D, ∀ t : ℂ, t • z ∈ D → g (t • z) * h z = g z * h (t • z)) ∧
+      (∀ z ∈ D, h z ≠ 0 → g z / h z = z 0 / z 1) ∧
+      (¬ ∃ c : ℂ, ∀ z ∈ D, h z ≠ 0 → g z / h z = c) ∧
+      (¬ ∃ P : MvPolynomial (Fin 2) ℂ, ∀ z ∈ D, g z = MvPolynomial.eval z P) ∧
+      (¬ ∃ Q : MvPolynomial (Fin 2) ℂ, ∀ z ∈ D, h z = MvPolynomial.eval z Q) := by
+  let unit (z : Space 2) := Complex.exp (z 0 * z 1)
+  let g (z : Space 2) := z 0 * unit z
+  let h (z : Space 2) := z 1 * unit z
+  have never (z) : unit z ≠ 0 := Complex.exp_ne_zero _
+  have quotient (z) : g z / h z = z 0 / z 1 := mul_div_mul_right _ _ (never z)
+  have entire : Differentiable ℂ unit := by unfold unit; fun_prop
+  refine ⟨isClosed_singleton.isOpen_compl,fun z nz => ⟨1,by rw [one_smul]; exact nz⟩,g,h,
+    (show Differentiable ℂ g by unfold g; fun_prop).differentiableOn,
+    (show Differentiable ℂ h by unfold h; fun_prop).differentiableOn,?_,?_,
+    fun z _ _ => quotient z,?_,?_,?_⟩
+  · intro z nz
+    by_cases first : z 0 = 0
+    · right
+      apply mul_ne_zero _ (never z)
+      intro second
+      apply nz
+      change z = 0
+      funext i
+      fin_cases i
+      · exact first
+      · exact second
+    · exact Or.inl (mul_ne_zero first (never z))
+  · intro z _ t _
+    simp only [g,h,Pi.smul_apply,smul_eq_mul]
+    ring
+  · rintro ⟨c,constant⟩
+    apply exercise_2_1_12_b_example.2
+    refine ⟨c,fun z nonzero => ?_⟩
+    have nz : z ≠ 0 := fun eq => nonzero (congrFun eq 1)
+    exact (quotient z).symm.trans (constant z nz (mul_ne_zero nonzero (never z)))
+  · apply exponentialRestriction ![1,Polynomial.X]
+    · intro w eq
+      simpa using congrFun eq 0
+    · intro w
+      simp [g,unit]
+  · apply exponentialRestriction ![Polynomial.X,1]
+    · intro w eq
+      simpa using congrFun eq 1
+    · intro w
+      simp [h,unit]
+abbrev NonpolynomialProjectiveFactors := exercise_2_1_12_b_counterexample
 
 -- Move a small central disc in the second variable into the outer arm.
 theorem exercise_2_1_13 {g : Space 3 → ℂ} :

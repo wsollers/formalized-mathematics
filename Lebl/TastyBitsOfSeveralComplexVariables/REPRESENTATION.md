@@ -147,6 +147,10 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   with the data follows first on the thin arm and then on each
   transverse fibre by uniqueness. Taking all admissible radii covers
   the entire unit polydisc.
+- Exercise 2.1.12(b) tests invariance by cross multiplication, including
+  on the pole set. Quotient values are compared where the denominator
+  is nonzero. Polynomiality of each chosen factor means agreement
+  on the given open set with evaluation of a multivariate polynomial.
 - In `ExtendAcrossRealPlane`, translate to the point of the real plane
   and use the polynomial map (z, w) ↦ (z, i(z² + 1/4 + w/2)).
   Its inverse takes the origin to (0, −1/2). For real z the second

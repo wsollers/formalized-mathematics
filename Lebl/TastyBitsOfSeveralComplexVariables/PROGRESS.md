@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 342 | 18 | 17 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 343 | 18 | 17 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 154 | 5 | 22 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 182 | 3 | 39 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1786** | **103** | **150** |
+| **Total** | **371 of 371 exercise headings** | **1787** | **103** | **150** |
 
 ## Chapter00
 
@@ -79,9 +79,9 @@ and versions for Hausdorff spaces and bounded domains, respectively.
 
 ## Chapter02
 
-The 377 records cover all 122 exercise headings, including 32 lettered
-parts under 13 headings. The 157 exercise records also distinguish separate
-claims, corrections and counterexamples. Of those records 144 have proof
+The 378 records cover all 122 exercise headings, including 32 lettered
+parts under 13 headings. The 158 exercise records also distinguish separate
+claims, corrections and counterexamples. Of those records 145 have proof
 drafts, four reuse other results and 9 are open.
 
 The drafts distinguish continuation on a common patch from extension on
@@ -134,6 +134,15 @@ plane. Both arms of the figure avoid the plane. The filled bidisc
 contains the chosen point and agrees with the data on every fibre
 with nonreal first coordinate. Limits from these fibres give a single
 extension, holomorphic near every point of the plane.
+
+[Exercise 2.1.12(b)](Chapter02/ThinSets.lean) on p. 51
+(`exercise_2_1_12_b_counterexample`) has a supplied counterexample
+to the assertion about the given factors. Multiply both coordinates
+by exp(z₁z₂) on punctured two-space. The quotient is still z₁/z₂,
+and there are no common zeros. On the lines (1,w) and (w,1) the
+respective factors are exp(w), which cannot be polynomial by the
+differential equation on p. 6. The general existence of polynomial
+representatives remains open.
 
 [Example 2.1.6](Chapter02/ThinSets.lean) on p. 52 exchanges Im z₁
 and Re z₂. This real-linear involution preserves the squared Euclidean
