@@ -1226,3 +1226,19 @@ can be infinite. Choose the order to leave a finite multiplier in
 that step whenever possible. When both factors have infinite outer
 measure the upper bound is immediate. A zero multiplier is handled
 separately using the existence of a countable cover.
+
+## Section 7.2. Consequences of the thirteen axioms
+
+Index the monotone sequences in Exercise 7.2.3 from zero. For
+continuity from above, the first set is the reference set of finite
+measure. For Exercise 7.2.4 the grid of open cells packs into the
+unit cube. It misses internal grid faces, so use the closed cells for
+the covering argument. The upper and lower bounds agree once the
+boundary is known to have measure zero. Cover each coordinate face
+by a single layer of closed grid cells of side 1/(2q), enlarge them
+to open cubes of side 1/q and bound the total cost by 2ⁿ/q.
+
+A common denominator handles rational widths, and translation allows
+arbitrary origins. For real widths use lower and upper rational grids
+whose widths differ by 1/q. None of these arguments presupposes the
+existence of a measure with the thirteen properties.

@@ -262,3 +262,10 @@ import Tao.Analysis2.Chapter07.OuterOnLine
 import Tao.Analysis2.Chapter07.ShortIntervals
 import Tao.Analysis2.Chapter07.PlanarLength
 import Tao.Analysis2.Chapter07.ProductCovers
+import Tao.Analysis2.Chapter07.MonotoneMeasureLimits
+import Tao.Analysis2.Chapter07.RectangularGrid
+import Tao.Analysis2.Chapter07.GridBounds
+import Tao.Analysis2.Chapter07.FaceCover
+import Tao.Analysis2.Chapter07.ReciprocalCubes
+import Tao.Analysis2.Chapter07.RationalBoxes
+import Tao.Analysis2.Chapter07.RealBoxes
