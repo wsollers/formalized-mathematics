@@ -465,3 +465,16 @@ neighborhood of the origin contains a graph point with positive
 first coordinate. Its first projection is an interval. The
 same oscillation formula then forces every height, including
 1, even if the prescribed neighborhood excludes that height.
+
+Problem 5 uses Volume I Definition 7.2.9 with its [0,1] path
+criterion (p443_l41). Both pairwise path connectedness and
+§9.4 connectedness include the empty set. Part (a) applies
+the interval argument to the image of a path. In (b), take
+a putative path from the origin to the graph point at x = 1.
+After the last time its first coordinate is nonpositive,
+the path image on every short interval must attain every
+height by Problem 4. This contradicts continuity of the second
+coordinate. Embedding and projecting in the first two coordinates
+transfers the obstruction to every dimension n > 1. In (c),
+line segments in small balls (Volume I Example 7.2.10) keep
+the set reachable from a fixed point and its complement open.

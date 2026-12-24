@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers §§9.1–9.4.1 Problem 4 (printed pp. 1–20,
-PDF 18:1–37:33). The next item is §9.4.1 Problem 5 on PDF 37.
+The source pass covers §§9.1–9.4 (printed pp. 1–20,
+PDF 18:1–37:42). The next item is §9.5 on PDF 38.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -19,8 +19,8 @@ Unreviewed material is outside the current counts.
 | §9.3.2 Metric compact sets | 33–35 | 8 | 0 | 0 | 8 |
 | §9.3.3 Problems and exercises | 35 | 11 | 0 | 1 | 12 |
 | §9.4 Connected topological spaces | 36–37 | 9 | 0 | 0 | 9 |
-| §9.4.1 Problems 1–4 | 37 | 16 | 0 | 2 | 18 |
-| Cumulative | 18–37 | 263 | 3 | 10 | 276 |
+| §9.4.1 Problems and exercises | 37 | 20 | 0 | 2 | 22 |
+| Cumulative | 18–37 | 267 | 3 | 10 | 280 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -135,6 +135,10 @@ Problem 4 retains the one-neighborhood definition and records
 its incompatibility with (b). The two-sided oscillating graph
 with the vertical segment is connected and lacks a connected
 neighborhood basis at the origin.
+
+Problem 5 relates Volume I path connectedness to §9.4
+connectedness and uses the full graph of Problem 4 in all
+dimensions greater than one.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
