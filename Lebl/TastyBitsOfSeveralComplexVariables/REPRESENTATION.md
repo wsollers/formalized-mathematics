@@ -493,6 +493,13 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   unavailable. A strictly inward translation and Theorem 2.1.7 suffice
   near the point. Star-shapedness of the overlap in small balls fixes
   the branch of continuation by the identity theorem.
+- In Corollary 3.4.2, `p058_l55 true U` includes boundedness, the
+  domain condition, smooth boundary and the positive real tangent
+  Hessian test. The proof transports this test to Euclidean coordinates
+  by Exercise 2.2.8 to apply the normal-graph argument on p. 62.
+  The resulting segment convexity holds in the original product norm
+  on `Space n`. This lets Exercise 3.4.1 and the gluing step apply
+  directly to the domains used for Lewy’s theorem.
 - The Hartogs–Bochner assertion on p. 128 is a statement without
   proof. `HartogsBochnerExtension` takes the C¹ traces of Remark 3.2.4
   and `smoothTraceExtension` specializes to smooth traces. The domain

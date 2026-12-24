@@ -248,18 +248,45 @@ theorem exercise_3_4_1_core {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X
   abel
 abbrev HomotheticInnerCore := @exercise_3_4_1_core
 
+-- The boundary condition is invariant under invertible real linear
+-- coordinate changes (Exercise 2.2.8). Transport to Euclidean space
+-- for the normal-graph proof of convexity on p. 62, and transport the
+-- line segments back to the original finite-dimensional normed space.
+private lemma convexInCoordinates {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] {U : Set E} (strong : p058_l55 true U) : Convex ℝ U := by
+  let X := EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
+  let L : X ≃L[ℝ] E := ContinuousLinearEquiv.ofFinrankEq (by simp [X])
+  let V := L ⁻¹' U
+  have op : IsOpen V := strong.1.1.preimage L.continuous
+  have connected : IsConnected V := by
+    rw [show V = L.symm '' U from (L.symm.toHomeomorph.image_eq_preimage_symm U).symm]
+    exact strong.1.2.image L.symm L.symm.continuous.continuousOn
+  have boundary (x) (hx : x ∈ frontier V) : definition_2_2_7 true V x := by
+    have mem : L x ∈ frontier U := by
+      change x ∈ L.toHomeomorph ⁻¹' frontier U
+      rw [L.toHomeomorph.preimage_frontier]
+      exact hx
+    exact pull_curvature L.toHomeomorph L L.contDiff (fun _ => L.hasFDerivAt)
+      (strong.2.2.2 _ mem)
+  have weak : p058_l55 false V := by
+    refine ⟨⟨op,connected⟩,⟨op,?_⟩,fun h => by contradiction,fun x hx => ?_⟩
+    · intro x hx
+      obtain ⟨_,r,orient,_⟩ := boundary x hx
+      exact ⟨r,orient⟩
+    obtain ⟨smooth,r,orient,pos⟩ := boundary x hx
+    exact ⟨smooth,r,orient,fun v hv ne => le_of_lt (pos v hv ne)⟩
+  have convex : Convex ℝ V := p062_l16 weak
+  rw [← image_preimage_eq U L.surjective]
+  exact convex.linear_image L.toLinearEquiv.toLinearMap
+
 -- Page 128. A compact strongly convex core means the closure of a
 -- strongly convex domain. Its interior contains the original obstruction.
-theorem exercise_3_4_1 {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+theorem exercise_3_4_1 {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {U K : Set E} (strong : p058_l55 true U)
     (k : p090_l48 K U) :
     ∃ V : Set E, p058_l55 true V ∧ closure K ⊆ V ∧ IsCompact (closure V) ∧
       Convex ℝ (closure V) ∧ closure V ⊆ U := by
-  have weak : p058_l55 false U := by
-    refine ⟨strong.1,strong.2.1,fun h => by contradiction,fun x hx => ?_⟩
-    obtain ⟨smooth,r,orient,pos⟩ := strong.2.2.2 x hx
-    exact ⟨smooth,r,orient,fun v hv ne => le_of_lt (pos v hv ne)⟩
-  have convex := p062_l16 weak
+  have convex := convexInCoordinates strong
   obtain ⟨p,hp⟩ := strong.1.2.nonempty
   obtain ⟨t,ht,compact,inside,enlarge⟩ := exercise_3_4_1_core strong.1.1
     (strong.2.2.1 rfl) convex hp k.1 k.2
@@ -346,7 +373,7 @@ end Collar
 -- Supplied gluing step on p. 128, after local inward extensions have
 -- been obtained. Halving every radius makes overlap of two smaller
 -- balls imply that an original centre belongs to both larger balls.
-theorem p128_l12 {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℂ X]
+theorem p128_l12 {X : Type} [NormedAddCommGroup X] [NormedSpace ℂ X]
     [FiniteDimensional ℂ X] {U : Set X} (strong : p058_l55 true U) {f : X → ℂ}
     (inward : ∀ p ∈ frontier U, ∃ (W : Set X) (G : X → ℂ),
       IsOpen W ∧ p ∈ W ∧ DifferentiableOn ℂ G (U ∩ W) ∧
@@ -354,12 +381,7 @@ theorem p128_l12 {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℂ X]
     ∃ (K : Set X) (F : X → ℂ), IsCompact K ∧ K ⊆ U ∧
       DifferentiableOn ℂ F (U \ K) ∧ ContinuousOn F (closure U \ K) ∧ EqOn F f (frontier U) := by
   classical
-  letI : InnerProductSpace ℝ X := InnerProductSpace.complexToReal
-  have weak : p058_l55 false U := by
-    refine ⟨strong.1,strong.2.1,fun h => by contradiction,fun x hx => ?_⟩
-    obtain ⟨smooth,r,orient,pos⟩ := strong.2.2.2 x hx
-    exact ⟨smooth,r,orient,fun v hv ne => le_of_lt (pos v hv ne)⟩
-  have convex := p062_l16 weak
+  have convex := convexInCoordinates strong
   let M := frontier U
   have cover (p : M) : ∃ (r : ℝ) (G : X → ℂ), 0 < r ∧
       DifferentiableOn ℂ G (U ∩ ball p.val r) ∧

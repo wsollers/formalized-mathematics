@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 308 modules and the book aggregate is
+The build target for all 309 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 136 source records
+[issue register](coverage/issues.json) tracks the 135 source records
 that remain open.
 
 ## Source inventory
@@ -19,7 +19,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 66 | 5 | 0 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 254 | 8 | 3 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
-| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 163 | 5 | 15 |
+| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 164 | 5 | 14 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 182 | 3 | 39 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1805** | **103** | **136** |
+| **Total** | **371 of 371 exercise headings** | **1806** | **103** | **135** |
 
 ## Chapter00
 
@@ -914,8 +914,17 @@ Boundary uniqueness gives agreement near that centre, and the
 identity principle propagates it across the convex interior overlap.
 The glued function is continuous up to the whole boundary. Removing
 the open collar from the closed domain leaves a compact subset of
-the interior. Existence of the input extensions for all smooth CR
-data still requires Theorem 3.4.1(i).
+the interior.
+
+[Corollary 3.4.2](Chapter03/ConvexExtension.lean) on p. 128
+(`corollary_3_4_2`) now follows Lebl’s printed proof. Strong convexity
+implies strong pseudoconvexity. In dimension at least two there is a
+nonzero complex tangent and hence a positive Levi direction. Orient
+the equation on Lewy’s patch with the negative side inside the domain.
+Theorem 3.4.1(i) supplies the extensions for the gluing step. Enlarge
+the obstruction using Exercise 3.4.1 and fill the convex hole by
+Exercise 2.1.8. Agreement near the boundary preserves continuity
+and the prescribed trace.
 
 The [normal slices on p. 126](Chapter03/Contact.lean) (`p126_l26`)
 use Lemma 2.3.9 and the signed Hermitian congruence to select a
@@ -1024,8 +1033,8 @@ desired extension. The smooth case follows by restricting regularity.
 
 **Open:** The real-analytic graph normalization and explicit tangent
 frame are incomplete.
-The printed local-to-global argument for the strongly convex corollary, arbitrary compact saddle
-approximation and related existence questions remain open. No unresolved
+Arbitrary compact saddle approximation and related existence questions
+remain open. No unresolved
 Chapter02 extension or normal-form claim is used as a theorem.
 
 The ledger distinguishes local from arbitrary fixed neighborhoods in
@@ -1845,6 +1854,6 @@ parts (66 + 122 + 42 + 57 + 18 + 66). Neither count measures proved results.
 Appendix E supplies exposed points for nonempty compact convex sets, not
 the suggested successive extension argument. Its partition theorem
 does not show that the patched defining function in `p055_l08` has a
-nonvanishing oriented normal. Compact-hole filling alone does not give
-the one-sided CR extension and collar gluing needed in `corollary_3_4_2`.
+nonvanishing oriented normal. In `corollary_3_4_2`, the one-sided CR
+extension and collar gluing precede the compact-hole filling.
 Likewise, ambient partitions do not settle the manifold steps of C.6.

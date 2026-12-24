@@ -202,14 +202,17 @@ theorem p060_l14 (A : E ≃ᵃ[ℝ] E) (U : Set E) :
   exact h.affine_preimage A.toAffineMap
 abbrev GeometricAffineInvariance := @p060_l14
 
-private lemma pull_curvature (A : E ≃ₜ E) (L : E ≃L[ℝ] E)
-    (smooth : ContDiff ℝ ∞ A) (da : ∀ x, HasFDerivAt A (L : E →L[ℝ] E) x)
-    {p : E} {U : Set E} {strict : Bool} (h : definition_2_2_7 strict U (A p)) :
+-- A change of coordinates may also change the norm. This lets us
+-- pass from the finite product norm on ℂⁿ to Euclidean coordinates.
+lemma pull_curvature {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (A : E ≃ₜ F) (L : E ≃L[ℝ] F)
+    (smooth : ContDiff ℝ ∞ A) (da : ∀ x, HasFDerivAt A (L : E →L[ℝ] F) x)
+    {p : E} {U : Set F} {strict : Bool} (h : definition_2_2_7 strict U (A p)) :
     definition_2_2_7 strict (A ⁻¹' U) p := by
-  have e {r : E → ℝ} {x : E} (c : ContDiffAt ℝ ∞ r (A x)) :
-      fderiv ℝ (r ∘ A) x = (fderiv ℝ r (A x)).comp (L : E →L[ℝ] E) :=
+  have e {r : F → ℝ} {x : E} (c : ContDiffAt ℝ ∞ r (A x)) :
+      fderiv ℝ (r ∘ A) x = (fderiv ℝ r (A x)).comp (L : E →L[ℝ] F) :=
     ((c.differentiableAt (by simp)).hasFDerivAt.comp x (da x)).fderiv
-  have orient {r : E → ℝ} {q : E} (hr : oriented ∞ U (A q) r) :
+  have orient {r : F → ℝ} {q : E} (hr : oriented ∞ U (A q) r) :
       oriented ∞ (A ⁻¹' U) q (r ∘ A) := by
     obtain ⟨⟨hp,V,hV,o,d,t⟩,sg⟩ := hr
     rw [oriented,← A.preimage_frontier,← A.preimage_closure]
@@ -228,7 +231,7 @@ private lemma pull_curvature (A : E ≃ₜ E) (L : E ≃L[ℝ] E)
     exact ⟨_,orient hg⟩
   obtain ⟨_,V,hV,o,d,_⟩ := hr.1
   have eq : fderiv ℝ (r ∘ A) =ᶠ[𝓝 p]
-      fun x => (fderiv ℝ r (A x)).comp (L : E →L[ℝ] E) := by
+      fun x => (fderiv ℝ r (A x)).comp (L : E →L[ℝ] F) := by
     filter_upwards [A.continuous.continuousAt.preimage_mem_nhds hV] with x hx
     exact e (d.contDiffAt (o.mem_nhds hx))
   have dc : ContDiffAt ℝ 1 (fderiv ℝ r) (A p) := (d.contDiffAt hV).fderiv_right (WithTop.coe_le_coe.mpr le_top)
@@ -238,7 +241,7 @@ private lemma pull_curvature (A : E ≃ₜ E) (L : E ≃L[ℝ] E)
   rw [eq.self_of_nhds] at hv
   have hess : p058_l58 (r ∘ A) p v v = p058_l58 r (A p) (L v) (L v) := by
     unfold p058_l58
-    erw [eq.fderiv_eq,(de.clm_comp (hasFDerivAt_const (L : E →L[ℝ] E) p)).fderiv]
+    erw [eq.fderiv_eq,(de.clm_comp (hasFDerivAt_const (L : E →L[ℝ] F) p)).fderiv]
     simp
   rw [hess]
   exact cr (L v) hv (by simpa using ne)
