@@ -5,6 +5,7 @@ import Mathlib.Analysis.SpecificLimits.Basic
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Chapter09
 open Set Filter Topology Chapter02 Chapter03 ZeroAtInfty
+open scoped BoundedContinuousFunction
 
 variable {X : Type*} [PseudoMetricSpace X]
 
@@ -13,7 +14,7 @@ theorem example_9_1_2_discrete (unitGap : ∀ x y : X, x ≠ y → 1 ≤ dist x 
   refine ⟨fun {F} small => ?_⟩
   obtain ⟨proper, criterion⟩ := Metric.cauchy_iff.mp small
   obtain ⟨member, belongs, close⟩ := criterion 1 one_pos
-  obtain ⟨x, inside⟩ := nonempty_of_mem belongs
+  obtain ⟨x, inside⟩ := proper.nonempty_of_mem belongs
   refine ⟨x, le_trans (le_pure_iff.mpr (mem_of_superset belongs ?_)) (pure_le_nhds x)⟩
   exact fun y selected => by
     by_contra different
@@ -21,14 +22,20 @@ theorem example_9_1_2_discrete (unitGap : ∀ x y : X, x ≠ y → 1 ≤ dist x 
 abbrev DiscreteDistanceComplete := @example_9_1_2_discrete
 
 theorem example_9_1_2_reciprocals :
-    letI := asSpace reciprocalMetric.1
+    letI metric := asSpace reciprocalMetric.1
+    letI := metric.toUniformSpace
+    letI := metric.toUniformSpace.toTopologicalSpace
     DiscreteTopology ℕ ∧ CauchySeq (id : ℕ → ℕ) ∧
       ¬ ∃ n : ℕ, Tendsto (id : ℕ → ℕ) atTop (𝓝 n) := by
   have approach : Tendsto reciprocal atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
   have small := approach.cauchySeq
-  letI := asSpace reciprocalMetric.1
-  have chart : Isometry reciprocal := isometry_iff_dist_eq.mpr fun _ _ => rfl
-  have discrete : DiscreteTopology ℕ := ⟨p035_l32.symm.trans reciprocalDiscrete⟩
+  letI metric := asSpace reciprocalMetric.1
+  letI := metric.toPseudoEMetricSpace
+  letI := metric.toUniformSpace
+  letI := metric.toUniformSpace.toTopologicalSpace
+  have chart : Isometry reciprocal :=
+    (@isometry_iff_dist_eq ℕ ℝ metric inferInstance reciprocal).mpr fun _ _ => rfl
+  have discrete : DiscreteTopology ℕ := ⟨(@p035_l32 ℕ metric).symm.trans reciprocalDiscrete⟩
   refine ⟨discrete, (chart.isUniformInducing.cauchy_map_iff (F := map id atTop)).mp
     (by rw [map_id]; exact small), ?_⟩
   rintro ⟨n, limit⟩
@@ -37,16 +44,20 @@ theorem example_9_1_2_reciprocals :
 abbrev DiscreteReciprocalTailHasNoLimit := example_9_1_2_reciprocals
 
 theorem example_9_1_2_tails :
-    letI := asSpace reciprocalMetric.1
+    letI metric := asSpace reciprocalMetric.1
+    letI := metric.toUniformSpace.toTopologicalSpace
     ∃ base : IsFilterBase (range (Ici : ℕ → Set ℕ)), CauchyBase base ∧
       ¬ ∃ n, BaseLimit base n := by
-  letI := asSpace reciprocalMetric.1
+  letI metric := asSpace reciprocalMetric.1
+  letI := metric.toUniformSpace
+  letI := metric.toUniformSpace.toTopologicalSpace
   have base : IsFilterBase (range (Ici : ℕ → Set ℕ)) := by
     refine ⟨range_nonempty _, ?_, ?_⟩
     · rintro _ ⟨n, rfl⟩
-      exact ⟨n, le_rfl⟩
+      exact ⟨n, mem_Ici.mpr le_rfl⟩
     · rintro _ ⟨m, rfl⟩ _ ⟨n, rfl⟩
-      exact ⟨_, mem_range_self (max m n), fun _ later => max_le_iff.mp later⟩
+      refine ⟨_, mem_range_self (max m n), fun k later => ?_⟩
+      simpa only [mem_inter_iff, mem_Ici, max_le_iff] using later
   have generated : BaseFilter base = atTop := by
     ext U
     constructor
@@ -56,10 +67,9 @@ theorem example_9_1_2_tails :
       obtain ⟨n, tail⟩ := eventually_atTop.mp (show ∀ᶠ k in atTop, k ∈ U from eventually)
       exact ⟨_, mem_range_self n, fun _ later => tail _ later⟩
   obtain ⟨_, small, divergent⟩ := example_9_1_2_reciprocals
-  refine ⟨base, (problem_9_1_1_generated base).mpr ?_, ?_⟩
+  refine ⟨base, (@problem_9_1_1_generated ℕ metric _ base).mpr ?_, ?_⟩
   · rw [generated]
-    change Cauchy (map (id : ℕ → ℕ) atTop) at small
-    rwa [map_id] at small
+    simpa only [CauchySeq, map_id] using small
   · rintro ⟨n, limit⟩
     change BaseFilter base ≤ 𝓝 n at limit
     rw [generated] at limit
@@ -119,12 +129,17 @@ theorem problem_9_1_5_metric {M : Type*} [MetricSpace M] {S : Set M} (complete :
 abbrev CompleteMetricSubspacesClosed := @problem_9_1_5_metric
 
 theorem problem_9_1_5_semimetric :
-    letI := asSpace (example_2_2_2 Bool)
+    letI zeroMetric := asSpace (example_2_2_2 Bool)
+    letI := zeroMetric.toUniformSpace
+    letI := zeroMetric.toUniformSpace.toTopologicalSpace
     IsComplete ({true} : Set Bool) ∧ ¬ IsClosed ({true} : Set Bool) := by
-  letI := asSpace (example_2_2_2 Bool)
+  letI zeroMetric := asSpace (example_2_2_2 Bool)
+  letI := zeroMetric.toUniformSpace
+  letI := zeroMetric.toUniformSpace.toTopologicalSpace
   refine ⟨isCompact_singleton.isComplete, fun closed => ?_⟩
   have adherent : false ∈ closure ({true} : Set Bool) :=
-    Metric.mem_closure_iff.mpr fun _ positive => ⟨true, rfl, positive⟩
+    (@Metric.mem_closure_iff Bool zeroMetric {true} false).mpr fun _ positive =>
+      ⟨true, rfl, positive⟩
   rw [closed.closure_eq] at adherent
   cases (show false = true from adherent)
 abbrev CompleteSingletonNeedNotBeClosed := problem_9_1_5_semimetric
