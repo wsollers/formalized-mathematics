@@ -14,8 +14,9 @@ theorem problem_7_3_213_corrected {C : Set (TopologicalSpace X)} (inhabited : C.
   rw [nhds_sInf] at near
   have ordered : DirectedOn (fun t u : TopologicalSpace X => @nhds X t x ≥ @nhds X u x) C := by
     intro t left u right
-    obtain ⟨v, member, first, second⟩ := chain.symm.directedOn _ left _ right
-    exact ⟨v, member, nhds_mono first, nhds_mono second⟩
+    rcases chain.total left right with finer | finer
+    · exact ⟨t, left, le_rfl, nhds_mono finer⟩
+    · exact ⟨u, right, nhds_mono finer, le_rfl⟩
   obtain ⟨t, member, localNear⟩ := (mem_biInf_of_directed
     (f := fun t => @nhds X t x) ordered inhabited).1 near
   exact admissible t member x U localNear
@@ -25,7 +26,7 @@ theorem problem_7_3_213_empty : ¬ @AlmostOpen Unit ℝ (sInf ∅) inferInstance
   intro almost
   have near := almost () univ univ_mem
   have singleton : ({0} : Set ℝ) ∈ 𝓝 0 := by simpa using near
-  obtain ⟨x, smaller, positive⟩ := nonempty_of_mem
+  obtain ⟨x, smaller, positive⟩ := Filter.nonempty_of_mem
     (inter_mem (mem_nhdsWithin_of_mem_nhds singleton) (self_mem_nhdsWithin (s := Ioi (0:ℝ))))
   exact (show (0 : ℝ) < x from positive).ne' smaller
 abbrev EmptyChainAlmostOpenFailure := problem_7_3_213_empty
@@ -38,8 +39,11 @@ private theorem maximalAlmostOpenAbove (initial : TopologicalSpace X)
   have bound : ∀ C ⊆ allowed, IsChain (· ≤ ·) C → ∀ t ∈ C, ∃ u ∈ allowed, ∀ z ∈ C, z ≤ u := by
     intro C inside ordered t member
     let D : Set (TopologicalSpace X) := C
-    exact ⟨sInf D, problem_7_3_213_corrected (C := D) ⟨t, member⟩ ordered.symm (fun _ => inside),
-      fun _ selected => sInf_le selected⟩
+    have admissible : ∀ z ∈ D, @AlmostOpen X Y z target f := fun _ selected => inside selected
+    refine ⟨sInf D, problem_7_3_213_corrected (C := D) ⟨t, member⟩ ordered.symm admissible, ?_⟩
+    intro z selected
+    change sInf D ≤ (z : TopologicalSpace X)
+    exact sInf_le (show (z : TopologicalSpace X) ∈ D from selected)
   obtain ⟨t, finer, maximal⟩ := zorn_le_nonempty₀ allowed bound initial valid
   exact ⟨t, finer, maximal.1, fun _ below holds => maximal.2 holds below⟩
 
@@ -85,8 +89,10 @@ theorem problem_7_3_215_a : WestonMaximal original ↔
     intro S opened
     apply criterion
     intro x member
-    apply mem_interior_iff_mem_nhds.2
-    simpa using refines.2 x S (opened.mem_nhds member)
+    have near := refines.2 x S (@IsOpen.mem_nhds X fine _ _ opened member)
+    rw [image_id] at near
+    letI := original
+    exact mem_interior_iff_mem_nhds.2 near
 abbrev WestonMaximalIffPreopensOpen := @problem_7_3_215_a
 
 theorem problem_7_3_215_b_corrected [Nonempty X] (maximal : WestonMaximal original) (S : Set X) :
@@ -115,8 +121,10 @@ theorem problem_7_3_216 (initial : TopologicalSpace X) :
     (maximal u (continuous_id_iff_le.1 refines.1) ?_)⟩
   intro x U near
   have first := refines.2 x U near
+  rw [image_id] at first
   have second := almost x _ first
-  simp only [image_id, id_eq] at second ⊢
+  rw [image_id] at second ⊢
+  letI := initial
   apply mem_of_superset second
   exact closure_minimal (closure.mono finer) isClosed_closure
 abbrev EveryTopologyHasWestonMaximalRefinement := @problem_7_3_216
@@ -126,7 +134,8 @@ theorem problem_7_3_217 [T1Space X] {fine : TopologicalSpace X}
     ∀ x : X, ¬ IsOpen[fine] ({x} : Set X) := by
   intro x isolated
   apply crowded x
-  have near := refines.2 x {x} (isolated.mem_nhds rfl)
+  have near := refines.2 x {x} (@IsOpen.mem_nhds X fine _ _ isolated rfl)
+  letI := original
   apply isOpen_iff_mem_nhds.2
   rintro y (rfl : y = x)
   simpa using near
@@ -152,7 +161,9 @@ theorem problem_7_3_218 [T2Space X] (maximal : WestonMaximal original)
       exact ⟨k, lt_of_not_ge fun late => disjoint_left.1 disjoint inU (tail k late), rfl⟩
     apply crowded y
     apply isOpen_iff_mem_nhds.2
-    rintro z (rfl : z = y)
+    intro z atPoint
+    have same : z = y := atPoint
+    subst z
     exact mem_of_superset (inter_mem near ((finite.sdiff.isClosed).isOpen_compl.mem_nhds
       (show y ∈ (early \ {y})ᶜ by simp))) (fun _ pair =>
         Classical.byContradiction fun outside => pair.2 ⟨pair.1, outside⟩)
