@@ -33,8 +33,10 @@ def example_9_1_1_chart : SymmetricInterval ≃ₜ ℝ where
     field_simp
   continuous_toFun := continuous_subtype_val.div
     (continuous_const.sub continuous_subtype_val.abs) fun point => (denominatorPositive point).ne'
-  continuous_invFun := (continuous_id.div (continuous_const.add continuous_id.abs)
-    (fun x => (show 0 < 1 + |x| by positivity).ne')).subtype_mk _
+  continuous_invFun := by
+    have identity : Continuous (id : ℝ → ℝ) := continuous_id
+    exact (identity.div ((continuous_const (y := (1 : ℝ))).add identity.abs)
+      (fun x => (show 0 < 1 + |x| by positivity).ne')).subtype_mk _
 abbrev IntervalEscapeChart := example_9_1_1_chart
 
 def cut (n : ℕ) : ℝ := (n + 1 : ℝ) / (n + 2)
@@ -47,9 +49,9 @@ theorem example_9_1_1_image (n : ℕ) :
     IntervalEscapeChart '' strip n = Ioi (n + 1 : ℝ) := by
   ext y
   obtain ⟨point, rfl⟩ := IntervalEscapeChart.surjective y
-  rw [IntervalEscapeChart.injective.mem_set_image]
-  change cut n < point.val ↔ (n + 1 : ℝ) < point.val / (1 - |point.val|)
-  rw [lt_div_iff₀ (denominatorPositive point)]
+  have chartValue : IntervalEscapeChart point = point.val / (1 - |point.val|) := rfl
+  rw [IntervalEscapeChart.injective.mem_set_image, strip, mem_setOf_eq, mem_Ioi,
+    chartValue, lt_div_iff₀ (denominatorPositive point)]
   by_cases positive : 0 ≤ point.val
   · rw [abs_of_nonneg positive, cut, div_lt_iff₀ (by positivity)]
     constructor <;> intro inequality <;> nlinarith
@@ -84,7 +86,8 @@ theorem example_9_1_1_image_counterexample :
     IntervalEscapeChart '' strip 0 ∉ range (fun n : ℕ => Ioi (n + 2 : ℝ)) := by
   rw [example_9_1_1_image]
   rintro ⟨n, equal⟩
-  have belongs : (3 / 2 : ℝ) ∈ Ioi (n + 2 : ℝ) := equal.symm ▸ (by norm_num : (3 / 2 : ℝ) ∈ Ioi (↑(0 : ℕ) + 1 : ℝ))
+  change Ioi (n + 2 : ℝ) = Ioi (↑(0 : ℕ) + 1 : ℝ) at equal
+  have belongs : (3 / 2 : ℝ) ∈ Ioi (n + 2 : ℝ) := by rw [equal]; norm_num
   exact absurd (show (n + 2 : ℝ) < 3 / 2 from belongs) (by linarith [Nat.cast_nonneg (α := ℝ) n])
 abbrev MissingInitialUpperRay := example_9_1_1_image_counterexample
 
@@ -121,7 +124,7 @@ theorem example_9_1_1_unbounded (n : ℕ) :
   let radius := Metric.diam (Ioi (n + 1 : ℝ))
   have nonnegative : 0 ≤ radius := Metric.diam_nonneg
   have bound := Metric.dist_le_diam_of_mem' finite
-    (show (n + 2 : ℝ) ∈ Ioi (n + 1 : ℝ) from by simp; linarith)
+    (show (n + 2 : ℝ) ∈ Ioi (n + 1 : ℝ) from by simp)
     (show (n + 3 : ℝ) + radius ∈ Ioi (n + 1 : ℝ) from by rw [mem_Ioi]; linarith)
   rw [Real.dist_eq] at bound
   change |(n + 2 : ℝ) - (n + 3 + radius)| ≤ radius at bound
@@ -139,20 +142,21 @@ abbrev HomeomorphismCanDestroyCauchyProperty := example_9_1_1_failure
 theorem example_9_1_1_no_cluster (point : SymmetricInterval) :
     ¬ ClusterPt point (BaseFilter example_9_1_1_base) := by
   intro cluster
-  have limit := lemma_9_1_1 _ example_9_1_1_cauchy cluster
+  have limit := lemma_9_1_1 example_9_1_1_base example_9_1_1_cauchy cluster
   apply example_9_1_1_failure
-  apply theorem_9_1_1 _ (x := IntervalEscapeChart point)
+  apply theorem_9_1_1 (problem_3_2_5_a IntervalEscapeChart example_9_1_1_base)
+    (x := IntervalEscapeChart point)
   unfold BaseLimit p052_l53
-  rw [imageBaseFilter]
+  rw [imageBaseFilter IntervalEscapeChart example_9_1_1_base]
   exact (IntervalEscapeChart.continuous.tendsto point).mono_left limit
 abbrev EndpointStripsHaveNoCluster := example_9_1_1_no_cluster
 
 theorem p188_l50 : ¬ CompleteSpace SymmetricInterval := by
   intro complete
   obtain ⟨x, limit⟩ := complete.complete
-    ((problem_9_1_1_generated _).mp example_9_1_1_cauchy)
+    ((problem_9_1_1_generated example_9_1_1_base).mp example_9_1_1_cauchy)
   letI := baseProper example_9_1_1_base
-  exact example_9_1_1_no_cluster x (NeBot.of_le (le_inf limit le_rfl))
+  exact example_9_1_1_no_cluster x (neBot_of_le (le_inf limit le_rfl))
 abbrev OpenIntervalIncomplete := p188_l50
 
 theorem p190_l14 :
