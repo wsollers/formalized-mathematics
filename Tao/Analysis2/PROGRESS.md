@@ -42,7 +42,8 @@
 | 5 | §5.2 through Remark 5.2.4 on PDF 110–111 | 11 | 0 | 0 |
 | 5 | §5.2 Lemmas 5.2.5 and 5.2.7, Example 5.2.6 and Exercises 5.2.1–2 on PDF 111–112 | 20 | 0 | 0 |
 | 5 | §5.2 norm comparison, metric and Exercises 5.2.3–4 and 5.2.6(a) on PDF 111–113 | 11 | 0 | 0 |
-| **Total** | **962 records** | **953** | **0** | **9** |
+| 5 | §5.2 Remarks 5.2.9–10 and Exercises 5.2.5 and 5.2.6(b–d) on PDF 112–113 | 6 | 0 | 0 |
+| **Total** | **968 records** | **959** | **0** | **9** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
@@ -85,5 +86,6 @@ periods. The corrected half-open warning has a checked counterexample.
 All three exercises of §5.1 are proved. The opening of §5.2 through
 Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)
-are proved. Next are Remarks 5.2.9–10 and their examples on PDF 113.
+are proved. The square wave and two spike constructions complete
+Exercises 5.2.5–6 and Remarks 5.2.9–10. Next is §5.3 on PDF 113.
 Only the page map has been recorded for Chapters 6–8.

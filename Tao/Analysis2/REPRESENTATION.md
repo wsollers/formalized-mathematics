@@ -857,3 +857,18 @@ metric use the root mean square of the difference. The integral of
 the squared modulus plays the role of the sum of coordinate squares
 in Euclidean distance. The norm comparison immediately gives
 Exercise 5.2.6(a).
+
+## §5.2 Failure of completeness and comparison of limits
+
+For the discontinuous square wave integrate the squared error on
+each half-open half-period, then put back the final singleton.
+The ramp approximation differs on two intervals of shrinking width
+and at the final endpoint. Its squared error tends to zero. Squaring
+the triangle estimate proves the approximants are Cauchy. A continuous
+limit would have zero error, although its midpoint value forces a
+strictly positive contribution from at least one half-period.
+
+The fixed peaks have increasing height and shrinking support. They
+tend to zero in mean square but fail to converge to zero at the
+midpoint. A second family moves toward zero while maintaining norm
+one. Each point eventually misses its support.

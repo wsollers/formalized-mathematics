@@ -135,3 +135,7 @@ import Tao.Analysis2.Chapter05.PeriodicTents
 import Tao.Analysis2.Chapter05.TentProfiles
 import Tao.Analysis2.Chapter05.NormComparison
 import Tao.Analysis2.Chapter05.MeanSquareMetric
+import Tao.Analysis2.Chapter05.SquareWaveError
+import Tao.Analysis2.Chapter05.SquareWaveApproximation
+import Tao.Analysis2.Chapter05.MeanSquareIncomplete
+import Tao.Analysis2.Chapter05.MeanSquareExamples
