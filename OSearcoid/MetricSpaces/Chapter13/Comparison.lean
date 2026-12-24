@@ -49,7 +49,8 @@ def closedFamily (d : MetricSpace X) : Set (Set X) :=
   {S | @IsClosed X (underlyingTopology d) S}
 
 theorem theorem_13_1_1_iii : TopologicallyStronger d e ↔ closedFamily e ⊆ closedFamily d := by
-  rw [theorem_13_1_1_iv, continuousBetween, continuous_iff_isClosed]
+  rw [theorem_13_1_1_iv, continuousBetween,
+    @continuous_iff_isClosed X X (underlyingTopology d) (underlyingTopology e) id]
   exact ⟨fun test S closed => test S closed, fun stronger S closed => stronger closed⟩
 abbrev ClosedSetInclusionTestsMetricComparison := @theorem_13_1_1_iii
 
@@ -92,7 +93,7 @@ theorem theorem_13_1_1_vii : TopologicallyStronger d e ↔
   · intro stronger Z source f regular
     exact continuous_def.mpr fun U opened => continuous_def.mp regular U (stronger opened)
   intro transfer
-  exact theorem_13_1_1_iv.mpr (transfer X d id continuous_id)
+  exact theorem_13_1_1_iv.mpr (transfer X d id (@continuous_id X (underlyingTopology d)))
 abbrev IncomingContinuityTestsMetricComparison := @theorem_13_1_1_vii
 
 theorem corollary_13_1_3_ii :
