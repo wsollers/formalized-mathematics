@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2.1 and §10.2.2 through Example 8′
-(printed pp. 1–54, PDF 18:1–71:50). The next passage begins at PDF 72:1.
+The source pass covers Chapter 9, §10.1, §10.2.1 and §10.2.2 through Example 9′
+(printed pp. 1–55, PDF 18:1–72:30). The next passage begins at PDF 72:31.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -34,8 +34,8 @@ Unreviewed material is outside the current counts.
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
 | §10.2.1 Definitions and examples | 66–68 | 22 | 1 | 0 | 23 |
-| §10.2.2 The norm of a transformation through Example 8′ | 68–71 | 25 | 1 | 3 | 29 |
-| Cumulative | 18–71 | 641 | 15 | 30 | 686 |
+| §10.2.2 The norm of a transformation through Example 9′ | 68–72 | 26 | 1 | 3 | 30 |
+| Cumulative | 18–72 | 642 | 15 | 30 | 687 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -499,6 +499,10 @@ volume argument in orthonormal coordinates for Example 8′
 `example_10_2_8_prime` remains open. The norm in any basis
 is computed and the rescaled Euclidean line supplies a
 counterexample (`example_10_2_8_prime_obstruction`).
+
+[FromProductNorm](Chapter10/FromProductNorm.lean) proves the
+two estimates in Example 9′. The proof applies to every product
+exponent from one to infinity and allows unbounded maps.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

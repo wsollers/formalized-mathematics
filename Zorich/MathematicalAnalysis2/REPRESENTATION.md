@@ -1446,3 +1446,16 @@ coordinates. The absolute value of this factor is the exact
 norm. Replacing the unit basis vector by twice itself on the
 Euclidean line makes the norm one half. Thus Euclidean space
 alone does not guarantee the asserted normalization.
+
+PDF 72:3–8 recalls the convention of §10.1, Example 6. The
+direct product uses the p-norm of (10.9), including the maximum
+norm when p is infinite. The algebraic identification with tuples
+transports (10.21) and (10.22) without changing coordinates.
+
+PDF 72:9–30 expands the map by coordinate restrictions. The
+triangle inequality, the estimate on each map and the bound of
+each coordinate norm by the product norm yield the upper bound.
+Embedding a single input on its axis preserves its norm, giving
+the other inequality. To include infinite transformation norms,
+derive the estimate of (10.28) directly from the ratios in (10.26)
+in the extended nonnegative reals. At zero the output vanishes.

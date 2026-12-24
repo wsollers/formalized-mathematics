@@ -135,6 +135,8 @@
     {"id":"p070_l01","pdf":[70,70],"printed":["53","53"],"lines":[1,2],"reason":"Running head."},
     {"id":"p070_l24","pdf":[70,70],"printed":["53","53"],"lines":[24,25],"reason":"Transition to the norm computations for Examples 1–8."},
     {"id":"p070_l42","pdf":[70,70],"printed":["53","53"],"lines":[42,44],"reason":"Convention on the default norm of continuous functions on a closed interval, recorded in the representation notes."},
-    {"id":"p071_l01","pdf":[71,71],"printed":["54","54"],"lines":[1,2],"reason":"Running head."}
+    {"id":"p071_l01","pdf":[71,71],"printed":["54","54"],"lines":[1,2],"reason":"Running head."},
+    {"id":"p072_l01","pdf":[72,72],"printed":["55","55"],"lines":[1,2],"reason":"Running head."},
+    {"id":"p072_l03","pdf":[72,72],"printed":["55","55"],"lines":[3,8],"reason":"Introduction to Examples 9′–11′ recalling the norm convention of Example 6 in §10.1, recorded in the representation notes."}
   ]
 }
