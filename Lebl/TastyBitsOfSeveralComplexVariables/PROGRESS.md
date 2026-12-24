@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 257 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 220 source records
+[issue register](coverage/issues.json) tracks the 219 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 228 | 15 | 47 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 229 | 15 | 46 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1710** | **103** | **220** |
+| **Total** | **371 of 371 exercise headings** | **1711** | **103** | **219** |
 
 ## Chapter00
 
@@ -965,6 +965,10 @@ subvariety. The three minors give global equations. The row and
 column through any nonzero entry give a local graph. A hypothetical
 regular chart at the origin would meet these graphs along a punctured
 coordinate axis, so would also have dimension four.
+The supplied proof of the singularity assertion (p. 189,
+`example_6_6_2_singular`) rules out such a chart. An omitted
+coordinate axis would violate the local graph identity.
+The claim about two defining equations remains open.
 
 Open work includes the general analytic Nullstellensatz,
 singular-locus analyticity and dimension bounds, component factors,

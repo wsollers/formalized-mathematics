@@ -173,4 +173,34 @@ theorem example_6_6_2 :
 abbrev PureFourDimensionalRankLocus := example_6_6_2
 
 
+/-- Example 6.6.2, singular point assertion. Each coordinate axis
+lies in the locus. A graph over four coordinates misses two axes. -/
+theorem example_6_6_2_singular : Sing rankLocus = {0} := by
+  ext p
+  constructor
+  · rintro ⟨m,h⟩
+    exact show p = 0 from by
+      by_contra nz
+      exact h ⟨4,regularPivot m nz⟩
+  · rintro (rfl : p = 0)
+    have zero : (0 : Space 6) ∈ rankLocus := by simpa using axisEntry 0 0
+    refine ⟨zero,?_⟩
+    intro regular
+    obtain ⟨_,i,g,_,left⟩ := example_6_6_2.2.1 0 regular
+    obtain ⟨j,miss⟩ : ∃ j, ∀ l, i l ≠ j := by
+      by_contra! h
+      have bound := Fintype.card_le_of_surjective i h
+      simp at bound
+    obtain ⟨t,near,notZero⟩ :=
+      (((nearAxis j).eventually left).and self_mem_nhdsWithin).exists
+    have same : axes i (Pi.single j t) = axes i 0 := by
+      funext l
+      change (Pi.single j t : Space 6) (i l) = 0
+      exact Pi.single_eq_of_ne (miss l) _
+    have e := near (axisEntry j t)
+    rw [same,left.self_of_nhds zero] at e
+    exact (show t ≠ 0 from notZero) (by simpa using congrFun e.symm j)
+abbrev RankLocusSingularPoint := example_6_6_2_singular
+
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter06

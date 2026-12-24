@@ -134,7 +134,6 @@
     {"id":"p188_l23","pdf":[188,188],"lines":[21,31],"issue":"Need to show the subset selects complete sheets and projects onto the complement, not just that the containing hypersurface is a covering."},
     {"id":"p188_l32","pdf":[188,188],"lines":[32,53],"issue":"Need bounded coefficient gluing, root persistence in the closure and specialization to a pure power at zero."},
     {"id":"p188_l54","pdf":[188,189],"lines":[54,11],"issue":"Component surjectivity and exclusion of a regular open patch over the exceptional set have not been proved."},
-    {"id":"example_6_6_2_singular","pdf":[189,189],"lines":[26,27],"issue":"Need to exclude all four-dimensional graph charts there."},
     {"id":"example_6_6_2_generators","pdf":[189,189],"lines":[27,29],"issue":"A lower bound on generators by degree-two jets would not itself settle the stronger set-theoretic assertion."},
     {"id":"p189_l31","pdf":[189,189],"lines":[30,31],"issue":"The germ decomposition does not yet give representatives whose regular loci are connected."},
     {"id":"corollary_6_6_3","pdf":[189,189],"lines":[32,39],"issue":"Need analytic component closures and density of their connected sheet loci."},
