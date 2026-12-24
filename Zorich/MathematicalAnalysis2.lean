@@ -24,3 +24,4 @@ import Zorich.MathematicalAnalysis2.Chapter09.MetricCompactness
 import Zorich.MathematicalAnalysis2.Chapter09.TotalBoundedness
 import Zorich.MathematicalAnalysis2.Chapter09.OnePointExtension
 import Zorich.MathematicalAnalysis2.Chapter09.ConnectedSets
+import Zorich.MathematicalAnalysis2.Chapter09.SeparatingTraces

@@ -413,3 +413,28 @@ the proof belong to their respective pieces. Any point strictly
 between them contradicts one of the extremal bounds. The
 classification records each endpoint separately by membership
 of the infimum and supremum whenever that side is bounded.
+
+The scan at PDF 37:15–18 in §9.4.1 Problem 1(b) calls the two
+ambient sets disjoint. The standard argument tests only the
+traces on E. Both literal alternatives have obstructions.
+
+For closed sets take the punctured line of Example 1. A closed
+cover of this dense subset covers the entire line. Its two members
+cannot be disjoint if both meet the subset.
+
+For open sets let B be the positive horizontal ray in the plane,
+excluding its endpoint a. Adjoin the complement of B to the
+usual open sets. The plane stays Hausdorff. At each point of B
+the ordinary neighborhoods still form a base. Elsewhere an
+ordinary neighborhood may be reduced by deleting B. The set
+B ∪ {a} is disconnected, separated by the traces of the
+complements of B and of {a}.
+
+In any disjoint open cover by two ambient sets meeting this
+subspace, the connected ray would lie on one side and the
+endpoint on the other. The side containing the ray contains an
+ordinary open neighborhood of each ray point. Every ordinary
+neighborhood of the endpoint meets the ray and hence one of
+these open neighborhoods. Their open intersection contains
+points off the ray, contradicting disjointness even after the
+ray is deleted on the endpoint side.

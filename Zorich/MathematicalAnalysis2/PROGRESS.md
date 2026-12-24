@@ -1,8 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers §§9.1–9.4 through the proposition
-on connected real sets (printed pp. 1–20, PDF 18:1–37:11).
-The next item is §9.4.1 on PDF 37.
+The source pass covers §§9.1–9.4.1 Problem 1 (printed pp. 1–20,
+PDF 18:1–37:18). The next item is §9.4.1 Problem 2 on PDF 37.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -20,7 +19,8 @@ Unreviewed material is outside the current counts.
 | §9.3.2 Metric compact sets | 33–35 | 8 | 0 | 0 | 8 |
 | §9.3.3 Problems and exercises | 35 | 11 | 0 | 1 | 12 |
 | §9.4 Connected topological spaces | 36–37 | 9 | 0 | 0 | 9 |
-| Cumulative | 18–37 | 247 | 3 | 8 | 258 |
+| §9.4.1 Problem 1 | 37 | 5 | 0 | 1 | 6 |
+| Cumulative | 18–37 | 252 | 3 | 9 | 264 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -122,6 +122,10 @@ Section 9.4 gives both separation criteria and the punctured
 line example. The real interval proof uses the two successive
 extrema of the text. The endpoint description includes unbounded
 intervals and singletons.
+
+For §9.4.1 Problem 1 the two supplied counterexamples refute
+disjointness of the ambient sets as the criterion. The corrected
+statement tests disjointness of their traces on E.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
