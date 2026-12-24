@@ -1062,6 +1062,10 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   inside. The two velocity traces at a corner can differ. Integration
   uses `intervalIntegral`; changing values at the cuts has no effect.
   The trace is the entire image, whereas simplicity tests `(a,b]`.
+- Jordan separation on p. 205 concerns these simple closed piecewise
+  regular paths. Two points off the trace represent distinct components
+  of its complement, one bounded and one unbounded. Every point off the
+  trace has the same component as one of those representatives.
 - `loop` and `Contour.ofCycle` realize a closed path and a finite sum of
   closed paths as integration functionals with compact trace. The
   fundamental theorem on the pieces gives vanishing on exact forms.

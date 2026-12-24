@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 314 modules and the book aggregate is
+The build target for all 315 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 123 source records
+[issue register](coverage/issues.json) tracks the 122 source records
 that remain open.
 
 ## Source inventory
@@ -24,11 +24,11 @@ counts each source item once, excluding helpers and aliases.
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
-| AppendixB | Results from one complex variable, PDF/printed 204–215 | 140 | 13 | 11 |
+| AppendixB | Results from one complex variable, PDF/printed 204–215 | 141 | 13 | 10 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1817** | **104** | **123** |
+| **Total** | **371 of 371 exercise headings** | **1818** | **104** | **122** |
 
 ## Chapter00
 
@@ -1752,8 +1752,23 @@ Otherwise its index on a disjoint rotated copy would be constant,
 yet the closest and farthest points have indices one and zero.
 For the rotation through 2π/k, taking kth powers sends the two
 meeting points to the same point of the original path. Simplicity
-forces the rotation to be trivial, so k is 1 or −1. This argument
-leaves the number of complementary components (`p205_l50`) open.
+forces the rotation to be trivial, so k is 1 or −1. The proof
+works independently of the number of complementary components.
+
+[Jordan separation](AppendixB/Separation.lean) on p. 205
+(`p205_l50`) has a supplied proof for the simple closed piecewise
+regular paths of Appendix B. A smooth function supported near one
+regular point gives a line integral with positive real part. Green’s
+identity for smooth tests then forces a nonzero index off the trace,
+so some component is bounded. The connected exterior of a large disc
+meets every unbounded component, giving a unique one.
+
+To rule out two bounded components, use the index calculation just
+proved separately for each. Equal indices give a logarithm on the
+trace of the quotient of the two linear factors. Opposite indices
+give one for the product. Either logarithm would allow a continuous
+removal of a single zero inside one component, contradicting the
+large-circle argument.
 
 [Theorem B.2](AppendixB/Green.lean) on p. 206 (`theorem_B_2`) now
 has a supplied proof of Green’s theorem for the positive boundary
@@ -1857,8 +1872,8 @@ each compact set apart from finitely many terms. At each center,
 remove its term to see that the remaining sum is holomorphic there.
 The prescribed leading coefficient gives the exact pole order.
 
-**Open:** Jordan separation, boundary decomposition
-and approximation, the simple-loop characterization, Mergelyan,
+**Open:** Boundary decomposition and approximation,
+the simple-loop characterization, Mergelyan,
 and the universal Koebe bound. The Koebe sharpness example is separate.
 Five other records flag the constant-function case in B.18, ambiguous
 pole order, empty principal part, and two vanishing-weight exceptions;
