@@ -87,20 +87,35 @@ theorem exercise_2_3_6_extrema (hf : UniformIn d RealDistance f) (hg : UniformIn
 
 abbrev UniformExtrema := @exercise_2_3_6_extrema
 
-open Tao.Analysis1.Chapter09 in
 theorem exercise_2_3_6_div :
     let E := Ioo (0 : ℝ) 2
     let dE := fun x y : E => RealDistance x y
     ∃ f g : E → ℝ, UniformIn dE RealDistance f ∧ UniformIn dE RealDistance g ∧
       (∀ x, g x ≠ 0) ∧ ¬ UniformIn dE RealDistance (fun x => f x / g x) := by
   intro E dE
-  refine ⟨fun _ => 1, Subtype.val, ?_, fun ε hε => ⟨ε, hε, fun _ _ h => h⟩,
-    fun x => x.property.1.ne', fun h => example_9_9_10 ?_⟩
-  · exact fun ε hε => ⟨1, zero_lt_one, fun _ _ _ => by rw [example_1_1_4.self]; exact hε⟩
-  · intro ε hε
-    obtain ⟨δ, hδ, hd⟩ := h ε hε
-    exact ⟨δ / 2, half_pos hδ, fun x hx y hy hxy =>
-      (hd ⟨x,hx⟩ ⟨y,hy⟩ (hxy.trans_lt (half_lt_self hδ))).le⟩
+  refine ⟨fun _ => 1, Subtype.val, ?_, fun ε positive => ⟨ε, positive, fun _ _ near => near⟩,
+    fun x => x.property.1.ne', ?_⟩
+  · intro ε positive
+    exact ⟨1, zero_lt_one, fun _ _ _ => by rw [example_1_1_4.self]; exact positive⟩
+  · intro uniformQuotient
+    obtain ⟨δ, positive, controls⟩ := uniformQuotient 1 zero_lt_one
+    let t := min δ 1
+    have tPositive : 0 < t := lt_min positive zero_lt_one
+    have tSmall : t ≤ 1 := min_le_right _ _
+    have tBelowTwo : t < 2 := tSmall.trans_lt one_lt_two
+    let x : E := ⟨t / 2, half_pos tPositive, (half_lt_self tPositive).trans tBelowTwo⟩
+    let y : E := ⟨t, tPositive, tBelowTwo⟩
+    have near : dE x y < δ := by
+      change |t / 2 - t| < δ
+      rw [abs_sub_comm, sub_half, abs_of_pos (half_pos tPositive)]
+      exact (half_lt_self tPositive).trans_le (min_le_left _ _)
+    have small : |1 / (t / 2) - 1 / t| < 1 := controls x y near
+    have reciprocalGap : 1 / (t / 2) - 1 / t = 1 / t := by
+      field_simp
+      ring
+    have large : 1 ≤ 1 / t := (le_div_iff₀ tPositive).mpr (by simpa using tSmall)
+    rw [reciprocalGap] at small
+    exact (large.trans (le_abs_self _)).not_gt small
 
 abbrev UniformQuotientFailure := exercise_2_3_6_div
 

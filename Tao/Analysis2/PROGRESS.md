@@ -102,7 +102,8 @@ criterion of §1.5.
 
 Chapter 2 includes all 51 exercises, including the optional section.
 In Exercise 2.3.6, `exercise_2_3_6_mul` now gives a direct estimate
-for the change of the product of two identity functions.
+for the change of the product of two identity functions. The quotient
+case `exercise_2_3_6_div` compares reciprocals near zero directly.
 Exercise 2.4.3 classifies the four interval types locally by the two
 endpoint tests. Eighteen literal readings remain open. The two global claims in Corollary 2.2.3(a)
 have checked counterexamples and pointwise corrections. In §2.5 the

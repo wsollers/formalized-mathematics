@@ -307,17 +307,20 @@ argument to the negative function for the minimum.
 
 Theorem 2.3.5 uses the printed half-radius cover, the two triangle
 inequalities, and Theorem 1.5.8. On the empty space any positive
-radius suffices, avoiding a minimum over an empty index set. In the
-supplied exercises the square and reciprocal counterexamples use
-[Analysis I Examples 9.9.10–11](../Analysis1/Chapter09/UniformExamples.lean).
-The bridge to uniform continuity on the line uses the metric uniform
-criterion. On the reciprocal’s open domain we halve the radius to
-convert the weak input bound of the first volume to a strict one.
+radius suffices, avoiding a minimum over an empty index set. The
+square example in Exercise 2.3.3 uses the uniform continuity criterion
+and [Analysis I Example 9.9.11](../Analysis1/Chapter09/UniformExamples.lean).
 
 For the product in Exercise 2.3.6, the supplied proof takes two
 identity factors and works directly with ε = 1. For each proposed
 δ > 0, take x = 1/δ and y = x + δ/2. Their distance is less than δ
 while the product changes by 1 + (δ/2)².
+
+For the quotient on PDF 45 lines 28–29, choose the constant one and
+the identity on (0,2). For δ > 0, let t = min(δ,1). Both t/2 and t
+belong to the domain and their distance is less than δ. Their
+reciprocals differ by 1/t ≥ 1. This gives the supplied counterexample
+without a zero of the denominator.
 
 ## §2.4 Connectedness
 
