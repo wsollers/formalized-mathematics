@@ -167,6 +167,14 @@ such an interval from a bounding ball. Conversely, given an interval
 bound M and a center x, `RealBoundedAgreement` uses the radius
 M + |x| + 1. The extra unit puts even the endpoints inside the open ball.
 
+The real compactness criterion on PDF 33 lines 19–21 is proved locally
+in `RealHeineBorel`. For a convergent sequence in a compact set,
+a subsequence has its limit in the set. Uniqueness gives closedness.
+If no symmetric bound exists, choose the nth term with absolute value
+greater than n. No subsequence can eventually lie within one unit
+of a fixed limit. Conversely, a bounded sequence has a subsequence
+converging to its limit superior, and closedness retains this limit.
+
 For Theorem 1.5.7 and Exercise 1.5.3, `RealBoundedAgreement` and
 `RealHeineBorel` give compactness of [−r, r] in the real metric.
 For each new coordinate `simultaneousExtraction` selects a further

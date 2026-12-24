@@ -1,6 +1,6 @@
 import Tao.Analysis2.Chapter01.CompleteSpaces
 import Tao.Analysis2.Chapter01.RealBoundedness
-import Tao.Analysis1.Chapter09.Compactness
+import Mathlib.Topology.Order.LiminfLimsup
 
 /-! §1.5. Sequential compactness, completeness and boundedness (PDF 33–34). -/
 
@@ -104,9 +104,43 @@ abbrev CompactSubsetClosedBounded := @corollary_1_5_6
 theorem p033_l19 (Y : Set ℝ) :
     CompactSubset RealDistance Y ↔ ClosedIn RealDistance Y ∧ BoundedIn RealDistance Y := by
   change CompactSubset dist Y ↔ ClosedIn dist Y ∧ BoundedIn RealDistance Y
-  rw [compactSubsetCriterion, closedBridge, remark_1_5_4]
+  rw [compactSubsetCriterion, closedBridge, RealBoundedAgreement]
   simp_rw [convergenceBridge]
-  exact (Tao.Analysis1.Chapter09.theorem_9_1_24 Y).symm
+  constructor
+  · intro selectLimit
+    constructor
+    · apply IsSeqClosed.isClosed
+      intro u x inSet converges
+      obtain ⟨y, member, φ, increasing, selected⟩ := selectLimit u inSet
+      have sameLimit : y = x := tendsto_nhds_unique selected
+        (converges.comp increasing.tendsto_atTop)
+      exact sameLimit ▸ member
+    · by_contra unbounded
+      have escape (n : ℕ) : ∃ y ∈ Y, (n : ℝ) < |y| := by
+        by_contra! allSmall
+        apply unbounded
+        refine ⟨n + 1, by positivity, fun y member => abs_le.mp ?_⟩
+        exact (allSmall y member).trans (lt_add_one _).le
+      choose u inSet far using escape
+      obtain ⟨x, _, φ, increasing, selected⟩ := selectLimit u inSet
+      obtain ⟨N, close⟩ := Metric.tendsto_atTop.mp selected 1 zero_lt_one
+      obtain ⟨M, large⟩ := exists_nat_gt (|x| + 1)
+      let n := max N M
+      have near : |u (φ n) - x| < 1 := close n (le_max_left _ _)
+      have indexBound : (M : ℝ) ≤ φ n := by
+        exact_mod_cast (le_max_right N M).trans (increasing.id_le n)
+      have upper : |u (φ n)| ≤ |u (φ n) - x| + |x| := by
+        simpa using abs_add_le (u (φ n) - x) x
+      linarith [far (φ n)]
+  · rintro ⟨closed, M, _, contains⟩ u inSet
+    have lower : IsBoundedUnder (· ≥ ·) atTop u :=
+      ⟨-M, eventually_map.mpr <| Eventually.of_forall fun n => (contains (inSet n)).1⟩
+    have upper : IsBoundedUnder (· ≤ ·) atTop u :=
+      ⟨M, eventually_map.mpr <| Eventually.of_forall fun n => (contains (inSet n)).2⟩
+    obtain ⟨φ, increasing, converges⟩ :=
+      (MapClusterPt.limsup lower.isCoboundedUnder_le upper).tendsto_subseq
+    exact ⟨_, closed.mem_of_tendsto converges
+      (Eventually.of_forall fun n => inSet (φ n)), φ, increasing, converges⟩
 
 abbrev RealHeineBorel := p033_l19
 

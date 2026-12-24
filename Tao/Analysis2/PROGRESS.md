@@ -90,7 +90,9 @@ verifies the sequence representation directly in §1.1. In §1.2,
 `p025_l40` compares real adherence and closure with the ball definitions
 by halving the radius. Remark 1.5.4 and Exercise 1.5.1 now share a
 direct proof that a symmetric interval bound gives ball bounds at
-arbitrary centers and conversely. Theorem 1.5.7 extracts a convergent
+arbitrary centers and conversely. The proof of `p033_l19` establishes
+real compactness by subsequence selection, uniqueness of limits and
+a sequence escaping every interval. Theorem 1.5.7 extracts a convergent
 subsequence one coordinate at a time using the real compactness
 criterion of §1.5. Chapter 2 includes all 51 exercises, including the optional section. Eighteen literal
 readings remain open. The two global claims in Corollary 2.2.3(a)
