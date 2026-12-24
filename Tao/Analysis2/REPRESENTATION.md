@@ -142,6 +142,13 @@ On PDF 31 line 9, `InitialPiDecimals` uses 3.1415 < π < 3.1416 to locate
 each scaled value between consecutive integers. Dividing the five floors
 by the respective powers of ten gives the displayed sequence.
 
+For Example 1.4.11, take the tolerance 1 in the Cauchy condition.
+All terms from an index N onwards lie between u(N) − 1 and u(N) + 1.
+These two bounds make the limit superior a real cluster point.
+Choose a subsequence converging to it and use Lemma 1.4.9 to obtain
+convergence of the entire sequence. The rational half applies the
+failure of convergence from Example 1.4.8 to the same Cauchy sequence.
+
 ## Completion by formal limits
 
 Exercise 1.4.8 uses a quotient of Cauchy streams under `formallyEqual`,

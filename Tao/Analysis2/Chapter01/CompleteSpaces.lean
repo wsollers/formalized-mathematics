@@ -1,8 +1,8 @@
 import Tao.Analysis2.Chapter01.Subsequences
 import Tao.Analysis2.Chapter01.PiDecimals
-import Tao.Analysis1.Chapter06.Completeness
 import Mathlib.Analysis.Real.Pi.Irrational
 import Mathlib.Topology.Instances.Rat
+import Mathlib.Topology.Order.LiminfLimsup
 
 /-! §1.4. The decimal approximants to π, metric completeness, and subspaces. -/
 
@@ -55,9 +55,27 @@ theorem completeBridge [MetricSpace X] : CompleteIn (dist : X → X → ℝ) ↔
     obtain ⟨x, hx⟩ := cauchySeq_tendsto_of_complete (cauchyBridge.mp hu)
     exact ⟨x, convergenceBridge.mpr hx⟩
 
-theorem example_1_4_11 : CompleteIn RealDistance ∧ ¬ CompleteIn (dist : ℚ → ℚ → ℝ) :=
-  ⟨completeBridge.mpr Tao.Analysis1.Chapter06.CompleteRealSpace,
-    fun h => example_1_4_8.2.2 (h _ example_1_4_8.2.1)⟩
+theorem example_1_4_11 : CompleteIn RealDistance ∧ ¬ CompleteIn (dist : ℚ → ℚ → ℝ) := by
+  constructor
+  · intro u cauchy
+    obtain ⟨N, tailClose⟩ := cauchy 1 zero_lt_one
+    have tailBounds (n : ℕ) (late : N ≤ n) :
+        u N - 1 ≤ u n ∧ u n ≤ u N + 1 := by
+      have near : |u n - u N| < 1 := tailClose n late N le_rfl
+      obtain ⟨lower, upper⟩ := abs_lt.mp near
+      constructor <;> linarith
+    have below : IsBoundedUnder (· ≥ ·) atTop u :=
+      ⟨u N - 1, eventually_map.mpr <| eventually_atTop.mpr
+        ⟨N, fun n late => (tailBounds n late).1⟩⟩
+    have above : IsBoundedUnder (· ≤ ·) atTop u :=
+      ⟨u N + 1, eventually_map.mpr <| eventually_atTop.mpr
+        ⟨N, fun n late => (tailBounds n late).2⟩⟩
+    obtain ⟨φ, increasing, converges⟩ :=
+      (MapClusterPt.limsup below.isCoboundedUnder_le above).tendsto_subseq
+    exact ⟨limsup u atTop, lemma_1_4_9 example_1_1_4 cauchy
+      (v := u ∘ φ) ⟨φ, increasing, fun _ => rfl⟩ (convergenceBridge.mpr converges)⟩
+  · intro complete
+    exact RationalPiGap.2.2 (complete rationalPi RationalPiGap.2.1)
 
 abbrev RealCompleteRationalIncomplete := example_1_4_11
 

@@ -90,7 +90,9 @@ verifies the sequence representation directly in §1.1. In §1.2,
 `p025_l40` compares real adherence and closure with the ball definitions
 by halving the radius. In §1.4, `p031_l09` now verifies all five
 displayed rational decimal truncations of π using explicit bounds.
-Remark 1.5.4 and Exercise 1.5.1 now share a
+Example 1.4.11 proves real completeness via the bounded tail of
+a Cauchy sequence and Lemma 1.4.9. Chapter 1 has no imports from
+other books. Remark 1.5.4 and Exercise 1.5.1 share a
 direct proof that a symmetric interval bound gives ball bounds at
 arbitrary centers and conversely. The proof of `p033_l19` establishes
 real compactness by subsequence selection, uniqueness of limits and
