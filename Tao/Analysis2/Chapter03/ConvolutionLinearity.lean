@@ -2,7 +2,7 @@ import Tao.Analysis2.Chapter03.ConvolutionReflection
 import Tao.Analysis2.Chapter03.PolynomialApproximationIdentity
 import Tao.Analysis2.Chapter03.TermwiseIntegration
 
-/-! Proposition 3.8.11(c), Exercise 3.8.4(c), PDF 74 and 78.
+/-! Proposition 3.8.11(c), Exercises 3.8.4(c) and 3.8.5, PDF 74 and 78.
 Use the same supporting interval for every integral. A negative scalar
 interchanges lower and upper steps. -/
 
@@ -85,5 +85,18 @@ theorem proposition_3_8_11_c (hf : Continuous f) (hg : Continuous g) (hh : Conti
 abbrev ConvolutionLinear := @proposition_3_8_11_c
 abbrev exercise_3_8_4_c := @proposition_3_8_11_c
 abbrev VerifyConvolutionLinearity := @exercise_3_8_4_c
+
+theorem exercise_3_8_5 {c : ℝ} (hf : Continuous f) (hg : Continuous g)
+    (hs : SupportedOn 0 1 f) (hc : ∀ x ∈ Icc 0 2, g x = c) :
+    ∃ t, ∀ x ∈ Icc 1 2, DarbouxConvolution f g x = t := by
+  obtain ⟨A, area⟩ := continuousIntervalArea (hf.continuousOn (s := Icc 0 1))
+  refine ⟨c*A, fun x hx => ?_⟩
+  apply area.scaleValue (convolutionAreaOn hf hg hs x) c
+  intro y hy
+  have inside : x-y ∈ Icc (0 : ℝ) 2 :=
+    ⟨sub_nonneg.mpr (hy.2.trans hx.1), (sub_le_self x hy.1).trans hx.2⟩
+  rw [integrand, hc (x-y) inside, mul_comm]
+
+abbrev ConstantConvolutionOnOverlap := @exercise_3_8_5
 
 end Tao.Analysis2.Chapter03

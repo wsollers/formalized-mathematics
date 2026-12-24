@@ -854,6 +854,13 @@ product unchanged. A positive scalar preserves the ordering of
 the steps, a negative scalar interchanges majorants and minorants,
 and a zero scalar gives a zero integral.
 
+In Exercise 3.8.5 let A be the integral of f over [0,1]. Whenever
+1 ≤ x ≤ 2 and 0 ≤ y ≤ 1, the difference x−y lies in [0,2].
+Thus the integrand equals c f(y) throughout the support interval
+of f. The convolution has the constant value cA on [1,2].
+This argument uses continuity of g and its constant value on
+[0,2], so the conclusion also holds without a support bound on g.
+
 Some later estimates retain `Convolution` with the earlier
 Riemann relation. For continuous factors with compactly supported
 first factor, `convolutionAgreement` proves that the two

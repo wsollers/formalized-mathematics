@@ -55,15 +55,6 @@ theorem convolutionRegularity (hf : Continuous f) (hg : Continuous g)
     obtain ⟨c,d,second⟩ := ht
     exact ⟨a+c,b+d,convolutionSupport hf hg first second⟩
 
-theorem exercise_3_8_5 (hf : Continuous f) (hg : Continuous g) (hs : SupportedOn 0 1 f)
-    (hc : ∀ x ∈ Icc 0 2, g x = c) : ∃ t, ∀ x ∈ Icc 1 2, Convolution f g x = t := by
-  obtain ⟨A,hA⟩ := corollary_11_5_2 (hf.continuousOn (s := Icc 0 1))
-  refine ⟨c*A,fun x hx => (convolutionOn hf hg hs x).unique ((hA.scale c).congr ?_)⟩
-  intro y hy
-  rw [integrand,hc _ ⟨by linarith [hx.1,hy.2],by linarith [hx.2,hy.1]⟩,mul_comm]
-
-abbrev ConstantConvolutionOnOverlap := @exercise_3_8_5
-
 end
 
 end Tao.Analysis2.Chapter03
