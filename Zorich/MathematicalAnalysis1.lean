@@ -10,6 +10,10 @@ import Zorich.MathematicalAnalysis1.Chapter01.Dynamics
 import Zorich.MathematicalAnalysis1.Chapter01.PhysicalDomains
 import Zorich.MathematicalAnalysis1.Chapter01.Cardinals
 import Zorich.MathematicalAnalysis1.Chapter01.SetAxioms
+import Zorich.MathematicalAnalysis1.Chapter01.ChoiceCodes
+import Zorich.MathematicalAnalysis1.Chapter01.SupportedSets
+import Zorich.MathematicalAnalysis1.Chapter01.SetFormulas
+import Zorich.MathematicalAnalysis1.Chapter01.ChoiceIndependence
 import Zorich.MathematicalAnalysis1.Chapter01.NaturalSets
 import Zorich.MathematicalAnalysis1.Chapter01.Quantifiers
 import Zorich.MathematicalAnalysis1.Chapter01.ComparisonExercises

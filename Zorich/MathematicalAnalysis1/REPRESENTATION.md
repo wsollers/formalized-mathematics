@@ -95,8 +95,51 @@ inductive set is separated inside one inductive witness. For Exercise
 3(a), induction comes from that leastness: transitivity and the union
 of a successor give cancellation without using foundation, replacement,
 cardinality or choice. The cardinal computations in 3(b) are separate.
-The disjoint-family selection construction uses ambient choice; it is
-not a proof of the independence assertion on PDF 50.
+**Independence of choice.** The supplied argument for `p050_l28`
+(printed p. 29, PDF 50:26–29) proves semantic independence for
+the seven numbered principles exactly as listed on PDF 48–50.
+The book next describes the first-order language on PDF 50–51.
+[SetFormulas](Chapter01/SetFormulas.lean) uses equality and membership
+on tuples of variables, with falsity, implication and universal
+quantification as a complete classical basis. Separation and
+replacement apply to all such formulas and arbitrary finite tuples
+of parameters. Quantifiers range over the whole model. This distinction
+matters for independence because external predicates need not be
+first-order definable. The earlier construction in `ZFSet` allows
+arbitrary external predicates, so it supplies all the required
+instances in the positive model, as well as a choice set using
+ambient choice.
+
+The argument for the negative model exploits the absence of
+foundation in the seven principles. It makes no independence claim
+for a system extended by foundation. [ChoiceCodes](Chapter01/ChoiceCodes.lean)
+takes countably many disjoint pairs of distinct codes, none a
+singleton. Exchange each code with its singleton in the map giving
+a set's members. This bijection retains extensionality and makes
+each distinguished point its own sole member. Every other membership
+step decreases the ambient rank. Thus the exchange of two points
+in one row extends recursively to an involution of the universe.
+The extensions commute and preserve the new membership relation.
+
+[SupportedSets](Chapter01/SupportedSets.lean) retains a set if it
+and every set reached by finitely many membership steps are each
+fixed by exchanges in all sufficiently late rows. Each set may have
+its own bound. A small family of retained sets belongs to the model
+if its membership test is invariant under all sufficiently late
+exchanges. Apply this to pairs, unions and the internal power set.
+Induction on formulas proves invariance when the parameters are
+fixed. Finitely many parameters have a common bound, giving
+separation and replacement. Uniqueness supplies a small ambient
+bound for the replacement image.
+
+[ChoiceIndependence](Chapter01/ChoiceIndependence.lean) constructs
+the empty set, successors and their inductive range, all fixed
+under every exchange. The rows also form a set and are disjoint
+nonempty pairs. A proposed set of representatives would be fixed
+by some late exchange, hence would contain the opposite of its
+chosen member on that row. This contradicts uniqueness. The two
+models show that neither the eighth principle nor its negation
+follows from the first seven.
 
 ## Chapter 2
 

@@ -11,8 +11,8 @@ and links from the two semester review lists.
 | §1.1 Logic | 22–26 | 16 | 2 | 0 | 18 |
 | §1.2 Sets | 26–33 | 59 | 4 | 3 | 66 |
 | §1.3 Mappings | 33–46 | 115 | 18 | 6 | 139 |
-| §1.4 Supplementary material | 46–55 | 82 | 1 | 7 | 90 |
-| Chapter 1 | 22–55 | 272 | 25 | 16 | 313 |
+| §1.4 Supplementary material | 46–55 | 83 | 1 | 6 | 90 |
+| Chapter 1 | 22–55 | 273 | 25 | 15 | 313 |
 | §2.1 Axioms and properties | 56–67 | 43 | 10 | 3 | 56 |
 | §2.2 Number classes and computations | 67–91 | 189 | 6 | 21 | 216 |
 | §2.3 Completeness lemmas | 91–95 | 26 | 2 | 4 | 32 |
@@ -96,16 +96,22 @@ and links from the two semester review lists.
 | §§F.3.5–6 Continuous and higher derivatives | 613–614 | 6 | 0 | 0 | 6 |
 | Problems 4–6 | 614 | 13 | 0 | 0 | 13 |
 | Appendix F | 606–614 | 72 | 1 | 6 | 79 |
-| Cumulative | 22–614 | 3,373 | 216 | 238 | 3,827 |
+| Cumulative | 22–614 | 3,374 | 216 | 237 | 3,827 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
 the Lorentz domain, rectifiability, global energy, the argument type,
 image monotonicity, deterministic flow, the mixed-pair bound in two
 locations, the reversed limit, the missing zeroth layer, the empty
-minimum and the scope of extensionality. The remaining gap is
-`p050_l28`: independence of choice from the listed principles, not
-settled by the construction of a choice set in `ZFSet`.
+minimum and the scope of extensionality.
+
+The supplied [independence proof](Chapter01/ChoiceIndependence.lean)
+for `p050_l28` (§1.4.2, printed p. 29) gives models satisfying and
+refuting choice. Both satisfy the first seven numbered principles
+with separation and replacement for every first-order formula.
+The second model has pairs of self-singletons. Its sets are fixed
+by every sufficiently late pair exchange, so no set can select
+one point in every pair. The list on PDF 48–50 omits foundation.
 
 **Chapter 2.** Thirty original readings have linked obstructions and
 corrections. They concern quantifier scope and empty sets, fraction
@@ -704,18 +710,18 @@ for this appendix.
 ## End of the source pass
 
 The totals above reconcile the eight chapters, both examination units and
-six appendices in [SOURCE.md](SOURCE.md). The book imports all 287 modules,
+six appendices in [SOURCE.md](SOURCE.md). The book imports all 291 modules,
 including the nine in Appendix F. Of 333 exclusion records, 329 cover
 exposition and review links within PDF 22–614, including 27 in F. The
 other four identify the front matter (1–21), references (615–618),
 subject index (619–628) and name index (629–630).
 
-Of the 238 open originals, 227 have both a linked obstruction and a
+Of the 237 open originals, 227 have both a linked obstruction and a
 correction. One has a correction only (`exercise_5_7_5_l`).
 These links do not establish every clause of the originals.
 
-The other 10 records concern proofs or interpretations.
-Chapters 1, 2, 3, 5 and 6 contribute 1, 3, 2, 2 and 2 respectively. The rank theorem now covers deficient
+The other nine records concern proofs or interpretations.
+Chapters 2, 3, 5 and 6 contribute 3, 2, 2 and 2 respectively. The rank theorem now covers deficient
 constant rank, including zero, and gives the functional dependence
 corollary for every positive finite order of smoothness.
 
