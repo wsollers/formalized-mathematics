@@ -9,9 +9,12 @@ open scoped Cardinal
 
 private theorem ordinaryPatch {x : ℝ} {U : Set ℝ} (near : U ∈ @nhds ℝ refinedReal x) :
     ∃ V : Set ℝ, IsOpen V ∧ x ∈ V ∧ (V \ U).Countable := by
-  rw [refinedReal,nhds_inf,mem_inf_iff] at near
+  have neighborhoods : @nhds ℝ refinedReal x =
+      @nhds ℝ (CocountableTopology ℝ) x ⊓ 𝓝 x :=
+    @nhds_inf ℝ (CocountableTopology ℝ) inferInstance x
+  rw [neighborhoods,mem_inf_iff] at near
   obtain ⟨A,first,B,second,rfl⟩ := near
-  obtain ⟨W,small,opened,member⟩ := mem_nhds_iff.mp first
+  obtain ⟨W,small,opened,member⟩ := (@mem_nhds_iff ℝ (CocountableTopology ℝ) _ _).mp first
   obtain ⟨V,inside,ordinary,contains⟩ := mem_nhds_iff.mp second
   refine ⟨V,ordinary,contains,(opened ⟨x,member⟩).mono ?_⟩
   exact fun _ missed present => missed.2 ⟨small present,inside missed.1⟩
@@ -36,7 +39,8 @@ theorem problem_6_2_110_d (x : ℝ) : ¬ @FirstCountableAt ℝ refinedReal x := 
       (em (y ∈ U n)).elim (fun hy => Or.inr (unique y hy)) (fun hy => Or.inl ⟨inside,hy⟩)
   choose select belongs different using choice
   have outside : x ∈ (range select)ᶜ := by rintro ⟨n,equal⟩; exact different n equal
-  obtain ⟨n,inside⟩ := basis.mem_iff.mp ((coSmall (countable_range select)).mem_nhds outside)
+  obtain ⟨n,inside⟩ := basis.mem_iff.mp
+    (@IsOpen.mem_nhds ℝ refinedReal _ _ (coSmall (countable_range select)) outside)
   exact inside (belongs n) (mem_range_self n)
 abbrev NoCountableBasisAfterCocountableRefinement := problem_6_2_110_d
 
@@ -45,12 +49,13 @@ theorem problem_6_2_205_a : ¬ @RegularSpace ℝ refinedReal := by
   obtain ⟨x,irrational⟩ := dense_irrational.nonempty
   let Q := range ((↑) : ℚ → ℝ)
   obtain ⟨F,near,closed,inside⟩ := @exists_mem_nhds_isClosed_subset ℝ refinedReal regular x Qᶜ
-    ((coSmall (countable_range _)).mem_nhds irrational)
+    (@IsOpen.mem_nhds ℝ refinedReal _ _ (coSmall (countable_range _)) irrational)
   obtain ⟨V,opened,member,small⟩ := ordinaryPatch near
   obtain ⟨y,contains,rational⟩ := (show Dense Q from Rat.denseRange_cast).inter_open_nonempty
     V opened ⟨x,member⟩
   have excluded : y ∈ Fᶜ := fun present => inside present rational
-  obtain ⟨W,other,center,few⟩ := ordinaryPatch (closed.isOpen_compl.mem_nhds excluded)
+  obtain ⟨W,other,center,few⟩ := ordinaryPatch
+    (@IsOpen.mem_nhds ℝ refinedReal _ _ (@IsClosed.isOpen_compl ℝ refinedReal F closed) excluded)
   apply ordinaryLarge (opened.inter other) (show y ∈ V ∩ W from ⟨contains,center⟩)
   exact (small.union few).mono fun z both => (em (z ∈ F)).elim
     (fun present => Or.inr ⟨both.2,not_not.mpr present⟩) (fun absent => Or.inl ⟨both.1,absent⟩)
@@ -64,11 +69,12 @@ theorem problem_6_2_205_b : ¬ @NormalSpace ℝ refinedReal := by
 abbrev CocountableRefinementNotNormal := problem_6_2_205_b
 
 theorem problem_6_2_205_c : @LindelofSpace ℝ refinedReal := by
-  refine ⟨isLindelof_of_countable_subcover ?_⟩
+  refine @LindelofSpace.mk ℝ refinedReal
+    (@isLindelof_of_countable_subcover ℝ refinedReal univ ?_)
   intro ι U opened cover
   choose index member using fun x => mem_iUnion.mp (cover (mem_univ x))
   choose V ordinary contains few using fun x =>
-    ordinaryPatch ((opened (index x)).mem_nhds (member x))
+    ordinaryPatch (@IsOpen.mem_nhds ℝ refinedReal _ _ (opened (index x)) (member x))
   obtain ⟨J,small,reduced⟩ := (isLindelof_univ (X := ℝ)).elim_countable_subcover V ordinary
     (fun x _ => mem_iUnion.mpr ⟨x,contains x⟩)
   let missed := ⋃ x ∈ J, V x \ U (index x)
@@ -97,11 +103,11 @@ theorem problem_6_2_203 [T0Space X] [Nonempty X] :
     exact csInf_le (OrderBot.bddBelow _) ⟨U,(inf_le_left : t ⊓ .cofinite ≤ t) _ opened,inhabited,rfl⟩
   apply le_csInf (existsOpen (t ⊓ .cofinite))
   rintro _ ⟨U,opened,⟨x,member⟩,rfl⟩
-  have near := opened.mem_nhds member
-  rw [nhds_inf,mem_inf_iff] at near
+  have near := @IsOpen.mem_nhds X (t ⊓ .cofinite) x U opened member
+  rw [@nhds_inf X t .cofinite x,mem_inf_iff] at near
   obtain ⟨A,first,B,second,rfl⟩ := near
   obtain ⟨V,inside,ordinary,contains⟩ := mem_nhds_iff.mp first
-  obtain ⟨W,within,cofinite,atPoint⟩ := mem_nhds_iff.mp second
+  obtain ⟨W,within,cofinite,atPoint⟩ := (@mem_nhds_iff X .cofinite _ _).mp second
   have finite : Wᶜ.Finite :=
     ((example_2_1_3 _).mp cofinite).resolve_left (show W.Nonempty from ⟨x,atPoint⟩).ne_empty
   rcases V.finite_or_infinite with small | large
