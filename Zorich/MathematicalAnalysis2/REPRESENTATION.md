@@ -1042,3 +1042,9 @@ for every finite p ≥ 1. The truncations of the geometric sequence
 of ratio one half converge there, with error bounded by the
 tail of the geometric series. A limit in the smaller space
 would have to be this same sequence by the triangle inequality.
+
+Problem 4(a), PDF 65:22–24, returns to the two norms on C[a,b]
+for a < b. Both use the same real or complex function space.
+The proof cites the norm axioms and completeness results from
+Examples 8 and 9 separately, since completeness depends on the
+chosen norm. The integral case covers every finite real p ≥ 1.

@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9 and §10.1 through Problem 3
-(printed pp. 1–48, PDF 18:1–65:21). Problem 4 begins at PDF 65:22.
+The source pass covers Chapter 9 and §10.1 through Problem 4(a)
+(printed pp. 1–48, PDF 18:1–65:24). Problem 4(b) begins at PDF 65:25.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -32,8 +32,8 @@ Unreviewed material is outside the current counts.
 | §10.1.1 Some examples of vector spaces in analysis | 58–59 | 14 | 1 | 1 | 16 |
 | §10.1.2 Norms in vector spaces | 59–61 | 41 | 0 | 0 | 41 |
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
-| §10.1.4 Problems and exercises through Problem 3 | 65 | 6 | 4 | 1 | 11 |
-| Cumulative | 18–65 | 589 | 11 | 27 | 627 |
+| §10.1.4 Problems and exercises through Problem 4(a) | 65 | 6 | 5 | 1 | 12 |
+| Cumulative | 18–65 | 589 | 12 | 27 | 628 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -278,6 +278,10 @@ uses the extrema of a norm ratio. Problem 1(d) has a domain
 obstruction and a proof on ℓ¹. Problem 3(b) uses geometric
 truncations to disprove completeness. The proofs for Problem 2
 and Problem 3(a) already appear with the earlier examples.
+
+Problem 4(a) (`exercise_10_1_4_a`) collects the proofs from
+Examples 8 and 9 that both formulas define norms and only
+the maximum norm gives a complete space.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

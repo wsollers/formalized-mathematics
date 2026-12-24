@@ -68,3 +68,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.NaturalNorm
 import Zorich.MathematicalAnalysis2.Chapter10.NormComparison
 import Zorich.MathematicalAnalysis2.Chapter10.SequenceComparison
 import Zorich.MathematicalAnalysis2.Chapter10.FiniteSequences
+import Zorich.MathematicalAnalysis2.Chapter10.FunctionNormExercises
