@@ -69,13 +69,14 @@
 | 8 | §8.1 from Definition 8.1.6 through Proposition 8.1.10 on PDFs 181–184 | 19 | 0 | 0 |
 | 8 | §8.2 through Remark 8.2.8 on PDFs 185–186 and Exercises 8.2.1–2 | 19 | 0 | 0 |
 | 8 | §8.2 from Theorem 8.2.9 through Remark 8.2.12 on PDFs 186–189 and Exercise 8.2.3 | 18 | 0 | 0 |
-| **Total** | **1622 records** | **1605** | **0** | **17** |
+| 8 | §8.2 through Lemma 8.2.15 on PDFs 189–191 and Exercises 8.2.4–5 | 13 | 0 | 2 |
+| **Total** | **1637 records** | **1618** | **0** | **19** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
 The [issue ledger](coverage/issues.json) describes source defects and exclusions in the
 reviewed material. All 44 exercises of Chapter 1 are included. Chapter 2
-includes all 51 exercises, including the optional section. Fourteen literal
+includes all 51 exercises, including the optional section. Sixteen literal
 readings remain open. The two global claims in Corollary 2.2.3(a)
 have checked counterexamples and pointwise corrections. In §2.5 the
 empty and singleton spaces show where nonemptiness and nontriviality
@@ -172,5 +173,8 @@ a corrected statement. Section 8.1 is complete through Proposition
 8.1.10, including the two integral examples and the graph volume
 interpretation. Section 8.2 is checked through Remark 8.2.8,
 including Exercises 8.2.1 and 8.2.2. Monotone convergence, additivity,
-termwise integration and Exercise 8.2.3 are checked. The moving bump
-and Fatou’s lemma are next.
+termwise integration and Exercise 8.2.3 are checked. The moving bump,
+Fatou’s lemma, finiteness almost everywhere, Borel–Cantelli and Exercises
+8.2.4–5 are checked. Omitting measurability from Fatou and using a real
+codomain for an infinite value on PDF 190 have counterexamples and
+corrected statements. Exercise 8.2.6 is next.

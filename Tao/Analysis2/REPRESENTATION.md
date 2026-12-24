@@ -1384,3 +1384,23 @@ are read as Proposition 8.1.10(b) and (d) respectively, the
 simple addition and monotonicity results. Induction and increasing
 partial sums give the finite and countable sum formulas. The
 signed warning in Remark 8.2.12 refers to Exercise 8.3.4.
+
+## Section 8.2. Fatou, finite values and Borel–Cantelli
+
+Lemma 8.2.13 uses measurability without stating it. The corrected
+proof applies monotone convergence to the increasing tail infima.
+The literal omission is material. Even if one extends the formula
+of Definition 8.2.2 to arbitrary functions, finite unions of rational
+translates of the Chapter 7 selector give a counterexample on
+the unit interval. The finitely many shifts have a positive gap
+between any two distinct shifts. Therefore sufficiently small
+distinct rational translations produce disjoint copies of each
+stage inside a bounded interval. Every measurable subset of that
+stage must have measure zero. Thus each indicator has lower
+integral zero although their increasing limit has integral one.
+
+The null-set example on PDF 190 needs extended values. The
+real codomain fails on a singleton. The extended version follows
+by the almost-everywhere zero test after establishing measurability.
+For Borel–Cantelli, integrate the full series of indicators and
+use Lemma 8.2.14 to rule out infinite visits outside a null set.

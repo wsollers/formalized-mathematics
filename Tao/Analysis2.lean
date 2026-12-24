@@ -319,3 +319,9 @@ import Tao.Analysis2.Chapter08.MonotoneConvergence
 import Tao.Analysis2.Chapter08.NonnegativeLimits
 import Tao.Analysis2.Chapter08.NonnegativeAddition
 import Tao.Analysis2.Chapter08.NonnegativeSeries
+import Tao.Analysis2.Chapter08.MovingBump
+import Tao.Analysis2.Chapter08.Fatou
+import Tao.Analysis2.Chapter08.FiniteTranslates
+import Tao.Analysis2.Chapter08.FatouHypothesis
+import Tao.Analysis2.Chapter08.InfiniteValues
+import Tao.Analysis2.Chapter08.BorelCantelli
