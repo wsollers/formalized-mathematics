@@ -23,17 +23,19 @@ abbrev LeastCommonRefinement := @p110_l08
 
 theorem example_6_2_1 {B : Set (Set ℝ)} (basis : IsTopologicalBasis B) :
     generateFrom (preimage (Prod.snd : ℝ × ℝ → ℝ) '' B) ⊓
-    generateFrom (preimage (Prod.fst : ℝ × ℝ → ℝ) '' B) = inferInstance := by
-  rw [← (basis.induced Prod.snd).eq_generateFrom, ← (basis.induced Prod.fst).eq_generateFrom,
-    inf_comm]
-  rfl
+    generateFrom (preimage (Prod.fst : ℝ × ℝ → ℝ) '' B) =
+      (inferInstance : TopologicalSpace (ℝ × ℝ)) := by
+  rw [← induced_generateFrom_eq, ← induced_generateFrom_eq, ← basis.eq_generateFrom,
+    inf_comm] <;> rfl
 abbrev PlaneFromStripBases := @example_6_2_1
 
 theorem p110_l23 (point : ℝ × ℝ) (N : Set (ℝ × ℝ)) (near : N ∈ 𝓝 point) :
     ∃ radius > (0 : ℝ), (Prod.fst ⁻¹' Metric.ball point.1 radius) ∩
       (Prod.snd ⁻¹' Metric.ball point.2 radius) ⊆ N := by
   obtain ⟨radius,positive,inside⟩ := Metric.mem_nhds_iff.mp near
-  exact ⟨radius,positive,fun _ member => inside (max_lt member.1 member.2)⟩
+  refine ⟨radius,positive,fun y member => inside ?_⟩
+  rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff]
+  exact ⟨member.1, member.2⟩
 abbrev NeighborhoodContainsOpenSquare := p110_l23
 
 theorem theorem_6_2_1_filter (spaces : I → TopologicalSpace X) (F : Filter X) (x : X) :
@@ -52,6 +54,7 @@ theorem remark_6_2_1 (spaces : I → TopologicalSpace X) (x : X) (N : Set X)
     (near : N ∈ @nhds X (SupTopology spaces) x) :
     ∃ parts : Set (Set X), parts.Finite ∧ (∀ U ∈ parts, ∃ i, IsOpen[spaces i] U) ∧
       x ∈ ⋂₀ parts ∧ ⋂₀ parts ⊆ N := by
+  letI := SupTopology spaces
   obtain ⟨_,⟨parts,⟨finite,chosen⟩,rfl⟩,member,inside⟩ :=
     (isTopologicalBasis_of_subbasis (p109_l24 spaces).symm).mem_nhds_iff.mp near
   exact ⟨parts,finite,fun _ hu => mem_iUnion.mp (chosen hu),member,inside⟩
@@ -60,13 +63,21 @@ abbrev FiniteIntersectionRefinement := @remark_6_2_1
 theorem pseudoFamily {Y : ℕ → Type*} [spaces : ∀ i, TopologicalSpace (Y i)]
     [∀ i, PseudoMetrizableSpace (Y i)] (tests : ∀ i, X → Y i) :
     @PseudoMetrizableSpace X (SupTopology fun i => induced (tests i) (spaces i)) := by
+  letI := SupTopology fun i => induced (tests i) (spaces i)
+  haveI : PseudoMetrizableSpace (∀ i, Y i) := by
+    letI := fun i => pseudoMetrizableSpaceUniformity (Y i)
+    haveI := fun i => pseudoMetrizableSpaceUniformity_countably_generated (Y i)
+    infer_instance
   exact (inducing_iInf_to_pi tests).pseudoMetrizableSpace
 
 theorem theorem_6_2_2 (spaces : ℕ → TopologicalSpace X)
     (compatible : ∀ i, @PseudoMetrizableSpace X (spaces i)) :
     @PseudoMetrizableSpace X (SupTopology spaces) := by
-  simpa only [induced_id] using
-    (@pseudoFamily X (fun _ => X) spaces compatible (fun _ => id))
+  have identityFamily : (fun i => induced (id : X → X) (spaces i)) = spaces :=
+    funext fun i => @induced_id X (spaces i)
+  have diagonal := @pseudoFamily X (fun _ => X) spaces compatible (fun _ => id)
+  rw [identityFamily] at diagonal
+  exact diagonal
 abbrev CountableSupPseudometrizable := @theorem_6_2_2
 
 theorem p111_l05 (distances : ℕ → X → X → ℝ)
@@ -118,21 +129,20 @@ theorem problem_6_2_5 (sequence : ℕ → TopologicalSpace X)
     (compatible : ∀ n, @PseudoMetrizableSpace X (sequence n)) (index : ℕ)
     (metric : @MetrizableSpace X (sequence index)) :
     @MetrizableSpace X (SupTopology sequence) := by
-  haveI := theorem_6_2_2 sequence compatible
-  haveI := t2Space_antitone (iInf_le sequence index)
-    (@t2Space_of_metrizableSpace X _ metric)
   letI := SupTopology sequence
+  haveI := theorem_6_2_2 sequence compatible
+  haveI : T2Space X := t2Space_antitone (iInf_le sequence index)
+    (@t2Space_of_metrizableSpace X (sequence index) metric)
   infer_instance
 abbrev MetricMemberMakesMetricSup := @problem_6_2_5
 
 theorem problem_6_2_6 (sequence : ℕ → TopologicalSpace X)
     (countable : ∀ n, @FirstCountableTopology X (sequence n)) :
     @FirstCountableTopology X (SupTopology sequence) := by
-  constructor
-  intro x
+  refine @FirstCountableTopology.mk X (SupTopology sequence) fun x => ?_
   rw [SupTopology, p109_l21, nhds_iInf]
   haveI : ∀ n, IsCountablyGenerated (@nhds X (sequence n) x) :=
-    fun n => (countable n).nhds_generated_countable x
+    fun n => @FirstCountableTopology.nhds_generated_countable X (sequence n) (countable n) x
   infer_instance
 abbrev CountableSupFirstCountable := @problem_6_2_6
 
@@ -142,9 +152,14 @@ theorem problem_6_2_104_a (family : Set (TopologicalSpace X)) :
 abbrev SupIncludesEveryOpen := @problem_6_2_104_a
 
 theorem problem_6_2_105 (first : @T1Space X fine) (second : @T1Space X coarse) :
-    @T1Space X (fine ⊔ coarse) :=
-  t1Space_antitone (sup_le (@Chapter04.problem_4_1_5 X fine first)
-    (@Chapter04.problem_4_1_5 X coarse second)) (Chapter04.p067_l08 X)
+    @T1Space X (fine ⊔ coarse) := by
+  have cofiniteBound (topology : TopologicalSpace X) (closedPoints : @T1Space X topology) :
+      topology ≤ .cofinite := by
+    letI := topology
+    haveI := closedPoints
+    exact Chapter04.problem_4_1_5
+  exact t1Space_antitone (sup_le (cofiniteBound fine first) (cofiniteBound coarse second))
+    (Chapter04.p067_l08 X)
 abbrev InfPreservesClosedPoints := @problem_6_2_105
 
 theorem problem_6_2_106_a (separated : @T2Space X (fine ⊔ coarse))
@@ -163,9 +178,11 @@ theorem problem_6_2_107_a (different : fine ≠ coarse)
 abbrev DistinctHausdorffSupNotCompact := @problem_6_2_107_a
 theorem problem_6_2_107_b (different : fine ≠ coarse)
     (left : @CompactSpace X fine) (right : @CompactSpace X coarse) :
-    ¬ @T2Space X (fine ⊔ coarse) :=
-  fun separated => different ((Chapter05.p104_l14 le_sup_left left separated).trans
-    (Chapter05.p104_l14 le_sup_right right separated).symm)
+    ¬ @T2Space X (fine ⊔ coarse) := by
+  intro separated
+  have leftEq : fine = fine ⊔ coarse := Chapter05.p104_l14 le_sup_left left separated
+  have rightEq : coarse = fine ⊔ coarse := Chapter05.p104_l14 le_sup_right right separated
+  exact different (leftEq.trans rightEq.symm)
 abbrev DistinctCompactInfNotHausdorff := @problem_6_2_107_b
 
 end Wilansky.TopologyForAnalysis.Chapter06
