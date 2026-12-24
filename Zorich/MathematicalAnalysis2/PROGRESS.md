@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers §§9.1–9.6.2 (printed pp. 1–33,
-PDF 18:1–50:52). The next item is §9.6.3 on PDF 50.
+The source pass covers §§9.1–9.6.3 through Problem 2 (printed
+pp. 1–33, PDF 18:1–50:65). The next item is Problem 3 on PDF 51.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -25,7 +25,8 @@ Unreviewed material is outside the current counts.
 | §9.5.3 Problems and exercises | 44–45 | 13 | 0 | 1 | 14 |
 | §9.6.1 The limit of a mapping | 45–47 | 14 | 0 | 0 | 14 |
 | §9.6.2 Continuous mappings | 47–50 | 26 | 0 | 1 | 27 |
-| Cumulative | 18–50 | 403 | 6 | 14 | 423 |
+| §9.6.3 Problems and exercises, through Problem 2 | 50 | 6 | 0 | 0 | 6 |
+| Cumulative | 18–50 | 409 | 6 | 14 | 429 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -203,6 +204,10 @@ and connectedness, the intermediate value property and Cantor's
 theorem using the finite cover of half-radius balls. The extrema
 corollary needs a nonempty domain. Both the empty-set obstruction
 and the proof with that assumption are included.
+
+Section 9.6.3 Problems 1–2 distinguish continuous, open and
+bijective mappings. They include a finite counterexample when
+the target in Problem 2 is not Hausdorff.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

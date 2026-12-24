@@ -713,3 +713,11 @@ Theorem 4 first treats the surjection used in the text. Applying
 that argument to the map onto its range gives the general statement.
 The corollary uses the characterization of connected real sets in
 §9.4 with both endpoint orders and both endpoints included.
+
+For §9.6.3 Problems 1–2 the supplied counterexamples use two
+copies of the two-point set, one discrete and one indiscrete.
+The map between them preserves both underlying elements.
+For 1(b) use a different map, the surjection of the discrete
+pair onto a singleton. A map is a homeomorphism in these
+exercises if it is the forward function of a homeomorphism,
+as required by Definition 5.

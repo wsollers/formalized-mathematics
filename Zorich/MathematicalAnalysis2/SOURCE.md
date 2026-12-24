@@ -22,6 +22,7 @@ The scan and its extracts stay outside Git.
 | §9.5 Complete metric spaces | 38–45 | 21–28 |
 | §9.6.1 The limit of a mapping | 45–47 | 28–30 |
 | §9.6.2 Continuous mappings | 47–50 | 30–33 |
+| §9.6.3 Problems and exercises, through Problem 2 | 50 | 33 |
 
 Chapter 9 starts at printed page 1. The book continues the numbering
 of the first volume. The scan for this volume belongs to the earlier
