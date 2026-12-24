@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2.1 and §10.2.2 through Definition 3
-(printed pp. 1–52, PDF 18:1–69:24). The next passage begins at PDF 69:25.
+The source pass covers Chapter 9, §10.1, §10.2.1 and §10.2.2 through (10.25)
+(printed pp. 1–52, PDF 18:1–69:37). The next passage begins at PDF 69:38.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -34,8 +34,8 @@ Unreviewed material is outside the current counts.
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
 | §10.2.1 Definitions and examples | 66–68 | 22 | 1 | 0 | 23 |
-| §10.2.2 The norm of a transformation through Definition 3 | 68–69 | 2 | 0 | 0 | 2 |
-| Cumulative | 18–69 | 618 | 14 | 27 | 659 |
+| §10.2.2 The norm of a transformation through (10.25) | 68–69 | 3 | 0 | 0 | 3 |
+| Cumulative | 18–69 | 619 | 14 | 27 | 660 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -412,6 +412,10 @@ uses the images of the coordinate unit vectors.
 [TransformationNorm](Chapter10/TransformationNorm.lean).
 The supplied check of (10.24) verifies the value of the ratio
 and both least upper bound conditions for its supremum.
+
+[UnitVectorNorm](Chapter10/UnitVectorNorm.lean) follows the
+normalization in (10.25) (`formula_10_25`) and checks both
+directions of the passage to the supremum over unit vectors.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

@@ -1276,3 +1276,11 @@ The notation discussion at PDF 69:15–24 distinguishes vector
 norms from the transformation norm. Lean infers the ambient
 vector space in ‖x‖ from the type of x. The transformation norm
 is written explicitly as MultilinearTransformationNorm.
+
+In (10.25), PDF 69:25–37, each nonzero input is divided by its
+own norm. The positive real divisors embed isometrically into the
+real or complex scalar field. By multilinearity the norm of the
+normalized output is exactly the ratio from (10.24). Each tuple
+so obtained consists of unit vectors, and every unit tuple maps
+to itself. Both suprema are taken in the same extended order as
+Definition 3. No boundedness assumption is needed.
