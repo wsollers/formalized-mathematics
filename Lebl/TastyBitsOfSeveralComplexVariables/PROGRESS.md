@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 328 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 113 source records
+[issue register](coverage/issues.json) tracks the 112 source records
 that remain open.
 
 ## Source inventory
@@ -20,7 +20,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 254 | 8 | 3 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
-| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 197 | 4 | 26 |
+| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 198 | 4 | 25 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1830** | **104** | **113** |
+| **Total** | **371 of 371 exercise headings** | **1831** | **104** | **112** |
 
 ## Chapter00
 
@@ -1275,6 +1275,13 @@ handles higher degrees. Exhaustion gives scalar vanishing in every
 positive barred degree. The existing flag argument from Exercise 4.5.11
 then extends the intrinsic function one coordinate at a time. The
 left inverse of the chart gives the required dimension bound.
+
+For [Example 4.5.2](Chapter04/Examples.lean) on p. 146
+(`p146_l36`), expand the squared Euclidean length of (z, w) − (0, 1).
+The inequality |z|² + |w−1|² < 4 specifies the radius-two ball.
+Exercise 4.4.17 in bidegree (0, 1) gives the cited vanishing on this
+whole ball, including points whose first coordinate lies outside
+the radius-√3 section.
 
 The [Cousin II counterexample](Chapter04/Logarithms.lean) on p. 155
 (`p155_l22`) uses opposite slits in the first punctured line. A full turn

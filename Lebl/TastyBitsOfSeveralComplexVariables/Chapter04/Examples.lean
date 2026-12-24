@@ -1,4 +1,5 @@
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Affine
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.BallExhaustion
 
 noncomputable section
 namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter04
@@ -37,6 +38,19 @@ theorem example_4_5_2 :
   rw [abs_of_pos (by norm_num)]
   exact (Real.sqrt_le_iff.mpr ⟨by norm_num,by norm_num⟩)
 abbrev ShiftedBallSectionAndProjection := example_4_5_2
+
+/-- Page 146, line 36. Identify the ball in Example 4.5.2 with
+the Euclidean ball of radius two before applying Exercise 4.4.17. -/
+theorem p146_l36 : ∃ o : IsOpen shiftedBall, Subsingleton (Dolbeault o 0 1) := by
+  have same : shiftedBall = EuclideanBall (![0,1] : Space 2) 2 := by
+    ext z
+    simp only [shiftedBall,EuclideanBall,p014_l09,p013_l45,mem_setOf_eq,Fin.sum_univ_two,
+      Pi.sub_apply,Matrix.cons_val_zero,Matrix.cons_val_one,sub_zero,
+      Real.sqrt_lt' (show (0:ℝ) < 2 by norm_num)]
+    norm_num
+  rw [same]
+  exact exercise_4_4_17 _ (by norm_num) 0 le_rfl
+abbrev FirstVanishingOnShiftedBall := p146_l36
 
 theorem exercise_4_5_1 {f : ℂ → ℂ} (h : DifferentiableOn ℂ f (ball 0 (Real.sqrt 3))) :
     DifferentiableOn ℂ (fun x : Space 2 => f (3*x 0 / (3+x 1))) shiftedBall ∧
