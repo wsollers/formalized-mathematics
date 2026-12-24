@@ -127,7 +127,8 @@ theorem problem_6_3_102_c :
   refine ⟨spaces,fun _ => id,fun _ => surjective_id,fun opened => ?_⟩
   have first : IsOpen[⨅ i, induced id (spaces i)] {true} :=
     iInf_le (fun i => induced id (spaces i)) true _ (by rw [induced_id]; trivial)
-  have bad : IsOpen[⊤] ({true} : Set Bool) := by simpa [spaces] using opened _ first
+  have bad := opened _ first
+  rw [image_id, show spaces false = ⊤ from rfl] at bad
   rcases (isOpen_top_iff _).mp bad with empty | full
   · simp at empty
   · have : false ∈ ({true} : Set Bool) := full.symm ▸ mem_univ _
