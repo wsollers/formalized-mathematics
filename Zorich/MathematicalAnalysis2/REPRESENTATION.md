@@ -1408,3 +1408,8 @@ integrals up to x. The estimate from Example 3′ applied on [a,x]
 bounds each by the integral of the absolute value, hence by x − a.
 The maximum is at most b − a. Evaluating the image of the constant
 function one at b gives the reverse bound and (10.26) gives equality.
+
+PDF 71:30–31 invokes Definition 3. The product of the absolute
+values of nonzero inputs is positive and equals the absolute value
+of their product. Hence every admissible ratio is one. The tuple
+of ones realizes that value for every number of inputs.
