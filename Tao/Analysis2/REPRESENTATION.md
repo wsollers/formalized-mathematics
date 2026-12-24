@@ -912,9 +912,14 @@ integrand at convolution argument zero is unbounded on [−1,1].
 Every compact Riemann integral requires a bound on its support,
 and the integrand vanishes off that support.
 
-For C¹ factors
-the proof uses uniform first-order estimates, the Riemann integral
-and commutativity. No measure integral is needed for that identity.
+For C¹ factors, the derivative of g vanishes on the open complement
+of its support interval. Exercise 3.8.3 therefore gives uniform
+continuity of g′. The mean value theorem applied between x−t and
+y−t bounds the error in the linear approximation to g by η|y−x|
+for y sufficiently close to x, uniformly in t. If |f| ≤ M on its
+support interval [a,b], the Darboux integral comparison bounds the
+resulting difference quotient error by Mη(b−a). Letting η decrease
+gives the derivative f ∗ g′. Commutativity also gives f′ ∗ g.
 
 Remark 3.8.20 gives the exponential as a counterexample to extending
 the approximation theorem to all continuous functions on the line.

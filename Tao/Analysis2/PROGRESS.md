@@ -248,8 +248,10 @@ The derivative assertion in that remark needs extra regularity.
 The counterexample (`remark_3_8_12_derivative_counterexample`)
 now differentiates x² sin(1/x²) after a smooth cutoff and exhibits
 arbitrarily large derivative magnitudes on [−1,1]. The differentiated
-integrand has no compact Riemann integral. A corrected derivative
-formula for C¹ factors has also been checked.
+integrand has no compact Riemann integral. The corrected derivative
+formula for C¹ factors (`remark_3_8_12_derivative_corrected`)
+uses the local Darboux integral. The mean value theorem yields a
+uniform bound for the difference quotient error.
 
 All 37 exercises in Chapter 3 are proved. Theorem 3.8.3 includes the
 proof on PDF 77 and both density formulations. Exercise 4.7.10

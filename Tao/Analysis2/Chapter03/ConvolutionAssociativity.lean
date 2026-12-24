@@ -3,7 +3,7 @@ import Tao.Analysis1.Chapter11.Fundamental
 import Tao.Analysis2.Chapter03.DarbouxAssociativity
 
 /-! Agreement of the two integral representations for the remaining
-approximation and derivative estimates. The proof of Remark 3.8.12
+approximation estimates. The proof of Remark 3.8.12
 on associativity is in DarbouxAssociativity. -/
 
 namespace Tao.Analysis2.Chapter03
