@@ -125,3 +125,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.CompleteTransformationSpace
 import Zorich.MathematicalAnalysis2.Chapter10.TransformationArguments
 import Zorich.MathematicalAnalysis2.Chapter10.TransformationCurrying
 import Zorich.MathematicalAnalysis2.Chapter10.GroupingNorm
+import Zorich.MathematicalAnalysis2.Chapter10.IteratedTransformations

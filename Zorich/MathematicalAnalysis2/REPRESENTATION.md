@@ -1576,3 +1576,10 @@ ratio. The two inequalities for the suprema use joining and splitting respective
 Proposition 1 transfers continuity in both directions. The inverse identities and
 preservation of addition and scalar multiplication supply the verification left to the
 reader on lines 60–62. The norm on both spaces is the one proved in Proposition 2.
+
+PDF 76:63–66. Write the positive number of inputs as `n + 1`. Each unary
+transformation uses a one-tuple as its argument, with the identification of PDF 74:12–13.
+`Target` keeps the normed structure with each successive output space. Form the
+innermost one-input space first and proceed from right to left, applying Proposition 4
+at every split. For one input the identification is the identity, so no further
+split is needed. Composition of the resulting linear isometries preserves the norm.
