@@ -76,3 +76,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.RiemannScalars
 import Zorich.MathematicalAnalysis2.Chapter10.RiemannQuotient
 import Zorich.MathematicalAnalysis2.Chapter10.RiemannProducts
 import Zorich.MathematicalAnalysis2.Chapter10.QuotientProducts
+import Zorich.MathematicalAnalysis2.Chapter10.ReciprocalIntegrals

@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9 and §10.1 through Problem 5(c)
-(printed pp. 1–48, PDF 18:1–65:34). Problem 6 begins at PDF 65:35.
+The source pass covers Chapter 9 and §10.1
+(printed pp. 1–48, PDF 18:1–65:39). The next page is PDF 66.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -32,8 +32,8 @@ Unreviewed material is outside the current counts.
 | §10.1.1 Some examples of vector spaces in analysis | 58–59 | 14 | 1 | 1 | 16 |
 | §10.1.2 Norms in vector spaces | 59–61 | 41 | 0 | 0 | 41 |
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
-| §10.1.4 Problems and exercises through Problem 5(c) | 65 | 10 | 6 | 1 | 17 |
-| Cumulative | 18–65 | 593 | 13 | 27 | 633 |
+| §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
+| Cumulative | 18–65 | 594 | 13 | 27 | 634 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -309,6 +309,11 @@ Problem 5(c) (`exercise_10_1_5_c`) has a supplied proof in
 forces identification precisely up to equality almost everywhere.
 The integral product is well-defined on this quotient and satisfies
 all the inner product axioms.
+
+For Problem 6 (`exercise_10_1_6`), the supplied proof in
+[ReciprocalIntegrals](Chapter10/ReciprocalIntegrals.lean) applies
+(10.16) to the square root and its reciprocal. It proves the
+greatest lower bound (b − a)² and exhibits a minimizer.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

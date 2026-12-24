@@ -1112,3 +1112,12 @@ preserves the integral because the integrands agree off a null set.
 The proof checks conjugate symmetry, first-variable linearity and
 nonnegativity on representatives, then obtains nondegeneracy from
 the description of the zero class.
+
+In Problem 6, PDF 65:35–39, the function is continuous and nonzero
+on [a,b]. Values outside the segment play no role. By the intermediate
+value property the function has constant sign, so one may negate it
+without changing the product of the integrals. For positive f on
+a nondegenerate segment, the inner product (10.15) of √f and 1/√f
+equals b − a. Their diagonal terms are the integrals of f and 1/f.
+Thus (10.16) yields the desired bound. The constant function one
+attains it. The proof also covers a = b, when both integrals vanish.
