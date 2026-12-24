@@ -68,6 +68,13 @@
     {"id":"p043_l01","pdf":[43,43],"printed":["26","26"],"lines":[1,2],"reason":"Running head."},
     {"id":"p044_l01","pdf":[44,44],"printed":["27","27"],"lines":[1,2],"reason":"Running head."},
     {"id":"p044_l49","pdf":[44,44],"printed":["27","27"],"lines":[49,49],"reason":"Subsection heading."},
-    {"id":"p045_l01","pdf":[45,45],"printed":["28","28"],"lines":[1,2],"reason":"Running head."}
+    {"id":"p045_l01","pdf":[45,45],"printed":["28","28"],"lines":[1,2],"reason":"Running head."},
+    {"id":"p045_l16","pdf":[45,45],"printed":["28","28"],"lines":[16,27],"reason":"Section and subsection headings and overview."},
+    {"id":"p046_l01","pdf":[46,46],"printed":["29","29"],"lines":[1,2],"reason":"Running head."},
+    {"id":"p046_l15","pdf":[46,46],"printed":["29","29"],"lines":[15,19],"reason":"Comparison to the scalar and Euclidean cases and a subheading."},
+    {"id":"p046_l33","pdf":[46,46],"printed":["29","29"],"lines":[33,33],"reason":"Subheading."},
+    {"id":"p046_l46","pdf":[46,46],"printed":["29","29"],"lines":[46,50],"reason":"Introduction to oscillation and the Cauchy criterion."},
+    {"id":"p047_l01","pdf":[47,47],"printed":["30","30"],"lines":[1,2],"reason":"Running head."},
+    {"id":"p047_l08","pdf":[47,47],"printed":["30","30"],"lines":[8,8],"reason":"Introduction to Proposition 2."}
   ]
 }

@@ -654,3 +654,22 @@ every point regular, repeat the argument using the cutoff at a
 single point of [a,b]. The Taylor remainder estimate with zero
 bound gives an explicit polynomial centered at a. Empty and
 singleton intervals admit a constant polynomial directly.
+
+In §9.6.1 a base is a FilterBasis. As in Volume I the properness
+of the generated filter expresses that members are nonempty.
+Uniqueness and the complete-space criterion use this condition.
+The neighborhood formulas themselves apply even to the degenerate
+case of deleting an isolated point. In the non-Hausdorff example
+the common refinement is proper exactly because the neighborhoods
+at the chosen distinct points cannot be disjoint.
+
+Proposition 1 follows the base-member argument of Volume I,
+Chapter03.theorem_3_2_5, with a general topological target.
+Definition 2 uses Chapter03.osc, the extended diameter of an
+image, so unbounded images have infinite oscillation. Proposition 2
+uses Chapter03.p152_l29, the complete-metric form of the cited
+Chapter03.theorem_3_2_4, with the same restriction to real
+tolerances as in the scalar case. To check the last remark
+separately, necessity follows from the triangle inequality alone,
+and in every incomplete target a nonconvergent Cauchy sequence
+defeats sufficiency.
