@@ -348,3 +348,7 @@ import Tao.Analysis2.Chapter08.LebesgueEnvelopes
 import Tao.Analysis2.Chapter08.IntegrableSandwich
 import Tao.Analysis2.Chapter08.EnvelopeLimits
 import Tao.Analysis2.Chapter08.EnvelopeCriterion
+import Tao.Analysis2.Chapter08.RiemannPartition
+import Tao.Analysis2.Chapter08.DarbouxSteps
+import Tao.Analysis2.Chapter08.RiemannComparison
+import Tao.Analysis2.Chapter08.StrictExtension

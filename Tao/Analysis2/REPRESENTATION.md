@@ -1464,3 +1464,19 @@ guarantees finite bounds for the pointwise extremal functions on the
 domain. The difference has integral zero, so Exercise 8.3.3 yields
 agreement almost everywhere. Transfer across a null set supplies the
 previously unknown measurability and absolute integrability.
+
+## Section 8.4. Comparing the two integrals
+
+Use the bounded interval and Riemann integral of Analysis I, Chapter 11,
+transported to one coordinate. The common refinement of two step
+bounds gives the partition in Proposition 8.4.1. A cell can include
+either endpoint. The open and closed intervals have the same measure,
+so squeezing proves the assertion for every cell, including singletons.
+The empty cell contributes zero. Finite sums of real multiples of
+indicators allow either sign of each extremum.
+
+The rational indicator on the closed unit interval has unequal
+Riemann envelopes from Analysis I and is null almost everywhere.
+Finite rational hits show that even bounded monotone convergence
+can fail to yield a Riemann integrable limit. A separate indicator
+on the line uses the nonmeasurable selector from Chapter 7.

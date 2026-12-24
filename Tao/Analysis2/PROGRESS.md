@@ -73,7 +73,8 @@
 | 8 | §8.2 Exercises 8.2.6–10 on PDFs 191–192 | 14 | 0 | 0 |
 | 8 | §8.3 through Proposition 8.3.3 and all four exercises on PDFs 192–196 | 20 | 0 | 0 |
 | 8 | §8.3 Theorem 8.3.4 through Lemma 8.3.6 on PDFs 193–196 | 20 | 0 | 0 |
-| **Total** | **1691 records** | **1672** | **0** | **19** |
+| 8 | §8.4 and the previews on PDFs 158–159 and 197–198 | 13 | 0 | 0 |
+| **Total** | **1704 records** | **1685** | **0** | **19** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
@@ -151,8 +152,8 @@ piecewise continuity remark on PDF 158 omits boundedness. The
 counterexample and the bounded version are proved. The separate
 open Banach–Tarski item on PDF 159 has a precise statement and a
 proof of the conditional volume contradiction. The previews on
-PDF 158 lines 31–35 and PDF 159 lines 4–5 will
-be covered with the results on integration. Section 7.1 specifies
+PDF 158 lines 31–35 and PDF 159 lines 4–5 are
+covered in §8.4. Section 7.1 specifies
 the thirteen properties and proves their stated dependencies. The
 existence goal in Theorem 7.1.1 and the agreement on shared
 measurable sets from its uniqueness discussion are proved in §7.4. Section 7.2 through Lemma
@@ -183,4 +184,6 @@ codomain for an infinite value on PDF 190 have counterexamples and
 corrected statements. Exercises 8.2.6–10 complete §8.2, including
 the whole-line counterexample. Section 8.3 is checked, with all four
 exercises, dominated convergence for extended real functions and the
-upper and lower Lebesgue integral criterion. Section 8.4 is next.
+upper and lower Lebesgue integral criterion. Section 8.4 verifies
+agreement on bounded intervals and the rational indicator example.
+Section 8.5 on Fubini remains.
