@@ -39,7 +39,9 @@ theorem problem_5_4_208_a [T1Space X] (x : X) : PointWeight x ≤ PointCharacter
   apply characterLower
   intro B basis
   obtain ⟨U,opened,pin,small⟩ := weightWitness basis
-  exact (csInf_le (OrderBot.bddBelow _) ⟨U,opened,pin,rfl⟩).trans small
+  have weightBound : PointWeight x ≤ #U :=
+    csInf_le (OrderBot.bddBelow _) ⟨U,opened,pin,rfl⟩
+  exact weightBound.trans small
 abbrev PointWeightAtMostCharacter := @problem_5_4_208_a
 
 theorem problem_5_4_208_b_corrected [T1Space X] [RegularSpace X] [Nontrivial X] (x : X)
