@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1 and §10.2.1 through Example 7
-(printed pp. 1–50, PDF 18:1–67:22). The next passage begins at PDF 67:23.
+The source pass covers Chapter 9, §10.1 and §10.2.1 through Example 8
+(printed pp. 1–50, PDF 18:1–67:31). The next passage begins at PDF 67:32.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -33,8 +33,8 @@ Unreviewed material is outside the current counts.
 | §10.1.2 Norms in vector spaces | 59–61 | 41 | 0 | 0 | 41 |
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
-| §10.2.1 Definitions and examples through Example 7 | 66–67 | 13 | 1 | 0 | 14 |
-| Cumulative | 18–67 | 607 | 14 | 27 | 648 |
+| §10.2.1 Definitions and examples through Example 8 | 66–67 | 14 | 1 | 0 | 15 |
+| Cumulative | 18–67 | 608 | 14 | 27 | 649 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -381,6 +381,11 @@ The supplied proof for §10.2.1 Example 7 (`example_10_2_7`)
 in [BilinearCrossProduct](Chapter10/BilinearCrossProduct.lean)
 expands the three components of the cross product to check
 linearity in each argument.
+
+[DeterminantFunctional](Chapter10/DeterminantFunctional.lean)
+supplies the proof for §10.2.1 Example 8 (`example_10_2_8`).
+The determinant expansion reduces each summand to the product
+law of Example 5 and linearity of a basis coordinate.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

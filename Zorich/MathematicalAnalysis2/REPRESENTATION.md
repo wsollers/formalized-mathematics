@@ -1223,3 +1223,12 @@ for the cross product. Cyclic addition on Fin 3 lets one expression
 stand for the three components. Distributivity in each component
 proves additivity and homogeneity separately in the two vectors.
 The bilinear test of Example 6 works also for this vector target.
+
+At PDF 67:23–28, a basis indexed by Fin n records the stated
+dimension and identifies the coordinates of each vector. The
+matrix uses vectors as rows, exactly as printed. In the expansion
+the determinant of the transpose gives the same number and lets
+the permutation choose a column in each row. Replacing one input
+changes one factor per term. The separate linearity of the product
+established in Example 5 therefore applies. The permutation signs
+are fixed, so the two linearity laws pass to the finite sum.
