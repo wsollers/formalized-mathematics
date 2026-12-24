@@ -173,7 +173,6 @@
     {"id":"p197_l09","pdf":[197,197],"lines":[9,12],"issue":"Missing both an obstruction to injective uniformization and a precise resolution theorem; a resolution is not in general one open coordinate patch."},
     {"id":"example_6_8_1","pdf":[197,197],"lines":[16,32],"issue":"Need coordinate normalization, smooth division by the real transverse coordinate and transformation of the tangential Levi form."},
     {"id":"exercise_6_8_3","pdf":[198,198],"lines":[13,16],"issue":"A sum-of-squares cusp model requires a constancy argument on arbitrary singular germs, not just discs."},
-    {"id":"exercise_6_8_6","pdf":[200,200],"lines":[54,55],"issue":"Need local isolation at each marked point before applying the identity theorem along the disc."},
     {"id":"theorem_6_8_5","pdf":[201,201],"lines":[3,35],"issue":"Regularity at the marked point cannot be assumed for a general germ. Need extension across all its singular branches and the uniform real-analytic defining patch."},
     {"id":"corollary_6_8_6","pdf":[201,202],"lines":[36,5],"issue":"Need singular-germ extension and a compactness/maximum argument; the locus of such germs is not compact merely because its ambient hypersurface is compact."},
     {"id":"example_6_8_7_general","pdf":[202,202],"lines":[8,21],"issue":"The nonextension argument treats a complex line slice in dimension two; it does not prove the general smoothness and diameter assertions."},

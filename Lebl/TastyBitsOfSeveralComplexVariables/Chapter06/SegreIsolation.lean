@@ -249,4 +249,39 @@ theorem exercise_6_8_5 (h : p198_l20 U M ρ) (m : p ∈ M)
 abbrev StrongSegreIsolation := @exercise_6_8_5
 
 
+/-- Exercise 6.8.6. Restrict the disc to one coordinate neighborhood.
+Segre isolation makes it constant there, hence on its entire domain. -/
+theorem exercise_6_8_6
+    (strong : ∀ q ∈ M, ∃ (W : Set (Space n)) (s : Space n → ℝ)
+        (R : Space n × Space n → ℂ), q ∈ W ∧ p198_l20 W (W ∩ M) s ∧
+        AnalyticOnNhd ℂ R (W ×ˢ p198_l25 W) ∧
+        (∀ z ∈ W, R (z,bar z) = s z) ∧ leviTest true s q)
+    {D : Set ℂ} {φ : ℂ → Space n} (domain : Chapter00.Domain D)
+    (hol : DifferentiableOn ℂ φ D) (inside : MapsTo φ D M) :
+    ∀ x ∈ D, ∀ y ∈ D, φ y = φ x := by
+  intro x hx
+  obtain ⟨W,s,R,base,definer,polar,eqn,positive⟩ := strong (φ x) (inside hx)
+  have iso := exercise_6_8_5 definer ⟨base,inside hx⟩ polar eqn positive
+  have cont := (hol.differentiableAt (domain.1.mem_nhds hx)).continuousAt
+  obtain ⟨δ,dp,small⟩ := Metric.mem_nhds_iff.mp
+    (inter_mem (domain.1.mem_nhds hx) (cont.preimage_mem_nhds (definer.1.1.mem_nhds base)))
+  have maps : MapsTo φ (ball x δ) W := fun _ ht => (small ht).2
+  have sub : ball x δ ⊆ D := fun _ ht => (small ht).1
+  have zero (t) (ht : t ∈ ball x δ) : R (φ t,bar (φ t)) = 0 := by
+    have member : φ t ∈ W ∩ M := ⟨maps ht,inside (sub ht)⟩
+    rw [definer.2.2.1] at member
+    rw [eqn _ member.1,member.2]
+    simp
+  have fiber := proposition_6_8_4 ⟨isOpen_ball,isConnected_ball dp⟩ polar.differentiableOn
+    (hol.mono sub) maps zero (mem_ball_self dp)
+  have constant : φ =ᶠ[𝓝 x] fun _ => φ x := by
+    filter_upwards [ball_mem_nhds x dp,cont.eventually iso] with t ht he
+    have member : φ t ∈ p198_l35 W R (φ x) ∩ (W ∩ M) :=
+      ⟨fiber ⟨t,ht,rfl⟩,maps ht,inside (sub ht)⟩
+    exact (Iff.of_eq he).mp member
+  exact fun _ hy => (hol.analyticOnNhd domain.1).eqOn_of_preconnected_of_eventuallyEq
+    analyticOnNhd_const domain.2.isPreconnected hx constant hy
+abbrev NoDiscInStronglyPseudoconvexHypersurface := @exercise_6_8_6
+
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter06

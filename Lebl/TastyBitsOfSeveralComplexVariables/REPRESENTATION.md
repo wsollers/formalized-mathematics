@@ -652,6 +652,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   of sets at the base point. Hermitian symmetry gives equal real
   parts for the two pure slices. The Hessian calculation keeps
   their two arguments separate until it takes the real part.
+- Exercise 6.8.6 (p. 200) allows a different defining equation
+  and polarization near each point. The parameter may range over
+  any connected open subset of the complex plane, including the
+  unit disc. Constancy is expressed as equality at every pair of
+  parameter values.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**
