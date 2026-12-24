@@ -100,3 +100,8 @@ import Tao.Analysis2.Chapter04.ComplexReciprocal
 import Tao.Analysis2.Chapter04.ComplexMetric
 import Tao.Analysis2.Chapter04.ComplexLimits
 import Tao.Analysis2.Chapter04.ComplexSigns
+import Tao.Analysis2.Chapter04.ComplexConvergence
+import Tao.Analysis2.Chapter04.ComplexPowerSeries
+import Tao.Analysis2.Chapter04.ComplexRatioTest
+import Tao.Analysis2.Chapter04.ComplexExponential
+import Tao.Analysis2.Chapter04.ComplexLogRadius

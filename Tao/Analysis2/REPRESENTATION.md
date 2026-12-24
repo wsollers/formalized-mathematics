@@ -736,3 +736,18 @@ The real component limits use this identification and the arithmetic
 limits of Volume I. The sign argument keeps all four proposed axioms.
 Trichotomy, negation and multiplicativity already force the
 contradiction.
+
+## §4.6 Complex power series
+
+Pointwise convergence, uniform convergence and ordered sums have
+componentwise characterizations. For power series the norm coefficients
+give the radius. A geometric comparison proves the exterior divergence
+criterion. The complex ratio test uses the strict upper and lower
+ratio criteria from Volume I applied to the moduli.
+
+After absolute convergence has been proved, a diagonal product of sums
+and the complex binomial identity yield the exponential addition law.
+Conjugation acts on the partial sums. The bridge to `Complex.exp`
+comes after these arguments. At any nonzero center the usual logarithm
+coefficients give a finite radius independent of the constant term.
+The book leaves the global theory of complex logarithms aside.
