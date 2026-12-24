@@ -69,7 +69,9 @@ theorem p258_l07 {X Z : Type u} [space : MetricSpace X] [MetricSpace Z] [Complet
   rw [sInter_range, ← cover] at enhanced
   obtain ⟨metric, same, complete⟩ := enhanced
   obtain ⟨identity⟩ := p257_l04_topological same
-  exact ⟨range embed, metric, complete, ⟨chart.trans identity.symm⟩⟩
+  exact ⟨range embed, metric, complete,
+    ⟨@Homeomorph.trans _ _ _ _ _ (underlyingTopology metric) chart
+      (@Homeomorph.symm _ _ (underlyingTopology metric) _ identity)⟩⟩
 abbrev CompleteMetrizabilityIsTheDenseOpenIntersectionConditionInACompletion := @p258_l07
 
 end OSearcoid.MetricSpaces.Chapter13
