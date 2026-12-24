@@ -59,13 +59,14 @@ theorem theorem_7_1_2_iii : CountablyCompactSpace X ↔
   rw [theorem_7_1_2_ii]
   constructor
   · intro clusters S infinite
-    let sample : ℕ → X := Subtype.val ∘ infinite.natEmbedding
+    let enumeration := Set.Infinite.natEmbedding S infinite
+    let sample : ℕ → X := Subtype.val ∘ enumeration
     obtain ⟨point, cluster⟩ := clusters sample
     have distinct : Function.Injective sample :=
-      Subtype.val_injective.comp infinite.natEmbedding.injective
+      Subtype.val_injective.comp enumeration.injective
     refine ⟨point, fun U near => (injective_cluster_omega distinct cluster U near).mono ?_⟩
     rintro _ ⟨inside, n, rfl⟩
-    exact ⟨inside, (infinite.natEmbedding n).property⟩
+    exact ⟨inside, (enumeration n).property⟩
   · intro many sequence
     rcases (range sequence).finite_or_infinite with finite | infinite
     · obtain ⟨point, _, cluster⟩ := finite.isCompact.exists_mapClusterPt_of_frequently
@@ -132,7 +133,7 @@ theorem problem_7_1_7 : letI := rayTopology
   rcases (rayOpen V).1 opened with rfl | rfl | ⟨bound, rfl⟩
   · exact (notMem_empty _ contains).elim
   · trivial
-  · exact lt_trans contains zero_lt_one
+  · exact mem_Ioi.mpr (lt_trans (mem_Ioi.mp contains) zero_lt_one)
 abbrev RaySingletonAccumulates := problem_7_1_7
 
 theorem problem_7_1_8 [SecondCountableTopology X] (large : ¬ S.Countable) :
@@ -155,10 +156,11 @@ theorem problem_7_1_116_hint [T1Space X] (failure : ¬ CountablyCompactSpace X) 
   rw [theorem_7_1_2_iv] at failure
   push Not at failure
   obtain ⟨A, infinite, noCluster⟩ := failure
-  let sample : ℕ → X := Subtype.val ∘ infinite.natEmbedding
+  let enumeration := Set.Infinite.natEmbedding A infinite
+  let sample : ℕ → X := Subtype.val ∘ enumeration
   have distinct : Function.Injective sample :=
-    Subtype.val_injective.comp infinite.natEmbedding.injective
-  have inside : range sample ⊆ A := range_subset_iff.2 fun n => (infinite.natEmbedding n).property
+    Subtype.val_injective.comp enumeration.injective
+  have inside : range sample ⊆ A := range_subset_iff.2 fun n => (enumeration n).property
   have none (y : X) (accumulates : AccPt y (𝓟 (range sample))) : False :=
     noCluster y (accumulates.mono (principal_mono.2 inside))
   exact ⟨_, countable_range sample, infinite_range_of_injective distinct,
