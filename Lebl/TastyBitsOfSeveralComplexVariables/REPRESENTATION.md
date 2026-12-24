@@ -599,6 +599,10 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   polydisc is in the coordinate sup norm. A smooth closed form of
   bidegree (p,q+1) is a family of closed columns indexed by `Slot n p`.
   The result packages the primitives in a `Biform` of bidegree (p,q).
+- For Exercise 4.4.17, `PrimitiveExhaustion` records the nested open
+  sets, solvability on the preceding set, and holomorphic approximation
+  there. The Euclidean ball construction verifies all three conditions
+  for any center and positive radius. The result includes the unit ball.
 - An `AffineChart k n` has a split injection and a chosen left inverse.
   Its intrinsic dimension is k, not n−k. The adapted face has coordinate
   zero fixed to a complex constant; `Fin.succEmb` inserts the remaining
