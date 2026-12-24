@@ -1,3 +1,4 @@
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter01.Kernels
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.HullExamples
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Oka
 
@@ -153,6 +154,153 @@ theorem p100_l12 (o : IsOpen U) (proper : U ≠ univ) (k : p090_l48 K U)
 
 abbrev RotatedBoundaryPolydisc := @p100_l12
 
+-- The Cauchy bound is needed only at the center to obtain absolute
+-- convergence. The geometric series in the coordinate ratios is its
+-- majorant. Chapter 1 then gives holomorphy and normal convergence.
+private lemma seriesFromCenter {a : Space n} {r : Radius n} {M : ℝ}
+    (bound : ∀ α, ‖p018_l62 α f a‖ ≤ (p018_l82 α : ℝ) * M / ∏ i, r.val i ^ α i) :
+    ∃ F, DifferentiableOn ℂ F (definition_1_1_1 a r) ∧
+      (∀ z ∈ definition_1_1_1 a r, p019_l57 (p022_l31 f a) a z (F z)) ∧
+      ∀ L ⊆ definition_1_1_1 a r, IsCompact L →
+        p020_l03 (fun α z => p019_l30 (p022_l31 f a) a z α) L := by
+  let F (z) := ∑' α, p019_l30 (p022_l31 f a) a z α
+  have sums (z) (hz : z ∈ definition_1_1_1 a r) : p019_l57 (p022_l31 f a) a z (F z) := by
+    let q : Space n := fun i => (z i - a i) / (r.val i : ℂ)
+    have ratio (i) : ‖q i‖ = ‖z i - a i‖ / r.val i := by
+      simp [q,abs_of_pos (r.property i)]
+    have inside : q ∈ UnitPolydisc n := p013_l32.mpr fun i => by
+      rw [ratio,div_lt_one (r.property i)]
+      exact mem_ball_iff_norm.mp (hz i)
+    apply Summable.hasSum
+    apply Summable.of_norm_bounded ((p020_l05 inside).summable.norm.mul_left M)
+    intro α
+    have positive : 0 < (p018_l82 α : ℝ) := by
+      unfold p018_l82
+      exact_mod_cast Finset.prod_pos fun i _ => Nat.factorial_pos _
+    rw [p019_l30,p022_l31,norm_mul,norm_mul,norm_inv,Complex.norm_natCast,p018_l40,p018_l40]
+    refine (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (bound α)
+      (by positivity)) (by positivity)).trans_eq ?_
+    simp only [ratio,Pi.sub_apply,div_pow,Finset.prod_div_distrib]
+    simp only [div_eq_mul_inv]
+    field_simp
+  have hol := exercise_1_2_2 sums
+  refine ⟨F,joint (box_open _ _) hol,sums,fun L sub compact => ?_⟩
+  rw [p022_l39 sums]
+  exact (exercise_1_2_3 (ordinary a r) hol L sub compact).2
+
+-- In rotated coordinates the mixed partial is holomorphic as a
+-- function of the center. Compose it with the inverse rotation before
+-- applying the defining bound of the original hull.
+private lemma transferCauchy (o : IsOpen U) (hx : x ∈ definition_2_6_1 U K)
+    (T : Space n ≃L[ℂ] Space n) (r : Radius n)
+    (safe : p090_l48 ((fun p : Space n × Space n => p.1 + T p.2) ''
+      (K ×ˢ definition_1_1_1 0 r)) U) (df : DifferentiableOn ℂ f U) :
+    ∃ M : ℝ, 0 < M ∧ ∀ α, ∀ y ∈ insert x K,
+      ‖p018_l62 α (f ∘ T) (T.symm y)‖ ≤ (p018_l82 α : ℝ) * M / ∏ i, r.val i ^ α i := by
+  let W := (fun p : Space n × Space n => p.1 + T p.2) '' (K ×ˢ definition_1_1_1 0 r)
+  obtain ⟨A,bd⟩ := safe.1.exists_bound_of_continuousOn (df.continuousOn.mono safe.2)
+  let M := max A 1
+  have op : IsOpen (T ⁻¹' U) := o.preimage T.continuous
+  have regular : DifferentiableOn ℂ (f ∘ T) (T ⁻¹' U) :=
+    df.comp T.differentiable.differentiableOn (fun _ h => h)
+  have fit (y) (hy : y ∈ K) : MapsTo T (closure (definition_1_1_1 (T.symm y) r)) (closure W) := by
+    apply MapsTo.closure _ T.continuous
+    intro z hz
+    have hit : z - T.symm y ∈ definition_1_1_1 0 r := by
+      intro i
+      rw [Pi.zero_apply,mem_ball_zero_iff]
+      exact mem_ball_iff_norm.mp (hz i)
+    exact ⟨(y,z - T.symm y),⟨hy,hit⟩,by simp⟩
+  refine ⟨M,zero_lt_one.trans_le (le_max_right _ _),fun α => ?_⟩
+  have mixed : definition_1_1_2 (T ⁻¹' U) (p018_l62 α (f ∘ T)) := by
+    unfold p018_l62
+    induction word α with
+    | nil => exact of_joint op regular
+    | cons i l ih => exact partial_holo op ih i
+  have derivative : DifferentiableOn ℂ (p018_l62 α (f ∘ T) ∘ T.symm) U := by
+    apply (joint op mixed).comp T.symm.differentiable.differentiableOn
+    exact fun _ hy => by simpa using hy
+  have estimate (y) (hy : y ∈ K) :
+      ‖p018_l62 α (f ∘ T) (T.symm y)‖ ≤ (p018_l82 α : ℝ) * M / ∏ i, r.val i ^ α i := by
+    have sub : closure (definition_1_1_1 (T.symm y) r) ⊆ T ⁻¹' U :=
+      fun _ hz => safe.2 (fit y hy hz)
+    refine proposition_1_2_2_estimate (regular.continuousOn.mono sub)
+      (of_joint (box_open _ _) (regular.mono (subset_closure.trans sub))) α ?_
+    intro z hz
+    have closed : z ∈ closure (definition_1_1_1 (T.symm y) r) := by
+      rw [closed_box]
+      exact fun i => sphere_subset_closedBall (hz i)
+    exact (bd _ (fit y hy closed)).trans (le_max_left _ _)
+  rintro y (rfl|hy)
+  · exact hx.2 _ derivative _ estimate
+  · exact estimate y hy
+
+-- Pages 100–101. The small patch used for agreement depends only
+-- on the box and U. The series and its Cauchy constant depend on f.
+theorem p100_l41 (o : IsOpen U) (hx : x ∈ definition_2_6_1 U K)
+    (T : Space n ≃L[ℂ] Space n) (r : Radius n)
+    (safe : p090_l48 ((fun p : Space n × Space n => p.1 + T p.2) ''
+      (K ×ˢ definition_1_1_1 0 r)) U) :
+    let a := T.symm x
+    let D := definition_1_1_1 a r
+    ∃ V, x ∈ V ∧ patch U (T.symm ⁻¹' D) V ∧
+      ∀ f : Space n → ℂ, DifferentiableOn ℂ f U → ∃ (M : ℝ) (F : Space n → ℂ), 0 < M ∧
+        (∀ α, ∀ y ∈ insert x K, ‖p018_l62 α (f ∘ T) (T.symm y)‖ ≤
+          (p018_l82 α : ℝ) * M / ∏ i, r.val i ^ α i) ∧
+        DifferentiableOn ℂ F D ∧ EqOn (F ∘ T.symm) f V ∧
+        (∀ z ∈ D, p019_l57 (p022_l31 (f ∘ T) a) a z (F z)) ∧
+        ∀ L ⊆ D, IsCompact L →
+          p020_l03 (fun α z => p019_l30 (p022_l31 (f ∘ T) a) a z α) L := by
+  intro a D
+  have center : a ∈ D := fun i => mem_ball_self (r.property i)
+  have op : IsOpen D := box_open _ _
+  have convex : Convex ℝ D := by
+    rw [show D = univ.pi (fun i => ball (a i) (r.val i)) by
+      ext; simp [D,definition_1_1_1]]
+    exact convex_pi fun _ _ => convex_ball _ _
+  have within : a ∈ T ⁻¹' U := by simpa [a] using hx.1
+  obtain ⟨δ,pos,sub⟩ := Metric.nhds_basis_closedBall.mem_iff.mp
+    ((op.inter (o.preimage T.continuous)).mem_nhds ⟨center,within⟩)
+  let V := T.symm ⁻¹' ball a δ
+  have point : x ∈ V := mem_ball_self pos
+  have fit : V ⊆ U ∩ T.symm ⁻¹' D := by
+    intro y hy
+    obtain ⟨left,right⟩ := sub (ball_subset_closedBall (show T.symm y ∈ ball a δ from hy))
+    exact ⟨by simpa using right,left⟩
+  have result (f : Space n → ℂ) (df : DifferentiableOn ℂ f U) :
+      ∃ (M : ℝ) (F : Space n → ℂ), 0 < M ∧
+        (∀ α, ∀ y ∈ insert x K, ‖p018_l62 α (f ∘ T) (T.symm y)‖ ≤
+          (p018_l82 α : ℝ) * M / ∏ i, r.val i ^ α i) ∧
+        DifferentiableOn ℂ F D ∧ EqOn (F ∘ T.symm) f V ∧
+        (∀ z ∈ D, p019_l57 (p022_l31 (f ∘ T) a) a z (F z)) ∧
+        ∀ L ⊆ D, IsCompact L →
+          p020_l03 (fun α z => p019_l30 (p022_l31 (f ∘ T) a) a z α) L := by
+    obtain ⟨M,positive,bound⟩ := transferCauchy o hx T r safe df
+    obtain ⟨F,hol,sums,normal⟩ := seriesFromCenter (r := r) (a := a) (f := f ∘ T)
+      (M := M) (fun α => bound α x (mem_insert _ _))
+    refine ⟨M,F,positive,bound,hol,?_,sums,normal⟩
+    let ρ : Radius n := ⟨fun _ => δ,fun _ => pos⟩
+    have eq : definition_1_1_1 a ρ = ball a δ := p013_l21 _ pos
+    have small : closure (definition_1_1_1 a ρ) ⊆ T ⁻¹' U := by
+      rw [eq,closure_ball _ pos.ne']
+      exact sub.trans inter_subset_right
+    have regular : DifferentiableOn ℂ (f ∘ T) (T ⁻¹' U) :=
+      df.comp T.differentiable.differentiableOn (fun _ h => h)
+    have localSum := (theorem_1_2_1 (regular.continuousOn.mono small)
+      (of_joint (box_open _ _) (regular.mono (subset_closure.trans small)))).1
+    intro y hy
+    have hit : T.symm y ∈ definition_1_1_1 a ρ := by rw [eq]; exact hy
+    have agree := (sums (T.symm y) (fit hy).2).unique (localSum _ hit)
+    simpa only [Function.comp_apply,T.apply_symm_apply] using agree
+  refine ⟨V,point,⟨isOpen_ball.preimage T.symm.continuous,⟨x,point⟩,fit,
+    ⟨op.preimage T.symm.continuous,T.symm.toHomeomorph.isConnected_preimage.mpr
+      (convex.isConnected ⟨a,center⟩)⟩,?_⟩,result⟩
+  intro f df
+  obtain ⟨_,F,_,_,hol,agree,_⟩ := result f df
+  exact ⟨F ∘ T.symm,hol.comp T.symm.differentiable.differentiableOn (fun _ h => h),agree⟩
+
+abbrev RotatedTaylorContinuation := @p100_l41
+
 end RotatedBoxes
 
 private def directionalTerm (f : Space n → ℂ) (k : ℕ) (y v : Space n) :=
@@ -238,13 +386,16 @@ theorem theorem_2_6_3_i_ii (h : definition_2_1_1 U) (proper : U ≠ univ) : p100
   intro K k r
   refine ⟨fun b x hx => ?_,fun d y hy => d y ⟨k.subset hy,fun _ _ _ l => l y hy⟩⟩
   by_contra! bad
-  obtain ⟨y,hy,_⟩ := exists_mem_frontier_infDist_compl_eq_dist hx.1 proper
-  have ne : (euclid n '' frontier U).Nonempty := ⟨_,mem_image_of_mem _ hy⟩
-  obtain ⟨_,⟨z,hz,rfl⟩,l⟩ := (infDist_lt_iff ne).mp bad
-  obtain ⟨s,ds,sr⟩ := exists_between l
-  have ps := dist_nonneg.trans_lt ds
-  obtain ⟨V,_,p⟩ := directional_extension h.1.1 k hx (ps.trans sr) b ps sr
-  exact hz.2 (by rw [h.1.1.interior_eq]; exact h.2 _ V p (mem_ball'.mpr ds))
+  obtain ⟨T,R,_,z,_,_,inBox,boundary,safe⟩ := p100_l12 h.1.1 proper k hx b bad
+  obtain ⟨V,_,branch,_⟩ := p100_l41 h.1.1 hx T R safe
+  apply boundary.2
+  rw [h.1.1.interior_eq]
+  apply h.2 _ V branch
+  change T.symm (x + T z) ∈ definition_1_1_1 (T.symm x) R
+  rw [map_add,T.symm_apply_apply]
+  intro i
+  rw [Pi.add_apply,mem_ball,dist_eq_norm,add_sub_cancel_left]
+  exact mem_ball_zero_iff.mp (inBox i)
 abbrev HullCannotApproachBoundary := @theorem_2_6_3_i_ii
 
 theorem theorem_2_6_3 (d : Chapter00.p006_l08 U) (proper : U ≠ univ) :

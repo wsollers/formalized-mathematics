@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 266 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 204 source records
+[issue register](coverage/issues.json) tracks the 203 source records
 that remain open.
 
 ## Source inventory
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 335 | 18 | 24 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 336 | 18 | 23 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1727** | **103** | **204** |
+| **Total** | **371 of 371 exercise headings** | **1728** | **103** | **203** |
 
 ## Chapter00
 
@@ -80,8 +80,8 @@ The drafts distinguish continuation on a common patch from extension on
 the entire original set. They include Hartogs figures and the triangle,
 tangent spaces and curvature under changes of defining equation, harmonic
 comparison, holomorphic pullback, disc deformation and the four Hartogs
-criteria. The Cartan–Thullen argument uses directional Taylor estimates
-on a Euclidean ball instead of the rotated-box construction. For complete
+criteria. The Cartan–Thullen argument uses the rotated polydisc and
+multi-index Cauchy estimates from the text. For complete
 Reinhardt domains the drafts relate logarithmic convexity, a single power
 series, domains of holomorphy and Hartogs pseudoconvexity.
 
@@ -92,6 +92,15 @@ all moduli of this axis vector by one common positive amount. By
 continuity its corner is still inside the available Euclidean radius.
 The translates of the closed box over the closure of K form a compact
 subset of the domain.
+
+The [Cauchy estimates](Chapter02/CartanThullen.lean) on pp. 100–101
+(`p100_l41`) use one bound per function on the compact union of closed
+translates. The hull inequality transfers the estimates for all mixed
+derivatives to the hull point. The geometric series in the coordinate
+ratios gives absolute convergence in the rotated box. Chapter 1 gives
+normal convergence on compact sets and agreement on a smaller box
+common to all functions. Theorem 2.6.3 (i) ⇒ (ii) now applies this
+continuation at the boundary point selected in Figure 2.17.
 
 The [counterexample to Exercise 2.1.16](Chapter02/CartanThullen.lean)
 (p. 53, `exercise_2_1_16_counterexample`) uses the open parameter
@@ -703,8 +712,7 @@ In the [supplied proof for a positive multiplier](Chapter02/Collars.lean)
 to the barrier. Its Hessian is locally bounded, so increasing the quadratic
 coefficient absorbs this error uniformly in all complex directions.
 
-**Open:** The Cauchy estimates for the rotated box remain incomplete.
-The implication from a Hartogs exhaustion to
+**Open:** The implication from a Hartogs exhaustion to
 holomorphic convexity remains open. The ledger also retains problematic
 assertions, including missing
 nontriviality and dimension hypotheses in Exercises 2.1.5, 2.3.24, 2.5.3
