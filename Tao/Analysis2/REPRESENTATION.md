@@ -968,3 +968,23 @@ endpoints. The projection minimizes the squared error by the same
 inner product calculation as in the continuous case. The ramps of
 Exercise 5.2.5 and their trigonometric approximations make this
 minimum tend to zero. Finite Plancherel then gives the full identity.
+
+## §6.1 Linear transformations
+
+The index k of Fin n is the printed index k+1. Dimensions are
+positive. Rows use EuclideanSpace with its distance identified with
+the coordinate metric from §1.1. Columns have a distinct n by one
+matrix type. The transposition is an invertible additive and
+homogeneous map. Matrix products are defined by the finite sums,
+and the action on a row passes through its column transpose.
+
+Linearity is the conjunction of the two stated laws. The matrix of
+basis images gives the correspondence. A family with unique
+coordinates is a basis. Scaling the standard family by distinct
+positive integers gives infinitely many examples. Scaling only the
+source changes even the matrix representing the identity.
+
+The estimate in Exercise 6.1.4 follows from the triangle inequality
+and Chapter 1 coordinate bounds. The sum in the hint is zero for the
+zero matrix. Increasing it by one gives the requested strict positivity.
+The resulting distance estimate gives continuity directly.

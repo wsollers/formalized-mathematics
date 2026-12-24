@@ -48,13 +48,14 @@
 | 5 | §5.5 Theorems 5.5.1, 5.5.3 and 5.5.4 on PDF 120–122 | 18 | 0 | 1 |
 | 5 | §5.5 Remark 5.5.2 and Exercise 5.5.4 on PDF 121, 123–124 | 5 | 0 | 0 |
 | 5 | §5.5 Exercises 5.5.1–3, 5–6 on PDF 123–125 and the extension on PDF 115 | 15 | 0 | 0 |
-| **Total** | **1068 records** | **1058** | **0** | **10** |
+| 6 | §6.1 Linear transformations on PDF 126–132 | 42 | 0 | 1 |
+| **Total** | **1111 records** | **1100** | **0** | **11** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
 The [issue ledger](coverage/issues.json) describes source defects and exclusions in the
 reviewed material. All 44 exercises of Chapter 1 are included. Chapter 2
-includes all 51 exercises, including the optional section. Ten literal
+includes all 51 exercises, including the optional section. Eleven literal
 readings remain open. The two global claims in Corollary 2.2.3(a)
 have checked counterexamples and pointwise corrections. In §2.5 the
 empty and singleton spaces show where nonemptiness and nontriviality
@@ -102,4 +103,8 @@ Exercises 5.5.1 and 5.5.2 are checked, including both reciprocal power sums.
 All 21 exercises of Chapter 5 are proved. The extension to the square
 wave mentioned in the aside on PDF 115 has supplied inversion in
 mean square and a Plancherel identity.
-Only the page map has been recorded for Chapters 6–8.
+
+Section 6.1 is checked with all four exercises. The hint to 6.1.4
+needs a positive bound when the matrix is zero. Both the exact
+estimate and the adjustment by one are proved. Section 6.2 is next.
+Only the page map has been recorded for Chapters 7–8.

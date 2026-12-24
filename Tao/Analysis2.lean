@@ -174,3 +174,9 @@ import Tao.Analysis2.Chapter05.GeneralPeriod
 import Tao.Analysis2.Chapter05.SquareWaveInnerProduct
 import Tao.Analysis2.Chapter05.SquareWaveProjection
 import Tao.Analysis2.Chapter05.SquareWaveFourier
+import Tao.Analysis2.Chapter06.RowVectors
+import Tao.Analysis2.Chapter06.LinearTransformations
+import Tao.Analysis2.Chapter06.MatrixAction
+import Tao.Analysis2.Chapter06.MatrixCorrespondence
+import Tao.Analysis2.Chapter06.ScaledBasis
+import Tao.Analysis2.Chapter06.BoundedTransformations
