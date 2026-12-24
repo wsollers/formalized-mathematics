@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 313 modules and the book aggregate is
+The build target for all 314 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 124 source records
+[issue register](coverage/issues.json) tracks the 123 source records
 that remain open.
 
 ## Source inventory
@@ -24,11 +24,11 @@ counts each source item once, excluding helpers and aliases.
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
-| AppendixB | Results from one complex variable, PDF/printed 204–215 | 139 | 13 | 12 |
+| AppendixB | Results from one complex variable, PDF/printed 204–215 | 140 | 13 | 11 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1816** | **104** | **124** |
+| **Total** | **371 of 371 exercise headings** | **1817** | **104** | **123** |
 
 ## Chapter00
 
@@ -1738,6 +1738,23 @@ maximum principles, normalized Riemann maps and disc automorphisms,
 normal families, poles and residues, the weighted argument principle,
 Rouché and Hurwitz, holomorphic reflection, and infinite product criteria.
 
+The [interior winding claim](AppendixB/Interior.lean) on p. 205
+(`p205_l53_interior`) has a supplied proof for any bounded component
+of the complement of a simple closed path. Translate the point to
+zero and lift the path to a continuous logarithm. A zero index would
+make the logarithm single-valued on the trace. Extending it over the
+component and exponentiating would contradict the large-circle
+argument in [Chapter 0](Chapter00/Jordan.lean).
+
+For nonzero index k, divide the logarithm by k and exponentiate.
+The new loop winds once and must meet each rotation of itself.
+Otherwise its index on a disjoint rotated copy would be constant,
+yet the closest and farthest points have indices one and zero.
+For the rotation through 2π/k, taking kth powers sends the two
+meeting points to the same point of the original path. Simplicity
+forces the rotation to be trivial, so k is 1 or −1. This argument
+leaves the number of complementary components (`p205_l50`) open.
+
 [Theorem B.2](AppendixB/Green.lean) on p. 206 (`theorem_B_2`) now
 has a supplied proof of Green’s theorem for the positive boundary
 cycle of p. 205. Following Lebl’s reduction, apply the formula for
@@ -1840,7 +1857,7 @@ each compact set apart from finitely many terms. At each center,
 remove its term to see that the remaining sum is holomorphic there.
 The prescribed leading coefficient gives the exact pole order.
 
-**Open:** Jordan separation and the interior index, boundary decomposition
+**Open:** Jordan separation, boundary decomposition
 and approximation, the simple-loop characterization, Mergelyan,
 and the universal Koebe bound. The Koebe sharpness example is separate.
 Five other records flag the constant-function case in B.18, ambiguous

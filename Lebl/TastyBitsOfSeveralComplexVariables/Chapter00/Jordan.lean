@@ -586,9 +586,28 @@ lemma green (A : Contour) (opened : IsOpen U) (bounded : Bornology.IsBounded U)
     _ = (L + ‖2*I‖ * (C * (16*π*K))) * ε := by ring
     _ ≤ _ := by simpa using small.le
 
+-- Along the interior of an arc, a continuous logarithm agrees locally
+-- with the principal logarithm of a quotient near one, up to a constant.
+lemma branchDerivative {γ L : ℝ → ℂ} {a b t : ℝ} {z v : ℂ}
+    (cL : Continuous L) (logarithm : ∀ t ∈ Icc a b, exp (L t) = γ t-z)
+    (ht : t ∈ Ioo a b) (velocity : HasDerivAt γ v t) :
+    HasDerivAt L ((γ t-z)⁻¹ * v) t := by
+  have nonzero : γ t-z ≠ 0 := (logarithm t (Ioo_subset_Icc_self ht)) ▸ exp_ne_zero _
+  have good : (γ t-z)/(γ t-z) ∈ slitPlane := by rw [div_self nonzero]; exact one_mem_slitPlane
+  have diff := ((velocity.sub_const z).div_const (γ t-z)).clog_real good
+  have localLog : L =ᶠ[𝓝 t] fun s => log ((γ s-z)/(γ t-z)) + L t := by
+    have near : ∀ᶠ s in 𝓝 t, (L s - L t).im ∈ Ioo (-π) π :=
+      (continuous_im.comp (cL.sub continuous_const)).continuousAt.preimage_mem_nhds
+        (isOpen_Ioo.mem_nhds (by simp [Real.pi_pos]))
+    filter_upwards [near,Icc_mem_nhds ht.1 ht.2] with s hs h
+    rw [← logarithm s h,← logarithm t (Ioo_subset_Icc_self ht),← exp_sub,
+      log_exp hs.1 hs.2.le,sub_add_cancel]
+  apply (diff.add_const (L t)).congr_of_eventuallyEq localLog |>.congr_deriv
+  simp only [div_self nonzero,inv_one,one_mul,div_eq_inv_mul]
+
 -- Equal winding numbers give a single-valued logarithm of the quotient
 -- on the trace. Simplicity is needed for descent from the parameter.
-private lemma branchIntegral {γ : ℝ → ℂ} {a b : ℝ} (pieces : Pieces γ a b)
+lemma branchIntegral {γ : ℝ → ℂ} {a b : ℝ} (pieces : Pieces γ a b)
     (cont : ContinuousOn γ (Icc a b)) {z : ℂ} {L : ℝ → ℂ}
     (cL : Continuous L) (logarithm : ∀ t ∈ Icc a b, exp (L t) = γ t-z) :
     (∫ t in a..b, (γ t - z)⁻¹ * deriv γ t) = L b - L a := by
@@ -599,18 +618,8 @@ private lemma branchIntegral {γ : ℝ → ℂ} {a b : ℝ} (pieces : Pieces γ 
     refine intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le ab.le cL.continuousOn ?_
       ((Pieces.arc ab v cv nz d).velocity.continuousOn_mul (by rwa [uIcc_of_le ab.le]))
     intro t ht
-    have nonzero := avoid t (Ioo_subset_Icc_self ht)
-    have good : (γ t-z)/(γ t-z) ∈ slitPlane := by rw [div_self nonzero]; exact one_mem_slitPlane
-    have diff := (((d t ht).sub_const z).div_const (γ t-z)).clog_real good
-    have localLog : L =ᶠ[𝓝 t] fun s => log ((γ s-z)/(γ t-z)) + L t := by
-      have near : ∀ᶠ s in 𝓝 t, (L s - L t).im ∈ Ioo (-π) π :=
-        (continuous_im.comp (cL.sub continuous_const)).continuousAt.preimage_mem_nhds
-          (isOpen_Ioo.mem_nhds (by simp [Real.pi_pos]))
-      filter_upwards [near,Icc_mem_nhds ht.1 ht.2] with s hs h
-      rw [← logarithm s h,← logarithm t (Ioo_subset_Icc_self ht),← exp_sub,
-        log_exp hs.1 hs.2.le,sub_add_cancel]
-    apply (diff.add_const (L t)).congr_of_eventuallyEq localLog |>.congr_deriv
-    simp only [div_self nonzero,inv_one,one_mul,(d t ht).deriv,div_eq_inv_mul]
+    rw [(d t ht).deriv]
+    exact branchDerivative cL logarithm ht (d t ht)
   | @cut a c b ac cb left right il ir =>
     have l : Icc a c ⊆ Icc a b := Icc_subset_Icc_right cb.le
     have r : Icc c b ⊆ Icc a b := Icc_subset_Icc_left ac.le
@@ -625,7 +634,7 @@ private lemma branchIntegral {γ : ℝ → ℂ} {a b : ℝ} (pieces : Pieces γ 
         (regular.mono r)]
     ring
 
-private lemma pathLog {z : ℂ} (avoid : z ∉ Trace P) :
+lemma pathLog {z : ℂ} (avoid : z ∉ Trace P) :
     ∃ L : ℝ → ℂ, Continuous L ∧ (∀ t ∈ Icc P.a P.b, exp (L t) = P.γ t-z) ∧
       period * Winding P z = L P.b - L P.a := by
   let G (t : ℝ) := IccExtend P.ab.le ((Icc P.a P.b).restrict P.γ) t - z
@@ -645,7 +654,7 @@ private lemma pathLog {z : ℂ} (avoid : z ∉ Trace P) :
   rw [Winding,p205_l28,mul_inv_cancel_left₀ period_ne]
   exact branchIntegral P.pieces P.cont continuousL identity
 
-private lemma descend (simple : SimplePath P) (closed : ClosedPath P)
+lemma descend (simple : SimplePath P) (closed : ClosedPath P)
     {L : ℝ → ℂ} (c : Continuous L) (ends : L P.a = L P.b) :
     ∃ D : ℂ → ℂ, Continuous D ∧ ∀ t ∈ Icc P.a P.b, D (P.γ t) = L t := by
   let p : C(Icc P.a P.b,Trace P) := ⟨fun t => ⟨P.γ t,⟨_,t.property,rfl⟩⟩,
@@ -681,7 +690,7 @@ private lemma descend (simple : SimplePath P) (closed : ClosedPath P)
 
 -- A nonvanishing map on the plane cannot agree with z ↦ z-a at
 -- infinity. Its continuous logarithm would give index zero on a large circle.
-private lemma largeCircle {a : ℂ} {U : Set ℂ} (bounded : Bornology.IsBounded U)
+lemma largeCircle {a : ℂ} {U : Set ℂ} (bounded : Bornology.IsBounded U)
     {F : ℂ → ℂ} (cont : Continuous F) (nonzero : ∀ z, F z ≠ 0)
     (outside : ∀ z ∉ U, F z = z-a) : False := by
   letI := (convex_univ (𝕜 := ℝ) (E := ℂ)).contractibleSpace univ_nonempty
