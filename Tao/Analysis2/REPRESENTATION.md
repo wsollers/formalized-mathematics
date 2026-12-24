@@ -167,9 +167,13 @@ such an interval from a bounding ball. Conversely, given an interval
 bound M and a center x, `RealBoundedAgreement` uses the radius
 M + |x| + 1. The extra unit puts even the endpoints inside the open ball.
 
-For Theorem 1.5.7 the proof takes a common subsequence for a finite list
-of coordinates. The extraction uses Analysis I, Theorem 9.1.24 on each
-bounded interval. Proposition 1.1.18 then handles the three metrics.
+For Theorem 1.5.7 and Exercise 1.5.3, `RealBoundedAgreement` and
+`RealHeineBorel` give compactness of [−r, r] in the real metric.
+For each new coordinate `simultaneousExtraction` selects a further
+subsequence converging in that interval. Composing the index maps
+preserves convergence for all preceding coordinates. Proposition 1.1.18
+then handles the three metrics, and closedness puts the limit in E.
+
 For Theorem 1.5.8, `coverRadius` and `commonRadius` live in ℝ≥0∞.
 A zero infimum contradicts the ball about a subsequential limit.
 The positive finite case uses half that infimum and the infinite case

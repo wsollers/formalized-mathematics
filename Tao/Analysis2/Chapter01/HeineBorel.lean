@@ -12,21 +12,24 @@ open Filter Set Topology
 variable {n : ℕ}
 
 /-- One subsequence suffices for any finite set of constrained coordinates. -/
-lemma simultaneousExtraction (u : ℕ → Coordinates n) (r : ℝ) (hr : 0 < r)
-    (hb : ∀ k i, |u k i| ≤ r) (I : Finset (Fin n)) :
+lemma simultaneousExtraction (u : ℕ → Coordinates n) (r : ℝ) (positive : 0 < r)
+    (bounded : ∀ k i, |u k i| ≤ r) (I : Finset (Fin n)) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ i ∈ I, ∃ x, Tendsto (fun k => u (φ k) i) atTop (𝓝 x) := by
+  have intervalCompact : CompactSubset RealDistance (Icc (-r) r) :=
+    (RealHeineBorel _).mpr ⟨(closedBridge _).mpr isClosed_Icc,
+      (RealBoundedAgreement _).mpr ⟨r, positive, Subset.rfl⟩⟩
   induction I using Finset.induction_on with
   | empty => exact ⟨id, strictMono_id, by simp⟩
-  | @insert i I _ ih =>
-    obtain ⟨φ, hφ, hI⟩ := ih
-    have hreal := (Tao.Analysis1.Chapter09.LineHeineBorel (Icc (-r) r)).mp
-      ⟨isClosed_Icc, r, hr, Subset.rfl⟩
-    obtain ⟨x, _, ψ, hψ, hx⟩ := hreal (fun k => u (φ k) i) (fun k => abs_le.mp (hb _ _))
-    refine ⟨φ ∘ ψ, hφ.comp hψ, fun j hj => ?_⟩
-    rcases Finset.mem_insert.mp hj with rfl | hj
-    · exact ⟨x, hx⟩
-    · obtain ⟨y, hy⟩ := hI j hj
-      exact ⟨y, hy.comp hψ.tendsto_atTop⟩
+  | @insert i I _ previous =>
+    obtain ⟨φ, increasing, converges⟩ := previous
+    obtain ⟨x, _, ψ, further, convergesAtNewIndex⟩ :=
+      (compactSubsetCriterion _ _).mp intervalCompact (fun k => u (φ k) i)
+        (fun k => abs_le.mp (bounded (φ k) i))
+    refine ⟨φ ∘ ψ, increasing.comp further, fun j member => ?_⟩
+    rcases Finset.mem_insert.mp member with rfl | oldIndex
+    · exact ⟨x, convergenceBridge.mp convergesAtNewIndex⟩
+    · obtain ⟨y, convergesAtOldIndex⟩ := converges j oldIndex
+      exact ⟨y, convergesAtOldIndex.comp further.tendsto_atTop⟩
 
 lemma heineBorelByCoordinates {d : Coordinates n → Coordinates n → ℝ} (hd : MetricLaws d)
     (hlower : ∀ x y i, |x i - y i| ≤ d x y)
