@@ -76,6 +76,7 @@ theorem question_13_6_5_forward :
   · have taper : Continuous (fun x : ℝ => x - max 0 (1 - |x-2|)) := by fun_prop
     apply taper.continuousOn.congr
     intro x member
+    change p258_l27 x = x - max 0 (1 - |x-2|)
     rcases blockGap member with interval | rfl | later
     · rw [p258_l27, if_neg (by linarith [interval.2]), abs_of_neg (by linarith [interval.2]),
         max_eq_left (by linarith [interval.2]), sub_zero]
@@ -155,11 +156,11 @@ theorem question_13_6_5_backward :
   rw [p258_l29, if_neg (by linarith), if_neg (by linarith), add_sub_cancel_right]
 abbrev PackingTheFirstTwoBlocksGivesAContinuousBijectionBack := question_13_6_5_backward
 
-theorem p258_l47 (n : ℕ) : IsOpen (Subtype.val ⁻¹' ({3*n+2} : Set ℝ) : Set p258_l22) := by
-  have same : (Subtype.val ⁻¹' ({3*n+2} : Set ℝ) : Set p258_l22) =
-      Subtype.val ⁻¹' Ioo (3*n+1) (3*n+3) := by
+theorem p258_l47 (n : ℕ) : IsOpen (Subtype.val ⁻¹' ({3*(n:ℝ)+2} : Set ℝ) : Set p258_l22) := by
+  have same : (Subtype.val ⁻¹' ({3*(n:ℝ)+2} : Set ℝ) : Set p258_l22) =
+      Subtype.val ⁻¹' Ioo (3*(n:ℝ)+1) (3*(n:ℝ)+3) := by
     ext x
-    change x.val = 3*n+2 ↔ 3*n+1 < x.val ∧ x.val < 3*n+3
+    change x.val = 3*(n:ℝ)+2 ↔ 3*(n:ℝ)+1 < x.val ∧ x.val < 3*(n:ℝ)+3
     refine ⟨fun equal => by constructor <;> linarith, ?_⟩
     rintro ⟨lower, upper⟩
     obtain ⟨m, member⟩ := x.property
@@ -204,9 +205,11 @@ theorem question_13_6_5 : ¬ HomeomorphicSpaces p258_l22 p258_l26 := by
       continuous_subtype_val.subtype_mk (fun x : block => ⟨n, Or.inl x.property⟩)
     have regular : Continuous chart := continuous_subtype_val.comp
       (pairing.continuous.comp inclusion)
-    have unique : Injective chart := fun x y equal => Subtype.ext
-      (congrArg Subtype.val (pairing.injective (Subtype.ext equal : pairing (includeBlock x) =
-        pairing (includeBlock y))))
+    have unique : Injective chart := by
+      intro x y equal
+      have sameBlockPoint : includeBlock x = includeBlock y :=
+        pairing.injective (Subtype.ext equal)
+      exact Subtype.ext (congrArg (fun point : p258_l22 => point.val) sameBlockPoint)
     let center : block := ⟨z.val, interval⟩
     have value : chart center = 1 := congrArg Subtype.val atEnd
     let extended (x : ℝ) := if inside : x ∈ block then chart ⟨x, inside⟩ else 0
@@ -240,7 +243,7 @@ theorem question_13_6_5 : ¬ HomeomorphicSpaces p258_l22 p258_l26 := by
     · linarith [early.2]
     linarith [blockPositive late]
   have isolated : IsOpen ({z} : Set p258_l22) := by
-    have same : ({z} : Set p258_l22) = Subtype.val ⁻¹' ({3*n+2} : Set ℝ) := by
+    have same : ({z} : Set p258_l22) = Subtype.val ⁻¹' ({3*(n:ℝ)+2} : Set ℝ) := by
       ext x; simp [← marker, Subtype.ext_iff]
     rw [same]; exact p258_l47 n
   apply endpointNotOpen
