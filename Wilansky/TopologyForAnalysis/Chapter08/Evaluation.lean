@@ -81,7 +81,7 @@ theorem problem_8_2_3 [Nonempty A] : IsEmbedding (TestEvaluation tests) ↔ Dete
   · rintro ⟨separates,detects⟩
     refine ⟨isInducing_iff_nhds.mpr fun x => ?_,(problem_8_2_2 tests).mpr separates⟩
     have forward := map_le_iff_le_comap.mp ((problem_8_2_1 tests).tendsto x)
-    exact le_antisymm forward (detects _ (NeBot.of_le forward) x
+    exact le_antisymm forward (detects _ (neBot_of_le forward) x
       (tendsto_pi_nhds.mp (show Tendsto (TestEvaluation tests)
         (comap (TestEvaluation tests) (𝓝 (TestEvaluation tests x))) _ from tendsto_comap)))
 abbrev EmbeddingExactlyWhenDetermining := @problem_8_2_3
@@ -91,8 +91,7 @@ theorem problem_8_2_4 [Nonempty A] [T0Space X]
       (∀ a, Tendsto (tests a) F (𝓝 (tests a x))) → F ≤ 𝓝 x) : Determining tests := by
   refine ⟨(problem_8_2_2 tests).mp ?_,detects⟩
   intro x y agree
-  apply Inseparable.eq
-  apply inseparable_iff_nhds_eq.mpr
+  apply nhds_injective
   apply le_antisymm
   · exact detects _ inferInstance y fun i => by
       rw [← show tests i x = tests i y from congrFun agree i]
@@ -106,7 +105,10 @@ theorem problem_8_2_5_a : ∃ f : C(ℝ,unitInterval), Function.Injective f := b
   let coordinate := openSegmentLine.symm
   refine ⟨⟨fun x => ⟨(coordinate x).val,(coordinate x).property.1.le,
     (coordinate x).property.2.le⟩, (continuous_subtype_val.comp coordinate.continuous).subtype_mk _⟩,
-    fun _ _ equal => coordinate.injective (Subtype.ext (congrArg Subtype.val equal))⟩
+    ?_⟩
+  intro x y equal
+  apply coordinate.injective
+  exact Subtype.ext (congrArg (fun value : unitInterval => value.val) equal)
 abbrev SingleSeparatingIntervalCoordinate := problem_8_2_5_a
 
 theorem problem_8_2_5_b (f : C(ℝ,unitInterval)) (separates : Function.Injective f) :
@@ -114,10 +116,9 @@ theorem problem_8_2_5_b (f : C(ℝ,unitInterval)) (separates : Function.Injectiv
   have embedding : IsEmbedding f := by
     rcases f.continuous.strictMono_of_inj separates with increasing | decreasing
     · exact increasing.isEmbedding_of_ordConnected (isPreconnected_range f.continuous).ordConnected
-    · exact (show StrictMono (fun t : ℝ => OrderDual.toDual (f t)) from decreasing)
-        .isEmbedding_of_ordConnected
-          (isPreconnected_range (show Continuous fun t => OrderDual.toDual (f t) from
-            f.continuous)).ordConnected
+    · have increasing : StrictMono (fun t : ℝ => OrderDual.toDual (f t)) := decreasing
+      have regular : Continuous (fun t : ℝ => OrderDual.toDual (f t)) := f.continuous
+      exact increasing.isEmbedding_of_ordConnected (isPreconnected_range regular).ordConnected
   refine ⟨fun x y different => ⟨(),separates.ne different⟩,fun F _ x limits => ?_⟩
   rw [embedding.nhds_eq_comap]
   exact map_le_iff_le_comap.mp (limits ())
@@ -133,8 +134,9 @@ abbrev NegativeCoordinateOutsideUnitSquare := problem_8_2_101_counterexample
 theorem problem_8_2_101_injective :
     Function.Injective fun x => (RationalCoordinate 1 x,RationalCoordinate 2 x) := by
   intro x y equal
-  have left : x / (1 + x^2) = y / (1 + y^2) := congrArg Prod.fst equal
-  have right : x / (2 + x^2) = y / (2 + y^2) := congrArg Prod.snd equal
+  have left := congrArg Prod.fst equal
+  have right := congrArg Prod.snd equal
+  norm_num [RationalCoordinate,problem_8_2_101_def] at left right
   have posOne (t : ℝ) : 0 < 1+t^2 := by positivity
   have posTwo (t : ℝ) : 0 < 2+t^2 := by positivity
   rw [div_eq_div_iff (posOne x).ne' (posOne y).ne'] at left
@@ -176,9 +178,11 @@ theorem problem_8_2_101_corrected :
     ∃ f g : C(ℝ,unitInterval), (∀ x, (f x : ℝ) = RationalCoordinate 1 x + 1/2) ∧
       (∀ x, (g x : ℝ) = RationalCoordinate 2 x + 1/2) ∧
       Function.Injective (fun x => (f x,g x)) ∧ ¬ IsEmbedding (fun x => (f x,g x)) := by
+  have denominatorPositive (k : ℕ+) (x : ℝ) : 0 < (k.val : ℝ) + x^2 :=
+    add_pos_of_pos_of_nonneg (by exact_mod_cast k.property) (sq_nonneg x)
   have bounds (k : ℕ+) (x : ℝ) : RationalCoordinate k x + 1/2 ∈ unitInterval := by
     have one : (1 : ℝ) ≤ k.val := by exact_mod_cast k.property
-    have positive : 0 < (k.val : ℝ) + x^2 := by positivity
+    have positive := denominatorPositive k x
     unfold RationalCoordinate problem_8_2_101_def
     constructor
     · rw [← sub_le_iff_le_add,le_div_iff₀ positive]
@@ -188,8 +192,8 @@ theorem problem_8_2_101_corrected :
   let shifted (k : ℕ+) : C(ℝ,unitInterval) :=
     ⟨fun x => ⟨_,bounds k x⟩,Continuous.subtype_mk (by
       unfold RationalCoordinate problem_8_2_101_def
-      exact (continuous_id.div (continuous_const.add (continuous_id.pow 2))
-        (fun x : ℝ => by positivity)).add continuous_const) _⟩
+      exact (continuous_id.div ((continuous_const (y := (k.val : ℝ))).add (continuous_id.pow 2))
+        (fun x : ℝ => (denominatorPositive k x).ne')).add continuous_const) _⟩
   refine ⟨shifted 1,shifted 2,fun _ => rfl,fun _ => rfl,?_,?_⟩
   · intro x y equal
     apply problem_8_2_101_injective
