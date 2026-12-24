@@ -100,6 +100,26 @@ not a proof of the independence assertion on PDF 50.
 
 ## Chapter 2
 
+**Abel’s theorem.** PDF 57:32–33 (printed p. 36, footnote 1) records
+the result without a proof. The supplied argument in `GeneralEquation`
+uses the Galois criterion in `Notes`, beyond the preceding field axioms.
+Take n independent indeterminates over ℚ as roots in the rational
+function field. The transpositions carrying a fixed index to the
+other indices enumerate its orbit once. The orbit polynomial is
+therefore the product of the n linear factors. Vieta’s formulas
+identify the lower coefficients with the elementary symmetric
+functions up to sign. Their algebraic independence verifies the
+generality of this monic equation. Dividing by the leading coefficient
+puts a general degree-n equation in this form.
+
+Every permutation fixes the symmetric field, which contains all the
+coefficients. Restriction to the splitting field distinguishes the
+permutations on the individual roots and gives all automorphisms.
+The orbit polynomial is irreducible over the field of symmetric
+rational functions. For n ≥ 5 its Galois group is nonsolvable,
+so no root can be expressed by radicals over this field.
+Particular equations may still admit radical solutions.
+
 **The real axioms.** `definition_2_1_1 K` asks for separation of two
 nonempty ordered subsets of a linearly ordered field. The arithmetic and
 order laws are properties, not new logical assumptions. In `Models` an

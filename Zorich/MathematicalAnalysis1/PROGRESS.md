@@ -17,7 +17,7 @@ and links from the two semester review lists.
 | §2.2 Number classes and computations | 67–91 | 189 | 6 | 21 | 216 |
 | §2.3 Completeness lemmas | 91–95 | 26 | 2 | 4 | 32 |
 | §2.4 Countable and uncountable sets | 95–99 | 45 | 1 | 7 | 53 |
-| Chapter 2 | 56–99 | 302 | 19 | 36 | 357 |
+| Chapter 2 | 56–99 | 303 | 19 | 35 | 357 |
 | §3.1 Limit of a sequence | 100–127 | 152 | 9 | 12 | 173 |
 | §3.2 Limit of a function | 127–169 | 218 | 4 | 14 | 236 |
 | Chapter 3 | 100–169 | 370 | 13 | 26 | 409 |
@@ -96,7 +96,7 @@ and links from the two semester review lists.
 | §§F.3.5–6 Continuous and higher derivatives | 613–614 | 6 | 0 | 0 | 6 |
 | Problems 4–6 | 614 | 13 | 0 | 0 | 13 |
 | Appendix F | 606–614 | 72 | 1 | 6 | 79 |
-| Cumulative | 22–614 | 3,358 | 216 | 242 | 3,816 |
+| Cumulative | 22–614 | 3,359 | 216 | 241 | 3,816 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -115,9 +115,10 @@ rank budgets, interval endpoints, bisection and ternary expansions.
 The [construction proof](Chapter02/Constructions.lean) starts with a unit
 segment. Intersections of lines and circles preserve coordinates solvable
 by radicals. Bruckner’s proof of the transcendence of π then excludes
-rectification and squaring. Six other entries remain open.
+rectification and squaring. The supplied [proof of Abel’s theorem](Chapter02/GeneralEquation.lean)
+for `p057_l32` (printed p. 36, footnote 1) constructs the general equation
+and identifies its full symmetric Galois group. Five entries remain open.
 
-- `p057_l32`: nonsolvability of the generic equation in each degree above four.
 - `p060_l14`: an internal real-number construction from the stated set axioms.
 - `p073_l16` and `p073_l19` concern Gelfond–Schneider and its example.
 - `p098_l04`, `p098_l09`: the two independence claims, respectively for
@@ -657,20 +658,20 @@ for this appendix.
 ## End of the source pass
 
 The totals above reconcile the eight chapters, both examination units and
-six appendices in [SOURCE.md](SOURCE.md). The book imports all 271 modules,
+six appendices in [SOURCE.md](SOURCE.md). The book imports all 272 modules,
 including the nine in Appendix F. Of 333 exclusion records, 329 cover
 exposition and review links within PDF 22–614, including 27 in F. The
 other four identify the front matter (1–21), references (615–618),
 subject index (619–628) and name index (629–630).
 
-Of the 242 open originals, 222 have both a linked obstruction and a
+Of the 241 open originals, 222 have both a linked obstruction and a
 correction. Two have an obstruction only (`p267_l04`,
 `exercise_8_6_4_e`). One has a
 correction only (`example_8_7_8`). These links do not establish every
 clause of the originals, especially the remaining integration constructions.
 
-The other 17 records concern proofs, missing model assumptions or
-interpretations. Chapters 1, 2, 3, 5, 6 and 8 contribute 1, 6, 2, 4, 2
+The other 16 records concern proofs, missing model assumptions or
+interpretations. Chapters 1, 2, 3, 5, 6 and 8 contribute 1, 5, 2, 4, 2
 and 2 respectively. The rank theorem now covers deficient
 constant rank, including zero, and gives the functional dependence
 corollary for every positive finite order of smoothness.

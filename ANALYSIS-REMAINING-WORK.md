@@ -2,7 +2,7 @@
 
 All four books have been read through their final mathematical units.
 The figures below include proof work since the [initial inventory][snapshot].
-The global [Lake build][lake] reaches 866 Lean modules
+The global [Lake build][lake] reaches 878 Lean modules
 in the four book directories plus their four book aggregates.
 [GitHub Actions][ci] runs that build on each push. A passing build verifies
 the statements as formalized. The issue records below track which original
@@ -22,10 +22,10 @@ pages 328 and 344.
 | Author and progress notes | Written | Reused | Open | Main issue |
 |---|---:|---:|---:|---|
 | [Tao][tao] | 2,701 | 83 | 55 | One converse still lacks a proof from the stated assumption. |
-| [Zorich][zorich] | 3,358 | 216 | 242 | Most missing arguments are in differential calculus. Some applications lack model assumptions. |
+| [Zorich][zorich] | 3,359 | 216 | 241 | Most missing arguments are in differential calculus. Some applications lack model assumptions. |
 | [Bridger][bridger] | 2,684 | 216 | 202 | Fourier convergence and the distinction between classical existence and constructive data. |
 | [Bartle and Sherbert][bartle] | 3,593 | 116 | 102 | Disputed readings and two scan defects; no separate missing proof identified. |
-| **Total** | **12,336** | **631** | **601** | **13,568 source records** |
+| **Total** | **12,337** | **631** | **600** | **13,568 source records** |
 
 An open record means the **original reading** has not been established.
 It may be false, ambiguous, missing a hypothesis, or genuinely unproved.
@@ -58,9 +58,9 @@ cannot be justified in that base, leave the converse open.
 
 [Chapter and appendix notes][zorich] · [Issue records][zorich-issues] · [Source IDs and files][zorich-manifest]
 
-Of 242 open records, 222 have both an obstruction and a correction, two
+Of 241 open records, 222 have both an obstruction and a correction, two
 have only an obstruction, and one has only a correction. The remaining
-17 records include proofs, missing assumptions and interpretation questions.
+16 records include proofs, missing assumptions and interpretation questions.
 
 The [Taylor proofs][taylor] recover coefficients on a punctured domain
 and establish the one-sided vanishing estimate and Peano theorem.
@@ -186,8 +186,11 @@ components, the limiting logarithm and the empty-domain case.
 |---|---:|---|
 | Chapter 5, §5.7 and Chapter 6 | 6 | Finish the reduction to canonical elliptic integrals, including conjugate poles. For `p390_l48` and `p403_l43`, define the class of elementary primitives and prove a differential-algebraic obstruction. A series expansion or a special elliptic parameter does not prove non-elementarity. |
 | Chapter 8 | 2 | Two models on PDF 470 lack data. Overflow needs rim height and settling needs particle and boundary-flow assumptions. |
-| Chapters 1–3 | 9 | Specify the base axioms and models for independence and the construction of the reals. Handle the generic polynomial and Gelfond–Schneider claims separately. One prime-counting asymptotic proof can serve `p157_l45` and `example_3_2_36`; divergence alone cannot. |
+| Chapters 1–3 | 8 | Specify the base axioms and models for independence and the construction of the reals. Prove the Gelfond–Schneider theorem and apply it to the example. One prime-counting asymptotic proof can serve `p157_l45` and `example_3_2_36`; divergence alone cannot. |
 
+The supplied [proof of Abel’s theorem](Zorich/MathematicalAnalysis1/Chapter02/GeneralEquation.lean)
+for `p057_l32` identifies the full symmetric Galois group of the general
+equation and rules out radical solutions in every degree above four.
 The [circle construction proof](Zorich/MathematicalAnalysis1/Chapter02/Constructions.lean)
 uses [Bruckner’s proof for π][pi]. Both occurrences of the transcendence
 of e use the [same proof](Bruckner/ElementaryRealAnalysis/Chapter02/HermiteExponential.lean).
