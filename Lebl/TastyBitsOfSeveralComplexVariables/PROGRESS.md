@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 281 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 176 source records
+[issue register](coverage/issues.json) tracks the 175 source records
 that remain open.
 
 ## Source inventory
@@ -25,10 +25,10 @@ counts each source item once, excluding helpers and aliases.
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 252 | 15 | 25 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
-| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 132 | 3 | 18 |
+| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 133 | 3 | 17 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1757** | **103** | **176** |
+| **Total** | **371 of 371 exercise headings** | **1758** | **103** | **175** |
 
 ## Chapter00
 
@@ -1392,12 +1392,18 @@ nonpositive immediately to the right of zero. Its right derivative
 is the positive transition determinant, which forces positive values
 on that same interval. Thus every incident chart gives the same sign.
 
+[Omitting null sets](AppendixC/Integration.lean) on p. 221
+(`p221_l69`) uses local smooth extensions of the inverse charts.
+Each is Lipschitz on a smaller neighborhood. A countable subcover
+then transfers Hausdorff nullity to Lebesgue nullity in the parameter
+space. Each term of the atlas sum is unchanged.
+
 **Open:** Theorem C.6 for general compact oriented manifolds with boundary
 is not proved. The missing steps include compatible boundary orientations,
 pullback and localization on overlaps, and the identification of graph
 integrals with actual boundary integrals. Other gaps include the abstract
 manifold construction, general curve and Möbius orientability arguments,
-ambient extension, arbitrary-support partitions, transfer of null sets,
+ambient extension, arbitrary-support partitions,
 the intrinsic de Rham complex and the singular cohomology comparison.
 Separate records distinguish the printed domain, orientation, dimension
 and integration-variable conventions from the corrections or obstructions.

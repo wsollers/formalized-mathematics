@@ -1,6 +1,7 @@
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixC.Exterior
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.MeasureTheory.Constructions.Pi
+import Mathlib.MeasureTheory.Measure.Hausdorff
 import Mathlib.Topology.Instances.Matrix
 
 noncomputable section
@@ -220,6 +221,68 @@ theorem p221_l68_chart (c : Patch M (k+1)) (g : Index n (k+1) → R n → ℂ) :
   rw [e]
   exact p221_l67 (measure_mono_null sub (p221_l68 k)) _ _
 abbrev IgnoreIntrinsicBoundary := @p221_l68_chart
+
+section IntrinsicNullSets
+
+open Filter
+
+-- A full-rank parametrization admits a smooth local left inverse.
+-- On smaller neighborhoods this inverse is Lipschitz, so even at
+-- the wall it takes k-dimensional null sets to parameter-null sets.
+lemma nullParameters (c : Patch M k) {N : Set (R n)} (hn : μH[k] N = 0) :
+    volume (source c ∩ (c.φ ⁻¹' N)) = 0 := by
+  let S := (M ∩ c.W) ∩ N
+  have localNull (x : R n) :
+      ∃ V : Set (R n), x ∈ S → V ∈ 𝓝[S] x ∧ volume (c.back '' V) = 0 := by
+    by_cases hx : x ∈ S
+    · obtain ⟨h,d,e⟩ := inverse_extension c (c.onto hx.1)
+      rw [c.right hx.1] at d e
+      obtain ⟨K,U,near,lip⟩ := (d.of_le (show 1 ≤ ∞ by simp)).exists_lipschitzOnWith
+      let V := (S ∩ U) ∩ {y | h y = c.back y}
+      have mem : V ∈ 𝓝[S] x :=
+        inter_mem (inter_mem self_mem_nhdsWithin (mem_nhdsWithin_of_mem_nhds near))
+          (e.filter_mono (nhdsWithin_mono x inter_subset_left))
+      have nz : μH[k] V = 0 := measure_mono_null (fun _ hv => hv.1.1.2) hn
+      have map := (lip.mono (show V ⊆ U from fun _ hv => hv.1.2)).hausdorffMeasure_image_le
+        (show (0 : ℝ) ≤ k by simp)
+      rw [nz,mul_zero,nonpos_iff_eq_zero] at map
+      have vol : (μH[k] : Measure (R k)) = volume := by
+        simpa using hausdorffMeasure_pi_real (ι := Fin k)
+      rw [vol] at map
+      refine ⟨V,fun _ => ⟨mem,?_⟩⟩
+      rw [← Set.EqOn.image_eq (show EqOn h c.back V from fun _ hv => hv.2)]
+      exact map
+    · exact ⟨∅,fun inS => (hx inS).elim⟩
+  choose V good using localNull
+  obtain ⟨T,sub,count,cover⟩ := TopologicalSpace.countable_cover_nhdsWithin
+    (s := S) (f := V) (fun x hx => (good x hx).1)
+  refine measure_mono_null (t := ⋃ x ∈ T, c.back '' V x) ?_
+    ((measure_biUnion_null_iff count).mpr fun x hx => (good x (sub hx)).2)
+  intro t ht
+  obtain ⟨x,hx⟩ := mem_iUnion.mp (cover (show c.φ t ∈ S from ⟨c.into ht.1,ht.2⟩))
+  obtain ⟨inT,inV⟩ := mem_iUnion.mp hx
+  exact mem_biUnion inT ⟨c.φ t,inV,c.left ht.1⟩
+
+theorem p221_l69 {N : Set (R n)} (hn : μH[k] N = 0)
+    (c : Patch M k) (g : Index n k → R n → ℂ) :
+    ParametricIntegral c.φ (source c \ (c.φ ⁻¹' N)) g =
+      ParametricIntegral c.φ (source c) g := by
+  have cut : source c \ (c.φ ⁻¹' N) = source c \ (source c ∩ (c.φ ⁻¹' N)) := by
+    ext x
+    exact ⟨fun h => ⟨h.1,fun e => h.2 e.2⟩,fun h => ⟨h.1,fun e => h.2 ⟨h.1,e⟩⟩⟩
+  rw [cut]
+  exact p221_l67 (nullParameters c hn) _ _
+
+abbrev IgnoreIntrinsicNullSets := @p221_l69
+
+theorem atlasWithoutNullSet {N : Set (R n)} (hn : μH[k] N = 0)
+    {r : Division a g ι} {z : ℂ} (integral : HasAtlasIntegral r z) :
+    HasSum (fun i => ParametricIntegral (r.chart i).φ
+      (source (r.chart i) \ ((r.chart i).φ ⁻¹' N)) (localized r i)) z := by
+  simp_rw [p221_l69 hn]
+  exact integral.2.2
+
+end IntrinsicNullSets
 
 def p222_l03 (U : Set (R n)) (o : IsOpen U) (hn : 0 < n) : Orientation U n where
   pos := hn

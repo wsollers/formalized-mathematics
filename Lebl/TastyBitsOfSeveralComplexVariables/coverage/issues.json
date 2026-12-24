@@ -160,7 +160,6 @@
     {"id":"p219_l03","pdf":[219,219],"lines":[2,4],"issue":"Missing a simultaneous smooth extension through each half-space face and gluing of the ambient extensions on a neighborhood, not just restriction in the other direction."},
     {"id":"p221_l39","pdf":[221,221],"lines":[36,40],"issue":"There are k parameter coordinates, not n in positive codimension. The implemented product measure has exactly k factors."},
     {"id":"p221_l42_general","pdf":[219,221],"lines":[59,48],"issue":"The ambient closed-set construction applies to compact supports. It does not construct smooth weights for arbitrary support that is closed only in the subspace."},
-    {"id":"p221_l69","pdf":[221,221],"lines":[67,69],"issue":"The parameter-null assertion and wall case do not yet transfer every Hausdorff-null subset to a null preimage in each patch."},
     {"id":"p222_l62_original","pdf":[222,222],"lines":[44,127],"issue":"The inner limits are polar while the inner differential names the azimuth. For the 12 blade with unit coefficient that reading gives zero instead of pi."},
     {"id":"p223_l43","pdf":[223,223],"lines":[43,51],"issue":"The coordinate complex is not yet descended through pullbacks and compatibility on overlapping manifold charts, including the face charts."},
     {"id":"p223_l58","pdf":[223,223],"lines":[58,59],"issue":"No singular integration comparison map or proof of its induced isomorphism. The real statement needs real forms rather than the complexified coefficient space alone."},
