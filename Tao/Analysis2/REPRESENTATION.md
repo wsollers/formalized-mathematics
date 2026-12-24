@@ -909,3 +909,23 @@ For the approximation theorem split the weighted error at δ and 1−δ.
 Use uniform continuity at each end, translating the final segment by
 one, and smallness of the kernel in the middle. Rescale by 2M+2 to
 obtain the requested tolerance and the closure formulation.
+
+## §5.5 Fourier and Plancherel theorems
+
+Uniform polynomial approximation supplies a comparison function.
+The Fourier residual is orthogonal to the full frequency band.
+Pythagoras now bounds its norm by the error of any comparison
+polynomial inside the band. For absolute convergence apply the
+M-test estimate to the combined positive and negative tails.
+Completeness gives a uniform limit, and uniqueness in the mean
+square metric identifies it.
+
+For Plancherel, apply the reverse triangle inequalities to the
+partial sums. The lower inequality needs a sign check before
+squaring. The zero function and tolerance one disprove the printed
+lower bounds on PDF 122 for both finite sums and their limit
+superior. Truncation at zero repairs them. Monotonicity and
+boundedness give convergence to the limit superior, and the
+corrected bounds squeeze it to the square of the norm. Absolute
+summability follows by nonnegativity and exhaustion by the finite
+frequency bands.

@@ -154,3 +154,6 @@ import Tao.Analysis2.Chapter05.FejerGeometricSum
 import Tao.Analysis2.Chapter05.FejerEstimates
 import Tao.Analysis2.Chapter05.WeightedConvolutionError
 import Tao.Analysis2.Chapter05.PeriodicApproximation
+import Tao.Analysis2.Chapter05.FourierTheorem
+import Tao.Analysis2.Chapter05.AbsoluteFourierSeries
+import Tao.Analysis2.Chapter05.PlancherelTheorem

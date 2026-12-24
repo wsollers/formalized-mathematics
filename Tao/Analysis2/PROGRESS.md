@@ -45,13 +45,14 @@
 | 5 | §5.2 Remarks 5.2.9–10 and Exercises 5.2.5 and 5.2.6(b–d) on PDF 112–113 | 6 | 0 | 0 |
 | 5 | §5.3 including Exercises 5.3.1–3 on PDF 113–116 | 28 | 0 | 0 |
 | 5 | §5.4 including Exercises 5.4.1–3 on PDF 116–120 | 33 | 0 | 0 |
-| **Total** | **1029 records** | **1020** | **0** | **9** |
+| 5 | §5.5 Theorems 5.5.1, 5.5.3 and 5.5.4 on PDF 120–122 | 18 | 0 | 1 |
+| **Total** | **1048 records** | **1038** | **0** | **10** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
 The [issue ledger](coverage/issues.json) describes source defects and exclusions in the
 reviewed material. All 44 exercises of Chapter 1 are included. Chapter 2
-includes all 51 exercises, including the optional section. Nine literal
+includes all 51 exercises, including the optional section. Ten literal
 readings remain open. The two global claims in Corollary 2.2.3(a)
 have checked counterexamples and pointwise corrections. In §2.5 the
 empty and singleton spaces show where nonemptiness and nontriviality
@@ -91,5 +92,8 @@ and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)
 are proved. The square wave and two spike constructions complete
 Exercises 5.2.5–6 and Remarks 5.2.9–10. All three exercises
 of §5.3 are proved. The periodic Weierstrass theorem and
-all three exercises of §5.4 are proved. Next is §5.5 on PDF 120.
+all three exercises of §5.4 are proved. Theorems 5.5.1, 5.5.3 and 5.5.4
+are proved. The lower energy estimate on PDF 122 needs a maximum
+with zero before squaring. The counterexample and corrected argument
+are verified. Remark 5.5.2 and the exercises remain in §5.5.
 Only the page map has been recorded for Chapters 6–8.
