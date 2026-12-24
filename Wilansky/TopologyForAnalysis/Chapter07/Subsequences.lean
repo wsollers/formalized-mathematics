@@ -19,7 +19,7 @@ theorem p142_l57 : letI := DensityTopology
       accPt_iff_nhds.1 ((problem_3_1_108_b 0).2 rfl) _
         (inter_mem near (cut.mem_nhds (by simp)))
     simp only [mem_compl_iff, mem_Ioc] at late
-    exact ⟨n-1, by omega, by rwa [Nat.succ_pred_eq_of_pos (by omega)]⟩
+    exact ⟨n-1, by omega, by rwa [show (n-1).succ = n by omega]⟩
   · rintro ⟨point, indices, increasing, limit⟩
     by_cases zero : point = 0
     · subst point
@@ -37,7 +37,7 @@ theorem p143_l20 {terms : ℕ → X} (finite : (range terms).Finite) :
     ∃ x ∈ range terms, ∃ᶠ n in atTop, terms n = x := by
   by_contra! misses
   have eventuallyAvoids : ∀ᶠ n in atTop, ∀ x ∈ range terms, terms n ≠ x :=
-    (eventually_all_finite finite).2 fun x inside => not_frequently.1 (misses x inside)
+    (eventually_all_finite finite).2 misses
   obtain ⟨n, avoids⟩ := eventuallyAvoids.exists
   exact avoids _ (mem_range_self n) rfl
 abbrev FiniteRangeRepeatsOften := @p143_l20
@@ -65,27 +65,28 @@ theorem problem_7_1_12_corrected {S : Set X} : IsSeqCompact S ↔
       (∀ n, sequence n ∈ A) ∧ ∃ x ∈ S, Tendsto sequence atTop (𝓝 x) := by
   constructor
   · intro compact A inside infinite
-    let sample : ℕ → X := Subtype.val ∘ infinite.natEmbedding
+    let enumeration := Set.Infinite.natEmbedding A infinite
+    let sample : ℕ → X := Subtype.val ∘ enumeration
     have distinct : Function.Injective sample :=
-      Subtype.val_injective.comp infinite.natEmbedding.injective
+      Subtype.val_injective.comp enumeration.injective
     obtain ⟨point, member, indices, increasing, limit⟩ :=
-      compact (x := sample) (fun n => inside (infinite.natEmbedding n).property)
-    exact ⟨_, distinct.comp increasing.injective, fun n => (infinite.natEmbedding
-      (indices n)).property, point, member, limit⟩
+      compact (x := sample) (fun n => inside (enumeration n).property)
+    exact ⟨_, distinct.comp increasing.injective, fun n => (enumeration (indices n)).property,
+      point, member, limit⟩
   intro selection terms inside
   rcases (range terms).finite_or_infinite with finite | infinite
   · obtain ⟨point, ⟨n, rfl⟩, selection⟩ := problem_7_1_12_hint finite
     exact ⟨_, inside n, selection⟩
   obtain ⟨selected, distinct, occurs, point, member, limit⟩ :=
     selection _ (range_subset_iff.2 inside) infinite
-  choose index matches using occurs
+  choose index termAtIndex using occurs
   have injective : Function.Injective index := fun i j same =>
-    distinct ((matches i).symm.trans ((congrArg terms same).trans (matches j)))
+    distinct ((termAtIndex i).symm.trans ((congrArg terms same).trans (termAtIndex j)))
   have escapes : Tendsto index atTop atTop := by
     simpa only [Nat.cofinite_eq_atTop] using injective.tendsto_cofinite
   obtain ⟨indices, increasing, originalOrder⟩ := strictMono_subseq_of_tendsto_atTop escapes
   exact ⟨point, member, _, originalOrder, (limit.comp increasing.tendsto_atTop).congr'
-    (.of_forall fun n => (matches (indices n)).symm)⟩
+    (.of_forall fun n => (termAtIndex (indices n)).symm)⟩
 abbrev DistinctSequencesCharacterizeSequentialCompactness := @problem_7_1_12_corrected
 
 end Wilansky.TopologyForAnalysis.Chapter07
