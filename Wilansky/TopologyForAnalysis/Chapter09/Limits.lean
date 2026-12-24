@@ -58,13 +58,18 @@ theorem problem_9_1_111 {terms : ℕ → ℝ} (small : CauchySeq terms) :
 abbrev RealLimitByCompactIntervalSubsequence := @problem_9_1_111
 
 theorem problem_9_1_112_counterexample :
-    letI := asSpace (example_2_2_2 Bool)
+    letI zeroMetric := asSpace (example_2_2_2 Bool)
+    letI := zeroMetric.toUniformSpace
+    letI := zeroMetric.toUniformSpace.toTopologicalSpace
     CompleteSpace Bool ∧ Continuous (!· : Bool → Bool) ∧
       (∃ t : ℝ, 0 < t ∧ t < 1 ∧ ∀ x y : Bool, dist (!x) (!y) ≤ t * dist x y) ∧
       ¬ ∃ x : Bool, (!x) = x := by
-  letI := asSpace (example_2_2_2 Bool)
+  letI zeroMetric := asSpace (example_2_2_2 Bool)
+  letI := zeroMetric.toUniformSpace
+  letI := zeroMetric.toUniformSpace.toTopologicalSpace
   refine ⟨problem_9_1_10, continuous_iff_continuousAt.mpr
-    (fun _ => problem_9_1_8_filter (fun _ _ => rfl) _ _),
+    (fun x => @problem_9_1_8_filter Bool zeroMetric (fun _ _ => rfl)
+      (Filter.map (!· : Bool → Bool) (𝓝 x)) (!x)),
     ⟨1/2, by norm_num, by norm_num, fun x y => ?_⟩, ?_⟩
   · change (0 : ℝ) ≤ 1/2 * 0; norm_num
   · rintro ⟨x, fixed⟩; cases x <;> contradiction
@@ -108,7 +113,7 @@ theorem problem_9_1_113 : ∃ U : Ultrafilter ℝ, (U : Filter ℝ) ≤ atTop �
   have extendsTail : (U : Filter ℝ) ≤ atTop := Ultrafilter.of_le _
   refine ⟨U, extendsTail, fun small => ?_⟩
   obtain ⟨x, limit⟩ := CompleteSpace.complete small
-  obtain ⟨y, above, below⟩ := nonempty_of_mem (inter_mem (extendsTail (Ici_mem_atTop (x+1)))
+  obtain ⟨y, above, below⟩ := Filter.nonempty_of_mem (inter_mem (extendsTail (Ici_mem_atTop (x+1)))
     (limit (gt_mem_nhds (lt_add_one x))))
   exact (not_lt_of_ge above) below
 abbrev UltrafilterEscapingUpwardNotCauchy := problem_9_1_113
