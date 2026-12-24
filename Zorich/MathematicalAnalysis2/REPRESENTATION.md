@@ -1201,3 +1201,11 @@ The statement at PDF 67:11 concerns all four preceding examples.
 It combines their separate linearity checks with independent
 quantifiers, so the choice of a point for evaluation imposes no
 condition on the sequence operator or either integral.
+
+The scan for PDF 67:13–14 shows n copies of the real field
+and a real target. With all entries but i fixed, the product is
+the variable entry times the product over the complement of {i}.
+Distributivity and associativity give Definition 1 in this entry,
+so Definition 2 applies. This argument also works when some fixed
+factor vanishes. The isolated A on extracted line 15 labels the
+arrow in the next example.

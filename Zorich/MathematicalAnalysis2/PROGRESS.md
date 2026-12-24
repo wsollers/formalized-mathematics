@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1 and §10.2.1 through the linearity of Examples 1–4
-(printed pp. 1–50, PDF 18:1–67:12). The next passage begins at PDF 67:13.
+The source pass covers Chapter 9, §10.1 and §10.2.1 through Example 5
+(printed pp. 1–50, PDF 18:1–67:14). The next passage begins at PDF 67:15.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -33,8 +33,8 @@ Unreviewed material is outside the current counts.
 | §10.1.2 Norms in vector spaces | 59–61 | 41 | 0 | 0 | 41 |
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
-| §10.2.1 Definitions and examples through the linearity of Examples 1–4 | 66–67 | 10 | 1 | 0 | 11 |
-| Cumulative | 18–67 | 604 | 14 | 27 | 645 |
+| §10.2.1 Definitions and examples through Example 5 | 66–67 | 11 | 1 | 0 | 12 |
+| Cumulative | 18–67 | 605 | 14 | 27 | 646 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -367,6 +367,10 @@ then checks the two linearity laws at each upper endpoint.
 [LinearExamples](Chapter10/LinearExamples.lean) collects the
 four existing proofs of Definition 1 for `p067_l11`. The
 summary is counted as a reference.
+
+[ProductFunctional](Chapter10/ProductFunctional.lean) supplies
+the proof for §10.2.1 Example 5 (`example_10_2_5`). Isolating
+one factor gives both linearity laws in the chosen position.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
