@@ -51,7 +51,7 @@ theorem p123_l48 : IsOpenEmbedding (fun x : Ioo (0:ℝ) 1 =>
   intro x y same
   have equal : (⟨x.val,Ioo_subset_Ico_self x.property⟩ : Ico (0:ℝ) 1) =
       ⟨y.val,Ioo_subset_Ico_self y.property⟩ := wrapHalfBijective.1 same
-  exact Subtype.ext (congrArg Subtype.val equal)
+  exact Subtype.ext (congrArg (Subtype.val : Ico (0:ℝ) 1 → ℝ) equal)
 abbrev InteriorWrappingEmbedding := p123_l48
 theorem problem_6_5_9 : Surjective wrapHalf ∧ ¬ IsQuotientMap wrapHalf := by
   refine ⟨wrapHalfBijective.2,fun quotient => ?_⟩
@@ -99,7 +99,7 @@ abbrev TorusRectangle := problem_6_5_104_def
 abbrev Disk := closedBall (0:ℂ) 1
 theorem problem_6_5_115 : ∃ f : Disk → Circle, Continuous f ∧ Surjective f := by
   let radius : Disk → Icc (0:ℝ) 1 := fun z => ⟨‖z.val‖,norm_nonneg _,by
-    simpa [Disk,mem_closedBall] using z.property⟩
+    simpa only [dist_zero_right] using (Metric.mem_closedBall.mp z.property)⟩
   have regular : Continuous radius := continuous_subtype_val.norm.subtype_mk _
   have onto : Surjective radius := by
     intro t
