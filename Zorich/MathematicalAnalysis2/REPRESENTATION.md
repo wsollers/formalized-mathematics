@@ -788,3 +788,26 @@ the preceding theorem. The estimate takes n = 0 and starts
 from the fixed point at the original parameter. The limit is
 taken in the topology of the parameter space, with no metric
 assumption on that space.
+
+In §9.7 Example 1 the metric space of curves is the space of
+continuous functions on the closed segment used at the end of
+the printed proof. Extend a curve by its endpoint values via
+projection when writing its integral in Lean. Only the values
+inside the segment enter the operator. The fundamental theorem
+of calculus gives (9.24) in both directions on an open interval.
+
+The maximum on PDF 54:10–28 cannot be bounded using an arbitrary
+free x after maximizing. For the field f(t,v) = v and constant
+inputs zero and one on [0,1] the two resulting functions differ
+by one at 1 while the right side vanishes at the initial point
+zero. The pointwise estimate uses |x − x₀|. For the uniform bound
+take the maximum of the absolute integrals of the Lipschitz
+majorant and bound the displacement by the common radius.
+
+Increase M to max(M,1) before dividing, so the construction
+includes a bound of zero. The fixed curve on the closed segment
+solves the equation on its open interior. A competing solution
+on that open interval has no prescribed endpoint behavior.
+For each x in it restrict both curves to the closed interval
+between x₀ and x and apply uniqueness there. This gives equality
+on the entire neighborhood.

@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers §§9.1–9.7 through the stability proposition
-(printed pp. 1–36, PDF 18:1–53:21). The next item is Example 1 on PDF 53.
+The source pass covers §§9.1–9.7 through Example 1 (printed
+pp. 1–37, PDF 18:1–54:43). The next item is Example 2 on PDF 54.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -26,8 +26,8 @@ Unreviewed material is outside the current counts.
 | §9.6.1 The limit of a mapping | 45–47 | 14 | 0 | 0 | 14 |
 | §9.6.2 Continuous mappings | 47–50 | 26 | 0 | 1 | 27 |
 | §9.6.3 Problems and exercises | 50–51 | 18 | 0 | 1 | 19 |
-| §9.7 The contraction mapping principle, through stability | 51–53 | 18 | 0 | 1 | 19 |
-| Cumulative | 18–53 | 439 | 6 | 16 | 461 |
+| §9.7 The contraction mapping principle, through Example 1 | 51–54 | 31 | 0 | 2 | 33 |
+| Cumulative | 18–54 | 452 | 6 | 17 | 475 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -222,6 +222,11 @@ Section 9.7 derives convergence, uniqueness, the geometric
 error estimate and parameter stability directly from (9.20).
 The fixed-point existence statement requires nonemptiness.
 The empty complete space supplies the counterexample.
+
+Example 1 proves local existence and uniqueness for the
+initial-value problem by contraction in the maximum metric.
+The displayed estimate on PDF 54 requires an endpoint bound
+before maximization and a radius bound afterwards.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

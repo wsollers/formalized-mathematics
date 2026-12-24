@@ -48,3 +48,4 @@ import Zorich.MathematicalAnalysis2.Chapter09.HomeomorphismProblems
 import Zorich.MathematicalAnalysis2.Chapter09.HomeomorphismTypes
 import Zorich.MathematicalAnalysis2.Chapter09.PathProblems
 import Zorich.MathematicalAnalysis2.Chapter09.Contractions
+import Zorich.MathematicalAnalysis2.Chapter09.Picard
