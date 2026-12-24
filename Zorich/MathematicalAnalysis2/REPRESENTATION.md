@@ -520,3 +520,29 @@ value on each closed subinterval to one side of c, since a
 discrepancy would give a positive lower bound on the integral
 distance by Volume I Exercise 6.2.1(a). The two closed level
 sets would then both contain c.
+
+Example 6 uses the quotient of §9.1 Example 9 as directed by
+footnote 5. A construction interval carries the length Δ of
+its next gap and the invariant 0 < 3Δ < b − a. On [0,1]
+this is exactly the printed range. The child intervals have
+length (b − a − Δ)/2 with next gap Δ/3. This keeps the invariant.
+Stage zero is the whole segment. For arbitrary a < b the choice
+Δ = (b − a)/6 suffices for the incompleteness proof.
+
+The supplied measure argument sums the disjoint child lengths
+and uses continuity of measure from above. On each surviving
+child the limiting set agrees with the limiting set of the
+child construction. For any surviving point, the successive
+intervals containing it have lengths bounded by (b − a)/2ⁿ.
+Every such interval retains positive measure and loses positive
+measure. Both parts therefore have positive measure in each
+relative neighborhood of that point, even at an endpoint.
+
+The finite-stage indicators represent Riemann classes by
+the Lebesgue criterion in Volume I Theorem 6.1. For nested
+sets the error integral is the measure of the difference.
+This proves the Cauchy condition and forces any possible
+representative of a limit to equal the final indicator almost
+everywhere. Both values still occur in each of the neighborhoods
+above, so the representative is discontinuous throughout
+a set of positive measure. This contradicts the same criterion.

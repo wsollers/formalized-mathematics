@@ -55,6 +55,8 @@
     {"id":"p038_l18","pdf":[38,38],"printed":["21","21"],"lines":[18,18],"reason":"Introduction to Definition 3."},
     {"id":"p039_l01","pdf":[39,39],"printed":["22","22"],"lines":[1,2],"reason":"Running head."},
     {"id":"p039_l47","pdf":[39,39],"printed":["22","22"],"lines":[47,47],"reason":"Remark on the importance of the result."},
-    {"id":"p040_l01","pdf":[40,40],"printed":["23","23"],"lines":[1,2],"reason":"Running head."}
+    {"id":"p040_l01","pdf":[40,40],"printed":["23","23"],"lines":[1,2],"reason":"Running head."},
+    {"id":"p040_l31","pdf":[40,40],"printed":["23","23"],"lines":[31,31],"reason":"Footnote 5 refers to the quotient in §9.1 Example 9, used in Example 6."},
+    {"id":"p041_l01","pdf":[41,41],"printed":["24","24"],"lines":[1,2],"reason":"Running head."}
   ]
 }

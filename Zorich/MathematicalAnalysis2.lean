@@ -31,3 +31,5 @@ import Zorich.MathematicalAnalysis2.Chapter09.Paths
 import Zorich.MathematicalAnalysis2.Chapter09.Completeness
 import Zorich.MathematicalAnalysis2.Chapter09.UniformCompleteness
 import Zorich.MathematicalAnalysis2.Chapter09.IntegralIncompleteness
+import Zorich.MathematicalAnalysis2.Chapter09.CantorIntervals
+import Zorich.MathematicalAnalysis2.Chapter09.RiemannIncompleteness
