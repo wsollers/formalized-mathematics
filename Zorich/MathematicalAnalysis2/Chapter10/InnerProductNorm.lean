@@ -13,7 +13,7 @@ variable (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 -- Interpret the natural norm and the inner product of a real Euclidean
 -- space in the conventions of §10.1.3.
-private theorem realInnerProductLaws :
+theorem realInnerProductLaws :
     definition_10_1_6 (fun x y : E => ⟪x, y⟫_ℝ) := by
   constructor
   · constructor

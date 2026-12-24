@@ -1633,3 +1633,13 @@ PDF 77:21–24. Use the real Euclidean adjoint and the printed product order
 scalar product gives `μ ‖x‖² = ‖A* x‖²` on an eigenvector. Since the eigenvector
 is nonzero the squared length on the left is positive. The proof includes the
 possible eigenvalue zero.
+
+PDF 77:25. A list with a final eigenvalue has positive length, written as `m+1`.
+The nondecreasing entries exhaust the real eigenvalues of A A*. Repetitions are
+allowed. Only the greatest entry μ matters. Use an orthonormal eigenbasis, as in
+the calculation of the longest semiaxis on PDF 70:11–15. The squared length of
+A* y is bounded by μ times the squared length of y. Applying (10.16) to x and
+A* A x bounds the length of A x on the unit sphere. If μ is positive, A* y for
+a μ-eigenvector y gives equality in the ratio formula (10.26). If μ vanishes,
+the bound forces the norm to vanish. The transformation norm takes values in
+the extended nonnegative reals, so the square root enters via `ENNReal.ofReal`.
