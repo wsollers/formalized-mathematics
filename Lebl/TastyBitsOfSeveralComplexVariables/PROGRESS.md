@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 293 modules and the book aggregate is
+The build target for all 296 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 152 source records
 that remain open.
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 154 | 5 | 22 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 181 | 3 | 39 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 260 | 15 | 18 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 261 | 15 | 18 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 132 | 13 | 19 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1782** | **103** | **152** |
+| **Total** | **371 of 371 exercise headings** | **1783** | **103** | **152** |
 
 ## Chapter00
 
@@ -992,9 +992,9 @@ Source pages, drafts and records were reviewed as text and images only.
 
 ## Chapter06
 
-The 293 records cover 66 exercise headings (9, 11, 4, 7, 9, 8, 11 and 7
-by section). The 88 exercise records include subparts, alternatives,
-counterexamples and intermediate claims: 84 drafts, 4 open. The distinct
+The 294 records cover 66 exercise headings (9, 11, 4, 7, 9, 8, 11 and 7
+by section). The 89 exercise records include subparts, alternatives,
+counterexamples and intermediate claims: 85 drafts, 4 open. The distinct
 exercise labels across Chapters 1–6 match the source: 66, 122, 42, 57, 18
 and 66. This is an inventory, not a count of solved exercises.
 
@@ -1451,6 +1451,11 @@ omits x = 0 and x = 1. The Schottky estimate of Appendix B
 bounds the x projection of all values at parameter one half.
 The bounded-set obstruction then forces x to be constant.
 The exercise remains open as printed.
+
+Exercise 6.7.9 now has both a proof of the forward implication
+and a counterexample to its converse. A class of points reachable
+by finite chains of discs and its complement are both subvarieties.
+Global irreducibility then forces any nonempty class to be all of X.
 
 Open work includes the general singular-locus theorem and local
 parametrization in higher codimension.

@@ -870,6 +870,17 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   bound on the values of x at one half therefore bounds the
   entire projection if every point is reached. This handles
   the unrestricted existential quantifier on representatives.
+- In Exercise 6.7.9 a link is an image of a nonconstant analytic
+  disc containing both endpoints. Reflexive transitive closure
+  allows a chain of length zero. To test local constancy of
+  accessibility, label all roots of the prepared polynomial,
+  repeating multiple roots. Mark the labels satisfying the
+  remaining equations. The base sets with at least j marks are
+  analytic by successive elimination. Along an arc in the base,
+  Puiseux parametrizations control all limiting labels. A change
+  from an entirely accessible fiber to one with an inaccessible
+  point would give an extra mark at the limit. Descending on j
+  and inducting on dimension proves local constancy on X.
 - On p. 201 density of regular points by itself does not allow
   replacing a singular center by a regular one. In the supplied
   justification a test patch in an irreducible germ detects
