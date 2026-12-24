@@ -119,3 +119,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.ContinuousTransformationCriterion
 import Zorich.MathematicalAnalysis2.Chapter10.LinearContinuityCriterion
 import Zorich.MathematicalAnalysis2.Chapter10.ContinuousTransformations
 import Zorich.MathematicalAnalysis2.Chapter10.ContinuousTransformationNorm
+import Zorich.MathematicalAnalysis2.Chapter10.NormedTransformationSpaces

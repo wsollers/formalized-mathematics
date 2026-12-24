@@ -1531,3 +1531,12 @@ out of the supremum. For a sum, the triangle inequality bounds
 each ratio by the sum of the corresponding two ratios, hence
 by the sum of their suprema. This verifies the three axioms of
 Definition 1 in §10.1.2 for the submodule on PDF 74:14–30.
+
+PDF 75:3–7 uses the transformation norm throughout. The core
+normed space axioms use the real value from Proposition 2.
+For linear maps the carrier is precisely the set from PDF
+74:12–13 with its pointwise operations. The identification
+with one-input transformations preserves these operations
+and the transformation norm by its definition in (10.26).
+The two normed structures are explicit so the chosen norm can
+be used locally without altering any other function space.
