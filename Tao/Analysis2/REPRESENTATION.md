@@ -1533,3 +1533,17 @@ The reductions use finite sums over nonzero levels, increasing
 dyadic approximants with bounded support, and then the increasing
 restrictions to squares of radius k+1. Countable unions of null
 sets suffice to pass to both increasing limits.
+
+## Section 8.5. Signed Fubini
+
+For each nonnegative part, its iterated integral is finite. By
+Lemma 8.2.14 the inner integral is therefore finite almost everywhere.
+Take real representatives there, subtract the two functions and
+integrate by Proposition 8.3.3. Exceptional sections remain outside
+the assertion about existence of the inner integral. The displayed
+iterated formula uses the total integral operation, whose value on
+exceptional sections is immaterial.
+
+The vertical axis is a null product. Tao’s sign example vanishes
+off this axis, yet its section at zero has absolute value one
+except at the origin and so has infinite absolute integral.

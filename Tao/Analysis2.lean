@@ -369,3 +369,6 @@ import Tao.Analysis2.Chapter08.IndicatorSections
 import Tao.Analysis2.Chapter08.IteratedOperations
 import Tao.Analysis2.Chapter08.SimpleSections
 import Tao.Analysis2.Chapter08.IncreasingSquares
+import Tao.Analysis2.Chapter08.SignedSections
+import Tao.Analysis2.Chapter08.Fubini
+import Tao.Analysis2.Chapter08.ExceptionalSection
