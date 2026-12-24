@@ -1621,3 +1621,9 @@ second norm is the ordinary maximum norm. Their two induced topologies are expli
 in the statement. Composing the proposed continuous identity with evaluation and
 undoing the change of parameter would contradict the infinite transformation norm
 of endpoint evaluation on PDF 70:34–41.
+
+PDF 77:19–20. Exercise 3 is a direct specialization of Exercise 1(b). The
+dimension of the Euclidean space is independent of the number of input slots.
+The printed hypothesis of continuity at some point is retained, although finite
+dimension already gives joint continuity. Taking continuity at an arbitrary tuple
+yields the conclusion. The target may be any real normed space.

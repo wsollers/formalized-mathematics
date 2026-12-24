@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2.1, §10.2.2, §10.2.3 and §10.2.4 through Exercise 2(c)
-(printed pp. 1–60, PDF 18:1–77:18). The next passage begins at PDF 77:19.
+The source pass covers Chapter 9, §10.1, §10.2.1, §10.2.2, §10.2.3 and §10.2.4 through Exercise 3
+(printed pp. 1–60, PDF 18:1–77:20). The next passage begins at PDF 77:21.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -36,8 +36,8 @@ Unreviewed material is outside the current counts.
 | §10.2.1 Definitions and examples | 66–68 | 22 | 1 | 0 | 23 |
 | §10.2.2 The norm of a transformation | 68–72 | 29 | 1 | 4 | 34 |
 | §10.2.3 The space of continuous transformations | 73–76 | 14 | 0 | 0 | 14 |
-| §10.2.4 Problems and exercises through Exercise 2(c) | 77 | 6 | 0 | 0 | 6 |
-| Cumulative | 18–77 | 665 | 15 | 31 | 711 |
+| §10.2.4 Problems and exercises through Exercise 3 | 77 | 6 | 1 | 0 | 7 |
+| Cumulative | 18–77 | 665 | 16 | 31 | 712 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -577,6 +577,9 @@ have different completeness properties.
 [DiscontinuousIdentity](Chapter10/DiscontinuousIdentity.lean) uses rescaled integral and
 maximum norms on the same continuous functions. The discontinuity in Exercise 2(c)
 follows from the endpoint evaluation in Example 2′.
+
+[EuclideanOperators](Chapter10/EuclideanOperators.lean) applies Exercise 1(b)
+to Euclidean inputs for Exercise 3, preserving the hypothesis at one point.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
