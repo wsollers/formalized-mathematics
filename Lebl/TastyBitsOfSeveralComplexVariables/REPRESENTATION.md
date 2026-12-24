@@ -404,6 +404,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   quadratic form without requiring symmetry. The determinant in the
   integrand is complex, with no absolute value. The scalar sector uses
   the Lebesgue integral, not a regularized oscillatory integral.
+- In `SmoothCylinderCoordinates` the ambient dimension is `n+1`.
+  `GraphParameters n` pairs the full real column with the first n
+  imaginary coordinates. The graph height supplies the last imaginary
+  part. The unitary map takes normalized coordinates back into the
+  ambient space, and evaluation of a polynomial in a chosen original
+  basis uses the inverse affine transformation.
 - Alternating forms are evaluated as determinants. The slice amplitude
   includes the cutoff, trace and complex Jacobian. A positive index `j`
   rescales the real displacement by `√j`; the limit uses `atTop`, so

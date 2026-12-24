@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 273 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 191 source records
+[issue register](coverage/issues.json) tracks the 190 source records
 that remain open.
 
 ## Source inventory
@@ -19,7 +19,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 338 | 18 | 21 |
-| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 149 | 5 | 27 |
+| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 150 | 5 | 26 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 244 | 15 | 31 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1740** | **103** | **191** |
+| **Total** | **371 of 371 exercise headings** | **1741** | **103** | **190** |
 
 ## Chapter00
 
@@ -789,8 +789,19 @@ Every resulting negative-side slice is a strict sublevel of a convex
 function on a disc. It is open and convex, so every nonempty slice
 is contractible and simply connected.
 
-**Open:** The general unitary graph normalization and explicit tangent
-frame are incomplete. Baouendi–Trèves still needs the chart and Stokes
+The [smooth graph chart on p. 120](Chapter03/Cylinder.lean)
+(`p120_l50`) is attached to the cylinder parametrization. Proposition
+2.3.3 supplies the unitary coordinates. Reading the real parts and
+all but the final imaginary part inverts the chart on the graph.
+The missing height has zero first jet, and the derivative of the
+imaginary column vanishes in every horizontal direction. A small
+closed parameter box fits inside any prescribed neighborhood of the
+point. The reduced box has compact image and contains a relative
+neighborhood on the hypersurface. Explicit affine substitution
+returns holomorphic polynomials to the original coordinates.
+
+**Open:** The real-analytic graph normalization and explicit tangent
+frame are incomplete. Baouendi–Trèves still needs the Stokes
 comparison for a fixed patch independent of the trace. The Lewy transfers
 for approximable data do not prove one- or two-sided extension for every
 smooth CR function. The strongly convex filling, arbitrary compact saddle
