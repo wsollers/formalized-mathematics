@@ -6,7 +6,8 @@ import OSearcoid.MetricSpaces.Chapter07.Ramps
 noncomputable section
 namespace OSearcoid.MetricSpaces.Chapter13
 
-open Set Function Metric Filter Bornology Chapter01 Chapter02 Chapter04 Chapter05 Chapter06
+open Chapter04 hiding Ray
+open Set Function Metric Filter Bornology Chapter01 Chapter02 Chapter05 Chapter06
   Chapter07 Chapter08 Chapter09
 open scoped Topology
 variable {X : Type*}
@@ -59,7 +60,7 @@ theorem example_13_1_12_ball :
       (by simp [rayOne])).1]
     exact lt_irrefl _
   rw [formula]
-  letI := inversion
+  letI := inversion.toPseudoMetricSpace
   exact isBounded_ball (x := rayOne) (r := 1)
 abbrev AnUnboundedHalfRayIsAnInverseUnitBall := example_13_1_12_ball
 
@@ -69,14 +70,18 @@ theorem example_13_1_12_diameter : (letI := inversion; Diameter halfRay) = 2 := 
     change (1:ℝ)/2 < s⁻¹
     rw [← one_div, div_lt_div_iff₀ (by norm_num) positive]
     linarith
+  have castTwo : ((2 : ℝ) : EReal) = 2 := by
+    simpa only [Nat.cast_ofNat] using (EReal.coe_natCast (n := 2))
   have limit : Tendsto (fun n => ((2 - 2 * reciprocal n : ℝ) : EReal)) atTop (𝓝 2) := by
-    simpa using EReal.tendsto_coe.mpr
-      ((tendsto_const_nhds (x := (2:ℝ))).sub (example_6_1_7.const_mul 2))
+    rw [← castTwo]
+    apply EReal.tendsto_coe.mpr
+    simpa only [mul_zero, sub_zero] using
+      (tendsto_const_nhds (x := (2:ℝ))).sub (example_6_1_7.const_mul 2)
   letI := inversion
   refine le_antisymm ?_ (le_of_tendsto limit (Eventually.of_forall fun n => ?_))
   · rw [example_13_1_12_ball.1]
     have bound := theorem_5_1_10_i rayOne (show (0:ℝ) < 1 by norm_num)
-    norm_num at bound
+    rw [mul_one, castTwo] at bound
     exact bound
   obtain ⟨positive, small⟩ := reciprocalBounds n
   have estimate := dist_le_diameter (member _ (show 0 < 2 - reciprocal n by linarith)
@@ -220,6 +225,7 @@ theorem example_13_3_4_uniform :
   intro ε positive
   obtain ⟨δ, above, controls⟩ := Metric.uniformContinuous_iff.mp p252_l15.1 ε positive
   exact ⟨δ, above, fun x y near => by
+    change dist x y < ε
     simpa only [p252_l25 x, p252_l25 y] using @controls (quarter x) (quarter y) near⟩
 abbrev QuarterCirclePullbackIsUniformlyEquivalent := example_13_3_4_uniform
 
