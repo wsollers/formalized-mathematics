@@ -1593,3 +1593,9 @@ PDF 77:7–8. The multilinear analogue of Exercise 1(a) assumes finite dimension
 each input. The spaces may differ and the target is arbitrary. The separate linearity
 conditions in Definition 2 put the given function under the estimate of PDF 70:19–21.
 Proposition 1 then gives continuity for the product topology on the entire domain.
+
+PDF 77:9–11. A normed-space isomorphism is a linear equivalence with continuity
+of the map and its inverse. This definition does not require equality of norms.
+Equal finite dimensions allow both bases to use the same index set. Reading the
+coordinates in one basis and reconstructing the vector in the other gives a linear
+equivalence, including in dimension zero. Exercise 1(a) proves each continuity claim.
