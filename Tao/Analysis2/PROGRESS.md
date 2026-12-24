@@ -74,7 +74,8 @@
 | 8 | §8.3 through Proposition 8.3.3 and all four exercises on PDFs 192–196 | 20 | 0 | 0 |
 | 8 | §8.3 Theorem 8.3.4 through Lemma 8.3.6 on PDFs 193–196 | 20 | 0 | 0 |
 | 8 | §8.4 and the previews on PDFs 158–159 and 197–198 | 13 | 0 | 0 |
-| **Total** | **1704 records** | **1685** | **0** | **19** |
+| 8 | §8.5 zero extension and complementary envelopes on PDFs 198–201 | 8 | 0 | 0 |
+| **Total** | **1712 records** | **1693** | **0** | **19** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
@@ -186,4 +187,5 @@ the whole-line counterexample. Section 8.3 is checked, with all four
 exercises, dominated convergence for extended real functions and the
 upper and lower Lebesgue integral criterion. Section 8.4 verifies
 agreement on bounded intervals and the rational indicator example.
-Section 8.5 on Fubini remains.
+The complement argument and zero extension in §8.5 are checked.
+The covering estimate and subsequent reductions remain.

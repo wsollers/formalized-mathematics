@@ -352,3 +352,9 @@ import Tao.Analysis2.Chapter08.RiemannPartition
 import Tao.Analysis2.Chapter08.DarbouxSteps
 import Tao.Analysis2.Chapter08.RiemannComparison
 import Tao.Analysis2.Chapter08.StrictExtension
+import Tao.Analysis2.Chapter08.IntegralByZero
+import Tao.Analysis2.Chapter08.ComplementEnvelopes
+import Tao.Analysis2.Chapter08.UpperEstimate
+import Tao.Analysis2.Chapter08.IndicatorEnvelopes
+import Tao.Analysis2.Chapter08.CountableSeries
+import Tao.Analysis2.Chapter08.SquareSections

@@ -1480,3 +1480,21 @@ Riemann envelopes from Analysis I and is null almost everywhere.
 Finite rational hits show that even bounded monotone convergence
 can fail to yield a Riemann integrable limit. A separate indicator
 on the line uses the nonmeasurable selector from Chapter 7.
+
+## Section 8.5. Complementary envelopes
+
+A Boolean parameter fixes the order of coordinates throughout the proof.
+Inner integrals of indicators initially use upper and lower envelopes
+because the individual sections might fail to be measurable.
+The constant one bounds their upper integrals on the finite interval.
+For functions whose sum dominates an integrable function, subtracting
+majorants gives the complementary lower estimate. Equality of the
+sum gives the exact exchange of upper and lower envelopes. Applying
+Lemma 8.3.6 twice then comparing integrals shows the gap is zero
+almost everywhere.
+
+The covering argument uses countable series, extended by zero to
+sequences, and real majorants. If a nonnegative majorant has finite
+integral, its infinite locus is null. There the maximum of the real
+representative and the function being bounded supplies a genuine
+everywhere majorant with unchanged integral.
