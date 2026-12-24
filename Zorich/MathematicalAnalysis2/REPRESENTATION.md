@@ -966,3 +966,20 @@ limit and pass to the limit separately on every finite initial
 segment of the difference from a fixed late term. The common
 bound shows that this difference belongs to ℓᵖ and gives the
 required norm convergence.
+
+For Examples 8 and 9 the scalars may be real or complex. The
+maximum norm on a nonempty segment is attained by compactness.
+For completeness apply Example 4 of §9.5 to both components.
+The integral norm uses a < b as in the integral metric of §9.1.
+Apply that metric to the magnitude and zero for definiteness
+and the limit as p increases. The pointwise triangle inequality
+for magnitudes followed by Volume I, Exercise 6.2.4(c), gives
+the integral triangle inequality.
+
+For incompleteness take the ramps in Figure 9.2, with any center
+strictly inside the segment. Each difference has magnitude d ≤ 2,
+so dᵖ ≤ 2ᵖ⁻¹ d for p ≥ 1. This transfers the Cauchy estimate
+from p = 1. If the ramps converged, their real parts would
+converge for p = 1 by the pointwise real-part bound and, for
+p > 1, Volume I, Exercise 6.2.4(b) with the constant function
+one. The argument in §9.5 already rules out this conclusion.

@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9 and §10.1 through Example 7
-(printed pp. 1–44, PDF 18:1–61:31). Example 8 begins on PDF 61:32.
+The source pass covers Chapter 9 and §§10.1.1–10.1.2
+(printed pp. 1–44, PDF 18:1–61:51). The next section is §10.1.3 on PDF 62.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -30,8 +30,8 @@ Unreviewed material is outside the current counts.
 | §9.7.1 Problems and exercises | 57 | 11 | 0 | 4 | 15 |
 | Chapter 9 | 18–57 | 491 | 6 | 25 | 522 |
 | §10.1.1 Some examples of vector spaces in analysis | 58–59 | 14 | 1 | 1 | 16 |
-| §10.1.2 Norms in vector spaces through Example 7 | 59–61 | 32 | 0 | 0 | 32 |
-| Cumulative | 18–61 | 537 | 7 | 26 | 570 |
+| §10.1.2 Norms in vector spaces | 59–61 | 41 | 0 | 0 | 41 |
+| Cumulative | 18–61 | 546 | 7 | 26 | 579 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -258,6 +258,10 @@ by the independent family of geometric sequences.
 In §10.1.2 the finite product norm comparisons yield
 completeness in finite dimensions. For ℓᵖ, uniform bounds on
 initial segments prove the norm axioms and completeness.
+
+For continuous functions, the maximum norm is complete.
+The ramps from §9.5 prove incompleteness for every finite
+integral p-norm with p ≥ 1.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
