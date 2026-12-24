@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1 and §10.2.1 through Example 9
-(printed pp. 1–51, PDF 18:1–68:17). The next passage begins at PDF 68:18.
+The source pass covers Chapter 9, §10.1 and §10.2.1 through Example 10
+(printed pp. 1–51, PDF 18:1–68:27). The next passage begins at PDF 68:28.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -33,8 +33,8 @@ Unreviewed material is outside the current counts.
 | §10.1.2 Norms in vector spaces | 59–61 | 41 | 0 | 0 | 41 |
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
-| §10.2.1 Definitions and examples through Example 9 | 66–68 | 18 | 1 | 0 | 19 |
-| Cumulative | 18–68 | 612 | 14 | 27 | 653 |
+| §10.2.1 Definitions and examples through Example 10 | 66–68 | 19 | 1 | 0 | 20 |
+| Cumulative | 18–68 | 613 | 14 | 27 | 654 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -391,6 +391,11 @@ law of Example 5 and linearity of a basis coordinate.
 proof of §10.2.1 Example 9 (`example_10_2_9`) through the axis
 decomposition (10.20), the restrictions (10.21) and the resulting
 sum (10.22). It supplies the verification of the converse.
+
+[MapsIntoProducts](Chapter10/MapsIntoProducts.lean) follows
+§10.2.1 Example 10 (`example_10_2_10`) by evaluating each
+linearity identity at a single coordinate of the product.
+The supplied converse combines the component identities.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

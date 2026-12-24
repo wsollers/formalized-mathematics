@@ -1241,3 +1241,10 @@ the corresponding factor into the target. Applying the given map
 to (10.20) gives (10.22). Conversely, coordinatewise addition and
 scalar multiplication commute with the indicated finite sum, so
 Definition 1 holds for any family of linear component maps.
+
+In Example 10, PDF 68:18–27, the target is a finite product of
+possibly different vector spaces over one field. Projecting the
+two equalities in Definition 1 onto the i-th coordinate proves
+linearity of the corresponding map from the domain to the i-th
+factor. The full tuple consists of these values. Conversely,
+equality in each coordinate implies equality in the product.
