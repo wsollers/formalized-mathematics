@@ -1366,3 +1366,21 @@ is extended by zero, including where the ambient value is infinite.
 Changes on a null set leave the measure of every level unchanged.
 The proof of Exercise 8.2.2 takes the two suprema directly and
 uses only addition of simple minorants.
+
+## Section 8.2. Monotone convergence and addition
+
+The comparison domains in the monotone convergence proof use
+c = 1 − ε. They are measurable by splitting into the finitely many
+level sets of the minorant. For positive levels the strict gap
+gives eventual domination, and zero levels are included from
+the start. For each fixed level, Exercise 7.2.3(a) supplies the
+measure limit. A finite sum of these limits gives the desired
+integral limit. Letting c increase to one is valid even at infinity.
+
+For addition, diagonal suprema commute with the addition of two
+increasing sequences. This is used for values and again for their
+integrals. The printed citations on PDF 189 lines 4 and 10–11
+are read as Proposition 8.1.10(b) and (d) respectively, the
+simple addition and monotonicity results. Induction and increasing
+partial sums give the finite and countable sum formulas. The
+signed warning in Remark 8.2.12 refers to Exercise 8.3.4.

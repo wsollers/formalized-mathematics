@@ -313,3 +313,9 @@ import Tao.Analysis2.Chapter08.RestrictedIntegral
 import Tao.Analysis2.Chapter08.NullChanges
 import Tao.Analysis2.Chapter08.ThresholdBounds
 import Tao.Analysis2.Chapter08.NonnegativeProperties
+import Tao.Analysis2.Chapter08.IncreasingDomains
+import Tao.Analysis2.Chapter08.ComparisonDomains
+import Tao.Analysis2.Chapter08.MonotoneConvergence
+import Tao.Analysis2.Chapter08.NonnegativeLimits
+import Tao.Analysis2.Chapter08.NonnegativeAddition
+import Tao.Analysis2.Chapter08.NonnegativeSeries

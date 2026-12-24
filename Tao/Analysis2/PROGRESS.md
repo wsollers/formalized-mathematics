@@ -68,7 +68,8 @@
 | 8 | §8.1 through Lemma 8.1.5 and all three exercises on PDFs 180–185 | 14 | 0 | 1 |
 | 8 | §8.1 from Definition 8.1.6 through Proposition 8.1.10 on PDFs 181–184 | 19 | 0 | 0 |
 | 8 | §8.2 through Remark 8.2.8 on PDFs 185–186 and Exercises 8.2.1–2 | 19 | 0 | 0 |
-| **Total** | **1604 records** | **1587** | **0** | **17** |
+| 8 | §8.2 from Theorem 8.2.9 through Remark 8.2.12 on PDFs 186–189 and Exercise 8.2.3 | 18 | 0 | 0 |
+| **Total** | **1622 records** | **1605** | **0** | **17** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
@@ -170,4 +171,6 @@ exception to the stated indicator images has a counterexample and
 a corrected statement. Section 8.1 is complete through Proposition
 8.1.10, including the two integral examples and the graph volume
 interpretation. Section 8.2 is checked through Remark 8.2.8,
-including Exercises 8.2.1 and 8.2.2. Monotone convergence is next.
+including Exercises 8.2.1 and 8.2.2. Monotone convergence, additivity,
+termwise integration and Exercise 8.2.3 are checked. The moving bump
+and Fatou’s lemma are next.
