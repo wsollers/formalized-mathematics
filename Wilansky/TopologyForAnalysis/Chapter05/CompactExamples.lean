@@ -11,16 +11,17 @@ variable {X : Type*}
 theorem problem_5_4_5_a : Continuous[⊥,inferInstance] (id : ℝ → ℝ) ∧
     ¬ @IsClosedMap ℝ ℝ ⊥ inferInstance id := by
   refine ⟨continuous_id_of_le bot_le,fun closed => ?_⟩
-  have discreteClosed : IsClosed[⊥] (Iio (0 : ℝ)) := ⟨trivial⟩
+  have discreteClosed : IsClosed[⊥] (Iio (0 : ℝ)) :=
+    (@isOpen_compl_iff ℝ (Iio 0) ⊥).mp trivial
   have usualClosed := closed (Iio 0) discreteClosed
   rw [image_id] at usualClosed
   have zeroLimit : (0 : ℝ) ∈ closure (Iio 0) := by
     rw [closure_Iio]
-    exact le_rfl
+    exact mem_Iic.mpr le_rfl
   exact lt_irrefl (0 : ℝ) (mem_Iio.mp (usualClosed.closure_subset zeroLimit))
 abbrev NoncompactSourceMayNotGiveClosedMap := problem_5_4_5_a
 
-private theorem discrete_ne_usual : (⊥ : TopologicalSpace ℝ) ≠ inferInstance := by
+private theorem discrete_ne_usual : ⊥ ≠ (inferInstance : TopologicalSpace ℝ) := by
   intro equal
   have openZero : IsOpen[⊥] ({0} : Set ℝ) := trivial
   rw [equal] at openZero
