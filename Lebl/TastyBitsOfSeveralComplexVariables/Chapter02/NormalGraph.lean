@@ -544,6 +544,197 @@ theorem flatFromConvexSides
   obtain ⟨s,U,V,h,u,v,⟨_,_,a,c⟩,_,_,b,d⟩ := both q hq
   exact ⟨s,h,(exercise_2_2_4 a u false).mp c,(exercise_2_2_4 b v false).mp d⟩
 
+section BoundaryConvexity
+variable {U : Set E}
+
+-- A nonnegative Hessian in a whole ball keeps the graph above
+-- its tangent plane. Apply the mean value theorem twice on a radius.
+private lemma graphAboveTangent {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (φ : X → ℝ) (smooth : ∀ᶠ x in 𝓝 0, ContDiffAt ℝ ∞ φ x)
+    (zero : φ 0 = 0) (flat : fderiv ℝ φ 0 = 0)
+    (diag : ∀ᶠ x in 𝓝 0, ∀ v, 0 ≤ p058_l58 φ x v v) :
+    ∀ᶠ x in 𝓝 0, 0 ≤ φ x := by
+  obtain ⟨ε,pos,sub⟩ := Metric.mem_nhds_iff.mp (smooth.and diag)
+  filter_upwards [ball_mem_nhds (0 : X) pos] with v hv
+  let L (t : ℝ) := t • v
+  let slope (t : ℝ) := fderiv ℝ φ (L t) v
+  have small (t) (ht : t ∈ Icc (0 : ℝ) 1) : L t ∈ ball (0 : X) ε := by
+    simpa [L,AffineMap.coe_lineMap] using (convex_ball (0 : X) ε).segment_subset (mem_ball_self pos) hv
+      (lineMap_mem_segment ℝ 0 v ht)
+  have velocity (t) : HasDerivAt L v t := by simpa [L] using (hasDerivAt_id' t).smul_const v
+  have first (t) (ht : t ∈ Icc (0 : ℝ) 1) : HasDerivAt (φ ∘ L) (slope t) t :=
+    ((sub (small t ht)).1.differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt t (velocity t)
+  have second (t) (ht : t ∈ Icc (0 : ℝ) 1) :
+      HasDerivAt slope (p058_l58 φ (L t) v v) t := by
+    have grad : ContDiffAt ℝ 1 (fderiv ℝ φ) (L t) :=
+      (sub (small t ht)).1.fderiv_right (WithTop.coe_le_coe.mpr le_top)
+    have along := grad.differentiableAt_one.hasFDerivAt.comp_hasDerivAt t (velocity t)
+    simpa [slope,Function.comp_def,p058_l58] using along.clm_apply (hasDerivAt_const t v)
+  obtain ⟨t,ht,step⟩ := exists_hasDerivAt_eq_slope (φ ∘ L) slope zero_lt_one
+    (fun y hy => (first y hy).continuousAt.continuousWithinAt)
+    (fun y hy => first y (Ioo_subset_Icc_self hy))
+  have restrict := Icc_subset_Icc (le_refl (0 : ℝ)) ht.2.le
+  obtain ⟨u,hu,next⟩ := exists_hasDerivAt_eq_slope slope (fun y => p058_l58 φ (L y) v v) ht.1
+    (fun y hy => (second y (restrict hy)).continuousAt.continuousWithinAt)
+    (fun y hy => second y (restrict (Ioo_subset_Icc_self hy)))
+  have increase := (sub (small u (restrict (Ioo_subset_Icc_self hu)))).2 v
+  rw [next,le_div_iff₀ (sub_pos.mpr ht.1),zero_mul,step] at increase
+  simpa [L,slope,flat,zero] using increase
+
+-- At each boundary point take one defining function for a whole
+-- neighborhood. The nearby convexity tests can use other equations.
+private lemma localSupport (domain : p058_l55 false U) (hp : p ∈ frontier U) :
+    ∃ L : E →L[ℝ] ℝ, ∀ᶠ x in 𝓝 p,
+      (x ∈ U → L x < L p) ∧ (x ∈ closure U → L x ≤ L p) := by
+  obtain ⟨_,r,h,_⟩ := domain.2.2.2 p hp
+  obtain ⟨n,φ,_,_,_,neg,sm,z,flat,chart⟩ := proposition_2_2_9 h.1
+  let H := definition_2_2_3 r p
+  let ι := H.subtypeL
+  let F (x : H) := p + ι x + φ x • n
+  have graph : ∀ᶠ x in 𝓝 0, F x ∈ frontier U := by
+    have lim : Tendsto (fun x : H => (x,φ x)) (𝓝 0) (𝓝 (0,0)) := by
+      simpa only [z,id_eq,H] using tendsto_id.prodMk_nhds sm.self_of_nhds.continuousAt.tendsto
+    exact (lim.eventually chart).mono fun _ e => e.1.mpr rfl
+  have approach : Tendsto F (𝓝 0) (𝓝 p) := by
+    have c : ContinuousAt F 0 :=
+      (continuousAt_const.add ι.continuous.continuousAt).add
+        (sm.self_of_nhds.continuousAt.smul continuousAt_const)
+    simpa [F,z] using c.tendsto
+  have keep : ∀ᶠ x in 𝓝 p, x ∈ frontier U → oriented ∞ U x r := by
+    obtain ⟨⟨_,V,hV,o,d,t⟩,sg⟩ := h
+    filter_upwards [hV,eventually_eventually_nhds.mpr sg] with x xv xs
+    exact fun hx => ⟨⟨hx,V,o.mem_nhds xv,o,d,t⟩,xs⟩
+  have slope : ∀ᶠ x in 𝓝 p, fderiv ℝ r x n < 0 := by
+    have d : ContDiffAt ℝ 1 (fderiv ℝ r) p :=
+      (local_data h.1).1.fderiv_right (WithTop.coe_le_coe.mpr le_top)
+    exact (d.continuousAt.clm_apply continuousAt_const).eventually (gt_mem_nhds neg)
+  have diag : ∀ᶠ a in 𝓝 0, ∀ v, 0 ≤ p058_l58 φ a v v := by
+    filter_upwards [eventually_eventually_nhds.mpr sm,eventually_eventually_nhds.mpr graph,
+      approach.eventually keep,approach.eventually slope] with a sa ga ha na
+    have boundary := ga.self_of_nhds
+    obtain ⟨_,s,k,c⟩ := domain.2.2.2 _ boundary
+    obtain ⟨t,b⟩ := graphHessianAt p n ι φ a sa ga (ha boundary).1
+    have testAll (w : E) (hw : w ∈ definition_2_2_3 r (F a)) :
+        0 ≤ p058_l58 r (F a) w w := by
+      by_cases zero : w = 0
+      · simp [zero]
+      exact (exercise_2_2_4 k (ha boundary) false).mp c w hw zero
+    intro v
+    have positive := testAll _ (t v)
+    rw [b v v] at positive
+    exact nonneg_of_mul_nonneg_right positive (neg_pos.mpr na)
+  have above := graphAboveTangent φ sm z flat diag
+  let L := fderiv ℝ r p
+  let y (x : E) := L (x-p) / L n
+  let u (x : E) : H := ⟨x-p-y x • n,by
+    change L _ = 0
+    rw [map_sub,map_smul,smul_eq_mul,show y x * L n = _ from div_mul_cancel₀ (L (x-p)) neg.ne,sub_self]⟩
+  have cy : Continuous y := by unfold y; fun_prop
+  have cu : Continuous u := (show Continuous (fun x => x-p-y x • n) by fun_prop).subtype_mk _
+  have up : u p = 0 := Subtype.ext (by simp [u,y])
+  have lim : Tendsto (fun x => (u x,y x)) (𝓝 p) (𝓝 (0,0)) := by
+    simpa only [up,show y p = 0 by simp [y]] using (cu.prodMk cy).tendsto p
+  refine ⟨L,?_⟩
+  filter_upwards [lim.eventually chart,(continuous_fst.continuousAt.tendsto.comp lim).eventually above,
+    h.2] with x hx bound sign
+  have e : normalCoordinates p n H (u x,y x) = x := by
+    change p + (x-p-y x • n) + y x • n = x
+    abel
+  change 0 ≤ φ (u x) at bound
+  change (normalCoordinates p n H (u x,y x) ∈ frontier U ↔ y x = φ (u x)) ∧
+    (r (normalCoordinates p n H (u x,y x)) < 0 ↔ φ (u x) < y x) at hx
+  rw [e] at hx
+  have height : L x - L p = y x * L n := by rw [← map_sub]; exact (div_mul_cancel₀ _ neg.ne).symm
+  have inside (mem : x ∈ U) : L x < L p := by
+    rw [← sub_neg,height]
+    exact mul_neg_of_pos_of_neg (bound.trans_lt (hx.2.mp (sign.1.mp mem))) neg
+  refine ⟨inside,fun closed => ?_⟩
+  by_cases mem : x ∈ U
+  · exact (inside mem).le
+  have boundary : x ∈ frontier U := ⟨closed,fun hi => mem (interior_subset hi)⟩
+  rw [← sub_nonpos,height,hx.1.mp boundary]
+  exact mul_nonpos_of_nonneg_of_nonpos bound neg.le
+
+-- A segment in the closure, with both endpoints inside, cannot
+-- first touch the frontier. At a contact time the supporting
+-- functional has a local maximum on a line, hence zero slope.
+private lemma noBoundaryContact (domain : p058_l55 false U)
+    {x y : E} (hx : x ∈ U) (hy : y ∈ U) (closed : segment ℝ x y ⊆ closure U) :
+    segment ℝ x y ⊆ U := by
+  let F : ℝ →ᵃ[ℝ] E := AffineMap.lineMap x y
+  have velocity (t : ℝ) : HasDerivAt F (y-x) t := by
+    simpa [F,AffineMap.coe_lineMap] using ((hasDerivAt_id' t).smul_const (y-x)).add_const x
+  have cont : Continuous F := continuous_iff_continuousAt.mpr fun t => (velocity t).continuousAt
+  rw [segment_eq_image_lineMap,image_subset_iff]
+  change Icc (0 : ℝ) 1 ⊆ F ⁻¹' U
+  apply isPreconnected_Icc.subset_of_closure_inter_subset (domain.1.1.preimage cont)
+    ⟨0,left_mem_Icc.mpr zero_le_one,by simpa [F] using hx⟩
+  rintro t ⟨limit,time⟩
+  change F t ∈ U
+  by_contra outside
+  have interiorTime : t ∈ Ioo (0 : ℝ) 1 := by
+    refine ⟨lt_of_le_of_ne time.1 ?_,lt_of_le_of_ne time.2 ?_⟩
+    · rintro rfl
+      exact outside (by simpa [F] using hx)
+    · rintro rfl
+      exact outside (by simpa [F] using hy)
+  have inClosure (a) (ha : a ∈ Icc (0 : ℝ) 1) : F a ∈ closure U :=
+    closed (lineMap_mem_segment ℝ x y ha)
+  have edge : F t ∈ frontier U := ⟨inClosure t time,fun hi => outside (interior_subset hi)⟩
+  obtain ⟨L,support⟩ := localSupport domain edge
+  have nearby := (velocity t).continuousAt.eventually support
+  have peak : IsLocalMax (L ∘ F) t := by
+    filter_upwards [nearby,isOpen_Ioo.mem_nhds interiorTime] with a ha ia
+    exact ha.2 (inClosure a (Ioo_subset_Icc_self ia))
+  have zero := peak.hasDerivAt_eq_zero (L.hasFDerivAt.comp_hasDerivAt t (velocity t))
+  obtain ⟨a,inside,strict⟩ := ((mem_closure_iff_frequently.mp limit).and_eventually nearby).exists
+  apply (strict.1 inside).ne
+  simp [F,AffineMap.coe_lineMap,zero]
+
+-- Lebl states the converse to Exercise 2.2.12 without a proof.
+-- Fix x and vary the endpoint y. Compactness of the parameter interval
+-- makes visibility open. The preceding lemma makes it closed in U.
+theorem p062_l16 (domain : p058_l55 false U) : p048_l25 U := by
+  rw [p048_l25,convex_iff_segment_subset]
+  intro x hx
+  let V := {y | segment ℝ x y ⊆ U}
+  let F (q : E × ℝ) := (1 - q.2) • x + q.2 • q.1
+  have cont : Continuous F := by unfold F; fun_prop
+  have openV : IsOpen V := by
+    apply isOpen_iff_mem_nhds.mpr
+    intro y hy
+    have e : ∀ᶠ z in 𝓝 y, ∀ t ∈ Icc (0 : ℝ) 1, F (z,t) ∈ U := by
+      apply isCompact_Icc.eventually_forall_of_forall_eventually
+      intro t ht
+      apply cont.continuousAt.eventually
+      apply domain.1.1.mem_nhds
+      apply hy
+      rw [segment_eq_image]
+      exact ⟨t,ht,rfl⟩
+    filter_upwards [e] with z hz
+    change segment ℝ x z ⊆ U
+    rw [segment_eq_image]
+    exact image_subset_iff.mpr fun t ht => hz t ht
+  have visible : U ⊆ V := by
+    have vx : x ∈ V := by simpa [V] using hx
+    apply domain.1.2.isPreconnected.subset_of_closure_inter_subset openV ⟨x,hx,vx⟩
+    rintro y ⟨limit,hy⟩
+    apply noBoundaryContact domain hx hy
+    rw [segment_eq_image]
+    rintro _ ⟨t,ht,rfl⟩
+    have c : Continuous (fun z => F (z,t)) := cont.comp (continuous_id.prodMk continuous_const)
+    have maps : MapsTo (fun z => F (z,t)) V U := by
+      intro z hz
+      apply hz
+      rw [segment_eq_image]
+      exact ⟨t,ht,rfl⟩
+    exact maps.closure c limit
+  exact fun _ hy => visible hy
+
+abbrev BoundaryConvexityImpliesGeometricConvexity := @p062_l16
+
+end BoundaryConvexity
+
 section UnitaryGraph
 
 open Complex Chapter01

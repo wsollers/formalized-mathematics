@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 258 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 217 source records
+[issue register](coverage/issues.json) tracks the 216 source records
 that remain open.
 
 ## Source inventory
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 329 | 18 | 29 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 330 | 18 | 28 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1713** | **103** | **217** |
+| **Total** | **371 of 371 exercise headings** | **1714** | **103** | **216** |
 
 ## Chapter00
 
@@ -120,7 +120,17 @@ The supplied proof of [Exercise 2.2.12](Chapter02/Curvature.lean) (p. 62,
 `exercise_2_2_12`) deduces boundary convexity from geometric convexity.
 A negative second derivative along a tangent line would put both ends of a
 short chord inside the domain while leaving its midpoint on the boundary.
-The converse in `p062_l16` remains open.
+
+The [converse](Chapter02/NormalGraph.lean) on p. 62 (`p062_l16`)
+has a supplied proof. In a fixed graph chart the tangential curvature
+condition gives a nonnegative Hessian at each nearby point. Two mean
+value arguments along a radius put the graph above its tangent plane.
+A segment in the closure joining interior points cannot first touch
+the boundary. Its supporting functional would attain a local maximum
+at contact and be constant on the line, contradicting strict support
+at nearby interior points. For a fixed starting point, visibility is
+therefore closed in the domain. Compactness of the parameter interval
+makes it open, so connectedness gives every endpoint.
 
 The [complexified tangent basis](Chapter02/Levi.lean) in §2.3 (p. 62,
 `p062_l63`) now has a supplied proof. It gives each real coordinate field
