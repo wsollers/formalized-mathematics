@@ -58,14 +58,17 @@ theorem p100_l54 : @CountablyCompactSpace CountableParts lowerTopology ∧
     let upper : CountableParts :=
       ⟨⋃ n, (A n).val,countable_iUnion fun n => (A n).property⟩
     obtain ⟨n,hit⟩ := mem_iUnion.mp (cover (mem_univ upper))
-    exact outside n (opened n upper hit (A n) (subset_iUnion _ n))
+    have belowUpper : (A n).val ⊆ upper.val := subset_iUnion (fun k => (A k).val) n
+    exact outside n (opened n upper hit (A n) belowUpper)
   · intro compact
     let avoids (x : ℝ) := {A : CountableParts | x ∉ A.val}
     have opened (x : ℝ) : IsOpen (avoids x) :=
       fun _ misses _ smaller hit => misses (smaller hit)
     have cover : univ ⊆ ⋃ x, avoids x := by
       intro A _
-      obtain ⟨x,absent⟩ := A.property.exists_notMem
+      have proper : A.val ≠ univ := fun full =>
+        not_countable_univ (α := ℝ) (full ▸ A.property)
+      obtain ⟨x,absent⟩ := (Set.ne_univ_iff_exists_notMem A.val).mp proper
       exact mem_iUnion.mpr ⟨x,absent⟩
     obtain ⟨J,finite⟩ := p100_l50.mp compact avoids opened cover
     let point : CountableParts := ⟨J,J.finite_toSet.countable⟩
