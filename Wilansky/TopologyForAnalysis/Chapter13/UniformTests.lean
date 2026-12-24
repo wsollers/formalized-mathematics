@@ -65,14 +65,14 @@ abbrev TestConvergenceCriterion := @theorem_13_2_1 -- 303:57-304:11 | Filter con
 theorem problem_13_2_3 (read : F → X → Y) {larger : Set (Set X)}
     (refinement : ∀ S ∈ tests, ∃ A ∈ larger, S ⊆ A) :
     TestUniformity read larger ≤ TestUniformity read tests := by
-  have comparison : UniformContinuous (UniformOnFun.ofFun tests ∘ UniformOnFun.toFun larger :
-      (X →ᵤ[larger] Y) → X →ᵤ[tests] Y) := by
-    apply UniformOnFun.uniformContinuous_ofFun_toFun
+  letI := TestUniformity read larger
+  have comparison := UniformOnFun.uniformContinuous_ofFun_toFun Y tests larger (by
     intro S member
     obtain ⟨A,chosen,inside⟩ := refinement S member
-    exact ⟨{A},singleton_subset_iff.mpr chosen,finite_singleton _,by simpa⟩
-  exact uniformContinuous_iff_le_comap.mp
-    (comparison.comp (uniformContinuous_comap (f := UniformOnFun.ofFun larger ∘ read)))
+    exact ⟨{A},singleton_subset_iff.mpr chosen,finite_singleton _,by simpa using inside⟩)
+  have lifted : UniformContinuous (UniformOnFun.ofFun larger ∘ read) := uniformContinuous_comap
+  have restricted : UniformContinuous (UniformOnFun.ofFun tests ∘ read) := comparison.comp lifted
+  exact uniformContinuous_iff_le_comap.mp restricted
 abbrev RefinementComparisonForUniformTests := @problem_13_2_3 -- 306:26-30 | Uniform control on larger tests implies control on their refinements. | UniformOnFun.uniformContinuous_ofFun_toFun
 theorem problem_13_2_4 (read : F → X → Y) {cofinal : Set (Set X)}
     (basis : Chapter08.Cobase tests cofinal) :
@@ -82,15 +82,16 @@ theorem problem_13_2_4 (read : F → X → Y) {cofinal : Set (Set X)}
 abbrev CofinalTestsGiveSameUniformity := @problem_13_2_4 -- 306:31-32 | A cofinal subcollection induces precisely the same uniformity.
 
 lemma testEval {x : X} (member : x ∈ ⋃₀ tests) :
-    Continuous[TestTopology read tests,_] (fun f => read f x) :=
-  (UniformOnFun.uniformContinuous_eval_of_mem_sUnion Y tests member).continuous.comp
-    (show Continuous[TestTopology read tests,_] (UniformOnFun.ofFun tests ∘ read)
-      from continuous_induced_dom)
+    Continuous[TestTopology read tests,_] (fun f => read f x) := by
+  letI := TestTopology read tests
+  have lifted : Continuous (UniformOnFun.ofFun tests ∘ read) := continuous_induced_dom
+  exact (UniformOnFun.uniformContinuous_eval_of_mem_sUnion Y tests member).continuous.comp lifted
 
 theorem problem_13_2_5 [T2Space Y] (faithful : Function.Injective read) (cover : ⋃₀ tests = univ) :
-    @T2Space F (TestTopology read tests) :=
-  T2Space.of_injective_continuous faithful
-    (continuous_pi fun x => testEval (by rw [cover]; trivial))
+    @T2Space F (TestTopology read tests) := by
+  letI := TestTopology read tests
+  exact T2Space.of_injective_continuous faithful
+    (continuous_pi fun x => testEval (read := read) (tests := tests) (x := x) (by rw [cover]; trivial))
 abbrev CoveringTestsSeparateMaps := @problem_13_2_5 -- 306:33-36 | A covering system preserves separation.
 
 theorem problem_13_2_101_a (K : Set X) (V : SetRel Y Y) (f g : X → Y)
@@ -126,11 +127,15 @@ theorem problem_13_2_102
   letI := TestTopology read tests
   apply le_generateFrom_iff_subset_isOpen.mpr
   rintro _ ⟨S,member,G,opened,rfl⟩
+  change IsOpen G at opened
+  change IsOpen (Window read S G)
   apply isOpen_iff_mem_nhds.mpr
   intro f maps
+  change MapsTo (read f) S G at maps
   obtain ⟨V,entourage,inside⟩ := uniform f S member G
-    (IsOpen.mem_nhdsSet opened |>.mpr (MapsTo.image_subset maps))
-  have limit := (theorem_13_2_1 (read := read) (tests := tests) (f := f)).mp tendsto_id
+    (opened.mem_nhdsSet.mpr maps.image_subset)
+  have limit := (theorem_13_2_1 (read := read) (tests := tests) (family := id)
+    (l := 𝓝 f) (f := f)).mp tendsto_id
   filter_upwards [limit S member V entourage] with g near x hx
   exact inside (Chapter11.expanded.mpr ⟨read f x,mem_image_of_mem _ hx,near x hx⟩)
 abbrev UniformImageNeighborhoodsDominateWindows := @problem_13_2_102 -- 306:46-53 | Uniform neighborhoods of tested images make every open window open for uniform convergence.
@@ -152,11 +157,12 @@ abbrev UniformTestsGiveJointEvaluation := @theorem_13_2_2 -- 304:14-34 | Uniform
 theorem problem_13_2_6 [T2Space Y] (faithful : Function.Injective read)
     (members : ∀ f, Continuous (read f)) (dense : Dense (⋃₀ tests)) :
     @T2Space F (TestTopology read tests) := by
+  letI := TestTopology read tests
   apply T2Space.of_injective_continuous (f := fun f (x : ↥(⋃₀ tests)) => read f x)
   · intro f g equal
     apply faithful
     exact Continuous.ext_on dense (members f) (members g) fun x hx => congrFun equal ⟨x,hx⟩
-  · exact continuous_pi fun x => testEval x.property
+  · exact continuous_pi fun x => testEval (read := read) (tests := tests) x.property
 abbrev DenseTestsSeparateContinuousMaps := @problem_13_2_6 -- 306:37-38 | Dense union suffices for continuous members in a separated range. | Continuous.ext_on
 theorem problem_13_2_103 (members : ∀ f, Continuous (read f)) :
     TestTopology read {K | IsCompact K} ≤ CompactTests read :=
@@ -175,7 +181,8 @@ theorem problem_13_2_7 [CompactSpace X] (members : ∀ f, Continuous (read f)) :
     TestTopology read {univ} = CompactTests read := by
   have same := problem_13_2_4 read (tests := {K | IsCompact K}) (cofinal := {univ})
     ⟨singleton_subset_iff.mpr isCompact_univ,fun _ _ => ⟨univ,rfl,subset_univ _⟩⟩
-  exact (congrArg UniformSpace.toTopologicalSpace same).trans (theorem_13_2_3 members)
+  rw [TestTopology,p303_l54,same]
+  exact theorem_13_2_3 members
 abbrev CompactDomainGivesUniformConvergence := @problem_13_2_7 -- 306:39-40 | On compact domains the whole space is already cofinal.
 
 theorem problem_13_2_201 [CompactlyCoherentSpace X] [CompleteSpace Y] :
