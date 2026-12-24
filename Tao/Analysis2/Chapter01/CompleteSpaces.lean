@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter01.Subsequences
+import Tao.Analysis2.Chapter01.PiDecimals
 import Tao.Analysis1.Chapter06.Completeness
 import Mathlib.Analysis.Real.Pi.Irrational
 import Mathlib.Topology.Instances.Rat
@@ -13,20 +14,6 @@ open Filter Topology Set Real
 
 variable {X : Type*} {d : X → X → ℝ}
 
-def rationalPi (n : ℕ) : ℚ := ⌊π * 10 ^ n⌋ / (10 : ℚ) ^ n
-
-theorem piDecimalCast (n : ℕ) :
-    (rationalPi n : ℝ) = Tao.Analysis1.Chapter06.piDigits n := by
-  simp [rationalPi, Tao.Analysis1.Chapter06.piDigits]
-
-theorem p031_l09 :
-    (rationalPi 0 : ℝ) = 3 ∧ (rationalPi 1 : ℝ) = 3.1 ∧
-    (rationalPi 2 : ℝ) = 3.14 ∧ (rationalPi 3 : ℝ) = 3.141 ∧ (rationalPi 4 : ℝ) = 3.1415 := by
-  simp only [piDecimalCast]
-  exact Tao.Analysis1.Chapter06.FirstPiDigits
-
-abbrev InitialPiDecimals := p031_l09
-
 theorem example_1_4_8 :
     ConvergesIn RealDistance 0 (fun n => (rationalPi n : ℝ)) π ∧
     CauchyIn dist rationalPi ∧ ¬ ∃ q : ℚ, ConvergesIn dist 0 rationalPi q := by
@@ -38,7 +25,7 @@ theorem example_1_4_8 :
     obtain ⟨N, hN⟩ := eventually_atTop.mp (hzero.eventually (gt_mem_nhds hε))
     refine ⟨N, by omega, fun n hn => ?_⟩
     dsimp only
-    rw [piDecimalCast, Tao.Analysis1.Chapter06.piDigits]
+    rw [piDecimalCast]
     have hpos : 0 < (10 : ℝ) ^ n := by positivity
     rw [abs_of_nonneg (sub_nonneg.mpr ((div_le_iff₀ hpos).mpr (Int.floor_le _)))]
     refine le_trans ?_ (hN n hn).le

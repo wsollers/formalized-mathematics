@@ -136,8 +136,11 @@ already stored this way `ConvergesIn d 0` imposes no extra cutoff.
 `LimitPoint` uses a weak bound and `CauchyIn` a strict one. The bridges `cauchyBridge` and `completeBridge` identify
 `CauchySeq` and `CompleteSpace` for a registered metric. Proposition 1.4.5
 uses a strictly increasing extraction with errors at most 1/(k+1).
-The terms in Example 1.4.8 are the rational decimal floors of π, using
-the already checked first five terms in Analysis I Example 6.3.9.
+In Example 1.4.8, `rationalPi n` is the integer floor of 10ⁿπ divided
+by 10ⁿ in ℚ. The local cast identity `piDecimalCast` lets us work in ℝ.
+On PDF 31 line 9, `InitialPiDecimals` uses 3.1415 < π < 3.1416 to locate
+each scaled value between consecutive integers. Dividing the five floors
+by the respective powers of ten gives the displayed sequence.
 
 ## Completion by formal limits
 

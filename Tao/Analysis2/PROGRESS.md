@@ -88,7 +88,9 @@ reviewed material. All 44 exercises of Chapter 1 are included.
 The supplied integer-tail proof for real convergence at `p016_l05`
 verifies the sequence representation directly in §1.1. In §1.2,
 `p025_l40` compares real adherence and closure with the ball definitions
-by halving the radius. Remark 1.5.4 and Exercise 1.5.1 now share a
+by halving the radius. In §1.4, `p031_l09` now verifies all five
+displayed rational decimal truncations of π using explicit bounds.
+Remark 1.5.4 and Exercise 1.5.1 now share a
 direct proof that a symmetric interval bound gives ball bounds at
 arbitrary centers and conversely. The proof of `p033_l19` establishes
 real compactness by subsequence selection, uniqueness of limits and
