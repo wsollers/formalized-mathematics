@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 269 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 198 source records
+[issue register](coverage/issues.json) tracks the 197 source records
 that remain open.
 
 ## Source inventory
@@ -19,7 +19,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 338 | 18 | 21 |
-| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
+| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 146 | 5 | 30 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 241 | 15 | 34 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1733** | **103** | **198** |
+| **Total** | **371 of 371 exercise headings** | **1734** | **103** | **197** |
 
 ## Chapter00
 
@@ -742,8 +742,8 @@ and 2.5.11, separately from their counterexamples.
 
 The 181 records cover 42 exercise headings (10, 13, 10 and 9 by section),
 including both parts of 3.2.9, 3.2.11 and 3.4.6. The 65 exercise records
-include separate implications, constructions and counterexamples: 52
-proof drafts, two direct references and 11 open records.
+include separate implications, constructions and counterexamples. There are
+53 proof drafts, two direct references and 10 open records.
 
 The drafts develop complexification on real and conjugate slices, analytic
 regular levels, intrinsic CR derivatives, local and global Severi extension
@@ -752,6 +752,14 @@ traces, a smooth nonextendible sphere trace, matrix Gaussian integrals,
 uniform limits on moving slices, uniform decay on parameter cylinders,
 extension by filling discs and continuous removability across a smooth
 hypersurface.
+
+[Exercise 3.4.1](Chapter03/Extensions.lean) on p. 128 now gives a
+strongly convex core. Chapter 2 derives segment convexity from the
+boundary test. Contracting about an interior point by a factor close
+enough to one puts the closed obstruction inside the new domain.
+Affine invariance transports the strict tangent Hessian inequality
+to its boundary. Its compact convex closure stays inside the original
+domain, as needed for Exercise 2.1.8.
 
 **Open:** The general unitary graph normalization and explicit tangent
 frame are incomplete. Baouendi–Trèves still needs the chart and Stokes

@@ -1,3 +1,5 @@
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Hulls
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.NormalGraph
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.Approximation
 
 noncomputable section
@@ -245,5 +247,61 @@ theorem exercise_3_4_1_core {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X
   rw [sub_smul,one_smul,smul_add,inv_smul_smul₀ sp.ne']
   abel
 abbrev HomotheticInnerCore := @exercise_3_4_1_core
+
+-- Page 128. A compact strongly convex core means the closure of a
+-- strongly convex domain. Its interior contains the original obstruction.
+theorem exercise_3_4_1 {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] {U K : Set E} (strong : p058_l55 true U)
+    (k : p090_l48 K U) :
+    ∃ V : Set E, p058_l55 true V ∧ closure K ⊆ V ∧ IsCompact (closure V) ∧
+      Convex ℝ (closure V) ∧ closure V ⊆ U := by
+  have weak : p058_l55 false U := by
+    refine ⟨strong.1,strong.2.1,fun h => by contradiction,fun x hx => ?_⟩
+    obtain ⟨smooth,r,orient,pos⟩ := strong.2.2.2 x hx
+    exact ⟨smooth,r,orient,fun v hv ne => le_of_lt (pos v hv ne)⟩
+  have convex := p062_l16 weak
+  obtain ⟨p,hp⟩ := strong.1.2.nonempty
+  obtain ⟨t,ht,compact,inside,enlarge⟩ := exercise_3_4_1_core strong.1.1
+    (strong.2.2.1 rfl) convex hp k.1 k.2
+  let L : E ≃L[ℝ] E := ContinuousLinearEquiv.smulLeft (Units.mk0 t ht.1.ne')
+  let b := (1-t) • p
+  let H := L.toHomeomorph.trans (Homeomorph.addLeft b)
+  let V := H '' U
+  have closureV : closure V = H '' closure U := (H.image_closure U).symm
+  have small : IsCompact (closure V) := closureV.symm ▸ (show IsCompact (H '' closure U) from compact)
+  have op : IsOpen V := H.isOpenMap _ strong.1.1
+  have connected : IsConnected V := strong.1.2.image H H.continuous.continuousOn
+  have curvature (q) (hq : q ∈ frontier V) : definition_2_2_7 true V q := by
+    have eq : V = (fun x => L.symm x + L.symm (-b)) ⁻¹' U := by
+      rw [show V = H.symm ⁻¹' U from H.image_eq_preimage_symm U]
+      have inv : (H.symm : E → E) = fun x => L.symm x + L.symm (-b) := by
+        funext x
+        change L.symm (-b + x) = _
+        rw [map_add,add_comm]
+      rw [inv]
+    have boundary : H.symm q ∈ frontier U := by
+      change q ∈ H.symm ⁻¹' frontier U
+      rw [H.symm.preimage_frontier,H.preimage_symm]
+      exact hq
+    rw [eq,exercise_2_2_8]
+    rw [← map_add,add_comm q]
+    exact strong.2.2.2 _ boundary
+  have smooth : p054_l25 V := by
+    refine ⟨op,fun q hq => ?_⟩
+    obtain ⟨_,r,orient,_⟩ := curvature q hq
+    exact ⟨r,orient⟩
+  have result : p058_l55 true V :=
+    ⟨⟨op,connected⟩,smooth,fun _ => small.isBounded.subset subset_closure,curvature⟩
+  have convexV : Convex ℝ V := by
+    intro x hx y hy a c ha hc total
+    obtain ⟨u,hu,rfl⟩ := hx
+    obtain ⟨v,hv,rfl⟩ := hy
+    refine ⟨a • u + c • v,convex hu hv ha hc total,?_⟩
+    change b + L (a • u + c • v) = a • (b + L u) + c • (b + L v)
+    rw [map_add,map_smul,map_smul,smul_add,smul_add,add_add_add_comm (a • b),← add_smul,
+      total,one_smul]
+  exact ⟨V,result,enlarge,small,convexV.closure,by rw [closureV]; exact inside⟩
+
+abbrev StronglyConvexInnerCore := @exercise_3_4_1
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter03
