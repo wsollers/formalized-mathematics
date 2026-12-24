@@ -169,7 +169,7 @@ theorem problem_5_3_4_a : @Dense (Option X) (AdjoinDensePoint X) {none} ∧
 abbrev AdjoinedSingletonDense := @problem_5_3_4_a
 theorem problem_5_3_4_b : @IsEmbedding X (Option X) _ (AdjoinDensePoint X) some := by
   letI : TopologicalSpace (Option X) := AdjoinDensePoint X
-  refine ⟨⟨TopologicalSpace.ext_iff.2 fun U => ?_⟩,Option.some.inj⟩
+  refine ⟨⟨TopologicalSpace.ext_iff.2 fun U => ?_⟩,fun _ _ equal => Option.some.inj equal⟩
   constructor
   · intro opened
     have recover : some ⁻¹' (insert none (some '' U)) = U := by ext x; simp [Set.mem_image]
