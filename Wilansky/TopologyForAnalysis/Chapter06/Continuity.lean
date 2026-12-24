@@ -39,9 +39,10 @@ theorem example_6_6_1_a : ∀ x y, SeparateContinuity ratio x y := by
   have one (y : ℝ) : Continuous (fun x => ratio (x,y)) := by
     by_cases zero : y = 0
     · simp [ratio,zero,continuous_const]
-    unfold ratio
+    change Continuous (fun x : ℝ => x*y / (x^2+y^2))
+    have constantSquare : Continuous (fun _ : ℝ => y^2) := continuous_const
     exact (continuous_id.mul continuous_const).div
-      ((continuous_id.pow 2).add continuous_const) (fun x => by positivity)
+      ((continuous_id.pow 2).add constantSquare) (fun x => by positivity)
   intro x y
   refine ⟨one y,?_⟩
   simpa only [ratio,mul_comm x,add_comm (x^2)] using one x
@@ -49,7 +50,7 @@ abbrev RatioSeparatelyContinuous := example_6_6_1_a
 theorem example_6_6_1_b : ¬ ContinuousAt ratio (0,0) := by
   intro regular
   have inherited : ContinuousAt (fun t : ℝ => ratio (t,t)) 0 :=
-    regular.comp (continuous_id.prodMk continuous_id).continuousAt
+    regular.comp (f := fun t : ℝ => (t,t)) (x := 0) (continuous_id.prodMk continuous_id).continuousAt
   have nonzero : ∀ᶠ t in 𝓝[≠] (0:ℝ), ratio (t,t) = (1:ℝ)/2 := by
     filter_upwards [self_mem_nhdsWithin] with t off
     have diff : t ≠ 0 := off
@@ -72,8 +73,8 @@ theorem example_6_6_1_c (f : X × Y → Z) : Continuous f ↔
   intro preserves
   apply continuous_iff_continuousAt.mpr
   rintro ⟨x,y⟩
-  apply (Chapter04.theorem_4_2_2 f (x,y)).1.mpr
-  apply (Chapter04.theorem_4_2_2 f (x,y)).2.mpr
+  have criteria := Chapter04.theorem_4_2_2 (f := f) (x := (x,y))
+  apply (criteria.1.trans criteria.2).mpr
   intro D _ _ _ pair limit
   exact preserves D (Prod.fst ∘ pair) (Prod.snd ∘ pair) x y limit.fst limit.snd
 abbrev JointContinuityByPairedNets := @example_6_6_1_c
@@ -98,6 +99,7 @@ theorem example_6_6_3 [DecidableEq I] (base : ∀ i, A i) (i : I) :
 abbrev AxisEmbedding := @example_6_6_3
 theorem theorem_6_6_2 (tests : ∀ i, X → A i) (distinct : SeparatingTests tests) :
     @IsEmbedding _ _ (WeakFamily tests) Pi.topologicalSpace (fun x i => tests i x) := by
+  letI := WeakFamily tests
   refine ⟨inducing_iInf_to_pi tests,fun x y same => ?_⟩
   by_contra different
   obtain ⟨i,apart⟩ := distinct different
@@ -115,11 +117,14 @@ abbrev AxisClosedEmbedding := @problem_6_6_1
 theorem problem_6_6_2 :
     ¬ IsClosed[@instTopologicalSpaceProd ℝ ℝ inferInstance ⊤] {p | p.2 = 0} := by
   intro closed
-  have slice : Continuous[⊤,@instTopologicalSpaceProd ℝ ℝ inferInstance ⊤]
-      (fun y : ℝ => ((0:ℝ),y)) := continuous_const.prodMk continuous_id
-  have opened : IsOpen[⊤] ({0}ᶜ : Set ℝ) := (closed.preimage slice).isOpen_compl
+  have singleton : IsClosed[⊤] ({0} : Set ℝ) :=
+    (@problem_6_5_4 (ℝ × ℝ) ℝ (@instTopologicalSpaceProd ℝ ℝ inferInstance ⊤) ⊤ Prod.snd
+      (@isQuotientMap_snd ℝ ℝ inferInstance ⊤ inferInstance) {0}).mpr closed
+  have opened := @IsClosed.isOpen_compl ℝ ⊤ {0} singleton
   rcases (isOpen_top_iff _).mp opened with empty | full
-  · exact one_ne_zero (show (1:ℝ) ∈ ({0} : Set ℝ) by rw [compl_eq_empty_iff.mp empty]; trivial)
+  · have member : (1:ℝ) ∈ ({0}ᶜ : Set ℝ) := one_ne_zero
+    rw [empty] at member
+    exact member
   exact (show (0:ℝ) ∈ ({0}ᶜ : Set ℝ) by rw [full]; trivial) rfl
 abbrev NonclosedIndiscreteAxis := problem_6_6_2
 theorem problem_6_6_3 (base : ∀ i, A i) (i : I) :
@@ -138,7 +143,7 @@ theorem problem_6_6_201 (t : TopologicalSpace (∀ i, A i))
     t = Pi.topologicalSpace := by
   apply le_antisymm
   · exact le_iInf fun i => continuous_iff_le_induced.mp ((test t).mp continuous_id i)
-  simpa using continuous_iff_le_induced.mp ((test Pi.topologicalSpace).mpr (fun i => continuous_apply i))
+  exact continuous_id_iff_le.mp ((test Pi.topologicalSpace).mpr (fun i => continuous_apply i))
 abbrev ProductDeterminedByCoordinateTests := @problem_6_6_201
 
 end Wilansky.TopologyForAnalysis.Chapter06
