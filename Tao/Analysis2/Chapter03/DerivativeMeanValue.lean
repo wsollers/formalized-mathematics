@@ -1,5 +1,6 @@
 import Tao.Analysis2.Chapter03.MeanValueComparison
-import Tao.Analysis2.Chapter03.UniformDerivatives
+import Tao.Analysis2.Chapter03.UniformIntegralBounds
+import Mathlib.Analysis.Calculus.Deriv.Slope
 
 /-! Exercise 3.7.2. The mean value argument uses no continuity of the derivatives (PDF 71). -/
 
@@ -7,30 +8,12 @@ namespace Tao.Analysis2.Chapter03
 
 noncomputable section
 
-open Chapter01 Chapter02 Set Filter Topology Tao.Analysis1.Chapter10 Tao.Analysis1.Chapter11
+open Chapter01 Chapter02 Set Filter Topology
 
 variable {a b x₀ x L δ : ℝ} {F D : ℕ → ℝ → ℝ} {g : ℝ → ℝ}
 
-private theorem chordBoundOnSet {f u d v : ℝ → ℝ}
-    (hd : Antiderivative (Icc a b) d f) (hv : Antiderivative (Icc a b) v u)
-    (hx₀ : x₀ ∈ Icc a b) (hx : x ∈ Icc a b) (hb : ∀ z ∈ Icc a b, |d z - v z| ≤ δ) :
-    |(f x - u x) - (f x₀ - u x₀)| ≤ δ * |x-x₀| := by
-  have h : Antiderivative (Icc a b) (d-v) (f-u) :=
-    fun z hz => theorem_10_1_13_f (hd z hz) (hv z hz)
-  have ordered (p q : ℝ) (hp : p ∈ Icc a b) (hq : q ∈ Icc a b) (h₀ : p < q) :
-      |(f-u) q - (f-u) p| ≤ δ * |q-p| := by
-    have hs := Icc_subset_Icc hp.1 hq.2
-    obtain ⟨z,hz,he⟩ := h.chord h₀ hs
-    rw [he,abs_mul]
-    exact mul_le_mul_of_nonneg_right (hb z (hs (Ioo_subset_Icc_self hz))) (abs_nonneg _)
-  rcases lt_trichotomy x₀ x with h₀|rfl|h₀
-  · exact ordered _ _ hx₀ hx h₀
-  · simp
-  · rw [abs_sub_comm,abs_sub_comm x]
-    exact ordered _ _ hx hx₀ h₀
-
 theorem uniformCauchyFromDerivatives
-    (hd : ∀ n, 0 < n → Antiderivative (Icc a b) (D n) (F n))
+    (hd : ∀ n, 0 < n → IntervalPrimitive a b (D n) (F n))
     (ht : UniformOnSet (Icc a b) D g)
     (hx₀ : x₀ ∈ Icc a b) (hl : ConvergesIn RealDistance 1 (fun n => F n x₀) L) :
     ∀ ε > 0, ∃ N : ℕ, ∀ j ≥ N, ∀ k ≥ N, ∀ y ∈ Icc a b, |F j y - F k y| < ε := by
@@ -46,8 +29,10 @@ theorem uniformCauchyFromDerivatives
     have h₂ : |D k z - g z| < δ/2 := hN k (by omega) ⟨z,hz⟩
     rw [show D j z - D k z = (D j z - g z) - (D k z - g z) by ring]
     exact (abs_sub ..).trans (by linarith)
-  have hh := (chordBoundOnSet (hd j (by omega)) (hd k (by omega)) hx₀ hy hb).trans
-    (mul_le_mul_of_nonneg_left (distanceOnInterval hy hx₀) hδ.le)
+  have width : |y - x₀| ≤ b-a :=
+    abs_le.mpr ⟨by linarith [hy.1,hx₀.2], by linarith [hy.2,hx₀.1]⟩
+  have hh := (exercise_3_7_2_hint (hd j (by omega)) (hd k (by omega)) hx₀ hy hb).trans
+    (mul_le_mul_of_nonneg_left width hδ.le)
   have hb' : |F j x₀ - F k x₀| < ε/2 := hM j (by omega) k (by omega)
   exact abs_lt.mpr ⟨by linarith [(abs_le.mp hh).1,(abs_lt.mp hb').1],
     by linarith [(abs_le.mp hh).2,(abs_lt.mp hb').2]⟩
@@ -75,7 +60,7 @@ theorem uniformCauchyReal {I : Set ℝ}
       (hM k (le_max_right ..))).trans_eq (add_halves ε))
 
 theorem limitingIncrementError {f : ℝ → ℝ}
-    (hd : ∀ n, 0 < n → Antiderivative (Icc a b) (D n) (F n))
+    (hd : ∀ n, 0 < n → IntervalPrimitive a b (D n) (F n))
     (ht : UniformOnSet (Icc a b) D g) (hf : UniformOnSet (Icc a b) F f)
     {n : ℕ} (hn : 0 < n) (hb : ∀ z ∈ Icc a b, |D n z - g z| ≤ δ)
     (hx₀ : x₀ ∈ Icc a b) (hx : x ∈ Icc a b) :
@@ -93,31 +78,40 @@ theorem limitingIncrementError {f : ℝ → ℝ}
     have h' : |D k z - g z| < η := hN k hk ⟨z,hz⟩
     rw [show D n z - D k z = (D n z - g z) - (D k z - g z) by ring]
     exact (abs_sub ..).trans (add_le_add (hb z hz) h'.le)
-  exact (chordBoundOnSet (hd n hn) (hd k (by omega)) hx₀ hx he).trans (by linarith)
+  exact (exercise_3_7_2_hint (hd n hn) (hd k (by omega)) hx₀ hx he).trans (by linarith)
 
-theorem exercise_3_7_2 (hd : ∀ n, 0 < n → Antiderivative (Icc a b) (D n) (F n))
+theorem exercise_3_7_2 (hd : ∀ n, 0 < n → IntervalPrimitive a b (D n) (F n))
     (ht : UniformOnSet (Icc a b) D g)
     (hx₀ : x₀ ∈ Icc a b) (hl : ConvergesIn RealDistance 1 (fun n => F n x₀) L) :
-    ∃ f, UniformOnSet (Icc a b) F f ∧ Antiderivative (Icc a b) g f := by
+    ∃ f, UniformOnSet (Icc a b) F f ∧ IntervalPrimitive a b g f := by
   obtain ⟨f,hf⟩ := uniformCauchyReal (uniformCauchyFromDerivatives hd ht hx₀ hl)
   refine ⟨f,hf,fun x hx => ?_⟩
-  have hcl := (hd 1 zero_lt_one x hx).2.1
-  apply (proposition_10_1_7 hx hcl).mpr
-  intro ε hε
-  have he : 0 < ε/3 := by positivity
-  obtain ⟨N,_,hN⟩ := ht _ he
+  refine ⟨(hd 1 zero_lt_one x hx).1, ?_⟩
+  apply hasDerivWithinAt_iff_tendsto_slope.mpr
+  apply Metric.tendsto_nhdsWithin_nhds.mpr
+  intro ε positive
+  have third : 0 < ε/3 := by positivity
+  obtain ⟨N, _, near⟩ := ht _ third
   let n := N+1
-  have hn : 0 < n := by unfold n; omega
-  have hb (z) (hz : z ∈ Icc a b) : |D n z - g z| ≤ ε/3 :=
-    (hN n (by unfold n; omega) ⟨z,hz⟩).le
-  obtain ⟨δ,hδ,hb'⟩ := (proposition_10_1_7 hx hcl).mp (hd n hn x hx) _ he
-  refine ⟨δ,hδ,fun y hy hnear => ?_⟩
-  have h₁ := limitingIncrementError hd ht hf hn hb hx hy
-  have h₂ := hb' y hy hnear
-  have h₃ := mul_le_mul_of_nonneg_right (hb x hx) (abs_nonneg (y-x))
-  rw [← abs_mul] at h₃
-  exact abs_le.mpr ⟨by linarith [(abs_le.mp h₁).2,(abs_le.mp h₂).1,(abs_le.mp h₃).1],
-    by linarith [(abs_le.mp h₁).1,(abs_le.mp h₂).2,(abs_le.mp h₃).2]⟩
+  have hn : 0 < n := Nat.succ_pos N
+  have bound (z) (hz : z ∈ Icc a b) : |D n z - g z| ≤ ε/3 :=
+    (near n (Nat.lt_succ_self N) ⟨z,hz⟩).le
+  have slopeLimit := hasDerivWithinAt_iff_tendsto_slope.mp (hd n hn x hx).2
+  obtain ⟨δ, radius, approx⟩ := Metric.tendsto_nhdsWithin_nhds.mp slopeLimit _ third
+  refine ⟨δ, radius, fun y hy close => ?_⟩
+  have distinct : y ≠ x := hy.2
+  have slopeError : |slope (F n) x y - slope f x y| ≤ ε/3 := by
+    rw [slope_def_field, slope_def_field, ← sub_div, abs_div]
+    apply (div_le_iff₀ (abs_pos.mpr (sub_ne_zero.mpr distinct))).mpr
+    rw [show F n y - F n x - (f y - f x) = (F n y - f y) - (F n x - f x) by ring]
+    exact limitingIncrementError hd ht hf hn bound hx hy.1
+  have approxError := approx hy close
+  rw [Real.dist_eq] at approxError ⊢
+  have pointError := bound x hx
+  exact abs_lt.mpr ⟨by linarith [(abs_le.mp slopeError).2, (abs_lt.mp approxError).1,
+      (abs_le.mp pointError).1],
+    by linarith [(abs_le.mp slopeError).1, (abs_lt.mp approxError).2,
+      (abs_le.mp pointError).2]⟩
 
 abbrev DerivativeLimitByMeanValues := @exercise_3_7_2
 abbrev remark_3_7_2 := @exercise_3_7_2

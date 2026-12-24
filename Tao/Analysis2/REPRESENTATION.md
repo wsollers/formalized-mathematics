@@ -725,8 +725,12 @@ Subtract the two relative derivatives, restrict to the interval
 between x and x₀, and evaluate the slope at an interior point.
 This argument only needs a pointwise bound on derivative differences.
 For bounded derivatives `meanValueFromUniformDistance` supplies it
-from the printed uniform distance. This proof uses no integral
-identity.
+from the printed uniform distance. Base convergence and the chord
+bound make the functions uniformly Cauchy. After taking a limit
+in the bound, compare the slope of the limit with a late
+approximating slope, then with the corresponding derivative and
+finally with g. Each error is at most ε/3, with the middle one
+strictly smaller. This proof uses no integral identity.
 
 ## Example 3.7.4 and Exercise 4.7.10
 

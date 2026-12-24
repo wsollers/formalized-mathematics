@@ -197,6 +197,9 @@ applications still use the former derivative representation.
 The hint to Exercise 3.7.2 (`exercise_3_7_2_hint`) uses a local
 mean value argument for the difference, with a separate deduction
 from the uniform distance for bounded derivatives.
+The proof of Exercise 3.7.2 (`exercise_3_7_2`) now uses that
+estimate, completeness and three bounds on difference quotients
+to identify the limiting derivative without assuming continuity.
 
 Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
 a corrected derivative formula for C¹ factors have both been checked.
