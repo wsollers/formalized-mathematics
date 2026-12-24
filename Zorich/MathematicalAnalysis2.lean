@@ -46,3 +46,4 @@ import Zorich.MathematicalAnalysis2.Chapter09.MappingContinuity
 import Zorich.MathematicalAnalysis2.Chapter09.GlobalContinuity
 import Zorich.MathematicalAnalysis2.Chapter09.HomeomorphismProblems
 import Zorich.MathematicalAnalysis2.Chapter09.HomeomorphismTypes
+import Zorich.MathematicalAnalysis2.Chapter09.PathProblems

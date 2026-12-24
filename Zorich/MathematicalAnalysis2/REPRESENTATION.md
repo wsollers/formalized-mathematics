@@ -752,3 +752,19 @@ remove the point corresponding to (1,−1), which is outside the
 section, and transfer both maps by stereographic projection.
 The covering-space lifting theorem is additional infrastructure
 for this supplied solution.
+
+Problem 4 of §9.6.3 uses the author's pairwise definition of
+path connectedness, including the empty space. The unit interval
+and the arbitrary closed interval formulations are equivalent by
+linear reparametrization. Parts (b) and (c) use segments in a real
+normed vector space, in particular in every real Euclidean space.
+
+In part (d) the scan gives no dimension restriction. The unit
+sphere in the line fails connectedness by the interval criterion.
+For dimension at least two and positive radius, take a path in
+the punctured vector space and project radially around the center.
+For zero radius use the constant path. The other metric example
+takes the natural numbers with the usual distance and discrete
+topology. The sphere of radius one centered at one has two points
+separated by a clopen singleton. Part (e) uses interior of the
+complement for exterior, as in §9.1.

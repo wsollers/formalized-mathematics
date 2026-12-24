@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers §§9.1–9.6.3 through Problem 3 (printed
-pp. 1–34, PDF 18:1–51:5). The next item is Problem 4 on PDF 51.
+The source pass covers §§9.1–9.6 (printed pp. 1–34,
+PDF 18:1–51:16). The next item is §9.7 on PDF 51.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -25,8 +25,8 @@ Unreviewed material is outside the current counts.
 | §9.5.3 Problems and exercises | 44–45 | 13 | 0 | 1 | 14 |
 | §9.6.1 The limit of a mapping | 45–47 | 14 | 0 | 0 | 14 |
 | §9.6.2 Continuous mappings | 47–50 | 26 | 0 | 1 | 27 |
-| §9.6.3 Problems and exercises, through Problem 3 | 50–51 | 9 | 0 | 0 | 9 |
-| Cumulative | 18–51 | 412 | 6 | 14 | 432 |
+| §9.6.3 Problems and exercises | 50–51 | 18 | 0 | 1 | 19 |
+| Cumulative | 18–51 | 421 | 6 | 15 | 442 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -211,6 +211,11 @@ the target in Problem 2 is not Hausdorff.
 
 Problem 3 compares all ten pairs of the five listed spaces.
 Only the line and the open interval are homeomorphic.
+
+Problem 4 proves the path results, including the boundary
+crossing statement. Part (d) needs a dimension bound. The
+one-dimensional obstruction and radial construction for
+dimension at least two are separate proofs.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
