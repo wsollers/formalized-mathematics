@@ -1355,3 +1355,16 @@ the ratio in the first supremum in (10.26), and each such ratio
 scales the original length to the image length. The set embeds
 these real factors into the extended nonnegative reals to allow
 an infinite least upper bound.
+
+PDF 70:19–21 states finiteness of the norm without a proof.
+For each input space the supplied proof repeats the coordinate
+sphere argument of §10.1.4, Problem 1(c). The length of the
+vector represented by a unit coordinate tuple has a positive
+lower bound. Normalization gives a common upper bound on all
+coordinates of vectors of length one. Expand each input in
+its basis and use multilinearity to take out the scalar factors.
+The triangle inequality gives a finite sum of bounds independent
+of the unit inputs. Formula (10.25) now proves finiteness. Only
+the input spaces need to be finite dimensional. The linear case
+uses the one-variable identification in §10.2.1. Line 21 also
+begins the next statement about infinite-dimensional spaces.
