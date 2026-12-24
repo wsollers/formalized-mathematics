@@ -193,4 +193,72 @@ theorem exercise_6_6_6 (a : Hypervariety V X) (_hp : p ∈ Reg X) :
 abbrev RegularComponentClosure := @exercise_6_6_6
 
 
+namespace RegularComponents
+
+lemma complement (sat : Saturated X H) : Saturated X (Reg X \ H) := by
+  refine ⟨sdiff_subset,?_⟩
+  rintro q ⟨_,outside⟩ z hz
+  exact ⟨connectedComponentIn_subset _ _ hz,fun mem => outside (sat.2 _ mem
+    ((connectedComponentIn_eq hz).subset (mem_connectedComponentIn
+      (connectedComponentIn_nonempty_iff.mp ⟨z,hz⟩))))⟩
+
+lemma misses (sat : Saturated X H) (reg : p ∈ Reg X) (outside : p ∉ H) :
+    p ∉ closure H := by
+  intro limit
+  obtain ⟨z,near,mem⟩ := mem_closure_iff_nhds.mp limit _
+    (nearMember (complement sat) (show p ∈ Reg X \ H from ⟨reg,outside⟩))
+  exact (near (underlying sat mem)).2 mem
+
+lemma irreducible (a : Hypervariety V X) (irr : ¬ p193_l15 V X) (reg : p ∈ Reg X) :
+    Reg X = connectedComponentIn (Reg X) p := by
+  let C := connectedComponentIn (Reg X) p
+  let D := Reg X \ C
+  have sat : Saturated X C :=
+    ⟨connectedComponentIn_subset _ _,fun _ h => (connectedComponentIn_eq h).symm.subset⟩
+  have rest : Saturated X D := complement sat
+  refine Subset.antisymm ?_ sat.1
+  intro q hq
+  by_contra out
+  have mem : p ∈ C := mem_connectedComponentIn reg
+  apply irr
+  refine ⟨a.1,V ∩ closure C,V ∩ closure D,(exercise_6_6_6 a reg).1,
+    (analyticClosure a rest).1,?_,?_,?_⟩
+  · have dense := (lemma_6_5_10_nonempty a.1 ⟨p,underlying sat mem⟩).2.2
+    have union : C ∪ D = Reg X := union_sdiff_cancel sat.1
+    rw [← inter_union_distrib_left,← closure_union,union]
+    exact Subset.antisymm (fun z hz => ⟨a.1.2.1 hz,dense hz⟩)
+      (fun _ hz => p183_l15 a.1 ⟨hz.1,closure_mono (by
+        rintro w ⟨_,h⟩
+        exact h.1) hz.2⟩)
+  · intro sub
+    exact misses rest reg (fun h => h.2 mem)
+      (sub ⟨a.1.2.1 (underlying sat mem),subset_closure mem⟩).2
+  · intro sub
+    have other : q ∈ D := ⟨hq,out⟩
+    exact misses sat hq out (sub ⟨a.1.2.1 (underlying rest other),subset_closure other⟩).2
+
+end RegularComponents
+
+/-- Exercise 6.7.3. Express connectedness as absence of a separation,
+and give the nonempty version with `IsConnected` explicitly. -/
+theorem exercise_6_7_3 (a : Hypervariety V X) :
+    (¬ p193_l15 V X ↔ IsPreconnected (Reg X)) ∧
+    (X.Nonempty → (¬ p193_l15 V X ↔ IsConnected (Reg X))) := by
+  have equiv : ¬ p193_l15 V X ↔ IsPreconnected (Reg X) := by
+    constructor
+    · intro irr
+      rcases (Reg X).eq_empty_or_nonempty with e | ⟨q,reg⟩
+      · rw [e]; exact isPreconnected_empty
+      exact (RegularComponents.irreducible a irr reg).symm ▸ isPreconnected_connectedComponentIn
+    · intro conn
+      rcases X.eq_empty_or_nonempty with empty | mem
+      · rintro ⟨_,Y,Z,_,_,eq,proper,_⟩
+        exact proper fun y hy => (Set.notMem_empty y
+          (empty.subset (eq.symm.subset (Or.inl hy)))).elim
+      exact exercise_6_7_3_connected ⟨(lemma_6_5_10_nonempty a.1 mem).1,conn⟩
+  exact ⟨equiv,fun mem => equiv.trans ⟨fun h => ⟨(lemma_6_5_10_nonempty a.1 mem).1,h⟩,
+    IsConnected.isPreconnected⟩⟩
+abbrev IrreducibleIffRegularConnected := @exercise_6_7_3
+
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter06

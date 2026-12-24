@@ -715,6 +715,10 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   set. A union of regular components selects only finitely many
   factors in any adapted cylinder, with an empty product when
   the union misses that cylinder.
+- Exercise 6.7.3 gives the no-separation formulation for all
+  hypersurfaces and the `IsConnected` formulation for nonempty
+  hypersurfaces. The empty set admits no splitting and its regular
+  locus is empty, so the distinction matters.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**
