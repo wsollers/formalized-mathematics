@@ -1129,3 +1129,11 @@ and scalar homogeneity. The associated linear map retains the
 original function, so Ax and A(x) have the same interpretation.
 The equivalence with a unique bundled linear map is a representation
 check supplied here.
+
+For §10.2.1 Definition 2, PDF 66:13–22, the product is a dependent
+function type indexed by Fin n, so distinct coordinates can belong
+to different vector spaces over the same field. Updating one entry
+leaves all other entries fixed. Applying Definition 1 to the resulting
+function of a single variable gives precisely the two coordinate
+laws of a multilinear map. The supplied equivalence with a unique
+such map justifies representing ℒ(X₁,…,Xₙ;Y) by MultilinearMap K X Y.

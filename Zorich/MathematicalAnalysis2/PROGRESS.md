@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1 and §10.2.1 through Definition 1
-(printed pp. 1–49, PDF 18:1–66:12). Definition 2 begins at PDF 66:13.
+The source pass covers Chapter 9, §10.1 and §10.2.1 through Definition 2
+(printed pp. 1–49, PDF 18:1–66:22). The one-variable case begins at PDF 66:23.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -33,8 +33,8 @@ Unreviewed material is outside the current counts.
 | §10.1.2 Norms in vector spaces | 59–61 | 41 | 0 | 0 | 41 |
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
-| §10.2.1 Definitions and examples through Definition 1 | 66 | 1 | 0 | 0 | 1 |
-| Cumulative | 18–66 | 595 | 13 | 27 | 635 |
+| §10.2.1 Definitions and examples through Definition 2 | 66 | 2 | 0 | 0 | 2 |
+| Cumulative | 18–66 | 596 | 13 | 27 | 636 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -320,6 +320,11 @@ greatest lower bound (b − a)² and exhibits a minimizer.
 [LinearTransformations](Chapter10/LinearTransformations.lean).
 Its two axioms are equivalent to having a unique linear map with
 the given underlying function.
+
+§10.2.1 Definition 2 (`definition_10_2_2`) applies Definition 1 to
+each coordinate. [MultilinearTransformations](Chapter10/MultilinearTransformations.lean)
+verifies that this condition determines a unique multilinear map
+with the prescribed function on the product.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
