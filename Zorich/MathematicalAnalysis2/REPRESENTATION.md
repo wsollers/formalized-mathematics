@@ -1263,3 +1263,16 @@ Substitution in (10.23) gives the ordinary numerical matrix action
 with n rows and m columns. Evaluating at each unit vector recovers
 the corresponding column. Conversely, real scalar multiplication
 defines linear entry maps, so Example 11 applies.
+
+For Definition 3, PDF 68:50–69:14, the domain and target have
+their own norms. The multilinear map has no continuity or
+boundedness hypothesis. In (10.24) only tuples with every entry
+nonzero contribute. Their norm products are positive, and each
+real ratio is nonnegative. The extended nonnegative real supremum
+allows an unbounded set of ratios. If a zero factor space leaves
+no admissible tuples, its empty supremum in this order is zero.
+
+The notation discussion at PDF 69:15–24 distinguishes vector
+norms from the transformation norm. Lean infers the ambient
+vector space in ‖x‖ from the type of x. The transformation norm
+is written explicitly as MultilinearTransformationNorm.

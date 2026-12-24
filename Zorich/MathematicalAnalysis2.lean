@@ -95,3 +95,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.MapsFromProducts
 import Zorich.MathematicalAnalysis2.Chapter10.MapsIntoProducts
 import Zorich.MathematicalAnalysis2.Chapter10.MapsBetweenProducts
 import Zorich.MathematicalAnalysis2.Chapter10.RealMatrixAction
+import Zorich.MathematicalAnalysis2.Chapter10.TransformationNorm
