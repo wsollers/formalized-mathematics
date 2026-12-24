@@ -801,6 +801,10 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   where the line and the isolated origin have different local
   dimensions. In higher codimension the proof supplies the missing
   reduction to the plane instead of assuming local parametrization.
+- In Example 6.6.4 the prepared cylinder contains every
+  root of each fiber polynomial. The discriminant inverse
+  image can be empty. Only the nonempty case is assigned a
+  codimension, since global dimension requires a regular point.
 - For Exercise 6.6.7(a), generic simplicity means that the
   roots are distinct on a dense family of base points. The
   change of coordinates is inverted only near the origin. A

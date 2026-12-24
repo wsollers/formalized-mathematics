@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 280 modules and the book aggregate is
+The build target for all 281 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 178 source records
+[issue register](coverage/issues.json) tracks the 177 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 154 | 5 | 22 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 173 | 3 | 47 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 251 | 15 | 26 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 252 | 15 | 25 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1755** | **103** | **178** |
+| **Total** | **371 of 371 exercise headings** | **1756** | **103** | **177** |
 
 ## Chapter00
 
@@ -1333,6 +1333,12 @@ and apply part (a) to the local prepared polynomial. Choose the
 tilt in the finite intersection of these dense open families.
 The resulting disjoint sets of intersections exhaust the count
 with multiplicity.
+
+For Example 6.6.4 (`p190_l28`), the discriminant inverse
+image contains every singular point. If nonempty it has
+codimension two. A sheet over a regular base patch of maximal
+geometric count gives the lower dimension bound. Exercise 6.6.4
+rules out a patch of full hypersurface dimension.
 
 Open work includes singular-locus analyticity and dimension bounds, parametrization
 in higher codimension, and extension of singular germs.
