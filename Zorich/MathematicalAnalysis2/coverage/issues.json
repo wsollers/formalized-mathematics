@@ -24,7 +24,8 @@
     {"id":"exercise_9_7_1","pdf":[57,57],"lines":[4,7],"issue":"On a nonempty space the displayed strict inequality is impossible on the diagonal. The intended comparison is for distinct points.","counterexample":"exercise_9_7_1_obstruction","correction":"exercise_9_7_1_corrected"},
     {"id":"exercise_9_7_2_a","pdf":[57,57],"lines":[8,10],"issue":"The empty complete metric space has a contracting first iterate and no fixed point.","counterexample":"exercise_9_7_2_a_obstruction","correction":"exercise_9_7_2_a_corrected"},
     {"id":"exercise_9_7_3_a","pdf":[57,57],"lines":[15,18],"issue":"Example 3 permits an arbitrary start. A first step outside the interval can lead to a two-cycle even with convexity, positive derivative and opposite endpoint signs.","counterexample":"example_9_7_3_obstruction","correction":"exercise_9_7_3_a_corrected"},
-    {"id":"exercise_9_7_3_b","pdf":[57,57],"lines":[19,19],"issue":"The two-cycle in Example 3 has distinct even and odd limits. A rate of convergence to the root for arbitrary starts is therefore impossible.","counterexample":"example_9_7_3_obstruction","correction":"exercise_9_7_3_b_corrected"}
+    {"id":"exercise_9_7_3_b","pdf":[57,57],"lines":[19,19],"issue":"The two-cycle in Example 3 has distinct even and odd limits. A rate of convergence to the root for arbitrary starts is therefore impossible.","counterexample":"example_9_7_3_obstruction","correction":"exercise_9_7_3_b_corrected"},
+    {"id":"p058_l25","pdf":[58,58],"lines":[24,25],"issue":"The coordinate vectors give only a lower bound. They span just the eventually zero sequences. The geometric sequences give an uncountable independent family over either field.","counterexample":"p058_l25_obstruction","correction":"p058_l25_corrected"}
   ],
   "exclusions": [
     {"id":"front_matter","pdf":[1,17],"reason":"Cover, publication details, prefaces, contents and blank page."},
@@ -108,6 +109,8 @@
     {"id":"p055_l18","pdf":[55,55],"printed":["38","38"],"lines":[18,22],"reason":"Historical naming and attribution of the contraction mapping principle."},
     {"id":"p056_l01","pdf":[56,56],"printed":["39","39"],"lines":[1,2],"reason":"Running head."},
     {"id":"p056_l42","pdf":[56,56],"printed":["39","39"],"lines":[42,45],"reason":"Historical footnote on Newton–Kantorovich terminology and biography."},
-    {"id":"p057_l01","pdf":[57,57],"printed":["40","40"],"lines":[1,3],"reason":"Running head and exercise section heading."}
+    {"id":"p057_l01","pdf":[57,57],"printed":["40","40"],"lines":[1,3],"reason":"Running head and exercise section heading."},
+    {"id":"p058_l01","pdf":[58,58],"printed":["41","41"],"lines":[1,13],"reason":"Chapter title, section headings, motivation and reminder of the linear algebra background."},
+    {"id":"p059_l01","pdf":[59,59],"printed":["42","42"],"lines":[1,2],"reason":"Running head."}
   ]
 }

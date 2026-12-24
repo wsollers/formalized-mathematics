@@ -55,3 +55,4 @@ import Zorich.MathematicalAnalysis2.Chapter09.ModifiedNewton
 import Zorich.MathematicalAnalysis2.Chapter09.FixedPointExercises
 import Zorich.MathematicalAnalysis2.Chapter09.PicardIterates
 import Zorich.MathematicalAnalysis2.Chapter09.NewtonRates
+import Zorich.MathematicalAnalysis2.Chapter10.VectorSpaces

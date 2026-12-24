@@ -25,6 +25,7 @@ The scan and its extracts stay outside Git.
 | §9.6.3 Problems and exercises | 50–51 | 33–34 |
 | §9.7 The contraction mapping principle | 51–56 | 34–39 |
 | §9.7.1 Problems and exercises | 57 | 40 |
+| §10.1.1 Some examples of vector spaces in analysis | 58–59 | 41–42 |
 
 Chapter 9 starts at printed page 1. The book continues the numbering
 of the first volume. The scan for this volume belongs to the earlier

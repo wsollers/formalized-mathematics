@@ -910,3 +910,20 @@ one. Monotonicity of the derivative and Darboux’s property
 factors even tend to zero. The inequality remains meaningful
 if an iterate coincides with the root. No second derivative
 or Lipschitz bound on the first derivative is needed.
+
+## Chapter 10
+
+In §10.1.1 indices in Fin n and ℕ start at zero. The pointwise
+operations apply over any field. Evaluating a finite relation
+at each index proves independence of the coordinate vectors in
+Example 2 and the interval point masses in Example 3. The latter
+family has continuum many indices when a < b.
+
+On PDF 58:24–25 Zorich infers countable dimension for all
+sequences. The coordinate vectors span exactly the sequences
+with zero tail, as a finite expansion at the cutoff shows.
+For the full space take the sequences (1,t,t²,…) for all t.
+These are eigenvectors of the left shift for distinct eigenvalues.
+This supplied argument gives the continuum lower bound for both
+real and complex sequences. The upper bound follows because the
+entire space has cardinality continuum.

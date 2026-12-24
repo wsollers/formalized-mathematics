@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
-The source pass covers all of Chapter 9, §§9.1–9.7.1
-(printed pp. 1–40, PDF 18:1–57:19). Chapter 10 begins with
-§10.1, Normed Vector Spaces, on PDF 58.
+The source pass covers Chapter 9 and §10.1.1
+(printed pp. 1–42, PDF 18:1–59:18). Norms in vector spaces,
+§10.1.2, begins on PDF 59:19.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -29,7 +29,9 @@ Unreviewed material is outside the current counts.
 | §9.6.3 Problems and exercises | 50–51 | 18 | 0 | 1 | 19 |
 | §9.7 The contraction mapping principle | 51–56 | 59 | 0 | 6 | 65 |
 | §9.7.1 Problems and exercises | 57 | 11 | 0 | 4 | 15 |
-| Cumulative | 18–57 | 491 | 6 | 25 | 522 |
+| Chapter 9 | 18–57 | 491 | 6 | 25 | 522 |
+| §10.1.1 Some examples of vector spaces in analysis | 58–59 | 14 | 1 | 1 | 16 |
+| Cumulative | 18–59 | 505 | 7 | 26 | 538 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -248,6 +250,10 @@ The final exercises give factorial decay of differences of
 Picard iterates on arbitrary segments through the initial point,
 the global exponential solution, and a superlinear error estimate
 for Newton iteration when the first tangent stays in the interval.
+
+In §10.1.1 the finite sequences have the countable basis
+of Example 2. The full sequence space has dimension continuum
+by the independent family of geometric sequences.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
