@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9 and §10.1
-(printed pp. 1–48, PDF 18:1–65:39). The next page is PDF 66.
+The source pass covers Chapter 9, §10.1 and §10.2.1 through Definition 1
+(printed pp. 1–49, PDF 18:1–66:12). Definition 2 begins at PDF 66:13.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -33,7 +33,8 @@ Unreviewed material is outside the current counts.
 | §10.1.2 Norms in vector spaces | 59–61 | 41 | 0 | 0 | 41 |
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
 | §10.1.4 Problems and exercises | 65 | 11 | 6 | 1 | 18 |
-| Cumulative | 18–65 | 594 | 13 | 27 | 634 |
+| §10.2.1 Definitions and examples through Definition 1 | 66 | 1 | 0 | 0 | 1 |
+| Cumulative | 18–66 | 595 | 13 | 27 | 635 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -314,6 +315,11 @@ For Problem 6 (`exercise_10_1_6`), the supplied proof in
 [ReciprocalIntegrals](Chapter10/ReciprocalIntegrals.lean) applies
 (10.16) to the square root and its reciprocal. It proves the
 greatest lower bound (b − a)² and exhibits a minimizer.
+
+§10.2.1 Definition 1 (`definition_10_2_1`) is recorded in
+[LinearTransformations](Chapter10/LinearTransformations.lean).
+Its two axioms are equivalent to having a unique linear map with
+the given underlying function.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

@@ -1121,3 +1121,11 @@ a nondegenerate segment, the inner product (10.15) of √f and 1/√f
 equals b − a. Their diagonal terms are the integrals of f and 1/f.
 Thus (10.16) yields the desired bound. The constant function one
 attains it. The proof also covers a = b, when both integrals vanish.
+
+In §10.2.1 Definition 1, PDF 66:6–12, the domain and target are
+vector spaces over one field K. The definition applies in particular
+to the book's real and complex spaces. It requires only additivity
+and scalar homogeneity. The associated linear map retains the
+original function, so Ax and A(x) have the same interpretation.
+The equivalence with a unique bundled linear map is a representation
+check supplied here.
