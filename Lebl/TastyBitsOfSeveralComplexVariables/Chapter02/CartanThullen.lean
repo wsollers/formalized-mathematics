@@ -1,6 +1,7 @@
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter01.Kernels
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.HullExamples
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Oka
+import Mathlib.Analysis.Complex.Convex
 
 noncomputable section
 namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
@@ -919,5 +920,173 @@ theorem exercise_2_6_16 {W : Set (Space 2)} (h : definition_2_1_1 W)
     (infDist_le_dist_of_mem (mem_image_of_mem _ hq))
   exact (lt_add_one _).not_ge bad
 abbrev CoordinateHyperplaneDichotomy := @exercise_2_6_16
+
+namespace MovingSlit
+
+-- Rotate and rescale the slit in each z-plane by a factor depending on
+-- w. At w = 0 it passes through -1, but elsewhere it misses -1.
+private def factor (w : ℂ) := 1 - (‖w‖ : ℂ) ^ 2 * I
+private def coordinate (x : Space 2) : ℂ := x 0 * factor (x 1)
+private def region := coordinate ⁻¹' slitPlane
+
+private lemma factor_mem (w) : factor w ∈ slitPlane := Or.inl (by simp [factor,pow_two])
+private lemma factor_ne (w) : factor w ≠ 0 := slitPlane_ne_zero (factor_mem w)
+private lemma factor_cont : Continuous factor := by unfold factor; fun_prop
+private lemma coordinate_cont : Continuous coordinate :=
+  (continuous_apply _).mul (factor_cont.comp (continuous_apply _))
+
+private def fiber (w z : ℂ) : Space 2 := ![z / factor w,w]
+
+private lemma coord_fiber (w z) : coordinate (fiber w z) = z :=
+  div_mul_cancel₀ _ (factor_ne _)
+
+private lemma region_domain : Chapter00.p006_l08 region := by
+  refine ⟨isOpen_slitPlane.preimage coordinate_cont,?_⟩
+  let chart (p : ℂ × ℂ) := fiber p.2 p.1
+  have c : Continuous chart := by
+    apply continuous_pi
+    intro j
+    fin_cases j
+    · exact continuous_fst.div (factor_cont.comp continuous_snd) (fun _ => factor_ne _)
+    exact continuous_snd
+  have image : chart '' (slitPlane ×ˢ univ) = region := by
+    ext x
+    constructor
+    · rintro ⟨p,hp,rfl⟩
+      change coordinate (fiber p.2 p.1) ∈ slitPlane
+      rw [coord_fiber]
+      exact hp.1
+    intro hx
+    refine ⟨(coordinate x,x 1),⟨hx,mem_univ _⟩,?_⟩
+    funext j
+    fin_cases j
+    · exact mul_div_cancel_right₀ _ (factor_ne _)
+    rfl
+  rw [← image]
+  exact (((starConvex_one_slitPlane.isPathConnected (by simp)).isConnected).prod
+    isConnected_univ).image chart c.continuousOn
+
+-- The correction cancels the nonholomorphic factor in the exponential.
+-- Locally this is a branch of the logarithm of the first coordinate.
+private def branch (x : Space 2) := log (coordinate x) - log (factor (x 1))
+
+private lemma branch_holomorphic : DifferentiableOn ℂ branch region := by
+  have continuous : ContinuousOn branch region := by
+    intro x hx
+    have c : Continuous (fun y : Space 2 => factor (y 1)) := factor_cont.comp (continuous_apply _)
+    exact (((continuousAt_clog hx).comp coordinate_cont.continuousAt).sub
+      ((continuousAt_clog (factor_mem (x 1))).comp (f := fun y : Space 2 => factor (y 1))
+        c.continuousAt)).continuousWithinAt
+  have exponential (x) (hx : x ∈ region) : exp (branch x) = x 0 := by
+    rw [branch,exp_sub,exp_log (slitPlane_ne_zero hx),exp_log (factor_ne _)]
+    exact mul_div_cancel_right₀ _ (factor_ne _)
+  intro x hx
+  have nz : x 0 ≠ 0 := exponential x hx ▸ exp_ne_zero _
+  have t : ContinuousAt (fun y => (branch y - branch x).im) x :=
+    continuous_im.continuousAt.comp ((continuous.continuousAt
+      (region_domain.1.mem_nhds hx)).sub continuousAt_const)
+  have formula : branch =ᶠ[𝓝 x] fun y => log (y 0 / x 0) + branch x := by
+    filter_upwards [region_domain.1.mem_nhds hx,t.preimage_mem_nhds (Ioo_mem_nhds
+      (show -Real.pi < (branch x - branch x).im by simp [Real.pi_pos])
+      (show (branch x - branch x).im < Real.pi by simp [Real.pi_pos]))] with y hy small
+    rw [← exponential y hy,← exponential x hx,← exp_sub,log_exp small.1 small.2.le,sub_add_cancel]
+  have regular : DifferentiableAt ℂ (fun y : Space 2 => y 0 / x 0) x := by fun_prop
+  exact (((regular.clog (by simp [div_self nz])).add_const _).congr_of_eventuallyEq
+    formula).differentiableWithinAt
+
+-- A simultaneous extension across any point of the moving cut would,
+-- on its fixed w-slice, give the forbidden extension in Remark 2.1.3.
+private lemma noExtension (W : Set (Space 2)) (o : IsOpen W) {F : Space 2 → ℂ}
+    (d : DifferentiableOn ℂ F W) (eq : EqOn F branch region) :
+    W ⊆ region := by
+  intro x hx
+  let w := x 1
+  have c : Continuous (fiber w) := by
+    apply continuous_pi
+    intro j
+    fin_cases j
+    · exact continuous_id.div_const _
+    exact continuous_const
+  have sub := remark_2_1_3.2.2 (fiber w ⁻¹' W) (o.preimage c)
+    (fun z => F (fiber w z) + log (factor w))
+    ((d.continuousOn.comp c.continuousOn (mapsTo_preimage _ _)).add continuousOn_const)
+  have cut : EqOn (fun z => F (fiber w z) + log (factor w)) log ((fiber w ⁻¹' W) ∩ slitPlane) := by
+    intro z hz
+    have mem : fiber w z ∈ region := by
+      change coordinate (fiber w z) ∈ slitPlane
+      rw [coord_fiber]
+      exact hz.2
+    dsimp only
+    rw [eq mem,branch,coord_fiber]
+    exact sub_add_cancel _ _
+  apply sub cut
+  have inv : fiber w (coordinate x) = x := by
+    funext j
+    fin_cases j
+    · exact mul_div_cancel_right₀ _ (factor_ne _)
+    rfl
+  exact show fiber w (coordinate x) ∈ W by rwa [inv]
+
+-- Raise the centre of the vertical disc by i times t. Every raised disc lies
+-- inside, and the limiting rim stays inside while its centre escapes.
+private def disc (t : ℝ) (w : ℂ) : Space 2 := ![-1 + t * I,w]
+
+private lemma closedDisc (t : ℝ) : p034_l04 (disc t) := by
+  have d : Differentiable ℂ (disc t) := by
+    apply differentiable_pi.mpr
+    intro j
+    fin_cases j
+    · exact differentiable_const _
+    exact differentiable_id
+  refine ⟨⟨d.differentiableOn,0,mem_ball_self one_pos,1/2,?_,?_⟩,d.continuous.continuousOn⟩
+  · norm_num [Chapter00.UnitDisc,Chapter00.p009_l14,mem_ball,norm_div]
+  intro eq
+  have impossible : (0 : ℂ) = 1 / 2 := congrFun eq 1
+  norm_num at impossible
+
+private lemma height (t : ℝ) (w : ℂ) :
+    (coordinate (disc t w)).im = ‖w‖ ^ 2 + t := by
+  simp [coordinate,disc,factor,pow_two]
+
+private lemma escapes : ¬ DomainOfHolomorphy region := by
+  let t (k : ℕ) : ℝ := 1 / (k + 1 : ℝ)
+  have pos (k) : 0 < t k := by unfold t; positivity
+  have lim : Tendsto t atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
+  apply p052_l36 region_domain.1 (closedDisc 0) (fun k => closedDisc (t k))
+  · intro k w _
+    refine Or.inr ?_
+    rw [height]
+    exact (add_pos_of_nonneg_of_pos (sq_nonneg _) (pos k)).ne'
+  · intro w hw
+    refine Or.inr ?_
+    rw [Chapter00.p009_l21.2] at hw
+    rw [height,show ‖w‖ = 1 from hw]
+    norm_num
+  · rw [Metric.tendstoUniformlyOn_iff]
+    intro ε he
+    filter_upwards [lim.eventually (gt_mem_nhds he)] with k small
+    intro w _
+    apply (dist_pi_lt_iff he).mpr
+    intro j
+    fin_cases j
+    · simpa [disc,dist_eq_norm,norm_mul,Real.norm_of_nonneg (pos k).le] using small
+    simpa [disc] using he
+  intro inside
+  have z := inside (subset_closure (mem_ball_self one_pos))
+  change coordinate (disc 0 0) ∈ slitPlane at z
+  norm_num [coordinate,disc,factor,slitPlane] at z
+
+end MovingSlit
+
+open MovingSlit in
+theorem exercise_2_1_15 :
+    ∃ U : Set (Space 2), Chapter00.p006_l08 U ∧ ¬ DomainOfHolomorphy U ∧
+      ¬ ∃ W, Chapter00.p006_l08 W ∧ U ⊂ W ∧
+        ∀ f : Space 2 → ℂ, DifferentiableOn ℂ f U → p048_l32 U W f := by
+  refine ⟨region,region_domain,escapes,?_⟩
+  rintro ⟨W,domain,larger,extend⟩
+  obtain ⟨_,F,d,eq⟩ := extend branch branch_holomorphic
+  exact larger.2 (noExtension W domain.1 d eq)
+abbrev MovingSlitContinuation := exercise_2_1_15
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
