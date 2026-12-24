@@ -22,10 +22,10 @@ pages 328 and 344.
 | Author and progress notes | Written | Reused | Open | Main issue |
 |---|---:|---:|---:|---|
 | [Tao][tao] | 2,701 | 83 | 55 | One converse still lacks a proof from the stated assumption. |
-| [Zorich][zorich] | 3,365 | 216 | 241 | Most missing arguments are in differential calculus. Some applications lack model assumptions. |
+| [Zorich][zorich] | 3,367 | 216 | 241 | Most missing arguments are in differential calculus. Some applications lack model assumptions. |
 | [Bridger][bridger] | 2,684 | 216 | 202 | Fourier convergence and the distinction between classical existence and constructive data. |
 | [Bartle and Sherbert][bartle] | 3,593 | 116 | 102 | Disputed readings and two scan defects; no separate missing proof identified. |
-| **Total** | **12,343** | **631** | **600** | **13,574 source records** |
+| **Total** | **12,345** | **631** | **600** | **13,576 source records** |
 
 An open record means the **original reading** has not been established.
 It may be false, ambiguous, missing a hypothesis, or genuinely unproved.
@@ -58,8 +58,8 @@ cannot be justified in that base, leave the converse open.
 
 [Chapter and appendix notes][zorich] · [Issue records][zorich-issues] · [Source IDs and files][zorich-manifest]
 
-Of 241 open records, 226 have both an obstruction and a correction.
-The other 15 records include proofs, missing assumptions and
+Of 241 open records, 227 have both an obstruction and a correction.
+The other 14 records include proofs, missing assumptions and
 interpretation questions.
 
 The [Taylor proofs][taylor] recover coefficients on a punctured domain
@@ -118,6 +118,9 @@ The [rotating glass](Zorich/MathematicalAnalysis1/Chapter08/RotatingGlass.lean)
 in §8.3 Exercise 4(f) has a unique stationary surface once the rim
 height and the loss condition are specified. The supplied examples
 give different surfaces with identical printed data.
+The [tea-leaf model](Zorich/MathematicalAnalysis1/Chapter08/TeaLeaves.lean)
+in part (h) uses explicit drag and bottom-layer hypotheses. The
+ideal flow alone admits a tracer at fixed height and radius.
 In §8.7 Example 8 the rank-one map (x,y) ↦ (x,y²) at zero rules out
 the printed source dimension. The [corrected surface proof](Zorich/MathematicalAnalysis1/Chapter08/Surfaces.lean)
 uses k parameters and checks both inclusions in the coordinate slice.
@@ -194,7 +197,6 @@ components, the limiting logarithm and the empty-domain case.
 | Scope | Records | What to do |
 |---|---:|---|
 | Chapter 5, §5.7 and Chapter 6 | 6 | Finish the reduction to canonical elliptic integrals, including conjugate poles. For `p390_l48` and `p403_l43`, define the class of elementary primitives and prove a differential-algebraic obstruction. A series expansion or a special elliptic parameter does not prove non-elementarity. |
-| Chapter 8 | 2 | Two models on PDF 470 lack data. Overflow needs rim height and settling needs particle and boundary-flow assumptions. |
 | Chapters 1–3 | 8 | Specify the base axioms and models for independence and the construction of the reals. Prove the Gelfond–Schneider theorem and apply it to the example. One prime-counting asymptotic proof can serve `p157_l45` and `example_3_2_36`; divergence alone cannot. |
 
 The supplied [proof of Abel’s theorem](Zorich/MathematicalAnalysis1/Chapter02/GeneralEquation.lean)

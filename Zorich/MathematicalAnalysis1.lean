@@ -181,6 +181,7 @@ import Zorich.MathematicalAnalysis1.Chapter08.Differential
 import Zorich.MathematicalAnalysis1.Chapter08.Rules
 import Zorich.MathematicalAnalysis1.Chapter08.Fields
 import Zorich.MathematicalAnalysis1.Chapter08.RotatingGlass
+import Zorich.MathematicalAnalysis1.Chapter08.TeaLeaves
 import Zorich.MathematicalAnalysis1.Chapter08.Scaling
 import Zorich.MathematicalAnalysis1.Chapter08.Partials
 import Zorich.MathematicalAnalysis1.Chapter08.Expansion

@@ -969,6 +969,28 @@ height. Both alternatives occur with R = h = 1 and g = ω = 2.
 Taking rim heights one and two shows why retaining the entire
 volume cannot be inferred from incompressibility alone.
 
+For §8.3 Exercise 4(h) (printed p. 450, PDF 470:35–37), the
+stirred ideal liquid admits a tracer on a fixed horizontal circle.
+The following supplied model adds hypotheses. Forces are per unit
+volume. For a leaf of density σ greater than liquid density ρ,
+the downward force from gravity and part (g) is (σ − ρ)g. Add
+linear drag −κV for downward speed V. The §5.6 drag calculation
+gives limiting speed (σ − ρ)g/κ for the unconstrained fall from
+rest. The actual speed before first contact is smaller. To locate
+that contact, extend the equation without the floor. Eventually
+the speed exceeds half its positive limit, so the mean value
+and intermediate value theorems give a first zero of height.
+
+Restart the clock at contact. Assume the liquid near the bottom
+rotates with Ω² < ω² while retaining the bulk pressure gradient
+ρω²r. In the radial balance keep centripetal acceleration, neglect
+other radial inertia and assume linear resistance −ηu for outward
+velocity u. Then ηu = −ρ(ω² − Ω²)r. For a leaf entrained by that
+flow, the linear rate equation from §5.6 gives exponential approach
+to zero radius. Both force laws have explicit solutions. This is
+a conditional model and does not derive the slower boundary layer
+or entrainment from the ideal flow.
+
 For §8.5 Exercise 2(g) (printed p. 495, PDF 515:104–122), the graph
 is C² on its open coordinate domain. `minimizesGraphArea` uses the
 consequence of area minimality needed locally. Every smooth vertical

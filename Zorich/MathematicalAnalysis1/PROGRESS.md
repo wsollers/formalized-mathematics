@@ -43,12 +43,12 @@ and links from the two semester review lists.
 | Chapter 7 | 429–446 | 155 | 11 | 3 | 169 |
 | §8.1 Linear structure | 447–452 | 28 | 4 | 0 | 32 |
 | §8.2 The differential | 452–458 | 20 | 4 | 0 | 24 |
-| §8.3 Differentiation rules | 458–474 | 85 | 0 | 10 | 95 |
+| §8.3 Differentiation rules | 458–474 | 87 | 0 | 10 | 97 |
 | §8.4 Mean values, Taylor expansion and extrema | 474–500 | 101 | 2 | 6 | 109 |
 | §8.5 Implicit functions | 500–518 | 65 | 0 | 1 | 66 |
 | §8.6 Inverses, rank and Morse reduction | 518–537 | 73 | 2 | 3 | 78 |
 | §8.7 Surfaces and constrained extrema | 537–563 | 145 | 4 | 12 | 161 |
-| Chapter 8 | 447–563 | 517 | 16 | 32 | 565 |
+| Chapter 8 | 447–563 | 519 | 16 | 32 | 567 |
 | Midterms 1: Introduction | 564–565 | 23 | 1 | 0 | 24 |
 | Midterms 2: One-variable differential calculus | 565–568 | 22 | 3 | 3 | 28 |
 | Midterms 3: Integration and several variables | 568–569 | 25 | 6 | 1 | 32 |
@@ -96,7 +96,7 @@ and links from the two semester review lists.
 | §§F.3.5–6 Continuous and higher derivatives | 613–614 | 6 | 0 | 0 | 6 |
 | Problems 4–6 | 614 | 13 | 0 | 0 | 13 |
 | Appendix F | 606–614 | 72 | 1 | 6 | 79 |
-| Cumulative | 22–614 | 3,365 | 216 | 241 | 3,822 |
+| Cumulative | 22–614 | 3,367 | 216 | 241 | 3,824 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -439,19 +439,24 @@ are needed; `exercise_7_2_3_d` needs ambient dimension at least two.
 There are no other unfinished proofs recorded for Chapter 7.
 
 **Chapter 8.** The five exercise lists restart at §8.3.4, §8.4.7, §8.5.5,
-§8.6.6 and §8.7.4. The counts include both hints. The 26 modules cover
+§8.6.6 and §8.7.4. The counts include both hints. The 27 modules cover
 linear maps through the final mechanical interpretation of multipliers.
-Of 32 open records, 31 have both an obstruction and a corrected reading.
+All 32 open records have both an obstruction and a corrected reading.
 Examples include the gravity term, signed homogeneity, the radial
 exponent, the index condition for Taylor words, negative masses, the
 image at deficient rank, closed graph endpoints and unsigned distance.
-The tea-leaf question still lacks a particle and boundary flow model.
 
 In §8.3 Exercise 4(f) (`exercise_8_3_4_f`, printed p. 450), the
 supplied proof combines both retained-volume cases and shows
 that different rim heights permit different stationary surfaces
 for the same printed data. With the rim specified and no loss
 below it, strict increase of volume gives a unique formula on the disk.
+
+In §8.3 Exercise 4(h) (`exercise_8_3_4_h`, printed p. 450), a
+tracer in the ideal flow can remain on a fixed circle. The supplied
+model adds linear drag to the vertical force balance and a slower
+bottom layer with radial friction. It gives a finite settling time
+and exponential approach to the center under those assumptions.
 
 In §8.5 Exercise 2(g) (`p515_l104`, printed p. 495), the supplied
 proof derives the premise of the Legendre transform problem. Compactly
@@ -673,19 +678,18 @@ for this appendix.
 ## End of the source pass
 
 The totals above reconcile the eight chapters, both examination units and
-six appendices in [SOURCE.md](SOURCE.md). The book imports all 273 modules,
+six appendices in [SOURCE.md](SOURCE.md). The book imports all 274 modules,
 including the nine in Appendix F. Of 333 exclusion records, 329 cover
 exposition and review links within PDF 22–614, including 27 in F. The
 other four identify the front matter (1–21), references (615–618),
 subject index (619–628) and name index (629–630).
 
-Of the 241 open originals, 226 have both a linked obstruction and a
+Of the 241 open originals, 227 have both a linked obstruction and a
 correction. These links do not establish every clause of the originals,
 especially the remaining integration constructions.
 
-The other 15 records concern proofs, missing model assumptions or
-interpretations. Chapters 1, 2, 3, 5, 6 and 8 contribute 1, 5, 2, 4, 2
-and 1 respectively. The rank theorem now covers deficient
+The other 14 records concern proofs or interpretations.
+Chapters 1, 2, 3, 5 and 6 contribute 1, 5, 2, 4 and 2 respectively. The rank theorem now covers deficient
 constant rank, including zero, and gives the functional dependence
 corollary for every positive finite order of smoothness.
 
