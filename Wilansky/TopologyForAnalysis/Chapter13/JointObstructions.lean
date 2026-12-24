@@ -105,7 +105,8 @@ theorem lemma_13_1_3 [T35Space X] [MetrizableSpace C(X,ℝ)] : Hemicompact X := 
     exact ⟨(compact n).isClosed,compact n⟩
   · intro A conditions
     obtain ⟨n,inside⟩ := basis.mem_iff.mp (ContinuousMap.eventually_mapsTo
-      conditions.2 (isOpen_Iio (a := (1 : ℝ))) (f := origin) (fun _ _ => zero_lt_one))
+      conditions.2 (isOpen_Iio (a := (1 : ℝ))) (f := origin)
+        (fun _ _ => (show (0 : ℝ) < 1 from zero_lt_one)))
     refine ⟨K n,mem_range_self _,fun x member => ?_⟩
     by_contra outside
     obtain ⟨g,peak,zero⟩ := separateWithPeak (compact n).isClosed outside
@@ -129,6 +130,7 @@ private lemma coverSupport (cover : Set (Set X)) (U : Set C(X,I))
     refine ⟨K,closed,⟨{A},singleton_subset_iff.mpr member,finite_singleton _,by simpa⟩,
       fun g zero => inside ?_⟩
     intro x hx
+    change g x ∈ G
     rw [zero x hx]
     exact contains hx
   | univ => exact ⟨∅,isClosed_empty,⟨∅,empty_subset _,finite_empty,empty_subset _⟩,
@@ -143,7 +145,7 @@ private lemma coverSupport (cover : Set (Set X)) (U : Set C(X,I))
     exact union_subset_union ks lr
   | sUnion family _ step =>
     obtain ⟨A,member,point⟩ := contains
-    exact step A member ((subset_sUnion_of_mem member).trans inside) point
+    exact step A member U ((subset_sUnion_of_mem member).trans inside) point
 
 theorem problem_13_1_112 [T35Space X] (failure : ¬ LocallyCompactSpace X) :
     ¬ ∃ t : TopologicalSpace C(X,I), IsGreatest {u | Joint (fun f : C(X,I) => ⇑f) u univ} t := by
@@ -154,8 +156,11 @@ theorem problem_13_1_112 [T35Space X] (failure : ¬ LocallyCompactSpace X) :
   constructor
   intro x
   let read := fun f : C(X,I) => ⇑f
+  letI := candidate
+  have evaluation : Continuous (fun pair : C(X,I) × X => pair.1 pair.2) :=
+    (globalJoint (t := candidate) (read := read)).mp joint
   obtain ⟨U,nearU,V,nearV,small⟩ := mem_nhds_prod_iff.mp
-    ((isOpen_Iio.preimage (globalJoint.mp (t := candidate) (read := read) joint)).mem_nhds
+    (((isOpen_Iio (a := (1 : I))).preimage evaluation).mem_nhds
       (x := ((0 : C(X,I)),x)) (show (0 : I) < 1 from zero_lt_one))
   refine ⟨closure V,?_,mem_of_superset nearV subset_closure⟩
   apply isCompact_of_finite_subcover
