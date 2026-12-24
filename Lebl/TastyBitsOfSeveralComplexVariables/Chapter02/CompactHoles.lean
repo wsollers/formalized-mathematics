@@ -1,4 +1,5 @@
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.CartanThullen
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Collars
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Transport
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Hartogs
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.DiscPullback
@@ -725,6 +726,15 @@ lemma hartogsImpliesLevi (smooth : p054_l25 U) (hartogs : p092_l09 U) : p066_l69
   change 0 ≤ (p066_l90 r p v.val v.val).re
   by_contra! neg
   exact (p096_l14 smooth definer v.property neg).2.2.2 hartogs
+
+-- Negative Levi directions violate the second continuity principle.
+-- Conversely the graph barriers exhaust the small ball cuts, and the
+-- boundary-local criterion glues the resulting Hartogs condition.
+theorem theorem_2_5_8 (domain : Chapter00.p006_l08 U) (smooth : p054_l25 U) :
+    p092_l09 U ↔ p066_l69 false U :=
+  ⟨hartogsImpliesLevi smooth,fun levi => (lemma_2_5_7 domain).mpr (p098_l77 levi).1⟩
+
+abbrev HartogsIffLevi := @theorem_2_5_8
 
 private lemma compact_hole (hn : 2 ≤ n) (o : IsOpen U)
     (k : IsCompact K) (e : K.Nonempty) (s : K ⊆ U) : ¬ p098_l96 (U \ K) := by
