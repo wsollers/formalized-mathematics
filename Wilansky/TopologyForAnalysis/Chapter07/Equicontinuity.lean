@@ -98,8 +98,9 @@ theorem problem_7_2_202_b_counterexample : ∃ (maps : ℕ → ℝ → ℝ) (lim
   have limit := diagonal _ _ tendsto_one_div_add_atTop_nhds_zero_nat
   have zero : Tendsto (fun n : ℕ => spike (1 / (n+1 : ℝ))) atTop (𝓝 0) := by
     refine tendsto_const_nhds.congr' (.of_forall fun n => ?_)
-    simp [spike, ne_of_gt (show 0 < 1 / (n+1 : ℝ) by positivity)]
-  exact zero_ne_one (by simpa [spike] using tendsto_nhds_unique zero limit)
+    exact (if_neg (ne_of_gt (show 0 < 1 / (n+1 : ℝ) by positivity))).symm
+  have impossible : (0 : ℝ) = spike 0 := tendsto_nhds_unique zero limit
+  simpa [spike] using impossible
 abbrev ConstantDiscontinuousFamilyFailsDiagonalTest := problem_7_2_202_b_counterexample
 
 theorem problem_7_2_203_hint {M : Type*} [PseudoMetricSpace M] [CompactSpace M]
@@ -124,10 +125,11 @@ theorem problem_7_2_204 : UniformEquicontinuous dilations ∧
   refine ⟨Metric.uniformEquicontinuous_iff.2 ?_, fun x => ?_, fun uniform => ?_⟩
   · intro ε positive
     refine ⟨ε, positive, fun x y close n => ?_⟩
-    rw [dilations, dilations, Real.dist_eq, ← sub_div, abs_div, abs_of_pos (by positivity),
-      div_lt_iff₀ (by positivity)]
+    have denominator : 0 < (n : ℝ) + 1 := by positivity
+    rw [dilations, dilations, Real.dist_eq, ← sub_div, abs_div, abs_of_pos denominator,
+      div_lt_iff₀ denominator]
     rw [Real.dist_eq] at close
-    nlinarith [(show (0 : ℝ) ≤ n by positivity)]
+    exact close.trans_le (le_mul_of_one_le_right positive.le (by simp))
   · simpa [dilations, div_eq_mul_inv] using
       (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul x
   obtain ⟨n, small⟩ := (Metric.tendstoUniformly_iff.1 uniform 1 one_pos).exists
@@ -185,7 +187,9 @@ theorem problem_7_2_207 {M : Type*} [PseudoMetricSpace M] (S : Set M) :
     apply le_antisymm
     · apply iSup_le
       intro center
-      rw [EReal.coe_le_coe_iff, negative, neg_le_neg_iff, dist_comm]
+      rw [EReal.coe_le_coe_iff]
+      change -dist center.val x ≤ -Metric.infDist x S
+      rw [neg_le_neg_iff, dist_comm]
       exact Metric.infDist_le_dist_of_mem center.property
     by_contra! smaller
     obtain ⟨cut, above, below⟩ := EReal.exists_between_coe_real smaller
@@ -198,7 +202,10 @@ theorem problem_7_2_207 {M : Type*} [PseudoMetricSpace M] (S : Set M) :
     linarith [dist_comm x y]
   have regular := problem_7_2_205 negative equi
   simp_rw [identify] at regular
-  simpa using (EReal.continuous_coe_iff.1 regular).neg
+  have negativeContinuous : Continuous (fun x => -Metric.infDist x S) :=
+    EReal.continuous_coe_iff.1 regular
+  simpa only [neg_neg] using
+    (show Continuous (fun x => - -Metric.infDist x S) from negativeContinuous.neg)
 abbrev DistanceToSubsetContinuous := @problem_7_2_207
 
 end Wilansky.TopologyForAnalysis.Chapter07
