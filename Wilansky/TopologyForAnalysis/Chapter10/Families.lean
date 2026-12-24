@@ -17,7 +17,13 @@ abbrev LocallyFiniteFamily := @p210_l25
 
 theorem p210_l26 (family : ι → Set X) :
     LocallyFinite family ↔ ∀ x, ¬ FamilyAccumulation x family := by
-  simp [LocallyFinite, FamilyAccumulation, p210_l09, Set.Infinite]
+  constructor
+  · intro locallyFinite x accumulates
+    obtain ⟨U, near, finite⟩ := locallyFinite x
+    exact accumulates U near finite
+  · intro noAccumulation x
+    by_contra missing
+    exact noAccumulation x (fun U near finite => missing ⟨U, near, finite⟩)
 abbrev LocalFinitenessExcludesFamilyAccumulation := @p210_l26
 
 theorem example_10_2_2_union (S : Set X) : (⋃ x : S, ({x.val} : Set X)) = S := by
