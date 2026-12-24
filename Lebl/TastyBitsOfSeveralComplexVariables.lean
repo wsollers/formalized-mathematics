@@ -16,6 +16,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter01.Sphere
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter01.Monodromy
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter01.Inverse
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter01.Taylor
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter01.Separate
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter01.Products
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter01.Kernels
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter01.Cartan

@@ -1,7 +1,6 @@
 {
   "open": [
     {"id":"theorem_0_1_1","pdf":[8,9],"lines":[108,9],"issue":"Missing the Green/Stokes or contour-deformation argument on arbitrary Jordan boundaries, including the passage to data only continuous on the closure. The circle result p011_l04 does not provide this step."},
-    {"id":"p014_l45","pdf":[14,14],"lines":[44,45],"issue":"No argument yet propagates a Baire bound from a smaller box to an arbitrary point without assuming local boundedness."},
     {"id":"p027_l28","pdf":[27,27],"lines":[28,30],"issue":"Local quotient data are represented; a global denominator construction and descent to the fraction field have not been supplied."},
     {"id":"p033_l14_general","pdf":[33,33],"lines":[14,16],"issue":"False without separation hypotheses: p033_l14_counterexample uses a compact interval and a nonclosed compact singleton in the Sierpiński space. The Hausdorff version is p033_l14."},
     {"id":"exercise_1_5_10","pdf":[40,40],"lines":[22,25],"issue":"False for disconnected open sets. An automorphism can act nontrivially on a different component; the counterexample and domain version are separate records."},

@@ -70,7 +70,9 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter01`.
 - `Holomorphic` on an open set requires local boundedness and complex
   differentiability in every coordinate, using `update` to form a slice.
   `joint` and `of_joint` connect this with complex Fréchet differentiability.
-  The drafts do not use the open Hartogs claim to drop local boundedness.
+  The separate proof of Hartogs’s theorem (`p014_l45`) deduces this
+  local bound from the coordinate derivatives alone. It uses §2.4
+  after the original definition and its consequences are available.
   Closed-polydisc Cauchy formulas distinguish continuity on the closure
   from holomorphy inside. Each positive circle integral carries its own
   normalization; list order specifies iterated integration.

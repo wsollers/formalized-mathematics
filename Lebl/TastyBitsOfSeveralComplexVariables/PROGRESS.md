@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 298 modules and the book aggregate is
+The build target for all 299 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 146 source records
+[issue register](coverage/issues.json) tracks the 145 source records
 that remain open.
 
 ## Source inventory
@@ -17,7 +17,7 @@ counts each source item once, excluding helpers and aliases.
 | Unit | Reviewed scope | Implemented | Referenced | Open |
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
-| Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
+| Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 254 | 8 | 3 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 343 | 18 | 17 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 155 | 5 | 22 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 182 | 3 | 39 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1792** | **103** | **146** |
+| **Total** | **371 of 371 exercise headings** | **1793** | **103** | **145** |
 
 ## Chapter00
 
@@ -69,9 +69,20 @@ of involutions, independently of the proper-map obstruction.
 For the Fatou–Bieberbach example the draft linearizes a polynomial
 automorphism at zero and extends the coordinates to its attracting basin.
 
-**Open:** Two arguments remain missing: the Hartogs implication
-from separate holomorphy alone (p. 14) and the global quotient theorem for
-meromorphic functions on domains (p. 27). Two assertions fail in their
+[Hartogs’s theorem on separate holomorphy](Chapter01/Separate.lean)
+(`p014_l45`) is cited without proof in the footnote to Definition 1.1.2
+on p. 14. The supplied proof fixes one coordinate and uses induction on
+the remaining variables. Baire’s theorem gives a uniform bound on a
+smaller product neighborhood near the chosen point. To reach the
+point itself, expand along complex lines from the smaller neighborhood.
+Cauchy’s estimates give a common exponential bound on the scaled
+coefficients and a stronger pointwise bound. Taking roots permits
+dominated convergence on the parameter circle. Poisson comparison
+from §2.4 then gives a geometric majorant on an entire neighborhood
+of the chosen point.
+
+**Open:** The global quotient theorem for meromorphic functions on
+domains (p. 27) remains unproved. Two assertions fail in their
 stated generality. The relative compactness reformulation on p. 33
 needs separation hypotheses, and
 Exercise 1.5.10 needs connectedness. The drafts include counterexamples
