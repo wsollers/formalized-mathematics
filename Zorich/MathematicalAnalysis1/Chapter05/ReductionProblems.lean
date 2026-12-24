@@ -610,7 +610,7 @@ theorem p346_l54 (P Q : PlanePolynomial) (proper : Q ≠ 0) :
   convert! rate.comp x tangentRate using 1
   exact (div_mul_cancel₀ _ (by positivity : 1 + t^2 ≠ 0)).symm
 
--- 348:37-46 open exercise exercise_5_7_5_i | The odd part uses t² as variable and a quadratic radical. Complete the reduction modulo elementary terms, including A normalization to ±1.
+-- 348:37-46 exercise QuarticIntegralReduction | EllipticReduction integrates the rational and odd terms and records the finite exceptional set.
 -- 348:47-65 open exercise exercise_5_7_5_j | Each printed substitution uses √m₁, which has no real value when m₁ is negative. See EllipticCharts for the real substitutions.
 -- 348:47-65 counterexample NegativeLeadingParameter | m₁=−2,m₂=−1 satisfy the size condition, but √m₁ has no real value.
 theorem exercise_5_7_5_j_obstruction : |(-2:ℝ)| > |(-1:ℝ)| ∧ 0 < |(-1:ℝ)| ∧

@@ -716,6 +716,37 @@ points. The inverse of the chart requires α−γx ≠ 0. The proof
 also records dx/dt = (α−βγ)/w² for the subsequent integration.
 The radical identities apply on the real domain P(x) ≥ 0.
 
+For §5.7 Exercise 5(i) (printed p. 327, PDF 348:37–46) work on
+intervals of the regular real domain, with the radicand positive,
+the original denominator nonzero and the linear fraction defined.
+Select the signs of L and 1+n t² in part (d). The supplied proof
+covers all such parameter values by the four sign choices. The
+transformed quotient includes the factor (α−βγ)/w² from dx.
+
+Parts (e)–(h) are applied after inserting H as a polynomial. Write
+the denominator as U(t)+√H V(t). If its norm U²−HV² vanishes
+identically, then the conjugate vanishes wherever the original
+denominator is nonzero. At those points V is nonzero and √H = U/V,
+giving a rational differential directly. Otherwise the roots of the
+norm and the negatives of those roots form a finite exceptional
+set. Outside it the two conjugations are valid. This accounts for
+additional possible poles of the separated terms. The formulas
+give primitives on each resulting interval.
+
+The rational term uses Proposition 2. For the odd term put u=t²,
+leaving a quadratic radical. When m ≠ n take z = √H/(1+n u), so
+
+u = (A−z²)/(n z²−A m),   dz/dt = A(m−n)t / ((1+n u)√H).
+
+The inverse denominator is nonzero on H > 0. Thus the odd differential
+O(u)t dt / (D(u)√H) becomes the rational differential
+O(u)(1+n u) dz / (D(u) A(m−n)). The derivative identity also
+holds at zero without cancelling t. If m=n, positivity forces
+A=1 and √H = |1+n u|. Use u itself with the chosen sign. Proposition
+2 again supplies a polynomial quotient, logarithms and arctangents,
+now composed with the indicated parameter. The only integral left
+is an even rational function of t divided by the radical.
+
 For §5.7 Exercise 5(j) (printed p. 327, PDF 348:47–65), the scan
 shows √m₁ in all four substitutions. The hypothesis |m₁| > |m₂| > 0
 allows m₁ = −2 and m₂ = −1. The supplied proof in

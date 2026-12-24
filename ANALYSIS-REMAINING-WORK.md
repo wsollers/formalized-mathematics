@@ -22,10 +22,10 @@ pages 328 and 344.
 | Author and progress notes | Written | Reused | Open | Main issue |
 |---|---:|---:|---:|---|
 | [Tao][tao] | 2,701 | 83 | 55 | One converse still lacks a proof from the stated assumption. |
-| [Zorich][zorich] | 3,357 | 216 | 243 | Most missing arguments are in differential calculus. Some applications lack model assumptions. |
+| [Zorich][zorich] | 3,358 | 216 | 242 | Most missing arguments are in differential calculus. Some applications lack model assumptions. |
 | [Bridger][bridger] | 2,684 | 216 | 202 | Fourier convergence and the distinction between classical existence and constructive data. |
 | [Bartle and Sherbert][bartle] | 3,593 | 116 | 102 | Disputed readings and two scan defects; no separate missing proof identified. |
-| **Total** | **12,335** | **631** | **602** | **13,568 source records** |
+| **Total** | **12,336** | **631** | **601** | **13,568 source records** |
 
 An open record means the **original reading** has not been established.
 It may be false, ambiguous, missing a hypothesis, or genuinely unproved.
@@ -58,9 +58,9 @@ cannot be justified in that base, leave the converse open.
 
 [Chapter and appendix notes][zorich] · [Issue records][zorich-issues] · [Source IDs and files][zorich-manifest]
 
-Of 243 open records, 222 have both an obstruction and a correction, two
+Of 242 open records, 222 have both an obstruction and a correction, two
 have only an obstruction, and one has only a correction. The remaining
-18 records include proofs, missing assumptions and interpretation questions.
+17 records include proofs, missing assumptions and interpretation questions.
 
 The [Taylor proofs][taylor] recover coefficients on a punctured domain
 and establish the one-sided vanishing estimate and Peano theorem.
@@ -166,6 +166,9 @@ quotient on each sign branch with precisely the original pole
 restrictions.
 The radical decomposition (`p348_l23`) constructs three reduced rational
 coefficients by grouping powers of the radical and then of x.
+[Exercise 5.7.5(i)](Zorich/MathematicalAnalysis1/Chapter05/EllipticReduction.lean)
+integrates the rational and odd terms explicitly and bounds the
+extra exceptions from conjugation by a finite set.
 For [Exercise 5.7.5(j)](Zorich/MathematicalAnalysis1/Chapter05/EllipticCharts.lean),
 the two real substitutions cover the positive radicand domain and
 preserve the pole restrictions. The printed √m₁ still fails for
@@ -181,7 +184,7 @@ components, the limiting logarithm and the empty-domain case.
 
 | Scope | Records | What to do |
 |---|---:|---|
-| Chapter 5, §5.7 and Chapter 6 | 7 | Finish the substitutions on intervals excluding poles. For `p390_l48` and `p403_l43`, define the class of elementary primitives and prove a differential-algebraic obstruction. A series expansion or a special elliptic parameter does not prove non-elementarity. |
+| Chapter 5, §5.7 and Chapter 6 | 6 | Finish the reduction to canonical elliptic integrals, including conjugate poles. For `p390_l48` and `p403_l43`, define the class of elementary primitives and prove a differential-algebraic obstruction. A series expansion or a special elliptic parameter does not prove non-elementarity. |
 | Chapter 8 | 2 | Two models on PDF 470 lack data. Overflow needs rim height and settling needs particle and boundary-flow assumptions. |
 | Chapters 1–3 | 9 | Specify the base axioms and models for independence and the construction of the reals. Handle the generic polynomial and Gelfond–Schneider claims separately. One prime-counting asymptotic proof can serve `p157_l45` and `example_3_2_36`; divergence alone cannot. |
 
