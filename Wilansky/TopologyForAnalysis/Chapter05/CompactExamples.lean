@@ -11,22 +11,30 @@ variable {X : Type*}
 theorem problem_5_4_5_a : Continuous[⊥,inferInstance] (id : ℝ → ℝ) ∧
     ¬ @IsClosedMap ℝ ℝ ⊥ inferInstance id := by
   refine ⟨continuous_id_of_le bot_le,fun closed => ?_⟩
-  have bad := closed (Iio 0) (isOpen_compl_iff.mp (show IsOpen[⊥] (Iio (0:ℝ))ᶜ from trivial))
-  rw [image_id] at bad
-  have impossible := bad.closure_subset (show (0:ℝ) ∈ closure (Iio 0) by simp)
-  exact lt_irrefl _ impossible
+  have discreteClosed : IsClosed[⊥] (Iio (0 : ℝ)) := ⟨trivial⟩
+  have usualClosed := closed (Iio 0) discreteClosed
+  rw [image_id] at usualClosed
+  have zeroLimit : (0 : ℝ) ∈ closure (Iio 0) := by
+    rw [closure_Iio]
+    exact le_rfl
+  exact lt_irrefl (0 : ℝ) (mem_Iio.mp (usualClosed.closure_subset zeroLimit))
 abbrev NoncompactSourceMayNotGiveClosedMap := problem_5_4_5_a
+
+private theorem discrete_ne_usual : (⊥ : TopologicalSpace ℝ) ≠ inferInstance := by
+  intro equal
+  have openZero : IsOpen[⊥] ({0} : Set ℝ) := trivial
+  rw [equal] at openZero
+  exact not_isOpen_singleton (0 : ℝ) openZero
+
 theorem problem_5_4_5_b : Function.Injective (id : ℝ → ℝ) ∧
     Continuous[⊥,inferInstance] (id : ℝ → ℝ) ∧ ¬ @IsEmbedding ℝ ℝ ⊥ inferInstance id := by
-  refine ⟨Function.injective_id,problem_5_4_5_a.1,fun embedding => ?_⟩
-  have equal := embedding.eq_induced.trans induced_id
-  exact not_isOpen_singleton (0:ℝ) (by rw [← equal]; trivial)
+  refine ⟨Function.injective_id,problem_5_4_5_a.1,?_⟩
+  rintro ⟨⟨inducedEq⟩,_⟩
+  exact discrete_ne_usual (inducedEq.trans (@induced_id ℝ inferInstance))
 abbrev NoncompactSourceMayNotGiveEmbedding := problem_5_4_5_b
 theorem problem_5_4_5_c : ∃ t u : TopologicalSpace ℝ, t < u ∧ @T2Space ℝ t ∧ @T2Space ℝ u := by
-  refine ⟨⊥,inferInstance,lt_of_le_of_ne bot_le ?_,
+  exact ⟨⊥,inferInstance,lt_of_le_of_ne bot_le discrete_ne_usual,
     problem_4_1_4_c bot_le (inferInstance : T2Space ℝ),inferInstance⟩
-  intro equal
-  exact not_isOpen_singleton (0:ℝ) (by rw [← equal]; trivial)
 abbrev ComparableDistinctHausdorffTopologies := problem_5_4_5_c
 
 theorem problem_5_4_13 [TopologicalSpace X] [Infinite X] [DiscreteTopology X] :
@@ -55,7 +63,8 @@ theorem compactByOneMember [TopologicalSpace X] {S : Set X}
   exact mem_iUnion₂.mpr ⟨j,Finset.mem_insert_of_mem selected,present⟩
 
 theorem problem_5_4_14 (S : Set X) : @IsCompact X .cofinite S :=
-  compactByOneMember fun _ opened points => (opened points).subset fun _ member => member.2
+  @compactByOneMember X .cofinite S fun _ opened points =>
+    (opened points).subset fun _ member => member.2
 abbrev EveryCofiniteSubsetCompact := @problem_5_4_14
 
 theorem problem_5_4_12_hint {S : Set X} (large : S.Infinite) : @Dense X .cofinite S ∧
@@ -72,6 +81,7 @@ private theorem manyOdds : evensᶜ.Infinite := by
   apply (infinite_range_of_injective (f := fun n : ℕ => 2*n+1)
     (by intro m n equal; dsimp at equal; omega)).mono
   rintro _ ⟨n,rfl⟩ ⟨m,equal⟩
+  change 2 * m = 2 * n + 1 at equal
   omega
 
 theorem problem_5_4_12_a : @T1Space ℕ .cofinite ∧ ∃ S : Set ℕ,
