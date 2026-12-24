@@ -25,10 +25,12 @@ theorem p257_l14 :
     ∃ sequence : ℕ → ℝ, Tendsto sequence atTop (@nhds ℝ extended 0) ∧
       ¬ Tendsto (fun n => sequence n + 2) atTop (@nhds ℝ extended 2) := by
   let usual := (inferInstance : TopologicalSpace ℝ)
+  have usualLimit : Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 1)) atTop (@nhds ℝ usual 0) :=
+    tendsto_one_div_add_atTop_nhds_zero_nat
   intro extended
   refine ⟨fun n => 1 / ((n : ℝ) + 1), ?_, ?_⟩
   · rw [@Chapter06.p111_l37 ℝ usual {2} 0 (by norm_num)]
-    exact tendsto_one_div_add_atTop_nhds_zero_nat
+    exact usualLimit
   · intro translated
     have isolated := @IsOpen.mem_nhds ℝ extended _ _ (Chapter06.extraOpen usual {2})
       (mem_singleton 2)
@@ -55,7 +57,7 @@ def p257_l34 (carrier : Set G) (unit : 1 ∈ carrier)
     (difference : ∀ x ∈ carrier, ∀ y ∈ carrier, x * y⁻¹ ∈ carrier) : Subgroup G where
   carrier := carrier
   one_mem' := unit
-  inv_mem' := fun _ member => by simpa using difference 1 unit _ member
+  inv_mem' := fun {x} member => by simpa using difference 1 unit x member
   mul_mem' := fun {x y} first second => by
     have inverse : y⁻¹ ∈ carrier := by simpa using difference 1 unit y second
     simpa using difference x first _ inverse
