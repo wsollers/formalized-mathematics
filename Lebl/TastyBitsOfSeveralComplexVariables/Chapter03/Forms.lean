@@ -1,4 +1,7 @@
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.Traces
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter03.MatrixMass
+import Mathlib.Analysis.Calculus.DifferentialForm.Basic
+import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 noncomputable section
@@ -132,5 +135,176 @@ theorem claim_3_3_6_differential (h : SmoothCR M f) (d : DefiningFunction ∞ M 
     Matrix.det_updateRow_smul]
   ring
 abbrev CutoffDerivativeOnly := @claim_3_3_6_differential
+
+section CylinderStokes
+
+open Set Filter Metric MeasureTheory
+open scoped Topology
+
+-- The segment parameter comes first, followed by x₁,…,xₙ. With this
+-- convention, restriction to the top contributes with positive sign.
+abbrev CylinderPoint (n : ℕ) := Column n × ℝ
+abbrev CylinderForm (n : ℕ) :=
+  CylinderPoint n → (CylinderPoint n) [⋀^Fin n]→L[ℝ] ℂ
+
+def horizontalFrame (j : Fin n) : CylinderPoint n := (EuclideanSpace.single j 1,0)
+
+def cylinderFrame (n : ℕ) : Fin (n+1) → CylinderPoint n :=
+  Fin.cons (0,1) horizontalFrame
+
+private lemma horizontalIntegral {R : ℝ} (positive : 0 < R)
+    (f : Column n → ℂ) (smooth : ∀ x ∈ closedBall 0 R, ContDiffAt ℝ 1 f x)
+    (off : ∀ x, R ≤ ‖x‖ → f x = 0) (v : Column n) :
+    ∫ x in ball (0 : Column n) R, fderiv ℝ f x v = 0 := by
+  have outside (x) (hx : R < ‖x‖) : f =ᶠ[𝓝 x] fun _ => 0 :=
+    (continuous_norm.continuousAt.eventually (lt_mem_nhds hx)).mono fun y h => off y h.le
+  have regular : ContDiff ℝ 1 f := by
+    apply contDiff_iff_contDiffAt.mpr
+    intro x
+    rcases le_or_gt ‖x‖ R with h|h
+    · exact smooth _ (mem_closedBall_zero_iff.mpr h)
+    exact contDiffAt_const.congr_of_eventuallyEq (outside x h)
+  have compact : HasCompactSupport f := by
+    apply HasCompactSupport.intro (isCompact_closedBall (0 : Column n) R)
+    exact fun x hx => off x (le_of_not_ge (fun h => hx (mem_closedBall_zero_iff.mpr h)))
+  have i : Integrable f := regular.continuous.integrable_of_hasCompactSupport compact
+  have j : Integrable (fun x => fderiv ℝ f x v) :=
+    ((regular.continuous_fderiv one_ne_zero).clm_apply continuous_const).integrable_of_hasCompactSupport
+      (compact.fderiv_apply ℝ v)
+  have zero : ∫ x, fderiv ℝ f x v = 0 := by
+    have z := integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable (μ := volume)
+      (f := fun _ => (1 : ℂ)) (g := f) (v := v)
+      (by simp) (by simpa using j) (by simpa using i)
+      (fun _ _ => differentiableAt_const _) (fun x _ => regular.differentiable one_ne_zero x)
+    simpa using z
+  rw [← zero]
+  apply setIntegral_eq_integral_of_ae_compl_eq_zero
+  filter_upwards [measure_eq_zero_iff_ae_notMem.mp (Measure.addHaar_sphere_of_ne_zero volume (0 : Column n) positive.ne')]
+    with x hx out
+  have ne : ‖x‖ ≠ R := by simpa [mem_sphere] using hx
+  have large : R < ‖x‖ := lt_of_le_of_ne (not_lt.mp (mt mem_ball_zero_iff.mpr out)) ne.symm
+  rw [(outside x large).fderiv_eq]
+  simp
+
+private lemma cylinderPartial_integrable {R : ℝ} {f : CylinderPoint n → ℂ}
+    (sm : ∀ u ∈ closedBall 0 R ×ˢ Icc (0 : ℝ) 1, ContDiffAt ℝ 1 f u)
+    (v : CylinderPoint n) :
+    IntegrableOn (fun u => fderiv ℝ f u v) (ball 0 R ×ˢ Ioo (0 : ℝ) 1) := by
+  have c : ContinuousOn (fun u => fderiv ℝ f u v) (closedBall 0 R ×ˢ Icc (0 : ℝ) 1) :=
+    fun u hu => ((sm u hu).continuousAt_fderiv one_ne_zero).clm_apply
+      continuousAt_const |>.continuousWithinAt
+  exact (c.integrableOn_compact ((isCompact_closedBall _ _).prod isCompact_Icc)).mono_set
+    (Set.prod_mono ball_subset_closedBall Ioo_subset_Icc_self)
+
+-- For each time, integration by parts against 1 kills a spatial
+-- derivative. The support condition is exactly the vanishing cutoff.
+private lemma cylinderHorizontal {R : ℝ} (positive : 0 < R) {f : CylinderPoint n → ℂ}
+    (sm : ∀ u ∈ closedBall 0 R ×ˢ Icc (0 : ℝ) 1, ContDiffAt ℝ 1 f u)
+    (off : ∀ u, R ≤ ‖u.1‖ → f u = 0) (v : Column n) :
+    ∫ u in ball (0 : Column n) R ×ˢ Ioo (0 : ℝ) 1, fderiv ℝ f u (v,0) = 0 := by
+  have int := cylinderPartial_integrable sm (v,0)
+  rw [Measure.volume_eq_prod] at int ⊢
+  unfold IntegrableOn at int
+  rw [← Measure.prod_restrict] at int ⊢
+  rw [integral_prod_symm _ int]
+  apply setIntegral_eq_zero_of_forall_eq_zero
+  intro t ht
+  let g (x : Column n) := f (x,t)
+  have reg (x) (hx : x ∈ closedBall (0 : Column n) R) : ContDiffAt ℝ 1 g x :=
+    (sm (x,t) ⟨hx,Ioo_subset_Icc_self ht⟩).comp x (contDiffAt_id.prodMk contDiffAt_const)
+  rw [← horizontalIntegral positive g reg (fun x hx => off (x,t) hx) v]
+  apply setIntegral_congr_fun measurableSet_ball
+  intro x hx
+  have along := (hasFDerivAt_id (𝕜 := ℝ) x).prodMk (hasFDerivAt_const t x)
+  have eq := ((sm (x,t) ⟨ball_subset_closedBall hx,Ioo_subset_Icc_self ht⟩).differentiableAt_one
+    |>.hasFDerivAt.comp x along).fderiv
+  exact (congrArg (fun A : Column n →L[ℝ] ℂ => A v) eq).symm
+
+-- The time derivative contributes the upper and lower values with
+-- opposite signs. The cutoff permits integrating either face over all x.
+private lemma cylinderVertical {R : ℝ} {f : CylinderPoint n → ℂ}
+    (sm : ∀ u ∈ closedBall 0 R ×ˢ Icc (0 : ℝ) 1, ContDiffAt ℝ 1 f u)
+    (off : ∀ u, R ≤ ‖u.1‖ → f u = 0) :
+    (∫ u in ball (0 : Column n) R ×ˢ Ioo (0 : ℝ) 1, fderiv ℝ f u (0,1)) =
+      (∫ x, f (x,1)) - ∫ x, f (x,0) := by
+  have integral (t) (ht : t ∈ Icc (0 : ℝ) 1) :
+      IntegrableOn (fun x => f (x,t)) (ball (0 : Column n) R) := by
+    have c : ContinuousOn (fun x => f (x,t)) (closedBall (0 : Column n) R) := by
+      intro x hx
+      have path : ContinuousAt (fun y : Column n => (y,t)) x := by fun_prop
+      exact ((sm (x,t) ⟨hx,ht⟩).continuousAt.comp (f := fun y => (y,t)) (x := x) path).continuousWithinAt
+    exact (c.integrableOn_compact (isCompact_closedBall _ _)).mono_set ball_subset_closedBall
+  have face (t : ℝ) : (∫ x, f (x,t)) = ∫ x in ball (0 : Column n) R, f (x,t) := by
+    symm
+    apply setIntegral_eq_integral_of_forall_compl_eq_zero
+    intro x hx
+    exact off (x,t) (not_lt.mp (mt mem_ball_zero_iff.mpr hx))
+  have int := cylinderPartial_integrable sm (0,1)
+  rw [Measure.volume_eq_prod] at int ⊢
+  rw [setIntegral_prod _ int,face 1,face 0,← integral_sub
+    (integral 1 (right_mem_Icc.mpr zero_le_one)) (integral 0 (left_mem_Icc.mpr zero_le_one))]
+  apply setIntegral_congr_fun measurableSet_ball
+  intro x hx
+  let g (t : ℝ) := f (x,t)
+  let dg (t : ℝ) := fderiv ℝ f (x,t) (0,1)
+  have first (t) (ht : t ∈ Icc (0 : ℝ) 1) : HasDerivAt g (dg t) t := by
+    have path := (hasDerivAt_const t x).prodMk (hasDerivAt_id' t)
+    exact ((sm (x,t) ⟨ball_subset_closedBall hx,ht⟩).differentiableAt_one.hasFDerivAt
+      |>.comp_hasDerivAt t path)
+  have c : ContinuousOn dg (Icc (0 : ℝ) 1) := by
+    intro t ht
+    have path : ContinuousAt (fun s : ℝ => (x,s)) t := by fun_prop
+    exact (((sm (x,t) ⟨ball_subset_closedBall hx,ht⟩).continuousAt_fderiv one_ne_zero).comp
+      path |>.clm_apply continuousAt_const).continuousWithinAt
+  change (∫ t in Ioo (0 : ℝ) 1, dg t) = g 1 - g 0
+  rw [Measure.restrict_congr_set Ioo_ae_eq_Ioc,← intervalIntegral.integral_of_le zero_le_one]
+  exact intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le zero_le_one
+    (fun t ht => (first t ht).continuousAt.continuousWithinAt)
+    (fun t ht => first t (Ioo_subset_Icc_self ht))
+    (c.intervalIntegrable_of_Icc zero_le_one)
+
+-- Stokes on the parameter cylinder, for forms vanishing at and beyond
+-- the wall, as on pp. 121–122. The form is already pulled back by
+-- (x,t) ↦ (x,t • y'). Only regularity on the closed cylinder is needed.
+theorem p121_l45 {R : ℝ} (positive : 0 < R) {form : CylinderForm n}
+    (sm : ∀ u ∈ closedBall 0 R ×ˢ Icc (0 : ℝ) 1, ContDiffAt ℝ 1 form u)
+    (off : ∀ u, R ≤ ‖u.1‖ → form u = 0) :
+    (∫ u in ball (0 : Column n) R ×ˢ Ioo (0 : ℝ) 1, extDeriv form u (cylinderFrame n)) =
+      (∫ x, form (x,1) horizontalFrame) - ∫ x, form (x,0) horizontalFrame := by
+  let D := ball (0 : Column n) R ×ˢ Ioo (0 : ℝ) 1
+  let v := cylinderFrame n
+  let f (j : Fin (n+1)) (u : CylinderPoint n) := form u (j.removeNth v)
+  have regular (j) (u) (hu : u ∈ closedBall 0 R ×ˢ Icc (0 : ℝ) 1) :
+      ContDiffAt ℝ 1 (f j) u :=
+    (ContinuousAlternatingMap.apply ℝ (CylinderPoint n) ℂ
+      (j.removeNth v)).contDiff.contDiffAt.comp u (sm u hu)
+  have vanishes (j) (u : CylinderPoint n) (hu : R ≤ ‖u.1‖) : f j u = 0 := by
+    simp [f,off u hu]
+  let term (j : Fin (n+1)) (u : CylinderPoint n) :=
+    (-1 : ℤ) ^ j.val • fderiv ℝ (f j) u (v j)
+  have eq : (∫ u in D, extDeriv form u v) = ∫ u in D, ∑ j, term j u := by
+    apply setIntegral_congr_fun (measurableSet_ball.prod measurableSet_Ioo)
+    intro u hu
+    exact extDeriv_apply (sm u ⟨ball_subset_closedBall hu.1,
+      Ioo_subset_Icc_self hu.2⟩).differentiableAt_one v
+  have integrable (j : Fin (n+1)) : IntegrableOn (term j) D :=
+    (cylinderPartial_integrable (regular j) (v j)).smul ((-1 : ℤ)^j.val)
+  rw [eq,integral_finsetSum _ (fun j _ => integrable j),Fin.sum_univ_succ]
+  have side (j : Fin n) : (∫ u in D, term j.succ u) = 0 := by
+    unfold term
+    rw [(cylinderPartial_integrable (regular j.succ) (v j.succ)).integral_smul]
+    have z : (∫ u in D, fderiv ℝ (f j.succ) u (v j.succ)) = 0 :=
+      cylinderHorizontal positive (regular j.succ) (vanishes j.succ) (EuclideanSpace.single j 1)
+    rw [z,smul_zero]
+  rw [Finset.sum_eq_zero (fun j _ => side j),add_zero]
+  have frame : (0 : Fin (n+1)).removeNth v = horizontalFrame := by
+    funext j
+    simp [v,cylinderFrame]
+  have vertical := cylinderVertical (regular 0) (vanishes 0)
+  simpa [D,term,f,frame,show v 0 = (0,1) from rfl] using vertical
+
+abbrev StokesOnCutoffCylinder := @p121_l45
+
+end CylinderStokes
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter03

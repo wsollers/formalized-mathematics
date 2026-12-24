@@ -416,8 +416,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   the value at zero is immaterial. Moving both the base point and the
   displacement requires a strict derivative. The cylinder density takes
   the time column first, with transverse displacement `y` rather than its
-  normalization. The uniform decay estimate includes `y = 0`; the Stokes
-  comparison with the two oriented faces is still missing.
+  normalization. The uniform decay estimate includes `y = 0`.
+  `StokesOnCutoffCylinder` evaluates the pulled-back exterior derivative
+  on the time vector followed by the real coordinate vectors. The
+  resulting boundary orientation is positive at time one and negative
+  at zero, matching (3.1). The cutoff gives zero wall values.
   Polynomial approximation uses finite sums of complex monomials;
   adjoining conjugates is a different approximation problem.
 - `PositiveLeviNormalSlice` keeps the eigenvalue indexing from
