@@ -232,3 +232,17 @@ import Tao.Analysis2.Chapter06.InverseFunction
 import Tao.Analysis2.Chapter06.NonsingularSet
 import Tao.Analysis2.Chapter06.ShrinkInverse
 import Tao.Analysis2.Chapter06.LocalRemainder
+import Tao.Analysis2.Chapter06.GraphCoordinates
+import Tao.Analysis2.Chapter06.ReplaceCoordinate
+import Tao.Analysis2.Chapter06.ConstraintDerivative
+import Tao.Analysis2.Chapter06.ZeroSlice
+import Tao.Analysis2.Chapter06.ImplicitChain
+import Tao.Analysis2.Chapter06.ImplicitFunction
+import Tao.Analysis2.Chapter06.SmoothImplicit
+import Tao.Analysis2.Chapter06.RestrictGraph
+import Tao.Analysis2.Chapter06.QuadraticSurface
+import Tao.Analysis2.Chapter06.RegularLevel
+import Tao.Analysis2.Chapter06.PlaneGraphs
+import Tao.Analysis2.Chapter06.PlanePartials
+import Tao.Analysis2.Chapter06.IntersectingBranches
+import Tao.Analysis2.Chapter06.NoFreeVariables

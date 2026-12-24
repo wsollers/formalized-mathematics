@@ -1126,3 +1126,30 @@ to its nonsingular points and take their open image. Apply the
 local theorem anew at every such point. Matrix inversion is
 continuous at each nonsingular matrix, giving continuous inverse
 partials on the smaller target.
+
+## §6.8 Implicit function theorem
+
+The coordinate selected for the dependent variable is an arbitrary
+index i. The other variables remain in order via Fin.succAbove.
+Taking i to be the last index recovers the printed theorem, and
+changing i gives the variant used at regular points. For one ambient
+variable the independent tuple is empty. The separate endpoint result
+uses the actual singleton Euclidean space of empty tuples and gives
+the zero Fréchet derivative of its constant graph function.
+
+The constraint map replaces coordinate i by the scalar constraint.
+Its derivative has the unchanged identity rows and the gradient
+row. Solving the remaining linear equation gives both inverse
+identities and the entries of the inverse matrix. Apply Theorem 6.7.2,
+restrict its inverse to the zero slice, and prove both graph
+inclusions. The chain rule on the graph gives Equation (6.1).
+For Exercise 6.8.1 first shrink the constraint map as in Exercise
+6.7.4. A fiber comparison then transfers the new conclusions to
+the original graph function on its smaller domain.
+
+The upper semicircle is a graph over (−1,1). Near each horizontal
+endpoint the two branches preclude a graph over x, and the nonzero
+partial in x gives a graph over y. The crossing of the two diagonals
+admits neither coordinate graph near zero. Remark 6.8.4 uses its
+stated local description by continuous graphs. The proof actually
+produces C¹ graphs.

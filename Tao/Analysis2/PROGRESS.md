@@ -55,7 +55,8 @@
 | 6 | §6.5 Clairaut’s theorem and Exercise 6.5.1 on PDF 144–146 | 22 | 0 | 0 |
 | 6 | §6.6 contraction mapping and Exercises 6.6.1–8 on PDF 146–149 | 33 | 0 | 1 |
 | 6 | §6.7 inverse function theorem and Exercises 6.7.1–4 on PDF 149–153 | 51 | 0 | 0 |
-| **Total** | **1305 records** | **1293** | **0** | **12** |
+| 6 | §6.8 implicit function theorem and Exercise 6.8.1 on PDF 154–157 | 42 | 0 | 0 |
+| **Total** | **1347 records** | **1335** | **0** | **12** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
@@ -124,5 +125,8 @@ all eight exercises and the fixed or antipodal point theorem of
 Remark 6.6.5. The inference of existence in Exercise 6.6.8 needs
 nonemptiness. The stability bound needs only the fixed points.
 Section 6.7 includes the inverse function theorem and all four
-exercises. Section 6.8 is next.
-Only the page map has been recorded for Chapters 7–8.
+exercises. Section 6.8 includes the implicit theorem with the
+dependent coordinate chosen freely. Exercise 6.8.1 restricts the
+original graph and proves the formula at every point. All 29
+exercises of Chapter 6 are checked.
+Chapter 7 is next. Only the page map has been recorded for Chapters 7–8.
