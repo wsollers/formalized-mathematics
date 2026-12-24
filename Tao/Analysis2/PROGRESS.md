@@ -245,8 +245,11 @@ The supplied proof of convolution associativity in Remark 3.8.12
 (`remark_3_8_12_assoc`) uses the local Riemann integral, with the
 order of integration justified on a compact rectangle.
 The derivative assertion in that remark needs extra regularity.
-The counterexample and a corrected derivative formula for C¹
-factors have both been checked.
+The counterexample (`remark_3_8_12_derivative_counterexample`)
+now differentiates x² sin(1/x²) after a smooth cutoff and exhibits
+arbitrarily large derivative magnitudes on [−1,1]. The differentiated
+integrand has no compact Riemann integral. A corrected derivative
+formula for C¹ factors has also been checked.
 
 All 37 exercises in Chapter 3 are proved. Theorem 3.8.3 includes the
 proof on PDF 77 and both density formulations. Exercise 4.7.10

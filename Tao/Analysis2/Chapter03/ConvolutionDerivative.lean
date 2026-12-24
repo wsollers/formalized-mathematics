@@ -1,6 +1,5 @@
 import Tao.Analysis2.Chapter03.ApproximationBound
-import Tao.Analysis1.Chapter11.UnboundedDerivative
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+import Tao.Analysis2.Chapter03.DerivativeConvolutionObstruction
 
 /-! Remark 3.8.12 (PDF 74). The derivatives need not be continuous or even bounded.
 We supply the missing regularity for the positive result and prove a uniform
@@ -79,40 +78,6 @@ theorem remark_3_8_12_derivative_corrected (hf : Differentiable ℝ f) (hg : Dif
   exact funext fun x => (wholeD.mp (rightConvolutionSlope hg.continuous hf hdf ht hs x)).deriv
 
 abbrev ContinuouslyDifferentiableConvolution := @remark_3_8_12_derivative_corrected
-
-theorem remark_3_8_12_derivative_counterexample :
-    ∃ f g : ℝ → ℝ, Differentiable ℝ f ∧ Differentiable ℝ g ∧
-      CompactlySupported f ∧ CompactlySupported g ∧
-      ¬ ∃ t, CompactIntegral (integrand (deriv f) g 0) t := by
-  let g : ContDiffBump (0:ℝ) := ⟨2,3,by norm_num,by norm_num⟩
-  let f (x : ℝ) := rapid x * g x
-  have hg : Differentiable ℝ g := (g.contDiff (n := 1)).differentiable one_ne_zero
-  have hf : Differentiable ℝ f := fun x =>
-    (wholeD.mp (p316_l33 x)).differentiableAt.mul (hg x)
-  have hs : SupportedOn (-3) 3 g := by
-    intro x hx
-    apply g.zero_of_le_dist
-    rw [Real.dist_eq,sub_zero]
-    exact le_of_not_gt (fun h => hx (abs_le.mp h.le))
-  refine ⟨f,g,hf,hg,⟨-3,3,fun x hx => by simp [f,hs x hx]⟩,⟨-3,3,hs⟩,?_⟩
-  rintro ⟨t,hI⟩
-  obtain ⟨A,hA⟩ := corollary_11_5_2 (hI.1.continuousOn (s := Icc (-1) 1))
-  apply p316_l35
-  apply Has.bound (t := A) (α := id)
-  apply hA.congr
-  intro x hx
-  have hb : x ∈ Metric.ball (0:ℝ) g.rIn := by
-    rw [Metric.mem_ball,Real.dist_eq,sub_zero]
-    exact (abs_le.mpr hx).trans_lt (by norm_num [g])
-  have he : f =ᶠ[𝓝 x] rapid := (g.eventuallyEq_one_of_mem_ball hb).mono
-    (fun z hz => by change g z = 1 at hz; simp [f,hz])
-  have hd : deriv f x = rapidD x := ((wholeD.mp (p316_l33 x)).congr_of_eventuallyEq he).deriv
-  have hm : 0-x ∈ Metric.closedBall (0:ℝ) g.rIn := by
-    rw [Metric.mem_closedBall,Real.dist_eq,sub_zero,zero_sub,abs_neg]
-    exact (abs_le.mpr hx).trans (by norm_num [g])
-  rw [integrand,hd,g.one_of_mem_closedBall hm,mul_one]
-
-abbrev UnboundedDerivativeConvolutionInput := remark_3_8_12_derivative_counterexample
 
 end
 

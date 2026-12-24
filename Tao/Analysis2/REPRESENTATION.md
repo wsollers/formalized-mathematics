@@ -902,9 +902,17 @@ A point mass at zero acts by integration of translations or by pushing the
 mass forward along t ↦ x−t. Applying either operation to the Dirac
 mass leaves the original function unchanged.
 
-For the derivative identity, even the integrand after differentiation
-can be unbounded on a compact interval. A smooth cutoff preserves
-the rapid oscillations of the Volume I counterexample. For C¹ factors
+For the derivative identity let g be a smooth cutoff equal to one
+on [−2,2] and zero outside [−3,3]. Let f(x) = g(x)x² sin(1/x²)
+away from zero and f(0) = 0. The difference quotient at zero
+is bounded in absolute value by |x|, so f′(0) = 0.
+For large n, at x = 1/√(2πn) both cutoffs g(x) and g(−x)
+are one and f′(x)g(−x) = −2√(2πn). Thus the differentiated
+integrand at convolution argument zero is unbounded on [−1,1].
+Every compact Riemann integral requires a bound on its support,
+and the integrand vanishes off that support.
+
+For C¹ factors
 the proof uses uniform first-order estimates, the Riemann integral
 and commutativity. No measure integral is needed for that identity.
 
