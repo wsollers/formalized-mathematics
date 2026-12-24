@@ -951,6 +951,24 @@ subbox bounds the inverse products before continuity of the branch is
 known. Inverse charts state both inverse identities and regularity in
 both directions. Rank means the dimension of the derivative range.
 
+In §8.3 Exercise 4(f) (printed p. 450, PDF 470:27–30), put
+q = ω²/(2g). The pressure balance of the wet annulus gives
+z = L − q(R² − x² − y²) with wall height L. The positive part
+gives liquid depth across the whole disk, assigning zero to the
+dry region. Volumes are divided by π. When qR² ≤ 2h, conservation
+gives wall height h + qR²/2. Otherwise the dry disk has squared
+radius R² − √(2R²h/q), giving wall height q√(2R²h/q).
+The first case includes rest. The two formulas agree at contact.
+
+For a finite glass the supplied correction assumes gradual spin-up
+without splashing. The wall height must be at most the rim height,
+the volume cannot increase, and the original volume is retained
+unless the liquid reaches the rim. Strict increase of volume with
+the wall height forces the lesser of the rim and the retained-volume
+height. Both alternatives occur with R = h = 1 and g = ω = 2.
+Taking rim heights one and two shows why retaining the entire
+volume cannot be inferred from incompressibility alone.
+
 For §8.5 Exercise 2(g) (printed p. 495, PDF 515:104–122), the graph
 is C² on its open coordinate domain. `minimizesGraphArea` uses the
 consequence of area minimality needed locally. Every smooth vertical
