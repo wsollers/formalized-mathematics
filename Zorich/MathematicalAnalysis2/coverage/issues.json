@@ -75,6 +75,10 @@
     {"id":"p046_l33","pdf":[46,46],"printed":["29","29"],"lines":[33,33],"reason":"Subheading."},
     {"id":"p046_l46","pdf":[46,46],"printed":["29","29"],"lines":[46,50],"reason":"Introduction to oscillation and the Cauchy criterion."},
     {"id":"p047_l01","pdf":[47,47],"printed":["30","30"],"lines":[1,2],"reason":"Running head."},
-    {"id":"p047_l08","pdf":[47,47],"printed":["30","30"],"lines":[8,8],"reason":"Introduction to Proposition 2."}
+    {"id":"p047_l08","pdf":[47,47],"printed":["30","30"],"lines":[8,8],"reason":"Introduction to Proposition 2."},
+    {"id":"p047_l21","pdf":[47,47],"printed":["30","30"],"lines":[21,22],"reason":"Subsection headings."},
+    {"id":"p048_l01","pdf":[48,48],"printed":["31","31"],"lines":[1,2],"reason":"Running head."},
+    {"id":"p048_l45","pdf":[48,48],"printed":["31","31"],"lines":[45,47],"reason":"Transition to local properties."},
+    {"id":"p049_l01","pdf":[49,49],"printed":["32","32"],"lines":[1,2],"reason":"Running head."}
   ]
 }

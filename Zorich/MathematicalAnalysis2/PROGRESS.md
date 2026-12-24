@@ -1,7 +1,8 @@
 # Mathematical Analysis II
 
-The source pass covers §§9.1–9.6.1 (printed pp. 1–30,
-PDF 18:1–47:20). The next item is §9.6.2 on PDF 47.
+The source pass covers §§9.1–9.6.2 through Proposition 5
+(printed pp. 1–32, PDF 18:1–49:24). The next item is
+§9.6.2(c) on PDF 49.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -24,7 +25,8 @@ Unreviewed material is outside the current counts.
 | §9.5.2 The completion of a metric space | 41–44 | 49 | 0 | 2 | 51 |
 | §9.5.3 Problems and exercises | 44–45 | 13 | 0 | 1 | 14 |
 | §9.6.1 The limit of a mapping | 45–47 | 14 | 0 | 0 | 14 |
-| Cumulative | 18–47 | 377 | 6 | 13 | 396 |
+| §9.6.2 Continuous mappings, through Proposition 5 | 47–49 | 15 | 0 | 0 | 15 |
+| Cumulative | 18–49 | 392 | 6 | 13 | 411 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -192,6 +194,10 @@ on the whole interval. The Taylor polynomial has zero remainder.
 Section 9.6.1 follows the two proofs cited in Volume I, §3.2.
 The two failure cases use the identity over a common refinement
 and a nonconvergent Cauchy sequence over the base of tails.
+
+Section 9.6.2(a–b) gives both preimage criteria, the equivalence
+relation of homeomorphism and the local properties, including the
+decreasing-radius limit that defines point oscillation.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

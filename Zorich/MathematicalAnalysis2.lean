@@ -42,3 +42,4 @@ import Zorich.MathematicalAnalysis2.Chapter09.NestedBalls
 import Zorich.MathematicalAnalysis2.Chapter09.Category
 import Zorich.MathematicalAnalysis2.Chapter09.VanishingDerivatives
 import Zorich.MathematicalAnalysis2.Chapter09.MappingLimits
+import Zorich.MathematicalAnalysis2.Chapter09.MappingContinuity

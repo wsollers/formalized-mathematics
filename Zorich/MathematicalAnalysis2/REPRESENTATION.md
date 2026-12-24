@@ -673,3 +673,22 @@ tolerances as in the scalar case. To check the last remark
 separately, necessity follows from the triangle inequality alone,
 and in every incomplete target a nonconvergent Cauchy sequence
 defeats sufficiency.
+
+Section 9.6.2(a–b) uses all open neighborhoods, including the
+center. In Theorem 1 the neighborhood characterization of open
+sets encodes the union over all points in the preimage. It also
+covers an empty preimage. For Definition 5 an equivalence carries
+the bijection and inverse before either continuity proof is supplied.
+
+In Proposition 3 on PDF 48:50 the scan prints (X, τY) for the
+middle space. Both maps and the middle point b on lines 51–53
+identify it as (Y, τY). The statement uses those domains. The
+proof takes the bases of open neighborhoods in Proposition 1.
+Proposition 4 takes the same source base for ultimate boundedness.
+
+Point oscillation is the infimum of the diameters of members of
+the image filter. The limit over positive radii follows from the
+ball basis and monotonicity, including the case of infinite
+oscillation. In Proposition 5 necessity uses the small-oscillation
+estimate from §9.6.1 and sufficiency uses the point itself as one
+of the two points in the ball.

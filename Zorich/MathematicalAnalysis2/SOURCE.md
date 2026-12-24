@@ -21,6 +21,7 @@ The scan and its extracts stay outside Git.
 | §9.4 Connected topological spaces | 36–37 | 19–20 |
 | §9.5 Complete metric spaces | 38–45 | 21–28 |
 | §9.6.1 The limit of a mapping | 45–47 | 28–30 |
+| §9.6.2 Continuous mappings, through Proposition 5 | 47–49 | 30–32 |
 
 Chapter 9 starts at printed page 1. The book continues the numbering
 of the first volume. The scan for this volume belongs to the earlier
