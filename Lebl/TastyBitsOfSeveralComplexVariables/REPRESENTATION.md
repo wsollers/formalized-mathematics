@@ -571,6 +571,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   `euclid_volume` compares Gaussians to fix the Haar scalar. The Bergman
   subspace lives in `Lp ℂ 2`; evaluations use the unique holomorphic
   representative on an open set, not an arbitrary a.e. representative.
+- In Exercise 5.2.3(b), `regularSet U g` is the complement in `U` of
+  the zero set of the nontrivial holomorphic function `g`. The extension
+  agrees pointwise there and preserves the Bergman norm. Transverse
+  discs use the full center variable and complex parameter `t`. For
+  each fixed `t`, translation by `t • v` preserves ambient volume.
 - Mathlib's inner product is linear in its second argument. Book
   `⟨f,g⟩` is `⟪g,f⟫_ℂ`. Kernel functions take the original points `z,w`
   and represent the book value at `z,conj w`. The jointly holomorphic

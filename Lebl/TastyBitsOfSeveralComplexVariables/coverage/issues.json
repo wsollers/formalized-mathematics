@@ -88,7 +88,6 @@
     {"id":"exercise_5_1_3","pdf":[160,160],"lines":[5,11],"issue":"For arbitrary smooth boundaries the passage from the derivative integral to geometric flux still requires a constructed Gauss law."},
     {"id":"p161_l60","pdf":[161,161],"lines":[60,61],"issue":"No higher-dimensional domain with both a positive lower bound and a finite upper bound on the dimension has been constructed."},
     {"id":"p161_l61","pdf":[161,161],"lines":[61,62],"issue":"The cylinder and bounded-domain arguments do not exclude a finite positive dimension on every unbounded plane domain."},
-    {"id":"exercise_5_2_3_b","pdf":[161,161],"lines":[74,76],"issue":"The isolated disc calculation does not yet give almost-everywhere transverse slice extensions, holomorphic dependence across singular fibers, or the null-set and gluing argument on arbitrary domains."},
     {"id":"p165_l18_area","pdf":[165,165],"lines":[17,19],"issue":"The ball carries polar surface measure explicitly; no atlas-to-surface-measure construction or full-support proof is supplied for all smooth domains."},
     {"id":"p165_l35","pdf":[165,165],"lines":[35,36],"issue":"Constructing the Dirichlet kernel, proving reproduction for harmonic boundary data and continuity of the density in L² remain inputs, not consequences of the Riesz construction."},
     {"id":"equation_5_2_general","pdf":[166,166],"lines":[17,24],"issue":"The analytic hypotheses on the geometric Poisson densities are not yet derived from boundary smoothness."},
