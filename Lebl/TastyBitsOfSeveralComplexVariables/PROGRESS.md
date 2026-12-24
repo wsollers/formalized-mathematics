@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 257 modules and the book aggregate is
+The build target for all 258 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 218 source records
+[issue register](coverage/issues.json) tracks the 217 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 229 | 15 | 46 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 230 | 15 | 45 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1712** | **103** | **218** |
+| **Total** | **371 of 371 exercise headings** | **1713** | **103** | **217** |
 
 ## Chapter00
 
@@ -976,6 +976,16 @@ The supplied proof of the singularity assertion (p. 189,
 `example_6_6_2_singular`) rules out such a chart. An omitted
 coordinate axis would violate the local graph identity.
 The claim about two defining equations remains open.
+
+The component step in the proof of Theorem 6.6.1 (p. 188,
+`p188_l23`) now includes the argument that a component selects
+entire local sheets. In a root tube meeting the component, take
+a nearby regular point of the pure hypersurface. Its chart has
+the full base dimension and projects injectively. Holomorphic
+inversion gives an open piece of the sheet, which extends by
+the identity theorem. Connectedness puts the whole sheet in
+the component. Its number of sheets is locally constant, hence
+constant and positive on the discriminant complement.
 
 Open work includes the general analytic Nullstellensatz,
 singular-locus analyticity and dimension bounds, component factors,

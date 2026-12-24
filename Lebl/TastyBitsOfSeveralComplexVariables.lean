@@ -199,6 +199,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.FlatCharts
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Hypervarieties
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.VerticalFaces
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.RegularLocus
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.SheetSelection
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.PatchAgreement
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.FlattenedLevi
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Curves

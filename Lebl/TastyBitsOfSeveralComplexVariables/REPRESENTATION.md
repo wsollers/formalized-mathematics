@@ -673,6 +673,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   from rank and conversely give a factorization as an outer product.
   Row and column permutations carry the pivot chart to each of
   the six possible positions.
+- For the component step on p. 188, `SheetSelection` stores the
+  vertical entry first and projects to the tail. The ambient set
+  may contain the entire product. The discriminant data are the
+  output of §6.3. A point of the component witnesses nonemptiness.
+  Local orderings need only agree as sets on overlaps.
 - `FiberPolynomial` keeps the root multiset and identifies multiplicity
   with the analytic order at each zero. `zerosAt` and its `ncard` forget
   repetitions. The bounded-fiber condition excludes points of the **closure**
