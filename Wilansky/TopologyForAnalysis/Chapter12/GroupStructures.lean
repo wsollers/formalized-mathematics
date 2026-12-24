@@ -24,15 +24,15 @@ theorem p257_l14 :
     let extended := Chapter06.SimpleExtension (inferInstance : TopologicalSpace ℝ) {2}
     ∃ sequence : ℕ → ℝ, Tendsto sequence atTop (@nhds ℝ extended 0) ∧
       ¬ Tendsto (fun n => sequence n + 2) atTop (@nhds ℝ extended 2) := by
+  let usual := (inferInstance : TopologicalSpace ℝ)
   intro extended
   refine ⟨fun n => 1 / ((n : ℝ) + 1), ?_, ?_⟩
-  · dsimp [extended]
-    rw [Chapter06.p111_l37 (by norm_num : (0 : ℝ) ∉ ({2} : Set ℝ))]
+  · rw [@Chapter06.p111_l37 ℝ usual {2} 0 (by norm_num)]
     exact tendsto_one_div_add_atTop_nhds_zero_nat
   · intro translated
-    obtain ⟨n,hit⟩ := (translated.eventually
-      ((Chapter06.extraOpen (inferInstance : TopologicalSpace ℝ) {2}).eventually_mem
-        (mem_singleton 2))).exists
+    have isolated := @IsOpen.mem_nhds ℝ extended _ _ (Chapter06.extraOpen usual {2})
+      (mem_singleton 2)
+    obtain ⟨n,hit⟩ := (translated.eventually (eventually_mem_set.mpr isolated)).exists
     have equal : 1 / ((n : ℝ) + 1) + 2 = 2 := hit
     exact (ne_of_gt (by positivity : 0 < 1 / ((n : ℝ) + 1))) (by linarith)
 abbrev IsolatingTwoBreaksTranslation := p257_l14 -- 257:13-14
@@ -56,9 +56,9 @@ def p257_l34 (carrier : Set G) (unit : 1 ∈ carrier)
   carrier := carrier
   one_mem' := unit
   inv_mem' := fun _ member => by simpa using difference 1 unit _ member
-  mul_mem' := fun _ first y second => by
+  mul_mem' := fun {x y} first second => by
     have inverse : y⁻¹ ∈ carrier := by simpa using difference 1 unit y second
-    simpa using difference _ first _ inverse
+    simpa using difference x first _ inverse
 abbrev SubgroupFromDifferences := @p257_l34 -- 257:30-258:3
 
 abbrev p258_l03 (S : Subgroup G) := S.Normal
@@ -68,7 +68,7 @@ abbrev CommutativeGroup := p258_l06 -- 258:5-6 =CommGroup
 
 theorem p258_l08 (x : G) (n : ℕ) :
     x ^ 2 = x*x ∧ x ^ 3 = x*x*x ∧ x ^ 0 = 1 ∧ x ^ (-(n : ℤ)) = (x⁻¹)^n :=
-  ⟨pow_two _,pow_three _,pow_zero _,by simp⟩
+  ⟨pow_two _,by rw [pow_three, mul_assoc],pow_zero _,by simp⟩
 abbrev GroupPowerConventions := @p258_l08 -- 258:7-8
 
 abbrev p258_l10 (A B : Set G) := A * B
