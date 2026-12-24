@@ -118,9 +118,9 @@ private theorem refinePadded [RegularSpace X] {B : ℕ → Set (Set X)} (base : 
     refine ⟨W, ⟨fun k => if k = n+1 then W else V k, by simp, ?_, ?_⟩,
       subset_closure.trans (smaller.trans inside)⟩
     · intro k hk
-      split
-      · subst k; exact member
-      · exact selected k (by omega)
+      by_cases last : k = n+1
+      · subst k; simpa using member
+      · simpa only [if_neg last] using selected k (by omega)
     · intro k hk
       by_cases last : k = n
       · subst k; simpa using smaller
