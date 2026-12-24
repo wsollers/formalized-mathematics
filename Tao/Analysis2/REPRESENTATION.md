@@ -1005,3 +1005,27 @@ For functions defined only on the singleton, Definition 6.2.2
 rules out an intrinsic derivative because the point is isolated.
 For the boundary issue within the definition, the zero map on
 the vertical axis has both zero and plane projection as derivatives.
+
+## §6.3 Partial and directional derivatives
+
+Directions use positive parameter limits. Partials combine two rays,
+with sign reversal for the negative direction. The domain restriction
+holds eventually for interior points. Differentiating along the
+diagonal uses both coordinates. Its derivative differs from the first
+partial for every nonzero parameter.
+
+For Theorem 6.3.8 the finite minimum of the coordinate radii yields
+a ball on which every partial varies by at most ε/(nm). A coordinate
+path is indexed by its set of completed steps. Even the intermediate
+points on each edge remain inside the ball. Apply Volume I Corollary
+10.2.9 to each scalar component, sum over the target coordinates,
+and telescope over the source coordinates by finite induction.
+This also handles negative and vanishing steps.
+
+One-component rows encode scalar values. The gradient formula
+returns the usual real quotient limit. The cubic quotient has value
+zero at the origin by the convention for division by zero, checked
+explicitly. Failure of additivity excludes a derivative and therefore
+the joint partial continuity hypothesis. Exercise 6.3.4 uses the
+one-dimensional mean value theorem on segments. Local constancy
+and §2.4 connectedness settle the extra challenge.

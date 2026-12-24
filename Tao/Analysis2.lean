@@ -184,3 +184,14 @@ import Tao.Analysis2.Chapter06.TotalDerivative
 import Tao.Analysis2.Chapter06.CoordinateSquares
 import Tao.Analysis2.Chapter06.DerivativeUniqueness
 import Tao.Analysis2.Chapter06.BoundaryDerivatives
+import Tao.Analysis2.Chapter06.DirectionalDerivatives
+import Tao.Analysis2.Chapter06.PartialDerivatives
+import Tao.Analysis2.Chapter06.CoordinatePartialExamples
+import Tao.Analysis2.Chapter06.DirectionalCounterexample
+import Tao.Analysis2.Chapter06.AxisMeanValue
+import Tao.Analysis2.Chapter06.AxisPath
+import Tao.Analysis2.Chapter06.PartialContinuity
+import Tao.Analysis2.Chapter06.DifferentiabilityFromPartials
+import Tao.Analysis2.Chapter06.DerivativeMatrix
+import Tao.Analysis2.Chapter06.DerivativeMatrixExamples
+import Tao.Analysis2.Chapter06.ZeroDerivative
