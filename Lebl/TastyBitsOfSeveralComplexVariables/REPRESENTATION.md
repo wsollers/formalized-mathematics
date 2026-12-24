@@ -1077,6 +1077,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   local and distinct from index positivity for a simple closed curve.
   Triangle tests use the filled convex hull and correct the sign of the
   edge integral when the vertices were supplied in clockwise order.
+- Theorem B.2 uses the same `PositiveBoundary` cycle as Theorem 4.1.1.
+  The integral of the form is the sum of the individual integrals
+  `IntegrateComplexForm` along the paths. `Green.density` evaluates
+  the form’s exterior derivative on the oriented basis 1 and i, so
+  its integral uses ordinary area. No boundary derivative is required.
 - Maps on open subsets are ambient functions with `DifferentiableOn`,
   `MapsTo`, `BijOn` and `EqOn` conditions. Inverse values use `invFunOn`.
   Simply connected domains use `IsSimplyConnected`, not just a test on

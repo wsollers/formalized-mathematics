@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 312 modules and the book aggregate is
+The build target for all 313 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 127 source records
+[issue register](coverage/issues.json) tracks the 126 source records
 that remain open.
 
 ## Source inventory
@@ -24,11 +24,11 @@ counts each source item once, excluding helpers and aliases.
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
-| AppendixB | Results from one complex variable, PDF/printed 204–215 | 136 | 13 | 15 |
+| AppendixB | Results from one complex variable, PDF/printed 204–215 | 137 | 13 | 14 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1813** | **104** | **127** |
+| **Total** | **371 of 371 exercise headings** | **1814** | **104** | **126** |
 
 ## Chapter00
 
@@ -1738,6 +1738,15 @@ maximum principles, normalized Riemann maps and disc automorphisms,
 normal families, poles and residues, the weighted argument principle,
 Rouché and Hurwitz, holomorphic reflection, and infinite product criteria.
 
+[Theorem B.2](AppendixB/Green.lean) on p. 206 (`theorem_B_2`) now
+has a supplied proof of Green’s theorem for the positive boundary
+cycle of p. 205. Following Lebl’s reduction, apply the formula for
+one coefficient to f and to the conjugate of g. Conjugating the
+second identity gives the integral against the barred differential.
+The two area densities add to the exterior derivative evaluated on
+the real basis 1 and i. The construction of a cycle from local arcs
+with inward left normals remains open (`p205_l55`).
+
 `circle_count_near` gives an alternative local count by Rouché.
 Chapter 6 uses `circle_moment` for the constant weight on page 170,
 for the inner-circle correction on page 171 and for the power weights
@@ -1820,7 +1829,7 @@ remove its term to see that the remaining sum is holomorphic there.
 The prescribed leading coefficient gives the exact pole order.
 
 **Open:** Jordan separation and the interior index, boundary decomposition
-and approximation, the general boundary forms of Cauchy and Green, the
+and approximation, the general boundary forms of Cauchy, the
 simple-loop characterization, Mergelyan, the universal Koebe
 bound. The Koebe sharpness example is separate.
 Five other records flag the constant-function case in B.18, ambiguous
