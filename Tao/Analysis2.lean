@@ -301,3 +301,9 @@ import Tao.Analysis2.Chapter08.NonnegativeMaps
 import Tao.Analysis2.Chapter08.DyadicGrid
 import Tao.Analysis2.Chapter08.DyadicLimits
 import Tao.Analysis2.Chapter08.DyadicApproximation
+import Tao.Analysis2.Chapter08.SimpleIntegral
+import Tao.Analysis2.Chapter08.DisjointIntegral
+import Tao.Analysis2.Chapter08.SimpleExamples
+import Tao.Analysis2.Chapter08.GraphVolume
+import Tao.Analysis2.Chapter08.SimpleVanishing
+import Tao.Analysis2.Chapter08.SimpleLinearity

@@ -1327,3 +1327,23 @@ An open ray pulls back to a finite union of closed superlevel sets.
 Between any two finite nonnegative levels one can fit a grid point
 by taking the next integer above the scaled lower level. This proves
 pointwise convergence also when the target is infinite.
+
+## Section 8.1. Integral of simple functions
+
+A finite-support sum extends by zero away from attained positive
+levels. On every simple function this is the displayed finite sum
+in Definition 8.1.6. Only the nonnegative case is used to define
+the integral. For Lemma 8.1.9 the pieces are grouped by their
+coefficient and finite additivity applies to each group. The
+coefficient zero contributes zero even for an infinite level set.
+The common refinement in Proposition 8.1.10 retains the zero fibre
+of each function whenever attained, so no additional empty piece
+is needed. Almost everywhere means that the exceptional set has
+outer measure zero, which implies measurability by Lemma 7.4.4(f).
+
+For Remark 8.1.8 the subgraph uses strict inequalities between
+height zero and the function. A vertical cylinder is measurable
+by splitting the base of each test box. Intersecting the cylinder
+with an open horizontal slab gives a measurable prism. Its volume
+is the product proved on PDF 168. Summing over the level sets
+then identifies the subgraph volume with the simple integral.

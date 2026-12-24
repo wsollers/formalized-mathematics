@@ -66,7 +66,8 @@
 | 7 | §7.4, PDFs 171–176, Theorem 7.1.1, agreement and product equality | 48 | 0 | 0 |
 | 7 | §7.5 on PDFs 176–179, all five exercises | 25 | 0 | 0 |
 | 8 | §8.1 through Lemma 8.1.5 and all three exercises on PDFs 180–185 | 14 | 0 | 1 |
-| **Total** | **1566 records** | **1549** | **0** | **17** |
+| 8 | §8.1 from Definition 8.1.6 through Proposition 8.1.10 on PDFs 181–184 | 19 | 0 | 0 |
+| **Total** | **1585 records** | **1568** | **0** | **17** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
@@ -165,4 +166,6 @@ exercises. All 21 exercises of Chapter 7 are proved. Chapter 8
 begins on PDF 180 with simple functions. All three exercises of §8.1
 are proved, including the capped dyadic construction. The empty-domain
 exception to the stated indicator images has a counterexample and
-a corrected statement. Definition 8.1.6 is next.
+a corrected statement. Section 8.1 is complete through Proposition
+8.1.10, including the two integral examples and the graph volume
+interpretation. Section 8.2 is next.
