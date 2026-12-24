@@ -40,7 +40,7 @@ theorem compactIntegralBridge (h : CompactIntegral f A) :
 theorem convolutionBridge (hf : Continuous f) (hg : Continuous g) (hs : CompactlySupported f)
     (x : ℝ) : Convolution f g x = ∫ y, f y * g (x-y) := by
   obtain ⟨a,b,hs⟩ := hs
-  exact compactIntegralBridge (p073_l43 hf hg hs x).2.2
+  exact compactIntegralBridge (convolutionIntegral hf hg hs x)
 
 theorem remark_3_8_12_assoc (hf : Continuous f) (hg : Continuous g) (hh : Continuous h)
     (hs : CompactlySupported f) (ht : CompactlySupported g) (hu : CompactlySupported h) :

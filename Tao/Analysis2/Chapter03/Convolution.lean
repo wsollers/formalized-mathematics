@@ -1,7 +1,9 @@
 import Tao.Analysis2.Chapter03.CompactSupport
+import Tao.Analysis2.Chapter03.ConvolutionArea
 import Tao.Analysis1.Chapter11.Substitution
 
-/-! Definition 3.8.9 and Proposition 3.8.11 (PDF 73–74). -/
+/-! Proposition 3.8.11 (PDF 73–74). The following estimates still use the
+earlier Riemann integral. Definition 3.8.9 is in ConvolutionArea. -/
 
 namespace Tao.Analysis2.Chapter03
 
@@ -12,32 +14,22 @@ open scoped Classical
 
 variable {a b c d : ℝ} {f g h : ℝ → ℝ}
 
-def integrand (f g : ℝ → ℝ) (x y : ℝ) := f y * g (x-y)
-
-def definition_3_8_9 (f g : ℝ → ℝ) (x : ℝ) :=
+def Convolution (f g : ℝ → ℝ) (x : ℝ) :=
   if h : ∃ t, CompactIntegral (integrand f g x) t then h.choose else 0
 
-abbrev Convolution := definition_3_8_9
-
-theorem p073_l43 (hf : Continuous f) (hg : Continuous g) (hs : SupportedOn a b f) (x : ℝ) :
-    Continuous (integrand f g x) ∧ SupportedOn a b (integrand f g x) ∧
+theorem convolutionIntegral (hf : Continuous f) (hg : Continuous g)
+    (hs : SupportedOn a b f) (x : ℝ) :
     CompactIntegral (integrand f g x) (Convolution f g x) := by
-  have hc : Continuous (integrand f g x) :=
-    hf.mul (hg.comp (continuous_const.sub continuous_id))
-  have hsup : SupportedOn a b (integrand f g x) := fun y hy => by
-    rw [integrand,hs y hy,zero_mul]
+  obtain ⟨hc,hsup,_⟩ := p073_l43 hf hg hs x
   obtain ⟨t,ht⟩ := corollary_11_5_2 (hc.continuousOn (s := Icc a b))
   have he : ∃ t, CompactIntegral (integrand f g x) t := ⟨t,hc,a,b,hsup,ht⟩
-  refine ⟨hc,hsup,?_⟩
-  rw [Convolution,definition_3_8_9,dif_pos he]
+  rw [Convolution,dif_pos he]
   exact he.choose_spec
-
-abbrev ConvolutionIntegrandWellDefined := @p073_l43
 
 theorem convolutionOn (hf : Continuous f) (hg : Continuous g) (hs : SupportedOn a b f) (x : ℝ) :
     RI (Icc a b) (integrand f g x) (Convolution f g x) := by
-  obtain ⟨hc,hsup,hI⟩ := p073_l43 hf hg hs x
-  exact (compactIntegralOn hc hsup).mp hI
+  obtain ⟨hc,hsup,_⟩ := p073_l43 hf hg hs x
+  exact (compactIntegralOn hc hsup).mp (convolutionIntegral hf hg hs x)
 
 theorem enlargeToProperInterval (hs : CompactlySupported f) :
     ∃ a b, a < b ∧ SupportedOn a b f := by
@@ -101,7 +93,8 @@ theorem proposition_3_8_11_b (hf : Continuous f) (hg : Continuous g)
     simpa [φ] using hI
   have hr := (exercise_11_10_4 hlt.le hm hd (RIcc hlt.le (-1)) hI').neg
   rw [neg_neg] at hr
-  obtain ⟨hk,_,hu⟩ := p073_l43 hg hf ht x
+  have hk := (p073_l43 hg hf ht x).1
+  have hu := convolutionIntegral hg hf ht x
   have hu' : SupportedOn (x-b) (x-a) (integrand g f x) := by
     intro y hy
     have hn : x-y ∉ Icc a b := fun h => hy ⟨by linarith [h.2],by linarith [h.1]⟩

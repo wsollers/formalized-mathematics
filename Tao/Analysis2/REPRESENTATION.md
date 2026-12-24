@@ -821,10 +821,14 @@ and specifies no topology or mode of convergence to a distribution.
 
 ## §3.8 Convolution and uniform polynomial approximation
 
-Convolution uses the Riemann integral just defined for continuous
-compactly supported functions. The fallback value for a missing
-integral is irrelevant on this domain by `p073_l43`. Some properties
-need compact support of only one factor. Commutativity reflects the
+Definition 3.8.9 uses `DarbouxConvolution` for the integral
+of y ↦ f(y)g(x−y). For continuous f and g, the product is continuous.
+Every supporting interval for f also supports this product.
+Thus `p073_l43` needs compact support only for f. Its proof uses
+continuous integrability on that interval and Lemma 3.8.5, so the
+fallback value for a missing integral never arises on this domain.
+The earlier convolution estimates retain `Convolution` with their
+previous Riemann relation. Commutativity reflects the
 interval by y ↦ x−y with the decreasing substitution from Volume I.
 Remark 3.8.10 lists applications without a mathematical assertion.
 

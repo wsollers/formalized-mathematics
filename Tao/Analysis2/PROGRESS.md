@@ -226,6 +226,9 @@ Lemma 3.8.8 (`lemma_3_8_8`, also Exercise 3.8.2(c))
 normalizes the polynomial by scaling upper and lower sums
 and bounds its tail by n(1−δ²)ⁿ. The existing convolution
 estimates still use the earlier Riemann relation.
+Definition 3.8.9 and the verification in `p073_l43` now
+use the local Darboux integral. The integrand is continuous and
+vanishes outside every supporting interval for the first factor.
 
 Remark 3.8.12 in §3.8 needs extra regularity. The counterexample and
 a corrected derivative formula for C¹ factors have both been checked.
