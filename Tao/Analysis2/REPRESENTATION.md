@@ -314,6 +314,11 @@ The bridge to uniform continuity on the line uses the metric uniform
 criterion. On the reciprocal’s open domain we halve the radius to
 convert the weak input bound of the first volume to a strict one.
 
+For the product in Exercise 2.3.6, the supplied proof takes two
+identity factors and works directly with ε = 1. For each proposed
+δ > 0, take x = 1/δ and y = x + δ/2. Their distance is less than δ
+while the product changes by 1 + (δ/2)².
+
 ## §2.4 Connectedness
 
 The printed definition uses two nonempty relatively open parts. The

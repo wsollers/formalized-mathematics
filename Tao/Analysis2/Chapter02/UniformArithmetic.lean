@@ -54,7 +54,23 @@ theorem exercise_2_3_6_mul :
       UniformIn RealDistance RealDistance g ∧
       ¬ UniformIn RealDistance RealDistance (fun x => f x * g x) := by
   refine ⟨id, id, uniformIdentity _, uniformIdentity _, ?_⟩
-  simpa only [id_eq, sq] using exercise_2_3_3.2
+  intro uniformProduct
+  obtain ⟨δ, positive, controls⟩ := uniformProduct 1 zero_lt_one
+  -- A step of δ/2 at 1/δ changes the product by at least one.
+  let x := 1 / δ
+  let y := x + δ / 2
+  have near : RealDistance y x < δ := by
+    change |x + δ / 2 - x| < δ
+    rw [add_sub_cancel_left, abs_of_pos (half_pos positive)]
+    exact half_lt_self positive
+  have small : |y * y - x * x| < 1 := controls y x near
+  have changeInProduct : y * y - x * x = 1 + (δ / 2) ^ 2 := by
+    unfold y x
+    field_simp
+    ring
+  rw [changeInProduct] at small
+  exact (not_lt_of_ge ((le_add_of_nonneg_right (sq_nonneg (δ / 2))).trans
+    (le_abs_self _))) small
 
 abbrev UniformProductFailure := exercise_2_3_6_mul
 
