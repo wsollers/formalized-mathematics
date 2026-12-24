@@ -84,7 +84,10 @@ theorem curveContinuous (a r : ℝ) : Continuous (curve a r) := by unfold curve;
 theorem diskOpen (a r : ℝ) : IsOpen (disk a r) := isOpen_lt (curveContinuous a r) continuous_const
 theorem positiveHeight {a r : ℝ} {p : Half} (member : p ∈ disk a r) : 0 < p.val.2 := by
   change (p.val.1-a)^2 + p.val.2^2 - 2*r*p.val.2 < 0 at member
-  nlinarith [p.property,sq_nonneg (p.val.1-a)]
+  refine lt_of_le_of_ne p.property ?_
+  intro zero
+  rw [← zero] at member
+  nlinarith [sq_nonneg (p.val.1-a)]
 theorem nested {a r s : ℝ} (order : r ≤ s) : cap a r ⊆ cap a s := by
   rintro p (rfl | inside)
   · exact .inl rfl
@@ -141,31 +144,38 @@ theorem capOpen (a r : ℝ) (positive : 0 < r) : IsOpen[boundaryTopology] (cap a
     · exact (lt_irrefl _ (positiveHeight member)).elim
 
 theorem ordinaryClosed {F : Set Half} (closed : IsClosed F) : IsClosed[boundaryTopology] F :=
-  isOpen_compl_iff.mp (finer _ closed.isOpen_compl)
+  closed.mono finer
 
 theorem regular : @RegularSpace Half boundaryTopology := by
-  apply RegularSpace.of_exists_mem_nhds_isClosed_subset
+  apply @RegularSpace.of_exists_mem_nhds_isClosed_subset Half boundaryTopology
   intro p N near
-  obtain ⟨U,small,opened,member⟩ := mem_nhds_iff.mp near
+  obtain ⟨U,small,opened,member⟩ := (@mem_nhds_iff Half boundaryTopology _ _).mp near
   rcases p.property.eq_or_lt with zero | positive
   · let a := p.val.1
     have same : p = liftPoint a := Subtype.ext (Prod.ext rfl zero.symm)
     obtain ⟨r,pos,inside⟩ := opened.2 a (same ▸ member)
     let F := {q : Half | curve a (r/2) q ≤ 0}
-    refine ⟨F,Filter.mem_of_superset ((capOpen a (r/2) (by positivity)).mem_nhds
-      (show p ∈ cap a (r/2) from .inl same)) ?_,
+    have capNear : cap a (r/2) ∈ @nhds Half boundaryTopology p := by
+      letI : TopologicalSpace Half := boundaryTopology
+      exact (capOpen a (r/2) (by positivity)).mem_nhds (.inl same)
+    refine ⟨F,Filter.mem_of_superset capNear ?_,
       ordinaryClosed (isClosed_le (curveContinuous _ _) continuous_const),?_⟩
     · rintro q (rfl | hit)
       · simp [F,curve,liftPoint]
       · exact le_of_lt hit
     · intro q hit
-      apply small ∘ inside
+      apply small
+      apply inside
       change (q.val.1-a)^2 + q.val.2^2 - 2*(r/2)*q.val.2 ≤ 0 at hit
       rcases q.property.eq_or_lt with bottom | above
-      · exact .inl (Subtype.ext (Prod.ext (by nlinarith) bottom.symm))
-      · right; change curve a r q < 0; unfold curve; nlinarith
+      · rw [← bottom] at hit
+        have horizontal : q.val.1 = a := by
+          by_contra different
+          nlinarith [sq_pos_of_ne_zero (sub_ne_zero.mpr different)]
+        exact .inl (Subtype.ext (Prod.ext horizontal bottom.symm))
+      · right; change curve a r q < 0; unfold curve; nlinarith [mul_pos pos above]
   · obtain ⟨F,around,closed,inside⟩ := exists_mem_nhds_isClosed_subset (opened.1 p member positive)
-    exact ⟨F,(continuous_id_of_le finer).continuousAt around,ordinaryClosed closed,inside.trans small⟩
+    exact ⟨F,nhds_mono finer around,ordinaryClosed closed,inside.trans small⟩
 end Tangent
 
 open Tangent
@@ -181,14 +191,17 @@ abbrev TangentDiskRegularHausdorff := problem_5_3_201_a
 
 theorem problem_5_3_201_b : @SeparableSpace Half boundaryTopology := by
   obtain ⟨D,small,dense⟩ := exists_countable_dense Half
-  refine ⟨D,small,fun p => mem_closure_iff.mpr fun U opened member => ?_⟩
+  refine @SeparableSpace.mk Half boundaryTopology ⟨D,small,?_⟩
+  intro p
+  apply (@mem_closure_iff Half boundaryTopology _ _).mpr
+  intro U opened member
   rcases p.property.eq_or_lt with zero | positive
   · have same : p = liftPoint p.val.1 := Subtype.ext (Prod.ext rfl zero.symm)
     obtain ⟨r,pos,inside⟩ := opened.2 p.val.1 (same ▸ member)
     let center : Half := ⟨(p.val.1,r),pos.le⟩
     have hit : center ∈ disk p.val.1 r := by
       change curve _ _ center < 0
-      simp [curve,center]; nlinarith
+      simp [curve,center]; nlinarith [sq_pos_of_pos pos]
     obtain ⟨q,inDisk,inD⟩ := mem_closure_iff.mp (dense center) _ (diskOpen _ _) hit
     exact ⟨q,inside (.inr inDisk),inD⟩
   · exact mem_closure_iff_nhds.mp (dense p) U (opened.1 p member positive)
@@ -196,6 +209,7 @@ abbrev TangentDiskSeparable := problem_5_3_201_b
 theorem problem_5_3_201_c : IsClosed[boundaryTopology] edge ∧
     @IsDiscrete Half boundaryTopology edge := by
   refine ⟨ordinaryClosed (isClosed_eq (by fun_prop) continuous_const),?_⟩
+  letI : TopologicalSpace Half := boundaryTopology
   apply isDiscrete_iff_forall_mem_exists_isOpen.mpr
   intro p bottom
   have same : p = liftPoint p.val.1 := Subtype.ext (Prod.ext rfl bottom)
