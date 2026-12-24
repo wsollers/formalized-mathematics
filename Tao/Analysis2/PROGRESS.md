@@ -40,7 +40,8 @@
 | 5 | Chapter 5 opening and §5.1 through the continuity examples, Exercise 5.1.1 on PDF 107–109 | 26 | 0 | 1 |
 | 5 | §5.1 from Lemma 5.1.5 and Exercises 5.1.2–3 on PDF 109–110 | 9 | 0 | 0 |
 | 5 | §5.2 through Remark 5.2.4 on PDF 110–111 | 11 | 0 | 0 |
-| **Total** | **931 records** | **922** | **0** | **9** |
+| 5 | §5.2 Lemmas 5.2.5 and 5.2.7, Example 5.2.6 and Exercises 5.2.1–2 on PDF 111–112 | 20 | 0 | 0 |
+| **Total** | **951 records** | **942** | **0** | **9** |
 
 The [manifest](coverage/manifest.json) counts source records, including
 individual subparts and requests to prove results already stated nearby.
@@ -81,5 +82,7 @@ The historical pointwise claim is tested on a periodic indicator.
 On PDF 109 the closed-interval warning is refuted by gluing two
 periods. The corrected half-open warning has a checked counterexample.
 All three exercises of §5.1 are proved. The opening of §5.2 through
-Remark 5.2.4 is checked. Next is Lemma 5.2.5 on PDF 111.
+Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
+and Exercises 5.2.1–2 are proved. Next are the uniform norm
+comparison on PDF 111 and the metric on PDF 112.
 Only the page map has been recorded for Chapters 6–8.

@@ -128,3 +128,6 @@ import Tao.Analysis2.Chapter05.PeriodicMetric
 import Tao.Analysis2.Chapter05.ComplexIntegration
 import Tao.Analysis2.Chapter05.ComplexCalculus
 import Tao.Analysis2.Chapter05.ComplexIntegralExamples
+import Tao.Analysis2.Chapter05.PeriodicInnerProduct
+import Tao.Analysis2.Chapter05.PeriodicNorm
+import Tao.Analysis2.Chapter05.PeriodicNormLaws

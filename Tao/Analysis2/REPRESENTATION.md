@@ -828,3 +828,17 @@ The conjugation bar in Definition 5.2.1 applies to the second factor.
 This was checked against the rendered page. In Example 5.2.3 compute
 a primitive by dividing the conjugate exponential by its constant
 angular factor and evaluate at the endpoints.
+
+## §5.2 Inner product and root mean square
+
+Use continuity of the squared modulus near a nonzero value to prove
+strict positivity of the integral, after translation into a fundamental
+interval. The real and imaginary parts state positivity without
+choosing an order on the complex plane. The squared sine wave
+integrates to one half by cancellation of the second harmonic.
+
+For Schwarz use the residual prescribed in Exercise 5.2.2. It is
+orthogonal to the second function. Simplifying its self inner product
+gives the required bound once the zero case has been separated.
+Expanding the square of a sum now gives the triangle inequality and,
+when the inner product vanishes, the Pythagorean identity.
