@@ -3,7 +3,7 @@ import Wilansky.TopologyForAnalysis.Chapter12.Invariance
 import Wilansky.TopologyForAnalysis.Chapter11.Vertical
 import Wilansky.TopologyForAnalysis.Chapter11.Covers
 import Mathlib.Topology.Algebra.IsUniformGroup.Defs
-import Mathlib.Topology.Separation.CompletelyRegular
+import Mathlib.Topology.UniformSpace.Uniformizable
 
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Chapter12
@@ -75,15 +75,17 @@ theorem problem_12_1_18_a :
 abbrev RightUniformityBasis := @problem_12_1_18_a -- 268:59-62
 theorem problem_12_1_18_orientation :
     (𝓤[RightStructure G]).HasBasis (fun U => U ∈ 𝓝 (1 : G)) RightDifferenceRelation := by
-  letI := RightStructure G
-  simpa only [comap_swap_uniformity] using (problem_12_1_18_a (G := G)).comap Prod.swap
+  have swapped := (problem_12_1_18_a (G := G)).comap Prod.swap
+  rw [@comap_swap_uniformity G (RightStructure G)] at swapped
+  exact swapped
 abbrev RightDifferenceBasisInSourceOrder := @problem_12_1_18_orientation -- 268:59-62 comap_swap_uniformity
 theorem problem_12_1_18_b :
     (RightStructure G).toTopologicalSpace = (LeftStructure G).toTopologicalSpace := rfl
 abbrev OneSidedUniformitiesAreCompatible := @problem_12_1_18_b -- 268:62-63
 theorem p262_l55 : (BilateralStructure G).toTopologicalSpace = t := by
   rw [BilateralStructure,p262_l54,toTopologicalSpace_inf]
-  exact inf_idem
+  change t ⊓ t = t
+  rw [inf_idem]
 abbrev BilateralUniformityInducesGroupTopology := @p262_l55 -- 262:54-56
 theorem problem_12_1_20 [CompactSpace G] :
     LeftStructure G = RightStructure G ∧ RightStructure G = BilateralStructure G := by
@@ -97,7 +99,7 @@ abbrev CompactGroupHasOneUniformity := @p262_l56 -- 262:56-57
 theorem theorem_12_1_2 : (𝓤[BilateralStructure G]).HasBasis
     (fun U => U ∈ 𝓝 (1 : G) ∧ SymmetricSubset U) BilateralConnector := by
   refine ⟨fun E => ⟨fun near => ?_,?_⟩⟩
-  · obtain ⟨A,left,B,right,inside⟩ := Filter.mem_inf_iff.mp
+  · obtain ⟨A,left,B,right,inside⟩ := Filter.mem_inf_iff_superset.mp
       (show E ∈ 𝓤[LeftStructure G] ⊓ 𝓤[RightStructure G] from near)
     obtain ⟨V,v,smallV⟩ := theorem_12_1_1.1.mem_iff.mp left
     obtain ⟨W,w,smallW⟩ := problem_12_1_18_orientation.mem_iff.mp right
@@ -111,7 +113,8 @@ abbrev SymmetricBilateralBasis := @theorem_12_1_2 -- 263:4-12
 
 theorem p263_l29 (A U : Set G) : Expansion (LeftConnector U) A = A*U := by
   ext x
-  simp only [Expansion,p221_l21,mem_iUnion,p262_l17,LeftTranslate,p258_l11,mem_image,mem_mul]
+  simp only [Expansion,p221_l21,mem_iUnion,exists_prop,p262_l17,LeftTranslate,p258_l11,
+    mem_image,Set.mem_mul]
 abbrev LeftExpansionIsProduct := @p263_l29 -- 263:28-31
 
 theorem problem_12_1_14 {ι : Type*} {admitted : ι → Prop} {basic : ι → Set G}
@@ -131,7 +134,7 @@ theorem problem_12_1_102 (A : Set G) : closure A = ⋂ U ∈ 𝓝 (1 : G), U*A :
   letI := RightStructure G
   have formula (U : Set G) : Expansion (RightConnector U) A = U*A := by
     ext x
-    simp only [Expansion,p221_l21,mem_iUnion]
+    simp only [Expansion,p221_l21,mem_iUnion,exists_prop]
     change (∃ y ∈ A, x*y⁻¹ ∈ U) ↔ x ∈ U*A
     exact ⟨fun ⟨y,hit,close⟩ => ⟨_,close,y,hit,by group⟩,by
       rintro ⟨u,member,y,hit,rfl⟩; exact ⟨y,hit,by simpa⟩⟩
@@ -142,12 +145,12 @@ theorem problem_12_1_103 (A : Set G) {U : Set G} (near : U ∈ 𝓝 1) :
   ⟨corollary_12_1_1 A near,(problem_12_1_102 A).le.trans (iInter₂_subset U near)⟩
 abbrev ClosureInsideBothThickenings := @problem_12_1_103 -- 269:46-48
 
-theorem theorem_12_1_4_regular : CompletelyRegularSpace G := by
-  letI := LeftStructure G
-  infer_instance
+theorem theorem_12_1_4_regular : CompletelyRegularSpace G :=
+  @UniformSpace.toCompletelyRegularSpace G (LeftStructure G)
 abbrev EveryGroupCompletelyRegular := @theorem_12_1_4_regular -- 263:38-39
 theorem theorem_12_1_4_ii : T0Space G ↔ T35Space G :=
-  ⟨fun separated => ⟨separated,theorem_12_1_4_regular⟩,fun stronger => stronger.toT0Space⟩
+  ⟨fun separated => @T35Space.mk G t separated theorem_12_1_4_regular,
+    fun stronger => stronger.toT0Space⟩
 abbrev GroupTychonoffIffKolmogorov := @theorem_12_1_4_ii -- 263:40-42
 theorem p263_l45 : (⋂ U ∈ 𝓝 (1 : G), U) = closure ({1} : Set G) := by
   simpa using (theorem_12_1_3 ({1} : Set G)).symm
