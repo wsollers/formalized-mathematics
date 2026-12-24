@@ -1,5 +1,4 @@
 import Tao.Analysis2.Chapter02.Extrema
-import Tao.Analysis1.Chapter09.UniformExamples
 
 /-! §2.3. Compact domains and a uniform radius (PDF 44–45). -/
 
@@ -30,12 +29,31 @@ abbrev UniformImpliesContinuous := @p044_l18
 abbrev exercise_2_3_3_continuity := @p044_l18
 abbrev VerifyUniformImpliesContinuous := @exercise_2_3_3_continuity
 
-open Tao.Analysis1.Chapter09 in
 theorem exercise_2_3_3 :
     ContinuousIn RealDistance RealDistance (fun x => x ^ 2) ∧
     ¬ UniformIn RealDistance RealDistance (fun x => x ^ 2) := by
-  refine ⟨continuousBridge.mpr example_9_9_11.1, fun h => example_9_9_11.2 ?_⟩
-  exact definition_9_9_2_iff.mpr (uniformBridge.mp h).uniformContinuousOn
+  constructor
+  · have identityContinuous : ContinuousIn RealDistance RealDistance id :=
+      fun _ ε positive => ⟨ε, positive, fun _ near => near⟩
+    have productContinuous :=
+      (corollary_2_2_3_b example_1_1_4 identityContinuous identityContinuous 1).2.2.1
+    simpa only [id_eq, sq] using productContinuous
+  · intro uniformlyContinuous
+    obtain ⟨δ, positive, controls⟩ := uniformlyContinuous 2 zero_lt_two
+    obtain ⟨n, smallStep⟩ := exists_nat_one_div_lt positive
+    let x := (n : ℝ) + 1
+    have xPositive : 0 < x := by unfold x; positivity
+    have near : RealDistance (x + 1 / x) x < δ := by
+      change |x + 1 / x - x| < δ
+      rw [add_sub_cancel_left, abs_of_pos (one_div_pos.mpr xPositive)]
+      exact smallStep
+    have small : |(x + 1 / x) ^ 2 - x ^ 2| < 2 := controls _ _ near
+    have squareGap : (x + 1 / x) ^ 2 - x ^ 2 = 2 + 1 / x ^ 2 := by
+      field_simp
+      ring
+    rw [squareGap] at small
+    have large : 2 ≤ 2 + 1 / x ^ 2 := le_add_of_nonneg_right (by positivity)
+    exact (large.trans (le_abs_self _)).not_gt small
 
 abbrev ContinuousWithoutUniformity := exercise_2_3_3
 abbrev p044_l19 := exercise_2_3_3

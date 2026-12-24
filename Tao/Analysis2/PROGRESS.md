@@ -101,6 +101,8 @@ subsequence one coordinate at a time using the real compactness
 criterion of §1.5.
 
 Chapter 2 includes all 51 exercises, including the optional section.
+The square example `exercise_2_3_3` now uses the local continuity
+of products and the difference of squares at x and x + 1/x.
 In Exercise 2.3.6, `exercise_2_3_6_mul` now gives a direct estimate
 for the change of the product of two identity functions. The quotient
 case `exercise_2_3_6_div` compares reciprocals near zero directly.

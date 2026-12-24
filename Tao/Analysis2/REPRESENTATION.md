@@ -307,9 +307,13 @@ argument to the negative function for the minimum.
 
 Theorem 2.3.5 uses the printed half-radius cover, the two triangle
 inequalities, and Theorem 1.5.8. On the empty space any positive
-radius suffices, avoiding a minimum over an empty index set. The
-square example in Exercise 2.3.3 uses the uniform continuity criterion
-and [Analysis I Example 9.9.11](../Analysis1/Chapter09/UniformExamples.lean).
+radius suffices, avoiding a minimum over an empty index set.
+
+For Exercise 2.3.3 on PDF 45 lines 14–16, the supplied example uses
+Corollary 2.2.3(b) to prove continuity of the square. For ε = 2 and
+a proposed uniform radius δ, take a positive integer x with 1/x < δ.
+The inputs x and x + 1/x are close enough, but the difference of
+their squares is 2 + 1/x². This also proves the claim at `p044_l19`.
 
 For the product in Exercise 2.3.6, the supplied proof takes two
 identity factors and works directly with ε = 1. For each proposed
