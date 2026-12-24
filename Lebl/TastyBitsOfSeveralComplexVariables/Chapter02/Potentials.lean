@@ -302,13 +302,14 @@ variable {X : Type} [NormedAddCommGroup X]
 -- The real tangent hyperplane together with the unit inward normal
 -- gives the horizontal and vertical coordinates. All translations
 -- along the normal subtract the corresponding height from s.
-lemma normalGraphEquation [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]
-    {D : Set X} {p : X} {r : X → ℝ} (original : oriented ∞ D p r) :
-    ∃ (n : X) (s : X → ℝ), ‖n‖ = 1 ∧ oriented ∞ D p s ∧
+lemma levelGraphEquation [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]
+    {M : Set X} {p : X} {r : X → ℝ} (original : p054_l20 ∞ M p r) :
+    ∃ (n : X) (s : X → ℝ), ‖n‖ = 1 ∧ p054_l20 ∞ M p s ∧
+      (∀ᶠ x in 𝓝 p, r x < 0 ↔ s x < 0) ∧
       (∀ x t, s (x + t • n) = s x - t) ∧
       (∀ᶠ x in 𝓝 p, fderiv ℝ s x n = -1) ∧ ∀ v, fderiv ℝ s p v = -⟪n,v⟫ := by
   let H := definition_2_2_3 r p
-  obtain ⟨n,φ,unit,orthogonal,bijective,regular,zero,flat,graph⟩ := orientedGraph original
+  obtain ⟨n,φ,unit,orthogonal,bijective,_,regular,zero,flat,graph⟩ := proposition_2_2_9 original
   let frame : H × ℝ →ₗ[ℝ] X :=
     H.subtype.comp (LinearMap.fst ℝ H ℝ) + (LinearMap.snd ℝ H ℝ).smulRight n
   have formula (z : H × ℝ) : frame z = (z.1 : X) + z.2 • n := rfl
@@ -352,7 +353,7 @@ lemma normalGraphEquation [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]
   have horizontal : Tendsto (fun x => (C x).1) (𝓝 p) (𝓝 0) := by
     simpa only [atBase] using (smooth.fst.continuous.tendsto p)
   have localData : ∀ᶠ x in 𝓝 p, ContDiffAt ℝ ∞ s x ∧ fderiv ℝ s x n = -1 ∧
-      (x ∈ frontier D ↔ s x = 0) ∧ (x ∈ D ↔ s x < 0) := by
+      (x ∈ M ↔ s x = 0) ∧ (r x < 0 ↔ s x < 0) := by
     filter_upwards [towards.eventually graph,
       horizontal.eventually regular] with x whereAt smoothAt
     rw [point] at whereAt
@@ -368,20 +369,16 @@ lemma normalGraphEquation [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]
       exact along.unique height
     exact ⟨ds,slope,whereAt.1.trans (by unfold s; rw [sub_eq_zero,eq_comm]),
       whereAt.2.trans (by simp [s,sub_neg])⟩
-  have equation : oriented ∞ D p s := by
+  have equation : p054_l20 ∞ M p s := by
     obtain ⟨V,sub,op,pv⟩ := _root_.mem_nhds_iff.mp localData
-    refine ⟨⟨original.1.1,V,op.mem_nhds pv,op,fun x hx => (sub hx).1.contDiffWithinAt,
-      fun x hx => ⟨?_,(sub hx).2.2.1⟩⟩,?_⟩
+    refine ⟨original.1,V,op.mem_nhds pv,op,fun x hx => (sub hx).1.contDiffWithinAt,
+      fun x hx => ⟨?_,(sub hx).2.2.1⟩⟩
     · intro bad
       have slope := (sub hx).2.1
       rw [bad] at slope
       simp at slope
-    · filter_upwards [localData] with x hx
-      refine ⟨hx.2.2.2,?_⟩
-      rw [closure_eq_self_union_frontier]
-      rw [mem_union,hx.2.2.1,hx.2.2.2]
-      grind
-  refine ⟨n,s,unit,equation,translate,localData.mono fun _ hx => hx.2.1,?_⟩
+  refine ⟨n,s,unit,equation,localData.mono (fun _ hx => hx.2.2.2),translate,
+    localData.mono (fun _ hx => hx.2.1),?_⟩
   intro v
   have origin : (C p).1 = 0 := by simp [atBase]
   have dφ : HasFDerivAt φ (0 : H →L[ℝ] ℝ) (C p).1 := by
@@ -394,6 +391,19 @@ lemma normalGraphEquation [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]
   change fderiv ℝ (fun x => φ (C x).1 - (C x).2) p v = _
   erw [grad]
   simp [vertical]
+
+lemma normalGraphEquation [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]
+    {D : Set X} {p : X} {r : X → ℝ} (original : oriented ∞ D p r) :
+    ∃ (n : X) (s : X → ℝ), ‖n‖ = 1 ∧ oriented ∞ D p s ∧
+      (∀ x t, s (x + t • n) = s x - t) ∧
+      (∀ᶠ x in 𝓝 p, fderiv ℝ s x n = -1) ∧ ∀ v, fderiv ℝ s p v = -⟪n,v⟫ := by
+  obtain ⟨n,s,unit,equation,negative,translate,slope,gradient⟩ := levelGraphEquation original.1
+  refine ⟨n,s,unit,⟨equation,?_⟩,translate,slope,gradient⟩
+  filter_upwards [original.2,negative,(local_data equation).2.2.2] with x sign neg edge
+  have inside := sign.1.trans neg
+  refine ⟨inside,?_⟩
+  rw [closure_eq_self_union_frontier,mem_union,inside,edge]
+  grind
 
 lemma verticalDerivatives [NormedSpace ℝ X] {n : X} {s : X → ℝ}
     (translate : ∀ x t, s (x + t • n) = s x - t) (x : X) (t : ℝ) :

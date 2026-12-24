@@ -97,6 +97,32 @@ lemma normal_factor (h : oriented ∞ U p r) (k : oriented ∞ U p s)
 
 -- The normal covectors are proportional along the boundary. Differentiate
 -- their two-by-two minors there, without dividing functions off the boundary.
+lemma tangentHessianScale (h : p054_l20 ∞ M p r) (k : p054_l20 ∞ M p s)
+    (hu : fderiv ℝ r p u = 1) (v : E) (hv : v ∈ definition_2_2_3 r p)
+    (w : E) (hw : w ∈ definition_2_2_3 r p) :
+    p058_l58 s p v w = fderiv ℝ s p u * p058_l58 r p v w := by
+  let A (f : E → ℝ) (y : E) (x : E) := fderiv ℝ f x y
+  have d {f : E → ℝ} (hf : p054_l20 ∞ M p f) (y : E) :
+      HasFDerivAt (A f y) ((p058_l58 f p).flip y) p := by
+    have c : ContDiffAt ℝ 1 (fderiv ℝ f) p := (local_data hf).1.fderiv_right (WithTop.coe_le_coe.mpr le_top)
+    simpa [A,p058_l58] using
+      (c.differentiableAt (by simp)).hasFDerivAt.clm_apply (hasFDerivAt_const y p)
+  have det := ((d h u).mul (d k w)).sub ((d h w).mul (d k u))
+  have t := tangent_of_vanish h hv det.differentiableAt (by
+    filter_upwards [definer_near h,definer_near k] with x hx hy
+    intro m
+    have a : fderiv ℝ r x u • w - fderiv ℝ r x w • u ∈ definition_2_2_3 r x :=
+      p059_l60 _ w u
+    rw [exercise_2_2_3 (hx m) (hy m)] at a
+    change fderiv ℝ s x _ = 0 at a
+    simpa [A,smul_eq_mul] using a)
+  have sw := hw
+  rw [exercise_2_2_3 h k] at sw
+  change fderiv ℝ s p w = 0 at sw
+  change fderiv ℝ r p w = 0 at hw
+  rw [det.fderiv] at t
+  simpa [A,hu,hw,sw,smul_eq_mul,sub_eq_zero] using t
+
 lemma tangent_hessian_factor (h : oriented ∞ U p r) (k : oriented ∞ U p s) :
     ∃ a : ℝ, 0 < a ∧ ∀ v ∈ definition_2_2_3 r p, ∀ w ∈ definition_2_2_3 r p,
       p058_l58 s p v w = a * p058_l58 r p v w := by
@@ -105,28 +131,7 @@ lemma tangent_hessian_factor (h : oriented ∞ U p r) (k : oriented ∞ U p s) :
     fun e => ne (ContinuousLinearMap.ext fun x => DFunLike.congr_fun e x)
   obtain ⟨u,hu⟩ := LinearMap.surjective hn 1
   change fderiv ℝ r p u = 1 at hu
-  refine ⟨_,normal_factor h k hu,fun v hv w hw => ?_⟩
-  let A (f : E → ℝ) (y : E) (x : E) := fderiv ℝ f x y
-  have d {f : E → ℝ} (hf : oriented ∞ U p f) (y : E) :
-      HasFDerivAt (A f y) ((p058_l58 f p).flip y) p := by
-    have c : ContDiffAt ℝ 1 (fderiv ℝ f) p := (local_data hf.1).1.fderiv_right (WithTop.coe_le_coe.mpr le_top)
-    simpa [A,p058_l58] using
-      (c.differentiableAt (by simp)).hasFDerivAt.clm_apply (hasFDerivAt_const y p)
-  have det := ((d h u).mul (d k w)).sub ((d h w).mul (d k u))
-  have t := tangent_of_vanish h.1 hv det.differentiableAt (by
-    filter_upwards [definer_near h.1,definer_near k.1] with x hx hy
-    intro m
-    have a : fderiv ℝ r x u • w - fderiv ℝ r x w • u ∈ definition_2_2_3 r x :=
-      p059_l60 _ w u
-    rw [exercise_2_2_3 (hx m) (hy m)] at a
-    change fderiv ℝ s x _ = 0 at a
-    simpa [A,smul_eq_mul] using a)
-  have sw := hw
-  rw [exercise_2_2_3 h.1 k.1] at sw
-  change fderiv ℝ s p w = 0 at sw
-  change fderiv ℝ r p w = 0 at hw
-  rw [det.fderiv] at t
-  simpa [A,hu,hw,sw,smul_eq_mul,sub_eq_zero] using t
+  exact ⟨_,normal_factor h k hu,tangentHessianScale h.1 k.1 hu⟩
 
 lemma scale_test {a b : ℝ} (ha : 0 < a) (strong : Bool) :
     test strong (a*b) ↔ test strong b := by

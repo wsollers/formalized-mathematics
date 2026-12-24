@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 256 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 222 source records
+[issue register](coverage/issues.json) tracks the 221 source records
 that remain open.
 
 ## Source inventory
@@ -18,7 +18,7 @@ counts each source item once, excluding helpers and aliases.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 326 | 18 | 31 |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 327 | 18 | 30 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1707** | **103** | **222** |
+| **Total** | **371 of 371 exercise headings** | **1708** | **103** | **221** |
 
 ## Chapter00
 
@@ -73,8 +73,8 @@ and versions for Hausdorff spaces and bounded domains, respectively.
 
 The 375 records cover all 122 exercise headings, including 32 lettered
 parts under 13 headings. The 155 exercise records also distinguish separate
-claims, corrections and counterexamples. Of those records 135 have proof
-drafts, four reuse other results and 16 are open.
+claims, corrections and counterexamples. Of those records 136 have proof
+drafts, four reuse other results and 15 are open.
 
 The drafts distinguish continuation on a common patch from extension on
 the entire original set. They include Hartogs figures and the triangle,
@@ -328,6 +328,14 @@ The supplied proof of [Exercise 2.3.22](Chapter02/Levi.lean) (p. 78,
 a local defining function. Its differential stays nonzero near the regular
 point. The complex second derivative changes sign when both arguments
 are multiplied by i, so the Levi form vanishes there.
+
+The supplied proof of [Exercise 2.3.23](Chapter02/Collars.lean) (p. 78,
+`exercise_2_3_23`) works for all complex lines through the point.
+An isolated intersection would put a punctured disc on one side
+by connectedness. Levi flatness gives the graph calculation of §2.5
+on either side. Translate the disc along the inward normal. The rims
+stay in a compact subset where the logarithmic barrier is bounded.
+Comparison with a constant contradicts divergence at the centers.
 
 The supplied proof of the [interval comparison criterion](Chapter02/Comparison.lean)
 in §2.4 (p. 78, `p078_l36`) derives the affine form of a harmonic function

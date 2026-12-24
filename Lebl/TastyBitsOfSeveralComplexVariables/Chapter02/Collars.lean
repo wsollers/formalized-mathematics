@@ -1,5 +1,6 @@
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Deformation
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Transport
+import Mathlib.Analysis.Normed.Module.Connected
 
 noncomputable section
 namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
@@ -534,5 +535,200 @@ theorem exercise_2_5_16_positive [FiniteDimensional ℂ X] (domain : p066_l69 fa
 abbrev PositiveDefinerChange := @exercise_2_5_16_positive
 
 end LocalBarrier
+
+section FlatLines
+
+open scoped ContDiff
+variable {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℂ X]
+  {M : Set X} {p : X} {s : X → ℝ}
+
+-- Vanishing is independent even of the choice of side. The multiplier
+-- relating the two Hessians need not be positive for this argument.
+private lemma flatEquation [FiniteDimensional ℂ X]
+    (flat : p077_l44 M) (level : p054_l20 ∞ M p s) :
+    ∀ v : p064_l110 s p, p066_l71 s p v = 0 := by
+  obtain ⟨r,other,zero⟩ := flat p level.1
+  have regular : (fderiv ℝ r p).toLinearMap ≠ 0 := fun h =>
+    (local_data other).2.1 (ContinuousLinearMap.ext fun v => DFunLike.congr_fun h v)
+  obtain ⟨u,hu⟩ := LinearMap.surjective regular 1
+  change fderiv ℝ r p u = 1 at hu
+  rintro ⟨v,hv,hiv⟩
+  change v ∈ definition_2_2_3 s p at hv
+  change Complex.I • v ∈ definition_2_2_3 s p at hiv
+  rw [exercise_2_2_3 level other] at hv hiv
+  have value := zero ⟨v,hv,hiv⟩
+  change (p066_l90 r p v v).re = 0 at value
+  change (p066_l90 s p v v).re = 0
+  rw [p068_l03,tangentHessianScale other level hu v hv v hv,
+    tangentHessianScale other level hu _ hiv _ hiv,← mul_add,mul_div_assoc,
+    ← p068_l03,value,mul_zero]
+
+private lemma flatGraph [FiniteDimensional ℂ X] (flat : p077_l44 M) (hp : p ∈ M) :
+    ∃ (n : X) (s : X → ℝ), ‖n‖ = 1 ∧ p054_l20 ∞ M p s ∧
+      (∀ x t, s (x + t • n) = s x - t) ∧
+      ∀ᶠ x in 𝓝 p, fderiv ℝ s x n = -1 ∧ ∀ v : p064_l110 s x, p066_l71 s x v = 0 := by
+  letI : InnerProductSpace ℝ X := InnerProductSpace.complexToReal
+  obtain ⟨r,other,_⟩ := flat p hp
+  obtain ⟨n,s,unit,level,_,shift,slope,_⟩ := levelGraphEquation other
+  obtain ⟨smooth,_,zero,_⟩ := local_data level
+  have valid : ∀ᶠ y in 𝓝 p, s y = 0 → p054_l20 ∞ M y s := by
+    obtain ⟨_,V,hV,op,d,eq⟩ := level
+    filter_upwards [hV] with y hy
+    exact fun sy => ⟨(eq y hy).2.mpr sy,V,op.mem_nhds hy,op,d,eq⟩
+  have project : Tendsto (fun x => x + s x • n) (𝓝 p) (𝓝 p) := by
+    have c : ContinuousAt (fun x => x + s x • n) p :=
+      continuousAt_id.add (smooth.continuousAt.smul continuousAt_const)
+    simpa only [zero,zero_smul,add_zero] using c.tendsto
+  refine ⟨n,s,unit,level,shift,?_⟩
+  filter_upwards [slope,project.eventually valid] with x hx near
+  have graph := near (by rw [shift,sub_self])
+  obtain ⟨first,second⟩ := verticalDerivatives shift x (s x)
+  refine ⟨hx,fun v => ?_⟩
+  have tangent : v.val ∈ p064_l110 s (x + s x • n) := by
+    change fderiv ℝ s (x + s x • n) v = 0 ∧ fderiv ℝ s (x + s x • n) (Complex.I • v.val) = 0
+    rw [first]
+    exact v.property
+  simpa only [p066_l71,p068_l03,second] using flatEquation flat graph ⟨v.val,tangent⟩
+
+-- Radial retraction gives the punctured closed disc as a continuous
+-- image of the punctured plane.
+private lemma puncturedDisc {r : ℝ} (hr : 0 < r) :
+    IsPreconnected (closedBall (0 : ℂ) r \ {0}) := by
+  let scale (z : ℂ) := min 1 (r / ‖z‖)
+  let retract (z : ℂ) := scale z • z
+  have cont : ContinuousOn retract ({0}ᶜ : Set ℂ) := by
+    unfold retract scale
+    exact (continuousOn_const.inf (continuousOn_const.div continuous_norm.continuousOn
+      (fun z hz => norm_ne_zero_iff.mpr hz))).smul continuousOn_id
+  have image : retract '' ({0}ᶜ : Set ℂ) = closedBall 0 r \ {0} := by
+    ext z
+    constructor
+    · rintro ⟨w,hw,rfl⟩
+      have pos := norm_pos_iff.mpr (show w ≠ 0 from hw)
+      have lower : 0 < scale w := lt_min zero_lt_one (div_pos hr pos)
+      refine ⟨?_,smul_ne_zero lower.ne' (show w ≠ 0 from hw)⟩
+      rw [mem_closedBall,dist_zero_right]
+      unfold retract
+      rw [norm_smul,Real.norm_eq_abs,abs_of_pos lower]
+      exact (le_div_iff₀ pos).mp (min_le_right _ _)
+    · rintro ⟨hz,nz⟩
+      rw [mem_closedBall,dist_zero_right] at hz
+      have pos := norm_pos_iff.mpr (show z ≠ 0 from nz)
+      have eq : scale z = 1 := min_eq_left ((one_le_div pos).mpr hz)
+      exact ⟨z,nz,by simp [retract,eq]⟩
+  rw [← image]
+  exact (isConnected_compl_singleton_of_one_lt_rank (by simp) (0:ℂ)).isPreconnected.image
+    retract cont
+
+-- Translate the disc a short distance along the normal. Its rims
+-- stay in a compact part of the negative side, whereas the value
+-- of the logarithmic barrier at its center grows without bound.
+private lemma negativeDiscImpossible [FiniteDimensional ℂ X] {n : X}
+    (smooth : ContDiffAt ℝ ∞ s p) (zero : s p = 0)
+    (unit : ‖n‖ = 1) (shift : ∀ x t, s (x + t • n) = s x - t)
+    (near : ∀ᶠ x in 𝓝 p, fderiv ℝ s x n = -1 ∧ leviTest false s x)
+    (v : X) (side : ∀ᶠ z in 𝓝[≠] (0 : ℂ), s (line p v z) < 0) : False := by
+  obtain ⟨B,_,estimate⟩ := p096_l88 smooth unit near
+  let A : ℝ := 3^4 * B^2 / 4 + 1
+  have large : 3^4 * B^2 / 4 ≤ A := (lt_add_one _).le
+  have regular : ∀ᶠ x in 𝓝 p, ContDiffAt ℝ 2 s x :=
+    (smooth.of_le (WithTop.coe_le_coe.mpr le_top : 2 ≤ (∞ : WithTop ℕ∞))).eventually (by simp)
+  obtain ⟨V,sub,opened,pv⟩ := _root_.mem_nhds_iff.mp (regular.and estimate)
+  let D := V ∩ {x | s x < 0}
+  have cont : ContinuousOn s V := fun _ hx => (sub hx).1.continuousAt.continuousWithinAt
+  have openD : IsOpen D := cont.isOpen_inter_preimage opened (isOpen_Iio (a := 0))
+  have twice : ContDiffOn ℝ 2 (definerBarrier s A) D := by
+    intro x hx
+    have logTerm := ((sub hx.1).1.neg.log (neg_pos.mpr (show s x < 0 from hx.2)).ne').neg
+    exact (logTerm.add (contDiffAt_const.mul (contDiffAt_id.norm_sq ℂ))).contDiffWithinAt
+  have psh := nonnegativeTrace openD twice fun x hx c =>
+    (p097_l112 (sub hx.1).1 hx.2 (sub hx.1).2.2 large c).2
+  let lift (y : ℂ × ℝ) := line (p + y.2 • n) v y.1
+  have move : Continuous lift := by unfold lift line; fun_prop
+  have stay : ∀ᶠ y in 𝓝 (0 : ℂ × ℝ), lift y ∈ V :=
+    move.continuousAt.eventually (opened.mem_nhds (by simpa [lift,line] using pv))
+  have below : ∀ᶠ y in 𝓝 (0 : ℂ × ℝ), y.1 ≠ 0 → s (line p v y.1) < 0 :=
+    (continuousAt_fst (p := (0 : ℂ × ℝ))).eventually
+      (show ∀ᶠ z in 𝓝 (0 : ℂ), z ≠ 0 → s (line p v z) < 0 from
+        eventually_nhdsWithin_iff.mp side)
+  obtain ⟨r,hr,small⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (stay.and below)
+  have inside (z : ℂ) (hz : z ∈ closedBall (0 : ℂ) r) (t : ℝ) (ht : t ∈ Icc 0 r)
+      (nonzero : z ≠ 0 ∨ 0 < t) : lift (z,t) ∈ D := by
+    have close : (z,t) ∈ closedBall (0 : ℂ × ℝ) r := by
+      rw [mem_closedBall,Prod.dist_eq,max_le_iff]
+      exact ⟨mem_closedBall.mp hz,by simpa [Real.dist_eq,abs_of_nonneg ht.1] using ht.2⟩
+    refine ⟨(small close).1,?_⟩
+    change s (lift (z,t)) < 0
+    rw [show lift (z,t) = line p v z + t • n by unfold lift line; dsimp; abel,shift]
+    by_cases ne : z = 0
+    · simpa [line,ne,zero] using nonzero.resolve_left (not_not.mpr ne)
+    · exact sub_neg.mpr (((small close).2 ne).trans_le ht.1)
+  let rims := sphere (0 : ℂ) r ×ˢ Icc 0 r
+  have rim : MapsTo lift rims D := fun y hy =>
+    inside y.1 (sphere_subset_closedBall hy.1) y.2 hy.2
+      (.inl (ne_of_mem_sphere hy.1 hr.ne'))
+  have compact : IsCompact rims := (isCompact_sphere _ _).prod isCompact_Icc
+  obtain ⟨K,bound⟩ := compact.bddAbove_image (twice.continuousOn.comp move.continuousOn rim)
+  let t := min r (Real.exp (-K-1))
+  have pos : 0 < t := lt_min hr (Real.exp_pos _)
+  have ht : t ∈ Icc 0 r := ⟨pos.le,min_le_left _ _⟩
+  have upper : definerBarrier s A (line (p + t • n) v 0) ≤ K := by
+    apply EReal.coe_le_coe_iff.mp
+    exact (psh.2.2 (p + t • n) v).2.2 0 r hr
+      (fun z hz => inside z hz t ht (.inr pos)) (fun _ => K) continuousOn_const
+      (InnerProductSpace.harmonicOnNhd_const K) (fun z hz => EReal.coe_le_coe (bound ⟨(z,t),⟨hz,ht⟩,rfl⟩))
+      0 (mem_ball_self hr)
+  simp only [definerBarrier,line,zero_smul,add_zero,shift,zero,zero_sub,neg_neg] at upper
+  have logBound := (Real.log_le_iff_le_exp pos).mpr (min_le_right r (Real.exp (-K-1)))
+  have nonnegative : 0 ≤ A * ‖p + t • n‖^2 := by unfold A; positivity
+  linarith
+
+-- Exercise 2.3.23 (supplied proof). The argument works for every
+-- complex line through p, in particular for a tangent line.
+theorem exercise_2_3_23 [FiniteDimensional ℂ X] (flat : p077_l44 M)
+    (hp : p ∈ M) {v : X} (hv : v ≠ 0) :
+    ∃ᶠ x in 𝓝[≠] p, x ∈ range (line p v) ∩ M := by
+  obtain ⟨n,s,unit,level,shift,near⟩ := flatGraph flat hp
+  obtain ⟨smooth,_,zero,_⟩ := local_data level
+  obtain ⟨_,V,hV,op,d,eq⟩ := level
+  intro isolated
+  have through : Tendsto (line p v) (𝓝 0) (𝓝 p) := by
+    simpa [line] using (line_diff p v).continuous.continuousAt (x := 0) |>.tendsto
+  have avoid := through.eventually (eventually_nhdsWithin_iff.mp isolated)
+  obtain ⟨r,hr,small⟩ := Metric.nhds_basis_closedBall.mem_iff.mp
+    ((through.eventually (show ∀ᶠ x in 𝓝 p, x ∈ V from hV)).and avoid)
+  let P := closedBall (0 : ℂ) r \ {0}
+  have cont : ContinuousOn (s ∘ line p v) P := d.continuousOn.comp
+    (line_diff p v).continuous.continuousOn (fun _ h => (small h.1).1)
+  have nonzero (z : ℂ) (hz : z ∈ P) : s (line p v z) ≠ 0 := by
+    intro heq
+    have ne : line p v z ≠ p := by
+      simpa only [line,ne_eq,add_eq_left] using smul_ne_zero (show z ≠ 0 from hz.2) hv
+    exact (small hz.1).2 ne ⟨⟨z,rfl⟩,(eq _ (small hz.1).1).2.mpr heq⟩
+  have punctured : P ∈ 𝓝[≠] (0 : ℂ) :=
+    inter_mem (mem_nhdsWithin_of_mem_nhds (closedBall_mem_nhds _ hr)) self_mem_nhdsWithin
+  by_cases negative : ∃ z ∈ P, s (line p v z) < 0
+  · obtain ⟨a,ha,below⟩ := negative
+    refine negativeDiscImpossible smooth zero unit shift ?_ v ?_
+    · filter_upwards [near] with x hx using ⟨hx.1,((p077_l45 s x).mp hx.2).1⟩
+    · filter_upwards [punctured] with z hz
+      by_contra! above
+      obtain ⟨w,hw,zeroAt⟩ := (puncturedDisc hr).intermediate_value ha hz cont
+        (show (0 : ℝ) ∈ Icc _ _ from ⟨below.le,above⟩)
+      exact nonzero w hw zeroAt
+  · refine negativeDiscImpossible smooth.neg (by simp [zero]) (n := -n)
+      (by simpa using unit) ?_ ?_ v ?_
+    · intro x t
+      simp only [smul_neg,← neg_smul,shift]
+      ring
+    · filter_upwards [near] with x hx
+      exact ⟨by simp [fderiv_fun_neg,hx.1],((p077_l45 s x).mp hx.2).2⟩
+    · filter_upwards [punctured] with z hz
+      exact neg_neg_of_pos (lt_of_le_of_ne (le_of_not_gt fun h => negative ⟨z,hz,h⟩)
+        (nonzero z hz).symm)
+
+abbrev NonisolatedFlatLines := @exercise_2_3_23
+
+end FlatLines
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02

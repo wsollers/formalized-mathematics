@@ -23,7 +23,6 @@
     {"id":"p073_l19","pdf":[73,74],"lines":[19,8],"issue":"No verification of the implicit graph jets after the mixed and square correction."},
     {"id":"p075_l16","pdf":[75,75],"lines":[16,23],"issue":"No explicit local obstruction to convexifying all nearby points."},
     {"id":"p075_l24","pdf":[75,75],"lines":[24,33],"issue":"The local extension direction and the converse global holomorphic separation are unresolved."},
-    {"id":"exercise_2_3_23","pdf":[78,78],"lines":[12,13],"issue":"Missing local complex leaves or a substitute tangency argument for a smooth, not necessarily analytic, hypersurface."},
     {"id":"exercise_2_3_24","pdf":[78,78],"lines":[14,16],"issue":"False in complex dimension one: the nonempty unit disc has zero complex tangent spaces. Empty opens also require exclusion. A farthest-point proof needs nonemptiness and dimension at least two."},
     {"id":"p080_l52","pdf":[80,80],"lines":[52,53],"issue":"A real spherical Poisson formula and its boundary limit remain outside the planar argument."},
     {"id":"exercise_2_5_3","pdf":[91,91],"lines":[24,25],"issue":"The dimension restriction is missing: the punctured complex plane satisfies the hull condition. Separate records give the counterexample and the result in dimension at least two."},
