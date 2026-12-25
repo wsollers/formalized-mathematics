@@ -68,8 +68,11 @@ private theorem rowSeparation (outer inner : Bool) {x y : RowPoint} (different :
   cases outer <;> cases x <;> cases z <;> simp_all [k,size] <;>
     cases inner <;> cases y <;> simp_all [k,size] <;> omega
 
-private theorem rowHausdorff (outer : Bool) : @T2Space RowPoint (rowTopology outer) :=
-  ⟨fun _ _ different => rowSeparation outer outer different⟩
+private theorem rowHausdorff (outer : Bool) : @T2Space RowPoint (rowTopology outer) := by
+  letI := rowTopology outer
+  constructor
+  intro x y different
+  exact rowSeparation outer outer different
 
 private abbrev commonRows := rowTopology true ⊔ rowTopology false
 private theorem leafInside {U : Set RowPoint} (opened : IsOpen[commonRows] U)
