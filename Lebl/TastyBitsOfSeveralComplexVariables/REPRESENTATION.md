@@ -766,6 +766,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   version uses an explicit reflection on the second domain. The basis
   sum is a net of finite sums; uniform convergence uses Dini on diagonal
   tails, not just a bound on the complete absolute sum.
+- On p. 165, `smoothSurfaceMeasure` pulls normalized Hausdorff measure
+  back to `Surface U` under its inclusion in Euclidean coordinates.
+  The dimension is 2n − 1, and `BoundaryArea.flat_area` fixes the
+  normalization on isometric copies of the model hyperplane. Local
+  graphs prove finiteness and full support independently of any chart
+  choice. The ball calculation below uses its own polar construction.
 - `Surface U` is the frontier subtype. `Hardy` closes the submodule of
   genuine continuous traces in boundary L². The input `P z` represents
   the conjugate of a Poisson density. `DirichletData` records its
