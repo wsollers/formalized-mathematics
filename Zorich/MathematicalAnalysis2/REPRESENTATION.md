@@ -1956,3 +1956,8 @@ L(A) gives the continuous linear term. The remainder from the corrected
 version of (10.38) is o(h) at zero and therefore also along the admissible
 nonzero increments of Definition 1. Uniqueness identifies L(A) with the
 differential at A.
+
+PDF 86:7–9. When Ah = hA, moving h past the i factors on its right
+turns Aⁿ⁻ⁱhAⁱ into Aⁿh. All n+1 positions give the same term. Cancelling
+n+1 against (n+1)! gives the nth term of (10.37) multiplied on the right
+by h. Summing yields L(A)h = (exp A)h.

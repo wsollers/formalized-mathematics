@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3.1, §10.3.2 and §10.3.3 through the differential of the exponential
-(printed pp. 1–69, PDF 18:1–86:6). The next passage begins at PDF 86:7.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3.1, §10.3.2 and §10.3.3 through commuting increments in Example 7
+(printed pp. 1–69, PDF 18:1–86:9). The next passage begins at PDF 86:10.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -39,8 +39,8 @@ Unreviewed material is outside the current counts.
 | §10.2.4 Problems and exercises | 77 | 15 | 1 | 1 | 17 |
 | §10.3.1 Mappings differentiable at a point | 78–79 | 13 | 0 | 0 | 13 |
 | §10.3.2 The general rules for differentiation | 79–80 | 3 | 0 | 0 | 3 |
-| §10.3.3 Some examples through the differential of the exponential | 80–86 | 31 | 0 | 2 | 33 |
-| Cumulative | 18–86 | 721 | 16 | 34 | 771 |
+| §10.3.3 Some examples through commuting increments in Example 7 | 80–86 | 32 | 0 | 2 | 34 |
+| Cumulative | 18–86 | 722 | 16 | 34 | 772 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -736,6 +736,9 @@ The original record `formula_10_38` remains open.
 [ExponentialDifferential](Chapter10/ExponentialDifferential.lean) identifies
 the differential at every operator with the linear term of (10.38), using
 the corrected limit at zero.
+
+[CommutingExponentialIncrement](Chapter10/CommutingExponentialIncrement.lean)
+sums the terms of L(A)h when A and h commute.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
