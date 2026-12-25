@@ -41,6 +41,32 @@ theorem exercise_4_2_1_smooth (a c : ℝ) (n : ℕ) :
 
 abbrev MonomialsSmooth := exercise_4_2_1_smooth
 
+theorem exercise_4_2_1 (a c : ℝ) (n k : ℕ) (h : k ≤ n) :
+    DerivativeOn univ (monomial a c n) k =
+      monomial a (c * n.factorial / ((n-k).factorial:ℝ)) (n-k) := by
+  induction k with
+  | zero =>
+    simp [derivativeOnZero, Nat.factorial_ne_zero]
+  | succ k previous =>
+    rw [derivativeOnSucc, previous (by omega), monomialStep]
+    have remaining : n - k = n - (k + 1) + 1 := by omega
+    have factorial : ((n - k).factorial : ℝ) =
+        ((n - k : ℕ) : ℝ) * ((n - (k + 1)).factorial : ℝ) := by
+      rw [remaining, Nat.factorial_succ, Nat.cast_mul]
+    rw [factorial, show n - k - 1 = n - (k + 1) by omega]
+    -- The factor introduced by differentiation cancels one factorial step.
+    have positive : (0 : ℝ) < ((n - k : ℕ) : ℝ) := by
+      exact_mod_cast (show 0 < n - k by omega)
+    congr 1
+    field_simp
+
+abbrev MonomialDerivativeByFactorials := exercise_4_2_1
+
+theorem monomialAtCenter (a c : ℝ) (n : ℕ) :
+    DerivativeOn univ (monomial a c n) n a = n.factorial*c := by
+  rw [exercise_4_2_1 _ _ _ _ le_rfl]
+  simp [monomial,mul_comm]
+
 end
 
 end Tao.Analysis2.Chapter04

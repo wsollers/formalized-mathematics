@@ -1195,6 +1195,9 @@ Exercise 4.2.1 proves smoothness of c(x−a)ⁿ by induction on the
 order of differentiability. The first derivative has coefficient cn
 and degree n−1. At n = 0 natural subtraction leaves degree zero
 and the coefficient vanishes, so the same induction handles constants.
+For k + 1 ≤ n, the new coefficient gains the factor n−k, which is
+positive and cancels the leading factor in (n−k)!. This gives
+c n!/(n−k−1)! at the next order. At k = n the derivative is n! c.
 Evaluating the differentiated expansion at the center leaves the
 kth monomial contribution.
 The proof of polynomial analyticity translates by the binomial formula
