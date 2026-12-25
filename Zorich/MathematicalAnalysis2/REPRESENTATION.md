@@ -1720,3 +1720,9 @@ zero. For sufficiently small nonzero increments, the little-o bound with
 tolerance one bounds the remainder by ‖h‖. The interior hypothesis makes these
 increments admissible. Both terms of the expansion therefore tend to zero.
 Substituting h = y − x proves continuity of the given mapping at x.
+
+PDF 79:27–28. The source recalls the case of real functions. A self-contained
+witness is the absolute value function. Use tolerance 1/2 in the remainder
+estimate and a small positive h. Adding the two equations (10.31) for h and
+−h eliminates the linear terms. The two remainders must sum to 2h, although
+each has magnitude at most h/2.
