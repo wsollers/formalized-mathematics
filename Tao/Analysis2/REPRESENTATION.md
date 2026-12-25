@@ -1251,7 +1251,12 @@ In Exercise 4.2.8(a), s > 0 makes the inner interval nonempty.
 Inclusion gives a−r ≤ b−s and b+s ≤ a+r. These bounds give
 |a−b| ≤ r−s, and s > 0 gives r−s < r. We may therefore take
 a real radius strictly between the center distance and the original
-radius. The majorant in Exercise 4.2.7 gives absolute
+radius. In part (b) evaluate the expansion at a + (r−ε). The terms
+tend to zero, so eventually their magnitudes are below one. Add one
+to the sum of the earlier magnitudes to obtain a common positive
+bound C. Division by (r−ε)ⁿ gives the coefficient estimate.
+
+The majorant in Exercise 4.2.7 gives absolute
 convergence for each new coefficient and a bound uniform in its order
 after rescaling. For the final interchange, insert zero entries for
 m>n. The absolute row totals come from the binomial formula applied

@@ -3,7 +3,7 @@ import Tao.Analysis2.Chapter04.NestedExpansions
 import Tao.Analysis2.Chapter04.TaylorCoefficients
 import Tao.Analysis1.Chapter08.DoubleSums
 
-/-! Exercise 4.2.8(b–d), PDF 85–86. The coefficient bounds use the
+/-! Exercise 4.2.8(c–d), PDF 85–86. The coefficient bounds use the
 comparison series of Exercise 4.2.7 at the distance between centers. -/
 
 namespace Tao.Analysis2.Chapter04
@@ -14,19 +14,6 @@ open Set Filter Topology Tao.Analysis1.Chapter07 Tao.Analysis1.Chapter08
 open scoped ENNReal
 
 variable {a b r s ε R C : ℝ} {E : Set ℝ} {f : ℝ → ℝ} {c : ℕ → ℝ}
-
-theorem exercise_4_2_8_b (h : Expansion E f a r c) (hε : 0 < ε) (he : ε < r) :
-    ∃ C > 0, ∀ n, |c n| ≤ C * (r-ε)⁻¹^n := by
-  have hp := sub_pos.mpr he
-  have hx : a+(r-ε) ∈ centered a r := by constructor <;> linarith [h.1]
-  obtain ⟨C,hC,hb⟩ := Tao.Analysis1.Chapter06.ConvergentMajorant _
-    (show Tao.Analysis1.Chapter06.Converges (terms a c (a+(r-ε))) from
-      ⟨0,exercise_7_2_3 ⟨_,h.2.2.2 _ hx⟩⟩)
-  refine ⟨C,hC,fun n => ?_⟩
-  rw [inv_pow,← div_eq_mul_inv,le_div_iff₀ (pow_pos hp _)]
-  simpa [terms,PowerTerm,definition_4_1_1,abs_mul,abs_pow,abs_of_pos hp] using hb n
-
-abbrev OriginalCoefficientBound := @exercise_4_2_8_b
 
 def translatedSeries (c : ℕ → ℝ) (a b : ℝ) (m i : ℕ) :=
   c (i+m) * translated a b (i+m) m
