@@ -983,6 +983,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   A tuple of roots need not lie in the variety. Finiteness and
   surjectivity refer to the actual fibers. This construction fits
   inside any prescribed neighborhood of a point in the pure germ.
+- In `VectorSheets.Frame`, the projection uses the first block of the
+  inverse affine coordinates. The sets `over` and `piece` live in the
+  original ambient space. The former restricts the actual variety to
+  the specified base set. The latter takes the closure of a component
+  relative to the full open cylinder. The graph dimension and regular
+  locus are defined for arbitrary sets, independently of analyticity.
 - Corollary 6.6.3 uses a finite family in one open neighborhood
   of the base point. Each member is a pure hypersurface with
   connected regular locus. The empty germ uses an empty family.
