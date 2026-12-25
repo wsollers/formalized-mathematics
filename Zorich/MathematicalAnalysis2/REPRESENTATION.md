@@ -2296,3 +2296,11 @@ opposite pairs. Expand the derivatives in this basis. Writing
 τ = ⟨e₃,e₂′⟩ gives e₂′ = −k e₁ + τ e₃ and e₃′ = −τ e₂. This derives
 the plus sign in the gap between the two terms on PDF 90:24–27
 from the sign in the third equation.
+
+PDF 90:31–32. Use the angular velocity interpretation of Exercise 5.
+The vector τ e₁ + k e₃ has cross product with each frame vector equal
+to that vector’s derivative with respect to arc length. Its component
+along the tangent is τ. Since e₃ is the unit normal to the osculating
+plane, the length |τ| of its derivative measures the speed at which
+that plane turns. This calculation uses the frame at positive
+curvature established in the preceding formulas.

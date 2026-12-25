@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3.1–§10.3.4 and §10.3.5 through Exercise 6(c) formulas
-(printed pp. 1–73, PDF 18:1–90:30). The next passage begins at PDF 90:31.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3
+(printed pp. 1–73, PDF 18:1–90:32). The next passage begins at PDF 90:33.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -41,8 +41,8 @@ Unreviewed material is outside the current counts.
 | §10.3.2 The general rules for differentiation | 79–80 | 3 | 0 | 0 | 3 |
 | §10.3.3 Some examples | 80–87 | 42 | 0 | 2 | 44 |
 | §10.3.4 The partial derivatives of a mapping | 87–88 | 10 | 0 | 0 | 10 |
-| §10.3.5 Problems and exercises through Exercise 6(c) formulas | 88–90 | 33 | 0 | 5 | 38 |
-| Cumulative | 18–90 | 775 | 16 | 39 | 830 |
+| §10.3.5 Problems and exercises | 88–90 | 34 | 0 | 5 | 39 |
+| Cumulative | 18–90 | 776 | 16 | 39 | 831 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -882,6 +882,10 @@ as a unit vector.
 and three derivative formulas in Exercise 6(c) where curvature is
 positive. The claim at every point remains open with a verified
 straight-line counterexample.
+
+[GeometricTorsion](Chapter10/GeometricTorsion.lean) identifies torsion
+as the signed rate of rotation of the Frenet frame about its tangent.
+This completes the source pass for §10.3.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
