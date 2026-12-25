@@ -1082,6 +1082,13 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   detect the precise drop in the number of distinct intersections
   in the chosen disc. The linear height takes value one on the
   chosen vector. It need not annihilate the other basis vectors.
+- The correction on p. 192 uses `frameFor B i` to swap slot i and slot
+  zero before splitting off the height. The lemmas `frameBase` and
+  `frameHeight` identify every coordinate with one of the original
+  dual coordinates of B. Each `CoordinateDisc` contains just the
+  origin of the central fiber as a zero and has a zero-free vertical
+  boundary. The common neighborhood lies inside every cylinder.
+  The simultaneous zero set is intersected with X.
 - In Example 6.6.4 the prepared cylinder contains every
   root of each fiber polynomial. The discriminant inverse
   image can be empty. Only the nonempty case is assigned a
