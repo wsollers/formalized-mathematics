@@ -1,7 +1,7 @@
 import Tao.Analysis2.Chapter04.RealAnalytic
 import Tao.Analysis2.Chapter04.IteratedDerivative
 
-/-! Definition 4.2.4 and Proposition 4.2.6 (PDF 82–83), Exercise 4.2.3 (PDF 85). -/
+/-! Proposition 4.2.6 and Corollary 4.2.7 (PDF 82–83), Exercise 4.2.3 (PDF 85). -/
 
 namespace Tao.Analysis2.Chapter04
 
@@ -11,24 +11,6 @@ open Set Filter Topology Tao.Analysis1.Chapter07 Tao.Analysis1.Chapter10
 open scoped ENNReal
 
 variable {a x r : ℝ} {c : ℕ → ℝ} {E : Set ℝ} {f : ℝ → ℝ}
-
-def definition_4_2_4_smooth (E : Set ℝ) (f : ℝ → ℝ) := ∀ k, DifferentiableTimes E f k
-
-abbrev SmoothOn := definition_4_2_4_smooth
-
-theorem p082_l34 (E : Set ℝ) (f : ℝ → ℝ) (k : ℕ) :
-    DerivativeOn E f 0 = f ∧ DifferentiableTimes E f 0 ∧
-    DerivativeOn E f (k+1) = derivWithin (DerivativeOn E f k) E ∧
-    (DifferentiableTimes E f (k+1) ↔
-      (∀ x ∈ E, RelativeDifferentiable E f x) ∧ DifferentiableTimes E (derivWithin f E) k) := by
-  refine ⟨derivativeOnZero E f, fun _ h => by omega, derivativeOnSucc E f k, ?_⟩
-  constructor
-  · exact fun h => ⟨h 0 (by omega),fun j hj => h (j+1) (by omega)⟩
-  · rintro ⟨h,h'⟩ (_|j) hj
-    · exact h
-    · exact h' j (by omega)
-
-abbrev RecursiveDerivativeRules := p082_l34
 
 theorem Expansion.restrict (h : Expansion E f a r c) :
     Expansion (centered a r) f a r c := ⟨h.1,Subset.rfl,h.2.2⟩

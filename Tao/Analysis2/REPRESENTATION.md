@@ -1170,6 +1170,10 @@ The closure condition excludes isolated points. In a neighborhood
 of x, an interval ending at x witnesses that condition directly.
 For k = 0 the condition on earlier derivatives is empty. For k = 1
 it is exactly relative differentiability of the original function.
+For k + 1 orders, split off order zero. The remaining requirements
+are precisely the first k orders for the derivative, since iterating
+j times on f′ agrees with iterating j + 1 times on f. Smoothness
+quantifies this condition over all natural orders.
 
 Differentiating a local expansion uses Theorem 4.1.6(d). At interior
 points restriction to the original domain preserves slopes. Iterating

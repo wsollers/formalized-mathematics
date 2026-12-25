@@ -58,6 +58,32 @@ theorem onceDifferentiable (E : Set ℝ) (f : ℝ → ℝ) :
     rw [zero, derivativeOnZero]
     exact h
 
+theorem p082_l34 (E : Set ℝ) (f : ℝ → ℝ) (k : ℕ) :
+    DerivativeOn E f 0 = f ∧ DifferentiableTimes E f 0 ∧
+    DerivativeOn E f (k+1) = derivWithin (DerivativeOn E f k) E ∧
+    (DifferentiableTimes E f (k+1) ↔
+      (∀ x ∈ E, RelativeDifferentiable E f x) ∧ DifferentiableTimes E (derivWithin f E) k) := by
+  refine ⟨derivativeOnZero E f, fun j below => (Nat.not_lt_zero j below).elim,
+    derivativeOnSucc E f k, ?_⟩
+  -- After the first differentiation, order j for f' is order j+1 for f.
+  have shift (j : ℕ) : DerivativeOn E (derivWithin f E) j = DerivativeOn E f (j+1) := rfl
+  constructor
+  · intro higher
+    refine ⟨higher 0 (Nat.succ_pos k), ?_⟩
+    intro j below
+    rw [shift]
+    exact higher (j+1) (Nat.succ_lt_succ below)
+  · rintro ⟨first, remaining⟩ (_ | j) below
+    · exact first
+    · rw [← shift]
+      exact remaining j (Nat.lt_of_succ_lt_succ below)
+
+abbrev RecursiveDerivativeRules := p082_l34
+
+def definition_4_2_4_smooth (E : Set ℝ) (f : ℝ → ℝ) := ∀ k, DifferentiableTimes E f k
+
+abbrev SmoothOn := definition_4_2_4_smooth
+
 end
 
 end Tao.Analysis2.Chapter04
