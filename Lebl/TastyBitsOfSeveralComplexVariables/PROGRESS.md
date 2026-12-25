@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 394 modules and the book aggregate is
+The build target for all 395 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 82 source records
 that remain open.
@@ -28,10 +28,10 @@ no separate entries.
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 279 | 17 | 10 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 148 | 13 | 5 |
-| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 149 | 3 | 12 |
+| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 150 | 3 | 12 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1884** | **107** | **82** |
+| **Total** | **371 of 371 exercise headings** | **1885** | **107** | **82** |
 
 ## Chapter00
 
@@ -2808,7 +2808,7 @@ extensions, use a smooth partition of unity as on p. 221, taken on
 the open union of their windows. The manifold need not be closed.
 The same argument (`p219_l03_patches`) reduces the general case
 to simultaneous smooth extension in the parameters at boundary
-points. This half-space step remains open.
+points.
 
 The supplied [reflection coefficients](AppendixC/ReflectionMoments.lean)
 (`p219_l03_moments`) reproduce every mixed derivative at the face.
@@ -2816,9 +2816,17 @@ Use a row of the inverse Vandermonde matrix to correct one moment
 at a time. Dilating the negative nodes makes every lower absolute
 moment of the new block small enough for a geometric bound. In a
 multilinear derivative, group terms by the slots containing normal
-components and apply the corresponding moment identity. To finish
-`p219_l03`, the reflected functions still need to be localized,
-differentiated under the sum and joined smoothly to the given ones.
+components and apply the corresponding moment identity.
+
+The [half-space extension](AppendixC/ReflectionSeries.lean)
+(`p219_l03_reflections`) uses a smooth cutoff in the given window.
+Each derivative of the resulting map is bounded on the closed
+half-space by compactness. On the opposite side sum the reflected
+maps. Differentiate in the interior and pass to the boundary by
+continuity using the uniform bounds from the absolute moments.
+The matching derivatives glue at every order, giving a single
+smooth extension near the chosen point. It remains to apply this
+supplied result to both maps of every boundary chart for `p219_l03`.
 
 The [general partition of unity](AppendixC/Integration.lean) for
 `p221_l42_general` uses the union of all ambient chart windows.

@@ -1496,6 +1496,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   derivative the reflection scales the normal component in each
   argument and leaves the tangential component unchanged. This
   identity concerns evaluation at a face fixed by the reflections.
+- The two closed sides in `ReflectionSeries` are given by a real
+  continuous linear functional `height`. An axis of height one
+  determines the projection onto a transverse line. The proof works
+  with any such axis. The local extension in `p219_l03_reflections`
+  allows a finite-dimensional real normed source and a Banach target,
+  so it applies to vector-valued charts and complex-valued functions.
 - Tangent arguments are real; the coefficient algebra is the exterior
   algebra of the dual of their complexification. `Smooth U k` uses finite
   sums of homogeneous constants multiplied by smooth scalar functions.
