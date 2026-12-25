@@ -90,13 +90,17 @@ lemma closedNear (a : EquationsAt p Y) : Below p (closure Y) Y := by
     ((o.eventually_mem j).and (((d f i).continuousOn.continuousAt (o.mem_nhds j)).eventually_ne ne))
   exact n ((e _ b).mp y f i)
 
-/-- Remove the other local components. The chosen sheet then consists
-of regular points of X, so a separation must choose one side for it. -/
-lemma classify (o : IsOpen H) (v : IsOpen D) (dis : ∀ x ∈ Reg X, x ∈ H → x ∉ D)
-    (cover : Reg X ⊆ H ∪ D) (a : EquationsAt p Y) (m : p ∈ Y)
+/-- Select one regular point whose side in any separation contains
+the given local irreducible component in its closure. Removing the
+other germs supplies such a point even at a singular center. -/
+def HasRegularWitness (X Y : Set (Space n)) (p : Space n) :=
+  ∃ q ∈ Reg X, ∀ H D, IsOpen H → IsOpen D → (∀ x ∈ Reg X, x ∈ H → x ∉ D) →
+    Reg X ⊆ H ∪ D → q ∈ H → Below p Y (closure (Reg X ∩ H))
+
+lemma regularWitness (a : EquationsAt p Y) (m : p ∈ Y)
     (irr : ¬ ReducibleGerm Y p) (other : EquationsAt p R)
     (proper : ¬ Below p Y R) (eq : X =ᶠ[𝓝 p] (Y ∪ R : Set (Space n))) :
-    Below p Y (closure (Reg X ∩ H)) ∨ Below p Y (closure (Reg X ∩ D)) := by
+    HasRegularWitness X Y p := by
   obtain ⟨k,V,Z,_,j,_,b,d,_,same⟩ := irreducibleRepresentative a m irr univ_mem
   have pureY : PureGerm p Y k := ⟨V,Z,j,b,same,d⟩
   have good : ∀ᶠ z in 𝓝 p, EquationsAt z R ∧ X =ᶠ[𝓝 z] (Y ∪ R : Set (Space n)) :=
@@ -118,16 +122,24 @@ lemma classify (o : IsOpen H) (v : IsOpen D) (dis : ∀ x ∈ Reg X, x ∈ H →
       Below p Y (closure (Reg X ∩ S)) := by
     have inc := closure_minimal (s.trans (closure_mono (inter_subset_inter_left S reg))) isClosed_closure
     exact below.trans (.of_forall fun _ h => inc h)
-  rcases cover (reg hq) with left|right
-  · exact Or.inl (transfer (sideDense conn (fun z h => (g z h).1) (fun _ i => (sub i).1) o v
-      (fun _ i => dis _ (reg i)) (reg.trans cover) ⟨q,hq,left⟩))
-  exact Or.inr (transfer (sideDense conn (fun z h => (g z h).1) (fun _ i => (sub i).1) v o
-    (fun _ i d h => dis _ (reg i) h d) (reg.trans (cover.trans (union_comm _ _).subset)) ⟨q,hq,right⟩))
+  refine ⟨q,reg hq,?_⟩
+  intro H D o v dis cover left
+  exact transfer (sideDense conn (fun z h => (g z h).1) (fun _ i => (sub i).1) o v
+    (fun _ i => dis _ (reg i)) (reg.trans cover) ⟨q,hq,left⟩)
 
-lemma dichotomy (o : IsOpen H) (v : IsOpen D) (dis : ∀ x ∈ Reg X, x ∈ H → x ∉ D)
-    (cover : Reg X ⊆ H ∪ D)
-    {s : Finset (Set (Space n))} (data : Pieces p X s) (ir : Irredundant p s)
-    (i : Y ∈ s) : Below p Y (closure (Reg X ∩ H)) ∨ Below p Y (closure (Reg X ∩ D)) := by
+lemma classify (o : IsOpen H) (v : IsOpen D) (dis : ∀ x ∈ Reg X, x ∈ H → x ∉ D)
+    (cover : Reg X ⊆ H ∪ D) (a : EquationsAt p Y) (m : p ∈ Y)
+    (irr : ¬ ReducibleGerm Y p) (other : EquationsAt p R)
+    (proper : ¬ Below p Y R) (eq : X =ᶠ[𝓝 p] (Y ∪ R : Set (Space n))) :
+    Below p Y (closure (Reg X ∩ H)) ∨ Below p Y (closure (Reg X ∩ D)) := by
+  obtain ⟨q,j,side⟩ := regularWitness a m irr other proper eq
+  rcases cover j with left|right
+  · exact Or.inl (side H D o v dis cover left)
+  exact Or.inr (side D H v o (fun x i d h => dis x i h d)
+    (cover.trans (union_comm _ _).subset) right)
+
+lemma pieceWitness {s : Finset (Set (Space n))} (data : Pieces p X s)
+    (ir : Irredundant p s) (i : Y ∈ s) : HasRegularWitness X Y p := by
   classical
   obtain ⟨a,m,r⟩ := data.1 Y i
   let t := s.erase Y
@@ -145,10 +157,20 @@ lemma dichotomy (o : IsOpen H) (v : IsOpen D) (dis : ∀ x ∈ Reg X, x ∈ H �
     · exact ⟨Y,i,h⟩
     exact ⟨T,Finset.mem_of_mem_erase j,h⟩
   have ana (T) (j : T ∈ t) := (data.1 T (Finset.mem_of_mem_erase j)).1
-  refine classify o v dis cover a m r (finiteUnionEquations t ana) ?_ eq
+  refine regularWitness a m r (finiteUnionEquations t ana) ?_ eq
   intro sub
   obtain ⟨T,j,h⟩ := PureEnvelope.capture a m r t id ana sub
   exact (Finset.mem_erase.mp j).1 (ir Y i T (Finset.mem_of_mem_erase j) h).symm
+
+lemma dichotomy (o : IsOpen H) (v : IsOpen D) (dis : ∀ x ∈ Reg X, x ∈ H → x ∉ D)
+    (cover : Reg X ⊆ H ∪ D)
+    {s : Finset (Set (Space n))} (data : Pieces p X s) (ir : Irredundant p s)
+    (i : Y ∈ s) : Below p Y (closure (Reg X ∩ H)) ∨ Below p Y (closure (Reg X ∩ D)) := by
+  obtain ⟨q,j,side⟩ := pieceWitness data ir i
+  rcases cover j with left|right
+  · exact Or.inl (side H D o v dis cover left)
+  exact Or.inr (side D H v o (fun x i d h => dis x i h d)
+    (cover.trans (union_comm _ _).subset) right)
 
 lemma avoids (o : IsOpen H) (dis : ∀ x ∈ Reg X, x ∈ H → x ∉ D)
     (m : p ∈ H) : p ∉ closure (Reg X ∩ D) := by

@@ -1063,6 +1063,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   parametrization. Only the zero set is prescribed. The principal
   complex power chooses one root and the translates run through
   every choice.
+- Exercise 6.7.7 translates the center to zero to apply Theorem
+  6.7.4. After translating back, the fixed representative Z has
+  `U ∩ closure Z = Z`. For every target the curve Y is a strict
+  subset of Z and a subvariety of that same U. Irreducibility is
+  global. Both `GlobalDimension Y 1` and `PureDimension Y 1` hold.
+  The case of coincident points allows any line through the origin.
 - The proof supplied for Exercise 6.7.11 uses preparation,
   division and the determinant of the Sylvester matrix. It
   chooses the parameter neighborhood by intersecting a small

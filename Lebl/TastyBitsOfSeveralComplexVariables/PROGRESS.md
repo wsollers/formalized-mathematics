@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 364 modules and the book aggregate is
+The build target for all 366 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 91 source records
+[issue register](coverage/issues.json) tracks the 90 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 206 | 5 | 17 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 122 | 2 | 0 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 274 | 17 | 12 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 275 | 17 | 11 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 142 | 13 | 9 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1859** | **107** | **91** |
+| **Total** | **371 of 371 exercise headings** | **1860** | **107** | **90** |
 
 ## Chapter00
 
@@ -2263,6 +2263,23 @@ on the whole restricted subvariety in arbitrary dimension.
 The analytic disc on p. 195 (`p195_l07`) is now constructed
 for locally irreducible curves in every ambient dimension.
 The map is a topological embedding even at a singular point.
+
+Exercise 6.7.7 (p. 196, `exercise_6_7_7`) uses the local
+parametrization theorem as requested. Fix its product neighborhood
+and [lift a line](Chapter06/LineLift.lean) through the projected
+center and target. The projection remains open at each point by
+repeating preparation with the same vertical plane. Thus the lift
+has no isolated points, even when the line lies in the discriminant.
+
+To select a [component through the target](Chapter06/CurveComponents.lean),
+the argument on p. 194 now retains a regular point whose side of any
+separation accumulates on the chosen local germ. Take the relative
+closure of its regular component. The line coordinate has finite
+fibers, so Exercise 1.2.21 rules out regular dimension two or more.
+Properness gives a minimum of its modulus over the component. At a
+positive minimum its reciprocal would have a maximum on the disc
+of p. 195. Constancy would contradict finite fibers. The unique
+point over zero is therefore on the curve.
 
 Exercise 6.7.8 (`exercise_6_7_8_counterexample`) fails even
 when the representative can be unbounded. On the surface
