@@ -122,7 +122,7 @@ theorem problem_8_1_127_clopen :
     apply preconnectedSpace_iff_clopen.mpr
     intro U both
     by_cases hit : ∞ ∈ U
-    · exact .inr (compl_eq_empty_iff.mp (empty both.compl (not_not.mpr hit)))
+    · exact .inr (compl_empty_iff.mp (empty both.compl (not_not.mpr hit)))
     · exact .inl (empty both hit)
 abbrev ConnectedOnePointExactlyNoNonemptyCompactClopens := @problem_8_1_127_clopen
 
