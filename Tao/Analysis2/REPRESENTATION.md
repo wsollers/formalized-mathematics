@@ -1342,6 +1342,10 @@ Choose N using Sₙ → 0 before fixing y. In the sum of N + 1 + k
 terms, retain the terms through N. For the next k terms replace
 |Sₙ₊₁| by its upper bound ε. Letting k tend to infinity gives the
 same cutoff N for every y in [0,1).
+For each fixed n, yⁿ and yⁿ⁺¹ both tend to one. Thus the finite
+sum tends to zero. Adding εyᴺ⁺¹ gives an upper bound tending to ε.
+The weighted error is nonnegative and eventually below this bound
+on [0,1), so its upper limit there is at most ε.
 Taking half of a prescribed tolerance proves convergence directly and
 gives the displayed upper limit.
 

@@ -8,7 +8,7 @@ namespace Tao.Analysis2.Chapter04
 
 noncomputable section
 
-open Set Filter
+open Set Filter Topology
 
 variable {d : ℕ → ℝ} {D y : ℝ}
 
@@ -73,6 +73,38 @@ theorem p089_l03 {ε : ℝ} (hd : NumericalSeriesSumsTo d D) (hε : 0 < ε) :
   exact mul_le_mul_of_nonneg_right bound.le (weightNonneg hy _)
 
 abbrev FiniteAbelErrorAndTail := @p089_l03
+
+/-- Each fixed weight tends to zero at one. There are only N + 1
+terms before the tail, so the limit passes through the finite sum. -/
+theorem p089_l11 (d : ℕ → ℝ) (D : ℝ) (N : ℕ) (ε : ℝ) :
+    Tendsto (fun y => (∑ n ∈ Finset.range (N+1), weightedError d D y n) + ε*y^(N+1))
+      (𝓝 (1:ℝ)) (𝓝 ε) := by
+  have powers (n : ℕ) : Tendsto (fun y : ℝ => y^n) (𝓝 1) (𝓝 1) := by
+    simpa using (tendsto_id (x := 𝓝 (1:ℝ))).pow n
+  have term (n : ℕ) : Tendsto (fun y => weightedError d D y n) (𝓝 1) (𝓝 0) := by
+    simpa only [weightedError, weight, sub_self, mul_zero] using
+      ((powers n).sub (powers (n+1))).const_mul |remainder d D (n+1)|
+  have initial := tendsto_finsetSum (Finset.range (N+1)) (fun n _ => term n)
+  simpa only [Finset.sum_const_zero, zero_add, mul_one] using
+    initial.add ((powers (N+1)).const_mul ε)
+
+abbrev FiniteAbelErrorLimit := p089_l11
+
+/-- The displayed upper limit on PDF 89 is at most the tolerance
+used to choose the cutoff. -/
+theorem abelUpperLimitBound {ε : ℝ} (hd : NumericalSeriesSumsTo d D) (positive : 0 < ε) :
+    limsup (errorTotal d D) (𝓝[Ico (0:ℝ) 1] 1) ≤ ε := by
+  haveI := right_nhdsWithin_Ico_neBot (show (0:ℝ) < 1 by norm_num)
+  obtain ⟨N, bound⟩ := p089_l03 hd positive
+  have limit := (p089_l11 d D N ε).mono_left (nhdsWithin_le_nhds (s := Ico (0:ℝ) 1))
+  have lower : IsBoundedUnder (· ≥ ·) (𝓝[Ico (0:ℝ) 1] 1) (errorTotal d D) := by
+    refine ⟨0, eventually_map.mpr ?_⟩
+    filter_upwards [self_mem_nhdsWithin] with y hy
+    exact (abs_nonneg _).trans (p088_l32 hd hy).2
+  refine le_trans ?_ limit.limsup_eq.le
+  apply limsup_le_limsup _ lower.isCoboundedUnder_le limit.isBoundedUnder_le
+  filter_upwards [self_mem_nhdsWithin] with y hy
+  exact bound y hy
 
 end
 

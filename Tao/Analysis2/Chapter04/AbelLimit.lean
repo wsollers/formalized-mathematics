@@ -11,16 +11,6 @@ open Set Filter Topology Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
 
 variable {d : ℕ → ℝ} {D : ℝ}
 
-theorem p089_l11 (d : ℕ → ℝ) (D : ℝ) (N : ℕ) (ε : ℝ) :
-    Tendsto (fun y => Prefix (weightedError d D y) (N+1) + ε*y^(N+1))
-      (𝓝 (1:ℝ)) (𝓝 ε) := by
-  have hc : Continuous (fun y => Prefix (weightedError d D y) (N+1) + ε*y^(N+1)) := by
-    unfold Prefix definition_7_2_2_prefix weightedError weight
-    fun_prop
-  simpa [Prefix,definition_7_2_2_prefix,weightedError,weight] using hc.tendsto 1
-
-abbrev FiniteAbelErrorLimit := p089_l11
-
 theorem p089_l20 (hd : SumsTo d D) :
     Tendsto (errorTotal d D) (𝓝[Ico (0:ℝ) 1] 1) (𝓝 0) := by
   apply Metric.tendsto_nhds.mpr
