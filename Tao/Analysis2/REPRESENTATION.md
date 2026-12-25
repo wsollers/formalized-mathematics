@@ -1256,8 +1256,13 @@ nonzero denominator before dividing the unit circle equality.
 
 On the open principal interval cosine is positive. The tangent endpoint
 limits and intermediate value theorem give a bijection, whose inverse
-derivative follows from Volume I. Integrate the geometric series at the
-negative square on a compact subinterval. Apply the normalized Abel
+derivative follows from Volume I. For Exercise 4.7.9 substitute
+−t² in the geometric series. Use the monomial integral of Theorem
+4.1.6(e) with degree 2n and coefficient (−1)ⁿ. Corollary 3.6.2
+gives the integral on any compact subinterval of (−1,1), and
+the primitive identifies it with the arctangent difference.
+For x < 0, integrate from x to zero and negate the ordered
+partial sums. Apply the normalized Abel
 limit at the squared variable, then use finite alternating bounds for
 the two strict estimates. Only the separate check of the printed decimal
 uses numerical bounds on Lean’s π.

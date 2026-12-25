@@ -343,6 +343,10 @@ Both facts are proved.
 
 All twelve exercises of §4.6 are proved. All ten exercises of §4.7 are proved.
 Euler’s formula resolves the noninjectivity remark on PDF 101.
+Exercise 4.7.9 (`exercise_4_7_9_series`) uses the local Riemann
+area and ordered sums to integrate the geometric series. The
+specialization to arctangent still uses Exercise 4.7.8, whose
+inverse function proof depends on Volume I.
 
 All 43 exercises of Chapter 4 are covered.
 
