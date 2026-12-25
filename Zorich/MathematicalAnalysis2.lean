@@ -140,3 +140,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.PolynomialMultiplication
 import Zorich.MathematicalAnalysis2.Chapter10.ProjectionComposition
 import Zorich.MathematicalAnalysis2.Chapter10.DifferentialAtPoint
 import Zorich.MathematicalAnalysis2.Chapter10.UniqueDifferential
+import Zorich.MathematicalAnalysis2.Chapter10.DerivativeMapping

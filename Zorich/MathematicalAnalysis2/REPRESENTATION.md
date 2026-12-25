@@ -1708,3 +1708,9 @@ for all sufficiently small nonzero t. The ratio in footnote 1 times ‖h‖ is
 constantly ‖L h‖ there and tends to zero. Linearity handles h = 0. This proves
 uniqueness and also the literal equality (`p078_l44`) afterwards, because both
 differences vanish.
+
+PDF 79:13–23. The input to the derivative function is a point of the subtype E,
+so choosing the pointwise differentials does not assign arbitrary values outside E.
+The codomain is the space of continuous linear transformations from §10.2.3.
+The pointwise property in Definition 2 characterizes this function uniquely.
+The definition imposes no continuity assumption on the dependence on x.
