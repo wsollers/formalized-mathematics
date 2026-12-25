@@ -1175,9 +1175,14 @@ are precisely the first k orders for the derivative, since iterating
 j times on f′ agrees with iterating j + 1 times on f. Smoothness
 quantifies this condition over all natural orders.
 
-Differentiating a local expansion uses Theorem 4.1.6(d). At interior
-points restriction to the original domain preserves slopes. Iterating
-gives the rising product and factorial formulas. Evaluating at the
+For Proposition 4.2.6, follow Exercise 4.2.3 by induction on the
+order k. Differentiate the local expansion by Theorem 4.1.6(d).
+Absolute convergence of the derivative series gives convergence of
+its ordered partial sums by comparison. Theorem 4.1.6(a) then gives
+the radius bound for the next step on the entire original interval.
+At interior points restriction to the original domain preserves
+slopes. Iterating gives the rising product and factorial formulas.
+Evaluating at the
 center leaves the kth monomial contribution, as in Exercise 4.2.1.
 The proof of polynomial analyticity translates by the binomial formula
 first. The independent Taylor computation then checks its coefficients.

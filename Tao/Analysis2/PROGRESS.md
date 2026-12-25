@@ -374,6 +374,9 @@ The proof of the recursive rules (`p082_l34`) splits off the first
 derivative and shifts the remaining orders by one.
 Example 4.2.5 (`example_4_2_5`) computes both derivatives of |x|³
 including at zero and rules out a third derivative there.
+Proposition 4.2.6 (`proposition_4_2_6`, also Exercise 4.2.3)
+now uses the volume's ordered-series comparison throughout the
+induction on the number of differentiations.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places
