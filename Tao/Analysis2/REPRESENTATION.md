@@ -1095,8 +1095,12 @@ the magnitude at N times qⁿ. Compare with the geometric series,
 then restore the finite initial segment using the identity
 for a sum over a range of length k+n. At x = 1 the center
 calculation applies directly.
-At the center all positive-degree terms vanish. For the endpoint
-examples changing the constant coefficient leaves both convergence
+Above distance one the consecutive ratios eventually exceed
+one. The magnitudes from then on are at least the first positive
+magnitude in that tail, contradicting the necessary condition
+that the summands of a convergent series tend to zero.
+
+For the endpoint examples changing the constant coefficient leaves both convergence
 tests unchanged. The four patterns use geometric, harmonic, reflected
 harmonic and reciprocal-square coefficients.
 

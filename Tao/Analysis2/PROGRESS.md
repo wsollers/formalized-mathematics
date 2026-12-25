@@ -339,7 +339,10 @@ two root tests in this volume. The ratio limit in Example 4.1.7
 and cancellation at each noncentral argument. For
 `example_4_1_7_inner`, iteration of the eventual ratio bound
 and geometric comparison give absolute convergence of the
-tail, then convergence of the full series.
+tail, then convergence of the full series. In
+`example_4_1_7_outer`, the terms stay bounded away from zero,
+so the series diverges. The radius calculation in Example 4.1.7
+now depends only on results in this book and Mathlib.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places

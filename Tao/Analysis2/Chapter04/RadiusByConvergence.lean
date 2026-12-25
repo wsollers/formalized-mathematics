@@ -1,5 +1,4 @@
 import Tao.Analysis2.Chapter04.WeightedPowerRatios
-import Tao.Analysis1.Chapter07.Boundary
 
 /-! Example 4.1.7 (PDF 81). Recover the radius from convergence and
 divergence, having established them independently by the ratio test. -/
@@ -8,15 +7,38 @@ namespace Tao.Analysis2.Chapter04
 
 noncomputable section
 
-open Filter Topology Set Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
+open Filter Topology
 open scoped ENNReal
 
+/-- If the absolute ratios tend to a number greater than one,
+the magnitudes eventually increase from a strictly positive value. -/
+lemma ratioTestDivergence {u : ℕ → ℝ} {L : ℝ} (nonzero : ∀ i, u i ≠ 0)
+    (ratios : Tendsto (absoluteRatios u) atTop (𝓝 L)) (above : 1 < L) :
+    ¬ Tendsto u atTop (𝓝 0) := by
+  obtain ⟨N, bound⟩ := eventually_atTop.1 (ratios.eventually (lt_mem_nhds above))
+  have increasing (n : ℕ) (hn : N ≤ n) : |u N| ≤ |u n| := by
+    induction n, hn using Nat.le_induction with
+    | base => exact le_rfl
+    | succ n hn previous =>
+      have step := (lt_div_iff₀ (abs_pos.mpr (nonzero n))).mp (bound n hn)
+      rw [one_mul] at step
+      exact previous.trans step.le
+  intro tends
+  obtain ⟨M, small⟩ := eventually_atTop.1
+    (Metric.tendsto_nhds.mp tends |u N| (abs_pos.mpr (nonzero N)))
+  have close := small (max N M) (le_max_right ..)
+  rw [Real.dist_eq, sub_zero] at close
+  exact close.not_ge (increasing _ (le_max_left ..))
+
 theorem example_4_1_7_outer (x : ℝ) (h : 1 < |x-1|) :
-    SeriesDiverges (terms 1 (fun n => n) x) := by
-  have hx : x ≠ 1 := by rintro rfl; norm_num at h
-  have he := ((EqualEnvelopes ..).mp (example_4_1_7_ratio hx)).2
-  exact fun hc => (corollary_7_5_3_b 1 (indexTailNonzero hx)
-    ((EReal.coe_lt_coe_iff.mpr h).trans_eq he.symm)).1 ((drop_iff _ 1).mpr hc)
+    ¬ Chapter03.NumericalSeriesConverges (terms 1 (fun n => n) x) := by
+  have away : x ≠ 1 := by rintro rfl; norm_num at h
+  intro converges
+  apply ratioTestDivergence (indexTailNonzero away) (example_4_1_7_ratio away) h
+  have tail := (numericalTermsTendToZero converges).comp (tendsto_add_atTop_nat 1)
+  apply tail.congr
+  intro i
+  rw [Function.comp_apply, indexTail, Nat.add_comm 1 i]
 
 abbrev WeightedPowersDivergeOutside := example_4_1_7_outer
 
