@@ -354,6 +354,11 @@ For part (d) (`exercise_4_1_2_d`), comparison with a telescoping
 series gives the reciprocal-square example. Both endpoint
 calculations use the ordered sum predicate from Chapter 3.
 
+Definition 4.2.1 (`definition_4_2_1`) now uses the ordered
+power series of §4.1. The interval makes the center interior,
+and Theorem 4.1.6(a) proves the radius bound from convergence
+throughout that interval.
+
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places
 in the text. The exact decimal prefix differs in its last digit.

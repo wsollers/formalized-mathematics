@@ -31,7 +31,7 @@ theorem finiteExpansion (hr : 0 < r) (hs : centered b r ⊆ E) (n : ℕ)
   refine expansionOfSums hr hs fun x hx => ?_
   apply tendsto_const_nhds.congr'
   filter_upwards [eventually_ge_atTop (n+1)] with k hk
-  rw [h x hx,Prefix,definition_7_2_2_prefix]
+  rw [h x hx]
   refine Eq.trans ?_ (Finset.sum_subset (Finset.range_mono hk)
     (f := terms b (truncated n c) x) ?_)
   · refine Finset.sum_congr rfl fun m hm => ?_

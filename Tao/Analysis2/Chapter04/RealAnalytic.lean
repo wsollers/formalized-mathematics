@@ -1,7 +1,8 @@
 import Tao.Analysis2.Chapter04.PowerSeriesDerivative
+import Tao.Analysis2.Chapter04.PowerExpansion
 import Tao.Analysis1.Chapter07.Boundary
 
-/-! Definition 4.2.1, Example 4.2.2, Remark 4.2.13 and Exercise 4.2.2
+/-! Local differentiability, Example 4.2.2, Remark 4.2.13 and Exercise 4.2.2
 (PDF 82, 84–85). -/
 
 namespace Tao.Analysis2.Chapter04
@@ -12,46 +13,6 @@ open Set Filter Topology Tao.Analysis1.Chapter07
 open scoped ENNReal
 
 variable {a x r : ℝ} {c : ℕ → ℝ} {E : Set ℝ} {f : ℝ → ℝ}
-
-abbrev centered (a r : ℝ) := Ioo (a-r) (a+r)
-
-theorem memCentered : x ∈ centered a r ↔ |x-a| < r := by
-  rw [abs_lt]
-  exact ⟨fun h => ⟨by linarith [h.1],by linarith [h.2]⟩,
-    fun h => ⟨by linarith [h.1],by linarith [h.2]⟩⟩
-
-def Expansion (E : Set ℝ) (f : ℝ → ℝ) (a r : ℝ) (c : ℕ → ℝ) :=
-  0 < r ∧ centered a r ⊆ E ∧ ENNReal.ofReal r ≤ Radius c ∧
-    ∀ x ∈ centered a r, SumsTo (terms a c x) (f x)
-
-def definition_4_2_1 (E : Set ℝ) (f : ℝ → ℝ) (a : ℝ) := ∃ r c, Expansion E f a r c
-
-abbrev RealAnalyticAt := definition_4_2_1
-
-def definition_4_2_1_on (E : Set ℝ) (f : ℝ → ℝ) :=
-  IsOpen E ∧ ∀ a ∈ E, RealAnalyticAt E f a
-
-abbrev RealAnalyticOn := definition_4_2_1_on
-
-theorem radiusLowerBound (a : ℝ) (h : ∀ x ∈ centered a r, SeriesConverges (terms a c x)) :
-    ENNReal.ofReal r ≤ Radius c := by
-  by_contra! hn
-  obtain ⟨s,hs,h₁,h₂⟩ := ENNReal.lt_iff_exists_real_btwn.mp hn
-  have he : |a+s-a| = s := by rw [add_sub_cancel_left,abs_of_nonneg hs]
-  exact theorem_4_1_6_a (a := a) (x := a+s) (c := c) (by rwa [he])
-    (h (a+s) (memCentered.mpr (he.trans_lt (ENNReal.ofReal_lt_ofReal_iff'.mp h₂).1)))
-
-theorem expansionOfSums (hr : 0 < r) (hs : centered a r ⊆ E)
-    (h : ∀ x ∈ centered a r, SumsTo (terms a c x) (f x)) : Expansion E f a r c :=
-  ⟨hr,hs,radiusLowerBound a (fun x hx => ⟨_,h x hx⟩),h⟩
-
-theorem Expansion.interior (h : Expansion E f a r c) : a ∈ interior E :=
-  mem_interior_iff_mem_nhds.mpr (Filter.mem_of_superset
-    (Ioo_mem_nhds (by linarith [h.1] : a-r < a) (by linarith [h.1] : a < a+r)) h.2.1)
-
-theorem Expansion.inside (h : Expansion E f a r c) (hx : x ∈ centered a r) :
-    x ∈ convergenceInterval a c :=
-  lt_of_lt_of_le ((ENNReal.ofReal_lt_ofReal_iff h.1).mpr (memCentered.mp hx)) h.2.2.1
 
 theorem Expansion.derivative (h : Expansion E f a r c) (hx : x ∈ centered a r) :
     HasDerivAt f (PowerSeriesSum a (derivativeCoefficients c) x) x := by

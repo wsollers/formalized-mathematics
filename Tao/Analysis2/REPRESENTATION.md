@@ -1128,10 +1128,14 @@ minus one. The constant coefficient has no effect on either test.
 ## §4.2 Real analyticity and Taylor coefficients
 
 An `Expansion` retains the domain, center, positive radius and
-coefficient sequence. It records the radius inequality and convergence
-to the stated function at every point of the open interval. Convergence
-on that entire interval already forces the inequality by Theorem
-4.1.6(a). The geometric example at a≠1 has coefficients (1−a)⁻ⁿ⁻¹.
+coefficient sequence. Since r > 0, the interval is a neighborhood
+of a inside E. Each x in the interval has ordered partial sums
+through degree N−1 tending to f(x). The series radius must be at
+least r. Otherwise a finite s strictly between that radius and r
+would give divergence at a+s by Theorem 4.1.6(a). The definition
+on all of E retains the explicit openness hypothesis.
+
+The geometric example at a≠1 has coefficients (1−a)⁻ⁿ⁻¹.
 Remark 4.2.3 mentions complex analyticity without a specific claim.
 
 The derivative operator iterates `derivWithin` on the fixed domain.
