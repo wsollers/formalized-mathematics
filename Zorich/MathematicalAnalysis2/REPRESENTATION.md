@@ -2241,3 +2241,12 @@ To test the printed order, use columns e₃, (cos t, sin t, 0) and
 (−sin t, cos t, 0). This smooth curve in SO(3) fixes the spatial
 position e₃ of the first body axis. At zero its velocity is zero,
 but O⁻¹Ȯ applied to e₃ is −e₂.
+
+PDF 89:53–56. For a nonzero angular velocity vector use the unit
+axis u = ω/|ω|. Hold the axial projection of r fixed and rotate
+the perpendicular component through the angle |ω|t towards u × r.
+The initial vector is r. Taking the cross product with u a second
+time gives the negative perpendicular component. This identifies the
+time derivative of the sine and cosine terms with ω × r(t). Convert
+this derivative into the linear part of (10.31) as in part (d).
+If ω = 0 the same position formula gives the constant path.

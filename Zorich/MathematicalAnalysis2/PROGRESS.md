@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3.1–§10.3.4 and §10.3.5 through Exercise 5(e)
-(printed pp. 1–72, PDF 18:1–89:52). The next passage begins at PDF 89:53.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3.1–§10.3.4 and §10.3.5 through Exercise 5(f)
+(printed pp. 1–72, PDF 18:1–89:58). The next passage begins at PDF 90:1.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -41,8 +41,8 @@ Unreviewed material is outside the current counts.
 | §10.3.2 The general rules for differentiation | 79–80 | 3 | 0 | 0 | 3 |
 | §10.3.3 Some examples | 80–87 | 42 | 0 | 2 | 44 |
 | §10.3.4 The partial derivatives of a mapping | 87–88 | 10 | 0 | 0 | 10 |
-| §10.3.5 Problems and exercises through Exercise 5(e) | 88–89 | 26 | 0 | 4 | 30 |
-| Cumulative | 18–89 | 768 | 16 | 38 | 822 |
+| §10.3.5 Problems and exercises through Exercise 5(f) | 88–89 | 27 | 0 | 4 | 31 |
+| Cumulative | 18–89 | 769 | 16 | 38 | 823 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -858,6 +858,10 @@ proves skew symmetry in Exercise 5(d) with the inverse on the left.
 proves the two coordinate formulas for Exercise 5(e) and exhibits a
 smooth rotation violating the printed one. The original record
 `exercise_10_3_5_e` remains open.
+
+[RightHandedRotation](Chapter10/RightHandedRotation.lean)
+proves the velocity law of Exercise 5(f) by separating axial and
+perpendicular components.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
