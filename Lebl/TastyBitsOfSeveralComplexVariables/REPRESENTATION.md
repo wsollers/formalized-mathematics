@@ -1069,6 +1069,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   direction, and division proves the corresponding root simple.
   Exercise 6.6.7(b) separates the other intersections. The empty
   singular locus is covered separately.
+- For p. 192, `ProjectionFrame.IsProjectionTest` records the linear
+  frame, tilt, Weierstrass polynomial and joint discriminant.
+  Both radii are restricted so the polynomial represents the given
+  hypersurface along the entire sampled fiber in the open disc.
+  The finite tests cut out the singular set inside the hypersurface.
+  A separate finite presentation generates its vanishing ideal.
 - In Example 6.6.4 the prepared cylinder contains every
   root of each fiber polynomial. The discriminant inverse
   image can be empty. Only the nonempty case is assigned a

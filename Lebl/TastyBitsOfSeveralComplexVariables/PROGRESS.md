@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 355 modules and the book aggregate is
+The build target for all 356 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 94 source records
 that remain open.
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 206 | 5 | 17 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 122 | 2 | 0 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 268 | 15 | 15 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 269 | 15 | 15 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 142 | 13 | 9 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1853** | **105** | **94** |
+| **Total** | **371 of 371 exercise headings** | **1854** | **105** | **94** |
 
 ## Chapter00
 
@@ -2130,6 +2130,19 @@ The discriminant is holomorphic jointly in intercept and tilt.
 On a common smaller neighborhood, every regular point admits a
 nonvanishing discriminant and all singular points annihilate all
 of them. Exercise 6.6.4 bounds the dimension of the singular locus.
+
+The [finite selection on p. 192](Chapter06/FiniteDiscriminants.lean)
+(`p192_l25_finite`) distinguishes the generators of the vanishing
+ideal from a family of equations cutting out the singular locus.
+Noetherianity supplies the former. For the latter the supplied proof
+retains actual tilted discriminants from Theorem 6.6.5. In each family
+choose finitely many generating its ideal of germs. Every other test
+then vanishes on their common zeros near the point, initially on a
+neighborhood depending on the tilt. Baire gives a common radius on
+an open patch of tilts. The identity principle propagates vanishing
+to the whole parameter ball. Intersect the neighborhoods from the
+finite spanning family. The further assertion (`p192_l25`) about
+failure of every single generic frame remains open.
 
 Exercise 6.8.3 (`exercise_6_8_3`) uses two crossing lines in a
 smooth real hypersurface. The maximum principle on discs and

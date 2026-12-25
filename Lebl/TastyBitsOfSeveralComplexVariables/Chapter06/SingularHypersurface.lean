@@ -86,25 +86,50 @@ lemma window (p : Space (n+1)) (L : Coordinates n) {s : ℝ} (sp : 0 < s) :
   rw [start]
   exact ball_mem_nhds _ sp
 
-lemma tests {f : Space (n+1) → ℂ} (df : ∀ᶠ z in 𝓝 p, DifferentiableAt ℂ f z)
+/-- The actual projection test used on pp. 191–192. The sampled
+polynomial cuts out the variety along the entire tilted fiber in
+the preparation disc. The discriminant is evaluated at the tilt
+and the corresponding intercept. -/
+def IsProjectionTest (p : Space (n+1)) (V Y : Set (Space (n+1)))
+    (g : Space (n+1) → ℂ) : Prop :=
+  ∃ (L : Coordinates n) (e : Space n) (U : Set (Space n)) (k : ℕ)
+    (P : Space n → ℂ[X]) (s r : ℝ) (Δ : Space (n+n) → ℂ),
+    0 < s ∧ 0 < r ∧ WeierstrassPolynomial U k P ∧
+    p178_l09 (ball 0 s) (ball 0 r) (sample P) k Δ ∧
+    (∀ x ∈ ball 0 s, ∀ t ∈ ball (0:ℂ) r,
+      point x t ∈ U ∧ (affine p L (point x t,t) ∈ Y ↔ sample P (x,t) = 0)) ∧
+    ∀ z ∈ V, offset e (coords p L z) ∈ ball 0 s ∧ (coords p L z).2 ∈ ball (0:ℂ) r ∧
+      g z = Δ (offset e (coords p L z))
+
+/-- Retain all sufficiently small tilts and their common domain.
+The uniform statement is needed when extracting a finite family. -/
+lemma testFamily {f : Space (n+1) → ℂ} (df : ∀ᶠ z in 𝓝 p, DifferentiableAt ℂ f z)
     (zset : Y =ᶠ[𝓝 p] {z | f z = 0}) (order : good f p L) :
-    ∃ V ∈ 𝓝 p, ∀ y ∈ V, y ∈ Y → ∀ h : Space (n+1) → ℂ,
+    ∃ V ∈ 𝓝 p, ∃ (D : Set (Space n)) (G : Space n → Space (n+1) → ℂ),
+      Chapter00.Domain D ∧ (∀ z ∈ V, DifferentiableOn ℂ (fun e => G e z) D) ∧
+      (∀ e ∈ D, test V Y (G e) ∧ IsProjectionTest p V Y (G e)) ∧
+      ∀ y ∈ V, y ∈ Y → ∀ h : Space (n+1) → ℂ,
       (∀ᶠ z in 𝓝 y, DifferentiableAt ℂ h z ∧ (z ∈ Y → h z = 0)) →
-      fderiv ℂ h y (L (0,1)) ≠ 0 → ∃ g, test V Y g ∧ g y ≠ 0 := by
+      fderiv ℂ h y (L (0,1)) ≠ 0 → ∃ e ∈ D, G e y ≠ 0 := by
   obtain ⟨k,_,ord⟩ := order
   have da : Differentiable ℂ (affine p L) := by unfold affine; fun_prop
   have lim : Tendsto (affine p L) (𝓝 0) (𝓝 p) := by
     simpa [affine] using da.continuous.tendsto 0
   have hol : ∀ᶠ z in 𝓝 0, DifferentiableAt ℂ (f ∘ affine p L) z :=
     (lim.eventually df).mono fun _ b => b.comp _ (da _)
-  obtain ⟨m,a,r,B,Q,ap,rp,_,dense,poly,simple,eq⟩ := TiltedLines.sheetModel hol ord
+  obtain ⟨m,a,r₀,B,Q,ap,rp₀,_,dense,poly,simple,eq⟩ := TiltedLines.sheetModel hol ord
+  -- Shrink both radii to ensure the equation represents Y on the whole fiber.
+  obtain ⟨δ,pos,localEq⟩ := Metric.mem_nhds_iff.mp (lim.eventually zset)
+  let r := min r₀ δ
+  have rp : 0 < r := lt_min rp₀ pos
   obtain ⟨b,bp,sub⟩ := Metric.mem_nhds_iff.mp
-    (inter_mem (ball_mem_nhds (0:Space n) ap) (p170_l18 poly rp))
+    (inter_mem (inter_mem (ball_mem_nhds (0:Space n) ap) (ball_mem_nhds (0:Space n) pos))
+      (p170_l18 poly rp))
   let U := ball (0:Space n) b
   have dist : WeierstrassPolynomial U m Q :=
-    ⟨isOpen_ball,mem_ball_self bp,fun _ hx => poly.2.2.1 _ (sub hx).1,poly.2.2.2.1,
-      fun i hi => (poly.2.2.2.2 i hi).mono fun _ hx => (sub hx).1⟩
-  have near : U ⊆ closure B := fun _ hx => dense (sub hx).1
+    ⟨isOpen_ball,mem_ball_self bp,fun _ hx => poly.2.2.1 _ (sub hx).1.1,poly.2.2.2.1,
+      fun i hi => (poly.2.2.2.2 i hi).mono fun _ hx => (sub hx).1.1⟩
+  have near : U ⊆ closure B := fun _ hx => dense (sub hx).1.1
   have roots := fun x (hx : x ∈ U) => (sub hx).2
   obtain ⟨s,Δ,sp,valid,discr⟩ := family dist near simple rp roots
   have dc := diffCoords p L
@@ -116,16 +141,43 @@ lemma tests {f : Space (n+1) → ℂ} (df : ∀ᶠ z in 𝓝 p, DifferentiableAt
       (show (0:Space n × ℂ) ∈ U ×ˢ ball (0:ℂ) r from ⟨mem_ball_self bp,mem_ball_self rp⟩))
   have rep : ∀ᶠ y in 𝓝 p, y ∈ Y ↔ (Q (coords p L y).1).eval (coords p L y).2 = 0 := by
     filter_upwards [dom,zset] with y h t
-    have e := eq (coords p L y) ⟨(sub h.1).1,h.2⟩
+    have e := eq (coords p L y) ⟨(sub h.1).1.1,ball_subset_ball (min_le_left r₀ δ) h.2⟩
     rw [Function.comp_apply,fromCoords] at e
     exact (iff_of_eq t).trans e.symm
   let A := {y ∈ V | (coords p L y).1 ∈ U ∧ (coords p L y).2 ∈ ball (0:ℂ) r ∧
     ∀ᶠ z in 𝓝 y, z ∈ Y ↔ (Q (coords p L z).1).eval (coords p L z).2 = 0}
   have hit {e y} (he : e ∈ W) (hy : y ∈ A) : offset e (coords p L y) ∈ ball 0 s :=
     small e he y hy.1
-  refine ⟨A,?_,?_⟩
+  obtain ⟨t,tp,smallTilt⟩ := Metric.mem_nhds_iff.mp mw
+  let G (e : Space n) (z) := Δ (offset e (coords p L z))
+  refine ⟨A,?_,ball 0 t,G,⟨isOpen_ball,isConnected_ball tp⟩,?_,?_,?_⟩
   · filter_upwards [mv,dom,eventually_eventually_nhds.mpr rep] with y h t v
     exact ⟨h,t.1,t.2,v⟩
+  · intro z hz e he
+    have d : Differentiable ℂ (fun e => offset e (coords p L z)) := by
+      unfold offset axis
+      fun_prop
+    exact ((discr.1.differentiableAt (isOpen_ball.mem_nhds
+      (hit (smallTilt he) hz))).comp e (d e)).differentiableWithinAt
+  · intro e i
+    have he := smallTilt i
+    refine ⟨?_,L,e,U,m,Q,s,r,Δ,sp,rp,dist,discr,?_,fun z hz => ⟨hit he hz,hz.2.2.1,rfl⟩⟩
+    · intro z hz
+      constructor
+      · have d : Differentiable ℂ (fun z => offset e (coords p L z)) := by
+          unfold offset axis coords
+          fun_prop
+        exact (discr.1.differentiableAt (isOpen_ball.mem_nhds (hit he hz))).comp z (d z)
+      · intro singular
+        by_contra bad
+        exact singular.2 ⟨n,onSheet dist valid discr e singular.1 hz.2.2.2 hz.2.2.1 (hit he hz) bad⟩
+    intro x hx w hw
+    have baseIn := valid x hx w (ball_subset_closedBall hw)
+    have inDomain : (point x w,w) ∈ ball (0:Space n × ℂ) δ := by
+      rw [Metric.mem_ball,Prod.dist_eq,max_lt_iff]
+      exact ⟨(sub baseIn).1.2,ball_subset_ball (min_le_right r₀ δ) hw⟩
+    exact ⟨baseIn,(iff_of_eq (localEq inDomain)).trans
+      (eq (point x w,w) ⟨(sub baseIn).1.1,ball_subset_ball (min_le_left r₀ δ) hw⟩).symm⟩
   intro y hy mem h dh trans
   have root := hy.2.2.2.self_of_nhds.mp mem
   have one : (Q (coords p L y).1).rootMultiplicity (coords p L y).2 = 1 := by
@@ -137,19 +189,19 @@ lemma tests {f : Space (n+1) → ℂ} (df : ∀ᶠ z in 𝓝 p, DifferentiableAt
       rw [toCoords] at t
       exact m.2 ∘ t.mpr
     · rw [fromCoords]; exact trans
-  obtain ⟨e,he,nz⟩ := separate dist near simple rp roots discr hy.2.1 root one mw
-    (fun _ m => hit m hy)
-  let g := fun z => Δ (offset e (coords p L z))
-  refine ⟨g,?_,nz⟩
-  intro z hz
-  constructor
-  · have d : Differentiable ℂ (fun z => offset e (coords p L z)) := by
-      unfold offset axis coords
-      fun_prop
-    exact (discr.1.differentiableAt (isOpen_ball.mem_nhds (hit he hz))).comp z (d z)
-  · intro singular
-    by_contra bad
-    exact singular.2 ⟨n,onSheet dist valid discr e singular.1 hz.2.2.2 hz.2.2.1 (hit he hz) bad⟩
+  exact separate dist near simple rp roots discr hy.2.1 root one (ball_mem_nhds _ tp)
+    (fun _ m => hit (smallTilt m) hy)
+
+lemma tests {f : Space (n+1) → ℂ} (df : ∀ᶠ z in 𝓝 p, DifferentiableAt ℂ f z)
+    (zset : Y =ᶠ[𝓝 p] {z | f z = 0}) (order : good f p L) :
+    ∃ V ∈ 𝓝 p, ∀ y ∈ V, y ∈ Y → ∀ h : Space (n+1) → ℂ,
+      (∀ᶠ z in 𝓝 y, DifferentiableAt ℂ h z ∧ (z ∈ Y → h z = 0)) →
+      fderiv ℂ h y (L (0,1)) ≠ 0 → ∃ g, test V Y g ∧ g y ≠ 0 := by
+  obtain ⟨V,near,D,G,_,_,tests,detect⟩ := testFamily df zset order
+  refine ⟨V,near,?_⟩
+  intro y hy member h dh trans
+  obtain ⟨e,i,nz⟩ := detect y hy member h dh trans
+  exact ⟨G e,(tests e i).1,nz⟩
 
 
 lemma equations {U : Set (Space (n+1))} (analytic : Subvariety U Y)
