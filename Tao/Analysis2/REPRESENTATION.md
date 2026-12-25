@@ -1100,7 +1100,12 @@ one. The magnitudes from then on are at least the first positive
 magnitude in that tail, contradicting the necessary condition
 that the summands of a convergent series tend to zero.
 
-For the endpoint examples changing the constant coefficient leaves both convergence
+For the geometric example in Exercise 4.1.2(a), all coefficients
+are one. Every positive-degree root is one. At |x| ≥ 1 the
+terms have magnitude at least one, so the series diverges.
+Inside the unit interval the convergence theorem applies.
+
+In the other examples changing the constant coefficient leaves both convergence
 tests unchanged. The four patterns use geometric, harmonic, reflected
 harmonic and reciprocal-square coefficients.
 

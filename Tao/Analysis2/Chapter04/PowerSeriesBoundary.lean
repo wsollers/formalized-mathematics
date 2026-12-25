@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter04.PowerSeriesIntegral
+import Tao.Analysis2.Chapter04.GeometricEndpoints
 import Tao.Analysis2.Chapter04.RadiusExamples
 import Tao.Analysis1.Chapter07.Alternating
 
@@ -10,28 +11,6 @@ noncomputable section
 
 open Chapter01 Chapter03 Filter Topology Set Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
 open scoped ENNReal
-
-def atUnitRadius (c : ℕ → ℝ) (x : ℝ) := SeriesConverges (terms 0 c x)
-
-theorem constantUnitRadius : Radius (fun _ => 1) = 1 := by
-  have he : coefficientRoots (fun _ => 1) = fun _ => 1 :=
-    funext fun i => by rw [coefficientRootAt,abs_one,Real.one_rpow]
-  have hu := ((EqualEnvelopes (fun _ => 1) 1).mp tendsto_const_nhds).1
-  apply (congrArg (fun u => (rootUpperLimit u).toENNReal⁻¹) he).trans
-  apply (congrArg (fun L : EReal => L.toENNReal⁻¹) hu).trans
-  rw [EReal.real_coe_toENNReal, ENNReal.ofReal_one, inv_one]
-
-theorem constantConverges (x : ℝ) : atUnitRadius (fun _ => 1) x ↔ |x| < 1 := by
-  have he : terms 0 (fun _ => 1) x = fun n => x^n := funext fun n => by
-    simp [terms,PowerTerm,definition_4_1_1]
-  rw [atUnitRadius,he]
-  exact GeometricRadius x
-
-theorem exercise_4_1_2_a :
-    ∃ c, Radius c = 1 ∧ ¬ atUnitRadius c 1 ∧ ¬ atUnitRadius c (-1) := by
-  exact ⟨fun _ => 1,constantUnitRadius,by simp [constantConverges],by simp [constantConverges]⟩
-
-abbrev BothEndpointsDiverge := exercise_4_1_2_a
 
 def positiveCoefficients (b : ℕ → ℝ) (n : ℕ) := b (n-1)
 
@@ -46,14 +25,14 @@ theorem positiveRadiusOne {b : ℕ → ℝ} (h : Approaches (LabelledRoots 1 b) 
   rw [EReal.real_coe_toENNReal, ENNReal.ofReal_one, inv_one]
 
 theorem positiveEndpoints (b : ℕ → ℝ) :
-    (atUnitRadius (positiveCoefficients b) 1 ↔ SeriesConverges b) ∧
-    (atUnitRadius (positiveCoefficients b) (-1) ↔ SeriesConverges (signed 1 b)) := by
-  have he (x : ℝ) : dropTerms 1 (terms 0 (positiveCoefficients b) x) =
+    (atUnitRadius (positiveCoefficients b) 1 ↔ NumericalSeriesConverges b) ∧
+    (atUnitRadius (positiveCoefficients b) (-1) ↔ NumericalSeriesConverges (signed 1 b)) := by
+  have he (x : ℝ) : (fun i => terms 0 (positiveCoefficients b) x (1+i)) =
       fun i => b i * x^(i+1) := by
     funext i
-    simp [dropTerms,terms,PowerTerm,definition_4_1_1,positiveCoefficients,Nat.add_comm 1 i]
+    simp [terms,PowerTerm,definition_4_1_1,positiveCoefficients,Nat.add_comm 1 i]
   unfold atUnitRadius
-  rw [← drop_iff (terms _ _ 1) 1,← drop_iff (terms _ _ (-1)) 1,he,he]
+  rw [← convergenceAfterConstant (terms _ _ 1), ← convergenceAfterConstant (terms _ _ (-1)), he, he]
   have hs : (fun i => b i * (-1:ℝ)^(i+1)) = signed 1 b := by
     funext i
     rw [signed,add_comm (1:ℤ),← Nat.cast_one (R := ℤ),← Nat.cast_add,zpow_natCast,mul_comm]

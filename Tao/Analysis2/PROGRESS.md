@@ -342,7 +342,10 @@ and geometric comparison give absolute convergence of the
 tail, then convergence of the full series. In
 `example_4_1_7_outer`, the terms stay bounded away from zero,
 so the series diverges. The radius calculation in Example 4.1.7
-now depends only on results in this book and Mathlib.
+now depends only on results in this book and Mathlib. In
+Exercise 4.1.2(a) (`exercise_4_1_2_a`) the same convergence
+predicate and coefficient roots give a geometric example that
+diverges at both endpoints.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places
