@@ -28,9 +28,13 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   `Riemann.integral` for the componentwise definition on p. 12.
   On a common refinement, any tag inside each open cell gives the
   same value for both step functions. `Riemann.stepTriangle` adds
-  those weighted values using the usual triangle inequality. The
-  right-endpoint estimate and the line integral bridge still use
-  `Part`, `RI`, `Has` and `area` from `Lebl.BasicAnalysis1.Chapter05`.
+  those weighted values using the usual triangle inequality.
+  `Riemann.Partition` represents a subdivision by joining adjacent
+  intervals and includes the point case. The right-endpoint sum
+  estimate `p012_l84` uses induction on these joins. The same
+  subdivisions serve the small-arc arguments on pp. 56 and 60.
+  The component and vector interfaces used alongside the Chapter 3
+  bridge still use `RI`, `Has` and `area` from `Lebl.BasicAnalysis1.Chapter05`.
 - `polar` writes the unit phase on the right. `Arguments` is set-valued
   and empty at zero. `PrincipalArgument` requires a nonzero input, takes
   values in `(-π,π]`, and jumps across the negative axis. A sector requires

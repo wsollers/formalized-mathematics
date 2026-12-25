@@ -1,5 +1,6 @@
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter01.Plane
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter01.ComplexSums
+import Lebl.GuideToCultivatingComplexAnalysis.Chapter01.Partitions
 import Lebl.BasicAnalysis1.Chapter05.Averages
 
 noncomputable section
@@ -43,19 +44,5 @@ def p012_l41 {E : Type*} [AddCommGroup E] [Module ℝ E] {n : ℕ}
     (e : Module.Basis (Fin n) ℝ E) (f : ℝ → E) (a b : ℝ) (v : E) : Prop :=
   ∀ i, Has (fun t => e.repr (f t) i) a b (e.repr v i)
 abbrev VectorRiemannIntegralInBasis := @p012_l41
-
-theorem p012_l84 {a b : ℝ} (p : Part a b) (f : ℝ → ℂ) :
-    ‖(p.sum (fun _ y => (f y).re) : ℂ) + I * p.sum (fun _ y => (f y).im)‖ ≤
-      p.sum (fun _ y => ‖f y‖) := by
-  induction p with
-  | point => simp [Part.sum]
-  | @cell x y e =>
-    simp only [Part.sum, ofReal_mul, ← mul_assoc, ← add_mul, p009_l31]
-    rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (sub_pos.mpr e)]
-  | join p q i j =>
-    simp only [Part.sum, ofReal_add, mul_add]
-    rw [add_add_add_comm]
-    exact (norm_add_le _ _).trans (add_le_add i j)
-abbrev RightTagTriangle := @p012_l84
 
 end Lebl.GuideToCultivatingComplexAnalysis.Chapter01

@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 253 modules and the book aggregate is
+The build target for all 254 modules and the book aggregate is
 `lake build Lebl.GuideToCultivatingComplexAnalysis`. The [issue register](coverage/issues.json)
 tracks statements that remain unresolved as printed. The notes below
 describe the original source inventory.
@@ -51,8 +51,11 @@ The sum of the two step gaps bounds the error in the modulus, giving
 its Riemann integrability. Following Exercise 1.1.4, take the common
 partition of the two lower step functions and apply the triangle
 inequality to the complex sum of their weighted values. Letting both
-gaps tend to zero gives the stated estimate. The older line integral
-and partition interfaces in Chapters 1 and 3 still use Basic Analysis I.
+gaps tend to zero gives the stated estimate. The right-endpoint sum
+estimate on p. 12 now uses the Guide's own interval partitions.
+Exercises 3.1.5(c) and 3.1.14 use repeated bisection to obtain such
+partitions of arbitrarily small mesh. The line integral bridge in
+Chapter 3 still uses Basic Analysis I.
 
 Chapter 2 includes §§2.1–2.4, including conformality. The four sections
 have 8, 23, 12 and 18 exercise headings, respectively, represented by

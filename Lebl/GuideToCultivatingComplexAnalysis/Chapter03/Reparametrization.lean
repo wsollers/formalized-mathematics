@@ -1,4 +1,5 @@
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.Triangles
+import Lebl.GuideToCultivatingComplexAnalysis.Chapter01.Partitions
 
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter03
@@ -149,7 +150,7 @@ inductive PolygonSum (U : Set ℂ) (f : ℂ → ℂ) : ℂ → ℂ → ℂ → P
   | edge {x y} : x ≠ y → segment ℝ x y ⊆ U → PolygonSum U f x y (side x y f)
   | join {x y z A B} : PolygonSum U f x y A → PolygonSum U f y z B → PolygonSum U f x z (A+B)
 
-open Lebl.BasicAnalysis1.Chapter05 in
+open Chapter01.Riemann in
 theorem exercise_3_1_14 (o : IsOpen U) (h : RegularPath γ a b) (m : MapsTo γ (Icc a b) U)
     (k : ContinuousOn f U) {ε : ℝ} (he : 0 < ε) :
     ∃ A, PolygonSum U f (γ a) (γ b) A ∧ ‖A-Line γ a b f‖ < ε := by
@@ -164,7 +165,7 @@ theorem exercise_3_1_14 (o : IsOpen U) (h : RegularPath γ a b) (m : MapsTo γ (
   obtain ⟨δ,d,w⟩ := Metric.uniformContinuousOn_iff.mp
     (isCompact_Icc.uniformContinuousOn_of_continuous C) (min r t) (lt_min hr ht)
   obtain ⟨P,hP⟩ := smallGrid (Pieces.lt h).le d
-  have E : ∀ {x y}, (g : Part x y) → g.fine δ → x ∈ Icc a b → y ∈ Icc a b →
+  have E : ∀ {x y}, (g : Partition x y) → g.fine δ → x ∈ Icc a b → y ∈ Icc a b →
       ∃ A, PolygonSum U f (γ x) (γ y) A ∧ ‖A-Line γ x y f‖ ≤ 2*B*Length γ x y := by
     intro x y g
     induction g with

@@ -1,4 +1,5 @@
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.Circuits
+import Lebl.GuideToCultivatingComplexAnalysis.Chapter01.Partitions
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter02.Termwise
 import Mathlib.Analysis.Complex.HasPrimitives
 
@@ -140,7 +141,7 @@ theorem localError (h : RegularPath γ a b) (hf : ContinuousOn f (γ '' Icc a b)
     (Pieces.int h hf) ((Pieces.int h continuousOn_const).const_mul _)]
   simpa [sub_mul] using z
 
-open Lebl.BasicAnalysis1.Chapter05 in
+open Chapter01.Riemann in
 theorem exercise_3_1_5_c (h : RegularPath γ a b) (p : RegularPath α c d)
     (hf : ContinuousOn f (γ '' Icc a b)) {u : ℝ → ℝ}
     (k : Change γ α a b c d u) :
@@ -165,7 +166,7 @@ theorem exercise_3_1_5_c (h : RegularPath γ a b) (p : RegularPath α c d)
     (isCompact_Icc.uniformContinuousOn_of_continuous
       (cf.comp (p052_l28 p) (mapsTo_image _ _))) ε he
   obtain ⟨P,hP⟩ := smallGrid cd.le hδ
-  suffices ∀ {x y}, (q : Part x y) → q.fine δ → x ∈ Icc c d → y ∈ Icc c d →
+  suffices ∀ {x y}, (q : Partition x y) → q.fine δ → x ∈ Icc c d → y ∈ Icc c d →
       ‖Line α x y f - Line γ (u x) (u y) f‖ ≤ ε * (Length α x y + σ * Length γ (u x) (u y))
       from this P hP l r
   intro x y q
