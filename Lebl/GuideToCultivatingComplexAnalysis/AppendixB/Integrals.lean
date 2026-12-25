@@ -1,4 +1,5 @@
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixB.Uniform
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixB.StepFunctions
 import Lebl.BasicAnalysis1.Chapter06.Concentration
 import Lebl.BasicAnalysis1.Chapter06.PointwiseLimits
 import Lebl.BasicAnalysis1.Chapter05.Steps
@@ -40,12 +41,6 @@ abbrev UniformRiemannInterchange := @theorem_B_1_12
 
 variable {a b c v : ℝ} {f g : ℝ → ℝ}
 
--- Values at the cuts are arbitrary. The index v records the integral
--- of the step function, not a tag chosen in each closed cell.
-inductive Step (g : ℝ → ℝ) : ℝ → ℝ → ℝ → Prop
-  | flat {a b k} (e : a ≤ b) (h : ∀ x ∈ Ioo a b, g x = k) : Step g a b (k*(b-a))
-  | join {a b c u v} (l : Step g a b u) (r : Step g b c v) : Step g a c (u+v)
-
 theorem Step.has (h : Step g a b v) : Has g a b v := by
   induction h with
   | flat e k => exact Chapter05.flat e _ k
@@ -57,13 +52,6 @@ private theorem Step.congr (h : Step g a b v) (e : EqOn f g (Ioo a b)) : Step f 
   | join p q l r =>
     exact .join (l (e.mono (Ioo_subset_Ioo le_rfl q.has.1.1)))
       (r (e.mono (Ioo_subset_Ioo p.has.1.1 le_rfl)))
-
-def envelope (r : ℝ → ℝ → Prop) (f : ℝ → ℝ) (a b : ℝ) : Set ℝ :=
-  {v | ∃ g, Step g a b v ∧ ∀ x ∈ Icc a b, r (g x) (f x)}
-
-def p270_l21 (f : ℝ → ℝ) (a b : ℝ) :=
-  (sInf (envelope (· ≥ ·) f a b), sSup (envelope (· ≤ ·) f a b))
-abbrev UpperAndLowerStepIntegrals := p270_l21
 
 private theorem realize (r : ℝ → ℝ → Prop) (refl : ∀ x, r x x) (w : ℝ → ℝ → ℝ)
     (p : Part a b) (h : ∀ x y, a ≤ x → x < y → y ≤ b →

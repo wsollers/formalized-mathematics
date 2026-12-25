@@ -17,6 +17,13 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   with vector components in the second index. Positive counting numbers
   use `ℕ+`; limit laws also allow an arbitrary initial term at index zero.
   `PlaneDomain` requires openness, connectedness and nonemptiness.
+- For the real integral inequality on p. 12, lines 42–56, the Guide
+  explicitly uses the step envelopes defined on p. 270. The predicate
+  `Chapter01.Riemann.Integrable` asks for step bounds with arbitrarily
+  small area gap. `Riemann.integrable_iff` proves equivalence with
+  equality of the nonempty envelopes. `Riemann.area` is the lower
+  integral. `AppendixB.Step.value` uses interval integrals to evaluate
+  finite sums of rectangle areas for step functions alone.
 - Complex Riemann integrals use `RI`, `Has`, `Part` and `area` from
   `Lebl.BasicAnalysis1.Chapter05`, component by component on `[a,b]` with
   `a ≤ b`. The norm estimate uses small Darboux gaps and projection onto

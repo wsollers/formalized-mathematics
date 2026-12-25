@@ -1,4 +1,5 @@
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter01.Plane
+import Lebl.GuideToCultivatingComplexAnalysis.Chapter01.RealIntegral
 import Lebl.BasicAnalysis1.Chapter05.Averages
 
 noncomputable section
@@ -42,11 +43,6 @@ def p012_l41 {E : Type*} [AddCommGroup E] [Module ℝ E] {n : ℕ}
     (e : Module.Basis (Fin n) ℝ E) (f : ℝ → E) (a b : ℝ) (v : E) : Prop :=
   ∀ i, Has (fun t => e.repr (f t) i) a b (e.repr v i)
 abbrev VectorRiemannIntegralInBasis := @p012_l41
-
-theorem p012_l43 {g : ℝ → ℝ} {a b : ℝ} (h : RI g a b) :
-    RI (fun t => |g t|) a b ∧ |area g a b| ≤ area (fun t => |g t|) a b :=
-  Lebl.BasicAnalysis1.Chapter05.exercise_5_2_15 h
-abbrev RealIntegralTriangle := @p012_l43
 
 private theorem sumCells {a b : ℝ} (p : Part a b) (u v : ℝ → ℝ → ℝ) :
     p.sum (fun x y => u x y + v x y) = p.sum u + p.sum v := by

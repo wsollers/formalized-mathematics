@@ -1,4 +1,5 @@
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter01.Plane
+import Lebl.GuideToCultivatingComplexAnalysis.Chapter01.RealIntegral
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter01.Components
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter01.Matrices
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter01.Polar
@@ -240,6 +241,7 @@ import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Continuity
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Lipschitz
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixB.Uniform
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixB.Pointwise
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixB.StepFunctions
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixB.Integrals
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixB.Differentiation
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixB.Rectangles
