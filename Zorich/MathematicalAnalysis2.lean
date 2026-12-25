@@ -155,3 +155,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.RealScalingDifferential
 import Zorich.MathematicalAnalysis2.Chapter10.ConstantLinearDerivative
 import Zorich.MathematicalAnalysis2.Chapter10.LinearPostcomposition
 import Zorich.MathematicalAnalysis2.Chapter10.ConstantFactorDifferential
+import Zorich.MathematicalAnalysis2.Chapter10.ProductDifferential

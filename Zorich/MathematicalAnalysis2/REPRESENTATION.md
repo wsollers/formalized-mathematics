@@ -1807,3 +1807,12 @@ PDF 81:35–36. Set Y = Z = ℝ and take the outer map to send t to ct.
 Composing it with f gives the function u ↦ c f(u). Composing it with
 the differential of f gives scalar multiplication of that operator by c.
 The domain remains an arbitrary real normed space.
+
+PDF 81:37–82:18. Use the finite product with exponent 1 ≤ p ≤ ∞.
+A component of f is obtained by evaluating f(u) at its index. Projecting
+(10.31) gives the component linear part from §10.2, Example 10, and
+a remainder bounded in norm by that of f. Conversely, take the tuple of
+the component linear parts. To recover the product error estimate of §10.1,
+Example 6, place each remainder on its axis and use (10.20). Each summand
+retains its norm and is o(h), so the finite sum is o(h). The resulting
+expansion and uniqueness give the asserted equality of operators.
