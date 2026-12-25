@@ -5,8 +5,8 @@ import Wilansky.TopologyForAnalysis.Chapter03.Nets
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Chapter06
 open Set Topology Filter Function TopologicalSpace
-universe u
-variable {X Y : Type u} [t : TopologicalSpace X] [s : TopologicalSpace Y] {f : X → Y}
+universe u v
+variable {X : Type u} {Y : Type v} [t : TopologicalSpace X] [s : TopologicalSpace Y] {f : X → Y}
 
 def example_6_7_1_def (I X : Type*) := {v : I → X | ∀ i j, v i = v j}
 abbrev PowerDiagonal := example_6_7_1_def
@@ -21,7 +21,7 @@ theorem p135_l47 : ClosedGraph (@id X) ↔ T2Space X := by
   rw [ClosedGraph,p135_l45,same,example_6_7_1]
 abbrev IdentityClosedGraphCriterion := @p135_l47
 theorem example_6_7_2 : ClosedGraph f ↔
-    ∀ (D : Type u) [Preorder D] [IsDirectedOrder D] [Nonempty D] (a : D → X) (x : X) (y : Y),
+    ∀ (D : Type (max u v)) [Preorder D] [IsDirectedOrder D] [Nonempty D] (a : D → X) (x : X) (y : Y),
       Tendsto a atTop (𝓝 x) → Tendsto (f ∘ a) atTop (𝓝 y) → y = f x := by
   constructor
   · intro closed D _ _ _ a x y left right
