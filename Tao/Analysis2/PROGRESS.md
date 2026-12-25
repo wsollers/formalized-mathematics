@@ -394,7 +394,9 @@ Corollary 4.2.12 (`corollary_4_2_12`) cancels the shared
 nonzero factorial to prove uniqueness at a fixed center.
 Exercise 4.2.5 (`exercise_4_2_5`) translates each monomial by
 the binomial formula and converts its coefficients to factorials
-without assuming analyticity.
+without assuming analyticity. For Exercise 4.2.6 (`exercise_4_2_6`),
+induction on the number of terms combines the translated expansions
+by taking limits of their scaled and added partial sums.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places

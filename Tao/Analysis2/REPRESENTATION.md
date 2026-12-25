@@ -1218,7 +1218,12 @@ For Exercise 4.2.5 write x−a = (x−b) + (b−a). Apply the binomial
 formula and use m ≤ n in each summand to express the binomial
 coefficient as n!/(m!(n−m)!). Neither factor in this denominator
 vanishes. This translation precedes the proof of polynomial
-analyticity. The independent Taylor computation then checks its
+analyticity in Exercise 4.2.6. Extend each finite coefficient list
+by zeros. Its ordered partial sums stabilize at the corresponding
+polynomial. At an arbitrary center b take the common radius 1,
+multiply each translated series by its coefficient and add them
+inductively. Both operations hold at each finite cutoff and pass
+to limits. The independent Taylor computation then checks the
 coefficients.
 For Example 4.2.5, differentiate |x|³ separately on each side of zero.
 The two derivatives are 3x|x| and 6|x|. At zero bound the first
