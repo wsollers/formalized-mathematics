@@ -159,3 +159,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.ProductDifferential
 import Zorich.MathematicalAnalysis2.Chapter10.MultilinearDifferential
 import Zorich.MathematicalAnalysis2.Chapter10.NumericalProductRule
 import Zorich.MathematicalAnalysis2.Chapter10.InnerProductDifferential
+import Zorich.MathematicalAnalysis2.Chapter10.CrossProductDifferential

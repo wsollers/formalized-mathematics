@@ -1837,3 +1837,8 @@ PDF 83:32–33. The real inner product is bilinear by §10.2, Example 6.
 The corrected norm criterion gives norm one since Euclidean three-space
 is nontrivial. The continuous transformation therefore satisfies Example 5.
 With two arguments the sum has exactly the terms ⟨h₁,x₂⟩ and ⟨x₁,h₂⟩.
+
+PDF 83:34–35. Write the cross product of §10.2, Example 7, with two
+arguments. Its norm is one, so the transformation is continuous. The
+two-slot case of Example 5 gives h₁ × x₂ + x₁ × h₂. Preserving the argument
+order matters because interchanging the factors changes the sign.
