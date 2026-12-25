@@ -188,3 +188,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.PartialDerivativesWithoutDifferent
 import Zorich.MathematicalAnalysis2.Chapter10.NilpotentInverse
 import Zorich.MathematicalAnalysis2.Chapter10.PolynomialExponential
 import Zorich.MathematicalAnalysis2.Chapter10.PolynomialOperatorMatrices
+import Zorich.MathematicalAnalysis2.Chapter10.ExponentialConjugation

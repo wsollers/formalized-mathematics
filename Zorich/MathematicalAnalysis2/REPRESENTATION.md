@@ -2115,3 +2115,11 @@ zero. For translation, use the substitution from part (b) and expand
 (X+a)ᵐ/m!. The coordinate of degree p ≤ m is aᵐ⁻ᵖ/(m−p)!, after
 multiplying the ordinary coefficient by p!. This gives the stated
 lower triangular matrices.
+
+PDF 88:56–58. Supply the proof by writing C = B⁻¹. The equality
+(CAB)ⁿ = CAⁿB uses CB = E in degree zero and BC = E in each induction
+step. Multiply each term by the reciprocal factorial, then use continuity
+of left and right multiplication to pass the identity to the sum. This
+argument applies whenever the original series converges. For the
+exponential defined in Example 7 the hypothesis that X is complete
+ensures convergence for all operators.

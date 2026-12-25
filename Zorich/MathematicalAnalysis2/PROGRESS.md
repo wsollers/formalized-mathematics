@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3.1–§10.3.4 and §10.3.5 through Exercise 1(c)
-(printed pp. 1–71, PDF 18:1–88:55). The next passage begins at PDF 88:56.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3.1–§10.3.4 and §10.3.5 through Exercise 2(a)
+(printed pp. 1–71, PDF 18:1–88:58). The next passage begins at PDF 88:59.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -41,8 +41,8 @@ Unreviewed material is outside the current counts.
 | §10.3.2 The general rules for differentiation | 79–80 | 3 | 0 | 0 | 3 |
 | §10.3.3 Some examples | 80–87 | 42 | 0 | 2 | 44 |
 | §10.3.4 The partial derivatives of a mapping | 87–88 | 10 | 0 | 0 | 10 |
-| §10.3.5 Problems and exercises through Exercise 1(c) | 88 | 5 | 0 | 2 | 7 |
-| Cumulative | 18–88 | 747 | 16 | 36 | 799 |
+| §10.3.5 Problems and exercises through Exercise 2(a) | 88 | 6 | 0 | 2 | 8 |
+| Cumulative | 18–88 | 748 | 16 | 36 | 800 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -803,6 +803,9 @@ nilpotence on the whole polynomial space. The original record
 [PolynomialOperatorMatrices](Chapter10/PolynomialOperatorMatrices.lean)
 computes the matrices in Exercise 1(c) and proves the dimension obstruction.
 The original record `exercise_10_3_1_c` remains open.
+
+[ExponentialConjugation](Chapter10/ExponentialConjugation.lean)
+proves Exercise 2(a) term by term in the series (10.37).
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
