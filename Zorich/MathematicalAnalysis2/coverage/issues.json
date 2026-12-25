@@ -150,6 +150,7 @@
     {"id":"p077_l03","pdf":[77,77],"printed":["60","60"],"lines":[3,3],"reason":"Section heading."},
     {"id":"p078_l01","pdf":[78,78],"printed":["61","61"],"lines":[1,2],"reason":"Running head."},
     {"id":"p078_l03","pdf":[78,78],"printed":["61","61"],"lines":[3,4],"reason":"Section and subsection headings."},
-    {"id":"p078_l18","pdf":[78,78],"printed":["61","61"],"lines":[18,25],"reason":"Comparison with the earlier finite-dimensional definition, reminder of terminology and transition to uniqueness."}
+    {"id":"p078_l18","pdf":[78,78],"printed":["61","61"],"lines":[18,25],"reason":"Comparison with the earlier finite-dimensional definition, reminder of terminology and transition to uniqueness."},
+    {"id":"p079_l01","pdf":[79,79],"printed":["62","62"],"lines":[1,2],"reason":"Running head."}
   ]
 }

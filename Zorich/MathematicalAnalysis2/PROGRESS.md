@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2 and §10.3.1 through Definition 2
-(printed pp. 1–61, PDF 18:1–78:25 and footnote 1 at PDF 78:49). The next passage begins at PDF 78:26.
+The source pass covers Chapter 9, §10.1, §10.2 and §10.3.1 through Proposition 1
+(printed pp. 1–62, PDF 18:1–79:12). The next passage begins at PDF 79:13.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -37,8 +37,8 @@ Unreviewed material is outside the current counts.
 | §10.2.2 The norm of a transformation | 68–72 | 29 | 1 | 4 | 34 |
 | §10.2.3 The space of continuous transformations | 73–76 | 14 | 0 | 0 | 14 |
 | §10.2.4 Problems and exercises | 77 | 15 | 1 | 1 | 17 |
-| §10.3.1 Mappings differentiable at a point through Definition 2 | 78 | 4 | 0 | 0 | 4 |
-| Cumulative | 18–78 | 678 | 16 | 32 | 726 |
+| §10.3.1 Mappings differentiable at a point through Proposition 1 | 78–79 | 8 | 0 | 0 | 8 |
+| Cumulative | 18–79 | 682 | 16 | 32 | 730 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -610,6 +610,10 @@ the strict composition bound of Exercise 6 for projections onto the coordinate a
 
 [DifferentialAtPoint](Chapter10/DifferentialAtPoint.lean) gives (10.31), both
 definitions of §10.3.1 and the proof of the ratio interpretation in footnote 1.
+
+[UniqueDifferential](Chapter10/UniqueDifferential.lean) proves Proposition 1 using
+the auxiliary scalar in the text. Both the sign correction in the subtraction
+and the literal equality on PDF 78:44 are verified.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

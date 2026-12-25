@@ -1698,3 +1698,13 @@ itself. A total function represents the map on E, with no conditions on its
 values off E. The continuous linear part belongs to the space built in §10.2.3.
 Definition 2 records the differential as a relation until uniqueness is proved.
 The comparison with §8.2 introduces no dependency on another volume.
+
+PDF 78:26–79:12. Equation (10.32) and the printed choices `L = L₂ − L₁` and
+`α = α₂ − α₁` give `L h = −α(h)` upon subtracting the second equation from
+the first. The display on PDF 78:44 omits this minus sign. The proof uses the
+correct subtraction (`p078_l44_subtraction`) and then takes norms, which removes
+the sign. For h nonzero the interior condition makes t h an admissible increment
+for all sufficiently small nonzero t. The ratio in footnote 1 times ‖h‖ is
+constantly ‖L h‖ there and tends to zero. Linearity handles h = 0. This proves
+uniqueness and also the literal equality (`p078_l44`) afterwards, because both
+differences vanish.
