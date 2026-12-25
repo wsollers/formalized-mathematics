@@ -56,6 +56,7 @@ abbrev UniqueClusterForcesConvergence := @problem_7_1_13_a
 
 theorem problem_7_1_101 :
     ∃ F : Filter unitInterval, F.NeBot ∧ FreeFamily (fun U : F.sets => U.val) := by
+  haveI : Infinite unitInterval := infinite_coe_iff.mpr (Icc_infinite (show (0 : ℝ) < 1 from zero_lt_one))
   refine ⟨cofinite, inferInstance, eq_empty_of_forall_notMem fun point inside => ?_⟩
   exact (mem_iInter.1 inside ⟨{point}ᶜ, (finite_singleton point).compl_mem_cofinite⟩) rfl
 abbrev FreeIntervalFilter := problem_7_1_101
@@ -75,7 +76,7 @@ theorem problem_7_1_102 :
     intro point
     refine ⟨fun cluster => ?_, fun same => same.symm ▸
       problem_7_1_2_subsequence (show StrictMono (fun n : ℕ => 2*n+1) by
-        intro i j less; omega) zeros⟩
+        intro i j less; change 2*i + 1 < 2*j + 1; omega) zeros⟩
     by_contra away
     have near := (isOpen_ne_fun continuous_id (continuous_const (y := (0 : ℝ)))).mem_nhds away
     obtain ⟨bound, above⟩ := exists_nat_gt (point + 1)
@@ -106,7 +107,7 @@ theorem problem_7_1_105_b : ∃ (F : Filter Bool) (proper : F.NeBot) (net : F.se
   letI : Nonempty F.setsᵒᵈ := (p052_l50 F).inhabited.to_subtype
   letI : IsDirectedOrder F.setsᵒᵈ := example_3_3_5 (p052_l50 F)
   refine ⟨F, inferInstance, fun _ => false, fun i => ?_, ClusterPt.top, ?_⟩
-  · have full : i.val = univ := by simpa [F] using i.property
+  · have full : i.val = univ := Filter.mem_top.mp i.property
     rw [full]; trivial
   · simp [mapClusterPt_def, Filter.map_const, ClusterPt, nhds_discrete, ← principal_singleton]
 abbrev SelectionCanLoseCluster := problem_7_1_105_b
