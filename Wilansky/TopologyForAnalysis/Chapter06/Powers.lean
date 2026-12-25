@@ -85,8 +85,10 @@ theorem problem_6_4_206 : ¬ Composite ℝ := by
     · exact apartZ one.2.symm
     exact left two.1.symm
   have punctured : IsPreconnected ({0}ᶜ : Set ℝ) := by
-    rw [← e.isPreconnected_preimage] at connected
-    simpa [Set.preimage,e.injective.eq_iff] using connected
+    have pointPreimage : e ⁻¹' {e 0} = {0} := by
+      ext x
+      exact e.injective.eq_iff
+    rwa [← e.isPreconnected_preimage,preimage_compl,pointPreimage] at connected
   exact (punctured.ordConnected.out (show (-1:ℝ) ∈ ({0}ᶜ : Set ℝ) by norm_num)
     (show (1:ℝ) ∈ ({0}ᶜ : Set ℝ) by norm_num)
     (show (0:ℝ) ∈ Icc (-1) 1 by norm_num)) rfl
