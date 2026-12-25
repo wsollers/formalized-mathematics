@@ -1643,3 +1643,11 @@ A* A x bounds the length of A x on the unit sphere. If μ is positive, A* y for
 a μ-eigenvector y gives equality in the ratio formula (10.26). If μ vanishes,
 the bound forces the norm to vanish. The transformation norm takes values in
 the extended nonnegative reals, so the square root enters via `ENNReal.ofReal`.
+
+PDF 77:26–27. The hypothesis of invertibility is bundled as a linear equivalence.
+Write B for the inverse of A. The inner product identity gives B* A* y = y. For an
+eigenvector y of A A* with eigenvalue μ this says μ B* B y = y, which excludes
+zero. Part (a) makes μ positive. Applying B shows that B y is an eigenvector
+of B B* with eigenvalue 1/μ. Applying the same calculation to B accounts for
+every eigenvalue of B B*. Thus part (b) for B uses the reciprocal of the first
+entry of the ordered list for A.

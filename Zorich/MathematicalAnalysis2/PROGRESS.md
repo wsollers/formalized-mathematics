@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2.1, §10.2.2, §10.2.3 and §10.2.4 through Exercise 4(b)
-(printed pp. 1–60, PDF 18:1–77:25). The next passage begins at PDF 77:26.
+The source pass covers Chapter 9, §10.1, §10.2.1, §10.2.2, §10.2.3 and §10.2.4 through Exercise 4(c)
+(printed pp. 1–60, PDF 18:1–77:27). The next passage begins at PDF 77:28.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -36,8 +36,8 @@ Unreviewed material is outside the current counts.
 | §10.2.1 Definitions and examples | 66–68 | 22 | 1 | 0 | 23 |
 | §10.2.2 The norm of a transformation | 68–72 | 29 | 1 | 4 | 34 |
 | §10.2.3 The space of continuous transformations | 73–76 | 14 | 0 | 0 | 14 |
-| §10.2.4 Problems and exercises through Exercise 4(b) | 77 | 8 | 1 | 0 | 9 |
-| Cumulative | 18–77 | 667 | 16 | 31 | 714 |
+| §10.2.4 Problems and exercises through Exercise 4(c) | 77 | 9 | 1 | 0 | 10 |
+| Cumulative | 18–77 | 668 | 16 | 31 | 715 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -586,6 +586,9 @@ the scalar product of the eigenvector equation with the same vector.
 
 [LargestEigenvalue](Chapter10/LargestEigenvalue.lean) derives the norm in Exercise 4(b)
 from the largest eigenvalue of A A* using (10.16) and (10.26).
+
+[InverseEigenvalue](Chapter10/InverseEigenvalue.lean) proves Exercise 4(c) by tracking
+eigenvectors through the inverse and applying the norm formula of part (b).
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
