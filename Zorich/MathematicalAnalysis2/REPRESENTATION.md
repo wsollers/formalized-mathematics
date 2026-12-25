@@ -1748,3 +1748,12 @@ The second remainder β is zero at zero, so its little-o estimate extends to
 the case k = 0 even for nonzero h. Substitution leaves the sum of the image of
 the first remainder under the second differential and β(k). Each is o(h) by
 the respective bounds. Uniqueness identifies the composed linear part.
+
+PDF 80:17–33. The inverse g takes V back into U and the inverse identities
+hold over V. The printed continuity assumption on f is retained, although
+differentiability already implies it. In the supplied proof write y = f(x)
+and h = g(y+k) − x. By continuity of g, h tends to zero with k. Applying
+the continuous linear inverse B of f′(x) to (10.31) gives Bk = h + Bα(h).
+For small k, ‖Bα(h)‖ ≤ ‖h‖/2, hence ‖h‖ ≤ 2‖B‖‖k‖ by (10.28). Thus the
+remainder −Bα(h) is o(k), and uniqueness identifies the differential of g.
+The omitted proof is supplied entirely from this volume’s results.
