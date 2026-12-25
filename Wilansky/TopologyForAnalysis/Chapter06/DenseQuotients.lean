@@ -60,7 +60,9 @@ theorem problem_6_7_3 : ∃ f : ℝ → Bool, Surjective f ∧
     · have same : U = {true} := by ext b; cases b <;> simp [yes,no]
       exact (notOpen (same ▸ (show IsOpen (f ⁻¹' U) from opened))).elim
     · have same : U = {true}ᶜ := by ext b; cases b <;> simp [yes,no]
-      exact (notClosed (isOpen_compl_iff.mp (same ▸ (show IsOpen (f ⁻¹' U) from opened)))).elim
+      have pre : IsOpen (f ⁻¹' U) := opened
+      rw [same,preimage_compl] at pre
+      exact (notClosed (isOpen_compl_iff.mp pre)).elim
     exact .inl (eq_empty_iff_forall_notMem.mpr (by intro b; cases b <;> assumption))
   intro dense
   obtain ⟨x,positive,member⟩ := dense.inter_open_nonempty (Ioi 1) isOpen_Ioi nonempty_Ioi
@@ -123,7 +125,8 @@ theorem problem_6_5_203 : ∃ H : Subgroup (ℝ → Circle), Dense (H : Set (ℝ
   rintro ⟨sequence,small,limit⟩
   have countable : (⋃ n, {i | sequence n i ≠ 1}).Countable :=
     countable_iUnion fun n => (show {i | sequence n i ≠ 1}.Finite from small n).countable
-  obtain ⟨i,outside⟩ := countable.exists_notMem
+  obtain ⟨i,_,outside⟩ := not_subset.mp (show ¬ (univ : Set ℝ) ⊆ ⋃ n, {i | sequence n i ≠ 1}
+    from fun full => not_countable_univ (countable.mono full))
   have constant : (fun n => sequence n i) = fun _ => 1 := by
     funext n
     exact Classical.byContradiction fun different => outside (mem_iUnion.mpr ⟨n,different⟩)
@@ -175,14 +178,16 @@ theorem rationalClassOpen : IsOpenMap RationalClass := by
 theorem rationalClassCountable (y : Quotient rationalDifference) :
     (RationalClass ⁻¹' {y}).Countable := by
   obtain ⟨a,rfl⟩ := (p125_l13 rationalDifference).surjective y
-  apply Countable.of_injective (fun x : ↥(RationalClass ⁻¹' {ClassProjection rationalDifference a}) =>
-    (show ∃ q : ℚ, x.val.val - a.val = (q:ℝ) from Quotient.exact x.property).choose)
+  have diff (x : ↥(RationalClass ⁻¹' {RationalClass a})) :
+      ∃ q : ℚ, x.val.val - a.val = (q:ℝ) := by
+    exact Quotient.exact (show Quotient.mk rationalDifference x.val =
+      Quotient.mk rationalDifference a from x.property)
+  choose q hq using diff
+  refine countable_coe_iff.mp (Function.Injective.countable (f := q) ?_)
   intro x z same
-  have first : ∃ q : ℚ, x.val.val - a.val = (q:ℝ) := Quotient.exact x.property
-  have second : ∃ q : ℚ, z.val.val - a.val = (q:ℝ) := Quotient.exact z.property
-  have differences := first.choose_spec.trans
-    ((congrArg (fun q : ℚ => (q:ℝ)) same).trans second.choose_spec.symm)
-  exact Subtype.ext (Subtype.ext (by linarith))
+  have differences := hq x
+  rw [same,← hq z] at differences
+  exact Subtype.ext (Subtype.ext (by linarith only [differences]))
 theorem problem_6_5_102 : Infinite (Quotient rationalDifference) ∧
     Continuous RationalClass ∧ IsOpenMap RationalClass ∧ Surjective RationalClass := by
   refine ⟨?_,(p125_l13 _).continuous,rationalClassOpen,(p125_l13 _).surjective⟩
@@ -206,17 +211,17 @@ theorem problem_6_5_103_corrected (Y : Type) [TopologicalSpace Y] [Nonempty Y]
     by_contra! fewer
     obtain ⟨y,large⟩ := Cardinal.exists_uncountable_fiber RationalClass fewer
     exact not_countable (rationalClassCountable y).to_subtype
-  obtain ⟨inject⟩ := Cardinal.le_def.mp (small.trans (size.ge.trans enough))
+  obtain ⟨inject⟩ := (Cardinal.le_def Y (Quotient rationalDifference)).mp
+    (small.trans (size.ge.trans enough))
   have onto := invFun_surjective inject.injective
   refine ⟨invFun inject ∘ RationalClass,onto.comp problem_6_5_102.2.2.2,?_⟩
-  apply IsOpenMap.comp _ rationalClassOpen
+  refine IsOpenMap.comp ?_ rationalClassOpen
   intro U opened
   haveI := problem_6_5_101
   rcases U.eq_empty_or_nonempty with rfl | inhabited
   · simp
-  have full : U = univ := (isOpen_top_iff _).mp
-    (by rw [← IndiscreteTopology.eq_top (Quotient rationalDifference)]; exact opened)
-    |>.resolve_left inhabited.ne_empty
+  have full : U = univ := ((IndiscreteTopology.isOpen_iff U).mp opened).resolve_left
+    inhabited.ne_empty
   rw [full,image_univ,onto.range_eq]
   exact isOpen_univ
 abbrev IntervalOpenSurjectionOntoSmallNonemptySpaces := problem_6_5_103_corrected
@@ -245,7 +250,9 @@ theorem problem_6_5_204 (Y : Type*) [Infinite Y] :
   refine (finite.insert y).subset fun z _ => ?_
   by_cases same : z = y
   · exact .inl same
-  exact .inr (fun member => same (image_subset_iff.mpr interior_subset member))
+  right
+  rintro ⟨x,inside,rfl⟩
+  exact same (interior_subset inside)
 abbrev NoContinuousOpenRealCofiniteSurjection := problem_6_5_204
 
 end Wilansky.TopologyForAnalysis.Chapter06
