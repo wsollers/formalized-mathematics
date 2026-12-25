@@ -281,7 +281,7 @@ variable {n : ℕ} {W A B : Set (Space n)} {q : Space n}
 
 -- A relative patch propagates in overlapping regular charts; density
 -- then takes it through the singular part without using parametrization.
-private lemma propagate_patch (a : Subvariety W A) (b : Subvariety W B)
+lemma propagate_patch (a : Subvariety W A) (b : Subvariety W B)
     (c : IsConnected (Reg A)) {T : Set (Space n)} (o : IsOpen T)
     (m : (A ∩ T).Nonempty) (l : A ∩ T ⊆ B) : A ⊆ B := by
   let H := interior {x | x ∈ A → x ∈ B}

@@ -1011,6 +1011,14 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   hypersurfaces and the `IsConnected` formulation for nonempty
   hypersurfaces. The empty set admits no splitting and its regular
   locus is empty, so the distinction matters.
+- The general criterion on p. 194 uses `GloballyReducible U X` and
+  `IsConnected (Reg X)` for nonempty X. Local dimensions may vary.
+  In `pureEnvelopeOfGerm` the independent choices of coordinate
+  roots give containment. Equality on a selected piece is a later
+  consequence of germ irreducibility and propagation. For each open
+  side H of a relative separation, the global analytic set is
+  `U ∩ closure (Reg X ∩ H)`. The two open sets need only be disjoint
+  on the regular locus.
 - Exercise 6.7.2 quantifies over every representative of the same
   germ and every neighborhood. For germs through the point the
   regular locus is connected and nonempty. For the empty germ the

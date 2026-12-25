@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 360 modules and the book aggregate is
+The build target for all 363 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 94 source records
+[issue register](coverage/issues.json) tracks the 93 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 206 | 5 | 17 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 122 | 2 | 0 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 271 | 15 | 15 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 272 | 15 | 14 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 142 | 13 | 9 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1856** | **105** | **94** |
+| **Total** | **371 of 371 exercise headings** | **1857** | **105** | **93** |
 
 ## Chapter00
 
@@ -2026,6 +2026,29 @@ vanishing ideal contains the intersection of the finitely many
 factor ideals, so one piece already has the whole germ. Its regular
 locus is connected. The reverse implication uses the previously
 proved restriction of a hypothetical splitting.
+
+Page 194 (`p194_l03`) extends the global criterion of Exercise 6.7.3
+to every nonempty analytic subvariety. Lebl omits the general proof. The
+supplied argument uses the finite germ decomposition of Proposition
+6.7.3 and the isolated vertical plane from the proof on pp. 194–195.
+These forward references are independent of the criterion.
+
+The [simultaneous polynomial equations](Chapter06/PureEnvelope.lean)
+enclose each germ in a pure analytic germ of the same local dimension.
+For an [irreducible germ](Chapter06/IrreduciblePatches.lean), primality
+selects a single piece from the construction on p. 189. A maximal
+regular chart gives agreement on an open patch. The equations of the
+original germ then propagate along the connected regular locus.
+
+Given a [separation](Chapter06/RegularSeparation.lean) of the regular
+locus, take a connected sheet dense in each irreducible germ. Away
+from the other components its points are regular on the full variety.
+Inside a graph chart a single equation of the other components gives
+a dense connected nonzero locus whenever the chart meets their
+complement. This forces each local component to one side. The
+relative closures of the sides are finite analytic unions locally.
+Together they would give a global splitting. The opposite implication
+is the previously proved general direction of Exercise 6.7.3.
 
 Exercise 6.7.4 (p. 194, `exercise_6_7_4`) now proves local
 parametrization in pure codimension one. The adapted cylinder
