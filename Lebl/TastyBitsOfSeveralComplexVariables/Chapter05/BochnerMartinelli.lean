@@ -219,4 +219,19 @@ theorem theorem_5_1_1 (smooth : Chapter02.SmoothBoundary U) (b : Bornology.IsBou
   exact tendsto_nhds_unique sphere (tendsto_const_nhds.sub limit)
 abbrev BochnerMartinelliFormula := @theorem_5_1_1
 
+-- The specialization on p. 157 keeps smoothness on the closure.
+-- Holomorphicity is only needed in the interior.
+theorem p157_l28 (smooth : Chapter02.SmoothBoundary U) (bounded : Bornology.IsBounded U)
+    (openV : IsOpen V) (inside : closure U ⊆ V) (extension : ContDiffOn ℝ 1 f V)
+    (hz : z ∈ U) (holomorphic : DifferentiableOn ℂ f U) :
+    Nonempty (Atlas U V) ∧ ∀ A : Atlas U V, f z = martinelliIntegral A z f := by
+  obtain ⟨charts,formula⟩ := theorem_5_1_1 smooth bounded openV inside extension hz
+  have zero : EqOn (wedge (fun i => db i f) z) 0 U := by
+    intro x hx
+    have complexDerivative := holomorphic.differentiableAt (smooth.1.mem_nhds hx)
+    simp [wedge,db_holo complexDerivative]
+  refine ⟨charts,fun A => ?_⟩
+  simpa [setIntegral_congr_fun smooth.1.measurableSet zero] using formula A
+abbrev HolomorphicMartinelliFormula := @p157_l28
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter05

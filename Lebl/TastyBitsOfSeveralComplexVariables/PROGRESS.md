@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 339 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 103 source records
+[issue register](coverage/issues.json) tracks the 102 source records
 that remain open.
 
 ## Source inventory
@@ -21,14 +21,14 @@ counts each source item once, excluding helpers and aliases.
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 206 | 5 | 17 |
-| Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 115 | 2 | 7 |
+| Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 116 | 2 | 6 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 142 | 13 | 9 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1840** | **105** | **103** |
+| **Total** | **371 of 371 exercise headings** | **1841** | **105** | **102** |
 
 ## Chapter00
 
@@ -1538,6 +1538,13 @@ Gauss law. `atlas_independent` proves independence of the partition,
 charts and neighborhood used for a given function. The earlier
 current and conditional flux results remain separate.
 
+The [holomorphic specialization](Chapter05/BochnerMartinelli.lean)
+on p. 157 (`p157_l28`) keeps the hypothesis of smoothness on the
+closure from Theorem 5.1.1. At each interior point, complex
+differentiability makes every barred derivative vanish. The bulk
+integrand is therefore zero and the outward boundary integral
+alone recovers the value, for every choice of atlas.
+
 [Exercise 5.2.3(b)](Chapter05/Puncture.lean) on p. 161
 (`exercise_5_2_3_b`) has a supplied proof of removal across a
 holomorphic zero set. Parallel transverse discs have compactly
@@ -1549,7 +1556,7 @@ Theorem 1.6.1 now gives a holomorphic extension. A second application
 of Fubini shows that the zero set has volume zero, so the extension
 preserves the norm.
 
-The holomorphic and exterior cases of the geometric Martinelli
+The exterior case of the geometric Martinelli
 formula and two dimension assertions remain open. General smooth-boundary
 measure and Dirichlet theory are missing; the general Szegő expansion
 requires continuity of the supplied densities. The ball evaluation
