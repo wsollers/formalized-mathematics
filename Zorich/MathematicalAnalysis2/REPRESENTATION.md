@@ -1757,3 +1757,8 @@ the continuous linear inverse B of f′(x) to (10.31) gives Bk = h + Bα(h).
 For small k, ‖Bα(h)‖ ≤ ‖h‖/2, hence ‖h‖ ≤ 2‖B‖‖k‖ by (10.28). Thus the
 remainder −Bα(h) is o(k), and uniqueness identifies the differential of g.
 The omitted proof is supplied entirely from this volume’s results.
+
+PDF 80:35–41. A neighborhood is represented by membership of x in its interior.
+The constant value y₀ is required only on that neighborhood. Thus both f(x+h)
+and f(x) equal y₀ whenever x+h lies there. Taking the zero transformation
+in (10.31) leaves the identically zero remainder, which is o(h).
