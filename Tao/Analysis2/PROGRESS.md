@@ -456,7 +456,10 @@ limit (`theorem_4_3_1_left`). The full theorem (`theorem_4_3_1`)
 uses the ordered series of this volume for both independent
 endpoint hypotheses and the convergence statement in the interior.
 
-For §4.4 the absolute row bound gives summability of the array.
+For §4.4 both radii are at least r by convergence on the common
+interval. Theorem 4.1.6 then gives absolute convergence at the
+chosen interior point (`p090_l12`). The absolute row bound gives
+summability of the array.
 Each row sums to U vₙ, so the ordered sum by rows is U V
 (`p091_l20`). The first Fubini interchange (`p091_l38`) shows
 that the column sums converge in order to the same product.

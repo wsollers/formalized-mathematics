@@ -1377,6 +1377,10 @@ endpoint implications are stated separately.
 
 ## §4.4 Multiplication of power series
 
+Fix x in (a−r,a+r). From the convergence of each expansion throughout
+the interval we obtain r ≤ R for each radius R by Theorem 4.1.6(a).
+Since |x−a| < r, Theorem 4.1.6(b) gives finite sums C and D for the
+absolute values of the two sequences of terms.
 The first array has rows indexed by the second sequence. The row
 estimate is valid even when the first absolute sum is interpreted as a
 totalized infinite sum. The subsequent summability argument uses both

@@ -23,12 +23,6 @@ theorem p092_l32 (a x : ℝ) (c d : ℕ → ℝ) :
 
 abbrev CollectPowersOnDiagonals := p092_l32
 
-theorem p090_l12 (hf : Expansion E f a r c) (hg : Expansion E g a r d)
-    (hx : x ∈ centered a r) : Absolute (terms a c x) ∧ Absolute (terms a d x) :=
-  ⟨theorem_4_1_6_b (hf.inside hx),theorem_4_1_6_b (hg.inside hx)⟩
-
-abbrev AbsoluteInsideCommonInterval := @p090_l12
-
 theorem theorem_4_4_1_series (hf : Expansion E f a r c) (hg : Expansion E g a r d)
     (hx : x ∈ centered a r) :
     Absolute (terms a (sequenceConvolution c d) x) ∧
