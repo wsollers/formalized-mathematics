@@ -1346,8 +1346,11 @@ For each fixed n, yⁿ and yⁿ⁺¹ both tend to one. Thus the finite
 sum tends to zero. Adding εyᴺ⁺¹ gives an upper bound tending to ε.
 The weighted error is nonnegative and eventually below this bound
 on [0,1), so its upper limit there is at most ε.
-Taking half of a prescribed tolerance proves convergence directly and
-gives the displayed upper limit.
+With ε = 1 this comparison also gives a finite upper bound near one.
+Hence the upper limit is nonnegative. Were it positive, taking ε
+strictly between zero and that upper limit would contradict the
+bound just proved. Thus the upper limit is zero.
+Taking half of a prescribed tolerance also proves convergence directly.
 
 ## §4.4 Multiplication of power series
 

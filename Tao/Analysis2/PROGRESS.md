@@ -442,6 +442,8 @@ A single cutoff works for all 0 ≤ y < 1 in the finite sum
 and tail estimate (`p089_l03`). Each of the first N + 1 terms
 vanishes in the limit at one. This gives the printed upper
 limit bound by ε (`p089_l11`, `abelUpperLimitBound`).
+Nonnegativity and the arbitrariness of ε force the upper limit
+to be zero (`p089_l20_limsup`).
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places

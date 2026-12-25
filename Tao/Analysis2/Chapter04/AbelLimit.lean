@@ -24,13 +24,6 @@ theorem p089_l20 (hd : SumsTo d D) :
 
 abbrev AbsoluteAbelErrorTendsToZero := @p089_l20
 
-theorem p089_l20_limsup (hd : SumsTo d D) :
-    limsup (errorTotal d D) (𝓝[Ico (0:ℝ) 1] 1) = 0 := by
-  haveI := right_nhdsWithin_Ico_neBot (show (0:ℝ) < 1 by norm_num)
-  exact (p089_l20 hd).limsup_eq
-
-abbrev AbsoluteAbelErrorUpperLimit := @p089_l20_limsup
-
 theorem p087_l60 (hd : SumsTo d D) :
     Tendsto (PowerSeriesSum 0 d) (𝓝[Ioo (-1:ℝ) 1] 1) (𝓝 D) := by
   apply Metric.tendsto_nhds.mpr

@@ -106,6 +106,31 @@ theorem abelUpperLimitBound {ε : ℝ} (hd : NumericalSeriesSumsTo d D) (positiv
   filter_upwards [self_mem_nhdsWithin] with y hy
   exact bound y hy
 
+/-- With tolerance one, the finite sum and tail estimate is bounded
+near one. This justifies treating the upper limit as a real number. -/
+lemma abelErrorBoundedAbove (hd : NumericalSeriesSumsTo d D) :
+    IsBoundedUnder (· ≤ ·) (𝓝[Ico (0:ℝ) 1] 1) (errorTotal d D) := by
+  obtain ⟨N, bound⟩ := p089_l03 hd zero_lt_one
+  have limit := (p089_l11 d D N 1).mono_left (nhdsWithin_le_nhds (s := Ico (0:ℝ) 1))
+  apply limit.isBoundedUnder_le.mono_le
+  filter_upwards [self_mem_nhdsWithin] with y hy
+  exact bound y hy
+
+theorem p089_l20_limsup (hd : NumericalSeriesSumsTo d D) :
+    limsup (errorTotal d D) (𝓝[Ico (0:ℝ) 1] 1) = 0 := by
+  haveI := right_nhdsWithin_Ico_neBot (show (0:ℝ) < 1 by norm_num)
+  apply le_antisymm
+  · -- A positive upper limit would exceed a permissible tolerance.
+    by_contra! positive
+    obtain ⟨ε, positiveTolerance, smaller⟩ := exists_between positive
+    exact smaller.not_ge (abelUpperLimitBound hd positiveTolerance)
+  · have nonnegative : ∀ᶠ y in 𝓝[Ico (0:ℝ) 1] 1, 0 ≤ errorTotal d D y := by
+      filter_upwards [self_mem_nhdsWithin] with y hy
+      exact (abs_nonneg _).trans (p088_l32 hd hy).2
+    exact le_limsup_of_frequently_le nonnegative.frequently (abelErrorBoundedAbove hd)
+
+abbrev AbsoluteAbelErrorUpperLimit := @p089_l20_limsup
+
 end
 
 end Tao.Analysis2.Chapter04
