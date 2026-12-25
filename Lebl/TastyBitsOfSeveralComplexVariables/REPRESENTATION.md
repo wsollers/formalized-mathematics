@@ -1075,6 +1075,13 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   hypersurface along the entire sampled fiber in the open disc.
   The finite tests cut out the singular set inside the hypersurface.
   A separate finite presentation generates its vanishing ideal.
+- In the basis construction, `ProjectionAlong` records the direction
+  L(−e,1) of a tilted fiber. `BasisProjections.Directional` expresses
+  the same test on parallel lines. Its value is constant on each
+  line in the common neighborhood, its germ is nonzero, and its zeros
+  detect the precise drop in the number of distinct intersections
+  in the chosen disc. The linear height takes value one on the
+  chosen vector. It need not annihilate the other basis vectors.
 - In Example 6.6.4 the prepared cylinder contains every
   root of each fiber polynomial. The discriminant inverse
   image can be empty. Only the nonempty case is assigned a

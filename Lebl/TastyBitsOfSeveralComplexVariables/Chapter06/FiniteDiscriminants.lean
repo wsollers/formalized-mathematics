@@ -75,8 +75,8 @@ variable {n : ℕ} {p : Space (n+1)} {Y : Set (Space (n+1))}
 
 lemma shrinkTest {W V : Set (Space (n+1))} {g : Space (n+1) → ℂ}
     (test : IsProjectionTest p W Y g) (sub : V ⊆ W) : IsProjectionTest p V Y g := by
-  obtain ⟨L,e,U,k,P,s,r,Δ,sp,rp,eqn,discr,valid,hit⟩ := test
-  exact ⟨L,e,U,k,P,s,r,Δ,sp,rp,eqn,discr,valid,fun z j => hit z (sub j)⟩
+  obtain ⟨v,projection⟩ := test
+  exact ⟨v,projection.restrict sub⟩
 
 lemma finiteFamily {U : Set (Space (n+1))} (analytic : Subvariety U Y)
     (pure : PureDimension Y n) (hp : p ∈ U) (member : p ∈ Y) :

@@ -90,24 +90,33 @@ lemma window (p : Space (n+1)) (L : Coordinates n) {s : ℝ} (sp : 0 < s) :
 polynomial cuts out the variety along the entire tilted fiber in
 the preparation disc. The discriminant is evaluated at the tilt
 and the corresponding intercept. -/
-def IsProjectionTest (p : Space (n+1)) (V Y : Set (Space (n+1)))
-    (g : Space (n+1) → ℂ) : Prop :=
+def ProjectionAlong (p : Space (n+1)) (V Y : Set (Space (n+1)))
+    (g : Space (n+1) → ℂ) (v : Space (n+1)) : Prop :=
   ∃ (L : Coordinates n) (e : Space n) (U : Set (Space n)) (k : ℕ)
     (P : Space n → ℂ[X]) (s r : ℝ) (Δ : Space (n+n) → ℂ),
-    0 < s ∧ 0 < r ∧ WeierstrassPolynomial U k P ∧
+    v = L (-e,1) ∧ 0 < s ∧ 0 < r ∧ WeierstrassPolynomial U k P ∧
     p178_l09 (ball 0 s) (ball 0 r) (sample P) k Δ ∧
     (∀ x ∈ ball 0 s, ∀ t ∈ ball (0:ℂ) r,
       point x t ∈ U ∧ (affine p L (point x t,t) ∈ Y ↔ sample P (x,t) = 0)) ∧
     ∀ z ∈ V, offset e (coords p L z) ∈ ball 0 s ∧ (coords p L z).2 ∈ ball (0:ℂ) r ∧
       g z = Δ (offset e (coords p L z))
 
-/-- Retain all sufficiently small tilts and their common domain.
-The uniform statement is needed when extracting a finite family. -/
-lemma testFamily {f : Space (n+1) → ℂ} (df : ∀ᶠ z in 𝓝 p, DifferentiableAt ℂ f z)
+lemma ProjectionAlong.restrict {W V : Set (Space (n+1))} {v : Space (n+1)} {g : Space (n+1) → ℂ}
+    (projection : ProjectionAlong p W Y g v) (sub : V ⊆ W) : ProjectionAlong p V Y g v := by
+  obtain ⟨L,e,U,k,P,s,r,Δ,dir,sp,rp,poly,discr,cut,hit⟩ := projection
+  exact ⟨L,e,U,k,P,s,r,Δ,dir,sp,rp,poly,discr,cut,fun z m => hit z (sub m)⟩
+
+def IsProjectionTest (p : Space (n+1)) (V Y : Set (Space (n+1)))
+    (g : Space (n+1) → ℂ) : Prop :=
+  ∃ v, ProjectionAlong p V Y g v
+
+/-- Retain both the common tilt domain and the actual directions of
+the fibers. The new direction of a tilt by e is L(-e,1). -/
+lemma familyAlong {f : Space (n+1) → ℂ} (df : ∀ᶠ z in 𝓝 p, DifferentiableAt ℂ f z)
     (zset : Y =ᶠ[𝓝 p] {z | f z = 0}) (order : good f p L) :
     ∃ V ∈ 𝓝 p, ∃ (D : Set (Space n)) (G : Space n → Space (n+1) → ℂ),
       Chapter00.Domain D ∧ (∀ z ∈ V, DifferentiableOn ℂ (fun e => G e z) D) ∧
-      (∀ e ∈ D, test V Y (G e) ∧ IsProjectionTest p V Y (G e)) ∧
+      (∀ e ∈ D, test V Y (G e) ∧ ProjectionAlong p V Y (G e) (L (-e,1))) ∧
       ∀ y ∈ V, y ∈ Y → ∀ h : Space (n+1) → ℂ,
       (∀ᶠ z in 𝓝 y, DifferentiableAt ℂ h z ∧ (z ∈ Y → h z = 0)) →
       fderiv ℂ h y (L (0,1)) ≠ 0 → ∃ e ∈ D, G e y ≠ 0 := by
@@ -161,7 +170,7 @@ lemma testFamily {f : Space (n+1) → ℂ} (df : ∀ᶠ z in 𝓝 p, Differentia
       (hit (smallTilt he) hz))).comp e (d e)).differentiableWithinAt
   · intro e i
     have he := smallTilt i
-    refine ⟨?_,L,e,U,m,Q,s,r,Δ,sp,rp,dist,discr,?_,fun z hz => ⟨hit he hz,hz.2.2.1,rfl⟩⟩
+    refine ⟨?_,L,e,U,m,Q,s,r,Δ,rfl,sp,rp,dist,discr,?_,fun z hz => ⟨hit he hz,hz.2.2.1,rfl⟩⟩
     · intro z hz
       constructor
       · have d : Differentiable ℂ (fun z => offset e (coords p L z)) := by
@@ -191,6 +200,17 @@ lemma testFamily {f : Space (n+1) → ℂ} (df : ∀ᶠ z in 𝓝 p, Differentia
     · rw [fromCoords]; exact trans
   exact separate dist near simple rp roots discr hy.2.1 root one (ball_mem_nhds _ tp)
     (fun _ m => hit (smallTilt m) hy)
+
+lemma testFamily {f : Space (n+1) → ℂ} (df : ∀ᶠ z in 𝓝 p, DifferentiableAt ℂ f z)
+    (zset : Y =ᶠ[𝓝 p] {z | f z = 0}) (order : good f p L) :
+    ∃ V ∈ 𝓝 p, ∃ (D : Set (Space n)) (G : Space n → Space (n+1) → ℂ),
+      Chapter00.Domain D ∧ (∀ z ∈ V, DifferentiableOn ℂ (fun e => G e z) D) ∧
+      (∀ e ∈ D, test V Y (G e) ∧ IsProjectionTest p V Y (G e)) ∧
+      ∀ y ∈ V, y ∈ Y → ∀ h : Space (n+1) → ℂ,
+      (∀ᶠ z in 𝓝 y, DifferentiableAt ℂ h z ∧ (z ∈ Y → h z = 0)) →
+      fderiv ℂ h y (L (0,1)) ≠ 0 → ∃ e ∈ D, G e y ≠ 0 := by
+  obtain ⟨V,near,D,G,dom,hol,tests,detect⟩ := familyAlong df zset order
+  exact ⟨V,near,D,G,dom,hol,fun e i => ⟨(tests e i).1,_,(tests e i).2⟩,detect⟩
 
 lemma tests {f : Space (n+1) → ℂ} (df : ∀ᶠ z in 𝓝 p, DifferentiableAt ℂ f z)
     (zset : Y =ᶠ[𝓝 p] {z | f z = 0}) (order : good f p L) :
