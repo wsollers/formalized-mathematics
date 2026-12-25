@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 330 modules and the book aggregate is
+The build target for all 331 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 107 source records
+[issue register](coverage/issues.json) tracks the 106 source records
 that remain open.
 
 ## Source inventory
@@ -20,7 +20,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 254 | 8 | 3 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
-| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 203 | 5 | 20 |
+| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 204 | 5 | 19 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1836** | **105** | **107** |
+| **Total** | **371 of 371 exercise headings** | **1837** | **105** | **106** |
 
 ## Chapter00
 
@@ -1380,6 +1380,22 @@ numerator, would deform the loop w into w − 2 without passing through
 zero. Their winding numbers are one and zero. The printed claim
 (`exercise_4_6_5`) remains open as false. The existing [corrected result](Chapter04/Logarithms.lean)
 (`exercise_4_6_5_corrected`) uses unit factorizations on a cover of all U.
+
+The [footnote on singular hypersurfaces](Chapter04/SingularDivisor.lean)
+on p. 155 (`p155_l44`) removes the differential hypothesis from the
+local equations in Proposition 4.6.8. The supplied proof uses Chapter 6.
+On a proper zero set, Theorem 6.5.9 gives pure codimension one locally.
+Take each component once in the product of §6.6. At every point in
+the cylinder, recenter the distinguished polynomial and compare orders
+to see that the new preparation differs by a unit. Division now shows
+that the product generates the vanishing ideal throughout the patch.
+
+The quotients of those generators are holomorphic units on overlaps.
+Lebl’s Cousin II argument gives a global generator with the prescribed
+zero set. Its differential is nonzero wherever a regular local equation
+exists. An arbitrary pair of initial equations, such as z and z², can
+have incompatible multiplicities, so taking their ratios directly
+would fail.
 
 **Chapter02 cross-references:** `Chapter04/Hartogs.lean` now supplies
 `theorem_4_3_1` for `p050_l45` and `p135_l11_shell` for `p050_l49`.

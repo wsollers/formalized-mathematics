@@ -165,6 +165,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.GraphHull
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.AffineExtension
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.CousinDomains
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.AnnularDivisor
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.SingularDivisor
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter05.Martinelli
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter05.RadialMass
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter05.Currents

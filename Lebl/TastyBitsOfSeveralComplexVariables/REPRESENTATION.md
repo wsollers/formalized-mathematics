@@ -670,6 +670,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   quantifies over every local reduced r and exhibits a further zero of g
   in U outside M. Its winding argument compares the changes of a continuous
   logarithm on the two-parameter family of loops.
+- The footnote on p. 155 allows singular hypersurfaces. In
+  `SingularDivisor.Generates` the equation divides every holomorphic
+  germ vanishing on the set, at each point of its patch. The original
+  equations may have repeated factors. The conclusion about nonzero
+  differentials applies at points admitting a regular local equation.
+  The cover used to solve Cousin II has one patch per point of U.
 
 ## Chapter05
 
