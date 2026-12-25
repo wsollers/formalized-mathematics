@@ -880,8 +880,16 @@ difference x−y lies in [−1,1], where the second factor agrees with
 its polynomial. Taking the constant xᵏ outside each integral and
 adding the finite family gives the expansion ∑ Cₖxᵏ. The proof
 requires no condition on the values of the second factor outside
-[−1,1] beyond continuity. A separate example shows why the
-polynomial identity need only hold on [0,1].
+[−1,1] beyond continuity.
+
+For the qualification on PDF 74, truncate y(1−y) to [0,1]
+and 1−y² to [−1,1], setting both functions to zero elsewhere.
+Their convolution vanishes on [3,4], so a single polynomial
+representing it outside [0,1] would be the zero polynomial.
+At x = −1/4 the integrand is nonnegative and is positive at
+y = 1/4. Continuity gives a subinterval on which it exceeds
+half that value. The resulting rectangle has positive area,
+so the convolution cannot be zero there.
 
 For Lemma 3.8.14 the estimates hold on the entire line. Continuity
 extends the strict bound for |y|<δ to a weak bound at the endpoints.

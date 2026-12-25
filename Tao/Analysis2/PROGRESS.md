@@ -258,7 +258,9 @@ the binomial formula and sums the same triangular array by
 columns. The sum rearrangement is now independent of Volume I.
 The proof of `lemma_3_8_13` chooses the Darboux integrals
 of the coefficients before fixing x, then integrates the
-finite sum on [0,1].
+finite sum on [0,1]. The qualification `p074_l21` now uses
+a positive rectangle under the integrand at x = −1/4 to show
+why the polynomial conclusion need only hold on [0,1].
 
 All 37 exercises in Chapter 3 are proved. Theorem 3.8.3 includes the
 proof on PDF 77 and both density formulations. Exercise 4.7.10

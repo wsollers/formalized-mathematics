@@ -1,5 +1,5 @@
-import Tao.Analysis2.Chapter03.WeierstrassApproximation
-import Tao.Analysis1.Chapter11.Products
+import Tao.Analysis2.Chapter03.PolynomialCoefficients
+import Tao.Analysis2.Chapter03.PositiveArea
 
 /-! The qualification at Lemma 3.8.13 (PDF 74). -/
 
@@ -7,12 +7,12 @@ namespace Tao.Analysis2.Chapter03
 
 noncomputable section
 
-open Set Polynomial Tao.Analysis1.Chapter11
+open Set Polynomial
 
 theorem p074_l21 :
     ∃ f g, Continuous f ∧ SupportedOn 0 1 f ∧ Continuous g ∧ SupportedOn (-1) 1 g ∧
-      PolynomialOn (Icc (-1) 1) g ∧ PolynomialOn (Icc 0 1) (Convolution f g) ∧
-      ¬ PolynomialOn (Icc 0 1)ᶜ (Convolution f g) := by
+      PolynomialOn (Icc (-1) 1) g ∧ PolynomialOn (Icc 0 1) (DarbouxConvolution f g) ∧
+      ¬ PolynomialOn (Icc 0 1)ᶜ (DarbouxConvolution f g) := by
   let f := ExtendByZero 0 1 (fun t => t*(1-t))
   let g := ExtendByZero (-1) 1 (kernelPower 1)
   have hf : Continuous f := lemma_3_8_16 (by fun_prop) (by norm_num) (by norm_num)
@@ -25,7 +25,6 @@ theorem p074_l21 :
     rw [show g x = kernelPower 1 x from indicator_of_mem hx _]
     simp [kernelPower]
   have polynomial := lemma_3_8_13 hf hg hs hp
-  rw [← convolutionAgreement hf hg ⟨0, 1, hs⟩] at polynomial
   refine ⟨f,g,hf,hs,hg,ht,hp,polynomial,fun ho => ?_⟩
   obtain ⟨p,he⟩ := polynomialBridge.mp ho
   have hz : p = 0 := by
@@ -34,10 +33,12 @@ theorem p074_l21 :
     intro x hx
     have hx' : x ∈ (Icc (0:ℝ) 1)ᶜ := fun h => by linarith [hx.1,h.2]
     have hx'' : x ∉ Icc (0+(-1):ℝ) (1+1) := fun h => by linarith [hx.1,h.2]
-    exact (he hx').symm.trans ((convolutionSupport hf hg hs ht x hx'').trans (eval_zero.symm))
-  have hpos : 0 < Convolution f g (-1/4) := by
-    refine exercise_11_4_2_hint zero_lt_one (p073_l43 hf hg hs _).1.continuousOn ?_
-      (convolutionOn hf hg hs _) (show 1/4 ∈ Icc (0:ℝ) 1 by norm_num) ?_
+    exact (he hx').symm.trans ((darbouxConvolutionSupport hf hg hs ht x hx'').trans (eval_zero.symm))
+  have hpos : 0 < DarbouxConvolution f g (-1/4) := by
+    have area := convolutionAreaOn hf hg hs (-1/4)
+    rw [ClosedIntervalArea, if_pos zero_le_one] at area
+    refine area.positiveAt zero_lt_one (p073_l43 hf hg hs _).1.continuousOn ?_
+      (show 1/4 ∈ Icc (0:ℝ) 1 by norm_num) ?_
     · intro y hy
       rw [integrand]
       apply mul_nonneg
