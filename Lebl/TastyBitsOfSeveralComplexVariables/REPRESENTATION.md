@@ -1383,6 +1383,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   by 4000/r on K. We compare it with 1/(z−w) only at distances
   greater than 4r, with error at most 6000r²/|z−w|³. Thus there is
   no use of a totalized reciprocal at the pole.
+- The smoothing estimate for Theorem B.31 uses the conjugate
+  derivative on p. 7. For every sufficiently small positive r the
+  same ε bounds the approximation error on K and r times the
+  norm of that derivative on the whole plane. The smoothing uses
+  a fixed normalized bump in coordinates rescaled by r/2. Neither
+  a nonempty interior nor a connected complement is needed here.
 - For Theorem B.36, the zero and pole sets index two products. A
   multiplicity function is required to be positive only on its own
   set. Each set misses a punctured neighborhood of every point of
