@@ -2009,3 +2009,12 @@ with positive signs are read at (2,1), (0,2) and (1,0) respectively.
 Each diagonal entry equals its negative by (10.42) and hence is zero.
 The entries opposite the chosen three have the reversed signs. Applying
 this reconstruction to the velocity at coincident frames gives Ω(t).
+
+PDF 87:16–18. The velocities in the coincident frame satisfy the
+linear condition (10.42). Its solution space is linearly isomorphic to
+the space of real triples. In one direction read the three entries of
+the displayed matrix. Conversely, any triple fills the matrix with the
+prescribed signs and yields a skew matrix. The two constructions undo
+one another, proving dimension three and uniqueness of the parameters
+of the given velocity. The comparison with the position of the body
+starts later on line 18.
