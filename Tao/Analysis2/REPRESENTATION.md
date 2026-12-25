@@ -1118,9 +1118,12 @@ its absolute value and hence the radius unchanged. At x every
 term becomes the original term at −x, exchanging the two
 endpoint conclusions of part (b).
 
-In the other examples changing the constant coefficient leaves both convergence
-tests unchanged. The four patterns use geometric, harmonic, reflected
-harmonic and reciprocal-square coefficients.
+For part (d), choose cₙ = 1/n² at positive degrees. Its nth
+roots are the squares of the roots in part (b) and tend to one.
+For n ≥ 1 the inequality 1/(n+1)² ≤ 1/n − 1/(n+1) gives a
+telescoping majorant. Restore the first term to get convergence
+at one. The same positive series bounds the absolute terms at
+minus one. The constant coefficient has no effect on either test.
 
 ## §4.2 Real analyticity and Taylor coefficients
 

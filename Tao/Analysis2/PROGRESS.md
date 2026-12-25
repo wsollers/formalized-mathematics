@@ -350,6 +350,9 @@ uses harmonic blocks, the alternating tail bound and completeness
 of the reals to get convergence only at the left endpoint.
 Part (c) (`exercise_4_1_2_c`) reflects that example in the
 same module to get convergence only at the right endpoint.
+For part (d) (`exercise_4_1_2_d`), comparison with a telescoping
+series gives the reciprocal-square example. Both endpoint
+calculations use the ordered sum predicate from Chapter 3.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places

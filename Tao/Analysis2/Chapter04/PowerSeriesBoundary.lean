@@ -1,7 +1,6 @@
 import Tao.Analysis2.Chapter04.PowerSeriesIntegral
 import Tao.Analysis2.Chapter04.HarmonicEndpoints
 import Tao.Analysis2.Chapter04.RadiusExamples
-import Tao.Analysis1.Chapter07.Alternating
 
 /-! Remarks 4.1.8–9 and Exercise 4.1.2 (PDF 81). -/
 
@@ -9,44 +8,71 @@ namespace Tao.Analysis2.Chapter04
 
 noncomputable section
 
-open Chapter01 Chapter03 Filter Topology Set Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
+open Chapter01 Chapter03 Filter Topology Set
 open scoped ENNReal
 
+/-- Degree i+1 uses the ith prescribed coefficient. The constant term
+can be discarded when testing convergence. -/
 def positiveCoefficients (b : ℕ → ℝ) (n : ℕ) := b (n-1)
 
-theorem positiveRadiusOne {b : ℕ → ℝ} (h : Approaches (LabelledRoots 1 b) 1) :
+theorem positiveRadiusOne {b : ℕ → ℝ}
+    (roots : Tendsto (fun i => |b i| ^ (((i+1:ℕ):ℝ)⁻¹)) atTop (𝓝 1)) :
     Radius (positiveCoefficients b) = 1 := by
-  have he : coefficientRoots (positiveCoefficients b) = LabelledRoots 1 b := by
-    funext i
-    rw [coefficientRootAt]
-    simp [LabelledRoots,theorem_7_5_1_roots,rootTail,dropTerms,positiveCoefficients]
-  apply (congrArg (fun u => (rootUpperLimit u).toENNReal⁻¹) he).trans
-  apply (congrArg (fun L : EReal => L.toENNReal⁻¹) ((EqualEnvelopes ..).mp h).1).trans
-  rw [EReal.real_coe_toENNReal, ENNReal.ofReal_one, inv_one]
+  have limit : Tendsto (coefficientRoots (positiveCoefficients b)) atTop (𝓝 1) := by
+    apply roots.congr
+    intro i
+    rw [coefficientRootAt, positiveCoefficients, Nat.add_sub_cancel]
+  rw [Radius, definition_4_1_3, rootUpperLimitOfTendsto limit,
+    EReal.real_coe_toENNReal, ENNReal.ofReal_one, inv_one]
 
 theorem positiveEndpoints (b : ℕ → ℝ) :
     (atUnitRadius (positiveCoefficients b) 1 ↔ NumericalSeriesConverges b) ∧
-    (atUnitRadius (positiveCoefficients b) (-1) ↔ NumericalSeriesConverges (signed 1 b)) := by
-  have he (x : ℝ) : (fun i => terms 0 (positiveCoefficients b) x (1+i)) =
+    (atUnitRadius (positiveCoefficients b) (-1) ↔
+      NumericalSeriesConverges (fun i => b i * (-1)^(i+1))) := by
+  have tail (x : ℝ) : (fun i => terms 0 (positiveCoefficients b) x (1+i)) =
       fun i => b i * x^(i+1) := by
     funext i
-    simp [terms,PowerTerm,definition_4_1_1,positiveCoefficients,Nat.add_comm 1 i]
+    simp [terms, PowerTerm, definition_4_1_1, positiveCoefficients, Nat.add_comm 1 i]
   unfold atUnitRadius
-  rw [← convergenceAfterConstant (terms _ _ 1), ← convergenceAfterConstant (terms _ _ (-1)), he, he]
-  have hs : (fun i => b i * (-1:ℝ)^(i+1)) = signed 1 b := by
-    funext i
-    rw [signed,add_comm (1:ℤ),← Nat.cast_one (R := ℤ),← Nat.cast_add,zpow_natCast,mul_comm]
-  simp [hs]
+  rw [← convergenceAfterConstant (terms _ _ 1), ← convergenceAfterConstant (terms _ _ (-1)),
+    tail, tail]
+  simp
+
+/-- For n ≥ 1 compare 1/(n+1)² with the telescoping difference
+1/n − 1/(n+1), then restore the first term. -/
+lemma reciprocalSquareConvergence : NumericalSeriesConverges (fun i => (harmonicTerm i)^2) := by
+  have zero : Tendsto harmonicTerm atTop (𝓝 0) := by
+    unfold harmonicTerm
+    simpa [one_div] using (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
+  have telescopes : NumericalSeriesConverges (fun i => harmonicTerm i - harmonicTerm (i+1)) := by
+    refine ⟨harmonicTerm 0 - 0, ?_⟩
+    apply (zero.const_sub (harmonicTerm 0)).congr'
+    filter_upwards with n
+    rw [Finset.sum_range_sub']
+  apply convergenceFromTail 1
+  apply orderedSeriesComparison _ telescopes
+  intro i
+  rw [abs_of_nonneg (sq_nonneg _), Nat.add_comm 1 i]
+  unfold harmonicTerm
+  push_cast
+  field_simp
+  nlinarith
 
 theorem exercise_4_1_2_d :
     ∃ c, Radius c = 1 ∧ atUnitRadius c 1 ∧ atUnitRadius c (-1) := by
-  obtain ⟨hp,_,hL,hc⟩ := exercise_7_5_3_convergent
-  have ha : Absolute (signed 1 invSquare) := by
-    unfold Absolute definition_7_2_8
-    simp_rw [p184_l41,fun i => abs_of_pos (hp i)]
-    exact hc
-  exact ⟨positiveCoefficients invSquare,positiveRadiusOne hL,(positiveEndpoints _).1.mpr hc,
-    (positiveEndpoints _).2.mpr (proposition_7_2_9 ha).choose⟩
+  let b (i : ℕ) := (harmonicTerm i)^2
+  refine ⟨positiveCoefficients b, positiveRadiusOne ?_,
+    (positiveEndpoints b).1.mpr reciprocalSquareConvergence, (positiveEndpoints b).2.mpr ?_⟩
+  · have limit := harmonicRootLimit.mul harmonicRootLimit
+    rw [one_mul] at limit
+    apply limit.congr
+    intro i
+    unfold b
+    rw [coefficientRootAt, harmonicTerm, pow_two, abs_mul,
+      Real.mul_rpow (abs_nonneg _) (abs_nonneg _)]
+  · apply orderedSeriesComparison _ reciprocalSquareConvergence
+    intro i
+    simp [b, abs_mul, abs_pow]
 
 abbrev BothEndpointsConverge := exercise_4_1_2_d
 
