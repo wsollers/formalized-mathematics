@@ -180,3 +180,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.MovingFrame
 import Zorich.MathematicalAnalysis2.Chapter10.DifferentiatedOrthogonality
 import Zorich.MathematicalAnalysis2.Chapter10.AngularVelocityMatrix
 import Zorich.MathematicalAnalysis2.Chapter10.EulerAngles
+import Zorich.MathematicalAnalysis2.Chapter10.SpatialAngularVelocity

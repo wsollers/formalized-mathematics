@@ -2030,3 +2030,16 @@ rotation Z(c). This covers every position. To see independence, restrict
 the three angles to (0, π). The bottom right entry determines b, then
 the top right and bottom left entries determine a and c since sin b > 0.
 No global uniqueness of Euler angles is assumed.
+
+PDF 87:22–27. Use the right-handed convention of Problem 5(f) on
+PDF 89:53–56. The body point x has spatial coordinates r = O(t)x, so the
+spatial velocity matrix is Ȯ(t)O(t)ᵀ. The matrix O(t)ᵀȮ(t) in 5(d)
+uses body coordinates. The two coincide when O(t) = E. Differentiated
+orthogonality makes the spatial matrix skew at any time, allowing the
+same reconstruction as at coincident frames. In the positive spatial
+frame its action is ω × r by expansion of the three coordinates.
+The length formula gives the angular speed ‖ω‖ times the distance
+to the axis, including zero velocity when ω = 0. The velocities of the
+three frame vectors determine the spatial matrix and hence ω uniquely.
+This supplies the argument at each differentiability point without
+assuming results from the later exercise.
