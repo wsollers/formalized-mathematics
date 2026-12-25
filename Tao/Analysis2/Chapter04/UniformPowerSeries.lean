@@ -14,20 +14,6 @@ open scoped ENNReal Classical
 
 variable {a x r : ℝ} {c : ℕ → ℝ}
 
-theorem p080_l46 (a : ℝ) (c : ℕ → ℝ) :
-    0 < Radius c ↔ ∃ x ≠ a, SeriesConverges (terms a c x) := by
-  constructor
-  · intro h
-    obtain ⟨r,_,hr,hR⟩ := ENNReal.lt_iff_exists_real_btwn.mp h
-    refine ⟨a+r,by linarith [ENNReal.ofReal_pos.mp hr],_,p080_l49 ?_⟩
-    change ENNReal.ofReal |a+r-a| < Radius c
-    rwa [add_sub_cancel_left,abs_of_pos (ENNReal.ofReal_pos.mp hr)]
-  · rintro ⟨x,hx,h⟩
-    exact lt_of_lt_of_le (ENNReal.ofReal_pos.mpr (abs_pos.mpr (sub_ne_zero.mpr hx)))
-      (le_of_not_gt fun k => theorem_4_1_6_a k h)
-
-abbrev PositiveRadiusCriterion := p080_l46
-
 def indexedPowers (a : ℝ) (c : ℕ → ℝ) (n : ℕ) := PowerTerm a c (n-1)
 
 theorem powerSeriesMTest (hr : 0 ≤ r) (h : Absolute (terms a c (a+r))) :

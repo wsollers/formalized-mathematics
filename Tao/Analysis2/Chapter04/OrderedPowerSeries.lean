@@ -60,6 +60,26 @@ lemma numericalConvergenceOfAbsolute {u : ℕ → ℝ}
     (absolute : AbsolutelyConvergentNumericalSeries u) : NumericalSeriesConverges u :=
   orderedSeriesComparison (v := fun i => |u i|) (fun _ => le_rfl) absolute
 
+theorem p080_l46 (a : ℝ) (c : ℕ → ℝ) :
+    0 < Radius c ↔ ∃ x ≠ a, NumericalSeriesConverges (terms a c x) := by
+  constructor
+  · intro positive
+    -- A finite positive distance can also be chosen when the radius is infinite.
+    obtain ⟨r, _, above, below⟩ := ENNReal.lt_iff_exists_real_btwn.mp positive
+    have distance := ENNReal.ofReal_pos.mp above
+    have inside : ENNReal.ofReal |a+r-a| < Radius c := by
+      rwa [add_sub_cancel_left, abs_of_pos distance]
+    exact ⟨a+r, (lt_add_of_pos_right a distance).ne',
+      numericalConvergenceOfAbsolute (theorem_4_1_6_b inside)⟩
+  · rintro ⟨x, different, converges⟩
+    have nonzero : 0 < ENNReal.ofReal |x-a| :=
+      ENNReal.ofReal_pos.mpr (abs_pos.mpr (sub_ne_zero.mpr different))
+    have within : ENNReal.ofReal |x-a| ≤ Radius c :=
+      le_of_not_gt fun outside => theorem_4_1_6_a outside converges
+    exact nonzero.trans_le within
+
+abbrev PositiveRadiusCriterion := p080_l46
+
 theorem p080_l49 (hx : x ∈ convergenceInterval a c) :
     NumericalSeriesSumsTo (terms a c x) (PowerSeriesSum a c x) :=
   orderedPowerSeriesSum (numericalConvergenceOfAbsolute (theorem_4_1_6_b hx))

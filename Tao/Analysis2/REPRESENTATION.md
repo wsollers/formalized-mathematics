@@ -1030,6 +1030,12 @@ of the convergence witness. This also covers conditionally convergent
 endpoints. The value zero assigned in the divergent case serves only
 to define a function on the whole real line.
 
+For the positive radius criterion on PDF 80, choose a positive
+real r below the radius, even when the radius is infinite.
+Absolute convergence at a+r supplies convergence away from a.
+Conversely, convergence at x ≠ a implies that |x−a| is at most
+the radius by Theorem 4.1.6(a). This allows a convergent endpoint.
+
 For a point inside the radius, Theorem 4.1.6(b) gives convergence
 of the series of absolute values. The triangle inequality bounds
 each finite tail in absolute value by the corresponding sum of
