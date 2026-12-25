@@ -3,7 +3,8 @@ import Wilansky.TopologyForAnalysis.Chapter08.Hemicompact
 
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Chapter08
-open Set Topology TopologicalSpace Filter OnePoint Chapter02 Chapter03 Chapter04 Chapter05
+open Set Topology TopologicalSpace Filter Chapter02 Chapter03 Chapter04 Chapter05
+open OnePoint hiding some
 variable {X : Type*} [TopologicalSpace X]
 
 def specialPoint (X : Type*) [TopologicalSpace X] (large : Set X → Prop)
@@ -24,7 +25,8 @@ theorem specialEmbedding (large : Set X → Prop) (full meet up) :
   refine ⟨⟨TopologicalSpace.ext fun U => ?_⟩,Option.some.inj⟩
   constructor
   · intro opened
-    exact ⟨some '' U,⟨by simpa using opened,by simp⟩,by simp⟩
+    have same := preimage_image_eq U (Option.some_injective X)
+    exact ⟨some '' U,⟨by rwa [same],by simp⟩,same⟩
   · rintro ⟨V,opened,rfl⟩; exact opened.1
 
 def excludedExtension (X : Type*) [TopologicalSpace X] :=
@@ -45,7 +47,7 @@ theorem problem_8_1_1 : @IsEmbedding X (Option X) _ (excludedExtension X) some �
   refine ⟨specialEmbedding _ _ _ _,⟨?_⟩⟩
   intro A B left right apart
   have shrink {S : Set (Option X)} (closed : IsClosed S) (miss : none ∉ S) : S = ∅ :=
-    compl_eq_univ_iff.mp (problem_8_1_1_hint closed.isOpen_compl miss)
+    compl_univ_iff.mp (problem_8_1_1_hint closed.isOpen_compl miss)
   by_cases hit : none ∈ A
   · rw [shrink right (disjoint_left.mp apart hit)]
     exact ⟨univ,∅,isOpen_univ,isOpen_empty,subset_univ _,Subset.rfl,by simp⟩
@@ -54,8 +56,9 @@ theorem problem_8_1_1 : @IsEmbedding X (Option X) _ (excludedExtension X) some �
 abbrev EmbedInNormalSpace := @problem_8_1_1
 
 theorem problem_8_1_1_note {Y : Type*} [TopologicalSpace Y] [T4Space Y]
-    (f : ℕ → Y) : ¬ @IsEmbedding ℕ Y .cofinite _ f :=
-  fun embedding => p067_l26 ℕ embedding.t2Space
+    (f : ℕ → Y) : ¬ @IsEmbedding ℕ Y .cofinite _ f := by
+  letI : TopologicalSpace ℕ := .cofinite
+  exact fun embedding => p067_l26 ℕ embedding.t2Space
 abbrev NotEverySpaceEmbedsInT4 := @problem_8_1_1_note
 
 theorem problem_8_1_5 : IsEmbedding (Subtype.val : RationalCopy → ℝ) ∧
@@ -67,19 +70,20 @@ theorem problem_8_1_101 :
     let K := (⊥ : TopologicalSpace (OnePoint ℕ))
     ¬ @CompactSpace _ K ∧ @IsEmbedding ℕ (OnePoint ℕ) _ K OnePoint.some ∧
       ¬ Tendsto (id : OnePoint ℕ → OnePoint ℕ) (𝓝 ∞) (@nhds _ K ∞) := by
-  let K := (⊥ : TopologicalSpace (OnePoint ℕ))
-  have discrete : @DiscreteTopology _ K := ⟨rfl⟩
   refine ⟨?_,?_,?_⟩
-  · letI := K
-    exact fun compact => Set.infinite_univ isCompact_univ.finite_of_discrete
+  · letI : TopologicalSpace (OnePoint ℕ) := ⊥
+    haveI : DiscreteTopology (OnePoint ℕ) := ⟨rfl⟩
+    intro compact
+    exact (Set.infinite_univ (α := OnePoint ℕ)) isCompact_univ.finite_of_discrete
   · refine ⟨⟨?_⟩,coe_injective⟩
-    rw [DiscreteTopology.eq_bot (α := ℕ)]
-    exact bot_unique fun S _ => ⟨OnePoint.some '' S,trivial,preimage_image_eq _ coe_injective⟩
+    apply TopologicalSpace.ext
+    intro S
+    exact ⟨fun _ => ⟨OnePoint.some '' S,trivial,preimage_image_eq _ coe_injective⟩,
+      fun _ => isOpen_discrete _⟩
   · intro cont
     have near : ({∞} : Set (OnePoint ℕ)) ∈ 𝓝 ∞ :=
-      cont (IsOpen.mem_nhds (show IsOpen[K] ({∞} : Set (OnePoint ℕ)) from trivial) rfl)
-    obtain ⟨_,⟨n,rfl⟩,same⟩ := (show Dense (range ((↑) : ℕ → OnePoint ℕ)) from
-      denseRange_coe).inter_nhds_nonempty near
+      cont (@IsOpen.mem_nhds (OnePoint ℕ) ⊥ ∞ {∞} trivial rfl)
+    obtain ⟨_,same,n,rfl⟩ := mem_closure_iff_nhds.mp (denseRange_coe (∞ : OnePoint ℕ)) _ near
     exact coe_ne_infty n same
 abbrev DiscretizingInfinityBreaksCompactTargetLemma := problem_8_1_101
 
@@ -90,19 +94,19 @@ theorem problem_8_1_102 [CompactSpace X] [T2Space X] [Infinite X] :
   refine ⟨one,?_⟩
   by_contra! noFailure
   have cont : Continuous[.cofinite,inferInstance] (id : X → X) :=
-    continuous_iff_continuousAt.mpr fun x => noFailure x back.continuousOn
-  have equal : (.cofinite : TopologicalSpace X) = inferInstance :=
-    le_antisymm (by simpa using continuous_iff_le_induced.mp cont) problem_4_1_5
-  exact p067_l26 X (by rw [equal]; infer_instance)
+    (@continuous_iff_continuousAt X X .cofinite inferInstance id).mpr fun x =>
+      noFailure x (@Continuous.continuousOn X X inferInstance .cofinite id {x}ᶜ back)
+  exact p067_l26 X (t2Space_antitone (continuous_id_iff_le.mp cont) (inferInstance : T2Space X))
 abbrev ClosedPointsCannotReplaceHausdorffness := @problem_8_1_102
 
 theorem problem_8_1_103 :
     @RegularSpace Bool ⊤ ∧ @ContinuousOn Bool Bool _ ⊤ id ({true}ᶜ : Set Bool) ∧
       ¬ Tendsto (id : Bool → Bool) (@nhds Bool ⊤ true) (𝓝 true) := by
-  refine ⟨p068_l33 _,(continuous_id_of_le le_top).continuousOn,fun cont => ?_⟩
+  refine ⟨p068_l33 _,@Continuous.continuousOn Bool Bool inferInstance ⊤ id {true}ᶜ
+    (continuous_id_of_le le_top),fun cont => ?_⟩
   have near : ({true} : Set Bool) ∈ @nhds Bool ⊤ true :=
     cont ((isOpen_discrete _).mem_nhds rfl)
-  obtain ⟨U,inside,opened,hit⟩ := mem_nhds_iff.mp near
+  obtain ⟨U,inside,opened,hit⟩ := (@mem_nhds_iff Bool ⊤ _ _).mp near
   have whole := ((isOpen_top_iff U).mp opened).resolve_left (nonempty_iff_ne_empty.mp ⟨_,hit⟩)
   exact Bool.false_ne_true (inside (show false ∈ U by rw [whole]; trivial))
 abbrev RegularIndiscreteCounterexample := problem_8_1_103
@@ -115,7 +119,7 @@ theorem cofiniteExtensionFacts [T1Space X] [Infinite X] :
     @T1Space (Option X) (cofiniteExtension X) ∧
     @CompactSpace (Option X) (cofiniteExtension X) ∧
     @IsEmbedding X (Option X) _ (cofiniteExtension X) some ∧
-    @DenseRange X (Option X) (cofiniteExtension X) some := by
+    @DenseRange (Option X) (cofiniteExtension X) X some := by
   letI := cofiniteExtension X
   refine ⟨⟨?_⟩,?_,specialEmbedding _ _ _ _,?_⟩
   · rintro (_ | x)
@@ -143,7 +147,7 @@ theorem cofiniteExtensionFacts [T1Space X] [Infinite X] :
   · rintro (_ | x)
     · apply mem_closure_iff.mpr
       intro U opened hit
-      obtain ⟨x,member⟩ := nonempty_of_mem (opened.2 hit)
+      obtain ⟨x,member⟩ := Filter.nonempty_of_mem (show some ⁻¹' U ∈ Filter.cofinite from opened.2 hit)
       exact ⟨some x,member,mem_range_self x⟩
     · exact subset_closure (mem_range_self x)
 
@@ -179,7 +183,7 @@ theorem problem_8_1_107 [T1Space X] [NoncompactSpace X] [Infinite X]
     IsEmbedding ((↑) : X → OnePoint X) ∧ @T1Space (Option X) (cofiniteExtension X) ∧
     @CompactSpace (Option X) (cofiniteExtension X) ∧
     @IsEmbedding X (Option X) _ (cofiniteExtension X) some ∧
-    @DenseRange X (Option X) (cofiniteExtension X) some ∧
+    @DenseRange (Option X) (cofiniteExtension X) X some ∧
     IsOpen (outside K) ∧ ¬ IsOpen[cofiniteExtension X] (some '' K)ᶜ := by
   obtain ⟨one,small,embedding,dense⟩ := cofiniteExtensionFacts (X := X)
   refine ⟨inferInstance,inferInstance,denseRange_coe,isOpenEmbedding_coe.isEmbedding,
