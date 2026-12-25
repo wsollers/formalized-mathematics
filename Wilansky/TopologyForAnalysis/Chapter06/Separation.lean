@@ -80,9 +80,9 @@ theorem p131_l37 : (∃ f : ℝ → ℝ, Injective f ∧
     Continuous[rationalExtension,inferInstance] f) ∧
     ¬ ∃ g : ℝ → I → Icc (0:ℝ) 1, @IsEmbedding _ _ rationalExtension inferInstance g := by
   refine ⟨⟨id,injective_id,continuous_id_of_le inf_le_left⟩,?_⟩
-  rintro ⟨g,embedding⟩
+  rintro ⟨g,⟨⟨pullback⟩,_⟩⟩
   apply p111_l42.2
-  rw [embedding.isInducing.eq_induced]
+  rw [pullback]
   exact regularSpace_induced g
 abbrev ContinuousSeparationInsufficientForEmbedding := @p131_l37
 theorem problem_6_7_114 (i : I) :
