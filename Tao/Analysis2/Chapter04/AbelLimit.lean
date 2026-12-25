@@ -9,26 +9,7 @@ noncomputable section
 
 open Set Filter Topology Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
 
-variable {d : ℕ → ℝ} {D ε : ℝ}
-
-theorem p089_l03 (hd : SumsTo d D) (hε : 0 < ε) :
-    ∃ N : ℕ, ∀ y ∈ Ico (0:ℝ) 1,
-      errorTotal d D y ≤ Prefix (weightedError d D y) (N+1) + ε*y^(N+1) := by
-  obtain ⟨N,hN⟩ := (WeakLimitCriterion ..).mp (p087_l81 hd).2.1 _ hε
-  refine ⟨N,fun y hy => ?_⟩
-  have ht := (DropPrefixLimit _ (N+1) _).mp (p088_l32 hd hy).1
-  have ha : |y| < 1 := by rw [abs_of_nonneg hy.1]; exact hy.2
-  have hw := proposition_7_2_14_b (p088_l78 ha (N+1)) ε
-  have hm (i) : |weightedError d D y (N+1+i)| ≤ ε * weight y (N+1+i) := by
-    rw [weightedError,abs_of_nonneg (mul_nonneg (abs_nonneg _) (weightNonneg hy _))]
-    apply mul_le_mul_of_nonneg_right _ (weightNonneg hy _)
-    simpa using hN (N+1+i+1) (by omega)
-  obtain ⟨L,M,hL,_,hl,hm'⟩ := exercise_7_3_1 hm hw
-  have hb := (le_abs_self L).trans (hl.trans hm')
-  rw [remark_7_2_3 hL ht] at hb
-  linarith
-
-abbrev FiniteAbelErrorAndTail := @p089_l03
+variable {d : ℕ → ℝ} {D : ℝ}
 
 theorem p089_l11 (d : ℕ → ℝ) (D : ℝ) (N : ℕ) (ε : ℝ) :
     Tendsto (fun y => Prefix (weightedError d D y) (N+1) + ε*y^(N+1))

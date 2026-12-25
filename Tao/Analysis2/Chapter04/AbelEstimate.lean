@@ -49,6 +49,31 @@ theorem p088_l32 (hd : NumericalSeriesSumsTo d D) (hy : y ∈ Ico (0:ℝ) 1) :
 
 abbrev AbsoluteAbelEstimate := @p088_l32
 
+/-- Fix the cutoff before choosing y. Compare each finite tail to the
+weighted geometric sum, then let its length tend to infinity. -/
+theorem p089_l03 {ε : ℝ} (hd : NumericalSeriesSumsTo d D) (hε : 0 < ε) :
+    ∃ N : ℕ, ∀ y ∈ Ico (0:ℝ) 1,
+      errorTotal d D y ≤ (∑ n ∈ Finset.range (N+1), weightedError d D y n) + ε*y^(N+1) := by
+  obtain ⟨N, small⟩ := eventually_atTop.mp (Metric.tendsto_nhds.mp (p087_l81 hd).2.1 ε hε)
+  refine ⟨N, fun y hy => ?_⟩
+  have inside : |y| < 1 := by rw [abs_of_nonneg hy.1]; exact hy.2
+  have total := (p088_l32 hd hy).1.comp (tendsto_add_atTop_nat (N+1))
+  have estimate := (scaledAbelTail inside N ε).const_add
+    (∑ n ∈ Finset.range (N+1), weightedError d D y n)
+  apply le_of_tendsto_of_tendsto total estimate
+  refine Eventually.of_forall fun k => ?_
+  change (∑ n ∈ Finset.range (k+(N+1)), weightedError d D y n) ≤
+    (∑ n ∈ Finset.range (N+1), weightedError d D y n) +
+      ∑ i ∈ Finset.range k, ε * weight y (N+1+i)
+  rw [Nat.add_comm k (N+1), Finset.sum_range_add]
+  apply add_le_add_right
+  refine Finset.sum_le_sum fun i _ => ?_
+  have bound := small (N+1+i+1) (by omega)
+  rw [Real.dist_eq, sub_zero] at bound
+  exact mul_le_mul_of_nonneg_right bound.le (weightNonneg hy _)
+
+abbrev FiniteAbelErrorAndTail := @p089_l03
+
 end
 
 end Tao.Analysis2.Chapter04

@@ -1338,6 +1338,10 @@ For 0 ≤ y < 1 the weights are nonnegative. A common bound M on
 |Sₙ| gives the summable majorant M(yⁿ − yⁿ⁺¹). Thus the series
 of absolute values converges. The triangle inequality on the finite
 sums passes to the limit and bounds |∑ dₙyⁿ − D| by this series.
+Choose N using Sₙ → 0 before fixing y. In the sum of N + 1 + k
+terms, retain the terms through N. For the next k terms replace
+|Sₙ₊₁| by its upper bound ε. Letting k tend to infinity gives the
+same cutoff N for every y in [0,1).
 Taking half of a prescribed tolerance proves convergence directly and
 gives the displayed upper limit.
 
