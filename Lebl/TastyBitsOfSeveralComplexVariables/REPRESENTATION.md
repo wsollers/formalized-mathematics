@@ -1434,6 +1434,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   patch. At a full-dimensional interior point a smaller window
   can lie entirely in the manifold. Equality for the original,
   possibly larger window is a separate condition.
+- On p. 217, `AbstractCharts.charts` is a local `ChartedSpace`
+  structure on the subtype M. Its model has nonnegative last
+  coordinate and is the whole parameter space in dimension zero.
+  A continuous retraction clamps the last coordinate to zero when
+  it is negative. Smoothness is checked on the chart overlap inside
+  the half-space, where the retraction fixes every point.
 - `Orientation` is a covering family with positive transition determinants,
   not necessarily maximal. For an inward last coordinate on an `m`-patch
   the outward-first convention gives the restricted coordinates sign

@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 381 modules and the book aggregate is
+The build target for all 382 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 85 source records
+[issue register](coverage/issues.json) tracks the 84 source records
 that remain open.
 
 ## Source inventory
@@ -28,10 +28,10 @@ no separate entries.
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 279 | 17 | 10 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 148 | 13 | 5 |
-| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 136 | 3 | 15 |
+| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 137 | 3 | 14 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1871** | **107** | **85** |
+| **Total** | **371 of 371 exercise headings** | **1872** | **107** | **84** |
 
 ## Chapter00
 
@@ -2663,6 +2663,16 @@ Differentiating makes both differentials injective, so the
 dimensions agree. The inverse function theorem then transfers
 neighborhoods to the parameter space and back.
 
+The [abstract manifold construction](AppendixC/Abstract.lean) on
+p. 217 (`p217_l34`) uses Lebl’s inverse parametrizations in the
+subspace topology. Translate a neighborhood of each interior point
+into the open half-space. Keep the upper charts and reflect the
+terminal charts on curves. These maps give a common boundary model.
+On overlaps the transition is the smooth map of p. 218 expressed
+in the new coordinates. Transferring interior neighborhoods through
+the coordinate changes identifies the manifold boundary with the
+one defined by the embedded patches.
+
 The [induced orientation](AppendixC/Orientation.lean) on p. 218
 (`p218_l20_induced`) comes from restricting the given atlas to the
 wall. The transition carries wall tangents to wall tangents and has
@@ -2694,9 +2704,8 @@ space. Each term of the atlas sum is unchanged.
 **Open:** Theorem C.6 for general compact oriented manifolds with boundary
 is not proved. The missing steps include pullback and localization
 on overlaps and the identification of graph
-integrals with actual boundary integrals. Other gaps include the abstract
-manifold construction, general curve and Möbius orientability arguments,
-ambient extension,
+integrals with actual boundary integrals. Other gaps include general
+curve and Möbius orientability arguments, ambient extension,
 the intrinsic de Rham complex and the singular cohomology comparison.
 Separate records distinguish the printed domain, orientation, dimension
 and integration-variable conventions from the corrections or obstructions.
