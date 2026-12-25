@@ -1334,6 +1334,10 @@ Adding k successive weights yⁿ − yⁿ⁺¹ from degree K leaves
 yᴷ − yᴷ⁺ᵏ. The last power tends to zero for |y| < 1. Starting
 at K = N + 1 and multiplying by ε gives εyᴺ⁺¹. This controls
 the tail of the absolute error after the terms through degree N.
+For 0 ≤ y < 1 the weights are nonnegative. A common bound M on
+|Sₙ| gives the summable majorant M(yⁿ − yⁿ⁺¹). Thus the series
+of absolute values converges. The triangle inequality on the finite
+sums passes to the limit and bounds |∑ dₙyⁿ − D| by this series.
 Taking half of a prescribed tolerance proves convergence directly and
 gives the displayed upper limit.
 

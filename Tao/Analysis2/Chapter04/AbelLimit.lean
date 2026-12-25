@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter04.AbelEstimate
+import Tao.Analysis2.Chapter04.FormalPowerSeries
 
 /-! Abel's theorem, the finite part and tail argument (PDF 88–89). -/
 

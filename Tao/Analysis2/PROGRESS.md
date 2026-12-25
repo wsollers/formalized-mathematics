@@ -436,6 +436,8 @@ For |y| < 1 geometric comparison gives absolute convergence, and
 Lemma 4.3.2 identifies the signed error series (`p088_l12`).
 The geometric differences telescope from any index. In particular,
 the comparison tail on PDF 88 sums to εyᴺ⁺¹ (`p088_l78`).
+The absolute error estimate (`p088_l32`) now follows from the
+triangle inequality for the finite sums and their two limits.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places
