@@ -49,9 +49,8 @@ theorem problem_6_5_6 : ∃ S : Set separatedPieces, Chapter04.Retract S ∧ Non
     change dist ((z : ℂ) + 3) 3 = 1
     simp [dist_eq_norm,Circle.norm_coe]
   apply Subtype.ext
-  change move (outerCopy z) = (z : ℂ)
-  rw [move,if_pos member]
-  exact add_sub_cancel_right _ _
+  have translated : move (outerCopy z) = (outerCopy z).val - 3 := if_pos member
+  exact translated.trans (add_sub_cancel_right (z : ℂ) 3)
 abbrev TranslatedCircleRetract := problem_6_5_6
 
 theorem problem_6_5_207 {f : Disk → Circle} (regular : Continuous f) :
@@ -100,13 +99,18 @@ private theorem commonDirection {g : Disk → ℂ} (regular : Continuous g)
 
 abbrev roundSphere := {p : ℂ × ℝ | ‖p.1‖ ^ 2 + p.2 ^ 2 = 1}
 def opposite (p : roundSphere) : roundSphere :=
-  ⟨-p.val,by simpa [roundSphere] using p.property⟩
+  ⟨-p.val,by
+    change ‖-p.val.1‖ ^ 2 + (-p.val.2) ^ 2 = 1
+    rw [norm_neg,neg_sq]
+    exact p.property⟩
+
+private theorem diskNorm (x : Disk) : ‖x.val‖ ≤ 1 := by
+  simpa only [dist_zero_right] using Metric.mem_closedBall.mp x.property
 
 private def upper (x : Disk) : roundSphere :=
   ⟨(x.val,√(1 - ‖x.val‖ ^ 2)),by
-    have bound : ‖x.val‖ ≤ 1 := by simpa [Disk,mem_closedBall] using x.property
     change ‖x.val‖ ^ 2 + (√(1 - ‖x.val‖ ^ 2)) ^ 2 = 1
-    rw [Real.sq_sqrt (by nlinarith [norm_nonneg x.val])]; ring⟩
+    rw [Real.sq_sqrt (by nlinarith [norm_nonneg x.val,diskNorm x])]; ring⟩
 
 theorem problem_6_5_209 (f : roundSphere → ℂ) (regular : Continuous f) :
     ∃ p, f p = f (opposite p) := by
@@ -170,7 +174,7 @@ theorem problem_6_5_210_b {f : Disk → Disk} (regular : Continuous f) : ∃ x, 
   have outward (z : Circle) (different : gap (boundaryPoint z) ≠ 0) :
       0 < dot (gap (boundaryPoint z)) z := by
     let w := (f (boundaryPoint z)).val
-    have bound : ‖w‖ ≤ 1 := by simpa [w,Disk,mem_closedBall] using (f (boundaryPoint z)).property
+    have bound : ‖w‖ ≤ 1 := diskNorm (f (boundaryPoint z))
     have size : Complex.normSq w ≤ 1 := by
       rw [Complex.normSq_eq_norm_sq]; nlinarith [norm_nonneg w]
     have positive : 0 < Complex.normSq ((z : ℂ) - w) := by
