@@ -1042,9 +1042,13 @@ each finite tail in absolute value by the corresponding sum of
 absolute values. This transfers the Cauchy condition to the original
 partial sums. Completeness of the reals then supplies the limit.
 
-The M-test compares with the absolute
-series at the right endpoint of each smaller closed interval. For
-0 ≤ r < s the bound
+For Theorem 4.1.6(c) the absolute term at the right endpoint
+a+r bounds the sup norm on [a−r,a+r] because |x−a| ≤ r.
+Comparison of ordered sums gives convergence of the series of
+sup norms. Theorem 3.5.7 supplies a continuous uniform limit,
+and uniqueness at each point identifies it with the sum function.
+
+For 0 ≤ r < s the bound
 
     (s−r)(n+1)rⁿ ≤ sⁿ⁺¹−rⁿ⁺¹
 

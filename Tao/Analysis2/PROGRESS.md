@@ -320,7 +320,9 @@ open interval (`p080_l49`), the Cauchy condition passes from
 the series of absolute values to the original series. Example
 1.4.11 then gives a limit. The positive radius criterion
 (`p080_l46`) now applies both local root tests to a point
-away from the center.
+away from the center. Theorem 4.1.6(c)
+(`theorem_4_1_6_c_uniform`) now uses the comparison of ordered
+partial sums to verify the M-test on each smaller closed interval.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places
