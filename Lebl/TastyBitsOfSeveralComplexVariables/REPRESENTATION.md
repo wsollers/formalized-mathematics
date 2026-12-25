@@ -778,6 +778,15 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   continuity and harmonic reproduction separately from the abstract
   Riesz calculation. Boundary values are a.e.; the two boundary faces
   do not prescribe a value when both arguments are on the boundary.
+- For smooth bounded domains of positive complex dimension, `p165_l35`
+  supplies the full `DirichletData` used on p. 165. For each interior
+  point its representing vector belongs to the L² closure of the traces
+  of harmonic functions continuous on the closure. Projection makes
+  this choice independent of the functional extension. The kernel
+  density in the integral is the conjugate of the vector. Continuity is
+  in the L² norm. The result concerns reproduction on this test class
+  and makes no claim of a pointwise boundary formula or of solvability
+  for arbitrary prescribed continuous boundary values.
 - For the ball, `surfaceArea` is transported from `volume.toSphere`, not
   normalized to probability. The squared bulk and boundary monomial norms
   are `πⁿα!/(n+|α|)!` and `2πⁿα!/(n−1+|α|)!`. The pairing in the closed

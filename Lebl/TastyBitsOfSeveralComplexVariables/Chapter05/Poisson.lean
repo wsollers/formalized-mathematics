@@ -42,8 +42,9 @@ theorem p165_l36 {D : Set (E n)} {f : E n → ℂ} (o : IsOpen D)
   linear_combination t / 2
 abbrev HolomorphicIsHarmonic := @p165_l36
 
--- The Poisson density is an external Dirichlet-theory input. The test
--- class here is harmonic, not restricted to traces in the Hardy space.
+-- The two properties of the density used in §5.3. The proof of p165_l35
+-- in Chapter05.Dirichlet constructs such a density for a bounded smooth
+-- domain. Its test class includes every continuous harmonic trace.
 def DirichletData (P : Space n → TraceL2 σ) : Prop :=
   ContinuousOn P U ∧ ∀ f : Space n → ℂ, ContinuousOn f (closure U) →
     HarmonicOnNhd (f ∘ (euclid n).symm) ((euclid n).symm ⁻¹' U) →

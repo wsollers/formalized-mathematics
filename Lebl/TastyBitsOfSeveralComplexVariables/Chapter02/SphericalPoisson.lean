@@ -41,7 +41,7 @@ private lemma smoothKernel {x : X} (hx : x ∈ ball (0:X) 1) (y : Boundary X) :
       (pow_ne_zero _ (norm_ne_zero_iff.mpr (away hx y))))
 
 -- Along each unit vector v we take two ordinary derivatives.
-private lemma lineSecond {f : X → ℝ} {x : X} (reg : ContDiffAt ℝ 2 f x) (v : X) :
+lemma lineSecond {f : X → ℝ} {x : X} (reg : ContDiffAt ℝ 2 f x) (v : X) :
     deriv (deriv (fun t : ℝ => f (x+t • v))) 0 = p058_l58 f x v v := by
   let line (t : ℝ) := x+t • v
   have zero : line 0 = x := by simp [line]
@@ -232,6 +232,53 @@ end Integral
 
 variable [Nontrivial X]
 
+-- The same perturbation proves the weak maximum principle on arbitrary
+-- bounded open sets in the construction of the Poisson density in §5.3.
+lemma noLocalMaxPerturbation {f : X → ℝ} {z : X} (harm : HarmonicAt f z)
+    {δ : ℝ} (pos : 0 < δ) : ¬ IsLocalMax (fun y => f y + δ * ‖y‖^2) z := by
+  let g (y : X) := f y + δ * ‖y‖^2
+  have smooth : ContDiffAt ℝ 2 g z :=
+    harm.1.add (contDiffAt_const.mul (contDiffAt_id.norm_sq (𝕜 := ℝ)))
+  intro localMax
+  have negative (v : X) (unit : ‖v‖ = 1) : p058_l58 f z v v < 0 := by
+    let L (t : ℝ) := z+t • v
+    have origin : L 0 = z := by simp [L]
+    have speed (t : ℝ) : HasDerivAt L v t := by
+      simpa [L] using ((hasDerivAt_id' t).smul_const v).const_add z
+    have top : IsLocalMax (g ∘ L) 0 :=
+      IsLocalMax.comp_continuous (by rwa [origin]) (speed 0).continuousAt
+    have regular : ContDiffAt ℝ 2 (f ∘ L) 0 :=
+      (show ContDiffAt ℝ 2 f (L 0) by rw [origin]; exact harm.1).comp _
+        (by unfold L; fun_prop)
+    have first : deriv (g ∘ L) =ᶠ[𝓝 0] fun t => deriv (f ∘ L) t + δ * (2 * ⟪L t,v⟫) := by
+      filter_upwards [regular.eventually (by simp)] with t ht
+      exact ((ht.differentiableAt (by norm_num)).hasDerivAt.add
+        ((speed t).norm_sq.const_mul δ)).deriv
+    have d : DifferentiableAt ℝ (deriv (f ∘ L)) 0 :=
+      (regular.derivWithin (by norm_num : (1:ℕ∞ω) + 1 ≤ 2)).differentiableAt_one
+    have twice : deriv (deriv (g ∘ L)) 0 = p058_l58 f z v v + δ * 2 := by
+      refine first.deriv_eq.trans ?_
+      have h := (d.hasDerivAt.add
+        ((((speed 0).inner ℝ (hasDerivAt_const 0 v)).const_mul 2).const_mul δ)).deriv
+      have second : deriv (deriv (f ∘ L)) 0 = p058_l58 f z v v :=
+        lineSecond harm.1 v
+      simpa [second,real_inner_self_eq_norm_sq,unit] using! h
+    by_contra! nonneg
+    have positive : 0 < deriv (deriv (g ∘ L)) 0 := by linarith
+    have cont : ContinuousAt (g ∘ L) 0 :=
+      (show ContinuousAt g (L 0) by rw [origin]; exact smooth.continuousAt).comp
+        (speed 0).continuousAt
+    have bottom := isLocalMin_of_deriv_deriv_pos positive top.deriv_eq_zero cont
+    have constant : g ∘ L =ᶠ[𝓝 0] fun _ => g (L 0) :=
+      (top.and bottom).mono fun _ h => le_antisymm h.1 h.2
+    exact positive.ne' (by simpa using constant.deriv.deriv_eq)
+  let basis := stdOrthonormalBasis ℝ X
+  haveI : Nonempty (Fin (Module.finrank ℝ X)) := Fin.pos_iff_nonempty.mp (Module.finrank_pos)
+  have trace := harm.2.self_of_nhds
+  rw [p078_l48 basis] at trace
+  exact (Finset.sum_neg (s := Finset.univ) (fun i _ => negative (basis i) (basis.norm_eq_one i))
+    Finset.univ_nonempty).ne trace
+
 -- A radial harmonic function is constant. Compare its value at
 -- the origin with the common boundary value on each smaller ball.
 private lemma radialLower {f : X → ℝ} (harm : HarmonicOnNhd f (ball 0 1))
@@ -259,44 +306,7 @@ private lemma radialLower {f : X → ℝ} (harm : HarmonicOnNhd f (ball 0 1))
     unfold δ at le cmp
     linarith
   have localMax := maximum.isLocalMax (closedBall_mem_nhds_of_mem interior)
-  have negative (v : X) (unit : ‖v‖ = 1) : p058_l58 f z v v < 0 := by
-    let L (t : ℝ) := z+t • v
-    have origin : L 0 = z := by simp [L]
-    have speed (t : ℝ) : HasDerivAt L v t := by
-      simpa [L] using ((hasDerivAt_id' t).smul_const v).const_add z
-    have top : IsLocalMax (g ∘ L) 0 :=
-      IsLocalMax.comp_continuous (by rwa [origin]) (speed 0).continuousAt
-    have regular : ContDiffAt ℝ 2 (f ∘ L) 0 :=
-      (show ContDiffAt ℝ 2 f (L 0) by rw [origin]; exact (harm z (sub hz)).1).comp _
-        (by unfold L; fun_prop)
-    have first : deriv (g ∘ L) =ᶠ[𝓝 0] fun t => deriv (f ∘ L) t + δ * (2 * ⟪L t,v⟫) := by
-      filter_upwards [regular.eventually (by simp)] with t ht
-      exact ((ht.differentiableAt (by norm_num)).hasDerivAt.add
-        ((speed t).norm_sq.const_mul δ)).deriv
-    have d : DifferentiableAt ℝ (deriv (f ∘ L)) 0 :=
-      (regular.derivWithin (by norm_num : (1:ℕ∞ω) + 1 ≤ 2)).differentiableAt_one
-    have twice : deriv (deriv (g ∘ L)) 0 = p058_l58 f z v v + δ * 2 := by
-      refine first.deriv_eq.trans ?_
-      have h := (d.hasDerivAt.add
-        ((((speed 0).inner ℝ (hasDerivAt_const 0 v)).const_mul 2).const_mul δ)).deriv
-      have second : deriv (deriv (f ∘ L)) 0 = p058_l58 f z v v :=
-        lineSecond (harm z (sub hz)).1 v
-      simpa [second,real_inner_self_eq_norm_sq,unit] using! h
-    by_contra! nonneg
-    have positive : 0 < deriv (deriv (g ∘ L)) 0 := by linarith
-    have cont : ContinuousAt (g ∘ L) 0 :=
-      (show ContinuousAt g (L 0) by rw [origin]; exact (smooth z hz).continuousAt).comp
-        (speed 0).continuousAt
-    have bottom := isLocalMin_of_deriv_deriv_pos positive top.deriv_eq_zero cont
-    have constant : g ∘ L =ᶠ[𝓝 0] fun _ => g (L 0) :=
-      (top.and bottom).mono fun _ h => le_antisymm h.1 h.2
-    exact positive.ne' (by simpa using constant.deriv.deriv_eq)
-  let basis := stdOrthonormalBasis ℝ X
-  haveI : Nonempty (Fin (Module.finrank ℝ X)) := Fin.pos_iff_nonempty.mp (Module.finrank_pos)
-  have trace := (harm z (sub hz)).2.self_of_nhds
-  rw [p078_l48 basis] at trace
-  exact (Finset.sum_neg (s := Finset.univ) (fun i _ => negative (basis i) (basis.norm_eq_one i))
-    Finset.univ_nonempty).ne trace
+  exact noLocalMaxPerturbation (harm z (sub hz)) pos localMax
 
 variable [MeasurableSpace X] [BorelSpace X]
 

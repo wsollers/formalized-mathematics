@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 342 modules and the book aggregate is
+The build target for all 345 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 98 source records
+[issue register](coverage/issues.json) tracks the 97 source records
 that remain open.
 
 ## Source inventory
@@ -21,14 +21,14 @@ counts each source item once, excluding helpers and aliases.
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 206 | 5 | 17 |
-| Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 120 | 2 | 2 |
+| Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 121 | 2 | 1 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 142 | 13 | 9 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1845** | **105** | **98** |
+| **Total** | **371 of 371 exercise headings** | **1846** | **105** | **97** |
 
 ## Chapter00
 
@@ -1603,9 +1603,34 @@ forces positive area on the original neighborhood. These two properties
 apply to the boundary measure in the Hardy space of any bounded
 smooth domain.
 
-General smooth-boundary Dirichlet theory is missing.
-The general Szegő expansion requires continuity of the supplied
-densities. The ball evaluation argument does not assume them.
+[Poisson reproduction](Chapter05/Dirichlet.lean) on p. 165
+(`p165_l35`) now has a supplied proof for all bounded smooth domains
+in positive complex dimension. Lebl gives an overview of the kernel
+argument and states harmonic reproduction without proof.
+
+1. [Harmonic measure](Chapter05/HarmonicMeasure.lean) represents
+   interior evaluation on continuous harmonic traces by a positive
+   measure. The maximum principle makes evaluation a contraction in
+   the supremum norm. A norm-preserving extension fixes constants and
+   is positive, so Riesz–Markov applies. The same module derives a
+   uniform exterior sphere radius from the smooth defining functions.
+2. [Surface domination](Chapter05/SurfaceDomination.lean) moves a pole
+   distance r into a tangent exterior ball of radius R. The resulting
+   exterior Poisson kernel is at least Rr/(2r)²ⁿ on the boundary cap of
+   radius r. At an interior point it is bounded in terms of the distance
+   to the complement. Reproduction bounds the measure of the cap by a
+   constant times r²ⁿ⁻¹. Hausdorff coverings give domination by surface
+   area and hence bounded evaluation in the L² trace norm.
+3. The [representing vector](Chapter05/Dirichlet.lean) lies in the
+   closure of the continuous harmonic traces. The ball formula on p. 80
+   controls the oscillation of harmonic functions on interior balls.
+   Applied to the unit ball of the trace space, it proves continuity
+   of the representing vectors in L². Pairing against those vectors
+   reproduces every harmonic function continuous on the closure.
+
+The argument shares the line derivative and maximum principle calculation
+with the [ball formula](Chapter02/SphericalPoisson.lean). The remaining
+general Szegő expansion still needs to be linked to these densities.
 
 The initial review used text and images. The new graph and
 Bochner–Martinelli modules have also been checked locally in Lean.
