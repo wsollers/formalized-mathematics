@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 329 modules and the book aggregate is
+The build target for all 330 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 107 source records
 that remain open.
@@ -20,7 +20,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 254 | 8 | 3 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
-| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 202 | 5 | 20 |
+| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 203 | 5 | 20 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1835** | **105** | **107** |
+| **Total** | **371 of 371 exercise headings** | **1836** | **105** | **107** |
 
 ## Chapter00
 
@@ -1077,9 +1077,9 @@ line only and leaves Lewy’s nowhere-solvable equation unresolved.
 
 ## Chapter04
 
-The 227 records account for 57 exercise headings (4, 4, 8, 23, 12 and 6
+The 228 records account for 57 exercise headings (4, 4, 8, 23, 12 and 6
 by section), including both parts of 4.1.3, 4.2.3, 4.3.7 and 4.6.1.
-The 80 exercise records include 72 drafts, one direct reference and 7
+The 81 exercise records include 73 drafts, one direct reference and 7
 open records. They distinguish individual conclusions, restricted versions
 and counterexamples from the unqualified claims.
 
@@ -1363,6 +1363,23 @@ Lebl omits the proof. The [local logarithm argument](Chapter04/Logarithms.lean)
 in `p155_l25` refines the given continuous solution, solves the
 additive problem for logarithmic differences and descends the resulting
 holomorphic units to the original cover.
+
+The supplied [counterexample to Exercise 4.6.5](Chapter04/AnnularDivisor.lean)
+on p. 155 (`exercise_4_6_5_counterexample`) takes the component of (1,1)
+in the product of two annuli with radii 3/4 and 5/4. Coordinate poles
+give a domain of holomorphy and hence first vanishing. The part of
+z + w = 1 with Im z > 0 is a smooth hypersurface M. Each local reduced
+equation divided by g = max(Im z, 0)(z + w − 1) extends as a continuous
+unit near M by Exercise 4.6.4. Yet g vanishes at (1,1) outside M, so
+the logarithms in the hint need not exist on a cover of the domain.
+
+If F defined M globally with nonzero differential there, F/(z + w − 1)
+would extend as a unit along the upper semicircle in z, while F would
+be a unit along the lower one. Their quotient, taken with F in the
+numerator, would deform the loop w into w − 2 without passing through
+zero. Their winding numbers are one and zero. The printed claim
+(`exercise_4_6_5`) remains open as false. The existing [corrected result](Chapter04/Logarithms.lean)
+(`exercise_4_6_5_corrected`) uses unit factorizations on a cover of all U.
 
 **Chapter02 cross-references:** `Chapter04/Hartogs.lean` now supplies
 `theorem_4_3_1` for `p050_l45` and `p135_l11_shell` for `p050_l49`.

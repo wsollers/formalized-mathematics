@@ -664,6 +664,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   holomorphic exponentials. For prescribed orders, each zero carries a
   positive integer power and a local nonvanishing factor; no enumeration
   of the discrete set or convergence of an infinite product is assumed.
+- For Exercise 4.6.5, a continuous unit v with r = gv on a neighborhood
+  of each point of M expresses the extension of r/g there. This identity
+  implies that g is nonzero off M in that neighborhood. The counterexample
+  quantifies over every local reduced r and exhibits a further zero of g
+  in U outside M. Its winding argument compares the changes of a continuous
+  logarithm on the two-parameter family of loops.
 
 ## Chapter05
 
