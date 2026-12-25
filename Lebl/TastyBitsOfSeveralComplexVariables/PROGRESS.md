@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 379 modules and the book aggregate is
+The build target for all 381 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 86 source records
+[issue register](coverage/issues.json) tracks the 85 source records
 that remain open.
 
 ## Source inventory
@@ -27,11 +27,11 @@ no separate entries.
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 122 | 2 | 0 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 279 | 17 | 10 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
-| AppendixB | Results from one complex variable, PDF/printed 204–215 | 147 | 13 | 6 |
+| AppendixB | Results from one complex variable, PDF/printed 204–215 | 148 | 13 | 5 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1869** | **107** | **86** |
+| **Total** | **371 of 371 exercise headings** | **1870** | **107** | **85** |
 
 ## Chapter00
 
@@ -2582,6 +2582,26 @@ neighborhood of K inside U whose spherical complement is connected.
 Apply Runge’s theorem with infinity as the only allowed pole. The
 approximants are polynomials, and the two errors add to less than ε.
 
+[Koebe’s quarter theorem](AppendixB/Koebe.lean) on p. 214
+(`theorem_B_35`) has a supplied proof. First prove an
+[area estimate](AppendixB/KoebeArea.lean) for an injective function
+1/z + h(z) omitting zero on the punctured disc, with h holomorphic
+on the whole disc. The image of the circle of radius r has index −1
+at zero. Jordan separation and Green’s formula give nonpositive
+signed area. The pole contributes −π/r² and the two mixed terms
+vanish by Cauchy’s theorem. The contribution from h is at least
+πr²|h′(0)|² by integrating |h′(z)−h′(0)|² on the disc. Let r tend
+to one to get |h′(0)| ≤ 1.
+
+Write f′(0)/(f(z)−f(0)) as g(z)/z with g(0) = 1. Use the holomorphic
+logarithm of B.16 to choose a square root S of g with S(0) = 1.
+Then S(z²)/z is odd and injective, and its first regular coefficient
+is S′(0). The estimate gives |g′(0)| ≤ 2. If w is omitted by f,
+subtract c = f′(0)/(w−f(0)) from g(z)/z. The same argument bounds
+|g′(0)−c| by two. Thus |c| ≤ 4, which proves the inclusion.
+The [sharp example](AppendixB/Examples.lean) (`theorem_B_35_sharp`)
+already showed that the factor one quarter cannot increase.
+
 [Theorem B.36](AppendixB/Products.lean) on p. 214
 (`theorem_B_36`) has a supplied proof of the Weierstrass product
 theorem. Near the boundary, replace z/a by (a−b)/(z−b), where b is
@@ -2616,11 +2636,9 @@ each compact set apart from finitely many terms. At each center,
 remove its term to see that the remaining sum is holomorphic there.
 The prescribed leading coefficient gives the exact pole order.
 
-The universal Koebe bound remains open.
-The Koebe sharpness example is separate.
-Five other records flag the constant-function case in B.18, ambiguous
-pole order, empty principal part, and two vanishing-weight exceptions;
-the corrections and counterexamples have their own drafts.
+Five records flag the constant-function case in B.18, ambiguous pole
+order, empty principal part and two vanishing-weight exceptions.
+The corrections and counterexamples have their own drafts.
 
 ## AppendixC
 

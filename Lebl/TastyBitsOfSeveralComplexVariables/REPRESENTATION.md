@@ -1395,6 +1395,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   to the negative factor with 1/(w−z) on p. 133. Integrals use plane
   area measure. The conclusion supplies a Lean `Polynomial ℂ` and the
   strict pointwise bound for every z in K with one common tolerance.
+- Theorem B.35 uses the open metric ball of radius |f′(0)|/4.
+  The proof integrates the conjugate coordinate against dz, so
+  its imaginary part is twice signed area. The circles are traversed
+  in the increasing angular direction before applying 1/z + h(z).
+  Zero is excluded from this auxiliary domain. The divided difference
+  used to define g at the origin takes the actual derivative there.
 - For Theorem B.36, the zero and pole sets index two products. A
   multiplicity function is required to be positive only on its own
   set. Each set misses a punctured neighborhood of every point of
