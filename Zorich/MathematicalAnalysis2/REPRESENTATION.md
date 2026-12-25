@@ -2281,3 +2281,18 @@ requires k > 0. The theorem proves this exact criterion, with no
 curvature restriction on orthogonality. The normalization function
 returns zero at zero, so e₁′ = k e₂ still holds there, but it selects
 no unit direction there.
+
+PDF 90:17–30. The line along the first coordinate axis is smooth
+and parametrized by length. Its tangent is constant, so the vector
+in part (b) cannot determine a unit normal. Retain the printed
+claim at every point as open. Where curvature is positive, continuity
+keeps it positive on a neighborhood. The unit normal is differentiable
+there. Form the binormal by the oriented cross product. Its length
+and perpendicularity give an orthonormal frame.
+
+Differentiate the constant inner products of the three frame vectors.
+The diagonal coefficients vanish and the other coefficients come in
+opposite pairs. Expand the derivatives in this basis. Writing
+τ = ⟨e₃,e₂′⟩ gives e₂′ = −k e₁ + τ e₃ and e₃′ = −τ e₂. This derives
+the plus sign in the gap between the two terms on PDF 90:24–27
+from the sign in the third equation.

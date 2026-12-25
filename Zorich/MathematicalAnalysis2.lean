@@ -209,3 +209,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.InstantaneousTopRotation
 import Zorich.MathematicalAnalysis2.Chapter10.FixedFrameChange
 import Zorich.MathematicalAnalysis2.Chapter10.ArcLengthTangent
 import Zorich.MathematicalAnalysis2.Chapter10.CurveCurvature
+import Zorich.MathematicalAnalysis2.Chapter10.FrenetFormulas

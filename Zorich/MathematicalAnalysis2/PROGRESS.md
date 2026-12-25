@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3.1–§10.3.4 and §10.3.5 through Exercise 6(b)
-(printed pp. 1–73, PDF 18:1–90:16). The next passage begins at PDF 90:17.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3.1–§10.3.4 and §10.3.5 through Exercise 6(c) formulas
+(printed pp. 1–73, PDF 18:1–90:30). The next passage begins at PDF 90:31.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -41,8 +41,8 @@ Unreviewed material is outside the current counts.
 | §10.3.2 The general rules for differentiation | 79–80 | 3 | 0 | 0 | 3 |
 | §10.3.3 Some examples | 80–87 | 42 | 0 | 2 | 44 |
 | §10.3.4 The partial derivatives of a mapping | 87–88 | 10 | 0 | 0 | 10 |
-| §10.3.5 Problems and exercises through Exercise 6(b) | 88–90 | 31 | 0 | 4 | 35 |
-| Cumulative | 18–90 | 773 | 16 | 38 | 827 |
+| §10.3.5 Problems and exercises through Exercise 6(c) formulas | 88–90 | 33 | 0 | 5 | 38 |
+| Cumulative | 18–90 | 775 | 16 | 39 | 830 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -877,6 +877,11 @@ unit tangent property of Exercise 6(a) from the integral for arc length.
 [CurveCurvature](Chapter10/CurveCurvature.lean) proves orthogonality
 in Exercise 6(b) and identifies where the principal normal is defined
 as a unit vector.
+
+[FrenetFormulas](Chapter10/FrenetFormulas.lean) verifies the frame
+and three derivative formulas in Exercise 6(c) where curvature is
+positive. The claim at every point remains open with a verified
+straight-line counterexample.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
