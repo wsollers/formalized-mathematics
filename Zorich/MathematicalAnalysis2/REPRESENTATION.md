@@ -2160,3 +2160,8 @@ so the comparison passes to the sum and exp A − exp μ lowers the same
 chain. Independence gives a lower bound on each multiplicity by adding
 the dimensions for all μ with the given exponential. Both lists have
 length equal to the dimension over ℂ, giving equality.
+
+PDF 89:6–7. Over ℂ the determinant equals the product of the
+eigenvalues with algebraic multiplicity. Applying Exercise 4(a)
+makes this the product of scalar exponentials. The sum of the
+exponents is the trace of A.

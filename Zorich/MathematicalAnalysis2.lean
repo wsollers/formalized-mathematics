@@ -194,3 +194,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.ExponentialInverse
 import Zorich.MathematicalAnalysis2.Chapter10.ExponentialPath
 import Zorich.MathematicalAnalysis2.Chapter10.ExponentialPathHom
 import Zorich.MathematicalAnalysis2.Chapter10.ExponentialEigenvalues
+import Zorich.MathematicalAnalysis2.Chapter10.ExponentialDeterminant

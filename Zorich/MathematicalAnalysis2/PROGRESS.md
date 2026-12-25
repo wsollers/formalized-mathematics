@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3.1–§10.3.4 and §10.3.5 through Exercise 4(a)
-(printed pp. 1–72, PDF 18:1–89:5). The next passage begins at PDF 89:6.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3.1–§10.3.4 and §10.3.5 through Exercise 4(b)
+(printed pp. 1–72, PDF 18:1–89:7). The next passage begins at PDF 89:8.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -41,8 +41,8 @@ Unreviewed material is outside the current counts.
 | §10.3.2 The general rules for differentiation | 79–80 | 3 | 0 | 0 | 3 |
 | §10.3.3 Some examples | 80–87 | 42 | 0 | 2 | 44 |
 | §10.3.4 The partial derivatives of a mapping | 87–88 | 10 | 0 | 0 | 10 |
-| §10.3.5 Problems and exercises through Exercise 4(a) | 88–89 | 11 | 0 | 2 | 13 |
-| Cumulative | 18–89 | 753 | 16 | 36 | 805 |
+| §10.3.5 Problems and exercises through Exercise 4(b) | 88–89 | 12 | 0 | 2 | 14 |
+| Cumulative | 18–89 | 754 | 16 | 36 | 806 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -822,6 +822,9 @@ group homomorphism property in Exercise 3(b).
 [ExponentialEigenvalues](Chapter10/ExponentialEigenvalues.lean)
 proves Exercise 4(a), including multiplicities when distinct eigenvalues
 have the same exponential.
+
+[ExponentialDeterminant](Chapter10/ExponentialDeterminant.lean)
+deduces the determinant identity of Exercise 4(b) from part (a).
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
