@@ -1202,8 +1202,12 @@ Differentiating this constant gives the zero function at order n + 1.
 Induction starting at that order shows that every further derivative
 is also the zero function.
 
-Evaluating the differentiated expansion at the center leaves the
-kth monomial contribution.
+For the coefficient identity in Corollary 4.2.10, evaluate the
+differentiated expansion at its center. Every positive-length
+partial sum there is the constant term. Uniqueness of the limit
+therefore identifies the derivative with that term. By Exercise
+4.2.1 this is exactly the derivative of order k of the kth
+monomial at the center, hence k! cₖ, also when k = 0.
 The proof of polynomial analyticity translates by the binomial formula
 first. The independent Taylor computation then checks its coefficients.
 For Example 4.2.5, differentiate |x|³ separately on each side of zero.
