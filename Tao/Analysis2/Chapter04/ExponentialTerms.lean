@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter04.WeightedPowerRatios
+import Tao.Analysis2.Chapter04.RecenteringSeries
 
 /-! Definition 4.5.1 (PDF 92). The exponential is the sum of the
 ordered power series with coefficient 1/n! and center zero. -/
@@ -45,6 +46,48 @@ theorem exercise_4_5_1_ratio {x : ℝ} (hx : x ≠ 0) :
   exact limit.congr fun n => (ratio n).symm
 
 abbrev ExponentialTermRatio := @exercise_4_5_1_ratio
+
+open Chapter03 Set
+open scoped ENNReal
+
+theorem exponentialAbsolute (x : ℝ) : AbsolutelyConvergentNumericalSeries (expTerms x) := by
+  by_cases zero : x = 0
+  · subst x
+    rw [← expTermsEq]
+    exact (p079_l25 _ _).2
+  have nonzero (n : ℕ) : expTerms x n ≠ 0 := div_ne_zero (pow_ne_zero n zero) (by positivity)
+  exact ratioTestConvergence nonzero (exercise_4_5_1_ratio zero) zero_lt_one
+
+theorem exponentialSum (x : ℝ) : NumericalSeriesSumsTo (expTerms x) (seriesExp x) := by
+  obtain ⟨L, limit⟩ := numericalConvergenceOfAbsolute (exponentialAbsolute x)
+  rw [seriesExpOfOrderedSum limit]
+  exact limit
+
+theorem exponentialRadius : Radius reciprocalFactorial = ∞ := by
+  apply p081_l15 0
+  · intro x _
+    rw [expTermsEq]
+    exact ⟨_, exponentialSum x⟩
+  · exact fun _ h => (not_top_lt h).elim
+
+theorem exponentialInside (x : ℝ) : x ∈ convergenceInterval 0 reciprocalFactorial := by
+  change ENNReal.ofReal |x-0| < Radius reciprocalFactorial
+  rw [exponentialRadius]
+  exact ENNReal.ofReal_lt_top
+
+/-- Theorem 4.5.2(a) (PDF 92). Recenter a sufficiently large expansion
+about zero at each desired point to obtain real analyticity. -/
+theorem theorem_4_5_2_a :
+    (∀ x, AbsolutelyConvergentNumericalSeries (expTerms x) ∧
+      NumericalSeriesSumsTo (expTerms x) (seriesExp x)) ∧
+    Radius reciprocalFactorial = ∞ ∧ RealAnalyticOn univ seriesExp := by
+  refine ⟨fun x => ⟨exponentialAbsolute x, exponentialSum x⟩, exponentialRadius, isOpen_univ, ?_⟩
+  intro x _
+  have expansion : Expansion univ seriesExp 0 (|x|+1) reciprocalFactorial :=
+    expansionOfSums (by positivity) (subset_univ _) (fun y _ => p080_l49 (exponentialInside y))
+  exact exercise_4_2_8_f expansion (memCentered.mpr (by simp))
+
+abbrev ExponentialEntireRealAnalytic := theorem_4_5_2_a
 
 end
 

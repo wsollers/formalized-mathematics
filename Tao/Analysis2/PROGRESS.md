@@ -474,6 +474,9 @@ zero with coefficients 1/n!. The term identity and the value of
 any convergent sequence of partial sums are proved in this volume.
 For Exercise 4.5.1 (`exercise_4_5_1_ratio`), the successive absolute
 ratios reduce to |x|/(n+1) when x ≠ 0 and tend to zero.
+The ratio test and the value at zero give absolute convergence.
+Recenter the expansion on (−|x|−1, |x|+1) to obtain analyticity
+at every x (`theorem_4_5_2_a`).
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places
 in the text. The exact decimal prefix differs in its last digit.

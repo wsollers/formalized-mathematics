@@ -1412,9 +1412,13 @@ identifies the sum of this ordered series with the defined value
 whenever it converges. Theorem 4.5.2(a) supplies convergence for
 every real x. For x ≠ 0 use (n+1)! = (n+1)n! to cancel |x|ⁿ and n!
 in the consecutive absolute ratios. This gives |x|/(n+1) → 0.
-At zero all positive-degree terms vanish. The ratio test,
-differentiation of power series, Volume I fundamental theorem and the
-convolution of the scaled expansions at xt and yt establish its laws.
+At zero all positive-degree terms vanish. Otherwise the ratio test
+of §4.1 compares the tail with a geometric series. Absolute convergence
+at all points forces the radius to be infinite. For any real x,
+expand about zero on the interval of radius |x|+1 and apply
+Exercise 4.2.8(f) at x. This proves analyticity.
+Differentiation of power series, the Volume I fundamental theorem and
+the convolution of the scaled expansions at xt and yt establish the laws.
 The bridge to `Real.exp` follows afterward by uniqueness of the sum.
 This identifies the function in the earlier flat example.
 
