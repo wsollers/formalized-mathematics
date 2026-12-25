@@ -1,33 +1,32 @@
 import Tao.Analysis2.Chapter04.AbelEstimate
-import Tao.Analysis2.Chapter04.FormalPowerSeries
 
-/-! Abel's theorem, the finite part and tail argument (PDF 88–89). -/
+/-! Abel's theorem (PDF 87–89). At the normalized right endpoint
+the series may converge conditionally. Keep its original order. -/
 
 namespace Tao.Analysis2.Chapter04
 
-noncomputable section
-
-open Set Filter Topology Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
+open Set Filter Topology
 
 variable {d : ℕ → ℝ} {D : ℝ}
 
-theorem p087_l60 (hd : SumsTo d D) :
+theorem p087_l60 (hd : NumericalSeriesSumsTo d D) :
     Tendsto (PowerSeriesSum 0 d) (𝓝[Ioo (-1:ℝ) 1] 1) (𝓝 D) := by
-  apply Metric.tendsto_nhds.mpr
-  intro ε hε
-  have hs : Ico (0:ℝ) 1 ∈ 𝓝[Ioo (-1:ℝ) 1] 1 := by
+  -- Near one the points of (-1,1) already belong to [0,1).
+  have near : Ico (0:ℝ) 1 ∈ 𝓝[Ioo (-1:ℝ) 1] 1 := by
     filter_upwards [self_mem_nhdsWithin,
-      mem_nhdsWithin_of_mem_nhds (lt_mem_nhds (show (0:ℝ) < 1 by norm_num))] with y hy hy'
-    exact ⟨hy'.le,hy.2⟩
-  have ht := (p089_l20 hd).eventually (gt_mem_nhds hε)
-  have hsub : 𝓝[Ioo (-1:ℝ) 1] 1 ≤ 𝓝[Ico (0:ℝ) 1] 1 :=
-    le_inf nhdsWithin_le_nhds (le_principal_iff.mpr hs)
-  filter_upwards [hs,ht.filter_mono hsub] with y hy hb
+      mem_nhdsWithin_of_mem_nhds (lt_mem_nhds (show (0:ℝ) < 1 by norm_num))]
+      with y inside positive
+    exact ⟨positive.le, inside.2⟩
+  have restrict : 𝓝[Ioo (-1:ℝ) 1] 1 ≤ 𝓝[Ico (0:ℝ) 1] 1 :=
+    le_inf nhdsWithin_le_nhds (le_principal_iff.mpr near)
+  -- Squeeze the distance to D between zero and the weighted error.
+  have error := (p089_l20 hd).mono_left restrict
+  apply Metric.tendsto_nhds.mpr
+  intro ε positive
+  filter_upwards [near, error.eventually (gt_mem_nhds positive)] with y inside small
   rw [Real.dist_eq]
-  exact lt_of_le_of_lt (p088_l32 hd hy).2 hb
+  exact (p088_l32 hd inside).2.trans_lt small
 
 abbrev NormalizedAbelLimit := @p087_l60
-
-end
 
 end Tao.Analysis2.Chapter04

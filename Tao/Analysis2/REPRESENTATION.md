@@ -1353,6 +1353,10 @@ bound just proved. Thus the upper limit is zero.
 For every ε > 0 the zero upper limit puts the error below ε
 sufficiently near one. Since the error is nonnegative, this bounds
 its distance from zero, proving ordinary convergence on [0,1).
+Every y in (−1,1) sufficiently near one is also in [0,1).
+On that interval the distance from the power series sum to D
+lies between zero and the weighted absolute error. Squeezing gives
+the normalized limit D throughout the original approach to one.
 
 ## §4.4 Multiplication of power series
 
