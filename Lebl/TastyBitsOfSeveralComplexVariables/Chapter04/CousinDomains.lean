@@ -1,5 +1,6 @@
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.AffineExtension
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Cousin
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Logarithms
 
 namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter04
 open Chapter01 Chapter02
@@ -22,5 +23,18 @@ theorem p153_l04 {n : ℕ} {U : Set (Space n)} {ι : Type*} {A : Cover U ι}
     (data : definition_4_6_1 A h) : p151_l34 A h :=
   theorem_4_6_5 domain.1.1 (p139_l42 domain 0 1 le_rfl) data
 abbrev CousinIOnDomainsOfHolomorphy := @p153_l04
+
+/-- Page 155, lines 24–26. Lebl omits this proof. Take local logarithms
+of the continuous units. Their differences are holomorphic, so first
+vanishing gives a splitting whose exponentials descend to the cover. -/
+theorem p155_l24 {n : ℕ} {U : Set (Space n)} {ι : Type*} {A : Cover U ι}
+    {h : ι → ι → Space n → ℂ} (domain : definition_2_1_1 U)
+    (data : definition_4_6_7 A h) {v : ι → Space n → ℂ}
+    (continuous : ∀ i, ContinuousOn (v i) (A.W i))
+    (nonzero : ∀ i z, z ∈ A.W i → v i z ≠ 0)
+    (ratios : ∀ i j, Set.EqOn (fun z => v i z / v j z) (h i j) (A.W i ∩ A.W j)) :
+    p154_l32 A h :=
+  p155_l25 domain.1.1 (p139_l42 domain 0 1 le_rfl) data continuous nonzero ratios
+abbrev ContinuousCousinIISufficesOnDomainsOfHolomorphy := @p155_l24
 
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter04
