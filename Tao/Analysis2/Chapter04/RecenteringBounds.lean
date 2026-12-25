@@ -3,5 +3,6 @@ import Tao.Analysis2.Chapter04.TaylorCoefficients
 import Tao.Analysis1.Chapter08.DoubleSums
 
 /-! ShiftedCoefficients proves the translated coefficient estimates.
-The legacy double series import is still used for the subsequent
-interchange of summations. -/
+ProductColumns and DiagonalSeries now justify both interchanges locally.
+The later exponential and complex series arguments still use the
+legacy summability bridge. -/

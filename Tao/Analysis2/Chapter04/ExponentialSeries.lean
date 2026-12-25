@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter04.ProductPowerSeries
+import Tao.Analysis2.Chapter04.RecenteringBounds
 import Tao.Analysis2.Chapter04.RadiusByConvergence
 import Tao.Analysis2.Chapter04.PowerSeriesIntegral
 

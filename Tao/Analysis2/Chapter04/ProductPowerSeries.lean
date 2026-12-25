@@ -1,5 +1,4 @@
 import Tao.Analysis2.Chapter04.DiagonalSeries
-import Tao.Analysis2.Chapter04.RecenteringBounds
 
 /-! Multiplication of power series, Theorem 4.4.1 (PDF 89–92). -/
 
@@ -7,7 +6,7 @@ namespace Tao.Analysis2.Chapter04
 
 noncomputable section
 
-open Set Tao.Analysis1.Chapter07
+open Set Chapter03
 
 variable {a r x : ℝ} {c d : ℕ → ℝ} {f g : ℝ → ℝ} {E : Set ℝ}
 
@@ -23,13 +22,16 @@ theorem p092_l32 (a x : ℝ) (c d : ℕ → ℝ) :
 
 abbrev CollectPowersOnDiagonals := p092_l32
 
+/-- At a fixed interior point sum the product by diagonals and
+factor (x−a)ⁿ out of the diagonal of total degree n. -/
 theorem theorem_4_4_1_series (hf : Expansion E f a r c) (hg : Expansion E g a r d)
     (hx : x ∈ centered a r) :
-    Absolute (terms a (sequenceConvolution c d) x) ∧
-    SumsTo (terms a (sequenceConvolution c d) x) (f x * g x) := by
-  obtain ⟨ha,hb⟩ := p090_l12 hf hg hx
-  rw [← p092_l32]
-  exact p091_l66 ha hb (hf.2.2.2 x hx) (hg.2.2.2 x hx)
+    AbsolutelyConvergentNumericalSeries (terms a (sequenceConvolution c d) x) ∧
+    NumericalSeriesSumsTo (terms a (sequenceConvolution c d) x) (f x * g x) := by
+  obtain ⟨firstAbsolute, secondAbsolute⟩ := p090_l12 hf hg hx
+  have diagonals := p091_l66 firstAbsolute secondAbsolute (hf.2.2.2 x hx) (hg.2.2.2 x hx)
+  rw [p092_l32] at diagonals
+  exact diagonals
 
 abbrev ProductPowerSeriesSum := @theorem_4_4_1_series
 

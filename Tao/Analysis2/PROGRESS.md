@@ -465,7 +465,9 @@ Each row sums to U vₙ, so the ordered sum by rows is U V
 that the column sums converge in order to the same product.
 After inserting zeros before each shifted column, the second
 interchange (`p091_l66`) yields an absolutely convergent series
-of finite diagonals with sum U V.
+of finite diagonals with sum U V. Factoring (x−a)ⁿ from the
+degree n diagonal now gives the expansion with convolved
+coefficients and ordered sum f(x)g(x) (`theorem_4_4_1_series`).
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places

@@ -1397,9 +1397,12 @@ shifted row m are zero. The tail has the same terms as column m
 of the original array, so both its value and its absolute sum are
 preserved. This gives absolute summability of the shifted array and
 justifies the second use of Fubini. Its columns vanish beyond the
-total degree. The finite diagonals yield the convolution
-coefficients and the recentering theorem gives analyticity throughout
-the interval.
+total degree. In degree n every term of the finite diagonal
+has the factor (x−a)ⁿ, since m + (n−m) = n for 0 ≤ m ≤ n.
+Collecting this factor leaves the convolution coefficient eₙ.
+Thus the ordered power series with these coefficients converges
+absolutely and sums to f(x)g(x). The recentering theorem gives
+analyticity throughout the interval.
 
 ## §4.5 Exponential series and Euler’s number
 
