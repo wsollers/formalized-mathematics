@@ -1146,6 +1146,11 @@ center a in it has the positive witness radius |1−a|, so the
 same expansion proves analyticity throughout this domain.
 Remark 4.2.3 mentions complex analyticity without a specific claim.
 
+The sum and the function agree throughout the expansion interval.
+Restrict the continuity conclusion of Theorem 4.1.6(c) to this
+interval. At each point the same equality holds on a neighborhood,
+so Theorem 4.1.6(d) gives the derivative there.
+
 The derivative operator iterates `derivWithin` on the fixed domain.
 Differentiability to order k requires Volume I slopes at every point
 through order k−1, including the limit-point condition. For k=0 the

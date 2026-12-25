@@ -361,7 +361,9 @@ throughout that interval. For Example 4.2.2 (`example_4_2_2`)
 the local geometric series gives the reciprocal expansions at
 zero and two by restoring its constant term. Exercise 4.2.2
 (`exercise_4_2_2`) supplies explicit expansion witnesses at
-every point of the open domain excluding one.
+every point of the open domain excluding one. The local
+regularity claim (`p082_l26`) now invokes both cited parts of
+Theorem 4.1.6 on the expansion interval.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places

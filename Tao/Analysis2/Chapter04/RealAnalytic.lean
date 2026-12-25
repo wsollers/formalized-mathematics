@@ -1,8 +1,9 @@
 import Tao.Analysis2.Chapter04.PowerSeriesDerivative
 import Tao.Analysis2.Chapter04.ReciprocalExpansion
+import Tao.Analysis2.Chapter04.ExpansionDerivative
 import Tao.Analysis1.Chapter07.Boundary
 
-/-! Local differentiability and Remark 4.2.13 (PDF 82, 84). -/
+/-! Remark 4.2.13 (PDF 84). -/
 
 namespace Tao.Analysis2.Chapter04
 
@@ -10,24 +11,6 @@ noncomputable section
 
 open Set Filter Topology Tao.Analysis1.Chapter07
 open scoped ENNReal
-
-variable {a x r : ℝ} {c : ℕ → ℝ} {E : Set ℝ} {f : ℝ → ℝ}
-
-theorem Expansion.derivative (h : Expansion E f a r c) (hx : x ∈ centered a r) :
-    HasDerivAt f (PowerSeriesSum a (derivativeCoefficients c) x) x := by
-  apply (theorem_4_1_6_d (h.inside hx)).congr_of_eventuallyEq
-  filter_upwards [Ioo_mem_nhds hx.1 hx.2] with y hy
-  exact (sumOfConvergentTerms (h.2.2.2 y hy)).symm
-
-theorem p082_l26 (h : RealAnalyticAt E f a) :
-    ∃ r > 0, centered a r ⊆ E ∧ ContinuousOn f (centered a r) ∧
-      DifferentiableOn ℝ f (centered a r) := by
-  obtain ⟨r,c,h⟩ := h
-  have hd : DifferentiableOn ℝ f (centered a r) :=
-    fun _ hx => (h.derivative hx).differentiableAt.differentiableWithinAt
-  exact ⟨r,h.1,h.2.1,hd.continuousOn,hd⟩
-
-abbrev LocalContinuityAndDifferentiability := @p082_l26
 
 theorem remark_4_2_13 :
     Expansion ({1}ᶜ) reciprocal 0 1 (fun _ => 1) ∧
